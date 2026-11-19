@@ -71,6 +71,46 @@ statement goes into a deposit.** Written by another lead session, the one that r
 
 None of this changes a scorecard word, a count or a row list, and none of it is a pass.
 
+**Note 2026-11-19: kappa, isolated-galaxy lensing, and one sealed prediction.** Written at the owner's request by a
+session that ran the work below. This note quotes nothing, so the audit's coverage is unchanged.
+
+- **Kappa (Section 6, third item).** Five routes for the relativistic equation that would make the vacuum the law
+  sector's own energy were tried in a session scratch folder. They were not committed and carry no lane id. No route
+  derives kappa:
+  - the expansion entering the law's free function admits no self-accelerating de Sitter state for any increasing
+    interpolating function unless the coupling exceeds 3, and then kappa exceeds sqrt(8 pi) over the cosmic state's u;
+  - a vacuum at a double root of that function is impossible while mu < 1;
+  - a0 treated as a global variable has no stationary point;
+  - the dust sector cannot drive acceleration;
+  - the law's scale set by the dark-energy clock's speed (kappa squared equals 1 + w) is excluded by DESI DR2's own
+    w0-wa chains on every canonical branch (freezing trackers 8.5 to 16 sigma, thawing 4.3 to 6.1 sigma), and a clock
+    that crosses w = -1 cannot carry it.
+
+  The structural reading: any vacuum built from the law sector at an ordinary state lands near kappa of about 5, so a
+  derivation of 1/2 must carry the factor 32 pi in the equation itself. Section 6 stands: no derived closure exists,
+  and kappa = 1/2 stays fitted.
+- **Isolated-galaxy lensing, the law against LCDM head to head** (ILC1 and HGE1, both with criteria fixed by sha256
+  before their data, copied into `closure_2026_11_19/LTP1_late_type_lensing_prediction/evidence/`):
+  - on KiDS DR4 bright's 40,667 host-free lenses the two are not separated (twelve LCDM variants, Delta chi2 from -6.9
+    to +20.7);
+  - with the record's stellar masses the law needs 1.64 times the signal overall;
+  - late types are consistent with the law (1.270 +- 0.207 canonical, 1.161 +- 0.189 alt, the outermost bin excluded);
+  - early types need 1.6 to 1.8 times the law (10 to 12 sigma);
+  - hot gas inside eROSITA's limits cannot lift the early types: the X-ray stacks show no quiescent excess, and the gas
+    that fixes their level spoils the profile's shape (early-type chi2 from 13.8 to 30-43, worse than LCDM's best,
+    16.4).
+
+  The early-type excess counts against the form as adopted. Rows 11 to 13 are not changed here; that is the owner's
+  decision.
+- **One sealed prediction.** The late-type lensing level, A = 1.00 on each footing, with its window, statistic, edge
+  check and verdicts, is fixed in `closure_2026_11_19/LTP1_late_type_lensing_prediction/PREDICTION.md`. It was
+  deposited the same day as a pre-data note, DOI 10.5281/zenodo.24378652, on the owner's go. On KiDS DR4 it has no
+  power. It adds one registered prediction, and none has come true.
+
+None of this changes a scorecard word, a count or a row list, and none of it is a pass. The statement in Section 7 stands
+as written. To it the record now adds: the early-type lensing level is a further point against the form, and
+isolated-galaxy lensing does not separate the law from LCDM.
+
 **What "bounded" means.** The record can now say, without another lane, what the form is, which of its numbers are
 fitted, where it was tested and holds, where it fails, what it is silent on, and which frozen lines would kill it. It
 cannot say that the form is derived or that it passes. Section 6 lists what a derived closure would need; none of it
