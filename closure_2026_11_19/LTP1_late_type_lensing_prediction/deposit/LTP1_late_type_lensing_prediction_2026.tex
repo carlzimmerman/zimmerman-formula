@@ -1,0 +1,82 @@
+% LTP1 v1.0 (2026-11-19): a sealed prediction for the weak-lensing level of isolated late-type galaxies. A pre-data note.
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Sealed Prediction for the Weak-Lensing Level of Isolated Late-Type Galaxies}}
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\sloppy
+\begin{document}
+\begin{center}
+{\Large\bfseries A Sealed Prediction for the Weak-Lensing Level\\ of Isolated Late-Type Galaxies}\\[6pt]
+{\small Pre-data note (LTP1), version 1.0, 2026-11-19. Carl P. Zimmerman, Briar Creek Tech.\\
+Companion: PAPER72 (version 1.7, DOI 10.5281/zenodo.24249046).\\
+$\kappa=\tfrac12$ is fitted. The theory is not closed. Nothing here says the data favour this framework.}
+\end{center}
+
+\begin{abstract}\noindent
+This note fixes, before the data, one number the $a_0$ law predicts with no constant fitted to lensing: the weak-lensing level of isolated, host-free, late-type galaxies relative to the law's own projected profile, $A=1.00$ on each footing.
+It fixes the sample, the masses, the bins, the statistic, the error model, an edge check and four verdicts, including when a hold counts as distinctive against a stated $\Lambda$CDM reference.
+On the only data already used (KiDS DR4 bright) the prediction has no power: the primary statistic reads $1.270\pm0.207$ (canonical) and $1.161\pm0.189$ (alternative).
+This is an AI-assisted research programme. It is not peer reviewed and no outside group has reproduced it. The record's own scorecard reads: no registered prediction has come true.
+\end{abstract}
+
+\section{The prediction}
+Around a baryonic mass $M_b$ the law is $g^2/(a_0+g)=GM_b/r^2$, with $a_0=\kappa c\sqrt{G\rho_\Lambda}$ and $\kappa=\tfrac12$ (canonical, $a_0=9.3603\times10^{-11}$\,m\,s$^{-2}$) or $a_0=1.1312\times10^{-10}$\,m\,s$^{-2}$ (alternative). The enclosed dynamical mass $gr^2/G$ is projected exactly to the excess surface density $\Delta\Sigma$.
+For isolated, host-free, late-type lenses the stacked $g_{\rm obs}=4G\Delta\Sigma$, binned in $g_{\rm bar}=GM_b/R^2$, has amplitude
+\[ A = 1.00 \quad\text{against the law's projected prediction, on each footing,} \]
+read against the window $[10^{-0.05},10^{+0.05}]=[0.891,1.122]$, which carries the stellar-mass calibration ($A\propto\sqrt{M_b}$ in the deep regime).
+
+\section{What is computed (frozen)}
+\begin{itemize}
+\item \textbf{Lenses.} $r<20$, $0.1<z<0.5$, $\log M_*<11.0$; isolated (no galaxy of larger $M_*$ within 3\,Mpc projected and $|\Delta\chi|<10$\,Mpc); host-free (no galaxy at least 0.3\,dex more massive within the lens's outermost measured radius $R_h=\min(3\,{\rm Mpc},\sqrt{GM_b/10^{-15}\,{\rm m\,s^{-2}}})$ and $|\Delta\chi|<230$\,Mpc).
+\item \textbf{Late type.} Rest-frame $u-r\le2.0$.
+\item \textbf{Masses.} $M_*$ anchored to KiDS DR4 bright LePhare MASS\_MED $+0.15$\,dex; $M_b=M_*\,(1+10^{-0.69\log M_*+6.63})$. Another survey's masses are put on this anchor by the median offset in the overlap with KiDS-bright or GAMA, measured before any shear is read.
+\item \textbf{Bins.} 15 bins in $g_{\rm bar}$ from $10^{-15}$ to $5\times10^{-12}$\,m\,s$^{-2}$; radii from each lens's own $M_b$; pairs within 3\,Mpc; sources at least 0.2 behind the lens in redshift.
+\item \textbf{Primary statistic: bins 1--14.} Bin 0 is excluded by rule: an isolation veto biases the outermost bin low. All bins and bins 4--14 are reported beside it, with no weight.
+\item \textbf{Edge check.} The host veto radius is widened to 1.3 and 1.6\,$R_h$; if the primary $A$ moves by more than its error the result is EDGE-LIMITED and has no verdict.
+\item \textbf{Errors.} Delete-one-patch jackknife over at least 50 sky patches; Hartlap-corrected inverse covariance; one-parameter amplitude fit.
+\end{itemize}
+
+\section{Verdicts (per footing)}
+\begin{center}\begin{tabular}{p{0.62\textwidth}l}
+\toprule
+condition & verdict\\
+\midrule
+$A-2\sigma>1.122$ or $A+2\sigma<0.891$ (any $\sigma$) & LAW FAILS\\
+$\sigma>0.06$ and not failing & NO POWER\\
+$\sigma\le0.06$ and $[A-2\sigma,A+2\sigma]$ meets $[0.891,1.122]$ & LAW HOLDS\\
+LAW HOLDS, and the $\Lambda$CDM reference amplitude lies outside the window at $2\sigma$ & DISTINCTIVE HIT\\
+\bottomrule
+\end{tabular}\end{center}
+The $\Lambda$CDM reference uses the same lenses, cells and statistic: baryons as a point mass, an NFW halo with $M_{200c}$ from Moster et al.\ (2013) at the lens redshift, the Dutton \& Macci\`o (2014) concentration, and the linear two-halo term with Tinker et al.\ (2010) bias.
+
+\section{What KiDS DR4 already shows (a post-diction)}
+Host-free late types, 10,282 lenses:
+\begin{center}\begin{tabular}{lccc}
+\toprule
+statistic & law $A$, canonical & law $A$, alternative & $\Lambda$CDM reference $A$\\
+\midrule
+bins 1--14 (primary) & $1.270\pm0.207$ & $1.161\pm0.189$ & 0.67\\
+all 15 bins & $1.019\pm0.197$ & $0.931\pm0.180$ & 0.58\\
+bins 4--14 & $1.344\pm0.206$ & $1.229\pm0.188$ & 0.67\\
+\bottomrule
+\end{tabular}\end{center}
+The level is consistent with the law on both footings (1.3 and 0.9 standard deviations), with no power. Early-type lenses are not predicted: on every bin range the law needs 1.6 to 1.8 times their signal, and hot gas within the eROSITA limits cannot supply it without spoiling the profile's shape. In the same stack the law and $\Lambda$CDM are not separated (12 $\Lambda$CDM variants; $\Delta\chi^2$ from $-6.9$ to $+20.7$).
+
+\section{Power and data}
+$\sigma=0.06$ needs about $(0.207/0.06)^2\approx12$ times KiDS DR4's late-type host-free weight. Eligible data: KiDS-Legacy, DES Y6, HSC-SSP, Euclid DR1 and later, Rubin; KiDS DR4 is excluded.
+
+\section{Limits}
+It is not evidence yet. A $\Lambda$CDM model with a colour-dependent stellar-to-halo relation may also predict a level near the law's; a distinctive hit is graded against the stated reference only. Neighbours of equal or lower mass are not removed.
+
+\section*{Files}
+This PDF and one archive (zip) holding the prediction, its audit (32 of 32 checks), a Lean certificate of the algebra it uses (law root, enclosed-mass ratio, isothermal $\Delta\Sigma$, the $\sqrt{M}$ scaling, the amplitude estimator's minimum, the verdict logic; it certifies algebra, not physics or any number) with a mutation twin, and the two lanes behind it (ILC1, the head-to-head; HGE1, the hot-gas check) with criteria fixed by sha256 before their data, amendments and outputs. A manifest gives every file's sha256 and the repository commit.
+\end{document}
