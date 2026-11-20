@@ -111,6 +111,71 @@ None of this changes a scorecard word, a count or a row list, and none of it is 
 as written. To it the record now adds: the early-type lensing level is a further point against the form, and
 isolated-galaxy lensing does not separate the law from LCDM.
 
+**Note 2026-11-20: the lensing lanes of 19 and 20 November, the CMB audit, and what they change in the note above.**
+Written at the owner's request by the session that ran or led the work below. This note quotes nothing, so the audit's
+coverage is unchanged. Every lane named here is scratch: an untracked folder, not committed, with criteria fixed by
+sha256 before its numbers (first hex digits given). A0R1 and EMR1 were run by the lead, the others by Opus agents. The
+lead re-derived with independent code the lens-only amplitudes, the measured-redshift audits and re-sorted amplitudes,
+the DESI distance scores and the footing values; the neighbour-scale numbers (s) were not independently re-derived.
+
+- **The primary CMB does not separate the form from LCDM** (CSA1,
+  `closure_2026_11_19/CSA1_cmb_stronghold_symmetric_audit/`, c4187a93). On the record's primary-CMB likelihood, with six
+  free numbers each and one optimiser, LCDM reads 3732.7550 and form B 3732.7558; through one code path the difference is
+  exactly zero. The cold share is fitted on both sides (5.21 to 5.29 times the baryons with H0 free; the record's 5.41
+  holds only on the Planck 2018 background). The lensing amplitude, freed, reads 1.003. Curvature was not run. Both sides
+  miss the distance-ladder H0 by 3.7 to 4.2 sigma (a literature value). Constant Lambda is not separated from a field: a
+  thawing field leads by Delta AIC 5.65 with the full DES five-year sample, and every history is within 3.4 of Lambda
+  once the legacy low-redshift supernovae are dropped. Every distance-allowed history gives a0(z) a ln-slope between
+  -0.07 and +0.06, against MUSE's published 0.426 +- 0.081 (pull 4.6 to 6.2 as published; MDZ1's brackets not applied).
+- **Both footings are kappa = 1/2 at Planck 2018's numbers.** The lead checked: 9.3603e-11 is c sqrt(G rho_Lambda) / 2
+  and 1.1312e-10 is c sqrt(G rho_crit) / 2 at H0 67.4 and Omega_Lambda 0.6847. A form B tied to a footing is therefore the
+  Planck 2018 background, and its score on the DESI DR2 distances (31.8 for 13 points by the lead's code, 34.5 by the
+  lane's) equals that of the published Planck 2018 LCDM point (32.0). That miss is not the form's own. With kappa = 1/2
+  on CSA1's own fits the two definitions give 9.56 to 9.69e-11 and 1.146 to 1.156e-10. Raw SPARC rotation curves at fixed
+  mass-to-light accept those values (A0R1, `closure_2026_11_19/A0R1_a0_reanchor_check/`, 126fe29a): the re-anchored
+  canonical values fit slightly better than the footing and the alt ones cannot be told from it; the curves' own best
+  value at mass-to-light 0.5 is 1.132e-10 +- 0.072e-10, and it moves from 1.49e-10 to 0.90e-10 between mass-to-light 0.4
+  and 0.6. No footing is moved; that is the owner's decision.
+- **The early-type lensing line of the note above, refined.** Six lanes on KiDS DR4 bright:
+  - SLS1 (`closure_2026_11_19/SLS1_second_law_lensing_search/`, 84cc8d1c): on host-free lenses the excess tracks the
+    catalogued baryons of neighbours inside 1 Mpc (early halves 1.348 +- 0.082 and 2.244 +- 0.096, matched in mass,
+    redshift and colour). A mass step has no power; no dispersion or size is on disk.
+  - NFS1 (`closure_2026_11_19/NFS1_neighbour_field_solve/`, d14de2e1): the adopted static equation, solved in three
+    dimensions, merges neighbours into the total field: s = -0.20 on both footings, on a scale where 1 is each galaxy's
+    own law halo added linearly and 0 is the law on the summed field. Two of its accuracy gates failed narrowly (3.35
+    against 3 per cent; 3 to 8 per cent on a grid check).
+  - SLS2 (`closure_2026_11_19/SLS2_object_rule_hosted_lenses/`, 0b12ca1b): on the 140,810 hosted lenses the frozen word
+    reads that the linear rule holds (s 0.72 +- 0.19), and it is not robust (0.22 +- 0.23 when matched to the host-free
+    mix; KiDS-South +1.51 +- 0.25 against KiDS-North -0.47 +- 0.14).
+  - SLS3 (`closure_2026_11_19/SLS3_specz_neighbours_gama/`, f8a71e96) and SLS4
+    (`closure_2026_11_19/SLS4_specz_neighbours_desi/`, c6a9833c), with measured redshifts from GAMA and DESI DR1: about a
+    third of photo-z hosted early lenses have a real host inside 15 Mpc, uniformly along the sky, and under 2 per cent of
+    photo-z host-free early lenses have one. The host-free class is clean and the hosted class is mostly projections.
+    With 58,812 northern lenses and the power gate passed (0.397), s = +0.19 +- 0.52: NOT SEPARATED, NOT ROBUST. Sorted
+    by real hosts, early types read the same lens-only level with and without a host (1.65 +- 0.25 and 1.60 +- 0.13);
+    late types read 0.87 +- 0.32 and 0.85 +- 0.21.
+  - EMR1 (`closure_2026_11_20/EMR1_early_type_mass_red_team/`, 51d06f5b): GAMA's total-light stellar masses exceed the
+    record's KiDS masses by 0.095 dex (early) and 0.086 dex (late). On that scale the host-free levels are 1.598 +- 0.071
+    / 1.459 +- 0.065 (early, canonical / alt) and 1.163 +- 0.237 / 1.063 +- 0.216 (late). A heavier initial mass
+    function in early types, bracketed from the literature and not measured, takes the early level to 1.357 / 1.240 at
+    +0.15 dex and to 1.227 +- 0.055 / 1.121 +- 0.050 at +0.24 dex. The frozen word reads that the mass assumptions carry
+    the excess on both footings; the canonical footing passes its line by 0.004, at the top of the bracket.
+
+  What this changes. The line above, that early types need 1.6 to 1.8 times the law, holds for the record's masses as
+  catalogued. With the two mass assumptions at their middle values the early level is 1.24 to 1.43 times the law, and
+  at the top of the bracket 1.12 to 1.23. Real hosts do not change it. How neighbours' fields add is not decided by
+  this data, so the adopted equation is neither supported nor contradicted there. A statement made in the session on
+  2026-11-19, that the data sit about 6 sigma from the adopted equation, rested on photo-z neighbours and a split chosen
+  after the data; it is withdrawn. On host-free early lenses KiDS-North reads 2.00 and KiDS-South 1.61 (canonical, as
+  catalogued); the measured-redshift audit finds the sorting equally good in both, and the split is unexplained.
+- **Data fetched, with the owner's yes each time.** GAMA DR4 G23 stellar masses and redshifts (52,468 rows, 8.7 MB) and
+  DESI DR1 galaxy redshifts over the northern KiDS strip (877,544 rows, 70.3 MB), each in an untracked folder under
+  `_external_data/` with a fetch log and checksums.
+
+None of this changes a scorecard word, a count or a row list, and none of it is a pass. No registered prediction has
+come true. The sealed late-type prediction is unchanged; on GAMA's mass scale its KiDS DR4 reading would be 3 to 8 per
+cent lower, inside its window. Rows 11 to 13 remain the owner's decision.
+
 **What "bounded" means.** The record can now say, without another lane, what the form is, which of its numbers are
 fitted, where it was tested and holds, where it fails, what it is silent on, and which frozen lines would kill it. It
 cannot say that the form is derived or that it passes. Section 6 lists what a derived closure would need; none of it
