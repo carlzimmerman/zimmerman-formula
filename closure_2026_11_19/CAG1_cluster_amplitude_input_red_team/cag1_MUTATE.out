@@ -1,0 +1,39 @@
+CAG1 _MUTATE: input red team of ESH1's cluster amplitude gap (eRASS1 x HSC H-Z combined); kappa = 1/2 and X FITTED; cold dark energy, never a particle; not theory closed
+KA 0.034|0.672: re-run +0.2390  ESH1 stored +0.2392
+KA 0.034|0.686: re-run +0.2516  ESH1 stored +0.2519
+KA 0.0615|0.672: re-run +0.2251  ESH1 stored +0.2253
+KA 0.0615|0.686: re-run +0.2379  ESH1 stored +0.2380
+KA lcdm_cat: re-run -0.0185  ESH1 stored -0.0185
+KA PASS
+KF footings max rel |d| 0.0e+00 -> PASS one profile serves both
+G0 (base, h 0.672) L_out +0.2390 +- 0.0278; L_anc +0.2076
+LCDM base: cat -0.0185; gas (f_gas 0.131) +0.2370 (anc +0.2359); HSE x0.8 +0.0543
+
+== single effects (Delta > 0 closes form B's gap):
+  G1 gas normalisation               [SUPPORTED] central: dB -0.0402 (anc -0.0345), dLCDMgas -0.0446; low: dB -0.0113 (anc -0.0098), dLCDMgas -0.0127; high: dB -0.1550 (anc -0.1316), dLCDMgas -0.1700
+  G2 aperture R500                   [SUPPORTED c0; HSE bracket] low: dB -0.0048 (anc -0.0027), dLCDMgas +0.0013; high: dB +0.0003 (anc +0.0002), dLCDMgas -0.0001; HSE_1/2.1: dB -0.0436 (anc -0.0271), dLCDMgas -0.0026
+  G3 tail slope                      [SUPPORTED c0] low: dB +0.0021 (anc +0.0010), dLCDMgas -0.0000; high: dB -0.0060 (anc -0.0025), dLCDMgas +0.0000
+  G4 no gas beyond 1.5 R500          [BRACKET ONLY] bracket: dB -0.0108 (anc +0.0008), dLCDMgas +0.0000
+  G5 clumping / T / Eddington        [SUPPORTED range, c0] low: dB -0.0245 (anc -0.0211), dLCDMgas -0.0272; high: dB +0.0122 (anc +0.0104), dLCDMgas +0.0135
+  S1 stars                           [SUPPORTED] central: dB -0.0177 (anc -0.0153); low: dB -0.0177 (anc -0.0153); high: dB -0.0177 (anc -0.0153)
+KS: per-cluster K18 f* = M*/M_gas median 0.204 (16-84 0.117-0.331); after G1 central 0.189 -> PASS
+  D5 stacking weights: z0 0.5 cut 0.2: -0.0025; z0 0.7 cut 0.2: +0.0017; z0 0.6 cut 0.1: -0.0002; z0 0.6 cut 0.3: -0.0000
+
+== joint run (G1 central + S1 central; G2, G3, G5 at 0):
+  h 0.672: G0 +0.2390 -> joint L_out +0.2974 (Delta_in -0.0583); L_anc +0.2076 -> +0.2576
+  h 0.686: G0 +0.2516 -> joint L_out +0.3096 (Delta_in -0.0579); L_anc +0.2208 -> +0.2704
+  LCDM gas_base: L_out +0.2370 (anc +0.2359)
+  LCDM gas_joint: L_out +0.2816 (anc +0.2757)
+  LCDM hse08: L_out +0.0543 (anc +0.0686)
+  LCDM hse_bracket: L_out +0.2267 (anc +0.2196)
+  LCDM gas_fg0106: L_out +0.1147 (anc +0.1265)
+  LCDM gas_fg0106_joint: L_out +0.1575 (anc +0.1648)
+
+== residual (h 0.672): R = G0 +0.2390 - Delta_in -0.0583 - Delta_d -0.0096 = +0.3070 +- 0.0839 (Z +3.66) -> ROBUST
+   half ranges: G1 gas normalisation 0.0718; G2 aperture R500 0.0026; G3 tail slope 0.0040; G5 clumping / T / Eddington 0.0183; S1 stars 0.0000; D1 photo-z / dilution 0.0250; D2 shear m 0.0040; D3 miscentring 0.0025; D4 reduced shear 0.0100; D5 stacking weights 0.0021
+   h 0.686: R +0.3192 -> ROBUST
+   FRAGILE: no
+   reported: joint with G1 at its HSC-XXL end + S1 central: R +0.4226 -> ROBUST
+   LCDM-gas f_gas 0.131: base L_out +0.2370; after supported inputs +0.2816; minus data side +0.2912
+   LCDM-cat (lensing-calibrated): base L_out -0.0185; after supported inputs -0.0185; minus data side -0.0089
+   LCDM-HSE x0.8: base L_out +0.0543; after supported inputs +0.0543; minus data side +0.0639

@@ -1,0 +1,44 @@
+KXR1 test 2 (cached products): the record's eRASS1 x KiDS-1000 stack, M3 (top MGAS500 tercile); kappa = 1/2 FITTED; not theory closed
+patch sizes (M3 members per patch): K12: [5, 17, 17, 8, 6, 11, 9, 7, 3, 4, 11, 11]; K20: [4, 5, 9, 7, 0, 6, 7, 4, 8, 4, 0, 5, 7, 4, 7, 5, 8, 8, 3, 8]; K30: [4, 3, 5, 1, 0, 1, 7, 7, 3, 3, 3, 2, 0, 6, 4, 8, 0, 4, 5, 3, 4, 7, 3, 4, 0, 3, 6, 5, 4, 4]
+M3 clusters 109; bin centres 6, 7 = 1.711, 2.488 Mpc; ln ratio 0.3745
+KA1 data h 0.672: d6 43.19 (record 43.2), d7 37.35 (record 37.4); s_d -0.388 (record -0.39)
+KA1 form B h 0.672 f* 0.034: pred7/d7 0.577 (record 0.578), p6 35.66 (record 35.9), s_B -1.343 (record -1.34)
+KA1 sigma(s_d) diagonal (1/sum W per bin) 0.316 (record 0.33)
+KA1 (A1) p6 from unrounded inputs 35.66; record 35.9 from rounded 43.2 x 1.23 / 1.48
+KA1 PASS (sigma rule reproduced)
+
+C1 covariance of (d6, d7) and sigma(s_d), M3
+  h0672: d6 43.19 d7 37.35; s_d -0.388; sigma diag 0.316, boot 0.334, cluster jack 0.351, patch jack K12/20/30 0.352/0.311/0.289; s_hon 0.352; corr(6,7) boot +0.22, patch20 +0.30
+     per-bin sigma diag [3.97, 2.78], boot [4.47, 3.54], patch20 [4.87, 2.79]; bootstrap s_d quantiles [-1.078, -0.716, -0.386, -0.072, 0.263]
+     f* 0.034 (canonical = alt footing, one number): s_B -1.343; Z_B diag +3.03, record 0.33 +2.90, boot +2.87, hon +2.71
+     f* 0.0615 (canonical = alt footing, one number): s_B -1.340; Z_B diag +3.02, record 0.33 +2.89, boot +2.86, hon +2.70
+  h0686: d6 40.70 d7 35.96; s_d -0.331; sigma diag 0.332, boot 0.346, cluster jack 0.355, patch jack K12/20/30 0.339/0.321/0.306; s_hon 0.355; corr(6,7) boot +0.24, patch20 +0.28
+     per-bin sigma diag [3.96, 2.78], boot [4.47, 3.52], patch20 [4.48, 3.1]; bootstrap s_d quantiles [-1.028, -0.68, -0.34, -0.009, 0.363]
+     f* 0.034 (canonical = alt footing, one number): s_B -1.350; Z_B diag +3.07, record 0.33 +3.09, boot +2.94, hon +2.87
+     f* 0.0615 (canonical = alt footing, one number): s_B -1.347; Z_B diag +3.06, record 0.33 +3.08, boot +2.94, hon +2.86
+  C1 word: HONEST (s_hon 0.352 against 1.25 x 0.33 = 0.4125)
+
+N1 nulls in bins 6, 7, M3, h 0.672 (patch-jackknife K 20 errors)
+  cross Dx: bin6 +0.23 +- 5.20, bin7 +3.33 +- 3.71 (Z +0.04, +0.90); slope effect +3.19 +- 4.45 against half the tangential excess 5.62: PASS
+  random-random DRR: bin6 +4.71 +- 4.53, bin7 -2.33 +- 2.36 (Z +1.04, -0.99); slope effect -5.18 +- 3.39 against half the tangential excess 5.62: PASS
+  raw cross Drawx: bin6 -0.34 +- 4.74, bin7 +2.86 +- 3.38 (Z -0.07, +0.85); slope effect +3.07 +- 4.56 against half the tangential excess 5.62: PASS
+  tangential excess d7 - d6 (RC7/RC6)^s_B = 11.24 M_sun/pc^2
+
+R1 / S1 pipeline variants, M3, h 0.672 (Z_B against s_B f* 0.034 / 0.0615 at each variant's own s_hon)
+  baseline (F1 5-6 randoms)             : d6  43.19 d7  37.35; s_d -0.388 +- 0.352; Z_B +2.71 / +2.70
+  extended randoms (M3A1, 20/cluster)   : d6  42.78 d7  35.57; s_d -0.493 +- 0.297; Z_B +2.86 / +2.85
+  no random subtraction (Draw)          : d6  41.79 d7  35.04; s_d -0.471 +- 0.308; Z_B +2.83 / +2.82
+  no PSF-leakage term                   : d6  43.17 d7  37.34; s_d -0.388 +- 0.353; Z_B +2.71 / +2.70
+  equal weights                         : d6  48.15 d7  37.53; s_d -0.665 +- 0.450; Z_B +1.51 / +1.50
+  B = 1 (no boost)                      : d6  45.48 d7  39.17; s_d -0.399 +- 0.352; Z_B +2.68 / +2.67
+  boost B6, B7 = 0.9496, 0.9535: as a multiplicative factor it moves s_d by +0.011 (applied form); cancels in the grader's per-bin ratio
+
+P1 splits of M3, h 0.672 (s_d +- max(cluster jack, patch jack K20, bootstrap) within the half; Z_B at f* 0.034 / 0.0615; half-vs-half Z)
+  redshift  : z low (N 54, weight 0.73) s_d -0.092 +- 0.461 Z_B +2.71/+2.71 | z high (N 55, weight 0.27) s_d -0.869 +- 0.604 Z_B +0.79/+0.78 | diff Z +1.02
+  sky       : KiDS-N (N 52, weight 0.43) s_d +0.208 +- 0.468 Z_B +3.31/+3.31 | KiDS-S (N 57, weight 0.57) s_d -0.895 +- 0.510 Z_B +0.88/+0.87 | diff Z +1.59
+  MGAS500   : gas low (N 54, weight 0.56) s_d -0.076 +- 0.535 Z_B +2.37/+2.36 | gas high (N 55, weight 0.44) s_d -0.701 +- 0.529 Z_B +1.21/+1.21 | diff Z +0.83
+
+MUTATE
+  MU1 bins 6/7 swapped: s_d -0.388 -> +0.388: BITES
+  MU3 form-B shape injected (bin 7 x 0.699): s_d -1.343, Z_B -0.00: PASS (returns ~0)
+  --mutate full chain: s_d +0.388 +- 0.352, Z_B +4.91

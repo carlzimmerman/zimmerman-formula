@@ -1,0 +1,40 @@
+KXR1 test 2 (cached products): the record's eRASS1 x KiDS-1000 stack, M3 (top MGAS500 tercile); kappa = 1/2 FITTED; not theory closed
+M3 clusters 109; bin centres 6, 7 = 1.711, 2.488 Mpc; ln ratio 0.3745
+KA1 data h 0.672: d6 45.48 (record 43.2), d7 39.17 (record 37.4); s_d -0.399 (record -0.39)
+KA1 form B h 0.672 f* 0.034: pred7/d7 0.577 (record 0.578), p6 37.56 (record 35.9), s_B -1.354 (record -1.34)
+KA1 sigma(s_d) diagonal (1/sum W per bin) 0.324 (record 0.33)
+KA1 FAIL (sigma rule reproduced)
+
+C1 covariance of (d6, d7) and sigma(s_d), M3
+  h0672: d6 45.48 d7 39.17; s_d -0.399; sigma diag 0.324, boot 0.334, cluster jack 0.351, patch jack K12/20/30 0.352/0.311/0.289; s_hon 0.352; corr(6,7) boot +0.22, patch20 +0.30
+     per-bin sigma diag [4.29, 2.99], boot [4.71, 3.71], patch20 [5.13, 2.92]; bootstrap s_d quantiles [-1.089, -0.727, -0.398, -0.083, 0.252]
+     f* 0.034 (canonical = alt footing, one number): s_B -1.354; Z_B diag +2.95, record 0.33 +2.90, boot +2.87, hon +2.71
+     f* 0.0615 (canonical = alt footing, one number): s_B -1.351; Z_B diag +2.94, record 0.33 +2.89, boot +2.86, hon +2.70
+  h0686: d6 42.87 d7 37.65; s_d -0.347; sigma diag 0.340, boot 0.346, cluster jack 0.355, patch jack K12/20/30 0.339/0.321/0.306; s_hon 0.355; corr(6,7) boot +0.24, patch20 +0.28
+     per-bin sigma diag [4.28, 2.99], boot [4.71, 3.69], patch20 [4.72, 3.25]; bootstrap s_d quantiles [-1.044, -0.696, -0.356, -0.025, 0.347]
+     f* 0.034 (canonical = alt footing, one number): s_B -1.366; Z_B diag +2.99, record 0.33 +3.09, boot +2.94, hon +2.87
+     f* 0.0615 (canonical = alt footing, one number): s_B -1.363; Z_B diag +2.99, record 0.33 +3.08, boot +2.94, hon +2.86
+  C1 word: HONEST (s_hon 0.352 against 1.25 x 0.33 = 0.4125)
+
+N1 nulls in bins 6, 7, M3, h 0.672 (patch-jackknife K 20 errors)
+  cross Dx: bin6 +0.23 +- 5.20, bin7 +3.33 +- 3.71 (Z +0.04, +0.90); slope effect +3.19 +- 4.44 against half the tangential excess 5.89: PASS
+  random-random DRR: bin6 +4.71 +- 4.53, bin7 -2.33 +- 2.36 (Z +1.04, -0.99); slope effect -5.17 +- 3.38 against half the tangential excess 5.89: PASS
+  raw cross Drawx: bin6 -0.34 +- 4.74, bin7 +2.86 +- 3.38 (Z -0.07, +0.85); slope effect +3.07 +- 4.55 against half the tangential excess 5.89: PASS
+  tangential excess d7 - d6 (RC7/RC6)^s_B = 11.78 M_sun/pc^2
+
+R1 / S1 pipeline variants, M3, h 0.672 (Z_B against s_B f* 0.034 / 0.0615 at each variant's own s_hon)
+  baseline (F1 5-6 randoms)             : d6  45.48 d7  39.17; s_d -0.399 +- 0.352; Z_B +2.71 / +2.70
+  extended randoms (M3A1, 20/cluster)   : d6  45.05 d7  37.30; s_d -0.504 +- 0.297; Z_B +2.86 / +2.85
+  no random subtraction (Draw)          : d6  44.01 d7  36.75; s_d -0.482 +- 0.308; Z_B +2.83 / +2.82
+  no PSF-leakage term                   : d6  45.46 d7  39.16; s_d -0.399 +- 0.353; Z_B +2.71 / +2.70
+  equal weights                         : d6  50.70 d7  39.36; s_d -0.676 +- 0.450; Z_B +1.51 / +1.50
+  boost B6, B7 = 0.9496, 0.9535: as a multiplicative factor it moves s_d by +0.011 (applied form); cancels in the grader's per-bin ratio
+
+P1 splits of M3, h 0.672 (s_d +- max(cluster jack, patch jack K20, bootstrap) within the half; Z_B at f* 0.034 / 0.0615; half-vs-half Z)
+  redshift  : z low (N 54, weight 0.73) s_d -0.103 +- 0.461 Z_B +2.71/+2.71 | z high (N 55, weight 0.27) s_d -0.880 +- 0.604 Z_B +0.79/+0.78 | diff Z +1.02
+  sky       : KiDS-N (N 52, weight 0.43) s_d +0.197 +- 0.468 Z_B +3.31/+3.31 | KiDS-S (N 57, weight 0.57) s_d -0.906 +- 0.510 Z_B +0.88/+0.87 | diff Z +1.59
+  MGAS500   : gas low (N 54, weight 0.56) s_d -0.087 +- 0.535 Z_B +2.37/+2.36 | gas high (N 55, weight 0.44) s_d -0.712 +- 0.529 Z_B +1.21/+1.21 | diff Z +0.83
+
+MUTATE
+  MU1 bins 6/7 swapped: s_d -0.399 -> +0.399: BITES
+  MU3 form-B shape injected (bin 7 x 0.699): s_d -1.354, Z_B -0.00: PASS (returns ~0)
