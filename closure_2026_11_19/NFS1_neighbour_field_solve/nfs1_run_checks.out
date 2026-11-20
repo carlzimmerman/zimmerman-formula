@@ -1,0 +1,22 @@
+FROZEN_CRITERIA.md sha256 d14de2e10f1deb739a14bfadf9b05bbf976568e0f7f8832b6af99ed1b35adbe6
+AMENDMENT_A1.md sha256 11e549be39ec8feda894618b64e123f8680b8394b95e051b2a030a815a753a26
+AMENDMENT_A2.md sha256 1c86b79ba39b667dac22237ea38fccce36741e4933362e44872b8f94ad1d7c3a
+
+== SOLVER CHECKS (main grid L 8, N 256)
+  SC1 canonical: max|M/M_law - 1| 0.0335 (r 0.094-2.0 Mpc), max|DS/DS_law - 1| 0.0029 (R to 1.0)  it 10 res 9.0e-05  -> FAIL
+     M ratio samples (r, ratio): (0.09,1.000) (0.11,1.000) (0.14,1.000) (0.17,1.000) (0.21,1.000) (0.26,1.000) (0.31,1.000) (0.38,1.000) (0.47,1.000) (0.57,0.999) (0.69,0.999) (0.85,0.997) (1.03,0.995) (1.26,0.992) (1.54,0.985) (1.88,0.972)
+     DS ratio (R, ratio): (0.094,0.999) (0.147,1.000) (0.232,1.000) (0.364,1.000) (0.572,1.001) (0.899,1.003) (1.412,1.008) (2.219,1.015)
+  SC4 canonical wrong mu 2x/(1+2x): dev_M 0.3158, dev_DS 0.2888 -> FAILS SC1 as required
+  SC2 canonical: pair 0.2 Mpc, r 0.8-1.6: max|halo/total-law - 1| 0.0169; min|halo/linear - 1| 0.2966 -> PASS
+     halo/total 0.998 0.997 0.996 0.995 0.993 0.990 0.987 | halo/linear 0.703 0.703 0.703 0.702 0.701 0.699 0.697
+  SC1 alt: max|M/M_law - 1| 0.0335 (r 0.094-2.0 Mpc), max|DS/DS_law - 1| 0.0029 (R to 1.0)  it 10 res 9.0e-05  -> FAIL
+     M ratio samples (r, ratio): (0.09,1.000) (0.11,1.000) (0.14,1.000) (0.17,1.000) (0.21,1.000) (0.26,1.000) (0.31,1.000) (0.38,1.000) (0.47,1.000) (0.57,0.999) (0.69,0.999) (0.85,0.997) (1.03,0.995) (1.26,0.992) (1.54,0.985) (1.88,0.972)
+     DS ratio (R, ratio): (0.094,0.999) (0.147,1.000) (0.232,1.000) (0.364,1.000) (0.572,1.001) (0.899,1.003) (1.412,1.008) (2.219,1.015)
+  SC4 alt wrong mu 2x/(1+2x): dev_M 0.3159, dev_DS 0.2891 -> FAILS SC1 as required
+  SC2 alt: pair 0.2 Mpc, r 0.8-1.6: max|halo/total-law - 1| 0.0168; min|halo/linear - 1| 0.2964 -> PASS
+     halo/total 0.998 0.997 0.996 0.995 0.993 0.990 0.987 | halo/linear 0.704 0.703 0.703 0.702 0.701 0.699 0.697
+  SC3 (A2) Newton C1_d1: (i) max|sol-a|/max|a| 3.06e-14 -> PASS; (ii) max|a-b|/max|a| 3.13e-02 -> FAIL   (d_a +0.0019, d_b +0.0019)
+  SC3 (A2) Newton C2_N10_s11: (i) max|sol-a|/max|a| 1.12e-14 -> PASS; (ii) max|a-b|/max|a| 8.39e-02 -> FAIL   (d_a +0.0010, d_b +0.0011)
+  [stage checks wall 12 s]
+
+total wall 12 s

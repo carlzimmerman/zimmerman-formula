@@ -1,0 +1,53 @@
+=== L6 finished 20:30:47
+=== csa1_cmb.py equiv start 20:30:47
+E1 {"chi2_L6_path": 3740.1475477918084, "chi2_B6_path": 3740.1475477918084, "diff": 0.0, "pass_": true, "note": "kappa = 1/2 FITTED; X = 5.41 FITTED; not theory closed"}
+done ['equiv'] 1 s, peak RSS 0.58 GB
+=== csa1_cmb.py fit B6 start 20:30:48
+B6 {"x": [0.022552295048643672, 5.20515548352232, 0.6894433381885903, 3.122820675055764, 0.9737159829664617, 0.09786064758912866], "chi2": 3733.648609368525, "Pcut": 3577.5337407433285, "A": 156.11486862519615, "X": 5.20515548352232, "H0": 68.94433381885902, "nfev": 350} 212 s
+done ['fit', 'B6'] 212 s, peak RSS 0.68 GB
+=== csa1_cmb.py mut1 start 20:34:21
+M1 {"chi2_best": 3740.1475477936046, "chi2_X_halved": 102523.27927391767, "dchi2": 98783.13172612406, "pass_": true}
+done ['mut1'] 1 s, peak RSS 0.58 GB
+=== csa1_cmb.py hess start 20:34:22
+H1 posdef True sig [0.00011, 0.00102, 0.0042, 0.01804, 0.00368, 0.00942] sig_derived [0.41984, 0.00025, 0.25358, 0.18352, 0.24641] 45 s
+done ['hess'] 45 s, peak RSS 0.66 GB
+=== csa1_late.py predict start 20:35:08
+PREDICT chi2 BAOerr 34.53 (3.29 sigma), withCMB 18.83 (1.52 sigma); H0 67.408 +- 0.420, pull vs SH0ES 5.02; M2 dchi2 -5.3
+  LRG1 DM/rd         pull +0.46 (with CMB err +0.42)
+  LRG1 DH/rd         pull -2.10 (with CMB err -2.07)
+  LRG2 DM/rd         pull -2.05 (with CMB err -1.84)
+  LRG2 DH/rd         pull -2.21 (with CMB err -2.18)
+  LRG3+ELG1 DM/rd    pull -2.86 (with CMB err -2.43)
+  LRG3+ELG1 DH/rd    pull +0.32 (with CMB err +0.31)
+  ELG2 DM/rd         pull -1.58 (with CMB err -1.50)
+  ELG2 DH/rd         pull +0.47 (with CMB err +0.47)
+  QSO DM/rd          pull +0.28 (with CMB err +0.28)
+  QSO DH/rd          pull -0.14 (with CMB err -0.14)
+  Lya DM/rd          pull -0.42 (with CMB err -0.41)
+  Lya DH/rd          pull +0.12 (with CMB err +0.12)
+  BGS DV/rd          pull -1.62 (with CMB err -1.37)
+  B5 {"canonical": {"H0": 67.40783101172539, "sigma_H0_from_omega_m": 0.07339035829386763, "pull_SH0ES": 5.402113104014333, "chi2_PA": 3740.1571068847675, "bao_chi2_pred_BAOerr": 34.53105682585385, "bao_sigma": 3.2908115951018964}, "alt": {"H0": 67.39978899187015, "sigma_H0_from_omega_m": 0.0, "pull_SH0ES": 5.423279815509474, "chi2_PA": 3740.301053503933, "bao_chi2_pred_BAOerr": 34.28260984839666, "bao_sigma": 3.266173716470888}}
+done predict 0 s
+=== csa1_late.py late start 20:35:08
+Traceback (most recent call last):
+  File "<repo>/closure_2026_11_19/CSA1_cmb_stronghold_symmetric_audit/csa1_late.py", line 245, in <module>
+    a = sys.argv[1]; t0 = time.time(); {"predict": do_predict, "late": do_late, "mut3": do_mut3}[a](); print(f"done {a} {time.time() - t0:.0f} s", flush=True)
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<repo>/closure_2026_11_19/CSA1_cmb_stronghold_symmetric_audit/csa1_late.py", line 204, in do_late
+    print("KA2", json.dumps(ka2), flush=True)
+                 ~~~~~~~~~~^^^^^
+  File "<python>/lib/python3.13/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<python>/lib/python3.13/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "<python>/lib/python3.13/json/encoder.py", line 261, in iterencode
+    return _iterencode(o, 0)
+  File "<python>/lib/python3.13/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type bool_ is not JSON serializable
+=== csa1_late.py mut3 start 20:35:09
+M3 {"w0": -0.7, "wa": -1.0, "chi2_CPL": 0.0, "chi2_LCDM": 6.49834527184196, "dchi2": 6.49834527184196, "pass_": false}
+done mut3 2 s
+=== csa1_cmb.py fit L7A start 20:35:11
