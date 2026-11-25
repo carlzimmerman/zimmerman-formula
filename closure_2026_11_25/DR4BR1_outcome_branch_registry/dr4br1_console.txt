@@ -1,0 +1,52 @@
+DR4BR1: templates and checks for the outcome-complete Gaia DR4 wide-binary branch registry.
+a0 (law) {'canonical': 9.360324825027975e-11, 'alt': 1.1312035414413022e-10}; a0 (pipeline binning) {'canonical': 9.36e-11, 'alt': 1.13e-10}; xi floor {'canonical': 0.024281419855163956, 'alt': 0.026832267367263626}; external field 1.778e-10 m/s^2
+estimators and population built (16 s)
+  [PASS] K1 the population mirror is bit-identical to the frozen make_population (XR22's S3 control)
+         measured: identical True
+  [PASS] K3 bare law limits: Newtonian (a0 -> 1e-30) B = 1; deep, no field (y = 1e-6) B -> sqrt(1/y) to 1 %
+         measured: B_newton [0.9999999999968197, 1.0000000003782346]; B_deep / sqrt(1/y) = 1.00050
+  [PASS] K2 T_S at the canonical floor from XR22's JSON equals XR22's printed L1 values (2-3 +0.0020, 3-5 +0.0063, 20-30 +0.0599)
+         measured: 2-3: +0.0020, 3-5: +0.0063, 20-30: +0.0599
+  [PASS] K6 the QUMOND solver (read-only, N 192) reproduces D2's orientation-averaged gamma_v at 20 kAU (1.1751 / 1.2095) to 0.005
+         measured: canonical 1.1737 (D2 1.1751); alt 1.2079 (D2 1.2095)
+[canonical] observed field x = 1.8995; Newtonian y_e: nu_mono 1.28923, simple 1.24439
+[alt] observed field x = 1.5718; Newtonian y_e: nu_mono 0.99091, simple 0.96061
+QUMOND tables built: 4 x 31 y_tot x 7 angles (163 s)
+[canonical] L_qumond_mono   : gamma-hat 1.1925 +- 0.0050 (kappa 0.9947); B 5/50/95 % 1.009 / 1.142 / 1.348; clipped 0.00%
+         r_b: 2-3: +0.0191, 3-5: +0.0482, 5-7: +0.0919, 7-10: +0.1252, 10-15: +0.1452, 15-20: +0.1495, 20-30: +0.1498
+[canonical] L_qumond_simple : gamma-hat 1.1925 +- 0.0037 (kappa 1.0134); B 5/50/95 % 1.037 / 1.190 / 1.396; clipped 0.00%
+         r_b: 2-3: +0.0361, 3-5: +0.0696, 5-7: +0.1139, 7-10: +0.1469, 10-15: +0.1667, 15-20: +0.1706, 20-30: +0.1715
+[canonical] L_algebraic     : gamma-hat 1.1725 +- 0.0050 (kappa 1.0198); B 5/50/95 % 1.016 / 1.194 / 1.445; clipped 0.00%
+         r_b: 2-3: +0.0303, 3-5: +0.0738, 5-7: +0.1267, 7-10: +0.1509, 10-15: +0.1527, 15-20: +0.1529, 20-30: +0.1534
+[alt] L_qumond_mono   : gamma-hat 1.2375 +- 0.0050 (kappa 0.9957); B 5/50/95 % 1.013 / 1.177 / 1.435; clipped 0.00%
+         r_b: 2-3: +0.0244, 3-5: +0.0604, 5-7: +0.1126, 7-10: +0.1539, 10-15: +0.1798, 15-20: +0.1856, 20-30: +0.1861
+[alt] L_qumond_simple : gamma-hat 1.2325 +- 0.0025 (kappa 1.0158); B 5/50/95 % 1.044 / 1.225 / 1.481; clipped 0.00%
+         r_b: 2-3: +0.0425, 3-5: +0.0817, 5-7: +0.1336, 7-10: +0.1739, 10-15: +0.1992, 15-20: +0.2051, 20-30: +0.2062
+[alt] L_algebraic     : gamma-hat 1.2200 +- 0.0012 (kappa 1.0233); B 5/50/95 % 1.023 / 1.246 / 1.551; clipped 0.00%
+         r_b: 2-3: +0.0388, 3-5: +0.0912, 5-7: +0.1546, 7-10: +0.1861, 10-15: +0.1898, 15-20: +0.1906, 20-30: +0.1908
+  [FAIL] K5 the bare law's gamma-hat (QUMOND, nu_mono; A1) lies in [1.13, 1.23] (Arm A / CW1's region) (reported)
+         measured: canonical 1.1925 (kappa 0.9947); alt 1.2375 (kappa 0.9957)
+[canonical] chain at the floor, rebuilt phys path vs XR22's committed sepbins: max |diff| 0.00e+00
+[alt] chain at the floor, rebuilt phys path vs XR22's committed sepbins: max |diff| 0.00e+00
+[canonical] mass split, chain at floor (median M_obs 1.464 Msun), low - high r_b per bin: +0.0000, +0.0002, +0.0011, +0.0024, -0.0004, +0.0005, -0.0003
+         s_1/2: low 8.590663973930587, high 9.052597522119514 kAU
+[canonical] mass split, bare law (median M_obs 1.464 Msun), low - high r_b per bin: +0.0098, +0.0200, +0.0249, +0.0177, +0.0024, -0.0027, -0.0025
+         s_1/2: low None, high None kAU
+[alt] mass split, chain at floor (median M_obs 1.464 Msun), low - high r_b per bin: -0.0001, +0.0002, +0.0008, +0.0029, -0.0004, +0.0011, -0.0007
+         s_1/2: low 9.317795812874339, high 9.695740818054071 kAU
+[alt] mass split, bare law (median M_obs 1.464 Msun), low - high r_b per bin: +0.0122, +0.0247, +0.0302, +0.0234, +0.0035, -0.0026, -0.0036
+         s_1/2: low None, high None kAU
+[canonical] K4 synthetic from T_N (N 30,000): the rule names N in 197 of 200 draws
+[canonical] K4 synthetic from T_S (N 30,000): the rule names S in 199 of 200 draws
+[canonical] K4 synthetic from T_L (N 30,000): the rule names L in 200 of 200 draws
+[alt] K4 synthetic from T_N (N 30,000): the rule names N in 200 of 200 draws
+[alt] K4 synthetic from T_S (N 30,000): the rule names S in 200 of 200 draws
+[alt] K4 synthetic from T_L (N 30,000): the rule names L in 200 of 200 draws
+  [PASS] K4 (A1) the profile rule on synthetic data (N 30,000) names T_N, T_S(floor) and T_L as their own branch in >= 90 % of draws
+         measured: K4_canonical_N: 197; K4_canonical_S: 199; K4_canonical_L: 200; K4_alt_N: 200; K4_alt_S: 200; K4_alt_L: 200
+[canonical] power at N 8000: noise-free chi^2 separations N_vs_Sfloor 9.6, N_vs_L 112.2, Sfloor_vs_L 59.7, Sbest_vs_L 59.7
+[canonical] power at N 30000: noise-free chi^2 separations N_vs_Sfloor 35.9, N_vs_L 420.7, Sfloor_vs_L 223.8, Sbest_vs_L 223.8
+[alt] power at N 8000: noise-free chi^2 separations N_vs_Sfloor 14.2, N_vs_L 166.2, Sfloor_vs_L 89.6, Sbest_vs_L 89.6
+[alt] power at N 30000: noise-free chi^2 separations N_vs_Sfloor 53.1, N_vs_L 623.1, Sfloor_vs_L 335.8, Sbest_vs_L 335.8
+
+5/6 checks pass; load-bearing failures: 0  (209 s)
