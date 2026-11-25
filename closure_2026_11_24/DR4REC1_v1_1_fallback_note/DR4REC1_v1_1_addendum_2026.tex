@@ -1,0 +1,74 @@
+% DR4REC1 v1.1 (2026-11-24): addendum to the Gaia DR4 pre-data record. One pre-data decision; an archive note, not a result.
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Gaia DR4 Pre-Data Record, Version 1.1: the Seed-Mean Fallback Decision}}
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\sloppy
+\begin{document}
+
+{\Large\bfseries Gaia DR4 Wide Binaries: the Pre-Data Record, Version 1.1\par}
+\vspace{2pt}
+{\large Addendum: no fallback if the seed-mean sweep cannot finish\par}
+\vspace{4pt}
+Carl P. Zimmerman (Briar Creek Tech) \quad 2026-11-24 \quad Archive note, not a result.
+
+\vspace{6pt}
+\textbf{Made before the Gaia DR4 release that ESA lists for 2 December 2026. No DR4 byte existed when it was made.
+AI-assisted research programme; not peer reviewed; not reproduced by any outside group. $\kappa = 1/2$ is fitted;
+the theory is not closed; nothing here says the data favour this framework.}
+
+\section*{1. What this version adds}
+
+Version 1.0 of this record (DOI 10.5281/zenodo.24248715, 2026-11-15) holds the pre-registration, its 22 amendments,
+the owner decisions up to 2026-11-15 and the release-day tools. Its files are carried into this version unchanged.
+This version adds one file, the owner decision of 2026-11-24
+(\texttt{OWNER\_DECISION\_2026-11-24\_DR4\_SEED\_MEAN\_FALLBACK.md}), and this note. It fills the one item that
+the decision of 2026-11-15b left open in its section 4.
+
+\section*{2. The question and the answer}
+
+On release day, one entry of the systematic error $\sigma_{\rm sys}(b)$, the NSS-off entry, is measured as a
+$K = 50$ paired seed mean (owner decision 11-05c). If that sweep cannot run or does not finish, the release-day
+wrapper stops with ``NEEDS OWNER'' (exit 7) and never uses the older single-seed entry. No rule said what the
+wide-binary result is then. The owner was asked: ``If the seed-mean sweep can never finish on DR4, how should the
+wide-binary result be labelled?'' The answer, on 2026-11-24: \textbf{``Undecided, no fallback''}.
+
+\begin{itemize}
+\item $\sigma_{\rm sys}(b)$ is never computed with the single-seed entry, any other substitute, or the entry left out.
+\item While the seed-mean entry is missing, the word of the frozen D2 rows, for v3s and so for form B on wide
+  binaries, is \textbf{UNDECIDED} on each footing. The frozen pipeline's $\hat\gamma$ and $\sigma_{\rm fit}$ are
+  still reported, with no verdict word.
+\item If the sweep finishes later with the registered settings (DR4, $K = 50$, cones-literal, pipeline fit,
+  extract fallback), $\sigma_{\rm sys}(b)$ is computed then and the label follows the frozen rows. That is not a
+  departure; any other change of settings is.
+\item UNDECIDED here means the registered error could not be measured. It is not survival, not exclusion, and not a
+  result for or against the framework.
+\end{itemize}
+
+Not decided by it: whether the chain goes on past that stop to the once-only R-rule step, the final scoring step and
+the report-only step. The wrapper stops as written; no code was changed.
+
+\section*{3. Provenance}
+
+\begin{itemize}
+\item The decision file's sha256 is
+  \texttt{d2168c4fa9a589b35298506fbcfbea214e88d750e4ab33cbc020dc888c720f91}. It was committed on its own to the
+  project's local git repository as commit \texttt{824023a706} on 2026-11-24 and was \emph{not} pushed: the public
+  repository is held still by the owner until Gaia DR4. So this deposit, not the repository, is the public time
+  stamp for this decision; the date it vouches for is this version's publication date. The file's own status line
+  says ``NOT committed'': it was written before the commit and is deposited byte for byte as committed.
+\item The same day, before the deposit: the release-day wrapper's check mode exited 0 (all 30 pinned files equal
+  their pinned sha256; the pre-registration equals Amendment 22's ``after'' digest; the once-only DR4 R-rule slot
+  is unused), and its full offline DR3 rehearsal passed every step, reproducing the reference build (6,210 pairs)
+  and $\hat\gamma = 1.0750$. DR3 numbers are code-path tests and say nothing about gravity.
+\item No frozen file, scorer, wrapper or runbook was edited.
+\end{itemize}
+
+\end{document}
