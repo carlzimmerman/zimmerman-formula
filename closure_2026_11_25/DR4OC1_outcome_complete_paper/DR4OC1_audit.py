@@ -101,7 +101,8 @@ def main():
     if not mut:
         if not PDF.exists() or PDF.stat().st_mtime < TEX.stat().st_mtime:
             print("FAIL  the PDF is missing or older than the TeX"); extra += 1
-        if re.search(r"/Users/|carlzimmerman", TEX.read_text(encoding="utf-8")):
+        home = str(Path.home())
+        if "/Users/" in TEX.read_text(encoding="utf-8") or home in TEX.read_text(encoding="utf-8"):
             print("FAIL  a home path is in the TeX"); extra += 1
     n = len(E)
     if mut:
