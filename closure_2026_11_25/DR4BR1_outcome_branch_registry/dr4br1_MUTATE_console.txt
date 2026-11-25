@@ -1,7 +1,7 @@
 DR4BR1: templates and checks for the outcome-complete Gaia DR4 wide-binary branch registry.
 *** MUTATE: the bare-law template T_L is replaced by the chain's T_S(floor); K4 must FAIL ***
 a0 (law) {'canonical': 9.360324825027975e-11, 'alt': 1.1312035414413022e-10}; a0 (pipeline binning) {'canonical': 9.36e-11, 'alt': 1.13e-10}; xi floor {'canonical': 0.024281419855163956, 'alt': 0.026832267367263626}; external field 1.778e-10 m/s^2
-estimators and population built (18 s)
+estimators and population built (16 s)
   [PASS] K1 the population mirror is bit-identical to the frozen make_population (XR22's S3 control)
          measured: identical True
   [PASS] K3 bare law limits: Newtonian (a0 -> 1e-30) B = 1; deep, no field (y = 1e-6) B -> sqrt(1/y) to 1 %
@@ -12,7 +12,7 @@ estimators and population built (18 s)
          measured: canonical 1.1737 (D2 1.1751); alt 1.2079 (D2 1.2095)
 [canonical] observed field x = 1.8995; Newtonian y_e: nu_mono 1.28923, simple 1.24439
 [alt] observed field x = 1.5718; Newtonian y_e: nu_mono 0.99091, simple 0.96061
-QUMOND tables built: 4 x 31 y_tot x 7 angles (167 s)
+QUMOND tables built: 4 x 31 y_tot x 7 angles (164 s)
 [canonical] L_qumond_mono   : gamma-hat 1.1925 +- 0.0050 (kappa 0.9947); B 5/50/95 % 1.009 / 1.142 / 1.348; clipped 0.00%
          r_b: 2-3: +0.0191, 3-5: +0.0482, 5-7: +0.0919, 7-10: +0.1252, 10-15: +0.1452, 15-20: +0.1495, 20-30: +0.1498
 [canonical] L_qumond_simple : gamma-hat 1.1925 +- 0.0037 (kappa 1.0134); B 5/50/95 % 1.037 / 1.190 / 1.396; clipped 0.00%
@@ -37,17 +37,45 @@ QUMOND tables built: 4 x 31 y_tot x 7 angles (167 s)
          s_1/2: low 9.317795812874339, high 9.695740818054071 kAU
 [alt] mass split, bare law (median M_obs 1.464 Msun), low - high r_b per bin: +0.0122, +0.0247, +0.0302, +0.0234, +0.0035, -0.0026, -0.0036
          s_1/2: low None, high None kAU
-[canonical] K4 synthetic from T_N (N 30,000): the rule names N in 197 of 200 draws
-[canonical] K4 synthetic from T_S (N 30,000): the rule names S in 0 of 200 draws
-[canonical] K4 synthetic from T_L (N 30,000): the rule names L in 0 of 200 draws
-[alt] K4 synthetic from T_N (N 30,000): the rule names N in 200 of 200 draws
-[alt] K4 synthetic from T_S (N 30,000): the rule names S in 0 of 200 draws
-[alt] K4 synthetic from T_L (N 30,000): the rule names L in 0 of 200 draws
-  [FAIL] K4 (A1) the profile rule on synthetic data (N 30,000) names T_N, T_S(floor) and T_L as their own branch in >= 90 % of draws
-         measured: K4_canonical_N: 197; K4_canonical_S: 0; K4_canonical_L: 0; K4_alt_N: 200; K4_alt_S: 0; K4_alt_L: 0
-[canonical] power at N 8000: noise-free chi^2 separations N_vs_Sfloor 9.6, N_vs_L 9.6, Sfloor_vs_L 0.0, Sbest_vs_L 0.0
-[canonical] power at N 30000: noise-free chi^2 separations N_vs_Sfloor 35.9, N_vs_L 35.9, Sfloor_vs_L 0.0, Sbest_vs_L 0.0
-[alt] power at N 8000: noise-free chi^2 separations N_vs_Sfloor 14.2, N_vs_L 14.2, Sfloor_vs_L 0.0, Sbest_vs_L 0.0
-[alt] power at N 30000: noise-free chi^2 separations N_vs_Sfloor 53.1, N_vs_L 53.1, Sfloor_vs_L 0.0, Sbest_vs_L 0.0
+[canonical] N 30000: synthetic 'N' -> named N: 177, None: 23
+[canonical] N 30000: synthetic 'S' -> named None: 200
+[canonical] N 30000: synthetic 'L' -> named None: 200
+[canonical] N 30000: synthetic 'N+0.03 offset' -> named N: 180, None: 20
+[canonical] N 30000: synthetic 'chain xi 0.061 pc' -> named N: 46, None: 154
+[canonical] N 30000: synthetic 'half bare law' -> named N: 36, None: 164
+[canonical] N 8000: synthetic 'N' -> named N: 50, None: 150
+[canonical] N 8000: synthetic 'S' -> named None: 200
+[canonical] N 8000: synthetic 'L' -> named None: 200
+[canonical] N 8000: synthetic 'N+0.03 offset' -> named N: 45, None: 155
+[canonical] N 8000: synthetic 'chain xi 0.061 pc' -> named N: 3, None: 197
+[canonical] N 8000: synthetic 'half bare law' -> named N: 10, None: 190
+[alt] N 30000: synthetic 'N' -> named N: 198, None: 2
+[alt] N 30000: synthetic 'S' -> named None: 200
+[alt] N 30000: synthetic 'L' -> named None: 200
+[alt] N 30000: synthetic 'N+0.03 offset' -> named N: 198, None: 2
+[alt] N 30000: synthetic 'chain xi 0.061 pc' -> named N: 55, None: 129, S: 16
+[alt] N 30000: synthetic 'half bare law' -> named N: 41, None: 156, S: 3
+[alt] N 8000: synthetic 'N' -> named N: 98, None: 102
+[alt] N 8000: synthetic 'S' -> named None: 200
+[alt] N 8000: synthetic 'L' -> named None: 200
+[alt] N 8000: synthetic 'N+0.03 offset' -> named N: 90, None: 110
+[alt] N 8000: synthetic 'chain xi 0.061 pc' -> named N: 17, None: 183
+[alt] N 8000: synthetic 'half bare law' -> named N: 13, None: 187
+  [FAIL] K4 (A1, A3) the profile rule names T_N, T_S(floor) and T_L as their own branch in >= 90 % of 200 draws at N 30,000
+         measured: see naming_*_N30000 lines
+  [PASS] K7 (A3) a Newtonian world with a flat +0.03 offset is named BN in >= 90 % of 200 draws at N 30,000
+         measured: see naming_*_N30000_N+0.03 offset
+[canonical] power at N 8000 (offsets fitted): noise-free chi^2 separations N_vs_Sfloor 5.4, N_vs_L 5.4, Sfloor_vs_L 0.0, Sbest_vs_L 0.0
+[canonical] N 8000: mass split S per-bin z (low - high) +0.00, +0.01, +0.02, +0.05, -0.01, +0.01, -0.00
+[canonical] N 8000: mass split L per-bin z (low - high) +0.33, +0.61, +0.52, +0.31, +0.04, -0.04, -0.04
+[canonical] power at N 30000 (offsets fitted): noise-free chi^2 separations N_vs_Sfloor 20.2, N_vs_L 20.2, Sfloor_vs_L 0.0, Sbest_vs_L 0.0
+[canonical] N 30000: mass split S per-bin z (low - high) +0.00, +0.02, +0.05, +0.10, -0.01, +0.02, -0.01
+[canonical] N 30000: mass split L per-bin z (low - high) +0.64, +1.19, +1.01, +0.61, +0.08, -0.07, -0.07
+[alt] power at N 8000 (offsets fitted): noise-free chi^2 separations N_vs_Sfloor 8.3, N_vs_L 8.3, Sfloor_vs_L 0.0, Sbest_vs_L 0.0
+[alt] N 8000: mass split S per-bin z (low - high) -0.00, +0.01, +0.02, +0.06, -0.01, +0.02, -0.01
+[alt] N 8000: mass split L per-bin z (low - high) +0.41, +0.74, +0.62, +0.41, +0.06, -0.04, -0.05
+[alt] power at N 30000 (offsets fitted): noise-free chi^2 separations N_vs_Sfloor 31.1, N_vs_L 31.1, Sfloor_vs_L 0.0, Sbest_vs_L 0.0
+[alt] N 30000: mass split S per-bin z (low - high) -0.00, +0.01, +0.03, +0.11, -0.01, +0.03, -0.02
+[alt] N 30000: mass split L per-bin z (low - high) +0.79, +1.43, +1.19, +0.79, +0.12, -0.07, -0.10
 
-4/6 checks pass; load-bearing failures: 1  (216 s)
+5/7 checks pass; load-bearing failures: 1  (243 s)

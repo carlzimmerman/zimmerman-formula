@@ -11,7 +11,7 @@ estimators and population built (16 s)
          measured: canonical 1.1737 (D2 1.1751); alt 1.2079 (D2 1.2095)
 [canonical] observed field x = 1.8995; Newtonian y_e: nu_mono 1.28923, simple 1.24439
 [alt] observed field x = 1.5718; Newtonian y_e: nu_mono 0.99091, simple 0.96061
-QUMOND tables built: 4 x 31 y_tot x 7 angles (163 s)
+QUMOND tables built: 4 x 31 y_tot x 7 angles (161 s)
 [canonical] L_qumond_mono   : gamma-hat 1.1925 +- 0.0050 (kappa 0.9947); B 5/50/95 % 1.009 / 1.142 / 1.348; clipped 0.00%
          r_b: 2-3: +0.0191, 3-5: +0.0482, 5-7: +0.0919, 7-10: +0.1252, 10-15: +0.1452, 15-20: +0.1495, 20-30: +0.1498
 [canonical] L_qumond_simple : gamma-hat 1.1925 +- 0.0037 (kappa 1.0134); B 5/50/95 % 1.037 / 1.190 / 1.396; clipped 0.00%
@@ -36,17 +36,45 @@ QUMOND tables built: 4 x 31 y_tot x 7 angles (163 s)
          s_1/2: low 9.317795812874339, high 9.695740818054071 kAU
 [alt] mass split, bare law (median M_obs 1.464 Msun), low - high r_b per bin: +0.0122, +0.0247, +0.0302, +0.0234, +0.0035, -0.0026, -0.0036
          s_1/2: low None, high None kAU
-[canonical] K4 synthetic from T_N (N 30,000): the rule names N in 197 of 200 draws
-[canonical] K4 synthetic from T_S (N 30,000): the rule names S in 199 of 200 draws
-[canonical] K4 synthetic from T_L (N 30,000): the rule names L in 200 of 200 draws
-[alt] K4 synthetic from T_N (N 30,000): the rule names N in 200 of 200 draws
-[alt] K4 synthetic from T_S (N 30,000): the rule names S in 200 of 200 draws
-[alt] K4 synthetic from T_L (N 30,000): the rule names L in 200 of 200 draws
-  [PASS] K4 (A1) the profile rule on synthetic data (N 30,000) names T_N, T_S(floor) and T_L as their own branch in >= 90 % of draws
-         measured: K4_canonical_N: 197; K4_canonical_S: 199; K4_canonical_L: 200; K4_alt_N: 200; K4_alt_S: 200; K4_alt_L: 200
-[canonical] power at N 8000: noise-free chi^2 separations N_vs_Sfloor 9.6, N_vs_L 112.2, Sfloor_vs_L 59.7, Sbest_vs_L 59.7
-[canonical] power at N 30000: noise-free chi^2 separations N_vs_Sfloor 35.9, N_vs_L 420.7, Sfloor_vs_L 223.8, Sbest_vs_L 223.8
-[alt] power at N 8000: noise-free chi^2 separations N_vs_Sfloor 14.2, N_vs_L 166.2, Sfloor_vs_L 89.6, Sbest_vs_L 89.6
-[alt] power at N 30000: noise-free chi^2 separations N_vs_Sfloor 53.1, N_vs_L 623.1, Sfloor_vs_L 335.8, Sbest_vs_L 335.8
+[canonical] N 30000: synthetic 'N' -> named N: 177, None: 23
+[canonical] N 30000: synthetic 'S' -> named None: 21, S: 179
+[canonical] N 30000: synthetic 'L' -> named L: 200
+[canonical] N 30000: synthetic 'N+0.03 offset' -> named N: 180, None: 20
+[canonical] N 30000: synthetic 'chain xi 0.061 pc' -> named N: 46, None: 108, S: 46
+[canonical] N 30000: synthetic 'half bare law' -> named L: 1, None: 20, S: 179
+[canonical] N 8000: synthetic 'N' -> named N: 50, None: 150
+[canonical] N 8000: synthetic 'S' -> named None: 180, S: 20
+[canonical] N 8000: synthetic 'L' -> named L: 172, None: 28
+[canonical] N 8000: synthetic 'N+0.03 offset' -> named N: 45, None: 155
+[canonical] N 8000: synthetic 'chain xi 0.061 pc' -> named N: 3, None: 193, S: 4
+[canonical] N 8000: synthetic 'half bare law' -> named L: 2, None: 194, S: 4
+[alt] N 30000: synthetic 'N' -> named N: 198, None: 2
+[alt] N 30000: synthetic 'S' -> named S: 200
+[alt] N 30000: synthetic 'L' -> named L: 200
+[alt] N 30000: synthetic 'N+0.03 offset' -> named N: 198, None: 2
+[alt] N 30000: synthetic 'chain xi 0.061 pc' -> named N: 55, None: 57, S: 88
+[alt] N 30000: synthetic 'half bare law' -> named L: 1, None: 11, S: 188
+[alt] N 8000: synthetic 'N' -> named N: 98, None: 102
+[alt] N 8000: synthetic 'S' -> named None: 107, S: 93
+[alt] N 8000: synthetic 'L' -> named L: 194, None: 6
+[alt] N 8000: synthetic 'N+0.03 offset' -> named N: 90, None: 109, S: 1
+[alt] N 8000: synthetic 'chain xi 0.061 pc' -> named N: 17, None: 173, S: 10
+[alt] N 8000: synthetic 'half bare law' -> named L: 4, None: 142, S: 54
+  [FAIL] K4 (A1, A3) the profile rule names T_N, T_S(floor) and T_L as their own branch in >= 90 % of 200 draws at N 30,000
+         measured: see naming_*_N30000 lines
+  [PASS] K7 (A3) a Newtonian world with a flat +0.03 offset is named BN in >= 90 % of 200 draws at N 30,000
+         measured: see naming_*_N30000_N+0.03 offset
+[canonical] power at N 8000 (offsets fitted): noise-free chi^2 separations N_vs_Sfloor 5.4, N_vs_L 42.8, Sfloor_vs_L 15.8, Sbest_vs_L 15.8
+[canonical] N 8000: mass split S per-bin z (low - high) +0.00, +0.01, +0.02, +0.05, -0.01, +0.01, -0.00
+[canonical] N 8000: mass split L per-bin z (low - high) +0.33, +0.61, +0.52, +0.31, +0.04, -0.04, -0.04
+[canonical] power at N 30000 (offsets fitted): noise-free chi^2 separations N_vs_Sfloor 20.2, N_vs_L 160.7, Sfloor_vs_L 59.2, Sbest_vs_L 59.2
+[canonical] N 30000: mass split S per-bin z (low - high) +0.00, +0.02, +0.05, +0.10, -0.01, +0.02, -0.01
+[canonical] N 30000: mass split L per-bin z (low - high) +0.64, +1.19, +1.01, +0.61, +0.08, -0.07, -0.07
+[alt] power at N 8000 (offsets fitted): noise-free chi^2 separations N_vs_Sfloor 8.3, N_vs_L 75.2, Sfloor_vs_L 27.9, Sbest_vs_L 27.9
+[alt] N 8000: mass split S per-bin z (low - high) -0.00, +0.01, +0.02, +0.06, -0.01, +0.02, -0.01
+[alt] N 8000: mass split L per-bin z (low - high) +0.41, +0.74, +0.62, +0.41, +0.06, -0.04, -0.05
+[alt] power at N 30000 (offsets fitted): noise-free chi^2 separations N_vs_Sfloor 31.1, N_vs_L 282.0, Sfloor_vs_L 104.7, Sbest_vs_L 104.7
+[alt] N 30000: mass split S per-bin z (low - high) -0.00, +0.01, +0.03, +0.11, -0.01, +0.03, -0.02
+[alt] N 30000: mass split L per-bin z (low - high) +0.79, +1.43, +1.19, +0.79, +0.12, -0.07, -0.10
 
-5/6 checks pass; load-bearing failures: 0  (209 s)
+5/7 checks pass; load-bearing failures: 1  (238 s)

@@ -290,56 +290,85 @@ def main():
     def T_L(f):
         return tmpl_S(f, min(TS[f])) if MUTATE else np.array([r["ratio"] for r in TL[f]])
 
+    CMAX = 0.05   # A3 (b): one free additive constant per template, |c| <= 0.05 (the kappa window's reach)
+
+    def chi2_off(rb, T, sb):
+        w = 1.0 / sb ** 2
+        c = float(np.clip(np.sum(w * (rb - T)) / np.sum(w), -CMAX, CMAX))
+        return float(np.sum(((rb - T - c) / sb) ** 2)), c
+
+    XS = np.exp(np.linspace(np.log(min(TS["canonical"])), np.log(max(TS["canonical"])), 400))
+
     def profile_rule(f, rb, sb):
-        c = {}
-        c["N"] = float(np.sum((rb / sb) ** 2))
+        """A3: offsets fitted; order BS -> BN -> BL (DR4BR1.lean `rule`); dof reduced by one per offset"""
         xs = np.exp(np.linspace(np.log(min(TS[f])), np.log(max(TS[f])), 400))
-        cs = [float(np.sum(((rb - tmpl_S(f, x)) / sb) ** 2)) for x in xs]
-        k = int(np.argmin(cs)); c["S"], xi_hat = cs[k], float(xs[k])
-        c["L"] = float(np.sum(((rb - T_L(f)) / sb) ** 2))
-        c["Sfloor"] = cs[0]
+        c, off = {}, {}
+        c["N"], off["N"] = chi2_off(rb, np.zeros_like(rb), sb)
+        cs = [chi2_off(rb, tmpl_S(f, x), sb) for x in xs]
+        k = int(np.argmin([v[0] for v in cs]))
+        c["S"], off["S"], xi_hat = cs[k][0], cs[k][1], float(xs[k])
+        c["Sfloor"] = cs[0][0]
+        c["L"], off["L"] = chi2_off(rb, T_L(f), sb)
         nb = len(rb)
-        p = dict(N=chi2dist.sf(c["N"], nb), S=chi2dist.sf(c["S"], nb - 1), L=chi2dist.sf(c["L"], nb))
-        # A1 (c): BN needs T_L and T_S(floor) both worse than T_N by 9; the chain's xi lower bound is reported with it
-        if c["L"] - c["N"] >= 9 and c["Sfloor"] - c["N"] >= 9:
-            pref = "N"
-        elif c["S"] <= c["N"] - 9 and c["S"] <= c["L"] - 9:
+        p = dict(N=chi2dist.sf(c["N"], nb - 1), S=chi2dist.sf(c["S"], nb - 2), L=chi2dist.sf(c["L"], nb - 1))
+        if c["S"] <= c["N"] - 9 and c["S"] <= c["L"] - 9:
             pref = "S"
+        elif c["L"] - c["N"] >= 9 and c["Sfloor"] - c["N"] >= 9:
+            pref = "N"
         elif c["L"] <= c["N"] - 9 and c["L"] <= c["S"] - 9:
             pref = "L"
         else:
             pref = None
-        ok_xi = [x for x, v in zip(xs, cs) if v - c["N"] <= 4]
-        return dict(chi2=c, p=p, xi_hat=xi_hat, preferred=pref, xi_lower=(min(ok_xi) if ok_xi else None),
+        ok_xi = [x for x, v in zip(xs, cs) if v[0] - c["N"] <= 4]
+        return dict(chi2=c, offsets=off, p=p, xi_hat=xi_hat, preferred=pref, xi_lower=(min(ok_xi) if ok_xi else None),
                     rejected=[X for X in p if p[X] < 0.0027])
 
-    K4ok = True
+    K4ok, K7ok = True, True
     rngk = np.random.default_rng(20261125)
     for f in FOOTS:
-        sb = sig_at(f, 30000)
-        for name, T in (("N", np.zeros(len(sb))), ("S", tmpl_S(f, min(TS[f]))), ("L", T_L(f))):
-            wins = 0
-            for _ in range(200):
-                res = profile_rule(f, T + sb * rngk.standard_normal(len(sb)), sb)
-                wins += res["preferred"] == name
-            P(f"[{f}] K4 synthetic from T_{name} (N 30,000): the rule names {name} in {wins} of 200 draws")
-            OUT["numbers"][f"K4_{f}_{name}"] = wins
-            K4ok &= wins >= 180
-    check("K4 (A1) the profile rule on synthetic data (N 30,000) names T_N, T_S(floor) and T_L as their own branch in >= 90 % of draws",
-          "; ".join(f"{k}: {v}" for k, v in OUT["numbers"].items() if k.startswith("K4_")), K4ok)
+        for N in (30000, 8000):
+            sb = sig_at(f, N)
+            cases = [("N", "N", np.zeros(len(sb))), ("S", "S", tmpl_S(f, min(TS[f]))), ("L", "L", T_L(f)),
+                     ("N+0.03 offset", "N", np.full(len(sb), 0.03)), ("chain xi 0.061 pc", "S", tmpl_S(f, 0.061)),
+                     ("half bare law", None, 0.5 * T_L(f))]
+            for label, want, T in cases:
+                names = {}
+                for _ in range(200):
+                    res = profile_rule(f, T + sb * rngk.standard_normal(len(sb)), sb)
+                    names[res["preferred"]] = names.get(res["preferred"], 0) + 1
+                wins = names.get(want, 0) if want else None
+                P(f"[{f}] N {N}: synthetic '{label}' -> named " + ", ".join(f"{k}: {v}" for k, v in sorted(names.items(), key=lambda kv: str(kv[0]))))
+                OUT["numbers"][f"naming_{f}_N{N}_{label}"] = {str(k): v for k, v in names.items()}
+                if N == 30000 and label in ("N", "S", "L"):
+                    K4ok &= wins >= 180
+                if N == 30000 and label == "N+0.03 offset":
+                    K7ok &= wins >= 180
+    check("K4 (A1, A3) the profile rule names T_N, T_S(floor) and T_L as their own branch in >= 90 % of 200 draws at N 30,000",
+          "see naming_*_N30000 lines", K4ok)
+    check("K7 (A3) a Newtonian world with a flat +0.03 offset is named BN in >= 90 % of 200 draws at N 30,000",
+          "see naming_*_N30000_N+0.03 offset", K7ok)
 
     for f in FOOTS:
         for N in (8000, 30000):
             sb = sig_at(f, N)
             TN, TSf, TLf = np.zeros(len(sb)), tmpl_S(f, min(TS[f])), T_L(f)
-            d = dict(N_vs_Sfloor=float(np.sum(((TN - TSf) / sb) ** 2)), N_vs_L=float(np.sum(((TN - TLf) / sb) ** 2)),
-                     Sfloor_vs_L=float(np.sum(((TSf - TLf) / sb) ** 2)))
-            # the chain at its best xi against T_L (the hardest pair to separate)
+            d = dict(N_vs_Sfloor=chi2_off(TSf, TN, sb)[0], N_vs_L=chi2_off(TLf, TN, sb)[0], Sfloor_vs_L=chi2_off(TLf, TSf, sb)[0])
             xs = np.exp(np.linspace(np.log(min(TS[f])), np.log(max(TS[f])), 400))
-            d["Sbest_vs_L"] = float(min(np.sum(((tmpl_S(f, x) - TLf) / sb) ** 2) for x in xs))
+            d["Sbest_vs_L"] = float(min(chi2_off(TLf, tmpl_S(f, x), sb)[0] for x in xs))
             OUT["numbers"][f"power_{f}_N{N}"] = d
-            P(f"[{f}] power at N {N}: noise-free chi^2 separations " + ", ".join(f"{k} {v:.1f}" for k, v in d.items()))
+            P(f"[{f}] power at N {N} (offsets fitted): noise-free chi^2 separations " + ", ".join(f"{k} {v:.1f}" for k, v in d.items()))
+            for br in ("S", "L"):
+                m = OUT["numbers"][f"mass_split_{f}_{br}"]
+                fr = [r["frac"] for r in TL[f]]; n_ = [r["n"] for r in TL[f]]
+                sN = [m["sig_xr"][b] * math.sqrt(n_[b] / max(fr[b] * N, 1.0)) for b in range(len(fr))]
+                z = [m["diff"][b] / sN[b] for b in range(len(fr))]
+                OUT["numbers"][f"mass_split_z_{f}_{br}_N{N}"] = z
+                P(f"[{f}] N {N}: mass split {br} per-bin z (low - high) " + ", ".join(f"{v:+.2f}" for v in z))
 
+    OUT["numbers"]["templates"] = {f: dict(T_S={f"{x:.6g}": [r["ratio"] for r in TS[f][x]] for x in TS[f]},
+                                           T_L=[r["ratio"] for r in TL[f]],
+                                           sig_ref=[r["sig_med"] for r in TL[f]], n_ref=[r["n"] for r in TL[f]],
+                                           frac_ref=[r["frac"] for r in TL[f]]) for f in FOOTS}
     OUT["numbers"]["T_L"] = TL
     OUT["numbers"]["median_M_obs"] = medM
     OUT["checks"] = CHECKS
