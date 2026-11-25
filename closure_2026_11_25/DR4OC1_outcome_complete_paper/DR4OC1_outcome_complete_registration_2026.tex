@@ -1,0 +1,144 @@
+% DR4OC1 (2026-11-25): the outcome-complete pre-registration for Gaia DR4. A time stamp, not a result.
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Every Way It Can Land: an Outcome-Complete Pre-Registration for Gaia DR4}}
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\sloppy
+\begin{document}
+\begin{center}
+{\Large\bfseries Every Way It Can Land:\\ an Outcome-Complete Pre-Registration for Gaia DR4\\ Wide Binaries and the Milky Way}\\[6pt]
+{\small Carl P. Zimmerman, Briar Creek Tech. 2026-11-25.\\
+Made before the Gaia DR4 release that ESA lists for 2 December 2026. No DR4 byte existed when it was made.\\
+Companion records: the Gaia DR4 pre-data record, DOI 10.5281/zenodo.24248715 (version 1.1, DOI 10.5281/zenodo.24517096).\\
+$\kappa=\tfrac12$ is fitted. The theory is not closed. Nothing here says the data favour this framework.}
+\end{center}
+
+\begin{abstract}\noindent
+This note is a time stamp, not a result. Before the Gaia DR4 data exist, it assigns one named theory to every outcome the
+registered wide-binary scoring can print, and registers for each theory a test the headline number does not already fix:
+the shape of the velocity boost against separation. Whatever the sky shows, the theory that would be taken forward and the
+test that could kill it are already dated. The adopted theory (form B) predicts Newtonian wide binaries, as LambdaCDM does,
+so on wide binaries DR4 can count against it and cannot confirm it. The other branches are registered successors, not second
+chances: each is dead if its own separation profile is rejected. We also state what the test cannot do: at DR4's expected
+size it can recognise the bare $a_0$ law, and it mostly cannot tell form B from the filtered law the record's derivation
+chain produced. The note carries two decisions of 2026-11-24: form B's sealed Milky Way rotation-curve predictions, the one
+Gaia ground where form B and LambdaCDM differ, and the error rule if a release-day computation cannot finish.
+AI-assisted research programme; not peer reviewed; not reproduced by any outside group.
+\end{abstract}
+
+\section{Why every outcome is registered, and why that is not hedging}
+A theory that predicts every outcome predicts nothing. This note does something narrower. The scoring of DR4 was frozen
+before the data: a pre-registration of 2026-07-16 with 22 amendments, fork rows of 2026-10-22, owner decisions of 2026-11-05
+to 2026-11-24, and a release-day scorer that prints one label per footing. None of that changes here, and form B stays the
+only headline.
+
+What is added is a map from each outcome to the theory the record would take forward, with that theory's own kill test. The
+rule that keeps it honest: \textbf{a branch counts only through its follow-on test}. If its own separation profile is
+rejected, the branch is dead whatever the headline number says. A branch name is never a verdict and never a success for the
+framework. Every non-null outcome names one of the record's theories; this rule is what stops that being read as a win.
+
+\section{The branches}
+Each footing (the two values of the acceleration scale, $a_0 = 9.36\times10^{-11}$ and $1.13\times10^{-10}$ m\,s$^{-2}$) is
+read alone. $\hat\gamma$ is the frozen pipeline's pooled estimate; the derivation chain's law has a ceiling of 1.0725
+(canonical) / 1.0900 (alt) and a falsification line of 1.157 / 1.174 (Amendment 14).
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{0.16\linewidth}>{\raggedright}p{0.25\linewidth}>{\raggedright}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}}
+\toprule
+Branch & Theory & $\hat\gamma$ it predicts (canonical / alt) & Dead if\\
+\midrule
+BN & form B, screened: Newtonian & 1.000 & its flat template is rejected\\
+BS & the chain's filtered law at the $\xi$ read from the data & up to 1.0725 / 1.0900 & its template is rejected, or $\xi$ falls below its Solar-System floor\\
+BL & the bare $a_0$ law with the Galactic field & 1.1875--1.1950 / 1.2375--1.2425 & its template is rejected\\
+BM & none: the record's gap & between the chain's ceiling and its falsification line, profile unresolved & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A sub-Newtonian result names nothing. A result in the frozen guard zone ($\hat\gamma>1.23$, no verdict for any reading) can
+name only BL, and only if the profile prefers it and the non-single-star-free rung shows no contamination. If the two
+footings land in different branches, the result is reported as a split.
+
+\section{The follow-on test}
+Amendment 14(c) registered a separation-resolved statistic: in projected-separation bins of 2, 3, 5, 7, 10, 15, 20, 30 kAU,
+$r_b$ is the median scaled velocity of the DR4 pairs over that of the frozen Newtonian model population, minus one. Three
+templates are fixed now, all through the frozen pipeline's own population and estimator:
+\begin{itemize}
+\item \textbf{Newton (form B):} $r_b=0$.
+\item \textbf{The chain's law}, from the committed lane XR22 at each $\xi$. At the canonical floor: $+0.0020$ in the 2--3 kAU
+bin rising to $+0.0599$ at 20--30 kAU.
+\item \textbf{The bare law}, computed for this note with the record's two-body QUMOND field solver, the pre-registration's
+kernel $\nu(y)=1/(1-e^{-\sqrt y})$ and the Galactic field converted from observed to Newtonian: canonical $+0.0191$ at
+2--3 kAU, $+0.0482$ at 3--5 kAU, rising to $+0.1498$ at 20--30 kAU. Through the frozen estimator it gives $\hat\gamma =
+1.1925$ (canonical) and $1.2375$ (alt). An independent check with its own code reproduced both, and found solver-resolution
+and equal-mass systematics of about $0.005$, which set the brackets in the table.
+\end{itemize}
+
+\textbf{The rule.} Each template is fitted with one free additive constant (at most 0.05, the reach of the frozen
+normalisation window), so the rule compares shapes, not levels. The chain is named if it beats both others by
+$\Delta\chi^2 \ge 9$; else Newton, if the bare law and the chain at its floor are both worse by 9; else the bare law, if it
+beats both by 9; else nothing. The named branch must be compatible with $\hat\gamma$'s frozen label, or the result is a split.
+A boost is named only if the non-single-star-free rung leaves the 20--30 kAU bin within one sigma, because hidden triples also
+raise wide-separation velocities.
+
+\textbf{What it can do at DR4's size.} With errors scaled to DR4's expected sample of about 8,000 pairs (canonical footing),
+synthetic data drawn from the bare law are named BL in 172 of 200 draws; from Newton, BN in 50; from the chain at its floor,
+BS in 20; the rest are unresolved. The noise-free separations are $\Delta\chi^2$ = 42.8 (Newton against the bare law), 15.8
+(the chain at its floor against the bare law) and 5.4 (Newton against the chain at its floor). At 30,000 pairs the frozen
+naming check falls just short on the canonical footing: Newton is named BN in 177 and the chain's floor BS in 179 of 200
+draws, against a bar of 180; the bar is not moved.
+
+\textbf{Mass.} The bare law boosts low-mass pairs more than high-mass pairs at 3--10 kAU; the chain's onset does not depend on
+mass. The difference is small: per-bin significance at most 0.61 at 8,000 pairs and 1.19 at 30,000 (canonical). It is
+registered, and DR4 alone will not see it.
+
+\section{The Milky Way}
+Form B and LambdaCDM differ in Gaia data only in the Milky Way. On 2026-11-24 the owner sealed form B's rows: its in-plane
+rotation curve is the law's curve on the census baryons (lane CFG553, sealed 2026-10-10), scored against an NFW halo fitted
+to Gaia DR3; its vertical rows can only exclude it. Separating form B from that NFW needs about 2.5 km/s at 60 kpc (form B
+178.1, NFW 166.5 km/s, canonical). Stated before the data: on Gaia DR3 giants the 15--27.5 kpc slope already sits at
+$Z=-3.63$ / $-3.90$ against form B's line, while Cepheids point the other way. The Milky Way's external field adds a
+direction-dependent dipole of up to 3.44\% in the circular speed at 60 kpc that averages to zero over directions.
+
+\section{If a release-day computation cannot finish}
+On 2026-11-24 the owner ruled that if the seed-mean sweep that measures one entry of the systematic error cannot finish on
+DR4, no substitute is used: the wide-binary label on each footing is UNDECIDED, with $\hat\gamma$ still reported.
+
+\section{Stated against interest}
+\begin{itemize}
+\item On wide binaries form B cannot win against LambdaCDM: both predict Newton. A Newtonian sky is survival only, and form
+B's wide-binary follow-on test is plain Newtonian gravity's; its own content is the Milky Way seal.
+\item At DR4's size the follow-on test mostly cannot separate form B from the chain's law. A flat profile only bounds the
+chain's $\xi$ from below. Because $\xi$ is free, the chain's template also absorbs intermediate rises: half the bare law's
+amplitude is named BS in 179 of 200 draws at 30,000 pairs.
+\item The bare law's $\hat\gamma$ sits about 0.011 above the top of Arm A's registered band (1.1814 / 1.2267), although
+Amendment 10 found its QUMOND and AQUAL readings within 0.005. Recorded, not repaired.
+\item On the alt footing the bare law's 1.2375 lies above the frozen guard edge 1.23, where every reading is no verdict. The
+guard-zone naming rule was written right after this was found; it names a branch, never a verdict.
+\item The bare law fails the Cassini bound by a factor of 4--5 (Amendment 11). If DR4 names BL, the record has no
+Solar-System completion for it.
+\item Errors made while building this registry and corrected before the data, each failing run kept: the Galactic field was
+first fed into the law as a Newtonian field (it is observed), which gave the bare law 1.1050 / 1.1200; the profile rule as
+first written could not name Newton, and as next written named Newton where the chain fitted better (the lane's Lean
+certificate exhibits the overlap); the profile first had no free normalisation, so a 6\% mass-scale error would have killed
+form B; the external field's effect on the Milky Way curve was first stated as at most 0.6\% (it is a dipole of up to 3.44\%).
+\end{itemize}
+
+\section{Provenance}
+Lanes: \texttt{closure\_2026\_11\_25/DR4BR1\_outcome\_branch\_registry} (criteria committed alone before any code, amendments
+A1--A3, checks, mutation twin, Lean certificate, release-day naming tool),
+\texttt{closure\_2026\_11\_24/MWB1\_milky\_way\_dr4\_scorer}, and the decisions \texttt{OWNER\_DECISION\_2026-11-24} and
+\texttt{-24b} in \texttt{prep\_2026/gaia\_dr4\_prep}. Every file is in the archive deposited with this note, with its
+sha256 and the local commit that holds it. The project repository is held still until DR4; this deposit is the public time
+stamp.
+
+\end{document}
