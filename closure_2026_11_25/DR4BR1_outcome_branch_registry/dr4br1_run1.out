@@ -1,0 +1,39 @@
+DR4BR1: templates and checks for the outcome-complete Gaia DR4 wide-binary branch registry.
+a0 (law) {'canonical': 9.360324825027975e-11, 'alt': 1.1312035414413022e-10}; a0 (pipeline binning) {'canonical': 9.36e-11, 'alt': 1.13e-10}; xi floor {'canonical': 0.024281419855163956, 'alt': 0.026832267367263626}; external field 1.778e-10 m/s^2
+estimators and population built (16 s)
+  [PASS] K1 the population mirror is bit-identical to the frozen make_population (XR22's S3 control)
+         measured: identical True
+  [PASS] K3 bare law limits: Newtonian (a0 -> 1e-30) B = 1; deep, no field (y = 1e-6) B -> sqrt(1/y) to 1 %
+         measured: B_newton [0.9999999999968197, 1.0000000003782346]; B_deep / sqrt(1/y) = 1.00050
+  [PASS] K2 T_S at the canonical floor from XR22's JSON equals XR22's printed L1 values (2-3 +0.0020, 3-5 +0.0063, 20-30 +0.0599)
+         measured: 2-3: +0.0020, 3-5: +0.0063, 20-30: +0.0599
+[canonical] bare law: gamma-hat 1.1050 +- 0.0025 (kappa 1.0276); B quantiles 5/50/95 % 1.016 / 1.154 / 1.320
+[canonical] T_L r_b per bin: 2-3: +0.0282, 3-5: +0.0647, 5-7: +0.1005, 7-10: +0.1079, 10-15: +0.1063, 15-20: +0.1071, 20-30: +0.1074
+[alt] bare law: gamma-hat 1.1200 +- 0.0037 (kappa 1.0367); B quantiles 5/50/95 % 1.023 / 1.191 / 1.381
+[alt] T_L r_b per bin: 2-3: +0.0361, 3-5: +0.0794, 5-7: +0.1205, 7-10: +0.1295, 10-15: +0.1278, 15-20: +0.1282, 20-30: +0.1281
+  [FAIL] K5 the bare law's gamma-hat lies in [1.13, 1.23] (Arm A / CW1's region) (reported)
+         measured: canonical 1.1050 (kappa 1.0276); alt 1.1200 (kappa 1.0367)
+[canonical] chain at the floor, rebuilt phys path vs XR22's committed sepbins: max |diff| 0.00e+00
+[alt] chain at the floor, rebuilt phys path vs XR22's committed sepbins: max |diff| 0.00e+00
+[canonical] mass split, chain at floor (median M_obs 1.464 Msun), low - high r_b per bin: +0.0000, +0.0002, +0.0011, +0.0024, -0.0004, +0.0005, -0.0003
+         s_1/2: low 8.590663973930587, high 9.052597522119514 kAU
+[canonical] mass split, bare law (median M_obs 1.464 Msun), low - high r_b per bin: +0.0139, +0.0220, +0.0125, +0.0003, +0.0003, -0.0000, -0.0026
+         s_1/2: low None, high None kAU
+[alt] mass split, chain at floor (median M_obs 1.464 Msun), low - high r_b per bin: -0.0001, +0.0002, +0.0008, +0.0029, -0.0004, +0.0011, -0.0007
+         s_1/2: low 9.317795812874339, high 9.695740818054071 kAU
+[alt] mass split, bare law (median M_obs 1.464 Msun), low - high r_b per bin: +0.0169, +0.0255, +0.0136, +0.0004, +0.0002, -0.0002, -0.0034
+         s_1/2: low None, high None kAU
+[canonical] K4 synthetic from T_N (N 30,000): the rule names N in 0 of 200 draws
+[canonical] K4 synthetic from T_S (N 30,000): the rule names S in 199 of 200 draws
+[canonical] K4 synthetic from T_L (N 30,000): the rule names L in 200 of 200 draws
+[alt] K4 synthetic from T_N (N 30,000): the rule names N in 0 of 200 draws
+[alt] K4 synthetic from T_S (N 30,000): the rule names S in 200 of 200 draws
+[alt] K4 synthetic from T_L (N 30,000): the rule names L in 200 of 200 draws
+  [FAIL] K4 the profile rule on synthetic data (N 30,000) names T_N and T_L as their own branch in >= 90 % of draws
+         measured: K4_canonical_N: 0; K4_canonical_S: 199; K4_canonical_L: 200; K4_alt_N: 0; K4_alt_S: 200; K4_alt_L: 200
+[canonical] power at N 8000: noise-free chi^2 separations N_vs_Sfloor 10.3, N_vs_L 90.2, Sfloor_vs_L 47.9, Sbest_vs_L 47.9
+[canonical] power at N 30000: noise-free chi^2 separations N_vs_Sfloor 38.4, N_vs_L 338.2, Sfloor_vs_L 179.8, Sbest_vs_L 179.8
+[alt] power at N 8000: noise-free chi^2 separations N_vs_Sfloor 15.6, N_vs_L 124.8, Sfloor_vs_L 66.0, Sbest_vs_L 66.0
+[alt] power at N 30000: noise-free chi^2 separations N_vs_Sfloor 58.7, N_vs_L 467.9, Sfloor_vs_L 247.4, Sbest_vs_L 247.4
+
+3/5 checks pass; load-bearing failures: 1  (33 s)
