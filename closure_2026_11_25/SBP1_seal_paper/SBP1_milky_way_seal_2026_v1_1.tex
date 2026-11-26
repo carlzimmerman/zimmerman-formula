@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+
+\title{How Fast Does the Milky Way Spin Far From Its Centre?\\[0.3em]
+\large A prediction, sealed before Gaia's fourth data release, and how we will check it}
+\author{Carl P. Zimmerman\\ \small Briar Creek Tech}
+\date{Version 1.1, 25 November 2026 \quad (Gaia DR4 is due 2 December 2026)}
+
+\begin{document}
+\maketitle
+
+\section*{In one paragraph}
+Stars far from the centre of our Galaxy orbit faster than the visible matter alone can explain. The standard
+explanation is an invisible halo of dark matter. Our framework instead uses a single acceleration law, tied to the
+dark energy of the Universe, with one fitted constant ($\kappa = 1/2$). The two ideas predict slightly different
+rotation speeds for the Milky Way. The European Space Agency's Gaia mission releases its fourth catalogue (DR4) on
+2 December 2026. This note fixes in public, before that release, exactly what our framework predicts, how the
+prediction will be scored, which measurements count, and what result would count against us. It also records that
+we rebuilt a published Gaia DR3 rotation curve from the authors' own star catalogue, so that we can build the DR4
+curve ourselves with a method checked in advance. And it says plainly that the existing DR3 data already lean
+against our prediction in the outer slope. Version 1.1 adds a head-to-head on DR3 (section 3a): a halo fitted to the
+data beats our law, while a halo predicted in advance roughly ties it.
+
+\section*{1. Why the Milky Way, and not wide binary stars}
+Gaia DR4 will also measure thousands of wide pairs of stars. These cannot separate our framework from the standard
+dark-matter picture: in the form we now use (``form B''), our law is screened at those scales, so both pictures
+predict ordinary Newtonian orbits. A Newtonian result would leave both standing. The rotation of the Galaxy as a
+whole is different. There, our law and a dark-matter halo predict different shapes for the rotation curve, the speed
+of circular orbits at each distance from the centre. That makes the rotation curve the one Gaia DR4 test that can
+tell the two apart.
+
+\section*{2. What we predict}
+The numbers below were computed and sealed on 10 October 2026 (record CFG553, file SHA-256
+\texttt{f8bea44f\ldots b4b9}) and assigned to form B on 24 November 2026. Nothing was recomputed for this note.
+The dark-matter comparison is one specific halo (an NFW profile) fitted to Gaia DR3, with the same visible matter.
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+& Form B (canonical) & Form B (alternative) & Dark-matter halo (NFW) \\
+\midrule
+Speed at the Sun's distance (8.2 kpc) & 226.4 km/s & 231.7 km/s & 234.2 km/s\\
+Speed at 20 kpc & 199.5 km/s & 206.6 km/s & 207.3 km/s\\
+Outer slope, 15--27.5 kpc & $-0.148$ & $-0.136$ & $-0.174$\\
+Speed at 60 kpc & 178.1 km/s & 186.0 km/s & 166.5 km/s\\
+\bottomrule
+\end{tabular}
+\end{center}
+``Canonical'' and ``alternative'' are two values of the law's acceleration scale ($9.36\times10^{-11}$ and
+$1.13\times10^{-10}$\,m\,s$^{-2}$); they are always scored separately, never averaged. The slope is how fast the
+speed falls with distance (the change in $\ln v$ per change in $\ln R$). In short: \textbf{our law predicts a rotation
+curve that falls more gently far out, and stays higher at 60 kpc, than the dark-matter halo does.} To tell the two
+apart, a measurement needs an error of about 2.6 km/s at 20 kpc, about 2.5 km/s at 60 kpc, or about 0.005 in the slope.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_curves.png}
+\caption{Form B's sealed curve (blue; the band spans the uncertainty in the Galaxy's visible mass) and the
+dark-matter halo fitted to Gaia DR3 (orange), with the Gaia DR3 measurements of Ou et al.\ (2024, open circles) and our
+rebuild of them (black squares). Beyond 27.5 kpc there is no self-built test; only published DR4 analyses count there.}
+\end{figure}
+
+\section*{3. What the data already say (against us)}
+We state this before DR4, not after. On Gaia DR3:
+\begin{itemize}
+\item Inside about 20 kpc, form B's curve at its central visible mass sits below the measured speeds (for example
+226 against about 233 km/s near the Sun). It reaches them only at the top of its visible-mass range.
+\item Beyond about 15 kpc the measured speeds fall steeply, a slope near $-0.34$, much steeper than form B's $-0.148$.
+Our record's own test of this (Ou et al.\ 2024 with Jiao et al.\ 2023) reads 3.6 to 3.9 standard deviations against
+form B. Another tracer, Cepheid stars, points the other way (flatter than our law), so the tracers disagree.
+\end{itemize}
+Unless DR4 changes the giants' outer decline, the slope test is expected to go against us. It is sealed as it stands
+and will be scored as it lands.
+
+\section*{3a. Head to head with the dark-matter picture on DR3 (added in version 1.1)}
+We scored the curves against Ou et al.'s 37 Gaia DR3 points, allowing each model the 2\% error our sealed rules give a
+predicted speed. Lower $\chi^2$ (a sum of squared misses, in units of the errors) is better. Two comparisons matter,
+because the dark-matter halo can either be fitted to these points or predicted in advance.
+
+\textbf{(a) Halo fitted to these points.} The NFW halo in our sealed file has two numbers (mass and concentration)
+fitted to Ou et al.'s data. It scores $\chi^2 = 24.9$ (28.9 after the usual penalty of 2 per fitted parameter),
+against 33.3 for form B (alternative) and 134.1 for form B (canonical) at the Galaxy's central visible mass; form B
+(canonical) reaches 32.4 only at the heaviest visible mass. The fit needs a concentration of 15--22, well above the
+value of about 8 that cosmology predicts for a halo of this mass.
+
+\textbf{(b) Nothing fitted to these points.} A fair test predicts the halo in advance: its mass from independent
+measurements (satellite galaxies and halo stars: $M_{200} = 1.01$ to $1.17\times10^{12}\,M_\odot$, range 0.85 to
+$1.38\times10^{12}$), its concentration from the standard cosmological relation (Dutton \& Macci\`o 2014), and the inward
+pull of the disc on the dark matter (``contraction'') from the prescription calibrated on simulations of Milky Way-like
+galaxies (Cautun et al.\ 2020). At the central visible mass:
+\begin{center}\small
+\begin{tabular}{lc}
+\toprule
+Model (nothing fitted to these data) & $\chi^2$ on 37 DR3 points\\
+\midrule
+Form B (alternative) & 33.3\\
+Dark-matter halo, $M_{200} = 0.85$--$1.01\times10^{12}$, contracted & 37.4--40.2\\
+Dark-matter halo, $M_{200} = 1.17\times10^{12}$, contracted & 64.8\\
+Dark-matter halo, $M_{200} = 1.38\times10^{12}$, contracted & 116.2\\
+Form B (canonical) & 134.1\\
+Dark-matter halo without contraction (any of these masses) & 393.5--1144.0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Verdict: close to a tie.} Predicted in advance, the dark-matter picture and our law describe the DR3 curve about
+equally well: form B (alternative) is slightly better than a contracted halo at the lighter end of the measured mass
+range and clearly better at the heavier end, and form B (canonical) is worse than both. Contraction matters: without it
+the predicted halo misses badly. With the lightest visible-mass estimate, the contracted halo spans $\chi^2$ 32 to 119.
+Neither model matches Ou et al.'s raw statistical errors (about 0.5 km/s; $\chi^2$ 286 for the fitted halo, 558 or more
+for form B), and \textbf{neither follows the steep fall beyond about 19 kpc}: an independent 2025 study (Li, McGaugh et
+al., \arxiv{2511.17705}) finds no NFW-based halo, contracted or not, fits that decline, and our law's slope ($-0.148$)
+misses it too. DR3 does not reach 30--60 kpc, where form B predicts the higher speeds (178--186 against 167 km/s at
+60 kpc). These comparisons were made after the predictions were sealed and are information, not frozen tests; inputs
+and sources are listed in \texttt{SBP1\_lcdm\_inputs.json}.
+
+\section*{4. How it will be scored}
+Each quantity is compared with each qualifying DR4 measurement using rules frozen in October 2026 (CFG553, sections 4
+and 5). Each row gets one of four labels: \emph{framework supported}, \emph{framework excluded}, \emph{both excluded},
+or \emph{not diagnostic}. A ``supported'' label is always worded ``supported against the NFW fitted to DR3'' and never
+``confirmed''; one halo is not all of dark matter. Measurements of the force perpendicular to the disc can only count
+against us, never for us, because form B does not yet fix the shape of its dark component around a disc.
+
+A DR4 analysis counts if it uses Gaia DR4 positions and motions, states its errors, and appears on arXiv or in a
+journal between 2 December 2026 and 31 December 2027. Every one is scored separately. If they disagree, the row reads
+\emph{not diagnostic}. No analysis is picked or dropped for its result.
+
+\section*{5. Our own curve, and the check it passed}
+Published curves far from the centre may not appear before the window closes. So on 25 November 2026 we added one
+more qualifying analysis: a curve we build ourselves (``SB1''), for the 5--27 kpc rows only, under strict conditions:
+\begin{itemize}
+\item \textbf{Same method as a published study.} SB1 copies Ou et al.\ (2024): about 33,000 red giant stars from the
+APOGEE survey, their spectroscopic distances, and the Jeans equation, which turns the stars' average motions into a
+circular speed.
+\item \textbf{Checked on old data first.} Before touching DR4, SB1 had to reproduce Ou et al.'s published Gaia DR3
+curve (37 points). It did: an average squared deviation of 0.72 (limit 1.5), no point beyond 2.3 standard deviations
+(limit 3), all 37 points, and an outer slope of $-0.354\pm0.162$ against their $-0.343$. A deliberately corrupted run
+(all speeds raised by 5\%) failed the same check, which shows the check has teeth.
+\item \textbf{It cannot overrule anyone.} If SB1 disagrees with a published DR4 analysis, the row reads \emph{not
+diagnostic}. If it ends up the only analysis, its label is printed with the words ``self-built only; not independent of
+the theory's author''.
+\item \textbf{Fixed in advance.} The method, the check and its result were written down and stored before any DR4 data
+exist. For DR4 we change only one thing: the stars' motions across the sky come from DR4 instead of DR3.
+\end{itemize}
+The star catalogue is Ou et al.'s own, published openly (CC BY) with their paper. We are grateful to the authors for
+making it available.
+
+\section*{6. What this note is not}
+It is not a claim that the data favour our framework; on DR3 they do not, at least in the outer slope. It does not
+close the theory: our law's constant $\kappa = 1/2$ is fitted, not derived, and the framework has open problems
+elsewhere (galaxy clusters, and how its dark component reaches galaxies). It is a public time stamp, so that whatever
+Gaia DR4 shows, nobody (including us) can move the goalposts afterwards.
+
+\section*{Technical record}
+\small
+\begin{itemize}
+\item Predictions: CFG553 \texttt{cfg553\_predictions.json}, SHA-256
+\texttt{f8bea44f44c8117ddd395c08e476315a774aabce7289a36c4e506c6f11ccf4b9} (criteria commit 43fb64612, 10 October 2026).
+\item Owner decisions (local commits, each committed alone): Milky Way seal 2026-11-24b (8c5637703b); self-built curve
+2026-11-25 (db5e9c5bc8).
+\item SB1: criteria 76de9a3cd8; amendment A1 (Ou's own distances) 3004ed1287; DR3 gate PASS and MUTATE control 83fca56e6f;
+Lean certificate of the gate rule, 6 theorems, with a twin that fails 6 of 6.
+\item Ou et al.\ 2024, MNRAS 528, 693 (\href{https://doi.org/10.1093/mnras/stae034}{10.1093/mnras/stae034});
+supplement \texttt{stae034\_supplemental\_file.zip}, SHA-256 \texttt{1beab4d5\ldots fe4a}, 120,309 stars.
+\item Version 1.0 of this note: \href{https://doi.org/10.5281/zenodo.24547878}{10.5281/zenodo.24547878}.
+\item Earlier DR4 pre-registration records: \href{https://doi.org/10.5281/zenodo.24248715}{10.5281/zenodo.24248715}
+and \href{https://doi.org/10.5281/zenodo.24540577}{10.5281/zenodo.24540577}.
+\item Section 3a: \texttt{SBP1\_dr3\_compare.py}, \texttt{SBP1\_lcdm\_predicted.py}, \texttt{SBP1\_lcdm\_inputs.json} and their outputs (post hoc, informational). Halo inputs: Dutton \& Macci\`o 2014 (\arxiv{1402.7073}, Eq. 8); Callingham et al.\ 2019 (\arxiv{1808.10456}); Deason et al.\ 2021 (\arxiv{2010.13801}); Cautun et al.\ 2020 (\arxiv{1911.04557}, Eq. 10).
+\item The archive deposited with this note holds every file named above at the stated commits.
+\item This note was drafted with the assistance of Anthropic's Claude; the author is responsible for its content.
+\end{itemize}
+\end{document}
