@@ -1,0 +1,85 @@
+CIA1 amendment A1: checks on the post hoc candidate (mode P, C1, radius 0.20", |v| <= 100 km/s). Amendment c0d1e01665.
+The governing result (CFG809: NOT DETECTED, log M_gas < 11.20, NO SIDE 8 of 8) stands whatever this prints.
+kappa = 1/2 FITTED; one disc excludes no model; no verdict word for any model; not theory closed.
+  [PASS] K1 cube and continuum sha256 == pinned
+  [PASS] K1 harness's frozen-file and seal checks: 27 of 27
+
+  box 842 x 842 px; dv 4.34 km/s; windows read 31; all pixels finite: True
+  C1 at (-0.241", -0.281") from C0; denser lattice: 980 off-source positions, step 19 px, 2.0" to 7.0"
+
+=== A1-1 denser null (mode P, 2 centres x 5 radii x 19 cells) ===
+  target maximum S/N +6.27 at C1, radius 0.15", W 100, v0 +0
+  the same maximum at 980 off-source positions: median 1.90, 99th percentile 3.88, largest 4.58; at or above the target: 0
+  [PASS] A1-1 p_global <= 0.01 with the denser null: p_global = 0.00102
+  the maximum is NOT the cell run 2 named
+
+=== A1-2 the candidate cell under both continuum subtractions ===
+  mode P: S dv +0.2186, sigma 0.0353, S/N +6.18    mode E: S dv +0.1917, sigma 0.0362, S/N +5.30    (continuum removed by E in this cell: +0.0268 more than P)
+
+=== A1-3 spectrum scan (mode E, C1, 0.20", nine windows of |v - vc| <= 100 km/s) ===
+    vc -1400: S dv -0.0730, sigma 0.0305, S/N -2.39
+    vc -1200: S dv -0.0605, sigma 0.0295, S/N -2.05
+    vc -1000: S dv -0.0086, sigma 0.0320, S/N -0.27
+    vc  -800: S dv -0.0401, sigma 0.0288, S/N -1.39
+    vc  -600: S dv -0.0032, sigma 0.0302, S/N -0.11
+    vc  -400: S dv -0.0306, sigma 0.0290, S/N -1.06
+    vc  -200: S dv -0.0291, sigma 0.0340, S/N -0.86
+    vc    +0: S dv +0.1917, sigma 0.0362, S/N +5.30
+    vc  +200: S dv -0.0342, sigma 0.0325, S/N -1.05
+  [PASS] A1-3 the vc = 0 window is the largest and no other window has |S/N| >= 4: vc 0: +5.30; largest other |S/N| 2.39
+
+=== A1-4 halves (mode E, C1, 0.20") ===
+    [-100, 0): 23 channels, S dv +0.0623, sigma 0.0234, S/N +2.66
+    [0, +100]: 23 channels, S dv +0.1295, sigma 0.0244, S/N +5.30
+  [PASS] A1-4 both halves positive and each S/N >= 2
+
+=== A1-5 position (mode P map of |v| <= 100) ===
+  [PASS] A1-5 centroid of the positive pixels within 0.30" of C1 lies within 0.10" of C1: centroid offset 0.035"; brightest pixel 0.045" from C1
+
+=== A1-6 literature-matched cell (C1, 0.30", |v| <= 124 km/s; one reading; no label) ===
+  58 channels. mode P: S dv +0.3604, sigma 0.0697, S/N +5.17    mode E: S dv +0.3203, sigma 0.0721, S/N +4.44
+
+*** CANDIDATE SURVIVES A1 *** (still a post hoc candidate; not a detection under CFG809; the governing result is NO SIDE)
+
+=== A1-7 assumptions in the numbers ===
+  (a) S dv, sigma, S/N and p_global are sums of Jy/beam over pixels and channels: no cosmological background, distance or model enters them.
+  (b) harness D_L 15515.8 Mpc; this script's plan value 15515.8 Mpc. Masses scale as D_L^2, kpc as D_A, so g_bar is unchanged and g_obs scales as 1/D_A:
+      plan: flat LCDM H0 70, Om 0.3: D_A 1726.9 Mpc, D_L 15515.8 Mpc; log M shifts +0.000 dex; R_e 7.39 kpc; log g_obs shifts -0.000 dex
+      flat LCDM H0 67.4, Om 0.315: D_A 1770.9 Mpc, D_L 15911.9 Mpc; log M shifts +0.022 dex; R_e 7.58 kpc; log g_obs shifts -0.011 dex
+      CPL w0 -0.838, wa -0.62, Om 0.315, H0 67.4 (CFG571's F-DESI background): D_A 1764.3 Mpc, D_L 15852.0 Mpc; log M shifts +0.019 dex; R_e 7.55 kpc; log g_obs shifts -0.009 dex
+      for scale: the plan's systematics are 0.2 dex (stellar mass) and 0.2 dex (gas route); the sealed models differ by 0.02 to 0.3 dex in the required baryons
+  (c) tracer assumptions at fixed flux: T_ex 40 K instead of 25 K shifts log M_gas by -0.249 dex; X_CI 3.0e-5 instead of 1.9e-5 by -0.198 dex
+  (d) listed, not computed: stellar mass from SED fits (10.89 and 10.76 published; 0.2 dex systematic in the plan); V_c = 206 km/s at R_e from RC100's forward models of
+      H-alpha kinematics (pressure-support correction, parametrised halo, inclination). The governing plan takes both as published. Neither enters S/N or p_global.
+
+=== READING C (POST HOC, 'AS IF DETECTED'; the governing score remains NO SIDE; no model is described as supported or disfavoured) ===
+    candidate cell as measured (mode P | M* 10.89 | Rg=Rd    | canon 9.36e-11: F-DESI +0.11+-0.16 C, F-flat +0.13+-0.16 C, R-H +0.36+-0.16 T, L-fb(RAR-eq) +0.34+-0.16 T => FRAMEWORK SIDE
+    candidate cell as measured (mode P | M* 10.89 | Rg=Rd    | alt 1.13e-10: F-DESI +0.13+-0.16 C, F-flat +0.16+-0.16 T, R-H +0.41+-0.16 T, L-fb(RAR-eq) +0.39+-0.16 T => FRAMEWORK SIDE
+    candidate cell as measured (mode P | M* 10.89 | Rg=dust  | canon 9.36e-11: F-DESI +0.18+-0.15 C, F-flat +0.20+-0.15 C, R-H +0.43+-0.15 T, L-fb(RAR-eq) +0.41+-0.15 T => FRAMEWORK SIDE
+    candidate cell as measured (mode P | M* 10.89 | Rg=dust  | alt 1.13e-10: F-DESI +0.20+-0.15 C, F-flat +0.23+-0.15 T, R-H +0.48+-0.15 T, L-fb(RAR-eq) +0.46+-0.15 T => FRAMEWORK SIDE
+    candidate cell as measured (mode P | M* 10.76 | Rg=Rd    | canon 9.36e-11: F-DESI +0.02+-0.15 C, F-flat +0.04+-0.15 C, R-H +0.27+-0.15 T, L-fb(RAR-eq) +0.25+-0.15 T => FRAMEWORK SIDE
+    candidate cell as measured (mode P | M* 10.76 | Rg=Rd    | alt 1.13e-10: F-DESI +0.04+-0.15 C, F-flat +0.07+-0.15 C, R-H +0.32+-0.15 T, L-fb(RAR-eq) +0.30+-0.15 T => FRAMEWORK SIDE
+    candidate cell as measured (mode P | M* 10.76 | Rg=dust  | canon 9.36e-11: F-DESI +0.10+-0.15 C, F-flat +0.12+-0.15 C, R-H +0.36+-0.15 T, L-fb(RAR-eq) +0.34+-0.15 T => FRAMEWORK SIDE
+    candidate cell as measured (mode P | M* 10.76 | Rg=dust  | alt 1.13e-10: F-DESI +0.13+-0.15 C, F-flat +0.15+-0.15 C, R-H +0.41+-0.15 T, L-fb(RAR-eq) +0.39+-0.15 T => FRAMEWORK SIDE
+  candidate cell as measured (mode P): S dv 0.2186 +- 0.0353 Jy km/s -> log M_gas 10.47 (X_CI 1.9e-5, T_ex 25 K) / 10.28 (3.0e-5) / 10.23 (T_ex 40 K); sides over 2 M* x 3 shapes x 2 footings: {'FRAMEWORK SIDE': 12}; per-model robustness against CO43 and dust: {'NOT ROBUST': 11, 'ROBUST': 37}
+    candidate cell as measured (mode E | M* 10.89 | Rg=Rd    | canon 9.36e-11: F-DESI +0.09+-0.16 C, F-flat +0.11+-0.16 C, R-H +0.35+-0.16 T, L-fb(RAR-eq) +0.33+-0.16 T => FRAMEWORK SIDE
+    candidate cell as measured (mode E | M* 10.89 | Rg=Rd    | alt 1.13e-10: F-DESI +0.12+-0.16 C, F-flat +0.14+-0.16 T, R-H +0.40+-0.16 T, L-fb(RAR-eq) +0.38+-0.16 T => FRAMEWORK SIDE
+    candidate cell as measured (mode E | M* 10.89 | Rg=dust  | canon 9.36e-11: F-DESI +0.15+-0.15 C, F-flat +0.17+-0.15 C, R-H +0.41+-0.15 T, L-fb(RAR-eq) +0.39+-0.15 T => FRAMEWORK SIDE
+    candidate cell as measured (mode E | M* 10.89 | Rg=dust  | alt 1.13e-10: F-DESI +0.18+-0.15 C, F-flat +0.21+-0.15 T, R-H +0.46+-0.15 T, L-fb(RAR-eq) +0.44+-0.15 T => FRAMEWORK SIDE
+    candidate cell as measured (mode E | M* 10.76 | Rg=Rd    | canon 9.36e-11: F-DESI -0.00+-0.15 C, F-flat +0.02+-0.15 C, R-H +0.25+-0.15 T, L-fb(RAR-eq) +0.23+-0.15 T => FRAMEWORK SIDE
+    candidate cell as measured (mode E | M* 10.76 | Rg=Rd    | alt 1.13e-10: F-DESI +0.03+-0.15 C, F-flat +0.05+-0.15 C, R-H +0.30+-0.15 T, L-fb(RAR-eq) +0.28+-0.15 T => FRAMEWORK SIDE
+    candidate cell as measured (mode E | M* 10.76 | Rg=dust  | canon 9.36e-11: F-DESI +0.07+-0.15 C, F-flat +0.09+-0.15 C, R-H +0.33+-0.15 T, L-fb(RAR-eq) +0.31+-0.15 T => FRAMEWORK SIDE
+    candidate cell as measured (mode E | M* 10.76 | Rg=dust  | alt 1.13e-10: F-DESI +0.10+-0.15 C, F-flat +0.13+-0.15 C, R-H +0.38+-0.15 T, L-fb(RAR-eq) +0.36+-0.15 T => FRAMEWORK SIDE
+  candidate cell as measured (mode E): S dv 0.1917 +- 0.0362 Jy km/s -> log M_gas 10.42 (X_CI 1.9e-5, T_ex 25 K) / 10.22 (3.0e-5) / 10.17 (T_ex 40 K); sides over 2 M* x 3 shapes x 2 footings: {'FRAMEWORK SIDE': 12}; per-model robustness against CO43 and dust: {'NOT ROBUST': 11, 'ROBUST': 37}
+    mode P, corrected for a 248 km/s F | M* 10.89 | Rg=Rd    | canon 9.36e-11: F-DESI +0.16+-0.15 C, F-flat +0.18+-0.15 C, R-H +0.42+-0.15 T, L-fb(RAR-eq) +0.40+-0.15 T => FRAMEWORK SIDE
+    mode P, corrected for a 248 km/s F | M* 10.89 | Rg=Rd    | alt 1.13e-10: F-DESI +0.19+-0.15 C, F-flat +0.22+-0.15 T, R-H +0.47+-0.15 T, L-fb(RAR-eq) +0.45+-0.15 T => FRAMEWORK SIDE
+    mode P, corrected for a 248 km/s F | M* 10.89 | Rg=dust  | canon 9.36e-11: F-DESI +0.25+-0.15 C, F-flat +0.27+-0.15 C, R-H +0.51+-0.15 T, L-fb(RAR-eq) +0.49+-0.15 T => FRAMEWORK SIDE
+    mode P, corrected for a 248 km/s F | M* 10.89 | Rg=dust  | alt 1.13e-10: F-DESI +0.28+-0.15 C, F-flat +0.31+-0.15 T, R-H +0.56+-0.15 T, L-fb(RAR-eq) +0.54+-0.15 T => FRAMEWORK SIDE
+    mode P, corrected for a 248 km/s F | M* 10.76 | Rg=Rd    | canon 9.36e-11: F-DESI +0.09+-0.15 C, F-flat +0.11+-0.15 C, R-H +0.34+-0.15 T, L-fb(RAR-eq) +0.32+-0.15 T => FRAMEWORK SIDE
+    mode P, corrected for a 248 km/s F | M* 10.76 | Rg=Rd    | alt 1.13e-10: F-DESI +0.12+-0.15 C, F-flat +0.14+-0.15 C, R-H +0.39+-0.15 T, L-fb(RAR-eq) +0.37+-0.15 T => FRAMEWORK SIDE
+    mode P, corrected for a 248 km/s F | M* 10.76 | Rg=dust  | canon 9.36e-11: F-DESI +0.19+-0.15 C, F-flat +0.21+-0.15 C, R-H +0.45+-0.15 T, L-fb(RAR-eq) +0.43+-0.15 T => FRAMEWORK SIDE
+    mode P, corrected for a 248 km/s F | M* 10.76 | Rg=dust  | alt 1.13e-10: F-DESI +0.22+-0.15 C, F-flat +0.24+-0.15 C, R-H +0.50+-0.15 T, L-fb(RAR-eq) +0.48+-0.15 T => FRAMEWORK SIDE
+  mode P, corrected for a 248 km/s FWHM line (fraction 0.658 inside the window): S dv 0.3323 +- 0.0537 Jy km/s -> log M_gas 10.66 (X_CI 1.9e-5, T_ex 25 K) / 10.46 (3.0e-5) / 10.41 (T_ex 40 K); sides over 2 M* x 3 shapes x 2 footings: {'FRAMEWORK SIDE': 12}; per-model robustness against CO43 and dust: {'NOT ROBUST': 11, 'ROBUST': 37}
+  (C = consistent with, T = in tension with, by the governing wording and FLOOR rules. FRAMEWORK SIDE here means only: a framework row is not in tension while the a0-proportional-to-H(z) row is.
+   It does not separate the framework from Newtonian baryons, constant-a0 MOND or a halo, and one disc excludes no model.)
+  [PASS] K5 no frozen file changed during the run

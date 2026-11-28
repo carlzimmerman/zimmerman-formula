@@ -1,0 +1,94 @@
+CIA1 (cia1_MUTATE): POST HOC, INFORMATIONAL aperture and window search for [CI](2-1) in GS4_24110. Criteria c99f30e86b.
+The governing result (CFG809: NOT DETECTED, log M_gas < 11.20, NO SIDE 8 of 8) stands whatever this prints.
+kappa = 1/2 FITTED; one disc excludes no model; no verdict word for any model; not theory closed.
+*** MUTATE TWIN: a synthetic source is added at C1 before measuring. NOT A MEASUREMENT OF THE SKY. ***
+
+=== K1 bytes and frozen files ===
+  [PASS] K1 cube sha256 == pinned: c7653ba38ca5f329
+  [PASS] K1 continuum sha256 == pinned: ab662d529a935ceb
+  [PASS] K1 harness's own frozen-file and seal checks: 27 of 27 pass
+
+=== K2 known answer ===
+  [PASS] K2a harness map and ring reproduce the governing limit to 1e-4: 1.16305 against 1.16305 Jy km/s
+  box 842 x 842 px (half 8.4"); pixel 0.0200"; beam 0.149 x 0.102"; dv 4.34 km/s; continuum channels 233 (all v < -600: True); cells 19; channels per cell {'100@-200': 46, '100@-100': 46, '100@+0': 46, '100@+100': 46, '100@+200': 46, '150@-200': 69, '150@-100': 70, '150@+0': 70, '150@+100': 70, '150@+200': 69, '200@-200': 92, '200@-100': 92, '200@+0': 92, '200@+100': 92, '200@+200': 92, '300@-200': 138, '300@-100': 138, '300@+0': 138, '300@+100': 138}; all pixels finite: True
+  [PASS] K2b this lane's reader reproduces the harness's moment map (largest difference < 1e-3 of the map noise): largest difference 2.37e-07 sigma; 138 channels against 138
+
+=== centres ===
+  C0 catalogue position (box pixel 420.04, 420.06). C1 continuum peak: cube-box pixel (407.97, 406.00), offset (-0.241", -0.281") = 0.371" from C0; peak 88.6 uJy/beam, 7.0 x the image rms (12.6 uJy/beam)
+  mode E formed: same shape and pixel size True; the two boxes are offset by (+0.035, +0.001) px (0.7 mas; taken as one grid if <= 0.1 px); continuum beam 0.153 x 0.104", beam-area ratio to the cube 1.046
+  MUTATE: added 0.6596 Jy km/s (log M_gas 10.95 at X_CI 1.9e-5) at C1, continuum shape, 300 km/s FWHM line at v0 = 0
+
+=== noise and null ===
+  off-source positions: 196 usable of 196 on a 38 px lattice between 2.5" and 6.5" from C0 (pooled sigma, no primary-beam correction: conservative)
+  [PASS] K4 at most 3 per cent of off-source positions have |S/N| > 3 in the primary cell: 0.0 per cent of 196
+  [PASS] K3 injected 0.40 Jy km/s (continuum shape, 8 positions at 4.5"): recovered in 0.30" within 10 per cent of flux x enclosed fraction: recovered / expected 1.000; enclosed fraction 0.995
+
+=== PRIMARY CELL (one reading, no trials): mode P, centre C1, radius 0.30", W 300, v0 0 ===
+  S dv +0.9286 Jy km/s; sigma 0.1183 (196 off-source positions); S/N +7.85 -> DETECTED IN THE PRIMARY POST HOC CELL (not a detection under CFG809)
+  limit (conservative, max(S,0) + 3 sigma): S dv < 1.2835 Jy km/s -> log M_gas < 11.24 (X_CI 1.9e-5) / 11.04 (3.0e-5), for [CI](2-1) INSIDE the aperture
+  governing convention (3 sigma alone): S dv < 0.3549 -> log M_gas < 10.68 / 10.49
+  gas distributed like the dust (enclosed fraction 0.995): log M_gas < 11.25
+
+=== SEARCH (mode P; 2 centres x 5 radii x 19 cells = 190 cells) ===
+  largest S/N at the target: +17.41 in centre C1, radius 0.15", W 100, v0 +0 (S dv +0.4507, sigma 0.0259)
+  the same maximum at 196 off-source positions: median 1.90, 90th percentile 2.91, largest 4.14; positions at or above the target: 0
+  p_global = 0.0051 -> STRONG CANDIDATE (post hoc; a candidate is a lead, never a detection under CFG809)
+  most negative S/N at the target: -1.21 (C0, 0.15", W 150, v0 +200); off-source median -1.94, most negative -3.65; p = 0.9188
+  [PASS] the most negative excursion is not significant (p > 0.01): no baseline structure at the target: p = 0.9188
+
+=== LIMITS at W 300, v0 0 (conservative max(S,0) + 3 sigma; [CI](2-1) flux INSIDE the aperture) ===
+  mode centre radius   S dv     sigma    S/N    S dv <   logM<(1.9e-5) logM<(3.0e-5)  3sig-only logM<   dust-like logM<
+   P    C0    0.15  +0.0156  0.0433  +0.36  0.1457     10.30         10.10          10.25
+   P    C0    0.20  +0.0393  0.0630  +0.62  0.2283     10.49         10.29          10.41
+   P    C0    0.30  +0.1827  0.1069  +1.71  0.5035     10.84         10.64          10.64
+   P    C0    0.50  +0.9569  0.1962  +4.88  1.5456     11.32         11.13          10.90
+   P    C0    0.88  +1.1670  0.3192  +3.66  2.1245     11.46         11.26          11.12
+   P    C1    0.15  +0.6743  0.0501  +13.46  0.8246     11.05         10.85          10.31            11.15
+   P    C1    0.20  +0.8074  0.0729  +11.08  1.0260     11.15         10.95          10.47            11.18
+   P    C1    0.30  +0.9286  0.1183  +7.85  1.2835     11.24         11.04          10.68            11.25
+   P    C1    0.50  +0.9594  0.1956  +4.91  1.5462     11.32         11.13          10.90            11.32
+   P    C1    0.88  +1.3381  0.3043  +4.40  2.2509     11.49         11.29          11.09            11.49
+   E    C0    0.15  +0.0285  0.0460  +0.62  0.1664     10.36         10.16          10.27
+   E    C0    0.20  +0.0604  0.0670  +0.90  0.2614     10.55         10.35          10.44
+   E    C0    0.30  +0.1958  0.1115  +1.76  0.5304     10.86         10.66          10.66
+   E    C0    0.50  +0.8605  0.2011  +4.28  1.4638     11.30         11.10          10.92
+   E    C0    0.88  +0.9335  0.3410  +2.74  1.9564     11.43         11.23          11.14
+   E    C1    0.15  +0.6036  0.0527  +11.45  0.7618     11.02         10.82          10.33            11.12
+   E    C1    0.20  +0.7269  0.0763  +9.53  0.9558     11.11         10.92          10.49            11.15
+   E    C1    0.30  +0.8333  0.1222  +6.82  1.1998     11.21         11.02          10.70            11.22
+   E    C1    0.50  +0.8674  0.2047  +4.24  1.4815     11.31         11.11          10.92            11.31
+   E    C1    0.88  +1.1360  0.3321  +3.42  2.1323     11.46         11.27          11.13            11.46
+  mode E is for limits only (criteria s3): a residual of the continuum can only make them weaker than the truth
+  narrow-line limits, primary aperture (C1, 0.30"), mode P, v0 0: hold only if the line is narrower than the window
+    W 100: S dv +0.6936, sigma 0.0590, S/N +11.76, S dv < 0.8705, log M_gas < 11.07
+    W 150: S dv +0.8560, sigma 0.0826, S/N +10.37, S dv < 1.1038, log M_gas < 11.18
+    W 200: S dv +0.9793, sigma 0.0990, S/N +9.89, S dv < 1.2764, log M_gas < 11.24
+
+=== COMPARISONS (criteria s6; counts and labels only, no verdict word for any model) ===
+  mode P, C1, 0.15": log M_gas < 11.05: sides by the governing rule {'NO SIDE': 8}; wordings {'not constrained': 32}; sealed requirements above the limit: 0 of 162
+  mode P, C1, 0.20": log M_gas < 11.15: sides by the governing rule {'NO SIDE': 8}; wordings {'not constrained': 32}; sealed requirements above the limit: 0 of 162
+  mode P, C1, 0.30": log M_gas < 11.24: sides by the governing rule {'NO SIDE': 8}; wordings {'not constrained': 32}; sealed requirements above the limit: 0 of 162
+  mode P, C1, 0.50": log M_gas < 11.32: sides by the governing rule {'NO SIDE': 8}; wordings {'not constrained': 32}; sealed requirements above the limit: 0 of 162
+  mode P, C1, 0.88": log M_gas < 11.49: sides by the governing rule {'NO SIDE': 8}; wordings {'not constrained': 32}; sealed requirements above the limit: 0 of 162
+  mode E, C1, 0.15": log M_gas < 11.02: sides by the governing rule {'NO SIDE': 8}; wordings {'not constrained': 32}; sealed requirements above the limit: 0 of 162
+  mode E, C1, 0.20": log M_gas < 11.11: sides by the governing rule {'NO SIDE': 8}; wordings {'not constrained': 32}; sealed requirements above the limit: 0 of 162
+  mode E, C1, 0.30": log M_gas < 11.21: sides by the governing rule {'NO SIDE': 8}; wordings {'not constrained': 32}; sealed requirements above the limit: 0 of 162
+  mode E, C1, 0.50": log M_gas < 11.31: sides by the governing rule {'NO SIDE': 8}; wordings {'not constrained': 32}; sealed requirements above the limit: 0 of 162
+  mode E, C1, 0.88": log M_gas < 11.46: sides by the governing rule {'NO SIDE': 8}; wordings {'not constrained': 32}; sealed requirements above the limit: 0 of 162
+  public routes (CFG572, re-quoted) against the headline limit 11.24: CO(4-3) r41 0.37 10.95 below the limit; CO(4-3) r41 0.25 11.12 below the limit; CO(4-3) r41 0.55 10.78 below the limit; dust alpha_CO 4.36 10.51 below the limit; dust Scoville 10.68 below the limit; [CI](1-0) limit X 1.9e-5 10.28 below the limit; [CI](1-0) limit X 3.0e-5 10.08 below the limit
+  CO(4-3) primary minus the limit: -0.29 dex -> the limit is not more than 0.2 dex below the CO(4-3) value: no statement
+  sealed requirements above the headline limit, by seal: none
+
+=== READING B (no new pixels; post hoc): public detected routes with the gas at the continuum size, R_g 0.463 kpc, beside the plan's R_g = R_d 4.40 kpc ===
+  D alphaCO 4.36 | M* 10.89 | canon 9.36e-11 | R_d: F-DESI +0.11+-0.15 C, F-flat +0.13+-0.15 C, R-H +0.37+-0.15 T, L-fb(RAR-eq) +0.35+-0.15 T => FRAMEWORK SIDE  ||  dust: F-DESI +0.19+-0.15 C, F-flat +0.21+-0.15 C, R-H +0.44+-0.15 T, L-fb(RAR-eq) +0.42+-0.15 T => FRAMEWORK SIDE
+  D alphaCO 4.36 | M* 10.89 | alt 1.13e-10 | R_d: F-DESI +0.14+-0.15 C, F-flat +0.17+-0.15 T, R-H +0.42+-0.15 T, L-fb(RAR-eq) +0.40+-0.15 T => FRAMEWORK SIDE  ||  dust: F-DESI +0.22+-0.15 C, F-flat +0.24+-0.15 T, R-H +0.50+-0.15 T, L-fb(RAR-eq) +0.48+-0.15 T => FRAMEWORK SIDE
+  D alphaCO 4.36 | M* 10.76 | canon 9.36e-11 | R_d: F-DESI +0.03+-0.15 C, F-flat +0.05+-0.15 C, R-H +0.28+-0.15 T, L-fb(RAR-eq) +0.26+-0.15 T => FRAMEWORK SIDE  ||  dust: F-DESI +0.12+-0.14 C, F-flat +0.14+-0.14 C, R-H +0.37+-0.14 T, L-fb(RAR-eq) +0.35+-0.14 T => FRAMEWORK SIDE
+  D alphaCO 4.36 | M* 10.76 | alt 1.13e-10 | R_d: F-DESI +0.06+-0.15 C, F-flat +0.08+-0.15 C, R-H +0.33+-0.15 T, L-fb(RAR-eq) +0.31+-0.15 T => FRAMEWORK SIDE  ||  dust: F-DESI +0.14+-0.14 C, F-flat +0.17+-0.14 C, R-H +0.42+-0.14 T, L-fb(RAR-eq) +0.40+-0.14 T => FRAMEWORK SIDE
+  CO43 r41 0.37 | M* 10.89 | canon 9.36e-11 | R_d: F-DESI +0.30+-0.14 T, F-flat +0.32+-0.14 T, R-H +0.55+-0.14 T, L-fb(RAR-eq) +0.53+-0.14 T => NO SIDE  ||  dust: F-DESI +0.43+-0.15 T, F-flat +0.44+-0.15 T, R-H +0.68+-0.15 T, L-fb(RAR-eq) +0.66+-0.15 T => NO SIDE
+  CO43 r41 0.37 | M* 10.89 | alt 1.13e-10 | R_d: F-DESI +0.33+-0.14 T, F-flat +0.35+-0.14 T, R-H +0.61+-0.14 T, L-fb(RAR-eq) +0.59+-0.14 T => NO SIDE  ||  dust: F-DESI +0.45+-0.15 T, F-flat +0.48+-0.15 T, R-H +0.73+-0.15 T, L-fb(RAR-eq) +0.71+-0.15 T => NO SIDE
+  CO43 r41 0.37 | M* 10.76 | canon 9.36e-11 | R_d: F-DESI +0.24+-0.15 C, F-flat +0.26+-0.15 C, R-H +0.50+-0.15 T, L-fb(RAR-eq) +0.48+-0.15 T => FRAMEWORK SIDE  ||  dust: F-DESI +0.38+-0.15 T, F-flat +0.40+-0.15 T, R-H +0.64+-0.15 T, L-fb(RAR-eq) +0.62+-0.15 T => NO SIDE
+  CO43 r41 0.37 | M* 10.76 | alt 1.13e-10 | R_d: F-DESI +0.27+-0.15 C, F-flat +0.29+-0.15 T, R-H +0.55+-0.15 T, L-fb(RAR-eq) +0.53+-0.15 T => FRAMEWORK SIDE  ||  dust: F-DESI +0.41+-0.15 T, F-flat +0.44+-0.15 T, R-H +0.69+-0.15 T, L-fb(RAR-eq) +0.67+-0.15 T => NO SIDE
+  (C = consistent with, T = in tension with, by the governing wording and FLOOR rules; a single disc, no exclusion)
+  [PASS] K5 no frozen file changed during the run
+
+MUTATE: primary cell S/N +7.85, search STRONG CANDIDATE (p_global 0.0051) -> the twin BITES (exit 1): this reading would have seen the CO(4-3) route gas as a compact source
