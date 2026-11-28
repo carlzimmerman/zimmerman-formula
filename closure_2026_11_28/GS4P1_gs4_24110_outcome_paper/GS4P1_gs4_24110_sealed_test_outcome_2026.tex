@@ -1,0 +1,175 @@
+% GS4P1 (2026-11-28): the outcome of the sealed ALMA test on GS4_24110, scored on the day of the release.
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Sealed Test on the Day: GS4_24110 in ALMA [CI](2-1)}}
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\sloppy
+\begin{document}
+\begin{center}
+{\Large\bfseries A Sealed Test on the Day: GS4\_24110 in ALMA [CI](2--1).\\ No Verdict Under the Frozen Plan, a Post Hoc Line Candidate,\\ and a CO(7--6) Test Registered Before It Is Read}\\[6pt]
+{\small Carl P. Zimmerman, Briar Creek Tech. 2026-11-28.\\
+Scored on the day the data became public (ALMA 2025.1.01377.L, public 2026-11-28 18:25:24 UTC).\\
+The prediction was deposited on 2026-10-11 in the prediction ledger, DOI 10.5281/zenodo.23303805.\\
+$\kappa=\tfrac12$ is fitted. The theory is not closed. Nothing here says the data favour this framework.}
+\end{center}
+
+\begin{abstract}\noindent
+A gas-mass requirement for the $z=2.00$ disc GS4\_24110 was sealed in October 2026, with the rules for scoring ALMA's
+[CI](2--1) cube frozen before the data. The cube became public on 2026-11-28 and was scored within minutes. \textbf{Under the
+frozen plan the line is not detected and no model receives a verdict:} the upper limit, $\log M_{\rm gas}<11.20$, lies above
+every sealed requirement. The record had forecast exactly this outcome. We then asked, after seeing that result and with
+every choice written down first, whether the line is present in a smaller aperture and a narrower velocity window. It is, as
+a \textbf{post hoc candidate}: S/N 5.9 at the dust-continuum peak, $0.37''$ from the catalogue position, within $\pm100$ km/s
+of the published redshift; none of 980 empty-sky positions matches it. The candidate survived every check fixed in advance
+and an independent audit, which calls it a candidate and not a detection. Read as if detected, its gas mass,
+$10^{10.4}$ to $10^{10.7}\,M_\odot$, meets the deposited condition that counts against an acceleration scale growing as
+$H(z)$; it does not separate this framework from Newtonian baryons, constant-$a_0$ MOND or a halo. A decisive test, CO(7--6)
+in the neighbouring window, is registered here before that cube is read.
+AI-assisted research programme; not peer reviewed; not reproduced by any outside group.
+\end{abstract}
+
+\section{What was sealed}
+GS4\_24110 (KMOS3D; ASPECS 1mm.C10) is a star-forming disc at $z=1.9975$ with a circular speed of 206 km/s at its half-light
+radius, 7.39 kpc (RC100, H$\alpha$). The framework fixes how much gas the disc must hold for its baryons to produce that
+speed. The requirement was computed and hashed on 2026-10-09 (CFG571; SHA-256 be27457d\ldots), listed in the deposited
+prediction ledger on 2026-10-11, and given a frozen scoring plan on 2026-10-15 (CFG809), all before the ALMA cube was public.
+
+\begin{center}\small
+\begin{tabular}{llcccc}
+\toprule
+$\log M_\star$ & footing & $a_0$ tracks dark energy & $a_0$ constant & $a_0\propto H(z)$ & $\Lambda$CDM feedback scale\\
+\midrule
+10.89 & canonical & 9.82 \textbar{} 10.09 & 9.46 \textbar{} 9.73 & FLOOR & FLOOR\\
+10.89 & alt & 9.11 \textbar{} 9.38 & FLOOR & FLOOR & FLOOR\\
+10.76 & canonical & 10.43 \textbar{} 10.69 & 10.36 \textbar{} 10.63 & FLOOR & FLOOR\\
+10.76 & alt & 10.33 \textbar{} 10.60 & 10.24 \textbar{} 10.51 & FLOOR & FLOOR\\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Required $\log_{10} M_{\rm gas}/M_\odot$ for a gas disc of scale $R_d$ \textbar{} $1.5R_d$. FLOOR: the stars alone already exceed what the model allows.}
+\end{center}
+
+The ledger's row said what would count: ``Gas near $10^{10}\,M_\odot$ inside $R_e$ counts against both rivals; negligible
+gas troubles the dark-energy-tracking branch.'' The plan's rules: [CI](2--1) is detected if its flux in a $\geq2\sigma$ mask
+over $\pm300$ km/s reaches S/N 5; otherwise a $3\sigma$ limit is formed and nothing more is read. One disc is a
+demonstration and excludes no model. Six seals name this galaxy (three law forms and three further sealed readings), 162 numbers in all.
+
+The record also said in advance what to expect. A status note in the record reads: ``Expected outcome: nothing is scored on
+either disc.'' The scorer's power study found that for this disc ``the kill never fires'' for any gas mass,
+because stars dominate the baryons inside $R_e$.
+
+\section{The release and the governing result}
+The archive listed 18:25:24 UTC; the frozen scorer's run started at 18:25:31 UTC, when the files first answered as public. The ESO portal was failing, so the
+two approved files came from the NRAO mirror at exactly their approved sizes (cube SHA-256 c7653ba3\ldots).
+
+\begin{itemize}
+\item \textbf{[CI](2--1): NOT DETECTED.} Flux in the $2\sigma$ mask 0.07153 Jy km/s; literal S/N 4.3; the selection-aware S/N, which
+decides, is $-0.3$.
+\item \textbf{Limit.} $S\Delta v<1.16305$ Jy km/s in a circle of radius $R_e=0.88''$: $\log M_{\rm gas}<11.200$
+(11.002 on the $X_{\rm CI}$ branch).
+\item \textbf{Score: NO SIDE on 8 of 8 branches}, for the verdict kernel and for the three parallel law forms. Of the 162 sealed
+requirements, none lies above the limit.
+\item The frozen MUTATE control could not run on this spectral window, as recorded on 2026-11-04. No check failed.
+\end{itemize}
+
+\textbf{So the sealed prediction was not tested.} It did not come true and it did not fail. The record's standing headline,
+that no registered prediction has yet come true, is unchanged by the governing result.
+
+\section{A post hoc search, with every choice fixed first}
+The plan measures the limit in a circle the size of the stellar disc and over $\pm300$ km/s. The same release shows the dust
+continuum to be compact (peak S/N 6.1; half-light radius 0.78 kpc), and the published CO(6--5) line of this galaxy is narrow
+(FWHM $248\pm44$ km/s at $z=1.9975\pm0.0002$). A search matched to that was written down and committed before any new pixel
+was read: two centres (catalogue position; continuum peak), five radii from $0.15''$ to $0.88''$, 19 velocity cells, noise
+and a global false-positive rate from empty-sky positions in the same cube, one primary cell with no trials, and a rule that
+a positive result is a lead and never a detection under the plan.
+
+\begin{itemize}
+\item \textbf{Run 1 was faulty and is kept.} A grid tolerance made the continuum centre fall back to the catalogue position.
+There it finds nothing: largest S/N $+2.77$, p\_global = 0.0863.
+\item \textbf{Run 2}, with the centre where the criteria put it, $0.371''$ from the catalogue position:
+the primary cell ($0.30''$, $\pm300$ km/s) reads S/N $+2.41$, not detected, and gives $\log M_{\rm gas}<10.94$ inside that
+aperture. The search maximum is S/N $+5.88$ at the continuum peak, radius $0.20''$, $\pm100$ km/s
+($S\Delta v=+0.2186$, $\sigma=0.0372$ Jy km/s). No empty-sky position reaches it (largest 4.14 of 196).
+\item \textbf{Checks fixed before they were run} (amendment A1). With 980 off-source positions none reaches the target
+(largest 4.58); p\_global = 0.00102. With the continuum subtracted from the independent continuum image the cell reads S/N $+5.30$.
+In nine windows across the band only the one at the galaxy's redshift is positive; the largest other $|$S/N$|$ is 2.39.
+The two halves of the window read $+2.66$ and $+5.30$. The emission's centroid is $0.035''$ from the continuum peak.
+With the window taken from the published line instead ($0.30''$, $\pm124$ km/s) the cell reads $+5.17$ ($+4.44$ with the
+independent continuum). \textbf{The candidate survives all four graded checks.}
+\item \textbf{Independent audit.} A separate agent, told to break the result and working from the raw files without this
+lane's code, reproduced the cell exactly, found S/N between 4.9 and 6.7 across continuum treatments, and put the global
+probability below $3.5\times10^{-4}$. It also found faults in the lane: one control is vacuous, the injection twin is
+contaminated by the real excess, and the search is not blind, because it was opened after the governing run showed a weak
+positive excess. Its verdict: ``Calling it a candidate is fair; calling it a detection is not.''
+\end{itemize}
+
+\section{The CO(7--6) test, registered before it is read}
+CO(7--6) (observed 269.108 GHz) lies in the neighbouring spectral window of the same release, in a cube that was not
+part of the approved download and had not been read when this note was built (it was still downloading; the test script was
+committed first). The rule, fixed in amendment A1: same centre, radius $0.20''$, $\pm100$ km/s about CO(7--6), noise from the
+same off-source lattices. \textbf{S/N $\geq3$ on both lattices: ``CONFIRMED BY A SECOND LINE''. Otherwise ``NOT CONFIRMED BY
+CO(7--6)''}, which would not show the candidate false, because the line ratio is not fixed in advance. The outcome will be
+added as a new version of this record, whichever way it falls.
+
+\section{What this means for the predictions}
+\textbf{1. Under the frozen plan: no verdict.} That is the result of the registered test, and nothing below replaces it.
+
+\textbf{2. Read as if detected (post hoc, labelled).} The candidate's flux in its cell is $\log M_{\rm gas}=10.47$ by the
+plan's conversion (10.42 with the independent continuum; 10.66 if corrected for a 248 km/s line). The sealed requirement at
+the lower stellar mass is 10.43 (dark-energy-tracking) and 10.36 (constant $a_0$); at the higher stellar mass it is 9.82 and
+9.46, and the plan's rule still reads the dark-energy-tracking row consistent within its 0.2 dex systematics on both
+footings (the constant-$a_0$ row is consistent on the canonical footing and FLOOR on the alt footing). Through the plan's own wording rule the
+reading is ``framework side'' in 12 of 12 branches. That phrase means only this: a framework row is not in tension while the
+$a_0\propto H(z)$ row is. The deposited condition, gas near $10^{10}\,M_\odot$ inside $R_e$ counting against $a_0\propto H(z)$
+and the $\Lambda$CDM feedback scale, is met by the candidate if it is real.
+
+\textbf{3. What it does not show.} The acceleration at $R_e$ is $1.861\times10^{-10}$ m\,s$^{-2}$, about twice $a_0$, where a
+rotation curve is nearly Newtonian. With the candidate's gas, the stellar-mass systematic and both published stellar
+masses, the acceleration scale this one disc implies runs from $-0.57\times10^{-10}$ to $+1.62\times10^{-10}$ m\,s$^{-2}$. That range
+contains zero, contains the framework's value, and lies below $a_0\propto H(z)$, which would be $2.77\times10^{-10}$.
+So the disc, if the candidate holds, counts against an acceleration scale that grows with $H(z)$ and cannot tell this
+framework from Newtonian baryons, constant-$a_0$ MOND or a halo.
+
+\section{Assumptions in the numbers}
+The detection statistics (flux, noise, S/N, global probability) are sums of flux density over pixels and channels; no
+cosmological background, distance or model enters them. Masses scale as luminosity distance squared and lengths as angular
+distance, so the baryonic acceleration is unchanged by the background and the observed one scales inversely with distance.
+Replacing the plan's flat $\Lambda$CDM ($H_0$ 70, $\Omega_m$ 0.3) by $H_0$ 67.4, $\Omega_m$ 0.315, or by the evolving
+dark-energy background the sealed branch uses, moves $\log M$ by $+0.022$ and $+0.019$ dex and $\log g_{\rm obs}$ by $-0.011$
+and $-0.009$ dex. The tracer assumptions matter more: an excitation temperature of 40 K instead of 25 K moves $\log M_{\rm gas}$
+by $-0.249$ dex, and the higher carbon abundance by $-0.198$ dex. The stellar mass (two published values, a 0.2 dex systematic)
+and the circular speed (a forward model of H$\alpha$ kinematics with a pressure-support correction and a parametrised halo)
+are taken as published.
+
+\section{Stated against interest}
+\begin{itemize}
+\item The candidate is post hoc. The search was designed after the governing result was seen, and the audit judges the true
+number of trials larger than the frozen grid and not quantifiable.
+\item It is one line in one cube, $0.37''$ from the catalogue position, in a window three times narrower than the plan's.
+The pre-declared primary cell of the search itself reads only S/N $+2.41$.
+\item Run 1 failed through a coding fault, and the corrected run is the one that found the candidate. The fault and both runs are
+in the record, but the correction came after a look.
+\item One of the lane's controls tests nothing and its injection twin is contaminated; both are reported, not repaired.
+\item The release-day script was edited the day before the release to try mirror hosts, and that edit was committed only after the run.
+\item The flux is measured in a $0.20''$ aperture and a $\pm100$ km/s window, so the total line flux and gas mass are uncertain upward.
+\item A single disc excludes no model, and the governing result of the registered test is NO SIDE.
+\end{itemize}
+
+\section{Record}
+Governing plan and outputs: CFG809 (commit 966d50a87) and its harness outputs; result note of 2026-11-28 (commit 0c6d990ab2).
+Post hoc lane CIA1: criteria (c99f30e86b), amendment A1 (c0d1e01665), runs, checks, audit and the CO(7--6) script (8d0df255d8),
+with a Lean certificate of the lane's rules and arithmetic and a twin that fails. The archive deposited with this note holds
+those files as committed. No ALMA data file is redistributed.
+
+{\footnotesize This paper makes use of the following ALMA data: ADS/JAO.ALMA\#2025.1.01377.L. ALMA is a partnership of ESO (representing its
+member states), NSF (USA) and NINS (Japan), together with NRC (Canada), NSTC and ASIAA (Taiwan), and KASI (Republic of Korea), in
+cooperation with the Republic of Chile. The Joint ALMA Observatory is operated by ESO, AUI/NRAO and NAOJ.}
+\end{document}
