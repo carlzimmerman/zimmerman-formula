@@ -195,6 +195,17 @@ forecast for U4_27928, in which the law plays no part) and one that cannot be de
 the count this statement quotes is unchanged. No scorecard word changes; row 25's word stays the owner's call. This
 note quotes nothing.
 
+**Note 2026-11-29, evening: the eight rows re-graded.** On the owner's word, three lanes re-graded the rows the note
+above lists as not graded for the adopted rule, each through the source lane's own code with XJ1's layout, on both
+footings: RGD1 (rows 35, 36, 37), RGE1 (rows 39, 40, 41) and RGK1 (rows 12, 13), all under `closure_2026_11_29/`. No
+row's reading changes and the fails stay fails. As frozen, rows 12, 35, 36, 37, 39 and 41 read unchanged (row 41 by a
+bound). Row 13 has no verdict as frozen, because a neighbour kernel failed its known answer, and row 40 reads open as
+frozen through an error in the lane's own criteria; post hoc both read unchanged. Row 39's one gate that reads as a
+break of the law's ceiling now sits on its line and is fragile on both footings. The early-type KiDS stacks sit 4.9
+widths above the adopted layout, and the wide Euclid lenses still break the ceiling. Nothing in Sections 2 to 6
+changes word or number, and no scorecard word changes. The readings are collected in Section 9 of
+`closure_2026_11_29/FORM6_form_b_six_rules_adopted/FORM_B_SIX_RULES.md`. This note quotes nothing.
+
 **What "bounded" means.** The record can now say, without another lane, what the form is, which of its numbers are
 fitted, where it was tested and holds, where it fails, what it is silent on, and which frozen lines would kill it. It
 cannot say that the form is derived or that it passes. Section 6 lists what a derived closure would need; none of it

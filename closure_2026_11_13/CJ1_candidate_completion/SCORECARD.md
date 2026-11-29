@@ -116,6 +116,19 @@ within 0.02 dex, or graded with the layout by XJ1, XJ1R, BJ1 or WLJ2), 8 / 4 are
 (f) is not a number of the adopted form. Under the adopted rule row 25 would be placed FAILS; changing that word is
 still the owner's decision. The audit reads 189 of 189.
 
+Updated again 2026-11-29, evening, by the lead after the owner's "Re-grade the rows": this paragraph only. No word,
+count, quote or row note changes. Three lanes under `closure_2026_11_29/` re-graded the eight rows the paragraph above
+lists as not graded for the adopted rule, through each source lane's own code with XJ1's layout, on both footings:
+RGD1 (rows 35, 36, 37), RGE1 (rows 39, 40, 41) and RGK1 (rows 12, 13). No row's reading changes. As frozen: rows 35,
+36 and 37 keep every label; row 39 is unchanged and fragile on both footings (EUC18's fraction above the margin sits
+on its 0.25 line on alt and loses its word under EUC18's own effective-radius bracket on both); row 40 reads open
+through an error in RGE1's own criteria, with every graded gate unchanged, and post hoc unchanged; row 41 is unchanged
+by a bound, the gas lanes not re-run; row 12 is unchanged (late types consistent with the layout and fragile, early
+types 4.9 widths above it); row 13 has no verdict on canonical and was not completed on alt, because a neighbour
+kernel failed its known answer, and post hoc it passes on both, fragile on alt. The words in this table stay as placed
+for the crossing-speed joint. Placing words for the adopted form, rows 12, 13 and 25 included, is the owner's
+decision. The audit reads 189 of 189.
+
 Words for the completed form (fixed list): PASSES / FAILS / FAILS ON COVERAGE ONLY / PASSES TRIVIALLY (the form equals
 the reference there) / EQUALS THE LAW (unchanged by rule 6: the form gives the law's own layout there, so the row's
 verdict on the law carries over) / NO POWER / DEPENDS ON AN UNTESTED ASSUMPTION / NOT GRADED FOR THIS FORM.

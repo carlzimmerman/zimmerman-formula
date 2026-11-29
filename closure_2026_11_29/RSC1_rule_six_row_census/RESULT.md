@@ -104,4 +104,21 @@ Written after the classes were printed. `rsc1_posthoc.out`.
 - The Milky Way rows use one radius per row, typed from the lanes' result files (criteria section 3).
 - The 0.02 dex line is the lead's choice, frozen before the run and not bracketed.
 
+## 9. Note 2026-11-29, evening: the rows classed N were re-graded
+
+Added by the lead after the lanes below reported. Sections 1 to 8, the classes and the counts are left as run.
+
+The eight rows this census classed as not graded for the adopted rule were re-graded the same day, through each source
+lane's own code: RGD1 (rows 35, 36, 37), RGE1 (rows 39, 40, 41) and RGK1 (rows 12, 13), all under
+`closure_2026_11_29/`. No row's reading changes. Three statements of this census are corrected by them:
+
+- **Lenses above the 0.02 dex line on alt.** In the lens lanes' own convention (the law uncapped and projected to
+  10^6 kpc) the change on a slow lens reaches 0.0253 / 0.0318 dex. So alt does have lenses above the line, and the
+  class L* this census gave rows 39 to 41 on alt does not hold in that convention. In this census's own convention
+  RGE1 reproduces every lens number printed here.
+- **Lenses faster than v*.** This census did not separate them (Section 8). At the in-mask mass there are 108 / 22.
+  Under the adopted rule they take the reference layout and gain about 0.16 dex inside the Einstein radius.
+- **NGC 1052's mass.** RB2's code holds it (1e11 solar masses); only `rb2.json` lacks it. At that mass DF4's host mass
+  changes by 0.025 / 0.009 dex, less than the largest value of the scan in Section 6.
+
 Kappa = 1/2 FITTED. Rule 5 and rule 6 are rules, not solutions of the action. Not a derived closure.

@@ -123,4 +123,71 @@ shear and four low dwarfs, its weak-lensing amplitude reads as a fail with the e
 canonical (four on alt) have not been graded with its layout. No registered prediction has come true. Gaia DR4 on
 2026-12-02 can kill it and cannot confirm it.
 
+## 9. Note 2026-11-29, evening: the eight rows re-graded with the adopted layout
+
+Added after the owner's "Re-grade the rows". Sections 1 to 8 are left as written. Three lanes re-graded the rows that
+Section 4 lists as not graded for the adopted rule. Each ran the source lane's own code with XJ1's layout in place of
+the law's halo, on both footings, with its criteria committed alone before any script or number.
+
+**No row's reading changes, on either footing. The fails stay fails. Six of the eight rows carry their graded reading
+as frozen (12, 35, 36, 37, 39, 41); two carry it only post hoc (13 and 40).**
+
+- **Rows 35, 36, 37, the dwarfs** (`closure_2026_11_29/RGD1_dwarf_rows_adopted_rule/`):
+  "| 35, MW ultra-faints and bright M31 dwarfs | LABELS UNCHANGED | LABELS UNCHANGED |" [Q34],
+  "| 36, DF2, DF4, NGC 147, IC 1613 | LABELS UNCHANGED | LABELS UNCHANGED |" [Q35] and
+  "| 37, Coma UDGs and MW classical dwarfs | LABELS UNCHANGED | LABELS UNCHANGED |" [Q36].
+  The largest move in a graded statistic is 0.0075 dex, against that statistic's uncertainty of 0.098. The
+  ultra-faints and the bright M31 dwarfs still sit above the form; DF2, DF4, NGC 147 and IC 1613 still sit below it.
+  XJ1's code caps a halo at its share and the dwarf lane never capped one: RGD1 graded without the cap and ran the
+  capped form beside it, and no label differs.
+- **Rows 39, 40, 41, the Euclid lenses** (`closure_2026_11_29/RGE1_euclid_lens_rows_adopted_rule/`):
+  "| **39** Euclid lenses at the law's ceiling | **ROW READING UNCHANGED UNDER THE ADOPTED RULE, FRAGILE** (G3 Q2 on
+  both footings) | same |" [Q37],
+  "| **40** Wide lenses break the ceiling | **ROW READING OPEN** (G7's frozen bound reads COULD CHANGE, because the
+  bound read the wrong column; every graded gate is UNCHANGED) | unchanged: the rebuilt G7 moves by 0.002 |" [Q38] and
+  "| **41** Wide-lens extra mass as hot gas | **ROW READING UNCHANGED UNDER THE ADOPTED RULE** (a bound, not a
+  re-run) | same |" [Q39].
+  - Every gate keeps its word and moves toward the form by a few thousandths. The layout puts a median of 0.0025 /
+    0.0018 dex more mass inside the Einstein radius of a slow lens. The 108 / 22 lenses faster than v* take the
+    reference layout and gain about 0.16 dex.
+  - The one gate that reads CEILING BROKEN (EUC18's fraction above the margin) now sits on its line of 0.25: with the
+    adopted layout "alt f25 lo min 0.2500, b_med hi max +0.2418" [Q40], a tie. Under EUC18's own effective-radius
+    bracket it reads NO VERDICT on both footings:
+    "canonical f25 lo min 0.2419, b_med hi max +0.2372 | alt f25 lo min 0.2226, b_med hi max +0.2225" [Q41]. Under the
+    law only alt was fragile there.
+  - The wide lenses still break the ceiling (fraction above the margin 0.444 to 0.427 / 0.379 to 0.379) and still lack
+    about a quarter of their lensing lower bound (0.294 to 0.272 / 0.258 to 0.247).
+  - Row 40 reads OPEN as frozen only through an error in the lane's own criteria. Row 41 is a bound: the gas lanes
+    were not re-run.
+- **Rows 12, 13, the KiDS stacks** (`closure_2026_11_29/RGK1_kids_stack_rows_adopted_rule/`):
+  "| 12 late types (KO2, A3's comparison) | canonical | LAYOUT CONSISTENT, FRAGILE (untied design) | - | READING
+  UNCHANGED |" [Q42] and
+  "| 12 early types | canonical | LAYOUT MISSES (data above) | - | READING UNCHANGED |" [Q43]; alt reads the same.
+  - The adopted layout predicts an outer-to-inner ratio of 0.14, where form B's earlier truncated halo gave 0.00 to
+    0.04. The early types' data (0.487 +- 0.071) still sit 4.9 widths above it; the late types (0.277 +- 0.183) sit
+    0.75 widths above it in the primary design and 3.5 in the untied one. Both types stay 4 and 7 widths below the
+    law's own field.
+  - Row 13: "| 13 host-free (ONE1) | canonical | **NO VERDICT** (KA-N failed) | KiDS host-free: PASSES | READING
+    UNCHANGED (post hoc) |" [Q44] and "| 13 host-free | alt | NOT COMPLETED (frozen run stopped, A1) | KiDS
+    host-free: PASSES | READING UNCHANGED, FRAGILE (k = 1) (post hoc) |" [Q45]. The frozen run's neighbour kernel
+    failed its own known answer, so as frozen row 13 has no verdict under the adopted rule. The passing label is post
+    hoc, at a looser kernel tolerance, and on alt its k = 1 bracket fails (early types +2.14).
+- **Corrections to the census (RSC1).** In the lens lanes' own convention the change on a slow lens reaches 0.0253 /
+  0.0318 dex, so alt does have lenses above RSC1's 0.02 line. RSC1 did not separate the lenses faster than v*. RB2's
+  code holds NGC 1052's mass (1e11 solar masses); RSC1 had scanned a range instead.
+- **The lead's checks.** The lead repeated RGD1's reference and graded runs, RGE1's light run and the two EUC13 runs
+  behind the fragile gate, RGK1's row 12 chain and RGK1's row 13 chain from scratch. Each reproduced the committed
+  numbers; only timing lines differ. Each wrong twin fails its known answers and prints no label. A projection written
+  independently by the lead (scipy quadrature in SI, the law hand-coded) agrees with RGE1's wrapped engine to 1 part
+  in 10,000 on six lenses (four slow, two fast; ten lens-and-footing cases).
+- **Not done.** The gas lanes of row 41 were bounded, not re-run. Row 13's R_3 brackets on alt, ONE1's share brackets
+  and KO2's B1 and B2 brackets were not run. The five no-power rows were not re-read. No scorecard word is changed
+  here: placing words for the adopted form, row 25's included, is the owner's decision.
+
+**Read with this note,** Section 4's "not graded" list and Section 8's "eight rows on canonical (four on alt) have not
+been graded with its layout" describe the record before the re-grades. The paragraph of Section 8 now ends: its
+weak-lensing amplitude reads as a fail with the exact junction; the eight rows that had not been graded with its
+layout have been, and none changes its reading (two of them post hoc only); the early-type KiDS stacks sit 4.9 widths
+above its layout and the wide Euclid lenses still break its ceiling.
+
 Kappa = 1/2 FITTED. Rule 5 and rule 6 are rules, not solutions of the action. Not a derived closure.
