@@ -1,0 +1,76 @@
+kappa = 1/2 FITTED; not theory closed. Adopts nothing.
+PAY3 stage A ledger (blind builder). Cold dark energy: a field component, not a particle.
+mutation arm: M1
+seal: FROZEN_CRITERIA.md sha256 9fdbe207a85330c78b6ca84311808dace57d4903df55cb25f74e85e3c7702d7e MATCHES SEAL.md
+C1 balance A = g_N + g_f + g_h  <=>  g = law(a0, g_N + g_f) [simple law g = (g_b + sqrt(g_b^2 + 4 g_b a0))/2]: max rel residual 1.97e+00 (FAILS)
+  with g_f = 0: g_h = X(x)/x^2, X = (sqrt(1+4x^2)-1)/2, x_t^2 = X_s(1+X_s) (rule 5's capped halo)
+C2 (derived): moving dm outward at x changes w by -dm/x^2 just behind it, so d(U_rep)/dr = -dm [phi'(w) - w], phi(w) = -w - ln(1-w), phi' = w/(1-w) = A; force per mass from -grad(E_bh + U_rep) = A - g_h - g_N, which is section 1's force. Conserved: kinetic + E_bh + U_rep (checked in KA4).
+KA1 closed forms E_bh = -asinh(2x_t), E_hhN = -[x_t - asinh(2x_t)/2] vs quadrature: max rel 7.68e-30 -> PASS
+KA2 small X_s=1e-06: E_W/|E_hhN| - ln(1/X_s)/2 = -6.122357, target 1/3+ln2 = 1.026481, residual -7.15e+00 FAIL
+KA2 small X_s=1e-08: E_W/|E_hhN| - ln(1/X_s)/2 = -8.424942, target 1/3+ln2 = 1.026481, residual -9.45e+00 FAIL
+KA2 weak  X_s=10000: U_rep - (2/3)asinh(sqrt X_s) = -6.291465, target -4/9, residual -5.85e+00; E_W/|E_hhN| - 1 = -2.76e-04 FAIL
+KA2 weak  X_s=1e+06: U_rep - (2/3)asinh(sqrt X_s) = -9.361492, target -4/9, residual -8.92e+00; E_W/|E_hhN| - 1 = -4.29e-06 FAIL
+KA3 mu_H closed form vs centred FD of E_H: max |diff| 0.35 -> FAIL
+KA4a E_W quadrature vs Int mu_H dX - E_bh - E_hhN: max rel 3.25 -> FAIL
+KA4b X_s=5.41 N=200 shells at 1.1 x equilibrium: section-1 force (shell mass-averaged) vs -grad(E_bh+U_rep)/m: max rel 8.74e-01 -> FAIL (info: force at the shell's mid mass, max rel 6.92e+00)
+KA4b X_s=59.5 N=200 shells at 1.3 x equilibrium: section-1 force (shell mass-averaged) vs -grad(E_bh+U_rep)/m: max rel 7.36e-01 -> FAIL (info: force at the shell's mid mass, max rel 2.79e+00)
+KA4c X_s=5.41 N=200 released at 1.1x: run to t=0.0025 (cap g_h = a0 reached (w = 1 - 1e-6)); drift of K+E_bh+U_rep 2.36e-05 (rel 1.00e-05); drift with E_hhN 6.019e-06; ratio 2.56e-01 -> FAIL
+KA4c X_s=59.5 N=120 released at 1.1x: run to t=0.2288 (cap g_h = a0 reached (w = 1 - 1e-6)); drift of K+E_bh+U_rep 2.72e-02 (rel 7.99e-03); drift with E_hhN 1.154e-02; ratio 4.24e-01 -> FAIL
+KA5 equilibrium: max |A - g_N - g_h|/g_N on 800 shells 2.00e+00 -> FAIL
+KA6 virial 2T+W (circular orbits): max rel 1.87e-35; ledger E_F vs T+W: max rel 9.36e-36 -> PASS
+
+TABLE (eps0 = G M_b^2/r_M = M_b v_f^2; X_s in M_b; x_t in r_M)
+     X_s        x_t        E_bh       E_hhN         E_W         E_H         E_F       D_fix       D_vir       f_vac     label
+    0.01     0.1005    -0.19967 -0.00066468   0.0005226    -0.19981    -0.10017   0.0005226   -0.099644      -5.859  RELEASES
+     0.1    0.33166    -0.62236   -0.020481    0.016252    -0.62659    -0.32142    0.016252    -0.30517     -0.4992  RELEASES
+     0.5    0.86603      -1.317    -0.20755     0.17003     -1.3545    -0.76225     0.17003    -0.59222    -0.05442  RELEASES
+       1     1.4142     -1.7627    -0.53284     0.44855      -1.847     -1.1478     0.44855    -0.69924    -0.01475  RELEASES
+       2     2.4495     -2.2924     -1.3033      1.1351     -2.4606     -1.7979      1.1351    -0.66277   -0.002691  RELEASES
+    5.41     5.8888     -3.1611     -4.3082      3.9449     -3.5244     -3.7347      3.9449     0.21024   6.145e-05   ABSORBS
+      10     10.488     -3.7371     -8.6195      8.0986      -4.258     -6.1783      8.0986      1.9203   9.934e-05   ABSORBS
+   20.96     21.454     -4.4523     -19.228      18.493     -5.1876      -11.84      18.493      6.6525   4.021e-05   ABSORBS
+    59.5     59.998     -5.4806     -57.258      56.195     -6.5433     -31.369      56.195      24.826    6.86e-06   ABSORBS
+     100      100.5     -5.9964     -97.501      96.269     -7.2275     -51.748      96.269      44.521   2.618e-06   ABSORBS
+    1000     1000.5     -8.2945     -996.35      994.36     -10.287     -502.32      994.36      492.04   2.932e-08   ABSORBS
+     X_s        mu_H      e_circ
+    0.01    -9.75005    -5.02494
+     0.1    -2.72574    -1.65831
+     0.5   -0.921554   -0.866025
+       1    -0.53284   -0.707107
+       2   -0.293515   -0.612372
+    5.41      -0.117   -0.544252
+      10  -0.0647673   -0.524404
+   20.96  -0.0313627   -0.511789
+    59.5  -0.0111485   -0.504184
+     100 -0.00664677   -0.502494
+    1000 -0.000666467    -0.50025
+slope D_vir/X_s: X_s=100 -> 0.44521, X_s=1000 -> 0.492037 (v_f^2 per unit held charge)
+D_vir roots on (0,100]: 4.755623315
+X_marg (mu_H = dE_H/dX_s equals e_circ at x_t), roots on [1e-6, 1e4]: 1.301609645
+BR-b Plummer b=0.3 r_M: D_vir roots 3.9652476; D_vir(59.5) = 25.0609 | info, dust virialised in the Plummer field: roots 0.00042601521, 3.2586068, D_vir(59.5) = 25.2484
+BR-b Plummer b=1.0 r_M: D_vir roots 2.7366907; D_vir(59.5) = 25.3751 | info, dust virialised in the Plummer field: roots none, D_vir(59.5) = 25.7084
+local W/(rho_DE c^2) = [-w - ln(1-w)]/(16 pi): w=0.1 9.3301e-05, w=0.5 0.00188071, w=0.9 0.00513565
+f_vac = D_vir/E_vac, E_vac = (16 pi/3) x_t^3 eps0 (kappa = 1/2; scales as kappa^2): X_s=0.01: -5.859, X_s=0.1: -0.4992, X_s=0.5: -0.05442, X_s=1: -0.01475, X_s=2: -0.002691, X_s=5.41: 6.145e-05, X_s=10: 9.934e-05, X_s=20.96: 4.021e-05, X_s=59.5: 6.86e-06, X_s=100: 2.618e-06, X_s=1000: 2.932e-08
+D-ta a0=9.3603e-11 13.8 Gyr logM= 9.40: X_ta = 32.8244; D_ta(59.5) = 8.9954 eps0 (E_ta = -15.539)
+D-ta a0=9.3603e-11 13.8 Gyr logM=10.45: X_ta = 24.7884; D_ta(59.5) = 16.706 eps0 (E_ta = -23.249)
+D-ta a0=9.3603e-11 13.8 Gyr logM=10.70: X_ta = 23.1763; D_ta(59.5) = 19.047 eps0 (E_ta = -25.591)
+D-ta a0=9.3603e-11 13.8 Gyr logM=10.90: X_ta = 21.96; D_ta(59.5) = 21.089 eps0 (E_ta = -27.632)
+D-ta a0=9.3603e-11 2.6 Gyr  logM= 9.40: X_ta = 15.0134; D_ta(59.5) = 40.737 eps0 (E_ta = -47.281)
+D-ta a0=9.3603e-11 2.6 Gyr  logM=10.45: X_ta = 11.2443; D_ta(59.5) = 64.2 eps0 (E_ta = -70.743)
+D-ta a0=9.3603e-11 2.6 Gyr  logM=10.70: X_ta = 10.4909; D_ta(59.5) = 71.323 eps0 (E_ta = -77.867)
+D-ta a0=9.3603e-11 2.6 Gyr  logM=10.90: X_ta = 9.92316; D_ta(59.5) = 77.535 eps0 (E_ta = -84.078)
+D-ta a0=1.1312e-10 13.8 Gyr logM= 9.40: X_ta = 35.0507; D_ta(59.5) = 7.5915 eps0 (E_ta = -14.135)
+D-ta a0=1.1312e-10 13.8 Gyr logM=10.45: X_ta = 26.4855; D_ta(59.5) = 14.606 eps0 (E_ta = -21.149)
+D-ta a0=1.1312e-10 13.8 Gyr logM=10.70: X_ta = 24.7668; D_ta(59.5) = 16.735 eps0 (E_ta = -23.279)
+D-ta a0=1.1312e-10 13.8 Gyr logM=10.90: X_ta = 23.4699; D_ta(59.5) = 18.592 eps0 (E_ta = -25.136)
+D-ta a0=1.1312e-10 2.6 Gyr  logM= 9.40: X_ta = 16.0608; D_ta(59.5) = 36.466 eps0 (E_ta = -43.009)
+D-ta a0=1.1312e-10 2.6 Gyr  logM=10.45: X_ta = 12.0385; D_ta(59.5) = 57.808 eps0 (E_ta = -64.352)
+D-ta a0=1.1312e-10 2.6 Gyr  logM=10.70: X_ta = 11.2341; D_ta(59.5) = 64.288 eps0 (E_ta = -70.831)
+D-ta a0=1.1312e-10 2.6 Gyr  logM=10.90: X_ta = 10.628; D_ta(59.5) = 69.939 eps0 (E_ta = -76.482)
+
+per-X_s labels (D_vir): 0.01 RELEASES, 0.1 RELEASES, 0.5 RELEASES, 1 RELEASES, 2 RELEASES, 5.41 ABSORBS, 10 ABSORBS, 20.96 ABSORBS, 59.5 ABSORBS, 100 ABSORBS, 1000 ABSORBS
+LANE WORD (stage A): NO VERDICT
+  reason: a known answer fails
+stage B comparison: pending (lead)
+runtime 58.0 s
+kappa = 1/2 FITTED; not theory closed. Adopts nothing.

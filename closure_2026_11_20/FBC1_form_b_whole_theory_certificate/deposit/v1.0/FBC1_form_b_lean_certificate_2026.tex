@@ -1,0 +1,94 @@
+% FBC1 note v1.0 (2026-11-20): the a0 law's adopted form (form B) as one Lean file. A certificate of mathematics, not a completion.
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Form B in One Lean File: 86 Machine-Checked Theorems, Two Fitted Constants and One Hypothesis}}
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\sloppy
+\begin{document}
+\begin{center}
+{\Large\bfseries Form B in One Lean File:\\ 86 Machine-Checked Theorems, Two Fitted Constants and One Hypothesis}\\[6pt]
+{\small Lean certificate (FBC1), version 1.0, 2026-11-20. Carl P. Zimmerman, Briar Creek Tech.\\
+Companions: PAPER72 (version 1.7, DOI 10.5281/zenodo.24249046); the closure note of 2026-11-20 (version 1.1, DOI 10.5281/zenodo.24405672).\\
+$\kappa=\tfrac12$ is fitted. The theory is not closed. Nothing here says the data favour this framework.}
+\end{center}
+
+\begin{abstract}\noindent
+The algebra and calculus of the $a_0$ law's adopted form (form B: the law plus a cold dark-energy component counted once) are written as one Lean 4 file and checked against Mathlib. Lean accepts all 86 theorems, with no \texttt{sorry} and no axiom beyond its three standard ones, and each of 90 deliberately altered statements fails to compile.
+This certifies mathematics, not physics, and it is not a completion of the theory.
+Each statement in the file is one of five things: a theorem; a fitted constant ($\kappa=\tfrac12$, and the share 5.41); a rule that is not a solution of the action (the hot branch); arithmetic of a candidate sixth rule that is not adopted; or a hypothesis.
+The one hypothesis is the end state that a conversion of cold dust into the law's standing halo would have to produce. The conversion itself is not formalised, and the record's own lanes say the adopted action does not deliver it.
+This is an AI-assisted research programme. It is not peer reviewed and no outside group has reproduced it.
+\end{abstract}
+
+\section*{Rules}
+Two footings, never pooled: $a_0=9.3603\times10^{-11}$ (canonical) and $1.1312\times10^{-10}$\,m\,s$^{-2}$ (alternative). The cold component is a gravitating field component, never a particle. A theorem here says that a conclusion follows from stated premises. It does not say that nature obeys the premises, it grades no data row, and it changes no label, scorecard word or count of the record. A theorem with decimals certifies arithmetic on the quoted inputs, not the inputs. The record's closure statement (in PAPER72 version 1.7) stands as written; this note is not a second one.
+
+\section*{1. What is proved}
+The file treats a point mass or a round system, with the clock's dust term off inside the halo and no screening term. $x=r/r_M$, $r_M=\sqrt{GM_b/a_0}$, $u=|A|/a_0$, $K=4\pi G$.
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{1.5cm}L@{}}
+\toprule
+part & theorems & statements\\ \midrule
+1 The law, $g^2/(a_0+g)=g_N$ & L1--L10 & The root $g=[g_N+\sqrt{g_N^2+4g_Na_0}]/2$ solves it and is the only nonnegative solution; $g_N\le g<g_N+a_0$; $g$ increases strictly with $g_N$; the cold pull $g_c=g-g_N$ obeys $g_cg=a_0g_N$. As limits: $g/g_N\to1$ and $g_c\to a_0$ at high acceleration, $g^2/(a_0g_N)\to1$ at low. Around a point mass $v^4=GM(a_0+g)$ exactly, so $v^4\to GMa_0$.\\
+2 The scale $a_0=\kappa c\sqrt{G\rho_{\rm DE}}$ & K1--K8 & At $\kappa=\tfrac12$, $\Lambda=32\pi a_0^2/c^4$. With $H^2=8\pi G\rho/3$, $(cH/a_0)^2=8\pi/(3\kappa^2)$ for every density: once $\kappa$ is chosen the match of $a_0$ to $cH$ is an identity, not a test, and $\kappa=\tfrac12$ is the same statement as $(cH/a_0)^2=32\pi/3$. Arithmetic: $\kappa=\tfrac12$, $H_0=67.4$, $\Omega_\Lambda=0.6847$ give $9.3603\times10^{-11}<a_0<9.3604\times10^{-11}$; the total density gives $1.1312\times10^{-10}<a_0<1.1313\times10^{-10}$.\\
+3 The halo of a round system & P1--P10 & The enclosed cold mass is $M_bX(x)$, $X=[\sqrt{1+4x^2}-1]/2$, with $Xg=a_0$; $x-\tfrac12<X<x$ and $x^2-x^4\le X\le x^2$; $59.502<X(60)<59.5025$. The capped halo ends at $x_t^2=X_s(1+X_s)$, where the field is continuous and equals $a_0/X_s$. For the law's halo around a point mass the cold mass inside $r$ is below $a_0r^2/G$.\\
+\bottomrule
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{1.5cm}L@{}}
+\toprule
+part & theorems & statements\\ \midrule
+4 The law sector of the action & A1--A7 & Stationarity of the Legendre pair gives the polarization $K|P|=a_0u/(1+u)$, below $a_0$ for every field strength; eliminating $P$ gives $J=(a_0^2/K)[u-\ln(1+u)]$, whose derivative is $|P|$; $\mu(g/a_0)\,g=g_N$ with $\mu=u/(1+u)$ is the law. The radial stress identity holds for any round profile: an identity of the sector, not evidence that a profile is a solution.\\
+5 The falling clock & C1--C6 & $w=(Q-1)/(Q+1)$, $c_s^2=(Q-1)/Q$, and conservation gives $w(a)=w_0/(w_0+a^3)$ with $w_0=I_0/(4\mu_K^2)$. $w\le\epsilon$ exactly when $\mu_K^2\ge I_0(1-\epsilon)/(4\epsilon a^3)$; on the record's inputs that line lies between 198 and 199 per Mpc. A standing clock in a well of potential $\Phi$ carries dust $2\mu_K^2(-\Phi)/I_0$ times the mean.\\
+6 The constant wall, as logic & W1a--W1d & No single constant, and no stiffness that is a function of one key, meets an early floor that lies above a galaxy ceiling. One statement fixes the scope: this does not exclude a second variable, as a fact about functions only. Every such key tried on the record fails.\\
+7 Amount; hot branch & B1, B2, R1 & The law's halo to $60\,r_M$ holds 10.99 to 11.0 times the share; with only its own share it would end at 5.88 to 5.89\,$r_M$; the hot branch's bookkeeping.\\
+8 Candidate sixth rule, not adopted & J1--J3 & The crossing speed $v=a_0/(10\,qH)$ as an algebraic intersection; 668.5 to 668.6 and 807.9 to 808.0\,km\,s$^{-1}$.\\
+9 The end state & Z1--Z4 & Section 3.\\
+\bottomrule
+\end{tabularx}
+
+\section*{2. What is not proved}
+\begin{itemize}
+\item Physics. No data row, no label, no pass.
+\item $\kappa$ and the share. Both are fitted. $\kappa$ is an argument of the definition of $a_0$; 5.41 appears only as a literal inside arithmetic.
+\item The conversion. It is not formalised, even as a hypothesis. Only its outcome is, and only as a hypothesis.
+\item The covariant field equations of the adopted action. Mathlib has no general relativity; parts 4 and 5 certify the weak-field static and expanding-background reductions. Discs, external fields and the screening term are not in the file.
+\item The compactness wall in general. The record states it for any flow and any surface. Here only its pointwise part (the polarization is below $a_0$) and the point-mass case are proved.
+\item The sixth rule. It is missing from the adopted form; part 8 is arithmetic of a candidate.
+\end{itemize}
+
+\section*{3. The end state, as a hypothesis}
+The file's one hypothesis says: inside a junction the enclosed cold mass is the law's, $M=X(x)$; beyond it the whole share $X_s$ is enclosed and nothing more. It is the capped halo of the record's equation sheet for an isolated round system: an enclosed-mass profile and nothing else. If it holds, the junction radius is forced and the profile is the capped law (Z1), and the field is the law inside and Newton for $M_b(1+X_s)$ outside (Z3). Such a profile exists as a static shape (Z2). No theorem produces it from the clock's equations of motion. It leaves out a flow that carries the charge in, the transition of finite width, the conserved current's interface condition and the equation for the clock behind a fold; and the share $X_s$ is an input rule.
+
+The record already speaks against it. The falling clock folds and the equations stop (lane COL1); the flow delivers a small part of the charge (CSD1); in a gated collapse at least 99.8\,\% of the delivered charge stays dust (GCR1). Lane LFS1 (2026-11-10, label ILL-POSED) found that in the adopted action a static region whose edge lies in free-falling clock has zero polarization charge in total, by Gauss's theorem, so from outside it shows only its baryons. LFS1 also ran the other branch, the polarization continued past the edge: its edge row then passes and its label stays, because a static halo cannot grow. Theorem Z4 adds only the closed form of what that branch needs: a clock outside the junction held at acceleration $A=a_0X_s/(x^2-X_s)$, equal to the field at the junction and below it beyond. It is algebra, no lane has graded its reading, and it is not a mechanism.
+
+\section*{4. Checks}
+\begin{itemize}
+\item The certificate compiles: exit 0, and Lean prints nothing.
+\item Each of the 90 declarations (86 theorems and 4 helper lemmas) depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\item Mutation twin: one altered statement per declaration, with the declaration's own proof. 90 of 90 fail; the 100 errors all lie inside mutants and the unchanged first part compiles. A failing mutant shows that its proof does not go through. Each alteration was chosen, and checked by hand, to be false; Lean does not prove that.
+\item An audit script passes 24 of 24 checks, and its self-test catches 15 of 15 damaged inputs.
+\item 89 certificate files already on the record for the form and its action (75 in lane folders of 2026-11-07 to 11-20 and 14 kept in the Lean project folder) hold 943 theorems and lemmas and recompile on the same build, 89 of 89 with exit 0; 25 carry linter warnings.
+\item A second AI session, given the files and the record's documents but not the author's conclusions, compared every statement with its source. It found no formula, factor, sign or number in a theorem statement that differs from the source. It found one wrong formula in a comment, one theorem stated more weakly than its comment, and sentences that claimed more than the theorems prove; all were corrected and everything was recompiled. It then read the corrected text and a draft of this note.
+\end{itemize}
+
+\section*{Method}
+Lean \texttt{v4.34.0-rc2}; Mathlib at commit \texttt{85e3a25e006c} (tag \texttt{v4.34.0-rc2}). One file, namespace \texttt{FBC1}, no \texttt{sorry}, no added axiom, no option changed. The theorems:\par
+{\footnotesize\ttfamily\raggedright L1\_law\_solves, L2\_law\_unique, L3\_law\_zero, L3\_law\_nonneg, L3\_law\_pos, L4\_newton\_le\_law, L4\_law\_lt\_newton\_add, L5\_law\_strictMono, L6\_law\_mono\_a0, L7\_pull\_times\_g, L7\_pull\_bounds, L7\_pull\_closed, L8\_mu\_form, L8\_nu\_form, L9\_continuous, L9\_newtonian\_ratio, L9\_newtonian\_pull, L9\_deep\_identity, L9\_deep\_limit, L10\_flat\_speed\_exact, L10\_btfr\_limit, K1\_a0\_sq, K1\_a0\_pos, K2\_lambda\_form, K2\_lambda\_at\_half, K3\_horizon\_ratio, K4\_kappa\_iff\_Z, K5\_footing\_ratio, K6\_pressure\_scale, K6\_column\_density, K7\_a0\_tracks\_dark\_energy, K8\_a0\_from\_H0, K8\_canonical\_footing, K8\_alt\_footing, P1\_law\_point\_mass, P2\_enclosed\_cold\_mass, P3\_cold\_mass\_times\_g, P4\_halo\_zero, P4\_halo\_nonneg, P4\_halo\_weak\_field, P4\_halo\_lt\_sq, P4\_halo\_strictMono, P5\_halo\_inverse, P6\_amount\_at\_60, P7\_halo\_deriv, P7\_density\_positive, P8\_strong\_field, P9\_junction\_value, P9\_inside, P9\_outside, P9\_field\_at\_junction, P9\_no\_charge\_no\_halo, P10\_cap\_in\_SI, P10\_no\_horizon, A1\_W\_deriv, A2\_legendre\_stationary, A2\_polarization\_cap, A3\_legendre\_value, A4\_J\_deriv, A5\_mu\_gives\_law, A6\_radial\_stress\_balance, A7\_isothermal\_dispersion, A7\_dispersion\_value, C1\_w\_of\_Q, C2\_charge\_and\_density\_derivs, C2\_sound\_speed, C3\_offset\_from\_charge, C3\_w\_of\_a, C4\_cold\_threshold, C4\_cmb\_line\_bracket, C5\_w\_antitone, C6\_static\_dust\_over\_mean, W1a\_no\_single\_constant, W1b\_no\_one\_key, W1c\_two\_keys\_suffice, W1d\_record\_lines, B1\_amount\_over\_share, B2\_own\_share\_runs\_out, R1\_hot\_branch, J1\_speed\_intersection, J2\_same\_radius\_ratio, J3\_vstar\_values, Z1\_end\_state\_unique, Z2\_end\_state\_exists\_as\_a\_shape, Z3\_field\_from\_end\_state, Z4\_exterior\_clock.\par}
+
+\section*{Limits}
+The statements are for a point mass or a round system and for the quadratic clock term. The isothermal statement (A7) is about an isotropic pressure; the sector's stress is not reduced to it. The constant-wall statements are logic about numbers and functions: they restate the wall with the record's lines and do not prove it. The recompile covers certificates, not their mutation twins, and not other older certificates. A theorem that restated the arithmetic of the amount census was removed before deposit, because version 1.1 of the closure note corrected that census. One AI session wrote the file and a second read it; no person outside the programme has checked it.
+
+\section*{Files}
+The supplement holds \texttt{FBC1.lean}, its mutation twin and its axiom listing with their compile outputs, the scripts that build and audit them, the list and the summary of the recompile, the result note, a note on compiling outside the repository, this note's source and audit, and a manifest with every file's sha256. The repository that holds this folder was not pushed at the time of deposit, and the folder is not committed.
+\end{document}

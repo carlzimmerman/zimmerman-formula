@@ -1,0 +1,29 @@
+PAY1 stage A ledger MUTATE M4. kappa = 1/2 FITTED; not theory closed. Adopts nothing. mp.dps = 40
+[M4] === arm M4 ===
+[M4] KA1 closed forms E_bh = -asinh(2 x_t), E_hhN = -[x_t - asinh(2 x_t)/2] vs quadrature, max rel residual 3.49 (tol 1e-12) -> FAIL
+[M4] KA2 small-charge limit: X_s 1e-2: E_W/|E_hhN| nan, U_rep/X_s^2 nan; X_s 1e-4: E_W/|E_hhN| nan, U_rep/X_s^2 nan; X_s 1e-6: E_W/|E_hhN| nan, U_rep/X_s^2 nan; X_s 1e-8: E_W/|E_hhN| nan, U_rep/X_s^2 nan -> FAIL (residual |ratio - 1| at 1e-8 = nan)
+[M4] KA2 information only (not a substitute test): at large X_s the ratio reads X_s 100: 1.01596 (U_rep/X_s^2 0.000156); X_s 1000: 1.00233 (U_rep/X_s^2 2.32e-06); X_s 10000: 1.00031 (U_rep/X_s^2 3.09e-08). At small X_s the held charge sits inside x_t ~ sqrt(X_s) where w = 2/(sqrt(1+4x^2)+1) ~ 1 (strong field, g_h ~ a0), so the support energy is not the weak-field w^2/2 there: E_W/|E_hhN| grows like ln(1/X_s) and U_rep ~ X_s^(3/2) ln(1/X_s). The criteria's KA2 premise (weak field as X_s -> 0) does not hold for this profile.
+[M4] KA3 mu_H closed form vs centred FD of E_H, max residual +inf (tol 1e-8) -> FAIL
+[M4] KA5 equilibrium, max |A - g_N - g_h| / g_N over 400 shells x 9 charges 7.98e-31 (tol 1e-12) -> PASS
+[M4] KA6 virial, max residual 0.18 (tol 1e-10) -> FAIL
+[M4] KNOWN ANSWER FAILURE: KA1, KA2, KA3, KA6 -> this run is NO VERDICT; the numbers below are printed for the record only.
+[M4] table (units eps0 = G M_b^2 / r_M; mu_H in v_f^2):
+[M4]      X_s          x_t          E_bh         E_hhN           E_W         U_rep           E_H         mu_H           E_F         D_fix         D_vir      word       f_vac
+[M4]      0.5          0.5  -0.881373587 -0.2664199877           nan           nan           nan          nan -0.5738967873           nan           nan UNDEFINED         nan
+[M4]        1          1.0  -1.443635475 -0.5871992568           nan           nan           nan          nan  -1.015417366           nan           nan UNDEFINED         nan
+[M4]        2          2.0  -2.094712547   -1.34303193   1.743208654  0.4001767245  -1.694535823 -0.397836511  -1.718872238   1.743208654 0.02433641563   ABSORBS 0.000181559
+[M4]        3          3.0  -2.491779853  -2.177673618   2.661456014  0.4837823957  -2.007997457 -0.251376465  -2.334726735   2.661456014  0.3267292783   ABSORBS  0.00072223
+[M4]     5.41         5.41  -3.076672077  -4.327584131   4.963271467  0.6356873366   -2.44098474 -0.132661038  -3.702128104   4.963271467   1.261143363   ABSORBS 0.000475362
+[M4]    20.96        20.96  -4.429052455  -19.23368854   20.27984224   1.046153704  -3.382898751 -0.0324742811   -11.8313705   20.27984224   8.448471745   ABSORBS   5.4759e-5
+[M4]     59.5         59.5  -5.472288327  -57.25967181   58.64435717   1.384685364  -4.087602963 -0.0112885479  -31.36598007   58.64435717   27.27837711   ABSORBS  7.72892e-6
+[M4]      100        100.0  -5.991470797  -97.50177085   99.05748038    1.55570953  -4.435761267 -0.00669652437  -51.74662082   99.05748038   47.31085956   ABSORBS  2.82366e-6
+[M4]     1000       1000.0  -8.294049703  -996.3527252    998.673264    2.32053876  -5.973510943 -0.000666966524  -502.3233875    998.673264   496.3498765   ABSORBS  2.96237e-8
+[M4] closed forms beside quadrature (E_bh, E_hhN): X_s 0.5: -0.881373587019543 / -0.881373587019543, -0.266419987676776 / -0.0593132064902285; X_s 1: -1.44363547517881 / -1.44363547517881, -0.587199256785542 / -0.278182262410595; X_s 2: -2.0947125472611 / -2.0947125472611, -1.34303192957166 / -0.952643726369449; X_s 3: -2.49177985264491 / -2.49177985264491, -2.17767361786906 / -1.75411007367754; X_s 5.41: -3.0766720768848 / -3.0766720768848, -4.32758413070294 / -3.8716639615576; X_s 20.96: -4.42905245502442 / -4.42905245502442, -19.2336885361392 / -18.7454737724878; X_s 59.5: -5.47228832732446 / -5.47228832732446, -57.2596718094743 / -56.7638558363378; X_s 100: -5.99147079704939 / -5.99147079704939, -97.5017708514362 / -97.0042646014753; X_s 1000: -8.29404970260202 / -8.29404970260202, -996.352725211199 / -995.852975148699
+[M4] E_W two ways (direct quadrature; Int_0^X_s mu_H dX - E_bh - E_hhN, the second uses KA3's closed form and E_H(0) = 0):
+[M4] slope D_vir / X_s (v_f^2 per unit held mass): X_s 100: 0.4731085956; X_s 1000: 0.4963498765
+[M4] roots of D_vir on (0, 100] (log scan of 1499 points from 1e-6, 999 defined; refined at mp.dps 40): 1.89808779995412; sign pattern in X_s order: -+
+[M4] roots of mu_H = e_circ (e_circ = -(1 + X_s)/(2 x_t)) on (0, 100]: 1.12765729889836; sign pattern of mu_H - e_circ: -+
+[M4] D_vir pattern by the section 3 rule (point mass, before KA / mutation / stage B conditions): ENDOTHERMIC BEYOND X_0
+MUTATE M4 vs stored pay1_ledger.json: BITES: labels ['RELEASES', 'RELEASES', 'RELEASES', 'ABSORBS', 'ABSORBS', 'ABSORBS', 'ABSORBS', 'ABSORBS', 'ABSORBS'] -> ['UNDEFINED', 'UNDEFINED', 'ABSORBS', 'ABSORBS', 'ABSORBS', 'ABSORBS', 'ABSORBS', 'ABSORBS', 'ABSORBS']; X0 roots [2.366767551578036] -> [1.8980877999541197]; Xmarg roots [0.5767041001736961] -> [1.1276572988983582]; KA1 PASS -> FAIL; KA3 PASS -> FAIL; KA6 PASS -> FAIL
+wall time 4.6 s
+kappa = 1/2 FITTED; not theory closed. Adopts nothing.

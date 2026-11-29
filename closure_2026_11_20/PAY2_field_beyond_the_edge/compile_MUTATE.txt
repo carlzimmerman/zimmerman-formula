@@ -1,0 +1,65 @@
+../../closure_2026_11_20/PAY2_field_beyond_the_edge/PAY2_MUTATE.lean:124:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p / (1 - p) * (n - p)
+in the target expression
+  -p - log (1 - p) + 2 * p / (1 - p) * (n - p) ≤ -n - log (1 - n)
+
+p n : ℝ
+_hp0 : 0 ≤ p
+hp1 : p < 1
+hn : n < 1
+hq : 0 < 1 - p
+hr : 0 < 1 - n
+ht : 0 < (1 - n) / (1 - p)
+hl : log (1 - n) - log (1 - p) ≤ -((n - p) / (1 - p))
+e : p / (1 - p) * (n - p) = (n - p) / (1 - p) - (n - p)
+e2 : (1 - n) / (1 - p) - 1 = -((n - p) / (1 - p))
+⊢ -p - log (1 - p) + 2 * p / (1 - p) * (n - p) ≤ -n - log (1 - n)
+../../closure_2026_11_20/PAY2_field_beyond_the_edge/PAY2_MUTATE.lean:147:2: error: linarith failed to find a contradiction
+p n : ℝ
+_hp0 : 0 ≤ p
+hp1 : p < 1
+hn : n < 1
+hne : n ≠ p
+hq : 0 < 1 - p
+hr : 0 < 1 - n
+ht : 0 < (1 - n) / (1 - p)
+ht1 : (1 - n) / (1 - p) ≠ 1
+hl : log (1 - n) - log (1 - p) < -((n - p) / (1 - p))
+e : p / (1 - p) * (n - p) = (n - p) / (1 - p) - (n - p)
+e2 : (1 - n) / (1 - p) - 1 = -((n - p) / (1 - p))
+a✝ : -n - log (1 - n) ≤ -p - log (1 - p) + ((n - p) / (1 - p) - (n - p)) + 1
+⊢ False
+failed
+../../closure_2026_11_20/PAY2_field_beyond_the_edge/PAY2_MUTATE.lean:162:2: error: linarith failed to find a contradiction
+a br bt : ℝ
+ha0 : 0 ≤ a
+ha1 : a < 1
+n : ℝ := √((a + br) ^ 2 + bt ^ 2)
+hn : n < 1
+hndef : n = √((a + br) ^ 2 + bt ^ 2)
+hge : a + br ≤ n
+hd : 0 ≤ a / (1 - a)
+ht : -a - log (1 - a) + a / (1 - a) * (n - a) ≤ -n - log (1 - n)
+a✝ : -n - log (1 - n) < -a - log (1 - a) + a / (1 - a) * (br + bt)
+⊢ False
+failed
+../../closure_2026_11_20/PAY2_field_beyond_the_edge/PAY2_MUTATE.lean:191:2: error: linarith failed to find a contradiction
+case h1
+a br bt : ℝ
+ha0 : 0 < a
+ha1 : a < 1
+n : ℝ := √((a + br) ^ 2 + bt ^ 2)
+hn : n < 1
+heq : -a - log (1 - a) + a / (1 - a) * br = -n - log (1 - n)
+hndef : n = √((a + br) ^ 2 + bt ^ 2)
+hn0 : 0 ≤ n
+hge : a + br ≤ n
+hd : 0 < a / (1 - a)
+hnp : n = a
+hbr : br = n - a
+hbr0 : br = 0
+hsq : a ^ 2 = (a + 0) ^ 2 + bt ^ 2
+a✝ : bt < 1
+⊢ False
+failed
+exit 1
