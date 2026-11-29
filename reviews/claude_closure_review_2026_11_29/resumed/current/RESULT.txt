@@ -1,0 +1,109 @@
+What can move charge across a falling clock shell?
+29 November 2026. Base revision 23230fe0724110e03893f007bb31858f611c1d9c.
+
+The action has a current relative to the falling field. In a regular sphere
+the enclosed shift charge changes by exactly the polarization flux times
+the change of one boundary quantity. This distinguishes transporting new
+charge into a falling parcel from converting the charge already within it
+to polarization. The construction uses no cosmological expansion law.
+
+Derivation
+
+Use PAPER70 E1–E3 with c=1, K=4πG, Q>0, the adopted differentiable
+stiffness F, and a regular center. Before a clock caustic take τ for time
+and drag spatial coordinates with the clock normal n. The shift vanishes,
+the lapse is N=1/Q, and P has zero time component in these coordinates.
+Write h for the spatial metric determinant. Define
+
+  B = 1+γ F'(Π),   T = N B,   S^i = sqrt(h) P^i,
+  d = sqrt(h) μ_K²(Q−1)/K.
+
+The native multiplier is λ=B n·∂ln N + γ n·∂F'. Consequently
+λ/Q=n·∂T. Keeping both the 1/Q in the spatial current and the N in the
+spacetime volume element gives, directly from E3,
+
+  sqrt(h) ρ_Q = d + ∂i(T S^i),
+  N sqrt(h) J^i = −S^i ∂τ T.
+
+Their continuity equation reduces exactly to
+
+  ∂τ d + ∂i(T ∂τ S^i) = 0.                                      (1)
+
+On a sphere at fixed clock label, let R be its areal radius, P_s its
+outward orthonormal component, S=4πR²P_s, and D the proper-volume integral
+of the dust contribution d. Let M be the enclosed shift charge, in mass
+units. Integrating the radial divergence at a regular center gives
+
+  M = D + T S,       dM = S dT,       dD = −T dS.                (2)
+
+All differentials in (2) follow the same moving material boundary. At a
+surface of prescribed physical radius or a caustic moving relative to n,
+the advection term must also be included. Einstein's equation couples to
+stress-energy, whose density need not equal ρ_Q. The target masses used
+below are the project's weak-field cold-charge interpretation.
+
+What the identity permits
+
+* At finite μ_K a decrease in the enclosed dust contribution D can build
+  positive polarization S. Smooth convergence of material already carrying
+  charge is one way to concentrate it. If T varies little during a monotone
+  growth of S from zero, very little new charge crosses the same tube by
+  the relative-current channel. Indeed |M_f−M_i| ≤ (max T−min T)|S_f|.
+  For a final pure-polarization state and T>0, M_i/M_f ≥ min(T)/T_f.
+* In the literal μ_K=0 action D=0 identically. Wherever T is nonzero, (2)
+  conserves R²P_s along each spherical flow line. Smooth initially
+  unpolarized spherical data stay unpolarized up to the first loss of
+  regularity. A numerical shell model that retains a finite homogeneous
+  cold density while dropping its μ_K corrections has different starting
+  equations. The result here does not discard that effective calculation.
+* A closed loop in the two boundary quantities has transfer integral
+  ∮ S dT. If S follows the same single-valued function of T in both
+  directions the integral vanishes. Prescribing a phase lag can produce
+  a nonzero formal integral, but D must then change by that amount when
+  S and T return. A returning boundary signal alone does not constitute
+  a solution or produce net global charge.
+
+How large would the relative transport have to be?
+
+The logarithmic potential has domain |K P|<a0. Throughout any smooth
+history with R≤Rmax the total variation of T must obey
+
+  Var(T) ≥ G |M_f−M_i|/(a0 Rmax²).                              (3)
+
+This holds through arbitrary reversals. In ordinary units G and a0 use
+the same length and time units. For the saved minimum-relocation galaxy
+targets at z=0 the medians of the right side per full target charge are
+
+  maximum radius allowed          canonical, 191 cells    alternate, 196
+  target third radius R3                 0.08475                0.07905
+  turnaround radius Rta                  0.0004610              0.0004303
+
+Multiply by the fraction missing from the particular parcel. A turnaround
+radius ceiling applies only to histories that actually respect that ceiling.
+Small oscillations can accumulate variation but must also have the correct
+sign correlation to produce the desired net transfer. No lapse or stiffness
+variation of this size is inferred from this table. The numbers inherit the
+archived halo prescription, background and both fitted normalizations.
+Equation (2) itself assumes none of them.
+
+Checks and scope
+
+The independent conservation-law substitution retains the lapse, the
+metric determinant in S, and a time-varying blend. Reversing the flux sign
+breaks it. A separate signed-area check integrates periodic test functions.
+The 387 numerical targets match the mass and radius entries in the prior
+arrival calculation. The run_002 manifest records five input hashes and
+the successful check. The first test implementation omitted a 1/Q factor
+from the coordinate flux and failed its identity check, as preserved in
+run_001. The equations and completed run above contain the factor.
+
+Run from the repository root:
+  python3 -B reviews/claude_closure_review_2026_11_29/resumed/current/check.py /tmp/clock-current.json
+
+Equation source: qwen_claude_field_theory/papers_2026/PAPER70_field_equations_closure_2026.tex,
+the action and field equations E1–E4. The earlier order-of-magnitude
+estimate for selected caustics is in closure_2026_11_14/CSD1_charge_delivery_at_the_caustic/RESULT.md,
+section P1c. For the related published khronon model see Blanchet and
+Skordis (2024), https://doi.org/10.1088/1475-7516/2024/11/040 .
+Equations (1)–(3) use the screened project action. They apply during
+smooth evolution and make no selection of the third crossing.
