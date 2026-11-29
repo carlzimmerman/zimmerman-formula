@@ -1,0 +1,225 @@
+% DR4OC1 v1.1 (2026-11-28): addendum to the outcome-complete Gaia DR4 registration. Pre-data decisions; a time stamp, not a result.
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Every Way It Can Land, Version 1.1: the Last Pre-Data Items for Gaia DR4}}
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\sloppy
+% the three local commits, filled in when the files are committed (the publish gate refuses an unfilled id)
+\newcommand{\commitAtwo}{340c642e9d}
+\newcommand{\commitDec}{d54789322f}
+\newcommand{\commitRun}{d6be873447}
+\begin{document}
+
+{\Large\bfseries Every Way It Can Land: the Outcome-Complete Gaia DR4 Registration, Version 1.1\par}
+\vspace{2pt}
+{\large Addendum: the last pre-data items\par}
+\vspace{4pt}
+Carl P. Zimmerman (Briar Creek Tech) \quad 2026-11-28 \quad A time stamp, not a result.
+
+\vspace{6pt}
+\textbf{Made before the Gaia DR4 release that ESA lists for 2 December 2026. No DR4 byte existed when it was made.
+AI-assisted research programme; not peer reviewed; not reproduced by any outside group. $\kappa = 1/2$ is fitted;
+the theory is not closed; nothing here says the data favour this framework.}
+
+\section*{1. What this version adds}
+
+Version 1.0 of this record (DOI 10.5281/zenodo.24540577, 2026-11-25) holds the outcome-complete registration and its
+archive. Its two files are carried into this version unchanged. This version adds this note and eight files: an
+amendment (\texttt{SB1\_AMENDMENT\_A2.md}), an owner decision
+(\texttt{OWNER\_DECISION\_2026-11-28\_DR4\_LAST\_PREDATA\_ITEMS.md}), a corrected copy of one script with its check,
+and one new script with its self-test (section 6).
+
+On 2026-11-28 the Gaia DR4 files of the project's repository were compared with its three public records
+(10.5281/zenodo.24517096, 10.5281/zenodo.24540577, 10.5281/zenodo.24548465). The public checksums equal the local
+files, and every tracked file of the wide-binary pre-registration, the release-day tools, the Milky Way seal, its
+scorer, the branch registry and the self-built curve is in one of them. No prediction of the adopted theory (form B)
+with a kill line was found outside a DOI. Found instead: one step that was not written down, an error in a sealed
+script on that step, and four items on which the record had no stated position. This version closes them, lists rows
+of older theory versions by name, and corrects one pointer. It reports no measurement.
+
+\section*{2. How the self-built Milky Way curve takes its DR4 proper motions (Amendment A2)}
+
+The record's self-built circular-velocity curve (lane SB1, one analysis among the qualifying ones for the sealed row
+P2) fixed its DR4 step in one sentence: ``For the DR4 run: the same columns from Gaia DR4 by the same query''. ESA's
+DR4 content page, read on 2026-11-28, says of its cross-match table \texttt{dr3\_neighbourhood}: ``Users wishing to
+look up the DR4 record for an astrophysical source identified in E/DR3 must not simply extract the record from DR4
+having the same source identifier.'' Amendment A2 fixes the join before the data:
+
+\begin{itemize}
+\item \textbf{Counterpart.} For each of the 120,309 stars, every row of ESA's cross-match table is a candidate; no
+  flag or ranking column is used. The candidate with the smallest angular distance is taken; a tie is broken by the
+  smallest magnitude difference; a star still tied, or with no row, is dropped.
+\item \textbf{Proper motion.} From the curated table \texttt{gaia\_source}; otherwise from
+  \texttt{all\_source\_astrometry}. A star with a null value in both is dropped.
+\item \textbf{Not applied.} No quality cut on the DR4 astrometry, no zero point, no frame correction; none was applied
+  in the DR3 gate run.
+\item \textbf{One new check, K4.} The median absolute difference between the DR4 and the DR3 proper motions must be
+  below 0.1 mas/yr in each component. A failure stops the run while the transport is checked. If no error is found
+  the run goes ahead with K4 printed beside every output. K4 can never be the reason the curve does not count.
+\item \textbf{No threshold.} There is no match fraction below which the curve does not count.
+\item \textbf{An error in the sealed code, found before the data.} The code's DR4 path read the 19-digit Gaia
+  identifiers as floating-point numbers, which cannot hold them. In a self-join test on DR3 it matched 47,106 of
+  120,309 stars and went on with no error. A corrected copy, \texttt{sb1\_curve\_a2.py} (sha256
+  \texttt{4b431be25cfdf0e8\ldots}; the sealed file, sha256 \texttt{2a8f29f9e7c8f587\ldots}, is not edited), reads them
+  as integers. It reproduces the sealed DR3 gate outputs byte for byte, and its DR4 path on the self-join file
+  matches all 120,309 stars and returns the DR3 gate curve exactly. The DR4 run uses the corrected copy. Had the
+  error not been found, the DR4 curve would have been built from 39\,\% of the stars with no warning.
+\item \textbf{Errors handed to the scorer.} Per bin, the bootstrap half-width in quadrature with 3\,\% of $V$ for
+  $R \le 22$ kpc and 15\,\% beyond; a correlated normalisation of 0.03; bins with $R \le 27.5$ kpc only. These are
+  the numbers the scorer's frozen DR3 rehearsal already uses for the published DR3 curve.
+\end{itemize}
+
+\textbf{What that error model does, in both directions.} With it, the sealed scorer's DR3 rehearsal of the published
+DR3 curve reads NOT DIAGNOSTIC on every P2 row on both footings: the 15--27.5 kpc slope is $-0.3251 \pm 0.0737$
+against form B's band $-0.1573$ to $-0.1374$ (canonical), 2.3 sigma away, and the whole curve gives $\chi^2$ 8.3 for
+form B and 6.6 for the fitted halo over 37 points. So under the sealed scorer the DR3 curve does not separate form B
+from the halo. Version 1.0's description says the DR3 outer slope ``already reads Z -3.63 / -3.90 against form B'';
+that number is an earlier lane's, for two published curves combined under that lane's own convention, and it is not
+the sealed scorer's. With these errors the self-built curve on DR4 is likely to read NOT DIAGNOSTIC as well, for and
+against, unless DR4 moves the curve. A variant with random errors only is scored and printed beside it, with no
+weight.
+
+Three of the choices above have no earlier source in the record and are this lane's own: the selection order, the
+table order and K4's limit. The cross-match table's column names are not yet public; they are mapped by name only.
+
+\section*{3. Four decisions by the owner}
+
+Each item was put to the owner with two options. Asked ``Accept option (a) on all four items, D1 to D4?'', the owner
+answered on 2026-11-28: \textbf{``Accept all (a)''}. An independent check of the draft against its sources then found
+errors in the draft's wording of D2, D3 and D4; the decision file lists each, and the text below is the corrected one.
+Shown the corrected files, the owner answered: ``Yes, as written''.
+
+\textbf{D1. The Milky Way escape speed: information, not scored.} A lane of 2026-11-12 computed the speed needed to
+climb out of the Milky Way from 30 kpc and stated: ``Nothing was sealed.'' Its numbers (canonical / alt footing, km/s):
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+from 30 kpc to & form B & NFW reference halo & bare law (crude)\\
+\midrule
+300 kpc & 376 / 394 & 383 & 376 / 392\\
+460 kpc & 408 / 427 & 401 & 401 / 416\\
+infinity & 490 / 507 & 451 & 443 / 457\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The sign of form B minus the reference halo changes with the outer radius. No escape speed at the Sun was computed.
+No DR4 escape-speed measurement is scored for form B, in either direction, because no like-for-like quantity was
+computed before the data. A comparison made after the data is information and is labelled post hoc.
+
+\textbf{D2. Star clusters and tidal tails: not computed, not scored.} Form B has no computed prediction for open
+clusters, globular clusters or their tidal tails. Its rule 5 reads: ``A hot system holds 5.41 times the baryons that
+fell into it. A body that brought no charge has no halo.'' Which clause applies to a star cluster has not been worked
+out, and the screening margin behind the sealed wide-binary prediction was computed for binaries out to 30 kAU only.
+No DR4 cluster or tidal-tail result is scored for form B, in either direction: a Newtonian result is not counted as
+survival, and a non-Newtonian one carries no registered label, for or against. Any such result is still reported.
+
+\textbf{D3. If the release-day chain stops for the owner: labels stop, reports continue.} If the registered
+systematic error cannot be measured, the wide-binary word is UNDECIDED (version 1.1 of the pre-data record,
+10.5281/zenodo.24517096), and the release-day wrapper stops before three later steps. Decided now: the final scoring
+step is not run and the word stays UNDECIDED. Run by hand, with the wrapper's own commands and unchanged scripts,
+each recorded as a departure: the pair table and the once-only R rule (still only on its own go; it uses its own
+fixed 0.02 and does not read the missing error); the separation-resolved statistic, on the primary catalogue and on
+the NSS-off rung; and the branch naming of this registration. No frozen label exists then, and none is invented:
+a new script works out every label the registered order could print for the measured $\hat\gamma$ and
+$\sigma_{\rm fit}$, whatever the missing error is, and runs the registry's naming rule (imported unchanged) once per
+label. \textbf{A branch is named only if every such label gives the same branch.} The draft's simpler rule (pass the
+label UNDECIDED) is kept as the script's failing twin: it names form B's branch at $\hat\gamma$ 1.25, 0.80 and 1.10,
+where the registered order names none. If the error is measured later, the scoring runs as registered and the naming
+is run with the frozen labels; both namings are reported and the one made with the frozen labels is the record's.
+
+\textbf{D4. The predicted, contracted halo: it stays information.} The sealed rival for the Milky Way rows is the
+halo fitted to Gaia DR3. The seal note (10.5281/zenodo.24548465) also shows a halo predicted in advance (four masses,
+0.85, 1.01, 1.17 and 1.38 $\times 10^{12}\,M_\odot$, contracted), marked post hoc and informational. It carries no
+label and no weight in any label. What may be shown beside a score as deposited is its curve for one mass
+($1.17\times10^{12}\,M_\odot$, 5 to 60 kpc) and its DR3 table. The deposited script cannot score a DR4 curve as it
+stands; any scoring of the predicted halo against DR4 is new code written after the data and is labelled post hoc.
+
+None of the other options is taken: no escape speed at the Sun is sealed, no seal is made for clusters and tails, and
+the predicted halo is not a second sealed rival. Those seals could only have been made before the data. None is to be
+added after the release. One case is left to the owner: if the NSS-off rung itself is not built, the wrapper does not
+stop and computes the error without it, which the decision of 2026-11-24 rules out; the rung is built on DR3, so
+this path is not expected.
+
+\section*{4. Rows of other theory versions, listed so that none can be claimed later}
+
+None of these is form B's, and none is scored for form B. Each names a quantity Gaia DR4, or a paper built on it,
+could measure. The searches behind this list were sampled, not exhaustive; a row missing here is not evidence that
+none exists.
+
+\begin{itemize}
+\item \textbf{Outer enclosed-mass slope, 100--200 kpc} (falsifier matrix row 32). Kill at
+  $d\ln M/d\ln r \le 0.75$; the framework line gives 0.964 / 0.967; status ARMED; it needs a mass profile, which is
+  not a release-day product. Re-scoped 2026-11-12. On record in the archive of 10.5281/zenodo.24248715.
+\item \textbf{Falsifier matrix rows 10, 14 and 18} (outer slope floor; break width from streams; break against the
+  Newtonian field), each with its own kill line. September. Same archive.
+\item \textbf{Stream potential flattening, GD-1 / Pal 5.} $q_\Phi$ of 0.77 / 0.89 / 0.94 / 0.97 at 10 / 20 / 30 / 50
+  kpc against 0.88 / 0.96 / 0.98 / 0.995 for a round halo. October, cold sector (since retired).
+  10.5281/zenodo.23303805.
+\item \textbf{Halo flattening at GD-1.} $q_F = 0.891$. October, cold sector. No DOI found.
+\item \textbf{Dwarf dispersion against Galactocentric radius.} A conditional row using Gaia orbits. October.
+  10.5281/zenodo.23303805.
+\item \textbf{Dwarf dispersion against orbital phase.} $+90$ to 130\,\% at a carrier's pericentre peak, about $+7$ to
+  8\,\% for the named carriers near apocentre. Modified inertia (deposited 2026-07-07), since retired.
+  10.5281/zenodo.21249302.
+\item \textbf{Oort-cloud comets and wide binaries moving together.} A conditional joint signature. August, retired.
+  10.5281/zenodo.21966646.
+\item \textbf{Embedded systems Newtonian} (globular clusters, tidal dwarfs, wide binaries). Hierarchical ownership
+  (October), retired. 10.5281/zenodo.23142564.
+\item \textbf{Open-cluster tidal radius.} 1.11 times the Newtonian value. September exploratory hunt. No DOI.
+\item \textbf{Open-cluster dynamical mass.} Boost 1.269 / 1.344; that lane's own fit already reads 11.1 / 12.5 sigma
+  against it. September exploratory hunt. No DOI.
+\item \textbf{Wide-binary orbit shape.} Raises the mean of $\cos^2\gamma$ by 0.012 to 0.019 beyond 2 kAU; that lane's
+  verdict: NOT SEPARABLE in practice. September exploratory hunt. No DOI.
+\item \textbf{LMC mass.} $3.2\times10^{9}\,M_\odot$ of baryons, recorded there as an open liability. September
+  exploratory hunt. No DOI.
+\item \textbf{Oort constants C and K.} A double null. September exploratory hunt. No DOI.
+\end{itemize}
+
+The three hunt rows that predict a boost use an unscreened law with the Galactic external field. They would matter
+only if the sky named the bare-law branch, and even then they would have to be recomputed with that branch's own
+kernel before they counted.
+
+\section*{5. A pointer that is wrong today}
+
+The repository's front page shows a ``Gaia DR4 Pre-registration'' badge pointing to 10.5281/zenodo.21702746. That
+record is the July pre-registration of an earlier theory version; its later version (10.5281/zenodo.21744811)
+withdrew the branch. The pre-registration in force, with its 22 amendments, is held by 10.5281/zenodo.24248715
+(version 1.1: 10.5281/zenodo.24517096); the outcome-complete registration by 10.5281/zenodo.24540577 and this
+version; the Milky Way seal by 10.5281/zenodo.24548465. The repository is held still until DR4, so the front page is
+not edited now.
+
+\section*{6. Provenance}
+
+\begin{itemize}\raggedright
+\item \texttt{SB1\_AMENDMENT\_A2.md} is the repository's
+  \texttt{closure\_2026\_11\_25/\allowbreak SB1\_self\_built\_dr4\_curve/\allowbreak AMENDMENT\_A2.md}, byte for byte,
+  committed on its own as local commit \texttt{\commitAtwo}. The decision file is the repository's
+  \texttt{prep\_2026/\allowbreak gaia\_dr4\_prep/\allowbreak OWNER\_DECISION\_2026-11-28\_DR4\_LAST\_PREDATA\_ITEMS.md},
+  byte for byte, committed on its own as local commit \texttt{\commitDec}.
+\item The corrected script and its check (\texttt{sb1\_curve\_a2.py}, \texttt{sb1\_a2\_check.py},
+  \texttt{sb1\_a2\_check.out}) and the naming script with its self-test and failing twin
+  (\texttt{dr4lp1\_name\_stopped.py}, \texttt{dr4lp1\_name\_stopped\_selftest.out},
+  \texttt{dr4lp1\_name\_stopped\_selftest\_MUTATE.out}) are the repository's files of those names, as held by local
+  commit \texttt{\commitRun}.
+\item No commit is pushed: the public repository is held still by the owner until Gaia DR4. So this deposit, not the
+  repository, is the public time stamp, and the date it vouches for is this version's publication date.
+\item ESA's pages cosmos.esa.int/web/gaia/dr4 and cosmos.esa.int/web/gaia/release were read on 2026-11-28. The
+  release page gives the date only.
+\item The checks named here ran on Gaia DR3 or on synthetic inputs. They are code-path tests and say nothing about
+  gravity.
+\item This version holds decisions, look-ups and code-path checks and no new algebra, so it carries no new Lean
+  certificate.
+\item No frozen file, scorer, wrapper, runbook or registry was edited.
+\end{itemize}
+
+\end{document}
