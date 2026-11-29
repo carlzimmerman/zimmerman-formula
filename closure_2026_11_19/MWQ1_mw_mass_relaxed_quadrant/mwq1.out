@@ -1,0 +1,127 @@
+====================================================================================================
+Known answers (stop before any word if one fails)
+====================================================================================================
+  [PASS] KA0 paper html sha256: 0c420af141e18c7a...
+  [PASS] KA1 MWM1 census line 60 kpc canonical: 4.3534 vs 4.353
+  [PASS] KA1 MWM1 census line 60 kpc alt: 4.7510 vs 4.751
+  [PASS] KA1 MWM1 Newton 60 kpc: 0.6657 vs 0.666
+  [PASS] KA2 SI M = g r^2 / G at 60 kpc: 4.353348e+11 vs 4.353348e+11
+  [info] published 7.49e11 Msun inside 60 kpc -> v_c = 231.7 km/s
+  [PASS] KA3 NFW M(<60) analytic vs numeric: 5.23384e+11 vs 5.23384e+11
+  [PASS] KA4 MC fractions: f(200) 0.99984, f(20) 0.00016, point f(50) 0.4982
+  [PASS] KA5 M_vr synthetic power-law recovery: 4.9782e+11 vs 5.0e+11 (-0.0044)
+====================================================================================================
+Optional re-run on the public DESI DR1 MWS BHB VAC (sec. 9; never graded on its own)
+====================================================================================================
+  stars with SURVEY main, PROGRAM bright, RVS_WARN 0, Gaia PM, distance: 4161 (paper: 4,161)
+  50 <= r <= 60 kpc: 245 (paper all-octants, Sgr incl.: 245); l > 0, b > 0: 53 (paper 7&8 Sgr incl.: 53)
+  7&8 Sgr incl. (no Sgr cut; Hernitschek tracks not on disk), alpha 0.5: N 53, rms v_r 82.8 km/s, M_vr = 6.986 (published gamma 5.79, beta -0.73) vs paper 6.84 [4.97, 9.06] -> REPRODUCED
+  7&8 Sgr incl. (no Sgr cut; Hernitschek tracks not on disk), alpha 1.0: N 53, rms v_r 82.8 km/s, M_vr = 7.018 (published gamma 5.79, beta -0.73) vs paper 6.91 [5.11, 9.07] -> REPRODUCED
+  all octants Sgr incl., alpha 0.5: N 245, rms v_r 81.0 km/s, M_vr = 5.691 (published gamma 5.11, beta -0.47) vs paper 5.83 [4.91, 6.92] -> REPRODUCED
+  all octants Sgr incl., alpha 1.0: N 245, rms v_r 81.0 km/s, M_vr = 5.817 (published gamma 5.11, beta -0.47) vs paper 6.00 [5.07, 7.05] -> REPRODUCED
+  K route (a) uses the 53 l>0, b>0 stars (Sgr-included proxy for the 44-star Sgr-excluded set).
+====================================================================================================
+Context: model masses inside 60 kpc (1e11 Msun) and the LMC's share
+====================================================================================================
+  FW census canonical: MW only 4.3534, + LMC baryons before nu 4.4639 (LMC adds 0.1105; f_b(60) 0.9867, f_b(50) 0.4798)
+      L-E M_eff 1.6e+10: 4.5016 (f_e(60) 0.9262)
+      L-E M_eff 2.5e+10: 4.5849 (f_e(60) 0.9262)
+      L-E M_eff 4.0e+10: 4.7239 (f_e(60) 0.9262)
+  FW census alt: MW only 4.7510, + LMC baryons before nu 4.8707 (LMC adds 0.1198; f_b(60) 0.9867, f_b(50) 0.4798)
+      L-E M_eff 1.6e+10: 4.8992 (f_e(60) 0.9262)
+      L-E M_eff 2.5e+10: 4.9825 (f_e(60) 0.9262)
+      L-E M_eff 4.0e+10: 5.1215 (f_e(60) 0.9262)
+  Newton baryons + LMC baryons: 0.6973 (alpha 0.862)
+  LCDM McMillan17 NFW + baryons + LMC 1.0e+11 (Hernquist a 10.4): 6.4610, LMC inside 60: 0.5614, alpha 0.017
+  LCDM McMillan17 NFW + baryons + LMC 1.5e+11 (Hernquist a 15.0): 6.6050, LMC inside 60: 0.7054, alpha -0.014
+  LCDM McMillan17 NFW + baryons + LMC 2.0e+11 (Hernquist a 20.0): 6.6980, LMC inside 60: 0.7984, alpha -0.031
+  check of the alpha rescale against the paper's own two alphas (7&8 excl.): published 7.49/7.58 = 0.9881; route b predicts 0.9855, route a 0.9952
+====================================================================================================
+Grades (data: Table 1, octants 7 & 8, Sgr excluded, M_vr(<60); K route a)
+====================================================================================================
+
+  FW_census canonical: WORD = PASSES
+    primary: model 4.4639, alpha_m 0.0145, data at alpha_m 7.4301 (from 7.49 at alpha 0.5), dex -0.2213, s_D 0.1552, s_M 0.0237, z -1.410 PASS
+    T1 as published, alpha 0.5: data 7.4900, z -1.432 PASS
+    T3 as published, alpha 1: data 7.5800, z -1.550 PASS
+    T3n alpha-1 row rescaled: data 7.4834, z -1.512 PASS
+    B L-E 1.6e+10: model 4.5016, alpha_m 0.0062, data 7.4288, z -1.387 PASS
+    B L-E 2.5e+10: model 4.5849, alpha_m -0.0355, data 7.4224, z -1.335 PASS
+    B L-E 4.0e+10: model 4.7239, alpha_m -0.1022, data 7.4116, z -1.249 PASS
+    B4 LMC baryons x0.75: model 4.4365, alpha_m 0.0312, data 7.4326, z -1.428 PASS
+    B4 LMC baryons x1.25: model 4.4912, alpha_m -0.0020, data 7.4275, z -1.392 PASS
+    B5 hot gas: model 4.6365, alpha_m -0.0278, data 7.4235, z -1.304 PASS
+    B6 alpha at 60 kpc: model 4.4639, alpha_m 0.0763, data 7.4392, z -1.413 PASS
+    B7 K route b: model 4.4639, alpha_m 0.0145, data 7.3599, z -1.384 PASS
+    power: LOW needs the line below 3.606, HIGH above 14.620 (1e11 Msun, at this alpha)
+
+  FW_census alt: WORD = PASSES
+    primary: model 4.8707, alpha_m 0.0071, data at alpha_m 7.4289 (from 7.49 at alpha 0.5), dex -0.1833, s_D 0.1552, s_M 0.0236, z -1.168 PASS
+    T1 as published, alpha 0.5: data 7.4900, z -1.191 PASS
+    T3 as published, alpha 1: data 7.5800, z -1.295 PASS
+    T3n alpha-1 row rescaled: data 7.4823, z -1.257 PASS
+    B L-E 1.6e+10: model 4.8992, alpha_m 0.0049, data 7.4286, z -1.153 PASS
+    B L-E 2.5e+10: model 4.9825, alpha_m -0.0334, data 7.4227, z -1.104 PASS
+    B L-E 4.0e+10: model 5.1215, alpha_m -0.0950, data 7.4128, z -1.025 PASS
+    B4 LMC baryons x0.75: model 4.8410, alpha_m 0.0238, data 7.4315, z -1.186 PASS
+    B4 LMC baryons x1.25: model 4.9003, alpha_m -0.0092, data 7.4264, z -1.151 PASS
+    B5 hot gas: model 5.0578, alpha_m -0.0350, data 7.4224, z -1.063 PASS
+    B6 alpha at 60 kpc: model 4.8707, alpha_m 0.0690, data 7.4381, z -1.172 PASS
+    B7 K route b: model 4.8707, alpha_m 0.0071, data 7.3578, z -1.142 PASS
+    power: LOW needs the line below 3.606, HIGH above 14.616 (1e11 Msun, at this alpha)
+
+  FW_rc canonical: WORD = PASSES
+    primary: model 4.9891, alpha_m 0.0370, data at alpha_m 7.4334 (from 7.49 at alpha 0.5), dex -0.1732, s_D 0.1552, s_M 0.0239, z -1.103 PASS
+    T1 as published, alpha 0.5: data 7.4900, z -1.124 PASS
+    T3 as published, alpha 1: data 7.5800, z -1.224 PASS
+    T3n alpha-1 row rescaled: data 7.4868, z -1.188 PASS
+    B L-E 1.6e+10: model 5.0360, alpha_m 0.0243, data 7.4315, z -1.077 PASS
+    B L-E 2.5e+10: model 5.1194, alpha_m -0.0131, data 7.4258, z -1.030 PASS
+    B L-E 4.0e+10: model 5.2583, alpha_m -0.0734, data 7.4163, z -0.953 PASS
+    B4 LMC baryons x0.75: model 4.9639, alpha_m 0.0508, data 7.4355, z -1.118 PASS
+    B4 LMC baryons x1.25: model 5.0141, alpha_m 0.0234, data 7.4314, z -1.089 PASS
+    B5 hot gas: model 5.1480, alpha_m 0.0015, data 7.4281, z -1.016 PASS
+    B6 alpha at 60 kpc: model 4.9891, alpha_m 0.0856, data 7.4405, z -1.106 PASS
+    B7 K route b: model 4.9891, alpha_m 0.0370, data 7.3665, z -1.078 PASS
+    power: LOW needs the line below 3.608, HIGH above 14.628 (1e11 Msun, at this alpha)
+
+  FW_rc alt: WORD = PASSES
+    primary: model 5.2094, alpha_m 0.0206, data at alpha_m 7.4310 (from 7.49 at alpha 0.5), dex -0.1543, s_D 0.1552, s_M 0.0236, z -0.983 PASS
+    T1 as published, alpha 0.5: data 7.4900, z -1.005 PASS
+    T3 as published, alpha 1: data 7.5800, z -1.098 PASS
+    T3n alpha-1 row rescaled: data 7.4844, z -1.061 PASS
+    B L-E 1.6e+10: model 5.2442, alpha_m 0.0150, data 7.4301, z -0.965 PASS
+    B L-E 2.5e+10: model 5.3275, alpha_m -0.0208, data 7.4246, z -0.920 PASS
+    B L-E 4.0e+10: model 5.4664, alpha_m -0.0787, data 7.4154, z -0.845 PASS
+    B4 LMC baryons x0.75: model 5.1812, alpha_m 0.0354, data 7.4332, z -0.999 PASS
+    B4 LMC baryons x1.25: model 5.2374, alpha_m 0.0060, data 7.4288, z -0.967 PASS
+    B5 hot gas: model 5.3870, alpha_m -0.0174, data 7.4252, z -0.889 PASS
+    B6 alpha at 60 kpc: model 5.2094, alpha_m 0.0742, data 7.4389, z -0.986 PASS
+    B7 K route b: model 5.2094, alpha_m 0.0206, data 7.3617, z -0.957 PASS
+    power: LOW needs the line below 3.607, HIGH above 14.621 (1e11 Msun, at this alpha)
+====================================================================================================
+Newton twin (baryons only, + LMC baryons) and LCDM / NFW reference (same rule)
+====================================================================================================
+  Newton: model 0.6973, alpha_m 0.862, data at alpha_m 7.5184, z -6.408 LOW | as published a0.5 z -6.398 LOW | a1 z -6.781 LOW
+  LCDM LMC 1.0e+11: model 6.4610, alpha_m 0.017, data at alpha_m 7.4304, z -0.391 PASS | as published a0.5 z -0.414 PASS | a1 z -0.474 PASS
+  LCDM LMC 1.5e+11: model 6.6050, alpha_m -0.014, data at alpha_m 7.4256, z -0.328 PASS | as published a0.5 z -0.352 PASS | a1 z -0.408 PASS
+  LCDM LMC 2.0e+11: model 6.6980, alpha_m -0.031, data at alpha_m 7.4231, z -0.288 PASS | as published a0.5 z -0.313 PASS | a1 z -0.367 PASS
+====================================================================================================
+MWM1 relief question (sec. 6)
+====================================================================================================
+  canonical, framework LMC (L-B): MW-only implied 7.320 vs DESI DR2 NIMBLE D(60) 5.328: Delta +0.1379 dex, sigma 0.1570, ratio +0.88; z here -1.41 -> NO POWER
+  canonical, LCDM LMC 1.5e11 (reported): MW-only implied 6.725 vs DESI DR2 NIMBLE D(60) 5.328: Delta +0.1011 dex, sigma 0.1570, ratio +0.64; z here -1.41 -> NO POWER
+  alt, framework LMC (L-B): MW-only implied 7.309 vs DESI DR2 NIMBLE D(60) 5.328: Delta +0.1373 dex, sigma 0.1570, ratio +0.87; z here -1.17 -> NO POWER
+  alt, LCDM LMC 1.5e11 (reported): MW-only implied 6.724 vs DESI DR2 NIMBLE D(60) 5.328: Delta +0.1010 dex, sigma 0.1570, ratio +0.64; z here -1.17 -> NO POWER
+====================================================================================================
+Twins and mutations
+====================================================================================================
+  TW0 canonical: z +0.000 PASS (must PASS)
+  MU1 canonical framework x 0.5: z -3.328 LOW (must be LOW)
+  MU2 canonical data x 3: z -4.450 LOW (must be LOW)
+  TW0 alt: z +0.000 PASS (must PASS)
+  MU1 alt framework x 0.5: z -3.086 LOW (must be LOW)
+  MU2 alt data x 3: z -4.209 LOW (must be LOW)
+  Newton row word: LOW (must be LOW for the gate to have power)
+
+kappa = 1/2 FITTED; not theory closed. Adopts nothing.
