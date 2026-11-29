@@ -6,6 +6,12 @@ frozen 2026-11-29T22:24:58Z, before any number of this lane. Not blind. No amend
 field component, never a particle. Footings canonical a0 = 9.3603e-11 / alt 1.1312e-10 m/s^2, never pooled.
 kappa = 1/2 and 5.41 FITTED. Adopts nothing.
 
+> **Read A1 first (POST HOC, `AMENDMENTS.md`, section 8 below).** The canonical "NOT A CLASS WALL" rests on a
+> zero-point shift set per cell, which is a closed potential-depth key in disguise. With one shift for every system,
+> covering the record's own deepest slow cell (log M_b 11.5), the zero-point switch is SHORT in every cell on both
+> footings (1.9-27 x the budget). Covering systems up to v*, it is as expensive as softening. The theorem (Part 1)
+> and the tolerance (Part 3) stand.
+
 ## 1. Words
 
 | part | canonical | alt |
@@ -106,6 +112,22 @@ survives the class. Only the reason changes: from the price to the extra-mass li
 - H8 read as extra mass on C_law(R_k) is my reading, as in CKC1's POST HOC A2.
 - The zero-point switch is a member of Neon's class K(h, chi). It is not built as an action with its carrier, and its
   health at the front (the jump in Q) is not checked.
+
+## 8. Amendment A1 (POST HOC): one shift for every system
+
+Gemini's Neon pointed out, in its second reply, that the zero-point shift is one constant of the dust function, so it
+must keep the deepest slow system inert. A per-cell shift has to read the galaxy's depth, which is the closed depth
+key. `neon02_A1_posthoc.py` regrades Part 2 with one global h_s:
+
+| global h_s | canonical | alt |
+|---|---|---|
+| deepest of CKC1's cells | 0.97-12.4 x KE_max, 1 / 8 payable | 1.09-13.8 x, 0 / 8 |
+| **the record's deepest slow cell, log M_b 11.5** | **1.87-23.7 x, 0 / 8: SHORT** | **2.09-26.5 x, 0 / 8: SHORT** |
+| a system at v* | 13.3-169 x, 0 / 8, no cheaper than U1 | 19.8-251 x, 0 / 8, no cheaper than U1 |
+
+So the honest reading is: the softening price is a theorem for every convex dust term, and the zero-point switch
+weakens the wall only for a population of galaxies narrower than the record's. Across the slow branch it does not
+weaken it at all. JCL1's fixed-price result survives the class once the switch has to be one function.
 
 ## 7. Files and compute
 
