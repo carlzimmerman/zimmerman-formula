@@ -1,5 +1,8 @@
 # STANDING
 
+> **29 November 2026.** The current state is the Revision 13 block, the first block after the rule below, followed by the DR4
+> addendum of 15 November. The dated paragraphs that come first on this page are September checkpoints and are kept as written.
+
 **Acceleration-triggered carrier — 2026-09-26, AT1–AT4.**
 [The lanes](real_research/acceleration_trigger_2026/README.md) build a carrier that converts where the MOND
 kernel's own argument, the baryonic acceleration, exceeds a threshold. It is the first carrier on the record to
@@ -66,6 +69,92 @@ what is postulated, what is live, and what is closed. If a statement anywhere in
 conflicts with this file, this file is newer unless it says otherwise.
 
 ---
+
+## ⚠⚠⚠ REVISION 13 BLOCK — 2026-11-29 (the form the record closes on, and the fortnight of 15 to 29 November). Newer than everything below it; where they conflict, this block wins, except that on the scoring of Gaia DR4 wide binaries the 15 November addendum below still governs, with the changes item 5 states.
+
+This block brings this file up to the README's "Start here (29 November 2026)" block. Revision 12 (2026-10-22) was the last
+revision block here; the theory's November changes (the action, the form, the closure statement) were recorded in the README and
+in dated decision files, and item 1 collects them. Nothing in this block is a new result: every statement is taken from a lane,
+a decision file or a deposit that is named beside it.
+
+**1. The form the record closes on is form B (owner decision 2026-11-09), bounded by the closure statement of 2026-11-15.** The
+law g²/(a₀ + g) = g_Newton with a₀ = ½ c √(G ρ_DE), and cold dark energy at 5.41 times the baryons, counted once: a gravitating
+field component with w close to 0, not a particle and not a second force. Two constants are fitted (κ = ½, and the share 5.41 to
+the CMB). The form was chosen "as a form, not as a pass"
+([decision](closure_2026_11_09/OWNER_DECISION_2026-11-09_FINAL_FORM_B.md)), and the bounded closure statement was adopted "not as a
+pass and not as a derivation"
+([statement](closure_2026_11_15/BCS1_bounded_closure_statement/BOUNDED_CLOSURE_STATEMENT.md)). The law's action is the screened
+Khronon action v3s ([one page](closure_2026_11_07/FINAL_THEORY_2026_11_07.md)). Paper of record for the form: PAPER72 v1.7, DOI
+[10.5281/zenodo.24249046](https://doi.org/10.5281/zenodo.24249046). Where a block or section below presents an earlier action or an earlier form as current, this item governs.
+
+**2. The joint is closed, in the member sense.** Form B needs a sixth rule: whatever turns the falling clock (cold dust) into the
+standing clock (the law's halo, counted once). "A No-Go for the Counted-Once Halo of a Conserved Cold Field" (v1.2, DOI
+[10.5281/zenodo.24651726](https://doi.org/10.5281/zenodo.24651726); concept [10.5281/zenodo.24504172](https://doi.org/10.5281/zenodo.24504172)) shows that, within Newtonian order and spherical symmetry, the law cannot be the
+counted-once halo of a conserved cold field, and lists the hypotheses a working theory must drop. Every door that list left open
+has been run, and all are shut, with the same words on both footings: a tidal key FAILS COSMOLOGY (TDK1); a multi-stream held
+edge DOES NOT BALANCE (MSE1); the large-radius lensing re-read STILL FAILS (KRR1); a field law whose cold part does not gather is
+EMPTY (FLH1), and EMPTY with kinetic terms on the law's frame (AEK1, the nearest miss); an energy outlet: NO OUTLET IN THE ACTION
+AS WRITTEN (OUT1); a tensor cone matched to the photons: NO CONSTRUCT (TCM1); a carrier for a count key: NO CARRIER IN THE CLASS
+(CKC1). One page: [`JOINT_CLOSURE_STATEMENT.md`](closure_2026_11_28/JCL1_joint_closure_statement/JOINT_CLOSURE_STATEMENT.md).
+It is a statement about the members written and graded, not a theorem about every term that could be written. Several numbers
+behind it are post hoc and are marked so; the lanes were not blind; the closure's check was written after the lanes landed; a
+relativistic moving-front solution is not computed.
+
+**3. Form B is not a complete relativistic theory.** It is an action that gives the law where the clock already stands and cold
+dust where it falls, with a counting rule and a joint that are rules, not solutions. The sixth rule stays NOT DERIVED and, by item
+2, is not derivable inside this family in the member sense. This does not touch the law's fit to rotation curves or any
+registered test. What was eliminated on the way is in the elimination note (v1.3, DOI [10.5281/zenodo.24465082](https://doi.org/10.5281/zenodo.24465082)), the delivery-mechanism note
+(DOI [10.5281/zenodo.24464123](https://doi.org/10.5281/zenodo.24464123)), the energy ledger (v1.1, DOI [10.5281/zenodo.24410498](https://doi.org/10.5281/zenodo.24410498)), the mutation search (DOI [10.5281/zenodo.24410422](https://doi.org/10.5281/zenodo.24410422)) and the closure note
+(v1.2, DOI [10.5281/zenodo.24406486](https://doi.org/10.5281/zenodo.24406486)). "Form B in One Lean File" (DOI [10.5281/zenodo.24405901](https://doi.org/10.5281/zenodo.24405901)) certifies mathematics, not physics.
+
+**4. THE COMPLETION is no longer offered as a field theory.** Its version 10 (errata only, DOI [10.5281/zenodo.24521154](https://doi.org/10.5281/zenodo.24521154), published
+2026-11-25) says of itself that it is "NO LONGER A VIABLE FIELD THEORY": the single-field dark sector is excluded; the static
+limit fails the Solar System as modified gravity and lensing as modified inertia; the a₀ to dark-energy link is a target
+relation, not a derivation; κ = ½ is fitted. What survives there is the a₀-line phenomenology, its SPARC fit and the a₀(z)
+prediction. Where a block or section below presents THE COMPLETION as the field theory, this item governs.
+
+**5. Gaia DR4 (ESA lists the release for 2 December 2026): sealed before the data.** The 15 November addendum below still
+governs how the wide binaries are scored. Since it was written:
+- **The fallback rule it left open is decided** ([2026-11-24](prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-24_DR4_SEED_MEAN_FALLBACK.md);
+  deposited, DOI [10.5281/zenodo.24517096](https://doi.org/10.5281/zenodo.24517096)): if the seed-mean sweep cannot finish on DR4 there is no fallback error term, and the row reads
+  UNDECIDED, which is "not survival, not exclusion".
+- **A Milky Way rotation-curve row is registered and sealed**
+  ([2026-11-24b](prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-24b_DR4_MILKY_WAY_SEAL.md),
+  [2026-11-25](prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-25_DR4_SELF_BUILT_CURVE.md); seal note v1.2, DOI [10.5281/zenodo.24548465](https://doi.org/10.5281/zenodo.24548465)).
+  It is the one DR4 test that can separate form B from a dark-matter halo; wide binaries cannot, because both predict Newtonian
+  orbits there. Said against interest in the seal note: on Gaia DR3 a fitted NFW halo scores better than form B. The addendum's
+  list of Milky Way rows that are not scored (vertical structure, local density, Oort constants, K_z) is unchanged.
+- **Every outcome is registered in advance**, with a like-for-like test of form B against a halo predicted in advance
+  ([2026-11-28](prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-28_DR4_LAST_PREDATA_ITEMS.md),
+  [2026-11-28b](prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-28b_DR4_LIKE_FOR_LIKE.md); v1.2, DOI [10.5281/zenodo.24641587](https://doi.org/10.5281/zenodo.24641587)). Stated before
+  the data: inside 27 kpc that test cannot come out for the theory, only level or against it.
+- This block does not re-audit the two items the addendum lists as not yet done on 2026-11-15; see `dr4_push_2026_11_05/` and
+  the deposits above.
+
+**6. Two dated ALMA tests have been scored; neither is a pass.** UDS16442 (public 2026-11-25;
+[`UDS1`](closure_2026_11_25/UDS1_uds16442_release_score)): detected; every law including Newton reads the same class, so it tests
+the mass budget and not gravity, and no deposited prediction existed for this galaxy. GS4_24110 (public 2026-11-28; plan sealed
+2026-10-11, DOI [10.5281/zenodo.23303805](https://doi.org/10.5281/zenodo.23303805)): NO VERDICT under the frozen plan (v1.4, DOI [10.5281/zenodo.24641502](https://doi.org/10.5281/zenodo.24641502);
+[`GS4P1`](closure_2026_11_28/GS4P1_gs4_24110_outcome_paper)). A post hoc line candidate was found, and CO(7-6) lies in the cell
+registered before its cube was read; the comparison rests on one published decomposition of one disc.
+
+**7. A sealed lensing prediction** (DOI [10.5281/zenodo.24378652](https://doi.org/10.5281/zenodo.24378652), 2026-11-19;
+[`LTP1`](closure_2026_11_19/LTP1_late_type_lensing_prediction)): the stacked weak-lensing level of isolated, host-free, late-type
+galaxies relative to the law's own projected profile, A = 1.00 on each footing, fixed before the data.
+
+**8. Predictions.** No registered prediction has come true
+([scorecard of 2026-11-12](predictions_2026/PREDICTIONS_SCORECARD_2026-11-12.md); not re-counted since).
+
+**9. What is next.** Gaia DR4 on 2 December 2026: wide binaries, which can kill the form and cannot confirm it, and the Milky
+Way's rotation curve, scored by the sealed rules of item 5. Euclid calibrated shear, June 2027.
+
+**10. How to read the dates of this fortnight.** Many lanes of 15 to 29 November ran before they were committed (their commits
+are dated 29 November and say so). For those, this repository's history does not show that a criteria file preceded its run;
+each lane's sha256 file and, where a deposit exists, the Zenodo time stamp are the record of the order.
+
+kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
+AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
+record of their dates and are left as written.
 
 ## ⚠ DR4 ADDENDUM — 2026-11-15 (Gaia DR4 wide binaries, due 2026-12-02). On Gaia DR4 this addendum is newer than every block below it.
 
