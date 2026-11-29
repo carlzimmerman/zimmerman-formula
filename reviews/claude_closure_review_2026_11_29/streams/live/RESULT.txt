@@ -1,0 +1,145 @@
+Does a galaxy's live exterior replenish its third-caustic halo?
+Seven complete CLA2 patches, fourteen paired calibrations, 29 November 2026.
+
+Including every archived exterior mass element leaves a large shortfall in
+these spherical evolutions. Over Gyr 4–8, the median cold mass inside the
+proposed edge is 34.29% of target on the canonical calibration and 31.17%
+on the alternate. Of the 23,752–26,745 labels initially outside turnaround
+in each galaxy, zero to seven ever enter the edge during that interval.
+None spends a majority of those four billion years there. Exterior labels
+contribute at most 0.0318% of the required edge mass in time average.
+
+                               Canonical                 Alternate
+Time-mean mass at R3           26.40–40.12%              24.02–36.61%
+Median across seven seeds      34.29%                    31.17%
+Median full minus inner-only   +0.00312 percentage pts   +0.00286 percentage pts
+Median exterior contribution    0.00312%                  0.00286%
+Highest late snapshot          41.52%                    38.16%
+
+These main values use the native launch softening and 5 Myr timestep.
+Each mean integrates actual time inside the sphere for each labelled
+particle, including every crossing, with exact chord intersections along
+each kick-drift-kick numerical drift. The snapshot maximum uses a 50 Myr
+cadence. A tiny negative full-minus-inner-only difference in an individual
+pair can arise because exterior matter also changes other labels' paths.
+The two calibrations use the same underlying galaxies.
+
+What changed in this experiment
+
+TFD3 growth loaded every label inside launch turnaround and evolved the
+selected particles even after they left. Its kinetic calculations therefore
+already include material exterior to the edge R3 at launch. Here the extra
+population is exterior to the much larger launch turnaround. The full
+calculation starts with all 33,371 labels in each CLA2 galaxy at z=0.3.
+The paired control removes exactly that exterior population. The same
+per-particle cold weight is kept in both integrations and equals the inferred
+cold stock inside launch turnaround divided by the native noncompact mass
+there (0.85303–0.85762 in the seven initial realizations). Extending that
+weight outside turnaround is an assumption. Each native label has the same
+mass within its seed. Masses, measured positions, radial velocities and
+individual angular momenta are retained. Physical archive velocities include
+the parent simulation's expansion history; they are used relative to the
+mass-weighted central velocity inside 0.1 r200. No future orbit is reset or
+replaced by statistically drawn streams.
+
+The final, z=0 Rule 6 target is evaluated using the mass of each z=0.3
+turnaround cohort, exactly as in TFD3 growth. Target radii are 33.4–75.7
+kpc and enclosed target masses are 4.25×10¹⁰–3.55×10¹¹ solar masses.
+Including additional exterior labels does not redefine those targets.
+The fixed-potential occupation experiment in streams/occupancy also uses
+all labels but does not evolve their common self-gravity. The target epoch
+and time-window definitions matter when comparing different experiments.
+
+Field and work
+
+Use the spherical monopole of the TFD3 Hamiltonian. Write q=sqrt(r²+eps²).
+Ranks start at j=0 and count labels currently interior in q. With equal
+label mass m, the cold self-gravity acceleration is −G m j x/q³. The
+compact baryon plus truncated diffuse NFW-baryon force is
+−G[M_b+B_diff(<q)]x/q³, with the adopted final total baryons held fixed
+beyond model turnaround. The radial polarization is outward:
+
+    accel_pol = λ(t) a0 [s/(1−s)] x/q,    s=Gm(j+1/2)/(a0 q²).
+    λ=u²(3−2u),   u=min(t/3.538 Gyr,1).
+
+Half a rank in polarization and the exclusive rank in self-gravity follow
+the upstream Hamiltonian. All live labels contribute their gravity and
+polarization to other labels, including after crossings. R3 never enters
+this force. The complete-patch extension applies the same smooth radial
+polarization prescription to material beyond launch turnaround, with no
+pole reached. This is a spherical kinetic continuation of the archived
+phase space. It assumes a polarization build-up, an isolated potential and
+prescribed baryons. At large radii the original cosmological simulation and
+its continuing expansion or tides need not behave like this continuation.
+All the Gyr 4–8 measurements are after the original archive's 3.538 Gyr
+interval from z=0.3 to z=0. Nonspherical torques can alter angular momentum;
+our monopole preserves each label's angular momentum. The native single-
+clock theory has not been shown to produce this post-crossing phase space.
+
+Convergence and cross-checks
+
+112 integrations cover seven seeds × two calibrations. Both aperture choices
+were run at 10 and 5 Myr with native eps. Full patches were also run with
+0.75 eps at 10 Myr and with 1, 0.75 and 0.50 eps at 2.5 Myr. The physical
+native eps is 1.57–3.52 kpc. Across all seeds, the largest change in the
+continuous time-mean edge mass is 0.0510 percentage points from 10 to 5 Myr
+and 0.0513 points from 5 to 2.5 Myr at native eps. At 2.5 Myr the largest
+change from native eps to half eps is 0.233 percentage points. No rate of
+convergence to a singular zero-softening limit is claimed. At the smallest
+eps, the largest s is 0.582, below the unit pole. Across all 112 settings
+the largest late mean is 40.27% and the largest sampled late peak is 41.72%.
+The largest difference between chord-integrated residence and 50 Myr sample
+counts is 0.0255 percentage points. The latter check does not bound
+unresolved continuous-time differences between integration steps.
+
+Every run was checked at launch against the native C++ acceleration. Work
+injected by the imposed polarization change was accumulated from its
+Hamiltonian potential. The total-energy residual divided by initial kinetic
+plus absolute potential terms stays below 4.33×10⁻⁴ in all 112 runs, and
+the largest individual angular-momentum drift divided by the largest
+initial specific angular momentum is below 3.6×10⁻¹⁴. A separate 8 Gyr
+native Cartesian replay for the canonical M9.4 seed 1 agrees in all 161
+edge and half-edge counts, with at most one label discrepancy at the quarter
+edge. Its late sampled edge means agree within 6×10⁻¹⁷. Exact particle
+identity at all radii or binary-identical trajectories is not claimed.
+
+Source custody and reproduction
+
+The seven source filenames and all 14 target-parameter rows are in
+reference/params.json. Its order of parameters is G, a0, compact baryon
+mass, diffuse baryon mass, NFW scale radius, model turnaround, R3, target
+cold mass at R3, individual cold mass and native physical softening. Units
+are kpc, km/s and solar masses. reference/verify_params.py regenerates the
+selection from the published CLA2 grade/draws, reconstructs the turnaround
+from each archive, and reruns the published XJ1 exact-junction target. All
+140 numbers agree to maximum relative difference 3.34×10⁻¹⁶. No untracked
+TFD2 or TFD3 directory is required to run these files.
+
+The TFD3 input definitions came from growth/grow.py lines 15–39 and 42–65
+and live/field.cpp, in the workspace's TFD3_energy_angular_momentum_exchange.
+Its target constructor came from TFD2_stream_crossing_support/assembly/
+compare.py lines 20–72. reference/source_hashes.json retains SHA-256 of
+the original source files and seed manifest. reference/field.cpp is the
+byte-identical native kernel. reference/native.py includes verbatim copies
+of its compile/field bindings and the upstream Cartesian forces/evolve
+functions; only the loader reads the frozen and independently checked
+parameter export. CLA2 cla2_nbody.py lines 7 and 172–173 identify the
+physical launch coordinate and velocity convention. The seven native NPZs
+and setup file are byte-identical to the published review branch inputs.
+
+From this directory, using Python with NumPy/SciPy and clang++:
+
+    python -I -B reference/verify_params.py
+    python -I -B check.py base.json --mode base
+    python -I -B check.py fine.json --mode fine
+    python -I -B check.py soft.json --mode soft
+    python -I -B refine.py
+    python -I -B replay.py
+    python -B summarize.py
+
+base.json, fine.json and soft.json record full sampled histories, inputs
+and software versions. refine.json records the further 42 integrations.
+summary.json reports all seed-paired results and tolerance comparisons.
+replay.json records the independent Cartesian replay. Runtime fields vary
+across machines. These are conditional kinetic results on seven same-galaxy
+archives. They do not establish a general bound on cosmological accretion.
