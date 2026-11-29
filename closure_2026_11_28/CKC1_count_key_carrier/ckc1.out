@@ -1,0 +1,56 @@
+CKC1 count-key carrier. Adopts nothing. kappa = 1/2 FITTED; not theory closed.
+
+== sympy lemmas
+U1: T_K = -K*n*Derivative(mu(s), s)/mu(s)**3; p_K - n u_K = 0; cost - state fn = 0; steep example residual = 0
+A1 RH (cold upstream, any EOS): e2 - u^2/2 = 0; p2/(rho2 e2) - 2/(r-1) = 0  -> HOLDS
+C3 barotropic enthalpy - 4 pi G rho/mu^2 = 0
+antiderivative check (law field): 0
+B1: J = -D*cos(q) + 1; dv/dx at q=0 = Ddot/(D - 1); limit D->1- (Ddot=1) = -oo
+B1 preimage count (min,max) over |x|<=0.3: {'0.5': (1, 1), '0.9': (1, 1), '0.999': (1, 1), '1.2': (1, 3), '1.5': (1, 3)}; J>0 everywhere for D<1: {'0.5': True, '0.9': True, '0.999': True} -> HOLDS
+B2: dphi/dx = 1/J = 1/(1 - D) at q=0 -> +oo as D->1-: True; for D>1 phi is 3-valued (B1)
+C1: spinodal y_s = 2*sqrt(3)/9 (= 2/(3 sqrt3)); double root -sqrt(3)/3, lands on 2*sqrt(3)/3; Delta F = -3/4 (-0.7500) != 0; EL algebraic -> root switch at any t is a solution -> HOLDS
+
+== U1 per cell (SI, own code). Units: v_f^2 = sqrt(G M_b a0)
+[canonical] 9.4 k2: R_k 42.4 kpc, v_f 74.7 km/s, c_in 278.5 v_f^2 (1247 km/s)^2, KE_max 2.762 v_f^2, cost/KE 100.8 -> NOT PAYABLE; delta_pay 0.0996, delta_T2 0.0110; CPF1 held_frac_kids 0.0022
+[canonical] 9.4 k3: R_k 33.2 kpc, v_f 74.7 km/s, c_in 452.7 v_f^2 (1590 km/s)^2, KE_max 3.522 v_f^2, cost/KE 128.6 -> NOT PAYABLE; delta_pay 0.0882, delta_T2 0.0087; CPF1 held_frac_kids 0.0014
+[canonical] 10.45 k2: R_k 95.0 kpc, v_f 136.8 km/s, c_in 55.36 v_f^2 (1018 km/s)^2, KE_max 4.125 v_f^2, cost/KE 13.42 -> NOT PAYABLE; delta_pay 0.2730, delta_T2 0.0249; CPF1 held_frac_kids 0.0085
+[canonical] 10.45 k3: R_k 74.6 kpc, v_f 136.8 km/s, c_in 89.88 v_f^2 (1297 km/s)^2, KE_max 5.257 v_f^2, cost/KE 17.1 -> NOT PAYABLE; delta_pay 0.2419, delta_T2 0.0196; CPF1 held_frac_kids 0.0058
+[canonical] 10.7 k2: R_k 115.2 kpc, v_f 158.0 km/s, c_in 37.68 v_f^2 (970 km/s)^2, KE_max 4.539 v_f^2, cost/KE 8.301 -> NOT PAYABLE; delta_pay 0.3471, delta_T2 0.0302; CPF1 held_frac_kids 0.0117
+[canonical] 10.7 k3: R_k 90.4 kpc, v_f 158.0 km/s, c_in 61.17 v_f^2 (1235 km/s)^2, KE_max 5.784 v_f^2, cost/KE 10.58 -> NOT PAYABLE; delta_pay 0.3075, delta_T2 0.0238; CPF1 held_frac_kids 0.0080
+[canonical] 10.9 k2: R_k 134.3 kpc, v_f 177.2 km/s, c_in 27.69 v_f^2 (933 km/s)^2, KE_max 4.899 v_f^2, cost/KE 5.653 -> NOT PAYABLE; delta_pay 0.4206, delta_T2 0.0353; CPF1 held_frac_kids 0.0150
+[canonical] 10.9 k3: R_k 105.4 kpc, v_f 177.2 km/s, c_in 44.94 v_f^2 (1188 km/s)^2, KE_max 6.242 v_f^2, cost/KE 7.199 -> NOT PAYABLE; delta_pay 0.3727, delta_T2 0.0279; CPF1 held_frac_kids 0.0104
+[alt] 9.4 k2: R_k 42.4 kpc, v_f 78.4 km/s, c_in 476 v_f^2 (1710 km/s)^2, KE_max 2.513 v_f^2, cost/KE 189.5 -> NOT PAYABLE; delta_pay 0.0727, delta_T2 0.0084; CPF1 held_frac_kids 0.0013
+[alt] 9.4 k3: R_k 33.2 kpc, v_f 78.4 km/s, c_in 773.9 v_f^2 (2180 km/s)^2, KE_max 3.204 v_f^2, cost/KE 241.5 -> NOT PAYABLE; delta_pay 0.0643, delta_T2 0.0066; CPF1 held_frac_kids 0.0008
+[alt] 10.45 k2: R_k 95.0 kpc, v_f 143.4 km/s, c_in 94.65 v_f^2 (1395 km/s)^2, KE_max 3.754 v_f^2, cost/KE 25.22 -> NOT PAYABLE; delta_pay 0.1991, delta_T2 0.0190; CPF1 held_frac_kids 0.0050
+[alt] 10.45 k3: R_k 74.5 kpc, v_f 143.4 km/s, c_in 153.7 v_f^2 (1778 km/s)^2, KE_max 4.784 v_f^2, cost/KE 32.13 -> NOT PAYABLE; delta_pay 0.1764, delta_T2 0.0150; CPF1 held_frac_kids 0.0034
+[alt] 10.7 k2: R_k 115.1 kpc, v_f 165.6 km/s, c_in 64.43 v_f^2 (1329 km/s)^2, KE_max 4.130 v_f^2, cost/KE 15.6 -> NOT PAYABLE; delta_pay 0.2532, delta_T2 0.0231; CPF1 held_frac_kids 0.0068
+[alt] 10.7 k3: R_k 90.3 kpc, v_f 165.6 km/s, c_in 104.6 v_f^2 (1694 km/s)^2, KE_max 5.263 v_f^2, cost/KE 19.88 -> NOT PAYABLE; delta_pay 0.2243, delta_T2 0.0182; CPF1 held_frac_kids 0.0047
+[alt] 10.9 k2: R_k 134.3 kpc, v_f 185.8 km/s, c_in 47.36 v_f^2 (1279 km/s)^2, KE_max 4.458 v_f^2, cost/KE 10.62 -> NOT PAYABLE; delta_pay 0.3068, delta_T2 0.0269; CPF1 held_frac_kids 0.0087
+[alt] 10.9 k3: R_k 105.4 kpc, v_f 185.8 km/s, c_in 76.89 v_f^2 (1630 km/s)^2, KE_max 5.681 v_f^2, cost/KE 13.53 -> NOT PAYABLE; delta_pay 0.2718, delta_T2 0.0213; CPF1 held_frac_kids 0.0060
+
+KA1 CPF1 b2 mu_star / held_frac_kids: max rel 1.44e-15 -> PASS
+KA2 C_law(R_k): max rel 4.44e-16 -> PASS
+KA3 X(60) = 59.5021 -> PASS
+KA4 SHK1 proxy (gamma-1) e_res/(v_f^2/2) = 0.520 / 0.747 (record 0.52 / 0.74) -> PASS
+KA5 v_f km/s canonical [74.7, 136.8, 250.4] alt [78.4, 143.4, 262.5] -> PASS
+
+== A3 heat left with S2 imposed (SHK1 e_res 0.39 / 0.56 v_f^2)
+e_res 0.39: Gamma_max 0.1697, r_min = 1 + 2/Gamma_max = 12.78 (line 4); share at gamma 5/3 0.520 (line 0.132)
+e_res 0.56: Gamma_max 0.1182, r_min = 1 + 2/Gamma_max = 17.92 (line 4); share at gamma 5/3 0.747 (line 0.132)
+
+== C3 spike-triggered hysteresis on own density
+rho_bg: today 2.276e-27, z 3400 8.955e-17, BBN (z 4.26e+08) 1.760e-01 kg/m^3
+spike bound at mu_out 8.89e6/Mpc, KE (1000 km/s)^2/2: rho_max 4.948e-11 kg/m^3, short of rho_bg(BBN) by 9.55 dex
+mu_req (spike reaches rho_bg(BBN)) = 5.302e+11 per Mpc (x5.96e+04 the BBN line); to reach rho_bg(z 3400) only: 1.196e+04  -> C3 FAIL
+
+== G-micro (reported, PROVISIONAL): PS collapsed fraction above the stiff Jeans mass
+mu_out 198/Mpc, z 20: M_J 6.17e+09 Msun, sigma 0.376, f_coll(PS) 0.000 (reference line 0.01)
+mu_out 198/Mpc, z 6: M_J 2.29e+08 Msun, sigma 1.522, f_coll(PS) 0.268 (reference line 0.01)
+mu_out 8.89e+06/Mpc, z 20: M_J 6.82e-05 Msun, sigma 1.994, f_coll(PS) 0.398 (reference line 0.01)
+mu_out 8.89e+06/Mpc, z 6: M_J 2.53e-06 Msun, sigma 6.544, f_coll(PS) 0.797 (reference line 0.01)
+sanity sigma8 (BBKS, no baryon wiggles) = 1.166
+
+== words
+[canonical] (a) NO CARRIER IN THE CLASS | (b) NO CARRIER IN THE CLASS | (c) NO CARRIER IN THE CLASS | lane NO CARRIER IN THE CLASS  (U1 payable in any cell: False; delta_T2 >= 0.205 in any cell: False; r_min <= 4: False)
+[alt] (a) NO CARRIER IN THE CLASS | (b) NO CARRIER IN THE CLASS | (c) NO CARRIER IN THE CLASS | lane NO CARRIER IN THE CLASS  (U1 payable in any cell: False; delta_T2 >= 0.205 in any cell: False; r_min <= 4: False)
+runtime 0.5 s

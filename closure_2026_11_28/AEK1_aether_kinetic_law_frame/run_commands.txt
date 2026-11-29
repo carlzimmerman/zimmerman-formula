@@ -1,0 +1,8 @@
+# AEK1 run commands (repo root: closure_2026_11_28/AEK1_aether_kinetic_law_frame), one process at a time
+shasum -a 256 INVENTORY.md FROZEN_CRITERIA.md > FROZEN_SHA256.txt      # frozen 2026-11-29T04:16:31Z, before any script
+nice -n 19 python3 aek1_derive.py              # -> aek1_derive.out/.json
+nice -n 19 python3 aek1_derive.py --mutate     # MT3 -> aek1_derive_MUTATE.out/.json
+/usr/bin/time -l nice -n 19 python3 aek1_front.py > run_front.log 2> run_front_time.txt   # -> aek1_front.out/.json
+nice -n 19 python3 aek1_front.py --mutate      # MT1 -> aek1_front_MUTATE.out/.json
+/usr/bin/time -l nice -n 19 python3 aek1_numbers.py 2> run_numbers_time.txt   # reads aek1_front.json -> aek1_numbers.out/.json
+nice -n 19 python3 aek1_numbers.py --mutate    # MT2 -> aek1_numbers_MUTATE.out/.json

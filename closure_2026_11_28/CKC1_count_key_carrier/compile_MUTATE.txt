@@ -1,0 +1,94 @@
+../../closure_2026_11_28/CKC1_count_key_carrier/CKC1_MUTATE.lean:19:2: error: Tactic `apply` failed: could not unify the type of `integral_eq_sub_of_hasDerivAt ?m.197 hint`
+  ∫ (y : ℝ) in s0..s1, -K * n * mu' y / mu y ^ 3 = K * n / (2 * mu s1 ^ 2) - K * n / (2 * mu s0 ^ 2)
+with the goal
+  ∫ (s : ℝ) in s0..s1, -K * n * mu' s / mu s ^ 3 = K * n / (2 * mu s0 ^ 2) - K * n / (2 * mu s1 ^ 2)
+
+mu mu' : ℝ → ℝ
+K n s0 s1 : ℝ
+hd : ∀ s ∈ Set.uIcc s0 s1, HasDerivAt mu (mu' s) s
+hne : ∀ s ∈ Set.uIcc s0 s1, mu s ≠ 0
+hint : IntervalIntegrable (fun s => -K * n * mu' s / mu s ^ 3) MeasureTheory.volume s0 s1
+⊢ ∫ (s : ℝ) in s0..s1, -K * n * mu' s / mu s ^ 3 = K * n / (2 * mu s0 ^ 2) - K * n / (2 * mu s1 ^ 2)
+../../closure_2026_11_28/CKC1_count_key_carrier/CKC1_MUTATE.lean:40:2: error: linarith failed to find a contradiction
+K n mi mo : ℝ
+hKn : 0 < K * n
+hi : 0 < mi
+hio : mi < mo
+ho : 0 < mo
+hsq : mi ^ 2 < mo ^ 2
+h1 : K * n / (2 * mo ^ 2) < K * n / (2 * mi ^ 2)
+a✝ : 0 ≤ K * n / (2 * mi ^ 2) - K * n / (2 * mo ^ 2)
+⊢ False
+failed
+../../closure_2026_11_28/CKC1_count_key_carrier/CKC1_MUTATE.lean:50:9: error: invalid 'calc' step, left-hand side is
+  delta : ℝ
+but is expected to be
+  √(B / c) : ℝ
+../../closure_2026_11_28/CKC1_count_key_carrier/CKC1_MUTATE.lean:51:6: error: invalid 'calc' step, right-hand side is
+  √(B / c) : ℝ
+but is expected to be
+  delta : ℝ
+../../closure_2026_11_28/CKC1_count_key_carrier/CKC1_MUTATE.lean:53:38: error: linarith failed to find a contradiction
+delta c B : ℝ
+hd : 0 ≤ delta
+hc : 0 < c
+hB : 0 ≤ B
+hq : 0 ≤ B / c
+hs : √(B / c) ^ 2 = B / c
+hm : B / c * c = B
+h : √(B / c) ≤ delta
+a✝ : B / c < delta ^ 2
+⊢ False
+failed
+../../closure_2026_11_28/CKC1_count_key_carrier/CKC1_MUTATE.lean:65:10: error: Application type mismatch: The argument
+  he
+has type
+  e2 = (w1 - w2) ^ 2 / 2
+but is expected to have type
+  e2 = (w1 - w2) ^ 2
+in the application
+  And.intro he
+../../closure_2026_11_28/CKC1_count_key_carrier/CKC1_MUTATE.lean:83:13: error: linarith failed to find a contradiction
+case h1
+Gam r Gmax T eres v : ℝ
+hG : 0 < Gam
+hr : 1 < r
+he : 0 < eres
+hv : 0 < v
+hGr : Gam = 2 / (r - 1)
+hr1 : r - 1 ≠ 0
+hr' : 2 / Gam = r - 1
+a✝ : r < 1 + 1 / Gam
+⊢ False
+failed
+../../closure_2026_11_28/CKC1_count_key_carrier/CKC1_MUTATE.lean:96:4: error: Type mismatch
+  HasDerivAt.sub (hasDerivAt_id' q) (HasDerivAt.const_mul D (Real.hasDerivAt_sin q))
+has type
+  HasDerivAt ((fun x => x) - fun y => D * Real.sin y) (1 - D * Real.cos q) q
+but is expected to have type
+  HasDerivAt (fun y => y - D * Real.sin y) (1 + D * Real.cos q) q
+../../closure_2026_11_28/CKC1_count_key_carrier/CKC1_MUTATE.lean:119:4: error: ring failed, ring expressions not equal
+s : ℝ
+hs : s ^ 2 = 3
+⊢ -3 / 2 = 0
+../../closure_2026_11_28/CKC1_count_key_carrier/CKC1_MUTATE.lean:129:9: error: invalid 'calc' step, left-hand side is
+  √(g * rho / KE) : ℝ
+but is expected to be
+  mu : ℝ
+../../closure_2026_11_28/CKC1_count_key_carrier/CKC1_MUTATE.lean:130:6: error: invalid 'calc' step, right-hand side is
+  mu : ℝ
+but is expected to be
+  √(g * rho / KE) : ℝ
+../../closure_2026_11_28/CKC1_count_key_carrier/CKC1_MUTATE.lean:132:42: error: linarith failed to find a contradiction
+g rho mu KE : ℝ
+hg : 0 < g
+hKE : 0 < KE
+hmu : 0 ≤ mu
+hrho : 0 ≤ rho
+ha : 0 ≤ g * rho / KE
+hs : √(g * rho / KE) ^ 2 = g * rho / KE
+h : mu ≤ √(g * rho / KE)
+a✝ : mu ^ 2 < g * rho / KE
+⊢ False
+failed
+exit 1

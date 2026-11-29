@@ -1,0 +1,20 @@
+AEK1 derive. kappa = 1/2 FITTED; not theory closed. MUTATE (MT3) run.
+A1_u_equation_form: residual 0 -> PASS  v-equation = -d_t[P + c14 a/(8 pi G)] + d_x[s2 v_x/(8 pi G)]
+KA1_L4_homogeneous_c_i_zero: residual 0 -> PASS  with c_i = 0 and P = 0 the v-equation vanishes identically (L4)
+A1 with c14 = 0, P = 0: v-equation residual = s2*Derivative(v(x, t), (x, 2))/(8*pi*G)  (nonzero: the c123 term sources P, L4 lifted)
+A1_law_mu: residual 0 -> PASS  4 pi G J'(a) = a0 a/(a0 + a), so g = g_N + 4 pi G P is the simple-mu law
+A2_c14_law_tangent: residual 0 -> PASS  longitudinal c14_law = 2 a0^2/(a0+a)^2
+A2_c14_law_secant: residual 0 -> PASS  transverse c14_law = 2 a0/(a0+a)
+A1_curlfree_c1c3_reduce: residual 0 -> PASS  (d_i v_j)^2 = (div v)^2 + divergence for v = grad psi: c1, c2, c3 -> c123
+A2_K0: residual -2*C**2/((C - 4)*(C - 2)) -> FAIL  kinetic coefficient K_0 = 2C/(2 - C)
+A2_cS2: residual s2/4 -> FAIL  c_S^2 = s2 (1 - C/2)/C
+A2_law_at_degeneracy: residual -2 -> FAIL  c14_law(a = 0) = 2 = the C of the K_0 pole (strong coupling at FRW)
+A2_FRW_growth_c14pos: residual -s2/4 -> FAIL  C = 2 + c14: omega^2 = -s2 c14 k^2 /(2(2 + c14)) (growth rate grows with k)
+A2 C = -|c14| (c14 < 0, high a or high k with gamma_L): -omega^2/k^2 = s2/4 + s2/c14 with c14 -> |c14|
+A2_gammaL_Ck: residual 0 -> PASS  C_law(k) = C_law / (1 + (Lstar k)^2 (a0/(a0+a))^2 / 2)
+A2_key_K0: residual 2*(-R**2 + 2*R - 1)/(R*(R + 1)) -> FAIL  with the frame-acceleration key: K_0 = 2(1 - R)/R, negative for R > 1
+A3_GF: residual 0 -> PASS  G_F(p) = int_0^p F, G_F' = F
+A3_convex: residual 0 -> PASS  U'' = F'(p) > 0 on 0 < p < 1: the static law is the energy minimum
+A3_energy_conservation: residual 0 -> PASS  d_t e + d_x[-(sigma^2/2) theta (F - y)] = 0
+A4_FRW_P_equation: residual 0 -> PASS  dP/dt + 2 H P = -(s2/8 pi G)(k/a)^2 v  (Hubble term m = 2)
+ALL PASS: False  (0.3 s)

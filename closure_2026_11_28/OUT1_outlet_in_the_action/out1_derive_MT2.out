@@ -1,0 +1,17 @@
+L1 raw P^0 Euler-Lagrange equation (P^0 = 0 set):
+    -gamma*(A1(x0, x1, x2, x3)*Derivative(P1(x0, x1, x2, x3), x0) + A2(x0, x1, x2, x3)*Derivative(P2(x0, x1, x2, x3), x0) + A3(x0, x1, x2, x3)*Derivative(P3(x0, x1, x2, x3), x0) + P1(x0, x1, x2, x3)*Derivative(A1(x0, x1, x2, x3), x0) + P2(x0, x1, x2, x3)*Derivative(A2(x0, x1, x2, x3), x0) + P3(x0, x1, x2, x3)*Derivative(A3(x0, x1, x2, x3), x0) - Derivative(P1(x0, x1, x2, x3), x0, x1) - Derivative(P2(x0, x1, x2, x3), x0, x2) - Derivative(P3(x0, x1, x2, x3), x0, x3))*Subs(Derivative(Fs(_xi_1), (_xi_1, 2)), _xi_1, -A1(x0, x1, x2, x3)*P1(x0, x1, x2, x3) - A2(x0, x1, x2, x3)*P2(x0, x1, x2, x3) - A3(x0, x1, x2, x3)*P3(x0, x1, x2, x3) + Derivative(P1(x0, x1, x2, x3), x1) + Derivative(P2(x0, x1, x2, x3), x2) + Derivative(P3(x0, x1, x2, x3), x3)) + gamma*A0(x0, x1, x2, x3)*Subs(Derivative(Fs(_xi_1), _xi_1), _xi_1, -A1(x0, x1, x2, x3)*P1(x0, x1, x2, x3) - A2(x0, x1, x2, x3)*P2(x0, x1, x2, x3) - A3(x0, x1, x2, x3)*P3(x0, x1, x2, x3) + Derivative(P1(x0, x1, x2, x3), x1) + Derivative(P2(x0, x1, x2, x3), x2) + Derivative(P3(x0, x1, x2, x3), x3)) + A0(x0, x1, x2, x3) - lam(x0, x1, x2, x3)
+L1 lambda (unprojected A, PAPER70's writing): -Fp*gamma*l0 + d0*gamma - l0 | minus PAPER70: 0
+L1 lambda (projected A): d0*gamma | = gamma n.dF' exactly: True
+L1 difference (form-dependent piece) lam_u - lam_p = l0*(-Fp*gamma - 1) (gamma-independent part -l0 = n.d ln N)
+MUTATE MT2: lambda with the sign of gamma n.dF' flipped: -d0*gamma - l0*(Fp*gamma + 1)
+L2 clock-frame momentum density of T^P : [0, -2*P1*d0*gamma, -2*P2*d0*gamma, -2*P3*d0*gamma]
+L2 clock-frame momentum density of T^W : [0, 0, 0, 0]
+L2 clock-frame momentum density of T^Q : [0, 0, 0, 0]
+L2 total (P + W + Q): [0, -2*P1*d0*gamma, -2*P2*d0*gamma, -2*P3*d0*gamma]
+L2 identically zero for any F, any n.dF' (front speed), any n.dl: False
+KA energy density n n T minus PAPER70 E5: 0
+L3 dust energy density: mu**2*(Q - 1)*(Q + 1)/(2*K) | matches T^Q n n: True
+L3 dust sound speed c_s^2 = dp/deps = (Q - 1)/Q ; p/eps = (Q - 1)/(Q + 1)
+L4 leaf omega^2 = Pi_L*(Fpp*gamma*k**2 + K*f) ; group speed = Fpp*sqrt(Pi_L)*gamma*k/sqrt(Fpp*gamma*k**2 + K*f) ; k -> oo: sqrt(Fpp)*sqrt(Pi_L)*sqrt(gamma) ; k -> 0: 0
+L4 in the skin (Pi < 0, F'' = 0): omega^2 = K*Pi_neg*f -> sign -sign(K) (no real propagating branch; not graded)
+WORD: MT2 BITES (momentum density nonzero)

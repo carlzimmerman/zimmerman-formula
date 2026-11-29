@@ -1,0 +1,131 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_28/AEK1_aether_kinetic_law_frame/AEK1_MUTATE.lean:34:26: error: unsolved goals
+a0 a : ℝ
+h0 : 0 < a0
+ha : 0 ≤ a
+hne : a0 + a ≠ 0
+hpos : 0 < a0 + a
+h1 : HasDerivAt (fun y => a0 * y) a0 a
+h2 : HasDerivAt (fun y => a0 + y) 1 a
+h3 : HasDerivAt ((fun y => a0 * y) / fun y => a0 + y) ((a0 * (a0 + a) - a0 * a * 1) / (a0 + a) ^ 2) a
+h4 : HasDerivAt (fun y => a0 * y / (a0 + y)) ((a0 * (a0 + a) - a0 * a * 1) / (a0 + a) ^ 2) a
+⊢ a0 ^ 2 * (a0 * a * 2 + a0 ^ 2 + a ^ 2)⁻¹ = a0 ^ 2 * (a0 * a ^ 2 * 3 + a0 ^ 2 * a * 3 + a0 ^ 3 + a ^ 3)⁻¹
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_28/AEK1_aether_kinetic_law_frame/AEK1_MUTATE.lean:57:4: error: unsolved goals
+case refine_1.right
+C d : ℝ
+hC : C ≠ 2
+h : 2 - C ≠ 0
+⊢ C * d ^ 2 * 4 - C ^ 2 * d ^ 2 * 2 =
+    C * d ^ 2 * (2 + C)⁻¹ * 8 - C ^ 2 * d ^ 2 * (2 + C)⁻¹ * 8 + C ^ 3 * d ^ 2 * (2 + C)⁻¹ * 2
+../../closure_2026_11_28/AEK1_aether_kinetic_law_frame/AEK1_MUTATE.lean:70:10: error: unsolved goals
+C s2 : ℝ
+hC0 : C ≠ 0
+hC2 : C ≠ 2
+hs : 0 < s2
+h2 : 2 - C ≠ 0
+e : s2 * (1 - C / 2) / C = s2 * (2 - C) / (2 * C)
+⊢ 2 - C = 2 + C
+../../closure_2026_11_28/AEK1_aether_kinetic_law_frame/AEK1_MUTATE.lean:113:46: error: Application type mismatch: The argument
+  hne
+has type
+  ¬c14 = 1
+but is expected to have type
+  c14 ≠ 0
+in the application
+  lt_of_le_of_ne hle hne
+../../closure_2026_11_28/AEK1_aether_kinetic_law_frame/AEK1_MUTATE.lean:130:4: error: Tactic `apply` failed: could not unify the conclusion of `div_le_self ?m.352`
+  ?m.349 / ?m.350 ≤ ?m.349
+with the goal
+  2 * a0 ^ 2 / (a0 + a) ^ 2 ≤ 2 * a0 ^ 2 / (a0 + a) ^ 2 / (1 + X * (a0 / (a0 + a)) ^ 2 / 2)
+
+Note: The full type of `div_le_self ?m.352` is
+  1 ≤ ?m.350 → ?m.349 / ?m.350 ≤ ?m.349
+
+case refine_2
+G a0 a X : ℝ
+hG : 0 < G
+h0 : 0 < a0
+ha : 0 ≤ a
+hX : 0 ≤ X
+hp : 0 < a0 + a
+hpi : 0 < Real.pi
+hne : a0 + a ≠ 0
+ha0 : a0 ≠ 0
+hGn : G ≠ 0
+hpin : Real.pi ≠ 0
+⊢ 2 * a0 ^ 2 / (a0 + a) ^ 2 ≤ 2 * a0 ^ 2 / (a0 + a) ^ 2 / (1 + X * (a0 / (a0 + a)) ^ 2 / 2)
+../../closure_2026_11_28/AEK1_aether_kinetic_law_frame/AEK1_MUTATE.lean:130:26: error: failed to synthesize
+  Zero ?m.345
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+../../closure_2026_11_28/AEK1_aether_kinetic_law_frame/AEK1_MUTATE.lean:145:4: error: Tactic `apply` failed: could not unify the conclusion of `@div_neg_of_neg_of_pos`
+  ?a / ?b < 0
+with the goal
+  0 < 2 * (1 - R) / R
+
+Note: The full type of `@div_neg_of_neg_of_pos` is
+  ∀ {α : Type ?u.369} [inst : Field α] [inst_1 : PartialOrder α] [PosMulReflectLT α] [IsStrictOrderedRing α] {a b : α},
+    a < 0 → 0 < b → a / b < 0
+
+case refine_2
+R t W X : ℝ
+hR : 1 < R
+ht : 0 < t
+hX : 0 ≤ X
+hR0 : R ≠ 0
+hD : 0 < 1 + X * t ^ 2 / 2
+⊢ 0 < 2 * (1 - R) / R
+../../closure_2026_11_28/AEK1_aether_kinetic_law_frame/AEK1_MUTATE.lean:159:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.102 / (1 - p) < ?m.104 / (1 - q)
+in the target expression
+  q ^ 2 / (1 - q) < p ^ 2 / (1 - p)
+
+p q : ℝ
+hp : 0 ≤ p
+hpq : p < q
+hq : q < 1
+h1 : 0 < 1 - p
+h2 : 0 < 1 - q
+⊢ q ^ 2 / (1 - q) < p ^ 2 / (1 - p)
+../../closure_2026_11_28/AEK1_aether_kinetic_law_frame/AEK1_MUTATE.lean:170:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  3 * Om * L * H0 ^ 2 / (I * k ^ 2)
+in the target expression
+  s ^ 2 * (k ^ 2 * I / (3 * Om * H0 ^ 2)) ≤ L ↔ s ^ 2 ≤ 2 * Om * L * H0 ^ 2 / (I * k ^ 2)
+
+s k H0 I Om L : ℝ
+hk : 0 < k
+hH : 0 < H0
+hI : 0 < I
+hO : 0 < Om
+hc : 0 < k ^ 2 * I / (3 * Om * H0 ^ 2)
+e1 : (s * k / H0) ^ 2 * I / (3 * Om) = s ^ 2 * (k ^ 2 * I / (3 * Om * H0 ^ 2))
+e2 : 3 * Om * L * H0 ^ 2 / (I * k ^ 2) = L / (k ^ 2 * I / (3 * Om * H0 ^ 2))
+⊢ s ^ 2 * (k ^ 2 * I / (3 * Om * H0 ^ 2)) ≤ L ↔ s ^ 2 ≤ 2 * Om * L * H0 ^ 2 / (I * k ^ 2)
+../../closure_2026_11_28/AEK1_aether_kinetic_law_frame/AEK1_MUTATE.lean:174:72: error: Application type mismatch: The argument
+  h
+has type
+  sw ≤ sg
+but is expected to have type
+  sg ≤ sw
+in the application
+  ⟨le_refl sg, h⟩
+../../closure_2026_11_28/AEK1_aether_kinetic_law_frame/AEK1_MUTATE.lean:174:42: error: Application type mismatch: The argument
+  h2
+has type
+  s ≤ sw
+but is expected to have type
+  ?m.55 x✝ s h1 h2 ≤ sg
+in the application
+  le_trans ?m.34 h2
+exit 1
