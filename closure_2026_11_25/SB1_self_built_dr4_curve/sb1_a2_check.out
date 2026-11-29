@@ -1,0 +1,12 @@
+SB1 A2.10 check, Gaia DR3 only, non-scoring. kappa = 1/2 FITTED; not theory closed.
+sealed sb1_curve.py sha256 2a8f29f9e7c8f587414664858544603d1300d5dd4e78254c04e82753b741db34
+sb1_curve_a2.py     sha256 4b431be25cfdf0e84a4327b8faf38b35d69234ff1fc45fed66640d52a337ecfa
+self-join file: 120309 rows, 120309 distinct identifiers; 120305 identifiers above 2^53; 73203 change when passed through float64
+A sealed code, DR4 path: exit 0; finite astrometry, parallax > 0, rv, alpha: 47106; disc sample: 20372 (Ou+24: 33,335); last line:   return _methods._mean(a, axis=axis, dtype=dtype,
+A the sealed code matched 47106 of 120309 stars -> the error is confirmed
+B a2 code, DR3 gate: exit 0; GATE: chi2/N 0.72 (<= 1.5: True); worst bin 2.34 sigma (<= 3: True); radii present 37/37 (>= 33: True); slope 15-27.5 SB1 -0.354 +- 0.162 vs Ou -0.343 (within 1 sigma: True)
+B sb1_dr3.json sha256 d93125f119930eee79ebfe3e9d4cc42feb8f4bebf680da8c1a3a76d255de15ed equal to the sealed file: True; sb1_dr3.out equal: True -> PASS
+C a2 code, DR4 path on the self-join file: exit 0; finite astrometry, parallax > 0, rv, alpha: 120309; disc sample: 33743 (Ou+24: 33,335)
+C curve, percentiles, bins and slopes equal to the DR3 gate run exactly: True (largest |v_c difference| 0 km/s; 40 bins; disc sample 33743) -> PASS
+A2.10 CHECK PASS: the corrected copy reproduces the sealed gate and its DR4 path joins; DR3 numbers say nothing about DR4.
+exit 0
