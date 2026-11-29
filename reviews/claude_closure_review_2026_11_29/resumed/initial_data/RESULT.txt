@@ -1,0 +1,99 @@
+A localized cold seed that satisfies the clock and Einstein initial constraints
+29 November 2026. Scientific base 23230fe072; uses the native PAPER70 action.
+
+Can the finite-stiffness field start with a localized overdensity that is
+concentrating relative to its surroundings, without putting particles in the
+halo? Yes. The construction below gives regular spherical initial data with
+positive charge, a homogeneous core, a smooth polarized shell and an expanding
+exterior. The core expands more slowly than the asymptotic background. Both
+the Einstein constraints and the spatial clock equation hold. The seed and
+curvature are chosen initial data. Their origin and later retention are open.
+
+Construction (c=1, K=4πG)
+
+Use areal radius r on one clock slice, with spatial metric
+  dl² = dr²/u²+r²dΩ²,    u²=1−k(r)r²>0,    dℓ=dr/u.
+Choose an outward radial proper polarization P_s(r) that vanishes in the
+core and exterior, with p=K P_s<a0. For this construction P_s≥0 everywhere.
+Its divergence is Π=u(r²P_s)'/r². Put B=1+γF'(Π)>0, T=B/Q with Q=1/N.
+The radial E2 constraint becomes
+  d ln T/dr = p/[u B(1−p/a0)].
+Given the exterior norm Q0>1 and P_s=0 above r2, its solution everywhere is
+  T(r)=exp[−∫_r^r2 p/(uB(1−p/a0)) dr]/Q0    (r≤r2),    Q=B/T.
+In particular the core has Qc>Q0 despite P_s=0 at both endpoints. Its excess
+proper clock density is μ²(Qc−Q0)/K. A surrounding region where P_s varies
+makes the two homogeneous values compatible. A smooth compact polarization
+specifies the compensating source distribution through E3; this construction
+does not also prescribe a positive excess charge at every intermediate r.
+
+With cold comoving pressureless baryons of density ρb, the full initial
+energy density and the proper shift-charge density are different quantities:
+  ρ = ρb + μ²(Q²−1)/(2K) + W(p) + Π + γF(Π),
+  ρQ = μ²(Q−1)/K + u(r²T P_s)'/r².
+These are the PAPER70 normal projections. The clock stress has zero momentum
+density on shell by the multiplier part of E2; baryons initially have zero
+normal-frame momentum as well. Write the mixed extrinsic curvature in the
+radial/orthonormal-angular basis as (Kr,Kt,Kt), with negative Kt expanding.
+Momentum conservation on the initial slice gives Kr=Kt+r Kt'. Using the
+three-curvature 6k+2r k' in the Hamiltonian constraint then gives
+
+  Kt² = r⁻³ ∫₀ʳ (2Kρ(s)+Λ)s² ds − k(r).                           (8)
+
+Choosing the negative square root and the regular center fixes both
+eigenvalues. No assumed H(z), power spectrum or halo profile enters.
+Exterior Q, polarization and density are exactly homogeneous; the geometry
+can carry a decaying enclosed-mass contribution to Kt² proportional to r⁻³.
+It approaches an expanding homogeneous geometry. The exterior need not match
+an unperturbed Friedmann spacetime right at the shell boundary.
+
+A finite example and checks
+
+Use one length unit and c=K=1. Take b=ρ_vac=.02, Λ=2Kb, μ²=16, γ=.2,
+Q0=1.002. The scale is a0=κ sqrt(G b). The outer clock density of .032 is
+kept fixed and the baryon density is chosen for outer charge ratios 2 and 7.
+Run each case with κ=.5 and .75. These are synthetic tests of freedom in
+the constraints, not inferred values. In the shell 1<r<2 set x=r−1 and
+
+  P_s=.00035 [4x(1−x)]⁵,     k=.023 [1−(10x³−15x⁴+6x⁵)].
+
+Continue P by zero; continue k constantly in the core and by zero outside.
+The matching differentiability is C⁴ for P and C² for k and suffices for
+the displayed constraints. The adopted one-sided blend has F=0 at Π≤0.
+In these cases all positive Π/b are below 0.087, within its sixth-power
+branch. No extrapolation through the interpolation region is required.
+
+The formulae have a regular real branch throughout. For example u≥sqrt(.908),
+|P_s'|≤.007, Π≥−.007, Q≥Q0 and positive B≥1 in this fixture. Consequently
+ρ≥μ²(Q0²−1)/(2K)−.007>.025; this alone gives a positive lower bound
+for (8) even at max k=.023. The shift charge is also positive since
+T≤1/Q0, u P_s T'≥0 and μ²(Q−1)/K≥.032.
+
+The central charge exceeds its exterior value by 6.61–6.64 percent; the
+central expansion rate is 65.4–72.4 percent of the asymptotic rate. The
+maximum K|P|/a0 is 0.01755. Doubling the radial resolution reduces both
+the Hamiltonian and E2 residuals by about a factor of four. Direct scalar
+quadrature reproduces the core lapse contrast to better than 1e−13.
+An independent derivation recovered both extrinsic-curvature eigenvalues
+and the criterion for an expanding core to expand more slowly:
+  (2K/3)(ρc−ρout) < k_core < Hout² + (2K/3)(ρc−ρout).
+The curvature and overdensity can be varied continuously while the above
+strict inequalities persist. The Hamiltonian uses the full energy and
+cannot be evaluated by substituting the conserved charge for it.
+
+What this establishes
+
+The full constraints allow a finite, charged, expanding seed along with
+different κ and background abundance ratios, even when its core already
+expands more slowly than the exterior. They provide neither a selection of
+the two constants nor a distribution of initial perturbations. Their E3
+time evolution and the third-caustic endpoint have not been integrated.
+An exact recollapsing homogeneous spacetime and the conditions for joining
+positive, unpolarized material appear in ../abundance/PAPER70_JUNCTION.md.
+Growing-mode rank histories and their separate physical assumptions appear
+in ../transport/RESULT.md. None of these calculations identifies these
+four constraint data sets with those numerical histories.
+
+Run python3 -B check.py /tmp/clock-seed.json from this directory.
+Equation source: qwen_claude_field_theory/papers_2026/PAPER70_field_equations_closure_2026.tex
+(E1–E4 and the ADM reduction). For the negative-Π branch use
+closure_2026_11_07/QX17D_blend_field_equations/RESULT.md, lines 30–42.
