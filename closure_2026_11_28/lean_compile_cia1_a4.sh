@@ -1,0 +1,8 @@
+#!/bin/bash
+# compile the CIA1_A4 certificate and its twin, one at a time; store output and exit code beside them
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"; L=closure_2026_11_28/CIA1_gs4_24110_ci21_aperture_search
+cd "$ROOT/fable_independent_2026/lean_2026" || exit 9
+lake env lean ../../$L/CIA1_A4.lean > "$ROOT/$L/compile_A4.txt" 2>&1; echo "exit $?" >> "$ROOT/$L/compile_A4.txt"
+lake env lean ../../$L/CIA1_A4_MUTATE.lean > "$ROOT/$L/compile_A4_MUTATE.txt" 2>&1; echo "exit $?" >> "$ROOT/$L/compile_A4_MUTATE.txt"
+sed -i '' "s|$ROOT/||g; s|$HOME|<home>|g" "$ROOT/$L/compile_A4.txt" "$ROOT/$L/compile_A4_MUTATE.txt"
+echo "LEAN DONE"
