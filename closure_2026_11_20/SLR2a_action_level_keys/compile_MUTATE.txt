@@ -1,0 +1,228 @@
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:14:2: error: unsolved goals
+case refine_1.calc.step
+u : ℝ
+h : 0 ≤ max u 0 ^ 3
+⊢ 1 < 1
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:28:2: error: linarith failed to find a contradiction
+u v : ℝ
+h : u ≤ v
+h1 : max u 0 ≤ max v 0
+h0 : 0 ≤ max u 0
+h3 : max u 0 ^ 3 ≤ max v 0 ^ 3
+a✝ : -max v 0 ^ 3 < -max u 0 ^ 3
+⊢ False
+failed
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:39:10: error: Application type mismatch: The argument
+  h1
+has type
+  HasDerivAt (fun x => rexp (-x ^ 3)) (-(3 * u ^ 2) * rexp (-u ^ 3)) u
+but is expected to have type
+  HasDerivAt (fun x => rexp (-x ^ 3)) (-(2 * u ^ 2) * rexp (-u ^ 3)) u
+in the application
+  And.intro h1
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:62:6: error: linarith failed to find a contradiction
+case left.mpr
+u : ℝ
+hu : 0 < u
+he : 0 < rexp (-u ^ 3)
+key : 9 * u ^ 4 - 6 * u = 9 * u * (u ^ 3 - 2 / 3)
+h : 1 / 3 ≤ u ^ 3
+a✝ : 9 * u * (u ^ 3 - 2 / 3) < 0
+⊢ False
+failed
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:77:21: error: Application type mismatch: The argument
+  pow_le_pow_left₀ hu h 3
+has type
+  u ^ 3 ≤ u0 ^ 3
+but is expected to have type
+  u ^ 3 ≤ u0 ^ 2
+in the application
+  exp_le_exp.mpr (pow_le_pow_left₀ hu h 3)
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:90:4: error: linarith failed to find a contradiction
+case refine_1
+u S s t : ℝ
+hu : 0 < u
+hS : 0 < S
+hs : 0 < s
+ht : 0 < t
+e : S * ((9 * u ^ 4 - 6 * u) * S) - 2 * (-(3 * u ^ 2) * S) ^ 2 = -(S ^ 2 * (9 * u ^ 4 + 6 * u))
+this : 0 < S ^ 2 * (9 * u ^ 4 + 6 * u)
+a✝ : -(S ^ 2 * (9 * u ^ 4 + 6 * u)) ≤ 0
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:100:87: error: unsolved goals
+S S1 S2 : ℝ
+hS : S ≠ 0
+⊢ -(S2 * S) + S1 ^ 2 * 2 = S2 * S + S1 ^ 2 * 2
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:110:10: error: Application type mismatch: The argument
+  h
+has type
+  2 * S1 ^ 2 ≤ S2
+but is expected to have type
+  S2 ≤ 2 * S1 ^ 2
+in the application
+  And.intro h
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:121:4: error: linarith failed to find a contradiction
+case mp
+C eps S2 gam : ℝ
+hC : 0 < C
+e : (2 * C * eps) ^ 2 * S2 = 4 * C * (C * eps ^ 2 * S2)
+h : C * eps ^ 2 * S2 - gam < 0
+a✝ : 2 * C * gam ≤ 4 * C * (C * eps ^ 2 * S2)
+⊢ False
+failed
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:125:4: error: linarith failed to find a contradiction
+case mpr
+C eps S2 gam : ℝ
+hC : 0 < C
+e : (2 * C * eps) ^ 2 * S2 = 4 * C * (C * eps ^ 2 * S2)
+h : 4 * C * (C * eps ^ 2 * S2) < 2 * C * gam
+hn : 0 ≤ C * eps ^ 2 * S2 - gam
+⊢ False
+failed
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:133:30: error: linarith failed to find a contradiction
+case mp
+C eps S2 gam q S c : ℝ
+hD : 0 < C * eps ^ 2 * S2 - gam
+key : (2 * C * eps) ^ 2 * S2 - 4 * C * gam = 4 * C * (C * eps ^ 2 * S2 - gam)
+h : c ^ 2 < q ^ 2 * (2 * C) * S * (C * eps ^ 2 * S2 - gam)
+a✝ : q ^ 2 * S * (4 * C * (C * eps ^ 2 * S2 - gam)) ≤ c ^ 2
+⊢ False
+failed
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:133:30: error: linarith failed to find a contradiction
+case mpr
+C eps S2 gam q S c : ℝ
+hD : 0 < C * eps ^ 2 * S2 - gam
+key : (2 * C * eps) ^ 2 * S2 - 4 * C * gam = 4 * C * (C * eps ^ 2 * S2 - gam)
+h : c ^ 2 < q ^ 2 * S * (4 * C * (C * eps ^ 2 * S2 - gam))
+a✝ : q ^ 2 * (2 * C) * S * (C * eps ^ 2 * S2 - gam) ≤ c ^ 2
+⊢ False
+failed
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:147:2: error: linarith failed to find a contradiction
+R m S2 Smax : ℝ
+hR : 0 ≤ R
+hSm : 0 < Smax
+hS2 : S2 ≤ Smax
+hline : R < m / √Smax
+hs : 0 < √Smax
+h1 : R * √Smax < m
+h0 : 0 ≤ R * √Smax
+h2 : R * √Smax * (R * √Smax) < m * m
+h3 : R ^ 2 * Smax < m ^ 2
+a✝ : m ^ 2 / 2 ≤ R ^ 2 * S2
+⊢ False
+failed
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:154:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.98 ≤ ?m.99 / (1 + z) ^ 3
+in the target expression
+  K ≤ A * xi / (1 + z) ^ 4
+
+A K xi z zmax : ℝ
+hA : 0 < A
+hK : 0 < K
+hxi : K * (1 + zmax) ^ 3 / A ≤ xi
+hz0 : 0 ≤ z
+hz : z ≤ zmax
+hpos : 0 < (1 + z) ^ 3
+⊢ K ≤ A * xi / (1 + z) ^ 4
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:164:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.148 / (mu ^ 2 + beta * k ^ 2) ≤ ?m.150 / mu ^ 2
+in the target expression
+  k ^ 2 / (mu ^ 2 + beta * k ^ 2) ≤ k ^ 2 / (2 * mu ^ 2)
+
+k mu beta : ℝ
+hmu : 0 < mu
+hb : 0 ≤ beta
+h1 : 0 < mu ^ 2
+h2 : 0 < mu ^ 2 + beta * k ^ 2
+⊢ k ^ 2 / (mu ^ 2 + beta * k ^ 2) ≤ k ^ 2 / (2 * mu ^ 2)
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:172:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.76 / (1 + x) ≤ ?m.78 / (1 + y)
+in the target expression
+  x / (1 + x) ≤ y / (2 + y)
+
+x y : ℝ
+hx : 0 ≤ x
+hxy : x ≤ y
+h1 : 0 < 1 + x
+h2 : 0 < 1 + y
+⊢ x / (1 + x) ≤ y / (2 + y)
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:186:61: error: Application type mismatch: The argument
+  hn
+has type
+  mu0 * √(B / b) / 2 < mu
+but is expected to have type
+  mu0 * √(B / b) < ?m.138
+in the application
+  mul_self_lt_mul_self (mul_nonneg (LT.lt.le hmu0) hs0) hn
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:196:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mu0 * √(B / b) * (mu0 * √(B / b))
+in the target expression
+  mu * mu ≤ mu0 * √(B / b) / 2 * (mu0 * √(B / b) / 2)
+
+case mpr
+B b mu0 mu : ℝ
+hB : 0 < B
+hb : 0 < b
+hmu0 : 0 < mu0
+hmu : 0 < mu
+hs : √(B / b) ^ 2 = B / b
+hs0 : 0 ≤ √(B / b)
+hm2 : 0 < mu ^ 2
+h : mu ≤ mu0 * √(B / b) / 2
+h1 : mu * mu ≤ mu0 * √(B / b) / 2 * (mu0 * √(B / b) / 2)
+e : mu0 * √(B / b) * (mu0 * √(B / b)) = mu0 ^ 2 * √(B / b) ^ 2
+⊢ b * mu ^ 2 ≤ B * mu0 ^ 2
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:202:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.34 ≤ ?m.35 / need
+in the target expression
+  need * Fb ≤ share ↔ Fb ≤ need / share
+
+share need Fb : ℝ
+hneed : 0 < need
+hFb : 0 < Fb
+⊢ need * Fb ≤ share ↔ Fb ≤ need / share
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:212:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.242 / (4 * G * M * a0) ≤ ?m.241
+in the target expression
+  M * c ^ 4 ≤ Ns * (4 * G * M * a0) * M ↔ c ^ 4 / (2 * G * M * a0) ≤ Ns
+
+Ns a0 G M c : ℝ
+ha : 0 < a0
+hG : 0 < G
+hM : 0 < M
+hc : 0 < c
+h4 : 0 < 4 * G * M * a0
+hc4 : 0 < c ^ 4
+e : Ns * (a0 * (2 * G * M / c ^ 2) ^ 2 / G) = Ns * (4 * G * M * a0) * M / c ^ 4
+⊢ M * c ^ 4 ≤ Ns * (4 * G * M * a0) * M ↔ c ^ 4 / (2 * G * M * a0) ≤ Ns
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:222:36: error: unsolved goals
+a0 x : ℝ
+ha : 0 < a0
+hx : 0 < x
+hx2 : 0 < x ^ 2
+hin : (a0 / x ^ 2) ^ 2 + 4 * (a0 / x ^ 2) * a0 = (2 * a0 / x ^ 2) ^ 2 * (1 / 4 + x ^ 2)
+hpos : 0 ≤ 2 * a0 / x ^ 2
+⊢ -1 + √(1 / 4 + x ^ 2) * 2 = -2 + √(1 / 4 + x ^ 2) * 2
+../../closure_2026_11_20/SLR2a_action_level_keys/SLR2a_MUTATE.lean:239:2: error: unsolved goals
+case left
+I0 mu delta d G c rho : ℝ
+hI : 0 < I0
+hmu : 0 < mu
+hG : 0 < G
+hc : 0 < c
+hpi : 0 < π
+⊢ I0 * (1 + delta) + 2 * mu ^ 2 * d = I0 * (1 + delta) + mu ^ 2 * d
+exit 1

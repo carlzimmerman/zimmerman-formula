@@ -1,0 +1,87 @@
+AMW1 census, delivery and labels. kappa = 1/2 FITTED; not theory closed. Adopts nothing.
+criteria sha256 d5a27ca1b4d611b9e4758fd5f49c174a55fa85d1346174ec0d341fcff903bcbe
+  [PASS] KA1 AMT1: X(59.9979) = 59.50; 59.5/5.41 = 10.998; 5.41/59.5 = 0.0909244: 59.5000, 10.9982, 0.0909244
+  [PASS] KA2 GAS1 column a0/(pi G x_b^2) = 6.1627 / 7.4477 Msun/pc^2 (record a0): 6.1627 / 7.4477
+  [PASS] KA9 Planck 2018 omega_c/omega_b = 0.1200/0.02237 = 5.3643: 5.36433
+census: f_gal = 0.0746 +- 0.0170 (KiDS anchor; Chabrier 0.0560; Salpeter 0.0860); group + cluster gas 0.0915; B2 line Q <= 0.9085
+  sources (PROVISIONAL): CN arXiv:2409.16952v2, FF arXiv:2402.00505, MQ arXiv:2005.13161, ZH arXiv:2401.17308, BR arXiv:2107.14281
+  [PASS] task A checks all pass: 8 of 8
+
+================ canonical
+A. deciding aperture 60 r_M, class all: form B (AMT1 count) Y 59.49 -> F_out 0.9091; LCDM (NFW fit) Y 74.20 +- 7.03 -> F_out 0.9271 +- 0.0069 (Planck R 0.9277); difference -0.0180 (z -2.6)
+   form B data-normalized (A_B 1.652 +- 0.083): Y 98.9 -> F_out 0.9453; LCDM own R200c: Y 42.96 -> F_out 0.8741
+   late : form B count Y 59.49 (F_out 0.9091), data-normalized 76.4 (A_B 1.280); LCDM Y 70.69 +- 25.45 (F_out 0.9235); Q_B 0.820, Q_L 0.974
+   early: form B count Y 59.49 (F_out 0.9091), data-normalized 103.7 (A_B 1.732); LCDM Y 79.70 +- 7.33 (F_out 0.9321); Q_B 0.820, Q_L 1.098
+B2. population closure Q = f_gal Y / R (line 0.9085): form B 0.820 -> ALLOWED; LCDM 1.023 -> NOT ALLOWED (Planck R 1.031; at its own R200c 0.592)
+     f_gal central (KiDS anchor)  0.0746: Q_B 0.820  Q_L 1.023  Q_B data-normalized 1.364
+     f_gal -1 sigma               0.0576: Q_B 0.633  Q_L 0.790  Q_B data-normalized 1.054
+     f_gal +1 sigma               0.0915: Q_B 1.006  Q_L 1.255  Q_B data-normalized 1.674
+     f_gal Chabrier, no offset    0.0560: Q_B 0.616  Q_L 0.768  Q_B data-normalized 1.024
+     f_gal Salpeter midpoint      0.0860: Q_B 0.946  Q_L 1.180  Q_B data-normalized 1.573
+   lost from the galaxies' regions (Q - f_gal): form B 0.745, LCDM 0.948 of all baryons; FRB IGM fraction 0.76 (+0.1/-0.11, CN), 0.59 (FF)
+B1. inside the aperture (need per inventory baryon; GAS1 lines):
+     10 r_M   x   10.0: LCDM L3   1.91 | form B L3   0.64, L1    1.88 | G1 LCDM 4.46e+03, form B 4.77e+03 | G2 LCDM 0.098, form B L1 0.109
+     30 r_M   x   30.0: LCDM L3   6.59 | form B L3   3.76, L1   24.95 | G1 LCDM 576, form B 2.34e+03 | G2 LCDM 0.133, form B L1 0.577
+     60 r_M   x   60.0: LCDM L3  10.73 | form B L3   8.44, L1  102.81 | G1 LCDM 117, form B 1.2e+03 | G2 LCDM 0.141, form B L1 1.568
+     196 kpc  x   18.5: LCDM L3   4.06 | form B L3   1.97, L1    9.11 | G1 LCDM 1.75e+03, form B 3.39e+03 | G2 LCDM 0.124, form B L1 0.310
+     250 kpc  x   23.6: LCDM L3   5.19 | form B L3   2.76, L1   15.45 | G1 LCDM 1.08e+03, form B 2.78e+03 | G2 LCDM 0.130, form B L1 0.436
+     G3 LCDM                   vs ZH at 196 kpc: need 4.06 M_b, measured 1.67 +- 0.83 M_b, excess +2.9 sigma -> fires
+     G3 LCDM                   vs BR at 250 kpc: need 5.19 M_b, measured 1.63 +- 0.47 M_b, excess +7.6 sigma -> fires
+     G3 form B                 vs ZH at 196 kpc: need 9.11 M_b, measured 1.67 +- 0.83 M_b, excess +9.0 sigma -> fires
+     G3 form B                 vs BR at 250 kpc: need 15.45 M_b, measured 1.63 +- 0.47 M_b, excess +29.4 sigma -> fires
+     G3 form B (L3, reported)  vs ZH at 196 kpc: need 1.97 M_b, measured 1.67 +- 0.83 M_b, excess +0.4 sigma -> does not fire
+     G3 form B (L3, reported)  vs BR at 250 kpc: need 2.76 M_b, measured 1.63 +- 0.47 M_b, excess +2.4 sigma -> fires
+     G4 form B: amplitude with the L1 gas to 60 r_M 0.1981 (unbounded 0.0746; no gas 1.657) -> fires; LCDM: NOT APPLICABLE (its halo does not respond to g_bar)
+     B1 verdict: LCDM CLOSED; form B CLOSED. Reported: need at 60 r_M / BR's gas at 250 kpc: LCDM 6.58, form B L1 63.1
+C. delivery: q_A 1.727 (SLR2a A1, largest record value); census F_b,min 0.0821 -> Y_del,max 21.0 against need 59.49 -> SHORT; Q needed by (A)'s delivery 2.57 (line 0.9085); with F_c = 1 (CDM-like) Q 0.820
+   other record deliveries: COL1 1.06 -> Q 4.18; VSH1 1.4 -> 3.17; K1 bound 1.121 / 1.584 -> 3.96 / 2.80; delivery gap (F_c = 1 needs q = R = 5.41): x3.13 at the most generous record value
+Brackets (the frozen rule on other pairings; reported, never the label):
+     (a) both data-normalized, 60 r_M: Y_B 98.9, Y_L 74.2, f_gal 0.0746: Q_B 1.364, Q_L 1.023 -> W2 SPLITS
+     (b) both own halo: form B to its end (60 r_M), LCDM to R200c: Y_B 59.5, Y_L 43.0, f_gal 0.0746: Q_B 0.820, Q_L 0.592 -> W2 SPLITS
+     (c) primary pairing, f_gal Chabrier without offset: Y_B 59.5, Y_L 74.2, f_gal 0.0560: Q_B 0.616, Q_L 0.768 -> W2 SPLITS
+     (d) both theory counts: form B AMT1, LCDM Moster13 + DM14 unfitted, 60 r_M: Y_B 59.5, Y_L 81.2, f_gal 0.0746: Q_B 0.820, Q_L 1.119 -> NO VERDICT (census allows form B's need and not LCDM's)
+     (e) primary pairing, f_gal -1 sigma: Y_B 59.5, Y_L 74.2, f_gal 0.0576: Q_B 0.633, Q_L 0.790 -> W2 SPLITS
+     (f) primary pairing, f_gal +1 sigma: Y_B 59.5, Y_L 74.2, f_gal 0.0915: Q_B 1.006, Q_L 1.255 -> W2 SPLITS
+==> LABEL canonical: NO VERDICT (census allows form B's need and not LCDM's: outside the frozen set)  (FRAGILE: form B data-normalized Y 98.9 reads NOT ALLOWED; LCDM at f_gal -1 sigma (0.058): Q 0.790; form B at f_gal +1 sigma (0.092): Q 1.006; LCDM at f_gal Chabrier, no offset (0.056): Q 0.768; form B at f_gal Salpeter midpoint (0.086): Q 0.946); B1 LCDM CLOSED, form B CLOSED
+LCDM's own grade: (1) raw data at bins 4-6 (isothermal): x 85 r_M Y 147 +- 19, x 64 r_M Y 140 +- 16, x 48 r_M Y 71 +- 14; (2) fitted SHMR shift -0.086 +- 0.038 dex, concentration factor -0.179 +- 0.062 dex vs DM14 (0 = LCDM-calibrated)
+
+================ alt
+A. deciding aperture 60 r_M, class all: form B (AMT1 count) Y 59.50 -> F_out 0.9091; LCDM (NFW fit) Y 70.22 +- 6.45 -> F_out 0.9230 +- 0.0071 (Planck R 0.9236); difference -0.0139 (z -2.0)
+   form B data-normalized (A_B 1.494 +- 0.075): Y 89.4 -> F_out 0.9395; LCDM own R200c: Y 42.96 -> F_out 0.8741
+   late : form B count Y 59.50 (F_out 0.9091), data-normalized 69.2 (A_B 1.160); LCDM Y 66.31 +- 23.00 (F_out 0.9184); Q_B 0.820, Q_L 0.914
+   early: form B count Y 59.50 (F_out 0.9091), data-normalized 93.7 (A_B 1.565); LCDM Y 75.36 +- 6.70 (F_out 0.9282); Q_B 0.820, Q_L 1.039
+B2. population closure Q = f_gal Y / R (line 0.9085): form B 0.820 -> ALLOWED; LCDM 0.968 -> NOT ALLOWED (Planck R 0.976; at its own R200c 0.592)
+     f_gal central (KiDS anchor)  0.0746: Q_B 0.820  Q_L 0.968  Q_B data-normalized 1.232
+     f_gal -1 sigma               0.0576: Q_B 0.634  Q_L 0.748  Q_B data-normalized 0.952
+     f_gal +1 sigma               0.0915: Q_B 1.007  Q_L 1.188  Q_B data-normalized 1.512
+     f_gal Chabrier, no offset    0.0560: Q_B 0.616  Q_L 0.727  Q_B data-normalized 0.925
+     f_gal Salpeter midpoint      0.0860: Q_B 0.946  Q_L 1.116  Q_B data-normalized 1.421
+   lost from the galaxies' regions (Q - f_gal): form B 0.746, LCDM 0.893 of all baryons; FRB IGM fraction 0.76 (+0.1/-0.11, CN), 0.59 (FF)
+B1. inside the aperture (need per inventory baryon; GAS1 lines):
+     10 r_M   x   10.0: LCDM L3   1.63 | form B L3   0.64, L1    1.88 | G1 LCDM 5.07e+03, form B 6.38e+03 | G2 LCDM 0.092, form B L1 0.121
+     30 r_M   x   30.0: LCDM L3   6.08 | form B L3   3.76, L1   24.95 | G1 LCDM 710, form B 3.13e+03 | G2 LCDM 0.131, form B L1 0.618
+     60 r_M   x   60.0: LCDM L3  10.11 | form B L3   8.44, L1  102.81 | G1 LCDM 148, form B 1.61e+03 | G2 LCDM 0.140, form B L1 1.652
+     196 kpc  x   20.4: LCDM L3   4.06 | form B L3   2.26, L1   11.27 | G1 LCDM 1.75e+03, form B 4.2e+03 | G2 LCDM 0.124, form B L1 0.383
+     250 kpc  x   26.0: LCDM L3   5.19 | form B L3   3.14, L1   18.97 | G1 LCDM 1.08e+03, form B 3.42e+03 | G2 LCDM 0.130, form B L1 0.535
+     G3 LCDM                   vs ZH at 196 kpc: need 4.06 M_b, measured 1.67 +- 0.83 M_b, excess +2.9 sigma -> fires
+     G3 LCDM                   vs BR at 250 kpc: need 5.19 M_b, measured 1.63 +- 0.47 M_b, excess +7.6 sigma -> fires
+     G3 form B                 vs ZH at 196 kpc: need 11.27 M_b, measured 1.67 +- 0.83 M_b, excess +11.6 sigma -> fires
+     G3 form B                 vs BR at 250 kpc: need 18.97 M_b, measured 1.63 +- 0.47 M_b, excess +36.9 sigma -> fires
+     G3 form B (L3, reported)  vs ZH at 196 kpc: need 2.26 M_b, measured 1.67 +- 0.83 M_b, excess +0.7 sigma -> does not fire
+     G3 form B (L3, reported)  vs BR at 250 kpc: need 3.14 M_b, measured 1.63 +- 0.47 M_b, excess +3.2 sigma -> fires
+     G4 form B: amplitude with the L1 gas to 60 r_M 0.1779 (unbounded 0.0614; no gas 1.509) -> fires; LCDM: NOT APPLICABLE (its halo does not respond to g_bar)
+     B1 verdict: LCDM CLOSED; form B CLOSED. Reported: need at 60 r_M / BR's gas at 250 kpc: LCDM 6.20, form B L1 63.1
+C. delivery: q_A 1.727 (SLR2a A1, largest record value); census F_b,min 0.0821 -> Y_del,max 21.0 against need 59.50 -> SHORT; Q needed by (A)'s delivery 2.57 (line 0.9085); with F_c = 1 (CDM-like) Q 0.820
+   other record deliveries: COL1 1.06 -> Q 4.19; VSH1 1.4 -> 3.17; K1 bound 1.121 / 1.584 -> 3.96 / 2.80; delivery gap (F_c = 1 needs q = R = 5.41): x3.13 at the most generous record value
+Brackets (the frozen rule on other pairings; reported, never the label):
+     (a) both data-normalized, 60 r_M: Y_B 89.4, Y_L 70.2, f_gal 0.0746: Q_B 1.232, Q_L 0.968 -> W2 SPLITS
+     (b) both own halo: form B to its end (60 r_M), LCDM to R200c: Y_B 59.5, Y_L 43.0, f_gal 0.0746: Q_B 0.820, Q_L 0.592 -> W2 SPLITS
+     (c) primary pairing, f_gal Chabrier without offset: Y_B 59.5, Y_L 70.2, f_gal 0.0560: Q_B 0.616, Q_L 0.727 -> W2 SPLITS
+     (d) both theory counts: form B AMT1, LCDM Moster13 + DM14 unfitted, 60 r_M: Y_B 59.5, Y_L 77.4, f_gal 0.0746: Q_B 0.820, Q_L 1.066 -> NO VERDICT (census allows form B's need and not LCDM's)
+     (e) primary pairing, f_gal -1 sigma: Y_B 59.5, Y_L 70.2, f_gal 0.0576: Q_B 0.634, Q_L 0.748 -> W2 SPLITS
+     (f) primary pairing, f_gal +1 sigma: Y_B 59.5, Y_L 70.2, f_gal 0.0915: Q_B 1.007, Q_L 1.188 -> W2 SPLITS
+==> LABEL alt: NO VERDICT (census allows form B's need and not LCDM's: outside the frozen set)  (FRAGILE: form B data-normalized Y 89.4 reads NOT ALLOWED; LCDM at f_gal -1 sigma (0.058): Q 0.748; form B at f_gal +1 sigma (0.092): Q 1.007; LCDM at f_gal Chabrier, no offset (0.056): Q 0.727; form B at f_gal Salpeter midpoint (0.086): Q 0.946); B1 LCDM CLOSED, form B CLOSED
+LCDM's own grade: (1) raw data at bins 4-6 (isothermal): x 94 r_M Y 147 +- 19, x 71 r_M Y 140 +- 16, x 53 r_M Y 71 +- 14; (2) fitted SHMR shift -0.086 +- 0.038 dex, concentration factor -0.179 +- 0.062 dex vs DM14 (0 = LCDM-calibrated)
+
+checks: 4 of 4 pass. 0.00 s.
+kappa = 1/2 FITTED; not theory closed. Adopts nothing.

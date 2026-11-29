@@ -1,0 +1,57 @@
+{
+ "header": "kappa = 1/2 FITTED; not theory closed. Adopts nothing. NOT ADOPTED candidate.",
+ "lane": "HSD2",
+ "note": "Every number PROVISIONAL (web page-read once by an Opus look-up on 2026-11-20, place given) unless flagged SNIPPET (search-engine abstract text only) or FROM MEMORY (not page-read). Written before FROZEN_CRITERIA.md was sealed.",
+ "bh_limits": {
+  "M33_upper_Msun": [{"value": 1500, "source": "Gebhardt+2001 AJ 122, 2469, astro-ph/0107135, abstract + Sect 5", "cl": "conservative, no CL stated (Delta chi2 = 1 per profile: 1400 / 600 / 1200)", "flag": "PROVISIONAL"},
+                     {"value": 3000, "source": "Merritt, Ferrarese & Joseph 2001 Science 293, 1116, astro-ph/0107359, abstract + text after Fig 3", "cl": "none stated", "flag": "PROVISIONAL"}],
+  "NGC205": [{"value": 6800, "err_3sigma": [-6700, 95600], "kind": "detection", "source": "Nguyen+2019 ApJ 872, 104, arXiv 1901.05496, abstract", "flag": "PROVISIONAL"},
+             {"upper_1sigma": 22000, "upper_3sigma": 38000, "source": "Valluri+2005 ApJ 628, 137, astro-ph/0502493", "flag": "SNIPPET"}],
+  "rho_BH_z0_Msun_Mpc3": [{"value": 4.6e5, "err": [-1.4e5, 1.9e5], "h_scaling": "(h/0.7)^2", "source": "Marconi+2004 MNRAS 351, 169, astro-ph/0311619, abstract", "flag": "PROVISIONAL"},
+                          {"range": [3.0e5, 5.5e5], "source": "Shankar+2009 ApJ 690, 20, arXiv 0710.4488, abstract", "flag": "PROVISIONAL"}],
+  "occupation_lowmass": [{"value": "> 0.20 (95%) for early types M* < 1e10", "source": "Miller+2015 ApJ 799, 98, arXiv 1403.4246", "flag": "SNIPPET"},
+                         {"value": "a high fraction of 1e9-1e10 Msun galaxies host BHs < 1e5", "source": "Greene, Strader & Ho 2020 ARA&A, arXiv 1911.09678, abstract", "flag": "PROVISIONAL"}]
+ },
+ "direct_collapse": {
+  "no_return": {"value": "T > 6000 K (n / 1e4)^-1 for n < 1e4; T > 5000-6000 K for n > 1e4 (cm^-3)", "source": "Inayoshi & Omukai 2012, arXiv 1202.5380, abstract; IVH20 Sect 5.2.2 (n_H >~ 1e4, T ~ 8000 K)", "flag": "PROVISIONAL"},
+  "J_crit_J21": [{"T5": [1e4, 1e5], "T4": [30, 300], "source": "Shang, Bryan & Haiman 2010, arXiv 0906.4773, abstract", "flag": "PROVISIONAL"},
+                 {"atomic_halos": [1e3, 1e5], "one_zone": [1000, 1400], "source": "Inayoshi, Visbal & Haiman 2020 ARA&A, arXiv 1911.05791, Sect 5.2.1", "flag": "PROVISIONAL"}],
+  "k_LW_per_J21_s": {"value": 1.38e-12, "source": "Abel+1997 (flat spectrum)", "flag": "FROM MEMORY"},
+  "Mdot_crit_Msun_yr": [{"value": 0.1, "source": "Hosokawa+2013 ApJ 778, 178, arXiv 1308.4457, abstract", "flag": "PROVISIONAL"},
+                        {"range": [0.01, 0.1], "source": "IVH20 Sect 5.1; stable bloated star >~ 0.03 (Sect 5.3.2)", "flag": "PROVISIONAL"}],
+  "Mdot_cs3_over_G": {"value": "4e-3 Msun/yr (T / 1000 K)^1.5", "source": "IVH20 Sect 3.1.2 Eq 4", "flag": "PROVISIONAL"},
+  "lcdm_dcbh_density_cMpc3": [{"z10": [1e-10, 1e-5], "z20": [1e-12, 1e-7], "source": "Dijkstra, Ferrara & Mesinger 2014 MNRAS 442, 2036, arXiv 1405.6743, abstract", "flag": "PROVISIONAL"},
+                              {"upper": 1e-4, "source": "Visbal+2014b synchronised pairs incl. subhalos, via IVH20 Sect 5.2.1", "flag": "PROVISIONAL"},
+                              {"bracket_used": [1e-10, 1e-4], "note": "union of the above"}]
+ },
+ "chemistry": {
+  "GP98_H2_lowdens": {"coeffs": [-103.0, 97.59, -48.05, 10.80, -0.9032], "units": "erg cm^3 s^-1 per n_H n_H2", "valid_K": [10, 1e4], "source": "Galli & Palla 1998 A&A 335, 403, astro-ph/9803315, App A.1; repeated GA08 Eq 26", "flag": "PROVISIONAL"},
+  "WF07_H2_lowdens_1000K": {"value": 4.9e-25, "basis": "GA08 Table 8 a0 = -24.311209 (3:1 ortho:para, 1000-6000 K), evaluated at T3 = 1", "source": "Glover & Abel 2008 MNRAS 388, 1627, arXiv 0803.1768", "flag": "PROVISIONAL"},
+  "k_Hminus_form": {"value": "1.4e-18 T^0.928 exp(-T/16200)", "source": "GP98 Table 1 reaction H3", "flag": "PROVISIONAL"},
+  "k_H2_from_Hminus": {"value": 1.3e-9, "bounds": [0.65e-9, 5.0e-9], "source": "GA08 Eq 5 default and tested bounds; GP98 uses 4e-9 T^-0.17 (T > 300 K)", "flag": "PROVISIONAL"},
+  "k_H2_H_diss": {"low": "6.67e-12 T^0.5 exp[-(1 + 63593/T)]", "lte": "3.52e-9 exp(-43900/T)", "interp": "log k = [(n/ncr)/(1+n/ncr)] log k_lte + [1/(1+n/ncr)] log k_low", "ncr_H": "dex[3.0 - 0.416 log T4 - 0.327 (log T4)^2]", "source": "GA08 Table 9 reaction 9, Eqs 13, 15", "flag": "PROVISIONAL (summariser transcription)"},
+  "HM79_LTE": {"value": "Lambda_LTE = rot + vib: rot = [9.5e-22 T3^3.76 / (1 + 0.12 T3^2.1)] exp(-(0.13/T3)^3) + 3e-24 exp(-0.51/T3); vib = 6.7e-19 exp(-5.86/T3) + 1.6e-18 exp(-11.7/T3) (erg/s per H2)", "source": "Hollenbach & McKee 1979", "flag": "FROM MEMORY"},
+  "other_rates": {"value": "Cen 1992 (k1, Lya, ionisation, recombination cooling); Hui & Gnedin 1997 case B (k2); Abel+1997 (H- + e, H- + H detachment, H2 + H+, H2 + e); GP98 (H2+ channel, H- + H+)", "flag": "FROM MEMORY"}
+ },
+ "igm": {
+  "HERA": {"value": "IGM heated above adiabatic by z = 10.4; 21cmMC 95% HPD T_K 3.2-313 K (z 10.4), 13-4768 K (z 7.9); upper bounds are prior-driven, no data upper limit on heating", "source": "HERA Collaboration 2023 ApJ 945, 124, arXiv 2210.04912, abstract + Sect VII", "flag": "PROVISIONAL"},
+  "tau_planck": {"value": 0.054, "err": 0.007, "source": "Planck 2018 VI, arXiv 1807.06209, abstract", "flag": "PROVISIONAL"},
+  "z_re": {"value": 7.7, "err": 0.7, "flag": "FROM MEMORY"},
+  "T0_forest": [{"z": 3.0, "T0": 14750, "err": 1322, "source": "Gaikwad+2021 MNRAS 506, 4389, arXiv 2009.00016, Table 2", "flag": "PROVISIONAL"},
+                {"z": 2.4, "T0": 12750, "err": 1132, "source": "same", "flag": "PROVISIONAL"},
+                {"z": 4.2, "T0": 8130, "err": [-970, 1340], "source": "Boera+2019 ApJ 872, 101, arXiv 1809.06980, Table 5", "flag": "PROVISIONAL"},
+                {"z": 5.0, "T0": 7370, "err": [-1390, 1670], "source": "same", "flag": "PROVISIONAL"}],
+  "multistream_mass_fraction_z0": {"range": [0.23, 0.76], "note": "resolution-dependent; no z 2-3 value found", "source": "Ramachandra & Shandarin 2015, arXiv 1412.7768, Tables 2-4", "flag": "PROVISIONAL"},
+  "forest_infall_speed_kms": {"range": [10, 30], "flag": "FROM MEMORY (Jeans-scale infall onto forest filaments at z ~ 3)"}
+ },
+ "clusters": {
+  "nongrav_energy_keV_per_particle": [{"range": "r500-r200", "value": 0.05, "err": 0.18, "note": "with cooling, AMR baseline, clumping + non-thermal corrected; 1 keV beyond r500 ruled out > 3 sigma", "source": "Iqbal+2017 MNRAS 472, 713, arXiv 1703.00028, Table 2 + Sect 6", "flag": "PROVISIONAL"},
+                                      {"range": "0.2-1 r500", "value": 0.72, "err": 0.17, "source": "same", "flag": "PROVISIONAL"},
+                                      {"range": "< r500", "value_SPH": 2.8, "err_SPH": 0.8, "value_AMR": 1.7, "err_AMR": 0.9, "source": "Chaudhuri, Majumdar & Nath 2013 ApJ 776, 84, arXiv 1211.3817, abstract", "flag": "PROVISIONAL"}],
+  "XCOP": {"f_gas_500": 0.141, "f_gas_universal_500": [0.131, 0.009], "nonthermal_R500": 0.059, "one_minus_b": [0.85, 0.05], "source": "Eckert+2019 A&A 621, A40, arXiv 1805.00034, Sect 4.1, Table 2", "flag": "PROVISIONAL"},
+  "XCOP_entropy": {"value": "entropy beyond R500 closely follows gravitational collapse", "source": "Ghirardini+2019 A&A 621, A41, arXiv 1805.00042, abstract", "flag": "PROVISIONAL"},
+  "kT_cluster_keV": {"value": 4.0, "reported": 6.0, "flag": "FROM MEMORY (X-COP clusters span about 3-10 keV; 4 keV taken low, which lowers the predicted heat)"},
+  "bullet": {"v_kms": 4700, "kT_keV": 14, "flag": "FROM MEMORY (reported only)"}
+ },
+ "cgm": {"LX_Lstar_0p5_2keV_erg_s": {"range": [1e40, 5e40], "flag": "FROM MEMORY (reported only); Anderson+2015 is arXiv 1409.6965 (abstract gives no L_X numbers)"}}
+}

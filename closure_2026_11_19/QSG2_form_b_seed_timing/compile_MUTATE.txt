@@ -1,0 +1,191 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:12:88: error: unsolved goals
+Ms D lam dt tE : ℝ
+hMs : 0 < Ms
+⊢ log Ms * (log 10)⁻¹ + D * lam * dt * tE⁻¹ * (log 10)⁻¹ = log Ms * (log 10)⁻¹ + D * lam * dt * tE⁻¹ * log 10
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:26:4: error: linarith failed to find a contradiction
+case mp
+Mt Ms D dt tE : ℝ
+hMt : 0 < Mt
+hMs : 0 < Ms
+htE : 0 < tE
+hq : 0 < Mt / Ms
+h : Mt ≤ Ms * rexp (D * dt / tE)
+h1 : Mt / Ms ≤ rexp (D * dt / tE)
+h2 : log (Mt / Ms) * tE ≤ D * dt
+a✝ : D * dt < tE * log (Ms / Mt)
+⊢ False
+failed
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:28:70: error: linarith failed to find a contradiction
+Mt Ms D dt tE : ℝ
+hMt : 0 < Mt
+hMs : 0 < Ms
+htE : 0 < tE
+hq : 0 < Mt / Ms
+h : tE * log (Ms / Mt) ≤ D * dt
+a✝ : D * dt < log (Mt / Ms) * tE
+⊢ False
+failed
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:39:19: error: Application type mismatch: The argument
+  hD
+has type
+  D1 ≤ D2
+but is expected to have type
+  D2 ≤ D1
+in the application
+  mul_le_mul hD
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:39:45: error: Application type mismatch: The argument
+  hD
+has type
+  D1 ≤ D2
+but is expected to have type
+  D1 ≤ D1
+in the application
+  le_trans hD1 hD
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:49:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.167 < mu * a
+in the target expression
+  0 < 1 - (k / (mu * a)) ^ 2 ↔ mu * a < k
+
+case refine_1
+k mu a : ℝ
+hk : 0 ≤ k
+hmu : 0 < mu
+ha : 0 < a
+hkc : 0 < mu * a
+hq0 : 0 ≤ k / (mu * a)
+⊢ 0 < 1 - (k / (mu * a)) ^ 2 ↔ mu * a < k
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:69:4: error: linarith failed to find a contradiction
+case left
+k1 k2 mu1 mu2 a : ℝ
+hk1 : 0 ≤ k1
+hk : k1 < k2
+hm1 : 0 < mu1
+hm : mu1 < mu2
+ha : 0 < a
+hc1 : 0 < mu1 * a
+hc2 : 0 < mu2 * a
+h1 : k1 / (mu1 * a) < k2 / (mu1 * a)
+h0 : 0 ≤ k1 / (mu1 * a)
+a✝ : 1 - (k2 / (mu1 * a)) ^ 2 ≤ 1 - (k1 / (mu1 * a)) ^ 2
+⊢ False
+failed
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:96:2: error: unsolved goals
+case refine_3
+k k1 k2 mu a : ℝ
+_hk : 0 ≤ k
+hmu : 0 < mu
+ha : 0 < a
+hk1 : 0 ≤ k1
+hk12 : k1 < k2
+hkc : 0 < mu * a
+hpos : 0 < 1 + (k / (mu * a)) ^ 2
+⊢ False
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:111:2: error: linarith failed to find a contradiction
+k mu1 mu2 a : ℝ
+hk : 0 < k
+hm1 : 0 < mu1
+hm : mu1 < mu2
+ha : 0 < a
+hc1 : 0 < mu1 * a
+hc2 : 0 < mu2 * a
+hlt : mu1 * a < mu2 * a
+h1 : k / (mu2 * a) < k / (mu1 * a)
+h0 : 0 < k / (mu2 * a)
+a✝ : 1 + (k / (mu2 * a)) ^ 2 ≤ 1 + (k / (mu1 * a)) ^ 2
+⊢ False
+failed
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:116:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.72 ≤ ?m.73 / (1 + q ^ 2)
+in the target expression
+  1 / (1 + q ^ 2) ≤ 1 - q ^ 2
+
+q : ℝ
+hpos : 0 < 1 + q ^ 2
+⊢ 1 / (1 + q ^ 2) ≤ 1 - q ^ 2
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:127:4: error: linarith failed to find a contradiction
+case refine_1
+q : ℝ
+hpos : 0 < 1 + q ^ 2
+hle : 1 / (1 + q ^ 2) ≤ 1
+h1 : 1 - q ^ 2 ≤ 1 / (1 + q ^ 2)
+a✝ : q ^ 4 < 1 - 1 / (1 + q ^ 2)
+⊢ False
+failed
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:138:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  3 / 2 * (2 / 3)
+in the target expression
+  A * (T / A) ^ (3 / 2 * (3 / 2)) = T
+
+case left
+A M T : ℝ
+hA : 0 < A
+hM : 0 < M
+hT : 0 < T
+hA' : A ≠ 0
+e1 : 3 / 2 * (2 / 3) = 1
+e2 : 2 / 3 * (3 / 2) = 1
+⊢ A * (T / A) ^ (3 / 2 * (3 / 2)) = T
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:150:32: error: Application type mismatch: The argument
+  h4
+has type
+  M * (3 * (2 * kB) ^ 3 * T ^ 3) = M * ((mu * mp * G) ^ 3 * M ^ 2 * (4 * π * Delta * rho))
+but is expected to have type
+  M * ((2 * kB) ^ 3 * T ^ 3) = M * ((mu * mp * G) ^ 3 * M ^ 2 * (4 * π * Delta * rho))
+in the application
+  mul_left_cancel₀ (LT.lt.ne' hM) h4
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:154:88: error: unsolved goals
+G M a0 cs : ℝ
+hG : 0 < G
+hM : 0 < M
+ha : 0 < a0
+hc : 0 < cs
+hs : √(G * M / a0) ^ 2 = G * M / a0
+hG' : G ≠ 0
+hM' : M ≠ 0
+ha' : a0 ≠ 0
+hc' : cs ≠ 0
+⊢ cs ^ 8 = G ^ 2 * M ^ 2 * a0 ^ 2
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:173:34: error: Application type mismatch: The argument
+  h'
+has type
+  G * M * (G * M * a0) < G * M * cs ^ 4
+but is expected to have type
+  G * M * cs ^ 4 < G * M * (G * M * a0)
+in the application
+  lt_of_mul_lt_mul_left h'
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:175:6: error: linarith failed to find a contradiction
+case left.mpr
+G M a0 cs : ℝ
+hG : 0 < G
+hM : 0 < M
+ha : 0 < a0
+hc : 0 < cs
+hGM : 0 < G * M
+h : cs ^ 4 < G * M * a0
+a✝ : G * M * (cs ^ 2) ^ 2 ≤ (G * M) ^ 2 * a0
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_19/QSG2_form_b_seed_timing/QSG2_MUTATE.lean:190:2: error: unsolved goals
+case left
+G Mb a0 s Mtot ob oc : ℝ
+hG : 0 ≤ G
+hMb : 0 ≤ Mb
+ha : 0 ≤ a0
+hob : 0 < ob
+hoc : 0 ≤ oc
+h : s ^ 2 = 1 / 2 * √(G * Mb * a0)
+hs : √(G * Mb * a0) ^ 2 = G * Mb * a0
+⊢ G * Mb * a0 * (1 / 4) = G * Mb * a0 * (1 / 2)
+exit 1

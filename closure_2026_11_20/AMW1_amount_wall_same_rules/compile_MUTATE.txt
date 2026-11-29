@@ -1,0 +1,152 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:12:51: error: unsolved goals
+Bi Fb Fc R : ℝ
+hBi : 0 < Bi
+hFb : 0 < Fb
+⊢ Fc * R * Bi * Fb = Fc * R * Bi * Fb * 2
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:18:26: error: unsolved goals
+R Fb Y : ℝ
+hR : 0 < R
+hFb : 0 < Fb
+hY : Y * Fb = R * 1
+hYpos : 0 < Y
+h : R / Y = Fb
+⊢ 1 - Fb = 1 + Fb
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:31:4: error: linarith failed to find a contradiction
+case left
+R R' Y Y1 Y2 : ℝ
+hR : 0 < R
+h1 : 0 < Y1
+h12 : Y1 < Y2
+hY : 0 < Y
+hRR : R < R'
+this : R / Y2 < R / Y1
+a✝ : 1 - R / Y1 ≤ 1 - R / Y2
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:45:24: error: unsolved goals
+R Y : ℝ
+hY : Y ≠ 0
+h1 : HasDerivAt (fun y => R * y⁻¹) (R * -(Y ^ 2)⁻¹) Y
+h2 : HasDerivAt (fun y => 1 - R * y⁻¹) (0 - R * -(Y ^ 2)⁻¹) Y
+e : (fun y => 1 - R / y) = fun y => 1 - R * y⁻¹
+⊢ R * Y⁻¹ ^ 2 = -(R * Y⁻¹ ^ 2)
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:53:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 - (1 - R / Y)
+in the target expression
+  f * Y / R = f / (1 - R / Y)
+
+case refine_1
+f R Y L : ℝ
+hf : 0 < f
+hR : 0 < R
+hY : 0 < Y
+hL : 0 < L
+e : 1 - (1 - R / Y) = R / Y
+⊢ f * Y / R = f / (1 - R / Y)
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:64:2: error: linarith failed to find a contradiction
+f R YB YL L : ℝ
+hf : 0 ≤ f
+hR : 0 < R
+hBL : YL ≤ YB
+hL : f * YL ≤ L * R
+this : f * YL ≤ f * YB
+a✝ : L * R < f * YB
+⊢ False
+failed
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:73:2: error: linarith failed to find a contradiction
+f R YB YL L : ℝ
+hf : 0 ≤ f
+hR : 0 < R
+hBL : YB ≤ YL
+h1 : f * YB ≤ L * R
+h2 : L * R < f * YL
+this : f * YB ≤ f * YL
+⊢ False
+failed
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:83:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f * (Y - R) / R
+in the target expression
+  f * Y / R - f = f * (Y + R) / R
+
+case right
+Q f Y R ficm fgr : ℝ
+hR : 0 < R
+hQ : Q = f * Y / R
+h1 : f * R / R = f
+h2 : f * (Y - R) / R = f * Y / R - f * R / R
+⊢ f * Y / R - f = f * (Y + R) / R
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:88:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.52 < ?m.53 / q
+in the target expression
+  q * L < Y * f ↔ f * Y / q < L
+
+q f L Y : ℝ
+hq : 0 < q
+hf : 0 < f
+_hL : 0 < L
+⊢ q * L < Y * f ↔ f * Y / q < L
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:94:34: error: Application type mismatch: The argument
+  hqR
+has type
+  q < R
+but is expected to have type
+  R < q
+in the application
+  div_lt_div_of_pos_right hqR
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:104:4: error: linarith failed to find a contradiction
+case mp.h1
+x R : ℝ
+hR : 0 ≤ R
+h : (√(1 + 4 * x ^ 2) - 1) / 2 = R
+hs : √(1 + 4 * x ^ 2) = 2 * R + 1
+h2 : (2 * R + 1) ^ 2 = 1 + 4 * x ^ 2
+a✝ : x ^ 2 < R * (2 + R)
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:106:48: error: unsolved goals
+x R : ℝ
+hR : 0 ≤ R
+h : x ^ 2 = R * (2 + R)
+⊢ 1 + R * 8 + R ^ 2 * 4 = 1 + R * 4 + R ^ 2 * 4
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:115:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.168 / (π * r ^ 2) = ?m.170 / (π * G * xb ^ 2)
+in the target expression
+  (Mb + Mb * (x ^ 2 / xb ^ 2 - 1)) / (π * r ^ 2) = a0 / (2 * π * G * xb ^ 2)
+
+a0 G Mb x xb r : ℝ
+hG : 0 < G
+hxb : 0 < xb
+hr : 0 < r
+hr2 : r ^ 2 * a0 = x ^ 2 * (G * Mb)
+hxb2 : xb ^ 2 ≠ 0
+⊢ (Mb + Mb * (x ^ 2 / xb ^ 2 - 1)) / (π * r ^ 2) = a0 / (2 * π * G * xb ^ 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_20/AMW1_amount_wall_same_rules/AMW1_MUTATE.lean:126:29: error: unsolved goals
+Y R : ℝ
+hR : 0 < R
+h : 1 + R ≠ 0
+⊢ Y * (1 + R)⁻¹ - R * (1 + R)⁻¹ = Y * (1 + R)⁻¹ + R * (1 + R)⁻¹
+exit 1

@@ -1,0 +1,117 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_19/QSG1_qso1_raw_data_stronghold/QSG1_MUTATE.lean:46:93: error: unsolved goals
+tE eps lam D : ℝ
+htE : 0 < tE
+he0 : 0 < eps
+he1 : eps < 1
+hl : 0 < lam
+hD : 0 < D
+h1 : 0 < 1 - eps
+⊢ tE * eps * (1 - eps)⁻¹ * lam⁻¹ * D⁻¹ * 2 = tE * eps * (1 - eps)⁻¹ * lam⁻¹ * D⁻¹ * (1 / 2)
+../../closure_2026_11_19/QSG1_qso1_raw_data_stronghold/QSG1_MUTATE.lean:56:2: error: `simp` made no progress
+../../closure_2026_11_19/QSG1_qso1_raw_data_stronghold/QSG1_MUTATE.lean:60:49: error: unsolved goals
+M ms tg : ℝ
+hM : 0 < M
+hms : 0 < ms
+htg : 0 < tg
+⊢ 1 = 2
+../../closure_2026_11_19/QSG1_qso1_raw_data_stronghold/QSG1_MUTATE.lean:73:4: error: linarith failed to find a contradiction
+case mp
+M ms tg T ts : ℝ
+hM : 0 < M
+hms : 0 < ms
+htg : 0 < tg
+hq : 0 < M / ms
+h : M ≤ ms * rexp ((T - ts) / tg)
+h1 : M / ms ≤ rexp ((T - ts) / tg)
+h2 : log (M / ms) * tg ≤ T - ts
+a✝ : T - ts < tg * log (ms / M)
+⊢ False
+failed
+../../closure_2026_11_19/QSG1_qso1_raw_data_stronghold/QSG1_MUTATE.lean:75:71: error: linarith failed to find a contradiction
+M ms tg T ts : ℝ
+hM : 0 < M
+hms : 0 < ms
+htg : 0 < tg
+hq : 0 < M / ms
+h : tg * log (ms / M) ≤ T - ts
+a✝ : T - ts < log (M / ms) * tg
+⊢ False
+failed
+../../closure_2026_11_19/QSG1_qso1_raw_data_stronghold/QSG1_MUTATE.lean:84:35: error: Application type mismatch: The argument
+  h
+has type
+  dt1 ≤ dt2
+but is expected to have type
+  dt2 ≤ dt1
+in the application
+  div_le_div_of_nonneg_right h
+../../closure_2026_11_19/QSG1_qso1_raw_data_stronghold/QSG1_MUTATE.lean:88:49: error: unsolved goals
+M0 dt tg : ℝ
+hM0 : 0 < M0
+⊢ dt / tg = dt * tg
+../../closure_2026_11_19/QSG1_qso1_raw_data_stronghold/QSG1_MUTATE.lean:101:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  y / (1 + y)
+in the target expression
+  0 < log (1 + y) - y
+
+y : ℝ
+hy : 0 < y
+h1 : 0 < 1 + y
+h1' : 1 + y ≠ 0
+hinv : 0 < (1 + y)⁻¹
+hne : (1 + y)⁻¹ ≠ 1
+key : -log (1 + y) < (1 + y)⁻¹ - 1
+e : y / (1 + y) = 1 - (1 + y)⁻¹
+⊢ 0 < log (1 + y) - y
+../../closure_2026_11_19/QSG1_qso1_raw_data_stronghold/QSG1_MUTATE.lean:120:2: error: linarith failed to find a contradiction
+a b : ℝ
+ha : 0 ≤ a
+hab : a < b
+h1a : 0 < 1 + a
+h1b : 0 < 1 + b
+hx0 : 0 < (1 + a) / (1 + b)
+hx1 : (1 + a) / (1 + b) ≠ 1
+key : log (1 + a) - log (1 + b) < (1 + a) / (1 + b) - 1
+e1 : (1 + a) / (1 + b) - 1 = -((b - a) / (1 + b))
+e2 : b / (1 + b) - a / (1 + a) = (b - a) / ((1 + a) * (1 + b))
+e3 : (b - a) / ((1 + a) * (1 + b)) ≤ (b - a) / (1 + b)
+a✝ : log (1 + a) - a / (1 + a) ≤ log (1 + b) - b / (1 + b)
+⊢ False
+failed
+../../closure_2026_11_19/QSG1_qso1_raw_data_stronghold/QSG1_MUTATE.lean:138:2: error: unsolved goals
+case refine_1
+Mh c Rv r : ℝ
+hMh : 0 < Mh
+hc : 0 < c
+hRv : 0 < Rv
+hr : 0 < r
+hrR : r ≤ Rv
+m : ℝ → ℝ := fun y => log (1 + y) - y / (1 + y)
+hmc : 0 < m c
+hc' : c ≠ 0
+hRv' : Rv ≠ 0
+hx : r / (Rv / c) = c * r / Rv
+hRc : Rv / (Rv / c) = c
+hy0 : 0 < r / (Rv / c)
+hyc : r / (Rv / c) ≤ c
+⊢ 2 = 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_19/QSG1_qso1_raw_data_stronghold/QSG1_MUTATE.lean:149:85: error: unsolved goals
+M Delta H G : ℝ
+hD : 0 < Delta
+hH : 0 < H
+hG : 0 < G
+hpi : 0 < π
+⊢ M * 8 = M * 4
+exit 1

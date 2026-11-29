@@ -1,0 +1,170 @@
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:17:2: error: unsolved goals
+case refine_2
+u : ℝ
+h : 0 ≤ u
+⊢ rexp (-u ^ 3) = rexp (-u ^ 2)
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:36:10: error: Application type mismatch: The argument
+  h1
+has type
+  HasDerivAt (fun v => rexp (-v ^ 3)) (-3 * u ^ 2 * rexp (-u ^ 3)) u
+but is expected to have type
+  HasDerivAt (fun v => rexp (-v ^ 3)) (3 * u ^ 2 * rexp (-u ^ 3)) u
+in the application
+  And.intro h1
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:51:4: error: linarith failed to find a contradiction
+case mpr
+u : ℝ
+hu : 0 < u
+h : 1 / 3 < u ^ 3
+a✝ : 9 * u ^ 4 - 6 * u ≤ 0
+⊢ False
+failed
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:58:25: error: Application type mismatch: The argument
+  h
+has type
+  u ^ 3 ≤ 2 / 3
+but is expected to have type
+  u ^ 3 ≤ 1 / 3
+in the application
+  exp_le_exp.mpr h
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:89:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.475 / (mu ^ 2 * S + (1 / L) ^ 2) = ?m.477 / (1 + mu ^ 2 * S * L ^ 2)
+in the target expression
+  N * (1 / L) ^ 2 / (mu ^ 2 * S + (1 / L) ^ 2) = N / (1 + mu ^ 2 * S * L)
+
+case right
+N mu S L : ℝ
+hmu : 0 < mu
+hS : 0 < S
+hL : 0 < L
+ha : 0 < mu ^ 2 * S
+hD : 0 < mu ^ 2 * S + (1 / L) ^ 2
+hE : 0 < 1 + mu ^ 2 * S * L ^ 2
+hLL : (1 / L) ^ 2 * L ^ 2 = 1
+⊢ N * (1 / L) ^ 2 / (mu ^ 2 * S + (1 / L) ^ 2) = N / (1 + mu ^ 2 * S * L)
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:104:54: error: linarith failed to find a contradiction
+N mu S L L1 L2 : ℝ
+hN : 0 < N
+hmu : 0 < mu
+hS : 0 < S
+hL : 0 < L
+h1 : 0 < L1
+h12 : L1 < L2
+ha : 0 < mu ^ 2 * S
+hx1 : 0 < mu ^ 2 * S * L1 ^ 2
+hsq : L1 ^ 2 < L2 ^ 2
+hlt : mu ^ 2 * S * L1 ^ 2 < mu ^ 2 * S * L2 ^ 2
+a✝ : 1 + mu ^ 2 * S * L1 ^ 2 ≤ 1 + mu ^ 2 * S * L2 ^ 2
+⊢ False
+failed
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:116:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.165 ≤ ?m.166 / √s
+in the target expression
+  R ^ 2 * s ≤ m ^ 2 ↔ R ≤ m / s
+
+case left
+R m s smax : ℝ
+hR : 0 ≤ R
+hm : 0 ≤ m
+hs : 0 < s
+hss : s ≤ smax
+hq : 0 < √s
+hq2 : √s * √s = s
+hsmax : 0 < smax
+hQ : 0 < √smax
+hQ2 : √smax * √smax = smax
+hRq : 0 ≤ R * √s
+⊢ R ^ 2 * s ≤ m ^ 2 ↔ R ≤ m / s
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:147:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * log R + log s
+in the target expression
+  log (m ^ 2) < log R + log s ↔ m ^ 2 < R ^ 2 * s
+
+R s m : ℝ
+hR : 0 < R
+hs : 0 < s
+hm : 0 < m
+e1 : log (m ^ 2) = 2 * log m
+e2 : log (R ^ 2 * s) = 2 * log R + log s
+⊢ log (m ^ 2) < log R + log s ↔ m ^ 2 < R ^ 2 * s
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:160:10: error: Application type mismatch: The argument
+  h1
+has type
+  P0 / xmax ≤ R
+but is expected to have type
+  P0 * xmax ≤ R
+in the application
+  And.intro h1
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:181:2: error: ring failed, ring expressions not equal
+mu C : ℝ
+hmu : 0 < mu
+key : ∫ (t : ℝ) in Set.Ioi 0, t ^ (-(1 / 2)) * rexp (-(mu * t)) = (1 / mu) ^ (1 / 2) * √π
+h1 : (1 / mu) ^ (1 / 2) * √mu = 1
+h2 : mu = √mu * √mu
+⊢ C * √π * √mu * (-1 / 2) = 0
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:192:10: error: Application type mismatch: The argument
+  h1
+has type
+  a * δ = √(2 * a * d)
+but is expected to have type
+  a * δ = √(a * d)
+in the application
+  And.intro h1
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:201:2: error: ring failed, ring expressions not equal
+A B C X : ℝ
+hA : A ≠ 0
+hu : A * A⁻¹ = 1
+⊢ B ^ 2 * A⁻¹ * (1 / 4) = 0
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:213:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  max a b
+in the target expression
+  min a b + log (1 - rexp (-|a - b|)) = log |rexp a - rexp b|
+
+case inl
+a b : ℝ
+hab : a ≠ b
+h : a < b
+h1 : 0 < 1 - rexp (a - b)
+e : rexp b * (1 - rexp (a - b)) = -(rexp a - rexp b)
+⊢ min a b + log (1 - rexp (-|a - b|)) = log |rexp a - rexp b|
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:220:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  max a b
+in the target expression
+  min a b + log (1 - rexp (-|a - b|)) = log |rexp a - rexp b|
+
+case inr
+a b : ℝ
+hab : a ≠ b
+h : b < a
+h1 : 0 < 1 - rexp (b - a)
+e : rexp a * (1 - rexp (b - a)) = rexp a - rexp b
+⊢ min a b + log (1 - rexp (-|a - b|)) = log |rexp a - rexp b|
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:230:32: error: linarith failed to find a contradiction
+case refine_2.mpr
+δ xi eps_bg Lc n rho RJ : ℝ
+hxi : 0 < xi
+hrho : 0 < rho
+hRJ : RJ = (1 + δ) / xi
+h : δ ≤ Lc * xi + 1
+a✝ : Lc * xi < 1 + δ
+⊢ False
+failed
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:242:37: error: Application type mismatch: The argument
+  hpos
+has type
+  0 < (1 - f2) * Mb
+but is expected to have type
+  0 < (1 - f1) * Mb
+in the application
+  div_lt_div_of_pos_left hMc hpos
+../../closure_2026_11_20/GCR1_gated_collapse_run/GCR1_MUTATE.lean:255:4: error: ring failed, ring expressions not equal
+g1 : ℝ → ℝ
+g2 r : ℝ
+hr : 0 < r
+hg : HasDerivAt g1 g2 (log r)
+hu : r * r⁻¹ = 1
+hl : HasDerivAt log r⁻¹ r
+hc : HasDerivAt (fun x => g1 (log x)) (g2 * r⁻¹) r
+hm : HasDerivAt (fun x => x * g1 (log x)) (1 * g1 (log r) + r * (g2 * r⁻¹)) r
+⊢ g2 * 2 = 0
+exit 1

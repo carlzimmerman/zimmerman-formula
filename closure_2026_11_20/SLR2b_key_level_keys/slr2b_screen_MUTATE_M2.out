@@ -1,0 +1,140 @@
+SLR2b screen MUTATE M2. kappa = 1/2 FITTED; not theory closed. Adopts nothing.
+a0kit.footings(): {'canonical': 9.354173485820239e-11, 'alt': 1.1355672346278709e-10} (record runs used 9.3603e-11 / 1.1312e-10; A1 item 3)
+cosmology: Om 0.31377, FB 0.15713, rhobar_b0 6.2085e-09 Msun/pc^3
+KA5 z_eq(rhobar_b0) = 0.00e+00; z_eq(rhobar_b0 x 1001^3) = 1000.000000
+KA1 R_fold canonical z 0/2/4: 9.4 [62.17, 21.26, 7.59], 10.9 [196.86, 67.56, 24.51] -> PASS
+KA7 R_ta/R_fold z 0, 10.9 canonical = 1.92237 vs 1.92237 -> PASS
+[stage fld1 done at 0.01 s]
+
+=== K2-N (orbits since the latch; self-similar: R_set = q R_ta) ===
+canonical: R_ta/R_fold at z 0.3 (KiDS (10.75, 10.9, 11.0)): [2.0421, 2.0417, 2.0414]; forest lenient max 2.4096, strict max 2.4823
+  ratio min_KiDS / max_forest = 0.8472 (lenient), 0.8224 (strict); needed E4/E1 = 1.3906 -> NO WINDOW; z_i 10/20/30 sensitivity (10.45): 10 0.8496, 20 0.8765, 30 0.8895
+alt: R_ta/R_fold at z 0.3 (KiDS (10.75, 10.9, 11.0)): [2.0424, 2.042, 2.0417]; forest lenient max 2.4107, strict max 2.4823
+  ratio min_KiDS / max_forest = 0.8470 (lenient), 0.8225 (strict); needed E4/E1 = 1.4483 -> NO WINDOW; z_i 10/20/30 sensitivity (10.45): 10 0.8492, 20 0.8759, 30 0.8888
+  orbit-clock rate at z 0.3: (H t)^2 Om(z) = 0.3456 vs EdS 4/9 = 0.4444 -> orbits accrue 0.882 x the self-similar rate late, so a fixed N* sits at a SMALLER r / R_ta at z 0.3
+[stage k2n done at 0.02 s]
+
+=== K2-T (proper time since the latch, threshold Dt*): upper bound f_ub = R_ta(t - Dt*) / R_fold(t), FLD1 z_i 30, 10.45 ===
+canonical: Dt* | f_ub(z 0.3) | f_ub(z 2.29) | max f_ub(z 2.2-2.8)
+  0.25 | 1.998 | 2.104 | 2.098
+  0.50 | 1.969 | 1.950 | 1.956
+  1.00 | 1.914 | 1.614 | 1.644
+  1.50 | 1.864 | 1.232 | 1.292
+  2.00 | 1.806 | 0.755 | 0.855
+  2.50 | 1.749 | 0.214 | 0.327
+  3.00 | 1.678 | 0.050 | 0.059
+  4.00 | 1.533 | 0.050 | 0.059
+  5.00 | 1.373 | 0.050 | 0.059
+  6.00 | 1.190 | 0.050 | 0.059
+  necessary H8 (f_ub(2.29) >= 0.391) at Dt* [0.25, 2.25]; necessary H9 (f_ub(0.3) >= 1.004) at [0.25, 6.0]; both [0.25, 2.25]; with the forest edge met at the bound too: [2.25, 2.25] -> PARTIAL (W1 ONLY); H7, H8 (RC100), H9 NOT DECIDED
+alt: Dt* | f_ub(z 0.3) | f_ub(z 2.29) | max f_ub(z 2.2-2.8)
+  0.25 | 1.997 | 2.105 | 2.100
+  0.50 | 1.969 | 1.951 | 1.958
+  1.00 | 1.914 | 1.615 | 1.646
+  1.50 | 1.864 | 1.233 | 1.293
+  2.00 | 1.816 | 0.756 | 0.855
+  2.50 | 1.749 | 0.214 | 0.327
+  3.00 | 1.679 | 0.050 | 0.059
+  4.00 | 1.534 | 0.050 | 0.059
+  5.00 | 1.373 | 0.050 | 0.059
+  6.00 | 1.190 | 0.050 | 0.059
+  necessary H8 (f_ub(2.29) >= 0.391) at Dt* [0.25, 2.25]; necessary H9 (f_ub(0.3) >= 1.05) at [0.25, 6.0]; both [0.25, 2.25]; with the forest edge met at the bound too: [2.25, 2.25] -> PARTIAL (W1 ONLY); H7, H8 (RC100), H9 NOT DECIDED
+[stage k2t done at 0.02 s]
+
+X_sh (PD1 medians): {'canonical': {'z0.0': 59.486, 'z1.0': 55.716}, 'alt': {'z0.0': 59.503, 'z1.0': 55.731}}
+KA4 halo model: x_ta residual 2.08e-17; delta_th -> 0 gives R_set = r_ta: True -> PASS
+KA2 window test on SRH1's family: constant f no window; tilt 1.5(1+z)^-1 f(0.3) 1.154, max f(2.2-2.8) 0.469 -> PASS
+[stage halo_model done at 0.02 s]
+
+=== K3 settled surface (delta_b = delta_th) in the halo model; window needs min_KiDS f(0.3) >= E4 and max_forest f(2.2-2.8) <= E1 ===
+canonical: lenient best margin 0.8446 at threshold 446.7 (KiDS min f 0.8480, forest max f 0.8495); thresholds in window 0 of 241
+  strict best margin 0.8064 at 501.2 (KiDS 0.8097, forest 0.8760); in window 0; regime flags none
+  f(z) at log M_b 10.0, that threshold: {0.0: 0.917, 0.3: 0.8536, 1.0: 0.7849, 2.2: 0.8046, 2.5: 0.8233, 2.8: 0.8495}
+alt: lenient best margin 0.8267 at threshold 421.7 (KiDS min f 0.8681, forest max f 0.8732); thresholds in window 0 of 241
+  strict best margin 0.7895 at 473.2 (KiDS 0.8289, forest 0.8985); in window 0; regime flags none
+  f(z) at log M_b 10.0, that threshold: {0.0: 0.9374, 0.3: 0.8732, 1.0: 0.8042, 2.2: 0.8262, 2.5: 0.8458, 2.8: 0.8732}
+
+=== K4 settled surface (rho_b = rho_th) in the halo model; window needs min_KiDS f(0.3) >= E4 and max_forest f(2.2-2.8) <= E1 ===
+canonical: lenient best margin 0.4193 at threshold 3.162e-05 Msun/pc^3 (KiDS min f 0.4210, forest max f 1.6898); thresholds in window 0 of 241
+  strict best margin 0.4106 at 3.162e-05 Msun/pc^3 (KiDS 0.4210, forest 1.7585); in window 0; regime flags none
+  f(z) at log M_b 10.0, that threshold: {0.0: 0.3411, 0.3: 0.4334, 1.0: 0.6761, 2.2: 1.2709, 2.5: 1.4656, 2.8: 1.6898}
+alt: lenient best margin 0.4153 at threshold 2.929e-05 Msun/pc^3 (KiDS min f 0.4361, forest max f 1.7446); thresholds in window 0 of 241
+  strict best margin 0.4011 at 3.162e-05 Msun/pc^3 (KiDS 0.4211, forest 1.7586); in window 0; regime flags none
+  f(z) at log M_b 10.0, that threshold: {0.0: 0.3529, 0.3: 0.4482, 1.0: 0.6988, 2.2: 1.3125, 2.5: 1.5134, 2.8: 1.7446}
+[stage surfaces done at 0.54 s]
+
+=== K4 background track: rho_b in the KiDS soft region (30 kpc to E4 x R_fold(0.3)) = rhobar_b(z) at z_eq ===
+KA6 beta model: M(<200)/norm - 1 = -8.55e-15; beta 2/3 closed form 0.00e+00 -> PASS
+canonical B1_low_2.3e10: rho_b 4.680e-07 .. 4.465e-06 Msun/pc^3 -> background z_eq 3.22 .. 7.96; edges 10.75: 144.1 kpc, 11.0: 174.7 kpc
+canonical B1_central_1.0e11: rho_b 2.035e-06 .. 1.941e-05 Msun/pc^3 -> background z_eq 5.89 .. 13.62; edges 10.75: 144.1 kpc, 11.0: 174.7 kpc
+canonical B1_high_1.8e11: rho_b 3.663e-06 .. 3.494e-05 Msun/pc^3 -> background z_eq 7.39 .. 16.79; edges 10.75: 144.1 kpc, 11.0: 174.7 kpc
+canonical B2_halo_model: rho_b 3.976e-06 .. 1.840e-04 Msun/pc^3 -> background z_eq 7.62 .. 29.94; edges 10.75: 144.1 kpc, 11.0: 174.7 kpc
+alt B1_low_2.3e10: rho_b 4.419e-07 .. 4.465e-06 Msun/pc^3 -> background z_eq 3.14 .. 7.96; edges 10.75: 150.7 kpc, 11.0: 182.6 kpc
+alt B1_central_1.0e11: rho_b 1.921e-06 .. 1.941e-05 Msun/pc^3 -> background z_eq 5.76 .. 13.62; edges 10.75: 150.7 kpc, 11.0: 182.6 kpc
+alt B1_high_1.8e11: rho_b 3.459e-06 .. 3.494e-05 Msun/pc^3 -> background z_eq 7.23 .. 16.79; edges 10.75: 150.7 kpc, 11.0: 182.6 kpc
+alt B2_halo_model: rho_b 3.547e-06 .. 1.840e-04 Msun/pc^3 -> background z_eq 7.30 .. 29.95; edges 10.75: 150.7 kpc, 11.0: 182.6 kpc
+[stage bands done at 0.54 s]
+
+KA3 growth ODE: empty window ratio dev 0.0e+00; EdS slope max |d-1| 6.4e-15; soft-everywhere EdS exponent 0.6095 vs analytic 0.6095 -> PASS
+canonical B1_low_2.3e10: soft window z 3.22-7.96, lambda_J = 2 pi / F = 6.28e-07 Mpc: H5 mean (D/Dref)^2 k 0.05 1.0000 (k 0.1 1.0000); H6 T^2(k 1, z 0) 1.0000; H7 k 15 z 2.5 1.0000
+canonical B1_central_1.0e11: soft window z 5.89-13.62, lambda_J = 2 pi / F = 6.28e-07 Mpc: H5 mean (D/Dref)^2 k 0.05 1.0000 (k 0.1 1.0000); H6 T^2(k 1, z 0) 1.0000; H7 k 15 z 2.5 1.0000
+canonical B1_high_1.8e11: soft window z 7.39-16.79, lambda_J = 2 pi / F = 6.28e-07 Mpc: H5 mean (D/Dref)^2 k 0.05 1.0000 (k 0.1 1.0000); H6 T^2(k 1, z 0) 1.0000; H7 k 15 z 2.5 1.0000
+canonical B2_halo_model: soft window z 7.62-29.94, lambda_J = 2 pi / F = 6.28e-07 Mpc: H5 mean (D/Dref)^2 k 0.05 1.0000 (k 0.1 1.0000); H6 T^2(k 1, z 0) 1.0000; H7 k 15 z 2.5 1.0000
+canonical most lenient bracket per row: H5 1.0000 (line 0.928), H6 1.0000 (line 0.835), H7 1.0000 (line 0.5, reported) -> background track met; failing rows none
+  T0.2 (SV5): lambda_s >= 3 Mpc is tolerated only for z_s <= 0.25; the soft window starts at z >= 3.22
+alt B1_low_2.3e10: soft window z 3.14-7.96, lambda_J = 2 pi / F = 8.21e-07 Mpc: H5 mean (D/Dref)^2 k 0.05 1.0000 (k 0.1 1.0000); H6 T^2(k 1, z 0) 1.0000; H7 k 15 z 2.5 1.0000
+alt B1_central_1.0e11: soft window z 5.76-13.62, lambda_J = 2 pi / F = 8.21e-07 Mpc: H5 mean (D/Dref)^2 k 0.05 1.0000 (k 0.1 1.0000); H6 T^2(k 1, z 0) 1.0000; H7 k 15 z 2.5 1.0000
+alt B1_high_1.8e11: soft window z 7.23-16.79, lambda_J = 2 pi / F = 8.21e-07 Mpc: H5 mean (D/Dref)^2 k 0.05 1.0000 (k 0.1 1.0000); H6 T^2(k 1, z 0) 1.0000; H7 k 15 z 2.5 1.0000
+alt B2_halo_model: soft window z 7.30-29.95, lambda_J = 2 pi / F = 8.21e-07 Mpc: H5 mean (D/Dref)^2 k 0.05 1.0000 (k 0.1 1.0000); H6 T^2(k 1, z 0) 1.0000; H7 k 15 z 2.5 1.0000
+alt most lenient bracket per row: H5 1.0000 (line 0.928), H6 1.0000 (line 0.835), H7 1.0000 (line 0.5, reported) -> background track met; failing rows none
+  T0.2 (SV5): lambda_s >= 3 Mpc is tolerated only for z_s <= 0.25; the soft window starts at z >= 3.14
+[stage k4_growth done at 2.29 s]
+
+=== regime table: key values and the F each regime needs (per Mpc) ===
+  BBN (T ~0.1 MeV, z ~4e8, FROM MEMORY): rho_b 3.973e+17 Msun/pc^3, delta_b 1, z_eq 4e+08; needs F >= 8.89e+06; K2 sigma 0 [FRW mean]
+  z_on 5e4 (H2): rho_b 7.761e+05 Msun/pc^3, delta_b 1, z_eq 5e+04; needs F >= 198 (cold); K2 sigma 0 [FRW mean]
+  z 3400 (H2 w line): rho_b 2.442e+02 Msun/pc^3, delta_b 1, z_eq 3.4e+03; needs F >= 198.25; K2 sigma 0 [FRW mean]
+  CMB z 1090 (H1): rho_b 8.062e+00 Msun/pc^3, delta_b 1, z_eq 1.09e+03; needs F cold; K2 sigma 0 [FRW mean]
+  dark-ages gas z 1000 (H13): rho_b 6.227e+00 Msun/pc^3, delta_b 1, z_eq 1e+03; needs F cold, no switch; K2 sigma 0 [FRW mean]
+  seeds z 52 / 36 linear (H4): rho_b 9.243e-04 Msun/pc^3, delta_b 1, z_eq 52; needs F >= 5.6e+03-1.78e+06; K2 sigma 0 [FRW mean]
+  seeds z 36: rho_b 3.145e-04 Msun/pc^3, delta_b 1, z_eq 36; needs F >= 5.6e+03; K2 sigma 0 [FRW mean]
+  linear web z 3 / 1 / 0 (H5, H6): rho_b 4.967e-08 Msun/pc^3, delta_b 1, z_eq 1; needs F cold (T0.2); K2 sigma 0 [FRW mean]
+  forest z 2.5, delta 0.1 (H7; delta range FROM MEMORY): rho_b 2.662e-08 Msun/pc^3, delta_b 0.1, z_eq 0.625; needs F >= ~k_hm,phys ~37; K2 sigma 0 (unlatched IGM) [PROVISIONAL]
+  forest z 2.5, delta 1.0 (H7; delta range FROM MEMORY): rho_b 2.662e-07 Msun/pc^3, delta_b 1, z_eq 2.5; needs F >= ~k_hm,phys ~37; K2 sigma 0 (unlatched IGM) [PROVISIONAL]
+  forest z 2.5, delta 10.0 (H7; delta range FROM MEMORY): rho_b 2.662e-06 Msun/pc^3, delta_b 10, z_eq 6.54; needs F >= ~k_hm,phys ~37; K2 sigma 0 (unlatched IGM) [PROVISIONAL]
+  KiDS soft region z 0.3 B1_low_2.3e10 [canonical] low end: rho_b 4.680e-07 Msun/pc^3, delta_b 34.3, z_eq 3.22; needs F <= 10000000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B1_low_2.3e10 [canonical] high end: rho_b 4.465e-06 Msun/pc^3, delta_b 327, z_eq 7.96; needs F <= 10000000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B1_central_1.0e11 [canonical] low end: rho_b 2.035e-06 Msun/pc^3, delta_b 149, z_eq 5.89; needs F <= 10000000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B1_central_1.0e11 [canonical] high end: rho_b 1.941e-05 Msun/pc^3, delta_b 1.42e+03, z_eq 13.6; needs F <= 10000000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B1_high_1.8e11 [canonical] low end: rho_b 3.663e-06 Msun/pc^3, delta_b 269, z_eq 7.39; needs F <= 10000000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B1_high_1.8e11 [canonical] high end: rho_b 3.494e-05 Msun/pc^3, delta_b 2.56e+03, z_eq 16.8; needs F <= 10000000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B2_halo_model [canonical] low end: rho_b 3.976e-06 Msun/pc^3, delta_b 291, z_eq 7.62; needs F <= 10000000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B2_halo_model [canonical] high end: rho_b 1.840e-04 Msun/pc^3, delta_b 1.35e+04, z_eq 29.9; needs F <= 10000000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B1_low_2.3e10 [alt] low end: rho_b 4.419e-07 Msun/pc^3, delta_b 32.4, z_eq 3.14; needs F <= 7650000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B1_low_2.3e10 [alt] high end: rho_b 4.465e-06 Msun/pc^3, delta_b 327, z_eq 7.96; needs F <= 7650000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B1_central_1.0e11 [alt] low end: rho_b 1.921e-06 Msun/pc^3, delta_b 141, z_eq 5.76; needs F <= 7650000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B1_central_1.0e11 [alt] high end: rho_b 1.941e-05 Msun/pc^3, delta_b 1.42e+03, z_eq 13.6; needs F <= 7650000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B1_high_1.8e11 [alt] low end: rho_b 3.459e-06 Msun/pc^3, delta_b 254, z_eq 7.23; needs F <= 7650000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B1_high_1.8e11 [alt] high end: rho_b 3.494e-05 Msun/pc^3, delta_b 2.56e+03, z_eq 16.8; needs F <= 7650000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B2_halo_model [alt] low end: rho_b 3.547e-06 Msun/pc^3, delta_b 260, z_eq 7.3; needs F <= 7650000.0; K2 sigma > Dt* inside R_set [computed]
+  KiDS soft region z 0.3 B2_halo_model [alt] high end: rho_b 1.840e-04 Msun/pc^3, delta_b 1.35e+04, z_eq 29.9; needs F <= 7650000.0; K2 sigma > Dt* inside R_set [computed]
+  X-COP 0.1 R500 (n_e ~5e-3, FROM MEMORY): rho_b 1.408e-04 Msun/pc^3, delta_b 1.96e+04, z_eq 27.3; needs F T1 (no gate); K2 sigma old (soft) [PROVISIONAL]
+  X-COP R500 (n_e ~1.5e-4): rho_b 4.225e-06 Msun/pc^3, delta_b 588, z_eq 7.8; needs F T1 (no gate); K2 sigma old (soft) [PROVISIONAL]
+  groups core (n_e ~1e-3): rho_b 2.816e-05 Msun/pc^3, delta_b 3.92e+03, z_eq 15.6; needs F 0.912-1.514 / 0.759-1.380; K2 sigma old (soft) [PROVISIONAL]
+  groups R500 (n_e ~5e-5): rho_b 1.408e-06 Msun/pc^3, delta_b 196, z_eq 5.1; needs F 0.912-1.514 / 0.759-1.380; K2 sigma old (soft) [PROVISIONAL]
+  Saturn's orbit, solar wind ~0.055 cm^-3 (FROM MEMORY): rho_b 1.625e-03 Msun/pc^3, delta_b 2.62e+05, z_eq 63; needs F <= 6.22e+03; K2 sigma old (soft) [PROVISIONAL]
+  SPARC mean rho_b inside R_last, 16th pct (N 175) (H8): rho_b 2.200e-04 Msun/pc^3, delta_b 3.54e+04, z_eq 31.8; needs F <= 7.08 / 5.62; K2 sigma old (soft) [computed]
+  SPARC mean rho_b inside R_last, 50th pct (N 175) (H8): rho_b 6.849e-04 Msun/pc^3, delta_b 1.1e+05, z_eq 47; needs F <= 7.08 / 5.62; K2 sigma old (soft) [computed]
+  SPARC mean rho_b inside R_last, 84th pct (N 175) (H8): rho_b 2.648e-03 Msun/pc^3, delta_b 4.27e+05, z_eq 74.3; needs F <= 7.08 / 5.62; K2 sigma old (soft) [computed]
+
+K3 shift-charge sourcing per Hubble time <= 3 (Q-1) |dlnF^2/dln delta| = 3 x 1e-06 x -0.2 = -6.43e-07 (F 8.89e6 -> 1.00 over a factor 3 in delta_b; Q-1 ~ 1e-6 in a galaxy well, B.R8)
+[stage regime done at 2.3 s]
+
+=== labels (canonical / alt) ===
+  K2-T: PARTIAL (W1 ONLY); H7, H8 (RC100), H9 NOT DECIDED / PARTIAL (W1 ONLY); H7, H8 (RC100), H9 NOT DECIDED
+  K2-N: FAILS AT H7 / H9 / FAILS AT H7 / H9
+  K3: FAILS AT H7 / H9 / FAILS AT H7 / H9
+  K4: background track met / background track met
+KA: {'KA5': True, 'KA1': True, 'KA7': True, 'KA4': True, 'KA2': True, 'KA6': True, 'KA3': True} -> ALL PASS
+wall 2.3 s; stages {'fld1': 0.01, 'k2n': 0.02, 'k2t': 0.02, 'halo_model': 0.02, 'surfaces': 0.54, 'bands': 0.54, 'k4_growth': 2.29, 'regime': 2.3}
+kappa = 1/2 FITTED; not theory closed. Adopts nothing.
