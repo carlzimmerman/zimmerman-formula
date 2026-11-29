@@ -1,0 +1,109 @@
+Can polarization start from zero on a nonspherical clock slice?
+Continuation of RESULT.txt, equation (1), at f122e11c90.
+
+With exactly zero μ_K, smooth baryonic forcing cannot ignite polarization in
+a closed, initially unpolarized clock domain subject to the conditions below.
+With finite μ_K and pre-existing charge the equations instead predict a
+specific initial response to spatially varying compression. This locates
+the charge reservoir in the action and distinguishes the two limits.
+
+1. Domain and exact positive energy
+
+Take a compact clock slice without boundary, or a clock-comoving domain
+with both the boundary power and its surface terms vanishing as specified
+below. Let the foliation be smooth, N>0, T=N[1+γF'(Π)]>0, a0>0 constant,
+and K|P|/a0 bounded away from the logarithmic pole on the time interval.
+Assume bounded logarithmic lapse derivative and bounded spatial-metric
+deformation in proper spatial norm. These are local-in-time regularity
+conditions. No particular stress for baryons or Friedmann equation enters.
+
+The spatial E2 equation, using A_i=∂i ln N, is
+
+  ∂i T = N w_s e_i,   s=|P|,   e_i=P_i/s,   w(s)=W(Ks),          (4)
+
+where w_s=dw/ds. Products containing e at s=0 use their continuous
+limits. Equation (1) of RESULT.txt is valid without spherical symmetry.
+Multiply it by ln T, integrate over the fixed coordinate domain and
+integrate the spatial divergence by parts. If the boundary integral of
+ln(T) T ∂τS^i against the coordinate surface element is zero, one gets
+
+  integral N w_s e_i ∂τ(sqrt(h)P^i) = integral ln(T) ∂τ d.        (5)
+
+At μ_K=0 it suffices for T to be constant over the boundary at each time:
+the boundary integral of T ∂τS^i itself vanishes by (1). Vanishing normal
+Noether-current flux alone controls S^i ∂τT, a different boundary condition.
+
+In particular the right side vanishes for μ_K=0. This derivation uses the
+spatial constraint E2 as well as continuity E3; prescribing an arbitrary
+polarization or an arbitrary cyclic boundary field would bypass it.
+
+Write θ_h=∂τ ln sqrt(h) and H_e=(∂τ h_ij)e^i e^j/2. Expanding the left
+side of (5) gives the following identity for E=integral N sqrt(h) w(s):
+
+  dE/dτ = integral ln(T) ∂τ d
+        + integral N sqrt(h)[ (∂τ ln N + θ_h) w
+                              + (H_e−θ_h) s w_s ].                (6)
+
+Here w=(a0²/K)[−x−ln(1−x)], x=Ks/a0, is positive for 0<x<1 and
+w(0)=0. The ratio s w_s/w tends to 2 as x tends to zero and stays
+bounded away from the pole on the interval assumed above. With μ_K=0,
+bounded geometry therefore gives E'≤C E. Because E≥0, zero initial
+E implies zero E throughout the interval by integration of the
+differential inequality. Thus P remains identically zero. This allows
+shear, changing proper volumes, a general smooth baryonic gravity field,
+and the adopted screening blend. It also allows a pre-existing nonzero
+field to evolve. Singular folds, a nonvanishing boundary term, an action
+with a different potential or new fields require a different argument.
+The homogeneous cosmological charge at fixed Q is itself zero in this
+literal μ_K=0 action. Retaining that density as μ_K tends to zero is a
+singular limit and lies outside the proof.
+
+2. What changes at finite μ_K
+
+On an initially unpolarized slice with spatially uniform N0 and proper
+charge ρ0=μ_K²(1/N0−1)/K, assume F'(0)=F''(0)=0 as in the adopted
+blend. Write a dot for ∂τ at that slice. Differentiating (4) uses
+w_s e_i=K P_i+O(s²), and gives
+
+  dot P_i = ∂i dot N/(K N0).
+
+In (1), dot d/sqrt(h)=ρ0 θ_h−μ_K² dot N/(K N0²).
+The polarization term divided by sqrt(h) is Δ_h dot N/K. Thus
+
+  [μ_K²/N0² − Δ_h] dot N = K ρ0 θ_h.                             (7)
+
+On a flat initial slice a compression mode δθ_k<0 at positive charge
+produces a negative lapse derivative mode, and the rate of the enclosed
+polarization-density contribution per unit proper volume has amplitude
+
+  −ρ0 [k²/(k²+μ_K²/N0²)] δθ_k .
+
+Here the density contribution is T div P at the uniform initial lapse,
+whose initial derivative is Δ_h dot N/K. This sign and normalization can
+also be checked by substituting a cosine eigenfunction into (7). The
+response vanishes for the uniform mode. On wavelengths small compared
+with N0/μ_K the conversion tracks the local compression rate. This
+reproduces the earlier weak-field multiplier when N0 approaches one.
+Equation (7) supplies an initial derivative conditional on Einstein and
+matter initial constraints; the divergence of the clock motion is not an
+independently adjustable force. It fixes neither the available cosmic
+charge nor the final halo mass.
+
+3. Interpretation and provenance
+
+Equation (6) distinguishes smooth metric deformation of a vacuum from
+conversion driven by an existing charge reservoir or a boundary supply.
+It does not say that an actual cosmological patch is closed, initially
+unpolarized, or everywhere regular through a third passage. No matter
+abundance, empirical transfer function or ΛCDM expansion history was
+used. The energy E is a positive estimate for this sector; it is not the
+full Einstein energy or a halo binding energy.
+
+Primary input: qwen_claude_field_theory/papers_2026/PAPER70_field_equations_closure_2026.tex,
+equations (A), (E1), (E2), (E3), including the replacement of Π+ by F'(Π).
+The earlier smooth Newtonian response is documented in the original TFD1
+INITIAL_RESPONSE.md. The adjacent ignition_check.py verifies the metric
+and lapse factors on an anisotropically deforming spatial metric and the
+mode identity symbolically. Run python3 -B ignition_check.py from here.
+An independent derivation from E2 and E3 recovered (4)–(6) and checked
+the surface term before this result was published.
