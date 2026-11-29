@@ -1,0 +1,5 @@
+# KRR1 re-run commands (from this folder; repo root = ../..). CPU only, nice 19, peak RSS ~1.6 GB, about 3.5 min.
+nice -n 19 python3 -I -B krr1.py KAONLY        # known answers only -> krr1_ka.json / krr1_ka.out (~25 s)
+nice -n 19 python3 -I -B krr1.py               # everything -> krr1.json / krr1.out (~195 s); log of the graded run: run_main.txt
+nice -n 19 python3 -I -B krr1_check.py > krr1_check.out   # independent point-mass check of form B's outer groups -> krr1_check.json
+# No downloads (all inputs on disk); no FETCH_LOG needed.

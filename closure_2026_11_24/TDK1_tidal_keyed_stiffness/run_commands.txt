@@ -1,0 +1,8 @@
+# TDK1 re-run commands (from this folder; repo root = ../..). CPU only, < 0.3 GB, nice 19. Each python step < 5 s.
+nice -n 19 python3 -I -B tdk1_derive.py tdk1_derive.json > tdk1_derive.out                       # T1a/T1b sympy, KA1, KA2, T4 slaving (13 residuals, all 0)
+nice -n 19 python3 -I -B tdk1_numbers.py tdk1_numbers.json MAIN > tdk1_numbers.out               # as frozen (rho_DE = 4 a0^2/G c^2; KA4 fails on alt)
+for m in MAIN M1 M2 M3; do nice -n 19 python3 -I -B tdk1_numbers.py tdk1_numbers_${m}_A1.json $m A1 > tdk1_numbers_${m}_A1.out; done   # graded (A1) + MUTATE
+nice -n 19 python3 -I -B tdk1_grade.py tdk1_grade.json > tdk1_grade.out                         # words
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_24/TDK1_tidal_keyed_stiffness/TDK1.lean         # exit 0 (compile.txt)
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_24/TDK1_tidal_keyed_stiffness/TDK1_MUTATE.lean  # must fail: 3 errors (compile_MUTATE.txt)
+# A re-run of tdk1_numbers.py MAIN A1 gives identical JSON apart from the timing and log lines (checked).

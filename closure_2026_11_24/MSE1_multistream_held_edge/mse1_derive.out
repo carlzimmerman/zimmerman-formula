@@ -1,0 +1,18 @@
+MSE1 derive. kappa = 1/2 FITTED; not theory closed.
+D1 m dV/dt = Phi1*v1 - Phi1*V(t) + Phi2*v2 - Phi2*V(t) - T
+  residual D1_identity: 0
+D1 stationary balance: Eq(Phi1*(v1 - V(t)) + Phi2*(v2 - V(t)), T)
+D2 inflow-only: Phi2 (v2 - V) - T = -Phi2*Vp - Phi2*u2 - T  (all terms <= 0 with T > 0 -> no balance)
+D2 every term nonpositive: True
+  residual D2p_deleted: 0
+D3 sticking requirement Phi_out = T/v_max ; elastic rebound requirement = T/(2*v_max)
+  residual D3_ratio: 0
+  residual D4_dissipation: 0
+  residual D4_one_stream: 0
+  residual D4_cauchy_schwarz: 0
+  residual D5_law_force_free: 0
+  residual D5_law_root_equation: 0
+D6 run-out roots: [v_k/2 - sqrt(-4*F + Qp*v_k**2)/(2*sqrt(Qp)), v_k/2 + sqrt(-4*F + Qp*v_k**2)/(2*sqrt(Qp))]
+  residual D6_root_check: 0
+D6 small root V_e = v_k/2 - sqrt(-4*F/Qp + v_k**2)/2 (real only if F <= Qp v_k^2/4)
+ALL RESIDUALS ZERO: True ; D2 inflow-only cannot balance: True

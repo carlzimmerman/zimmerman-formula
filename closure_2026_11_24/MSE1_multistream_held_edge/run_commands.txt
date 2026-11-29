@@ -1,0 +1,11 @@
+# MSE1 re-run commands (from this folder; repo root = ../..). CPU only, nice 19, <= 4 processes, < 0.1 GB each.
+nice -n 19 python3 -I -B mse1_derive.py mse1_derive.json > mse1_derive.out                     # sympy D1-D6, <1 s
+nice -n 19 python3 -I -B mse1_derive.py mse1_derive_MUTATE.json MUTATE > mse1_derive_MUTATE.out  # tension sign flipped: D2 must fail
+nice -n 19 python3 -I -B mse1_numbers.py mse1_numbers.json > mse1_numbers.out                   # analytic per-cell numbers, ~2 s
+nice -n 19 python3 -I -B mse1_shells.py KAS KA0 M T MI MD MF TG TH TR > run_all.txt              # 80 runs, 3.1 min wall
+python3 -I -B mse1_grade.py mse1_grade.json > mse1_grade.out
+nice -n 19 python3 -I -B mse1_diag.py T M TG KA0 --cells "canonical|2|9.4,canonical|2|11.5,alt|2|9.4,alt|2|11.5"   # A1 diagnostic, ~1 min
+nice -n 19 python3 -I -B mse1_shells_ph.py T M TG > run_ph.txt && python3 -I -B mse1_grade_ph.py mse1_grade_ph.json > mse1_grade_ph.out   # A1 POST HOC, 2.4 min
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_24/MSE1_multistream_held_edge/MSE1.lean          # exit 0 (compile.txt)
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_24/MSE1_multistream_held_edge/MSE1_MUTATE.lean   # must fail (compile_MUTATE.txt)
+# A re-run of group MI from a copy gave identical JSON apart from timing (rerun_check.txt).

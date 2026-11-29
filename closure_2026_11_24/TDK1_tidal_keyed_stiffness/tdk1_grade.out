@@ -1,0 +1,36 @@
+KA sympy residuals all 0: True (13)
+KA3 Xlaw(x_ta) 83.58-254.88: True
+KA4 [canonical, as frozen] Omega_DE 0.6845: PASS;  KA5 sigma8 0.8449: FAIL (A1: reported rows only)
+KA4 [canonical, A1] Omega_DE 0.6845: PASS;  KA5 sigma8 0.8449: FAIL (A1: reported rows only)
+KA7 [canonical] deep closed form x_W 395.01 vs bisection 395.38 (law-S correction +0.0009)
+KA4 [alt, as frozen] Omega_DE 1.0000: FAIL;  KA5 sigma8 0.8448: FAIL (A1: reported rows only)
+KA4 [alt, A1] Omega_DE 0.6845: PASS;  KA5 sigma8 0.8448: FAIL (A1: reported rows only)
+KA7 [alt] deep closed form x_W 455.36 vs bisection 455.73 (law-S correction +0.0008)
+T1 [canonical] ell 0.0619 pc; linear |c_T-1| at 100 Hz 8.00e+18; q_GW 5.70e+18; Sun q(9.58 AU) 2.25e+19; MW tide q 3.07e+05; mu_K(9.58 AU) <= 3.9e-13/Mpc
+   T1b_C: UNHEALTHY (Ostrogradsky: d2L/dh_tt^2 = -b != 0; ghost branch w^2 = c^2/ell^2 at k -> 0; w^2 complex for k > 1/(2 ell))
+   T1b_H: NO OSTROGRADSKY (d2L/dh_tt^2 = 0; w^2 = c^2 k^2 (1 + ell^2 k^2))
+   T1c_GW: FAILS LINEAR, SELF-SCREENED (AMPLITUDE-DEPENDENT)
+   T1c_note: n >= 2: f'(0) = 0, the quadratic tensor action on FRW is GR's (c_T = 1 at linear order on FRW); f' != 0 only where q ~ 1 (shells near r_W)
+   T1d_SolarSystem: PASS
+   T1d_PPN: INHERITS v3s (extra stress <= n x the K term's own, |u f'/f| <= n, sympy)
+T1 [alt] ell 0.0619 pc; linear |c_T-1| at 100 Hz 8.00e+18; q_GW 5.70e+18; Sun q(9.58 AU) 2.25e+19; MW tide q 3.18e+05; mu_K(9.58 AU) <= 3.9e-13/Mpc
+   T1b_C: UNHEALTHY (Ostrogradsky: d2L/dh_tt^2 = -b != 0; ghost branch w^2 = c^2/ell^2 at k -> 0; w^2 complex for k > 1/(2 ell))
+   T1b_H: NO OSTROGRADSKY (d2L/dh_tt^2 = 0; w^2 = c^2 k^2 (1 + ell^2 k^2))
+   T1c_GW: FAILS LINEAR, SELF-SCREENED (AMPLITUDE-DEPENDENT)
+   T1c_note: n >= 2: f'(0) = 0, the quadratic tensor action on FRW is GR's (c_T = 1 at linear order on FRW); f' != 0 only where q ~ 1 (shells near r_W)
+   T1d_SolarSystem: PASS
+   T1d_PPN: INHERITS v3s (extra stress <= n x the K term's own, |u f'/f| <= n, sympy)
+T2 [canonical] gap z3400 +3.92 dex (generous +1.80); BBN +24.62 (generous +22.51); as frozen rho_DE: +3.92 / +24.62 -> FAILS COSMOLOGY (as frozen: FAILS COSMOLOGY)
+T3 [canonical] x_W 216-723; r_W 1.40-4.69 Mpc; r_W/R_k 22.0-51.9; r_W/r_ta 2.08-3.84 -> UNSCREENED INSIDE (n_min 3-6; NEW CONSTANT n > 1)
+T4 [canonical] C_req(<min(r_W,r_ta)) 83.6-231.8; C(<r_W) 215.7-722.8 vs X_s 59.49 -> FAILS AT THE SUPPLY WALL (12/12 cells; P(r_W)/P(R_k) 0.020-0.048 != 0: HRE1 edge)
+T5 [canonical] NOT COUNTED ONCE: S_TDK has no conversion term. The switch alone DISPERSES (CPF1 (b2)); held beside the law it DOUBLE COUNTS (D-a; DEC1's SHP1 R1 0.263 / 0.310 dex vs 0.10, carried)
+T2 [alt] gap z3400 +3.88 dex (generous +1.76); BBN +24.58 (generous +22.47); as frozen rho_DE: +3.88 / +24.58 -> FAILS COSMOLOGY (as frozen: FAILS COSMOLOGY)
+T3 [alt] x_W 249-834; r_W 1.47-4.92 Mpc; r_W/R_k 23.1-54.5; r_W/r_ta 2.18-4.03 -> UNSCREENED INSIDE (n_min 3-6; NEW CONSTANT n > 1)
+T4 [alt] C_req(<min(r_W,r_ta)) 91.9-254.9; C(<r_W) 248.7-833.3 vs X_s 59.50 -> FAILS AT THE SUPPLY WALL (12/12 cells; P(r_W)/P(R_k) 0.019-0.045 != 0: HRE1 edge)
+T5 [alt] NOT COUNTED ONCE: S_TDK has no conversion term. The switch alone DISPERSES (CPF1 (b2)); held beside the law it DOUBLE COUNTS (D-a; DEC1's SHP1 R1 0.263 / 0.310 dex vs 0.10, carried)
+MUTATE [canonical] M1 x_W ratio 0.3166-0.3174 (deep 0.3162), z3400 gap change +0.00e+00 dex, q01 -1.000 dex, word FAILS COSMOLOGY -> BITES
+MUTATE [canonical] M2 density key: ALREADY CLOSED (density key: A.R33 / SLR2b K4 class); window FAILS COSMOLOGY gap +9.43 dex -> BITES (headline changes)
+MUTATE [canonical] M3 flipped: T2 W1 EARLY MET BY THE FLIP (stiff where q >> 1); T3 SCREENED -> BITES
+MUTATE [alt] M1 x_W ratio 0.3165-0.3173 (deep 0.3162), z3400 gap change +0.00e+00 dex, q01 -1.000 dex, word FAILS COSMOLOGY -> BITES
+MUTATE [alt] M2 density key: ALREADY CLOSED (density key: A.R33 / SLR2b K4 class); window FAILS COSMOLOGY gap +9.39 dex -> BITES (headline changes)
+MUTATE [alt] M3 flipped: T2 W1 EARLY MET BY THE FLIP (stiff where q >> 1); T3 SCREENED -> BITES

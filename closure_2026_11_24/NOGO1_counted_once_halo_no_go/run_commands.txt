@@ -1,0 +1,7 @@
+# NOGO1 re-run commands (from this folder; repo root = ../..). CPU only, < 0.2 GB, nice 19. No download, no network.
+shasum -a 256 CRITERIA.md                                   # must equal CRITERIA_SHA256.txt (frozen first)
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_24/NOGO1_counted_once_halo_no_go/NOGO1.lean         # exit 0, axioms propext / Classical.choice / Quot.sound (compile.txt)
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_24/NOGO1_counted_once_halo_no_go/NOGO1_MUTATE.lean  # must fail: 2 errors (compile_MUTATE.txt)
+nice -n 19 python3 -I -B nogo1_check.py > nogo1_check.out                   # 62 / 62 PASS expected (nogo1_check.json)
+nice -n 19 python3 -I -B nogo1_check.py MUTATE > nogo1_check_MUTATE.out     # must FAIL on N12 (nogo1_check_MUTATE.json)
+nice -n 19 tectonic -C NOTE_DRAFT.tex > tectonic.log 2>&1                    # exit 0, 5 pages; draft only, never published here
