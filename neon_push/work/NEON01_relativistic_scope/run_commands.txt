@@ -1,0 +1,6 @@
+# run from neon_push/work/NEON01_relativistic_scope/ (paths are relative to the repository)
+shasum -a 256 CRITERIA.md > CRITERIA_SHA256.txt; date -u +%Y-%m-%dT%H:%M:%SZ >> CRITERIA_SHA256.txt
+(time nice -n 19 python3 -I -B neon01.py neon01.json > neon01.out) 2> time_main.txt
+nice -n 19 python3 -I -B neon01.py neon01_MT1.json --mutate MT1 > neon01_MT1.out
+nice -n 19 python3 -I -B neon01.py neon01_MT2.json --mutate MT2 > neon01_MT2.out
+nice -n 19 python3 -I -B neon01_A1_posthoc.py neon01_A1.json > neon01_A1.out
