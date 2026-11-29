@@ -1,0 +1,178 @@
+DRQ1 spec; criteria sha256 d686f731a5ceb3ef58f94ef37321e5455d2f806c97df904cf5d018a03762ef23; MUTATE MU1 (demand x 0.6)
+loaded CLA4 runs: 20 (seed, rung) pairs; CLA3 T 9.0 rung-0 runs: 8
+KA1 CLA4 geometric means (D_2, D_3) {('canonical', 'R0'): (1.581, 1.598), ('canonical', 'R2'): (1.333, 1.284), ('canonical', 'N2b'): (1.34, 1.294), ('canonical', 'E3'): (1.045, 0.955), ('alt', 'R0'): (1.436, 1.45), ('alt', 'R2'): (1.21, 1.165), ('alt', 'N2b'): (1.216, 1.174)}; per-seed N2b canonical D_2 [1.001, 1.1, 1.759, 1.296, 1.612, 1.431] -> n/a (MUTATE)
+KA2 RRG1 row canonical z 0 k 2 9.4: X(x_k) 21.408, demand 21.408, demand - C_R_k 4.716 -> PASS
+KA3 CLA3 9.0 fits / CLA2 P1 10.45 fits (canonical z 0 k 2, k 3): (0.703, 0.719, 1.163, 1.179) -> PASS
+
+=== Part 2: scaling (rung-0 points; OLS of log10 D on log M_b) ===
+[canonical] z 0.0 k 2: points CLA3 9.0 (9.00) 1.172, CLA3 9.4 (9.40) 1.310, CLA4 R0 (9.49) 1.581, CLA2 9.4 (9.40) 1.211, CLA2 10.45 (10.45) 1.938
+    beta_0 +0.155 (jackknife +0.148 .. +0.185); resolved beta_A +0.238 (jk +0.185 .. +0.261); beta_B = beta_0 | R_res 0.847, r_E3 0.924 | beta_law (-dlog X(x_k)/dlog M_b) +0.170; beta_F rung 0 -0.015, D_ext level +0.067 -> CARRIED BY THE LAW'S X(x_k)
+[canonical] z 0.0 k 3: points CLA3 9.0 (9.00) 1.198, CLA3 9.4 (9.40) 1.317, CLA4 R0 (9.49) 1.598, CLA2 9.4 (9.40) 1.250, CLA2 10.45 (10.45) 1.964
+    beta_0 +0.153 (jackknife +0.146 .. +0.177); resolved beta_A +0.250 (jk +0.177 .. +0.278); beta_B = beta_0 | R_res 0.810, r_E3 0.926 | beta_law (-dlog X(x_k)/dlog M_b) +0.171; beta_F rung 0 -0.019, D_ext level +0.079 -> CARRIED BY THE LAW'S X(x_k)
+[canonical] z 0.3 k 2: points CLA3 9.0 (9.00) 1.226, CLA3 9.4 (9.40) 1.458, CLA4 R0 (9.36) 1.399, CLA2 9.4 (9.40) 1.325, CLA2 10.45 (10.45) 1.968
+    beta_0 +0.141 (jackknife +0.138 .. +0.144); resolved beta_A +0.259 (jk +0.141 .. +0.282); beta_B = beta_0 | R_res 0.805, r_E3 0.878 | beta_law (-dlog X(x_k)/dlog M_b) +0.171; beta_F rung 0 -0.030, D_ext level +0.088 -> CARRIED BY THE LAW'S X(x_k)
+[canonical] z 0.3 k 3: points CLA3 9.0 (9.00) 1.271, CLA3 9.4 (9.40) 1.424, CLA4 R0 (9.36) 1.373, CLA2 9.4 (9.40) 1.356, CLA2 10.45 (10.45) 1.956
+    beta_0 +0.134 (jackknife +0.096 .. +0.141); resolved beta_A +0.263 (jk +0.096 .. +0.297); beta_B = beta_0 | R_res 0.775, r_E3 0.881 | beta_law (-dlog X(x_k)/dlog M_b) +0.172; beta_F rung 0 -0.039, D_ext level +0.091 -> CARRIED BY THE LAW'S X(x_k)
+[alt] z 0.0 k 2: points CLA3 9.0 (9.00) 1.064, CLA3 9.4 (9.40) 1.189, CLA4 R0 (9.49) 1.436, CLA2 9.4 (9.40) 1.099, CLA2 10.45 (10.45) 1.757
+    beta_0 +0.155 (jackknife +0.147 .. +0.184); resolved beta_A +0.237 (jk +0.184 .. +0.260); beta_B = beta_0 | R_res 0.847, r_E3 0.924 | beta_law (-dlog X(x_k)/dlog M_b) +0.170; beta_F rung 0 -0.016, D_ext level +0.067 -> CARRIED BY THE LAW'S X(x_k)
+[alt] z 0.0 k 3: points CLA3 9.0 (9.00) 1.087, CLA3 9.4 (9.40) 1.195, CLA4 R0 (9.49) 1.450, CLA2 9.4 (9.40) 1.135, CLA2 10.45 (10.45) 1.780
+    beta_0 +0.152 (jackknife +0.146 .. +0.177); resolved beta_A +0.249 (jk +0.177 .. +0.277); beta_B = beta_0 | R_res 0.809, r_E3 0.926 | beta_law (-dlog X(x_k)/dlog M_b) +0.171; beta_F rung 0 -0.019, D_ext level +0.079 -> CARRIED BY THE LAW'S X(x_k)
+[alt] z 0.3 k 2: points CLA3 9.0 (9.00) 1.113, CLA3 9.4 (9.40) 1.323, CLA4 R0 (9.36) 1.269, CLA2 9.4 (9.40) 1.202, CLA2 10.45 (10.45) 1.783
+    beta_0 +0.141 (jackknife +0.138 .. +0.143); resolved beta_A +0.258 (jk +0.140 .. +0.282); beta_B = beta_0 | R_res 0.805, r_E3 0.878 | beta_law (-dlog X(x_k)/dlog M_b) +0.171; beta_F rung 0 -0.030, D_ext level +0.088 -> CARRIED BY THE LAW'S X(x_k)
+[alt] z 0.3 k 3: points CLA3 9.0 (9.00) 1.153, CLA3 9.4 (9.40) 1.291, CLA4 R0 (9.36) 1.245, CLA2 9.4 (9.40) 1.230, CLA2 10.45 (10.45) 1.771
+    beta_0 +0.133 (jackknife +0.096 .. +0.141); resolved beta_A +0.262 (jk +0.096 .. +0.297); beta_B = beta_0 | R_res 0.775, r_E3 0.881 | beta_law (-dlog X(x_k)/dlog M_b) +0.171; beta_F rung 0 -0.039, D_ext level +0.091 -> CARRIED BY THE LAW'S X(x_k)
+
+=== Part 1: deficit dN = X(x_k)(1 - D) in M_b at the exact masses [D_gen, D_best, D_ext, D_ext2] ===
+[canonical] log M_b  9.00 z 0.0 k 2: R_k 31.1 kpc, x_k 25.51, demand X(x_k) 15.01 M_b | D 1.172 / 0.993 / 0.917 / 0.848 | dN -2.58 / +0.11 / +1.24 / +2.29 M_b | dlog g(R_k) -0.003 / -0.035 -> IN BAND (D_ext: IN BAND)
+[canonical] log M_b  9.40 z 0.0 k 2: R_k 42.4 kpc, x_k 21.90, demand X(x_k) 12.84 M_b | D 1.534 / 1.300 / 1.201 / 1.110 | dN -6.86 / -3.85 / -2.58 / -1.41 M_b | dlog g(R_k) +0.107 / +0.074 -> OVER (D_ext: IN BAND)
+[canonical] log M_b 10.45 z 0.0 k 2: R_k 95.0 kpc, x_k 14.66, demand X(x_k) 8.50 M_b | D 1.938 / 1.938 / 1.938 / 1.938 | dN -7.98 / -7.98 / -7.98 / -7.98 M_b | dlog g(R_k) +0.265 / +0.265 | bracket B (universal fall): D 1.642 / 1.517 / 1.402, dN -5.46 / -4.40 / -3.42
+[canonical] log M_b  9.00 z 0.0 k 3: R_k 24.4 kpc, x_k 19.99, demand X(x_k) 11.70 M_b | D 1.198 / 0.970 / 0.898 / 0.832 | dN -2.32 / +0.35 / +1.19 / +1.97 M_b | dlog g(R_k) -0.012 / -0.043 -> IN BAND (D_ext: IN BAND)
+[canonical] log M_b  9.40 z 0.0 k 3: R_k 33.2 kpc, x_k 17.18, demand X(x_k) 10.01 M_b | D 1.551 / 1.255 / 1.163 / 1.077 | dN -5.51 / -2.56 / -1.63 / -0.77 M_b | dlog g(R_k) +0.091 / +0.060 -> IN BAND (D_ext: IN BAND)
+[canonical] log M_b 10.45 z 0.0 k 3: R_k 74.6 kpc, x_k 11.51, demand X(x_k) 6.61 M_b | D 1.964 / 1.964 / 1.964 / 1.964 | dN -6.37 / -6.37 / -6.37 / -6.37 M_b | dlog g(R_k) +0.264 / +0.264 | bracket B (universal fall): D 1.590 / 1.473 / 1.364, dN -3.90 / -3.13 / -2.41
+[canonical] log M_b  9.00 z 0.3 k 2: R_k 25.3 kpc, x_k 20.72, demand X(x_k) 12.14 M_b | D 1.226 / 0.987 / 0.867 / 0.762 | dN -2.75 / +0.16 / +1.61 / +2.89 M_b | dlog g(R_k) -0.005 / -0.057 -> IN BAND (D_ext: IN BAND)
+[canonical] log M_b  9.40 z 0.3 k 2: R_k 34.4 kpc, x_k 17.80, demand X(x_k) 10.38 M_b | D 1.416 / 1.140 / 1.001 / 0.880 | dN -4.32 / -1.46 / -0.02 / +1.25 M_b | dlog g(R_k) +0.052 / +0.001 -> IN BAND (D_ext: IN BAND)
+[canonical] log M_b 10.45 z 0.3 k 2: R_k 77.2 kpc, x_k 11.92, demand X(x_k) 6.86 M_b | D 1.968 / 1.968 / 1.968 / 1.968 | dN -6.64 / -6.64 / -6.64 / -6.64 M_b | dlog g(R_k) +0.266 / +0.266 | bracket B (universal fall): D 1.584 / 1.391 / 1.222, dN -4.01 / -2.68 / -1.52
+[canonical] log M_b  9.00 z 0.3 k 3: R_k 19.8 kpc, x_k 16.20, demand X(x_k) 9.42 M_b | D 1.271 / 0.985 / 0.867 / 0.764 | dN -2.55 / +0.15 / +1.25 / +2.22 M_b | dlog g(R_k) -0.006 / -0.055 -> IN BAND (D_ext: IN BAND)
+[canonical] log M_b  9.40 z 0.3 k 3: R_k 26.9 kpc, x_k 13.92, demand X(x_k) 8.06 M_b | D 1.389 / 1.076 / 0.948 / 0.835 | dN -3.13 / -0.61 / +0.42 / +1.33 M_b | dlog g(R_k) +0.028 / -0.021 -> IN BAND (D_ext: IN BAND)
+[canonical] log M_b 10.45 z 0.3 k 3: R_k 60.5 kpc, x_k 9.34, demand X(x_k) 5.31 M_b | D 1.956 / 1.956 / 1.956 / 1.956 | dN -5.08 / -5.08 / -5.08 / -5.08 M_b | dlog g(R_k) +0.256 / +0.256 | bracket B (universal fall): D 1.515 / 1.335 / 1.176, dN -2.74 / -1.78 / -0.94
+[alt] log M_b  9.00 z 0.0 k 2: R_k 31.1 kpc, x_k 28.05, demand X(x_k) 16.53 M_b | D 1.064 / 0.901 / 0.833 / 0.770 | dN -1.06 / +1.63 / +2.76 / +3.81 M_b | dlog g(R_k) -0.042 / -0.074 -> IN BAND (D_ext: IN BAND)
+[alt] log M_b  9.40 z 0.0 k 2: R_k 42.4 kpc, x_k 24.08, demand X(x_k) 14.15 M_b | D 1.393 / 1.180 / 1.090 / 1.008 | dN -5.55 / -2.55 / -1.28 / -0.11 M_b | dlog g(R_k) +0.067 / +0.035 -> IN BAND (D_ext: IN BAND)
+[alt] log M_b 10.45 z 0.0 k 2: R_k 95.0 kpc, x_k 16.12, demand X(x_k) 9.37 M_b | D 1.757 / 1.757 / 1.757 / 1.757 | dN -7.10 / -7.10 / -7.10 / -7.10 M_b | dlog g(R_k) +0.226 / +0.226 | bracket B (universal fall): D 1.489 / 1.376 / 1.271, dN -4.58 / -3.52 / -2.54
+[alt] log M_b  9.00 z 0.0 k 3: R_k 24.4 kpc, x_k 21.98, demand X(x_k) 12.89 M_b | D 1.087 / 0.880 / 0.815 / 0.755 | dN -1.13 / +1.55 / +2.38 / +3.16 M_b | dlog g(R_k) -0.051 / -0.082 -> IN BAND (D_ext: IN BAND)
+[alt] log M_b  9.40 z 0.0 k 3: R_k 33.2 kpc, x_k 18.88, demand X(x_k) 11.03 M_b | D 1.407 / 1.139 / 1.055 / 0.977 | dN -4.49 / -1.53 / -0.60 / +0.25 M_b | dlog g(R_k) +0.052 / +0.021 -> IN BAND (D_ext: IN BAND)
+[alt] log M_b 10.45 z 0.0 k 3: R_k 74.5 kpc, x_k 12.65, demand X(x_k) 7.29 M_b | D 1.780 / 1.780 / 1.780 / 1.780 | dN -5.69 / -5.69 / -5.69 / -5.69 M_b | dlog g(R_k) +0.227 / +0.227 | bracket B (universal fall): D 1.441 / 1.334 / 1.236, dN -3.21 / -2.44 / -1.72
+[alt] log M_b  9.00 z 0.3 k 2: R_k 25.3 kpc, x_k 22.78, demand X(x_k) 13.37 M_b | D 1.113 / 0.896 / 0.787 / 0.691 | dN -1.51 / +1.39 / +2.85 / +4.13 M_b | dlog g(R_k) -0.044 / -0.096 -> IN BAND (D_ext: SHORT)
+[alt] log M_b  9.40 z 0.3 k 2: R_k 34.4 kpc, x_k 19.56, demand X(x_k) 11.44 M_b | D 1.285 / 1.035 / 0.909 / 0.798 | dN -3.26 / -0.40 / +1.05 / +2.31 M_b | dlog g(R_k) +0.014 / -0.038 -> IN BAND (D_ext: IN BAND)
+[alt] log M_b 10.45 z 0.3 k 2: R_k 77.2 kpc, x_k 13.10, demand X(x_k) 7.57 M_b | D 1.783 / 1.783 / 1.783 / 1.783 | dN -5.93 / -5.93 / -5.93 / -5.93 M_b | dlog g(R_k) +0.228 / +0.228 | bracket B (universal fall): D 1.436 / 1.261 / 1.107, dN -3.30 / -1.97 / -0.81
+[alt] log M_b  9.00 z 0.3 k 3: R_k 19.8 kpc, x_k 17.80, demand X(x_k) 10.39 M_b | D 1.153 / 0.893 / 0.787 / 0.693 | dN -1.59 / +1.11 / +2.22 / +3.19 M_b | dlog g(R_k) -0.045 / -0.094 -> IN BAND (D_ext: SHORT)
+[alt] log M_b  9.40 z 0.3 k 3: R_k 26.9 kpc, x_k 15.30, demand X(x_k) 8.89 M_b | D 1.259 / 0.976 / 0.859 / 0.757 | dN -2.31 / +0.22 / +1.25 / +2.16 M_b | dlog g(R_k) -0.010 / -0.059 -> IN BAND (D_ext: IN BAND)
+[alt] log M_b 10.45 z 0.3 k 3: R_k 60.5 kpc, x_k 10.26, demand X(x_k) 5.86 M_b | D 1.771 / 1.771 / 1.771 / 1.771 | dN -4.52 / -4.52 / -4.52 / -4.52 M_b | dlog g(R_k) +0.220 / +0.220 | bracket B (universal fall): D 1.372 / 1.208 / 1.064, dN -2.18 / -1.22 / -0.38
+
+spec cells (D_best word, D_ext word): can 9.0 z0.0 k2 IN BAND/IN BAND; can 9.4 z0.0 k2 OVER/IN BAND; can 9.0 z0.0 k3 IN BAND/IN BAND; can 9.4 z0.0 k3 IN BAND/IN BAND; can 9.0 z0.3 k2 IN BAND/IN BAND; can 9.4 z0.3 k2 IN BAND/IN BAND; can 9.0 z0.3 k3 IN BAND/IN BAND; can 9.4 z0.3 k3 IN BAND/IN BAND; alt 9.0 z0.0 k2 IN BAND/IN BAND; alt 9.4 z0.0 k2 IN BAND/IN BAND; alt 9.0 z0.0 k3 IN BAND/IN BAND; alt 9.4 z0.0 k3 IN BAND/IN BAND; alt 9.0 z0.3 k2 IN BAND/SHORT; alt 9.4 z0.3 k2 IN BAND/IN BAND; alt 9.0 z0.3 k3 IN BAND/SHORT; alt 9.4 z0.3 k3 IN BAND/IN BAND
+LANE SPEC WORD: NO DWARF DEFICIT  (9.0 all SHORT at D_best: {canonical: False, alt: False}; 9.4 all SHORT at D_ext: {canonical: False, alt: False})
+
+=== Part 2b: the missing piece's law dN(M_b)/M_b = X(x_k) - X_s F(M_b), F = 10^(a_F + beta_F (log M_b - 10)) (D_ext level, bracket A) ===
+[canonical] z 0.0 k 2: a_F -0.594 beta_F +0.067; dN = 0 at log M_b* 9.27; m_D = 1/D ~ M_b^-0.237 (0.670 at 10.0)
+      log M_b  8.00: X(x_k)  22.04, X_s F  11.11, D 0.504, dN/M_b +10.93 (jackknife +9.13 .. +12.00; resolution +7.85 .. +11.77)
+      log M_b  9.00: X(x_k)  15.01, X_s F  12.97, D 0.864, dN/M_b  +2.04 (jackknife +1.46 .. +2.67; resolution -1.56 .. +3.02)
+      log M_b  9.40: X(x_k)  12.84, X_s F  13.80, D 1.075, dN/M_b  -0.96 (jackknife -1.45 .. -0.56; resolution -4.79 .. +0.09)
+      log M_b 10.00: X(x_k)  10.15, X_s F  15.15, D 1.492, dN/M_b  -4.99 (jackknife -5.35 .. -3.80; resolution -9.19 .. -3.84)
+      log M_b 10.45: X(x_k)   8.50, X_s F  16.24, D 1.910, dN/M_b  -7.74 (jackknife -8.14 .. -5.69; resolution -12.24 .. -6.50)
+[canonical] z 0.0 k 3: a_F -0.705 beta_F +0.079; dN = 0 at log M_b* 9.32; m_D = 1/D ~ M_b^-0.250 (0.673 at 10.0)
+      log M_b  8.00: X(x_k)  17.17, X_s F   8.17, D 0.476, dN/M_b  +9.00 (jackknife +7.13 .. +9.94; resolution +6.28 .. +9.60)
+      log M_b  9.00: X(x_k)  11.70, X_s F   9.79, D 0.837, dN/M_b  +1.91 (jackknife +1.45 .. +2.48; resolution -1.35 .. +2.63)
+      log M_b  9.40: X(x_k)  10.01, X_s F  10.52, D 1.051, dN/M_b  -0.51 (jackknife -0.85 .. -0.15; resolution -4.02 .. +0.27)
+      log M_b 10.00: X(x_k)   7.90, X_s F  11.73, D 1.484, dN/M_b  -3.82 (jackknife -4.07 .. -2.57; resolution -7.74 .. -2.96)
+      log M_b 10.45: X(x_k)   6.61, X_s F  12.73, D 1.925, dN/M_b  -6.11 (jackknife -6.50 .. -3.96; resolution -10.36 .. -5.18)
+[canonical] z 0.3 k 2: a_F -0.695 beta_F +0.088; dN = 0 at log M_b* 9.36; m_D = 1/D ~ M_b^-0.258 (0.682 at 10.0)
+      log M_b  8.00: X(x_k)  17.81, X_s F   8.02, D 0.450, dN/M_b  +9.79 (jackknife +6.57 .. +10.60; resolution +6.47 .. +10.77)
+      log M_b  9.00: X(x_k)  12.14, X_s F   9.82, D 0.809, dN/M_b  +2.32 (jackknife +1.60 .. +2.82; resolution -1.74 .. +3.52)
+      log M_b  9.40: X(x_k)  10.38, X_s F  10.64, D 1.025, dN/M_b  -0.26 (jackknife -0.52 .. +0.12; resolution -4.66 .. +1.04)
+      log M_b 10.00: X(x_k)   8.20, X_s F  12.01, D 1.465, dN/M_b  -3.81 (jackknife -4.02 .. -1.67; resolution -8.78 .. -2.35)
+      log M_b 10.45: X(x_k)   6.86, X_s F  13.15, D 1.917, dN/M_b  -6.29 (jackknife -6.63 .. -2.73; resolution -11.74 .. -4.69)
+[canonical] z 0.3 k 3: a_F -0.815 beta_F +0.091; dN = 0 at log M_b* 9.41; m_D = 1/D ~ M_b^-0.263 (0.697 at 10.0)
+      log M_b  8.00: X(x_k)  13.81, X_s F   6.00, D 0.434, dN/M_b  +7.81 (jackknife +4.13 .. +8.66; resolution +5.02 .. +8.52)
+      log M_b  9.00: X(x_k)   9.42, X_s F   7.39, D 0.784, dN/M_b  +2.03 (jackknife +1.25 .. +2.57; resolution -1.40 .. +2.91)
+      log M_b  9.40: X(x_k)   8.06, X_s F   8.04, D 0.997, dN/M_b  +0.02 (jackknife -0.14 .. +0.42; resolution -3.71 .. +0.98)
+      log M_b 10.00: X(x_k)   6.36, X_s F   9.11, D 1.433, dN/M_b  -2.75 (jackknife -2.88 .. -0.55; resolution -6.99 .. -1.67)
+      log M_b 10.45: X(x_k)   5.31, X_s F  10.01, D 1.885, dN/M_b  -4.70 (jackknife -5.07 .. -1.09; resolution -9.35 .. -3.51)
+[alt] z 0.0 k 2: a_F -0.594 beta_F +0.067; dN = 0 at log M_b* 9.45; m_D = 1/D ~ M_b^-0.237 (0.739 at 10.0)
+      log M_b  8.00: X(x_k)  24.26, X_s F  11.12, D 0.458, dN/M_b +13.14 (jackknife +11.35 .. +14.22; resolution +10.06 .. +13.99)
+      log M_b  9.00: X(x_k)  16.53, X_s F  12.98, D 0.785, dN/M_b  +3.56 (jackknife +2.98 .. +4.19; resolution -0.04 .. +4.54)
+      log M_b  9.40: X(x_k)  14.15, X_s F  13.80, D 0.976, dN/M_b  +0.35 (jackknife -0.15 .. +0.75; resolution -3.48 .. +1.39)
+      log M_b 10.00: X(x_k)  11.19, X_s F  15.14, D 1.353, dN/M_b  -3.95 (jackknife -4.31 .. -2.76; resolution -8.15 .. -2.81)
+      log M_b 10.45: X(x_k)   9.37, X_s F  16.23, D 1.732, dN/M_b  -6.86 (jackknife -7.26 .. -4.82; resolution -11.36 .. -5.63)
+[alt] z 0.0 k 3: a_F -0.705 beta_F +0.079; dN = 0 at log M_b* 9.49; m_D = 1/D ~ M_b^-0.249 (0.743 at 10.0)
+      log M_b  8.00: X(x_k)  18.90, X_s F   8.16, D 0.432, dN/M_b +10.74 (jackknife +8.87 .. +11.68; resolution +8.01 .. +11.34)
+      log M_b  9.00: X(x_k)  12.89, X_s F   9.78, D 0.759, dN/M_b  +3.11 (jackknife +2.64 .. +3.68; resolution -0.16 .. +3.83)
+      log M_b  9.40: X(x_k)  11.03, X_s F  10.52, D 0.953, dN/M_b  +0.51 (jackknife +0.17 .. +0.88; resolution -3.00 .. +1.29)
+      log M_b 10.00: X(x_k)   8.72, X_s F  11.73, D 1.345, dN/M_b  -3.01 (jackknife -3.26 .. -1.75; resolution -6.93 .. -2.14)
+      log M_b 10.45: X(x_k)   7.29, X_s F  12.72, D 1.744, dN/M_b  -5.43 (jackknife -5.81 .. -3.27; resolution -9.68 .. -4.49)
+[alt] z 0.3 k 2: a_F -0.695 beta_F +0.088; dN = 0 at log M_b* 9.53; m_D = 1/D ~ M_b^-0.258 (0.753 at 10.0)
+      log M_b  8.00: X(x_k)  19.61, X_s F   8.02, D 0.409, dN/M_b +11.59 (jackknife +8.37 .. +12.40; resolution +8.27 .. +12.57)
+      log M_b  9.00: X(x_k)  13.37, X_s F   9.81, D 0.734, dN/M_b  +3.56 (jackknife +2.84 .. +4.06; resolution -0.51 .. +4.75)
+      log M_b  9.40: X(x_k)  11.44, X_s F  10.64, D 0.930, dN/M_b  +0.80 (jackknife +0.54 .. +1.18; resolution -3.60 .. +2.10)
+      log M_b 10.00: X(x_k)   9.04, X_s F  12.01, D 1.328, dN/M_b  -2.97 (jackknife -3.17 .. -0.83; resolution -7.94 .. -1.50)
+      log M_b 10.45: X(x_k)   7.57, X_s F  13.15, D 1.737, dN/M_b  -5.58 (jackknife -5.92 .. -2.02; resolution -11.03 .. -3.98)
+[alt] z 0.3 k 3: a_F -0.815 beta_F +0.091; dN = 0 at log M_b* 9.58; m_D = 1/D ~ M_b^-0.262 (0.770 at 10.0)
+      log M_b  8.00: X(x_k)  15.21, X_s F   5.99, D 0.394, dN/M_b  +9.22 (jackknife +5.54 .. +10.07; resolution +6.43 .. +9.93)
+      log M_b  9.00: X(x_k)  10.39, X_s F   7.39, D 0.711, dN/M_b  +3.00 (jackknife +2.22 .. +3.54; resolution -0.44 .. +3.88)
+      log M_b  9.40: X(x_k)   8.89, X_s F   8.03, D 0.904, dN/M_b  +0.86 (jackknife +0.69 .. +1.25; resolution -2.88 .. +1.81)
+      log M_b 10.00: X(x_k)   7.01, X_s F   9.10, D 1.298, dN/M_b  -2.09 (jackknife -2.22 .. +0.12; resolution -6.33 .. -1.01)
+      log M_b 10.45: X(x_k)   5.86, X_s F  10.00, D 1.706, dN/M_b  -4.14 (jackknife -4.51 .. -0.53; resolution -8.80 .. -2.95)
+[canonical] row R_k ~ M_b^p, p (k 2, 3, z 0, 9.0 -> 10.45) = 0.334, 0.335  (halo r_ta ~ M^0.333; r_M ~ M^0.5)
+[alt] row R_k ~ M_b^p, p (k 2, 3, z 0, 9.0 -> 10.45) = 0.334, 0.334  (halo r_ta ~ M^0.333; r_M ~ M^0.5)
+
+=== Part 1b: radius range (medians over runs; dN at D_ext of the run's own D: D_run x r_E3) ===
+[CLA4 N2b 9.4] [canonical] z 0.0 k 2 (n 6): dN -3.18 M_b; shell [R_k, R_zv] holds A_zv 21.19 (k-crossed 15.25); [R_k, r_ta] A_ta 42.73 (crossed 20.18) | phi_zv -0.19, chi_zv -0.23, phi_ta -0.07, chi_ta -0.17 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 0.698 (4 runs inside 2 r_conv), R_k/2 1.175, R_k 1.369, R_zv 1.049 (law inside R_zv 35.5 M_b vs X_s 59.49; R_zv/R_k 2.83) | E_sink ~ dN ln(r_src/R_k) -1.87 M_b v_f^2 | dlog g at R_k/4 -0.117, R_k/2 +0.056 (run's own D, no r_E3)
+[CLA4 N2b 9.4] [canonical] z 0.0 k 3 (n 6): dN -2.61 M_b; shell [R_k, R_zv] holds A_zv 25.32 (k-crossed 14.78); [R_k, r_ta] A_ta 46.32 (crossed 17.79) | phi_zv -0.10, chi_zv -0.16, phi_ta -0.06, chi_ta -0.13 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 0.538 (5 runs inside 2 r_conv), R_k/2 1.018, R_k 1.382, R_zv 1.049 (law inside R_zv 35.5 M_b vs X_s 59.49; R_zv/R_k 3.60) | E_sink ~ dN ln(r_src/R_k) -1.97 M_b v_f^2 | dlog g at R_k/4 -0.171, R_k/2 +0.000 (run's own D, no r_E3)
+[CLA4 N2b 9.4] [canonical] z 0.3 k 2 (n 6): dN 0.66 M_b; shell [R_k, R_zv] holds A_zv 21.82 (k-crossed 16.85); [R_k, r_ta] A_ta 48.47 (crossed 19.37) | phi_zv 0.03, chi_zv 0.04, phi_ta 0.01, chi_ta 0.03 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 0.433 (4 runs inside 2 r_conv), R_k/2 0.814, R_k 1.067, R_zv 1.034 (law inside R_zv 31.2 M_b vs X_s 59.49; R_zv/R_k 3.02) | E_sink ~ dN ln(r_src/R_k) 0.42 M_b v_f^2 | dlog g at R_k/4 -0.221, R_k/2 -0.074 (run's own D, no r_E3)
+[CLA4 N2b 9.4] [canonical] z 0.3 k 3 (n 6): dN 0.86 M_b; shell [R_k, R_zv] holds A_zv 25.08 (k-crossed 15.79); [R_k, r_ta] A_ta 51.32 (crossed 17.84) | phi_zv 0.05, chi_zv 0.07, phi_ta 0.02, chi_ta 0.06 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 0.347 (6 runs inside 2 r_conv), R_k/2 0.663, R_k 1.015, R_zv 1.034 (law inside R_zv 31.2 M_b vs X_s 59.49; R_zv/R_k 3.86) | E_sink ~ dN ln(r_src/R_k) 0.67 M_b v_f^2 | dlog g at R_k/4 -0.244, R_k/2 -0.136 (run's own D, no r_E3)
+[CLA4 N2b 9.4] [alt] z 0.0 k 2 (n 6): dN -1.93 M_b; shell [R_k, R_zv] holds A_zv 21.19 (k-crossed 15.25); [R_k, r_ta] A_ta 42.73 (crossed 20.18) | phi_zv -0.12, chi_zv -0.16, phi_ta -0.05, chi_ta -0.12 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 0.630 (4 runs inside 2 r_conv), R_k/2 1.064, R_k 1.243, R_zv 0.954 (law inside R_zv 39.1 M_b vs X_s 59.49; R_zv/R_k 2.83) | E_sink ~ dN ln(r_src/R_k) -1.14 M_b v_f^2 | dlog g at R_k/4 -0.151, R_k/2 +0.019 (run's own D, no r_E3)
+[CLA4 N2b 9.4] [alt] z 0.0 k 3 (n 6): dN -1.63 M_b; shell [R_k, R_zv] holds A_zv 25.32 (k-crossed 14.78); [R_k, r_ta] A_ta 46.32 (crossed 17.79) | phi_zv -0.07, chi_zv -0.11, phi_ta -0.04, chi_ta -0.09 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 0.484 (5 runs inside 2 r_conv), R_k/2 0.921, R_k 1.253, R_zv 0.954 (law inside R_zv 39.1 M_b vs X_s 59.49; R_zv/R_k 3.60) | E_sink ~ dN ln(r_src/R_k) -1.24 M_b v_f^2 | dlog g at R_k/4 -0.204, R_k/2 -0.036 (run's own D, no r_E3)
+[CLA4 N2b 9.4] [alt] z 0.3 k 2 (n 6): dN 1.72 M_b; shell [R_k, R_zv] holds A_zv 21.82 (k-crossed 16.85); [R_k, r_ta] A_ta 48.47 (crossed 19.37) | phi_zv 0.08, chi_zv 0.10, phi_ta 0.04, chi_ta 0.08 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 0.390 (4 runs inside 2 r_conv), R_k/2 0.737, R_k 0.968, R_zv 0.940 (law inside R_zv 34.3 M_b vs X_s 59.49; R_zv/R_k 3.02) | E_sink ~ dN ln(r_src/R_k) 1.08 M_b v_f^2 | dlog g at R_k/4 -0.254, R_k/2 -0.110 (run's own D, no r_E3)
+[CLA4 N2b 9.4] [alt] z 0.3 k 3 (n 6): dN 1.69 M_b; shell [R_k, R_zv] holds A_zv 25.08 (k-crossed 15.79); [R_k, r_ta] A_ta 51.32 (crossed 17.84) | phi_zv 0.08, chi_zv 0.13, phi_ta 0.03, chi_ta 0.11 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 0.312 (6 runs inside 2 r_conv), R_k/2 0.599, R_k 0.921, R_zv 0.940 (law inside R_zv 34.3 M_b vs X_s 59.49; R_zv/R_k 3.86) | E_sink ~ dN ln(r_src/R_k) 1.31 M_b v_f^2 | dlog g at R_k/4 -0.274, R_k/2 -0.171 (run's own D, no r_E3)
+[CLA3 R0 9.0 (flagged)] [canonical] z 0.0 k 2 (n 8): dN -0.78 M_b; shell [R_k, R_zv] holds A_zv 17.72 (k-crossed 11.20); [R_k, r_ta] A_ta 41.06 (crossed 13.96) | phi_zv -0.04, chi_zv -0.06, phi_ta -0.02, chi_ta -0.05 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 1.125 (8 runs inside 2 r_conv), R_k/2 1.114, R_k 1.147, R_zv 0.829 (law inside R_zv 42.3 M_b vs X_s 59.49; R_zv/R_k 2.83) | E_sink ~ dN ln(r_src/R_k) -0.42 M_b v_f^2 | dlog g at R_k/4 +0.041, R_k/2 +0.041 (run's own D, no r_E3)
+[CLA3 R0 9.0 (flagged)] [canonical] z 0.0 k 3 (n 8): dN -0.70 M_b; shell [R_k, R_zv] holds A_zv 21.52 (k-crossed 9.97); [R_k, r_ta] A_ta 45.76 (crossed 10.58) | phi_zv -0.04, chi_zv -0.07, phi_ta -0.02, chi_ta -0.06 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 1.163 (8 runs inside 2 r_conv), R_k/2 1.107, R_k 1.148, R_zv 0.829 (law inside R_zv 42.3 M_b vs X_s 59.49; R_zv/R_k 3.61) | E_sink ~ dN ln(r_src/R_k) -0.50 M_b v_f^2 | dlog g at R_k/4 +0.049, R_k/2 +0.038 (run's own D, no r_E3)
+[CLA3 R0 9.0 (flagged)] [canonical] z 0.3 k 2 (n 8): dN 1.03 M_b; shell [R_k, R_zv] holds A_zv 19.67 (k-crossed 11.09); [R_k, r_ta] A_ta 45.59 (crossed 13.52) | phi_zv 0.08, chi_zv 0.11, phi_ta 0.02, chi_ta 0.08 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 1.021 (8 runs inside 2 r_conv), R_k/2 1.106, R_k 1.044, R_zv 0.841 (law inside R_zv 38.6 M_b vs X_s 59.49; R_zv/R_k 3.03) | E_sink ~ dN ln(r_src/R_k) 0.70 M_b v_f^2 | dlog g at R_k/4 +0.005, R_k/2 +0.037 (run's own D, no r_E3)
+[CLA3 R0 9.0 (flagged)] [canonical] z 0.3 k 3 (n 8): dN 0.57 M_b; shell [R_k, R_zv] holds A_zv 22.96 (k-crossed 9.77); [R_k, r_ta] A_ta 48.67 (crossed 10.49) | phi_zv 0.05, chi_zv 0.10, phi_ta 0.01, chi_ta 0.05 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 1.019 (8 runs inside 2 r_conv), R_k/2 1.076, R_k 1.067, R_zv 0.841 (law inside R_zv 38.6 M_b vs X_s 59.49; R_zv/R_k 3.87) | E_sink ~ dN ln(r_src/R_k) 0.49 M_b v_f^2 | dlog g at R_k/4 +0.003, R_k/2 +0.027 (run's own D, no r_E3)
+[CLA3 R0 9.0 (flagged)] [alt] z 0.0 k 2 (n 8): dN 0.86 M_b; shell [R_k, R_zv] holds A_zv 17.72 (k-crossed 11.20); [R_k, r_ta] A_ta 41.06 (crossed 13.96) | phi_zv 0.04, chi_zv 0.06, phi_ta 0.02, chi_ta 0.06 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 1.017 (8 runs inside 2 r_conv), R_k/2 1.010, R_k 1.042, R_zv 0.753 (law inside R_zv 46.5 M_b vs X_s 59.49; R_zv/R_k 2.83) | E_sink ~ dN ln(r_src/R_k) 0.46 M_b v_f^2 | dlog g at R_k/4 +0.006, R_k/2 +0.004 (run's own D, no r_E3)
+[CLA3 R0 9.0 (flagged)] [alt] z 0.0 k 3 (n 8): dN 0.51 M_b; shell [R_k, R_zv] holds A_zv 21.51 (k-crossed 9.97); [R_k, r_ta] A_ta 45.76 (crossed 10.58) | phi_zv 0.03, chi_zv 0.06, phi_ta 0.01, chi_ta 0.05 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 1.048 (8 runs inside 2 r_conv), R_k/2 1.003, R_k 1.042, R_zv 0.753 (law inside R_zv 46.5 M_b vs X_s 59.49; R_zv/R_k 3.61) | E_sink ~ dN ln(r_src/R_k) 0.37 M_b v_f^2 | dlog g at R_k/4 +0.016, R_k/2 +0.001 (run's own D, no r_E3)
+[CLA3 R0 9.0 (flagged)] [alt] z 0.3 k 2 (n 8): dN 2.29 M_b; shell [R_k, R_zv] holds A_zv 19.67 (k-crossed 11.09); [R_k, r_ta] A_ta 45.60 (crossed 13.52) | phi_zv 0.14, chi_zv 0.21, phi_ta 0.05, chi_ta 0.16 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 0.921 (8 runs inside 2 r_conv), R_k/2 1.002, R_k 0.947, R_zv 0.765 (law inside R_zv 42.5 M_b vs X_s 59.49; R_zv/R_k 3.03) | E_sink ~ dN ln(r_src/R_k) 1.51 M_b v_f^2 | dlog g at R_k/4 -0.029, R_k/2 -0.000 (run's own D, no r_E3)
+[CLA3 R0 9.0 (flagged)] [alt] z 0.3 k 3 (n 8): dN 1.56 M_b; shell [R_k, R_zv] holds A_zv 22.96 (k-crossed 9.77); [R_k, r_ta] A_ta 48.67 (crossed 10.50) | phi_zv 0.10, chi_zv 0.18, phi_ta 0.03, chi_ta 0.14 -> IN THE SHELL, CROSSED
+      D(r) at R_k/4 0.917 (8 runs inside 2 r_conv), R_k/2 0.974, R_k 0.969, R_zv 0.765 (law inside R_zv 42.5 M_b vs X_s 59.49; R_zv/R_k 3.88) | E_sink ~ dN ln(r_src/R_k) 1.29 M_b v_f^2 | dlog g at R_k/4 -0.030, R_k/2 -0.010 (run's own D, no r_E3)
+
+=== Part 3 numbers ===
+[canonical] z 0.0 k 2 (N2b, D_ext level): (c) NFW c_ta 33.9; q = c_req/c for D 1: 0.66, for 0.794: 0.46 (runs 0.25-0.78)
+      (d) retention m for D 1 / 0.794: halo-tied 1.00 / 1.00 (F_b 0.0909 / 0.0909); M_b-tied 1.00 / 1.00 (F_b 0.0909 / 0.0909); dlog g/dlog m 0.619 / 0.584 -> sigma(log F_b) <= 0.087 / 0.092 dex
+[canonical] z 0.0 k 3 (N2b, D_ext level): (c) NFW c_ta 33.1; q = c_req/c for D 1: 0.70, for 0.794: 0.51 (runs 0.36-0.88)
+      (d) retention m for D 1 / 0.794: halo-tied 1.00 / 1.00 (F_b 0.0909 / 0.0909); M_b-tied 1.00 / 1.00 (F_b 0.0909 / 0.0909); dlog g/dlog m 0.607 / 0.640 -> sigma(log F_b) <= 0.089 / 0.084 dex
+[canonical] z 0.3 k 2 (N2b, D_ext level): (c) NFW c_ta 16.7; q = c_req/c for D 1: 1.11, for 0.794: 0.79 (runs 0.30-1.19)
+      (d) retention m for D 1 / 0.794: halo-tied 1.11 / 1.00 (F_b 0.0821 / 0.0909); M_b-tied 1.13 / 1.00 (F_b 0.0801 / 0.0909); dlog g/dlog m 0.603 / 0.496 -> sigma(log F_b) <= 0.090 / 0.109 dex
+[canonical] z 0.3 k 3 (N2b, D_ext level): (c) NFW c_ta 16.5; q = c_req/c for D 1: 1.16, for 0.794: 0.86 (runs 0.38-1.23)
+      (d) retention m for D 1 / 0.794: halo-tied 1.19 / 1.00 (F_b 0.0767 / 0.0909); M_b-tied 1.21 / 1.00 (F_b 0.0749 / 0.0909); dlog g/dlog m 0.588 / 0.506 -> sigma(log F_b) <= 0.092 / 0.107 dex
+[alt] z 0.0 k 2 (N2b, D_ext level): (c) NFW c_ta 33.9; q = c_req/c for D 1: 0.78, for 0.794: 0.53 (runs 0.29-0.91)
+      (d) retention m for D 1 / 0.794: halo-tied 1.00 / 1.00 (F_b 0.0909 / 0.0909); M_b-tied 1.00 / 1.00 (F_b 0.0909 / 0.0909); dlog g/dlog m 0.621 / 0.595 -> sigma(log F_b) <= 0.087 / 0.091 dex
+[alt] z 0.0 k 3 (N2b, D_ext level): (c) NFW c_ta 33.1; q = c_req/c for D 1: 0.81, for 0.794: 0.58 (runs 0.41-1.01)
+      (d) retention m for D 1 / 0.794: halo-tied 1.00 / 1.00 (F_b 0.0909 / 0.0909); M_b-tied 1.00 / 1.00 (F_b 0.0909 / 0.0909); dlog g/dlog m 0.611 / 0.623 -> sigma(log F_b) <= 0.088 / 0.087 dex
+[alt] z 0.3 k 2 (N2b, D_ext level): (c) NFW c_ta 16.7; q = c_req/c for D 1: 1.29, for 0.794: 0.91 (runs 0.34-1.38)
+      (d) retention m for D 1 / 0.794: halo-tied 1.28 / 1.00 (F_b 0.0708 / 0.0909); M_b-tied 1.35 / 1.00 (F_b 0.0675 / 0.0909); dlog g/dlog m 0.611 / 0.568 -> sigma(log F_b) <= 0.088 / 0.095 dex
+[alt] z 0.3 k 3 (N2b, D_ext level): (c) NFW c_ta 16.5; q = c_req/c for D 1: 1.33, for 0.794: 0.98 (runs 0.43-1.41)
+      (d) retention m for D 1 / 0.794: halo-tied 1.38 / 1.00 (F_b 0.0661 / 0.0909); M_b-tied 1.44 / 1.00 (F_b 0.0631 / 0.0909); dlog g/dlog m 0.598 / 0.492 -> sigma(log F_b) <= 0.090 / 0.110 dex
+[canonical] 9.0 (CLA3 rung 0 x R_res x r_E3, flagged) z 0.0 k 2: retention m(D 1) halo-tied 1.18 (F_b 0.0773); concentration q(0.794) 0.82
+[canonical] 9.0 (CLA3 rung 0 x R_res x r_E3, flagged) z 0.0 k 3: retention m(D 1) halo-tied 1.26 (F_b 0.0723); concentration q(0.794) 0.89
+[canonical] 9.0 (CLA3 rung 0 x R_res x r_E3, flagged) z 0.3 k 2: retention m(D 1) halo-tied 1.69 (F_b 0.0538); concentration q(0.794) 1.17
+[canonical] 9.0 (CLA3 rung 0 x R_res x r_E3, flagged) z 0.3 k 3: retention m(D 1) halo-tied 1.72 (F_b 0.0529); concentration q(0.794) 1.16
+[alt] 9.0 (CLA3 rung 0 x R_res x r_E3, flagged) z 0.0 k 2: retention m(D 1) halo-tied 1.36 (F_b 0.0668); concentration q(0.794) 0.97
+[alt] 9.0 (CLA3 rung 0 x R_res x r_E3, flagged) z 0.0 k 3: retention m(D 1) halo-tied 1.46 (F_b 0.0624); concentration q(0.794) 1.03
+[alt] 9.0 (CLA3 rung 0 x R_res x r_E3, flagged) z 0.3 k 2: retention m(D 1) halo-tied 1.96 (F_b 0.0464); concentration q(0.794) 1.36
+[alt] 9.0 (CLA3 rung 0 x R_res x r_E3, flagged) z 0.3 k 3: retention m(D 1) halo-tied 1.99 (F_b 0.0457); concentration q(0.794) 1.33
+
+[canonical] (e1) 9.4 z 0.0 D_best for k 1 / 2 / 3: 1.268 / 1.300 / 1.255; max 1.300 vs 0.794
+[canonical] (e1) 9.4 z 0.3 D_best for k 1 / 2 / 3: 1.195 / 1.140 / 1.077; max 1.195 vs 0.794
+[alt] (e1) 9.4 z 0.0 D_best for k 1 / 2 / 3: 1.152 / 1.180 / 1.138; max 1.180 vs 0.794
+[alt] (e1) 9.4 z 0.3 D_best for k 1 / 2 / 3: 1.085 / 1.035 / 0.976; max 1.085 vs 0.794
+[canonical] (e1) 9.0 z 0.0 D_best for k 1 / 2 / 3 (k 2 value x CLA3 run ratio D_k/D_2, flagged): 0.926 / 0.993 / 1.005; max 1.005 vs 0.794
+[canonical] (e1) 9.0 z 0.3 D_best for k 1 / 2 / 3 (k 2 value x CLA3 run ratio D_k/D_2, flagged): 0.928 / 0.987 / 1.001; max 1.001 vs 0.794
+[alt] (e1) 9.0 z 0.0 D_best for k 1 / 2 / 3 (k 2 value x CLA3 run ratio D_k/D_2, flagged): 0.842 / 0.901 / 0.912; max 0.912 vs 0.794
+[alt] (e1) 9.0 z 0.3 D_best for k 1 / 2 / 3 (k 2 value x CLA3 run ratio D_k/D_2, flagged): 0.843 / 0.896 / 0.908; max 0.908 vs 0.794
+[canonical] (f4) D_best 9.4 k 2: z 0 1.300, z 0.3 1.140; 9.0: z 0 0.993, z 0.3 0.987
+[alt] (f4) D_best 9.4 k 2: z 0 1.180, z 0.3 1.035; 9.0: z 0 0.901, z 0.3 0.896
+[canonical] (f3) D_gen (rung 0) at 9.0 z 0 k 2 / k 3: 1.172 / 1.198 (line 0.794)
+[alt] (f3) D_gen (rung 0) at 9.0 z 0 k 2 / k 3: 1.064 / 1.087 (line 0.794)
+Adopts nothing. kappa = 1/2 FITTED; not theory closed.
