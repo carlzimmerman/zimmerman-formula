@@ -1,0 +1,56 @@
+../../closure_2026_11_20/NED3_native_layout_audit/NED3_MUTATE.lean:18:30: error: linarith failed to find a contradiction
+case mp
+v line g : ℝ
+hl : 0 < line
+hg : 0 < g
+h : g * line ≤ v * g
+a✝ : line < v
+⊢ False
+failed
+../../closure_2026_11_20/NED3_native_layout_audit/NED3_MUTATE.lean:18:30: error: linarith failed to find a contradiction
+case mpr
+v line g : ℝ
+hl : 0 < line
+hg : 0 < g
+h : v ≤ line
+a✝ : v * g < g * line
+⊢ False
+failed
+../../closure_2026_11_20/NED3_native_layout_audit/NED3_MUTATE.lean:27:4: error: linarith failed to find a contradiction
+case left
+n : ℕ
+w x : Fin n → ℝ
+hw : ∀ (i : Fin n), 0 ≤ w i
+hpos : 0 < ∑ i, w i
+lo hi : ℝ
+hlo : ∀ (i : Fin n), lo ≤ x i
+hhi : ∀ (i : Fin n), x i ≤ hi
+i : Fin n
+a✝¹ : i ∈ Finset.univ
+a✝ : w i * x i < w i * hi
+⊢ False
+failed
+../../closure_2026_11_20/NED3_native_layout_audit/NED3_MUTATE.lean:34:55: error: unsolved goals
+rho m D : ℝ
+hr : 0 < rho
+hm : 0 < m
+hD : 0 < D
+⊢ D ^ 2 = m ^ 2
+../../closure_2026_11_20/NED3_native_layout_audit/NED3_MUTATE.lean:39:51: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.62 / D ≤ ?m.61
+in the target expression
+  c * (m0 * a) ≤ db * D ↔ c * m0 * a * D ≤ db
+
+c db D m0 a : ℝ
+hD : 0 < D
+hm : 0 < m0
+ha : 0 < a
+⊢ c * (m0 * a) ≤ db * D ↔ c * m0 * a * D ≤ db
+../../closure_2026_11_20/NED3_native_layout_audit/NED3_MUTATE.lean:45:8: error: Function expected at
+  hk
+but this term has type
+  Fin n
+
+Note: Expected a function because this term is being applied to the argument
+  f
+exit 1

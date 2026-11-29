@@ -1,0 +1,591 @@
+NED2 report. kappa = 1/2 FITTED; not theory closed. Adopts nothing.
+formulas 23806; overall {'FAILS': 5128, 'PARTIAL': 1855, 'S4': 15536, 'ILL-DEFINED': 1157, 'SURVIVOR PENDING AUDIT': 130}; configurations {'canonical': 51408470, 'alt': 51409488}
+by origin {'arity1': {'FAILS': 148, 'PARTIAL': 22, 'S4': 136}, 'arity2': {'FAILS': 3312, 'ILL-DEFINED': 450, 'PARTIAL': 666, 'S4': 6300, 'SURVIVOR PENDING AUDIT': 72}, 'arity3_draw': {'S4': 9100, 'FAILS': 1666, 'PARTIAL': 445, 'ILL-DEFINED': 707, 'SURVIVOR PENDING AUDIT': 57}, 'crossover': {'PARTIAL': 722, 'SURVIVOR PENDING AUDIT': 1, 'FAILS': 2}}
+
+open (not section-4) formulas: 8270
+first failing gate, canonical:              ILL 1157, W1g 1, H1 3253, H2 227, H4 108, H5 16, H6 32, H7/H9 1199, H8rc 156, H12 131, none 1990
+  the same with the REF-LAYOUT rows off: ILL 1157, W1g 1, H1 3253, H2 227, H4 108, H5 16, H6 32, H12 386, none 3090
+first failing gate, alt:              ILL 1157, W1g 1, H1 3254, H2 226, H4 108, H5 19, H6 29, H7/H9 1204, H8rc 155, H12 131, none 1986
+  the same with the REF-LAYOUT rows off: ILL 1157, W1g 1, H1 3254, H2 226, H4 108, H5 19, H6 30, H12 386, none 3089
+formulas whose first failing gate differs between the footings: 13
+
+=== kill map: family x first failing gate (canonical; alt in brackets where it differs) ===
+No+              n   17 | H7/H9 17  {REF off: none 17} | {'FAILS': 17}
+No-              n   17 | H1 17 | {'FAILS': 17}
+Pi+              n   17 | W1g 1, H12 11, none 5 | {'FAILS': 12, 'PARTIAL': 5}
+Pi-              n   17 | H1 17 | {'FAILS': 17}
+db+              n   17 | H1 5, H2 3, H7/H9 9  {REF off: H1 5, H2 3, none 9} | {'FAILS': 17}
+db-              n   17 | H1 17 | {'FAILS': 17}
+rb+              n   17 | H1 17 | {'FAILS': 17}
+rb-              n   17 | H1 3, H4 5, H6 9 | {'FAILS': 17}
+ts+              n   22 | none 22 | {'PARTIAL': 22}
+ts-              n   17 | H1 17 | {'FAILS': 17}
+No+ eps+         n   75 | H7/H9 73, none 2  [alt: H7/H9 75]  {REF off: none 75} | {'FAILS': 75}
+No+ eps-         n   75 | H7/H9 75  {REF off: none 75} | {'FAILS': 75}
+No- eps+         n   75 | H1 75 | {'FAILS': 75}
+No- eps-         n   75 | H1 75 | {'FAILS': 75}
+Pi+ No+          n   75 | H7/H9 75  {REF off: H12 20, none 55} | {'FAILS': 75}
+Pi+ No-          n   75 | ILL 75 | {'ILL': 75}
+Pi+ db+          n   75 | H7/H9 75  {REF off: H12 32, none 43} | {'FAILS': 75}
+Pi+ db-          n   75 | H7/H9 75  {REF off: H12 32, none 43} | {'FAILS': 75}
+Pi+ eps+         n   75 | H12 32, none 43 | {'FAILS': 32, 'PARTIAL': 43}
+Pi+ eps-         n   75 | H12 32, none 43 | {'FAILS': 32, 'PARTIAL': 43}
+Pi+ rb+          n   75 | H7/H9 75  {REF off: H12 32, none 43} | {'FAILS': 75}
+Pi+ rb-          n   75 | H7/H9 29, H8rc 46  {REF off: H12 31, none 44} | {'FAILS': 75}
+Pi+ ts+          n   80 | H12 20, none 60 | {'FAILS': 20, 'PARTIAL': 60}
+Pi+ ts-          n   75 | ILL 75 | {'ILL': 75}
+Pi- No+          n   75 | ILL 75 | {'ILL': 75}
+Pi- No-          n   75 | H1 75 | {'FAILS': 75}
+Pi- db+          n   75 | H1 75 | {'FAILS': 75}
+Pi- db-          n   75 | H1 75 | {'FAILS': 75}
+Pi- eps+         n   75 | H1 75 | {'FAILS': 75}
+Pi- eps-         n   75 | H1 75 | {'FAILS': 75}
+Pi- rb+          n   75 | H1 75 | {'FAILS': 75}
+Pi- rb-          n   75 | H1 75 | {'FAILS': 75}
+Pi- ts+          n   75 | ILL 75 | {'ILL': 75}
+Pi- ts-          n   75 | H1 75 | {'FAILS': 75}
+db+ No+          n   75 | H7/H9 75  {REF off: none 75} | {'FAILS': 75}
+db+ No-          n   75 | H1 75 | {'FAILS': 75}
+db+ eps+         n   75 | H1 2, H2 70, H7/H9 3  {REF off: H1 2, H2 70, none 3} | {'FAILS': 75}
+db+ eps-         n   75 | H1 65, H2 1, H4 6, H7/H9 3  {REF off: H1 65, H2 1, H4 6, none 3} | {'FAILS': 75}
+db+ ts+          n   77 | none 77 | {'PARTIAL': 77}
+db+ ts-          n   75 | H1 75 | {'FAILS': 75}
+db- No+          n   75 | H7/H9 75  {REF off: none 75} | {'FAILS': 75}
+db- No-          n   75 | H1 75 | {'FAILS': 75}
+db- eps+         n   75 | H1 24, H2 51 | {'FAILS': 75}
+db- eps-         n   75 | H1 75 | {'FAILS': 75}
+db- ts+          n   77 | none 77 | {'PARTIAL': 77}
+db- ts-          n   75 | H1 75 | {'FAILS': 75}
+rb+ No+          n   75 | H7/H9 75  {REF off: none 75} | {'FAILS': 75}
+rb+ No-          n   75 | H1 75 | {'FAILS': 75}
+rb+ db+          n   75 | H1 65, H2 10 | {'FAILS': 75}
+rb+ db-          n   75 | H1 75 | {'FAILS': 75}
+rb+ eps+         n   75 | H1 50, H2 25 | {'FAILS': 75}
+rb+ eps-         n   75 | H1 75 | {'FAILS': 75}
+rb+ ts+          n   88 | none 88 | {'PARTIAL': 88}
+rb+ ts-          n   75 | H1 75 | {'FAILS': 75}
+rb- No+          n   75 | H7/H9 10, H8rc 46, none 19  {REF off: none 75} | {'FAILS': 56, 'SURVIVOR': 19}
+rb- No-          n   75 | H1 75 | {'FAILS': 75}
+rb- db+          n   75 | H1 2, H2 9, H4 14, H6 19, H7/H9 4, H8rc 11, none 16  {REF off: H1 2, H2 9, H4 14, H6 19, none 31} | {'FAILS': 59, 'SURVIVOR': 16}
+rb- db-          n   75 | H1 24, H4 34, H5 14, H6 3  [alt: H1 24, H4 34, H5 17] | {'FAILS': 75}
+rb- eps+         n   75 | H2 26, H4 4, H8rc 7, none 38  [alt: H1 1, H2 25, H4 4, H7/H9 2, H8rc 6, none 37]  {REF off: H2 26, H4 4, none 45} | {'FAILS': 38, 'SURVIVOR': 37}
+rb- eps-         n   75 | H1 50, H4 25 | {'FAILS': 75}
+rb- ts+          n   85 | none 85 | {'PARTIAL': 85}
+rb- ts-          n   75 | H1 75 | {'FAILS': 75}
+ts+ No+          n   81 | none 81 | {'PARTIAL': 81}
+ts+ No-          n   75 | ILL 75 | {'ILL': 75}
+ts+ eps+         n   86 | none 86 | {'PARTIAL': 86}
+ts+ eps-         n   77 | none 77 | {'PARTIAL': 77}
+ts- No+          n   75 | ILL 75 | {'ILL': 75}
+ts- No-          n   75 | H1 75 | {'FAILS': 75}
+ts- eps+         n   75 | H1 75 | {'FAILS': 75}
+ts- eps-         n   75 | H1 75 | {'FAILS': 75}
+
+=== arity 3 and crossover families, pooled by outcome ===
+ILL 707, H1 1078, H2 32, H4 20, H5 2, H6 1, H7/H9 451, H8rc 46, H12 36, none 1171
+  Pi+ db+ ts+: {'PARTIAL': 17, 'FAILS': 7}
+  Pi+ db+ ts+ eps+: {'PARTIAL': 4}
+  Pi+ db+ ts+ eps-: {'PARTIAL': 4}
+  Pi+ db- ts+: {'FAILS': 5, 'PARTIAL': 13}
+  Pi+ db- ts+ No+ eps+: {'PARTIAL': 4}
+  Pi+ db- ts+ No+ eps-: {'PARTIAL': 1}
+  Pi+ db- ts+ eps-: {'PARTIAL': 2}
+  Pi+ rb+ db+ ts+ eps+: {'PARTIAL': 2}
+  Pi+ rb+ db+ ts+ eps-: {'PARTIAL': 1}
+  Pi+ rb+ ts+: {'PARTIAL': 16, 'FAILS': 1}
+  Pi+ rb+ ts+ No+ eps+: {'PARTIAL': 5}
+  Pi+ rb+ ts+ No+ eps-: {'PARTIAL': 6}
+  Pi+ rb+ ts+ eps+: {'PARTIAL': 12}
+  Pi+ rb+ ts+ eps-: {'PARTIAL': 4}
+  Pi+ rb- No+: {'FAILS': 13, 'SURVIVOR': 1}
+  Pi+ rb- db+: {'FAILS': 15, 'SURVIVOR': 1}
+  Pi+ rb- db- ts+ eps+: {'PARTIAL': 1}
+  Pi+ rb- db- ts+ eps-: {'PARTIAL': 2}
+  Pi+ rb- eps+: {'FAILS': 13, 'SURVIVOR': 10}
+  Pi+ rb- ts+: {'PARTIAL': 13, 'FAILS': 1}
+  Pi+ rb- ts+ No+ eps+: {'PARTIAL': 1}
+  Pi+ rb- ts+ No+ eps-: {'PARTIAL': 2}
+  Pi+ rb- ts+ eps+: {'PARTIAL': 12}
+  Pi+ rb- ts+ eps-: {'PARTIAL': 6}
+  Pi+ ts+ No+: {'PARTIAL': 14, 'FAILS': 4}
+  Pi+ ts+ No+ eps+: {'PARTIAL': 2}
+  Pi+ ts+ No+ eps-: {'PARTIAL': 4}
+  Pi+ ts+ eps+: {'PARTIAL': 16, 'FAILS': 2}
+  Pi+ ts+ eps-: {'PARTIAL': 22, 'FAILS': 6}
+  db+ ts+ No+: {'PARTIAL': 27}
+  db+ ts+ No+ eps+: {'PARTIAL': 3}
+  db+ ts+ eps+: {'PARTIAL': 32}
+  db+ ts+ eps-: {'PARTIAL': 35}
+  db- No+ eps+: {'FAILS': 14, 'SURVIVOR': 2}
+  db- ts+ No+: {'PARTIAL': 24}
+  db- ts+ No+ eps+: {'PARTIAL': 19}
+  db- ts+ No+ eps-: {'PARTIAL': 10}
+  db- ts+ eps+: {'PARTIAL': 23}
+  db- ts+ eps-: {'PARTIAL': 24}
+  rb+ db+ ts+: {'PARTIAL': 45}
+  rb+ db+ ts+ No+: {'PARTIAL': 23}
+  rb+ db+ ts+ eps+: {'PARTIAL': 17}
+  rb+ db+ ts+ eps-: {'PARTIAL': 4}
+  rb+ db- ts+: {'PARTIAL': 26}
+  rb+ db- ts+ No+: {'PARTIAL': 14}
+  rb+ db- ts+ No+ eps+: {'PARTIAL': 21}
+  rb+ db- ts+ No+ eps-: {'PARTIAL': 6}
+  rb+ db- ts+ eps+: {'PARTIAL': 2}
+  rb+ db- ts+ eps-: {'PARTIAL': 7}
+  rb+ ts+ No+: {'PARTIAL': 90}
+  rb+ ts+ No+ eps+: {'PARTIAL': 35}
+  rb+ ts+ No+ eps-: {'PARTIAL': 11}
+  rb+ ts+ eps+: {'PARTIAL': 64}
+  rb+ ts+ eps-: {'PARTIAL': 24}
+  rb- No+ eps+: {'SURVIVOR': 19, 'FAILS': 2}
+  rb- No+ eps-: {'FAILS': 15, 'SURVIVOR': 1}
+  rb- db+ No+: {'FAILS': 10, 'SURVIVOR': 8}
+  rb- db+ eps+: {'SURVIVOR': 11, 'FAILS': 7}
+  rb- db+ ts+: {'PARTIAL': 21}
+  rb- db+ ts+ No+: {'PARTIAL': 4}
+  rb- db+ ts+ eps+: {'PARTIAL': 6}
+  rb- db- No+: {'FAILS': 17, 'SURVIVOR': 2}
+  rb- db- No+ eps+: {'SURVIVOR': 1}
+  rb- db- eps+: {'FAILS': 18, 'SURVIVOR': 2}
+  rb- db- ts+: {'PARTIAL': 27}
+  rb- db- ts+ No+: {'PARTIAL': 13}
+  rb- db- ts+ No+ eps+: {'PARTIAL': 14}
+  rb- db- ts+ No+ eps-: {'PARTIAL': 2}
+  rb- db- ts+ eps+: {'PARTIAL': 14}
+  rb- db- ts+ eps-: {'PARTIAL': 10}
+  rb- ts+ No+: {'PARTIAL': 36}
+  rb- ts+ No+ eps+: {'PARTIAL': 25}
+  rb- ts+ No+ eps-: {'PARTIAL': 3}
+  rb- ts+ eps+: {'PARTIAL': 74}
+  rb- ts+ eps-: {'PARTIAL': 28}
+  ts+ No+ eps+: {'PARTIAL': 32}
+  ts+ No+ eps-: {'PARTIAL': 30}
+
+=== which single quantity decides: share of open formulas containing it, by first failing gate (canonical) ===
+Pi+: ILL 402, W1g 1, H7/H9 628, H8rc 59, H12 131, none 349
+Pi-: ILL 406, H1 1067
+rb+: ILL 107, H1 827, H2 56, H7/H9 300, H12 1, none 523
+rb-: ILL 88, H1 602, H2 46, H4 102, H5 16, H6 32, H7/H9 127, H8rc 156, H12 11, none 529
+db+: ILL 114, H1 684, H2 113, H4 33, H5 2, H6 19, H7/H9 288, H8rc 23, H12 9, none 359
+db-: ILL 99, H1 749, H2 63, H4 41, H5 14, H6 4, H7/H9 327, H8rc 16, H12 5, none 364
+ts+: ILL 428, H12 46, none 1764
+ts-: ILL 392, H1 1095
+No+: ILL 388, H7/H9 718, H8rc 79, H12 5, none 619
+No-: ILL 408, H1 1046
+eps+: ILL 102, H1 597, H2 204, H4 5, H6 1, H7/H9 211, H8rc 9, H12 41, none 655
+eps-: ILL 87, H1 824, H2 1, H4 50, H5 2, H7/H9 226, H8rc 16, H12 38, none 369
+
+=== survivors (both footings) ===
+130
+family rb- eps+: 37
+   rb^-3 eps^1 E [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -13.24] a [10.0, 0, -12.83]; windows c [[-13.24, -13.14]] a [[-12.734, -12.634]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-3 eps^1 P1 [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -27.64] a [10.0, 0, -27.33]; windows c [[-25.64, -25.54]] a [[-25.334, -25.234]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-3 eps^1 PH [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -43.44] a [10.0, 0, -43.43]; windows c [[-39.54, -39.44]] a [[-39.434, -39.434]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-3 eps^1 FERMI [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -12.94] a [10.0, 0, -12.53]; windows c [[-12.94, -12.84]] a [[-12.434, -12.334]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-3 eps^1 STEP [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -11.74] a [10.0, 0, -11.23]; windows c [[-11.74, -11.64]] a [[-11.234, -11.134]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-3 eps^2 E [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -20.25] a [10.0, 0, -19.74]; windows c [[-20.145, -19.745]] a [[-19.639, -19.239]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+family rb- No+: 19
+   rb^-2 No^3 E [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -5.74] a [10.0, 0, -5.39]; windows c [[-5.737, -5.537]] a [[-5.387, -5.187]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-2 No^3 P1 [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -20.04] a [10.0, 0, -19.89]; windows c [[-18.037, -17.937]] a [[-17.987, -17.787]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-2 No^3 PH [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -35.94] a [10.0, 0, -36.09]; windows c [[-31.937, -31.837]] a [[-32.087, -31.887]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-2 No^3 FERMI [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -5.44] a [10.0, 0, -5.09]; windows c [[-5.437, -5.237]] a [[-5.087, -4.887]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-2 No^3 STEP [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -4.14] a [10.0, 0, -3.79]; windows c [[-4.137, -4.037]] a [[-3.887, -3.687]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-1 No^2 E [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -3.25] a [10.0, 0, -3.11]; windows c [[-3.255, -2.955]] a [[-3.111, -2.811]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+family rb- No+ eps+: 19
+   rb^-3 No^1 eps^2 STEP [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -20.34] a [10.0, 0, -19.79]; windows c [[-20.344, -19.944]] a [[-19.794, -19.494]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-1/2 No^1 eps^1 P1 [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -23.26] a [10.0, 0, -23.33]; windows c [[-21.258, -20.858]] a [[-21.431, -21.031]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-1 No^2 eps^1 E [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -9.79] a [10.0, 0, -9.54]; windows c [[-9.785, -9.085]] a [[-9.637, -8.937]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-1 No^3 eps^3 P1 [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -36.42] a [10.0, 0, -36.42]; windows c [[-34.618, -34.018]] a [[-34.523, -34.123]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-1/2 No^1 eps^2 E [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -15.39] a [10.0, 0, -15.26]; windows c [[-15.388, -14.888]] a [[-15.257, -14.857]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-3 No^3 eps^3 FERMI [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -28.14] a [10.0, 0, -27.61]; windows c [[-28.038, -27.338]] a [[-27.507, -26.807]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+family rb- db+: 16
+   rb^-2 db^3 E [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, 0.51] a [10.0, 0, 0.85]; windows c [[0.51, 0.91]] a [[0.847, 1.247]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-2 db^3 FERMI [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, 0.81] a [10.0, 0, 1.15]; windows c [[0.81, 1.21]] a [[1.147, 1.547]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-2 db^3 STEP [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, 2.11] a [10.0, 0, 2.65]; windows c [[2.01, 2.41]] a [[2.347, 2.747]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-1 db^2 E [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 1, 0.96] a [10.0, 1, 1.12]; windows c [[0.855, 1.255]] a [[1.024, 1.424]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-1 db^2 FERMI [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 1, 1.26] a [10.0, 1, 1.42]; windows c [[1.155, 1.555]] a [[1.324, 1.724]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-1 db^2 STEP [arity2] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 1, 2.46] a [10.0, 1, 2.62]; windows c [[2.355, 2.755]] a [[2.524, 2.924]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+family rb- db+ eps+: 11
+   rb^-3 db^1/2 eps^1 PH [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -42.84] a [10.0, 0, -42.73]; windows c [[-38.94, -38.84]] a [[-38.834, -38.734]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-3 db^3 eps^2 FERMI [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -15.35] a [10.0, 0, -14.84]; windows c [[-15.345, -14.845]] a [[-14.839, -14.239]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-1/2 db^1 eps^1 FERMI [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -6.52] a [10.0, 0, -6.44]; windows c [[-6.621, -6.121]] a [[-6.437, -6.037]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-3 db^1 eps^3 P1 [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -40.25] a [10.0, 0, -40.04]; windows c [[-38.25, -37.55]] a [[-38.044, -37.244]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-3 db^2 eps^1/2 FERMI [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -7.09] a [10.0, 0, -6.58]; windows c [[-7.087, -7.087]] a [[-6.581, -6.581]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-2 db^3 eps^1 P1 [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -20.29] a [10.0, 0, -20.16]; windows c [[-18.395, -17.695]] a [[-18.258, -17.558]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+family Pi+ rb- eps+: 10
+   Pi^3 rb^-3 eps^3 P1 [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -33.72] a [10.0, 0, -33.79]; windows c [[-31.822, -30.922]] a [[-31.792, -30.992]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   Pi^3 rb^-3 eps^2 FERMI [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -12.64] a [10.0, 0, -12.47]; windows c [[-12.538, -12.138]] a [[-12.375, -11.975]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   Pi^1 rb^-1 eps^2 STEP [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -12.37] a [10.0, 0, -12.28]; windows c [[-12.369, -12.069]] a [[-12.283, -12.083]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   Pi^3 rb^-3 eps^2 STEP [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -11.34] a [10.0, 0, -11.17]; windows c [[-11.338, -10.938]] a [[-11.175, -10.675]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   Pi^2 rb^-2 eps^1 STEP [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -5.2] a [10.0, 0, -5.19]; windows c [[-5.2, -5.2]] a [[-5.194, -5.094]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   Pi^2 rb^-2 eps^2 E [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -13.41] a [10.0, 0, -13.33]; windows c [[-13.414, -12.914]] a [[-13.328, -12.728]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+family rb- db+ No+: 8
+   rb^-2 db^1/2 No^3 PH [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -34.57] a [10.0, 0, -34.62]; windows c [[-30.669, -30.169]] a [[-30.719, -30.319]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-3 db^2 No^2 FERMI [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -3.7] a [10.0, 0, -3.22]; windows c [[-3.701, -3.501]] a [[-3.22, -3.02]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-1 db^2 No^1/2 FERMI [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 1, 1.53] a [10.0, 1, 1.72]; windows c [[1.527, 2.127]] a [[1.715, 2.215]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-2 db^3 No^3 FERMI [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 1, 2.97] a [10.0, 1, 3.32]; windows c [[2.773, 3.673]] a [[3.124, 3.824]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-2 db^3 No^1 FERMI [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, 1.52] a [10.0, 0, 1.89]; windows c [[1.418, 2.318]] a [[1.793, 2.593]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-3 db^3 No^1/2 P1 [arity3_draw] worst margin c 0.0148 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -16.58] a [10.0, 0, -16.38]; windows c [[-14.683, -14.583]] a [[-14.376, -14.376]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+family rb- db- No+: 2
+   rb^-1 db^-1/2 No^2 P1 [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -19.02] a [10.0, 0, -19.08]; windows c [[-17.023, -17.023]] a [[-17.079, -17.079]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-1 db^-1/2 No^3 PH [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -34.2] a [10.0, 0, -34.41]; windows c [[-30.296, -29.896]] a [[-30.514, -30.314]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+family rb- db- eps+: 2
+   rb^-3 db^-1 eps^3 FERMI [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -28.05] a [10.0, 0, -27.64]; windows c [[-28.05, -27.35]] a [[-27.544, -26.844]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   rb^-3 db^-1/2 eps^2 PH [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -51.05] a [10.0, 0, -51.04]; windows c [[-47.045, -46.745]] a [[-47.039, -46.639]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+family db- No+ eps+: 2
+   db^-1 No^1/2 eps^3 P1 [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -37.76] a [10.0, 0, -37.83]; windows c [[-35.764, -35.464]] a [[-35.832, -35.732]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+   db^-2 No^1/2 eps^3 E [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -25.4] a [10.0, 0, -25.42]; windows c [[-25.398, -25.298]] a [[-25.417, -25.417]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+family Pi+ rb- No+: 1
+   Pi^1 rb^-2 No^3 E [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -1.97] a [10.0, 0, -1.75]; windows c [[-2.069, -1.669]] a [[-1.845, -1.545]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+family Pi+ rb- db+: 1
+   Pi^1 rb^-2 db^3 STEP [arity3_draw] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 1, 5.8] a [10.0, 1, 6.01]; windows c [[5.7, 6.4]] a [[5.912, 6.512]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+family rb- No+ eps-: 1
+   rb^-2 No^3 eps^-1/2 PH [arity3_draw] worst margin c 0.0148 a 0.0264; best (mu x, bracket, log10 X_c) c [10.0, 0, -32.72] a [10.0, 0, -32.87]; windows c [[-28.722, -28.722]] a [[-28.874, -28.874]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+family rb- db- No+ eps+: 1
+   rb^-2 db^-1 No^1/2 eps^4 P1 [crossover] worst margin c 0.0325 a 0.0325; best (mu x, bracket, log10 X_c) c [10.0, 0, -49.09] a [10.0, 0, -48.96]; windows c [[-47.087, -46.187]] a [[-46.96, -45.96]]; not gated ['H10', 'H12 static halo']; REF off c [None, 13]
+
+=== partials (both footings at least PARTIAL, not both SURVIVOR) ===
+family rb+ ts+ No+: 90 (FRAGILE 0; NOT DECIDED 90; labels differ by footing 0; calibration keys [])
+   rb^2 ts^2 No^1/2 P1 [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-31.298, -11.298]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-31.464, -11.864]]
+   rb^1/2 ts^3 No^1 PH [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-35.644, -27.944]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-35.472, -28.372]]
+   rb^3 ts^2 No^1 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.947, 3.153]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-31.281, 2.619]]
+family rb+ ts+: 88 (FRAGILE 0; NOT DECIDED 88; labels differ by footing 0; calibration keys [])
+   rb^1/2 ts^1/2 E [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.187, -0.887]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-30.229, -1.029]]
+   rb^1/2 ts^1/2 P1 [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.187, -13.287]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-30.229, -13.629]]
+   rb^1/2 ts^1/2 PH [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.187, -27.187]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-30.229, -27.729]]
+family ts+ eps+: 86 (FRAGILE 0; NOT DECIDED 86; labels differ by footing 0; calibration keys [])
+   ts^1/2 eps^1/2 E [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-34.354, -5.054]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-34.308, -5.008]]
+   ts^1/2 eps^1/2 P1 [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-34.354, -17.454]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-34.308, -17.608]]
+   ts^1/2 eps^1/2 PH [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-34.354, -31.354]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-34.308, -31.808]]
+family rb- ts+: 85 (FRAGILE 0; NOT DECIDED 85; labels differ by footing 0; calibration keys [])
+   rb^-3 ts^1/2 E [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-45.839, -8.739]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-45.292, -8.192]]
+   rb^-3 ts^1/2 P1 [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-45.839, -21.139]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-45.292, -20.792]]
+   rb^-3 ts^1/2 PH [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-45.839, -34.939]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-45.292, -34.892]]
+family ts+ No+: 81 (FRAGILE 0; NOT DECIDED 81; labels differ by footing 0; calibration keys [])
+   ts^1/2 No^1/2 E [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-31.387, -1.587]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-31.344, -1.644]]
+   ts^1/2 No^1/2 P1 [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-31.387, -13.987]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-31.344, -14.244]]
+   ts^1/2 No^1/2 PH [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-31.387, -27.887]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-31.344, -28.344]]
+family db- ts+: 77 (FRAGILE 0; NOT DECIDED 77; labels differ by footing 0; calibration keys [])
+   db^-3 ts^1/2 E [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-45.01, -9.21]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-44.968, -9.168]]
+   db^-3 ts^1/2 P1 [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-45.01, -21.61]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-44.968, -21.768]]
+   db^-3 ts^1/2 PH [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-45.01, -35.51]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-44.968, -35.968]]
+family db+ ts+: 77 (FRAGILE 0; NOT DECIDED 77; labels differ by footing 0; calibration keys [])
+   db^1/2 ts^1/2 E [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.151, -0.551]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-30.108, -0.508]]
+   db^1/2 ts^1/2 P1 [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.151, -12.951]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-30.108, -13.108]]
+   db^1/2 ts^1/2 PH [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.151, -26.851]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-30.108, -27.308]]
+family ts+ eps-: 77 (FRAGILE 0; NOT DECIDED 77; labels differ by footing 0; calibration keys [])
+   ts^1/2 eps^-3 E [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-13.062, 15.938]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-13.1, 15.9]]
+   ts^1/2 eps^-3 P1 [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-13.062, 3.538]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-13.1, 3.3]]
+   ts^1/2 eps^-3 PH [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-13.062, -10.362]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-13.1, -10.9]]
+family rb- ts+ eps+: 74 (FRAGILE 0; NOT DECIDED 74; labels differ by footing 0; calibration keys [])
+   rb^-1 ts^3 eps^1 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-44.807, -12.207]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-44.372, -11.772]]
+   rb^-1 ts^1/2 eps^1/2 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-38.599, -7.399]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-38.377, -7.177]]
+   rb^-3 ts^2 eps^1/2 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-50.208, -14.208]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-49.524, -13.624]]
+family rb+ ts+ eps+: 64 (FRAGILE 0; NOT DECIDED 64; labels differ by footing 0; calibration keys [])
+   rb^1/2 ts^1 eps^3 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-51.302, -20.302]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-51.28, -20.38]]
+   rb^3 ts^1 eps^1 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-35.267, -3.067]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-35.711, -3.711]]
+   rb^1/2 ts^1 eps^3 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-51.302, -18.802]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-51.28, -18.88]]
+family Pi+ ts+: 60 (FRAGILE 0; NOT DECIDED 60; labels differ by footing 0; calibration keys [])
+   Pi^1 ts^1/2 E [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-28.816, 0.684]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-28.899, 0.501]]
+   Pi^1 ts^1/2 P1 [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-28.816, -11.716]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-28.899, -12.099]]
+   Pi^1 ts^1/2 PH [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-28.816, -25.616]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-28.899, -26.199]]
+family rb+ db+ ts+: 45 (FRAGILE 0; NOT DECIDED 45; labels differ by footing 0; calibration keys [])
+   rb^1/2 db^3 ts^3 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-29.878, 6.922]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-29.707, 6.893]]
+   rb^1 db^1/2 ts^2 PH [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-31.019, -25.719]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-31.017, -26.317]]
+   rb^1 db^1 ts^1 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-28.672, 2.428]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-28.755, 2.245]]
+family Pi+ eps-: 43 (FRAGILE 0; NOT DECIDED 0; labels differ by footing 0; calibration keys [])
+   Pi^1 eps^-3 FERMI [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)  window [[-11.09, 17.61]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) window [[-11.188, 17.512]]
+   Pi^1 eps^-3 STEP [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)  window [[-11.09, 18.91]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) window [[-11.188, 18.812]]
+   Pi^1 eps^-2 FERMI [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)  window [[-16.682, 12.018]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) window [[-16.808, 11.892]]
+family Pi+ eps+: 43 (FRAGILE 0; NOT DECIDED 0; labels differ by footing 0; calibration keys [])
+   Pi^1 eps^1/2 FERMI [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)  window [[-40.147, -4.147]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) window [[-40.189, -4.089]]
+   Pi^1 eps^1/2 STEP [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)  window [[-40.147, -2.947]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) window [[-40.189, -2.989]]
+   Pi^1 eps^1 FERMI [arity2] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)  window [[-50.944, -8.244]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) window [[-50.986, -8.286]]
+family rb- ts+ No+: 36 (FRAGILE 0; NOT DECIDED 36; labels differ by footing 0; calibration keys [])
+   rb^-2 ts^1/2 No^2 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-36.943, -5.443]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-36.562, -5.062]]
+   rb^-1 ts^2 No^3 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-38.429, -3.629]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-38.085, -3.285]]
+   rb^-3 ts^1 No^3 P1 [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-40.896, -22.296]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-40.303, -21.903]]
+family db+ ts+ eps-: 35 (FRAGILE 0; NOT DECIDED 35; labels differ by footing 0; calibration keys [])
+   db^1 ts^1 eps^-3 PH [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-10.783, -7.083]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-10.734, -7.534]]
+   db^3 ts^1 eps^-2 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-13.996, 19.404]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-13.934, 19.366]]
+   db^1/2 ts^1 eps^-3 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-11.607, 17.693]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-11.558, 17.642]]
+family rb+ ts+ No+ eps+: 35 (FRAGILE 0; NOT DECIDED 35; labels differ by footing 0; calibration keys [])
+   rb^3 ts^3/2 No^1/2 eps^1 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-36.454, -1.954]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-36.856, -2.456]]
+   rb^3 ts^3/2 No^1/2 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-36.454, -3.454]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-36.856, -4.056]]
+   rb^1 ts^1 No^1/2 eps^1 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-37.619, -5.019]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-37.726, -5.226]]
+family db+ ts+ eps+: 32 (FRAGILE 0; NOT DECIDED 32; labels differ by footing 0; calibration keys [])
+   db^3 ts^1/2 eps^3 P1 [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-46.445, -25.945]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-46.38, -26.28]]
+   db^2 ts^1/2 eps^1 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-34.483, -3.183]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-34.432, -3.332]]
+   db^1 ts^2 eps^1/2 P1 [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-35.582, -15.482]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-35.409, -15.609]]
+family ts+ No+ eps+: 32 (FRAGILE 0; NOT DECIDED 32; labels differ by footing 0; calibration keys [])
+   ts^1/2 No^3 eps^1 PH [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-40.632, -33.632]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-40.612, -34.212]]
+   ts^1/2 No^1/2 eps^3 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-51.77, -20.47]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-51.705, -20.505]]
+   ts^3 No^3 eps^2 P1 [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-51.835, -27.135]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-51.562, -27.262]]
+family ts+ No+ eps-: 30 (FRAGILE 0; NOT DECIDED 30; labels differ by footing 0; calibration keys [])
+   ts^2 No^2 eps^-1 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-29.042, 4.758]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-28.88, 4.82]]
+   ts^1/2 No^1/2 eps^-3 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-11.868, 18.232]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-11.893, 18.207]]
+   ts^1/2 No^3 eps^-1 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-27.435, 5.565]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-27.372, 5.528]]
+family rb- ts+ eps-: 28 (FRAGILE 0; NOT DECIDED 28; labels differ by footing 0; calibration keys [])
+   rb^-3 ts^1/2 eps^-1 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-39.8, -2.2]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-39.276, -1.676]]
+   rb^-1 ts^2 eps^-3 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-19.101, 14.399]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-18.834, 14.666]]
+   rb^-1/2 ts^2 eps^-3 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-16.633, 14.067]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-16.449, 14.351]]
+family db+ ts+ No+: 27 (FRAGILE 0; NOT DECIDED 27; labels differ by footing 0; calibration keys [])
+   db^3 ts^1 No^2 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-28.676, 6.324]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-28.587, 6.113]]
+   db^1 ts^1/2 No^1/2 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-29.74, 0.86]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-29.696, 0.804]]
+   db^1/2 ts^3 No^2 P1 [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-36.674, -13.374]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-36.415, -13.515]]
+family rb- db- ts+: 27 (FRAGILE 0; NOT DECIDED 27; labels differ by footing 0; calibration keys [])
+   rb^-2 db^-1 ts^3 PH [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-47.492, -38.292]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-46.903, -38.103]]
+   rb^-2 db^-3 ts^2 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-55.657, -12.657]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-55.153, -12.153]]
+   rb^-2 db^-3 ts^2 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-55.657, -14.157]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-55.153, -13.653]]
+family rb+ db- ts+: 26 (FRAGILE 0; NOT DECIDED 26; labels differ by footing 0; calibration keys [])
+   rb^1 db^-1/2 ts^3 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-34.614, -2.014]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-34.529, -2.029]]
+   rb^3 db^-2 ts^3 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-34.525, -2.425]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-34.776, -2.776]]
+   rb^2 db^-1/2 ts^3 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-32.873, 0.827]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-32.956, 0.644]]
+family rb- ts+ No+ eps+: 25 (FRAGILE 0; NOT DECIDED 25; labels differ by footing 0; calibration keys [])
+   rb^-1 ts^3/2 No^1 eps^1 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-42.593, -10.093]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-42.284, -9.784]]
+   rb^-1 ts^3/2 No^1 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-42.593, -11.593]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-42.284, -11.284]]
+   rb^-2 ts^2 No^2 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-46.545, -14.545]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-46.024, -14.024]]
+family rb+ ts+ eps-: 24 (FRAGILE 0; NOT DECIDED 24; labels differ by footing 0; calibration keys [])
+   rb^3 ts^3 eps^-1 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-24.603, 9.997]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-24.837, 9.563]]
+   rb^1/2 ts^3 eps^-3 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-15.3, 16.4]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-15.167, 16.533]]
+   rb^3 ts^2 eps^-2 P1 [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-16.816, 2.684]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-17.118, 1.982]]
+family db- ts+ No+: 24 (FRAGILE 0; NOT DECIDED 24; labels differ by footing 0; calibration keys [])
+   db^-1/2 ts^2 No^2 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-36.371, -3.071]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-36.198, -2.998]]
+   db^-1/2 ts^1 No^1 PH [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-33.597, -29.197]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-33.511, -29.611]]
+   db^-1 ts^3 No^2 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-39.144, -5.244]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-38.886, -4.986]]
+family db- ts+ eps-: 24 (FRAGILE 0; NOT DECIDED 24; labels differ by footing 0; calibration keys [])
+   db^-1 ts^1 eps^-2 PH [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-23.81, -18.91]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-23.779, -19.279]]
+   db^-1/2 ts^3 eps^-1 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.164, 0.836]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-29.923, 1.077]]
+   db^-2 ts^3 eps^-2 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-29.859, 3.641]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-29.653, 3.847]]
+family db- ts+ eps+: 23 (FRAGILE 0; NOT DECIDED 23; labels differ by footing 0; calibration keys [])
+   db^-2 ts^2 eps^1/2 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-43.885, -9.685]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-43.705, -9.505]]
+   db^-3 ts^1/2 eps^1/2 PH [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-47.923, -38.523]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-47.868, -38.968]]
+   db^-2 ts^1 eps^1 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-46.047, -12.747]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-45.939, -12.639]]
+family rb+ db+ ts+ No+: 23 (FRAGILE 0; NOT DECIDED 23; labels differ by footing 0; calibration keys [])
+   rb^3 db^1/2 ts^4 No^2 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-33.746, 3.554]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-33.909, 3.091]]
+   rb^3 db^1/2 ts^4 No^2 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-33.746, 3.854]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-33.909, 3.391]]
+   rb^3 db^3 ts^3 No^1/2 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-26.567, 9.733]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-26.816, 9.184]]
+family ts+: 22 (FRAGILE 0; NOT DECIDED 22; labels differ by footing 0; calibration keys ['C9'])
+   ts^1/2 E [arity1] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.974, -1.974]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-30.932, -1.932]]
+   ts^1/2 P1 [arity1] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.974, -14.374]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-30.932, -14.532]]
+   ts^1/2 PH [arity1] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.974, -28.274]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-30.932, -28.732]]
+family Pi+ ts+ eps-: 22 (FRAGILE 0; NOT DECIDED 22; labels differ by footing 0; calibration keys [])
+   Pi^3 ts^2 eps^-1 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-20.572, 11.028]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-20.765, 10.735]]
+   Pi^3 ts^3 eps^-1/2 P1 [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-25.103, -4.903]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-25.219, -5.419]]
+   Pi^2 ts^1/2 eps^-1 FERMI [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-20.482, 9.518]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-20.676, 9.224]]
+family rb- db+ ts+: 21 (FRAGILE 0; NOT DECIDED 21; labels differ by footing 0; calibration keys [])
+   rb^-1/2 db^2 ts^3 PH [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-33.581, -25.781]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-33.242, -25.942]]
+   rb^-2 db^1/2 ts^1 P1 [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-38.893, -18.893]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-38.472, -18.672]]
+   rb^-3 db^1 ts^2 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-42.656, -7.656]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-41.983, -6.983]]
+family rb+ db- ts+ No+ eps+: 21 (FRAGILE 0; NOT DECIDED 21; labels differ by footing 0; calibration keys [])
+   rb^1/2 db^-3 ts^5/2 No^2 eps^1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-47.148, -15.148]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-47.011, -15.011]]
+   rb^1/2 db^-3 ts^5/2 No^2 eps^1 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-47.148, -13.948]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-47.011, -13.811]]
+   rb^1/2 db^-3 ts^4 No^2 eps^2 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-56.81, -22.81]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-56.54, -22.44]]
+family db- ts+ No+ eps+: 19 (FRAGILE 0; NOT DECIDED 19; labels differ by footing 0; calibration keys [])
+   db^-3 ts^5/2 No^2 eps^1 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-48.152, -15.352]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-47.931, -15.131]]
+   db^-3 ts^5/2 No^2 eps^1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-48.152, -16.552]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-47.931, -16.331]]
+   db^-1 ts^1/2 No^1/2 eps^4 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-60.204, -28.204]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-60.133, -28.133]]
+family Pi+ db+ ts+: 17 (FRAGILE 0; NOT DECIDED 17; labels differ by footing 0; calibration keys [])
+   Pi^1 db^1 ts^2 P1 [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-29.551, -9.851]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-29.507, -10.207]]
+   Pi^2 db^1 ts^1/2 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-25.29, 5.51]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-25.499, 5.101]]
+   Pi^3 db^3 ts^1/2 P1 [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-20.061, 0.439]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-20.395, -0.395]]
+family rb+ db+ ts+ eps+: 17 (FRAGILE 0; NOT DECIDED 17; labels differ by footing 0; calibration keys [])
+   rb^3 db^1/2 ts^5/2 eps^1 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-36.328, -1.228]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-36.645, -1.745]]
+   rb^3 db^1/2 ts^5/2 eps^1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-36.328, -2.428]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-36.645, -2.945]]
+   rb^3 db^1/2 ts^5/2 eps^2 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-43.023, -7.623]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-43.365, -8.165]]
+family Pi+ rb+ ts+: 16 (FRAGILE 0; NOT DECIDED 16; labels differ by footing 0; calibration keys [])
+   Pi^1 rb^2 ts^1/2 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-27.009, 5.491]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-27.429, 4.871]]
+   Pi^2 rb^1 ts^1 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-26.728, 4.472]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-27.064, 4.036]]
+   Pi^3 rb^1 ts^1/2 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-24.269, 7.131]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-24.773, 6.427]]
+family Pi+ ts+ eps+: 16 (FRAGILE 0; NOT DECIDED 16; labels differ by footing 0; calibration keys [])
+   Pi^3 ts^1/2 eps^1 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-31.741, 0.659]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-32.102, 0.198]]
+   Pi^1 ts^1 eps^2 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-42.8, -12.3]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-42.892, -12.392]]
+   Pi^2 ts^1 eps^2 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-40.937, -9.837]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-41.154, -10.154]]
+family Pi+ ts+ No+: 14 (FRAGILE 0; NOT DECIDED 14; labels differ by footing 0; calibration keys [])
+   Pi^2 ts^1/2 No^3 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.303, 5.397]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-30.509, 4.991]]
+   Pi^1 ts^1/2 No^1/2 PH [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-29.367, -25.467]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-29.45, -26.15]]
+   Pi^1 ts^2 No^2 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-32.934, 0.566]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-32.888, 0.512]]
+family rb- db- ts+ eps+: 14 (FRAGILE 0; NOT DECIDED 14; labels differ by footing 0; calibration keys [])
+   rb^-1 db^-3 ts^3/2 eps^1 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-56.117, -16.217]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-55.8, -15.9]]
+   rb^-1 db^-3 ts^3/2 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-56.117, -17.717]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-55.8, -17.4]]
+   rb^-1 db^-3 ts^3/2 eps^2 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-62.156, -24.256]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-61.817, -23.917]]
+family rb+ db- ts+ No+: 14 (FRAGILE 0; NOT DECIDED 14; labels differ by footing 0; calibration keys [])
+   rb^2 db^-3 ts^2 No^1/2 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-36.406, -6.306]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-36.574, -6.474]]
+   rb^2 db^-3 ts^3/2 No^2 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-37.423, -5.623]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-37.631, -5.931]]
+   rb^2 db^-3 ts^3/2 No^2 PH [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-37.423, -31.923]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-37.631, -32.731]]
+family rb- db- ts+ No+ eps+: 14 (FRAGILE 0; NOT DECIDED 14; labels differ by footing 0; calibration keys [])
+   rb^-1 db^-4 ts^1 No^1/2 eps^3 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-71.085, -31.885]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-70.761, -31.661]]
+   rb^-1 db^-4 ts^1 No^1/2 eps^3 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-71.085, -44.285]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-70.761, -44.261]]
+   rb^-2 db^-1 ts^3 No^1/2 eps^3 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-64.347, -29.747]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-63.69, -29.09]]
+family Pi+ rb- ts+: 13 (FRAGILE 0; NOT DECIDED 13; labels differ by footing 0; calibration keys [])
+   Pi^2 rb^-2 ts^3 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-34.559, -3.259]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-34.221, -2.921]]
+   Pi^3 rb^-3 ts^1 E [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.017, -1.017]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-29.806, -0.806]]
+   Pi^3 rb^-3 ts^3 P1 [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-33.915, -15.115]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-33.535, -14.935]]
+family Pi+ db- ts+: 13 (FRAGILE 0; NOT DECIDED 13; labels differ by footing 0; calibration keys [])
+   Pi^3 db^-1 ts^3 PH [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-30.063, -24.363]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-30.188, -25.088]]
+   Pi^2 db^-3 ts^1/2 PH [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-35.112, -29.912]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-35.297, -30.597]]
+   Pi^1 db^-3 ts^3 STEP [arity3_draw] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-40.655, -6.655]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-40.518, -6.518]]
+family rb- db- ts+ No+: 13 (FRAGILE 0; NOT DECIDED 13; labels differ by footing 0; calibration keys [])
+   rb^-1 db^-3 ts^3 No^2 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-46.381, -13.681]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-45.96, -13.16]]
+   rb^-1 db^-6 ts^3 No^2 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-59.98, -19.58]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-59.56, -19.16]]
+   rb^-1 db^-6 ts^3 No^2 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-59.98, -19.28]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-59.56, -18.86]]
+family Pi+ rb- ts+ eps+: 12 (FRAGILE 0; NOT DECIDED 12; labels differ by footing 0; calibration keys [])
+   Pi^2 rb^-2 ts^6 eps^1 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-46.97, -10.47]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-46.365, -9.865]]
+   Pi^2 rb^-2 ts^6 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-46.97, -11.97]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-46.365, -11.365]]
+   Pi^2 rb^-1/2 ts^5 eps^1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-41.879, -18.379]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-41.612, -18.412]]
+family Pi+ rb+ ts+ eps+: 12 (FRAGILE 0; NOT DECIDED 12; labels differ by footing 0; calibration keys [])
+   Pi^2 rb^1/2 ts^7/2 eps^2 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-43.789, -8.589]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-43.815, -8.715]]
+   Pi^2 rb^1/2 ts^7/2 eps^2 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-43.789, -10.089]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-43.815, -10.315]]
+   Pi^2 rb^2 ts^4 eps^1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-36.265, -13.765]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-36.539, -14.439]]
+family rb+ ts+ No+ eps-: 11 (FRAGILE 0; NOT DECIDED 11; labels differ by footing 0; calibration keys [])
+   rb^3 ts^3 No^1/2 eps^-1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-25.154, -3.754]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-25.388, -4.488]]
+   rb^3 ts^3 No^1/2 eps^-1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-25.154, 8.646]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-25.388, 8.112]]
+   rb^1 ts^5/2 No^1/2 eps^-1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-26.723, -6.923]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-26.69, -7.19]]
+family rb- db- ts+ eps-: 10 (FRAGILE 0; NOT DECIDED 10; labels differ by footing 0; calibration keys [])
+   rb^-1 db^-3 ts^3 eps^-1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-45.388, -6.988]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-44.991, -6.591]]
+   rb^-1 db^-3 ts^3 eps^-1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-45.388, -19.388]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-44.991, -19.191]]
+   rb^-1 db^-3 ts^4 eps^-1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-46.288, -8.288]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-45.806, -7.806]]
+family db- ts+ No+ eps-: 10 (FRAGILE 0; NOT DECIDED 10; labels differ by footing 0; calibration keys [])
+   db^-2 ts^3 No^2 eps^-1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-34.284, -2.284]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-34.039, -2.039]]
+   db^-2 ts^3 No^2 eps^-1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-34.284, -14.684]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-34.039, -14.639]]
+   db^-3 ts^4 No^2 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-37.88, -5.38]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-37.551, -5.151]]
+family rb+ db- ts+ eps-: 7 (FRAGILE 0; NOT DECIDED 7; labels differ by footing 0; calibration keys [])
+   rb^2 db^-2 ts^2 eps^-1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-27.639, -10.239]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-27.79, -10.59]]
+   rb^3 db^-2 ts^3 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-28.01, 3.79]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-28.245, 3.455]]
+   rb^3 db^-2 ts^3 eps^-1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-28.01, -8.91]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-28.245, -9.445]]
+family Pi+ rb- ts+ eps-: 6 (FRAGILE 0; NOT DECIDED 6; labels differ by footing 0; calibration keys [])
+   Pi^3 rb^-2 ts^3 eps^-1 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-25.353, 8.647]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-25.153, 8.747]]
+   Pi^3 rb^-2 ts^3 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-25.353, 7.347]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-25.153, 7.547]]
+   Pi^3 rb^-1/2 ts^2 eps^-1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-21.024, -2.124]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-21.133, -2.633]]
+family Pi+ rb+ ts+ No+ eps-: 6 (FRAGILE 0; NOT DECIDED 6; labels differ by footing 0; calibration keys [])
+   Pi^3 rb^3 ts^1 No^1/2 eps^-1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-17.139, 16.561]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-17.92, 15.48]]
+   Pi^3 rb^3 ts^1 No^1/2 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-17.139, 16.861]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-17.92, 15.78]]
+   Pi^3 rb^1 ts^1/2 No^1/2 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-18.308, 13.792]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-18.796, 13.104]]
+family rb+ db- ts+ No+ eps-: 6 (FRAGILE 0; NOT DECIDED 6; labels differ by footing 0; calibration keys [])
+   rb^3 db^-2 ts^2 No^1/2 eps^-1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-27.287, 4.113]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-27.606, 3.594]]
+   rb^3 db^-2 ts^2 No^1/2 eps^-1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-27.287, -8.287]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-27.606, -9.006]]
+   rb^1 db^-2 ts^3/2 No^1/2 eps^-1 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-29.213, 2.487]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-29.282, 2.518]]
+family rb- db+ ts+ eps+: 6 (FRAGILE 0; NOT DECIDED 6; labels differ by footing 0; calibration keys [])
+   rb^-2 db^3 ts^2 eps^1 PH [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-40.032, -33.332]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-39.512, -33.212]]
+   rb^-2 db^3 ts^2 eps^1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-40.032, -19.432]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-39.512, -19.112]]
+   rb^-3 db^3 ts^5/2 eps^2 PH [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-50.033, -43.533]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-49.29, -43.29]]
+family Pi+: 5 (FRAGILE 5; NOT DECIDED 0; labels differ by footing 0; calibration keys ['C10', 'C8'])
+   Pi^1 FERMI [arity1] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) ['FRAGILE (no threshold passes with the clock held to infinity)'] window [[-2.3, -0.4]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) window [[-2.3, -0.3]]
+   Pi^2 E [arity1] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) ['FRAGILE (no threshold passes with the clock held to infinity)'] window [[-2.3, 0.1]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) window [[-2.3, 0.3]]
+   Pi^2 FERMI [arity1] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) ['FRAGILE (no threshold passes with the clock held to infinity)'] window [[-2.1, 0.3]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) window [[-2.1, 0.4]]
+family Pi+ rb+ ts+ No+ eps+: 5 (FRAGILE 0; NOT DECIDED 5; labels differ by footing 0; calibration keys [])
+   Pi^2 rb^3 ts^4 No^1/2 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-35.914, 0.386]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-36.356, -0.256]]
+   Pi^2 rb^1 ts^7/2 No^1/2 eps^1 STEP [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-37.078, -1.178]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-37.227, -1.527]]
+   Pi^2 rb^1 ts^7/2 No^1/2 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-37.078, -2.678]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-37.227, -3.027]]
+family Pi+ ts+ No+ eps-: 4 (FRAGILE 0; NOT DECIDED 4; labels differ by footing 0; calibration keys [])
+   Pi^3 ts^2 No^2 eps^-1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-22.778, 11.622]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-22.969, 11.131]]
+   Pi^3 ts^2 No^2 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-22.778, 11.922]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-22.969, 11.431]]
+   Pi^3 ts^1 No^2 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-21.504, 12.296]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-21.778, 11.822]]
+family Pi+ db- ts+ No+ eps+: 4 (FRAGILE 0; NOT DECIDED 4; labels differ by footing 0; calibration keys [])
+   Pi^2 db^-3 ts^5 No^2 eps^1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-47.442, -11.642]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-47.258, -11.558]]
+   Pi^2 db^-3 ts^5 No^2 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-47.442, -11.942]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-47.258, -11.858]]
+   Pi^2 db^-1 ts^3 No^1/2 eps^4 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-59.49, -38.19]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-59.46, -38.56]]
+family rb+ db+ ts+ eps-: 4 (FRAGILE 0; NOT DECIDED 4; labels differ by footing 0; calibration keys [])
+   rb^3 db^1/2 ts^4 eps^-1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-25.026, -3.126]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-25.175, -3.775]]
+   rb^3 db^1/2 ts^4 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-25.026, 9.574]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-25.175, 9.225]]
+   rb^3 db^1/2 ts^5 eps^-1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-26.3, 8.9]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-26.365, 8.535]]
+family rb- db+ ts+ No+: 4 (FRAGILE 0; NOT DECIDED 4; labels differ by footing 0; calibration keys [])
+   rb^-1 db^3 ts^3 No^1 PH [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-33.787, -23.187]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-33.362, -23.262]]
+   rb^-1 db^3 ts^3 No^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-33.787, 3.013]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-33.362, 3.438]]
+   rb^-1 db^3 ts^4 No^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-35.736, 2.164]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-35.226, 2.674]]
+family Pi+ db+ ts+ eps-: 4 (FRAGILE 0; NOT DECIDED 4; labels differ by footing 0; calibration keys [])
+   Pi^3 db^3 ts^2 eps^-1 PH [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-15.461, -7.861]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-15.652, -8.752]]
+   Pi^3 db^3 ts^2 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-15.461, 18.739]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-15.652, 18.248]]
+   Pi^3 db^3 ts^3 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-16.736, 18.364]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-16.843, 17.857]]
+family Pi+ db+ ts+ eps+: 4 (FRAGILE 0; NOT DECIDED 4; labels differ by footing 0; calibration keys [])
+   Pi^2 db^3 ts^5 eps^1 PH [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-35.952, -24.052]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-35.772, -24.572]]
+   Pi^2 db^3 ts^5 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-35.952, 2.248]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-35.772, 2.128]]
+   Pi^2 db^3 ts^6 eps^1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-37.861, -10.561]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-37.597, -10.797]]
+family Pi+ rb+ ts+ eps-: 4 (FRAGILE 0; NOT DECIDED 4; labels differ by footing 0; calibration keys [])
+   Pi^3 rb^2 ts^1 eps^-1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-17.491, 2.409]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-18.105, 1.295]]
+   Pi^3 rb^2 ts^1 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-17.491, 15.109]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-18.105, 14.195]]
+   Pi^3 rb^3 ts^2 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-17.863, 16.337]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-18.559, 15.341]]
+family rb- ts+ No+ eps-: 3 (FRAGILE 0; NOT DECIDED 3; labels differ by footing 0; calibration keys [])
+   rb^-1 ts^3 No^1 eps^-1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-32.222, -12.922]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-31.81, -12.81]]
+   rb^-1 ts^3 No^1 eps^-1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-32.222, -0.522]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-31.81, -0.21]]
+   rb^-1 ts^4 No^1 eps^-1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-34.171, -1.471]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-33.674, -0.974]]
+family db+ ts+ No+ eps+: 3 (FRAGILE 0; NOT DECIDED 3; labels differ by footing 0; calibration keys [])
+   db^2 ts^2 No^1/2 eps^3 PH [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-51.363, -42.763]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-51.17, -43.27]]
+   db^2 ts^2 No^1/2 eps^3 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-51.363, -28.863]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-51.17, -29.07]]
+   db^2 ts^3 No^1/2 eps^3 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-53.272, -29.272]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-52.995, -29.495]]
+family Pi+ rb- db- ts+ eps-: 2 (FRAGILE 0; NOT DECIDED 2; labels differ by footing 0; calibration keys [])
+   Pi^3 rb^-1 db^-3 ts^1 eps^-1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-28.773, 3.227]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-28.887, 3.113]]
+   Pi^3 rb^-1 db^-3 ts^1 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-28.773, 3.527]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-28.887, 3.413]]
+family Pi+ ts+ No+ eps+: 2 (FRAGILE 0; NOT DECIDED 2; labels differ by footing 0; calibration keys [])
+   Pi^2 ts^5 No^2 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-42.531, -4.531]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-42.35, -4.65]]
+   Pi^2 ts^4 No^2 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-40.622, -4.122]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-40.525, -4.325]]
+family Pi+ rb- ts+ No+ eps-: 2 (FRAGILE 0; NOT DECIDED 2; labels differ by footing 0; calibration keys [])
+   Pi^3 rb^-1 ts^1 No^1 eps^-1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-21.304, 10.096]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-21.412, 9.788]]
+   Pi^3 rb^-1 ts^1 No^1 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-21.304, 10.396]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-21.412, 10.088]]
+family rb- db- ts+ No+ eps-: 2 (FRAGILE 0; NOT DECIDED 2; labels differ by footing 0; calibration keys [])
+   rb^-1 db^-2 ts^2 No^1 eps^-1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-37.433, -4.033]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-37.119, -3.719]]
+   rb^-1 db^-2 ts^2 No^1 eps^-1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-37.433, -16.433]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-37.119, -16.319]]
+family Pi+ db- ts+ eps-: 2 (FRAGILE 0; NOT DECIDED 2; labels differ by footing 0; calibration keys [])
+   Pi^3 db^-2 ts^1 eps^-2 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-16.193, 13.107]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-16.455, 12.745]]
+   Pi^3 db^-2 ts^1 eps^-2 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-16.193, 0.407]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-16.455, -0.155]]
+family rb+ db- ts+ eps+: 2 (FRAGILE 0; NOT DECIDED 2; labels differ by footing 0; calibration keys [])
+   rb^1/2 db^-2 ts^3 eps^1 PH [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-45.239, -40.539]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-45.048, -40.848]]
+   rb^1/2 db^-2 ts^3 eps^1 P1 [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-45.239, -26.639]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-45.048, -26.648]]
+family Pi+ rb+ db+ ts+ eps+: 2 (FRAGILE 0; NOT DECIDED 2; labels differ by footing 0; calibration keys [])
+   Pi^2 rb^3 db^1/2 ts^5 eps^1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-35.788, 1.412]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-36.146, 0.754]]
+   Pi^2 rb^3 db^1/2 ts^5 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-35.788, 1.112]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-36.146, 0.454]]
+family Pi+ rb- db- ts+ eps+: 1 (FRAGILE 0; NOT DECIDED 1; labels differ by footing 0; calibration keys [])
+   Pi^2 rb^-1 db^-3 ts^4 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-46.485, -15.185]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-46.151, -14.851]]
+family Pi+ db- ts+ No+ eps-: 1 (FRAGILE 0; NOT DECIDED 1; labels differ by footing 0; calibration keys [])
+   Pi^3 db^-3 ts^2 No^2 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-27.89, 4.51]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-28.082, 4.218]]
+family Pi+ rb- ts+ No+ eps+: 1 (FRAGILE 0; NOT DECIDED 1; labels differ by footing 0; calibration keys [])
+   Pi^2 rb^-1 ts^4 No^1 eps^1 E [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-41.794, -6.094]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-41.531, -5.931]]
+family Pi+ rb+ db+ ts+ eps-: 1 (FRAGILE 0; NOT DECIDED 1; labels differ by footing 0; calibration keys [])
+   Pi^3 rb^3 db^1/2 ts^2 eps^-1 FERMI [crossover] c: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) ['H7/H9, H8rc NOT DECIDED (the surface is an upper bound)'] window [[-17.011, 17.589]] | a: PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) window [[-17.707, 16.493]]
+
+=== one footing only (no gated row fails on one footing, fails on the other) ===
+6
+   rb^-2 eps^1/2 P1: c SURVIVOR PENDING AUDIT [0.0325] | a FAILS AT H8rc [None]
+   No^1/2 eps^3 E: c SURVIVOR PENDING AUDIT [0.0] | a FAILS AT H7/H9 [-0.0493]
+   No^1/2 eps^3 FERMI: c SURVIVOR PENDING AUDIT [0.0] | a FAILS AT H7/H9 [-0.0493]
+   rb^-1/2 db^1 No^1 STEP: c SURVIVOR PENDING AUDIT [0.0] | a FAILS AT H7/H9 [-0.0115]
+   rb^-3 db^1/2 eps^1/2 E: c FAILS AT H8rc [None] | a SURVIVOR PENDING AUDIT [0.0]
+   db^-1 No^1/2 eps^1 STEP: c SURVIVOR PENDING AUDIT [0.0325] | a FAILS AT H7/H9 [-0.4276]
+
+=== section-4 keys: what the numeric gates read (concordance, reported only) ===
+eps: n 34; no gated row fails on both footings 0; first failing gate (canonical) {'H1': 20, 'H2': 14}
+th: n 3962; no gated row fails on both footings 241; first failing gate (canonical) {'PARTIAL': 241, 'W1g': 1461, 'H1': 603, 'H12': 37, 'H7/H9': 607, 'ILL': 1013}
+Ac: n 3943; no gated row fails on both footings 543; first failing gate (canonical) {'H1': 1275, 'PARTIAL': 470, 'ILL': 1358, 'H12': 33, 'H8rc': 53, 'SURVIVOR PENDING AUDIT': 77, 'H7/H9': 677}
+tH: n 3989; no gated row fails on both footings 749; first failing gate (canonical) {'PARTIAL': 607, 'H4': 141, 'H2': 161, 'H1': 2013, 'H12': 98, 'H6': 90, 'H5': 18, 'SURVIVOR PENDING AUDIT': 163, 'H7/H9': 419, 'ILL': 222, 'H8rc': 57}
+Ac+th: n 1132; no gated row fails on both footings 134; first failing gate (canonical) {'H1': 250, 'PARTIAL': 134, 'W1g': 416, 'ILL': 262, 'H7/H9': 65, 'H12': 5}
+tH+th: n 1131; no gated row fails on both footings 241; first failing gate (canonical) {'PARTIAL': 241, 'W1g': 494, 'H7/H9': 156, 'H1': 88, 'ILL': 138, 'H12': 14}
+Ac+tH: n 1191; no gated row fails on both footings 333; first failing gate (canonical) {'H1': 478, 'PARTIAL': 294, 'ILL': 216, 'H7/H9': 133, 'SURVIVOR PENDING AUDIT': 43, 'H8rc': 13, 'H12': 14}
+Ac+tH+th: n 154; no gated row fails on both footings 46; first failing gate (canonical) {'W1g': 71, 'H1': 37, 'PARTIAL': 46}
+   ts+ Ac+: 75 e.g. ts^1/2 Ac^1/2 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED)
+   ts+ tH-: 75 e.g. ts^1/2 tH^-3 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED)
+   ts+ tH+: 75 e.g. ts^1/2 tH^1/2 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED)
+   eps- th-: 75 e.g. eps^-3 th^-3 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)
+   eps+ th-: 75 e.g. eps^1/2 th^-3 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)
+   eps- Ac+: 75 e.g. eps^-3 Ac^1/2 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)
+   eps+ Ac+: 75 e.g. eps^1/2 Ac^1/2 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)
+   th- Ac+: 75 e.g. th^-3 Ac^1/2 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)
+   th- tH-: 75 e.g. th^-3 tH^-3 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)
+   th- tH+: 75 e.g. th^-3 tH^1/2 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)
+   Ac+ tH-: 75 e.g. Ac^1/2 tH^-3 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)
+   Ac+ tH+: 75 e.g. Ac^1/2 tH^1/2 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)
+   Pi+ Ac+: 55 e.g. Pi^1 Ac^1/2 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)
+   Pi+ th-: 49 e.g. Pi^1 th^-3 E -> PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED)
+
+=== shuffled-gate null ===
+canonical_open: real assignment 376; other 89: mean 36.27, median 0.0, max 376, nonzero 41; rank of real 3 of 90
+   largest counts (early seed web forest KiDS RC100): 376: WEB COLD COLD WEB SOFT SOFT; 376: COLD WEB COLD WEB SOFT SOFT; 376: COLD COLD WEB WEB SOFT SOFT; 307: WEB WEB COLD COLD SOFT SOFT; 307: WEB COLD WEB COLD SOFT SOFT; 307: COLD WEB WEB COLD SOFT SOFT
+canonical_s4: real assignment 322; other 89: mean 66.06, median 0.0, max 489, nonzero 41; rank of real 9 of 90
+   largest counts (early seed web forest KiDS RC100): 489: SOFT SOFT WEB WEB COLD COLD; 489: SOFT SOFT WEB COLD WEB COLD; 489: SOFT SOFT WEB COLD COLD WEB; 363: SOFT SOFT COLD WEB WEB COLD; 363: SOFT SOFT COLD WEB COLD WEB; 363: SOFT SOFT COLD COLD WEB WEB
+alt_open: real assignment 347; other 89: mean 34.61, median 0.0, max 347, nonzero 41; rank of real 3 of 90
+   largest counts (early seed web forest KiDS RC100): 347: WEB COLD COLD WEB SOFT SOFT; 347: COLD WEB COLD WEB SOFT SOFT; 347: COLD COLD WEB WEB SOFT SOFT; 282: WEB WEB COLD COLD SOFT SOFT; 282: WEB COLD WEB COLD SOFT SOFT; 282: COLD WEB WEB COLD SOFT SOFT
+alt_s4: real assignment 302; other 89: mean 64.66, median 0.0, max 482, nonzero 41; rank of real 9 of 90
+   largest counts (early seed web forest KiDS RC100): 482: SOFT SOFT WEB WEB COLD COLD; 482: SOFT SOFT WEB COLD WEB COLD; 482: SOFT SOFT WEB COLD COLD WEB; 362: SOFT SOFT COLD WEB WEB COLD; 362: SOFT SOFT COLD WEB COLD WEB; 362: SOFT SOFT COLD COLD WEB WEB
+
+=== dead families (every member fails) ===
+181 of 273 families
+kappa = 1/2 FITTED; not theory closed. Adopts nothing.

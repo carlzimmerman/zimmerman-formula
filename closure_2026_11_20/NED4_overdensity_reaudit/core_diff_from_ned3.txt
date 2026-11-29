@@ -1,0 +1,34 @@
+-"""NED3 core: a copy of NED2's ned2_core.py (sha256 b4862f0d...) with two changes, both marked NED3:
++"""NED4 core: a copy of NED3's ned3_core.py (sha256 d5154e42...) with three additions marked NED4, none of which
++changes a result when unused: an explicit threshold grid (cand["lxc"]); the turnaround row TA (cand["ta"], folded
++into H7/H9 for the label); the surface margins returned for no TA, TA and the 0.9 bracket (res["surf"]).
++
++NED3's header: a copy of NED2's ned2_core.py (sha256 b4862f0d...) with two changes, both marked NED3:
+-    if special in ("ORACLE",) or not key or form in ("ONE", "ZERO"):
++    if cand.get("lxc") is not None:                                         # NED4: explicit threshold grid
++        lXc = np.asarray(cand["lxc"], float)
++    elif special in ("ORACLE",) or not key or form in ("ONE", "ZERO"):
++            if c["kind"] == "kids" and "rta_f" in c:                        # NED4: R_ta / R_set at each lens mass
++                with np.errstate(all="ignore"):
++                    fset.setdefault("ta", []).append(np.log10(c["rta_f"] / val_))
++            # NED4: surface margins without TA, with TA (R_set <= R_ta) and with the 0.9 bracket
++            if "ta" in fset:
++                ta0 = np.min(fset["ta"], axis=0)[:, None, :]
++                res["_surf_parts"] = {"none": np.minimum(M["H7/H9"], M["H8rc"]),
++                                      "1.0": np.minimum(np.minimum(M["H7/H9"], M["H8rc"]), ta0),
++                                      "0.9": np.minimum(np.minimum(M["H7/H9"], M["H8rc"]), ta0 + math.log10(0.9))}
++                if cand.get("ta") is not None:
++                    M["H7/H9"] = np.minimum(M["H7/H9"], ta0 + math.log10(cand["ta"]))
++            else:
++                res["_surf_parts"] = {"none": np.minimum(M["H7/H9"], M["H8rc"])}
++    if "_surf_parts" in res:                                                # NED4
++        wns = walk(("H7/H9", "H8rc"), start.copy(), False)
++        surf = {}
++        for nm_, arr_ in res.pop("_surf_parts").items():
++            if wns["first_fail"] is not None:
++                surf[nm_] = dict(margin=None, other_row=wns["first_fail"])
++            else:
++                mm_ = np.where(wns["alive"], np.broadcast_to(arr_, full3), -np.inf)
++                ix_ = np.unravel_index(int(np.argmax(mm_)), full3)
++                surf[nm_] = dict(margin=float(mm_[ix_]), lXc=float(lXc[ix_[2]]), mu_fac=float(mus[ix_[0]] / env.muB1b))
++        res["surf"] = surf

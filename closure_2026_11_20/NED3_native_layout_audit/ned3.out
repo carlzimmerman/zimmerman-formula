@@ -1,0 +1,120 @@
+NED3 native-layout audit. criteria sha256 89d606add8d5a5f0ff823e0b7057bb8ac5e8de3e855c7d85e98580293c922edc (equal to SEAL). kappa = 1/2 FITTED; not theory closed. Adopts nothing.
+candidates: 130 frozen survivors of NED2, of which 62 passed its audit pass on both footings
+shell check N1_vs_FLD1: PASS {"n_rows": [667, 667], "max_rel": 0.0, "R_fold_end": [139.30484173821168, 139.30484173821168], "R_ta_end": [267.91004537623957, 267.91004537623957]}
+shell check N2_vs_GCR1: FAIL {"max_rel_Mtot_30_1000kpc": 0.04581044455628547, "r_ta": [412.09036882107347, 412.09036882078243]}
+parallel run reproduces a serial run on 12 formulas (N1, canonical): True
+
+K-REF: the reference layout through this lane's interface and engine copy gives 62 formulas on both footings; identical to NED2's 62: True
+       frozen-gate standard on the fine grid, reference layout: 83 of 130 on both footings (NED2's R + A: 83)
+K-WRONG: N1 with every radius doubled: 39 of the 62-set formulas pass against 28 for N1 (of 130: 39 vs 30); simplest members' windows (canonical) N1 {'db^2 rb^-1': [[0.855, 0.955]], 'No^2 rb^-1': None} / doubled {'db^2 rb^-1': [[1.255, 1.555]], 'No^2 rb^-1': [[-1.398, -1.398]]}; the answer changes: True
+
+K-CAL: calibration keys that read the layout (label; margin in dex), canonical / alt
+  N1          C3 K2-N: FAILS AT H7/H9 [-0.155] / FAILS AT H7/H9 [-0.153]  (hand: FAILS AT H7/H9) -> as before
+  N1          C4 K3: SURVIVOR PENDING AUDIT [+0.005] / FAILS AT H7/H9 [-0.131]  (hand: FAILS AT H7/H9) -> CHANGED
+  N1          C5 K4: FAILS AT H6 [-0.478] / FAILS AT H6 [-0.515]  (hand: FAILS AT H6) -> as before
+  N2          C3 K2-N: FAILS AT H7/H9 [-0.040] / FAILS AT H7/H9 [-0.036]  (hand: FAILS AT H7/H9) -> as before
+  N2          C4 K3: FAILS AT H7/H9 [-0.050] / FAILS AT H7/H9 [-0.046]  (hand: FAILS AT H7/H9) -> as before
+  N2          C5 K4: FAILS AT H5 [-0.002] / FAILS AT H5 [-0.023]  (hand: FAILS AT H6) -> CHANGED
+  M1_low      C3 K2-N: FAILS AT H7/H9 [-0.155] / FAILS AT H7/H9 [-0.153]  (hand: FAILS AT H7/H9) -> as before
+  M1_low      C4 K3: SURVIVOR PENDING AUDIT [+0.032] / SURVIVOR PENDING AUDIT [+0.032]  (hand: FAILS AT H7/H9) -> CHANGED
+  M1_low      C5 K4: FAILS AT H6 [-0.447] / FAILS AT H6 [-0.484]  (hand: FAILS AT H6) -> as before
+  M1_central  C3 K2-N: FAILS AT H7/H9 [-0.155] / FAILS AT H7/H9 [-0.153]  (hand: FAILS AT H7/H9) -> as before
+  M1_central  C4 K3: SURVIVOR PENDING AUDIT [+0.032] / SURVIVOR PENDING AUDIT [+0.032]  (hand: FAILS AT H7/H9) -> CHANGED
+  M1_central  C5 K4: FAILS AT H5 [-0.009] / FAILS AT H5 [-0.032]  (hand: FAILS AT H6) -> CHANGED
+  M1_high     C3 K2-N: FAILS AT H7/H9 [-0.155] / FAILS AT H7/H9 [-0.153]  (hand: FAILS AT H7/H9) -> as before
+  M1_high     C4 K3: SURVIVOR PENDING AUDIT [+0.032] / SURVIVOR PENDING AUDIT [+0.032]  (hand: FAILS AT H7/H9) -> CHANGED
+  M1_high     C5 K4: FAILS AT H5 [-0.023] / FAILS AT H5 [-0.053]  (hand: FAILS AT H6) -> CHANGED
+  M2_low      C3 K2-N: FAILS AT H7/H9 [-0.040] / FAILS AT H7/H9 [-0.036]  (hand: FAILS AT H7/H9) -> as before
+  M2_low      C4 K3: SURVIVOR PENDING AUDIT [+0.028] / SURVIVOR PENDING AUDIT [+0.008]  (hand: FAILS AT H7/H9) -> CHANGED
+  M2_low      C5 K4: FAILS AT H6 [-0.447] / FAILS AT H6 [-0.484]  (hand: FAILS AT H6) -> as before
+  M2_central  C3 K2-N: FAILS AT H7/H9 [-0.040] / FAILS AT H7/H9 [-0.036]  (hand: FAILS AT H7/H9) -> as before
+  M2_central  C4 K3: SURVIVOR PENDING AUDIT [+0.032] / SURVIVOR PENDING AUDIT [+0.032]  (hand: FAILS AT H7/H9) -> CHANGED
+  M2_central  C5 K4: FAILS AT H5 [-0.009] / FAILS AT H5 [-0.032]  (hand: FAILS AT H6) -> CHANGED
+  M2_high     C3 K2-N: FAILS AT H7/H9 [-0.040] / FAILS AT H7/H9 [-0.036]  (hand: FAILS AT H7/H9) -> as before
+  M2_high     C4 K3: SURVIVOR PENDING AUDIT [+0.032] / SURVIVOR PENDING AUDIT [+0.032]  (hand: FAILS AT H7/H9) -> CHANGED
+  M2_high     C5 K4: FAILS AT H5 [-0.023] / FAILS AT H5 [-0.053]  (hand: FAILS AT H6) -> CHANGED
+  state-only C1: FAILS AT W1g  / FAILS AT W1g 
+  state-only C2: FAILS AT H1  / FAILS AT H1 
+  state-only C6: FAILS AT H12  / FAILS AT H12 
+  state-only C7a: FAILS AT H12  / FAILS AT H12 
+  state-only C7b: FAILS AT H12  / FAILS AT H12 
+  state-only C8: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) [[-2.1, 0.4]] / PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) [[-2.1, 0.6]]
+  state-only C10: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) [[-2.3, -0.4]] / PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) [[-2.3, -0.3]]
+  the seven keys that read no layout field are unchanged from NED2's calibration: True
+K-CAL as a whole: THE NATIVE LAYOUT CHANGES THE CALIBRATION (see the rows marked CHANGED)
+
+=== re-grade: formulas with a non-empty window on both footings ===
+layout | of the 62 (audit standard) | of the 130 (audit standard) | of the 130 (frozen gates, fine grid)
+REF         | 62 (c 62, a 62) | 62 | 83
+WRONG       | 37 (c 37, a 39) | 39 | 43
+N1          | 28 (c 28, a 28) | 30 | 34
+N2          | 27 (c 27, a 27) | 29 | 34
+M1_low      | 27 (c 27, a 27) | 29 | 33
+M1_central  | 17 (c 19, a 17) | 19 | 23
+M1_high     | 17 (c 17, a 17) | 19 | 22
+M2_low      | 26 (c 27, a 26) | 28 | 32
+M2_central  | 25 (c 25, a 25) | 27 | 31
+M2_high     | 25 (c 26, a 25) | 27 | 31
+N1_zi30     | 27 (c 28, a 28) | 29 | 34
+N2_zi30     | 26 (c 27, a 27) | 28 | 33
+N1_s0.05    | 28 (c 28, a 29) | 30 | 34
+N1_s0.2     | 28 (c 28, a 29) | 30 | 36
+N2_s0.05    | 27 (c 27, a 27) | 29 | 33
+N2_s0.2     | 26 (c 26, a 26) | 28 | 34
+
+=== per mechanism (the 62-set; audit standard; NATIVE FIELDS, BORROWED LINES) ===
+mechanism 1 [canonical]: 23 formulas; with a window in N1 14, N2 14, M1 14, M2 14; in all four 14 -> SURVIVES THE NATIVE LAYOUT
+mechanism 1 [alt]: 23 formulas; with a window in N1 14, N2 14, M1 14, M2 14; in all four 14 -> SURVIVES THE NATIVE LAYOUT
+   in all four on canonical: ['Pi^1 rb^-2 db^3|STEP', 'rb^-1 db^2 eps^1|P1', 'rb^-1 db^2|E', 'rb^-1 db^2|FERMI', 'rb^-1 db^2|STEP', 'rb^-1 db^3|E', 'rb^-1 db^3|FERMI', 'rb^-1 db^3|STEP', 'rb^-1/2 db^1 eps^1|FERMI', 'rb^-1/2 db^1|E', 'rb^-1/2 db^1|FERMI', 'rb^-1/2 db^2|E']
+mechanism 2 [canonical]: 30 formulas; with a window in N1 11, N2 10, M1 10, M2 10; in all four 9 -> SURVIVES THE NATIVE LAYOUT
+mechanism 2 [alt]: 30 formulas; with a window in N1 11, N2 10, M1 10, M2 9; in all four 8 -> SURVIVES THE NATIVE LAYOUT
+   in all four on canonical: ['rb^-1 No^3 eps^1/2|STEP', 'rb^-1 No^3 eps^3|P1', 'rb^-1 No^3|E', 'rb^-1 No^3|FERMI', 'rb^-1 No^3|P1', 'rb^-1 No^3|PH', 'rb^-1 No^3|STEP', 'rb^-1/2 No^1 eps^1|P1', 'rb^-1/2 No^2 eps^2|PH']
+mixed [canonical]: 9 formulas; with a window in N1 3, N2 3, M1 3, M2 3; in all four 3 -> SURVIVES THE NATIVE LAYOUT
+mixed [alt]: 9 formulas; with a window in N1 3, N2 3, M1 3, M2 3; in all four 3 -> SURVIVES THE NATIVE LAYOUT
+   in all four on canonical: ['rb^-1 db^2 No^1/2|FERMI', 'rb^-2 db^3 No^1|FERMI', 'rb^-2 db^3 No^3|FERMI']
+
+=== the simplest members (STEP): window for log10 X_c, per layout, canonical / alt ===
+db^2 rb^-1  N1         : [[0.855, 0.955]] / [[1.024, 1.124]]
+db^2 rb^-1  N2         : [[1.155, 1.455]] / [[1.324, 1.524]]
+db^2 rb^-1  M1_low     : [[0.855, 0.955]] / [[1.024, 1.124]]
+db^2 rb^-1  M1_central : [[0.855, 0.955]] / [[1.024, 1.124]]
+db^2 rb^-1  M1_high    : [[0.855, 0.955]] / [[1.024, 1.124]]
+db^2 rb^-1  M2_low     : [[1.155, 1.455]] / [[1.324, 1.524]]
+db^2 rb^-1  M2_central : [[1.155, 1.455]] / [[1.324, 1.524]]
+db^2 rb^-1  M2_high    : [[1.155, 1.455]] / [[1.324, 1.524]]
+db^2 rb^-1  N1_zi30    : [[0.955, 1.255]] / [[1.124, 1.424]]
+db^2 rb^-1  N2_zi30    : [[1.555, 1.955]] / [[1.824, 2.124]]
+db^2 rb^-1  N1_s0.05   : [[0.855, 0.955]] / [[1.024, 1.124]]
+db^2 rb^-1  N1_s0.2    : [[0.855, 0.955]] / [[1.024, 1.124]]
+db^2 rb^-1  N2_s0.05   : [[1.155, 1.455]] / [[1.324, 1.624]]
+db^2 rb^-1  N2_s0.2    : [[1.155, 1.455]] / [[1.224, 1.624]]
+   db^2 rb^-1: survives every graded bracket: canonical True, alt True
+No^2 rb^-1  N1         : none (fails H8rc) / none (fails H8rc)
+No^2 rb^-1  N2         : none (fails H8rc) / none (fails H8rc)
+No^2 rb^-1  M1_low     : none (fails H8rc) / none (fails H8rc)
+No^2 rb^-1  M1_central : none (fails H7/H9) / none (fails H7/H9)
+No^2 rb^-1  M1_high    : none (fails H7/H9) / none (fails H7/H9)
+No^2 rb^-1  M2_low     : none (fails H8rc) / none (fails H8rc)
+No^2 rb^-1  M2_central : none (fails H8rc) / none (fails H8rc)
+No^2 rb^-1  M2_high    : none (fails H8rc) / none (fails H7/H9)
+No^2 rb^-1  N1_zi30    : none (fails H8rc) / none (fails H8rc)
+No^2 rb^-1  N2_zi30    : none (fails H8rc) / none (fails H8rc)
+No^2 rb^-1  N1_s0.05   : none (fails H8rc) / none (fails H8rc)
+No^2 rb^-1  N1_s0.2    : none (fails H8rc) / none (fails H8rc)
+No^2 rb^-1  N2_s0.05   : none (fails H8rc) / none (fails H8rc)
+No^2 rb^-1  N2_s0.2    : none (fails H8rc) / none (fails H8rc)
+   No^2 rb^-1: survives every graded bracket: canonical False, alt False
+
+=== R_set of the simplest members at the window's centre (kind z logM: R_set/R_fold [line] = kpc), canonical ===
+db^2 rb^-1 REF (log10 X_c 2.605): kids 0.3 10.75: 1.778 [0.391] = 255.3; kids 0.3 10.9: 1.781 [0.391] = 287; kids 0.3 11: 1.781 [0.391] = 309.9; forest 2.2 10: 0.562 [0.391] = 17.4; forest 2.5 10: 0.498 [0.391] = 13.6; forest 2.8 10: 0.444 [0.391] = 10.7; rc 2.29 10.45: 0.530 [0.391] = 22.4
+db^2 rb^-1 N1 (log10 X_c 0.905): kids 0.3 10.75: 2.825 [0.391] = 405.5; kids 0.3 10.9: 2.825 [0.391] = 455.1; kids 0.3 11: 2.825 [0.391] = 491.5; forest 2.2 10: 0.527 [0.391] = 16.3; forest 2.5 10: 0.423 [0.391] = 11.6; forest 2.8 10: 0.367 [0.391] = 8.8; rc 2.29 10.19: 0.484 [0.391] = 16.7; rc 2.45 9.88: 0.435 [0.385] = 11.1
+db^2 rb^-1 N2 (log10 X_c 1.305): kids 0.3 10.75: 1.746 [0.391] = 250.6; kids 0.3 10.9: 1.680 [0.391] = 270.7; kids 0.3 11: 1.666 [0.391] = 289.9; forest 2.2 10: 0.535 [0.391] = 16.6; forest 2.5 10: 0.449 [0.391] = 12.3; forest 2.8 10: 0.377 [0.391] = 9.1; rc 2.29 10.19: 0.504 [0.391] = 17.4; rc 2.45 9.88: 0.472 [0.385] = 12
+db^2 rb^-1 M1_central (log10 X_c 0.905): kids 0.3 10.75: 3.000 [0.391] = 430.6; kids 0.3 10.9: 3.000 [0.391] = 483.3; kids 0.3 11: 3.000 [0.391] = 521.9; forest 2.2 10: 0.527 [0.391] = 16.3; forest 2.5 10: 0.423 [0.391] = 11.6; forest 2.8 10: 0.367 [0.391] = 8.8; rc 2.29 10.19: 0.484 [0.391] = 16.7; rc 2.45 9.88: 0.435 [0.385] = 11.1
+db^2 rb^-1 M2_central (log10 X_c 1.305): kids 0.3 10.75: 3.000 [0.391] = 430.6; kids 0.3 10.9: 3.000 [0.391] = 483.3; kids 0.3 11: 3.000 [0.391] = 521.9; forest 2.2 10: 0.535 [0.391] = 16.6; forest 2.5 10: 0.449 [0.391] = 12.3; forest 2.8 10: 0.377 [0.391] = 9.1; rc 2.29 10.19: 0.504 [0.391] = 17.4; rc 2.45 9.88: 0.472 [0.385] = 12
+No^2 rb^-1 REF (log10 X_c -1.605): kids 0.3 10.75: 1.458 [0.391] = 209.2; kids 0.3 10.9: 1.458 [0.391] = 234.8; kids 0.3 11: 1.458 [0.391] = 253.6; forest 2.2 10: 0.550 [0.391] = 17.1; forest 2.5 10: 0.463 [0.391] = 12.7; forest 2.8 10: 0.402 [0.391] = 9.7; rc 2.29 10.45: 0.534 [0.391] = 22.6
+No^2 rb^-1 N1: no window (fails H8rc, margin -0.11276990392883218)
+No^2 rb^-1 N2: no window (fails H8rc, margin -inf)
+No^2 rb^-1 M1_central: no window (fails H7/H9, margin -0.21297051469849781)
+No^2 rb^-1 M2_central: no window (fails H8rc, margin -inf)
+
+wall 272.0 s. kappa = 1/2 FITTED; not theory closed. Adopts nothing.

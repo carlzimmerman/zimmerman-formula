@@ -1,0 +1,14 @@
+-"""NED2 core: environments, the nine quantities, and the numeric gates (FROZEN_CRITERIA.md sections 3 and 4).
++"""NED3 core: a copy of NED2's ned2_core.py (sha256 b4862f0d...) with two changes, both marked NED3:
++(1) H8rc takes the minimum over several RC100 cases, each with its own line; (2) the repository root is one level
++further up from this folder (same depth, unchanged). Layouts are supplied from outside by replacing the
++settled-surface cases and the KiDS soft-region rows (ned3_run.py).
++
++Original header: NED2 core: environments, the nine quantities, and the numeric gates (FROZEN_CRITERIA.md sections 3 and 4).
+-            fset.setdefault(c["kind"], []).append(np.where(soft, c["f"][None, None, :], 0.0).max(axis=-1))
+-        fK, fF, fR = np.min(fset["kids"], axis=0), np.max(fset["forest"], axis=0), fset["rc"][0]
++            val_ = np.where(soft, c["f"][None, None, :], 0.0).max(axis=-1)
++            if c["kind"] == "rc":                                           # NED3: each RC100 case carries its own line
++                val_ = val_ * (G2RC / c.get("line", G2RC))
++            fset.setdefault(c["kind"], []).append(val_)
++        fK, fF, fR = np.min(fset["kids"], axis=0), np.max(fset["forest"], axis=0), np.min(fset["rc"], axis=0)   # NED3

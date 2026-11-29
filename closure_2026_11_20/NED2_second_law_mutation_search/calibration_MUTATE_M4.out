@@ -1,0 +1,29 @@
+NED2 calibration MUTATE M4. kappa = 1/2 FITTED; not theory closed. Adopts nothing.
+criteria sha256 ecb4a36f2744de6b6eff460d3ff277023e7e13a1d8d3143862d5e59b326f5371 (equal to SEAL); a0kit footings {'canonical': 9.354173485820239e-11, 'alt': 1.1355672346278709e-10} (record {'canonical': 9.3603e-11, 'alt': 1.1312e-10})
+sheet sha256 e5ee23e76f09872051d075fbd435789e2dabc2b61addc99cdaa489a7e1aeb43b (equal to its SEAL)
+[environments built at 0.2 s]
+canonical: a0 9.3542e-11; rho_DE 5.835e-27 kg/m^3; mu_B1a 198.254, mu_B1b 8.8901e+06; z_BBN 4.258e+08; E1 0.722, E4 1.004; KiDS soft-region edges {10.75: 144.1, 11.0: 174.7} kpc; gas bands (Msun/pc^3) {'B1_low': [4.68e-07, 4.46e-06], 'B1_central': [2.03e-06, 1.94e-05], 'B1_high': [3.66e-06, 3.49e-05], 'B2': [3.98e-06, 0.000184]}
+alt: a0 1.1356e-10; rho_DE 8.599e-27 kg/m^3; mu_B1a 198.245, mu_B1b 8.8893e+06; z_BBN 4.258e+08; E1 0.725, E4 1.05; KiDS soft-region edges {10.75: 150.7, 11.0: 182.6} kpc; gas bands (Msun/pc^3) {'B1_low': [4.42e-07, 4.46e-06], 'B1_central': [1.92e-06, 1.94e-05], 'B1_high': [3.46e-06, 3.49e-05], 'B2': [3.55e-06, 0.000184]}
+
+id | key | hand label | canonical | alt | as required
+C1 | K1(a1) the unchanged constant: 1, ONE | FAILS AT W1 | FAILS AT W1g [-6.95 dex] | FAILS AT W1g [-7.07 dex] | yes
+C2 | K1(b) the regularising term's window: 1, ONE | FAILS AT H2 | FAILS AT H1 [-2.21 dex] (mu 0.2245, w(z 3400) 0.99987) | FAILS AT H1 [-2.23 dex] (mu 0.2138, w(z 3400) 0.99988) | yes
+C3 | K2-N: No^1, STEP | FAILS AT H7 / H9 | FAILS AT H7/H9 [-0.202 dex] | FAILS AT H7/H9 [-0.238 dex] | yes
+C4 | K3: db^1, STEP | FAILS AT H7 / H9 | FAILS AT H7/H9 [-0.165 dex] | FAILS AT H7/H9 [-0.163 dex] | yes
+C5 | K4: rb^-1, STEP | FAILS AT H6 | FAILS AT H6 [-0.447 dex] | FAILS AT H6 [-0.484 dex] | yes
+C6 | K5-A (E1): Pi^1, E | FAILS AT H12 | PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) FRAGILE (no threshold passes with the clock held to infinity) | PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) FRAGILE (no threshold passes with the clock held to infinity) | NO
+C7a | K5-B (P1): Pi^1, P1 | FAILS AT H12 | FAILS AT H12 [-19.5 dex] | FAILS AT H12 [-19.9 dex] | yes
+C7b | K5-B (PH): Pi^1, PH | FAILS AT H12 | FAILS AT H12 [-46.9 dex] | FAILS AT H12 [-47.7 dex] | yes
+C8 | K5-C (F3C): Pi^3, E | PARTIAL (W1 ONLY), FRAGILE | PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) FRAGILE (no threshold passes with the clock held to infinity) (window [[-2.1, 0.4]] (hand [-2.1, 0.4])) | PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) FRAGILE (no threshold passes with the clock held to infinity) (window [[-2.1, 0.6]] (hand [-2.1, 0.6])) | yes
+C9 | K2-T: ts^1, STEP | PARTIAL (W1 ONLY); H7, H8 (RC100), H9 NOT DECIDED | PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) H7/H9, H8rc NOT DECIDED (the surface is an upper bound) | PARTIAL (W1 ONLY; H7/H9, H8rc NOT DECIDED) H7/H9, H8rc NOT DECIDED (the surface is an upper bound) | yes
+C10 | K5-A' (FERMI, raw stiffness): Pi^1, FERMI | PARTIAL (W1 ONLY), FRAGILE | PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) FRAGILE (no threshold passes with the clock held to infinity) (window [[-2.3, -0.4]] (hand [-2.3, -0.4])) | PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) FRAGILE (no threshold passes with the clock held to infinity) (window [[-2.3, -0.3]] (hand [-2.3, -0.3])) | yes
+P1 | cold dust in the linear cosmology: 1, ONE | passes today | FAILS AT W1g [-6.95 dex] (rows H1,H2,H3,H4,H5,H6,H7lin,H13) | FAILS AT W1g [-7.07 dex] (rows H1,H2,H3,H4,H5,H6,H7lin,H13) | yes
+P2 | the law's layout in a slow galaxy: 1, ZERO | passes today | FAILS AT H1 | FAILS AT H1 | yes
+P3 | the two joined by fiat: 1, FIAT | none | SURVIVOR PENDING AUDIT (rows gated and passed: W1g,H1,H2,H3,H4,H5,H6,H7lin,H7/H9,H8rc,H10,H12,H13) | SURVIVOR PENDING AUDIT (rows gated and passed: W1g,H1,H2,H3,H4,H5,H6,H7lin,H7/H9,H8rc,H10,H12,H13) | yes
+N1 | planted nonsense: the switch inverted: Pi^-1, E | none | FAILS AT H1 | FAILS AT H1 | yes
+N2a | planted nonsense: random table, STEP: Pi^1, STEP | none | FAILS AT H1 | FAILS AT H1 | yes
+N2b | planted nonsense: random table, E: Pi^1, E | none | FAILS AT H1 [-3.77e+13 dex] | FAILS AT H1 [-3.77e+13 dex] | yes
+
+TWIN M4 bites: {'canonical': True, 'alt': True}
+C6 under the twin: PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) [0.03245202378113789] / PARTIAL (W1 ONLY; H7/H9, H8rc NOT GATED) [0.03245202378113789]
+wall 1.9 s. kappa = 1/2 FITTED; not theory closed. Adopts nothing.
