@@ -2,6 +2,69 @@
 
 **One claim: the galactic acceleration scale is set by the dark-energy density.**
 
+**Start here (29 November 2026): what changed since the bounded closure statement.** The form is unchanged: form B, as the
+15 November block below describes it. The work of 15 to 29 November was deposited on Zenodo as it landed and was pushed to this
+repository on 29 November. In one line: the search for what builds the law's halo ended in a no-go, and the tests registered for
+Gaia DR4 are sealed before the data.
+- **The joint is closed, in the member sense.** Form B needs a sixth rule: whatever turns the falling clock (cold dust) into the
+  standing clock (the law's halo, counted once). "A No-Go for the Counted-Once Halo of a Conserved Cold Field" (concept DOI
+  [10.5281/zenodo.24504172](https://doi.org/10.5281/zenodo.24504172), always the latest version; **v1.2 DOI [10.5281/zenodo.24651726](https://doi.org/10.5281/zenodo.24651726)**, 2026-11-29;
+  [PDF](closure_2026_11_28/deposit_nogo1_v1_2/NOGO1_counted_once_halo_no_go_2026.pdf)) shows that, within Newtonian order and
+  spherical symmetry, the law cannot be the counted-once halo of a conserved cold field, and lists the hypotheses a working theory
+  must drop. Versions 1.1 and 1.2 ran every door that list left open. All are shut, with the same words on both footings: a
+  tidal key FAILS COSMOLOGY; a multi-stream held edge DOES NOT BALANCE; the large-radius lensing re-read STILL FAILS; a field law
+  whose cold part does not gather is EMPTY, and stays EMPTY with kinetic terms on the law's frame (the nearest miss); an energy
+  outlet: NO OUTLET IN THE ACTION AS WRITTEN; a tensor cone matched to the photons: NO CONSTRUCT; a carrier for a count key: NO
+  CARRIER IN THE CLASS. One page: [`JOINT_CLOSURE_STATEMENT.md`](closure_2026_11_28/JCL1_joint_closure_statement/JOINT_CLOSURE_STATEMENT.md).
+  This is a statement about the members written and graded, not a theorem about every term that could be written; several
+  numbers behind it are post hoc and are marked so, and a relativistic moving-front solution is not computed.
+- **Form B is not a complete relativistic theory.** It is an action that gives the law where the clock already stands and cold
+  dust where it falls, with a counting rule and a joint that are rules, not solutions. The sixth rule stays NOT DERIVED and, by the
+  statement above, is not derivable inside this family in the member sense. This does not touch the law's fit to rotation curves
+  or any registered test.
+- **What was eliminated on the way.** "What Builds the a0 Law's Standing Halo?" (v1.3 DOI [10.5281/zenodo.24465082](https://doi.org/10.5281/zenodo.24465082)): black holes,
+  dark-energy conversion, clock completions and energy outlets eliminated, and the problem narrowed to a dilemma. "One Field, One
+  State" (DOI [10.5281/zenodo.24464123](https://doi.org/10.5281/zenodo.24464123)): no switch rule with any sink forms the halo (0 of 60 families). A ledger of the energy the
+  conversion costs (v1.1 DOI [10.5281/zenodo.24410498](https://doi.org/10.5281/zenodo.24410498)). A numeric mutation search of 23,806 switch keys: one survivor, and it does not form
+  (DOI [10.5281/zenodo.24410422](https://doi.org/10.5281/zenodo.24410422)). A closure note on early black holes, the second law and the amount wall (v1.2 DOI [10.5281/zenodo.24406486](https://doi.org/10.5281/zenodo.24406486)). "Form B
+  in One Lean File" (DOI [10.5281/zenodo.24405901](https://doi.org/10.5281/zenodo.24405901)): 86 machine-checked theorems; it certifies mathematics, not physics, and is not a
+  completion of the theory.
+- **THE COMPLETION is no longer offered as a field theory.** Its version 10 (errata only, DOI [10.5281/zenodo.24521154](https://doi.org/10.5281/zenodo.24521154), published
+  2026-11-25) says of itself that it is "NO LONGER A VIABLE FIELD THEORY": the single-field dark sector is excluded;
+  the static limit fails the Solar System as modified gravity and lensing as modified inertia; the a₀ to dark-energy link of its
+  Section 1.3 is a target relation, not a derivation; κ = ½ is fitted. What survives there is the a₀-line phenomenology, its SPARC
+  fit and the a₀(z) prediction. Section 2 of this page describes version 9 and is kept as written.
+- **Gaia DR4 (ESA lists the release for 2 December 2026): the record is sealed before the data.** Three deposits, each a time
+  stamp and not a result. (i) The wide-binary record, v1.1 (DOI [10.5281/zenodo.24517096](https://doi.org/10.5281/zenodo.24517096)), adds the one rule that was still owed: if the
+  seed-mean sweep cannot finish on DR4 there is no fallback error term, and the row reads UNDECIDED, which is "not survival, not
+  exclusion". (ii) The Milky Way's rotation curve (v1.2 DOI [10.5281/zenodo.24548465](https://doi.org/10.5281/zenodo.24548465); lanes
+  [`SB1`](closure_2026_11_25/SB1_self_built_dr4_curve), [`MWB1`](closure_2026_11_24/MWB1_milky_way_dr4_scorer)) is the one DR4
+  test that can separate form B from a dark-matter halo; wide binaries cannot, because both predict Newtonian orbits there. Said
+  against interest in that note: on Gaia DR3 a fitted NFW halo scores better than form B. (iii) "Every Way It Can Land" (v1.2 DOI
+  [10.5281/zenodo.24641587](https://doi.org/10.5281/zenodo.24641587)) registers every outcome in advance and adds a like-for-like test of form B against a halo predicted in advance,
+  with no parameter of either fitted to a rotation curve
+  ([`LFL1`](closure_2026_11_28/LFL1_like_for_like_milky_way)); stated before the data, inside 27 kpc that test cannot come out
+  for the theory, only level or against it.
+- **Two dated ALMA tests have been scored; neither is a pass.** UDS16442 (public 2026-11-25;
+  [`UDS1`](closure_2026_11_25/UDS1_uds16442_release_score)): detected; every law including Newton reads the same class, so it
+  tests the mass budget and not gravity, and no deposited prediction existed for this galaxy. GS4_24110 (public 2026-11-28; plan
+  sealed 2026-10-11, DOI [10.5281/zenodo.23303805](https://doi.org/10.5281/zenodo.23303805)): **NO VERDICT under the frozen plan** (v1.4 DOI [10.5281/zenodo.24641502](https://doi.org/10.5281/zenodo.24641502);
+  [`GS4P1`](closure_2026_11_28/GS4P1_gs4_24110_outcome_paper)). A post hoc line candidate was found, and CO(7-6) lies in the cell
+  registered before its cube was read; the comparison rests on one published decomposition of one disc.
+- **A sealed lensing prediction** (DOI [10.5281/zenodo.24378652](https://doi.org/10.5281/zenodo.24378652), 2026-11-19; [`LTP1`](closure_2026_11_19/LTP1_late_type_lensing_prediction)):
+  the stacked weak-lensing level of isolated, host-free, late-type galaxies relative to the law's own projected profile, A = 1.00
+  on each footing, fixed before the data and with no constant fitted to lensing.
+- **Predictions.** No registered prediction has come true. The scorecard of 2026-11-12 has not been re-counted since.
+- **What is next.** Gaia DR4 on 2 December 2026: wide binaries, which can kill the form and cannot confirm it, and the Milky Way's
+  rotation curve, scored by the sealed rules above. Euclid calibrated shear, June 2027.
+- **How to read the dates of this fortnight.** Many lanes of 15 to 29 November ran before they were committed here (their commits
+  are dated 29 November and say so). For those, this repository's history does not show that a criteria file preceded its run;
+  each lane's sha256 file and, where a deposit exists, the Zenodo time stamp are the record of the order. Lanes whose criteria
+  were committed alone first say so in their commit messages.
+- κ = ½ and the share 5.41 are FITTED; the theory is not closed; nothing here says the data favour the framework. AI-assisted research
+  programme; not peer reviewed; not reproduced by any outside group. The 15 November block below is kept as the record of that date;
+  where the two differ, this block is current.
+
 **Start here (15 November 2026): the record's closure statement, bounded.** The owner adopted the bounded closure statement on
 2026-11-15 as a statement of where the theory stands, "not as a pass and not as a derivation". One page:
 [`closure_2026_11_15/BCS1_bounded_closure_statement/BOUNDED_CLOSURE_STATEMENT.md`](closure_2026_11_15/BCS1_bounded_closure_statement/BOUNDED_CLOSURE_STATEMENT.md)
@@ -332,8 +395,8 @@ Sorted by robustness, not by ambition. Everything below is either a published th
 
 ## Where it stands (October 2026)
 
-> **Note (15 November 2026).** This section is the October record and is kept as written. The current state is the 15 November block
-> at the top of this page and the [bounded closure statement](closure_2026_11_15/BCS1_bounded_closure_statement/BOUNDED_CLOSURE_STATEMENT.md).
+> **Note (29 November 2026).** This section is the October record and is kept as written. The current state is the 29 November block
+> at the top of this page, then the 15 November block and the [bounded closure statement](closure_2026_11_15/BCS1_bounded_closure_statement/BOUNDED_CLOSURE_STATEMENT.md).
 
 ![Status board: every test of the theory as a coloured tile](explainers/img/status_board.png)
 
@@ -353,6 +416,8 @@ Sorted by robustness, not by ambition. Everything below is either a published th
 
 | document | what it is |
 |---|---|
+| **[closure_2026_11_28/JCL1_joint_closure_statement/JOINT_CLOSURE_STATEMENT.md](closure_2026_11_28/JCL1_joint_closure_statement/JOINT_CLOSURE_STATEMENT.md)** | **The joint closure statement (2026-11-28):** what would turn falling cold dust into the law's standing halo is closed in the member sense, door by door, with its boundary stated. Form B is not a complete relativistic theory. |
+| **[No-go note (PDF)](closure_2026_11_28/deposit_nogo1_v1_2/NOGO1_counted_once_halo_no_go_2026.pdf)** | **"A No-Go for the Counted-Once Halo of a Conserved Cold Field" (v1.2, 2026-11-29; [DOI 10.5281/zenodo.24651726](https://doi.org/10.5281/zenodo.24651726)):** the theorem, the hypotheses a working theory must drop, and the lanes that ran each open door. |
 | **[closure_2026_11_15/BCS1_bounded_closure_statement/BOUNDED_CLOSURE_STATEMENT.md](closure_2026_11_15/BCS1_bounded_closure_statement/BOUNDED_CLOSURE_STATEMENT.md)** | **The record's closure statement (adopted 2026-11-15):** the form, where it holds, where it fails, what it does not say, and what would kill it. A statement of where the theory stands, not a pass and not a derivation. |
 | **[PAPER72 (PDF)](qwen_claude_field_theory/papers_2026/PAPER72_law_with_cold_dark_energy_counted_once_2026.pdf)** | **Paper of record for the form (v1.7, 2026-11-15; [DOI 10.5281/zenodo.24249046](https://doi.org/10.5281/zenodo.24249046)):** the a₀ law with cold dark energy counted once, its gates, and what stays open. |
 | [closure_2026_11_13/CJ1_candidate_completion/SCORECARD.md](closure_2026_11_13/CJ1_candidate_completion/SCORECARD.md) | Every tested row against the form with the candidate sixth rule (45 rows; the candidate is NOT ADOPTED). |
@@ -393,6 +458,10 @@ $g^2$) at $g_{\rm bar}=a_0$, and the data choose the Langmuir one.)*
 > - **Combined:** the M/L-insensitive routes give κ = 0.417 ± 0.095 ([`CFG493`](campaign_fresh_gravity/CFG493_kappa_combined/cfg493_kappa_combined.out)).
 
 ### 2 · The field theory — THE COMPLETION (v9)
+> **Note (29 November 2026).** Version 10 (DOI [10.5281/zenodo.24521154](https://doi.org/10.5281/zenodo.24521154), published 2026-11-25) is errata only and says the document is no
+> longer a viable field theory; see the 29 November block at the top of this page. The text below describes version 9 and is kept
+> as the record of that date.
+
 The full action, the pressure promotion, the derived a₀(z), and the no-ghost/c_T = 1 health
 results — with the non-claims led by "κ = ½ NOT DERIVED".
 Verified (all script-backed): CLASS CMB pass (0.01σ vs cosmic variance) · lensing 21.2σ → 0.6σ with
@@ -487,6 +556,11 @@ Enforced by the scripts, not by trust.
 
 ## Publication record
 
+[![A No-Go for the Counted-Once Halo](https://img.shields.io/badge/A%20No--Go%20for%20the%20Counted--Once%20Halo%20(v1.2%2C%20Nov%2029%202026)-10.5281%2Fzenodo.24651726-red)](https://doi.org/10.5281/zenodo.24651726)
+[![What Builds the a0 Law's Standing Halo?](https://img.shields.io/badge/What%20Builds%20the%20a0%20Law%27s%20Standing%20Halo%3F%20(v1.3%2C%20Nov%2023%202026)-10.5281%2Fzenodo.24465082-red)](https://doi.org/10.5281/zenodo.24465082)
+[![Every Way It Can Land: Gaia DR4 Pre-Registration](https://img.shields.io/badge/Every%20Way%20It%20Can%20Land%3A%20Gaia%20DR4%20Pre--Registration%20(v1.2%2C%20Nov%2029%202026)-10.5281%2Fzenodo.24641587-blue)](https://doi.org/10.5281/zenodo.24641587)
+[![The Milky Way Prediction Sealed Before Gaia DR4](https://img.shields.io/badge/The%20Milky%20Way%20Prediction%20Sealed%20Before%20Gaia%20DR4%20(v1.2%2C%20Nov%2026%202026)-10.5281%2Fzenodo.24548465-blue)](https://doi.org/10.5281/zenodo.24548465)
+[![A Sealed Test on the Day: GS4_24110](https://img.shields.io/badge/A%20Sealed%20Test%20on%20the%20Day%3A%20GS4_24110%20(v1.4%2C%20Nov%2029%202026)-10.5281%2Fzenodo.24641502-blue)](https://doi.org/10.5281/zenodo.24641502)
 [![The a0 Law with Cold Dark Energy Counted Once](https://img.shields.io/badge/The%20a0%20Law%20with%20Cold%20Dark%20Energy%20Counted%20Once%20(v1.7%2C%20Nov%2015%202026)-10.5281%2Fzenodo.24249046-blue)](https://doi.org/10.5281/zenodo.24249046)
 [![Switching the a0 Law Off](https://img.shields.io/badge/Switching%20the%20a0%20Law%20Off%20%E2%80%94%20a%20Closed%20Class%20(v1.1%2C%20Nov%209%202026)-10.5281%2Fzenodo.24095262-red)](https://doi.org/10.5281/zenodo.24095262)
 [![The a0 Galaxy Law and its Screened Khronon Action](https://img.shields.io/badge/The%20a0%20Galaxy%20Law%20and%20its%20Screened%20Khronon%20Action%20(v2.1%2C%20Nov%209%202026)-10.5281%2Fzenodo.24092073-blue)](https://doi.org/10.5281/zenodo.24092073)
@@ -571,7 +645,9 @@ Enforced by the scripts, not by trust.
 
 Plain text on purpose, so that titles and DOIs are searchable. Versions of one record share a concept DOI; cite the concept DOI for "latest".
 
-*Rows dated 2026-10-27 and later were added on 2026-11-15 from the committed deposit records (the `*.zenodo.json` files beside each paper, and `closure_2026_11_13/FRZ6Z_zenodo_record/`). Each title is the record's current title.*
+*Rows dated 2026-11-19 and later were added on 2026-11-29. Each DOI was taken from the committed deposit records and commit messages; each title, version and date is the Zenodo record's own, read from the Zenodo API on 2026-11-29 (dates are the records' publication dates in UTC, so a deposit made late on 28 November in US Eastern time is dated 29 November).*
+
+*Rows dated 2026-10-27 to 2026-11-15 were added on 2026-11-15 from the committed deposit records (the `*.zenodo.json` files beside each paper, and `closure_2026_11_13/FRZ6Z_zenodo_record/`). Each title is the record's current title.*
 
 *The sixteen rows dated 2026-10-13 to 2026-10-24 for PAPER47, PAPER48 and PAPER50 to PAPER59 were added the same day. Their sources are the committed snapshot of the Zenodo records taken on 2026-10-21 (`deepseek_push/DS_FINAL_2026_10_21/A5_zenodo/_zenodo/all_records.json`), the deposit notes beside PAPER47 and PAPER48, and the deposit rows of `campaign_fresh_gravity/LEDGER.md`. A date is Zenodo's where the snapshot holds the record, and otherwise the date the ledger or deposit note gives. Second records of PAPER56 and PAPER57, which the ledger does not cite, are left out. Twenty-two more rows, dated 2026-06-03 to 2026-10-08, were then added from the same snapshot, each with the snapshot's own date, concept DOI, title and version string: later versions of records already listed, and records the table lacked. The 31 rows dated March to May 2026 were added last, from the same snapshot, and are labelled "AI Slop" at the owner's instruction of 2026-11-15. They are listed so that the index is complete, not as claims; the Standard Model numerology among them was publicly retracted on 2026-06-23 (see `RETRACTIONS.md`). Five more records from the snapshot were then listed under the same label, at the owner's instruction of the same day: two on other subjects (dated 2026-06-12 and 2026-08-14), and three that carry the same title and version as a row already listed (10.5281/zenodo.20772880, 10.5281/zenodo.22815998 and 10.5281/zenodo.23101139). Every Zenodo record in the snapshot now has a row or is named in one, apart from the second records of PAPER56 and PAPER57.*
 
@@ -579,6 +655,35 @@ Plain text on purpose, so that titles and DOIs are searchable. Versions of one r
 
 | date | DOI | title | version |
 |---|---|---|---|
+| 2026-11-29 | [10.5281/zenodo.24651726](https://doi.org/10.5281/zenodo.24651726) (concept 24504172) | A No-Go for the Counted-Once Halo of a Conserved Cold Field | v1.2 (five lanes on the doors left open; the joint closure statement) |
+| 2026-11-29 | [10.5281/zenodo.24641587](https://doi.org/10.5281/zenodo.24641587) (concept 24540576) | Every Way It Can Land: an Outcome-Complete Pre-Registration for Gaia DR4 Wide Binaries and the Milky Way | v1.2 (DR4OC1; a like-for-like Milky Way test registered before the data) |
+| 2026-11-29 | [10.5281/zenodo.24641502](https://doi.org/10.5281/zenodo.24641502) (concept 24636574) | A Sealed Test on the Day: GS4_24110 in ALMA \[CI\](2-1). No Verdict Under the Frozen Plan, a Post Hoc Line Candidate, and CO(7-6) Found in the Cell Registered Before It Was Read | v1.4 (GS4P1; a third published stellar mass and what was already published; NO VERDICT under the frozen plan) |
+| 2026-11-29 | [10.5281/zenodo.24640922](https://doi.org/10.5281/zenodo.24640922) (concept 24636574) | A Sealed Test on the Day: GS4_24110 in ALMA \[CI\](2-1). No Verdict Under the Frozen Plan, a Post Hoc Line Candidate, and CO(7-6) Found in the Cell Registered Before It Was Read | v1.3 (GS4P1; the three-way table) |
+| 2026-11-29 | [10.5281/zenodo.24640777](https://doi.org/10.5281/zenodo.24640777) (concept 24540576) | Every Way It Can Land: an Outcome-Complete Pre-Registration for Gaia DR4 Wide Binaries and the Milky Way | v1.1 (DR4OC1; first addendum, before the data) |
+| 2026-11-29 | [10.5281/zenodo.24640714](https://doi.org/10.5281/zenodo.24640714) (concept 24636574) | A Sealed Test on the Day: GS4_24110 in ALMA \[CI\](2-1). No Verdict Under the Frozen Plan, a Post Hoc Line Candidate, and CO(7-6) Found in the Cell Registered Before It Was Read | v1.2 (GS4P1; rewritten around amendment A3) |
+| 2026-11-29 | [10.5281/zenodo.24640373](https://doi.org/10.5281/zenodo.24640373) (concept 24636574) | A Sealed Test on the Day: GS4_24110 in ALMA \[CI\](2-1). No Verdict Under the Frozen Plan, a Post Hoc Line Candidate, and CO(7-6) Found in the Cell Registered Before It Was Read | v1.1 (GS4P1; the CO(7-6) result) |
+| 2026-11-28 | [10.5281/zenodo.24636575](https://doi.org/10.5281/zenodo.24636575) (concept 24636574) | A Sealed Test on the Day: GS4_24110 in ALMA \[CI\](2-1). No Verdict Under the Frozen Plan, a Post Hoc Line Candidate, and a CO(7-6) Test Registered Before It Is Read | v1.0 (GS4P1; NO VERDICT under the frozen plan) |
+| 2026-11-26 | [10.5281/zenodo.24548465](https://doi.org/10.5281/zenodo.24548465) (concept 24547877) | How Fast Does the Milky Way Spin Far From Its Centre? A Prediction Sealed Before Gaia DR4, and How We Will Check It | v1.2 (SBP1; the figure shows both footings) |
+| 2026-11-26 | [10.5281/zenodo.24548133](https://doi.org/10.5281/zenodo.24548133) (concept 24547877) | How Fast Does the Milky Way Spin Far From Its Centre? A Prediction Sealed Before Gaia DR4, and How We Will Check It | v1.1 (SBP1; a post hoc head-to-head on Gaia DR3) |
+| 2026-11-26 | [10.5281/zenodo.24547878](https://doi.org/10.5281/zenodo.24547878) (concept 24547877) | How Fast Does the Milky Way Spin Far From Its Centre? A Prediction Sealed Before Gaia DR4, and How We Will Check It | v1.0 (SBP1; plain-English seal note, before the data) |
+| 2026-11-25 | [10.5281/zenodo.24540577](https://doi.org/10.5281/zenodo.24540577) (concept 24540576) | Every Way It Can Land: an Outcome-Complete Pre-Registration for Gaia DR4 Wide Binaries and the Milky Way | v1.0 (DR4OC1; made before the data) |
+| 2026-11-25 | [10.5281/zenodo.24521154](https://doi.org/10.5281/zenodo.24521154) (concept 21863521) | The completion: a relativistic field theory carrying a_0 = kappa c sqrt(G rho_Lambda) | v10 (errata only: no longer a viable field theory) |
+| 2026-11-24 | [10.5281/zenodo.24517096](https://doi.org/10.5281/zenodo.24517096) (concept 24248714) | Gaia DR4 Wide Binaries: the Pre-Data Record of a Screened, Newtonian Prediction and Its Scoring Rule (Archive Note) | v1.1 (DR4REC1; the no-fallback decision of 2026-11-24) |
+| 2026-11-24 | [10.5281/zenodo.24517095](https://doi.org/10.5281/zenodo.24517095) (concept 24504172) | A No-Go for the Counted-Once Halo of a Conserved Cold Field | v1.1 (three lanes: a tidal key, a multi-stream edge, the large-radius lensing re-read) |
+| 2026-11-24 | [10.5281/zenodo.24504173](https://doi.org/10.5281/zenodo.24504173) (concept 24504172) | A No-Go for the Counted-Once Halo of a Conserved Cold Field | v1.0 (the no-go note) |
+| 2026-11-23 | [10.5281/zenodo.24465082](https://doi.org/10.5281/zenodo.24465082) (concept 24431188) | What Builds the a0 Law's Standing Halo? Black Holes, Dark-Energy Conversion, Clock Completions and Energy Outlets Eliminated, and the Problem Narrowed to a Dilemma | v1.3 (elimination note) |
+| 2026-11-23 | [10.5281/zenodo.24464123](https://doi.org/10.5281/zenodo.24464123) (concept 24464122) | One Field, One State: Why the a0 Law's Halo Needs Conversion at a Front, and Where Its Energy Books Stand | v1.0 (delivery-mechanism note) |
+| 2026-11-23 | [10.5281/zenodo.24452275](https://doi.org/10.5281/zenodo.24452275) (concept 24431188) | What Builds the a0 Law's Standing Halo? Black Holes, Dark-Energy Conversion, Clock Completions and Energy Outlets Eliminated, and the Problem Narrowed to a Dilemma | v1.2 (elimination note) |
+| 2026-11-22 | [10.5281/zenodo.24443975](https://doi.org/10.5281/zenodo.24443975) (concept 24431188) | What Builds the a0 Law's Standing Halo? Black Holes, Dark-Energy Conversion and Clock Completions Eliminated, and the Problem Narrowed to Delivery | v1.1 (elimination note) |
+| 2026-11-22 | [10.5281/zenodo.24431189](https://doi.org/10.5281/zenodo.24431189) (concept 24431188) | What Builds the a0 Law's Standing Halo? Black Holes, Dark-Energy Conversion and Clock Completions Eliminated, and the Problem Narrowed to Delivery | v1.0 (elimination note) |
+| 2026-11-21 | [10.5281/zenodo.24410498](https://doi.org/10.5281/zenodo.24410498) (concept 24409856) | The Energy Cost of Turning Cold Dust into the a0 Law's Standing Halo: a Ledger with Lean Certificates | v1.1 (energy ledger) |
+| 2026-11-21 | [10.5281/zenodo.24410422](https://doi.org/10.5281/zenodo.24410422) (concept 24410421) | A Numeric Mutation Search for the Second Law of the a0 Law's Form B: 23,806 Switch Keys, One Survivor, and Why It Does Not Form | v1.0 (negative-results note; lanes NED2 to NED5) |
+| 2026-11-21 | [10.5281/zenodo.24409857](https://doi.org/10.5281/zenodo.24409857) (concept 24409856) | The Energy Cost of Turning Cold Dust into the a0 Law's Standing Halo: a Ledger with Lean Certificates | v1.0 (energy ledger) |
+| 2026-11-20 | [10.5281/zenodo.24406486](https://doi.org/10.5281/zenodo.24406486) (concept 24401269) | Early Black Holes, the Second Law and the Amount Wall: a Closure Note on the a0 Law's Form B | v1.2 (closure note) |
+| 2026-11-20 | [10.5281/zenodo.24405901](https://doi.org/10.5281/zenodo.24405901) (concept 24405900) | Form B in One Lean File: 86 Machine-Checked Theorems, Two Fitted Constants and One Hypothesis | v1.0 (Lean certificate; mathematics, not physics) |
+| 2026-11-20 | [10.5281/zenodo.24405672](https://doi.org/10.5281/zenodo.24405672) (concept 24401269) | Early Black Holes, the Second Law and the Amount Wall: a Closure Note on the a0 Law's Form B | v1.1 (closure note) |
+| 2026-11-20 | [10.5281/zenodo.24401270](https://doi.org/10.5281/zenodo.24401270) (concept 24401269) | Early Black Holes, the Second Law and the Amount Wall: a Closure Note on the a0 Law's Form B | v1.0 (closure note) |
+| 2026-11-19 | [10.5281/zenodo.24378652](https://doi.org/10.5281/zenodo.24378652) (concept 24378651) | A Sealed Prediction for the Weak-Lensing Level of Isolated Late-Type Galaxies (Pre-Data Note) | v1.0 (pre-data note) |
 | 2026-11-15 | [10.5281/zenodo.24249046](https://doi.org/10.5281/zenodo.24249046) (concept 24106866) | The a0 Law with Cold Dark Energy Counted Once: the Form the Record Closes On, Its Gates, and What Stays Open (Working Note) | v1.7 (PAPER72; the closure statement deposited; the Gaia DR4 record made before the data; the sealed wide-binary prediction unchanged under the adopted stiffness; no new graded row) |
 | 2026-11-15 | [10.5281/zenodo.24248715](https://doi.org/10.5281/zenodo.24248715) (concept 24248714) | Gaia DR4 Wide Binaries: the Pre-Data Record of a Screened, Newtonian Prediction and Its Scoring Rule (Archive Note) | v1.0 (DR4REC1; the pre-registration with its 22 amendments, the owner decisions, the sealed prediction and the release-day tools, deposited before the data; a time stamp, not a result) |
 | 2026-11-15 | [10.5281/zenodo.24246863](https://doi.org/10.5281/zenodo.24246863) (concept 24106866) | The a0 Law with Cold Dark Energy Counted Once: the Form the Record Closes On, Its Gates, and What Stays Open (Working Note) | v1.6 (PAPER72; a blind build confirms the caustic holds as labels, fragile; the charge-conserving layout fails the forest) |
