@@ -1,0 +1,87 @@
+Instantaneous native clock response on four finite-μ spherical initial slices
+29 November 2026. Dimensionless fixture units, c=4πG=1.
+
+All four initial slices have growing central charge contrast. The central
+absolute charge density falls in each case; the surrounding cosmological
+density falls faster. The shell and slower core expansion are prescribed
+initial data. This calculation gives their initial derivative in the exact
+native E2/E3 equations evaluated on the constraint solution. It establishes
+neither lasting growth nor later collapse.
+
+Derivation. In zero-shift clock coordinates x is comoving and initially the
+areal radius. Set d=μ²/K, v=LR², Z=R²P_s, Π=Z'/v, B=1+γF'(Π), T=B/Q.
+Define z=∂τZ, g=∂τ ln T, C=γF''/B, η=(ln T)', D=T+dQC. Write
+s_R=−N K_t, s_L=−N K_r and s=s_L+2s_R. These are the fractional coordinate-
+time rates of R,L,v. U(p)=p/(1−|p|/a0) and p=KZ/R² are signed. The native
+current E3 and the differentiated E2 give, with coefficients on the given slice,
+
+  z'/v = [d{Qg−(Q−1)s+QCΠs}−Tηz/v]/D,
+  g'   = η[s_L−C(z'/v−Πs)] + L U'(p)K/(BR²) [z−2Zs_R].              (1)
+
+Indeed, ∂τB/B=C(z'/v−Πs), ∂τQ/Q=∂τB/B−g, and
+∂τ[v d(Q−1)]+(Tz)'=0. On these convex-branch fixtures D>0. The boundary
+conditions are z=O(x³) at the regular centre and g→(Q∞−1)s∞/Q∞ in the
+homogeneous expanding exterior, whose initial polarization is zero. The
+latter is native homogeneous charge conservation. At large x the background
+extrinsic curvature retains the integrated mass tail. The solver uses the
+actual slice curvature there and approximates the asymptotic condition at
+three successively larger outer radii. The clock normalization is the same
+throughout, so these comparisons are taken on the same τ slices.
+
+For a finite outer radius with prescribed g, the two boundary conditions
+determine a unique regular tangent in this class. For the difference of two
+solutions the z equation has strictly positive coefficient v dQ/D on g for
+x>0. After substitution the g equation has strictly positive coefficient
+LKU'/(BR²)+Tη²C/(Dv) on z. The diagonal coefficients are finite at the
+centre; the apparent radial singularity multiplying z is regular on z=O(x³).
+A regular homogeneous solution with g(0)>0 starts with z>0 and stays in
+the positive quadrant by the integrating-factor form of both equations. In
+particular it has g>0 at the endpoint. Negative initial g reverses the signs.
+The regular branch has a single free centre value g(0): in the homogeneous
+central ball its radial equation is the regular spherical modified Helmholtz
+equation with smooth coefficients, and the other solution is singular there.
+Thus shooting gives uniqueness and existence for the finite linear problem.
+
+Central charge. The full clock charge density is
+ρ_Q=d(Q−1)+(TZ)'/v. Initially Z vanishes on the entire central ball, hence
+  ∂τρ_Q(0)=−s_c ρ_Q(0),
+  ∂τ[ρ_Q(0)/ρ_Q(∞)−1] = [ρ_Q(0)/ρ_Q(∞)](s∞−s_c).
+The code independently evaluates the full derivative via the solved central
+gradient lim(z/x³). The algebraic contribution alone instead gives
+∂τ[d(Q_c−1)]=−dQ_c g_c because F''(0)=0. The induced polarization divergence
+accounts for the difference. Outward onset Ṗ_s~x lim(z/x³) respects the
+vanishing of a regular radial vector exactly at x=0.
+
+κ     exterior     g_c          lim(z/x³)     full contrast'   μ contrast'
+      charge/b
+0.50     2       0.001002532   0.000107836       0.187731       0.177642
+0.50     7       0.000833432   0.000126428       0.214462       0.202635
+0.75     2       0.001002169   0.000107982       0.187743       0.177641
+0.75     7       0.000833092   0.000126600       0.214481       0.202638
+
+Here contrast denotes the ratio to the evolving asymptotic density minus
+one, and its prime in the table denotes the initial common clock-time
+derivative. Exterior abundance is supplied independently on each slice.
+Consequently this response discriminates neither a universal κ nor a
+universal charge abundance. No physical time or growth duration is inferred.
+
+Validation. check.py reconstructs the profiles from ../check.py and checks
+the central charge and expansion ratios against the registered construction.
+The homogeneous control removes curvature and polarization and recovers
+g=g∞ and z=0. The collocation solver uses the regular variable z/x² with
+the explicit −2(z/x²)/x term supplied as a singular matrix. Equation (1)
+is also checked using independent derivatives of the resulting spline.
+On the finest solves the maximum of the sampled original E3 residuals
+is 2.34e−9; the corresponding differentiated E2 maximum is 9.31e−10.
+Extending x_max from 4 to 8 changes the central μ contrast rate by at most
+1.24e−11. Extending from 8 to 12 gives agreement at machine precision.
+Halving the background mesh spacing to .001 while tightening the collocation
+tolerance from 2e−8 to 2e−9 changes that rate by at most 1.30e−9.
+
+Reproduce with Python and SciPy including scipy.integrate.cumulative_simpson:
+python -I -B check.py. An independent run used SciPy 1.14.1 and recovered
+the same central rates; rounding in the residuals differed by at most 3e−18. Output on
+stdout is result.json; it includes all 16 solves and the homogeneous control.
+The input script SHA-256 is fd9d61983c7e1987ede0ccb06431f7238c1145fa1953350f83bc4d90e844490f.
+See PAPER70_field_equations_closure_2026.tex lines 65–71 for E2/E3,
+and ../RESULT.txt for the initial data, boundary convention, and provenance.
