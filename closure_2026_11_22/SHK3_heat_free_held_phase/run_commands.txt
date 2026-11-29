@@ -1,0 +1,15 @@
+# SHK3 re-run commands (run from this folder; repo root = ../..). CPU only, nice -n 19, < 0.2 GB per process, <= 6 processes.
+# Deterministic: every run stops at t0, at the 4,000,000-step cap, on a zone inversion or dt < 1e-12 (no wall-clock cap).
+# Wall times below are from this session (load average ~17 on 16 cores from other sessions); results do not depend on them.
+
+SHK3_DTFAC=1.0 nice -n 19 python3 -I -B shk3_fluid.py ka > run_ka.txt 2>&1              # 2 s  (KA-N, KA-S; DTFAC 1 as in SHK1)
+./run_base.sh S1 > run_base_S1.txt 2>&1 &                                                  # ~40 s (6 BASE runs, 9.4 / 10.45 / 11.5)
+./run_base.sh S2 > run_base_S2.txt 2>&1 &                                                  # ~21 s
+SHK3_OUTD=runs_S1 nice -n 19 python3 -I -B shk3_fluid.py base canonical 10.45 1.5 nan 200 > run_base_S1_N200.txt 2>&1   # 5 s (KA-RES)
+wait
+nice -n 19 python3 -I -B shk3_kth.py runs_S1 S1 ; nice -n 19 python3 -I -B shk3_kth.py runs_S2 S2    # < 1 s each (equal SHK1's k_th exactly)
+./run_all.sh > run_all.txt 2>&1                                                            # 309 s wall, six chains (MAIN, C1, MU, MD, MAIN N_z 200, S2)
+nice -n 19 python3 -I -B shk3_grade.py                                                     # < 1 s -> shk3_grade.out / .json
+# AMENDMENTS A1 (POST HOC diagnostics)
+nice -n 19 python3 -I -B shk3_diag.py runs_S1 main 400 ; nice -n 19 python3 -I -B shk3_diag.py runs_S1 main 200 ; nice -n 19 python3 -I -B shk3_diag.py runs_S2 main 400   # ~1 s each
+./run_A1_dtfac.sh > run_A1_dtfac.txt 2>&1 ; nice -n 19 python3 -I -B shk3_diag.py runs_A1_dtfac005 main 400                       # 39 s wall (4 parallel)

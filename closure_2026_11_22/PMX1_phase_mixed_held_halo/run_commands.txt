@@ -1,0 +1,29 @@
+# PMX1 re-run commands (run from this folder; repo root = ../..). CPU only, nice -n 19, <= 4 processes, < 1 GB per
+# Python process (Lean maps Mathlib's .olean files: 5.8 GB resident, file-backed; see RESULT.md section 6).
+# Wall times are from this session's logs (machine shared with other lanes, load ~30 on 16 cores).
+
+# Part A (Q1): sympy derivation and its MUTATE twin (A6, push off)
+nice -n 19 python3 -I -B pmx1_derive.py                 # 0.35 s -> pmx1_derive.out/.json (A1-A5 PASS)
+nice -n 19 python3 -I -B pmx1_derive.py MUTATE          # 0.3 s  -> pmx1_derive_MUTATE.out/.json (A1, A3, A5 FAIL as they must)
+nice -n 19 python3 -I -B pmx1_tolerance.py              # 0.1 s  -> pmx1_tolerance.out/.json (f_osc,max per cell, A7 mixing clock)
+
+# Lean (from fable_independent_2026/lean_2026)
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_22/PMX1_phase_mixed_held_halo/PMX1.lean          # exit 0, 29 s
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_22/PMX1_phase_mixed_held_halo/PMX1_MUTATE.lean   # must fail: exit 1, 6 s
+
+# Part B (Q2, Q3). First launch (3 workers): only its 4 dust runs finished (231-446 s each); the CA runs were stopped
+# (AMENDMENTS A4) -> log run_shells_first.txt. To re-run the dust arm alone:
+nice -n 19 python3 -I -B pmx1_shells.py 4 dust:canonical:9.4:2:0 dust:canonical:10.45:2:0 dust:alt:9.4:2:0 dust:alt:10.45:2:0
+# Second launch (A4 step floor; CP dropped; run_shells_cmd2.txt) was stopped after 12 min with no output (A5).
+# Third launch (A5): 36 runs (KAS, Hcoh 0.1, MT1-MT3, Hcoh 0.03/0.3, Hinc 0.3/1.0), 4 workers, 03:11-03:59 UTC;
+# 32 finished (MT1 0.1 s; KAS 40-84 s; Hcoh/Hinc/MT2 62-632 s; MT3 292-710 s); the 4 Hinc 1.0 runs were stopped at the wall limit (A6)
+sh run_shells_cmd3.txt > run_shells3.txt 2>&1
+# POST HOC diagnostic of the dust stage (AMENDMENTS A2), one cell
+nice -n 19 python3 -I -B pmx1_dust_diag.py 1 dust:canonical:10.45:2:0 > run_dust_diag_eta0.01.txt 2>&1     # 217 s (then rename diag/ outputs *_eta0.01)
+PMX1_ETA=0.005 nice -n 19 python3 -I -B pmx1_dust_diag.py 1 dust:canonical:10.45:2:0 > run_dust_diag_eta0.005.txt 2>&1   # 421 s (A3)
+
+# Section 4: SHK1's MAIN arm on supply S1, modified copy with the PMX1 recorder (4 runs, 10-16 s each)
+./run_shk1.sh > run_shk1.txt 2>&1
+
+# Grader (words, MUTATE, Q3, SHK1 comparison, Jeans check)
+nice -n 19 python3 -I -B pmx1_grade.py                  # -> pmx1_grade.out/.json

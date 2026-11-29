@@ -1,0 +1,37 @@
+../../closure_2026_11_22/PMX1_phase_mixed_held_halo/PMX1_MUTATE.lean:16:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+../../closure_2026_11_22/PMX1_phase_mixed_held_halo/PMX1_MUTATE.lean:19:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+../../closure_2026_11_22/PMX1_phase_mixed_held_halo/PMX1_MUTATE.lean:22:2: error: linarith failed to find a contradiction
+s1 s2 c1 c2 : ℝ
+h1 : 0 ≤ s1
+h1' : s1 < 1
+h2 : 0 ≤ s2
+h2' : s2 < 1
+e1 : s1 ^ 2 = (1 - s1) * c1
+e2 : s2 ^ 2 = (1 - s2) * c2
+hc : c1 < c2
+h : s1 ≤ s2
+hc1 : 0 ≤ c1
+⊢ False
+failed
+../../closure_2026_11_22/PMX1_phase_mixed_held_halo/PMX1_MUTATE.lean:25:35: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+real 6.14
+user 2.34
+sys 2.36
+exit 1

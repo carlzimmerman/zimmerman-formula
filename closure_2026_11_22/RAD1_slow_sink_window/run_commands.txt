@@ -1,0 +1,28 @@
+# RAD1 re-run commands (from this folder; repo root = ../..). CPU only, nice -n 19, < 0.5 GB per process.
+# SCR = any scratch folder (binned source histories, ~1.7 GB in all, regenerable); here it was the session scratchpad.
+SCR=/path/to/scratch/rad1
+
+# Part 0(a) Lean (from the Lean project)
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_22/RAD1_slow_sink_window/RAD1.lean          # exit 0 (~10-35 s)
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_22/RAD1_slow_sink_window/RAD1_MUTATE.lean   # must fail (exit 1)
+
+# Part 1 derivation (sympy) and MT2 ghost twin
+nice -n 19 python3 -I -B rad1_derive.py rad1_derive.json > rad1_derive.out                       # < 1 s
+nice -n 19 python3 -I -B rad1_derive.py rad1_derive_MUTATE.json MUTATE > rad1_derive_MUTATE.out  # < 1 s
+
+# Part 0(b) energetics
+nice -n 19 python3 -I -B rad1_part0.py rad1_part0.json > rad1_part0.out                          # ~3 s
+
+# Static bounds, KA-S, health H
+nice -n 19 python3 -I -B rad1_static.py rad1_static.json > rad1_static.out                       # ~20 s
+
+# Sources. S-PL as frozen (A1 set-up, KA-PL fails) is kept as rad1_pl_asfrozen.py/.out/.json (it writes rad1_pl.* if re-run)
+nice -n 19 python3 -I -B rad1_pl.py $SCR/pl 3 > run_pl.txt 2>&1                                 # A2 set-up, ~2 min on 3 processes
+sh run_fluid.sh $SCR/fl > run_fluid.txt 2>&1                                                    # 8 SHK1 S1 runs with the recorder, ~1 min on 4 processes
+nice -n 19 python3 -I -B rad1_pl_A3.py $SCR/plA3 3 > run_pl_A3.txt 2>&1                         # POST HOC A3/A4 arms, ~2.5 min
+sh run_fluid_res.sh $SCR/fl_res > run_fluid_res.txt 2>&1                                        # reported resolution check, ~20 s
+
+# Window, as frozen (KA-R, words, MUTATE MT1/MT4/MT5, constraints) and POST HOC A3/A4
+nice -n 19 python3 -I -B rad1_window.py $SCR rad1_window.json > rad1_window.out                 # ~7 min
+nice -n 19 python3 -I -B rad1_window_A3.py $SCR rad1_window_A3.json > rad1_window_A3.out        # ~15 min
+nice -n 19 python3 -I -B rad1_fluid_res.py $SCR rad1_fluid_res.json > rad1_fluid_res.out        # ~1 min

@@ -1,0 +1,105 @@
+../../closure_2026_11_21/RRG1_rearrangement_budget/RRG1_MUTATE.lean:131:33: error: Application type mismatch: The argument
+  hlt
+has type
+  ¬t < s
+but is expected to have type
+  ¬s < t
+in the application
+  not_lt.mp hlt
+../../closure_2026_11_21/RRG1_rearrangement_budget/RRG1_MUTATE.lean:138:2: error: ring failed, ring expressions not equal
+x : ℝ
+hs : √(1 + 4 * x ^ 2) ^ 2 = 1 + 4 * x ^ 2
+⊢ 1 - √(1 + 4 * x ^ 2) = 0
+../../closure_2026_11_21/RRG1_rearrangement_budget/RRG1_MUTATE.lean:148:2: error: linarith failed to find a contradiction
+x : ℝ
+hx : 0 < x
+hs : √(1 + 4 * x ^ 2) ^ 2 = 1 + 4 * x ^ 2
+h1 : 1 < √(1 + 4 * x ^ 2)
+a✝ : (√(1 + 4 * x ^ 2) - 1) / 2 ≤ 1
+⊢ False
+failed
+../../closure_2026_11_21/RRG1_rearrangement_budget/RRG1_MUTATE.lean:157:2: error: linarith failed to find a contradiction
+x : ℝ
+hx : x ∈ Set.Ici 0
+y : ℝ
+x✝ : y ∈ Set.Ici 0
+hxy : x < y
+hx0 : 0 ≤ x
+h : 1 + 4 * x ^ 2 < 1 + 4 * y ^ 2
+h2 : √(1 + 4 * x ^ 2) < √(1 + 4 * y ^ 2)
+a✝ : (√(1 + 4 * x ^ 2) - 1) / 2 ≤ (√(1 + 4 * y ^ 2) - 1) / 2
+⊢ False
+failed
+../../closure_2026_11_21/RRG1_rearrangement_budget/RRG1_MUTATE.lean:167:4: error: linarith failed to find a contradiction
+case mp.h1
+x Xs : ℝ
+hx : 0 < x
+hXs : 0 < Xs
+hq : halo x ^ 2 + halo x = x ^ 2
+hp : 0 < halo x
+h : halo x = Xs
+a✝ : x ^ 2 < halo x * (2 + halo x)
+⊢ False
+failed
+../../closure_2026_11_21/RRG1_rearrangement_budget/RRG1_MUTATE.lean:170:6: error: ring failed, ring expressions not equal
+x Xs : ℝ
+hx : 0 < x
+hXs : 0 < Xs
+hq : halo x ^ 2 + halo x = x ^ 2
+hp : 0 < halo x
+h : x ^ 2 = Xs * (2 + Xs)
+⊢ Xs = 0
+../../closure_2026_11_21/RRG1_rearrangement_budget/RRG1_MUTATE.lean:177:35: error: unsolved goals
+m : ℝ → ℝ
+Xs xs xta : ℝ
+hm : m (xta / xs) ≠ 0
+⊢ Xs = 2 * Xs
+../../closure_2026_11_21/RRG1_rearrangement_budget/RRG1_MUTATE.lean:185:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  min xta x
+in the target expression
+  Xs * m (min x xta / xs) / m (xta / xs) = Xs
+
+m : ℝ → ℝ
+Xs xs xta x : ℝ
+hm : m (xta / xs) ≠ 0
+hx : x ≤ xta
+⊢ Xs * m (min x xta / xs) / m (xta / xs) = Xs
+../../closure_2026_11_21/RRG1_rearrangement_budget/RRG1_MUTATE.lean:190:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a - ?b + ?b
+in the target expression
+  CR m Xs xs xta xta - CR m Xs xs xta xk - CR m Xs xs xta xk = Xs
+
+m : ℝ → ℝ
+Xs xs xta xk : ℝ
+hm : m (xta / xs) ≠ 0
+⊢ CR m Xs xs xta xta - CR m Xs xs xta xk - CR m Xs xs xta xk = Xs
+../../closure_2026_11_21/RRG1_rearrangement_budget/RRG1_MUTATE.lean:196:41: error: Application type mismatch: The argument
+  h
+has type
+  D < 0
+but is expected to have type
+  0 < D
+in the application
+  div_pos h
+../../closure_2026_11_21/RRG1_rearrangement_budget/RRG1_MUTATE.lean:198:4: error: Tactic `assumption` failed
+
+case refine_1
+D A : ℝ
+hA : 0 < A
+h : 0 < D / A
+this : 0 < D
+⊢ D < 0
+../../closure_2026_11_21/RRG1_rearrangement_budget/RRG1_MUTATE.lean:211:49: error: unsolved goals
+D A : ℝ
+hA : 0 < A
+⊢ 0 ≤ D ∧ D ≤ A ↔ 0 ≤ D ∧ D ≤ 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_21/RRG1_rearrangement_budget/RRG1_MUTATE.lean:216:49: error: unsolved goals
+x : ℝ
+⊢ logb 10 x⁻¹ * 2 = logb 10 x⁻¹ * 3
+exit 1

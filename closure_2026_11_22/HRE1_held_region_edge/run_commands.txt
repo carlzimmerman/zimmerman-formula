@@ -1,0 +1,9 @@
+# HRE1 re-run commands (from this folder; repo root = ../..). CPU only, < 0.1 GB, nice 19. Each python step < 10 s.
+nice -n 19 python3 -I -B hre1_derive.py hre1_derive.json > hre1_derive.out                       # sympy E1, T-S, T-X, T-B, E4
+nice -n 19 python3 -I -B hre1_derive.py hre1_derive_MUTATE.json MUTATE > hre1_derive_MUTATE.out  # MT2 tension sign flipped: T-S must fail
+R=../../closure_2026_11_21
+nice -n 19 python3 -I -B hre1_numbers.py $R/RRG1_rearrangement_budget/rrg1_budget.json ../MDF1_mass_defect_payment/mdf1_numbers.json hre1_derive.json hre1_numbers.json > hre1_numbers.out   # force table, shooting, KA1-4, MT1, MT3
+nice -n 19 python3 -I -B hre1_check.py hre1_check.json > hre1_check.out                          # independent finite-difference check of T-S
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_22/HRE1_held_region_edge/HRE1.lean          # exit 0 (compile.txt)
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_22/HRE1_held_region_edge/HRE1_MUTATE.lean   # must fail (compile_MUTATE.txt)
+# A re-run of hre1_numbers.py gives identical JSON apart from the timing line (checked).

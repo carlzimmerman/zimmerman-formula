@@ -1,0 +1,81 @@
+{
+ "lane": "DSW1",
+ "criteria_sha256": "f72582a6d76940fe18ab51e168c83f59496523f55585e27dc1fc9bdc0d4ed43a",
+ "mutate": false,
+ "D1": {
+  "energy_identity": "0",
+  "momentum_identity": "0",
+  "explicit_t": "0",
+  "energy_conserved": true,
+  "momentum_conserved": true,
+  "noether_residual": "0",
+  "N": "(K*(-g*(m1 - m2*(2*Phi(t, x) + 2*Derivative(phi(t, x), t) + Derivative(phi(t, x), x)**2) + m5*P(t, x)**2)*f(sigma(t, x)) + Derivative(P(t, x), x)) - (2*Phi(t, x) + 2*Derivative(phi(t, x), t) + Derivative(phi(t, x), x)**2)*Mu2(sigma(t, x))/2)/K",
+  "flux_minus_Nv": "2*g*m4*f(sigma(t, x))*Derivative(phi(t, x), x)"
+ },
+ "D4a": {
+  "difference": "0",
+  "identical": true
+ },
+ "D5": {
+  "positive_roots": [
+   "sqrt(y)*sqrt(y + 4)/2 - y/2"
+  ],
+  "unique": true
+ },
+ "D3d": {
+  "equilibrium_DeltaV": "-gDf*Mext(R) + w(R) + 2*S/R",
+  "E2_at_eq": "4*pi*(R**2*(-gDf*Derivative(Mext(R), R) + Derivative(w(R), R)) - 2*S)",
+  "residual": "0",
+  "sign_w": 1,
+  "dw_ds": "-s/(s - 1)",
+  "ds_dy": "(-sqrt(y)*sqrt(y + 4) + y + 2)/(2*sqrt(y)*sqrt(y + 4))",
+  "ds_dy_positive": true,
+  "dy_dx_point": "-2/x**3",
+  "dy_dx_plummer": "-(-b**2 + 2*x**2)/(b**2 + x**2)**(5/2)"
+ },
+ "E": {
+  "integrand_derivative": "Subs(Derivative(W(_xi_1), _xi_1), _xi_1, Q(r)/(4*pi*r**2))",
+  "A_of_s": "-a0*s/(s - 1)"
+ },
+ "NGP": {
+  "per_x": "0",
+  "per_v": "0",
+  "per_J": "0",
+  "jets_equal": true,
+  "zeros_per_period": 2,
+  "holds": true
+ },
+ "D3e": {
+  "dAbs": "sign(u)",
+  "dsign": "2*DiracDelta(u)",
+  "EL": "-2*F*x_qq*DiracDelta(x_q)",
+  "force_only_on_caustic": true
+ },
+ "C1L": {
+  "energy_density": "(theta - theta_c)*(theta + theta_c)"
+ },
+ "log": [
+  "D1 energy identity (off shell): d_t e + d_x S + dL/dt|explicit + Sum q_t EL_q = 0",
+  "D1 momentum identity (off shell): d_t pi + d_x T + dL/dx|explicit + Sum q_x EL_q = 0",
+  "D1/D2 explicit time dependence of the clock+sigma sector (baryon source rho_b aside): 0   [autonomous: energy conserved by Noether]",
+  "D1 Noether: EL_phi - (d_t N + d_x J) = 0; N = (K*(-g*(m1 - m2*(2*Phi(t, x) + 2*Derivative(phi(t, x), t) + Derivative(phi(t, x), x)**2) + m5*P(t, x)**2)*f(sigma(t, x)) + Derivative(P(t, x), x)) - (2*Phi(t, x) + 2*Derivative(phi(t, x), t) + Derivative(phi(t, x), x)**2)*Mu2(sigma(t, x))/2)/K",
+  "    flux J - N v = 2*g*m4*f(sigma(t, x))*Derivative(phi(t, x), x)  (nonzero only through the explicit phi_x slot of M; 0 if M = M(h, P))",
+  "D4(a) at sigma = sigma_0 with Mu2(sigma_0) = mu_out^2, V(sigma_0) = 0, f(sigma_0) = 0: L - L_adopted = 0; sigma_0 is an exact solution iff V'(s0) = f'(s0) = Mu2'(s0) = 0 (force on sigma: -Mv*g*Derivative(f(sigma(t, x)), sigma(t, x)) - Derivative(V(sigma(t, x)), sigma(t, x)) + h**2*Derivative(Mu2(sigma(t, x)), sigma(t, x))/(2*K))",
+  "D5 inside a standing region (sigma = sigma_in constant, v = 0, M = 0 there): the static equations are ACT2's with mu_in; balance s^2 + s y - y = 0, positive roots [sqrt(y)*sqrt(y + 4)/2 - y/2] (lawS_unique)",
+  "D3(d) bubble: E(R) = Int_0^R 4 pi r^2 [w(r) - DeltaV - gDf Mext(r)] dr + 4 pi R^2 S",
+  "    equilibrium DeltaV = -gDf*Mext(R) + w(R) + 2*S/R",
+  "    E''(R) at equilibrium = 4*pi*(R**2*(-gDf*Derivative(Mext(R), R) + Derivative(w(R), R)) - 2*S);  minus [4 pi R^2 (w' - gDf Mext') - 8 pi S] = 0",
+  "    w(s) = -s - ln(1-s): w'(s) = -s/(s - 1) > 0; ds/dy = (-sqrt(y)*sqrt(y + 4) + y + 2)/(2*sqrt(y)*sqrt(y + 4)) (positive: True); dy/dx point mass = -2/x**3 < 0; Plummer dy/dx = -(-b**2 + 2*x**2)/(b**2 + x**2)**(5/2) (< 0 iff x > b/sqrt 2)",
+  "    -> along the law profile w_sw(x) falls outward wherever y falls (all x for point-mass baryons): E'' < 0, the static held region is a critical bubble",
+  "D4(b) with Mext = 0 at the edge: DeltaV = w(R) + 2S/R > 0, so V(sigma_in) < V(sigma_0) at zero charge: sigma_in is the lower vacuum wherever nothing crossed; any held region larger than the critical one grows into n = 0 regions",
+  "E marginal cost: d/deps [4 pi r^2 W((Q + eps)/(4 pi r^2))] at eps = 0 = Subs(Derivative(W(_xi_1), _xi_1), _xi_1, Q(r)/(4*pi*r**2))  (= W'(P(r)) = A(r) for r > r0), so dE_held/dQ(r0) = Int_r0^R A dr = psi_A(r0)",
+  "    W'(p) = -K*a0*p/(K*p - a0); at K p = a0 s: A = -a0*s/(s - 1)",
+  "D2'(i) harmonic flow x = q cos t + v0(q) sin t, v0 = -beta sin q: x(t+2pi)-x = 0, v(t+2pi)-v = 0, J(t+2pi)-J = 0; label jets (orders 0-4) equal after 2 pi: True; sign changes of J over [0, 2pi] at q = 0.3, beta = 2: 2",
+  "    -> NG-P HOLDS: the element has the same instantaneous local jet at t and t + 2 pi while n grows by 2, so no function of the jet equals Theta(n - k), k >= 2",
+  "D3(e) C3 1D: d|u|/du = sign(u), d sign(u)/du = 2*DiracDelta(u); EL_x = |x_q| F' sigma_x - d_q[sign(x_q) F] = -2*F*x_qq*DiracDelta(x_q)",
+  "    -> on single-stream ground (x_q != 0) the term exerts no force (it equals Int F(sigma(x)) dx, map-independent: D4); all its force sits on the caustic set x_q = 0, which carries zero mass: an impulsive force on a null set (not well posed)",
+  "C2: J = x_q = rho0/rho (mass per label fixed), so mu_K(J) = mu_K(rho0/rho): an own-density key (R33); a step of mu_K at J = 0 is ACT2 (V) (impulsive memory force); sign J = (-1)^n gives only the parity (NG-P)",
+  "C1L kick term energy density (theta U' - U) on theta < -theta_c: (theta - theta_c)*(theta + theta_c) > 0 (both factors negative): bounded below for f >= 0; zero on FRW (theta = 3H > 0) and on static ground (theta = 0)"
+ ],
+ "seconds": 0.4
+}

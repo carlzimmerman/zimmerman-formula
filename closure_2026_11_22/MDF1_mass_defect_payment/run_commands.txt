@@ -1,0 +1,9 @@
+# MDF1 re-run commands (from this folder; repo root = ../..). CPU only, < 0.3 GB, each python step < 2 s.
+nice -n 19 python3 -I -B mdf1_derive.py mdf1_derive.json > mdf1_derive.out                         # sympy, M1(a-e1), M4; KA-SKIN
+nice -n 19 python3 -I -B mdf1_derive.py mdf1_derive_MUTATE.json MUTATE > mdf1_derive_MUTATE.out    # MT1 wrong sign, MT2 displaced decrement
+R=../../closure_2026_11_21
+nice -n 19 python3 -I -B mdf1_numbers.py $R/RRG1_rearrangement_budget/rrg1_budget.json $R/ACT2_candidate_action_term/act2_numbers.json ../STP1_stopping_term/stp1_numbers.json mdf1_derive.json mdf1_numbers.json > mdf1_numbers.out
+nice -n 19 python3 -I -B mdf1_numbers.py $R/RRG1_rearrangement_budget/rrg1_budget.json $R/ACT2_candidate_action_term/act2_numbers.json ../STP1_stopping_term/stp1_numbers.json mdf1_derive.json mdf1_numbers_MT3.json MT3 > mdf1_numbers_MT3.out   # MT3 superluminal switch
+nice -n 19 python3 -I -B mdf1_posthoc_A1.py $R/RRG1_rearrangement_budget/rrg1_budget.json $R/ACT2_candidate_action_term/act2_numbers.json mdf1_numbers.json mdf1_posthoc_A1.json > mdf1_posthoc_A1.out   # POST HOC A1
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_22/MDF1_mass_defect_payment/MDF1.lean          # exit 0 (compile.txt)
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_22/MDF1_mass_defect_payment/MDF1_MUTATE.lean   # must fail (compile_MUTATE.txt)

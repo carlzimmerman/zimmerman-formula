@@ -1,0 +1,8 @@
+# DEC1 re-run commands (from this folder; repo root = ../..). CPU only, < 0.1 GB, nice 19, deterministic. Each python step < 10 s.
+nice -n 19 python3 -I -B dec1_derive.py dec1_derive.json > dec1_derive.out                       # sympy S1-S4 + KA, residuals all 0
+nice -n 19 python3 -I -B dec1_numbers.py dec1_numbers.json > dec1_numbers.out                    # rows R-SPARC, R-KiDS, R-GW, C3, KA1-KA5
+nice -n 19 python3 -I -B dec1_numbers.py dec1_numbers_MUTATE.json MUTATE > dec1_numbers_MUTATE.out  # MT1-MT4
+nice -n 19 python3 -I -B dec1_grade.py dec1_grade.json > dec1_grade.out                          # words (A1 post hoc reading labelled)
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_23/DEC1_decouple_phantom_from_charge/DEC1.lean         # exit 0 (compile.txt)
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_23/DEC1_decouple_phantom_from_charge/DEC1_MUTATE.lean  # must fail (compile_MUTATE.txt)
+# A re-run of dec1_numbers.py gives identical JSON apart from the timing and log lines (checked 2026-11-23).

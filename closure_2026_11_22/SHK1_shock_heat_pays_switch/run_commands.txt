@@ -1,0 +1,41 @@
+# SHK1 re-run commands (run from this folder; repo root = ../..). CPU only, nice -n 19, < 0.5 GB per process.
+# Wall times are from this session's logs (/usr/bin/time where used, else the run's own "seconds").
+
+# Part A: VSH1 re-run from an unmodified-physics copy, then the independent regrade
+SHK1_PROCS=7 nice -n 19 python3 -I -B partA_vsh1_copy.py mutate > partA_run_mutate.txt 2>&1     # ~15 s
+SHK1_PROCS=3 nice -n 19 python3 -I -B partA_vsh1_copy.py ka     > partA_run_ka.txt 2>&1         # 699 s
+SHK1_PROCS=5 nice -n 19 python3 -I -B partA_vsh1_copy.py grade  > partA_run_grade.txt 2>&1      # ~34 min (the two log M_b 11.5 runs); needs partA_vsh1_ka.json at its end
+nice -n 19 python3 -I -B partA_regrade.py                                                      # ~2 s -> partA_regrade.out/.json
+
+# Fluid known answers (KA-N Noh, KA-S held law at rest; A2 step rule)
+nice -n 19 python3 -I -B shk1_fluid.py ka > run_fluid_ka.txt                                   # 2 s -> shk1_fluid_ka.out/.json
+
+# KA-SUP as frozen (dust copy of STP1's shells, turnaround exponent p): FAILS (no bracketing pair)
+SHK1_PROCS=1 nice -n 19 python3 -I -B shk1_dust.py calib_grid_94 canonical:9.4:1.5 canonical:9.4:2.0 canonical:9.4:2.5 canonical:9.4:3.0 canonical:9.4:3.5 canonical:9.4:4.0      # 341 s
+SHK1_PROCS=2 nice -n 19 python3 -I -B shk1_dust.py calib_grid_1045 canonical:10.45:1.5 canonical:10.45:2.0 canonical:10.45:2.5 canonical:10.45:3.0 canonical:10.45:3.5 canonical:10.45:4.0   # 122 s
+
+# A3 supply S2: lambda grid, lambda*, KA-SUP(S2) (FAILS 3 of 8)
+for L in 1.0 0.8 0.65 0.5 0.4; do SHK1_PROCS=2 SHK1_DUST_GRID=equal SHK1_DTFLOOR=1e-10 SHK1_LAMBDA=$L nice -n 19 python3 -I -B shk1_dust.py S2grid_lam$L canonical:9.4:1.5 canonical:10.45:1.5; done   # ~312 s wall
+python3 -I -B shk1_lambda.py                                                                   # < 1 s -> shk1_lambda.out/.json
+SHK1_PROCS=4 SHK1_DUST_GRID=equal SHK1_DTFLOOR=1e-10 SHK1_LAMBDA_9p4=0.4496251698570734 SHK1_LAMBDA_10p45=0.6996441979480941 nice -n 19 python3 -I -B shk1_dust.py S2_kasup canonical:9.4:1.5 canonical:10.45:1.5 alt:9.4:1.5 alt:10.45:1.5   # 49 s
+
+# A3 supply S1 (primary under A3): BASE + KA-RES, k_th, MAIN / M1 / M3 / DG, then A5 diagnostics (resolution, pp)
+./run_S1_base.sh > run_S1_base.txt 2>&1                                                        # ~37 s
+nice -n 19 python3 -I -B shk1_kth.py fluid_runs_S1 S1                                          # 1 s
+./run_S1_arms.sh canonical > run_S1_arms_canonical.txt 2>&1 ; ./run_S1_arms.sh alt > run_S1_arms_alt.txt 2>&1   # ~90 s each (run in parallel)
+./run_S1_A5.sh > run_S1_A5.txt 2>&1                                                            # ~90 s
+SHK1_PROCS=2 nice -n 19 python3 -I -B shk1_dust.py S1_M2_alt alt:9.4:1.5 alt:10.45:1.5        # 137 s (M2 rows on alt; canonical p 1.5 rows come from the frozen grids)
+python3 -I -c "import json; rows=[o for f in ('shk1_dust_calib_grid_94.json','shk1_dust_calib_grid_1045.json') for o in json.load(open(f))['rows'] if abs(o['p']-1.5)<1e-9]+json.load(open('shk1_dust_S1_M2_alt.json'))['rows']; json.dump(dict(tag='S1_M2', rows=rows), open('shk1_dust_S1_M2.json','w'), indent=1)"
+nice -n 19 python3 -I -B shk1_grade.py fluid_runs_S1 S1 shk1_dust_S1_M2.json                   # ~3 s -> shk1_grade_S1.out/.json
+nice -n 19 python3 -I -B shk1_diag.py fluid_runs_S1 S1                                         # ~2 s -> shk1_diag_S1.out/.json
+
+# A3 supply S2 (words NOT EVALUABLE: KA-SUP(S2) fails); numbers reported
+./run_S2_all.sh > run_S2_all.txt 2>&1     # ~20 min: 21 runs of 5-7 s each, plus the four DG runs stopped by SIGTERM (dg canonical 9.4 by hand at 610 s, the other three by a 180 s watchdog; AMENDMENTS A6)
+nice -n 19 python3 -I -B shk1_grade.py fluid_runs_S2 S2 shk1_dust_S2_kasup.json
+nice -n 19 python3 -I -B shk1_diag.py fluid_runs_S2 S2
+
+# Lean (from fable_independent_2026/lean_2026)
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_22/SHK1_shock_heat_pays_switch/SHK1.lean          # exit 0, 29 s
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_22/SHK1_shock_heat_pays_switch/SHK1_MUTATE.lean   # must fail: exit 1, 4 s
+
+# Not kept: two timing probes and one KA-S step check (scratchpad), disclosed in AMENDMENTS A2-A4.

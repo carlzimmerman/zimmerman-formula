@@ -1,0 +1,26 @@
+D1 EL - [(c^4/8piG)(lap - psi_tt/cp^2) - beta sigma]: residual 0 -> OK
+D2 outgoing f(t - r/cp)/r solves lap - d_tt/cp^2 (r > 0): residual 0 -> OK
+D3 d_t e + div S + beta sigma psi_t = 0 on shell: residual 0 -> OK
+D3 energy density coefficient of psi_t^2: -c**4/(16*pi*G*c_psi**2) (must be > 0 for health)
+D4 far-zone power P = -2*G*Sdot**2*beta**2/(c**4*c_psi)
+D4 P - sgn 2 G beta^2 Sdot^2/(c^4 c_psi): residual 0 -> OK
+D4 at c_psi = c: P - 2 G beta^2 Sdot^2/c^5 (STP1; MT1 reduction): residual 0 -> OK
+D4 exponent n = -dlnP/dln c_psi: residual 0 -> OK
+D5 (1/2) Int_{-1}^{1} e^{i kappa mu} dmu = sin(kappa)/kappa: residual 0 -> OK
+D5 boxcar average over t +- r'/c_psi in Fourier = j0(omega r'/c_psi): residual 0 -> OK
+D5 E_rad prefactor: (8 pi A/cp)(beta/(8 pi A))^2 = 2 G beta^2/(c^4 c_psi): residual 0 -> OK
+D6 static field equation independent of c_psi (d/dc_psi): residual 0 -> OK
+D7 cosmic drift: substituting psi = c_psi^2 phi leaves an equation free of c_psi: residual 0 -> OK
+D8 roll at fixed (1+w): A psidot^2/cp^2 = (1+w) rho_DE / 2 with psidot propto c_psi: residual 0 -> OK
+D9 pole k_perp = [k_par*sqrt(-c_psi**2 + v**2)/c_psi] (real only for v > c_psi)
+D9 drag on a compact scalar charge q moving at v > c_psi (|k| <= k_m): F = -G*beta**2*c_psi**2*k_m**2*q**2/(c**4*v**2); power F v = G*beta**2*c_psi**2*k_m**2*q**2/(c**4*v)
+health: dispersion omega = [-c_psi*k, c_psi*k] (real); MT3 (c_psi^2 -> -c_psi^2): omega = [-I*c_psi*k, I*c_psi*k] (imaginary: growth rate c_psi |k|, unbounded in k)
+health: kinetic coefficient -c**4/(16*pi*G*c_psi**2) positive=False; gradient coefficient -c**4/(16*pi*G) positive=False
+MT2 ghost: energy density e = -A(...) is negative definite; the radiated flux reverses (P < 0: the source GAINS energy): health FAILS
+MT5 P(beta) - P(-beta): residual 0 -> OK
+MT5 static distortion beta*psi_static: (beta)(-beta Phi) even in beta: residual 0 -> OK
+C1 d(psi source)/d rho_b = 0 (no direct coupling to ordinary matter): residual 0 -> OK
+C1 u(s) = w - wstar series: u + s^3/3 + s^4/2 = O(s^5): residual 0 -> OK
+C1 indirect: inside a held region the held field near a star saturates (s -> 1, u ~ -1/(1 - s) ~ -g_N/a0), so a moving star carries a
+   scalar charge S_* ~ -a0 M_* r_M* = -M_* sqrt(G M_* a0); it is sized in rad1_numbers (constraints).
+all identity checks OK: True (0.38 s). Adopts nothing. kappa = 1/2 FITTED; not theory closed.

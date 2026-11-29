@@ -1,0 +1,8 @@
+# STP1 re-run commands (from this folder; repo root = ../..)
+nice -n 19 python3 -I -B stp1_derive.py stp1_derive.json > stp1_derive.out                      # ~1 s
+nice -n 19 python3 -I -B stp1_derive.py stp1_derive_MUTATE.json MUTATE > stp1_derive_MUTATE.out  # M2 ghost chi
+nice -n 19 python3 -I -B stp1_numbers.py ../../closure_2026_11_21/ACT2_candidate_action_term/act2_numbers.json ../../fable_independent_2026/data/desi_dr2_w0wa_thinned stp1_numbers.json > stp1_numbers.out   # ~1 s
+nice -n 19 python3 -I -B stp1_shells.py kas dust control term pc m1 m2 > run_shells_frozen.txt 2>&1   # frozen protocol, ~6 min on 12 cores
+STP1_ETA=0.01 nice -n 19 python3 -I -B stp1_shells_A3.py dust control term pc m1 m2 > run_shells_A3.txt 2>&1   # POST HOC A3
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_22/STP1_stopping_term/STP1.lean          # exit 0
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_22/STP1_stopping_term/STP1_MUTATE.lean   # must fail

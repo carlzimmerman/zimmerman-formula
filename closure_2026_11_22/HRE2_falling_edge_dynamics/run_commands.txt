@@ -1,0 +1,10 @@
+cd closure_2026_11_22/HRE2_falling_edge_dynamics
+nice -n 19 python3 -I -B hre2_derive.py hre2_derive.json > hre2_derive.out                       # 0.2 s
+nice -n 19 python3 -I -B hre2_shells.py A0                                                       # 14 s (KA-S / MT-off)
+nice -n 19 python3 -I -B hre2_shells.py A1 A2                                                    # 21 min wall, 4 procs (frozen cap 4e6)
+nice -n 19 python3 -I -B hre2_shells_pc.py B1 B0 A1N400 --cap 1000000                            # 6.7 min (A1 POST HOC cap)
+nice -n 19 python3 -I -B hre2_shells_pc.py B1N400 --cap 1000000                                  # ~1 min
+nice -n 19 python3 -I -B hre2_shells_pc.py A1 --eta 0.005 --cap 4000000 --tag _eta005 --cells "canonical|2|9.4,canonical|2|11.5,alt|2|9.4,alt|2|11.5"   # ~2.7 min
+nice -n 19 python3 -I -B hre2_diag.py B1 B0 A1 --cap 200000 --tag _diag --cells "canonical|2|10.45" | grep DIAG > hre2_diag.out   # ~1 min (A2; json deleted)
+nice -n 19 python3 -I -B hre2_grade.py hre2_grade.json > hre2_grade.out                          # seconds
+python3 -I -B hre2_ledger.py > hre2_ledger.out                                                    # seconds

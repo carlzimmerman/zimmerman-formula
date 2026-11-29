@@ -1,0 +1,37 @@
+# SHK2 re-run commands (run from this folder; repo root = ../..). CPU only, nice -n 19, < 0.1 GB per process.
+# Every fluid run uses SHK1's S1 settings: SHK1_ZGRID=equal SHK1_DTFAC=0.25, p 1.5, N_z 400 (RES: 200), lambda 1.
+# The driver shk2_runall.py writes one line per job (wall seconds, exact env + command, the run's JSON line) to run_<stage>.txt.
+# Wall times below are from this session's logs; the per-run cap is 240 s (S2: 180 s), so stopped runs cost the full cap.
+# Stages ran partly in parallel (s2 with a1m; a1x with a1m); never more than 6 processes at once. Total lane wall about 55 min (20:14Z-21:09Z for runs, CPU only).
+
+# KA-COOL (a): one-zone cooling update vs RK4
+nice -n 19 python3 -I -B shk2_kacool.py                                         # < 1 s -> shk2_kacool.out/.json
+
+# Stage s1: KA-N/KA-S, BASE (no cooling; 9.4/10.45/11.5), C1 (= SHK1 MAIN), KA-COOL (b), MAIN grid, C0 grid (76 jobs)
+SHK2_PROCS=6 nice -n 19 python3 -I -B shk2_runall.py s1                         # 744 s wall (6 at once) -> run_s1.txt, runs/
+nice -n 19 python3 -I -B shk2_kth.py                                            # 1 s -> shk2_kth.out/.json, shk2_kth_1150.json (KA-KTH)
+
+# Stage s2: MU and MC at the reference point (1, 3); C1, MAIN grid, C0 (n 3) at log M_b 11.5 (36 jobs)
+SHK2_PROCS=4 nice -n 19 python3 -I -B shk2_runall.py s2                         # 835 s wall (4 at once)
+
+# Stage s3: at the frozen best point (c_psi 10, n 5): MU, MC, RES (N_z 200), S2 (16 jobs)
+SHK2_PROCS=4 nice -n 19 python3 -I -B shk2_runall.py s3 10:5                    # 180 s wall (4 at once)
+
+# Frozen grade, diagnostics
+nice -n 19 python3 -I -B shk2_grade.py                                          # ~5 s -> shk2_grade.out/.json
+nice -n 19 python3 -I -B shk2_diag.py runs                                      # ~3 s -> shk2_diag.out/.json
+
+# AMENDMENTS A1 (POST HOC, reported only): core diagnostic (no cooling for zones with centre < b = 0.3 r_M)
+# two-cell timing probe (MAIN 114 s done; C0 240 s cap), outputs in runs_probe/:
+SHK1_ZGRID=equal SHK1_DTFAC=0.25 SHK2_OUTD=runs_probe SHK2_CPSI=1.0 SHK2_NCOOL=3 SHK2_COOLRMIN=0.3 nice -n 19 python3 -I -B shk2_fluid.py main canonical 9.4 1.5 1.3303555377211185 400
+SHK1_ZGRID=equal SHK1_DTFAC=0.25 SHK2_OUTD=runs_probe SHK2_CPSI=1.0 SHK2_NCOOL=3 SHK2_COOLRMIN=0.3 nice -n 19 python3 -I -B shk2_fluid.py base canonical 9.4 1.5 nan 400
+SHK2_PROCS=2 nice -n 19 python3 -I -B shk2_runall.py a1m 1:3,1:5,3:3,3:5,0.3:3,0.3:5     # MAIN core, 1475 s wall (2 at once)
+SHK2_PROCS=4 nice -n 19 python3 -I -B shk2_runall.py a1x 0.3:3,0.3:5,1:3,1:5,3:3,3:5     # A2: 11.5 core + C1 canonical 11.5 (900 s cap), 621 s wall
+SHK2_PROCS=6 nice -n 19 python3 -I -B shk2_runall.py a1c 1:3,3:3,0.3:3                   # C0 core (n 3), 480 s wall (6 at once)
+SHK2_PROCS=6 nice -n 19 python3 -I -B shk2_runall.py a3 1:3,3:5,10:5                     # A3: pp + cooling + core, 70 s wall (6 at once)
+nice -n 19 python3 -I -B shk2_grade_a1.py 1:3,1:5,3:3,3:5,0.3:3,0.3:5                    # -> shk2_grade_a1.out/.json
+nice -n 19 python3 -I -B shk2_grade_a2.py                                                 # -> shk2_grade_a2.out/.json (11.5)
+nice -n 19 python3 -I -B shk2_grade_a3.py 1:3,3:5,10:5                                    # -> shk2_grade_a3.out/.json (pp)
+
+# Mass scaling of a fixed physical c_psi (reported)
+#   the python3 -I -c one-liner whose output is shk2_scaling.out (v_f = (G M_b a0)^(1/4), G 6.674e-11, Msun 1.98847e30)

@@ -1,0 +1,160 @@
+CPF1 the clock past the fold. Adopts nothing. kappa = 1/2 FITTED; not theory closed.
+KA1 row 9.3: ODE residual 0, J(0)-1 = 0; min J = 1 - A, folds iff A >= [1]; with A = 1/(Omega tau_f): min J = 1 - 1/(Omega*tau_f) (<= 0 iff Omega tau_f <= 1); scan folds for [1.0, 1.5]: PASS
+KA2 SLR2a K1-W2: Q_ta/M_b canonical 1.1208 (ramp) / 1.5835 (at once); alt 1.1209 / 1.5836; record 1.1208 / 1.5835: PASS
+   M3 (M_b = 0): Q_ta = 0.0
+KA3 XJ1 shells, z 0, log M_b 9.4-12, both footings: R_2/R_fold 0.6814-0.6831, R_3/R_fold 0.5344-0.5365: PASS
+KA4 COL1 Part 0 M_ph/M_b at 10/30/100/300 kpc (10.45 canonical): 1.12 / 4.16 / 14.9 / 45.8 (a0kit a0: 1.12 / 4.16 / 14.9 / 45.8); record 1.12 / 4.16 / 14.9 / 45.8: PASS
+KA5 Lax-Oleinik, v0 = -sin q, t = 2, x = 0.3: 3 streams (q, phi, u) = (-1.6866, 0.8711, +0.9933); (-0.3099, 1.0454, +0.3049); (+2.0628, 0.3045, -0.8814); min-phi selects q = +2.0628 (uncrossed: True); u(0-) = +0.9477, u(0+) = -0.9477 (converging: True): PASS
+   diag min_phi_max_tau: u jumps at x +0.001 (+0.948 -> -0.948, J +1.64); phi change across +-1e-3 at x = -0.6849 +0.0016, +0.0000 +0.0000, +0.6849 -0.0016
+   diag max_phi_min_tau: u jumps at x -0.684 (+0.781 -> -0.850, J -0.05), x +0.685 (+0.850 -> -0.781, J +2.25); phi change across +-1e-3 at x = -0.6849 +1.2657, +0.0000 +0.0000, +0.6849 -1.2657
+   identity d tau/dt - [1 - (v^2/2 - Phi)/c^2] = 0 (so max tau <=> min action phi)
+C9 sticky merger dE = -m1*m2*(v1 - v2)**2/(2*(m1 + m2)); residual vs X14 formula 0; at m1 = 2, m2 = -1, v1 - v2 = 1: dE = 1 (> 0: energy created)
+H12 K(Q) stream, quadratic action: kinetic mu**2/(2*K), gradient h0*mu**2/(2*K), c_s^2 = h0; with N = mu^2 h0 / K fixed, c_s^2 = K N / mu^2 and p = K N^2 / (2 mu^2)
+
+SECTION 3 charge bound: D_max = Q_ta / C_law(R_k) (any shift-symmetric completion obeying R0 outside the multi-stream region)
+[canonical] a0 = 9.3603e-11; Q_ta = 1.1208 (ramp) / 1.5835 (at once); self-gravity bracket 1.727
+   logMb   z   k   R_k(kpc)  R_k/R_fold  C_law/M_b  D_max(once)  D_max(sg)  F_b,max(5.41)  blocked(<0.794)
+     6.5  0.0  2      4.37     0.6664     63.246       0.0250     0.0273        0.086   BLOCKED
+     6.5  0.0  3      3.35     0.5101     48.296       0.0328     0.0358        0.112   BLOCKED
+     6.5  0.3  2      3.49     0.6554     50.305       0.0315     0.0343        0.108   BLOCKED
+     6.5  0.3  3      2.63     0.4946     37.845       0.0418     0.0456        0.143   BLOCKED
+       7  0.0  2      6.56     0.6737     53.270       0.0297     0.0324        0.102   BLOCKED
+       7  0.0  3      5.08     0.5219     41.161       0.0385     0.0420        0.131   BLOCKED
+       7  0.3  2      5.28     0.6660     42.774       0.0370     0.0404        0.126   BLOCKED
+       7  0.3  3      4.06     0.5121     32.773       0.0483     0.0527        0.165   BLOCKED
+       8  0.0  2     14.37     0.6786     36.740       0.0431     0.0470        0.147   BLOCKED
+       8  0.0  3     11.23     0.5305     28.613       0.0553     0.0604        0.189   BLOCKED
+       8  0.3  2     11.65     0.6742     29.692       0.0533     0.0582        0.182   BLOCKED
+       8  0.3  3      9.07     0.5251     23.018       0.0688     0.0750        0.235   BLOCKED
+       9  0.0  2     31.14     0.6812     25.022       0.0633     0.0690        0.216   BLOCKED
+       9  0.0  3     24.40     0.5337     19.500       0.0812     0.0886        0.277   BLOCKED
+       9  0.3  2     25.29     0.6766     20.230       0.0783     0.0854        0.267   BLOCKED
+       9  0.3  3     19.77     0.5290     15.709       0.1008     0.1099        0.344   BLOCKED
+     9.4  0.0  2     42.36     0.6814     21.410       0.0740     0.0807        0.253   BLOCKED  (KiDS)
+     9.4  0.0  3     33.23     0.5345     16.687       0.0949     0.1035        0.324   BLOCKED  (KiDS)
+     9.4  0.3  2     34.43     0.6771     17.307       0.0915     0.0998        0.313   BLOCKED  (KiDS)
+     9.4  0.3  3     26.93     0.5297     13.434       0.1179     0.1285        0.403   BLOCKED  (KiDS)
+      10  0.0  2     67.21     0.6818     16.923       0.0936     0.1020        0.320   BLOCKED
+      10  0.0  3     52.74     0.5350     13.176       0.1202     0.1311        0.411   BLOCKED
+      10  0.3  2     54.64     0.6775     13.667       0.1159     0.1264        0.396   BLOCKED
+      10  0.3  3     42.77     0.5303     10.595       0.1495     0.1630        0.511   BLOCKED
+   10.45  0.0  2     95.01     0.6820     14.174       0.1117     0.1218        0.382   BLOCKED  (KiDS)
+   10.45  0.0  3     74.55     0.5352     11.019       0.1437     0.1567        0.491   BLOCKED  (KiDS)
+   10.45  0.3  2     77.24     0.6776     11.433       0.1385     0.1511        0.473   BLOCKED  (KiDS)
+   10.45  0.3  3     60.49     0.5307      8.850       0.1789     0.1951        0.611   BLOCKED  (KiDS)
+    10.7  0.0  2    115.16     0.6822     12.840       0.1233     0.1345        0.421   BLOCKED  (KiDS)
+    10.7  0.0  3     90.36     0.5353      9.971       0.1588     0.1732        0.543   BLOCKED  (KiDS)
+    10.7  0.3  2     93.62     0.6777     10.348       0.1530     0.1669        0.523   BLOCKED  (KiDS)
+    10.7  0.3  3     73.33     0.5308      8.002       0.1979     0.2158        0.676   BLOCKED  (KiDS)
+    10.9  0.0  2    134.32     0.6823     11.860       0.1335     0.1456        0.456   BLOCKED  (KiDS)
+    10.9  0.0  3    105.41     0.5355      9.205       0.1720     0.1876        0.588   BLOCKED  (KiDS)
+    10.9  0.3  2    109.20     0.6779      9.553       0.1658     0.1808        0.566   BLOCKED  (KiDS)
+    10.9  0.3  3     85.53     0.5309      7.380       0.2146     0.2340        0.733   BLOCKED  (KiDS)
+    11.2  0.0  2    169.20     0.6825     10.525       0.1505     0.1641        0.514   BLOCKED
+    11.2  0.0  3    132.83     0.5358      8.160       0.1940     0.2116        0.663   BLOCKED
+    11.2  0.3  2    137.59     0.6781      8.470       0.1870     0.2039        0.639   BLOCKED
+    11.2  0.3  3    107.75     0.5311      6.532       0.2424     0.2644        0.828   BLOCKED
+    11.5  0.0  2    213.16     0.6827      9.336       0.1696     0.1850        0.579   BLOCKED
+    11.5  0.0  3    167.38     0.5361      7.229       0.2190     0.2389        0.748   BLOCKED
+    11.5  0.3  2    173.37     0.6784      7.505       0.2110     0.2301        0.721   BLOCKED
+    11.5  0.3  3    135.82     0.5314      5.779       0.2740     0.2989        0.936   BLOCKED
+      12  0.0  2    313.32     0.6831      7.635       0.2074     0.2262        0.709   BLOCKED
+      12  0.0  3    246.10     0.5365      5.897       0.2685     0.2929        0.917   BLOCKED
+      12  0.3  2    254.91     0.6788      6.125       0.2586     0.2820        0.883   BLOCKED
+      12  0.3  3    199.78     0.5320      4.701       0.3368     0.3674        1.151   BLOCKED
+[alt] a0 = 1.1312e-10; Q_ta = 1.1209 (ramp) / 1.5836 (at once); self-gravity bracket 1.727
+   logMb   z   k   R_k(kpc)  R_k/R_fold  C_law/M_b  D_max(once)  D_max(sg)  F_b,max(5.41)  blocked(<0.794)
+     6.5  0.0  2      4.37     0.6664     69.583       0.0228     0.0248        0.078   BLOCKED
+     6.5  0.0  3      3.35     0.5101     53.146       0.0298     0.0325        0.102   BLOCKED
+     6.5  0.3  2      3.49     0.6554     55.355       0.0286     0.0312        0.098   BLOCKED
+     6.5  0.3  3      2.63     0.4946     41.655       0.0380     0.0415        0.130   BLOCKED
+       7  0.0  2      6.56     0.6737     58.616       0.0270     0.0295        0.092   BLOCKED
+       7  0.0  3      5.08     0.5219     45.301       0.0350     0.0381        0.119   BLOCKED
+       7  0.3  2      5.28     0.6660     47.075       0.0336     0.0367        0.115   BLOCKED
+       7  0.3  3      4.06     0.5121     36.079       0.0439     0.0479        0.150   BLOCKED
+       8  0.0  2     14.37     0.6789     40.438       0.0392     0.0427        0.134   BLOCKED
+       8  0.0  3     11.23     0.5308     31.508       0.0503     0.0548        0.172   BLOCKED
+       8  0.3  2     11.65     0.6745     32.690       0.0484     0.0528        0.165   BLOCKED
+       8  0.3  3      9.07     0.5254     25.357       0.0625     0.0681        0.213   BLOCKED
+       9  0.0  2     31.14     0.6811     27.555       0.0575     0.0627        0.196   BLOCKED
+       9  0.0  3     24.40     0.5337     21.485       0.0737     0.0804        0.252   BLOCKED
+       9  0.3  2     25.29     0.6765     22.285       0.0711     0.0775        0.243   BLOCKED
+       9  0.3  3     19.76     0.5288     17.312       0.0915     0.0998        0.313   BLOCKED
+     9.4  0.0  2     42.36     0.6814     23.583       0.0672     0.0732        0.229   BLOCKED  (KiDS)
+     9.4  0.0  3     33.22     0.5344     18.389       0.0861     0.0939        0.294   BLOCKED  (KiDS)
+     9.4  0.3  2     34.42     0.6770     19.071       0.0830     0.0906        0.284   BLOCKED  (KiDS)
+     9.4  0.3  3     26.93     0.5296     14.813       0.1069     0.1166        0.365   BLOCKED  (KiDS)
+      10  0.0  2     67.19     0.6817     18.648       0.0849     0.0926        0.290   BLOCKED
+      10  0.0  3     52.73     0.5349     14.529       0.1090     0.1189        0.372   BLOCKED
+      10  0.3  2     54.62     0.6774     15.069       0.1051     0.1146        0.359   BLOCKED
+      10  0.3  3     42.75     0.5302     11.690       0.1355     0.1477        0.463   BLOCKED
+   10.45  0.0  2     94.98     0.6819     15.626       0.1013     0.1105        0.346   BLOCKED  (KiDS)
+   10.45  0.0  3     74.53     0.5351     12.157       0.1303     0.1421        0.445   BLOCKED  (KiDS)
+   10.45  0.3  2     77.21     0.6776     12.612       0.1256     0.1369        0.429   BLOCKED  (KiDS)
+   10.45  0.3  3     60.46     0.5306      9.772       0.1621     0.1767        0.554   BLOCKED  (KiDS)
+    10.7  0.0  2    115.12     0.6821     14.158       0.1119     0.1220        0.382   BLOCKED  (KiDS)
+    10.7  0.0  3     90.33     0.5352     11.005       0.1439     0.1569        0.492   BLOCKED  (KiDS)
+    10.7  0.3  2     93.58     0.6776     11.419       0.1387     0.1512        0.474   BLOCKED  (KiDS)
+    10.7  0.3  3     73.29     0.5307      8.840       0.1791     0.1954        0.612   BLOCKED  (KiDS)
+    10.9  0.0  2    134.27     0.6822     13.081       0.1211     0.1320        0.414   BLOCKED  (KiDS)
+    10.9  0.0  3    105.35     0.5352     10.161       0.1559     0.1700        0.532   BLOCKED  (KiDS)
+    10.9  0.3  2    109.15     0.6777     10.544       0.1502     0.1638        0.513   BLOCKED  (KiDS)
+    10.9  0.3  3     85.49     0.5308      8.156       0.1942     0.2118        0.663   BLOCKED  (KiDS)
+    11.2  0.0  2    169.13     0.6823     11.613       0.1364     0.1487        0.466   BLOCKED
+    11.2  0.0  3    132.74     0.5355      9.012       0.1757     0.1916        0.600   BLOCKED
+    11.2  0.3  2    137.51     0.6779      9.353       0.1693     0.1847        0.578   BLOCKED
+    11.2  0.3  3    107.70     0.5310      7.223       0.2193     0.2391        0.749   BLOCKED
+    11.5  0.0  2    213.06     0.6825     10.305       0.1537     0.1676        0.525   BLOCKED
+    11.5  0.0  3    167.26     0.5358      7.988       0.1983     0.2162        0.677   BLOCKED
+    11.5  0.3  2    173.25     0.6782      8.291       0.1910     0.2083        0.653   BLOCKED
+    11.5  0.3  3    135.70     0.5312      6.392       0.2477     0.2702        0.846   BLOCKED
+      12  0.0  2    313.11     0.6829      8.434       0.1878     0.2048        0.641   BLOCKED
+      12  0.0  3    245.91     0.5363      6.523       0.2428     0.2647        0.829   BLOCKED
+      12  0.3  2    254.70     0.6786      6.773       0.2338     0.2550        0.799   BLOCKED
+      12  0.3  3    199.58     0.5317      5.208       0.3041     0.3316        1.039   BLOCKED
+bound blocks T*(ii) at every KiDS cell, both footings, k = 2, 3, z 0 and 0.3: True; open cells over all masses: none
+
+Candidate (c) standing reach: r_s where C_law(r_s) = Q (largest charge any such completion has inside R_fold)
+[canonical] log M_b 9.4: r_s = 3.91 kpc (Q 1.584) / 4.20 kpc (Q 1.727); r_s/R_2 (z 0) = 0.092 / 0.099; r_s/R_3 (z 0) = 0.118 / 0.126; r_s/R_2 (z 0.3) = 0.114
+[canonical] log M_b 10.45: r_s = 13.10 kpc (Q 1.584) / 14.06 kpc (Q 1.727); r_s/R_2 (z 0) = 0.138 / 0.148; r_s/R_3 (z 0) = 0.176 / 0.189; r_s/R_2 (z 0.3) = 0.170
+[canonical] log M_b 10.7: r_s = 17.47 kpc (Q 1.584) / 18.75 kpc (Q 1.727); r_s/R_2 (z 0) = 0.152 / 0.163; r_s/R_3 (z 0) = 0.193 / 0.207; r_s/R_2 (z 0.3) = 0.187
+[canonical] log M_b 10.9: r_s = 22.00 kpc (Q 1.584) / 23.60 kpc (Q 1.727); r_s/R_2 (z 0) = 0.164 / 0.176; r_s/R_3 (z 0) = 0.209 / 0.224; r_s/R_2 (z 0.3) = 0.201
+[alt] log M_b 9.4: r_s = 3.56 kpc (Q 1.584) / 3.82 kpc (Q 1.727); r_s/R_2 (z 0) = 0.084 / 0.090; r_s/R_3 (z 0) = 0.107 / 0.115; r_s/R_2 (z 0.3) = 0.103
+[alt] log M_b 10.45: r_s = 11.92 kpc (Q 1.584) / 12.79 kpc (Q 1.727); r_s/R_2 (z 0) = 0.125 / 0.135; r_s/R_3 (z 0) = 0.160 / 0.172; r_s/R_2 (z 0.3) = 0.154
+[alt] log M_b 10.7: r_s = 15.90 kpc (Q 1.584) / 17.05 kpc (Q 1.727); r_s/R_2 (z 0) = 0.138 / 0.148; r_s/R_3 (z 0) = 0.176 / 0.189; r_s/R_2 (z 0.3) = 0.170
+[alt] log M_b 10.9: r_s = 20.01 kpc (Q 1.584) / 21.47 kpc (Q 1.727); r_s/R_2 (z 0) = 0.149 / 0.160; r_s/R_3 (z 0) = 0.190 / 0.204; r_s/R_2 (z 0.3) = 0.183
+
+Candidate (b2): static K(Q) dust held inside R_k at mu_in, N = mu^2 h / K, h = Phi(1 Mpc) - Phi(r) (COL1 Part 0 convention)
+   check vs COL1 Part 0 (mu 3.71, 10.45 canonical) M_d/M_ph at 10/30/100/300 kpc: 0.00346 / 0.0184 / 0.127 / 0.647  (record 3.5e-3 / 0.018 / 0.13 / 0.65)
+[canonical] 9.4 k=2: R_k 42.4 kpc, mu needed for N(<R_k) = C_law: 21.5 per Mpc (ceilings KiDS 1.0, SPARC 7.08); held/C_law at KiDS ceiling 2.16e-03, at SPARC ceiling 1.08e-01; Jeans 2 pi/mu at SPARC ceiling 887 kpc
+[canonical] 9.4 k=3: R_k 33.2 kpc, mu needed for N(<R_k) = C_law: 26.4 per Mpc (ceilings KiDS 1.0, SPARC 7.08); held/C_law at KiDS ceiling 1.43e-03, at SPARC ceiling 7.18e-02; Jeans 2 pi/mu at SPARC ceiling 887 kpc
+[canonical] 10.45 k=2: R_k 95.0 kpc, mu needed for N(<R_k) = C_law: 10.8 per Mpc (ceilings KiDS 1.0, SPARC 7.08); held/C_law at KiDS ceiling 8.52e-03, at SPARC ceiling 4.27e-01; Jeans 2 pi/mu at SPARC ceiling 887 kpc
+[canonical] 10.45 k=3: R_k 74.6 kpc, mu needed for N(<R_k) = C_law: 13.1 per Mpc (ceilings KiDS 1.0, SPARC 7.08); held/C_law at KiDS ceiling 5.79e-03, at SPARC ceiling 2.90e-01; Jeans 2 pi/mu at SPARC ceiling 887 kpc
+[canonical] 10.7 k=2: R_k 115.2 kpc, mu needed for N(<R_k) = C_law: 9.2 per Mpc (ceilings KiDS 1.0, SPARC 7.08); held/C_law at KiDS ceiling 1.17e-02, at SPARC ceiling 5.86e-01; Jeans 2 pi/mu at SPARC ceiling 887 kpc
+[canonical] 10.7 k=3: R_k 90.4 kpc, mu needed for N(<R_k) = C_law: 11.2 per Mpc (ceilings KiDS 1.0, SPARC 7.08); held/C_law at KiDS ceiling 8.01e-03, at SPARC ceiling 4.02e-01; Jeans 2 pi/mu at SPARC ceiling 887 kpc
+[canonical] 10.9 k=2: R_k 134.3 kpc, mu needed for N(<R_k) = C_law: 8.2 per Mpc (ceilings KiDS 1.0, SPARC 7.08); held/C_law at KiDS ceiling 1.50e-02, at SPARC ceiling 7.53e-01; Jeans 2 pi/mu at SPARC ceiling 887 kpc
+[canonical] 10.9 k=3: R_k 105.4 kpc, mu needed for N(<R_k) = C_law: 9.8 per Mpc (ceilings KiDS 1.0, SPARC 7.08); held/C_law at KiDS ceiling 1.04e-02, at SPARC ceiling 5.19e-01; Jeans 2 pi/mu at SPARC ceiling 887 kpc
+[alt] 9.4 k=2: R_k 42.4 kpc, mu needed for N(<R_k) = C_law: 21.6 per Mpc (ceilings KiDS 0.765, SPARC 5.62); held/C_law at KiDS ceiling 1.26e-03, at SPARC ceiling 6.80e-02; Jeans 2 pi/mu at SPARC ceiling 1118 kpc
+[alt] 9.4 k=3: R_k 33.2 kpc, mu needed for N(<R_k) = C_law: 26.5 per Mpc (ceilings KiDS 0.765, SPARC 5.62); held/C_law at KiDS ceiling 8.35e-04, at SPARC ceiling 4.51e-02; Jeans 2 pi/mu at SPARC ceiling 1118 kpc
+[alt] 10.45 k=2: R_k 95.0 kpc, mu needed for N(<R_k) = C_law: 10.9 per Mpc (ceilings KiDS 0.765, SPARC 5.62); held/C_law at KiDS ceiling 4.96e-03, at SPARC ceiling 2.68e-01; Jeans 2 pi/mu at SPARC ceiling 1118 kpc
+[alt] 10.45 k=3: R_k 74.5 kpc, mu needed for N(<R_k) = C_law: 13.2 per Mpc (ceilings KiDS 0.765, SPARC 5.62); held/C_law at KiDS ceiling 3.37e-03, at SPARC ceiling 1.82e-01; Jeans 2 pi/mu at SPARC ceiling 1118 kpc
+[alt] 10.7 k=2: R_k 115.1 kpc, mu needed for N(<R_k) = C_law: 9.3 per Mpc (ceilings KiDS 0.765, SPARC 5.62); held/C_law at KiDS ceiling 6.80e-03, at SPARC ceiling 3.67e-01; Jeans 2 pi/mu at SPARC ceiling 1118 kpc
+[alt] 10.7 k=3: R_k 90.3 kpc, mu needed for N(<R_k) = C_law: 11.2 per Mpc (ceilings KiDS 0.765, SPARC 5.62); held/C_law at KiDS ceiling 4.66e-03, at SPARC ceiling 2.51e-01; Jeans 2 pi/mu at SPARC ceiling 1118 kpc
+[alt] 10.9 k=2: R_k 134.3 kpc, mu needed for N(<R_k) = C_law: 8.2 per Mpc (ceilings KiDS 0.765, SPARC 5.62); held/C_law at KiDS ceiling 8.73e-03, at SPARC ceiling 4.71e-01; Jeans 2 pi/mu at SPARC ceiling 1118 kpc
+[alt] 10.9 k=3: R_k 105.4 kpc, mu needed for N(<R_k) = C_law: 9.9 per Mpc (ceilings KiDS 0.765, SPARC 5.62); held/C_law at KiDS ceiling 6.02e-03, at SPARC ceiling 3.25e-01; Jeans 2 pi/mu at SPARC ceiling 1118 kpc
+   switch at fixed charge: p_in/p_out = c_s,in^2/c_s,out^2 = (mu_out/mu_in)^2 = (198.254/1.0)^2 = 3.930e+04
+   switch at fixed charge: p_in/p_out = c_s,in^2/c_s,out^2 = (mu_out/mu_in)^2 = (8890110.0/1.0)^2 = 7.903e+13
+   switch at fixed charge: p_in/p_out = c_s,in^2/c_s,out^2 = (mu_out/mu_in)^2 = (198.254/7.08)^2 = 7.841e+02
+
+A2 (post hoc) Gauss-neutral branch: law layout inside R_k with a negative layer; the exterior holds M_b (1 + Q), Q <= 1.727
+[canonical] 9.4: negative layer needed (M_b) k=2 -19.68, k=3 -14.96; exterior / law total mass at R_fold 62 kpc: 0.084, at 100 kpc 0.052, at 300 kpc 0.018
+[canonical] 10.45: negative layer needed (M_b) k=2 -12.45, k=3 -9.29; exterior / law total mass at R_fold 139 kpc: 0.124, at 100 kpc 0.171, at 300 kpc 0.058
+[canonical] 10.7: negative layer needed (M_b) k=2 -11.11, k=3 -8.24; exterior / law total mass at R_fold 169 kpc: 0.136, at 100 kpc 0.226, at 300 kpc 0.077
+[canonical] 10.9: negative layer needed (M_b) k=2 -10.13, k=3 -7.48; exterior / law total mass at R_fold 197 kpc: 0.147, at 100 kpc 0.281, at 300 kpc 0.097
+[alt] 9.4: negative layer needed (M_b) k=2 -21.86, k=3 -16.66; exterior / law total mass at R_fold 62 kpc: 0.076, at 100 kpc 0.048, at 300 kpc 0.016
+[alt] 10.45: negative layer needed (M_b) k=2 -13.90, k=3 -10.43; exterior / law total mass at R_fold 139 kpc: 0.113, at 100 kpc 0.156, at 300 kpc 0.053
+[alt] 10.7: negative layer needed (M_b) k=2 -12.43, k=3 -9.28; exterior / law total mass at R_fold 169 kpc: 0.124, at 100 kpc 0.206, at 300 kpc 0.071
+[alt] 10.9: negative layer needed (M_b) k=2 -11.35, k=3 -8.43; exterior / law total mass at R_fold 197 kpc: 0.134, at 100 kpc 0.257, at 300 kpc 0.088
+
+all known answers pass: True
+runtime 8.5 s

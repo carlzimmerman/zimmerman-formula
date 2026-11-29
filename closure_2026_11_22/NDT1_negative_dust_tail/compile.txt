@@ -1,0 +1,18 @@
+../../closure_2026_11_22/NDT1_negative_dust_tail/NDT1.lean:29:18: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+../../closure_2026_11_22/NDT1_negative_dust_tail/NDT1.lean:60:88: warning: Variable name `hs0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+real	0m30.443s
+user	0m2.412s
+sys	0m5.340s
+exit 0

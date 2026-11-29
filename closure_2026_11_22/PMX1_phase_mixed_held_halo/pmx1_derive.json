@@ -1,0 +1,29 @@
+{
+ "lane": "PMX1",
+ "part": "derive",
+ "mode": "main",
+ "checks": {
+  "A1": {
+   "ok": true,
+   "msg": "A(s) - g = -(s**2 + s*y - y)/(s - 1); residual against s^2/(1 - s) - y: 0"
+  },
+  "A2": {
+   "ok": true,
+   "msg": "d/dv[v F(E)] = F + v^2 F'(E) (residual 0), so Int v^2 F' dv = -lambda and dPi/dr = -lambda U' = lambda (A - g); Maxwellian check dPi/dr + lambda U': residual 0"
+  },
+  "A3": {
+   "ok": true,
+   "msg": "h(s) = s^2/(1 - s) has h' = -s*(s - 2)/(s - 1)**2 > 0 on (0, 1) and maps [0, 1) onto [0, oo): s_bar^2/(1 - s_bar) = y - delta has one root in [0, 1) iff delta <= y, s = sqrt(c)*sqrt(c + 4)/2 - c/2 with c = y - delta (h(s(c)) - c: residual 0); ds/dc = (-sqrt(c)*sqrt(c + 4) + c + 2)/(2*sqrt(c)*sqrt(c + 4)) > 0 (samples ['499.5', '15.32', '0.1708', '9.96e-07']): the root falls as delta rises"
+  },
+  "A4": {
+   "ok": true,
+   "msg": "(y + s(y(1 - q)))/(y + s(y)) -> sqrt(1 - q) as y -> 0 (residual against sqrt(1 - q): 0), so Delta log10 g -> (1/2) log10(1 - delta/y); the 0.054 dex line is delta/y <= 1 - 10^-0.108 = 0.2202; g_law/sqrt(y) -> 1, so with delta = n f g the deep tolerance is f <= 0.2202 sqrt(y)/n = 0.2202 (g_bar/g)/n: it shrinks as g_bar/g"
+  },
+  "A5": {
+   "ok": true,
+   "msg": "point mass: F(r_eq) = 0; k = 2/(X**(5/2)*sqrt(X + 1)) (residual vs GLR1 D5: 0); (a/r_eq)^2 = X*f (residual vs f X: 0); T_osc/t_circ = sqrt(2)*sqrt(X)/2 (residual vs sqrt(X/2): 0). So a held shell with f = 0.1 at X = 10 swings by a ~ r_eq: orbits cross"
+  }
+ },
+ "q_max": 0.22016988947674132,
+ "seconds": 0.2
+}

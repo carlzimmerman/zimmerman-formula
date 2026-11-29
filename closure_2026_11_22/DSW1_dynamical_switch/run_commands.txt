@@ -1,0 +1,9 @@
+# DSW1 re-run commands (from this folder; repo root = ../..)
+nice -n 19 python3 -I -B dsw1_derive.py dsw1_derive.json > dsw1_derive.out                       # ~1 s, sympy
+nice -n 19 python3 -I -B dsw1_derive.py dsw1_derive_MUTATE.json MUTATE > dsw1_derive_MUTATE.out   # M1 (w -> -w), M2 (free streaming), M4 (explicit gate)
+nice -n 19 python3 -I -B dsw1_numbers.py ../../closure_2026_11_21/ACT2_candidate_action_term/act2_numbers.json dsw1_numbers.json > dsw1_numbers.out                 # <1 s
+nice -n 19 python3 -I -B dsw1_numbers.py ../../closure_2026_11_21/ACT2_candidate_action_term/act2_numbers.json dsw1_numbers_MUTATE.json MUTATE > dsw1_numbers_MUTATE.out   # M1
+nice -n 19 python3 -I -B dsw1_counter.py dsw1_counter.json > dsw1_counter.out                     # gamma = 0, minutes
+nice -n 19 python3 -I -B dsw1_counter.py dsw1_counter_MUTATE.json MUTATE > dsw1_counter_MUTATE.out   # M3 gamma = 0.5 omega_0
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_22/DSW1_dynamical_switch/DSW1.lean          # exit 0
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_22/DSW1_dynamical_switch/DSW1_MUTATE.lean   # must fail

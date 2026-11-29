@@ -1,0 +1,15 @@
+T1 Noether (3D; arbitrary m2(t,x), gate Gt(t,x), F, U, V, W(P^2, a0 e^(beta Gt psi))): EL_phi -/+ [d_t N + div(N v)], N = m2 F(psi) h/K + div P: 0 / (2*K*(Derivative(P1(t, x, y, z), x)*Derivative(phi(t, x, y,  -> PASS
+T1 psi equation: SGN (c^4/8 pi G)(psi_tt/c^2 - lap psi) = m2 F' h^2/(2K) - g Gt U' - V' - dW/dpsi; residual 0
+T1 Poisson lap Phi = K (rho_b + N): True
+T1 energy identity (1+1D, off shell): d_t e + d_x S + dL/dt|explicit + Sum q_t EL_q = 0 -> PASS
+   explicit part (all non-conservation sits here): dL/dt|explicit = (-K*((a0*beta*psi(t, x)*exp(beta*Gt(t, x)*psi(t, x))*Subs(Derivative(W1(P(t, x), _xi_2), _xi_2), _xi_2, a0*exp(beta*Gt(t, x)*psi(t, x))) + g*U(psi(t, x)))*Derivative(Gt(t, x), t) + Phi(t, x)*Derivative(rho_b(t, x), t)) + (2*Phi(t, x) + 2*Derivative(phi(t, x), t) + Derivative(phi(t, x), x)**2)**2*F(p
+T2' W'(p) = -K*a0*p/(K*p - a0); inverse K P = a0 A/(a0 + A) residual 0; balance s/(1-s) = y + s -> s^2 + s y - y = 0, positive roots: [sqrt(y)*sqrt(y + 4)/2 - y/2] (one: lawS_unique)
+T3 W(p; a0) = (a0^2/K) w(s), w = -s - ln(1-s) >= 0 (w' = s/(1-s) >= 0, w(0) = 0): residual 0; holds for every a0 > 0
+C-C scalar source: a0 dW/da0 at fixed P = (a0^2/K)(w - wstar): residual 0; small-s series -s**4/2 - s**3/3
+T3 chi Hamiltonian density (kinetic + gradient) = c**4*gradpsi**2/(16*pi*G) + c**2*psidot**2/(16*pi*G); ghost: False
+T3 n = 0 (Gt = 0) clock sector minus adopted: ungated C-A h**2*mu_out**2*(F(psi) - 1)/(2*K); gated (C-A gated, C-B, C-C) 0; chi then decoupled from the clock
+T4(a) step at fixed canonical data (N, y, p_y): Delta E_total = -K*N**2/(2*m_out*F_out(y)) + K*N**2/(2*m_in*F_in(y)) + g*U_in(y); psi's energy share at the event = 0
+   costless for every N iff [{F_in(y): m_out*F_out(y)/m_in, U_in(y): 0}] (i.e. m_in F_in(y_sw) = m_out F_out(y_sw) and U_in(y_sw) = 0)
+   gate's extra force on psi inside a costless window (U = U' = 0, F_in' = F_out' = 0): 0
+M3 frozen psi: power into psi = psi_t * source -> 0 (exchange vanishes identically)
+done in 1.1 s. Adopts nothing. kappa = 1/2 FITTED; not theory closed.

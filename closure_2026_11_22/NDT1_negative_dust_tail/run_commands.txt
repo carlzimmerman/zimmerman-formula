@@ -1,0 +1,9 @@
+# NDT1 re-run commands (from this folder; repo root = ../..). CPU only, < 0.3 GB, nice 19. Each python step < 30 s.
+nice -n 19 python3 -I -B ndt1_derive.py ndt1_derive.json > ndt1_derive.out                 # N1 sympy (C1-C3, KA1), N3b dispersion, KA6, MT3
+nice -n 19 python3 -I -B ndt1_numbers.py ndt1_numbers.json > ndt1_numbers.out              # N2-N4, KA2-KA5, MT1 (reads RRG1, SRH1 prefix, QX15, QX5 loader)
+nice -n 19 python3 -I -B ndt1_numbers.py ndt1_numbers_MT2.json MT2 > ndt1_numbers_MT2.out  # MT2: supply x 0.3
+nice -n 19 python3 -I -B ndt1_check.py ndt1_check.json > ndt1_check.out                    # independent SI check of two cells
+nice -n 19 python3 -I -B ndt1_grade.py ndt1_grade.json > ndt1_grade.out                    # words
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_22/NDT1_negative_dust_tail/NDT1.lean         # exit 0 (compile.txt)
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_11_22/NDT1_negative_dust_tail/NDT1_MUTATE.lean  # must fail (compile_MUTATE.txt)
+# A re-run of ndt1_numbers.py gives identical JSON apart from the timing and log lines (checked).

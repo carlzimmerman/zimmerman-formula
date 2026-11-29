@@ -1,0 +1,17 @@
+# SHK4 re-run commands (run from this folder; repo root = ../..). CPU only, nice -n 19, < 0.2 GB per process, <= 6 processes.
+# Deterministic: every run stops at t0, at the 4,000,000-step cap, on a hot-zone inversion or dt < 1e-12 (no wall-clock cap).
+# Wall times are from this session (load average 12-17 on 16 cores from other sessions); results do not depend on them.
+
+nice -n 19 python3 -I -B shk4_fluid.py ka > run_ka.txt 2>&1                                     # 2 s  (KA-N, KA-S, KA-G) -> shk4_fluid_ka.out/.json
+./run_base.sh S1 > run_base_S1.txt 2>&1 &                                                        # ~45 s (6 BASE runs, 9.4 / 10.45 / 11.5)
+./run_base.sh S2 > run_base_S2.txt 2>&1 &                                                        # ~30 s
+SHK4_OUTD=runs_S1 nice -n 19 python3 -I -B shk4_fluid.py base canonical 10.45 1.5 nan 200 > run_base_S1_N200.txt 2>&1   # 5 s (KA-RES)
+wait
+nice -n 19 python3 -I -B shk4_kth.py runs_S1 S1 ; nice -n 19 python3 -I -B shk4_kth.py runs_S2 S2    # < 1 s each (equal SHK1's / SHK3's k_th exactly)
+./run_ctrl.sh > run_ctrl.txt 2>&1                                                                # ~85 s (C-contact, C-SHK1 from the unmodified SHK3 copy)
+./run_arm.sh main canonical S1 400 10.45 > run_probe_main_c1045.txt 2>&1                         # 942 s (AMENDMENTS A0)
+# (run_all.sh chain 1 first waits on the PID of the probe run above; drop that wait when re-running)
+./run_all.sh > run_all.txt 2>./run_all.sh > run_all.txt 2>&1 1                                                                  # 86 min wall, six chains (every other arm, 28 runs); each 4e6-step run 600-1060 s
+nice -n 19 python3 -I -B shk4_grade.py                                                           # ~5 s -> shk4_grade.out / .json
+# AMENDMENTS A1 (POST HOC diagnostic)
+for a in "runs_S1 main 400" "runs_S1 main 200" "runs_S1 ma 400" "runs_S1 mu 400" "runs_S1 mp 400" "runs_S2 main 400"; do nice -n 19 python3 -I -B shk4_diag.py $a; done   # ~1 s each
