@@ -1,0 +1,92 @@
+Does the archived galaxy supply the certified parabolic boundary current?
+CLA2 high-mass seed 13, canonical calibration, z=0.3. 29 November 2026.
+
+At the 61.39819 kpc edge, the archived cold particles have a gross inward
+current of 113–140 solar masses per year across three shell widths. The
+parabolic equilibrium requires 655.80. The current also arrives at different
+angles. In the middle-width shell, 14.34% of the inward current lies within
+15 degrees of radial incidence, compared with 92.80% in the constructed
+equilibrium. All inward labels in all three shells are bound in the same
+frozen target potential. These results describe the specified seed at this
+epoch and do not set a ceiling on other accretion histories.
+
+Full width, kpc             3.070      6.140      12.280
+Inward labels                  27         55         115
+Gross inward, M☉/yr        139.72     113.02      132.23
+Gross outward, M☉/yr       254.97     206.32      234.24
+Inward / required           21.31%     17.23%      20.16%
+Label shot scale, M☉/yr     32.70      19.42       14.94
+Octant jackknife, M☉/yr     30.01      16.94       18.76
+Inward angle median         35.40°     39.18°      40.65°
+Inward fraction <15°        13.93%     14.34%       9.36%
+
+The required one-way current is balanced by an equal outward current in
+the open equilibrium. The real snapshot has outward net current across all
+three widths. The angular fractions above use one-way flux weights, with
+0 degrees denoting inward radial motion. In the 6.140 kpc shell the four
+angular bins [0,15], [15,30], [30,60], [60,90] degrees carry respectively
+16.21, 27.45, 39.48 and 29.87 M☉/yr. The parabolic target requires
+608.61, 37.11, 9.70 and 0.38. Its median angle is 2.91 degrees. Its
+monoenergetic edge speed is 292.46 km/s. The corresponding flux-weighted
+snapshot median speed is 0.494 times local escape speed. The largest
+specific energy of its incoming labels in this width is −0.411 ψ(R), with
+zero energy denoting escape. The classification is well clear of the escape
+boundary for these labels. The archived force history and its state at
+z=0.3 need not realize this static target potential.
+
+Native measurements. Use all 33,371 mass elements in the registered z=0.3
+snapshot and the native compact-centre position. Subtract the mass-weighted
+bulk velocity inside 0.1 r200 and keep the physical archived velocities.
+The cold mass per label is 207,754,291 M☉, found by calibrating the common
+fraction 0.85445155 to the cold stock inside measured turnaround. A shell
+with full width Δr centred at R has one-way current estimate
+
+    Γ_in = Σ_{|r−R|<Δr/2} m_cold max(−v_r,0)/Δr.
+
+It estimates the spatial average of the gross rate across the shell. No
+factor of two or spherical surface-area multiplier is needed. Incoming
+orbits close to a turning point need not reach the precise edge; 99.4%
+of the middle shell's estimated flux has kinematic access at its measured
+energy and angular momentum. The widths are 0.05, 0.10 and 0.20 R.
+The smallest is narrower than the native force softening of 3.52 kpc.
+
+For the 10% width, 107.57 of the 113.02 M☉/yr already has one or more
+archived resolved pericentre passages inside the then-current r200.
+This is a prior inner-halo passage flag. It does not establish the time
+or direction of a past crossing at this R3. The independent-label shot
+scale sqrt(Σw_i²) uses individual rate contributions w_i; the middle shell
+has 33.9 effective incoming labels. The separate numbers use a delete-one
+jackknife on eight fixed spatial octants. Real streams correlate particles
+and sectors, so neither diagnostic is a calibrated confidence interval.
+
+Angular comparison. For a parabolic orbit q=j², u(r)=2r²ψ(r), and its
+edge incidence angle satisfies q/u(R)=sin²θ. The cumulative inward current
+is J(q)=(1/π)∫₀ᑫ F(u)/sqrt(q−u)du, with F=C'(r)/(2r). Evaluating that
+cumulative function directly at each angular boundary avoids differentiating
+a tiny tail. The recovered total 655.80286538 M☉/yr agrees with the
+previous independently reconstructed inward current to 1.2×10⁻¹⁰ relative.
+Angular medians are flux-weighted in both cases.
+
+Crossing check. Starting from exactly the same particles, integrate 50 Myr
+backwards and forwards in the frozen target potential. A conservative
+energy bound on distance travelled selects 432 candidates out of 33,371.
+The code follows every inward intersection of each numerical drift chord
+with the edge, including short grazes. It finds 62 different inward
+crossings in the 100 Myr window, an average 128.81 M☉/yr. Nine crossings
+are within 15° of radial incidence, giving 14.52% of the current. The
+median angle at crossing is 37.10°. All 62 are bound in this potential.
+Fifty-four have a prior native inner-pericentre flag at the z=0.3 snapshot.
+That flag is retrospective to the snapshot even for the backward check.
+The preceding and following 50 Myr windows give 157.89 and 99.72 M☉/yr,
+respectively. Their difference illustrates why neither a single bandwidth
+nor a short continuation measures a steady cosmological supply rate.
+Two integration steps, 0.25 and 0.125 Myr, give the same event label list;
+the largest time shift is 3.95×10⁻⁵ Myr. These trajectories are a controlled
+check of the shell estimate and are not additional archived epochs.
+
+Reproduce from this directory with python -I -B check.py using NumPy and
+SciPy. The output is results.json, including source hashes, all contributing
+groups, angular bins, shell widths and crossing time windows. Native angular
+target and force follow ../fed_orbits/check.py and ../occupancy/check.py.
+The inner-pericentre tag comes from cla2_nbody.py lines 147–157 and the
+physical positions and velocities from lines 172–173 in the CLA2 archive.
