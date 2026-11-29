@@ -1,0 +1,11 @@
+(1) G4: R1(s_h,0) - w(s_h) = 0
+    G2: R1(0,s_d) = 0; dR1/ds_d at s_h=0 = 0
+    held equilibrium residual on the law (sigma = s_h + s_d, y = y_law(sigma)): 0  -> baryon-only law EXACT for any s_d
+(2) e = w(s_h+s_d) + f(s_d); G2 needs d e/d s_d at s_h=0 = 0: ((s_d - 1)*(Derivative(f(s_d), s_d) - 1) - 1)/(s_d - 1) = 0 -> f' = -w'(s_d) -> f = -w(s_d) (+ const, set by G2): e = R1 uniquely
+(3) Hessian of R1: e_hh = (s_d + s_h - 1)**(-2), e_hd = (s_d + s_h - 1)**(-2), e_dd = (s_d + s_h - 1)**(-2) - 1/(s_d - 1)**2
+    det = -1/((s_d - 1)**2*(s_d + s_h - 1)**2)  (< 0 for all 0 < s_h + s_d < 1, s_d >= 0) -> G3 FAILS everywhere for R1
+    relative displacement direction (1,-1): e_hh - 2 e_hd + e_dd = -1/(s_d - 1)**2
+    general edge lemma: G2 gives e(0,s_d,y) = 0 for all s_d, so e_dd(0,s_d,y) = 0 and det(0) = -e_hd(0,s_d,y)^2.
+    The exact law at the held edge needs e_hd(0, s_d, y) = d/ds_d [y + s_h + s_d] + d/ds_d[shift of the root] ... for R1 it is w''(s_d) >= 1;
+    any e with e_hd(0, s_d, y) != 0 at an edge carrying dust is not positive definite there. Positivity at the edge needs
+    e_hd(0, s_d, y) = 0, i.e. the held push does not feel the dust to first order at the edge, while G1 needs it to feel it.
