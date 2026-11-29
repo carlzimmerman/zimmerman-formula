@@ -11,7 +11,7 @@ HERE=Path(__file__).resolve().parent
 blue,orange="#17678a","#a04c24"
 fig,axes=plt.subplots(1,2,figsize=(10.4,4.0),sharey=True,layout="constrained")
 left,right=axes
-for ax,title in zip(axes,("Pressureless collapse of a closed patch","Live gravity with growing polarization")):
+for ax,title in zip(axes,("Collapse of one closed galaxy patch","Live gravity with growing polarization")):
     ax.set_title(title,loc="left",fontsize=12,pad=10,fontweight="semibold")
     ax.spines[["top","right","left"]].set_visible(False)
     ax.spines["bottom"].set_color("#839098")
@@ -27,8 +27,13 @@ c=json.loads((HERE/"growing_patch/closed_resolution/result.json").read_bytes())
 assert c["foot"]=="canonical" and c["N"]==4000 and c["closed_stock"]
 v=np.asarray(c["series"])
 time=v[:,1]
-left.plot(time,v[:,3]/v[:,5],lw=1.85,color=blue,label="Compact-source target")
-left.plot(time,v[:,3]/v[:,6],lw=1.7,color=orange,label="All-baryon trial target")
+left.plot(time,v[:,3]/v[:,5],lw=1.85,color=blue,label="Pressureless, compact target")
+left.plot(time,v[:,3]/v[:,6],lw=1.55,color="#68767f",ls=":",label="Pressureless, all-baryon trial")
+onset=json.loads((HERE/"polarization_onset/early_fine/result.json").read_bytes())
+history=[h for h in onset["history"] if h["ratio"] is not None and v[-1,0]<=h["z"]<=v[0,0]]
+tz=np.interp([h["z"] for h in history],v[::-1,0],time[::-1])
+assert len(history)>=2 and np.all(np.diff(tz)>0)
+left.plot(tz,[h["ratio"] for h in history],lw=1.85,color=orange,label="Early polarization, compact target")
 left.set(xlim=(0,time[-1]),xlabel="Gyr since entry into the slow-galaxy regime",
          ylabel="Enclosed cold mass / target at the halo edge")
 left.legend(frameon=False,fontsize=9,loc="upper left")
