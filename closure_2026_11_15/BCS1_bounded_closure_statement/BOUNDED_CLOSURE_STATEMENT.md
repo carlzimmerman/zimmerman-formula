@@ -176,6 +176,25 @@ None of this changes a scorecard word, a count or a row list, and none of it is 
 come true. The sealed late-type prediction is unchanged; on GAMA's mass scale its KiDS DR4 reading would be 3 to 8 per
 cent lower, inside its window. Rows 11 to 13 remain the owner's decision.
 
+**Note 2026-11-29: rule 6 is adopted.** The owner adopted rule 6 of form B on 2026-11-29 as the law unscaled inside the
+third caustic of the clock, with XJ1's exact junction
+(`closure_2026_11_29/OWNER_DECISION_2026-11-29_RULE_6_THIRD_CAUSTIC.md`), as a rule of the form and not as a solution of
+the action or a pass. Where this statement says that a sixth rule is missing, that two candidates stand and neither is
+adopted, or that the candidate is not adopted, read it as the record before that date: the second candidate of Section
+3 is now the form's rule 6 with k = 3, and the first (the crossing-speed joint with the record's junction) is not.
+What the statement says of that rule still holds: it is a drawn profile that the clock's own flow does not supply, the
+layout that conserves charge fails the forest, and with the exact junction the weak-lensing amplitude row reads as a
+fail. Nothing in Sections 2 to 6 changes word or number. Lane RSC1
+(`closure_2026_11_29/RSC1_rule_six_row_census/`) classed the 45 rows under the adopted rule: on 32 / 36 the existing
+reading is a reading of the adopted form or was graded with its layout, 8 / 4 are not graded for it (rows 12, 13, 35,
+36, 37, 39, 40 and 41 on canonical; 12, 13, 35 and 36 on alt) and 5 no-power rows were not re-read. The form with its
+six rules is stated in `closure_2026_11_29/FORM6_form_b_six_rules_adopted/FORM_B_SIX_RULES.md`. The joint closure
+statement of 2026-11-28 stands: rule 6 is not derived. An audit of the predictions scorecard's 19 entries classed
+consistent but not distinctive found one that meets its written definition by the letter (the ALMA sensitivity
+forecast for U4_27928, in which the law plays no part) and one that cannot be decided (the Milky Way mass at 73 kpc);
+the count this statement quotes is unchanged. No scorecard word changes; row 25's word stays the owner's call. This
+note quotes nothing.
+
 **What "bounded" means.** The record can now say, without another lane, what the form is, which of its numbers are
 fitted, where it was tested and holds, where it fails, what it is silent on, and which frozen lines would kill it. It
 cannot say that the form is derived or that it passes. Section 6 lists what a derived closure would need; none of it
