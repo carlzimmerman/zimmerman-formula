@@ -1,0 +1,109 @@
+../../closure_2026_11_21/deposit_v1_1/lean/GLR1_MUTATE.lean:112:33: error: Application type mismatch: The argument
+  hlt
+has type
+  ¬t < s
+but is expected to have type
+  ¬s < t
+in the application
+  not_lt.mp hlt
+../../closure_2026_11_21/deposit_v1_1/lean/GLR1_MUTATE.lean:118:88: error: unsolved goals
+G M a0 X r : ℝ
+hG : 0 < G
+hM : 0 < M
+ha : 0 < a0
+hX : 0 < X
+hr : r ^ 2 = G * M * X * (1 + X) / a0
+h1 : 0 < 1 + X
+⊢ 1 + X = 1 - X
+../../closure_2026_11_21/deposit_v1_1/lean/GLR1_MUTATE.lean:130:4: error: ring failed, ring expressions not equal
+s y : ℝ
+hs : s < 1
+h1 : 1 - s ≠ 0
+h : s = (y + s) * (1 - s)
+⊢ -(s * y * 2) = 0
+../../closure_2026_11_21/deposit_v1_1/lean/GLR1_MUTATE.lean:132:4: error: ring failed, ring expressions not equal
+s y : ℝ
+hs : s < 1
+h1 : 1 - s ≠ 0
+h : s ^ 2 - s * y - y = 0
+⊢ s * y * 2 = 0
+../../closure_2026_11_21/deposit_v1_1/lean/GLR1_MUTATE.lean:137:2: error: ring failed, ring expressions not equal
+s y : ℝ
+h : s ^ 2 + s * y - y = 0
+⊢ y * 2 = 0
+../../closure_2026_11_21/deposit_v1_1/lean/GLR1_MUTATE.lean:147:59: error: ring failed, ring expressions not equal
+y : ℝ
+hy : 0 < y
+hS : √(y ^ 2 + 4 * y) ^ 2 = y ^ 2 + 4 * y
+hgt : y < √(y ^ 2 + 4 * y)
+⊢ y * 2 = 0
+../../closure_2026_11_21/deposit_v1_1/lean/GLR1_MUTATE.lean:152:4: error: ring failed, ring expressions not equal
+y : ℝ
+hy : 0 < y
+hS : √(y ^ 2 + 4 * y) ^ 2 = y ^ 2 + 4 * y
+hgt : y < √(y ^ 2 + 4 * y)
+t : ℝ
+ht : 0 < t
+hteq : t ^ 2 + t * y + y = 0
+hs0 : ((√(y ^ 2 + 4 * y) - y) / 2) ^ 2 + (√(y ^ 2 + 4 * y) - y) / 2 * y - y = 0
+⊢ -(y * 2) = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_21/deposit_v1_1/lean/GLR1_MUTATE.lean:159:75: error: unsolved goals
+G a0 M X f : ℝ
+hG : 0 < G
+ha : 0 < a0
+hM : 0 < M
+hX : 0 < X
+hf : 0 < f
+h1 : 0 < 1 + X
+⊢ f * X * 2 + f ^ 2 + X ^ 2 = f + f * X * 2 + f * X ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_21/deposit_v1_1/lean/GLR1_MUTATE.lean:167:75: error: unsolved goals
+G a0 M X f : ℝ
+hG : 0 < G
+ha : 0 < a0
+hM : 0 < M
+hX : 0 < X
+hf : 0 < f
+h1 : 0 < 1 + X
+⊢ X * f + f = X + f
+../../closure_2026_11_21/deposit_v1_1/lean/GLR1_MUTATE.lean:178:2: error: linarith failed to find a contradiction
+X f : ℝ
+hX : 0 < X
+hf : 0 < f
+hf1 : 1 ≤ f
+hd : 0 < f * (1 + X)
+a✝ : X + f < 1 * (f * (1 + X))
+⊢ False
+failed
+../../closure_2026_11_21/deposit_v1_1/lean/GLR1_MUTATE.lean:185:2: error: linarith failed to find a contradiction
+X f : ℝ
+hX : 0 < X
+hf : 0 < f
+hf1 : f ≤ 1
+hd : 0 < f * (1 + X)
+a✝ : X + f ≤ 1 * (f * (1 + X))
+⊢ False
+failed
+../../closure_2026_11_21/deposit_v1_1/lean/GLR1_MUTATE.lean:191:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.71 / (f * (1 + X)) ≤ ?m.73 / f
+in the target expression
+  (X + f) / (f * (1 + X)) ≤ 1
+
+X f : ℝ
+hX : 0 < X
+hf : 0 < f
+hf1 : f ≤ 1
+hd : 0 < f * (1 + X)
+⊢ (X + f) / (f * (1 + X)) ≤ 1
+exit 1

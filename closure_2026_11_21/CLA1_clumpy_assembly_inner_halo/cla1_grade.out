@@ -1,0 +1,98 @@
+CLA1 grader; criteria sha256 acbed229de5a8f8c57e7ccfcaa79f3268041716a578778bdfb9b1cbdc66dba73
+KA1 (bookkeeping) PASS; KA2 (Delta_ta ODE) FAIL (A1: fails at z 0.3, 8.520 vs 10.101); KA3 (sigma8 0.8353) PASS
+
+runs (z: r_ta kpc, M_ta, log M_b(run), r200m kpc):
+  H group 9.4 seed 0 z 0.0: r_ta 281.2 M_ta 4.387e+10 logMb 8.794 r200m 97.0 N(<r_ta) 1433 eps 2.25
+  H group 9.4 seed 0 z 0.3: r_ta 223.1 M_ta 4.084e+10 logMb 8.762 r200m 69.8 N(<r_ta) 1328 eps 1.73
+  H group 9.4 seed 1 z 0.0: r_ta 546.6 M_ta 3.193e+11 logMb 9.656 r200m 172.9 N(<r_ta) 10982 eps 2.25
+  H group 9.4 seed 1 z 0.3: r_ta 384.8 M_ta 2.097e+11 logMb 9.473 r200m 119.7 N(<r_ta) 7184 eps 1.73
+  H group 9.4 seed 2 z 0.0: r_ta 486.9 M_ta 2.257e+11 logMb 9.505 r200m 174.3 N(<r_ta) 7738 eps 2.25
+  H group 9.4 seed 2 z 0.3: r_ta 385.2 M_ta 2.102e+11 logMb 9.474 r200m 119.1 N(<r_ta) 7199 eps 1.73
+  H group 10.7 seed 0 z 0.0: r_ta 1307.4 M_ta 4.376e+12 logMb 10.792 r200m 464.9 N(<r_ta) 7516 eps 6.09
+  H group 10.7 seed 0 z 0.3: r_ta 1042.9 M_ta 4.179e+12 logMb 10.772 r200m 345.1 N(<r_ta) 7173 eps 4.69
+  H group 10.7 seed 1 z 0.0: r_ta 1149.9 M_ta 2.978e+12 logMb 10.625 r200m 370.1 N(<r_ta) 5086 eps 6.09
+  H group 10.7 seed 1 z 0.3: r_ta 863.8 M_ta 2.369e+12 logMb 10.526 r200m 276.4 N(<r_ta) 4028 eps 4.69
+  H group 10.7 seed 2 z 0.0: r_ta 530.2 M_ta 2.964e+11 logMb 9.623 r200m 178.2 N(<r_ta) 427 eps 6.09
+  H group 10.7 seed 2 z 0.3: r_ta 424.9 M_ta 2.884e+11 logMb 9.611 r200m 133.8 N(<r_ta) 413 eps 4.69
+  S group 9.4 z 0.0: r_ta 464.3 M_ta 1.957e+11 logMb 9.443 r200m 143.5
+  S group 9.4 z 0.3: r_ta 334.7 M_ta 1.378e+11 logMb 9.291 r200m 85.4
+  S group 10.7 z 0.0: r_ta 1258.6 M_ta 3.899e+12 logMb 10.742 r200m 390.8
+  S group 10.7 z 0.3: r_ta 909.6 M_ta 2.766e+12 logMb 10.593 r200m 232.5
+KA4 H 9.4 seed 0: NFW c_200m 13.61 (Duffy 14.69), rms log10 resid 0.0132, slope [0.08, 0.15] r200m -1.84
+KA4 H 9.4 seed 1: NFW c_200m 13.31 (Duffy 12.77), rms log10 resid 0.0165, slope [0.08, 0.15] r200m -2.23
+KA4 H 9.4 seed 2: NFW c_200m 12.69 (Duffy 12.74), rms log10 resid 0.0193, slope [0.08, 0.15] r200m -2.19
+KA4 group 9.4: median c / Duffy 1.043, median slope -2.19 -> PASS
+KA4 H 10.7 seed 0: NFW c_200m 13.01 (Duffy 10.04), rms log10 resid 0.0264, slope [0.08, 0.15] r200m -1.86
+KA4 H 10.7 seed 1: NFW c_200m 10.69 (Duffy 10.61), rms log10 resid 0.0150, slope [0.08, 0.15] r200m -1.75
+KA4 H 10.7 seed 2: NFW c_200m 20.09 (Duffy 12.65), rms log10 resid 0.0336, slope [0.08, 0.15] r200m nan
+KA4 group 10.7: median c / Duffy 1.226, median slope nan -> FAIL
+  (S control 9.4: NFW c 7.17, rms 0.0322, slope -1.46; reported)
+  (S control 10.7: NFW c 6.94, rms 0.0305, slope -1.98; reported)
+KA5 replica turned-around dust 56.36 M_b (RTN1 / CSD1 59.32) -> PASS
+KA5 replica z 0.0 k 2: D 0.6412 (about the tracked centre 0.6434) vs RTN1 0.2656, ratio 2.41; f_k 0.804 -> FAIL
+KA5 replica z 0.0 k 3: D 0.6025 (about the tracked centre 0.5991) vs RTN1 0.2443, ratio 2.47; f_k 0.730 -> FAIL
+KA5 replica z 0.3 k 2: D 0.7053 (about the tracked centre 0.7020) vs RTN1 0.1822, ratio 3.87; f_k 0.565 -> FAIL
+KA5 replica z 0.3 k 3: D 0.6724 (about the tracked centre 0.6710) vs RTN1 0.1882, ratio 3.57; f_k 0.236 -> FAIL
+known answers: {'KA1': True, 'KA2': False, 'KA3': True, 'KA4': False, 'KA5': False} -> FAILURE -> lane NO VERDICT
+convergence N52 z 0.0 k 2 (y 0.0945): F 0.3428 -> 0.3336 (-2.7 %); f_k 0.951 -> 0.960 ok
+convergence N52 z 0.0 k 3 (y 0.0741): F 0.2774 -> 0.2613 (-5.8 %); f_k 0.872 -> 0.935 ok
+convergence N52 z 0.3 k 2 (y 0.0948): F 0.2979 -> 0.2735 (-8.2 %); f_k 0.948 -> 0.947 ok
+convergence N52 z 0.3 k 3 (y 0.0743): F 0.2356 -> 0.2053 (-12.9 %); f_k 0.892 -> 0.904 FAIL
+convergence e2 z 0.0 k 2 (y 0.0945): F 0.3428 -> 0.3067 (-10.5 %); f_k 0.951 -> 0.945 FAIL
+convergence e2 z 0.0 k 3 (y 0.0741): F 0.2774 -> 0.2421 (-12.7 %); f_k 0.872 -> 0.907 FAIL
+convergence e2 z 0.3 k 2 (y 0.0948): F 0.2979 -> 0.2591 (-13.0 %); f_k 0.948 -> 0.920 FAIL
+convergence e2 z 0.3 k 3 (y 0.0743): F 0.2356 -> 0.2006 (-14.9 %); f_k 0.892 -> 0.886 FAIL
+convergence N32 z 0.0 k 2 (y 0.0945): F 0.3428 -> 0.3164 (-7.7 %); f_k 0.951 -> 0.951
+convergence N32 z 0.0 k 3 (y 0.0741): F 0.2774 -> 0.2653 (-4.3 %); f_k 0.872 -> 0.887
+convergence N32 z 0.3 k 2 (y 0.0948): F 0.2979 -> 0.2683 (-9.9 %); f_k 0.948 -> 0.937
+convergence N32 z 0.3 k 3 (y 0.0743): F 0.2356 -> 0.2157 (-8.4 %); f_k 0.892 -> 0.909
+convergence (N52, eps x 2): FAIL -> NOT RESOLVED
+
+=== [canonical] cells: D_k(H, median of 3 seeds) | D_k(S) | reference D (RRG1) | f_k(H) | f_k(S) | D_k^x = D f (H) ===
+  z 0.0 k 2 logMb  9.40 | y 0.0943 demand  21.41 | D_H 0.706 | D_S 0.459 | ref 0.780 | f_H 0.931 | f_S 0.560 | Dx_H 0.657
+  z 0.0 k 2 logMb 10.45 | y 0.0945 demand  14.17 | D_H 1.017 | D_S 0.702 | ref 1.081 | f_H 0.948 | f_S 0.556 | Dx_H 0.964
+  z 0.0 k 2 logMb 10.70 | y 0.0945 demand  12.84 | D_H 1.112 | D_S 0.777 | ref 1.168 | f_H 0.951 | f_S 0.555 | Dx_H 1.057
+  z 0.0 k 2 logMb 10.90 | y 0.0945 demand  11.86 | D_H 1.205 | D_S 0.842 | ref 1.242 | f_H 0.951 | f_S 0.555 | Dx_H 1.146
+  z 0.0 k 3 logMb  9.40 | y 0.0740 demand  16.69 | D_H 0.720 | D_S 0.455 | ref 0.813 | f_H 0.918 | f_S 0.468 | Dx_H 0.661
+  z 0.0 k 3 logMb 10.45 | y 0.0741 demand  11.02 | D_H 1.023 | D_S 0.699 | ref 1.114 | f_H 0.890 | f_S 0.451 | Dx_H 0.911
+  z 0.0 k 3 logMb 10.70 | y 0.0741 demand   9.97 | D_H 1.119 | D_S 0.774 | ref 1.201 | f_H 0.885 | f_S 0.447 | Dx_H 0.990
+  z 0.0 k 3 logMb 10.90 | y 0.0742 demand   9.20 | D_H 1.212 | D_S 0.840 | ref 1.275 | f_H 0.885 | f_S 0.445 | Dx_H 1.072
+  z 0.3 k 2 logMb  9.40 | y 0.0946 demand  17.30 | D_H 0.711 | D_S 0.408 | ref 0.885 | f_H 0.945 | f_S 0.430 | Dx_H 0.672
+  z 0.3 k 2 logMb 10.45 | y 0.0948 demand  11.43 | D_H 1.349 | D_S 0.596 | ref 1.223 | f_H 0.942 | f_S 0.426 | Dx_H 1.272
+  z 0.3 k 2 logMb 10.70 | y 0.0948 demand  10.35 | D_H 1.514 | D_S 0.655 | ref 1.320 | f_H 0.943 | f_S 0.426 | Dx_H 1.428
+  z 0.3 k 2 logMb 10.90 | y 0.0948 demand   9.55 | D_H 1.642 | D_S 0.710 | ref 1.404 | f_H 0.943 | f_S 0.426 | Dx_H 1.549
+  z 0.3 k 3 logMb  9.40 | y 0.0740 demand  13.43 | D_H 0.728 | D_S 0.405 | ref 0.911 | f_H 0.892 | f_S 0.325 | Dx_H 0.650
+  z 0.3 k 3 logMb 10.45 | y 0.0742 demand   8.85 | D_H 1.260 | D_S 0.598 | ref 1.244 | f_H 0.892 | f_S 0.319 | Dx_H 1.124
+  z 0.3 k 3 logMb 10.70 | y 0.0743 demand   8.00 | D_H 1.408 | D_S 0.658 | ref 1.340 | f_H 0.892 | f_S 0.318 | Dx_H 1.256
+  z 0.3 k 3 logMb 10.90 | y 0.0743 demand   7.38 | D_H 1.529 | D_S 0.714 | ref 1.423 | f_H 0.892 | f_S 0.318 | Dx_H 1.364
+[canonical] H: D 0.706-1.642, f_k 0.885-0.951; cells < 0.794: 4, > 1.26: 5, f < 0.794: 0
+[canonical] graded word (H): STILL SHORT
+[canonical] S control word: STILL SHORT; D_k^x word (rules 3-4): STILL SHORT
+[canonical] per-seed words: ['STILL SHORT', 'STILL SHORT', 'STILL SHORT']
+[MUTATE] [canonical] main STILL SHORT; MU1 (S in place of H) STILL SHORT; MU2 (supply x 2.5) OVERSUPPLIED; MU3 (k -> 5, reported) STILL SHORT; applicable MU2 -> BITES
+
+=== [alt] cells: D_k(H, median of 3 seeds) | D_k(S) | reference D (RRG1) | f_k(H) | f_k(S) | D_k^x = D f (H) ===
+  z 0.0 k 2 logMb  9.40 | y 0.0943 demand  23.58 | D_H 0.640 | D_S 0.417 | ref 0.708 | f_H 0.931 | f_S 0.560 | Dx_H 0.596
+  z 0.0 k 2 logMb 10.45 | y 0.0944 demand  15.62 | D_H 0.922 | D_S 0.637 | ref 0.980 | f_H 0.948 | f_S 0.556 | Dx_H 0.874
+  z 0.0 k 2 logMb 10.70 | y 0.0945 demand  14.16 | D_H 1.009 | D_S 0.705 | ref 1.059 | f_H 0.951 | f_S 0.555 | Dx_H 0.959
+  z 0.0 k 2 logMb 10.90 | y 0.0945 demand  13.08 | D_H 1.092 | D_S 0.763 | ref 1.126 | f_H 0.951 | f_S 0.555 | Dx_H 1.038
+  z 0.0 k 3 logMb  9.40 | y 0.0739 demand  18.39 | D_H 0.653 | D_S 0.413 | ref 0.738 | f_H 0.918 | f_S 0.468 | Dx_H 0.600
+  z 0.0 k 3 logMb 10.45 | y 0.0741 demand  12.16 | D_H 0.928 | D_S 0.633 | ref 1.010 | f_H 0.890 | f_S 0.451 | Dx_H 0.825
+  z 0.0 k 3 logMb 10.70 | y 0.0741 demand  11.00 | D_H 1.012 | D_S 0.701 | ref 1.088 | f_H 0.884 | f_S 0.447 | Dx_H 0.895
+  z 0.0 k 3 logMb 10.90 | y 0.0741 demand  10.16 | D_H 1.096 | D_S 0.760 | ref 1.155 | f_H 0.884 | f_S 0.446 | Dx_H 0.969
+  z 0.3 k 2 logMb  9.40 | y 0.0945 demand  19.07 | D_H 0.646 | D_S 0.370 | ref 0.803 | f_H 0.945 | f_S 0.430 | Dx_H 0.610
+  z 0.3 k 2 logMb 10.45 | y 0.0947 demand  12.61 | D_H 1.223 | D_S 0.539 | ref 1.108 | f_H 0.942 | f_S 0.427 | Dx_H 1.153
+  z 0.3 k 2 logMb 10.70 | y 0.0948 demand  11.42 | D_H 1.372 | D_S 0.594 | ref 1.196 | f_H 0.942 | f_S 0.426 | Dx_H 1.293
+  z 0.3 k 2 logMb 10.90 | y 0.0948 demand  10.54 | D_H 1.486 | D_S 0.643 | ref 1.272 | f_H 0.943 | f_S 0.426 | Dx_H 1.402
+  z 0.3 k 3 logMb  9.40 | y 0.0739 demand  14.81 | D_H 0.660 | D_S 0.367 | ref 0.826 | f_H 0.892 | f_S 0.325 | Dx_H 0.589
+  z 0.3 k 3 logMb 10.45 | y 0.0742 demand   9.77 | D_H 1.141 | D_S 0.541 | ref 1.126 | f_H 0.892 | f_S 0.319 | Dx_H 1.018
+  z 0.3 k 3 logMb 10.70 | y 0.0742 demand   8.84 | D_H 1.273 | D_S 0.596 | ref 1.213 | f_H 0.892 | f_S 0.318 | Dx_H 1.136
+  z 0.3 k 3 logMb 10.90 | y 0.0742 demand   8.15 | D_H 1.382 | D_S 0.646 | ref 1.287 | f_H 0.892 | f_S 0.318 | Dx_H 1.233
+[alt] H: D 0.640-1.486, f_k 0.884-0.951; cells < 0.794: 4, > 1.26: 4, f < 0.794: 0
+[alt] graded word (H): STILL SHORT
+[alt] S control word: STILL SHORT; D_k^x word (rules 3-4): STILL SHORT
+[alt] per-seed words: ['STILL SHORT', 'STILL SHORT', 'STILL SHORT']
+[MUTATE] [alt] main STILL SHORT; MU1 (S in place of H) STILL SHORT; MU2 (supply x 2.5) OVERSUPPLIED; MU3 (k -> 5, reported) STILL SHORT; applicable MU2 -> BITES
+
+LANE WORD: NO VERDICT  (known answers FAIL; MUTATE bites; convergence FAIL)
+Adopts nothing. kappa = 1/2 FITTED; not theory closed.

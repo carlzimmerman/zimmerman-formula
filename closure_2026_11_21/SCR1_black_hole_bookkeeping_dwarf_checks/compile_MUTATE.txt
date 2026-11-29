@@ -1,0 +1,162 @@
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:168:33: error: Application type mismatch: The argument
+  hlt
+has type
+  ¬t < s
+but is expected to have type
+  ¬s < t
+in the application
+  not_lt.mp hlt
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:176:2: error: ring failed, ring expressions not equal
+a0 gN : ℝ
+ha : 0 ≤ a0
+hg : 0 ≤ gN
+hs : √(gN ^ 2 + 4 * gN * a0) ^ 2 = gN ^ 2 + 4 * gN * a0
+⊢ gN * a0 * 2 = 0
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:183:4: error: linarith failed to find a contradiction
+case inl.h1
+g₁ g₂ gN a0 : ℝ
+hN : 0 ≤ gN
+ha : 0 ≤ a0
+h1 : 0 < g₁
+h2 : 0 < g₂
+e1 : g₁ ^ 2 = gN * (g₁ + a0)
+e2 : g₂ ^ 2 = gN * (g₂ + a0)
+this : (g₁ - g₂) * (g₁ + g₂ - gN) = 0
+h : g₁ - g₂ = 0
+a✝ : g₁ < 2 * g₂
+⊢ False
+failed
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:201:18: error: linarith failed to find a contradiction
+case left
+a0 gN : ℝ
+ha : 0 < a0
+hg : 0 < gN
+hs : √(gN ^ 2 + 4 * gN * a0) ^ 2 = gN ^ 2 + 4 * gN * a0
+hs0 : 0 ≤ √(gN ^ 2 + 4 * gN * a0)
+h1 : gN < √(gN ^ 2 + 4 * gN * a0)
+h2 : √(gN ^ 2 + 4 * gN * a0) < gN + 2 * a0
+a✝ : (gN + √(gN ^ 2 + 4 * gN * a0)) / 2 ≤ gN + a0
+⊢ False
+failed
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:209:30: error: linarith failed to find a contradiction
+case mpr
+M c k Mb V : ℝ
+hc : 0 < c
+hk : 0 < k
+hMb : 0 < Mb
+hV : 0 < V
+hd : 0 < k * Mb * V ^ 2
+hc2 : 0 < c ^ 2
+h : k * Mb * V ^ 2 ≤ M * c ^ 2
+a✝ : 0.1 * M * c ^ 2 < k * Mb * V ^ 2
+⊢ False
+failed
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:218:2: error: linarith failed to find a contradiction
+c k Mb V : ℝ
+hc : 0 < c
+hk : 0 < k
+hMb : 0 < Mb
+hV : 0 < V
+x y : ℝ
+hxy : x < y
+hd : 0 < k * Mb * V ^ 2
+hc2 : 0 < c ^ 2
+a✝ : 0.1 * x * c ^ 2 ≤ 0.1 * y * c ^ 2
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:229:26: error: unsolved goals
+rho0 : ℝ
+L C : ℝ → ℝ
+a dC : ℝ
+ha : 0 < a
+hC : HasDerivAt C dC a
+hL : HasDerivAt L (dC / a ^ 3) a
+h3 : HasDerivAt (fun x => x ^ 3) (3 * a ^ 2) a
+hq : HasDerivAt (C / fun x => x ^ 3) ((dC * a ^ 3 - C a * (3 * a ^ 2)) / (a ^ 3) ^ 2) a
+hall :
+  HasDerivAt ((fun x => rho0) - L + C / fun x => x ^ 3)
+    (0 - dC / a ^ 3 + (dC * a ^ 3 - C a * (3 * a ^ 2)) / (a ^ 3) ^ 2) a
+ha' : a ≠ 0
+⊢ -(C a * 3) = C a * 3
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:238:2: error: Tactic `apply` failed: could not unify the conclusion of `antitoneOn_of_deriv_nonpos (convex_Ioi 0)`
+  AntitoneOn ?m.221 (Set.Ioi 0)
+with the goal
+  MonotoneOn (fun x => rho0 - L x + C x / x ^ 3) (Set.Ioi 0)
+
+Note: The full type of `antitoneOn_of_deriv_nonpos (convex_Ioi 0)` is
+  ContinuousOn ?m.221 (Set.Ioi 0) →
+    DifferentiableOn ℝ ?m.221 (interior (Set.Ioi 0)) →
+      (∀ x ∈ interior (Set.Ioi 0), deriv ?m.221 x ≤ 0) → AntitoneOn ?m.221 (Set.Ioi 0)
+
+rho0 : ℝ
+L C C' : ℝ → ℝ
+hC : ∀ (a : ℝ), 0 < a → HasDerivAt C (C' a) a
+hL : ∀ (a : ℝ), 0 < a → HasDerivAt L (C' a / a ^ 3) a
+hnn : ∀ (a : ℝ), 0 < a → 0 ≤ C a
+hd : ∀ (a : ℝ), 0 < a → HasDerivAt (fun x => rho0 - L x + C x / x ^ 3) (-3 * C a / a ^ 4) a
+⊢ MonotoneOn (fun x => rho0 - L x + C x / x ^ 3) (Set.Ioi 0)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:255:64: error: unsolved goals
+a r C : ℝ
+ha : 0 < a
+hr : r ≠ 0
+ha' : a ≠ 0
+⊢ -(a ^ 3 * r) + C = -(a ^ 3 * r) - C
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:267:2: error: linarith failed to find a contradiction
+rho0 : ℝ
+L C : ℝ → ℝ
+a dC : ℝ
+ha : 0 < a
+hC : HasDerivAt C dC a
+hL : HasDerivAt L (dC / a ^ 3) a
+hCa : 0 ≤ C a
+hr : 0 < rho0 - L a + C a / a ^ 3
+this : 0 ≤ C a / a ^ 3 / (rho0 - L a + C a / a ^ 3)
+a✝ : -1 + C a / a ^ 3 / (rho0 - L a + C a / a ^ 3) ≤ -1
+⊢ False
+failed
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:271:57: error: unsolved goals
+w0 wa : ℝ
+⊢ wa = 0 ∨ 1 - 2 = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:276:98: error: unsolved goals
+w0 wa la a : ℝ
+⊢ -(la * 3) - la * w0 * 3 - la * wa * 3 + a * wa * 3 - wa * 3 =
+    -(la * 3) - la * w0 * 3 - la * wa * 3 - a * wa * 3 + wa * 3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:287:26: error: unsolved goals
+w0 wa a : ℝ
+ha : 0 < a
+h1 : HasDerivAt (fun y => -3 * (1 + w0 + wa) * log y) (-3 * (1 + w0 + wa) * a⁻¹) a
+h2 : HasDerivAt (fun y => 3 * wa * (1 - id y)) (3 * wa * -1) a
+hall :
+  HasDerivAt ((fun y => -3 * (1 + w0 + wa) * log y) - fun y => 3 * wa * (1 - id y))
+    (-3 * (1 + w0 + wa) * a⁻¹ - 3 * wa * -1) a
+ha' : a ≠ 0
+⊢ -1 - w0 - wa + wa * a = -1 - w0 + wa - wa * a
+../../closure_2026_11_21/SCR1_black_hole_bookkeeping_dwarf_checks/SCR1_MUTATE.lean:291:97: error: unsolved goals
+case right
+rho0 L0 a : ℝ
+⊢ a = 0 ∨ a = 1 ∨ a = -1
+exit 1

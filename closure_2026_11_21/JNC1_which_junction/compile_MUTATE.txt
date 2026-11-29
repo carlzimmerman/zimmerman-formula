@@ -1,0 +1,116 @@
+../../closure_2026_11_21/JNC1_which_junction/JNC1_MUTATE.lean:120:4: error: linarith failed to find a contradiction
+case inl.h1
+g₁ g₂ gN a0 : ℝ
+hN : 0 ≤ gN
+ha : 0 ≤ a0
+h1 : 0 < g₁
+h2 : 0 < g₂
+e1 : g₁ ^ 2 = gN * (g₁ + a0)
+e2 : g₂ ^ 2 = gN * (g₂ + a0)
+this : (g₁ - g₂) * (g₁ + g₂ - gN) = 0
+h : g₁ - g₂ = 0
+a✝ : g₁ < 2 * g₂
+⊢ False
+failed
+../../closure_2026_11_21/JNC1_which_junction/JNC1_MUTATE.lean:130:2: error: Tactic `apply` failed: could not unify the type of `hs1`
+  s = 1
+with the goal
+  False
+
+g gN a0 s : ℝ
+hN : 0 ≤ gN
+ha : 0 ≤ a0
+hg : 0 < g
+e : g ^ 2 = gN * (g + a0)
+hs : 0 < s
+hs1 : s = 1
+h : (s * g) ^ 2 = gN * (s * g + a0)
+this : s * g = g
+⊢ False
+../../closure_2026_11_21/JNC1_which_junction/JNC1_MUTATE.lean:142:2: error: Tactic `apply` failed: could not unify the type of `hs1`
+  s = 1
+with the goal
+  False
+
+C x s : ℝ
+hC : 0 < C
+e : C ^ 2 + C = x ^ 2
+hs : 0 < s
+hs1 : s = 1
+h : (s * C) ^ 2 + s * C = x ^ 2
+hprod : (s * C - C) * (s * C + C + 1) = 0
+hpos : 0 < s * C + C + 1
+h0 : s * C - C = 0
+⊢ False
+../../closure_2026_11_21/JNC1_which_junction/JNC1_MUTATE.lean:149:87: error: unsolved goals
+s CB : ℝ
+hCB : 0 < CB
+⊢ |s - 1| = |s + 1|
+../../closure_2026_11_21/JNC1_which_junction/JNC1_MUTATE.lean:155:2: error: Type mismatch
+  div_mul_cancel₀ CRs hCB
+has type
+  CRs / CBs * CBs = CRs
+but is expected to have type
+  CRs / CBs * CBs = CBs
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_21/JNC1_which_junction/JNC1_MUTATE.lean:159:49: error: unsolved goals
+P Ra Rb : ℝ
+h : Rb ≠ Ra
+⊢ Rb = Ra
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_21/JNC1_which_junction/JNC1_MUTATE.lean:164:62: error: unsolved goals
+P t Ra : ℝ
+⊢ P = t
+../../closure_2026_11_21/JNC1_which_junction/JNC1_MUTATE.lean:172:6: error: linarith failed to find a contradiction
+case mp.inl
+P Ra Rb : ℝ
+h : Ra < Rb
+h1 : 0 ≤ Rb - P
+right✝ : 0 ≤ Rb - Ra
+a✝ : P < Rb
+⊢ False
+failed
+../../closure_2026_11_21/JNC1_which_junction/JNC1_MUTATE.lean:175:21: error: linarith failed to find a contradiction
+P Ra Rb : ℝ
+h : Ra < Rb
+hp : Rb ≤ P
+a✝ : Rb - P < 0
+⊢ False
+failed
+../../closure_2026_11_21/JNC1_which_junction/JNC1_MUTATE.lean:180:2: error: linarith failed to find a contradiction
+P t Ra r1 r2 : ℝ
+ht : 0 ≤ t
+h : r1 ≤ r2
+a✝ : P + t * (r2 - Ra) ≤ P + t * (r1 - Ra)
+⊢ False
+failed
+../../closure_2026_11_21/JNC1_which_junction/JNC1_MUTATE.lean:184:9: error: Application type mismatch: The argument
+  sub_self Qk
+has type
+  Qk - Qk = 0
+but is expected to have type
+  Qk - Qk = 1
+in the application
+  And.intro (sub_self Qk)
+../../closure_2026_11_21/JNC1_which_junction/JNC1_MUTATE.lean:188:8: error: typeclass instance problem is stuck
+  AddRightStrictMono ?m.12
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, and third type arguments to `AddRightStrictMono` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+../../closure_2026_11_21/JNC1_which_junction/JNC1_MUTATE.lean:191:88: error: unsolved goals
+Ctot : ℝ
+hC : 0 < Ctot
+e : Ctot / (1.01 * Ctot) = 1 / 1.01
+⊢ False
+exit 1

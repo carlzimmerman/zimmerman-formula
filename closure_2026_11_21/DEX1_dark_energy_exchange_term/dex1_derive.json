@@ -1,0 +1,44 @@
+{
+ "mutate": false,
+ "T0_dHc_dt": "-Derivative(m(t), t)*Derivative(q(t), t)**2/2",
+ "T0_equals_minus_dLdt_explicit": true,
+ "form_i": {
+  "dE_total_dt": "-Derivative(q(t), t)**2*Subs(Derivative(M2(_xi_1, psi(t)), _xi_1), _xi_1, t)/2",
+  "residual_vs_minus_explicit": "0",
+  "explicit_step_survives": true,
+  "note": "total energy changes by exactly -d_t M2|explicit qdot^2/2: the count step is not paid by psi; with constant rho_DE there is no psi at all (the term does no work)"
+ },
+ "form_iib": {
+  "dE_clock_plus_dE_phi_plus_pdV": "0",
+  "conserved": true,
+  "phi_equation": "phidd + 3 H phid + V'(phi) = - q / phid",
+  "needs_phid_nonzero": true
+ },
+ "scalar_divergence_identity_residual": [
+  "0",
+  "0"
+ ],
+ "scalar_exchange_is_along_dphi": true,
+ "form_iia": {
+  "div_T_vac": [
+   "-Derivative(Vvac(t, x), t)",
+   "-Derivative(Vvac(t, x), x)"
+  ],
+  "note": "d_mu T^mu_nu(vac) = -d_nu V: energy exchange Vdot = -q pays the step locally (box toy below), but a pinned depletion V(x) exerts the spatial force +d_i V on the receiving sector forever",
+  "box_energy_residual": "0",
+  "conserved": true
+ },
+ "form_iii": {
+  "charge_equation": "d/dt[(2*Derivative(th(t), t) - 2)*mu2(t)/2] = -Derivative(Vp(th(t)), th(t))",
+  "dE_dt": "(-Derivative(th(t), t)**2 + 2*Derivative(th(t), t) - 1)*Derivative(mu2(t), t)/2",
+  "residual_vs_minus_explicit_step": "0",
+  "explicit_step_survives": true,
+  "note": "one shift-symmetric field: the only reservoir besides the stepped h-term is V(phi), which makes charge (R541B's dC/dt = -a^3 V'), acts wherever phidot != 1 (not only at the switch), and leaves the explicit step's work unpaid"
+ },
+ "K_CONS": {
+  "i": "explicit step survives",
+  "iia": "PASS",
+  "iib": "PASS",
+  "iii": "explicit step survives"
+ }
+}

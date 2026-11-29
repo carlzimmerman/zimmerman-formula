@@ -1,0 +1,19 @@
+KA1 row 2.3: J_Y = -1/(u + 1); 1 + J_Y = u/(u + 1) -> PASS
+KA2 row 9.3: ODE residual 0, J(0) = 1, min J = 1 - A; folds {'0.5': False, '0.999': False, '1.0': True, '1.5': True} -> PASS
+KA3 CPF1 (b2) dust-only: kinetic mu**2/(2*K), gradient h0*mu**2/(2*K), c_s^2 = h0 = K N0/mu^2 at fixed charge -> PASS
+W'(p) = -K*a0*p/(K*p - a0); W'(p(A)) = A: True
+KA4 static limit: div[g/(a0 + g) grad psi] + mu_K^2 psi = K rho_b; = u/(1+u): True; balance roots satisfy g^2 = g_N (g + a0): True -> PASS
+[main] B1 Noether: EL_phi -/+ [d_t N + div(N v)] for the stated N (mu_K^2 arbitrary m2(t,x)) = 0 / (2*K*(Derivative(P1(t, x, y, z), x)*Derivative(phi(t, x, y, z), (x, 2)) + Deriva -> PASS
+[main] EL_Phi is lap Phi = K (rho_b + mu^2 h/K + (+1) div P): True
+[main] A1 density at n < k = adopted (mu_K = mu_out): True; A2 density at n >= k = adopted (mu_K = mu_in): True; static coefficient g/(a0 + g) is the law: True
+[main] C3 Hessian of W at K p = s a0: radial K/(s - 1)**2, transverse -K/(s - 1); positive on 0 < s < 1: True
+[main] C1 kinetic coefficient of omega^2 per mode: (k**2 + mu**2)/(2*K) -> PASS
+[main] C2 without gravity: omega^2 = [K*N0*k**2/(k**2 + mu**2)]; k -> oo: [K*N0]; growth bounded: True
+[main] C2 with gravity: omega^2 = [-K*N0*mu**2/(k**2 + mu**2)]; k -> oo: [0]; growth bounded: True
+[main] E1 H = (mu^2/2K) h^2 + W(P) + N v^2/2 + N Phi: True; W >= 0 on 0 < K p < a0: True
+E2 per mode H = K*N_k**2/(2*(k**2 + m2)); dH/d(mu^2)|_N = -K*N_k**2/(2*(k**2 + m2)**2) = -h^2/(2K): True. Lowering mu at fixed N raises H (switch does work > 0).
+B2 polarization share of a mode at fixed N: f_P = k**2/(k**2 + m2)
+E3 w(s) = -s - log(1 - s); w'(s) = -s/(s - 1) (= A/a0; equals g/a0 = y at s = y/(1+y): True); second variation density (1 - (s - 1)**2)/(x**2*(s - 1)**2) = (1/(1-s)^2 - 1)/x^2 >= 0: True -> the law's profile is the minimum of the held energy at fixed charge
+C5 multiplier reading: p_n = lambda, H = lambda*(S - n_x*v); linear in the momentum: True -> FAIL (unbounded below, ghost-like)
+known answers: ALL PASS
+done in 0.8 s. Adopts nothing. kappa = 1/2 FITTED; not theory closed.
