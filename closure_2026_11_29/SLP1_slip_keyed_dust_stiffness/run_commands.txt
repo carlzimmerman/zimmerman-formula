@@ -1,0 +1,10 @@
+# SLP1 run commands (from this folder), one process at a time
+shasum -a 256 FROZEN_CRITERIA.md > FROZEN_SHA256.txt     # frozen 2026-11-29T22:30:43Z, committed alone (f62d6f0a6e) before any script
+nice -n 19 python3 slp1_derive.py                          # -> slp1_derive.out/.json (T1, T4, T2 Hessian, KA1, KA2)
+/usr/bin/time -l nice -n 19 python3 slp1_numbers.py > run_numbers.log 2> run_numbers_time.txt   # -> slp1_numbers.out/.json
+nice -n 19 python3 slp1_numbers.py --mt1                   # MT1 frame coupling dropped -> slp1_numbers_MT1.*
+nice -n 19 python3 slp1_numbers.py --mt2                   # MT2 C -> -C -> slp1_numbers_MT2.*
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_29/SLP1_slip_keyed_dust_stiffness/SLP1.lean          # exit 0
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_29/SLP1_slip_keyed_dust_stiffness/SLP1_MUTATE.lean   # must fail
+nice -n 19 python3 slp1_heavy_branch_posthoc.py > slp1_heavy_branch_posthoc.out   # A1 POST HOC heavy branch
+nice -n 19 python3 slp1_numbers.py --A1                    # A1 POST HOC rho_d at the amount line -> slp1_numbers_A1_posthoc.*

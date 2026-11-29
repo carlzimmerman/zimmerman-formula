@@ -1,0 +1,17 @@
+../../closure_2026_11_29/SLP1_slip_keyed_dust_stiffness/SLP1_MUTATE.lean:38:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+../../closure_2026_11_29/SLP1_slip_keyed_dust_stiffness/SLP1_MUTATE.lean:39:34: error: failed to prove positivity/nonnegativity/nonzeroness
+../../closure_2026_11_29/SLP1_slip_keyed_dust_stiffness/SLP1_MUTATE.lean:42:58: error: Application type mismatch: The argument
+  h
+has type
+  0 ≤ f1
+but is expected to have type
+  f1 ≤ 0
+in the application
+  mul_nonpos_of_nonpos_of_nonneg h
+exit 1
