@@ -106,6 +106,16 @@ read NO VERDICT, SQM1 and CLR1 read STILL FAILS with FRAGILE, CLR1 grades form B
 has a blind re-grade. MDZ1's as-published reading (the measured rise of a0 with z excludes the law) is the one that
 could move row 26; changing that word is the owner's decision. The audit reads 189 of 189.
 
+Updated again 2026-11-29 by the lead after the owner adopted rule 6 as the law unscaled inside the third caustic
+(`closure_2026_11_29/OWNER_DECISION_2026-11-29_RULE_6_THIRD_CAUSTIC.md`): this paragraph only. No word, count, quote or
+row note changes. This table was built for the crossing-speed joint with FZS1's junction, which is no longer the form's
+rule 6; its words stay as placed for that layout. Lane RSC1 (`closure_2026_11_29/RSC1_rule_six_row_census/`) says, row
+by row, whether each existing reading is a reading of the adopted form: 32 / 36 rows are (untouched, inside R_3,
+within 0.02 dex, or graded with the layout by XJ1, XJ1R, BJ1 or WLJ2), 8 / 4 are not graded for it (rows 12, 13, 35,
+36, 37, 39, 40 and 41 on canonical; 12, 13, 35 and 36 on alt), and rows 9, 10, 17, 18 and 26 were not re-read. Row 44
+(f) is not a number of the adopted form. Under the adopted rule row 25 would be placed FAILS; changing that word is
+still the owner's decision. The audit reads 189 of 189.
+
 Words for the completed form (fixed list): PASSES / FAILS / FAILS ON COVERAGE ONLY / PASSES TRIVIALLY (the form equals
 the reference there) / EQUALS THE LAW (unchanged by rule 6: the form gives the law's own layout there, so the row's
 verdict on the law carries over) / NO POWER / DEPENDS ON AN UNTESTED ASSUMPTION / NOT GRADED FOR THIS FORM.
