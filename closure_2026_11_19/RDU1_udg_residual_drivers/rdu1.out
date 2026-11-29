@@ -1,0 +1,101 @@
+RDU1: drivers of the HI-rich UDG residual. TEST lane, criteria FROZEN (FROZEN_CRITERIA.md). Adopts nothing. kappa = 1/2 FITTED; not theory closed.
+Rows: H 105 HUDs; S 83 SPARC control rows with log M_b in [7.87, 9.96]. Size line (S): log r_e = 0.434 log M_b -3.671
+
+===== [canonical] H median -0.647 (n 105), S median +0.000 (n 83) =====
+(a) within H: Spearman, partial Spearman at fixed log M_b [95% boot], perm p, BH, OLS shift to x_ref
+  P2  log Sigma_b                  n 105 rho +0.233 partial +0.174 [-0.01,+0.35] p 0.0730           shift +0.093 (S median)
+  P3  size resid at fixed M_b      n 105 rho -0.206 partial -0.167 [-0.34,+0.02] p 0.0840           shift +0.092 (S median)
+  P4  gas fraction                 n 105 rho +0.236 partial +0.147 [-0.05,+0.33] p 0.1348           shift -0.083 (S median)
+  P5  log Sigma_*                  n 105 rho +0.065 partial +0.067 [-0.11,+0.25] p 0.4963           shift +0.125 (S median)
+  P6  g-r (Leisman)                n 105 rho +0.006 partial +0.011 [-0.16,+0.19] p 0.9124           shift +0.043 (H p90/p10)
+  P6b g-i (Durbala)                n  27 rho +0.047 partial +0.061 [-0.38,+0.46] p 0.7590           shift +0.061 (S median)
+  P7  log R/r_M                    n 105 rho -0.233 partial -0.174 [-0.35,+0.01] p 0.0730           shift +0.087 (S median)
+  M1  log SNR                      n 105 rho -0.204 partial -0.238 [-0.42,-0.05] p 0.0154 BH        shift -0.885 (S median)
+  M2  W50/W20                      n 105 rho +0.630 partial +0.602 [+0.45,+0.73] p 0.0002 BH DRIVER shift +0.290 (S median)
+  M3  e_W50/W50                    n 105 rho -0.370 partial -0.323 [-0.51,-0.13] p 0.0010 BH DRIVER shift +0.139 (S median)
+  M4  SDSS b/a                     n 105 rho -0.138 partial -0.112 [-0.31,+0.10] p 0.2500           shift +0.034 (S median)
+  M5  log D (partial)              n 105 rho +0.005 partial -0.325 [-0.50,-0.13] p 0.0012 BH DRIVER shift +1.498 (S median)
+  M6  dist. method (H: cz>=6000)   n 105 rho -0.027 partial -0.323 [-0.49,-0.12] p 0.0014 BH DRIVER shift -0.122 (S median)
+  M7  beam/size                    n 105 rho +0.042 partial +0.025 [-0.17,+0.22] p 0.7936           shift +0.018 (S median)
+  M8  Leisman Set R                n 105 rho -0.237 partial -0.199 [-0.36,-0.02] p 0.0426           shift +0.056 (H p90/p10)
+  M9  N_nb a100                    n 105 rho +0.062 partial +0.089 [-0.11,+0.27] p 0.3695           shift +0.255 (S median)
+  coupled M10 (log W50): Spearman +0.904 (n 105), not graded
+  coupled P1 (log M_b): Spearman +0.238 (n 105), not graded
+  joint OLS (standardised, n 27, R^2 0.93): P2 -0.350[-2.21,+1.16]; P3 +0.491[-1.43,+2.97]; P4 +0.462[-1.25,+2.40]; P5 +0.322[-0.86,+1.81]; P6 -0.047[-0.53,+0.88]; P6b +0.044[-0.66,+0.50]; P7 +0.350[-1.16,+2.21]; M1 -0.332[-1.42,+0.50]; M2 +0.089[-0.91,+1.03]; M3 +0.027[-1.50,+1.19]; M4 -0.020[-0.47,+0.48]; M5 -1.041[-5.59,+1.99]; M6 -0.004[-0.77,+1.08]; M7 +0.488[-2.72,+4.82]; M8 -0.150[-0.83,+0.49]; M9 +0.098[-0.51,+0.56]; P1 +1.026[-2.14,+4.82]
+(a') within S (descriptive): P2 +0.38 (p 0.001, n 83); P3 -0.35 (p 0.003, n 83); P4 -0.20 (p 0.075, n 83); P5 +0.45 (p 0.000, n 83); P7 +0.05 (p 0.620, n 83); M5 -0.08 (p 0.485, n 83); M6 -0.10 (p 0.382, n 83)
+(b) across H + S:
+  M0 (n 188, H 105): c0 -0.008 [-0.039,+0.023]; c_H -0.618 [-0.693,-0.547]
+  M1 (n 188, H 105): c0 -1.135 [-2.076,-0.257]; c_H -0.552 [-0.650,-0.460]; P1 +0.122 [+0.034,+0.218]; P3 -0.334 [-0.480,-0.173]; P4 +0.065 [-0.154,+0.280]; P7 -0.060 [-0.280,+0.144]
+  M2 (n 188, H 105): c0 -1.226 [-2.166,-0.344]; c_H -0.552 [-0.650,-0.460]; P1 +0.100 [+0.010,+0.197]; P2 +0.167 [+0.087,+0.240]; P4 +0.065 [-0.154,+0.280]; P7 -0.060 [-0.280,+0.144]
+  S-only physical fit predicts H minus S median: -0.075 [-0.121,-0.023] (n S 83)
+  matched (P1, P3, P4) nearest S: median H - S -0.648 [-0.701,-0.546] n 105, 15 distinct S rows, median distance 0.50 sd
+  support guard: S rows inside the H 10-90% box of (P3, P4): 13 (need >= 8)
+
+===== [alt] H median -0.686 (n 105), S median -0.038 (n 83) =====
+(a) within H: Spearman, partial Spearman at fixed log M_b [95% boot], perm p, BH, OLS shift to x_ref
+  P2  log Sigma_b                  n 105 rho +0.234 partial +0.175 [-0.01,+0.35] p 0.0706           shift +0.096 (S median)
+  P3  size resid at fixed M_b      n 105 rho -0.208 partial -0.169 [-0.35,+0.02] p 0.0802           shift +0.095 (S median)
+  P4  gas fraction                 n 105 rho +0.238 partial +0.149 [-0.04,+0.34] p 0.1302           shift -0.083 (S median)
+  P5  log Sigma_*                  n 105 rho +0.065 partial +0.067 [-0.11,+0.25] p 0.4975           shift +0.129 (S median)
+  P6  g-r (Leisman)                n 105 rho +0.006 partial +0.011 [-0.16,+0.19] p 0.9124           shift +0.044 (H p90/p10)
+  P6b g-i (Durbala)                n  27 rho +0.047 partial +0.061 [-0.38,+0.46] p 0.7590           shift +0.060 (S median)
+  P7  log R/r_M                    n 105 rho -0.234 partial -0.175 [-0.35,+0.01] p 0.0706           shift +0.089 (S median)
+  M1  log SNR                      n 105 rho -0.204 partial -0.238 [-0.42,-0.05] p 0.0156 BH        shift -0.884 (S median)
+  M2  W50/W20                      n 105 rho +0.631 partial +0.603 [+0.45,+0.73] p 0.0002 BH DRIVER shift +0.292 (S median)
+  M3  e_W50/W50                    n 105 rho -0.371 partial -0.325 [-0.51,-0.13] p 0.0008 BH DRIVER shift +0.141 (S median)
+  M4  SDSS b/a                     n 105 rho -0.137 partial -0.111 [-0.31,+0.10] p 0.2527           shift +0.036 (S median)
+  M5  log D (partial)              n 105 rho +0.005 partial -0.324 [-0.50,-0.13] p 0.0012 BH DRIVER shift +1.500 (S median)
+  M6  dist. method (H: cz>=6000)   n 105 rho -0.027 partial -0.323 [-0.49,-0.12] p 0.0014 BH DRIVER shift -0.120 (S median)
+  M7  beam/size                    n 105 rho +0.043 partial +0.027 [-0.17,+0.22] p 0.7832           shift +0.017 (S median)
+  M8  Leisman Set R                n 105 rho -0.237 partial -0.199 [-0.36,-0.02] p 0.0426           shift +0.058 (H p90/p10)
+  M9  N_nb a100                    n 105 rho +0.061 partial +0.088 [-0.11,+0.27] p 0.3757           shift +0.257 (S median)
+  coupled M10 (log W50): Spearman +0.904 (n 105), not graded
+  coupled P1 (log M_b): Spearman +0.237 (n 105), not graded
+  joint OLS (standardised, n 27, R^2 0.93): P2 -0.349[-2.21,+1.16]; P3 +0.491[-1.43,+2.97]; P4 +0.461[-1.25,+2.40]; P5 +0.322[-0.86,+1.81]; P6 -0.047[-0.53,+0.87]; P6b +0.044[-0.67,+0.50]; P7 +0.349[-1.16,+2.21]; M1 -0.332[-1.42,+0.50]; M2 +0.089[-0.91,+1.03]; M3 +0.027[-1.50,+1.19]; M4 -0.020[-0.47,+0.48]; M5 -1.041[-5.60,+1.99]; M6 -0.004[-0.77,+1.08]; M7 +0.488[-2.72,+4.83]; M8 -0.150[-0.83,+0.49]; M9 +0.099[-0.51,+0.56]; P1 +1.027[-2.13,+4.83]
+(a') within S (descriptive): P2 +0.38 (p 0.001, n 83); P3 -0.35 (p 0.003, n 83); P4 -0.21 (p 0.062, n 83); P5 +0.45 (p 0.000, n 83); P7 +0.04 (p 0.690, n 83); M5 -0.08 (p 0.474, n 83); M6 -0.10 (p 0.373, n 83)
+(b) across H + S:
+  M0 (n 188, H 105): c0 -0.044 [-0.075,-0.013]; c_H -0.619 [-0.694,-0.548]
+  M1 (n 188, H 105): c0 -1.162 [-2.097,-0.285]; c_H -0.552 [-0.650,-0.459]; P1 +0.122 [+0.034,+0.218]; P3 -0.335 [-0.480,-0.174]; P4 +0.063 [-0.156,+0.279]; P7 -0.068 [-0.288,+0.136]
+  M2 (n 188, H 105): c0 -1.253 [-2.190,-0.374]; c_H -0.552 [-0.650,-0.459]; P1 +0.100 [+0.010,+0.197]; P2 +0.167 [+0.087,+0.240]; P4 +0.063 [-0.156,+0.279]; P7 -0.068 [-0.288,+0.136]
+  S-only physical fit predicts H minus S median: -0.075 [-0.124,-0.025] (n S 83)
+  matched (P1, P3, P4) nearest S: median H - S -0.648 [-0.702,-0.546] n 105, 15 distinct S rows, median distance 0.50 sd
+  support guard: S rows inside the H 10-90% box of (P3, P4): 13 (need >= 8)
+
+(c) method swap: S rows with an a100 W50 (UGC = AGC), Delta_width - Delta_resolved = mean 2 log10(V_w / V_obs) at the last 3 points
+  UGC00191   W50   129 i   45 i_ba  50.1 V_last   80.5: own_i +0.109 i60 -0.067 ba_i +0.039 pipeline(can) -0.072
+  UGC00634   W50   138 i   37 i_ba  23.6 V_last  104.4: own_i +0.082 i60 -0.234 ba_i +0.437 pipeline(can) -0.258
+  UGC00891   W50   109 i   60 i_ba   nan V_last   59.4: own_i +0.053 i60 +0.053 ba_i +nan pipeline(can) +0.081
+  UGC01281   W50   114 i   90 i_ba  90.0 V_last   56.3: own_i +0.010 i60 +0.135 ba_i +0.010 pipeline(can) +0.152
+  UGC05005   W50   109 i   41 i_ba  32.5 V_last   99.5: own_i -0.157 i60 -0.398 ba_i +0.016 pipeline(can) -0.297
+  UGC05716   W50   122 i   54 i_ba  42.5 V_last   73.4: own_i +0.023 i60 -0.036 ba_i +0.181 pipeline(can) +0.014
+  UGC05721   W50   160 i   61 i_ba  55.5 V_last   79.0: own_i +0.127 i60 +0.136 ba_i +0.179 pipeline(can) +0.065
+  UGC05750   W50   137 i   64 i_ba  74.5 V_last   76.6: own_i -0.004 i60 +0.028 ba_i -0.065 pipeline(can) +0.134
+  UGC05764   W50   102 i   60 i_ba  80.2 V_last   51.5: own_i +0.118 i60 +0.118 ba_i +0.005 pipeline(can) +0.197
+  UGC05829   W50    72 i   34 i_ba   nan V_last   65.0: own_i -0.007 i60 -0.387 ba_i +nan pipeline(can) -0.335
+  UGC07261   W50    83 i   30 i_ba  79.3 V_last   74.7: own_i +0.091 i60 -0.386 ba_i -0.496 pipeline(can) -0.467
+  UGC07524   W50   112 i   46 i_ba   nan V_last   81.7: own_i -0.042 i60 -0.203 ba_i +nan pipeline(can) -0.141
+  UGC07603   W50   123 i   78 i_ba  76.0 V_last   62.8: own_i +0.001 i60 +0.106 ba_i +0.008 pipeline(can) +0.047
+  UGC11820   W50   116 i   45 i_ba  39.7 V_last   80.9: own_i +0.013 i60 -0.163 ba_i +0.101 pipeline(can) -0.104
+  UGC12732   W50   118 i   39 i_ba  55.5 V_last   94.8: own_i -0.009 i60 -0.286 ba_i -0.243 pipeline(can) -0.276
+  own_i           n 15 median +0.013 [-0.007,+0.091]
+  i60             n 15 median -0.067 [-0.286,+0.106]
+  ba_i            n 12 median +0.013 [-0.030,+0.140]
+  pipe_canonical  n 15 median -0.072 [-0.276,+0.081]
+  pipe_alt        n 15 median -0.073 [-0.274,+0.074]
+  [canonical] S distance method: Hubble flow median -0.019 (n 46) vs redshift-independent +0.017 (n 37), MW p 0.444
+  [alt] S distance method: Hubble flow median -0.056 (n 46) vs redshift-independent -0.019 (n 37), MW p 0.433
+
+===== decision (frozen lines; both footings) =====
+  [canonical] OBSERVATIONAL: membership c_H(M1) -0.552 [-0.650,-0.460]; drivers ['M2', 'M3', 'M5', 'M6']; measurement drivers explaining the gap ['M5']; swap False
+  [alt] OBSERVATIONAL: membership c_H(M1) -0.552 [-0.650,-0.459]; drivers ['M2', 'M3', 'M5', 'M6']; measurement drivers explaining the gap ['M5']; swap False
+  WORD: OBSERVATIONAL
+
+Known answers:
+  [PASS] KA2 [canonical] per-row Delta_H (fixed i 60) equals UDP1 D_B: 4.98e-05 (line 0.001)
+  [PASS] KA2 [alt] per-row Delta_H (fixed i 60) equals UDP1 D_B: 5.00e-05 (line 0.001)
+  [PASS] KA1 [canonical] CDT1 HUD median -0.637 (got -0.637, n 101): 2.56e-04 (line 0.005)
+  [PASS] KA1 [canonical] CDT1 matched SPARC median +0.005 (got +0.005): 2.56e-05 (line 0.005)
+  [PASS] KA1 [alt] CDT1 HUD median -0.676 (got -0.676, n 101): 3.82e-04 (line 0.005)
+  [PASS] KA1 [alt] CDT1 matched SPARC median -0.032 (got -0.032): 4.28e-04 (line 0.005)
+
+Runtime 15 s. Adopts nothing. kappa = 1/2 FITTED; not theory closed.

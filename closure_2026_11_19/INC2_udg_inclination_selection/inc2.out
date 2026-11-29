@@ -1,0 +1,86 @@
+INC2   HUD rows 105; Durbala b/a for 105; MC 400000 orientations per shape family
+KC2 MC: thin-oblate random median i (no weight) 59.96 deg (expect 60.0); mean cos i 0.5000 (expect 0.5); projected-area identity max err 2.6e-14
+
+== Part 1a: selection weights from the HUDs' own margins ==
+<mu_r>_e = mug0 - (g-r) + 1.12; median g-r 0.35. Exponential-tail ML on [24, 26.5]:
+  median colour: lam 1.022 /mag (n 103) -> k 0.444 dex/mag -> beta_SB = 2.5 k = 1.110  (CENTRAL, upper bound)
+  own colour   : lam 1.028 /mag (n 105) -> k 0.447 -> beta 1.117 (reported)
+  r_e tail (Hill, r >= 1.5 kpc, n 105): alpha 1.392 -> beta_r = 0.696
+  beta_FRIDA (q0 0.25 oblate, SB weight alone -> median i 48 deg as in FRIDA I): 1.037
+  <mu_r>_e histogram (median colour): 23.50:0 23.75:2 24.00:11 24.25:18 24.50:24 24.75:22 25.00:11 25.25:11 25.50:3 25.75:2 26.00:1 26.25:0
+
+== Part 1b: selected inclination distributions (population; ALFALFA weight at V 30 km/s, sigma 8) ==
+shape           beta_SB           beta_r       beta_FRIDA           beta_0
+T35          43.3 deg            46.9 deg            43.9 deg            54.0 deg     
+O20          40.4 deg            44.5 deg            41.1 deg            54.1 deg     
+O50          46.1 deg            48.9 deg            46.5 deg            54.1 deg     
+R45          45.9 deg            48.8 deg            46.4 deg            54.1 deg     
+P55          51.2 deg            52.2 deg            51.4 deg            54.0 deg     
+Durbala SDSS b/a of the HUDs: fraction > 0.7 = 0.343 (HIW1); Hu+2023 re-measured: 0.56.
+  T35 beta_SB   : model fraction b/a > 0.7 = 0.497 (noise-free), 0.479 (sigma_ba 0.15)
+  T35 beta_0    : model fraction b/a > 0.7 = 0.357 (noise-free), 0.367 (sigma_ba 0.15)
+  O20 beta_SB   : model fraction b/a > 0.7 = 0.509 (noise-free), 0.486 (sigma_ba 0.15)
+  O20 beta_0    : model fraction b/a > 0.7 = 0.317 (noise-free), 0.319 (sigma_ba 0.15)
+  O50 beta_SB   : model fraction b/a > 0.7 = 0.565 (noise-free), 0.557 (sigma_ba 0.15)
+  O50 beta_0    : model fraction b/a > 0.7 = 0.454 (noise-free), 0.478 (sigma_ba 0.15)
+  R45 beta_SB   : model fraction b/a > 0.7 = 0.526 (noise-free), 0.507 (sigma_ba 0.15)
+  R45 beta_0    : model fraction b/a > 0.7 = 0.426 (noise-free), 0.435 (sigma_ba 0.15)
+
+KC1 HIW1 central reproduced: HUD form B median -0.6461 (HIW1 -0.647)  PASS
+
+== Part 1c: corrected HUD class medians (dex in g; boot 95 %) ==
+CENTRAL T35, beta_SB, b/a sigma 0.15         B can -0.573 [-0.662, -0.422]  B alt -0.611  N +0.299  MOND -0.623
+shape O20                                    B can -0.535 [-0.631, -0.391]  B alt -0.574  N +0.338  MOND -0.586
+shape O50                                    B can -0.652 [-0.721, -0.492]  B alt -0.691  N +0.221  MOND -0.703
+shape R45                                    B can -0.626 [-0.695, -0.462]  B alt -0.665  N +0.264  MOND -0.677
+shape P55 (reported)                         B can -0.597 [-0.702, -0.480]  B alt -0.636  N +0.228  MOND -0.648
+beta_r                                       B can -0.588 [-0.676, -0.442]  B alt -0.626  N +0.273  MOND -0.638
+beta_FRIDA                                   B can -0.576 [-0.664, -0.426]  B alt -0.614  N +0.295  MOND -0.626
+beta 0                                       B can -0.623 [-0.701, -0.471]  B alt -0.661  N +0.243  MOND -0.673
+beta own-colour SB                           B can -0.573 [-0.662, -0.422]  B alt -0.611  N +0.300  MOND -0.623
+sigma_ba 0.08                                B can -0.583 [-0.680, -0.438]  B alt -0.620  N +0.291  MOND -0.632
+sigma_ba 0.25                                B can -0.564 [-0.622, -0.388]  B alt -0.601  N +0.346  MOND -0.612
+population (b/a ignored)                     B can -0.503 [-0.606, -0.383]  B alt -0.543  N +0.323  MOND -0.554
+ALFALFA weight off                           B can -0.620 [-0.698, -0.472]  B alt -0.659  N +0.251  MOND -0.671
+FAVOURABLE corner O20 beta 1.12 pop          B can -0.453 [-0.560, -0.335]  B alt -0.493  N +0.361  MOND -0.505
+
+WORD (form B canonical, HUDs): CANNOT  FRAGILE: shape O20, population (b/a ignored)
+central shift vs HIW1 central: +0.074 dex
+
+== Part 1d: required beta (T35, population and b/a sigma 0.15) ==
+  pop: b0:-0.646 b2:-0.387 b4:-0.177 b6:-0.028 b8:+0.078 b12:+0.228 b16:+0.334 b24:+0.496 b32:+0.583 b48:+0.628
+    target -0.10: beta 4.97 (4.5 x beta_SB); median i 26.9 deg; fraction b/a > 0.7: 0.833 noise-free, 0.730 with sigma_ba 0.15 (Durbala 0.343, Hu+2023 0.56)
+    target +0.00: beta 6.49 (5.9 x beta_SB); median i 24.2 deg; fraction b/a > 0.7: 0.894 noise-free, 0.777 with sigma_ba 0.15 (Durbala 0.343, Hu+2023 0.56)
+  b/a: b0:-0.623 b2:-0.540 b4:-0.445 b6:-0.334 b8:-0.248 b12:-0.027 b16:+0.193 b24:+0.419 b32:+0.549 b48:+0.628
+    target -0.10: beta 10.36 (9.3 x beta_SB); median i 20.1 deg; fraction b/a > 0.7: 0.965 noise-free, 0.831 with sigma_ba 0.15 (Durbala 0.343, Hu+2023 0.56)
+    target +0.00: beta 12.37 (11.1 x beta_SB); median i 18.8 deg; fraction b/a > 0.7: 0.979 noise-free, 0.849 with sigma_ba 0.15 (Durbala 0.343, Hu+2023 0.56)
+
+== Part 2: empirical tests ==
+E1 observed: fixed-i (60 deg) Delta_B vs Durbala b/a: slope -0.233 dex per unit b/a [-0.605, +0.097], Spearman -0.133 (p 0.18), n 105
+E2 observed: median -0.698, robust scatter 0.390 dex (n 105)
+  H[required beta (zero), beta 6.49]: sim median -0.676; slope 99 % [-1.767, +0.043] p 0.054 -> E1 not rejected; scatter 99 % [0.343, 0.613] p 0.062 -> E2 not rejected
+  H[beta_SB, beta 1.11]: sim median -0.226; slope 99 % [-1.702, -0.869] p 0.000 -> E1 REJECTED; scatter 99 % [0.277, 0.570] p 0.878 -> E2 not rejected
+E3 per-galaxy b/a inclination (q0 0.35, i >= 20): median -0.630; slope +0.679 [+0.280, +1.086], Spearman +0.331 (p 0.001); law predicts 0
+   b/a [0.0, 0.5): n  23  fixed-i median -0.575  W50 median 71 km/s
+   b/a [0.5, 0.7): n  43  fixed-i median -0.797  W50 median 45 km/s
+   b/a [0.7, 1.0): n  39  fixed-i median -0.744  W50 median 48 km/s
+
+FRIDA rows (HIW1 central chain, FRIDA i_HI):
+  AGC 103435: i_HI 30 +- 11  SDSS b/a  0.68 -> i_opt  52  Delta_B -0.665
+  AGC 121790: i_HI 37 +-  3  SDSS b/a  0.98 -> i_opt  12  Delta_B -0.365
+  AGC 189096: i_HI 43 +-  3  SDSS b/a  0.99 -> i_opt   9  Delta_B -0.395
+  AGC 198540: i_HI 27 +-  5  SDSS b/a  0.95 -> i_opt  19  Delta_B -0.631
+  AGC 226721: i_HI 50 +-  5  SDSS b/a  0.60 -> i_opt  59  Delta_B -0.310
+  AGC 238961: i_HI 43 +-  6  SDSS b/a  0.59 -> i_opt  60  Delta_B -0.860
+  AGC 238984: i_HI 45 +-  7  SDSS b/a  0.71 -> i_opt  49  Delta_B -0.137
+  AGC 242019: i_HI 64 +-  3  SDSS b/a  0.35 -> i_opt  90  Delta_B -0.441
+  AGC 258576: i_HI 55 +-  2  SDSS b/a  0.46 -> i_opt  71  Delta_B -0.163
+  Spearman(Delta_B, i_HI) +0.502 (p 0.17); median FRIDA Delta_B -0.395
+  i_HI - i_opt(SDSS): median -8.7 deg (n 9)
+
+== Part 3: AGC 114905 (UDP1 resolved row: V 26.9 at i 31, R 9.9 kpc, V_bar 21.4) ==
+  check: direct form B at i 31 -0.727 (UDP1 row -0.727); Newton +0.199; MOND -0.777
+  i  32.0 (Mancera Pina+2022 HI      ): form B -0.751  Newton +0.174  MOND -0.802
+  i  31.0 (Mancera Pina+2024 optical ): form B -0.727  Newton +0.199  MOND -0.777
+  i  15.0 (Lelli 2024 fit            ): form B -0.129  Newton +0.796  MOND -0.180
+  i  10.8 (MOND-required (MP2022)    ): form B +0.152  Newton +1.077  MOND +0.101

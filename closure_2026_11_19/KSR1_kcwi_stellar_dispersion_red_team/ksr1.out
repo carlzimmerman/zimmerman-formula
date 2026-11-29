@@ -1,0 +1,67 @@
+KSR1 ksr1: red team of the KCWI stellar dispersions (DF2, DF4). kappa = 1/2 FITTED; not theory closed.
+  instruments (DFJ1 procedure): dK +13.0 dF +5.0 s 1.00
+  forward-model curves built (17 s)
+
+================ ceiling (LSF -> 0) and form B apertures
+  DF2 canonical: form B KCWI-box sigma by beta (sigma at 0.1/0.25/0.5/1 R_e): beta -0.5: 19.78 [17.6, 19.2, 20.9, 21.2]; beta +0.0: 23.08 [23.5, 23.3, 22.6, 20.5]; beta +0.5: 28.63 [36.7, 29.9, 24.3, 18.6]
+    DF2 canonical footprint of the 9 KOA science frames, orientation A: 23.02
+    DF2 canonical footprint of the 9 KOA science frames, orientation B: 23.02
+  DF2 alt: form B KCWI-box sigma by beta (sigma at 0.1/0.25/0.5/1 R_e): beta -0.5: 20.67 [18.3, 20.1, 21.8, 22.2]; beta +0.0: 24.12 [24.6, 24.4, 23.6, 21.4]; beta +0.5: 29.92 [38.4, 31.2, 25.4, 19.5]
+    DF2 alt footprint of the 9 KOA science frames, orientation A: 24.06
+    DF2 alt footprint of the 9 KOA science frames, orientation B: 24.06
+  DF4 canonical: form B KCWI-box sigma by beta (sigma at 0.1/0.25/0.5/1 R_e): beta -0.5: 17.41 [15.0, 16.8, 18.4, 19.0]; beta +0.0: 19.81 [19.7, 19.9, 19.7, 18.5]; beta +0.5: 23.88 [30.0, 25.0, 21.1, 17.1]
+  DF4 alt: form B KCWI-box sigma by beta (sigma at 0.1/0.25/0.5/1 R_e): beta -0.5: 18.19 [15.6, 17.5, 19.2, 19.9]; beta +0.0: 20.7 [20.6, 20.8, 20.6, 19.3]; beta +0.5: 24.96 [31.4, 26.1, 22.1, 17.8]
+  DF2 ceiling M3: sigma_meas upper 1s 8.9, 2s 12.0; LSF_gal->0: sigma_stars <= 17.4 (1s) / 19.2 (2s)
+  DF2 ceiling M13: sigma_meas upper 1s 8.0, 2s 10.5; LSF_gal->0: sigma_stars <= 17.3 (1s) / 18.6 (2s)
+  DF4 ceiling: observed total width W 12.25 km/s (upper 1s 13.38, 2s 14.56); LSF->0 and b=0 gives sigma_stars <= W
+  FM DF2_M3: U at x0+e+ 1.00; FM lower 1s end 0.00 (published 1.70); U at x=15/20/25: 3.4/5.3/6.9 (forest spread at 20: [5.2, 5.3]); monotone True
+  FM DF2_M13: U at x0+e+ 1.00; FM lower 1s end 0.50 (published 1.90); U at x=15/20/25: 4.5/7.1/9.2 (forest spread at 20: [7.0, 7.1]); monotone True
+  FM DF4: U at x0+e+ 1.00; FM lower 1s end 8.32 (published 8.77); U at x=15/20/25: 3.5/5.9/7.7 (forest spread at 20: [5.8, 6.0]); monotone True
+
+================ known-answer tests
+  [PASS] KS1 DF2: P0 ln LR -26.062 / -29.833 vs DFJ1 (-26.06, -29.83) (max |d| 0.003, line 0.02)
+  [PASS] KS1 DF4: P0 ln LR -15.211 / -17.054 vs DFJ1 (-15.21, -17.05) (max |d| 0.004, line 0.02)
+  [PASS] KS2: M3 median 7.99 (paper 7.9), upper 10.46 (paper 10.4); M13 median 8.98 (paper 9.0), upper 10.70 (paper 11.0); DF4 8.02 (paper 8.0)
+  KS all pass: True
+
+================ REAL DATA: S0 with replaced stellar terms (DFJ1 discrete tracers and central nuisances)
+
+---------------- DF2
+  P0               canonical: LR 4.80e-12 p_B nan(<1/N) - ap [] | alt: LR 1.11e-13 p_B nan(<1/N) - ap []
+  a_M3             canonical: LR 3.70e-10 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08, 22.13] | alt: LR 1.72e-11 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12, 23.13]
+  b_M3             canonical: LR 1.43e-09 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08, 22.13] | alt: LR 8.43e-11 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12, 23.13]
+  c10_M3           canonical: LR 6.14e-09 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08, 22.13] | alt: LR 3.53e-10 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12, 23.13]
+  c20_M3           canonical: LR 2.12e-08 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08, 22.13] | alt: LR 1.20e-09 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12, 23.13]
+  e_t3_M3          canonical: LR 4.27e-05 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08, 22.13] | alt: LR 1.37e-05 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12, 23.13]
+  e_LSF0_M3        canonical: LR 2.24e-06 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08, 22.13] | alt: LR 1.28e-07 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12, 23.13]
+  e_noMUSE_M3      canonical: LR 7.76e-09 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08] | alt: LR 6.41e-10 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12]
+  e_fpA_M3         canonical: LR 1.61e-09 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.02, 22.13] | alt: LR 9.54e-11 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.06, 23.13]
+  e_fpB_M3         canonical: LR 1.62e-09 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.02, 22.13] | alt: LR 9.61e-11 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.06, 23.13]
+  (reported) swing_M3         canonical: LR 9.82e-02 p_B 0.0000(<1/N) FORM B DISFAVOURED ap [17.27] | alt: LR 4.13e-02 p_B 0.0000(<1/N) FORM B DISFAVOURED ap [18.06]
+  a_M13            canonical: LR 1.09e-12 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08, 22.13] | alt: LR 2.43e-14 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12, 23.13]
+  b_M13            canonical: LR 9.16e-14 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08, 22.13] | alt: LR 1.36e-15 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12, 23.13]
+  c10_M13          canonical: LR 1.11e-12 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08, 22.13] | alt: LR 1.62e-14 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12, 23.13]
+  c20_M13          canonical: LR 1.05e-11 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08, 22.13] | alt: LR 1.51e-13 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12, 23.13]
+  e_t3_M13         canonical: LR 1.93e-05 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08, 22.13] | alt: LR 6.10e-06 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12, 23.13]
+  e_LSF0_M13       canonical: LR 3.81e-08 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08, 22.13] | alt: LR 6.44e-10 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12, 23.13]
+  e_noMUSE_M13     canonical: LR 3.85e-13 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.08] | alt: LR 7.65e-15 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.12]
+  e_fpA_M13        canonical: LR 1.11e-13 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.02, 22.13] | alt: LR 1.66e-15 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.06, 23.13]
+  e_fpB_M13        canonical: LR 1.12e-13 p_B 0.0000(<1/N) FORM B EXCLUDED ap [23.02, 22.13] | alt: LR 1.68e-15 p_B 0.0000(<1/N) FORM B EXCLUDED ap [24.06, 23.13]
+  (reported) swing_M13        canonical: LR 5.89e-02 p_B 0.0010 FORM B DISFAVOURED ap [17.27] | alt: LR 2.26e-02 p_B 0.0000(<1/N) FORM B DISFAVOURED ap [18.06]
+  WORD [canonical]: EXCLUSION STANDS  primary (most favourable per family): a FORM B EXCLUDED LR 3.7e-10; b FORM B EXCLUDED LR 1.4e-09; c10 FORM B EXCLUDED LR 6.1e-09; c20 FORM B EXCLUDED LR 2.1e-08
+  WORD [alt]: EXCLUSION STANDS  primary (most favourable per family): a FORM B EXCLUDED LR 1.7e-11; b FORM B EXCLUDED LR 8.4e-11; c10 FORM B EXCLUDED LR 3.5e-10; c20 FORM B EXCLUDED LR 1.2e-09
+  (210 s)
+
+---------------- DF4
+  P0               canonical: LR 2.48e-07 p_B nan(<1/N) - ap [] | alt: LR 3.92e-08 p_B nan(<1/N) - ap []
+  a                canonical: LR 3.52e-11 p_B 0.0000(<1/N) FORM B EXCLUDED ap [19.81] | alt: LR 1.50e-12 p_B 0.0000(<1/N) FORM B EXCLUDED ap [20.7]
+  b                canonical: LR 2.95e-08 p_B 0.0000(<1/N) FORM B EXCLUDED ap [19.81] | alt: LR 3.59e-09 p_B 0.0000(<1/N) FORM B EXCLUDED ap [20.7]
+  c10              canonical: LR 1.57e-07 p_B 0.0000(<1/N) FORM B EXCLUDED ap [19.81] | alt: LR 1.88e-08 p_B 0.0000(<1/N) FORM B EXCLUDED ap [20.7]
+  c20              canonical: LR 9.86e-07 p_B 0.0000(<1/N) FORM B EXCLUDED ap [19.81] | alt: LR 1.17e-07 p_B 0.0000(<1/N) FORM B EXCLUDED ap [20.7]
+  e_t3             canonical: LR 4.73e-04 p_B 0.0000(<1/N) FORM B EXCLUDED ap [19.81] | alt: LR 3.02e-04 p_B 0.0000(<1/N) FORM B EXCLUDED ap [20.7]
+  e_LSF30          canonical: LR 6.90e-06 p_B 0.0000(<1/N) FORM B EXCLUDED ap [19.81] | alt: LR 8.10e-07 p_B 0.0000(<1/N) FORM B EXCLUDED ap [20.7]
+  e_b54            canonical: LR 2.71e-09 p_B 0.0000(<1/N) FORM B EXCLUDED ap [19.81] | alt: LR 3.38e-10 p_B 0.0000(<1/N) FORM B EXCLUDED ap [20.7]
+  (reported) swing            canonical: LR 1.34e-01 p_B 0.0020 NO VERDICT ap [15.19] | alt: LR 7.20e-02 p_B 0.0020 FORM B DISFAVOURED ap [15.88]
+  WORD [canonical]: EXCLUSION STANDS  primary (most favourable per family): a FORM B EXCLUDED LR 3.5e-11; b FORM B EXCLUDED LR 3.0e-08; c10 FORM B EXCLUDED LR 1.6e-07; c20 FORM B EXCLUDED LR 9.9e-07
+  WORD [alt]: EXCLUSION STANDS  primary (most favourable per family): a FORM B EXCLUDED LR 1.5e-12; b FORM B EXCLUDED LR 3.6e-09; c10 FORM B EXCLUDED LR 1.9e-08; c20 FORM B EXCLUDED LR 1.2e-07
+  (222 s)

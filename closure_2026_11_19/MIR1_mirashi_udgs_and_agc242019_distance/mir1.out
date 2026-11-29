@@ -1,0 +1,101 @@
+MIR1 part A: form B vs Mirashi+2026 uGMRT six. TEST lane. Adopts nothing. kappa = 1/2 FITTED; not theory closed.
+Known answers:
+  [PASS] KA1 ring code vs Freeman (thin, Rd 2 kpc): 6.444e-03 (tol 0.01)
+  [PASS] KA2 glaw by hand in SI at g_N = 3e-11: 0.000e+00 (tol 1e-12)
+  [PASS] KA3 actual-field inversion round trip: 2.220e-16 (tol 1e-09)
+  [PASS] KA4 deep limit v^4 = G M a0 (3 %): 4.076e-03 (tol 0.03)
+  [PASS] KA5 published corrected V reproduced (max rel. diff): 1.927e-04 (tol 0.01)
+  [PASS] KA6 published M_bar = 1.33 M_HI + M* (max rel. diff): 6.032e-04 (tol 0.005)
+  [PASS] KA7 ALFALFA M_HI from S_int vs Guo's (max rel. diff; gate 0.25, reported): 3.144e-03 (tol 0.25)
+  [PASS] KA8 disc shape at 30 r_HI -> point mass (r_HI = 10 kpc): 4.860e-04 (tol 0.01)
+  FRIDA median shape: mass fraction inside R_HI = 0.835
+
+Grading gate i(q0 0.2, central b/a) >= 30 deg:
+  UGC 6438    b/a 0.815 i(0.2)  36.3 -> graded
+  UGC 7983    b/a 0.800 i(0.2)  37.8 -> graded
+  UGC 9500    b/a 0.980 i(0.2)  11.7 -> REPORTED ONLY
+  AGC 191707  b/a 0.480 i(0.2)  63.6 -> graded
+  AGC 220901  b/a 0.817 i(0.2)  36.1 -> graded
+  AGC 733302  b/a 0.831 i(0.2)  34.6 -> graded
+
+===== model canonical =====
+galaxy         V_c V_pred     i  Delta_c s_rand  env lo  env hi n_ne  word | central reading, FRAGILE
+UGC 6438     57.72  68.71  39.3   -0.076  0.066  -0.473  +0.175    0  NO VERDICT | NO VERDICT, FRAGILE (ml=0.5, q0=0.2)
+UGC 7983     32.72  55.68  40.9   -0.231  0.101  -0.919  +0.064    0  NO VERDICT | NO VERDICT, FRAGILE (speed=S_lo, q0=0.6)
+UGC 9500    102.63  78.64  12.5   +0.116  0.455  -1.099  +1.134    0  NO VERDICT [ungraded] | NO VERDICT, not fragile
+AGC 191707   25.70  54.02  73.2   -0.323  0.034  -0.732  -0.138    0  STILL FAILS LOW | STILL FAILS LOW, not fragile
+AGC 220901   41.11  48.87  39.0   -0.075  0.101  -0.546  +0.447    0  NO VERDICT | NO VERDICT, FRAGILE (speed=S_hi, q0=0.2)
+AGC 733302   30.61  57.18  37.4   -0.271  0.065  -1.699  +0.120    0  NO VERDICT | STILL FAILS LOW, FRAGILE (speed=S_lo)
+  pooled graded (n 5): mean Delta central -0.195 +- 0.035; envelope [-0.734, +0.031] over 864 corners -> NO VERDICT | central reading STILL FAILS LOW, not fragile
+     most favourable corner {'ml': 0.5, 'hi': 'uGMRT', 'geom': 'point', 'speed': 'S_hi', 'q0': 0.2, 'beam': 'published', 'e': 'host'} mean -0.038
+     one-at-a-time steps: ml=0.5: +0.021; ml=2.0: -0.030; hi=ALFALFA: -0.029; geom=point: +0.020; speed=S_lo: -0.229; speed=S_hi: +0.045; q0=0.2: +0.026; q0=0.6: -0.045; beam=deconvolved: -0.023; e=0.0: -0.000; e=0.05: +0.000; e=host: +0.041
+  authors' four (ungraded subset) (n 4): mean Delta central -0.225 +- 0.035; envelope [-0.831, -0.038] over 864 corners -> NO VERDICT | central reading STILL FAILS LOW, not fragile
+     most favourable corner {'ml': 0.5, 'hi': 'uGMRT', 'geom': 'point', 'speed': 'S_hi', 'q0': 0.2, 'beam': 'published', 'e': 0.05} mean -0.105
+     one-at-a-time steps: ml=0.5: +0.026; ml=2.0: -0.037; hi=ALFALFA: -0.031; geom=point: +0.020; speed=S_lo: -0.252; speed=S_hi: +0.047; q0=0.2: +0.026; q0=0.6: -0.043; beam=deconvolved: -0.023; e=0.0: -0.000; e=0.05: +0.000; e=host: +0.000
+
+===== model alt =====
+galaxy         V_c V_pred     i  Delta_c s_rand  env lo  env hi n_ne  word | central reading, FRAGILE
+UGC 6438     57.72  71.58  39.3   -0.093  0.066  -0.489  +0.156    0  NO VERDICT | NO VERDICT, FRAGILE (ml=0.5)
+UGC 7983     32.72  58.13  40.9   -0.250  0.101  -0.937  +0.046    0  NO VERDICT | NO VERDICT, FRAGILE (ml=2.0, hi=ALFALFA, speed=S_lo, q0=0.6, beam=deconvolved)
+UGC 9500    102.63  82.14  12.5   +0.097  0.455  -1.118  +1.115    0  NO VERDICT [ungraded] | NO VERDICT, FRAGILE (q0=0.6)
+AGC 191707   25.70  56.48  73.2   -0.342  0.034  -0.751  -0.156    0  STILL FAILS LOW | STILL FAILS LOW, not fragile
+AGC 220901   41.11  51.06  39.0   -0.094  0.101  -0.565  +0.419    0  NO VERDICT | NO VERDICT, not fragile
+AGC 733302   30.61  59.76  37.4   -0.291  0.065  -1.717  +0.101    0  NO VERDICT | STILL FAILS LOW, FRAGILE (speed=S_lo)
+  pooled graded (n 5): mean Delta central -0.214 +- 0.035; envelope [-0.752, +0.010] over 864 corners -> NO VERDICT | central reading STILL FAILS LOW, not fragile
+     most favourable corner {'ml': 0.5, 'hi': 'uGMRT', 'geom': 'point', 'speed': 'S_hi', 'q0': 0.2, 'beam': 'published', 'e': 'host'} mean -0.059
+     one-at-a-time steps: ml=0.5: +0.021; ml=2.0: -0.030; hi=ALFALFA: -0.028; geom=point: +0.020; speed=S_lo: -0.229; speed=S_hi: +0.045; q0=0.2: +0.026; q0=0.6: -0.045; beam=deconvolved: -0.023; e=0.0: -0.000; e=0.05: +0.001; e=host: +0.039
+  authors' four (ungraded subset) (n 4): mean Delta central -0.244 +- 0.035; envelope [-0.849, -0.056] over 864 corners -> STILL FAILS LOW | central reading STILL FAILS LOW, not fragile
+     most favourable corner {'ml': 0.5, 'hi': 'uGMRT', 'geom': 'point', 'speed': 'S_hi', 'q0': 0.2, 'beam': 'published', 'e': 0.05} mean -0.123
+     one-at-a-time steps: ml=0.5: +0.026; ml=2.0: -0.036; hi=ALFALFA: -0.031; geom=point: +0.020; speed=S_lo: -0.252; speed=S_hi: +0.047; q0=0.2: +0.026; q0=0.6: -0.043; beam=deconvolved: -0.023; e=0.0: -0.000; e=0.05: +0.001; e=host: -0.000
+
+===== model MOND1.2 =====
+galaxy         V_c V_pred     i  Delta_c s_rand  env lo  env hi n_ne  word | central reading, FRAGILE
+UGC 6438     57.72  72.51  39.3   -0.099  0.066  -0.494  +0.150    0  NO VERDICT | NO VERDICT, FRAGILE (ml=0.5)
+UGC 7983     32.72  58.93  40.9   -0.255  0.101  -0.943  +0.040    0  NO VERDICT | STILL FAILS LOW, FRAGILE (ml=0.5, geom=point, speed=S_hi, q0=0.2)
+UGC 9500    102.63  83.27  12.5   +0.091  0.455  -1.124  +1.109    0  NO VERDICT [ungraded] | NO VERDICT, FRAGILE (q0=0.6)
+AGC 191707   25.70  57.27  73.2   -0.348  0.034  -0.757  -0.162    0  STILL FAILS LOW | STILL FAILS LOW, not fragile
+AGC 220901   41.11  51.77  39.0   -0.100  0.101  -0.571  +0.410    0  NO VERDICT | NO VERDICT, not fragile
+AGC 733302   30.61  60.59  37.4   -0.297  0.065  -1.723  +0.095    0  NO VERDICT | STILL FAILS LOW, FRAGILE (speed=S_lo)
+  pooled graded (n 5): mean Delta central -0.220 +- 0.035; envelope [-0.758, +0.003] over 864 corners -> NO VERDICT | central reading STILL FAILS LOW, not fragile
+     most favourable corner {'ml': 0.5, 'hi': 'uGMRT', 'geom': 'point', 'speed': 'S_hi', 'q0': 0.2, 'beam': 'published', 'e': 'host'} mean -0.065
+     one-at-a-time steps: ml=0.5: +0.021; ml=2.0: -0.030; hi=ALFALFA: -0.028; geom=point: +0.020; speed=S_lo: -0.229; speed=S_hi: +0.045; q0=0.2: +0.026; q0=0.6: -0.045; beam=deconvolved: -0.023; e=0.0: -0.000; e=0.05: +0.001; e=host: +0.038
+  authors' four (ungraded subset) (n 4): mean Delta central -0.250 +- 0.035; envelope [-0.854, -0.062] over 864 corners -> STILL FAILS LOW | central reading STILL FAILS LOW, not fragile
+     most favourable corner {'ml': 0.5, 'hi': 'uGMRT', 'geom': 'point', 'speed': 'S_hi', 'q0': 0.2, 'beam': 'published', 'e': 0.05} mean -0.129
+     one-at-a-time steps: ml=0.5: +0.026; ml=2.0: -0.036; hi=ALFALFA: -0.031; geom=point: +0.020; speed=S_lo: -0.252; speed=S_hi: +0.047; q0=0.2: +0.026; q0=0.6: -0.043; beam=deconvolved: -0.023; e=0.0: -0.000; e=0.05: +0.001; e=host: -0.000
+
+===== model Newton =====
+galaxy         V_c V_pred     i  Delta_c s_rand  env lo  env hi n_ne  word | central reading, FRAGILE
+UGC 6438     57.72  34.20  39.3   +0.227  0.082  -0.308  +0.574    0  NO VERDICT | NO VERDICT (HIGH), FRAGILE (ml=2.0, hi=ALFALFA, speed=S_lo, q0=0.6, beam=deconvolved)
+UGC 7983     32.72  22.90  40.9   +0.155  0.111  -0.583  +0.490    0  NO VERDICT | NO VERDICT, not fragile
+UGC 9500    102.63  30.76  12.5   +0.523  0.456  -0.737  +1.577    0  NO VERDICT [ungraded] | NO VERDICT, not fragile
+AGC 191707   25.70  18.62  73.2   +0.140  0.057  -0.388  +0.412    0  NO VERDICT | NO VERDICT, FRAGILE (ml=0.5, hi=ALFALFA, geom=point, speed=S_hi)
+AGC 220901   41.11  18.30  39.0   +0.351  0.113  -0.182  +0.670    0  NO VERDICT | NO VERDICT (HIGH), FRAGILE (speed=S_lo)
+AGC 733302   30.61  20.75  37.4   +0.169  0.077  -1.323  +0.599    0  NO VERDICT | NO VERDICT, FRAGILE (geom=point, speed=S_hi)
+  pooled graded (n 5): mean Delta central +0.208 +- 0.040; envelope [-0.392, +0.435] over 864 corners -> NO VERDICT | central reading NO VERDICT (HIGH), FRAGILE (speed=S_lo)
+     most favourable corner {'ml': 0.5, 'hi': 'uGMRT', 'geom': 'point', 'speed': 'S_hi', 'q0': 0.2, 'beam': 'published', 'e': 0.0} mean +0.356
+     one-at-a-time steps: ml=0.5: +0.038; ml=2.0: -0.054; hi=ALFALFA: -0.053; geom=point: +0.038; speed=S_lo: -0.229; speed=S_hi: +0.045; q0=0.2: +0.026; q0=0.6: -0.045; beam=deconvolved: -0.034; e=0.0: +0.000; e=0.05: +0.000; e=host: +0.000
+  authors' four (ungraded subset) (n 4): mean Delta central +0.173 +- 0.042; envelope [-0.500, +0.413] over 864 corners -> NO VERDICT | central reading NO VERDICT (HIGH), FRAGILE (ml=2.0, hi=ALFALFA, speed=S_lo, q0=0.6, beam=deconvolved)
+     most favourable corner {'ml': 0.5, 'hi': 'uGMRT', 'geom': 'point', 'speed': 'S_hi', 'q0': 0.2, 'beam': 'published', 'e': 0.0} mean +0.331
+     one-at-a-time steps: ml=0.5: +0.047; ml=2.0: -0.066; hi=ALFALFA: -0.057; geom=point: +0.037; speed=S_lo: -0.252; speed=S_hi: +0.047; q0=0.2: +0.026; q0=0.6: -0.043; beam=deconvolved: -0.034; e=0.0: +0.000; e=0.05: +0.000; e=host: +0.000
+
+===== Words (both footings must agree) =====
+  pooled graded: canonical NO VERDICT, alt NO VERDICT -> NO VERDICT
+  UGC 6438   : canonical NO VERDICT, alt NO VERDICT -> NO VERDICT
+  UGC 7983   : canonical NO VERDICT, alt NO VERDICT -> NO VERDICT
+  UGC 9500   : canonical NO VERDICT, alt NO VERDICT -> NO VERDICT [ungraded]
+  AGC 191707 : canonical STILL FAILS LOW, alt STILL FAILS LOW -> STILL FAILS LOW
+  AGC 220901 : canonical NO VERDICT, alt NO VERDICT -> NO VERDICT
+  AGC 733302 : canonical NO VERDICT, alt NO VERDICT -> NO VERDICT
+
+Reported variants, canonical, central corner, Delta per galaxy:
+  central                              -0.076 -0.231 +0.116 -0.323 -0.075 -0.271
+  speed as published (W_t 0, eta 0)    -0.068 -0.210 +0.153 -0.329 -0.060 -0.240
+  W20 route                            -0.233 -0.296 -0.160 -0.422 -0.240 -0.285
+  stellar R_d = r_HI/3                 -0.063 -0.230 +0.118 -0.318 -0.075 -0.267
+  stellar R_d = r_HI/10                -0.068 -0.230 +0.118 -0.319 -0.075 -0.268
+  gas +10 % (molecular)                -0.079 -0.241 +0.107 -0.330 -0.086 -0.279
+  e_act 0                              -0.076 -0.231 +0.116 -0.323 -0.075 -0.271
+  (order: UGC 6438, UGC 7983, UGC 9500, AGC 191707, AGC 220901, AGC 733302)
+  host fields e_host (canonical a0 units): UGC 6438 0.010, UGC 7983 0.020, UGC 9500 0.003, AGC 191707 0.002, AGC 220901 0.446, AGC 733302 0.002
+
+Adopts nothing. kappa = 1/2 FITTED; not theory closed.

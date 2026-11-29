@@ -1,0 +1,68 @@
+HIW1   HUD rows 105, FRIDA rows 9; median FRIDA profile from 12; x_last median 2.32 R50; R50/R_HI median 0.665
+Durbala b/a for 105 of 105 HUDs; fraction b/a > 0.7 = 0.343 (beta target); median b/a 0.63
+KB2 sigma -> 0, flat curve, ADC off: W50 / (2 V sin i) = 1.0038  PASS
+KB1 UDP1 reproduction: HUD median -0.6982 (UDP1 -0.698), FRIDA median -0.3757 (UDP1 -0.376): PASS
+     Newton HUD median under UDP1's conversion: +0.107
+KB4 beta (central) = 0.000; model fraction b/a > 0.7 reproduces 0.343 (beta clipped at 0: random orientation already gives >= target)
+central V_c / (W50 / 2 x 0.866), HUD median 1.106
+
+== Central chain (stat inclination q0 0.35, R_t 0.5 R50, sigma 8, ADC on, H0 70) ==
+  form B canonical   HUD -0.647 [-0.732, -0.517] (n 105)   FRIDA -0.395 [-0.650, -0.216] (n 9)
+  form B alt         HUD -0.686 [-0.769, -0.556] (n 105)   FRIDA -0.433 [-0.690, -0.254] (n 9)
+  Newton             HUD +0.190 [+0.108, +0.326] (n 105)   FRIDA +0.433 [+0.249, +0.681] (n 9)
+  MOND a0 1.2e-10    HUD -0.699 [-0.781, -0.568] (n 105)   FRIDA -0.446 [-0.702, -0.266] (n 9)
+
+== One-at-a-time variants (form B canonical; HUD | FRIDA medians [95 % upper]) ==
+  inc = UDP1 i 60 deg            HUD -0.698 [-0.592] n 105 | FRIDA -0.395 [-0.216]
+  inc = Durbala b/a per galaxy   HUD -0.630 [-0.479] n 105 | FRIDA -0.395 [-0.216]
+  inc stat, beta = 0             HUD -0.647 [-0.517] n 105 | FRIDA -0.395 [-0.216]
+  q0 = 0.2                       HUD -0.647 [-0.517] n 105 | FRIDA -0.395 [-0.216]
+  q0 = 0.5                       HUD -0.647 [-0.517] n 105 | FRIDA -0.395 [-0.216]
+  R_t = 0.25 R50                 HUD -0.701 [-0.581] n 105 | FRIDA -0.458 [-0.272]
+  R_t = 1.0 R50                  HUD -0.556 [-0.434] n 105 | FRIDA -0.311 [-0.132]
+  sigma = 6                      HUD -0.644 [-0.524] n 105 | FRIDA -0.390 [-0.209]
+  sigma = 10                     HUD -0.631 [-0.514] n 105 | FRIDA -0.395 [-0.224]
+  ADC off                        HUD -0.707 [-0.598] n 105 | FRIDA -0.429 [-0.246]
+  H0 = 67                        HUD -0.666 [-0.537] n 105 | FRIDA -0.395 [-0.216]
+  H0 = 74                        HUD -0.622 [-0.493] n 105 | FRIDA -0.395 [-0.216]
+  HI x0.9                        HUD -0.615 [-0.491] n 105 | FRIDA -0.374 [-0.195]
+  HI x1.1                        HUD -0.664 [-0.542] n 105 | FRIDA -0.414 [-0.233]
+  helium 1.36                    HUD -0.650 [-0.522] n 105 | FRIDA -0.399 [-0.220]
+  M/L x0.5                       HUD -0.618 [-0.496] n 105 | FRIDA -0.377 [-0.193]
+  M/L x2                         HUD -0.677 [-0.552] n 105 | FRIDA -0.427 [-0.251]
+  FRIDA i - 1 sigma              HUD -0.647 [-0.517] n 105 | FRIDA -0.347 [-0.140]
+  FRIDA i + 1 sigma              HUD -0.647 [-0.517] n 105 | FRIDA -0.437 [-0.264]
+  most favourable corner picks: ['inc = Durbala b/a per galaxy', 'R_t = 1.0 R50', 'sigma = 10', 'H0 = 74', 'HI x0.9', 'M/L x0.5', 'FRIDA i - 1 sigma']
+  corner form B canonical   HUD -0.419 [-0.530, -0.303] (n 105)   FRIDA -0.213 [-0.492, -0.038] (n 9)
+  corner form B alt         HUD -0.458 [-0.567, -0.341] (n 105)   FRIDA -0.251 [-0.530, -0.076] (n 9)
+  corner Newton             HUD +0.468 [+0.338, +0.574] (n 105)   FRIDA +0.672 [+0.444, +0.905] (n 9)
+  corner MOND a0 1.2e-10    HUD -0.470 [-0.579, -0.353] (n 105)   FRIDA -0.264 [-0.543, -0.089] (n 9)
+  least favourable corner ['inc = UDP1 i 60 deg', 'R_t = 0.25 R50', 'ADC off', 'H0 = 67', 'HI x1.1', 'helium 1.36', 'M/L x2', 'FRIDA i + 1 sigma']: HUD -0.782 [-0.896, -0.666] (n 105)  FRIDA -0.591 [-1.008, -0.413] (n 9)
+
+WORD [canonical]: NO VERDICT  (no single flip)
+WORD [alt]: NO VERDICT  (no single flip)
+
+== Reported (not in the word) ==
+  HUD V_c = asymptotic V_f (not V_c at 3 r_h): HUD -0.587 [-0.690, -0.467] (n 105)
+  FRIDA i - 2 sigma: FRIDA -0.237 [-0.416, +0.029] (n 9)
+  beta target = Hu+2023's 114/203 = 0.562 (beta 0.79): HUD -0.543 [-0.640, -0.419] (n 105)
+     with q0 0.2: beta 0.81, HUD -0.503 [-0.605, -0.382] (n 105)
+     with q0 0.5: beta 0.40, HUD -0.613 [-0.703, -0.485] (n 105)
+  Durbala per-galaxy i, only b/a <= 0.7 (Hu's cut): HUD -0.715 [-0.817, -0.557] (n 69)
+  sin i that would zero the central HUD median at fixed conversion: 0.411 (i = 24.3 deg) for every galaxy
+
+== Route E (empirical): K = V_c,resolved / [W50_a100 / (2 sin i)] ==
+  McQuinn22 AGC110482  i   55 W50    30 V_res  13.0  K 0.71  route-M K 1.16
+  McQuinn22 AGC111164  i   50 W50    27 V_res  15.0  K 0.85  route-M K 1.15
+  McQuinn22 AGC229053  i   50 W50    40 V_res  22.0  K 0.84  route-M K 1.06
+  McQuinn22 AGC731921  i   40 W50    62 V_res  38.0  K 0.79  route-M K 1.02
+  McQuinn22 AGC739005  i   55 W50    46 V_res  22.0  K 0.78  route-M K 1.06
+  McQuinn22 AGC742601  i   45 W50    27 V_res  15.0  K 0.79  route-M K 1.11
+  McQuinn22 AGC749237  i   54 W50    65 V_res  26.0  K 0.65  route-M K 1.04
+  median K = 0.786 [0.710, 0.843] (n 7); route M central median K = 1.064; difference 35 % FLAG (> 15 %)
+  W50 < 80 km/s subset: median K 0.786 (n 7)
+  HUD median shift if route E's K replaces route M (UDP1 i): -0.210 dex
+
+== Resolved UDG curves vs width-based V (route M central at the paper's i) ==
+  AGC 114905: W50 27, W50/(2 sin i) 26.2, route M V_f 26.5, resolved 26.9 (Mancera Pina+2024 outer V_c (UD1)); ratio 0.99
+  AGC 242019: W50 71, W50/(2 sin i) 39.5, route M V_f 41.8  [FRIDA I i; Shi+2021 V_max: see RESULT (literature)]

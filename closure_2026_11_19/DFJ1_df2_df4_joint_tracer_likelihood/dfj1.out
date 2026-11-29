@@ -1,0 +1,113 @@
+DFJ1 dfj1: per-tracer likelihood for DF2 / DF4, form B vs Newton. kappa = 1/2 FITTED; not theory closed.
+
+================ known-answer tests (mock data only)
+  [PASS] KA1: Abel-deprojected Sersic n 0.6/0.79/1/4 re-projects within 5.22e-04 over 0.05-5 R_e (line 0.01)
+  [PASS] KA2: Plummer sigma_los^2(0) 31.6770 vs 3piGM/64a 31.6759 (rel +3.44e-05); beta +-0.5 move sigma in opposite directions at 0.1a and 3a: True
+  [PASS] KA3: Jeans global sigma^2 vs RB2 vir_B max rel 8.88e-05 (line 5e-3); RB2 df_E residuals DF2 canonical -0.743, DF2 alt -0.781, DF4 canonical -0.943, DF4 alt -0.981 (max |d| 0.0004, line 0.003)
+  [PASS] KA4: [A1: seed 2208, s corrected by /0.867] planted (12, 4, 1.5) recovered medians (11.50, 3.50, 1.499) over 200 mocks
+
+  instrument fit (repeat measurements only, model-free): delta_Keck +13.0 km/s (Emsellem 2019: +12.5 +2.6 -2.5), delta_FLAMES +5.0, error inflation s 0.80 (used 1.00)
+  [PASS] KA5 DF2: B mocks median ln LR +36.21, frac p_B<0.05 0.030 (0.01-0.10); N mocks median ln LR -36.31 (frac LR<1/100 0.97; power p_B<0.003 0.99); B mocks frac LR<1/100 0.000; planted 50 km/s interloper shifts ln LR by +2.36 (reported under A1)
+  [PASS] KA5 DF4: B mocks median ln LR +24.70, frac p_B<0.05 0.055 (0.01-0.10); N mocks median ln LR -16.91 (frac LR<1/100 0.98; power p_B<0.003 0.99); B mocks frac LR<1/100 0.000; planted 50 km/s interloper shifts ln LR by +1.78 (reported under A1)
+
+  KA all pass: True   (89 s)
+
+================ REAL DATA (criteria frozen; KA passed)
+
+---------------- DF2
+  central S0: 19 discrete tracers + stars ['KCWI', 'MUSE*']
+    GC39     GC R  77.8" PA -159.5  K 1818.0+-7.0, F 1800.6+-1.6
+    GC59     GC R  48.2" PA  158.5  K 1799.0+-15.5, F 1783.4+-3.0
+    GC71     GC R  28.1" PA -111.6  K 1805.0+-7.0, F 1794.4+-3.9
+    GC73     GC R  20.4" PA  105.7  K 1814.0+-3.0, F 1797.5+-1.5, M 1802.9+-3.0
+    GC77     GC R   5.4" PA -104.7  K 1804.0+-6.0, F 1800.0+-1.2, M 1791.0+-4.2
+    GC85     GC R  14.3" PA   62.0  K 1801.0+-5.5, F 1792.1+-0.9, M 1788.5+-5.1
+    GC91     GC R  72.6" PA  -75.1  K 1802.0+-10.0, F 1796.7+-4.1
+    GC92     GC R  21.3" PA   -0.6  K 1789.0+-6.5, F 1780.2+-1.1, M 1775.8+-5.8
+    GC93     GC R  21.4" PA   -7.2  M 1812.4+-8.3
+    GC98     GC R  38.0" PA    9.9  K 1784.0+-10.0, F 1777.4+-4.8, M 1773.3+-8.6
+    GC101    GC R  51.0" PA  -29.7  K 1800.0+-13.5, F 1836.0+-3.0
+    GCNEW2   GC R  12.2" PA  120.7  M 1793.0+-9.6
+    GCNEW3   GC R  11.0" PA  -64.7  M 1798.3+-6.8
+    GCNEW4   GC R  22.6" PA   79.8  M 1811.6+-15.1
+    GCNEW5   GC R  13.3" PA  -46.7  M 1804.9+-8.3
+    GCNEW9   GC R  19.3" PA -141.6  M 1794.3+-12.6
+    PN1      PN R  31.9" PA   14.0  E 1790.8+-1.9
+    PN2      PN R  28.4" PA  -28.3  E 1786.4+-6.6
+    PN3      PN R  18.3" PA -152.5  E 1766.4+-8.6
+  [canonical] LR(B/N) 4.804e-12 (ln -26.06; max-likelihood ratio ln -22.18); p_B 0.0000 (0 of 4000; asymptotic 3.82e-16; T 64.96) -> FORM B EXCLUDED
+      form B sigma at tracers (km/s, D centre): [13.8, 18.46, 23.06, 24.96, 27.79, 26.34, 14.46, 24.74, 24.71, 20.66, 17.91, 26.76, 26.99, 24.43, 26.54, 25.22, 17.87, 18.68, 21.02]; aperture [23.08, 22.13]
+  [alt] LR(B/N) 1.105e-13 (ln -29.83; max-likelihood ratio ln -25.70); p_B 0.0000 (0 of 4000; asymptotic 3.29e-18; T 74.34) -> FORM B EXCLUDED
+      form B sigma at tracers (km/s, D centre): [14.45, 19.32, 24.12, 26.1, 29.05, 27.54, 15.14, 25.86, 25.84, 21.61, 18.75, 27.98, 28.22, 25.54, 27.74, 26.36, 18.68, 19.53, 21.97]; aperture [24.12, 23.13]
+  Newton p_N 1.000 (T 0.00); Newton sigma at tracers [3.42, 5.41, 7.65, 8.58, 9.81, 9.23, 3.67, 8.47, 8.46, 6.46, 5.15, 9.41, 9.51, 8.32, 9.31, 8.7, 6.05, 6.45, 7.57]; aperture [8.36, 8.01]
+  REPORTED constant-a0 MOND (a0 1.2e-10): ln LR vs Newton with EFE at d_proj -5.49, at 1.5 d_proj -9.70, isolated (no EFE) -31.10
+  jackknife (drop one; change in ln LR, canonical / alt), largest five: KCWI +16.98/+19.20; MUSE* +4.52/+5.28; GC98 -1.42/-1.41; PN3 -0.99/-1.00; GC85 +0.95/+0.98
+  fint=0.0           canonical: LR 4.81e-12 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 1.11e-13 p_B 0.0000(<1/N) FORM B EXCLUDED
+  fint=0.05          canonical: LR 4.80e-12 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 1.10e-13 p_B 0.0000(<1/N) FORM B EXCLUDED
+  fint=0.1           canonical: LR 4.79e-12 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 1.10e-13 p_B 0.0000(<1/N) FORM B EXCLUDED
+  intm=flat          canonical: LR 4.67e-12 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 1.08e-13 p_B 0.0000(<1/N) FORM B EXCLUDED
+  fb=0.0             canonical: LR 1.49e-08 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.92e-10 p_B 0.0000(<1/N) FORM B EXCLUDED
+  fb=0.1             canonical: LR 4.28e-12 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 9.84e-14 p_B 0.0000(<1/N) FORM B EXCLUDED
+  beta=-0.5          canonical: LR 8.28e-09 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 4.36e-10 p_B 0.0000(<1/N) FORM B EXCLUDED
+  beta=0.5           canonical: LR 3.94e-18 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 1.80e-20 p_B 0.0000(<1/N) FORM B EXCLUDED
+  fgc=1.0            canonical: LR 1.22e-10 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.01e-12 p_B 0.0000(<1/N) FORM B EXCLUDED
+  fgc=2.5            canonical: LR 3.19e-13 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 6.96e-15 p_B 0.0000(<1/N) FORM B EXCLUDED
+  Dfix=20.5          canonical: LR 2.62e-12 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.49e-14 p_B 0.0000(<1/N) FORM B EXCLUDED
+  Dfix=22.9          canonical: LR 6.78e-15 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 4.81e-17 p_B 0.0000(<1/N) FORM B EXCLUDED
+  ups=1.2            canonical: LR 1.48e-06 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 8.39e-08 p_B 0.0000(<1/N) FORM B EXCLUDED
+  ups=1.67           canonical: LR 4.77e-10 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 1.54e-11 p_B 0.0000(<1/N) FORM B EXCLUDED
+  ups=2.5            canonical: LR 1.32e-14 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 1.93e-16 p_B 0.0000(<1/N) FORM B EXCLUDED
+  sfac=one           canonical: LR 4.80e-12 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 1.11e-13 p_B 0.0000(<1/N) FORM B EXCLUDED
+  sfac=1.5           canonical: LR 1.56e-12 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.82e-14 p_B 0.0000(<1/N) FORM B EXCLUDED
+  set=S1             canonical: LR 2.05e-02 p_B 0.0090 FORM B DISFAVOURED | alt: LR 1.57e-02 p_B 0.0070 FORM B DISFAVOURED
+  set=S3             canonical: LR 2.46e-01 p_B 0.0130 NO VERDICT | alt: LR 1.82e-01 p_B 0.0100 NO VERDICT
+  set=S4             canonical: LR 5.93e-02 p_B 0.0000(<1/N) FORM B DISFAVOURED | alt: LR 3.87e-02 p_B 0.0000(<1/N) FORM B DISFAVOURED
+  set=S5             canonical: LR 7.49e-11 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 2.51e-12 p_B 0.0000(<1/N) FORM B EXCLUDED
+  set=S6             canonical: LR 8.30e-09 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 6.18e-10 p_B 0.0000(<1/N) FORM B EXCLUDED
+  set=S7             canonical: LR 1.21e-03 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.25e-04 p_B 0.0000(<1/N) FORM B EXCLUDED
+  (reported) Dfix=13.0          canonical: LR 3.80e-04 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.53e-05 p_B 0.0000(<1/N) FORM B EXCLUDED
+  (reported) Dfix=16.2          canonical: LR 1.17e-07 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 4.78e-09 p_B 0.0000(<1/N) FORM B EXCLUDED
+  (reported) set=S2             canonical: LR 8.77e-02 p_B 0.0300 FORM B DISFAVOURED | alt: LR 7.11e-02 p_B 0.0260 FORM B DISFAVOURED
+  WORD [canonical]: FORM B EXCLUDED, FRAGILE  (changes at: set=S1, set=S3, set=S4); bracket LR range 3.94e-18 - 2.46e-01, p_B range 0.0000 - 0.0130
+  WORD [alt]: FORM B EXCLUDED, FRAGILE  (changes at: set=S1, set=S3, set=S4); bracket LR range 1.80e-20 - 1.82e-01, p_B range 0.0000 - 0.0100
+  (283 s)
+
+---------------- DF4
+  central S0: 7 discrete tracers + stars ['KCWI']
+    GC-2726  GC R  48.5" PA   30.2  K 1441.2+-4.8
+    GC-2537  GC R  42.0" PA  -65.8  K 1451.0+-3.5
+    GC-2239  GC R   5.9" PA   17.7  K 1457.1+-5.0
+    GC-1968  GC R   2.1" PA   95.5  K 1445.4+-2.5
+    GC-1790  GC R  32.7" PA  104.4  K 1438.4+-4.7
+    GC-1452  GC R  52.9" PA  118.8  K 1445.5+-4.0
+    GC-943   GC R  72.2" PA  157.4  K 1445.1+-5.1
+  [canonical] LR(B/N) 2.478e-07 (ln -15.21; max-likelihood ratio ln -11.89); p_B 0.0000 (0 of 4000; asymptotic 1.34e-09; T 35.41) -> FORM B EXCLUDED
+      form B sigma at tracers (km/s, D centre): [15.82, 16.8, 23.23, 23.21, 18.43, 15.22, 13.1]; aperture [19.81]
+  [alt] LR(B/N) 3.921e-08 (ln -17.05; max-likelihood ratio ln -13.45); p_B 0.0000 (0 of 4000; asymptotic 1.24e-10; T 40.04) -> FORM B EXCLUDED
+      form B sigma at tracers (km/s, D centre): [16.56, 17.58, 24.27, 24.25, 19.28, 15.93, 13.72]; aperture [20.7]
+  Newton p_N 0.428 (T 0.05); Newton sigma at tracers [4.35, 4.85, 8.62, 8.64, 5.74, 4.05, 3.09]; aperture [7.57]
+  REPORTED constant-a0 MOND (a0 1.2e-10): ln LR vs Newton with EFE at d_proj -8.72, at 1.5 d_proj -10.90, isolated (no EFE) -17.66
+  jackknife (drop one; change in ln LR, canonical / alt), largest five: KCWI +11.34/+12.96; GC-1968 +0.87/+0.90; GC-1452 +0.84/+0.88; GC-943 +0.76/+0.79; GC-1790 +0.59/+0.62
+  fint=0.0           canonical: LR 2.46e-07 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.88e-08 p_B 0.0000(<1/N) FORM B EXCLUDED
+  fint=0.05          canonical: LR 2.51e-07 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.98e-08 p_B 0.0000(<1/N) FORM B EXCLUDED
+  fint=0.1           canonical: LR 2.58e-07 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 4.09e-08 p_B 0.0000(<1/N) FORM B EXCLUDED
+  intm=flat          canonical: LR 2.49e-07 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.94e-08 p_B 0.0000(<1/N) FORM B EXCLUDED
+  fb=0.0             canonical: LR 2.31e-07 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.65e-08 p_B 0.0000(<1/N) FORM B EXCLUDED
+  fb=0.1             canonical: LR 2.66e-07 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 4.23e-08 p_B 0.0000(<1/N) FORM B EXCLUDED
+  beta=-0.5          canonical: LR 1.56e-05 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.75e-06 p_B 0.0000(<1/N) FORM B EXCLUDED
+  beta=0.5           canonical: LR 1.02e-10 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 7.86e-12 p_B 0.0000(<1/N) FORM B EXCLUDED
+  fgc=1.0            canonical: LR 4.94e-07 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 7.94e-08 p_B 0.0000(<1/N) FORM B EXCLUDED
+  fgc=2.5            canonical: LR 1.18e-07 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 1.84e-08 p_B 0.0000(<1/N) FORM B EXCLUDED
+  Dfix=18.4          canonical: LR 2.73e-07 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.48e-08 p_B 0.0000(<1/N) FORM B EXCLUDED
+  Dfix=21.6          canonical: LR 5.45e-09 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 4.46e-10 p_B 0.0000(<1/N) FORM B EXCLUDED
+  ups=1.2            canonical: LR 4.49e-05 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 1.08e-05 p_B 0.0000(<1/N) FORM B EXCLUDED
+  ups=1.67           canonical: LR 1.66e-06 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.07e-07 p_B 0.0000(<1/N) FORM B EXCLUDED
+  ups=2.5            canonical: LR 2.20e-08 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 2.85e-09 p_B 0.0000(<1/N) FORM B EXCLUDED
+  sfac=one           canonical: LR 2.48e-07 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 3.92e-08 p_B 0.0000(<1/N) FORM B EXCLUDED
+  sfac=1.5           canonical: LR 3.56e-07 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 5.70e-08 p_B 0.0000(<1/N) FORM B EXCLUDED
+  set=S1             canonical: LR 2.07e-02 p_B 0.0040 FORM B DISFAVOURED | alt: LR 1.66e-02 p_B 0.0040 FORM B DISFAVOURED
+  set=S2             canonical: LR 8.35e-06 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 1.57e-06 p_B 0.0000(<1/N) FORM B EXCLUDED
+  (reported) Dfix=13.5          canonical: LR 1.06e-04 p_B 0.0000(<1/N) FORM B EXCLUDED | alt: LR 2.62e-05 p_B 0.0000(<1/N) FORM B EXCLUDED
+  WORD [canonical]: FORM B EXCLUDED, FRAGILE  (changes at: set=S1); bracket LR range 1.02e-10 - 2.07e-02, p_B range 0.0000 - 0.0040
+  WORD [alt]: FORM B EXCLUDED, FRAGILE  (changes at: set=S1); bracket LR range 7.86e-12 - 1.66e-02, p_B range 0.0000 - 0.0040
+  (309 s)

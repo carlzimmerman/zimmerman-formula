@@ -1,0 +1,172 @@
+RB36 MAIN: frozen re-grade of NGC 147 and IC 1613 with one set of input rules for every LG row.
+kappa = 1/2 FITTED; not theory closed. Footings never pooled. Form B: no external field (EFE reported read only).
+
+=== KNOWN ANSWERS ===
+KA1 PASS  RB2's per-system primary Delta and sd over 178 rows: max |d| 2.2e-16; class medians max |d| 0.0e+00 (line 1e-9)
+KA2 PASS  CFG827 SFH Upsilon_V (NGC 147 1.1713, IC 1613 0.6571): max |d| 0.0e+00
+KA3 PASS  IC 1613 sigma_tot from Wheeler (K 1/2) 11.02 (+1.17 -1.63) vs Kirby 2014 10.8 (+1.0 -0.9)
+     NGC 147 sigma_tot from Wheeler (K 1/2) 21.44 vs Geha 2010 V_rms (inside 4') 19.1 +- 1.1 and <sigma> 16 +- 1
+
+=== INPUTS under the primary rules (targets) ===
+  NGC 147: Upsilon_V 1.171 (SFH; RB2 2.0) -> M* 4.243e+08 (RB2 7.244e+08); sigma 21.44 +0.89 -0.90 [Wheeler sigma 17.73, v 17.05, K 0.5] (RB2 16.0); gas total 0.000e+00, inside r_1/2 0.000e+00; R_h 1051 pc, r_1/2 1402 pc
+  IC 1613: Upsilon_V 0.657 (SFH; RB2 2.0) -> M* 6.260e+07 (RB2 1.905e+08); sigma 11.02 +1.17 -1.63 [Wheeler sigma 10.44, v 4.99, K 0.5] (RB2 10.8); gas total 8.107e+07, inside r_1/2 2.432e+07; R_h 1440 pc, r_1/2 1920 pc
+
+=== TARGETS: Delta (dex in g), s_i, Delta + 2 s_i, LOW ===
+
+[canonical]
+  NGC 147: RB2 -0.560 (s 0.110, R+2s -0.339) LOW True
+     primary                                              -0.164  s 0.098  R+2s +0.032  LOW False  (shift vs RB2 +0.396)
+     U: [M/H] -1.71                                       -0.143  s 0.097  R+2s +0.052  LOW False  (shift vs RB2 +0.417)
+     U: [M/H] -0.71                                       -0.230  s 0.100  R+2s -0.030  LOW True  (shift vs RB2 +0.330)
+     U: fallback 2.0                                      -0.164  s 0.098  R+2s +0.032  LOW False  (shift vs RB2 +0.396)
+     U: fallback 2.20                                     -0.164  s 0.098  R+2s +0.032  LOW False  (shift vs RB2 +0.396)
+     K: K = 0 (LVD sigma)                                 -0.417  s 0.106  R+2s -0.204  LOW True  (shift vs RB2 +0.143)
+     K: K = 1                                             -0.043  s 0.103  R+2s +0.163  LOW False  (shift vs RB2 +0.516)
+     K: gate off                                          -0.164  s 0.098  R+2s +0.032  LOW False  (shift vs RB2 +0.396)
+     K: NGC 147 Geha V_rms                                -0.263  s 0.104  R+2s -0.055  LOW True  (shift vs RB2 +0.297)
+     M: f_gas 0.15                                        -0.164  s 0.098  R+2s +0.032  LOW False  (shift vs RB2 +0.396)
+     M: f_gas 0.50                                        -0.164  s 0.098  R+2s +0.032  LOW False  (shift vs RB2 +0.396)
+     S: NGC 147 Geha photometry                           -0.083  s 0.112  R+2s +0.141  LOW False  (shift vs RB2 +0.476)
+     corner toward the law                                -0.022  s 0.103  R+2s +0.183  LOW False  (shift vs RB2 +0.537)
+     corner away from the law                             -0.484  s 0.108  R+2s -0.267  LOW True  (shift vs RB2 +0.076)
+     prior: NGC 147 Upsilon_V 2.26 (Geha Chabrier ceiling) -0.339  s 0.103  R+2s -0.133  LOW True  (shift vs RB2 +0.220)
+     prior: NGC 147 Upsilon_V B&dJ (B-V)0 0.76            -0.233  s 0.100  R+2s -0.033  LOW True  (shift vs RB2 +0.327)
+  => NGC 147 [canonical]: NO LONGER LOW, FRAGILE (brackets that flip: ['U: [M/H] -0.71', 'K: K = 0 (LVD sigma)', 'K: NGC 147 Geha V_rms'])
+  IC 1613: RB2 -0.537 (s 0.113, R+2s -0.310) LOW True
+     primary                                              -0.389  s 0.143  R+2s -0.104  LOW True  (shift vs RB2 +0.148)
+     U: [M/H] -1.71                                       -0.380  s 0.143  R+2s -0.095  LOW True  (shift vs RB2 +0.157)
+     U: [M/H] -0.71                                       -0.420  s 0.143  R+2s -0.135  LOW True  (shift vs RB2 +0.116)
+     U: fallback 2.0                                      -0.389  s 0.143  R+2s -0.104  LOW True  (shift vs RB2 +0.148)
+     U: fallback 2.20                                     -0.389  s 0.143  R+2s -0.104  LOW True  (shift vs RB2 +0.148)
+     K: K = 0 (LVD sigma)                                 -0.407  s 0.112  R+2s -0.184  LOW True  (shift vs RB2 +0.129)
+     K: K = 1                                             -0.345  s 0.223  R+2s +0.101  LOW False  (shift vs RB2 +0.192)
+     K: gate off                                          -0.389  s 0.143  R+2s -0.104  LOW True  (shift vs RB2 +0.148)
+     M: f_gas 0.15                                        -0.333  s 0.142  R+2s -0.048  LOW True  (shift vs RB2 +0.204)
+     M: f_gas 0.50                                        -0.449  s 0.143  R+2s -0.163  LOW True  (shift vs RB2 +0.088)
+     corner toward the law                                -0.277  s 0.223  R+2s +0.168  LOW False  (shift vs RB2 +0.260)
+     corner away from the law                             -0.491  s 0.113  R+2s -0.266  LOW True  (shift vs RB2 +0.045)
+     prior: IC 1613 SED M* (Zhang 2012 via Oh 2015)       -0.312  s 0.142  R+2s -0.028  LOW True  (shift vs RB2 +0.225)
+     prior: IC 1613 kinematic M* (Oh 2015)                -0.280  s 0.142  R+2s +0.004  LOW False  (shift vs RB2 +0.257)
+     prior: IC 1613 SED Upsilon_V at Oh's M_V -14.6       -0.352  s 0.142  R+2s -0.067  LOW True  (shift vs RB2 +0.185)
+  => IC 1613 [canonical]: LOW, FRAGILE (brackets that flip: ['K: K = 1'])
+
+[alt]
+  NGC 147: RB2 -0.590 (s 0.109, R+2s -0.373) LOW True
+     primary                                              -0.196  s 0.097  R+2s -0.002  LOW True  (shift vs RB2 +0.395)
+     U: [M/H] -1.71                                       -0.175  s 0.096  R+2s +0.017  LOW False  (shift vs RB2 +0.415)
+     U: [M/H] -0.71                                       -0.261  s 0.098  R+2s -0.065  LOW True  (shift vs RB2 +0.329)
+     U: fallback 2.0                                      -0.196  s 0.097  R+2s -0.002  LOW True  (shift vs RB2 +0.395)
+     U: fallback 2.20                                     -0.196  s 0.097  R+2s -0.002  LOW True  (shift vs RB2 +0.395)
+     K: K = 0 (LVD sigma)                                 -0.450  s 0.105  R+2s -0.239  LOW True  (shift vs RB2 +0.141)
+     K: K = 1                                             -0.077  s 0.102  R+2s +0.127  LOW False  (shift vs RB2 +0.513)
+     K: gate off                                          -0.196  s 0.097  R+2s -0.002  LOW True  (shift vs RB2 +0.395)
+     K: NGC 147 Geha V_rms                                -0.296  s 0.103  R+2s -0.090  LOW True  (shift vs RB2 +0.294)
+     M: f_gas 0.15                                        -0.196  s 0.097  R+2s -0.002  LOW True  (shift vs RB2 +0.395)
+     M: f_gas 0.50                                        -0.196  s 0.097  R+2s -0.002  LOW True  (shift vs RB2 +0.395)
+     S: NGC 147 Geha photometry                           -0.108  s 0.110  R+2s +0.112  LOW False  (shift vs RB2 +0.482)
+     corner toward the law                                -0.056  s 0.102  R+2s +0.147  LOW False  (shift vs RB2 +0.534)
+     corner away from the law                             -0.515  s 0.107  R+2s -0.302  LOW True  (shift vs RB2 +0.075)
+     prior: NGC 147 Upsilon_V 2.26 (Geha Chabrier ceiling) -0.369  s 0.101  R+2s -0.166  LOW True  (shift vs RB2 +0.221)
+     prior: NGC 147 Upsilon_V B&dJ (B-V)0 0.76            -0.264  s 0.098  R+2s -0.067  LOW True  (shift vs RB2 +0.326)
+  => NGC 147 [alt]: LOW, FRAGILE (brackets that flip: ['U: [M/H] -1.71', 'K: K = 1', 'S: NGC 147 Geha photometry'])
+  IC 1613: RB2 -0.577 (s 0.111, R+2s -0.355) LOW True
+     primary                                              -0.433  s 0.141  R+2s -0.150  LOW True  (shift vs RB2 +0.144)
+     U: [M/H] -1.71                                       -0.424  s 0.141  R+2s -0.141  LOW True  (shift vs RB2 +0.153)
+     U: [M/H] -0.71                                       -0.464  s 0.142  R+2s -0.181  LOW True  (shift vs RB2 +0.113)
+     U: fallback 2.0                                      -0.433  s 0.141  R+2s -0.150  LOW True  (shift vs RB2 +0.144)
+     U: fallback 2.20                                     -0.433  s 0.141  R+2s -0.150  LOW True  (shift vs RB2 +0.144)
+     K: K = 0 (LVD sigma)                                 -0.449  s 0.110  R+2s -0.229  LOW True  (shift vs RB2 +0.128)
+     K: K = 1                                             -0.391  s 0.227  R+2s +0.063  LOW False  (shift vs RB2 +0.186)
+     K: gate off                                          -0.433  s 0.141  R+2s -0.150  LOW True  (shift vs RB2 +0.144)
+     M: f_gas 0.15                                        -0.377  s 0.141  R+2s -0.095  LOW True  (shift vs RB2 +0.200)
+     M: f_gas 0.50                                        -0.492  s 0.142  R+2s -0.208  LOW True  (shift vs RB2 +0.085)
+     corner toward the law                                -0.324  s 0.227  R+2s +0.130  LOW False  (shift vs RB2 +0.253)
+     corner away from the law                             -0.532  s 0.111  R+2s -0.311  LOW True  (shift vs RB2 +0.045)
+     prior: IC 1613 SED M* (Zhang 2012 via Oh 2015)       -0.356  s 0.141  R+2s -0.074  LOW True  (shift vs RB2 +0.221)
+     prior: IC 1613 kinematic M* (Oh 2015)                -0.324  s 0.141  R+2s -0.043  LOW True  (shift vs RB2 +0.253)
+     prior: IC 1613 SED Upsilon_V at Oh's M_V -14.6       -0.396  s 0.141  R+2s -0.114  LOW True  (shift vs RB2 +0.181)
+  => IC 1613 [alt]: LOW, FRAGILE (brackets that flip: ['K: K = 1'])
+
+=== REPORTED (not graded) ===
+  [canonical] IC 1613 HI circular speed at r_1/2 = 1.92 kpc vs B's primary prediction: HI solid body, i 48 V 12.0 -> Delta -0.794; HI flat, i 48 V 16.9 -> Delta -0.495; HI solid body, i 39 V 14.1 -> Delta -0.650; HI flat, i 39 V 20.0 -> Delta -0.351 (stellar primary -0.389; Delta + 2 s for the HI readings uses the stellar s 0.143)
+  [canonical] EFE 1D (actual-field reading), read only: NGC 147 | RB2 inputs e 0.172 a0: Delta -0.466, R+2s -0.246; NGC 147 | primary e 0.172 a0: Delta -0.035, R+2s +0.161; IC 1613 | RB2 inputs e 0.056 a0: Delta -0.432, R+2s -0.206; IC 1613 | primary e 0.056 a0: Delta -0.249, R+2s +0.036
+  [alt] IC 1613 HI circular speed at r_1/2 = 1.92 kpc vs B's primary prediction: HI solid body, i 48 V 12.0 -> Delta -0.838; HI flat, i 48 V 16.9 -> Delta -0.539; HI solid body, i 39 V 14.1 -> Delta -0.694; HI flat, i 39 V 20.0 -> Delta -0.394 (stellar primary -0.433; Delta + 2 s for the HI readings uses the stellar s 0.141)
+  [alt] EFE 1D (actual-field reading), read only: NGC 147 | RB2 inputs e 0.142 a0: Delta -0.501, R+2s -0.284; NGC 147 | primary e 0.142 a0: Delta -0.073, R+2s +0.120; IC 1613 | RB2 inputs e 0.050 a0: Delta -0.473, R+2s -0.251; IC 1613 | primary e 0.050 a0: Delta -0.295, R+2s -0.012
+
+=== CLASSES (XF1's C2 statistic, B primary cut): RB2 inputs -> RB36 primary rules ===
+  [canonical] MW classical    N  8: RB2 +0.281 [-0.015, +0.573] B CONSISTENT  -> RB36 +0.355 [+0.154, +0.596] B FAILS HIGH  (shift +0.074; corners +0.300 / +0.322)
+  [canonical] bright M31      N 25: RB2 +0.273 [+0.085, +0.473] B FAILS HIGH  -> RB36 +0.343 [+0.188, +0.539] B FAILS HIGH  (shift +0.070; corners +0.280 / +0.429)
+  [canonical] M31 dE          N  3: RB2 -0.080 [-0.591, +0.076] B CONSISTENT  -> RB36 +0.072 [-0.186, +0.247] B CONSISTENT  (shift +0.153; corners -0.026 / +0.120)
+  [canonical] LG field        N 13: RB2 +0.054 [-0.068, +0.241] B CONSISTENT  -> RB36 +0.142 [+0.016, +0.397] B FAILS HIGH  (shift +0.088; corners +0.026 / +0.359)
+  [canonical] M31 others      N  5: RB2 +0.681 [+0.026, +1.142] B FAILS HIGH  -> RB36 +0.708 [+0.053, +1.168] B FAILS HIGH  (shift +0.027; corners +0.655 / +0.724)
+  [canonical] MW ultra-faint  N 31: RB2 +0.634 [+0.433, +0.865] B FAILS HIGH  -> RB36 +0.657 [+0.455, +0.888] B FAILS HIGH  (shift +0.023; corners +0.606 / +0.674)
+  [alt] MW classical    N  8: RB2 +0.241 [-0.052, +0.536] B CONSISTENT  -> RB36 +0.314 [+0.114, +0.558] B FAILS HIGH  (shift +0.073; corners +0.259 / +0.281)
+  [alt] bright M31      N 25: RB2 +0.231 [+0.046, +0.429] B FAILS HIGH  -> RB36 +0.301 [+0.145, +0.494] B FAILS HIGH  (shift +0.070; corners +0.239 / +0.384)
+  [alt] M31 dE          N  3: RB2 -0.107 [-0.622, +0.044] B CONSISTENT  -> RB36 +0.043 [-0.219, +0.210] B CONSISTENT  (shift +0.150; corners -0.053 / +0.090)
+  [alt] LG field        N 13: RB2 +0.017 [-0.104, +0.203] B CONSISTENT  -> RB36 +0.107 [-0.022, +0.359] B CONSISTENT  (shift +0.090; corners -0.010 / +0.323)
+  [alt] M31 others      N  5: RB2 +0.632 [-0.040, +1.111] B CONSISTENT  -> RB36 +0.659 [-0.018, +1.138] B CONSISTENT  (shift +0.027; corners +0.606 / +0.675)
+  [alt] MW ultra-faint  N 31: RB2 +0.592 [+0.391, +0.822] B FAILS HIGH  -> RB36 +0.615 [+0.413, +0.846] B FAILS HIGH  (shift +0.023; corners +0.565 / +0.633)
+
+=== PER-SYSTEM (canonical / alt): RB2 -> RB36 primary; Upsilon source; sigma source ===
+  -- MW classical
+     Carina             +0.203 / +0.154 -> +0.352 / +0.302 (s 0.173) LOW False/False -> False/False; Ups 1.03 (SFH); LVD (gate: ln B_rot <= 0)
+     Draco              +0.626 / +0.587 -> +0.609 / +0.569 (s 0.084) LOW False/False -> False/False; Ups 1.90 (SFH); Wheeler sigma 9.05, v 2.62, K 0.5
+     Fornax             -0.095 / -0.132 -> +0.063 / +0.025 (s 0.082) LOW False/False -> False/False; Ups 1.02 (SFH); LVD (gate: ln B_rot <= 0)
+     Leo I              -0.028 / -0.064 -> +0.190 / +0.153 (s 0.086) LOW False/False -> False/False; Ups 0.81 (SFH); LVD (gate: ln B_rot <= 0)
+     Leo II             +0.283 / +0.243 -> +0.353 / +0.313 (s 0.092) LOW False/False -> False/False; Ups 1.48 (SFH); LVD (gate: ln B_rot <= 0)
+     Sculptor           +0.195 / +0.156 -> +0.200 / +0.161 (s 0.134) LOW False/False -> False/False; Ups 1.96 (SFH); LVD (gate: ln B_rot <= 0)
+     Sextans            +0.503 / +0.470 -> +0.569 / +0.537 (s 0.164) LOW False/False -> False/False; Ups 1.48 (class median); LVD (gate: ln B_rot <= 0)
+     Ursa Minor         +0.566 / +0.528 -> +0.600 / +0.562 (s 0.084) LOW False/False -> False/False; Ups 1.72 (SFH); LVD (gate: ln B_rot <= 0)
+  -- bright M31
+     Andromeda I        +0.193 / +0.158 -> +0.255 / +0.220 (s 0.186) LOW False/False -> False/False; Ups 1.52 (SFH); LVD (gate: ln B_rot <= 0)
+     Andromeda II       -0.113 / -0.151 -> +0.283 / +0.243 (s 0.096) LOW False/False -> False/False; Ups 1.46 (SFH); Wheeler sigma 7.97, v 11.43, K 0.5
+     Andromeda III      +0.476 / +0.444 -> +0.534 / +0.502 (s 0.155) LOW False/False -> False/False; Ups 1.55 (SFH); LVD (gate: ln B_rot <= 0)
+     Andromeda V        +0.631 / +0.582 -> +0.687 / +0.638 (s 0.120) LOW False/False -> False/False; Ups 1.55 (SFH); LVD (gate: ln B_rot <= 0)
+     Andromeda VI       +0.414 / +0.373 -> +0.486 / +0.444 (s 0.122) LOW False/False -> False/False; Ups 1.46 (SFH); LVD (gate: ln B_rot <= 0)
+     Andromeda VII      +0.098 / +0.060 -> +0.147 / +0.108 (s 0.108) LOW False/False -> False/False; Ups 1.95 (SFH); Wheeler sigma 12.95, v 6.11, K 0.5
+     Andromeda IX       +0.792 / +0.753 -> +0.854 / +0.814 (s 0.183) LOW False/False -> False/False; Ups 1.52 (class median); LVD (gate: ln B_rot <= 0)
+     Andromeda X        +0.467 / +0.415 -> +0.528 / +0.476 (s 0.222) LOW False/False -> False/False; Ups 1.52 (class median); LVD (gate: ln B_rot <= 0)
+     Andromeda XIV      +0.169 / +0.126 -> +0.230 / +0.188 (s 0.186) LOW False/False -> False/False; Ups 1.52 (class median); LVD (gate: ln B_rot <= 0)
+     Andromeda XV       -0.011 / -0.072 -> +0.051 / -0.011 (s 0.393) LOW False/False -> False/False; Ups 1.52 (class median); LVD (gate: ln B_rot <= 0)
+     Andromeda XVI      -0.023 / -0.091 -> +0.039 / -0.029 (s 0.839) LOW False/False -> False/False; Ups 1.52 (class median); LVD
+     Andromeda XVII     -0.173 / -0.231 -> -0.112 / -0.170 (s 0.851) LOW False/False -> False/False; Ups 1.52 (class median); LVD
+     Andromeda XVIII    +0.600 / +0.556 -> +0.662 / +0.619 (s 0.121) LOW False/False -> False/False; Ups 1.52 (class median); LVD
+     Andromeda XIX      +0.300 / +0.232 -> +0.397 / +0.325 (s 0.248) LOW False/False -> False/False; Ups 1.52 (class median); LVD
+     Andromeda XXI      +0.239 / +0.190 -> +0.299 / +0.251 (s 0.158) LOW False/False -> False/False; Ups 1.52 (class median); LVD
+     Andromeda XXIII    +0.164 / +0.122 -> +0.225 / +0.183 (s 0.197) LOW False/False -> False/False; Ups 1.52 (class median); LVD
+     Andromeda XXV      -0.227 / -0.269 -> -0.166 / -0.208 (s 0.317) LOW False/False -> False/False; Ups 1.52 (class median); LVD
+     Andromeda XXVII    +1.217 / +1.163 -> +1.278 / +1.224 (s 0.231) LOW False/False -> False/False; Ups 1.52 (class median); LVD
+     Andromeda XXVIII   +0.114 / +0.085 -> +0.175 / +0.147 (s 0.352) LOW False/False -> False/False; Ups 1.52 (class median); LVD
+     Andromeda XXIX     +0.325 / +0.292 -> +0.387 / +0.353 (s 0.204) LOW False/False -> False/False; Ups 1.52 (class median); LVD
+     Cassiopeia II      +1.048 / +0.992 -> +1.110 / +1.054 (s 0.532) LOW False/False -> False/False; Ups 1.52 (class median); LVD
+     Cassiopeia III     -0.189 / -0.230 -> -0.127 / -0.167 (s 0.100) LOW False/True -> False/False; Ups 1.52 (class median); LVD (gate: ln B_rot <= 0)
+     Lacerta I          +0.220 / +0.185 -> +0.282 / +0.247 (s 0.109) LOW False/False -> False/False; Ups 1.52 (class median); LVD (gate: ln B_rot <= 0)
+     LGS 3              +0.325 / +0.304 -> +0.374 / +0.353 (s 0.499) LOW False/False -> False/False; Ups 1.30 (SFH); LVD; gas 3.13e+05
+     Perseus I          -0.050 / -0.079 -> +0.011 / -0.017 (s 0.950) LOW False/False -> False/False; Ups 1.52 (class median); LVD
+  -- M31 dE
+     NGC 147            -0.560 / -0.590 -> -0.164 / -0.196 (s 0.098) LOW True/True -> False/True; Ups 1.17 (SFH); Wheeler sigma 17.73, v 17.05, K 0.5
+     NGC 185            -0.055 / -0.080 -> +0.091 / +0.064 (s 0.103) LOW False/False -> False/False; Ups 1.34 (SFH); Wheeler sigma 23.73, v 10.62, K 0.5; gas 1.62e+05
+     NGC 205            -0.004 / -0.038 -> +0.167 / +0.128 (s 0.166) LOW False/False -> False/False; Ups 1.17 (SFH); LVD; gas 5.47e+05
+  -- LG field
+     Antlia B           +0.283 / +0.249 -> +0.432 / +0.398 (s 0.187) LOW False/False -> False/False; Ups 0.70 (class median); LVD; gas 4.11e+05
+     Aquarius           +0.130 / +0.091 -> +0.208 / +0.172 (s 0.376) LOW False/False -> False/False; Ups 1.13 (SFH); Wheeler sigma 6.24, v 10.47, K 0.5; gas 4.61e+06
+     Cetus              +0.036 / +0.007 -> +0.117 / +0.088 (s 0.133) LOW False/False -> False/False; Ups 1.40 (SFH); LVD (gate: ln B_rot <= 0)
+     IC 1613            -0.537 / -0.577 -> -0.389 / -0.433 (s 0.143) LOW True/True -> True/True; Ups 0.66 (SFH); Wheeler sigma 10.44, v 4.99, K 0.5; gas 8.11e+07
+     Leo A              -0.093 / -0.129 -> -0.041 / -0.064 (s 0.333) LOW False/False -> False/False; Ups 0.44 (SFH); Wheeler sigma 5.46, v 10.93, K 0.5; gas 1.46e+07
+     Leo T              +0.411 / +0.373 -> +0.303 / +0.265 (s 0.158) LOW False/False -> False/False; Ups 0.92 (SFH); LVD (gate: ln B_rot <= 0); gas 5.29e+05
+     NGC 6822           +0.002 / -0.037 -> +0.083 / +0.043 (s 0.092) LOW False/False -> False/False; Ups 0.55 (SFH); Wheeler sigma 22.62, v 9.38, K 0.5; gas 2.67e+08
+     Pegasus dIrr       +0.186 / +0.146 -> +0.506 / +0.465 (s 0.107) LOW False/False -> False/False; Ups 0.70 (SFH); Wheeler sigma 11.36, v 16.25, K 0.5; gas 7.30e+06
+     Phoenix            +0.395 / +0.355 -> +0.504 / +0.463 (s 0.107) LOW False/False -> False/False; Ups 1.12 (SFH); LVD; gas 1.55e+05
+     Sagittarius dIrr   -0.006 / -0.044 -> -0.055 / -0.094 (s 0.148) LOW False/False -> False/False; Ups 0.52 (SFH); LVD; gas 1.47e+07
+     Tucana             +0.112 / +0.069 -> +0.162 / +0.120 (s 0.227) LOW False/False -> False/False; Ups 1.60 (SFH); LVD (gate: ln B_rot <= 0)
+     UGC 4879           -0.079 / -0.114 -> +0.145 / +0.108 (s 0.139) LOW False/False -> False/False; Ups 0.70 (class median); LVD (gate: ln B_rot <= 0); gas 1.02e+06
+     WLM                +0.016 / -0.018 -> +0.098 / +0.063 (s 0.101) LOW False/False -> False/False; Ups 0.47 (SFH); Wheeler sigma 14.69, v 14.79, K 0.5; gas 9.12e+07
+
+  LOW rows (all dSph rows): RB2 canonical ['Crater II', 'NGC 147', 'IC 1613'] alt ['Crater II', 'Cassiopeia III', 'NGC 147', 'IC 1613']
+                          RB36 canonical ['Crater II', 'IC 1613'] alt ['Crater II', 'NGC 147', 'IC 1613']
+
+=== ROW 36 (frozen rule): ROW 36 KEEPS A LOCAL GROUP ROW ===
+  NGC 147: canonical NO LONGER LOW, FRAGILE / alt LOW, FRAGILE
+  IC 1613: canonical LOW, FRAGILE / alt LOW, FRAGILE
+
+run time 30 s

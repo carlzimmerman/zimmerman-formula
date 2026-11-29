@@ -1,0 +1,95 @@
+LCU1   HUD rows 105; SPARC R5 rows 153; HUDs with matched SPARC 101; matched SPARC galaxies (union) 73
+R3 Read+2017 fit: log M200 = 9.735 + 0.705 (log M* - 7), rms 0.168 dex (11 clean rows)
+HUD log M*: median 8.35 [7.51, 8.78]; log M_HI median 8.96; R median 9.0 kpc
+matched SPARC log M*: median 8.89; log M_b median 9.35
+
+== Known answers ==
+KA1 HUD form B can. per row vs hiw1_table max |diff| 2.7e-04; median -0.6466 (HIW1 -0.647): PASS
+KA2 NFW+DM14 V_max at M_vir 1e12/h: 175.9 km/s vs Klypin+2011 173.4 (+0.014): PASS
+KA3 NFW V_max/V200 at c 10: 1.2051 vs 1.2051: PASS
+KA4 DC14 at X -4.1: (alpha, beta, gamma) = (1.028, 3.107, 0.988): PASS
+KA5 SPARC matched form B can. per galaxy vs udp1_table max |diff| 4.9e-05: PASS
+KA6 as frozen (one synthetic R1+NFW HUD set, seed 606): median +0.090  sim-median 95% [-0.080, +0.079]  p_low 0.9887  z +2.2  KS p 0.071  -> NO VERDICT  (n 105): FAIL
+KA6 (A1) 12 synthetic realisations: 11 of 12 FITS, mean p_low 0.477: PASS
+
+== Graded: every model on both samples ==
+  HUD            form B canonical   median -0.647  sim-median 95% [-0.077, +0.079]  p_low 0  z -16.2  KS p 2.5e-48  -> FAILS LOW  (n 105)
+  HUD            form B alt         median -0.686  sim-median 95% [-0.077, +0.079]  p_low 0  z -17.2  KS p 3.5e-53  -> FAILS LOW  (n 105)
+  HUD            MOND 1.2e-10       median -0.699  sim-median 95% [-0.077, +0.079]  p_low 0  z -17.5  KS p 9.9e-55  -> FAILS LOW  (n 105)
+  HUD            Newton             median +0.190  sim-median 95% [-0.077, +0.079]  p_low 1  z +4.8  KS p 2e-08  -> FAILS HIGH  (n 105)
+  HUD            LCDM R1+NFW       median -0.661  sim-median 95% [-0.080, +0.080]  p_low 0  z -16.3  KS p 1.8e-48  -> FAILS LOW  (n 105)
+  HUD            LCDM R1+DC14      median -0.641  sim-median 95% [-0.083, +0.075]  p_low 0  z -15.8  KS p 1.1e-44  -> FAILS LOW  (n 105)
+  HUD            LCDM R2+NFW       median -0.660  sim-median 95% [-0.080, +0.083]  p_low 0  z -15.9  KS p 1e-45  -> FAILS LOW  (n 105)
+  HUD            LCDM R2+DC14      median -0.609  sim-median 95% [-0.080, +0.081]  p_low 0  z -14.9  KS p 5.4e-41  -> FAILS LOW  (n 105)
+  HUD            LCDM R3+NFW       median -0.680  sim-median 95% [-0.079, +0.084]  p_low 0  z -16.4  KS p 4.1e-47  -> FAILS LOW  (n 105)
+  HUD            LCDM R3+DC14      median -0.634  sim-median 95% [-0.079, +0.081]  p_low 0  z -15.4  KS p 2.2e-43  -> FAILS LOW  (n 105)
+  HUD            LCDM R4+NFW       median -0.680  sim-median 95% [-0.074, +0.099]  p_low 0  z -15.8  KS p 2.2e-50  -> FAILS LOW  (n 105)
+  HUD            LCDM R4+DC14      median -0.600  sim-median 95% [-0.069, +0.099]  p_low 0  z -14.3  KS p 7.5e-43  -> FAILS LOW  (n 105)
+  HUD            LCDM R3+coreNFW (rep.) median -0.655  sim-median 95% [-0.079, +0.084]  p_low 0  z -15.8  KS p 2.9e-46  -> FAILS LOW  (n 105)
+  SPARC matched  form B canonical   median +0.003  sim-median 95% [-0.032, +0.033]  p_low 0.5665  z +0.2  KS p 0.61  -> FITS  (n 73)
+  SPARC matched  form B alt         median -0.034  sim-median 95% [-0.032, +0.033]  p_low 0.0204  z -2.0  KS p 0.074  -> NO VERDICT  (n 73)
+  SPARC matched  MOND 1.2e-10       median -0.045  sim-median 95% [-0.032, +0.033]  p_low 0.00275  z -2.7  KS p 0.0093  -> NO VERDICT  (n 73)
+  SPARC matched  Newton             median +0.686  sim-median 95% [-0.032, +0.033]  p_low 1  z +41.4  KS p 2.5e-258  -> FAILS HIGH  (n 73)
+  SPARC matched  LCDM R1+NFW       median -0.013  sim-median 95% [-0.038, +0.039]  p_low 0.2371  z -0.7  KS p 0.26  -> FITS  (n 73)
+  SPARC matched  LCDM R1+DC14      median -0.003  sim-median 95% [-0.041, +0.037]  p_low 0.4854  z -0.0  KS p 0.2  -> FITS  (n 73)
+  SPARC matched  LCDM R2+NFW       median -0.013  sim-median 95% [-0.040, +0.043]  p_low 0.2482  z -0.7  KS p 0.18  -> FITS  (n 73)
+  SPARC matched  LCDM R2+DC14      median +0.035  sim-median 95% [-0.043, +0.041]  p_low 0.9534  z +1.7  KS p 0.055  -> FITS  (n 73)
+  SPARC matched  LCDM R3+NFW       median -0.055  sim-median 95% [-0.041, +0.044]  p_low 0.004  z -2.6  KS p 0.0067  -> NO VERDICT  (n 73)
+  SPARC matched  LCDM R3+DC14      median +0.010  sim-median 95% [-0.043, +0.042]  p_low 0.6945  z +0.5  KS p 0.64  -> FITS  (n 73)
+  SPARC matched  LCDM R4+NFW       median +0.016  sim-median 95% [-0.043, +0.056]  p_low 0.6538  z +0.4  KS p 0.035  -> FITS  (n 73)
+  SPARC matched  LCDM R4+DC14      median +0.031  sim-median 95% [-0.042, +0.046]  p_low 0.9022  z +1.3  KS p 0.0017  -> FITS  (n 73)
+  SPARC matched  LCDM R3+coreNFW (rep.) median -0.041  sim-median 95% [-0.040, +0.043]  p_low 0.0232  z -2.0  KS p 0.057  -> NO VERDICT  (n 73)
+
+WORD [HUD]: LCDM FAILS LOW (R1+NFW FAILS LOW, R1+DC14 FAILS LOW, R2+NFW FAILS LOW, R2+DC14 FAILS LOW, R3+NFW FAILS LOW, R3+DC14 FAILS LOW, R4+NFW FAILS LOW, R4+DC14 FAILS LOW); form B FAILS LOW; MOND FAILS LOW; Newton FAILS HIGH
+WORD [SPARC matched]: LCDM NO VERDICT (R1+NFW FITS, R1+DC14 FITS, R2+NFW FITS, R2+DC14 FITS, R3+NFW NO VERDICT, R3+DC14 FITS, R4+NFW FITS, R4+DC14 FITS); form B NO VERDICT; MOND NO VERDICT; Newton FAILS HIGH
+
+== FRAGILE (primary R1+NFW and form B canonical; one variant at a time) ==
+  HUD            SHMR sigma x0.5                      LCDM -0.666 FAILS LOW
+  HUD            SHMR sigma x2                        LCDM -0.647 FAILS LOW
+  HUD            c scatter 0.16                       LCDM -0.660 FAILS LOW
+  HUD            c norm -0.1                          LCDM -0.607 FAILS LOW
+  HUD            c norm +0.1                          LCDM -0.711 FAILS LOW
+  HUD            HMF -0.8                             LCDM -0.662 FAILS LOW
+  HUD            HMF -1.0                             LCDM -0.660 FAILS LOW
+  HUD            halo x (1 - f_b)                     LCDM -0.593 FAILS LOW
+  HUD            HIW1 favourable corner +0.228 (HUD)  LCDM -0.433 FAILS LOW   | form B can. -0.419 FAILS LOW
+  HUD            R4 sigma_HI 0.15 (R4+NFW)              LCDM -0.720 FAILS LOW
+  HUD            R4 sigma_HI 0.40 (R4+NFW)              LCDM -0.611 FAILS LOW
+  HUD: R1+NFW FAILS LOW (no single flip); form B can. FAILS LOW (no single flip)
+  SPARC matched  SHMR sigma x0.5                      LCDM -0.017 FITS
+  SPARC matched  SHMR sigma x2                        LCDM -0.002 FITS
+  SPARC matched  c scatter 0.16                       LCDM -0.014 FITS
+  SPARC matched  c norm -0.1                          LCDM +0.041 NO VERDICT
+  SPARC matched  c norm +0.1                          LCDM -0.072 NO VERDICT
+  SPARC matched  HMF -0.8                             LCDM -0.014 FITS
+  SPARC matched  HMF -1.0                             LCDM -0.013 FITS
+  SPARC matched  halo x (1 - f_b)                     LCDM +0.046 NO VERDICT
+  SPARC matched  R4 sigma_HI 0.15 (R4+NFW)              LCDM -0.008 FITS
+  SPARC matched  R4 sigma_HI 0.40 (R4+NFW)              LCDM +0.078 NO VERDICT
+  SPARC matched: R1+NFW FITS FRAGILE: c norm -0.1 -> NO VERDICT; c norm +0.1 -> NO VERDICT; halo x (1 - f_b) -> NO VERDICT; form B can. FITS (no single flip)
+
+== What halo the HUDs would need (R1 Moster, NFW, DM14) ==
+  baryons alone >= g_obs (need no halo): 23 of 105
+  median log M_h (R1 median draw) 10.71; needed log M200 at median c: median 9.52 [8.39, 10.16]
+  needed mass deficit: median 1.27 dex below the abundance-matched halo
+  percentile of the needed M_h under R1's P(M_h | M*): median 0.00e+00; rows with percentile 0 in 4000 draws: 75
+  needed c: even c = 1 too massive for 50 rows; above LCDM even at c = 100 for 1 rows ['AGC 219247']
+  needed c at the R1 median halo: reachable for 31 of 105 (c in [1, 100]); median c_need 3.67 vs c_med 11.3; median percentile 2.98e-06
+  PIT tail: 67 of 105 HUDs below LCDM's own 5 % tail (expected 5.2); binomial P(>= 67) = 5.64e-60
+  same for form B canonical: 64 of 105; binomial P = 1.74e-55
+  HUD            LCDM R1+NFW        PIT fractions u<0.05 0.64, u>0.95 0.00, median u 0.023
+  HUD            LCDM R1+DC14       PIT fractions u<0.05 0.59, u>0.95 0.00, median u 0.029
+  HUD            form B canonical   PIT fractions u<0.05 0.61, u>0.95 0.00, median u 0.024
+  SPARC matched  LCDM R1+NFW        PIT fractions u<0.05 0.04, u>0.95 0.03, median u 0.456
+  SPARC matched  LCDM R1+DC14       PIT fractions u<0.05 0.01, u>0.95 0.03, median u 0.500
+  SPARC matched  form B canonical   PIT fractions u<0.05 0.03, u>0.95 0.08, median u 0.511
+
+== CDT1-style matched pair difference (HUD minus median of its matched SPARC rows) ==
+  form B canonical   HUD -0.637  matched SPARC +0.005  difference -0.642  (pairs 101)
+  LCDM R1+NFW        HUD -0.641  matched SPARC -0.010  difference -0.631  (pairs 101)
+  LCDM R1+DC14       HUD -0.592  matched SPARC +0.012  difference -0.605  (pairs 101)
+  LCDM R3+NFW        HUD -0.641  matched SPARC -0.023  difference -0.618  (pairs 101)
+  Newton             HUD +0.175  matched SPARC +0.720  difference -0.544  (pairs 101)
+  MOND 1.2e-10       HUD -0.688  matched SPARC -0.043  difference -0.645  (pairs 101)
+
+runtime 145 s.  Adopts nothing.  kappa = 1/2 FITTED; not theory closed.

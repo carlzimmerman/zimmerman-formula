@@ -1,0 +1,74 @@
+ICD1 MUTATE run: IC 1613 stars as an axisymmetric oblate body (JAM-type) and a vertical-equilibrium disc;
+controls NGC 185, Fornax, NGC 6822. Form B (canonical / alt), Newton, constant-a0 MOND. kappa = 1/2 FITTED; not theory closed.
+TEST lane; relabels nothing. Form B: no external field. Amendments A1 (gas as rings), A2 (KA6) in AMENDMENTS.md.
+KA1 PASS  6.551e-06 (limit 0.01)  {'exp': 1.2683506911415066e-08, 'sersic 1.78': 4.7374864076132894e-07, 'sersic 0.73': 6.550800720206418e-06, 'plummer': 4.1334990763530755e-08}
+KA2 PASS  5.232e-13 (limit 0.005)
+KA3 PASS  0.02112 (limit 0.03)
+KA4 PASS  0.002086 (limit 0.01)
+KA6 FAIL  0.0507 (limit 0.05)
+KA1 gas (frozen Gaussian expansion) FAIL  enclosed-mass error 1.81 (limit 0.03): the HI hole cannot be built from centred Gaussians -> A1 rings
+KA1/KA3 gas rings (A1) PASS  mass 8.9e-16, thin ring disc vs Freeman 0.0145 (limit 0.03)
+KA6 (A2) PASS  JAM vs its own thin-disc expectation 0.01123 (limit 0.03); q 0.02 vs V_c sin i 0.02027 (limit 0.05)
+KA5 PASS  spherical limit Delta_J (can/alt): IC 1613 -0.509/-0.546 (LGJ1 -0.509/-0.547); NGC 185 +0.161/+0.127 (LGJ1 +0.151/+0.117); Fornax +0.057/+0.017 (LGJ1 +0.048/+0.008)  worst/limit 0.35
+     KA4 V_rms (spherical / JAM q=1) Newton [4.61, 4.87, 4.61] / [4.61, 4.87, 4.6]; B [14.42, 15.37, 15.13] / [14.43, 15.37, 15.11]
+     FROZEN known answers FAIL -> under the frozen rule every word is NO VERDICT; with A1 + A2: all PASS
+
+######## MUTATION x1.5
+
+=== IC 1613  (Model A, JAM-type; q 0.45, beta_z 0)
+  B canonical    Delta_J +0.005  s 0.131 (stat 0.126, kU -0.22, kD -1.00)  D+2s +0.266  shape chi2 61.8/3 p 3.78e-14  i 42.2  -> NO VERDICT
+  B alt          Delta_J -0.032  s 0.131 (stat 0.126, kU -0.22, kD -1.00)  D+2s +0.229  shape chi2 61.9/3 p 3.7e-14  i 42.2  -> NO VERDICT
+  Newton         Delta_J +0.719  s 0.136 (stat 0.122, kU -0.39, kD -1.00)  D+2s +0.991  shape chi2 58.5/3 p 1.94e-13  i 42.2  -> FAILS HIGH
+  MOND 1.2e-10   Delta_J -0.044  s 0.131 (stat 0.126, kU -0.22, kD -1.00)  D+2s +0.218  shape chi2 61.9/3 p 3.68e-14  i 42.2  -> NO VERDICT
+
+=== NGC 185  (Model A, JAM-type; q 0.45, beta_z 0)
+  B canonical    Delta_J +0.337  s 0.099 (stat 0.040, kU -0.59, kD -1.00)  D+2s +0.535  shape chi2 46.8/14 p 1.05e-05  i 44.5  -> FAILS HIGH
+  B alt          Delta_J +0.303  s 0.098 (stat 0.041, kU -0.58, kD -1.00)  D+2s +0.499  shape chi2 48.6/14 p 5.25e-06  i 44.5  -> FAILS HIGH
+  Newton         Delta_J +0.808  s 0.156 (stat 0.037, kU -1.00, kD -1.00)  D+2s +1.119  shape chi2 41.2/14 p 8.83e-05  i 44.5  -> FAILS HIGH
+  MOND 1.2e-10   Delta_J +0.292  s 0.098 (stat 0.041, kU -0.58, kD -1.00)  D+2s +0.488  shape chi2 49.1/14 p 4.25e-06  i 44.5  -> FAILS HIGH
+
+=== Fornax  (Model A, JAM-type; q 0.45, beta_z 0)
+  B canonical    Delta_J +0.339  s 0.099 (stat 0.061, kU -0.52, kD -1.00)  D+2s +0.538  shape chi2 116.4/8 p 4.39e-22  i 52.1  -> FAILS HIGH
+  B alt          Delta_J +0.300  s 0.099 (stat 0.061, kU -0.52, kD -1.00)  D+2s +0.498  shape chi2 117.4/8 p 2.7e-22  i 52.1  -> FAILS HIGH
+  Newton         Delta_J +1.396  s 0.154 (stat 0.033, kU -1.00, kD -1.00)  D+2s +1.704  shape chi2 37.7/8 p 3.44e-06  i 52.1  -> FAILS HIGH
+  MOND 1.2e-10   Delta_J +0.287  s 0.099 (stat 0.061, kU -0.52, kD -1.00)  D+2s +0.486  shape chi2 117.7/8 p 2.34e-22  i 52.1  -> FAILS HIGH
+
+=== NGC 6822  (Model A, JAM-type; q 0.45, beta_z 0)
+  B canonical    Delta_J +0.466  s 0.090 (stat 0.083, kU -0.23, kD -1.00)  D+2s +0.646  shape chi2 30.3/4 p 1.17e-06  i 51.0  -> FAILS HIGH
+  B alt          Delta_J +0.429  s 0.090 (stat 0.083, kU -0.23, kD -1.00)  D+2s +0.609  shape chi2 30.3/4 p 1.17e-06  i 51.0  -> FAILS HIGH
+  Newton         Delta_J +1.221  s 0.103 (stat 0.082, kU -0.41, kD -1.00)  D+2s +1.427  shape chi2 29.9/4 p 1.42e-06  i 51.0  -> FAILS HIGH
+  MOND 1.2e-10   Delta_J +0.417  s 0.090 (stat 0.083, kU -0.23, kD -1.00)  D+2s +0.597  shape chi2 30.3/4 p 1.17e-06  i 51.0  -> FAILS HIGH
+
+######## MUTATION newton_in_B
+
+=== IC 1613  (Model A, JAM-type; q 0.45, beta_z 0)
+  B canonical    Delta_J +0.367  s 0.136 (stat 0.122, kU -0.39, kD -1.00)  D+2s +0.639  shape chi2 26.0/3 p 2.24e-06  i 42.2  -> FAILS HIGH
+  B alt          Delta_J +0.367  s 0.136 (stat 0.122, kU -0.39, kD -1.00)  D+2s +0.639  shape chi2 26.0/3 p 2.24e-06  i 42.2  -> FAILS HIGH
+  Newton         Delta_J +0.367  s 0.136 (stat 0.122, kU -0.39, kD -1.00)  D+2s +0.639  shape chi2 26.0/3 p 2.24e-06  i 42.2  -> FAILS HIGH
+  MOND 1.2e-10   Delta_J -0.396  s 0.131 (stat 0.126, kU -0.22, kD -1.00)  D+2s -0.134  shape chi2 27.5/3 p 1.07e-06  i 42.2  -> STILL FAILS LOW
+
+=== NGC 185  (Model A, JAM-type; q 0.45, beta_z 0)
+  B canonical    Delta_J +0.455  s 0.156 (stat 0.037, kU -1.00, kD -1.00)  D+2s +0.767  shape chi2 18.3/14 p 0.146  i 44.5  -> FAILS HIGH
+  B alt          Delta_J +0.455  s 0.156 (stat 0.037, kU -1.00, kD -1.00)  D+2s +0.767  shape chi2 18.3/14 p 0.146  i 44.5  -> FAILS HIGH
+  Newton         Delta_J +0.455  s 0.156 (stat 0.037, kU -1.00, kD -1.00)  D+2s +0.767  shape chi2 18.3/14 p 0.146  i 44.5  -> FAILS HIGH
+  MOND 1.2e-10   Delta_J -0.060  s 0.098 (stat 0.041, kU -0.58, kD -1.00)  D+2s +0.136  shape chi2 21.8/14 p 0.0582  i 44.5  -> PASSES
+
+=== Fornax  (Model A, JAM-type; q 0.45, beta_z 0)
+  B canonical    Delta_J +1.044  s 0.154 (stat 0.033, kU -1.00, kD -1.00)  D+2s +1.352  shape chi2 16.8/8 p 0.019  i 52.1  -> FAILS HIGH
+  B alt          Delta_J +1.044  s 0.154 (stat 0.033, kU -1.00, kD -1.00)  D+2s +1.352  shape chi2 16.8/8 p 0.019  i 52.1  -> FAILS HIGH
+  Newton         Delta_J +1.044  s 0.154 (stat 0.033, kU -1.00, kD -1.00)  D+2s +1.352  shape chi2 16.8/8 p 0.019  i 52.1  -> FAILS HIGH
+  MOND 1.2e-10   Delta_J -0.065  s 0.099 (stat 0.061, kU -0.52, kD -1.00)  D+2s +0.134  shape chi2 52.3/8 p 5.1e-09  i 52.1  -> NO VERDICT
+
+=== NGC 6822  (Model A, JAM-type; q 0.45, beta_z 0)
+  B canonical    Delta_J +0.869  s 0.103 (stat 0.082, kU -0.41, kD -1.00)  D+2s +1.075  shape chi2 13.3/4 p 0.00402  i 51.0  -> FAILS HIGH
+  B alt          Delta_J +0.869  s 0.103 (stat 0.082, kU -0.41, kD -1.00)  D+2s +1.075  shape chi2 13.3/4 p 0.00402  i 51.0  -> FAILS HIGH
+  Newton         Delta_J +0.869  s 0.103 (stat 0.082, kU -0.41, kD -1.00)  D+2s +1.075  shape chi2 13.3/4 p 0.00402  i 51.0  -> FAILS HIGH
+  MOND 1.2e-10   Delta_J +0.065  s 0.090 (stat 0.083, kU -0.23, kD -1.00)  D+2s +0.245  shape chi2 13.5/4 p 0.0037  i 51.0  -> PASSES
+
+######## MUTATION rotate IC 1613's fields by 90 deg on the sky
+  q 0.45           [canonical] Delta_J -0.3474 -> rotated -0.3380 (change +0.0094); pred [14.4, 16.6, 17.7] -> [14.4, 16.7, 17.1]
+  q 0.45           [alt] Delta_J -0.3844 -> rotated -0.3749 (change +0.0094); pred [15.0, 17.4, 18.5] -> [15.0, 17.5, 17.8]
+  spherical limit  [canonical] Delta_J -0.3182 -> rotated -0.3182 (change +0.0000); pred [14.2, 16.4, 16.5] -> [14.2, 16.4, 16.5]
+  spherical limit  [alt] Delta_J -0.3550 -> rotated -0.3550 (change +0.0000); pred [14.9, 17.1, 17.3] -> [14.9, 17.1, 17.3]
+
+runtime 57 s
