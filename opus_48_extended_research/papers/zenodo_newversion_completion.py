@@ -31,7 +31,7 @@ NB = "nbody_2026"
 BASE = "https://zenodo.org/api"
 
 STEM = "THE_COMPLETION"
-RID = 21895046   # v9 record (PUBLISHED 2026-08-11, DOI 10.5281/zenodo.21895046, 71 files); v8 21879302;
+RID = 24521154   # v10 errata record (PUBLISHED 2026-11-25, DOI 10.5281/zenodo.24521154, 76 files); v9 21895046 record (PUBLISHED 2026-08-11, DOI 10.5281/zenodo.21895046, 71 files); v8 21879302;
                  # v7 21877698; v6 21874520;
                  # v3 21865827, v2 21865154, v1 21863522 (concept 21863521). Bump after each publish.
 META_PATH = f"{PAP}/{STEM}.zenodo.json"
