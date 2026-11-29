@@ -1,0 +1,235 @@
+THEORY COMPLETION: CORRECTED STARTING POINT AND EXECUTED CHECKS
+29 November 2026. Initial checkpoint 8344dd7e3e.
+
+Subsequent results on the same date. The controlled survey reanalysis is in
+OBSERVED_SHEAR.txt. The local field, transport and sharp-junction calculations
+are in rule6/RESULT.txt. The minimum baryon redistribution in an all-baryon
+standing halo is in rule6/DIFFUSE_BUDGET.txt. KAPPA_ORIGINS.txt checks the
+original horizon argument and an independently normalized action. The shared
+current, thermal charge sign and missing production input for 5.41 are in
+ABUNDANCE_ORIGINS.txt.
+
+TARGET
+
+The user requires all three: establish the status of the existing claims;
+construct a consistent theory with the required observational behaviour; and
+derive both kappa and the cold/baryon abundance. The present work completes
+specific audits and reductions. It does not complete that target.
+
+The candidate relation is a0=kappa*c*sqrt(G*rho_DE), with the record's galaxy
+law g^2/(a0+g)=g_N. The target kappa=1/2 and fitted abundance near 5.41 must be
+selected by independent dynamics or boundary physics, not inserted and then
+recovered algebraically. In particular 5.41 is a rounded, model-dependent
+inference; reproducing it should ultimately mean reproducing the measured
+spectra and their uncertainty, not proving a chosen decimal identity.
+
+The programme also needs a common action, field equations, physical initial
+conditions, stable solutions, and their galaxy/cosmological predictions.
+A finite catalogue of failed constructions does not prove that all actions
+fail. A positive equilibrium alone does not establish its formation or select
+its mass. Correctly scoped negative results remain part of the target.
+
+ROUTE 1: AUDIT THE SUPPLY OBSTRUCTION
+
+Claim audited: GAS1 proves that differential retention cannot increase the
+available cold material beyond 59.5 times the retained baryons.
+Verdict: incomplete; the citation does not establish this implication.
+
+Let B0 be baryon mass in a specified initial reservoir, R0 its initial cold/
+baryon ratio, and Fb,Fc in (0,1] the final retained fractions in a stated
+inventory. Then Mb=Fb*B0, Mc=Fc*R0*B0, and exactly
+
+    Mc/Mb = R0*Fc/Fb.
+
+At R0=5.41, a supply of 59.5 corresponds to Fb/Fc=0.0909244. Nothing in
+conservation alone enforces this ratio. For example Fb=0.05,Fc=1 supplies
+108.2 per retained baryon. This is an accounting counterexample, not an
+observationally acceptable galaxy or solution of the field equations.
+
+GAS1 instead varies additional gas inside the aperture, changes the baryon
+force, and finds that enough such gas would spoil its lensing prediction.
+Initial patch baryons outside the aperture need not have that force or column.
+Thus GAS1 cannot exclude the preceding accounting possibility. NOGO1's C2
+remains a conditional theorem when its H6 supply maximum is assumed.
+
+The recorded radius also changes if the patch mass changes. Under the source
+model's fixed-overdensity turnaround prescription, write S0 for original
+supply, x0 for original radius in units of r_M, S for a new supply. Its scaling
+is x=x0*(S/S0)^(1/3). The law's excess is
+
+    X(x) = (sqrt(1+4*x^2)-1)/2,   X*(X+1)=x^2.
+
+Requiring X(x)=S and setting t=S^(1/3)>0 gives
+
+    t^4+t = x0^2/S0^(2/3).
+
+The left side has derivative 4*t^3+1>0, starts at zero and tends to infinity,
+so the positive root exists and is unique. Applying this conditional scaling
+to the TDK1 rows gives required supply ranges of approximately 99.22–458.25
+(canonical) and 114.47–528.30 (alternate). The corresponding Fb/Fc upper bounds
+are 1.18–5.45% and 1.02–4.73%. The script checks all 24 recorded cells; the two
+caustic choices duplicate the same 12 outer-radius cases. It checks the root
+by substitution into the original mass equation, not only the quartic.
+
+What remains: predict these fractions and the associated currents, satisfy
+observations, and avoid allocating one reservoir's charge to several galaxies.
+The inherited turnaround prescription is itself a modelling assumption.
+The edge/junction and energy-outlet obstructions are independent of this
+accounting correction. More supply alone does not solve them.
+
+Sources: combined_route/RESULT.md:9 under research_closure_2026_11_12;
+GAS1 RESULT.md:82 and :208 under hy4_preview_push/HY4-1_GAS1_hot_gas_census;
+NOGO1 THEOREM.md:H6 under closure_2026_11_24;
+TDK1 tdk1_numbers.json:T3; SRH1 srh1_lens.py:55; FRZ1 frz1_hm.py:47.
+
+ROUTE 2: AUDIT THE ONE-LENGTH CLAIM
+
+Claim audited: kJ=mu_K exactly at every density for the specified quadratic
+clock action. Verdict: refuted as an exact identity; valid at leading cold order.
+
+Use c=1, K=4*pi*G, mu>0, Q>1, and L=mu^2*(Q-1)^2/(2*K). With the lane's
+definitions N=L_Q, rho=Q*L_Q-L, cs^2=L_Q/(Q*L_QQ), kJ^2=K*rho/cs^2:
+
+    N = mu^2*(Q-1)/K,
+    rho = mu^2*(Q^2-1)/(2*K),
+    cs^2 = (Q-1)/Q,
+    kJ^2/mu^2 = Q*(Q+1)/2.
+
+For Q=1+delta this is 1+3*delta/2+delta^2/2. At Q=1 the unsimplified
+K*rho/cs^2 is 0/0. As Q->1, kJ^2/mu^2 tends to 1 and kJ^2 tends to mu^2.
+At delta=10^-6, kJ/mu-1 is about 7.5*10^-7.
+Thus exact density independence is false, while the cold approximation is
+accurate for small delta. This Newtonian Jeans diagnostic is not a fully
+relativistic dispersion relation at arbitrarily large Q.
+
+Dependency issue: FLH1 checks the limit, then prints an arbitrary-density
+conclusion. JCL1 repeats it. The Lean theorem correctly states the variable
+expression; no machine proof establishes the stronger prose. The independent
+BBN stiff-energy lower bound and galaxy hydrostatic upper bound remain and
+can exclude the constant-mu member without the false exact statement.
+
+Sources: FLH1 flh1_derive.py:34–46 and FLH1.lean:39;
+JCL1 JOINT_CLOSURE_STATEMENT.md:75; NOGO1 v1.2 tex:264,384;
+KD1 kd1.py:136; FLH1 flh1_numbers.py:80.
+
+ROUTE 3: TEST WHETHER THE EXISTING EQUATIONS SELECT THE TWO CONSTANTS
+
+Claim audited: the local self-gravitating half and homogeneous conservation
+derive cosmic kappa=1/2 and R=5.41. Verdict: those premises do not determine
+either number. This does not exclude a new equation that could select them.
+
+For fixed positive G,c,rho_DE,Mb and arbitrary q>0, define
+
+    a0=q*c*sqrt(G*rho_DE),   V^2=sqrt(G*Mb*a0),
+    Phi=V^2*ln(r/r0),   rho=V^2/(4*pi*G*r^2),   p=rho*V^2/2.
+
+For r>0 these solve the cited exterior logarithmic Poisson/hydrostatic
+reduction and give sigma^2/V^2=1/2 for every q. Choosing q=1 gives cosmic
+kappa=1 while leaving that local half intact. GF2's dispersion ratio is not
+the cosmological acceleration normalization without another physical equation.
+This exterior reduction is not a constructed global galaxy/cosmology solution.
+
+Independently, the homogeneous action at P=0 conserves
+
+    C=a^3*mu^2*(Q-1)/K.
+
+With B=a^3*rho_b>0 and arbitrary R>0, choose C=R*B. Then
+
+    Q=1+K*R*B/(mu^2*a^3),
+    rho_K=R*B/a^3 + K*(R*B)^2/(2*mu^2*a^6).
+
+The dust coefficient divided by the baryon coefficient is R, unrestricted
+by charge conservation. Friedmann's equation supplies an expansion for each
+positive choice, not a unique R. Requiring bounded Q as a->0 in this unchanged
+finite-mu theory selects C=0, not 5.41. Observations can select allowed values;
+that is inference, not the requested microscopic prediction.
+
+Seven symbolic residuals vanish for the two reductions, and the Jacobian of
+(q,R) to the two resulting coefficients has determinant one. This is a
+structural counterfamily to the proposed derivation, not a scan failing to
+find one. Both coefficients affect physics; the q freedom changes the force
+at fixed Mb and cannot be removed by a gauge relabelling.
+
+A useful sharpened target for kappa: in the existing potential, with physically
+normalised p=K*|P| and K=4*pi*G,
+
+    W(p)=a0^2/K * [-p/a0-ln(1-p/a0)],
+    W''(0+)=1/K,   W'''(0+)=2/(K*a0).
+
+An independent microscopic calculation establishing
+
+    c*sqrt(G*rho_DE)*W'''(0+) = 4*W''(0+)
+
+would select kappa=1/2. Evaluating W after inserting a0=target merely returns
+the target and is not that calculation. Selecting R separately needs a common
+production mechanism or physically justified boundary condition fixing C/B,
+including its sensitivity to arbitrary initial charge.
+
+Sources: deepseek_push/GF2_closure_half/README.md:13,60;
+qwen_claude_field_theory/papers_2026/PAPER70_field_equations_closure_2026.tex:54;
+closure_2026_11_07/F1A_primary_cmb_audit/RESULT.md:22;
+research_closure_2026_11_12/combined_route/DERIVATION.md:5.
+
+ROUTE 4: INDEPENDENT CHECK OF THE NEAREST KINETIC-FRAME OBSTRUCTION
+
+The smooth acceleration-key example is not rescued merely by restoring the
+omitted advection term. On an isotropic rest background let Y=a_mu*a^mu=0,
+q0=Q0-1 and key coefficient M(Y). Its quadratic acceleration contribution is
+M'(0)*q0^2*|delta a|^2. Convective acceleration enters at higher perturbative
+order. Define R_key=-M'(0)*q0^2 (distinct from the abundance R above) and
+C=c14+2*(1-R_key) in the lane's normalisation.
+
+For the unrestricted independent unit vector, eliminate the transverse metric
+shift about the homogeneous background. For a wave along x and transverse
+covariant tilt V, the principal action has a positive overall factor times
+
+    C*(d_t V)^2 - [c1+c13^2/(2*(1-c13))]*(d_x V)^2,
+    c13=c1+c3 != 1.
+
+Thus C<0 gives a negative transverse kinetic direction, assuming ordinary
+positive Einstein-Hilbert normalisation and an effective-theory wavelength
+range where this local calculation applies. A scalar clock cannot mix with
+this transverse helicity on the isotropic background. This independently
+supports the smooth key's instability under these specified hypotheses.
+The standard vector-sector reduction is also described in Appendix A of
+Oost, Mukohyama and Wang: https://arxiv.org/pdf/1802.04303#page=7.
+
+Narrower claims must be retained elsewhere. The repository's scalar
+2*C/(2-C) comes from its Newtonian constraint reduction. At C=2 the original
+constraint imposes a condition on the time derivative; the pole from dividing
+by (2-C) does not itself compute a nonlinear strong-coupling scale. A key
+flat at the origin has M'(0)=0 and evades the smooth-origin sign argument.
+Its slope elsewhere is constrained, but the charge density at which a real
+solution crosses that slope, its cutoff, and the coupled frame/dust evolution
+have not been established. The reduced frozen AEK1 run still failed on its own
+criteria. No healthy completion of the flat-key continuation is shown here.
+
+Sources: closure_2026_11_28/AEK1_aether_kinetic_law_frame/aek1_derive.py:81;
+aek1_numbers.py:359; RESULT.md:196–208. The new symbolic script verifies the
+stated quadratic reduction, not every premise of the full covariant theory.
+
+RESEARCH STATE AND CONTINUATION
+
+Current outcome: two overstated no-go premises identified; two normalisations
+shown unconstrained by their cited equations; one restricted vector instability
+independently supported. Full theory goal remains OPEN.
+
+Next discriminating work, rather than another catalogue of numerically chosen
+switches:
+1. Establish a full action and constrained perturbation system for a surviving
+   flat-origin or genuinely different mechanism; test whether the transition
+   is dynamically reachable in its healthy domain, with the actual charge.
+2. Produce charge transport and an energy balance that account for the required
+   retained fractions without assuming the final halo or reusing a reservoir.
+3. Supply an independent microscopic cubic response and an abundance-selection
+   law. These are two obligations; a local virial half meets neither by itself.
+4. Derive that candidate's cosmological/galactic observables and compare at the
+   observation/likelihood level, with each rival's fitted and inherited inputs
+   displayed. Do not use a successful LCDM template as a substitute for those
+   equations, and do not discard robust data constraints merely for using a
+   conventional reduction.
+
+Evidence provenance: independent subagent derivations followed by coordinator
+source checks and reruns; agreement of agents is not a proof certificate.
+Computational contracts, outputs and input hashes accompany this file.
+No historical result, paper, sealed prediction, or published record was edited.

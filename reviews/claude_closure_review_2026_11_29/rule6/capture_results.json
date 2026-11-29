@@ -1,0 +1,100 @@
+{
+  "status": "Post-adoption diagnostic, separate from the frozen CSD1 and BJ1 grades",
+  "revision_audited": "4853c8f52041fa82b45ca4b7c584d6e29f2e6aef",
+  "input_sha256": {
+    "fable52_push/FLD1_fold_reach/fld1_shells.py": "995e4289b5bc1084c63ecb689e7ca89d35c16d95aa41cf3e2e24459cb67f9d83",
+    "fable52_push/COL1_clock_collapse/col1_lib.py": "fea783d51ae30dd323851e58ba3d46668f4cb2e14457fb784358029619f12495",
+    "closure_2026_11_06/KD1_unpinned_kq_dust/kd1.json": "d522d4c52d3a833bbae496859345d00aafc8221a08f453a3f99cb5a915cbe48d",
+    "closure_2026_11_14/CSD1_charge_delivery_at_the_caustic/csd1_shells.py": "8ab5ecca9611ff6547d4d208ec09ac347911c8a30785547540503ad0a43bb062",
+    "closure_2026_11_14/CSD1_charge_delivery_at_the_caustic/runs/csd1_canonical_M9_N2400.json": "fd44cf66403419db71cba275c93f6fb094e73f698860e0b2b7b9e08bca13c335",
+    "closure_2026_11_14/CSD1_charge_delivery_at_the_caustic/runs/csd1_canonical_M9_N2400_A11.3.json": "11fc3144b5697bea3ac448d87c2d8f274ccc15ad706571a53008d5636b757bed",
+    "closure_2026_11_14/CSD1_charge_delivery_at_the_caustic/runs/csd1_alt_M9_N2400.json": "02090592ee14e388a2ccd512db73f4c5c919a3ab0b371123e730628e4d64a3b5",
+    "closure_2026_11_14/CSD1_charge_delivery_at_the_caustic/runs/csd1_alt_M9_N2400_A11.3.json": "98fc505ff4c21bafe6570b5593474ea229e8bda26ff22618948950d7e5360ced"
+  },
+  "log10_baryon_mass_solar": 9,
+  "initial_redshift": 10,
+  "final_redshift": 0,
+  "flow": "CSD1 S-cos growing-mode perturbation A=11.3, law on, mu_K=0",
+  "geometry": "Adopted isolated-seed FLD1 clock boundary from CSD1 outputs at N=2400, both footings separate.",
+  "normalization": "Every fraction uses the final law charge at the adopted boundary in that footing.",
+  "ceiling_proof": [
+    "A shell encountering any surface bounded by Rmax must attain a radius at most Rmax.",
+    "Sum each such shell once even if its closest approach occurred before the caustic formed.",
+    "Radial drift is linear in a timestep; an inward step reflecting at the wall also visits that wall."
+  ],
+  "assumptions_and_limits": [
+    "The contact statistic uses end-of-step positions and linear interpolation of the recorded R3; it can miss a contact between steps. The geometric ceiling instead uses the whole-step minimum and the specified radius cap.",
+    "The ceiling bounds charge retained from fixed trajectories. Conversion feedback, a modified orbit, new charge sources, mergers and forces besides those in this spherical law-on shell model are outside it.",
+    "The reflection count tracks hits of the numerical inner wall. Rule 6 imposes a spatial layout and does not require each captured shell to have hit that wall three times.",
+    "Shell dynamics holds Lagrangian enclosed charge fixed after shell crossing. A target radius taken from different self-consistent dynamics is a different test.",
+    "The canonical ladder varies flow resolution only. All cases use the same N=2400 tabulated boundary per footing. The alt flow was run at N=2400 only. No continuum error estimate is claimed."
+  ],
+  "runs": [
+    {
+      "footing": "canonical",
+      "shells": 1200,
+      "integration_steps": 140046,
+      "original_CSD1_reproduction": null,
+      "target_charge_in_baryon_masses": 19.476141424176408,
+      "final_adopted_R3_kpc": 24.39798860692601,
+      "maximum_tabulated_adopted_R3_kpc": 24.39798860692601,
+      "final_charge_inside_adopted_R3_fraction": 0.043542752251903794,
+      "ever_inside_interpolated_R3_at_step_end_fraction": 0.08119250640794205,
+      "total_third_reflection_charge_anywhere_fraction": 0.02864583111092313,
+      "all_time_geometric_ceiling_fraction": 0.1909562330093387,
+      "ceiling_at_1_25_times_max_R3_fraction": 0.3726619898812248,
+      "minimum_radius_ever_approached_by_enough_distinct_mass_kpc": 42.44837531849933
+    },
+    {
+      "footing": "canonical",
+      "shells": 2400,
+      "integration_steps": 149001,
+      "original_CSD1_reproduction": {
+        "step_count_agrees": true,
+        "max_relative_difference_nonzero_fixed_radius_final_reads": 0.0
+      },
+      "target_charge_in_baryon_masses": 19.476141424176408,
+      "final_adopted_R3_kpc": 24.39798860692601,
+      "maximum_tabulated_adopted_R3_kpc": 24.39798860692601,
+      "final_charge_inside_adopted_R3_fraction": 0.044130741031185014,
+      "ever_inside_interpolated_R3_at_step_end_fraction": 0.08145236824630832,
+      "total_third_reflection_charge_anywhere_fraction": 0.028749996501675194,
+      "all_time_geometric_ceiling_fraction": 0.19001665375392268,
+      "ceiling_at_1_25_times_max_R3_fraction": 0.3736173208023419,
+      "minimum_radius_ever_approached_by_enough_distinct_mass_kpc": 42.36884404287102
+    },
+    {
+      "footing": "canonical",
+      "shells": 4800,
+      "integration_steps": 156030,
+      "original_CSD1_reproduction": null,
+      "target_charge_in_baryon_masses": 19.476141424176408,
+      "final_adopted_R3_kpc": 24.39798860692601,
+      "maximum_tabulated_adopted_R3_kpc": 24.39798860692601,
+      "final_charge_inside_adopted_R3_fraction": 0.04456402083904102,
+      "ever_inside_interpolated_R3_at_step_end_fraction": 0.08190008904024025,
+      "total_third_reflection_charge_anywhere_fraction": 0.02891430086766849,
+      "all_time_geometric_ceiling_fraction": 0.19102739984611913,
+      "ceiling_at_1_25_times_max_R3_fraction": 0.37264508553603853,
+      "minimum_radius_ever_approached_by_enough_distinct_mass_kpc": 42.384010027410746
+    },
+    {
+      "footing": "alt",
+      "shells": 2400,
+      "integration_steps": 150088,
+      "original_CSD1_reproduction": {
+        "step_count_agrees": true,
+        "max_relative_difference_nonzero_fixed_radius_final_reads": 0.0
+      },
+      "target_charge_in_baryon_masses": 21.459072878049522,
+      "final_adopted_R3_kpc": 24.398179728323445,
+      "maximum_tabulated_adopted_R3_kpc": 24.398179728323445,
+      "final_charge_inside_adopted_R3_fraction": 0.040052827927912794,
+      "ever_inside_interpolated_R3_at_step_end_fraction": 0.07392574005011633,
+      "total_third_reflection_charge_anywhere_fraction": 0.026093345271405662,
+      "all_time_geometric_ceiling_fraction": 0.17245811328809582,
+      "ceiling_at_1_25_times_max_R3_fraction": 0.33909311086368393,
+      "minimum_radius_ever_approached_by_enough_distinct_mass_kpc": 43.82135585112434
+    }
+  ]
+}

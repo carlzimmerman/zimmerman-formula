@@ -1,0 +1,223 @@
+WHAT ΛCDM ASSUMES, AND WHERE IT ENTERS THIS PROJECT
+29 November 2026. Companion to REVIEW.txt. Paths below are relative to the project.
+
+The new matched lensing fits and the provenance of the intermediate group
+assumption are in OBSERVED_SHEAR.txt. The project introduced that profile
+independently of the six base ΛCDM parameters. Its effect can now be measured
+while holding the cosmology and survey inputs fixed.
+
+1. What is in the baseline cosmology
+
+Planck's base ΛCDM assumes general relativity, statistical homogeneity and
+isotropy on large scales, and a spatially flat background. A cosmological
+constant contributes uniform, time-independent energy density with w = −1.
+A separate stable cold component gravitates and has negligible pressure and
+free streaming on the structure scales of interest. The cosmological
+description does not identify the microscopic carrier of that component.
+
+The baseline uses Gaussian, adiabatic initial scalar fluctuations with a
+power-law spectrum, standard photon–baryon and recombination physics, and
+a specified radiation and neutrino sector. Planck's baseline approximated
+the neutrinos by one 0.06 eV mass and two massless states. The six varied
+parameters describe the baryon and cold densities, acoustic angular scale,
+optical depth to reionization, and primordial scalar amplitude and tilt.
+Flat priors were assigned in the sampling variables. Broad agreement across
+several data sets and extensions is an empirical result of those analyses.
+
+Primary sources. Planck 2018 overview and parameters, especially sections 4
+and 2 respectively.
+https://arxiv.org/abs/1807.06205
+https://doi.org/10.1051/0004-6361/201833910
+
+2. What was fitted to the CMB
+
+Telescopes measure the temperature and polarization sky. The acoustic spectra
+are data products with foreground, instrument and covariance modelling.
+The project infers a cold-to-baryon ratio by computing spectra in a model and
+fitting them. The project's own fits report 5.410 and 5.412. With a different
+fixed background and fixed spectral assumptions, the same project obtained
+5.83 and a worse fit. Even Planck's rounded headline numbers 0.120/0.0224 give
+about 5.36. The exact decimal 5.41 is specific to a fit. Its uncertainty cannot
+be obtained by dividing rounded errors and ignoring the parameter covariance.
+
+There is evidence that survives changes of assumptions. In the project's
+CMB sensitivity runs, freeing the effective relativistic species and helium
+fraction moved the fitted ratio to 5.290/5.295. Removing lensing from the
+theory gave 5.511/5.495 and worsened the fit. The peak-height problem for the
+baryons-only examples survived both changes. The alternative's native coupled
+perturbations were missing from the main fit. A cosmological field can in
+principle source nearly pressureless perturbations. Its equations must predict
+their timing and scale dependence to use those spectra as a test.
+
+Sources. closure_2026_11_07/F1A_primary_cmb_audit/RESULT.md lines 16–39.
+closure_2026_11_07/CMB3_cmb_assumption_audit/RESULT.md lines 43–123.
+https://arxiv.org/abs/1807.06209
+
+3. What entered the acceleration scale and the third-caustic rule
+
+Under flat GR with a cosmological constant, mass density
+rho_DE = 3 H0² Omega_Lambda/(8 pi G). The proposed law then implies
+
+    a0 = kappa c H0 sqrt(3 Omega_Lambda/(8 pi)).
+
+This is an independent test of kappa only when the galaxy acceleration and
+the cosmological density have independent observational determinations with
+their model assumptions identified. Inferring rho_DE from a0 at kappa=1/2
+and substituting it back makes agreement an identity.
+
+The junction code uses H0=67.4 km/s/Mpc, Omega_Lambda=0.6847, a flat
+matter-plus-Lambda expansion and constant a0. For the SAME background its two
+a0 values imply kappa about 0.5000 and 0.6043. The second acceleration is the
+project's alternate calibration; claiming that both independently recover 1/2
+would mix conventions. The project's TDK1 amendment already identified the
+problem. Inferring rho_DE backwards from the alternate a0 originally gave
+Omega_DE=1.0000. Using the separate cosmological fit gave about 0.6845. The
+tidal-key verdict survived that correction.
+
+In the implementation v*(z)=a0/[10(1+X)H(z)], X=5.41. Substitution of the
+canonical a0 above gives v*(0)=kappa c sqrt(3 Omega_Lambda/(8 pi))/[10(1+X)].
+H0 cancels here only when the same H0 calibrates both expressions. In this
+case the number 668.5 km/s carries the fitted kappa, abundance and assumed
+background. Equating the two characteristic speeds locates their intersection.
+A physical transition at that speed needs another argument.
+
+Sources. closure_2026_11_14/FWN1R_blind_split_f_ceiling/fwn1r_lib.py lines 44–48.
+closure_2026_11_24/TDK1_tidal_keyed_stiffness/AMENDMENTS.md lines 13–20.
+closure_2026_11_13/CJ1_candidate_completion/COMPLETED_FORM.md lines 27–47.
+
+4. What entered the galaxy and structure calculations
+
+NFW halo profiles were calibrated in collisionless hierarchical simulations.
+The project's FRZ1 power calculation additionally specifies a mass-dependent
+concentration, its redshift dependence, a halo mass function and bias, a
+turnaround overdensity and baryon retention. These are modelling choices beyond
+the six base cosmological parameters. A different galaxy can have different
+baryonic physics in the same cosmology. A new theory adopting the same outer
+profile inherits a physical assumption of its own.
+
+The October growth simulations used a ΛCDM-type initial spectrum and a
+ΛCDM-equivalent control. Compensating the charge within a turnaround sphere
+brought one power ratio at k=1 from 1.120 to 1.004. That conditional result
+favoured form B. The input spectrum, mass redistribution and catchment were
+doing part of the work. Later native-input runs must be judged on their own
+inputs. The October 18 canonical statement records subsequent runs.
+
+The MUSE-DARK example shows a different dependence. Changing how baryon masses
+were inferred changed the fitted redshift trend from +0.570 dex with
+halo-fitted masses to −0.115 dex with stellar-population masses plus gas,
+and +0.036 dex with stellar masses alone. Stellar-population and gas estimates
+also require modelling. In that analysis the sign of the trend could not be
+assigned to the gravity law.
+
+Sources. closure_2026_11_10/FRZ1_forest_redistribution_at_z/frz1_hm.py lines 40–83.
+campaign_fresh_gravity/AUDIT_data_and_assumptions_2026-10-08/README.md lines 23–43.
+campaign_fresh_gravity/THEORY_CANONICAL_2026-10-18.md dated notes of October 20.
+campaign_fresh_gravity/CFG262_musedark_zthirds_by_route/README.md lines 3–19, 55.
+https://arxiv.org/abs/astro-ph/9611107
+
+5. What decided specific comparisons
+
+Fitting a halo's parameters to a rotation curve, choosing a central visible
+mass, and deciding which curves appear in a figure are analyst decisions.
+None follows from ΛCDM. The November 25 figure and November 28 comparison made
+form B look worse under asymmetric presentation or fitting. REVIEW.txt gives
+the conversations and corrected numbers. That evidence supports a criticism
+of those decisions. It cannot establish private intent.
+
+In the WLJ2 shear diagnostic the CMB-calibrated reference already lies about
+5.409/5.408 KiDS widths from the survey fit along a particular pinned-amplitude
+scan. The old k=3 calculation adds 0.352/0.453 widths to that statistic.
+Interpreting the entire offset as produced by the new gravity law would
+misattribute nearly all of it. Those widths describe the specified scan and
+are conditional on priors, backgrounds, scales and nuisance choices. Likewise
+a simulated single spherical seed, a reflecting centre and an imposed inner
+group layout are choices in this project. None is a foundational ΛCDM axiom.
+The reproducible low-redshift group-profile sensitivity is in rule6/RESULT.txt.
+
+Sources. closure_2026_11_14/WLJ2_power_and_lensing_amplitude_exact_junction/RESULT.md
+lines 40–68, 112–129. REVIEW.txt, incidents 1–3 and 7.
+
+6. Test of kappa without a CMB matter-density or H0 prior
+
+We fitted 15 published cosmic-chronometer measurements of H(z), from galaxy
+stellar ages over z=0.1791–1.965. The two fitted coefficients were independent
+nonnegative M and W in H(z)^2=M²(1+z)^3+W². Under flat GR with pressureless
+matter, constant vacuum density and negligible radiation in this interval,
+W²=8πGρ_vac/3 and M measures the total dust content. This fit uses no CMB,
+BAO, supernova, local H0 or separate cold/baryon ratio. It uses the BC03
+age table, quoted diagonal errors and the project's two correlated systematic
+terms from the public Moresco covariance recipe. All fits use H in its native
+measurement units and profile the other coefficient at each W.
+
+The best W is 54.52 km/s/Mpc, with 46.21–62.06 at Δχ²=1. An independent fit
+profiling H0 analytically at fixed matter fraction gives the same W to within
+0.000001 km/s/Mpc. The two-parameter minimum chi-squared is 6.113 for 15
+measurements, at H0=66.99 km/s/Mpc and Ωm=0.338. Converting the profile with
+κ = (a0/c) sqrt(8π/3)/W, with W in inverse seconds, gives:
+
+Fixed project a0 (m/s²)    Best κ      Δχ²=1 interval     Δχ² at κ=1/2
+9.3603e-11                0.511       0.449–0.603        0.026
+1.1312e-10                0.618       0.543–0.729        3.073
+
+One-half lies inside both Δχ²=3.841 profile intervals. The canonical
+acceleration was itself normalized using a cosmological calibration. This
+calculation holds each quoted acceleration exact and omits galaxy distances,
+stellar mass-to-light uncertainties and their correlations. Consequently
+these are conditional consistency tests. They supply neither a first-
+principles normalization nor an independent galaxy-only measurement of a0.
+
+There is an exact remaining background degeneracy. In flat GR keep radiation
+fixed and split an expansion history into conserved matter and dark energy.
+For any allowed constant δ, replacing today's matter density by ρm0−δ and
+the dark-energy density by ρDE(z)+δ(1+z)^3 leaves the total H(z) unchanged.
+The added dust-like term has zero pressure, so the pressure of the new dark
+component is the original pressure. A component assigned this new density
+generally has a different equation of state. This freedom explains why the
+constant-vacuum premise matters even with an independent expansion dataset.
+
+Reproduction and source. check_chronometer_kappa.py and chronometer_kappa.json;
+campaign_fresh_gravity/CFG684_bao_cc_sn_robust/cfg684_robust.py, lines 12–16.
+https://arxiv.org/abs/2003.07362
+https://gitlab.com/mmoresco/CCcovariance
+
+Galaxy-scale cross-check with measured accelerations
+
+Ten gas-dominated SPARC galaxies with tip-of-the-red-giant-branch distances
+anchor a separate estimate. The older P64 E2 analysis fitted the exact simple
+law from the observed rotation curves before introducing any cosmological
+density. It gives median log10(a0 in m/s²) = −9.9816, with galaxy-bootstrap
+standard error 0.1230 dex. Combining a Gaussian approximation to that log
+summary with the chronometer profile gives κ=0.570, with a Δχ²=1 interval
+of 0.416–0.787. At one-half the increase in the approximate joint statistic
+is just 0.172. No Planck density, Hubble-flow distance or choice of 5.41
+enters this calculation. Selection of ten galaxies, distance-scale and gas
+calibration, stellar masses, the adopted disc acceleration law, and the
+flat vacuum-plus-dust background still matter. The quoted interval models
+sampling variation and the chronometer errors, and does not span the full
+range of these systematic choices.
+
+Our replay used 108 gas-dominated rings, took the median per galaxy first,
+and reproduced the published project estimator. At the best expansion rate,
+varying the stellar disc mass-to-light ratio from 0.4 to 0.8 moved κ from
+0.594 to 0.508. Also varying the gas scale by ±15% gave 0.443–0.701 over
+the chosen grid. This is a sensitivity range. It is separate from the
+profile interval above. Per-galaxy inputs and results are recorded in
+sparc_ladder_check.py and sparc_ladder_check.json.
+
+As a second calculation, Desmond (2023) fits the same simple law to 147
+SPARC galaxies. The Table 3 case with intrinsic scatter and no external
+field gives a0 = (1.070 +0.032/−0.031) × 10⁻¹⁰ m/s². Approximating those
+posterior percentiles by a two-sided Gaussian and profiling the same
+chronometer likelihood gives κ=0.585, interval 0.512–0.691 at Δχ²=1,
+and Δχ²=1.431 at one-half. This wider galaxy sample includes mixed distance
+methods, with informative distance, inclination and baryonic priors. The
+calculation assumes independent summaries and propagates neither a common
+distance zero point nor every galaxy systematic. Both checks draw on SPARC:
+their significance cannot be multiplied. Their overall message is that the
+nearby galaxy and expansion scales allow the proposed half under the stated
+assumptions. Neither dataset singles out an exact rational coefficient.
+
+Sources. sonnet55_push/puzzle_32pi/p64_raw_sparc_minimal/README.md, lines 13–27.
+https://pure.port.ac.uk/ws/portalfiles/portal/81209181/stad2762.pdf (Secs. 2,
+3.1 and Table 3; use the individual model row, not the all-model average).
+The public galaxy mass models are at https://astroweb.cwru.edu/SPARC/.

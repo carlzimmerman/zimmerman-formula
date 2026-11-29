@@ -1,0 +1,123 @@
+How much diffuse baryonic mass must cross the third caustic?
+29 November 2026
+
+All 108 over-budget model galaxies can satisfy the fully polarized algebraic
+cold-mass budget by moving diffuse baryons from inside their existing third
+caustic R3 to the space between R3 and turnaround. The required change is
+large in many of the affected low-mass halos. The following figures give
+unweighted grid-cell statistics at z=0, conditional on each footing.
+
+                                             Canonical           Alternate
+Cells requiring a change                    49 of 191           59 of 196
+Minimum mass moved, span (million Msun)      3.44–21.44          5.02–37.59
+Median minimum mass (million Msun)           15.61               23.80
+Fraction of diffuse baryons inside R3
+   min / median / max (%)                    2.59 / 53.93 / 81.83  2.15 / 61.64 / 91.30
+Fraction of total baryons within turnaround
+   min / median / max (%)                    0.62 / 13.34 / 20.67  0.50 / 15.13 / 23.07
+
+No change was required at the other three tested epochs. Canonical and
+alternate grid counts were 151/161 at z=2.2, 129/139 at z=3 and 98/108 at
+z=4.4. Different rows can realize the minimum mass and minimum fraction.
+
+Derivation and test
+
+Let B be the native enclosed baryonic mass at R3, M the fixed compact mass,
+D=B-M the enclosed diffuse baryons, S the entire positive turnaround cold
+budget and A=a0 R3²/G in physical units. At the edge the standing cold mass C
+solves C(C+B)=AB on its positive branch. After moving x of the diffuse
+baryons outside the edge, C<=S is equivalent to
+
+    (B-x)(A-S) <= S²,   0 <= x <= D.
+
+For A<=S the condition holds with x=0. For A>S define B_cap=S²/(A-S).
+The smallest possible transfer is x_min=max(0,B-B_cap) and is attainable
+precisely when x_min<=D, or M<=B_cap. With an observed total enclosed
+baryonic mass, B_cap is a direct test at specified R3, S and a0. A model
+requiring a strictly positive cold mass outside R3 must move strictly more
+than x_min in cells where x_min>0. Equality uses the entire cold budget
+inside and the exterior cold multiplier becomes zero. For a specified
+residual exterior cold mass E>0, use S-E in the inequality.
+
+Compact baryons alone used at most 81.59% and 89.77% of S at z=0. The
+historical orbit selection explicitly requires compact-only C(R3)<S. An
+independent scan checked every slow galaxy cell before this cut. All 1,173
+cells across the four epochs and two footings have a true interior R3 and
+satisfy the historical compact cuts. Thus the selection hides no additional
+compact failure on these particular model grids.
+
+At fixed R3 this mass transfer is necessary at the endpoint. For any
+nonnegative spherical baryon profile with monotone cumulative B(r), the
+positive root C(B(r),A(r)) is nondecreasing because it increases in both
+B and A; A grows with r. The endpoint budget then also suffices for
+C(r)<=S at every inner radius. One constructive example scales the diffuse
+component at all radii inside R3 by 1-x/D and deposits x uniformly in volume
+between R3 and turnaround. Compact mass, total baryons at turnaround, the
+chosen radii and the available cold mass are preserved. This addresses the
+algebraic mass inequality only. The local force with finite stiffness, energy
+and transport, self-consistent formation or displacement of the caustic,
+gas observations, positive exterior cold density and changes to lensing or
+shear require their own tests. The relocation here is a hypothetical change
+to the stipulated native baryon profile.
+
+Least increase in potential energy against the compact galaxy
+
+For the affected rows, hold the compact point mass M and all unmoved baryons
+fixed. Allow relocation of exactly x_min of the original diffuse mass from
+inside R=R3 to any radius strictly above R and within turnaround. Let D(r)
+now denote the native cumulative diffuse mass profile. Define r_* by
+D(R)-D(r_*)=x_min. With the native compact potential Phi(r)=-GM/r, the
+sharp infimum of the change in compact–diffuse interaction energy is
+
+    E_inf = GM integral_[r_*,R] (1/r - 1/R) dD(r)
+          = GM integral_[r_*,R] [D(r)-D(r_*)] dr/r².
+
+For a fixed destination the cost per unit mass strictly decreases with
+source radius. Exchanging any selected inner mass for an equal available
+outer mass lowers the cost. This selects the original shell r_* to R. For
+each selected parcel the lowest possible destination potential is approached
+as its final radius tends to R from above. Depositing the selected mass in
+successively thinner layers immediately outside R realizes the limit when
+there is no upper bound on diffuse density. The second integral follows by
+integration by parts. The compact–diffuse cross energy counts the pair once.
+
+For the 49 canonical and 59 alternate affected cells, unweighted
+minimum / median / maximum over the respective sets are
+
+                             Canonical                 Alternate
+E_inf (10^51 erg)            0.0274 / 1.34 / 1.94     0.0478 / 3.03 / 4.90
+E_inf/x_min ((km/s)²)        0.400 / 4.85 / 5.26      0.478 / 6.97 / 7.69
+r_* / R3                     0.193 / 0.428 / 0.968    0.115 / 0.365 / 0.974
+
+For the mass-budget example above the diffuse gas was reduced uniformly
+throughout the interior. The energy infimum here uses the outermost shell
+instead. It permits arbitrarily large final diffuse density just outside R3.
+Total energy changes also depend on kinetic, thermal, self-gravitational and
+cold-field contributions. No feedback efficiency, formation time or injected
+energy is inferred from this one component.
+
+An independent evaluation used the native NFW-shaped galaxy diffuse
+cumulative D(r)=N[ln(1+y)-y/(1+y)], y=r/r_s. Writing y_*=r_*/r_s and
+y_R=R/r_s gives E_inf/(GM)=(N/r_s)[1/(1+y_*)-1/(1+y_R)]-x_min/R.
+Separate inversions for the source radius and integrate-by-parts quadrature
+on the native cumulative agreed with the closed expression to a maximum
+relative error of 1.36e-12 across the 108 affected cells. Cells requiring
+zero transfer have zero compact-potential cost in this test.
+
+Checks and provenance
+
+The calculation independently reads XJ1's halo and caustic library and the
+native baryon profile. All eight original eligible counts, over-budget
+counts and maximum cold-budget fractions were recovered. Solving the native
+cold law for the displacement by bracketing agreed with the analytic minimum
+to 5.0e-15 in fractional diffuse mass. The constructed profile was also
+checked for monotonicity and total baryon conservation on 257 radii per
+cell. The inputs were hashed before and after the calculation.
+
+Run python3 -B reviews/claude_closure_review_2026_11_29/rule6/diffuse_budget.py
+from the repository root. diffuse_budget.json stores physical solar masses,
+per-cell fractions, selection diagnostics and input hashes. Original test:
+closure_2026_11_29/TFD1_third_caustic_dynamics/BARYON_BUDGET.md and
+orbital_edges.py in the same directory. Native compact and diffuse
+decomposition: closure_2026_11_10/FZS1_forest_settled_radius/fzs1_hm.py
+lines 52–60.

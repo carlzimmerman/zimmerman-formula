@@ -1,0 +1,192 @@
+Did the intermediate-group assumption decide a measured lensing result?
+29 November 2026. Follow-up to REVIEW.txt and rule6/RESULT.txt.
+
+Yes, for a specific comparison. On the original measured KiDS shear vectors,
+the historical group interior raises chi-squared relative to its reference.
+An alternative interior lowers it. Both calculations keep the same enclosed
+baryons in the affected groups, the same third-passage radius, turnaround
+cold budget, outer reference shape, distance model, survey cuts, covariance
+and nuisance-parameter treatment. Only the interior cold profile is replaced,
+and conservation determines the new outer multiplier. This is a post-hoc
+comparison of the two readings of the rule. The measurements do not decide
+which reading follows from field dynamics.
+
+Who made the choice, and what the owner heard
+
+On November 9, Claude relayed Argon's proposal for a speed-dependent cold
+core. Argon subsequently acknowledged that the prefactor of one-half was a
+model choice. Claude's implementation used an isothermal profile for the
+remainder. CO1 showed both that assigning groups the entire turnaround share
+badly spoiled its fit and that varying the core prefactor could reverse the
+sign of its KiDS penalty. Those experiments vary different quantities. On
+November 13, JNT2's written criteria explicitly kept the old internal group
+prescription when introducing a second, larger crossing speed. It was an
+analysis choice within this project. It does not follow from flat ΛCDM.
+
+On November 14 at 23:16 EST, Claude told the owner the intermediate groups
+drove the excess, the reference already failed the row, and it had rerun a
+diagnostic without building a second model. It nevertheless told the owner
+that the result ruled out relief from the exact junction in weak lensing.
+The matched KiDS replay now directly tests the alternative that this summary
+left out. Wholesale rejection of relief from the junction exceeded the
+comparison Claude had actually run. We found no evidence of deliberate
+suppression. In that same message Claude reported that the run took 8 hours
+56 minutes against its half-hour estimate. That is a concrete cost-estimation
+error. The transcript measures neither billing nor downstream time lost.
+In a separate incident on November 29, four adverse facts were
+disclosed only after the owner adopted the rule. The owner reaffirmed the
+decision after hearing them. Both episodes affected what the owner could
+know at the moment of decision, in different directions.
+
+Primary records (project-relative except for the original chat):
+  _external_data/argon_2026_11_09/ARGON_round1_paths_summary.md, lines 94–102.
+  closure_2026_11_09/PD1_phantom_is_dust/AMENDMENT_A1.md, lines 12–20, 33–34.
+  closure_2026_11_09/CO1_form_b_cosmology_computed/RESULT.md, lines 66–76.
+  closure_2026_11_13/JNT2_crossing_speed_joint/FROZEN_CRITERIA.md, lines 20–24.
+  Private project transcript 37da1b0c-0a4e-4f64-9d3e-3361eb47087f.jsonl,
+    assistant text, line 17443.
+  closure_2026_11_29/OWNER_DECISION_2026-11-29b_RULE_6_STANDS.md, lines 9–28.
+
+Measured profiles at fixed fluctuation amplitude
+
+Numbers are profiled chi-squared including the nuisance penalty, total minus
+the same baryon-profile reference. That reference retains the cosmological
+cold background. A negative value means the cold redistribution improves the
+fit relative to that reference. Each survey uses its own data and likelihood.
+The KiDS-1000 lines use its fiducial sigma8=0.811. The KiDS-Legacy line
+uses the project's higher fixed values 0.827143/0.827109. The table only
+compares layouts within each row and calibration.
+
+                                Canonical                Alternate
+                            Historical  Revised     Historical  Revised
+KiDS-1000, 104 points
+  Present-day profile held     +2.127    -0.973        +4.854    -1.461
+  Evolving profile             +1.088    -0.927        +2.551    -1.437
+KiDS-Legacy, 173 points
+  Present-day profile held     +4.478    -2.464        +9.315    -3.247
+
+The first two lines use the same 104 measurements. The second recomputes the
+halo response at redshifts 0, 0.5 and 1 and uses the project's interpolation
+between the nodes and its original tails. The affected group bins decrease
+from 49 to 34 to 18 on the canonical grid and 54 to 40 to 23 on the alternate.
+The legacy release overlaps KiDS-1000. A separate common-support check on
+144 Legacy measurements keeps the direction of all six comparisons across
+three reference spectra and two calibrations. Adding the KiDS results as if
+they represented independent detections would count information twice.
+
+Absolute agreement matters. At the project's CMB-pinned fluctuation amplitude,
+the KiDS-1000 redshift-dependent test gives p=0.00257 to 0.00376 (canonical)
+and 0.00197 to 0.00417 (alternate) when the group interior changes. Under
+the project's data-chi-squared/104 approximation these cross its 0.0027
+threshold and still fall below 0.05. The same pinned reference without the
+redistribution already gives 0.00314 and 0.00315. The historical fixed-amplitude
+chi-squared differences for this evolving case reproduce within 6e-11. The
+canonical pinned data-only chi-squared differs from archive by 0.028 on the
+nominal run. Changing the input ratios by one floating-point step recovers
+it within 0.00003. The profile effect exceeds this optimizer sensitivity.
+
+On the original 17-point amplitude scan the historical profile moves the
+pinned amplitude an additional +0.352/+0.453 KiDS widths away from the
+best fit (canonical/alternate). The revised group profile instead moves it
+−0.210/−0.306 widths relative to the same reference. Absolute distances from
+the pin still reach 5.199 and 5.102 scan widths. These are the project's
+one-dimensional widths with its background, priors, scale cuts and power
+reference. The official KiDS cosmological analysis uses a different fit.
+
+What changes when shear sets the amplitude
+
+We also released sigma8 on both sides, refitted the nuisance parameters at
+each amplitude, and refined each of the original KiDS grid minima. On the
+same 104 measurements with the present-day profiles held through redshift,
+the historical total gives chi-squared 120.092/119.491 against reference
+121.021/121.017. The revised group gives 121.783/122.067. Thus relative to
+the same reference the signs reverse in the other direction, −0.929/+0.761
+(historical/revised, canonical) and −1.525/+1.051 (alternate). Its best-fit
+sigma8 shifts from 0.7349/0.7311 to 0.7408/0.7419. A fixed cosmological
+amplitude asks whether the profile improves an external prediction. A free
+amplitude also allows the shear fit to absorb a shift in power. The answer
+depends on which question is asked. Neither calculation provides a global
+likelihood for a completed theory. See rule6/kids_free_amplitude.py and
+rule6/kids_free_amplitude.json.
+
+With the three redshift-dependent profiles, the 104-point test gives a full
+matched comparison at both amplitudes:
+
+                       Canonical                      Alternate
+                    CMB pin     Free              CMB pin     Free
+  Historical         +1.654   −0.699               +3.717   −1.245
+  Revised            −1.475   +0.766               −2.268   +1.126
+
+Each number uses its own reference fitted under the same amplitude condition.
+The native 17-point scan spans 0.70–0.90. All six refined minima lie between
+0.7340 and 0.7419. The historical fiducial chi-squared differences reproduce
+within 5.5e-11. See rule6/kids_evolving_free.py and kids_evolving_free.json.
+
+KiDS-Legacy also loses most of its preference when sigma8 is free. On its
+173-row primary mask the historical total gives +0.564/+1.079 in profiled
+chi-squared relative to its own baryon reference. The revised total gives
+−0.182/+0.010. The historical 17-point control curves reproduce to better
+than 0.00005 in chi-squared. Both KiDS amplitude tests use the project's
+scale- and redshift-dependent response inferred from neighboring simulation
+snapshots. See rule6/legacy_free_amplitude.py and its JSON result.
+
+Dark Energy Survey cross-check
+
+The project's DES Year 3 amplitude test uses a different survey, power
+transfer and covariance model. On its 52 retained shear measurements the
+canonical separation between the pinned amplitude and the preferred value
+is 2.165 widths on the matched reference, 2.212 on the historical group
+profile, and 2.068 on the revised group. The revised profile changes the
+reference gap by −0.097 widths. Its absolute gap stays above two and its
+shift is smaller than the original 0.15-width resolution threshold.
+The native reference and historical controls both match their archived
+values within the original 0.01-width tolerance. On alternate the native
+reference and historical controls miss that tolerance. The alternate
+revised/reference difference of −0.045 widths is diagnostic only.
+The original survey covariance and scale cuts match both acquisition hashes.
+Use rule6/des_polished.py and its JSON output with the FITS at
+campaign_fresh_gravity/_external_data/cfg679_des/2pt_maglim.fits and the
+scale cuts in rule6/des_inputs/des-y3-scale-cuts.ini. The full combined
+row also scores other diagnostics, control cases and radii. These matched
+experiments neither establish a pass on that row nor test every halo model.
+
+What the recovered inputs support
+
+The original KiDS-1000 distribution and redshift covariance match their 10
+October acquisition hashes. The retained shear FITS is the original 622,080
+byte file. The late-time power reference no longer needs a simulation rerun
+for these particular measurements. CFG917 archived the binwise particle
+power ratio with the CFG596 reference in its denominator. Dividing the saved
+CFG650 numerator by that ratio recovers all 127 supported wavenumber bins
+at each of five snapshots, k=0.08018 to 7.97994 h/Mpc (rounded). An independent
+large-box comparison checks the available low-k ratios to relative error
+below 2e-12. The archived amplitude-response interpolation at k=8 also fixes
+the edge medians. These operations recover the inputs to this likelihood
+on its support. Full simulation outputs would contain additional information.
+
+Survey data and reproducibility
+
+KiDS-1000 project reanalysis: rule6/kids1000_replay.py and its JSON output.
+Three-redshift test, all numerical rows, input hashes and optimizer controls:
+rule6/kids_redshift_profile.py and rule6/kids_redshift_profile.json.
+KiDS-Legacy, original reference, alternate large-scale references and matched
+support: rule6/legacy_shear.py and rule6/legacy_shear.json.
+Official KiDS-1000 analysis: https://arxiv.org/abs/2007.15633
+Official DES Year 3 analysis: https://arxiv.org/abs/2105.13549
+
+Relation to the field theory
+
+The two new KiDS profiles distinguish observational consequences of an
+interior prescription. TFD1's separate dynamical analysis found that in
+the galaxy branch, using the gravity of all the native baryons can exhaust
+the available cold charge well inside the edge. Those are different halo
+bins from the intermediate groups changed in the shear experiment. The
+new result in rule6/DIFFUSE_BUDGET.txt gives the minimum diffuse baryon
+mass that has to move across the edge to repair that algebraic budget with
+radius and total masses held fixed. At z=0 its medians are 54% and 62% of
+the original enclosed diffuse baryons in the affected cells. Moving the
+minimum leaves zero cold material outside the edge. A formation model must
+predict the relocation, the final radius and the remaining exterior mass.
+Neither moving gas in these galaxies nor refitting a group profile derives
+the force normalization or cosmic abundance. The independent calculations
+to date are recorded in KAPPA_ORIGINS.txt and ABUNDANCE_ORIGINS.txt.

@@ -1,0 +1,283 @@
+THE THIRD-CAUSTIC RULE AFTER ADOPTION
+29 November 2026. Owner decision 4853c8f520. Post-adoption exploratory checks.
+
+Later on 29 November the survey data and the supported reference power were
+recovered. The measured-shear results in ../OBSERVED_SHEAR.txt supersede
+the input availability and outstanding likelihood conclusions recorded below.
+
+Decision and evidence
+
+The owner adopted a sixth phenomenological rule at the third centre passage.
+The declared slow-system interior is the law's unscaled halo. The exterior
+preserves the reference shape and the total mass at turnaround. Fast systems
+use the reference throughout. The radius R3 is the largest current radius
+of a shell with at least three passages in FLD1's spherical construction.
+
+The decision record identifies four adverse results disclosed in the next
+message, after the owner agreed. They concern the weak-lensing amplitude,
+the alternate matter-power reading, the older forest test on the alternate
+calibration, and the forest test of a different charge-conserving junction.
+The third was available in a linked document. This timing favoured adoption.
+It matters alongside the instances in REVIEW.txt that disadvantaged form B.
+
+Source. closure_2026_11_29/OWNER_DECISION_2026-11-29_RULE_6_THIRD_CAUSTIC.md.
+
+1. A specific assumption changes the sign of a cosmological prediction
+
+XJ1/WLJ2 first select slow haloes at 668.5/807.9 km/s at z=0. FRZ1/FZS1
+also apply an internal 265.8/288.1 km/s galaxy-to-group boundary. Speed bins
+between those cuts use a group profile with a reference-like component and
+additional prescriptions. WLJ2 explicitly described this group rule in its
+diagnostic. CJ1 explicitly distinguished preserving the supplied interior
+unscaled from verifying that it obeys the algebraic gravity law. The owner
+decision refers both to the law and to XJ1's exact junction. The two readings
+have different predictions wherever these interiors differ.
+
+The affected bins are 49 canonical and 54 alternate on the same 321-bin
+mass grid, or 49/240 and 54/250 within their respective outer speed cuts.
+They are weighted mass bins in a calculation; those fractions cannot be read
+as the fractions of real galaxies affected. At forest redshifts 2.2, 3, and
+4.4 the intermediate class is empty. The separate G4 galaxy lensing and SPARC
+containment calculations do not use this group-profile code for their tests.
+
+We first reproduced WLJ2's z=0 power arrays to 1.3e-15 absolute. The main
+probe changed only the inner cold profile of these intermediate systems.
+It applied the spherical acceleration law to their very same enclosed baryon
+profiles, kept their R3 and reference fixed, and set the outer multiplier by
+the original cold budget. Every tested inner radius fit inside that budget.
+A wider probe used a common speed cut, also changing baryons and reference.
+
+At k=3 h/Mpc, the ratio of total to baryon-reference power responses R_cold
+read as follows. Unity is the reference response.
+
+                                     Canonical    Alternate
+    Committed WLJ2                    1.06959      1.12589
+    Same baryons and reference        0.95835      0.94645
+    Common cutoff, rebuilt reference  0.91928      0.88297
+
+The first variant isolates an inner-layout effect. The second tests a broader
+implementation choice. The sign changes even with the reference fixed. WLJ2's
+description of excess power is therefore conditional on how it implements the
+slow group. Both probes were chosen after seeing the issue. They carry no new
+scorecard grades. The previous paper's reported margins and their limitations
+are in WLJ2/RESULT.md lines 40–68 and 99–129.
+
+The first attempt stopped at native initialization, which required a missing
+DESI chain even for the primary distance calculation. The November 20
+authorized cleanup had removed two working directories. The download hashes
+and recovery notes from that attempt are in kids_sensitivity.json. I later
+restored the KiDS release, recovered the required original simulation bins
+from independent archives and evaluated the primary KiDS likelihood. At the
+fixed amplitude the direction reverses on the measured shear. Letting the
+shear set the amplitude changes that comparison again. ../OBSERVED_SHEAR.txt
+gives both results and their assumptions. RSC1 cited the original WLJ2 run.
+
+CSD1 has a related cross-check problem. Its independent reference calculation
+always uses galaxy primitives after the outer slow cut. At z=0 its reported
+log10(Mb/Msun)=11.5 diagnostic interpolates across the gap between the last
+galaxy and first group bins on both calibrations. Its comparison against
+actual XJ1 code used only 2.2, 3 and 4.4. A reader cannot use its z=0 11.5
+entry as a direct native galaxy measurement or validation of XJ1.
+
+Sources. XJ1/xj1_lib2.py lines 59–79 and CSD1/csd1_ref.py lines 54–79, 91–130
+under closure_2026_11_14. FRZ1/frz1_hm.py lines 91–120 and FZS1/fzs1_hm.py
+lines 51–61 under closure_2026_11_10 (lane directories have descriptive
+suffixes). Exact native arrays and the input hashes are in wlj2_sensitivity.json.
+
+2. What charge conservation can actually provide
+
+For a slow spherical system let A(r) denote initial reference cold mass inside
+r, L(r) the interior law's cold mass, R the join and A_T the turnaround cold
+mass. The adopted final cumulative D has D=L inside and
+
+    D(r) = L(R)+t[A(r)−A(R)],     t=[A_T−L(R)]/[A_T−A(R)]
+
+outside. If A and D are continuous strictly increasing cumulatives with equal
+total mass, T(q)=D^{-1}(A(q)) is a unique order-preserving radial map. A family
+of positive-density paths exists: send the shell originally at q to
+(1−lambda)q+lambda T(q) for any smooth increasing time schedule lambda from
+zero to one. Conservation follows because the enclosed mass on each shell is
+A(q). This constructs a velocity and a weak continuity solution. Selecting the
+reference halo as the starting point is itself a physical assumption. The
+construction supplies neither the force nor the energy balance driving it.
+
+We reconstructed 1,276 native profiles in the two calibrations at z=0, 2.2, 3
+and 4.4. Every outer factor was positive. The largest difference from native
+XJ1 enclosed masses at tabulated radii was 8.5e-16 of the cold budget. For
+canonical z=0 at interpolated log masses 9.4 and 10.45, respectively, the
+reference shell ending at R3 moves about 9.12 kpc inward and 7.81 kpc outward.
+A single direction of radial rearrangement would miss one of these cases.
+
+Actual delivery is a separate question. In the CSD1 experiment at log mass 9,
+we allowed every unique shell that ever came inside 24.40 kpc to remain there,
+even before the boundary formed. The law-on cosmologically seeded flow could
+then deliver at most 19.00%/17.25% of the adopted inner charge at N=2400.
+Counting shells only once is essential. Enough distinct material reaches only
+42.37/43.82 kpc in these trajectories. The canonical ceiling was 19.10%,
+19.00%, and 19.10% at 1200, 2400, and 4800 shells with the boundary held fixed.
+This rules out retiming capture on these paths as the explanation for this
+dwarf. New trajectories, forces or assembly histories remain open. Later DRQ1
+three-dimensional examples at a different mass had sufficient previously
+crossed mass outside the target and still lacked the inward mechanism.
+
+Sources. transport_check.json and capture_results.json. The latter records the
+simulation assumptions, tested resolution, boundary history and hashes.
+closure_2026_11_21/DRQ1_dwarf_requirement/RESULT.md lines 70–88.
+
+3. A sharp junction has a physical consequence at the boundary
+
+In a spherical profile, rho=C'(r)/(4 pi r²). Interior and exterior cold
+densities at R have ratio h=L'(R−)/[t A'(R+)]. The multiplier t matters here.
+Cumulative masses agree at R even when h differs from one. Across the 1,276
+native programme cells, 499 have h below one and 777 above. These numerical
+cases sample four redshifts; they give no population frequencies. Independent
+checks from the analytic inner-law and NFW derivatives on six native galaxy
+cells reproduce the derivatives from centered differences to under 2e-9.
+
+At z=0 on the canonical calibration, native log mass 9.3968 gives R=33.145 kpc
+and h=1.5232. Native log mass 10.4623 gives R=75.261 kpc and h=0.9502.
+These are actual grid values. Section 2's rounded-mass examples interpolate
+between grid values.
+
+(a) A restriction on equilibrium. In a smooth spherical potential with
+relative potential Psi, an isotropic equilibrium energy distribution f>=0
+gives rho(Psi)=4 pi sqrt(2) integral (Psi−E)_+^(1/2) f(E) dE for bound
+particles. The same local continuity argument works with a positive measure.
+Take a nearby deeper potential with finite density. Its integrable kernel
+dominates as Psi approaches the edge from either side. Dominated convergence
+forces rho to be continuous. Consequently these sharp jumps exclude a
+finite-density, isotropic, energy-only equilibrium description in a regular
+potential. This is a restriction on an effective closure. It is no general
+theorem against a gravitating field. Related radially truncated equilibrium
+examples are analysed in https://arxiv.org/abs/2301.03873.
+
+For example, a static spherical stress with p_r=0 and both tangential principal
+pressures p_t=rho GM(<r)/(2r) satisfies the radial Newtonian Jeans equation
+dp_r/dr+2(p_r−p_t)/r=−rho GM(<r)/r² distributionally away from the origin.
+A bounded jump in p_t gives no delta radial pressure gradient. M is the total
+sourcing mass, including baryons once. This specifies moments only. It supplies
+no action, formation history or stability proof for cold dark energy.
+
+(b) A projected test. Write delta=rho(R−)−rho(R+) for the cold jump, with any
+other contributions smooth across R, and b for projected radius. Under the
+form's assumption that this mass lenses with the usual weak-field kernel,
+the excess surface density DeltaSigma=mean(Sigma inside b)−Sigma(b) has
+the following edge term on approaching R from the inside:
+
+    DeltaSigma_edge(b) = −2 delta sqrt(R²−b²) + O((R²−b²)^(3/2)).
+
+Here the smooth exterior continuation, including the constant enclosed
+contrast divided by pi b², has been subtracted. The line-of-sight column of
+the interior contrast is its chord length times delta to leading order. The
+missing contrast in the projected cylinder mass starts at chord length cubed,
+which fixes the sign. This derivation assumes piecewise smooth densities on
+either side of R, a spherical isolated halo and a sharp boundary.
+
+We integrated the actual continuum profiles along the line of sight. At
+b/R=0.99999 the largest relative error in the leading column or excess term
+was 8.3e-5 on the six selected cells. The sign can change with mass and
+calibration. Scatter in R3, finite radial bins and angular resolution can
+smooth the feature. It is a conditional prediction of the idealized profile.
+Its detectability or presence in survey data has not been established.
+
+(c) Which crossing. Generic kinematics does not determine three from the
+instantaneous state. In a harmonic spherical potential consider tracer shells
+with signed x(s,t)=s cos(omega t+theta(s)), 0<theta(s)<pi/4 and uniform
+directions. After two pi/omega and three pi/omega the shells have made two and
+three centre passages, respectively. Signed x and its velocity reverse
+together. Physical radii, radial velocities and the whole instantaneous
+spherical phase-space distribution are identical. A local function of that
+distribution cannot distinguish those histories. A model could contain a
+stream history or new dynamical information. XJ1 adds an explicit counter at
+a finite reflecting wall. The oscillator is an exact counterexample to a
+generic identification, not a simulation of FLD1 or an exclusion of all field
+actions. CSK1 already documented the missing post-crossing dynamics.
+
+Reproduce the direct edge test with python3 -B junction_check.py. It prints the
+six rows, cross-checks their joins against the XJ1 mass arrays and integrates
+both projected terms. See junction_results.json for every value. The power and
+transport scripts run with python3 -B and write their adjacent JSON results.
+Running python3 -B capture_check.py prints the four shell runs as JSON.
+
+4. A field can satisfy a local kinetic requirement throughout a transition
+
+Consider the AEK1 local long-wavelength model in a common rest frame. Write
+r for the magnitude of the frame acceleration (this section uses no halo
+radius), q=Q−1 for the clock velocity variable, K=4 pi G and m(r)=M(r²)>0
+for the stiffness. The velocity-dependent piece, multiplied by K, is
+
+    B(r)+m(r)q²/2,
+    B(r)=a0²[r/a0−log(1+r/a0)]+c14 r²/4.
+
+The local charge normalization gives q=Kn/m. Set u=1/m and A=(Kn)²/2.
+Differentiate the velocity Hessian before substituting this relation.
+Eliminating its positive clock-velocity pivot m yields a radial tilt
+eigenvalue B''−Au'' and two tangential eigenvalues (B'−Au')/r. At constant
+proper charge density n they are the Hessian of F=B−Au. Holding q fixed during
+this reduction would miss a mixed term.
+
+Let b>0 be the acceleration by which a monotone decrease from m_hi to m_lo is
+complete. For positive finite m_hi>=m_lo with flat endpoint profiles, there
+exists a smooth such transition with a strictly positive local velocity block
+throughout [0,b] precisely when
+
+    B''(b)>0,   A[1/m_lo−1/m_hi]<B(b).
+
+For necessity, endpoint flatness gives B''(b)>0. Strict convexity of F and
+F'(0)=0 imply F(b)>F(0). For sufficiency at n>0, B'' is decreasing and
+positive throughout. Choose smooth cutoffs 0<=eta,zeta<=1 with eta zero
+near zero and one elsewhere, and zeta nonincreasing from one to zero near b.
+Take Au'(r)=lambda zeta(r) integral_0^r eta(s)B''(s)ds. As both cutoff
+widths shrink, the integral of the right hand side at lambda=1 approaches
+B(b). The strict bound allows 0<=lambda<1 that gives precisely the desired
+increase in u. Since Au''<=lambda B'', F'' is positive, hence so is F'/r.
+For n=0 the charge term drops out. Strict positivity at equality is impossible.
+This is an existence criterion for a choice of stiffness, at specified n and
+for this velocity block. It tests neither short wavelengths nor all constraints.
+
+For an explicit late-time example, let s=r/b and take
+u(r)=u_hi+delta_u*(10s^6−15s^8+6s^10) on [0,1] in s, with u_hi=1/m_hi.
+Continue it constantly beyond b.
+The example is C² at b and has zero stiffness derivative with respect to r²
+at the origin. With b=g_min and c14=0, using the project's two present mean
+charge densities as stipulated local states, the smallest radial eigenvalue
+is bounded below by 0.963/0.958 in these units. The lower tangential bounds
+are 0.983/0.981. A late-time failure throughout this local model class cannot
+be deduced from the origin sign alone.
+
+For the same endpoints, if the local proper density is held at the cosmic
+mean for a full traversal at each epoch (it scales as (1+z)^3), the strict
+endpoint condition ceases at about z=1.53/1.39. A physical trajectory can
+vary n. Its measured or simulated n(r) is needed: pointwise positivity then
+requires BOTH eigenvalue inequalities with its local n(r). The universe
+reaching that mean at a particular redshift does not show that a given
+forming system performs the whole transition at that density. The spatial
+gradient terms, metric constraints, energy transfer and formation of the
+third-caustic layout are still separate obligations. In particular, the
+example does not establish a stable solution of the covariant field equations.
+There is a concrete short-wavelength issue. With AEK1's polarization-gradient
+term active at r=b/sqrt(2), take a tilt perpendicular to the background
+acceleration. A wavevector along that tilt screens the positive response.
+Its projected coefficient changes sign at wavelengths of 8.14/10.24 pc in
+the test model. With the wavevector along the background acceleration the
+same tilt coefficient stays positive. This orientation-dependent calculation
+has yet to be reduced by the full metric and clock constraints.
+
+Sources. AEK1/aek1_derive.py lines 61–104 and aek1_numbers.py lines 359–372,
+under closure_2026_11_28. kinetic_check.py and kinetic_results.json contain
+the local block derivatives, polynomial extrema and numerical evaluation.
+
+Research status
+
+The six rules specify a phenomenological model once the group interior and
+reference prescription are made explicit. Its written-law and implemented
+group interiors are now available as two concrete power calculations. The
+kinematic mass transport and the restricted velocity-block test address
+different field-mechanism requirements. They do not yet arise on one common
+solution. A physical completion has to evolve the charge distribution from
+cosmological initial data, supply the forces and energy exchange, resolve
+the counted passages, and maintain physical perturbations along that same
+history. The measured-shear comparisons in ../OBSERVED_SHEAR.txt and
+the baryon-budget constraint in DIFFUSE_BUDGET.txt specify separate tests
+for any such history. The independent-parameter counterexamples
+in ../CLOSURE_AUDIT.txt continue to apply to kappa and the cold/baryon ratio.

@@ -1,0 +1,146 @@
+{
+  "claim_id": "ALL_BARYON_GROUP_AND_GALAXY_POSTHOC",
+  "mathematics": {
+    "assertion_tested": "On every WLJ2 grid halo at z=0,0.5,1 for the canonical and alternate footings, determine whether a nonnegative literal all-baryon spherical-law interior, charge-conserving exterior and minimum diffuse mass movement can coexist. For feasible complete populations compute KiDS-1000 shear against the baryon-matched and archived references, using native halo-model and likelihood conventions.",
+    "coefficient_domain": "IEEE double, native halo masses in solar masses/h and comoving radii in Mpc/h. Numerical tolerances for mass closure and monotonicity are 2e-11 relative to turnaround mass.",
+    "conventions": "Fast systems preserve the archived reference. Slow galaxies that exceed the cold budget at R3 remove the minimum permitted diffuse amount, scaling the inner and outer diffuse shell masses separately. The historical compact baryons, reference cold profile, radial support and outer reference cold shape are held. Zero outer cold mass is allowed. The matched spectrum changes its baryons by the shell transform of the baryon difference only. The projection uses three halo-ratio nodes, reconstructed gravity-only PM spectra, the archived 90% support cut, the published covariance and the native nuisance fit. The free amplitude uses CO2's scale- and redshift-dependent growth-response proxy with no external amplitude likelihood.",
+    "inputs": [
+      "WLJ2 archived profiles and shell inputs, all halo mass bins; public KiDS-1000 correlation functions, covariance and redshift priors; reconstructed reference power and CO2 amplitude response"
+    ],
+    "bounds": {
+      "redshift_nodes": [
+        0,
+        0.5,
+        1
+      ],
+      "footings": [
+        "canonical",
+        "alt"
+      ],
+      "k_samples": 260,
+      "free_sigma8_initial_grid": [
+        0.7,
+        0.9,
+        17
+      ],
+      "zero_mass_relative_tolerance": 2e-11
+    },
+    "non_claims": [
+      "No dynamical mechanism, compact-gas feasibility measurement, theory adoption or external validation of the diffuse rearrangement. Halos with incompatible compact mass must be recorded and prevent a full-population prediction. The minimum refers to the amount crossing R3, not the rearrangement energy or speed."
+    ]
+  },
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.13.9"
+    },
+    {
+      "name": "NumPy",
+      "version": "1.26.4"
+    },
+    {
+      "name": "SciPy",
+      "version": "1.14.1"
+    },
+    {
+      "name": "Astropy",
+      "version": "7.2.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "execution_artifacts": [
+    "campaign_fresh_gravity/CFG556_halo_model_matter_power/cfg556_halo_model.py",
+    "campaign_fresh_gravity/CFG592_cosmic_shear_likelihood/cfg592_native.py",
+    "campaign_fresh_gravity/CFG917_cmb_lensing_gate/cfg917_T1x.json",
+    "campaign_fresh_gravity/CFG917_cmb_lensing_gate/cfg917_partA_T1x.json",
+    "closure_2026_11_09/CO1_form_b_cosmology_computed/co1_hm.json",
+    "closure_2026_11_09/CO2_form_b_amplitude_pinned/co2_rows.json",
+    "closure_2026_11_09/CO2_form_b_amplitude_pinned/co2_shear.json",
+    "closure_2026_11_09/PD1_phantom_is_dust/pd1.json",
+    "closure_2026_11_10/BX1_fixed_amplitude_reference/bx1_compare.json",
+    "closure_2026_11_10/BX1_fixed_amplitude_reference/bx1_splice_pairA_N512.json",
+    "closure_2026_11_10/FRZ1_forest_redistribution_at_z/frz1_hm.py",
+    "closure_2026_11_10/FZS1_forest_settled_radius/fzs1_hm.py",
+    "closure_2026_11_10/HLF1_own_halo_list_forest/hlf1_halos.json",
+    "closure_2026_11_10/HLF1_own_halo_list_forest/hlf1_hm_own.json",
+    "closure_2026_11_13/JNT2_crossing_speed_joint/jnt2_common.py",
+    "closure_2026_11_13/JNT2_crossing_speed_joint/jnt2_hm.json",
+    "closure_2026_11_13/WLJ1_power_and_lensing_amplitude_with_split/wlj1_hm.json",
+    "closure_2026_11_14/FWN1R_blind_split_f_ceiling/fwn1r_lib.py",
+    "closure_2026_11_14/WLJ2_power_and_lensing_amplitude_exact_junction/wlj2_hm.json",
+    "closure_2026_11_14/WLJ2_power_and_lensing_amplitude_exact_junction/wlj2_hm.py",
+    "closure_2026_11_14/WLJ2_power_and_lensing_amplitude_exact_junction/wlj2_shear.json",
+    "closure_2026_11_14/WLJ2_power_and_lensing_amplitude_exact_junction/wlj2_shear.py",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_alt_M10.45.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_alt_M10.7.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_alt_M10.9.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_alt_M10.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_alt_M11.2.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_alt_M11.5.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_alt_M12.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_alt_M6.5.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_alt_M7.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_alt_M8.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_alt_M9.4.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_alt_M9.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_canonical_M10.45.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_canonical_M10.7.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_canonical_M10.9.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_canonical_M10.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_canonical_M11.2.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_canonical_M11.5.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_canonical_M12.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_canonical_M6.5.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_canonical_M7.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_canonical_M8.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_canonical_M9.4.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/shells/xj1_shells_canonical_M9.json",
+    "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/xj1_lib2.py",
+    "closure_2026_11_29/OWNER_DECISION_2026-11-29_RULE_6_THIRD_CAUSTIC.md",
+    "closure_2026_11_29/TFD1_third_caustic_dynamics/orbit_run/manifest.json",
+    "closure_2026_11_29/TFD1_third_caustic_dynamics/orbit_run/results.json",
+    "closure_2026_11_29/TFD1_third_caustic_dynamics/orbital_edges.py",
+    "fable52_push/FLD1_fold_reach/runs/hubble_alt_M10.45_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_alt_M10.7_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_alt_M10.9_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_alt_M10_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_alt_M11.2_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_alt_M11.5_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_alt_M12_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_alt_M6.5_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_alt_M7_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_alt_M8_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_alt_M9.4_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_alt_M9_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_canonical_M10.45_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_canonical_M10.7_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_canonical_M10.9_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_canonical_M10_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_canonical_M11.2_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_canonical_M11.5_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_canonical_M12_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_canonical_M6.5_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_canonical_M7_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_canonical_M8_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_canonical_M9.4_zi10_N2400.json",
+    "fable52_push/FLD1_fold_reach/runs/hubble_canonical_M9_zi10_N2400.json",
+    "reviews/claude_closure_review_2026_11_29/all_baryon_halo/experiment.py",
+    "reviews/claude_closure_review_2026_11_29/rule6/diffuse_budget.json",
+    "reviews/claude_closure_review_2026_11_29/rule6/diffuse_budget.py",
+    "reviews/claude_closure_review_2026_11_29/rule6/kids1000_inputs/SOM_cov_multiplied.asc",
+    "reviews/claude_closure_review_2026_11_29/rule6/kids1000_inputs/xipm_KIDS1000.fits",
+    "reviews/claude_closure_review_2026_11_29/rule6/kids1000_replay.py",
+    "reviews/claude_closure_review_2026_11_29/rule6/kids_evolving_free.json",
+    "reviews/claude_closure_review_2026_11_29/rule6/kids_evolving_free.py",
+    "reviews/claude_closure_review_2026_11_29/rule6/kids_redshift_profile.json",
+    "reviews/claude_closure_review_2026_11_29/rule6/kids_redshift_profile.py",
+    "reviews/claude_closure_review_2026_11_29/rule6/legacy_free_amplitude.py",
+    "reviews/claude_closure_review_2026_11_29/rule6/legacy_shear.py",
+    "reviews/claude_closure_review_2026_11_29/rule6/wlj2_sensitivity.json",
+    "sol61_push/cold_final_mile_2026_10_13/t1x_input_snapshot/cfg650_m1m2m3_RES_canonical_N1024_L100_ns1024_lean.json"
+  ]
+}

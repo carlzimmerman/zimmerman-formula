@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "claim_id": "CLOSURE_AUDIT_2026_11_29",
+  "repository": {
+    "commit": "146b8ca2b908cd0ff1ce43225690b97ab00efdf2",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "reviews/claude_closure_review_2026_11_29/check_closure.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "Python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "macOS-26.5.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "The stated seven parameter-family identities, Jeans identity and limit, radial derivatives, transverse constraint reduction, and 24 TDK1 conditional moving-radius roots satisfy the expressions in CLOSURE_AUDIT.txt.",
+    "coefficient_domain": "Symbolic exact real arithmetic with stated positive symbols; IEEE double for 24 recorded TDK1 cells.",
+    "conventions": "c=1 for clock diagnostic; K=4*pi*G; R abundance distinct from acceleration-key parameter; fixed-overdensity radius scaling is assumed.",
+    "inputs": [
+      "Explicit reduced actions in CLOSURE_AUDIT.txt",
+      "TDK1 T3: two footings, two redshifts, three masses, two caustic choices"
+    ],
+    "bounds": {
+      "cells": 24,
+      "root_absolute_residual_max": 1e-09,
+      "bisection_steps": 100
+    },
+    "non_claims": [
+      "No full covariant solution, independent observational reproduction, or derivation of the two constants.",
+      "No universal exclusion of alternative action families or flat-origin keys.",
+      "Correct symbolic simplification does not validate the physical premises of each reduction."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-29T19:44:02.403771+00:00",
+    "runtime_seconds": 0.723737,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 30.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": 20,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "reviews/claude_closure_review_2026_11_29/check_closure.py",
+    "reviews/claude_closure_review_2026_11_29/check_parameter_freedom.py",
+    "reviews/claude_closure_review_2026_11_29/check_aek1_principal.py",
+    "closure_2026_11_24/TDK1_tidal_keyed_stiffness/tdk1_numbers.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "reviews/claude_closure_review_2026_11_29/check_closure.py",
+      "sha256": "1cd49f58d6b663b5dad1592905181605e0448335bfdd9432a296c86b595c62f6",
+      "sha256_after": "1cd49f58d6b663b5dad1592905181605e0448335bfdd9432a296c86b595c62f6"
+    },
+    {
+      "path": "reviews/claude_closure_review_2026_11_29/check_parameter_freedom.py",
+      "sha256": "90457ec68ca53dfd97fdc885cde4318bb4a7586defa3aaed894df9113db5141e",
+      "sha256_after": "90457ec68ca53dfd97fdc885cde4318bb4a7586defa3aaed894df9113db5141e"
+    },
+    {
+      "path": "reviews/claude_closure_review_2026_11_29/check_aek1_principal.py",
+      "sha256": "fb8ef0dab4eb8acd00ab9450c62d925539f029da26e85927044b1bb65dcf45e5",
+      "sha256_after": "fb8ef0dab4eb8acd00ab9450c62d925539f029da26e85927044b1bb65dcf45e5"
+    },
+    {
+      "path": "closure_2026_11_24/TDK1_tidal_keyed_stiffness/tdk1_numbers.json",
+      "sha256": "25e0aab0615ddeb13b91d02abb13d9584b302118f5ffff9d68692117cbebcbc0",
+      "sha256_after": "25e0aab0615ddeb13b91d02abb13d9584b302118f5ffff9d68692117cbebcbc0"
+    }
+  ],
+  "output_directory": "reviews/claude_closure_review_2026_11_29/run_001",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "reviews/claude_closure_review_2026_11_29/run_001/stdout.txt",
+      "sha256": "45de2b2734614c35f81117e801c5517f19662b8e78289127e3e18d3a9f1ce18c",
+      "kind": "log"
+    },
+    {
+      "path": "reviews/claude_closure_review_2026_11_29/run_001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}
