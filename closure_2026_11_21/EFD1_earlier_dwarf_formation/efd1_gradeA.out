@@ -1,0 +1,101 @@
+EFD1 part-A grader; criteria sha256 12c38af0d3422ec7926715cf9dd78a25f17115f85c1bb0177e2270aa9f5c5702; k_b 3.50752 / Mpc; amplitudes run: ['A3', 'A2']
+KA-A1 (kernel, setup byte-identical): PASS
+KA-A2 (efd1_nbody.py with the boost edits undone equals cla4_nbody.py byte for byte; 20 changed lines): PASS
+    -"""CLA4 copy of CLA3's cla3_nbody.py, changed per CLA4 FROZEN_CRITERIA.md section 1: (a) the pairwise force is the fused
+    +"""EFD1 copy of CLA4's cla4_nbody.py (EFD1 FROZEN_CRITERIA.md section 2): one change, the linear P(k) is multiplied by
+    +the boost B(k) = 1 + A f(k / k_b), f(y) = y^p / (1 + y^p) (k comoving 1/Mpc; k_b = 0 means f = 1 at every k: the MU-G twin);
+    +arguments 10-12 = A, k_b, p; the tag gains "_bA<A>_kb<k_b>" only when A > 0; A = 0 skips the multiplication (CLA4 replay).
+    +CLA4 docstring follows.
+    +CLA4 copy of CLA3's cla3_nbody.py, changed per CLA4 FROZEN_CRITERIA.md section 1: (a) the pairwise force is the fused
+    +BA = float(sys.argv[10]) if len(sys.argv) > 10 else 0.0     # EFD1: boost amplitude A
+    +BKB = float(sys.argv[11]) if len(sys.argv) > 11 else 0.0    # EFD1: break k_b (1/Mpc); 0 -> f = 1 everywhere
+    +BP = float(sys.argv[12]) if len(sys.argv) > 12 else 4.0     # EFD1: f exponent p
+    -TAG = f"cla4_{kind}_T{lMg:g}_s{seed}_N{Ng}_e{epsfac:g}_m{MODES}" + (f"_h{HEATA:g}" if HEATA > 0 else "") + ("_fix" if MAP == "fix" else "")
+    +TAG = f"cla4_{kind}_T{lMg:g}_s{seed}_N{Ng}_e{epsfac:g}_m{MODES}" + (f"_h{HEATA:g}" if HEATA > 0 else "") + ("_fix" if MAP == "fix" else "") + (f"_bA{BA:g}_kb{B
+    -    out[m] = np.exp(v); return out
+    +    out[m] = np.exp(v)
+    +    if BA > 0:                                                  # EFD1: the boost (k here in 1/kpc -> 1/Mpc)
+    +        km = k[m] * 1000.0
+    +        fb = np.ones_like(km) if BKB <= 0 else (km / BKB) ** BP / (1.0 + (km / BKB) ** BP)
+    +        out[m] = out[m] * (1.0 + BA * fb)
+    +    return out
+    -    info = dict(T=lMg, input_logM=LIN, modes=MODES, heatA=HEATA, map=MAP, kernel="cla4 fused MLX direct difference", Mta_target=Mta_t, Mb=Mb, RL=RL, RL_constra
+    +    info = dict(boost_A=BA, boost_kb=BKB, boost_p=BP, T=lMg, input_logM=LIN, modes=MODES, heatA=HEATA, map=MAP, kernel="cla4 fused MLX direct difference", Mta_
+KA-0 (A = 0 re-run of CLA4 9.4 seed 0 R2 equals CLA4's file, D_2 / D_3, z 0 / 0.3, both footings): max rel 0.0 -> PASS
+KA-A0 (rho = 1 returns DRQ1's D_ext and D_gen exactly): PASS
+KA-D (design) PASS; KA-PRE (pre-screen copy) PASS
+
+=== A3: A = 11.6025, k_b 3.5075 / Mpc; sigma ratio 9.0 1.3743, 9.4 1.1878, 10.45 1.0194; 9.0 draws [1, 3, 6]; 10.45 draw 7
+[canonical] dwarf word: DWARFS DELIVERED; giants word: GIANTS OVERSUPPLIED (z0.0|k2, z0.0|k3, z0.3|k3); delivers: False
+  9.4|z0.0|k2  spec D_ext 0.721 x rho_A 1.8527 (SE 0.1101) x rho_E3 0.9574 = D_ext 1.278 [1.052, 1.553] -> DELIVERED | per seed [0, 8, 19]: D(A) 1.225, 1.462, 1.069; D(0) 0.656, 0.702, 0.816; logMb(A) 9.24, 9.39, 9.10 vs 9.36, 9.50, 9.48; f_k(A) 0.99, 0.99, 0.99; D(R_k/2) ratio 3.559, 3.856, 2.110
+  9.0|z0.0|k2  spec D_ext 0.550 x rho_A 2.3327 (SE 0.1486) x rho_E3 0.9574 = D_ext 1.229 [0.953, 1.586] -> DELIVERED | per seed [1, 3, 6]: D(A) 1.082, 0.961, 1.019; D(0) 0.442, 0.606, 0.686; logMb(A) 8.38, 8.38, 8.27 vs 9.07, 9.11, 9.05; f_k(A) 0.90, 0.99, 1.00; D(R_k/2) ratio 4.833, 2.063, 2.181
+  9.4|z0.0|k3  spec D_ext 0.698 x rho_A 2.2135 (SE 0.1419) x rho_E3 0.9400 = D_ext 1.451 [1.125, 1.873] -> DELIVERED | per seed [0, 8, 19]: D(A) 1.360, 1.665, 1.154; D(0) 0.597, 0.641, 0.783; logMb(A) 9.24, 9.39, 9.10 vs 9.36, 9.50, 9.48; f_k(A) 0.99, 0.99, 0.99; D(R_k/2) ratio 4.566, 5.000, 2.661
+  9.0|z0.0|k3  spec D_ext 0.539 x rho_A 2.6392 (SE 0.1846) x rho_E3 0.9400 = D_ext 1.337 [0.971, 1.842] -> DELIVERED | per seed [1, 3, 6]: D(A) 1.267, 1.095, 1.165; D(0) 0.424, 0.634, 0.712; logMb(A) 8.38, 8.38, 8.27 vs 9.07, 9.11, 9.05; f_k(A) 0.85, 0.99, 0.99; D(R_k/2) ratio 6.677, 2.212, 2.660
+  9.4|z0.3|k2  spec D_ext 0.601 x rho_A 1.9508 (SE 0.1297) x rho_E3 1.0228 = D_ext 1.199 [0.966, 1.489] -> DELIVERED | per seed [0, 8, 19]: D(A) 1.293, 1.604, 1.115; D(0) 0.676, 0.683, 0.807; logMb(A) 9.24, 9.39, 9.12 vs 9.35, 9.48, 9.47; f_k(A) 0.99, 0.98, 0.99; D(R_k/2) ratio 3.603, 4.030, 2.452
+  9.0|z0.3|k2  spec D_ext 0.520 x rho_A 2.9187 (SE 0.2101) x rho_E3 1.0228 = D_ext 1.553 [1.097, 2.199] -> DELIVERED | per seed [1, 3, 6]: D(A) 1.556, 1.076, 1.139; D(0) 0.535, 0.313, 0.761; logMb(A) 8.29, 8.38, 8.27 vs 9.05, 8.41, 9.04; f_k(A) 1.00, 0.98, 0.99; D(R_k/2) ratio 5.608, 8.594, 2.355
+  9.4|z0.3|k3  spec D_ext 0.569 x rho_A 2.3798 (SE 0.1412) x rho_E3 0.9893 = D_ext 1.339 [1.061, 1.691] -> DELIVERED | per seed [0, 8, 19]: D(A) 1.441, 1.829, 1.245; D(0) 0.602, 0.633, 0.755; logMb(A) 9.24, 9.39, 9.12 vs 9.35, 9.48, 9.47; f_k(A) 0.98, 0.97, 0.99; D(R_k/2) ratio 4.535, 5.007, 3.189
+  9.0|z0.3|k3  spec D_ext 0.520 x rho_A 3.5685 (SE 0.2521) x rho_E3 0.9893 = D_ext 1.837 [1.213, 2.783] -> DELIVERED | per seed [1, 3, 6]: D(A) 1.798, 1.203, 1.306; D(0) 0.510, 0.257, 0.766; logMb(A) 8.29, 8.38, 8.27 vs 9.05, 8.41, 9.04; f_k(A) 1.00, 0.97, 0.99; D(R_k/2) ratio 7.291, 11.518, 2.932
+  10.45 z0.0|k2: D_gen 1.163 x rho 1.3123 = 1.526 | raw R2 D(A) 1.299 vs D(0) 0.991; logMb 10.457 vs 10.460
+  10.45 z0.0|k3: D_gen 1.179 x rho 1.6088 = 1.896 | raw R2 D(A) 1.439 vs D(0) 0.895; logMb 10.457 vs 10.460
+  10.45 z0.3|k2: D_gen 1.181 x rho 0.9950 = 1.175 | raw R2 D(A) 0.786 vs D(0) 0.892; logMb 10.063 vs 10.438
+  10.45 z0.3|k3: D_gen 1.174 x rho 1.2453 = 1.461 | raw R2 D(A) 0.899 vs D(0) 0.810; logMb 10.063 vs 10.438
+[alt] dwarf word: DWARFS DELIVERED; giants word: GIANTS OVERSUPPLIED (z0.0|k2, z0.0|k3, z0.3|k3); delivers: False
+  9.4|z0.0|k2  spec D_ext 0.654 x rho_A 1.8526 (SE 0.1101) x rho_E3 0.9572 = D_ext 1.160 [0.955, 1.410] -> DELIVERED | per seed [0, 8, 19]: D(A) 1.112, 1.327, 0.971; D(0) 0.596, 0.637, 0.740; logMb(A) 9.24, 9.39, 9.10 vs 9.36, 9.50, 9.48; f_k(A) 0.99, 0.99, 0.99; D(R_k/2) ratio 3.559, 3.858, 2.113
+  9.0|z0.0|k2  spec D_ext 0.500 x rho_A 2.3317 (SE 0.1486) x rho_E3 0.9572 = D_ext 1.116 [0.865, 1.439] -> DELIVERED | per seed [1, 3, 6]: D(A) 0.983, 0.873, 0.926; D(0) 0.401, 0.550, 0.623; logMb(A) 8.38, 8.38, 8.27 vs 9.07, 9.11, 9.05; f_k(A) 0.90, 0.99, 1.00; D(R_k/2) ratio 4.837, 2.066, 2.183
+  9.4|z0.0|k3  spec D_ext 0.633 x rho_A 2.2136 (SE 0.1418) x rho_E3 0.9400 = D_ext 1.317 [1.021, 1.699] -> DELIVERED | per seed [0, 8, 19]: D(A) 1.235, 1.511, 1.048; D(0) 0.541, 0.582, 0.710; logMb(A) 9.24, 9.39, 9.10 vs 9.36, 9.50, 9.48; f_k(A) 0.99, 0.99, 0.99; D(R_k/2) ratio 4.567, 5.004, 2.662
+  9.0|z0.0|k3  spec D_ext 0.489 x rho_A 2.6381 (SE 0.1846) x rho_E3 0.9400 = D_ext 1.213 [0.880, 1.671] -> DELIVERED | per seed [1, 3, 6]: D(A) 1.151, 0.995, 1.058; D(0) 0.384, 0.576, 0.646; logMb(A) 8.38, 8.38, 8.27 vs 9.07, 9.11, 9.05; f_k(A) 0.85, 0.99, 0.99; D(R_k/2) ratio 6.684, 2.215, 2.663
+  9.4|z0.3|k2  spec D_ext 0.545 x rho_A 1.9510 (SE 0.1296) x rho_E3 1.0228 = D_ext 1.088 [0.876, 1.351] -> DELIVERED | per seed [0, 8, 19]: D(A) 1.173, 1.455, 1.012; D(0) 0.613, 0.619, 0.732; logMb(A) 9.24, 9.39, 9.12 vs 9.35, 9.48, 9.47; f_k(A) 0.99, 0.98, 0.99; D(R_k/2) ratio 3.604, 4.033, 2.455
+  9.0|z0.3|k2  spec D_ext 0.472 x rho_A 2.9185 (SE 0.2102) x rho_E3 1.0228 = D_ext 1.409 [0.995, 1.995] -> DELIVERED | per seed [1, 3, 6]: D(A) 1.413, 0.977, 1.035; D(0) 0.485, 0.285, 0.691; logMb(A) 8.29, 8.38, 8.27 vs 9.05, 8.41, 9.04; f_k(A) 1.00, 0.98, 0.99; D(R_k/2) ratio 5.616, 8.594, 2.358
+  9.4|z0.3|k3  spec D_ext 0.516 x rho_A 2.3804 (SE 0.1410) x rho_E3 0.9891 = D_ext 1.214 [0.962, 1.532] -> DELIVERED | per seed [0, 8, 19]: D(A) 1.307, 1.658, 1.129; D(0) 0.546, 0.574, 0.685; logMb(A) 9.24, 9.39, 9.12 vs 9.35, 9.48, 9.47; f_k(A) 0.98, 0.97, 0.99; D(R_k/2) ratio 4.536, 5.008, 3.192
+  9.0|z0.3|k3  spec D_ext 0.472 x rho_A 3.5675 (SE 0.2519) x rho_E3 0.9891 = D_ext 1.665 [1.100, 2.521] -> DELIVERED | per seed [1, 3, 6]: D(A) 1.632, 1.092, 1.185; D(0) 0.463, 0.233, 0.695; logMb(A) 8.29, 8.38, 8.27 vs 9.05, 8.41, 9.04; f_k(A) 1.00, 0.97, 0.99; D(R_k/2) ratio 7.298, 11.518, 2.936
+  10.45 z0.0|k2: D_gen 1.054 x rho 1.3126 = 1.384 | raw R2 D(A) 1.178 vs D(0) 0.898; logMb 10.457 vs 10.460
+  10.45 z0.0|k3: D_gen 1.068 x rho 1.6080 = 1.717 | raw R2 D(A) 1.303 vs D(0) 0.811; logMb 10.457 vs 10.460
+  10.45 z0.3|k2: D_gen 1.070 x rho 0.9952 = 1.065 | raw R2 D(A) 0.712 vs D(0) 0.808; logMb 10.063 vs 10.438
+  10.45 z0.3|k3: D_gen 1.062 x rho 1.2470 = 1.325 | raw R2 D(A) 0.815 vs D(0) 0.733; logMb 10.063 vs 10.438
+  reported, direct geometric mean D at R2 (own masses), canonical 9.4: z0.0 k2 1.242, z0.0 k3 1.378, z0.3 k2 1.322, z0.3 k3 1.486
+  reported, direct geometric mean D at R2 (own masses), alt 9.4: z0.0 k2 1.128, z0.0 k3 1.250, z0.3 k2 1.200, z0.3 k3 1.348
+  reported, direct geometric mean D at R2 (own masses), canonical 9.0: z0.0 k2 1.020, z0.0 k3 1.174, z0.3 k2 1.240, z0.3 k3 1.414
+  reported, direct geometric mean D at R2 (own masses), alt 9.0: z0.0 k2 0.926, z0.0 k3 1.066, z0.3 k2 1.126, z0.3 k3 1.283
+
+=== A2: A = 3.4944, k_b 3.5075 / Mpc; sigma ratio 9.0 1.1259, 9.4 1.0601, 10.45 1.0059; 9.0 draws [1, 3, 6]; 10.45 draw 7
+[canonical] dwarf word: DWARFS DELIVERED; giants word: GIANTS OVERSUPPLIED (z0.0|k2, z0.0|k3, z0.3|k2, z0.3|k3); delivers: False
+  9.4|z0.0|k2  spec D_ext 0.721 x rho_A 1.3517 (SE 0.1580) x rho_E3 1.0499 = D_ext 1.023 [0.779, 1.342] -> DELIVERED | per seed [0, 8, 19]: D(A) 0.876, 1.191, 0.832; D(0) 0.656, 0.702, 0.816; logMb(A) 9.28, 9.40, 9.48 vs 9.36, 9.50, 9.48; f_k(A) 0.98, 0.98, 0.98; D(R_k/2) ratio 1.953, 2.749, 1.278
+  9.0|z0.0|k2  spec D_ext 0.550 x rho_A 1.5557 (SE 0.1494) x rho_E3 1.0499 = D_ext 0.899 [0.694, 1.164] -> DELIVERED | per seed [1, 3, 6]: D(A) 0.780, 0.636, 0.684; D(0) 0.442, 0.606, 0.686; logMb(A) 8.59, 8.39, 8.25 vs 9.07, 9.11, 9.05; f_k(A) 0.99, 0.99, 0.99; D(R_k/2) ratio 1.974, 1.022, 1.122
+  9.4|z0.0|k3  spec D_ext 0.698 x rho_A 1.5192 (SE 0.1927) x rho_E3 0.9797 = D_ext 1.038 [0.755, 1.428] -> DELIVERED | per seed [0, 8, 19]: D(A) 0.904, 1.293, 0.841; D(0) 0.597, 0.641, 0.783; logMb(A) 9.28, 9.40, 9.48 vs 9.36, 9.50, 9.48; f_k(A) 0.97, 0.97, 0.97; D(R_k/2) ratio 2.190, 3.349, 1.444
+  9.0|z0.0|k3  spec D_ext 0.539 x rho_A 1.6063 (SE 0.1581) x rho_E3 0.9797 = D_ext 0.848 [0.653, 1.102] -> DELIVERED | per seed [1, 3, 6]: D(A) 0.788, 0.679, 0.734; D(0) 0.424, 0.634, 0.712; logMb(A) 8.59, 8.39, 8.25 vs 9.07, 9.11, 9.05; f_k(A) 0.99, 0.98, 0.99; D(R_k/2) ratio 2.075, 0.926, 1.188
+  9.4|z0.3|k2  spec D_ext 0.601 x rho_A 1.3928 (SE 0.1424) x rho_E3 1.2092 = D_ext 1.012 [0.685, 1.495] -> DELIVERED | per seed [0, 8, 19]: D(A) 0.807, 1.226, 0.953; D(0) 0.676, 0.683, 0.807; logMb(A) 9.25, 9.39, 9.46 vs 9.35, 9.48, 9.47; f_k(A) 0.97, 0.96, 0.93; D(R_k/2) ratio 1.581, 2.704, 1.437
+  9.0|z0.3|k2  spec D_ext 0.520 x rho_A 1.6619 (SE 0.1548) x rho_E3 1.2092 = D_ext 1.046 [0.699, 1.565] -> DELIVERED | per seed [1, 3, 6]: D(A) 0.806, 0.658, 0.736; D(0) 0.535, 0.313, 0.761; logMb(A) 8.59, 8.40, 8.27 vs 9.05, 8.41, 9.04; f_k(A) 0.97, 0.98, 0.99; D(R_k/2) ratio 1.640, 3.878, 1.085
+  9.4|z0.3|k3  spec D_ext 0.569 x rho_A 1.5365 (SE 0.1759) x rho_E3 1.1275 = D_ext 0.986 [0.694, 1.399] -> DELIVERED | per seed [0, 8, 19]: D(A) 0.815, 1.330, 0.908; D(0) 0.602, 0.633, 0.755; logMb(A) 9.25, 9.39, 9.46 vs 9.35, 9.48, 9.47; f_k(A) 0.95, 0.95, 0.80; D(R_k/2) ratio 1.714, 3.206, 1.761
+  9.0|z0.3|k3  spec D_ext 0.520 x rho_A 1.8001 (SE 0.2096) x rho_E3 1.1275 = D_ext 1.056 [0.710, 1.572] -> DELIVERED | per seed [1, 3, 6]: D(A) 0.771, 0.673, 0.770; D(0) 0.510, 0.257, 0.766; logMb(A) 8.59, 8.40, 8.27 vs 9.05, 8.41, 9.04; f_k(A) 0.95, 0.97, 0.98; D(R_k/2) ratio 1.676, 4.363, 1.142
+  10.45 z0.0|k2: D_gen 1.163 x rho 1.1733 = 1.364 | raw R2 D(A) 1.162 vs D(0) 0.991; logMb 10.457 vs 10.460
+  10.45 z0.0|k3: D_gen 1.179 x rho 1.2975 = 1.529 | raw R2 D(A) 1.160 vs D(0) 0.895; logMb 10.457 vs 10.460
+  10.45 z0.3|k2: D_gen 1.181 x rho 1.2322 = 1.455 | raw R2 D(A) 1.099 vs D(0) 0.892; logMb 10.439 vs 10.438
+  10.45 z0.3|k3: D_gen 1.174 x rho 1.3339 = 1.565 | raw R2 D(A) 1.081 vs D(0) 0.810; logMb 10.439 vs 10.438
+[alt] dwarf word: DWARFS BORDERLINE; giants word: GIANTS OVERSUPPLIED (z0.0|k3, z0.3|k2, z0.3|k3); delivers: False
+  9.4|z0.0|k2  spec D_ext 0.654 x rho_A 1.3516 (SE 0.1580) x rho_E3 1.0499 = D_ext 0.928 [0.707, 1.219] -> DELIVERED | per seed [0, 8, 19]: D(A) 0.795, 1.081, 0.755; D(0) 0.596, 0.637, 0.740; logMb(A) 9.28, 9.40, 9.48 vs 9.36, 9.50, 9.48; f_k(A) 0.98, 0.98, 0.98; D(R_k/2) ratio 1.953, 2.750, 1.279
+  9.0|z0.0|k2  spec D_ext 0.500 x rho_A 1.5552 (SE 0.1495) x rho_E3 1.0499 = D_ext 0.816 [0.630, 1.057] -> DELIVERED | per seed [1, 3, 6]: D(A) 0.708, 0.578, 0.621; D(0) 0.401, 0.550, 0.623; logMb(A) 8.59, 8.39, 8.25 vs 9.07, 9.11, 9.05; f_k(A) 0.99, 0.99, 0.99; D(R_k/2) ratio 1.975, 1.023, 1.123
+  9.4|z0.0|k3  spec D_ext 0.633 x rho_A 1.5193 (SE 0.1927) x rho_E3 0.9791 = D_ext 0.941 [0.684, 1.295] -> DELIVERED | per seed [0, 8, 19]: D(A) 0.820, 1.173, 0.763; D(0) 0.541, 0.582, 0.710; logMb(A) 9.28, 9.40, 9.48 vs 9.36, 9.50, 9.48; f_k(A) 0.97, 0.97, 0.97; D(R_k/2) ratio 2.190, 3.349, 1.444
+  9.0|z0.0|k3  spec D_ext 0.489 x rho_A 1.6060 (SE 0.1580) x rho_E3 0.9791 = D_ext 0.769 [0.592, 1.000] -> BORDERLINE | per seed [1, 3, 6]: D(A) 0.715, 0.617, 0.667; D(0) 0.384, 0.576, 0.646; logMb(A) 8.59, 8.39, 8.25 vs 9.07, 9.11, 9.05; f_k(A) 0.99, 0.98, 0.99; D(R_k/2) ratio 2.078, 0.927, 1.189
+  9.4|z0.3|k2  spec D_ext 0.545 x rho_A 1.3927 (SE 0.1423) x rho_E3 1.2093 = D_ext 0.918 [0.621, 1.357] -> DELIVERED | per seed [0, 8, 19]: D(A) 0.733, 1.112, 0.865; D(0) 0.613, 0.619, 0.732; logMb(A) 9.25, 9.39, 9.46 vs 9.35, 9.48, 9.47; f_k(A) 0.97, 0.96, 0.93; D(R_k/2) ratio 1.581, 2.706, 1.438
+  9.0|z0.3|k2  spec D_ext 0.472 x rho_A 1.6619 (SE 0.1549) x rho_E3 1.2093 = D_ext 0.949 [0.634, 1.420] -> DELIVERED | per seed [1, 3, 6]: D(A) 0.731, 0.598, 0.668; D(0) 0.485, 0.285, 0.691; logMb(A) 8.59, 8.40, 8.27 vs 9.05, 8.41, 9.04; f_k(A) 0.97, 0.98, 0.99; D(R_k/2) ratio 1.642, 3.878, 1.084
+  9.4|z0.3|k3  spec D_ext 0.516 x rho_A 1.5369 (SE 0.1758) x rho_E3 1.1270 = D_ext 0.893 [0.630, 1.267] -> DELIVERED | per seed [0, 8, 19]: D(A) 0.739, 1.206, 0.823; D(0) 0.546, 0.574, 0.685; logMb(A) 9.25, 9.39, 9.46 vs 9.35, 9.48, 9.47; f_k(A) 0.95, 0.95, 0.80; D(R_k/2) ratio 1.714, 3.206, 1.763
+  9.0|z0.3|k3  spec D_ext 0.472 x rho_A 1.8000 (SE 0.2095) x rho_E3 1.1270 = D_ext 0.957 [0.644, 1.424] -> DELIVERED | per seed [1, 3, 6]: D(A) 0.700, 0.611, 0.699; D(0) 0.463, 0.233, 0.695; logMb(A) 8.59, 8.40, 8.27 vs 9.05, 8.41, 9.04; f_k(A) 0.95, 0.97, 0.98; D(R_k/2) ratio 1.676, 4.363, 1.144
+  10.45 z0.0|k2: D_gen 1.054 x rho 1.1732 = 1.237 | raw R2 D(A) 1.053 vs D(0) 0.898; logMb 10.457 vs 10.460
+  10.45 z0.0|k3: D_gen 1.068 x rho 1.2968 = 1.385 | raw R2 D(A) 1.051 vs D(0) 0.811; logMb 10.457 vs 10.460
+  10.45 z0.3|k2: D_gen 1.070 x rho 1.2330 = 1.319 | raw R2 D(A) 0.996 vs D(0) 0.808; logMb 10.439 vs 10.438
+  10.45 z0.3|k3: D_gen 1.062 x rho 1.3343 = 1.417 | raw R2 D(A) 0.978 vs D(0) 0.733; logMb 10.439 vs 10.438
+  reported, direct geometric mean D at R2 (own masses), canonical 9.4: z0.0 k2 0.954, z0.0 k3 0.994, z0.3 k2 0.981, z0.3 k3 0.995
+  reported, direct geometric mean D at R2 (own masses), alt 9.4: z0.0 k2 0.866, z0.0 k3 0.902, z0.3 k2 0.890, z0.3 k3 0.902
+  reported, direct geometric mean D at R2 (own masses), canonical 9.0: z0.0 k2 0.697, z0.0 k3 0.732, z0.3 k2 0.731, z0.3 k3 0.737
+  reported, direct geometric mean D at R2 (own masses), alt 9.0: z0.0 k2 0.634, z0.0 k3 0.665, z0.3 k2 0.664, z0.3 k3 0.669
+[canonical] MUTATE MU_A0_A3: {"applicable": true, "amp": "A3", "base": "DWARFS DELIVERED", "twin": "DWARFS SHORT (9.0|z0.0|k2, 9.0|z0.0|k3, 9.4|z0.3|k2, 9.0|z0.3|k2, 9.4|z0.3|k3, 9.0|z0.3|k3)", "bites": true}
+[canonical] MUTATE MU_A0_A2: {"applicable": true, "amp": "A2", "base": "DWARFS DELIVERED", "twin": "DWARFS SHORT (9.0|z0.0|k2, 9.0|z0.0|k3, 9.4|z0.3|k2, 9.0|z0.3|k2, 9.4|z0.3|k3, 9.0|z0.3|k3)", "bites": true}
+[canonical] MUTATE MU_A0: {"applicable": true, "amp": "A3", "base": "DWARFS DELIVERED", "twin": "DWARFS SHORT (9.0|z0.0|k2, 9.0|z0.0|k3, 9.4|z0.3|k2, 9.0|z0.3|k2, 9.4|z0.3|k3, 9.0|z0.3|k3)", "bites": true}
+[canonical] MUTATE MU_A1: {"applicable": false, "base": "DWARFS DELIVERED", "twin": "DWARFS DELIVERED", "bites": true}
+[canonical] MUTATE MU_G: {"D": {"z0.0|k2": 2.136997449270802, "z0.0|k3": 2.806734842270274, "z0.3|k2": 2.703052381297232, "z0.3|k3": 3.5401115482665633}, "word": "GIANTS OVERSUPPLIED (z0.0|k2, z0.0|k3, z0.3|k2, z0.3|k3)", "base": "GIANTS OVERSUPPLIED (z0.0|k2, z0.0|k3, z0.3|k3)", "applicable": false, "sees_oversupply": true, "bites": null}
+[alt] MUTATE MU_A0_A3: {"applicable": true, "amp": "A3", "base": "DWARFS DELIVERED", "twin": "DWARFS SHORT (9.4|z0.0|k2, 9.0|z0.0|k2, 9.0|z0.0|k3, 9.4|z0.3|k2, 9.0|z0.3|k2, 9.4|z0.3|k3, 9.0|z0.3|k3)", "bites": true}
+[alt] MUTATE MU_A0: {"applicable": true, "amp": "A3", "base": "DWARFS DELIVERED", "twin": "DWARFS SHORT (9.4|z0.0|k2, 9.0|z0.0|k2, 9.0|z0.0|k3, 9.4|z0.3|k2, 9.0|z0.3|k2, 9.4|z0.3|k3, 9.0|z0.3|k3)", "bites": true}
+[alt] MUTATE MU_A1: {"applicable": false, "base": "DWARFS DELIVERED", "twin": "DWARFS DELIVERED", "bites": true}
+[alt] MUTATE MU_G: {"D": {"z0.0|k2": 1.9382117793341802, "z0.0|k3": 2.5428773644669365, "z0.3|k2": 2.451547509330654, "z0.3|k3": 3.2080917091651697}, "word": "GIANTS OVERSUPPLIED (z0.0|k2, z0.0|k3, z0.3|k2, z0.3|k3)", "base": "GIANTS OVERSUPPLIED (z0.0|k2, z0.0|k3, z0.3|k3)", "applicable": false, "sees_oversupply": true, "bites": null}
+
+Adopts nothing. kappa = 1/2 FITTED; not theory closed.
