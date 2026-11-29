@@ -1,0 +1,10 @@
+# run from neon_push/work/NEON04_relative_speed_key/ (paths are relative to the repository)
+shasum -a 256 CRITERIA.md > CRITERIA_SHA256.txt; date -u +%Y-%m-%dT%H:%M:%SZ >> CRITERIA_SHA256.txt
+(time nice -n 19 python3 -I -B neon04_derive.py neon04_derive.json > neon04_derive.out) 2> time_derive.txt
+(time nice -n 19 python3 -I -B neon04_numbers.py neon04_numbers.json > neon04_numbers.out) 2> time_numbers.txt
+nice -n 19 python3 -I -B neon04_numbers.py neon04_numbers_MT1a.json --mutate MT1a > neon04_numbers_MT1a.out
+nice -n 19 python3 -I -B neon04_numbers.py neon04_numbers_MT1b.json --mutate MT1b > neon04_numbers_MT1b.out
+nice -n 19 python3 -I -B neon04_numbers.py neon04_numbers_MT2.json --mutate MT2 > neon04_numbers_MT2.out
+# POST HOC (AMENDMENTS.md A1)
+(time nice -n 19 python3 -I -B neon04_A1_precision.py neon04_numbers.json neon04_A1.json > neon04_A1.out) 2> time_A1.txt
+(time nice -n 19 python3 -I -B neon04_A2_parallel.py neon04_numbers.json neon04_A2.json > neon04_A2.out) 2> time_A2.txt
