@@ -1,0 +1,17 @@
+NEON03; criteria 58db0bfe1808; mutate MT3
+
+=== Part A: OUT1's L2 from PAPER70's printed stress tensors (local frame) ===
+S_k of T^P: [0, 0, 0] | T^W: [0, 0, 0] | T^Q: [0, 0, 0]
+S_k total: [0, 0, 0]
+n.E (P equation's n-component, lambda free): d0*gamma - l0*(Fp*gamma + 1) - lambda
+convention relation S_k(PAPER70, any lambda) - (n.E) P_k: [0, 0, 0]
+Part A word: KA1 PASS
+
+=== Part C: spherical reduction (t, r), direct Euler-Lagrange variation, S_r = E_beta / (sqrt(c) e) ===
+  E1 P.A                           FLUX      |S_r|/M non-static: 1.6e-01, 3.8e-01, 4.2e-02 | static |S_r|/M 7.5e-01, |eps|/M 1.0e+00, |sigma_rr|/M 9.8e-02  (0 s)
+  I1 f(Q,A^2,P^2,P.A)              FLUX      |S_r|/M non-static: 2.0e+00, 1.1e+00, 2.6e+00 | static |S_r|/M 9.5e-02, |eps|/M 1.0e+00, |sigma_rr|/M 3.0e-01  (2 s)
+  I3 (D_m P_n)(D^m P^n)            FLUX      |S_r|/M non-static: 2.6e+00, 3.0e-01, 1.2e+00 | static |S_r|/M 4.9e+00, |eps|/M 1.0e+00, |sigma_rr|/M 2.7e+00  (2 s)
+
+MT3 word: MT3 BITES (constraint off: flux in ['E1 P.A', 'I1 f(Q,A^2,P^2,P.A)', 'I3 (D_m P_n)(D^m P^n)'])
+
+CPU wall 2.5 s

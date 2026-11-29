@@ -1,0 +1,9 @@
+# run from neon_push/work/NEON03_auxiliary_flux/ (paths are relative to the repository)
+shasum -a 256 CRITERIA.md > CRITERIA_SHA256.txt; date -u +%Y-%m-%dT%H:%M:%SZ >> CRITERIA_SHA256.txt
+{ echo "A1 (pre-data amendment):"; shasum -a 256 AMENDMENTS.md; date -u +%Y-%m-%dT%H:%M:%SZ; } >> CRITERIA_SHA256.txt
+(time nice -n 19 python3 -I -B neon03.py neon03.json > neon03.out) 2> time_main.txt
+nice -n 19 python3 -I -B neon03.py neon03_MT2.json --mutate MT2 > neon03_MT2.out
+nice -n 19 python3 -I -B neon03.py neon03_MT3.json --mutate MT3 > neon03_MT3.out
+# POST HOC (AMENDMENTS.md A2, A3)
+nice -n 19 python3 -I -B neon03.py neon03_A2_exit.json --exitcheck > neon03_A2_exit.out
+nice -n 19 python3 -I -B neon03_A3_skin_posthoc.py neon03.json neon03_A3.json > neon03_A3.out
