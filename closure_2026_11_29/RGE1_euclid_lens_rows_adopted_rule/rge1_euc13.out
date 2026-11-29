@@ -1,0 +1,32 @@
+RGE1 gate G3 (EUC18's population gate through EUC13) with the adopted layout. Criteria dad9ec1087.
+runs present: law yes, adopted yes, Mm yes, Mp yes, F1b_law yes, F1b_adopted yes
+PASS KA6 G3 law: gate block and members equal EUC18's runs/primary/euc13_results.json to 1e-9
+PASS KA6 G3 F1b_law: gate block and members equal EUC18's runs/F1b/euc13_results.json to 1e-9
+
+| gate | footing | members, b_med intervals (law mode -> adopted) | f25 intervals (law mode -> adopted) | Q1 committed -> adopted | Q2 committed -> adopted |
+|---|---|---|---|---|---|
+| G3 | canonical | M1 [+0.1250, +0.1791] -> [+0.1202, +0.1759]; M2 [+0.1622, +0.2608] -> [+0.1570, +0.2568]; M3 envelope [+0.1226, +0.1563] -> [+0.1170, +0.1507] | [0.2835, 0.3588] -> [0.2738, 0.3487]; [0.3579, 0.5063] -> [0.3480, 0.4975]; [0.2870, 0.3431] -> [0.2772, 0.3336] | NO VERDICT -> NO VERDICT | CEILING BROKEN -> CEILING BROKEN |
+| G3 | alt | M1 [+0.1074, +0.1616] -> [+0.1043, +0.1586]; M2 [+0.1455, +0.2444] -> [+0.1412, +0.2418]; M3 envelope [+0.1056, +0.1381] -> [+0.1025, +0.1351] | [0.2562, 0.3303] -> [0.2500, 0.3261]; [0.3333, 0.4822] -> [0.3290, 0.4798]; [0.2614, 0.3155] -> [0.2567, 0.3094] | NO VERDICT -> NO VERDICT | CEILING BROKEN -> CEILING BROKEN |
+  Q1 canonical: committed NO VERDICT; adopted NO VERDICT; brackets Mm NO VERDICT, Mp NO VERDICT, F1b_adopted NO VERDICT -> READING UNCHANGED, ROBUST
+  Q1 alt: committed NO VERDICT; adopted NO VERDICT; brackets Mm NO VERDICT, Mp NO VERDICT, F1b_adopted NO VERDICT -> READING UNCHANGED, ROBUST
+  Q2 canonical: committed CEILING BROKEN; adopted CEILING BROKEN; brackets Mm CEILING BROKEN, Mp CEILING BROKEN, F1b_adopted NO VERDICT -> READING UNCHANGED, FRAGILE
+  Q2 alt: committed CEILING BROKEN; adopted CEILING BROKEN; brackets Mm CEILING BROKEN, Mp NO VERDICT, F1b_adopted NO VERDICT -> READING UNCHANGED, FRAGILE
+
+Brackets, f25 lowest lower bound over members / largest b_med upper bound:
+  law          canonical f25 lo min 0.2835, b_med hi max +0.2608 | alt f25 lo min 0.2562, b_med hi max +0.2444
+  adopted      canonical f25 lo min 0.2738, b_med hi max +0.2568 | alt f25 lo min 0.2500, b_med hi max +0.2418
+  Mm           canonical f25 lo min 0.2766, b_med hi max +0.2582 | alt f25 lo min 0.2522, b_med hi max +0.2427
+  Mp           canonical f25 lo min 0.2693, b_med hi max +0.2547 | alt f25 lo min 0.2475, b_med hi max +0.2401
+  F1b_law      canonical f25 lo min 0.2506, b_med hi max +0.2419 | alt f25 lo min 0.2284, b_med hi max +0.2247
+  F1b_adopted  canonical f25 lo min 0.2419, b_med hi max +0.2372 | alt f25 lo min 0.2226, b_med hi max +0.2225
+
+Members (point b_med, f25), law mode -> adopted:
+  M1 canonical: b_med +0.1520 -> +0.1470; f25 0.3205 -> 0.3108
+  M1 alt: b_med +0.1341 -> +0.1309; f25 0.2926 -> 0.2867
+  M2 canonical: b_med +0.2104 -> +0.2057; f25 0.4320 -> 0.4242
+  M2 alt: b_med +0.1935 -> +0.1907; f25 0.4054 -> 0.4001
+  M3 mu10 full canonical: b_med +0.1455 -> +0.1393; f25 0.3242 -> 0.3139
+  M3 mu10 full alt: b_med +0.1268 -> +0.1232; f25 0.2973 -> 0.2921
+  M3 mu10 sis canonical: b_med +0.1345 -> +0.1287; f25 0.3045 -> 0.2948
+  M3 mu10 sis alt: b_med +0.1163 -> +0.1130; f25 0.2799 -> 0.2747
+kappa = 1/2 and 5.41 FITTED. Adopts nothing, relabels nothing.
