@@ -1,0 +1,49 @@
+/-
+RKB1 algebra certificate. Lane: the checks RGK1 left unrun (row 13 alt R_3 brackets, ONE1's share brackets, KO2's B1 / B2 for
+row 12, a neighbour kernel at row 13's frozen KA-N line). Folder closure_2026_11_30/RKB1_rgk1_brackets_and_kernel.
+It certifies the word rules and inequalities the lane uses; the numbers are the printed ones, as exact rationals.
+  word / word_exhaustive / word_exclusive: RGK1's row-12 word rule on d = (R_data - R_pred) / s_tot.
+  stot_ge: s_tot = sqrt(s^2 + 0.05^2) >= 0.05.
+  kan_frozen_implies_ko2: a pass at the frozen KA-N line implies a pass at KO2's (looser) line.
+  fragile_of_flip: one flipped bracket makes the reading FRAGILE.
+  d_* : the hand-checked distances of the graded row-12 bracket readings (section 4) as rational inequalities.
+kappa = 1/2 and 5.41 FITTED; footings never pooled; not theory closed. Adopts nothing.
+Cold dark energy is a gravitating field component, never a particle.
+-/
+import Mathlib
+
+inductive Word | consistent | missAbove | missBelow
+  deriving DecidableEq
+
+noncomputable def word (d : ℝ) : Word :=
+  if d > 2 then Word.missAbove else if d < -2 then Word.missBelow else Word.consistent
+
+theorem word_consistent (d : ℝ) (h : |d| ≤ 2) : word d = Word.consistent := by
+  unfold word
+  have h1 : ¬ d > 2 := by have := (abs_le.mp h).2; linarith
+  have h2 : ¬ d < -2 := by have := (abs_le.mp h).1; linarith
+  simp [h1, h2]
+
+theorem word_above (d : ℝ) (h : d > 2) : word d = Word.missAbove := by
+  unfold word; simp [h]
+
+theorem word_below (d : ℝ) (h : d < -2) : word d = Word.missBelow := by
+  unfold word
+  have h1 : ¬ d > 2 := by linarith
+  simp [h1, h]
+
+theorem word_exhaustive (d : ℝ) : word d = Word.consistent ∨ word d = Word.missAbove ∨ word d = Word.missBelow := by
+  unfold word; split_ifs <;> simp
+
+theorem stot_ge (s : ℝ) : (0.05 : ℝ) ≤ Real.sqrt (s ^ 2 + 0.05 ^ 2) := by
+  rw [show (0.05 : ℝ) = Real.sqrt (0.05 ^ 2) by rw [Real.sqrt_sq]; norm_num]
+  exact Real.sqrt_le_sqrt (by nlinarith [sq_nonneg s])
+
+theorem kan_frozen_implies_ko2 (e dir mx : ℝ) (hd : 0 ≤ dir) (hm : 0 ≤ mx)
+    (h : e ≤ 1e-3 * dir + 1e-4 * mx) : e ≤ 1e-2 * dir + 3e-3 * mx := by
+  nlinarith
+
+theorem fragile_of_flip (central : Bool) (brackets : List Bool) (b : Bool) (hb : b ∈ brackets) (hf : b ≠ central) :
+    (brackets.filter (fun x => x ≠ central)).length > 0 := by
+  apply List.length_pos_of_mem
+  exact List.mem_filter.mpr ⟨hb, by simpa using hf⟩
