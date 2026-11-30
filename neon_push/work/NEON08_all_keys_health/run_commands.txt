@@ -1,0 +1,19 @@
+NEON08 run commands (from this folder unless stated; at most two processes, nice 10)
+
+1. Criteria frozen and hashed:   shasum -a 256 CRITERIA.md > CRITERIA_SHA256.txt; date -u >> CRITERIA_SHA256.txt
+                                 committed alone (bcbdbf7564) before any script existed
+2. Development runs of neon08.py (same command as 3); faults and changes in AMENDMENTS.md A1.
+3. Graded run and wrong twins:   /usr/bin/time -l nice -n 10 python3 -I -B neon08.py > run_main.log 2> time_main.txt
+                                 nice -n 10 python3 -I -B neon08.py MT1 > run_MT1.log 2>&1
+                                 nice -n 10 python3 -I -B neon08.py MT2 > run_MT2.log 2>&1
+   Outputs: neon08.out / .json, neon08_MT1.out / .json, neon08_MT2.out / .json (the *.log files are git-ignored; their
+   text is in the .out files).
+4. POST HOC (A2):                nice -n 10 python3 -I -B neon08_posthoc.py > run_posthoc.log 2>&1
+   Outputs: neon08_posthoc.out / .json. It imports neon08.py by runpy, which rewrites neon08.out / .json identically
+   (checked by diff, runtime line aside); the graded copies were restored byte for byte afterwards.
+5. Lean (from fable_independent_2026/lean_2026):
+   lake env lean ../../neon_push/work/NEON08_all_keys_health/NEON08.lean          > compile.txt          # exit 0
+   lake env lean ../../neon_push/work/NEON08_all_keys_health/NEON08_MUTATE.lean   > compile_MUTATE.txt   # must fail: exit 1, 3 errors
+   lake env lean ../../neon_push/work/NEON08_all_keys_health/NEON08_POSTHOC.lean  > compile_POSTHOC.txt  # exit 0
+Inputs read only: closure_2026_11_10/SRH1_settled_radius_history/srh1_lens.py (prefix executed, halo()),
+                  neon_push/work/NEON07_three_class_closures/neon07.json. Nothing downloaded.

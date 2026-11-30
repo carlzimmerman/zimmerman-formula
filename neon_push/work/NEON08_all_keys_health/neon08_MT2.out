@@ -1,0 +1,94 @@
+NEON08 MT2. kappa = 1/2 and 5.41 FITTED. Adopts nothing.
+criteria sha256 5b70c3ce907ac278b2cda84fdc551943ca7a1b44b9feeeb0d4e4798dfd575773
+
+=== S: the health line in (u, chi), re-derived ===
+KA1a_f_form: residual 0  -> PASS  Kc_pp(key) on dust = chi^2 + n(3 chi u' - u chi') + n^2(3u'^2 - u u'')
+KA1b_vs_NEON07_formula: residual 0  -> PASS  NEON07's Kc_pp = (mu^2)'' w~^2/2 - 2(mu^2)' w~ psi' - mu^2 w~ psi'' + mu^2 psi'^2
+KA1c_n2_is_mu2pp: residual 0  -> PASS  n^2 coefficient = (mu^2)''/(2 mu^4): psi-free
+KA1d_total_derivative: residual 0  -> PASS  constant n: f = (chi + 2n u')^2 - d/dp[n u chi + n^2 u u']
+KA1e_detK_UV: residual 0  -> PASS  UV det K = Kc_hh/(D - 1): Kc_hp drops out
+KA1f_KXX_UV: residual 0  -> PASS  UV K_XX = 1/(D - 1): healthy iff D > 1
+KA1g_Legendre: residual 0  -> PASS  health <=> J = n psi + n^2/(2 mu^2) + V jointly convex in (n, p)
+
+=== reference layout (SRH1 halo(), executed read-only as RRG1 does) ===
+SRH1 prefix executed [22 s]; SRH1 A0 = {'canonical': 9.3603e-11, 'alt': 1.1312e-10}, Msun = 1.989e+30
+rho_bg (cosmic mean cold density today, 5.41/6.41 Omega_m rho_crit, h 0.6736, Om 0.3137721026737606) = 2.2570e-27 kg/m^3
+KA5: PASS  canonical|9.4: rel 2.2e-10, X 59.486, r_s 11.36 kpc, r_ta 449 kpc; canonical|10.45: rel 2.0e-10, X 59.486, r_s 30.48 kpc, r_ta 1006 kpc; canonical|11.5: rel 1.9e-10, X 59.486, r_s 81.67 kpc, r_ta 2252 kpc; alt|9.4: rel 2.2e-10, X 59.503, r_s 11.36 kpc, r_ta 449 kpc; alt|10.45: rel 2.0e-10, X 59.503, r_s 30.49 kpc, r_ta 1006 kpc; alt|11.5: rel 1.9e-10, X 59.503, r_s 81.67 kpc, r_ta 2252 kpc
+KA4: PASS  r_M(10.45, canonical) = 6.47839 kpc
+lift point canonical: s_g = 0.47113, |d ln s/dr| = 69.184/Mpc, mu_lift,1 = 587.17/Mpc, mu_lift,0.9 = 528.45/Mpc, 1/mu_lift,1 = 1.7031 kpc
+lift point alt: s_g = 0.44072, |d ln s/dr| = 71.736/Mpc, mu_lift,1 = 594.67/Mpc, mu_lift,0.9 = 535.21/Mpc, 1/mu_lift,1 = 1.6816 kpc
+
+=== KA2: NEON07's A7 key family from this lane's own (u, chi) code ===
+KA2 canonical: mu_lo 1: lift 52.8, lowest fail 1e-27/1e-27/1e-27/1e-27; mu_lo 10: lift 5.28, lowest fail 1e-27/1e-27/1e-27/1e-27; mu_lo 100: lift 0.528, lowest fail 1e-27/1e-27/1e-27/1e-27; mu_lo 1000: lift 0.0528, lowest fail 1e-27/1e-27/1e-27/1e-27; psi = 0 members failing: 16 of 16
+KA2 alt: mu_lo 1: lift 53.5, lowest fail 1e-27/1e-27/1e-27/1e-27; mu_lo 10: lift 5.35, lowest fail 1e-27/1e-27/1e-27/1e-27; mu_lo 100: lift 0.535, lowest fail 1e-27/1e-27/1e-27/1e-27; mu_lo 1000: lift 0.0535, lowest fail 1e-27/1e-27/1e-27/1e-27; psi = 0 members failing: 16 of 16
+KA2: FAIL  NEON07's A7 table reproduced (lift to 3 digits, lowest failing frozen density per member, 15 of 16 psi = 0 fail)
+KA3: FAIL  canonical: F_bar/g 5.944e-06, margin -1.8100..-1.8100; alt: F_bar/g 6.020e-06, margin -1.8100..-1.8100
+
+=== P1: family C on the brief's density path ===
+P1 canonical: passing members 0 of 24: []
+   sb0.015_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.0841 (rho_hi 1.20e-23); where the key drops -1.040e+00 -> fail
+   sb0.015_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.0841 (rho_hi 1.20e-23); where the key drops -1.133e+00 -> fail
+   sb0.015_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -4.336e+00 @ s 0.0127, G2 -4.336e+00 @ s 0.0127 (rho_hi 7.44e-26); where the key drops -4.336e+00 -> fail
+   sb0.02_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.0971 (rho_hi 1.70e-23); where the key drops -1.023e+00 -> fail
+   sb0.02_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.0971 (rho_hi 1.70e-23); where the key drops -1.076e+00 -> fail
+   sb0.02_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -2.889e+00 @ s 0.0154, G2 -2.889e+00 @ s 0.0154 (rho_hi 1.29e-25); where the key drops -2.889e+00 -> fail
+   sb0.03_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.1277 (rho_hi 3.21e-23); where the key drops -1.019e+00 -> fail
+   sb0.03_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.1277 (rho_hi 3.21e-23); where the key drops -1.062e+00 -> fail
+   sb0.03_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -2.561e+00 @ s 0.0208, G2 -2.561e+00 @ s 0.0208 (rho_hi 3.02e-25); where the key drops -2.561e+00 -> fail
+   sb0.05_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.1535 (rho_hi 4.83e-23); where the key drops -1.022e+00 -> fail
+   sb0.05_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.1535 (rho_hi 4.83e-23); where the key drops -1.074e+00 -> fail
+   sb0.05_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -2.839e+00 @ s 0.0314, G2 -2.839e+00 @ s 0.0314 (rho_hi 9.40e-25); where the key drops -2.839e+00 -> fail
+   sb0.08_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.1941 (rho_hi 8.00e-23); where the key drops -1.030e+00 -> fail
+   sb0.08_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.1941 (rho_hi 8.00e-23); where the key drops -1.100e+00 -> fail
+   sb0.08_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -3.503e+00 @ s 0.0461, G2 -3.503e+00 @ s 0.0461 (rho_hi 2.63e-24); where the key drops -3.503e+00 -> fail
+   sb0.12_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.2378 (rho_hi 1.22e-22); where the key drops -1.041e+00 -> fail
+   sb0.12_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.2378 (rho_hi 1.22e-22); where the key drops -1.135e+00 -> fail
+   sb0.12_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -4.365e+00 @ s 0.0635, G2 -4.365e+00 @ s 0.0635 (rho_hi 6.00e-24); where the key drops -4.365e+00 -> fail
+   sb0.2_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.3070 (rho_hi 2.04e-22); where the key drops -1.057e+00 -> fail
+   sb0.2_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.3070 (rho_hi 2.04e-22); where the key drops -1.190e+00 -> fail
+   sb0.2_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -5.746e+00 @ s 0.0924, G2 -5.746e+00 @ s 0.0924 (rho_hi 1.51e-23); where the key drops -5.746e+00 -> fail
+   sb0.3_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.8894, G2 -1.810e+00 @ s 0.3759 (rho_hi 3.05e-22); where the key drops -1.072e+00 -> fail
+   sb0.3_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.8894, G2 -1.810e+00 @ s 0.3759 (rho_hi 3.05e-22); where the key drops -1.237e+00 -> fail
+   sb0.3_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -6.925e+00 @ s 0.1209, G2 -6.925e+00 @ s 0.1209 (rho_hi 2.83e-23); where the key drops -6.925e+00 -> fail
+P1 alt: passing members 0 of 24: []
+   sb0.015_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.0813 (rho_hi 1.38e-23); where the key drops -1.046e+00 -> fail
+   sb0.015_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.0813 (rho_hi 1.38e-23); where the key drops -1.153e+00 -> fail
+   sb0.015_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -4.825e+00 @ s 0.0127, G2 -4.825e+00 @ s 0.0127 (rho_hi 9.74e-26); where the key drops -4.825e+00 -> fail
+   sb0.02_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.0939 (rho_hi 1.94e-23); where the key drops -1.026e+00 -> fail
+   sb0.02_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.0939 (rho_hi 1.94e-23); where the key drops -1.086e+00 -> fail
+   sb0.02_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -3.155e+00 @ s 0.0154, G2 -3.155e+00 @ s 0.0154 (rho_hi 1.69e-25); where the key drops -3.155e+00 -> fail
+   sb0.03_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.1277 (rho_hi 3.91e-23); where the key drops -1.021e+00 -> fail
+   sb0.03_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.1277 (rho_hi 3.91e-23); where the key drops -1.070e+00 -> fail
+   sb0.03_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -2.762e+00 @ s 0.0208, G2 -2.762e+00 @ s 0.0208 (rho_hi 3.91e-25); where the key drops -2.762e+00 -> fail
+   sb0.05_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.1484 (rho_hi 5.43e-23); where the key drops -1.025e+00 -> fail
+   sb0.05_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.1484 (rho_hi 5.43e-23); where the key drops -1.081e+00 -> fail
+   sb0.05_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -3.038e+00 @ s 0.0312, G2 -3.038e+00 @ s 0.0312 (rho_hi 1.19e-24); where the key drops -3.038e+00 -> fail
+   sb0.08_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.1878 (rho_hi 8.91e-23); where the key drops -1.033e+00 -> fail
+   sb0.08_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.1878 (rho_hi 8.91e-23); where the key drops -1.108e+00 -> fail
+   sb0.08_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -3.710e+00 @ s 0.0457, G2 -3.710e+00 @ s 0.0456 (rho_hi 3.26e-24); where the key drops -3.710e+00 -> fail
+   sb0.12_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.2300 (rho_hi 1.35e-22); where the key drops -1.043e+00 -> fail
+   sb0.12_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.2300 (rho_hi 1.35e-22); where the key drops -1.142e+00 -> fail
+   sb0.12_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -4.559e+00 @ s 0.0626, G2 -4.559e+00 @ s 0.0626 (rho_hi 7.28e-24); where the key drops -4.559e+00 -> fail
+   sb0.2_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.2969 (rho_hi 2.23e-22); where the key drops -1.059e+00 -> fail
+   sb0.2_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.3506, G2 -1.810e+00 @ s 0.2969 (rho_hi 2.23e-22); where the key drops -1.194e+00 -> fail
+   sb0.2_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -5.861e+00 @ s 0.0904, G2 -5.861e+00 @ s 0.0904 (rho_hi 1.78e-23); where the key drops -5.861e+00 -> fail
+   sb0.3_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 -1.810e+00 @ s 0.8894, G2 -1.810e+00 @ s 0.3636 (rho_hi 3.30e-22); where the key drops -1.072e+00 -> fail
+   sb0.3_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 -1.810e+00 @ s 0.8894, G2 -1.810e+00 @ s 0.3636 (rho_hi 3.30e-22); where the key drops -1.237e+00 -> fail
+   sb0.3_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -6.914e+00 @ s 0.1176, G2 -6.914e+00 @ s 0.1176 (rho_hi 3.25e-23); where the key drops -6.914e+00 -> fail
+rho_ref(s) canonical (kg/m^3; cells 9.4 / 10.45 / 11.5 | 8.0 / 9.0): s 0.0100: 3.7e-26/1.2e-26/3.9e-27 | 1.6e-25/5.7e-26; s 0.0200: 2.7e-25/8.9e-26/3.0e-26 | 1.2e-24/4.1e-25; s 0.0300: 8.3e-25/2.8e-25/9.4e-26 | 3.5e-24/1.2e-24; s 0.0500: 3.3e-24/1.1e-24/3.9e-25 | 1.3e-23/4.8e-24; s 0.0800: 1.1e-23/3.9e-24/1.4e-24 | 4.0e-23/1.6e-23; s 0.1200: 2.8e-23/1.1e-23/4.0e-24 | 9.8e-23/4.0e-23; s 0.2000: 8.5e-23/3.5e-23/1.4e-23 | 2.8e-22/1.2e-22; s 0.3000: 1.9e-22/8.3e-23/3.5e-23 | 5.9e-22/2.7e-22; s 0.4711: 4.8e-22/2.2e-22/9.6e-23 | 1.4e-21/6.5e-22; s 0.7000: 1.2e-21/5.5e-22/2.6e-22 | 3.2e-21/1.6e-21; s 0.9000: 3.0e-21/1.4e-21/7.0e-22 | 7.9e-21/4.0e-21; s 0.9900: 1.1e-20/5.6e-21/2.8e-21 | 2.9e-20/1.5e-20
+budget (reported) canonical: int sqrt(F')/(K rho_hi) dp over [0.01, s_g] = 111.847 kpc = 65.67 x 1/mu_lift,1
+rho_ref(s) alt (kg/m^3; cells 9.4 / 10.45 / 11.5 | 8.0 / 9.0): s 0.0100: 4.9e-26/1.6e-26/5.2e-27 | 2.1e-25/7.4e-26; s 0.0200: 3.5e-25/1.2e-25/3.9e-26 | 1.5e-24/5.3e-25; s 0.0300: 1.1e-24/3.6e-25/1.2e-25 | 4.4e-24/1.6e-24; s 0.0500: 4.1e-24/1.5e-24/5.1e-25 | 1.6e-23/6.1e-24; s 0.0800: 1.3e-23/4.9e-24/1.8e-24 | 4.9e-23/1.9e-23; s 0.1200: 3.4e-23/1.3e-23/4.9e-24 | 1.2e-22/4.9e-23; s 0.2000: 1.0e-22/4.2e-23/1.7e-23 | 3.2e-22/1.4e-22; s 0.3000: 2.3e-22/9.8e-23/4.1e-23 | 6.8e-22/3.1e-22; s 0.4407: 4.8e-22/2.2e-22/9.6e-23 | 1.4e-21/6.5e-22; s 0.7000: 1.3e-21/6.2e-22/2.9e-22 | 3.6e-21/1.8e-21; s 0.9000: 3.3e-21/1.6e-21/7.8e-22 | 8.8e-21/4.4e-21; s 0.9900: 1.2e-20/6.1e-21/3.0e-21 | 3.2e-20/1.6e-20
+budget (reported) alt: int sqrt(F')/(K rho_hi) dp over [0.01, s_g] = 104.573 kpc = 62.19 x 1/mu_lift,1
+
+=== P3: theorem T1 (Lean NEON08.lean) ===
+T1 canonical: concave mu_eff^2 with mu_eff(0.01) = mu_K and mu_eff(0.99) > 0 gives mu_eff(s_g) > 6.4687e+06/Mpc; lifting needs < 587.2/Mpc: ratio 1.102e+04 -> excludes True
+T1 alt: concave mu_eff^2 with mu_eff(0.01) = mu_K and mu_eff(0.99) > 0 gives mu_eff(s_g) > 6.6556e+06/Mpc; lifting needs < 594.7/Mpc: ratio 1.119e+04 -> excludes True
+P3_h3_cusp: PASS  rho_ref y / A -> 1 as y -> 0 (NFW 1/y cusp: unbounded): {'canonical': 0.9999980000030001, 'alt': 0.999998000003}
+P3 numeric (family C at N = 1e30 x K rho_bg at every s): healthy members canonical: []
+P3 numeric (family C at N = 1e30 x K rho_bg at every s): healthy members alt: []
+
+=== words ===
+known answers all pass: False
+canonical: P1 NOT EVALUABLE; P3 NO KEY EXISTS (THEOREM, hypotheses named)  (final words also need the twins to bite and Lean exit 0 / mutant exit 1)
+alt: P1 NOT EVALUABLE; P3 NO KEY EXISTS (THEOREM, hypotheses named)  (final words also need the twins to bite and Lean exit 0 / mutant exit 1)
+MT2 bites (BBN key unhealthy everywhere: max margin [-1.8099999999999994, -1.8099999999999994], every member fails True): True

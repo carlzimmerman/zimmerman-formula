@@ -1,0 +1,125 @@
+NEON08 main. kappa = 1/2 and 5.41 FITTED. Adopts nothing.
+criteria sha256 5b70c3ce907ac278b2cda84fdc551943ca7a1b44b9feeeb0d4e4798dfd575773
+
+=== S: the health line in (u, chi), re-derived ===
+KA1a_f_form: residual 0  -> PASS  Kc_pp(key) on dust = chi^2 + n(3 chi u' - u chi') + n^2(3u'^2 - u u'')
+KA1b_vs_NEON07_formula: residual 0  -> PASS  NEON07's Kc_pp = (mu^2)'' w~^2/2 - 2(mu^2)' w~ psi' - mu^2 w~ psi'' + mu^2 psi'^2
+KA1c_n2_is_mu2pp: residual 0  -> PASS  n^2 coefficient = (mu^2)''/(2 mu^4): psi-free
+KA1d_total_derivative: residual 0  -> PASS  constant n: f = (chi + 2n u')^2 - d/dp[n u chi + n^2 u u']
+KA1e_detK_UV: residual 0  -> PASS  UV det K = Kc_hh/(D - 1): Kc_hp drops out
+KA1f_KXX_UV: residual 0  -> PASS  UV K_XX = 1/(D - 1): healthy iff D > 1
+KA1g_Legendre: residual 0  -> PASS  health <=> J = n psi + n^2/(2 mu^2) + V jointly convex in (n, p)
+
+=== reference layout (SRH1 halo(), executed read-only as RRG1 does) ===
+SRH1 prefix executed [22 s]; SRH1 A0 = {'canonical': 9.3603e-11, 'alt': 1.1312e-10}, Msun = 1.989e+30
+rho_bg (cosmic mean cold density today, 5.41/6.41 Omega_m rho_crit, h 0.6736, Om 0.3137721026737606) = 2.2570e-27 kg/m^3
+KA5: PASS  canonical|9.4: rel 2.2e-10, X 59.486, r_s 11.36 kpc, r_ta 449 kpc; canonical|10.45: rel 2.0e-10, X 59.486, r_s 30.48 kpc, r_ta 1006 kpc; canonical|11.5: rel 1.9e-10, X 59.486, r_s 81.67 kpc, r_ta 2252 kpc; alt|9.4: rel 2.2e-10, X 59.503, r_s 11.36 kpc, r_ta 449 kpc; alt|10.45: rel 2.0e-10, X 59.503, r_s 30.49 kpc, r_ta 1006 kpc; alt|11.5: rel 1.9e-10, X 59.503, r_s 81.67 kpc, r_ta 2252 kpc
+KA4: PASS  r_M(10.45, canonical) = 6.47839 kpc
+lift point canonical: s_g = 0.47113, |d ln s/dr| = 69.184/Mpc, mu_lift,1 = 587.17/Mpc, mu_lift,0.9 = 528.45/Mpc, 1/mu_lift,1 = 1.7031 kpc
+lift point alt: s_g = 0.44072, |d ln s/dr| = 71.736/Mpc, mu_lift,1 = 594.67/Mpc, mu_lift,0.9 = 535.21/Mpc, 1/mu_lift,1 = 1.6816 kpc
+
+=== KA2: NEON07's A7 key family from this lane's own (u, chi) code ===
+KA2 canonical: mu_lo 1: lift 52.8, lowest fail 1e-27/1e-27/1e-26/1e-25; mu_lo 10: lift 5.28, lowest fail 1e-26/1e-26/1e-25/1e-24; mu_lo 100: lift 0.528, lowest fail 1e-25/1e-25/1e-24/1e-23; mu_lo 1000: lift 0.0528, lowest fail 1e-24/1e-24/1e-23/1e-22; psi = 0 members failing: 15 of 16
+KA2 alt: mu_lo 1: lift 53.5, lowest fail 1e-27/1e-27/1e-26/1e-25; mu_lo 10: lift 5.35, lowest fail 1e-26/1e-26/1e-25/1e-24; mu_lo 100: lift 0.535, lowest fail 1e-25/1e-25/1e-24/1e-23; mu_lo 1000: lift 0.0535, lowest fail 1e-24/1e-24/1e-23/1e-22; psi = 0 members failing: 15 of 16
+KA2: PASS  NEON07's A7 table reproduced (lift to 3 digits, lowest failing frozen density per member, 15 of 16 psi = 0 fail)
+KA3: PASS  canonical: F_bar/g 5.944e-06, margin 0.1900..0.1900; alt: F_bar/g 6.020e-06, margin 0.1900..0.1900
+
+=== P1: family C on the brief's density path ===
+P1 canonical: passing members 16 of 24: ['sb0.015_lam1.1', 'sb0.015_lam2.0', 'sb0.02_lam1.1', 'sb0.02_lam2.0', 'sb0.03_lam1.1', 'sb0.03_lam2.0', 'sb0.05_lam1.1', 'sb0.05_lam2.0', 'sb0.08_lam1.1', 'sb0.08_lam2.0', 'sb0.12_lam1.1', 'sb0.12_lam2.0', 'sb0.2_lam1.1', 'sb0.2_lam2.0', 'sb0.3_lam1.1', 'sb0.3_lam2.0']
+   sb0.015_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.0841 (rho_hi 1.20e-23); where the key drops +9.596e-01 -> PASS
+   sb0.015_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.0841 (rho_hi 1.20e-23); where the key drops +8.666e-01 -> PASS
+   sb0.015_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -2.336e+00 @ s 0.0127, G2 -2.336e+00 @ s 0.0127 (rho_hi 7.44e-26); where the key drops -2.336e+00 -> fail
+   sb0.02_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.0971 (rho_hi 1.70e-23); where the key drops +9.771e-01 -> PASS
+   sb0.02_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.0971 (rho_hi 1.70e-23); where the key drops +9.244e-01 -> PASS
+   sb0.02_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -8.893e-01 @ s 0.0154, G2 -8.893e-01 @ s 0.0154 (rho_hi 1.29e-25); where the key drops -8.893e-01 -> fail
+   sb0.03_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.1387 (rho_hi 3.86e-23); where the key drops +9.811e-01 -> PASS
+   sb0.03_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.1387 (rho_hi 3.86e-23); where the key drops +9.376e-01 -> PASS
+   sb0.03_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -5.610e-01 @ s 0.0208, G2 -5.610e-01 @ s 0.0208 (rho_hi 3.02e-25); where the key drops -5.610e-01 -> fail
+   sb0.05_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.1535 (rho_hi 4.83e-23); where the key drops +9.777e-01 -> PASS
+   sb0.05_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.1535 (rho_hi 4.83e-23); where the key drops +9.264e-01 -> PASS
+   sb0.05_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -8.392e-01 @ s 0.0314, G2 -8.392e-01 @ s 0.0314 (rho_hi 9.40e-25); where the key drops -8.392e-01 -> fail
+   sb0.08_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.2964, G2 +1.900e-01 @ s 0.1941 (rho_hi 8.00e-23); where the key drops +9.697e-01 -> PASS
+   sb0.08_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.2964, G2 +1.900e-01 @ s 0.1941 (rho_hi 8.00e-23); where the key drops +8.999e-01 -> PASS
+   sb0.08_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -1.503e+00 @ s 0.0461, G2 -1.503e+00 @ s 0.0461 (rho_hi 2.63e-24); where the key drops -1.503e+00 -> fail
+   sb0.12_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.2964, G2 +1.900e-01 @ s 0.2378 (rho_hi 1.22e-22); where the key drops +9.593e-01 -> PASS
+   sb0.12_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.2964, G2 +1.900e-01 @ s 0.2378 (rho_hi 1.22e-22); where the key drops +8.654e-01 -> PASS
+   sb0.12_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -2.365e+00 @ s 0.0635, G2 -2.365e+00 @ s 0.0635 (rho_hi 6.00e-24); where the key drops -2.365e+00 -> fail
+   sb0.2_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.6421, G2 +1.900e-01 @ s 0.3070 (rho_hi 2.04e-22); where the key drops +9.426e-01 -> PASS
+   sb0.2_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.6421, G2 +1.900e-01 @ s 0.3070 (rho_hi 2.04e-22); where the key drops +8.101e-01 -> PASS
+   sb0.2_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -3.746e+00 @ s 0.0924, G2 -3.746e+00 @ s 0.0924 (rho_hi 1.51e-23); where the key drops -3.746e+00 -> fail
+   sb0.3_lam1.1: mu_L 480.4/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.6421, G2 +1.900e-01 @ s 0.3759 (rho_hi 3.05e-22); where the key drops +9.283e-01 -> PASS
+   sb0.3_lam2.0: mu_L 264.2/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.6421, G2 +1.900e-01 @ s 0.3759 (rho_hi 3.05e-22); where the key drops +7.630e-01 -> PASS
+   sb0.3_lam10.0: mu_L 52.8/Mpc lift 1.000; min margin G1 -4.925e+00 @ s 0.1209, G2 -4.925e+00 @ s 0.1209 (rho_hi 2.83e-23); where the key drops -4.925e+00 -> fail
+P1 alt: passing members 16 of 24: ['sb0.015_lam1.1', 'sb0.015_lam2.0', 'sb0.02_lam1.1', 'sb0.02_lam2.0', 'sb0.03_lam1.1', 'sb0.03_lam2.0', 'sb0.05_lam1.1', 'sb0.05_lam2.0', 'sb0.08_lam1.1', 'sb0.08_lam2.0', 'sb0.12_lam1.1', 'sb0.12_lam2.0', 'sb0.2_lam1.1', 'sb0.2_lam2.0', 'sb0.3_lam1.1', 'sb0.3_lam2.0']
+   sb0.015_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.0813 (rho_hi 1.38e-23); where the key drops +9.537e-01 -> PASS
+   sb0.015_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.0813 (rho_hi 1.38e-23); where the key drops +8.470e-01 -> PASS
+   sb0.015_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -2.825e+00 @ s 0.0127, G2 -2.825e+00 @ s 0.0127 (rho_hi 9.74e-26); where the key drops -2.825e+00 -> fail
+   sb0.02_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.0939 (rho_hi 1.94e-23); where the key drops +9.739e-01 -> PASS
+   sb0.02_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.0939 (rho_hi 1.94e-23); where the key drops +9.138e-01 -> PASS
+   sb0.02_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -1.155e+00 @ s 0.0154, G2 -1.155e+00 @ s 0.0154 (rho_hi 1.69e-25); where the key drops -1.155e+00 -> fail
+   sb0.03_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.1387 (rho_hi 4.68e-23); where the key drops +9.787e-01 -> PASS
+   sb0.03_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.1387 (rho_hi 4.68e-23); where the key drops +9.295e-01 -> PASS
+   sb0.03_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -7.619e-01 @ s 0.0208, G2 -7.619e-01 @ s 0.0208 (rho_hi 3.91e-25); where the key drops -7.619e-01 -> fail
+   sb0.05_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.1484 (rho_hi 5.43e-23); where the key drops +9.753e-01 -> PASS
+   sb0.05_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.1864, G2 +1.900e-01 @ s 0.1484 (rho_hi 5.43e-23); where the key drops +9.185e-01 -> PASS
+   sb0.05_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -1.038e+00 @ s 0.0312, G2 -1.038e+00 @ s 0.0312 (rho_hi 1.19e-24); where the key drops -1.038e+00 -> fail
+   sb0.08_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.2964, G2 +1.900e-01 @ s 0.1878 (rho_hi 8.91e-23); where the key drops +9.672e-01 -> PASS
+   sb0.08_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.2964, G2 +1.900e-01 @ s 0.1878 (rho_hi 8.91e-23); where the key drops +8.916e-01 -> PASS
+   sb0.08_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -1.710e+00 @ s 0.0457, G2 -1.710e+00 @ s 0.0456 (rho_hi 3.26e-24); where the key drops -1.710e+00 -> fail
+   sb0.12_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.2964, G2 +1.900e-01 @ s 0.2300 (rho_hi 1.35e-22); where the key drops +9.569e-01 -> PASS
+   sb0.12_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.2964, G2 +1.900e-01 @ s 0.2300 (rho_hi 1.35e-22); where the key drops +8.576e-01 -> PASS
+   sb0.12_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -2.559e+00 @ s 0.0626, G2 -2.559e+00 @ s 0.0626 (rho_hi 7.28e-24); where the key drops -2.559e+00 -> fail
+   sb0.2_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.6421, G2 +1.900e-01 @ s 0.2969 (rho_hi 2.23e-22); where the key drops +9.412e-01 -> PASS
+   sb0.2_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.6421, G2 +1.900e-01 @ s 0.2969 (rho_hi 2.23e-22); where the key drops +8.056e-01 -> PASS
+   sb0.2_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -3.861e+00 @ s 0.0904, G2 -3.861e+00 @ s 0.0904 (rho_hi 1.78e-23); where the key drops -3.861e+00 -> fail
+   sb0.3_lam1.1: mu_L 486.6/Mpc lift 0.110; min margin G1 +1.900e-01 @ s 0.6421, G2 +1.900e-01 @ s 0.3636 (rho_hi 3.30e-22); where the key drops +9.284e-01 -> PASS
+   sb0.3_lam2.0: mu_L 267.6/Mpc lift 0.200; min margin G1 +1.900e-01 @ s 0.6421, G2 +1.900e-01 @ s 0.3636 (rho_hi 3.30e-22); where the key drops +7.634e-01 -> PASS
+   sb0.3_lam10.0: mu_L 53.5/Mpc lift 1.000; min margin G1 -4.914e+00 @ s 0.1176, G2 -4.914e+00 @ s 0.1176 (rho_hi 3.25e-23); where the key drops -4.914e+00 -> fail
+rho_ref(s) canonical (kg/m^3; cells 9.4 / 10.45 / 11.5 | 8.0 / 9.0): s 0.0100: 3.7e-26/1.2e-26/3.9e-27 | 1.6e-25/5.7e-26; s 0.0200: 2.7e-25/8.9e-26/3.0e-26 | 1.2e-24/4.1e-25; s 0.0300: 8.3e-25/2.8e-25/9.4e-26 | 3.5e-24/1.2e-24; s 0.0500: 3.3e-24/1.1e-24/3.9e-25 | 1.3e-23/4.8e-24; s 0.0800: 1.1e-23/3.9e-24/1.4e-24 | 4.0e-23/1.6e-23; s 0.1200: 2.8e-23/1.1e-23/4.0e-24 | 9.8e-23/4.0e-23; s 0.2000: 8.5e-23/3.5e-23/1.4e-23 | 2.8e-22/1.2e-22; s 0.3000: 1.9e-22/8.3e-23/3.5e-23 | 5.9e-22/2.7e-22; s 0.4711: 4.8e-22/2.2e-22/9.6e-23 | 1.4e-21/6.5e-22; s 0.7000: 1.2e-21/5.5e-22/2.6e-22 | 3.2e-21/1.6e-21; s 0.9000: 3.0e-21/1.4e-21/7.0e-22 | 7.9e-21/4.0e-21; s 0.9900: 1.1e-20/5.6e-21/2.8e-21 | 2.9e-20/1.5e-20
+budget (reported) canonical: int sqrt(F')/(K rho_hi) dp over [0.01, s_g] = 111.847 kpc = 65.67 x 1/mu_lift,1
+rho_ref(s) alt (kg/m^3; cells 9.4 / 10.45 / 11.5 | 8.0 / 9.0): s 0.0100: 4.9e-26/1.6e-26/5.2e-27 | 2.1e-25/7.4e-26; s 0.0200: 3.5e-25/1.2e-25/3.9e-26 | 1.5e-24/5.3e-25; s 0.0300: 1.1e-24/3.6e-25/1.2e-25 | 4.4e-24/1.6e-24; s 0.0500: 4.1e-24/1.5e-24/5.1e-25 | 1.6e-23/6.1e-24; s 0.0800: 1.3e-23/4.9e-24/1.8e-24 | 4.9e-23/1.9e-23; s 0.1200: 3.4e-23/1.3e-23/4.9e-24 | 1.2e-22/4.9e-23; s 0.2000: 1.0e-22/4.2e-23/1.7e-23 | 3.2e-22/1.4e-22; s 0.3000: 2.3e-22/9.8e-23/4.1e-23 | 6.8e-22/3.1e-22; s 0.4407: 4.8e-22/2.2e-22/9.6e-23 | 1.4e-21/6.5e-22; s 0.7000: 1.3e-21/6.2e-22/2.9e-22 | 3.6e-21/1.8e-21; s 0.9000: 3.3e-21/1.6e-21/7.8e-22 | 8.8e-21/4.4e-21; s 0.9900: 1.2e-20/6.1e-21/3.0e-21 | 3.2e-20/1.6e-20
+budget (reported) alt: int sqrt(F')/(K rho_hi) dp over [0.01, s_g] = 104.573 kpc = 62.19 x 1/mu_lift,1
+   reported canonical sb0.015_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min +1.055e-01 @ s 0.0127 -> pass; R2 (P3core, rho 1.14e-20) min -1.048e+09 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25
+   reported canonical sb0.015_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -1.957e+00 @ s 0.0127 -> FAIL; R2 (P3core, rho 1.14e-20) min -3.466e+09 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25
+   reported canonical sb0.02_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min +1.900e-01 @ s 0.0971 -> pass; R2 (P3core, rho 1.14e-20) min -2.358e+08 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25
+   reported canonical sb0.02_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -6.472e-01 @ s 0.0154 -> FAIL; R2 (P3core, rho 1.14e-20) min -7.794e+08 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25
+   reported canonical sb0.03_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min +1.900e-01 @ s 0.1387 -> pass; R2 (P3core, rho 1.14e-20) min -5.353e+07 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported canonical sb0.03_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -3.189e-01 @ s 0.0207 -> FAIL; R2 (P3core, rho 1.14e-20) min -1.770e+08 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25
+   reported canonical sb0.05_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min +1.900e-01 @ s 0.1535 -> pass; R2 (P3core, rho 1.14e-20) min -1.289e+07 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported canonical sb0.05_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -4.693e-01 @ s 0.0309 -> FAIL; R2 (P3core, rho 1.14e-20) min -4.260e+07 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported canonical sb0.08_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min +1.900e-01 @ s 0.1941 -> pass; R2 (P3core, rho 1.14e-20) min -4.386e+06 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported canonical sb0.08_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -8.689e-01 @ s 0.0448 -> FAIL; R2 (P3core, rho 1.14e-20) min -1.450e+07 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported canonical sb0.12_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min +1.900e-01 @ s 0.2378 -> pass; R2 (P3core, rho 1.14e-20) min -1.944e+06 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported canonical sb0.12_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -1.346e+00 @ s 0.0608 -> FAIL; R2 (P3core, rho 1.14e-20) min -6.426e+06 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported canonical sb0.2_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min +8.705e-02 @ s 0.0867 -> pass; R2 (P3core, rho 1.14e-20) min -7.790e+05 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24,1e-23
+   reported canonical sb0.2_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -2.018e+00 @ s 0.0867 -> FAIL; R2 (P3core, rho 1.14e-20) min -2.575e+06 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported canonical sb0.3_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min -6.029e-02 @ s 0.1116 -> FAIL; R2 (P3core, rho 1.14e-20) min -4.040e+05 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24,1e-23
+   reported canonical sb0.3_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -2.505e+00 @ s 0.1116 -> FAIL; R2 (P3core, rho 1.14e-20) min -1.336e+06 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported alt sb0.015_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min -1.774e-02 @ s 0.0127 -> FAIL; R2 (P3core, rho 1.26e-20) min -8.510e+08 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25
+   reported alt sb0.015_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -2.365e+00 @ s 0.0127 -> FAIL; R2 (P3core, rho 1.26e-20) min -2.813e+09 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25
+   reported alt sb0.02_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min +1.900e-01 @ s 0.0939 -> pass; R2 (P3core, rho 1.26e-20) min -1.914e+08 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25
+   reported alt sb0.02_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -8.615e-01 @ s 0.0154 -> FAIL; R2 (P3core, rho 1.26e-20) min -6.326e+08 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25
+   reported alt sb0.03_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min +1.900e-01 @ s 0.1387 -> pass; R2 (P3core, rho 1.26e-20) min -4.345e+07 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported alt sb0.03_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -4.719e-01 @ s 0.0207 -> FAIL; R2 (P3core, rho 1.26e-20) min -1.437e+08 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported alt sb0.05_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min +1.900e-01 @ s 0.1484 -> pass; R2 (P3core, rho 1.26e-20) min -1.046e+07 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported alt sb0.05_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -6.046e-01 @ s 0.0307 -> FAIL; R2 (P3core, rho 1.26e-20) min -3.458e+07 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported alt sb0.08_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min +1.900e-01 @ s 0.1878 -> pass; R2 (P3core, rho 1.26e-20) min -3.561e+06 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported alt sb0.08_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -9.897e-01 @ s 0.0443 -> FAIL; R2 (P3core, rho 1.26e-20) min -1.177e+07 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported alt sb0.12_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min +1.900e-01 @ s 0.2300 -> pass; R2 (P3core, rho 1.26e-20) min -1.578e+06 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24,1e-23
+   reported alt sb0.12_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -1.437e+00 @ s 0.0598 -> FAIL; R2 (P3core, rho 1.26e-20) min -5.216e+06 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported alt sb0.2_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min +8.210e-02 @ s 0.0847 -> pass; R2 (P3core, rho 1.26e-20) min -6.323e+05 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24,1e-23
+   reported alt sb0.2_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -2.034e+00 @ s 0.0847 -> FAIL; R2 (P3core, rho 1.26e-20) min -2.090e+06 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24
+   reported alt sb0.3_lam1.1: R1 (cells 8.0, 9.0, z 0.3 added) min -4.010e-02 @ s 0.1084 -> FAIL; R2 (P3core, rho 1.26e-20) min -3.280e+05 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24,1e-23
+   reported alt sb0.3_lam2.0: R1 (cells 8.0, 9.0, z 0.3 added) min -2.438e+00 @ s 0.1084 -> FAIL; R2 (P3core, rho 1.26e-20) min -1.084e+06 -> FAIL; R3 (NEON07 frozen densities) healthy at 1e-27,1e-26,1e-25,1e-24,1e-23
+
+=== P3: theorem T1 (Lean NEON08.lean) ===
+T1 canonical: concave mu_eff^2 with mu_eff(0.01) = mu_K and mu_eff(0.99) > 0 gives mu_eff(s_g) > 6.4687e+06/Mpc; lifting needs < 587.2/Mpc: ratio 1.102e+04 -> excludes True
+T1 alt: concave mu_eff^2 with mu_eff(0.01) = mu_K and mu_eff(0.99) > 0 gives mu_eff(s_g) > 6.6556e+06/Mpc; lifting needs < 594.7/Mpc: ratio 1.119e+04 -> excludes True
+P3_h3_cusp: PASS  rho_ref y / A -> 1 as y -> 0 (NFW 1/y cusp: unbounded): {'canonical': 0.9999980000030001, 'alt': 0.999998000003}
+P3 numeric (family C at N = 1e30 x K rho_bg at every s): healthy members canonical: []
+P3 numeric (family C at N = 1e30 x K rho_bg at every s): healthy members alt: []
+
+=== words ===
+known answers all pass: True
+canonical: P1 A KEY EXISTS (CANDIDATE, explicit); P3 NO KEY EXISTS (THEOREM, hypotheses named)  (final words also need the twins to bite and Lean exit 0 / mutant exit 1)
+alt: P1 A KEY EXISTS (CANDIDATE, explicit); P3 NO KEY EXISTS (THEOREM, hypotheses named)  (final words also need the twins to bite and Lean exit 0 / mutant exit 1)
