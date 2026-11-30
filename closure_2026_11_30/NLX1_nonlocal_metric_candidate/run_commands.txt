@@ -1,0 +1,6 @@
+# NLX1 run commands (from this folder)
+shasum -a 256 CRITERIA.md > CRITERIA_SHA256.txt; date -u >> CRITERIA_SHA256.txt   # frozen 2026-11-30T02:42:17Z, committed alone (4377fc056c)
+/usr/bin/time -l nice -n 10 python3 -I -B nlx1.py nlx1.json > nlx1.out 2> run_main_time.txt
+for m in MT0 MT1 MT2 MT3 MT4; do nice -n 10 python3 -I -B nlx1.py nlx1_$m.json --mutate $m > nlx1_$m.out 2>&1; done
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_30/NLX1_nonlocal_metric_candidate/NLX1.lean          # exit 0
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_30/NLX1_nonlocal_metric_candidate/NLX1_MUTATE.lean   # exit 1 (must fail)
