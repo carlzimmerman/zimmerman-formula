@@ -1,0 +1,118 @@
+==============================================================================================================
+KAP32 main run
+==============================================================================================================
+Known answers
+  [PASS] KA1 c H_L/2pi -> sqrt(6)/(3 sqrt(pi)) = 0.460659 (via T_GH, P3 route)  (sqrt(6)/(3*sqrt(pi)) = 0.460659)
+  [PASS] KA2 Verlinde c H0/6 -> kappa_can 0.5829  (sqrt(6)*sqrt(pi)/(9*sqrt(Omega_L)) = 0.5829)
+  [PASS] KA3a a0^2/c^4 = Lambda/(32 pi) at kappa = 1/2  (sympy)
+  [PASS] KA3b A_dS a0^2/c^4 = 3/8 and kappa_s^2/a0^2 = 32pi/3  (sympy)
+  [PASS] KA3c footings reproduced to 0.1%  (9.36231e-11 / 1.13120e-10)
+  [PASS] KA4 chi(S^4) = (1/32 pi^2) int E = 2  (E = 24/R**4, chi = 2)
+  [PASS] KA5 N_sur = N_bulk identically in de Sitter  (ratio 1)
+--------------------------------------------------------------------------------------------------------------
+Principles (default choices first, then variants)
+  P1     T_U(a0) = T_GH, de Sitter radius                                       kappa_can = 2*sqrt(6)*sqrt(pi)/3         = 2.8944  kappa_alt 2.3955  out of band  a0/can 5.790 a0/alt 4.791  factor to 1/2: sqrt(6)/(8*sqrt(pi)) = 0.1727
+  P1v1     variant: Hubble radius c/H0                                          kappa_can = 2*sqrt(6)*sqrt(pi)/(3*sqrt(Omega_L)) = 3.4971  kappa_alt 2.8944  out of band  a0/can 6.996 a0/alt 5.789  factor to 1/2: sqrt(6)*sqrt(Omega_L)/(8*sqrt(pi)) = 0.1430
+  P2     Milgrom 1999 net temperature, deep limit                               kappa_can = 4*sqrt(6)*sqrt(pi)/3         = 5.7888  kappa_alt 4.7911  out of band  a0/can 11.580 a0/alt 9.582  factor to 1/2: sqrt(6)/(16*sqrt(pi)) = 0.0864
+  P3     a0 = c^2 / lambda_T, lambda_T = hbar c/(k_B T_GH)                      kappa_can = sqrt(6)/(3*sqrt(pi))         = 0.4607  kappa_alt 0.3813  IN BAND  a0/can 0.922 a0/alt 0.763  factor to 1/2: sqrt(6)*sqrt(pi)/4 = 1.0854
+  P3v1     variant: h in place of hbar (lambda = h c / k_B T)                   kappa_can = sqrt(6)/(6*pi**(3/2))        = 0.0733  kappa_alt 0.0607  out of band  a0/can 0.147 a0/alt 0.121  factor to 1/2: sqrt(6)*pi**(3/2)/2 = 6.8198
+  P3v2     variant: reduced lambda / 2 pi                                       kappa_can = 2*sqrt(6)*sqrt(pi)/3         = 2.8944  kappa_alt 2.3955  out of band  a0/can 5.790 a0/alt 4.791  factor to 1/2: sqrt(6)/(8*sqrt(pi)) = 0.1727
+  P4     N_sur = A/L_P^2 equals N_bulk = 2 M c^2 / k_B T_GH                     kappa_can = 2*sqrt(6)*sqrt(pi)/3         = 2.8944  kappa_alt 2.3955  out of band  a0/can 5.790 a0/alt 4.791  factor to 1/2: sqrt(6)/(8*sqrt(pi)) = 0.1727
+  P4v1     variant: N_sur = A/(4 L_P^2) (entropy count)                         kappa_can = sqrt(6)*sqrt(pi)/6           = 0.7236  kappa_alt 0.5989  out of band  a0/can 1.448 a0/alt 1.198  factor to 1/2: sqrt(6)/(2*sqrt(pi)) = 0.6910
+  P4v2     variant: N_bulk = E/kT                                               kappa_can = 4*sqrt(6)*sqrt(pi)/3         = 5.7888  kappa_alt 4.7911  out of band  a0/can 11.580 a0/alt 9.582  factor to 1/2: sqrt(6)/(16*sqrt(pi)) = 0.0864
+  P4v3     variant: A/4 and E/kT                                                kappa_can = sqrt(6)*sqrt(pi)/3           = 1.4472  kappa_alt 1.1978  out of band  a0/can 2.895 a0/alt 2.396  factor to 1/2: sqrt(6)/(4*sqrt(pi)) = 0.3455
+  P4v4     variant: Hubble radius (MT1 twin)                                    kappa_can = 2*sqrt(6)*sqrt(pi)/(3*sqrt(Omega_L)) = 3.4971  kappa_alt 2.8944  out of band  a0/can 6.996 a0/alt 5.789  factor to 1/2: sqrt(6)*sqrt(Omega_L)/(8*sqrt(pi)) = 0.1430
+  P5     S_GH (r/L)^3 = Bekenstein 2 pi k M c r / hbar                          kappa_can = sqrt(6)*sqrt(pi)/3           = 1.4472  kappa_alt 1.1978  out of band  a0/can 2.895 a0/alt 2.396  factor to 1/2: sqrt(6)/(4*sqrt(pi)) = 0.3455
+  P5v1     variant: Verlinde elastic 1/(d-1) = 1/3                              kappa_can = sqrt(6)*sqrt(pi)/9           = 0.4824  kappa_alt 0.3993  IN BAND  a0/can 0.965 a0/alt 0.799  factor to 1/2: 3*sqrt(6)/(4*sqrt(pi)) = 1.0365
+  P5v2     variant: elastic 1/3 and H0 (Verlinde as printed)                    kappa_can = sqrt(6)*sqrt(pi)/(9*sqrt(Omega_L)) = 0.5829  kappa_alt 0.4824  IN BAND  a0/can 1.166 a0/alt 0.965  factor to 1/2: 3*sqrt(6)*sqrt(Omega_L)/(4*sqrt(pi)) = 0.8578
+  P6     S^4 action share inside r = beta M c^2 / hbar                          NO UNIVERSAL SCALE  G M / r^2 = 4*pi*G*r*rho/3
+  P7     Gauss-Bonnet density of the mass's exterior = de Sitter's              NO UNIVERSAL SCALE  G M / r^2 = 4*sqrt(2)*pi*G*r*rho/3; Weyl^2 variant: C^2(dS) = 0 against 48 G^2 M^2/(c^4 r^6) > 0, no solution
+  P8a    GHY: acceleration term set to the horizon's, a = kappa_s               kappa_can = 2*sqrt(6)*sqrt(pi)/3         = 2.8944  kappa_alt 2.3955  out of band  a0/can 5.790 a0/alt 4.791  factor to 1/2: sqrt(6)/(8*sqrt(pi)) = 0.1727
+  P8b    GHY: mass part = vacuum part of a/c^2                                  NO UNIVERSAL SCALE  G M / r^2 = 8*pi*G*r*rho/3 (the zero-velocity radius)
+  P9     a0^2/(8 pi G) = rho_DE c^2                                             kappa_can = 2*sqrt(2)*sqrt(pi)           = 5.0133  kappa_alt 4.1492  out of band  a0/can 10.029 a0/alt 8.298  factor to 1/2: sqrt(2)/(8*sqrt(pi)) = 0.0997
+  P9v1     variant: active |rho + 3p| = 2 rho                                   kappa_can = 4*sqrt(pi)                   = 7.0898  kappa_alt 5.8679  out of band  a0/can 14.183 a0/alt 11.736  factor to 1/2: 1/(8*sqrt(pi)) = 0.0705
+  P9v2     variant: (1/32 pi G)(grad h)^2, h = 4 Phi/c^2 (trace-reversed)       kappa_can = sqrt(2)*sqrt(pi)             = 2.5066  kappa_alt 2.0746  out of band  a0/can 5.014 a0/alt 4.149  factor to 1/2: sqrt(2)/(4*sqrt(pi)) = 0.1995
+  P9v3     variant: two polarisations of h = 2 Phi/c^2                          kappa_can = 2*sqrt(pi)                   = 3.5449  kappa_alt 2.9339  out of band  a0/can 7.091 a0/alt 5.868  factor to 1/2: 1/(4*sqrt(pi)) = 0.1410
+  P10    a0 = c / t_ff, t_ff = sqrt(3 pi / 32 G rho_DE)                         kappa_can = 4*sqrt(6)/(3*sqrt(pi))       = 1.8426  kappa_alt 1.5251  out of band  a0/can 3.686 a0/alt 3.050  factor to 1/2: sqrt(6)*sqrt(pi)/16 = 0.2714
+  P10v1    variant: active 2 rho_DE                                             kappa_can = 8*sqrt(3)/(3*sqrt(pi))       = 2.6059  kappa_alt 2.1567  out of band  a0/can 5.213 a0/alt 4.313  factor to 1/2: sqrt(3)*sqrt(pi)/16 = 0.1919
+  P11    Schwarzschild surface gravity of the Misner-Sharp mass in the dS horizon kappa_can = sqrt(6)*sqrt(pi)/3           = 1.4472  kappa_alt 1.1978  out of band  a0/can 2.895 a0/alt 2.396  factor to 1/2: sqrt(6)/(4*sqrt(pi)) = 0.3455
+--------------------------------------------------------------------------------------------------------------
+MT1 twin: Hubble radius in place of the de Sitter radius must change kappa_can by 1/sqrt(Omega_L)
+  [PASS] MT1 P1v1/P1 = 1/sqrt(Omega_L) = 1.2082  (1.208244)
+  [PASS] MT1 P4v4/P4 = 1/sqrt(Omega_L) = 1.2082  (1.208244)
+--------------------------------------------------------------------------------------------------------------
+T1: linear-class principles give kappa = sqrt(8 pi/3) x (rational x pi^n)
+  P1     q = 1   rational x pi^n: True
+  P2     q = 2   rational x pi^n: True
+  P3     q = 1/(2*pi)   rational x pi^n: True
+  P3v1   q = 1/(4*pi**2)   rational x pi^n: True
+  P3v2   q = 1   rational x pi^n: True
+  P4     q = 1   rational x pi^n: True
+  P4v1   q = 1/4   rational x pi^n: True
+  P4v2   q = 2   rational x pi^n: True
+  P4v3   q = 1/2   rational x pi^n: True
+  P5     q = 1/2   rational x pi^n: True
+  P5v1   q = 1/6   rational x pi^n: True
+  P11    q = 1/2   rational x pi^n: True
+  P8a    q = 1   rational x pi^n: True
+  T1 TRUE: then kappa = 1/2 needs q^2 = 3/(32 pi), i.e. pi^(2n+1) rational; impossible (pi transcendental).
+  [PASS] T1 graded TRUE on the linear-class outputs  (TRUE)
+==============================================================================================================
+Numerology pool (CRITERIA section 4)
+  full pool: 11024 forms (1968 distinct values); in band 1149 (10.42 %; distinct 145, 7.37 %); within 1 % of 1/2: 26 (0.24 %; distinct 4, 0.20 %); exactly 1/2: 16
+      exact 1/2: kappa_s x 3^1/2 x 32*pi^-1/2
+      exact 1/2: c^2 sqrt(Lambda) x 1^1 x 32*pi^-1/2
+      exact 1/2: c^2 sqrt(Lambda) x 1^-1 x 32*pi^-1/2
+      exact 1/2: c^2 sqrt(Lambda) x 1^1/2 x 32*pi^-1/2
+      exact 1/2: c^2 sqrt(Lambda) x 1^-1/2 x 32*pi^-1/2
+      exact 1/2: c^2 sqrt(Lambda) x 2^-1 x 8*pi^-1/2
+      exact 1/2: c^2 sqrt(Lambda) x 2^-1/2 x 16*pi^-1/2
+      exact 1/2: c^2 sqrt(Lambda) x 4^-1 x 2*pi^-1/2
+      exact 1/2: c^2 sqrt(Lambda) x 4^-1/2 x 8*pi^-1/2
+      exact 1/2: c^2 sqrt(Lambda) x 8^-1/2 x 4*pi^-1/2
+      exact 1/2: c^2 sqrt(Lambda) x 2*pi^1/2 x 8*pi^-1
+      exact 1/2: c^2 sqrt(Lambda) x 8*pi^1/2 x 16*pi^-1
+      within 1 %, not exact: c^2/sqrt(A) x 6^1 x pi**2^-1 = 0.49637
+      within 1 %, not exact: c^2/L_S x 3^1 x pi**2^-1 = 0.49637
+      within 1 %, not exact: kappa_s [H0] x 2^1/2 x pi**2^-1 = 0.50111
+      within 1 %, not exact: kappa_s [H0] x 3^-1/2 x 4^-1 = 0.50477
+      within 1 %, not exact: kappa_s [H0] x 6^-1/2 x 8^-1/2 = 0.50477
+      within 1 %, not exact: c^2 sqrt(Lambda) [H0] x 2^-1 x 6^-1 = 0.50477
+      within 1 %, not exact: c^2 sqrt(Lambda) [H0] x 3^-1 x 4^-1 = 0.50477
+      within 1 %, not exact: c^2 sqrt(Lambda) [H0] x 4^-1/2 x 6^-1 = 0.50477
+      within 1 %, not exact: c^2/sqrt(A) [H0] x 8*pi^1/2 x pi**2^-1 = 0.50111
+      within 1 %, not exact: c^2/L_S [H0] x 2*pi^1/2 x pi**2^-1 = 0.50111
+  linear class (exponents +-1): 2808 forms (1000 distinct values); in band 226 (8.05 %; distinct 63, 6.30 %); within 1 % of 1/2: 4 (0.14 %; distinct 2, 0.20 %); exactly 1/2: 0
+      within 1 %, not exact: c^2/sqrt(A) x 6^1 x pi**2^-1 = 0.49637
+      within 1 %, not exact: c^2/L_S x 3^1 x pi**2^-1 = 0.49637
+      within 1 %, not exact: c^2 sqrt(Lambda) [H0] x 2^-1 x 6^-1 = 0.50477
+      within 1 %, not exact: c^2 sqrt(Lambda) [H0] x 3^-1 x 4^-1 = 0.50477
+==============================================================================================================
+Words table
+  P1     GIVES kappa = 2.8944
+  P1v1   GIVES kappa = 3.4971 (variant)
+  P2     GIVES kappa = 5.7888
+  P3     GIVES kappa = 0.4607
+  P3v1   GIVES kappa = 0.0733 (variant)
+  P3v2   GIVES kappa = 2.8944 (variant)
+  P4     GIVES kappa = 2.8944
+  P4v1   GIVES kappa = 0.7236 (variant)
+  P4v2   GIVES kappa = 5.7888 (variant)
+  P4v3   GIVES kappa = 1.4472 (variant)
+  P4v4   GIVES kappa = 3.4971 (variant)
+  P5     GIVES kappa = 1.4472
+  P5v1   GIVES kappa = 0.4824 (variant)
+  P5v2   GIVES kappa = 0.5829 (variant)
+  P6     NOT A DERIVATION (NO UNIVERSAL SCALE)
+  P7     NOT A DERIVATION (NO UNIVERSAL SCALE)
+  P8a    GIVES kappa = 2.8944
+  P8b    NOT A DERIVATION (NO UNIVERSAL SCALE)
+  P9     GIVES kappa = 5.0133
+  P9v1   GIVES kappa = 7.0898 (variant)
+  P9v2   GIVES kappa = 2.5066 (variant)
+  P9v3   GIVES kappa = 3.5449 (variant)
+  P10    GIVES kappa = 1.8426
+  P10v1  GIVES kappa = 2.6059 (variant)
+  P11    GIVES kappa = 1.4472
+  DERIVES 1/2: none
+all checks PASS
