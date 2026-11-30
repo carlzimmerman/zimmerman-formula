@@ -1,0 +1,44 @@
+NEON06 derive. kappa = 1/2 and 5.41 FITTED. Adopts nothing.
+criteria sha256 5fd3fa70f78467c9a8ee951f1ee13d19fbbc35d8a9840d4e151cc63422d7bb19
+D1_w: residual 0  -> PASS  w = c^2 (Q - 1) = chi_t - Phi - chi_x^2/2 + O(1/c^2)
+D1_wtilde: residual 0  -> PASS  c^2 (C Q - 1) = w - v*^2 B(s) + O(1/c^2)
+D2_continuity: residual 0  -> PASS  EL(theta) is the continuity equation of rho_d = mu^2 w~/(4 pi G), v = theta_x
+D2_Phi_eff: residual 0  -> PASS  Dv/Dt = -grad(Phi + v*^2 B + w~): the dust feels Phi_eff = Phi + v*^2 B (KA3b)
+D2_cs2: residual 0  -> PASS  c_s^2 = dp/drho = w~ (>0 only where N_d > 0); k_J^2 = 4 pi G rho_d / c_s^2 = mu^2
+D2_jeans: residual 0  -> PASS  Jeans wavenumber = mu exactly (FLH1 L1)
+D3_Wpp: residual 0  -> PASS  W''(p) = 1/(1-s)^2
+D3_P_equation: residual 0  -> PASS  a/a0 = s/(1-s) + Sigma B'(s), Sigma = 4 pi G rho_d v*^2/a0^2
+KA3_neon_q2: residual 0  -> PASS  for B = s^2/2: |a|/a0 = s/(1-s) + Sigma s (Neon's form)
+D3_screened_sph: residual 0  -> PASS  g_N/a0 = s^2/(1-s) + Sigma B'(s)
+D3_F: residual 0  -> PASS  F(s) = s/(1-s) - s = s^2/(1-s)
+KA1_law: residual 0  -> PASS  Sigma = 0: s = g/(a0+g), i.e. K|P| = a0 g/(a0+g)
+D4_haa: residual 0  -> PASS  d^2 L_eff/da^2 = 1/D
+D4_det: residual 0  -> PASS  det Hessian(a, w) = mu^2/D
+D4_D: residual 0  -> PASS  D = W'' + Sigma B'' - (mu v*^2 B'/a0)^2  (Sigma B'' = mu^2 w~ v*^2 B''/a0^2)
+D4_neon_Weff: residual 0  -> PASS  at fixed charge: 1/(W'' + Sigma B'') > 0 (Neon's W_eff convex)
+D4_hww: residual 0  -> PASS  clock entry h_ww = mu^2 + m^2/D (< 0 when D < 0)
+D5_hermitian: residual 0  -> PASS  quadratic form in (d_t dv, d_t dtheta, dPhi) is Hermitian
+D5_detK_exact: residual 0  -> PASS  det K = det M / M_phiphi (Schur)
+D5_KXX_uv: residual 0  -> PASS  UV: K_XX = h_aa/(1 - h_aa)
+D5_detK_uv: residual 0  -> PASS  UV: det K = det H/(1 - h_aa)
+D5_KXX_uv_D: residual 0  -> PASS  UV: K_XX = 1/(D - 1)
+D5_detK_uv_D: residual 0  -> PASS  UV: det K = mu^2/(D - 1): healthy iff D > 1
+D5_Wpp_minus_1: residual 0  -> PASS  W'' - 1 = F'(s): health line (mu v*^2 B'/a0)^2 < F'(s) + Sigma B''(s)
+KA5_C_law: residual 0  -> PASS  v* = 0: C = 2(1-s)^2
+KA5_C_law_a: residual 0  -> PASS  C_law = 2 a0^2/(a0+a)^2, = 2 at a = 0 (AEK1's pole)
+KA5_K0: residual 0  -> PASS  spin-0 combination (C/2)/(1 - C/2), proportional to AEK1's 2C/(2 - C)
+A0_jeans_flip: residual 0  -> PASS  dust alone: K_YY = mu^2 k^2/(k^2 - mu^2): sign flip below k_J = mu (Jeans), not a ghost
+D6_dsdr: residual 0  -> PASS  ds/dr = (gamma_N' - Sigma' B')/(F' + Sigma B'')
+D6_fout: residual 0  -> PASS  outward force f = (G/kappa)(kappa'/kappa G - gamma_N')/(F' + Sigma B''), G = Sigma B'
+D6_Fp_ge: residual 0  -> PASS  F' - 2F/s = s^2/(1-s)^2 >= 0
+D6_tstar: residual 0  -> PASS  max_t t(beta - alpha t)/(1-t) at t* = 1 - sqrt(1 - beta/alpha)
+D6_Psi: residual 0  -> PASS  max = alpha (1 - sqrt(1 - beta/alpha))^2 (beta <= alpha)
+BOUND: N(r) = max over (v*, B) of R(r) <= [g_N(r) / (4 pi G rho_d(r) r)] * Psi(alpha, beta), Psi = alpha (1 - sqrt(1 - beta/alpha))^2 / 2 for beta <= alpha (no bound if beta > alpha); alpha = -dln rho_d/dln r, beta = -dln g_N/dln r; g_N/(4 pi G rho_d r) = (1 + g_b/g_d)/eta, eta = dln M_d/dln r
+KA4_req_ratio: residual 0  -> PASS  barrier/gravity = (v*^2/a0) r_M^(q-1)/r^q
+KA4_req: residual 0  -> PASS  r_eq = (v*^2/a0)^(1/q) r_M^(1-1/q) (Neon's formula)
+D8: static clock tau = E t: w~ = E - Phi - v*^2 B; a cleared region needs Phi + v*^2 B > E there, so w~ < 0: rho_d = mu^2 w~/(4 pi G) < 0 (H5) and c_s^2 = w~ < 0 (gradient instability); a stationary flow only lowers w~ further (w~ = E - Phi_eff - v^2/2)
+D9_Gmax: residual 0  -> PASS  healthy screening G <= eps^2 r2/2 + sqrt(eps^4 r2^2/4 + eps^2 F')
+MT1_P_equation: residual 0  -> PASS  twin: a/a0 = s/(1-s) - Sigma B'(s) (anti-screening); Phi_eff = Phi - v*^2 B (attractive)
+MT1: twin: D_t = W'' - Sigma B'' - (mu v*^2 B'/a0)^2
+all derive checks pass: True  (0.7 s)
+Adopts nothing. kappa = 1/2 and 5.41 FITTED.

@@ -1,0 +1,17 @@
+NEON06 run commands (from this folder; one process at a time, nice 19)
+
+1. Criteria frozen and hashed:   shasum -a 256 CRITERIA.md > CRITERIA_SHA256.txt; date -u >> CRITERIA_SHA256.txt
+2. Derivation:                   nice -n 19 python3 -I -B neon06_derive.py            -> neon06_derive.out / .json
+3. Development runs (reduced grid, --quick: 3 B members, 0.1 dex in v*, 200 radii). Their outputs were overwritten by
+   step 4. The first one had two implementation faults, fixed before the graded run (AMENDMENTS.md A1).
+                                 nice -n 19 python3 -I -B neon06_numbers.py --quick
+4. Graded run and wrong twins:   /usr/bin/time -l nice -n 19 python3 -I -B neon06_numbers.py      > run_main.log 2> time_main.txt
+                                 nice -n 19 python3 -I -B neon06_numbers.py MT1  > run_MT1.log   (stderr empty, not kept)
+                                 nice -n 19 python3 -I -B neon06_numbers.py MT2  > run_MT2.log   (stderr empty, not kept)
+   Outputs: neon06_numbers.out / .json, neon06_numbers_MT1.out / .json, neon06_numbers_MT2.out / .json.
+5. The main run was repeated once after a storage-only change (compact JSON: 14.6 MB -> 4.5 MB; the cosmology rows
+   relabelled per footing). Its .out equals the first graded run's apart from those rows and the timings (checked with
+   diff). MT1 and MT2 were not rerun: the change does not touch their code path.
+                                 /usr/bin/time -l nice -n 19 python3 -I -B neon06_numbers.py      > run_main.log 2> time_main.txt
+Inputs read only: closure_2026_11_21/RRG1_rearrangement_budget/rrg1_budget.json,
+                  closure_2026_11_24/KRR1_kids_large_radius_reread/krr1.json. Nothing downloaded.
