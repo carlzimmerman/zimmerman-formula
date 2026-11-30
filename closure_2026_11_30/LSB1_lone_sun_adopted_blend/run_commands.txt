@@ -1,0 +1,13 @@
+# LSB1 run commands (from this folder)
+shasum -a 256 FROZEN_CRITERIA.md > FROZEN_SHA256.txt     # frozen 2026-11-30T02:31:39Z, committed alone (a61670c4bb) before any script
+nice -n 10 python3 -I -B lsb1_shoot.py canonical 1 40 3000                     # first launch, no time log (103.4 s); json in shoot_dps40/
+/usr/bin/time -l nice -n 10 python3 -I -B lsb1_run.py > run_main.log 2> run_main_time.txt     # M1, M1', KA1-KA4, T1-T4, Solar System, MT1-MT3 (1802 s)
+(for a in "alt 1" "canonical 0" "alt 0"; do /usr/bin/time -l nice -n 10 python3 -I -B lsb1_shoot.py $a 40 3000; done) > run_shoot.log 2> run_shoot_time.txt   # M2 dps 40 -> shoot_dps40/
+(for a in "alt 1" "canonical 1"; do /usr/bin/time -l nice -n 10 python3 -I -B lsb1_shoot.py $a 80 1500; done) > run_shoot80.log 2> run_shoot80_time.txt  # M2 dps 80 -> shoot_dps80/ (not graded, AMENDMENTS D1)
+nice -n 10 python3 -I -B lsb1_compare.py shoot_dps40      # C5 (graded)
+nice -n 10 python3 -I -B lsb1_compare.py shoot_dps80      # recorded only
+nice -n 10 python3 -I -B lsb1_ka4.py > lsb1_ka4.out       # KA4 rerun (AMENDMENTS D2)
+nice -n 10 python3 -I -B lsb1_posthoc.py > lsb1_posthoc.out   # POST HOC A1-A3
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_30/LSB1_lone_sun_adopted_blend/LSB1.lean          # exit 0
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_30/LSB1_lone_sun_adopted_blend/LSB1_MUTATE.lean   # exit 1 (must fail)
+# run_*.log are copied to run_shoot.out / run_shoot80.out; lsb1_run.out is run_main.log's content.
