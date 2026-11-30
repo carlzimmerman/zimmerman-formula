@@ -1,0 +1,52 @@
+../../closure_2026_11_30/ROF1_smooth_rule6_rolloff/ROF1_MUTATE.lean:19:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.exp ?m.46 ≤ 1
+in the target expression
+  Real.exp (-(u ^ 2 / (2 * w ^ 2))) ≤ 1 / 2
+
+u w : ℝ
+⊢ Real.exp (-(u ^ 2 / (2 * w ^ 2))) ≤ 1 / 2
+../../closure_2026_11_30/ROF1_smooth_rule6_rolloff/ROF1_MUTATE.lean:23:72: error: Type mismatch
+  Real.exp_pos ?m.39
+has type
+  0 < Real.exp ?m.39
+but is expected to have type
+  Real.exp (-(u ^ 2 / (2 * w ^ 2))) < 0
+../../closure_2026_11_30/ROF1_smooth_rule6_rolloff/ROF1_MUTATE.lean:31:2: error: linarith failed to find a contradiction
+u1 u2 w : ℝ
+h0 : 0 ≤ u1
+h : u1 ≤ u2
+hsq : u1 ^ 2 ≤ u2 ^ 2
+this : u1 ^ 2 / (2 * w ^ 2) ≤ u2 ^ 2 / (2 * w ^ 2)
+a✝ : -(u2 ^ 2 / (2 * w ^ 2)) < -(u1 ^ 2 / (2 * w ^ 2))
+⊢ False
+failed
+../../closure_2026_11_30/ROF1_smooth_rule6_rolloff/ROF1_MUTATE.lean:33:80: error: unsolved goals
+w : ℝ
+⊢ False
+../../closure_2026_11_30/ROF1_smooth_rule6_rolloff/ROF1_MUTATE.lean:37:51: error: linarith failed to find a contradiction
+y : ℝ
+hy : 0 ≤ y
+a✝ : Real.exp y < 2 + y
+⊢ False
+failed
+../../closure_2026_11_30/ROF1_smooth_rule6_rolloff/ROF1_MUTATE.lean:41:19: error: failed to prove nonnegativity, but it would be possible to prove nonzeroness if desired
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_11_30/ROF1_smooth_rule6_rolloff/ROF1_MUTATE.lean:43:78: error: unsolved goals
+X D E : ℝ
+hE : E ≠ 0
+⊢ D * 2 + X = X
+../../closure_2026_11_30/ROF1_smooth_rule6_rolloff/ROF1_MUTATE.lean:48:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.31 / ?m.32 < 1
+in the target expression
+  1 / (1 + Real.exp t) < 1 / 2
+
+t : ℝ
+this : 0 < Real.exp t
+⊢ 1 / (1 + Real.exp t) < 1 / 2
+../../closure_2026_11_30/ROF1_smooth_rule6_rolloff/ROF1_MUTATE.lean:51:26: error: not a positivity goal
+exit 1
