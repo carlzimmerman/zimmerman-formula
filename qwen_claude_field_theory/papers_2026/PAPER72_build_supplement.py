@@ -30,6 +30,12 @@ Version 1.7 adds the items of its Section 13: the closure statement BCS1 with it
 its Lean certificate, the decision sheet DR4DS1, the cover note, audit, builder and manifest of the Gaia DR4 record DR4REC1 (its
 archive zip is in that record, DOI 10.5281/zenodo.24248715, and is listed under excluded_see_doi), the script that wrote this
 version's edits, DP8, the two owner decisions of 2026-11-15 on Gaia DR4, and the sealed prediction CQ2 that CQB1 checks.
+Version 1.8 adds the items of its Section 14: the three owner decisions of 2026-11-29 (rule 6 adopted; the adoption confirmed; the
+scorecard's words placed), the form statement FORM6 with its audit, the census RSC1, the re-grade lanes RGD1, RGE1 and RGK1, each with
+the Lean certificate added for this version, the draft SWA1 of the scorecard's words with its checks, the script that wrote this
+version's edits with the scorecard as it stood before the placement, the joint closure statement JCL1 of 2026-11-28 and the deposit
+record of the no-go note that carries it (DOI 10.5281/zenodo.24651726; the note itself is in that record). The scorecard and the
+closure statement, updated on 2026-11-29, were already listed.
 The shared checkout has diverged from origin (PD1 and PD2 are committed on origin only), so each lane path is taken from whichever
 of HEAD and origin/main last committed to it; the manifest records the ref and commit for each. Untracked files are not included
 and are listed (unless the same path is committed on the chosen ref); a tracked file modified in the working tree stops the build. Deterministic for given commits (fixed entry dates).
@@ -297,6 +303,19 @@ PATHS = [
  "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-15_DR4_FORM_B_READING.md",
  "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-15b_DR4_OPEN_GAPS.md",
  "cq_lanes_2026_11_04/CQ2_v3s_dr4_seal",
+ # version 1.8
+ "closure_2026_11_29/OWNER_DECISION_2026-11-29_RULE_6_THIRD_CAUSTIC.md",
+ "closure_2026_11_29/OWNER_DECISION_2026-11-29b_RULE_6_STANDS.md",
+ "closure_2026_11_29/OWNER_DECISION_2026-11-29c_SCORECARD_WORDS_ADOPTED_FORM.md",
+ "closure_2026_11_29/FORM6_form_b_six_rules_adopted",
+ "closure_2026_11_29/RSC1_rule_six_row_census",
+ "closure_2026_11_29/RGD1_dwarf_rows_adopted_rule",
+ "closure_2026_11_29/RGE1_euclid_lens_rows_adopted_rule",
+ "closure_2026_11_29/RGK1_kids_stack_rows_adopted_rule",
+ "closure_2026_11_29/SWA1_scorecard_words_adopted_form",
+ "closure_2026_11_29/paper72_v1_8",
+ "closure_2026_11_28/JCL1_joint_closure_statement",
+ "closure_2026_11_28/deposit_nogo1_v1_2/DEPOSIT_RECORD.md",
 ]
 # version 1.3: committed files left out of the zip, each with the public record that holds them
 EXCLUDE = {"closure_2026_11_13/FRZ6_forest_flux_candidate_graded/parts/": "DOI 10.5281/zenodo.24210556 (FRZ6_parts.zip)",
