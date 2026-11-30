@@ -17,11 +17,11 @@ mechanism in another file were merged into one; pure re-runs are marked `audit`.
 Rows marked `untracked` are files on disk that are not committed (31 sol61 Oct-14/15 directories, the p62/p63 scripts, the
 10-20 KAPPA_LOGIC Lean file, and the gated brute-force verdict, which `.gitignore` hides through its `*brute*` pattern).
 
-## Totals (848 rows)
+## Totals (849 rows)
 
-- **551 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
+- **552 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
 - **None derives κ = ½.**
-- **135 produced a number.** 60 produced one determinate value; 75 are menus of several values from
+- **136 produced a number.** 60 produced one determinate value; 76 are menus of several values from
   admissible variants. Every other attempt ended in one of four ways:
   - a condition equal to the target,
   - a free ratio, or a trade for a new constant,
@@ -37,7 +37,7 @@ Rows marked `untracked` are files on disk that are not committed (31 sol61 Oct-1
 - The rate (about 33%) is what a random draw from the record-natural number set gives (27–28%; see
   `kappa_campaign_lee.out`). So the landings are no evidence that any route knows κ.
 
-**74 attempts output exactly ½, and every one was voided or left conditional.** That is about one attempt in seven.
+**75 attempts output exactly ½, and every one was voided or left conditional.** That is about one attempt in seven.
 The ½ got in by one of these routes:
 - inserted or written in (CFG43, CFG187, G031);
 - posited (the free-fall surface gravity c²/2R*, i.e. J = Gρr²/c² = 1);
@@ -146,7 +146,7 @@ fact.
 | HE Holographic / entropic (BH entropy, CKN seesaw, Verlinde, entanglement, Jacobson) | 42 | 9 | 14 | 19 | 0 | 0 |
 | VM Vacuum-energy matching (the a0 sector's vacuum = rho_DE; kernel tails, BIMOND/QUMOND) | 65 | 4 | 10 | 50 | 0 | 0 |
 | FN Field-theory normalisation of W(u) / action coefficients (four-form, spectral, heat kernel, a0-as-field) | 154 | 9 | 12 | 128 | 5 | 0 |
-| PS 16pi / 32pi / pi-counting and geometric structures (Gauss-Bonnet, SdS/Nariai, membranes, Tolman/Komar) | 59 | 9 | 12 | 37 | 0 | 0 |
+| PS 16pi / 32pi / pi-counting and geometric structures (Gauss-Bonnet, SdS/Nariai, membranes, Tolman/Komar) | 60 | 9 | 13 | 37 | 0 | 0 |
 | GB Graviton bath / mode counting | 15 | 2 | 3 | 10 | 0 | 0 |
 | TA Topological / index / anomaly | 24 | 1 | 0 | 23 | 0 | 0 |
 | QG Quantum-gravity programmes (asymptotic safety, DSSYK, RG improvement) | 29 | 6 | 1 | 22 | 0 | 0 |
@@ -564,6 +564,7 @@ Class key: `odd` determinate, a-and-H-only (kappa^2 in Q*pi^odd; cannot give 1/2
 | K745 | W4-20/V2 | `why_4_puzzle/W4_20_can_the_lattice_be_the_vacuum` | touching-horizon lattice with an assigned element w (active mass m(1+3w)) | - | free | CLOSURE: kappa^2(w) = (1+3w)/4, horizon needs w > -1/3; at w = -1 active mass -2m, no horizon, touching undefined | b2da37a28 |
 | K746 | W4-20/V3 | `why_4_puzzle/W4_20_can_the_lattice_be_the_vacuum` | frozen p-brane networks (solid dark energy, w = -p/3) as the lattice elements | - | nk | CLOSURE: Nambu-Goto string active density 0 (deficit 8piG mu/c^2), wall active -sigma with pull 2piG sigma (pi); no w<0 element keeps a pi-free pull | b2da37a28 |
 | K848 | KPE1 | `closure_2026_11_30/KPE1_kappa_premise_engine/kpe1.py` | premise engine: 2562 premises (7 couplings from the D-dim Einstein equation incl. bare G and the force law x 6 conversions x none or one coupling-ratio dressing), kappa(D) symbolic | - | free | CLOSURE OVER THE GRAMMAR: 19 exact 1/2 at D = 4, all via Newton's force constant (6 POSIT bare G, 13 D-TUNED with c7); minimal = Tangherlini surface gravity at c/sqrt(G rho) (xi = 1); premise A is D = 4 specific; no D-constant pi-free ratio; 1/2 ranks 2 of 8 decoys; MT1/MT2 bite | c4b8ec28d4 |
+| K849 | D4F1 | `closure_2026_11_30/D4F1_why_four_dimensions/d4f1.py` | is D = 4 forced (F1-F7 data-free, general D), then KPE1 grammar at D = 4 restricted to the a0 sector own coupling (Newton force constant) x 6 conversions | {1, 0.5, 6.2832, 0.1592, 4.1888, 8.3776} | menu | MENU AT D = 4 (menu contains 1/2, counts as spurious per rules 4): D = 4 FORCED (CONDITIONAL) by 7 routes (F2+F4 attractive Newtonian limit + stable orbits; F5 deep-MOND SI with fixed square-root law; F5 general-D SI selects nothing); with D = 4 and Newton force constant one premise left: a0 = horizon surface gravity c^2/2L at L = c/sqrt(G rho), not an SdS horizon; TW1-TW3 bite | 8770407670 |
 
 ## GB: Graviton bath / mode counting
 
