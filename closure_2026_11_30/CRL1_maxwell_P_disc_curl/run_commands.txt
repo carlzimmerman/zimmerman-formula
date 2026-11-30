@@ -1,0 +1,8 @@
+# CRL1 run commands (from this folder; OMP/OPENBLAS/VECLIB threads = 1)
+shasum -a 256 FROZEN_CRITERIA.md > FROZEN_SHA256.txt     # frozen 2026-11-30T02:33:27Z, committed alone (520a17cbe0) before any script
+/usr/bin/time -l nice -n 10 python3 -I -B crl1.py ka1 > run_ka1.log 2> run_ka1_time.txt              # KA1 (both footings)
+for f in canonical alt; do nohup /usr/bin/time -l nice -n 10 python3 -I -B crl1.py disc $f > run_disc_$f.log 2> run_disc_${f}_time.txt & done   # 2 processes
+python3 -I -B crl1_grade.py > crl1_grade.out              # words, tables, KA2, KA3, MT1, MT2 (also crl1_grade.json)
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_30/CRL1_maxwell_P_disc_curl/CRL1.lean          # exit 0
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_30/CRL1_maxwell_P_disc_curl/CRL1_MUTATE.lean   # exit 1, 12 errors (one per theorem)
+# attempt1_floor/: the first launch's two escape-end parts that stalled at the round-off floor (AMENDMENTS A4); not graded
