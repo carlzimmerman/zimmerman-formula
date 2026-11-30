@@ -1,0 +1,126 @@
+PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). Nothing here is the framework's theory.
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:14:69: error: unsolved goals
+C m ρ k : ℝ
+hm : 0 < m
+this : m ^ 5 ≠ 0
+⊢ C ^ 3 * k ^ 2 * ρ ^ 2 = C ^ 3 * k ^ 3 * ρ ^ 2
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:28:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:29:32: error: Application type mismatch: The argument
+  h2
+has type
+  0 ≤ c * ρ
+but is expected to have type
+  0 ≤ m ^ 4 * σ ^ 3
+in the application
+  mul_le_mul hn hn h2
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:31:32: error: Application type mismatch: The argument
+  h1
+has type
+  0 ≤ m ^ 4 * σ ^ 3
+but is expected to have type
+  0 ≤ c * ρ
+in the application
+  mul_lt_mul'' h h h1
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.92 < ?m.93 / σ ^ 3
+in the target expression
+  m ^ 4 * σ ^ 3 < c * ρ ↔ m ^ 4 < c * ρ * σ ^ 3
+
+m σ c ρ : ℝ
+hs : 0 < σ
+this : 0 < σ ^ 3
+⊢ m ^ 4 * σ ^ 3 < c * ρ ↔ m ^ 4 < c * ρ * σ ^ 3
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:41:31: error: Application type mismatch: The argument
+  LT.lt.le hm'
+has type
+  0 ≤ m'
+but is expected to have type
+  0 ≤ m
+in the application
+  @pow_lt_pow_left₀ ℝ ?m.104 Real.partialOrder m m' ?m.108 ?m.109 hmm (LT.lt.le hm')
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:41:4: error: Tactic `apply` failed: could not unify the type of `pow_lt_pow_left₀ hmm sorry ?m.115`
+  m ^ ?m.114 < m' ^ ?m.114
+with the goal
+  m' ^ 4 < m ^ 4
+
+m m' σ c ρ : ℝ
+hm' : 0 < m'
+hmm : m < m'
+hs : 0 < σ
+h : m ^ 4 * σ ^ 3 < c * ρ
+⊢ m' ^ 4 < m ^ 4
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:41:39: error: unsolved goals
+m m' σ c ρ : ℝ
+hm' : 0 < m'
+hmm : m < m'
+hs : 0 < σ
+h : m ^ 4 * σ ^ 3 < c * ρ
+⊢ ¬?m.114 = 0
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:47:2: error: linarith failed to find a contradiction
+m σ c ρ ρ' : ℝ
+hc : 0 < c
+hrr : ρ' ≤ ρ
+h : m ^ 4 * σ ^ 3 < c * ρ
+a✝ : c * ρ' ≤ m ^ 4 * σ ^ 3
+⊢ False
+failed
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:52:34: error: Application type mismatch: The argument
+  hss
+has type
+  σ ≤ σ'
+but is expected to have type
+  σ' ≤ σ
+in the application
+  pow_le_pow_left₀ (LT.lt.le hs') hss
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:57:63: error: unsolved goals
+ρ0 σ0 a : ℝ
+ha : 0 < a
+hs : 0 < σ0
+this✝ : a ≠ 0
+this : σ0 ≠ 0
+⊢ ρ0 * (a ^ (1 / 2)) ^ 3 = ρ0 * a ^ 3
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:65:2: error: linarith failed to find a contradiction
+s s' : ℝ
+h : s < s'
+a✝ : 5 / 2 - s' ≤ 5 / 2 - s
+⊢ False
+failed
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:68:71: error: unsolved goals
+A T n ζ : ℝ
+hA : 0 < A
+hT : 0 < T
+hn : 0 < n
+hz : 0 < ζ
+h : T ^ 3 = A ^ 3 * (n / ζ) ^ 2
+hT3 : T ^ 3 ≠ 0
+this✝¹ : A ^ 3 ≠ 0
+this✝ : ζ ≠ 0
+this : n ≠ 0
+⊢ 1 = ζ
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:79:4: error: linarith failed to find a contradiction
+case mp
+a b m : ℝ
+h1 : a < m
+h2 : m < b
+a✝ : a ≤ b
+⊢ False
+failed
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:81:27: error: linarith failed to find a contradiction
+a b : ℝ
+h : b < a
+a✝ : (a + b) / 2 ≤ a
+⊢ False
+failed
+../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean:81:40: error: linarith failed to find a contradiction
+a b : ℝ
+h : b < a
+a✝ : b ≤ (a + b) / 2
+⊢ False
+failed
+exit 1

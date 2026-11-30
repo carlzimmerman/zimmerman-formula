@@ -1,0 +1,8 @@
+PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). Nothing here is the framework's theory.
+# PA2 run commands (from this folder), one process at a time, one thread, nice 10
+shasum -a 256 CRITERIA.md >> CRITERIA_SHA256.txt       # frozen 2026-11-30T02:01:31Z, committed alone (5a9100602a) before any script
+/usr/bin/time -l nice -n 10 python3 pa2.py > run_main.log 2> run_time.txt   # -> pa2.out/.json (exit 0; 16.8 s, about 100 MB peak RSS). Two earlier starts exited before any number (AMENDMENTS.md A0)
+nice -n 10 python3 pa2_posthoc.py                     # -> pa2_posthoc.out/.json (POST HOC, AMENDMENTS.md A1; about 15 s)
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../particle_path_a/PA2_local_phase_rule/PA2.lean          # exit 0 -> compile.txt (one deprecation warning for push_neg, no error, no sorry)
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../particle_path_a/PA2_local_phase_rule/PA2_MUTATE.lean   # must fail: exit 1, 15 errors, at least one inside each of the 10 theorems -> compile_MUTATE.txt
+# run_main.log is git-ignored (*.log); its text is identical to pa2.out

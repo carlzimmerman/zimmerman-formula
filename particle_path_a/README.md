@@ -33,5 +33,6 @@ only: `closure_2026_11_30/OWNER_DECISION_2026-11-30_PATH_A_PARTICLE_LIFT.md` (co
 | id | folder | question |
 |---|---|---|
 | PA1 | `PA1_phonon_sector_triage/` | Feasibility triage on paper: can a Legendre + Pi^6 phonon sector of a two-phase dark medium be healthy, give the a0 law, pass Cassini and MICROSCOPE, leave a pressureless medium at z = 1100 and in hot clusters, and say what fixes a0? |
+| PA2 | `PA2_local_phase_rule/` | Candidate R in the reverse phase order with a local rule (condensed where T_medium(r) < T_c(rho(r)) of an ideal Bose gas; new constant: the medium's mass m). Does one m pass QX28's ellipticals, X-COP and groups gates together, keep the galaxies on the law, and stay entropy-consistent and dust-like early? |
 
 kappa = 1/2 and 5.41 FITTED. Adopts nothing.
