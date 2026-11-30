@@ -1,0 +1,158 @@
+NEON05; criteria ac52fa26f148; mutate MT1; lambda_kh is a new constant; SI for every number
+A1 covariant pieces (sympy, from the definitions):
+   delta Q (first order) D = -Phi(t, x) + Derivative(sigma(t, x), t)
+   gradient part of delta^2 Q = -(Derivative(B(t, x), x) + Derivative(sigma(t, x), x))**2/2
+   K0 = 0; delta K = -Derivative(B(t, x), (x, 2)) - 3*Derivative(Psi(t, x), t) - Derivative(sigma(t, x), (x, 2))
+   delta A_x (n.nabla n) = Derivative(Phi(t, x), x) - Derivative(sigma(t, x), t, x); from -h d ln Q: Derivative(Phi(t, x), x) - Derivative(sigma(t, x), t, x); equal: True
+   M (5x5, fields ['Phi', 'B', 'Psi', 'sigma', 'P']) Hermitian: True
+   Newtonian-gauge roots omega^2: 1; unitary-gauge roots: 1
+   omega^2 (general background) = k**2*(-2*C*K + k**2*lambda)*(K*f*k**2 - K*f*mu**2 - K*k**2 + gamma*k**4 - gamma*k**2*mu**2)/((3*lambda - 2)*(-3*C*K + k**2)*(K*f*mu**2 + K*k**2 + gamma*k**2*mu**2))
+   implied equations on the mode (relative residual, 3 exact draws): B row (Newtonian) 0.0e+00; sigma row (unitary) 0.0e+00
+   T = d m_eff / d omega^2 on the mode (Psi kept): Newtonian (3*lambda - 2)*(-3*C*K + k**2)/(K*(-2*C*K + k**2*lambda))
+                                                    unitary   (3*lambda - 2)*(-3*C*K + k**2)/(K*(-2*C*K + k**2*lambda))
+   T_N / T_U = 1
+   falling background: omega^2 = -k**2*mu**2*(-2*C*K + k**2*lambda)/((k**2 + mu**2)*(3*lambda - 2)*(-3*C*K + k**2))
+                       T       = (3*lambda - 2)*(-3*C*K + k**2)/(K*(-2*C*K + k**2*lambda))
+   metric frozen: omega^2 = -k**2*(-2*C*K + k**2*lambda)*(K*f + gamma*k**2)/(2*(K*f*mu**2 + K*k**2 + gamma*k**2*mu**2)); T = (K*f*mu**2 + K*k**2 + gamma*k**2*mu**2)/(K*(K*f + gamma*k**2))
+A2 known answers (symbolic):
+   KA1 frozen metric = SV2 (alpha 0): False; at lambda 0 = OUT1 L4: True
+   sub-horizon falling omega^2 = -mu**2*(3*C*K*lambda - 2*C*K + k**2*lambda)/((k**2 + mu**2)*(3*lambda - 2))
+   KA2 falling lambda 0: omega^2 = -K C + (K C / mu^2) k^2 + O(k^4): True  [series C*K*(k - mu)*(k + mu)/mu**2]
+   KA3 mimetic mu -> oo: c_s^2 = -lambda/(3*lambda - 2) (match False), Jeans factor 1 (literal clause False; A2: untestable at this order); khronometric (alpha free): lambda*(2 - alpha)/(alpha*(3*lambda - 2)): False
+   KA4 gauges: same omega^2 True; T_N / T_U = 1 (same sign: True)
+   KA7 W* Hessian (along, across) = (a0**2/(K*(A1 + a0)**2), a0/(K*(A1 + a0))); Legendre value/stationarity residual 0, 0: True
+A3 FRW (minisuperspace, sympy):
+   H^2 = 2*(-2*C_r*K - 2*K*M_b*av - Lambda_c*av**4 - Qv**2*av**4*mu**2 + av**4*mu**2)/(3*av**4*(3*lambda - 2))
+   G_cosmo / G = -2/(3*lambda - 2); KA5 (= 1/(1 + 3 lambda/2)): False; dust charge a^3 mu^2 (Q-1)/K conserved: True; constraint preserved by the a and tau equations: True
+A4 tensor mode (sympy): K = 3H exactly for the TT mode: True ; c_T^2 = 1; lambda-free TT action: True; gamma^2 (mass) coefficient 0
+A5 static clock: K (spherical) = 0; K (general static diagonal) = 0: (c) PASS
+   GR static block (Phi, Psi) at omega = 0: [[0, -k**2/K], [-k**2/K, k**2/K]]
+Part A done in 2.1 s
+
+B0 cells (OUT1 model); KA6 max relative difference to OUT1 0.00e+00 (line 1e-9): PASS
+   canon k2   9.4: R_k   42.4 kpc v_k  163.1 km/s V  2.66 P_out 1.878e+34 W rho_d   96.0 rho_m0 x 0.0467 Pi 3.897e-24 kg/m3 K_in -7.432e-25 1/m dK 7.184e-46 1/m2
+   canon k2 10.45: R_k   95.0 kpc v_k  299.1 km/s V  5.96 P_out 3.832e+35 W rho_d   78.2 rho_m0 x 0.0705 Pi 2.595e-24 kg/m3 K_in -6.070e-25 1/m dK 2.619e-46 1/m2
+   canon k2  11.5: R_k  213.2 kpc v_k  549.0 km/s V 13.37 P_out 7.795e+36 W rho_d   63.6 rho_m0 x 0.1070 Pi 1.726e-24 kg/m3 K_in -4.959e-25 1/m dK 9.547e-47 1/m2
+   canon k3   9.4: R_k   33.2 kpc v_k  171.5 km/s V  2.08 P_out 1.965e+34 W rho_d  174.6 rho_m0 x 0.0599 Pi 6.335e-24 kg/m3 K_in -1.007e-24 1/m dK 1.212e-45 1/m2
+   canon k3 10.45: R_k   74.6 kpc v_k  314.5 km/s V  4.68 P_out 4.002e+35 W rho_d  142.1 rho_m0 x 0.0907 Pi 4.214e-24 kg/m3 K_in -8.220e-25 1/m dK 4.417e-46 1/m2
+   canon k3  11.5: R_k  167.4 kpc v_k  577.4 km/s V 10.50 P_out 8.114e+36 W rho_d  115.4 rho_m0 x 0.1382 Pi 2.798e-24 kg/m3 K_in -6.711e-25 1/m dK 1.609e-46 1/m2
+   alt k2   9.4: R_k   42.4 kpc v_k  171.0 km/s V  2.66 P_out 2.382e+34 W rho_d  100.7 rho_m0 x 0.0424 Pi 4.285e-24 kg/m3 K_in -7.792e-25 1/m dK 7.532e-46 1/m2
+   alt k2 10.45: R_k   95.0 kpc v_k  313.5 km/s V  5.96 P_out 4.864e+35 W rho_d   82.0 rho_m0 x 0.0640 Pi 2.855e-24 kg/m3 K_in -6.365e-25 1/m dK 2.746e-46 1/m2
+   alt k2  11.5: R_k  213.1 kpc v_k  575.1 km/s V 13.36 P_out 9.903e+36 W rho_d   66.7 rho_m0 x 0.0970 Pi 1.900e-24 kg/m3 K_in -5.200e-25 1/m dK 1.001e-46 1/m2
+   alt k3   9.4: R_k   33.2 kpc v_k  179.7 km/s V  2.08 P_out 2.493e+34 W rho_d  183.2 rho_m0 x 0.0544 Pi 6.967e-24 kg/m3 K_in -1.055e-24 1/m dK 1.271e-45 1/m2
+   alt k3 10.45: R_k   74.5 kpc v_k  329.5 km/s V  4.67 P_out 5.082e+35 W rho_d  149.1 rho_m0 x 0.0822 Pi 4.635e-24 kg/m3 K_in -8.617e-25 1/m dK 4.631e-46 1/m2
+   alt k3  11.5: R_k  167.3 kpc v_k  604.9 km/s V 10.49 P_out 1.032e+37 W rho_d  121.2 rho_m0 x 0.1251 Pi 3.081e-24 kg/m3 K_in -7.039e-25 1/m dK 1.688e-46 1/m2
+
+B1 the mode, closed forms above; regimes (falling background, FRW today, rho_c0):
+   KiDS     canon lambda -1e-06: k = mu/100: omega^2 c^2 -1.878e-36 s^-2, T sign +1, c_g nan km/s | k = 100 mu: omega^2 c^2 -4.719e-35, T sign +1, c_g nan km/s
+   KiDS     canon lambda +1e-06: k = mu/100: omega^2 c^2 -1.869e-36 s^-2, T sign +1, c_g nan km/s | k = 100 mu: omega^2 c^2 +4.719e-35, T sign -1, c_g 0.0002204 km/s
+   KiDS     alt lambda -1e-06: k = mu/100: omega^2 c^2 -1.877e-36 s^-2, T sign +1, c_g nan km/s | k = 100 mu: omega^2 c^2 -2.798e-35, T sign +1, c_g nan km/s
+   KiDS     alt lambda +1e-06: k = mu/100: omega^2 c^2 -1.871e-36 s^-2, T sign +1, c_g nan km/s | k = 100 mu: omega^2 c^2 +2.798e-35, T sign -1, c_g 0.0002261 km/s
+   z3400    canon lambda -1e-06: k = mu/100: omega^2 c^2 -1.869e-34 s^-2, T sign +1, c_g nan km/s | k = 100 mu: omega^2 c^2 -1.850e-30, T sign +1, c_g nan km/s
+   z3400    canon lambda +1e-06: k = mu/100: omega^2 c^2 +1.831e-34 s^-2, T sign -1, c_g 213 km/s | k = 100 mu: omega^2 c^2 +1.850e-30, T sign -1, c_g 0.000212 km/s
+   seed_lo  canon lambda -1e-06: k = mu/100: omega^2 c^2 -4.719e-29 s^-2, T sign +1, c_g nan km/s | k = 100 mu: omega^2 c^2 -4.719e-25, T sign +1, c_g nan km/s
+   seed_lo  canon lambda +1e-06: k = mu/100: omega^2 c^2 +4.719e-29 s^-2, T sign -1, c_g 212 km/s | k = 100 mu: omega^2 c^2 +4.719e-25, T sign -1, c_g 0.000212 km/s
+   seed_hi  canon lambda -1e-06: k = mu/100: omega^2 c^2 -1.529e-26 s^-2, T sign +1, c_g nan km/s | k = 100 mu: omega^2 c^2 -1.529e-22, T sign +1, c_g nan km/s
+   seed_hi  canon lambda +1e-06: k = mu/100: omega^2 c^2 +1.529e-26 s^-2, T sign -1, c_g 212 km/s | k = 100 mu: omega^2 c^2 +1.529e-22, T sign -1, c_g 0.000212 km/s
+   BBN      canon lambda -1e-06: k = mu/100: omega^2 c^2 -3.730e-25 s^-2, T sign +1, c_g nan km/s | k = 100 mu: omega^2 c^2 -3.730e-21, T sign +1, c_g nan km/s
+   BBN      canon lambda +1e-06: k = mu/100: omega^2 c^2 +3.730e-25 s^-2, T sign -1, c_g 212 km/s | k = 100 mu: omega^2 c^2 +3.730e-21, T sign -1, c_g 0.000212 km/s
+
+B2 escape (check 2) and B3 size (check 3), per cell and stiffness line:
+   canon KiDS    : lambda<0 lambda_esc per cell [none, none, none, none, none, none]; T at escape ['-', '-', '-', '-', '-', '-']
+                   lambda>0 lambda_esc per cell [none, none, none, none, none, none]; bound-flux lambda_b [8.43e-16, 9.38e-15, 1.04e-13, 8.50e-16, 9.44e-15, 1.04e-13] (outward for lambda sign -)
+   canon z3400   : lambda<0 lambda_esc per cell [none, none, none, none, none, none]; T at escape ['-', '-', '-', '-', '-', '-']
+                   lambda>0 lambda_esc per cell [2.314e-06, 3.423e-06, 7.782e-06, 4.573e-06, 4.618e-06, 9.310e-06]; bound-flux lambda_b [8.43e-16, 9.38e-15, 1.04e-13, 8.50e-16, 9.44e-15, 1.04e-13] (outward for lambda sign -)
+   canon seed_lo : lambda<0 lambda_esc per cell [none, none, none, none, none, none]; T at escape ['-', '-', '-', '-', '-', '-']
+                   lambda>0 lambda_esc per cell [5.922e-07, 1.991e-06, 6.705e-06, 6.542e-07, 2.201e-06, 7.418e-06]; bound-flux lambda_b [8.43e-16, 9.38e-15, 1.04e-13, 8.50e-16, 9.44e-15, 1.04e-13] (outward for lambda sign -)
+   canon seed_hi : lambda<0 lambda_esc per cell [none, none, none, none, none, none]; T at escape ['-', '-', '-', '-', '-', '-']
+                   lambda>0 lambda_esc per cell [5.922e-07, 1.991e-06, 6.705e-06, 6.542e-07, 2.200e-06, 7.418e-06]; bound-flux lambda_b [8.43e-16, 9.38e-15, 1.04e-13, 8.50e-16, 9.44e-15, 1.04e-13] (outward for lambda sign -)
+   canon BBN     : lambda<0 lambda_esc per cell [none, none, none, none, none, none]; T at escape ['-', '-', '-', '-', '-', '-']
+                   lambda>0 lambda_esc per cell [5.922e-07, 1.991e-06, 6.705e-06, 6.542e-07, 2.200e-06, 7.418e-06]; bound-flux lambda_b [8.43e-16, 9.38e-15, 1.04e-13, 8.50e-16, 9.44e-15, 1.04e-13] (outward for lambda sign -)
+   canon SPARC   : lambda<0 lambda_esc per cell [none, none, none, none, none, none]; T at escape ['-', '-', '-', '-', '-', '-']
+                   lambda>0 lambda_esc per cell [none, 4.483e-01, 3.890e-02, none, 6.037e-01, 1.436e-01]; bound-flux lambda_b [8.43e-16, 9.38e-15, 1.04e-13, 8.50e-16, 9.44e-15, 1.04e-13] (outward for lambda sign -)
+   alt KiDS    : lambda<0 lambda_esc per cell [none, none, none, none, none, none]; T at escape ['-', '-', '-', '-', '-', '-']
+                   lambda>0 lambda_esc per cell [none, none, none, none, none, none]; bound-flux lambda_b [1.02e-15, 1.14e-14, 1.26e-13, 1.03e-15, 1.14e-14, 1.27e-13] (outward for lambda sign -)
+   alt z3400   : lambda<0 lambda_esc per cell [none, none, none, none, none, none]; T at escape ['-', '-', '-', '-', '-', '-']
+                   lambda>0 lambda_esc per cell [2.542e-06, 3.760e-06, 8.544e-06, 5.026e-06, 5.072e-06, 1.022e-05]; bound-flux lambda_b [1.02e-15, 1.14e-14, 1.26e-13, 1.03e-15, 1.14e-14, 1.27e-13] (outward for lambda sign -)
+   alt seed_lo : lambda<0 lambda_esc per cell [none, none, none, none, none, none]; T at escape ['-', '-', '-', '-', '-', '-']
+                   lambda>0 lambda_esc per cell [6.506e-07, 2.186e-06, 7.360e-06, 7.186e-07, 2.416e-06, 8.141e-06]; bound-flux lambda_b [1.02e-15, 1.14e-14, 1.26e-13, 1.03e-15, 1.14e-14, 1.27e-13] (outward for lambda sign -)
+   alt seed_hi : lambda<0 lambda_esc per cell [none, none, none, none, none, none]; T at escape ['-', '-', '-', '-', '-', '-']
+                   lambda>0 lambda_esc per cell [6.506e-07, 2.186e-06, 7.360e-06, 7.186e-07, 2.416e-06, 8.141e-06]; bound-flux lambda_b [1.02e-15, 1.14e-14, 1.26e-13, 1.03e-15, 1.14e-14, 1.27e-13] (outward for lambda sign -)
+   alt BBN     : lambda<0 lambda_esc per cell [none, none, none, none, none, none]; T at escape ['-', '-', '-', '-', '-', '-']
+                   lambda>0 lambda_esc per cell [6.506e-07, 2.186e-06, 7.360e-06, 7.186e-07, 2.416e-06, 8.141e-06]; bound-flux lambda_b [1.02e-15, 1.14e-14, 1.26e-13, 1.03e-15, 1.14e-14, 1.27e-13] (outward for lambda sign -)
+   alt SPARC   : lambda<0 lambda_esc per cell [none, none, none, none, none, none]; T at escape ['-', '-', '-', '-', '-', '-']
+                   lambda>0 lambda_esc per cell [none, 5.994e-01, 1.361e-01, none, none, 3.586e-01]; bound-flux lambda_b [1.02e-15, 1.14e-14, 1.26e-13, 1.03e-15, 1.14e-14, 1.27e-13] (outward for lambda sign -)
+
+B4 held background (reported; the waves are inside the held region):
+   canon k2   9.4 (mu=0): health lambda>0 ['GHOST'], lambda<0 ['HEALTHY']; c_g at lambda 1e-6 (k = 2pi/R_k, 2pi/delta) -65.7, -3.72e+05 km/s; omega at k = 2pi/R_k, lambda 0: 0.558/Gyr (metric frozen, L4: 1.89/Gyr)
+   canon k2 10.45 (mu=0): health lambda>0 ['GHOST'], lambda<0 ['HEALTHY']; c_g at lambda 1e-6 (k = 2pi/R_k, 2pi/delta) -81.4, -3.72e+05 km/s; omega at k = 2pi/R_k, lambda 0: 0.563/Gyr (metric frozen, L4: 1.58/Gyr)
+   canon k2  11.5 (mu=0): health lambda>0 ['GHOST'], lambda<0 ['HEALTHY']; c_g at lambda 1e-6 (k = 2pi/R_k, 2pi/delta) -103, -3.72e+05 km/s; omega at k = 2pi/R_k, lambda 0: 0.57/Gyr (metric frozen, L4: 1.33/Gyr)
+   canon k3   9.4 (mu=0): health lambda>0 ['GHOST'], lambda<0 ['HEALTHY']; c_g at lambda 1e-6 (k = 2pi/R_k, 2pi/delta) -74.6, -3.72e+05 km/s; omega at k = 2pi/R_k, lambda 0: 0.808/Gyr (metric frozen, L4: 2.44/Gyr)
+   canon k3 10.45 (mu=0): health lambda>0 ['GHOST'], lambda<0 ['HEALTHY']; c_g at lambda 1e-6 (k = 2pi/R_k, 2pi/delta) -92.8, -3.72e+05 km/s; omega at k = 2pi/R_k, lambda 0: 0.817/Gyr (metric frozen, L4: 2.05/Gyr)
+   canon k3  11.5 (mu=0): health lambda>0 ['GHOST'], lambda<0 ['HEALTHY']; c_g at lambda 1e-6 (k = 2pi/R_k, 2pi/delta) -117, -3.72e+05 km/s; omega at k = 2pi/R_k, lambda 0: 0.831/Gyr (metric frozen, L4: 1.74/Gyr)
+   alt k2   9.4 (mu=0): health lambda>0 ['GHOST'], lambda<0 ['HEALTHY']; c_g at lambda 1e-6 (k = 2pi/R_k, 2pi/delta) -62.5, -3.92e+05 km/s; omega at k = 2pi/R_k, lambda 0: 0.557/Gyr (metric frozen, L4: 1.97/Gyr)
+   alt k2 10.45 (mu=0): health lambda>0 ['GHOST'], lambda<0 ['HEALTHY']; c_g at lambda 1e-6 (k = 2pi/R_k, 2pi/delta) -77.5, -3.92e+05 km/s; omega at k = 2pi/R_k, lambda 0: 0.561/Gyr (metric frozen, L4: 1.64/Gyr)
+   alt k2  11.5 (mu=0): health lambda>0 ['GHOST'], lambda<0 ['HEALTHY']; c_g at lambda 1e-6 (k = 2pi/R_k, 2pi/delta) -97.5, -3.92e+05 km/s; omega at k = 2pi/R_k, lambda 0: 0.568/Gyr (metric frozen, L4: 1.38/Gyr)
+   alt k3   9.4 (mu=0): health lambda>0 ['GHOST'], lambda<0 ['HEALTHY']; c_g at lambda 1e-6 (k = 2pi/R_k, 2pi/delta) -71, -3.92e+05 km/s; omega at k = 2pi/R_k, lambda 0: 0.806/Gyr (metric frozen, L4: 2.54/Gyr)
+   alt k3 10.45 (mu=0): health lambda>0 ['GHOST'], lambda<0 ['HEALTHY']; c_g at lambda 1e-6 (k = 2pi/R_k, 2pi/delta) -88.2, -3.92e+05 km/s; omega at k = 2pi/R_k, lambda 0: 0.814/Gyr (metric frozen, L4: 2.13/Gyr)
+   alt k3  11.5 (mu=0): health lambda>0 ['GHOST'], lambda<0 ['HEALTHY']; c_g at lambda 1e-6 (k = 2pi/R_k, 2pi/delta) -111, -3.92e+05 km/s; omega at k = 2pi/R_k, lambda 0: 0.827/Gyr (metric frozen, L4: 1.8/Gyr)
+
+B5 rows (check 4), caps on |lambda| per sign and stiffness line:
+   canon KiDS     lambda<0: H12 6.666e-01 (FRW 6.666e-01) | H3 0.0479 | H5 7.276e-07 | H6 3.524e-06 | H7 4.688e-06
+   canon KiDS     lambda>0: H12 1.216e-23 (FRW 1.216e-23) | H3 0.0419 | H5 7.276e-07 | H6 3.524e-06 | H7 4.687e-06
+   canon z3400    lambda<0: H12 6.666e-01 (FRW 6.666e-01) | H3 0.0479 | H5 7.243e-07 | H6 2.423e-06 | H7 3.880e-09
+   canon z3400    lambda>0: H12 1.216e-23 (FRW 1.216e-23) | H3 0.0419 | H5 7.243e-07 | H6 2.423e-06 | H7 3.880e-09
+   canon seed_lo  lambda<0: H12 6.666e-01 (FRW 6.666e-01) | H3 0.0479 | H5 7.243e-07 | H6 2.423e-06 | H7 3.761e-09
+   canon seed_lo  lambda>0: H12 1.216e-23 (FRW 1.216e-23) | H3 0.0419 | H5 7.243e-07 | H6 2.423e-06 | H7 3.761e-09
+   canon seed_hi  lambda<0: H12 6.666e-01 (FRW 6.666e-01) | H3 0.0479 | H5 7.243e-07 | H6 2.423e-06 | H7 3.761e-09
+   canon seed_hi  lambda>0: H12 1.216e-23 (FRW 1.216e-23) | H3 0.0419 | H5 7.243e-07 | H6 2.423e-06 | H7 3.761e-09
+   canon BBN      lambda<0: H12 6.666e-01 (FRW 6.666e-01) | H3 0.0479 | H5 7.243e-07 | H6 2.423e-06 | H7 3.761e-09
+   canon BBN      lambda>0: H12 1.216e-23 (FRW 1.216e-23) | H3 0.0419 | H5 7.243e-07 | H6 2.423e-06 | H7 3.761e-09
+   alt KiDS     lambda<0: H12 6.666e-01 (FRW 6.666e-01) | H3 0.0479 | H5 7.299e-07 | H6 4.280e-06 | H7 7.904e-06
+   alt KiDS     lambda>0: H12 1.216e-23 (FRW 1.216e-23) | H3 0.0419 | H5 7.299e-07 | H6 4.280e-06 | H7 7.903e-06
+   alt z3400    lambda<0: H12 6.666e-01 (FRW 6.666e-01) | H3 0.0479 | H5 7.243e-07 | H6 2.423e-06 | H7 3.880e-09
+   alt z3400    lambda>0: H12 1.216e-23 (FRW 1.216e-23) | H3 0.0419 | H5 7.243e-07 | H6 2.423e-06 | H7 3.880e-09
+   alt seed_lo  lambda<0: H12 6.666e-01 (FRW 6.666e-01) | H3 0.0479 | H5 7.243e-07 | H6 2.423e-06 | H7 3.761e-09
+   alt seed_lo  lambda>0: H12 1.216e-23 (FRW 1.216e-23) | H3 0.0419 | H5 7.243e-07 | H6 2.423e-06 | H7 3.761e-09
+   alt seed_hi  lambda<0: H12 6.666e-01 (FRW 6.666e-01) | H3 0.0479 | H5 7.243e-07 | H6 2.423e-06 | H7 3.761e-09
+   alt seed_hi  lambda>0: H12 1.216e-23 (FRW 1.216e-23) | H3 0.0419 | H5 7.243e-07 | H6 2.423e-06 | H7 3.761e-09
+   alt BBN      lambda<0: H12 6.666e-01 (FRW 6.666e-01) | H3 0.0479 | H5 7.243e-07 | H6 2.423e-06 | H7 3.761e-09
+   alt BBN      lambda>0: H12 1.216e-23 (FRW 1.216e-23) | H3 0.0419 | H5 7.243e-07 | H6 2.423e-06 | H7 3.761e-09
+
+B6 verdict (order E, S, H12, H3, H5, H6, H7, (c), (d)):
+   canon KiDS     lambda<0: closes at E; S word None; |lambda| window before closing [0.000e+00, 6.667e-01]
+   canon KiDS     lambda>0: closes at E; S word None; |lambda| window before closing [0.000e+00, 1.000e+03]
+   canon z3400    lambda<0: closes at E; S word None; |lambda| window before closing [0.000e+00, 6.667e-01]
+   note: escape set not monotone in some cell (canonical, z3400, pos)
+   canon z3400    lambda>0: closes at S; S word SIZE FAILS (NEGATIVE ENERGY); |lambda| window before closing [9.310e-06, 1.000e+03]
+   canon seed_lo  lambda<0: closes at E; S word None; |lambda| window before closing [0.000e+00, 6.667e-01]
+   note: escape set not monotone in some cell (canonical, seed_lo, pos)
+   canon seed_lo  lambda>0: closes at S; S word SIZE FAILS (NEGATIVE ENERGY); |lambda| window before closing [7.418e-06, 1.000e+03]
+   canon seed_hi  lambda<0: closes at E; S word None; |lambda| window before closing [0.000e+00, 6.667e-01]
+   note: escape set not monotone in some cell (canonical, seed_hi, pos)
+   canon seed_hi  lambda>0: closes at S; S word SIZE FAILS (NEGATIVE ENERGY); |lambda| window before closing [7.418e-06, 1.000e+03]
+   canon BBN      lambda<0: closes at E; S word None; |lambda| window before closing [0.000e+00, 6.667e-01]
+   note: escape set not monotone in some cell (canonical, BBN, pos)
+   canon BBN      lambda>0: closes at S; S word SIZE FAILS (NEGATIVE ENERGY); |lambda| window before closing [7.418e-06, 1.000e+03]
+   canonical: LANE WORD NO VERDICT (a known answer fails) (under A1, A2); read literally: NO VERDICT (KA3 Jeans clause, read literally)
+   alt KiDS     lambda<0: closes at E; S word None; |lambda| window before closing [0.000e+00, 6.667e-01]
+   alt KiDS     lambda>0: closes at E; S word None; |lambda| window before closing [0.000e+00, 1.000e+03]
+   alt z3400    lambda<0: closes at E; S word None; |lambda| window before closing [0.000e+00, 6.667e-01]
+   note: escape set not monotone in some cell (alt, z3400, pos)
+   alt z3400    lambda>0: closes at S; S word SIZE FAILS (NEGATIVE ENERGY); |lambda| window before closing [1.022e-05, 1.000e+03]
+   alt seed_lo  lambda<0: closes at E; S word None; |lambda| window before closing [0.000e+00, 6.667e-01]
+   note: escape set not monotone in some cell (alt, seed_lo, pos)
+   alt seed_lo  lambda>0: closes at S; S word SIZE FAILS (NEGATIVE ENERGY); |lambda| window before closing [8.141e-06, 1.000e+03]
+   alt seed_hi  lambda<0: closes at E; S word None; |lambda| window before closing [0.000e+00, 6.667e-01]
+   note: escape set not monotone in some cell (alt, seed_hi, pos)
+   alt seed_hi  lambda>0: closes at S; S word SIZE FAILS (NEGATIVE ENERGY); |lambda| window before closing [8.141e-06, 1.000e+03]
+   alt BBN      lambda<0: closes at E; S word None; |lambda| window before closing [0.000e+00, 6.667e-01]
+   note: escape set not monotone in some cell (alt, BBN, pos)
+   alt BBN      lambda>0: closes at S; S word SIZE FAILS (NEGATIVE ENERGY); |lambda| window before closing [8.141e-06, 1.000e+03]
+   alt: LANE WORD NO VERDICT (a known answer fails) (under A1, A2); read literally: NO VERDICT (KA3 Jeans clause, read literally)
+
+held-background health for lambda>0 (all cells, test lambdas): ['GHOST']
+MT1 (sign flipped inside the Lagrangian): BITES (main run: held lambda>0 HEALTHY)
+
+known answers: {'KA1_SV2': False, 'KA1_L4': True, 'KA2': True, 'KA3_mimetic_cs2': False, 'KA3_mimetic_Jeans_literal': False, 'KA3_khronometric': False, 'KA4_dispersion': True, 'KA4_T_ratio': '1', 'KA4_T': True, 'KA5_G': False, 'KA5_charge': True, 'KA5_bianchi': True, 'KA6_max_rel': 0.0, 'KA7': True, 'implied_B_row': '0.0', 'implied_sigma_row': '0.0', 'static_ok': True, 'cT_ok': True}
+runtime 24.4 s

@@ -1,0 +1,7 @@
+# run from neon_push/work/NEON05_khronon_lambda_outlet/ (paths relative to the repository)
+shasum -a 256 CRITERIA.md > CRITERIA_SHA256.txt; date -u +%Y-%m-%dT%H:%M:%SZ >> CRITERIA_SHA256.txt     # before any script
+# A1 (pre-cell-number) and A2 (POST HOC): AMENDMENTS.md hashed after each edit, lines appended to CRITERIA_SHA256.txt
+(time nice -n 19 python3 -I -B neon05.py neon05.json > neon05.out) 2> time_main.txt
+nice -n 19 python3 -I -B neon05.py neon05_MT1.json --mutate MT1 > neon05_MT1.out    # sign of lambda flipped inside the Lagrangian
+nice -n 19 python3 -I -B neon05.py neon05_MT2.json --mutate MT2 > neon05_MT2.out    # metric frozen in the falling dispersion
+# a second main run into a scratch file reproduces neon05.out line for line (runtime lines aside)
