@@ -39,3 +39,20 @@ The valid version (KA-B4'): plant the law without the neighbours' far band, v = 
 squares solution is then a = (T'NT)^-1 T'N T 1 = 1 exactly, so R = 1 is an identity of the solver given KA-B2d (the B2 data fit
 reproduces ko2.json to 0.0, which checks the B2 design and normal matrix). The B2 words printed beside NO VERDICT are graded
 under KA-B4' and are POST HOC. KA-B4 under B1 is valid (the law is in B1's span) and passed.
+
+## A5 (2026-11-30, the ladder's outcome, recorded before any graded row-13 number of this lane)
+
+KA-N at the frozen line (1e-3 |direct| + 1e-4 max|direct|), 300 configurations:
+
+| rung | canonical | alt |
+|---|---|---|
+| L0 (240 x 321, twin T1) | 62 outside, max 6.01e-3 of max: FAIL | 54 outside, 3.91e-3: FAIL |
+| L1 (960 x 1281) | 60 outside, 6.00e-3: FAIL | 49 outside, 3.89e-3: FAIL |
+| L2 (1920 x 2561) | NOT BUILT (A3) | NOT BUILT |
+| L3 (960 x 1281, nodes 0.10 dex / 0.1 in z, 549 nodes) | 6 outside, 1.31e-3: FAIL | stopped (not needed: K* needs both footings) |
+
+Every rung passes KO2's line (0 outside). Finer nodes cut the error by a factor 4.6 and table size did not move it, so the
+residual is the (log M, z) interpolation of the neighbour kernel. **No rung passes on both footings: (d) reads NO PASSING
+KERNEL IN THE LADDER, and no re-grade is printed for (d).** L3 alt was stopped once L3 canonical had failed (it cannot change
+the word; it would cost about 1 h and 12 GB). By CRITERIA section 2, (a) and (b) now run on the A1 kernel (480 x 641,
+RGK1's nodes), graded at KO2's line, each word marked "(A1 kernel, KO2's line)", with KA-A1 on alt.

@@ -47,3 +47,28 @@ theorem fragile_of_flip (central : Bool) (brackets : List Bool) (b : Bool) (hb :
     (brackets.filter (fun x => x ≠ central)).length > 0 := by
   apply List.length_pos_of_mem
   exact List.mem_filter.mpr ⟨hb, by simpa using hf⟩
+
+-- Row 12 bracket distances (rkb1_grade12.out; s = s_jk, 4 decimals; s_tot^2 = s^2 + 0.05^2)
+-- can_late_B1: |R_data - R_A| <= 2 s_tot (LAYOUT CONSISTENT)
+theorem d_can_late_B1 : (0.5711 - 0.2732 : ℝ) ^ 2 ≤ 4 * (0.1722 ^ 2 + 0.05 ^ 2) := by norm_num
+
+-- can_late_B2: |R_data - R_A| <= 2 s_tot (LAYOUT CONSISTENT)
+theorem d_can_late_B2 : (0.2287 - 0.1046 : ℝ) ^ 2 ≤ 4 * (0.1454 ^ 2 + 0.05 ^ 2) := by norm_num
+
+-- can_early_B1: R_data - R_A > 2 s_tot (LAYOUT MISSES, data above)
+theorem d_can_early_B1 : (0 : ℝ) < 0.5653 - 0.281 ∧ 4 * (0.0574 ^ 2 + 0.05 ^ 2) < (0.5653 - 0.281 : ℝ) ^ 2 := by norm_num
+
+-- can_early_B2: R_data - R_A > 2 s_tot (LAYOUT MISSES, data above)
+theorem d_can_early_B2 : (0 : ℝ) < 0.3932 - 0.0997 ∧ 4 * (0.0403 ^ 2 + 0.05 ^ 2) < (0.3932 - 0.0997 : ℝ) ^ 2 := by norm_num
+
+-- alt_late_B1: |R_data - R_A| <= 2 s_tot (LAYOUT CONSISTENT)
+theorem d_alt_late_B1 : (0.5711 - 0.2739 : ℝ) ^ 2 ≤ 4 * (0.1722 ^ 2 + 0.05 ^ 2) := by norm_num
+
+-- alt_late_B2: |R_data - R_A| <= 2 s_tot (LAYOUT CONSISTENT)
+theorem d_alt_late_B2 : (0.2287 - 0.1041 : ℝ) ^ 2 ≤ 4 * (0.1454 ^ 2 + 0.05 ^ 2) := by norm_num
+
+-- alt_early_B1: R_data - R_A > 2 s_tot (LAYOUT MISSES, data above)
+theorem d_alt_early_B1 : (0 : ℝ) < 0.5653 - 0.282 ∧ 4 * (0.0574 ^ 2 + 0.05 ^ 2) < (0.5653 - 0.282 : ℝ) ^ 2 := by norm_num
+
+-- alt_early_B2: R_data - R_A > 2 s_tot (LAYOUT MISSES, data above)
+theorem d_alt_early_B2 : (0 : ℝ) < 0.3932 - 0.0996 ∧ 4 * (0.0403 ^ 2 + 0.05 ^ 2) < (0.3932 - 0.0996 : ℝ) ^ 2 := by norm_num
