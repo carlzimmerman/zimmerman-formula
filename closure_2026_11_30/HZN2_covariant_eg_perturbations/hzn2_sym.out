@@ -1,0 +1,90 @@
+====================================================================================================
+S1 FRW with lapse
+====================================================================================================
+  chi (N_l = 1) = 9*H**2*U(t)**2 + 8*H*Ud*U(t) + Ud**2/3
+  [PASS] chi_FRW = (1/3) U'^2 + 8 H U U' + 9 H^2 U^2  
+  [PASS] identity: = (1/3)(U' + 12 H U)^2 - 39 H^2 U^2  
+  chi_b = 0 at x = U'/(H U) = [-12 - 3*sqrt(13), -12 + 3*sqrt(13)] [-22.816653826391967, -1.1833461736080322]
+  [PASS] KA3 S17 eq. (25) / DS17 eq. (16) reproduced exactly  
+  [PASS] chi(N_l) = chi_FRW / N_l^2  
+  rho_u (from the lapse) = 2*sqrt(3)*A*(27*H**2*Usym**2 + 24*H*Ud*Usym + Ud**2)**(3/2)/9 - Usym**2*(Usym**2*m_D + m_H)
+  [PASS] rho_u = 2 A chi^(3/2) - Vmass(U)  
+  U equation at U' = U'' = 0 (divided by a^3): -(72*A*Hd*L*U0*af(tt)**3*Abs(Hf*U0) + 27*A*Hf**2*L*U0*af(tt)**3*Abs(Hf*U0) - 4*L*U0**3*m_D*af(tt)**3 - 2*L*U0*m_H*af(tt)**3 + rho_b0*s_c)/(L*af(tt)**3)
+  de Sitter tuning: m_H = 27*A*Hf**2*Abs(Hf*U0)/2 ;  m_D = 27*A*Hf**2*Abs(Hf*U0)/(4*U0**2)
+  residual with matter-era dH/dt = -(3/2) H^2 and H = H_Lambda (tuned m_H): (108*A*Hf**2*L*U0*af(tt)**3*Abs(Hf*U0) - rho_b0*s_c)/(L*af(tt)**3)
+  [PASS] U = const is NOT a solution once rho_b != 0 or dH/dt != 0 (residual nonzero)  
+====================================================================================================
+S2 static flat limit (KA4)
+====================================================================================================
+  [PASS] KA4 static flat chi = (1/2)(d_r u)^2 (S17 eq. 15 at M = 0)  Derivative(uu(r), r)**2/2
+  [PASS] KA4 mu~(x) = (1 + 2x - sqrt(1 + 4x))/(2x) inverts g = g_B + sqrt(a0 g_B) (4 spot values, 50 digits)  [3.556413999176124e-161, 1.1380524797363597e-159, 4.552209918945439e-159, 2.2227587494850775e-162]
+  static radial EL (= 0): 3*sqrt(2)*A*L**2*r**2*(Derivative(p(r), r)**2)**(3/2)*Abs(L)*Derivative(p(r), (r, 2))/(2*Derivative(p(r), r)**2) + 3*sqrt(2)*A*L**2*r*(Derivative(p(r), r)**2)**(3/2)*Abs(L)/(2*Derivative(p(r), r)) + r**2*s_c*rho(r)
+  p'^2 = [-sqrt(2)*M_r*s_c/(6*pi*A*L**3*r**2)]  -> real p' needs A s_c < 0: an attractive inward force -p' (both signs of the root give |p'|; the sign of the force follows the sign of s_c A)
+  N1: |A| = 8*sqrt(2)/L**2  (8 pi G = 1); printed m_p^2/L^2 with m_p^2 = 1/(16 pi G) = 1/2 /L^2 -> ratio 16*sqrt(2) = 22.627416997969522
+  [PASS] N1 |A| = 8 sqrt(2)/L^2 (= sqrt(2)/(pi G L^2))  
+====================================================================================================
+S3 quadratic action of the perturbations, sub-horizon local frame
+====================================================================================================
+  [S17 scalar] chi_bar = H**2*U**2*(x**2 + 24*x + 27)/3
+  [S17 scalar] Hermitian matrix (per A): [[sqrt(3)*H*U*(2*omega**2*x**2 + 48*omega**2*x + 288*omega**2 + (3*k**2 + 2*omega**2)*(x**2 + 24*x + 27))/(12*sqrt(x**2 + 24*x + 27)), -13*sqrt(3)*I*H*U*k**2*omega*(x**2 + 18*x + 27)/(12*sqrt(x**2 + 24*x + 27))], [13*sqrt(3)*I*H*U*k**2*omega*(x**2 + 18*x + 27)/(12*sqrt(x**2 + 24*x + 27)), sqrt(3)*H*U*k**2*(32*k**2*x**2 + 144*k**2*x + 162*k**2 + (2*k**2 + 3*omega**2)*(x**2 + 24*x + 27))/(12*sqrt(x**2 + 24*x + 27))]]
+  [S17 scalar] det = H**2*U**2*k**2*(17*k**4*x**2 + 96*k**4*x + 108*k**4 - 4*k**2*omega**2*x**2 - 174*k**2*omega**2*x - 264*k**2*omega**2 + 2*omega**4*x**2 + 48*omega**4*x + 171*omega**4)/8
+  [S17 scalar] dispersion roots c_s^2 = omega^2/k^2: [(2*x**2 + 87*x + (1 - x)*sqrt(-30*x**2 - 720*x - 1044) + 132)/(2*x**2 + 48*x + 171), (2*x**2 + 87*x + (x - 1)*sqrt(-30*x**2 - 720*x - 1044) + 132)/(2*x**2 + 48*x + 171)]
+  [S17 scalar] kinetic matrix (coefficient of omega^2, per A): [[sqrt(3)*H*U*(2*x**2 + 48*x + 171)/(6*sqrt(x**2 + 24*x + 27)), 0], [0, H*U*k**2*sqrt(3*x**2 + 72*x + 81)/4]]
+  [S17 vector] chi_bar = H**2*U**2*(x**2 + 24*x + 27)/3
+  [S17 vector] Hermitian matrix (per A): [[H*U*(-k**2 + omega**2)*sqrt(3*x**2 + 72*x + 81)/4]]
+  [S17 vector] det = -sqrt(3)*H*U*(k - omega)*(k + omega)*sqrt(x**2 + 24*x + 27)/4
+  [S17 vector] dispersion roots c_s^2 = omega^2/k^2: [1]
+  [S17 vector] kinetic matrix (coefficient of omega^2, per A): [[H*U*sqrt(3*x**2 + 72*x + 81)/4]]
+  [MT3_maxwell scalar] chi_bar = 0
+  [MT3_maxwell scalar] chi_bar = 0 on this background: chi^(3/2) has no quadratic term -> STRONGLY COUPLED; the delta_2 chi structure alone is examined with a positive chi_bar placeholder
+  [MT3_maxwell scalar] Hermitian matrix (per A): [[3*sqrt(cb)*k**2/4, -3*I*sqrt(cb)*k**2*omega/4], [3*I*sqrt(cb)*k**2*omega/4, 3*sqrt(cb)*k**2*omega**2/4]]
+  [MT3_maxwell scalar] det = 0
+  [MT3_maxwell scalar] dispersion roots c_s^2 = omega^2/k^2: []
+  [MT3_maxwell scalar] kinetic matrix (coefficient of omega^2, per A): [[0, 0], [0, 3*sqrt(cb)*k**2/4]]
+  [MT3_maxwell vector] chi_bar = 0
+  [MT3_maxwell vector] chi_bar = 0 on this background: chi^(3/2) has no quadratic term -> STRONGLY COUPLED; the delta_2 chi structure alone is examined with a positive chi_bar placeholder
+  [MT3_maxwell vector] Hermitian matrix (per A): [[3*sqrt(cb)*(-k**2 + omega**2)/4]]
+  [MT3_maxwell vector] det = -3*sqrt(cb)*(k - omega)*(k + omega)/4
+  [MT3_maxwell vector] dispersion roots c_s^2 = omega^2/k^2: [1]
+  [MT3_maxwell vector] kinetic matrix (coefficient of omega^2, per A): [[3*sqrt(cb)/4]]
+  at x = 1 exactly the (1 - x) factor kills the discriminant: c_s^2 = [1, 1] (a double root; marginal)
+    near x = 1: x  0.00  Gamma/k 0.10675
+    near x = 1: x  0.50  Gamma/k 0.05056
+    near x = 1: x  0.90  Gamma/k 0.00969
+    near x = 1: x  0.99  Gamma/k 0.00096
+    near x = 1: x  1.01  Gamma/k 0.00096
+    near x = 1: x  1.10  Gamma/k 0.00948
+    near x = 1: x  1.50  Gamma/k 0.04548
+    near x = 1: x  2.00  Gamma/k 0.08654
+    x   -40.00  chi_b/(H U)^2   222.333  c_s^2 roots ['-0.1020+4.0204j', '-0.1020-4.0204j']  Gamma/k 1.4359  kinetic diag (per A) +16.219 +11.183  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +11.183 +262.315
+    x   -37.00  chi_b/(H U)^2   169.333  c_s^2 roots ['-0.3080+4.1721j', '-0.3080-4.1721j']  Gamma/k 1.4986  kinetic diag (per A) +14.511 +9.760  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +9.760 +253.968
+    x   -34.00  chi_b/(H U)^2   122.333  c_s^2 roots ['-0.6040+4.3611j', '-0.6040-4.3611j']  Gamma/k 1.5822  kinetic diag (per A) +12.823 +8.295  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +8.295 +248.574
+    x   -31.00  chi_b/(H U)^2    81.333  c_s^2 roots ['-1.0628+4.5971j', '-1.0628-4.5971j']  Gamma/k 1.7002  kinetic diag (per A) +11.181 +6.764  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +6.764 +248.914
+    x   -28.00  chi_b/(H U)^2    46.333  c_s^2 roots ['-1.8633+4.8722j', '-1.8633-4.8722j']  Gamma/k 1.8814  kinetic diag (per A) +9.672 +5.105  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +5.105 +263.166
+    x   -25.00  chi_b/(H U)^2    17.333  c_s^2 roots ['-3.5882+4.9830j', '-3.5882-4.9830j']  Gamma/k 2.2055  kinetic diag (per A) +8.847 +3.122  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +3.122 +333.587
+    x    -1.00  chi_b/(H U)^2     1.333  c_s^2 roots ['+0.3760+0.3010j', '+0.3760-0.3010j']  Gamma/k 0.2299  kinetic diag (per A) +18.042 +0.866  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +0.866 +4.186
+    x    +2.00  chi_b/(H U)^2    26.333  c_s^2 roots ['+1.1418-0.1856j', '+1.1418+0.1856j']  Gamma/k 0.0865  kinetic diag (per A) +8.932 +3.849  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +3.849 +11.952
+    x    +5.00  chi_b/(H U)^2    57.333  c_s^2 roots ['+1.3384-0.6373j', '+1.3384+0.6373j']  Gamma/k 0.2683  kinetic diag (per A) +10.147 +5.679  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +5.679 +22.297
+    x    +8.00  chi_b/(H U)^2    94.333  c_s^2 roots ['+1.3997-0.9573j', '+1.3997+0.9573j']  Gamma/k 0.3847  kinetic diag (per A) +11.720 +7.284  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +7.284 +33.702
+    x   +11.00  chi_b/(H U)^2   137.333  c_s^2 roots ['+1.4145-1.1926j', '+1.4145+1.1926j']  Gamma/k 0.4667  kinetic diag (per A) +13.383 +8.789  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +8.789 +45.809
+    x   +14.00  chi_b/(H U)^2   186.333  c_s^2 roots ['+1.4105-1.3726j', '+1.4105+1.3726j']  Gamma/k 0.5280  kinetic diag (per A) +15.079 +10.238  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +10.238 +58.411
+    x   +17.00  chi_b/(H U)^2   241.333  c_s^2 roots ['+1.3987-1.5148j', '+1.3987+1.5148j']  Gamma/k 0.5758  kinetic diag (per A) +16.790 +11.651  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +11.651 +71.377
+    x   +20.00  chi_b/(H U)^2   302.333  c_s^2 roots ['+1.3837-1.6300j', '+1.3837+1.6300j']  Gamma/k 0.6142  kinetic diag (per A) +18.509 +13.041  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +13.041 +84.619
+    x   +23.00  chi_b/(H U)^2   369.333  c_s^2 roots ['+1.3678-1.7253j', '+1.3678+1.7253j']  Gamma/k 0.6457  kinetic diag (per A) +20.233 +14.414  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +14.414 +98.076
+    x   +26.00  chi_b/(H U)^2   442.333  c_s^2 roots ['+1.3519-1.8054j', '+1.3519+1.8054j']  Gamma/k 0.6722  kinetic diag (per A) +21.959 +15.774  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +15.774 +111.704
+    x   +29.00  chi_b/(H U)^2   521.333  c_s^2 roots ['+1.3365-1.8737j', '+1.3365+1.8737j']  Gamma/k 0.6946  kinetic diag (per A) +23.687 +17.125  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +17.125 +125.470
+    x   +32.00  chi_b/(H U)^2   606.333  c_s^2 roots ['+1.3220-1.9327j', '+1.3220+1.9327j']  Gamma/k 0.7140  kinetic diag (per A) +25.416 +18.468  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +18.468 +139.350
+    x   +35.00  chi_b/(H U)^2   697.333  c_s^2 roots ['+1.3083-1.9841j', '+1.3083+1.9841j']  Gamma/k 0.7309  kinetic diag (per A) +27.146 +19.805  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +19.805 +153.324
+    x   +38.00  chi_b/(H U)^2   794.333  c_s^2 roots ['+1.2955-2.0293j', '+1.2955+2.0293j']  Gamma/k 0.7457  kinetic diag (per A) +28.876 +21.138  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +21.138 +167.377
+    x    +0.00  chi_b/(H U)^2     9.000  c_s^2 roots ['+0.7719+0.1890j', '+0.7719-0.1890j']  Gamma/k 0.1067  kinetic diag (per A) +9.500 +2.250  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +2.250 +6.000
+    x    +0.99  chi_b/(H U)^2    17.247  c_s^2 roots ['+0.9982+0.0019j', '+0.9982-0.0019j']  Gamma/k 0.0010  kinetic diag (per A) +8.848 +3.115  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +3.115 +8.817
+    x    +1.50  chi_b/(H U)^2    21.750  c_s^2 roots ['+1.0788-0.0946j', '+1.0788+0.0946j']  Gamma/k 0.0455  kinetic diag (per A) +8.845 +3.498  L-diag at omega 0 (per A; > 0 = wrong-sign gradient energy) +3.498 +10.373
+  S17 scalar sector: a growing root (Im omega > 0) at every scanned x with chi_b > 0 except x = 1: True ; min Gamma/k 0.0
+  discriminant -30x^2 - 720x - 1044 = -6*(5*x**2 + 120*x + 174) ; zero at [-22.449880382090505, -1.550119617909495] (inside the chi_b < 0 interval [-22.82, -1.18]) -> negative wherever chi_b > 0: complex c_s^2
+  [PASS] discriminant < 0 wherever chi_b > 0 (its roots lie inside chi_b's negative interval)  
+  static matrix (omega = 0, per A): [[H*U*k**2*sqrt(3*x**2 + 72*x + 81)/4, 0], [0, sqrt(3)*H*U*k**4*(17*x**2 + 96*x + 108)/(6*sqrt(x**2 + 24*x + 27))]]
+  [PASS] static: w decouples from v (off-diagonal 0 at omega = 0)  
+  M0[0,0] = H*U*k**2*sqrt(3*x**2 + 72*x + 81)/4  ( = (3/2) chi_b^(1/2) * (1/2) k^2 * 2 / ... )
+  beta = |phi| / |Phi_N| in the linear regime (N1): sqrt(6)/(12*H*U*Abs(sqrt(x**2 + 24*x + 27)))
+  [PASS] beta = 1/(6 sqrt(2) chi_b^(1/2)) (prior (c): beta g_x = a0; 4 spot values)  chi_b = H**2*U**2*(x**2 + 24*x + 27)/3; max dev 0.0e+00
+FAILED: none
