@@ -1,0 +1,8 @@
+PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). Nothing here is the framework's theory.
+# PA1 run commands (from this folder), one process at a time
+shasum -a 256 CRITERIA.md >> CRITERIA_SHA256.txt        # frozen 2026-11-30T01:44:20Z, committed alone (8b3e535243) before any script
+nice -n 19 python3 pa1_derive.py                        # -> pa1_derive.out/.json (sympy; exit 0). First run exited 1 on two wrong check targets (D1b, D7), see AMENDMENTS.md A0
+nice -n 19 python3 pa1_numbers.py                       # -> pa1_numbers.out/.json (SI; exit 0)
+/usr/bin/time -l nice -n 19 python3 pa1_sparc.py 2> run_sparc_time.txt   # -> pa1_sparc.out/.json (G6; exit 0; 0.17 s real, about 50 MB peak RSS)
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../particle_path_a/PA1_phonon_sector_triage/PA1.lean          # exit 0 -> compile.txt
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../particle_path_a/PA1_phonon_sector_triage/PA1_MUTATE.lean   # must fail: exit 1, 22 errors, one in each of the 22 theorems -> compile_MUTATE.txt
