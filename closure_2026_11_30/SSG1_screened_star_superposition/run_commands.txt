@@ -1,0 +1,8 @@
+# SSG1 run commands (from this folder)
+shasum -a 256 FROZEN_CRITERIA.md > FROZEN_SHA256.txt    # frozen 2026-11-30T01:41:07Z, committed alone (b257d549f9) before any script
+/usr/bin/time -l nice -n 10 python3 -I -B ssg1_sph.py > run_sph.log 2> run_sph_time.txt          # KA1, profiles, MT1
+for t in canonical alt ka mt2; do /usr/bin/time -l nice -n 10 python3 -I -B ssg1_patch.py $t > run_patch_$t.log 2> run_patch_${t}_time.txt & done   # 4 processes, 1 thread each
+nice -n 10 python3 -I -B ssg1_sph_blend_probe.py > ssg1_sph_blend_probe.out                     # recorded: lone Sun under the blend
+python3 -I -B ssg1_summary.py > ssg1_summary.out                                                 # verdict rule
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_30/SSG1_screened_star_superposition/SSG1.lean          # exit 0
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_30/SSG1_screened_star_superposition/SSG1_MUTATE.lean   # exit 1 (must fail)
