@@ -1,0 +1,11 @@
+# XFI1 run commands (from this folder)
+shasum -a 256 FROZEN_CRITERIA.md > FROZEN_SHA256.txt        # frozen 2026-11-30T01:38:47Z, committed alone (8c636fdb33)
+python3 xfi1_stageA.py                                       # -> xfi1_stageA.out / .json
+python3 xfi1_cells.py                                        # -> xfi1_cells.json / .out
+nice -n 10 python3 xfi1_ka_xf1.py run > logs/ka_xf1.log 2>&1 # KA2: XF1's own run, byte for byte
+python3 xfi1_ka_xf1.py compare                               # -> ka_xf1/ka_xf1.out
+python3 xfi1_runlist.py                                      # -> xfi1_runlist.txt (64 runs)
+nohup python3 xfi1_run_all.py > logs/run_all.log 2>&1 &      # at most 4 processes, nice 10, one thread each
+python3 xfi1_grade.py                                        # -> xfi1.out / xfi1.json
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_30/XFI1_moving_isolated_dwarf/XFI1.lean          # exit 0
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_30/XFI1_moving_isolated_dwarf/XFI1_MUTATE.lean   # must fail
