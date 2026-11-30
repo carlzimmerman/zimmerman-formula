@@ -26,3 +26,19 @@ Changes (numerical only; the equations, inputs, readouts, lines and words of FRO
   the core charge meets the closure's singular barrier; the barrier pins the core charge and is resolved by the cap.
 
 kappa = 1/2 and 5.41 FITTED. Adopts nothing.
+
+## A2 (2026-11-30, numerical; before any graded number; on the owner's word "Yes, stop them")
+
+What prompted it: the four runs of the Milky-Way-mass control at 50 and 150 km/s (cells 12 and 13, HEDGEHOG, coarse, both
+footings) stalled. Their force-limited time step (A1a) kept shrinking, roughly halving every 1.5 h of wall time: cell 12
+reached t = 3.82 (canonical) / 4.28 (alt) of 60 with dt 5.4e-8 / 7.3e-8, cell 13 reached t = 32.2 / 29.0 with dt 1.9e-7 /
+1.5e-7, after about 12 h each (the finished runs took 0.6-2 h). At that rate none reaches t = 60. The runner was stopped
+with SIGTERM (each run checkpointed, exit 3); state.npz is kept in parts/.
+
+Change: the ten runs at cells 12 and 13 (lines 5-8 HEDGEHOG on both footings, and the uniform / nowind / noadvect runs at
+cell 13 on both footings) are removed from xfi1_runlist.txt and are NOT EVALUABLE (STALLED: the time step collapses). The
+control at 300 and 600 km/s (cells 14, 15) stays in the list. The control's per-cell words (criteria line 105) are reported
+beside the verdict and do not enter it; the dwarf cells and their known answers are unchanged. P3 in the criteria named the
+control at 50-150 km/s as the most likely PARTIAL; it is reported as NOT EVALUABLE instead. No graded number existed.
+
+kappa = 1/2 and 5.41 FITTED. Adopts nothing.
