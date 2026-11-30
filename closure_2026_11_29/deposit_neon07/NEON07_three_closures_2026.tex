@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,hyperref,array}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\title{Three Claimed No-Go Results for Separating the Cold Clock from the $a_0$ Law, Checked: All Three Hold, Two with a Corrected Step}
+\author{Carl P.\ Zimmerman\\ Briar Creek Tech}
+\date{30 November 2026, version 1.0}
+\begin{document}
+\maketitle
+\noindent\textit{$\kappa = 1/2$ and 5.41 FITTED; not theory closed. Adopts nothing. One test lane with criteria fixed
+by sha256 before any script or number; implementation faults fixed after development runs are disclosed and kept apart.
+Cold dark energy is a gravitating field component, never a particle. Footings canonical
+($a_0 = 9.3603\times10^{-11}$\,m\,s$^{-2}$) and alt ($1.1312\times10^{-10}$) are never pooled. The data are not said to
+favour the framework over $\Lambda$CDM. No part adds a constant to the record's action; the constructions tested carry
+their proposer's own new constants.}
+
+\begin{abstract}
+To keep the cold part of the conserved clock out of galaxies while a field carries the $a_0$ law, an outside model
+(Gemini's ``Neon'') claimed three class-wide no-go results: (A) no algebraic coupling $\mathcal K(Q,|P|)$ of the clock
+to the law's polarization can push dust out without a ghost; (B) a spin-1 gauge mediator of the clock's shift symmetry
+cannot flip gravity's sign on dust; (C) a Maxwell kinetic term for the polarization gives a healthy outlet that cannot
+both propagate and escape a halo. We re-derived every relation (sympy), recomputed every number in SI, and certified
+the algebraic cores in Lean~4 (14 theorems; the mutant fails). All three conclusions hold. Two derivations have a wrong
+step that matters. In (A) the claimed determinant is the Hessian before the Newtonian potential is eliminated; with it
+eliminated the ghost line is $D(1-Z_a)>1$, $Z_a$ does not drop out, and the true force cap,
+$\sqrt{s(2-s)}\,|d\ln s/dr|/\mu_{\rm eff}$, is tighter: $2.94\times10^{-6}$--$6.60\times10^{-6}$ (canonical) /
+$3.30\times10^{-6}$--$6.69\times10^{-6}$ (alt) of gravity at 10\,kpc. In (B) the operative constraint is not
+$q_B^2<K$: on FRW a gauged clock carries zero charge, so with the record's 5.41 per baryon $q_B = 0$ exactly and the
+mediator cannot act on dust in any geometry. (C) holds as stated under its own hypothesis (one $\mu_K$ at the BBN line),
+but its wall, $\mu_K\le1/R_k$ = 4.69--30.1\,Mpc$^{-1}$, is weaker than the record's KiDS ceiling and is not new.
+Lane word: THREE CLOSURES HOLD, WITH CORRECTIONS OR HYPOTHESES, both footings.
+\end{abstract}
+
+\section{The question}
+In the record's action (PAPER70 Eq.~A: a conserved clock $\tau$ with $Q = \sqrt{-g^{mn}\partial_m\tau\partial_n\tau}$,
+dust term $\mu_K^2(Q-1)^2/2K$, and a Legendre polarization $P^mA_m - W(K|P|)$ that gives the law
+$g^2/(a_0+g) = g_N$), the cold part must be stiff at BBN ($\mu_K\ge8.89\times10^6$\,Mpc$^{-1}$) and nearly absent from
+galaxies (KiDS: at most 1.00 / 0.77\,Mpc$^{-1}$). A previous lane, NEON06, found that one ``conformal repulsion''
+construction is a ghost. Its proposer then generalised the finding into three class-wide claims, A--C below, and asked for
+them to be checked. This note is that check. Each claim was graded on frozen words: HOLDS AS STATED, HOLDS WITH A
+CORRECTED STEP, HOLDS WITH AN ADDED HYPOTHESIS, FALSE AS STATED, or NOT EVALUABLE.
+
+\section{(A) Algebraic keep-out: holds, with a corrected step}
+For $\mathcal L = \mathcal K(h,p) + pa - W(p) + \tfrac{Z_a}{2}a^2$, $h = Q-1$, $p = K|P|$, the two vacuum identities
+$\mathcal K_{hp} = -\mathcal K_{hh}\psi'$ and $\mathcal K_{pp}-U'' = \mathcal K_{hh}\psi'^2$ hold (residual 0; off the
+vacuum the first acquires $\delta\,(\mu^2)'$). The claimed determinant
+$\mathcal K_{hh}(1+Z_aW'')/(W''-\mathcal K_{hh}\psi'^2)$ is also right, but it is the Hessian before the Newtonian
+potential is eliminated. With $\Phi$ eliminated in the ultraviolet,
+\begin{equation}
+K_{XX} = \frac{h_{aa}}{1-h_{aa}},\qquad h_{aa} = \frac1D + Z_a,\qquad D = W''-\mathcal K_{hh}\psi'^2 ,
+\end{equation}
+so health needs $D(1-Z_a)>1$. ``Ghost-free iff $|d\Phi_{\rm bar}/ds|\le a_0/(\mu_{\rm eff}(1-s))$'' and ``$Z_a$ drops
+out'' are therefore false. Health still forces $D>0$ for every $Z_a$ (Lean), so the claimed cap is a valid but looser
+bound. At $Z_a = 0$ the line is $(\mu_{\rm eff}\,d\Phi_{\rm bar}/ds/a_0)^2 < s(2-s)/(1-s)^2$, which gives the force cap
+$F_{\rm bar}/g \le \sqrt{s(2-s)}\,|d\ln s/dr|/\mu_{\rm eff}$. The potential scale $a_0/\mu_K$ is
+$3.249\times10^5$ / $3.926\times10^5$\,m$^2$\,s$^{-2}$, i.e.\ (0.570 / 0.627\,km\,s$^{-1}$)$^2$.
+
+\begin{center}\begin{tabular}{lcc}
+\toprule
+$\mu_K = 8.89\times10^6$\,Mpc$^{-1}$, point mass & canonical & alt\\ \midrule
+claimed bound $1/(\mu_K r)$, 10 / 100\,kpc & $1.125\times10^{-5}$ / $1.125\times10^{-6}$ & same\\
+true cap at 10\,kpc (log $M_b$ 9.4--11.5) & $2.94\times10^{-6}$--$6.60\times10^{-6}$ & $3.30\times10^{-6}$--$6.69\times10^{-6}$\\
+true cap at 100\,kpc & $2.17\times10^{-7}$--$5.95\times10^{-7}$ & $2.07\times10^{-7}$--$5.79\times10^{-7}$\\
+\bottomrule
+\end{tabular}\end{center}
+
+\noindent The $1/(\mu r)$ form needs $d\ln M_b/d\ln r\le4$; a thin baryon shell reaches $1.6\times10^{-4}$ (canonical) /
+$1.8\times10^{-4}$ (alt) and a thin disc $1.9\times10^{-4}$ of gravity, still far below any keep-out. The proposer's cleared background ($N_d = 0$) is not a
+static clock state: it would need a barrier exactly equal to gravity, which the cap forbids.
+
+\paragraph{A stiffness that drops with $s$.} The claim that this ``reduces to the closed acceleration key'' is an
+assertion, and the mechanism is different. On the cleared background a dropping key does lift the cap (barrier
+$52.8$ / $53.5$ times gravity at 10\,kpc for $\mu_{\rm lo} = 1$\,Mpc$^{-1}$). On a background still holding dust, the
+state from which clearing must start, the key's curvature times the charge squared enters $\mathcal K_{pp}$, and every
+lifting member of the frozen family fails health, 12 of 12 per footing, at dust densities of $10^{-27}$ to
+$10^{-23}$\,kg\,m$^{-3}$. The conclusion holds for that family; it is not a theorem over all keys.
+
+\section{(B) Spin-1 mediator: holds, with a corrected step}
+Gauging the clock's shift symmetry with a Maxwell field $B_m$ ($Q_B$ built from $\partial\tau - q_BB$) and coupling
+$\alpha_BF_{mn}u^mP^n$, the static Gauss law $\nabla^2B_0 = \alpha_B\nabla\!\cdot\!P - q_BN_d$ and the dust's
+potential $\nabla^2\Phi_{\rm eff} = K\rho_b + (K+q_B\alpha_B)\rho_{\rm ph} + (K-q_B^2)N_d$ are verified (the proposer's
+minus sign is the branch $q_B\alpha_B<0$). $\alpha_B^2<K$ holds given transverse convexity of the Legendre form. But the
+claimed cosmological constraint $q_B^2<K$ is not the operative one. On a homogeneous background $F_{mn} = 0$, and the
+$B_0$ equation reads $(\mu^2/K)q_B(Q_B-1) = 0$: a gauged clock with $q_B\ne0$ has $Q_B = 1$, no cold dust in FRW at all.
+The conserved charge survives as a current, but its cosmic mean is forced to zero. With the record's 5.41 per baryon,
+$q_B = 0$ exactly, and the mediator cannot act on dust in any geometry, which is stronger than the claimed
+$\eta = q_B|\alpha_B|/K<1$. In spherical symmetry, $\eta,\zeta<1$ also excludes any local outward force (Lean); at
+$\eta = \zeta = 0.99$ the smallest $g_{\rm eff}/g_N$ is 1.000. The bound $\alpha_B^2<K$ is load-bearing: the wrong twin
+with $\alpha_B^2 = 2K$ turns the dust force outward from $3.40\,r_M$. The proposer's quartic with an aether speed $S_u$ is
+not verified ($S_u$ is not in its stated Lagrangian); at $\alpha_B = 0$ the longitudinal mode is healthy.
+
+\section{(C) Propagating polarization: holds as stated, and is not new}
+For $-\tfrac{\zeta_P}{4}F^{(P)}_{mn}F^{(P)mn}$, $F^{(P)} = 0$ for a static spherical $P$, the longitudinal quartic is
+exact, the gap is $m_P = \sqrt{K/\zeta_P}$, and the exact ultraviolet speed is $c_L^2 = m_P^2/\mu_K^2 + c_d^2$, whose
+cold limit is the claimed $c_L = m_P/\mu_K$ (Lean). The clock-frame flux $S_k = -\zeta_P(\nabla\!\cdot\!\dot P)P_k$ is
+carried entirely by the constraint multiplier; it vanishes at $\zeta_P = 0$ (OUT1's zero-flux lemma) and wherever
+$\dot P = 0$. Propagation at galaxy frequencies and escape from $R_k$ in a dynamical time give $\mu_K\le1/R_k$: 4.69 to
+30.1\,Mpc$^{-1}$ across the cells, $2.95\times10^5$ to $1.90\times10^6$ below the BBN line. The proposer's estimates check:
+$m_P\le(c\cdot1\,{\rm Gyr})^{-1} = 3.26\times10^{-3}$\,Mpc$^{-1}$ gives $c_L = 3.669\times10^{-10}c$ (0.110\,m\,s$^{-1}$),
+and $c_L\ge100$\,km\,s$^{-1}$ needs $m_P\ge2965$\,Mpc$^{-1}$ (not 2900). But the record's KiDS ceiling is only 0.033--0.213
+(canonical) / 0.026--0.164 (alt) of this wall's bound: any stiffness that already meets KiDS passes it. The wall restates
+the known $\mu_K$ gap. A $(\nabla\!\cdot\!P)^2$ term lifts the speed wall but needs $\beta\ge KR_k^2$, which changes the
+static law by at least $2(R_k/r)^2$ inside $R_k$. The transverse premise holds (the law's $P$ has curl off spherical
+symmetry; curl stiffness $9.4\times10^8$ times $W$ at 10\,kpc for $m_P = (c\cdot1\,{\rm Gyr})^{-1}$), but how much it
+changes a disc was not computed.
+
+\section{Checks}
+Known answers pass: NEON06's two determinants (before and after $\Phi$), the point-mass slope of $s$, the potential
+scale, plain dust at $q_B = \alpha_B = 0$, the dust force $-(q_B^2/K)$ times gravity at $\alpha_B = 0$, OUT1's zero flux
+at $\zeta_P = 0$, and the 1\,Gyr gap. Every wrong twin bites: the flipped $\psi'^2$ sign removes the cap; the flipped
+$\alpha_B$ sign makes the phantom coefficient $K+|q_B\alpha_B|$; $\alpha_B^2 = 2K$ turns the force outward; $\zeta_P<0$
+gives a tachyonic gap. A Lean 4 file certifies the identities, the health-implies-$D>0$ step, the Cauchy--Schwarz bound,
+the enclosed-mass positivity and the gap--speed ratio (exit 0; the mutant fails with 3 errors). Seven code faults found
+in development runs were fixed before grading and are disclosed; one made every health margin undefined, so a
+development run had read CLOSED for the wrong reason, and the graded word uses finite margins only.
+
+\section{Limits}
+Linear, WKB, flow terms dropped, $Z_a$ constant; the ultraviolet health test is the record's, not a nonlinear analysis.
+(A)'s key result covers one frozen family. (B) assumes the law frame is independent of the clock; its FRW argument uses
+exact homogeneity, and a neutralising second carrier, which the record forbids, would evade it. (C)'s disc effect is
+not computed.
+
+\section{What it means}
+Inside local couplings of the clock to the law's polarization, gauge mediators of the clock's shift symmetry, and a
+Maxwell wave term for the polarization, the cold clock cannot be kept out of galaxies, on both footings. The reasons are
+partly different from the ones first claimed: a stricter ghost line in (A), a vanishing cosmic charge in (B). The wave
+wall in (C) adds nothing beyond the stiffness gap the record already had. Earlier related results: the counted-once no-go
+(NOGO1 version 1.2, DOI \href{https://doi.org/10.5281/zenodo.24651726}{10.5281/zenodo.24651726}) and the slip-keyed
+stiffness (SLP1, DOI \href{https://doi.org/10.5281/zenodo.24665106}{10.5281/zenodo.24665106}).
+
+\paragraph{Files.} The supplement holds the lane folder (frozen criteria and hash, amendments, the sympy and numbers
+script and every output, the twins, the Lean file and its mutant with compile logs) and this deposit's TeX, audit,
+build and publish scripts.
+\end{document}
