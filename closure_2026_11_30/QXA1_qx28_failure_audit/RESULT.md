@@ -105,7 +105,8 @@ the "other phase" number in its line 51). The normal-phase ellipticals are the o
 - `CRITERIA.md`, `CRITERIA_SHA256.txt`: frozen first and committed alone.
 - `qxa1_audit.py`: imports `qx28.py` read-only. It writes nothing into QX28's folder; `git status` of
   `closure_2026_11_06/QX28_superfluid_two_phase/` is clean after both runs.
-- `qxa1_audit.json`, `qxa1_audit.out`, `run_main.log`: main run, 2 min 4 s single-thread.
-- `qxa1_audit_MUTATE.json`, `qxa1_audit_MUTATE.out`, `run_MUTATE.log`: twins MT1 and MT2, 2 min 10 s.
+- `qxa1_audit.json`, `qxa1_audit.out`: main run, 2 min 4 s single-thread.
+- `qxa1_audit_MUTATE.json`, `qxa1_audit_MUTATE.out`: twins MT1 and MT2, 2 min 10 s.
+- The run logs (`run_main.log`, `run_MUTATE.log`, with the timings) are git-ignored and stay local; their text is the .out files.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Not theory closed. Adopts nothing.
