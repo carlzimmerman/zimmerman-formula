@@ -190,4 +190,31 @@ weak-lensing amplitude reads as a fail with the exact junction; the eight rows t
 layout have been, and none changes its reading (two of them post hoc only); the early-type KiDS stacks sit 4.9 widths
 above its layout and the wide Euclid lenses still break its ceiling.
 
+## 10. Note 2026-11-29, night: the scorecard's words placed for the adopted form
+
+The owner approved the draft of the scorecard's words
+(`closure_2026_11_29/OWNER_DECISION_2026-11-29c_SCORECARD_WORDS_ADOPTED_FORM.md`; the draft and its placement rules
+are in `closure_2026_11_29/SWA1_scorecard_words_adopted_form/`). The scorecard's column now reads for the adopted
+form. Five words changed, canonical / alt, and forty stayed:
+
+| row | was | placed |
+|---|---|---|
+| 25, weak-lensing amplitude | NO POWER | FAILS |
+| 21, forest at matter level (the older gate) | PASSES TRIVIALLY | PASSES / FAILS |
+| 24, matter-power redistribution | PASSES TRIVIALLY | PASSES / NO POWER |
+| 12, KiDS by type | NOT GRADED FOR THIS FORM | NO POWER |
+| 13, KiDS host-free lenses | NOT GRADED FOR THIS FORM | NO POWER |
+
+- Counts for the adopted form, canonical / alt: EQUALS THE LAW 14 / 14; NO POWER 9 / 10; DEPENDS ON AN UNTESTED
+  ASSUMPTION 6 / 6; PASSES 5 / 3; NOT GRADED FOR THIS FORM 4 / 4; FAILS 3 / 4; PASSES TRIVIALLY 3 / 3; FAILS ON COVERAGE
+  ONLY 1 / 1.
+- Row 25, like for like: the reference, a cold component fitted to the CMB, fails one of the two failing gates alone.
+  On the other it sits at p = 0.0032 against the line 0.0027, and the layout moves it to 0.0022 / 0.0013.
+- Row 12 is NO POWER because KO2's instrument failed its own known answer; the early types' miss (4.9 widths) is
+  carried in the scorecard's note and is not a pass. FAILS was the stricter word offered, and the owner chose the draft.
+- Firmer without a word changing: rows 1, 2, 3, 4, 29, 31, 32, 33 and 38 are exactly the law's, since the law's halo is
+  unscaled inside R_3; the flux-level forest pass rests on a blind build, fragile to the gas smoothing scale.
+- Section 4's sentence that row 25's word is still the owner's call, and Section 9's that no scorecard word is
+  changed, describe the record before this note.
+
 Kappa = 1/2 FITTED. Rule 5 and rule 6 are rules, not solutions of the action. Not a derived closure.

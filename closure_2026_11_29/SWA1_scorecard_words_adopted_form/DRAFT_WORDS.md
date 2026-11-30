@@ -3,6 +3,12 @@
 **A proposal for the owner to approve, amend or reject. Five of the 45 words would change; no scorecard word has been
 changed.**
 
+**Note 2026-11-29, night: PLACED as drafted.** The owner approved this draft ("Yes, place them";
+`closure_2026_11_29/OWNER_DECISION_2026-11-29c_SCORECARD_WORDS_ADOPTED_FORM.md`), and the scorecard now carries these
+words. The text below is the draft as approved; this note is the only change since (the decision file's hash is of the
+draft without it). `swa1_check.py --placed` (output `swa1_check_PLACED.out`) checks that the live scorecard carries
+the proposed word on every row and the proposed counts.
+
 2026-11-29. Drafted by the lead on the owner's "Yes, draft them". The scorecard
 (`closure_2026_11_13/CJ1_candidate_completion/SCORECARD.md`) placed its words for the crossing-speed joint with FZS1's
 junction. Rule 6 is now the third caustic with XJ1's exact junction: "**Rule 6 of form B is adopted, with the integer

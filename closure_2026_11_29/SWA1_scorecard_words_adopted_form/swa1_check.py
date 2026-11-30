@@ -5,10 +5,18 @@ list; (4) a row the census RSC1 classed untouched, inside R_3, within 0.02 dex o
 marked as changing are exactly those whose proposed word differs; (6) the counts the draft states follow from its table.
   python3 -I -B swa1_check.py            -> swa1_check.out
   python3 -I -B swa1_check.py --mutate   -> swa1_check_MUTATE.out (wrong twin: every phrase altered; no phrase may pass)
-Places nothing, relabels nothing. kappa = 1/2 and 5.41 FITTED."""
-import os, sys, re, json
+  python3 -I -B swa1_check.py --placed   -> swa1_check_PLACED.out (after the owner's approval: the same checks, and the
+                                            live scorecard carries the proposed word on every row and the proposed counts)
+The scorecard "as drafted" is read from its git blob (SC_BLOB), so checks (2) and (6) do not drift now that the words are
+placed. Places nothing, relabels nothing. kappa = 1/2 and 5.41 FITTED."""
+import os, sys, re, json, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-MUT = "--mutate" in sys.argv; OUT = []; N = [0, 0]
+MUT = "--mutate" in sys.argv; PLACED = "--placed" in sys.argv; OUT = []; N = [0, 0]
+SC_BLOB = "0e598627ed567c0ffeabd3230432dc005e6f0fc4"      # the scorecard as it stood when the draft was written
+def sc_drafted():
+    r = subprocess.run(["git", "-C", REPO, "cat-file", "-p", SC_BLOB], capture_output=True, text=True)
+    if r.returncode != 0: raise SystemExit("the scorecard's as-drafted blob is not in this repository")
+    return r.stdout
 def P(s): print(s); OUT.append(s)
 def check(ident, ok, what):
     N[0] += 1; N[1] += bool(ok); P(f"{'PASS' if ok else 'FAIL'} {ident}: {what}")
@@ -42,7 +50,7 @@ Q = [("S01", WL, "| Row 25 summary (WLJ1's gate rule) | ROW FAILS WITH THE EXACT
      ("S21", XJ + "xj1_mw.out", "median field stars +1.39, satellites and streams +0.85")]
 ST = open(os.path.join(HERE, "DRAFT_WORDS.md")).read(); flat = " ".join(ST.split())
 for ident, path, text in Q:
-    src = open(os.path.join(REPO, path)).read(); needle = text + ("~" if MUT else "")
+    src = sc_drafted() if path == SC else open(os.path.join(REPO, path)).read(); needle = text + ("~" if MUT else "")
     check(ident, needle in src, f"phrase in {path}")
     if not MUT: check(ident + "s", " ".join(text.split()) in flat and f"[{ident}]" in ST, "the same phrase, and its id, are in the draft")
 if not MUT:
@@ -50,7 +58,7 @@ if not MUT:
     check("IDS", ids == known, f"ids in the draft {len(ids)} equal the ids checked {len(known)}; unmatched {sorted(ids ^ known)}")
     WORDS = ["EQUALS THE LAW", "NOT GRADED FOR THIS FORM", "NO POWER", "FAILS", "PASSES TRIVIALLY", "DEPENDS ON AN UNTESTED ASSUMPTION", "PASSES", "FAILS ON COVERAGE ONLY"]
     sc = {}
-    for l in open(os.path.join(REPO, SC)).read().split("\n"):
+    for l in sc_drafted().split("\n"):
         m = re.match(r"^\| (\d+) \|", l)
         if m:
             c = [x.strip() for x in l.strip().strip("|").split("|")]; sc[int(c[0])] = (c[1], c[5])
@@ -75,8 +83,20 @@ if not MUT:
     for tag, get in (("Now (both footings)", lambda d: d["now"]), ("Proposed, canonical", lambda d: sp(d["new"])[0]), ("Proposed, alt", lambda d: sp(d["new"])[1])):
         line = f"- {tag}: {cl(get)}"; check("COUNT " + tag, line in ST, f"the draft's count line follows from its table: {cl(get)}")
     scnow = "Canonical: " + cl(lambda d: d["now"]).replace(". Total 45.", "") + ". Total 45."
-    check("COUNT scorecard", scnow in open(os.path.join(REPO, SC)).read(), "the current counts equal the scorecard's own Counts line (canonical)")
+    check("COUNT scorecard", scnow in sc_drafted(), "the counts before placement equal the as-drafted scorecard's own Counts line (canonical)")
+    if PLACED:
+        live = open(os.path.join(REPO, SC)).read(); lv = {}
+        for l in live.split("\n"):
+            m = re.match(r"^\| (\d+) \|", l)
+            if m:
+                c = [x.strip() for x in l.strip().strip("|").split("|")]; lv[int(c[0])] = (c[1], c[5])
+        bad = [n for n in dr if lv.get(n) != (dr[n]["name"], dr[n]["new"])]
+        check("PLACED words", len(lv) == 45 and not bad, f"the live scorecard carries the proposed word on every one of its 45 rows; differing rows {bad}")
+        for foot, k in (("Canonical", 0), ("Alt", 1)):
+            line = f"{foot}: " + cl(lambda d, k=k: sp(d["new"])[k])
+            check("PLACED counts " + foot, line in live, f"the live scorecard's {foot} count line equals the proposed counts")
+        check("PLACED decision", "OWNER_DECISION_2026-11-29c_SCORECARD_WORDS_ADOPTED_FORM.md" in live and os.path.exists(os.path.join(REPO, "closure_2026_11_29", "OWNER_DECISION_2026-11-29c_SCORECARD_WORDS_ADOPTED_FORM.md")), "the live scorecard cites the owner's decision file, and the file exists")
 P(f"{N[1]} of {N[0]} checks pass" + (" (wrong twin: every phrase altered; 0 must pass)" if MUT else ""))
 P("Places nothing, relabels nothing. kappa = 1/2 and 5.41 FITTED.")
-open(os.path.join(HERE, f"swa1_check{'_MUTATE' if MUT else ''}.out"), "w").write("\n".join(OUT) + "\n")
+open(os.path.join(HERE, f"swa1_check{'_MUTATE' if MUT else ('_PLACED' if PLACED else '')}.out"), "w").write("\n".join(OUT) + "\n")
 sys.exit(0 if ((not MUT and N[1] == N[0]) or (MUT and N[1] == 0)) else 1)

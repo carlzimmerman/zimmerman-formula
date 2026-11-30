@@ -206,6 +206,18 @@ widths above the adopted layout, and the wide Euclid lenses still break the ceil
 changes word or number, and no scorecard word changes. The readings are collected in Section 9 of
 `closure_2026_11_29/FORM6_form_b_six_rules_adopted/FORM_B_SIX_RULES.md`. This note quotes nothing.
 
+**Note 2026-11-29, night: the scorecard's words are placed for the adopted form.** On the owner's decision
+(`closure_2026_11_29/OWNER_DECISION_2026-11-29c_SCORECARD_WORDS_ADOPTED_FORM.md`) the scorecard's column now reads for
+the adopted form. Five words changed: row 25 to FAILS; row 21 to PASSES on canonical and FAILS on alt; row 24 to PASSES
+on canonical and NO POWER on alt; rows 12 and 13 to NO POWER. The count this statement prints and the row lists of its
+sections are the scorecard's as it stood before that placement, for the crossing-speed joint, and the audit reads them
+at that commit. For the adopted form the scorecard now counts, canonical / alt: EQUALS THE LAW 14 / 14; NOT GRADED FOR
+THIS FORM 4 / 4; NO POWER 9 / 10; FAILS 3 / 4; PASSES TRIVIALLY 3 / 3; DEPENDS ON AN UNTESTED ASSUMPTION 6 / 6; PASSES
+5 / 3; FAILS ON COVERAGE ONLY 1 / 1. The placement adds two fails to those this statement lists: the weak-lensing
+amplitude (row 25), where the reference alone fails one of the two failing gates, and on alt the forest at matter
+level (row 21, the older gate). It adds no pass with power: the two new passes on canonical (rows 21 and 24) are
+neither blind nor hits. Rule 6 is still not derived. This note quotes nothing.
+
 **What "bounded" means.** The record can now say, without another lane, what the form is, which of its numbers are
 fitted, where it was tested and holds, where it fails, what it is silent on, and which frozen lines would kill it. It
 cannot say that the form is derived or that it passes. Section 6 lists what a derived closure would need; none of it

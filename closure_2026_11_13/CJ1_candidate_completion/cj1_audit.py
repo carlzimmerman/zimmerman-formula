@@ -212,6 +212,14 @@ CHECKS = [
      "Against DESI's halo-free curves alone, the census line passes every radius on both footings."),
     (39, C14 + "SQM1_euclid_q1_mass_in_5kpc/RESULT.md", "As frozen: NOT EVALUABLE."),
     (39, C14 + "SQM1_euclid_q1_mass_in_5kpc/RESULT.md", "STILL FAILS [beta_z HIGH] FRAGILE"),
+    # placed 2026-11-29 for the adopted form (rule 6 = the third caustic)
+    (12, "closure_2026_11_29/RGK1_kids_stack_rows_adopted_rule/RESULT.md", "LAYOUT CONSISTENT, FRAGILE (untied design)"),
+    (12, "closure_2026_11_29/RGK1_kids_stack_rows_adopted_rule/RESULT.md", "LAYOUT MISSES (data above)"),
+    (13, "closure_2026_11_29/RGK1_kids_stack_rows_adopted_rule/RESULT.md", "NO VERDICT (KA-N failed)"),
+    (21, C14 + "XJ1_exact_junction_zero_velocity_surface/RESULT.md", "at matter level the third caustic passes on canonical only"),
+    (24, C14 + "WLJ2_power_and_lensing_amplitude_exact_junction/RESULT.md", "Ec3 NO VERDICT (C5 TENSION, d_cold 4.85)"),
+    (25, C14 + "WLJ2_power_and_lensing_amplitude_exact_junction/RESULT.md",
+     "itself reads GAP STAYS on KL1's DES row (+2.16 / +2.11), so KL1 fails for a reason the layout does not create"),
 ]
 WORDS = ["PASSES TRIVIALLY", "FAILS ON COVERAGE ONLY", "EQUALS THE LAW", "NO POWER",
          "DEPENDS ON AN UNTESTED ASSUMPTION", "NOT GRADED FOR THIS FORM", "PASSES", "FAILS"]

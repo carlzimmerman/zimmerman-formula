@@ -46,6 +46,9 @@ OWNDEC = "closure_2026_11_15/OWNER_DECISION_2026-11-15_BOUNDED_CLOSURE_STATEMENT
 
 DR4DEC = "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-15_DR4_FORM_B_READING.md"
 CARD_AS_WRITTEN = "b3eb4c89b5"  # origin id of the scorecard commit this statement was written against
+# origin id of the last commit before the scorecard's words were placed for the adopted form (owner, 2026-11-29). The count
+# and the row lists this statement prints are the scorecard's as it stood then, so they are read at that commit.
+CARD_BEFORE_PLACEMENT = "3a9eff9cb7"
 # the later note of 2026-11-15: the Gaia DR4 gaps, the check under the blend, the DR4 record and the deposit decision
 DR4DEC2 = "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-15b_DR4_OPEN_GAPS.md"
 CQB1R = "closure_2026_11_15/CQB1_cq2_under_blend/RESULT.md"
@@ -89,9 +92,9 @@ CHECKS = [
     (CARD, "Linear content is the cold reference; the share is fitted to the CMB."),
     (CARD, "With fragile power only, and none confirmed by an independent blind re-grade"),
     (CARD, "Canonical: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 6; NO POWER 8; FAILS 2; PASSES TRIVIALLY 5; "
-           "DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1. Total 45."),
+           "DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1. Total 45.", CARD_BEFORE_PLACEMENT),
     (CARD, "Alt: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 6; NO POWER 8; FAILS 2; PASSES TRIVIALLY 5; "
-           "DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1. Total 45."),
+           "DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1. Total 45.", CARD_BEFORE_PLACEMENT),
     (C14 + "OTA1_outer_share_to_turnaround/RESULT.md", "STILL FAILS / STILL FAILS (canonical / alt)"),
     (CARD, "0.743 / 0.781 and 0.943 / 0.981 dex below"),
     (C14 + "RB2R_blind_low_rows/RESULT_BLIND.md", "LOW ROWS COUNT AGAINST B"),
@@ -230,7 +233,7 @@ def main():
         report(covered, "cover \"%s\" is a listed quotation" % short)
 
     # the scorecard's table: completed-form word per row
-    card = cache.get((CARD, "HEAD")) or show(CARD)
+    card = show(CARD, CARD_BEFORE_PLACEMENT)  # the table as it stood before the placement of 2026-11-29
     rows = {}
     for ln in (card or "").splitlines():
         m = re.match(r"^\|\s*(\d+)\s*\|", ln)
