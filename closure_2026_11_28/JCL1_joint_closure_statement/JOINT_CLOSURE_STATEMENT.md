@@ -129,3 +129,10 @@ from infall) H8; C4 (a decoupled field part) H1, H3, H9, H10; C5 (the key) H10.
 `../TCM1_tensor_cone_matched`, `../AEK1_aether_kinetic_law_frame`.
 
 Adopts nothing. Nothing committed. kappa = 1/2 FITTED; not theory closed.
+
+## Dated note, 2026-11-29 (wording only)
+
+Row H10's "The tidal key misses by +3.92 / +3.88 dex [E21]" is the gap at z 3400 to the smallest law-on galaxy value
+(21.8 / 24.0). Against the largest galaxy value the gap is +1.80 / +1.76 dex (TDK1 RESULT.md; NOGO1 v1.2 states both).
+The word NO CARRIER IN THE CLASS does not change. Flagged by an outside model (Gemini's Neon) and checked against TDK1.
+The table row is left as checked by `jcl1_check.py`.

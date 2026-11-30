@@ -63,7 +63,7 @@ Field equations (PAPER70, certified against a direct Euler-Lagrange variation; l
 
     (E1)  n^m P_m = 0
     (E2)  (1 + gamma_L Pi_+) A_m + gamma_L D_m Pi_+ = K W'(K|P|) Phat_m
-          lambda = (1 + gamma_L Pi_+) n.d ln N + gamma_L n.d Pi_+
+          lambda = (1 + gamma_L Pi_+) n.d ln N_lapse + gamma_L n.d Pi_+   (N_lapse: the ADM lapse of the clock's leaves)
     (E3)  nabla_m [ n^m rho_Q - lambda P^m / Q ] = 0
           rho_Q = nabla_m[(1 + gamma_L Pi_+) P^m] / Q + mu_K^2 (Q - 1) / K
     (E4)  G_mn + Lambda g_mn = 2K (T^mat_mn + T^Q_mn + T^W_mn + T^P_mn)
@@ -75,7 +75,7 @@ n^m n^n T_mn = (mu_K^2 / 2K)(Q^2 - 1) + W + Pi + gamma_L F.
 What the equations give, exactly (PAPER70, "3+1 form, reductions and solutions"):
 
 - **(E3) is a conserved current.** This is the theory's one conserved charge. At Newtonian order the record writes it
-  N = mu_K^2 h / K + div P, with d_t N + div(N v) = 0: a dust part and a held (polarization) part.
+  N = mu_K^2 h / K + div P (this N is the charge, not the lapse N_lapse of E2), with d_t N + div(N v) = 0: a dust part and a held (polarization) part.
 - **FRW with P = 0:** dust-like, rho proportional to a^-3 (1 + w_0 / a^3).
 - **Static, weak field, gamma_L = 0:** div[mu(|grad Phi| / a0) grad Phi] + mu_K^2 Phi = 4 pi G rho_b, with the two
   metric potentials equal.

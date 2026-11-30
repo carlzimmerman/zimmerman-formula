@@ -127,7 +127,7 @@ for the cold part.
 | H7 | The law's own demand X(x) | not droppable without changing the law |
 | H8 | Conservative, outlet-free dynamics | OUT1: NO OUTLET IN THE ACTION AS WRITTEN |
 | H9 | Photons see the conformal class; one graviton cone | TCM1: NO CONSTRUCT (the match can be made exact only as an engineered relation) |
-| H10 | The stiffness is a nonincreasing function of one key not on the closed list | CKC1: NO CARRIER IN THE CLASS; the tidal key misses by +3.92 / +3.88 dex (TDK1) |
+| H10 | The stiffness is a nonincreasing function of one key not on the closed list | CKC1: NO CARRIER IN THE CLASS; the tidal key misses by +3.92 / +3.88 dex against the smallest galaxy value, +1.80 / +1.76 against the largest (TDK1) |
 | H11 | One carrier, no particle | CLOSED by the owner's rule; a collisionless second carrier fails the same bookkeeping anyway |
 | H12 | Scope: Newtonian order, spherical, single-stream static held state, point-mass baryons | MSE1: a multi-stream held edge DOES NOT BALANCE (streams supply 0.13-0.25 of the edge tension's momentum). **The relativistic completion is not solved.** |
 

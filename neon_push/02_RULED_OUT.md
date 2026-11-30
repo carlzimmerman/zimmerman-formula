@@ -134,7 +134,7 @@ element's own (L - N)_+ (DEC1).
 
 | key | lane | word | what decides it |
 |---|---|---|---|
-| Tidal (Weyl) key | TDK1 | FAILS COSMOLOGY | early value above every galaxy value: +3.92 / +3.88 dex at z 3400, +24.62 / +24.58 at BBN |
+| Tidal (Weyl) key | TDK1 | FAILS COSMOLOGY | early value above every galaxy value: +3.92 / +3.88 dex at z 3400 against the smallest galaxy value (+1.80 / +1.76 against the largest), +24.62 / +24.58 at BBN |
 | Proper time since the gas first converged | SLR2b K2-T | PARTIAL (W1 ONLY) | one threshold (2.25 Gyr) passes three edges; H8 "the likely failure, not computed" |
 | Orbits since that moment | SLR2b K2-N | FAILS AT H7 / H9 | 0.847 against 1.391 / 1.448 needed |
 | Collapse key on the baryon overdensity | SLR2b K3 | FAILS AT H7 / H9 | no threshold in 241 passes |
