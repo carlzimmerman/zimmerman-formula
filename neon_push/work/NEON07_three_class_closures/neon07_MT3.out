@@ -1,0 +1,110 @@
+NEON07 MT3. kappa = 1/2 and 5.41 FITTED. Adopts nothing.
+criteria sha256 9a08c8d15b18a25ef4c14e5f0d61b34e5ca1cd7a666786585463e418833dacbf
+
+=== PART A: universal auxiliary-repulsion no-go ===
+A1a_Khp: residual 0  -> PASS  on the vacuum: Kc_hp = -Kc_hh psi'
+A1b_Kpp_minus_Upp: residual 0  -> PASS  on the vacuum: Kc_pp - U'' = Kc_hh psi'^2
+A1 off the vacuum (h = psi + delta, Kc = mu2(p)/2 (h-psi)^2): Kc_hp + Kc_hh psi' = delta*Derivative(mu2(p), p)  (nonzero: identities hold on the vacuum only)
+A2i_det_before_Phi: residual 0  -> PASS  before Phi is eliminated: det = Kc_hh (1 + Z_a W'')/(W'' - Kc_hh psi'^2) (Neon's A2)
+A2ii UV, Phi eliminated: K_XX = (Khh2*Z*ps1**2 - Wl*Z - 1)/(-Khh2*Z*ps1**2 + Khh2*ps1**2 + Wl*Z - Wl + 1)
+A2ii UV, Phi eliminated: det K = Khh2*(Wl*Z + 1)/(Khh2*Z*ps1**2 - Khh2*ps1**2 - Wl*Z + Wl - 1)
+A2ii_KXX_form: residual 0  -> PASS  UV: K_XX = h_aa/(1 - h_aa), h_aa = 1/D + Z_a
+A2ii_det_form: residual 0  -> PASS  UV: det K = det H/(1 - h_aa)
+A3_Z_drops_out_UV: FAIL  Neon: Z_a drops out of the ghost line. With Phi eliminated (UV): d(det K)/dZ_a = Khh2*(-Wl*(-Khh2*Z*ps1**2 + Khh2*ps1**2 + Wl*Z - Wl + 1) - (Khh2*ps1**2 - Wl)*(Wl*Z + 1))/(-Khh2*Z*ps1**2 + Khh2*ps1**2 + Wl*Z - Wl + 1)**2
+A3_line_Z0: residual 0  -> PASS  Z_a = 0: K_XX = 1/(D - 1); healthy iff D > 1, i.e. Kc_hh psi'^2 < W'' - 1 = F'(s)
+A3_Fprime: residual 0  -> PASS  W'' - 1 = F'(s) = s(2-s)/(1-s)^2
+KA_A1_D4: residual 0  -> PASS  NEON06 D4: det Hessian(a, w) = mu^2/D
+KA_A1_D5: residual 0  -> PASS  NEON06 D5: UV det K = mu^2/(D - 1)
+A3 lemma (Lean NEON07.lean health_implies_D_pos): 0 < 1/D + Z < 1 and (1 + Z W'')/D > 0 with W'' > 0 imply D > 0; so Neon's line D > 0 is necessary, not sufficient
+A4_dlns: residual 0  -> PASS  d ln s/d ln r = beta (1-s)/(2-s), beta = d ln g_N/d ln r
+KA_A2_pointmass: residual 0  -> PASS  point mass: d ln s/d ln r = -2(1-s)/(2-s)
+A4_cap_neon: residual 0  -> PASS  Neon's line: F_bar/g <= |d ln s/dr|/mu_eff
+A4_sqrtFp: residual 0  -> PASS  F'(s) = [sqrt(s(2-s))/(1-s)]^2 (0 < s < 1)
+A4_cap_true: residual 0  -> PASS  UV line (Z_a = 0): F_bar/g <= sqrt(s(2-s)) |d ln s/dr|/mu_eff
+A8: static clock tau = E t: h c^2 = E - Phi (+ flow terms); N_d = Kc_h = 0 on an open set needs E - Phi = Phi_bar there, so grad Phi_bar = -grad Phi: the barrier equals gravity exactly. With the cap (F_bar/g << 1) this is impossible unless g = 0: Neon's N_d = 0 background cannot be a static single-valued clock (NEON06 D8 in another form).
+KA_A3: PASS  a0/mu_K = 3.2489e+05 / 3.9263e+05 m^2/s^2; sqrt 0.5700 / 0.6266 km/s
+A-cap canonical: logM 9.4: s(10 kpc) 0.176 cap Neon 1.017e-05 UV 5.754e-06 | s(100) 0.019 Neon 1.114e-06 UV 2.170e-07; logM 10.45: s(10 kpc) 0.471 cap Neon 7.782e-06 UV 6.605e-06 | s(100) 0.063 Neon 1.088e-06 UV 3.794e-07; logM 11.5: s(10 kpc) 0.847 cap Neon 2.977e-06 UV 2.942e-06 | s(100) 0.195 Neon 1.004e-06 UV 5.950e-07
+A-cap canonical: Neon's 1/(mu r) = 1.1249e-05 (10 kpc), 1.1249e-06 (100 kpc)
+A-pot canonical: s 0.1: Neon 0.185 km/s^(2 root), UV 0.101; s 0.5: Neon 0.475 km/s^(2 root), UV 0.383; s 0.9: Neon 0.865 km/s^(2 root), UV 0.806
+A-cap alt: logM 9.4: s(10 kpc) 0.161 cap Neon 1.026e-05 UV 5.586e-06 | s(100) 0.017 Neon 1.115e-06 UV 2.073e-07; logM 10.45: s(10 kpc) 0.441 cap Neon 8.069e-06 UV 6.689e-06 | s(100) 0.057 Neon 1.092e-06 UV 3.640e-07; logM 11.5: s(10 kpc) 0.825 cap Neon 3.347e-06 UV 3.295e-06 | s(100) 0.179 Neon 1.014e-06 UV 5.790e-07
+A-cap alt: Neon's 1/(mu r) = 1.1249e-05 (10 kpc), 1.1249e-06 (100 kpc)
+A-pot alt: s 0.1: Neon 0.203 km/s^(2 root), UV 0.111; s 0.5: Neon 0.522 km/s^(2 root), UV 0.421; s 0.9: Neon 0.951 km/s^(2 root), UV 0.886
+A-rho: Plummer b = 0.3 r_M: max |beta| = 2.000 (<= 2: the 1/(mu r) form holds); shell 1% at 5 r_M: beta = 201.0, UV cap 1.599e-04 (canonical); thin disc z_d 0.3 kpc: |grad ln g_N|/(2 mu) ~ 1.875e-04
+A7 canonical: lifting members 12, of which fail health at some frozen density 12; open: []
+   mulo1_ds0.01_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.285e+01 (mu 1/Mpc) lifts True; 1e-27: -1.32e+00@s0.019, 1e-26: -5.73e+01@s0.019, 1e-25: -4.83e+03@s0.019, 1e-24: -4.74e+05@s0.019, 1e-23: -4.73e+07@s0.019, 1e-22: -4.73e+09@s0.019
+   mulo1_ds0.03_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.285e+01 (mu 1/Mpc) lifts True; 1e-27: -8.26e-02@s0.035, 1e-26: -4.89e+00@s0.036, 1e-25: -2.89e+02@s0.036, 1e-24: -2.67e+04@s0.036, 1e-23: -2.65e+06@s0.036, 1e-22: -2.65e+08@s0.036
+   mulo1_ds0.1_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.285e+01 (mu 1/Mpc) lifts True; 1e-27: 1.46e-01@s0.093, 1e-26: -3.18e-01@s0.094, 1e-25: -1.21e+01@s0.096, 1e-24: -8.47e+02@s0.096, 1e-23: -8.10e+04@s0.096, 1e-22: -8.06e+06@s0.096
+   mulo1_ds0.3_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.263e+01 (mu 1/Mpc) lifts True; 1e-27: 1.83e-01@s0.258, 1e-26: 1.15e-01@s0.259, 1e-25: -7.60e-01@s0.261, 1e-24: -3.00e+01@s0.266, 1e-23: -2.38e+03@s0.267, 1e-22: -2.32e+05@s0.267
+   mulo10_ds0.01_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.285e+00 (mu 10/Mpc) lifts True; 1e-27: 8.14e-02@s0.018, 1e-26: -1.31e+00@s0.018, 1e-25: -5.68e+01@s0.018, 1e-24: -4.78e+03@s0.019, 1e-23: -4.69e+05@s0.019, 1e-22: -4.68e+07@s0.019
+   mulo10_ds0.03_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.285e+00 (mu 10/Mpc) lifts True; 1e-27: 1.65e-01@s0.035, 1e-26: -8.19e-02@s0.035, 1e-25: -4.88e+00@s0.035, 1e-24: -2.88e+02@s0.035, 1e-23: -2.67e+04@s0.035, 1e-22: -2.64e+06@s0.035
+   mulo10_ds0.1_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.285e+00 (mu 10/Mpc) lifts True; 1e-27: 1.86e-01@s0.091, 1e-26: 1.46e-01@s0.091, 1e-25: -3.18e-01@s0.092, 1e-24: -1.21e+01@s0.094, 1e-23: -8.49e+02@s0.094, 1e-22: -8.12e+04@s0.094
+   mulo10_ds0.3_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.267e+00 (mu 10/Mpc) lifts True; 1e-27: 1.89e-01@s0.252, 1e-26: 1.83e-01@s0.253, 1e-25: 1.15e-01@s0.253, 1e-24: -7.67e-01@s0.255, 1e-23: -3.04e+01@s0.260, 1e-22: -2.41e+03@s0.261
+   mulo100_ds0.01_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.285e-01 (mu 100/Mpc) lifts True; 1e-27: 1.80e-01@s0.018, 1e-26: 8.24e-02@s0.018, 1e-25: -1.29e+00@s0.018, 1e-24: -5.60e+01@s0.018, 1e-23: -4.71e+03@s0.018, 1e-22: -4.62e+05@s0.018
+   mulo100_ds0.03_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.285e-01 (mu 100/Mpc) lifts True; 1e-27: 1.88e-01@s0.034, 1e-26: 1.65e-01@s0.034, 1e-25: -8.04e-02@s0.034, 1e-24: -4.84e+00@s0.034, 1e-23: -2.86e+02@s0.035, 1e-22: -2.64e+04@s0.035
+   mulo100_ds0.1_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.285e-01 (mu 100/Mpc) lifts True; 1e-27: 1.90e-01@s0.089, 1e-26: 1.86e-01@s0.089, 1e-25: 1.46e-01@s0.089, 1e-24: -3.17e-01@s0.090, 1e-23: -1.21e+01@s0.091, 1e-22: -8.49e+02@s0.092
+   mulo100_ds0.3_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.270e-01 (mu 100/Mpc) lifts True; 1e-27: 1.90e-01@s0.245, 1e-26: 1.89e-01@s0.245, 1e-25: 1.83e-01@s0.246, 1e-24: 1.15e-01@s0.246, 1e-23: -7.72e-01@s0.248, 1e-22: -3.07e+01@s0.253
+   mulo1000_ds0.01_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.285e-02 (mu 1e+03/Mpc) lifts False; 1e-27: 1.89e-01@s0.018, 1e-26: 1.80e-01@s0.018, 1e-25: 8.41e-02@s0.018, 1e-24: -1.26e+00@s0.018, 1e-23: -5.46e+01@s0.018, 1e-22: -4.59e+03@s0.018
+   mulo1000_ds0.03_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.285e-02 (mu 1e+03/Mpc) lifts False; 1e-27: 1.90e-01@s0.033, 1e-26: 1.88e-01@s0.033, 1e-25: 1.65e-01@s0.033, 1e-24: -7.74e-02@s0.033, 1e-23: -4.77e+00@s0.034, 1e-22: -2.81e+02@s0.034
+   mulo1000_ds0.1_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.285e-02 (mu 1e+03/Mpc) lifts False; 1e-27: 1.90e-01@s0.086, 1e-26: 1.90e-01@s0.086, 1e-25: 1.86e-01@s0.086, 1e-24: 1.47e-01@s0.086, 1e-23: -3.14e-01@s0.087, 1e-22: -1.20e+01@s0.089
+   mulo1000_ds0.3_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.273e-02 (mu 1e+03/Mpc) lifts False; 1e-27: 1.90e-01@s0.237, 1e-26: 1.90e-01@s0.237, 1e-25: 1.89e-01@s0.237, 1e-24: 1.83e-01@s0.237, 1e-23: 1.14e-01@s0.237, 1e-22: -7.75e-01@s0.240
+A7 canonical word: CLOSED ON DUST-FILLED BACKGROUNDS
+A7 alt: lifting members 12, of which fail health at some frozen density 12; open: []
+   mulo1_ds0.01_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.352e+01 (mu 1/Mpc) lifts True; 1e-27: -9.92e-01@s0.019, 1e-26: -4.07e+01@s0.019, 1e-25: -3.32e+03@s0.019, 1e-24: -3.25e+05@s0.019, 1e-23: -3.24e+07@s0.019, 1e-22: -3.24e+09@s0.019
+   mulo1_ds0.03_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.352e+01 (mu 1/Mpc) lifts True; 1e-27: -3.19e-02@s0.035, 1e-26: -3.64e+00@s0.036, 1e-25: -2.01e+02@s0.036, 1e-24: -1.83e+04@s0.036, 1e-23: -1.82e+06@s0.036, 1e-22: -1.81e+08@s0.036
+   mulo1_ds0.1_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.352e+01 (mu 1/Mpc) lifts True; 1e-27: 1.54e-01@s0.093, 1e-26: -2.19e-01@s0.094, 1e-25: -8.82e+00@s0.095, 1e-24: -5.86e+02@s0.096, 1e-23: -5.55e+04@s0.096, 1e-22: -5.52e+06@s0.096
+   mulo1_ds0.3_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.304e+01 (mu 1.01/Mpc) lifts True; 1e-27: 1.84e-01@s0.258, 1e-26: 1.29e-01@s0.259, 1e-25: -5.63e-01@s0.261, 1e-24: -2.15e+01@s0.265, 1e-23: -1.64e+03@s0.267, 1e-22: -1.59e+05@s0.267
+   mulo10_ds0.01_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.352e+00 (mu 10/Mpc) lifts True; 1e-27: 1.01e-01@s0.018, 1e-26: -9.84e-01@s0.018, 1e-25: -4.03e+01@s0.018, 1e-24: -3.29e+03@s0.019, 1e-23: -3.21e+05@s0.019, 1e-22: -3.21e+07@s0.019
+   mulo10_ds0.03_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.352e+00 (mu 10/Mpc) lifts True; 1e-27: 1.69e-01@s0.035, 1e-26: -3.14e-02@s0.035, 1e-25: -3.63e+00@s0.035, 1e-24: -2.01e+02@s0.035, 1e-23: -1.83e+04@s0.035, 1e-22: -1.81e+06@s0.035
+   mulo10_ds0.1_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.352e+00 (mu 10/Mpc) lifts True; 1e-27: 1.86e-01@s0.091, 1e-26: 1.54e-01@s0.091, 1e-25: -2.19e-01@s0.092, 1e-24: -8.83e+00@s0.094, 1e-23: -5.88e+02@s0.094, 1e-22: -5.56e+04@s0.094
+   mulo10_ds0.3_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.311e+00 (mu 10.1/Mpc) lifts True; 1e-27: 1.89e-01@s0.252, 1e-26: 1.84e-01@s0.253, 1e-25: 1.28e-01@s0.253, 1e-24: -5.69e-01@s0.255, 1e-23: -2.18e+01@s0.260, 1e-22: -1.66e+03@s0.261
+   mulo100_ds0.01_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.352e-01 (mu 100/Mpc) lifts True; 1e-27: 1.81e-01@s0.018, 1e-26: 1.02e-01@s0.018, 1e-25: -9.71e-01@s0.018, 1e-24: -3.97e+01@s0.018, 1e-23: -3.24e+03@s0.018, 1e-22: -3.16e+05@s0.018
+   mulo100_ds0.03_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.352e-01 (mu 100/Mpc) lifts True; 1e-27: 1.88e-01@s0.034, 1e-26: 1.70e-01@s0.034, 1e-25: -3.01e-02@s0.034, 1e-24: -3.60e+00@s0.034, 1e-23: -1.99e+02@s0.035, 1e-22: -1.81e+04@s0.035
+   mulo100_ds0.1_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.352e-01 (mu 100/Mpc) lifts True; 1e-27: 1.90e-01@s0.089, 1e-26: 1.86e-01@s0.089, 1e-25: 1.54e-01@s0.089, 1e-24: -2.18e-01@s0.090, 1e-23: -8.82e+00@s0.091, 1e-22: -5.87e+02@s0.092
+   mulo100_ds0.3_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.318e-01 (mu 101/Mpc) lifts True; 1e-27: 1.90e-01@s0.245, 1e-26: 1.89e-01@s0.245, 1e-25: 1.84e-01@s0.246, 1e-24: 1.28e-01@s0.246, 1e-23: -5.73e-01@s0.248, 1e-22: -2.20e+01@s0.253
+   mulo1000_ds0.01_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.352e-02 (mu 1e+03/Mpc) lifts False; 1e-27: 1.89e-01@s0.018, 1e-26: 1.82e-01@s0.018, 1e-25: 1.03e-01@s0.018, 1e-24: -9.50e-01@s0.018, 1e-23: -3.88e+01@s0.018, 1e-22: -3.15e+03@s0.018
+   mulo1000_ds0.03_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.352e-02 (mu 1e+03/Mpc) lifts False; 1e-27: 1.90e-01@s0.033, 1e-26: 1.88e-01@s0.033, 1e-25: 1.70e-01@s0.033, 1e-24: -2.77e-02@s0.033, 1e-23: -3.55e+00@s0.034, 1e-22: -1.96e+02@s0.034
+   mulo1000_ds0.1_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.352e-02 (mu 1e+03/Mpc) lifts False; 1e-27: 1.90e-01@s0.086, 1e-26: 1.90e-01@s0.086, 1e-25: 1.86e-01@s0.086, 1e-24: 1.54e-01@s0.086, 1e-23: -2.16e-01@s0.087, 1e-22: -8.75e+00@s0.088
+   mulo1000_ds0.3_psi_at_0.9_UV_line: F_bar/g(10 kpc) 5.325e-02 (mu 1.01e+03/Mpc) lifts False; 1e-27: 1.90e-01@s0.237, 1e-26: 1.90e-01@s0.237, 1e-25: 1.89e-01@s0.237, 1e-24: 1.84e-01@s0.237, 1e-23: 1.28e-01@s0.237, 1e-22: -5.75e-01@s0.240
+A7 alt word: CLOSED ON DUST-FILLED BACKGROUNDS
+
+=== PART B: spin-1 gauge mediator ===
+B1_gauss: residual 0  -> PASS  EL(B_0): nabla^2 B_0 = alpha_B div P - q_B N_d (N_d = mu^2 h/K, the dust's own density)
+B1_poisson: residual 0  -> PASS  EL(Phi): nabla^2 Phi = K (rho_b + N_d + div P), rho_ph = div P
+B2: nabla^2 Phi_eff = K rho_b + (K + alpha_B*q_B) rho_ph + (K - q_B**2) N_d
+B2_coefficients: residual 0  -> PASS  (K + q_B alpha_B) rho_ph + (K - q_B^2) N_d: Neon's (K - q_B|alpha_B|) holds for q_B alpha_B < 0
+B3: EL(P) = -alpha_B*Derivative(B0(x), x) + Derivative(Phi(x), x) - Derivative(Wb(P(x)), P(x)) = 0
+B3_Wbare: residual 0  -> PASS  law at small P: Wb''(0) + alpha_B^2 = K, so Wb''(0) = K - alpha_B^2
+B3_gauss_elim: residual 0  -> PASS  B_0 eliminated: -(alpha_B^2/2) P_L^2; P_T untouched, so transverse convexity needs Wb''(0) > 0
+B4 FRW: dL/dB_0 = mu**2*q_B*(q_B*B0(t) + N(t) - Derivative(tau(t), t))*a(t)**3/(K*N(t)) = 0 (no F term: F = 0 for a homogeneous B)
+B4_FRW_neutral: residual 0  -> PASS  q_B != 0: Q_B = 1, so N_d = mu^2 (Q_B - 1)/K = 0 and the dust energy (mu^2/2K)(Q_B^2 - 1) = 0 in FRW
+B6: EL(tau) = d/dt[a^3 (mu^2/K)(Q_B - 1)] = 0: the charge is conserved (E3 survives) and EL(B_0) sets it to zero when q_B != 0
+B5: |q_B alpha_B| < K from q_B^2 < K and alpha_B^2 < K (Lean cauchy_schwarz_eta); B7: g_eff = K[M_b + (1-eta) M_ph + (1-zeta) M_d]/(4 pi r^2)
+B7_enclosed: residual 0  -> PASS  g_eff 4 pi r^2/K = M_b + (1 - eta) M_ph + (1 - zeta) M_d, q_B alpha_B = -eta K, q_B^2 = zeta K
+B7 spherical cleared halo, eta 0.990: outward dust force anywhere: False; min g_eff/g_N 1.000
+KA_B1: residual 0  -> PASS  q_B = alpha_B = 0: Phi_eff = Phi, B decouples (dust sound c_s^2 = w~ and k_J = mu from NEON06 D2 unchanged)
+KA_B2: residual 0  -> PASS  alpha_B = 0: the B force between dust lumps is -(q_B^2/K) times gravity (like charges repel)
+B9_gauge_invariance: residual 0  -> PASS  the reduced longitudinal Lagrangian is gauge invariant (bL -> bL - k l, b0 -> b0 + w l, chi -> chi + q l)
+B9 alpha_B = 0, unitary gauge, b0 eliminated: d^2L/dbL^2 = A*q_B**2*(-A*c_d2*q_B**2 - c_d2*k**2 + omega**2)/(A*q_B**2 + k**2)
+B9 roots omega: ['sqrt(c_d2)*sqrt(A*q_B**2 + k**2)']
+B9_dispersion_form: residual 0  -> PASS  omega^2 = c_d^2 (k^2 + A q_B^2): a gapped longitudinal mode, gap c_d sqrt(A) |q_B|, speed c_d; omega^2 > 0 for c_d^2 > 0
+B9_kinetic_Nd0: residual 0  -> PASS  N_d = 0, alpha_B = 0: L = (1/2) m^2/(k^2 + m^2) |bLdot|^2 > 0, m^2 = A q_B^2 (a Stueckelberg/Debye mass); omega^2 = 0
+B9: the quartic with alpha_B, W_bare'', S_u = Z_u c_S^2 is NOT VERIFIED: S_u is a frame kinetic coefficient that the stated Lagrangian of B does not contain; the F_mn u^m a^(u)n corner and AEK1's c14 = 0 pole are not computed.
+
+=== PART C: propagating P, the gap-speed wall ===
+C1_static_spherical_F0: residual 0  -> PASS  F_ij = 0 for P = f(r) rhat; F_0i = 0 for a static P with P_0 = n.P = 0
+KA_C1: residual 0  -> PASS  zeta_P = 0: -[A K + k^2] w^2 + A K c_d^2 k^2 = 0 (slaved P)
+C3 k -> 0 limits of w^2: [-K/zeta_abs, 0];  k -> oo limits of w^2/k^2: [(A*c_d2*zeta_abs - sqrt(A**2*c_d2**2*zeta_abs**2 - 2*A*c_d2*zeta_abs + 1) - 1)/(2*A*zeta_abs), (A*c_d2*zeta_abs + sqrt(A**2*c_d2**2*zeta_abs**2 - 2*A*c_d2*zeta_abs + 1) - 1)/(2*A*zeta_abs)]
+MT3_tachyon: PASS  zeta < 0: product of the roots w^2 = -K*c_d2*k**2/zeta_abs < 0: one root w^2 < 0
+C4_lambda_stress: residual 0  -> PASS  Hilbert T_01 of lambda n.P (flat, tau = t): lambda P_1; clock-frame momentum density lambda P_k
+C4 Maxwell part: n^a h^b_k T_ab = zeta F_0j F_k^j = 0 for a longitudinal P (F_ij = 0); only lambda carries the new flux
+C4_lambda_zeta: residual 0  -> PASS  lambda_zeta = -zeta div Pdot (on n.P = 0)
+C4_flux: residual 0  -> PASS  S_k = lambda_zeta P_k = -zeta (div Pdot) P_k (Neon's form); 0 at zeta = 0 (OUT1 L2) and 0 where Pdot = 0
+C6_curl_nonzero: PASS  curl of nu(|g|) g for a point mass in a uniform field is nonzero for nu' != 0 (sample: (3 - sqrt(2))*Subs(Derivative(nu(_xi_1), _xi_1), _xi_1, sqrt(13 - 6*sqrt(2))/6)/(4*sqrt(13 - 6*sqrt(2))))
+C6_curl_zero_spherical: residual 0  -> PASS  ge = 0 (spherical): curl P = 0
+KA_C2: PASS  (c 1 Gyr)^-1 = 3.26156e-03 per Mpc; r_M(10.45, canonical) = 6.4784 kpc
+C-num canonical: k2|9.4: R_k 42.4 kpc, wall mu <= 23.60/Mpc, BBN/wall 3.77e+05, KiDS/wall 0.042; k2|10.45: R_k 95.0 kpc, wall mu <= 10.53/Mpc, BBN/wall 8.45e+05, KiDS/wall 0.095; k2|11.5: R_k 213.2 kpc, wall mu <= 4.69/Mpc, BBN/wall 1.9e+06, KiDS/wall 0.213; k3|9.4: R_k 33.2 kpc, wall mu <= 30.10/Mpc, BBN/wall 2.95e+05, KiDS/wall 0.033; k3|10.45: R_k 74.6 kpc, wall mu <= 13.41/Mpc, BBN/wall 6.63e+05, KiDS/wall 0.075; k3|11.5: R_k 167.4 kpc, wall mu <= 5.97/Mpc, BBN/wall 1.49e+06, KiDS/wall 0.167
+C-num alt: k2|9.4: R_k 42.4 kpc, wall mu <= 23.61/Mpc, BBN/wall 3.77e+05, KiDS/wall 0.033; k2|10.45: R_k 95.0 kpc, wall mu <= 10.53/Mpc, BBN/wall 8.44e+05, KiDS/wall 0.073; k2|11.5: R_k 213.1 kpc, wall mu <= 4.69/Mpc, BBN/wall 1.89e+06, KiDS/wall 0.164; k3|9.4: R_k 33.2 kpc, wall mu <= 30.10/Mpc, BBN/wall 2.95e+05, KiDS/wall 0.026; k3|10.45: R_k 74.5 kpc, wall mu <= 13.42/Mpc, BBN/wall 6.63e+05, KiDS/wall 0.057; k3|11.5: R_k 167.3 kpc, wall mu <= 5.98/Mpc, BBN/wall 1.49e+06, KiDS/wall 0.129
+C-num: m_P <= (c 1 Gyr)^-1 = 3.2616e-03/Mpc -> c_L = m_P/mu_K = 3.6688e-10 c (0.110 m/s); c_L >= 100 km/s -> m_P >= 2965.4/Mpc
+C-num curl stiffness / W ratio 1/(m_P L)^2: curl_ratio_1kpc: 9.400e+10 (m_P 1 Gyr) / 1.137e-01 (m_P for c_L 100 km/s); curl_ratio_10kpc: 9.400e+08 (m_P 1 Gyr) / 1.137e-03 (m_P for c_L 100 km/s); curl_ratio_30kpc: 1.044e+08 (m_P 1 Gyr) / 1.264e-04 (m_P for c_L 100 km/s)
+runtime 1.5 s
+Adopts nothing. kappa = 1/2 and 5.41 FITTED.

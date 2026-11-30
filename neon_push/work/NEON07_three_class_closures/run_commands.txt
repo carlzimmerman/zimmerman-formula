@@ -1,0 +1,17 @@
+NEON07 run commands (from this folder unless stated; one process at a time, nice 19)
+
+1. Criteria frozen and hashed:   shasum -a 256 CRITERIA.md > CRITERIA_SHA256.txt; date -u >> CRITERIA_SHA256.txt
+                                 committed alone (679780d269) before any script existed
+2. Development runs of neon07.py (same command as 3). Their output was overwritten; the faults they showed are listed in
+   AMENDMENTS.md A1.
+3. Graded run and wrong twins:   /usr/bin/time -l nice -n 19 python3 -I -B neon07.py      > run_main.log 2> time_main.txt
+                                 nice -n 19 python3 -I -B neon07.py MT1  > run_MT1.log 2>&1
+                                 nice -n 19 python3 -I -B neon07.py MT2  > run_MT2.log 2>&1
+                                 nice -n 19 python3 -I -B neon07.py MT3  > run_MT3.log 2>&1
+   Outputs: neon07.out / .json, neon07_MT1.out / .json, neon07_MT2.out / .json, neon07_MT3.out / .json.
+   The main run was repeated once after the MT1-only block was added (A1 item 7); its words and numbers are unchanged.
+4. Lean (from fable_independent_2026/lean_2026):
+   lake env lean ../../neon_push/work/NEON07_three_class_closures/NEON07.lean          > compile.txt          # exit 0
+   lake env lean ../../neon_push/work/NEON07_three_class_closures/NEON07_MUTATE.lean   > compile_MUTATE.txt   # must fail: exit 1, 3 errors
+Inputs read only: closure_2026_11_21/RRG1_rearrangement_budget/rrg1_budget.json (R_k),
+                  closure_2026_11_29/SLP1_slip_keyed_dust_stiffness/slp1_numbers.json (v_k). Nothing downloaded.
