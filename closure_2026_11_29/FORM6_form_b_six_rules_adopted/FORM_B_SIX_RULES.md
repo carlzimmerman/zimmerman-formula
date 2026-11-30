@@ -217,4 +217,15 @@ form. Five words changed, canonical / alt, and forty stayed:
 - Section 4's sentence that row 25's word is still the owner's call, and Section 9's that no scorecard word is
   changed, describe the record before this note.
 
+## 11. Note 2026-11-29, night: the paper version that carries the adopted rule
+
+On the owner's go ("Yes, prepare it", then "Deposit it when it's ready") PAPER72 version 1.8 was prepared and deposited:
+DOI 10.5281/zenodo.24667539, a new version of the record of version 1.7 under the same concept DOI. Its Section 14
+states the adoption of rule 6 as a rule, the form with its six rules, the census, the re-grades and the scorecard
+placed for the adopted form; its audit reads 2212 of 2212 and its mutation twin 2195 of 2195. The census and the three
+re-grade lanes carry Lean certificates for their algebra (RSC1 16 theorems, RGD1 16, RGE1 16, RGK1 15), each with a
+twin in which every theorem fails. Section 7's line that a paper version carrying the adopted rule is still open
+describes the record before this note. What stays open is a derivation of rule 6, of kappa and of the share: none
+exists. This note quotes nothing.
+
 Kappa = 1/2 FITTED. Rule 5 and rule 6 are rules, not solutions of the action. Not a derived closure.
