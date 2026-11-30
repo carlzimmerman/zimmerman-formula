@@ -1,0 +1,43 @@
+====================================================================================================
+HZN1 known answers
+====================================================================================================
+  [PASS] KA1 kappa_GH = sqrt(8pi/3)/(2pi) = 0.460659  (0.4606589)
+  [PASS] KA2 a0 = c H0/(2pi) at H0 67.4  (1.04219e-10 m/s^2)
+  [PASS] KA3 canonical footing reproduced to 0.1%  (9.36231e-11 vs 9.3603e-11)
+  [PASS] KA3 alt footing reproduced to 0.1%  (1.13120e-10 vs 1.1312e-10)
+  [PASS] KA4 CSA1 Lambda row: slope 0, pull 5.29  (pull 5.288)
+  [PASS] KA5 event horizon: R_e(0) ~ 1.15 c/H0 and a0 ratios 1.09/1.20/1.47  (R_e(0) = 1.1497 c/H0; ratios 1.086 / 1.201 / 1.471)
+  [PASS] KA6 CEG a0~ within 10% of Hossenfelder-Mistele 0.96e-10  (9.4844e-11)
+  sympy kappa_can[cH_L/2pi] = sqrt(6)/(3*sqrt(pi))  = 0.460659
+  sympy kappa_can[cH_L/6] = sqrt(6)*sqrt(pi)/9  = 0.482401
+  sympy kappa_can[cH0/6] = sqrt(6)*sqrt(pi)/(9*sqrt(Omega_L))  = 0.582858
+  sympy kappa_can[2cH_L] = 4*sqrt(6)*sqrt(pi)/3  = 5.788810
+  sympy kappa_can[cH0] = 2*sqrt(6)*sqrt(pi)/(3*sqrt(Omega_L))  = 3.497148
+  [PASS] sympy: kappa_can(cH_L/2pi) equals KA1  ()
+====================================================================================================
+G1 coefficients
+====================================================================================================
+  measured kappa band (2 sigma): [0.227, 0.607]
+  H1a Verlinde 2016 as printed (cH0/6)                 a0 1.0914e-10  kappa_can 0.5829  kappa_alt 0.4824  /a0_can 1.166 (DIFFERS)  /a0_alt 0.965 (MATCHES)  meas pull +1.75  G1 PASSES
+  H1b Verlinde 2016 sec 8.2 (cH_L/6)                   a0 9.0328e-11  kappa_can 0.4824  kappa_alt 0.3993  /a0_can 0.965 (MATCHES)  /a0_alt 0.799 (DIFFERS)  meas pull +0.69  G1 PASSES
+  H2 covariant EG + Verlinde-matching (1.05 cH_L/6)    a0 9.4844e-11  kappa_can 0.5065  kappa_alt 0.4192  /a0_can 1.013 (MATCHES)  /a0_alt 0.838 (DIFFERS)  meas pull +0.94  G1 PASSES
+  H3a Milgrom 1999 eqs 8-9 (2 cH_L)                    a0 1.0839e-09  kappa_can 5.7888  kappa_alt 4.7911  /a0_can 11.580 (DIFFERS)  /a0_alt 9.582 (DIFFERS)  meas pull +56.55  G1 FAILS
+  H3b Milgrom 1999 eqs 10-11 (cH_L)                    a0 5.4197e-10  kappa_can 2.8944  kappa_alt 2.3955  /a0_can 5.790 (DIFFERS)  /a0_alt 4.791 (DIFFERS)  meas pull +26.08  G1 FAILS
+  H4a Gibbons-Hawking reduced wavelength (cH_L/2pi)    a0 8.6257e-11  kappa_can 0.4607  kappa_alt 0.3813  /a0_can 0.922 (MATCHES)  /a0_alt 0.763 (DIFFERS)  meas pull +0.46  G1 PASSES
+  H4b coincidence (cH0/2pi)                            a0 1.0422e-10  kappa_can 0.5566  kappa_alt 0.4607  /a0_can 1.113 (DIFFERS)  /a0_alt 0.921 (MATCHES)  meas pull +1.47  G1 PASSES
+  H5 MiHsC record H0 (2c^2/Theta = cH0)                a0 6.5483e-10  kappa_can 3.4971  kappa_alt 2.8944  /a0_can 6.996 (DIFFERS)  /a0_alt 5.789 (DIFFERS)  meas pull +32.42  G1 FAILS
+  H5' MiHsC paper's Theta 2.7e26 m                     a0 6.6574e-10  kappa_can 3.5555  kappa_alt 2.9427  /a0_can 7.112 (DIFFERS)  /a0_alt 5.885 (DIFFERS)  meas pull +33.04  G1 FAILS
+  H6 Brodie 2026 (cH0/6)                               a0 1.0914e-10  kappa_can 0.5829  kappa_alt 0.4824  /a0_can 1.166 (DIFFERS)  /a0_alt 0.965 (MATCHES)  meas pull +1.75  G1 PASSES
+====================================================================================================
+G2 a0(z) slopes on CSA1's MUSE weights
+====================================================================================================
+  flat (sqrt rho_DE, Lambda)   slope +0.0000  MUSE pull +5.288  -> FAILS [FRAGILE: MDZ1's brackets span both words]   (MSA1 pull -1.92, reported)
+  c H(z)                       slope +0.5966  MUSE pull -2.114  -> FAILS [FRAGILE: MDZ1's brackets span both words]   (MSA1 pull -2.73, reported)
+  1/R_e(z)                     slope +0.2041  MUSE pull +2.756  -> FAILS [FRAGILE: MDZ1's brackets span both words]   (MSA1 pull -2.19, reported)
+====================================================================================================
+wrong twins
+====================================================================================================
+  [PASS] MT1 bites: H(z) in place of sqrt(rho_DE(z)) moves the slope by > 2 x 0.0806  (shift 0.5966)
+  [PASS] MT2 bites: 2pi dropped moves kappa by > x6 from KA1  (2.8944 vs 0.4607)
+  [PASS] MT3 bites: Milgrom factor 2 dropped halves kappa  (2.8944 vs 5.7888)
+failures: none
