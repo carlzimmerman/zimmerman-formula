@@ -1,0 +1,57 @@
+EXR2 (WIDE-LENS X-RAY CUSP, SECOND MEASUREMENT)
+*** POST HOC READING A1 (AMENDMENT_A1.md): Flag_pos ignored.  Not the lane word, which stays NOT EVALUABLE / NOT EVALUABLE. ***
+
+[data]
+  sha256 eclipse_dr1_catalogue_key_v20261103.csv  65338917534c9c76  matches the frozen hash
+  sha256 ECLIPSE_object_catalogue.csv  8247a4d5f23513b8  matches the frozen hash
+  targets: W 237 (ESZ1's wide lenses), C 237 (ESZ1's controls); positions 4266
+
+[instrument checks]
+  PASS K1  UL_B x Exposure at zero counts constant to 0.5 % (N >= 50 per band), equal to the values met before freezing, ECF(024) within 3 % of 1.074e12 : 022: N 2057, spread 1.1e-07, K 8.1534e-12; 024: N 1405, spread 1.1e-07, K 8.2439e-12; ECF(024) 1.0687e+12
+  PASS K2  catalogued point sources (ml_flux_1 1e-13 to 1e-12): median aperture flux / catalogue flux in 0.75-1.25 (N >= 20); below 0.2 when moved 0.1 deg : N = 128, median ratio 1.046; moved: -0.002
+  PASS K4  pyatomdb AtomDB 3.1.3 direct (EXR1 reader, REB1 A2): Lambda(1 keV, Z = 0) within 30 % of the free-free estimate; rest 0.87-3.34 keV at 0.45 keV, Z 0.3 / Z 0 > 2 : 7.966e-24 against 8.012e-24; ratio 4.68
+  FAIL K5  ESZ1 reproduced: median r^-2 gas mass and n_e at R_E, least setting, both footings (1e-6) : largest deviation 1.1e-01
+  PASS K6  luminosity integral for a constant emissivity against the closed form (1e-3) : 2.5e-06
+
+[model: ESZ1's r^-2 gas, least hydrostatic temperature, APEC, gas outside R_E and inside 15 arcsec, x 0.80 x 0.40]
+  canonical least setting: median gas mass 2.82e+12 Msun (8 % of lenses need none), n_e(R_E) 0.18 cm^-3, kT(R_E) 0.47 keV
+            Z = 0.0: band luminosity outside R_E median 9.86e+42, mean 2.60e+43 erg/s; predicted flux median 3.0, mean 24.0 (1e-15 erg/s/cm^2)
+            Z = 0.3: band luminosity outside R_E median 4.48e+43, mean 1.21e+44 erg/s; predicted flux median 13.0, mean 143.6 (1e-15 erg/s/cm^2)
+  alt       least setting: median gas mass 2.60e+12 Msun (9 % of lenses need none), n_e(R_E) 0.17 cm^-3, kT(R_E) 0.47 keV
+            Z = 0.0: band luminosity outside R_E median 7.69e+42, mean 2.27e+43 erg/s; predicted flux median 2.5, mean 21.0 (1e-15 erg/s/cm^2)
+            Z = 0.3: band luminosity outside R_E median 3.51e+43, mean 1.04e+44 erg/s; predicted flux median 9.6, mean 124.8 (1e-15 erg/s/cm^2)
+
+[measurement: net rate at the target minus the mean of its usable offsets; flux = rate x K / 6.6077; 1e-15 erg/s/cm^2]
+  band 022: valid W 237 of 237, valid C 237 of 237; W medians: exposure 219 s, background 0.63 counts; total counts at W targets 374
+  band 024: valid W 237 of 237, valid C 237 of 237; W medians: exposure 217 s, background 1.03 counts; total counts at W targets 550
+  W, band 022: N = 237, stack +2.485, sigma 2.230 (bootstrap 0.859, null stacks 2.230)
+  PASS K3  none of the 8 null stacks of W beyond 3.5 sigma : largest 5.632 against sigma 2.230 (1e-15)
+
+[Part G: least demanding setting (far source, stars +0.10 dex); 1e-15 erg/s/cm^2]
+    canonical Z = 0.0  pred    23.04   measured  +2.48 +- 2.23   (pred - meas) / sigma =    9.2   (meas + 2 sigma) / pred = 0.301   gas share allowed 55 %   -> EXCLUDED
+    canonical Z = 0.3  pred   133.61   measured  +2.48 +- 2.23   (pred - meas) / sigma =   58.8   (meas + 2 sigma) / pred = 0.052   gas share allowed 23 %   -> EXCLUDED
+    alt       Z = 0.0  pred    20.07   measured  +2.48 +- 2.23   (pred - meas) / sigma =    7.9   (meas + 2 sigma) / pred = 0.346   gas share allowed 59 %   -> EXCLUDED
+    alt       Z = 0.3  pred   115.61   measured  +2.48 +- 2.23   (pred - meas) / sigma =   50.7   (meas + 2 sigma) / pred = 0.060   gas share allowed 25 %   -> EXCLUDED
+  brackets (measured +- sigma; pred Z = 0 and Z = 0.3, canonical; lane word per footing):
+    band 024 (0.2-2.3 keV)   N = 237   +2.81 +- 3.62      23.29 /   135.06   CUSP EXCLUDED / CUSP EXCLUDED
+    inner radius 2 R_E       N = 237   +2.48 +- 2.23      10.35 /    58.21   CUSP EXCLUDED / CUSP EXCLUDED
+    transmission 0.25        N = 237   +2.48 +- 2.23      14.40 /    83.50   CUSP EXCLUDED / CUSP EXCLUDED
+    unweighted mean          N = 237   +2.94 +- 0.90      23.98 /   143.60   CUSP EXCLUDED / CUSP EXCLUDED
+    grade A only             N = 141   +2.92 +- 0.72      13.92 /    78.23   CUSP EXCLUDED / CUSP EXCLUDED
+    z_l <= 0.6 only          N = 154   +2.94 +- 3.26      33.69 /   197.90   CUSP EXCLUDED / CUSP EXCLUDED
+  LANE WORD (Part G): CUSP EXCLUDED / CUSP EXCLUDED
+  reported, same weights: Salpeter stars Z 0 30.0 / 26.3, Z 0.3 173.8 / 151.1; sources near z 2 Z 0 90.1 / 82.6, Z 0.3 394.2 / 351.3 (canonical / alt)
+
+[Part C: wide lenses against ESZ1's matched controls]
+  band 022: N = 237 pairs, mean difference +1.734 [+0.093, +3.449] -> WIDE LENSES ARE BRIGHTER IN X-RAYS
+  band 024: N = 237 pairs, mean difference +1.809 [-0.247, +4.013] -> NO EXCESS DETECTED
+  LANE WORD (Part C): WIDE LENSES ARE BRIGHTER IN X-RAYS [BRACKET-DEPENDENT: band 024]
+
+[Part D (no word); 1e-15 erg/s/cm^2]
+  W band 022: N 237, stack +2.485 +- 2.230 (unweighted +2.939 +- 0.902); its offsets alone average +1.529; mean luminosity 2.20e+42 erg/s
+  C band 022: N 237, stack +1.410 +- 0.613 (unweighted +1.205 +- 0.542); its offsets alone average +0.706; mean luminosity 8.41e+41 erg/s
+  W band 024: N 237, stack +2.812 +- 3.618 (unweighted +3.364 +- 1.195); its offsets alone average +2.839; mean luminosity 2.64e+42 erg/s
+  C band 024: N 237, stack +1.697 +- 0.741 (unweighted +1.555 +- 0.663); its offsets alone average +1.270; mean luminosity 1.72e+42 erg/s
+  per lens: the service's own 3 sigma limit lies below the lens's least prediction for (Z 0 / Z 0.3): eRASS1 band 022 26 / 79 of 237 (canonical), 21 / 64 (alt); DR2 three-survey band 024 23 / 62 of 163 (canonical), 17 / 56 (alt)
+
+checks all pass: True

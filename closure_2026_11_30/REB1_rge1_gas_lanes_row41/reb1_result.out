@@ -1,0 +1,62 @@
+REB1 RESULT collector. Criteria de2b605e3e; amendments A1, A2.
+  PASS KA-G1 esz1: least predictions max rel 0.0e+00 (1e-9); per-lens columns exact True; committed words back True
+  PASS KA-G1 euc21: least predictions max rel 0.0e+00 (1e-9); per-lens columns exact True; committed words back True
+  PASS KA-G2 EXR1: prediction arrays max rel 0.0e+00 (1e-9); exr1_a1 results identical True, log identical True
+  PASS KA-G3 EXR2 (A2 route): measured stacks max rel 0.0e+00 (1e-9); least predictions max rel 0.0014 (0.03); words True
+  PASS KA-H SI hand check: slow EUCL-DR1-L009079 M2D rel -2.0e-06, P(R_E) rel +3.3e-05; fast EUCL-DR1-L013410 M2D rel +2.7e-04, P(R_E) rel -8.9e-06 (1e-3)
+  PASS KA-E (RGE1's adopted and law runs reproduced); PASS KA-M (max rel 0.0e+00)
+  wrong twin (A1): KA-E fails, KA-H fails -> BITES
+  PASS KA-B F1a_law gate block and members equal EUC18's runs/F1a to 1e-9
+
+## Part A / C, row 41: words and labels (least setting; y in 1e-6 arcmin^2, X-ray in 1e-15 erg/s/cm^2)
+
+[Part A (membership EUC20; brackets lane + Mm / Mp)]
+  esz1   canonical ONLY A CUSP IS LEFT          READING UNCHANGED, ROBUST      flips - | B30 37.18 -> 32.14 EXCLUDED (fast 8, Mg med 1.77e+13, no gas 0.07); B100 171.30 -> 137.57 EXCLUDED (fast 8, Mg med 4.04e+13, no gas 0.07); G2 2.03 -> 1.87 NO POWER (fast 8, Mg med 2.85e+12, no gas 0.07)
+  esz1   alt       ONLY A CUSP IS LEFT          READING UNCHANGED, ROBUST      flips - | B30 32.41 -> 28.66 EXCLUDED (fast 1, Mg med 1.53e+13, no gas 0.08); B100 144.60 -> 118.83 EXCLUDED (fast 1, Mg med 3.44e+13, no gas 0.08); G2 1.86 -> 1.75 NO POWER (fast 1, Mg med 2.63e+12, no gas 0.08)
+  euc21  canonical ONLY A CUSP IS LEFT          READING UNCHANGED, ROBUST      flips - | B30 21.59 -> 18.82 EXCLUDED (fast 8, Mg med 5.74e+12, no gas 0.31); B100 98.22 -> 80.23 EXCLUDED (fast 8, Mg med 1.16e+13, no gas 0.31); G2 1.21 -> 1.10 NO POWER (fast 8, Mg med 1.02e+12, no gas 0.31)
+  euc21  alt       ONLY A CUSP IS LEFT          READING UNCHANGED, ROBUST      flips - | B30 18.56 -> 16.56 EXCLUDED (fast 1, Mg med 4.31e+12, no gas 0.33); B100 82.18 -> 68.70 EXCLUDED (fast 1, Mg med 7.79e+12, no gas 0.33); G2 1.07 -> 1.01 NO POWER (fast 1, Mg med 8.86e+11, no gas 0.33)
+  exr1   canonical EXCLUDED                     READING UNCHANGED, ROBUST      flips - | pred 141.7 -> 131.9 against +4.19 +- 0.85 (fast 9, Mg med 2.82e+12, no gas 0.06)
+  exr1   alt       EXCLUDED                     READING UNCHANGED, ROBUST      flips - | pred 121.3 -> 114.6 against +4.19 +- 0.85 (fast 1, Mg med 2.55e+12, no gas 0.09)
+  exr2   canonical CUSP EXCLUDED                READING UNCHANGED, ROBUST      flips - | Z0 25.99 -> 23.79 (ratio-corrected 23.81), Z0.3 137.0, against +2.48 +- 2.23; body {'n_fast': 8, 'classes': {'consistent_slow': 168, 'consistent_fast': 12, 'two_way': 0, 'none': 57}, 'Mg_med': 2852878509683.825, 'frac_zero': 0.06751054852320675}
+  exr2   alt       CUSP EXCLUDED                READING UNCHANGED, ROBUST      flips - | Z0 22.32 -> 20.69 (ratio-corrected 20.71), Z0.3 118.4, against +2.48 +- 2.23; body {'n_fast': 1, 'classes': {'consistent_slow': 214, 'consistent_fast': 2, 'two_way': 0, 'none': 21}, 'Mg_med': 2630323283363.7354, 'frac_zero': 0.08438818565400844}
+  -> ROW 41 READING UNCHANGED UNDER THE ADOPTED RULE
+
+[Part C (membership P re-solved with the boost; brackets F, S)]
+  esz1   canonical HOT GAS NOT EXCLUDED         READING CHANGED, FRAGILE       flips ['CIB-deprojected map', 'theta_d 1.5 arcmin', 'theta_d 3.0 arcmin', 'grade A only', 'z_l <= 0.6 only', 'memb_S'] | B30 37.18 -> 3.64 NO POWER (fast 208, Mg med 1.26e+12, no gas 0.16); B100 171.30 -> 4.72 ALLOWED (fast 213, Mg med 1.26e+12, no gas 0.18); G2 2.03 -> 1.47 NO POWER (fast 69, Mg med 1.89e+12, no gas 0.09)
+  esz1   alt       HOT GAS NOT EXCLUDED         READING CHANGED, FRAGILE       flips ['CIB-deprojected map', 'theta_d 3.0 arcmin', 'grade A only', 'z_l <= 0.6 only', 'memb_S'] | B30 32.41 -> 4.66 ALLOWED (fast 165, Mg med 1.73e+12, no gas 0.12); B100 144.60 -> 5.18 ALLOWED (fast 194, Mg med 1.53e+12, no gas 0.14); G2 1.86 -> 1.61 NO POWER (fast 23, Mg med 2.18e+12, no gas 0.09)
+  euc21  canonical NO VERDICT                   READING CHANGED, FRAGILE       flips ['memb_S'] | B30 21.59 -> 2.48 NO POWER (fast 135, Mg med 2.46e+11, no gas 0.43); B100 98.22 -> 3.07 NO POWER (fast 155, Mg med 0.00e+00, no gas 0.50); G2 1.21 -> 0.87 NO POWER (fast 44, Mg med 7.49e+11, no gas 0.35)
+  euc21  alt       NO VERDICT                   READING CHANGED, FRAGILE       flips ['memb_S'] | B30 18.56 -> 3.27 NO POWER (fast 92, Mg med 6.47e+11, no gas 0.39); B100 82.18 -> 3.72 NO POWER (fast 120, Mg med 2.76e+11, no gas 0.43); G2 1.07 -> 0.92 NO POWER (fast 17, Mg med 6.08e+11, no gas 0.35)
+  exr1   canonical EXCLUDED                     READING UNCHANGED, ROBUST      flips - | pred 141.7 -> 108.1 against +4.19 +- 0.85 (fast 75, Mg med 1.87e+12, no gas 0.09)
+  exr1   alt       EXCLUDED                     READING UNCHANGED, ROBUST      flips - | pred 121.3 -> 110.6 against +4.19 +- 0.85 (fast 23, Mg med 2.14e+12, no gas 0.09)
+  exr2   canonical CUSP EXCLUDED                READING UNCHANGED, ROBUST      flips - | Z0 25.99 -> 19.29 (ratio-corrected 19.30), Z0.3 120.1, against +2.48 +- 2.23; body {'n_fast': 69, 'classes': {'consistent_slow': 168, 'consistent_fast': 12, 'two_way': 0, 'none': 57}, 'Mg_med': 1892836552422.0798, 'frac_zero': 0.09282700421940929}
+  exr2   alt       CUSP EXCLUDED                READING UNCHANGED, ROBUST      flips - | Z0 22.32 -> 20.08 (ratio-corrected 20.10), Z0.3 116.5, against +2.48 +- 2.23; body {'n_fast': 23, 'classes': {'consistent_slow': 214, 'consistent_fast': 2, 'two_way': 0, 'none': 21}, 'Mg_med': 2184559290564.1016, 'frac_zero': 0.08860759493670886}
+  -> ROW 41 READING CHANGED UNDER THE ADOPTED RULE, FRAGILE
+
+G8 bound (RGE1) against the re-run: canonical: y ratios 0.872, 0.817, 0.911, X-ray 0.931, 0.915 -> BOUND CONFIRMED; alt: y ratios 0.892, 0.836, 0.941, X-ray 0.944, 0.927 -> BOUND CONFIRMED
+
+## Part B: G3 with EUC18's F1a bracket added
+  Q1 canonical: adopted NO VERDICT; F1a_adopted NO VERDICT (lowest f25 lo 0.2995; law F1a 0.3086); READING UNCHANGED, ROBUST flips -
+  Q1 alt: adopted NO VERDICT; F1a_adopted NO VERDICT (lowest f25 lo 0.2771; law F1a 0.2840); READING UNCHANGED, ROBUST flips -
+  Q2 canonical: adopted CEILING BROKEN; F1a_adopted CEILING BROKEN (lowest f25 lo 0.2995; law F1a 0.3086); READING UNCHANGED, FRAGILE flips ['F1b_adopted']
+  Q2 alt: adopted CEILING BROKEN; F1a_adopted CEILING BROKEN (lowest f25 lo 0.2771; law F1a 0.2840); READING UNCHANGED, FRAGILE flips ['Mp', 'F1b_adopted']
+
+## Part C: G3 with membership P (F, S)
+  Q1 canonical: P NO VERDICT; READING UNCHANGED, ROBUST flips -; f25 lo min {'P': 0.2747102130325814, 'F': 0.2747102130325814, 'S': 0.27753759398496236}; b_med [(0.121, 0.1761), (0.1572, 0.2565), (0.1173, 0.1517)]
+  Q1 alt: P NO VERDICT; READING UNCHANGED, ROBUST flips -; f25 lo min {'P': 0.25031328320802004, 'F': 0.25031328320802004, 'S': 0.25077537593984955}; b_med [(0.1046, 0.1587), (0.1415, 0.2417), (0.1024, 0.1351)]
+  Q2 canonical: P CEILING BROKEN; READING UNCHANGED, ROBUST flips -; f25 lo min {'P': 0.2747102130325814, 'F': 0.2747102130325814, 'S': 0.27753759398496236}; b_med [(0.121, 0.1761), (0.1572, 0.2565), (0.1173, 0.1517)]
+  Q2 alt: P CEILING BROKEN; READING UNCHANGED, ROBUST flips -; f25 lo min {'P': 0.25031328320802004, 'F': 0.25031328320802004, 'S': 0.25077537593984955}; b_med [(0.1046, 0.1587), (0.1415, 0.2417), (0.1024, 0.1351)]
+
+## Part C, Euclid gates (from reb1_euclid.json)
+  G1 row 39 canonical: committed CEILING HOLDS; P CEILING HOLDS (F CEILING HOLDS, S CEILING HOLDS); READING UNCHANGED, ROBUST; P value [0.05576441102756892, 0.047932330827067667, 0.06359649122807018]
+  G1 row 39 alt: committed CEILING HOLDS; P CEILING HOLDS (F CEILING HOLDS, S CEILING HOLDS); READING UNCHANGED, ROBUST; P value [0.047305764411027566, 0.040413533834586464, 0.05482456140350877]
+  G4 row 40 canonical: committed WIDE LENSES BREAK THE CEILING; P WIDE LENSES BREAK THE CEILING (F WIDE LENSES BREAK THE CEILING, S WIDE LENSES BREAK THE CEILING); READING UNCHANGED, ROBUST; P value [0.4274193548387097, 0.3387096774193548, 0.5161290322580645]
+  G4 row 40 alt: committed WIDE LENSES BREAK THE CEILING; P WIDE LENSES BREAK THE CEILING (F WIDE LENSES BREAK THE CEILING, S WIDE LENSES BREAK THE CEILING); READING UNCHANGED, ROBUST; P value [0.3790322580645161, 0.29838709677419356, 0.45987903225806337]
+  G2 row 39 canonical: committed NO VERDICT; P NO VERDICT (F NO VERDICT, S NO VERDICT); READING UNCHANGED, ROBUST; P value [0.18474907843057226, 0.07453082005604128, 0.3319455281890278]
+  G2 row 39 alt: committed NO VERDICT; P NO VERDICT (F NO VERDICT, S NO VERDICT); READING UNCHANGED, ROBUST; P value [0.16695488350237214, 0.057780851145026846, 0.31670235289668014]
+  G5 row 40 canonical: committed NO VERDICT; P NO VERDICT (F NO VERDICT, S NO VERDICT); READING UNCHANGED, ROBUST; P value [0.17465753424657535, 0.13356164383561644, 0.2191780821917808]
+  G5 row 40 alt: committed NO VERDICT; P NO VERDICT (F NO VERDICT, S NO VERDICT); READING UNCHANGED, ROBUST; P value [0.14726027397260275, 0.1095890410958904, 0.18835616438356165]
+  membership: {"canonical": {"EUC20_fast": 108, "consistent_slow": 6106, "consistent_fast": 16, "two_way": 0, "none": 51, "P": 67, "F": 67, "S": 16, "b_slow_med": -0.1021790886792111, "b_fast_med": -0.16963497698300856, "s_slow_med": 0.41185148542042455, "s_model_med": 0.4625, "EUC20_fast_still_fast_P": 47, "frac_above_band_P_slow": 0.055519161480510976, "frac_above_band_P_fast": 0.2835820895522388}, "alt": {"EUC20_fast": 22, "consistent_slow": 6154, "consistent_fast": 1, "two_way": 0, "none": 18, "P": 19, "F": 19, "S": 1, "b_slow_med": -0.12641344751444805, "b_fast_med": -0.16962764541974806, "s_slow_med": 0.3346478580003276, "s_model_med": 0.3827, "EUC20_fast_still_fast_P": 10, "frac_above_band_P_slow": 0.05053623659408515, "frac_above_band_P_fast": 0.3157894736842105}}
+
+Reported (no word), in-mask X-ray: {"exr1_inmask": {"law": {"canonical": [7.82888854217324e-14, "EXCLUDED"], "alt": [6.757553879342204e-14, "EXCLUDED"]}, "adopted": {"canonical": [7.357834733507802e-14, "EXCLUDED"], "alt": [6.394733644657024e-14, "EXCLUDED"]}, "memb_P": {"canonical": [6.217234233531412e-14, "EXCLUDED"], "alt": [6.224879275546543e-14, "EXCLUDED"]}}, "exr2_inmask_law": {"canonical": [1.654806850711951e-14, "NOT EVALUABLE"], "alt": [1.4147452905797722e-14, "NOT EVALUABLE"]}, "exr2_inmask_adopted": {"canonical": [1.5230279885319638e-14, "CUSP EXCLUDED"], "alt": [1.3187030337986728e-14, "CUSP EXCLUDED"]}}
+
+kappa = 1/2 and 5.41 FITTED. Rule 6 stays ADOPTED. Adopts nothing.
