@@ -175,7 +175,7 @@ gas supplies the wide lenses.
 
 ## 6. Limits
 
-- The Compton-y measurement is not re-made: the map is not on this disk, and the measurement does not use the form's
+- The Compton-y measurement is not re-made: the ACT maps were not found inside the repository when the criteria were written (a disk-wide search that finished after this result found them in the external-data folder outside the repo, so a full ESZ1 re-run is possible but was not done here), and the measurement does not use the form's
   mass (EUC21's H4). The predictions run through ESZ1's own `Model`, beam and estimator.
 - EXR2's plasma code is EXR1's direct AtomDB reader, not pyatomdb (A2). The law-mode predictions agree within 0.14 %.
 - Beyond R_3, point baryons stand in for the stars and the gas body (RGE1's convention). The gas reaches 300 to
