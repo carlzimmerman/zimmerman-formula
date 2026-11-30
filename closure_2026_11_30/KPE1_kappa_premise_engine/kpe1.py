@@ -1,4 +1,4 @@
-"""KPE1 premise engine for kappa (criteria CRITERIA.md, frozen e22b080b60).
+"""KPE1 premise engine for kappa (criteria CRITERIA.md, frozen 8c97003476).
 
 Enumerates the 2562-premise grammar built from the D-dimensional Einstein equation, evaluates kappa(D) exactly with
 sympy, and lists every premise that gives kappa = 1/2 at D = 4 with the wall that stops it.

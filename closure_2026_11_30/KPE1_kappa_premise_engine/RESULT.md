@@ -4,7 +4,7 @@
 premises give kappa = 1/2 exactly at D = 4, and every one of them goes through Newton's force constant G itself:
 either the bare coupling c0 (premise A, a posit) or the force-law coupling c7, which equals G only in D = 4.
 
-Criteria: CRITERIA.md, frozen and committed alone (e22b080b60) before any script; sha256 in CRITERIA_SHA256.txt.
+Criteria: CRITERIA.md, frozen and committed alone (8c97003476) before any script; sha256 in CRITERIA_SHA256.txt.
 Script kpe1.py; output kpe1.out and kpe1.json, exit 0, 13 s. MUTATE run kpe1_MUTATE.out / .json exits 1 as required.
 Lean KPE1.lean compiles (compile.txt, exit 0); KPE1_MUTATE.lean (two values flipped) fails with 2 errors (exit 1).
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
