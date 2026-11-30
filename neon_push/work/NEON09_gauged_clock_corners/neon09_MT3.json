@@ -1,0 +1,465 @@
+{
+ "lane": "NEON09",
+ "mode": "MT3",
+ "checks": {
+  "V0_noether_identity": {
+   "ok": true,
+   "residual": "0"
+  },
+  "V0_homogeneous_charge_zero": {
+   "ok": true,
+   "note": "on a homogeneous slice EL(B_0) = -q_B L_D0 exactly, so q_B != 0 forces the charge density L_D0 = 0"
+  },
+  "KA1_NEON07_B4": {
+   "residual": "0",
+   "ok": true,
+   "note": "minimal: EL(B_0) = -q_B a^3 (mu^2/K)(Q_B - 1), so Q_B = 1 (NEON07 B4)"
+  },
+  "V2_fQ_F2_FRW_equals_minimal": {
+   "residual": "0",
+   "ok": true,
+   "note": "the added term does not enter the FRW B_0 equation"
+  },
+  "V3a_theta_const_FRW_equals_minimal": {
+   "residual": "0",
+   "ok": true,
+   "note": "the added term does not enter the FRW B_0 equation"
+  },
+  "V3b_theta_Q_FRW_equals_minimal": {
+   "residual": "0",
+   "ok": true,
+   "note": "the added term does not enter the FRW B_0 equation"
+  },
+  "V3c_CFJ_u_FRW_equals_minimal": {
+   "residual": "0",
+   "ok": true,
+   "note": "the added term does not enter the FRW B_0 equation"
+  },
+  "Q2_alphaD_Fua_FRW_equals_minimal": {
+   "residual": "0",
+   "ok": true,
+   "note": "the added term does not enter the FRW B_0 equation"
+  },
+  "NEON07_alphaB_FuP_FRW_equals_minimal": {
+   "residual": "0",
+   "ok": true,
+   "note": "the added term does not enter the FRW B_0 equation"
+  },
+  "V1_0_pure_gauge": {
+   "residual": "0",
+   "ok": true,
+   "note": "Q_B is unchanged by b -> b + lam', T -> T + q lam: a homogeneous B_0 with no potential is pure gauge"
+  },
+  "V1a_B0_slaved": {
+   "residual": "0",
+   "ok": true,
+   "note": "Proca: a^3 m_B^2 B_0/N = q_B a^3 rho_c, so B_0 = N q_B rho_c/m_B^2: the charge survives, B_0 slaved (no own data)"
+  },
+  "V1a_energy": {
+   "residual": "0",
+   "ok": true,
+   "note": "the slaved B_0 carries q_B^2 rho_c^2/(2 m_B^2) >= 0, which scales as a^-6 for a conserved charge (stiff)"
+  },
+  "V1a_pressure_stiff": {
+   "residual": "0",
+   "ok": true,
+   "note": "its pressure L_B = m_B^2 B_0^2/2 equals its energy: w = 1"
+  },
+  "V1b_charge_condition": {
+   "residual": "0",
+   "ok": true,
+   "note": "2 V'(X) B_0 = q_B rho_c: the charge survives iff V'(X) != 0"
+  },
+  "V1b_energy": {
+   "residual": "0",
+   "ok": true,
+   "note": "rho_B = V - 2 X V'(X)"
+  },
+  "V1b_energy_integral": {
+   "residual": "0",
+   "ok": true,
+   "note": "d rho_B/dy = q y d rho/dy, so rho_B(y) = q int_0^y y' rho'(y') dy' (with V(0) = 0)"
+  },
+  "V1a_detT": {
+   "residual": "0",
+   "ok": true,
+   "note": "det T = A m_B^2/(k^2 + A q^2 + m_B^2)"
+  },
+  "V1a_detU": {
+   "residual": "0",
+   "ok": true,
+   "note": "det U = A c_d^2 k^2 m_B^2"
+  },
+  "MT3_twin_bites": {
+   "ok": true,
+   "note": "m_B^2 -> -m_B^2: det T = -A*m_B**2/(A*q_B**2 + k**2 - m_B**2) < 0 (ghost) is caught"
+  },
+  "KA2_dispersion_mB0": {
+   "residual": "0",
+   "ok": true,
+   "note": "(vacuous, not counted: at m_B = 0 the determinant vanishes identically, the gauge mode)"
+  },
+  "KA2_NEON07_B9_unitary": {
+   "residual": "0",
+   "ok": true,
+   "note": "NEON07 B9: omega^2 = c_d^2 (k^2 + A q_B^2)"
+  },
+  "KA2_NEON07_B9_kinetic": {
+   "residual": "0",
+   "ok": true,
+   "note": "N_d = 0: (1/2) m^2/(k^2 + m^2) |bLdot|^2, m^2 = A q_B^2"
+  },
+  "KA2_V1a_reduces": {
+   "ok": true,
+   "note": "as m_B -> 0 the V1a roots tend to c_d^2 (k^2 + A q^2) (NEON07 B9) and k^2 (the longitudinal Proca mode, whose kinetic weight det T ~ m_B^2 vanishes)"
+  },
+  "V1b_masses": {
+   "residual": "0",
+   "ok": true,
+   "note": "M0 = 2 (V' + 2 X V''), Ms = 2 V': health iff V' + 2 X V'' > 0 (= q d rho/dy > 0) and V' >= 0"
+  },
+  "V1b_detT": {
+   "residual": "0",
+   "ok": true,
+   "note": "det T = A M0/(k^2 + A q^2 + M0): no ghost iff M0 > 0"
+  },
+  "V1b_detU": {
+   "residual": "0",
+   "ok": true,
+   "note": "det U = A c_d^2 k^2 Ms: no tachyon iff Ms >= 0"
+  },
+  "KA5_rM": {
+   "ok": true,
+   "note": "r_M(10.45, canonical) = 6.47839 kpc"
+  },
+  "KA5_4piGrho": {
+   "ok": false,
+   "note": "4 pi G rho_c0 (canonical) = 1.9053e-36 s^-2 against 1.906e-36 at 4 digits (frozen, strict)"
+  },
+  "KA5_POSTHOC_aek1_computed": {
+   "ok": true,
+   "note": "POST HOC (A1): against AEK1's own computed rho_d0 (aek1_numbers.json): canonical ratio 1.00000000, alt 1.00000000"
+  },
+  "V4_mean_divergence_zero": {
+   "residual": "0",
+   "ok": true,
+   "note": "second order in a periodic box: the mean of d_x G^{x0} vanishes, so the mean of q_B J^0 is 0"
+  },
+  "V4_identity_f": {
+   "residual": "0",
+   "ok": true,
+   "note": "EL(B_0) = -q L_D0 + d_x L_F for f(Q) F^2 (V2 off FRW)"
+  },
+  "Q2_shift": {
+   "residual": "0",
+   "ok": true,
+   "note": "C_eff = C - 8 pi G alpha_D^2 = C - 2 K alpha_D^2: an effective c14 = -delta, delta = 2 K alpha_D^2"
+  },
+  "KA3_AEK1_K0": {
+   "residual": "0",
+   "ok": true,
+   "note": "alpha_D = 0: K_0 = 2C/(2 - C) (AEK1 A2)"
+  },
+  "KA3_AEK1_cS2": {
+   "residual": "0",
+   "ok": true,
+   "note": "alpha_D = 0: c_S^2 = s2 (1 - C/2)/C"
+  },
+  "Q2_K0_form": {
+   "residual": "0",
+   "ok": true,
+   "note": "K_0 = 2 C_eff/(2 - C_eff), C_eff = C - delta"
+  },
+  "Q2_transverse_det": {
+   "residual": "0",
+   "ok": true,
+   "note": "transverse kinetic det = C_T/(8 pi G) - alpha_D^2 > 0 iff C_T > delta"
+  },
+  "Q2_static_shift": {
+   "residual": "0",
+   "ok": true,
+   "note": "with the background field eliminated: -(alpha_D^2/2) |grad Phi|^2, so -(1 + delta/2)|grad Phi|^2/(2K): local G -> G/(1 + delta/2)"
+  },
+  "Q2_law_delta0": {
+   "residual": "0",
+   "ok": true,
+   "note": "delta = 0: the record law g^2/(a0 + g) = g_N"
+  },
+  "Q3S_shell_formulas": {
+   "ok": true,
+   "note": "outside -M e^(-mr) sinh(ms)/(m s r), inside -M e^(-ms) sinh(mr)/(m s r) (residuals -1.4772765788457177e-126, 2.9545531576914354e-126)"
+  },
+  "Q3S_shell_inequality": {
+   "ok": true,
+   "note": "max (1+x)(1-e^-2x)/(2x) on [1e-6, 1e4] = 1.000000000000 <= 1 (inner shells pull no harder than Newton)"
+  },
+  "Q3S_no_outward": {
+   "ok": true,
+   "note": "eta = 0.99, every tested m: no outward force (spherical theorem, numerically)"
+  },
+  "KA6_B7_min": {
+   "ok": true,
+   "note": "eta = 0.99: min f_d/g_N = 1.0000 (NEON07 1.000)"
+  },
+  "KA6_B7_MT2b": {
+   "ok": true,
+   "note": "eta = 1.342: outward from x = 3.40 r_M (NEON07 3.40)"
+  },
+  "KA4_KA_B2": {
+   "residual": "0",
+   "ok": true,
+   "note": "Yukawa dust-dust force / gravity -> -(q_B^2/K) as m -> 0 (NEON07 KA_B2)"
+  },
+  "Q3_m0_identity": {
+   "residual": "0",
+   "ok": true,
+   "note": "m = 0, cleared: f_d . g = (1 - eta)|g|^2 + eta g_N . g, so O1 needs g_N . g < -((1-eta)/eta)|g|^2 < 0"
+  }
+ },
+ "criteria_sha256": "51f51429ce94090521ff67e8c0645baf464c61039265c8ef71928da3640008eb",
+ "inputs": {
+  "R3_kpc": {
+   "canonical": 74.5510653977608,
+   "alt": 74.53119413241285
+  },
+  "rho_c0": {
+   "canonical": 2.2716664705429534e-27,
+   "alt": 2.271451802497521e-27
+  }
+ },
+ "V1a_health_grid": false,
+ "MT3_bites": true,
+ "KA2_disp_m0": "0",
+ "V1a_roots": [
+  "A*c_d2*q_B**2/2 + c_d2*k**2/2 + k**2/2 - m_B**2/2 - sqrt(A**2*c_d2**2*q_B**4 + 2*A*c_d2**2*k**2*q_B**2 - 2*A*c_d2*k**2*q_B**2 - 2*A*c_d2*m_B**2*q_B**2 + c_d2**2*k**4 - 2*c_d2*k**4 + 2*c_d2*k**2*m_B**2 + k**4 - 2*k**2*m_B**2 + m_B**4)/2",
+  "A*c_d2*q_B**2/2 + c_d2*k**2/2 + k**2/2 - m_B**2/2 + sqrt(A**2*c_d2**2*q_B**4 + 2*A*c_d2**2*k**2*q_B**2 - 2*A*c_d2*k**2*q_B**2 - 2*A*c_d2*m_B**2*q_B**2 + c_d2**2*k**4 - 2*c_d2*k**4 + 2*c_d2*k**2*m_B**2 + k**4 - 2*k**2*m_B**2 + m_B**4)/2"
+ ],
+ "V1a": {
+  "canonical": {
+   "zp1_BBN": 4257757520.289886,
+   "rho_c_BBN": 175.34255962646327,
+   "rho_rad_BBN": 258256622.55030987,
+   "best_dust_dust": {
+    "ratio": 6.167814597847065e-14,
+    "m_R3": 2.7384196342643614,
+    "zeta": 2.5510783545678874e-13
+   },
+   "best_phantom_dust": {
+    "ratio": 1.5492444702192142e-07,
+    "m_R3": 1.6218100973589298,
+    "eta": 2.9913132792546486e-07
+   },
+   "zeta_S1_at_mR3_1": 3.401917660944225e-14,
+   "zeta_S2_at_mR3_1": 0.13766481423958923,
+   "D1_pass": false
+  },
+  "alt": {
+   "zp1_BBN": 4257757520.289886,
+   "rho_c_BBN": 175.32599009698163,
+   "rho_rad_BBN": 258256622.55030987,
+   "best_dust_dust": {
+    "ratio": 6.172270401629117e-14,
+    "m_R3": 2.7384196342643614,
+    "zeta": 2.552921325753267e-13
+   },
+   "best_phantom_dust": {
+    "ratio": 1.5498039782067176e-07,
+    "m_R3": 1.6218100973589298,
+    "eta": 2.9923935888539663e-07
+   },
+   "zeta_S1_at_mR3_1": 3.404375302518788e-14,
+   "zeta_S2_at_mR3_1": 0.1377512487423542,
+   "D1_pass": false
+  }
+ },
+ "V1b": {
+  "canonical": {
+   "rhoB_over_rhoc_BBN": 1.1106129761378228e-10,
+   "finite_Mhi_check": 1.1534752810834589e-10,
+   "rhoB_over_rhorad_BBN": 7.540473505279967e-17,
+   "rhoB_over_rhoc_CMB": 1.1106129757090244e-10,
+   "D1_dust_dust": 0.7284012935194558,
+   "D1_phantom": 0.732070844670778,
+   "K_rho_c0_R3sq_over_c2": 1.1218312890281039e-10,
+   "all_pass": true
+  },
+  "alt": {
+   "rhoB_over_rhoc_BBN": 1.1099161020170204e-10,
+   "finite_Mhi_check": 1.1527515122372063e-10,
+   "rhoB_over_rhorad_BBN": 7.535029986416241e-17,
+   "rhoB_over_rhoc_CMB": 1.109916101588491e-10,
+   "D1_dust_dust": 0.7284012935194558,
+   "D1_phantom": 0.732070844670778,
+   "K_rho_c0_R3sq_over_c2": 1.1211273757747681e-10,
+   "all_pass": true
+  }
+ },
+ "Q2": {
+  "canonical": {
+   "a_Earth": 0.0059300835189571065,
+   "a_Earth_over_a0": 63353562.58834766,
+   "C_T_Earth": 3.1568863481703987e-08,
+   "C_L_Earth": 4.982965707632318e-16,
+   "spin1_ghost_accel_over_a0": {
+    "1e-08": 199999999.0,
+    "0.0001": 19999.0,
+    "0.01": 199.0,
+    "0.1": 18.999999999999996,
+    "1.0": 1.0
+   },
+   "spin0_unscreened_ghost_accel_over_a0": {
+    "1e-08": 14141.13562373095,
+    "0.0001": 140.4213562373095,
+    "0.01": 13.142135623730951,
+    "0.1": 3.4721359549995796,
+    "1.0": 0.41421356237309515
+   },
+   "spin0_screened_kLstar_ghost": {
+    "a=0.1a0,delta=1e-08": 19999.999939499998,
+    "a=0.1a0,delta=0.0001": 199.99394990849098,
+    "a=0.1a0,delta=0.01": 19.939408215892467,
+    "a=1.0a0,delta=1e-08": 19999.999799999998,
+    "a=1.0a0,delta=0.0001": 199.97999899989998,
+    "a=1.0a0,delta=0.01": 19.79898987322333,
+    "a=10.0a0,delta=1e-08": 19999.993949999083,
+    "a=10.0a0,delta=0.0001": 199.39408215892465,
+    "a=10.0a0,delta=0.01": 12.569805089976532
+   },
+   "law_change": {
+    "gN=0.001a0": -2.5755954247141943e-07,
+    "gN=0.01a0": -8.711002086325692e-08,
+    "gN=0.1a0": -3.3775912844369316e-08,
+    "gN=1.0a0": -1.8480734054193704e-08
+   },
+   "delta_max_spin1_Earth": 3.1568863481703987e-08,
+   "delta_max_spin0_unscreened_Earth": 4.982965707632318e-16
+  },
+  "alt": {
+   "a_Earth": 0.0059300835189571065,
+   "a_Earth_over_a0": 52422944.82812152,
+   "C_T_Earth": 3.815123260255873e-08,
+   "C_L_Earth": 7.277582745472701e-16,
+   "spin1_ghost_accel_over_a0": {
+    "1e-08": 199999999.0,
+    "0.0001": 19999.0,
+    "0.01": 199.0,
+    "0.1": 18.999999999999996,
+    "1.0": 1.0
+   },
+   "spin0_unscreened_ghost_accel_over_a0": {
+    "1e-08": 14141.13562373095,
+    "0.0001": 140.4213562373095,
+    "0.01": 13.142135623730951,
+    "0.1": 3.4721359549995796,
+    "1.0": 0.41421356237309515
+   },
+   "spin0_screened_kLstar_ghost": {
+    "a=0.1a0,delta=1e-08": 19999.999939499998,
+    "a=0.1a0,delta=0.0001": 199.99394990849098,
+    "a=0.1a0,delta=0.01": 19.939408215892467,
+    "a=1.0a0,delta=1e-08": 19999.999799999998,
+    "a=1.0a0,delta=0.0001": 199.97999899989998,
+    "a=1.0a0,delta=0.01": 19.79898987322333,
+    "a=10.0a0,delta=1e-08": 19999.993949999083,
+    "a=10.0a0,delta=0.0001": 199.39408215892465,
+    "a=10.0a0,delta=0.01": 12.569805089976535
+   },
+   "law_change": {
+    "gN=0.001a0": -3.112628224055669e-07,
+    "gN=0.01a0": -1.0527317884090337e-07,
+    "gN=0.1a0": -4.081846971537573e-08,
+    "gN=1.0a0": -2.2334119997857727e-08
+   },
+   "delta_max_spin1_Earth": 3.815123260255873e-08,
+   "delta_max_spin0_unscreened_Earth": 7.277582745472701e-16
+  }
+ },
+ "Q3S": {
+  "canonical": {
+   "m=0": {
+    "min_fd_over_g": 0.0129360913957075,
+    "outward": false,
+    "first_outward_x": null
+   },
+   "m=1/R3": {
+    "min_fd_over_g": 0.2738168390372368,
+    "outward": false,
+    "first_outward_x": null
+   },
+   "m=3/R3": {
+    "min_fd_over_g": 0.45533765196412773,
+    "outward": false,
+    "first_outward_x": null
+   },
+   "m=1/rM": {
+    "min_fd_over_g": 0.7288855364221924,
+    "outward": false,
+    "first_outward_x": null
+   },
+   "m=3/rM": {
+    "min_fd_over_g": 0.903226995405038,
+    "outward": false,
+    "first_outward_x": null
+   }
+  },
+  "alt": {
+   "m=0": {
+    "min_fd_over_g": 0.0129360913957075,
+    "outward": false,
+    "first_outward_x": null
+   },
+   "m=1/R3": {
+    "min_fd_over_g": 0.2613892458427661,
+    "outward": false,
+    "first_outward_x": null
+   },
+   "m=3/R3": {
+    "min_fd_over_g": 0.43771133206292634,
+    "outward": false,
+    "first_outward_x": null
+   },
+   "m=1/rM": {
+    "min_fd_over_g": 0.7288855364221924,
+    "outward": false,
+    "first_outward_x": null
+   },
+   "m=3/rM": {
+    "min_fd_over_g": 0.903226995405038,
+    "outward": false,
+    "first_outward_x": null
+   }
+  }
+ },
+ "words_Q1": {
+  "V2_fQ_F2": "CHARGE FORCED TO ZERO",
+  "V3a_theta_const": "CHARGE FORCED TO ZERO",
+  "V3b_theta_Q": "CHARGE FORCED TO ZERO",
+  "V3c_CFJ_u": "CHARGE FORCED TO ZERO",
+  "Q2_alphaD_Fua": "CHARGE FORCED TO ZERO",
+  "NEON07_alphaB_FuP": "CHARGE FORCED TO ZERO",
+  "V1_0_pure_gauge_B0": "CHARGE FORCED TO ZERO",
+  "V1a_Proca": "CHARGE SURVIVES (CANDIDATE)",
+  "V1b_potential": "CHARGE SURVIVES (CANDIDATE)",
+  "V4_homogeneity_broken": "CHARGE FORCED TO ZERO",
+  "V0_family": "CHARGE FORCED TO ZERO"
+ },
+ "words_Q1_health": {
+  "V1a_Proca": "GHOST",
+  "V1b_potential": "HEALTHY iff V' >= 0 and V' + 2X V'' > 0"
+ },
+ "words_Q1_dust": {
+  "canonical": {
+   "V1a_Proca": "DOES NOT ACT ON DUST",
+   "V1b_potential": "ACTS ON DUST (CANDIDATE)"
+  },
+  "alt": {
+   "V1a_Proca": "DOES NOT ACT ON DUST",
+   "V1b_potential": "ACTS ON DUST (CANDIDATE)"
+  }
+ },
+ "word_Q2": "GHOST (spin-0 in screened regions at k -> infinity for every alpha_D != 0, AEK1 c14 < 0 ill-posedness; spin-1 where 2 a0/(a0+a) < 2 K alpha_D^2); alpha_D = 0 forced",
+ "known_answers_pass_POSTHOC_KA5": null,
+ "known_answers_pass": null,
+ "all_checks_pass": false,
+ "runtime_s": 61.922703981399536
+}

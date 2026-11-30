@@ -1,0 +1,19 @@
+NEON09 run commands (from this folder unless stated; at most two processes, nice 10)
+
+1. Criteria frozen and hashed:   shasum -a 256 CRITERIA.md > CRITERIA_SHA256.txt; date -u >> CRITERIA_SHA256.txt
+                                 committed alone (a02e351bdc) before any script existed
+2. Development runs of neon09.py (same command as 3) and a 32^3 copy of neon09_disc.py in a scratch folder; faults in
+   AMENDMENTS.md A1.
+3. Graded runs and wrong twins:  /usr/bin/time -l nice -n 10 python3 -I -B neon09_disc.py > run_disc.log 2> time_disc.txt
+                                 /usr/bin/time -l nice -n 10 python3 -I -B neon09.py > run_main.log 2> time_main.txt
+                                 nice -n 10 python3 -I -B neon09.py MT1 > run_MT1.log 2>&1   (and MT2, MT3, MT4)
+   Outputs: neon09.out / .json, neon09_MT1..MT4.out / .json, neon09_disc.out / .json (*.log are git-ignored; their
+   text is in the .out files).
+4. POST HOC (A2):                nice -n 10 python3 -I -B neon09_disc_posthoc.py > neon09_disc_posthoc.out 2>&1
+5. Lean (from fable_independent_2026/lean_2026):
+   lake env lean ../../neon_push/work/NEON09_gauged_clock_corners/NEON09.lean         > compile.txt          # exit 0
+   lake env lean ../../neon_push/work/NEON09_gauged_clock_corners/NEON09_MUTATE.lean  > compile_MUTATE.txt   # must fail: exit 1, 4 errors
+Inputs read only: closure_2026_11_21/RRG1_rearrangement_budget/rrg1_budget.json (R_3),
+                  closure_2026_11_06/KD1_unpinned_kq_dust/kd1.json (omega_d),
+                  closure_2026_11_28/AEK1_aether_kinetic_law_frame/aek1_numbers.json (POST HOC KA5). Nothing downloaded.
+Compute: neon09.py 84 s wall (136 MB); neon09_disc.py 493 s wall (3.4 GB peak); twins about 65 s each.
