@@ -42,3 +42,20 @@ beside the verdict and do not enter it; the dwarf cells and their known answers 
 control at 50-150 km/s as the most likely PARTIAL; it is reported as NOT EVALUABLE instead. No graded number existed.
 
 kappa = 1/2 and 5.41 FITTED. Adopts nothing.
+
+## A3 (2026-11-30, numerical scheduling; written before any readout of the runs it touches)
+
+What prompted it: after A2's relaunch, the four dwarf runs at 50 km/s that the heaviest-first order put next (log M_b 9.0
+and 9.5, cells 4 and 8, both footings) showed the same collapse of the force-limited step as the control at 50-150 km/s:
+dt fell from about 8e-5 to 1e-6 by t = 4.1-5.7 of 60 within 18 minutes of wall time. They were stopped with SIGTERM
+(checkpointed, exit 3). No readout of these runs had been taken when this was written.
+
+Change: (a) the run list is reordered so that the six cells of the footing verdict (log M_b 8.5, 9.0, 9.5 at 150 and 300
+km/s), the known answers and the twins run first, then 600 km/s, the control at 300 and 600, the reported UNIFORM runs
+and the q_inf x 200 bracket (log M_b 9.0 at 150 km/s, both footings: in the criteria's inputs but missing from the first
+run list; added here), and the 50 km/s dwarf cells last; (b) any run still unfinished after 4 h of wall time is stopped
+(checkpointed) and reported STALLED, NOT EVALUABLE for its cell, as A2 did for the control at 50-150 km/s. A stalled cell
+of the six verdict cells makes the footing verdict PARTIAL at most (the criteria's "anything else"). The verdict lines,
+words and known answers are unchanged.
+
+kappa = 1/2 and 5.41 FITTED. Adopts nothing.
