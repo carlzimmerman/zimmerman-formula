@@ -1,6 +1,6 @@
 # TCN1 RESULT: Neon's no-go for theta-coupled khronon actions
 
-Criteria: CRITERIA.md, committed alone as 150035420d. Amendments: AMENDMENTS.md, where A1 and A2 are both POST HOC.
+Criteria: CRITERIA.md, committed alone as 71a828662f on origin (local id 150035420d; the criteria were cherry-picked onto origin/main). Amendments: AMENDMENTS.md, where A1 and A2 are both POST HOC.
 This is a TEST lane and it adopts nothing. Rule 6 stays ADOPTED. kappa = 1/2 and 5.41 FITTED. Footings are never
 pooled: canonical a0 = 9.3603e-11, alt a0 = 1.1312e-10. The K(Q) sector is cold dark energy, a field.
 
