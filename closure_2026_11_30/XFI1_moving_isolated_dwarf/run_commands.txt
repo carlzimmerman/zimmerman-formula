@@ -4,8 +4,11 @@ python3 xfi1_stageA.py                                       # -> xfi1_stageA.ou
 python3 xfi1_cells.py                                        # -> xfi1_cells.json / .out
 nice -n 10 python3 xfi1_ka_xf1.py run > logs/ka_xf1.log 2>&1 # KA2: XF1's own run, byte for byte
 python3 xfi1_ka_xf1.py compare                               # -> ka_xf1/ka_xf1.out
-python3 xfi1_runlist.py                                      # -> xfi1_runlist.txt (64 runs)
+python3 xfi1_runlist.py                                      # -> xfi1_runlist.txt (64 runs; reordered and trimmed to 54 by A2/A3, see AMENDMENTS.md)
 nohup python3 xfi1_run_all.py > logs/run_all.log 2>&1 &      # at most 4 processes, nice 10, one thread each
+nice -n 10 python3 xfi1_hydro.py --foot canonical --cell 5 --start uniform --res medium --nograv   # A4 POST HOC: KA3 on medium (and --foot alt)
 python3 xfi1_grade.py                                        # -> xfi1.out / xfi1.json
+python3 xfi1_stalled_posthoc.py                              # A4 POST HOC: the stalled runs read at their checkpoints
 cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_30/XFI1_moving_isolated_dwarf/XFI1.lean          # exit 0
 cd ../../fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_11_30/XFI1_moving_isolated_dwarf/XFI1_MUTATE.lean   # must fail
+# Lean MUTATE: 14 theorems, an error inside each (compile_MUTATE.txt, exit 1)

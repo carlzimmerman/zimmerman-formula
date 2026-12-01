@@ -59,3 +59,24 @@ of the six verdict cells makes the footing verdict PARTIAL at most (the criteria
 words and known answers are unchanged.
 
 kappa = 1/2 and 5.41 FITTED. Adopts nothing.
+
+## A4 (2026-11-30, POST HOC: written after the graded numbers)
+
+1. KA3 line. The criteria say "the uniform wind holds to 1e-2 on coarse (XF1 KB3's line)". XF1's KB3 applied the 1e-2
+   line to its medium grids and reported coarse (1.27e-2 / 1.20e-2) beside it; this lane copied the line onto coarse by
+   mistake. As frozen KA3 FAILS on both footings (coarse max|q - 1| = 1.24e-2 at r = 0.126 a, theta 179 deg, next to the
+   inner boundary on the downstream axis; 1.05e-2 at r >= 1 a), so the footing verdicts read NOT EVALUABLE as frozen.
+   POST HOC, the gravity-off run was repeated on the medium grid, as XF1 ran KB3: max|q - 1| = 4.96e-3 / 4.95e-3 (XF1
+   medium 5.1e-3), PASS. The POST HOC reading with KA3 on medium is printed in xfi1.out beside the frozen verdict and is
+   kept apart from it.
+2. Stalled runs read at their checkpoints (xfi1_stalled_posthoc.py -> xfi1_stalled_posthoc.out), reported only, never
+   graded: every stalled run (the dwarfs at 50 km/s, the control at 50, 150 and 300 km/s, and the control's no-wind hold
+   at 150 km/s) shows the charge piling up inside the readouts (retained fraction 8 to 4764 times the static phantom), at
+   the same time as the force-limited step collapses. The control's no-wind hold, which starts on the static law, drifts
+   away from it (retained 8-20 by t = 20), while the dwarf holds stay on it to 1e-15 dex. This is a runaway of the solver
+   (the frame plus the charge's own gravity, with the closure capped at 0.99 where the static field sits near a0); it is
+   not read as the galaxy keeping its halo and not as anything else.
+3. The control's T1 twin (advection off, log M_b 10.8) is not run: A2 removed it with the rest of cell 13, and A3's list
+   did not restore it. The control's no-wind hold was restored by A3's list (not said in A3) and STALLED.
+
+kappa = 1/2 and 5.41 FITTED. Adopts nothing.
