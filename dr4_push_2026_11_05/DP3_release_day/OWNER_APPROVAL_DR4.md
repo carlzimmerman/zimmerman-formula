@@ -26,3 +26,13 @@ GO G6 2026-12-01 owner "Yes, approve them": dry_run_driver.py --release dr4 --cu
 Decided earlier (2026-11-15b T3), not a new approval:
 
 SKIP G2 access stays anonymous, as rehearsed; no login hook
+
+Owner's words in chat, 2026-12-01: "approve G8, G10, G11, G11S too" (scope as the runbook table and wrapper describe each
+step; read by the session before writing these lines):
+
+GO G8 2026-12-01 owner "approve G8, G10, G11, G11S too": primary build, dry_run_driver.py --release dr4 --cut13 cones-literal (explicit) --allow-network, through dp6_with_a17.py; stage-G correlation fetch, minutes; --corr-transport sync only if async fails, recorded; anonymous; on or after 2026-12-02 06:00 EST
+GO G10 2026-12-01 owner "approve G8, G10, G11, G11S too": Amendment 18 seed sweep, seed_sweep.py --release dr4 --mode g-only --K 50 --cut13 extract-builder --fit --ladder --allow-network --tag dr4_g50, then seed_label.py --evaluate; ~100 pipeline fits, ~1-2 h; delta correlation fetches; anonymous; on or after 2026-12-02 06:00 EST
+GO G11 2026-12-01 owner "approve G8, G10, G11, G11S too": NSS-off rung (only if DP1 reads REPRODUCED), nss_off_rung.py --release dr4 --cut13 cones-literal --missing-cones extract-fallback --allow-network, then dp8_fallback_count.py; DR3 peak 4.25 GB; stage-G correlation fetch; anonymous; on or after 2026-12-02 06:00 EST
+GO G11S 2026-12-01 owner "approve G8, G10, G11, G11S too": seed-mean NSS-off sweep through DP8's dp8_seed_mean_release.py --release dr4 --cut13 cones-literal --fit-path pipeline --K 50 --rung-missing-cones extract-fallback --allow-network (only if G11 built the rung and DP8's q1_launcher_check is PASS); ~70-80 min offline, RSS 4-5 GB; delta correlation fetches; anonymous; on or after 2026-12-02 06:00 EST
+
+Not approved: G14 (CFG825's once-only --dr4 run) still needs its own yes.
