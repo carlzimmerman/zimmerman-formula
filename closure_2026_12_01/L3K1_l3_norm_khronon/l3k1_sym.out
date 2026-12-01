@@ -1,0 +1,42 @@
+====================================================================================================
+C8 first: the static weak-field reduction of sqrt(-g) R (needed for the Newtonian piece)
+====================================================================================================
+  [PASS] C8a sqrt(-g) R = 2|grad Psi|^2 - 4 grad Phi.grad Psi + total derivative (O(eps^2))  EL of the difference: [0, 0]
+  [PASS] C8b Psi equation from EH alone: lap(Psi - Phi) = 0 -> Psi = Phi at linear order  EL_Psi = 4*Derivative(Phi(X, Y, Z), (X, 2)) + 4*Derivative(Phi(X, Y, Z), (Y, 2)) + 4*Derivative(Phi(X, Y, Z), (Z, 2)) - 4*Derivative(Psi(X, Y, Z), (X, 2)) - 4*Derivative(Psi(X, Y, Z), (Y, 2)) - 4*Derivative(Psi(X, Y, Z), (Z, 2))
+  [PASS] C8c at Psi = Phi the EH static Lagrangian is -2 |grad Phi|^2 (the Newtonian piece)  -2*Derivative(Phi(X, Y, Z), X)**2 - 2*Derivative(Phi(X, Y, Z), Y)**2 - 2*Derivative(Phi(X, Y, Z), Z)**2
+  C8 size estimate (Psi - Phi)/Phi at r_M of a 1e11 Msun galaxy, from the khronon's second-order source: canonical 1.6e-06, alt 1.7e-06  (reported; 'Psi = Phi at linear order')
+  C1 note: the a_i correction from u.grad u_i is O(d pi d d pi) ~ theta^2 r, relative to a ~ theta_c r / few: ~1e-6 at galaxy radii (reported)
+====================================================================================================
+C1-C7, C9, C10
+====================================================================================================
+  [PASS] C1 Euler-Lagrange in pi of F(lap pi, |grad Phi|) equals lap(dF/dtheta): nabla^2 Pi_theta = 0  residual 0
+  [PASS] C2 Pi_theta = -beta theta^2 (theta^3 + lambda^3 a^3)^(-1/3)  residual 0
+  [PASS] C3 cosmic value (a = 0, theta = 3H/c): Pi_theta = -3 beta H/c  residual 0
+  [PASS] C4 the constraint is w^2 - w - x^3 = 0 (w = (theta/theta_c)^3, x = lambda a/theta_c)  residual 0
+  [PASS] C4b w = (1 + sqrt(1 + 4x^3))/2 solves it  
+  [PASS] C10a a0 = theta_c/lambda = (3 sqrt(beta)/2) H at theta_c = 3H, lambda = 2/sqrt(beta)  
+  [PASS] C5 Euler-Lagrange (vary Phi at fixed pi, then impose Pi_theta = const): mu = x / w^(2/3) on the constraint (mu^3 residual)  mu_EL = x/(w + x**3)**(1/3)
+  [PASS] C5b Routhian flux at fixed Pi_theta equals the Euler-Lagrange flux on shell (dL/dtheta = Pi)  residual 0
+  envelope comparison (reported): naive d/da L(theta(a), a) / (-4a) vs Euler-Lagrange mu at x = 0.1, 1, 10: 0.1: 0.19967 vs 0.09993; 1.0: 1.05004 vs 0.72556; 10.0: 1.00516 vs 0.98951
+  -> the naive envelope DIFFERS; the Routhian (C5b) is the correct elimination since Pi_theta = -beta theta_c != 0
+  [PASS] C6a mu(1) = phi^(-2/3)  mu(1) = 0.725563
+  [PASS] C6b high x: mu = 1 - 1/(3 x^(3/2)) + O(x^-3)  series 1 - t**3/3
+  [PASS] C6c deep x: mu = x + O(x^4)  ->  g = sqrt(a0 g_N)  series -2*x**4/3 + x
+  [PASS] C6d delta g / g_N = 1/(3 x^(3/2)) + ... so delta g -> a0 / (3 sqrt x)  t**3/3
+  [PASS] C7 beta lambda^2 = 4: 2 a^2 - (beta/2) lambda^2 a^2 = 0  residual 0
+  [PASS] T3 twin bites: lambda = 1.1 x 2/sqrt(beta) leaves a^2 residual != 0 and high-x mu -> constant != 1 (delta g/g_N -> nonzero)  residual -21/50; mu(high x) -> 121/100; delta g/g_N -> -21/121
+  [PASS] C9 FRW: sqrt(-g)[R - (beta/2) theta^2] = -6 (1 + 3beta/4) a adot^2 / N + total derivative -> G_cosmo = G/(1 + 3 beta/4)  EL of difference [0, 0]
+  [PASS] C10b / KA6 beta (canonical) = (2 a0/(3 c H0))^2 equals Neon's 0.00908 to 3 s.f.  9.08120e-03
+  [PASS] C10b / KA6 beta (alt) = (2 a0/(3 c H0))^2 equals Neon's 0.01326 to 3 s.f.  1.32630e-02
+  [PASS] T1 monomial algebra: constraint s^3 - s^2 - x^3 = 0 and mu = x/s (normalised so mu -> 1)  constraint x s^2/beta: -s**3 + s**2 + x**3; mu = x/s
+  [PASS] T1 monomial mu = x/s  x/s
+====================================================================================================
+Q6 bare FRW linear limit
+====================================================================================================
+  F about a = 0 on FRW (theta = theta_c): (2*a**3*lambda**3/3 + theta_c**3)/theta_c; |a|^2 coefficient 0; |a|^3 coefficient 2*lambda**3/(3*theta_c)
+  alpha_B at linear order = 2; G_N = G/(1 - alpha_B/2) -> infinite; linear static Phi kinetic coefficient -2 + 2 - (beta/2) * 0 = 0
+  [PASS] Q6 the |a|^2 coefficient of F about a = 0 vanishes: the linear Phi kinetic term on FRW is zero (strong coupling)  
+  Q6 word: BARE TERM FAILS COSMOLOGY; a K(Q) sector would fall under KR1's GC-T (stated, not re-run)
+
+Q1 word: ALGEBRA HOLDS (the elimination is the Routhian / Euler-Lagrange one; the naive envelope differs)
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
