@@ -1,0 +1,51 @@
+== KA4 / Q1(a): J(0) = 0, J'(g) = g u/(1+u), static law at K = 0 ==
+  [PASS] J(0) = 0  
+  [PASS] J'(g) = g u/(1+u) = g^2/(g + a0)  
+  [PASS] KA4 F = g_N gives g_N = g^2/(g + a0) (v3s static law)  
+== Q1(b): supporting-line bound ==
+  [PASS] g1 J'(g1) - J(g1) = a0^2 Phi_simple(u1)  
+  step: k >= 0, k(g1) = 0 -> k'(g1-) <= 0; convexity H'(g1-) <= H'(g1+) = J'(g1) -> -(c^4/2)k'(g1-) <= 0 -> k'(g1-) = 0.
+  then H(0) >= H(g1) - g1 H'(g1): -h0 >= J(g1) - g1 J'(g1)  =>  h0 <= g1 J'(g1) - J(g1).  (no extra premise)
+== KA3 / Q1(c): k_ext saturation ==
+  [PASS] KA3 h_ext(g1) = 0  
+  [PASS] KA3 h_ext'(g1) = 0  
+  [PASS] KA3 H = J - h_ext linear on [0, g1] (H'' = 0)  
+  [PASS] KA3 h_ext(0) = a0^2 Phi(u1)  
+  [PASS] KA3 h_ext' = -(J'(g1) - J'(g)) (so h_ext >= 0, J convex)  
+  [PASS] J convex: J'' = u(2+u)/(1+u)^2 >= 0  
+  [PASS] F_ext = J'(g1) constant on [0, g1]  
+  A_perp(k_ext) = F/g = J'(g1)/g -> infinity as g -> 0; A_perp >= 1 for g <= J'(g1) = g1 u1/(1+u1): k_ext breaks the G-line.
+== G-line: ghost-free floor and joint (convex + ghost-free) floor ==
+  [PASS] int_0^g1 (g - J') dg = a0^2 Psi(u1), Psi = u - ln(1+u)  
+  [PASS] Phi - Psi = u^2 (u-1) / (2(1+u)) (sign flips at u = 1)  
+  [PASS] joint: int min(g - J', J'(g1) - J') = a0^2 [Phi(u1) - u*^2/2], u* = u1^2/(1+u1)  
+  u1 = 0.3: Phi 0.013405  Psi 0.0376357  Theta 0.0110085
+  u1 = 1.0: Phi 0.306853  Psi 0.306853  Theta 0.181853
+  u1 = 5.0: Phi 11.5416  Psi 3.20824  Theta 2.86102
+  u1 = 30.0: Phi 447.534  Psi 26.566  Theta 26.0978
+== Q3: WKB dispersion with K(Q, Y) (beta = 0), elimination of phi, Xi, sigma ==
+  [PASS] Q3 det = 0  <=>  omega^2 = 4 pi G rho_tau [(A k^2 - M^2)/((1-A)k^2 + M^2) + L*^2 k^2/2]  solutions 1
+  [PASS] KA1 M = 0, A_par = x(2+x)/(1+x)^2 -> M_theta - 1 = (1+x)^2 - 1  
+  [PASS] KA1 M = 0, A_perp = x/(1+x) -> M_theta - 1 = (1+x) - 1  
+  [PASS] KA1 1 - A_par = 1/(1+x)^2 > 0 and 1 - A_perp = 1/(1+x) > 0 for J alone  
+  A_par = H'' = J'' - (c^4/2)k'',  A_perp = H'/g: the K_Y part enters only through H (sympy: static Lagrangian at fixed Delta).
+  K_QY cross term: (c^4/8piG) K_QY dQ dY = (K_QY/(4 pi G c^2)) dXi (gbar . grad dXi) = -(1/8piG) div(gbar K_QY/c^2) dXi^2:
+  a background-gradient correction to M^2 (first order in background gradients), not a k-dependent term at leading WKB order.
+  [PASS] pole: at M^2 = (A-1)k^2 the numerator A k^2 - M^2 = k^2 > 0, denominator 0 (unbounded -omega^2 on one side)  
+  [PASS] M = 0: bracket A/(1-A) -> -infinity as A -> 1+ (unbounded rate)  -oo
+  [PASS] A < 0, M = 0: bracket A/(1-A) in (-1, 0): rate <= sqrt(4 pi G rho_tau), k-independent  
+  [PASS] A < 0, any M: bracket -> -1 for k << M (Jeans of the stiff sector) and A/(1-A) for k >> M  
+== TW1: Neon's non-variational M(Y) substitution ==
+  linearised mass part: first-derivative coefficient 4*Mf(Derivative(phi(r), r)**2)*phi(r)*Derivative(phi(r), r)*Subs(Derivative(Mf(_xi_1), _xi_1), _xi_1, Derivative(phi(r), r)**2)
+  [PASS] TW1 bites: non-variational operator has an odd first-derivative term with no eta'' partner (not self-adjoint)  
+  and its flux is J'(g) alone (no -(c^4/2) k' term): A_par = J'' >= 0 always, so it reports no convexity floor.
+== TW2: flipped convexity sign ==
+  [PASS] TW2 bites: k = 0 is convex and admissible but 0 >= a0^2 Phi(1) = 0.3069 a0^2 is false  
+== S-curve barrier ==
+  max_[0,g1] F >= (1/g1) int_0^g1 F = (H(g1) - H(0))/g1 = (J(g1) + h0)/g1 >= M_bg^2 phi^2/(2 g1) + J(g1)/g1.
+  Neon's barrier F(g_a) >= M_bg^2 phi^2/(2 g1) HOLDS (mean-value step), tighter by J(g1)/g1; free branch reached from the
+  captured branch only if g_N >= F_max, i.e. g_N g1 >= M_bg^2 phi^2/2 + J(g1).
+== Part B identity ==
+  [PASS] Part B: K(D) >= K'(q3)(D-q3) + M^2 (D-q3)^2 and with K'(q3) = 2 M^2 q3 this is M^2 (D^2 - q3^2)  
+ALL CHECKS PASS
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
