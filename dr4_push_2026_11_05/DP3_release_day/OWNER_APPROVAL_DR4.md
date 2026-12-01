@@ -17,6 +17,12 @@ GO G3 2026-12-01 owner "Yes, approve them": DP5 fetch_extract_dr4.py --release d
 GO G5 2026-12-01 owner "Yes, approve them": DP5 fetch_nss_dr4.py, the 6 Amendment 17 counted nss_* tables + all_source_flags non_single_star join, inlist transport of the sample ids; < 10 MB; anonymous; on or after 2026-12-02 06:00 EST
 GO G7 accepted_mb=2540 received_mb=3100 max_queries=58900 2026-12-01 owner "Yes, approve them": q1_cones_dr4.py neighbour-cone fetch (cut 13, Amendment 16(b) primary), dr4_all_source; central ~39,000 queries, ~1.7 GB accepted, ~47 h serial; caps 1.5x central as suggested; optional tables not searched (Q10); on or after 2026-12-02 06:00 EST
 
+Owner's words in chat, 2026-12-01: "Yes, approve them" (to: "approve G4 and G6 too?", with G4 and G6 described in that
+question, and that G7 then starts on the caps above without the G6 pre-brief being read to the owner first):
+
+GO G4 2026-12-01 owner "Yes, approve them": build_catalog.py --release dr4, stages A-F offline (~16 min), its own stage G fetches correlations (information only); small; anonymous; on or after 2026-12-02 06:00 EST
+GO G6 2026-12-01 owner "Yes, approve them": dry_run_driver.py --release dr4 --cut13 extract-builder --dump-candidates (stage-G correlation fetch, ~3,000 ids per 1,000 pairs), Q1 pre-brief and plan-only; small; anonymous; on or after 2026-12-02 06:00 EST. Owner accepted that G7 may start on its recorded caps without the pre-brief read first; the pre-brief is still written and reported.
+
 Decided earlier (2026-11-15b T3), not a new approval:
 
 SKIP G2 access stays anonymous, as rehearsed; no login hook
