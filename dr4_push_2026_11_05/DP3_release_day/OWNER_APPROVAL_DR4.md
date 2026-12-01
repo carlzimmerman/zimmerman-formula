@@ -35,4 +35,7 @@ GO G10 2026-12-01 owner "approve G8, G10, G11, G11S too": Amendment 18 seed swee
 GO G11 2026-12-01 owner "approve G8, G10, G11, G11S too": NSS-off rung (only if DP1 reads REPRODUCED), nss_off_rung.py --release dr4 --cut13 cones-literal --missing-cones extract-fallback --allow-network, then dp8_fallback_count.py; DR3 peak 4.25 GB; stage-G correlation fetch; anonymous; on or after 2026-12-02 06:00 EST
 GO G11S 2026-12-01 owner "approve G8, G10, G11, G11S too": seed-mean NSS-off sweep through DP8's dp8_seed_mean_release.py --release dr4 --cut13 cones-literal --fit-path pipeline --K 50 --rung-missing-cones extract-fallback --allow-network (only if G11 built the rung and DP8's q1_launcher_check is PASS); ~70-80 min offline, RSS 4-5 GB; delta correlation fetches; anonymous; on or after 2026-12-02 06:00 EST
 
-Not approved: G14 (CFG825's once-only --dr4 run) still needs its own yes.
+Owner's words in chat, 2026-12-01: "approve G14 too" (G14 described to the owner in the previous reply as the once-only
+scoring run on the DR4 catalogue that refuses a second run):
+
+GO G14 2026-12-01 owner "approve G14 too": THE ONCE-ONLY CFG825 RUN, python3 -B campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r.py --dr4 pairs_dr4.csv (registered catalogue, --declare-neutral non_single_star, D7 N5); writes cfg816_r_dr4_results.json and refuses a second run; any later change is a Departure; offline, seconds (B = 2,000); only after G8, O12 and the pair table are built; on or after 2026-12-02 06:00 EST
