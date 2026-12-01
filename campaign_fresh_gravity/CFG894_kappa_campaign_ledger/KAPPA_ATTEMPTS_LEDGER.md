@@ -17,9 +17,9 @@ mechanism in another file were merged into one; pure re-runs are marked `audit`.
 Rows marked `untracked` are files on disk that are not committed (31 sol61 Oct-14/15 directories, the p62/p63 scripts, the
 10-20 KAPPA_LOGIC Lean file, and the gated brute-force verdict, which `.gitignore` hides through its `*brute*` pattern).
 
-## Totals (856 rows)
+## Totals (857 rows)
 
-- **559 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
+- **560 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
 - **None derives κ = ½.**
 - **141 produced a number.** 60 produced one determinate value; 81 are menus of several values from
   admissible variants. Every other attempt ended in one of four ways:
@@ -146,7 +146,7 @@ fact.
 | HE Holographic / entropic (BH entropy, CKN seesaw, Verlinde, entanglement, Jacobson) | 43 | 9 | 15 | 19 | 0 | 0 |
 | VM Vacuum-energy matching (the a0 sector's vacuum = rho_DE; kernel tails, BIMOND/QUMOND) | 65 | 4 | 10 | 50 | 0 | 0 |
 | FN Field-theory normalisation of W(u) / action coefficients (four-form, spectral, heat kernel, a0-as-field) | 154 | 9 | 12 | 128 | 5 | 0 |
-| PS 16pi / 32pi / pi-counting and geometric structures (Gauss-Bonnet, SdS/Nariai, membranes, Tolman/Komar) | 66 | 9 | 17 | 39 | 0 | 0 |
+| PS 16pi / 32pi / pi-counting and geometric structures (Gauss-Bonnet, SdS/Nariai, membranes, Tolman/Komar) | 67 | 9 | 17 | 40 | 0 | 0 |
 | GB Graviton bath / mode counting | 15 | 2 | 3 | 10 | 0 | 0 |
 | TA Topological / index / anomaly | 24 | 1 | 0 | 23 | 0 | 0 |
 | QG Quantum-gravity programmes (asymptotic safety, DSSYK, RG improvement) | 29 | 6 | 1 | 22 | 0 | 0 |
@@ -572,6 +572,7 @@ Class key: `odd` determinate, a-and-H-only (kappa^2 in Q*pi^odd; cannot give 1/2
 | K854 | PEV1 | `closure_2026_12_01/PEV1_pi_even_coupling_reason/pev1.py` | non-geometric reason for a pi-even a0 coupling: unit convention (Q0), isotropy (Q1), pi-even mass measures (lattices, cube, closed 3-sphere, Euclidean 4-measures) x 4 readings graded by record / Omega_k / dimension / principle tests | {0.3536, 0.4204, 0.4387, 0.4502, 0.5} | menu | NO PI-EVEN REASON: unit relabelling shifts every pi-degree equally (CONVENTION); ISOTROPY FORCES PI-ODD; pi-even window menu 0.354/0.420/0.439/0.450/1/2 (1/2 three ways: sc lattice, cube = premise A, hemi-3-sphere); none passes (lattice dust K744, Omega_k = 0.082, posited 4-volume, no principle); premise A stays bare | c94b171065 |
 | K855 | CUB1 | `closure_2026_12_01/CUB1_cube_selection_principle/cub1.py` | principle selecting the cube of side l (premise A's pi-even measure): dimensional naturalness, coordinate cell, regular space-filling, minimal-area partition, cubic flat 3-torus, sup-norm metric, binary cube; then the cube's physical readings (true Newtonian field, self-consistent horizon) | - | free | NO PRINCIPLE SELECTS THE CUBE: unique selectors (tiling, sup-norm) break isotropy, binary cube is numerology, Kelvin/Weaire-Phelan beat the cube, cubic T3 of side l CMB-excluded (R_i/chi_rec 0.56 < 0.92); ONLY THE LITERAL FORMULA GIVES 1/2: true cube field 2.60/1.68/0.94, horizon readings 2/0.877/0.707 | 823e06bac9 |
 | K856 | ISO1 | `closure_2026_12_01/ISO1_isotropic_c2_over_2l/iso1.py` | isotropic principle for a0 = c^2/2l split as factor x length: 10 isotropic dynamical lengths of a uniform medium x 12 factors (uniform acceleration to c, Rindler, circular, GH/Unruh, mass-needing surface gravity/escape/photon sphere, mover-needing direction averages) | {0.2821, 0.2933, 0.3257, 0.4607, 0.5642} | menu | HALF ONLY: THE LENGTH IS NOT ISOTROPIC: 1/2 factor has an isotropic kinematic reading (uniform acceleration from rest to c over L); every isotropic dynamical length has lambda = rational x pi^(+-1); lambda = 1 only dimensionally (premise A) or per steradian (convention) | 230c10e51b |
+| K857 | STR1 | `closure_2026_12_01/STR1_per_steradian_reason/str1.py` | reason to count the vacuum source per steradian: physical solid-angle selectors (full sky, hemisphere, one-radian cap, disk-area cap, square-area cap, Platonic partitions, the sr unit, per square degree) graded by isotropy, unit independence, posit | - | free | NO STERADIAN REASON: 1 sr only from the unit itself (unit-dependent) or a square-area cap (anisotropic; 2D cube = premise A); isotropic unit-free selector is the full sky 4 pi (Gauss); no equal partition gives 1 sr (N = 4 pi); premise A's length reduces to a unit choice | 3c6df58e44 |
 
 ## GB: Graviton bath / mode counting
 
