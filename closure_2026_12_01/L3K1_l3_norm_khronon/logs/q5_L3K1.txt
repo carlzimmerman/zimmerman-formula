@@ -1,0 +1,102 @@
+KO2 form B (A3).  PD1's z = 0 share tables, transcribed
+  canonical: share 59.486 M_b; first node with a leftover log M_b 11.25  [3 s]
+  alt: share 59.503 M_b; first node with a leftover log M_b 11.50  [6 s]
+  [PASS] KA-B1 transcribed share tables equal pd1.json's z = 0 tables (share, R_ms, R_trunc, leftover) to 1e-6: max relative deviation 0.0e+00
+  [PASS] KA-B1b vectorised halo_of equals PD1's halo_of at 1,000 masses: max deviation 0.0e+00
+  pool 888,795; max log M_b of the pool 11.91  [7 s, peak 458 MB]
+  canonical: uncapped galaxies (log M_b <= 11.00) truncated at x_t 0.19606 (g_t 2.6015e-14 m/s^2; a0 / (s (s + 1)) 2.6015e-14); spread of x_t over uncapped nodes 1.3e-07; leftover from log M_b > 11.25
+  canonical: 30 form-B tables built  [13 s, peak 458 MB]
+  canonical: lenses beyond the universal truncation 3.55 % (with a leftover 0.00 %); pool 9.74 % (1.78 %)
+  alt: uncapped galaxies (log M_b <= 11.25) truncated at x_t 0.17840 (g_t 3.1421e-14 m/s^2; a0 / (s (s + 1)) 3.1421e-14); spread of x_t over uncapped nodes 1.2e-07; leftover from log M_b > 11.50
+  alt: 25 form-B tables built  [18 s, peak 469 MB]
+  alt: lenses beyond the universal truncation 0.00 % (with a leftover 0.00 %); pool 1.78 % (0.15 %)
+
+KA-B2 / KA-B3: form-B kernels
+  [18 s, peak 475 MB]
+  [PASS] KA-B2a truncation off: own form-B cells equal the law's own cells to 1e-6: max relative deviation 6.4e-16
+
+L3K1 plant L3K1: untruncated own-field phantom of the static mu on every lens and pool neighbour
+  [PASS] KA-K2a own-cell quadrature with the law equals the law's own cells to 1e-6: max relative deviation 5.8e-16
+  own cells done  [171 s, peak 855 MB]
+  edge xe = 400 l; smallest pool l = 0.3175 Mpc -> edge >= 127.0 Mpc
+  canonical: one scale-free table; centre point mc 47.97547; tail slope 3.0595e+02 offset -1.0000e+00  [172 s]
+  alt: one scale-free table; centre point mc 52.73804; tail slope 3.3633e+02 offset -1.0000e+00  [173 s]
+  [PASS] KA-N mu-plant kernels against direct quadrature (300 configurations per footing; RGK1's line): canonical: 0 outside, max 2.2e-05 of max; alt: 0 outside, max 9.2e-06 of max
+  [232 s, peak 855 MB]
+
+neighbour form-B sums (real positions minus the mean of the five shuffles)
+  lenses 1,200 / 181,477  [233 s, peak 855 MB]
+  lenses 37,200 / 181,477  [272 s, peak 855 MB]
+  lenses 73,200 / 181,477  [309 s, peak 855 MB]
+  lenses 109,200 / 181,477  [343 s, peak 855 MB]
+  lenses 145,200 / 181,477  [377 s, peak 855 MB]
+  lenses 181,200 / 181,477  [412 s, peak 855 MB]
+<repo>/closure_2026_12_01/L3K1_l3_norm_khronon/l3k1_ko2B.py:587: RuntimeWarning: divide by zero encountered in matmul
+  Nt, vt = N.sum(0), v.sum(0); M = T.T @ Nt @ T; b = T.T @ vt; sc = 1 / np.sqrt(np.diag(M))
+<repo>/closure_2026_12_01/L3K1_l3_norm_khronon/l3k1_ko2B.py:587: RuntimeWarning: overflow encountered in matmul
+  Nt, vt = N.sum(0), v.sum(0); M = T.T @ Nt @ T; b = T.T @ vt; sc = 1 / np.sqrt(np.diag(M))
+<repo>/closure_2026_12_01/L3K1_l3_norm_khronon/l3k1_ko2B.py:587: RuntimeWarning: invalid value encountered in matmul
+  Nt, vt = N.sum(0), v.sum(0); M = T.T @ Nt @ T; b = T.T @ vt; sc = 1 / np.sqrt(np.diag(M))
+<repo>/closure_2026_12_01/L3K1_l3_norm_khronon/l3k1_ko2B.py:590: RuntimeWarning: divide by zero encountered in matmul
+  Mp = T.T @ (Nt - N[p]) @ T; bp = T.T @ (vt - v[p]); al[p] = sc * np.linalg.solve(Mp * sc[:, None] * sc[None, :], bp * sc)
+<repo>/closure_2026_12_01/L3K1_l3_norm_khronon/l3k1_ko2B.py:590: RuntimeWarning: overflow encountered in matmul
+  Mp = T.T @ (Nt - N[p]) @ T; bp = T.T @ (vt - v[p]); al[p] = sc * np.linalg.solve(Mp * sc[:, None] * sc[None, :], bp * sc)
+<repo>/closure_2026_12_01/L3K1_l3_norm_khronon/l3k1_ko2B.py:590: RuntimeWarning: invalid value encountered in matmul
+  Mp = T.T @ (Nt - N[p]) @ T; bp = T.T @ (vt - v[p]); al[p] = sc * np.linalg.solve(Mp * sc[:, None] * sc[None, :], bp * sc)
+  canonical primary   noiseless                       : late R +1.001 +- 0.000 (classes late-low +1.00, late-high +1.00); early R +1.001 +- 0.000 (classes early-low +1.00, early-high +1.00)
+  canonical primary   with WX noise                   : late R +0.990 +- 0.149 (classes late-low +0.74, late-high +1.33); early R +1.015 +- 0.109 (classes early-low +1.19, early-high +0.91)
+  canonical primary   law everywhere, noiseless (KA-B4): late R +1.000 +- 0.000 (classes late-low +1.00, late-high +1.00); early R +1.000 +- 0.000 (classes early-low +1.00, early-high +1.00)
+  canonical primary   data (check against ko2.json)   : late R +0.277 +- 0.176 (classes late-low +0.51, late-high +0.09); early R +0.487 +- 0.050 (classes early-low +0.50, early-high +0.48)
+  canonical primary   data, M3 (D2)                   : late R +0.290 +- 0.213 (classes late-low +0.55, late-high +0.06); early R +0.522 +- 0.051 (classes early-low +0.55, early-high +0.50)
+  canonical secondary noiseless                       : late R +1.001 +- 0.000 (classes late-low +1.00, late-high +1.00); early R +1.001 +- 0.000 (classes early-low +1.00, early-high +1.00)
+  canonical secondary with WX noise                   : late R +0.700 +- 0.234 (classes late-low +0.65, late-high +0.77); early R +1.152 +- 0.177 (classes early-low +1.08, early-high +1.19)
+  canonical secondary law everywhere, noiseless (KA-B4): late R +1.000 +- 0.000 (classes late-low +1.00, late-high +1.00); early R +1.000 +- 0.000 (classes early-low +1.00, early-high +1.00)
+  canonical secondary data (check against ko2.json)   : late R +0.207 +- 0.274 (classes late-low +0.27, late-high +0.16); early R +0.263 +- 0.099 (classes early-low +0.37, early-high +0.18)
+  canonical secondary data, M3 (D2)                   : late R +0.331 +- 0.375 (classes late-low +0.32, late-high +0.34); early R +0.305 +- 0.097 (classes early-low +0.45, early-high +0.19)
+  canonical untied    noiseless                       : late R +1.000 +- 0.000 (classes late-low +1.00, late-high +1.00); early R +1.000 +- 0.000 (classes early-low +1.00, early-high +1.00)
+  canonical untied    with WX noise                   : late R +1.527 +- 0.209 (classes late-low +1.30, late-high +1.81); early R +0.897 +- 0.156 (classes early-low +1.09, early-high +0.78)
+  canonical untied    law everywhere, noiseless (KA-B4): late R +1.000 +- 0.000 (classes late-low +1.00, late-high +1.00); early R +1.000 +- 0.000 (classes early-low +1.00, early-high +1.00)
+  canonical untied    data (check against ko2.json)   : late R +1.071 +- 0.193 (classes late-low +1.61, late-high +0.54); early R +0.739 +- 0.103 (classes early-low +0.81, early-high +0.69)
+  canonical untied    data, M3 (D2)                   : late R +1.114 +- 0.184 (classes late-low +1.55, late-high +0.66); early R +0.746 +- 0.099 (classes early-low +0.82, early-high +0.69)
+  [PASS] KA-B5 the rebuilt normal matrix reproduces ko2.json's data readings (canonical): max |difference| 0.0e+00
+  D1 canonical: cross-shear fit, largest pull giant ext +3.11; |pull| > 2: 2, > 3: 1 of 15
+  D2 canonical M3 on primary  : R(late) +0.277 -> +0.290; change +0.013 +- 0.075 (+0.17 sigma) -> does not bite
+  D2 canonical M3 on secondary: R(late) +0.207 -> +0.331; change +0.123 +- 0.150 (+0.82 sigma) -> does not bite
+  D2 canonical M3 on untied   : R(late) +1.071 -> +1.114; change +0.044 +- 0.052 (+0.83 sigma) -> does not bite
+<repo>/closure_2026_12_01/L3K1_l3_norm_khronon/l3k1_ko2B.py:652: RuntimeWarning: divide by zero encountered in matmul
+  Io, In, Ic = float(to @ Nt @ to), float(tn @ Nt @ tn), float(2 * to @ Nt @ tn); It = Io + In + Ic
+<repo>/closure_2026_12_01/L3K1_l3_norm_khronon/l3k1_ko2B.py:652: RuntimeWarning: overflow encountered in matmul
+  Io, In, Ic = float(to @ Nt @ to), float(tn @ Nt @ tn), float(2 * to @ Nt @ tn); It = Io + In + Ic
+<repo>/closure_2026_12_01/L3K1_l3_norm_khronon/l3k1_ko2B.py:652: RuntimeWarning: invalid value encountered in matmul
+  Io, In, Ic = float(to @ Nt @ to), float(tn @ Nt @ tn), float(2 * to @ Nt @ tn); It = Io + In + Ic
+  D3 canonical ext information shares (own / neighbours / cross): late-low 0.16/0.84/+0.00; late-high 0.35/0.64/+0.01; early-low 0.13/0.84/+0.03; early-high 0.23/0.72/+0.05; giant 0.00/1.00/+0.00
+  [PASS] KA-B4 the law planted everywhere is recovered at R = 1 (canonical): max |R - 1| 5.6e-16
+  alt       primary   noiseless                       : late R +1.001 +- 0.000 (classes late-low +1.00, late-high +1.00); early R +1.001 +- 0.000 (classes early-low +1.00, early-high +1.00)
+  alt       primary   with WX noise                   : late R +0.991 +- 0.137 (classes late-low +0.76, late-high +1.30); early R +1.014 +- 0.099 (classes early-low +1.17, early-high +0.92)
+  alt       primary   law everywhere, noiseless (KA-B4): late R +1.000 +- 0.000 (classes late-low +1.00, late-high +1.00); early R +1.000 +- 0.000 (classes early-low +1.00, early-high +1.00)
+  alt       primary   data (check against ko2.json)   : late R +0.277 +- 0.176 (classes late-low +0.51, late-high +0.09); early R +0.487 +- 0.050 (classes early-low +0.50, early-high +0.48)
+  alt       primary   data, M3 (D2)                   : late R +0.290 +- 0.213 (classes late-low +0.55, late-high +0.06); early R +0.522 +- 0.051 (classes early-low +0.55, early-high +0.50)
+  alt       secondary noiseless                       : late R +1.001 +- 0.000 (classes late-low +1.00, late-high +1.00); early R +1.001 +- 0.000 (classes early-low +1.00, early-high +1.00)
+  alt       secondary with WX noise                   : late R +0.726 +- 0.214 (classes late-low +0.67, late-high +0.80); early R +1.139 +- 0.161 (classes early-low +1.07, early-high +1.18)
+  alt       secondary law everywhere, noiseless (KA-B4): late R +1.000 +- 0.000 (classes late-low +1.00, late-high +1.00); early R +1.000 +- 0.000 (classes early-low +1.00, early-high +1.00)
+  alt       secondary data (check against ko2.json)   : late R +0.207 +- 0.274 (classes late-low +0.27, late-high +0.16); early R +0.263 +- 0.099 (classes early-low +0.37, early-high +0.18)
+  alt       secondary data, M3 (D2)                   : late R +0.331 +- 0.375 (classes late-low +0.32, late-high +0.34); early R +0.305 +- 0.097 (classes early-low +0.45, early-high +0.19)
+  alt       untied    noiseless                       : late R +1.000 +- 0.000 (classes late-low +1.00, late-high +1.00); early R +1.000 +- 0.000 (classes early-low +1.00, early-high +1.00)
+  alt       untied    with WX noise                   : late R +1.484 +- 0.191 (classes late-low +1.28, late-high +1.73); early R +0.905 +- 0.142 (classes early-low +1.08, early-high +0.79)
+  alt       untied    law everywhere, noiseless (KA-B4): late R +1.000 +- 0.000 (classes late-low +1.00, late-high +1.00); early R +1.000 +- 0.000 (classes early-low +1.00, early-high +1.00)
+  alt       untied    data (check against ko2.json)   : late R +1.071 +- 0.193 (classes late-low +1.61, late-high +0.54); early R +0.739 +- 0.103 (classes early-low +0.81, early-high +0.69)
+  alt       untied    data, M3 (D2)                   : late R +1.114 +- 0.184 (classes late-low +1.55, late-high +0.66); early R +0.746 +- 0.099 (classes early-low +0.82, early-high +0.69)
+  [PASS] KA-B5 the rebuilt normal matrix reproduces ko2.json's data readings (alt): max |difference| 2.2e-16
+  D1 alt: cross-shear fit, largest pull giant ext +3.11; |pull| > 2: 2, > 3: 1 of 15
+  D2 alt M3 on primary  : R(late) +0.277 -> +0.290; change +0.013 +- 0.075 (+0.17 sigma) -> does not bite
+  D2 alt M3 on secondary: R(late) +0.207 -> +0.331; change +0.123 +- 0.150 (+0.82 sigma) -> does not bite
+  D2 alt M3 on untied   : R(late) +1.071 -> +1.114; change +0.044 +- 0.052 (+0.83 sigma) -> does not bite
+  D3 alt ext information shares (own / neighbours / cross): late-low 0.16/0.84/+0.00; late-high 0.35/0.64/+0.01; early-low 0.13/0.84/+0.03; early-high 0.23/0.72/+0.05; giant 0.00/1.00/+0.00
+  [PASS] KA-B4 the law planted everywhere is recovered at R = 1 (alt): max |R - 1| 1.6e-15
+
+checks: 9 of 9 pass;  runtime 422 s, peak 855 MB
+kappa = 1/2 FITTED; not theory closed. Adopts nothing.
+Compute: wall 422 s, CPU 411 s, peak 855 MB.
+real 422.65
+user 339.21
+sys 72.53
