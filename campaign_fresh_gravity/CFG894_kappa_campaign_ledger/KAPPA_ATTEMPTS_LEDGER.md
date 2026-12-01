@@ -17,11 +17,11 @@ mechanism in another file were merged into one; pure re-runs are marked `audit`.
 Rows marked `untracked` are files on disk that are not committed (31 sol61 Oct-14/15 directories, the p62/p63 scripts, the
 10-20 KAPPA_LOGIC Lean file, and the gated brute-force verdict, which `.gitignore` hides through its `*brute*` pattern).
 
-## Totals (853 rows)
+## Totals (854 rows)
 
-- **556 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
+- **557 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
 - **None derives κ = ½.**
-- **139 produced a number.** 60 produced one determinate value; 79 are menus of several values from
+- **140 produced a number.** 60 produced one determinate value; 80 are menus of several values from
   admissible variants. Every other attempt ended in one of four ways:
   - a condition equal to the target,
   - a free ratio, or a trade for a new constant,
@@ -146,7 +146,7 @@ fact.
 | HE Holographic / entropic (BH entropy, CKN seesaw, Verlinde, entanglement, Jacobson) | 43 | 9 | 15 | 19 | 0 | 0 |
 | VM Vacuum-energy matching (the a0 sector's vacuum = rho_DE; kernel tails, BIMOND/QUMOND) | 65 | 4 | 10 | 50 | 0 | 0 |
 | FN Field-theory normalisation of W(u) / action coefficients (four-form, spectral, heat kernel, a0-as-field) | 154 | 9 | 12 | 128 | 5 | 0 |
-| PS 16pi / 32pi / pi-counting and geometric structures (Gauss-Bonnet, SdS/Nariai, membranes, Tolman/Komar) | 63 | 9 | 15 | 38 | 0 | 0 |
+| PS 16pi / 32pi / pi-counting and geometric structures (Gauss-Bonnet, SdS/Nariai, membranes, Tolman/Komar) | 64 | 9 | 16 | 38 | 0 | 0 |
 | GB Graviton bath / mode counting | 15 | 2 | 3 | 10 | 0 | 0 |
 | TA Topological / index / anomaly | 24 | 1 | 0 | 23 | 0 | 0 |
 | QG Quantum-gravity programmes (asymptotic safety, DSSYK, RG improvement) | 29 | 6 | 1 | 22 | 0 | 0 |
@@ -569,6 +569,7 @@ Class key: `odd` determinate, a-and-H-only (kappa^2 in Q*pi^odd; cannot give 1/2
 | K850 | SGL1 | `closure_2026_11_30/SGL1_surface_gravity_at_L/sgl1.py` | horizon engine for D4F1's last premise: every horizon rho sources in GR at D = 4 (dS, Hayward-Kodama FRW w grid, ball at r_s, SdS M free both normalisations, Nariai, Einstein static, Rindler) + non-horizon readings of c^2/2L | {0.5, 1, 2} | menu | NO RHO-SOURCED HORIZON GIVES 1/2: all at <= 0.345 L, kappa^2 in Q pi (1/2 needs pi rational); SdS 1/2 only TUNED (0.98695 / 0.98298 M_N, f-norm); posit 7.52 M_Nariai; PREMISE EQUIVALENCE TRUE: horizon at L needs 3 rho/8pi = premise A; non-horizon readings MENU {1/2, 1, 2} | 06b4a1a125 |
 | K851 | PID1 | `closure_2026_12_01/PID1_premise_A_pi_degree/pid1.py` | pi-degree engine for premise A: 84 GR + rho constructions (FRW curvature invariants on a w grid, Gauss 4 pi G rho V/A over regions and lengths, Poisson rate, SGL1 horizons) each graded kappa^n = algebraic x pi^j | - | free | PREMISE A NOT REACHABLE FROM GR + RHO: every construction pi-odd (j = 1 or 3), none j = 0, no exact 1/2; Gauss at the premise length still j = 1; only a chosen Green's 1/(4 pi) or Gaussian units cancel pi; portal = TRADE | 02de7597cd |
 | K853 | ELM1 | `closure_2026_12_01/ELM1_elimination_to_kappa/elm1.py` | process of elimination over KPE1's grammar at D = 4 with eliminators D = 4, one coupling, pi-parity (PID1/QLR1), premise A or Poisson, measured window per footing | {0.3257, 0.4178, 0.4607, 0.5642} | menu | 1/2 ELIMINATED ON PROVEN PREMISES: data-free proven stack leaves 25 values, no 1/2; + window leaves {0.326, 0.418, 0.461, 0.564}; premise A + window leaves {1/2} alone; one binary premise (pi-even vs pi-odd coupling) decides | c46f27d77f |
+| K854 | PEV1 | `closure_2026_12_01/PEV1_pi_even_coupling_reason/pev1.py` | non-geometric reason for a pi-even a0 coupling: unit convention (Q0), isotropy (Q1), pi-even mass measures (lattices, cube, closed 3-sphere, Euclidean 4-measures) x 4 readings graded by record / Omega_k / dimension / principle tests | {0.3536, 0.4204, 0.4387, 0.4502, 0.5} | menu | NO PI-EVEN REASON: unit relabelling shifts every pi-degree equally (CONVENTION); ISOTROPY FORCES PI-ODD; pi-even window menu 0.354/0.420/0.439/0.450/1/2 (1/2 three ways: sc lattice, cube = premise A, hemi-3-sphere); none passes (lattice dust K744, Omega_k = 0.082, posited 4-volume, no principle); premise A stays bare | c94b171065 |
 
 ## GB: Graviton bath / mode counting
 
