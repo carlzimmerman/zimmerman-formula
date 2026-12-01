@@ -1,6 +1,6 @@
 # KYN1 RESULT: Neon's acceleration-keyed stiffness K(Q, Y). LOCAL ACCELERATION SELECTOR CLOSED, both footings
 
-Criteria: CRITERIA.md, frozen and committed alone (05abc5cf53, SHA-256 in CRITERIA_SHA256.txt) before any script or
+Criteria: CRITERIA.md, frozen and committed alone (7acb0516c1 on origin; local id 05abc5cf53, the criteria were cherry-picked onto origin/main; SHA-256 in CRITERIA_SHA256.txt) before any script or
 number. No amendments. TEST lane (owner: "Yes, swing it"). kappa = 1/2 and 5.41 FITTED. Footings canonical
 (a0 9.3603e-11) and alt (1.1312e-10 m/s^2), never pooled. Rule 6 stays ADOPTED. Adopts nothing. Cold dark energy is a
 gravitating field component, never a particle. The claim is Neon's (an outside model); every step was re-derived.
