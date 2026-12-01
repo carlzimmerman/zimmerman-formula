@@ -17,11 +17,11 @@ mechanism in another file were merged into one; pure re-runs are marked `audit`.
 Rows marked `untracked` are files on disk that are not committed (31 sol61 Oct-14/15 directories, the p62/p63 scripts, the
 10-20 KAPPA_LOGIC Lean file, and the gated brute-force verdict, which `.gitignore` hides through its `*brute*` pattern).
 
-## Totals (851 rows)
+## Totals (852 rows)
 
-- **554 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
+- **555 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
 - **None derives κ = ½.**
-- **137 produced a number.** 60 produced one determinate value; 77 are menus of several values from
+- **138 produced a number.** 60 produced one determinate value; 78 are menus of several values from
   admissible variants. Every other attempt ended in one of four ways:
   - a condition equal to the target,
   - a free ratio, or a trade for a new constant,
@@ -143,7 +143,7 @@ fact.
 | family | rows | determinate | menu | no number | pending | observational |
 |---|---|---|---|---|---|---|
 | HT Horizon / thermodynamic (Unruh, Gibbons-Hawking, KMS, surface gravity) | 56 | 13 | 14 | 29 | 0 | 0 |
-| HE Holographic / entropic (BH entropy, CKN seesaw, Verlinde, entanglement, Jacobson) | 42 | 9 | 14 | 19 | 0 | 0 |
+| HE Holographic / entropic (BH entropy, CKN seesaw, Verlinde, entanglement, Jacobson) | 43 | 9 | 15 | 19 | 0 | 0 |
 | VM Vacuum-energy matching (the a0 sector's vacuum = rho_DE; kernel tails, BIMOND/QUMOND) | 65 | 4 | 10 | 50 | 0 | 0 |
 | FN Field-theory normalisation of W(u) / action coefficients (four-form, spectral, heat kernel, a0-as-field) | 154 | 9 | 12 | 128 | 5 | 0 |
 | PS 16pi / 32pi / pi-counting and geometric structures (Gauss-Bonnet, SdS/Nariai, membranes, Tolman/Komar) | 62 | 9 | 14 | 38 | 0 | 0 |
@@ -267,6 +267,7 @@ Class key: `odd` determinate, a-and-H-only (kappa^2 in Q*pi^odd; cannot give 1/2
 | K559 | route3 | `qwen_claude_field_theory/closure_2026/route3_entropic_gravity_2026.py` | Verlinde entropic on H_Lambda | 0.482 | odd | DATA-LEVEL landing; not a derivation | e18afc17f |
 | K561 | route4 | `qwen_claude_field_theory/closure_2026/route4_kappa_derivability_2026.py` | Verlinde 1/6 in framework variables | {0.482, 0.583} | menu | MENU: within 3.3% on alt only | 16015fc0d |
 | K738 | W4-19/L1 | `why_4_puzzle/W4_19_literature_addendum` | Zhao 2008 (0802.1775): DE/DM switch where rho c^2 ~ a0^2/8piG (Newtonian field energy at a0), read as equality | 5.013 | any | MISS: kappa^2 = 8pi; misses 4a0^2/G by exactly 32pi | 726716bac |
+| K852 | QLR1 | `closure_2026_12_01/QLR1_quantum_loop_route/qlr1.py` | quantum loop route: dimensional theorem (one group Pi = hbar G^2 rho/c^5, loops ~ Pi^L) + the one escape, entropy counts ~ 1/Pi, over Coleman-Weinberg / cutoff / thermal vacua x 3 counts x 4 mass-acceleration links | {6.406, 3.203, 1.020, 40.25, 4.530, 2.265, 0.721, 28.46, 1.687, 0.844, 0.269, 10.60} | menu | LOOPS DECOUPLE; PI-ODD SURVIVES: 12 hbar-free values all kappa^2 = alg x pi^odd, none 1/2; vacuum ~ m^4 sends 1/(16 pi^2) into kappa^2 as 1/(4 pi) in any D | 476b09d7aa |
 
 ## VM: Vacuum-energy matching (the a0 sector's vacuum = rho_DE; kernel tails, BIMOND/QUMOND)
 
