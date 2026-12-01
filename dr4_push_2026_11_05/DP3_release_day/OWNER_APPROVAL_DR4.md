@@ -10,6 +10,13 @@ before the words were given:
 GO G1 2026-12-01 owner "GO G1": save ESA's published Gaia DR4 data model (URL, UTC, sha256) into release_2026_12_02/datamodel/; one page / PDF, a few MB; anonymous; on or after the archive opening 2026-12-02 06:00 EST
 GO SPM1 2026-12-01 owner "GO SPM1": spm1_fetch_pm.py --release dr4; tables gaiadr4.dr3_neighbourhood, gaiadr4.gaia_source, gaiadr4.all_source_astrometry (fallback only); 120,309 identifiers; ~241 + ~241 sync queries of 500 ids; ~120,000 rows, < 20 MB; anonymous; on or after 2026-12-02 06:00 EST
 
+Owner's words in chat, 2026-12-01 ~10:50 EST: "Yes, approve them" (to: "approve G3, G5 and G7 tonight as well", with the
+sizes and the suggested G7 caps stated in that question):
+
+GO G3 2026-12-01 owner "Yes, approve them": DP5 fetch_extract_dr4.py --release dr4, 12 sky chunks + Sigma_18 map from gaiadr4.gaia_source (frozen WHERE); ~7 M rows, ~620 MB, ~2.8 h; anonymous async; on or after 2026-12-02 06:00 EST
+GO G5 2026-12-01 owner "Yes, approve them": DP5 fetch_nss_dr4.py, the 6 Amendment 17 counted nss_* tables + all_source_flags non_single_star join, inlist transport of the sample ids; < 10 MB; anonymous; on or after 2026-12-02 06:00 EST
+GO G7 accepted_mb=2540 received_mb=3100 max_queries=58900 2026-12-01 owner "Yes, approve them": q1_cones_dr4.py neighbour-cone fetch (cut 13, Amendment 16(b) primary), dr4_all_source; central ~39,000 queries, ~1.7 GB accepted, ~47 h serial; caps 1.5x central as suggested; optional tables not searched (Q10); on or after 2026-12-02 06:00 EST
+
 Decided earlier (2026-11-15b T3), not a new approval:
 
 SKIP G2 access stays anonymous, as rehearsed; no login hook
