@@ -5,7 +5,7 @@ they produce fails the Saturn bound and Cassini Q2 on both footings, and SPARC o
 H(z) fails HZN1's G2 (FRAGILE). The bare term is strongly coupled on FRW. Only alpha1 / alpha2 pass, and that pass is
 PROVISIONAL.
 
-The criteria were frozen before any script and committed alone (934f0598a1, sha256 in CRITERIA_SHA256.txt).
+The criteria were frozen before any script and committed alone (d14710aa5d, sha256 in CRITERIA_SHA256.txt).
 AMENDMENTS.md holds A1, A2 (script fixes before any graded number), D1 and D2. The owner said "swing it". TEST lane.
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing. Cold dark energy is a
 gravitating field component, never a particle.

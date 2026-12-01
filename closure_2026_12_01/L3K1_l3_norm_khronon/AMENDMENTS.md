@@ -1,4 +1,4 @@
-# L3K1 AMENDMENTS and departures (criteria 934f0598a1)
+# L3K1 AMENDMENTS and departures (criteria d14710aa5d)
 
 No graded line, word rule or input was changed after the criteria were frozen. Everything below is either a script-level
 fix or a departure that the record should know about.

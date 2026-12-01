@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L3K1 Q4: Solar System gates of the L3K1 interpolation, per footing (never pooled). Criteria: CRITERIA.md (934f0598a1).
+"""L3K1 Q4: Solar System gates of the L3K1 interpolation, per footing (never pooled). Criteria: CRITERIA.md (d14710aa5d).
 (a) Saturn radial delta g = g_N (1/mu - 1) at x(y) (exact mu; Earth and Mars reported); twins T1 (Neon's monomial) and T2
     (simple-mu) must bite.
 (b) Cassini Q2 with E2's Route A axisymmetric AQUAL solver (doors_push_2026_10_22/E2_field_equation/aqual_axi.py, imported

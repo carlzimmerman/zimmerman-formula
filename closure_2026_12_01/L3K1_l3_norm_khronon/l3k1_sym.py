@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L3K1 Q1 (algebra) and Q6 (bare FRW linear limit), sympy. Criteria: CRITERIA.md (frozen, 934f0598a1).
+"""L3K1 Q1 (algebra) and Q6 (bare FRW linear limit), sympy. Criteria: CRITERIA.md (frozen, d14710aa5d).
 Units c = 1; the overall c^4/(16 pi G) is dropped where it multiplies every term. Mostly-plus signature.
 Static weak field: ds^2 = -(1 + 2 Phi) dt^2 + (1 - 2 Psi) dx^2, khronon phi = t + pi(x): to leading order u_i = d_i pi,
 theta = lap(pi), a_i = d_i Phi (corrections O(d pi d d pi) are reported as a size estimate, C1 note).

@@ -2,7 +2,7 @@
 """L3K1 Q2: SPARC rms of the L3K1 interpolation (AQUAL mu = x / w^(2/3), applied algebraically: x mu(x) = g_N/a0) with the
 record's PD1 statistic exactly as HZN2 used it. The loader, the pre-tabulated exact-field term and sparc() are COPIED
 unchanged from closure_2026_11_30/HZN2_covariant_eg_perturbations/hzn2_sparc.py (lines 22-44). a0 is the footing value;
-nothing is fitted except the per-galaxy mass-to-light grid the statistic profiles. Criteria: CRITERIA.md (934f0598a1).
+nothing is fitted except the per-galaxy mass-to-light grid the statistic profiles. Criteria: CRITERIA.md (d14710aa5d).
 Known answers KA1; twins T1 (Neon's monomial, reported) and T2 (simple-mu swapped in).
   python3 -I -B l3k1_sparc.py -> l3k1_sparc.json / .out
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing."""

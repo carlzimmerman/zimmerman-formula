@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """L3K1 Q3: a0(z) proportional to H(z) (C10, theta_cosmic = 3H/c) through HZN1's G2 harness: CSA1's MUSE weights and the
 weighted ln-slope, copied from closure_2026_11_30/HZN1_horizon_mechanisms_triage/hzn1.py (lines 9-13, 23, 36-43).
-Footing independent (a0 proportional to H; the constant drops out of the slope). Criteria: CRITERIA.md (934f0598a1).
+Footing independent (a0 proportional to H; the constant drops out of the slope). Criteria: CRITERIA.md (d14710aa5d).
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing."""
 import os, json, sys
 import numpy as np
