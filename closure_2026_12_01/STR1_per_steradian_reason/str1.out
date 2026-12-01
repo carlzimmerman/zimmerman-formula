@@ -1,0 +1,31 @@
+STR1 selectors: lambda (solid angle in sr, or axial pi sin^2 alpha)
+  O1     full sky (Gauss)                     lambda =  12.566371  j =    1  PASS
+  O2m    hemisphere, magnitude                lambda =   6.283185  j =    1  fails U1
+  O2a    hemisphere, axial                    lambda =   3.141593  j =    1  fails U1
+  O3m    one-radian cap, magnitude            lambda =   2.888366  j = None  fails U1
+  O3a    one-radian cap, axial                lambda =   2.224478  j = None  fails U1
+  O4m    disk-area cap (pi L^2), magnitude    lambda =   3.141593  j =    1  fails U1
+  O4a    disk-area cap, axial                 lambda =   2.356194  j =    1  fails U1
+  O5m    square-area cap (L^2), magnitude     lambda =   1.000000  j =    0  fails U1+U3
+  O5a    square-area cap, axial               lambda =   0.920423  j = None  fails U1+U3
+  O7     per steradian (the unit)             lambda =   1.000000  j =    0  fails U2
+  O8     per square degree (control)          lambda =   0.000305  j =    2  fails U2
+  O6_4   Platonic partition N = 4             lambda =   3.141593  j =    1  fails U1
+  O6_6   Platonic partition N = 6             lambda =   2.094395  j =    1  fails U1
+  O6_8   Platonic partition N = 8             lambda =   1.570796  j =    1  fails U1
+  O6_12  Platonic partition N = 12            lambda =   1.047198  j =    1  fails U1
+  O6_20  Platonic partition N = 20            lambda =   0.628319  j =    1  fails U1
+
+Discrete check: equal partitions with exactly 1 sr per cell: N in [] (needs N = 4 pi)
+
+lambda = 1 rows: O5m square-area cap (L^2), magnitude (fails U1+U3); O7 per steradian (the unit) (fails U2)
+Passing rows' kappa (f in 1/2, 1, 2 pi, 1/(2 pi)):
+  O1   f = 1/2       kappa = 1.7725  kappa^2 j = 1  can2s -  alt2s -
+  O1   f = 1         kappa = 3.5449  kappa^2 j = 1  can2s -  alt2s -
+  O1   f = 2 pi      kappa = 22.2733  kappa^2 j = 3  can2s -  alt2s -
+  O1   f = 1/(2 pi)  kappa = 0.5642  kappa^2 j = -1  can2s in  alt2s -
+Exact 1/2 anywhere (with its failed tests): O5m x f 1/2 (U1+U3); O7 x f 1/2 (U2)
+
+WORD: NO STERADIAN REASON
+
+Known answers: KA1 PASS, KA2 PASS, KA3 PASS, KA4 PASS, KA5 PASS
