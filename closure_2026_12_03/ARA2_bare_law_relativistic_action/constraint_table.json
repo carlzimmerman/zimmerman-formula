@@ -1,0 +1,107 @@
+[
+ {
+  "row": "W",
+  "constraint": "Wide binaries (registered band, fit lines of 2 December 2026)",
+  "word": "NOT EVALUATED",
+  "number": "By rule: the fit has no registered label. Prediction = Arm A's band (1.1614--1.1814 canonical, 1.1917--1.2267 alt), by limit (b). Fit: 1.1375 $\\pm$ 0.0475 (-0.50 / -0.92 $\\sigma_{\\rm fit}$ to floor / top); alt 1.1575 $\\pm$ 0.0487 (-0.70 / -1.42). Statistical error only.",
+  "source": "pipeline fit lines (release folder, commit f099fe2f8c)"
+ },
+ {
+  "row": "S1",
+  "constraint": "PPN $\\gamma$, $\\beta$ (Solar System)",
+  "word": "PASSES",
+  "number": "$\\Phi=\\Psi$ exactly in the static limit ($\\gamma=1$); departure from GR at 1\\,AU $10^{-3457}$ (canonical), $10^{-3145}$ (alt).",
+  "source": "ara2\\_derive.py S2, G1"
+ },
+ {
+  "row": "S2",
+  "constraint": "Planetary anomalous acceleration",
+  "word": "PASSES",
+  "number": "$\\delta g/g = 10^{-2269}$ at Mars, $10^{-361}$ at Saturn (canonical; alt $10^{-328}$ at Saturn); bounds $1.4\\times10^{-15}$ / $7.0\\times10^{-15}$ m\\,s$^{-2}$.",
+  "source": "ara2\\_derive.py G1"
+ },
+ {
+  "row": "S3",
+  "constraint": "External-field quadrupole $Q_2$ (Cassini, ephemerides)",
+  "word": "FAILS",
+  "number": "At the prereg's primary field $1.778\\times10^{-10}$: $|Q_2| = 3.19\\times10^{-26}$ s$^{-2}$ = 6.13$\\times$ the Park 2026 2$\\sigma$ ceiling, 3.54$\\times$ Hees 2014 (canonical); $3.58\\times10^{-26}$ = 6.89$\\times$ / 3.98$\\times$ (alt). Record's solver: 6.18$\\times$ / 6.96$\\times$.",
+  "source": "q2\\_aqual\\_new.py; ara2\\_verify\\_si.py V6"
+ },
+ {
+  "row": "S4",
+  "constraint": "PPN $\\alpha_1$, $\\alpha_2$",
+  "word": "NOT EVALUATED",
+  "number": "Not computed for this $J$. Khronon theories with $\\beta=\\lambda=0$ have $(\\beta+\\lambda)$ in a denominator of $\\alpha_2$ (Bonetti \\& Barausse 2015).",
+  "source": "ARA1 look-up L2"
+ },
+ {
+  "row": "M",
+  "constraint": "Milky Way curve measured on Gaia DR4",
+  "word": "NOT EVALUATED",
+  "number": "The registered scorers (MWB1, LFL1) run form B's sealed curves and take no law as input; a new curve would need a code change, which the criteria forbid.",
+  "source": "lfl1\\_score.py header; criteria row M"
+ },
+ {
+  "row": "R",
+  "constraint": "Rotation curves, radial acceleration relation",
+  "word": "NOT EVALUATED",
+  "number": "No committed, labelled SPARC score for this kernel at the framework's $a_0$ on both footings. Nearest: with $a_0$ profiled it beats every Cassini-safe kernel; as modified gravity, SPARC discs prefer the algebraic relation to its disc field.",
+  "source": "STANDING.md lines 386, 388"
+ },
+ {
+  "row": "L1",
+  "constraint": "Lensing: light and matter see one potential",
+  "word": "PASSES",
+  "number": "$\\Phi=\\Psi$ derived from the action.",
+  "source": "ara2\\_derive.py S2"
+ },
+ {
+  "row": "L2",
+  "constraint": "Galaxy--galaxy lensing data",
+  "word": "NOT EVALUATED",
+  "number": "Scored in the record only for other kernels.",
+  "source": "ARA1 table A"
+ },
+ {
+  "row": "G",
+  "constraint": "Gravitational-wave speed",
+  "word": "PASSES",
+  "number": "$c_T=c$ in the principal part on every background; exactly GR on FRW and Minkowski; the algebraic term shifts 100\\,Hz waves by $\\le 3.6\\times10^{-41}$.",
+  "source": "ara2\\_derive.py T1--T3"
+ },
+ {
+  "row": "H1",
+  "constraint": "No ghost",
+  "word": "PASSES",
+  "number": "The clock field has no time-derivative term ($\\beta=\\lambda=0$): no wrong-sign kinetic term.",
+  "source": "ara2\\_derive.py H2"
+ },
+ {
+  "row": "H2",
+  "constraint": "No gradient instability",
+  "word": "PASSES",
+  "number": "The static operator is elliptic at every non-zero field: $d(x\\mu)/dx>0$; degenerate only at exactly zero field, as in every AQUAL theory.",
+  "source": "ara2\\_derive.py K2, H1"
+ },
+ {
+  "row": "H3",
+  "constraint": "Causality (instantaneous modes)",
+  "word": "FAILS",
+  "number": "The clock's constraint is elliptic, so it acts instantaneously in the clock's frame: strict light-cone causality fails. Its size is not computed.",
+  "source": "structure of the action; record v3: same property"
+ },
+ {
+  "row": "C",
+  "constraint": "Clusters",
+  "word": "FAILS",
+  "number": "The kernel leaves 1.65--2.0$\\times$ the baryons missing at $R_{500}$ on X-COP.",
+  "source": "STANDING.md line 355"
+ },
+ {
+  "row": "B",
+  "constraint": "CMB era",
+  "word": "FAILS",
+  "number": "No cold component: the CMB needs one of 5.41 times the baryons; baryons alone are excluded.",
+  "source": "FINAL\\_THEORY line 53; STANDING.md line 343"
+ }
+]
