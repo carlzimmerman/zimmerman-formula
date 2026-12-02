@@ -43,3 +43,25 @@
     by neither an acceleration-keyed law nor a fixed screen, and is what a noise or contamination systematic would give
     (lead lane DR4NZ1 running). **The size of the excess to be explained is UNCERTAIN downward; no screen is tuned to
     the current bins.**
+- 2026-12-02 about 21:55 UTC. **THE REGISTERED WIDE-BINARY LABEL EXISTS: UNDECIDED on both footings**
+  (`dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out`, commit 8dd8f50f84, sha256
+  1e8b20a5e18fb6d2...; the R statistic is not yet supplied).
+  - Canonical: gamma-hat 1.1375; sigma_fit 0.0475; sigma_sys(b) 0.0412; total 0.0629. Distances +2.19 from Newton and
+    +0.38 to Arm A's floor. Robustness (a), (e) and (g2) all UNDECIDED.
+  - Alt: 1.1575; 0.0487; 0.0300; 0.0572. Distances +2.75 and +0.60. Robustness (e) SCREENED_EXCLUDED, (a) and (g2)
+    UNDECIDED.
+  - Neither the screened form nor the bare law is excluded.
+  - **Gate G15 for every family therefore reads NOT DECIDED (UNDECIDED).** It is not a pass, so no family can pass
+    every gate tonight and the name of decision 2026-12-02m cannot be earned while this label stands.
+- 2026-12-02 about 21:55 UTC. **Family A (isotropic external-field response): DEAD at G2** (the lead's lane
+  `closure_2026_12_03/ARA3_isotropic_external_field/RESULT.md`, pushed; first line re-read here).
+  - G1 passes: Q2 is about 1e-3 of the bound with a smoothing length >= 0.3 pc.
+  - gamma_v through the frozen estimator is 1.23-1.33, above Arm A's band on both footings.
+  - Post hoc, its bin shape is disfavoured (chi2 62.7 / 111.9).
+  - Kept as a tool: a Lagrangian that removes Q2.
+- 2026-12-02 about 21:55 UTC. **Family S at a post hoc shorter length: DEAD at G3 (planets) and G6 (outer globular
+  clusters)** (the lead's lane `closure_2026_12_03/ARA6_form_b_screen_moved/RESULT.md`, pushed).
+  - DR4's bins want v3s's Lstar about 0.09 pc.
+  - Mars needs Lstar >= 9.98 pc; the anomaly at the fitted length is 1.27e4 times Mars's bound.
+  - Outer globulars need >= 21.68 / 22.85 pc.
+  - The Amendment 14 chain's filter length is 2.7 / 2.4 times below its Solar-System floor.
