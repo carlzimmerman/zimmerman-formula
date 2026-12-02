@@ -11,7 +11,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1] / "fable_independent_2026/lean_2026"
 filename = sys.argv[1] if len(sys.argv) == 2 else "Rule6.lean"
-files = {"Rule6.lean", "MixedHalo.lean", "PureShock.lean", "ClockFocus.lean", "ClockFamily.lean", "DBITwoGates.lean", "CurvatureClock.lean", "WaveClock.lean", "EpochClock.lean", "FrameCone.lean", "GravityResponse.lean", "FrozenGaia.lean"}
+files = {"Rule6.lean", "MixedHalo.lean", "PureShock.lean", "ClockFocus.lean", "ClockFamily.lean", "DBITwoGates.lean", "CurvatureClock.lean", "WaveClock.lean", "EpochClock.lean", "FrameCone.lean", "GravityResponse.lean", "FrozenGaia.lean", "ColdFold.lean"}
 if len(sys.argv) > 2 or filename not in files:
     raise SystemExit("Usage: python3 verify_lean.py [" + "|".join(sorted(files)) + "]")
 SOURCE = HERE / filename
@@ -130,6 +130,13 @@ if filename == "FrozenGaia.lean":
         ("replace the three-sigma exclusion by two-sigma", "gamma-1 < 3*s", "gamma-1 < 2*s"),
         ("loosen the alternate amplitude ceiling", "g ≤ 1.1576", "g ≤ 1.1800"),
         ("allow a canonical statistical error below 0.011", "0.0474 ≤ f", "0.010 ≤ f")
+    ]
+if filename == "ColdFold.lean":
+    controls = [
+        ("allow the second shell separation to be lost", "(h₁ : b+gap ≤ d)", "(h₁ : d ≤ b+gap)"),
+        ("remove the signed-radius lower bound", "(ha : |a| ≤ r)", "(ha : a ≤ r)"),
+        ("give the accessible stock a lower instead of an upper bound",
+         "(hstock : μ (Set.Iic qcut) < target)", "(hstock : target < μ (Set.Iic qcut))")
     ]
 with tempfile.TemporaryDirectory() as tmp:
     for i, (label, original, replacement) in enumerate(controls):
