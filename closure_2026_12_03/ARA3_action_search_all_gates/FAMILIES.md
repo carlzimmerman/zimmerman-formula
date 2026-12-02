@@ -107,3 +107,23 @@
     - the longitudinal coefficient changes sign above 3.187 a0;
     - the phantom density is negative in a belt across the Galactic field, which breaks Flanagan's stability condition.
   - Open: couplings beta, lambda > 0 (a transonic window needing a 3-D time-dependent solve).
+- 2026-12-02 about 23:05 UTC. **Gate G6 (outer globular clusters) for Arm A's kernel: FAILS on both footings**
+  (`gateG6_outer_globulars/RESULT.md`).
+  - Re-run here: 10/10 checks pass. The output is identical apart from timing and one warning line, and the twin bites
+    (B1, B3, B4).
+  - Excluded in 9 of 9 cells per footing: dchi2 4.83-20.79 canonical, 6.12-22.66 alt.
+  - Not robust in the weakest cell (MF-slope prior, E_hi): f_b = 0, E-V or a segregated tracer bring it under 3.84.
+  - Pal 4 and Pal 14 drive it. Arm A needs Pal 4 at Ups_V about 0.11-0.17, against a counted-star floor of >= 0.32.
+  - The sharp mu_10 fails G6 too. G6 kills one-field acceleration-keyed kernels in the deep regime, not the boost as
+    such.
+- 2026-12-02 about 23:05 UTC. **Family N as a candidate in its own right** ("the bare law self-screened by motion",
+  the lead's suggestion): **DEAD at G8, health, whatever the frame.**
+  - Carried by a dynamical clock, Arm A's kernel violates the clock-inertia condition (yq)' >= 0 (the record:
+    `real_research/reviews/THE_THEORY_AS_IT_STANDS_2026-09-22.md`, table at lines 270-276; 243/243 cells: "a direction
+    with C < 0 is a ghost or a tachyon ... nu_RAR and mu_exp both violate it").
+  - Family N's own computation on ARA2's action finds the clock's longitudinal coefficient changing sign at 3.187 a0,
+    with local growth inside that radius (`famN_khronon_nonstationary/RESULT.md` line 162).
+  - The galaxy-frame question is therefore not reached. ARA2's H1 and H2 PASSES were overclaims and are corrected to
+    FAILS.
+  - What survives as a piece: motion through the clock field screens local systems with no added length, for kernels
+    that meet (yq)' >= 0. Form B's simple law meets it, which is what makes v3s healthy at rest; Arm A's nu_RAR does not.
