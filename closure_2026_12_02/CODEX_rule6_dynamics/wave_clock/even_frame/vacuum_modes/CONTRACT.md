@@ -1,0 +1,7 @@
+# Regulated vacuum frame
+
+Test whether a change in the polarization potential below the measured galactic acceleration range and constant quadratic acceleration, expansion and vorticity terms yield a positive constrained vacuum quadratic action. Use the physical Newton constant measured in the high-acceleration limit throughout the native galactic relation. Keep the existing wave and divergence terms. Test the uniform, stationary polarized principal symbol in every direction at a background point with zero projected polarization divergence. State separately any preferred-frame bound on a constant-coefficient limit and any missing Solar System observable.
+
+Check the acceleration interval in all 175 archived SPARC rotation files, the constitutive matching and its zero-acceleration regulator, the three æther speeds against the independent Einstein–æther expressions, both Cartesian wave cones, Newton normalization, and the oblique symbol against the aligned eigenvalues. Include the high-acceleration counterexample without the bare acceleration floor. A positive result establishes local linear health on the specified backgrounds. Full finite-charge evolution, radiation loss, perturbative interaction scales, nonlinear formation, and the adopted screening law in a moving Solar System require separate calculations.
+
+Run `python3 -B check.py` in this directory. Only standard output is written.
