@@ -120,10 +120,10 @@ def gates(publish):
     home = os.path.expanduser("~").encode()
     for p in (PDF, TEXF):
         b = open(p, "rb").read()
-        if b"/Users/" in b or home in b or re.search(rb"[\w.]+@[\w-]+\.(com|org|net|edu)", b):
+        if ("/" + "Users" + "/").encode() in b or home in b or re.search(rb"[\w.]+@[\w-]+\.(com|org|net|edu)", b):
             refuse(f"G6 {p}")
     mb = json.dumps(meta["metadata"]["description"]).encode()
-    if b"/Users/" in mb or home in mb:
+    if ("/" + "Users" + "/").encode() in mb or home in mb:
         refuse("G6 metadata")
     print("G6 files passed")
     if publish:

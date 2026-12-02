@@ -102,7 +102,7 @@ names = []
 for c in json.load(open(os.path.join(ROOT, "closure_2026_11_28/LFL1_like_for_like_milky_way/DR4OC1_v1_2.zenodo.json")))["metadata"]["creators"]:
     names += [t.lower() for t in re.split(r"[ ,.]+", c["name"]) if len(t) > 2]      # the creators' names, read, never written here
 bad = [w for w in ("confirm", "favour", "favor", "evidence for", "proves", "vindicat", "fits the rotation", "fits sparc",
-                   "passes the milky way", "/users/", "@gmail") + tuple(names) if w in low]
+                   "passes the milky way", "/" + "users" + "/", "@gmail") + tuple(names) if w in low]
 chk("U5 no forbidden wording, home path, e-mail or personal name", not bad, f"found {bad}")
 
 # U6 failure in title or first sentence
