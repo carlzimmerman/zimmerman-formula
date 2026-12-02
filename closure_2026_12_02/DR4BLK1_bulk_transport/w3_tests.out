@@ -1,0 +1,25 @@
+DR4BLK1 W3 OFFLINE TESTS (no network; DR3 code-path numbers, never results)
+  [PASS] R1 19-digit ids exact as int64; float64 / float32 bit-identical (incl. 1e-38, 3.4e38, -0.0); NULL -> valid False, never a value
+  [PASS] R2 row-group + page selection = full scan on 75 random range sets (data pages v1 and v2, ZSTD and SNAPPY)
+         pages v1.0 zstd: 21 id pages in 5 row groups; pages v2.0 zstd: 21 id pages in 5 row groups; pages v1.0 snappy: 21 id pages in 5 row groups
+  [PASS] R1b archive form (FITS written and read back through the fetcher's table_arrays): NULL -> NaN, a real 0.0 stays 0.0, int64 ids exact, float32 / float64 widths kept
+  [PASS] J1 LEFT OUTER JOIN: rows 11 and 14 (no photometry row) and 13 (photometry G NULL) keep a NULL G; 5 astrometry rows in, 5 out, none dropped or duplicated
+         out ids [10, 11, 12, 13, 14], G valid [True, False, True, False, False]
+  [PASS] J2a a duplicated photometry row multiplies the join (SQL semantics: 6 rows from 5, source 10 twice)
+mock sky: 12,253 astrometry rows (264 real stage-A sources planted), 10,453 photometry rows (838 with NULL G), 2479 rows with NULL parallax / proper motions; 60 pairs; 1085 planned ranges; 5 files per product, 2 row groups each
+  [PASS] E1 W3 (single mode: the fetcher's run_fetch with fetch_units replaced) = the fetcher's own archive path, row for row and value for value (bitwise), NULL G and NULL parallax included
+         archive path: 16,928 exact rows from 10 raw (2635 raw without G), 24 mock queries; W3 single: 16,928 from 10 (2635 without G); missing from W3 0, extra 0, value differences 0; dtypes equal True
+  [PASS] E1b the W3 manifest carries every field of the fetcher's manifest, plus the transport fields
+         missing []; added ['assembly_mode', 'bulk', 'fetcher_module_sha256_after', 'fetcher_module_sha256_before', 'field_notes', 'label', 'local_extract_missing_ids', 'local_extract_missing_ids_note', 'peak_memory_gb', 'spot_check_word', 'transport', 'transport_departure']
+  [PASS] E2 chunked mode = the archive path (rows, values, counts), and its streamed FITS = the fetcher's write_fits on the concatenated chunks
+         chunked (9 chunks of 7 pairs): 16,928 exact rows from 10 raw; missing 0, extra 0; streamed FITS byte-identical to write_fits(concatenated chunks): True; same manifest keys as single: True
+  [PASS] E5 the C7 spot-check tool: archive cache vs W3 raw rows TRANSPORT IDENTICAL, neighbour files TRANSPORT IDENTICAL; an archive table missing one source -> TRANSPORT DIFFERS
+         units: TRANSPORT IDENTICAL (archive cache: 24 accepted batches, 1085 completed units; 60 of 4,021 pairs fully covered; compared 12,238 archive rows with 12,238 bulk rows in the same ranges: only in the archive 0, only in the bulk 0, repeated ids 0 ); full: TRANSPORT IDENTICAL; planted: TRANSPORT DIFFERS (0 / 0, value differences {'ra': 0, 'dec': 0, 'parallax': 0, 'parallax_error': 0, 'pmra': 0, 'pmdec': 0, 'pmra_error': 0, 'pmdec_error': 0, 'phot_g_mean_mag': 0}, NULL-G differences 0; pairs covered 60)
+  [PASS] E3 a planted local-extract source removed: the fetcher's `lost` equals the archive path's in both modes, usable false, and W3 lists that source's (pair_id, comp, source_id)
+         archive path lost 2; W3 [('single', 2, [[28, 0, 20576849013323392], [28, 1, 20576849013323392]]), ('chunked', 2, [[28, 0, 20576849013323392], [28, 1, 20576849013323392]])]
+  [PASS] J2b a duplicated photometry row stops W3 through the fetcher's join-multiplicity gate (nothing repaired)
+         stopped: part 2: 3 repeated source_id rows (the join multiplied rows): stopping, nothing is repaired
+  [PASS] E4 fetcher modules unchanged (sha256 = committed blob = registered hash, before and after); permuting the neighbour rows leaves cut13_allsource.assemble's catalogue identical
+         dr4_archive_fetch.py e324626a95b8 reg e324626a95b8; q1_pilot_ranges.py c1d1f346aca3 reg -; cut13_allsource.py 79b1ab190a8d reg 79b1ab190a8d; cut13.py ad89d23873dd reg -; q1_cones_dr4.py c82ac04ff6d7 reg c82ac04ff6d7
+
+ALL 12 CHECKS PASS: R1 PASS, R2 PASS, R1b PASS, J1 PASS, J2a PASS, E1 PASS, E1b PASS, E2 PASS, E5 PASS, E3 PASS, J2b PASS, E4 PASS
