@@ -1,0 +1,8 @@
+SELECT m.solution_id, m.source_id, m.m1, m.m1_lower, m.m1_upper, m.m2, m.m2_lower, m.m2_upper,
+       m.fluxratio, m.fluxratio_lower, m.fluxratio_upper, m.combination_method, m.m1_ref, m.flag,
+       g.parallax, g.parallax_error, g.phot_g_mean_mag, g.bp_rp, g.b,
+       o.parallax AS nss_parallax, o.parallax_error AS nss_parallax_error
+FROM gaiadr4.nss_masses AS m
+JOIN gaiadr4.gaia_source AS g ON g.source_id = m.source_id
+LEFT JOIN gaiadr4.nss_two_body_orbit AS o ON o.solution_id = m.solution_id
+WHERE g.parallax > 4 AND g.phot_g_mean_mag < 17 AND ABS(g.b) > 15 AND m.m2 IS NOT NULL
