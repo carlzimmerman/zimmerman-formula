@@ -1,0 +1,70 @@
+DR4AN1 harness -- POST HOC, INFORMATION ONLY -- release DR3 (an EARLIER release, comparison only, not a result)
+catalogue real_research/data/widebinaries/dr3_extract/wide_binaries_dr3.csv; pipeline prep_2026/gaia_dr4_prep/wide_binary_pipeline.py; ndraw 200
+fit errors are statistical only; the registered systematic error for the main fit does not exist yet
+pipeline main() exit code 0; main() wall 33.2 s
+
+[K0] committed catalogue/projected/aniso lines found verbatim in the harness run: 8/8 -> PASS
+   ok  catalog [a0 canonical]             gamma_inf = 1.0750 +- 0.0550  (chi2/bin=2.13, bins=6, kappa=1.0232)
+   ok  catalog [a0 canonical] proj-PARALLEL gamma_inf = 0.9000 +- 0.0250  (chi2/bin=1.44, bins=5, kappa=1.0725)
+   ok  catalog [a0 canonical] proj-PERPENDICULAR gamma_inf = 1.2200 +- 0.0725  (chi2/bin=0.66, bins=5, kappa=0.9851)
+   ok  [aniso] catalog [a0 canonical]: gamma_perp - gamma_par = +0.3200 +- 0.0767 (+4.17 sigma).  PRE-DECLARED SIGN: POSITIVE (perpendicular larger).
+   ok  catalog [a0 alt footing]           gamma_inf = 1.0775 +- 0.0512  (chi2/bin=1.85, bins=6, kappa=1.0247)
+   ok  catalog [a0 alt footing] proj-PARALLEL gamma_inf = 0.9000 +- 0.0312  (chi2/bin=1.04, bins=5, kappa=1.0717)
+   ok  catalog [a0 alt footing] proj-PERPENDICULAR gamma_inf = 1.2000 +- 0.0750  (chi2/bin=0.76, bins=5, kappa=0.9885)
+   ok  [aniso] catalog [a0 alt footing]: gamma_perp - gamma_par = +0.3000 +- 0.0812 (+3.69 sigma).  PRE-DECLARED SIGN: POSITIVE (perpendicular larger).
+[K0] generic bearing at (0,0) gives the pipeline's class for every pair: True (differing pairs 0)
+[K0] re-classing harness, canonical: par 0.9000 +- 0.0250 (n=3056), perp 1.2200 +- 0.0725 (n=3154), split +0.3200 +- 0.0767 -> matches committed lines
+[K0] re-classing harness, alt footing: par 0.9000 +- 0.0312 (n=3056), perp 1.2000 +- 0.0750 (n=3154), split +0.3000 +- 0.0812 -> matches committed lines
+[K0] overall: PASS
+
+[N1] 200 directions uniform on the sphere (seed 20261202); same directions both footings
+  canonical   true split +0.3200 +- 0.0767; rank from top 7/200; p_hi 0.030 p_lo 0.970 p_abs 0.030; draws 2.5/50/97.5% -0.2250/-0.0162/+0.3226; mean -0.0038 sd 0.1460; median quoted err of draws 0.1133
+  canonical   |split|: rank from top 7/200; p(|draw| >= |true|) 0.030
+  alt footing true split +0.3000 +- 0.0812; rank from top 8/200; p_hi 0.035 p_lo 0.965 p_abs 0.035; draws 2.5/50/97.5% -0.2526/-0.0162/+0.3076; mean -0.0055 sd 0.1444; median quoted err of draws 0.1106
+  alt footing |split|: rank from top 8/200; p(|draw| >= |true|) 0.035
+  canonical   draws within 30 deg of the GC axis: 25, their mean split +0.2598; draws > 60 deg away: 98, mean split -0.1005
+  alt footing draws within 30 deg of the GC axis: 25, their mean split +0.2382; draws > 60 deg away: 98, mean split -0.1013
+
+[N2] true direction rotated about the Galactic pole (b0 = 0), and the pole itself
+     l0   b0                   canonical                 alt footing   n_par
+      0    0   +0.3200 +- 0.0767 (+4.17)   +0.3000 +- 0.0812 (+3.69)   3056
+     30    0   +0.0550 +- 0.1078 (+0.51)   -0.0225 +- 0.1152 (-0.20)   3113
+     60    0   -0.0300 +- 0.1097 (-0.27)   -0.1150 +- 0.1105 (-1.04)   3165
+     90    0   -0.1375 +- 0.1062 (-1.29)   -0.2225 +- 0.0993 (-2.24)   3140
+    120    0   -0.0475 +- 0.1061 (-0.45)   +0.0050 +- 0.1097 (+0.05)   3140
+    150    0   +0.1450 +- 0.1070 (+1.36)   +0.1750 +- 0.1080 (+1.62)   3092
+    180    0   +0.3200 +- 0.0767 (+4.17)   +0.3000 +- 0.0812 (+3.69)   3056
+    210    0   +0.0550 +- 0.1078 (+0.51)   -0.0225 +- 0.1152 (-0.20)   3113
+    240    0   -0.0300 +- 0.1097 (-0.27)   -0.1150 +- 0.1105 (-1.04)   3165
+    270    0   -0.1375 +- 0.1062 (-1.29)   -0.2225 +- 0.0993 (-2.24)   3140
+    300    0   -0.0475 +- 0.1061 (-0.45)   +0.0050 +- 0.1097 (+0.05)   3140
+    330    0   +0.1450 +- 0.1070 (+1.36)   +0.1750 +- 0.1080 (+1.62)   3092
+      0   90   -0.0625 +- 0.1134 (-0.55)   -0.0425 +- 0.1108 (-0.38)   3080
+
+[N3] 200 permutations of pa_deg among pairs (seed 20261203); true direction
+  canonical   true split +0.3200; rank from top 4/200; p_hi 0.015 p_lo 0.985 p_abs 0.020; draws 2.5/50/97.5% -0.2375/+0.0100/+0.2509; mean +0.0066 sd 0.1299; median quoted err 0.1133
+  canonical   |split|: rank from top 5/200; p(|draw| >= |true|) 0.020
+  alt footing true split +0.3000; rank from top 3/200; p_hi 0.010 p_lo 0.990 p_abs 0.010; draws 2.5/50/97.5% -0.2027/+0.0137/+0.2503; mean +0.0144 sd 0.1259; median quoted err 0.1117
+  alt footing |split|: rank from top 3/200; p(|draw| >= |true|) 0.010
+
+[WORD] (post hoc, information only; one per footing, never pooled; statistical errors only)
+  DR3 canonical  : SPLIT NOT SPECIFIC TO THE FIELD DIRECTION
+  DR3 alt footing: SPLIT NOT SPECIFIC TO THE FIELD DIRECTION
+
+[N4] sample geometry at the true direction: median [16%, 84%]
+  PARALLEL      n=3056: sep_kAU 3.52 [2.35, 7.14]; d_pc 166 [105, 222]; b_gal -15.6 [-48.5, 47.4]; abs_b 38.2 [22.5, 60.6]; M_tot 1.41 [0.952, 1.97]; v_perp_kms 0.302 [0.135, 0.557]; l_gal_wrapped -2.01 [-122, 116]; log10y_canonical 0.823 [0.241, 1.18]; log10y_alt footing 0.741 [0.159, 1.1]
+                deep (log10 y < 0.5) canonical 851, alt 986
+  PERPENDICULAR n=3154: sep_kAU 3.64 [2.35, 7.41]; d_pc 166 [104, 223]; b_gal -15.4 [-49.2, 47.9]; abs_b 38.3 [23, 60.5]; M_tot 1.38 [0.948, 1.98]; v_perp_kms 0.301 [0.139, 0.557]; l_gal_wrapped 2.03 [-121, 118]; log10y_canonical 0.797 [0.207, 1.19]; log10y_alt footing 0.715 [0.125, 1.11]
+                deep (log10 y < 0.5) canonical 938, alt 1084
+  max |CDF difference| between classes (two-sample KS D):
+    sep_kAU  D = 0.0309 (D sqrt(n_eff) = 1.22; 1.36 is the 5 % critical value)
+    d_pc     D = 0.0152 (D sqrt(n_eff) = 0.60; 1.36 is the 5 % critical value)
+    abs_b    D = 0.0170 (D sqrt(n_eff) = 0.67; 1.36 is the 5 % critical value)
+    M_tot    D = 0.0216 (D sqrt(n_eff) = 0.85; 1.36 is the 5 % critical value)
+    l_gal    D = 0.0225 (D sqrt(n_eff) = 0.89; 1.36 is the 5 % critical value)
+
+[N5] frame-consistent bearing (equatorial north, as pa_deg): pairs whose class changes 3642/6210 (0.586); |angle between Galactic and celestial north| at the stars, 16/50/84 %: 27.8/68.4/110.3 deg
+  canonical   split +0.1100 +- 0.1114 (+0.99 sigma; par n=3126); rank from top among the same 200 N1 directions (same frame) 25, p_hi 0.125, p_lo 0.880; draws 2.5/50/97.5% -0.1300/+0.0187/+0.1651
+  alt footing split +0.1975 +- 0.0999 (+1.98 sigma; par n=3126); rank from top among the same 200 N1 directions (same frame) 3, p_hi 0.025, p_lo 0.990; draws 2.5/50/97.5% -0.1780/+0.0062/+0.1829
+
+wall time 52 s
