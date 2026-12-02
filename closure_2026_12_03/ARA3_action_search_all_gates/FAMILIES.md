@@ -145,3 +145,24 @@
     suppression holds only without an action.
   - Post hoc, against the bins: E3a's window predicts zero excess (chi2 27.6), and E1c matches Arm A's chi2.
   - G6 holds for every member: outer globulars are unscreened at every scanned radius.
+- 2026-12-03 about 00:30 UTC. **Family F (AeST m_x -> 0 / TeVeS two-field limit carrying nu_RAR): DEAD at G1 for every
+  healthy member, at G8 above f_G = 0.96755** (`famF_two_field_limit/RESULT.md`).
+  - Re-run here: famF_derive and famF_kernel are identical and their twins D1, K1 and K2 bite. The two-field Q2 solve is
+    being re-run.
+  - Q2 rises with the share f_G carried by the scalar: 6.13x / 6.89x Park at f_G -> 0, up to 22.0x / 27.3x at 0.96. The
+    scalar sees a weaker external field and responds more anisotropically. That refutes the earlier remark that a
+    two-field split could at most halve Q2.
+  - At f_G = 1 the scalar's carrier z = y/(e^sqrt(y) - 1) peaks at y = 2.54, so ellipticity is lost near every mass (H2).
+  - Post hoc, the members nearest the DR4 bins are the ones failing G1 worst and G2.
+- 2026-12-03 about 00:30 UTC. **The clusters / CMB additions table** (`cluster_cmb_additions/TABLE.md`, 33 rows, 287
+  citations; its verifier re-run here reads every excerpt on its line and reproduces the table).
+  - The smallest no-particle addition carrying the CMB peaks is one cold component of 5.41 times the baryons.
+  - The closest to passing clusters and the CMB together is form B, which still FAILS:
+    - the outer cluster shear (+4.41 statistical, about +3.0 to +3.5 with systematics);
+    - the groups;
+    - the weak-lensing amplitude (row 25);
+    - KiDS pooled points and four dwarf / UDG systems.
+  - Form B's X-COP and Bullet rows are NOT DECIDED, and its halo is placed by rule 6, not constructible in its family
+    (JCL1).
+  - The record's own scoped statements: FINAL_THEORY section 4 (no term in reach reconciles the CMB, clusters and
+    galaxies) and JCL1 line 14. Both are in the member sense, not theorems over every term.
