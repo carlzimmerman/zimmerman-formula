@@ -79,3 +79,13 @@
     separation.
   - **Every surviving family must state its mass dependence. The pooled excess is not presented as a target for a law of
     gravity without saying that the high-mass half of DR4 reads close to Newton.**
+- 2026-12-02 about 22:30 UTC. **POST HOC: the hidden-companion diagnostics** (`closure_2026_12_03/DR4HC1_hidden_companion_diagnostics/RESULT.md`,
+  pushed; frozen word MIXED).
+  - The excess tracks astrometric quality inside the registered cut. By terciles of the pair's larger RUWE it is
+    +0.010 +- 0.015 in the cleanest third against +0.110 +- 0.018 in the top third.
+  - It is larger for stars over-luminous for their colour and for M-dwarf pairs, and pairs with known multiples read
+    +0.139.
+  - **The pooled 1.14-1.16 is not used as the amplitude a law of gravity must produce. The cleanest third reads close to
+    Newton with an error near 0.08.**
+  - The word is MIXED: no single added velocity fits the bins, the mass split and the trend together, and RUWE also
+    responds to calibration.
