@@ -1,0 +1,577 @@
+{
+ "lane": "RPS1",
+ "frozen": "2026-12-02, with FROZEN_CRITERIA.md, before rps1_scan.py ran on this table",
+ "footings": [
+  "canonical",
+  "alt"
+ ],
+ "a0": {
+  "canonical": 0.93603,
+  "alt": 1.1312
+ },
+ "a0_units": "1e-10 m/s^2 (MW accelerations below are in the same unit)",
+ "alpha_familywise": 0.0027,
+ "pinned_fraction": 0.25,
+ "axes": [
+  {
+   "name": "kappa",
+   "kind": "continuous",
+   "lo": 0.2,
+   "hi": 1.2,
+   "n": 201
+  },
+  {
+   "name": "s",
+   "kind": "continuous",
+   "lo": -1.0,
+   "hi": 3.0,
+   "n": 81
+  },
+  {
+   "name": "X",
+   "kind": "continuous",
+   "lo": 3.0,
+   "hi": 8.0,
+   "n": 101
+  },
+  {
+   "name": "log10_muK",
+   "kind": "continuous",
+   "lo": -2.0,
+   "hi": 9.0,
+   "n": 111
+  },
+  {
+   "name": "log10_Lstar_pc",
+   "kind": "continuous",
+   "lo": -4.0,
+   "hi": 4.0,
+   "n": 161
+  },
+  {
+   "name": "m_v",
+   "kind": "continuous",
+   "lo": 0.25,
+   "hi": 4.0,
+   "n": 76
+  },
+  {
+   "name": "f_hot",
+   "kind": "continuous",
+   "lo": 0.0,
+   "hi": 8.0,
+   "n": 81
+  },
+  {
+   "name": "eta",
+   "kind": "continuous",
+   "lo": 0.5,
+   "hi": 1.5,
+   "n": 101
+  },
+  {
+   "name": "k",
+   "kind": "discrete",
+   "values": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "junction",
+   "kind": "discrete",
+   "values": [
+    "XJ1_exact",
+    "BJ1_charge_conserving",
+    "ROF1_smooth"
+   ]
+  },
+  {
+   "name": "n",
+   "kind": "discrete",
+   "values": [
+    4,
+    6,
+    8
+   ]
+  },
+  {
+   "name": "b",
+   "kind": "discrete",
+   "values": [
+    "rho_DE",
+    "X"
+   ]
+  }
+ ],
+ "adopted": {
+  "kappa": 0.5,
+  "s": 1.0,
+  "X": 5.41,
+  "log10_muK": -1.3,
+  "log10_Lstar_pc": 1.4,
+  "m_v": 1.0,
+  "f_hot": 5.41,
+  "eta": 1.0,
+  "k": 3,
+  "junction": "XJ1_exact",
+  "n": 6,
+  "b": "rho_DE"
+ },
+ "adopted_notes": "log10_muK -1.3 (0.05 per Mpc) is a value inside v3s's stated mu_K < 0.1 per Mpc (rebuild_2026_10_22/AX1_action_for_law/v3s/FROZEN_CRITERIA.md:8); log10_Lstar 1.4 = 25.1 pc, inside C6P's graded 24-90 pc and above both outer-globular floors.",
+ "gates": [
+  {
+   "id": "KDR4_kappa",
+   "combination": "DR4 Milky Way curve (self-built, 39 bins) -> kappa",
+   "axes": [
+    "kappa"
+   ],
+   "footing_use": "both",
+   "model": "kappa_direct",
+   "kind": "two_sided",
+   "obs": {
+    "canonical": 1.5753,
+    "alt": 1.2988
+   },
+   "sigma": {
+    "canonical": 0.09953,
+    "alt": 0.08163
+   },
+   "sigma_note": "quadrature of the 68 % half-width at the central stellar mass (0.0900 / 0.07375) and half the spread of kappa_best over the registered +-10.5 % stellar-mass census (0.0425 / 0.0350); KAP1 RESULT.md lines 11-12, 21-23",
+   "control_z": null,
+   "source": "closure_2026_12_02/KAP1_kappa_from_dr4_mw_curve/RESULT.md (cd92a86e87); criteria 3c68fc73b0"
+  },
+  {
+   "id": "QAC1_glide",
+   "combination": "DR4 quasar glide -> g_R at R0 8.122 kpc, against the law at kappa",
+   "axes": [
+    "kappa"
+   ],
+   "footing_use": "both",
+   "model": "mw_law",
+   "kind": "band_edge",
+   "band_at_half": {
+    "canonical": [
+     1.889,
+     2.199
+    ],
+    "alt": [
+     1.982,
+     2.299
+    ]
+   },
+   "obs": 2.668,
+   "sigma": 0.12,
+   "control_z": 1.25,
+   "control_note": "LCDM predicted halo band 2.087-2.519, d 1.25 (CONSISTENT)",
+   "source": "closure_2026_12_02/QAC1_quasar_solar_acceleration/RESULT.md (6c969a0b2c; red team 7e57664522, post hoc, not used)"
+  },
+  {
+   "id": "BBN_muK",
+   "combination": "BBN stiff phase (Delta N_eff <= 0.5 at 0.1 MeV) -> mu_K lower bound",
+   "axes": [
+    "log10_muK"
+   ],
+   "footing_use": "both",
+   "model": "threshold",
+   "kind": "pass_fail",
+   "axis": "log10_muK",
+   "op": ">=",
+   "threshold": {
+    "canonical": 6.9489,
+    "alt": 6.94885
+   },
+   "control_z": null,
+   "source": "closure_2026_11_07/KQ1_kq_dust_cluster_core/FROZEN_CRITERIA.md:36-37 (KD1 B1b, mu_K >= 8.890e6 / 8.889e6); FLH1 RESULT.md:109 (44b0e1f650)"
+  },
+  {
+   "id": "Forest_muK",
+   "combination": "Lyman-alpha forest (dust c_s <= 13 km/s at z 2) -> mu_K lower bound",
+   "axes": [
+    "log10_muK"
+   ],
+   "footing_use": "both",
+   "model": "threshold",
+   "kind": "pass_fail",
+   "axis": "log10_muK",
+   "op": ">=",
+   "threshold": 1.23045,
+   "control_z": null,
+   "source": "closure_2026_11_28/FLH1_field_law_cold_part_not_gathering/RESULT.md:110 (mu >= 17.0 per Mpc)"
+  },
+  {
+   "id": "KiDS_host_muK",
+   "combination": "KiDS hosts: cold part kept out of galaxies by the stiffness alone -> mu_K upper bound",
+   "axes": [
+    "log10_muK"
+   ],
+   "footing_use": "both",
+   "model": "threshold",
+   "kind": "pass_fail",
+   "axis": "log10_muK",
+   "op": "<=",
+   "threshold": -1.20066,
+   "control_z": null,
+   "rule6_superseded": true,
+   "rule6_note": "rule 6 places the cold component in slow systems by rule; the stiffness need not keep it out. Prunes only in ACTION_ONLY and FACE_VALUE.",
+   "source": "FLH1 RESULT.md (KiDS host line mu <= 0.063, C56)"
+  },
+  {
+   "id": "Capture_muK",
+   "combination": "galaxy capture at turnaround (QX3 g3) -> mu_K upper bound",
+   "axes": [
+    "log10_muK"
+   ],
+   "footing_use": "both",
+   "model": "threshold",
+   "kind": "pass_fail",
+   "axis": "log10_muK",
+   "op": "<=",
+   "threshold": 1.89998,
+   "control_z": null,
+   "rule6_superseded": true,
+   "source": "closure_2026_11_07/KQ1_kq_dust_cluster_core/FROZEN_CRITERIA.md:38 (mu_K <= 79.43)"
+  },
+  {
+   "id": "OuterGC_Lstar",
+   "combination": "outer globulars (law visible, M/L-limited) -> L* lower bound",
+   "axes": [
+    "log10_Lstar_pc"
+   ],
+   "footing_use": "both",
+   "model": "threshold",
+   "kind": "pass_fail",
+   "axis": "log10_Lstar_pc",
+   "op": ">=",
+   "threshold": {
+    "canonical": 1.3361,
+    "alt": 1.35887
+   },
+   "control_z": null,
+   "source": "rebuild_2026_10_22/X27_joint_lstar_band/README.md:11 (21.682 / 22.849 pc, D10; 5977c2445f)"
+  },
+  {
+   "id": "Cassini_Q2_Lstar",
+   "combination": "Cassini quadrupole (Park 5.2e-27, Hees 9.0e-27) and planets -> L*",
+   "axes": [
+    "log10_Lstar_pc"
+   ],
+   "footing_use": "both",
+   "model": "graded_above",
+   "axis": "log10_Lstar_pc",
+   "graded_from": 1.38021,
+   "pred": 1.0,
+   "kind": "pass_fail",
+   "control_z": null,
+   "note": "graded only for L* in 24-90 pc (PASS, margin >= 2.80e7 / 3.30e7 inside Park); below 24 pc not graded for form B (the bare law L* = 0 fails, ARA1); above 90 pc not graded",
+   "source": "rebuild_2026_10_22/C6P_cassini_high_precision/README.md:19-23 (8c5703da06)"
+  },
+  {
+   "id": "WB_DR4",
+   "combination": "Gaia DR4 wide binaries (gamma-hat, sigma_tot = sqrt(sigma_fit^2 + 0.02^2)) -> screening",
+   "axes": [
+    "log10_Lstar_pc"
+   ],
+   "footing_use": "both",
+   "model": "graded_above",
+   "axis": "log10_Lstar_pc",
+   "graded_from": {
+    "canonical": 1.3361,
+    "alt": 1.35887
+   },
+   "pred": 1.0,
+   "kind": "two_sided",
+   "obs": {
+    "canonical": 1.1375,
+    "alt": 1.1575
+   },
+   "sigma": {
+    "canonical": 0.0515,
+    "alt": 0.0526
+   },
+   "control_z": null,
+   "not_evaluated": true,
+   "note": "no registered label on 2026-12-02 (sigma_sys(b), seed sweep, NSS-off rung owed); pred 1.000 is the registered Newtonian row (CQ2 gamma_r - 1 <= 4.45e-5); through the pipeline 1.0019 / 1.0100 would give smaller z",
+   "source": "closure_2026_12_02/DR4HIS1_every_prediction_tested/wb_score_dr4.out (6b9f2775a3), rows P5 / S1"
+  },
+  {
+   "id": "W3_slip_gal",
+   "combination": "KiDS-1000 isolated-lens lensing amplitude vs the law's dynamical prediction (R <= 0.31 Mpc) -> eta",
+   "axes": [
+    "eta"
+   ],
+   "footing_use": "both",
+   "model": "slip_amp",
+   "kind": "two_sided",
+   "obs": {
+    "canonical": 1.129,
+    "alt": 1.035
+   },
+   "sigma": {
+    "canonical": 0.206,
+    "alt": 0.187
+   },
+   "control_z": null,
+   "note": "A = Delta Sigma_obs / Delta Sigma_law; with dynamics fixed by Psi and lensing by (Phi + Psi)/2, A = (1 + eta)/2. Record: power weak (M* +-0.2 dex moves A over 0.93-1.33).",
+   "source": "rebuild_2026_10_22/V3W_v3s_weak_spots/README.md:22 (ee4210e959); closure_2026_11_07/PREDICTIONS_2026_11_07.md:94-100"
+  },
+  {
+   "id": "HL3_slip_cl",
+   "combination": "CLASH lensing vs X-COP hydrostatic masses, shared bins -> eta on cluster scales",
+   "axes": [
+    "eta"
+   ],
+   "footing_use": "both",
+   "model": "slip_dex",
+   "kind": "two_sided",
+   "obs": 0.05,
+   "sigma": 0.1,
+   "control_z": null,
+   "note": "Delta_b = median lensing - median HSE = +0.05 dex, band 0.10 dex read as sigma (wider than the lane's 95 % interval statement; conservative); hydrostatic bias is inside it",
+   "source": "closure_2026_11_08/HL3_lensing_leg_shape/RESULT.md:14-17 (b8eb8fed24)"
+  },
+  {
+   "id": "RB1_xcop_share",
+   "combination": "X-COP retained fraction at the last radius against the counted-once share -> f_hot",
+   "axes": [
+    "f_hot"
+   ],
+   "footing_use": "both",
+   "model": "share_ratio",
+   "X_ref": 5.41,
+   "kind": "two_sided",
+   "obs": 1.095,
+   "sigma": 0.187,
+   "control_z": null,
+   "note": "1.095 [0.885, 1.259]; the half-interval is read as sigma (interval level not stated in the scorecard)",
+   "source": "closure_2026_11_13/CJ1_candidate_completion/SCORECARD.md row 15 (41eb929f95)"
+  },
+  {
+   "id": "Forest_flux_k1",
+   "combination": "forest at flux level with the law exact inside caustic k = 1 (XJ1 E1, frozen)",
+   "axes": [
+    "k"
+   ],
+   "footing_use": "both",
+   "model": "table",
+   "kind": "pass_fail",
+   "table": {
+    "1": {
+     "canonical": null,
+     "alt": 0
+    }
+   },
+   "control_z": null,
+   "source": "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/RESULT.md:44-47 (61881e27d4): E1 3.938 NO VERDICT / 5.366 FAILS"
+  },
+  {
+   "id": "Forest_flux_k23",
+   "combination": "forest at flux level, caustics 2 and 3 (XJ1 amendment A5, post hoc; blind XJ1R holds k = 3, fragile)",
+   "axes": [
+    "k"
+   ],
+   "footing_use": "both",
+   "model": "table",
+   "kind": "pass_fail",
+   "post_hoc": true,
+   "table": {
+    "2": 1,
+    "3": 1
+   },
+   "control_z": null,
+   "source": "XJ1 RESULT.md:44-47: Ec2 1.213 / 1.648, Ec3 0.512 / 0.691, HOLDS AT FLUX LEVEL"
+  },
+  {
+   "id": "Forest_matter_k",
+   "combination": "forest at matter level (gate 4), caustics 2 and 3 (XJ1 A5, post hoc)",
+   "axes": [
+    "k"
+   ],
+   "footing_use": "both",
+   "model": "table",
+   "kind": "pass_fail",
+   "post_hoc": true,
+   "table": {
+    "2": 0,
+    "3": {
+     "canonical": 1,
+     "alt": 0
+    }
+   },
+   "control_z": null,
+   "source": "XJ1 RESULT.md:79-81: Ec3 2.87 PASS / 6.37 FAIL; Ec2 8.15 / 19.04 FAIL"
+  },
+  {
+   "id": "BJ1_forest",
+   "combination": "forest at flux level with the charge-conserving junction (BJ1, TEST lane, post hoc)",
+   "axes": [
+    "k",
+    "junction"
+   ],
+   "footing_use": "both",
+   "model": "table",
+   "kind": "pass_fail",
+   "post_hoc": true,
+   "table": {
+    "1|BJ1_charge_conserving": 0,
+    "2|BJ1_charge_conserving": 0,
+    "3|BJ1_charge_conserving": 0
+   },
+   "control_z": null,
+   "source": "closure_2026_11_14/BJ1_charge_budget_junction/RESULT.md:172-174"
+  },
+  {
+   "id": "KiDS_early_ratio",
+   "combination": "KiDS early-type outer-to-inner lensing ratio (KO2 chain) vs the layout (rule 6 at k = 3; smooth roll-off)",
+   "axes": [
+    "k",
+    "junction"
+   ],
+   "footing_use": "both",
+   "model": "table",
+   "kind": "z_given",
+   "owner_no_power": true,
+   "table": {
+    "3|XJ1_exact": 4.92,
+    "3|ROF1_smooth": {
+     "canonical": 4.82,
+     "alt": 4.87
+    }
+   },
+   "control_z": null,
+   "note": "data 0.487 +- 0.071; layout A 0.139 (+4.92); ROF1's best member 0.145 / 0.141; scorecard row 12 placed NO POWER on the owner's decision of 2026-11-29; no LCDM comparator on the record",
+   "source": "closure_2026_11_29/RGK1 RESULT.md:39,43; closure_2026_11_30/ROF1_smooth_rule6_rolloff/RESULT.md (14290ca04a)"
+  },
+  {
+   "id": "Row25_WL_amp",
+   "combination": "weak-lensing amplitude (KiDS raw) with the exact junction (WLJ2, not blind)",
+   "axes": [
+    "k"
+   ],
+   "footing_use": "both",
+   "model": "table",
+   "kind": "pass_fail",
+   "post_hoc": true,
+   "table": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "control_z": {
+    "canonical": 5.409,
+    "alt": 5.408
+   },
+   "control_note": "the CMB-fitted reference itself sits 5.409 / 5.408 KiDS widths from raw KiDS's best fit",
+   "source": "closure_2026_11_14/WLJ2_power_and_lensing_amplitude_exact_junction/RESULT.md:13-23"
+  },
+  {
+   "id": "Row24_power",
+   "combination": "matter-power redistribution with the exact junction (WLJ2, not blind)",
+   "axes": [
+    "k"
+   ],
+   "footing_use": "both",
+   "model": "table",
+   "kind": "pass_fail",
+   "post_hoc": true,
+   "table": {
+    "1": 1,
+    "2": 1,
+    "3": {
+     "canonical": 1,
+     "alt": null
+    }
+   },
+   "control_z": null,
+   "source": "WLJ2 RESULT.md:21"
+  },
+  {
+   "id": "GW170817_cT",
+   "combination": "GW speed |c_T/c - 1| vs GW170817",
+   "axes": [],
+   "footing_use": "both",
+   "model": "fixed",
+   "pred": 1,
+   "kind": "pass_fail",
+   "control_z": null,
+   "source": "rebuild_2026_10_22/V3W_v3s_weak_spots/README.md:23 (<= 5.1e-32 / 6.2e-32)"
+  },
+  {
+   "id": "PPN_gamma_alpha",
+   "combination": "PPN gamma, beta (Cassini band) and alpha1 = alpha2 = 0 at PPN order",
+   "axes": [],
+   "footing_use": "both",
+   "model": "fixed",
+   "pred": 1,
+   "kind": "pass_fail",
+   "control_z": null,
+   "source": "C6P README.md:19,27-28; X15 README.md:40 (11f2dceb59); AS3 (6770f2d8ad)"
+  },
+  {
+   "id": "Growth_CMBlens",
+   "combination": "DESI DR1 f sigma8 and PR4 CMB lensing at the pinned amplitude (CO2)",
+   "axes": [],
+   "footing_use": "both",
+   "model": "fixed",
+   "pred": 1,
+   "kind": "pass_fail",
+   "control_z": null,
+   "source": "closure_2026_11_09/CO2_form_b_amplitude_pinned/RESULT.md:14-19 (de7a30a041)"
+  }
+ ],
+ "c1_expect": {
+  "QAC1_glide": {
+   "canonical": [
+    3.92,
+    0.02
+   ],
+   "alt": [
+    3.08,
+    0.02
+   ]
+  },
+  "WB_DR4": {
+   "canonical": [
+    2.67,
+    0.01
+   ],
+   "alt": [
+    2.99,
+    0.01
+   ]
+  },
+  "W3_slip_gal": {
+   "canonical": [
+    0.6,
+    0.05
+   ],
+   "alt": [
+    0.2,
+    0.05
+   ]
+  },
+  "KiDS_early_ratio": {
+   "canonical": [
+    4.92,
+    0.001
+   ],
+   "alt": [
+    4.92,
+    0.001
+   ]
+  },
+  "BBN_muK": "FAIL",
+  "Forest_flux_k1": {
+   "canonical": null,
+   "alt": null
+  },
+  "Forest_matter_k": {
+   "canonical": [
+    0.0,
+    0.0
+   ],
+   "alt": "FAIL"
+  }
+ }
+}
