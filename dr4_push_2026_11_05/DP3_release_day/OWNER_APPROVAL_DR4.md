@@ -71,3 +71,7 @@ a catalogue built with bulk cones only after DR4BLK1's archive spot-check C7 (ar
 compared row for row with the bulk cones) reads TRANSPORT IDENTICAL. If it reads TRANSPORT DIFFERS, G14 waits for the full
 archive cone fetch and runs on the catalogue built from it. The session does not start the wrapper past O12 before C7's
 word exists.
+
+Owner's words in chat, 2026-12-02: "or do both bro.. i want to see if we can spot anything but we need the rawest one you are doing now too and i want to see what it shows" (decision 2026-12-02h):
+
+GO VRUWE 2026-12-02 owner "or do both": inlist sync query of source_id, ruwe from gaiadr4.all_source_astrometry for the NULL-ruwe stars among the stage-F pair components; small; logged in; information-only variant build after G6
