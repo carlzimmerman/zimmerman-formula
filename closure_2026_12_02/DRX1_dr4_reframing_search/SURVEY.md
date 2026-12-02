@@ -5,13 +5,24 @@ for it. kappa = 1/2 and 5.41 FITTED. Footings canonical (a0 = 9.3603e-11 m/s^2) 
 Rule 6 stays ADOPTED. Adopts nothing. Cold dark energy is the record's name for a gravitating field component, not a
 particle. Look-up values from memory are PROVISIONAL.
 
+> **CORRECTION 2026-12-02, later the same evening, before anything was frozen and before any data were read.** The
+> first version of this survey (commit 5c8bbe11af) ranked the globular-cluster ratio first at 2.5-4.5 sigma and called
+> it one-sided. Both claims are WRONG. `survey_newton_model_spread.out` shows that NEWTON's own outer/inner ratio moves
+> by about +36 % when the cluster's mass is spread like Baumgardt's rh_m (1.4-1.7 x the light radius) instead of
+> following the light, by -16 % to -19 % for a plausible radial anisotropy (Osipkov-Merritt r_a = 1.5-2 R_e), and by
+> 3-5 % with the profile shape. Mass segregation therefore RAISES Newton's outer ratio (the first version said the
+> opposite). DR4 can measure the anisotropy from its two proper-motion components, but the mass profile (low-mass
+> stars and remnants Gaia does not see) stays free; a realistic +-0.1-0.2 in rh_m / rh_l moves Newton's ratio by 4-8 %,
+> the size of form B's whole signal (4-9 %). Corrected forecast: **about 1 sigma or less, two-sided degenerate.** The
+> sections below are corrected in place; the first version stays in git.
+
 ## Verdict in one line
 
-**Nothing reaches a clean 3 sigma.** The best available is new: the outer-to-inner dispersion ratio of nearby
-massive globular clusters, where form B's screening length L* (21.7-27.0 pc canonical, 22.9-24.6 pc alt, CQ1) sits
-inside the cluster. Forecast 2.5 to 4.5 sigma combined over the best 6 to 8 clusters, limited by modelling
-systematics, and one-sided: it can exclude form B's REST reading, it cannot confirm it. Everything else is at or
-below about 1.5 sigma, or has no computable form-B prediction.
+**Nothing reaches 3 sigma, and nothing reaches 2 sigma with a computable form-B prediction.** The best numbers are
+the LMC reflex (about 1-1.5 sigma, already scored by RFX1 on published values) and the new globular-cluster ratio
+(about 1 sigma once the cluster's unseen mass profile is allowed to move; see the correction above). Where DR4 is
+sharp, form B is screened and equals LCDM (wide binaries, open clusters); where form B is the law, LCDM's halo is
+tuned to the same Milky Way and the two differ by a few per cent inside baryon and model uncertainties.
 
 ## What the record says form B is, where it matters here
 
@@ -33,7 +44,7 @@ the scale that carries the signal.
 
 | rank | test | form B (both footings) | LCDM's own prediction | DR4 role + outside data | forecast | screened? |
 |---|---|---|---|---|---|---|
-| 1 | **Nearby globular clusters: outer / inner dispersion ratio** (NEW) | ratio raised over Newton by 6-9 % (47 Tuc, NGC 3201, NGC 4372, omega Cen, NGC 4833), 4-5 % (M4, M22, NGC 6752, NGC 6397), canonical / alt in `survey_gc_forecast.out` | Newton (no dark matter in globular clusters; the cluster's own light / mass profile) | DR4 proper motions of members (both components, 66 months); Baumgardt's compiled line-of-sight profiles beside | **2.5-4.5 sigma combined**, about 2-3 per cluster; systematics-limited (profile shape, anisotropy, mass segregation, tides); one-sided | no: the signal sits at 2-4 rh_l, 8-30 pc, at and above L*; under MOVE, yes (no split) |
+| 1 (corrected: about 1 sigma) | **Nearby globular clusters: outer / inner dispersion ratio** (NEW) | ratio raised over Newton by 6-9 % (47 Tuc, NGC 3201, NGC 4372, omega Cen, NGC 4833), 4-5 % (M4, M22, NGC 6752, NGC 6397), canonical / alt in `survey_gc_forecast.out` | Newton (no dark matter in globular clusters; the cluster's own light / mass profile) | DR4 proper motions of members (both components, 66 months); Baumgardt's compiled line-of-sight profiles beside | first version: 2.5-4.5 sigma. **Corrected: about 1 sigma or less**: Newton's own ratio moves 4-8 % with the unseen mass profile (rh_m / rh_l +-0.1-0.2), up to 36 % across the full segregation range; two-sided degenerate | no: the signal sits at 2-4 rh_l, 8-30 pc, at and above L*; under MOVE, yes (no split) |
 | 2 | LMC reflex on the outer halo | 21-28 km/s (RFX1 R1 / R2) | 30-45 km/s for an LMC of 1-2e11 | DR4 PMs of 50-120 kpc halo stars + DESI MWS / H3 RVs | about 1-1.5 sigma: published measurements already spread 24-44 km/s | n/a |
 | 3 | LMC rotation curve | 86-93 km/s at 5-8 kpc for M* 2.7e9 (law, actual Milky Way field at 50 kpc) | 94-108 km/s (NFW, M200 1-2e11, c-M relation) | DR4 LMC PMs + HI | about 1 sigma: the stellar mass (+-30 %) moves form B by +-7 % (`survey_lmc_forecast.out`) | no |
 | 4 | Local midplane density / K_z | phantom about 0.44 rho_b in the plane | rho_DM about 0.01 | KZD1 (running) | KZD1: 0-0.5 sigma on shape; the retired PD 1.8-2 | no |
@@ -49,31 +60,31 @@ the scale that carries the signal.
 | 14 | M31 / M33 proper motions + HI | | | DR4 bulk PM | no gravity lever beyond the timing argument (CFG522 / CFG548) | n/a |
 | 15 | Satellite plane / orbital poles | no prediction (form B has no satellite-formation rule) | about 0.1-1 % frequency | DR4 PMs | no form-B number to split | n/a |
 
-## Why rank 1 is the only candidate near 3 sigma
+## Why nothing is sharp
 
 - In the Milky Way, at kpc scales, form B is the law and LCDM's halo is tuned to the same rotation curve, so every
   galactic observable reached so far differs by a few per cent at most (KZD1, OCR1, QAC1, LFL1).
 - Below L*, form B is Newton, like LCDM (wide binaries, open clusters).
-- At 8-30 pc in clusters with no dark matter in LCDM, form B switches from screened to the law in the Milky Way's
-  field (x_e 2-4.7 near the Sun). That makes the dispersion profile rise against Newton's. With L* in the record's
-  window the rise is larger than with no screening at all for the low-concentration clusters (NGC 3201: +8.1 % with
-  L* against +2.3 % with L* = 0), so the shape is form B's own, not plain MOND's.
-- The signal is 4-9 % in a ratio that DR4 measures to about 1-1.5 % (statistics) per rich cluster; the Newtonian
-  reference carries about 2-3 % of model systematics (density profile, anisotropy, mass segregation, potential
-  escapers). Mass segregation and the bright tracers make Newton's outer ratio lower, not higher, so they do not
-  mimic form B; potential escapers do, which is why the outer annulus stops at 0.3 r_t.
+- At 8-30 pc in globular clusters form B switches from screened to the law in the Milky Way's field and raises the
+  outer dispersion 4-9 % over Newton, but Newton with the cluster's unseen mass spread a little wider does the same.
+  LCDM's prediction there (no dark matter) is rigid only in the mass; the mass PROFILE is not.
+- Outside the Milky Way (LMC, SMC, dwarfs) form B and LCDM differ by factors of 2-6 in effective mass, but every
+  observable DR4 reaches there (LMC rotation, reflex, satellite binding, SMC-LMC binding) carries a stellar-mass or
+  orbit-history freedom of the same size, or needs a satellite or stream model the record does not have.
 
 ## What goes forward
 
-- **DRX1a: nearby globular clusters, DR4 proper-motion dispersion ratio, form B (REST) vs Newton.** Criteria frozen
-  and committed alone before any DR4 row or any dispersion profile is read. Labelled as the best available, forecast
-  2.5-4.5 sigma, one-sided.
-- Nothing else is frozen: no other candidate reaches 2 sigma with a computable form-B prediction.
+- Nothing is frozen from this survey: no candidate reaches 2 sigma with a computable form-B prediction, so a DR4 run
+  would cost archive time and return a LEVEL by construction.
+- What could become sharp (not DR4 alone): a globular-cluster ratio with the mass profile pinned by deep HST / JWST
+  mass-function counts at several radii (would need rh_m / rh_l to about 0.03); a form-B N-body for the Pal 5 tails
+  (unscreened escape at r_J 50-100 pc > L*), so its tail asymmetry can be predicted at all.
 
 ## Files
 
 - `survey_gc_forecast.py` / `.out`: the cluster forecast (D10's solver imported unedited; structural columns only of
   `real_research/data/globular_clusters/baumgardt_gc_parameters.tsv`; crude flat 230 km/s Milky Way field).
 - `survey_lmc_forecast.py` / `.out`: the LMC rotation forecast.
+- `survey_newton_model_spread.py` / `.out`: the red team of rank 1 (Newton's ratio across cluster models).
 - Record read for the ranking: CQ1, CQ2, D10, CFG820, H5, X3 (screening); LMC1, RFX1 (LMC); KZD1, OCR1, QAC1, BMS1,
   RPC1 notes; DR4TL1 TASKS.md rows 56, 73, 74; FORM6.
