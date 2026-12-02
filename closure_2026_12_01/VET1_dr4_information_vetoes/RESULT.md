@@ -173,3 +173,77 @@ No veto counts exist until the fetch runs.
 To resume: re-run the K2 command of `NEEDS_GO.md` (its cache makes it resumable) when the anonymous queue has room,
 then the DR4 fetch, rows and `vet1_addition_splits.py`. kappa = 1/2 FITTED; footings never pooled. VET1 has no verdict
 weight for any theory.
+
+## 2026-12-02 (22:40-22:56 UTC): K2 run, DR4 rows P / V1 / V2c / V2 / V12 under V1 reading R1, and an addition
+
+Per-star files (outside the repo, `../_external_data/vet1/`), fetched by the release-day session under its own access
+with the GO VET1 DR3 / GO VET1 lines (this lane's anonymous attempt above was refused):
+- DR3 `vet1_columns_dr3.csv` sha256 af492ebaafa5dd10...: 25 queries, 12,420 of 12,420 stars.
+- DR4 `vet1_columns_dr4.csv`, first version sha256 a5f4a8e97a4bb627... (30 queries on `gaiadr4.all_source_rvs`,
+  14,831 of 14,832 stars), then rewritten after the spec commit 43de837d9c with `gaiadr4.spurious_signal` added
+  (sha256 28b7bce0207b4032...; 30 more queries; 14,832 of 14,832 stars have a spurious_signal row, 10,934 with a
+  non-null `astro_scanangle_sig35`, 398 above 3.7). Its four V2 columns are byte-identical to the first version
+  (re-serialised sha256 equals a5f4a8e97a4bb627...).
+- V1 reading: **R1** (`astro_scanangle_sig35 > 3.7`), owner decision 2026-12-02p (commit 46a48644b4), set in
+  `vet1_spec_dr4.json` alone in commit 43de837d9c before the V1 table was fetched.
+
+**K2: PASS (ran, printed its rows; NON-SCORING).** `vet1_k2_dr3.out` / `.json`. P 1.0750 +- 0.0550 / 1.0775 +- 0.0513
+(= the K1 values); V2c N 3,365 (2,845 dropped); V2 N 3,170 (195 removed), shift -0.077 / +0.250 sigma_fit(V2c);
+V1 / V12 NOT RUN (no DR3 counterpart). With K1 and K3 passed earlier and both twins biting, section 6 is satisfied;
+the word NOT READY does not apply.
+
+**DR4 rows** (`vet1_dr4_rows.out` / `.json`; frozen pipeline sha256 7c884e0e... confirmed; `VET1_FIT_GATE=idle`,
+no release wrapper alive; footings never pooled):
+
+| Row | N | removed | canonical gamma-hat +- sigma_fit, shift | alt gamma-hat +- sigma_fit, shift |
+|---|---|---|---|---|
+| P | 7,416 | 0 | 1.1375 +- 0.0475 (reference) | 1.1575 +- 0.0488 (reference) |
+| V1 (R1) | 7,029 | 387 | 1.1375 +- 0.0488, +0.000 vs P | 1.1425 +- 0.0463, -0.308 vs P |
+| V2c | 7,277 | 139 | 1.1275 +- 0.0475 (control) | 1.1425 +- 0.0450 (control) |
+| V2 | 7,060 | 217 (from V2c) | 1.1375 +- 0.0463, +0.211 vs V2c | 1.1625 +- 0.0488, +0.444 vs V2c |
+| V12 | 6,828 | 588 | 1.1500 +- 0.0500, +0.263 vs P | 1.1575 +- 0.0500, +0.000 vs P |
+
+Section 5 word for V1, V2 and V12 on both footings: **"No contamination signal from this veto"** (|shift| < 2
+sigma_fit). P reproduces the registered headline gamma-hat (1.1375 / 1.1575). The headline stands; VET1 changes no
+label. Stars vetoed: V1 398, V2 222; stars V2 can see (rv_nb_transits >= 10): 14,692 of 14,832.
+
+The one star with no `all_source_rvs` row (source_id 1130335581563940480, in the pair on catalogue line 560):
+section 3 ("Stars with no RV or fewer than 10 transits are not vetoed (V2 cannot see them)") and DEPARTURES R-d: it is
+not V2-vetoed and its pair is not in V2c (it is one of the 139 pairs V2c drops); it stays in P, V1 and V12 unless V1
+vetoes it.
+
+### ADDITION, outside the frozen criteria (post hoc; coordinator's request; no word attached)
+
+`vet1_addition_splits.py` -> `vet1_addition_splits_dr4.out` / `.json`. Pairs removed per veto (V2: from V2c; V1 and
+V12: from P) in DR4HC1's RUWE thirds (pair's larger RUWE from the local DR4 extract; edges 1.0127 / 1.0386) and the
+mass halves (M1 + M2 split at 1.2535):
+
+| Group | N | V2c keeps | V2 removes (of V2c) | V1 removes | V12 removes |
+|---|---|---|---|---|---|
+| all | 7,416 | 7,277 | 217 (2.98 %) | 387 | 588 |
+| cleanest RUWE third | 2,468 | 2,423 | 65 (2.68 %) | 70 | 134 |
+| top RUWE third | 2,468 | 2,422 | 87 (3.59 %) | 232 | 306 |
+| low-mass half | 3,708 | 3,646 | 52 (1.43 %) | 158 | 208 |
+| high-mass half | 3,708 | 3,631 | 165 (4.54 %) | 229 | 380 |
+
+`vet1_addition_rb_gamma.py` -> `vet1_addition_rb_gamma_dr4.out` / `.json`. For each veto, survivors = pairs with
+neither star vetoed (pairs the veto cannot see are kept, so V2 survivors are not row V2), removed = the rest. r_b =
+DP8's registered ratio (its own bootstrap), weighted mean over the seven bins (weights 1/sig^2); gamma = the frozen
+pipeline's --catalog fit on the part. The full sample reproduces the registered seven r_b and gamma; V1 and union
+survivors reproduce rows V1 and V12 exactly.
+
+| Part | N | r_b weighted mean | gamma canonical | gamma alt |
+|---|---|---|---|---|
+| full | 7,416 | +0.0438 +- 0.0092 | 1.1375 +- 0.0475 | 1.1575 +- 0.0487 |
+| V2 survivors | 7,197 | +0.0418 +- 0.0092 | 1.1525 +- 0.0475 | 1.1575 +- 0.0462 |
+| V2 removed | 219 | +0.0523 +- 0.0573 | fit fails | fit fails |
+| V1 survivors | 7,029 | +0.0333 +- 0.0095 | 1.1375 +- 0.0487 | 1.1425 +- 0.0462 |
+| V1 removed | 387 | +0.2562 +- 0.0481 | 1.2725 +- 0.3000 | 1.2075 +- 0.3000 |
+| union survivors | 6,828 | +0.0353 +- 0.0097 | 1.1500 +- 0.0500 | 1.1575 +- 0.0500 |
+| union removed | 588 | +0.2063 +- 0.0340 | 1.2150 +- 0.2862 | 1.2775 +- 0.2687 |
+
+"fit fails": the frozen pipeline's `fit_gamma` raises (no grid point within delta-chi2 1 of the minimum) on 219 pairs.
+A sigma_fit of 0.3000 is half the full gamma grid (0.90-1.50): the fit is unconstrained there. Per-bin r_b and bin
+counts are in the `.out`. Statistical errors only; the removed parts are small and their bins hold 3-181 pairs.
+
+kappa = 1/2 FITTED; footings never pooled. VET1 has no verdict weight for any theory; no registered label changes.
