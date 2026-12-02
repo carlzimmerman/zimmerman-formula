@@ -31,3 +31,15 @@
   - Newton times a constant 1.044, the kind of factor unseen companions give, fits at chi2 5.1.
   - **Tension recorded, not resolved:** this lane's frozen G2 is Arm A's registered band. A form fitted to the DR4 shape
     would read FAILS at G2 as frozen. The shape stays information beside the gates; no gate is changed after the data.
+- 2026-12-02 about 21:45 UTC. **POST HOC information from the lead's AST1 lane** (`closure_2026_12_03/AST1_astra_ideas_against_dr4/RESULT.md`,
+  local commits 29a77d5f76 criteria, d3103553ef results).
+  - One fixed screen length cannot serve both wide binaries and outer globular clusters: 0.050 / 0.048 pc half-screens a
+    1.25 Msun pair at 10 kAU, and at that length outer globulars pay Delta chi2 +18.9 / +21.2.
+  - A mass-scaled screen would need p about 0.45. A Vainshtein radius (p = 1/3) and native stiffness (p < 1/4) sit where
+    FN6's DR4 seal reads EXCLUDED on canonical. **p is carried as a gate-relevant number for families S and E.**
+  - A kappa-tied per-system length xi = r_M / 2 has no free parameter, but the Sun and most pairs fall below the
+    Amendment 14 Solar-System floor. It enters as a row of family S.
+  - The DR4 excess depends on pair mass (low-mass half larger, +0.061 +- 0.019 at fixed separation). That is predicted
+    by neither an acceleration-keyed law nor a fixed screen, and is what a noise or contamination systematic would give
+    (lead lane DR4NZ1 running). **The size of the excess to be explained is UNCERTAIN downward; no screen is tuned to
+    the current bins.**
