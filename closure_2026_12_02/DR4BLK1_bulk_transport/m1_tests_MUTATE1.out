@@ -1,0 +1,19 @@
+M1_MUTATE=1
+[PASS] ids are 19-digit and float64 would change some
+[FAIL] sorted: row-group selection equals full scan  (677 vs 705 rows; 12 of 13 row groups selected; stats present True)
+[PASS] sorted: two-stage read (identifier column, then the rest at the found rows) equals the one-stage read  (row groups with a wanted row 12)
+[FAIL] shuffled: row-group selection equals full scan  (692 vs 705 rows; 7 of 8 row groups selected; stats present True)
+[PASS] shuffled: two-stage read (identifier column, then the rest at the found rows) equals the one-stage read  (row groups with a wanted row 7)
+[PASS] 19-digit ids exact after the read
+[PASS] float32 keeps type and value; NULL stays NULL
+[PASS] float64 keeps type and value; NULL stays NULL
+[PASS] astropy view: int64 / float64 / float32, NULL masked
+[FAIL] nostats: row-group selection equals full scan  (632 vs 705 rows; 9 of 10 row groups selected; stats present False)
+[PASS] nostats: two-stage read (identifier column, then the rest at the found rows) equals the one-stage read  (row groups with a wanted row 9)
+[PASS] SPM1 ran unmodified on the bulk layer (exit 0, K4 PASS)  (exit 0, queries 3)
+[PASS] toy counts: no row 10, NULL-both 5 dropped, 10 from all-source, 5 with two candidates  ({"stars": 400, "written": 385, "no_counterpart": 10, "one": 385, "several": 5, "dr4_id_differs": 0, "from_gaia_source": 375, "from_all_source": 10, "dropped": {"no_counterpart": 10, "pm_null": 5}})
+[PASS] toy values and identifiers exact in SPM1's file (nearer candidate chosen)
+[PASS] SPM1's cached row dictionaries hold None for NULL (never 0)
+[PASS] SPM1 script unchanged by the run (sha256)  (eb15b4f6f9bba6c9)
+[PASS] reader refuses any URL outside the bulk repository
+B1: 14 of 17 checks pass -> FAIL

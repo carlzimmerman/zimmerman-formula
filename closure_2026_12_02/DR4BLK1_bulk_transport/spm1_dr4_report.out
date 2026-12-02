@@ -1,0 +1,33 @@
+SPM1 release dr4; criteria 8f257831ae; SB1 AMENDMENT_A2. kappa = 1/2 FITTED; not theory closed.
+Nothing here says the data favour the framework. No velocity, curve or score is computed here.
+Ou+24 file sha256 02c932028149e5d4; rows 120309; distinct DR3 ids used 120309
+spec: cross-match gaiadr4.dr3_neighbourhood; curated gaiadr4.gaia_source; all-source gaiadr4.all_source_astrometry
+cross-match: 140536 rows for 120297 of 120309 stars (241 queries)
+proper motions: curated 120297 of 120297 (241 queries); all-source asked 804, got 804 (2 queries)
+A2.6 counts: {"stars": 120309, "written": 120293, "no_counterpart": 12, "one": 106161, "several": 14136, "dr4_id_differs": 1947, "from_gaia_source": 119493, "from_all_source": 800, "dropped": {"no_counterpart": 12, "pm_null": 4}}
+A2.6 per bin from 15 kpc (Ou's RGC, the DR3 gate's edges; SB1's DR4 bins may differ):
+  [15.0,15.5) stars 1139 written 1139 none 0 one 1064 several 75
+  [15.5,16.0) stars 941 written 941 none 0 one 891 several 50
+  [16.0,16.5) stars 764 written 764 none 0 one 710 several 54
+  [16.5,17.0) stars 652 written 652 none 0 one 605 several 47
+  [17.0,17.5) stars 542 written 542 none 0 one 504 several 38
+  [17.5,18.0) stars 488 written 488 none 0 one 448 several 40
+  [18.0,18.5) stars 409 written 409 none 0 one 387 several 22
+  [18.5,19.0) stars 418 written 418 none 0 one 389 several 29
+  [19.0,19.5) stars 354 written 354 none 0 one 325 several 29
+  [19.5,20.0) stars 307 written 307 none 0 one 281 several 26
+  [20.0,20.5) stars 292 written 292 none 0 one 266 several 26
+  [20.5,21.0) stars 246 written 246 none 0 one 229 several 17
+  [21.0,21.5) stars 225 written 225 none 0 one 207 several 18
+  [21.5,22.0) stars 233 written 233 none 0 one 206 several 27
+  [22.0,22.5) stars 175 written 175 none 0 one 150 several 25
+  [22.5,23.0) stars 160 written 160 none 0 one 147 several 13
+  [23.0,23.5) stars 164 written 164 none 0 one 144 several 20
+  [23.5,24.0) stars 149 written 149 none 0 one 130 several 19
+  [24.0,25.0) stars 331 written 331 none 0 one 286 several 45
+  [25.0,26.0) stars 295 written 295 none 0 one 268 several 27
+  [26.0,27.5) stars 459 written 459 none 0 one 394 several 65
+  [27.5,34.5) stars 1784 written 1784 none 0 one 1529 several 255
+K4 median |DR4 - DR3| pmra 0.03354, pmdec 0.03513 mas/yr (< 0.1 each) -> PASS
+files: sb1_pm_dr4.csv sha256 171a0fca8a5b30cd3361d71af7a842eef3d127cc2bbacadf8d2fe5db9b169935 (120293 rows); sb1_pm_dr4_single.csv sha256 49bb0fcf21627bba90b11b2b933086b8ee098b822473364fbeb2de8007aa9d99
+next: python3 -B closure_2026_11_25/SB1_self_built_dr4_curve/sb1_curve_a2.py --catalog OU.fits --run dr4 --pm _external_data/sb1_dr4_bulk/sb1_pm_dr4.csv  (sha256 of the script must be 4b431be2...)
