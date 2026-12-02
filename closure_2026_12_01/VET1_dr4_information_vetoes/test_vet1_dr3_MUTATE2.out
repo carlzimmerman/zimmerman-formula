@@ -1,0 +1,20 @@
+VET1 DR3 checks. NON-SCORING: every DR3 number below is a code-path test, never a result.
+kappa = 1/2 FITTED; footings never pooled; VET1 has no verdict weight for any theory.
+*** TWIN RUN VET1_MUTATE=2 (fits skipped: True) ***
+T0   PASS  frozen pipeline sha256 7c884e0e0a4cb9cb... (must be 7c884e0e...)
+DR3 catalogue real_research/data/widebinaries/dr3_extract/wide_binaries_dr3.csv sha256 6fff64d964ebaa72; stored log dr4_push_2026_11_05/DP3_release_day/dry_run_dr3/pipeline_dr3_extract_builder.log
+L1   PASS  V2 vetoes exactly 2 of 9 planted stars (rows 1 and 5: nb>=10, gof>4, p<=0.01); got 2
+L2   FAIL  pair with ONE star vetoed is removed (V1 [True, True], V2 [True, True], V12 [True, True], V2c [True, True])
+L3   PASS  blank / null columns: not vetoed by V1 or V2, not in V2c (V2 cannot see them)
+L4   PASS  spec v2.rule two_condition ignores the p-value; three_condition requires p <= 0.01
+L5   PASS  section 5 words at -2/-1.999/0/1.999/2/-5: ['Consistent with contamination', 'No contamination signal from this veto', 'No contamination signal from this veto', 'No contamination signal from this veto', 'Veto raises gamma-hat', 'Consistent with contamination']
+L5b  PASS  the three words are the frozen strings
+L6   PASS  P with 999 pairs -> NOT EVALUABLE N = 999; fits started 0
+L7   PASS  vet1_fetch.py refuses with exit 10 and creates nothing (DR4, DR3): [(10, True), (10, True)]
+L8   PASS  fetch plan with V1 unset ['gaiadr4.all_source_rvs']; with R2 set ['gaiadr4.all_source_rvs', 'gaiadr4.spurious_signal', 'gaiadr4.vari_summary']
+L9   PASS  spec v1.reading null (NEEDS OWNER) -> no V1 / V12 mask; printed NOT RUN
+L10  PASS  socket guard active in the test process
+L11  PASS  candidate V1 readings R1-R4 evaluate planted values as written in the spec
+K2   NOT RUN  DR3's rv_nb_transits / rv_renormalised_gof / rv_chisq_pvalue are not on disk (stage_A.npz and the chunk files carry radial_velocity / radial_velocity_error only); fetching them needs 'GO VET1 DR3' (NEEDS_GO.md).
+fits skipped (--skip-fits): K1, K3, S1 not run in this invocation
+SUMMARY: 12 pass, 1 fail; K2 NOT RUN. FAILURES PRESENT

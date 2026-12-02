@@ -1,0 +1,68 @@
+VET1 DR3 checks. NON-SCORING: every DR3 number below is a code-path test, never a result.
+kappa = 1/2 FITTED; footings never pooled; VET1 has no verdict weight for any theory.
+T0   PASS  frozen pipeline sha256 7c884e0e0a4cb9cb... (must be 7c884e0e...)
+DR3 catalogue real_research/data/widebinaries/dr3_extract/wide_binaries_dr3.csv sha256 6fff64d964ebaa72; stored log dr4_push_2026_11_05/DP3_release_day/dry_run_dr3/pipeline_dr3_extract_builder.log
+L1   PASS  V2 vetoes exactly 2 of 9 planted stars (rows 1 and 5: nb>=10, gof>4, p<=0.01); got 2
+L2   PASS  pair with ONE star vetoed is removed (V1 [False, True], V2 [False, True], V12 [False, True], V2c [True, True])
+L3   PASS  blank / null columns: not vetoed by V1 or V2, not in V2c (V2 cannot see them)
+L4   PASS  spec v2.rule two_condition ignores the p-value; three_condition requires p <= 0.01
+L5   PASS  section 5 words at -2/-1.999/0/1.999/2/-5: ['Consistent with contamination', 'No contamination signal from this veto', 'No contamination signal from this veto', 'No contamination signal from this veto', 'Veto raises gamma-hat', 'Consistent with contamination']
+L5b  PASS  the three words are the frozen strings
+L6   PASS  P with 999 pairs -> NOT EVALUABLE N = 999; fits started 0
+L7   PASS  vet1_fetch.py refuses with exit 10 and creates nothing (DR4, DR3): [(10, True), (10, True)]
+L8   PASS  fetch plan with V1 unset ['gaiadr4.all_source_rvs']; with R2 set ['gaiadr4.all_source_rvs', 'gaiadr4.spurious_signal', 'gaiadr4.vari_summary']
+L9   PASS  spec v1.reading null (NEEDS OWNER) -> no V1 / V12 mask; printed NOT RUN
+L10  PASS  socket guard active in the test process
+L11  PASS  candidate V1 readings R1-R4 evaluate planted values as written in the spec
+K2   NOT RUN  DR3's rv_nb_transits / rv_renormalised_gof / rv_chisq_pvalue are not on disk (stage_A.npz and the chunk files carry radial_velocity / radial_velocity_error only); fetching them needs 'GO VET1 DR3' (NEEDS_GO.md).
+K1+K3 on the local DR3 build (wide_binaries_dr3.csv = DP3 dry-run 'extract_builder' CSV):
+       fitting row P (N = 6210) ...
+       fitting row V1 (N = 6210) ...
+       fitting row V12 (N = 6210) ...
+       P    [canonical] N = 6210, pairs removed 0, gamma-hat = 1.0750 +- 0.05500; reference row
+       P    [alt      ] N = 6210, pairs removed 0, gamma-hat = 1.0775 +- 0.05125; reference row
+       V1   [canonical] N = 6210, pairs removed 0, gamma-hat = 1.0750 +- 0.05500; shift vs P = +0.000 sigma_fit(P) -> No contamination signal from this veto
+       V1   [alt      ] N = 6210, pairs removed 0, gamma-hat = 1.0775 +- 0.05125; shift vs P = +0.000 sigma_fit(P) -> No contamination signal from this veto
+       V2c  NOT EVALUABLE  N = 0 (pairs removed 6210; N = 0 < 1000)
+       V2   NOT EVALUABLE  N = 0 (pairs removed 0; N = 0 < 1000)
+       V12  [canonical] N = 6210, pairs removed 0, gamma-hat = 1.0750 +- 0.05500; shift vs P = +0.000 sigma_fit(P) -> No contamination signal from this veto
+       V12  [alt      ] N = 6210, pairs removed 0, gamma-hat = 1.0775 +- 0.05125; shift vs P = +0.000 sigma_fit(P) -> No contamination signal from this veto
+       per-star counts: {"stars_in_catalogue": 12420, "v2_vetoed_stars": 0, "v2_seen_stars": 0, "v1_vetoed_stars": 0, "v1_reading": "T_flag"}
+K1   PASS  [extract_builder canonical] P gamma-hat 1.0749999999999962 vs fresh pipeline 1.075 (|d| 3.8e-15) and stored dry-run log 1.075 (|d| 3.8e-15); tolerance 1e-9
+K1s  PASS  [extract_builder canonical] P sigma_fit 0.05499999999999883 vs printed 0.055 / 0.055 (the pipeline prints 4 decimals: tolerance 5e-5)
+K1   PASS  [extract_builder alt] P gamma-hat 1.0774999999999961 vs fresh pipeline 1.0775 (|d| 3.8e-15) and stored dry-run log 1.0775 (|d| 3.8e-15); tolerance 1e-9
+K1s  PASS  [extract_builder alt] P sigma_fit 0.05124999999999891 vs printed 0.0512 / 0.0512 (the pipeline prints 4 decimals: tolerance 5e-5)
+K3   FAIL  [extract_builder] V1 with a veto that flags no star: removed 0, subset identical to the input CSV, separate fit, gamma-hat and sigma_fit equal to P exactly, shift 0 (No contamination signal from this veto)
+K3   FAIL  [extract_builder] V12 with a veto that flags no star: removed 0, subset identical to the input CSV, separate fit, gamma-hat and sigma_fit equal to P exactly, shift 0 (No contamination signal from this veto)
+K1 on the DP3 dry-run 'cones-literal' DR3 CSV (the DR4 primary's --cut13 cones-literal analogue):
+       fitting row P (N = 6180) ...
+       P    [canonical] N = 6180, pairs removed 0, gamma-hat = 1.1375 +- 0.05750; reference row
+       P    [alt      ] N = 6180, pairs removed 0, gamma-hat = 1.0875 +- 0.05375; reference row
+       V1   NOT RUN (V1 reading not set (NEEDS OWNER (pre-data)))
+       V2c  NOT EVALUABLE  N = 0 (pairs removed 6180; N = 0 < 1000)
+       V2   NOT EVALUABLE  N = 0 (pairs removed 0; N = 0 < 1000)
+       V12  NOT RUN (V1 reading not set (NEEDS OWNER (pre-data)))
+       per-star counts: {"stars_in_catalogue": 12360, "v2_vetoed_stars": 0, "v2_seen_stars": 0, "v1_vetoed_stars": null, "v1_reading": null}
+K1   PASS  [cones_literal canonical] P gamma-hat 1.1374999999999948 vs fresh pipeline 1.1375 (|d| 5.1e-15) and stored dry-run log 1.1375 (|d| 5.1e-15); tolerance 1e-9
+K1s  PASS  [cones_literal canonical] P sigma_fit 0.057499999999998774 vs printed 0.0575 / 0.0575 (the pipeline prints 4 decimals: tolerance 5e-5)
+K1   PASS  [cones_literal alt] P gamma-hat 1.087499999999996 vs fresh pipeline 1.0875 (|d| 4.0e-15) and stored dry-run log 1.0875 (|d| 4.0e-15); tolerance 1e-9
+K1s  PASS  [cones_literal alt] P sigma_fit 0.053749999999998854 vs printed 0.0537 / 0.0537 (the pipeline prints 4 decimals: tolerance 5e-5)
+       fitting row P (N = 6210) ...
+       fitting row V1 (N = 5605) ...
+       fitting row V2c (N = 4984) ...
+       fitting row V2 (N = 4088) ...
+       fitting row V12 (N = 4663) ...
+     S1 (SYNTHETIC planted columns, NON-SCORING, NOT K2):
+       P    [canonical] N = 6210, pairs removed 0, gamma-hat = 1.0750 +- 0.05500; reference row
+       P    [alt      ] N = 6210, pairs removed 0, gamma-hat = 1.0775 +- 0.05125; reference row
+       V1   [canonical] N = 5605, pairs removed 605, gamma-hat = 1.0850 +- 0.06250; shift vs P = +0.182 sigma_fit(P) -> No contamination signal from this veto
+       V1   [alt      ] N = 5605, pairs removed 605, gamma-hat = 1.0775 +- 0.05250; shift vs P = +0.000 sigma_fit(P) -> No contamination signal from this veto
+       V2c  [canonical] N = 4984, pairs removed 1226, gamma-hat = 1.1175 +- 0.06750; control row for V2 (no shift)
+       V2c  [alt      ] N = 4984, pairs removed 1226, gamma-hat = 1.0600 +- 0.05625; control row for V2 (no shift)
+       V2   [canonical] N = 4088, pairs removed 896, gamma-hat = 1.1075 +- 0.07750; shift vs V2c = -0.148 sigma_fit(V2c) -> No contamination signal from this veto
+       V2   [alt      ] N = 4088, pairs removed 896, gamma-hat = 1.0425 +- 0.06250; shift vs V2c = -0.311 sigma_fit(V2c) -> No contamination signal from this veto
+       V12  [canonical] N = 4663, pairs removed 1547, gamma-hat = 1.0750 +- 0.06750; shift vs P = +0.000 sigma_fit(P) -> No contamination signal from this veto
+       V12  [alt      ] N = 4663, pairs removed 1547, gamma-hat = 1.0525 +- 0.05750; shift vs P = -0.488 sigma_fit(P) -> No contamination signal from this veto
+       per-star counts: {"stars_in_catalogue": 12420, "v2_vetoed_stars": 1033, "v2_seen_stars": 11123, "v1_vetoed_stars": 618, "v1_reading": "T_flag"}
+S1   PASS  every row P / V1 / V2c / V2 / V12 fitted on both footings and printed a frozen word (synthetic vetoes)
+SUMMARY: 22 pass, 2 fail; K2 NOT RUN. FAILURES PRESENT
