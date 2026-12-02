@@ -45,6 +45,13 @@ def P(*a):
 def load(release, data):
     fs = sorted(glob.glob(os.path.join(data, f"kzd1_{release}_chunk*.csv")))
     D = pd.concat([pd.read_csv(f, low_memory=False) for f in fs], ignore_index=True)
+    up = os.path.join(data, f"kzd1_{release}_rvs.csv")                 # D8: variability columns fetched by upload
+    if "rv_chisq_pvalue" not in D.columns and os.path.exists(up):
+        U = pd.read_csv(up)
+        D = D.merge(U, on="source_id", how="left")
+        fs = fs + [up]
+    if "rv_chisq_pvalue" not in D.columns:
+        P("WARNING: no rv_chisq_pvalue column: the RV-variability veto is not applied")
     T = {}
     for c in D.columns:
         if c == "radial_velocity_origin":

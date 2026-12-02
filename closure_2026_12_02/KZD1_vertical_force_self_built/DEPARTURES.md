@@ -63,3 +63,19 @@ time, files `kzd1_dr4_chunkII_J.csv`). Same ADQL, columns and cuts; only the ran
 - D7 note (20:03Z): a quarter-size job also returned HTTP 500 (after 29 min), and a test job on 1/4096 of a chunk did not
   finish in 15 min, with or without the join; ESA's queue, not the query, is the block. The fetch keeps retrying with
   back-off; nothing about the query is changed further.
+
+## D8. The all_source_rvs join moved out of the main query (forced by ESA)
+After D7 the sub-range jobs still failed (HTTP 500 and network time-outs at 6-30 min), while the release chain's own
+gaia_source scans of the same shape (no join) succeeded today. The main DR4 query now reads gaia_source alone (same
+columns except rv_chisq_pvalue and rv_nb_stat_transits_robust; same cuts); `kzd1_fetch_rvs.py` then fetches those two
+columns from all_source_rvs for every row with a radial velocity by uploading the source_ids. The veto rule is
+unchanged; if the upload step cannot run, the run says so and the veto is not applied (printed as a warning).
+- **D8 withdrawn (21:2xZ, before any DR4 row):** the real cause of the 500s was found (D9); the frozen query with its
+  join runs (a 1/1024-size test: 133 rows in 7 s). The main fetch uses the frozen join again; `kzd1_fetch_rvs.py` and
+  the loader's merge stay only as an unused fallback.
+
+## D9. LOG10 of a negative parallax (the cause of ESA's HTTP 500)
+ESA's error text: "cannot take logarithm of a negative number": the database evaluates the M_obs predicate on rows with
+negative parallax before the parallax >= 0.12 cut. The predicate now reads `LOG10(ABS(g.parallax) + 0.000000001)`;
+for every row with parallax >= 0.12 it equals the frozen expression to 4e-8 mag, and the server-side M_obs window is
+only a margin ([-1.5, 1.5] around the applied [-1, 1]), so the selected rows are the same. Same change in the DR3 query.

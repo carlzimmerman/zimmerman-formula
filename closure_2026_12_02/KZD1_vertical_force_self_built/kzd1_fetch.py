@@ -17,15 +17,27 @@ g.radial_velocity, g.radial_velocity_error, g.radial_velocity_origin, g.rv_renor
 r.rv_nb_stat_transits_robust
 FROM gaiadr4.gaia_source AS g LEFT OUTER JOIN gaiadr4.all_source_rvs AS r ON r.source_id = g.source_id
 WHERE g.phot_g_mean_mag <= 15.0 AND ABS(g.b) >= 20 AND g.parallax_over_error >= 5 AND g.ruwe < 1.4 AND g.bp_rp >= 0.9
-AND g.parallax >= 0.12 AND g.phot_g_mean_mag + 5 * LOG10(g.parallax) - 10 BETWEEN -1.5 AND 1.5
+AND g.parallax >= 0.12 AND g.phot_g_mean_mag + 5 * LOG10(ABS(g.parallax) + 0.000000001) - 10 BETWEEN -1.5 AND 1.5
 AND g.source_id >= {lo} AND g.source_id < {hi}"""
+
+# D8: the main DR4 query without the all_source_rvs join; the variability columns come afterwards by upload (RVS_UP)
+DR4_NOJOIN = """SELECT g.source_id, g.l, g.b, g.parallax, g.parallax_error, g.tentative_parallax_bias, g.pmra, g.pmdec, g.pmra_error,
+g.pmdec_error, g.pmra_pmdec_corr, g.parallax_pmra_corr, g.parallax_pmdec_corr, g.phot_g_mean_mag, g.bp_rp, g.ebpminrp, g.ruwe,
+g.radial_velocity, g.radial_velocity_error, g.radial_velocity_origin, g.rv_renormalised_gof
+FROM gaiadr4.gaia_source AS g
+WHERE g.phot_g_mean_mag <= 15.0 AND ABS(g.b) >= 20 AND g.parallax_over_error >= 5 AND g.ruwe < 1.4 AND g.bp_rp >= 0.9
+AND g.parallax >= 0.12 AND g.phot_g_mean_mag + 5 * LOG10(ABS(g.parallax) + 0.000000001) - 10 BETWEEN -1.5 AND 1.5
+AND g.source_id >= {lo} AND g.source_id < {hi}"""
+
+RVS_UP = """SELECT r.source_id, r.rv_chisq_pvalue, r.rv_nb_stat_transits_robust
+FROM gaiadr4.all_source_rvs AS r JOIN tap_upload.ids AS u ON u.source_id = r.source_id"""
 
 DR3 = """SELECT source_id, l, b, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr,
 parallax_pmra_corr, parallax_pmdec_corr, phot_g_mean_mag, bp_rp, ebpminrp_gspphot AS ebpminrp, ruwe, radial_velocity,
 radial_velocity_error, rv_renormalised_gof, rv_chisq_pvalue, rv_nb_transits AS rv_nb_stat_transits_robust
 FROM gaiadr3.gaia_source
 WHERE phot_g_mean_mag <= 15.0 AND ABS(b) >= 20 AND parallax_over_error >= 5 AND ruwe < 1.4 AND bp_rp >= 0.9
-AND parallax >= 0.12 AND phot_g_mean_mag + 5 * LOG10(parallax) - 10 BETWEEN -1.5 AND 1.5
+AND parallax >= 0.12 AND phot_g_mean_mag + 5 * LOG10(ABS(parallax) + 0.000000001) - 10 BETWEEN -1.5 AND 1.5
 AND random_index < 452927442 AND source_id >= {lo} AND source_id < {hi}"""
 
 
@@ -36,7 +48,7 @@ def builder_running():
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--release", choices=("dr3", "dr4"), required=True)
-    ap.add_argument("--out", required=True); ap.add_argument("--chunks", default="0-11"); ap.add_argument("--split", type=int, default=1)   # D7: sub-ranges per chunk
+    ap.add_argument("--out", required=True); ap.add_argument("--chunks", default="0-11"); ap.add_argument("--split", type=int, default=1); ap.add_argument("--nojoin", action="store_true")   # D7: sub-ranges per chunk
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     log = open(os.path.join(a.out, f"kzd1_fetch_{a.release}.log"), "a")
@@ -59,7 +71,7 @@ def main():
             jobs.append((tag, lo, hi))
     for i, lo, hi in jobs:
         f = os.path.join(a.out, f"kzd1_{a.release}_chunk{i}.csv")
-        q = (DR4 if a.release == "dr4" else DR3).format(lo=lo, hi=hi)
+        q = ((DR4_NOJOIN if a.nojoin else DR4) if a.release == "dr4" else DR3).format(lo=lo, hi=hi)
         if os.path.exists(f):
             P(f"chunk {i}: on disk, skipped"); continue
         for wait in (600, 1200, 1800, 1800, 1800, 1800, None):
