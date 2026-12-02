@@ -1,5 +1,7 @@
 # Does a charged wave build the Form B galaxy by its third caustic?
 
+The subsequent [relativistic gate review](RELATIVISTIC_GATES.md) tests the simulated mass against early cosmology and a smooth standing core against all 1,173 native model layouts.
+
 An isolated, self-gravitating wave with live baryons can put the required amount of cold charge inside a forming galaxy without assigning it a halo profile or trapping it at a boundary. In the best-resolved time sequence at the larger wavelength, the first resolved third ray fold enclosed **0.435%** of the compact-galaxy target. As that fold expanded from 23.5 to 48.9 kpc, the enclosed mass crossed the target of **3.1055 × 10¹¹ solar masses**. The charge inside each of those two *fixed* radii decreased over the same interval. Enough charge was present later. Its presence does not explain why the action would construct the adopted galaxy at fold three. [Initial conditions and test](CONTRACT.md) · [Time sequence and convergence](sphere/RESULT.md) · [Form B as adopted](../../../closure_2026_11_29/FORM6_form_b_six_rules_adopted/FORM_B_SIX_RULES.md)
 
 ## From the action to the charge

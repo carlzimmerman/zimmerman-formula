@@ -1,5 +1,6 @@
 """Compile the stated implications and challenge three hypotheses independently."""
 from hashlib import sha256
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -10,7 +11,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1] / "fable_independent_2026/lean_2026"
 filename = sys.argv[1] if len(sys.argv) == 2 else "Rule6.lean"
-files = {"Rule6.lean", "MixedHalo.lean", "PureShock.lean", "ClockFocus.lean", "ClockFamily.lean", "DBITwoGates.lean", "CurvatureClock.lean", "WaveClock.lean", "EpochClock.lean", "FrameCone.lean"}
+files = {"Rule6.lean", "MixedHalo.lean", "PureShock.lean", "ClockFocus.lean", "ClockFamily.lean", "DBITwoGates.lean", "CurvatureClock.lean", "WaveClock.lean", "EpochClock.lean", "FrameCone.lean", "GravityResponse.lean", "FrozenGaia.lean"}
 if len(sys.argv) > 2 or filename not in files:
     raise SystemExit("Usage: python3 verify_lean.py [" + "|".join(sorted(files)) + "]")
 SOURCE = HERE / filename
@@ -101,6 +102,34 @@ if filename == "FrameCone.lean":
         ("remove null convexity margin", "(hQ : 7/10 ≤ Q)", "(hQ : 0 ≤ Q)"),
         ("give the second orientation the same sign", "(hx : x < 0)", "(hx : 0 < x)"),
         ("allow the upper spatial margin to be positive", "(hs : S ≤ -2+2*a)", "(hs : S ≤ 2+2*a)")
+    ]
+if filename == "GravityResponse.lean":
+    controls = [
+        ("reverse the polarization off-diagonal product", "(1-r)*(-d*(1+r))-r*(d*r) = -d", "(1-r)*(-d*(1+r))+r*(d*r) = -d"),
+        ("permit a negative pressure response", "(hr : 0 ≤ r)", "(hr : r ≤ 0)"),
+        ("drop the crossing shift", ": (u+d)^2 = d+d^2", ": u^2 = d+d^2")
+    ]
+if filename == "FrozenGaia.lean":
+    release = HERE.parents[1] / "dr4_push_2026_11_05/DP3_release_day/release_2026_12_02"
+    pipeline = release / "pipeline_dr4.log"
+    systematics_file = release / "sigma_sys_dr4.json"
+    systematics = json.loads(systematics_file.read_text())
+    boxes = {"canonical": ("canonical", 1.1374, 1.1376, 0.0474, 0.0412, 0.0413),
+             "alt": ("alt footing", 1.1574, 1.1576, 0.0486, 0.0299, 0.0301)}
+    for footing, (label, lo, hi, fmin, bmin, bmax) in boxes.items():
+        pattern = rf"^\s*catalog \[a0 {label}\]\s+gamma_inf = ([0-9.]+) \+- ([0-9.]+)\s+\(chi2/bin="
+        matches = re.findall(pattern, pipeline.read_text(), re.MULTILINE)
+        assert len(matches) == 1
+        g, f = map(float, matches[0])
+        b = systematics[footing]["b"]
+        assert lo <= g <= hi and fmin <= f and bmin <= b <= bmax
+        print(f"Verified {footing} inputs: gamma={g}, sigma_fit={f}, sigma_systematic_b={b}")
+    for artifact in (pipeline, systematics_file):
+        print(artifact.name, "SHA256", sha256(artifact.read_bytes()).hexdigest())
+    controls = [
+        ("replace the three-sigma exclusion by two-sigma", "gamma-1 < 3*s", "gamma-1 < 2*s"),
+        ("loosen the alternate amplitude ceiling", "g ≤ 1.1576", "g ≤ 1.1800"),
+        ("allow a canonical statistical error below 0.011", "0.0474 ≤ f", "0.010 ≤ f")
     ]
 with tempfile.TemporaryDirectory() as tmp:
     for i, (label, original, replacement) in enumerate(controls):
