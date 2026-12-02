@@ -89,3 +89,21 @@
     Newton with an error near 0.08.**
   - The word is MIXED: no single added velocity fits the bins, the mass split and the trend together, and RUWE also
     responds to calibration.
+- 2026-12-02 about 22:45 UTC. **Family N (khronon non-stationary response): DEAD at G2, Newtonian.**
+  (`famN_khronon_nonstationary/RESULT.md`; its three scripts re-run here: identical output apart from timing lines, all
+  checks pass, and the twins T1, T2 and T3 each produce their FAIL lines.)
+  - With ARA2's couplings (beta = lambda = 0) the phantom density is a charge carried by the clock's irrotational flow,
+    which responds at about 0.33-0.35 km/s at r_M.
+  - The Sun and every wide binary move through it at >= 220 km/s (Mach 630-1100). That strips the phantom from both:
+    - the moving Sun's |Q2| is <= 0.013 of the Park bound (an estimate with stated margins, not the gate's solver);
+    - moving binaries keep <= 1.4e-4 of Arm A's static boost: Newtonian, so G2 FAILS.
+  - No single suppression factor serves both: G1 needs <= 0.16 and G2 needs >= 0.85.
+  - Post hoc, the bins go to Newton's chi2 27.65.
+  - **Consequence for ARA2.** Its S3 FAIL and its row W (Arm A's band) describe a system at rest in the clock frame,
+    within about 0.3 km/s. For the real, moving Sun and binaries its own equations give Newtonian binaries and a Solar
+    System inside the bound (estimates). The red team's critical findings 1 and 2 are therefore upheld; ARA2's documents
+    are revised accordingly.
+  - Health findings on the static branch (reported, not gated):
+    - the longitudinal coefficient changes sign above 3.187 a0;
+    - the phantom density is negative in a belt across the Galactic field, which breaks Flanagan's stability condition.
+  - Open: couplings beta, lambda > 0 (a transonic window needing a 3-D time-dependent solve).
