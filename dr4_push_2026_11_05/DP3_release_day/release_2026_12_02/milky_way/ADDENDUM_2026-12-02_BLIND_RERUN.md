@@ -27,3 +27,4 @@ These lines correct or add to the RESULT; none changes a label. kappa = 1/2 FITT
 8. Near R0 (7.5-9 kpc) an independent non-Monte-Carlo calculation differs by +4.4, +1.1, +1.5 km/s, traced to five stars
    with parallax signal-to-noise near 1.5 that dominate the frozen Monte Carlo's variance; the DR3 gate run has the same,
    so it is a property of the estimator, not of DR4.
+9. Transport check: the same proper-motion files were rebuilt from ESA's bulk-download repository with SPM1's unmodified selection code; byte-identical (sha256 171a0fca8a5b30cd and 49bb0fcf21627bba on both sides; all 484 query batches, 261,637 rows, agree row for row). DR4BLK1 M1, TRANSPORT IDENTICAL (origin 1f83bae0b7).
