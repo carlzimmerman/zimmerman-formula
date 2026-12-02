@@ -58,3 +58,8 @@ that message; full text in `prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-02c_D
 script reads the line below; it records the download approval for lane DR4BLK1:
 
 GO BULK 2026-12-02 owner "Yes, go ahead": ESA bulk-download repository https://cdn.gea.esac.esa.int/Gaia/gdr4/ (VOParquet, anonymous HTTPS) as transport, a release-day departure, transport only; Milky Way proper motions (Dr3Neighbourhood, GaiaSource, all-source astrometry) at most ~70 GB transferred; wide-binary base extract (GaiaSource, the frozen G3 SELECT and WHERE) ~100-150 GB; multiple-star tables a few GB; neighbour cones a few GB to tens of GB; only filtered rows kept; archive spot-check when ESA's queue admits a query, the archive governing any difference
+
+Owner's words in chat, 2026-12-02: "Keep cut, measure it" (to the cut-13 duplicate question; decision 2026-12-02d,
+section 2):
+
+GO DUP1 2026-12-02 owner "Keep cut, measure it": report-only id query (inlist, sync) on the neighbours that caused cut-13 rejections in G8, columns source_id, astrometric_duplicate_source_id, spurious_class from gaiadr4.all_source_astrometry; information only; small; logged in; after G8
