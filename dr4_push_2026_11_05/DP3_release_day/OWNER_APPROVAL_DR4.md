@@ -39,3 +39,9 @@ Owner's words in chat, 2026-12-01: "approve G14 too" (G14 described to the owner
 scoring run on the DR4 catalogue that refuses a second run):
 
 GO G14 2026-12-01 owner "approve G14 too": THE ONCE-ONLY CFG825 RUN, python3 -B campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r.py --dr4 pairs_dr4.csv (registered catalogue, --declare-neutral non_single_star, D7 N5); writes cfg816_r_dr4_results.json and refuses a second run; any later change is a Departure; offline, seconds (B = 2,000); only after G8, O12 and the pair table are built; on or after 2026-12-02 06:00 EST
+
+Owner's words in chat, 2026-12-02: "Yes, approve the wider G5 fetch" (to: widen GO G5 from "the 6 counted tables +
+all_source_flags" to the cut-12 fetch as now placed, 16 counted tables plus 3 diagnostic tables, still small). This
+line widens the scope of the G5 line above; it is not a new step:
+
+GO G5 2026-12-02 owner "Yes, approve the wider G5 fetch": DP5 fetch_nss_dr4.py --transport inlist on the sample's component ids, the 16 counted tables (A17's six; nss_acceleration_astro_supp, nss_multiple_orbits_supp, nss_two_body_orbit_supp, nss_resolved_pair_supp; bh_two_body_orbit, rvs_two_body_orbit, resolved_pair_orbit, rv_combined_orbital_solutions, rv_constrained_multiple_systems, rv_constrained_single_systems; decisions 2026-12-02 and 12-02b) + the 3 A17 diagnostic tables (nss_masses, nss_multiplicity, optical_pair) + the all_source_flags non_single_star join; preceded by SELECT DISTINCT solution_type on nss_resolved_pair and nss_resolved_pair_supp; < 50 MB; anonymous; after G3/G4
