@@ -1,0 +1,108 @@
+{
+ "lane": "ARA3 G6 outer globulars (Arm A kernel)",
+ "twin": true,
+ "inputs": {
+  "doors_push_2026_10_22/D10_native_Lstar/d10_native_lstar_results.json": "335fafd3f66a04df",
+  "doors_push_2026_10_22/D10_native_Lstar/d10_solver.py": "3aa96a78cd5e02e1",
+  "doors_push_2026_10_22/D10_native_Lstar/d10_native_lstar.py": "b66acaac65d9c39e",
+  "campaign_fresh_gravity/CFG332_globulars_three_routes/cfg332_globulars_results.json": "6c490066c685ceff",
+  "real_research/data/globular_clusters/baumgardt_gc_parameters.tsv": "d9015d6662b76124",
+  "real_research/data/globular_clusters/baumgardt_gc_veldisp_profiles.tsv": "84f854a9fab9d0ef",
+  "closure_2026_12_03/ARA3_action_search_all_gates/gateG6_outer_globulars/G6_CRITERIA.md": "3866f37d89458cb6",
+  "closure_2026_12_03/ARA3_action_search_all_gates/gateG6_outer_globulars/g6_solver.py": "0f36d88bd5c35a51"
+ },
+ "clusters": {
+  "NGC 2419": {
+   "so": 4.7709349741847795,
+   "eso": 0.4808205887057837,
+   "N": 62,
+   "LV": 502102.1193819449,
+   "rhl": 19.76,
+   "RGC": 95.93,
+   "D": 88.47,
+   "Rbin_pc": 19.76,
+   "Rbin": 1.0,
+   "MLdyn_N": 1.61
+  },
+  "Pal 3": {
+   "so": 1.7,
+   "eso": 0.33999999999999997,
+   "N": 22,
+   "LV": 12929.540492572054,
+   "rhl": 20.16,
+   "RGC": 98.17,
+   "D": 94.84,
+   "Rbin_pc": 11.104094247691078,
+   "Rbin": 0.5507983257783273,
+   "MLdyn_N": 1.45
+  },
+  "Pal 4": {
+   "so": 0.88,
+   "eso": 0.185,
+   "N": 23,
+   "LV": 18381.893522253922,
+   "rhl": 15.88,
+   "RGC": 104.05,
+   "D": 101.39,
+   "Rbin_pc": 13.129357380069328,
+   "Rbin": 0.8267857292235092,
+   "MLdyn_N": 0.81
+  },
+  "Pal 14": {
+   "so": 0.71,
+   "eso": 0.16,
+   "N": 16,
+   "LV": 11564.305789366848,
+   "rhl": 27.63,
+   "RGC": 68.55,
+   "D": 73.58,
+   "Rbin_pc": 27.510676072043246,
+   "Rbin": 0.9956813634470955,
+   "MLdyn_N": 1.7
+  }
+ },
+ "MW_Mb": {
+  "canonical": {
+   "E_lo": 40000000000.0,
+   "E_mid": 60000000000.0,
+   "E_hi": 122867965774.72977
+  },
+  "alt": {
+   "E_lo": 40000000000.0,
+   "E_mid": 60000000000.0,
+   "E_hi": 115351622720.48767
+  }
+ },
+ "checks": {
+  "B1": {
+   "ok": false,
+   "value": "inv 2.2e-16 q+mu-1 1.9e-01",
+   "threshold": "< 1e-12 each",
+   "label": "x mu(x) = y inverts nu_RAR (independent closed form); the solver's q equals 1 - mu of the closed-form inversion"
+  },
+  "B2": {
+   "ok": true,
+   "value": "4.6e-09",
+   "threshold": "< 1e-6",
+   "label": "solver's dq/dx against a central finite difference (Jacobian consistency)"
+  },
+  "B3": {
+   "ok": false,
+   "value": "3.18e-01",
+   "threshold": "< 2e-3",
+   "label": "isolated 2D Arm A solve vs the algebraic nu_RAR law (exact for spherical AQUAL)"
+  },
+  "B4": {
+   "ok": false,
+   "value": "6.28e-01",
+   "threshold": "< 2e-2",
+   "label": "linear EFE (y = 1e-4 x_e): 2D monopole field at r = a vs the Fourier route"
+  },
+  "B5": {
+   "ok": true,
+   "value": "4.48e-04",
+   "threshold": "< 5e-3",
+   "label": "Arm A: doubling N_r, N_theta and r_out x 10 (E_mid, canonical)"
+  }
+ }
+}

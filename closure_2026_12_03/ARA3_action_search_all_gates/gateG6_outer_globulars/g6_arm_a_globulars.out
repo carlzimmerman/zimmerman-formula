@@ -1,0 +1,147 @@
+==============================================================================================================
+ARA3 G6 outer globular clusters: Arm A kernel nu_RAR in the record's D10 row
+==============================================================================================================
+  input doors_push_2026_10_22/D10_native_Lstar/d10_native_lstar_results.json  sha256[:16] 335fafd3f66a04df
+  input doors_push_2026_10_22/D10_native_Lstar/d10_solver.py  sha256[:16] 3aa96a78cd5e02e1
+  input doors_push_2026_10_22/D10_native_Lstar/d10_native_lstar.py  sha256[:16] b66acaac65d9c39e
+  input campaign_fresh_gravity/CFG332_globulars_three_routes/cfg332_globulars_results.json  sha256[:16] 6c490066c685ceff
+  input real_research/data/globular_clusters/baumgardt_gc_parameters.tsv  sha256[:16] d9015d6662b76124
+  input real_research/data/globular_clusters/baumgardt_gc_veldisp_profiles.tsv  sha256[:16] 84f854a9fab9d0ef
+  input closure_2026_12_03/ARA3_action_search_all_gates/gateG6_outer_globulars/G6_CRITERIA.md  sha256[:16] 3866f37d89458cb6
+  input closure_2026_12_03/ARA3_action_search_all_gates/gateG6_outer_globulars/g6_solver.py  sha256[:16] 0f36d88bd5c35a51
+  NGC 2419  sigma_obs 4.771+-0.481 N 62  L_V 5.0210e+05  r_h,l 19.76 pc  R_GC 95.93 kpc  R_bin 19.76 pc  (Baumgardt N-body Newtonian M/L_V 1.61, quoted only)
+  Pal 3     sigma_obs 1.700+-0.340 N 22  L_V 1.2930e+04  r_h,l 20.16 pc  R_GC 98.17 kpc  R_bin 11.10 pc  (Baumgardt N-body Newtonian M/L_V 1.45, quoted only)
+  Pal 4     sigma_obs 0.880+-0.185 N 23  L_V 1.8382e+04  r_h,l 15.88 pc  R_GC 104.05 kpc  R_bin 13.13 pc  (Baumgardt N-body Newtonian M/L_V 0.81, quoted only)
+  Pal 14    sigma_obs 0.710+-0.160 N 16  L_V 1.1564e+04  r_h,l 27.63 pc  R_GC 68.55 kpc  R_bin 27.51 pc  (Baumgardt N-body Newtonian M/L_V 1.70, quoted only)
+  solver kernel for Arm A: nu_RAR = 1/(1 - exp(-sqrt y)) (Arm A)
+  x_e [canonical] (E_lo/E_mid/E_hi)  D10 simple law | Arm A law: NGC 2419 0.0811/0.1002/0.1464 | 0.0811/0.1002/0.1463; Pal 3 0.0793/0.0979/0.1430 | 0.0792/0.0979/0.1429; Pal 4 0.0747/0.0923/0.1346 | 0.0747/0.0923/0.1345; Pal 14 0.1139/0.1411/0.2078 | 0.1138/0.1410/0.2075
+  x_e [alt] (E_lo/E_mid/E_hi)  D10 simple law | Arm A law: NGC 2419 0.0735/0.0908/0.1280 | 0.0735/0.0908/0.1279; Pal 3 0.0719/0.0887/0.1250 | 0.0718/0.0887/0.1249; Pal 4 0.0678/0.0836/0.1178 | 0.0678/0.0836/0.1177; Pal 14 0.1031/0.1276/0.1811 | 0.1030/0.1276/0.1809
+
+--- B: Arm A kernel and solver checks ---
+B1 PASS inv 2.2e-16 q+mu-1 1.1e-16 < 1e-12 each :: x mu(x) = y inverts nu_RAR (independent closed form); the solver's q equals 1 - mu of the closed-form inversion
+B2 PASS 4.1e-08 < 1e-6 :: solver's dq/dx against a central finite difference (Jacobian consistency)
+   iso nu_RAR = 1/(1 - exp(-sqrt y) y 0.04: |d sigma_p / sigma_p| vs algebraic law 1.69e-04 (res 4.9e-12, it 8)
+   iso nu_RAR = 1/(1 - exp(-sqrt y) y 0.3: |d sigma_p / sigma_p| vs algebraic law 1.27e-04 (res 1.2e-13, it 9)
+   iso nu_RAR = 1/(1 - exp(-sqrt y) y 3.0: |d sigma_p / sigma_p| vs algebraic law 4.24e-05 (res 4.6e-12, it 8)
+B3 PASS 1.69e-04 < 2e-3 :: isolated 2D Arm A solve vs the algebraic nu_RAR law (exact for spherical AQUAL)
+   linear EFE x_e 0.1: 2D 3.095358e-05  Route F (closed-form nu_RAR derivatives) 3.103538e-05  rel 2.64e-03
+   linear EFE x_e 1.0: 2D 5.990412e-05  Route F (closed-form nu_RAR derivatives) 5.998017e-05  rel 1.27e-03
+B4 PASS 2.64e-03 < 2e-2 :: linear EFE (y = 1e-4 x_e): 2D monopole field at r = a vs the Fourier route
+   convergence NGC 2419: base 0.750913 fine 0.750968 far 0.750915 (dimensionless sigma)
+   convergence Pal 14: base 0.154713 fine 0.154843 far 0.154714 (dimensionless sigma)
+B5 PASS 8.39e-04 < 5e-3 :: Arm A: doubling N_r, N_theta and r_out x 10 (E_mid, canonical)
+   iso mu_2 = x/(1+x^2)^(1/2)       y 0.04: |d sigma_p / sigma_p| vs algebraic law 1.58e-04 (res 4.9e-12, it 8)
+   iso mu_2 = x/(1+x^2)^(1/2)       y 3.0: |d sigma_p / sigma_p| vs algebraic law 1.84e-05 (res 5.1e-11, it 8)
+   iso mu_10 = x/(1+x^10)^(1/10)    y 0.04: |d sigma_p / sigma_p| vs algebraic law 1.57e-04 (res 4.9e-12, it 8)
+   iso mu_10 = x/(1+x^10)^(1/10)    y 3.0: |d sigma_p / sigma_p| vs algebraic law 9.51e-05 (res 4.7e-12, it 8)
+B6 PASS 1.58e-04 < 2e-3 :: reported kernels mu_2 and mu_10: isolated 2D vs their algebraic laws
+
+--- A1: the generalized solver with D10's kernel reproduces D10's stored AQUAL and Newton columns ---
+A1 PASS AQUAL 2.6e-14 Newton 0.0e+00 < 1e-6 :: D10's kernel through the generalized solver = D10's stored sigma tables (24 tables x 15 Ups x E-P/E-V/E-W)
+   worst scaled residual 9.2e-11; 72 s
+
+--- A2: binary-aware likelihood tables recomputed with D10's seeds ---
+   NGC 2419  e_c 1.4042 km/s (D10 1.4042)  (307 s)
+   Pal 3     e_c 0.7537 km/s (D10 0.7537)  (368 s)
+   Pal 4     e_c 0.4458 km/s (D10 0.4458)  (433 s)
+   Pal 14    e_c 0.2539 km/s (D10 0.2539)  (484 s)
+A2 PASS max|d lnL| 0.0e+00, max|d e_c| 0.0e+00 < 1e-9 :: likelihood tables and e_c = D10's stored values
+   Pal 14 (Jordi+2009 value 0.38+-0.12, N 16) e_c 0.2041 km/s (reported variant only)
+
+--- A3: D10's 18-cell table from its stored sigma tables and the recomputed likelihood ---
+   [canonical P1 E_lo ] L*_95  22.67 pc (D10  22.67) | dchi2 AQUAL  20.93 (D10  20.93) | Newton  0.05 (D10  0.05) | AQUAL - Newton  20.88
+   [canonical P1 E_mid] L*_95  21.68 pc (D10  21.68) | dchi2 AQUAL  19.31 (D10  19.31) | Newton  0.05 (D10  0.05) | AQUAL - Newton  19.26
+   [canonical P1 E_hi ] L*_95  19.76 pc (D10  19.76) | dchi2 AQUAL  16.30 (D10  16.30) | Newton  0.05 (D10  0.05) | AQUAL - Newton  16.25
+   [canonical P2 E_lo ] L*_95   6.90 pc (D10   6.90) | dchi2 AQUAL   9.07 (D10   9.07) | Newton  2.41 (D10  2.41) | AQUAL - Newton   6.67
+   [canonical P2 E_mid] L*_95   5.73 pc (D10   5.73) | dchi2 AQUAL   7.58 (D10   7.58) | Newton  2.44 (D10  2.44) | AQUAL - Newton   5.14
+   [canonical P2 E_hi ] L*_95   2.93 pc (D10   2.93) | dchi2 AQUAL   4.89 (D10   4.89) | Newton  2.47 (D10  2.47) | AQUAL - Newton   2.42
+   [canonical P3 E_lo ] L*_95   9.64 pc (D10   9.64) | dchi2 AQUAL  11.42 (D10  11.42) | Newton  0.97 (D10  0.97) | AQUAL - Newton  10.46
+   [canonical P3 E_mid] L*_95   8.41 pc (D10   8.41) | dchi2 AQUAL   9.75 (D10   9.75) | Newton  0.97 (D10  0.97) | AQUAL - Newton   8.79
+   [canonical P3 E_hi ] L*_95   5.76 pc (D10   5.76) | dchi2 AQUAL   6.70 (D10   6.70) | Newton  0.96 (D10  0.96) | AQUAL - Newton   5.74
+   [alt       P1 E_lo ] L*_95  23.80 pc (D10  23.80) | dchi2 AQUAL  22.80 (D10  22.80) | Newton  0.05 (D10  0.05) | AQUAL - Newton  22.75
+   [alt       P1 E_mid] L*_95  22.85 pc (D10  22.85) | dchi2 AQUAL  21.14 (D10  21.14) | Newton  0.05 (D10  0.05) | AQUAL - Newton  21.09
+   [alt       P1 E_hi ] L*_95  21.21 pc (D10  21.21) | dchi2 AQUAL  18.41 (D10  18.41) | Newton  0.05 (D10  0.05) | AQUAL - Newton  18.36
+   [alt       P2 E_lo ] L*_95   7.72 pc (D10   7.72) | dchi2 AQUAL  10.63 (D10  10.63) | Newton  2.41 (D10  2.41) | AQUAL - Newton   8.22
+   [alt       P2 E_mid] L*_95   6.58 pc (D10   6.58) | dchi2 AQUAL   8.94 (D10   8.94) | Newton  2.41 (D10  2.41) | AQUAL - Newton   6.53
+   [alt       P2 E_hi ] L*_95   4.40 pc (D10   4.40) | dchi2 AQUAL   6.19 (D10   6.19) | Newton  2.44 (D10  2.44) | AQUAL - Newton   3.74
+   [alt       P3 E_lo ] L*_95  10.64 pc (D10  10.64) | dchi2 AQUAL  13.25 (D10  13.25) | Newton  0.94 (D10  0.94) | AQUAL - Newton  12.31
+   [alt       P3 E_mid] L*_95   9.55 pc (D10   9.55) | dchi2 AQUAL  11.42 (D10  11.42) | Newton  0.94 (D10  0.94) | AQUAL - Newton  10.48
+   [alt       P3 E_hi ] L*_95   7.37 pc (D10   7.37) | dchi2 AQUAL   8.34 (D10   8.34) | Newton  0.93 (D10  0.93) | AQUAL - Newton   7.41
+A3 PASS 0.0e+00 < 1e-6 :: D10's L*_95, dchi2_AQUAL, dchi2_Newton, chi2_min reproduced in all 18 cells
+
+--- production: Arm A and the reported kernels, all footings x MW brackets x clusters x 15 Ups ---
+   armA           done, worst scaled residual 1.0e-10 (569 s)
+   armA_mwsimple  done, worst scaled residual 9.9e-11 (629 s)
+   mu2            done, worst scaled residual 9.7e-11 (679 s)
+   mu10           done, worst scaled residual 9.9e-11 (727 s)
+
+--- predicted line-of-sight dispersion at R_bin (E-P, E_mid) vs observed, km/s ---
+   [canonical] NGC 2419  Ups 1.67: Arm A 5.760 | D10 AQUAL 5.814 | Newton 4.364   Ups 1.02 (MF-slope K): Arm A 4.885 | Newton 3.409   obs 4.771+-0.481   Arm A/Newton 1.32
+   [canonical] Pal 3     Ups 1.67: Arm A 1.933 | D10 AQUAL 1.934 | Newton 0.771   Ups 0.83 (MF-slope K): Arm A 1.504 | Newton 0.543   obs 1.700+-0.340   Arm A/Newton 2.51
+   [canonical] Pal 4     Ups 1.67: Arm A 2.158 | D10 AQUAL 2.160 | Newton 0.972   Ups 0.60 (MF-slope K): Arm A 1.561 | Newton 0.584   obs 0.880+-0.185   Arm A/Newton 2.22
+   [canonical] Pal 14    Ups 1.67: Arm A 1.412 | D10 AQUAL 1.413 | Newton 0.561   Ups 0.87 (MF-slope K): Arm A 1.029 | Newton 0.405   obs 0.710+-0.160   Arm A/Newton 2.52
+   [alt      ] NGC 2419  Ups 1.67: Arm A 5.938 | D10 AQUAL 5.987 | Newton 4.364   Ups 1.02 (MF-slope K): Arm A 5.052 | Newton 3.409   obs 4.771+-0.481   Arm A/Newton 1.36
+   [alt      ] Pal 3     Ups 1.67: Arm A 2.018 | D10 AQUAL 2.019 | Newton 0.771   Ups 0.83 (MF-slope K): Arm A 1.572 | Newton 0.543   obs 1.700+-0.340   Arm A/Newton 2.62
+   [alt      ] Pal 4     Ups 1.67: Arm A 2.250 | D10 AQUAL 2.252 | Newton 0.972   Ups 0.60 (MF-slope K): Arm A 1.630 | Newton 0.584   obs 0.880+-0.185   Arm A/Newton 2.31
+   [alt      ] Pal 14    Ups 1.67: Arm A 1.474 | D10 AQUAL 1.475 | Newton 0.561   Ups 0.87 (MF-slope K): Arm A 1.074 | Newton 0.405   obs 0.710+-0.160   Arm A/Newton 2.63
+
+--- G6 row: Arm A, primary set, f_b 0.3, E-P; dchi2_rec vs min(D10 grid incl. Newton, Arm A); dchi2 vs Newton ---
+   [canonical P1 E_lo ] Arm A dchi2_rec  20.79 | vs Newton  20.73 | vs D10 AQUAL  -0.15 | mu_2  18.23 | mu_10  17.64 | Arm A (D10 MW field)  20.78
+   [canonical P1 E_mid] Arm A dchi2_rec  19.16 | vs Newton  19.10 | vs D10 AQUAL  -0.15 | mu_2  16.50 | mu_10  15.89 | Arm A (D10 MW field)  19.15
+   [canonical P1 E_hi ] Arm A dchi2_rec  16.14 | vs Newton  16.09 | vs D10 AQUAL  -0.16 | mu_2  13.26 | mu_10  12.59 | Arm A (D10 MW field)  16.13
+   [canonical P2 E_lo ] Arm A dchi2_rec   9.02 | vs Newton   6.61 | vs D10 AQUAL  -0.05 | mu_2   7.92 | mu_10   8.05 | Arm A (D10 MW field)   9.02
+   [canonical P2 E_mid] Arm A dchi2_rec   7.53 | vs Newton   5.09 | vs D10 AQUAL  -0.06 | mu_2   6.45 | mu_10   6.57 | Arm A (D10 MW field)   7.52
+   [canonical P2 E_hi ] Arm A dchi2_rec   4.83 | vs Newton   2.36 | vs D10 AQUAL  -0.06 | mu_2   3.86 | mu_10   3.98 | Arm A (D10 MW field)   4.83
+   [canonical P3 E_lo ] Arm A dchi2_rec  11.32 | vs Newton  10.36 | vs D10 AQUAL  -0.10 | mu_2   9.51 | mu_10   9.26 | Arm A (D10 MW field)  11.32
+   [canonical P3 E_mid] Arm A dchi2_rec   9.65 | vs Newton   8.68 | vs D10 AQUAL  -0.10 | mu_2   7.84 | mu_10   7.58 | Arm A (D10 MW field)   9.65
+   [canonical P3 E_hi ] Arm A dchi2_rec   6.59 | vs Newton   5.64 | vs D10 AQUAL  -0.11 | mu_2   4.86 | mu_10   4.59 | Arm A (D10 MW field)   6.59
+   [alt       P1 E_lo ] Arm A dchi2_rec  22.66 | vs Newton  22.61 | vs D10 AQUAL  -0.14 | mu_2  20.09 | mu_10  19.34 | Arm A (D10 MW field)  22.66
+   [alt       P1 E_mid] Arm A dchi2_rec  21.00 | vs Newton  20.94 | vs D10 AQUAL  -0.14 | mu_2  18.32 | mu_10  17.56 | Arm A (D10 MW field)  20.99
+   [alt       P1 E_hi ] Arm A dchi2_rec  18.26 | vs Newton  18.21 | vs D10 AQUAL  -0.15 | mu_2  15.34 | mu_10  14.53 | Arm A (D10 MW field)  18.25
+   [alt       P2 E_lo ] Arm A dchi2_rec  10.57 | vs Newton   8.16 | vs D10 AQUAL  -0.06 | mu_2   9.23 | mu_10   9.15 | Arm A (D10 MW field)  10.57
+   [alt       P2 E_mid] Arm A dchi2_rec   8.88 | vs Newton   6.47 | vs D10 AQUAL  -0.06 | mu_2   7.55 | mu_10   7.46 | Arm A (D10 MW field)   8.87
+   [alt       P2 E_hi ] Arm A dchi2_rec   6.12 | vs Newton   3.68 | vs D10 AQUAL  -0.06 | mu_2   4.86 | mu_10   4.78 | Arm A (D10 MW field)   6.12
+   [alt       P3 E_lo ] Arm A dchi2_rec  13.15 | vs Newton  12.21 | vs D10 AQUAL  -0.10 | mu_2  11.12 | mu_10  10.68 | Arm A (D10 MW field)  13.14
+   [alt       P3 E_mid] Arm A dchi2_rec  11.32 | vs Newton  10.38 | vs D10 AQUAL  -0.10 | mu_2   9.28 | mu_10   8.84 | Arm A (D10 MW field)  11.31
+   [alt       P3 E_hi ] Arm A dchi2_rec   8.24 | vs Newton   7.31 | vs D10 AQUAL  -0.10 | mu_2   6.24 | mu_10   5.79 | Arm A (D10 MW field)   8.23
+
+--- the word (rule of G6_CRITERIA.md) ---
+   G6 [canonical] Arm A: FAILS (not robust to f_b=0, E-V, segregated tracer b = 0.8 a (ref: min of Newton, D10 AQUAL, Arm A; no L* grid), f_b=0 and E-V together in the P2 E_hi cell)
+      excluded in 9/9 cells; dchi2_rec 4.83 - 20.79; vs Newton 2.36 - 20.73; least-excluded cell P2 E_hi
+      variant at P2 E_hi: f_b=0: dchi2 3.46
+      variant at P2 E_hi: E-V: dchi2 3.67
+      variant at P2 E_hi: MW field from D10's simple law: dchi2 4.83
+      variant at P2 E_hi: segregated tracer b = 0.8 a (ref: min of Newton, D10 AQUAL, Arm A; no L* grid): dchi2 0.65
+      variant at P2 E_hi: f_b=0 and E-V together: dchi2 2.40
+   G6 [alt] Arm A: FAILS (not robust to segregated tracer b = 0.8 a (ref: min of Newton, D10 AQUAL, Arm A; no L* grid), f_b=0 and E-V together in the P2 E_hi cell)
+      excluded in 9/9 cells; dchi2_rec 6.12 - 22.66; vs Newton 3.68 - 22.61; least-excluded cell P2 E_hi
+      variant at P2 E_hi: f_b=0: dchi2 4.58
+      variant at P2 E_hi: E-V: dchi2 4.83
+      variant at P2 E_hi: MW field from D10's simple law: dchi2 6.12
+      variant at P2 E_hi: segregated tracer b = 0.8 a (ref: min of Newton, D10 AQUAL, Arm A; no L* grid): dchi2 1.70
+      variant at P2 E_hi: f_b=0 and E-V together: dchi2 3.34
+
+--- reported only (central cell P1 E_mid unless stated) ---
+   [canonical] (dchi2_rec, dchi2 vs Newton): f_b=0.0 (17.79, 16.38); f_b=0.1 (18.70, 18.06); f_b=0.3 (19.16, 19.10); f_b=0.5 (21.28, 21.28); E-V (17.84, 17.69); E-W (22.45, 22.45); all four (with Pal 3) (17.71, 17.60); Pal 14 = Jordi+2009 0.38+-0.12 (P1) (27.57, 27.57); Pal 14 = Jordi+2009 0.38+-0.12 (P2) (13.47, 13.16); Pal 14 = Jordi+2009 0.38+-0.12 (P3) (16.95, 16.95)
+   [canonical] per-cluster chi2(Arm A) - chi2(Newton), P1 E_mid: NGC 2419 +1.14, Pal 3 -1.50, Pal 4 +12.77, Pal 14 +5.20
+   [canonical] per-cluster chi2(Arm A) - chi2(Newton), P2 E_mid: NGC 2419 -1.80, Pal 3 -2.23, Pal 4 +5.64, Pal 14 +1.25
+   [canonical] per-cluster chi2(Arm A) - chi2(Newton), P3 E_mid: NGC 2419 -0.08, Pal 3 -2.16, Pal 4 +6.38, Pal 14 +2.38
+   [alt] (dchi2_rec, dchi2 vs Newton): f_b=0.0 (20.06, 18.67); f_b=0.1 (21.15, 20.51); f_b=0.3 (21.00, 20.94); f_b=0.5 (23.81, 23.81); E-V (19.84, 19.70); E-W (24.38, 24.38); all four (with Pal 3) (19.80, 19.69); Pal 14 = Jordi+2009 0.38+-0.12 (P1) (29.70, 29.70); Pal 14 = Jordi+2009 0.38+-0.12 (P2) (15.24, 14.93); Pal 14 = Jordi+2009 0.38+-0.12 (P3) (18.97, 18.97)
+   [alt] per-cluster chi2(Arm A) - chi2(Newton), P1 E_mid: NGC 2419 +1.68, Pal 3 -1.25, Pal 4 +13.40, Pal 14 +5.86
+   [alt] per-cluster chi2(Arm A) - chi2(Newton), P2 E_mid: NGC 2419 -1.63, Pal 3 -2.25, Pal 4 +6.47, Pal 14 +1.62
+   [alt] per-cluster chi2(Arm A) - chi2(Newton), P3 E_mid: NGC 2419 +0.30, Pal 3 -2.11, Pal 4 +7.25, Pal 14 +2.83
+
+--- Upsilon_V needed at the observed sigma (profile likelihood over Ups, f_b 0.3, E-P, E_mid; no prior) ---
+   [canonical] NGC 2419  Arm A Ups 0.884 (1s 0.621-1.168; 2s 0.330-1.663)  |  Newton Ups 1.904 (1s 1.525-2.286; 2s 1.033-2.905)  | SPS 1.6; MF-slope K/S 1.02/1.34
+   [canonical] Pal 3     Arm A Ups 1.017 (1s 0.470-1.915; 2s 0.020-3.714; 2s reaches the 0.02 grid edge)  |  Newton Ups 7.422 (1s 3.967-8.000; 2s 0.020-8.000)  | SPS 1.6; MF-slope K/S 0.83/1.01
+   [canonical] Pal 4     Arm A Ups 0.118 (1s 0.024-0.217; 2s 0.020-0.369; 2s reaches the 0.02 grid edge)  |  Newton Ups 1.090 (1s 0.228-1.927; 2s 0.020-3.020)  | SPS 1.6; MF-slope K/S 0.60/0.67
+   [canonical] Pal 14    Arm A Ups 0.366 (1s 0.126-0.636; 2s 0.020-1.097; 2s reaches the 0.02 grid edge)  |  Newton Ups 2.369 (1s 0.813-4.100; 2s 0.020-7.033)  | SPS 1.6; MF-slope K/S 0.87/1.09
+   [canonical] Pal 14 (Jordi+2009 0.38) Arm A Ups 0.100 (2s 0.020-0.351) | Newton Ups 0.649 (2s 0.020-2.272)
+   [alt      ] NGC 2419  Arm A Ups 0.791 (1s 0.552-1.055; 2s 0.290-1.516)  |  Newton Ups 1.904 (1s 1.525-2.286; 2s 1.033-2.905)  | SPS 1.6; MF-slope K/S 1.02/1.34
+   [alt      ] Pal 3     Arm A Ups 0.903 (1s 0.425-1.678; 2s 0.020-3.236; 2s reaches the 0.02 grid edge)  |  Newton Ups 7.422 (1s 3.967-8.000; 2s 0.020-8.000)  | SPS 1.6; MF-slope K/S 0.83/1.01
+   [alt      ] Pal 4     Arm A Ups 0.107 (1s 0.022-0.196; 2s 0.020-0.331; 2s reaches the 0.02 grid edge)  |  Newton Ups 1.090 (1s 0.228-1.927; 2s 0.020-3.020)  | SPS 1.6; MF-slope K/S 0.60/0.67
+   [alt      ] Pal 14    Arm A Ups 0.336 (1s 0.115-0.583; 2s 0.020-1.002; 2s reaches the 0.02 grid edge)  |  Newton Ups 2.369 (1s 0.813-4.100; 2s 0.020-7.033)  | SPS 1.6; MF-slope K/S 0.87/1.09
+   [alt      ] Pal 14 (Jordi+2009 0.38) Arm A Ups 0.092 (2s 0.020-0.322) | Newton Ups 0.649 (2s 0.020-2.272)
+K-RSS PASS 0.736 GB < 1.5 GB :: peak RSS
+
+G6 COMPLETE: 10/10 checks PASS.  [canonical] FAILS (not robust to f_b=0, E-V, segregated tracer b = 0.8 a (ref: min of Newton, D10 AQUAL, Arm A; no L* grid), f_b=0 and E-V together in the P2 E_hi cell)  [alt] FAILS (not robust to segregated tracer b = 0.8 a (ref: min of Newton, D10 AQUAL, Arm A; no L* grid), f_b=0 and E-V together in the P2 E_hi cell)  754 s

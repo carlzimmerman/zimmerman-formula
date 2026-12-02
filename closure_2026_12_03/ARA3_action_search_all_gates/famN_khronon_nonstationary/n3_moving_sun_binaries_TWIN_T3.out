@@ -1,0 +1,54 @@
+famN n3_moving_sun_binaries.py -- the DR4 wide-binary fit carried no registered label; part B is POST HOC.  TWIN T3
+  inputs: q2_aqual_new.json sha256 5ed3b7c15c3d4fa9; ara5.json sha256 76c2d5a34d162363 (read-only)
+
+T  transfer (reduced oscillator model)
+  [info] eps =  0.01: Gauss 9.999833e-03, direct 9.999832e-03, 1 - cos(eps) = 4.999958e-05
+  [info] eps =  0.10: Gauss 9.983342e-02, direct 9.983341e-02, 1 - cos(eps) = 4.995835e-03
+  [info] eps =  0.50: Gauss 4.794255e-01, direct 4.794255e-01, 1 - cos(eps) = 1.224174e-01
+  [info] eps =  2.00: Gauss 9.092974e-01, direct 9.092975e-01, 1 - cos(eps) = 1.416147e+00
+  [PASS] C1 Gauss (charge inside s) equals the direct orientation average of the radial pull (4 values of eps)   
+  [FAIL] C2 hypersonic limit: T(eps) ~ eps^2/2 (log-log slope 2 at eps = 1e-3)   slope 1.0000
+  [FAIL] C3 the analytic wake equals the oscillator's impulse response from a direct ODE integration (t = 0.5..6/w_p)   max difference 1.4e+00
+
+M  speeds
+  [info] canonical r_M =    7961 AU, (G M_sun a0)^1/4 =  333.9 m/s, Mach at 220 km/s =    659, at 369.8 km/s =   1108; ambient w_p (perp, par) = 3.46e-15, 8.56e-15 s^-1
+  [info] alt       r_M =    7241 AU, (G M_sun a0)^1/4 =  350.1 m/s, Mach at 220 km/s =    628, at 369.8 km/s =   1056; ambient w_p (perp, par) = 3.11e-15, 6.78e-15 s^-1
+  [PASS] M0 the Galactic-field kernel values match ARA2's q2_aqual_new.json (mu_e, L_e) to 1e-3 on both footings   canonical: mu 0.6787 vs 0.6787, L 0.3675 vs 0.3675; alt: mu 0.6304 vs 0.6304, L 0.4120 vs 0.4120
+
+S  the moving Sun (G1 quantity Q2)
+  [info] canonical static |Q2| = 3.189e-26 (6.13 x Park); moving at >= 220 km/s: generous T <= 2.56e-05, remnant <= 8.2e-30, ambient <= 5.7e-29, total <= 6.5e-29 s^-2 = 1.2e-02 x Park
+  [info] alt       static |Q2| = 3.585e-26 (6.89 x Park); moving at >= 220 km/s: generous T <= 2.81e-05, remnant <= 1.0e-29, ambient <= 5.7e-29, total <= 6.7e-29 s^-2 = 1.3e-02 x Park
+  [PASS] S1 moving Sun: |Q2| bound below the Park two-sigma bound on both footings (the static branch's 6.13x / 6.89x does not describe a Sun moving through the khronon)   
+
+W  moving wide binaries per registered separation bin
+  bin kAU   T_gen(220)  T_amb(220)  T_gen(10 km/s)   r_b static (can/alt)   r_b moving <= (can/alt)   measured
+    2-3    1.70e-02    1.5e-10     3.65e-01        +0.043 / +0.054          7.3e-04 / 8.8e-04      +0.031 +- 0.016
+    3-5    1.13e-02    4.2e-10     2.47e-01        +0.089 / +0.109          1.0e-03 / 1.2e-03      +0.029 +- 0.015
+    5-7    2.31e-05    8.3e-10     1.49e-01        +0.135 / +0.166          3.1e-06 / 3.5e-06      +0.081 +- 0.025
+    7-10   1.18e-05    1.7e-09     1.07e-01        +0.151 / +0.186          1.8e-06 / 2.0e-06      +0.063 +- 0.028
+   10-15   5.77e-06    3.8e-09     7.47e-02        +0.157 / +0.195          9.1e-07 / 1.0e-06      +0.073 +- 0.040
+   15-20   3.06e-06    6.8e-09     5.44e-02        +0.155 / +0.193          4.7e-07 / 5.9e-07      +0.049 +- 0.064
+   20-30   2.29e-06    1.5e-08     4.71e-02        +0.157 / +0.194          3.6e-07 / 4.5e-07      +0.103 +- 0.084
+  [FAIL] W1 at >= 220 km/s through the khronon every bin's transfer is below 1e-3 on both footings (moving binaries read Newtonian; Arm A's registered band needs at least 0.85 of the static boost)   
+  [POST HOC] canonical chi2 (7 bins, registered errors): static Arm A 37.52 (ARA5 37.47); moving khronon 27.25 (ARA5 Newton 27.67); per bin: away toward away toward toward toward away
+  [POST HOC] alt       chi2 (7 bins, registered errors): static Arm A 74.56 (ARA5 74.47); moving khronon 27.18 (ARA5 Newton 27.67); per bin: away toward toward toward toward toward away
+  [PASS] W2 chi2 code reproduces ARA5's printed chi2_0 for Arm A and Newton within 0.2 on both footings   
+
+R  binary at rest in the khronon (hypothetical) and the rotation sub-effect of moving binaries
+  [info] s =   2.4 kAU: Omega/w_perp = 1.55, Omega/w_par = 1.10 (order unity: transonic); v_orb = 0.932 km/s = 4.2e-03 of 220 km/s
+  [info] s =   3.9 kAU: Omega/w_perp = 1.55, Omega/w_par = 1.10 (order unity: transonic); v_orb = 0.742 km/s = 3.4e-03 of 220 km/s
+  [info] s =   5.9 kAU: Omega/w_perp = 1.55, Omega/w_par = 1.10 (order unity: transonic); v_orb = 0.600 km/s = 2.7e-03 of 220 km/s
+  [info] s =   8.4 kAU: Omega/w_perp = 1.55, Omega/w_par = 1.10 (order unity: transonic); v_orb = 0.505 km/s = 2.3e-03 of 220 km/s
+  [info] s =  12.2 kAU: Omega/w_perp = 1.55, Omega/w_par = 1.10 (order unity: transonic); v_orb = 0.417 km/s = 1.9e-03 of 220 km/s
+  [info] s =  17.3 kAU: Omega/w_perp = 1.55, Omega/w_par = 1.10 (order unity: transonic); v_orb = 0.351 km/s = 1.6e-03 of 220 km/s
+  [info] s =  24.5 kAU: Omega/w_perp = 1.55, Omega/w_par = 1.10 (order unity: transonic); v_orb = 0.295 km/s = 1.3e-03 of 220 km/s
+  [PASS] R1 a binary at rest in the khronon orbits at about the khronon's own response rate (0.5 < Omega/w < 3 in every bin): order-unity, unsolved here (Flanagan 2023 Sec. V)   
+  [PASS] R2 for binaries moving at >= 220 km/s the orbital motion is below 5e-3 of the bulk motion in every bin   
+
+X  one transfer factor T shared by the Sun and the binaries (same bulk speed to ~20 %, orbital motion < 5e-3)
+  [info] canonical G1 needs T <= 0.163; G2 needs T >= 0.890 (lenient): window EMPTY
+  [info] alt       G1 needs T <= 0.145; G2 needs T >= 0.846 (lenient): window EMPTY
+  [PASS] X1 with one transfer factor for Q2 and the boost, the G1 and G2 windows do not overlap on either footing   
+
+runtime 0.1 s
+RESULT (twin): bites (a check fails)

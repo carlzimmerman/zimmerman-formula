@@ -1,0 +1,34 @@
+famN n2_linear_response.py -- the DR4 wide-binary fit carried no registered label; not used here.  TWIN T2
+
+L  linear response about a uniform background (WKB)
+  [PASS] L1 delta rho_T / delta rho_b = [m/(1-m)] w_p^2/(w_p^2 - omega^2), w_p^2 = 4 pi G rho0 (1-m)/m, m = khat.M.khat   
+  [FAIL] L2 omega -> 0 reproduces the static linearised AQUAL response of ARA2's operator div[mu (I + L e e) grad]   twin drops K''
+  [PASS] L3 rho0 -> 0 at fixed omega != 0 gives delta rho_T = 0 (no phantom rides a moving source through an uncharged khronon)   limit = 0
+  [PASS] L4 free modes only at omega^2 = w_p^2(khat): no k-dependence (zero sound speed); w_p = 0 when rho0 = 0   2 roots
+  [PASS] L5 the same frequency from the quadratic action with Phi eliminated: omega^2 = rho0 / h, h = m/((1-m) 4 pi G) (the form of Flanagan's linearised khronon eq. 31)   
+  [info] part L took 0.2 s
+
+W  frequencies on the static branch, Arm A's kernel
+  [PASS] W0 identity m_par = K' + 2 Y K'' = 1 - mu (1 + L) for Arm A's kernel (7 field strengths)   max residual 2.3e-41
+  [PASS] W2 m_par = f'(x) changes sign at x* = |grad Xi|/a0 (f = (1-mu) x peaks there): longitudinal khronon coefficient negative above x*   x* = 3.18725, f_max = 0.64761
+  x_N=g_N/a0      x=g/a0    r/r_M     4piG rho_T [a0/r_M]   w_perp^2 r^3/GM   w_par^2 r^3/GM
+  1.000e-06  1.001e-03  1.000e+03    1.0000e-06            1.0005              2.0020
+  1.000e-05  3.167e-03  3.162e+02    1.0000e-05            1.0016              2.0063
+  1.000e-04  1.005e-02  1.000e+02    9.9999e-05            1.0050              2.0201
+  1.000e-03  3.213e-02  3.162e+01    9.9992e-04            1.0159              2.0646
+  1.000e-02  1.051e-01  1.000e+01    9.9917e-03            1.0508              2.2142
+  1.000e-01  3.689e-01  3.162e+00    9.9171e-02            1.1664              2.7987
+  1.000e+00  1.582e+00  1.000e+00    9.2067e-01            1.5820              7.5688
+  1.000e+01  1.044e+01  3.162e-01    4.6154e+00            3.3021             -5.0721
+  1.000e+02  1.000e+02  1.000e-01    4.5404e-01           10.0005             -2.5000
+  1.000e+03  1.000e+03  3.162e-02    1.8467e-08           31.6228             -2.1350
+  [PASS] W1 deep MOND (x_N = 1e-6): w_perp^2 -> G M/r^3 and w_par^2 -> 2 G M/r^3 (the khronon responds at the orbital rate; response speed w r = sqrt(G M/r))   1.0005, 2.0020
+  [PASS] W2b on the static branch inside the surface |g| = x* a0, w_par^2 < 0 (local WKB growth at about the orbital rate)   11 rows, w_par^2 r^3/GM from -30.62 to -2.14
+  [info] isolated halo: |g| = x* a0 at r = 0.6275 r_M
+  [info] canonical x_e = 1.8995: mu = 0.6787, L = 0.3675, m_perp = 0.3213, m_par = 0.0719
+  [info] alt       x_e = 1.5718: mu = 0.6304, L = 0.4120, m_perp = 0.3696, m_par = 0.1098
+  [PASS] W3 linear external-field response dPhi ~ -1/sqrt(R^2 + Z^2/(1+L)): lap gives (1-1/b^2) q^-5/2 (R^2 - 2 Z^2/b^2), b^2 = 1 + L > 1, so rho_T < 0 in the belt R^2 > 2 Z^2/b^2 across the field on both footings (static branch violates Flanagan's rho_T0 >= 0)   
+  [PASS] W4 at the Galactic field both m's lie in (0, 1) on both footings (the moving branch's background is then stable iff its ambient charge rho_amb >= 0, not established here)   
+
+runtime 0.4 s
+RESULT (twin): bites (a check fails)

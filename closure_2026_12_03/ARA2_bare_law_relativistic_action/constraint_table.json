@@ -1,23 +1,23 @@
 [
  {
   "row": "W",
-  "constraint": "Wide binaries (registered band, fit lines of 2 December 2026)",
+  "constraint": "Wide binaries (registered band, registered label of 2 December 2026)",
   "word": "NOT EVALUATED",
-  "number": "By rule: the fit has no registered label. Prediction = Arm A's band (1.1614--1.1814 canonical, 1.1917--1.2267 alt), by limit (b). Fit: 1.1375 $\\pm$ 0.0475 (-0.50 / -0.92 $\\sigma_{\\rm fit}$ to floor / top); alt 1.1575 $\\pm$ 0.0487 (-0.70 / -1.42). Statistical error only.",
+  "number": "The registered label is UNDECIDED on both footings (distances with $\\sigma_{\\rm sys}$: +2.19 / +2.75 from Newton, 0.38 / 0.60 below Arm A's floor). Arm A's band (1.1614--1.1814 canonical, 1.1917--1.2267 alt) is this action's prediction ONLY for binaries at rest in the clock frame; binaries moving through it are Newtonian (family N). by limit (b). Fit: 1.1375 $\\pm$ 0.0475 (-0.50 / -0.92 $\\sigma_{\\rm fit}$ to floor / top); alt 1.1575 $\\pm$ 0.0487 (-0.70 / -1.42). Statistical error only.",
   "source": "pipeline fit lines (release folder, commit f099fe2f8c)"
  },
  {
   "row": "S1",
   "constraint": "PPN $\\gamma$, $\\beta$ (Solar System)",
-  "word": "PASSES",
-  "number": "$\\Phi=\\Psi$ exactly in the static limit ($\\gamma=1$); departure from GR at 1\\,AU $10^{-3457}$ (canonical), $10^{-3145}$ (alt).",
+  "word": "NOT EVALUATED",
+  "number": "$\\Phi=\\Psi$ in the static limit gives $\\gamma=1$; $\\beta$ was not derived. The isolated Sun's monopole tail is $10^{-3457}$ of $g_N$ at 1\\,AU, but the external-field tide is not small (rows S2, S3).",
   "source": "ara2\\_derive.py S2, G1"
  },
  {
   "row": "S2",
-  "constraint": "Planetary anomalous acceleration",
-  "word": "PASSES",
-  "number": "$\\delta g/g = 10^{-2269}$ at Mars, $10^{-361}$ at Saturn (canonical; alt $10^{-328}$ at Saturn); bounds $1.4\\times10^{-15}$ / $7.0\\times10^{-15}$ m\\,s$^{-2}$.",
+  "constraint": "Planetary anomalous acceleration (Sun at rest in the clock frame)",
+  "word": "FAILS",
+  "number": "The monopole tail is negligible ($10^{-2269}$ at Mars), but the quadrupole's radial tide, $(2/3)Q_2r$, is 3.5$\\times$ / 4.4$\\times$ the Mars / Saturn bounds (canonical; alt 3.9$\\times$ / 4.9$\\times$).",
   "source": "ara2\\_derive.py G1"
  },
  {
@@ -52,7 +52,7 @@
   "row": "L1",
   "constraint": "Lensing: light and matter see one potential",
   "word": "PASSES",
-  "number": "$\\Phi=\\Psi$ derived from the action.",
+  "number": "$\\Phi=\\Psi$ derived from the action for static lenses.",
   "source": "ara2\\_derive.py S2"
  },
  {
@@ -66,22 +66,22 @@
   "row": "G",
   "constraint": "Gravitational-wave speed",
   "word": "PASSES",
-  "number": "$c_T=c$ in the principal part on every background; exactly GR on FRW and Minkowski; the algebraic term shifts 100\\,Hz waves by $\\le 3.6\\times10^{-41}$.",
+  "number": "$c_T=c$ in the principal part on the backgrounds computed (FRW, Minkowski, static weak field); exactly GR on FRW and Minkowski; the algebraic term shifts 100\\,Hz waves by $\\le 3.6\\times10^{-41}$.",
   "source": "ara2\\_derive.py T1--T3"
  },
  {
   "row": "H1",
   "constraint": "No ghost",
-  "word": "PASSES",
-  "number": "The clock field has no time-derivative term ($\\beta=\\lambda=0$): no wrong-sign kinetic term.",
-  "source": "ara2\\_derive.py H2"
+  "word": "FAILS",
+  "number": "Carried by a dynamical clock, this kernel violates the clock-inertia condition $(yq)'\\ge0$: a ghost or a tachyon (the record's 243/243 scan); the clock's longitudinal coefficient changes sign above 3.187\\,$a_0$, near every star.",
+  "source": "record review 2026-09-22 lines 270--276; ARA3 family N"
  },
  {
   "row": "H2",
   "constraint": "No gradient instability",
-  "word": "PASSES",
-  "number": "The static operator is elliptic at every non-zero field: $d(x\\mu)/dx>0$; degenerate only at exactly zero field, as in every AQUAL theory.",
-  "source": "ara2\\_derive.py K2, H1"
+  "word": "FAILS",
+  "number": "The potential's static operator is elliptic ($d(x\\mu)/dx>0$), but the clock's own longitudinal coefficient changes sign above 3.187\\,$a_0$ with local growth inside; there is no linear Newtonian limit on Minkowski.",
+  "source": "ara2\\_derive.py K2, H1; ARA3 family N; red team"
  },
  {
   "row": "H3",

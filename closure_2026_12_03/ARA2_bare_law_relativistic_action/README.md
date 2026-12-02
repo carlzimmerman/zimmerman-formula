@@ -7,12 +7,23 @@
 Owner decision 2026-12-02l (6d275b778c); criteria `FROZEN_CRITERIA.md` (c5c38532f1), committed alone first; departures
 D1 and D2 are in `DEPARTURES.md`; the inventory behind it is ARA1 (704b42a377).
 
-## Result
+## Result (revised 2026-12-02 about 23:15 UTC, after the red team and ARA3 family N)
 
-**The construction gives the registered Arm A kernel exactly and fails the Solar System.** At the prereg's primary
-Galactic field its external-field quadrupole is |Q2| = 3.19e-26 s^-2 (canonical) and 3.58e-26 s^-2 (alt). That is 6.13x
-and 6.89x the Park et al. 2026 two-sigma bound, and 3.54x / 3.98x Hees et al. 2014. Row S3 reads FAILS on both footings
-and at every external field tried (up to 8.69x).
+**The construction fails.** The first two points hold for a system at rest in the clock frame.
+- **Solar System.** Its slow weak-field limit is exactly the registered Arm A kernel, and it fails the Solar System:
+  - |Q2| = 3.19e-26 / 3.58e-26 s^-2, which is 6.13x / 6.89x the Park et al. 2026 two-sigma bound;
+  - a third, blind code gives 6.11x / 6.87x, so three codes agree within 1.3 %;
+  - the quadrupole's radial tide alone is 3.5-4.9x the planetary bounds.
+- **Motion.** The real Sun and real wide binaries move through the clock field at >= 220 km/s, against a clock response
+  of about 0.33 km/s. ARA2's own equations then strip the MOND response (ARA3 family N, scripts re-run): the moving Sun
+  gets |Q2| <= 0.013 of the bound (an estimate) and wide binaries go Newtonian. So Arm A's band is this action's
+  prediction only for binaries at rest in the clock frame.
+- **Health.** Carried by a dynamical clock, Arm A's kernel violates the clock-inertia condition (yq)' >= 0. The record's
+  review of 2026-09-22 (lines 270-276) finds a ghost or a tachyon, and family N finds the clock's longitudinal
+  coefficient changing sign above 3.187 a0. H1 and H2 now read FAILS.
+- **The registered DR4 wide-binary label is UNDECIDED on both footings** (R = 1.1033 +- 0.1590, also undecided).
+- **Not deposited.** Decision 2026-12-02m forbids a deposit under the owner's name without every gate passing, and the
+  decision on any no-go note is the owner's.
 
 ## The action
 
@@ -28,24 +39,24 @@ Blanchet & Skordis 2024. Three changes were made:
 
 ## The constraint rows (`constraint_table.json`)
 
-- **W, wide binaries:** NOT EVALUATED, by rule, because the fit has no label. The construction's prediction is Arm A's
-  band, by limit (b).
+- **W, wide binaries:** NOT EVALUATED. The registered label is UNDECIDED on both footings. Arm A's band is the prediction
+  only at rest in the clock frame; moving binaries are Newtonian.
 - **PASSES:**
-  - S1, PPN gamma and beta: 10^-3457 from GR at 1 AU.
-  - S2, the planets: 10^-2269 at Mars and 10^-361 at Saturn.
-  - L1, lensing: Phi = Psi.
-  - G, gravitational-wave speed: c_T = c in the principal part; the algebraic term is <= 3.6e-41 at 100 Hz.
-  - H1, no ghost.
-  - H2, the elliptic constraint at every non-zero field.
+  - L1, lensing: Phi = Psi for static lenses.
+  - G, gravitational-wave speed: c_T = c in the principal part on FRW, Minkowski and the static weak field; the
+    algebraic term is <= 3.6e-41 at 100 Hz.
 - **FAILS:**
-  - S3, Q2.
-  - H3: an instantaneous constraint, so strict light-cone causality fails; its size is not computed.
-  - C, clusters: 1.65-2.0x the baryons missing at R500.
+  - S2, the planets: the quadrupole's tide is 3.5-4.9x the bounds for a Sun at rest.
+  - S3, Q2, for a Sun at rest.
+  - H1 and H2, health: the clock-inertia condition fails for this kernel.
+  - H3: an instantaneous constraint.
+  - C, clusters.
   - B, the CMB with no cold component.
 - **NOT EVALUATED:**
+  - S1: gamma = 1 is derived, beta is not.
   - S4, alpha1 and alpha2.
-  - M, the DR4 Milky Way curve: the registered scorers take no law input.
-  - R, SPARC labels for this kernel at the framework a0.
+  - M, the DR4 Milky Way curve.
+  - R, SPARC labels.
   - L2, galaxy-galaxy lensing data.
 
 **Found on the way.** The vacuum energy inside strongly accelerated regions is 0.742 of the cosmic value (C = 12.988).

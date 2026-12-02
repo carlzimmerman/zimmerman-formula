@@ -1,0 +1,43 @@
+famN n1_nr_limit.py -- the DR4 wide-binary fit carried no registered label; not used here.  TWIN T1
+
+A  lapse of the khronon foliation
+  [FAIL] A1 ln N = Xi/c^2 + O(c^-4) with Xi = Phi - d_t sigma + |grad sigma|^2/2 (the sign of the |grad sigma|^2 term is fixed by the metric)   twin plants the wrong sign
+  [PASS] A2 the gravitomagnetic V_i does not enter ln N at O(c^-2)   
+
+B  acceleration of the khronon normal (Christoffel symbols; 2+1 dimensions, polynomials in 1/c truncated)
+  [PASS] B0 the truncated inverse metric satisfies g g^-1 = 1 to the kept order   
+  [PASS] B1 the normal is unit to the kept order: u_mu u^mu = -1 + O(c^-6)   
+  [info] c^2 A_x - d_x Xi (true sign) at O(c^-2): 0
+  [info] c^2 A_y - d_y Xi (true sign) at O(c^-2): 0
+  [FAIL] B2 c^2 A_i = d_i Xi + O(c^-2) from u^nu nabla_nu u_i, both spatial components; V_i absent at this order   
+  [info] parts A-B took 30.3 s
+
+C  slow-motion Lagrangian; Euler-Lagrange equations (2 space dimensions + time, generic cubic K)
+  [PASS] C1 Phi equation: lap Phi = 4 pi G (rho + rho_T), rho_T = div[K'(|grad Xi|^2) grad Xi]/(4 pi G)   
+  [FAIL] C2 sigma equation: d_t rho_T + div(rho_T v_T) = 0 with v_T = -grad sigma (the khronon charge is conserved and carried by the khronon flow)   no constant ratio found
+  [info] part C took 130.1 s cumulative
+  [PASS] C3 K(Y) = 2 a0^2 F(sqrt(Y)/a0) with F'(u) = (1 - mu) u gives K'(Y) = 1 - mu(|grad Xi|/a0); and ARA2's J term -2 J c^4/(16 pi G) = K/(8 pi G) + const at O(c^0)   
+  [PASS] C4 the J term's slow-motion density is a0^2 F(|A|/a0)/(4 pi G), c-independent (Y = |A|^2/c^4, a = a0/c^2)   
+
+D  static limit
+  [PASS] D1 sigma = 0: the Phi equation is div[mu grad Phi] = 4 pi G rho with mu = 1 - K' (ARA2's AQUAL law)   
+  [PASS] D2 sigma = 0 with time-independent Phi, rho solves the sigma equation identically (stationary systems only)   
+  [PASS] D3 sigma = 0 with time-DEPENDENT Phi does not solve it: the residual is d_t rho_T (non-stationary systems need sigma)   
+
+E  Galilean covariance
+  [FAIL] E1 x' = x - V t, sigma' = sigma + V.x' + V^2 t/2 leaves Xi (hence A, rho_T and both equations) invariant   residual -V_x**2 - 2*V_x*s0_x - V_y**2 - 2*V_y*s0_y
+  [PASS] E1b the chain rule of E1 holds on an explicit test function   
+  [PASS] E2 the khronon velocity transforms as a velocity, v_T' = v_T - V   [-V_x, -V_y]
+
+F  moving source, khronon charge left at rest
+  [PASS] F1 a phantom pattern rho_T(x - V t) carried by a uniform khronon flow w obeys continuity iff (w - V).grad rho_T = 0: the static law's phantom rides the source only if the khronon comoves with it   
+
+G  geodesic branch (grad Xi = 0)
+  [PASS] G1 on the geodesic branch Xi = const (khronon normal in free fall: d_t sigma = Phi + |grad sigma|^2/2 + const) the sigma equation holds identically and the Phi equation is Newton's lap Phi = 4 pi G rho, for ANY rho(t, x): every moving source has an exact Newtonian solution with rho_T = 0   
+  [PASS] G2 with d_t sigma = Phi_N + |grad sigma|^2/2 (the khronon in free fall) Xi = 0 exactly   
+
+H  no vorticity
+  [PASS] H1 v_T = -grad sigma has zero curl; an axisymmetric single-valued sigma(t, R, z) has v_phi = 0, so the khronon cannot co-rotate with a disc (its circulation around any loop is zero)   
+
+runtime 132.2 s
+RESULT (twin): bites (a check fails)

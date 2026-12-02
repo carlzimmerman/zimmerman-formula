@@ -90,6 +90,18 @@ F["aq_over_qm_min"] = f"{min(d['aqual_over_qumond'] for d in qr.values()):.2f}"
 F["aq_over_qm_max"] = f"{max(d['aqual_over_qumond'] for d in qr.values()):.2f}"
 F["qumond_f23"] = f"{abs(V['values']['qumond_eta2479']['ibp']):.4f}"
 F["qzz_f24_new"] = f"{abs(Q['controls']['f24_eta2479_qzz']):.4f}"
+# the quadrupole's radial tide at the planets, (2/3) Q2 r (pole), against the constant-radial bounds (Sun at rest)
+AUm, GMs = 1.495978707e11, 6.67430e-11 * 1.98892e30
+for f in ("canonical", "alt"):
+    q2 = rows[(f, 1.778e-10)]["Q2_abs_s-2"]
+    F[f"tide_mars_{f}"] = f"{(2/3)*q2*1.5237*AUm/1.4e-15:.1f}"
+    F[f"tide_sat_{f}"] = f"{(2/3)*q2*9.5826*AUm/7.0e-15:.1f}"
+# registered and post hoc numbers of 2 December 2026 quoted in the text, each with its source (POST = post hoc)
+F.update({"lab_dn_can": "2.19", "lab_dn_alt": "2.75", "lab_da_can": "0.38", "lab_da_alt": "0.60",   # outcome_map_dr4.out lines 4, 11
+          "R_val": "1.1033", "R_err": "0.1590",                                                   # lead session, R statistic (registered step)
+          "clean_rb": "0.010", "clean_err": "0.015",                                              # POST: DR4HC1 cleanest RUWE third
+          "lowm_rb": "0.077", "lowm_err": "0.014", "highm_rb": "0.014", "highm_err": "0.012",     # POST: DR4NZ1 mass halves
+          "move_q2": "0.013", "move_wb": "1.4e-4", "clock_kms": "0.33--0.35", "xstar": "3.187"})  # ARA3 family N RESULT
 
 # registered constants and sources (not computed here)
 REG = {"band_can": "1.1614--1.1814", "band_alt": "1.1917--1.2267", "npairs": "7,416",
@@ -98,16 +110,17 @@ REG = {"band_can": "1.1614--1.1814", "band_alt": "1.1917--1.2267", "npairs": "7,
 
 # ------------------------------------------------------------------ the constraint table (ARA2 FROZEN_CRITERIA section 2)
 T = [
-    ("W", "Wide binaries (registered band, fit lines of 2 December 2026)", "NOT EVALUATED",
-     f"By rule: the fit has no registered label. Prediction = Arm A's band ({REG['band_can']} canonical, {REG['band_alt']} alt), "
+    ("W", "Wide binaries (registered band, registered label of 2 December 2026)", "NOT EVALUATED",
+     f"The registered label is UNDECIDED on both footings (distances with $\\sigma_{{\\rm sys}}$: +{F['lab_dn_can']} / +{F['lab_dn_alt']} from Newton, {F['lab_da_can']} / {F['lab_da_alt']} below Arm A's floor). "
+     f"Arm A's band ({REG['band_can']} canonical, {REG['band_alt']} alt) is this action's prediction ONLY for binaries at rest in the clock frame; binaries moving through it are Newtonian (family N). "
      f"by limit (b). Fit: {F['g_can']} $\\pm$ {F['s_can']} ({F['d_floor_can']} / {F['d_top_can']} $\\sigma_{{\\rm fit}}$ to floor / top); "
      f"alt {F['g_alt']} $\\pm$ {F['s_alt']} ({F['d_floor_alt']} / {F['d_top_alt']}). Statistical error only.",
      "pipeline fit lines (release folder, commit f099fe2f8c)"),
-    ("S1", "PPN $\\gamma$, $\\beta$ (Solar System)", "PASSES",
-     f"$\\Phi=\\Psi$ exactly in the static limit ($\\gamma=1$); departure from GR at 1\\,AU $10^{{{F['tail_earth_can']}}}$ (canonical), $10^{{{F['tail_earth_alt']}}}$ (alt).",
+    ("S1", "PPN $\\gamma$, $\\beta$ (Solar System)", "NOT EVALUATED",
+     f"$\\Phi=\\Psi$ in the static limit gives $\\gamma=1$; $\\beta$ was not derived. The isolated Sun's monopole tail is $10^{{{F['tail_earth_can']}}}$ of $g_N$ at 1\\,AU, but the external-field tide is not small (rows S2, S3).",
      "ara2\\_derive.py S2, G1"),
-    ("S2", "Planetary anomalous acceleration", "PASSES",
-     f"$\\delta g/g = 10^{{{F['tail_mars_can']}}}$ at Mars, $10^{{{F['tail_sat_can']}}}$ at Saturn (canonical; alt $10^{{{F['tail_sat_alt']}}}$ at Saturn); bounds $1.4\\times10^{{-15}}$ / $7.0\\times10^{{-15}}$ m\\,s$^{{-2}}$.",
+    ("S2", "Planetary anomalous acceleration (Sun at rest in the clock frame)", "FAILS",
+     f"The monopole tail is negligible ($10^{{{F['tail_mars_can']}}}$ at Mars), but the quadrupole's radial tide, $(2/3)Q_2r$, is {F['tide_mars_canonical']}$\\times$ / {F['tide_sat_canonical']}$\\times$ the Mars / Saturn bounds (canonical; alt {F['tide_mars_alt']}$\\times$ / {F['tide_sat_alt']}$\\times$).",
      "ara2\\_derive.py G1"),
     ("S3", "External-field quadrupole $Q_2$ (Cassini, ephemerides)", "FAILS",
      f"At the prereg's primary field $1.778\\times10^{{-10}}$: $|Q_2| = {F['Q2tex_canonical_p']}$ s$^{{-2}}$ = {F['park_canonical_p']}$\\times$ the Park 2026 2$\\sigma$ ceiling, {F['hees_canonical_p']}$\\times$ Hees 2014 (canonical); "
@@ -122,15 +135,15 @@ T = [
     ("R", "Rotation curves, radial acceleration relation", "NOT EVALUATED",
      "No committed, labelled SPARC score for this kernel at the framework's $a_0$ on both footings. Nearest: with $a_0$ profiled it beats every Cassini-safe kernel; as modified gravity, SPARC discs prefer the algebraic relation to its disc field.",
      "STANDING.md lines 386, 388"),
-    ("L1", "Lensing: light and matter see one potential", "PASSES", "$\\Phi=\\Psi$ derived from the action.", "ara2\\_derive.py S2"),
+    ("L1", "Lensing: light and matter see one potential", "PASSES", "$\\Phi=\\Psi$ derived from the action for static lenses.", "ara2\\_derive.py S2"),
     ("L2", "Galaxy--galaxy lensing data", "NOT EVALUATED", "Scored in the record only for other kernels.", "ARA1 table A"),
     ("G", "Gravitational-wave speed", "PASSES",
-     f"$c_T=c$ in the principal part on every background; exactly GR on FRW and Minkowski; the algebraic term shifts 100\\,Hz waves by $\\le {F['cT_tex']}$.",
+     f"$c_T=c$ in the principal part on the backgrounds computed (FRW, Minkowski, static weak field); exactly GR on FRW and Minkowski; the algebraic term shifts 100\\,Hz waves by $\\le {F['cT_tex']}$.",
      "ara2\\_derive.py T1--T3"),
-    ("H1", "No ghost", "PASSES", "The clock field has no time-derivative term ($\\beta=\\lambda=0$): no wrong-sign kinetic term.", "ara2\\_derive.py H2"),
-    ("H2", "No gradient instability", "PASSES",
-     "The static operator is elliptic at every non-zero field: $d(x\\mu)/dx>0$; degenerate only at exactly zero field, as in every AQUAL theory.",
-     "ara2\\_derive.py K2, H1"),
+    ("H1", "No ghost", "FAILS", f"Carried by a dynamical clock, this kernel violates the clock-inertia condition $(yq)'\\ge0$: a ghost or a tachyon (the record's 243/243 scan); the clock's longitudinal coefficient changes sign above {F['xstar']}\\,$a_0$, near every star.", "record review 2026-09-22 lines 270--276; ARA3 family N"),
+    ("H2", "No gradient instability", "FAILS",
+     f"The potential's static operator is elliptic ($d(x\\mu)/dx>0$), but the clock's own longitudinal coefficient changes sign above {F['xstar']}\\,$a_0$ with local growth inside; there is no linear Newtonian limit on Minkowski.",
+     "ara2\\_derive.py K2, H1; ARA3 family N; red team"),
     ("H3", "Causality (instantaneous modes)", "FAILS",
      "The clock's constraint is elliptic, so it acts instantaneously in the clock's frame: strict light-cone causality fails. Its size is not computed.",
      "structure of the action; record v3: same property"),
@@ -163,71 +176,65 @@ TEX = r"""%% ARA2 paper. GENERATED by ara2_paper.py from the lane's outputs; do 
 \sloppy
 \begin{document}
 \begin{center}
-{\LARGE\bfseries The Bare $a_0$ Law Made Relativistic:\\[2pt] One Action That Gives the Registered Wide-Binary Law\\[2pt] and Fails the Solar System}\\[8pt]
+{\LARGE\bfseries The Bare $a_0$ Law Made Relativistic:\\[2pt] One Action, Which Fails the Solar System at Rest,\\[2pt] Goes Newtonian in Motion and Is Unhealthy}\\[8pt]
 {\small A note of an AI-assisted research record. Not peer reviewed. Written on 2 December 2026.}
 \end{center}
 
 \section*{In plain words (page one)}
 
-\textbf{This construction fails a hard test: the Solar System.} Its own law, applied to the Sun sitting in the Milky Way's
-gravitational field, bends the Sun's field at a few thousand times the Earth--Sun distance by
-@park_canonical_p@ times (canonical footing) and @park_alt_p@ times (alternative footing) more than the planets'
-orbits allow. Everything below is written with that failure in view.
+\textbf{This construction fails.} For a Sun at rest in its clock field, its own law bends the Sun's field at a few
+thousand times the Earth--Sun distance by @park_canonical_p@ times (canonical footing) and @park_alt_p@ times
+(alternative footing) more than the planets' orbits allow. For the real Sun and real wide binaries, which move through
+the clock field at more than 220\,km\,s$^{-1}$, its own equations strip the effect and both go Newtonian. Carried by
+this clock, the kernel is also unhealthy (a ghost or tachyon near every star). Everything below is written with these
+failures in view.
 
-\textbf{What was measured.} On 2 December 2026 the European Space Agency released Gaia DR4. That evening the record's
+\textbf{What was measured.} On 2 December 2026 the European Space Agency released Gaia DR4. The record's
 pre-registered pipeline compared how fast pairs of stars orbit each other at 2,000 to 30,000 times the Earth--Sun
 distance with what Newton predicts. For @npairs@ pairs the velocity ratio came out @g_can@ $\pm$ @s_can@ on the canonical
-footing and @g_alt@ $\pm$ @s_alt@ on the alternative footing (DOI @doi_note@); Newton predicts 1.000. These errors are
-statistical only. The systematic error, the scoring rule's remaining steps and every registered label are still to come,
-and pairs with unseen companions can only push the ratio up. \textbf{The fit carried no registered label when this was
-written, and nothing here reads it as a pass or a fail.}
+footing and @g_alt@ $\pm$ @s_alt@ on the alternative footing (statistical errors; DOI @doi_note@); Newton predicts
+1.000. \textbf{The registered label is UNDECIDED on both footings}: with the systematic error added the fit sits
++@lab_dn_can@ / +@lab_dn_alt@ standard errors from Newton and @lab_da_can@ / @lab_da_alt@ below the bare law's floor, so
+the registered test excludes neither Newtonian wide binaries nor the bare law. The once-only R statistic reads
+@R_val@ $\pm$ @R_err@, also undecided. Pairs with unseen companions can only push the ratio up. Post hoc checks
+(no registered weight) find the excess concentrated in the noisier pairs: the cleanest third by astrometric quality
+reads @clean_rb@ $\pm$ @clean_err@, and the high-mass half @highm_rb@ $\pm$ @highm_err@, both close to Newton,
+against @lowm_rb@ $\pm$ @lowm_err@ for the low-mass half.
 
-\textbf{What this paper is.} A construction written the night the first number came in, before its systematic error and
-label exist. The record's adopted theory remains form B, which predicts Newtonian wide binaries, unless its owner
-decides otherwise. This paper adopts nothing, and it does not say that the data support the theory it describes.
+\textbf{What this paper is.} A construction written the night the first number came in. The record's adopted theory
+remains form B, which predicts Newtonian wide binaries, unless its owner decides otherwise. This paper adopts
+nothing, and it does not say that the data support the theory it describes.
 
 \textbf{The theory in one paragraph.} Take Einstein's general relativity and add one thing: a preferred way of slicing
 spacetime into moments of time (a ``clock field''). The only new term depends on how strongly the clock's observers are
-accelerated. Where accelerations are large --- the Earth, the planets, the Sun's neighbourhood --- the term switches off
-exponentially fast and general relativity returns. Where accelerations fall to about $10^{-10}$\,m\,s$^{-2}$, the term
-changes the pull of gravity exactly as the wide-binary law registered before the data (``Arm A'') says. The scale $a_0$
-is set by the same constant that sets the dark-energy density, $a_0 = \tfrac12 c\sqrt{G\rho_\Lambda}$; the factor
-$\tfrac12$ was fitted to data, not derived. Gravitational waves travel at the speed of light, light is bent by the same
-potential that moves stars, and there is no dark-matter particle.
+accelerated. Where accelerations are large the term switches off exponentially fast; where they fall to about
+$10^{-10}$\,m\,s$^{-2}$, it changes the pull of gravity exactly as the wide-binary law registered before the data
+(``Arm A'') says, for systems at rest in the clock field. The scale $a_0 = \tfrac12 c\sqrt{G\rho_\Lambda}$ is set by the
+dark-energy density; the factor $\tfrac12$ was fitted, not derived. Gravitational waves travel at the speed of light,
+light is bent by the same potential that moves matter, and there is no dark-matter particle.
 
-\textbf{What it gets right.}
-\begin{itemize}
-\item Its slow, weak-field limit is exactly the registered wide-binary kernel, so its wide-binary prediction is the
-registered band, @band_can@ (canonical) and @band_alt@ (alt).
-\item It is general relativity to one part in $10^{@tail_earth_can_abs@}$ at the Earth's orbit.
-\item Gravitational waves travel at $c$.
-\item Light and matter feel the same potential.
-\end{itemize}
+\textbf{What it gets right.} Gravitational waves at $c$; light and matter feel one potential; for a system at rest in
+the clock field its slow, weak-field limit is exactly the registered wide-binary kernel (band @band_can@ canonical,
+@band_alt@ alt).
 
-\textbf{What it gets wrong.}
-\begin{itemize}
-\item The Solar-System quadrupole, above: $|Q_2| = @Q2tex_canonical_p@$\,s$^{-2}$ and $@Q2tex_alt_p@$\,s$^{-2}$, against a two-sigma
-bound of $@park@$\,s$^{-2}$. This is the failure published for this law by other groups; here it is computed again for
-this kernel and $a_0$.
-\item With no cold component, it fails the cosmic microwave background.
-\item Clusters keep @xcop@ times their baryons missing.
-\item Its clock acts instantaneously, outside the light cone.
-\end{itemize}
+\textbf{What it gets wrong.} The Solar System for a Sun at rest ($|Q_2| = @Q2tex_canonical_p@$ and
+$@Q2tex_alt_p@$\,s$^{-2}$ against $@park@$, and the planets' orbits by @tide_mars_canonical@ to @tide_sat_alt@ times); the wide-binary
+boost for moving binaries (Newtonian); health (the clock-inertia condition fails for this kernel); the cosmic microwave
+background (no cold component); clusters (@xcop@ times the baryons missing); and light-cone causality (the clock acts
+instantaneously).
 
-\textbf{What nobody has checked.} The Milky Way rotation curve measured on Gaia DR4 (the registered scorers do not
-take this law); a labelled rotation-curve score for this kernel at the record's $a_0$; galaxy--galaxy lensing data for
-it; the preferred-frame parameters $\alpha_1$, $\alpha_2$; the strong-coupling scale of the non-propagating clock mode;
-and the cosmology of a vacuum energy that is @lam_ratio@ of its cosmic value inside strongly accelerated regions.
+\textbf{What nobody has checked.} The Milky Way rotation curve measured on Gaia DR4; a labelled rotation-curve score
+for this kernel; galaxy--galaxy lensing data; $\alpha_1$, $\alpha_2$ and $\beta$; the frame of the clock field inside
+galaxies; and the cosmology of a vacuum energy that is @lam_ratio@ of its cosmic value inside strongly accelerated
+regions.
 
 \newpage
-\section{The measurement, and why this paper cannot score it}
+\section{The measurement}
 The frozen pipeline's own lines, verbatim:\\
 \texttt{\small @fit_can_tt@}\\
 \texttt{\small @fit_alt_tt@}\\
-It printed the distances to Arm A's four anchors itself: @d_floor_can@ and @d_top_can@ $\sigma_{\rm fit}$ to the canonical floor and top, @d_floor_alt@
-and @d_top_alt@ $\sigma_{\rm fit}$ to the alternative ones; @d_newton_can@ and @d_newton_alt@ $\sigma_{\rm fit}$ to Newton. With $\sigma_{\rm sys}$, the
-R statistic and the robustness requirement still to come, no registered label exists, and the wide-binary row of
-Section~5 reads NOT EVALUATED by rule.
+With the systematic error the registered label is UNDECIDED on both footings (\texttt{outcome\_map\_dr4.out}).
+The pipeline's printed parallel/perpendicular split mixes two angle frames and is not used here.
 
 \section{What already existed (the inventory)}
 Before anything was built, an inventory (ARA1, commit 704b42a377) asked whether a relativistic theory with this

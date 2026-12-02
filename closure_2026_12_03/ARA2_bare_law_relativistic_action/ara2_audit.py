@@ -78,6 +78,7 @@ REG = {   # registered constants used in the paper, with their source
     "1.65": "STANDING.md line 355", "2.0": "STANDING.md line 355", "5.41": "the fitted CMB share",
     "1.778": "prereg primary external field", "1.4": "BOUNDS.md Mars bound", "7.0": "BOUNDS.md Saturn bound",
     "21.7": "v3s screen floor, V3S_FINAL_VERDICT line 17", "1.000": "Newton", "10.5281": "DOI prefix",
+    "0.33": "ARA3 family N clock response", "0.35": "ARA3 family N clock response",
 }
 allowed.update(REG)
 allowed.update(re.findall(r"\d+\.\d+", json.dumps(V["values"])))
@@ -90,9 +91,9 @@ chk("U3 every decimal number in the paper traces to a lane output, a fit line or
 
 # U4 page one
 p1 = flat.split("\\newpage", 1)[0]
-need = ["carried no registered label when this was written", "A construction written the night the first number came in",
+need = ["The registered label is UNDECIDED on both footings", "A construction written the night the first number came in",
         "remains form B", "This paper adopts nothing", "does not say that the data support",
-        "statistical only", "can only push the ratio up"]
+        "statistical errors", "can only push the ratio up", "close to Newton"]
 miss = [n for n in need if n not in p1]
 chk("U4 page one carries every required sentence", not miss, f"missing {miss}")
 

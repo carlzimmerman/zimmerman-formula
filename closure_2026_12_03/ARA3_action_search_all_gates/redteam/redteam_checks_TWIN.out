@@ -1,0 +1,71 @@
+ARA3 red team checks -- the DR4 wide-binary fit carried no registered label; not used.
+  a0 canonical = 9.36032e-11 m/s^2
+  a0 alt       = 1.13120e-10 m/s^2
+
+P1  khronon longitudinal time-kinetic coefficient ~ 1 - d(x mu)/dx = 1 - 1/(d(y nu)/dy)
+  negative for y = g_N/a0 > 0.000  (x = g/a0 > 0.010); most negative -0.9802 at y = 0.00 (x = 0.01)
+  canonical: isolated Sun, coefficient < 0 inside r = r_M / sqrt(y*) = 795948 AU
+  alt      : isolated Sun, coefficient < 0 inside r = r_M / sqrt(y*) = 724036 AU
+  calibration: mu_exp gives 1 - d(x mu)/dx = e^-x (1 - x) -> flips at x = 1.0 (the record's routeB 'RADIAL GHOST')
+  [FAIL] P1 sign flip located between y = 2 and 3 for Arm A's kernel
+
+P2  scales
+  canonical M = 1.0 Msun: r_M =    7959 AU;  2 kAU = 0.25 r_M,  30 kAU = 3.77 r_M
+  canonical M = 0.5 Msun: r_M =    5628 AU;  2 kAU = 0.36 r_M,  30 kAU = 5.33 r_M
+  canonical M = 1.5 Msun: r_M =    9748 AU;  2 kAU = 0.21 r_M,  30 kAU = 3.08 r_M
+  canonical M = 2.5 Msun: r_M =   12585 AU;  2 kAU = 0.16 r_M,  30 kAU = 2.38 r_M
+  alt       M = 1.0 Msun: r_M =    7240 AU;  2 kAU = 0.28 r_M,  30 kAU = 4.14 r_M
+  alt       M = 0.5 Msun: r_M =    5120 AU;  2 kAU = 0.39 r_M,  30 kAU = 5.86 r_M
+  alt       M = 1.5 Msun: r_M =    8868 AU;  2 kAU = 0.23 r_M,  30 kAU = 3.38 r_M
+  alt       M = 2.5 Msun: r_M =   11448 AU;  2 kAU = 0.17 r_M,  30 kAU = 2.62 r_M
+
+P3  ARA2's Q2 as an anomalous acceleration (max radial component (2/3) Q2 r; full magnitude up to Q2 r)
+  canonical Mars  : (2/3) Q2 r = 4.85e-15 m/s^2 = 3.5 x the BOUNDS.md constant-radial bound 1.4e-15
+  canonical Saturn: (2/3) Q2 r = 3.05e-14 m/s^2 = 4.4 x the BOUNDS.md constant-radial bound 7.0e-15
+  canonical Earth : Q2 r / g_N(1 AU) = 8.0e-13  (ARA2 page one: 'GR to one part in 10^3457')
+  alt       Mars  : (2/3) Q2 r = 5.45e-15 m/s^2 = 3.9 x the BOUNDS.md constant-radial bound 1.4e-15
+  alt       Saturn: (2/3) Q2 r = 3.43e-14 m/s^2 = 4.9 x the BOUNDS.md constant-radial bound 7.0e-15
+  alt       Earth : Q2 r / g_N(1 AU) = 9.0e-13  (ARA2 page one: 'GR to one part in 10^3457')
+
+P4  Lambda step at 1 AU: 1.26e-25 m/s^2 = 2.1e-23 of g_N
+
+P5  capture radius r_cap = 2 G M / V^2 (record H5) and hold speed V_hold = sqrt(2 G M / r_M)
+  V =    0.3 km/s: r_cap(Sun) =   1.97e+04 AU
+  V =    1.0 km/s: r_cap(Sun) =   1.77e+03 AU
+  V =   18.0 km/s: r_cap(Sun) =       5.48 AU
+  V =   30.0 km/s: r_cap(Sun) =       1.97 AU
+  V =  250.0 km/s: r_cap(Sun) =     0.0284 AU
+  V =  370.0 km/s: r_cap(Sun) =      0.013 AU
+  canonical M = 1.0 Msun: V_hold = 0.47 km/s
+  canonical M = 1.5 Msun: V_hold = 0.52 km/s
+  alt       M = 1.0 Msun: V_hold = 0.50 km/s
+  alt       M = 1.5 Msun: V_hold = 0.55 km/s
+
+P6  Flanagan's scaling pi-dot ~ V^2 against Phi(r_M) = G M / r_M
+  canonical V =   0.3 km/s: V^2 / Phi(r_M) = 8.07e-01
+  canonical V =  18.0 km/s: V^2 / Phi(r_M) = 2.91e+03
+  canonical V = 250.0 km/s: V^2 / Phi(r_M) = 5.61e+05
+  canonical binary 1.5 Msun at 10 kAU: v_orb = 0.365 km/s, v_orb^2 / (G M / s) = 1 (order-unity correction)
+  alt       V =   0.3 km/s: V^2 / Phi(r_M) = 7.35e-01
+  alt       V =  18.0 km/s: V^2 / Phi(r_M) = 2.64e+03
+  alt       V = 250.0 km/s: V^2 / Phi(r_M) = 5.10e+05
+  alt       binary 1.5 Msun at 10 kAU: v_orb = 0.365 km/s, v_orb^2 / (G M / s) = 1 (order-unity correction)
+
+P7  distant unmodelled planet: tidal amplitude 3 G M / d^3
+  M =  5.0 M_earth, d =   400 AU: 2.79e-26 s^-2 = 0.88 of ARA2's canonical Q2 (5.37 x Park)
+  M =  5.0 M_earth, d =   500 AU: 1.43e-26 s^-2 = 0.45 of ARA2's canonical Q2 (2.75 x Park)
+  M =  5.0 M_earth, d =   700 AU: 5.21e-27 s^-2 = 0.16 of ARA2's canonical Q2 (1.00 x Park)
+  M = 10.0 M_earth, d =   400 AU: 5.58e-26 s^-2 = 1.75 of ARA2's canonical Q2 (10.73 x Park)
+  M = 10.0 M_earth, d =   500 AU: 2.86e-26 s^-2 = 0.90 of ARA2's canonical Q2 (5.50 x Park)
+  M = 10.0 M_earth, d =   700 AU: 1.04e-26 s^-2 = 0.33 of ARA2's canonical Q2 (2.00 x Park)
+  to cancel the canonical Q2 at d = 500 AU (if the sign were opposite and the alignment exact): 11.2 M_earth
+
+P8  |z| = 100 pc: vertical field ~ 1.75e-11 m/s^2; |g_e| = 1.7866e-10 (0.5 %), tilt 6 deg
+P8  |z| = 200 pc: vertical field ~ 3.50e-11 m/s^2; |g_e| = 1.8122e-10 (1.9 %), tilt 11 deg
+
+P9  isotropic-response construction: rho_ph ~ div[(nu(sqrt(g_i^2+g_e^2)/a0) - 1) g_N], l = 2 moment at r = 0.3..3 r_M
+  quadrature: max over shells |l=2 moment / l=0 moment| = 1.01e-04
+  qumond    : max over shells |l=2 moment / l=0 moment| = 3.81e+02
+  [PASS] P9 the quadrature form has no l = 2 phantom (QUMOND control has one)
+
+RESULT: a check FAILS
