@@ -65,3 +65,17 @@
   - Mars needs Lstar >= 9.98 pc; the anomaly at the fitted length is 1.27e4 times Mars's bound.
   - Outer globulars need >= 21.68 / 22.85 pc.
   - The Amendment 14 chain's filter length is 2.7 / 2.4 times below its Solar-System floor.
+- 2026-12-02 about 22:10 UTC. **The once-only R statistic: R = 1.1033 +- 0.1590 (435 pairs), UNDECIDED.** The registered
+  label is unchanged, UNDECIDED on both footings, and every registered step of the wide-binary chain is complete
+  (lead's message; the release-day session's files).
+- 2026-12-02 about 22:10 UTC. **POST HOC: the noise lane** (`closure_2026_12_03/DR4NZ1_noise_inflation/RESULT.md`,
+  pushed).
+  - Gaia's stated errors give about 5 % of the excess: NOISE NEGLIGIBLE.
+  - The excess is carried by the low-mass half: r_b +0.077 +- 0.014 below 1.25 Msun, against +0.014 +- 0.012 above,
+    which reads close to Newton.
+  - The difference persists at fixed separation (+0.061 +- 0.019) and at fixed s / r_M (+0.053 +- 0.020), and the excess
+    rises with (proper-motion error x distance) / v_circ.
+  - An acceleration-keyed law predicts no mass dependence at fixed s / r_M, and a fixed-length screen none at fixed
+    separation.
+  - **Every surviving family must state its mass dependence. The pooled excess is not presented as a target for a law of
+    gravity without saying that the high-mass half of DR4 reads close to Newton.**
