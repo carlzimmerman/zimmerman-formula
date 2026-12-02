@@ -140,3 +140,36 @@ Ten GETs of public ESA DR4 documentation HTML pages, 12:17:53-12:18:21Z, all HTT
 
 `vet1_rows.py`, `vet1_fetch.py`, `vet1_docs_fetch.py`, `vet1_spec_dr4.json`, `vet1_spec_dr3.json`, `test_vet1_dr3.py`
 and its `.out` files, `k2_dr3_queries.adql`, `NEEDS_GO.md`, `DEPARTURES.md`, `docs/`.
+
+## 2026-12-02 (about 22:25-22:40 UTC): GO VET1 DR3 / GO VET1 run, K2 REFUSED by the archive, nothing fetched
+
+Approval lines used: `GO VET1 DR3` and `GO VET1` (`OWNER_APPROVAL_DR4.md`, commit 19924c1ebb); the `GO VET1 DR3` line
+was passed verbatim as `--owner-go-recorded`. Anonymous access only, astroquery's default client name; no login.
+
+- **K2: NOT RUN (archive refused).** The fetch's 25 queries were first checked equal to `k2_dr3_queries.adql` (text
+  identical except the file's trailing `;`). Query 1 was refused six times, 22:24:46-22:35Z, each with HTTP 429
+  "User (anonymous) has reached the maximum number of jobs allowed per user in the queue (50)" (retry waits 10, 30,
+  60, 120, 300 s, then a 600 s wait that was cut off). Stopped by hand at 22:35:19Z after about ten minutes, as the
+  run's instructions say. 0 of 25 queries accepted, 0 rows, 0 data bytes. Log: `k2_dr3_fetch_REFUSED_429.out`.
+  The anonymous queue limit is per user, and the anonymous user is shared; other lanes on this machine were fetching
+  from the archive at the time (likely what filled the queue; not checked). No other route was tried.
+- **Readiness word: unchanged, K2 not run.** Section 6 needs K1-K3 before any DR4 VET1 row; K2 has still not run.
+- **DR4 fetch: NOT SENT** (step 2 waits for K2). Checked only, no network: `gaiadr4.all_source_rvs` has
+  `source_id`, `rv_nb_transits`, `rv_renormalised_gof`, `rv_chisq_pvalue` in the saved listing `vosi_tables.xml`
+  (101 columns), so no V2 column is missing. Plan for the registered primary catalogue (`wide_binaries_dr4.csv`,
+  sha256 43badf73ec687097..., 7,416 pairs): 14,832 distinct stars, 30 synchronous queries of <= 500 ids, <= 14,832
+  rows, ~3.0 MB at 200 B/row. V1 has no reading, so no V1 table would be fetched (DEPARTURES R-f; the GO VET1 line
+  says the reading is not chosen by it).
+- **Rows P / V1 / V2c / V2 / V12 on DR4: not computed** (no per-star data).
+- **V1 still NEEDS OWNER.** The readings were not computed side by side: R1-R4 need V1 tables that R-f fetches only
+  after a reading is set, so that the choice stays pre-data.
+
+ADDITION, outside the frozen criteria (post hoc, counts only, no fit): `vet1_addition_splits.py` counts the pairs each
+veto removes in DR4HC1's RUWE terciles (pair's larger RUWE, edges 1.0127 / 1.0386, from the local DR4 bulk extract) and
+the mass halves (M1 + M2 split at 1.2535). Smoke test only, with an empty per-star file: 7,416 pairs, no NULL RUWE;
+cleanest tercile 2,468, top tercile 2,468 (DR4HC1 has 2,472 each with its unrounded edges), mass halves 3,708 / 3,708.
+No veto counts exist until the fetch runs.
+
+To resume: re-run the K2 command of `NEEDS_GO.md` (its cache makes it resumable) when the anonymous queue has room,
+then the DR4 fetch, rows and `vet1_addition_splits.py`. kappa = 1/2 FITTED; footings never pooled. VET1 has no verdict
+weight for any theory.
