@@ -26,7 +26,9 @@ The P1 run started at 16:18 UTC with 8 fits at a time, when no `build_catalog.py
 started at about 16:26, and the last 3 minutes of P1's fit phase (to 16:29:36) ran 8 fits beside it. One scaling-test fit (pipeline
 on a 3x catalogue, scratch) also ran then. At 16:30 the P2 prefill was started with 8 workers. It was stopped within about a minute
 (its scratch output deleted) and restarted at 16:30 with 4 workers. Everything after that kept to 6 cores at nice 15: 1 ladder fit,
-1 build process, 4 fits. None of this can change a number: a fit is a separate process with its own seed.
+1 build process, 4 fits. At 18:22 the twin-T1 driver (one fit at a time) was started while the builder was still running, which
+went against the coordinator's 17:00 request to start no new fits until the builder exited. It was stopped after about a minute
+and run again after the builder exited. None of this can change a number: a fit is a separate process with its own seed.
 
 **D4. The P1 run writes into the git-ignored DR3 extract.**
 `seed_sweep.py` writes beside the extract, with no output option: `seed_sweep/seed_sweep_{planned,manifest}_par1_g50.json`,

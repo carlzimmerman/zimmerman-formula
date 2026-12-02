@@ -1,0 +1,21 @@
+DR4PAR1 P1L (DEPARTURES D1): seed_sweep.py's ladder fits side by side, DR3 offline. DR3 numbers are code-path tests, never results. kappa = 1/2 FITTED; footings never pooled.
+Run (after the DR4 builder exited at 19:39 UTC; N = 8 as the coordinator asked; beside about 10 fits of the release-day session):
+  nice -n 15 python3 -B closure_2026_12_02/DR4PAR1_parallel_execution/par1_g10_ladder.py --jobs 8 -- --release dr3 --mode g-only --K 50 --cut13 extract-builder --fit --ladder --jobs 8 --tag par1l_g50
+    [DR4PAR1 P1L] 153 ladder fits submitted to 8 workers
+    [DR4PAR1 P1L] ladder fits prefetched 153, served from the prefetch 153, refitted 0; ladder phase 732 s
+       1511.78 real      8591.49 user      1051.35 sys
+            4248731648  maximum resident set size
+
+== Every leaf against the P1 run (par1_g50: same command without the launcher, its 153 ladder fits run ONE AT A TIME by seed_sweep.py itself) ==
+   (ladder fits are run on the same untagged paths, so their stdout sha256 are compared too; only the build fits' and controls' stdout sha256 carry the tag in the path)
+P1L vs P1 (serial ladder): 5760 numeric leaves compared, 5760 equal, 0 differ, 0 differ by design of the route; paths only in reference 0, only in new 0; measured leaves not compared 153; string leaves differing 51 -> IDENTICAL
+   string differs at 51 path(s) /builds/<i>/csv: e.g. ref 'real_research/data/widebinaries/dr3_extract/seed_k0/final_par1_g50.csv' new 'real_research/data/widebinaries/dr3_extract/seed_k0/final_par1l_g50.csv'
+   measured (not compared): ['/builds/<i>/fit/stdout_sha256', '/builds/<i>/seconds', '/fit_only_control/<i>/stdout_sha256', '/plan/time']
+
+== Every non-ladder leaf against the committed G50 reference (as E1) ==
+P1L vs committed G50: 3771 numeric leaves compared, 3771 equal, 0 differ, 0 differ by design of the route; paths only in reference 0, only in new 0; measured leaves not compared 153; string leaves differing 51 -> IDENTICAL
+   string differs at 51 path(s) /builds/<i>/csv: e.g. ref 'real_research/data/widebinaries/dr3_extract/seed_k0/final_g50.csv' new 'real_research/data/widebinaries/dr3_extract/seed_k0/final_par1l_g50.csv'
+   measured (not compared): ['/builds/<i>/fit/stdout_sha256', '/builds/<i>/seconds', '/fit_only_control/<i>/stdout_sha256', '/plan/time']
+
+== seed_label.py --evaluate: P1L manifest vs P1 manifest (both with ladder) ==
+  byte-identical
