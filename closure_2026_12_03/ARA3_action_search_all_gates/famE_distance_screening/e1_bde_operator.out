@@ -1,0 +1,40 @@
+e1_bde_operator.py -- BDE11 static screen near the Sun; perturbation operator for an external tide.
+  [PASS] B1 the isolated BDE11 background (eq. 8) solves the jet field equation built from the action (0.03-30 rV)  max |residual|/largest term = 2.0e-09  (deeper than 0.03 rV the jet sum loses digits to cancellation: 1e-4 at 1e-3 rV)
+
+B2  isolated Sun (no external field): radial and transverse stiffness of the perturbation operator
+          r/rV         A_rr         A_tt         A_pp       A_rt      min eig
+     1.000e-04   2.0000e+13  -1.0000e+13  -1.0000e+13    3.7e-04  -1.0000e+13
+     3.995e-04   3.1370e+11  -1.5685e+11  -1.5685e+11   -6.5e-05  -1.5685e+11
+     1.596e-03   4.9205e+09  -2.4602e+09  -2.4602e+09   -1.9e-07  -2.4602e+09
+     6.375e-03   7.7178e+07  -3.8589e+07  -3.8589e+07   -6.5e-09  -3.8589e+07
+     2.547e-02   1.2106e+06  -6.0528e+05  -6.0528e+05   -8.8e-11  -6.0528e+05
+     1.017e-01   1.8989e+04  -9.4944e+03  -9.4944e+03    2.0e-12  -9.4944e+03
+     4.065e-01   3.0186e+02  -1.5072e+02  -1.5072e+02   -3.4e-14  -1.5072e+02
+     1.624e+00   1.3173e+01   3.4817e+00   3.4817e+00   -5.5e-16   3.4817e+00
+     6.487e+00   3.0841e+00   1.5385e+00   1.5385e+00    3.5e-16   1.5385e+00
+     2.591e+01   7.7179e-01   3.8589e-01   3.8589e-01   -5.0e-17   3.8589e-01
+    deep regime (r < 1e-2 rV): A_rr ~ r^-3.000, |A_perp| ~ r^-3.000, A_perp/A_rr = -0.5000
+    FINDING: isolated Sun, the spatial symbol is NOT positive definite for r < 1.231 rV (angular stiffness negative)
+  [PASS] B2a jet route agrees with the independent spherical route (e0 A5): deep A_perp/A_rr = -1/2  jet -0.50000
+    deep exponents (jet route): l = 1 -> s = 1.0000+0.0000j;  l = 2 -> s = 1.0000+1.4142j  (unscreened: 1 and 2)
+  [PASS] B2b jet route l = 1 exponent = 1 and l = 2 exponents = 1 +- i sqrt(2), as e0 A5  1.0000+0.0000j, 1.0000+1.4142j
+
+B3  with the Galactic scalar gradient E (BDE11 kernel): eigenvalues of the spatial symbol near the Sun
+    canonical E = 0.9661  rV =      10 AU: symbol not positive definite out to      12.4 AU; at Saturn 100.0 % of directions, eigenvalues [-7.45e+02, 2.50e+03]
+    canonical E = 0.9661  rV =      30 AU: symbol not positive definite out to      37.2 AU; at Saturn 100.0 % of directions, eigenvalues [-8.18e+03, 1.64e+04]
+    canonical E = 0.9661  rV =     100 AU: symbol not positive definite out to     123.8 AU; at Saturn 100.0 % of directions, eigenvalues [-8.89e+04, 1.78e+05]
+    canonical E = 0.9661  rV =     300 AU: symbol not positive definite out to     377.2 AU; at Saturn 100.0 % of directions, eigenvalues [-7.96e+05, 1.59e+06]
+    canonical E = 0.9661  rV =    1000 AU: symbol not positive definite out to    1294.0 AU; at Saturn 100.0 % of directions, eigenvalues [-8.87e+06, 1.77e+07]
+    canonical E = 0.9661  rV =    3000 AU: symbol not positive definite out to    8281.9 AU; at Saturn 100.0 % of directions, eigenvalues [-8.51e+07, 1.70e+08]
+    canonical E = 0.9661  rV =   10000 AU: symbol not positive definite out to   12857.0 AU; at Saturn 100.0 % of directions, eigenvalues [-9.06e+08, 1.81e+09]
+    alt       E = 0.8497  rV =      10 AU: symbol not positive definite out to      12.4 AU; at Saturn 100.0 % of directions, eigenvalues [-6.78e+02, 2.27e+03]
+    alt       E = 0.8497  rV =      30 AU: symbol not positive definite out to      37.2 AU; at Saturn 100.0 % of directions, eigenvalues [-7.44e+03, 1.49e+04]
+    alt       E = 0.8497  rV =     100 AU: symbol not positive definite out to     123.8 AU; at Saturn 100.0 % of directions, eigenvalues [-8.08e+04, 1.62e+05]
+    alt       E = 0.8497  rV =     300 AU: symbol not positive definite out to     377.2 AU; at Saturn 100.0 % of directions, eigenvalues [-7.24e+05, 1.45e+06]
+    alt       E = 0.8497  rV =    1000 AU: symbol not positive definite out to    1294.0 AU; at Saturn 100.0 % of directions, eigenvalues [-8.07e+06, 1.61e+07]
+    alt       E = 0.8497  rV =    3000 AU: symbol not positive definite out to    8633.5 AU; at Saturn 100.0 % of directions, eigenvalues [-7.74e+07, 1.55e+08]
+    alt       E = 0.8497  rV =   10000 AU: symbol not positive definite out to   12857.0 AU; at Saturn 100.0 % of directions, eigenvalues [-8.24e+08, 1.65e+09]
+
+    reading: for every screening radius beyond Saturn's orbit the static operator at Saturn is NOT elliptic in part of the sky (imaginary sound speeds with Z00 = |p| > 0)
+
+e1_bde_operator: 3/3 checks pass

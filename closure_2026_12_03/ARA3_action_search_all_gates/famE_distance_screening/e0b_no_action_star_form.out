@@ -1,0 +1,21 @@
+conditions (P L)_12 = adjoint((P L)_21), coefficients of f'', f', f:
+   [0] (Z(x) + mu(x))*b(x) - c(x) - d(x)*mu(x) = 0
+   [1] (Derivative(Z(x), x) + Derivative(mu(x), x))*b(x) - d(x)*Derivative(mu(x), x) - 2*mu(x)*Derivative(d(x), x) - 2*Derivative(c(x), x) = 0
+   [2] -mu(x)*Derivative(d(x), (x, 2)) - Derivative(c(x), (x, 2)) - Derivative(d(x), x)*Derivative(mu(x), x) = 0
+independent equations (mu arbitrary):
+    b(x) - d(x) = 0
+    Z(x)*b(x) - c(x) = 0
+    -2*Derivative(d(x), x) = 0
+    b(x) - d(x) = 0
+    b(x)*Derivative(Z(x), x) - 2*Derivative(c(x), x) = 0
+    -Derivative(d(x), (x, 2)) = 0
+    -Derivative(d(x), x) = 0
+    -Derivative(c(x), (x, 2)) = 0
+after d = b, c = Z b the remaining conditions are:
+    -2*Derivative(b(x), x) = 0
+    -2*Z(x)*Derivative(b(x), x) - b(x)*Derivative(Z(x), x) = 0
+    -Derivative(b(x), (x, 2)) = 0
+    -Derivative(b(x), x) = 0
+    -Z(x)*Derivative(b(x), (x, 2)) - b(x)*Derivative(Z(x), (x, 2)) - 2*Derivative(Z(x), x)*Derivative(b(x), x) = 0
+with b' = 0: [-b(x)*Derivative(Z(x), x), -b(x)*Derivative(Z(x), (x, 2))]
+[PASS] Z' != 0 forces b = 0, hence c = d = 0: P is singular, no combination of the two equations is variational -> no action

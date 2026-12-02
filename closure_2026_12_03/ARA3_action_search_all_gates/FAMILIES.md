@@ -127,3 +127,21 @@
     FAILS.
   - What survives as a piece: motion through the clock field screens local systems with no added length, for kernels
     that meet (yq)' >= 0. Form B's simple law meets it, which is what makes v3s healthy at rest; Arm A's nu_RAR does not.
+- 2026-12-02 about 23:35 UTC. **Family E (second field screened around each mass): DEAD at G1 or G0, every member.**
+  (`famE_distance_screening/RESULT.md`; its seven scripts re-run here with identical output, and the twins of e0, e1,
+  e2 and e5 produce FAIL lines.)
+  - Members and where each dies:
+
+    | member | screen scaling | dies at |
+    |---|---|---|
+    | E1, BDE11 Galileon k-mouflage (Babichev, Deffayet & Esposito-Farese 2011) | M^(1/4) | G1; also an unstable screen |
+    | E1c, cubic Galileon | M^(1/3) | G1, with G2 inside the band; also superluminal radially |
+    | E2, k-mouflage | M^(1/2) | G1 and G2 (1.096 / 1.114) |
+    | E3a, Newtonian-field key without an action | — | G0 (no action); Newtonian binaries |
+    | E3b, the same key as a real action | — | G1, the tide returns: 8.0-10.8x Park |
+
+  - **The core finding.** A screen at r_s << 0.3 r_M only changes how the externally made tide continues inward.
+    Vainshtein and k-mouflage screens are stiffer radially than tangentially and enhance the tide; the isotropic-key
+    suppression holds only without an action.
+  - Post hoc, against the bins: E3a's window predicts zero excess (chi2 27.6), and E1c matches Arm A's chi2.
+  - G6 holds for every member: outer globulars are unscreened at every scanned radius.
