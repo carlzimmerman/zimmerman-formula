@@ -63,3 +63,11 @@ Owner's words in chat, 2026-12-02: "Keep cut, measure it" (to the cut-13 duplica
 section 2):
 
 GO DUP1 2026-12-02 owner "Keep cut, measure it": report-only id query (inlist, sync) on the neighbours that caused cut-13 rejections in G8, columns source_id, astrometric_duplicate_source_id, spurious_class from gaiadr4.all_source_astrometry; information only; small; logged in; after G8
+
+Owner's words in chat, 2026-12-02: "Yes, wait for it" (to: "Should G14 wait for the 1,000-pair bulk-vs-archive comparison
+to read identical before it runs?", after the owner's "yes use the bulk files for the cones", decision 2026-12-02e).
+Condition on the GO G14 line above, recorded before any cone or catalogue exists: G14 (the once-only CFG825 run) runs on
+a catalogue built with bulk cones only after DR4BLK1's archive spot-check C7 (archive cone units covering >= 1,000 pairs,
+compared row for row with the bulk cones) reads TRANSPORT IDENTICAL. If it reads TRANSPORT DIFFERS, G14 waits for the full
+archive cone fetch and runs on the catalogue built from it. The session does not start the wrapper past O12 before C7's
+word exists.
