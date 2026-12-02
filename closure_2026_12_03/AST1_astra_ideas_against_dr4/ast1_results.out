@@ -1,0 +1,47 @@
+AST1 run (mutation=None); catalogue pairs 7416; median M_tot M* = 1.2535 Msun; model population 716117
+  CHECK K1 DP8 r_b equals DR4HIS1 W5 rows (4 decimals): PASS [(0.031, 0.0164), (0.0291, 0.0155), (0.081, 0.0254), (0.0627, 0.028), (0.0726, 0.0401), (0.0494, 0.0643), (0.1035, 0.0839)]
+
+T1 (mass split; footing-independent by construction)
+  CHECK K4 x-binning at M = M* reproduces s-binning: PASS 
+  power twin P1: D_s 7.26 (7 bins), D_x 8.91 (7 bins), Delta -1.64
+  power twin P2: D_s 9.23 (7 bins), D_x 11.18 (7 bins), Delta -1.95
+  CHECK P1 fixed-length planted signal read as fixed length (Delta <= -4): FAIL 
+  CHECK P2 self-similar planted signal read as self-similar (Delta >= +4): FAIL 
+  DR4: D_s 14.44 (7 bins), D_x 11.41 (7 bins), Delta +3.03 -> NOT DIAGNOSTIC (NO POWER: a power twin missed its line)
+    [s] 2-3: lo-mass r_b +0.0470+-0.0221 (n 1188), hi-mass r_b +0.0043+-0.0239 (n 1098), z^2 1.72
+    [s] 3-5: lo-mass r_b +0.0525+-0.0246 (n 1131), hi-mass r_b +0.0062+-0.0222 (n 1084), z^2 1.95
+    [s] 5-7: lo-mass r_b +0.1070+-0.0409 (n 535), hi-mass r_b +0.0601+-0.0339 (n 517), z^2 0.78
+    [s] 7-10: lo-mass r_b +0.1026+-0.0434 (n 436), hi-mass r_b +0.0171+-0.0352 (n 410), z^2 2.34
+    [s] 10-15: lo-mass r_b +0.1607+-0.0657 (n 287), hi-mass r_b +0.0081+-0.0450 (n 332), z^2 3.67
+    [s] 15-20: lo-mass r_b +0.1573+-0.0719 (n 93), hi-mass r_b -0.0230+-0.0583 (n 169), z^2 3.79
+    [s] 20-30: lo-mass r_b +0.1740+-0.1432 (n 38), hi-mass r_b +0.1053+-0.0682 (n 98), z^2 0.19
+    [x] 0.224-0.337: lo-mass r_b +0.0506+-0.0275 (n 721), hi-mass r_b +0.0225+-0.0258 (n 1047), z^2 0.56
+    [x] 0.337-0.561: lo-mass r_b +0.0338+-0.0203 (n 1288), hi-mass r_b +0.0136+-0.0319 (n 965), z^2 0.29
+    [x] 0.561-0.785: lo-mass r_b +0.1066+-0.0271 (n 617), hi-mass r_b +0.0324+-0.0326 (n 475), z^2 3.06
+    [x] 0.785-1.12: lo-mass r_b +0.1118+-0.0357 (n 505), hi-mass r_b +0.0045+-0.0429 (n 372), z^2 3.69
+    [x] 1.12-1.68: lo-mass r_b +0.1424+-0.0470 (n 367), hi-mass r_b +0.0280+-0.0433 (n 285), z^2 3.21
+    [x] 1.68-2.24: lo-mass r_b +0.0879+-0.0869 (n 144), hi-mass r_b +0.0136+-0.0846 (n 125), z^2 0.38
+    [x] 2.24-3.37: lo-mass r_b +0.1418+-0.0977 (n 64), hi-mass r_b +0.2253+-0.1433 (n 40), z^2 0.23
+  CHECK K2 T2 interpolation returns the table's own values: PASS 
+
+T2 (2026-09-04 coherence-length table vs 1 + r_b; S7 convention; history, no verdict word)
+  xi  0 (framework law): chi2  49.19 (7 bins); pulls +0.70 -1.73 -2.52 -4.44 -3.43 -2.50 -1.27
+  xi            0.04 pc: chi2  15.22 (7 bins); pulls +1.73 +1.45 +2.35 +0.33 -0.69 -1.68 -1.08
+  xi            0.05 pc: chi2  16.78 (7 bins); pulls +1.82 +1.64 +2.73 +1.10 +0.04 -1.22 -0.78
+  xi            0.07 pc: chi2  19.83 (7 bins); pulls +1.87 +1.82 +3.00 +1.75 +0.90 -0.38 -0.10
+  xi          >= 0.3 pc: chi2  27.49 (7 bins); pulls +1.89 +1.88 +3.19 +2.24 +1.80 +0.75 +1.20
+  Newton r_b = 0: chi2 27.66; bin median s_proj 2.42 3.80 5.87 8.23 11.87 17.09 22.92
+
+T3 (Astra's CE-FM-076 proxy; one length for binaries and outer globulars / dwarfs)
+  [isolated law|canonical] L_WB 0.05012 pc (S at 5/10/20 kAU 0.324/0.500/0.683); GC chi2 at L_WB 19.38 vs min 0.48 at 130 pc -> Delta +18.90; dwarf chi2 at L_WB 58.39 vs min 58.39 at 0.01 pc; binary S at the GC-best L (5/10/30 kAU) 6.18e-08/1.24e-07/3.71e-07 -> a single proxy screen length short enough to leave the 5-30 kAU binaries unscreened costs the outer globulars >= 9 in chi2 (proxy, post hoc)
+  [law+EFE|canonical] L_WB 0.05012 pc (S at 5/10/20 kAU 0.324/0.500/0.683); GC chi2 at L_WB 19.38 vs min 0.48 at 130 pc -> Delta +18.90; dwarf chi2 at L_WB 158.89 vs min 158.89 at 0.01 pc; binary S at the GC-best L (5/10/30 kAU) 6.18e-08/1.24e-07/3.71e-07 -> a single proxy screen length short enough to leave the 5-30 kAU binaries unscreened costs the outer globulars >= 9 in chi2 (proxy, post hoc)
+  [isolated law|alt] L_WB 0.0478 pc (S at 5/10/20 kAU 0.324/0.500/0.683); GC chi2 at L_WB 21.63 vs min 0.47 at 133 pc -> Delta +21.16; dwarf chi2 at L_WB 51.77 vs min 51.77 at 0.01 pc; binary S at the GC-best L (5/10/30 kAU) 5.36e-08/1.07e-07/3.21e-07 -> a single proxy screen length short enough to leave the 5-30 kAU binaries unscreened costs the outer globulars >= 9 in chi2 (proxy, post hoc)
+  [law+EFE|alt] L_WB 0.0478 pc (S at 5/10/20 kAU 0.324/0.500/0.683); GC chi2 at L_WB 21.63 vs min 0.47 at 133 pc -> Delta +21.16; dwarf chi2 at L_WB 143.84 vs min 143.84 at 0.01 pc; binary S at the GC-best L (5/10/30 kAU) 5.36e-08/1.07e-07/3.21e-07 -> a single proxy screen length short enough to leave the 5-30 kAU binaries unscreened costs the outer globulars >= 9 in chi2 (proxy, post hoc)
+  CHECK K3 Astra run_076 shared-L replay to 1e-8 (both footings, both branches): PASS 
+
+T4 (xi_i = (1/2) r_M(M_tot,i) per pair; a number, no label)
+  [canonical] median 0.0216 pc (16-84 % 0.0177-0.0261); fraction below the A14 floor 0.0243 pc: 0.727; xi_Sun = 0.0193 pc
+  [alt] median 0.0197 pc (16-84 % 0.0161-0.0237); fraction below the A14 floor 0.0268 pc: 0.950; xi_Sun = 0.0176 pc
+
+all checks pass: False
+kappa = 1/2 FITTED; footings never pooled; POST HOC, information only; adopts nothing.
