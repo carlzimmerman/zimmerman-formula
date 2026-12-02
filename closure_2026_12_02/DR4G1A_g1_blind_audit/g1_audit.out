@@ -1,0 +1,529 @@
+
+====================================================================================================
+0. inputs (sha256)
+====================================================================================================
+d8487e524acba1af0237569850d45e966af50735f3d56c2227b70f9be4944f7a  dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/manifest_dr4.json
+ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356  dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/spec_dr4.json
+60bd5b404ee0fc711afbb7cf9f6e4a9e3b8146a673ef871f9930c8892b8ab187  dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/datamodel/vosi_tables.xml
+55c76992476204f52f3d5c9c87dd80c265419e7314fdad7a17f2bca5846a595d  prep_2026/gaia_dr4_prep/dr4_ready_1/manifest_template_dr4.json
+8d66c3d2b9c92baf00c8f6d8724ea259737ba334ab0a3da1dc99e05346471b3a  dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G3_queries.adql
+spec_dr4.json content: {}
+
+====================================================================================================
+1. vosi_tables.xml: 120 gaiadr4 tables
+====================================================================================================
+
+====================================================================================================
+1a. every gaiadr4 name in manifest_dr4.json and spec_dr4.json against the XML
+====================================================================================================
+  OK   gaiadr4.all_source_astrometry
+  OK   gaiadr4.all_source_flags
+  OK   gaiadr4.all_source_match
+  OK   gaiadr4.all_source_photometry
+  OK   gaiadr4.all_source_photometry.phot_g_mean_mag
+  OK   gaiadr4.all_source_rvs
+  OK   gaiadr4.ap_xp
+  OK   gaiadr4.crowded_field_source
+  OK   gaiadr4.crowded_field_source_environment_match
+  OK   gaiadr4.dr3_neighbourhood
+  OK   gaiadr4.gaia_source
+  OK   gaiadr4.gaia_source.ag
+  OK   gaiadr4.gaia_source.bp_rp
+  OK   gaiadr4.gaia_source.dec
+  OK   gaiadr4.gaia_source.parallax
+  OK   gaiadr4.gaia_source.parallax_error
+  OK   gaiadr4.gaia_source.parallax_over_error
+  OK   gaiadr4.gaia_source.parallax_pmdec_corr
+  OK   gaiadr4.gaia_source.parallax_pmra_corr
+  OK   gaiadr4.gaia_source.phot_g_mean_mag
+  OK   gaiadr4.gaia_source.pmdec
+  OK   gaiadr4.gaia_source.pmdec_error
+  OK   gaiadr4.gaia_source.pmra
+  OK   gaiadr4.gaia_source.pmra_error
+  OK   gaiadr4.gaia_source.pmra_pmdec_corr
+  OK   gaiadr4.gaia_source.ra
+  OK   gaiadr4.gaia_source.source_id
+  OK   gaiadr4.gaia_source_environment
+  OK   gaiadr4.nss_acceleration_astro
+  MISS gaiadr4.nss_epoch_flags  (expected: the manifest records it as DataLink-only, not in TAP)
+  OK   gaiadr4.nss_masses
+  OK   gaiadr4.nss_multiple_orbits
+  OK   gaiadr4.nss_multiplicity
+  OK   gaiadr4.nss_non_linear_spectro
+  OK   gaiadr4.nss_resolved_pair
+  OK   gaiadr4.nss_two_body_orbit
+  OK   gaiadr4.nss_vim_fl
+  OK   gaiadr4.optical_pair
+  OK   gaiadr4.total_galactic_extinction_map
+
+====================================================================================================
+1b. bare nss table keys in cut12_nss / tables.nss_group against the XML
+====================================================================================================
+  OK   gaiadr4.bh_two_body_orbit
+  OK   gaiadr4.nss_acceleration_astro
+  OK   gaiadr4.nss_acceleration_astro_supp
+  MISS gaiadr4.nss_epoch_flags  (DataLink-only per manifest)
+  OK   gaiadr4.nss_masses
+  OK   gaiadr4.nss_masses_supp
+  OK   gaiadr4.nss_multiple_orbits
+  OK   gaiadr4.nss_multiple_orbits_supp
+  OK   gaiadr4.nss_multiplicity
+  OK   gaiadr4.nss_non_linear_spectro
+  OK   gaiadr4.nss_orbital_alternative_validation_criteria_k1_a0
+  OK   gaiadr4.nss_orbital_alternative_validation_criteria_k1_a23
+  OK   gaiadr4.nss_orbital_alternative_validation_criteria_k2_a0
+  OK   gaiadr4.nss_resolved_pair
+  OK   gaiadr4.nss_resolved_pair_supp
+  OK   gaiadr4.nss_two_body_orbit
+  OK   gaiadr4.nss_two_body_orbit_supp
+  OK   gaiadr4.nss_vim_fl
+  OK   gaiadr4.optical_pair
+  OK   gaiadr4.resolved_pair_orbit
+  OK   gaiadr4.rv_combined_orbital_solutions
+  OK   gaiadr4.rv_constrained_multiple_systems
+  OK   gaiadr4.rv_constrained_single_systems
+  OK   gaiadr4.rvs_two_body_orbit
+
+====================================================================================================
+1c. columns the code reads, per table (exists / unit / documented meaning)
+====================================================================================================
+  OK   gaiadr4.gaia_source.source_id [] (long): Unique source identifier (unique within a particular Data Release)
+  OK   gaiadr4.gaia_source.ra [deg] (double): Right ascension
+  OK   gaiadr4.gaia_source.dec [deg] (double): Declination
+  OK   gaiadr4.gaia_source.b [deg] (double): Galactic latitude
+  OK   gaiadr4.gaia_source.parallax [mas] (double): Parallax
+  OK   gaiadr4.gaia_source.parallax_error [mas] (float): Standard error of parallax
+  OK   gaiadr4.gaia_source.parallax_over_error [] (float): Parallax divided by its standard error
+  OK   gaiadr4.gaia_source.pmra [mas.yr**-1] (double): Proper motion in right ascension direction
+  OK   gaiadr4.gaia_source.pmdec [mas.yr**-1] (double): Proper motion in declination direction
+  OK   gaiadr4.gaia_source.pmra_error [mas.yr**-1] (float): Standard error of proper motion in right ascension direction
+  OK   gaiadr4.gaia_source.pmdec_error [mas.yr**-1] (float): Standard error of proper motion in declination direction
+  OK   gaiadr4.gaia_source.pmra_pmdec_corr [] (float): Correlation between proper motion in RA and proper motion in Dec
+  OK   gaiadr4.gaia_source.parallax_pmra_corr [] (float): Correlation between parallax and proper motion in right ascension
+  OK   gaiadr4.gaia_source.parallax_pmdec_corr [] (float): Correlation between parallax and proper motion in declination
+  OK   gaiadr4.gaia_source.phot_g_mean_mag [mag] (float): G-band mean magnitude
+  OK   gaiadr4.gaia_source.bp_rp [mag] (float): BP - RP colour
+  OK   gaiadr4.gaia_source.ruwe [] (float): Renormalised unit weight error
+  OK   gaiadr4.gaia_source.ipd_frac_multi_peak [] (short): Percent of successful-IPD windows with more than one peak
+  OK   gaiadr4.gaia_source.radial_velocity [km.s**-1] (float): Radial velocity
+  OK   gaiadr4.gaia_source.radial_velocity_error [km.s**-1] (float): Radial velocity error
+  OK   gaiadr4.gaia_source.radial_velocity_origin [] (char): Flag indicating which module provided the radial velocity
+  OK   gaiadr4.gaia_source.has_systemic_rv [] (boolean): Indicates whether the source has a systemic radial velocity
+  OK   gaiadr4.gaia_source.astrometry_origin [] (char): Flag indicating which module provided the astrometry for this source
+  OK   gaiadr4.gaia_source.ag [mag] (float): Extinction in G band
+  OK   gaiadr4.gaia_source.ebpminrp [mag] (float): Reddening in BP minus RP colour
+  OK   gaiadr4.gaia_source.extinction_origin [] (char): Origin of extinction in G band and reddening
+  --   gaiadr4.gaia_source.non_single_star: NOT IN TABLE
+  OK   gaiadr4.gaia_source.healpix_id [] (char): Level 12 HEALPix identification string
+  OK   gaiadr4.gaia_source.ref_epoch [yr] (double): Reference epoch
+  OK   gaiadr4.all_source_astrometry.source_id [] (long): Source Identifier
+  OK   gaiadr4.all_source_astrometry.ra [deg] (double): Right ascension
+  OK   gaiadr4.all_source_astrometry.dec [deg] (double): Declination
+  OK   gaiadr4.all_source_astrometry.parallax [mas] (double): Parallax
+  OK   gaiadr4.all_source_astrometry.parallax_error [mas] (float): Standard error of parallax
+  OK   gaiadr4.all_source_astrometry.pmra [mas.yr**-1] (double): Proper motion in right ascension direction
+  OK   gaiadr4.all_source_astrometry.pmdec [mas.yr**-1] (double): Proper motion in declination direction
+  OK   gaiadr4.all_source_astrometry.pmra_error [mas.yr**-1] (float): Standard error of proper motion in right ascension direction
+  OK   gaiadr4.all_source_astrometry.pmdec_error [mas.yr**-1] (float): Standard error of proper motion in declination direction
+  OK   gaiadr4.all_source_astrometry.ruwe [] (float): Renormalised unit weight error
+  OK   gaiadr4.all_source_astrometry.ipd_frac_multi_peak [] (short): Percent of successful-IPD windows with more than one peak
+  --   gaiadr4.all_source_astrometry.phot_g_mean_mag: NOT IN TABLE
+  OK   gaiadr4.all_source_astrometry.in_gaia_source [] (boolean): Flag indicating presence in the main Gaia source catalogue
+  OK   gaiadr4.all_source_astrometry.duplicated_source [] (boolean): Source with multiple source identifiers
+  OK   gaiadr4.all_source_photometry.source_id [] (long): Source Identifier
+  OK   gaiadr4.all_source_photometry.phot_g_mean_mag [mag] (float): G-band mean magnitude
+  OK   gaiadr4.all_source_flags.non_single_star [] (short): Flag indicating presence in the various Non-Single Star tables
+  OK   gaiadr4.all_source_rvs.radial_velocity_sys [km.s**-1] (float): Radial velocity for the System
+  OK   gaiadr4.all_source_rvs.radial_velocity_single [km.s**-1] (float): Radial velocity for the single star model
+  OK   gaiadr4.all_source_rvs.rv_chisq_pvalue [] (float): P-value for radial velocity constancy using a chi-squared criterion
+  OK   gaiadr4.nss_acceleration_astro.source_id [] (long): Source Identifier
+  --   gaiadr4.nss_acceleration_astro.source_id_secondary: NOT IN TABLE
+  OK   gaiadr4.nss_acceleration_astro.solution_type [] (char): NSS model adopted
+  OK   gaiadr4.nss_multiple_orbits.source_id [] (long): Source Identifier
+  --   gaiadr4.nss_multiple_orbits.source_id_secondary: NOT IN TABLE
+  OK   gaiadr4.nss_multiple_orbits.solution_type [] (char): NSS model adopted, see on-line documentation for details
+  OK   gaiadr4.nss_non_linear_spectro.source_id [] (long): Source Identifier
+  --   gaiadr4.nss_non_linear_spectro.source_id_secondary: NOT IN TABLE
+  OK   gaiadr4.nss_non_linear_spectro.solution_type [] (char): NSS model adopted
+  OK   gaiadr4.nss_resolved_pair.source_id [] (long): Source Identifier for the primary source
+  OK   gaiadr4.nss_resolved_pair.source_id_secondary [] (long): Source Identifier for the secondary source
+  OK   gaiadr4.nss_resolved_pair.solution_type [] (char): NSS model adopted
+  OK   gaiadr4.nss_two_body_orbit.source_id [] (long): Source Identifier
+  --   gaiadr4.nss_two_body_orbit.source_id_secondary: NOT IN TABLE
+  OK   gaiadr4.nss_two_body_orbit.solution_type [] (char): NSS model adopted
+  OK   gaiadr4.nss_vim_fl.source_id [] (long): Source Identifier
+  --   gaiadr4.nss_vim_fl.source_id_secondary: NOT IN TABLE
+  OK   gaiadr4.nss_vim_fl.solution_type [] (char): NSS model adopted
+  OK   gaiadr4.nss_masses.source_id [] (long): Unique source identifier
+  --   gaiadr4.nss_masses.source_id_secondary: NOT IN TABLE
+  --   gaiadr4.nss_masses.solution_type: NOT IN TABLE
+  OK   gaiadr4.nss_multiplicity.source_id [] (long): Source Identifier
+  --   gaiadr4.nss_multiplicity.source_id_secondary: NOT IN TABLE
+  --   gaiadr4.nss_multiplicity.solution_type: NOT IN TABLE
+  OK   gaiadr4.optical_pair.source_id [] (long): Source Identifier for the primary source
+  OK   gaiadr4.optical_pair.source_id_secondary [] (long): Source Identifier for the secondary source
+  --   gaiadr4.optical_pair.solution_type: NOT IN TABLE
+  OK   gaiadr4.optical_pair.acceleration_flag [] (short): Flag indicative of acceleration solution in the pair
+
+====================================================================================================
+1d. row counts in the manifest against esatapplus:size in the XML (the manifest's own stated source)
+====================================================================================================
+  OK   tables.base_curated.row_count: manifest 2,000,033,276  XML 2,000,033,276
+  OK   tables.all_source_astrometry.row_count: manifest 2,793,009,568  XML 2,793,009,568
+  OK   tables.all_source_photometry.row_count: manifest 2,793,009,568  XML 2,793,009,568
+  OK   tables.all_source_flags.row_count: manifest 2,793,009,568  XML 2,793,009,568
+  OK   tables.all_source_rvs.row_count: manifest 312,247,580  XML 312,247,580
+  OK   tables.crowded_field_source.row_count: manifest 19,719,087  XML 19,719,087
+  OK   tables.gaia_source_environment.row_count: manifest 217,242,690  XML 217,242,690
+  OK   tables.crowded_field_source_environment_match.row_count: manifest 2,297,322  XML 2,297,322
+  OK   tables.all_source_match.row_count: manifest 219,570,989  XML 219,570,989
+  OK   tables.ap_xp.row_count: manifest 999,939,280  XML 999,939,280
+  OK   tables.total_galactic_extinction_map.row_count: manifest 67,092,480  XML 67,092,480
+  OK   tables.dr3_neighbourhood.row_count: manifest 2,448,832,159  XML 2,448,832,159
+  OK   tables.nss_group.row_counts.nss_acceleration_astro: manifest 3,365,947  XML 3,365,947
+  OK   tables.nss_group.row_counts.nss_masses: manifest 4,323,300  XML 4,323,300
+  OK   tables.nss_group.row_counts.nss_multiple_orbits: manifest 16,681  XML 16,681
+  OK   tables.nss_group.row_counts.nss_multiplicity: manifest 229,083,823  XML 229,083,823
+  OK   tables.nss_group.row_counts.nss_non_linear_spectro: manifest 79,653  XML 79,653
+  OK   tables.nss_group.row_counts.nss_resolved_pair: manifest 22,829,105  XML 22,829,105
+  OK   tables.nss_group.row_counts.nss_two_body_orbit: manifest 5,901,111  XML 5,901,111
+  OK   tables.nss_group.row_counts.nss_vim_fl: manifest 3,775  XML 3,775
+  OK   tables.nss_group.row_counts.optical_pair: manifest 10,487,303  XML 10,487,303
+  OK   cut12_nss.row_counts.nss_acceleration_astro: manifest 3,365,947  XML 3,365,947
+  OK   cut12_nss.row_counts.nss_multiple_orbits: manifest 16,681  XML 16,681
+  OK   cut12_nss.row_counts.nss_non_linear_spectro: manifest 79,653  XML 79,653
+  OK   cut12_nss.row_counts.nss_resolved_pair: manifest 22,829,105  XML 22,829,105
+  OK   cut12_nss.row_counts.nss_two_body_orbit: manifest 5,901,111  XML 5,901,111
+  OK   cut12_nss.row_counts.nss_vim_fl: manifest 3,775  XML 3,775
+  OK   cut12_nss.excluded.nss_acceleration_astro_supp (in reason text): manifest 6,888  XML 6,888
+  OK   cut12_nss.excluded.nss_multiple_orbits_supp (in reason text): manifest 1,153  XML 1,153
+  OK   cut12_nss.excluded.nss_two_body_orbit_supp (in reason text): manifest 37,603  XML 37,603
+  OK   cut12_nss.excluded.nss_resolved_pair_supp (in reason text): manifest 5,666  XML 5,666
+  OK   cut12_nss.excluded.nss_masses_supp (in reason text): manifest 34,362  XML 34,362
+  OK   cut12_nss.excluded.nss_orbital_alternative_validation_criteria_k1_a0 (in reason text): manifest 135,489  XML 135,489
+  OK   cut12_nss.excluded.nss_orbital_alternative_validation_criteria_k1_a23 (in reason text): manifest 13,483  XML 13,483
+  OK   cut12_nss.excluded.nss_orbital_alternative_validation_criteria_k2_a0 (in reason text): manifest 1,088  XML 1,088
+  OK   cut12_nss.excluded.bh_two_body_orbit (in reason text): manifest 126  XML 126
+  OK   cut12_nss.excluded.rvs_two_body_orbit (in reason text): manifest 638,966  XML 638,966
+  OK   cut12_nss.excluded.resolved_pair_orbit (in reason text): manifest 480  XML 480
+  OK   cut12_nss.excluded.rv_combined_orbital_solutions (in reason text): manifest 163  XML 163
+  OK   cut12_nss.excluded.rv_constrained_multiple_systems (in reason text): manifest 165  XML 165
+  OK   cut12_nss.excluded.rv_constrained_single_systems (in reason text): manifest 546  XML 546
+
+====================================================================================================
+2. template -> manifest: every template null filled? keys added / removed / changed
+====================================================================================================
+
+-- STILL NULL: 7
+   columns.ruwe.join_file: null
+   columns.ipd_frac_multi_peak.join_file: null
+   columns.radial_velocity.join_file: null
+   columns.radial_velocity_error.join_file: null
+   cut13_third_star.counts_recorded_before_opening.no_g_rows_in_all_source: null
+   cut13_third_star.counts_recorded_before_opening.sources_only_in_crowded_field_source: null
+   cut13_third_star.counts_recorded_before_opening.sources_only_in_gaia_source_environment: null
+
+-- REMOVED: 0
+
+-- CHANGED: 0
+
+-- FILLED: 60
+   data_model.version_or_date: "Gaia DR4 as published 2026-12-02: ESA archive documentation GDR4 (chap_datamodel) and the TAP VOSI table listing"
+   data_model.source_url: "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/ ; https://gea.esac.esa.int/tap-server/tap/tables"
+   data_model.read_at_utc: "2026-12-02T11:59:09Z"
+   tables.base_curated.confirmed: "gaiadr4.gaia_source"
+   tables.base_curated.row_count: 2000033276
+   tables.all_source_astrometry.confirmed: "gaiadr4.all_source_astrometry"
+   tables.all_source_astrometry.row_count: 2793009568
+   tables.all_source_photometry.confirmed: "gaiadr4.all_source_photometry"
+   tables.all_source_photometry.row_count: 2793009568
+   tables.all_source_flags.confirmed: "gaiadr4.all_source_flags"
+   tables.all_source_flags.row_count: 2793009568
+   tables.all_source_rvs.confirmed: "gaiadr4.all_source_rvs"
+   tables.all_source_rvs.row_count: 312247580
+   tables.crowded_field_source.confirmed: "gaiadr4.crowded_field_source"
+   tables.crowded_field_source.row_count: 19719087
+   tables.gaia_source_environment.confirmed: "gaiadr4.gaia_source_environment"
+   tables.gaia_source_environment.row_count: 217242690
+   tables.crowded_field_source_environment_match.confirmed: "gaiadr4.crowded_field_source_environment_match"
+   tables.crowded_field_source_environment_match.row_count: 2297322
+   tables.all_source_match.confirmed: "gaiadr4.all_source_match"
+   tables.all_source_match.row_count: 219570989
+   tables.ap_xp.confirmed: "gaiadr4.ap_xp"
+   tables.ap_xp.row_count: 999939280
+   tables.total_galactic_extinction_map.confirmed: "gaiadr4.total_galactic_extinction_map"
+   tables.total_galactic_extinction_map.row_count: 67092480
+   tables.dr3_neighbourhood.confirmed: "gaiadr4.dr3_neighbourhood"
+   tables.dr3_neighbourhood.row_count: 2448832159
+   tables.nss_group.confirmed: {"nss_acceleration_astro": "gaiadr4.nss_acceleration_astro", "nss_masses": "gaiadr4.nss_masses", "nss_multiple_orbits": "gaiadr4.nss_multiple_orbits", "nss_m...
+   tables.nss_group.row_counts: {"nss_acceleration_astro": 3365947, "nss_masses": 4323300, "nss_multiple_orbits": 16681, "nss_multiplicity": 229083823, "nss_non_linear_spectro": 79653, "nss...
+   columns.source_id: "gaiadr4.gaia_source.source_id"
+   columns.ra: "gaiadr4.gaia_source.ra"
+   columns.dec: "gaiadr4.gaia_source.dec"
+   columns.parallax: "gaiadr4.gaia_source.parallax"
+   columns.parallax_error: "gaiadr4.gaia_source.parallax_error"
+   columns.parallax_over_error: "gaiadr4.gaia_source.parallax_over_error"
+   columns.pmra: "gaiadr4.gaia_source.pmra"
+   columns.pmdec: "gaiadr4.gaia_source.pmdec"
+   columns.pmra_error: "gaiadr4.gaia_source.pmra_error"
+   columns.pmdec_error: "gaiadr4.gaia_source.pmdec_error"
+   columns.pmra_pmdec_corr: "gaiadr4.gaia_source.pmra_pmdec_corr"
+   columns.parallax_pmra_corr: "gaiadr4.gaia_source.parallax_pmra_corr"
+   columns.parallax_pmdec_corr: "gaiadr4.gaia_source.parallax_pmdec_corr"
+   columns.phot_g_mean_mag: "gaiadr4.gaia_source.phot_g_mean_mag"
+   columns.bp_rp: "gaiadr4.gaia_source.bp_rp"
+   columns.ruwe.confirmed: "base"
+   columns.ipd_frac_multi_peak.confirmed: "base"
+   columns.radial_velocity.confirmed: "base"
+   columns.radial_velocity_error.confirmed: "base"
+   columns.non_single_star.confirmed: "gaiadr4.all_source_flags (absent from gaiadr4.gaia_source, as the draft said; not read for DR4)"
+   cut9_extinction.variant_table: "gaiadr4.gaia_source.ag / ebpminrp with extinction_origin (reported only; SFD98 stays primary, A16(a))"
+   cut12_nss.counted_tables: ["nss_acceleration_astro", "nss_multiple_orbits", "nss_non_linear_spectro", "nss_resolved_pair", "nss_two_body_orbit", "nss_vim_fl"]
+   cut12_nss.row_counts: {"nss_acceleration_astro": 3365947, "nss_multiple_orbits": 16681, "nss_non_linear_spectro": 79653, "nss_resolved_pair": 22829105, "nss_two_body_orbit": 59011...
+   cut12_nss.solution_types_recorded: {"nss_resolved_pair": ["ResolvedPairFixed", "ResolvedPairLinear", "ResolvedPairAcceleration", "ResolvedPairJerk", "DiverseAcceleration", "DiverseJerk"]}
+   cut13_third_star.search_table: "gaiadr4.all_source_astrometry"
+   cut13_third_star.g_table: "gaiadr4.all_source_photometry.phot_g_mean_mag"
+   cut13_third_star.search_environment_tables: []
+   variant_15c_all_source_base.extract_dir: "(dry_run_driver.extract_dir('dr4','allsource_15c'))"
+   variant_15c_all_source_base.correlation_cache: "(dry_run_driver.corr_cache_path for release dr4, variant allsource_15c)"
+   primary_base.extract_dir: "real_research/data/widebinaries/dr4_extract"
+   primary_base.correlation_cache: "(set by dry_run_driver.corr_cache_path for release dr4, variant primary)"
+
+-- ADDED: 39
+   tables.base_curated.row_count_source: "row_count = esatapplus:size in ESA's VOSI /tables listing, read 2026-12-02T11:59:09Z"
+   tables.all_source_astrometry.row_count_source: "row_count = esatapplus:size in ESA's VOSI /tables listing, read 2026-12-02T11:59:09Z"
+   tables.all_source_photometry.row_count_source: "row_count = esatapplus:size in ESA's VOSI /tables listing, read 2026-12-02T11:59:09Z"
+   tables.all_source_flags.row_count_source: "row_count = esatapplus:size in ESA's VOSI /tables listing, read 2026-12-02T11:59:09Z"
+   tables.all_source_rvs.row_count_source: "row_count = esatapplus:size in ESA's VOSI /tables listing, read 2026-12-02T11:59:09Z"
+   tables.crowded_field_source.row_count_source: "row_count = esatapplus:size in ESA's VOSI /tables listing, read 2026-12-02T11:59:09Z"
+   tables.gaia_source_environment.row_count_source: "row_count = esatapplus:size in ESA's VOSI /tables listing, read 2026-12-02T11:59:09Z"
+   tables.crowded_field_source_environment_match.row_count_source: "row_count = esatapplus:size in ESA's VOSI /tables listing, read 2026-12-02T11:59:09Z"
+   tables.all_source_match.row_count_source: "row_count = esatapplus:size in ESA's VOSI /tables listing, read 2026-12-02T11:59:09Z"
+   tables.ap_xp.row_count_source: "row_count = esatapplus:size in ESA's VOSI /tables listing, read 2026-12-02T11:59:09Z"
+   tables.total_galactic_extinction_map.row_count_source: "row_count = esatapplus:size in ESA's VOSI /tables listing, read 2026-12-02T11:59:09Z"
+   tables.dr3_neighbourhood.row_count_source: "row_count = esatapplus:size in ESA's VOSI /tables listing, read 2026-12-02T11:59:09Z"
+   tables.nss_group.not_in_tap: {"nss_epoch_flags": "gaiadr4.nss_epoch_flags"}
+   tables.nss_group.row_count_source: "row_count = esatapplus:size in ESA's VOSI /tables listing, read 2026-12-02T11:59:09Z"
+   columns.ruwe.confirmed_table: "gaiadr4.gaia_source"
+   columns.ipd_frac_multi_peak.confirmed_table: "gaiadr4.gaia_source"
+   columns.radial_velocity.confirmed_table: "gaiadr4.gaia_source"
+   columns.radial_velocity_error.confirmed_table: "gaiadr4.gaia_source"
+   cut12_nss.excluded.nss_acceleration_astro_supp: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.nss_multiple_orbits_supp: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.nss_two_body_orbit_supp: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.nss_resolved_pair_supp: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.nss_masses_supp: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.nss_orbital_alternative_validation_criteria_k1_a0: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.nss_orbital_alternative_validation_criteria_k1_a23: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.nss_orbital_alternative_validation_criteria_k2_a0: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.bh_two_body_orbit: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.rvs_two_body_orbit: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.resolved_pair_orbit: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.rv_combined_orbital_solutions: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.rv_constrained_multiple_systems: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.rv_constrained_single_systems: "not in Amendment 17's frozen counted list (the table is absent from the draft data model of 2026-06-26 that A17 read); adding it would change the frozen cut...
+   cut12_nss.excluded.nss_masses: "A17 diagnostic table (uncounted), as filed"
+   cut12_nss.excluded.nss_multiplicity: "A17 diagnostic table (uncounted), as filed"
+   cut12_nss.excluded.optical_pair: "A17: optical pairs are not physical multiples; diagnostic flag only, as filed"
+   cut12_nss.row_counts_note: "table sizes from VOSI; cut12_nss_union overwrites this with id-file counts when the ids are fetched (G5)"
+   cut12_nss.solution_types_source: "ESA GDR4 data model, ssec_dm_nss_resolved_pair (solution_type field description, the six documented types; identical to the draft's list), read 2026-12-02T1...
+   cut13_third_star.counts_recorded_before_opening._status: "PENDING: COUNT queries need the TAP job queue, which refused anonymous jobs (429) at 2026-12-02T11:59:09Z; to be filled before any cut-13 data file is opene...
+   cut13_third_star.search_environment_tables_note: "none searched (owner decision 2026-11-15b Q10); candidate tables confirmed to exist: crowded_field_source (19719087), crowded_field_source_environment_match...
+
+-- every null left anywhere in the manifest: ['columns.ruwe.join_file', 'columns.ipd_frac_multi_peak.join_file', 'columns.radial_velocity.join_file', 'columns.radial_velocity_error.join_file', 'cut13_third_star.counts_recorded_before_opening.no_g_rows_in_all_source', 'cut13_third_star.counts_recorded_before_opening.sources_only_in_crowded_field_source', 'cut13_third_star.counts_recorded_before_opening.sources_only_in_gaia_source_environment']
+
+====================================================================================================
+3. every gaiadr4 table whose NAME or DESCRIPTION indicates multiple-star / orbit / acceleration / companion content
+====================================================================================================
+  gaiadr4.astrometric_satellite_detections  rows 1,200  manifest: NOT MENTIONED
+     desc: Detection of periodic signals (wobble) in the astrometric residuals for the minor planets in the astrometric satellite physical model table. The derived data for each time window of maximum 10 days are provided. The table contains
+     solution-type columns present: []
+  gaiadr4.astrometric_satellite_phys_model  rows 719  manifest: NOT MENTIONED
+     desc: List of candidate binary minor planets as detected by the analysis of orbital fit residuals. The table provides the derived physical parameters. There can be multiple entries for the same object when different solutions of equival
+     solution-type columns present: []
+  gaiadr4.bh_two_body_orbit  rows 126  manifest: EXCLUDED
+     desc: This table gives detailed information on all the dormant black holes and candidates presented in the Gaia DR4 performance verification paper `Gaia Data Release 4: Dormant Black Holes Discovered in Binaries.
+     solution-type columns present: ['solution_type', 'period', 'eccentricity', 'semi_amplitude_primary', 'm1']
+  gaiadr4.gaia_exoplanet_candidates  rows 9,595  manifest: NOT MENTIONED
+     desc: This table contains the full list of Gaia exoplanet candidates, from astrometry, radial velocity and photometry.
+     solution-type columns present: ['solution_type']
+  [selected by columns only: ['eccentricity']]
+  gaiadr4.gbms  rows 89,374,188  manifest: NOT MENTIONED
+     desc: The catalogue produced by the GDR4 Performance Verification Paper `The bottom of the main sequence.
+     solution-type columns present: ['eccentricity']
+  gaiadr4.gbms_multiples  rows 5,002,654  manifest: NOT MENTIONED
+     desc: List of multiple sources in the Gaia Bottom of the Main Sequence catalogue.
+     solution-type columns present: ['source_id2']
+  gaiadr4.gbot_observation  rows 6,226  manifest: NOT MENTIONED
+     desc: Ground-based position measurements of the Gaia satellite taken by the GBOT project for the purpose of Gaia orbit reconstruction.
+     solution-type columns present: []
+  gaiadr4.grav_lens_combination  rows 4,016,822  manifest: NOT MENTIONED
+     desc: This table contains the information relevant at the level of a gravitational lens multiplet system analysed around the lensed source identified in the gravitational lens observation table.
+     solution-type columns present: []
+  [selected by columns only: ['eccentricity']]
+  gaiadr4.gum_mw  rows 3,946,617,210  manifest: NOT MENTIONED
+     desc: Table of simulated galactic stars according to the Gaia Universal Model Simulation (GUMS). True values of the intrinsic simulated quantities (astrometry, photometry and physical parameters) for the sources generated by GOG using t
+     solution-type columns present: ['eccentricity']
+  [selected by columns only: ['accel_ra', 'jerk_ra']]
+  gaiadr4.nearest_stars_dynamics  rows 1,077  manifest: NOT MENTIONED
+     desc: Enhanced astrometric model parameters of stars within 10 pc.
+     solution-type columns present: ['accel_ra']
+  gaiadr4.nss_acceleration_astro  rows 3,365,947  manifest: COUNTED
+     desc: This table contains non-single-star astrometric models for sources having a non-linear proper motion which is compatible with an acceleration solution.
+     solution-type columns present: ['solution_type', 'acceleration_ra']
+  gaiadr4.nss_acceleration_astro_supp  rows 6,888  manifest: EXCLUDED
+     desc: This table contains supplementary sources having a non-linear proper motion, that were detected as missing from the main catalogue table for these items.
+     solution-type columns present: ['solution_type', 'acceleration_ra']
+  gaiadr4.nss_masses  rows 4,323,300  manifest: EXCLUDED+DIAGNOSTIC
+     desc: Table of masses derived from the non-single stars (NSS) solutions with orbital parameters.
+     solution-type columns present: ['m1']
+  gaiadr4.nss_masses_supp  rows 34,362  manifest: EXCLUDED
+     desc: This table contains supplementary masses derived from the non-single stars (NSS) solutions, that were detected as missing from the main catalogue table for these items.
+     solution-type columns present: ['m1']
+  gaiadr4.nss_multiple_orbits  rows 16,681  manifest: COUNTED
+     desc: This table contains non-single-star orbital models for sources compatible with solutions having more than two bodies.
+     solution-type columns present: ['solution_type', 'period', 'eccentricity', 'a_thiele_innes', 'acceleration_ra', 'semi_amplitude_primary']
+  gaiadr4.nss_multiple_orbits_supp  rows 1,153  manifest: EXCLUDED
+     desc: This table contains supplementary sources with solutions having more than two bodies, that were detected as missing from the main catalogue table for these items.
+     solution-type columns present: ['solution_type', 'period', 'eccentricity', 'a_thiele_innes', 'acceleration_ra', 'semi_amplitude_primary']
+  gaiadr4.nss_multiplicity  rows 229,083,823  manifest: EXCLUDED+DIAGNOSTIC
+     desc: In DR4 processing of resolved pairs, a given source may be involved in more than one pair (with a maximum 20 in a radius of 4 arcsec) in crowded fields (e.g. the Galactic bulge, Magellanic Clouds, open and globular clusters etc). 
+     solution-type columns present: []
+  gaiadr4.nss_non_linear_spectro  rows 79,653  manifest: COUNTED
+     desc: This table contains non-single-star orbital models for spectroscopic binaries compatible with a trend.
+     solution-type columns present: ['solution_type', 'mean_velocity']
+  gaiadr4.nss_orbital_alternative_validation_criteria_k1_a0  rows 135,489  manifest: EXCLUDED
+     desc: This table provides additional statistical criteria which allow for advanced filtering of the one-Keplerian orbital-alternative astrometric solutions.
+     solution-type columns present: ['solution_type']
+  gaiadr4.nss_orbital_alternative_validation_criteria_k1_a23  rows 13,483  manifest: EXCLUDED
+     desc: This table provides additional statistical criteria which allow for advanced filtering of the one-Keplerian + acceleration or jerk astrometric solutions.
+     solution-type columns present: ['solution_type']
+  gaiadr4.nss_orbital_alternative_validation_criteria_k2_a0  rows 1,088  manifest: EXCLUDED
+     desc: This table provides additional statistical criteria which allow for advanced filtering of the two-Keplerian (three-body) astrometric solutions. It also provides the mutual inclination posteriors for these three-body systems.
+     solution-type columns present: ['solution_type']
+  gaiadr4.nss_resolved_pair  rows 22,829,105  manifest: COUNTED
+     desc: This table contains non-single-star astrometric models for resolved pairs of sources being physically bound (in contrast with chance alignment pairs).
+     solution-type columns present: ['solution_type', 'source_id_secondary']
+  gaiadr4.nss_resolved_pair_supp  rows 5,666  manifest: EXCLUDED
+     desc: This table contains supplementary resolved pairs of sources being physically bound, that were detected as missing from the main catalogue table for these items.
+     solution-type columns present: ['solution_type', 'source_id_secondary']
+  gaiadr4.nss_two_body_orbit  rows 5,901,111  manifest: COUNTED
+     desc: This table contains non-single-star orbital models for sources compatible with an orbital two-body solution. This covers astrometric binaries, spectroscopic binaries, eclipsing binaries and certain combinations thereof.
+     solution-type columns present: ['solution_type', 'period', 'eccentricity', 'a_thiele_innes', 'semi_amplitude_primary']
+  gaiadr4.nss_two_body_orbit_supp  rows 37,603  manifest: EXCLUDED
+     desc: This table contains supplementary sources having an orbital two-body solution, that were detected as missing from the main catalogue table for these items.
+     solution-type columns present: ['solution_type', 'period', 'eccentricity', 'a_thiele_innes', 'semi_amplitude_primary']
+  gaiadr4.nss_vim_fl  rows 3,775  manifest: COUNTED
+     desc: This table contains non-single-star models for sources compatible with an Variability Induced Mover (VIM) solution.
+     solution-type columns present: ['solution_type', 'vim_d_ra']
+  gaiadr4.optical_pair  rows 10,487,303  manifest: EXCLUDED+DIAGNOSTIC
+     desc: This table contains pairs of sources analysed in the context of the resolved binary pipeline, and for which a best astrometric solution corresponds to that of two chance alignment sources.
+     solution-type columns present: ['source_id_secondary']
+  gaiadr4.resolved_pair_orbit  rows 480  manifest: EXCLUDED
+     desc: Orbital parameters of resolved pairs derived in the Gaia DR4 mass--luminosity relation performance verification paper.
+     solution-type columns present: ['period', 'eccentricity', 'source_id_secondary']
+  gaiadr4.rv_combined_orbital_solutions  rows 163  manifest: EXCLUDED
+     desc: This table gives detailed information on all the RvCombined orbital solutions obtained for a selected subsample of known planetary systems presented in the Gaia DR4 performance verification paper `Gaia Data Release 4: the Exoplane
+     solution-type columns present: []
+  gaiadr4.rv_constrained_multiple_systems  rows 165  manifest: EXCLUDED
+     desc: This table gives detailed information on all the RvConstrained orbital solutions obtained for known multi-planet systems presented in the Gaia DR4 performance verification paper `Gaia Data Release 4: the Exoplanet Candidate Catalo
+     solution-type columns present: ['solution_type', 'accel_ra', 'm1']
+  gaiadr4.rv_constrained_single_systems  rows 546  manifest: EXCLUDED
+     desc: This table gives detailed information on all the RvConstrained orbital solutions obtained for known single-planet systems presented in the Gaia DR4 performance verification paper `Gaia Data Release 4: the Exoplanet Candidate Catal
+     solution-type columns present: ['solution_type', 'period', 'eccentricity', 'a_thiele_innes', 'accel_ra', 'm1']
+  gaiadr4.rvs_two_body_orbit  rows 638,966  manifest: EXCLUDED
+     desc: This table stores the binary solutions derived from the analysis performed by the Line Integral Analysis (LIA) modules.
+     solution-type columns present: ['period', 'eccentricity', 'semi_amplitude_primary']
+  gaiadr4.vari_compact_companion  rows 6,224  manifest: NOT MENTIONED
+     desc: This table describes the compact companion candidates.
+     solution-type columns present: ['period']
+  gaiadr4.vari_eclipsing_binary  rows 2,392,500  manifest: NOT MENTIONED
+     desc: This table describes the properties of the eclipsing binaries resulting from the variability analysis.
+     solution-type columns present: []
+
+====================================================================================================
+4. query forms: every table and column against the XML
+====================================================================================================
+  OK   G3 query 00 (gaiadr4.gaia_source)
+  OK   G3 query 01 (gaiadr4.gaia_source)
+  OK   G3 query 02 (gaiadr4.gaia_source)
+  OK   G3 query 03 (gaiadr4.gaia_source)
+  OK   G3 query 04 (gaiadr4.gaia_source)
+  OK   G3 query 05 (gaiadr4.gaia_source)
+  OK   G3 query 06 (gaiadr4.gaia_source)
+  OK   G3 query 07 (gaiadr4.gaia_source)
+  OK   G3 query 08 (gaiadr4.gaia_source)
+  OK   G3 query 09 (gaiadr4.gaia_source)
+  OK   G3 query 10 (gaiadr4.gaia_source)
+  OK   G3 query 11 (gaiadr4.gaia_source)
+  OK   G3 query 12 (gaiadr4.gaia_source)
+
+  fetch_nss_dr4.tables_to_fetch with this manifest: ['nss_acceleration_astro', 'nss_multiple_orbits', 'nss_non_linear_spectro', 'nss_resolved_pair', 'nss_two_body_orbit', 'nss_vim_fl']
+  dropped by the 'excluded' subtraction (fetch_nss_dr4.py line 46): ['nss_masses', 'nss_multiplicity', 'optical_pair']
+  OK   cut 12 inlist, fetched table nss_acceleration_astro
+  OK   cut 12 inlist, fetched table nss_multiple_orbits
+  OK   cut 12 inlist, fetched table nss_non_linear_spectro
+  OK   cut 12 inlist, fetched table nss_resolved_pair
+  OK   cut 12 inlist, fetched table nss_two_body_orbit
+  OK   cut 12 inlist, fetched table nss_vim_fl
+  the same SELECT for the diagnostic tables if they were fetched (needed by run_a17, cut12_nss_union.py lines 204-206):
+    FAIL nss_masses: missing ['solution_type']
+    FAIL nss_multiplicity: missing ['solution_type']
+    FAIL optical_pair: missing ['solution_type']
+  OK   adql_nss upload form, nss_acceleration_astro
+  FAIL adql_nss upload form, nss_masses -> missing ['solution_type']
+  OK   adql_nss upload form, nss_multiple_orbits
+  FAIL adql_nss upload form, nss_multiplicity -> missing ['solution_type']
+  OK   adql_nss upload form, nss_non_linear_spectro
+  OK   adql_nss upload form, nss_resolved_pair
+  OK   adql_nss upload form, nss_two_body_orbit
+  OK   adql_nss upload form, nss_vim_fl
+  FAIL adql_nss upload form, optical_pair -> missing ['solution_type']
+
+  run_a17 with id_files = fetched tables: diagnostic tables with no file -> KeyError: ['nss_masses', 'nss_multiplicity', 'optical_pair']
+  reading A17_primary: exempt types of nss_resolved_pair all among recorded strings: True
+  G5 gate now: counted_tables True, id_files False, solution_types_recorded True  -> gate fails until id_files is filled
+
+   SELECT a.source_id, a.ra, a.dec, a.parallax, a.parallax_error, a.pmra, a.pmdec, a.pmra_error, a.pmdec_error, p.phot_g_mean_mag FROM gaiadr4.all_source_astrometry AS a LEFT OUTER JOIN gaiadr4.all_source_photometry AS p ON p.source_id = a.source_id WHERE (a.source_id >= 0 AND a.source_id < 34359738368)
+  OK   cut 13 dr4_all_source cone query
+  OK   optional spec dr4_gaia_source_environment (not searched, Q10)
+  OK   optional spec dr4_crowded_field_source (not searched, Q10)
+  OK   count query all_source_rows_without_a_photometry_row
+  OK   count query all_source_rows_with_NULL_G
+  OK   count query sources_only_in_crowded_field_source
+  OK   count query sources_only_in_gaia_source_environment
+
+  OK   stage-G correlation SELECT (builder async and driver sync, same text)
+
+  apply_manifest_columns(ruwe): base column used, no join; confirmed='base' confirmed_table='gaiadr4.gaia_source'; in G3 SELECT: True
+  apply_manifest_columns(ipd_frac_multi_peak): base column used, no join; confirmed='base' confirmed_table='gaiadr4.gaia_source'; in G3 SELECT: True
+  apply_manifest_columns(radial_velocity): base column used, no join; confirmed='base' confirmed_table='gaiadr4.gaia_source'; in G3 SELECT: True
+  apply_manifest_columns(radial_velocity_error): base column used, no join; confirmed='base' confirmed_table='gaiadr4.gaia_source'; in G3 SELECT: True
+
+====================================================================================================
+5. values in the manifest that are facts about the data: stated source and pending status
+====================================================================================================
+  tables.*.row_count, tables.nss_group.row_counts, cut12_nss.row_counts, excluded reasons' row counts
+     source: VOSI /tables esatapplus:size (the TAP table list), not a COUNT query
+     status: not marked pending
+  cut12_nss.solution_types_recorded.nss_resolved_pair
+     source: ESA GDR4 data model, ssec_dm_nss_resolved_pair (solution_type field description, the six documented types; identical to the draft's list), read 2026-12-02T11:59:09Z; a SELECT DISTINCT check is to be added at G5 when the archive queue accepts anonymous jobs
+     status: SELECT DISTINCT 'to be added at G5'
+  cut13_third_star.counts_recorded_before_opening
+     source: PENDING: COUNT queries need the TAP job queue, which refused anonymous jobs (429) at 2026-12-02T11:59:09Z; to be filled before any cut-13 data file is opened (G7)
+     status: PENDING (three nulls)
+  cut12_nss.id_files
+     source: empty {}
+     status: PENDING: filled at G5 (fetch_nss_dr4 report)
+  data_model.read_at_utc
+     source: 2026-12-02T11:59:09Z
+     status: fetched_utc.txt says 2026-12-02T11:59:09Z
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+mechanical failures: 4
+  - cut 12 fetch SELECT for diagnostic table nss_masses (fetch_nss_dr4.select_cols): missing ['solution_type']
+  - cut 12 fetch SELECT for diagnostic table nss_multiplicity (fetch_nss_dr4.select_cols): missing ['solution_type']
+  - cut 12 fetch SELECT for diagnostic table optical_pair (fetch_nss_dr4.select_cols): missing ['solution_type']
+  - run_a17 (cut12_nss_union.py lines 204-206) would raise KeyError: no file for diagnostic tables ['nss_masses', 'nss_multiplicity', 'optical_pair'], because fetch_nss_dr4.tables_to_fetch subtracts cut12_nss.excluded, which now lists them
