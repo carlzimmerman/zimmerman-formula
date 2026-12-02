@@ -12,3 +12,13 @@
 - Computed here: E (distance-screened second field; start from Babichev, Deffayet & Esposito-Farese 2011, arXiv:1106.2538),
   F (AeST / TeVeS two-field limit), N (khronon non-stationary response), the G6 row for Arm A's kernel, a red team of the
   lock, and an independent blind re-derivation of ARA2's numbers.
+- 2026-12-02 about 21:25 UTC. **Family B (modified inertia): DEAD at G5, lensing consistent with dynamics** (the lead's
+  lane `closure_2026_12_03/ARA4_modified_inertia/RESULT.md`, local commits 071a5c1e27 criteria and 66e622c1af result).
+  - Re-read here: the lane's RESULT first paragraph; the record's own number at `PREREGISTRATION_DR4.md` lines 833-836
+    (M_dyn/M_lens = 6.44 against 1.0-1.3, about 21 sigma) is on its lines at 8231835034.
+  - Also FAILS G0 (no local covariant action; time-nonlocal by Milgrom 1994) and G13 (clusters).
+  - PASSES G1 (no phantom density, no quadrupole).
+  - Its registered wide-binary numbers (1.1582 radial / 1.1617 magnitude canonical, 1.1964 / 1.2007 alt) are arithmetic
+    against an unlabelled fit, not support.
+  - Kept for the search: the Solar System passes because the response depends on the body's own total acceleration, not
+    on a potential.
