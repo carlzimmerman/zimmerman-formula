@@ -49,8 +49,15 @@ def tables_to_fetch(c12):
     return sorted(tabs), set(c12.get("two_source_tables") or []), extra
 
 
-def select_cols(two_source, extra=()):
-    return ["source_id"] + (["source_id_secondary"] if two_source else []) + ["solution_type"] + list(extra)
+def select_cols(two_source, extra=(), with_type=True):
+    """with_type=False for a table that has no solution_type column (DR4: nss_masses, nss_multiplicity, optical_pair;
+    departure D1, 2026-12-02); cut12_nss_union.load_entries already reads such a file (solution_type None)."""
+    return ["source_id"] + (["source_id_secondary"] if two_source else []) + (["solution_type"] if with_type else []) + list(extra)
+
+
+def untyped_tables(c12):
+    """the manifest's cut12_nss.no_solution_type_tables (names only; recorded from the published data model)."""
+    return set(c12.get("no_solution_type_tables") or [])
 
 
 def inlist_query(table, cols, id_col, ids):
@@ -118,10 +125,14 @@ def main(argv=None):
     a = ap.parse_args(argv)
     man = json.loads(Path(a.manifest).read_text())
     tabs, two, extra = tables_to_fetch(man["cut12_nss"])
+    untyped = untyped_tables(man["cut12_nss"])
+    if a.transport == "upload" and untyped & set(tabs):
+        raise SystemExit("upload transport uses cut12_nss_union.adql_nss, which selects solution_type; use --transport inlist "
+                         "for " + ", ".join(sorted(untyped & set(tabs))))
     ids = np.unique(U.load_ids(a.ids))
     if a.print_queries:
         for t in tabs:
-            cols = select_cols(t in two, extra.get(t, ()))
+            cols = select_cols(t in two, extra.get(t, ()), t not in untyped)
             print(f"-- {t}: {len(ids):,d} ids, transport {a.transport}")
             print(inlist_query(a.table_prefix + t, cols, "source_id", ids[:3]) + "  ... (batches of %d)" % BATCH
                   if a.transport == "inlist" else U.adql_nss(a.table_prefix + t, t in two, extra_cols=tuple(c for c in cols if c not in ("source_id", "source_id_secondary")))[0])
@@ -145,7 +156,7 @@ def main(argv=None):
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
     report = {}
     for t in tabs:
-        cols = select_cols(t in two, extra.get(t, ()))
+        cols = select_cols(t in two, extra.get(t, ()), t not in untyped)
         rows, cnt = (fetch_inlist(a.table_prefix + t, cols, t in two, ids, sync) if a.transport == "inlist"
                      else fetch_upload(a.table_prefix + t, cols, t in two, ids, upload_job))
         p = out / f"{t}_ids.fits"
