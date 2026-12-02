@@ -583,6 +583,54 @@ def show_labels(tag, A, L, SC):
             say(f"    [{foot}] {q:<18} MWB1: {mw.get(q, '-'):<26} LFL1: {lf.get(q, '-'):<26} {val}")
 
 
+HR_BIAS, HR_BIAS_E, HB_BIAS, HB_BIAS_E = 0.0109, 0.0025, -0.0181, 0.0096   # AMENDMENT_A2
+
+
+def h_word(s, sig, B, L):
+    dB = MWdist(s, sig, *B); dL = MWdist(s, sig, *L)
+    if dB >= 3 and dL >= 3:
+        return "BOTH EXCLUDED", dB, dL
+    if dB <= 2 and dL >= 3:
+        return "B PREFERRED", dB, dL
+    if dL <= 2 and dB >= 3:
+        return "LCDM PREFERRED", dB, dL
+    return "LEVEL", dB, dL
+
+
+def MWdist(m, sig, lo, hi):
+    return 0.0 if lo <= m <= hi else min(abs(m - lo), abs(m - hi)) / sig
+
+
+def headline(SC, est_hr, est_hb, s_br, gate, tagrel):
+    MW, LF, S, H = SC
+    ls = []
+    for i in H.tab:
+        for c in H.tab[i]:
+            ls.append(math.log(np.interp(60.0, S.Rc, c) / np.interp(30.0, S.Rc, c)) / math.log(2))
+    L = (min(ls), max(ls))
+    say(f"\n[HEADLINE H1, AMENDMENT A1 + A2] halo slope s over 20-80 kpc; LCDM predicted band {L[0]:.4f}..{L[1]:.4f}. {tagrel}")
+    s_raw, sg = est_hr["q"][1], est_hr["sig_s"]; s_c, sg_c = s_raw - HR_BIAS, math.hypot(sg, HR_BIAS_E)
+    hb_raw, hbg = est_hb["q"][1], est_hb["sig_s"]; hb_c, hbg_c = hb_raw - HB_BIAS, math.hypot(hbg, HB_BIAS_E)
+    res = {"L_band": L}
+    for foot in ("canonical", "alt"):
+        v30, v60 = np.array(S.band("RMv", foot, "P5_V30")[2]), np.array(S.band("RMv", foot, "P5_V60")[2])
+        sb = np.log(v60 / v30) / math.log(2); B = (float(sb.min()), float(sb.max()))
+        w, dB, dL = h_word(s_c, sg_c, B, L); wr = h_word(s_raw, sg, B, L)[0]
+        alts = {k: h_word(v - HR_BIAS, sg_c, B, L)[0] for k, v in s_br.items()}
+        frag = any(a != w for a in alts.values())
+        word = w + (" (FRAGILE)" if frag else "")
+        if gate == "FAIL":
+            word = "NO VERDICT (DISTANCE SCALE); as computed: " + word
+        hbw = h_word(hb_c, hbg_c, B, L)[0]
+        say(f"  [{foot}] form B band {B[0]:.4f}..{B[1]:.4f}. HR s = {s_c:+.4f} +- {sg_c:.4f} (bias-corrected; raw {s_raw:+.4f} +- {sg:.4f} -> {wr}); "
+            f"d_B {dB:.2f}, d_L {dL:.2f} -> **{word}**")
+        say(f"      brackets: " + "; ".join(f"{k}: s {v - HR_BIAS:+.4f} {alts[k]}" for k, v in s_br.items()))
+        say(f"      HB beside it (reported, not the headline): s = {hb_c:+.4f} +- {hbg_c:.4f} (raw {hb_raw:+.4f}) -> {hbw}")
+        res[foot] = dict(B_band=B, s_corr=s_c, sig_corr=sg_c, s_raw=s_raw, sig_raw=sg, word=word, word_raw=wr, d_B=dB, d_L=dL,
+                         brackets=alts, hb=dict(s_corr=hb_c, sig=hbg_c, s_raw=hb_raw, word=hbw))
+    return res
+
+
 def run(rel, cep_csv, rrl_csv, fits_path, xm_csv=None):
     tagrel = "DR3 REHEARSAL, NON-SCORING" if rel == "dr3" else "DR4 (INFORMATION; fills no registered row)"
     say("=" * 100); say(f"OCR1 run: {tagrel}. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing."); say("=" * 100)
@@ -648,12 +696,14 @@ def run(rel, cep_csv, rrl_csv, fits_path, xm_csv=None):
         A = mfile("HB " + nm, REL, PTS, V[:4], est_hb["sig"][:4], 0.0, {"P5_mean_30_60": {"value": V[4], "sigma_stat": est_hb["sig"][4], "sigma_sys": 0.0}})
         br[f"hb | {nm}"] = {f: {"MWB1": v["MWB1"], "LFL1": v["LFL1"]} for f, v in labels(SC, A).items()}
         say(f"  HB {nm}: V30-60 " + " ".join(f"{x:.1f}" for x in V[:4]) + f", mean {V[4]:.1f}")
+    s_br = {}
     hr_var = [(f"density {k}", dict(p=v)) for k, v in pv.items()] + [("M_G +0.10", dict(dM=0.10)), ("M_G -0.10", dict(dM=-0.10))]
     for nm, kw in hr_var:
         Tt = T if "dM" not in kw else hr_sample(Rr, kw["dM"], quiet=True)[0]
         V = nominal_only(hr_nll, Tt, b, kw.get("p", PROF))
         A = mfile("HR " + nm, REL, PTS, V[:4], est_hr["sig"][:4], 0.0, {"P5_mean_30_60": {"value": V[4], "sigma_stat": est_hr["sig"][4], "sigma_sys": 0.0}})
         br[f"hr | {nm}"] = {f: {"MWB1": v["MWB1"], "LFL1": v["LFL1"]} for f, v in labels(SC, A).items()}
+        s_br[nm] = math.log(V[3] / V[0]) / math.log(2)
         say(f"  HR {nm}: V30-60 " + " ".join(f"{x:.1f}" for x in V[:4]) + f", mean {V[4]:.1f}")
     out["brackets"] = br
     say("\n[WORDS] per file, footing and row: nominal MWB1 / LFL1 labels; FRAGILE if any bracket of that file changes it. " + tagrel)
@@ -675,6 +725,7 @@ def run(rel, cep_csv, rrl_csv, fits_path, xm_csv=None):
                     words[f"{k} {foot} {sc_} {q}"] = w
                     say(f"  {k.upper()} [{foot}] {sc_:<5} {q:<18} {w}")
     out["words"] = words
+    out["headline"] = headline(SC, est_hr, est_hb, s_br, out["hr_gate"][0], tagrel)
     say("\n[MW24 escape speed] not measured here. Form B (information): canonical 376 / 408 / 490 km/s to 300 / 460 / infinity kpc from 30 kpc; alt 394 / 427 / 507.")
     json.dump(out, open(os.path.join(HERE, f"ocr1_{rel}_results.json"), "w"), indent=1, default=float)
     open(os.path.join(HERE, f"ocr1_{rel}.out"), "w").write("\n".join(LOG) + "\n")
