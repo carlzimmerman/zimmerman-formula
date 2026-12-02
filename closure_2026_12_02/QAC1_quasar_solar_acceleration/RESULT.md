@@ -88,3 +88,11 @@ criteria did not freeze. The canonical footing stays at least IN TENSION in ever
   - The queries are in `fetch_dr3.out` and `fetch_dr4.out`. The data files are kept out of git, under `data/`.
 - No Lean certificate and no Zenodo deposit: nothing goes toward a deposit without the owner's go. If it does, the
   certificate covers each d against 2 and 3.
+
+## Post hoc red team of the assumption g_R = V_c^2 / R0 (information only; `RED_TEAM.md`)
+
+The glide sits 20-28 % above every direct V_c(R0)^2 / R0. Those are the DR4 self-built curve's 229, Eilers' 229 and
+GRAVITY with the Sgr A* proper motion, about 235. The gap is 2.7-3.9 sigma with the 4 % floor included. Known bar,
+spiral and LMC pulls add only a few percent. Read against the direct V_c, both forms are CONSISTENT and the comparison
+is LEVEL on both footings. **The exclusion does not survive that reading.** It rests on the glide being the
+axisymmetric radial force, and the direct data say it is not. The frozen labels above are unchanged.
