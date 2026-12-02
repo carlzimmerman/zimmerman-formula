@@ -1,0 +1,89 @@
+DR4BT1 -- acceleration or astrometric quality? POST HOC, INFORMATION ONLY; statistical errors only; no registered label changes;
+kappa = 1/2 FITTED; footings never pooled; Rule 6 stays ADOPTED; adopts nothing. Nothing here says the data confirm, support or rule out a theory.
+pairs 7416; RUWE_max tercile edges 1.0127 1.0386; gN tercile edges 2.215e-10 7.342e-10 m/s^2 (= 2.37 / 7.84 a0 canonical, 1.96 / 6.50 a0 alt); R = 64 Newton + noise mocks; bare law + noise R = 16; companion template R = 16
+Checks: K1 True; K2 sub-sample estimator = full True, bare-law route = ARA5 M1_ArmA (max diff {'canonical': 0.0, 'alt': 0.0}) True; K3 cleanest third +0.0120 +- 0.0149, Delta +0.0102 vs HC1 +0.0120 +- 0.0149, +0.0102: True; K4 True
+
+== B1: 3 x 3 cells (a = 0 highest gN ... 2 lowest gN; q = 0 lowest RUWE ... 2 highest). Weighted mean r_b over the kept s-bins.
+   a q    n   measured +- err    N+noise   Delta (pull)     | bare law excess can / alt | law+noise - N+n can / alt | companion tmpl - N+n
+   0 0   809 -0.0269 +- 0.0235 +0.0022  -0.0291 (-1.23) | +0.0393 / +0.0498 | +0.0281 / +0.0387 | -0.0030
+   0 1   801 +0.0374 +- 0.0224 -0.0003  +0.0377 (+1.67) | +0.0412 / +0.0524 | +0.0392 / +0.0500 | +0.0050
+   0 2   862 +0.0389 +- 0.0317 +0.0026  +0.0363 (+1.14) | +0.0406 / +0.0520 | +0.0266 / +0.0365 | +0.0886
+   1 0   813 +0.0142 +- 0.0292 +0.0027  +0.0115 (+0.39) | +0.0999 / +0.1219 | +0.0987 / +0.1195 | +0.0076
+   1 1   837 +0.0083 +- 0.0197 +0.0041  +0.0042 (+0.21) | +0.0977 / +0.1189 | +0.0840 / +0.1043 | -0.0055
+   1 2   822 +0.1175 +- 0.0250 +0.0036  +0.1139 (+4.52) | +0.1036 / +0.1278 | +0.0910 / +0.1133 | +0.1930
+   2 0   850 +0.0497 +- 0.0217 +0.0055  +0.0442 (+2.02) | +0.1515 / +0.1868 | +0.1461 / +0.1815 | -0.0049
+   2 1   834 +0.0198 +- 0.0267 +0.0029  +0.0169 (+0.63) | +0.1550 / +0.1917 | +0.1527 / +0.1886 | +0.0022
+   2 2   788 +0.2009 +- 0.0328 +0.0015  +0.1995 (+6.05) | +0.1517 / +0.1891 | +0.1580 / +0.1939 | +0.4127
+Fit Delta = c0 + b_A a + b_Q q (weights 1/err^2, chi2 17.52 for 6 dof):
+   measured: b_A +0.0301 +- 0.0105 (+2.87 sigma); b_Q +0.0500 +- 0.0110 (+4.56 sigma)
+   law_canonical        predicted b_A +0.0562 (measured is -2.50 sigma from it); b_Q +0.0016 (measured +4.42 sigma from it)
+   law_alt              predicted b_A +0.0689 (measured is -3.70 sigma from it); b_Q +0.0023 (measured +4.35 sigma from it)
+   law_noise_canonical  predicted b_A +0.0591 (measured is -2.77 sigma from it); b_Q +0.0010 (measured +4.48 sigma from it)
+   law_noise_alt        predicted b_A +0.0717 (measured is -3.97 sigma from it); b_Q +0.0010 (measured +4.47 sigma from it)
+   companion            predicted b_A +0.0374 (measured is -0.70 sigma from it); b_Q +0.1049 (measured -5.00 sigma from it)
+
+== B2 / B3: thirds by RUWE_max (t1 cleanest, strict = t1 and not over-luminous by HC1's H1, t3 top)
+[t1] n 2472; weighted r_b +0.0120 +- 0.0149; Newton + noise +0.0018; Delta +0.0102 = +0.68 sigma
+   bins measured  -0.0330 +0.0286 +0.0500 +0.0655 -0.0215 -0.0297 +0.0865
+   bins +- err    0.0273  0.0290  0.0370  0.0414  0.0491  0.0691  0.1370 
+   bins N+noise   +0.0028 +0.0003 +0.0101 -0.0007 -0.0093 +0.0027 +0.0056
+   by acceleration tercile (a 0 high gN -> 2 low gN): a0 n 809 -0.0269 +- 0.0235 (N+n +0.0022; law excess +0.0393 / +0.0498); a1 n 813 +0.0142 +- 0.0292 (N+n +0.0027; law excess +0.0999 / +0.1219); a2 n 850 +0.0497 +- 0.0217 (N+n +0.0055; law excess +0.1515 / +0.1868)
+   [canonical] gamma 1.0650 +- 0.0650; Newton + noise 1.0036: +0.94 sigma; bare law + noise 1.1958: -1.97 sigma; pooled 1.1375: -1.63 sigma (nested) / -1.12 (sigma_fit alone); r_b bare-law excess +0.0991 -> measured is -5.98 sigma from Newton+noise+law excess (-5.41 from law + noise mocks +0.0965)
+      bare-law predicted r_b bins +0.0420 +0.0863 +0.1331 +0.1510 +0.1538 +0.1502 +0.1586
+   [alt] gamma 1.0775 +- 0.0587; Newton + noise 1.0015: +1.28 sigma; bare law + noise 1.2461: -2.76 sigma; pooled 1.1575: -2.43 sigma (nested) / -1.36 (sigma_fit alone); r_b bare-law excess +0.1228 -> measured is -7.58 sigma from Newton+noise+law excess (-6.83 from law + noise mocks +0.1185)
+      bare-law predicted r_b bins +0.0534 +0.1067 +0.1635 +0.1860 +0.1920 +0.1851 +0.1967
+[strict] n 1926; weighted r_b +0.0123 +- 0.0159; Newton + noise +0.0026; Delta +0.0097 = +0.61 sigma
+   bins measured  -0.0489 +0.0274 +0.0595 +0.0822 -0.0297 -0.1117 +0.0755
+   bins +- err    0.0347  0.0372  0.0344  0.0369  0.0444  0.0619  0.1592 
+   bins N+noise   +0.0030 +0.0026 +0.0081 -0.0044 -0.0052 +0.0181 +0.0021
+   by acceleration tercile (a 0 high gN -> 2 low gN): a0 n 615 -0.0432 +- 0.0296 (N+n +0.0022; law excess +0.0396 / +0.0501); a1 n 630 +0.0132 +- 0.0339 (N+n +0.0042; law excess +0.0984 / +0.1199); a2 n 681 +0.0066 +- 0.0269 (N+n +0.0060; law excess +0.1516 / +0.1871)
+   [canonical] gamma 1.1025 +- 0.0850; Newton + noise 1.0058: +1.13 sigma; bare law + noise 1.2100: -1.24 sigma; pooled 1.1375: -0.50 sigma (nested) / -0.41 (sigma_fit alone); r_b bare-law excess +0.1146 -> measured is -6.58 sigma from Newton+noise+law excess (-5.95 from law + noise mocks +0.1134)
+      bare-law predicted r_b bins +0.0435 +0.0899 +0.1361 +0.1524 +0.1538 +0.1496 +0.1601
+   [alt] gamma 1.0325 +- 0.0700; Newton + noise 1.0044: +0.40 sigma; bare law + noise 1.2534: -3.05 sigma; pooled 1.1575: -2.49 sigma (nested) / -1.79 (sigma_fit alone); r_b bare-law excess +0.1416 -> measured is -8.27 sigma from Newton+noise+law excess (-7.50 from law + noise mocks +0.1399)
+      bare-law predicted r_b bins +0.0552 +0.1103 +0.1670 +0.1880 +0.1905 +0.1863 +0.1990
+[t3] n 2472; weighted r_b +0.1134 +- 0.0180; Newton + noise +0.0036; Delta +0.1098 = +6.06 sigma
+   bins measured  +0.0475 +0.1048 +0.1662 +0.1893 +0.1970 +0.1701 +0.3013
+   bins +- err    0.0309  0.0336  0.0407  0.0635  0.0771  0.1096  0.1604 
+   bins N+noise   +0.0054 +0.0041 +0.0053 +0.0036 -0.0101 +0.0007 -0.0177
+   by acceleration tercile (a 0 high gN -> 2 low gN): a0 n 862 +0.0389 +- 0.0317 (N+n +0.0026; law excess +0.0406 / +0.0520); a1 n 822 +0.1175 +- 0.0250 (N+n +0.0036; law excess +0.1036 / +0.1278); a2 n 788 +0.2009 +- 0.0328 (N+n +0.0015; law excess +0.1517 / +0.1891)
+   [canonical] gamma 1.3450 +- 0.0850; Newton + noise 1.0006: +4.03 sigma; bare law + noise 1.2533: +1.04 sigma; pooled 1.1375: +2.94 sigma (nested) / +2.44 (sigma_fit alone); r_b bare-law excess +0.0953 -> measured is +0.81 sigma from Newton+noise+law excess (+1.11 from law + noise mocks +0.0927)
+      bare-law predicted r_b bins +0.0439 +0.0929 +0.1371 +0.1509 +0.1561 +0.1505 +0.1504
+   [alt] gamma 1.2550 +- 0.0912; Newton + noise 1.0018: +2.76 sigma; bare law + noise 1.2880: -0.35 sigma; pooled 1.1575: +1.26 sigma (nested) / +1.07 (sigma_fit alone); r_b bare-law excess +0.1179 -> measured is -0.45 sigma from Newton+noise+law excess (-0.02 from law + noise mocks +0.1138)
+      bare-law predicted r_b bins +0.0553 +0.1137 +0.1676 +0.1877 +0.1948 +0.1920 +0.1888
+[all] n 7416; weighted r_b +0.0438 +- 0.0092; Newton + noise +0.0026; Delta +0.0412 = +4.44 sigma
+   bins measured  +0.0310 +0.0291 +0.0810 +0.0627 +0.0726 +0.0494 +0.1035
+   bins +- err    0.0164  0.0155  0.0254  0.0280  0.0401  0.0643  0.0839 
+   bins N+noise   +0.0023 +0.0028 +0.0089 +0.0014 -0.0081 +0.0011 -0.0017
+   by acceleration tercile (a 0 high gN -> 2 low gN): a0 n 2472 +0.0234 +- 0.0137 (N+n +0.0019; law excess +0.0406 / +0.0510); a1 n 2472 +0.0532 +- 0.0184 (N+n +0.0040; law excess +0.1019 / +0.1248); a2 n 2472 +0.0708 +- 0.0166 (N+n +0.0029; law excess +0.1530 / +0.1889)
+   [canonical] gamma 1.1375 +- 0.0437; Newton + noise 1.0043: +3.03 sigma; bare law + noise 1.2014: -1.40 sigma; pooled 1.1375: +nan sigma (nested) / -0.00 (sigma_fit alone); r_b bare-law excess +0.0931 -> measured is -5.62 sigma from Newton+noise+law excess (-4.85 from law + noise mocks +0.0899)
+      bare-law predicted r_b bins +0.0429 +0.0891 +0.1355 +0.1511 +0.1570 +0.1554 +0.1566
+   [alt] gamma 1.1525 +- 0.0462; Newton + noise 1.0021: +3.24 sigma; bare law + noise 1.2431: -1.88 sigma; pooled 1.1575: +nan sigma (nested) / -0.11 (sigma_fit alone); r_b bare-law excess +0.1150 -> measured is -7.98 sigma from Newton+noise+law excess (-7.03 from law + noise mocks +0.1107)
+      bare-law predicted r_b bins +0.0543 +0.1092 +0.1656 +0.1864 +0.1950 +0.1926 +0.1942
+
+== B4: permutation nulls (500 each); measured slopes with the 16-realisation prediction
+   null Q (R shuffled within acceleration terciles): measured b_Q +0.0504; null +0.0002 +- 0.0125; one-sided p = 0.0020 (0 of 500 at or above)
+   null A (gN shuffled within RUWE terciles): measured b_A +0.0302; null +0.0001 +- 0.0119; one-sided p = 0.0040 (1 of 500 at or above)
+
+== B5: what RUWE_max tracks (Spearman) and the matched comparison
+   Mtot rho -0.071 (p 1.0e-09); G_fainter rho -0.019 (p 1.1e-01); bp_rp_redder rho +0.123 (p 1.4e-26); d_pc rho -0.138 (p 4.4e-33); s_kAU rho -0.054 (p 3.2e-06); gN rho +0.029 (p 1.3e-02)
+   seed 7: n 2286 / 2286; medians log10 gN/a0_can 0.665 / 0.664, s 4.05 / 4.01 kAU, Mt 1.240 / 1.242; Delta bottom +0.0098 +- 0.0141, top +0.1114 +- 0.0184
+   DD (top - bottom) seeds 7-16: +0.102(+4.4s) +0.109(+4.6s) +0.110(+4.6s) +0.115(+4.9s) +0.104(+4.7s) +0.105(+4.7s) +0.112(+4.9s) +0.108(+4.5s) +0.101(+4.4s) +0.110(+4.5s); mean +0.1075, mean z +4.64
+
+== B6: the two ladder facts, predicted by each reading (R = 32 mock skies; shift = gamma(rung) - gamma(V0), mean +- realisation SD)
+   [canonical] measured V1 +0.0825, V3 seed mean +0.0018 (single seed -0.0325); this lane's fit path on the data: V1 +0.0875, V3 -0.0175
+      companion     V1 -0.0101 +- 0.0310 (measured at +2.98 SD)  V3 +0.0034 +- 0.0722 (measured at -0.02 SD) -> reproduces both: False
+      boost         V1 +0.0287 +- 0.0367 (measured at +1.47 SD)  V3 +0.0016 +- 0.0631 (measured at +0.00 SD) -> reproduces both: True
+      newton_noise  V1 +0.0027 +- 0.0287 (measured at +2.78 SD)  V3 +0.0001 +- 0.0533 (measured at +0.03 SD) -> reproduces both: False
+   [alt] measured V1 +0.0600, V3 seed mean +0.0053 (single seed -0.0300); this lane's fit path on the data: V1 +0.0650, V3 -0.0325
+      companion     V1 -0.0077 +- 0.0219 (measured at +3.09 SD)  V3 +0.0087 +- 0.0617 (measured at -0.05 SD) -> reproduces both: False
+      boost         V1 +0.0409 +- 0.0323 (measured at +0.59 SD)  V3 +0.0044 +- 0.0672 (measured at +0.01 SD) -> reproduces both: True
+      newton_noise  V1 +0.0125 +- 0.0225 (measured at +2.11 SD)  V3 +0.0032 +- 0.0480 (measured at +0.04 SD) -> reproduces both: False
+
+== Twins (single mocks, cells from the real R and gN)
+   T1: b_A +0.0499 +- 0.0101 (+4.94); b_Q +0.0083 +- 0.0099 (+0.83) -> PASS
+   T2m: b_A +0.0237 +- 0.0099 (+2.40); b_Q +0.0370 +- 0.0098 (+3.76) -> FAIL
+   T2: b_A +0.0531 +- 0.0106 (+5.00); b_Q +0.1003 +- 0.0103 (+9.70) -> FAIL (information, does not gate)
+
+== Words (frozen rule, per footing)
+   [canonical] NO WORD (check / twin failed; the rule alone would give BOTH): z_A +2.87, z_Q +4.56, bare-law slope distance d_A +2.50, cleanest-third r_b pull +0.68
+   [alt] NO WORD (check / twin failed; the rule alone would give BOTH): z_A +2.87, z_Q +4.56, bare-law slope distance d_A +3.70, cleanest-third r_b pull +0.68
