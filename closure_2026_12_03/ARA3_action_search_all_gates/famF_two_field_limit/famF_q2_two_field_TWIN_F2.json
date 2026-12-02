@@ -1,0 +1,73 @@
+{
+ "twin_F1": false,
+ "twin_F2": true,
+ "D_min": 0.9675525455590648,
+ "fG_grid": [
+  0.0,
+  0.3,
+  0.5,
+  0.7,
+  0.8,
+  0.9,
+  0.95,
+  0.96
+ ],
+ "rows": [],
+ "controls": {
+  "newton_qzz": 1.3292658421965086e-13,
+  "linear_scalar_qzz": -2.2148671074392827e-15,
+  "one_field_limit_qzz": {
+   "canonical": -0.2705019871933399,
+   "alt": -0.22885990942749443
+  },
+  "pathA_vs_pathB": [
+   {
+    "fG": 0.9,
+    "qA": -6.360205708654568,
+    "qB": -0.6360205708670312
+   }
+  ],
+  "isolated_law": [
+   {
+    "fG": 0.5,
+    "r": 0.298538261891796,
+    "B": 1.0363899225012485,
+    "nu": 1.0363730476436488
+   },
+   {
+    "fG": 0.5,
+    "r": 0.9809947127268772,
+    "B": 1.564460193005917,
+    "nu": 1.5645067947199904
+   },
+   {
+    "fG": 0.5,
+    "r": 2.985382618917961,
+    "B": 3.513156390994205,
+    "nu": 3.5132443449348054
+   }
+  ]
+ },
+ "checks": [
+  {
+   "label": "C1 phi linear (Newton, and a linear scalar at f_G = 0.9) gives q_zz = 0 to 1e-6",
+   "pass": true,
+   "detail": "q_zz = 1.3e-13, -2.2e-15"
+  },
+  {
+   "label": "C2 f_G = 0 (one-field limit) reproduces ARA2's |q_zz| 0.2705 / 0.2289 within 0.2 %",
+   "pass": true,
+   "detail": "0.2705 / 0.2289"
+  },
+  {
+   "label": "C3 path A (rescaled) and path B (direct) agree within 0.2 % at f_G = 0.9, 0.96",
+   "pass": false,
+   "detail": "f_G 0.9: 6.36021 vs 0.63602"
+  },
+  {
+   "label": "C6 isolated member (eta = 1e-3) gives f_G + (1-f_G) B_psi = nu(1/r^2) within 0.3 % at r = 0.3, 1, 3 r_M",
+   "pass": true,
+   "detail": "f_G 0.5 r 0.30: 1.0364 vs 1.0364; f_G 0.5 r 0.98: 1.5645 vs 1.5645; f_G 0.5 r 2.99: 3.5132 vs 3.5132"
+  }
+ ]
+}

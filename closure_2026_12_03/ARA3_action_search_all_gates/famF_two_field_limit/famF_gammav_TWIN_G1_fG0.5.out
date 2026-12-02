@@ -1,0 +1,34 @@
+ARA3 famF_gammav.py -- two-field members: G2 gamma_v (registered mapping), second Q2 calculation, POST HOC r_b. The DR4 wide-binary fit carried no registered label.  [PLANTED TWIN G1]
+  f_G members: [0.5] (healthy iff f_G < D_min = 0.967553)
+  [ok] A1 closure inversion reproduces y_extN 1.28969 / 0.99272 (recorded 1.28903 / 0.99240)
+
+====================================================================================================
+PART B -- per-star solves for each member f_G (scalar psi, total B = f_G + (1-f_G) B_psi)
+====================================================================================================
+  [FAIL] V2 f_G = 0.5: isolated member carries nu_RAR, max |B_tot/nu(y) - 1| = 5.00e-01 over 5e-3 < r < 50 r_M, all theta (Picard 1.7e-03, 160 it)
+  [info] V3 f_G = 0.5 canonical: saturated boost at r = 300 r_M vs the analytic two-field linear response (Mistele eq. 47) max angular error 0.4006; sphere-avg boost at r = 0.3, 1, 3, 30 r_M moved by 4.4e-16 over the last 50 of 600 Picard iterations (Picard change metric 1.8e-08, pole-limited) [information for f_G > 0; see V3b]   par 1.4732 perp 1.2496; L_psi(y_E) = 0.6856
+  [ok] V3a f_G = 0.5 canonical: boost converged (sphere averages moved 4.4e-16 < 1e-4 over the last 50 Picard iterations)
+  [FAIL] V3b f_G = 0.5 canonical: wide-binary range 0.2 <= r <= 5 r_M, every angle: the spectral boost agrees with the independent FV Newton solver (famF_q2_two_field.py) within 2 %   max |rel diff| 0.4980
+  [info] f_G = 0.5 canonical: spectral second-calculation |q_zz| = 0.3227 at the Newtonian external field y_E = 1.28969 (harmonic spread 7.7e-09); sphere-avg saturated boost 0.8136  (71 s)
+  [info] V3 f_G = 0.5 alt: saturated boost at r = 300 r_M vs the analytic two-field linear response (Mistele eq. 47) max angular error 0.3788; sphere-avg boost at r = 0.3, 1, 3, 30 r_M moved by 4.4e-16 over the last 50 of 600 Picard iterations (Picard change metric 3.1e-08, pole-limited) [information for f_G > 0; see V3b]   par 1.5853 perp 1.3223; L_psi(y_E) = 0.7420
+  [ok] V3a f_G = 0.5 alt: boost converged (sphere averages moved 4.4e-16 < 1e-4 over the last 50 Picard iterations)
+  [FAIL] V3b f_G = 0.5 alt: wide-binary range 0.2 <= r <= 5 r_M, every angle: the spectral boost agrees with the independent FV Newton solver (famF_q2_two_field.py) within 2 %   max |rel diff| 0.4978
+  [info] f_G = 0.5 alt: spectral second-calculation |q_zz| = 0.2796 at the Newtonian external field y_E = 0.99272 (harmonic spread 6.9e-09); sphere-avg saturated boost 0.8969  (128 s)
+
+====================================================================================================
+PART C2 -- two-body benchmark f_tm(y) (computed once; identical for every f_G)
+====================================================================================================
+  [info] f_tm(y) = 1.595, 1.679, 1.739, 1.694, 1.409 at y = 3.16, 5.62, 10.00, 17.80, 31.60  (129 s)
+
+====================================================================================================
+PART D -- the frozen pipeline's estimator on each member's anisotropic boost
+====================================================================================================
+  f_G = 0.50 [canonical] FLOOR (total-mass) 1.2939 +- 0.0212  TOP (corrected) 1.0639  per-star 1.2014  QUMOND fork 1.2139  iso-shape 1.2989  kappa 0.859  -> registered band 1.1614-1.1814: OUTSIDE  (133 s)
+  f_G = 0.50 [alt      ] FLOOR (total-mass) 1.3367 +- 0.0200  TOP (corrected) 1.1342  per-star 1.2242  QUMOND fork 1.2467  iso-shape 1.3492  kappa 0.829  -> registered band 1.1917-1.2267: OUTSIDE  (137 s)
+
+====================================================================================================
+PART E -- G2 by member (rule stated in RESULT.md: PASSES iff the member's [FLOOR, TOP] intersects the registered band on both footings; the strict reading 'both grades inside' is printed beside)
+====================================================================================================
+  f_G = 0.50: canonical [1.2939, 1.0639] vs 1.1614-1.1814; alt [1.3367, 1.1342] vs 1.1917-1.2267 -> G2 FAILS (strict reading FAILS); spectral |q_zz| 0.3227 / 0.2796
+
+CHECKS: 3/6 passed; FAILED: ['V2 f_G = 0.5: isolated member carries nu_RAR, max |B_tot/nu(y) - 1| = 5.00e-01 over 5e-3 < r < 50 r_M, all theta (Picard 1.7e-03, 160 it)', 'V3b f_G = 0.5 canonical: wide-binary range 0.2 <= r <= 5 r_M, every angle: the spectral boost agrees with the independent FV Newton solver (famF_q2_two_field.py) within 2 %', 'V3b f_G = 0.5 alt: wide-binary range 0.2 <= r <= 5 r_M, every angle: the spectral boost agrees with the independent FV Newton solver (famF_q2_two_field.py) within 2 %']   runtime 137 s

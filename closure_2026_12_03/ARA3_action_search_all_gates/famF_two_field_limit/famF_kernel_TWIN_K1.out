@@ -1,0 +1,59 @@
+ARA3 famF_kernel.py -- can a two-field kinetic function carry nu_RAR? (DR4 wide-binary fit: no registered label; not used)  [PLANTED TWIN TWIN_K1]
+
+A. f_G = 1 (Phi_hat exactly Newtonian): z(y) = y (nu - 1) = s^2/(e^s - 1), s = sqrt y
+  [FAIL] A1 z(y) has an interior maximum at the analytic turning point s* = 2(1 - exp(-s*))   (s* = 1.5936242600, y* = 2.53963828, z* = 3.18724852; dense-grid argmax y = 10000.00000)
+  [FAIL] A2 z increases for y < y* and decreases for y > y* on 1e-4..1e4 (one turning point only)
+  [FAIL] A3 every scalar gradient u in (0, z*) is produced by two Newtonian fields: mut(u) = f_G y/u would need two values   (u = 0.1: y = nan and nan -> mut = nan vs nan; u = 0.3: y = nan and nan -> mut = nan vs nan; u = 0.5: y = nan and nan -> mut = nan vs nan; u = 0.6: y = nan and nan -> mut = nan vs nan)
+  [FAIL] A4 the alpha operator is elliptic (1 + L > 0) exactly on y < y* and NOT elliptic (1 + L < 0) on y > y*   (y 0.3: 1+L = +1.6; y 1.0: 1+L = +1.41; y 2.0: 1+L = +1.29; y 2.4: 1+L = +1.26; y 2.7: 1+L = +1.25; y 3.0: 1+L = +1.23; y 5.0: 1+L = +1.15; y 10.0: 1+L = +1.08; y 100.0: 1+L = +1)
+      y =    0.30  u = 0.71135  du/dy = +0.48077  1+L = +1.601
+      y =    1.00  u = 1.58198  du/dy = +0.12164  1+L = +1.41
+      y =    2.00  u = 2.64242  du/dy = +0.02112  1+L = +1.294
+      y =    2.40  u = 3.04731  du/dy = +0.00445  1+L = +1.264
+      y =    2.70  u = 3.34725  du/dy = -0.00444  1+L = +1.245
+      y =    3.00  u = 3.64485  du/dy = -0.01122  1+L = +1.229
+      y =    5.00  u = 5.59834  du/dy = -0.03014  1+L = +1.154
+      y =   10.00  u = 10.44200  du/dy = -0.02878  1+L = +1.075
+      y =  100.00  u = 100.00454  du/dy = -0.00018  1+L = +1
+  The region y > y* is r < r_M/sqrt(y*) = 0.6275 r_M around every mass: the whole Solar System (r_M = 7961 AU canonical) lies in the non-elliptic region.
+
+B. Theorem (f_G = 1): if u(y) > 0 somewhere and u(y) -> 0 as y -> infinity, u has a maximum, so du/dy < 0 on a set of positive measure (mean-value theorem) and the operator is not elliptic there. nu_RAR: u ~ y exp(-sqrt y) -> 0.
+  [FAIL] B1 nu_RAR's scalar force vanishes at high acceleration (the theorem's hypothesis)   (u(1e2) = 1.000e+02, u(1e4) = 1.000e+04)
+
+C. general f_G: du/dy = D(y) - f_G,  D = d(y nu)/dy;  healthy (single-valued AND elliptic for all y) iff f_G < min D
+  [PASS] C1 D(y) dips below 1: D_min < 1 (so f_G = 1 and every f_G in [D_min, 1] lose ellipticity somewhere)   (D_min = 0.9675525456 at y_m = 6.634122 (s = 2.575679); D -> 1 - e^-s (s/2 - 1) < 1 for s > 2)
+      f_G = 0.967553: du/dy < 0 (not elliptic) for y in nowhere
+      f_G = 0.970000: du/dy < 0 (not elliptic) for y in [4.9614, 9.21]
+      f_G = 0.980000: du/dy < 0 (not elliptic) for y in [3.5607, 15.53]
+      f_G = 0.990000: du/dy < 0 (not elliptic) for y in [2.9401, 25.42]
+      f_G = 0.997618: du/dy < 0 (not elliptic) for y in [2.6228, 48.27]
+      f_G = 0.999000: du/dy < 0 (not elliptic) for y in [2.5738, 64.14]
+      f_G = 1.000000: du/dy < 0 (not elliptic) for y in [2.5397, infinity]
+  TeVeS (Bekenstein 2004 eqs. 58, 66): f_G = Xi/(Xi + k/4pi); healthy carrying needs k/Xi > 4 pi (1/D_min - 1) = 0.4214; Bekenstein's k ~ 0.03 gives f_G = 0.99762 (> D_min: not elliptic in a band).
+  Mistele 2024's illustration f_G = 0.99 (simple mu) would, with nu_RAR, lose ellipticity in the band printed above.
+
+D. nearest healthy member at f_G = 1: the running-maximum envelope u_h(y) = max_{y'<=y} u(y') (u = z for y <= y*, z* after; the limit of elliptic members, mut -> infinity at u = z*)
+      y =  0.10: nu_RAR 3.68859  envelope 4.68859  force departure +27.11 %
+      y =  0.30: nu_RAR 2.37116  envelope 3.37116  force departure +42.17 %
+      y =  1.00: nu_RAR 1.58198  envelope 2.58198  force departure +63.21 %
+      y =  2.00: nu_RAR 1.32121  envelope 2.32121  force departure +75.69 %
+      y =  3.00: nu_RAR 1.21495  envelope 2.06242  force departure +69.75 %
+      y =  5.00: nu_RAR 1.11967  envelope 1.63745  force departure +46.24 %
+      y = 10.00: nu_RAR 1.04420  envelope 1.31872  force departure +26.29 %
+  [canonical] the envelope leaves a constant extra inward pull z* a0 = 2.983e-10 m/s^2 at every planet: 2.13e+05x the Mars bound, 4.26e+04x the Saturn bound (gate S2)
+  [alt] the envelope leaves a constant extra inward pull z* a0 = 3.605e-10 m/s^2 at every planet: 2.58e+05x the Mars bound, 5.15e+04x the Saturn bound (gate S2)
+  [PASS] D1 every elliptic f_G = 1 member that carries nu_RAR at even one wide-binary acceleration (0.1 <= y <= 10) leaves a planetary anomaly above the S2 bounds (u non-decreasing => u(planet) >= u(y0) >= min_{0.1..10} u)   (min_(0.1..10) u = 0.3689 -> 4.93e+03x / 5.96e+03x the Saturn bound)
+
+E. healthy members f_G < D_min carry nu_RAR EXACTLY in spherical symmetry: mut(u) = f_G y/u, u = y(nu - f_G)
+      f_G = 0.000: u(y) monotone True; 1+L in [1.0000, 2.00]; (5a) ratio nan; (5b) ratio nan
+      f_G = 0.300: u(y) monotone True; 1+L in [1.4286, 2.03]; (5a) ratio 0.9999; (5b) ratio 0.700000; TeVeS k/Xi = 29.322
+      f_G = 0.500: u(y) monotone True; 1+L in [2.0000, 2.55]; (5a) ratio 0.9999; (5b) ratio 0.500000; TeVeS k/Xi = 12.566
+      f_G = 0.700: u(y) monotone True; 1+L in [2.0002, 4.21]; (5a) ratio 0.9999; (5b) ratio 0.300000; TeVeS k/Xi = 5.386
+      f_G = 0.800: u(y) monotone True; 1+L in [2.0002, 6.60]; (5a) ratio 0.9999; (5b) ratio 0.200000; TeVeS k/Xi = 3.142
+      f_G = 0.900: u(y) monotone True; 1+L in [2.0003, 16.15]; (5a) ratio 0.9999; (5b) ratio 0.100000; TeVeS k/Xi = 1.396
+      f_G = 0.950: u(y) monotone True; 1+L in [2.0003, 61.78]; (5a) ratio 0.9999; (5b) ratio 0.050000; TeVeS k/Xi = 0.661
+      f_G = 0.960: u(y) monotone True; 1+L in [2.0003, 143.43]; (5a) ratio 0.9999; (5b) ratio 0.040000; TeVeS k/Xi = 0.524
+      f_G = 0.965: u(y) monotone True; 1+L in [2.0003, 424.15]; (5a) ratio 0.9999; (5b) ratio 0.035000; TeVeS k/Xi = 0.456
+  [FAIL] E1 every f_G < D_min scanned gives a single-valued, elliptic mut with Mistele's limits (5a) mut -> f_G u and (5b) mut -> f_G/(1 - f_G)
+  Note: these members reproduce nu_RAR with NO departure for isolated spherical systems; they differ from one-field AQUAL only through the external-field effect (Q2, wide binaries), computed in famF_q2_two_field.py and famF_gammav.py.
+
+RESULT: 2/8 checks pass; FAILED 6

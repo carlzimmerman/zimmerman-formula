@@ -1,0 +1,66 @@
+{
+ "twin": "D1",
+ "gates_from_sources": {
+  "G4_AeST": {
+   "word": "PASSES",
+   "source": "Skordis & Zlosnik 2021 Sec. 'The new theory' and eq. (13): the tensor sector of the second-order action is as in GR; the tensor speed equals c in all situations (the class of their ref. 98)."
+  },
+  "G4_TeVeS": {
+   "word": "FAILS",
+   "source": "Bekenstein 2004 Sec. VIII eq. (147): tensor waves move on the Einstein metric's cone, light on the physical metric (v0 = e^-2phi in the matter frame); GW170817 excludes this: Boran et al. 2018 arXiv:1710.06168 (|gamma_GW - gamma_EM| < ~1e-7); Skordis & Zlosnik 2019 arXiv:1905.09465. The record's calibration row: ARA1 evidence_B B2 GW FAILS."
+  },
+  "G5_AeST": {
+   "word": "PASSES",
+   "source": "Skordis & Zlosnik 2021 eq. (6): the quasi-static metric has Psi = Phi (no anisotropic stress), matter couples to g: light and matter see one potential (Mistele, McGaugh & Hossenfelder 2023 Sec. 4)."
+  },
+  "G5_TeVeS": {
+   "word": "PASSES",
+   "source": "Bekenstein 2004 eqs. (109), (116): light deflection is governed by the same Phi as nonrelativistic dynamics."
+  }
+ },
+ "equations": {
+  "AeST_mx0": [
+   "lap(Phi - alpha) = 4 pi G_N f_G rho",
+   "div[mut(|grad alpha|/a0) grad alpha] = 4 pi G_N f_G rho",
+   "test bodies: Phi = Phi_hat + alpha"
+  ],
+  "TeVeS": [
+   "Phi = Xi Phi_N[G] + phi",
+   "div[mu(k l^2 |grad phi|^2) grad phi] = k G rho",
+   "G_N = (Xi + k/4pi) G",
+   "f_G = Xi/(Xi + k/4pi)"
+  ],
+  "carried_law": [
+   "u = y (nu - f_G)",
+   "mut = f_G y/u",
+   "elliptic iff du/dy > 0"
+  ]
+ },
+ "checks": [
+  {
+   "pass_": false,
+   "label": "D1 Euler-Lagrange equations of the reduced action are lap(Phi - alpha) = 4 pi G_hat rho and div[J'(|grad alpha|^2) grad alpha] = lap(Phi - alpha) = 4 pi G_hat rho",
+   "detail": "residuals -4*Derivative(alpha(x, y, z), (x, 2)) - 4*Derivative(alpha(x, y, z), (y, 2)) - 4*Derivative(alpha(x, y, z), (z, 2)), -4*Derivative(Phi(x, y, z), (x, 2)) - 4*Derivative(Phi(x, y, z), (y, 2)) - 4*Derivative(Phi(x, y, z), (z, 2))"
+  },
+  {
+   "pass_": true,
+   "label": "D2 carrying g = nu(y) g_N needs u = y (nu - f_G) and mut(u) = f_G y / u = f_G / (nu - f_G)",
+   "detail": "u = y*(-f_G + nu)"
+  },
+  {
+   "pass_": true,
+   "label": "D3 the eigenvalue along the gradient equals d(mut u)/du; with mut u = f_G y: = f_G / (du/dy), so the operator is elliptic iff du/dy > 0 (and mut > 0)",
+   "detail": ""
+  },
+  {
+   "pass_": true,
+   "label": "D4 TeVeS is the two-field form with f_G = Xi/(Xi + k/4pi) and mut_M = mu f_G/(1 - f_G); the carried law needs mu = (1 - f_G)/(nu - f_G), inside TeVeS's static branch 0 < mu < 1 for every nu > 1",
+   "detail": ""
+  },
+  {
+   "pass_": true,
+   "label": "D5 mu(nu -> 1) = 1 (Newtonian end) and mu(nu -> infinity) = 0 (deep MOND), as Bekenstein's branch requires",
+   "detail": ""
+  }
+ ]
+}

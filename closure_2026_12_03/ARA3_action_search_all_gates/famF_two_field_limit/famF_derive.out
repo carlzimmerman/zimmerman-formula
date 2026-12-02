@@ -1,0 +1,28 @@
+ARA3 famF_derive.py -- AeST (m_x -> 0) and TeVeS quasi-static limits (DR4 wide-binary fit: no registered label; not used)
+
+(1) AeST quasi-static action (Mistele 2024 eq. 1), static (dot phi = 0), ghost-condensate mass term m^2 Phi^2 dropped (r << 1/m, m^-1 >~ Mpc), and m_x -> 0: the curl term carries 2K_B/(2-K_B) = Q0^2/m_x^2 (eq. 4), so finite energy forces curl A -> 0 and U = grad phi + Q0 A = grad alpha + O(m_x^2 l^2) (eq. 31). Reduced Lagrangian density (overall -1/(8 pi G_hat) dropped):
+    L = |grad Phi|^2 - 2 grad Phi . grad alpha + |grad alpha|^2 + J(|grad alpha|^2) + 8 pi G_hat Phi rho
+  [PASS] D1 Euler-Lagrange equations of the reduced action are lap(Phi - alpha) = 4 pi G_hat rho and div[J'(|grad alpha|^2) grad alpha] = lap(Phi - alpha) = 4 pi G_hat rho   (residuals 0, 0)
+    with G_hat = f_G G_N (Mistele eq. 3, G_N = G_hat / f_G) and mut(|grad alpha|/a0) = J'(|grad alpha|^2):
+      (33a)  lap(Phi - alpha) = 4 pi G_N f_G rho          (33b)  div[ mut grad alpha ] = 4 pi G_N f_G rho
+    test bodies feel Phi = Phi_hat + alpha, Phi_hat = Phi - alpha (Mistele eqs. 6, 8, 10).
+
+(2) spherical reduction (Gauss on both equations; units a0, y = g_N/a0, u = |grad alpha|/a0):
+  [PASS] D2 carrying g = nu(y) g_N needs u = y (nu - f_G) and mut(u) = f_G y / u = f_G / (nu - f_G)   (u = y*(-f_G + nu))
+    f_G = 1 (Phi_hat exactly Newtonian) gives the brief's z = y (nu - 1), mut = 1/(nu - 1) up to the coupling f_G.
+
+(3) linearised alpha operator about a background gradient u n:  d_i[(J' delta_ij + 2 J'' a_i a_j) d_j]; principal symbol J' k^2 + 2 J'' (k . grad alpha)^2; eigenvalues J' (transverse) and J' + 2 u^2 J'' (along n):
+  [PASS] D3 the eigenvalue along the gradient equals d(mut u)/du; with mut u = f_G y: = f_G / (du/dy), so the operator is elliptic iff du/dy > 0 (and mut > 0)
+
+(4) TeVeS quasi-static limit (Bekenstein 2004): Phi = Xi Phi_N[G] + phi (eq. 58), div[mu(k l^2 |grad phi|^2) grad phi] = k G rho (eq. 53), G_N = (Xi + k/4pi) G (eq. 66), a0 = sqrt(3k)/(4 pi Xi l) (eq. 62), 0 < mu < 1 static branch.
+  [PASS] D4 TeVeS is the two-field form with f_G = Xi/(Xi + k/4pi) and mut_M = mu f_G/(1 - f_G); the carried law needs mu = (1 - f_G)/(nu - f_G), inside TeVeS's static branch 0 < mu < 1 for every nu > 1
+  [PASS] D5 mu(nu -> 1) = 1 (Newtonian end) and mu(nu -> infinity) = 0 (deep MOND), as Bekenstein's branch requires
+    AeST (Skordis & Zlosnik 2021): G_N = (1 + 1/lambda_s) G_hat, so f_G = lambda_s/(1 + lambda_s); tracking J -> lambda_s Y gives mut -> lambda_s = f_G/(1 - f_G) (Mistele eq. 5b).
+
+(5) gates read from the sources (PROVISIONAL readings):
+    G4_AeST   PASSES  Skordis & Zlosnik 2021 Sec. 'The new theory' and eq. (13): the tensor sector of the second-order action is as in GR; the tensor speed equals c in all situations (the class of their ref. 98).
+    G4_TeVeS  FAILS   Bekenstein 2004 Sec. VIII eq. (147): tensor waves move on the Einstein metric's cone, light on the physical metric (v0 = e^-2phi in the matter frame); GW170817 excludes this: Boran et al. 2018 arXiv:1710.06168 (|gamma_GW - gamma_EM| < ~1e-7); Skordis & Zlosnik 2019 arXiv:1905.09465. The record's calibration row: ARA1 evidence_B B2 GW FAILS.
+    G5_AeST   PASSES  Skordis & Zlosnik 2021 eq. (6): the quasi-static metric has Psi = Phi (no anisotropic stress), matter couples to g: light and matter see one potential (Mistele, McGaugh & Hossenfelder 2023 Sec. 4).
+    G5_TeVeS  PASSES  Bekenstein 2004 eqs. (109), (116): light deflection is governed by the same Phi as nonrelativistic dynamics.
+
+RESULT: 5/5 checks pass

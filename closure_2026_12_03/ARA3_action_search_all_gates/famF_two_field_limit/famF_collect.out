@@ -1,0 +1,36 @@
+clean runs pass: {'famF_derive': True, 'famF_kernel': True, 'famF_q2_two_field': True, 'famF_gammav': False}
+planted twins caught: {'famF_derive_TWIN_D1.json': True, 'famF_kernel_TWIN_K1.json': True, 'famF_kernel_TWIN_K2.json': True, 'famF_q2_two_field_TWIN_F1.json': True, 'famF_q2_two_field_TWIN_F2.json': True, 'famF_gammav_TWIN_G1_fG0.5.json': True}
+
+G1 (Park 2026 two sigma 5.2e-27 s^-2, primary field 1.778e-10), FV Newton solver; spectral second calculation beside:
+  f_G = 0.00: |q_zz| 0.2705 / 0.2289;  6.13x / 6.89x Park  -> FAILS  spectral |q_zz| 0.2696 / 0.2283
+  f_G = 0.30: |q_zz| 0.2941 / 0.2517;  6.67x / 7.58x Park  -> FAILS
+  f_G = 0.50: |q_zz| 0.3238 / 0.2804;  7.34x / 8.45x Park  -> FAILS  spectral |q_zz| 0.3227 / 0.2796
+  f_G = 0.70: |q_zz| 0.3874 / 0.3414;  8.78x / 10.28x Park  -> FAILS
+  f_G = 0.80: |q_zz| 0.4586 / 0.4094;  10.40x / 12.33x Park  -> FAILS  spectral |q_zz| 0.4572 / 0.4084
+  f_G = 0.90: |q_zz| 0.6360 / 0.5785;  14.42x / 17.43x Park  -> FAILS  spectral |q_zz| 0.6344 / 0.5773
+  f_G = 0.95: |q_zz| 0.8874 / 0.8207;  20.12x / 24.72x Park  -> FAILS  spectral |q_zz| 0.8860 / 0.8199
+  f_G = 0.96: |q_zz| 0.9712 / 0.9047;  22.02x / 27.25x Park  -> FAILS  spectral |q_zz| 0.9707 / 0.9048
+
+G2 (registered band 1.1614-1.1814 canonical / 1.1917-1.2267 alt; member's [FLOOR, TOP] from the copied Amendment-10 mapping, pinned at f_G = 0):
+  f_G = 0.00: canonical [1.1614, 1.1814]  alt [1.1917, 1.2267]  -> PASSES (strict FAILS)
+  f_G = 0.50: canonical [1.1514, 1.1664]  alt [1.1842, 1.2142]  -> PASSES (strict FAILS)
+  f_G = 0.80: canonical [1.1414, 1.1539]  alt [1.1667, 1.1892]  -> FAILS (strict FAILS)
+  f_G = 0.90: canonical [1.1264, 1.1414]  alt [1.1542, 1.1792]  -> FAILS (strict FAILS)
+  f_G = 0.95: canonical [1.1164, 1.1289]  alt [1.1467, 1.1692]  -> FAILS (strict FAILS)
+  f_G = 0.96: canonical [1.1139, 1.1264]  alt [1.1442, 1.1667]  -> FAILS (strict FAILS)
+
+POST HOC r_b (ARA5's route; measured +0.031 +0.029 +0.081 +0.063 +0.073 +0.049 +0.104):
+  0.0_canonical    +0.042 +0.085 +0.128 +0.140 +0.147 +0.148 +0.149  chi2_0 30.6
+  0.0_alt          +0.053 +0.104 +0.156 +0.174 +0.182 +0.183 +0.184  chi2_0 62.3
+  0.5_canonical    +0.040 +0.082 +0.122 +0.134 +0.141 +0.141 +0.144  chi2_0 26.0
+  0.5_alt          +0.052 +0.100 +0.149 +0.165 +0.175 +0.176 +0.179  chi2_0 54.3
+  0.8_canonical    +0.038 +0.075 +0.109 +0.119 +0.127 +0.128 +0.134  chi2_0 17.5
+  0.8_alt          +0.048 +0.092 +0.134 +0.149 +0.159 +0.163 +0.168  chi2_0 39.8
+  0.9_canonical    +0.034 +0.066 +0.095 +0.105 +0.115 +0.118 +0.125  chi2_0 10.5
+  0.9_alt          +0.044 +0.083 +0.120 +0.134 +0.147 +0.152 +0.159  chi2_0 27.7
+  0.95_canonical   +0.029 +0.054 +0.076 +0.088 +0.102 +0.108 +0.115  chi2_0 4.8
+  0.95_alt         +0.039 +0.070 +0.102 +0.118 +0.135 +0.142 +0.150  chi2_0 16.7
+  0.96_canonical   +0.026 +0.048 +0.070 +0.082 +0.098 +0.103 +0.111  chi2_0 3.4
+  0.96_alt         +0.037 +0.066 +0.096 +0.112 +0.130 +0.139 +0.148  chi2_0 13.5
+
+wrote famF_numbers.json; SOMETHING FAILED (see above)
