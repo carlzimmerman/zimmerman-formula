@@ -1,0 +1,2039 @@
+{
+ "lane": "DR4TL1 master task list, Milky Way family inventory",
+ "written": "2026-12-02 (Gaia DR4 release day)",
+ "scope": "Every registered Milky Way prediction for Gaia DR4 (rotation curve, vertical force, local density, Oort constants, escape speed, outer mass) and everything registered around it. Read-only inventory: nothing computed, nothing scored, no data compared with any prediction.",
+ "standing_words": "kappa = 1/2 FITTED; the share 5.41 FITTED; footings (canonical a0 = 9.36e-11, alt a0 = 1.13e-10 m/s^2) never pooled; not theory closed; a tie (LEVEL / NOT DIAGNOSTIC / NO VERDICT) is a win for neither side. Band numbers quoted below are the stored [min, max] of CFG553's at_s lists, the band MWB1 criteria section 2 define; s = 1 central values are quoted from CFG553 README.md.",
+ "state_today": {
+  "published_DR4_analyses": "none. closure_2026_12_02/DR4LIT1_release_literature_scan/SCAN.md section 3 (PROVISIONAL): rotation curve, K_z, local density, Oort constants, escape speed, halo mass profile from DR4: 'nothing found'; section 5: 'no product today could feed MWB1'.",
+  "self_built_curve": "SPM1 proper-motion fetch (GO SPM1 on record, dr4_push_2026_11_05/DP3_release_day/OWNER_APPROVAL_DR4.md line 11, commit 6fdc613687 2026-12-01 10:48 EST) is retrying against a saturated ESA archive and has received no data (status as given by the caller; no SPM1 DR4 output file exists in the repo: closure_2026_11_25/SB1_self_built_dr4_curve/ has no sb1_dr4.* file).",
+  "pins_checked_with_shasum_today": {
+   "cfg553_predictions.json": "f8bea44f44c8... equals MWB1 SEALED_SHA",
+   "OWNER_DECISION_2026-11-24b_DR4_MILKY_WAY_SEAL.md": "f060081b6fe7... equals MWB1 DECISION_SHA",
+   "mwb1_score.py": "661cc4159161... equals the pin in SMF1 criteria K3 and in lfl1_score.py line 24",
+   "sb1_curve_a2.py": "4b431be25cfd... equals SB1 AMENDMENT_A2 A2.10",
+   "sb1_curve.py": "2a8f29f9e7c8... equals GATE_SEAL.md",
+   "SEALED_V3_MW_DR4.json": "15b7e6ffb0a3... equals S3 README finding 3"
+  }
+ },
+ "doi_sets": {
+  "DR4REC1_v1_0": {
+   "doi": "10.5281/zenodo.24248715",
+   "concept": "10.5281/zenodo.24248714",
+   "evidence": "closure_2026_11_15/DR4REC1_gaia_dr4_predata_record/DR4REC1_gaia_dr4_predata_record_2026.zenodo.json lines 34-37; archive DR4REC1_gaia_dr4_predata_archive_2026.zip lists CFG553 (whole folder), S3_v3_mw_seals (whole folder), GD1_route_e_mw_dr4 (whole folder), deepseek_push/FALSIFIER_MATRIX.md, deepseek_push/DR4_AMENDMENT_12.md, DR4_MAP.md, DR4_DECISION_SHEET.md, OWNER_DECISION_2026-11-15b. Version 1.1 = 10.5281/zenodo.24517096 (closure_2026_11_24/DR4REC1_v1_1_fallback_note/publish_2026-11-24.out); whether v1.1 carries v1.0's archive was not checked."
+  },
+  "DR4OC1_v1_0": {
+   "doi": "10.5281/zenodo.24540577",
+   "evidence": "closure_2026_11_25/DR4OC1_outcome_complete_paper/publish_2026-11-25.out; archive DR4OC1_archive_2026.zip (53 files) lists CFG553 FROZEN_CRITERIA.md / PREDICTIONS.md / cfg553_predictions.json, the whole MWB1 folder (criteria, A1, README, script, self-tests, DR3 rehearsal, Lean), OWNER_DECISION_2026-11-24b. No SB1 file."
+  },
+  "DR4OC1_v1_1": {
+   "doi": "10.5281/zenodo.24640777",
+   "evidence": "closure_2026_11_28/DR4LP1_last_predata_items/publish_v1_1_2026-11-28.out; DR4OC1_v1_1_publish.py lines 18-33 (adds SB1 AMENDMENT_A2.md, OWNER_DECISION_2026-11-28_DR4_LAST_PREDATA_ITEMS.md, sb1_curve_a2.py, sb1_a2_check.py/.out, dr4lp1_name_stopped.py and self-tests); zenodo.json: 'carries version 1.0's two files unchanged'."
+  },
+  "DR4OC1_v1_2": {
+   "doi": "10.5281/zenodo.24641587",
+   "evidence": "closure_2026_11_28/LFL1_like_for_like_milky_way/publish_v1_2_2026-11-28.out; DR4OC1_v1_2_publish.py line 21 (OWNER_DECISION_2026-11-28b_DR4_LIKE_FOR_LIKE.md); LFL1_lane_manifest.json (12 LFL1 files incl. FROZEN_CRITERIA.md, RESULT.md, lfl1_score.py); zenodo.json: 'carries version 1.1's eleven files unchanged'."
+  },
+  "SBP1_v1_0": {
+   "doi": "10.5281/zenodo.24547878",
+   "evidence": "closure_2026_11_25/SBP1_seal_paper/publish_2026-11-25.out; SBP1_archive_2026.zip lists CFG553 (criteria, PREDICTIONS.md, json), SB1 FROZEN_CRITERIA.md / AMENDMENT_A1.md / GATE_SEAL.md / RESULT.md / sb1_curve.py / sb1_dr3.* / Lean, OWNER_DECISION_2026-11-24b and 2026-11-25."
+  },
+  "SBP1_v1_1": {
+   "doi": "10.5281/zenodo.24548133",
+   "evidence": "publish_v1_1_2026-11-25.out; SBP1_v1_1_archive_2026.zip adds SBP1_lcdm_inputs.json, SBP1_lcdm_predicted.py/.json/.out."
+  },
+  "SBP1_v1_2": {
+   "doi": "10.5281/zenodo.24548465",
+   "evidence": "publish_v1_2_2026-11-25.out; SBP1_v1_2_archive_2026.zip adds fig_curves_v1_2.png and fig_curves_v1_2_predicted.json."
+  }
+ },
+ "rows": [
+  {
+   "id": "MW1",
+   "map_id": "part of M6 (CFG553 P2 vector, RM-v reading)",
+   "what_is_predicted": {
+    "observable": "P2 V_c(R) as a vector. Decision 11-24b section 2: R = 5 to 27 kpc. MWB1 code (mwb1_score.py lines 80-90, 143-149) interpolates on the combined P2 + P5 grid (5-27 and 30, 40, 50, 60 kpc) and keeps every measured point inside 5-60 kpc. Two readings of the radial range; see open item O9.",
+    "canonical": "CFG553 RM-v curve, s free in the census band [0.895, 1.105] (5 tabulated values), model floor 2 % of V; V(20) band 193.94-204.82, V_c(R0) band 217.58-234.73 km/s",
+    "alt": "same construction; V(20) band 200.92-212.01, V_c(R0) band 222.86-240.03 km/s",
+    "rival": "CFG553 NFW (footing independent), M200 and c fitted to Ou+24 (Gaia DR3) and refitted at every baryon value; PD (phantom disc) chi^2 printed as information"
+   },
+   "kill_or_label_rule": "chi^2 with the analysis covariance (diagonal stat + each stated systematic as rank-1) + 2 % floor, minimised over s; consistent p >= 0.0455, excluded p < 0.0027; FRAMEWORK-SUPPORTED if form B consistent and NFW excluded; FRAMEWORK-EXCLUDED if form B excluded and NFW consistent; BOTH EXCLUDED if both excluded (counts as a framework fail, CFG553 section 4); NOT DIAGNOSTIC otherwise. Delta chi^2 named only if |Delta| >= 9. R0 robustness over {own, 8.122, 8.178, 8.275, 8.34}. Across analyses: common label else NOT DIAGNOSTIC (analysis dependent).",
+   "rule_source": "campaign_fresh_gravity/CFG553_sealed_gaia_dr4_predictions/FROZEN_CRITERIA.md section 4; closure_2026_11_24/MWB1_milky_way_dr4_scorer/FROZEN_CRITERIA.md section 2; prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-24b_DR4_MILKY_WAY_SEAL.md sections 2-4",
+   "theory_it_belongs_to": "form B (adopted 2026-11-09), in-plane reading = CFG553 RM-v (decision 11-24b section 2). Rule 6 (adopted 2026-11-29) leaves it as frozen: closure_2026_11_29/OWNER_DECISION_2026-11-29_RULE_6_THIRD_CAUSTIC.md line 63; RSC1 RESULT.md lines 46-47 ('the sealed Milky Way curve lie[s] inside R_3').",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-24b_DR4_MILKY_WAY_SEAL.md (reverses Q9 (a) of 11-15b for these rows)",
+     "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-25_DR4_SELF_BUILT_CURVE.md (adds SB1)"
+    ]
+   },
+   "registered_where": {
+    "files": [
+     {
+      "path": "campaign_fresh_gravity/CFG553_sealed_gaia_dr4_predictions/FROZEN_CRITERIA.md",
+      "first_commit": "43fb646121",
+      "date": "2026-10-10"
+     },
+     {
+      "path": "campaign_fresh_gravity/CFG553_sealed_gaia_dr4_predictions/cfg553_predictions.json",
+      "first_commit": "8fb1f2c622",
+      "date": "2026-10-10"
+     },
+     {
+      "path": "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-24b_DR4_MILKY_WAY_SEAL.md",
+      "first_commit": "8c5637703b",
+      "date": "2026-11-24"
+     },
+     {
+      "path": "closure_2026_11_24/MWB1_milky_way_dr4_scorer/FROZEN_CRITERIA.md",
+      "first_commit": "4126da29dc",
+      "date": "2026-11-24"
+     },
+     {
+      "path": "closure_2026_11_24/MWB1_milky_way_dr4_scorer/AMENDMENT_A1.md",
+      "first_commit": "71ecf67a7b",
+      "date": "2026-11-24"
+     }
+    ],
+    "dois": [
+     "DR4REC1_v1_0 (CFG553 only)",
+     "DR4OC1_v1_0 (+ carried in v1.1, v1.2)",
+     "SBP1_v1_0",
+     "SBP1_v1_1",
+     "SBP1_v1_2"
+    ]
+   },
+   "scorer": {
+    "script": "closure_2026_11_24/MWB1_milky_way_dr4_scorer/mwb1_score.py",
+    "command": "python3 -B mwb1_score.py --score A.json B.json ... (MWB1 README.md last paragraph); for SB1: mwb1_score.py --score <OUT>/sb1_dr4_mwb1.json (SMF1 RESULT.md 'On release day')",
+    "input": "one measurement JSON per qualifying DR4 analysis (schema in the script docstring lines 13-18; gaia_release must be 'DR4' or it is REFUSED, line 369)",
+    "output": "stdout only (labels per analysis per footing, then COMMON); --score writes no file (lines 363-372), so the session must capture stdout"
+   },
+   "needs": "Either (i) a qualifying published DR4 analysis (decision 11-24b section 4: DR4 astrometry, sealed observable with stat error and own systematics, arXiv or refereed between 2026-12-02 and 2027-12-31) encoded in MWB1's schema; or (ii) SB1: SPM1's sb1_pm_dr4.csv (GO SPM1 on record), then sb1_curve_a2.py -> sb1_dr4.json, then SMF1 -> sb1_dr4_mwb1.json. No further owner approval is named for the offline steps.",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "CFG553 section 4 vector rule and MWB1 criteria section 2, sealed JSON hash-gated"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "mwb1_score.py --score, command in MWB1 README and SMF1 RESULT"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "for the SB1 path: SPM1's frozen word is 'NOT READY: T2' and SMF1's 'NOT READY: twin 1', with no owner ruling found on whether those words gate the run (GO SPM1 was given 31 min after the SPM1 RESULT commit); the radial-range reading (O9) and the P5 dipole question (O4) are open. For the published path: nothing pending but the data."
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "MWB1 DR3 rehearsal (mwb1_dr3_rehearsal.out): Ou+24 chi^2 RM-v 8.3 / 7.9, NFW 6.6 of 37, NOT DIAGNOSTIC; Eilers+19 8.6 / 8.8, NFW 7.2 of 38, NOT DIAGNOSTIC. Self-test C4: an NFW-truth curve with 1 % errors gives dchi2 -27.8 / -48.6. SMF1 DR3 labels on SB1's DR3 curve: every P2 row NOT DIAGNOSTIC. SB1 AMENDMENT_A2 A2.8: 'With these errors SB1 on DR4 is likely to read NOT DIAGNOSTIC as well, for and against, unless DR4 moves the curve.'"
+    }
+   },
+   "what_each_outcome_would_be_called": "FRAMEWORK-SUPPORTED vs the NFW fitted to DR3 (never 'confirmed', never 'LambdaCDM excluded'); FRAMEWORK-EXCLUDED; BOTH EXCLUDED (a framework fail); NOT DIAGNOSTIC; NOT DIAGNOSTIC (R0 dependent); NOT DIAGNOSTIC (analysis dependent). SB1-only at window close: label + 'self-built only; not independent of the theory's author' (decision 11-25 section 2).",
+   "like_for_like_note": "Rival = NFW with 2 parameters (M200, c) fitted to Ou+24 DR3 and refitted at every baryon value; form B has 0 parameters fitted to any rotation curve (s is a census-band nuisance shared by every model). Fitted halo at central baryons: M200 5.71e11, c 18.3, 1.8 / 3.6 / 4.0 sigma below the cited MW masses; form B's M(<200 kpc) 1.37 / 1.51e12 is 1.0-2.1 sigma above them (LFL1 FROZEN_CRITERIA.md section 0; decision 11-28b section 0). Prediction against prediction is LFL1 (MW21): DR3 Ou+24 form B 8.29 / 7.91, predicted halo best 7.89, fitted NFW 6.62.",
+   "task": {
+    "action": "Score every qualifying DR4 curve through mwb1_score.py --score, per footing, capturing stdout; for SB1 after SMF1 builds its file; print beside each label LFL1's label (MW21) and K4's values (MW15).",
+    "who": "release-day session after the SPM1 fetch for SB1; a later lane for each published analysis (with the recorded arXiv search of decision 11-24b section 4)",
+    "done_when": "a result file holds each analysis's per-footing label lines verbatim, the COMMON line, and states which analyses qualified and why; final row label only when the window closes 2027-12-31"
+   }
+  },
+  {
+   "id": "MW2",
+   "map_id": "part of M6",
+   "what_is_predicted": {
+    "observable": "P2_Vc_R0 scalar (V_c at R0 = 8.122 kpc model frame)",
+    "canonical": "RM-v band 217.58-234.73 km/s",
+    "alt": "222.86-240.03 km/s",
+    "rival": "NFW 233.91-234.62 km/s"
+   },
+   "kill_or_label_rule": "scalar band-distance rule: d = 0 inside band else distance to nearest edge in sigma_m; SUPPORTED d_F <= 2 and d_R >= 3; EXCLUDED d_F >= 3 and d_R <= 2; BOTH EXCLUDED both >= 3; NOT DIAGNOSTIC otherwise; R0 robustness; common label across analyses.",
+   "rule_source": "CFG553 FROZEN_CRITERIA.md section 4; MWB1 FROZEN_CRITERIA.md section 2; mwb1_score.py lines 168-170, 184-193",
+   "theory_it_belongs_to": "form B (RM-v)",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-24b_DR4_MILKY_WAY_SEAL.md section 2",
+     "OWNER_DECISION_2026-11-25_DR4_SELF_BUILT_CURVE.md section 1"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW1",
+    "dois": "as MW1"
+   },
+   "scorer": {
+    "script": "mwb1_score.py (derived from the curve by interpolation, or a published scalar)",
+    "command": "as MW1",
+    "input": "as MW1",
+    "output": "stdout"
+   },
+   "needs": "as MW1",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "CFG553 section 4 scalar rule"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "MWB1"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "as MW1 (SPM1 / SMF1 readiness words unruled for the SB1 path)"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "MWB1 DR3 rehearsal Ou+24 232.9 +- 9.9 NOT DIAGNOSTIC (both footings); decision 11-24b section 5 does not list V_c(R0) among the separable rows; LFL1 RESULT section 2: scalar rows at R0 read LEVEL on DR3"
+    }
+   },
+   "what_each_outcome_would_be_called": "as MW1 scalar labels",
+   "like_for_like_note": "LFL1 scalar row at R0 (MW22): predicted halo band 228.7-251.2 km/s (LFL1 RESULT section 4).",
+   "task": {
+    "action": "as MW1",
+    "who": "as MW1",
+    "done_when": "as MW1"
+   }
+  },
+  {
+   "id": "MW3",
+   "map_id": "part of M6",
+   "what_is_predicted": {
+    "observable": "P2_V20 scalar, V_c(20 kpc)",
+    "canonical": "RM-v band 193.94-204.82 km/s (central 199.5)",
+    "alt": "200.92-212.01 (central 206.6)",
+    "rival": "NFW 207.22-207.33"
+   },
+   "kill_or_label_rule": "scalar band-distance rule as MW2",
+   "rule_source": "as MW2",
+   "theory_it_belongs_to": "form B (RM-v)",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-24b section 2",
+     "OWNER_DECISION_2026-11-25 section 1"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW1",
+    "dois": "as MW1"
+   },
+   "scorer": {
+    "script": "mwb1_score.py",
+    "command": "as MW1",
+    "input": "as MW1",
+    "output": "stdout"
+   },
+   "needs": "as MW1",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "CFG553 section 4"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "MWB1"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "as MW1"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "decision 11-24b section 5: separable from the NFW only at a measurement error of about 2.6 km/s (canonical); DR3 rehearsal 203.5 +- 8.82 NOT DIAGNOSTIC on both footings"
+    }
+   },
+   "what_each_outcome_would_be_called": "as MW1 scalar labels",
+   "like_for_like_note": "LFL1 scalar row at 20 kpc (MW22): predicted halo band 198.6-219.1.",
+   "task": {
+    "action": "as MW1",
+    "who": "as MW1",
+    "done_when": "as MW1"
+   }
+  },
+  {
+   "id": "MW4",
+   "map_id": "part of M6",
+   "what_is_predicted": {
+    "observable": "P2_slope_15_22, dlnV/dlnR over 15-22 kpc (CFG532 weighted log-log estimator)",
+    "canonical": "RM-v band -0.1724..-0.1494 (central -0.162)",
+    "alt": "-0.1595..-0.1375 (central -0.149)",
+    "rival": "NFW -0.1761..-0.1634"
+   },
+   "kill_or_label_rule": "scalar band-distance rule as MW2",
+   "rule_source": "as MW2; slope estimator mwb1_score.py lines 120-129",
+   "theory_it_belongs_to": "form B (RM-v)",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-24b section 2",
+     "OWNER_DECISION_2026-11-25 section 1"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW1",
+    "dois": "as MW1"
+   },
+   "scorer": {
+    "script": "mwb1_score.py",
+    "command": "as MW1",
+    "input": "as MW1",
+    "output": "stdout"
+   },
+   "needs": "as MW1",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "CFG553 section 4"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "MWB1"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "as MW1"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "CFG553 README: 'Slopes vs NFW need sigma <= 0.009 for RM-v (not realistic)'; DR3 rehearsal Ou+24 -0.3244 +- 0.0768 NOT DIAGNOSTIC"
+    }
+   },
+   "what_each_outcome_would_be_called": "as MW1 scalar labels",
+   "like_for_like_note": "LFL1 scores no slope row (LFL1 FROZEN_CRITERIA.md section 3).",
+   "task": {
+    "action": "as MW1",
+    "who": "as MW1",
+    "done_when": "as MW1"
+   }
+  },
+  {
+   "id": "MW5",
+   "map_id": "part of M6",
+   "what_is_predicted": {
+    "observable": "P2_slope_15_27.5 over 15-27.5 kpc",
+    "canonical": "RM-v band -0.1573..-0.1374 (central -0.148)",
+    "alt": "-0.1454..-0.1264 (central -0.136)",
+    "rival": "NFW -0.1823..-0.1629 (central -0.174)"
+   },
+   "kill_or_label_rule": "scalar band-distance rule as MW2",
+   "rule_source": "as MW2",
+   "theory_it_belongs_to": "form B (RM-v)",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-24b sections 2 and 5",
+     "OWNER_DECISION_2026-11-25 section 1"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW1",
+    "dois": "as MW1"
+   },
+   "scorer": {
+    "script": "mwb1_score.py",
+    "command": "as MW1",
+    "input": "as MW1",
+    "output": "stdout"
+   },
+   "needs": "as MW1",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "CFG553 section 4"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "MWB1"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "as MW1"
+    },
+    "d_can_discriminate": {
+     "value": true,
+     "note": "against form B, stated by the record: decision 11-24b section 5 'The outer slope is form B's weak row ... expected to read against form B' (CFG532 on Ou+24 with Jiao+23: Z -3.63 / -3.90); CFG553 README: 'If DR4 holds that slope with sigma <= 0.04, P2's slope verdict is BOTH EXCLUDED (a framework fail; the fitted NFW fails too)'. But under MWB1's encoding the DR3 rehearsal reads NOT DIAGNOSTIC (-0.3251 +- 0.0737, 2.3 sigma from the canonical band; MWB1 README 'Read this with care'); SB1 DR3 slope -0.354 +- 0.162 (SB1 RESULT). Can discriminate only if the DR4 analysis's error is near CFG532's +- 0.045 or smaller."
+    }
+   },
+   "what_each_outcome_would_be_called": "as MW1 scalar labels; BOTH EXCLUDED counts as a framework fail (CFG553 section 4)",
+   "like_for_like_note": "no LFL1 slope row.",
+   "task": {
+    "action": "as MW1; state CFG532's convention number and MWB1's number separately (A2.8 says they differ)",
+    "who": "as MW1",
+    "done_when": "as MW1"
+   }
+  },
+  {
+   "id": "MW6",
+   "map_id": "part of M6",
+   "what_is_predicted": {
+    "observable": "P5_V30, V_c(30 kpc)",
+    "canonical": "RM-v band 184.67-193.84 (central 189.4)",
+    "alt": "192.06-201.49 (central 196.9)",
+    "rival": "NFW 191.69-194.03 (central 192.7)"
+   },
+   "kill_or_label_rule": "scalar band-distance rule as MW2; from a curve that reaches 30 kpc or a published scalar",
+   "rule_source": "CFG553 section 4; MWB1 criteria section 2; decision 11-24b section 2 (P5)",
+   "theory_it_belongs_to": "form B (RM-v)",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-24b section 2"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW1",
+    "dois": "as MW1"
+   },
+   "scorer": {
+    "script": "mwb1_score.py",
+    "command": "as MW1",
+    "input": "a published DR4 analysis reaching 30 kpc; SB1 never feeds P5 (decision 11-25 section 1; A2.8 drops bins beyond 27.5 kpc)",
+    "output": "stdout"
+   },
+   "needs": "a qualifying published DR4 halo-tracer analysis (none on release day, DR4LIT1). No self-built analysis may be added for P5 after 2026-12-02 (decision 11-25 section 1).",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "CFG553 section 4"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "MWB1 --score"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "MWB1 README open owner question: the external-field dipole (up to about 3 % at 60 kpc for one-direction measurements, MWB1 AMENDMENT_A1) and whether it widens the P5 floor; unanswered (no decision file found mentions it)"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "CFG553 README names V_c(60) and the 30-60 kpc mean as the halo-tracer discriminators, not V30; no rehearsal reaches 30 kpc"
+    }
+   },
+   "what_each_outcome_would_be_called": "as MW1 scalar labels",
+   "like_for_like_note": "LFL1 30 kpc row: predicted halo band 184.8-206.0, contains all but 0.1 km/s of form B canonical (LFL1 RESULT section 4).",
+   "task": {
+    "action": "score when a qualifying published analysis appears; state the dipole beside any one-direction P5 label unless the owner rules otherwise",
+    "who": "later lane when a published analysis appears",
+    "done_when": "label per footing per analysis plus COMMON, with the dipole note"
+   }
+  },
+  {
+   "id": "MW7",
+   "map_id": "part of M6",
+   "what_is_predicted": {
+    "observable": "P5_V40",
+    "canonical": "RM-v 179.43-188.01 (central 183.8)",
+    "alt": "187.00-195.86 (central 191.6)",
+    "rival": "NFW 180.15-184.48 (central 182.0)"
+   },
+   "kill_or_label_rule": "as MW6",
+   "rule_source": "as MW6",
+   "theory_it_belongs_to": "form B (RM-v)",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-24b section 2"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW1",
+    "dois": "as MW1"
+   },
+   "scorer": {
+    "script": "mwb1_score.py",
+    "command": "as MW1",
+    "input": "as MW6",
+    "output": "stdout"
+   },
+   "needs": "as MW6",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "CFG553 section 4"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "MWB1"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "dipole question as MW6"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "no separate precision quoted for V40 in CFG553 README; LFL1 RESULT section 4: the fitted NFW band lies below form B alt's from 40 kpc outward (a preference over the fitted halo only)"
+    }
+   },
+   "what_each_outcome_would_be_called": "as MW1 scalar labels",
+   "like_for_like_note": "LFL1 40 kpc: predicted halo 176.1-198.3 contains both form B bands.",
+   "task": {
+    "action": "as MW6",
+    "who": "as MW6",
+    "done_when": "as MW6"
+   }
+  },
+  {
+   "id": "MW8",
+   "map_id": "part of M6",
+   "what_is_predicted": {
+    "observable": "P5_V50",
+    "canonical": "RM-v 176.13-184.45 (central 180.4)",
+    "alt": "183.79-192.41 (central 188.2)",
+    "rival": "NFW 171.04-176.87 (central 173.5)"
+   },
+   "kill_or_label_rule": "as MW6",
+   "rule_source": "as MW6",
+   "theory_it_belongs_to": "form B (RM-v)",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-24b section 2"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW1",
+    "dois": "as MW1"
+   },
+   "scorer": {
+    "script": "mwb1_score.py",
+    "command": "as MW1",
+    "input": "as MW6",
+    "output": "stdout"
+   },
+   "needs": "as MW6",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "CFG553 section 4"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "MWB1"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "dipole question as MW6"
+    },
+    "d_can_discriminate": {
+     "value": true,
+     "note": "vs the fitted NFW only: LFL1 RESULT section 4, 'The fitted NFW's band lies below form B alt's from 40 kpc outward and below form B canonical's at 60 kpc'; no separate precision for V50 quoted. Against the predicted halo it cannot (MW22)."
+    }
+   },
+   "what_each_outcome_would_be_called": "as MW1 scalar labels",
+   "like_for_like_note": "LFL1 50 kpc: predicted halo 169.7-192.6 contains both form B bands; a FRAMEWORK-SUPPORTED here 'would be a preference over the fitted halo only' (LFL1 RESULT section 4).",
+   "task": {
+    "action": "as MW6",
+    "who": "as MW6",
+    "done_when": "as MW6"
+   }
+  },
+  {
+   "id": "MW9",
+   "map_id": "part of M6",
+   "what_is_predicted": {
+    "observable": "P5_V60, V_c(60 kpc)",
+    "canonical": "RM-v 173.90-182.07 (central 178.1)",
+    "alt": "181.62-190.09 (central 186.0)",
+    "rival": "NFW 163.57-170.53 (central 166.5)"
+   },
+   "kill_or_label_rule": "as MW6",
+   "rule_source": "as MW6",
+   "theory_it_belongs_to": "form B (RM-v)",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-24b sections 2 and 5"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW1",
+    "dois": "as MW1"
+   },
+   "scorer": {
+    "script": "mwb1_score.py",
+    "command": "as MW1",
+    "input": "as MW6",
+    "output": "stdout"
+   },
+   "needs": "as MW6",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "CFG553 section 4"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "MWB1"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "the dipole is largest here: dV/V -3.44 % to +3.33 % canonical, -3.17 / +3.07 % alt for one-direction measurements (MWB1 AMENDMENT_A1, README); owner question unanswered"
+    },
+    "d_can_discriminate": {
+     "value": true,
+     "note": "vs the fitted NFW: decision 11-24b section 5 'V_c(60 kpc) about 2.5 km/s (RM-v 178.1 vs NFW 166.5)'; CFG553 README sigma_req 2.0-2.5 (canonical), 4.6-5.2 (alt). Not vs the predicted halo (MW22)."
+    }
+   },
+   "what_each_outcome_would_be_called": "as MW1 scalar labels",
+   "like_for_like_note": "LFL1 60 kpc: predicted halo 164.4-187.9 contains form B canonical's band and all but the top 2.2 km/s of alt's (LFL1 RESULT section 4).",
+   "task": {
+    "action": "as MW6",
+    "who": "as MW6",
+    "done_when": "as MW6"
+   }
+  },
+  {
+   "id": "MW10",
+   "map_id": "part of M6",
+   "what_is_predicted": {
+    "observable": "P5_mean_30_60 (published scalar; MWB1 does not derive it from a curve, mwb1_score.py line 168 lists V30-V60 only)",
+    "canonical": "RM-v 178.19-186.70 (central 182.6)",
+    "alt": "185.79-194.59 (central 190.3)",
+    "rival": "NFW 176.16-181.12 (central 178.3)"
+   },
+   "kill_or_label_rule": "as MW6 (scalar rule)",
+   "rule_source": "as MW6",
+   "theory_it_belongs_to": "form B (RM-v)",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-24b section 2"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW1",
+    "dois": "as MW1"
+   },
+   "scorer": {
+    "script": "mwb1_score.py (only if an analysis publishes the mean as a scalar)",
+    "command": "as MW1",
+    "input": "as MW6",
+    "output": "stdout"
+   },
+   "needs": "a published DR4 analysis giving the 30-60 kpc mean as a scalar",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "CFG553 section 4"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "scalar path only"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "dipole question as MW6"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "CFG553 README: canonical 'NOT SEPARABLE (RM-phi) or 0.5 km/s (RM-v)'; alt sigma_req 1.6-3.1 km/s"
+    }
+   },
+   "what_each_outcome_would_be_called": "as MW1 scalar labels",
+   "like_for_like_note": "LFL1 has no mean row.",
+   "task": {
+    "action": "as MW6",
+    "who": "as MW6",
+    "done_when": "as MW6"
+   }
+  },
+  {
+   "id": "MW11",
+   "map_id": "part of M6 (P1 scalar)",
+   "what_is_predicted": {
+    "observable": "P1_Kz11_R0, K_z(R0, 1.1 kpc)/2 pi G [Msun/pc^2]; kill-only bracket",
+    "canonical": "bracket = union of RM-v 68.25-79.87, RM-phi 64.78-75.79, PD 84.59-95.47",
+    "alt": "RM-v 69.66-81.41, RM-phi 66.06-77.18, PD 89.18-100.33",
+    "rival": "none in the kill-only rule (NFW 72.70-79.83 printed in CFG553)"
+   },
+   "kill_or_label_rule": "EXCLUDED (vertical) if d >= 3 from every member band; else NO VERDICT FOR FORM B; never SUPPORTED. Same rule for P1_nuz2_R0 if published.",
+   "rule_source": "decision 11-24b section 2; MWB1 FROZEN_CRITERIA.md section 2; mwb1_score.py lines 115-117, 196-201",
+   "theory_it_belongs_to": "form B, kill-only (form B's open item 1: the cold component has no definite shape around a disc)",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-24b section 2"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW1",
+    "dois": "as MW1"
+   },
+   "scorer": {
+    "script": "mwb1_score.py (scalars path)",
+    "command": "as MW1",
+    "input": "published DR4 K_z analysis as scalar 'P1_Kz11_R0'",
+    "output": "stdout"
+   },
+   "needs": "a qualifying published DR4 vertical Jeans / K_z analysis (none on release day, DR4LIT1 3(b)); no self-built vertical analysis allowed (decision 11-25 section 1)",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "bracket rule in decision 11-24b and MWB1 criteria"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "scalar path; self-test C6 passes"
+    },
+    "c_no_owner_item_in_way": {
+     "value": true,
+     "note": "none found; tracer robustness of CFG553 section 4 is not coded (O6)"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "only a kill is possible; MWB1 DR3 rehearsal with K_z 66.4 +- 2.2 (CFG516's value): NO VERDICT FOR FORM B (inside RM-phi's band); decision 11-24b section 5: K_z NOT SEPARABLE between RM-v and the NFW"
+    }
+   },
+   "what_each_outcome_would_be_called": "EXCLUDED (vertical) or NO VERDICT FOR FORM B; 'A vertical row is never read as support for form B'",
+   "like_for_like_note": "not a halo comparison",
+   "task": {
+    "action": "score when a qualifying published DR4 K_z analysis appears",
+    "who": "later lane",
+    "done_when": "per footing kill-only label, d to the bracket printed"
+   }
+  },
+  {
+   "id": "MW12",
+   "map_id": "part of M6 (P1 vector)",
+   "what_is_predicted": {
+    "observable": "P1 K_z(R, |z|)/2 pi G on CFG553's 36-cell grid (P1_R x P1_z), kill-only",
+    "canonical": "per-cell values in cfg553_predictions.json for RM-v, RM-phi, PD",
+    "alt": "same",
+    "rival": "none in the kill-only rule"
+   },
+   "kill_or_label_rule": "EXCLUDED (vertical) if all three readings are excluded (p < 0.0027) with the 5 % K_z floor; else NO VERDICT FOR FORM B",
+   "rule_source": "decision 11-24b section 2; MWB1 FROZEN_CRITERIA.md sections 1-2",
+   "theory_it_belongs_to": "form B, kill-only",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-24b section 2"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW1",
+    "dois": "as MW1"
+   },
+   "scorer": {
+    "script": "no code path: mwb1_score.py scores only an in-plane 'curve' and vertical scalars (lines 143-201); there is no vertical-vector branch although the criteria name one. Decision 11-24b section 6: if MWB1 is not finished, rows are 'scored by hand from CFG553's section 4 and its sealed JSON, and the lead says so'.",
+    "command": "none written",
+    "input": "a published DR4 K_z grid",
+    "output": "none"
+   },
+   "needs": "a qualifying published DR4 K_z(R, z) map; then by-hand scoring (or new code, which after the data must be labelled as such)",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "rule frozen in decision 11-24b and MWB1 criteria"
+    },
+    "b_scorer_with_command": {
+     "value": false,
+     "note": "no vertical-vector code in mwb1_score.py"
+    },
+    "c_no_owner_item_in_way": {
+     "value": true,
+     "note": "none found"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "kill-only; CFG553 README: the grid separates PD from the round rule even at 40-80 % per-point error, but form B's bracket contains both, so only an all-three exclusion fires"
+    }
+   },
+   "what_each_outcome_would_be_called": "EXCLUDED (vertical) / NO VERDICT FOR FORM B",
+   "like_for_like_note": "not a halo comparison",
+   "task": {
+    "action": "when a published grid appears, score by hand per CFG553 section 4 and say so",
+    "who": "later lane",
+    "done_when": "label per footing with chi^2 and p of each of the three readings"
+   }
+  },
+  {
+   "id": "MW13",
+   "map_id": "part of M6 (P3); overlaps M3 and M5 observables",
+   "what_is_predicted": {
+    "observable": "P3 local dark density (GeV/cm^3 and Msun/pc^3), Sigma(|z|<1.1) true and dark columns, rho_tot(R0, 0) Oort limit; kill-only",
+    "canonical": "bracket bands, e.g. rho_dark RM-v 0.310-0.335, RM-phi 0.246-0.263, PD 1.984-2.042 GeV/cm^3; Sigma11_true RM-v 68.4-78.8, RM-phi 64.7-74.7, PD 86.1-96.0; rho_tot_mid RM-v 0.109-0.123, RM-phi 0.107-0.121, PD 0.154-0.166",
+    "alt": "rho_dark RM-v 0.345-0.373, RM-phi 0.277-0.297, PD 2.316-2.370; Sigma11_true RM-v 70.4-81.0, RM-phi 66.5-76.7, PD 91.4-101.7; rho_tot_mid RM-v 0.109-0.124, RM-phi 0.108-0.122, PD 0.163-0.175",
+    "rival": "none in the kill-only rule"
+   },
+   "kill_or_label_rule": "as MW11 (scalar bracket)",
+   "rule_source": "as MW11",
+   "theory_it_belongs_to": "form B, kill-only",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-24b section 2"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW1",
+    "dois": "as MW1"
+   },
+   "scorer": {
+    "script": "mwb1_score.py scalars path (names P3_rho_dark_GeV_cm3, P3_rho_dark_Msun_pc3, P3_Sigma11_true, P3_Sigma11_dark, P3_rho_tot_mid)",
+    "command": "as MW1",
+    "input": "published DR4 vertical analysis",
+    "output": "stdout"
+   },
+   "needs": "a qualifying published DR4 local-density / column analysis; K_z convention must match (CFG553 section 5)",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "bracket rule"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "scalar path"
+    },
+    "c_no_owner_item_in_way": {
+     "value": true,
+     "note": "none found"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "kill-only; decision 11-24b section 5: local dark density and Oort limit NOT SEPARABLE between RM-v and the NFW; bracket members (canonical rho_dark) RM 0.246-0.335 and PD 1.98-2.04 GeV/cm^3"
+    }
+   },
+   "what_each_outcome_would_be_called": "EXCLUDED (vertical) / NO VERDICT FOR FORM B",
+   "like_for_like_note": "not a halo comparison",
+   "task": {
+    "action": "as MW11",
+    "who": "later lane",
+    "done_when": "as MW11"
+   }
+  },
+  {
+   "id": "MW14",
+   "map_id": "part of M6 (P4)",
+   "what_is_predicted": {
+    "observable": "P4 sigma_z: scalar P4_sigz_thin_R0 (thin tracer h 0.30 kpc) and the sigma_z(R) vector per tracer; kill-only; tracer-model conditional",
+    "canonical": "sigz_thin_R0 bracket RM-v 16.21-17.43, RM-phi 15.97-17.17, PD 18.77-19.74 km/s",
+    "alt": "RM-v 16.31-17.53, RM-phi 16.06-17.26, PD 19.27-20.23",
+    "rival": "none in the kill-only rule"
+   },
+   "kill_or_label_rule": "scalar as MW11; vector as MW12 with 5 % floor",
+   "rule_source": "decision 11-24b section 2; CFG553 FROZEN_CRITERIA.md sections 4-5",
+   "theory_it_belongs_to": "form B, kill-only",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-24b section 2"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW1",
+    "dois": "as MW1"
+   },
+   "scorer": {
+    "script": "scalar: mwb1_score.py; vector: no code path (as MW12)",
+    "command": "as MW1 for the scalar",
+    "input": "published DR4 sigma_z analysis",
+    "output": "stdout"
+   },
+   "needs": "a qualifying published DR4 analysis with a tracer whose h matches (CFG553 README: a tracer with h off by > 15 % is conditional)",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "bracket rule"
+    },
+    "b_scorer_with_command": {
+     "value": false,
+     "note": "scalar yes, vector no"
+    },
+    "c_no_owner_item_in_way": {
+     "value": true,
+     "note": "none found"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "kill-only; decision 11-24b section 5: sigma_z NOT SEPARABLE between RM-v and the NFW"
+    }
+   },
+   "what_each_outcome_would_be_called": "EXCLUDED (vertical) / NO VERDICT FOR FORM B",
+   "like_for_like_note": "not a halo comparison",
+   "task": {
+    "action": "as MW11 (scalar) / MW12 (vector, by hand)",
+    "who": "later lane",
+    "done_when": "as MW11"
+   }
+  },
+  {
+   "id": "MW15",
+   "map_id": "new (registered 2026-11-25)",
+   "what_is_predicted": {
+    "observable": "SB1: the record's self-built DR4 circular-velocity curve (Ou+24 method, APOGEE DR17 RGB with Ou+24's own spectrophotometric parallaxes, Gaia DR4 proper motions) entered as one qualifying analysis for row P2 only (MW1-MW5)",
+    "canonical": "no prediction of its own; feeds MW1-MW5",
+    "alt": "same",
+    "rival": "n/a"
+   },
+   "kill_or_label_rule": "Counts only after the DR3 gate PASS (done). Scored like any published analysis by CFG553 sections 4-5 through MWB1; enters the common-label rule; where it differs from a published analysis the row reads NOT DIAGNOSTIC (analysis dependent); never overrules a published analysis; every output reported. K4 (A2.5): median |pm_DR4 - pm_DR3| < 0.1 mas/yr in each component, a failure stops the run while the transport is checked and 'can never be the reason SB1 does not count'. No match-fraction threshold (A2.6).",
+   "rule_source": "OWNER_DECISION_2026-11-25 sections 1-4; SB1 FROZEN_CRITERIA.md sections 4-7; AMENDMENT_A1.md; AMENDMENT_A2.md A2.1-A2.10",
+   "theory_it_belongs_to": "form B (through MW1-MW5); method is Ou+24's",
+   "status_today": {
+    "status": "IN FORCE (scored)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-25_DR4_SELF_BUILT_CURVE.md",
+     "OWNER_DECISION_2026-11-28_DR4_LAST_PREDATA_ITEMS.md (adopts A2)"
+    ]
+   },
+   "registered_where": {
+    "files": [
+     {
+      "path": "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-25_DR4_SELF_BUILT_CURVE.md",
+      "first_commit": "db5e9c5bc8",
+      "date": "2026-11-25"
+     },
+     {
+      "path": "closure_2026_11_25/SB1_self_built_dr4_curve/FROZEN_CRITERIA.md",
+      "first_commit": "76de9a3cd8",
+      "date": "2026-11-25"
+     },
+     {
+      "path": "closure_2026_11_25/SB1_self_built_dr4_curve/AMENDMENT_A1.md",
+      "first_commit": "3004ed1287",
+      "date": "2026-11-25"
+     },
+     {
+      "path": "closure_2026_11_25/SB1_self_built_dr4_curve/GATE_SEAL.md",
+      "first_commit": "83fca56e6f",
+      "date": "2026-11-25"
+     },
+     {
+      "path": "closure_2026_11_25/SB1_self_built_dr4_curve/AMENDMENT_A2.md",
+      "first_commit": "340c642e9d",
+      "date": "2026-11-28"
+     },
+     {
+      "path": "closure_2026_11_25/SB1_self_built_dr4_curve/sb1_curve_a2.py",
+      "first_commit": "d6be873447",
+      "date": "2026-11-28"
+     }
+    ],
+    "dois": [
+     "SBP1_v1_0, SBP1_v1_1, SBP1_v1_2 (decision 11-25, criteria, A1, gate, sb1_curve.py)",
+     "DR4OC1_v1_1 (+ carried in v1.2): AMENDMENT_A2.md, sb1_curve_a2.py, decision 11-28"
+    ]
+   },
+   "scorer": {
+    "script": "closure_2026_11_25/SB1_self_built_dr4_curve/sb1_curve_a2.py (sha256 4b431be2...), then SMF1, then MWB1 / LFL1",
+    "command": "python3 -B closure_2026_11_25/SB1_self_built_dr4_curve/sb1_curve_a2.py --catalog OU --run dr4 --pm OUT/sb1_pm_dr4.csv (SPM1 README step 5)",
+    "input": "Ou+24's FITS (outside the repo, sha256 02c932028149e5d4... per SPM1 README) and SPM1's sb1_pm_dr4.csv",
+    "output": "sb1_dr4.out / sb1_dr4.json written next to the script in the SB1 folder"
+   },
+   "needs": "SPM1's DR4 proper-motion file (GO SPM1 on record 2026-12-01; fetch retrying, no data yet); K4 exit 0 (or transport checked per A2.5); then SMF1 and MWB1 / LFL1 (offline, no further GO named)",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "decision 11-25, SB1 criteria, A1, A2 all committed before DR4"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "SPM1 README steps 4-7 and SMF1 RESULT give every command"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "SPM1 'NOT READY: T2' and SMF1 'NOT READY: twin 1' stand as frozen words with no owner ruling found on whether they gate; DR4 table/column names were PROVISIONAL (A2 sources note) until G1 saves the data model"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "SMF1 K3 on SB1's DR3 curve: every P2 row NOT DIAGNOSTIC on both footings; LFL1 vector LEVEL; A2.8: likely NOT DIAGNOSTIC on DR4 'unless DR4 moves the curve'"
+    }
+   },
+   "what_each_outcome_would_be_called": "MW1-MW5 labels; if SB1 is the only qualifying analysis when the window closes: the label plus 'self-built only; not independent of the theory's author'. Gate words (done): GATE PASS / FAIL. K4: PASS (exit 0) / 'K4 FAIL: check the transport' (exit 3).",
+   "like_for_like_note": "as MW1 and MW21",
+   "task": {
+    "action": "when SPM1 returns: check K4, copy spm1_dr4_report.* into SPM1's folder, run sb1_curve_a2.py --run dr4, record A2.6 counts and K4 values beside every output",
+    "who": "release-day session after the fetch",
+    "done_when": "sb1_dr4.out/.json exist, hashed, and every SB1 output is reported whatever it says"
+   }
+  },
+  {
+   "id": "MW16",
+   "map_id": "new",
+   "what_is_predicted": {
+    "observable": "SB1 DR3 validation gate (prerequisite, not a prediction)",
+    "canonical": "n/a",
+    "alt": "n/a",
+    "rival": "n/a"
+   },
+   "kill_or_label_rule": "PASS = chi^2/N <= 1.5, no bin beyond 3 sigma, >= 33 of 37 radii, 15-27.5 slope within 1 sigma of Ou+24's; FAIL: SB1 does not count, no retune",
+   "rule_source": "SB1 FROZEN_CRITERIA.md section 4; decision 11-25 section 4",
+   "theory_it_belongs_to": "none (method validation)",
+   "status_today": {
+    "status": "DONE: GATE PASS (pre-data)",
+    "decision_files": [
+     "closure_2026_11_25/SB1_self_built_dr4_curve/RESULT.md; GATE_SEAL.md written 2026-11-26T02:47:37Z"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW15",
+    "dois": "SBP1_v1_0-v1_2"
+   },
+   "scorer": {
+    "script": "sb1_curve.py --run dr3 (sealed); reproduced byte for byte by sb1_curve_a2.py --run dr3 (A2.10 B)",
+    "command": "not to be rerun",
+    "input": "Ou+24 FITS",
+    "output": "sb1_dr3.out / .json"
+   },
+   "needs": "nothing",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "four-part gate"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "run"
+    },
+    "c_no_owner_item_in_way": {
+     "value": true,
+     "note": "none"
+    },
+    "d_can_discriminate": {
+     "value": true,
+     "note": "MUTATE (v_phi x 1.05) gives GATE FAIL, chi^2/N 57.94 (RESULT.md); a PASS 'shows the code reproduces their curve; it does not show the method is right'"
+    }
+   },
+   "what_each_outcome_would_be_called": "GATE PASS (recorded: chi^2/N 0.72, worst 2.34 sigma, 37/37, slope -0.354 +- 0.162 vs Ou -0.343) / GATE FAIL",
+   "like_for_like_note": "n/a",
+   "task": {
+    "action": "none; cite in the result",
+    "who": "n/a",
+    "done_when": "done"
+   }
+  },
+  {
+   "id": "MW17",
+   "map_id": "new",
+   "what_is_predicted": {
+    "observable": "SB1 A2.7 variant: the same run restricted to stars with exactly one cross-match candidate (sb1_pm_dr4_single.csv)",
+    "canonical": "n/a",
+    "alt": "n/a",
+    "rival": "n/a"
+   },
+   "kill_or_label_rule": "'printed beside the scored run and decides nothing'",
+   "rule_source": "SB1 AMENDMENT_A2.md A2.7; SPM1 FROZEN_CRITERIA.md section 1 item 4 and section 4",
+   "theory_it_belongs_to": "form B (information)",
+   "status_today": {
+    "status": "IN FORCE (information, no verdict weight)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-28 (adopts A2)"
+    ]
+   },
+   "registered_where": {
+    "files": [
+     {
+      "path": "closure_2026_11_25/SB1_self_built_dr4_curve/AMENDMENT_A2.md",
+      "first_commit": "340c642e9d",
+      "date": "2026-11-28"
+     }
+    ],
+    "dois": [
+     "DR4OC1_v1_1 (+ v1.2)"
+    ]
+   },
+   "scorer": {
+    "script": "sb1_curve_a2.py on a work copy",
+    "command": "copy sb1_curve_a2.py and ou24_table1.json to a work folder and run there with --pm OUT/sb1_pm_dr4_single.csv; never in the SB1 folder (SPM1 README step 6)",
+    "input": "sb1_pm_dr4_single.csv",
+    "output": "sb1_dr4.out/.json in the work folder"
+   },
+   "needs": "SPM1 output",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "variant defined in A2.7"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "SPM1 README step 6"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "as MW15"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "no weight by rule"
+    }
+   },
+   "what_each_outcome_would_be_called": "information only",
+   "like_for_like_note": "n/a",
+   "task": {
+    "action": "run from a copy (overwrite hazard: the script writes sb1_dr4.* next to itself)",
+    "who": "release-day session after the fetch",
+    "done_when": "variant curve printed beside the scored run"
+   }
+  },
+  {
+   "id": "MW18",
+   "map_id": "new",
+   "what_is_predicted": {
+    "observable": "A2.8 random-errors-only variant: SB1's measurement file with sigma_stat = bootstrap half-width alone, scored by MWB1 and LFL1",
+    "canonical": "n/a",
+    "alt": "n/a",
+    "rival": "n/a"
+   },
+   "kill_or_label_rule": "'printed beside the scored run. It decides nothing'; never passed in the same --score call as the scored file",
+   "rule_source": "SB1 AMENDMENT_A2.md A2.8; SMF1 FROZEN_CRITERIA.md section 1; LFL1 FROZEN_CRITERIA.md section 2",
+   "theory_it_belongs_to": "form B (information)",
+   "status_today": {
+    "status": "IN FORCE (information, no verdict weight)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-28 (adopts A2)",
+     "OWNER_DECISION_2026-11-28b (LFL1)"
+    ]
+   },
+   "registered_where": {
+    "files": [
+     {
+      "path": "closure_2026_11_25/SB1_self_built_dr4_curve/AMENDMENT_A2.md",
+      "first_commit": "340c642e9d",
+      "date": "2026-11-28"
+     },
+     {
+      "path": "closure_2026_12_01/SMF1_sb1_mwb1_measurement_file/FROZEN_CRITERIA.md",
+      "first_commit": "3181e05a15",
+      "date": "2026-12-01"
+     }
+    ],
+    "dois": [
+     "DR4OC1_v1_1 (+ v1.2) for A2; SMF1 no DOI"
+    ]
+   },
+   "scorer": {
+    "script": "smf1_build.py then mwb1_score.py and lfl1_score.py",
+    "command": "mwb1_score.py --score <OUT>/sb1_dr4_mwb1_random_only.json and lfl1_score.py --score <OUT>/sb1_dr4_mwb1_random_only.json, in separate calls (SMF1 RESULT 'On release day')",
+    "input": "sb1_dr4_mwb1_random_only.json",
+    "output": "stdout"
+   },
+   "needs": "SMF1 output from sb1_dr4.json",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "defined in A2.8"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "SMF1 RESULT"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "as MW15"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "no weight by rule; it is the one encoding whose smaller errors could move a label, which is why it is printed"
+    }
+   },
+   "what_each_outcome_would_be_called": "information only (MWB1 / LFL1 label words printed, no weight)",
+   "like_for_like_note": "LFL1 prints its label for this variant too, no weight",
+   "task": {
+    "action": "score in separate calls and print beside the scored file",
+    "who": "release-day session after the fetch",
+    "done_when": "both variant outputs captured"
+   }
+  },
+  {
+   "id": "MW19",
+   "map_id": "new",
+   "what_is_predicted": {
+    "observable": "SPM1 readiness (prerequisite): the fetch that builds SB1's DR4 proper-motion file",
+    "canonical": "n/a",
+    "alt": "n/a",
+    "rival": "n/a"
+   },
+   "kill_or_label_rule": "'SPM1 READY' if T1 passes, both twins bite and T2 passes; otherwise 'SPM1 NOT READY: <which>'. T3 adds no word.",
+   "rule_source": "closure_2026_12_01/SPM1_sb1_dr4_pm_fetch/FROZEN_CRITERIA.md section 5",
+   "theory_it_belongs_to": "none (transport)",
+   "status_today": {
+    "status": "word as frozen: SPM1 NOT READY: T2 (RESULT.md, d27fbf156b 2026-12-01 10:16 EST). T1 16/16 PASS, twins bite; T2 failed only the frozen 1e-9 / 1e-6 tolerances (K4 medians 3.29e-8 / 4.00e-8 mas/yr; curve 1.57e-6 km/s), traced post hoc to Ou's float32 storage. RESULT: 'No DR4 run depends on this tolerance'. GO SPM1 recorded 10:48 EST the same day.",
+    "decision_files": [
+     "dr4_push_2026_11_05/DP3_release_day/OWNER_APPROVAL_DR4.md line 11 (GO SPM1)"
+    ]
+   },
+   "registered_where": {
+    "files": [
+     {
+      "path": "closure_2026_12_01/SPM1_sb1_dr4_pm_fetch/FROZEN_CRITERIA.md",
+      "first_commit": "8f257831ae",
+      "date": "2026-12-01"
+     },
+     {
+      "path": "closure_2026_12_01/SPM1_sb1_dr4_pm_fetch/RESULT.md",
+      "first_commit": "d27fbf156b",
+      "date": "2026-12-01"
+     }
+    ],
+    "dois": [
+     "no DOI"
+    ]
+   },
+   "scorer": {
+    "script": "closure_2026_12_01/SPM1_sb1_dr4_pm_fetch/spm1_fetch_pm.py",
+    "command": "caffeinate -i python3 -B closure_2026_12_01/SPM1_sb1_dr4_pm_fetch/spm1_fetch_pm.py --catalog OU --release dr4 --out-dir OUT --owner-go-recorded \"<GO line>\" (README step 4; --print-queries first, step 2; --spec-json if names changed, step 1)",
+    "input": "Ou+24 FITS; ESA archive tables gaiadr4.dr3_neighbourhood, gaiadr4.gaia_source, gaiadr4.all_source_astrometry",
+    "output": "OUT/sb1_pm_dr4.csv, OUT/sb1_pm_dr4_single.csv, OUT/spm1_dr4_report.out/.json (OUT outside the repo)"
+   },
+   "needs": "ESA archive responding; GO SPM1 (on record)",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "SPM1 criteria and A2"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "README steps 1-7"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "the frozen word is NOT READY and no owner ruling was found that a NOT READY word permits or forbids the DR4 run; the GO line does not mention the word"
+    },
+    "d_can_discriminate": {
+     "value": true,
+     "note": "twins bite (mutate 1 fails 3 checks, mutate 2 fails 1)"
+    }
+   },
+   "what_each_outcome_would_be_called": "SPM1 READY / SPM1 NOT READY: <which>; on DR4: K4 PASS (exit 0) or K4 FAIL: check the transport (exit 3, file still written, rule never changed). The words do not block the script mechanically: only the missing GO line does (exit 10).",
+   "like_for_like_note": "n/a",
+   "task": {
+    "action": "let the fetch finish; record the archive retries as transport; check names against G1's saved data model before trusting defaults",
+    "who": "release-day session",
+    "done_when": "sb1_pm_dr4.csv and the report exist with sha256, K4 printed, A2.6 counts recorded"
+   }
+  },
+  {
+   "id": "MW20",
+   "map_id": "new",
+   "what_is_predicted": {
+    "observable": "SMF1 readiness (prerequisite): SB1 curve -> MWB1 measurement file per A2.8",
+    "canonical": "n/a",
+    "alt": "n/a",
+    "rival": "n/a"
+   },
+   "kill_or_label_rule": "'SMF1 READY' if K1-K5 pass and both twins bite; otherwise 'SMF1 NOT READY: <which>'",
+   "rule_source": "closure_2026_12_01/SMF1_sb1_mwb1_measurement_file/FROZEN_CRITERIA.md section 2",
+   "theory_it_belongs_to": "none (file builder)",
+   "status_today": {
+    "status": "word as frozen: SMF1 NOT READY: twin 1 does not bite (RESULT.md, ce34b57f4f 2026-12-01). K1-K5 9/9 pass; twin 2 bites; twin 1 (bins to 30 kpc) changes nothing because SB1's DR3 curve has no bin in 27.5-30 kpc; post hoc twin 3 (35 kpc) bites, information only (DEPARTURES D1).",
+    "decision_files": [
+     "none found ruling on the word"
+    ]
+   },
+   "registered_where": {
+    "files": [
+     {
+      "path": "closure_2026_12_01/SMF1_sb1_mwb1_measurement_file/FROZEN_CRITERIA.md",
+      "first_commit": "3181e05a15",
+      "date": "2026-12-01"
+     },
+     {
+      "path": "closure_2026_12_01/SMF1_sb1_mwb1_measurement_file/RESULT.md",
+      "first_commit": "ce34b57f4f",
+      "date": "2026-12-01"
+     }
+    ],
+    "dois": [
+     "no DOI"
+    ]
+   },
+   "scorer": {
+    "script": "closure_2026_12_01/SMF1_sb1_mwb1_measurement_file/smf1_build.py",
+    "command": "python3 -B closure_2026_12_01/SMF1_sb1_mwb1_measurement_file/smf1_build.py --run dr4 --input closure_2026_11_25/SB1_self_built_dr4_curve/sb1_dr4.json --out-dir <OUT> (SMF1 RESULT 'On release day')",
+    "input": "sb1_dr4.json",
+    "output": "<OUT>/sb1_dr4_mwb1.json (scored), <OUT>/sb1_dr4_mwb1_random_only.json (variant)"
+   },
+   "needs": "sb1_dr4.json (MW15)",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "A2.8 and SMF1 criteria"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "SMF1 RESULT"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "frozen word NOT READY with no owner ruling found"
+    },
+    "d_can_discriminate": {
+     "value": true,
+     "note": "K1 catches a bin beyond 27.5 kpc (twin 3, post hoc); twin 2 bites"
+    }
+   },
+   "what_each_outcome_would_be_called": "SMF1 READY / SMF1 NOT READY: <which>. The word is not read by any script; MWB1 refuses any file whose gaia_release is not DR4.",
+   "like_for_like_note": "n/a",
+   "task": {
+    "action": "build both files from sb1_dr4.json; state the NOT READY word beside the output",
+    "who": "release-day session after MW15",
+    "done_when": "both JSON files exist with the input sha256 recorded in sb1_info"
+   }
+  },
+  {
+   "id": "MW21",
+   "map_id": "new (registered 2026-11-28)",
+   "what_is_predicted": {
+    "observable": "LFL1 vector label: form B (CFG553 RM-v, s free) against the halo predicted in advance (NFW, M200 in {0.85, 1.01, 1.17, 1.38}e12, Dutton & Maccio c, Cautun+20 contraction, best of four masses per analysis and footing), on the same DR4 curves and MWB1's chi^2",
+    "canonical": "form B RM-v",
+    "alt": "form B RM-v alt",
+    "rival": "predicted halo (no parameter fitted to any rotation curve; mass chosen best of four)"
+   },
+   "kill_or_label_rule": "Delta = chi2_L - chi2_F. BOTH EXCLUDED if p_F < 0.0027 and p_L < 0.0027 (counted for neither side); FORM B PREFERRED if Delta >= 9; PREDICTED HALO PREFERRED if Delta <= -9; LEVEL otherwise; R0 robustness else 'LEVEL (R0 dependent)'; across analyses common else 'LEVEL (analysis dependent)'; 'self-built only' if SB1 alone. Printed beside the sealed label, never replaces it.",
+   "rule_source": "closure_2026_11_28/LFL1_like_for_like_milky_way/FROZEN_CRITERIA.md sections 1-4; OWNER_DECISION_2026-11-28b sections 1-4",
+   "theory_it_belongs_to": "form B",
+   "status_today": {
+    "status": "IN FORCE (scored; its own label, beside the sealed one)",
+    "decision_files": [
+     "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-28b_DR4_LIKE_FOR_LIKE.md",
+     "closure_2026_11_29/OWNER_DECISION_2026-11-29_RULE_6_THIRD_CAUSTIC.md line 63 (scored as frozen)"
+    ]
+   },
+   "registered_where": {
+    "files": [
+     {
+      "path": "closure_2026_11_28/LFL1_like_for_like_milky_way/FROZEN_CRITERIA.md",
+      "first_commit": "a191b4f001",
+      "date": "2026-11-28"
+     },
+     {
+      "path": "closure_2026_11_28/LFL1_like_for_like_milky_way/lfl1_score.py",
+      "first_commit": "8085f60556",
+      "date": "2026-11-28"
+     },
+     {
+      "path": "closure_2026_11_28/LFL1_like_for_like_milky_way/RESULT.md",
+      "first_commit": "8085f60556",
+      "date": "2026-11-28"
+     },
+     {
+      "path": "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-28b_DR4_LIKE_FOR_LIKE.md",
+      "first_commit": "d454d3b5a0",
+      "date": "2026-11-28"
+     },
+     {
+      "path": "closure_2026_11_25/SBP1_seal_paper/SBP1_lcdm_inputs.json",
+      "first_commit": "df9e342f6e",
+      "date": "2026-11-25"
+     }
+    ],
+    "dois": [
+     "DR4OC1_v1_2",
+     "SBP1_v1_1 and SBP1_v1_2 (the halo's inputs)"
+    ]
+   },
+   "scorer": {
+    "script": "closure_2026_11_28/LFL1_like_for_like_milky_way/lfl1_score.py (imports mwb1_score.py pinned 661cc415...)",
+    "command": "python3 -B lfl1_score.py --score a.json b.json (script docstring line 12); for SB1: lfl1_score.py --score <OUT>/sb1_dr4_mwb1.json (SMF1 RESULT)",
+    "input": "the same MWB1 measurement files",
+    "output": "stdout only (--score writes no file, lines 273-281)"
+   },
+   "needs": "as MW1 (same files)",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "LFL1 criteria section 3, committed alone a191b4f001"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "lfl1_score.py --score"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "for SB1: SPM1 / SMF1 words as MW1; and the record's own statement of what the test can read is contested (see d and open item O7)"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "TWO READINGS, not resolved here. (1) Committed and deposited: LFL1 RESULT section 3 and decision 11-28b section 3: inside 27 kpc 'It cannot read FORM B PREFERRED' (form B truth reaches Delta 6.6 canonical / 2.6 alt as errors go to zero); it can read LEVEL or PREDICTED HALO PREFERRED (per-point errors 0.88-7.55 % depending on mass and footing). (2) Uncommitted (untracked) LFL1 README.md dated 2026-11-29 and reviews/november_claim_audit_2026_11_29/README.md: the precision calculation used s = 1 only; at s = 0.895 (lower edge of the band) with 2 % per-point and 0.5 % common errors the gap is +32.78-37.34 canonical / +11.24-11.69 alt, so FORM B PREFERRED is reachable; with MWB1-like 3 % / 15 % errors the same curve reads LEVEL. DR3 rehearsal (both readings agree): Ou+24 Delta -0.40 / -0.02 LEVEL; Eilers+19 -0.63 / -0.88 LEVEL."
+    }
+   },
+   "what_each_outcome_would_be_called": "'FORM B PREFERRED over the halo predicted in advance' (never 'confirmed', never 'LambdaCDM excluded'); 'PREDICTED HALO PREFERRED' (same weight, not softened); LEVEL (a win for neither); BOTH EXCLUDED (counted for neither side); LEVEL (R0 dependent); LEVEL (analysis dependent); '... self-built only'.",
+   "like_for_like_note": "Parameters fitted to the same data: form B 0; predicted halo 0 fitted to any rotation curve, but it takes the best of 4 masses per analysis and footing (a freedom form B lacks, LFL1 criteria section 1); the sealed rival (printed as information) has 2 fitted to DR3. Prediction-against-prediction on record (DR3, non-scoring, MWB1 encoding): Ou+24 form B 8.29 / 7.91; predicted halo 9.60 / 8.21 / 7.89 / 8.52 (0.85 / 1.01 / 1.17 / 1.38e12); fitted NFW 6.62. Eilers+19: 8.57 / 8.82; halo 9.95 / 8.35 / 7.94 / 8.60; fitted NFW 7.22. Seal note v1.1 convention (2 % floor, best baryon value): form B 32.4 / 33.3; halo 37.4 / 40.2 / 34.0 / 32.3; fitted halo 23.0; form B canonical at central baryons 134.1 (LFL1 criteria section 0). Noise-free model property: form B canonical is matched by the 0.85e12 halo, alt by the 1.17e12 halo (LFL1 RESULT section 3).",
+   "task": {
+    "action": "run lfl1_score.py --score on every file MWB1 scores, print its label beside MWB1's label of the same row with the parameter counts above; record which reading of 'what LFL1 can read' stands (O7) before writing any sentence about it",
+    "who": "release-day session after the fetch (SB1); later lane for published curves",
+    "done_when": "LFL1 label per footing per analysis printed beside the sealed label, with the like-for-like numbers"
+   }
+  },
+  {
+   "id": "MW22",
+   "map_id": "new",
+   "what_is_predicted": {
+    "observable": "LFL1 scalar rows: V_c(R0), V(20) and V at 30, 40, 50, 60 kpc where the curve reaches",
+    "canonical": "form B bands (km/s): R0 217.6-234.7; 20: 193.9-204.8; 30: 184.7-193.8; 40: 179.4-188.0; 50: 176.1-184.5; 60: 173.9-182.1",
+    "alt": "R0 222.9-240.0; 20: 200.9-212.0; 30: 192.1-201.5; 40: 187.0-195.9; 50: 183.8-192.4; 60: 181.6-190.1",
+    "rival": "predicted halo (five s, four masses): R0 228.7-251.2; 20: 198.6-219.1; 30: 184.8-206.0; 40: 176.1-198.3; 50: 169.7-192.6; 60: 164.4-187.9"
+   },
+   "kill_or_label_rule": "FORM B PREFERRED if d_F <= 2 and d_L >= 3; PREDICTED HALO PREFERRED if d_L <= 2 and d_F >= 3; BOTH EXCLUDED if both >= 3; LEVEL otherwise. No slope row.",
+   "rule_source": "LFL1 FROZEN_CRITERIA.md section 3; bands from LFL1 RESULT.md section 4",
+   "theory_it_belongs_to": "form B",
+   "status_today": {
+    "status": "IN FORCE (scored; its own label)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-28b"
+    ]
+   },
+   "registered_where": {
+    "files": "as MW21",
+    "dois": [
+     "DR4OC1_v1_2"
+    ]
+   },
+   "scorer": {
+    "script": "lfl1_score.py",
+    "command": "as MW21",
+    "input": "as MW21",
+    "output": "stdout"
+   },
+   "needs": "as MW1; 30-60 kpc rows need a published halo-tracer analysis (SB1 stops at 27.5 kpc)",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "LFL1 criteria section 3"
+    },
+    "b_scorer_with_command": {
+     "value": true,
+     "note": "lfl1_score.py --score"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "as MW21"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "LFL1 RESULT section 4: 'From 40 to 60 kpc the predicted halo's band contains form B canonical's band'; LEVEL wherever the measurement lies inside the halo band. Scalar rows at R0 and 20 kpc read LEVEL on DR3 (RESULT section 2)."
+    }
+   },
+   "what_each_outcome_would_be_called": "as MW21",
+   "like_for_like_note": "as MW21; L's band is wide because of its four masses (LFL1 criteria section 3)",
+   "task": {
+    "action": "as MW21",
+    "who": "as MW21",
+    "done_when": "as MW21"
+   }
+  },
+  {
+   "id": "MW23",
+   "map_id": "new (seal note v1.1 / v1.2, 2026-11-25)",
+   "what_is_predicted": {
+    "observable": "the halo predicted in advance (four masses 0.85, 1.01, 1.17, 1.38e12 Msun, contracted); display curve fig_curves_v1_2_predicted.json = 1.17e12 contracted at 27 radii 5-60 kpc",
+    "canonical": "n/a (a rival)",
+    "alt": "n/a",
+    "rival": "itself"
+   },
+   "kill_or_label_rule": "carries no label and no weight in any sealed label; inputs SBP1_lcdm_inputs.json not changed after the data; any scoring other than LFL1 is post hoc",
+   "rule_source": "OWNER_DECISION_2026-11-28 section 4 (D4); OWNER_DECISION_2026-11-28b section 2 (one sentence of D4 superseded for LFL1)",
+   "theory_it_belongs_to": "LambdaCDM rival construction (one concentration relation, one contraction recipe)",
+   "status_today": {
+    "status": "IN FORCE (information, no verdict weight) outside LFL1; inside LFL1 see MW21",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-28_DR4_LAST_PREDATA_ITEMS.md D4",
+     "OWNER_DECISION_2026-11-28b_DR4_LIKE_FOR_LIKE.md section 2"
+    ]
+   },
+   "registered_where": {
+    "files": [
+     {
+      "path": "closure_2026_11_25/SBP1_seal_paper/SBP1_lcdm_inputs.json",
+      "first_commit": "df9e342f6e",
+      "date": "2026-11-25"
+     },
+     {
+      "path": "closure_2026_11_25/SBP1_seal_paper/fig_curves_v1_2_predicted.json",
+      "first_commit": "7c8ac0139a",
+      "date": "2026-11-25"
+     }
+    ],
+    "dois": [
+     "SBP1_v1_1",
+     "SBP1_v1_2",
+     "DR4OC1_v1_1 (D4 text)",
+     "DR4OC1_v1_2 (11-28b)"
+    ]
+   },
+   "scorer": {
+    "script": "SBP1_lcdm_predicted.py scores DR3 only and 'cannot score a DR4 curve as it stands' (D4); LFL1 is the registered DR4 path",
+    "command": "none outside LFL1",
+    "input": "n/a",
+    "output": "n/a"
+   },
+   "needs": "nothing beyond LFL1",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": false,
+     "note": "no label by decision (outside LFL1)"
+    },
+    "b_scorer_with_command": {
+     "value": false,
+     "note": "only via LFL1"
+    },
+    "c_no_owner_item_in_way": {
+     "value": true,
+     "note": "decided D4 / 11-28b"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "information row; on DR3 its chi^2 runs 37.4-116.2 over four masses (central baryons, Cautun+20) and 32.3-309.8 across three baryon models (D4)"
+    }
+   },
+   "what_each_outcome_would_be_called": "no label; any non-LFL1 comparison labelled post hoc",
+   "like_for_like_note": "this is the like-for-like rival of MW21",
+   "task": {
+    "action": "show the deposited 1.17e12 curve and the DR3 table beside P2 / P5 scores if shown at all; nothing else",
+    "who": "release-day session / later lanes",
+    "done_when": "n/a"
+   }
+  },
+  {
+   "id": "MW24",
+   "map_id": "new (DPR1 2026-11-12; decision 2026-11-28 D1)",
+   "what_is_predicted": {
+    "observable": "Milky Way escape speed from 30 kpc",
+    "canonical": "form B: to 300 kpc 376, to 460 kpc 408, to infinity 490 km/s",
+    "alt": "394 / 427 / 507 km/s",
+    "rival": "R1 NFW reference halo (as DPR1 fitted it): 383 / 401 / 451; R2 bare law (crude): 376 / 401 / 443 canonical, 392 / 416 / 457 alt"
+   },
+   "kill_or_label_rule": "none: 'No DR4 escape-speed measurement is scored for form B, in either direction'; a comparison after the data is information labelled post hoc",
+   "rule_source": "OWNER_DECISION_2026-11-28_DR4_LAST_PREDATA_ITEMS.md section 1; closure_2026_11_12/DPR1_distinctive_predictions/RESULT.md line 56 ('Nothing was sealed', line 5)",
+   "theory_it_belongs_to": "form B (table only)",
+   "status_today": {
+    "status": "IN FORCE (information, no verdict weight)",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-28 D1"
+    ]
+   },
+   "registered_where": {
+    "files": [
+     {
+      "path": "closure_2026_11_12/DPR1_distinctive_predictions/RESULT.md",
+      "first_commit": "2114feaa93",
+      "date": "2026-11-12"
+     },
+     {
+      "path": "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-28_DR4_LAST_PREDATA_ITEMS.md",
+      "first_commit": "d54789322f",
+      "date": "2026-11-28"
+     }
+    ],
+    "dois": [
+     "DR4OC1_v1_1 (+ v1.2) for the decision text; DPR1 files: no DOI found in the deposits checked"
+    ]
+   },
+   "scorer": {
+    "script": "no scorer",
+    "command": "none",
+    "input": "n/a",
+    "output": "n/a"
+   },
+   "needs": "a published DR4 escape-speed analysis with a stated outer radius (none on release day, DR4LIT1 3(c))",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": false,
+     "note": "no label by decision"
+    },
+    "b_scorer_with_command": {
+     "value": false,
+     "note": "none"
+    },
+    "c_no_owner_item_in_way": {
+     "value": true,
+     "note": "decided D1 (a)"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "the sign of form B minus the reference halo changes with outer radius (canonical -7, +7, +39 km/s); no escape speed at the Sun was computed"
+    }
+   },
+   "what_each_outcome_would_be_called": "information, post hoc",
+   "like_for_like_note": "R1 is an NFW fit made by DPR1 (number of fitted parameters not restated in D1; not checked here)",
+   "task": {
+    "action": "if a DR4 escape-speed paper appears, report it beside the table as post hoc information",
+    "who": "later lane",
+    "done_when": "listed with the outer radius used"
+   }
+  },
+  {
+   "id": "MW25",
+   "map_id": "new (decision 2026-11-28 D2)",
+   "what_is_predicted": {
+    "observable": "open / globular clusters and tidal tails",
+    "canonical": "no computed prediction",
+    "alt": "no computed prediction",
+    "rival": "n/a"
+   },
+   "kill_or_label_rule": "not scored in either direction; 'a Newtonian result is not counted as survival, and a non-Newtonian one carries no registered label'; reported",
+   "rule_source": "OWNER_DECISION_2026-11-28_DR4_LAST_PREDATA_ITEMS.md section 2",
+   "theory_it_belongs_to": "form B (rule 5 reading undetermined)",
+   "status_today": {
+    "status": "NOT SCORED BY DECISION",
+    "decision_files": [
+     "OWNER_DECISION_2026-11-28 D2"
+    ]
+   },
+   "registered_where": {
+    "files": [
+     {
+      "path": "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-28_DR4_LAST_PREDATA_ITEMS.md",
+      "first_commit": "d54789322f",
+      "date": "2026-11-28"
+     }
+    ],
+    "dois": [
+     "DR4OC1_v1_1 (+ v1.2)"
+    ]
+   },
+   "scorer": {
+    "script": "no scorer",
+    "command": "none",
+    "input": "n/a",
+    "output": "n/a"
+   },
+   "needs": "nothing (report only)",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": false,
+     "note": "no label"
+    },
+    "b_scorer_with_command": {
+     "value": false,
+     "note": "none"
+    },
+    "c_no_owner_item_in_way": {
+     "value": true,
+     "note": "decided D2 (a)"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "unscreened older estimate only (reviews/GAIA_DR4_DISCRIMINATORS_2026-10-26.md route 3, hunt h39: about 11 % Jacobi-radius enhancement), not form B's"
+    }
+   },
+   "what_each_outcome_would_be_called": "reported, unlabelled",
+   "like_for_like_note": "n/a",
+   "task": {
+    "action": "list any DR4 cluster / tail result as unlabelled",
+    "who": "later lane",
+    "done_when": "listed"
+   }
+  },
+  {
+   "id": "MW26",
+   "map_id": "new to the Milky Way family (falsifier matrix row 32; DR4MAP lists row 32 nowhere)",
+   "what_is_predicted": {
+    "observable": "enclosed-mass slope over 100-200 kpc",
+    "canonical": "d ln M / d ln r = 0.963 (density slope -2.037), census baryons; 1.13 with Miller and Bregman hot gas",
+    "alt": "0.967 (-2.033)",
+    "rival": "the paper's NFW (1.19e12, c = 12) 0.618 (-2.38)"
+   },
+   "kill_or_label_rule": "Kill: a measured slope of -2.25 or steeper, d ln M / d ln r <= 0.75 (first-registered mass kill M(<200 kpc) >= 1.0e12 RETIRED 2026-11-12b)",
+   "rule_source": "campaign_fresh_gravity/OWNER_DECISION_2026-11-12b_ROW32_KILL.md; deepseek_push/FALSIFIER_MATRIX.md lines 166-213",
+   "theory_it_belongs_to": "the framework's law under the adopted external-field reading (decision 11-12b names 'the framework's own line'); not named as form B in that file",
+   "status_today": {
+    "status": "IN FORCE (armed kill); not a Gaia DR4 release product: no instrument exists (decision 11-12b: 'None exists'; decision 11-28b section 5: 'not a release-day product')",
+    "decision_files": [
+     "campaign_fresh_gravity/OWNER_DECISION_2026-11-12b_ROW32_KILL.md",
+     "OWNER_DECISION_2026-11-28b section 5"
+    ]
+   },
+   "registered_where": {
+    "files": [
+     {
+      "path": "campaign_fresh_gravity/OWNER_DECISION_2026-11-12b_ROW32_KILL.md",
+      "first_commit": "b423c07b4b",
+      "date": "2026-11-12"
+     },
+     {
+      "path": "deepseek_push/FALSIFIER_MATRIX.md",
+      "first_commit": "14a237c04d",
+      "date": "2026-09-16 (file); row 32 entries added in November"
+     }
+    ],
+    "dois": [
+     "DR4REC1_v1_0 carries FALSIFIER_MATRIX.md as of 2026-11-15 (row 32 text inside); the 11-12b decision file is not in the archives checked"
+    ]
+   },
+   "scorer": {
+    "script": "no scorer",
+    "command": "none",
+    "input": "n/a",
+    "output": "n/a"
+   },
+   "needs": "a 100-200 kpc enclosed-mass profile with radius-to-radius covariance (DESI DR3 / 4MOST class)",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": true,
+     "note": "kill line d ln M / d ln r <= 0.75"
+    },
+    "b_scorer_with_command": {
+     "value": false,
+     "note": "none"
+    },
+    "c_no_owner_item_in_way": {
+     "value": true,
+     "note": "11-12b settled it"
+    },
+    "d_can_discriminate": {
+     "value": true,
+     "note": "framework 0.963 / 0.967 vs the paper's NFW 0.618 (decision 11-12b). Row 32's range (100-200 kpc) lies outside RSC1's R_3 = 99.5 / 99.4 kpc (RSC1 RESULT.md line 46); whether rule 6 changes these numbers was not traced"
+    }
+   },
+   "what_each_outcome_would_be_called": "kill fires / ARMED; no symmetric support label registered",
+   "like_for_like_note": "rival is a paper's NFW extrapolation (parameters fitted by that paper, not restated)",
+   "task": {
+    "action": "none on DR4; watch for a 100-200 kpc profile",
+    "who": "later lane",
+    "done_when": "n/a"
+   }
+  },
+  {
+   "id": "MW27",
+   "map_id": "new (not in DR4MAP; June registry, see DR4MAP section 6 last bullet)",
+   "what_is_predicted": {
+    "observable": "Milky Way dwarf satellites: sigma vs memory-weighted y_eff from DR4 orbits (Pace+22 sample, 24 dwarfs)",
+    "canonical": "a0 = 9.36e-11 footing only; boosts +8.5 % (Antlia II) / +6.6 % (Crater II) at current y; power at 3 sigma 58-84 % on y_eff with a 2-3x sample",
+    "alt": "not computed",
+    "rival": "n/a"
+   },
+   "kill_or_label_rule": "a 'locked recipe' (partial correlation of log sigma on y_eff at fixed M_bar, r_half); no frozen kill line found",
+   "rule_source": "real_research/DWARF_SIGMA_Y_DR4_FORECAST_2026-06.md lines 1-30",
+   "theory_it_belongs_to": "framework theta(y) memory kernel, a modified-inertia (MI) test (commit subject c9d333ddd3); DR4MAP section 6: June-August registries 'the scorecard classes them retired (inertia arm closed 08-08)'",
+   "status_today": {
+    "status": "RETIRED THEORY (by the scorecard as quoted in DR4MAP section 6); not named in Q9 of 11-15b",
+    "decision_files": [
+     "closure_2026_11_12/DR4MAP_gaia_dr4_registry_map/DR4_MAP.md section 6 (quoting the scorecard)"
+    ]
+   },
+   "registered_where": {
+    "files": [
+     {
+      "path": "real_research/DWARF_SIGMA_Y_DR4_FORECAST_2026-06.md",
+      "first_commit": "c9d333ddd3",
+      "date": "2026-06-27"
+     }
+    ],
+    "dois": [
+     "no DOI found"
+    ]
+   },
+   "scorer": {
+    "script": "no scorer (forecast script reviews/dwarf_sigma_y_DR4_power_forecast.py is a power forecast)",
+    "command": "none",
+    "input": "n/a",
+    "output": "n/a"
+   },
+   "needs": "DR4 orbits plus dwarf dispersions; a reconstruction of y_eff",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": false,
+     "note": "no frozen kill line"
+    },
+    "b_scorer_with_command": {
+     "value": false,
+     "note": "none"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "no decision names it"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "its own text: 'December 2026 (DR4 alone, current sigma, current sample) will most likely still be a low-power null'"
+    }
+   },
+   "what_each_outcome_would_be_called": "none registered",
+   "like_for_like_note": "n/a",
+   "task": {
+    "action": "none; listed so the ranked list knows it exists",
+    "who": "n/a",
+    "done_when": "n/a"
+   }
+  },
+  {
+   "id": "MW28",
+   "map_id": "new (not registered)",
+   "what_is_predicted": {
+    "observable": "force-direction diagnostic D(R, z) / q_eff of the extra force (off-plane), and the S3 v3 azimuthal pattern",
+    "canonical": "extra vertical force about 3.50 x a spherical residual halo's at (8.122, 1.1) for isolated v3 (review text)",
+    "alt": "not stated",
+    "rival": "spherical halo D = 0; flexible NFW + Miyamoto-Nagai dark disc matches v3 forces to 1.08-1.14 % RMS"
+   },
+   "kill_or_label_rule": "none frozen ('Its actual framework template and DR4 power remain to be calculated')",
+   "rule_source": "reviews/GAIA_DR4_DISCRIMINATORS_2026-10-26.md lines 9, 35-45, 105-116 (file untracked, never committed)",
+   "theory_it_belongs_to": "v3 / screened v3 (before v3s)",
+   "status_today": {
+    "status": "NOT REGISTERED (untracked review; no seal, no decision)",
+    "decision_files": []
+   },
+   "registered_where": {
+    "files": [
+     {
+      "path": "reviews/GAIA_DR4_DISCRIMINATORS_2026-10-26.md",
+      "first_commit": "none (untracked)",
+      "date": "file dated 2026-10-26"
+     }
+    ],
+    "dois": [
+     "no DOI"
+    ]
+   },
+   "scorer": {
+    "script": "no scorer",
+    "command": "none",
+    "input": "n/a",
+    "output": "n/a"
+   },
+   "needs": "n/a",
+   "crispness": {
+    "a_frozen_rule": {
+     "value": false,
+     "note": "none"
+    },
+    "b_scorer_with_command": {
+     "value": false,
+     "note": "none"
+    },
+    "c_no_owner_item_in_way": {
+     "value": false,
+     "note": "nothing registered"
+    },
+    "d_can_discriminate": {
+     "value": false,
+     "note": "the review itself: flexible halos match v3's forces to about 1 %"
+    }
+   },
+   "what_each_outcome_would_be_called": "none",
+   "like_for_like_note": "n/a",
+   "task": {
+    "action": "none; cannot be registered after 2026-12-02 as a pre-data prediction",
+    "who": "n/a",
+    "done_when": "n/a"
+   }
+  }
+ ],
+ "map_rows_updated": [
+  {
+   "id": "M1",
+   "what_is_predicted": "matrix row 2 double-map: two-scale vertical dark structure at R0 (D1 slope break; D2 inner column |z|<300 pc 27.8 vs NFW 6.6 Msun/pc^2; D3 negative outer bin 180-562 pc)",
+   "kill_or_label_rule": "F2: a single-scale z-profile kills the two-scale map; F3: positive dark mass at |z| 300-560 pc kills the slab (deepseek_push/FALSIFIER_MATRIX.md line 15)",
+   "theory_it_belongs_to": "September phantom slab + sech^2 dark disk (deepseek / G092 / G165)",
+   "status_today": "SCORED AS HISTORY ONLY WHEN A PUBLISHED ANALYSIS EXISTS (OWNER_DECISION_2026-11-15b Q9 names matrix rows 2, 3, 26, 29, 31; 11-24b section 6: not form B's, 'stay as frozen')",
+   "registered_where": "FALSIFIER_MATRIX.md 14a237c04d 2026-09-16; deepseek_push/DR4_AMENDMENT_12.md ae3ebf6ece 2026-09-15 (never appended to the prereg); DOI DR4REC1_v1_0",
+   "scorer": "deepseek dr4_scorer.py named by the map; its inputs (a vertical-z catalogue) are no DR4 release product; Q7 of 11-15b says dr4_scorer.py is not run (for the ridge rows); no scorer for a published vertical map",
+   "needs": "a published DR4 vertical Jeans / Poisson map (Bovy-Rix class)",
+   "crispness": {
+    "a": "yes: F2 / F3 lines",
+    "b": "no: no runnable scorer for a published map",
+    "c": "yes: Q9 settled it as history",
+    "d": "matrix text: D1 6.2 sigma / D2 3.5 sigma / D3 5.6 sigma expected separations at sigma_col +-6 Msun/pc^2 (the matrix's own claim, for the September identification)"
+   },
+   "outcome_labels": "kill fires / survives (matrix wording 'kills'); ARMED",
+   "task": "when a published DR4 vertical map appears: score by hand as frozen, as history, label the theory (later lane)"
+  },
+  {
+   "id": "M2",
+   "what_is_predicted": "matrix row 3 funnel: z_c(R) = a0/(16 pi G rho_b(R)); 34.7 / 140.6 / 1357 pc at R 4 / 8.2 / 15 kpc; flare e^(R/3)",
+   "kill_or_label_rule": "F1: a measured z_c(R) flat or random in R kills the funnel (FALSIFIER_MATRIX.md line 16)",
+   "theory_it_belongs_to": "September phantom slab (deepseek G112)",
+   "status_today": "SCORED AS HISTORY ONLY WHEN A PUBLISHED ANALYSIS EXISTS (11-15b Q9)",
+   "registered_where": "FALSIFIER_MATRIX.md 14a237c04d 2026-09-16; DR4_AMENDMENT_12.md ae3ebf6ece 2026-09-15; DOI DR4REC1_v1_0",
+   "scorer": "as M1",
+   "needs": "published DR4 vertical profiles at R = 4, 8.2, 15 kpc",
+   "crispness": {
+    "a": "yes",
+    "b": "no",
+    "c": "yes",
+    "d": "no forecast of power found"
+   },
+   "outcome_labels": "kill fires / ARMED",
+   "task": "as M1"
+  },
+  {
+   "id": "M3",
+   "what_is_predicted": "matrix row 26 halo saturation: total dark column < a0/(4 pi G) = 68.5 Msun/pc^2; MW solar circle at 99.4 % of the cap",
+   "kill_or_label_rule": "DR4 total dark column >= 68.5 Msun/pc^2 kills the ceiling (line 41)",
+   "theory_it_belongs_to": "deepseek (ZD07)",
+   "status_today": "SCORED AS HISTORY ONLY WHEN A PUBLISHED ANALYSIS EXISTS (11-15b Q9)",
+   "registered_where": "row text first in 9938809646 2026-09-23 (git log -S); DOI DR4REC1_v1_0",
+   "scorer": "no scorer",
+   "needs": "published DR4 vertical Jeans total column",
+   "crispness": {
+    "a": "yes",
+    "b": "no",
+    "c": "yes",
+    "d": "none quoted"
+   },
+   "outcome_labels": "kill fires / ARMED",
+   "task": "as M1"
+  },
+  {
+   "id": "M4",
+   "what_is_predicted": "matrix row 29 kinematic face: Oort A = (Omega/4)(1 - s beta), B = -(Omega/4)(3 + s beta); requires d ln V_bar/d ln R = -0.41 at R0",
+   "kill_or_label_rule": "any baryon decomposition with |d ln Vbar/d ln R + 0.41| > 0.15 at R0 (line 45)",
+   "theory_it_belongs_to": "deepseek (ZD10)",
+   "status_today": "SCORED AS HISTORY ONLY WHEN A PUBLISHED ANALYSIS EXISTS (11-15b Q9)",
+   "registered_where": "1f06e9de74 2026-09-23; DOI DR4REC1_v1_0",
+   "scorer": "no scorer",
+   "needs": "published DR4 Oort A / B plus a Bovy-Rix-class baryon model",
+   "crispness": {
+    "a": "yes",
+    "b": "no",
+    "c": "yes",
+    "d": "none quoted"
+   },
+   "outcome_labels": "kill fires / ARMED",
+   "task": "as M1"
+  },
+  {
+   "id": "M5",
+   "what_is_predicted": "matrix row 31 local density: rho_dark(R0) = 0.008 +- 0.002 Msun/pc^3; |z|<4 kpc column 67.2 = 98.1 % of 68.5",
+   "kill_or_label_rule": "a DR4-class total column >= 68.5 Msun/pc^2 or rho(R0) outside 0.008 +- 0.002 (line 48)",
+   "theory_it_belongs_to": "deepseek (ZD13)",
+   "status_today": "SCORED AS HISTORY ONLY WHEN A PUBLISHED ANALYSIS EXISTS (11-15b Q9)",
+   "registered_where": "5717375b97 2026-09-23; DOI DR4REC1_v1_0",
+   "scorer": "no scorer",
+   "needs": "published DR4 vertical Jeans",
+   "crispness": {
+    "a": "yes",
+    "b": "no",
+    "c": "yes",
+    "d": "matrix: 'decider Dec 2026'; no power figure"
+   },
+   "outcome_labels": "kill fires / ARMED",
+   "task": "as M1"
+  },
+  {
+   "id": "M6",
+   "what_is_predicted": "CFG553 sealed P1-P5 for RM-v, RM-phi, PD vs NFW, both footings",
+   "kill_or_label_rule": "CFG553 FROZEN_CRITERIA.md sections 4-5 (four labels per prediction x footing x form x rival)",
+   "theory_it_belongs_to": "split since 11-24b: RM-v in-plane P2 / P5 are form B's (MW1-MW10); P1 / P3 / P4 are form B's as a kill-only bracket of RM-v, RM-phi, PD (MW11-MW14); the remaining readings (RM-phi as a form, PD as a form, CFG553's own per-form labels) belong to the round cold-energy rule of the retired cold sector",
+   "status_today": "form-B rows: IN FORCE (scored) by 11-24b. Remaining readings: SCORED AS HISTORY ONLY WHEN A PUBLISHED ANALYSIS EXISTS (11-15b Q9; 11-24b section 6 'not form B's; they stay as frozen'). Map's C10 resolved for form B by 11-24b; 'whether CFG553's round rule is inside form B' stays unanswered (11-15b section 4) but 11-24b sidesteps it",
+   "registered_where": "43fb646121 / 8fb1f2c622 2026-10-10; DOIs DR4REC1_v1_0, DR4OC1_v1_0 (+v1.1, v1.2), SBP1_v1_0-1_2",
+   "scorer": "MWB1 for the form-B rows; for the history readings no scorer (CFG553 sections 4-5 by hand)",
+   "needs": "published DR4 analyses (and SB1 for P2)",
+   "crispness": {
+    "a": "yes",
+    "b": "yes for form-B rows (MWB1); no for history readings",
+    "c": "see MW1",
+    "d": "see MW1-MW14"
+   },
+   "outcome_labels": "FRAMEWORK-SUPPORTED / FRAMEWORK-EXCLUDED / BOTH EXCLUDED / NOT DIAGNOSTIC (+ named causes)",
+   "task": "form-B rows as MW1-MW14; history readings when a published analysis exists (later lane)"
+  },
+  {
+   "id": "M7",
+   "what_is_predicted": "S3 v3 MW seal: CFG553's P1-P5 for v3 plus P6 EFE azimuthal asymmetry A(R) = 1.8 / 3.0 / 4.1 / 5.2 / 8.2 % at 15 / 20 / 25 / 30 / 60 kpc, V_min toward l about 270 deg; isolated v3 A = 0",
+   "kill_or_label_rule": "CFG553 rules verbatim (map)",
+   "theory_it_belongs_to": "v3 (before v3s); S3 README finding 1: v3's outer slope already SHAPE EXCLUDED on DR3 (Z -4.37 / -4.62)",
+   "status_today": "SCORED AS HISTORY ONLY WHEN A PUBLISHED ANALYSIS EXISTS (11-15b Q9 names S3; 11-24b section 6)",
+   "registered_where": "rebuild_2026_10_22/S3_v3_mw_seals/SEALED_V3_MW_DR4.json ec0c57d236 2026-10-23, sha256 15b7e6ff... (checked today); DOI DR4REC1_v1_0",
+   "scorer": "no scorer",
+   "needs": "published DR4 analyses; P6 needs an azimuthally resolved outer curve",
+   "crispness": {
+    "a": "yes",
+    "b": "no",
+    "c": "yes",
+    "d": "the slope part already reads SHAPE EXCLUDED on DR3 for v3 (S3 README)"
+   },
+   "outcome_labels": "CFG553 labels",
+   "task": "as M1"
+  },
+  {
+   "id": "M8",
+   "what_is_predicted": "GD1 route E OS1 MW: V_c(R0) 200.3-210.5 km/s (z -6.2 to -4.0 vs Eilers 229.05 +- 4.65); K_z(R0, 1.1)/2 pi G 67.4-69.9",
+   "kill_or_label_rule": "none frozen as a DR4 rule (map: 'a lane result, not a seal')",
+   "theory_it_belongs_to": "route E (retired 2026-11-01)",
+   "status_today": "SCORED AS HISTORY ONLY WHEN A PUBLISHED ANALYSIS EXISTS (11-15b Q9 names GD1); RETIRED THEORY",
+   "registered_where": "rebuild_2026_10_22/GD1_route_e_mw_dr4/README.md 2eeff4935d 2026-10-26; DOI DR4REC1_v1_0",
+   "scorer": "no scorer",
+   "needs": "published DR4 V_c(R0) / K_z",
+   "crispness": {
+    "a": "no (no frozen label rule in GD1)",
+    "b": "no",
+    "c": "yes",
+    "d": "GD1 README A1: already 4-6 sigma below Eilers on DR2-era data"
+   },
+   "outcome_labels": "none frozen; history",
+   "task": "as M1, stating no frozen rule exists"
+  },
+  {
+   "id": "M9",
+   "what_is_predicted": "glm53 G026 E1-E4: nu_layer = 2 at midplane; z_c = 140.6 pc; g_z ~ z^(1/2); nu(z) = 2 sqrt(z_c/z)",
+   "kill_or_label_rule": "ledger text: 'A DR4 measurement of E1-E4 ... tests the' equilibrium identification (G026_prediction_ledger.out lines 59-60); no frozen kill line found",
+   "theory_it_belongs_to": "September equilibrium identification (deepseek / glm53)",
+   "status_today": "STALE-UNRESOLVED: 11-15b Q9 names CFG553, S3, GD1 and matrix rows 2, 3, 26, 29, 31, not G026; the map says 'as M2'",
+   "registered_where": "glm53_push/G026_prediction_ledger.out / .py 5f1dd42e6d 2026-09-14; not in DR4REC1's archive (only G018 of glm53_push is); no DOI found",
+   "scorer": "no scorer",
+   "needs": "published DR4 vertical profile",
+   "crispness": {
+    "a": "no",
+    "b": "no",
+    "c": "no (not named in Q9)",
+    "d": "none quoted"
+   },
+   "outcome_labels": "none frozen",
+   "task": "owner may confirm it falls under Q9 with M2 (text-only), else it stays unresolved"
+  }
+ ],
+ "found_but_not_in_map": [
+  "MW1-MW14 (CFG553 rows re-attributed to form B by decision 11-24b, scorer MWB1), MW15-MW20 (SB1, its gate, variants, SPM1, SMF1), MW21-MW23 (LFL1 and the predicted halo), MW24 (escape speed), MW25 (clusters / tails), MW26 (falsifier matrix row 32), MW27 (dwarf sigma(y) DR4 forecast, June), MW28 (unregistered D(R, z) diagnostic).",
+  "Lane-id collision: SMF1 is used twice (closure_2026_11_10/SMF1_smooth_frame_parent and closure_2026_12_01/SMF1_sb1_mwb1_measurement_file).",
+  "Untracked files bearing on the family: closure_2026_11_28/LFL1_like_for_like_milky_way/README.md (2026-11-29 correction), LFL1_lane_2026.zip (deposited bytes), reviews/november_claim_audit_2026_11_29/ (check_gaia.py and README), reviews/GAIA_DR4_DISCRIMINATORS_2026-10-26.md."
+ ],
+ "open_items": [
+  {
+   "id": "O1",
+   "item": "SPM1 fetch has received no DR4 data (ESA archive saturated). Blocks MW15, MW17, MW18, MW20 and the SB1 inputs of MW1-MW5, MW21, MW22."
+  },
+  {
+   "id": "O2",
+   "item": "SPM1's frozen word is 'SPM1 NOT READY: T2' (committed 2026-12-01 10:16 EST); GO SPM1 recorded 10:48 EST. No file found that rules whether a NOT READY word permits the DR4 run; the script itself gates only on the GO line."
+  },
+  {
+   "id": "O3",
+   "item": "SMF1's frozen word is 'SMF1 NOT READY: twin 1 does not bite'; no owner ruling found."
+  },
+  {
+   "id": "O4",
+   "item": "MWB1 README owner question (external-field dipole up to about 3 % at 60 kpc for one-direction measurements; widen the P5 floor or state it beside the label) unanswered; no decision file mentions it."
+  },
+  {
+   "id": "O5",
+   "item": "MWB1 has no code for the vertical vector rows (P1 K_z grid, P4 sigma_z(R)) nor CFG553's tracer-robustness rule; decision 11-24b section 6 allows by-hand scoring 'and the lead says so'."
+  },
+  {
+   "id": "O6",
+   "item": "MWB1 and LFL1 --score print to stdout and write no file; the release-day session must capture output (for example with tee) and hash it."
+  },
+  {
+   "id": "O7",
+   "item": "Two readings of what LFL1 can read inside 27 kpc: committed and deposited (RESULT.md, decision 11-28b, DR4OC1 v1.2 description) 'cannot come out for form B'; uncommitted 2026-11-29 README and audit 'FORM B PREFERRED is reachable at the low edge of the s band'. No dated correction committed or deposited. Not resolved here."
+  },
+  {
+   "id": "O8",
+   "item": "The recorded arXiv search of decision 11-24b section 4 ('Gaia DR4' with rotation curve / circular velocity / vertical force / K_z / local dark matter density / vertical velocity dispersion, to the end of 2027, every hit listed) has its first provisional pass only (DR4LIT1, 2026-12-02)."
+  },
+  {
+   "id": "O9",
+   "item": "Radial range of the P2 vector: decision 11-24b section 2 says R = 5 to 27 kpc; mwb1_score.py fits every point inside the combined P2 + P5 grid (5-60 kpc). For SB1 (cut at 27.5 kpc) the two agree; for a published curve reaching 30-60 kpc they differ. Not resolved here."
+  },
+  {
+   "id": "O10",
+   "item": "SB1's A2.7 variant must run from a copy of the SB1 folder, or it overwrites the scored sb1_dr4.* (SPM1 FROZEN_CRITERIA.md section 4, 'not fixed here')."
+  },
+  {
+   "id": "O11",
+   "item": "ESA known issues (DR4LIT1 1A): about 3 million NSS-derived sources lack parallax / proper motion in gaia_source, with a collateral effect on dr3_neighbourhood (fewer than 20 high-proper-motion sources unmatched). A2.2's fallback to all_source_astrometry exists; no rule change is allowed; the counts must be reported (A2.6)."
+  },
+  {
+   "id": "O12",
+   "item": "M9 (glm53 G026) is not named in Q9 of 11-15b."
+  },
+  {
+   "id": "O13",
+   "item": "Final row labels depend on the window closing 2027-12-31 (decision 11-24b section 4); an SB1-only label before then is provisional by the common-label rule."
+  }
+ ],
+ "could_not_determine": [
+  "Whether DR4REC1 v1.1 (10.5281/zenodo.24517096) carries v1.0's archive (and so the matrix, CFG553, S3, GD1 files).",
+  "The number of parameters DPR1 fitted for its R1 NFW reference halo (MW24).",
+  "Whether the owner was told SPM1's and SMF1's NOT READY words before giving GO SPM1 (the approval file quotes only 'GO G1 and GO SPM1').",
+  "The current state of the SPM1 fetch beyond what the caller stated (no SPM1 DR4 output is in the repo; OUT is outside the repo and was not opened).",
+  "Whether rule 6 (adopted 2026-11-29) changes row 32's numbers beyond R_3 (RSC1 lists Milky Way rows but this inventory did not trace row 32 through it)."
+ ]
+}
