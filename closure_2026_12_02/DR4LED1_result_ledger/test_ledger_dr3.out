@@ -1,0 +1,41 @@
+DR4LED1 ledger test on the DR3 rehearsal. NON-SCORING: a code-path test of the ledger, evidence for nothing.
+kappa = 1/2 FITTED; footings never pooled; DR3 numbers are code-path tests, never results.
+LED1_MUTATE = 0
+scratch copy: 11 dry-run files and 10 rehearsal files (read-only on the repo)
+filler stdout:
+  | DR4LED1 ledger DR3_DRY_RUN_NON_SCORING (dr3, NON-SCORING code-path rehearsal): 75 rows
+  |   FILLED       30
+  |   WAITING      3
+  |   BY HAND      5
+  |   STATUS ONLY  37
+  |   PARSE FAILED 0
+  |   VOCAB FAIL   0
+  | wrote <outside the repo>/ledger/LEDGER_DR3_DRY_RUN_NON_SCORING.md / .json
+filler exit code 0
+PASS  C0 the filler exits 0 (no PARSE FAILED, no VOCAB FAIL)
+PASS  C1 all 75 ids exactly once, in ranked order (JSON); 75 rows
+PASS  C1b every id has exactly one heading in the markdown ledger
+PASS  C2 every computed row the DR3 rehearsal can fill is FILLED (30 rows); not: []
+PASS  C3 rows whose DR4-only inputs do not exist read WAITING (['MW17', 'MW18', 'W7']); not: []
+PASS  C4 status-only rows read STATUS ONLY and by-hand rows BY HAND; mismatches: []
+PASS  C5 every FILLED value equals the source file's text (259 values re-read from the scratch copies); mismatches: []
+PASS  C5b S1 canonical label equals the outcome map's printed token ('UNDECIDED')
+PASS  C5b S1 alt label equals the outcome map's printed token ('UNDECIDED')
+PASS  C5b W1 canonical delta_bar equals the JSON text (0.012349999999999986)
+PASS  C5b P9 CFG816's own label equals primary_label (UNDECIDED)
+PASS  C5b MW21 alt vector labels equal the LFL1 lines (['LEVEL', 'LEVEL'])
+PASS  C6 no word outside the allowed vocabulary appears in a label field; outside: []
+PASS  C6b no label field holds the word 'confirmed'
+PASS  C7 each footing on its own field and table line; every canonical field has its alt twin; 168 footing lines; problems: [] []
+PASS  C8 the ledger is headed as a code-path rehearsal, NON-SCORING, evidence for nothing
+PASS  C9 no home-directory path in the ledger files
+C10 synthetic captures in the DR4 print formats (zero numbers, id 'SYNTHETIC FORMAT TEST, NOT DATA'); the ledger of this run is not kept
+PASS  C10 the filler exits 0 on the synthetic DR4-format captures (exit 0)
+PASS  C10a MW1-MW5: mwb1_score.py --score lines read per analysis and COMMON, per footing (the data-value fields are not in this mode)
+PASS  C10b MW21 / MW22: lfl1_score.py --score lines and 'COMMON:' read
+PASS  C10c W4: dr4br1_name.py normal-mode line read (branch '-')
+PASS  C10d P7 Amendment 20 gate: the [aniso] line is quoted where [A20] reads MEASURABLE (canonical) and reads NOT QUOTED where it does not (alt)
+PASS  C10e rows whose DR4 outputs are absent read WAITING (S1, P9, MW15)
+counts: {'FILLED': 30, 'WAITING': 3, 'BY HAND': 5, 'STATUS ONLY': 37, 'PARSE FAILED': 0, 'VOCAB FAIL': 0}
+kept LEDGER_DR3_DRY_RUN_NON_SCORING.md / .json in the lane folder
+TEST ALL PASS
