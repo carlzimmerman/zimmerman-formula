@@ -186,7 +186,8 @@ def main():
         F.globlist("dep.notes", REL + "/NOTE_2026-12-02*.md")
         depfiles = ["dr4_push_2026_11_05/DP5_dr4_fetchers/DEPARTURES.md", "dr4_push_2026_11_05/DP9_gaia_login_hook/README.md",
                     "closure_2026_12_02/DR4BLK1_bulk_transport/DEPARTURES.md", "closure_2026_12_02/DR4BLK1_bulk_transport/w1_DEPARTURES.md",
-                    "closure_2026_12_02/DR4BLK1_bulk_transport/w3_DEPARTURES.md", "closure_2026_12_02/DR4PAR1_parallel_execution/DEPARTURES.md"]
+                    "closure_2026_12_02/DR4BLK1_bulk_transport/w3_DEPARTURES.md", "closure_2026_12_02/DR4PAR1_parallel_execution/DEPARTURES.md",
+                    "closure_2026_12_02/DR4SF1_needed_pairs_route/DEPARTURES.md"]
         hp = r"^(?:- \*\*|## )((?:D\d+|R-[a-z]))\b"
         dep_ids = []
         for j, p in enumerate(depfiles):
@@ -216,26 +217,26 @@ def main():
         while f"e7.{f}.{i}" in F.d:
             w(VB(f"e7.{f}.{i}")); i += 1
         w(r"\end{vbblock}")
-    w(r"\textbf{Counts and hashes.} Rows of the primary catalogue \texttt{" + G.tex_escape(os.path.basename(src["csv"])) + "}: " + S("cnt.csvrows") +
+    w(r"{\raggedright\textbf{Counts and hashes.} Rows of the primary catalogue \texttt{" + G.tex_escape(os.path.basename(src["csv"])) + "}: " + S("cnt.csvrows") +
       r"; pairs in the build record: " + S("cnt.build_npairs") +
       (r"; pairs as the pipeline prints them: " + S("cnt.logN") if "cnt.logN" in F.d else r"; the pipeline log was not on disk at build time") +
       (r"; deep pairs as the pipeline prints them: " + S("cnt.deep") if "cnt.deep" in F.d else
        r"; deep pairs: the frozen pipeline prints no deep-pair count for the catalogue fit, and none is computed here") +
       r". sha256 of the primary catalogue: \texttt{" + S("hash.csv") + r"}. The base-extract chunks (sha256): " +
-      "; ".join(S(f"chunk.{i}.n") + r" \texttt{" + S(f"chunk.{i}.h") + "}" for i in range(n3)) + ".\\par")
+      "; ".join(S(f"chunk.{i}.n") + r" \texttt{" + S(f"chunk.{i}.h") + "}" for i in range(n3)) + ".\\par}")
     w(r"\textbf{Cut flow} (the build record, in order): " + "; ".join(S(f"cut.{i}.name") + " " + S(f"cut.{i}.n") for i in range(len(cf))) + ".\\par")
-    w(r"\textbf{Neighbour cones.} " + ((r"Neighbours manifest sha256 \texttt{" + S("nm.sha") + "}" + ((r"; its transport line: " + S("nm.transport")) if "nm.transport" in F.d else "") + ". ")
+    w(r"{\raggedright\textbf{Neighbour cones.} " + ((r"Neighbours manifest sha256 \texttt{" + S("nm.sha") + "}" + ((r"; its transport line: " + S("nm.transport")) if "nm.transport" in F.d else "") + ". ")
                                        if "nm.sha" in F.d else r"No neighbours manifest was on disk at build time. ") +
-      r"The cones of cut-13 came from ESA's bulk files (decisions 2026-12-02c and 2026-12-02e); the archive spot-check word on disk at build time: " + S("w3.spot") + ".\\par")
+      r"The cones of cut-13 came from ESA's bulk files (decisions 2026-12-02c and 2026-12-02e); the archive spot-check word on disk at build time: " + S("w3.spot") + ".\\par}")
     w(r"\textbf{What is still to come.} The error given with each fit, sigma\_fit, is the statistical error of the fit only. The registered "
       r"systematic term sigma\_sys(b), the D2 rows, the robustness requirement, the R statistic and therefore every registered label are still "
       r"to come; " + r"\tocome{every registered label may read UNDECIDED}" + r". Contamination by unseen companions can only raise the velocity ratio.\par")
-    w(r"\textbf{Departures of release day, by name} (read from disk at build time). Owner decision files: " +
+    w(r"{\raggedright\textbf{Departures of release day, by name} (read from disk at build time). Owner decision files: " +
       "; ".join(r"\texttt{" + G.tex_escape(os.path.basename(x)) + "}" for x in F.d["dep.decisions"]["value"].split("\n")
                 if "RESULTS_DEPOSIT" not in x and "EARLY_NOTE_DEPOSIT" not in x) +
       ". Notes in the release folder: " + ("; ".join(r"\texttt{" + G.tex_escape(os.path.basename(x)) + "}" for x in F.d["dep.notes"]["value"].split("\n") if x) or "none") +
       ". Departure files: " + "; ".join(r"\texttt{" + G.tex_escape(p) + "} (" + (", ".join(S(f"depid.{j}.{i}") for i in range(n)) or "no numbered item") + ")"
-                                         for j, p, n in dep_ids) + ".\\par")
+                                         for j, p, n in dep_ids) + ".\\par}")
     w(r"\textbf{Reproduction.} The fit is deterministic: the frozen pipeline run with \nolinkurl{--catalog} on the catalogue named here reproduces the lines "
       r"of the two verbatim blocks. Every value in this note is read from the files named, by script; the Lean file \texttt{DR4RES1\_early.lean} certifies only that "
       r"each printed distance equals the difference of the printed values divided by the printed error, to the printed precision.\par")
