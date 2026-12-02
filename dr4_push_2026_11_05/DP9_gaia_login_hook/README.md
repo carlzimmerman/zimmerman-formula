@@ -13,3 +13,14 @@ for the release-day fetches. No query, table, column, cut or output changes; onl
   mode 644 -> FAILED PermissionError; a planted wrong user/password -> ESA answers 401 "Bad Credentials", FAILED,
   the script still runs; `-I` ignores it.
 - The session never reads, prints or logs the credentials file; it passes the path only.
+
+## v2 (2026-12-02 ~14:48Z)
+
+A second session found that v1's stderr status line was captured into the wrapper's `> ... 2>&1` outputs
+(`release_2026_12_02/G3_queries.adql` begins with "DP9: Gaia archive login OK"; its SELECT lines are unchanged), and
+that every python process logged in, offline steps included. v2: login happens only when a process imports
+`astroquery.gaia` (an import hook), and the status line goes to `DR4_GAIA_LOGIN_LOG` (default `dp9_login.log` next to
+the credentials file), never to stdout or stderr. Checks: an offline process (numpy only) makes no login and writes no
+line; an `astroquery.gaia` import logs in (`_TapPlus__isLoggedIn` True) and logs "login OK"; a missing credentials file
+logs "FAILED (FileNotFoundError)" and the script runs anonymous. The G3 fetch started before v2 keeps v1's behaviour
+for its own process. RESULT states which steps ran logged in (from the login log).
