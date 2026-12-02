@@ -22,3 +22,12 @@
     against an unlabelled fit, not support.
   - Kept for the search: the Solar System passes because the response depends on the body's own total acceleration, not
     on a potential.
+- 2026-12-02 about 21:35 UTC. **POST HOC information from the lead's DR4 shape test** (`closure_2026_12_03/ARA5_dr4_shape_test/RESULT.md`,
+  local commits 8e9cb98433 criteria, d7a7e0faa8 results; statistical errors only, no registered weight).
+  - Measured r_b, 2-30 kAU in seven bins: +0.031 to +0.104, a small excess rising slowly.
+  - Arm A's shape (QUMOND route) predicts 0.15-0.26 beyond 7 kAU: chi2 37.5 / 74.5 for 7 bins.
+  - The isotropic version is worse (62.7 / 111.9).
+  - A switch-off inside r_s fits best at r_s = 8 kAU, the grid top.
+  - Newton times a constant 1.044, the kind of factor unseen companions give, fits at chi2 5.1.
+  - **Tension recorded, not resolved:** this lane's frozen G2 is Arm A's registered band. A form fitted to the DR4 shape
+    would read FAILS at G2 as frozen. The shape stays information beside the gates; no gate is changed after the data.
