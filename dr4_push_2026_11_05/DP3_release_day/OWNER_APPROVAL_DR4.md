@@ -45,3 +45,9 @@ all_source_flags" to the cut-12 fetch as now placed, 16 counted tables plus 3 di
 line widens the scope of the G5 line above; it is not a new step:
 
 GO G5 2026-12-02 owner "Yes, approve the wider G5 fetch": DP5 fetch_nss_dr4.py --transport inlist on the sample's component ids, the 16 counted tables (A17's six; nss_acceleration_astro_supp, nss_multiple_orbits_supp, nss_two_body_orbit_supp, nss_resolved_pair_supp; bh_two_body_orbit, rvs_two_body_orbit, resolved_pair_orbit, rv_combined_orbital_solutions, rv_constrained_multiple_systems, rv_constrained_single_systems; decisions 2026-12-02 and 12-02b) + the 3 A17 diagnostic tables (nss_masses, nss_multiplicity, optical_pair) + the all_source_flags non_single_star join; preceded by SELECT DISTINCT solution_type on nss_resolved_pair and nss_resolved_pair_supp; < 50 MB; anonymous; after G3/G4
+
+Owner's words in chat, 2026-12-02 ~09:30 EST: "log me in then bro", then "Yes, I have one" (after ESA's anonymous queue
+refused every job from 06:00 EST). The fetches above run logged in to the owner's ESA Gaia archive account through
+dr4_push_2026_11_05/DP9_gaia_login_hook/ (credentials file written by the owner, never read by the session). Where a GO
+line above says "anonymous", the same step now runs logged in; nothing else in any line changes. This reverses decision
+2026-11-15b T3 for the release-day fetches.
