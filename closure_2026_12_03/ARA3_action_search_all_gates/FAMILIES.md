@@ -166,3 +166,18 @@
     (JCL1).
   - The record's own scoped statements: FINAL_THEORY section 4 (no term in reach reconciles the CMB, clusters and
     galaxies) and JCL1 line 14. Both are in the member sense, not theorems over every term.
+- 2026-12-03 about 01:30 UTC. **Family K re-opened under the registered DR4 result (ARA7 engine, 14 kernel-only draws:
+  mu_2, mu_3, mu_4, mu_5, mu_10, beta-QUMOND 2.5 and the original mu_exp, one-field AQUAL and QUMOND-type): every draw
+  DEAD, 12 first at G1 and 2 (mu_10) at G6** (`../ARA7_mutation_search_two_readings/engine/RESULT.md`).
+  - Calibration 8 / 8 cases and 7 / 7 tool checks; planted twins H0 and G3 caught. G1 for mu_5 and mu_exp re-run here
+    with ARA2's solver, independently of the engine's wiring: 0.637x / 1.271x and 4.115x / 5.224x Park, equal to the
+    engine.
+  - Only mu_10 passes G1 on both footings (0.19x / 0.50x); it is Newtonian at wide-binary separations (G2 FAILS), fails G6
+    9 / 9, and loses to nu_RAR on SPARC (`STANDING.md` line 386 at HEAD).
+  - Against the registered label, UNDECIDED: no kernel is excluded (gamma-hat crosses neither the screened line 1.1887 /
+    1.1716 nor the law-first line 0.9727 / 1.0201). G15 NOT DECIDED for every draw.
+  - Post hoc only: the original mu_exp's unscreened gamma_v (1.035 / 1.071) lies nearest the cleanest RUWE third (-0.46 /
+    -0.12 sigma); it fails G1 at 4.11x / 5.22x and G3.
+- 2026-12-03 about 01:30 UTC. **Where the search stands:** no action passes every gate; the name is not earned. The
+  owner-facing summary is `../CLOSING_STATEMENT.md`; form B's full-gate table is `formB_full_gates/TABLE.md` (9 PASSES,
+  6 FAILS, G15 NOT DECIDED).

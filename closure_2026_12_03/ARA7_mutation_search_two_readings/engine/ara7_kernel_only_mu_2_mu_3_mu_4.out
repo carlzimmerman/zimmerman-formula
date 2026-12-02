@@ -1,0 +1,122 @@
+ARA7 kernel-only draws (screen none, content none, clock off). The registered DR4 label is UNDECIDED; G15 NOT DECIDED for every draw.
+calibration record ara7_calibration.json: pass True, twin '', engine sha256 match True
+
+== ARA5 pipeline setup (model medians, 4 realisations; read-only exec)
+  done mu_2 AQUAL (39 s)
+  done mu_2 QUMOND (48 s)
+  done mu_3 AQUAL (68 s)
+  done mu_3 QUMOND (79 s)
+  done mu_4 AQUAL (99 s)
+  done mu_4 QUMOND (111 s)
+
+== KERNEL-ONLY ROWS (gates in order; POST HOC lines beside, never gates)
+
+-- mu_2 | AQUAL | screen none | content none | clock off
+   H0 (clock inertia, applies only if the kernel is carried by a dynamical clock): FAILS (x q(x) peaks at x = 0.786, then falls (worst step -3.9e-04))
+   G1 |Q2| / Park: 3.01 / 3.91 -> FAILS
+   G3 (monopole / tide over bound) Mars 0.0012 / 1.7, Saturn 0.0097 / 2.1 (can); Mars 0.0016 / 2.2, Saturn 0.014 / 2.8 (alt) -> FAILS
+   G6: FAILS can (9/9 cells excluded (quoted, G6 lane / D10)); FAILS alt
+   R: QUOTED STANDING.md:389 (f28): Cassini boundary n = 4 (mu_2 is not Cassini-safe); galaxy data reject n >= 3 only
+   G2 frozen estimator [total-mass, corrected]: [1.0264, 1.0339] / [1.0517, 1.0567] vs band -> FAILS
+   POST HOC [canonical] gamma_v (ARA5 pipeline, 4 real.) 1.0250 (spread 0.0152): -1.79 total sigma from gamma-hat 1.1375; -0.62 sigma from the cleanest third 1.065
+      r_b +0.008 +0.018 +0.028 +0.028 +0.028 +0.027 +0.026  pooled excess +0.0179; ARA5 chi2_0 10.6, c 1.026, chi2_c 2.6
+      D1 cleanest third +0.0190 (z +0.59), its lowest-acc third +0.0282 (z -0.73); low-minus-high mass +0.0051
+      (a') D2: gamma in 1.10-1.15 and pooled excess in +0.01..+0.04 -> not reported; (b) gamma-1 <= 0.01 -> not reported
+      against the registered DR4 label (UNDECIDED; screened excluded only at gamma-hat >= 1.1887, law-first only at <= 0.9727): not excluded (gamma-hat 1.1375 crosses neither line)
+   POST HOC [alt      ] gamma_v (ARA5 pipeline, 4 real.) 1.0431 (spread 0.0122): -2.00 total sigma from gamma-hat 1.1575; -0.58 sigma from the cleanest third 1.0775
+      r_b +0.011 +0.025 +0.041 +0.042 +0.043 +0.040 +0.040  pooled excess +0.0259; ARA5 chi2_0 5.8, c 1.018, chi2_c 2.0
+      D1 cleanest third +0.0276 (z +1.17), its lowest-acc third +0.0419 (z -0.10); low-minus-high mass +0.0072
+      (a') D2: gamma in 1.10-1.15 and pooled excess in +0.01..+0.04 -> not reported; (b) gamma-1 <= 0.01 -> not reported
+      against the registered DR4 label (UNDECIDED; screened excluded only at gamma-hat >= 1.1716, law-first only at <= 1.0201): not excluded (gamma-hat 1.1575 crosses neither line)
+
+-- mu_2 | QUMOND | screen none | content none | clock off
+   H0 (clock inertia, applies only if the kernel is carried by a dynamical clock): FAILS (x q(x) peaks at x = 0.786, then falls (worst step -3.9e-04))
+   G1 |Q2| / Park: 2.75 / 3.47 -> FAILS
+   G3 (monopole / tide over bound) Mars 0.0012 / 1.6, Saturn 0.0097 / 2 (can); Mars 0.0016 / 2, Saturn 0.014 / 2.5 (alt) -> FAILS
+   G6: FAILS can (9/9 cells excluded (quoted, G6 lane / D10)); FAILS alt  [AQUAL row as STAND-IN for QUMOND]
+   R: QUOTED STANDING.md:389 (f28): Cassini boundary n = 4 (mu_2 is not Cassini-safe); galaxy data reject n >= 3 only
+   G2 frozen estimator [total-mass, corrected]: [1.0339, 1.0364] / [1.0592, 1.0592] vs band -> FAILS
+   POST HOC [canonical] gamma_v (ARA5 pipeline, 4 real.) 1.0294 (spread 0.0151): -1.72 total sigma from gamma-hat 1.1375; -0.55 sigma from the cleanest third 1.065
+      r_b +0.008 +0.019 +0.031 +0.030 +0.031 +0.030 +0.028  pooled excess +0.0191; ARA5 chi2_0 9.7, c 1.024, chi2_c 2.4
+      D1 cleanest third +0.0203 (z +0.68), its lowest-acc third +0.0308 (z -0.61); low-minus-high mass +0.0055
+      (a') D2: gamma in 1.10-1.15 and pooled excess in +0.01..+0.04 -> not reported; (b) gamma-1 <= 0.01 -> not reported
+      against the registered DR4 label (UNDECIDED; screened excluded only at gamma-hat >= 1.1887, law-first only at <= 0.9727): not excluded (gamma-hat 1.1375 crosses neither line)
+   POST HOC [alt      ] gamma_v (ARA5 pipeline, 4 real.) 1.0487 (spread 0.0139): -1.90 total sigma from gamma-hat 1.1575; -0.49 sigma from the cleanest third 1.0775
+      r_b +0.011 +0.027 +0.044 +0.046 +0.047 +0.045 +0.045  pooled excess +0.0280; ARA5 chi2_0 4.8, c 1.015, chi2_c 1.9
+      D1 cleanest third +0.0301 (z +1.34), its lowest-acc third +0.0463 (z +0.10); low-minus-high mass +0.0079
+      (a') D2: gamma in 1.10-1.15 and pooled excess in +0.01..+0.04 -> not reported; (b) gamma-1 <= 0.01 -> not reported
+      against the registered DR4 label (UNDECIDED; screened excluded only at gamma-hat >= 1.1716, law-first only at <= 1.0201): not excluded (gamma-hat 1.1575 crosses neither line)
+
+-- mu_3 | AQUAL | screen none | content none | clock off
+   H0 (clock inertia, applies only if the kernel is carried by a dynamical clock): FAILS (x q(x) peaks at x = 0.576, then falls (worst step -6.4e-04))
+   G1 |Q2| / Park: 1.66 / 2.52 -> FAILS
+   G3 (monopole / tide over bound) Mars 1.3e-13 / 0.94, Saturn 2.6e-14 / 1.2 (can); Mars 3.4e-14 / 1.4, Saturn 6.8e-15 / 1.8 (alt) -> FAILS
+   G6: FAILS can (BRACKETED between mu_2 and mu_10 (both quoted 9/9; cellwise minimum excluded in 9/9)); FAILS alt
+   R: QUOTED STANDING.md:387 (coordinator's 386): with a0 and disc M/L profiled, mu_10 and every Cassini-safe mu_n (n >= 3) lose to nu_RAR on SPARC in >= 99.8 % of paired galaxy resamples; STANDING.md:389 (f28): the Cassini boundary is n = 4 and the galaxy data reject every n >= 3
+   G2 frozen estimator [total-mass, corrected]: [0.9989, 0.9989] / [1.0092, 1.0067] vs band -> FAILS
+   POST HOC [canonical] gamma_v (ARA5 pipeline, 4 real.) 0.9950 (spread 0.0152): -2.27 total sigma from gamma-hat 1.1375; -1.08 sigma from the cleanest third 1.065
+      r_b +0.001 +0.004 +0.006 +0.004 +0.003 +0.003 +0.001  pooled excess +0.0031; ARA5 chi2_0 24.2, c 1.041, chi2_c 4.7
+      D1 cleanest third +0.0028 (z -0.49), its lowest-acc third +0.0029 (z -1.89); low-minus-high mass +0.0004
+      (a') D2: gamma in 1.10-1.15 and pooled excess in +0.01..+0.04 -> not reported; (b) gamma-1 <= 0.01 -> REPORTED under (b) POST HOC
+      against the registered DR4 label (UNDECIDED; screened excluded only at gamma-hat >= 1.1887, law-first only at <= 0.9727): not excluded (gamma-hat 1.1375 crosses neither line)
+   POST HOC [alt      ] gamma_v (ARA5 pipeline, 4 real.) 1.0019 (spread 0.0138): -2.72 total sigma from gamma-hat 1.1575; -1.28 sigma from the cleanest third 1.0775
+      r_b +0.002 +0.007 +0.011 +0.008 +0.007 +0.005 +0.004  pooled excess +0.0061; ARA5 chi2_0 20.9, c 1.038, chi2_c 4.2
+      D1 cleanest third +0.0062 (z -0.27), its lowest-acc third +0.0082 (z -1.65); low-minus-high mass +0.0014
+      (a') D2: gamma in 1.10-1.15 and pooled excess in +0.01..+0.04 -> not reported; (b) gamma-1 <= 0.01 -> REPORTED under (b) POST HOC
+      against the registered DR4 label (UNDECIDED; screened excluded only at gamma-hat >= 1.1716, law-first only at <= 1.0201): not excluded (gamma-hat 1.1575 crosses neither line)
+
+-- mu_3 | QUMOND | screen none | content none | clock off
+   H0 (clock inertia, applies only if the kernel is carried by a dynamical clock): FAILS (x q(x) peaks at x = 0.576, then falls (worst step -6.4e-04))
+   G1 |Q2| / Park: 1.57 / 2.34 -> FAILS
+   G3 (monopole / tide over bound) Mars 1.3e-13 / 0.89, Saturn 2.6e-14 / 1.1 (can); Mars 3.4e-14 / 1.3, Saturn 6.8e-15 / 1.7 (alt) -> FAILS
+   G6: FAILS can (BRACKETED between mu_2 and mu_10 (both quoted 9/9; cellwise minimum excluded in 9/9)); FAILS alt  [AQUAL row as STAND-IN for QUMOND]
+   R: QUOTED STANDING.md:387 (coordinator's 386): with a0 and disc M/L profiled, mu_10 and every Cassini-safe mu_n (n >= 3) lose to nu_RAR on SPARC in >= 99.8 % of paired galaxy resamples; STANDING.md:389 (f28): the Cassini boundary is n = 4 and the galaxy data reject every n >= 3
+   G2 frozen estimator [total-mass, corrected]: [1.0014, 1.0014] / [1.0142, 1.0092] vs band -> FAILS
+   POST HOC [canonical] gamma_v (ARA5 pipeline, 4 real.) 0.9969 (spread 0.0147): -2.24 total sigma from gamma-hat 1.1375; -1.05 sigma from the cleanest third 1.065
+      r_b +0.001 +0.004 +0.007 +0.005 +0.004 +0.003 +0.002  pooled excess +0.0035; ARA5 chi2_0 23.7, c 1.040, chi2_c 4.6
+      D1 cleanest third +0.0034 (z -0.46), its lowest-acc third +0.0039 (z -1.84); low-minus-high mass +0.0006
+      (a') D2: gamma in 1.10-1.15 and pooled excess in +0.01..+0.04 -> not reported; (b) gamma-1 <= 0.01 -> REPORTED under (b) POST HOC
+      against the registered DR4 label (UNDECIDED; screened excluded only at gamma-hat >= 1.1887, law-first only at <= 0.9727): not excluded (gamma-hat 1.1375 crosses neither line)
+   POST HOC [alt      ] gamma_v (ARA5 pipeline, 4 real.) 1.0050 (spread 0.0140): -2.67 total sigma from gamma-hat 1.1575; -1.23 sigma from the cleanest third 1.0775
+      r_b +0.003 +0.007 +0.013 +0.010 +0.010 +0.008 +0.006  pooled excess +0.0070; ARA5 chi2_0 19.9, c 1.037, chi2_c 4.0
+      D1 cleanest third +0.0072 (z -0.20), its lowest-acc third +0.0104 (z -1.54); low-minus-high mass +0.0018
+      (a') D2: gamma in 1.10-1.15 and pooled excess in +0.01..+0.04 -> not reported; (b) gamma-1 <= 0.01 -> REPORTED under (b) POST HOC
+      against the registered DR4 label (UNDECIDED; screened excluded only at gamma-hat >= 1.1716, law-first only at <= 1.0201): not excluded (gamma-hat 1.1575 crosses neither line)
+
+-- mu_4 | AQUAL | screen none | content none | clock off
+   H0 (clock inertia, applies only if the kernel is carried by a dynamical clock): FAILS (x q(x) peaks at x = 0.529, then falls (worst step -8.3e-04))
+   G1 |Q2| / Park: 0.99 / 1.74 -> FAILS
+   G3 (monopole / tide over bound) Mars 1.3e-13 / 0.56, Saturn 2.7e-14 / 0.7 (can); Mars 2.1e-14 / 0.98, Saturn 4.1e-15 / 1.2 (alt) -> FAILS
+   G6: FAILS can (BRACKETED between mu_2 and mu_10 (both quoted 9/9; cellwise minimum excluded in 9/9)); FAILS alt
+   R: QUOTED STANDING.md:387 (coordinator's 386): with a0 and disc M/L profiled, mu_10 and every Cassini-safe mu_n (n >= 3) lose to nu_RAR on SPARC in >= 99.8 % of paired galaxy resamples; STANDING.md:389 (f28): the Cassini boundary is n = 4 and the galaxy data reject every n >= 3
+   G2 frozen estimator [total-mass, corrected]: [0.9914, 0.9914] / [0.9942, 0.9942] vs band -> FAILS
+   POST HOC [canonical] gamma_v (ARA5 pipeline, 4 real.) 0.9900 (spread 0.0152): -2.34 total sigma from gamma-hat 1.1375; -1.15 sigma from the cleanest third 1.065
+      r_b +0.000 +0.001 +0.001 -0.001 -0.002 -0.002 -0.003  pooled excess +0.0001; ARA5 chi2_0 27.8, c 1.044, chi2_c 5.4
+      D1 cleanest third -0.0001 (z -0.69), its lowest-acc third -0.0019 (z -2.11); low-minus-high mass -0.0002
+      (a') D2: gamma in 1.10-1.15 and pooled excess in +0.01..+0.04 -> not reported; (b) gamma-1 <= 0.01 -> REPORTED under (b) POST HOC
+      against the registered DR4 label (UNDECIDED; screened excluded only at gamma-hat >= 1.1887, law-first only at <= 0.9727): not excluded (gamma-hat 1.1375 crosses neither line)
+   POST HOC [alt      ] gamma_v (ARA5 pipeline, 4 real.) 0.9887 (spread 0.0153): -2.95 total sigma from gamma-hat 1.1575; -1.50 sigma from the cleanest third 1.0775
+      r_b +0.001 +0.002 +0.002 -0.001 -0.003 -0.003 -0.004  pooled excess +0.0007; ARA5 chi2_0 27.2, c 1.043, chi2_c 5.4
+      D1 cleanest third +0.0004 (z -0.66), its lowest-acc third -0.0020 (z -2.11); low-minus-high mass -0.0001
+      (a') D2: gamma in 1.10-1.15 and pooled excess in +0.01..+0.04 -> not reported; (b) gamma-1 <= 0.01 -> REPORTED under (b) POST HOC
+      against the registered DR4 label (UNDECIDED; screened excluded only at gamma-hat >= 1.1716, law-first only at <= 1.0201): not excluded (gamma-hat 1.1575 crosses neither line)
+
+-- mu_4 | QUMOND | screen none | content none | clock off
+   H0 (clock inertia, applies only if the kernel is carried by a dynamical clock): FAILS (x q(x) peaks at x = 0.529, then falls (worst step -8.3e-04))
+   G1 |Q2| / Park: 0.936 / 1.62 -> FAILS
+   G3 (monopole / tide over bound) Mars 1.3e-13 / 0.53, Saturn 2.7e-14 / 0.66 (can); Mars 2.1e-14 / 0.92, Saturn 4.1e-15 / 1.2 (alt) -> FAILS
+   G6: FAILS can (BRACKETED between mu_2 and mu_10 (both quoted 9/9; cellwise minimum excluded in 9/9)); FAILS alt  [AQUAL row as STAND-IN for QUMOND]
+   R: QUOTED STANDING.md:387 (coordinator's 386): with a0 and disc M/L profiled, mu_10 and every Cassini-safe mu_n (n >= 3) lose to nu_RAR on SPARC in >= 99.8 % of paired galaxy resamples; STANDING.md:389 (f28): the Cassini boundary is n = 4 and the galaxy data reject every n >= 3
+   G2 frozen estimator [total-mass, corrected]: [0.9914, 0.9964] / [0.9967, 0.9967] vs band -> FAILS
+   POST HOC [canonical] gamma_v (ARA5 pipeline, 4 real.) 0.9900 (spread 0.0152): -2.34 total sigma from gamma-hat 1.1375; -1.15 sigma from the cleanest third 1.065
+      r_b +0.000 +0.001 +0.001 -0.001 -0.002 -0.001 -0.002  pooled excess +0.0002; ARA5 chi2_0 27.6, c 1.044, chi2_c 5.3
+      D1 cleanest third +0.0000 (z -0.68), its lowest-acc third -0.0016 (z -2.09); low-minus-high mass +0.0000
+      (a') D2: gamma in 1.10-1.15 and pooled excess in +0.01..+0.04 -> not reported; (b) gamma-1 <= 0.01 -> REPORTED under (b) POST HOC
+      against the registered DR4 label (UNDECIDED; screened excluded only at gamma-hat >= 1.1887, law-first only at <= 0.9727): not excluded (gamma-hat 1.1375 crosses neither line)
+   POST HOC [alt      ] gamma_v (ARA5 pipeline, 4 real.) 0.9900 (spread 0.0152): -2.93 total sigma from gamma-hat 1.1575; -1.48 sigma from the cleanest third 1.0775
+      r_b +0.001 +0.002 +0.003 +0.000 -0.002 -0.002 -0.003  pooled excess +0.0012; ARA5 chi2_0 26.6, c 1.043, chi2_c 5.2
+      D1 cleanest third +0.0008 (z -0.63), its lowest-acc third -0.0010 (z -2.06); low-minus-high mass +0.0000
+      (a') D2: gamma in 1.10-1.15 and pooled excess in +0.01..+0.04 -> not reported; (b) gamma-1 <= 0.01 -> REPORTED under (b) POST HOC
+      against the registered DR4 label (UNDECIDED; screened excluded only at gamma-hat >= 1.1716, law-first only at <= 1.0201): not excluded (gamma-hat 1.1575 crosses neither line)
+
+runtime 111 s
