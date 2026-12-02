@@ -1,0 +1,43 @@
+ANU1 laws: coefficient c0 u^p in angle unit u (rad per unit); selected unit u* = c0^(-1/p)
+  L1   arc length s = r theta                       LOCAL  p =  1  u* = 1.000000 rad      S1 pass  S2 -
+  L2   analyticity sin x ~ x, e^{i x}               LOCAL  p =  1  u* = 1.000000 rad      S1 pass  S2 -
+  L3   cap area dA = r^2 dOmega                     LOCAL  p =  2  u* = 1.000000 rad      S1 pass  S2 -
+  L4   rotation generators exp(-i theta J/hbar)     LOCAL  p =  1  u* = 1.000000 rad      S1 pass  S2 -
+  L5   Berry phase gamma = s Omega (s free)         LOCAL  p =  1  u* = free label        S1 fail  S2 -
+  L6   periodicity: one full turn                   GLOBAL p = -1  u* = 6.283185 rad      S1 pass  S2 -
+  L7   Gauss-Bonnet: int K dA = 2 pi chi            GLOBAL p = -1  u* = 6.283185 rad      S1 pass  S2 -
+  L8   Chern / monopole count over the sphere       GLOBAL p = -2  u* = 3.544908 rad      S1 pass  S2 -
+  L9   Gauss flux Phi = Omega_sky G M               GLOBAL p = -2  u* = 3.544908 rad      S1 pass  lambda_sr = 12.566371  S2 fail
+  L10  Poisson trace div g = -Omega_sky G rho       GLOBAL p = -2  u* = 3.544908 rad      S1 pass  lambda_sr = 12.566371  S2 fail
+  L11  Newton two-body F = G M m / r^2              none   p =  0  u* = none (p = 0)      S1 fail  lambda_sr = 1.000000  S2 pass
+  L12  per-direction tidal (Omega_sky/3) G rho      GLOBAL p = -2  u* = 2.046653 rad      S1 pass  lambda_sr = 4.188790  S2 fail
+
+Radian-selecting rows (S1, u* = 1): L1, L2, L3, L4
+Source rows that pass S1 and their unit: L9 u* = 3.5449 rad, lambda_sr = 12.5664; L10 u* = 3.5449 rad, lambda_sr = 12.5664; L12 u* = 2.0467 rad, lambda_sr = 4.1888
+lambda = 1 rows: L11 (S1 fail)
+
+kappa = f sqrt(lambda_sr) for the source rows:
+  L9   f = 1/2       kappa =   1.7725  can2s -  alt2s -
+  L9   f = 1         kappa =   3.5449  can2s -  alt2s -
+  L9   f = 2 pi      kappa =  22.2733  can2s -  alt2s -
+  L9   f = 1/(2 pi)  kappa =   0.5642  can2s in  alt2s -
+  L12  f = 1/2       kappa =   1.0233  can2s -  alt2s -
+  L12  f = 1         kappa =   2.0467  can2s -  alt2s -
+  L12  f = 2 pi      kappa =  12.8595  can2s -  alt2s -
+  L12  f = 1/(2 pi)  kappa =   0.3257  can2s in  alt2s in
+  L11  f = 1/2       kappa =   0.5000  can2s in  alt2s in
+  L11  f = 1         kappa =   1.0000  can2s -  alt2s -
+  L11  f = 2 pi      kappa =   6.2832  can2s -  alt2s -
+  L11  f = 1/(2 pi)  kappa =   0.1592  can2s -  alt2s -
+
+Q2 (angle as base dimension, G read per sr): kappa would carry an angle; 1/2 rad = 28.648 deg = 0.07958 turn (= 1/(4 pi)). G read angle-free: kappa a pure number.
+
+WORD: RADIAN LOCAL, SOURCE GLOBAL
+
+Known answers: KA1 PASS, KA2 PASS, KA3 PASS, KA4 PASS, KA5 PASS
+
+=== MUTATE twins ===
+TW1 (sky of 1 sr): PHYSICAL STERADIAN FOUND -> BITES
+TW2 (drop LOCAL rows L1-L5): (no frozen word applies) -> BITES
+TW3 (spin fixed s = 1): L5 u* = 1.0, radian selected -> BITES
+All twins bite: exit 1 (chain6 convention).
