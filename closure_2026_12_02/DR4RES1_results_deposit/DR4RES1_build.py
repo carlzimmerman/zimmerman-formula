@@ -165,9 +165,15 @@ def collect_members():
             if f not in KIT_OUT:
                 cand.append(os.path.relpath(os.path.join(root, f), ROOT))
     members, excluded = [], []
+    ignored = set(subprocess.run(["git", "-C", ROOT, "check-ignore", "--stdin"], input="\n".join(sorted(set(cand))),
+                                 capture_output=True, text=True).stdout.split())
     for rel in sorted(set(cand)):
         name = os.path.basename(rel)
         full = os.path.join(ROOT, rel)
+        if rel in ignored:                 # a git-ignored file (run logs) can never equal a committed copy; the record keeps committed copies
+            excluded.append(dict(path=rel, reason="git-ignored (cannot be committed); not part of the committed record",
+                                 sha256=sha_file(full)))
+            continue
         if any(s in rel for s in SKIP_NAMES):
             excluded.append(dict(path=rel, reason="not part of the results (DR3 rehearsal or cache)")); continue
         if rel.endswith(DATA_EXT) or "/datamodel/" in rel:

@@ -96,6 +96,7 @@ called by the generator; every value a fact read from a named file):
   seven registered r_b bins (left, nothing fitted) and ARA5's templates (middle and right, marked post hoc), 7 the ladder shifts.
 - Lean: 16 theorems on the PRINTED numbers of `outcome_map_dr4.out` (total sigma, both distances, three edges, the label rows,
   R below its kill line), each with a failing twin; half a unit of the fourth decimal (0.00005) is allowed as a structural literal.
+- Build: git-ignored files (run logs) are excluded from the archive with their sha256 (they can never be committed, so F1 could never pass with them).
 - Audit: C15 recomputes every plotted value (figures 1-4 by the early audit's code, 5-7 by the audit's own) and reads the figure
   text; C16 the wording rules (no confirm / support / favour / rule-out sentence outside the frozen labels and the owner's quoted
   words, every post hoc item says so, UNDECIDED explained once, page one carries both footings' numbers and labels, the erratum
