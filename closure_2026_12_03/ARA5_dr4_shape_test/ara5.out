@@ -1,0 +1,102 @@
+ARA5: POST HOC, information only; statistical errors only; no registered weight. kappa = 1/2 FITTED; footings never pooled.
+  pipeline sha256 7c884e0e0a4cb9cb (read-only); catalogue dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/wide_binaries_dr4.csv sha256 43badf73ec687097
+
+== K0: pipeline mirror vs wbp.make_population (seed 4711, N 200,000)
+K0 PASS: keys ['M_obs', 'd_obs', 'g_proj', 'g_true', 'npmx', 'npmy', 'pmx', 'pmy', 's_obs', 'vc_obs'] bit-identical: True
+
+== K3: DP8's registered r_b on the DR4 catalogue
+     2-   3 kAU n  2286 r_b +0.0310 +- 0.0164
+     3-   5 kAU n  2215 r_b +0.0291 +- 0.0155
+     5-   7 kAU n  1052 r_b +0.0810 +- 0.0254
+     7-  10 kAU n   846 r_b +0.0627 +- 0.0280
+    10-  15 kAU n   619 r_b +0.0726 +- 0.0401
+    15-  20 kAU n   262 r_b +0.0494 +- 0.0643
+    20-  30 kAU n   136 r_b +0.1035 +- 0.0839
+K3 PASS: seven printed r_b values and errors reproduced to 4 decimals: True
+
+T2a PASS: injected velocity boost 1.05 into a 7,416-pair Newtonian mock; registered estimator weighted mean r_b +0.0516 +- 0.0080 (target +0.0500); bins +0.046 +0.085 -0.009 +0.052 +0.064 +0.089 +0.007
+
+== (i) predicted r_b on the DR4 catalogue's own pairs (CW1 orbit route, K = 40 orbits per pair)
+  7416 pairs, 296,640 pair-orbits; Newton pair-orbit counts per bin 91440 88600 42080 33840 24760 10480 5440
+  [canonical] a0 9.36e-11; M1 external field 1.778e-10 observed -> Newtonian eta 1.28969 a0 (Amendment 10's y_extN 1.289 / 0.992)
+  [alt] a0 1.13e-10; M1 external field 1.778e-10 observed -> Newtonian eta 0.99272 a0 (Amendment 10's y_extN 1.289 / 0.992)
+  [canonical] done (20 s)
+  [alt] done (36 s)
+K1a PASS: Newton through the r_b chain gives r_b = 0 in every bin (catalogue route and pipeline-population route)
+T1 PASS: M1 canonical chi2_0 37.466 -> 52.404 with bins 1 and 7 swapped
+
+== (ii) gamma_inf the frozen pipeline would report (CW1's route: master 1,000,000, N_data 30,000, 4 shared realisations)
+  T2b inject declared shape 1.0000 -> 0.9937 (spread 0.0164, tol 0.02)
+  T2b inject declared shape 1.1614 -> 1.1525 (spread 0.0167, tol 0.02)
+T2b PASS: pipeline recovers its declared shape at 1.00 and 1.1614
+  [canonical] done (55 s)
+  [alt] done (63 s)
+K1b PASS: Newton through the pipeline gamma_inf 0.9937 / 0.9937 (line |g - 1| < 0.03; record 0.9919 / 0.9794 FN6, 1.002 / 1.010 CW1)
+
+== K2: CW1's own PQ configuration (CW1 nu, observed field 1.9e-10, CW1 constants) through this chain
+  [canonical] DR3 Q_pred PQ +0.0514 (CW1 +0.0514) ok; N -0.0010; pipeline gamma_inf 1.1487 (spread 0.0157) vs CW1 1.149 +- 0.027 ok
+  [alt] DR3 Q_pred PQ +0.0542 (CW1 +0.0542) ok; N -0.0030; pipeline gamma_inf 1.1762 (spread 0.0177) vs CW1 1.208 +- 0.007 DIFFERENT
+K2 FAIL: CW1's PQ reproduced through this chain
+
+======================================================================================================================
+RESULT TABLES (POST HOC, information only; statistical errors only; no registered weight; the registered systematic error does not exist yet)
+======================================================================================================================
+
+[canonical] a0 9.36e-11; measured gamma-hat 1.1375 +- 0.0475 (sigma_fit); measured r_b +0.0310 +0.0291 +0.0810 +0.0627 +0.0726 +0.0494 +0.1035
+  model                  gamma_inf  d_gam  chi2_0      p_0      c  chi2_c      p_c  word (no offset) word (contam.)   predicted r_b (7 bins)
+  M0_Newton         0.9937(0.0164)  +3.03   27.67 2.52e-04  1.044    5.14 5.26e-01  DISFAVOURED      DISFAVOURED      +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000
+  M1_ArmA           1.1656(0.0160)  -0.59   37.47 3.83e-06  1.000   37.47 1.43e-06  DISFAVOURED      DISFAVOURED      +0.043 +0.089 +0.135 +0.151 +0.157 +0.155 +0.157
+  M2_iso            1.2462(0.0187)  -2.29   62.66 4.44e-11  1.000   62.66 1.30e-11  DISFAVOURED      DISFAVOURED      +0.044 +0.093 +0.151 +0.185 +0.204 +0.211 +0.213
+  M4a_MI_noEF      1.5000 (number)  -7.63 1198.40 1.57e-254  1.000 1198.40 1.06e-255  DISFAVOURED      DISFAVOURED      +0.106 +0.213 +0.369 +0.531 +0.754 +0.992 +1.230
+  M4b_MI_EFquad     1.1881(0.0146)  -1.07  107.21 3.48e-20  1.000  107.21 7.83e-21  DISFAVOURED      DISFAVOURED      +0.076 +0.130 +0.178 +0.199 +0.208 +0.213 +0.213
+  M3a_rs0.3         1.1656(0.0160)  -0.59   37.45 3.85e-06  1.000   37.45 1.44e-06  DISFAVOURED      DISFAVOURED      +0.043 +0.089 +0.135 +0.151 +0.157 +0.155 +0.157
+  M3a_rs0.5         1.1656(0.0160)  -0.59   37.39 3.96e-06  1.000   37.39 1.48e-06  DISFAVOURED      DISFAVOURED      +0.043 +0.089 +0.135 +0.151 +0.157 +0.155 +0.157
+  M3a_rs1           1.1681(0.0142)  -0.64   36.94 4.81e-06  1.000   36.94 1.81e-06  DISFAVOURED      DISFAVOURED      +0.042 +0.088 +0.135 +0.151 +0.157 +0.155 +0.157
+  M3a_rs2           1.1744(0.0159)  -0.78   33.99 1.73e-05  1.000   33.99 6.76e-06  DISFAVOURED      DISFAVOURED      +0.037 +0.084 +0.133 +0.150 +0.157 +0.155 +0.157
+  M3a_rs3           1.1856(0.0165)  -1.01   28.30 1.94e-04  1.000   28.30 8.24e-05  DISFAVOURED      DISFAVOURED      +0.029 +0.075 +0.126 +0.147 +0.156 +0.155 +0.156
+  M3a_rs5           1.2019(0.0184)  -1.36   17.44 1.48e-02  1.000   17.44 7.80e-03  MARGINAL         MARGINAL         +0.018 +0.053 +0.106 +0.135 +0.151 +0.153 +0.156
+  M3a_rs8           1.2050(0.0194)  -1.42    9.30 2.32e-01  1.000    9.30 1.58e-01  ALLOWED          ALLOWED          +0.009 +0.030 +0.071 +0.106 +0.135 +0.147 +0.154
+  M3b_rs0.3         1.2462(0.0187)  -2.29   62.64 4.48e-11  1.000   62.64 1.31e-11  DISFAVOURED      DISFAVOURED      +0.044 +0.093 +0.151 +0.185 +0.204 +0.211 +0.213
+  M3b_rs0.5         1.2462(0.0187)  -2.29   62.58 4.60e-11  1.000   62.58 1.34e-11  DISFAVOURED      DISFAVOURED      +0.044 +0.093 +0.151 +0.185 +0.204 +0.211 +0.213
+  M3b_rs1           1.2481(0.0189)  -2.33   62.08 5.80e-11  1.000   62.08 1.70e-11  DISFAVOURED      DISFAVOURED      +0.043 +0.092 +0.151 +0.185 +0.204 +0.211 +0.213
+  M3b_rs2           1.2537(0.0172)  -2.45   58.51 2.99e-10  1.000   58.51 9.02e-11  DISFAVOURED      DISFAVOURED      +0.038 +0.088 +0.148 +0.183 +0.203 +0.211 +0.213
+  M3b_rs3           1.2631(0.0189)  -2.64   51.76 6.52e-09  1.000   51.76 2.09e-09  DISFAVOURED      DISFAVOURED      +0.031 +0.079 +0.142 +0.180 +0.202 +0.211 +0.212
+  M3b_rs5           1.2825(0.0191)  -3.05   36.44 5.98e-06  1.000   36.44 2.26e-06  DISFAVOURED      DISFAVOURED      +0.019 +0.057 +0.119 +0.165 +0.195 +0.208 +0.211
+  M3b_rs8           1.2775(0.0222)  -2.95   21.13 3.58e-03  1.000   21.13 1.74e-03  MARGINAL         DISFAVOURED      +0.010 +0.033 +0.082 +0.130 +0.176 +0.200 +0.208
+  M5_MOND_1.33     1.3300 (number)  -4.05  117.63 2.39e-22  1.000  117.63 5.13e-23  DISFAVOURED      DISFAVOURED      +0.063 +0.112 +0.173 +0.219 +0.261 +0.290 +0.304
+  M5_MG_1.137      1.1370 (number)  +0.01    4.54 7.16e-01  1.000    4.54 6.04e-01  ALLOWED          ALLOWED          +0.026 +0.047 +0.074 +0.091 +0.108 +0.119 +0.127
+  M5_MI_1.09       1.0900 (number)  +1.00    2.63 9.17e-01  1.008    1.85 9.33e-01  ALLOWED          ALLOWED          +0.017 +0.030 +0.048 +0.060 +0.071 +0.078 +0.084
+  M3a scan: best r_s 8 kAU (chi2_0 9.30); Delta chi2 <= 1 grid points [8.0] (touches a grid end); with contamination factor: best r_s 8 kAU (chi2_c 9.30)
+  M3b scan: best r_s 8 kAU (chi2_0 21.13); Delta chi2 <= 1 grid points [8.0] (touches a grid end); with contamination factor: best r_s 8 kAU (chi2_c 21.13)
+  r_b cross-check on the pipeline's own population (mu-averaged M1), information: M1_ArmA +0.030 +0.074 +0.126 +0.151 +0.156 +0.156 +0.156; M2_iso +0.030 +0.076 +0.134 +0.176 +0.200 +0.207 +0.210; M4b_MI_EFquad +0.060 +0.116 +0.169 +0.195 +0.207 +0.209 +0.210; M5_MG_1.137 +0.021 +0.039 +0.064 +0.085 +0.105 +0.117 +0.125
+
+[alt] a0 1.13e-10; measured gamma-hat 1.1575 +- 0.0487 (sigma_fit); measured r_b +0.0310 +0.0291 +0.0810 +0.0627 +0.0726 +0.0494 +0.1035
+  model                  gamma_inf  d_gam  chi2_0      p_0      c  chi2_c      p_c  word (no offset) word (contam.)   predicted r_b (7 bins)
+  M0_Newton         0.9937(0.0151)  +3.36   27.67 2.52e-04  1.044    5.14 5.26e-01  DISFAVOURED      DISFAVOURED      +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000
+  M1_ArmA           1.2044(0.0183)  -0.96   74.47 1.83e-13  1.000   74.47 4.92e-14  DISFAVOURED      DISFAVOURED      +0.054 +0.109 +0.166 +0.186 +0.195 +0.193 +0.194
+  M2_iso            1.2925(0.0213)  -2.77  111.85 3.79e-21  1.000  111.85 8.35e-22  DISFAVOURED      DISFAVOURED      +0.056 +0.113 +0.181 +0.223 +0.246 +0.255 +0.258
+  M4a_MI_noEF      1.5000 (number)  -7.03 1477.38 0.00e+00  1.000 1477.38 0.00e+00  DISFAVOURED      DISFAVOURED      +0.124 +0.242 +0.410 +0.584 +0.822 +1.074 +1.324
+  M4b_MI_EFquad     1.2200(0.0217)  -1.28  183.15 4.21e-36  1.000  183.15 7.27e-37  DISFAVOURED      DISFAVOURED      +0.094 +0.157 +0.214 +0.240 +0.252 +0.258 +0.258
+  M3a_rs0.3         1.2044(0.0183)  -0.96   74.45 1.85e-13  1.000   74.45 4.97e-14  DISFAVOURED      DISFAVOURED      +0.054 +0.109 +0.166 +0.186 +0.195 +0.193 +0.194
+  M3a_rs0.5         1.2044(0.0183)  -0.96   74.37 1.92e-13  1.000   74.37 5.17e-14  DISFAVOURED      DISFAVOURED      +0.054 +0.109 +0.166 +0.186 +0.195 +0.193 +0.194
+  M3a_rs1           1.2056(0.0196)  -0.99   73.49 2.90e-13  1.000   73.49 7.84e-14  DISFAVOURED      DISFAVOURED      +0.053 +0.108 +0.165 +0.186 +0.195 +0.193 +0.194
+  M3a_rs2           1.2144(0.0197)  -1.17   67.79 4.13e-12  1.000   67.79 1.16e-12  DISFAVOURED      DISFAVOURED      +0.046 +0.103 +0.162 +0.185 +0.194 +0.192 +0.194
+  M3a_rs3           1.2325(0.0154)  -1.54   58.09 3.63e-10  1.000   58.09 1.10e-10  DISFAVOURED      DISFAVOURED      +0.037 +0.092 +0.155 +0.182 +0.193 +0.192 +0.194
+  M3a_rs5           1.2519(0.0162)  -1.94   37.35 4.02e-06  1.000   37.35 1.50e-06  DISFAVOURED      DISFAVOURED      +0.022 +0.064 +0.130 +0.168 +0.187 +0.190 +0.194
+  M3a_rs8           1.2525(0.0186)  -1.95   18.64 9.39e-03  1.000   18.64 4.82e-03  MARGINAL         MARGINAL         +0.011 +0.037 +0.088 +0.131 +0.168 +0.183 +0.192
+  M3b_rs0.3         1.2925(0.0213)  -2.77  111.82 3.85e-21  1.000  111.82 8.48e-22  DISFAVOURED      DISFAVOURED      +0.056 +0.113 +0.181 +0.223 +0.246 +0.255 +0.258
+  M3b_rs0.5         1.2925(0.0213)  -2.77  111.74 3.99e-21  1.000  111.74 8.80e-22  DISFAVOURED      DISFAVOURED      +0.055 +0.113 +0.181 +0.223 +0.246 +0.255 +0.258
+  M3b_rs1           1.2962(0.0205)  -2.85  110.76 6.37e-21  1.000  110.76 1.41e-21  DISFAVOURED      DISFAVOURED      +0.054 +0.112 +0.181 +0.222 +0.246 +0.255 +0.258
+  M3b_rs2           1.3050(0.0208)  -3.03  104.51 1.26e-19  1.000  104.51 2.87e-20  DISFAVOURED      DISFAVOURED      +0.048 +0.107 +0.178 +0.221 +0.246 +0.255 +0.258
+  M3b_rs3           1.3187(0.0200)  -3.31   92.76 3.34e-17  1.000   92.76 8.07e-18  DISFAVOURED      DISFAVOURED      +0.038 +0.096 +0.171 +0.217 +0.244 +0.254 +0.257
+  M3b_rs5           1.3425(0.0181)  -3.80   66.60 7.16e-12  1.000   66.60 2.03e-12  DISFAVOURED      DISFAVOURED      +0.023 +0.069 +0.145 +0.200 +0.236 +0.252 +0.257
+  M3b_rs8           1.3337(0.0182)  -3.62   38.09 2.92e-06  1.000   38.09 1.08e-06  DISFAVOURED      DISFAVOURED      +0.012 +0.040 +0.098 +0.157 +0.214 +0.242 +0.252
+  M5_MOND_1.33     1.3300 (number)  -3.54  111.49 4.51e-21  1.000  111.49 9.95e-22  DISFAVOURED      DISFAVOURED      +0.061 +0.108 +0.169 +0.216 +0.258 +0.287 +0.302
+  M5_MG_1.137      1.1370 (number)  +0.42    4.24 7.51e-01  1.000    4.24 6.44e-01  ALLOWED          ALLOWED          +0.025 +0.046 +0.072 +0.089 +0.107 +0.119 +0.127
+  M5_MI_1.09       1.0900 (number)  +1.39    2.81 9.02e-01  1.009    1.86 9.32e-01  ALLOWED          ALLOWED          +0.017 +0.030 +0.047 +0.059 +0.071 +0.078 +0.083
+  M3a scan: best r_s 8 kAU (chi2_0 18.64); Delta chi2 <= 1 grid points [8.0] (touches a grid end); with contamination factor: best r_s 8 kAU (chi2_c 18.64)
+  M3b scan: best r_s 8 kAU (chi2_0 38.09); Delta chi2 <= 1 grid points [8.0] (touches a grid end); with contamination factor: best r_s 8 kAU (chi2_c 38.09)
+  r_b cross-check on the pipeline's own population (mu-averaged M1), information: M1_ArmA +0.039 +0.091 +0.154 +0.186 +0.194 +0.193 +0.194; M2_iso +0.039 +0.093 +0.162 +0.213 +0.242 +0.251 +0.254; M4b_MI_EFquad +0.074 +0.140 +0.203 +0.235 +0.251 +0.253 +0.255; M5_MG_1.137 +0.020 +0.038 +0.062 +0.083 +0.104 +0.116 +0.125
+
+checks failed: ['K2']; wall 64 s
+POST HOC, information only. Statistical errors only; no registered weight; the registered systematic error does not exist yet. No line here says the data confirm or support a theory. Contamination by unseen companions can only raise the velocity ratio. kappa = 1/2 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
