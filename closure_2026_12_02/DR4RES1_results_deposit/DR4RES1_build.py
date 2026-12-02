@@ -178,6 +178,10 @@ def collect_members():
             m = re.match(r"^(\S+/)\s+\(", line)
             if m:
                 gitx_dirs.append(REL + "/" + m.group(1))
+            if line.startswith("`") and ":" in line:      # a prose entry: `name` [and `name`]: reason (files still being written have no sha256 line)
+                for nm in re.findall(r"`([^`]+)`", line.split(":", 1)[0]):
+                    if os.path.isfile(os.path.join(ROOT, REL, nm)):
+                        gitx_files.add(REL + "/" + nm)
         gitx_dirs += sorted({os.path.dirname(f) + "/" for f in gitx_files if "/" in os.path.relpath(f, REL)})
     ignored = set(subprocess.run(["git", "-C", ROOT, "check-ignore", "--stdin"], input="\n".join(sorted(set(cand))),
                                  capture_output=True, text=True).stdout.split())
