@@ -494,6 +494,8 @@ if __name__ == "__main__":
         sys.exit(0)
     m = gates()
     if "--publish" in sys.argv:
+        if CONFIRMATION.upper().startswith("TEST ONLY"):
+            refuse("a TEST ONLY confirmation can never publish")
         publish(*m)
     else:
         print("--check: gates passed; Zenodo not contacted, token not read")

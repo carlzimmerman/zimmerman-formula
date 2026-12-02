@@ -286,7 +286,7 @@ def forbidden(text, where, own_text=None, vocab_caps=()):
 
 
 FIG_NAMES = ("fig1_fit_per_footing", "fig2_projections", "fig3_cut_flow", "fig4_catalogue", "fig5_registered_label",
-             "fig6_separation_bins", "fig7_ladder_shifts")
+             "fig6_separation_bins", "fig7_ladder_shifts", "fig8_ruwe_terciles")
 WORDING = re.compile(r"(?i)\b(confirm\w*|support\w*|favou?r\w*|disfavou?r\w*|rul(?:e|es|ed|ing) out)\b")
 WORDING_OK = ("nothing here says the data favour this framework", "nothing here says the data favour the framework",
               "a newton-side result for the adopted theory is ``survives''", "never ``confirmed''", "v3s survives (not confirmed)")
@@ -317,6 +317,10 @@ def recompute_full_figures(fig_dir, data):
             tm[f][m] = ara["tables"][f][key]["rb"]
     out["fig6"] = {"bins": bins, "bin_mid": [(b["lo"] * b["hi"]) ** 0.5 for b in bins], "post_hoc_templates": tm}
     ss = json.loads(rd(rel + "/sigma_sys_dr4.json"))
+    hj = json.loads(rd("closure_2026_12_03/DR4HC1_hidden_companion_diagnostics/hc1_results.json"))
+    out["fig8"] = {"edges": hj["meta"]["ruwe_terciles"],
+                   "terciles": [{"tercile": i + 1, "n": hj["table"][k]["n"], "measured": hj["table"][k]["meas"], "err": hj["table"][k]["err"],
+                                 "newton_noise": hj["table"][k]["pred"]} for i, k in enumerate(("h2_t1", "h2_t2", "h2_t3"))]}
     out["fig7"] = {f: {"shifts": {k: ss[f]["shifts"][k] for k in sorted(ss[f]["shifts"])}, "base_gamma": ss[f]["base_gamma"]} for f in ("canonical", "alt")}
     return out
 
@@ -402,17 +406,19 @@ def c16(body, fresh, zen, roles):
         pr.append("no section headed POST HOC, INFORMATION ONLY")
     else:
         items = ph.group(1).split("\\item ")[1:]
-        if len(items) < 5:
+        if len(items) < 6:
             pr.append(f"the post hoc section has {len(items)} items")
         for it in items:
             if "post hoc" not in it.lower():
                 pr.append(f"a post hoc item does not say it is post hoc: {it[:80]!r}")
         outside = body.replace(ph.group(0), "")
-        for lane in ("ARA5", "AST1", "DR4NZ1", "DR4HIS1"):
+        for lane in ("ARA5", "AST1", "DR4NZ1", "DR4HIS1", "DR4HC1"):
             for mm in re.finditer(lane, outside):
                 ctx = outside[max(0, mm.start() - 400):mm.end() + 400].lower()
                 if "post hoc" not in ctx:
                     pr.append(f"{lane} named outside the post hoc section without 'post hoc' beside it")
+    for mm in re.finditer(r"(?i)(caused by (unseen )?(close )?companions|companions cause|gravity is newtonian|newtonian gravity holds)", low):
+        pr.append(f"a causal or theory sentence: {mm.group(0)!r}")
     for mm in re.finditer(r"\bARA[1-46]\b", rendered):
         pr.append(f"a theory-construction lane is named: {mm.group(0)}")
     n = len(re.findall(r"\\src\{ps\.und\.om\}", body))

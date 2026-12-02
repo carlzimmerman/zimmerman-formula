@@ -76,7 +76,10 @@ FILES = ["closure_2026_11_25/SB1_self_built_dr4_curve/sb1_dr4.json", "closure_20
          "closure_2026_12_03/ARA5_dr4_shape_test/ara5.json",
          "closure_2026_12_03/AST1_astra_ideas_against_dr4/RESULT.md", "closure_2026_12_03/AST1_astra_ideas_against_dr4/FROZEN_CRITERIA.md",
          "closure_2026_12_03/DR4NZ1_noise_inflation/RESULT.md", "closure_2026_12_03/DR4NZ1_noise_inflation/FROZEN_CRITERIA.md",
-         "closure_2026_12_02/DR4SF1_needed_pairs_route/DEPARTURES.md"] + \
+         "closure_2026_12_02/DR4SF1_needed_pairs_route/DEPARTURES.md", "closure_2026_12_03/DR4NZ1_noise_inflation/nz1_results.json",
+         "closure_2026_12_03/DR4HC1_hidden_companion_diagnostics/RESULT.md", "closure_2026_12_03/DR4HC1_hidden_companion_diagnostics/FROZEN_CRITERIA.md",
+         "closure_2026_12_03/DR4HC1_hidden_companion_diagnostics/hc1_results.json",
+         "closure_2026_12_03/DR4HC1_hidden_companion_diagnostics/hc1_crosstab.out"] + \
         sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-02*.md")))
 TEXT_EXT = (".md", ".out", ".json", ".txt", ".py", ".sh", ".adql", ".lean", ".tex", ".log", ".toml")
 DATA_EXT = (".csv", ".fits", ".npz", ".parquet", ".fits.gz", ".html", ".xml", ".pdf", ".zip")
@@ -165,11 +168,26 @@ def collect_members():
             if f not in KIT_OUT:
                 cand.append(os.path.relpath(os.path.join(root, f), ROOT))
     members, excluded = [], []
+    gitx_rel = REL + "/EXCLUDED_FROM_GIT.md"           # the release-day session's own list of files kept out of git and the archive
+    gitx_files, gitx_dirs = set(), []
+    if os.path.isfile(os.path.join(ROOT, gitx_rel)):
+        for line in open(os.path.join(ROOT, gitx_rel), encoding="utf-8").read().splitlines():
+            m = re.match(r"^\s+[0-9a-f]{64}\s+(\S+)$", line)
+            if m:
+                gitx_files.add(REL + "/" + m.group(1))
+            m = re.match(r"^(\S+/)\s+\(", line)
+            if m:
+                gitx_dirs.append(REL + "/" + m.group(1))
+        gitx_dirs += sorted({os.path.dirname(f) + "/" for f in gitx_files if "/" in os.path.relpath(f, REL)})
     ignored = set(subprocess.run(["git", "-C", ROOT, "check-ignore", "--stdin"], input="\n".join(sorted(set(cand))),
                                  capture_output=True, text=True).stdout.split())
     for rel in sorted(set(cand)):
         name = os.path.basename(rel)
         full = os.path.join(ROOT, rel)
+        if rel in gitx_files or any(rel.startswith(d) for d in gitx_dirs):
+            excluded.append(dict(path=rel, reason=f"listed in {gitx_rel} (kept out of git and the archive by the release-day session)",
+                                 sha256=sha_file(full)))
+            continue
         if rel in ignored:                 # a git-ignored file (run logs) can never equal a committed copy; the record keeps committed copies
             excluded.append(dict(path=rel, reason="git-ignored (cannot be committed); not part of the committed record",
                                  sha256=sha_file(full)))

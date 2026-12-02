@@ -32,6 +32,8 @@ AN1 = "closure_2026_12_02/DR4AN1_split_direction_null/RESULT.md"
 ARA5 = "closure_2026_12_03/ARA5_dr4_shape_test/"
 AST1 = "closure_2026_12_03/AST1_astra_ideas_against_dr4/"
 NZ1 = "closure_2026_12_03/DR4NZ1_noise_inflation/RESULT.md"
+HC1 = "closure_2026_12_03/DR4HC1_hidden_companion_diagnostics/"
+LEDF = "closure_2026_12_02/DR4LED1_result_ledger/LEDGER_dr4_2026_12_02_final.md"
 W3S = "closure_2026_12_02/DR4BLK1_bulk_transport/w3_spotcheck_EARLY.json"
 V11 = "closure_2026_12_02/DR4RES1_results_deposit/early_note_v1_1/DR4RES1_record_v1_1.json"
 V10 = "closure_2026_12_02/DR4RES1_results_deposit/early_note/DR4RES1_record_v1.json"
@@ -144,6 +146,16 @@ def registered_extra(F, D, rel, glob):
       S("tr.c7bulk") + r" bulk rows; only in the archive " + S("tr.c7diff") + r", only in the bulk " + S("tr.c7diff2") + r"; " + S("tr.c7pairs") +
       r" of " + S("tr.c7of") + r" candidate pairs fully covered). The full comparison of the two neighbour files follows when the archive fetch "
       r"completes.\par")
+    G14 = rel + "/G14_cfg816_r_dr4.out"
+    F.re("r.g14.primary", G14, r"^  (primary +R .*\[\S+\])$", role="text")
+    F.re("r.g14.label", G14, r"^  PRIMARY LABEL: (\S+)", role="label")
+    F.re("r.g14.nss", G14, r"^  (NSS-screened +R .*\[\S+\])$", role="text")
+    F.re("led.final.states", LEDF, r"^(Row states: .*)$", role="text")
+    w(r"\textbf{R statistic, the once-only run (G14).} From \texttt{G14\_cfg816\_r\_dr4.out} in the release folder: ``" + S("r.g14.primary") +
+      r"''; NSS-screened branch: ``" + S("r.g14.nss") + r"''; CFG816's primary label " + L("r.g14.label") + r" (also in "
+      r"\texttt{cfg816\_r\_dr4\_results.json}); the outcome map was re-run with it and prints the line quoted in Section~\ref{sec:wb}.\par")
+    w(r"{\raggedright\textbf{The release-day ledger.} The registered rows are relayed by \texttt{closure\_2026\_12\_02/DR4LED1\_result\_ledger/LEDGER\_dr4\_2026\_12\_02\_final.md} "
+      r"(" + S("led.final.states") + r"); the table of Section~\ref{sec:ledger} is this kit's own run of the same filler with the captures listed in the manifest.\par}")
     F.globlist("notes.rel", rel + "/NOTE_2026-12-02_*.md")
     w(r"{\raggedright\textbf{Notes of the release folder, by name:} " + "; ".join(tt(os.path.basename(x)) for x in F.d["notes.rel"]["value"].split("\n") if x) +
       r". \textbf{Owner decisions of 2026-12-02, by name:} " +
@@ -190,7 +202,17 @@ def post_hoc(F, D, rel):
       r"made for DR4 was classified and, where today's files allow, scored by its own sealed rule, with no weight for the adopted theory. "
       r"Wide binaries: class A " + S("ph.his.wb.A") + r", B " + S("ph.his.wb.B") + r", C " + S("ph.his.wb.C") + r", D " + S("ph.his.wb.D") +
       r" rows; checks: " + S("ph.his.h") + r". Example rows, as printed: ``" + S("ph.his.p3") + r"''; ``" + S("ph.his.p4") + r"''. Milky Way: ``" +
-      S("ph.his.mw.cls") + r"'' The history row on the anisotropy split used the lines the erratum withdraws and carries no reading.")
+      S("ph.his.mw.cls") + r"'' History row P7 (the anisotropy split) is governed by the boxed erratum: its line was scored on the split as "
+      r"printed, and the split as printed carries no reading.")
+    RWB = rel + "/RESULT_WIDE_BINARIES_2026-12-02.md"
+    try:
+        F.re("ph.rung.head", RWB, r"^## (Post hoc note: what the R_chance < 0\.001 rung removes \(information only; a hypothesis\))$", role="text")
+        F.re("ph.rung.body", RWB, r"^## Post hoc note: what the R_chance < 0\.001 rung removes[^\n]*\n\n(.*?)(?:\n\n|\Z)", role="text", norm=True, dotall=True)
+        w(r"\item \textbf{The composition of the ladder rung that removes probable chance pairs (release-day session; post hoc).} From "
+          r"\texttt{RESULT\_WIDE\_BINARIES\_2026-12-02.md}, the section headed ``" + S("ph.rung.head") + r"'', quoted in full and marked by that "
+          r"session as its hypothesis: ``" + S("ph.rung.body") + r"'' Post hoc.")
+    except Missing:
+        pass
     w(r"\item \textbf{The shape across separation (lane ARA5; post hoc).} The " + S("ph.ara5.nb") + r" registered separation bins (Figure~\ref{fig:fig6}) "
       r"were compared with templates computed for several laws, with no offset. $\chi^2$ per footing (canonical / alt): Newton " +
       S("ph.ara5.canonical.M0_Newton.chi2") + r" / " + S("ph.ara5.alt.M0_Newton.chi2") + r", or " + S("ph.ara5.canonical.M0_Newton.chi2c") + r" / " +
@@ -218,6 +240,10 @@ def post_hoc(F, D, rel):
             F.re("ph.nz1.pct", NZ1, r"account for about (\S+) % of the excess", role="number")
             F.re("ph.nz1.mass", NZ1, r"predicts a low-minus-high difference of (\S+ \+- \S+), and the data give (\S+ \+- \S+)\.", group=1, role="number")
             F.re("ph.nz1.massd", NZ1, r"predicts a low-minus-high difference of (\S+ \+- \S+), and the data give (\S+ \+- \S+)\.", group=2, role="number")
+            for h, tag in (("low", r"mass low \(< \S+ Msun\)"), ("high", r"mass high")):
+                pat = r"^\| " + tag + r" \| (?P<n>\d+) \| (?P<m>\S+ \+- \S+) \| (?P<p>\S+) \| (?P<b>\S+) \| (?P<z>\S+) \| (?P<c>\S+ \(\S+\)) \|$"
+                for g in ("n", "m", "p", "b", "z", "c"):
+                    F.re(f"ph.nz1.mt.{h}.{g}", NZ1, pat, group=g, role="number")
             nz_ok = True
         except Missing:
             pass
@@ -227,14 +253,60 @@ def post_hoc(F, D, rel):
           S("ph.nz1.canonical.word") + r" (bias / excess in $\hat\gamma$: " + S("ph.nz1.canonical.g") + r"), alt " + S("ph.nz1.alt.word") +
           r" (" + S("ph.nz1.alt.g") + r"); the stated errors account for about " + S("ph.nz1.pct") + r" per cent of the excess. For the mass "
           r"split, Newton plus noise gives a low-minus-high difference of " + S("ph.nz1.mass") + r" against " + S("ph.nz1.massd") +
-          r" measured. Post hoc; full text in \texttt{closure\_2026\_12\_03/DR4NZ1\_noise\_inflation/RESULT.md}.")
+          r" measured. The lane's mass-half table (weighted mean $r_b$ over the seven bins):")
+        w(r"\begin{center}\small\begin{tabular}{llllll}\toprule half & pairs & measured & Newton + noise & noise bias & pull; $\chi^2$ ($p$) \\ \midrule")
+        for h in ("low", "high"):
+            w(h + " & " + S(f"ph.nz1.mt.{h}.n") + " & " + S(f"ph.nz1.mt.{h}.m") + " & " + S(f"ph.nz1.mt.{h}.p") + " & " + S(f"ph.nz1.mt.{h}.b") +
+              " & " + S(f"ph.nz1.mt.{h}.z") + "; " + S(f"ph.nz1.mt.{h}.c") + r" \\")
+        w(r"\bottomrule\end{tabular}\end{center}",
+          r"Post hoc; full text in \texttt{closure\_2026\_12\_03/DR4NZ1\_noise\_inflation/RESULT.md}.")
     elif F.has(NZ1):
         w(r"\item \textbf{Measurement noise (lane DR4NZ1; post hoc).} Its result file exists but does not have the expected word table; "
           r"see \texttt{closure\_2026\_12\_03/DR4NZ1\_noise\_inflation/RESULT.md}. Post hoc.")
+    if F.has(HC1 + "hc1_results.json"):
+        hc1_item(F, D)
     else:
         w(r"\item \textbf{Noise inflation (lane DR4NZ1; post hoc).} Not finished when this version was built; a rebuild picks up its result file "
           r"when it exists.")
     w(r"\end{itemize}")
+
+
+def hc1_item(F, D):
+    S, w = D.S, D.w
+    J = HC1 + "hc1_results.json"
+    F.js("ph.hc1.word", J, ["word"], role="text")
+    for i in (0, 1):
+        F.js(f"ph.hc1.edge{i}", J, ["meta", "ruwe_terciles", i], fmt=".4f")
+    for k in ("h2_t1", "h2_t2", "h2_t3", "h1_A", "h1_B", "h4_A", "all", "h7_low_s7", "h7_high_s7"):
+        F.js(f"ph.hc1.{k}.n", J, ["table", k, "n"])
+        for q in ("meas", "err", "pred"):
+            F.js(f"ph.hc1.{k}.{q}", J, ["table", k, q], fmt="+.3f" if q != "err" else ".3f")
+    for t in ("H1", "H2", "H4", "H7_matched_s7"):
+        F.js(f"ph.hc1.{t}.DD", J, ["tests", t, "DD"], fmt="+.3f")
+        F.js(f"ph.hc1.{t}.s", J, ["tests", t, "sigma"], fmt=".3f")
+        F.js(f"ph.hc1.{t}.z", J, ["tests", t, "z"], fmt="+.2f")
+    F.re("ph.hc1.cannot", HC1 + "RESULT.md", r"^## What these tests cannot do\n\n(.*?)\n\n## ", role="text", norm=True, dotall=True)
+
+    def row(k):
+        return S(f"ph.hc1.{k}.meas") + r" $\pm$ " + S(f"ph.hc1.{k}.err") + r" (Newton plus noise " + S(f"ph.hc1.{k}.pred") + r"; " + S(f"ph.hc1.{k}.n") + " pairs)"
+
+    def dd(t):
+        return S(f"ph.hc1.{t}.DD") + r" $\pm$ " + S(f"ph.hc1.{t}.s") + r" (" + S(f"ph.hc1.{t}.z") + r"$\,\sigma$)"
+    w(r"\item \textbf{Indicators that respond to unseen close companions (lane DR4HC1; post hoc).} The lane measured whether the excess "
+      r"(weighted mean $r_b$ over the seven bins, against Newtonian mocks with Gaia noise) differs between sub-samples marked by indicators "
+      r"that unseen close companions would raise. The lane's word under its frozen rule: " + S("ph.hc1.word") + r". RUWE also responds to "
+      r"colour and magnitude calibration residuals, which these splits do not separate. Measured, post hoc:")
+    w(r"\begin{itemize}",
+      r"\item By terciles of the pair's larger RUWE (edges " + S("ph.hc1.edge0") + r" and " + S("ph.hc1.edge1") + r"): bottom " + row("h2_t1") +
+      r"; middle " + row("h2_t2") + r"; top " + row("h2_t3") + r". Top minus bottom, measured minus predicted: " + dd("H2") + r" (Figure~\ref{fig:fig8}); post hoc.",
+      r"\item Over-luminous pairs (above the main-sequence ridge) against the rest: " + row("h1_A") + r" against " + row("h1_B") + r"; difference " + dd("H1") + "; post hoc.",
+      r"\item Positive control, the pairs removed by the multiple-star cut: " + row("h4_A") + r"; against the registered catalogue " + row("all") +
+      r", difference " + dd("H4") + "; post hoc.",
+      r"\item Mass split matched in separation and other cells (the lane's first seed): low " + row("h7_low_s7") + r", high " + row("h7_high_s7") +
+      r"; difference " + dd("H7_matched_s7") + "; post hoc.",
+      r"\end{itemize}")
+    w(r"The lane's own paragraph on what these tests cannot do, in full: ``" + S("ph.hc1.cannot") + r"'' Post hoc; full text in "
+      r"\texttt{closure\_2026\_12\_03/DR4HC1\_hidden\_companion\_diagnostics/RESULT.md}.")
 
 
 # ------------------------------------------------------------------------------------------------ Lean on printed numbers
@@ -398,4 +470,26 @@ def make_full_figures(out_dir, F, rel, G):
         plotted[f] = dict(shifts={n: sh[n] for n in names}, base_gamma=ss[f]["base_gamma"])
     fig.subplots_adjust(left=0.27, right=0.98, top=0.88, bottom=0.2, wspace=0.08)
     res.append(FG._save(fig, plt, out_dir, "fig7_ladder_shifts", plotted, [SSJ], None))
+
+    # fig 8 (post hoc, DR4HC1): weighted mean r_b by tercile of the pair's larger RUWE, with Newton plus Gaia noise
+    HJ = HC1 + "hc1_results.json"
+    if os.path.isfile(os.path.join(ROOT, HJ)):
+        hc = json.load(open(os.path.join(ROOT, HJ)))
+        e = hc["meta"]["ruwe_terciles"]
+        rows8 = []
+        for i, k in enumerate(("h2_t1", "h2_t2", "h2_t3")):
+            r = hc["table"][k]
+            rows8.append(dict(tercile=i + 1, n=r["n"], measured=r["meas"], err=r["err"], newton_noise=r["pred"]))
+        fig, ax = plt.subplots(figsize=(5.0, 3.0))
+        x = [r["tercile"] for r in rows8]
+        ax.errorbar(x, [r["measured"] for r in rows8], yerr=[r["err"] for r in rows8], fmt="o", color=FG.OI[0], ms=4, capsize=3, label="measured")
+        ax.plot(x, [r["newton_noise"] for r in rows8], "s--", color=FG.OI[5], ms=4, lw=1.0, label="Newton plus Gaia noise (mocks)")
+        ax.axhline(0.0, color="#888888", lw=0.6)
+        ax.set_xticks(x)
+        ax.set_xticklabels([f"RUWE_max < {e[0]:.4f}", f"{e[0]:.4f} to {e[1]:.4f}", f"> {e[1]:.4f}"])
+        ax.set_ylabel("weighted mean r_b (seven bins)")
+        ax.set_title("POST HOC (DR4HC1): r_b by tercile of the larger RUWE")
+        ax.legend(frameon=False, fontsize=6.5)
+        fig.subplots_adjust(left=0.15, right=0.98, top=0.88, bottom=0.14)
+        res.append(FG._save(fig, plt, out_dir, "fig8_ruwe_terciles", dict(edges=e, terciles=rows8), [HJ], None))
     return res, src

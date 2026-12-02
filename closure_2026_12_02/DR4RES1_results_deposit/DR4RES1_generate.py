@@ -688,7 +688,8 @@ def build_facts_and_tex(a, F):
                 fid = f"led.{rid}.f{i}"
                 F.led(fid, rid, i)
                 cells[x["footing"]].append(LSB(fid) if rid in ("MW21", "MW22") or "lfl1" in x["source"] else L(fid))
-        w(tex_escape(rid) + " & " + tex_escape(r["family"]) + " & " + S(f"led.{rid}.status") + " & " + S(f"led.{rid}.state") + " & " +
+        p7 = (r" \textbf{Erratum (Section~\ref{sec:erratum}): the split as printed carries no reading.}" if rid == "P7" and "v11.version" in F.d else "")
+        w(tex_escape(rid) + " & " + tex_escape(r["family"]) + " & " + S(f"led.{rid}.status") + p7 + " & " + S(f"led.{rid}.state") + " & " +
           ("; ".join(cells["canonical"]) or "--") + " & " + ("; ".join(cells["alt"]) or "--") + r" \\")
     w(r"\bottomrule\end{longtable}}")
 
@@ -704,8 +705,8 @@ def build_facts_and_tex(a, F):
             words = ", ".join("``" + S(f"dec.{tag}.q{i}") + "''" for i in range(len(qs)))
         else:                       # no bold quote: the file's own section of the owner's words, as written there
             F.re(f"dec.{tag}.sect", rp, r"^## The owner's words[^\n]*\n\n(.*?)\n\n## ", role="quote", norm=True, dotall=True)
-            words = S(f"dec.{tag}.sect")
-        w(r"\item \texttt{" + tex_escape(os.path.basename(p)) + "}: " + S(f"dec.{tag}.title") + ". Owner's words: " + words)
+            words = "``" + S(f"dec.{tag}.sect") + "''"
+        w(r"\item \texttt{" + tex_escape(os.path.basename(p)) + "}, headed ``" + S(f"dec.{tag}.title") + "''. Owner's words: " + words)
     APP = "dr4_push_2026_11_05/DP3_release_day/OWNER_APPROVAL_DR4.md"
     appre = r"^Owner's words in chat, 2026-12-02[^\"\n]*?: (\"[^\"]+\"(?:, then \"[^\"]+\")?)"
     napp = F.count_re(APP, appre)
@@ -839,6 +840,9 @@ def figure_section(F, D, a, rel):
         "fig6": r"Left: the registered separation bins of the report-only statistic $r_b$ (\texttt{sepbins\_dr4.json}) with their errors; nothing "
                 r"is fitted on them. Middle and right, \textbf{POST HOC, information only}: the template curves lane ARA5 computed for four laws, "
                 r"per footing (\texttt{closure\_2026\_12\_03/ARA5\_dr4\_shape\_test/ara5.json}); no registered weight.",
+        "fig8": r"\textbf{POST HOC, information only} (lane DR4HC1): the weighted mean $r_b$ over the seven separation bins in each tercile of "
+                r"the pair's larger RUWE, measured (circles, statistical errors) and for Newtonian mocks with each pair's Gaia noise (squares), "
+                r"from \texttt{hc1\_results.json}. RUWE also responds to calibration effects; no registered weight.",
         "fig7": r"The ladder shifts of $\hat\gamma$ per footing, from \texttt{sigma\_sys\_dr4.json} (each rung against that file's own base fit).",
     }
     w(r"\section{Figures}\label{sec:figs}")

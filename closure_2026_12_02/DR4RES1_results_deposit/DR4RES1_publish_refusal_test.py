@@ -51,10 +51,13 @@ CASES = [
     ("empty confirmation", ["--owner-permission-recorded", PERM, "--final-confirmed-by-release-session", "", "--publish"], 2, "REFUSED (interlock)"),
     ("short confirmation", ["--owner-permission-recorded", PERM, "--final-confirmed-by-release-session", "final", "--publish"], 2, "REFUSED (interlock)"),
     ("interlock, no mode", ["--owner-permission-recorded", PERM, "--final-confirmed-by-release-session", "TEST ONLY: not a real confirmation of anything"], 2, "nothing to do"),
-    ("interlock + --check on a PARTIAL build", ["--owner-permission-recorded", PERM, "--final-confirmed-by-release-session",
-                                                "TEST ONLY: not a real confirmation of anything", "--check"], "REFUSED", "REFUSED: the build is not FINAL"),
-    ("interlock + --publish on a PARTIAL build", ["--owner-permission-recorded", PERM, "--final-confirmed-by-release-session",
-                                                  "TEST ONLY: not a real confirmation of anything", "--publish"], "REFUSED", "REFUSED: the build is not FINAL"),
+    # (before release these two refused at the build gate; on the FINAL build --check may pass every gate (exit 0, nothing sent) or
+    #  refuse at a later gate, and --publish with a TEST ONLY confirmation is always refused before the helpers are imported)
+    ("interlock + --check on the current build", ["--owner-permission-recorded", PERM, "--final-confirmed-by-release-session",
+                                                  "TEST ONLY: not a real confirmation of anything", "--check"], "REFUSED_OR_0",
+     ("REFUSED: the build is not FINAL", "REFUSED: a fresh DR4RES1_audit.py --final does not pass", "is not the committed copy at HEAD", "REFUSED: the local copy of", "REFUSED: DR4RES1_record_v2_0.json exists", "REFUSED: a TEST ONLY confirmation", "--check: gates passed")),
+    ("interlock + --publish on the current build (TEST ONLY confirmation)", ["--owner-permission-recorded", PERM, "--final-confirmed-by-release-session",
+                                                  "TEST ONLY: not a real confirmation of anything", "--publish"], "REFUSED", ("REFUSED: the build is not FINAL", "REFUSED: a fresh DR4RES1_audit.py --final does not pass", "is not the committed copy at HEAD", "REFUSED: the local copy of", "REFUSED: DR4RES1_record_v2_0.json exists", "REFUSED: a TEST ONLY confirmation")),
     ("early note: no fit-lines hash", ["--early-note", "--owner-permission-recorded", PERMJ, "--final-confirmed-by-release-session",
                                       "TEST ONLY: not a real confirmation of anything", "--check"], 2, "REFUSED (interlock)"),
     ("early note: malformed fit-lines hash", ["--early-note", "--owner-permission-recorded", PERMJ, "--final-confirmed-by-release-session",
@@ -65,7 +68,8 @@ CASES = [
     ("early note: interlock met, fit-lines hash of zeros", ["--early-note", "--owner-permission-recorded", PERMJ,
                                      "--final-confirmed-by-release-session", "TEST ONLY: not a real confirmation of anything",
                                      "--fit-lines-reproduced-sha256", "0" * 64, "--publish"], "REFUSED",
-     ("REFUSED: the early note is not built from the release folder", "REFUSED: the independent re-run's fit lines")),
+     ("REFUSED: the early note is not built from the release folder", "REFUSED: the independent re-run's fit lines",
+      "REFUSED: a fresh early-note audit does not pass", "version 1 of the results record was already published")),
 ]
 # version 1.1 (early note with figures, decision 2026-12-02k): a new version of the version-1.0 record
 V11 = ["--early-note", "--figures", "--owner-permission-recorded", PERMJ, "--owner-permission-recorded", PERMK,
@@ -90,7 +94,8 @@ CASES += [
     ("v1.1: interlock met, deposition id not version 1.0's", V11 + ["--new-version-of-deposition", "1", "--publish"],
      "REFUSED", ("REFUSED: early_note/DR4RES1_record_v1.json is missing", "is not the deposition id in early_note/DR4RES1_record_v1.json")),
     ("v1.1: interlock met, version 1.0's id, fit-lines hash of zeros (--publish)", V11 + ["--new-version-of-deposition", "RECORD_V1_ID", "--publish"],
-     "REFUSED", ("REFUSED: early_note/DR4RES1_record_v1.json is missing", "REFUSED: the independent re-run's fit lines")),
+     "REFUSED", ("REFUSED: early_note/DR4RES1_record_v1.json is missing", "REFUSED: the independent re-run's fit lines",
+                 "version 1.1 was already published")),
 ]
 
 
@@ -120,7 +125,8 @@ def main():
         text = buf.getvalue() + (code if isinstance(code, str) else "")
         loaded = any(m for m in sys.modules if m == "dr4rec1pub")
         good = (any(w in text for w in want_texts) and not CALLS and not loaded and
-                ((isinstance(want_code, int) and code == want_code) or (want_code == "REFUSED" and isinstance(code, str) and code.startswith("REFUSED"))))
+                ((isinstance(want_code, int) and code == want_code) or (want_code in ("REFUSED", "REFUSED_OR_0") and isinstance(code, str) and code.startswith("REFUSED"))
+                 or (want_code == "REFUSED_OR_0" and code == 0)))
         ok_all &= good
         first = (text.strip().splitlines() or ["(no output)"])[-1][:150]
         out.append(f"{'PASS' if good else 'FAIL'} {name}: exit {code if isinstance(code, int) else 'message'}; network calls {len([c for c in CALLS if c == 'network'])}; "
