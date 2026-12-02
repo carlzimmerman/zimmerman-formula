@@ -75,3 +75,7 @@ word exists.
 Owner's words in chat, 2026-12-02: "or do both bro.. i want to see if we can spot anything but we need the rawest one you are doing now too and i want to see what it shows" (decision 2026-12-02h):
 
 GO VRUWE 2026-12-02 owner "or do both": inlist sync query of source_id, ruwe from gaiadr4.all_source_astrometry for the NULL-ruwe stars among the stage-F pair components; small; logged in; information-only variant build after G6
+
+GO VET1 DR3 2026-12-02 owner "yes publish v2.0 and go on vet1" (second lead session, about 23:20 UTC): lane VET1 check K2, the 25 anonymous synchronous queries of closure_2026_12_01/VET1_dr4_information_vetoes/k2_dr3_queries.adql against gaiadr3.gaia_source (12,420 source_ids of the local DR3 catalogue; columns source_id, rv_nb_transits, rv_renormalised_gof, rv_chisq_pvalue); a NON-SCORING code-path test, never a result.
+
+GO VET1 2026-12-02 owner "yes publish v2.0 and go on vet1" (second lead session, about 23:20 UTC): lane VET1's per-star DR4 fetch exactly as its frozen criteria and DR4 spec define it, for the stars of the registered primary catalogue wide_binaries_dr4.csv (sha256 43badf73ec687097...); information only, no verdict weight for any theory, changes no registered label; anonymous access. Row V1's reading (R0 to R4) is NOT chosen by these words and stays the owner's to choose.
