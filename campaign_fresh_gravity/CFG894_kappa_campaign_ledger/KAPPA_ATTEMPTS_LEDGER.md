@@ -17,9 +17,9 @@ mechanism in another file were merged into one; pure re-runs are marked `audit`.
 Rows marked `untracked` are files on disk that are not committed (31 sol61 Oct-14/15 directories, the p62/p63 scripts, the
 10-20 KAPPA_LOGIC Lean file, and the gated brute-force verdict, which `.gitignore` hides through its `*brute*` pattern).
 
-## Totals (857 rows)
+## Totals (858 rows)
 
-- **560 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
+- **561 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
 - **None derives κ = ½.**
 - **141 produced a number.** 60 produced one determinate value; 81 are menus of several values from
   admissible variants. Every other attempt ended in one of four ways:
@@ -146,7 +146,7 @@ fact.
 | HE Holographic / entropic (BH entropy, CKN seesaw, Verlinde, entanglement, Jacobson) | 43 | 9 | 15 | 19 | 0 | 0 |
 | VM Vacuum-energy matching (the a0 sector's vacuum = rho_DE; kernel tails, BIMOND/QUMOND) | 65 | 4 | 10 | 50 | 0 | 0 |
 | FN Field-theory normalisation of W(u) / action coefficients (four-form, spectral, heat kernel, a0-as-field) | 154 | 9 | 12 | 128 | 5 | 0 |
-| PS 16pi / 32pi / pi-counting and geometric structures (Gauss-Bonnet, SdS/Nariai, membranes, Tolman/Komar) | 67 | 9 | 17 | 40 | 0 | 0 |
+| PS 16pi / 32pi / pi-counting and geometric structures (Gauss-Bonnet, SdS/Nariai, membranes, Tolman/Komar) | 68 | 9 | 17 | 41 | 0 | 0 |
 | GB Graviton bath / mode counting | 15 | 2 | 3 | 10 | 0 | 0 |
 | TA Topological / index / anomaly | 24 | 1 | 0 | 23 | 0 | 0 |
 | QG Quantum-gravity programmes (asymptotic safety, DSSYK, RG improvement) | 29 | 6 | 1 | 22 | 0 | 0 |
@@ -573,6 +573,7 @@ Class key: `odd` determinate, a-and-H-only (kappa^2 in Q*pi^odd; cannot give 1/2
 | K855 | CUB1 | `closure_2026_12_01/CUB1_cube_selection_principle/cub1.py` | principle selecting the cube of side l (premise A's pi-even measure): dimensional naturalness, coordinate cell, regular space-filling, minimal-area partition, cubic flat 3-torus, sup-norm metric, binary cube; then the cube's physical readings (true Newtonian field, self-consistent horizon) | - | free | NO PRINCIPLE SELECTS THE CUBE: unique selectors (tiling, sup-norm) break isotropy, binary cube is numerology, Kelvin/Weaire-Phelan beat the cube, cubic T3 of side l CMB-excluded (R_i/chi_rec 0.56 < 0.92); ONLY THE LITERAL FORMULA GIVES 1/2: true cube field 2.60/1.68/0.94, horizon readings 2/0.877/0.707 | 823e06bac9 |
 | K856 | ISO1 | `closure_2026_12_01/ISO1_isotropic_c2_over_2l/iso1.py` | isotropic principle for a0 = c^2/2l split as factor x length: 10 isotropic dynamical lengths of a uniform medium x 12 factors (uniform acceleration to c, Rindler, circular, GH/Unruh, mass-needing surface gravity/escape/photon sphere, mover-needing direction averages) | {0.2821, 0.2933, 0.3257, 0.4607, 0.5642} | menu | HALF ONLY: THE LENGTH IS NOT ISOTROPIC: 1/2 factor has an isotropic kinematic reading (uniform acceleration from rest to c over L); every isotropic dynamical length has lambda = rational x pi^(+-1); lambda = 1 only dimensionally (premise A) or per steradian (convention) | 230c10e51b |
 | K857 | STR1 | `closure_2026_12_01/STR1_per_steradian_reason/str1.py` | reason to count the vacuum source per steradian: physical solid-angle selectors (full sky, hemisphere, one-radian cap, disk-area cap, square-area cap, Platonic partitions, the sr unit, per square degree) graded by isotropy, unit independence, posit | - | free | NO STERADIAN REASON: 1 sr only from the unit itself (unit-dependent) or a square-area cap (anisotropic; 2D cube = premise A); isotropic unit-free selector is the full sky 4 pi (Gauss); no equal partition gives 1 sr (N = 4 pi); premise A's length reduces to a unit choice | 3c6df58e44 |
+| K858 | ANU1 | `closure_2026_12_01/ANU1_physical_angle_unit/anu1.py` | is the unit of solid angle physical: 12 laws (arc length, analyticity, cap area, rotation generators, Berry phase, periodicity, Gauss-Bonnet, Chern count, Gauss flux, Poisson trace, Newton two-body force, per-direction tidal) each selecting the angle unit where its coefficient is 1 | - | free | RADIAN LOCAL, SOURCE GLOBAL: local laws select the radian / steradian; global laws select the turn or the spat; the source enters only through global laws (Gauss / Poisson: spat, lambda = 4 pi; tidal 4 pi / 3); lambda = 1 only in Newton's force law, which has no angle and selects no unit (unrationalised convention) | 79c7306a14 |
 
 ## GB: Graviton bath / mode counting
 
