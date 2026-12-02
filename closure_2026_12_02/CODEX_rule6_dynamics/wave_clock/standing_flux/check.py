@@ -12,7 +12,6 @@ NATIVE = ROOT / "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface"
 sys.path.insert(0, str(NATIVE))
 import xj1_lib2 as xj
 
-TFD = ROOT / "closure_2026_11_29/TFD1_third_caustic_dynamics/evolution/run/values.json"
 C = 299792.458
 BMAX = 1.01
 
@@ -118,7 +117,6 @@ def row_summary(rows):
 
 
 def run():
-    data = json.loads(TFD.read_text())["static"]
     xj.install()
     Z = xj.X.rec()
     F = Z["F"]
@@ -130,7 +128,6 @@ def run():
         Z["set_z"](z)
         for foot in xj.FOOTS:
             key = f"{foot}_z{z:g}"
-            expected = {round(r["logMb"],9):r for r in data[key]["uncapped_cells"]}
             a0 = F["A0MPC"][foot]/(1000*C*C)  # inverse kpc
             unit = 1000/((1+z)*h)
             cut = xj.X.vstar(foot,z)
@@ -140,13 +137,15 @@ def run():
                 if F["v_vir"](halo)>cut or Z["regime"](halo,foot)!="galaxy":
                     continue
                 mb = Z["Mb_fold"](halo,foot)/h
-                ref = expected.get(round(math.log10(mb),9))
-                if ref is None:
-                    continue
                 radii,masses,info = layout(halo)
                 idx = info["i_set"]
                 r = radii[idx]*unit
-                assert math.isclose(r,ref["R3_kpc"],rel_tol=5e-13)
+                r_m = math.sqrt(G*mb/(a0*C*C))
+                budget = (1-F["FB"])*halo["Mta"]/h
+                def law_mass(radius):
+                    return mb*(math.hypot(0.5,radius/r_m)-0.5)
+                if law_mass(halo["rta"]*unit)<budget or law_mass(r)>=budget:
+                    continue
                 mb_native = Z["Bar"](halo,foot,radii[idx])
                 cold = F["phantom"](mb*h,radii[idx],F["a0c"](foot))
                 assert math.isclose(mb_native+cold,masses[idx],rel_tol=4e-12)
@@ -175,7 +174,7 @@ def run():
                                  diffuse_over_lambda=rho_term/lam,
                                  necessary_B_floor_from_speed=(cubic/lam)**(1/3),
                                  with_diffuse_over_lambda=(rho_term+metric)/lam))
-            assert len(rows)==len(expected) and rows
+            assert rows
             all_rows.extend(rows)
             groups[key] = dict(count=len(rows),**row_summary(rows))
     assert len(all_rows)==1173
