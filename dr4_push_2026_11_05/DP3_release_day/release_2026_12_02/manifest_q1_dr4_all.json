@@ -1,0 +1,124 @@
+{
+ "approval": "GO G7 accepted_mb=2540 received_mb=3100 max_queries=58900 2026-12-01 owner \"Yes, approve them\": q1_cones_dr4.py neighbour-cone fetch (cut 13, Amendment 16(b) primary), dr4_all_source; central ~39,000 queries, ~1.7 GB accepted, ~47 h serial; caps 1.5x central as suggested; optional tables not searched (Q10); on or after 2026-12-02 06:00 EST",
+ "tag": "dr4_all",
+ "spec_name": "dr4_all_source",
+ "spec": {
+  "table": "gaiadr4.all_source_astrometry",
+  "alias": "a",
+  "join": {
+   "table": "gaiadr4.all_source_photometry",
+   "alias": "p",
+   "key": "source_id",
+   "kind": "LEFT OUTER",
+   "columns": {
+    "phot_g_mean_mag": "phot_g_mean_mag"
+   }
+  },
+  "strategy": "ranges",
+  "range_column": "source_id",
+  "range_div": 34359738368,
+  "local_check": true,
+  "columns": {
+   "source_id": "source_id",
+   "ra": "ra",
+   "dec": "dec",
+   "parallax": "parallax",
+   "parallax_error": "parallax_error",
+   "pmra": "pmra",
+   "pmdec": "pmdec",
+   "pmra_error": "pmra_error",
+   "pmdec_error": "pmdec_error"
+  },
+  "note": "all_source_astrometry LEFT OUTER JOIN all_source_photometry ON source_id, ranges on source_id; draft DR4 data model 2026-06-26 (zip sha256 d807eae9...), confirm on release day"
+ },
+ "spec_override_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+ "utc_start": "2026-12-02T19:29:13Z",
+ "git_commit": "b6888701d1c0fcf5425d1dfd9d76bc4b8adf1c13",
+ "n_pairs": 8769,
+ "n_units": 146177,
+ "n_pixels": 971096,
+ "plan_hash": "139a00ae929e6229",
+ "caps": {
+  "accepted_bytes": 2540000000.0,
+  "received_bytes": 3100000000.0,
+  "max_queries": 58900
+ },
+ "pre_brief": {
+  "n_pairs": 8769,
+  "rows": {
+   "low": {
+    "density": 1.0,
+    "queries": 4555.491643045646,
+    "accepted_mb": 195.84935387743133,
+    "received_mb": 239.3335829381292,
+    "hours": 5.487088969797674,
+    "hours_if_2x_slower": 10.974177939595348,
+    "hours_if_4x_slower": 21.948355879190697
+   },
+   "central": {
+    "density": 1.5416429345956206,
+    "queries": 7022.941505110715,
+    "accepted_mb": 301.9297726502594,
+    "received_mb": 368.96692714802185,
+    "hours": 8.459131941786147,
+    "hours_if_2x_slower": 16.918263883572294,
+    "hours_if_4x_slower": 33.83652776714459
+   },
+   "high": {
+    "density": 2.5,
+    "queries": 11388.729107614115,
+    "accepted_mb": 489.6233846935783,
+    "received_mb": 598.333957345323,
+    "hours": 13.717722424494184,
+    "hours_if_2x_slower": 27.435444848988368,
+    "hours_if_4x_slower": 54.870889697976736
+   }
+  },
+  "suggested_caps": {
+   "accepted_mb": 460,
+   "received_mb": 560,
+   "queries": 10600
+  },
+  "per_pair": {
+   "queries": 0.5194995601602972,
+   "accepted_mb": 0.022334285993549016,
+   "received_mb": 0.027293144365164695,
+   "seconds": 2.252653699540612,
+   "rows": 273.0619685270257
+  }
+ },
+ "pairs_csv_sha256": "9c7cbfded93dc2603be4c5b7fb37459960c4655eb7abeeda20d781cda165b04e",
+ "stage_a": "real_research/data/widebinaries/dr4_extract/stage_A.npz",
+ "sync_cap_rows": 2000,
+ "level": 12,
+ "margin_arcsec": 30.0,
+ "schema_probe": {
+  "query": "SELECT TOP 5 a.source_id, a.ra, a.dec, a.parallax, a.parallax_error, a.pmra, a.pmdec, a.pmra_error, a.pmdec_error, p.phot_g_mean_mag FROM gaiadr4.all_source_astrometry AS a LEFT OUTER JOIN gaiadr4.all_source_photometry AS p ON p.source_id = a.source_id WHERE (a.source_id >= 248730146045952 AND a.source_id < 248764505784320)",
+  "rows": 5,
+  "columns": [
+   "dec",
+   "parallax",
+   "parallax_error",
+   "phot_g_mean_mag",
+   "pmdec",
+   "pmdec_error",
+   "pmra",
+   "pmra_error",
+   "ra",
+   "source_id"
+  ],
+  "dtypes": {
+   "source_id": ">i8",
+   "ra": ">f8",
+   "dec": ">f8",
+   "parallax": "float64",
+   "parallax_error": "float32",
+   "pmra": "float64",
+   "pmdec": "float64",
+   "pmra_error": "float32",
+   "pmdec_error": "float32",
+   "phot_g_mean_mag": ">f4"
+  },
+  "seconds": 19.16
+ }
+}

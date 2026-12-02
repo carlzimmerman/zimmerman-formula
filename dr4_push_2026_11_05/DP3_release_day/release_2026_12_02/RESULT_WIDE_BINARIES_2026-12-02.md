@@ -1,4 +1,4 @@
-# Gaia DR4 wide binaries, 2026-12-02: the registered result (R held)
+# Gaia DR4 wide binaries, 2026-12-02: the registered result
 
 kappa = 1/2 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework. Scored
 as frozen: the 11-05 rows (decision 2026-11-15) by `dr4_outcome_map.py`; one verdict line per footing (11-15b Q4).
@@ -33,8 +33,9 @@ UNDECIDED; CW1 bare law 1.149 / 1.208; D2 section 4 QUMOND 1.175 / 1.151 and 1.2
   same sentence as the label.
 - NSS-off rung (G11): 7,909 pairs; 570 pairs reaching cut 13 without a cone, extract fallback flagged 0 (~1.24 expected
   with cones; decision 11-15b Q2).
-- R statistic (G14, once only): **held**, on the owner's condition (archive cone spot-check C7 must read TRANSPORT
-  IDENTICAL first). `[R] not supplied` in the outcome map.
+- R statistic (G14, once only): run after the archive cone spot-check C7 read TRANSPORT IDENTICAL (the owner's condition;
+  433,096 rows over 1,047 pairs, 0 differences): **R 1.1033 +- 0.1590, N_R 435, UNDECIDED** (CFG816's own label; the
+  outcome map prints the same; a kill needs R >= 1.477). `G14_cfg816_r_dr4.out`.
 
 ## Report-only lines
 
@@ -52,6 +53,14 @@ UNDECIDED; CW1 bare law 1.149 / 1.208; D2 section 4 QUMOND 1.175 / 1.151 and 1.2
 Logged-in archive access (DP9); DP5 D1-D3 (untyped NSS tables, FITS text columns, parallel G5 fetch); G5 ids on a
 superset of candidate components; DR4SF1 early stage-F route (E2 BUILDER FILE IDENTICAL; candidates and catalogue rebuilt
 from the builder's file byte-identical); bulk cones (DR4BLK1 W3; DP10 USABLE, 2,142 missing entries all ESA-added; C7
-PENDING); synchronous stage-G correlations (async stalled at ESA); correlation cache pre-filled synchronously before
+TRANSPORT IDENTICAL); synchronous stage-G correlations (async stalled at ESA); correlation cache pre-filled synchronously before
 G11S; G10 with --jobs 10 and G11S by the DR4PAR1 prefill route (both PARALLEL ROUTE IDENTICAL on DR3); G11S used an
 absolute-path copy of the neighbours manifest (same entries; not committed: it holds a home path).
+
+## Post hoc note: what the R_chance < 0.001 rung removes (information only; a hypothesis)
+
+Composition from the primary catalogue and stage A: base 7,416 pairs (median total mass 1.254, fainter G 15.59,
+s 4.08 kAU, d 179 pc, 13.7 % beyond 10 kAU); kept by the rung 6,599 (1.249, 15.62, 3.73 kAU, 182 pc, 7.7 %); dropped
+817 (1.281, 15.28, 12.50 kAU, 159 pc, 62.4 %). The rung leaves mass and magnitude unchanged and thins the wide, deep
+bins; its upward gamma shift may come from refitting the asymptote with fewer deep pairs rather than from a cleaner
+sample. Not tested.
