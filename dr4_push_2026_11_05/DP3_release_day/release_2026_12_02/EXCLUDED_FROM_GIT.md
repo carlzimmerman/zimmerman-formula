@@ -28,3 +28,7 @@ Reason per group: large rebuildable arrays; ESA documentation pages and schema l
 G11S_seed_mean/work/ (the 51 rebuilt rung and base catalogues per k; rebuildable with dp8_seed_mean_release.py): 103 files, not committed.
 
 Data model source URLs (read at G1): https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/ and https://gea.esac.esa.int/tap-server/tap/tables
+
+## Live files of the still-running archive cone fetch (G7)
+
+`G7_q1_fetch.out` and `manifest_q1_dr4_all.json`: live log and manifest of the archive cone fetch, still running; their final copies go with the full comparison (DR4BLK1 `w3_spotcheck.py --full`). Excluded from the archive until then.
