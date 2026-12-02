@@ -36,7 +36,7 @@ def builder_running():
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--release", choices=("dr3", "dr4"), required=True)
-    ap.add_argument("--out", required=True); ap.add_argument("--chunks", default="0-11")
+    ap.add_argument("--out", required=True); ap.add_argument("--chunks", default="0-11"); ap.add_argument("--split", type=int, default=1)   # D7: sub-ranges per chunk
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     log = open(os.path.join(a.out, f"kzd1_fetch_{a.release}.log"), "a")
@@ -50,9 +50,16 @@ def main():
     else:
         import pyvo
         svc = pyvo.dal.TAPService("https://gaia.ari.uni-heidelberg.de/tap")
+    jobs = []
     for i in range(lo_i, hi_i + 1):
-        f = os.path.join(a.out, f"kzd1_{a.release}_chunk{i:02d}.csv")
-        q = (DR4 if a.release == "dr4" else DR3).format(lo=CHUNK_EDGES[i], hi=CHUNK_EDGES[i + 1])
+        w = (CHUNK_EDGES[i + 1] - CHUNK_EDGES[i]) // a.split
+        for j in range(a.split):
+            lo = CHUNK_EDGES[i] + j * w; hi = CHUNK_EDGES[i + 1] if j == a.split - 1 else lo + w
+            tag = f"{i:02d}" if a.split == 1 else f"{i:02d}_{j}"
+            jobs.append((tag, lo, hi))
+    for i, lo, hi in jobs:
+        f = os.path.join(a.out, f"kzd1_{a.release}_chunk{i}.csv")
+        q = (DR4 if a.release == "dr4" else DR3).format(lo=lo, hi=hi)
         if os.path.exists(f):
             P(f"chunk {i}: on disk, skipped"); continue
         for wait in (600, 1200, 1800, 1800, 1800, 1800, None):

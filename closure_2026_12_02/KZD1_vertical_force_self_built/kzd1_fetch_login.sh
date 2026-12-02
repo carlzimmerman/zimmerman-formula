@@ -12,4 +12,4 @@ while ps -axo command | grep -E "g5_parallel_fetch|fetch_nss_dr4|fetch_extract" 
 done
 echo "$(date -u +%H:%M:%SZ) no release-chain fetch alive; starting KZD1 DR4 fetch with login"
 cd "$HERE" && PYTHONPATH="$ROOT/dr4_push_2026_11_05/DP9_gaia_login_hook${PYTHONPATH:+:$PYTHONPATH}" \
-  nice -n 10 python3 -B kzd1_fetch.py --release dr4 --out "$OUT"
+  nice -n 10 python3 -B kzd1_fetch.py --release dr4 --split 4 --out "$OUT"

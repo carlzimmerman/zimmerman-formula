@@ -55,3 +55,11 @@ credential value is read or written by this lane. Query, columns and cuts unchan
 Twin T2 FAILS as frozen (median |bias| 3.06 % against 3 %); see ADDENDUM_A1_HEADLINE.md section 3 for the cells and the
 reason. The scored MW12 vector uses the nine cells both twins recover within the 5 % floor; the rest are information.
 A pass after this restriction is by construction, not independent evidence.
+
+## D7. Narrower DR4 source_id ranges (forced by ESA)
+The first DR4 chunk (1/12 of the source_id range, with the all_source_rvs join) ran 13 minutes and returned HTTP 500
+from ESA (19:14Z), no row received. Each chunk is now split into 4 equal source_id sub-ranges (48 jobs, still one at a
+time, files `kzd1_dr4_chunkII_J.csv`). Same ADQL, columns and cuts; only the range per job changes.
+- D7 note (20:03Z): a quarter-size job also returned HTTP 500 (after 29 min), and a test job on 1/4096 of a chunk did not
+  finish in 15 min, with or without the join; ESA's queue, not the query, is the block. The fetch keeps retrying with
+  back-off; nothing about the query is changed further.
