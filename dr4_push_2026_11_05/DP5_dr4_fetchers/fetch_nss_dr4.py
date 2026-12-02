@@ -108,9 +108,18 @@ def _union(parts, cols):
     return {c: v[keep] if len(keep) else v[:0] for c, v in cat.items()}
 
 
+def _fits_safe(v):
+    """departure D2 (2026-12-02): astroquery returns text columns (solution_type) as object arrays, which FITS cannot
+    store; write them as fixed-width text. Numeric columns pass unchanged."""
+    v = np.asarray(v)
+    if v.dtype == object:
+        return np.array(["" if x is None or x is np.ma.masked else str(x) for x in v.tolist()], dtype=str) if len(v) else np.array([], dtype="U1")
+    return v
+
+
 def write_table(rows, path):
     from astropy.table import Table
-    Table({c: v for c, v in rows.items()}).write(str(path), overwrite=True)
+    Table({c: _fits_safe(v) for c, v in rows.items()}).write(str(path), overwrite=True)
 
 
 def main(argv=None):
