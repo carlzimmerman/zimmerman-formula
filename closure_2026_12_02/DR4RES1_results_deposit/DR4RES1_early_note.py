@@ -242,8 +242,7 @@ def main():
     pre = G.PREAMBLE.replace(r"\begin{document}", "") + r"""\newcommand{\vbline}[2]{{\ttfamily\scriptsize #2}\par}
 \newenvironment{vbblock}{\begin{flushleft}\setlength{\parskip}{0pt}}{\end{flushleft}}
 \newcommand{\tocome}[1]{#1}
-\newcommand{\rehearsalbanner}{\begin{center}\fcolorbox{red}{white}{\parbox{0.9\linewidth}{\centering\textcolor{red}{\bfseries """ + WATERMARK + r"""}}}\end{center}}
-\usepackage{graphicx}
+""" + (r"\newcommand{\rehearsalbanner}{\begin{center}\fcolorbox{red}{white}{\parbox{0.9\linewidth}{\centering\textcolor{red}{\bfseries " + WATERMARK + r"}}}\end{center}}" + "\n" if reh else "") + r"""\usepackage{graphicx}
 """ + (r"\AddToHook{shipout/background}{\put(0.5\paperwidth,-0.5\paperheight){\makebox(0,0){\rotatebox{45}{\textcolor{red!25}{\fontsize{17}{17}\selectfont\bfseries " + WATERMARK + r"}}}}}" if reh else "") + "\n\\begin{document}\n"
     tex = pre + "\n".join(D.lines) + "\n\\end{document}\n"
     tex = tex.replace("%% DR4RES1: the Gaia DR4 results note.", "%% DR4RES1 EARLY NOTE (decision 2026-12-02j).")

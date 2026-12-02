@@ -12,8 +12,10 @@ about any theory. kappa = 1/2 FITTED; footings never pooled.
   - The unedited builder, run on the partial file, writes a CSV with the sha256 of the committed DR3 CSV
     (6fff64d964ebaa72..., 6,210 pairs), and the same as the reference run on the complete file.
   - Twin T1 (the R of one kept pair set to NaN): a different CSV (6,198 pairs). It bites.
-- **E2 (DR4): PENDING** until the builder's own stage-F file exists. `sf1_e2.py` is ready; on DR3 it reads BUILDER FILE
-  IDENTICAL, and its twin (one R moved by one unit in the last place) reads BUILDER FILE DIFFERS.
+- **E2 (DR4): BUILDER FILE IDENTICAL.** The builder's own stage-F file was written at 19:39:19 UTC (sha256
+  8a24c7e4afe0bc2d...). Against it: a, b, th equal for all 307,244 candidates; features equal; R equal bit for bit on
+  13,131 of 13,131 needed pairs (`e2_dr4.json`). `sf1_e2.py` on DR3 reads BUILDER FILE IDENTICAL, and its twin (one R
+  moved by one unit in the last place) reads BUILDER FILE DIFFERS.
 
 ## The DR4 file (written 2026-12-02 18:55 UTC)
 
