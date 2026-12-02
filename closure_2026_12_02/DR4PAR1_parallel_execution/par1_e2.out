@@ -1,0 +1,60 @@
+DR4PAR1 E2 (route P2: DP7 fit-cache prefill for G11S), DR3 offline. DR3 numbers are code-path tests, never results. kappa = 1/2 FITTED; footings never pooled.
+Prefill:  nice -n 15 python3 -B closure_2026_12_02/DR4PAR1_parallel_execution/par1_g11s_prefill.py --jobs 4 --prefill-dir <scratch>/prefill -- --release dr3 --cut13 cones-literal --fit-path pipeline --K 50 --rung-missing-cones extract-fallback --out dp7 --out-dir <scratch>/G11S
+          (4 workers: the DR4 builder G4 was running; 6-core limit)
+PREFILL done: 102 fits submitted, 102 entries in fit_cache.json, errors 0; builds phase 555 s, total 895 s; DP8 exit 0
+                894.94 real      3587.92 user       328.15 sys
+                    4300963840  maximum resident set size
+Unmodified G11S DR3 form: nice -n 15 python3 -B dr4_push_2026_11_05/DP8_release_path_wiring/dp8_seed_mean_release.py --release dr3 --cut13 cones-literal --fit-path pipeline --K 50 --rung-missing-cones extract-fallback --out dp7 --out-dir <scratch>/G11S
+  canonical Delta_bar +0.012350  SD 0.024114  SE 0.003410  (K = 50);  single-seed shift Delta_0 +0.000000;  gamma_0 1.1375 +- 0.0575  ->  seed-mean NSS-off entry 1.149850  (single-seed entry 1.137500);  N4.2 on Delta_bar
+  alt       Delta_bar +0.014650  SD 0.023534  SE 0.003328  (K = 50);  single-seed shift Delta_0 -0.010000;  gamma_0 1.0875 +- 0.0537  ->  seed-mean NSS-off entry 1.102150  (single-seed entry 1.077500);  N4.2 on Delta_bar
+K3 (cones-literal k = 0 base = the dry run): PASS  6180 pairs, sha256 c5cb89e8f95bfe3d (ref 6180, c5cb89e8f95bfe3d); bytes equal the dry-run csv on disk: True
+K4 (extract-builder base_k = G50 build on disk): PASS  equal at 51 of 51 k with a G50 file; without a file: []; unequal: []
+K5 (frozen files unchanged): PASS  35 files; changed during run []; off pinned value []; pipeline 7c884e0e
+K6 (pipeline self-test at the registered seed on every fitted catalogue): PASS  102 fits; flagged k []
+cost: 153 builds, 102 fits (102 from the sha-keyed cache), wall 582 s; fit peak RSS 4.01 GB (the registered pipeline's own --catalog run); wrapper peak RSS 3.36 GB
+COMPLETE: 51 of 51 k  [582 s]
+                582.14 real       488.16 user        51.86 sys
+                    3609673728  maximum resident set size
+
+== E2: every leaf of the result against DP7's committed dp7.json (serial, 4,010 s) ==
+   BY DESIGN /K5/n_files: ref 32 new 35
+   BY DESIGN /cost/fits_from_cache: ref 0 new 102
+   EXTRA PATH (outside the route) /frozen_sha256/prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-05c_DR4_SEED_MEAN_NSS_OFF.md
+   EXTRA PATH (outside the route) /frozen_sha256/prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-15_DR4_FORM_B_READING.md
+   EXTRA PATH (outside the route) /frozen_sha256/prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-15b_DR4_OPEN_GAPS.md
+E2 dp7.json, P2 route vs DP7 committed: 353 numeric leaves compared, 351 equal, 0 differ, 2 differ by design of the route; paths only in reference 0, only in new 0; measured leaves not compared 362; string leaves differing 0 -> IDENTICAL
+   measured (not compared): ['/cones/load_s', '/cost/build_s_base/<i>', '/cost/build_s_rung/<i>', '/cost/fit_rss_gb_max', '/cost/fit_rss_gb_per_k/<i>/<i>', '/cost/fit_wall_s/<i>', '/cost/nice', '/cost/wall_per_k_s/<i>', '/cost/wall_total_s', '/cost/wrapper_peak_rss_gb']
+  (/K5/n_files 35 vs 32 and the 3 extra frozen_sha256 paths: DP7's K5 reads the pinned list of dr4_release_day.sh at run time; that list gained the three decision files in cdd71a3246 (2026-11-15), after dp7.json (dc617e142b, 2026-11-08). The 32 common hashes are equal (string leaves differing: 0).)
+
+== E2b: dp3_sigma_sys.py --nss-off-seed-mean on the P2 result vs dp3_seedmean_releasepath.json ==
+nice -n 15 python3 -B dr4_push_2026_11_05/DP3_release_day/dp3_sigma_sys.py --base real_research/data/widebinaries/dr3_extract/wide_binaries_dr3.csv --nss-off dr4_push_2026_11_05/DP1_nss_off_rung/nss_off_rung_dr3.csv --seed-manifest prep_2026/gaia_dr4_prep/dr4_ready_1/seed_sweep_manifest_g50_dr3.json --nss-off-seed-mean <scratch>/G11S/dp7.json --tag 'DR3 DRY RUN, release-day path (NSS-off = DP1 rung) + --nss-off-seed-mean (DP7)' --out-json <scratch>/dp3_seedmean_releasepath_par1.json
+E2b: 84 numeric leaves compared, 84 equal, 0 differ, 0 differ by design of the route; paths only in reference 0, only in new 0; measured leaves not compared 0; string leaves differing 3 -> IDENTICAL
+   string differs at 1 path(s) /nss_off_seed_mean/note: e.g. ref 'information only, DR3: the NSS-off entry of (b) and (e) is gamma_hat(V0 base) + Delta_bar (DP7 seed new 'the NSS-off entry of (b) and (e) is gamma_hat(V0 base) + Delta_bar (DP7 seed mean), OWNER_DECISION_
+   string differs at 1 path(s) /canonical/nss_off_entry_in_b_and_e: e.g. ref 'seed-mean (gamma_hat(V0 base) + Delta_bar); information only, DR3' new 'seed-mean (gamma_hat(V0 base) + Delta_bar), OWNER_DECISION_2026-11-05c filed 2026-11-08; single-see
+   string differs at 1 path(s) /alt/nss_off_entry_in_b_and_e: e.g. ref 'seed-mean (gamma_hat(V0 base) + Delta_bar); information only, DR3' new 'seed-mean (gamma_hat(V0 base) + Delta_bar), OWNER_DECISION_2026-11-05c filed 2026-11-08; single-see
+  (the 3 differing strings are the note texts corrected in dp3_sigma_sys.py after DP7; DP8 C2 recorded the same: 'only the three corrected note strings differ')
+
+== T2 twin: the cache entry of k = 7's base replaced by the cached fit of k = 8's base, then the unmodified G11S run (into its own scratch out-dir) ==
+T2: cache entry of k = 7 base (f5bcdeca83e9b3e9) replaced by the fit of k = 8 base: canonical 1.1075 -> 1.135, alt 1.1025 -> 1.0925; 102 entries written to the twin cache
+  canonical Delta_bar +0.011800  SD 0.024249  SE 0.003429  (K = 50);  single-seed shift Delta_0 +0.000000;  gamma_0 1.1375 +- 0.0575  ->  seed-mean NSS-off entr
+  alt       Delta_bar +0.014850  SD 0.023449  SE 0.003316  (K = 50);  single-seed shift Delta_0 -0.010000;  gamma_0 1.0875 +- 0.0537  ->  seed-mean NSS-off entr
+   BY DESIGN /K5/n_files: ref 32 new 35
+   BY DESIGN /cost/fits_from_cache: ref 0 new 102
+   EXTRA PATH (outside the route) /frozen_sha256/prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-05c_DR4_SEED_MEAN_NSS_OFF.md
+   EXTRA PATH (outside the route) /frozen_sha256/prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-15_DR4_FORM_B_READING.md
+   EXTRA PATH (outside the route) /frozen_sha256/prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-15b_DR4_OPEN_GAPS.md
+T2: 353 numeric leaves compared, 339 equal, 12 differ, 2 differ by design of the route; paths only in reference 0, only in new 0; measured leaves not compared 362; string leaves differing 0 -> NOT IDENTICAL
+   DIFFER /canonical/delta_bar: ref 0.012349999999999986 new 0.011799999999999984
+   DIFFER /canonical/sd: ref 0.024113940840458734 new 0.02424913211154713
+   DIFFER /canonical/se: ref 0.003410226217883921 new 0.0034293451507926877
+   DIFFER /canonical/seed_mean_entry: ref 1.14985 new 1.1493
+   DIFFER /canonical/deltas/7: ref 0.020000000000000018 new -0.007500000000000062
+   DIFFER /canonical/bases/7: ref 1.1075 new 1.135
+   DIFFER /alt/delta_bar: ref 0.014650000000000003 new 0.014850000000000004
+   DIFFER /alt/sd: ref 0.023533573498996155 new 0.02344886969122221
+   DIFFER /alt/se: ref 0.0033281498813384413 new 0.0033161709539645855
+   DIFFER /alt/seed_mean_entry: ref 1.10215 new 1.10235
+   DIFFER /alt/deltas/7: ref 0.0 new 0.010000000000000009
+   DIFFER /alt/bases/7: ref 1.1025 new 1.0925
+   measured (not compared): ['/cones/load_s', '/cost/build_s_base/<i>', '/cost/build_s_rung/<i>', '/cost/fit_rss_gb_max', '/cost/fit_rss_gb_per_k/<i>/<i>', '/cost/fit_wall_s/<i>', '/cost/nice', '/cost/wall_per_k_s/<i>', '/cost/wall_total_s', '/cost/wrapper_peak_rss_gb']
+  -> E2 FAILS on the twin, as required: the comparison bites.
