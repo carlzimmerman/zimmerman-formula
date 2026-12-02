@@ -1,0 +1,71 @@
+[test] synthetic ids changed by float64: 2990 of 3000
+SPM1 release dr4; criteria 8f257831ae; SB1 AMENDMENT_A2. kappa = 1/2 FITTED; not theory closed.
+Nothing here says the data favour the framework. No velocity, curve or score is computed here.
+Ou+24 file sha256 4365b703249b6bd8; rows 3000; distinct DR3 ids used 3000
+spec: cross-match gaiadr4.dr3_neighbourhood; curated gaiadr4.gaia_source; all-source gaiadr4.all_source_astrometry
+cross-match: 3010 rows for 2995 of 3000 stars (6 queries)
+proper motions: curated 3010 of 3010 (7 queries); all-source asked 20, got 20 (1 queries)
+A2.6 counts: {"stars": 3000, "written": 2980, "no_counterpart": 5, "one": 2980, "several": 15, "dr4_id_differs": 10, "from_gaia_source": 2965, "from_all_source": 15, "dropped": {"pm_null": 5, "no_counterpart": 5, "tie_unbroken": 10}}
+A2.6 per bin from 15 kpc (Ou's RGC, the DR3 gate's edges; SB1's DR4 bins may differ):
+  [15.0,15.5) stars 81 written 80 none 0 one 81 several 0
+  [15.5,16.0) stars 80 written 80 none 0 one 79 several 1
+  [16.0,16.5) stars 82 written 80 none 0 one 81 several 1
+  [16.5,17.0) stars 82 written 82 none 0 one 80 several 2
+  [17.0,17.5) stars 71 written 69 none 1 one 69 several 1
+  [17.5,18.0) stars 63 written 63 none 0 one 63 several 0
+  [18.0,18.5) stars 68 written 67 none 0 one 67 several 1
+  [18.5,19.0) stars 85 written 84 none 1 one 83 several 1
+  [19.0,19.5) stars 78 written 78 none 0 one 78 several 0
+  [19.5,20.0) stars 71 written 71 none 0 one 71 several 0
+  [20.0,20.5) stars 87 written 87 none 0 one 87 several 0
+  [20.5,21.0) stars 76 written 75 none 0 one 75 several 1
+  [21.0,21.5) stars 88 written 88 none 0 one 88 several 0
+  [21.5,22.0) stars 62 written 61 none 1 one 61 several 0
+  [22.0,22.5) stars 88 written 88 none 0 one 88 several 0
+  [22.5,23.0) stars 77 written 77 none 0 one 77 several 0
+  [23.0,23.5) stars 80 written 79 none 0 one 79 several 1
+  [23.5,24.0) stars 86 written 86 none 0 one 86 several 0
+  [24.0,25.0) stars 157 written 157 none 0 one 156 several 1
+  [25.0,26.0) stars 146 written 144 none 2 one 144 several 0
+  [26.0,27.5) stars 0 written 0 none 0 one 0 several 0
+  [27.5,34.5) stars 0 written 0 none 0 one 0 several 0
+K4 median |DR4 - DR3| pmra 0.00678, pmdec 0.006793 mas/yr (< 0.1 each) -> PASS
+files: sb1_pm_dr4.csv sha256 8640353f5d187290b83f0594762f6b37f32660fe2ca905be01af3ccde690e50b (2980 rows); sb1_pm_dr4_single.csv sha256 743656b0bf5d88fc35b42c1e31364c7345d346e4c93db7091d3dc744662224b9
+next: python3 -B closure_2026_11_25/SB1_self_built_dr4_curve/sb1_curve_a2.py --catalog OU.fits --run dr4 --pm <WORK>/fetch_out/sb1_pm_dr4.csv  (sha256 of the script must be 4b431be2...)
+[test] spm1 exit 0; fake archive queries 14; tables ['gaiadr4.all_source_astrometry', 'gaiadr4.dr3_neighbourhood', 'gaiadr4.gaia_source']
+[test] case A_gs_pm_null_as_ok: written 10/10  e.g. pmra -0.586 (DR3 -0.612) table all_source_astrometry dr4id same dist 1.0 magdiff 0.019999999552965164; pmra +0.088 (DR3 +0.050) table all_source_astrometry dr4id same dist 1.0 magdiff 0.019999999552965164
+[test] case B_null_both: written 0/5  e.g. dropped; dropped
+[test] case C_no_row: written 0/5  e.g. dropped; dropped
+[test] case D_exact_tie: written 0/5  e.g. dropped; dropped
+[test] case E_dist_tie_mag_break: written 5/5  e.g. pmra -0.334 (DR3 -0.341) table gaia_source dr4id other dist 3.5 magdiff 0.05000000074505806; pmra -0.083 (DR3 -0.068) table gaia_source dr4id other dist 3.5 magdiff 0.05000000074505806
+[test] case F_gs_pm_zero: written 5/5  e.g. pmra +0.000 (DR3 +0.748) table gaia_source dr4id same dist 1.0 magdiff 0.019999999552965164; pmra +0.000 (DR3 -1.506) table gaia_source dr4id same dist 1.0 magdiff 0.019999999552965164
+[test] case G_far_wrong_star: written 5/5  e.g. pmra +1.718 (DR3 -4.282) table gaia_source dr4id other dist 900.0 magdiff 1.7999999523162842; pmra +6.208 (DR3 +0.208) table gaia_source dr4id other dist 900.0 magdiff 1.7999999523162842
+[test] case H_gs_corr_null: written 5/5  e.g. pmra +0.165 (DR3 +0.169) table all_source_astrometry dr4id same dist 1.0 magdiff 0.019999999552965164; pmra -0.033 (DR3 -0.042) table all_source_astrometry dr4id same dist 1.0 magdiff 0.019999999552965164
+[test] case I_dup_zero_sep_same_mag: written 0/5  e.g. dropped; dropped
+[test] case J_magdiff_null_single: written 2/2  e.g. pmra -0.788 (DR3 -0.787) table gaia_source dr4id same dist 1.0 magdiff 0.0; pmra +0.420 (DR3 +0.416) table gaia_source dr4id same dist 1.0 magdiff 0.0
+[test] A2.6 counts: {"stars": 3000, "written": 2980, "no_counterpart": 5, "one": 2980, "several": 15, "dr4_id_differs": 10, "from_gaia_source": 2965, "from_all_source": 15, "dropped": {"pm_null": 5, "no_counterpart": 5, "tie_unbroken": 10}}
+[test] sb1_curve_a2 exit 0
+   SB1 dr4: catalogue sha256 4365b703249b6bd8; criteria 76de9a3cd8, A1 3004ed1287
+   kappa = 1/2 FITTED; not theory closed. Nothing here says the data favour the framework.
+   rows 3000
+   finite astrometry, parallax > 0, rv, alpha: 2980
+   K2 frame round trip of the solar velocity: 0 km/s -> PASS
+   disc sample: 2976 (Ou+24: 33,335)
+
+[test] sb1 bins 39, R 6.77..25.76, n_disc 2976
+[test] smf1 exit 0 SMF1 dr4: input sha256 1d5eb26e8a1ae2e0; 39 bins kept (R 6.77..25.76 kpc), dropped 0; SB1 slope 15-27.5 -0.0536 +- 0.0141 (information)
+wrote sb1_dr4_mwb1.json (scored) and sb1_dr4_mwb1_random_only.json (variant, no weight; score it in a separate call) 
+[test] measurement file: id 'SB1 self-built (Gaia DR4)', gaia_release DR4, R0 8.178, max R 25.76, all sigma finite True
+[test] mwb1_score.py --score (synthetic, scratch copy) exit 0
+   MWB1 scorer. sealed CFG553 f8bea44f44c8, decision f060081b6fe7. kappa = 1/2 FITTED; footings never pooled; not theory closed.
+   SB1 self-built (Gaia DR4): {"canonical": {"P2_vector": "NOT DIAGNOSTIC", "P2_slope_15_22": "NOT DIAGNOSTIC", "P2_slope_15_27.5": "NOT DIAGNOSTIC", "P2_V20": "NOT DIAGNOSTIC", "P2_Vc_R0": "NOT DIAGNOSTIC"}, "alt": {"P2_vector": "NOT DIAGNOSTIC", "P2_slope_15_22": "NOT DIAGNOSTIC", "P2_slope_15_27.5":
+   COMMON: {"canonical": {"P2_V20": "NOT DIAGNOSTIC", "P2_Vc_R0": "NOT DIAGNOSTIC", "P2_slope_15_22": "NOT DIAGNOSTIC", "P2_slope_15_27.5": "NOT DIAGNOSTIC", "P2_vector": "NOT DIAGNOSTIC"}, "alt": {"P2_V20": "NOT DIAGNOSTIC", "P2_Vc_R0": "NOT DIAGNOSTIC", "P2_slope_15_22": "NOT DIAGNOSTIC", "P2_slope_1
+
+[test] lfl1_score.py --score (synthetic, scratch copy) exit 0
+     [canonical]   P2_Vc_R0: 232.6 +- 10.2; form B 217.6..234.7 (d 0.00); predicted halo 228.7..251.2 (d 0.00) -> LEVEL
+     [canonical]   P2_V20: 235.1 +- 10.4; form B 193.9..204.8 (d 2.93); predicted halo 198.6..219.1 (d 1.55) -> LEVEL (R0 dependent)
+     [alt] vector: N 39; chi2 form B 34.88 (s 0.895); predicted halo 57.32 / 48.89 / 42.16 / 35.16 for M200 0.85 / 1.01 / 1.17 / 1.38e12 (best 35.16); Delta +0.28; p 0.658 / 0.646 -> LEVEL   [information: NFW with two parameters fitted to DR3, chi2 41.26]
+     [alt]   P2_Vc_R0: 232.6 +- 10.2; form B 222.9..240.0 (d 0.00); predicted halo 228.7..251.2 (d 0.00) -> LEVEL
+     [alt]   P2_V20: 235.1 +- 10.4; form B 200.9..212.0 (d 2.23); predicted halo 198.6..219.1 (d 1.55) -> LEVEL
+   COMMON: {"canonical": {"P2_V20": "LEVEL (R0 dependent)", "P2_Vc_R0": "LEVEL", "vector": "PREDICTED HALO PREFERRED"}, "alt": {"P2_V20": "LEVEL", "P2_Vc_R0": "LEVEL", "vector": "LEVEL"}}
+
