@@ -55,9 +55,9 @@ CASES = [
     #  refuse at a later gate, and --publish with a TEST ONLY confirmation is always refused before the helpers are imported)
     ("interlock + --check on the current build", ["--owner-permission-recorded", PERM, "--final-confirmed-by-release-session",
                                                   "TEST ONLY: not a real confirmation of anything", "--check"], "REFUSED_OR_0",
-     ("REFUSED: the build is not FINAL", "REFUSED: a fresh DR4RES1_audit.py --final does not pass", "is not the committed copy at HEAD", "REFUSED: the local copy of", "REFUSED: DR4RES1_record_v2_0.json exists", "REFUSED: a TEST ONLY confirmation", "--check: gates passed")),
+     ("REFUSED: the build is not FINAL", "REFUSED: DR4RES1_audit.out does not end with AUDIT: PASS", "REFUSED: a fresh DR4RES1_audit.py --final does not pass", "is not the committed copy at HEAD", "REFUSED: the local copy of", "REFUSED: DR4RES1_record_v2_0.json exists", "REFUSED: a TEST ONLY confirmation", "--check: gates passed")),
     ("interlock + --publish on the current build (TEST ONLY confirmation)", ["--owner-permission-recorded", PERM, "--final-confirmed-by-release-session",
-                                                  "TEST ONLY: not a real confirmation of anything", "--publish"], "REFUSED", ("REFUSED: the build is not FINAL", "REFUSED: a fresh DR4RES1_audit.py --final does not pass", "is not the committed copy at HEAD", "REFUSED: the local copy of", "REFUSED: DR4RES1_record_v2_0.json exists", "REFUSED: a TEST ONLY confirmation")),
+                                                  "TEST ONLY: not a real confirmation of anything", "--publish"], "REFUSED", ("REFUSED: the build is not FINAL", "REFUSED: DR4RES1_audit.out does not end with AUDIT: PASS", "REFUSED: a fresh DR4RES1_audit.py --final does not pass", "is not the committed copy at HEAD", "REFUSED: the local copy of", "REFUSED: DR4RES1_record_v2_0.json exists", "REFUSED: a TEST ONLY confirmation")),
     ("early note: no fit-lines hash", ["--early-note", "--owner-permission-recorded", PERMJ, "--final-confirmed-by-release-session",
                                       "TEST ONLY: not a real confirmation of anything", "--check"], 2, "REFUSED (interlock)"),
     ("early note: malformed fit-lines hash", ["--early-note", "--owner-permission-recorded", PERMJ, "--final-confirmed-by-release-session",
