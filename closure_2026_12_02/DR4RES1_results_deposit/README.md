@@ -40,6 +40,43 @@ python3 -B closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_publish.py --early
   "FORMAT REHEARSAL ON DR3, NOT A RESULT, NOT FOR DEPOSIT" on every page and in the metadata title; that folder is excluded
   from the full archive and the publish script never reads it.
 
+## EARLY NOTE WITH FIGURES (version 1.1 of the results record; decision 2026-12-02k)
+
+The same note plus four figures, built into `early_note_v1_1/` (`early_note/` is never touched by this mode):
+
+```
+# 1. build (must end "EARLY NOTE BUILD: EARLY NOTE WITH FIGURES BUILT")
+python3 -I -B closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_build.py --early-note --figures --neighbours-manifest dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/neighbours_manifest_dr4.json
+# 2. audit (must end "EARLY AUDIT: PASS (11 of 11 checks pass)") and twins (must end "4 of 4 twins bite"); commit early_note_v1_1/ (explicit paths)
+python3 -I -B closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_audit.py --early-note --figures | tee closure_2026_12_02/DR4RES1_results_deposit/early_note_v1_1/DR4RES1_early_audit.out
+python3 -I -B closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_audit.py --early-note --figures --twin
+# 3. publish as a NEW VERSION of the version-1.0 record (a person runs it; --check first)
+python3 -B closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_publish.py --early-note --figures \
+  --owner-permission-recorded prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-02j_DR4_EARLY_NOTE_DEPOSIT.md \
+  --owner-permission-recorded prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-02k_DR4_NOTE_WITH_FIGURES.md \
+  --final-confirmed-by-release-session "<the release session's words that the primary fit is final>" \
+  --fit-lines-reproduced-sha256 <sha256 of the independent re-run's fit lines> \
+  --new-version-of-deposition <deposition_id of early_note/DR4RES1_record_v1.json> --check
+```
+
+- `DR4RES1_early_figures.py` (called by the generator): fig1 the fit per footing with the registered values that footing's
+  own `[7(e)]` lines name (Newton, the four Amendment 10 anchors, the two quoted thresholds; labels in the pipeline's own
+  wording); fig2 the two projections per footing; fig3 the cut flow of `G8_primary_build.json`; fig4 the catalogue's columns
+  as distributions (separation, distance, and v_perp / v_c against separation with the frozen pipeline's G, MSUN, KAU and
+  VTCAP, imported as `build_catalog.py` does; the import runs no fit). Bin edges: the limits of the separation and distance
+  cuts named in the cut flow, VTCAP for the velocity; the bin counts (20, 25, 24) are a plotting choice. Each `figN_data.json`
+  holds the plotted values, the sources with sha256, and every text string read back from the drawn figure. Figure PDFs
+  are byte-for-byte reproducible.
+- Audit: E3 / E4 also cover the captions and every figure text; E6 the figure data files and the manifest; **E11** recomputes
+  every plotted value with the audit's own code (pipeline constants parsed from its source text, counts by bisection) and
+  requires equality with the data files, checks the figure and data sha256 against the manifest, the sources' sha256, the
+  inclusion of each figure, and the figure PDFs' own text (pdftotext) for forbidden and label words. Twin **T4** alters one
+  plotted value in a scratch copy of the figures; E11 must fail on the recomputation.
+- Publish: `actions/newversion` on version 1.0's deposition; the version-1.0 PDF is kept (md5 checked) and
+  `DR4RES1_early_note_v1_1.pdf` added; writes `early_note_v1_1/DR4RES1_record_v1_1.json`; the full results then publish as a new
+  version of version 1.1. `--rehearsal-dr3 --figures` builds `early_note_REHEARSAL_DR3_NOT_A_RESULT_v1_1/` (watermark on every
+  page and in every figure); the publish script never reads it and refuses any manifest marked rehearsal.
+
 ## How it works
 
 - `DR4RES1_required.json`: the files a FINAL build needs (wide-binary outputs named as `dr4_release_day.sh` writes

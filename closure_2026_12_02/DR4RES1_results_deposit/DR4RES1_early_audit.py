@@ -46,6 +46,146 @@ FORBIDDEN = re.compile(r"(?i)\b(consistent|inconsistent|favou?rs?|favou?red|disf
                        r"higher than|lower than|larger than|smaller than|above|below|exceeds?)\b")
 TOCOME = "every registered label may read UNDECIDED"
 RES = []
+FIGS = "--figures" in sys.argv
+TEXN = "DR4RES1_early_note_v1_1.tex" if FIGS else "DR4RES1_early_note.tex"
+VERSION = "1.1 (primary fit with figures, labels to follow)" if FIGS else "1.0 (primary fit, labels to follow)"
+PIPE = "prep_2026/gaia_dr4_prep/wide_binary_pipeline.py"
+
+
+def out_dir(reh, figs):
+    return os.path.join(HERE, ("early_note_REHEARSAL_DR3_NOT_A_RESULT" if reh else "early_note") + ("_v1_1" if figs else ""))
+
+
+# ------------------------------------------------------------ figures (version 1.1): own re-computation, not the figure code
+def _fit_blocks(text):
+    """{footing: (fit line, [its [7(e)] lines])} for the catalogue's main fit lines (not proj-, not the self-test)."""
+    lines = text.splitlines()
+    out = {}
+    for i, l in enumerate(lines):
+        m = re.match(r"^  catalog \[a0 (canonical|alt footing)\]\s+gamma_inf = (\S+) \+- (\S+)  \(", l)
+        if not m:
+            continue
+        foot = "canonical" if m.group(1) == "canonical" else "alt"
+        if foot in out:
+            raise ValueError(f"two {foot} fit lines")
+        blk = []
+        for l2 in lines[i + 1:]:
+            if not l2.startswith("    [7(e)] "):
+                break
+            blk.append(l2)
+        out[foot] = (m.group(2), m.group(3), "\n".join(blk))
+    return out
+
+
+def recompute_figures(src, data_by_fig):
+    """the plotted values of every figure, recomputed from the source files with this audit's own code."""
+    fit = A.rd(src["fit"])
+    res = {}
+    p1 = {}
+    for foot, (g, s, blk) in sorted(_fit_blocks(fit).items()):
+        nw = re.search(r"distance to Newton (\d+\.\d+) = ", blk).group(1)
+        an = re.search(r"IN FORCE \((Amdt \d+), MG arm, BAND\): canonical (\d+\.\d+) = \S+ / top (\d+\.\d+) = \S+; alt (\d+\.\d+) = \S+ / top (\d+\.\d+) = ", blk)
+        tb = re.search(r">= (\d+\.\d+) \((Amdt \d+\([a-z]\));", blk)
+        ta = re.search(r"below (\d+\.\d+) \((Amdt \d+\([a-z]\));", blk)
+        refs = [("Newton " + nw, nw)]
+        for k, tag in ((2, "canonical"), (3, "canonical top"), (4, "alt"), (5, "alt top")):
+            refs.append((an.group(1) + " anchor " + an.group(k) + " (" + tag + ")", an.group(k)))
+        refs.append(("quoted threshold " + tb.group(1) + " (" + tb.group(2) + ")", tb.group(1)))
+        refs.append(("quoted threshold " + ta.group(1) + " (" + ta.group(2) + ")", ta.group(1)))
+        p1[foot] = {"gamma_inf": float(g), "gamma_inf_text": g, "sigma_fit": float(s), "sigma_fit_text": s,
+                    "ref_lines": [{"name": n, "value": float(x), "value_text": x} for n, x in refs]}
+    res["fig1"] = p1
+    p2 = {}
+    for foot, tag in (("canonical", "canonical"), ("alt", "alt footing")):
+        rows = []
+        for k, name in (("PARALLEL", "proj-PARALLEL"), ("PERPENDICULAR", "proj-PERPENDICULAR")):
+            ms = re.findall(r"^  catalog \[a0 " + re.escape(tag) + r"\] proj-" + k + r" gamma_inf = (\S+) \+- (\S+)  \(", fit, re.M)
+            if len(ms) != 1:
+                raise ValueError(f"{foot} {name}: {len(ms)} lines")
+            rows.append({"projection": name, "gamma_inf": float(ms[0][0]), "gamma_inf_text": ms[0][0], "sigma_fit": float(ms[0][1]), "sigma_fit_text": ms[0][1]})
+        p2[foot] = rows
+    res["fig2"] = p2
+    cf = json.loads("\n".join(l for l in A.rd(src["build"]).splitlines() if not l.startswith("DP9:")))["cut_flow"]
+    res["fig3"] = {"cut_flow": [[a, b] for a, b in cf]}
+    # fig 4: constants parsed from the pipeline's source text (not imported), counts by bisection in plain Python
+    import bisect, csv, math
+    ptxt = A.rd(PIPE)
+    cst = {}
+    for k in ("G", "MSUN", "AU", "VTCAP"):
+        cst[k] = float(re.search(r"(?m)^" + k + r"\s*=\s*([0-9.eE+-]+)", ptxt).group(1))
+    cst["KAU"] = float(re.search(r"(?m)^KAU\s*=\s*([0-9.eE+-]+)\*AU\s*$", ptxt).group(1)) * cst["AU"]
+    cst["from_file"] = PIPE
+    lo = hi = dmax = None
+    for name, _ in cf:
+        m = re.match(r"^(\d+(?:\.\d+)?)<s<(\d+(?:\.\d+)?) kAU$", name)
+        if m:
+            lo, hi = float(m.group(1)), float(m.group(2))
+        m = re.match(r"^d<(\d+(?:\.\d+)?)$", name)
+        if m:
+            dmax = float(m.group(1))
+    d4 = data_by_fig["fig4"]["plotted"]
+    ns, nd, nv = len(d4["sep_kAU"]["edges"]) - 1, len(d4["d_pc"]["edges"]) - 1, len(d4["vt_vs_sep"]["vt_edges"]) - 1   # bin counts: plotting choice
+    es = [lo * (hi / lo) ** (i / ns) for i in range(ns + 1)]
+    ed = [0.0 + (dmax - 0.0) * i / nd for i in range(nd + 1)]
+    ev = [0.0 + (cst["VTCAP"] - 0.0) * i / nv for i in range(nv + 1)]
+
+    def idx(edges, x):
+        if x < edges[0] or x > edges[-1]:
+            return None
+        return min(bisect.bisect_right(edges, x) - 1, len(edges) - 2)
+    hs, hd = [0] * ns, [0] * nd
+    h2 = [[0] * nv for _ in range(ns)]
+    n = 0
+    with open(os.path.join(ROOT, src["csv"]), encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            n += 1
+            sp, dp = float(r["sep_kAU"]), float(r["d_pc"])
+            sm = sp * cst["KAU"]
+            vt = (float(r["v_perp_kms"]) * 1e3) / math.sqrt(cst["G"] * (float(r["M1_msun"]) + float(r["M2_msun"])) * cst["MSUN"] / sm)
+            i, j, k = idx(es, sp), idx(ed, dp), idx(ev, vt)
+            if i is None or j is None or k is None:
+                raise ValueError("a catalogue row falls outside the edges")
+            hs[i] += 1
+            hd[j] += 1
+            h2[i][k] += 1
+    res["fig4"] = {"sep_kAU": {"edges": es, "counts": hs}, "d_pc": {"edges": ed, "counts": hd},
+                   "vt_vs_sep": {"sep_edges": es, "vt_edges": ev, "counts": h2}, "constants": cst, "rows": n}
+    return res
+
+
+TICK_OK = re.compile(r"^[\s$]*(?:\\mathdefault\{)?[-+]?[0-9.,]*(?:\\times)?\s*(?:10\^\{[-+]?\d+\})?\}?[\s$]*$")
+
+
+def figure_text_problems(data_by_fig, fresh):
+    """(numbers, words): every text string recorded from a figure; numbers must be a source value (a fact, a cut-flow
+    name or count of the build record) or an amendment identifier; numeric tick labels are allowed as ticks only."""
+    vals = set(v for v in fresh.values() if v)
+    vals |= set(t.lstrip("+") for v in fresh.values() if v for t in re.findall(r"[-+]?\d+(?:\.\d+)?", v))
+    whole = set()
+    for d in data_by_fig.values():
+        for c in d["plotted"].get("cut_flow", []):
+            whole.add(c[0])
+            vals.add(str(c[1]))
+    nums, words = [], []
+    for fn, d in sorted(data_by_fig.items()):
+        for t in d["tick_labels"]:
+            if not TICK_OK.match(t):
+                nums.append(f"{fn}: tick label {t!r} is not numeric")
+        for t in d["texts"]:
+            for m in FORBIDDEN.finditer(t):
+                words.append(f"{fn}: forbidden word {m.group(0)!r} in {t!r}")
+            if re.search(r"(?i)\bpool", t):
+                words.append(f"{fn}: 'pool' in {t!r}")
+            if t in whole:
+                continue
+            s = re.sub(r"Amdt \d+(?:\([a-z]\))?", " AMDT ", t).replace("[7(e)]", " AMDT-SEVEN-E ")
+            for m in re.finditer(r"[A-Za-z0-9_./:+\-\\]*\d[A-Za-z0-9_./:+\-\\]*", s):
+                tok = m.group(0).strip(".:-\\")
+                if re.search(r"[A-Za-z]", tok):
+                    continue
+                if tok.lstrip("+") not in vals:
+                    nums.append(f"{fn}: number {tok!r} in figure text {t!r} is not a source value")
+    return nums, words
 
 
 def check(name, problems, detail=""):
@@ -55,8 +195,14 @@ def check(name, problems, detail=""):
         print(f"     - {p}")
 
 
-def audit(out, tex_path, reh):
+def audit(out, tex_path, reh, fig_dir=None):
     facts = json.load(open(os.path.join(out, "DR4RES1_early_facts.json"), encoding="utf-8"))
+    fig_dir = fig_dir or os.path.join(out, "figures")
+    figdata = {}
+    if FIGS:
+        for i in range(1, 5):
+            p = os.path.join(fig_dir, f"fig{i}_data.json")
+            figdata[f"fig{i}"] = json.load(open(p, encoding="utf-8")) if os.path.isfile(p) else None
     man = json.load(open(os.path.join(out, "DR4RES1_early_manifest.json")))
     zen = json.load(open(os.path.join(out, "DR4RES1.zenodo.json"), encoding="utf-8"))
     tex = open(tex_path, encoding="utf-8").read()
@@ -97,7 +243,14 @@ def audit(out, tex_path, reh):
         t = m.group(0).strip(".:-\\")
         if not (re.search(r"[A-Za-z]", t) or re.fullmatch(r"\d{4}-\d{2}-\d{2}", t) or t == "1/2"):
             pr.append(f"bare number {t!r}")
-    check("E3 no number outside the fact macros", pr)
+    figtxt = None
+    if FIGS:
+        if any(d is None for d in figdata.values()):
+            figtxt = (["a figure data file is missing"], [])
+        else:
+            figtxt = figure_text_problems(figdata, fresh)
+        pr += figtxt[0]
+    check("E3 no number outside the fact macros" + (" (captions and every text placed in a figure included)" if FIGS else ""), pr)
 
     pr = []
     outside = body
@@ -123,6 +276,13 @@ def audit(out, tex_path, reh):
         pr.append("a pooled footing")
     for m in FORBIDDEN.finditer(re.sub(r"<code>.*?</code>", " ", zen["metadata"]["description"])):
         pr.append(f"Zenodo description: forbidden word {m.group(0)!r}")
+    if FIGS and figtxt:
+        pr += figtxt[1]
+        for w in sorted(set(x for v in spec["vocab"].values() for x in v["words"]) | {"UNDECIDED", "LEVEL", "NOT DIAGNOSTIC"}):
+            for fn, d in figdata.items():
+                for s_ in (d or {}).get("texts", []):
+                    if len(w) > 3 and re.fullmatch(r"[A-Z][A-Z _()-]+[A-Z)]", w) and re.search(r"(?<![A-Za-z_])" + re.escape(w) + r"(?![A-Za-z_])", s_):
+                        pr.append(f"{fn}: label word {w!r} in figure text {s_!r}")
     check("E4 no label, verdict, interpretation or comparison word outside the verbatim block and the fixed sentence", pr)
 
     pr = []
@@ -135,9 +295,12 @@ def audit(out, tex_path, reh):
     check("E5 every release-day decision file on disk is named (the two deposit permissions apart)", pr, f"{len(ondisk)} files")
 
     pr = []
-    for nm, txt in (("note", tex), ("facts", open(os.path.join(out, "DR4RES1_early_facts.json")).read()), ("metadata", json.dumps(zen)),
-                    ("compile_early.txt", open(os.path.join(out, "compile_early.txt")).read()),
-                    ("compile_early_MUTATE.txt", open(os.path.join(out, "compile_early_MUTATE.txt")).read())):
+    leakset = [("note", tex), ("facts", open(os.path.join(out, "DR4RES1_early_facts.json")).read()), ("metadata", json.dumps(zen)),
+               ("compile_early.txt", open(os.path.join(out, "compile_early.txt")).read()),
+               ("compile_early_MUTATE.txt", open(os.path.join(out, "compile_early_MUTATE.txt")).read())]
+    if FIGS:
+        leakset += [(f"figures/{fn}_data.json", json.dumps(d, ensure_ascii=False)) for fn, d in sorted(figdata.items()) if d] + [("manifest", json.dumps(man))]
+    for nm, txt in leakset:
         pr += A.leak_problems(nm, txt)
     check("E6 no home path, e-mail or token", pr)
 
@@ -198,7 +361,7 @@ def audit(out, tex_path, reh):
 
     pr = []
     md = zen["metadata"]
-    if md["title"].replace(f"[{WATERMARK}] ", "") != TITLE or md["version"] != "1.0 (primary fit, labels to follow)":
+    if md["title"].replace(f"[{WATERMARK}] ", "") != TITLE or md["version"] != VERSION:
         pr.append("title or version not as fixed")
     base = json.load(open(os.path.join(ROOT, "closure_2026_11_28/LFL1_like_for_like_milky_way/DR4OC1_v1_2.zenodo.json")))["metadata"]
     for k in ("creators", "license", "keywords"):
@@ -215,14 +378,76 @@ def audit(out, tex_path, reh):
         if t not in vals:
             pr.append(f"number {t} in the description is not in a source file")
     check("E10 Zenodo metadata: fixed title and version; creators, licence, keywords; registrations; numbers from sources", pr)
+    if FIGS:
+        e11(out, man, facts, figdata, fig_dir, body, fresh, reh)
     bad = [n for n, ok in RES if not ok]
     print(f"EARLY AUDIT: {'PASS' if not bad else 'FAIL'} ({len(RES) - len(bad)} of {len(RES)} checks pass" +
           (f"; failed: {', '.join(b.split(' ')[0] for b in bad)}" if bad else "") + (f"; {WATERMARK}" if reh else "") + ")")
     return 1 if bad else 0
 
 
+def e11(out, man, facts, figdata, fig_dir, body, fresh, reh):
+    """E11 (version 1.1): every figure's plotted values recomputed from the release-folder sources by this audit's own
+    code equal the figure's data file; figure and data files exist with the manifest's sha256; the data files' recorded
+    source hashes equal the files now; every figure is included in the note; every text in a figure passes the number and
+    word rules (E3 / E4 above) and the text extracted from each figure PDF carries no forbidden or label word."""
+    pr = []
+    rows = man.get("figures") or []
+    if [r["figure"] for r in rows] != [f"figures/{n}" for n in ("fig1_fit_per_footing.pdf", "fig2_projections.pdf", "fig3_cut_flow.pdf", "fig4_catalogue.pdf")]:
+        pr.append(f"the manifest's figure list is {[r['figure'] for r in rows]}")
+    for r in rows:
+        fp, dp = os.path.join(fig_dir, os.path.basename(r["figure"])), os.path.join(fig_dir, os.path.basename(r["data"]))
+        if not os.path.isfile(fp) or hashlib.sha256(open(fp, "rb").read()).hexdigest() != r["figure_sha256"]:
+            pr.append(f"{r['figure']}: missing or not the manifest's sha256")
+        if not os.path.isfile(dp) or hashlib.sha256(open(dp, "rb").read()).hexdigest() != r["data_sha256"]:
+            pr.append(f"{r['data']}: missing or not the manifest's sha256")
+        if ("\\includegraphics[width=\\linewidth]{" + r["figure"] + "}") not in body:
+            pr.append(f"{r['figure']} is not included in the note")
+    if any(d is None for d in figdata.values()):
+        pr.append("a figure data file is missing")
+        check("E11 every figure's plotted values equal their sources; files as recorded; figure text clean", pr)
+        return
+    for fn, d in sorted(figdata.items()):
+        fp = os.path.join(fig_dir, d["figure"])
+        if not os.path.isfile(fp) or hashlib.sha256(open(fp, "rb").read()).hexdigest() != d["figure_sha256"]:
+            pr.append(f"{fn}: the data file's figure sha256 is not the figure's")
+        for s in d["sources"]:
+            if hashlib.sha256(open(os.path.join(ROOT, s["file"]), "rb").read()).hexdigest() != s["sha256"]:
+                pr.append(f"{fn}: source {s['file']} changed since the figure was made")
+        if not reh and any(not s["file"].startswith(REL) and s["file"] != PIPE for s in d["sources"]):
+            pr.append(f"{fn}: a source outside the release folder (the pipeline's constants apart)")
+    try:
+        fresh_fig = recompute_figures(facts["sources"], figdata)
+    except Exception as e:
+        pr.append(f"cannot recompute the figures from their sources ({type(e).__name__} {e})")
+        fresh_fig = {}
+    for fn, want in sorted(fresh_fig.items()):
+        got = figdata[fn]["plotted"]
+        if json.dumps(got, sort_keys=True) != json.dumps(want, sort_keys=True):
+            pr.append(f"{fn}: a plotted value differs from the recomputed value (data file vs sources)")
+            for k in sorted(set(got) | set(want)):
+                if json.dumps(got.get(k), sort_keys=True) != json.dumps(want.get(k), sort_keys=True):
+                    pr.append(f"{fn}: key {k!r} differs")
+    nums, words = figure_text_problems(figdata, fresh)
+    pr += nums + words
+    pdftotext = shutil.which("pdftotext")
+    if pdftotext:
+        spec = json.load(open(os.path.join(ROOT, "closure_2026_12_02/DR4LED1_result_ledger/ledger_spec.json"), encoding="utf-8"))
+        labs = [w for w in set(x for v in spec["vocab"].values() for x in v["words"]) | {"UNDECIDED", "LEVEL", "NOT DIAGNOSTIC"}
+                if len(w) > 3 and re.fullmatch(r"[A-Z][A-Z _()-]+[A-Z)]", w)]
+        for fn, d in sorted(figdata.items()):
+            txt = subprocess.run([pdftotext, os.path.join(fig_dir, d["figure"]), "-"], capture_output=True, text=True).stdout
+            for m in FORBIDDEN.finditer(txt):
+                pr.append(f"{fn}: forbidden word {m.group(0)!r} in the figure PDF's text")
+            for w in labs:
+                if re.search(r"(?<![A-Za-z_])" + re.escape(w) + r"(?![A-Za-z_])", txt):
+                    pr.append(f"{fn}: label word {w!r} in the figure PDF's text")
+    check("E11 every figure's plotted values equal their sources; files as recorded; figure text clean", pr,
+          f"{len(figdata)} figures" + ("" if pdftotext else "; pdftotext not found, the figure PDFs' own text not read"))
+
+
 def twin(out, reh):
-    tex_path = os.path.join(out, "DR4RES1_early_note.tex")
+    tex_path = os.path.join(out, TEXN)
     tex = open(tex_path, encoding="utf-8").read()
     i = tex.index("\\begin{document}")
     m = re.search(r"\\vbline\{fit\.canonical\.line\}\{[^}]*?gamma\\_inf = (\d+\.\d+)", tex[i:])
@@ -234,16 +459,29 @@ def twin(out, reh):
     t3 = tex.replace("\\tocome{every registered label may read UNDECIDED}", "every registered label may read UNDECIDED")
     cases = [("T1 one number of the canonical fit line altered", t1, "E2"), ("T2 a verdict sentence planted", t2, "E4"),
              ("T3 the label word moved out of the fixed sentence", t3, "E4")]
+    if FIGS:
+        cases.append(("T4 one plotted value in a figure data file altered (fig3, first cut count + 1)", tex, "E11"))
     lines, ok = [f"DR4RES1 early-note audit twins ({'DR3 FORMAT REHEARSAL' if reh else 'release build'}; scratch copies, the note itself untouched)"], True
     T = tempfile.mkdtemp(prefix="dr4res1_early_twin_")
     try:
         for name, text, must in cases:
-            p = os.path.join(T, "DR4RES1_early_note.tex")
+            p = os.path.join(T, TEXN)
+            extra = []
+            if must == "E11":                 # T4: a scratch copy of the figures folder with one plotted value altered
+                fd = os.path.join(T, "figures")
+                shutil.copytree(os.path.join(out, "figures"), fd)
+                dpath = os.path.join(fd, "fig3_data.json")
+                d = json.load(open(dpath, encoding="utf-8"))
+                d["plotted"]["cut_flow"][0][1] += 1
+                json.dump(d, open(dpath, "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
+                extra = ["--fig-dir", fd]
             open(p, "w", encoding="utf-8").write(text)
-            r = subprocess.run([sys.executable, "-I", "-B", os.path.abspath(__file__), "--tex", p] + (["--rehearsal-dr3"] if reh else []),
-                               cwd=ROOT, capture_output=True, text=True)
+            r = subprocess.run([sys.executable, "-I", "-B", os.path.abspath(__file__), "--tex", p] + (["--rehearsal-dr3"] if reh else []) +
+                               (["--figures"] if FIGS else []) + extra, cwd=ROOT, capture_output=True, text=True)
             fails = [l.split(" ")[1] for l in r.stdout.splitlines() if l.startswith("FAIL ")]
             b = r.returncode == 1 and must in fails
+            if must == "E11":
+                b = b and "differs from the recomputed value" in r.stdout
             ok &= b
             lines.append(f"{'BITES' if b else 'DOES NOT BITE'} {name}: exit {r.returncode}; failing {', '.join(fails) or 'none'}; {must} must fail")
     finally:
@@ -259,11 +497,13 @@ def main():
     ap.add_argument("--rehearsal-dr3", action="store_true")
     ap.add_argument("--tex")
     ap.add_argument("--twin", action="store_true")
+    ap.add_argument("--figures", action="store_true", help="version 1.1 (decision 2026-12-02k): audit early_note_v1_1/, checks E1-E11, twins T1-T4")
+    ap.add_argument("--fig-dir", help="(twin T4 only) a scratch copy of the figures folder")
     a = ap.parse_args()
-    out = os.path.join(HERE, "early_note_REHEARSAL_DR3_NOT_A_RESULT" if a.rehearsal_dr3 else "early_note")
+    out = out_dir(a.rehearsal_dr3, a.figures)
     if a.twin:
         return twin(out, a.rehearsal_dr3)
-    return audit(out, a.tex or os.path.join(out, "DR4RES1_early_note.tex"), a.rehearsal_dr3)
+    return audit(out, a.tex or os.path.join(out, TEXN), a.rehearsal_dr3, a.fig_dir)
 
 
 if __name__ == "__main__":

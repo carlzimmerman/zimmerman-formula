@@ -21,12 +21,14 @@ socket.socket = _no_network
 socket.create_connection = _no_network
 socket.getaddrinfo = _no_network
 
-import builtins, contextlib, io, os, runpy, sys
+import builtins, contextlib, io, json, os, runpy, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPT = os.path.join(HERE, "DR4RES1_publish.py")
 PERM = "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-02f_DR4_RESULTS_DEPOSIT.md"
 PERMJ = "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-02j_DR4_EARLY_NOTE_DEPOSIT.md"
+PERMK = "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-02k_DR4_NOTE_WITH_FIGURES.md"
+TC = "TEST ONLY: not a real confirmation of anything"
 _open = builtins.open
 
 
@@ -59,9 +61,36 @@ CASES = [
                                              "TEST ONLY: not a real confirmation of anything", "--fit-lines-reproduced-sha256", "abc", "--check"], 2, "REFUSED (interlock)"),
     ("early note: only the full-results permission", ["--early-note", "--owner-permission-recorded", PERM, "--final-confirmed-by-release-session",
                                                      "TEST ONLY: not a real confirmation of anything", "--fit-lines-reproduced-sha256", "0" * 64, "--check"], 2, "REFUSED (interlock)"),
-    ("early note: interlock met, no release-folder build (rehearsal only)", ["--early-note", "--owner-permission-recorded", PERMJ,
+    # (before the early note was built this case refused at the build gate; since the release build exists it refuses at the fit-lines gate)
+    ("early note: interlock met, fit-lines hash of zeros", ["--early-note", "--owner-permission-recorded", PERMJ,
                                      "--final-confirmed-by-release-session", "TEST ONLY: not a real confirmation of anything",
-                                     "--fit-lines-reproduced-sha256", "0" * 64, "--publish"], "REFUSED", "REFUSED: the early note is not built from the release folder"),
+                                     "--fit-lines-reproduced-sha256", "0" * 64, "--publish"], "REFUSED",
+     ("REFUSED: the early note is not built from the release folder", "REFUSED: the independent re-run's fit lines")),
+]
+# version 1.1 (early note with figures, decision 2026-12-02k): a new version of the version-1.0 record
+V11 = ["--early-note", "--figures", "--owner-permission-recorded", PERMJ, "--owner-permission-recorded", PERMK,
+       "--final-confirmed-by-release-session", TC, "--fit-lines-reproduced-sha256", "0" * 64]
+CASES += [
+    ("v1.1: --figures without --early-note", ["--figures", "--owner-permission-recorded", PERM, "--final-confirmed-by-release-session", TC, "--check"],
+     2, "REFUSED (interlock): --figures is the early note's version 1.1"),
+    ("v1.1: only the 12-02j permission", ["--early-note", "--figures", "--owner-permission-recorded", PERMJ, "--final-confirmed-by-release-session", TC,
+                                          "--fit-lines-reproduced-sha256", "0" * 64, "--new-version-of-deposition", "123", "--publish"], 2, "needs a second --owner-permission-recorded"),
+    ("v1.1: only the 12-02k permission", ["--early-note", "--figures", "--owner-permission-recorded", PERMK, "--final-confirmed-by-release-session", TC,
+                                          "--fit-lines-reproduced-sha256", "0" * 64, "--new-version-of-deposition", "123", "--publish"], 2, "REFUSED (interlock)"),
+    ("v1.1: the 12-02k permission on the version-1.0 path", ["--early-note", "--owner-permission-recorded", PERMJ, "--owner-permission-recorded", PERMK,
+                                                             "--final-confirmed-by-release-session", TC, "--fit-lines-reproduced-sha256", "0" * 64, "--publish"],
+     2, "is the permission of version 1.1 only"),
+    ("v1.1: no fit-lines hash", [x for x in V11 if x not in ("--fit-lines-reproduced-sha256", "0" * 64)] + ["--new-version-of-deposition", "123", "--publish"],
+     2, "--fit-lines-reproduced-sha256 <64 hex>"),
+    ("v1.1: no --new-version-of-deposition", V11 + ["--publish"], 2, "--new-version-of-deposition <id>"),
+    ("v1.1: malformed deposition id", V11 + ["--new-version-of-deposition", "abc", "--publish"], 2, "--new-version-of-deposition <id>"),
+    ("v1.1: short confirmation", [x if x != TC else "final" for x in V11] + ["--new-version-of-deposition", "123", "--publish"], 2, "REFUSED (interlock)"),
+    # the version-1.0 receipt: absent -> refused; present -> a wrong id is refused, the right id (read from the receipt here, not typed) runs
+    # every gate up to the fit-lines hash, where the zeros are refused
+    ("v1.1: interlock met, deposition id not version 1.0's", V11 + ["--new-version-of-deposition", "1", "--publish"],
+     "REFUSED", ("REFUSED: early_note/DR4RES1_record_v1.json is missing", "is not the deposition id in early_note/DR4RES1_record_v1.json")),
+    ("v1.1: interlock met, version 1.0's id, fit-lines hash of zeros (--publish)", V11 + ["--new-version-of-deposition", "RECORD_V1_ID", "--publish"],
+     "REFUSED", ("REFUSED: early_note/DR4RES1_record_v1.json is missing", "REFUSED: the independent re-run's fit lines")),
 ]
 
 
@@ -69,7 +98,11 @@ def main():
     out, ok_all = ["DR4RES1 publish refusal test (network disabled; token and credentials files may not be opened; publish path never run)"], True
     root = os.path.abspath(os.path.join(HERE, "..", ".."))
     os.chdir(root)
+    rv1 = os.path.join(HERE, "early_note", "DR4RES1_record_v1.json")
+    v1id = str(json.load(_open(rv1))["deposition_id"]) if os.path.isfile(rv1) else "999"
     for name, argv, want_code, want_text in CASES:
+        argv = [v1id if x == "RECORD_V1_ID" else x for x in argv]
+        want_texts = want_text if isinstance(want_text, tuple) else (want_text,)
         CALLS.clear()
         buf = io.StringIO()
         code = None
@@ -86,7 +119,7 @@ def main():
             builtins.open = _open
         text = buf.getvalue() + (code if isinstance(code, str) else "")
         loaded = any(m for m in sys.modules if m == "dr4rec1pub")
-        good = (want_text in text and not CALLS and not loaded and
+        good = (any(w in text for w in want_texts) and not CALLS and not loaded and
                 ((isinstance(want_code, int) and code == want_code) or (want_code == "REFUSED" and isinstance(code, str) and code.startswith("REFUSED"))))
         ok_all &= good
         first = (text.strip().splitlines() or ["(no output)"])[-1][:150]

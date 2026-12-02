@@ -17,6 +17,8 @@ DEPOSIT"; the publish script refuses that folder.
 Outputs (early_note/): DR4RES1_early_note.tex / .pdf, DR4RES1_early.lean / _MUTATE.lean, compile_early.txt /
 compile_early_MUTATE.txt, DR4RES1_early_facts.json, DR4RES1_early.zenodo.json, DR4RES1_early_manifest.json,
 DR4RES1_early_build.out. No label, verdict word or interpretation; no number typed by hand.
+--figures (decision 2026-12-02k): version 1.1, the same note plus four figures (DR4RES1_early_figures.py), into
+early_note_v1_1/ (with --rehearsal-dr3: early_note_REHEARSAL_DR3_NOT_A_RESULT_v1_1/); early_note/ is not touched.
 kappa = 1/2 FITTED; footings never pooled.
 """
 import socket
@@ -43,7 +45,11 @@ REL = "dr4_push_2026_11_05/DP3_release_day/release_2026_12_02"
 DRY = "dr4_push_2026_11_05/DP3_release_day/dry_run_dr3"
 WATERMARK = "FORMAT REHEARSAL ON DR3, NOT A RESULT, NOT FOR DEPOSIT"
 TITLE = "Gaia DR4 wide binaries: the registered primary fit (statistical error only; labels to follow)"
-TEXN = "DR4RES1_early_note.tex"
+TEXN_V10 = "DR4RES1_early_note.tex"
+TEXN_V11 = "DR4RES1_early_note_v1_1.tex"          # version 1.1 (decision 2026-12-02k): a new file name, so a new version of the record keeps both PDFs apart
+VERSION_V10 = "1.0 (primary fit, labels to follow)"
+VERSION_V11 = "1.1 (primary fit with figures, labels to follow)"
+DECISION_V11 = "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-02k_DR4_NOTE_WITH_FIGURES.md"
 FOOT_TAG = {"canonical": "canonical", "alt": "alt footing"}
 LOG = []
 
@@ -82,13 +88,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rehearsal-dr3", action="store_true")
     ap.add_argument("--neighbours-manifest", default=None)
+    ap.add_argument("--figures", action="store_true", help="version 1.1 (decision 2026-12-02k): the same note with figures, into early_note_v1_1/")
     a = ap.parse_args()
     try:
         os.nice(15)
     except OSError:
         pass
     reh = a.rehearsal_dr3
-    out = os.path.join(HERE, "early_note_REHEARSAL_DR3_NOT_A_RESULT" if reh else "early_note")
+    figs = a.figures
+    out = os.path.join(HERE, ("early_note_REHEARSAL_DR3_NOT_A_RESULT" if reh else "early_note") + ("_v1_1" if figs else ""))
+    TEXN = TEXN_V11 if figs else TEXN_V10
     os.makedirs(out, exist_ok=True)
     utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     if reh:
@@ -99,7 +108,7 @@ def main():
         nm = a.neighbours_manifest or REL + "/neighbours_manifest_dr4.json"
         src = dict(fit=REL + "/pipeline_dr4_fitlines.out", log=REL + "/pipeline_dr4.log", csv=REL + "/wide_binaries_dr4.csv",
                    build=REL + "/G8_primary_build.json", chunks=REL + "/G3_chunk_sha256.txt", nm=nm)
-    P(f"DR4RES1 early note build {utc}" + (f"  [{WATERMARK}]" if reh else "") + "; kappa = 1/2 FITTED; footings never pooled. Nothing is published.")
+    P(f"DR4RES1 early note build {utc}" + (f"  [{WATERMARK}]" if reh else "") + ("  [version 1.1, with figures, decision 2026-12-02k]" if figs else "") + "; kappa = 1/2 FITTED; footings never pooled. Nothing is published.")
     for k in ("fit", "csv", "build", "chunks"):
         if not os.path.isfile(os.path.join(ROOT, src[k])):
             P(f"REFUSED: {src[k]} does not exist")
@@ -197,6 +206,26 @@ def main():
             for i in range(n):
                 F.re(f"depid.{j}.{i}", p, hp, occ=i, role="text")
             dep_ids.append((j, p, n))
+        if figs:                           # version 1.1: the values the figures show, read from the fit lines by recipe
+            for f in ("canonical", "alt"):
+                within = [[fit_pat(f), E7_END]]
+                for fid, pat, grp, role in (("newton", r"distance to Newton (\d+\.\d+) = ", 1, "number"),
+                                            ("amdt10", r"IN FORCE \((Amdt \d+), MG arm, BAND\)", 1, "text"),
+                                            ("a_can", r"BAND\): canonical (\d+\.\d+) = ", 1, "number"),
+                                            ("a_cantop", r"BAND\): canonical \S+ = \S+ / top (\d+\.\d+) = ", 1, "number"),
+                                            ("a_alt", r"; alt (\d+\.\d+) = \S+ / top ", 1, "number"),
+                                            ("a_alttop", r"; alt \S+ = \S+ / top (\d+\.\d+) = ", 1, "number"),
+                                            ("thr_b", r"killed from above at >= (\d+\.\d+) \((Amdt [^;]*);", 1, "number"),
+                                            ("thr_b_amdt", r"killed from above at >= (\d+\.\d+) \((Amdt [^;]*);", 2, "text"),
+                                            ("thr_a", r"falsified below (\d+\.\d+) \((Amdt [^;]*);", 1, "number"),
+                                            ("thr_a_amdt", r"falsified below (\d+\.\d+) \((Amdt [^;]*);", 2, "text")):
+                    F.re(f"fig.{f}.{fid}", src["fit"], pat, group=grp, within=within, role=role)
+                for k, tag in (("par", "PARALLEL"), ("perp", "PERPENDICULAR")):
+                    pp = r"^  catalog \[a0 " + re.escape(FOOT_TAG[f]) + r"\] proj-" + tag + r" gamma_inf = (\S+) \+- (\S+)  \("
+                    if F.count_re(src["fit"], pp) != 1:
+                        raise G.Missing(f"{src['fit']}: the {f} proj-{tag} line is not present exactly once")
+                    F.re(f"proj.{f}.{k}.g", src["fit"], pp, group=1, role="number")
+                    F.re(f"proj.{f}.{k}.s", src["fit"], pp, group=2, role="number")
     except G.Missing as e:
         P(f"REFUSED: a source the early note needs is missing or does not match its recipe: {e}")
         print("EARLY NOTE BUILD: REFUSED"); return 3
@@ -240,6 +269,37 @@ def main():
     w(r"\textbf{Reproduction.} The fit is deterministic: the frozen pipeline run with \nolinkurl{--catalog} on the catalogue named here reproduces the lines "
       r"of the two verbatim blocks. Every value in this note is read from the files named, by script; the Lean file \texttt{DR4RES1\_early.lean} certifies only that "
       r"each printed distance equals the difference of the printed values divided by the printed error, to the printed precision.\par")
+    figrows = []
+    if figs:
+        import shutil
+        _fs = importlib.util.spec_from_file_location("dr4res1fig", os.path.join(HERE, "DR4RES1_early_figures.py"))
+        FG = importlib.util.module_from_spec(_fs)
+        _fs.loader.exec_module(FG)
+        fdir = os.path.join(out, "figures")
+        shutil.rmtree(fdir, ignore_errors=True)
+        try:
+            figrows = FG.make_figures(fdir, src, F, watermark=WATERMARK if reh else None)
+        except Exception as e:
+            P(f"EARLY NOTE BUILD: FAILED (figures: {type(e).__name__} {e})"); open(os.path.join(out, "DR4RES1_early_build.out"), "w").write("\n".join(LOG) + "\n"); return 1
+        fitn, bldn, csvn = (r"\texttt{" + G.tex_escape(os.path.basename(src[k])) + "}" for k in ("fit", "build", "csv"))
+        sepcut = [i for i in range(len(cf)) if re.fullmatch(r"\d+(?:\.\d+)?<s<\d+(?:\.\d+)? kAU", F.d[f"cut.{i}.name"]["value"])]
+        dcut = [i for i in range(len(cf)) if re.fullmatch(r"d<\d+(?:\.\d+)?", F.d[f"cut.{i}.name"]["value"])]
+        caps = [r"For each footing in its own panel: the fitted value gamma\_inf with its error sigma\_fit as printed in that footing's fit line of " + fitn +
+                r". The thin horizontal lines mark the registered values that the footing's own [7(e)] lines name, labelled with the pipeline's own wording.",
+                r"For each footing in its own panel: the fitted values of the two projections with their errors, from the lines proj-PARALLEL and "
+                r"proj-PERPENDICULAR of " + fitn + ".",
+                r"Pairs remaining after each cut of the primary build, in order, exactly as the cut flow of " + bldn + r" gives them (logarithmic axis); "
+                r"the last cut leaves " + S(f"cut.{len(cf) - 1}.n") + " pairs.",
+                r"The catalogue's own columns as distributions (" + S("cnt.csvrows") + r" rows of " + csvn + r"): (a) projected separation, logarithmic bins "
+                r"spanning the limits of the cut " + S(f"cut.{sepcut[0]}.name") + r"; (b) distance, bins up to the limit of the cut " + S(f"cut.{dcut[0]}.name") +
+                r"; (c) pairs per cell of v\_perp / v\_c against projected separation, with v\_c = sqrt(G (M1 + M2) / s) from the columns v\_perp\_kms, "
+                r"M1\_msun, M2\_msun and sep\_kAU and the constants G, MSUN and KAU of the frozen pipeline (upper edge: its VTCAP). Nothing is fitted or drawn on the counts."]
+        w(r"{\raggedright\textbf{Figures (this version).} This version adds four figures to the text of the first version (decision file \texttt{" +
+          G.tex_escape(os.path.basename(DECISION_V11)) + r"}). They show only values printed in the fit lines for the catalogue, the cut flow of the build "
+          r"record and the catalogue's own columns; each plotted value is written by script to a data file beside its figure (\texttt{figures/figN\_data.json}).\par}")
+        for (fp, dp), cap in zip(figrows, caps):
+            w(r"\begin{figure}[!htbp]\centering", r"\includegraphics[width=\linewidth]{figures/" + os.path.basename(fp) + "}",
+              r"\caption{" + cap + "}", r"\end{figure}")
     pre = G.PREAMBLE.replace(r"\begin{document}", "") + r"""\newcommand{\vbline}[2]{{\ttfamily\scriptsize #2}\par}
 \newenvironment{vbblock}{\begin{flushleft}\setlength{\parskip}{0pt}}{\end{flushleft}}
 \newcommand{\tocome}[1]{#1}
@@ -264,14 +324,18 @@ def main():
             f"<p>Rows of the primary catalogue: {F.d['cnt.csvrows']['value']}. The error given with each fit is the statistical error only. The registered "
             "systematic term sigma_sys(b), the D2 rows, the robustness requirement, the R statistic and therefore every registered label are still to "
             "come. Contamination by unseen companions can only raise the velocity ratio. The note lists the hashes of the catalogue and the base-extract chunks, the cut flow and every release-day departure by name. "
-            "The full results follow as a later version of this record.</p>")
+            "The full results follow as a later version of this record.</p>" +
+            ("<p>This version adds figures to the text of the first version of this record (a new version of the same record, decision "
+             "2026-12-02k): the fitted value per footing with the registered values its own report lines name, the two projections per footing, the "
+             "cut flow of the primary build and the catalogue's own columns as distributions. Statistical error only; no label.</p>" if figs else ""))
     meta = dict(upload_type="publication", publication_type="workingpaper", language="eng",
-                title=(f"[{WATERMARK}] " if reh else "") + TITLE, version="1.0 (primary fit, labels to follow)", creators=base["creators"],
+                title=(f"[{WATERMARK}] " if reh else "") + TITLE, version=VERSION_V11 if figs else VERSION_V10, creators=base["creators"],
                 description=desc, keywords=base["keywords"], license=base["license"],
                 related_identifiers=[{"identifier": F.d[f"reg.{k}.doi"]["value"], "relation": "references", "resource_type": "publication-workingpaper"} for k, _ in regs])
-    json.dump({"metadata": meta, "built_from": {"creators_keywords_license": regs[1][1], "rehearsal": reh}}, open(os.path.join(out, "DR4RES1.zenodo.json"), "w"), indent=1)
+    json.dump({"metadata": meta, "built_from": dict({"creators_keywords_license": regs[1][1], "rehearsal": reh},
+                                                     **({"new_version_of": "the record of early_note/ (version 1.0), early_note/DR4RES1_record_v1.json", "decision": DECISION_V11} if figs else {}))}, open(os.path.join(out, "DR4RES1.zenodo.json"), "w"), indent=1)
     json.dump(dict(lane="DR4RES1 early note", decision="prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-02j_DR4_EARLY_NOTE_DEPOSIT.md", build_utc=utc,
-                   rehearsal=reh, sources=src, lean_theorems=[n for n, _, _ in lean], facts=list(F.d.values())),
+                   rehearsal=reh, sources=src, **({"figures_decision": DECISION_V11, "figure_constants_from": "prep_2026/gaia_dr4_prep/wide_binary_pipeline.py"} if figs else {}), lean_theorems=[n for n, _, _ in lean], facts=list(F.d.values())),
               open(os.path.join(out, "DR4RES1_early_facts.json"), "w"), indent=1, ensure_ascii=False)
     P(f"facts {len(F.d)}; Lean theorems {len(lean)}; footings: canonical [7(e)] lines {sum(1 for k in F.d if k.startswith('e7.canonical.') and k.split('.')[-1].isdigit())}, "
       f"alt {sum(1 for k in F.d if k.startswith('e7.alt.') and k.split('.')[-1].isdigit())}")
@@ -291,12 +355,15 @@ def main():
         codes[nm_] = r.returncode
     P(f"PDF {os.path.getsize(pdf)} bytes; Lean exit {codes['DR4RES1_early.lean']} (must be 0); twin exit {codes['DR4RES1_early_MUTATE.lean']} (must not be 0)")
     sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
-    status = WATERMARK if reh else "EARLY NOTE BUILT"
+    status = WATERMARK if reh else ("EARLY NOTE WITH FIGURES BUILT" if figs else "EARLY NOTE BUILT")
     if codes["DR4RES1_early.lean"] != 0 or codes["DR4RES1_early_MUTATE.lean"] == 0:
         status = "FAILED (Lean)"
     json.dump(dict(lane="DR4RES1 early note", status=status, rehearsal=reh, build_utc=utc, fitlines=src["fit"], fitlines_sha256=sha(os.path.join(ROOT, src["fit"])),
                    tex_sha256=sha(os.path.join(out, TEXN)), pdf=os.path.basename(pdf), pdf_sha256=sha(pdf), pdf_bytes=os.path.getsize(pdf),
-                   lean_sha256=sha(os.path.join(out, "DR4RES1_early.lean")), lean_mutate_sha256=sha(os.path.join(out, "DR4RES1_early_MUTATE.lean"))),
+                   lean_sha256=sha(os.path.join(out, "DR4RES1_early.lean")), lean_mutate_sha256=sha(os.path.join(out, "DR4RES1_early_MUTATE.lean")),
+                   **({"version": VERSION_V11, "decision": DECISION_V11,
+                       "figures": [dict(figure="figures/" + os.path.basename(fp), figure_sha256=sha(fp), data="figures/" + os.path.basename(dp), data_sha256=sha(dp))
+                                   for fp, dp in figrows]} if figs else {})),
               open(os.path.join(out, "DR4RES1_early_manifest.json"), "w"), indent=1)
     P("EARLY NOTE BUILD: " + status)
     open(os.path.join(out, "DR4RES1_early_build.out"), "w").write("\n".join(LOG) + "\n")

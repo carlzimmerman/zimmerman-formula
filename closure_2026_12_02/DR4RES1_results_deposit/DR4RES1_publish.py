@@ -5,7 +5,12 @@ that record (POST .../actions/newversion on the id in DR4RES1_record_v1.json; th
 if that file is missing unless --no-early-note-record). Early-note interlock: --early-note --owner-permission-recorded
 prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-02j_DR4_EARLY_NOTE_DEPOSIT.md --final-confirmed-by-release-session "<text>"
 --fit-lines-reproduced-sha256 <64 hex>; the hash must equal the release folder's pipeline_dr4_fitlines.out and the one the early note
-was built from. Full results (below, as before): (the PDF and the archive zip), citing the
+was built from. With --early-note --figures (decision 2026-12-02k): version 1.1, the early note with figures from
+early_note_v1_1/, published as a NEW VERSION of the version-1.0 record (actions/newversion on the deposition id of
+early_note/DR4RES1_record_v1.json, which must be passed as --new-version-of-deposition <id>; the version-1.0 PDF is kept
+and its md5 checked; the version-1.1 PDF is added); interlock: both --owner-permission-recorded files (12-02j and 12-02k),
+the release session's words and --fit-lines-reproduced-sha256 as for the early note; writes early_note_v1_1/DR4RES1_record_v1_1.json,
+and the full results then publish as a new version of version 1.1. Full results (below, as before): (the PDF and the archive zip), citing the
 pre-data registrations. Run ONCE, by a person, only when the results are final.
 
 HARD INTERLOCK (checked before anything else, even before --help or --check): the script exits at once (code 2)
@@ -36,6 +41,9 @@ PERM_WORDS = "you have my permission"
 PERMISSION_EARLY = "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-02j_DR4_EARLY_NOTE_DEPOSIT.md"
 PERM_WORDS_EARLY = "Yes, deposit it"
 EARLY = "--early-note" in sys.argv
+PERMISSION_FIGS = "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-02k_DR4_NOTE_WITH_FIGURES.md"
+PERM_WORDS_FIGS = "include pdf with charts"
+FIGS = EARLY and "--figures" in sys.argv      # version 1.1: the early note with figures, a NEW VERSION of the version-1.0 record
 
 
 def interlock(argv):
@@ -50,18 +58,32 @@ def interlock(argv):
     root = os.path.abspath(os.path.join(here, "..", ".."))
     need, words = (PERMISSION_EARLY, PERM_WORDS_EARLY) if EARLY else (PERMISSION, PERM_WORDS)
     why = None
-    if not perms or not confs:
+    if "--figures" in argv and not EARLY:
+        why = "--figures is the early note's version 1.1 and needs --early-note"
+    elif not perms or not confs:
         why = "both --owner-permission-recorded and --final-confirmed-by-release-session are required"
-    elif need not in perms or any(p not in (PERMISSION, PERMISSION_EARLY) for p in perms):
+    elif need not in perms or any(p not in (PERMISSION, PERMISSION_EARLY, PERMISSION_FIGS) for p in perms):
         why = f"--owner-permission-recorded must name {need} exactly" + (" (the early note's own permission)" if EARLY else "")
+    elif FIGS and PERMISSION_FIGS not in perms:
+        why = f"version 1.1 (--figures) needs a second --owner-permission-recorded naming {PERMISSION_FIGS} exactly"
+    elif not FIGS and PERMISSION_FIGS in perms:
+        why = f"{PERMISSION_FIGS} is the permission of version 1.1 only (--early-note --figures)"
     elif not os.path.isfile(os.path.join(root, need)) or words not in " ".join(open(os.path.join(root, need), encoding="utf-8").read().split()):
         why = "the permission file is missing or does not hold the owner's recorded words"
+    elif FIGS and (not os.path.isfile(os.path.join(root, PERMISSION_FIGS)) or
+                   PERM_WORDS_FIGS not in " ".join(open(os.path.join(root, PERMISSION_FIGS), encoding="utf-8").read().split())):
+        why = "the version-1.1 permission file is missing or does not hold the owner's recorded words"
     elif len(confs[0].strip()) < 20:
         why = "--final-confirmed-by-release-session needs the release-day session's own words" + (" that the primary fit is final" if EARLY else " that the results are final")
     elif EARLY:
         h = vals("--fit-lines-reproduced-sha256")
         if not h or not re.fullmatch(r"[0-9a-f]{64}", h[0]):
             why = "--fit-lines-reproduced-sha256 <64 hex> (the sha256 of the independent re-run's fit lines) is required for the early note"
+        elif FIGS:
+            nv = vals("--new-version-of-deposition")
+            if not nv or not re.fullmatch(r"\d{1,12}", nv[0]):
+                why = ("--new-version-of-deposition <id> (the deposition id of version 1.0, from early_note/DR4RES1_record_v1.json written by its "
+                       "publish) is required for version 1.1")
     if why:
         print("REFUSED (interlock): " + why + ". Nothing was read, built or sent.")
         sys.exit(2)
@@ -133,6 +155,9 @@ def gates():
 
 EARLY_DIR = os.path.join(HERE, "early_note")
 RECORD_V1 = os.path.join(EARLY_DIR, "DR4RES1_record_v1.json")
+V11_DIR = os.path.join(HERE, "early_note_v1_1")
+RECORD_V1_1 = os.path.join(V11_DIR, "DR4RES1_record_v1_1.json")
+VERSION_V11 = "1.1 (primary fit with figures, labels to follow)"
 
 
 def helpers():
@@ -228,6 +253,117 @@ def early_publish(meta, pdf):
     print(f"PUBLISHED  DOI = {doi}  deposition {dep_id}; wrote early_note/DR4RES1_record_v1.json (the full results publish as its new version)")
 
 
+def figures_gates():
+    """Version 1.1 (decision 2026-12-02k): the early note with figures, published as a NEW VERSION of the version-1.0 record.
+    The version-1.0 receipt is checked first, so nothing else is read while version 1.0 is unpublished."""
+    if not os.path.isfile(RECORD_V1):
+        refuse("early_note/DR4RES1_record_v1.json is missing: version 1.0 is not published (or its receipt is not here); version 1.1 is a new version of it")
+    v1 = json.load(open(RECORD_V1))
+    want_id = sys.argv[sys.argv.index("--new-version-of-deposition") + 1]
+    if str(v1.get("deposition_id")) != want_id:
+        refuse(f"--new-version-of-deposition {want_id} is not the deposition id in early_note/DR4RES1_record_v1.json")
+    if not v1.get("files") or not v1.get("doi"):
+        refuse("early_note/DR4RES1_record_v1.json lists no files or no DOI")
+    if os.path.exists(RECORD_V1_1):
+        refuse("early_note_v1_1/DR4RES1_record_v1_1.json exists: version 1.1 was already published")
+    bo = os.path.join(V11_DIR, "DR4RES1_early_build.out")
+    if last_line(bo) != "EARLY NOTE BUILD: EARLY NOTE WITH FIGURES BUILT":
+        refuse(f"version 1.1 is not built from the release folder (early_note_v1_1/DR4RES1_early_build.out ends {last_line(bo)!r})")
+    man = json.load(open(os.path.join(V11_DIR, "DR4RES1_early_manifest.json")))
+    if man.get("rehearsal") or "REHEARSAL" in man.get("status", "") or man.get("status") != "EARLY NOTE WITH FIGURES BUILT" or man.get("version") != VERSION_V11:
+        refuse("the version-1.1 build is a rehearsal, not built, or not version 1.1")
+    if not last_line(os.path.join(V11_DIR, "DR4RES1_early_audit.out")).startswith("EARLY AUDIT: PASS (11 of 11"):
+        refuse("early_note_v1_1/DR4RES1_early_audit.out does not end with EARLY AUDIT: PASS (11 of 11 checks pass)")
+    r = subprocess.run([sys.executable, "-I", "-B", AUDIT, "--early-note", "--figures"], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode != 0:
+        refuse("a fresh version-1.1 audit does not pass: " + (r.stdout.strip().splitlines() or ["(no output)"])[-1])
+    print("version-1.1 audit gate: " + r.stdout.strip().splitlines()[-1])
+    fl = os.path.join(ROOT, man["fitlines"])
+    have = hashlib.sha256(open(fl, "rb").read()).hexdigest()
+    want = sys.argv[sys.argv.index("--fit-lines-reproduced-sha256") + 1]
+    if have != man["fitlines_sha256"]:
+        refuse("the release folder's fit lines changed since version 1.1 was built; rebuild and re-audit")
+    if have != want:
+        refuse(f"the independent re-run's fit lines (sha256 {want[:16]}...) differ from the release folder's ({have[:16]}...)")
+    pdf = os.path.join(V11_DIR, man["pdf"])
+    if hashlib.sha256(open(pdf, "rb").read()).hexdigest() != man["pdf_sha256"]:
+        refuse("the version-1.1 PDF is not the manifest's")
+    if man["pdf"] in {f["name"] for f in v1["files"]}:
+        refuse("the version-1.1 PDF has the file name of a version-1.0 file")
+    rels = [man["fitlines"], os.path.relpath(pdf, ROOT), os.path.relpath(os.path.join(V11_DIR, man["pdf"][:-4] + ".tex"), ROOT)]
+    rels += [os.path.relpath(os.path.join(V11_DIR, x[k]), ROOT) for x in man["figures"] for k in ("figure", "data")]
+    for rel in rels:
+        if open(os.path.join(ROOT, rel), "rb").read() != git_show(rel):
+            refuse(f"{rel} is not the committed copy at HEAD; commit it first")
+    mp = os.path.join(V11_DIR, "DR4RES1.zenodo.json")
+    meta = json.load(open(mp))["metadata"]
+    for p in (pdf, mp):
+        if b"/Users/" in open(p, "rb").read() or os.path.expanduser("~").encode() in open(p, "rb").read():
+            refuse(f"{os.path.basename(p)} holds a home path")
+    if "REHEARSAL" in meta["title"] or meta["version"] != VERSION_V11:
+        refuse("the version-1.1 metadata is a rehearsal's or not version 1.1")
+    print(f"version-1.1 gates passed: version 1.0 receipt (deposition {want_id}), release-folder build, audit, reproduced fit lines, committed files, metadata")
+    return v1, meta, pdf
+
+
+def figures_publish(v1, meta, pdf):
+    """POST actions/newversion on the version-1.0 deposition; keep its file (md5 checked); add the version-1.1 PDF."""
+    P = helpers()
+    req, BASE = P.req, P.BASE
+    tok = P.token()                                   # read where the owner keeps it; never printed
+    fn = os.path.basename(pdf)
+    inherited = {f["name"]: (f["md5"], f["bytes"]) for f in v1["files"]}
+    local = dict(inherited, **{fn: (hashlib.md5(open(pdf, "rb").read()).hexdigest(), os.path.getsize(pdf))})
+    if "--resume" in sys.argv:
+        dep_id = sys.argv[sys.argv.index("--resume") + 1]
+        st, dep = req("GET", f"{BASE}/deposit/depositions/{dep_id}", tok, tries=6)
+        if st != 200:
+            sys.exit(f"cannot fetch draft {dep_id} [{st}]")
+    else:
+        st, nv = req("POST", f"{BASE}/deposit/depositions/{v1['deposition_id']}/actions/newversion", tok, tries=1)
+        if st not in (200, 201):
+            sys.exit(f"newversion failed [{st}]")
+        st, dep = req("GET", nv["links"]["latest_draft"], tok, tries=6)
+        if st != 200:
+            sys.exit(f"cannot fetch the new-version draft [{st}]")
+        dep_id = dep["id"]
+    print(f"draft {dep_id} (version 1.1, new version of deposition {v1['deposition_id']}); rerun with --resume {dep_id} if anything below fails")
+
+    def server_files():
+        st, d = req("GET", f"{BASE}/deposit/depositions/{dep_id}", tok, tries=6)
+        return {f["filename"]: (f.get("checksum", "").replace("md5:", ""), f.get("filesize")) for f in d.get("files", [])} if st == 200 else {}
+    if server_files().get(fn) != local[fn]:
+        st, _ = req("PUT", f"{dep['links']['bucket']}/{fn}", tok, raw=open(pdf, "rb").read(), ctype="application/octet-stream", tries=1)
+        if server_files().get(fn) != local[fn]:
+            sys.exit(f"upload of {fn} not confirmed (PUT {st}); rerun with --resume {dep_id}")
+    got = server_files()
+    for k, v in inherited.items():
+        if got.get(k) != v:
+            sys.exit(f"inherited version-1.0 file {k} missing or not its deposited md5 -- refusing")
+    if got != local:
+        sys.exit(f"draft files {sorted(got)} are not exactly {sorted(local)} with equal checksums -- refusing to publish")
+    print("read back (draft): " + "; ".join(f"{k} md5 {v[0]} {v[1]} bytes, equal" for k, v in sorted(got.items())))
+    st, md = req("PUT", f"{BASE}/deposit/depositions/{dep_id}", tok, data={"metadata": meta}, tries=6)
+    if st not in (200, 201):
+        sys.exit(f"metadata failed [{st}]; rerun with --resume {dep_id}")
+    st, pub = req("POST", f"{BASE}/deposit/depositions/{dep_id}/actions/publish", tok, tries=1)
+    if st not in (200, 202):
+        vst, vd = req("GET", f"{BASE}/deposit/depositions/{dep_id}", tok, tries=6)
+        if vst == 200 and vd.get("submitted"):
+            pub = vd
+        else:
+            sys.exit(f"NOT published [{st}]; rerun with --resume {dep_id}")
+    after = server_files()
+    print("read back (published): " + ("equal" if after == local else f"DIFFERS {after} -- tell the owner"))
+    doi = pub.get("doi") or pub.get("metadata", {}).get("doi")
+    json.dump(dict(record="DR4RES1 results record, version 1.1 (early note with figures, decision 2026-12-02k)", deposition_id=int(dep_id), doi=doi,
+                   new_version_of=dict(deposition_id=v1["deposition_id"], doi=v1["doi"]),
+                   concept_recid=pub.get("conceptrecid"), concept_doi=pub.get("conceptdoi"),
+                   files=[dict(name=k, md5=v[0], bytes=v[1]) for k, v in sorted(local.items())],
+                   release_session_confirmation=CONFIRMATION), open(RECORD_V1_1, "w"), indent=1)
+    print(f"PUBLISHED  DOI = {doi}  deposition {dep_id}; wrote early_note_v1_1/DR4RES1_record_v1_1.json (the full results publish as its new version)")
+
+
 def publish(man, meta, pdf, zp):
     P = helpers()
     req, BASE = P.req, P.BASE
@@ -235,8 +371,8 @@ def publish(man, meta, pdf, zp):
     files = [pdf, zp]
     local = {os.path.basename(p): (hashlib.md5(open(p, "rb").read()).hexdigest(), os.path.getsize(p)) for p in files}
     inherited = {}
-    if os.path.exists(RECORD_V1):                     # new version of the record the early note created (as DR4OC1 v1.1 / v1.2, GS4P1 v1.x)
-        v1 = json.load(open(RECORD_V1))
+    if os.path.exists(RECORD_V1_1) or os.path.exists(RECORD_V1):   # new version of the record's latest version (1.1 if published, else 1.0)
+        v1 = json.load(open(RECORD_V1_1 if os.path.exists(RECORD_V1_1) else RECORD_V1))
         inherited = {f["name"]: (f["md5"], f["bytes"]) for f in v1["files"]}
     elif "--no-early-note-record" not in sys.argv:
         sys.exit("REFUSED: early_note/DR4RES1_record_v1.json is missing; the full results publish as a new version of the early note's record "
@@ -305,6 +441,13 @@ if __name__ == "__main__":
     if not ("--check" in sys.argv or "--publish" in sys.argv):
         print("nothing to do: give --check or --publish (after the interlock)")
         sys.exit(2)
+    if FIGS:
+        fm = figures_gates()
+        if "--publish" in sys.argv:
+            figures_publish(*fm)
+        else:
+            print("--check: version-1.1 gates passed; Zenodo not contacted, token not read")
+        sys.exit(0)
     if EARLY:
         em = early_gates()
         if "--publish" in sys.argv:
