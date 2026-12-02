@@ -1,0 +1,56 @@
+# What the wide Euclid lenses require of the adopted metric
+
+The isolated, spherical Rule 6 lens calculation with the native stellar-mass ceiling fails its preregistered wide-lens criterion. The smallest common increase in its predicted deflection that removes that verdict is **10.70% on the canonical calibration and 6.21% on the alternate**. A coherent stellar-mass change of **+0.0562 or +0.0341 dex**, respectively, also removes it. The observations do not establish that either change is physically required of Form B once the stellar calibration, foreground environment or metric projection is allowed to vary. The result is independent of the mechanism or time at which a prescribed profile formed. [Frozen EUC4 test](../../../closure_2026_11_12/EUC4_wide_lenses/FROZEN_CRITERIA.md) · [Adopted-rule regrade](../../../closure_2026_11_29/RGE1_euclid_lens_rows_adopted_rule/RESULT.md)
+
+## Measurement and geometric test
+
+The Euclid DR1 ECLIPSE catalogue supplies **124** grade-B candidates with successful models, final physical-property fits, no large-system warning, valid Sérsic fits and effective Einstein radius at least 1.7 arcseconds after the native cuts. All 124 have a modelling-mask radius. Seven have a catalogue DESI *deflector* redshift. The gate uses photometric deflector redshifts. Its geometry accommodates unknown source redshifts. These candidates are one selected tail of 15,072 grade-A/B candidates across about 2,000 square degrees. Their radii come from the tangential critical-curve areas of isothermal ellipsoid plus external-shear fits. Stellar masses come from deblended light inside each modelling mask and a Salpeter IMF. The halo deficit classifications below are calculations on those observations. [Archive and selection](https://zenodo.org/records/19654904) · [Catalogue overview](https://arxiv.org/abs/2611.15883) · [Lens models, Eq. 3 and §6.7](https://arxiv.org/html/2611.15888v1) · [Stellar masses and mask convention, §§3–4](https://arxiv.org/html/2611.15877v1)
+
+For a circular, thin single-plane lens at physical aperture radius \(R_E=D_l\theta_E\), the Einstein condition gives
+
+\[
+ M_{\rm req}=\frac{c^2 R_E^2}{4G D_l}\frac{D_s}{D_{ls}},\qquad
+ r_i=\frac{M_{\rm req}}{M_{\rm adopted}^{\rm proj}(R_E;10^{0.25}M_{\star,\rm mask}/f_{\rm mask})}.
+\]
+
+Here \(f_{\rm mask}\) is the fitted Sérsic fraction inside the mask and both masses in the ratio are in kilograms. The denominator uses the native spherical Sérsic deprojection and the RGE1 adopted Rule 6 projection, recomputed at the ceiling of 1.7783 times the inferred stellar mass. The fast/slow memberships stay fixed at their in-mask catalogue assignments, with two fast objects on each calibration. The fitted inputs include \(\kappa=1/2\), the switch scale 5.41, and the distinct reference mass share of about 59.5 used by the fast layout. RGE1 retains the slightly different alternate accelerations of the original galaxy law and halo layout. [Adopted engine](../../../closure_2026_11_29/RGE1_euclid_lens_rows_adopted_rule/rge1_layout.py) · [Mask correction](../../../closure_2026_11_13/EUC17_mask_aperture_mass_reread/FROZEN_CRITERIA.md)
+
+A deficit at the ceiling is \(r_i>1\). The frozen rule declares a break if the lower 95% object-bootstrap bound on the deficit fraction is at least 0.25. An upper bound at most 0.10 is the separate “not confirmed” criterion. For a common deflection multiplier \(A\), the indicators are \(1_{r_i>A}\). Sorting the ratios and applying the original 2,000 bootstrap resamples at each threshold gives the exact first change of verdict for these draws. This also bounds any heterogeneous changes whose per-lens factors are all below the stated threshold, since every resampled count is monotone in those factors. A mass sheet as the sole extra deflector has the equivalent \(\kappa_{\rm ext}=1-1/A\) at threshold. This is an aperture diagnostic. An arbitrary deflection rescaling of the whole galaxy is not a derived Form B solution.
+
+| On the same 124 objects | Canonical | Alternate |
+|---|---:|---:|
+| Deficits at the native ceiling and 95% interval | 53/124, [0.339, 0.516] | 47/124, [0.298, 0.460] |
+| First multiplier removing the break | 1.10703 | 1.06210 |
+| Equivalent uniform external convergence | 0.09668 | 0.05847 |
+| Stellar ceiling giving the same change | 2.024 × Salpeter | 1.924 × Salpeter |
+| Multiplier meeting the upper-10% criterion | 2.14625 | 2.05024 |
+| Stellar ceiling meeting the upper-10% criterion | 4.591 × Salpeter | 4.429 × Salpeter |
+
+At the first transition the number of deficits falls from 41 to 40. At the second it falls from eight to seven. EUC4 approximated infinity by \(z_s=1100\). Taking the exact particle-horizon distance in its flat matter-plus-Λ cosmology decreases the required masses by 0.15–1.44% across the sample. The counts become 52 and 47 and the first multipliers become 1.10218 and 1.05745. Thus the finite-source convention does not produce the frozen break. Any actual finite background-galaxy redshift raises its required aperture mass relative to the exact infinite-source limit.
+
+## Uncertainties, sky coverage and controls
+
+| Additional calculation, canonical then alternate | Canonical | Alternate |
+|---|---:|---:|
+| Independent stellar-mass errors plus lens resampling, mean [95%] | 0.439 [0.339, 0.540] | 0.399 [0.298, 0.500] |
+| Each mass moved coherently to its own 84th percentile, count [95%] | 36 [0.210, 0.371] | 29 [0.161, 0.315] |
+| Each effective Einstein radius at its quoted lower 1σ bound, count | 52 | 46 |
+| Switch from effective radius to catalogue SIE radius, count | 55 | 49 |
+| Sky-block resampling, 95% interval | [0.310, 0.576] | [0.280, 0.524] |
+| Unanimous lens-model-success votes, count [95%] | 16/58 [0.172, 0.397] | 14/58 [0.138, 0.362] |
+| Other successful models | 37/66 | 33/66 |
+| Grade-A wide control | 62/192 | 58/192 |
+
+The median individual stellar-mass errors are −0.081 and +0.075 dex. The first row approximates the published stellar-mass percentiles by a standard normal deviate scaled separately above and below zero, at fixed redshift, geometry and membership. Each of 10,000 draws uses one deviate per distinct lens and resamples objects. The second row is a correlated calibration sensitivity. Neither calculation reconstructs the full joint SED and lens-model posterior. Lowering every fitted radius leaves five objects below the original cut, and this sensitivity retains the original objects. ECLIPSE-C explicitly leaves calibration of individual lens-model systematic errors to future work. The SIE-radius substitution uses a different fit parameter and does not isolate physical shear. [Catalogue definitions and data](https://zenodo.org/records/19654904) · [Lens-model interpretation](https://arxiv.org/html/2611.15888v1)
+
+The candidates occupy 123 Euclid tiles. Of 115 found in the systematic search, 50 and 44 exceed the ceiling. Seven came from the 200-square-degree search and two from the 50-square-degree search. Resampling complete tiles gives intervals [0.341, 0.516] and [0.296, 0.464]. The table also resamples the 12 occupied, analyst-defined sky blocks of width 30° in right ascension and 0.5 in sine of declination. These finite-block diagnostics do not estimate a survey selection function. The grade-A wide bin helped motivate the radius cut before the disjoint grade-B test. The full native grade-A sample has deficit fractions of only 0.058 and 0.049, and the native 11-lens test with certified source redshifts gives no verdict. RGE1's original G4 breaks on both calibrations across its named brackets, with the alternate lower endpoint exactly 0.250 under the enlarged-mask-light-radius bracket. The composite row 40 remains formally open because of a separate frozen G7 column error. [EUC4 selection history](../../../closure_2026_11_12/EUC4_wide_lenses/FROZEN_CRITERIA.md) · [RGE1 gates and brackets](../../../closure_2026_11_29/RGE1_euclid_lens_rows_adopted_rule/RESULT.md)
+
+The two-sided Fisher probabilities comparing the unanimous group to the other successful models are 0.0019 and 0.0051. This exploratory split associates deficits with consensus and can reflect either physical complexity or model reliability. The unanimous sample contains **EUCL-DR1-L012956**, with five of five model-success votes, effective radius 1.735″, lens photo-z 0.14 (central 70% range 0.10–0.16), and log surviving in-mask stellar mass 10.231. At the 1.7783× stellar ceiling and a source at true infinity, the required-to-predicted aperture ratios are **4.506 and 4.259**. An optimistic stress test uses the lower 1σ angular radius, raises the stellar-mass normalization by its quoted +0.0834 dex, and samples 401 lens redshifts over 0.10–0.16 with stellar mass scaled as squared luminosity distance at fixed mass-to-light ratio and observed flux. The smallest sampled ratios are **3.359 and 3.188**, both at 0.16. The redshift scaling is approximate and omits an SED refit and changing K-corrections. The broad sample's highest ratios (5.251 and 4.923) come from a different object with three of four model-success votes. No definitive line-of-sight mass reconstruction or source spectroscopy for either object enters this test.
+
+## Geometry and the clock action
+
+A circular-aperture target built from the fitted critical-curve area need not equal the galaxy monopole in an arbitrary tidal field. For example, take a singular isothermal sphere with deflection scale \(b\) plus a constant external shear \(\gamma\). Setting the Jacobian determinant to zero gives \(r_{\rm crit}(\phi)=b(1-\gamma\cos 2\phi)/(1-\gamma^2)\). Integrating its area gives \(\theta_{\rm eff}/b=\sqrt{1+\gamma^2/2}/(1-\gamma^2)\). Uniform shears of 0.281 or 0.218 in this illustrative circular lens would produce radius ratios equal to the first multipliers above. Neither value estimates the actual shears in these systems. ECLIPSE models already fit external shear, which can also absorb lens-shape errors. Recovering the galaxy monopole requires image-level modelling of ellipticity, shear and external convergence. [ECLIPSE-C, Eqs. 1–3](https://arxiv.org/html/2611.15888v1)
+
+Changing the clock function \(K(Q)\) while preserving the same two metric potentials, baryon scale, external fields, source geometry and assignments leaves all these deflections unchanged. In the weak-field metric, photon deflections depend on the line-of-sight integral of \(\nabla_\perp(\Phi+\Psi)\). Holding only the dynamical potential or an enclosed rest-mass law fixed permits a different answer if a solved stress distribution changes the other potential. An assertion of gravitational slip supplies neither that metric solution nor its magnitude at the observed apertures. Independent constraints on redshifts, stellar normalization, foreground mass and noncircular geometry would turn an individual lens such as L012956 into a sharper test of the adopted metric. The catalogue-level gate alone cannot choose between those effects.
+
+Run `python3 -B check.py` from this folder. The script reads the frozen source tables, compares both class counts and all four bootstrap endpoints with RGE1, and prints JSON. The source hashes, thresholds immediately before and after each change, and sampling outputs are in [results.json](results.json). [Calculation](check.py) · [Native function loader](native.py)

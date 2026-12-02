@@ -1,0 +1,129 @@
+{
+  "schema_version": 2,
+  "claim_id": "FORM_B_SPHERICAL_CLOCK_FOCUS",
+  "repository": {
+    "commit": "c5c38532f1aa829bcf616254f891f0fee00f7e6a",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "-B",
+    "closure_2026_12_02/CODEX_rule6_dynamics/selector/check.py",
+    "closure_2026_12_02/CODEX_rule6_dynamics/selector/run/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "computation Python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "sympy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "macOS-26.5.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Test the exact constitutive eigenvalues, eikonal identity, spherical de Sitter Einstein tensor, pole residue, smooth convex momentum penalty, and sign of a viscosity subsolution test for the explicit clock in RESULT.md.",
+    "coefficient_domain": "Real variables, positive H, K and a0, 0 <= K|P| < a0, c=1",
+    "conventions": "Signature -+++, future timelike clock, future scalar equation tau_t - sqrt(1+a(t)^(-2) tau_r^2)=0; the optional viscosity condition uses the indicated sign.",
+    "inputs": [
+      "Adopted action and equations in PAPER70",
+      "analytic spherical de Sitter geometry",
+      "positive stiffness and the physical sub-saturation domain"
+    ],
+    "bounds": {
+      "geometry_dimension": 4,
+      "focus_time_coordinate": "T=0 by choice of coordinates",
+      "focus_radius": "r0>0 in an open annulus"
+    },
+    "non_claims": [
+      "This example has zero cold charge and no baryons.",
+      "Almost-everywhere clock continuations do not establish distributional full-action solutions or charge transport.",
+      "The computation does not derive a third caustic, establish generic collapse, or certify a cosmology."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-02T20:33:05.478637+00:00",
+    "runtime_seconds": 0.666229,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 40.0,
+    "max_output_bytes": 16384,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "closure_2026_12_02/CODEX_rule6_dynamics/selector/check.py",
+    "qwen_claude_field_theory/papers_2026/PAPER70_field_equations_closure_2026.tex"
+  ],
+  "input_artifacts": [
+    {
+      "path": "closure_2026_12_02/CODEX_rule6_dynamics/selector/check.py",
+      "sha256": "a788f210155e86b25c0b80febc8e8f6598f08fa3c88fb854145da8b86167cf0d",
+      "sha256_after": "a788f210155e86b25c0b80febc8e8f6598f08fa3c88fb854145da8b86167cf0d"
+    },
+    {
+      "path": "qwen_claude_field_theory/papers_2026/PAPER70_field_equations_closure_2026.tex",
+      "sha256": "c7f6260df4844c031b2bacfda1acc764739a2fdfe2574e277f003af496a6fd5c",
+      "sha256_after": "c7f6260df4844c031b2bacfda1acc764739a2fdfe2574e277f003af496a6fd5c"
+    }
+  ],
+  "output_directory": "closure_2026_12_02/CODEX_rule6_dynamics/selector/run",
+  "declared_results": [
+    "closure_2026_12_02/CODEX_rule6_dynamics/selector/run/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "closure_2026_12_02/CODEX_rule6_dynamics/selector/run/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "closure_2026_12_02/CODEX_rule6_dynamics/selector/run/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "closure_2026_12_02/CODEX_rule6_dynamics/selector/run/results.json",
+      "sha256": "c123eab4f065de967c866182baadcb9f728823d503e246254ba22214cf0ed3e1",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}
