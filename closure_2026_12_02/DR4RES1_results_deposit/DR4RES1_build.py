@@ -69,7 +69,14 @@ FILES = ["closure_2026_11_25/SB1_self_built_dr4_curve/sb1_dr4.json", "closure_20
          "dr4_push_2026_11_05/DP9_gaia_login_hook/README.md", "dr4_push_2026_11_05/DP10_cone_missing_check/README.md",
          "campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json",
          "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-24b_DR4_MILKY_WAY_SEAL.md",
-         "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-25_DR4_SELF_BUILT_CURVE.md"] + \
+         "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-25_DR4_SELF_BUILT_CURVE.md",
+         # version 2.0: the post hoc lanes the note reads (their result files and criteria; read only)
+         "closure_2026_12_02/DR4AN1_split_direction_null/RESULT.md", "closure_2026_12_02/DR4AN1_split_direction_null/FROZEN_CRITERIA.md",
+         "closure_2026_12_03/ARA5_dr4_shape_test/RESULT.md", "closure_2026_12_03/ARA5_dr4_shape_test/FROZEN_CRITERIA.md",
+         "closure_2026_12_03/ARA5_dr4_shape_test/ara5.json",
+         "closure_2026_12_03/AST1_astra_ideas_against_dr4/RESULT.md", "closure_2026_12_03/AST1_astra_ideas_against_dr4/FROZEN_CRITERIA.md",
+         "closure_2026_12_03/DR4NZ1_noise_inflation/RESULT.md", "closure_2026_12_03/DR4NZ1_noise_inflation/FROZEN_CRITERIA.md",
+         "closure_2026_12_02/DR4SF1_needed_pairs_route/DEPARTURES.md"] + \
         sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-02*.md")))
 TEXT_EXT = (".md", ".out", ".json", ".txt", ".py", ".sh", ".adql", ".lean", ".tex", ".log", ".toml")
 DATA_EXT = (".csv", ".fits", ".npz", ".parquet", ".fits.gz", ".html", ".xml", ".pdf", ".zip")

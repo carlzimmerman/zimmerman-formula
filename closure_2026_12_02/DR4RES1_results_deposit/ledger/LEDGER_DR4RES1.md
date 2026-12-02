@@ -6,27 +6,27 @@
 Mode: `dr4`; results folder: `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02` (read-only). The ledger relays: values and labels are copied from the files named; it computes no statistic and derives no label.
 Each footing is on its own line; nothing is pooled. In the tables a `|` inside a value is written `\|` (markdown); LEDGER_DR4RES1.json holds every value exactly as the source gives it.
 
-Row states: FILLED 12, WAITING 21, BY HAND 5, STATUS ONLY 37, PARSE FAILED 0, VOCAB FAIL 0
+Row states: FILLED 30, WAITING 3, BY HAND 5, STATUS ONLY 37, PARSE FAILED 0, VOCAB FAIL 0
 
-## 1. S1 (T1, wide binaries): WAITING
+## 1. S1 (T1, wide binaries): FILLED
 Status today: IN FORCE (headline for the adopted theory)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | gamma-hat, sigma_fit, every sigma_sys (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| canonical | D2 rows: edges and distances (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| canonical | gate word (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| canonical | robustness (A3.2) (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| canonical | LABEL (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| canonical | label words (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | gamma-hat, sigma_fit, every sigma_sys (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | D2 rows: edges and distances (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | gate word (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | robustness (A3.2) (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | LABEL (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | label words (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| none | NSS-off rung status line (D7 N4) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| none | splits, as printed | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | gamma-hat, sigma_fit, every sigma_sys (canonical) | `[canonical] gamma-hat 1.1375  sigma_fit 0.0475  sigma_sys (b) 0.04124999999999912  (a) 0.02  (e) 0.019237398472766138  (g2) 0.02216990983204  -> sigma_b 0.0629` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | D2 rows: edges and distances (canonical) | `[canonical] D2 rows (Arm A anchor 1.1614): law-first excluded if gamma-hat <= 0.9727; screened excluded if >= 1.1887; sub-Newton if <= 0.8113; distances (g-1)/sigma +2.19, (anchor-g)/sigma +0.38; gate PASS` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | gate word (canonical) | `PASS` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | robustness (A3.2) (canonical) | `[canonical] robustness (A3.2): (a) UNDECIDED, (e) UNDECIDED, (g2) UNDECIDED` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | LABEL (canonical) | `UNDECIDED` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | label words (canonical) | `UNDECIDED: no verdict word; raw gamma-hat, every sigma and both distances reported` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | gamma-hat, sigma_fit, every sigma_sys (alt) | `[alt] gamma-hat 1.1575  sigma_fit 0.0487  sigma_sys (b) 0.02999999999999936  (a) 0.02  (e) 0.013817913720360397  (g2) 0.021937857868149686  -> sigma_b 0.0572` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | D2 rows: edges and distances (alt) | `[alt] D2 rows (Arm A anchor 1.1917): law-first excluded if gamma-hat <= 1.0201; screened excluded if >= 1.1716; sub-Newton if <= 0.8284; distances (g-1)/sigma +2.75, (anchor-g)/sigma +0.60; gate PASS` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | gate word (alt) | `PASS` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | robustness (A3.2) (alt) | `[alt] robustness (A3.2): (a) UNDECIDED, (e) SCREENED_EXCLUDED, (g2) UNDECIDED` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | LABEL (alt) | `UNDECIDED` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | label words (alt) | `UNDECIDED: no verdict word; raw gamma-hat, every sigma and both distances reported` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| none | NSS-off rung status line (D7 N4) | `  NSS-off rung (D7 N4): IMPLEMENTED (catalogue given)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| none | splits, as printed | `  no split` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
 
 Required beside it:
 - Each footing has its own verdict line. A canonical / alt split is reported as a split, with no single headline. (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 95-96 (Q4); condensed, read the cited lines)
@@ -43,24 +43,24 @@ By hand (no script produces these):
 - the stability-requirement sentence beside the headline (section 1.5; no script prints it); needs: pipeline log, G10 ladder shifts, the NSS-off rung (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 102-103; TASKS.md row P5)
 - the R sentence beside the headline (see row P9); needs: row P9 (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 129-130)
 
-## 2. S2 (T1, wide binaries): WAITING
+## 2. S2 (T1, wide binaries): FILLED
 Status today: IN FORCE (headline for the adopted theory)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | gamma-hat, sigma_fit, every sigma_sys (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| canonical | D2 rows: edges and distances (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| canonical | gate word (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| canonical | robustness (A3.2) (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| canonical | LABEL (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| canonical | label words (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | gamma-hat, sigma_fit, every sigma_sys (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | D2 rows: edges and distances (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | gate word (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | robustness (A3.2) (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | LABEL (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | label words (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| none | splits, as printed | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | gamma-hat, sigma_fit, every sigma_sys (canonical) | `[canonical] gamma-hat 1.1375  sigma_fit 0.0475  sigma_sys (b) 0.04124999999999912  (a) 0.02  (e) 0.019237398472766138  (g2) 0.02216990983204  -> sigma_b 0.0629` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | D2 rows: edges and distances (canonical) | `[canonical] D2 rows (Arm A anchor 1.1614): law-first excluded if gamma-hat <= 0.9727; screened excluded if >= 1.1887; sub-Newton if <= 0.8113; distances (g-1)/sigma +2.19, (anchor-g)/sigma +0.38; gate PASS` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | gate word (canonical) | `PASS` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | robustness (A3.2) (canonical) | `[canonical] robustness (A3.2): (a) UNDECIDED, (e) UNDECIDED, (g2) UNDECIDED` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | LABEL (canonical) | `UNDECIDED` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | label words (canonical) | `UNDECIDED: no verdict word; raw gamma-hat, every sigma and both distances reported` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | gamma-hat, sigma_fit, every sigma_sys (alt) | `[alt] gamma-hat 1.1575  sigma_fit 0.0487  sigma_sys (b) 0.02999999999999936  (a) 0.02  (e) 0.013817913720360397  (g2) 0.021937857868149686  -> sigma_b 0.0572` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | D2 rows: edges and distances (alt) | `[alt] D2 rows (Arm A anchor 1.1917): law-first excluded if gamma-hat <= 1.0201; screened excluded if >= 1.1716; sub-Newton if <= 0.8284; distances (g-1)/sigma +2.75, (anchor-g)/sigma +0.60; gate PASS` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | gate word (alt) | `PASS` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | robustness (A3.2) (alt) | `[alt] robustness (A3.2): (a) UNDECIDED, (e) SCREENED_EXCLUDED, (g2) UNDECIDED` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | LABEL (alt) | `UNDECIDED` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | label words (alt) | `UNDECIDED: no verdict word; raw gamma-hat, every sigma and both distances reported` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| none | splits, as printed | `  no split` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
 
 Required beside it:
 - Each footing has its own verdict line. A canonical / alt split is reported as a split, with no single headline. (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 95-96 (Q4); condensed, read the cited lines)
@@ -68,43 +68,43 @@ Required beside it:
 - No verdict word beyond the filed labels; "v3s survives", never "confirmed". (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md line 136)
 - If the seed-mean entry or the NSS-off rung is not available, sigma_sys(b) is not computed with any substitute; the D2-row word for v3s and form B is UNDECIDED on each footing. (prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-24_DR4_SEED_MEAN_FALLBACK.md; prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-01_DR4_NSS_OFF_RUNG_NOT_BUILT.md; TASKS.md row W2; condensed, read the cited lines)
 
-## 3. W1 (T1, wide binaries): WAITING
+## 3. W1 (T1, wide binaries): FILLED
 Status today: IN FORCE (headline for the adopted theory)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | sigma_sys b (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| canonical | sigma_sys a (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| canonical | sigma_sys e (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| canonical | sigma_sys g2 (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| canonical | sigma_sys sigma_build (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| canonical | sigma_sys seed_mean_entry (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| canonical | sigma_sys delta_bar (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| canonical | sigma_sys delta_bar_se (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| canonical | sigma_sys b_single_seed (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| canonical | sigma_sys single_seed_nss_off_shift (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| canonical | printed shifts, spread and every sigma_sys (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.out` |
-| canonical | printed seed-mean entry line (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.out` |
-| canonical | RUWE < 1.2 information call (b) (canonical; O12r, no weight) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4_ruwe_info.json` |
-| alt | sigma_sys b (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| alt | sigma_sys a (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| alt | sigma_sys e (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| alt | sigma_sys g2 (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| alt | sigma_sys sigma_build (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| alt | sigma_sys seed_mean_entry (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| alt | sigma_sys delta_bar (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| alt | sigma_sys delta_bar_se (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| alt | sigma_sys b_single_seed (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| alt | sigma_sys single_seed_nss_off_shift (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| alt | printed shifts, spread and every sigma_sys (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.out` |
-| alt | printed seed-mean entry line (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.out` |
-| alt | RUWE < 1.2 information call (b) (alt; O12r, no weight) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4_ruwe_info.json` |
-| none | seed-mean K (nss_off_seed_mean.K) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| none | seed-mean complete (nss_off_seed_mean.complete) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| none | nss_off_status in sigma_sys json | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
-| none | G11 rung fallback count line | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/nss_off_fallback_counts.out` |
-| none | seed-mean sweep fallback count line | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/nss_off_fallback_counts.out` |
-| none | fallback policy line | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/nss_off_fallback_counts.out` |
+| canonical | sigma_sys b (canonical) | `0.04124999999999912` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| canonical | sigma_sys a (canonical) | `0.02` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| canonical | sigma_sys e (canonical) | `0.019237398472766138` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| canonical | sigma_sys g2 (canonical) | `0.02216990983204` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| canonical | sigma_sys sigma_build (canonical) | `0.009565819461017647` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| canonical | sigma_sys seed_mean_entry (canonical) | `1.1417999999999948` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| canonical | sigma_sys delta_bar (canonical) | `0.001800000000000006` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| canonical | sigma_sys delta_bar_se (canonical) | `0.0022235290941773284` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| canonical | sigma_sys b_single_seed (canonical) | `0.057499999999998774` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| canonical | sigma_sys single_seed_nss_off_shift (canonical) | `-0.03249999999999931` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| canonical | printed shifts, spread and every sigma_sys (canonical) | `[canonical] shifts V1 ladder +0.0825, V2 ladder +0.0275, V3 NSS-off probe (s < 30 kAU) -0.0325; spread 0.1150; (b) 0.0575  (a) 0.0200  (e) 0.0244  (g2) 0.0222 [sigma_build 0.0096, seed-sweep manifest]` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.out` |
+| canonical | printed seed-mean entry line (canonical) | `[canonical] seed-mean NSS-off entry 1.1418 = base 1.1400 + Delta_bar +0.0018 (DP7 K 50, SE 0.0022); (b) single-seed 0.0575 vs seed-mean 0.0412; (e) single-seed 0.0244 vs seed-mean 0.0192; spread 0.1150 -> 0.0825; the seed-mean entry is the one in (b) and (e) (11-05c, filed 2026-11-08); single-seed values are information` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.out` |
+| canonical | RUWE < 1.2 information call (b) (canonical; O12r, no weight) | `0.05124999999999891` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4_ruwe_info.json` |
+| alt | sigma_sys b (alt) | `0.02999999999999936` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| alt | sigma_sys a (alt) | `0.02` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| alt | sigma_sys e (alt) | `0.013817913720360397` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| alt | sigma_sys g2 (alt) | `0.021937857868149686` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| alt | sigma_sys sigma_build (alt) | `0.009014965770491705` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| alt | sigma_sys seed_mean_entry (alt) | `1.1578499999999945` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| alt | sigma_sys delta_bar (alt) | `0.005349999999999997` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| alt | sigma_sys delta_bar_se (alt) | `0.0020152606556483135` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| alt | sigma_sys b_single_seed (alt) | `0.04499999999999904` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| alt | sigma_sys single_seed_nss_off_shift (alt) | `-0.02999999999999936` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| alt | printed shifts, spread and every sigma_sys (alt) | `[alt] shifts V1 ladder +0.0600, V2 ladder +0.0325, V3 NSS-off probe (s < 30 kAU) -0.0300; spread 0.0900; (b) 0.0450  (a) 0.0200  (e) 0.0195  (g2) 0.0219 [sigma_build 0.0090, seed-sweep manifest]` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.out` |
+| alt | printed seed-mean entry line (alt) | `[alt] seed-mean NSS-off entry 1.1578 = base 1.1525 + Delta_bar +0.0053 (DP7 K 50, SE 0.0020); (b) single-seed 0.0450 vs seed-mean 0.0300; (e) single-seed 0.0195 vs seed-mean 0.0138; spread 0.0900 -> 0.0600; the seed-mean entry is the one in (b) and (e) (11-05c, filed 2026-11-08); single-seed values are information` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.out` |
+| alt | RUWE < 1.2 information call (b) (alt; O12r, no weight) | `0.03374999999999928` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4_ruwe_info.json` |
+| none | seed-mean K (nss_off_seed_mean.K) | `50` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| none | seed-mean complete (nss_off_seed_mean.complete) | `true` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| none | nss_off_status in sigma_sys json | `IMPLEMENTED (catalogue given)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json` |
+| none | G11 rung fallback count line | `G11 rung: 570 of 9339 pairs reaching cut 13 had no cone; policy extract-fallback; the fallback flagged 0; the cones flagged 19 of 8769 covered` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/nss_off_fallback_counts.out` |
+| none | seed-mean sweep fallback count line | `seed-mean sweep (k = 0 rung; the set is seed-independent): 570 pairs without a cone; policy extract-fallback; the fallback flagged 0; ~1.24 expected had cones existed` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/nss_off_fallback_counts.out` |
+| none | fallback policy line | `fallback policy as decided (2026-11-15b Q2): yes` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/nss_off_fallback_counts.out` |
 
 Required beside it:
 - (b)'s three entries (R_chance < 0.001, 3-20 kAU, the NSS-off seed-mean entry γ̂_0 + Δ̄ with Δ̄, its SE and K); beside it, information: the single-seed NSS-off shift and the (b) it would give, and the RUWE < 1.2 call's (b) from sigma_sys_dr4_ruwe_info.json (O12r, no weight). (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 122-125 (template); condensed, read the cited lines)
@@ -113,13 +113,13 @@ Required beside it:
 - D7 N4.3: the 3-20 kAU ladder rung fails the 1-sigma_fit rule in ~40 % of MOCK repeats under a correct model (CFG943); stated beside any systematic-limited reading (dr4_push_2026_11_05/DP3_release_day/dr4_outcome_map.py (printed fixed line); dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 90-92)
 - If the seed-mean entry or the NSS-off rung is not available, sigma_sys(b) is not computed with any substitute; the D2-row word for v3s and form B is UNDECIDED on each footing. (prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-24_DR4_SEED_MEAN_FALLBACK.md; prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-01_DR4_NSS_OFF_RUNG_NOT_BUILT.md; TASKS.md row W2; condensed, read the cited lines)
 
-## 4. W2 (T1, wide binaries): WAITING
+## 4. W2 (T1, wide binaries): FILLED
 Status today: IN FORCE (headline for the adopted theory)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| none | NSS-off rung status line (D7 N4) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| none | nss_off_status.txt | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/nss_off_status.txt` |
+| none | NSS-off rung status line (D7 N4) | `  NSS-off rung (D7 N4): IMPLEMENTED (catalogue given)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| none | nss_off_status.txt | `IMPLEMENTED (DP1 REPRODUCED)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/nss_off_status.txt` |
 | none | NEEDS OWNER lines of the release log | *NO MATCH (allowed)* | NO MATCH (allowed) | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/release_day.log` |
 
 Required beside it:
@@ -401,21 +401,21 @@ By hand (no script produces these):
 - reading: Inside 27 kpc the test cannot come out for form B (the gap reaches 6.6 canonical / 2.6 alt as the error goes to zero). (closure_2026_11_28/LFL1_like_for_like_milky_way/RESULT.md section 3; prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-28b_DR4_LIKE_FOR_LIKE.md lines 51-54; deposit DR4OC1 v1.2)
 - reading: Inside 27 kpc the registered scorer can return FORM B PREFERRED, as well as LEVEL and PREDICTED HALO PREFERRED; for errors of the size registered for SB1 the same truth reads LEVEL. (closure_2026_12_02/DR4LFC1_lfl1_inner_reach_correction/CORRECTION.md lines 39-52; its owed deposit correction is the owner's act (lines 63-67))
 
-## 15. P9 (T1, wide binaries): WAITING
+## 15. P9 (T1, wide binaries): FILLED
 Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| none | CFG816's own label (primary_label) | *WAITING* | WAITING | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
-| none | R (branches.primary.R) | *WAITING* | WAITING | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
-| none | sigma_R (branches.primary.sigma_R) | *WAITING* | WAITING | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
-| none | N_R (branches.primary.N) | *WAITING* | WAITING | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
-| none | primary branch class (branches.primary.cls) | *WAITING* | WAITING | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
-| none | NSS-screened branch class (branches.NSS-screened.cls) | *WAITING* | WAITING | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
-| none | PRIMARY LABEL line of the once-only run's stdout | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G14_cfg816_r_dr4.out` |
-| none | [R] line of the outcome map (the scorer's word) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| none | [R] the scorer's word | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| none | [R] UNDECIDED fixed line | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| none | CFG816's own label (primary_label) | `UNDECIDED` | FILLED | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
+| none | R (branches.primary.R) | `1.10325668267963` | FILLED | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
+| none | sigma_R (branches.primary.sigma_R) | `0.15904889727419658` | FILLED | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
+| none | N_R (branches.primary.N) | `435` | FILLED | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
+| none | primary branch class (branches.primary.cls) | `UNDECIDED` | FILLED | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
+| none | NSS-screened branch class (branches.NSS-screened.cls) | `UNDECIDED` | FILLED | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
+| none | PRIMARY LABEL line of the once-only run's stdout | `  PRIMARY LABEL: UNDECIDED   [KILLED = CFG740's stiffness construction only; Arms A/B/C and the settling model are scored by their own rows; the prereg gamma-hat is run separately]` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G14_cfg816_r_dr4.out` |
+| none | [R] line of the outcome map (the scorer's word) | `[R] CFG825 primary: R 1.1033  sigma_R 0.1590 (from N_R = 435 pairs entering R, N1)  -> UNDECIDED; a kill needs R >= 1.477; CONSISTENT is unreachable while sigma_R > 0.005` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| none | [R] the scorer's word | `UNDECIDED` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| none | [R] UNDECIDED fixed line | `[R] UNDECIDED is neither a kill nor a survival of CFG740 (10-21 kill line)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
 
 Required beside it:
 - The R label quoted is CFG816's own, from the once-only run of cfg816_r.py (G14) under its frozen criteria. Where the word dr4_outcome_map.py recomputes differs (it prints KILLED where CFG816 prints CONTAMINATION-LIMITED), both are stated in the same sentence. R bears on CFG740's stiffness construction only and is never merged with the γ̂ rows. (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 97-99 (Q3))
@@ -423,64 +423,64 @@ Required beside it:
 - O12 marks own-pair-exempt pairs nss = 0 although they hold a DR4 non-single-star solution; with every flag 0 the NSS-screened branch equals the primary sample, so the CONTAMINATION-LIMITED route through that branch cannot trigger; only the f_tail route remains. (closure_2026_12_02/DR4WBA_wide_binary_chain_audit/AUDIT.md lines 119-126 (R5); TASKS.md section 2a step G14; condensed, read the cited lines)
 - Once only: cfg816_r.py --dr4 refuses a second run; any later change is a Departure. (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md step G14; condensed, read the cited lines)
 
-## 16. S6 (T1, wide binaries): WAITING
+## 16. S6 (T1, wide binaries): FILLED
 Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| none | CFG816's own label (primary_label) | *WAITING* | WAITING | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
-| none | R (branches.primary.R) | *WAITING* | WAITING | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
-| none | sigma_R (branches.primary.sigma_R) | *WAITING* | WAITING | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
-| none | N_R (branches.primary.N) | *WAITING* | WAITING | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
-| none | [R] the scorer's word | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| none | N7 fixed line | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| none | CFG816's own label (primary_label) | `UNDECIDED` | FILLED | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
+| none | R (branches.primary.R) | `1.10325668267963` | FILLED | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
+| none | sigma_R (branches.primary.sigma_R) | `0.15904889727419658` | FILLED | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
+| none | N_R (branches.primary.N) | `435` | FILLED | `campaign_fresh_gravity/CFG816_dr4_r_statistic_scoring/cfg816_r_dr4_results.json` |
+| none | [R] the scorer's word | `UNDECIDED` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| none | N7 fixed line | `  N7: CFG740 falsifier 1 beyond ~37 kAU and falsifier 2 (log-slope 2) are NOT scored (no registered statistic)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
 
 Required beside it:
 - The R label quoted is CFG816's own, from the once-only run of cfg816_r.py (G14) under its frozen criteria. Where the word dr4_outcome_map.py recomputes differs (it prints KILLED where CFG816 prints CONTAMINATION-LIMITED), both are stated in the same sentence. R bears on CFG740's stiffness construction only and is never merged with the γ̂ rows. (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 97-99 (Q3))
 - N7: CFG740 falsifier 1 beyond ~37 kAU and falsifier 2 (log-slope 2) are NOT scored (no registered statistic) (dr4_push_2026_11_05/DP3_release_day/dr4_outcome_map.py (printed fixed line))
 - O12 marks own-pair-exempt pairs nss = 0 although they hold a DR4 non-single-star solution; with every flag 0 the NSS-screened branch equals the primary sample, so the CONTAMINATION-LIMITED route through that branch cannot trigger; only the f_tail route remains. (closure_2026_12_02/DR4WBA_wide_binary_chain_audit/AUDIT.md lines 119-126 (R5); TASKS.md section 2a step G14; condensed, read the cited lines)
 
-## 17. P3 (T2, wide binaries): WAITING
+## 17. P3 (T2, wide binaries): FILLED
 Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | D2 rows: edges and distances (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| canonical | information only, g_ext primary (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| canonical | information only, g_ext alternative (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| canonical | Arm A distance line [7(e)] Amdt 10 (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| alt | D2 rows: edges and distances (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | information only, g_ext primary (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | information only, g_ext alternative (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | Arm A distance line [7(e)] Amdt 10 (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| none | splits, as printed | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | D2 rows: edges and distances (canonical) | `[canonical] D2 rows (Arm A anchor 1.1614): law-first excluded if gamma-hat <= 0.9727; screened excluded if >= 1.1887; sub-Newton if <= 0.8113; distances (g-1)/sigma +2.19, (anchor-g)/sigma +0.38; gate PASS` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | information only, g_ext primary (canonical) | `[canonical] information only, g_ext primary 1.778e-10 m/s^2: A3 AQUAL anchor 1.1667 -> UNDECIDED (law-first edge 0.9779, (anchor-g)/sigma +0.46)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | information only, g_ext alternative (canonical) | `[canonical] information only, g_ext alternative 2.078e-10 m/s^2: A3 AQUAL anchor 1.1448 -> UNDECIDED (law-first edge 0.9561, (anchor-g)/sigma +0.12)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | Arm A distance line [7(e)] Amdt 10 (canonical) | `    [7(e)] IN FORCE (Amdt 10, MG arm, BAND): canonical 1.1614 = -0.50 / top 1.1814 = -0.92; alt 1.1917 = -1.14 / top 1.2267 = -1.88 sigma_fit (distances to ALL FOUR anchors per Amdt 10(b))` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| alt | D2 rows: edges and distances (alt) | `[alt] D2 rows (Arm A anchor 1.1917): law-first excluded if gamma-hat <= 1.0201; screened excluded if >= 1.1716; sub-Newton if <= 0.8284; distances (g-1)/sigma +2.75, (anchor-g)/sigma +0.60; gate PASS` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | information only, g_ext primary (alt) | `[alt] information only, g_ext primary 1.778e-10 m/s^2: A3 AQUAL anchor 1.1986 -> UNDECIDED (law-first edge 1.0270, (anchor-g)/sigma +0.72)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | information only, g_ext alternative (alt) | `[alt] information only, g_ext alternative 2.078e-10 m/s^2: A3 AQUAL anchor 1.1730 -> UNDECIDED (law-first edge 1.0014, (anchor-g)/sigma +0.27)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | Arm A distance line [7(e)] Amdt 10 (alt) | `    [7(e)] IN FORCE (Amdt 10, MG arm, BAND): canonical 1.1614 = -0.08 / top 1.1814 = -0.49; alt 1.1917 = -0.70 / top 1.2267 = -1.42 sigma_fit (distances to ALL FOUR anchors per Amdt 10(b))` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| none | splits, as printed | `  no split` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
 
 Required beside it:
 - Its floor (1.1614 / 1.1917) is the law-first anchor of the D2 rows (11-05 D2 (a)); the A3 AQUAL anchors are information only and a differing reading is printed as an "information split" (D2(a) keeps the Arm A rows; no verdict weight). (dr4_push_2026_11_05/DP3_release_day/dr4_outcome_map.py lines 26-31, 128-131; inventory_wide_binaries.json P3; condensed, read the cited lines)
 
-## 18. P4 (T2, wide binaries): WAITING
+## 18. P4 (T2, wide binaries): FILLED
 Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | Arm B distance line [7(e)] Amdt 12 (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| alt | Arm B distance line [7(e)] Amdt 12 (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| canonical | registered thresholds line (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| alt | registered thresholds line (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| canonical | Arm B distance line [7(e)] Amdt 12 (canonical) | `    [7(e)] IN FORCE (Amdt 12, ARM B corrected, CARRIER reading): prediction 1.0000 +- 0.0025 (both footings) = +2.89 sigma_fit; sunward-gate-only 1.0025 +- 0.0037.  Arm B is NOT a testable arm (Amdt 12(g)) -- reported, not scored` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| alt | Arm B distance line [7(e)] Amdt 12 (alt) | `    [7(e)] IN FORCE (Amdt 12, ARM B corrected, CARRIER reading): prediction 1.0000 +- 0.0025 (both footings) = +3.23 sigma_fit; sunward-gate-only 1.0025 +- 0.0037.  Arm B is NOT a testable arm (Amdt 12(g)) -- reported, not scored` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| canonical | registered thresholds line (canonical) | `    [7(e)] registered thresholds (quoted, not applied as a verdict): Arm B killed from above at >= 1.084 (Amdt 12(d); gamma_hat - 1.084 = +1.13 sigma_fit); Arm A falsified below 1.056 (Amdt 11(d); gamma_hat - 1.056 = +1.72 sigma_fit)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| alt | registered thresholds line (alt) | `    [7(e)] registered thresholds (quoted, not applied as a verdict): Arm B killed from above at >= 1.084 (Amdt 12(d); gamma_hat - 1.084 = +1.51 sigma_fit); Arm A falsified below 1.056 (Amdt 11(d); gamma_hat - 1.056 = +2.08 sigma_fit)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
 
 Required beside it:
 - Arm B is NOT a testable arm (Amdt 12(g)) -- reported, not scored. (wide_binary_pipeline.py printed [7(e)] line (pipeline_*_fitlines.out); condensed, read the cited lines)
 
-## 19. P5 (T2, wide binaries): WAITING
+## 19. P5 (T2, wide binaries): FILLED
 Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | [ArmC] line (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
-| canonical | Arm C row (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
-| alt | [ArmC] line (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
-| alt | Arm C row (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
-| none | [ArmC] Amendment 21 line | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
+| canonical | [ArmC] line (canonical) | `[ArmC] canonical: raw gamma_hat = 1.1375, sigma_fit = 0.0475, sigma_tot = sqrt(sigma_fit^2 + 0.02^2) = 0.0515; z_C = (gamma_hat - 1.000)/sigma_tot = +2.67; Arm C row by the operative z-rule: 2 <= z_C < 3 (disfavoured, not a kill); illustrative-edge interval (sigma_tot 0.028): 1.084-1.23` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
+| canonical | Arm C row (canonical) | `2 <= z_C < 3 (disfavoured, not a kill)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
+| alt | [ArmC] line (alt) | `[ArmC] alt: raw gamma_hat = 1.1575, sigma_fit = 0.0487, sigma_tot = sqrt(sigma_fit^2 + 0.02^2) = 0.0526; z_C = (gamma_hat - 1.000)/sigma_tot = +2.99; Arm C row by the operative z-rule: 2 <= z_C < 3 (disfavoured, not a kill); illustrative-edge interval (sigma_tot 0.028): 1.084-1.23` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
+| alt | Arm C row (alt) | `2 <= z_C < 3 (disfavoured, not a kill)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
+| none | [ArmC] Amendment 21 line | `[ArmC] Amendment 21: the settling working model's gamma = 1.000 is scored on these same Arm C rows; a Newtonian result is survival only, never confirmation (read the amendment text for its full rule)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
 
 Required beside it:
 - The settling-model rows (Arm C, A21) are printed beside it as information; where they disagree with the headline both are stated in the same sentence. (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 101-102)
@@ -490,14 +490,14 @@ Required beside it:
 By hand (no script produces these):
 - evaluate the section 1.5 stability requirements by hand; needs: pipeline log and the G10 ladder shifts, the NSS-off rung (TASKS.md row P5 task)
 
-## 20. P8 (T2, wide binaries): WAITING
+## 20. P8 (T2, wide binaries): FILLED
 Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| none | [ArmC] Amendment 21 line | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
-| canonical | Arm C row (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
-| alt | Arm C row (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
+| none | [ArmC] Amendment 21 line | `[ArmC] Amendment 21: the settling working model's gamma = 1.000 is scored on these same Arm C rows; a Newtonian result is survival only, never confirmation (read the amendment text for its full rule)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
+| canonical | Arm C row (canonical) | `2 <= z_C < 3 (disfavoured, not a kill)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
+| alt | Arm C row (alt) | `2 <= z_C < 3 (disfavoured, not a kill)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/arm_c_dr4.out` |
 
 Required beside it:
 - Amendment 21: a Newtonian result is survival only, never confirmation. (prep_2026/gaia_dr4_prep/dr4_ready_1/arm_c_rows.py printed [ArmC] Amendment 21 line; condensed, read the cited lines)
@@ -506,66 +506,66 @@ Required beside it:
 By hand (no script produces these):
 - one sentence with P5; needs: row P5 (TASKS.md row P8)
 
-## 21. P6 (T2, wide binaries): WAITING
+## 21. P6 (T2, wide binaries): FILLED
 Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | [A14] distance line (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
-| canonical | [A14] GRID-EDGE lines (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
-| alt | [A14] distance line (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
-| alt | [A14] GRID-EDGE lines (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
-| none | [A14] distances-only line | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
+| canonical | [A14] distance line (canonical) | `[A14] canonical: raw gamma_hat = 1.1375, sigma_fit = 0.0475; distance to the chain ceiling 1.0725 = +1.37 sigma_fit = +2.32 sigma_tot (0.028); to the row edge 1.157 = -0.70 sigma_tot; Amendment 14(d) interval: 1.0725 - 1.157` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
+| canonical | [A14] GRID-EDGE lines (canonical) | *NO MATCH (allowed)* | NO MATCH (allowed) | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
+| alt | [A14] distance line (alt) | `[A14] alt: raw gamma_hat = 1.1575, sigma_fit = 0.0487; distance to the chain ceiling 1.09 = +1.39 sigma_fit = +2.41 sigma_tot (0.028); to the row edge 1.174 = -0.59 sigma_tot; Amendment 14(d) interval: 1.09 - 1.174` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
+| alt | [A14] GRID-EDGE lines (alt) | *NO MATCH (allowed)* | NO MATCH (allowed) | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
+| none | [A14] distances-only line | `[A14] distances only; no verdict word (Amendment 7(e)); the stability requirements of the >= row are not evaluated here` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
 
 Required beside it:
 - Distances only; no verdict word (Amendment 7(e)); the stability requirements of the >= row are not evaluated here. (prep_2026/gaia_dr4_prep/dr4_ready_1/amdt14_distances.py printed line; condensed, read the cited lines)
 
-## 22. P7 (T2, wide binaries): WAITING
+## 22. P7 (T2, wide binaries): FILLED
 Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | [A20] line (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
-| canonical | [A20] word (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
-| canonical | [aniso] line (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4.log` |
-| alt | [A20] line (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
-| alt | [A20] word (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
-| alt | [aniso] line (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4.log` |
+| canonical | [A20] line (canonical) | `[A20] canonical: anisotropy split MEASURABLE (neither orientation fit on a grid edge) -- report the pipeline's [aniso] line as registered (Amendments 2(f), 3(c), 8(f), 11(d2))` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
+| canonical | [A20] word (canonical) | `MEASURABLE` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
+| canonical | [aniso] line (canonical) | `  [aniso] catalog [a0 canonical]: gamma_perp - gamma_par = +0.2075 +- 0.0885 (+2.34 sigma).  PRE-DECLARED SIGN: POSITIVE (perpendicular larger).` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4.log` |
+| alt | [A20] line (alt) | `[A20] alt: anisotropy split MEASURABLE (neither orientation fit on a grid edge) -- report the pipeline's [aniso] line as registered (Amendments 2(f), 3(c), 8(f), 11(d2))` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
+| alt | [A20] word (alt) | `MEASURABLE` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/amdt14_dr4.out` |
+| alt | [aniso] line (alt) | `  [aniso] catalog [a0 alt footing]: gamma_perp - gamma_par = +0.1075 +- 0.0911 (+1.18 sigma).  PRE-DECLARED SIGN: POSITIVE (perpendicular larger).` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4.log` |
 
 Required beside it:
 - The [aniso] split is quoted only where Amendment 20 calls it measurable. (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 136-137; condensed, read the cited lines)
 - MEASURABLE -> reported as registered; NOT MEASURABLE -> 'NOT QUOTED', stating which fit sat on which edge. (inventory_wide_binaries.json P7; condensed, read the cited lines)
 
-## 23. S3 (T2, wide binaries): WAITING
+## 23. S3 (T2, wide binaries): FILLED
 Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | D2 rows: edges and distances (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | D2 rows: edges and distances (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| none | frozen rows line | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | D2 rows: edges and distances (canonical) | `[canonical] D2 rows (Arm A anchor 1.1614): law-first excluded if gamma-hat <= 0.9727; screened excluded if >= 1.1887; sub-Newton if <= 0.8113; distances (g-1)/sigma +2.19, (anchor-g)/sigma +0.38; gate PASS` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | D2 rows: edges and distances (alt) | `[alt] D2 rows (Arm A anchor 1.1917): law-first excluded if gamma-hat <= 1.0201; screened excluded if >= 1.1716; sub-Newton if <= 0.8284; distances (g-1)/sigma +2.75, (anchor-g)/sigma +0.60; gate PASS` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| none | frozen rows line | `  frozen rows: Newton 1.000; law-first anchor = Arm A floor (canonical 1.1614, alt 1.1917); guard > 1.23; gate sigma_sys(b) < 0.048 / 0.058; sigma = sqrt(sigma_fit^2 + sigma_sys^2); 3 sigma` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
 
 Required beside it:
 - Quote the edges the scorer prints at DR4's N and sigma_sys(b). (TASKS.md row S3 task; condensed, read the cited lines)
 
-## 24. S4 (T2, wide binaries): WAITING
+## 24. S4 (T2, wide binaries): FILLED
 Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | information only: CW1 / D2 sec 4 / FN6 (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | information only: CW1 / D2 sec 4 / FN6 (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | information only: CW1 / D2 sec 4 / FN6 (canonical) | `[canonical] information only: bare law CW1 1.149 +- 0.027; D2 sec 4 QUMOND 1.175 / 1.151; FN6 window 1.00-1.04 (p <= 0.4); Newton reference 1.000 exactly (D3(a)); pipeline Newton draws are information` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | information only: CW1 / D2 sec 4 / FN6 (alt) | `[alt] information only: bare law CW1 1.208 +- 0.007; D2 sec 4 QUMOND 1.210 / 1.182; FN6 alt p 0.45 1.13-1.21; Newton reference 1.000 exactly (D3(a)); pipeline Newton draws are information` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
 
 Required beside it:
 - Information only. (TASKS.md row S4; condensed, read the cited lines)
 
-## 25. S5 (T2, wide binaries): WAITING
+## 25. S5 (T2, wide binaries): FILLED
 Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | information only: CW1 / D2 sec 4 / FN6 (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
-| alt | information only: CW1 / D2 sec 4 / FN6 (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| canonical | information only: CW1 / D2 sec 4 / FN6 (canonical) | `[canonical] information only: bare law CW1 1.149 +- 0.027; D2 sec 4 QUMOND 1.175 / 1.151; FN6 window 1.00-1.04 (p <= 0.4); Newton reference 1.000 exactly (D3(a)); pipeline Newton draws are information` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
+| alt | information only: CW1 / D2 sec 4 / FN6 (alt) | `[alt] information only: bare law CW1 1.208 +- 0.007; D2 sec 4 QUMOND 1.210 / 1.182; FN6 alt p 0.45 1.13-1.21; Newton reference 1.000 exactly (D3(a)); pipeline Newton draws are information` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out` |
 
 Required beside it:
 - Information only. (TASKS.md row S5; condensed, read the cited lines)
@@ -589,29 +589,29 @@ Required beside it:
 By hand (no script produces these):
 - run dp8_sepbins.py on nss_off_rung_dr4.csv, then dr4br1_name.py with both sepbins files and the rung gamma-hat; needs: O15 JSON, O16 sepbins, the rung (TASKS.md row W4 task)
 
-## 27. W5 (T2, wide binaries): WAITING
+## 27. W5 (T2, wide binaries): FILLED
 Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| none | sepbins header line | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sepbins_dr4.out` |
-| none | r_b table rows (footing-free) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sepbins_dr4.out` |
-| none | sepbins_status.txt | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sepbins_status.txt` |
+| none | sepbins header line | `Amendment 14(c) separation-resolved statistic (DR4, report-only (Amendment 14(c); decision 2026-11-15b Q8)), report-only; catalogue wide_binaries_dr4.csv (7,416 pairs, sha256 43badf73ec687097); model population 716,117; boot 100, seed 5` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sepbins_dr4.out` |
+| none | r_b table rows (footing-free) | `  s_proj    2-   3 kAU  n   2286  r_b +0.0310 +- 0.0164`<br>`  s_proj    3-   5 kAU  n   2215  r_b +0.0291 +- 0.0155`<br>`  s_proj    5-   7 kAU  n   1052  r_b +0.0810 +- 0.0254`<br>`  s_proj    7-  10 kAU  n    846  r_b +0.0627 +- 0.0280`<br>`  s_proj   10-  15 kAU  n    619  r_b +0.0726 +- 0.0401`<br>`  s_proj   15-  20 kAU  n    262  r_b +0.0494 +- 0.0643`<br>`  s_proj   20-  30 kAU  n    136  r_b +0.1035 +- 0.0839` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sepbins_dr4.out` |
+| none | sepbins_status.txt | `RUN (report-only; cannot change a label)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sepbins_status.txt` |
 
 Required beside it:
 - Amendment 14(c) separation-resolved statistic: <RUN, report-only, r_b table> or <NOT RUN, reason>; it reads no label output and cannot change a label. (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 132-133 and step O16; condensed, read the cited lines)
 
-## 28. W8 (T2, wide binaries): WAITING
+## 28. W8 (T2, wide binaries): FILLED
 Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | seed label line (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G10_seed_label.out` |
-| canonical | seed label (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G10_seed_label.out` |
-| canonical | stability word (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G10_seed_label.out` |
-| alt | seed label line (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G10_seed_label.out` |
-| alt | seed label (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G10_seed_label.out` |
-| alt | stability word (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G10_seed_label.out` |
+| canonical | seed label line (canonical) | `  canonical: not seed-sensitive at the edges of the table; primary gamma-hat 1.1175, sigma_fit 0.0450, sigma_tot 0.0492, sigma_build 0.0096; width 0.0135 set by 0.3 sigma_fit; K = 50` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G10_seed_label.out` |
+| canonical | seed label (canonical) | `not seed-sensitive at the edges of the table` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G10_seed_label.out` |
+| canonical | stability word (canonical) | `stable`<br>`stable`<br>`seed-sensitive`<br>`stable` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G10_seed_label.out` |
+| alt | seed label line (alt) | `  alt      : seed-sensitive; primary gamma-hat 1.1200, sigma_fit 0.0437, sigma_tot 0.0481, sigma_build 0.0090; width 0.0131 set by 0.3 sigma_fit; K = 50` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G10_seed_label.out` |
+| alt | seed label (alt) | `seed-sensitive` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G10_seed_label.out` |
+| alt | stability word (alt) | `stable`<br>`stable`<br>`seed-sensitive`<br>`stable` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G10_seed_label.out` |
 
 Required beside it:
 - sigma_build is reported only; it enters sigma_sys(g2) per A3. (inventory_wide_binaries.json W8; condensed, read the cited lines)
@@ -717,8 +717,8 @@ Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | catalog fit line (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| alt | catalog fit line (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| canonical | catalog fit line (canonical) | `  catalog [a0 canonical]             gamma_inf = 1.1375 +- 0.0475  (chi2/bin=1.16, bins=6, kappa=0.9932)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| alt | catalog fit line (alt) | `  catalog [a0 alt footing]           gamma_inf = 1.1575 +- 0.0487  (chi2/bin=0.39, bins=7, kappa=0.9872)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
 
 Required beside it:
 - The September ridge rows (matrix row 1 / G088 / G165 / Z03, G018, E6 / E7) are information rows, not scored for the adopted theory; dr4_scorer.py is not run. One sentence each: what the pooled γ̂ shows against the row's own level band, as far as a pooled number can; which identification the row belongs to; that the period-separation part was not evaluated. A fail of an earlier identification is recorded as a fail. (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 104-107 (Q7))
@@ -731,8 +731,8 @@ Status today: IN FORCE (row or information, no verdict weight)
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | catalog fit line (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| alt | catalog fit line (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| canonical | catalog fit line (canonical) | `  catalog [a0 canonical]             gamma_inf = 1.1375 +- 0.0475  (chi2/bin=1.16, bins=6, kappa=0.9932)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| alt | catalog fit line (alt) | `  catalog [a0 alt footing]           gamma_inf = 1.1575 +- 0.0487  (chi2/bin=0.39, bins=7, kappa=0.9872)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
 
 Required beside it:
 - The September ridge rows (matrix row 1 / G088 / G165 / Z03, G018, E6 / E7) are information rows, not scored for the adopted theory; dr4_scorer.py is not run. One sentence each: what the pooled γ̂ shows against the row's own level band, as far as a pooled number can; which identification the row belongs to; that the period-separation part was not evaluated. A fail of an earlier identification is recorded as a fail. (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 104-107 (Q7))
@@ -745,8 +745,8 @@ Status today: NOT A REGISTRATION
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | catalog fit line (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| alt | catalog fit line (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| canonical | catalog fit line (canonical) | `  catalog [a0 canonical]             gamma_inf = 1.1375 +- 0.0475  (chi2/bin=1.16, bins=6, kappa=0.9932)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| alt | catalog fit line (alt) | `  catalog [a0 alt footing]           gamma_inf = 1.1575 +- 0.0487  (chi2/bin=0.39, bins=7, kappa=0.9872)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
 
 Required beside it:
 - The September ridge rows (matrix row 1 / G088 / G165 / Z03, G018, E6 / E7) are information rows, not scored for the adopted theory; dr4_scorer.py is not run. One sentence each: what the pooled γ̂ shows against the row's own level band, as far as a pooled number can; which identification the row belongs to; that the period-separation part was not evaluated. A fail of an earlier identification is recorded as a fail. (dr4_push_2026_11_05/DP3_release_day/RELEASE_DAY_RUNBOOK_DR4.md lines 104-107 (Q7))
@@ -839,20 +839,20 @@ Status sentence: Scored as history only when a published analysis exists (OWNER_
 Status today: SCORED AS HISTORY ONLY WHEN A PUBLISHED ANALYSIS EXISTS (11-15b Q9 names GD1); RETIRED THEORY
 Status sentence: Retired theory; scored as history only when a published analysis exists, stating no frozen rule exists. (TASKS.md row M8)
 
-## 61. P0 (T4, wide binaries): WAITING
+## 61. P0 (T4, wide binaries): FILLED
 Status today: SUPERSEDED
 Note: status SUPERSEDED, but TASKS.md asks for its [7(e)] lines as information
 
 | footing | field | label/value | state | source |
 |---|---|---|---|---|
-| canonical | catalog fit line (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| canonical | [7(e)] raw line (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| canonical | [7(e)] superseded-record lines (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| canonical | [7(e)] declared-risk line (canonical) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| alt | catalog fit line (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| alt | [7(e)] raw line (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| alt | [7(e)] superseded-record lines (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
-| alt | [7(e)] declared-risk line (alt) | *WAITING* | WAITING | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| canonical | catalog fit line (canonical) | `  catalog [a0 canonical]             gamma_inf = 1.1375 +- 0.0475  (chi2/bin=1.16, bins=6, kappa=0.9932)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| canonical | [7(e)] raw line (canonical) | `    [7(e)] raw gamma_hat = 1.1375, sigma_fit = 0.0475; distance to Newton 1.000 = +2.89 sigma_fit` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| canonical | [7(e)] superseded-record lines (canonical) | `    [7(e)] superseded record only: Amdt 11 Arm B ceilings 1.0450 / 1.0300 (VACUOUS per Amdt 12(c), not falsified)`<br>`    [7(e)] superseded record only: MI 1.1582 = -0.44 sigma_fit; MI ranges radial (1.1311, 1.1964), magnitude (1.1339, 1.2007).  No verdict word is emitted by design.` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| canonical | [7(e)] declared-risk line (canonical) | `    [7(e)] no declared risk tripped (kappa = 0.9932 inside (0.95, 1.05); gamma_hat below the 1.23 edge)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| alt | catalog fit line (alt) | `  catalog [a0 alt footing]           gamma_inf = 1.1575 +- 0.0487  (chi2/bin=0.39, bins=7, kappa=0.9872)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| alt | [7(e)] raw line (alt) | `    [7(e)] raw gamma_hat = 1.1575, sigma_fit = 0.0487; distance to Newton 1.000 = +3.23 sigma_fit` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| alt | [7(e)] superseded-record lines (alt) | `    [7(e)] superseded record only: Amdt 11 Arm B ceilings 1.0450 / 1.0300 (VACUOUS per Amdt 12(c), not falsified)`<br>`    [7(e)] superseded record only: MI 1.1582 = -0.01 sigma_fit; MI ranges radial (1.1311, 1.1964), magnitude (1.1339, 1.2007).  No verdict word is emitted by design.` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
+| alt | [7(e)] declared-risk line (alt) | `    [7(e)] no declared risk tripped (kappa = 0.9872 inside (0.95, 1.05); gamma_hat below the 1.23 edge)` | FILLED | `dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4_fitlines.out` |
 
 Required beside it:
 - SUPERSEDED; copied into the result as information; no verdict word. (TASKS.md row P0; condensed, read the cited lines)

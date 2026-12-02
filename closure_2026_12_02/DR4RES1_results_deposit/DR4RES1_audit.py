@@ -285,6 +285,154 @@ def forbidden(text, where, own_text=None, vocab_caps=()):
     return p
 
 
+FIG_NAMES = ("fig1_fit_per_footing", "fig2_projections", "fig3_cut_flow", "fig4_catalogue", "fig5_registered_label",
+             "fig6_separation_bins", "fig7_ladder_shifts")
+WORDING = re.compile(r"(?i)\b(confirm\w*|support\w*|favou?r\w*|disfavou?r\w*|rul(?:e|es|ed|ing) out)\b")
+WORDING_OK = ("nothing here says the data favour this framework", "nothing here says the data favour the framework",
+              "a newton-side result for the adopted theory is ``survives''", "never ``confirmed''", "v3s survives (not confirmed)")
+
+
+def recompute_full_figures(fig_dir, data):
+    """figures 5-7 recomputed from the JSON files with this audit's own code; figures 1-4 by the early audit's code."""
+    rel = "dr4_push_2026_11_05/DP3_release_day/release_2026_12_02"
+    out = {}
+    om = json.loads(rd(rel + "/outcome_map_dr4.json"))
+    newton = float(re.search(r"(?m)^NEWTON = (\S+)", rd("dr4_push_2026_11_05/DP3_release_day/dr4_outcome_map.py")).group(1))
+    p5 = {}
+    for f in ("canonical", "alt"):
+        r = om["footings"][f]
+        p5[f] = {"gamma": r["gamma"], "sigma_fit": r["sigma_fit"], "sigma_b": r["sigma_b"],
+                 "lines": [{"name": "Newton", "value": newton}, {"name": "Arm A anchor", "value": r["anchor"]},
+                           {"name": "screened-excluded edge", "value": r["edge_screened_excluded_if_ge"]},
+                           {"name": "law-first-excluded edge", "value": r["edge_law_first_excluded_if_le"]}]}
+    out["fig5"] = p5
+    sep = json.loads(rd(rel + "/sepbins_dr4.json"))
+    ara = json.loads(rd("closure_2026_12_03/ARA5_dr4_shape_test/ara5.json"))
+    bins = [{"lo": r["lo"], "hi": r["hi"], "r_b": r["ratio"], "err": r["sig_med"], "n": r["n"]} for r in sep["rows"]]
+    tm = {}
+    for f in ("canonical", "alt"):
+        tm[f] = {}
+        for m in ("M1_ArmA", "M2_iso", "M3a_best", "M5_MG_1.137"):
+            key = m if m != "M3a_best" else "M3a_rs" + ("%g" % ara["tables"][f]["M3a_best"]["rs_best"])
+            tm[f][m] = ara["tables"][f][key]["rb"]
+    out["fig6"] = {"bins": bins, "bin_mid": [(b["lo"] * b["hi"]) ** 0.5 for b in bins], "post_hoc_templates": tm}
+    ss = json.loads(rd(rel + "/sigma_sys_dr4.json"))
+    out["fig7"] = {f: {"shifts": {k: ss[f]["shifts"][k] for k in sorted(ss[f]["shifts"])}, "base_gamma": ss[f]["base_gamma"]} for f in ("canonical", "alt")}
+    return out
+
+
+def c15(facts, body, fig_dir):
+    pr = []
+    figs = facts.get("figures") or []
+    if [os.path.basename(x["figure"])[:-4] for x in figs] != list(FIG_NAMES):
+        pr.append(f"the facts file's figure list is {[x['figure'] for x in figs]}")
+    data = {}
+    for x in figs:
+        fp, dp = os.path.join(fig_dir, os.path.basename(x["figure"])), os.path.join(fig_dir, os.path.basename(x["data"]))
+        key = os.path.basename(dp).split("_")[0]
+        if not os.path.isfile(fp) or not os.path.isfile(dp):
+            pr.append(f"{x['figure']}: figure or data file missing"); continue
+        d = json.load(open(dp, encoding="utf-8"))
+        data[key] = d
+        if hashlib.sha256(open(fp, "rb").read()).hexdigest() != d["figure_sha256"]:
+            pr.append(f"{key}: the data file's figure sha256 is not the figure's")
+        for s_ in d["sources"]:
+            if hashlib.sha256(open(os.path.join(ROOT, s_["file"]), "rb").read()).hexdigest() != s_["sha256"]:
+                pr.append(f"{key}: source {s_['file']} changed since the figure was made")
+        if ("\\includegraphics[width=\\linewidth]{" + x["figure"] + "}") not in body:
+            pr.append(f"{x['figure']} is not included in the note")
+    try:
+        import importlib.util as _iu
+        _sp = _iu.spec_from_file_location("dr4res1earlyaudit", os.path.join(HERE, "DR4RES1_early_audit.py"))
+        EA = _iu.module_from_spec(_sp)
+        _sp.loader.exec_module(EA)
+        want = EA.recompute_figures(facts["figure_sources"], data)
+        want.update(recompute_full_figures(fig_dir, data))
+    except Exception as e:
+        pr.append(f"cannot recompute the figures ({type(e).__name__} {e})")
+        want = {}
+    for key, w_ in sorted(want.items()):
+        got = data.get(key, {}).get("plotted")
+        if json.dumps(got, sort_keys=True) != json.dumps(w_, sort_keys=True):
+            pr.append(f"{key}: a plotted value differs from the recomputed value (data file vs sources)")
+    m = re.search(r"\\caption\{([^\n]*)\}\\label\{fig:fig2\}", body)
+    if not m or "ERRATUM" not in m.group(1) or "carry no reading" not in m.group(1):
+        pr.append("Figure 2's caption does not carry the erratum")
+    m = re.search(r"\\caption\{([^\n]*)\}\\label\{fig:fig6\}", body)
+    if not m or "POST HOC" not in m.group(1):
+        pr.append("Figure 6's caption does not mark its template panels post hoc")
+    pdftotext = shutil.which("pdftotext")
+    for key, d in sorted(data.items()):
+        txt = " ".join(d.get("texts", []))
+        if pdftotext:
+            txt += " " + subprocess.run([pdftotext, os.path.join(fig_dir, d["figure"]), "-"], capture_output=True, text=True).stdout
+        for mm in WORDING.finditer(txt):
+            pr.append(f"{key}: word {mm.group(0)!r} in the figure's text")
+    check("C15 figures: every plotted value recomputed from its source by the audit's own code; files as recorded; captions; figure text", pr,
+          f"{len(data)} figures" + ("" if pdftotext else "; pdftotext not found"))
+
+
+def c16(body, fresh, zen, roles):
+    """the note's own text and the facts it quotes, with two exemptions: the frozen scorers' labels (lab, labsb macros; their
+    words are the registered vocabulary, printed as the scorers print them) and the owner's quoted words (facts of role
+    'quote', and the decision files' own headings, ids dec.*: verbatim from the decision files)."""
+    pr = []
+    keep = []
+    last = 0
+    for name, fid, val, s_, e_ in sorted(macros(body), key=lambda x: x[3]):
+        if s_ < last:
+            continue
+        keep.append(body[last:s_])
+        keep.append(" LABEL " if name in ("lab", "labsb") else (" OWNERQUOTE " if roles.get(fid) == "quote" or fid.startswith("dec.") else val))
+        last = e_
+    keep.append(body[last:])
+    rendered = "".join(keep)
+    low = " ".join(rendered.split()).lower()
+    for ok in WORDING_OK:
+        low = low.replace(ok, " ")
+    for mm in WORDING.finditer(low):
+        pr.append(f"note: {mm.group(0)!r}: ...{low[max(0, mm.start() - 60):mm.end() + 30]!r}")
+    dlow = re.sub(r"<[^>]+>", " ", zen["metadata"]["description"]).lower()
+    for ok in WORDING_OK:
+        dlow = dlow.replace(ok, " ")
+    for mm in WORDING.finditer(dlow):
+        pr.append(f"Zenodo description: {mm.group(0)!r}")
+    ph = re.search(r"\\section\{POST HOC, INFORMATION ONLY\}(.*?)\\section\{", body, re.S)
+    if not ph:
+        pr.append("no section headed POST HOC, INFORMATION ONLY")
+    else:
+        items = ph.group(1).split("\\item ")[1:]
+        if len(items) < 5:
+            pr.append(f"the post hoc section has {len(items)} items")
+        for it in items:
+            if "post hoc" not in it.lower():
+                pr.append(f"a post hoc item does not say it is post hoc: {it[:80]!r}")
+        outside = body.replace(ph.group(0), "")
+        for lane in ("ARA5", "AST1", "DR4NZ1", "DR4HIS1"):
+            for mm in re.finditer(lane, outside):
+                ctx = outside[max(0, mm.start() - 400):mm.end() + 400].lower()
+                if "post hoc" not in ctx:
+                    pr.append(f"{lane} named outside the post hoc section without 'post hoc' beside it")
+    for mm in re.finditer(r"\bARA[1-46]\b", rendered):
+        pr.append(f"a theory-construction lane is named: {mm.group(0)}")
+    n = len(re.findall(r"\\src\{ps\.und\.om\}", body))
+    if n != 1:
+        pr.append(f"the outcome map's UNDECIDED sentence appears {n} times (once required)")
+    first = body.split("\\section{", 1)[0]
+    for f in ("canonical", "alt"):
+        for k in ("gamma", "sigma_fit", "sys.b", "sigma_b"):
+            if "\\src{wb." + f + "." + k + "}" not in first:
+                pr.append(f"page one lacks {f} {k}")
+        if "\\lab{wb." + f + ".label}" not in first:
+            pr.append(f"page one lacks the {f} label")
+    er = re.search(r"\\section\{ERRATUM[^}]*\}(.*?)\\section\{", body, re.S)
+    if not er or "carry no reading" not in er.group(1) or "withdrawn" not in er.group(1) or "unaffected" not in er.group(1):
+        pr.append("the erratum section is missing or lacks 'carry no reading', 'withdrawn' or 'unaffected'")
+    if body.find("\\section{ERRATUM") > body.find("\\section{Wide binaries"):
+        pr.append("the erratum is not stated before the wide-binary detail")
+    check("C16 wording: no confirm / support / favour / rule-out sentence; post hoc items marked; UNDECIDED explained once; page one; erratum", pr)
+
+
 def main():
     if "--early-note" in sys.argv:                 # the early note has its own audit (DR4RES1_early_audit.py)
         rest = [x for x in sys.argv[1:] if x != "--early-note"]
@@ -292,6 +440,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tex", default=os.path.join(HERE, TEXN))
     ap.add_argument("--final", action="store_true")
+    ap.add_argument("--fig-dir", default=os.path.join(HERE, "figures"), help="twin T4 only: a scratch copy of the figures folder")
     a = ap.parse_args()
     facts = json.load(open(os.path.join(HERE, "DR4RES1_facts.json"), encoding="utf-8"))
     man = json.load(open(os.path.join(HERE, "DR4RES1_archive_manifest.json")))
@@ -352,6 +501,8 @@ def main():
     for name, fid, val, s, e in ms:
         if name in ("lab", "labsb"):
             fv = fresh_vals.get(fid) or ""
+            if fv in vocab:                 # a frozen sentence may itself hold "; " (dr4_outcome_map.py's label words)
+                continue
             for piece in fv.split("; "):
                 if piece not in vocab and piece.split(": ", 1)[-1] not in vocab:
                     pr.append(f"{fid}: {piece!r} is not a frozen label")
@@ -469,7 +620,7 @@ def main():
     for st in stmts:
         bare = re.sub(r"/- fact \S+ -/ \(\S+ : ℝ\)", "F", st)
         for t in re.findall(r"(?<![A-Za-z_.])\d+(?:\.\d+)?(?![A-Za-z_])", bare):
-            if t not in ("0", "1", "2", "0.005") and not re.fullmatch(r"0\.0+15", t):
+            if t not in ("0", "1", "2", "0.005", "0.00005") and not re.fullmatch(r"0\.0+15", t):
                 pr.append(f"unmarked number {t} in a Lean statement")
     names = re.findall(r"(?m)^theorem (\S+) :", lean)
     if names != facts["lean_theorems"] or re.findall(r"(?m)^theorem (\S+) :", leanm) != names:
@@ -542,6 +693,12 @@ def main():
         if fresh_vals.get(f"mw.lfl1.{foot}.vec.lab") != fresh_vals.get(f"mw.lfl1.{foot}.common.vector"):
             pr.append(f"{foot} LFL1 vector: per-analysis label differs from COMMON")
     check("C14 the detail file's labels equal the scorers' printed labels", pr)
+
+    # C15 figures (version 2.0)
+    c15(facts, body, a.fig_dir)
+    # C16 wording rules of version 2.0
+    roles = {f["id"]: f["role"] for f in facts["facts"]}
+    c16(body, fresh_vals, zen, roles)
 
     # --final
     if a.final:

@@ -5,7 +5,7 @@ DR4RES1_audit.py checks each against its source. The certificate shows that each
 printed numbers under the frozen rule (LFL1 criteria section 3; mwb1_score.py label and scalar_label;
 dr4_outcome_map.py rows, label and r_label), and the comparisons the note writes in words.
 It certifies nothing about the physics, the data, or the scorers' code paths.
-Wide-binary part: NOT GENERATED (its result files did not exist at build time).
+Wide-binary part: included.
 kappa = 1/2 FITTED; footings never pooled. Adopts nothing.
 -/
 import Mathlib
@@ -131,5 +131,80 @@ theorem mw_vector_chi2_fitted_halo_vs_formB_alt :
 
 theorem mw_vector_chi2_predicted_halo_vs_formB_alt :
     (/- fact mw.lfl1.alt.vec.best -/ (7.24 : ℝ)) > (/- fact mw.lfl1.alt.vec.cF -/ (7.01 : ℝ)) := by norm_num
+
+theorem wb_label_canonical :
+    (/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) ≤ (/- fact rule.wb.guard -/ (1.23 : ℝ)) ∧ (/- fact wb.canonical.sysraw.b -/ (0.04124999999999912 : ℝ)) < (/- fact wb.canonical.gate_ceiling -/ (0.048 : ℝ)) ∧ ¬ ((/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) ≤ (/- fact rule.wb.newton -/ (1.000 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.canonical.raw.sigma_fit -/ (0.0475 : ℝ)) ^ 2 + (/- fact wb.canonical.sysraw.b -/ (0.04124999999999912 : ℝ)) ^ 2)) ≤ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) - (/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ))) ^ 2) ∧ ¬ ((/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) ≤ (/- fact wb.canonical.raw.anchor -/ (1.1614 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.canonical.raw.sigma_fit -/ (0.0475 : ℝ)) ^ 2 + (/- fact wb.canonical.sysraw.b -/ (0.04124999999999912 : ℝ)) ^ 2)) ≤ ((/- fact wb.canonical.raw.anchor -/ (1.1614 : ℝ)) - (/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ))) ^ 2) ∧ ¬ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) ≤ (/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.canonical.raw.sigma_fit -/ (0.0475 : ℝ)) ^ 2 + (/- fact wb.canonical.sysraw.b -/ (0.04124999999999912 : ℝ)) ^ 2)) ≤ ((/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) - (/- fact rule.wb.newton -/ (1.000 : ℝ))) ^ 2) := by norm_num
+
+theorem wb_robustness_a_canonical :
+    ¬ ((/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) ≤ (/- fact rule.wb.newton -/ (1.000 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.canonical.raw.sigma_fit -/ (0.0475 : ℝ)) ^ 2 + (/- fact wb.canonical.sysraw.a -/ (0.02 : ℝ)) ^ 2)) ≤ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) - (/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ))) ^ 2) ∧ ¬ ((/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) ≤ (/- fact wb.canonical.raw.anchor -/ (1.1614 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.canonical.raw.sigma_fit -/ (0.0475 : ℝ)) ^ 2 + (/- fact wb.canonical.sysraw.a -/ (0.02 : ℝ)) ^ 2)) ≤ ((/- fact wb.canonical.raw.anchor -/ (1.1614 : ℝ)) - (/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ))) ^ 2) ∧ ¬ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) ≤ (/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.canonical.raw.sigma_fit -/ (0.0475 : ℝ)) ^ 2 + (/- fact wb.canonical.sysraw.a -/ (0.02 : ℝ)) ^ 2)) ≤ ((/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) - (/- fact rule.wb.newton -/ (1.000 : ℝ))) ^ 2) := by norm_num
+
+theorem wb_robustness_e_canonical :
+    ¬ ((/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) ≤ (/- fact rule.wb.newton -/ (1.000 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.canonical.raw.sigma_fit -/ (0.0475 : ℝ)) ^ 2 + (/- fact wb.canonical.sysraw.e -/ (0.019237398472766138 : ℝ)) ^ 2)) ≤ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) - (/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ))) ^ 2) ∧ ¬ ((/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) ≤ (/- fact wb.canonical.raw.anchor -/ (1.1614 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.canonical.raw.sigma_fit -/ (0.0475 : ℝ)) ^ 2 + (/- fact wb.canonical.sysraw.e -/ (0.019237398472766138 : ℝ)) ^ 2)) ≤ ((/- fact wb.canonical.raw.anchor -/ (1.1614 : ℝ)) - (/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ))) ^ 2) ∧ ¬ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) ≤ (/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.canonical.raw.sigma_fit -/ (0.0475 : ℝ)) ^ 2 + (/- fact wb.canonical.sysraw.e -/ (0.019237398472766138 : ℝ)) ^ 2)) ≤ ((/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) - (/- fact rule.wb.newton -/ (1.000 : ℝ))) ^ 2) := by norm_num
+
+theorem wb_robustness_g2_canonical :
+    ¬ ((/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) ≤ (/- fact rule.wb.newton -/ (1.000 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.canonical.raw.sigma_fit -/ (0.0475 : ℝ)) ^ 2 + (/- fact wb.canonical.sysraw.g2 -/ (0.02216990983204 : ℝ)) ^ 2)) ≤ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) - (/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ))) ^ 2) ∧ ¬ ((/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) ≤ (/- fact wb.canonical.raw.anchor -/ (1.1614 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.canonical.raw.sigma_fit -/ (0.0475 : ℝ)) ^ 2 + (/- fact wb.canonical.sysraw.g2 -/ (0.02216990983204 : ℝ)) ^ 2)) ≤ ((/- fact wb.canonical.raw.anchor -/ (1.1614 : ℝ)) - (/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ))) ^ 2) ∧ ¬ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) ≤ (/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.canonical.raw.sigma_fit -/ (0.0475 : ℝ)) ^ 2 + (/- fact wb.canonical.sysraw.g2 -/ (0.02216990983204 : ℝ)) ^ 2)) ≤ ((/- fact wb.canonical.raw.gamma -/ (1.1375 : ℝ)) - (/- fact rule.wb.newton -/ (1.000 : ℝ))) ^ 2) := by norm_num
+
+theorem wb_label_alt :
+    (/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) ≤ (/- fact rule.wb.guard -/ (1.23 : ℝ)) ∧ (/- fact wb.alt.sysraw.b -/ (0.02999999999999936 : ℝ)) < (/- fact wb.alt.gate_ceiling -/ (0.058 : ℝ)) ∧ ¬ ((/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) ≤ (/- fact rule.wb.newton -/ (1.000 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.alt.raw.sigma_fit -/ (0.0487 : ℝ)) ^ 2 + (/- fact wb.alt.sysraw.b -/ (0.02999999999999936 : ℝ)) ^ 2)) ≤ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) - (/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ))) ^ 2) ∧ ¬ ((/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) ≤ (/- fact wb.alt.raw.anchor -/ (1.1917 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.alt.raw.sigma_fit -/ (0.0487 : ℝ)) ^ 2 + (/- fact wb.alt.sysraw.b -/ (0.02999999999999936 : ℝ)) ^ 2)) ≤ ((/- fact wb.alt.raw.anchor -/ (1.1917 : ℝ)) - (/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ))) ^ 2) ∧ ¬ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) ≤ (/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.alt.raw.sigma_fit -/ (0.0487 : ℝ)) ^ 2 + (/- fact wb.alt.sysraw.b -/ (0.02999999999999936 : ℝ)) ^ 2)) ≤ ((/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) - (/- fact rule.wb.newton -/ (1.000 : ℝ))) ^ 2) := by norm_num
+
+theorem wb_robustness_a_alt :
+    ¬ ((/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) ≤ (/- fact rule.wb.newton -/ (1.000 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.alt.raw.sigma_fit -/ (0.0487 : ℝ)) ^ 2 + (/- fact wb.alt.sysraw.a -/ (0.02 : ℝ)) ^ 2)) ≤ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) - (/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ))) ^ 2) ∧ ¬ ((/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) ≤ (/- fact wb.alt.raw.anchor -/ (1.1917 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.alt.raw.sigma_fit -/ (0.0487 : ℝ)) ^ 2 + (/- fact wb.alt.sysraw.a -/ (0.02 : ℝ)) ^ 2)) ≤ ((/- fact wb.alt.raw.anchor -/ (1.1917 : ℝ)) - (/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ))) ^ 2) ∧ ¬ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) ≤ (/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.alt.raw.sigma_fit -/ (0.0487 : ℝ)) ^ 2 + (/- fact wb.alt.sysraw.a -/ (0.02 : ℝ)) ^ 2)) ≤ ((/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) - (/- fact rule.wb.newton -/ (1.000 : ℝ))) ^ 2) := by norm_num
+
+theorem wb_robustness_e_alt :
+    ¬ ((/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) ≤ (/- fact rule.wb.newton -/ (1.000 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.alt.raw.sigma_fit -/ (0.0487 : ℝ)) ^ 2 + (/- fact wb.alt.sysraw.e -/ (0.013817913720360397 : ℝ)) ^ 2)) ≤ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) - (/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ))) ^ 2) ∧ ¬ ((/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) ≤ (/- fact wb.alt.raw.anchor -/ (1.1917 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.alt.raw.sigma_fit -/ (0.0487 : ℝ)) ^ 2 + (/- fact wb.alt.sysraw.e -/ (0.013817913720360397 : ℝ)) ^ 2)) ≤ ((/- fact wb.alt.raw.anchor -/ (1.1917 : ℝ)) - (/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ))) ^ 2) ∧ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) ≤ (/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.alt.raw.sigma_fit -/ (0.0487 : ℝ)) ^ 2 + (/- fact wb.alt.sysraw.e -/ (0.013817913720360397 : ℝ)) ^ 2)) ≤ ((/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) - (/- fact rule.wb.newton -/ (1.000 : ℝ))) ^ 2) := by norm_num
+
+theorem wb_robustness_g2_alt :
+    ¬ ((/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) ≤ (/- fact rule.wb.newton -/ (1.000 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.alt.raw.sigma_fit -/ (0.0487 : ℝ)) ^ 2 + (/- fact wb.alt.sysraw.g2 -/ (0.021937857868149686 : ℝ)) ^ 2)) ≤ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) - (/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ))) ^ 2) ∧ ¬ ((/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) ≤ (/- fact wb.alt.raw.anchor -/ (1.1917 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.alt.raw.sigma_fit -/ (0.0487 : ℝ)) ^ 2 + (/- fact wb.alt.sysraw.g2 -/ (0.021937857868149686 : ℝ)) ^ 2)) ≤ ((/- fact wb.alt.raw.anchor -/ (1.1917 : ℝ)) - (/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ))) ^ 2) ∧ ¬ ((/- fact rule.wb.newton -/ (1.000 : ℝ)) ≤ (/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) ∧ ((/- fact wb.k -/ (3.0 : ℝ)) ^ 2 * ((/- fact wb.alt.raw.sigma_fit -/ (0.0487 : ℝ)) ^ 2 + (/- fact wb.alt.sysraw.g2 -/ (0.021937857868149686 : ℝ)) ^ 2)) ≤ ((/- fact wb.alt.raw.gamma -/ (1.1575 : ℝ)) - (/- fact rule.wb.newton -/ (1.000 : ℝ))) ^ 2) := by norm_num
+
+theorem wb_R_label :
+    ¬ ((/- fact rule.wb.rkill -/ (0.01 : ℝ)) ≤ (/- fact wb.R.rawR -/ (1.10325668267963 : ℝ)) - 1 ∧ (/- fact rule.wb.rkk -/ (3.0 : ℝ)) * (/- fact wb.R.rawsigma -/ (0.15904889727419658 : ℝ)) ≤ (/- fact wb.R.rawR -/ (1.10325668267963 : ℝ)) - 1) ∧ ¬ (|(/- fact wb.R.rawR -/ (1.10325668267963 : ℝ)) - 1| < (/- fact rule.wb.rcons -/ (0.01 : ℝ)) ∧ (/- fact rule.wb.rkc -/ (2.0 : ℝ)) * (/- fact wb.R.rawsigma -/ (0.15904889727419658 : ℝ)) ≤ (/- fact rule.wb.rcons -/ (0.01 : ℝ))) := by norm_num [abs_lt]
+
+theorem printed_total_sigma_canonical :
+    ((/- fact pr.canonical.st -/ (0.0629 : ℝ)) - (0.00005 : ℝ)) ^ 2 ≤ ((/- fact pr.canonical.sf -/ (0.0475 : ℝ)) ^ 2 + (/- fact pr.canonical.sb -/ (0.04124999999999912 : ℝ)) ^ 2) ∧ ((/- fact pr.canonical.sf -/ (0.0475 : ℝ)) ^ 2 + (/- fact pr.canonical.sb -/ (0.04124999999999912 : ℝ)) ^ 2) ≤ ((/- fact pr.canonical.st -/ (0.0629 : ℝ)) + (0.00005 : ℝ)) ^ 2 := by norm_num
+
+theorem printed_distance_newton_canonical :
+    |((/- fact pr.canonical.g -/ (1.1375 : ℝ)) - (/- fact rule.wb.newton -/ (1.000 : ℝ))) - (/- fact pr.canonical.dN -/ (2.19 : ℝ)) * (/- fact pr.canonical.st -/ (0.0629 : ℝ))| ≤ (0.005 : ℝ) * ((/- fact pr.canonical.st -/ (0.0629 : ℝ)) + (0.00005 : ℝ)) + |(/- fact pr.canonical.dN -/ (2.19 : ℝ))| * (0.00005 : ℝ) := by norm_num [abs_le]
+
+theorem printed_distance_anchor_canonical :
+    |((/- fact pr.canonical.A -/ (1.1614 : ℝ)) - (/- fact pr.canonical.g -/ (1.1375 : ℝ))) - (/- fact pr.canonical.dA -/ (0.38 : ℝ)) * (/- fact pr.canonical.st -/ (0.0629 : ℝ))| ≤ (0.005 : ℝ) * ((/- fact pr.canonical.st -/ (0.0629 : ℝ)) + (0.00005 : ℝ)) + |(/- fact pr.canonical.dA -/ (0.38 : ℝ))| * (0.00005 : ℝ) + (0.00005 : ℝ) := by norm_num [abs_le]
+
+theorem printed_edge_screened_canonical :
+    |(/- fact pr.canonical.sc -/ (1.1887 : ℝ)) - ((/- fact rule.wb.newton -/ (1.000 : ℝ)) + (/- fact wb.k -/ (3.0 : ℝ)) * (/- fact pr.canonical.st -/ (0.0629 : ℝ)))| ≤ (0.00005 : ℝ) + (/- fact wb.k -/ (3.0 : ℝ)) * (0.00005 : ℝ) := by norm_num [abs_le]
+
+theorem printed_edge_law_first_canonical :
+    |(/- fact pr.canonical.lf -/ (0.9727 : ℝ)) - ((/- fact pr.canonical.A -/ (1.1614 : ℝ)) - (/- fact wb.k -/ (3.0 : ℝ)) * (/- fact pr.canonical.st -/ (0.0629 : ℝ)))| ≤ (0.00005 : ℝ) + (/- fact wb.k -/ (3.0 : ℝ)) * (0.00005 : ℝ) + (0.00005 : ℝ) := by norm_num [abs_le]
+
+theorem printed_edge_sub_newton_canonical :
+    |(/- fact pr.canonical.sn -/ (0.8113 : ℝ)) - ((/- fact rule.wb.newton -/ (1.000 : ℝ)) - (/- fact wb.k -/ (3.0 : ℝ)) * (/- fact pr.canonical.st -/ (0.0629 : ℝ)))| ≤ (0.00005 : ℝ) + (/- fact wb.k -/ (3.0 : ℝ)) * (0.00005 : ℝ) := by norm_num [abs_le]
+
+theorem printed_label_rows_canonical :
+    (/- fact pr.canonical.lf -/ (0.9727 : ℝ)) < (/- fact pr.canonical.g -/ (1.1375 : ℝ)) ∧ (/- fact pr.canonical.g -/ (1.1375 : ℝ)) < (/- fact pr.canonical.sc -/ (1.1887 : ℝ)) ∧ (/- fact pr.canonical.sn -/ (0.8113 : ℝ)) < (/- fact pr.canonical.g -/ (1.1375 : ℝ)) := by norm_num
+
+theorem printed_total_sigma_alt :
+    ((/- fact pr.alt.st -/ (0.0572 : ℝ)) - (0.00005 : ℝ)) ^ 2 ≤ ((/- fact pr.alt.sf -/ (0.0487 : ℝ)) ^ 2 + (/- fact pr.alt.sb -/ (0.02999999999999936 : ℝ)) ^ 2) ∧ ((/- fact pr.alt.sf -/ (0.0487 : ℝ)) ^ 2 + (/- fact pr.alt.sb -/ (0.02999999999999936 : ℝ)) ^ 2) ≤ ((/- fact pr.alt.st -/ (0.0572 : ℝ)) + (0.00005 : ℝ)) ^ 2 := by norm_num
+
+theorem printed_distance_newton_alt :
+    |((/- fact pr.alt.g -/ (1.1575 : ℝ)) - (/- fact rule.wb.newton -/ (1.000 : ℝ))) - (/- fact pr.alt.dN -/ (2.75 : ℝ)) * (/- fact pr.alt.st -/ (0.0572 : ℝ))| ≤ (0.005 : ℝ) * ((/- fact pr.alt.st -/ (0.0572 : ℝ)) + (0.00005 : ℝ)) + |(/- fact pr.alt.dN -/ (2.75 : ℝ))| * (0.00005 : ℝ) := by norm_num [abs_le]
+
+theorem printed_distance_anchor_alt :
+    |((/- fact pr.alt.A -/ (1.1917 : ℝ)) - (/- fact pr.alt.g -/ (1.1575 : ℝ))) - (/- fact pr.alt.dA -/ (0.60 : ℝ)) * (/- fact pr.alt.st -/ (0.0572 : ℝ))| ≤ (0.005 : ℝ) * ((/- fact pr.alt.st -/ (0.0572 : ℝ)) + (0.00005 : ℝ)) + |(/- fact pr.alt.dA -/ (0.60 : ℝ))| * (0.00005 : ℝ) + (0.00005 : ℝ) := by norm_num [abs_le]
+
+theorem printed_edge_screened_alt :
+    |(/- fact pr.alt.sc -/ (1.1716 : ℝ)) - ((/- fact rule.wb.newton -/ (1.000 : ℝ)) + (/- fact wb.k -/ (3.0 : ℝ)) * (/- fact pr.alt.st -/ (0.0572 : ℝ)))| ≤ (0.00005 : ℝ) + (/- fact wb.k -/ (3.0 : ℝ)) * (0.00005 : ℝ) := by norm_num [abs_le]
+
+theorem printed_edge_law_first_alt :
+    |(/- fact pr.alt.lf -/ (1.0201 : ℝ)) - ((/- fact pr.alt.A -/ (1.1917 : ℝ)) - (/- fact wb.k -/ (3.0 : ℝ)) * (/- fact pr.alt.st -/ (0.0572 : ℝ)))| ≤ (0.00005 : ℝ) + (/- fact wb.k -/ (3.0 : ℝ)) * (0.00005 : ℝ) + (0.00005 : ℝ) := by norm_num [abs_le]
+
+theorem printed_edge_sub_newton_alt :
+    |(/- fact pr.alt.sn -/ (0.8284 : ℝ)) - ((/- fact rule.wb.newton -/ (1.000 : ℝ)) - (/- fact wb.k -/ (3.0 : ℝ)) * (/- fact pr.alt.st -/ (0.0572 : ℝ)))| ≤ (0.00005 : ℝ) + (/- fact wb.k -/ (3.0 : ℝ)) * (0.00005 : ℝ) := by norm_num [abs_le]
+
+theorem printed_label_rows_alt :
+    (/- fact pr.alt.lf -/ (1.0201 : ℝ)) < (/- fact pr.alt.g -/ (1.1575 : ℝ)) ∧ (/- fact pr.alt.g -/ (1.1575 : ℝ)) < (/- fact pr.alt.sc -/ (1.1716 : ℝ)) ∧ (/- fact pr.alt.sn -/ (0.8284 : ℝ)) < (/- fact pr.alt.g -/ (1.1575 : ℝ)) := by norm_num
+
+theorem printed_R_kill_line :
+    |(/- fact pr.R.k -/ (1.477 : ℝ)) - (1 + (/- fact rule.wb.rkk -/ (3.0 : ℝ)) * (/- fact pr.R.s -/ (0.1590 : ℝ)))| ≤ (0.00005 : ℝ) * (/- fact rule.wb.rkk -/ (3.0 : ℝ)) + (0.00005 : ℝ) := by norm_num [abs_le]
+
+theorem printed_R_below_kill_line :
+    (/- fact pr.R.R -/ (1.1033 : ℝ)) < (/- fact pr.R.k -/ (1.477 : ℝ)) := by norm_num
 
 end DR4RES1

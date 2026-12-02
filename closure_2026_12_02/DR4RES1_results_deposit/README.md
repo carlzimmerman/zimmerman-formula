@@ -77,6 +77,33 @@ python3 -B closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_publish.py --early
   version of version 1.1. `--rehearsal-dr3 --figures` builds `early_note_REHEARSAL_DR3_NOT_A_RESULT_v1_1/` (watermark on every
   page and in every figure); the publish script never reads it and refuses any manifest marked rehearsal.
 
+## FULL RESULTS (version 2.0 of the results record; decision 2026-12-02f), first built on the real files 2026-12-02
+
+The commands are those of "The three commands for release" below. What version 2.0 adds (all in `DR4RES1_full_extras.py`,
+called by the generator; every value a fact read from a named file):
+
+- Page one in plain words before the registrations: what was tested, gamma-hat per footing with sigma_fit, sigma_sys(b) and the
+  total, the registered label, the outcome map's own UNDECIDED sentence (once) and the release-day file's plain sentence, what is
+  still owed (the full archive comparison of the cones; DR4NZ1 if its RESULT.md is absent at build time).
+- ERRATUM section (anisotropy frame defect; `NOTE_2026-12-02_ANISOTROPY_FRAME_DEFECT.md`, DR4AN1), stated before the detail; the
+  v1.1 projections figure is repeated as Figure 2 with the erratum in its caption.
+- Registered results added: DR4BR1's branch name per footing (read from DR4HIS1's `wb_score_dr4.out`, which ran the rule; said so),
+  the stability sentence of `RESULT_2026-12-02.md` / `RESULT_WIDE_BINARIES_2026-12-02.md`, the C7 spot-check line of
+  `w3_spotcheck_EARLY.json`, the release folder's NOTE files and every 12-02 owner decision by name; DR4SF1's departures listed.
+- Section POST HOC, INFORMATION ONLY: DR4HIS1, ARA5, AST1, DR4AN1, DR4NZ1 (picked up automatically when its RESULT.md has the
+  word table; otherwise "not finished when this version was built"). Theory-construction lanes (ARA1-ARA4, ARA6) are not reported.
+- Figures (`figures/`): 1-4 of version 1.1 (`DR4RES1_early_figures.py`, unchanged), 5 the registered label per footing, 6 the
+  seven registered r_b bins (left, nothing fitted) and ARA5's templates (middle and right, marked post hoc), 7 the ladder shifts.
+- Lean: 16 theorems on the PRINTED numbers of `outcome_map_dr4.out` (total sigma, both distances, three edges, the label rows,
+  R below its kill line), each with a failing twin; half a unit of the fourth decimal (0.00005) is allowed as a structural literal.
+- Audit: C15 recomputes every plotted value (figures 1-4 by the early audit's code, 5-7 by the audit's own) and reads the figure
+  text; C16 the wording rules (no confirm / support / favour / rule-out sentence outside the frozen labels and the owner's quoted
+  words, every post hoc item says so, UNDECIDED explained once, page one carries both footings' numbers and labels, the erratum
+  present before the detail, no theory-construction lane). Twins T4 (one plotted value) and T5 (a wording sentence): 5 of 5.
+- Publish: the full path is a new version of version 1.1 (`early_note_v1_1/DR4RES1_record_v1_1.json`); a new gate checks that
+  receipt lists exactly the two earlier PDFs and that the local copies have their md5 and size, that the metadata version is
+  "2.0 (full results)" and that no v2.0 receipt exists; publish writes `DR4RES1_record_v2_0.json`.
+
 ## How it works
 
 - `DR4RES1_required.json`: the files a FINAL build needs (wide-binary outputs named as `dr4_release_day.sh` writes

@@ -150,7 +150,37 @@ def gates():
     if "PARTIAL" in meta["title"]:
         refuse("the metadata title carries the PARTIAL mark")
     print(f"archive gate: {man['count']} files, every one equal to the committed copy at HEAD; PDF and metadata checked")
+    previous_versions_gate(meta)
     return man, meta, pdf, zp
+
+
+RECORD_V2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "DR4RES1_record_v2_0.json")
+VERSION_V2 = "2.0 (full results)"
+EARLIER_PDFS = {"DR4RES1_early_note.pdf": "early_note/DR4RES1_early_note.pdf",
+                "DR4RES1_early_note_v1_1.pdf": "early_note_v1_1/DR4RES1_early_note_v1_1.pdf"}
+
+
+def previous_versions_gate(meta):
+    """version 2.0 is a NEW VERSION of version 1.1: its receipt must exist and list exactly the two earlier PDFs, each local copy's md5
+    and size must equal the receipt's (they stay in the record), version 2.0 must not be published yet, and the metadata must say 2.0."""
+    if os.path.exists(RECORD_V2):
+        refuse("DR4RES1_record_v2_0.json exists: version 2.0 was already published")
+    if "--no-early-note-record" in sys.argv:
+        return
+    if not os.path.exists(RECORD_V1_1):
+        refuse("early_note_v1_1/DR4RES1_record_v1_1.json is missing: version 2.0 publishes as a new version of version 1.1")
+    v = json.load(open(RECORD_V1_1))
+    names = sorted(f["name"] for f in v.get("files", []))
+    if names != sorted(EARLIER_PDFS):
+        refuse(f"the version-1.1 receipt lists {names}, not exactly the two earlier PDFs {sorted(EARLIER_PDFS)}")
+    for f in v["files"]:
+        lp = os.path.join(HERE, EARLIER_PDFS[f["name"]])
+        if not os.path.isfile(lp) or hashlib.md5(open(lp, "rb").read()).hexdigest() != f["md5"] or os.path.getsize(lp) != f["bytes"]:
+            refuse(f"the local copy of {f['name']} does not have the md5 and size the version-1.1 receipt records")
+    if meta.get("version") != VERSION_V2:
+        refuse(f"the metadata version is {meta.get('version')!r}, not {VERSION_V2!r}")
+    print(f"previous-versions gate: new version of deposition {v['deposition_id']} (DOI {v['doi']}); both earlier PDFs kept, md5 and size "
+          f"equal to the receipt ({', '.join(f['name'] + ' ' + f['md5'] for f in v['files'])}); metadata version {VERSION_V2}")
 
 
 EARLY_DIR = os.path.join(HERE, "early_note")
@@ -433,8 +463,15 @@ def publish(man, meta, pdf, zp):
         print(f"WARNING: the published record's files {after} differ from the local copies {local}; tell the owner")
     else:
         print("read back (published): every file's md5 and size equal to the local copy")
-    print(f"PUBLISHED  DOI = {pub.get('doi') or pub.get('metadata', {}).get('doi')}  deposition {dep_id}")
+    doi = pub.get('doi') or pub.get('metadata', {}).get('doi')
+    print(f"PUBLISHED  DOI = {doi}  deposition {dep_id}")
     print(f"release-session confirmation recorded with this run: {CONFIRMATION!r}")
+    json.dump(dict(record="DR4RES1 results record, version " + VERSION_V2, deposition_id=int(dep_id), doi=doi,
+                   new_version_of=(dict(deposition_id=v1["deposition_id"], doi=v1["doi"]) if inherited else None),
+                   concept_recid=pub.get("conceptrecid"), concept_doi=pub.get("conceptdoi"),
+                   files=[dict(name=k, md5=v[0], bytes=v[1]) for k, v in sorted(local.items())],
+                   release_session_confirmation=CONFIRMATION), open(RECORD_V2, "w"), indent=1)
+    print("wrote DR4RES1_record_v2_0.json")
 
 
 if __name__ == "__main__":

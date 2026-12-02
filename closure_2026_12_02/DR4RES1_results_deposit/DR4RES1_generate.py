@@ -23,17 +23,23 @@ socket.socket = _no_network
 socket.create_connection = _no_network
 socket.getaddrinfo = _no_network
 
-import argparse, glob, hashlib, json, os, re, sys
+import argparse, glob, hashlib, importlib.util, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 REQ = json.load(open(os.path.join(HERE, "DR4RES1_required.json")))
 TEX_NAME = "DR4RES1_gaia_dr4_results_2026.tex"
 FOOTS = ("canonical", "alt")
+_xs = importlib.util.spec_from_file_location("dr4res1extras", os.path.join(HERE, "DR4RES1_full_extras.py"))
+X = importlib.util.module_from_spec(_xs)
+_xs.loader.exec_module(X)          # version 2.0 additions (page one, erratum, registered extras, post hoc, figures)
 
 
 class Missing(Exception):
     pass
+
+
+X.Missing = Missing                # the extras module raises and catches the generator's own Missing
 
 
 # ---------------------------------------------------------------- text helpers (DR4RES1_audit.py has its own copy)
@@ -299,12 +305,14 @@ def build_facts_and_tex(a, F):
 
     wb_present = all(F.has(p) for p in (rel + "/outcome_map_dr4.json", rel + "/outcome_map_dr4.out"))
     partial = len(F.missing) > 0
+    if wb_present:
+        X.version_facts(F)             # the earlier versions of this record (their receipts), named on the title page
     F.miss("build.missing")
 
     # ================================================================ title page
     w(r"\begin{center}",
       r"{\Large\bfseries Gaia DR4 Scored as Registered:\\ Wide Binaries and the Milky Way Against Rows Fixed Before the Data}\\[6pt]",
-      r"{\small " + S("meta.author") + ", " + S("meta.affil") + r". First version, built " + tex_escape(a.build_utc) + r".\\",
+      r"{\small " + S("meta.author") + ", " + S("meta.affil") + (r". Full results, the version after the early note's version " + S("v11.version") if "v11.version" in F.d else r". First version") + r", built " + tex_escape(a.build_utc) + r".\\",
       r"Gaia DR4 was released by ESA on 2026-12-02. This note reports what the registered scorers printed on it.\\",
       r"$\kappa=\tfrac12$ is fitted. The two footings (canonical and alt) are never pooled. The theory is not closed.\\",
       r"Nothing here says the data favour this framework. AI-assisted research programme; not peer reviewed.}",
@@ -313,6 +321,7 @@ def build_facts_and_tex(a, F):
         w(r"\partialbanner{" + S("build.missing") + "}")
     if a.codepath_test:
         w(r"\codepathbanner")
+    page_one_at = len(D.lines)         # version 2.0: the plain-words page goes here, before the registrations
     w(r"\textbf{Registrations this note answers.}", r"\begin{itemize}")
     for k, _ in regs:
         w(r"\item " + S(f"reg.{k}.title") + ", version " + S(f"reg.{k}.version") + ", DOI " + S(f"reg.{k}.doi") +
@@ -485,7 +494,14 @@ def build_facts_and_tex(a, F):
                 for key in ("seed_mean_entry", "delta_bar", "delta_bar_se", "sigma_build"):
                     F.js(f"wb.sig.{f}.{key}", SJ, [f, key], fmt=".4f", optional=True)
             F.js("wb.sig.K", SJ, ["nss_off_seed_mean", "K"], optional=True)
+        X.printed_facts(F, rel)
 
+    # ================================================================ page one in plain words, and the erratum (version 2.0)
+    if wb_present:
+        rest, D.lines = D.lines, []
+        X.plain_summary(F, D, rel)
+        D.lines = rest[:page_one_at] + D.lines + rest[page_one_at:]
+        X.erratum(F, D, rel)
     # ================================================================ summary
     w(r"\section{Summary of each scored confrontation, in both directions}")
     w(r"\subsection*{Wide binaries (the adopted theory, form B, on the D2 rows; R for CFG740's stiffness construction)}")
@@ -503,6 +519,7 @@ def build_facts_and_tex(a, F):
           r"$, $N_R=" + S("wb.R.N") + r"$; the outcome map's word " + L("wb.R.label") +
           ((r"; CFG816's own label " + L("wb.cfg816.label")) if "wb.cfg816.label" in F.d else r"; CFG816's own label: its result file was absent at build time") + r".\par")
         w(r"Splits, as printed: " + "; ".join(S(f"wb.split.{i}") for i in range(nspl)) + r".\par")
+        X.registered_extra(F, D, rel, glob)
     else:
         w(r"\textbf{WAITING.} The wide-binary result files (outcome map, sigma-sys file, CFG816's once-only file and the rest listed "
           r"in Section~\ref{sec:unknown}) did not exist when this was built. Nothing about the wide-binary result is stated here, "
@@ -571,6 +588,7 @@ def build_facts_and_tex(a, F):
         for f in FOOTS:
             lean.extend(wb_lean(F, f))
         lean.append(wb_lean_R(F))
+        lean.extend(X.printed_lean(F, ln))
     else:
         w(r"\textbf{WAITING:} not built (the result files are listed in Section~\ref{sec:unknown}).")
 
@@ -658,7 +676,7 @@ def build_facts_and_tex(a, F):
       r"(\texttt{ledger/LEDGER\_DR4RES1.md} in the archive holds every value). Row states: filled " + S("led.count.FILLED") + ", waiting " +
       S("led.count.WAITING") + ", by hand " + S("led.count.BY_HAND") + ", status only " + S("led.count.STATUS_ONLY") + ", parse failed " +
       S("led.count.PARSE_FAILED") + ", vocabulary failure " + S("led.count.VOCAB_FAIL") + r". Labels per footing, as printed:")
-    w(r"{\scriptsize\begin{longtable}{p{0.06\linewidth}p{0.08\linewidth}p{0.34\linewidth}p{0.1\linewidth}p{0.17\linewidth}p{0.17\linewidth}}",
+    w(r"{\scriptsize\begin{longtable}{p{0.06\linewidth}p{0.08\linewidth}p{0.30\linewidth}p{0.09\linewidth}p{0.155\linewidth}p{0.155\linewidth}}",
       r"\toprule row & family & status today & state & canonical labels & alt labels \\ \midrule\endhead")
     for r in LJ["rows"]:
         rid = r["id"]
@@ -698,7 +716,8 @@ def build_facts_and_tex(a, F):
     depfiles = ["dr4_push_2026_11_05/DP5_dr4_fetchers/DEPARTURES.md", "closure_2026_12_02/DR4BLK1_bulk_transport/DEPARTURES.md",
                 "closure_2026_12_02/DR4BLK1_bulk_transport/w1_DEPARTURES.md", "closure_2026_12_02/DR4BLK1_bulk_transport/w3_DEPARTURES.md",
                 "closure_2026_12_01/VET1_dr4_information_vetoes/DEPARTURES.md", "closure_2026_12_01/SPM1_sb1_dr4_pm_fetch/DEPARTURES.md",
-                "closure_2026_12_01/SMF1_sb1_mwb1_measurement_file/DEPARTURES.md", "closure_2026_12_02/DR4PAR1_parallel_execution/DEPARTURES.md"]
+                "closure_2026_12_01/SMF1_sb1_mwb1_measurement_file/DEPARTURES.md", "closure_2026_12_02/DR4PAR1_parallel_execution/DEPARTURES.md",
+                "closure_2026_12_02/DR4SF1_needed_pairs_route/DEPARTURES.md"]
     hp = r"^(?:- \*\*|## )((?:D\d+|R-[a-z])\b[^\n]*?)(?:\*\*|$)"
     for j, p in enumerate(depfiles):
         if not F.has(p):
@@ -752,6 +771,10 @@ def build_facts_and_tex(a, F):
       r", changed after the release " + S("frz.changed") + r" (new files or a recorded departure, none a frozen criterion), not on origin " +
       S("frz.noorigin") + r", hash mismatch " + S("frz.mismatch") + r".\par")
 
+    # ================================================================ figures and the post hoc section (version 2.0)
+    if wb_present and not a.codepath_test:
+        figure_section(F, D, a, rel)
+        X.post_hoc(F, D, rel)
     # ================================================================ what is not yet known
     w(r"\section{What is not yet known}\label{sec:unknown}")
     if partial:
@@ -778,7 +801,7 @@ def build_facts_and_tex(a, F):
 
     # ================================================================ reproduction
     w(r"\section{Reproduction}\label{sec:repro}")
-    w(r"From the repository root, with no network: \nolinkurl{python3 -I -B closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_build.py} "
+    w(r"From the repository root, with no network: \texttt{python3 -I -B} \nolinkurl{closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_build.py} "
       r"(it runs the ledger filler read-only on the release folder, writes this note's source from the files on disk, compiles it and the Lean "
       r"certificate, and writes the archive and its manifest), then \texttt{DR4RES1\_audit.py}, which re-reads every number and label of this "
       r"note from its source file and compares. The archive holds the release folder's text files, the Milky Way files, the lanes of "
@@ -793,6 +816,40 @@ def build_facts_and_tex(a, F):
     # ---- Milky Way Lean theorems
     lean[:0] = mw_lean(F)
     return D.lines, lean, wb_present, creators
+
+
+# ---------------------------------------------------------------- figures (version 2.0)
+FIG_DIR = "figures"
+
+
+def figure_section(F, D, a, rel):
+    S, w = D.S, D.w
+    rows, src = X.make_full_figures(os.path.join(a.out_dir, FIG_DIR), F, rel, sys.modules[__name__])
+    caps = {
+        "fig1": r"For each footing in its own panel: the fitted value with its statistical error as printed in that footing's fit line of "
+                r"\texttt{pipeline\_dr4\_fitlines.out}, and the registered values that the footing's own report lines name (as in version " + S("v11.version") + ").",
+        "fig2": r"\textbf{ERRATUM (Section~\ref{sec:erratum}).} The two projections per footing as the frozen pipeline printed them, as in version " +
+                S("v11.version") + r". The pipeline's classing compares angles measured from two different norths, so these values do not split "
+                r"the pairs by the projected angle to the Galactic centre. \textbf{They carry no reading.} The main fit is unaffected.",
+        "fig3": r"Pairs remaining after each cut of the primary build, in the order of \texttt{G8\_primary\_build.json} (logarithmic axis).",
+        "fig4": r"The catalogue's own columns as distributions (as in version " + S("v11.version") + r"); nothing is fitted or drawn on the counts.",
+        "fig5": r"The registered result per footing, from \texttt{outcome\_map\_dr4.json}: $\hat\gamma$ with its statistical error (circle) and its "
+                r"total error including $\sigma_{\rm sys}(b)$ (square), against Newton, the Arm A anchor and the two registered exclusion edges as "
+                r"the outcome map prints them. Neither edge is reached on either footing; the label is the outcome map's, explained on page one.",
+        "fig6": r"Left: the registered separation bins of the report-only statistic $r_b$ (\texttt{sepbins\_dr4.json}) with their errors; nothing "
+                r"is fitted on them. Middle and right, \textbf{POST HOC, information only}: the template curves lane ARA5 computed for four laws, "
+                r"per footing (\texttt{closure\_2026\_12\_03/ARA5\_dr4\_shape\_test/ara5.json}); no registered weight.",
+        "fig7": r"The ladder shifts of $\hat\gamma$ per footing, from \texttt{sigma\_sys\_dr4.json} (each rung against that file's own base fit).",
+    }
+    w(r"\section{Figures}\label{sec:figs}")
+    w(r"Every plotted value is read by script from the file named in the caption and written to \texttt{figures/figN\_data.json} beside "
+      r"the figure; the audit recomputes each with its own code.\par")
+    for fp, dp in rows:
+        key = re.match(r"(fig\d+)_", os.path.basename(fp)).group(1)
+        w(r"\begin{figure}[!htbp]\centering", r"\includegraphics[width=\linewidth]{" + FIG_DIR + "/" + os.path.basename(fp) + "}",
+          r"\caption{" + caps[key] + r"}\label{fig:" + key + "}", r"\end{figure}")
+    F.figures = [dict(figure=FIG_DIR + "/" + os.path.basename(fp), data=FIG_DIR + "/" + os.path.basename(dp)) for fp, dp in rows]
+    F.figure_sources = src
 
 
 # ---------------------------------------------------------------- Lean
@@ -957,6 +1014,7 @@ PREAMBLE = r"""%% DR4RES1: the Gaia DR4 results note. GENERATED by DR4RES1_gener
 \usepackage{booktabs,array,longtable}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Gaia DR4 Scored as Registered: Wide Binaries and the Milky Way}}
 \setlist{nosep,leftmargin=1.3em}
@@ -1000,14 +1058,21 @@ def zenodo(F, creators, wb_present, partial):
             t("mw.add.steeper") + "</p><p>The note also carries the registered rows of the ledger, the departures of release day with the owner's "
             "words, the transport checks, the defect found in the curve script's scale-length fit on DR4, the correction to the registration's "
             "sentence on what the like-for-like test can read inside the sealed radial range, what is not yet known, and a Lean certificate of the arithmetic it "
-            "states. Files: the note (PDF) and an archive of the result files, lanes, decisions and kit, with the sha256 of every data product.</p>")
+            "states. Files: the note (PDF) and an archive of the result files, lanes, decisions and kit, with the sha256 of every data product.</p>" +
+            ("<p><b>Erratum to the previous version (early note with figures):</b> the frozen pipeline's proj-PARALLEL, proj-PERPENDICULAR and "
+             "[aniso] lines compare a position angle measured from celestial north with a bearing measured from Galactic north, so they do not "
+             "split the pairs by the projected angle to the Galactic centre; the projections figure of that version showed those lines as printed; "
+             "they carry no reading, and any earlier statement that the split's sign matched the pre-declared one is withdrawn. The main fit does "
+             "not use orientation and is unaffected.</p><p>A separate section, POST HOC, INFORMATION ONLY, reports lanes run after the registered "
+             "chain (the history of every past DR4 prediction, the shape across separation, the excess by mass, the direction-split null); they "
+             "carry no registered weight and change no label. Both earlier versions of this record stay in it.</p>" if wb_present else ""))
     rel = [{"identifier": t(f"reg.{k}.doi"), "relation": "references", "resource_type": "publication-workingpaper"}
            for k in ("rec11", "rec10", "oc12", "oc11", "oc10", "sbp12")]
     LP = "closure_2026_11_28/LFL1_like_for_like_milky_way/DR4OC1_v1_2.zenodo.json"
     base = json.load(open(os.path.join(ROOT, LP)))["metadata"]
     meta = dict(upload_type="publication", publication_type="workingpaper", language="eng",
                 title=("[PARTIAL BUILD, NOT FOR DEPOSIT] " if partial else "") + "Gaia DR4 Scored as Registered: Wide Binaries and the Milky Way Against Rows Fixed Before the Data",
-                version="2.0 (full results; version 1 is the early note of decision 2026-12-02j)", creators=creators, description=desc, keywords=base["keywords"], license=base["license"], related_identifiers=rel)
+                version="2.0 (full results)", creators=creators, description=desc, keywords=base["keywords"], license=base["license"], related_identifiers=rel)
     return {"metadata": meta, "built_from": {"creators_keywords_license": LP, "partial": partial}}
 
 
@@ -1036,7 +1101,8 @@ def main():
     json.dump(zenodo(F, creators, wb_present, partial), open(os.path.join(a.out_dir, "DR4RES1.zenodo.json"), "w"), indent=1, ensure_ascii=False)
     json.dump(dict(lane="DR4RES1", build_utc=a.build_utc, release_dir=a.release_dir, r_json=a.r_json, ledger_json=os.path.relpath(a.ledger_json, a.out_dir),
                    wide_binaries_present=wb_present, partial=partial, codepath_test=a.codepath_test,
-                   lean_theorems=[n for n, _, _ in lean], facts=list(F.d.values())),
+                   lean_theorems=[n for n, _, _ in lean], figures=getattr(F, "figures", []), figure_sources=getattr(F, "figure_sources", {}),
+                   facts=list(F.d.values())),
               open(os.path.join(a.out_dir, "DR4RES1_facts.json"), "w"), indent=1, ensure_ascii=False)
     print(f"GENERATOR: {len(F.d)} facts; {len(lean)} Lean theorems; wide-binary part {'included' if wb_present else 'WAITING'}; "
           f"{'PARTIAL' if partial else 'complete'}")

@@ -1,8 +1,13 @@
 DR4RES1 audit twins (scratch copies of the note; the kit's .tex is not touched)
-BITES T1 one number altered (fact mw.lfl1.canonical.vec.cF): audit exit 1; failing checks C3, C12; C3 must fail
+BITES T1 one number altered (fact mw.lfl1.canonical.vec.cF): audit exit 1; failing checks C3, C9, C12; C3 must fail
     - \src{mw.lfl1.canonical.vec.cF}: tex '7.73', source '7.72'
-BITES T2 PARTIAL mark removed (first page): audit exit 1; failing checks C10, C12; C10 must fail
-    - required files missing now: 15; first-page PARTIAL mark present: False
-BITES T3 forbidden sentence planted (end of the note): audit exit 1; failing checks C7, C12; C7 must fail
+BITES T2 PARTIAL mark planted on a FINAL build (first page): audit exit 1; failing checks C6, C9, C10, C12; C10 must fail
+    - required files missing now: 0; first-page PARTIAL mark present: True
+    - PARTIAL mark outside the first page or repeated
+BITES T3 forbidden sentence planted (end of the note): audit exit 1; failing checks C7, C9, C12, C16; C7 must fail
     - note: 'confirmed' (only 'not confirmed' is allowed): ...'no verdict word.\\par\nThe data confirmed the theor'
-MUTATE: 3 of 3 twins bite (all must)
+BITES T4 one plotted value altered (fig6 first bin r_b + 0.001) (scratch copy of figures/): audit exit 1; failing checks C9, C15; C15 must fail
+    - fig6: a plotted value differs from the recomputed value (data file vs sources)
+BITES T5 wording sentence planted (end of the note): audit exit 1; failing checks C7, C9, C12, C16; C16 must fail
+    - note: 'favour': ..."' own words; this note adds no verdict word.\\par these bins favour form b. \\end{document}"
+MUTATE: 5 of 5 twins bite (all must)
