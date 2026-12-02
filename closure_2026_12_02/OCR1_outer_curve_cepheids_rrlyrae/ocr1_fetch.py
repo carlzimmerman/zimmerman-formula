@@ -58,7 +58,13 @@ def main():
     try:
         if via_ari:
             import pyvo
-            svc = pyvo.dal.TAPService(ARI)
+            import requests
+
+            class _S(requests.Session):   # longer read timeout than pyvo's 10 s (ARI is slow on release day)
+                def request(self, *a, **k):
+                    k['timeout'] = max(k.get('timeout') or 0, 180)
+                    return super().request(*a, **k)
+            svc = pyvo.dal.TAPService(ARI, session=_S())
             job = svc.submit_job(q, maxrec=5000000, uploads={"ids": upl} if upl else None)
             job.run(); job.wait(phases=["COMPLETED", "ERROR", "ABORTED"], timeout=7200)
             if job.phase != "COMPLETED":

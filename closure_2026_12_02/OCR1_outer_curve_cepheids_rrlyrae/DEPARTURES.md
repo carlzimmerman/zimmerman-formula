@@ -23,4 +23,10 @@ not serve the DR3 variability tables, and ESA answered 429. The BHB path is rehe
 Cepheid and RR Lyrae DR3 rehearsals run only if ESA serves the DR3 queries in time; otherwise their code path stands
 on the twins (TW-DC, TW-H HR, MU-DC, MU-H) and this is stated beside each DR4 word.
 
+## D4 (2026-12-02, 16:10 EST, no DR4 row read yet): ARI mirror overloaded; longer timeout, slower retries
+
+From 14:32 to 16:04 EST every ARI request timed out (pyvo's 10 s read timeout) or returned 502 (proxy error); the
+first queue gave up on all three DR4 tables. ESA still answers 429. `ocr1_fetch.py` now gives ARI a 180 s read
+timeout; the queue retries each table up to 12 times, 10 minutes apart, one query at a time. Query text unchanged.
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
