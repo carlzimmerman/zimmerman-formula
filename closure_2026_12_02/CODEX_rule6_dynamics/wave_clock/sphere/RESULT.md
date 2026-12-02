@@ -100,4 +100,3 @@ python3 -B compare.py /tmp/formb-wave-sphere/higher
 ```
 
 The linked comparison records individual outputs, source hashes and software versions. The numerical windows, support choices and archive benchmark are explicit inputs to this isolated test. [Case definitions](sweep.py) · [Comparison and checks](comparison.json)
-

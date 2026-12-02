@@ -86,5 +86,3 @@ python3 -B compare.py
 ```
 
 [Sheet and wave integrators](solver.py) · [Initial conditions, controls and mass diagnostics](experiment.py) · [Independent comparison](compare.py) · [Planar sheet reference](sheet.json) · [Finest wave](e0005.json)
-
-
