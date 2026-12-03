@@ -17,3 +17,7 @@
   only in the TAP endpoint). Before the switch, a two-id test query on ARI (the base catalogue's first pair) printed
   both stars' amplitudes, 0.0552 and 0.1096, both below 0.15, so that pair passes I2. No other amplitude was seen before
   the fetch.
+- **D4 (2026-12-03, 04:45 UTC).** The ARI run answered calls 1-4, then call 5 drew 502 / 503 on 6 tries (03:30-04:42
+  UTC; `ipd_fetch_ari.log`); the script kept nothing. `twv1_ipd_fetch_ari.py` now stores each answered call under
+  `data/parts/` and skips stored calls on a re-run. Query text, ids, columns and call size are unchanged. No amplitude
+  was read from the discarded answers.

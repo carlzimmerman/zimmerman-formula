@@ -41,9 +41,14 @@ def main():
     for i in range(0, len(ids), CHUNK):
         q = ("SELECT source_id, ipd_gof_harmonic_amplitude, ipd_gof_harmonic_phase FROM gaiadr4.gaia_source "
              "WHERE source_id IN (" + ",".join(map(str, ids[i:i + CHUNK])) + ")")
+        part = HERE / "data" / "parts" / f"call_{i // CHUNK + 1:02d}.fits"
+        if part.exists():
+            from astropy.table import Table
+            parts.append(Table.read(str(part))); log(f"call {i // CHUNK + 1}: cached"); continue
         for attempt in range(1, 7):
             try:
                 t = S.run_sync(q).to_table(); parts.append(t)
+                part.parent.mkdir(parents=True, exist_ok=True); t.write(str(part))
                 log(f"call {i // CHUNK + 1}: {len(t)} rows"); break
             except Exception as e:
                 log(f"call {i // CHUNK + 1} attempt {attempt}: {type(e).__name__}: {str(e).splitlines()[0][:200]}")
