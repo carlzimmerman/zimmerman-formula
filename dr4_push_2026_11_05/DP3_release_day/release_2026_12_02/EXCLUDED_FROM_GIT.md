@@ -29,6 +29,6 @@ G11S_seed_mean/work/ (the 51 rebuilt rung and base catalogues per k; rebuildable
 
 Data model source URLs (read at G1): https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/ and https://gea.esac.esa.int/tap-server/tap/tables
 
-## Live files of the still-running archive cone fetch (G7)
+## Archive cone fetch (G7), finished 2026-12-03
 
-`G7_q1_fetch.out` and `manifest_q1_dr4_all.json`: live log and manifest of the archive cone fetch, still running; their final copies go with the full comparison (DR4BLK1 `w3_spotcheck.py --full`). Excluded from the archive until then.
+`G7_q1_fetch.out` (sha256 2d8b0ac089f0d0ebaaddffa44eeaca73b4164c0250fdd07173beb4b5020aef41): the fetch log, kept out of git because its retry tracebacks hold this machine's home path. Its final lines: 5,734,681 exact cone rows, 9,589 queries (796 truncated results discarded), 2,142 local-extract sources missing (DP10's ESA-added list). `manifest_q1_dr4_all.json` is committed with the full comparison (DR4BLK1 `w3_RESULT_FULL.md`: TRANSPORT IDENTICAL, origin 57603154dd).
