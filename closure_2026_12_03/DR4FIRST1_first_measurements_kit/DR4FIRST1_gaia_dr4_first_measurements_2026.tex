@@ -1,0 +1,530 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \raggedright
+\newcommand{\q}[1]{``#1''}
+\newcommand{\meta}[1]{{\small #1}}
+\title{Gaia DR4: first measurements, registered and post hoc}
+\author{Carl P.\ Zimmerman\\ \small Briar Creek Tech}
+\date{3 December 2026 \quad (note DR4FIRST1)}
+\begin{document}
+\maketitle
+%%BEGIN PAGEONE
+\noindent\textbf{AI-assisted research programme; not peer reviewed. This note records measurements the project made from Gaia DR4 (released by ESA on 2 December 2026) that no deposited record of the project states. It computes nothing new: each section copies the lane's own words and numbers verbatim (in quotation marks) from its committed result file, with the file's sha256 and the commits that hold it. Nothing here is adopted. $\kappa = 1/2$ and 5.41 are FITTED. The canonical and alt footings are never pooled. No sentence here says that data confirm, support, rule out or close anything; the words in capitals are the lanes' own frozen words.}
+
+\medskip\noindent\textbf{Two parts.} Part I holds the lanes whose criteria were committed before the lane read its DR4 data. Part II holds lanes run after the data had been seen (post hoc) or as information only; they carry no registered weight and change no registered word. A lane whose validation twins failed reports NO WORD, and its numbers are numbers only. Where a section says form B or the halo predicted in advance, it names the comparison the lane froze; the note itself takes no side.
+
+\medskip\noindent\textbf{Dates.} Each section gives the date its result file was added to the public repository (origin/main), from git. A provisional web scan dated 2026-12-03 (lane DR4LIT2, file closure\_2026\_12\_03/DR4LIT2\_post\_release\_scan/SCAN.md) opens \q{PROVISIONAL web scan, information only; no number here has been checked against a primary data file.} and reports \q{Result: none found.} for Gaia DR4 results on wide binaries, low-acceleration gravity tests and the Milky Way rotation curve. It did not search the other topics of this note (the quasar glide, the vertical force, the multiple-star tables). Nothing more is claimed about who computed what when.
+
+\medskip\noindent\textbf{Already deposited, not repeated here.} The registered 250 pc wide-binary result, the registered R statistic and the registered Milky Way curve are in the results record (doi:10.5281/zenodo.24763220); the registered 250--500 pc shell replication (DR4CS1) and fourteen follow-up lanes are in the excess-anatomy note (doi:10.5281/zenodo.24798824). The inventory in the archive (INVENTORY.md) gives the proof for every lane.
+
+\medskip\noindent\textbf{Sections.}\\
+\noindent Part I: QAC1 (The Sun's acceleration from the DR4 quasar glide, \meta{result added 42c023a3c1 2026-12-02}); KZD1 (The vertical force K\_z from a self-built DR4 Jeans analysis, \meta{result added 7402e3ec54 2026-12-02}); OCR1 (The outer rotation curve and halo slope from DR4 Cepheids and RR Lyrae, \meta{result added 7b61219860 2026-12-02}); BMS1 (The DR4 binary mass scale and the nss\_multiplicity veto, \meta{result added c59caa83c0 2026-12-02}); RPC1 (The Newtonian control on DR4 resolved close pairs, \meta{result added dd8b86a7fc 2026-12-02}).\\
+\noindent Part II: DR4UG1 (One combined gamma from all DR4 pairs, with an empirical error, \meta{result added f0ddbace87 2026-12-03}); DR4ML1 (A mass scale by mass class, self-calibrated on close pairs, \meta{result added 52f3b58168 2026-12-03}); WMC1 (DR4's own mass calibration against the low-mass wide-binary excess, \meta{result added 1244d0a30d 2026-12-03}); DR4UX2 (The far pool (30-100 kAU) with the chance-alignment cut, \meta{result added 3b908b73d8 2026-12-03}); DR4SC1 (Why gamma-hat scatters between sub-samples, \meta{result added 400a70fe50 2026-12-03}); DR4NF1 (The DR4CS1 shell's near and far halves, \meta{result added 4ffe6c2f7e 2026-12-03}); DR4AN2 (A frame-consistent direction split on both DR4 samples, \meta{result added b3a7449b61 2026-12-03}); DR4EST1 (The anatomy of the two estimators, gamma-hat and r\_b, \meta{result added 49a981c022 2026-12-03}); DR4RV1 (Does the radial-velocity check see the offset?, \meta{result added 418e86a96d 2026-12-03}); DR4KN1 (Does the excess scale with acceleration or with orbital speed squared?, \meta{result added 1c7e074837 2026-12-03}); DR4VAR1 (The registration's reported sample variants on Gaia DR4, \meta{result added eda4a15d68 2026-12-03}); TWV1 (Hidden-triple veto variants from the 19 DR4 multiple-star tables, \meta{result added f7dc9cc9ee 2026-12-02}).\\
+%%END PAGEONE
+\section*{Part I. Criteria frozen before the lane's DR4 data were read}
+%%BEGIN LANE QAC1 PART I FILE closure_2026_12_02/QAC1_quasar_solar_acceleration/RESULT.md
+\subsection*{QAC1: The Sun's acceleration from the DR4 quasar glide}
+\noindent\textbf{Status (the lane's words).} \q{Criteria FROZEN\_CRITERIA.md (local 1ab246e289 / origin 806832e7eb) and amendment A1 (local 81e3c362a6 / origin 6d3f3cc51e) were committed before any data.}\\
+\textbf{What was measured.} The acceleration of the Sun read from the glide (the apparent common proper motion) of quasars in Gaia DR4, and its radial component g\_R.\\
+\textbf{Sample.} \q{From 2,150,487 sources, 2,150,225 of them kept after clipping.}\\
+\textbf{Method.} A glide vector was fitted to the quasar proper motions by the lane's frozen code, after a rehearsal on DR3, and converted to the radial acceleration g\_R. The value was compared with the bands that form B and the halo predicted in advance give for g\_R, as a distance d in units of the total error.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{g\_R = 2.668 +- 0.120e-10 m/s\textasciicircum{}2}
+\item \q{The error is the total: stat 0.049, l\_max 0.024, magnitude 0, 4 \% floor 0.107.}
+\item \q{A = 5.82 +- 0.11 microarcsec/yr toward (ra, dec) = (267.1, -33.8) deg, (l, b) = (356.1, -3.0).}
+\item \q{\textbar{} Form B canonical \textbar{} 1.889-2.199 \textbar{} 3.92 \textbar{} EXCLUDED \textbar{}}
+\item \q{\textbar{} Form B alt \textbar{} 1.982-2.299 \textbar{} 3.08 \textbar{} EXCLUDED \textbar{}}
+\item \q{\textbar{} LCDM \textbar{} 2.087-2.519 \textbar{} 1.25 \textbar{} CONSISTENT \textbar{}}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{Form B is EXCLUDED and LCDM's predicted halo is CONSISTENT, on both footings and at all four R0. The like-for-like word is PREDICTED HALO PREFERRED on both footings.}
+\item \q{The secondary A1 label (central baryons, s = 1) reads LEVEL on both footings}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{The glide sits 20-28 \% above every direct V\_c(R0)\textasciicircum{}2 / R0.}
+\item \q{Read against the direct V\_c, both forms are CONSISTENT and the comparison is LEVEL on both footings. The exclusion does not survive that reading.}
+\item \q{Still, the alt-footing exclusion is not robust to a plane cut the criteria did not freeze.}
+\item \q{The model floor dominates the error.}
+\item \q{The DR3 rehearsal is not a result.}
+\item \q{Like for like is not symmetric. L has four masses to choose from and form B none.}
+\item \q{If it does, the certificate covers each d against 2 and 3.}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_02/QAC1\_quasar\_solar\_acceleration/RESULT.md, sha256 80437bb1c2ce93ca2d53951e80b98e226e604c5078bdfe023051838f3aeacb67. Criteria closure\_2026\_12\_02/QAC1\_quasar\_solar\_acceleration/FROZEN\_CRITERIA.md added in 806832e7eb 2026-12-02; result added in 42c023a3c1 2026-12-02, last changed in d0c6e2e6b4 2026-12-02 (origin/main commit, commit date).}
+%%END LANE QAC1
+%%BEGIN LANE KZD1 PART I FILE closure_2026_12_02/KZD1_vertical_force_self_built/RESULT.md
+\subsection*{KZD1: The vertical force K\_z from a self-built DR4 Jeans analysis}
+\noindent\textbf{Status (the lane's words).} \q{KZD1 lane labels, self-built, not registered labels of MW11-MW13 (decision 2026-11-25 line 16; 2026-12-02g). Self-built only; not independent of the theory's author.}\\
+\textbf{What was measured.} The vertical gravitational force K\_z near the Sun from a Jeans analysis of red giants with Gaia DR4 astrometry and radial velocities, built by the project itself.\\
+\textbf{Sample.} \q{48 async jobs to ESA (logged in, D5; one at a time), 825,362 rows, no duplicates} \q{Tracers: 518,301 luminous red giants in the complete volume, 507,633 with valid single-star RVs.}\\
+\textbf{Method.} A vertical Jeans model was fitted to the giants and K\_z read at heights 1.1 and 2.0 kpc, with the surface densities and the headline ratio H between those heights. Predictions for form B and for the halo predicted in advance were frozen from the record's code before the data, and twin mocks tested recovery.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} K\_z(R0, 1.1) (MW11) \textbar{} 72.0 +- 1.6 stat +- 14.1 total \textbar{}}
+\item \q{\textbar{} Sigma\_true(\textless{}1.1) (MW13) \textbar{} 70.3 +- 14.5 \textbar{}}
+\item \q{\textbar{} headline H \textbar{} 1.362 +- 0.046 stat +- 0.382 total \textbar{} RM-v 1.202-1.216; RM-phi 1.172-1.187; PD 1.116-1.123 \textbar{} 1.221-1.237 \textbar{}}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{Verdict: NO VERDICT for form B and LEVEL against LCDM's halo predicted in advance, on every row and both footings.}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{The parallax-bias term dominates.}
+\item \q{H = 1.36 sits about 2.8 stat sigma above the halo band and 3.2 above RM-v's, i.e. K\_z grows with height faster than every model; the parallax-bias shift (0.18) and the estimator shift (0.27) are each larger than that gap, so it is not a finding.}
+\item \q{T2 (tilted) fails as frozen by a hair (median \textbar{}bias\textbar{} 3.06 \% vs 3 \%; both R0 cells pass), so D6 scores only the nine cells both twins recover}
+\item \q{The D6 cells were chosen from the twins; a twin pass on them is by construction.}
+\item \q{there is no DR3 rehearsal.}
+\item \q{The Oort limit rho\_tot(R0, 0) is not measured (no slice below \textbar{}z\textbar{} = 0.2).}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_02/KZD1\_vertical\_force\_self\_built/RESULT.md, sha256 5d64e3b5c209c1f1571492db841a759fb428822b629a5fcadea7b677b8760841. Criteria closure\_2026\_12\_02/KZD1\_vertical\_force\_self\_built/FROZEN\_CRITERIA.md added in e348fa3fb8 2026-12-02; result added in 7402e3ec54 2026-12-02, last changed in 64e6181bfd 2026-12-02 (origin/main commit, commit date).}
+%%END LANE KZD1
+%%BEGIN LANE OCR1 PART I FILE closure_2026_12_02/OCR1_outer_curve_cepheids_rrlyrae/RESULT.md
+\subsection*{OCR1: The outer rotation curve and halo slope from DR4 Cepheids and RR Lyrae}
+\noindent\textbf{Status (the lane's words).} \q{Status: INFORMATION; fills no registered row.}\\
+\textbf{What was measured.} The slope s of the outer Milky Way rotation curve from Gaia DR4 RR Lyrae stars, and the disc rotation curve from Cepheids.\\
+\textbf{Sample.} \q{ocr1\_cep\_dr4.csv 14,822 DCEP, ocr1\_rrl\_dr4.csv 63,666 RRab} \q{7,579 RRab.}\\
+\textbf{Method.} Distances and proper motions of RR Lyrae stars give circular speeds and a power-law slope s over 20-80 kpc, with the bias correction of amendment A2; s is compared with the frozen bands for form B and for the halo predicted in advance as distances d\_B and d\_L. Cepheids give the disc curve, gated by a parallax check (gate D1).\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{RR Lyrae halo slope over 20-80 kpc, A2 bias-corrected: s = +0.090 +- 0.063 (raw +0.101).}
+\item \q{\textbar{} canonical \textbar{} -0.0904 .. -0.0866 \textbar{} -0.1865 .. -0.1151 \textbar{} 2.82 \textbar{} 3.27 \textbar{} LEVEL (FRAGILE) \textbar{}}
+\item \q{\textbar{} alt \textbar{} -0.0840 .. -0.0806 \textbar{} -0.1865 .. -0.1151 \textbar{} 2.72 \textbar{} 3.27 \textbar{} LEVEL (FRAGILE) \textbar{}}
+\item \q{V30 / V40 / V50 / V60 = 165.7 / 170.6 / 174.5 / 177.7 km/s}
+\item \q{Vc(R0) 240.2 +- 7.2: LFL1 LEVEL, MWB1 NOT DIAGNOSTIC (both footings).}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{Headline H1 (A1 + A2): LEVEL (FRAGILE), both footings}
+\item \q{Cepheid disc curve: NO VERDICT (DISTANCE SCALE), as frozen}
+\item \q{but by A1's rule (needs d\_B \textless{}= 2 and d\_L \textgreater{}= 3) that is LEVEL}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{four of six section-7 brackets change the word (density-profile brackets give s from -0.004 to +0.239)}
+\item \q{Gate D1 for RR Lyrae is NOT EVALUABLE (2 stars with parallax/error \textgreater{} 10), which the rule does not count as a fail. Not a win.}
+\item \q{The two halo tracers disagree.}
+\item \q{gives s = -0.157 +- 0.053 (A2-corrected)}
+\item \q{HR minus HB = 0.25, 3.0 sigma.}
+\item \q{The halo slope is route-dependent at this precision; neither route's word should be read alone.}
+\item \q{Gate D1 FAILS on DR4: median parallax x d = 0.785 (0.870 with +0.02 mas), 991 stars.}
+\item \q{the DR4 parallaxes sit 0.044 mas below DR3's}
+\item \q{BHB stays PENDING.}
+\item \q{the twins showed HR V30 reading about 1.5 \% low.}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_02/OCR1\_outer\_curve\_cepheids\_rrlyrae/RESULT.md, sha256 ffd9f16aed3838796592f621e650ca0bb304115578633e6b9b2dadf650b88574. Criteria closure\_2026\_12\_02/OCR1\_outer\_curve\_cepheids\_rrlyrae/FROZEN\_CRITERIA.md added in cafcfdd53f 2026-12-02; result added in 7b61219860 2026-12-02, last changed in d9fdde96fb 2026-12-03 (origin/main commit, commit date).}
+%%END LANE OCR1
+%%BEGIN LANE BMS1 PART I FILE closure_2026_12_02/BMS1_binary_mass_scale_and_veto/RESULT.md
+\subsection*{BMS1: The DR4 binary mass scale and the nss\_multiplicity veto}
+\noindent\textbf{Status (the lane's words).} \q{Information only. Run by the frozen rules in FROZEN\_CRITERIA.md (commit b8bda04099) and ADDENDUM\_1\_HEADLINE.md (8f97008500), both committed before any BMS1 DR4 data.}\\
+\textbf{What was measured.} Part A: the masses the wide-binary chain assigns from magnitude, against DR4 dynamical masses of double-lined spectroscopic binaries. Part B: the change in gamma-hat when pairs with a star in DR4's nss\_multiplicity table are removed.\\
+\textbf{Sample.} \q{Sample: gaiadr4.nss\_masses query A1 returned 39,367 rows} \q{bp\_rp window: 346 systems, 583 component points} \q{Catalogue: the registered DR4 primary catalogue, 7,416 pairs.}\\
+\textbf{Method.} Part A compares each component's DR4 dynamical mass with the chain's mass per M\_G bin as a ratio r and propagates r into gamma-hat with the frozen pipeline. Part B refits the registered catalogue without the flagged pairs on both footings.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{DR4 dynamical (SB2) masses sit 4 \% below the chain's mass relation on the sample: r = 0.958 +- 0.010, proxy-weighted.}
+\item \q{Propagated to gamma-hat, the central shift is +0.0003 +- 0.0122 (canonical) and +0.0016 +- 0.0134 (alt).}
+\item \q{removing the 222 of 7,416 DR4 pairs that have a star in nss\_multiplicity}
+\item \q{\textbar{} footing \textbar{} registered (sigma\_fit) \textbar{} veto (N 7,194) \textbar{} shift \textbar{} word \textbar{}}
+\item \q{\textbar{} canonical \textbar{} 1.1375 +- 0.0475 \textbar{} 1.1375 \textbar{} -0.00 sigma\_fit \textbar{} No contamination signal from this veto \textbar{}}
+\item \q{\textbar{} alt \textbar{} 1.1575 +- 0.0487 \textbar{} 1.1525 \textbar{} -0.10 sigma\_fit \textbar{} No contamination signal from this veto \textbar{}}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{The mass calibration does not move the registered gamma-hat.}
+\item \q{VET1's word: "No contamination signal from this veto".}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{Twins: both FAIL under their strict rules, reported and not tuned.}
+\item \q{Strict FAIL. Every bin recovers the planted value within 0.005 in ln r, but three bins land at \textbar{}z\textbar{} = 2.23, 2.24 and 2.69 against a 2 sigma rule.}
+\item \q{Strict FAIL, for lack of power, not for the veto's logic.}
+\item \q{The evaluable bins cover 56 \% of the sample's weight.}
+\item \q{The faint bins hold most of the wide-binary proxy's stars, and DR4's SB2 masses barely reach them. This is the main limit of the route.}
+\item \q{Not run. ESA returned HTTP 500 on all 20 tries of the gaiadr3.binary\_masses query (D6).}
+\item \q{Feeding it into the fit needs an owner decision.}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_02/BMS1\_binary\_mass\_scale\_and\_veto/RESULT.md, sha256 7aad71f90fff1e485404f3e9dda43b09ba80c3d52971c0ee8a84dbc941b58b27. Criteria closure\_2026\_12\_02/BMS1\_binary\_mass\_scale\_and\_veto/FROZEN\_CRITERIA.md added in b8bda04099 2026-12-02; result added in c59caa83c0 2026-12-02, last changed in c59caa83c0 2026-12-02 (origin/main commit, commit date).}
+%%END LANE BMS1
+%%BEGIN LANE RPC1 PART I FILE closure_2026_12_02/RPC1_resolved_pair_newtonian_control/RESULT.md
+\subsection*{RPC1: The Newtonian control on DR4 resolved close pairs}
+\noindent\textbf{Status (the lane's words).} \q{Blind. This lane read no gamma-hat or fit line from the release-day session.}\\
+\textbf{What was measured.} The absolute velocity scale of the registered wide-binary method, tested on resolved close pairs from DR4's nss\_resolved\_pair table, where internal gravity is far above a0.\\
+\textbf{Sample.} \q{The 3,327 DR4 nss\_resolved\_pair close pairs used here have internal gravity far above a0.} \q{44,460 rows}\\
+\textbf{Method.} The registered v-tilde, mass rule and Kepler model were applied to the close pairs and the velocity scale gamma read under two eccentricity models, thermal and flat. The primary rule asks the data to lie between the two inside the registered window; the secondary reads a mixture point estimate.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{thermal default: gamma\_th = 1.070 +- 0.013}
+\item \q{flat bracket: gamma\_fl = 0.955 +- 0.012}
+\item \q{gamma\_mix = 1.058 +- 0.019, with thermal share w = 0.91 +- 0.14.}
+\item \q{the registered window of 0.95 to 1.05}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{Verdict (PRIMARY, as frozen in c8b246663e): PASS.}
+\item \q{Secondary (point estimate): UNDECIDED.}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{It tests the method, not the law.}
+\item \q{It does NOT validate the main sample's contamination handling at 2-30 kAU.}
+\item \q{The point estimate sits just above the 1.05 edge and about 3 sigma above 1. It is not more than 2 sigma outside the window, so by the frozen rule it is UNDECIDED, not FAIL HIGH.}
+\item \q{V7: including the Diverse solutions, which are poorer fits, moves the point estimate to 1.119.}
+\item \q{Twin T1 re-run at N = 3,327: PASSES.}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_02/RPC1\_resolved\_pair\_newtonian\_control/RESULT.md, sha256 cf70d5c37db8c21d1a291289e32bc1605d82749ee704d43cd6e8ba2bf7812cae. Criteria closure\_2026\_12\_02/RPC1\_resolved\_pair\_newtonian\_control/FROZEN\_CRITERIA.md added in 2cb1f1844c 2026-12-02; result added in dd8b86a7fc 2026-12-02, last changed in dd8b86a7fc 2026-12-02 (origin/main commit, commit date). Its result file is already a member of the archive of the excess-anatomy record (doi:10.5281/zenodo.24798824) at this sha256, but that note's text does not state it.}
+%%END LANE RPC1
+\section*{Part II. Post hoc or information only}
+%%BEGIN LANE DR4UG1 PART II FILE closure_2026_12_03/DR4UG1_combined_gamma_empirical_error/RESULT.md
+\subsection*{DR4UG1: One combined gamma from all DR4 pairs, with an empirical error}
+\noindent\textbf{Status (the lane's words).} \q{Headline (POST HOC, information only; never a registered result).}\\
+\textbf{What was measured.} One combined excess of gamma-hat over Newton (Delta) from all DR4 wide-binary pairs of both samples, with an error that includes the extra scatter found between sub-samples.\\
+\textbf{Sample.} \q{all 20,527 pairs}\\
+\textbf{Method.} The pairs were split into 8 equal-count Galactic sky regions, each fitted against its own conditioned Newton reference, and combined by random effects with the largest extra scatter found in any family of splits added to every region.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} canonical \textbar{} +0.109 +- 0.047 \textbar{} 1.109 \textbar{} +2.32 sigma \textbar{} +0.77 sigma (0.0725) \textbar{} -0.66 sigma (0.140) \textbar{} -1.13 sigma (0.161-0.181) \textbar{} UNDECIDED \textbar{}}
+\item \q{\textbar{} alt \textbar{} +0.102 +- 0.037 \textbar{} 1.102 \textbar{} +2.75 sigma \textbar{} +0.33 sigma (0.0900) \textbar{} -1.52 sigma (0.159) \textbar{} -2.40 sigma (0.192-0.227) \textbar{} UNDECIDED \textbar{}}
+\item \q{\textbar{} (iii) one fit on the union (statistical) \textbar{} +0.092 +- 0.024 (gamma-hat 1.0750, ref 0.9834) \textbar{} +0.095 +- 0.024 (1.0800, ref 0.9847) \textbar{}}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{ABOVE NEWTON needed at least 3 sigma. CONSISTENT WITH NEWTON needed less than 2 sigma from Newton and at least 2 sigma below the registered 250 pc value. Neither is reached on either footing.}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{FAIL alt: 10.9 \% against the frozen \textless{}= 10 \%, by one realisation in 64.}
+\item \q{POST HOC. The distance scatter was known before freezing, and it sets the canonical error.}
+\item \q{So Delta measures "above companion-free Newton mocks", not "above Newton plus a realistic contaminant population".}
+\item \q{Part of the excess above Newton may come from that population rather than from gravity. This lane cannot separate the two.}
+\item \q{The terciles are not independent across families (each family re-partitions the same pairs).}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_03/DR4UG1\_combined\_gamma\_empirical\_error/RESULT.md, sha256 959577c6fef1cc5c8164a1891848a6d877a9614d97a58280d11592e067ec5af3. Criteria closure\_2026\_12\_03/DR4UG1\_combined\_gamma\_empirical\_error/FROZEN\_CRITERIA.md added in 6f816a95f5 2026-12-03; result added in f0ddbace87 2026-12-03, last changed in f0ddbace87 2026-12-03 (origin/main commit, commit date).}
+%%END LANE DR4UG1
+%%BEGIN LANE DR4ML1 PART II FILE closure_2026_12_03/DR4ML1_mass_scale_self_calibration/RESULT.md
+\subsection*{DR4ML1: A mass scale by mass class, self-calibrated on close pairs}
+\noindent\textbf{Status (the lane's words).} \q{POST HOC, information only. No registered word changes: the 250 pc labels and DR4CS1 stay UNDECIDED on both footings, and the frozen pipeline's mass relation stays the registered one.}\\
+\textbf{What was measured.} A mass factor f per mass class that brings the close pairs to the conditioned Newton skies, the excess of the wider pairs before and after that calibration, and the velocity rise from close to wide separations inside each mass class.\\
+\textbf{Sample.} \q{\#\# Before and after the calibration (2-30 kAU pairs; Delta = gamma-hat minus the 64 Newton skies' mean)}\\
+\textbf{Method.} For each mass class f was fitted on the 0.3-2 kAU pairs against 64 conditioned Newton skies per sample and applied to the 2-30 kAU pairs; the excess is compared before and after. The within-class rise rho\_c compares wide and close pairs of the same class, so a mass factor uniform within a class does not change it.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} U + V \textbar{} \textbar{} \textbar{} \textbar{} \textbar{} \textbar{} \textbar{} +0.040 +- 0.007 (5.3 sigma) \textbar{}}
+\item \q{+0.021 +- 0.011 within 250 pc, +0.055 +- 0.010 in the shell}
+\item \q{+0.055 +- 0.010 (5.5 sigma)}
+\item \q{\textbar{} canonical \textbar{} U (250 pc) \textbar{} +0.091 +- 0.036 -\textgreater{} +0.091 +- 0.039 \textbar{} +0.120 +- 0.018 -\textgreater{} +0.054 +- 0.021 \textbar{} +2.34 / +0.48 / -1.18 sigma \textbar{}}
+\item \q{\textbar{} canonical \textbar{} V (shell) \textbar{} +0.089 +- 0.029 -\textgreater{} +0.092 +- 0.029 \textbar{} +0.223 +- 0.014 -\textgreater{} +0.127 +- 0.020 \textbar{} +3.14 / +0.67 / -1.54 sigma \textbar{}}
+\item \q{\textbar{} alt \textbar{} U \textbar{} +0.104 +- 0.039 -\textgreater{} +0.098 +- 0.041 \textbar{} +0.128 +- 0.018 -\textgreater{} +0.052 +- 0.022 \textbar{} +2.39 / +0.20 / -1.45 sigma \textbar{}}
+\item \q{\textbar{} alt \textbar{} V \textbar{} +0.104 +- 0.028 -\textgreater{} +0.080 +- 0.027 \textbar{} +0.235 +- 0.015 -\textgreater{} +0.124 +- 0.018 \textbar{} +2.99 / -0.37 / -2.89 sigma \textbar{}}
+\item \q{\textbar{} weighted mean; chi2 / 5 (p) \textbar{} 1.078; 28.6 (3e-5) \textbar{} 1.036; 8.9 (0.11) \textbar{} 1.114; 17.6 (0.004) \textbar{} 1.052; 1.3 (0.93) \textbar{}}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} canonical \textbar{} NO WORD (twin TW-D failed); the frozen rule reads MASS SCALE DEPENDS ON MASS \textbar{} BOOST SURVIVES THE MASS CALIBRATION \textbar{}}
+\item \q{\textbar{} alt \textbar{} NO WORD (twin TW-D failed); the frozen rule reads MASS SCALE DEPENDS ON MASS \textbar{} BOOST SURVIVES THE MASS CALIBRATION \textbar{}}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{A planted companion population also reads BOOST SURVIVES in 20 of 20 sky pairs, so this word says the excess is not a mass-relation error; it does not say what the excess is.}
+\item \q{\textbar{} TW-D C3 x 1.15 \textbar{} caught U 85 \%, V 40 \% \textbar{} FAIL (D-ML1-01) \textbar{}}
+\item \q{The within-class rise is driven by V. U alone gives +0.021 +- 0.011 (2.0 sigma), and its clean third gives +0.005 +- 0.020.}
+\item \q{f is a velocity-matched factor. It absorbs anything that speeds up close pairs (companions, noise underestimates), not only mass errors.}
+\item \q{U and V lack cut 12 and the vtilde-error cut.}
+\item \q{PROVISIONAL (from memory, not checked): low-mass photometric relations are the least certain.}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_03/DR4ML1\_mass\_scale\_self\_calibration/RESULT.md, sha256 ae5411219f5235efedf7ef7747ec6edf7f24d4037a0b5503db50e43249634a89. Criteria closure\_2026\_12\_03/DR4ML1\_mass\_scale\_self\_calibration/FROZEN\_CRITERIA.md added in ea0d505469 2026-12-03; result added in 52f3b58168 2026-12-03, last changed in 52f3b58168 2026-12-03 (origin/main commit, commit date).}
+%%END LANE DR4ML1
+%%BEGIN LANE WMC1 PART II FILE closure_2026_12_03/WMC1_wide_binary_mass_calibration/RESULT.md
+\subsection*{WMC1: DR4's own mass calibration against the low-mass wide-binary excess}
+\noindent\textbf{Status (the lane's words).} \q{POST HOC, information only. Run by FROZEN\_CRITERIA.md (commit 68bcc13d89, committed alone before any WMC1 number).}\\
+\textbf{What was measured.} Whether DR4's own dynamical-mass offset (BMS1's ratio r per magnitude bin) accounts for the larger excess of the low-mass half of the registered pairs at fixed separation.\\
+\textbf{Sample.} \q{\#\# Numbers (real data, 7,416 pairs)}\\
+\textbf{Method.} Each star's mass was rescaled by BMS1's primary r(M\_G), and the difference D between the low-mass and high-mass halves at fixed separation was recomputed before and after. Twins planted a known mass error (T1) and used correct masses (T2).\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} K1: D\_before (low minus high mass half, fixed s) \textbar{} +0.0611 +- 0.0183, 7 of 7 bins (AST1 +0.061): PASS \textbar{}}
+\item \q{\textbar{} D\_after, BMS1 primary r(M\_G) per star \textbar{} -0.0022 +- 0.0210 (boot 0.0184, calibration 0.0102) \textbar{}}
+\item \q{\textbar{} reduction R \textbar{} +0.0633 +- 0.0102 (6.2 sigma) \textbar{}}
+\item \q{\textbar{} V3: overall weighted mean r\_b, all pairs \textbar{} +0.0452 +- 0.0094 -\textgreater{} +0.0458 +- 0.0093 (unchanged) \textbar{}}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{NO WORD. Both twins miss their frozen pass marks: T1 (planted error) reads EXPLAINED in 7 of 10 seeds (needs 8), T2 (null) keeps \textbar{}D\_after\textbar{} \textless{} 2 sigma in 3 of 10 (needs 8). The rule alone, on the real data, gives EXPLAINED; that word does not stand.}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{T2 was badly framed in the criteria.}
+\item \q{The main limit: extrapolation. In 61.5 \% of the pairs the fainter star has M\_G \textgreater{} 9, beyond BMS1's last evaluable bin (8-9, 14 points, ln r = +0.090 +- 0.024).}
+\item \q{\textbar{} V2: BMS1 system-light r(M\_G) \textbar{} D\_after +0.0402 +- 0.0196 (one third removed) \textbar{}}
+\item \q{It explains the excess's mass dependence, not its level.}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_03/WMC1\_wide\_binary\_mass\_calibration/RESULT.md, sha256 059fb317d167d62e0d7931901f944190850bdaf6dc975149462e81545738e053. Criteria closure\_2026\_12\_03/WMC1\_wide\_binary\_mass\_calibration/FROZEN\_CRITERIA.md added in 2fc45e0a74 2026-12-03; result added in 1244d0a30d 2026-12-03, last changed in 1244d0a30d 2026-12-03 (origin/main commit, commit date).}
+%%END LANE WMC1
+%%BEGIN LANE DR4UX2 PART II FILE closure_2026_12_03/DR4UX2_far_pool_30_100_kau/RESULT.md
+\subsection*{DR4UX2: The far pool (30-100 kAU) with the chance-alignment cut}
+\noindent\textbf{Status (the lane's words).} \q{POST HOC. Information only. No weight for any registered label in either direction.}\\
+\textbf{What was measured.} The wide-binary velocity excess r\_b in the far pool (30-100 kAU) after the chance-alignment cut, in the 250-500 pc shell V and the 250 pc sample U.\\
+\textbf{Sample.} \q{Sample V is now 27,128 pairs} \q{\textbar{} far 30-100 \textbar{} 1,114 \textbar{} 824 \textbar{} 290 \textbar{} 2.59 \textbar{}}\\
+\textbf{Method.} Chance pairs were removed with the R\_chance cut (R \textless{} 0.01) by DR4UX1's route. In each far bin r\_b was compared with the mean of 64 conditioned Newton + noise + perspective skies, and growth templates were fitted over 2-100 kAU with a free flat offset per sample.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} far pool \textbar{} 824 \textbar{} +0.109 +- 0.026 \textbar{} 216 \textbar{} -0.026 +- 0.060 \textbar{} +0.088 +- 0.024 (chi2 4.22, p 0.04; z +2.05) \textbar{}}
+\item \q{\textbar{} mid pool 2-30 \textbar{} 15,360 \textbar{} +0.106 +- 0.007 \textbar{} 8,409 \textbar{} +0.053 +- 0.009 \textbar{} +0.084 +- 0.005 (z +4.78) \textbar{}}
+\item \q{The combined far pool sits 3.7 sigma above Newton.}
+\item \q{\textbar{} TP6 canonical / alt \textbar{} 11.9 / 13.9; 0.72 +- 0.33 / 0.57 +- 0.27 \textbar{} 10.9 / 11.9; 0.69 +- 0.50 / 0.55 +- 0.40 \textbar{} 22.8 (p 0.30) / 25.7 (p 0.17); 0.71 +- 0.28 / 0.56 +- 0.22 \textbar{}}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} canonical \textbar{} NO WORD (twin TWM failed); the rule alone gives FAR EXCESS PRESENT \textbar{} NO WORD (twin TWV2 failed); the rule alone gives GROWTH LIKE A LAW \textbar{}}
+\item \q{\textbar{} alt \textbar{} NO WORD (twin TWM failed); the rule alone gives FAR EXCESS PRESENT \textbar{} NO WORD (twin TWV2 failed); the rule alone gives GROWTH LIKE A LAW \textbar{}}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{TWV2 (0.30 km/s per axis on every pair, the case that broke DR4SX1's far rule) read GROWTH LIKE ADDED VELOCITY in 9 of 20 (12 needed)}
+\item \q{TWM (a 5 sqrt(C\_bb) raise of V's 40-50 kAU bin) was caught (N fit p \textless{} 0.01) in 11 of 20 (18 needed).}
+\item \q{The mocks do not model the R\_chance selection.}
+\item \q{The two samples' far pools differ by 2.05 sigma and their mid pools by 4.8 sigma.}
+\item \q{Cuts 12 (NSS) and 15 (vtilde error) are not applied in either sample, and cut 13 is the extract fallback.}
+\item \q{Statistical errors only. This lane is post hoc on results already seen (disclosure in the criteria, section 0).}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_03/DR4UX2\_far\_pool\_30\_100\_kau/RESULT.md, sha256 dfaf3eb6a3ec266f7d8a724c0f1325c910a05785d6e181c9b42be64b8e19cc44. Criteria closure\_2026\_12\_03/DR4UX2\_far\_pool\_30\_100\_kau/FROZEN\_CRITERIA.md added in 141146f4a4 2026-12-03; result added in 3b908b73d8 2026-12-03, last changed in 3b908b73d8 2026-12-03 (origin/main commit, commit date).}
+%%END LANE DR4UX2
+%%BEGIN LANE DR4SC1 PART II FILE closure_2026_12_03/DR4SC1_between_sample_scatter/RESULT.md
+\subsection*{DR4SC1: Why gamma-hat scatters between sub-samples}
+\noindent\textbf{Status (the lane's words).} \q{POST HOC, information only. No registered word changes: the 250 pc labels and DR4CS1 stay UNDECIDED on both footings.}\\
+\textbf{What was measured.} The share of the extra scatter of gamma-hat between distance slices (D) and magnitude thirds (G) that each candidate explanation removes.\\
+\textbf{Sample.} \q{\textbar{} U 20,527 \textbar{}} \q{These match DR4UG1 (0.107 / 0.102, 0.068 / 0.073). K0 PASS: the data fits equal DR4UG1's exactly.}\\
+\textbf{Method.} Each candidate (estimator noise under a uniform boost, the fit's normalisation fixed at the full-union value, hidden companions, a re-weighted composition) was applied to mock skies or refits, and its share was measured as 1 - tau2 after / tau2\_obs.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} 1(a) estimator, uniform slight boost (TP6) \textbar{} -0.03 +- 0.22 \textbar{} +0.06 +- 0.21 \textbar{} -0.00 +- 0.51 \textbar{} +0.11 +- 0.35 \textbar{}}
+\item \q{\textbar{} 1(b) the fit's normalisation fixed \textbar{} +0.73 +- 0.07 \textbar{} +0.91 +- 0.06 \textbar{} +0.71 +- 0.14 \textbar{} +0.88 +- 0.10 \textbar{}}
+\item \q{\textbar{} 2 companions, central (C) \textbar{} -0.15 +- 0.24 \textbar{} -0.18 +- 0.26 \textbar{} -0.35 +- 0.59 \textbar{} -0.23 +- 0.44 \textbar{}}
+\item \q{The fitted normalisation is 5.4 and 3.8 sigma above Newton mocks in the 375-440 and 440-500 pc slices. It is 6.6 sigma above in the faintest third.}
+\item \q{canonical: Delta +0.105 +- 0.034;}
+\item \q{alt: Delta +0.099 +- 0.030.}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{Word (both footings): SCATTER EXPLAINED BY THE ESTIMATOR, through candidate 1(b), the fit's normalisation fixed at the full-union value. All twins and the second path PASS on both footings.}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{This is a mechanism, not a cause.}
+\item \q{The estimator word moves the scatter; it does not remove it.}
+\item \q{Fixing the normalisation is only right if one common normalisation holds. The data show it does not hold for the far and faint sub-samples.}
+\item \q{Canonical distance slices stay above their errors after fixing (p 0.007).}
+\item \q{So it is an information number, not a reading.}
+\item \q{The companion population is DR4TR1's PROVISIONAL one.}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_03/DR4SC1\_between\_sample\_scatter/RESULT.md, sha256 5503981870208ae2241354756084abeea8292acc6f4b8fc921de6944a46fedb7. Criteria closure\_2026\_12\_03/DR4SC1\_between\_sample\_scatter/FROZEN\_CRITERIA.md added in eac782a6fe 2026-12-03; result added in 400a70fe50 2026-12-03, last changed in 400a70fe50 2026-12-03 (origin/main commit, commit date).}
+%%END LANE DR4SC1
+%%BEGIN LANE DR4NF1 PART II FILE closure_2026_12_03/DR4NF1_near_far_split/RESULT.md
+\subsection*{DR4NF1: The DR4CS1 shell's near and far halves}
+\noindent\textbf{Status (the lane's words).} \q{Words (POST HOC, information only):}\\
+\textbf{What was measured.} The registered 250-500 pc shell split into a near half and a far half by distance, each half's gamma-hat against its own conditioned Newton mocks, and gamma-hat in finer distance slices over 0-500 pc.\\
+\textbf{Sample.} \q{Identity: this code reproduces DR4CS1's printed halves exactly. PASS.}\\
+\textbf{Method.} Each half and each slice was refitted with the frozen fit and compared with Newton mock skies and with mocks carrying a planted boost (T'), R = 64. Matching the far half to the near half in signal-to-noise, angular separation, magnitude or mass, and degrading the near half, test whether measurement quality explains the gap.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} canonical \textbar{} near \textbar{} 0.9798 (0.041) \textbar{} 1.1116 (0.041) \textbar{} -0.026 \textbar{} +3.19 \textbar{} 0.84 \textbar{} 0.00 \textbar{} 1.1525 \textbar{}}
+\item \q{\textbar{} canonical \textbar{} far \textbar{} 0.9830 (0.047) \textbar{} 1.1154 (0.053) \textbar{} -0.022 \textbar{} +2.81 \textbar{} 0.016 \textbar{} 0.58 \textbar{} 0.9750 \textbar{}}
+\item \q{\textbar{} alt \textbar{} near \textbar{} 0.9812 (0.040) \textbar{} 1.1390 (0.046) \textbar{} -0.019 \textbar{} +3.98 \textbar{} 0.58 \textbar{} 0.00 \textbar{} 1.1475 \textbar{}}
+\item \q{\textbar{} alt \textbar{} far \textbar{} 0.9875 (0.048) \textbar{} 1.1364 (0.054) \textbar{} -0.021 \textbar{} +3.11 \textbar{} 0.016 \textbar{} 0.39 \textbar{} 1.0025 \textbar{}}
+\item \q{Gap G0 = (near - ref) - (far - ref): +0.181 canonical (2.9 sigma of its H0 scatter), +0.151 alt (2.3 sigma).}
+\item \q{Slope -0.050 +- 0.044 per 100 pc canonical (error scaled by sqrt(chi2/dof); chi2 16.3 / 5), -0.041 +- 0.032 alt (chi2 10.0 / 5): NO TREND on both.}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{canonical: NEAR-FAR GAP NOT EXPLAINED; NO TREND (slope z -1.15)}
+\item \q{alt: NEAR-FAR GAP NOT EXPLAINED; NO TREND (slope z -1.28)}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{Caveat on NO TREND: the trend twin failed.}
+\item \q{so a NO TREND reading does not exclude a trend of that size.}
+\item \q{Mutated slice as frozen (v\_perp x 1.10): FAIL.}
+\item \q{POST HOC. The near/far pattern was chosen after DR4CS1 printed it, so its 3 sigma carries a look-elsewhere cost.}
+\item \q{The mocks contain no hidden companions or chance pairs.}
+\item \q{Fits at 0.9000 are the frozen grid's floor, not measurements.}
+\item \q{The data cannot say.}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_03/DR4NF1\_near\_far\_split/RESULT.md, sha256 9349fe216c9ae682a241e8d5f2288f28ac164e6eda90a65bd33d0c5707dd848a. Criteria closure\_2026\_12\_03/DR4NF1\_near\_far\_split/FROZEN\_CRITERIA.md added in 36e49a2181 2026-12-03; result added in 4ffe6c2f7e 2026-12-03, last changed in 4ffe6c2f7e 2026-12-03 (origin/main commit, commit date).}
+%%END LANE DR4NF1
+%%BEGIN LANE DR4AN2 PART II FILE closure_2026_12_03/DR4AN2_direction_split_union/RESULT.md
+\subsection*{DR4AN2: A frame-consistent direction split on both DR4 samples}
+\noindent\textbf{Status (the lane's words).} \q{POST HOC. Information only.}\\
+\textbf{What was measured.} The difference in gamma-hat between pairs whose sky separation points along the line to the Galactic centre and pairs across it, in one consistent frame, on both DR4 samples.\\
+\textbf{Sample.} \q{This sample has 20,527.}\\
+\textbf{Method.} Pairs were classed parallel or perpendicular by position angle in one frame, the split was fitted on each sample and compared with 256 conditioned Newton mock skies, and the error is the larger of the fit error and the scatter over position-angle shuffles.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} canonical \textbar{} -0.004 +- 0.054 \textbar{} -0.08 \textbar{} -0.0029 +- 0.0019 \textbar{} 0.03 / 0.00 \textbar{} NO POWER \textbar{}}
+\item \q{\textbar{} alt \textbar{} -0.030 +- 0.055 \textbar{} -0.53 \textbar{} -0.0021 +- 0.0020 \textbar{} 0.04 / 0.00 \textbar{} NO POWER \textbar{}}
+\item \q{Second path (one fit per class on all 20,527 pairs): Delta\_U -0.021 +- 0.055 canonical, +0.014 +- 0.050 alt.}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{The word is NO POWER on both footings.}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{The bare law's power (3-4 \% at 2 sigma) is at the false-alarm level that any zero-size split has, so the test cannot see the bare law's split.}
+\item \q{Nothing points to a direction signal either: every z is below 1.}
+\item \q{The 0.3-2 kAU statistic has no mock reference, and none exists for the shell.}
+\item \q{TP6 x angle is a derived construction, not a built template.}
+\item \q{the registered systematic error does not exist.}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_03/DR4AN2\_direction\_split\_union/RESULT.md, sha256 d3e699e1851244f7a91f86c4ea5e85ee4f5471ebed6f163837bcc7b83259d1df. Criteria closure\_2026\_12\_03/DR4AN2\_direction\_split\_union/FROZEN\_CRITERIA.md added in 7b01fb84e5 2026-12-03; result added in b3a7449b61 2026-12-03, last changed in b3a7449b61 2026-12-03 (origin/main commit, commit date).}
+%%END LANE DR4AN2
+%%BEGIN LANE DR4EST1 PART II FILE closure_2026_12_03/DR4EST1_estimator_anatomy/RESULT.md
+\subsection*{DR4EST1: The anatomy of the two estimators, gamma-hat and r\_b}
+\noindent\textbf{Status (the lane's words).} \q{POST HOC, information only. No registered word changes: the 250 pc labels and DR4CS1 stay UNDECIDED on both footings, and the frozen fit stays the registered estimator.}\\
+\textbf{What was measured.} What each of the two wide-binary statistics responds to, gamma-hat (shape, with a free normalisation k) and r\_b (overall level), on the registered 250 pc catalogue and the shell, with k free and with k fixed.\\
+\textbf{Sample.} \q{The four data numbers are on the registered catalogues (7,416 / 13,111 pairs).}\\
+\textbf{Method.} Both statistics were computed on the data and on 48 Newton skies with planted inputs (a uniform scale, a velocity tail, a slight boost, companions). gamma-hat was refitted with k fixed at 1 and at the joint value to compare the two samples.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} canonical \textbar{} free (frozen fit) \textbar{} +0.136 +- 0.046 \textbar{} +0.085 +- 0.029 \textbar{} -0.051 (-0.9 sigma) \textbar{}}
+\item \q{\textbar{} canonical \textbar{} 1 \textbar{} +0.120 +- 0.021 \textbar{} +0.198 +- 0.016 \textbar{} +0.079 (+3.0 sigma) \textbar{}}
+\item \q{\textbar{} alt \textbar{} free \textbar{} +0.154 +- 0.048 \textbar{} +0.075 +- 0.028 \textbar{} -0.079 (-1.4 sigma) \textbar{}}
+\item \q{\textbar{} alt \textbar{} 1 \textbar{} +0.127 +- 0.021 \textbar{} +0.189 +- 0.016 \textbar{} +0.061 (+2.3 sigma) \textbar{}}
+\item \q{(the fit's normalisation 1.065 / 1.066 against 1.006 in the shell's own Newton skies; 250 pc: 0.992 / 0.988 against 1.000)}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{Word, both footings: NO WORD (twin failed).}
+\item \q{The frozen rule alone reads DISAGREEMENT NOT EXPLAINED on both footings}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{TW-M: FAIL (250 pc 0.62 / 0.67 / 0.79; shell 0.79 / 0.96 / 0.96 for gamma canonical / alt / r\_b, against 0.80).}
+\item \q{Neither statistic separates a gravity effect from a level effect: what puts the shell 6 \% high is not identified here.}
+\item \q{Companion responses come from DR4TR1's PROVISIONAL population and H4 detector model, and they are not linear in the fraction.}
+\item \q{48 Newton skies (32 for companions and plantings, 24 for TW-M). Statistical errors only.}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_03/DR4EST1\_estimator\_anatomy/RESULT.md, sha256 215a77dd304a0d5adb3bc5c9669d384b5328438d872a810b2b341a7653675f01. Criteria closure\_2026\_12\_03/DR4EST1\_estimator\_anatomy/FROZEN\_CRITERIA.md added in e8f5e70055 2026-12-03; result added in 49a981c022 2026-12-03, last changed in 49a981c022 2026-12-03 (origin/main commit, commit date).}
+%%END LANE DR4EST1
+%%BEGIN LANE DR4RV1 PART II FILE closure_2026_12_03/DR4RV1_radial_velocity_offset_check/RESULT.md
+\subsection*{DR4RV1: Does the radial-velocity check see the offset?}
+\noindent\textbf{Status (the lane's words).} \q{POST HOC. Information only. No registered word changes in either direction.}\\
+\textbf{What was measured.} Whether the radial velocities of DR4 wide binaries show the same velocity offset as the proper motions: the scale k\_RV of the radial-velocity differences against the scale k\_PM of the sky-plane ones.\\
+\textbf{Sample.} \q{combined RV error below the circular speed: 3,698 pairs, mostly close and bright}\\
+\textbf{Method.} Pairs with both radial velocities and a combined error below the circular speed were fitted for k\_RV and k\_PM with a bootstrap, under a modelled line shift and RV error scale. The frozen rule reads NO POWER when the PM offset on these pairs is smaller than twice the RV error.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} close 0.3-2 kAU \textbar{} 2,870 \textbar{} 0.914 +- 0.048 \textbar{} 1.004 +- 0.019 \textbar{} 0.909 +- 0.052 \textbar{} +1.7 \textbar{} NO POWER \textbar{}}
+\item \q{\textbar{} mid 2-30 kAU \textbar{} 828 \textbar{} 0.61 +- 0.23 \textbar{} 1.040 +- 0.022 \textbar{} 0.59 +- 0.23 \textbar{} +1.8 \textbar{} NO POWER \textbar{}}
+\item \q{\textbar{} all \textbar{} 3,698 \textbar{} 0.877 +- 0.047 \textbar{} 1.015 +- 0.015 \textbar{} 0.864 +- 0.051 \textbar{} +2.6 \textbar{} NO POWER \textbar{}}
+\item \q{k\_PM 1.082 +- 0.005 over all 23,308 sample U pairs at 0.3-30 kAU}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{DR4RV1 result: NO POWER (twin TW3 failed) in all three pools}
+\item \q{NO POWER is reached by the frozen line "(k\_PM - 1) \textless{} 2 sigma(k\_RV)": in every pool the PM offset on these pairs is smaller than twice the RV error (all: 0.015 vs 0.094).}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{TW3 RV errors underestimated by 20 \%: fitted at f\_err 1, k\_RV = 1.116 +- 0.052 (a false excess of 2.2 sigma, as intended).}
+\item \q{FAIL (the second half of the gate).}
+\item \q{The line-shift model (0.636 M\textasciicircum{}0.2 - 0.35 M\textasciicircum{}3 km/s) and the f\_err bracket are PROVISIONAL, from memory.}
+\item \q{k\_RV depends on these far more strongly than on statistics.}
+\item \q{It is not a re-measurement of the earlier lanes' numbers.}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_03/DR4RV1\_radial\_velocity\_offset\_check/RESULT.md, sha256 ea6fc080cc99824395e8eef447b30402c1f2233a937767807e30d05793fadcda. Criteria closure\_2026\_12\_03/DR4RV1\_radial\_velocity\_offset\_check/FROZEN\_CRITERIA.md added in 757a64b109 2026-12-03; result added in 418e86a96d 2026-12-03, last changed in 418e86a96d 2026-12-03 (origin/main commit, commit date).}
+%%END LANE DR4RV1
+%%BEGIN LANE DR4KN1 PART II FILE closure_2026_12_03/DR4KN1_mass_scaling_of_the_rise/RESULT.md
+\subsection*{DR4KN1: Does the excess scale with acceleration or with orbital speed squared?}
+\noindent\textbf{Status (the lane's words).} \q{POST HOC, information only. No registered word changes: the 250 pc labels and DR4CS1 stay UNDECIDED on both footings.}\\
+\textbf{What was measured.} Whether the wide-binary velocity excess sets in with acceleration (G M / s\textasciicircum{}2) or with orbital speed squared (G M / s), through a mass exponent p fitted across mass classes and separation bins.\\
+\textbf{Sample.} \q{\#\# Data (5 total-mass classes x 12 separation bins; 60 cells in U, 58 in V)} \q{We sorted about 50,000 pairs into five total-mass classes and twelve separation bins.}\\
+\textbf{Method.} Each mass class was given its own flat level, and the exponent p in M\textasciicircum{}p / s that best places the onset of the excess was fitted; the fixed values p 1/2, 1 and 0 give the acceleration, orbital-speed and separation-only descriptions. Template exponents were measured on mock skies, and a second path refitted p independently.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} U (dof 53) \textbar{} 70.51 \textbar{} 70.16 \textbar{} 70.98 \textbar{} 70.06 \textbar{} +1.44 +- 1.30 (open) \textbar{} +0.65 +- 1.25 \textbar{}}
+\item \q{\textbar{} V (dof 51) \textbar{} 67.64 \textbar{} 66.81 \textbar{} 69.02 \textbar{} 66.61 \textbar{} +1.36 +- 0.82 \textbar{} +1.86 +- 0.93 \textbar{}}
+\item \q{\textbar{} U + V \textbar{} 138.15 \textbar{} 136.97 \textbar{} 140.00 \textbar{} \textbar{} +1.38 +- 0.70 \textbar{} +1.43 +- 0.74 \textbar{}}
+\item \q{Differences (U + V): chi2(speed) - chi2(accel) = -1.18; chi2(sep) - chi2(accel) = +1.85.}
+\item \q{\textbar{} unscreened law H2 canonical \textbar{} +0.48 +- 0.10 \textbar{} 0.36 \textbar{} +0.41 \textbar{} +2.31 \textbar{}}
+\item \q{\textbar{} fixed added velocity COMP \textbar{} +0.96 +- 0.17 \textbar{} 0.62 \textbar{} +0.72 \textbar{} -1.34 \textbar{}}
+\item \q{\textbar{} DR4TR1 companions, central \textbar{} -0.68 +- 0.32 \textbar{} 1.12 \textbar{} -0.61 \textbar{} +0.51 \textbar{}}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} canonical \textbar{} NO WORD (twin failed) \textbar{} NO POWER \textbar{}}
+\item \q{\textbar{} alt \textbar{} NO WORD (twin failed) \textbar{} NO POWER \textbar{}}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{Failed twins: TW-N (Newton assigned to a description in 15 \% / 35 \% of sky pairs, limit 10 \%) and TW-X (mutated cell caught in 70 \% of U skies, limit 80 \%; V 100 \%).}
+\item \q{The power twins TW-L and TW-C also failed, except TW-C on the alt footing (D-KN1-03).}
+\item \q{A difference of about 1 in chi2 separates nothing.}
+\item \q{At these sample sizes, a slight boost and the realistic companions cannot be told apart by how the excess scales with mass.}
+\item \q{The data's +-0.70 is probably understated by a similar factor.}
+\item \q{The realistic companion model (DR4TR1) is itself PROVISIONAL (field-star statistics from memory, in that lane).}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_03/DR4KN1\_mass\_scaling\_of\_the\_rise/RESULT.md, sha256 9812263d08478b92b617ee43ec5afa02c360c2294a93577384b97fc8889be16c. Criteria closure\_2026\_12\_03/DR4KN1\_mass\_scaling\_of\_the\_rise/FROZEN\_CRITERIA.md added in 9c356bf9ed 2026-12-03; result added in 1c7e074837 2026-12-03, last changed in 1c7e074837 2026-12-03 (origin/main commit, commit date).}
+%%END LANE DR4KN1
+%%BEGIN LANE DR4VAR1 PART II FILE closure_2026_12_03/DR4VAR1_registered_reported_variants/RESULT.md
+\subsection*{DR4VAR1: The registration's reported sample variants on Gaia DR4}
+\noindent\textbf{Status (the lane's words).} \q{Information only.}\\
+\textbf{What was measured.} The registered DR4 wide-binary fit under each sample variant the pre-registration lists, where the variant can be run offline.\\
+\textbf{Sample.} \q{\textbar{} G0a \textbar{} the primary's G8 command, offline (no network; cache only) \textbar{} 7,416 pairs, sha256 43badf73ec687097... byte-identical; fit 1.1375 +- 0.0475 / 1.1575 +- 0.0487; 0 uncovered correlation ids \textbar{}}\\
+\textbf{Method.} The registered catalogue was rebuilt offline from the files on disk and refitted; each runnable variant changes one registered cut or table and is reported as Delta, the variant's gamma-hat minus the registered one, in units of the registered sigma\_fit.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{Delta = gamma-hat(variant) - registered gamma-hat, in units of the registered sigma\_fit (0.0475 / 0.0487).}
+\item \q{\textbar{} A16b \textbar{} orbit-aware cut 13 (dmu \textless{} orb + 2 sdmu) \textbar{} RUN \textbar{} 7,437 \textbar{} 1.1075 +- 0.0450 \textbar{} 1.1125 +- 0.0450 \textbar{} -0.63 / -0.92; \textbackslash{}\textbar{}Delta\textbackslash{}\textbar{} \textless{} sigma\_fit on both footings, so not reported as a systematic under A16(b)'s sentence \textbar{}}
+\item \q{\textbar{} V17b \textbar{} nss\_resolved\_pair not counted \textbar{} RUN (34 pairs reached cut 13 without a cone: extract fallback, 0 flagged) \textbar{} 7,460 \textbar{} 1.1300 +- 0.0450 \textbar{} 1.1425 +- 0.0437 \textbar{} -0.16 / -0.31 \textbar{}}
+\item \q{\textbar{} A17six \textbar{} the six-table cut-12 set (12-02b) \textbar{} RUN (46 pairs without a cone: extract fallback, 0 flagged) \textbar{} 7,473 \textbar{} 1.1175 +- 0.0437 \textbar{} 1.1200 +- 0.0437 \textbar{} -0.42 / -0.77 \textbar{}}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{No row below is substituted for it and none carries a verdict word.}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{Every changed catalogue also carries the stage-G re-draw: a variant's Delta mixes its cut with build noise of size sigma\_build (0.0096 / 0.0090).}
+\item \q{the variants share most pairs with the primary, so Delta / sigma\_fit is not a significance.}
+\item \q{\textbar{} L5 \textbar{} ladder: RV-screened subsample only \textbar{} NOT IMPLEMENTED}
+\item \q{The all-source base (15(c)) and the ap\_* extinction route (16(a)) need data that were never fetched}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_03/DR4VAR1\_registered\_reported\_variants/RESULT.md, sha256 82b2fee47e7698c6d0f54e92ff89c15fea611daab6c4bb3690f417eee4c43465. Criteria closure\_2026\_12\_03/DR4VAR1\_registered\_reported\_variants/FROZEN\_CRITERIA.md added in f85822e8de 2026-12-03; result added in eda4a15d68 2026-12-03, last changed in eda4a15d68 2026-12-03 (origin/main commit, commit date).}
+%%END LANE DR4VAR1
+%%BEGIN LANE TWV1 PART II FILE closure_2026_12_02/TWV1_hidden_triple_veto_variant/RESULT.md
+\subsection*{TWV1: Hidden-triple veto variants from the 19 DR4 multiple-star tables}
+\noindent\textbf{Status (the lane's words).} \q{Information only. The registered DR4 result (canonical 1.1375 +- 0.0475, alt 1.1575 +- 0.0487, 7,416 pairs, statistical error only, no label) is unchanged. No theory verdict.}\\
+\textbf{What was measured.} How many pairs of the registered DR4 wide-binary catalogue a veto built from the 19 DR4 multiple-star tables removes, and how gamma-hat moves under that veto and under a RUWE cut.\\
+\textbf{Sample.} \q{\textbar{} ref \textbar{} registered primary \textbar{} 7,416 \textbar{} 1.1375 +- 0.0475 \textbar{} 1.1575 +- 0.0487 \textbar{} \textbar{}}\\
+\textbf{Method.} Pairs with a star in any of the 19 tables (V1), with RUWE at or above 1.15 in either star (R1), or both (R2) were removed and the catalogue refitted with the frozen pipeline on both footings; random subsets of matched size were fitted for comparison.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} V1 \textbar{} union of 19 tables \textbar{} 7,194 \textbar{} 1.1375 +- 0.0475 (shift -0.00) \textbar{} 1.1525 +- 0.0437 (-0.10) \textbar{} No contamination signal \textbar{}}
+\item \q{\textbar{} R1 \textbar{} RUWE \textless{} 1.15 both stars \textbar{} 7,193 \textbar{} 1.1300 +- 0.0475 (-0.16) \textbar{} 1.1375 +- 0.0450 (-0.41) \textbar{} No contamination signal \textbar{}}
+\item \q{\textbar{} R2 \textbar{} R1 + V1 \textbar{} 6,984 \textbar{} 1.1375 +- 0.0475 (-0.00) \textbar{} 1.1450 +- 0.0450 (-0.26) \textbar{} No contamination signal \textbar{}}
+\item \q{R4, random 7,193 pairs, 5 draws: canonical 1.12 to 1.15, alt 1.13 to 1.16.}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{On the registered DR4 catalogue, no veto built from the 19 DR4 multiple-star tables we hold can remove more than 222 (3.0 \%) of the pairs.}
+\item \q{A1 section 4 sentence (R1 word: No contamination signal)}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{RUWE \textless{} 1.15 removes only 223 pairs (3 \%) here, because the registered sample already holds RUWE \textless{} 1.4 and the stars are bright and nearby.}
+\item \q{the IPD cut (A2) waits for its fetch.}
+\item \q{Departures D1 (counts before the code commit) and D2 (idle fit gate) in DEPARTURES.md.}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_02/TWV1\_hidden\_triple\_veto\_variant/RESULT.md, sha256 53f7a89f955119a0e33594cc296da31b76c2105992401f36cc5fcc06af3f1660. Criteria closure\_2026\_12\_02/TWV1\_hidden\_triple\_veto\_variant/FROZEN\_CRITERIA.md added in d8fefabcd6 2026-12-02; result added in f7dc9cc9ee 2026-12-02, last changed in f7dc9cc9ee 2026-12-02 (origin/main commit, commit date).}
+%%END LANE TWV1
+\section*{Certificate and files}
+\noindent A Lean 4 certificate (DR4FIRST1.lean, 103 theorems) checks the arithmetic of the comparisons this note prints: that each printed sigma distance, ratio or difference is consistent with its printed inputs under half a unit of every last digit, and each printed threshold comparison. It checks nothing about the physics or the lanes' code. Its mutant, every theorem negated, fails on every theorem. Files: this note and an archive holding each lane's criteria, result and departures files, the scan, the inventory with its proof for every lane, and the kit, with the sha256 of every file. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
+\end{document}
