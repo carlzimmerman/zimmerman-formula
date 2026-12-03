@@ -17,7 +17,7 @@ for S in ${SIMS}; do
   fi
   for F in $FILES; do
     echo "$(date -u +%FT%TZ) fetching $S/$SUB/$F"
-    ok=0; for t in $(seq 1 200); do curl -sfL -C - --speed-limit 20000 --speed-time 60 -o "$D/snap/$F" "$B/$S/$SUB/$F" && { ok=1; break; }; sleep 5; done
+    ok=0; for t in $(seq 1 200); do curl -sfL -C - --limit-rate ${RATE:-350k} --speed-limit 20000 --speed-time 60 -o "$D/snap/$F" "$B/$S/$SUB/$F" && { ok=1; break; }; sleep 5; done
     [ "$ok" = 1 ] || { echo "fetch fail $F"; exit 3; }
     echo "$S/$SUB/$F $(stat -f %z "$D/snap/$F") bytes sha256 $(shasum -a 256 "$D/snap/$F" | cut -d' ' -f1)" >> "$LOG"
   done

@@ -41,3 +41,15 @@ Until one exists, the plain sentence is: **LCDM is in tension with a few raw-dat
 escapes.** The same is true of form B on most of the same facts.
 
 kappa = 1/2 FITTED. Footings never pooled. Rule 6 ADOPTED (not used). Adopts nothing.
+
+## Update 2026-12-03: LNG2, the joint RAR test against hydro suites (`closure_2026_12_02/LNG2_rar_joint_sim_suites/RESULT.md`)
+
+- **FIRE-2.** Raw public snapshots, the six m11 dwarfs (owner "m11 only"), matched to 88 SPARC galaxies.
+  - Its low-acceleration RAR slope is 0.24 against SPARC's 0.60: 3.2 sigma on the slope. The joint slope-and-scatter
+    z is 3.23.
+  - After look-elsewhere: 1.92, TENSION (consistent), FRAGILE (one variant reaches 3.1).
+- **NIHAO and EAGLE/APOSTLE.** Their published scatter passes SPARC's. Their slopes are unpublished, so they remain open
+  escapes.
+- **Form B** PASSES on both footings (z_joint 0.48 / 0.57) in every variant.
+- **The no-go statement is unchanged:** none at 5 sigma. This is now the strongest separating number: an LCDM suite's
+  own dwarfs are too shallow by about 3 sigma, where form B fits.
