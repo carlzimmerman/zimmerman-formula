@@ -659,7 +659,7 @@ def run(rel, cep_csv, rrl_csv, fits_path, xm_csv=None):
     good = dc_ok(rows); say(f"  A3: {len(rows) - len(good)} bin(s) at the dispersion bound -> NOT MEASURED, left out of the file")
     A_dc = mfile(f"OCR1 Cepheid disc curve ({REL})", REL, [x["R"] for x in good], [x["V"] for x in good], [x["sig"] for x in good], 0.03)
     # ---- halo BHB
-    say("\n[HB] DESI DR1 BHB, line-of-sight velocities" + (" with DR4 proper motions for beta" if rel == "dr4" else " with the file's DR3 proper motions for beta"))
+    say("\n[HB] DESI DR1 BHB, line-of-sight velocities" + (" with DR4 proper motions for beta" if xm_csv else " with the file's DR3 proper motions for beta"))
     S = hb_sample(fits_path, read_csv(xm_csv) if xm_csv else None)
     say(f"  RAW1 nominal sample {len(S['r'])} stars, {int(S['pmok'].sum())} with usable PMs")
     b, sb, bout = hb_betas(S)
