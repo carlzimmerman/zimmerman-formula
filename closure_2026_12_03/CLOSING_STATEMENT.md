@@ -148,6 +148,9 @@ distances are in total sigma from gamma-hat 1.1375 +- 0.0629 / 1.1575 +- 0.0572 
 
 - **The ARA2 paper is not deposited.** It is built and its kit's `--check` passes; it waits for the owner's yes typed in
   that session's chat. No name and no deposit under the name.
+  - **Update, 2026-12-03 about 12:10 UTC:** the owner typed "Yes, publish it" in that session's chat.
+  - It was deposited as a note on a failed construction: DOI 10.5281/zenodo.24782161.
+  - It carries no name.
 - **The family F quadrupole solve** was re-run in the background before this file was written. Its committed verdict
   (ad794b4fe2) stands until that diff is read.
 - **The G6 rows for mu_3, mu_4, mu_5, beta 2.5 and mu_exp** are bracketed, not computed cell by cell.

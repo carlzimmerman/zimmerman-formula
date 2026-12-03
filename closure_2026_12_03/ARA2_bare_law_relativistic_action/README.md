@@ -22,8 +22,10 @@ D1 and D2 are in `DEPARTURES.md`; the inventory behind it is ARA1 (704b42a377).
   review of 2026-09-22 (lines 270-276) finds a ghost or a tachyon, and family N finds the clock's longitudinal
   coefficient changing sign above 3.187 a0. H1 and H2 now read FAILS.
 - **The registered DR4 wide-binary label is UNDECIDED on both footings** (R = 1.1033 +- 0.1590, also undecided).
-- **Not deposited.** Decision 2026-12-02m forbids a deposit under the owner's name without every gate passing, and the
-  decision on any no-go note is the owner's.
+- **Deposited 2026-12-03 as a note on a failed construction**, on the owner's yes typed in this session's chat
+  (`OWNER_GO_ARA2_PUBLISH.md`): DOI 10.5281/zenodo.24782161 (concept 10.5281/zenodo.24782160), receipt
+  `ARA2_publish_record.json`. It earns no name. Decision 2026-12-02m's name rule stands: every gate passed with Lean,
+  or no name.
 
 ## The action
 
@@ -76,7 +78,8 @@ Its pull at Saturn is 1.2e-24 m/s^2, and its cosmology is unexamined.
   - T3 on the far boundary did not bite (D1).
 - **Lean:** `lean/ARA2_arith.lean` compiles and its `_MUTATE` twin fails.
 - **The paper:** `paper/ARA2_paper.pdf`, built by `ara2_paper.py` and passed by `ara2_audit.py`.
-- **Deposit kit:** `ara2_publish.py --check` passes every gate. The deposit itself waits for the owner's yes in the
-  session chat (gate G7).
+- **Deposit kit:** `ara2_publish.py --check` passes every gate. G7, the owner's yes in the session chat, was met on
+  2026-12-03. `--publish` made a new record. The public record was read back: published, same title, and the PDF's md5
+  (2561b720...) equals the local file's.
 
 kappa = 1/2 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
