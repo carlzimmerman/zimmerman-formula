@@ -1,0 +1,25 @@
+--- iso1_nb.py
++++ iso1w_nb.py
+@@ -33,2 +33,2 @@
+-    json.dump(RES, open(os.path.join(HERE, "iso1_nb.json"), "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else (bool(o) if isinstance(o, np.bool_) else float(o)))
+-    open(os.path.join(HERE, "iso1_nb.out"), "w").write("\n".join(OUT) + "\n"); sys.exit(code)
++    json.dump(RES, open(os.path.join(HERE, "iso1w_nb.json"), "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else (bool(o) if isinstance(o, np.bool_) else float(o)))
++    open(os.path.join(HERE, "iso1w_nb.out"), "w").write("\n".join(OUT) + "\n"); sys.exit(code)
+@@ -36 +36 @@
+-WMAX = 460.0; WPRI = 230.0; DCHI_BG = 500.0
++WMAX = 460.0; WPRI = 230.0; DCHI_BG = 500.0; WINS = (10.0, 50.0, 100.0, WPRI, WMAX)
+@@ -163 +163 @@
+-    for W in (WPRI, WMAX):
++    for W in WINS:
+@@ -207 +207 @@
+-np.savez_compressed(os.path.join(HERE, "iso1_nb_iso.npz"), I=Iiso, zb=NB0["zb"], mlim=NB0["mlim"], **o1)
++np.savez_compressed(os.path.join(HERE, "iso1w_nb_iso.npz"), I=Iiso, zb=NB0["zb"], mlim=NB0["mlim"], **o1)
+@@ -218 +218 @@
+-    np.savez_compressed(os.path.join(HERE, f"iso1_nb_{nm}.npz"), I=Ix, zb=NB0["zb"], mlim=NB0["mlim"], **ox)
++    np.savez_compressed(os.path.join(HERE, f"iso1w_nb_{nm}.npz"), I=Ix, zb=NB0["zb"], mlim=NB0["mlim"], **ox)
+@@ -228 +228 @@
+-chg = not np.array_equal(ot["ex230"], np.load(os.path.join(HERE, "iso1_nb_iso.npz"))["ex230"])
++chg = not np.array_equal(ot["ex230"], np.load(os.path.join(HERE, "iso1w_nb_iso.npz"))["ex230"])
+@@ -234 +234 @@
+-np.savez_compressed(os.path.join(HERE, "iso1_nb_twin.npz"), I_parent=Itw, zb=NB0["zb"], mlim=NB0["mlim"], **ot); del ot
++np.savez_compressed(os.path.join(HERE, "iso1w_nb_twin.npz"), I_parent=Itw, zb=NB0["zb"], mlim=NB0["mlim"], **ot); del ot
