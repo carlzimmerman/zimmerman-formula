@@ -113,3 +113,20 @@ background waiter that starts them, one connection each in turn, only when DR4CS
 its bulk reads finished); then `ea1a_samples.py controls`. The DataLink fetch (a different host, gea.esac.esa.int, at most
 2 connections) is unaffected; its A2 queue needs the control ids only after the A1 catalogue stars, days away at the
 anonymous rate. No rule, threshold or sample definition changes.
+
+## D-EA1-05 (2026-12-03 04:30 UTC): lead's pause of all ESA traffic; offline code tests; what T1 will do
+
+1. The lead paused all of this lane's ESA traffic (STOP_REQUEST written, the fetch process stopped; the shell download has
+   priority). Two DataLink transfers that outlived the stopped fetch (orphaned curl children, batches K0 0 and A1 1) were
+   ended by the lane at 04:21 UTC; their partial files are not in the manifest and will be requested again. Delivered so far:
+   one batch, A1 0 (25 catalogue components, 1,856 transit rows, 3.51 MB). The fetch resumes from its manifest when the lead
+   restarts it; STOP_REQUEST must be removed first, or the fetch writes "STOPPED: STOP_REQUEST file present" and the driver
+   (which goes on only after DONE or the transfer cap) ends with a status line.
+2. Offline code tests (no data result; scratch outputs only): S5 on the delivered catalogue stars standing in for every role,
+   S6 on the resulting test map, S7 on a synthetic catalogue (the real non-velocity columns with Newtonian draws for
+   v_perp_kms) and a fabricated screen table. They exercise every code path; none of their numbers is a result.
+3. T1 as fixed in D-EA1-03 item 5: in the code test the D1-or-D2 rate after shuffling the times of the injected P >= 30 yr
+   signal was 0.97 (limit 0.02). As stated there before data, D1 and D2 are chi-square differences not normalised by each
+   star's scatter, and a shuffled long-period signal (mostly linear motion over 66 months) becomes scatter far above the
+   per-transit error, which raises D1 / D2. T1 is therefore expected to FAIL in the real run; it is reported as failing and,
+   by the frozen text, changes no word (only P1-P4 do).

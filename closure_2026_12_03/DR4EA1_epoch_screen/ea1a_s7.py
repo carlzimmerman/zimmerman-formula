@@ -24,7 +24,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-DATA = REPO / "real_research" / "data" / "widebinaries" / "dr4ea1"
+DATA = Path(os.environ.get("EA1_DATA", str(REPO / "real_research" / "data" / "widebinaries" / "dr4ea1")))   # override: code tests only
 REL = REPO / "dr4_push_2026_11_05" / "DP3_release_day" / "release_2026_12_02"
 CAT = REL / "wide_binaries_dr4.csv"
 EXT = REPO / "real_research" / "data" / "widebinaries" / "dr4_extract"
@@ -207,7 +207,7 @@ def main():
              "", "## H4-EA (S6, committed before any pair velocity was opened)", "",
              f"E, multiplicity x 1.0: r_b {s6['H4_EA']['central_x1.0']['rb']:+.4f}, gamma proxy {s6['H4_EA']['central_x1.0']['gamma']:+.4f}; "
              f"x 0.5: {s6['H4_EA']['x0.5']['rb']:+.4f} / {s6['H4_EA']['x0.5']['gamma']:+.4f}; x 1.5: {s6['H4_EA']['x1.5']['rb']:+.4f} / "
-             f"{s6['H4_EA']['x1.5']['gamma']:+.4f}.", "", "## The 250 pc rows (S7, POST HOC)", "", "```"] + OUT[OUT.index(hdr):] + ["```", "",
+             f"{s6['H4_EA']['x1.5']['gamma']:+.4f}.", "", "## The 250 pc rows (S7, POST HOC)", "", "```"] + [x.lstrip("\n") for x in OUT[next(i for i, x in enumerate(OUT) if x.endswith(hdr)):]] + ["```", "",
              f"Counts: {json.dumps(counts)}", "", "Files: s7_result.json, s7_posthoc.out, s5_*.json, s6_h4ea.json. Phase B (the shell) is held for "
              "the owner's own word."]
     (HERE / "RESULT.md").write_text("\n".join(lines) + "\n")
