@@ -1,0 +1,28 @@
+DR4CS1 cs1_field.py --calib250: field tables inside 250 pc and the RUWE quantile level q_R (draft 1.3 Q1).
+No pair velocity, relative proper motion, vtilde, r_b or gamma is formed here. kappa = 1/2 FITTED; footings never pooled.
+Inputs (sha256):
+  real_research/data/widebinaries/dr4_extract/stage_A.npz  b73d8a2d181aeee6eed9a4de10886e0587f43dfe03c4115b3b6728890a05762b
+  real_research/data/widebinaries/dr4_extract/stage_F.npz  8a24c7e4afe0bc2dd6a57268c1d0a471fb9901021ef503d73bc9a034396a7d5d
+  real_research/data/widebinaries/dr3_extract/stage_A.npz  7575649d12c7917a68dff46b66e06d81741310682dba407be81cefcd12658c5b
+  dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/wide_binaries_dr4.csv  43badf73ec687097dc86704e1d50af59937986f01d47ffe19eec28b4a04727b3
+  ../_external_data/vet1/dr4/vet1_columns_dr4.csv  28b7bce0207b40328fa953df4ae14972061b0035e03d17691fb0e69d90970852
+[candidates] stage F 307244 pairs; cuts 1,2,4,5,6 (cut 3 dropped, any distance): 16599 survivors, 33198 distinct component stars; flow 1 |b|>15: 268288, 2 G<17 both: 124347, 4 plx S/N>=40 both: 112897, 5 plx consistency: 97625, 6 2<s<30 kAU: 16599
+[candidates] for reference, with cut 3 = d < 250: 13141 survivors (1 |b|>15: 268288, 2 G<17 both: 124347, 3 0<=d<250: 104007, 4 plx S/N>=40 both: 94624, 5 plx consistency: 82920, 6 2<s<30 kAU: 13141)
+[catalogue] 7416 pairs, 14832 distinct stars; every one a cut-6 survivor component: True
+[field] stars with 1000/plx < 250 pc: 3670557; passing cuts 1,2,4,7,8 alone: 1059947; field (not a candidate or catalogue component): 1037268
+[cells Q1/Q2] raw cells 6900, merged cells 531 (empty 11, below 200: 0); colour merges 487, NaN-colour merges 11, G-row merges 4
+[Q3] DR3 match 2836736 stars (77014 by position); field stars with S 1036920; cells 532 (below 200: 0); median field S 1.1785 (chi_2 expectation 1.1774)
+[target] pair-max RUWE tercile edge 1.012740 (DR4HC1 / DR4BT1 print 1.0127); cleanest third 2472 of 7416 pairs
+[q_R] objective: minimise the number of pairs whose Q1 pair selection (both stars RUWE <= field quantile q of their cell) differs from the target set (pair-max RUWE <= 1.0127), over q = 0.005 ... 0.995 in steps of 0.005
+[q_R] minimum at q_R = 0.595: 633 pairs differ (0.0854 of 7416); Q1 passes 2687 pairs (target 2472); Jaccard 0.7814; agreement 0.9146
+[q_R] information: the level that matches the target's pair count is q = 0.570 (passes 2450, 682 differ, Jaccard 0.7566); best Jaccard at q = 0.595 (0.7814)
+[q_R] neighbourhood (q, pairs differing, pairs passing): 0.575 666 2502; 0.580 656 2552; 0.585 649 2593; 0.590 639 2639; 0.595 633 2687; 0.600 639 2731; 0.605 659 2775; 0.610 673 2823; 0.615 677 2863
+[q_R] per-star RUWE threshold at q_R over the catalogue's stars: median 1.0118, 5-95 % 1.0048-1.0362
+[fractions] 250 pc catalogue, 7416 pairs, both stars pass: Q1 0.3623 (2687), Q2 0.7221 (5355), C1 = Q1+Q2 0.2666 (1977; planning 0.26), Q3 0.2532 (1878), Q4 0.9207 (6828), C2 = C1+Q3+Q4 0.0673 (499; planning 0.10)
+[fractions] Q2 stars without a ridge (fail Q2): 0; ridge level used (L2/L1/L0/sky/all): 11726 2378 547 178 3
+[fractions] Q3 stars without S (unmatched in DR3; fail Q3): 28; Q4 stars vetoed V1 398, V2 222 (VET1 RESULT: 398 / 222); stars with no VET1 row 0
+[fractions] field false-positive check: field stars failing Q1 at q_R 0.4050 (expected about 0.405)
+[overlap] C1 pairs inside the cleanest third: 1733 of 1977; Q1 pairs inside it: 2263
+[out] closure_2026_12_03/DR4CS1_shell_250_500pc/cs1_field_250pc_tables.npz sha256 588ffb7e9a43da9f0d05a7d1e80c255f6bb49bc5f13edce18b87a55aa2ef9055
+[out] scratch real_research/data/widebinaries/dr4_extract_bulk/cs1/cs1_field_250pc_tables_allq.npz sha256 d68abfc79d4e7486776c9cb8405c87396c887c4392a1ed92692760e625bd6f64
+[done] 74 s
