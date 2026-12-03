@@ -133,13 +133,19 @@ def wmean(r, s):
     return float(np.sum(r[ok] * w) / np.sum(w)), float(1.0 / math.sqrt(np.sum(w)))
 
 
-def rb_stat(sk, vt, mask=None):
-    """DP8's registered seven-bin r_b (its own boot 100, seed 5) and the inverse-variance weighted mean of the seven bins."""
+def rb_stat(sk, vt, mask=None, nmin=0):
+    """DP8's registered seven-bin r_b (its own boot 100, seed 5) and the inverse-variance weighted mean of the seven bins.
+    nmin > 0 (ladder-rung shifts only, DEPARTURES D-CS1-20): bins with fewer than nmin pairs are left out of the weighted mean."""
     m = np.ones(len(vt), bool) if mask is None else mask
     skm, vt1 = dp8_model()
-    rows = dp8.sepbins_data(sk[m], vt[m], skm, vt1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            rows = dp8.sepbins_data(sk[m], vt[m], skm, vt1)
     r = np.array([x["ratio"] for x in rows]); s = np.array([x["sig_med"] for x in rows]); n = np.array([x["n"] for x in rows])
-    wm, we = wmean(r, s)
+    use = n >= max(nmin, 1)
+    wm, we = wmean(np.where(use, r, np.nan), np.where(use, s, np.nan))
     return dict(rb=r.tolist(), sig=s.tolist(), n=n.tolist(), wmean=wm, werr=we)
 
 

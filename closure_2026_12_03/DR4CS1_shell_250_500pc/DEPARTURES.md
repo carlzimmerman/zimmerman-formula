@@ -108,3 +108,33 @@ template not validated) for every C1 / C2 word placing x above Newton).
 distribution". The frozen fit takes no weights. Reading: a weighted resample with replacement of the shell's R sample (N equal to
 R's), weights = 250 pc cell fraction / shell cell fraction on 5 x 5 quantile cells of the 250 pc catalogue's (M_tot, s), fixed seed
 20261203; fitted by the harness's fast mode and DP8; information only.
+
+**D-CS1-20 (r_b of a ladder rung).** The rung V2 (3-20 kAU) empties DP8's 2-3 and 20-30 kAU bins on the data; in a mock, parallax
+noise scatters a few of the rung's pairs into them (n of 1-5, bootstrap SD near 0), which would dominate an inverse-variance mean.
+Reading: in every rung r_b shift (data and mocks) the weighted mean leaves out bins with fewer than 20 pairs (DR4BT1's NMIN), for the
+rung and for its base alike. The registered statistic itself (R, C1, C2) keeps DP8's seven bins unchanged.
+
+**D-CS1-21 (gate consequences the criteria leave open).** (i) G-twin-B is evaluated per footing (each footing has its own T_f twin)
+and its failure replaces every word of that footing only; footings are never pooled. (ii) G-twin-N is a gate "before any word"
+with no replacement word given; reading: a footing whose G-twin-N fails prints **NO WORD (G-twin-N failed)** beside its numbers.
+(iii) G-veto twin: its outcome is printed; the criteria attach no word change to it, so none is applied. (iv) G-pos inputs that are
+missing count as a failed control (fail closed). (v) G-count outside the factor-2 band stops the run before unsealing (exit 7).
+
+**D-CS1-22 (ladder rung inputs at S8).** The gamma-hat shifts of the rungs are passed in (a dp3_sigma_sys.py output with the DP7
+seed-mean NSS-off entry is accepted directly for R; C1 / C2 rungs in the same JSON layout). The r_b shifts of V1 and V2 are computed
+by the scoring script itself from the unsealed catalogue (DP8's function, D-CS1-20); the NSS-off r_b shift must be passed in (it
+needs the NSS-off builds). Any missing rung of a statistic caps that statistic's decisive words at UNDECIDED (sigma_sys incomplete)
+(section 6).
+
+**D-CS1-23 (G-twin sigma terms).** In the twins, sigma_noise and SD_mock come from each twin catalogue's own per-pair predictions,
+as S7 would compute them; sigma_sys is fixed as section 5 says. The r_b words of the twins are information only and use
+sigma_sys = 0 (the criteria fix no r_b ladder value for the twins).
+
+**D-CS1-24 (information for the owner, no change: cut 5 truncates the shell's parallax-pair z width).** Cut 5 keeps
+|d1 - d2| < min(4 sigma_d, 8 pc). At 400 pc a G = 16 pair has sigma_d about 6 pc, so the 8 pc cap cuts near 1.4 sigma and the
+surviving pairs' parallax differences are truncated: the mock shell catalogues read a z width near 0.92 with exact errors (the
+250 pc catalogue: 1.073). The draft's rule (sigma_noise with f = 1.5 if the z width exceeds 1.15) is applied as written; in the
+shell the same error underestimate would show as a smaller z width than at 250 pc, so the rule is less sensitive there. The
+per-pair mocks redraw parallax noise without that truncation (as DR4NZ1 did); the G-twin-N offset (mean x - gamma_N over the
+H0 twins, printed in cs1_twins.out) measures what this and the other unmodelled selections (the vtilde-error cut) do to the
+reference.
