@@ -1,0 +1,255 @@
+MWD1 map: error budget of the existing DR4 self-built curve (SB1). INFORMATION ONLY; changes no label.
+kappa = 1/2 FITTED; footings never pooled; not theory closed; adopts nothing. No data fetched.
+frozen script closure_2026_11_25/SB1_self_built_dr4_curve/sb1_curve_a2.py sha256 4b431be25cfdf0e8 (matches 4b431be2...); not edited, not run
+parameterised copy sb1_curve_a2_mwd1_copy.py sha256 8e5db7137ceaf9bc
+inputs: spec_plx_dr17_kin_output_new_solar6d_all_AP.fits sha256 02c932028149e5d4; sb1_pm_dr4.csv sha256 171a0fca8a5b30cd
+threads 2 (OMP/OPENBLAS/VECLIB/MKL); seed 20261125; NMC 50; NBOOT 100
+finite astrometry, parallax > 0, rv, alpha: 120293
+
+1. BASELINE frozen: disc 33741, bins 41, h inf; max |diff| vs closure_2026_11_25/SB1_self_built_dr4_curve/sb1_dr4.json = 0 (R, v_c, 16/84 percentiles, slopes); edges identical True -> REPRODUCED (run 1 s with bootstrap)
+   diagnostic (h fit R < 34.5): h 21.7357 kpc; max |diff| vs dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/milky_way/diag_h_fit_lt_34p5/sb1_dr4_diag.json = 0 -> REPRODUCED (run 1 s)
+   diagnostic bootstrap h: 16/50/84th = 12.83 / 16.79 / 23.41 kpc; finite in 100 of 100; min 9.69 max 50.33
+   smooth dV/dR of the diagnostic curve (weighted cubic, 6-27.5 kpc): -0.77 at 8.2, -2.19 at 15, -3.54 at 20, -5.16 km/s/kpc at 25 kpc
+
+2. VARIANTS (54), one assumption at a time, relative to the diagnostic; frozen 41 bin edges; same seed; one process, 2 threads
+   hnu2.5     HNU 2.5 kpc                                                n  33741  h   21.74  dV@6.25  +1.63  @8.22  +1.93  @15.23  +2.01  @20.23  +1.37  @26.91   +2.48 km/s  (0 s)
+   hnu3.5     HNU 3.5 kpc                                                n  33741  h   21.74  dV@6.25  -1.17  @8.22  -1.39  @15.23  -1.45  @20.23  -0.99  @26.91   -1.79 km/s  (0 s)
+   hnu2.0     HNU 2.0 kpc (info)                                         n  33741  h   21.74  dV@6.25  +4.06  @8.22  +4.80  @15.23  +4.99  @20.23  +3.41  @26.91   +6.13 km/s  (0 s)
+   hnu4.0     HNU 4.0 kpc (info)                                         n  33741  h   21.74  dV@6.25  -2.06  @8.22  -2.44  @15.23  -2.54  @20.23  -1.73  @26.91   -3.15 km/s  (0 s)
+   h15        h fixed 15 kpc (info)                                      n  33741  h   15.00  dV@6.25  +0.51  @8.22  +0.60  @15.23  +0.63  @20.23  +0.43  @26.91   +0.77 km/s  (0 s)
+   h25        h fixed 25 kpc (Ou+24) (info)                              n  33741  h   25.00  dV@6.25  -0.15  @8.22  -0.17  @15.23  -0.18  @20.23  -0.12  @26.91   -0.22 km/s  (0 s)
+   h40        h fixed 40 kpc (info)                                      n  33741  h   40.00  dV@6.25  -0.52  @8.22  -0.61  @15.23  -0.64  @20.23  -0.43  @26.91   -0.79 km/s  (0 s)
+   h_p16      h fixed at bootstrap 16th pct 12.83                        n  33741  h   12.83  dV@6.25  +0.78  @8.22  +0.93  @15.23  +0.96  @20.23  +0.66  @26.91   +1.19 km/s  (0 s)
+   h_p84      h fixed at bootstrap 84th pct 23.41                        n  33741  h   23.41  dV@6.25  -0.08  @8.22  -0.10  @15.23  -0.10  @20.23  -0.07  @26.91   -0.12 km/s  (0 s)
+   nocov      C_RR = C_phiphi = 0 (info)                                 n  33741  h   21.15  dV@6.25  +0.07  @8.22  +1.24  @15.23  +0.10  @20.23  +0.10  @26.91   +0.41 km/s  (0 s)
+   R0_8.122   R0 8.122, v_y 245.61                                       n  33533  h   22.01  dV@6.25  -0.98  @8.22  -2.20  @15.23  -1.71  @20.23  -2.29  @26.91   -1.56 km/s  (0 s)
+   R0_8.275   R0 8.275, v_y 250.23                                       n  34090  h   21.65  dV@6.25  +2.67  @8.22  +1.54  @15.23  +2.42  @20.23  +3.53  @26.91   +2.79 km/s  (0 s)
+   R0_8.34    R0 8.34, v_y 252.20 (info)                                 n  34319  h   22.15  dV@6.25  +4.26  @8.22  +3.73  @15.23  +4.34  @20.23  +6.77  @26.91   +4.56 km/s  (0 s)
+   vy+3       v_y +3 km/s at R0 8.178                                    n  33741  h   21.96  dV@6.25  +2.82  @8.22  +2.77  @15.23  +2.75  @20.23  +2.92  @26.91   +2.14 km/s  (0 s)
+   vy-3       v_y -3 km/s at R0 8.178                                    n  33741  h   21.54  dV@6.25  -2.82  @8.22  -2.76  @15.23  -2.74  @20.23  -2.90  @26.91   -2.09 km/s  (0 s)
+   vx+1       v_x +1 km/s                                                n  33741  h   22.86  dV@6.25  -0.04  @8.22  +0.01  @15.23  -0.19  @20.23  +0.18  @26.91   -0.57 km/s  (0 s)
+   vx-1       v_x -1 km/s                                                n  33741  h   20.74  dV@6.25  +0.05  @8.22  -0.00  @15.23  +0.21  @20.23  -0.16  @26.91   +0.62 km/s  (0 s)
+   plx1.02    parallax x 1.02 (distances -2 %)                           n  34212  h   18.10  dV@6.25  +1.01  @8.22  +0.37  @15.23  +0.93  @20.23  -0.19  @26.91   -7.66 km/s  (0 s)
+   plx0.98    parallax x 0.98 (distances +2 %)                           n  33262  h   16.48  dV@6.25  +0.60  @8.22  +0.51  @15.23  -0.28  @20.23  +1.12  @26.91  +17.87 km/s  (0 s)
+   plxd-      parallax x (1 - 0.03 d/10 kpc)                             n  33420  h   18.27  dV@6.25  +0.31  @8.22  +0.22  @15.23  -0.17  @20.23  +3.79  @26.91   +9.39 km/s  (0 s)
+   plxd+      parallax x (1 + 0.03 d/10 kpc)                             n  34088  h   20.69  dV@6.25  +0.55  @8.22  -1.20  @15.23  +1.32  @20.23  -4.09  @26.91  -26.56 km/s  (0 s)
+   plx1.05    parallax x 1.05 (info)                                     n  34866  h   25.03  dV@6.25  +0.33  @8.22  -1.18  @15.23  +2.98  @20.23  -4.35  @26.91   -6.16 km/s  (0 s)
+   plx0.95    parallax x 0.95 (info)                                     n  32526  h   17.41  dV@6.25  +0.57  @8.22  -0.08  @15.23  +2.37  @20.23  +3.84  @26.91   +9.23 km/s  (0 s)
+   wedge15    wedge +-15 deg (info)                                      n  22331  h   19.41  dV@6.25  +0.02  @8.22  -1.54  @15.23  -0.40  @20.23  -0.55  @26.91  +27.89 km/s  (0 s)
+   wedge45    wedge +-45 deg (info)                                      n  38990  h   21.66  dV@6.25  -0.89  @8.22  -0.56  @15.23  +1.98  @20.23  +1.06  @26.91  +10.64 km/s  (0 s)
+   z0.5       |z| < 0.5 kpc at all R, flare allowance dropped (info)     n  20517  h    9.04  dV@6.25  +3.08  @8.22  -1.60  @15.23  +0.82  @20.23  -4.77  @26.91    +nan km/s  (0 s)
+   z0.5flare  |z| < 0.5 kpc or |z|/R < tan 6 deg (info)                  n  33094  h   22.91  dV@6.25  +0.74  @8.22  -0.82  @15.23  -0.07  @20.23  -0.05  @26.91   -0.08 km/s  (0 s)
+   trim5      five lowest parallax-S/N stars per bin removed (info)      n  33536  h   14.23  dV@6.25  +0.67  @8.22  +1.91  @15.23  +0.71  @20.23  +0.18  @26.91    +nan km/s  (0 s)
+   R0_8.122_t R0 8.122 (v_y scaled), star-tagged                         n  33741  h   21.64  dV@6.25  -1.70  @8.22  -1.67  @15.23  -1.72  @20.23  -1.84  @26.91   -1.54 km/s  (0 s)
+   R0_8.275_t R0 8.275 (v_y scaled), star-tagged                         n  33741  h   21.92  dV@6.25  +2.94  @8.22  +2.90  @15.23  +2.98  @20.23  +3.19  @26.91   +2.69 km/s  (0 s)
+   R0_8.34_t  R0 8.34 (v_y scaled), star-tagged (info)                   n  33741  h   22.07  dV@6.25  +4.91  @8.22  +4.85  @15.23  +4.98  @20.23  +5.34  @26.91   +4.52 km/s  (0 s)
+   plx1.02_t  parallax x 1.02, star-tagged                               n  33741  h   21.78  dV@6.25  +0.48  @8.22  -0.47  @15.23  -0.12  @20.23  -0.44  @26.91   -1.56 km/s  (0 s)
+   plx0.98_t  parallax x 0.98, star-tagged                               n  33741  h   21.70  dV@6.25  -0.49  @8.22  +0.50  @15.23  +0.13  @20.23  +0.47  @26.91   +1.66 km/s  (0 s)
+   plxd-_t    parallax x (1 - 0.03 d/10 kpc), star-tagged                n  33741  h   23.56  dV@6.25  -0.27  @8.22  +0.09  @15.23  +0.07  @20.23  +0.85  @26.91   +4.97 km/s  (0 s)
+   plxd+_t    parallax x (1 + 0.03 d/10 kpc), star-tagged                n  33741  h   20.25  dV@6.25  +0.26  @8.22  -0.09  @15.23  -0.06  @20.23  -0.76  @26.91   -4.13 km/s  (0 s)
+   plx1.05_t  parallax x 1.05, star-tagged (info)                        n  33741  h   21.88  dV@6.25  +1.17  @8.22  -1.12  @15.23  -0.27  @20.23  -1.06  @26.91   -3.73 km/s  (0 s)
+   plx0.95_t  parallax x 0.95, star-tagged (info)                        n  33741  h   21.67  dV@6.25  -1.26  @8.22  +1.32  @15.23  +0.34  @20.23  +1.23  @26.91   +4.35 km/s  (0 s)
+   plx1.02_th parallax x 1.02, star-tagged, h held 21.74 (info)          n  33741  h   21.74  dV@6.25  +0.48  @8.22  -0.47  @15.23  -0.11  @20.23  -0.44  @26.91   -1.56 km/s  (0 s)
+   plx0.98_th parallax x 0.98, star-tagged, h held 21.74 (info)          n  33741  h   21.74  dV@6.25  -0.49  @8.22  +0.50  @15.23  +0.13  @20.23  +0.47  @26.91   +1.66 km/s  (0 s)
+   nocov_hh   C_RR = C_phiphi = 0, h held 21.74 (info)                   n  33741  h   21.74  dV@6.25  +0.04  @8.22  +1.20  @15.23  +0.06  @20.23  +0.07  @26.91   +0.36 km/s  (0 s)
+   trim5_hh   five lowest-S/N stars per bin removed, h held 21.74 (info) n  33536  h   21.74  dV@6.25  +0.08  @8.22  +1.20  @15.23  -0.03  @20.23  -0.35  @26.91    +nan km/s  (0 s)
+   wedge15_hh wedge +-15 deg, h held 21.74 (info)                        n  22331  h   21.74  dV@6.25  -0.12  @8.22  -1.70  @15.23  -0.59  @20.23  -0.68  @26.91  +27.63 km/s  (0 s)
+   wedge45_hh wedge +-45 deg, h held 21.74 (info)                        n  38990  h   21.74  dV@6.25  -0.89  @8.22  -0.56  @15.23  +1.98  @20.23  +1.06  @26.91  +10.63 km/s  (0 s)
+   z0.5_hh    |z| < 0.5 kpc at all R, h held 21.74 (info)                n  20517  h   21.74  dV@6.25  +1.58  @8.22  -3.14  @15.23  -0.98  @20.23  -5.98  @26.91    +nan km/s  (0 s)
+   inj0       parallax noise re-injected, draw 0 (info)                  n  33680  h   17.25  dV@6.25  +1.84  @8.22  +0.93  @15.23  +2.29  @20.23  +5.37  @26.91  +15.86 km/s  (0 s)
+   inj1       parallax noise re-injected, draw 1 (info)                  n  33701  h   15.13  dV@6.25  +1.34  @8.22  -1.49  @15.23  +1.95  @20.23  +0.90  @26.91  +10.25 km/s  (0 s)
+   inj2       parallax noise re-injected, draw 2 (info)                  n  33664  h   18.19  dV@6.25  +0.61  @8.22  +1.23  @15.23  +1.56  @20.23  +0.76  @26.91  +13.81 km/s  (0 s)
+   inj3       parallax noise re-injected, draw 3 (info)                  n  33647  h   25.34  dV@6.25  +0.79  @8.22  -1.53  @15.23  +0.67  @20.23  -0.66  @26.91    +nan km/s  (0 s)
+   inj4       parallax noise re-injected, draw 4 (info)                  n  33682  h   25.87  dV@6.25  +1.32  @8.22  -0.01  @15.23  +2.13  @20.23  -0.99  @26.91   +0.33 km/s  (0 s)
+   inj5       parallax noise re-injected, draw 5 (info)                  n  33636  h   19.69  dV@6.25  -0.42  @8.22  +1.30  @15.23  +1.10  @20.23  +1.53  @26.91  -16.57 km/s  (0 s)
+   inj6       parallax noise re-injected, draw 6 (info)                  n  33725  h   21.80  dV@6.25  +0.24  @8.22  +0.24  @15.23  +1.74  @20.23  -0.77  @26.91  +12.05 km/s  (0 s)
+   inj7       parallax noise re-injected, draw 7 (info)                  n  33667  h   25.63  dV@6.25  -0.13  @8.22  -2.96  @15.23  -0.07  @20.23  +2.07  @26.91  +19.50 km/s  (0 s)
+   inj8       parallax noise re-injected, draw 8 (info)                  n  33635  h   22.08  dV@6.25  -2.02  @8.22  +1.21  @15.23  +0.34  @20.23  +0.22  @26.91   -0.46 km/s  (0 s)
+   inj9       parallax noise re-injected, draw 9 (info)                  n  33704  h   22.87  dV@6.25  +0.58  @8.22  -1.93  @15.23  -0.07  @20.23  +1.26  @26.91  +26.60 km/s  (0 s)
+   inj_mean   parallax noise re-injected (10 draws), mean dV %: @6.25 +0.18+-0.15  @8.22 -0.13+-0.21  @15.23 +0.53+-0.13  @20.23 +0.48+-0.29  @23.26 +0.21+-1.12  @26.91 +5.13+-2.43
+
+2f. DROPPED CROSS TERM (R/nu) d(nu <v_R v_z>)/dz, estimated from the data (information; no rerun needed)
+    per bin: slope a of (v_R v_z - C_Rz) against z (OLS); bound T = R a (the d<v_R v_z>/dz piece; for a vertically complete
+    exponential sample the nu-gradient piece cancels it on average, so the true term lies between about 0 and T);
+    reference: spherical alignment gives R a = <v_R^2> - <v_z^2>. Including the term changes v_c^2 by -T.
+   R   6.25 N   779 <|z|>  0.29  a     +69.3 +-    93.3 (S/N>=5:     +70.6 +-    93.4) km2/s2/kpc  T      +433  dV  -0.94 (-0.41 %)  [S/N>=5  -0.96]  sph.align dV  -3.04 (-1.32 %)
+   R   6.75 N   712 <|z|>  0.28  a    +779.2 +-   103.9 (S/N>=5:    +782.6 +-   103.3) km2/s2/kpc  T     +5256  dV -11.76 (-5.13 %)  [S/N>=5 -11.81]  sph.align dV  -2.96 (-1.29 %)
+   R   7.23 N   832 <|z|>  0.34  a    +300.0 +-    73.4 (S/N>=5:    +301.0 +-    73.5) km2/s2/kpc  T     +2168  dV  -4.72 (-2.03 %)  [S/N>=5  -4.73]  sph.align dV  -2.58 (-1.11 %)
+   R   7.83 N  1675 <|z|>  0.49  a     +91.2 +-    44.0 (S/N>=5:     +92.4 +-    43.3) km2/s2/kpc  T      +715  dV  -1.57 (-0.69 %)  [S/N>=5  -1.59]  sph.align dV  -2.97 (-1.30 %)
+   R   8.22 N  2324 <|z|>  0.54  a    +175.3 +-    58.8 (S/N>=5:    +142.2 +-    34.4) km2/s2/kpc  T     +1442  dV  -3.15 (-1.36 %)  [S/N>=5  -2.55]  sph.align dV  -2.79 (-1.21 %)
+   R   8.76 N  1464 <|z|>  0.45  a    +949.9 +-  1116.5 (S/N>=5:    +118.0 +-    39.6) km2/s2/kpc  T     +8318  dV -18.98 (-8.30 %)  [S/N>=5  -2.27]  sph.align dV  -3.58 (-1.57 %)
+   R   9.26 N  2197 <|z|>  0.39  a     +74.7 +-    29.7 (S/N>=5:     +74.7 +-    29.7) km2/s2/kpc  T      +692  dV  -1.51 (-0.66 %)  [S/N>=5  -1.51]  sph.align dV  -1.99 (-0.87 %)
+   R   9.75 N  2523 <|z|>  0.37  a    +118.1 +-    31.5 (S/N>=5:    +117.2 +-    31.5) km2/s2/kpc  T     +1152  dV  -2.54 (-1.11 %)  [S/N>=5  -2.52]  sph.align dV  -2.01 (-0.88 %)
+   R  10.25 N  2573 <|z|>  0.36  a     +72.6 +-    29.7 (S/N>=5:     +72.7 +-    29.8) km2/s2/kpc  T      +745  dV  -1.64 (-0.72 %)  [S/N>=5  -1.64]  sph.align dV  -1.89 (-0.83 %)
+   R  10.75 N  2557 <|z|>  0.37  a     +91.9 +-    24.6 (S/N>=5:     +91.6 +-    24.6) km2/s2/kpc  T      +988  dV  -2.19 (-0.97 %)  [S/N>=5  -2.18]  sph.align dV  -1.72 (-0.76 %)
+   R  11.25 N  2720 <|z|>  0.39  a    +106.0 +-    23.6 (S/N>=5:    +105.9 +-    23.6) km2/s2/kpc  T     +1192  dV  -2.65 (-1.17 %)  [S/N>=5  -2.65]  sph.align dV  -1.53 (-0.67 %)
+   R  11.75 N  2442 <|z|>  0.41  a     +61.1 +-    24.1 (S/N>=5:     +58.9 +-    23.9) km2/s2/kpc  T      +718  dV  -1.59 (-0.70 %)  [S/N>=5  -1.53]  sph.align dV  -1.30 (-0.57 %)
+   R  12.24 N  2305 <|z|>  0.41  a     +21.7 +-    23.0 (S/N>=5:     +22.1 +-    23.1) km2/s2/kpc  T      +266  dV  -0.59 (-0.26 %)  [S/N>=5  -0.60]  sph.align dV  -1.25 (-0.55 %)
+   R  12.74 N  2007 <|z|>  0.44  a     +14.1 +-    23.0 (S/N>=5:     +13.2 +-    22.9) km2/s2/kpc  T      +180  dV  -0.40 (-0.18 %)  [S/N>=5  -0.37]  sph.align dV  -1.24 (-0.55 %)
+   R  13.23 N  1676 <|z|>  0.49  a      +9.6 +-    26.2 (S/N>=5:      +7.9 +-    26.2) km2/s2/kpc  T      +126  dV  -0.28 (-0.13 %)  [S/N>=5  -0.23]  sph.align dV  -1.34 (-0.60 %)
+   R  13.74 N  1312 <|z|>  0.53  a     +24.6 +-    24.1 (S/N>=5:     +25.8 +-    24.1) km2/s2/kpc  T      +338  dV  -0.76 (-0.34 %)  [S/N>=5  -0.80]  sph.align dV  -1.05 (-0.47 %)
+   R  14.23 N   948 <|z|>  0.55  a     +49.7 +-    30.9 (S/N>=5:     +50.6 +-    31.0) km2/s2/kpc  T      +707  dV  -1.61 (-0.73 %)  [S/N>=5  -1.64]  sph.align dV  -1.10 (-0.50 %)
+   R  14.73 N   651 <|z|>  0.57  a      -7.5 +-    34.6 (S/N>=5:     -11.0 +-    34.6) km2/s2/kpc  T      -111  dV  +0.25 (+0.11 %)  [S/N>=5  +0.37]  sph.align dV  -0.78 (-0.35 %)
+   R  15.23 N   454 <|z|>  0.61  a      -2.3 +-    39.8 (S/N>=5:      -3.5 +-    40.1) km2/s2/kpc  T       -36  dV  +0.08 (+0.04 %)  [S/N>=5  +0.12]  sph.align dV  -0.67 (-0.31 %)
+   R  15.72 N   332 <|z|>  0.67  a     -24.5 +-    40.3 (S/N>=5:     -27.6 +-    40.5) km2/s2/kpc  T      -385  dV  +0.87 (+0.40 %)  [S/N>=5  +0.98]  sph.align dV  -1.01 (-0.46 %)
+   R  16.24 N   245 <|z|>  0.70  a     +33.0 +-    66.3 (S/N>=5:     +33.2 +-    66.6) km2/s2/kpc  T      +536  dV  -1.23 (-0.57 %)  [S/N>=5  -1.24]  sph.align dV  -0.75 (-0.35 %)
+   R  16.77 N   157 <|z|>  0.72  a     -37.6 +-    58.9 (S/N>=5:     -39.4 +-    59.0) km2/s2/kpc  T      -631  dV  +1.45 (+0.66 %)  [S/N>=5  +1.51]  sph.align dV  -0.89 (-0.41 %)
+   R  17.22 N   152 <|z|>  0.76  a     -81.9 +-    67.1 (S/N>=5:     -81.1 +-    67.3) km2/s2/kpc  T     -1410  dV  +3.20 (+1.46 %)  [S/N>=5  +3.17]  sph.align dV  -0.14 (-0.06 %)
+   R  17.77 N   114 <|z|>  0.78  a     -85.8 +-    59.2 (S/N>=5:     -87.5 +-    59.8) km2/s2/kpc  T     -1525  dV  +3.53 (+1.65 %)  [S/N>=5  +3.59]  sph.align dV  -0.26 (-0.12 %)
+   R  18.27 N   102 <|z|>  0.79  a     -58.1 +-    67.9 (S/N>=5:     -58.1 +-    67.9) km2/s2/kpc  T     -1061  dV  +2.47 (+1.15 %)  [S/N>=5  +2.47]  sph.align dV  -0.27 (-0.13 %)
+   R  18.75 N    95 <|z|>  0.80  a     +23.7 +-    62.7 (S/N>=5:     +33.2 +-    63.6) km2/s2/kpc  T      +444  dV  -1.06 (-0.50 %)  [S/N>=5  -1.49]  sph.align dV  -0.28 (-0.13 %)
+   R  19.23 N    75 <|z|>  0.95  a      +5.9 +-    56.7 (S/N>=5:      +5.9 +-    56.7) km2/s2/kpc  T      +114  dV  -0.27 (-0.13 %)  [S/N>=5  -0.27]  sph.align dV  +0.07 (+0.03 %)
+   R  19.72 N    69 <|z|>  0.90  a     -25.7 +-    58.7 (S/N>=5:     -25.7 +-    58.7) km2/s2/kpc  T      -506  dV  +1.22 (+0.59 %)  [S/N>=5  +1.22]  sph.align dV  -0.26 (-0.12 %)
+   R  20.23 N    64 <|z|>  0.92  a      -6.1 +-    43.9 (S/N>=5:      -6.1 +-    43.9) km2/s2/kpc  T      -124  dV  +0.31 (+0.15 %)  [S/N>=5  +0.31]  sph.align dV  +0.42 (+0.21 %)
+   R  20.75 N    45 <|z|>  1.13  a     +16.6 +-    36.4 (S/N>=5:     +16.6 +-    36.4) km2/s2/kpc  T      +344  dV  -0.88 (-0.45 %)  [S/N>=5  -0.88]  sph.align dV  +0.24 (+0.12 %)
+   R  21.22 N    34 <|z|>  0.92  a      +5.8 +-    70.8 (S/N>=5:      +5.8 +-    70.8) km2/s2/kpc  T      +124  dV  -0.31 (-0.15 %)  [S/N>=5  -0.31]  sph.align dV  +0.11 (+0.05 %)
+   R  21.74 N    30 <|z|>  1.08  a     -24.5 +-   104.9 (S/N>=5:     -24.5 +-   104.9) km2/s2/kpc  T      -533  dV  +1.33 (+0.66 %)  [S/N>=5  +1.33]  sph.align dV  -0.05 (-0.02 %)
+   R  22.23 N    15 <|z|>  0.93  a     -92.2 +-   186.0 (S/N>=5:     -92.2 +-   186.0) km2/s2/kpc  T     -2051  dV  +5.16 (+2.64 %)  [S/N>=5  +5.16]  sph.align dV  +0.84 (+0.43 %)
+   R  22.71 N    12 <|z|>  1.39  a    +301.3 +-   184.8 (S/N>=5:    +301.3 +-   184.8) km2/s2/kpc  T     +6842  dV -16.71 (-7.84 %)  [S/N>=5 -16.71]  sph.align dV  -3.70 (-1.74 %)
+   R  23.26 N    15 <|z|>  1.23  a    +108.9 +-   121.0 (S/N>=5:    +108.9 +-   121.0) km2/s2/kpc  T     +2534  dV  -6.57 (-3.35 %)  [S/N>=5  -6.57]  sph.align dV  -0.02 (-0.01 %)
+   R  23.60 N     7 <|z|>  1.30  a     -76.5 +-    66.9 (S/N>=5:     -76.5 +-    66.9) km2/s2/kpc  T     -1806  dV  +4.74 (+2.52 %)  [S/N>=5  +4.74]  sph.align dV  -0.12 (-0.06 %)
+   R  24.55 N     6 <|z|>  0.63  a   +1140.1 +-   239.3 (S/N>=5:   +1140.1 +-   239.3) km2/s2/kpc  T    +27993  dV -92.07 (-46.49 %)  [S/N>=5 -92.07]  sph.align dV  +0.71 (+0.36 %)
+   R  25.42 N     6 <|z|>  1.20  a     -10.4 +-   111.5 (S/N>=5:     -10.4 +-   111.5) km2/s2/kpc  T      -265  dV  +0.70 (+0.37 %)  [S/N>=5  +0.70]  sph.align dV  -0.83 (-0.44 %)
+   R  26.91 N     5 <|z|>  1.10  a    -307.4 +-   436.1 (S/N>=5:    -307.4 +-   436.1) km2/s2/kpc  T     -8272  dV +22.10 (+12.55 %)  [S/N>=5 +22.10]  sph.align dV  +2.58 (+1.47 %)
+   R  30.86 N     5 <|z|>  1.15  a    +674.6 +-   402.5 (S/N>=5:      +nan +-     nan) km2/s2/kpc  T    +20820  dV -71.53 (-39.45 %)  [S/N>=5   +nan]  sph.align dV  +2.01 (+1.11 %)
+   R  61.98 N     5 <|z|>  4.19  a    -694.1 +-   653.5 (S/N>=5:    -694.1 +-   653.5) km2/s2/kpc  T    -43014  dV +37.44 (+6.74 %)  [S/N>=5 +37.44]  sph.align dV  -7.61 (-1.37 %)
+   bins with N >= 100 (25): measured slope a (S/N >= 5) vs spherical alignment: a = k a_sph with k = 0.93 +- 0.09; chi2 vs a_sph 64.5, vs a = 0 182.2 for 25 bins
+   the per-bin T is noise-dominated beyond about 16 kpc (and at 6.75, 8.76 kpc a few stars dominate); the budget's cross-term column
+   uses the spherical-alignment value (|dV_sph|) as the bound, which the well-measured bins follow; the true term, with the
+   vertical-density gradient piece, lies between about -0.7 and +1 times it for this sample's <|z|> (h_z 0.3-0.9 kpc).
+
+3. PER-BIN BUDGET (percent of V_diag; delta V moved back to the baseline R along the smooth curve; systematic terms = max |dV| of each pair)
+   random: h-held = bootstrap half-width with h fixed at 21.74 (sampling only); refit = the diagnostic's own bootstrap (h refit per resample)
+        R     N  V_froz  V_diag rnd_held rnd_ref    HNU      h     R0     vy     vx   dist    SYS dominant | cross_T nocovhh trim5hh wdg15hh wdg45hh  z0p5hh distful   reinj | assigned
+     6.25   779  229.30  230.43     0.49    0.55   0.71   0.34   1.28   1.22   0.02   0.21   1.95       R0 |    1.32    0.02    0.03    0.05    0.39    0.69    0.44    0.18 |      3.0
+     6.75   712  228.19  229.39     0.42    0.51   0.75   0.36   1.26   1.21   0.03   0.18   1.95       R0 |    1.29    0.02    0.01    0.55    0.65    0.69    1.09    0.57 |      3.0
+     7.23   832  231.01  232.17     0.40    0.42   0.72   0.34   1.23   1.19   0.02   0.04   1.89       R0 |    1.11    0.01    0.02    0.71    0.88    0.27    0.31    0.11 |      3.0
+     7.83  1675  227.19  228.57     1.04    1.13   0.86   0.41   1.30   1.24   0.03   0.13   2.04       R0 |    1.30    1.92    1.89    0.61    0.44    1.03    0.65    1.20 |      3.0
+     8.22  2324  229.40  230.74     0.41    0.47   0.84   0.40   1.26   1.20   0.01   0.22   1.98       R0 |    1.21    0.52    0.52    0.74    0.24    1.36    0.52    0.13 |      3.0
+     8.76  1464  227.70  228.62     0.78    0.86   0.58   0.28   1.27   1.23   0.01   0.20   1.90       R0 |    1.57    0.80    0.81    1.30    0.67    0.29    0.64    0.13 |      3.0
+     9.26  2197  228.32  229.45     0.19    0.26   0.71   0.34   1.28   1.23   0.01   0.13   1.94       R0 |    0.87    0.01    0.00    0.22    0.18    0.20    0.31    0.42 |      3.0
+     9.75  2523  226.80  228.02     0.18    0.29   0.78   0.37   1.29   1.23   0.01   0.11   1.98       R0 |    0.88    0.01    0.01    0.22    0.03    0.06    0.35    0.08 |      3.0
+    10.25  2573  226.88  228.11     0.19    0.33   0.78   0.37   1.29   1.22   0.01   0.12   1.98       R0 |    0.83    0.01    0.01    0.34    0.08    0.14    0.20    0.11 |      3.0
+    10.75  2557  225.57  226.76     0.19    0.27   0.76   0.36   1.30   1.24   0.03   0.10   1.98       R0 |    0.76    0.02    0.01    0.52    0.00    0.04    0.38    0.12 |      3.0
+    11.25  2720  224.90  226.07     0.20    0.31   0.75   0.36   1.30   1.24   0.04   0.10   1.99       R0 |    0.67    0.02    0.00    0.22    0.10    0.14    0.26    0.00 |      3.0
+    11.75  2442  224.92  226.04     0.19    0.25   0.71   0.34   1.31   1.25   0.05   0.10   1.98       R0 |    0.57    0.02    0.02    0.27    0.24    0.10    0.15    0.04 |      3.0
+    12.24  2305  224.89  226.01     0.20    0.28   0.72   0.34   1.32   1.26   0.06   0.11   1.99       R0 |    0.55    0.02    0.02    0.44    0.15    0.02    0.31    0.16 |      3.0
+    12.74  2007  223.39  224.55     0.23    0.31   0.75   0.36   1.32   1.26   0.07   0.12   2.01       R0 |    0.55    0.02    0.05    0.36    0.20    0.01    0.31    0.14 |      3.0
+    13.23  1676  223.17  224.46     0.29    0.33   0.83   0.40   1.33   1.26   0.09   0.15   2.06       R0 |    0.60    0.03    0.01    0.14    0.32    0.27    0.26    0.21 |      3.0
+    13.74  1312  220.82  222.01     0.26    0.34   0.77   0.37   1.34   1.27   0.10   0.13   2.04       R0 |    0.47    0.03    0.02    0.06    0.27    0.03    0.50    0.23 |      3.0
+    14.23   948  219.65  220.95     0.29    0.37   0.85   0.41   1.36   1.28   0.12   0.10   2.09       R0 |    0.50    0.03    0.02    0.15    0.09    0.15    0.17    0.17 |      3.0
+    14.73   651  218.31  219.53     0.38    0.43   0.80   0.38   1.36   1.27   0.09   0.09   2.06       R0 |    0.35    0.03    0.10    0.23    0.18    0.50    0.41    0.08 |      3.0
+    15.23   454  216.13  217.53     0.46    0.54   0.92   0.44   1.37   1.26   0.10   0.06   2.13       R0 |    0.31    0.03    0.02    0.27    0.91    0.45    0.61    0.53 |      3.0
+    15.72   332  218.63  220.14     0.52    0.54   0.99   0.47   1.36   1.25   0.07   0.12   2.15       R0 |    0.46    0.03    0.10    0.23    0.04    0.07    0.74    0.28 |      3.0
+    16.24   245  216.60  218.13     0.77    0.67   1.00   0.48   1.34   1.21   0.03   0.12   2.12       R0 |    0.35    0.04    0.09    0.81    0.19    0.41    0.70    0.04 |      3.0
+    16.77   157  216.02  217.50     0.69    0.70   0.97   0.47   1.35   1.22   0.05   0.14   2.12       R0 |    0.41    0.04    0.02    0.62    0.66    1.20    0.64    0.24 |      3.0
+    17.22   152  217.63  219.03     0.74    0.85   0.92   0.44   1.36   1.23   0.01   0.15   2.10       R0 |    0.06    0.03    0.34    0.71    0.52    2.76    1.02    0.85 |      3.0
+    17.77   114  213.28  214.43     0.86    0.83   0.77   0.37   1.44   1.32   0.02   0.16   2.14       R0 |    0.12    0.03    0.12    0.46    0.52    2.15    1.07    0.02 |      3.0
+    18.27   102  212.36  213.80     1.10    1.22   0.97   0.46   1.40   1.26   0.07   0.21   2.18       R0 |    0.13    0.03    0.21    0.17    1.29    1.34    0.77    0.24 |      3.0
+    18.75    95  209.12  210.42     0.81    0.90   0.88   0.42   1.47   1.33   0.09   0.17   2.22       R0 |    0.13    0.04    0.18    1.26    1.31    2.30    1.33    0.67 |      3.0
+    19.23    75  207.19  208.48     0.80    0.84   0.89   0.43   1.51   1.38   0.10   0.27   2.28       R0 |    0.03    0.03    0.10    0.04    0.12    1.70    1.33    0.88 |      3.0
+    19.72    69  205.24  206.47     0.65    0.70   0.86   0.41   1.54   1.41   0.07   0.41   2.34       R0 |    0.12    0.04    0.04    0.41    1.01    0.08    1.26    0.09 |      3.0
+    20.23    64  201.87  202.82     1.03    1.09   0.68   0.32   1.57   1.44   0.09   0.42   2.30       R0 |    0.21    0.03    0.17    0.33    0.52    2.95    2.02    0.48 |      3.0
+    20.75    45  195.64  196.52     1.57    1.68   0.64   0.31   1.62   1.48   0.07   0.59   2.38       R0 |    0.12    0.05    0.01    0.32    1.81    1.80    2.72    1.86 |      3.0
+    21.22    34  199.21  200.08     1.00    1.19   0.63   0.30   1.62   1.47   0.07   0.58   2.37       R0 |    0.05    0.03    0.62    1.43    1.40    0.84    1.65    0.97 |      3.0
+    21.74    30  198.71  200.17     1.38    1.34   1.05   0.50   1.64   1.50   0.08   0.92   2.67       R0 |    0.02    0.05    0.07    3.59    2.15    2.59    1.87    0.14 |      3.0
+    22.23    15  194.57  195.96     2.20    2.35   1.02   0.49   1.69   1.53   0.04   0.77   2.66       R0 |    0.43    0.08    1.24    1.77    2.92    2.18    9.03    1.77 |     15.0
+    22.71    12  208.26  213.05     7.97    8.29   3.17   1.53   1.41   1.18   0.26   1.22   4.17      HNU |    1.74    0.10    3.54    3.69    1.24   12.18    9.75    5.40 |     15.0
+    23.26    15  194.30  196.19     2.73    2.91   1.38   0.66   1.64   1.43   0.22   0.81   2.79       R0 |    0.01    0.07    1.49    2.97    4.33    2.64    8.20    0.21 |     15.0
+    23.60     7  187.19  188.28     3.46    3.49   0.83   0.40   1.63   1.39   0.09   0.85   2.48       R0 |    0.06    0.10     nan    5.34    1.96    0.90    7.84    7.01 |     15.0
+    24.55     6  196.18  198.05     6.20    5.99   1.35   0.65   1.45   1.19   0.30   1.42   2.80       R0 |    0.36    0.06     nan     nan    4.50    3.11    6.30    2.69 |     15.0
+    25.42     6  186.45  188.79     5.18    4.90   1.77   0.85   1.95   1.76   0.17   2.15   3.93     dist |    0.44    0.18     nan     nan    1.09     nan    6.74    2.80 |     15.0
+    26.91     5  174.39  176.12    13.44   13.30   1.41   0.68   1.53   1.22   0.35   2.82   3.79     dist |    1.47    0.20     nan   15.69    6.04     nan   15.08    5.13 |     15.0
+    30.86     5  176.29  181.30    14.60   14.12   3.87   1.87   1.56   1.09   0.07   7.57   8.91     dist |    1.11    0.80     nan     nan    0.16     nan   23.15    1.81 |      nan
+    61.98     5  519.62  555.75    19.34   19.02   8.73   4.27   0.51   0.02   0.45  64.67  65.40     dist |    1.37    0.12     nan   42.84   11.20     nan  112.18   51.19 |      nan
+
+   COHERENCE (signed dV % of one member per term, scored bins 6-27.5 kpc, weights 1/rnd_held^2):
+   fit dV% = c0 + c1 (R - 15 kpc)/10 kpc; rms_res = weighted rms of the residual; 'coherent' if rms_res < 0.25 max(|c0|, |c1|)
+   hnu2.5     c0  +0.81 %  c1  +0.13 %/10kpc  rms_res  0.06 %  -> COHERENT    dslope15-27.5 +0.0133  dslope15-22 -0.0062  dV20 +1.55  dVc(R0) +1.94 km/s
+   hnu3.5     c0  -0.58 %  c1  -0.10 %/10kpc  rms_res  0.04 %  -> COHERENT    dslope15-27.5 -0.0101  dslope15-22 +0.0046  dV20 -1.12  dVc(R0) -1.39 km/s
+   h_p16      c0  +0.39 %  c1  +0.06 %/10kpc  rms_res  0.03 %  -> COHERENT    dslope15-27.5 +0.0065  dslope15-22 -0.0030  dV20 +0.74  dVc(R0) +0.93 km/s
+   h_p84      c0  -0.04 %  c1  -0.01 %/10kpc  rms_res  0.00 %  -> COHERENT    dslope15-27.5 -0.0007  dslope15-22 +0.0003  dV20 -0.08  dVc(R0) -0.10 km/s
+   vy+3       c0  +1.29 %  c1  +0.11 %/10kpc  rms_res  0.02 %  -> COHERENT    dslope15-27.5 +0.0036  dslope15-22 +0.0083  dV20 +2.92  dVc(R0) +2.78 km/s
+   vy-3       c0  -1.28 %  c1  -0.11 %/10kpc  rms_res  0.02 %  -> COHERENT    dslope15-27.5 -0.0035  dslope15-22 -0.0085  dV20 -2.90  dVc(R0) -2.77 km/s
+   vx+1       c0  -0.04 %  c1  -0.02 %/10kpc  rms_res  0.04 %  -> bin-to-bin  dslope15-27.5 +0.0016  dslope15-22 +0.0044  dV20 +0.17  dVc(R0) +0.02 km/s
+   vx-1       c0  +0.05 %  c1  +0.03 %/10kpc  rms_res  0.04 %  -> bin-to-bin  dslope15-27.5 -0.0014  dslope15-22 -0.0042  dV20 -0.14  dVc(R0) -0.01 km/s
+   R0_8.122_t c0  -0.79 %  c1  -0.10 %/10kpc  rms_res  0.01 %  -> COHERENT    dslope15-27.5 -0.0008  dslope15-22 -0.0028  dV20 -2.03  dVc(R0) -1.42 km/s
+   R0_8.275_t c0  +1.37 %  c1  +0.18 %/10kpc  rms_res  0.02 %  -> COHERENT    dslope15-27.5 +0.0015  dslope15-22 +0.0049  dV20 +3.53  dVc(R0) +2.34 km/s
+   R0_8.34_t  c0  +2.30 %  c1  +0.30 %/10kpc  rms_res  0.04 %  -> COHERENT    dslope15-27.5 +0.0026  dslope15-22 +0.0081  dV20 +5.90  dVc(R0) +3.93 km/s
+   plx1.02_t  c0  -0.14 %  c1  -0.12 %/10kpc  rms_res  0.06 %  -> bin-to-bin  dslope15-27.5 +0.0019  dslope15-22 -0.0074  dV20 -1.35  dVc(R0) -0.41 km/s
+   plx0.98_t  c0  +0.15 %  c1  +0.12 %/10kpc  rms_res  0.06 %  -> bin-to-bin  dslope15-27.5 -0.0019  dslope15-22 -0.0074  dV20 +1.39  dVc(R0) +0.43 km/s
+   plxd-_t    c0  +0.15 %  c1  +0.26 %/10kpc  rms_res  0.06 %  -> COHERENT    dslope15-27.5 +0.0372  dslope15-22 -0.0030  dV20 +1.89  dVc(R0) +0.06 km/s
+   plxd+_t    c0  -0.13 %  c1  -0.23 %/10kpc  rms_res  0.05 %  -> COHERENT    dslope15-27.5 -0.0007  dslope15-22 -0.0121  dV20 -3.69  dVc(R0) -0.06 km/s
+   plx1.05_t  c0  -0.33 %  c1  -0.28 %/10kpc  rms_res  0.14 %  -> bin-to-bin  dslope15-27.5 -0.0139  dslope15-22 -0.0400  dV20 -5.22  dVc(R0) -0.98 km/s
+   plx0.95_t  c0  +0.39 %  c1  +0.32 %/10kpc  rms_res  0.15 %  -> bin-to-bin  dslope15-27.5 +0.0439  dslope15-22 +0.0181  dV20 +2.35  dVc(R0) +1.12 km/s
+   plx1.02_th c0  -0.14 %  c1  -0.12 %/10kpc  rms_res  0.06 %  -> bin-to-bin  dslope15-27.5 +0.0019  dslope15-22 -0.0074  dV20 -1.34  dVc(R0) -0.40 km/s
+   plx0.98_th c0  +0.15 %  c1  +0.12 %/10kpc  rms_res  0.06 %  -> bin-to-bin  dslope15-27.5 -0.0019  dslope15-22 -0.0074  dV20 +1.39  dVc(R0) +0.43 km/s
+   R0_8.122   c0  -0.80 %  c1  -0.03 %/10kpc  rms_res  0.15 %  -> COHERENT    dslope15-27.5 +0.0044  dslope15-22 -0.0055  dV20 -1.87  dVc(R0) -2.20 km/s
+   R0_8.275   c0  +1.41 %  c1  +0.27 %/10kpc  rms_res  0.17 %  -> COHERENT    dslope15-27.5 +0.0065  dslope15-22 +0.0213  dV20 +3.87  dVc(R0) +1.74 km/s
+   R0_8.34    c0  +2.33 %  c1  +0.45 %/10kpc  rms_res  0.21 %  -> COHERENT    dslope15-27.5 +0.0116  dslope15-22 +0.0314  dV20 +5.83  dVc(R0) +4.14 km/s
+   plx1.02    c0  -0.01 %  c1  +0.01 %/10kpc  rms_res  0.28 %  -> bin-to-bin  dslope15-27.5 -0.0561  dslope15-22 -0.0132  dV20 -0.26  dVc(R0) +0.21 km/s
+   plx0.98    c0  +0.33 %  c1  +0.16 %/10kpc  rms_res  0.29 %  -> bin-to-bin  dslope15-27.5 +0.0506  dslope15-22 +0.0061  dV20 +1.12  dVc(R0) +0.63 km/s
+   plxd-      c0  +0.32 %  c1  +0.38 %/10kpc  rms_res  0.32 %  -> bin-to-bin  dslope15-27.5 +0.0607  dslope15-22 +0.0136  dV20 +2.14  dVc(R0) +0.13 km/s
+   plxd+      c0  -0.11 %  c1  -0.11 %/10kpc  rms_res  0.37 %  -> bin-to-bin  dslope15-27.5 -0.0950  dslope15-22 -0.0056  dV20 -3.28  dVc(R0) -1.03 km/s
+   plx1.05    c0  -0.38 %  c1  -0.17 %/10kpc  rms_res  0.48 %  -> bin-to-bin  dslope15-27.5 -0.0481  dslope15-22 -0.0144  dV20 -4.03  dVc(R0) -1.23 km/s
+   plx0.95    c0  +0.53 %  c1  +0.35 %/10kpc  rms_res  0.46 %  -> bin-to-bin  dslope15-27.5 +0.0635  dslope15-22 +0.0028  dV20 +3.28  dVc(R0) +0.07 km/s
+   hnu2.0     c0  +2.02 %  c1  +0.33 %/10kpc  rms_res  0.14 %  -> COHERENT    dslope15-27.5 +0.0319  dslope15-22 -0.0152  dV20 +3.86  dVc(R0) +4.81 km/s
+   hnu4.0     c0  -1.02 %  c1  -0.17 %/10kpc  rms_res  0.07 %  -> COHERENT    dslope15-27.5 -0.0179  dslope15-22 +0.0080  dV20 -1.96  dVc(R0) -2.44 km/s
+   h15        c0  +0.25 %  c1  +0.04 %/10kpc  rms_res  0.02 %  -> COHERENT    dslope15-27.5 +0.0042  dslope15-22 -0.0019  dV20 +0.48  dVc(R0) +0.60 km/s
+   h25        c0  -0.07 %  c1  -0.01 %/10kpc  rms_res  0.01 %  -> COHERENT    dslope15-27.5 -0.0012  dslope15-22 +0.0006  dV20 -0.14  dVc(R0) -0.18 km/s
+   h40        c0  -0.26 %  c1  -0.04 %/10kpc  rms_res  0.02 %  -> COHERENT    dslope15-27.5 -0.0044  dslope15-22 +0.0020  dV20 -0.49  dVc(R0) -0.61 km/s
+   nocov      c0  +0.03 %  c1  -0.07 %/10kpc  rms_res  0.13 %  -> bin-to-bin  dslope15-27.5 +0.0025  dslope15-22 +0.0002  dV20 +0.11  dVc(R0) +1.60 km/s
+   nocov_hh   c0  +0.01 %  c1  -0.07 %/10kpc  rms_res  0.13 %  -> bin-to-bin  dslope15-27.5 +0.0022  dslope15-22 +0.0003  dV20 +0.08  dVc(R0) +1.57 km/s
+   trim5      c0  +0.27 %  c1  -0.09 %/10kpc  rms_res  0.16 %  -> bin-to-bin  dslope15-27.5 +0.0588  dslope15-22 -0.0062  dV20 +0.44  dVc(R0) +2.27 km/s
+   trim5_hh   c0  -0.03 %  c1  -0.14 %/10kpc  rms_res  0.15 %  -> bin-to-bin  dslope15-27.5 +0.0542  dslope15-22 -0.0041  dV20 -0.14  dVc(R0) +1.56 km/s
+   wedge15    c0  +0.03 %  c1  -0.51 %/10kpc  rms_res  0.38 %  -> bin-to-bin  dslope15-27.5 +0.1113  dslope15-22 -0.0347  dV20 +0.17  dVc(R0) -1.53 km/s
+   wedge15_hh c0  -0.03 %  c1  -0.53 %/10kpc  rms_res  0.38 %  -> bin-to-bin  dslope15-27.5 +0.1100  dslope15-22 -0.0342  dV20 +0.01  dVc(R0) -1.69 km/s
+   wedge45    c0  +0.45 %  c1  +0.96 %/10kpc  rms_res  0.22 %  -> COHERENT    dslope15-27.5 +0.0661  dslope15-22 +0.0358  dV20 +1.55  dVc(R0) -0.62 km/s
+   wedge45_hh c0  +0.45 %  c1  +0.96 %/10kpc  rms_res  0.22 %  -> COHERENT    dslope15-27.5 +0.0660  dslope15-22 +0.0358  dV20 +1.55  dVc(R0) -0.63 km/s
+   z0.5       c0  +0.63 %  c1  +0.07 %/10kpc  rms_res  0.51 %  -> bin-to-bin  dslope15-27.5 -0.0345  dslope15-22 -0.0231  dV20 -2.20  dVc(R0) -1.39 km/s
+   z0.5_hh    c0  -0.15 %  c1  -0.11 %/10kpc  rms_res  0.49 %  -> bin-to-bin  dslope15-27.5 -0.0233  dslope15-22 -0.0152  dV20 -3.33  dVc(R0) -2.94 km/s
+   z0.5flare  c0  -0.05 %  c1  -0.10 %/10kpc  rms_res  0.12 %  -> bin-to-bin  dslope15-27.5 -0.0004  dslope15-22 +0.0001  dV20 -0.05  dVc(R0) -0.71 km/s
+   inj_mean   c0  +0.07 %  c1  +0.39 %/10kpc  rms_res  0.26 %  -> bin-to-bin  dslope15-27.5 +0.0430  dslope15-22 +0.0094  dV20 +0.47  dVc(R0) -0.56 km/s
+   diagnostic baseline: slope 15-27.5 -0.3289 +- 0.1643 (SB1 bootstrap), 15-22 -0.3155; V20 204.49; Vc(R0) 230.49 km/s
+   cross_sph  c0  -0.37 %  c1  +0.94 %/10kpc (term included with the spherical-alignment value)  dslope15-27.5 +0.0114  dslope15-22 +0.0147
+   per primary term (larger member): HNU norm 0.81 % tilt 0.13 %/10kpc res 0.06 % dslope 0.0133; h norm 0.39 % tilt 0.06 %/10kpc res 0.03 % dslope 0.0065; R0 norm 1.37 % tilt 0.18 %/10kpc res 0.02 % dslope 0.0015; vy norm 1.29 % tilt 0.11 %/10kpc res 0.02 % dslope 0.0036; vx norm 0.05 % tilt 0.03 %/10kpc res 0.04 % dslope 0.0016; dist norm 0.15 % tilt 0.26 %/10kpc res 0.06 % dslope 0.0372
+   quadrature over primary terms: coherent normalisation 2.09 % (assigned common 3 %), tilt 0.37 %/10 kpc; slope 15-27.5 shift 0.0403, 15-22 shift 0.0176 (SB1 bootstrap slope error 0.1643)
+
+   ZONES (median over the zone's bins, percent of V; stars = sum of bin N)
+       zone bins  stars rnd_held rnd_ref    HNU      h     R0     vy     vx   dist    SYS    dom cross_T | asg_sys asg_tot map_tot  ratio
+       6-10    8  12506     0.42    0.49   0.74   0.35   1.28   1.22   0.01   0.15   1.95     R0    1.25 |     3.0    3.03    2.00   1.51
+      10-15   10  19191     0.21    0.32   0.76   0.37   1.32   1.26   0.07   0.10   2.00     R0    0.56 |     3.0    3.01    2.01   1.49
+      15-22   14   1968     0.81    0.85   0.90   0.43   1.45   1.32   0.07   0.19   2.20     R0    0.12 |     3.0    3.10    2.39   1.30
+    22-27.5    7     66     5.18    4.90   1.38   0.66   1.63   1.39   0.22   1.22   2.80     R0    0.43 |    15.0   15.62    6.50   2.40
+      >27.5    2     10    16.97   16.57   6.30   3.07   1.03   0.56   0.26  36.12  37.16   dist    1.24 |     nan     nan   42.65    nan
+   expected subsample noise of the sample-changing info variants (median per zone, %): 6-10: trim5_hh 0.03, wedge15_hh 0.35, wedge45_hh 0.20, z0.5_hh 0.25; 10-15: trim5_hh 0.01, wedge15_hh 0.15, wedge45_hh 0.07, z0.5_hh 0.17; 15-22: trim5_hh 0.19, wedge15_hh 0.63, wedge45_hh 0.33, z0.5_hh 1.12; 22-27.5: trim5_hh 6.11, wedge15_hh 5.64, wedge45_hh 1.96, z0.5_hh 4.38; >27.5: trim5_hh nan, wedge15_hh 13.77, wedge45_hh 7.85, z0.5_hh 28.27
+   information terms per zone (median |dV| %, not in SYS): 
+       6-10 HNU_2_4 1.83  h_15_25_40 0.23  R0_8p34 2.13  R0_full 1.27  dist_full 0.48  dist_5pct 0.39  dist_2pct_hheld 0.15  wedge15 0.51  wedge45 0.41  z0p5 0.66  z0p5flare 0.18  nocov 0.03  trim5 0.29  wedge15_hh 0.58  wedge45_hh 0.41  z0p5_hh 0.49  nocov_hh 0.02  trim5_hh 0.03  plx_reinject 0.16  cross_T 1.25  cross_T_meas 1.05  | assigned sys / mapped SYS = 1.5
+      10-15 HNU_2_4 1.90  h_15_25_40 0.24  R0_8p34 2.21  R0_full 1.40  dist_full 0.29  dist_5pct 0.28  dist_2pct_hheld 0.10  wedge15 0.31  wedge45 0.17  z0p5 0.63  z0p5flare 0.03  nocov 0.04  trim5 0.29  wedge15_hh 0.25  wedge45_hh 0.17  z0p5_hh 0.12  nocov_hh 0.02  trim5_hh 0.02  plx_reinject 0.13  cross_T 0.56  cross_T_meas 0.52  | assigned sys / mapped SYS = 1.5
+      15-22 HNU_2_4 2.24  h_15_25_40 0.29  R0_8p34 2.43  R0_full 1.56  dist_full 1.17  dist_5pct 0.37  dist_2pct_hheld 0.14  wedge15 0.44  wedge45 0.78  z0p5 1.76  z0p5flare 0.03  nocov 0.05  trim5 0.30  wedge15_hh 0.43  wedge45_hh 0.78  z0p5_hh 1.52  nocov_hh 0.03  trim5_hh 0.10  plx_reinject 0.38  cross_T 0.12  cross_T_meas 0.58  | assigned sys / mapped SYS = 1.4
+    22-27.5 HNU_2_4 3.42  h_15_25_40 0.44  R0_8p34 2.72  R0_full 1.97  dist_full 8.20  dist_5pct 1.46  dist_2pct_hheld 0.56  wedge15 4.04  wedge45 2.92  z0p5 2.91  z0p5flare 0.04  nocov 0.12  trim5 1.93  wedge15_hh 3.69  wedge45_hh 2.92  z0p5_hh 2.64  nocov_hh 0.10  trim5_hh 1.49  plx_reinject 2.80  cross_T 0.43  cross_T_meas 3.35  | assigned sys / mapped SYS = 5.4
+      >27.5 HNU_2_4 15.04  h_15_25_40 2.08  R0_8p34 1.73  R0_full 12.55  dist_full 67.66  dist_5pct 10.49  dist_2pct_hheld 4.05  wedge15 43.72  wedge45 5.67  z0p5 nan  z0p5flare 0.24  nocov 0.58  trim5 nan  wedge15_hh 42.84  wedge45_hh 5.68  z0p5_hh nan  nocov_hh 0.46  trim5_hh nan  plx_reinject 26.50  cross_T 1.24  cross_T_meas 6.74  | assigned sys / mapped SYS = nan
+   asg_sys = assigned per-bin systematic (3 % / 15 %); asg_tot = scored sigma_stat / V (frozen half-width (+) asg_sys); map_tot = rnd_held (+) SYS;
+   all exclude the scored file's 3 % common normalisation, which enters once more as a fully correlated term.
+
+5. STARS BEYOND 27.5 kpc (frozen frame; spectrophotometric distances)
+   all rows (finite astrometry)           R > 22.0: 10974 stars; sigma_plx/plx median 0.110 (16-84th 0.096-0.139)
+   all rows (finite astrometry)           R > 27.5:  9236 stars; sigma_plx/plx median 0.111 (16-84th 0.098-0.139)
+   all rows (finite astrometry)           R > 34.5:  7456 stars; sigma_plx/plx median 0.110 (16-84th 0.099-0.138)
+   disc cuts (alpha, |v_z|, |z|, wedge)   R > 22.0:    76 stars; sigma_plx/plx median 0.081 (16-84th 0.057-0.104)
+   disc cuts (alpha, |v_z|, |z|, wedge)   R > 27.5:    10 stars; sigma_plx/plx median 0.080 (16-84th 0.073-0.103)
+   disc cuts (alpha, |v_z|, |z|, wedge)   R > 34.5:     5 stars; sigma_plx/plx median 0.076 (16-84th 0.074-0.102)
+   cut flow among the 9236 rows with R > 27.5 kpc: alpha < 0.12 alone 8812; |v_z| < 100 alone 901; |z| cut alone 46; wedge +-30 alone 120; wedge + |z| 15; wedge + |z| + alpha 13; all four 10
+   the disc-cut stars beyond 27.5 kpc, one by one: R, z, sigma_plx/plx
+     R  27.70  z  -1.00  sigma_plx/plx 0.071
+     R  29.22  z  +0.45  sigma_plx/plx 0.081
+     R  31.12  z  +0.85  sigma_plx/plx 0.303
+     R  32.24  z  +0.02  sigma_plx/plx 0.091
+     R  34.03  z  +3.41  sigma_plx/plx 0.079
+     R  39.25  z  +0.27  sigma_plx/plx 0.099
+     R  53.32  z  -5.41  sigma_plx/plx 0.107
+     R  57.25  z  -5.91  sigma_plx/plx 0.076
+     R  78.13  z  -7.83  sigma_plx/plx 0.070
+     R  81.92  z  +1.55  sigma_plx/plx 0.076
+
+wall time 0.2 min (frozen run with bootstrap 1 s, diagnostic 1 s, 43 full reruns, 11 estimator-only; variant time 9 s)
