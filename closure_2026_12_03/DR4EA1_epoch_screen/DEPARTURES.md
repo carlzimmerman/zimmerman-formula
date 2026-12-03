@@ -152,3 +152,11 @@ Checked after the rebuild: the catalogue list, P3 and P4 are byte-identical; the
 the old one; the old file is kept as `samples_base_N200000.npz` (sha256 6e32b479d1e182bd...). The fetch stopped at a batch
 boundary (STOP_REQUEST), the file was rebuilt, and the fetch restarted on the shorter queue; the driver kept running. Only
 the 20 K0 field stars had been fetched; no field result had been computed. No threshold, FAR, pass mark or word changes.
+
+## D-EA1-L04 (lead, owner decision 2026-12-03g, about 19:35 UTC): controls 5,109 instead of 20,000
+
+The owner: "Yes, cap at 5,000". `ea1a_samples.py controls` keeps the first 5,000 of the frozen 20,000 order (seed
+20261209) and appends every P3 star of that 20,000 that falls later (142 P3 in all; only 33 in the first 5,000). Result
+5,109: P1 649, P2 2,813, P3 142, P4 1,715. Checked: the first 5,000 equal the old first 5,000; every star is in the old
+20,000; the old file is kept as `samples_controls_N20000.npz`. The fetch is restarted at a batch boundary so its plan
+reads the new list; no control star had been fetched. Pass marks unchanged.

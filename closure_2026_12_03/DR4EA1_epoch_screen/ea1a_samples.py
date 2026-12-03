@@ -36,6 +36,7 @@ PMA1 = REPO / "real_research" / "data" / "widebinaries" / "dr4_extract_bulk" / "
 DATA = REPO / "real_research" / "data" / "widebinaries" / "dr4ea1"
 SEED_FIELD, SEED_INJ, SEED_CTRL = 20261206, 20261207, 20261209
 N_FIELD, N_INJ, N_CTRL = 20_000, 5_000, 20_000   # owner decision 2026-12-03f (was 200,000 / 50,000)
+N_CTRL_NEW = 5_000   # owner decision 2026-12-03g: controls = first 5,000 of the frozen 20,000 order + every P3 star in it
 
 
 def h(a):
@@ -131,6 +132,10 @@ def controls():
     U = np.unique(np.concatenate([p1, p2, B["p3"], B["p4"]]))
     order = U[np.random.default_rng(SEED_CTRL).permutation(len(U))]
     capped = order[:N_CTRL] if len(U) > N_CTRL else order
+    # owner decision 2026-12-03g: cap at the first 5,000 of the same order, keeping every P3 star of the approved 20,000
+    # (P3, the components of pairs removed by cut 12, is the rarest control: 33 of its 142 fall in the first 5,000)
+    keep_p3 = capped[N_CTRL_NEW:][np.isin(capped[N_CTRL_NEW:], B["p3"])]
+    capped = np.concatenate([capped[:N_CTRL_NEW], keep_p3])
     out = dict(p1=p1, p2=p2, p3=B["p3"], p4=B["p4"], union=U, ctrl_order=capped)
     np.savez(DATA / "samples_controls.npz", **out)
     summ = {"n_p1_all_dr4": int(len(N["p1"])), "n_p2_all_dr4": int(len(N["p2"])), "n_p1": int(len(p1)), "n_p2": int(len(p2)),
