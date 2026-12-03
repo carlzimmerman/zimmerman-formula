@@ -37,6 +37,7 @@ LIVE = REPO / "real_research" / "data" / "widebinaries" / "dr4_extract"
 DATA = REPO / "real_research" / "data" / "widebinaries" / "dr4cs1_shell"
 SUB = Path("real_research") / "data" / "widebinaries" / "dr4_extract"
 REF_SHA_1202 = "43badf73ec687097dc86704e1d50af59937986f01d47ffe19eec28b4a04727b3"
+REF_SHA_1202_RUNG = "9a08aec8fe6d32f35b2eb8eccc01868d9d6e61e914a08f79c3d542012622dec7"   # nss_off_rung_dr4.csv (G11, 7,909 pairs)
 SHELL_OLD = '        "d<250": dist < 250,\n'
 SHELL_FILE = "<dr4cs1 shell frozen_cuts>"
 SEALED_COLS = ("v_perp_kms",)          # the builder's table: only v_perp_kms carries a velocity (BUILD_PLAN 2 item 6; D-CS1-02)
@@ -180,13 +181,26 @@ def cmd_e0(a):
     cones, nm = cones_from_manifest(REL / "neighbours_manifest_dr4.json")
     stage_dir = REPO / "real_research/data/widebinaries/dr4_extract_bulk/sf1/dr4_run" / SUB
     manifest = json.loads((REL / "manifest_dr4.json").read_text())
-    csv_bytes, report = D.run("dr4", "primary", "cones-literal", manifest, True, stage_dir=stage_dir, cones=cones,
-                              missing_cones="error", dump_candidates=None, corr_transport="sync")
+    ref = REF_SHA_1202
+    if a.rung:                                    # DP1's rung_build as G11 ran it (cones-literal, extract fallback, sync)
+        sys.path.insert(0, str(REPO / "dr4_push_2026_11_05" / "DP1_nss_off_rung"))
+        import nss_off_rung as NR
+        assert NR.D is D
+        csv_bytes, report = NR.rung_build(True, 30, "dr4", "primary", "cones-literal", manifest, True, seed_offset=a.seed_offset, stage_dir=stage_dir,
+                                          cones=cones, missing_cones="extract-fallback", corr_transport="sync")
+        ref = REF_SHA_1202_RUNG
+    else:
+        csv_bytes, report = D.run("dr4", "primary", "cones-literal", manifest, True, seed_offset=a.seed_offset, stage_dir=stage_dir, cones=cones,
+                                  missing_cones="error", dump_candidates=None, corr_transport="sync")
+    if a.seed_offset:                             # reference: the 12-02 G11S per-k part (DP7's base_k / rung_k builds)
+        part = json.loads((REL / "G11S_seed_mean" / "parts" / f"dp7_dr4_k{a.seed_offset:02d}.json").read_text())
+        ref = part["rung" if a.rung else "base"]["sha256"]
     report["neighbours_manifest"] = nm
     parts = write_parts(csv_bytes, root / "e0_open.csv", root / "sealed" / "e0_sealed_v_perp.csv")
-    rec = dict(gate="E0 wrapper equivalence on the 12-02 inputs", shell_patch=(a.shell_edges or "OFF"),
-               shell_patched_source_sha256=shell_sha, reference_sha256=REF_SHA_1202,
-               sha256=report["sha256"], n_pairs=report["n_pairs"], equal_to_reference=report["sha256"] == REF_SHA_1202,
+    rec = dict(gate="E0 wrapper equivalence on the 12-02 inputs" + (" (NSS-off rung, DP1 rung_build)" if a.rung else "") + (f" seed offset {a.seed_offset}" if a.seed_offset else ""),
+               shell_patch=(a.shell_edges or "OFF"),
+               shell_patched_source_sha256=shell_sha, reference_sha256=ref,
+               sha256=report["sha256"], n_pairs=report["n_pairs"], equal_to_reference=report["sha256"] == ref,
                cut_flow=report["cut_flow"], correlations=report["correlations"], cut13_cones=report.get("cut13_cones"),
                a17=dict(reading=A._STATE["reading"], n_rejected=(A.last_report() or {}).get("n_rejected")),
                seal_split=parts, seconds=round(time.time() - t0, 1),
@@ -429,6 +443,8 @@ def main():
     e = sp.add_parser("e0")
     e.add_argument("--shell-edges", default=None)
     e.add_argument("--tag", default="")
+    e.add_argument("--rung", action="store_true")
+    e.add_argument("--seed-offset", type=int, default=0)
     s = sp.add_parser("stage-abcd"); s.add_argument("--nproc", type=int, default=4)
     sp.add_parser("corr-cache")
     sp.add_parser("candidates")
