@@ -401,3 +401,9 @@ the bulk cone file. Identified (`fetch_build/dp10_identify.py` / `.json`): sourc
 5444's cone radius (9 mas inside the edge; present in the cone file under another pair), parallax 2.572 mas against the
 pair's about 3.63 mas, so it cannot change cut 13. Owner: "Identify it; else drop its pair" -> explained, cones used, no pair
 dropped. The driver's DP10 step is marked done by the lead with this record; DP10's own output is unchanged.
+
+**D-CS1-L04 (lead, 2026-12-03 about 12:35 UTC, before unsealing).** S7b (per-pair conditioned mocks of the 655 pairs removed
+by cut 11/12, the G-pos control set) crashed: in some realisation the frozen fit found no grid point inside its
+Delta-chi2 <= 1 band for so few pairs (`wide_binary_pipeline.fit_gamma`, ValueError on an empty selection). `cs1_mocks.py`
+now records gamma as NaN for a subset the frozen fit cannot fit (`_gamma_or_nan`); subsets that fit are unchanged. The
+removed set's gamma feeds no word: G-pos reads its weighted r_b only. No rule, threshold or prediction method changes.

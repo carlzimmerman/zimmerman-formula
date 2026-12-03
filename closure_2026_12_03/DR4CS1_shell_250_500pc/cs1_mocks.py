@@ -377,6 +377,15 @@ def hyp_foots(hyp):
 GL = {}
 
 
+def _gamma_or_nan(gN, vt, f, frng, m):
+    """the frozen fit; NaN if it cannot fit this subset (lead, D-CS1-L04: the 655 pairs removed by cut 11/12 are too few for
+    the frozen grid's Delta-chi2 <= 1 band in some realisations; their gamma feeds no word, G-pos reads r_b only)."""
+    try:
+        return H.gamma_fit(gN, vt, f, frng, m)[:2]
+    except ValueError:
+        return (float("nan"), float("nan"))
+
+
 def realisation(k):
     c, star, pool, subsets, hyps = GL["c"], GL["star"], GL["pool"], GL["subsets"], GL["hyps"]
     seed0 = GL.get("seed0", SEED0)
@@ -404,14 +413,14 @@ def realisation(k):
             r = {"rb": H.rb_stat(sk, vt, m), "gamma": {}}
             for f in hyp_foots(hb):
                 if f in GL.get("fit_foots", FOOTS):
-                    r["gamma"][f] = H.gamma_fit(gN, vt, f, frng, m)[:2]
+                    r["gamma"][f] = _gamma_or_nan(gN, vt, f, frng, m)
             if hb == "H0_f1.0" and GL.get("rungs", True):
                 r["rungs"] = {}
                 for rn, rm in GL["rung_masks"].items():
                     mm = m & rm
                     rr = {"rb": H.rb_stat(sk, vt, mm, nmin=RUNG_NMIN)["wmean"] - H.rb_stat(sk, vt, m, nmin=RUNG_NMIN)["wmean"], "gamma": {}}
                     for f in FOOTS:
-                        rr["gamma"][f] = H.gamma_fit(gN, vt, f, frng, mm)[0] - r["gamma"][f][0]
+                        rr["gamma"][f] = _gamma_or_nan(gN, vt, f, frng, mm)[0] - r["gamma"][f][0]
                     r["rungs"][rn] = rr
             res[sn] = r
         out[hyp] = res
