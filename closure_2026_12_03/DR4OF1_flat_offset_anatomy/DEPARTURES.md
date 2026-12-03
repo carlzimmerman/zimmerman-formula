@@ -17,3 +17,10 @@
   the forward-selected model, as section 5 reads. (v) The twin T_N failed (flat a -0.0086 +- 0.0037, 2.3 sigma): the
   importance-weighted uniform-e reference and the directly drawn alpha = 1.39 skies differ by about -0.009 in a flat scale;
   this is quoted as a stated systematic of about 0.009 on rho in RESULT.md.
+
+- **D-OF1-03 (variant a_M re-run, information only).** `of1_fit.py` started a_M at exactly 0, where Nelder-Mead's initial
+  simplex is too small to move, so its printed a_M = 0.000 +- 0.026 is a non-fit. `of1_aM_rerun.py` (starts -0.05 and +0.05)
+  gives joint a_M = +0.19 +- 0.014 (chi2 193.7 -> 163.7). A direct check (written after, numbers only in RESULT.md) shows the
+  sign is set by the distance trend through the mass-distance correlation of the cells (heavier pairs lie farther; the cells
+  resolve distance but not mass), while the excess by mass quintile at fixed sample falls with mass. The variant is therefore
+  read as uninformative about a mass-dependent mass-scale error. No word depends on it.
