@@ -74,3 +74,5 @@ python3 -B "$S/audit.py" "$T/transfers.npz" "$T/refined_transfers.npz" "$T/early
 ```
 
 The fitted primordial spectrum, single spherical constraint and epoch assumptions are part of the experiment. Conservation of mean dark charge fixes the available mass per comoving volume. It does not select the conditioned environment, turn-around time, material fold or final galaxy. [Computation contract](CONTRACT.md)
+
+For the shorter deterministic replay from the four published transfer archives, run `python3 -B "$S/verify.py"`. It regenerated both JSON results and all twenty launch profiles in temporary storage, checked them byte for byte and recorded the input and output hashes. [Replay script](verify.py) · [Validated execution record](manifest.json)
