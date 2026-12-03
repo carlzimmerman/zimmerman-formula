@@ -1,0 +1,1398 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>25.3.1 epoch_astrometry [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0</title>
+<!--Generated on Mon Nov 30 11:10:53 2026 by LaTeXML (version 0.8.7) http://dlmf.nist.gov/LaTeXML/.-->
+<!--Document created on November 30, 2026.-->
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="stylesheet" href="../../../gaia_index-8-2-2.css" type="text/css">
+<link rel="stylesheet" href="../../../esdc_a.css" type="text/css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=MML_HTMLorMML"></script>
+<script src="../../../collapse.js"></script>
+<script src="../../../navigation.js"></script>
+<script src="../../../jquery.min.js"></script>
+<link rel="up" href="./" title="25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="up up" href="../" title="Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="up up up" href="../../" title="Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="up up up up" href="../../../" title="Gaia Data Release 4 Documentation release 1.0">
+<link rel="start" href="../../../" title="Gaia Data Release 4 Documentation release 1.0">
+<link rel="prev" href="./" title="25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="next" href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="subsection" href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_main_source_catalogue/" title="25.1 Main source catalogue ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_all--source_catalogues/" title="25.2 All–source catalogues ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="./" title="25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_astrophysical_parameters/" title="25.4 Astrophysical parameters ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_auxiliary/" title="25.5 Auxiliary ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_bright_stars/" title="25.6 Bright stars ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_cross_match/" title="25.7 Cross match ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_crowded_fields/" title="25.8 Crowded fields ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_extra--galactic/" title="25.9 Extra–galactic ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_non--single_stars/" title="25.10 Non–single stars ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_performance_verification/" title="25.11 Performance verification ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_photometry/" title="25.12 Photometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_reference_frame/" title="25.13 Reference frame ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_science_alerts/" title="25.14 Science alerts ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_simulation/" title="25.15 Simulation ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_solar_system/" title="25.16 Solar System ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_source_environment/" title="25.17 Source environment ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_spectroscopy/" title="25.18 Spectroscopy ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dm_variability/" title="25.19 Variability ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_dmdiff_dm_diffs/" title="25.20 Differences between the Gaia DR4 and previous data models ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_archive/" title="Chapter 23 Gaia ESA Archive ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_cu9pvp/" title="Chapter 24 Performance verification ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../" title="Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../../Introduction/" title="Part I Introduction to Gaia Data Release 4 ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../../Data_processing/" title="Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../../Data_analysis/" title="Part III Gaia data analysis ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../../Catalogue_consolidation/" title="Part IV Gaia catalogue ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../" title="Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="appendix" href="../../../Miscellaneous/" title="Miscellaneous ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="bibliography" href="../../../bib.html" title="Bibliography ‣ Gaia Data Release 4 Documentation release 1.0">
+<style>
+
+.toc {
+	overflow: hidden;
+    float:left;
+    width: 150px;
+    height: 100%;
+    width: 15%;
+    
+}
+
+
+nav.ltx_page_navbar {
+    display: none;
+    /*margin-bottom: 1em;
+    padding: .25em;
+    border: black thin solid;
+    background-color: #EEEEFF;
+    width: 40em;*/
+	
+}
+
+figure.ltx_table figcaption::after {content: ' [Note that wide tables may scroll horizontally using scroll bars found below tables.]';}
+.ltx_page_main .ltx_page_content figure.ltx_table {max-width:100vw;}
+</style>
+<!-- Matomo --><script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//esdcwebanalytics.esac.esa.int/matomo/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '30']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script><!-- End Matomo Code -->
+</head>
+<body>
+<!--begin of second insertion point--><div class="esdc_tb">
+<div id="skiptocontent"><a href="#maincontent">skip to main content</a></div>
+<ul>
+<li class="esdc_external"><div class="esdch4"><a target="_blank" href="http://www.esa.int/"><span>→</span> European Space Agency
+
+					</a></div></li>
+<li class="esdc_external"><div class="esdch4"><a href="http://www.esa.int/About_Us/ESAC" target="_blank">About
+						ESAC</a></div></li>
+</ul>
+</div>
+<div id="esdc_top-title"><div class="title"><a href="/archive/documentation/GDR4/"><h3>gaia data release 4 documentation</h3></a></div></div>
+<div class="w3-container">
+<div id="search_box_nav" align="right"><form action="/archive/documentation/GDR4/search/search.php" method="get">
+<input name="query" id="query" size="auto" action="/archive/documentation/GDR4/search/include/js_suggest/suggest.php" columns="2" autocomplete="on" delay="1500" type="text"><input value="Search" type="submit"><input name="search" value="1" type="hidden">
+</form></div>
+<div class="buttonHolder"><p class="button" style="margin:0;padding:0;"><button id="button1" class="buttonControl" aria-controls="ltx_page_navbar"><span>Show</span> Contents</button></p></div>
+</div>
+<!--end of second insertion point--><div class="main-holder w3-container">
+<nav class="ltx_page_navbar"><a href="../../../" title="Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="start"><span class="ltx_text ltx_ref_title">Gaia Data Release 4 <span class="ltx_text"> </span><span class="ltx_ref" style="font-size:90%;">Documentation release 1.0</span></span></a>
+<nav class="ltx_TOC">
+<ol class="ltx_toclist">
+<li class="ltx_tocentry ltx_tocentry_paragraph"><a href="../../../#Ch0.S0.SS0.SSS0.Px1" title="Data release overview ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><a name="dr4summarya" class="ltx_anchor">Data release overview</a></span></a></li>
+<li class="ltx_tocentry ltx_tocentry_part"><a href="../../../Introduction/" title="Part I Introduction to Gaia Data Release 4 ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">I </span>Introduction to Gaia Data Release 4</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_part"><a href="../../../Data_processing/" title="Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">II </span>Gaia data processing</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_part"><a href="../../../Data_analysis/" title="Part III Gaia data analysis ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">III </span>Gaia data analysis</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_part"><a href="../../../Catalogue_consolidation/" title="Part IV Gaia catalogue ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">IV </span>Gaia catalogue</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_part">
+<a href="../../" title="Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">V </span>Gaia archive</span></a>
+<ol class="ltx_toclist ltx_toclist_part">
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_archive/" title="Chapter 23 Gaia ESA Archive ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">23 </span>Gaia ESA Archive</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_cu9pvp/" title="Chapter 24 Performance verification ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">24 </span>Performance verification</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter">
+<a href="../" title="Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25 </span>Datamodel description</span></a>
+<ol class="ltx_toclist ltx_toclist_chapter">
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_main_source_catalogue/" title="25.1 Main source catalogue ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.1 </span>Main source catalogue</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_all--source_catalogues/" title="25.2 All–source catalogues ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.2 </span>All–source catalogues</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a href="./" title="25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.3 </span>Astrometry</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection ltx_ref_self"><span class="ltx_ref ltx_ref_self"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.3.1 </span>epoch_astrometry</span></span></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.3.2 </span>epoch_image</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_astrophysical_parameters/" title="25.4 Astrophysical parameters ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.4 </span>Astrophysical parameters</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_auxiliary/" title="25.5 Auxiliary ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.5 </span>Auxiliary</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_bright_stars/" title="25.6 Bright stars ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.6 </span>Bright stars</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_cross_match/" title="25.7 Cross match ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.7 </span>Cross match</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_crowded_fields/" title="25.8 Crowded fields ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.8 </span>Crowded fields</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_extra--galactic/" title="25.9 Extra–galactic ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.9 </span>Extra–galactic</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_non--single_stars/" title="25.10 Non–single stars ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.10 </span>Non–single stars</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_performance_verification/" title="25.11 Performance verification ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.11 </span>Performance verification</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_photometry/" title="25.12 Photometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.12 </span>Photometry</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_reference_frame/" title="25.13 Reference frame ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.13 </span>Reference frame</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_science_alerts/" title="25.14 Science alerts ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.14 </span>Science alerts</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_simulation/" title="25.15 Simulation ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.15 </span>Simulation</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_solar_system/" title="25.16 Solar System ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.16 </span>Solar System</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_source_environment/" title="25.17 Source environment ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.17 </span>Source environment</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_spectroscopy/" title="25.18 Spectroscopy ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.18 </span>Spectroscopy</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dm_variability/" title="25.19 Variability ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.19 </span>Variability</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_dmdiff_dm_diffs/" title="25.20 Differences between the Gaia DR4 and previous data models ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.20 </span>Differences between the Gaia DR4 and previous data models</span></a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_appendix"><a href="../../../Miscellaneous/" title="Miscellaneous ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title">Miscellaneous</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_bibliography"><a href="../../../bib.html" title="Bibliography ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title">Bibliography</span></a></li>
+</ol></nav>
+</nav>
+<div class="ltx_page_main">
+<header class="ltx_page_header">
+<div>
+<a href="./" title="25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="up"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.3 </span>Astrometry</span></a><a href="./" title="25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="prev"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.3 </span>Astrometry</span></a><a href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="next"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.3.2 </span>epoch_image</span></a>
+</div></header>
+<div class="ltx_page_content">
+<section class="ltx_subsection ltx_authors_1line">
+<h1 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">25.3.1 </span><span class="ltx_text ltx_font_smallcaps" style="font-size:120%;">epoch_astrometry</span> [DataLink] </h1>
+
+<div id="p1" class="ltx_para ltx_noindent">
+<blockquote class="ltx_quote">
+<br class="ltx_break">
+<p class="ltx_p">This table provides the epoch astrometry, i.e. the individual astrometric measurements, for all sources treated in the main astrometric processing.
+
+<br class="ltx_break">
+The epoch astrometry data is given in the form of local plane coordinates, both for the two-dimensional and for the one-dimensional astrometric Gaia measurements. See Chapter <a href="../../../Data_processing/chap_cu3ast/" title="Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4</span></a> of the online documentation for more explanation and <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite> for full details.
+
+<br class="ltx_break">
+The table <span class="ltx_text ltx_font_typewriter">epoch_astrometry</span> contains one row per <span class="ltx_text ltx_font_typewriter">source_id</span>-<span class="ltx_text ltx_font_typewriter">transit_id</span> matching pair. The same <span class="ltx_text ltx_font_typewriter">source_id</span> occurs as many times as there are FoV transits matched with this source. Any combination of <span class="ltx_text ltx_font_typewriter">source_id</span> and <span class="ltx_text ltx_font_typewriter">transit_id</span> occurs exactly once in the table.
+
+<br class="ltx_break">
+Each row contains three per-source fields (<span class="ltx_text ltx_font_typewriter">ra0</span>, <span class="ltx_text ltx_font_typewriter">dec0</span> and <span class="ltx_text ltx_font_typewriter">agis_source_excess_noise</span>); for ease of handling and usage, these are repeated as many times as there are transits matched to the given source.
+Similarly, some of the per-transit and per-CCD data are repeated for the same reasons. The fields corresponding to per-CCD data contain arrays with ten elements in every row. The ten entries are ordered and contain the single entry of the SM CCD followed by the nine entries of the AF1 to AF9 CCDs. For transits in row 4 there is no AF9 CCD and the tenth element will be null in such cases.
+
+<br class="ltx_break">
+
+<br class="ltx_break">
+Note: this table is not available through the main archive TAP interface. Data are delivered via the Massive Data service indexed by the VO DataLink protocol and described in Chapter <a href="../../chap_archive/" title="Chapter 23 Gaia ESA Archive ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">23</span></a>. For example this can be actioned in the archive user interface by joining queries with the table <a href="../sec_dm_all--source_catalogues/ssec_dm_all_source_flags.html" title="25.2.2 all_source_flags [TAP] ‣ 25.2 All–source catalogues ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">all_source_flags</a> and selecting <span class="ltx_text ltx_font_typewriter">has_epoch_astrometry</span> <span class="ltx_text ltx_font_typewriter">= ’true’</span>.
+The DataLink retrieval type to specify for this product in programmatic archive access via the Astroquery Gaia Python package is <span class="ltx_text ltx_font_typewriter">EPOCH_ASTROMETRY</span>.
+
+<br class="ltx_break">
+We note that in many cases the fields <span class="ltx_text ltx_font_typewriter">scan_pos_angle</span>, <span class="ltx_text ltx_font_typewriter">parallax_factor_al</span> and <span class="ltx_text ltx_font_typewriter">parallax_factor_ac</span> for a given <span class="ltx_text ltx_font_typewriter">transit_id</span> differ between the <a href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">epoch_image</a> and <span class="ltx_text ltx_font_typewriter">epoch_astrometry</span> tables. These differences are small (up to 3.8E-4 degrees, 1.8E-5 and 9.5E-6, respectively), and they are largely unavoidable. Partly, they are due to the — necessarily — different calibration models used: In <a href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">epoch_image</a>, no unique magnitude or colour can be assigned to any sample, nor to the window centre. On the contrary, for <span class="ltx_text ltx_font_typewriter">epoch_astrometry</span> the full, chromatic and magnitude-dependent models for the underlying celestial source are used, of course. Additionally, the effective observation times are different: In <span class="ltx_text ltx_font_typewriter">epoch_astrometry</span>, the obvious and optimal choice is the mean exposure time for the image centroid. However, this is not appropriate for <a href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">epoch_image</a>, in particular for multi-peak windows. The reasonable choice here would be the mean exposure time for the window centre. In the DR4 tables of <a href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">epoch_image</a> a mixture between centroid times and window centre times is implemented. For DR5, efforts will be taken to always use the window centre.
+
+<br class="ltx_break">
+We furthermore note that the number of records in the <a href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">epoch_image</a> table is about 128 million higher than in the <span class="ltx_text ltx_font_typewriter">epoch_astrometry</span> table. The difference is primarily due to time intervals known as AGIS gaps, where no final high-precision attitude is available, and thus the transits were not used in the astrometric source solutions. A minority of the cases is caused by multiple (secondary) peaks detected in the early DIPD processing for DR4 that were not recovered in the latest DIPD runs.
+
+<br class="ltx_break">
+
+<br class="ltx_break">
+
+<br class="ltx_break">
+DataLink products are served with a choice of two different data structures:</p>
+<ul id="Ch25.S3.I1" class="ltx_itemize">
+<li id="Ch25.S3.I1.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I1.i1.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_typewriter">DATAMODEL_STANDARD</span>: the product is serialised following a standard data model (for example an IVOA-compliant data model in applicable cases);</p>
+</div>
+</li>
+<li id="Ch25.S3.I1.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I1.i2.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_typewriter">DATAMODEL_GAIA</span>: the product is serialised following the Gaia DPAC(-internal) data model.</p>
+</div>
+</li>
+</ul>
+<p class="ltx_p">The <span class="ltx_text ltx_font_typewriter">DATAMODEL_GAIA</span> format is described here whereas the <span class="ltx_text ltx_font_typewriter">DATAMODEL_STANDARD</span> format is described in
+<a href="https://www.cosmos.esa.int/web/gaia-users/archive/datalink-products#datalink_serialisation" title="" class="ltx_ref ltx_url ltx_font_typewriter">https://www.cosmos.esa.int/web/gaia-users/archive/datalink-products#datalink_serialisation</a>
+
+<br class="ltx_break">
+
+<br class="ltx_break"></p>
+</blockquote>
+</div>
+<div id="p2" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Columns description:</span></p>
+</div>
+<div id="p3" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-solution_id" id="epoch_astrometry-solution_id" class="ltx_anchor">solution_id </a></span>:
+Solution Identifier
+(long)</p>
+</div>
+<div id="p4" class="ltx_para ltx_noindent">
+<p class="ltx_p">All Gaia data processed by the Data Processing and Analysis Consortium comes tagged with a solution identifier. This is a numeric field attached to each table row that can be used to unequivocally identify the version of all the subsystems that were used in the generation of the data as well as the input data used. It is mainly for internal DPAC use but is included in the published data releases to enable end users to examine the provenance of processed data products. To decode a given solution identifier, please visit</p>
+</div>
+<div id="p5" class="ltx_para ltx_noindent">
+<p class="ltx_p"><a href="https://gaia.esac.esa.int/decoder/solnDecoder.jsp" title="" class="ltx_ref ltx_url ltx_font_typewriter">https://gaia.esac.esa.int/decoder/solnDecoder.jsp</a>
+<br class="ltx_break"></p>
+</div>
+<div id="p6" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-source_id" id="epoch_astrometry-source_id" class="ltx_anchor">source_id </a></span>:
+Unique source identifier
+(long)</p>
+</div>
+<div id="p7" class="ltx_para ltx_noindent">
+<p class="ltx_p">A unique single numerical identifier of the source.
+</p>
+</div>
+<div id="p8" class="ltx_para ltx_noindent">
+<p class="ltx_p">It is copied from <a href="../sec_dm_all--source_catalogues/ssec_dm_all_source_astrometry.html" title="25.2.1 all_source_astrometry [TAP] ‣ 25.2 All–source catalogues ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">all_source_astrometry</a>. For a detailed description see
+<br class="ltx_break"><span class="ltx_text ltx_font_typewriter">gaia_source.<a href="../sec_dm_main_source_catalogue/ssec_dm_gaia_source.html#gaia_source-source_id" title="source_id ‣ 25.1.1 gaia_source [TAP] ‣ 25.1 Main source catalogue ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref">source_id</a></span>.
+<br class="ltx_break"></p>
+</div>
+<div id="p9" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-transit_id" id="epoch_astrometry-transit_id" class="ltx_anchor">transit_id </a></span>:
+Transit Identifier
+(long)</p>
+</div>
+<div id="p10" class="ltx_para ltx_noindent">
+<p class="ltx_p">The <span class="ltx_text ltx_font_typewriter">transit_id</span> is a unique identifier assigned to each detected (and confirmed) source as it transits the Gaia focal plane. Each time a given source is detected as Gaia scans and re-scans the sky a new <span class="ltx_text ltx_font_typewriter">transit_id</span> will be created to badge that apparition. Hence the along-scan time and the across-scan position along with the telescope in which the source was detected are used to form a unique integer with which to label the transit. The detection of transits is done using the SkyMapper CCD data, and the confirmation is done using the AF1 CCD data. Both happens on board.</p>
+</div>
+<div id="p11" class="ltx_para ltx_noindent">
+<p class="ltx_p">The several features of a transit that are encoded in <span class="ltx_text ltx_font_typewriter">transit_id</span> can be easily retrieved using bit masks (&amp;) and shifts (<math id="p11.m1" class="ltx_Math" alttext="&gt;&gt;" display="inline"><mo mathvariant="italic">&gt;&gt;</mo></math>) as follows:</p>
+<ul id="Ch25.S3.I2" class="ltx_itemize">
+<li id="Ch25.S3.I2.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I2.i1.p1" class="ltx_para">
+<p class="ltx_p">On-Board Mission Time line (OBMT) [ns] 
+<br class="ltx_break">= 204800 * ((<span class="ltx_text ltx_font_typewriter">transit_id</span> <math id="Ch25.S3.I2.i1.p1.m1" class="ltx_Math" alttext="&gt;&gt;" display="inline"><mo mathvariant="italic">&gt;&gt;</mo></math> 17) &amp; (0x000003FFFFFFFFFF))</p>
+</div>
+</li>
+<li id="Ch25.S3.I2.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I2.i2.p1" class="ltx_para">
+<p class="ltx_p">Field-of-view = 1 + (<span class="ltx_text ltx_font_typewriter">transit_id</span> <math id="Ch25.S3.I2.i2.p1.m1" class="ltx_Math" alttext="&gt;&gt;" display="inline"><mo mathvariant="italic">&gt;&gt;</mo></math> 15) &amp; 0x03 [1 for ‘preceding’ and 2 for ‘following’ fields-of-view respectively]</p>
+</div>
+</li>
+<li id="Ch25.S3.I2.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I2.i3.p1" class="ltx_para">
+<p class="ltx_p">CCD row = (<span class="ltx_text ltx_font_typewriter">transit_id</span> <math id="Ch25.S3.I2.i3.p1.m1" class="ltx_Math" alttext="&gt;&gt;" display="inline"><mo mathvariant="italic">&gt;&gt;</mo></math> 12) &amp; 0x07 [dimensionless, in the range 1 to 7]</p>
+</div>
+</li>
+<li id="Ch25.S3.I2.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I2.i4.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Across-scan ‘reference acquisition pixel’ in strip AF1 = (<span class="ltx_text ltx_font_typewriter">transit_id</span>) &amp; 0x0FFF [pixels] (this is the across-scan centre of the AF1 window and is odd if immediately below the mid-point of the window and even if immediately above)</p>
+</div>
+</li>
+</ul>
+<p class="ltx_p">where the bit mask prefix ‘0x’ denotes hexadecimal.</p>
+</div>
+<div id="p12" class="ltx_para ltx_noindent">
+<p class="ltx_p">For further details see <cite class="ltx_cite ltx_citemacro_cite">Portell<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib210" title="Updated definition of a unique TransitIdentifier for the MDB" class="ltx_ref">2020</a>)</cite>. For convenience a decoder for <span class="ltx_text ltx_font_typewriter">transit_id</span> is available on-line at</p>
+</div>
+<div id="p13" class="ltx_para ltx_noindent">
+<p class="ltx_p"><a href="https://gaia.esac.esa.int/decoder/transitidDecoder.jsp" title="" class="ltx_ref ltx_url ltx_font_typewriter">https://gaia.esac.esa.int/decoder/transitidDecoder.jsp</a>
+<br class="ltx_break"></p>
+</div>
+<div id="p14" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-ra0" id="epoch_astrometry-ra0" class="ltx_anchor">ra0 </a></span>:
+Right ascension of reference point
+(double, Angle[deg])
+</p>
+</div>
+<div id="p15" class="ltx_para ltx_noindent">
+<p class="ltx_p">Right ascension <math id="p15.m1" class="ltx_Math" alttext="\alpha_{0}" display="inline"><msub><mi>α</mi><mn>0</mn></msub></math> of the tangent point on the plane tangential to the celestial sphere in which the coordinate direction of the object is locally modelled, i.e. of the celestial reference point from which the local plane coordinates <span class="ltx_text ltx_font_typewriter">centroid_pos_al</span> and <span class="ltx_text ltx_font_typewriter">centroid_pos_ac</span> are counted. The specific value will be taken from the valid/relevant source catalogue (which in turn will be defined implicitly by the <span class="ltx_text ltx_font_typewriter">solution_id</span>).</p>
+</div>
+<div id="p16" class="ltx_para ltx_noindent">
+<p class="ltx_p">Note: <span class="ltx_text ltx_font_typewriter">ra0</span> and <span class="ltx_text ltx_font_typewriter">dec0</span> are always the same for all transits of a given <span class="ltx_text ltx_font_typewriter">source_id</span>.</p>
+</div>
+<div id="p17" class="ltx_para ltx_noindent">
+<p class="ltx_p">For more details see <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite>.
+<br class="ltx_break"></p>
+</div>
+<div id="p18" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-dec0" id="epoch_astrometry-dec0" class="ltx_anchor">dec0 </a></span>:
+Declination of reference point
+(double, Angle[deg])</p>
+</div>
+<div id="p19" class="ltx_para ltx_noindent">
+<p class="ltx_p">Declination <math id="p19.m1" class="ltx_Math" alttext="\delta_{0}" display="inline"><msub><mi>δ</mi><mn>0</mn></msub></math> of the tangent point on the plane tangential to the celestial sphere in which the coordinate direction of the object is locally modelled, i.e. of the celestial reference point from which the local plane coordinates <span class="ltx_text ltx_font_typewriter">centroid_pos_al</span> and <span class="ltx_text ltx_font_typewriter">centroid_pos_ac</span> are counted. The specific value will be taken from the valid/relevant astrometric source catalogue (which in turn will be defined implicitly by the <span class="ltx_text ltx_font_typewriter">solution_id</span>).</p>
+</div>
+<div id="p20" class="ltx_para ltx_noindent">
+<p class="ltx_p">Note: <span class="ltx_text ltx_font_typewriter">ra0</span> and <span class="ltx_text ltx_font_typewriter">dec0</span> are always the same for all transits of a given <span class="ltx_text ltx_font_typewriter">source_id</span>.</p>
+</div>
+<div id="p21" class="ltx_para ltx_noindent">
+<p class="ltx_p">For more details see <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite>.
+<br class="ltx_break"></p>
+</div>
+<div id="p22" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-agis_source_excess_noise" id="epoch_astrometry-agis_source_excess_noise" class="ltx_anchor">agis_source_excess_noise </a></span>:
+the unscaled AGIS Source Excess Noise
+(float, Angle[mas])</p>
+</div>
+<div id="p23" class="ltx_para ltx_noindent">
+<p class="ltx_p">This is the unscaled AGIS source excess noise.</p>
+</div>
+<div id="p24" class="ltx_para ltx_noindent">
+<p class="ltx_p">The actual weight used by AGIS per CCD is <math id="p24.m1" class="ltx_Math" alttext="(1mas^{2}/\sigma^{2}_{tot})" display="inline"><mrow><mo stretchy="false">(</mo><mrow><mrow><mn>1</mn><mo>⁢</mo><mi>m</mi><mo>⁢</mo><mi>a</mi><mo>⁢</mo><msup><mi>s</mi><mn>2</mn></msup></mrow><mo>/</mo><msubsup><mi>σ</mi><mrow><mi>t</mi><mo>⁢</mo><mi>o</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></msubsup></mrow><mo stretchy="false">)</mo></mrow></math>,
+where <math id="p24.m2" class="ltx_Math" alttext="\sigma^{2}_{tot}=\sigma^{2}_{IPD}+excess^{2}_{source}+excess^{2}_{cal.}" display="inline"><mrow><msubsup><mi>σ</mi><mrow><mi>t</mi><mo>⁢</mo><mi>o</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></msubsup><mo>=</mo><mrow><msubsup><mi>σ</mi><mrow><mi>I</mi><mo>⁢</mo><mi>P</mi><mo>⁢</mo><mi>D</mi></mrow><mn>2</mn></msubsup><mo>+</mo><mrow><mi>e</mi><mo>⁢</mo><mi>x</mi><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>e</mi><mo>⁢</mo><mi>s</mi><mo>⁢</mo><msubsup><mi>s</mi><mrow><mi>s</mi><mo>⁢</mo><mi>o</mi><mo>⁢</mo><mi>u</mi><mo>⁢</mo><mi>r</mi><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>e</mi></mrow><mn>2</mn></msubsup></mrow><mo>+</mo><mrow><mi>e</mi><mo>⁢</mo><mi>x</mi><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>e</mi><mo>⁢</mo><mi>s</mi><mo>⁢</mo><msubsup><mi>s</mi><mrow><mrow><mi>c</mi><mo>⁢</mo><mi>a</mi><mo>⁢</mo><mi>l</mi></mrow><mo lspace="0em">.</mo></mrow><mn>2</mn></msubsup></mrow></mrow></mrow></math>. This is the weight to be used if normal AGIS solutions shall be reproduced from epoch astrometry data.
+</p>
+</div>
+<div id="p25" class="ltx_para ltx_noindent">
+<p class="ltx_p">The quantity <span class="ltx_text ltx_font_typewriter">centroid_pos_error_al</span> contains the first and third terms in <math id="p25.m1" class="ltx_Math" alttext="\sigma^{2}_{tot}" display="inline"><msubsup><mi>σ</mi><mrow><mi>t</mi><mo>⁢</mo><mi>o</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></msubsup></math>. The separate <span class="ltx_text ltx_font_typewriter">agis_source_excess_noise</span> item is needed to enable external users to change the source model, whence <math id="p25.m2" class="ltx_Math" alttext="excess^{2}_{source}" display="inline"><mrow><mi>e</mi><mo>⁢</mo><mi>x</mi><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>e</mi><mo>⁢</mo><mi>s</mi><mo>⁢</mo><msubsup><mi>s</mi><mrow><mi>s</mi><mo>⁢</mo><mi>o</mi><mo>⁢</mo><mi>u</mi><mo>⁢</mo><mi>r</mi><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>e</mi></mrow><mn>2</mn></msubsup></mrow></math> from the normal AGIS solution becomes irrelevant, while the other two components of <math id="p25.m3" class="ltx_Math" alttext="\sigma^{2}_{tot}" display="inline"><msubsup><mi>σ</mi><mrow><mi>t</mi><mo>⁢</mo><mi>o</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></msubsup></math> remain valid.</p>
+</div>
+<div id="p26" class="ltx_para ltx_noindent">
+<p class="ltx_p">For more explanations see the AGIS paper for the relevant Gaia Data Release, here <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite>.</p>
+</div>
+<div id="p27" class="ltx_para ltx_noindent">
+<p class="ltx_p">Note that, contrary to the <a href="../sec_dm_main_source_catalogue/ssec_dm_gaia_source.html" title="25.1.1 gaia_source [TAP] ‣ 25.1 Main source catalogue ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">gaia_source</a> and <a href="../sec_dm_all--source_catalogues/ssec_dm_all_source_astrometry.html" title="25.2.1 all_source_astrometry [TAP] ‣ 25.2 All–source catalogues ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">all_source_astrometry</a> tables, this is the original source excess noise, not the rescaled excess noise according to <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite>. Reason: The rescaled value is the one which is useful for the quality criteria in the source astrometry tables, but the original value is needed to enable users to reproduce the published AGIS solutions from epoch astrometry data.</p>
+</div>
+<div id="p28" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-obs_time_tcb" id="epoch_astrometry-obs_time_tcb" class="ltx_anchor">obs_time_tcb </a></span>:
+effective observing time as TCB
+(Long[10] array, Time[ns])</p>
+</div>
+<div id="p29" class="ltx_para ltx_noindent">
+<p class="ltx_p">Effective observation time for each CCD in this FoV transit, i.e. the centre of the actual exposure time for the given window/CCD, depending on readout time and gate. These are TCB moments of the observation events at Gaia expressed in units of nanoseconds since J2010.0 (TCB).</p>
+</div>
+<div id="p30" class="ltx_para ltx_noindent">
+<p class="ltx_p">The presentation as long integer (rather than as double float) is chosen for the sake of keeping the full resolution of the time coordinates used in Gaia/DPAC, and for the sake of invertibility of transformations from OBMT to TCB and vice versa.
+Such transformations are done using HATT (High-Accuracy Time Transformations), which have a resolution of 1 nanosecond but users should be aware that the absolute accuracy of them can be as low as 500 nanoseconds.</p>
+</div>
+<div id="p31" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-obs_time_bary_corr" id="epoch_astrometry-obs_time_bary_corr" class="ltx_anchor">obs_time_bary_corr </a></span>:
+barycentric correction to obs_time_tcb
+(float, Time[ns])
+</p>
+</div>
+<div id="p32" class="ltx_para ltx_noindent">
+<p class="ltx_p">Barycentric correction to the observation time, in the sense of TCB(barycentric)-TCB(at Gaia), calculated for the obsTime of the AF4 CCD, i.e. at the middle of the FoV transit.</p>
+</div>
+<div id="p33" class="ltx_para ltx_noindent">
+<p class="ltx_p">For the correct production and usage of the epoch astrometry, both the true and the barycentrically corrected observation times are needed.
+It is, however, not needed to have barycentric corrections for each CCD of a transit. One value is sufficient. Explanation: The value can change at most by about 30 km/s/c*30s=3ms from the middle of a transit to either the SkyMapper or AF9 CCDs. Anyone who needs it even more precisely, will also need the complete 3d location of Gaia (not just the 1d location along the line of sight) and should thus consult the orbit anyway. Therefore it is specified that <span class="ltx_text ltx_font_typewriter">obs_time_bary_corr</span> be computed for the AF4 CCD transit time (or for an immediately adjacent CCD in case the AF4 IPD should happen to fail).</p>
+</div>
+<div id="p34" class="ltx_para ltx_noindent">
+<p class="ltx_p">The maximum values that the quantity can reach is about <math id="p34.m1" class="ltx_Math" alttext="\pm" display="inline"><mo>±</mo></math>370 s (not the canonical <math id="p34.m2" class="ltx_Math" alttext="\pm" display="inline"><mo>±</mo></math> 500s because the scan axis of Gaia always points at 45 degrees from the sun). The resolution of the float thus is around 50 microseconds or better. This is clearly sufficient in view of the reasoning above.
+<br class="ltx_break"></p>
+</div>
+<div id="p35" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-scan_pos_angle" id="epoch_astrometry-scan_pos_angle" class="ltx_anchor">scan_pos_angle </a></span>:
+Position angle of the scan
+(double[10] array, Angle[deg])</p>
+</div>
+<div id="p36" class="ltx_para ltx_noindent">
+<p class="ltx_p">Position angle <math id="p36.m1" class="ltx_Math" alttext="\theta" display="inline"><mi>θ</mi></math> of the scan for each of the CCD transits.</p>
+</div>
+<div id="p37" class="ltx_para ltx_noindent">
+<p class="ltx_p">This angle
+uniquely determines the transformation between the local celestial coordinates <math id="p37.m1" class="ltx_Math" alttext="(a,d)" display="inline"><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></math> and the local scan coordinates <math id="p37.m2" class="ltx_Math" alttext="(w,z)" display="inline"><mrow><mo stretchy="false">(</mo><mi>w</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math> in the tangential plane touching the celestial sphere at <span class="ltx_text ltx_font_typewriter">(ra0,dec0)</span>. See <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite> for details. The scan angle varies along a FoV transit. In contrast, the parallax factors are sufficiently constant over a transit.</p>
+</div>
+<div id="p38" class="ltx_para ltx_noindent">
+<p class="ltx_p">The sine and cosine of <math id="p38.m1" class="ltx_Math" alttext="\theta" display="inline"><mi>θ</mi></math> are the derivatives of the along-scan local plane coordinate <math id="p38.m2" class="ltx_Math" alttext="w" display="inline"><mi>w</mi></math> with respect to right ascension and declination, respectively.</p>
+</div>
+<div id="p39" class="ltx_para ltx_noindent">
+<p class="ltx_p">Please note the remark in the 6th paragraph of the table description.
+<br class="ltx_break"></p>
+</div>
+<div id="p40" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-zeta" id="epoch_astrometry-zeta" class="ltx_anchor">zeta </a></span>:
+across-scan field angle zeta of the reference point (ra0, dec0)
+(float, Angle[deg])</p>
+</div>
+<div id="p41" class="ltx_para ltx_noindent">
+<p class="ltx_p">This is the AC field angle <math id="p41.m1" class="ltx_Math" alttext="\zeta" display="inline"><mi>ζ</mi></math> of the reference point (<span class="ltx_text ltx_font_typewriter">ra0,dec0</span>). It needs not be an array of values per CCD, as it is sufficiently constant over a FoV transit. Thus it is specified that the <span class="ltx_text ltx_font_typewriter">zeta</span> field angle be computed for the AF4 CCD transit time (or for an immediately adjacent CCD in case the AF4 IPD should happen to fail).</p>
+</div>
+<div id="p42" class="ltx_para ltx_noindent">
+<p class="ltx_p">This quantity is needed for the following reason: When analysing a non-single system, it is necessary that the epoch astrometry of each component is expressed with respect to the same reference point. But that will not be the case for resolved systems, where the components have different AGIS solutions, and therefore different reference points. Hence there is a need to be able to transform the epoch data from one reference point to another (within an arcmin or so). But this is not possible - at least not rigorously - unless we also know <math id="p42.m1" class="ltx_Math" alttext="\zeta" display="inline"><mi>ζ</mi></math>. The error in the transformed epoch astrometry is marginal (<math id="p42.m2" class="ltx_Math" alttext="&lt;" display="inline"><mo>&lt;</mo></math> 1 muas) for shifts less than about 5 arcsec, but increases quadratically for larger separations. <math id="p42.m3" class="ltx_Math" alttext="\zeta" display="inline"><mi>ζ</mi></math> could of course be computed to sufficient accuracy if the FoV, CCD row, and AC coordinate <span class="ltx_text ltx_font_typewriter">mu</span> (<math id="p42.m4" class="ltx_Math" alttext="\mu" display="inline"><mi>μ</mi></math>) are known, but to give it explicitly is a convenience for users.</p>
+</div>
+<div id="p43" class="ltx_para ltx_noindent">
+<p class="ltx_p">Adding <math id="p43.m1" class="ltx_Math" alttext="\zeta" display="inline"><mi>ζ</mi></math> to the table also brings a nice symmetry to the information in <span class="ltx_text ltx_font_typewriter">epoch_astrometry</span>: with the AL&amp;AC parallax factors plus the Roemer delay we have complete (3D) knowledge of Gaia’s barycentric position at the time of observation (albeit only to float precision per transit, and in strange units); with <span class="ltx_text ltx_font_typewriter">scan_pos_angle</span> and <span class="ltx_text ltx_font_typewriter">zeta</span> we similarly have complete knowledge of the spin (SRS z) axis at the time of observation. Both pieces of information (Gaia’s 3D position and the SRS z axis) are needed to transform epoch data to a different reference point - and back.
+<br class="ltx_break"></p>
+</div>
+<div id="p44" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-parallax_factor_al" id="epoch_astrometry-parallax_factor_al" class="ltx_anchor">parallax_factor_al </a></span>:
+Parallax factor AL
+(float)</p>
+</div>
+<div id="p45" class="ltx_para ltx_noindent">
+<p class="ltx_p">Parallax factor in the AL direction <math id="p45.m1" class="ltx_Math" alttext="w" display="inline"><mi>w</mi></math>, needed to use the local plane coordinates for detailed object modelling.</p>
+</div>
+<div id="p46" class="ltx_para ltx_noindent">
+<p class="ltx_p">The parallax factor <math id="p46.m1" class="ltx_Math" alttext="f_{w}" display="inline"><msub><mi>f</mi><mi>w</mi></msub></math> is the derivative of the along-scan local plane coordinate <math id="p46.m2" class="ltx_Math" alttext="w" display="inline"><mi>w</mi></math> with respect to the parallax. See <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite> for details.</p>
+</div>
+<div id="p47" class="ltx_para ltx_noindent">
+<p class="ltx_p">The parallax factors need not be an array of values per CCD, as they are sufficiently constant over a FoV transit. Thus it was decided that the parallax factors are computed for the AF4 CCD transit time (or for an immediately adjacent CCD in case the AF4 IPD should happen to fail).</p>
+</div>
+<div id="p48" class="ltx_para ltx_noindent">
+<p class="ltx_p">Please note the remark in the 6th paragraph of the table description.
+<br class="ltx_break"></p>
+</div>
+<div id="p49" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-parallax_factor_ac" id="epoch_astrometry-parallax_factor_ac" class="ltx_anchor">parallax_factor_ac </a></span>:
+Parallax factor AC
+(float)</p>
+</div>
+<div id="p50" class="ltx_para ltx_noindent">
+<p class="ltx_p">Parallax factor in the AC direction <math id="p50.m1" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math> needed to use the local plane coordinates for detailed object modelling.
+</p>
+</div>
+<div id="p51" class="ltx_para ltx_noindent">
+<p class="ltx_p">The parallax factor <math id="p51.m1" class="ltx_Math" alttext="f_{z}" display="inline"><msub><mi>f</mi><mi>z</mi></msub></math> is the derivative of the across-scan local plane coordinate <math id="p51.m2" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math> with respect to the parallax. See <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite> for details.</p>
+</div>
+<div id="p52" class="ltx_para ltx_noindent">
+<p class="ltx_p">The parallax factors need not be an array of values per CCD, as they are sufficiently constant over a FoV transit. Thus it is specified that the parallax factors be computed for the AF4 CCD transit time (or for an immediately adjacent CCD in case the AF4 IPD should happen to fail).</p>
+</div>
+<div id="p53" class="ltx_para ltx_noindent">
+<p class="ltx_p">Please note the remark in the 6th paragraph of the table description.
+<br class="ltx_break"></p>
+</div>
+<div id="p54" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-colour_factor_al" id="epoch_astrometry-colour_factor_al" class="ltx_anchor">colour_factor_al </a></span>:
+colour factor AL
+(float[10] array)</p>
+</div>
+<div id="p55" class="ltx_para ltx_noindent">
+<p class="ltx_p">The colour factor in AL direction <math id="p55.m1" class="ltx_Math" alttext="w" display="inline"><mi>w</mi></math>.</p>
+</div>
+<div id="p56" class="ltx_para ltx_noindent">
+<p class="ltx_p">This is the derivative of <math id="p56.m1" class="ltx_Math" alttext="w" display="inline"><mi>w</mi></math> with respect to colour parameter <math id="p56.m2" class="ltx_Math" alttext="\nu_{eff}" display="inline"><msub><mi>ν</mi><mrow><mi>e</mi><mo>⁢</mo><mi>f</mi><mo>⁢</mo><mi>f</mi></mrow></msub></math> (effective wavenumber in units of inverse micrometers). The unit of the quantity is mas*micrometer.</p>
+</div>
+<div id="p57" class="ltx_para ltx_noindent">
+<p class="ltx_p">We note that this quantity includes the colour dependence of the PSF/LSF model only, while it ignores the colour dependence of the AGIS calibration. The influence of the latter was tested, and found to be insignificant compared to the former – see also Section 2.3 of the DR4 AGIS paper <cite class="ltx_cite ltx_citemacro_citep">(Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> <a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite>.
+<br class="ltx_break"></p>
+</div>
+<div id="p58" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-colour_factor_ac" id="epoch_astrometry-colour_factor_ac" class="ltx_anchor">colour_factor_ac </a></span>:
+colour factor AC
+(float[10] array)</p>
+</div>
+<div id="p59" class="ltx_para ltx_noindent">
+<p class="ltx_p">The colour factor in AC direction <math id="p59.m1" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math>.</p>
+</div>
+<div id="p60" class="ltx_para ltx_noindent">
+<p class="ltx_p">This is the derivative of <math id="p60.m1" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math> with respect to colour parameter <math id="p60.m2" class="ltx_Math" alttext="\nu_{eff}" display="inline"><msub><mi>ν</mi><mrow><mi>e</mi><mo>⁢</mo><mi>f</mi><mo>⁢</mo><mi>f</mi></mrow></msub></math> (effective wavenumber in units of inverse micrometers). The unit of the quantity is mas*micrometer.</p>
+</div>
+<div id="p61" class="ltx_para ltx_noindent">
+<p class="ltx_p">This field will be empty in DR4.
+<br class="ltx_break"></p>
+</div>
+<div id="p62" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-nu_eff_used_in_astrometry" id="epoch_astrometry-nu_eff_used_in_astrometry" class="ltx_anchor">nu_eff_used_in_astrometry </a></span>:
+colour (i.e. effective wavenumber) used in AGIS (and in IPD)
+(float, Misc[<math id="p62.m1" class="ltx_Math" alttext="\mu m^{-1}" display="inline"><mrow><mi>μ</mi><mo>⁢</mo><msup><mi>m</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>])</p>
+</div>
+<div id="p63" class="ltx_para ltx_noindent">
+<p class="ltx_p">Effective wavenumber of the source used as starting value in the astrometric solution.</p>
+</div>
+<div id="p64" class="ltx_para ltx_noindent">
+<p class="ltx_p">This effective wavenumber <math id="p64.m1" class="ltx_Math" alttext="\nu_{\text{eff}}" display="inline"><msub><mi>ν</mi><mtext>eff</mtext></msub></math>, in units of <math id="p64.m2" class="ltx_Math" alttext="\mu" display="inline"><mi>μ</mi></math>m<math id="p64.m3" class="ltx_Math" alttext="{}^{-1}" display="inline"><msup><mi></mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>, is the assumed value used for the selection of the appropriate LSF/PSF model in the image parameter determination, as well as for the selection of the astrometric calibration parameters in the astrometric adjustment, for the given source. If no BP and RP photometry of the given source was available, <span class="ltx_text ltx_font_typewriter">nu_eff_used_in_astrometry</span> is set to the default value <math id="p64.m4" class="ltx_Math" alttext="\nu_{\text{eff}}=1.43\mu" display="inline"><mrow><msub><mi>ν</mi><mtext>eff</mtext></msub><mo>=</mo><mrow><mn>1.43</mn><mo>⁢</mo><mi>μ</mi></mrow></mrow></math>m<math id="p64.m5" class="ltx_Math" alttext="{}^{-1}" display="inline"><msup><mi></mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>. Else, if reliable BP and RP photometry was available, it is set to the weighted mean of the default value and the actual photon-flux weighted inverse wavelength as estimated from the BP and RP bands. If highly precise BP and RP data are available, the <span class="ltx_text ltx_font_typewriter">nu_eff_used_in_astrometry</span> is very close to the value from the BP and RP bands. However, due to the cyclic processing of the Gaia astrometry and photometry, this effective wavenumber will even in these cases be (slightly) different from the one computed using the latest available photometry for DR4.</p>
+</div>
+<div id="p65" class="ltx_para ltx_noindent">
+<p class="ltx_p">Some details on the selection of the default value and the construction of the weighted mean:
+<br class="ltx_break">The default value is chosen as the ensemble average of the actually measured values for all Gaia sources, and its standard error for the weighted mean is set to <math id="p65.m1" class="ltx_Math" alttext="0.085\mu" display="inline"><mrow><mn>0.085</mn><mo>⁢</mo><mi>μ</mi></mrow></math>m<math id="p65.m2" class="ltx_Math" alttext="{}^{-1}" display="inline"><msup><mi></mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>, which is close to the actual rms scatter of the measured values.
+<br class="ltx_break">For the measured values, the formal errors assigned by the photometry processing were used in the construction of the weighted mean. However, the original values delivered (from the DR3 photometry processing) were found to be strongly overestimated. Therefore, they were rescaled to give realistic values before being used for the weighted mean. For details see the DR4 astrometry paper, <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite>, Section 2.3.</p>
+</div>
+<div id="p66" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-nu_eff_error" id="epoch_astrometry-nu_eff_error" class="ltx_anchor">nu_eff_error </a></span>:
+standard error of nu_eff_used_in_astrometry
+(float, Misc[<math id="p66.m1" class="ltx_Math" alttext="\mu m^{-1}" display="inline"><mrow><mi>μ</mi><mo>⁢</mo><msup><mi>m</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>])</p>
+</div>
+<div id="p67" class="ltx_para ltx_noindent">
+<p class="ltx_p">This is an estimate of the standard error of <span class="ltx_text ltx_font_typewriter">nu_eff_used_in_astrometry</span>. Note, however, that the AGIS source parameter adjustment did not use this value as the prior uncertainty for the pseudocolour estimation; instead, a constant value of 0.085 inverse micrometers was used.
+</p>
+</div>
+<div id="p68" class="ltx_para ltx_noindent">
+<p class="ltx_p">For more details see the DR4 astrometry paper, <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite>, Section 2.3.</p>
+</div>
+<div id="p69" class="ltx_para ltx_noindent">
+<p class="ltx_p">Note that this quantity is not the same as the identically named quantity <span class="ltx_text ltx_font_typewriter">nu_eff_error</span> in table <span class="ltx_text ltx_font_typewriter">all_source_photometry</span>. This unfortunate ambiguity will be removed in DR5.
+<br class="ltx_break"></p>
+</div>
+<div id="p70" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-centroid_pos_al" id="epoch_astrometry-centroid_pos_al" class="ltx_anchor">centroid_pos_al </a></span>:
+Local plane coordinate (w) of image centroid AL
+(double[10] array, Angle[mas] )</p>
+</div>
+<div id="p71" class="ltx_para ltx_noindent">
+<p class="ltx_p">AL local plane coordinate <math id="p71.m1" class="ltx_Math" alttext="w" display="inline"><mi>w</mi></math> of the image centroid (one per CCD transit). See <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite> for details.</p>
+</div>
+<div id="p72" class="ltx_para ltx_noindent">
+<p class="ltx_p">There is a known issue: Among the <math id="p72.m1" class="ltx_Math" alttext="\simeq 10^{12}" display="inline"><mrow><mi></mi><mo>≃</mo><msup><mn>10</mn><mn>12</mn></msup></mrow></math> entries of <span class="ltx_text ltx_font_typewriter">centroid_pos_al</span> in the table, there is a very small portion with grossly deviating values. Such values may be caused by excursions of the attitude modelling at the start and end of data gaps. There are a total of 16,437,562 cases where <span class="ltx_text ltx_font_typewriter">centroid_pos_al</span> is beyond the range allowed by the window size, and there are a few cases taking exceptionally large values. Notably, there are 208 transits where the max value of <span class="ltx_text ltx_font_typewriter">centroid_pos_al</span> exceeds 10<math id="p72.m2" class="ltx_Math" alttext="{}^{9}" display="inline"><msup><mi></mi><mn>9</mn></msup></math> mas. On the user side, the obvious way to avoid the problem is to simply ignore the very few records where <span class="ltx_text ltx_font_typewriter">centroid_pos_al</span> is unreasonably large.
+<br class="ltx_break"></p>
+</div>
+<div id="p73" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-centroid_pos_ac" id="epoch_astrometry-centroid_pos_ac" class="ltx_anchor">centroid_pos_ac </a></span>:
+Local plane coordinate (z) of image centroid AC
+(double[10] array, Angle[mas] )</p>
+</div>
+<div id="p74" class="ltx_para ltx_noindent">
+<p class="ltx_p">AC local plane coordinate <math id="p74.m1" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math> of the image centroid position (one per CCD transit). See <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite> for details.</p>
+</div>
+<div id="p75" class="ltx_para ltx_noindent">
+<p class="ltx_p">This is based on the AC centroiding and therefore it is only available for 2D windows. In DR4 this field and its associated error <span class="ltx_text ltx_font_typewriter">centroid_pos_error_ac</span> will not be available.</p>
+</div>
+<div id="p76" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-calculated_pos_ac" id="epoch_astrometry-calculated_pos_ac" class="ltx_anchor">calculated_pos_ac </a></span>:
+Calculated Local plane coordinate (z)
+(double[10] array, Angle[mas])</p>
+</div>
+<div id="p77" class="ltx_para ltx_noindent">
+<p class="ltx_p">Calculated AC local plane coordinate <math id="p77.m1" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math>.</p>
+</div>
+<div id="p78" class="ltx_para ltx_noindent">
+<p class="ltx_p">This is not based on a real measurement like the <span class="ltx_text ltx_font_typewriter">centroid_pos_ac</span> but has been calculated using the AL measurement and the source astrometry to compute the geometric source position at the time of the observation, then using the attitude to get the calculated AC local plane coordinate <math id="p78.m1" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math>.
+<br class="ltx_break"></p>
+</div>
+<div id="p79" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-centroid_pos_error_al" id="epoch_astrometry-centroid_pos_error_al" class="ltx_anchor">centroid_pos_error_al </a></span>:
+standard error of centroid_pos_al
+(float[10] array, Angle[mas] )</p>
+</div>
+<div id="p80" class="ltx_para ltx_noindent">
+<p class="ltx_p">Standard errors of AL local plane coordinates <math id="p80.m1" class="ltx_Math" alttext="w" display="inline"><mi>w</mi></math> of the image centroid positions.</p>
+</div>
+<div id="p81" class="ltx_para ltx_noindent">
+<p class="ltx_p">This quantity represents the standard errors used by AGIS, or more precisely: together with the <span class="ltx_text ltx_font_typewriter">agis_source_excess_noise</span> and the <span class="ltx_text ltx_font_typewriter">used_by_agis_al</span> flag it represents the actual weight for the AL coordinate used in the final AGIS source update (if <span class="ltx_text ltx_font_typewriter">used_by_agis_al</span> is ‘true’).</p>
+</div>
+<div id="p82" class="ltx_para ltx_noindent">
+<p class="ltx_p">This quantity contains two components, quadratically added via</p>
+</div>
+<div id="p83" class="ltx_para ltx_noindent">
+<p class="ltx_p">(<span class="ltx_text ltx_font_typewriter">centroid_pos_error_al</span>)<math id="p83.m1" class="ltx_math_unparsed" alttext="{}^{2}=\sigma^{2}_{IPD}+excess^{2}_{cal}" display="inline"><mrow><mmultiscripts><mo>=</mo><mprescripts></mprescripts><mrow></mrow><mn>2</mn></mmultiscripts><msubsup><mi>σ</mi><mrow><mi>I</mi><mo>⁢</mo><mi>P</mi><mo>⁢</mo><mi>D</mi></mrow><mn>2</mn></msubsup><mo>+</mo><mi>e</mi><mi>x</mi><mi>c</mi><mi>e</mi><mi>s</mi><msubsup><mi>s</mi><mrow><mi>c</mi><mo>⁢</mo><mi>a</mi><mo>⁢</mo><mi>l</mi></mrow><mn>2</mn></msubsup></mrow></math></p>
+</div>
+<div id="p84" class="ltx_para ltx_noindent">
+<p class="ltx_p">The two components are:</p>
+<ul id="Ch25.S3.I3" class="ltx_itemize">
+<li id="Ch25.S3.I3.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I3.i1.p1" class="ltx_para">
+<p class="ltx_p">The IDU IPD centroid’s standard error,</p>
+</div>
+</li>
+<li id="Ch25.S3.I3.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I3.i2.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">The AGIS calibration excess noise.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="p85" class="ltx_para ltx_noindent">
+<p class="ltx_p">The former is given explicitly in the table (<span class="ltx_text ltx_font_typewriter">ipd_error_al</span>), while the second can be computed by quadratically subtracting the other one from <span class="ltx_text ltx_font_typewriter">centroid_pos_error_al</span>.</p>
+</div>
+<div id="p86" class="ltx_para ltx_noindent">
+<p class="ltx_p">To be very clear: if a user wants to reproduce the released AGIS solution for a given source they should use weights derived from quadratically adding <span class="ltx_text ltx_font_typewriter">agis_source_excess_noise</span> and <span class="ltx_text ltx_font_typewriter">centroid_pos_error_al</span> so that the result contains all three relevant components of the weighting used by AGIS:</p>
+</div>
+<div id="p87" class="ltx_para ltx_noindent">
+<p class="ltx_p"><math id="p87.m1" class="ltx_Math" alttext="\sigma^{2}_{tot}=\sigma^{2}_{IPD}+excess^{2}_{source}+excess^{2}_{cal}" display="inline"><mrow><msubsup><mi>σ</mi><mrow><mi>t</mi><mo>⁢</mo><mi>o</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></msubsup><mo>=</mo><mrow><msubsup><mi>σ</mi><mrow><mi>I</mi><mo>⁢</mo><mi>P</mi><mo>⁢</mo><mi>D</mi></mrow><mn>2</mn></msubsup><mo>+</mo><mrow><mi>e</mi><mo>⁢</mo><mi>x</mi><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>e</mi><mo>⁢</mo><mi>s</mi><mo>⁢</mo><msubsup><mi>s</mi><mrow><mi>s</mi><mo>⁢</mo><mi>o</mi><mo>⁢</mo><mi>u</mi><mo>⁢</mo><mi>r</mi><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>e</mi></mrow><mn>2</mn></msubsup></mrow><mo>+</mo><mrow><mi>e</mi><mo>⁢</mo><mi>x</mi><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>e</mi><mo>⁢</mo><mi>s</mi><mo>⁢</mo><msubsup><mi>s</mi><mrow><mi>c</mi><mo>⁢</mo><mi>a</mi><mo>⁢</mo><mi>l</mi></mrow><mn>2</mn></msubsup></mrow></mrow></mrow></math></p>
+</div>
+<div id="p88" class="ltx_para ltx_noindent">
+<p class="ltx_p">Special case of SM data: The <span class="ltx_text ltx_font_typewriter">centroid_pos_error_al</span> is significantly underestimated, especially for bright stars. For details see Section <a href="../../../Data_processing/chap_cu3ast/sec_cu3ast_epoch_data/ssec_cu3ast_epoch_astrom.html" title="4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.5.1</span></a> of the online documentation.</p>
+</div>
+<div id="p89" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-centroid_pos_error_ac" id="epoch_astrometry-centroid_pos_error_ac" class="ltx_anchor">centroid_pos_error_ac </a></span>:
+standard error of centroid_pos_ac
+(float[10] array, Angle[mas] )</p>
+</div>
+<div id="p90" class="ltx_para ltx_noindent">
+<p class="ltx_p">Standard errors of the AC local plane coordinates <math id="p90.m1" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math> of the image centroid positions. For 1d windows it is NaN.
+</p>
+</div>
+<div id="p91" class="ltx_para ltx_noindent">
+<p class="ltx_p">This quantity represents the standard errors used by AGIS, or more precisely: together with the <span class="ltx_text ltx_font_typewriter">agis_source_excess_noise</span> and the <span class="ltx_text ltx_font_typewriter">used_by_agis_ac</span> flag it represents the actual weight for the AC coordinate used in the final AGIS source update (if <span class="ltx_text ltx_font_typewriter">used_by_agis_ac</span> is ’true’, which never happens for DR4). For 1d windows, the value will always be set to NaN.</p>
+</div>
+<div id="p92" class="ltx_para ltx_noindent">
+<p class="ltx_p">This quantity contains two components, quadratically added via</p>
+</div>
+<div id="p93" class="ltx_para ltx_noindent">
+<p class="ltx_p">(<span class="ltx_text ltx_font_typewriter">centroid_pos_error_ac</span>)<math id="p93.m1" class="ltx_math_unparsed" alttext="{}^{2}=\sigma^{2}_{IPD}+excess^{2}_{cal.}" display="inline"><mrow><mmultiscripts><mo>=</mo><mprescripts></mprescripts><mrow></mrow><mn>2</mn></mmultiscripts><msubsup><mi>σ</mi><mrow><mi>I</mi><mo>⁢</mo><mi>P</mi><mo>⁢</mo><mi>D</mi></mrow><mn>2</mn></msubsup><mo>+</mo><mi>e</mi><mi>x</mi><mi>c</mi><mi>e</mi><mi>s</mi><msubsup><mi>s</mi><mrow><mrow><mi>c</mi><mo>⁢</mo><mi>a</mi><mo>⁢</mo><mi>l</mi></mrow><mo lspace="0em">.</mo></mrow><mn>2</mn></msubsup></mrow></math></p>
+</div>
+<div id="p94" class="ltx_para ltx_noindent">
+<p class="ltx_p">The two components are:</p>
+<ul id="Ch25.S3.I4" class="ltx_itemize">
+<li id="Ch25.S3.I4.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I4.i1.p1" class="ltx_para">
+<p class="ltx_p">The IDU IPD centroid’s standard error,</p>
+</div>
+</li>
+<li id="Ch25.S3.I4.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I4.i2.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">The AGIS calibration excess noise.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="p95" class="ltx_para ltx_noindent">
+<p class="ltx_p">The former is given explicitly in the table (<span class="ltx_text ltx_font_typewriter">ipd_error_ac</span>), while the second can be computed by quadratically subtracting the other one from <span class="ltx_text ltx_font_typewriter">centroid_pos_error_ac</span>.</p>
+</div>
+<div id="p96" class="ltx_para ltx_noindent">
+<p class="ltx_p">To be very clear: if a user wants to reproduce the released AGIS solution for a given source they should use weights derived from quadratically adding <span class="ltx_text ltx_font_typewriter">agis_source_excess_noise</span> and <span class="ltx_text ltx_font_typewriter">centroid_pos_error_ac</span> so that the result contains all three relevant components of the weighting used by AGIS:</p>
+</div>
+<div id="p97" class="ltx_para ltx_noindent">
+<p class="ltx_p"><math id="p97.m1" class="ltx_Math" alttext="\sigma^{2}_{tot}=\sigma^{2}_{IPD}+excess^{2}_{source}+excess^{2}_{cal.}" display="inline"><mrow><msubsup><mi>σ</mi><mrow><mi>t</mi><mo>⁢</mo><mi>o</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></msubsup><mo>=</mo><mrow><msubsup><mi>σ</mi><mrow><mi>I</mi><mo>⁢</mo><mi>P</mi><mo>⁢</mo><mi>D</mi></mrow><mn>2</mn></msubsup><mo>+</mo><mrow><mi>e</mi><mo>⁢</mo><mi>x</mi><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>e</mi><mo>⁢</mo><mi>s</mi><mo>⁢</mo><msubsup><mi>s</mi><mrow><mi>s</mi><mo>⁢</mo><mi>o</mi><mo>⁢</mo><mi>u</mi><mo>⁢</mo><mi>r</mi><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>e</mi></mrow><mn>2</mn></msubsup></mrow><mo>+</mo><mrow><mi>e</mi><mo>⁢</mo><mi>x</mi><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>e</mi><mo>⁢</mo><mi>s</mi><mo>⁢</mo><msubsup><mi>s</mi><mrow><mrow><mi>c</mi><mo>⁢</mo><mi>a</mi><mo>⁢</mo><mi>l</mi></mrow><mo lspace="0em">.</mo></mrow><mn>2</mn></msubsup></mrow></mrow></mrow></math></p>
+</div>
+<div id="p98" class="ltx_para ltx_noindent">
+<p class="ltx_p">This field is not available in DR4.
+<br class="ltx_break"></p>
+</div>
+<div id="p99" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-used_by_agis_al" id="epoch_astrometry-used_by_agis_al" class="ltx_anchor">used_by_agis_al </a></span>:
+whether the CCD transit was used in AL by AGIS-DR4
+(Boolean[10] array)</p>
+</div>
+<div id="p100" class="ltx_para ltx_noindent">
+<p class="ltx_p">Flag saying whether the CCD transit was used by AGIS-DR4 in AL direction.
+This assumes that the AGIS DR4 downweight factors are either zero or one.</p>
+</div>
+<div id="p101" class="ltx_para ltx_noindent">
+<p class="ltx_p">There is a known issue with this flag: For a very small number of records, the flag is set although there is no <span class="ltx_text ltx_font_typewriter">centroid_pos_al</span> available (and thus AGIS could not possibly have used the data). In most of these cases there is a second CCD transit assigned to the same source which has exactly the same image centroid OBMT, and which actually was used by AGIS.
+<br class="ltx_break"></p>
+</div>
+<div id="p102" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-used_by_agis_ac" id="epoch_astrometry-used_by_agis_ac" class="ltx_anchor">used_by_agis_ac </a></span>:
+whether the CCD transit was used in AC by AGIS-DR4
+(Boolean[10] array)</p>
+</div>
+<div id="p103" class="ltx_para ltx_noindent">
+<p class="ltx_p">Flag saying whether the AC information from this CCD transit was used by AGIS for producing the released astrometric parameters. It means that the AGIS downweight factors in DR4 are either zero or one. For DR4 this will always be ‘false’.</p>
+</div>
+<div id="p104" class="ltx_para ltx_noindent">
+<p class="ltx_p">Note: This flag, like the corresponding one for AL, refers only to the usage of the AC measurement in the final AGIS source update producing the released astrometric source parameters. It ignores the usage of the AC measurements for the subset of (bright) primary stars needed to set up the overall astrometric system. In particular, these are indispensable for deriving the AC attitude (which is needed for a correct usage of the AL measurements), and this in turn requires an AC astrometric calibration.
+<br class="ltx_break"></p>
+</div>
+<div id="p105" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-transit_acq_flags" id="epoch_astrometry-transit_acq_flags" class="ltx_anchor">transit_acq_flags </a></span>:
+Transit-level information on the on-board acquisition
+(short)</p>
+</div>
+<div id="p106" class="ltx_para ltx_noindent">
+<p class="ltx_p">This field contains a set of bitwise flags (from Bit 15 = msb to Bit 0 = lsb) related to the data acquisition. It has some oddities for historical reasons.</p>
+</div>
+<div id="p107" class="ltx_para ltx_noindent">
+<p class="ltx_p">Windows may suffer truncation or trimming. Here, truncation refers to a reduction in size - often irregular - caused by an intra-field conflict with another window, while trimming refers to the permanent use of a reduced window size across scan. Truncation and trimming only affect 1D windows and never affect SM and AF1 windows. Trimming was only used for AF2-9 and only for a short period early in the mission (around OMBT revolutions 2103 to 2238).
+</p>
+</div>
+<div id="p108" class="ltx_para ltx_noindent">
+<p class="ltx_p">The shape of all 1D AF2-9 windows is detailed in <span class="ltx_text ltx_font_typewriter">epoch_image.<a href="ssec_dm_epoch_image.html#epoch_image-shape_af" title="shape_af ‣ 25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref">shape_af</a></span>.</p>
+</div>
+<div id="p109" class="ltx_para ltx_noindent">
+<p class="ltx_p">The field is coded as follows:</p>
+</div>
+<div id="p110" class="ltx_para ltx_noindent">
+<ul id="Ch25.S3.I5" class="ltx_itemize">
+<li id="Ch25.S3.I5.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I5.i1.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bits 15 and 14: unused</p>
+</div>
+</li>
+<li id="Ch25.S3.I5.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I5.i2.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 13 (0x2000): Always set.</p>
+</div>
+</li>
+<li id="Ch25.S3.I5.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I5.i3.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 12 (0x1000): The AF2-9 windows are trimmed AC but have not suffered truncation.</p>
+</div>
+</li>
+<li id="Ch25.S3.I5.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I5.i4.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bits 11-9: unused</p>
+</div>
+</li>
+<li id="Ch25.S3.I5.i5" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I5.i5.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bits 7 and 8 (0x0180): <span class="ltx_text ltx_font_typewriter">xp_offset</span>. This is the value of a continuous two-bit TDI counter. It is needed for the reconstruction of the XP windows.</p>
+</div>
+</li>
+<li id="Ch25.S3.I5.i6" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I5.i6.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 6 (0x0040): AF2-9 windows are 2D.</p>
+</div>
+</li>
+<li id="Ch25.S3.I5.i7" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I5.i7.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 5 (0x0020): AF2-9 windows are 1D (complement of Bit 6).</p>
+</div>
+</li>
+<li id="Ch25.S3.I5.i8" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I5.i8.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 4 (0x0010): AF2-9 windows are 1D and with the full AC size of 12 pixels.</p>
+</div>
+</li>
+<li id="Ch25.S3.I5.i9" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I5.i9.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 3 (0x0008): No BP window acquired.</p>
+</div>
+</li>
+<li id="Ch25.S3.I5.i10" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I5.i10.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 2 (0x0004): No RP window acquired.</p>
+</div>
+</li>
+<li id="Ch25.S3.I5.i11" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I5.i11.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 1 (0x0002): BP window truncated.</p>
+</div>
+</li>
+<li id="Ch25.S3.I5.i12" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I5.i12.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 0 (0x0001): RP window truncated.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="p111" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-transit_proc_flags" id="epoch_astrometry-transit_proc_flags" class="ltx_anchor">transit_proc_flags </a></span>:
+Transit-level information on the processing results
+(short)</p>
+</div>
+<div id="p112" class="ltx_para ltx_noindent">
+<p class="ltx_p">This field contains a set of bitwise flags, coded as follows:</p>
+</div>
+<div id="p113" class="ltx_para ltx_noindent">
+<ul id="Ch25.S3.I6" class="ltx_itemize">
+<li id="Ch25.S3.I6.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I6.i1.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bits 3 to 0 (<span class="ltx_text ltx_font_typewriter">transit_proc_flags</span> AND 0x000F): <span class="ltx_text ltx_font_bold">IPD strategy and findings</span>. As of IDT 15.1 and until IDT 21.0, as well as in IDU until DRC-02, this field was not used (0 was always stored here). As of IDU DRC-03, the following information is provided:</p>
+</div>
+<div id="Ch25.S3.I6.i1.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">‘0’: Normal IPD. Ambiguity not tested or not detected. Default value for all records produced until IDT 21.0 and IDU until DRC-02</p>
+</div>
+<div id="Ch25.S3.I6.i1.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p">‘1’: Multiple Source IPD: As of IDT 21.1, this value is used to indicate that the earlier object in time detected in the window has been selected. In case of 2D windows with larger AC than AL separation between detected peaks: higher <math id="Ch25.S3.I6.i1.p3.m1" class="ltx_Math" alttext="\mu" display="inline"><mi>μ</mi></math> selected.</p>
+</div>
+<div id="Ch25.S3.I6.i1.p4" class="ltx_para ltx_noindent">
+<p class="ltx_p">‘2’: Multiple Source IPD: As of IDT 21.1, this value is used to indicate that the later object in time detected in the window has been selected. In case of 2D windows with larger AC than AL separation between detected peaks: lower <math id="Ch25.S3.I6.i1.p4.m1" class="ltx_Math" alttext="\mu" display="inline"><mi>μ</mi></math> selected.</p>
+</div>
+<div id="Ch25.S3.I6.i1.p5" class="ltx_para ltx_noindent">
+<p class="ltx_p">‘3’: Multiple Source IPD: As of IDU DRC-03, this value is used to indicate that at least one of the windows has a multiple source and that these disturbing sources were masked for the IPD processing. <span class="ltx_text ltx_font_typewriter">ccd_proc_flags</span> can be checked to know which and how many windows have been affected.
+</p>
+</div>
+<div id="Ch25.S3.I6.i1.p6" class="ltx_para ltx_noindent">
+<p class="ltx_p">‘4’: DIPD: As of IDU 21.0, this value is used to indicate that this object has been obtained using DIPD implementation and thus include a window model template and combined AF solution.</p>
+</div>
+<div id="Ch25.S3.I6.i1.p7" class="ltx_para ltx_noindent">
+<p class="ltx_p">‘5’: TukeyBiWeight IPD: this value is used to indicate that this object has been obtained using TukeyBiWeight IPD initialisation for the internal processing subsystem
+IDU-AttAc; such initial values do not propagate into the published data.</p>
+</div>
+<div id="Ch25.S3.I6.i1.p8" class="ltx_para">
+<p class="ltx_p">Values 6-15 are reserved for future extensions.</p>
+</div>
+</li>
+<li id="Ch25.S3.I6.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I6.i2.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bits 6 to 4 (0x0070): <span class="ltx_text ltx_font_bold">Bias and PEM OI strategy baseline</span>: this field indicates the Bias mitigation mode requested to process this transit. The consumer must check the corresponding <span class="ltx_text ltx_font_typewriter">ccd_proc_flags</span> field to determine the actual mode used for each individual CCD as sometimes some modes can not be applied due to missing input data or calibration limitations.</p>
+</div>
+<div id="Ch25.S3.I6.i2.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">Value ‘0’: Default initialisation value for the Bias strategy. If found in an AstroElementary it means that something went wrong and the Bias (or maybe just its flagging) was not done appropriately. Thus, ‘0’ means ‘UNDEFINED/FAILURE’.</p>
+</div>
+<div id="Ch25.S3.I6.i2.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p">Value ‘1’: Only PreScan bias used.</p>
+</div>
+<div id="Ch25.S3.I6.i2.p4" class="ltx_para ltx_noindent">
+<p class="ltx_p">Value ‘2’: PreScan + common NU baseline.</p>
+</div>
+<div id="Ch25.S3.I6.i2.p5" class="ltx_para ltx_noindent">
+<p class="ltx_p">Value ‘3’: Full PEM NU.</p>
+</div>
+<div id="Ch25.S3.I6.i2.p6" class="ltx_para">
+<p class="ltx_p">Values 4-7 are reserved for future extensions.</p>
+</div>
+</li>
+<li id="Ch25.S3.I6.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I6.i3.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bits 10 to 7, <span class="ltx_text ltx_font_bold">colour info</span>:</p>
+</div>
+<div id="Ch25.S3.I6.i3.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 7 (0x0080), <span class="ltx_text ltx_font_bold">default colour</span>: ‘1’ means ‘a default colour used for IPD processing’, which can be caused by some problem in the colour determination or retrieval (e.g. no BP/RP data in IDT or no valid PhotPipe fluxes in IDU).</p>
+</div>
+<div id="Ch25.S3.I6.i3.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 8 (0x0100), <span class="ltx_text ltx_font_bold">epoch colour</span>: ‘1’ means ‘epoch (transit-level) colour used for IPD processing’, ‘0’ means ‘mean (source-level) colour used’.</p>
+</div>
+<div id="Ch25.S3.I6.i3.p4" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 9 (0x0200), <span class="ltx_text ltx_font_bold">single-param colour</span>: ‘1’ means ‘single-parameter colour used for IPD processing’ (such as <span class="ltx_text ltx_font_typewriter">nu_eff_used_in_astrometry</span>), ‘0’ means ‘multi-parameter colour used’ (such as SSCs).</p>
+</div>
+<div id="Ch25.S3.I6.i3.p5" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 10 (0x0400), <span class="ltx_text ltx_font_bold">colour problems</span>: ‘1’ means ‘missing colour information or dubious colour quatiliy’ (e.g. problematic/missing BP/RP data in IDT, NaN or rejected PhotPipe colour in IDU, etc).</p>
+</div>
+<div id="Ch25.S3.I6.i3.p6" class="ltx_para">
+<p class="ltx_p">Please note some remarkable combinations of this bit with Bit 7:</p>
+<ul id="Ch25.S3.I6.i3.I1" class="ltx_itemize">
+<li id="Ch25.S3.I6.i3.I1.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I6.i3.I1.i1.p1" class="ltx_para">
+<p class="ltx_p">Non-default + no problems (Bit 7 = 0, Bit 10 = 0): Good colour from catalogue or epoch data</p>
+</div>
+</li>
+<li id="Ch25.S3.I6.i3.I1.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I6.i3.I1.i2.p1" class="ltx_para">
+<p class="ltx_p">Non-default + problems (Bit 7 = 0, Bit 10 = 1): Dubious colour from catalogue or best approximation from partial or problematic epoch data. Implemented only in IDT.</p>
+</div>
+</li>
+<li id="Ch25.S3.I6.i3.I1.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I6.i3.I1.i3.p1" class="ltx_para">
+<p class="ltx_p">Default + no problems (Bit 7 = 1, Bit 10 = 0): Default colour has been used because no colour information was available (i.e. for blacklisted observations). Implemented only in IDU.</p>
+</div>
+</li>
+<li id="Ch25.S3.I6.i3.I1.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I6.i3.I1.i4.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Default + problems (Bit 7 = 1, Bit 10 = 1): Default colour used instead of the available colour from catalogue or epoch data (i.e. dubious colour rejected).</p>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li id="Ch25.S3.I6.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I6.i4.p1" class="ltx_para">
+<p class="ltx_p">Bit 11 (0x0800), <span class="ltx_text ltx_font_bold">cosmetic effects</span> flagging: ‘1’ means ‘dead pixel columns affecting some of the windows’.</p>
+</div>
+</li>
+<li id="Ch25.S3.I6.i5" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I6.i5.p1" class="ltx_para">
+<p class="ltx_p">Bit 12 (0x1000), <span class="ltx_text ltx_font_bold">cosmetic effects</span> flagging: ‘1’ means ‘anomalously low samples found in some of the windows’.</p>
+</div>
+</li>
+<li id="Ch25.S3.I6.i6" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I6.i6.p1" class="ltx_para">
+<p class="ltx_p">Bit 13 (0x2000), <span class="ltx_text ltx_font_bold">cosmetic effects</span> flagging: ‘1’ means ‘anomalously high samples found in some of the windows’.
+</p>
+</div>
+</li>
+<li id="Ch25.S3.I6.i7" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I6.i7.p1" class="ltx_para">
+<p class="ltx_p">Bit 14 (0x4000), <span class="ltx_text ltx_font_bold">problems in initial centroid</span>: ‘1’ means that problems have been found in the Initial Centroids determination. In the case of IDT, combined with the ‘some problem found in the colour determination’ flag (bit 10), it may indicate problems in the TransitPredictor (e.g. predicted position outside window, or no attitude available) in which case a default position is used for colour determination.</p>
+</div>
+</li>
+<li id="Ch25.S3.I6.i8" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I6.i8.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 15, <span class="ltx_text ltx_font_bold">attitude issues</span>: ‘1’ indicates that some attitude problem was found affecting some of the windows i.e. missing attitude or problems computing AL/AC rates. This flag is only set by IDU which depends on the attitude to access the ELSF and for the combine AF processing in DIPD.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="p114" class="ltx_para ltx_noindent">
+<p class="ltx_p">See Chapter 3 of the DR4 online documentation for more information.</p>
+</div>
+<div id="p115" class="ltx_para ltx_noindent">
+<p class="ltx_p">We note that in some cases, the <span class="ltx_text ltx_font_typewriter">transit_proc_flags</span> and <span class="ltx_text ltx_font_typewriter">ccd_proc_flags</span> for a given transit differ between <a href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">epoch_image</a> and <span class="ltx_text ltx_font_typewriter">epoch_astrometry</span>. This is due to differing processing configurations in the production of these two tables. In case of doubt, the version in <span class="ltx_text ltx_font_typewriter">epoch_astrometry</span> should be considered the more relevant one. Efforts will be taken to avoid such differences in Gaia DR5.
+<br class="ltx_break"></p>
+</div>
+<div id="p116" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-ccd_proc_flags" id="epoch_astrometry-ccd_proc_flags" class="ltx_anchor">ccd_proc_flags </a></span>:
+CCD-level information on the processing results
+(Short[10] array)</p>
+</div>
+<div id="p117" class="ltx_para ltx_noindent">
+<p class="ltx_p">This field contains information about the findings in the IPD processing for the SM and AF CCD data.
+It is defined as an array, with one or more sets of 10 components (one per CCD). The indexes of the components for a given CCD meet the following expression:</p>
+</div>
+<div id="p118" class="ltx_para ltx_noindent">
+<div class="ltx_equation_container">
+<table id="Ch25.E6" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch25.E6.m1" class="ltx_Math" alttext="s+10k\quad\begin{cases}s&amp;[0...9]\quad\mbox{CCD index [SM...AF9]}\\
+k&amp;[0...n]\quad\mbox{CCD set index}\end{cases}" display="block"><mrow><mrow><mi>s</mi><mo>+</mo><mrow><mn>10</mn><mo>⁢</mo><mi>k</mi></mrow></mrow><mspace width="1em"></mspace><mrow><mo>{</mo><mtable columnspacing="5pt" displaystyle="true" rowspacing="0pt"><mtr><mtd class="ltx_align_left" columnalign="left"><mi>s</mi></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mo stretchy="false">[</mo><mrow><mn>0</mn><mo>⁢</mo><mi mathvariant="normal">…</mi><mo>⁢</mo><mn>9</mn></mrow><mo stretchy="false">]</mo></mrow><mspace width="1em"></mspace><mtext>CCD index [SM…AF9]</mtext></mrow></mtd></mtr><mtr><mtd class="ltx_align_left" columnalign="left"><mi>k</mi></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mo stretchy="false">[</mo><mrow><mn>0</mn><mo>⁢</mo><mi mathvariant="normal">…</mi><mo>⁢</mo><mi>n</mi></mrow><mo stretchy="false">]</mo></mrow><mspace width="1em"></mspace><mtext>CCD set index</mtext></mrow></mtd></mtr></mtable></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(25.6)</span></td>
+</tr></tbody>
+</table>
+</div>
+</div>
+<div id="p119" class="ltx_para ltx_noindent">
+<p class="ltx_p">In the present table, i.e. <span class="ltx_text ltx_font_typewriter">epoch_astrometry</span>, only the first set of 10 components is included. The second set is given in table <a href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">epoch_image</a> only. Nevertheless, the description of that second set is provided here for completeness. If a user of <span class="ltx_text ltx_font_typewriter">epoch_astrometry</span> wants to utilize the second set, too, then a table join with the corresponding <a href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">epoch_image</a> records is recommended.
+</p>
+</div>
+<div id="p120" class="ltx_para ltx_noindent">
+<p class="ltx_p">The first set of 10 components (SM has index 0, AF9 index 9) of this array contains a set of bitwise flags, coded as follows:</p>
+<ul id="Ch25.S3.I7" class="ltx_itemize">
+<li id="Ch25.S3.I7.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I7.i1.p1" class="ltx_para">
+<p class="ltx_p">Bits 3 to 0 (<span class="ltx_text ltx_font_typewriter">ccd_proc_flags</span> AND 0x000F): <span class="ltx_text ltx_font_bold">IPD result</span>. It is coded as follows:</p>
+<ul id="Ch25.S3.I7.i1.I1" class="ltx_itemize">
+<li id="Ch25.S3.I7.i1.I1.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I7.i1.I1.i1.p1" class="ltx_para">
+<p class="ltx_p">‘0’: <span class="ltx_text ltx_font_bold">Success</span>; the fitting has succeeded without any problem.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i1.I1.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I7.i1.I1.i2.p1" class="ltx_para">
+<p class="ltx_p">‘1’: <span class="ltx_text ltx_font_bold">Illegal Amplitude</span>; invalid amplitude obtained after the initial fitting. It may happen for windows with wrong background determination or similar.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i1.I1.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I7.i1.I1.i3.p1" class="ltx_para">
+<p class="ltx_p">‘2’: <span class="ltx_text ltx_font_bold">Illegal Coordinate</span>; invalid AL or/and AC locations obtained in the fitting i.e. locations outside the window. It may happen for windows close to a charge injection, multiple sources, strongly affected by some cosmic ray or other similar issues.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i1.I1.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I7.i1.I1.i4.p1" class="ltx_para">
+<p class="ltx_p">‘3’: <span class="ltx_text ltx_font_bold">DEPRECATED: Illegal Output</span>; location estimation outside window.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i1.I1.i5" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I7.i1.I1.i5.p1" class="ltx_para">
+<p class="ltx_p">‘4’: <span class="ltx_text ltx_font_bold">Maximum Iteration Exceeded</span>; convergence not reached, but results achieved so far stored in AstroElem. The IPD result may still be reliable enough.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i1.I1.i6" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I7.i1.I1.i6.p1" class="ltx_para">
+<p class="ltx_p">‘5’: <span class="ltx_text ltx_font_bold">Failed</span>; diverging iteration instead of converging.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i1.I1.i7" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I7.i1.I1.i7.p1" class="ltx_para">
+<p class="ltx_p">‘6’: <span class="ltx_text ltx_font_bold">Pending</span>; calculations in progress; IPD output values not reliable; maybe the processing failed for some reason before finishing the calculations, or the IPD was just initialised, and no processing has occurred yet</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i1.I1.i8" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I7.i1.I1.i8.p1" class="ltx_para">
+<p class="ltx_p">‘7’: <span class="ltx_text ltx_font_bold">No LSF/PSF data</span>; no result available due to no LSF/PSF data available.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i1.I1.i9" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I7.i1.I1.i9.p1" class="ltx_para">
+<p class="ltx_p">‘8’: <span class="ltx_text ltx_font_bold">Not Enough Samples</span>; IPD was attempted but no result is available because at a given iteration it runs out of samples (there are not enough inputs to the equations/matrix system).</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i1.I1.i10" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I7.i1.I1.i10.p1" class="ltx_para">
+<p class="ltx_p">‘9’: <span class="ltx_text ltx_font_bold">Odd LSF/PSF Success</span>; the fitting has succeeded but using an odd LSF/PSF. The LSF/PSF is considered odd when it is not well defined for some samples. The IPD result may still be reliable enough similar as with the ‘Maximum Iteration Exceeded’ case.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i1.I1.i11" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I7.i1.I1.i11.p1" class="ltx_para">
+<p class="ltx_p">‘14’: <span class="ltx_text ltx_font_bold">Not Attempted</span>; IPD has not been attempted on purpose due to missing gate information, missing CI information or similar or when not enough usable input samples are available due to heavy truncation, CCD edge, complex AOCS update, multiple gates or similar.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i1.I1.i12" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I7.i1.I1.i12.p1" class="ltx_para">
+<p class="ltx_p">‘15’: <span class="ltx_text ltx_font_bold">Crashed</span>; calculation finished and crashed for some reason.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i1.I1.i13" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
+<div id="Ch25.S3.I7.i1.I1.i13.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Values ‘3’ and ‘10’ to ‘13’: Available for future extensions.</p>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li id="Ch25.S3.I7.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I7.i2.p1" class="ltx_para">
+<p class="ltx_p">Bit 4 (0x0010): <span class="ltx_text ltx_font_bold">IPD nominal/non nominal</span>. ‘1’ indicates the IPD is non-nominal in the sense it has been performed over a reduced window area (details in <span class="ltx_text ltx_font_typewriter">ccd_proc_geom</span>). This flag is only set for AF windows.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I7.i3.p1" class="ltx_para">
+<p class="ltx_p">Bit 5 (0x0020): <span class="ltx_text ltx_font_bold">IPD not available</span>. ‘1’ indicates that IPD result is not available and thus its output values are not valid. This flag set to true and IPD result equals to NOT_ATTEMPTED (value ‘14’ in bits 3-0) indicates IPD was not attempted on purpose, and with IPD result equals to PENDING (value ‘6’ in bits 3-0) indicates unexpected IPD termination. This flag set to true with any other IPD result should not be possible.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I7.i4.p1" class="ltx_para">
+<p class="ltx_p">Bit 6 (0x0040): <span class="ltx_text ltx_font_bold">Some cosmetic issue</span>. ‘1’ indicates that there is at least one contaminated or discarded sample in the selected window area. This flag collects the presence of additional discarded or contaminated sample without an explicit CCD level flag thus excluding saturation, cosmics, odd debiased, etc.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i5" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I7.i5.p1" class="ltx_para">
+<p class="ltx_p">Bit 7 (0x0080): <span class="ltx_text ltx_font_bold">Cosmic removed</span>. ‘1’ means that at least one sample in the selected window area has been discarded for being a suspected cosmic.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i6" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I7.i6.p1" class="ltx_para">
+<p class="ltx_p">Bit 8 (0x0100): <span class="ltx_text ltx_font_bold">Saturation removed</span>. ‘1’ means that at least one sample in the selected window area has been discarded due to saturation.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i7" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I7.i7.p1" class="ltx_para">
+<p class="ltx_p">Bit 9 (0x0200): <span class="ltx_text ltx_font_bold">Part of window discarded</span>. ‘1’ means that at least one sample has been discarded in the full window area.
+</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i8" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I7.i8.p1" class="ltx_para">
+<p class="ltx_p">Bit 10 (0x0400): <span class="ltx_text ltx_font_bold">No window</span>. ‘1’ means ‘no samples available’ (i.e. all the samples in this window were discarded on board, or this is e.g. AF 9 Row 4, or a deactivated CCD, etc).</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i9" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I7.i9.p1" class="ltx_para">
+<p class="ltx_p">Bit 11 (0x0800): <span class="ltx_text ltx_font_bold">Non-success InitialCentroid</span>. ‘1’ means ‘the Initial Centroid was not successful, and thus we have used the centre of the window as the start condition of IPD’.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i10" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I7.i10.p1" class="ltx_para">
+<p class="ltx_p">Bit 12 (0x1000): <span class="ltx_text ltx_font_bold">Odd Background found</span>. ‘1’ indicates that the background determined for this window (for at least one of its samples) was odd i.e negative, too large or NaN. This flag may be used to indicate that the fluxes determined for this window are potentially wrong (although its AL/AC centroid may still be useful).</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i11" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I7.i11.p1" class="ltx_para">
+<p class="ltx_p">Bit 13 (0x2000): <span class="ltx_text ltx_font_bold">fall-back to lower Bias Mitigation mode</span>. ‘1’ indicates that ‘fall-back’ to lower mode has occurred for this window (for at least one of its samples). This flag will always be activated for AF1 when FULL_MITIGATION mode is enabled because this mode is not supported in this CCD.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i12" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I7.i12.p1" class="ltx_para">
+<p class="ltx_p">Bit 14 (0x4000): <span class="ltx_text ltx_font_bold">non-target source removed</span>. ‘1’ indicates that non-target sources have been detected and masked in this window.</p>
+</div>
+</li>
+<li id="Ch25.S3.I7.i13" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I7.i13.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 15 (0x8000): <span class="ltx_text ltx_font_bold">LSF/PSF observation/source parameters clamped</span>. ‘1’ indicates that the observation/source parameters used to access the LSF/PSF have been clamped to fit the ELSF parameter space.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="p121" class="ltx_para ltx_noindent">
+<p class="ltx_p">The second set of 10 components (SM has index 10, AF9 index 19) of this array contains a set of bitwise flags, coded as follows:</p>
+<ul id="Ch25.S3.I8" class="ltx_itemize">
+<li id="Ch25.S3.I8.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I8.i1.p1" class="ltx_para">
+<p class="ltx_p">Bit 0 (0x0001): <span class="ltx_text ltx_font_bold">Odd debiased sample</span>. ‘1’ indicates that there is at least one debiased sample below <math id="Ch25.S3.I8.i1.p1.m1" class="ltx_Math" alttext="-TDN^{2}" display="inline"><mrow><mo>−</mo><mrow><mi>T</mi><mo>⁢</mo><mi>D</mi><mo>⁢</mo><msup><mi>N</mi><mn>2</mn></msup></mrow></mrow></math> limit.</p>
+</div>
+</li>
+<li id="Ch25.S3.I8.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I8.i2.p1" class="ltx_para">
+<p class="ltx_p">Bit 1 (0x0002): <span class="ltx_text ltx_font_bold">Numerical overflow recovery</span>: ‘1’ indicates that there is at least one sample for which the numerical overflow has been corrected (only applicable in SM and AF1).</p>
+</div>
+</li>
+<li id="Ch25.S3.I8.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I8.i3.p1" class="ltx_para">
+<p class="ltx_p">Bit 2 (0x0004): <span class="ltx_text ltx_font_bold">ELSF reliability mask</span>: ‘1’ indicates that at least one sample has been discarded in IPD because the corresponding ELSF model is sub-optimal in that region.</p>
+</div>
+</li>
+<li id="Ch25.S3.I8.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I8.i4.p1" class="ltx_para">
+<p class="ltx_p">Bits 3 to 5 (0x0038); <span class="ltx_text ltx_font_bold">Number of saturated samples discarded</span>. For AF it codes from 0 up to 7 or more masked samples and for SM it codes the position of the most significant bit of the masked sample count and thus coding 0, 1, 2 or 3, 4 to 7, up to 64 samples or more.</p>
+</div>
+</li>
+<li id="Ch25.S3.I8.i5" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I8.i5.p1" class="ltx_para">
+<p class="ltx_p">Bit 6 (0x0040): <span class="ltx_text ltx_font_bold">Background Mode</span>: ‘0’ indicates background has been fitted along with location and flux parameters whereas ‘1’ indicates that a different overall background estimation has been used i.e. KNN background in regular IPD or specific background module for SIF CF.</p>
+</div>
+</li>
+<li id="Ch25.S3.I8.i6" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I8.i6.p1" class="ltx_para">
+<p class="ltx_p">Bit 7, 0x0080), <span class="ltx_text ltx_font_bold">Charge injection (CI) distance updated</span>: indicating that the ciDist parameter has been redetermined and it does not match the original one in the raw data.</p>
+</div>
+</li>
+<li id="Ch25.S3.I8.i7" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I8.i7.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bit 8, 0x0100). <span class="ltx_text ltx_font_bold">Non-gated CI line</span>: indicating that at least one non-gated charge injection is within the window.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="p122" class="ltx_para ltx_noindent">
+<p class="ltx_p">See Chapter 3 of the DR4 online documentation for more information.</p>
+</div>
+<div id="p123" class="ltx_para ltx_noindent">
+<p class="ltx_p">We note that in some cases, the <span class="ltx_text ltx_font_typewriter">transit_proc_flags</span> and <span class="ltx_text ltx_font_typewriter">ccd_proc_flags</span> for a given transit differ between <a href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">epoch_image</a> and <span class="ltx_text ltx_font_typewriter">epoch_astrometry</span>. This is due to differing processing configurations in the production of these two tables. In case of doubt, the version in <span class="ltx_text ltx_font_typewriter">epoch_astrometry</span> should be considered the more relevant one. Efforts will be taken to avoid such differences in Gaia DR5.
+<br class="ltx_break"></p>
+</div>
+<div id="p124" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-multipeak" id="epoch_astrometry-multipeak" class="ltx_anchor">multipeak </a></span>:
+True if the AstroElementary is multipeak; false otherwise
+(boolean)</p>
+</div>
+<div id="p125" class="ltx_para ltx_noindent">
+<p class="ltx_p">If true, the transit is considered as a multi-peak observation, i.e. as having more than one astronomical light source within its CCD windows.</p>
+</div>
+<div id="p126" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-blended" id="epoch_astrometry-blended" class="ltx_anchor">blended </a></span>:
+True if the peak for this source is also matched to another source
+(boolean)</p>
+</div>
+<div id="p127" class="ltx_para ltx_noindent">
+<p class="ltx_p">The blended flag indicates the fact that a different source has been matched to the same peak as the present source, no matter if the transit has one or more peaks.</p>
+</div>
+<div id="p128" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-ipd_error_al" id="epoch_astrometry-ipd_error_al" class="ltx_anchor">ipd_error_al </a></span>:
+standard error of IDU IPD centroid AL
+(float[10] array, Angle[mas])</p>
+</div>
+<div id="p129" class="ltx_para ltx_noindent">
+<p class="ltx_p">Standard errors from the calculation of the AL image centroids in SM and AF1-9, as estimated by the centroiding (IPD/DIPD) algorithm in the cyclic preprocessing of astrometric CCD observations. For details see Chapter  3 in the DR4 online documentation.</p>
+</div>
+<div id="p130" class="ltx_para ltx_noindent">
+<p class="ltx_p">When the IPD algorithm has given some problem (and thus a result could not be obtained), the error is NaN.
+<br class="ltx_break"></p>
+</div>
+<div id="p131" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-ipd_error_ac" id="epoch_astrometry-ipd_error_ac" class="ltx_anchor">ipd_error_ac </a></span>:
+standard error of IDU IPD centroid AC (NaN for 1d windows)
+(float[10] array, Angle[mas])</p>
+</div>
+<div id="p132" class="ltx_para ltx_noindent">
+<p class="ltx_p">Standard errors from the calculation of the AC image centroids in SM and AF1-9, as estimated by the centroiding (IPD/DIPD) algorithm in the cyclic preprocessing of astrometric CCD observations. For details see Chapter 3 in the DR4 online documentation.</p>
+</div>
+<div id="p133" class="ltx_para ltx_noindent">
+<p class="ltx_p">When the IPD algorithm has given some problem (and thus a result could not be obtained), the error is NaN. Also, the value is NaN for all 1d CCD windows.
+<br class="ltx_break"></p>
+</div>
+<div id="p134" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-g_mag" id="epoch_astrometry-g_mag" class="ltx_anchor">g_mag </a></span>:
+G Magnitude, either from CU5 or from on-board estimate
+(float, Magnitude[mag] )</p>
+</div>
+<div id="p135" class="ltx_para ltx_noindent">
+<p class="ltx_p">This field is only needed in order to re-apply or re-determine the AGIS calibrations, so it was put together with the block containing the other parameters used to evaluate the calibration.</p>
+</div>
+<div id="p136" class="ltx_para ltx_noindent">
+<p class="ltx_p">It is the G magnitude of the source used in the IPD centroiding: possibly the mean magnitude of the source, possibly the magnitude at the epoch of this particular observation, possibly the on-board magnitude estimate.</p>
+</div>
+<div id="p137" class="ltx_para ltx_noindent">
+<p class="ltx_p">In most cases this will be the mean G magnitude from the main photometry processing. Only when that is not available and assuming that we also generate epoch astrometry for sources without G magnitude, then it would be an on-board magnitude. For variable sources it may also happen that in the future this will be the epoch G magnitude from the photometry processing.</p>
+</div>
+<div id="p138" class="ltx_para ltx_noindent">
+<p class="ltx_p">If the field contains the magnitude estimated on board, the value is taken from the raw AstroObservation record, but after transformation from the technical telemetry format coding into a straight magnitude.</p>
+</div>
+<div id="p139" class="ltx_para ltx_noindent">
+<p class="ltx_p">There is a very small number of sources (slightly over 4000, corresponding to only 20 000 transits) for which the AGIS processing has received no input <span class="ltx_text ltx_font_typewriter">g_mag</span>. In the epoch astrometry table, these sources and their transits have <span class="ltx_text ltx_font_typewriter">g_mag</span> set to NaN.</p>
+</div>
+<div id="p140" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-g_class" id="epoch_astrometry-g_class" class="ltx_anchor">g_class </a></span>:
+Window class used in SM, AF and XP
+(byte)
+</p>
+</div>
+<div id="p141" class="ltx_para ltx_noindent">
+<p class="ltx_p">This field is only needed in order to re-apply or re-determine the AGIS calibrations, so it was put together with the block containing the other parameters used to evaluate the calibration.</p>
+</div>
+<div id="p142" class="ltx_para ltx_noindent">
+<p class="ltx_p">Window class used in the sampling of SM, AF and BP/RP windows. It can take the following values:</p>
+<ul id="Ch25.S3.I9" class="ltx_itemize">
+<li id="Ch25.S3.I9.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I9.i1.p1" class="ltx_para">
+<p class="ltx_p">0 (window class 0a), G<math id="Ch25.S3.I9.i1.p1.m1" class="ltx_Math" alttext="&lt;" display="inline"><mo>&lt;</mo></math>11.5: full-resolution (2D) windows for AF and BP/RP, and high-resolution (2x2 pixels) window for SM.</p>
+</div>
+</li>
+<li id="Ch25.S3.I9.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I9.i2.p1" class="ltx_para">
+<p class="ltx_p">1 (window class 0b) 11.5<math id="Ch25.S3.I9.i2.p1.m1" class="ltx_Math" alttext="&lt;" display="inline"><mo>&lt;</mo></math>G<math id="Ch25.S3.I9.i2.p1.m2" class="ltx_Math" alttext="&lt;" display="inline"><mo>&lt;</mo></math>13: full-resolution (2D) windows for AF, high-resolution (2x2 pixels) window for SM, and 1D windows for BP/RP.</p>
+</div>
+</li>
+<li id="Ch25.S3.I9.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I9.i3.p1" class="ltx_para">
+<p class="ltx_p">2 (window class 1), 13<math id="Ch25.S3.I9.i3.p1.m1" class="ltx_Math" alttext="&lt;" display="inline"><mo>&lt;</mo></math>G<math id="Ch25.S3.I9.i3.p1.m2" class="ltx_Math" alttext="&lt;" display="inline"><mo>&lt;</mo></math>16: large 1D windows for AF (18 or 12 samples), low-resolution (2x2 samples, or 4x4 pixels) window for SM, and 1D windows for BP/RP.</p>
+</div>
+</li>
+<li id="Ch25.S3.I9.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I9.i4.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">3 (window class 2), G<math id="Ch25.S3.I9.i4.p1.m1" class="ltx_Math" alttext="&gt;" display="inline"><mo>&gt;</mo></math>16: small 1D windows for AF (12 or 6 samples), low-resolution (2x2 samples, or 4x4 pixels) window for SM, and 1D windows for BP/RP.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="p143" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-gates" id="epoch_astrometry-gates" class="ltx_anchor">gates </a></span>:
+Gate information for all CCDs
+(Byte[10] array)</p>
+</div>
+<div id="p144" class="ltx_para ltx_noindent">
+<p class="ltx_p">This field is only needed in order to re-apply or re-determine the AGIS calibrations, so it was put together with the block containing the other parameters used to evaluate the calibration.</p>
+</div>
+<div id="p145" class="ltx_para ltx_noindent">
+<p class="ltx_p">This field contains an array, with one component per CCD (SM has index 0, AF9 index 9) indicating the gate used for the computation of the image parameters: flux and observing time.</p>
+</div>
+<div id="p146" class="ltx_para ltx_noindent">
+<p class="ltx_p">Each of the components of the array contains a set of bitwise flags, coded as follows:</p>
+<ul id="Ch25.S3.I10" class="ltx_itemize">
+<li id="Ch25.S3.I10.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I10.i1.p1" class="ltx_para">
+<p class="ltx_p">Bit 7: The gate used in IPD is different from the one reported in the raw AstroObservation record. Basically, the true gate value was reconstructed by the Pre-processing (see Chapter <a href="../../../Data_processing/chap_cu3pre/" title="Chapter 3 Pre-processing ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">3</span></a> of the DR4 online documentation) according to the on-board software (CDB) configuration and the surrounding observations. This only happens when the preprocessing detects an inconsistency between the raw AstroObservation record gate and the expected value from the CDB configuration.</p>
+</div>
+</li>
+<li id="Ch25.S3.I10.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I10.i2.p1" class="ltx_para">
+<p class="ltx_p">Bit 6: The window has been acquired with a different gate with respect to the CDB. This flag could be tricky for windows close to the AC boundaries of a CCD, as we can not fully reconstruct the AC coordinates used on board, but we could safely identify 99% of the cases.
+</p>
+</div>
+</li>
+<li id="Ch25.S3.I10.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I10.i3.p1" class="ltx_para">
+<p class="ltx_p">Bit 5 (0x20): ‘1’ means ‘multiple gates in this window’.</p>
+</div>
+</li>
+<li id="Ch25.S3.I10.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I10.i4.p1" class="ltx_para">
+<p class="ltx_p">Bit 4 (0x10): ‘1’ means ‘window affected by a gate release’.</p>
+</div>
+</li>
+<li id="Ch25.S3.I10.i5" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch25.S3.I10.i5.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Bits 3 to 0 (0x0F): these bits indicate the gate number of the central sample of the window (e.g. ‘0’ in case of no gate).</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="p147" class="ltx_para ltx_noindent">
+<p class="ltx_p">Please note that some of these flags are not applicable for SM (bits 5 and 4), whereas bits 3 to 0 indicate the permanent SM gate configuration, gate 12.</p>
+</div>
+<div id="p148" class="ltx_para ltx_noindent">
+<p class="ltx_p">Convention for bits 3 to 0: ‘1’ means the shortest gate, i.e. 2 CCD lines in length, ‘12’ means the longest gate, i.e. 2900 lines in length, and ‘0’ means no gate, i.e. 4500 lines.</p>
+</div>
+<div id="p149" class="ltx_para ltx_noindent">
+<p class="ltx_p">See Section <a href="../../../Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html" title="1.1.3 The spacecraft ‣ 1.1 The Gaia mission ‣ Chapter 1 Introduction ‣ Part I Introduction to Gaia Data Release 4 ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1.1.3</span></a>, Table <a href="../../../Introduction/chap_cu0int/cu0int_sec_mission/cu0int_ssec_spacecraft_intro.html#cu0int_tab:TDIGates" title="Table 1.3 ‣ 1.1.3.5.5 Astrometric and photometric data ‣ 1.1.3.5 Video-processing units and algorithms ‣ 1.1.3 The spacecraft ‣ 1.1 The Gaia mission ‣ Chapter 1 Introduction ‣ Part I Introduction to Gaia Data Release 4 ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1.3</span></a>, and throughout Chapter <a href="../../../Data_processing/chap_cu3pre/" title="Chapter 3 Pre-processing ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">3</span></a> of the DR4 online documentation for more information on gates.
+<br class="ltx_break"></p>
+</div>
+<div id="p150" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-source_dist_to_last_ci" id="epoch_astrometry-source_dist_to_last_ci" class="ltx_anchor">source_dist_to_last_ci </a></span>:
+source distance to last charge injection
+(float[10] array, Length &amp; Distance[pixel] )</p>
+</div>
+<div id="p151" class="ltx_para ltx_noindent">
+<p class="ltx_p">Source distance to last charge injection (CI). This field is only needed in order to re-apply or re-determine the AGIS calibrations, so it was put together with the block containing the other parameters used to evaluate the calibration.</p>
+</div>
+<div id="p152" class="ltx_para ltx_noindent">
+<p class="ltx_p">Distance in TDI time intervals from the trailing edge of the contiguous set of injection samples that include or precede the AL centroid of the source image in this window. If the CI to which these injection samples belong has suffered gate encounter(s), a flag is set in <span class="ltx_text ltx_font_typewriter">ccd_acq_flags</span>. If any sample in the second half of the window contains charge injection, a flag is set in <span class="ltx_text ltx_font_typewriter">ccd_acq_flags</span>.</p>
+</div>
+<div id="p153" class="ltx_para ltx_noindent">
+<p class="ltx_p">If CI is not activated, a value of <math id="p153.m1" class="ltx_Math" alttext="-32768" display="inline"><mrow><mo>−</mo><mn>32768</mn></mrow></math> (MIN_SHORT) is given.</p>
+</div>
+<div id="p154" class="ltx_para ltx_noindent">
+<p class="ltx_p">The first component of the array is for SM, which will not have CIs in principle. Thus, the reserved value <math id="p154.m1" class="ltx_Math" alttext="-32768" display="inline"><mrow><mo>−</mo><mn>32768</mn></mrow></math> will be stored there.
+The rest will contain the information for AF1 ([1]), etc. until AF9 ([9]). The reserved value (<math id="p154.m2" class="ltx_Math" alttext="-32768" display="inline"><mrow><mo>−</mo><mn>32768</mn></mrow></math>) will also be used there in case the distance to the last CI cannot be calculated (which should never happen — and thus this value should indicate that something has gone wrong in the observation reconstruction).
+</p>
+</div>
+<div id="p155" class="ltx_para ltx_noindent">
+<p class="ltx_p">A flag mentioned in <span class="ltx_text ltx_font_typewriter">ccd_acq_flags</span> indicates if there is a CI in the 2nd half of the window.
+If there is a conflict between the CI and a gate, an appropriate bit in <span class="ltx_text ltx_font_typewriter">ccd_acq_flags</span> will also be set.
+<br class="ltx_break"></p>
+</div>
+<div id="p156" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-ac_rate" id="epoch_astrometry-ac_rate" class="ltx_anchor">ac_rate </a></span>:
+AstroElementary AC rates for the transit time
+(float, Angular Velocity[pix/s])</p>
+</div>
+<div id="p157" class="ltx_para ltx_noindent">
+<p class="ltx_p">This field is only needed in order to re-apply or re-determine the AGIS calibrations, so it was put together with the block containing the other parameters used to evaluate the calibration.</p>
+</div>
+<div id="p158" class="ltx_para ltx_noindent">
+<p class="ltx_p">It is the speed of the AC motion of the image centroid on the focal plane, calculated as the mean AC rate over all CCDs (only one value per FoV transit).
+<br class="ltx_break"></p>
+</div>
+<div id="p159" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-sub_pixel_coord" id="epoch_astrometry-sub_pixel_coord" class="ltx_anchor">sub_pixel_coord </a></span>:
+Subpixel coordinate AL
+(float[10] array, Length &amp; Distance[pixel])</p>
+</div>
+<div id="p160" class="ltx_para ltx_noindent">
+<p class="ltx_p">This field is only needed in order to re-apply or re-determine the AGIS calibrations, so it was put together with the block containing the other parameters used to evaluate the calibration.</p>
+</div>
+<div id="p161" class="ltx_para ltx_noindent">
+<p class="ltx_p">The subpixel AL coordinate for DR4 is computed as:</p>
+</div>
+<div id="p162" class="ltx_para ltx_noindent">
+<p class="ltx_p">subpixel = mod(  ((transit time (OBMT) in seconds)/(TDI period in seconds)),  1.0).</p>
+</div>
+<div id="p163" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold ltx_font_smallcaps" style="font-size:120%;"><a name="epoch_astrometry-mu" id="epoch_astrometry-mu" class="ltx_anchor">mu </a></span>:
+Ac coordinate of the image (or window centre) on a CCD
+(float[10] array, Length &amp; Distance[pixel])</p>
+</div>
+<div id="p164" class="ltx_para ltx_noindent">
+<p class="ltx_p">This field is only needed in order to re-apply or re-determine the AGIS calibrations, so it was put together with the block containing the other parameters used to evaluate the calibration.</p>
+</div>
+<div id="p165" class="ltx_para ltx_noindent">
+<p class="ltx_p">This is the AC pixel coordinate of the image on the given CCD. Precisely, for DR4 it is the window centre (both for 1D and 2D windows), truncated to the nearest integer pixel. For DR5 it will be the ‘true’ image centroid AC, as predicted from source parameters, geometric calibration and attitude.</p>
+</div>
+<div id="p166" class="ltx_para ltx_noindent">
+<p class="ltx_p">Note that the <math id="p166.m1" class="ltx_Math" alttext="\mu" display="inline"><mi>μ</mi></math> coordinate contained in the transit identifier is only for AF1, and it is always a window coordinate, not an actual or predicted image centroid.
+<br class="ltx_break"></p>
+</div>
+<div class="ltx_pagination ltx_role_newpage"></div>
+</section>
+</div>
+<footer class="ltx_page_footer">
+<div>
+<a href="./" title="25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="prev"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.3 </span>Astrometry</span></a>&nbsp;<a href="../../../bib.html" title="Bibliography ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="bibliography"><span class="ltx_text ltx_ref_title">Bibliography</span></a>&nbsp;<a href="ssec_dm_epoch_image.html" title="25.3.2 epoch_image [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="next"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">25.3.2 </span>epoch_image</span></a>
+</div>
+<div class="ltx_page_logo">
+<a href="https://www.cosmos.esa.int/web/esdc/cookie-policy">(Cookie policy) </a>Generated  on Mon Nov 30 11:10:53 2026 by <span class="ltx_page_logo_ltxml"><a href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span style="font-size:70%;position:relative; bottom:2.2pt;">A</span>T<span style="position:relative; bottom:-0.4ex;">E</span></span><span class="ltx_font_smallcaps">xml</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="[LOGO]"></a></span>
+</div></footer>
+</div>
+</div>
+<!--begin of third insertion point--><div class="esdc_tb"></div>
+<script>
+    $(document).ready(function() {
+
+	   var hs1 = new hideShow('button1');
+	   //var hs2 = new hideShow('button2');
+	   //var hs3 = new hideShow('button3');
+	   //var hs4 = new hideShow('button4');
+	   }); // end ready() 
+	</script><!--end of third insertion point-->
+</body>
+</html>

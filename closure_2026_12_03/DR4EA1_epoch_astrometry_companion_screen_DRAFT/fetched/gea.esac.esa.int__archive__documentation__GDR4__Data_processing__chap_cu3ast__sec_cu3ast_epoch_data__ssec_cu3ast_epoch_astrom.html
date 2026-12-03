@@ -1,0 +1,650 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0</title>
+<!--Generated on Mon Nov 30 11:10:53 2026 by LaTeXML (version 0.8.7) http://dlmf.nist.gov/LaTeXML/.-->
+<!--Document created on November 30, 2026.-->
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="stylesheet" href="../../../gaia_index-8-2-2.css" type="text/css">
+<link rel="stylesheet" href="../../../esdc_a.css" type="text/css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=MML_HTMLorMML"></script>
+<script src="../../../collapse.js"></script>
+<script src="../../../navigation.js"></script>
+<script src="../../../jquery.min.js"></script>
+<link rel="up" href="./" title="4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="up up" href="../" title="Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="up up up" href="../../" title="Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="up up up up" href="../../../" title="Gaia Data Release 4 Documentation release 1.0">
+<link rel="start" href="../../../" title="Gaia Data Release 4 Documentation release 1.0">
+<link rel="prev" href="./" title="4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="next" href="ssec_cu3ast_epoch_image.html" title="4.5.2 Epoch images ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="subsection" href="ssec_cu3ast_epoch_image.html" title="4.5.2 Epoch images ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="subsection" href="ssec_cu3ast_epoch_all_detections.html" title="4.5.3 All onboard detections ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_cu3ast_intro/" title="4.1 Introduction ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_cu3ast_prop/" title="4.2 Properties of the external input data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_cu3ast_cali/" title="4.3 Calibration models ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_cu3ast_proc/" title="4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="./" title="4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_cu3ast_results/" title="4.6 Results: Astrometric properties of Gaia DR4 ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_cu2sim/" title="Chapter 2 Simulated data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_cu3pre/" title="Chapter 3 Pre-processing ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../" title="Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_cu5pho/" title="Chapter 5 Photometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_cu6spe/" title="Chapter 6 Spectroscopic data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_seapipe/" title="Chapter 7 SEAPipe ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_seadiffuse/" title="Chapter 8 Diffuse light imaging ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_sifcf/" title="Chapter 9 Crowded-field image analysis ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_vbs/" title="Chapter 10 Very bright sources ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../../Introduction/" title="Part I Introduction to Gaia Data Release 4 ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../" title="Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../../Data_analysis/" title="Part III Gaia data analysis ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../../Catalogue_consolidation/" title="Part IV Gaia catalogue ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../../Gaia_archive/" title="Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="appendix" href="../../../Miscellaneous/" title="Miscellaneous ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="bibliography" href="../../../bib.html" title="Bibliography ‣ Gaia Data Release 4 Documentation release 1.0">
+<style>
+
+.toc {
+	overflow: hidden;
+    float:left;
+    width: 150px;
+    height: 100%;
+    width: 15%;
+    
+}
+
+
+nav.ltx_page_navbar {
+    display: none;
+    /*margin-bottom: 1em;
+    padding: .25em;
+    border: black thin solid;
+    background-color: #EEEEFF;
+    width: 40em;*/
+	
+}
+
+figure.ltx_table figcaption::after {content: ' [Note that wide tables may scroll horizontally using scroll bars found below tables.]';}
+.ltx_page_main .ltx_page_content figure.ltx_table {max-width:100vw;}
+</style>
+<!-- Matomo --><script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//esdcwebanalytics.esac.esa.int/matomo/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '30']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script><!-- End Matomo Code -->
+</head>
+<body>
+<!--begin of second insertion point--><div class="esdc_tb">
+<div id="skiptocontent"><a href="#maincontent">skip to main content</a></div>
+<ul>
+<li class="esdc_external"><div class="esdch4"><a target="_blank" href="http://www.esa.int/"><span>→</span> European Space Agency
+
+					</a></div></li>
+<li class="esdc_external"><div class="esdch4"><a href="http://www.esa.int/About_Us/ESAC" target="_blank">About
+						ESAC</a></div></li>
+</ul>
+</div>
+<div id="esdc_top-title"><div class="title"><a href="/archive/documentation/GDR4/"><h3>gaia data release 4 documentation</h3></a></div></div>
+<div class="w3-container">
+<div id="search_box_nav" align="right"><form action="/archive/documentation/GDR4/search/search.php" method="get">
+<input name="query" id="query" size="auto" action="/archive/documentation/GDR4/search/include/js_suggest/suggest.php" columns="2" autocomplete="on" delay="1500" type="text"><input value="Search" type="submit"><input name="search" value="1" type="hidden">
+</form></div>
+<div class="buttonHolder"><p class="button" style="margin:0;padding:0;"><button id="button1" class="buttonControl" aria-controls="ltx_page_navbar"><span>Show</span> Contents</button></p></div>
+</div>
+<!--end of second insertion point--><div class="main-holder w3-container">
+<nav class="ltx_page_navbar"><a href="../../../" title="Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="start"><span class="ltx_text ltx_ref_title">Gaia Data Release 4 <span class="ltx_text"> </span><span class="ltx_ref" style="font-size:90%;">Documentation release 1.0</span></span></a>
+<nav class="ltx_TOC">
+<ol class="ltx_toclist">
+<li class="ltx_tocentry ltx_tocentry_paragraph"><a href="../../../#Ch0.S0.SS0.SSS0.Px1" title="Data release overview ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><a name="dr4summarya" class="ltx_anchor">Data release overview</a></span></a></li>
+<li class="ltx_tocentry ltx_tocentry_part"><a href="../../../Introduction/" title="Part I Introduction to Gaia Data Release 4 ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">I </span>Introduction to Gaia Data Release 4</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_part">
+<a href="../../" title="Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">II </span>Gaia data processing</span></a>
+<ol class="ltx_toclist ltx_toclist_part">
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_cu2sim/" title="Chapter 2 Simulated data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2 </span>Simulated data</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_cu3pre/" title="Chapter 3 Pre-processing ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3 </span>Pre-processing</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter">
+<a href="../" title="Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4 </span>Astrometric data</span></a>
+<ol class="ltx_toclist ltx_toclist_chapter">
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_cu3ast_intro/" title="4.1 Introduction ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.1 </span>Introduction</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_cu3ast_prop/" title="4.2 Properties of the external input data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.2 </span>Properties of the external input data</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_cu3ast_cali/" title="4.3 Calibration models ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.3 </span>Calibration models</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_cu3ast_proc/" title="4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4 </span>Processing steps and astrometric solutions</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a href="./" title="4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5 </span>Astrometric epoch data</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection ltx_ref_self">
+<span class="ltx_ref ltx_ref_self"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5.1 </span>Epoch astrometry</span></span>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a href="#ssec:cu3ast_epoch_meaning_and_uses" title="4.5.1.1 Astronomical meaning and potential usage of local plane coordinates ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5.1.1 </span>Astronomical meaning and potential usage of local plane coordinates</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a href="#SSS2" title="4.5.1.2 Mathematical definition of Local Plane Coordinates ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5.1.2 </span>Mathematical definition of Local Plane Coordinates</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a href="#SSS3" title="4.5.1.3 Epoch astrometry tables in Gaia DR4 ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5.1.3 </span>Epoch astrometry tables in Gaia DR4</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a href="#ssec:cu3ast_epoch_astrom_caveats" title="4.5.1.4 Caveats on the SM epoch astrometry ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5.1.4 </span>Caveats on the SM epoch astrometry</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a href="#ssec:cu3ast_Gaiasupdate" title="4.5.1.5 Python tool for convenient access and usage of epoch astrometry data ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5.1.5 </span>Python tool for convenient access and usage of epoch astrometry data</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="ssec_cu3ast_epoch_image.html" title="4.5.2 Epoch images ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5.2 </span>Epoch images</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="ssec_cu3ast_epoch_all_detections.html" title="4.5.3 All onboard detections ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5.3 </span>All onboard detections</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_cu3ast_results/" title="4.6 Results: Astrometric properties of Gaia DR4 ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.6 </span>Results: Astrometric properties of Gaia DR4</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_cu5pho/" title="Chapter 5 Photometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5 </span>Photometric data</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_cu6spe/" title="Chapter 6 Spectroscopic data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">6 </span>Spectroscopic data</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_seapipe/" title="Chapter 7 SEAPipe ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7 </span>SEAPipe</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_seadiffuse/" title="Chapter 8 Diffuse light imaging ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">8 </span>Diffuse light imaging</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_sifcf/" title="Chapter 9 Crowded-field image analysis ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">9 </span>Crowded-field image analysis</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_vbs/" title="Chapter 10 Very bright sources ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">10 </span>Very bright sources</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_part"><a href="../../../Data_analysis/" title="Part III Gaia data analysis ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">III </span>Gaia data analysis</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_part"><a href="../../../Catalogue_consolidation/" title="Part IV Gaia catalogue ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">IV </span>Gaia catalogue</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_part"><a href="../../../Gaia_archive/" title="Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">V </span>Gaia archive</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_appendix"><a href="../../../Miscellaneous/" title="Miscellaneous ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title">Miscellaneous</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_bibliography"><a href="../../../bib.html" title="Bibliography ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title">Bibliography</span></a></li>
+</ol></nav>
+</nav>
+<div class="ltx_page_main">
+<header class="ltx_page_header">
+<div>
+<a href="./" title="4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="up"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5 </span>Astrometric epoch data</span></a><a href="./" title="4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="prev"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5 </span>Astrometric epoch data</span></a><a href="ssec_cu3ast_epoch_image.html" title="4.5.2 Epoch images ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="next"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5.2 </span>Epoch images</span></a>
+</div></header>
+<div class="ltx_page_content">
+<section class="ltx_subsection ltx_authors_1line">
+<h1 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.5.1 </span>Epoch astrometry</h1>
+
+<div id="p1" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Author(s): Ulrich Bastian</span></p>
+</div>
+<div id="p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">The epoch astrometry tables provide the individual position measurements (per observation epoch) for each Gaia source treated in Gaia DR4. They are derived from the astrometric centroids of the SM and AF images as produced in the detection and image parameter determination (IDU-DIPD) process. In the published form, these centroids are given as projected onto the ICRS celestial sphere by applying astrometric calibrations and the Gaia attitude as function of time.</p>
+</div>
+<div id="p3" class="ltx_para ltx_noindent">
+<p class="ltx_p">Most of Gaia’s astrometric measurements are one-dimensional, and even the minority of two-dimensional ones have very different characteristics along scan and across scan. It would therefore not be appropriate to present them as straight two-dimensional coordinate pairs, i.e. in terms of measured ICRS right ascensions and declinations. Instead, they are presented in the form of local plane coordinates (LPCs), oriented in accordance with the instantaneous scan direction for each individual measurement.</p>
+</div>
+<div id="p4" class="ltx_para ltx_noindent">
+<p class="ltx_p">In passing, we note that the presentation of astrometric epoch data as LPCs in Gaia DR4 (and subsequently inGaia DR5) is fundamentally different from that used in 1997 and 2007 for the Hipparcos data.</p>
+</div>
+<section id="ssec:cu3ast_epoch_meaning_and_uses" class="ltx_subsubsection">
+<h2 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">4.5.1.1 </span>Astronomical meaning and potential usage of local plane coordinates</h2>
+
+<div id="SSS1.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Author(s): Ulrich Bastian</span></p>
+</div>
+<div id="SSS1.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">This subsection gives a compact but very explicit and tutorial explanation of the information content and possible use cases of LPCs, i.e. of the epoch astrometry data. The mathematical (geometric) definition of the LPCs is given in the subsequent subsection.</p>
+</div>
+<div id="SSS1.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p">The first important point to be noted is that LPCs do not represent Gaia-centric <em class="ltx_emph ltx_font_italic">proper directions</em> of the astrometric image centroids, but instead – and much more usefully – they represent Gaia-centric <em class="ltx_emph ltx_font_italic">geometric positions</em> (sometimes also denoted as <em class="ltx_emph ltx_font_italic">coordinate directions</em>). This means they are freed from</p>
+</div>
+<div id="SSS1.p4" class="ltx_para ltx_noindent">
+<ul id="Ch4.S5.I2" class="ltx_itemize">
+<li id="Ch4.S5.I2.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I2.i1.p1" class="ltx_para">
+<p class="ltx_p">the effects of the aberration of light due to Gaia’s orbit around the barycentre of the solar system,</p>
+</div>
+</li>
+<li id="Ch4.S5.I2.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I2.i2.p1" class="ltx_para">
+<p class="ltx_p">the effects of gravitational light bending within the solar system, and</p>
+</div>
+</li>
+<li id="Ch4.S5.I2.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I2.i3.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">all known systematic biases of the astrometric image centroids that depend on the magnitude and colour of the observed light sources, and all known geometric calibration effects of Gaia’s astrometric image centroids.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="SSS1.p5" class="ltx_para ltx_noindent">
+<p class="ltx_p">This in turn means that you cannot use the epoch astrometry data to determine</p>
+</div>
+<div id="SSS1.p6" class="ltx_para ltx_noindent">
+<ul id="Ch4.S5.I3" class="ltx_itemize">
+<li id="Ch4.S5.I3.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I3.i1.p1" class="ltx_para">
+<p class="ltx_p">Gaia’s barycentric orbit,</p>
+</div>
+</li>
+<li id="Ch4.S5.I3.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I3.i2.p1" class="ltx_para">
+<p class="ltx_p">the gravitational masses of e.g. Jupiter, Earth and Sun, and</p>
+</div>
+</li>
+<li id="Ch4.S5.I3.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I3.i3.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">a completely independent calibration of the astrometric Gaia instruments.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="SSS1.p7" class="ltx_para ltx_noindent">
+<p class="ltx_p">But they can be used to detect and quantify (i.e. parametrize) astronomical effects like</p>
+</div>
+<div id="SSS1.p8" class="ltx_para ltx_noindent">
+<ul id="Ch4.S5.I4" class="ltx_itemize">
+<li id="Ch4.S5.I4.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I4.i1.p1" class="ltx_para">
+<p class="ltx_p">the annual parallax of a source,</p>
+</div>
+</li>
+<li id="Ch4.S5.I4.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I4.i2.p1" class="ltx_para">
+<p class="ltx_p">the barycentric proper motion of a source,</p>
+</div>
+</li>
+<li id="Ch4.S5.I4.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I4.i3.p1" class="ltx_para">
+<p class="ltx_p">time derivatives of the proper motion due to accelerated space motion of the source,</p>
+</div>
+</li>
+<li id="Ch4.S5.I4.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I4.i4.p1" class="ltx_para">
+<p class="ltx_p">astrometric orbits of (resolved or unresolved) short-period binary stars in general, potentially in combination with epoch radial velocities (either from Gaia or from external data),</p>
+</div>
+</li>
+<li id="Ch4.S5.I4.i5" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I4.i5.p1" class="ltx_para">
+<p class="ltx_p">astrometric orbits of unresolved eclipsing binaries, potentially combining epoch astrometry with epoch radial velocities and/or epoch photometry,</p>
+</div>
+</li>
+<li id="Ch4.S5.I4.i6" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I4.i6.p1" class="ltx_para">
+<p class="ltx_p">the variability-induced mover (VIM) effect in unresolved double stars containing a variable partner,</p>
+</div>
+</li>
+<li id="Ch4.S5.I4.i7" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I4.i7.p1" class="ltx_para">
+<p class="ltx_p">the variability-induced mover (VIM) effect in quasars due to an offset of the quasar from the photocentre of the host galaxy’s central star cluster,</p>
+</div>
+</li>
+<li id="Ch4.S5.I4.i8" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I4.i8.p1" class="ltx_para">
+<p class="ltx_p">astrometric gravitational microlensing events due to gravitating masses outside the solar system,</p>
+</div>
+</li>
+<li id="Ch4.S5.I4.i9" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I4.i9.p1" class="ltx_para">
+<p class="ltx_p">time variability of gravitational macrolensing effects due to gravitating masses outside the solar system,</p>
+</div>
+</li>
+<li id="Ch4.S5.I4.i10" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I4.i10.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">unresolved duplicity/multiplicity of Gaia sources, using the scan-direction-dependent astrometric centroid disturbances created by minute changes of the image profiles.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="SSS1.p9" class="ltx_para ltx_noindent">
+<p class="ltx_p">Note that this list of potential astrometric effects in the LPCs is an (incomplete) list of actual use cases for the epoch astrometry data. An indication for the practical implication of such use cases can be drawn from the description of the published DR4 astrometric acceleration solutions in Section <a href="../sec_cu3ast_intro/ssec_cu3ast_intro_10pmotion.html" title="4.1.6 Acceleration model of stellar motion ‣ 4.1 Introduction ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.1.6</span></a>.</p>
+</div>
+<div id="SSS1.p10" class="ltx_para ltx_noindent">
+<p class="ltx_p">All these use cases can in principle be extended and refined by the combination of Gaia’s epoch astrometry data with other types of observations, either from Gaia or from external sources. Such data may for instance be time-resolved photometric measurements, epoch radial velocities, non-astrometric distance determinations and pre-known periods of spectroscopic or eclipsing binaries. Such combinations can in principle even be used to refine the parallaxes and proper motions in the main Gaia source catalogue.</p>
+</div>
+</section>
+<section id="SSS2" class="ltx_subsubsection">
+<h2 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">4.5.1.2 </span>Mathematical definition of Local Plane Coordinates</h2>
+
+<div id="SSS2.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Author(s): Ulrich Bastian, Lennart Lindegren</span></p>
+</div>
+<div id="SSS2.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">Here we give a brief summary of the LPC concept; full details on the definition, on the necessary steps to actually compute LPCs, and on the limitations of the concept, are given in <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite>.</p>
+</div>
+<div id="SSS2.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p">The goal of the epoch astrometry data is to simplify as much as possible the astrometric analysis of Gaia sources by external users of the Gaia astrometry. This can best be achieved if the
+observations are referred to a local coordinate system after
+taking into account the satellite attitude, instrument
+geometry, aberration and gravitational deflection. Thus all these
+effects need not be further considered in the analysis.
+It is possible to achieve this goal, to  <math id="SSS2.p3.m1" class="ltx_Math" alttext="\mu\textnormal{as}" display="inline"><mrow><mi>μ</mi><mo>⁢</mo><mtext>as</mtext></mrow></math> accuracy, within a radius
+of <math id="SSS2.p3.m2" class="ltx_Math" alttext="\simeq 1" display="inline"><mrow><mi></mi><mo>≃</mo><mn>1</mn></mrow></math> arcmin from a suitable fixed reference point. In practice, this reference point is chosen as the mean position <math id="SSS2.p3.m3" class="ltx_Math" alttext="(\alpha_{0},\delta_{0})" display="inline"><mrow><mo stretchy="false">(</mo><msub><mi>α</mi><mn>0</mn></msub><mo>,</mo><msub><mi>δ</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow></math> at the reference epoch J2017.5, taken from the standard astrometric-parameters solution for the given Gaia source.</p>
+</div>
+<div id="SSS2.p4" class="ltx_para ltx_noindent">
+<p class="ltx_p">The local plane coordinates (LPCs) are rectangular coordinates on the tangent plane of the unit sphere, representing the measured
+<em class="ltx_emph ltx_font_italic">coordinate directions</em> of the source. The local system
+is uniquely defined by the chosen celestial coordinates of the tangent
+point <math id="SSS2.p4.m1" class="ltx_Math" alttext="(\alpha_{0},\delta_{0})" display="inline"><mrow><mo stretchy="false">(</mo><msub><mi>α</mi><mn>0</mn></msub><mo>,</mo><msub><mi>δ</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow></math>. The local coordinates are similar to the
+‘standard coordinates’ customarily used in small-angle astrometry. Both are basically obtained through a gnomonic
+(central) projection onto the given tangent plane.</p>
+</div>
+<div id="SSS2.p5" class="ltx_para ltx_noindent">
+<p class="ltx_p">The main difference to the customary standard coordinates is that the Gaia LPCs for the individual observations are referred to axes oriented according to the
+local scan direction, while the usual standard coordinates are usually oriented according to the local North and East direction.</p>
+</div>
+<div id="SSS2.p6" class="ltx_para">
+<p class="ltx_p">An important constraint for such local coordinates to be practically
+useful is that the differential effects between coordinate directions and observed
+(proper) directions are locally negligible after allowing for a change
+of origin and scale. This limits the size of the area in which
+local coordinates can be used, as mentioned above, and as discussed in detail in <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite>.</p>
+</div>
+<figure id="fig:LL-061.fig1" class="ltx_figure"><img src="cu3/Figures/Ast/EpochData/LL-061-fig1new.png" id="Ch4.F16.g1" class="ltx_graphics ltx_centering ltx_img_landscape" width="314" height="236" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure">Figure 4.16: </span>The reference point <math id="Ch4.F16.m1" class="ltx_Math" alttext="(\alpha_{0},\delta_{0})" display="inline"><mrow><mo stretchy="false">(</mo><msub><mi>α</mi><mn>0</mn></msub><mo>,</mo><msub><mi>δ</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow></math> is at the apex of the various straight arrows in the figure. It is the tangent point of the gnomonic projection defining the local celestial coordinates <math id="Ch4.F16.m2" class="ltx_Math" alttext="(a,d)" display="inline"><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></math> and the scan-direction-oriented local plane coordinates <math id="Ch4.F16.m3" class="ltx_Math" alttext="(w,z)" display="inline"><mrow><mo stretchy="false">(</mo><mi>w</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>. The transformation between these is uniquely defined by the scan angle <math id="Ch4.F16.m4" class="ltx_Math" alttext="\theta" display="inline"><mi>θ</mi></math>. The figure shows the sense of directions as seen from the centre of the celestial sphere, with the local North pointing upwards.</figcaption>
+</figure>
+<div id="SSS2.p7" class="ltx_para ltx_noindent">
+<p class="ltx_p">The definition of LPCs is illustrated in Figure <a href="#fig:LL-061.fig1" title="Figure 4.16 ‣ 4.5.1.2 Mathematical definition of Local Plane Coordinates ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.16</span></a>.
+For the reference point <math id="SSS2.p7.m1" class="ltx_Math" alttext="(\alpha_{0},\delta_{0})" display="inline"><mrow><mo stretchy="false">(</mo><msub><mi>α</mi><mn>0</mn></msub><mo>,</mo><msub><mi>δ</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow></math> we define the reference
+triad <math id="SSS2.p7.m2" class="ltx_Math" alttext="[\,\boldsymbol{p}_{0}~{}\boldsymbol{q}_{0}~{}\boldsymbol{r}_{0}\,]" display="inline"><mrow><mo rspace="0.170em" stretchy="false">[</mo><mrow><msub><mi>𝒑</mi><mn>0</mn></msub><mo>⁢</mo><msub><mi>𝒒</mi><mn>0</mn></msub><mo>⁢</mo><msub><mi>𝒓</mi><mn>0</mn></msub></mrow><mo stretchy="false">]</mo></mrow></math> by means of the three
+orthogonal unit vectors</p>
+<div class="ltx_equation_container">
+<table id="cu3_ast_eq1" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch4.E137.m1" class="ltx_Math" alttext="\boldsymbol{p}_{0}=\begin{bmatrix}-\sin\alpha_{0}\\
+\phantom{-}\cos\alpha_{0}\\
+0\end{bmatrix}\,,\quad\quad\boldsymbol{q}_{0}=\begin{bmatrix}-\sin\delta_{0}%
+\cos\alpha_{0}\\
+-\sin\delta_{0}\sin\alpha_{0}\\
+\cos\delta_{0}\end{bmatrix}\,,\quad\quad\boldsymbol{r}_{0}=\begin{bmatrix}\cos%
+\delta_{0}\cos\alpha_{0}\\
+\cos\delta_{0}\sin\alpha_{0}\\
+\sin\delta_{0}\end{bmatrix}\,." display="block"><mrow><mrow><mrow><msub><mi>𝒑</mi><mn>0</mn></msub><mo>=</mo><mrow><mo>[</mo><mtable displaystyle="true" rowspacing="0pt"><mtr><mtd><mrow><mo rspace="0.167em">−</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><msub><mi>α</mi><mn>0</mn></msub></mrow></mrow></mtd></mtr><mtr><mtd><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><msub><mi>α</mi><mn>0</mn></msub></mrow></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>]</mo></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mrow><msub><mi>𝒒</mi><mn>0</mn></msub><mo>=</mo><mrow><mo>[</mo><mtable displaystyle="true" rowspacing="0pt"><mtr><mtd><mrow><mo rspace="0.167em">−</mo><mrow><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><msub><mi>α</mi><mn>0</mn></msub></mrow></mrow></mrow></mtd></mtr><mtr><mtd><mrow><mo rspace="0.167em">−</mo><mrow><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><msub><mi>α</mi><mn>0</mn></msub></mrow></mrow></mrow></mtd></mtr><mtr><mtd><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow></mtd></mtr></mtable><mo>]</mo></mrow></mrow><mo rspace="2.167em">,</mo><mrow><msub><mi>𝒓</mi><mn>0</mn></msub><mo>=</mo><mrow><mo>[</mo><mtable displaystyle="true" rowspacing="0pt"><mtr><mtd><mrow><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><msub><mi>α</mi><mn>0</mn></msub></mrow></mrow></mtd></mtr><mtr><mtd><mrow><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><msub><mi>α</mi><mn>0</mn></msub></mrow></mrow></mtd></mtr><mtr><mtd><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow></mtd></mtr></mtable><mo>]</mo></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4.137)</span></td>
+</tr></tbody>
+</table>
+</div>
+<p class="ltx_p"><math id="SSS2.p7.m3" class="ltx_Math" alttext="\boldsymbol{r}_{0}" display="inline"><msub><mi>𝒓</mi><mn>0</mn></msub></math> is the direction to the reference point, while <math id="SSS2.p7.m4" class="ltx_Math" alttext="\boldsymbol{p}_{0}" display="inline"><msub><mi>𝒑</mi><mn>0</mn></msub></math>
+indicates local ‘East’ (increasing <math id="SSS2.p7.m5" class="ltx_Math" alttext="\alpha" display="inline"><mi>α</mi></math>) and <math id="SSS2.p7.m6" class="ltx_Math" alttext="\boldsymbol{q}_{0}" display="inline"><msub><mi>𝒒</mi><mn>0</mn></msub></math> local
+‘North’ (increasing <math id="SSS2.p7.m7" class="ltx_Math" alttext="\delta" display="inline"><mi>δ</mi></math>) if <math id="SSS2.p7.m8" class="ltx_Math" alttext="|\delta_{0}|&lt;90^{\circ}" display="inline"><mrow><mrow><mo stretchy="false">|</mo><msub><mi>δ</mi><mn>0</mn></msub><mo stretchy="false">|</mo></mrow><mo>&lt;</mo><msup><mn>90</mn><mo>∘</mo></msup></mrow></math>. Note however
+that the reference triad is perfectly well-defined also at the celestial
+poles, where <math id="SSS2.p7.m9" class="ltx_Math" alttext="\alpha_{0}" display="inline"><msub><mi>α</mi><mn>0</mn></msub></math> remains significant.</p>
+</div>
+<div id="SSS2.p8" class="ltx_para ltx_noindent">
+<p class="ltx_p">For an arbitrary coordinate direction <math id="SSS2.p8.m1" class="ltx_Math" alttext="\boldsymbol{c}" display="inline"><mi>𝒄</mi></math> (in the vicinity of
+<math id="SSS2.p8.m2" class="ltx_Math" alttext="\boldsymbol{r}_{0}" display="inline"><msub><mi>𝒓</mi><mn>0</mn></msub></math>, so that <math id="SSS2.p8.m3" class="ltx_Math" alttext="\boldsymbol{r}_{0}^{\prime}\boldsymbol{c}&gt;0" display="inline"><mrow><mrow><msubsup><mi>𝒓</mi><mn>0</mn><mo>′</mo></msubsup><mo>⁢</mo><mi>𝒄</mi></mrow><mo>&gt;</mo><mn>0</mn></mrow></math>) the celestial local plane
+coordinates (LPC) <math id="SSS2.p8.m4" class="ltx_Math" alttext="(a,d)" display="inline"><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></math> are usually defined through gnomonic projection</p>
+</div>
+<div id="SSS2.p9" class="ltx_para ltx_noindent">
+<div class="ltx_equation_container">
+<table id="cu3_ast_eq2" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch4.E138.m1" class="ltx_Math" alttext="a=\frac{\displaystyle\boldsymbol{p}_{0}^{\prime}\boldsymbol{c}}{\displaystyle%
+\boldsymbol{r}_{0}^{\prime}\boldsymbol{c}}\,,\quad\quad d=\frac{\displaystyle%
+\boldsymbol{q}_{0}^{\prime}\boldsymbol{c}}{\displaystyle\boldsymbol{r}_{0}^{%
+\prime}\boldsymbol{c}}\,." display="block"><mrow><mrow><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><msubsup><mi>𝒑</mi><mn>0</mn><mo>′</mo></msubsup><mo>⁢</mo><mi>𝒄</mi></mrow><mrow><msubsup><mi>𝒓</mi><mn>0</mn><mo>′</mo></msubsup><mo>⁢</mo><mi>𝒄</mi></mrow></mfrac></mrow><mo lspace="0.170em" rspace="2.167em">,</mo><mrow><mi>d</mi><mo>=</mo><mfrac><mrow><msubsup><mi>𝒒</mi><mn>0</mn><mo>′</mo></msubsup><mo>⁢</mo><mi>𝒄</mi></mrow><mrow><msubsup><mi>𝒓</mi><mn>0</mn><mo>′</mo></msubsup><mo>⁢</mo><mi>𝒄</mi></mrow></mfrac></mrow></mrow><mo lspace="0.170em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4.138)</span></td>
+</tr></tbody>
+</table>
+</div>
+<p class="ltx_p">The inverse relation is</p>
+<div class="ltx_equation_container">
+<table id="cu3_ast_eq3" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch4.E139.m1" class="ltx_Math" alttext="\boldsymbol{c}=\frac{\displaystyle\boldsymbol{r}_{0}+\boldsymbol{p}_{0}a+%
+\boldsymbol{q}_{0}d}{\displaystyle(1+a^{2}+d^{2})^{1/2}}\,." display="block"><mrow><mrow><mi>𝒄</mi><mo>=</mo><mfrac><mrow><msub><mi>𝒓</mi><mn>0</mn></msub><mo>+</mo><mrow><msub><mi>𝒑</mi><mn>0</mn></msub><mo>⁢</mo><mi>a</mi></mrow><mo>+</mo><mrow><msub><mi>𝒒</mi><mn>0</mn></msub><mo>⁢</mo><mi>d</mi></mrow></mrow><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup></mrow><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup></mfrac></mrow><mo lspace="0.170em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4.139)</span></td>
+</tr></tbody>
+</table>
+</div>
+</div>
+<div id="SSS2.p10" class="ltx_para ltx_noindent">
+<p class="ltx_p">Equation <a href="#cu3_ast_eq2" title="4.138 ‣ 4.5.1.2 Mathematical definition of Local Plane Coordinates ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.138</span></a> and Equation <a href="#cu3_ast_eq3" title="4.139 ‣ 4.5.1.2 Mathematical definition of Local Plane Coordinates ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.139</span></a> are formally identical to the
+usual transformations involving standard coordinates,
+except for the purely practically motivated absence of the denominators.
+However, we make
+the important distinction that <math id="SSS2.p10.m1" class="ltx_Math" alttext="\boldsymbol{c}" display="inline"><mi>𝒄</mi></math> must always be interpreted as a
+<em class="ltx_emph ltx_font_italic">coordinate direction</em>, not as an observed (proper) direction.
+This guarantees that the object modelling can be completely carried out
+in <math id="SSS2.p10.m2" class="ltx_Math" alttext="(a,d)" display="inline"><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></math>. For example, the combination of proper motion,
+parallax and a Keplerian orbit (using Thiele–Innes elements) can be
+parametrized as</p>
+<div class="ltx_equation_container">
+<table id="cu3_ast_eq4" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch4.E140.m1" class="ltx_math_unparsed" alttext="\left.\begin{aligned} a&amp;=a_{T}+(t_{\text{B}}-T)\mu_{\alpha*}+f_{a}(t)\varpi+BX%
+(t_{\text{B}})+GY(t_{\text{B}})\\[4.0pt]
+d&amp;=d_{T}+(t_{\text{B}}-T)\mu_{\delta\phantom{*}}+f_{d}(t)\varpi+AX(t_{\text{B}%
+})+FY(t_{\text{B}})\end{aligned}\,\,\right\}" display="block"><mrow><mtable columnspacing="0pt" displaystyle="true" rowspacing="0pt"><mtr><mtd class="ltx_align_right" columnalign="right"><mi>a</mi></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mi></mi><mo>=</mo><mrow><msub><mi>a</mi><mi>T</mi></msub><mo>+</mo><mrow><mrow><mo stretchy="false">(</mo><mrow><msub><mi>t</mi><mtext>B</mtext></msub><mo>−</mo><mi>T</mi></mrow><mo stretchy="false">)</mo></mrow><mo>⁢</mo><msub><mi>μ</mi><mrow><mi>α</mi><mo lspace="0.222em">⁣</mo><mo>*</mo></mrow></msub></mrow><mo>+</mo><mrow><msub><mi>f</mi><mi>a</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo>⁢</mo><mi>ϖ</mi></mrow><mo>+</mo><mrow><mi>B</mi><mo>⁢</mo><mi>X</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mtext>B</mtext></msub><mo stretchy="false">)</mo></mrow></mrow><mo>+</mo><mrow><mi>G</mi><mo>⁢</mo><mi>Y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mtext>B</mtext></msub><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow></mtd></mtr><mtr><mtd class="ltx_align_right" columnalign="right"><mi>d</mi></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mi></mi><mo>=</mo><mrow><msub><mi>d</mi><mi>T</mi></msub><mo>+</mo><mrow><mrow><mo stretchy="false">(</mo><mrow><msub><mi>t</mi><mtext>B</mtext></msub><mo>−</mo><mi>T</mi></mrow><mo stretchy="false">)</mo></mrow><mo>⁢</mo><msub><mi>μ</mi><mi>δ</mi></msub></mrow><mo>+</mo><mrow><msub><mi>f</mi><mi>d</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo>⁢</mo><mi>ϖ</mi></mrow><mo>+</mo><mrow><mi>A</mi><mo>⁢</mo><mi>X</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mtext>B</mtext></msub><mo stretchy="false">)</mo></mrow></mrow><mo>+</mo><mrow><mi>F</mi><mo>⁢</mo><mi>Y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mtext>B</mtext></msub><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow></mtd></mtr></mtable><mo lspace="0.330em">}</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4.140)</span></td>
+</tr></tbody>
+</table>
+</div>
+<p class="ltx_p">where <math id="SSS2.p10.m3" class="ltx_Math" alttext="(a_{T},d_{T})" display="inline"><mrow><mo stretchy="false">(</mo><msub><mi>a</mi><mi>T</mi></msub><mo>,</mo><msub><mi>d</mi><mi>T</mi></msub><mo stretchy="false">)</mo></mrow></math> is the offset at epoch <math id="SSS2.p10.m4" class="ltx_Math" alttext="T" display="inline"><mi>T</mi></math> and <math id="SSS2.p10.m5" class="ltx_Math" alttext="f_{a}" display="inline"><msub><mi>f</mi><mi>a</mi></msub></math>, <math id="SSS2.p10.m6" class="ltx_Math" alttext="f_{d}" display="inline"><msub><mi>f</mi><mi>d</mi></msub></math> are the
+known parallax factors, etc; <math id="SSS2.p10.m7" class="ltx_Math" alttext="t" display="inline"><mi>t</mi></math> is the coordinate time (TCB) of the observation,
+and <math id="SSS2.p10.m8" class="ltx_Math" alttext="t_{\text{B}}" display="inline"><msub><mi>t</mi><mtext>B</mtext></msub></math> is the time of observation corrected for the Rømer delay,</p>
+<div class="ltx_equation_container">
+<table id="cu3_ast_eq4a" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch4.E141.m1" class="ltx_Math" alttext="t_{\text{B}}=t+\boldsymbol{r}_{0}^{\prime}\boldsymbol{b}_{\text{G}}(t)/c\,," display="block"><mrow><mrow><msub><mi>t</mi><mtext>B</mtext></msub><mo>=</mo><mrow><mi>t</mi><mo>+</mo><mrow><mrow><msubsup><mi>𝒓</mi><mn>0</mn><mo>′</mo></msubsup><mo>⁢</mo><msub><mi>𝒃</mi><mtext>G</mtext></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>/</mo><mi>c</mi></mrow></mrow></mrow><mo lspace="0.170em">,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4.141)</span></td>
+</tr></tbody>
+</table>
+</div>
+<p class="ltx_p">where <math id="SSS2.p10.m9" class="ltx_Math" alttext="\boldsymbol{b}_{\text{G}}(t)" display="inline"><mrow><msub><mi>𝒃</mi><mtext>G</mtext></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math> is the barycentric position of Gaia at the time of observation
+and <math id="SSS2.p10.m10" class="ltx_Math" alttext="c" display="inline"><mi>c</mi></math> is the speed of light. The use of <math id="SSS2.p10.m11" class="ltx_Math" alttext="t_{\text{B}}" display="inline"><msub><mi>t</mi><mtext>B</mtext></msub></math> as the time argument in
+Equation <a href="#cu3_ast_eq4" title="4.140 ‣ 4.5.1.2 Mathematical definition of Local Plane Coordinates ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.140</span></a>, rather than <math id="SSS2.p10.m12" class="ltx_Math" alttext="t" display="inline"><mi>t</mi></math>, eliminates the need for the user to consider the
+Rømer delay when modelling the motion in <math id="SSS2.p10.m13" class="ltx_Math" alttext="(a,d)" display="inline"><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></math> coordinates. As indicated
+in the equation, this applies both to the proper motion effect and any orbital motion. As indicated in the equations above, the parallax factors and <math id="SSS2.p10.m14" class="ltx_Math" alttext="\boldsymbol{b}_{\text{G}}" display="inline"><msub><mi>𝒃</mi><mtext>G</mtext></msub></math>
+are evaluated at <math id="SSS2.p10.m15" class="ltx_Math" alttext="t" display="inline"><mi>t</mi></math>, not <math id="SSS2.p10.m16" class="ltx_Math" alttext="t_{\text{B}}" display="inline"><msub><mi>t</mi><mtext>B</mtext></msub></math>. But because this is only done when the
+LPCs are generated, the subsequent user of the LPCs has no need for <math id="SSS2.p10.m17" class="ltx_Math" alttext="t" display="inline"><mi>t</mi></math>.)</p>
+</div>
+<div id="SSS2.p11" class="ltx_para ltx_noindent">
+<p class="ltx_p">Side remark: The barycentric correction is important for sources with a high proper motion,
+or a large orbital motion. The maximum difference <math id="SSS2.p11.m1" class="ltx_Math" alttext="|t_{\text{B}}-t|\simeq 500" display="inline"><mrow><mrow><mo stretchy="false">|</mo><mrow><msub><mi>t</mi><mtext>B</mtext></msub><mo>−</mo><mi>t</mi></mrow><mo stretchy="false">|</mo></mrow><mo>≃</mo><mn>500</mn></mrow></math> s,
+corresponding to the light time of 1 au, during which Barnard’s star moves
+about 160 <math id="SSS2.p11.m2" class="ltx_Math" alttext="\mu" display="inline"><mi>μ</mi></math>as. – In Equation <a href="#cu3_ast_eq4a" title="4.141 ‣ 4.5.1.2 Mathematical definition of Local Plane Coordinates ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.141</span></a> the barycentric correction is calculated for the fixed
+direction <math id="SSS2.p11.m3" class="ltx_Math" alttext="\boldsymbol{r}_{0}" display="inline"><msub><mi>𝒓</mi><mn>0</mn></msub></math>, whereas it should, more correctly, be calculated using
+the coordinate direction <math id="SSS2.p11.m4" class="ltx_Math" alttext="\boldsymbol{c}" display="inline"><mi>𝒄</mi></math> at the time of the observation. Within a radius
+of 1 arcmin from the reference point, the maximum error from this
+approximation (for Barnard’s star) is only
+<math id="SSS2.p11.m5" class="ltx_Math" alttext="(160~{}\mu\text{as})\times\sin 1^{\prime}\simeq 0.05~{}\mu" display="inline"><mrow><mrow><mrow><mo stretchy="false">(</mo><mrow><mn>160</mn><mo lspace="0.330em">⁢</mo><mi>μ</mi><mo>⁢</mo><mtext>as</mtext></mrow><mo rspace="0.055em" stretchy="false">)</mo></mrow><mo rspace="0.222em">×</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><msup><mn>1</mn><mo>′</mo></msup></mrow></mrow><mo>≃</mo><mrow><mn>0.05</mn><mo lspace="0.330em">⁢</mo><mi>μ</mi></mrow></mrow></math>as, so the approximation
+is acceptable which greatly simplifies the use of LPCs.</p>
+</div>
+<div id="SSS2.p12" class="ltx_para ltx_noindent">
+<p class="ltx_p">In order to express observations as simply as possible in the local
+system, we make one further transformation, viz., from the
+<em class="ltx_emph ltx_font_italic">celestial</em> local plane coordinates <math id="SSS2.p12.m1" class="ltx_Math" alttext="(a,d)" display="inline"><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></math> to the <em class="ltx_emph ltx_font_italic">scan</em> local plane coordinates
+<math id="SSS2.p12.m2" class="ltx_Math" alttext="(w,z)" display="inline"><mrow><mo stretchy="false">(</mo><mi>w</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math> (Figure <a href="#fig:LL-061.fig1" title="Figure 4.16 ‣ 4.5.1.2 Mathematical definition of Local Plane Coordinates ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.16</span></a>). This transformation is completely determined
+by <math id="SSS2.p12.m3" class="ltx_Math" alttext="\theta" display="inline"><mi>θ</mi></math>, the position angle of the scan:</p>
+<div class="ltx_equation_container">
+<table id="cu3ast:eq5" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch4.E142.m1" class="ltx_math_unparsed" alttext="\left.\begin{aligned} w&amp;=\phantom{-}a\sin\theta+d\cos\theta\\[4.0pt]
+z&amp;=-a\cos\theta+d\sin\theta\end{aligned}\,\,\right\}\,." display="block"><mrow><mtable columnspacing="0pt" displaystyle="true" rowspacing="0pt"><mtr><mtd class="ltx_align_right" columnalign="right"><mi>w</mi></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mi></mi><mo rspace="0.608em">=</mo><mrow><mrow><mi>a</mi><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow><mo>+</mo><mrow><mi>d</mi><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow></mrow></mrow></mtd></mtr><mtr><mtd class="ltx_align_right" columnalign="right"><mi>z</mi></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mi></mi><mo>=</mo><mrow><mrow><mo>−</mo><mrow><mi>a</mi><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow></mrow><mo>+</mo><mrow><mi>d</mi><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow></mrow></mrow></mtd></mtr></mtable><mo lspace="0.330em">}</mo><mo lspace="0.170em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4.142)</span></td>
+</tr></tbody>
+</table>
+</div>
+<p class="ltx_p">Conversely,</p>
+<div class="ltx_equation_container">
+<table id="cu3ast:eq6" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch4.E143.m1" class="ltx_math_unparsed" alttext="\left.\begin{aligned} a&amp;=w\sin\theta-z\cos\theta\\[4.0pt]
+d&amp;=w\cos\theta+z\sin\theta\end{aligned}\,\,\right\}\,." display="block"><mrow><mtable columnspacing="0pt" displaystyle="true" rowspacing="0pt"><mtr><mtd class="ltx_align_right" columnalign="right"><mi>a</mi></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mi></mi><mo>=</mo><mrow><mrow><mi>w</mi><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow><mo>−</mo><mrow><mi>z</mi><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow></mrow></mrow></mtd></mtr><mtr><mtd class="ltx_align_right" columnalign="right"><mi>d</mi></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mi></mi><mo>=</mo><mrow><mrow><mi>w</mi><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow><mo>+</mo><mrow><mi>z</mi><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow></mrow></mrow></mtd></mtr></mtable><mo lspace="0.330em">}</mo><mo lspace="0.170em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4.143)</span></td>
+</tr></tbody>
+</table>
+</div>
+</div>
+<div id="SSS2.p13" class="ltx_para ltx_noindent">
+<p class="ltx_p">Loosely speaking,
+<math id="SSS2.p13.m1" class="ltx_Math" alttext="+w" display="inline"><mrow><mo>+</mo><mi>w</mi></mrow></math> is the local direction in which the FOV moves on the sky
+(the AL direction in the local system), while <math id="SSS2.p13.m2" class="ltx_Math" alttext="+z" display="inline"><mrow><mo>+</mo><mi>z</mi></mrow></math> is the
+local AC direction (with the Sun at <math id="SSS2.p13.m3" class="ltx_Math" alttext="z&gt;0" display="inline"><mrow><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow></math>).
+The precise definition, however, is the following: <math id="SSS2.p13.m4" class="ltx_Math" alttext="+w" display="inline"><mrow><mo>+</mo><mi>w</mi></mrow></math> is the local direction
+of increasing field coordinate <math id="SSS2.p13.m5" class="ltx_Math" alttext="\eta" display="inline"><mi>η</mi></math>; <math id="SSS2.p13.m6" class="ltx_Math" alttext="+z" display="inline"><mrow><mo>+</mo><mi>z</mi></mrow></math> is the local direction
+of increasing field coordinate <math id="SSS2.p13.m7" class="ltx_Math" alttext="\zeta" display="inline"><mi>ζ</mi></math>, in the given field of view of one of the two Gaia telescopes.
+The procedure for calculating
+<math id="SSS2.p13.m8" class="ltx_Math" alttext="\theta" display="inline"><mi>θ</mi></math> for a particular observation is detailed in <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite>. It involves
+nothing but the attitude and the instantaneous field coordinates <math id="SSS2.p13.m9" class="ltx_Math" alttext="(\eta,\zeta)" display="inline"><mrow><mo stretchy="false">(</mo><mi>η</mi><mo>,</mo><mi>ζ</mi><mo stretchy="false">)</mo></mrow></math>
+of the celestial object under consideration.</p>
+</div>
+<div id="SSS2.p14" class="ltx_para ltx_noindent">
+<p class="ltx_p">The use of <math id="SSS2.p14.m1" class="ltx_Math" alttext="(w,z)" display="inline"><mrow><mo stretchy="false">(</mo><mi>w</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math> instead of <math id="SSS2.p14.m2" class="ltx_Math" alttext="(a,d)" display="inline"><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></math> allows to distinguish easily
+between AL and AC quantities. For example, in many cases only the AL
+coordinate is of interest, and we may then omit <math id="SSS2.p14.m3" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math> altogether. Also,
+the observational errors are normally uncorrelated between <math id="SSS2.p14.m4" class="ltx_Math" alttext="w" display="inline"><mi>w</mi></math> and <math id="SSS2.p14.m5" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math>
+(and usually much larger in <math id="SSS2.p14.m6" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math> than in <math id="SSS2.p14.m7" class="ltx_Math" alttext="w" display="inline"><mi>w</mi></math>), whereas a strong correlation
+would usually be found between <math id="SSS2.p14.m8" class="ltx_Math" alttext="a" display="inline"><mi>a</mi></math> and <math id="SSS2.p14.m9" class="ltx_Math" alttext="d" display="inline"><mi>d</mi></math>. The specification of CCD samples,
+patches and windows is also naturally related to <math id="SSS2.p14.m10" class="ltx_Math" alttext="(w,z)" display="inline"><mrow><mo stretchy="false">(</mo><mi>w</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>.</p>
+</div>
+<div id="SSS2.p15" class="ltx_para ltx_noindent">
+<p class="ltx_p">The transformation of an arbitrary object model to the local scan
+coordinates is straightforward; for example, for the model in Equation <a href="#cu3_ast_eq4" title="4.140 ‣ 4.5.1.2 Mathematical definition of Local Plane Coordinates ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.140</span></a>
+we obtain</p>
+<div class="ltx_equation_container">
+<table id="cu3ast:eq7" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch4.E144.m1" class="ltx_math_unparsed" alttext="\left.\begin{aligned} w&amp;=\phantom{-}sa_{T}+cd_{T}+(t_{\text{B}}-T)s\mu_{\alpha%
+*}+(t_{\text{B}}-T)c\mu_{\delta}+f_{w}\varpi+XcA+XsB+Y\!cF+Y\!sG\\[4.0pt]
+z&amp;=-ca_{T}+sd_{T}-(t_{\text{B}}-T)c\mu_{\alpha*}+(t_{\text{B}}-T)s\mu_{\delta}%
++f_{z}\varpi+XsA-XcB+Y\!sF-Y\!cG\end{aligned}\,\,\right\}" display="block"><mrow><mtable columnspacing="0pt" displaystyle="true" rowspacing="0pt"><mtr><mtd class="ltx_align_right" columnalign="right"><mi>w</mi></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mi></mi><mo rspace="0.608em">=</mo><mrow><mrow><mi>s</mi><mo>⁢</mo><msub><mi>a</mi><mi>T</mi></msub></mrow><mo>+</mo><mrow><mi>c</mi><mo>⁢</mo><msub><mi>d</mi><mi>T</mi></msub></mrow><mo>+</mo><mrow><mrow><mo stretchy="false">(</mo><mrow><msub><mi>t</mi><mtext>B</mtext></msub><mo>−</mo><mi>T</mi></mrow><mo stretchy="false">)</mo></mrow><mo>⁢</mo><mi>s</mi><mo>⁢</mo><msub><mi>μ</mi><mrow><mi>α</mi><mo lspace="0.222em">⁣</mo><mo>*</mo></mrow></msub></mrow><mo>+</mo><mrow><mrow><mo stretchy="false">(</mo><mrow><msub><mi>t</mi><mtext>B</mtext></msub><mo>−</mo><mi>T</mi></mrow><mo stretchy="false">)</mo></mrow><mo>⁢</mo><mi>c</mi><mo>⁢</mo><msub><mi>μ</mi><mi>δ</mi></msub></mrow><mo>+</mo><mrow><msub><mi>f</mi><mi>w</mi></msub><mo>⁢</mo><mi>ϖ</mi></mrow><mo>+</mo><mrow><mi>X</mi><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>A</mi></mrow><mo>+</mo><mrow><mi>X</mi><mo>⁢</mo><mi>s</mi><mo>⁢</mo><mi>B</mi></mrow><mo>+</mo><mrow><mpadded width="0.633em"><mi>Y</mi></mpadded><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>F</mi></mrow><mo>+</mo><mrow><mpadded width="0.633em"><mi>Y</mi></mpadded><mo>⁢</mo><mi>s</mi><mo>⁢</mo><mi>G</mi></mrow></mrow></mrow></mtd></mtr><mtr><mtd class="ltx_align_right" columnalign="right"><mi>z</mi></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mi></mi><mo>=</mo><mrow><mrow><mrow><mrow><mrow><mrow><mrow><mo>−</mo><mrow><mi>c</mi><mo>⁢</mo><msub><mi>a</mi><mi>T</mi></msub></mrow></mrow><mo>+</mo><mrow><mi>s</mi><mo>⁢</mo><msub><mi>d</mi><mi>T</mi></msub></mrow></mrow><mo>−</mo><mrow><mrow><mo stretchy="false">(</mo><mrow><msub><mi>t</mi><mtext>B</mtext></msub><mo>−</mo><mi>T</mi></mrow><mo stretchy="false">)</mo></mrow><mo>⁢</mo><mi>c</mi><mo>⁢</mo><msub><mi>μ</mi><mrow><mi>α</mi><mo lspace="0.222em">⁣</mo><mo>*</mo></mrow></msub></mrow></mrow><mo>+</mo><mrow><mrow><mo stretchy="false">(</mo><mrow><msub><mi>t</mi><mtext>B</mtext></msub><mo>−</mo><mi>T</mi></mrow><mo stretchy="false">)</mo></mrow><mo>⁢</mo><mi>s</mi><mo>⁢</mo><msub><mi>μ</mi><mi>δ</mi></msub></mrow><mo>+</mo><mrow><msub><mi>f</mi><mi>z</mi></msub><mo>⁢</mo><mi>ϖ</mi></mrow><mo>+</mo><mrow><mi>X</mi><mo>⁢</mo><mi>s</mi><mo>⁢</mo><mi>A</mi></mrow></mrow><mo>−</mo><mrow><mi>X</mi><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>B</mi></mrow></mrow><mo>+</mo><mrow><mpadded width="0.633em"><mi>Y</mi></mpadded><mo>⁢</mo><mi>s</mi><mo>⁢</mo><mi>F</mi></mrow></mrow><mo>−</mo><mrow><mpadded width="0.633em"><mi>Y</mi></mpadded><mo>⁢</mo><mi>c</mi><mo>⁢</mo><mi>G</mi></mrow></mrow></mrow></mtd></mtr></mtable><mo lspace="0.330em">}</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4.144)</span></td>
+</tr></tbody>
+</table>
+</div>
+<p class="ltx_p">where, for brevity, we have put <math id="SSS2.p15.m1" class="ltx_Math" alttext="s=\sin\theta" display="inline"><mrow><mi>s</mi><mo>=</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow></math>, <math id="SSS2.p15.m2" class="ltx_Math" alttext="c=\cos\theta" display="inline"><mrow><mi>c</mi><mo>=</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow></math> and introduced
+the parallax factors in local scan coordinates,</p>
+<div class="ltx_equation_container">
+<table id="cu3ast:eq8" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch4.E145.m1" class="ltx_math_unparsed" alttext="\left.\begin{aligned} f_{w}&amp;=\phantom{-}f_{a}\sin\theta+f_{d}\cos\theta\\[4.0%
+pt]
+f_{z}&amp;=-f_{a}\cos\theta+f_{d}\sin\theta\end{aligned}\,\,\right\}\,." display="block"><mrow><mtable columnspacing="0pt" displaystyle="true" rowspacing="0pt"><mtr><mtd class="ltx_align_right" columnalign="right"><msub><mi>f</mi><mi>w</mi></msub></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mi></mi><mo rspace="0.608em">=</mo><mrow><mrow><msub><mi>f</mi><mi>a</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow><mo>+</mo><mrow><msub><mi>f</mi><mi>d</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow></mrow></mrow></mtd></mtr><mtr><mtd class="ltx_align_right" columnalign="right"><msub><mi>f</mi><mi>z</mi></msub></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mi></mi><mo>=</mo><mrow><mrow><mo>−</mo><mrow><msub><mi>f</mi><mi>a</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow></mrow><mo>+</mo><mrow><msub><mi>f</mi><mi>d</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mi>θ</mi></mrow></mrow></mrow></mrow></mtd></mtr></mtable><mo lspace="0.330em">}</mo><mo lspace="0.170em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4.145)</span></td>
+</tr></tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="SSS3" class="ltx_subsubsection">
+<h2 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">4.5.1.3 </span>Epoch astrometry tables in Gaia DR4</h2>
+
+<div id="SSS3.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">There are three epoch astrometry tables in Gaia DR4:</p>
+</div>
+<div id="SSS3.p2" class="ltx_para ltx_noindent">
+<ul id="Ch4.S5.I5" class="ltx_itemize">
+<li id="Ch4.S5.I5.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I5.i1.p1" class="ltx_para">
+<p class="ltx_p"><a href="../../../Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html" title="25.3.1 epoch_astrometry [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">epoch_astrometry</a>: This table provides the epoch astrometry for all sources treated in the main astrometric processing, in other words: for all sources in the huge <a href="../../../Gaia_archive/chap_datamodel/sec_dm_all--source_catalogues/ssec_dm_all_source_astrometry.html" title="25.2.1 all_source_astrometry [TAP] ‣ 25.2 All–source catalogues ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">all_source_astrometry</a> table.</p>
+</div>
+</li>
+<li id="Ch4.S5.I5.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I5.i2.p1" class="ltx_para">
+<p class="ltx_p"><a href="../../../Gaia_archive/chap_datamodel/sec_dm_bright_stars/ssec_dm_bright_source_epoch_astrometry.html" title="25.6.2 bright_source_epoch_astrometry [DataLink] ‣ 25.6 Bright stars ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">bright_source_epoch_astrometry</a>: This table provides the epoch astrometry for all sources successfully treated in the special bright-star processing, in other words: for the same 49 among the 51 brightest stars for which the astrometric parameters are presented in the <a href="../../../Gaia_archive/chap_datamodel/sec_dm_bright_stars/ssec_dm_bright_source_astrometry.html" title="25.6.1 bright_source_astrometry [TAP] ‣ 25.6 Bright stars ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">bright_source_astrometry</a> table.</p>
+</div>
+</li>
+<li id="Ch4.S5.I5.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S5.I5.i3.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p"><a href="../../../Gaia_archive/chap_datamodel/sec_dm_crowded_fields/ssec_dm_crowded_field_epoch_astrometry.html" title="25.8.2 crowded_field_epoch_astrometry [DataLink] ‣ 25.8 Crowded fields ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">crowded_field_epoch_astrometry</a>: This table provides the epoch astrometry for the sources successfully treated in the special crowded-field processing, in other words: for all sources in the <a href="../../../Gaia_archive/chap_datamodel/sec_dm_crowded_fields/ssec_dm_crowded_field_source.html" title="25.8.6 crowded_field_source [TAP] ‣ 25.8 Crowded fields ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">crowded_field_source</a> table.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="SSS3.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p">The presentation of the epoch astrometry data in the latter two tables is basically the same as in the main <a href="../../../Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html" title="25.3.1 epoch_astrometry [DataLink] ‣ 25.3 Astrometry ‣ Chapter 25 Datamodel description ‣ Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref ltx_font_typewriter">epoch_astrometry</a> table, albeit with some specifics from the crowded-field processing.</p>
+</div>
+</section>
+<section id="ssec:cu3ast_epoch_astrom_caveats" class="ltx_subsubsection">
+<h2 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">4.5.1.4 </span>Caveats on the SM epoch astrometry</h2>
+
+<figure id="fig:cu3ast_EpochData_Jira-C3AD-728" class="ltx_figure"><img src="cu3/Figures/Ast/EpochData/Jira-C3AD-728-normRes2VsGMag-new.png" id="Ch4.F17.g1" class="ltx_graphics ltx_centering ltx_img_landscape" width="503" height="376" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure">Figure 4.17: </span>Robust Scatter Estimate (RSE) of the astrometric residuals, normalized by their expected uncertainty, as function of <math id="Ch4.F17.m1" class="ltx_Math" alttext="G" display="inline"><mi>G</mi></math> magnitude, for the sky mappers SM1 (filled blue circles) and SM2 (open red squares).</figcaption>
+</figure>
+<div id="SSS4.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Figure <a href="#fig:cu3ast_EpochData_Jira-C3AD-728" title="Figure 4.17 ‣ 4.5.1.4 Caveats on the SM epoch astrometry ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.17</span></a> shows that the uncertainties of the SM centroid locations is clearly underestimated, while for AF this is not the case. This is – at least in part – due to the fact that no calibration excess noise for SM could be determined, but the <span class="ltx_text ltx_font_typewriter">ipdErrorAl</span> itself may possibly be underestimated in addition.</p>
+</div>
+<div id="SSS4.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">Users should at least take the known underestimate of <span class="ltx_text ltx_font_typewriter">centroidPosErrorAl</span> Figure <a href="#fig:cu3ast_EpochData_Jira-C3AD-728" title="Figure 4.17 ‣ 4.5.1.4 Caveats on the SM epoch astrometry ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.17</span></a> into account if SM data are to be included into a source parameter adjustment (but it is, apart from the underestimate, anyway strongly recommended not to use SM centroids whenever this can be avoided). In addition, it is advisable that users independently determine the underestimation factor for their specific source sample.</p>
+</div>
+<div id="SSS4.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p">It is unclear whether the same factor holds for the <span class="ltx_text ltx_font_typewriter">BrightSourceEpochAstrometry</span>, and because of the small number of sources it may be impossible to determine it reliably. For the <span class="ltx_text ltx_font_typewriter">CrowdedFieldEpochAstrometry</span>, the factor is estimated independently, see the DR4 BrightSource paper <cite class="ltx_cite ltx_citemacro_cite">Bernet<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib65" title="Gaia Data Release 4: Identification and resolution of close source pairs" class="ltx_ref">2026</a>)</cite> and Chapter <a href="../../chap_vbs/" title="Chapter 10 Very bright sources ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">10</span></a> of the online documentation.</p>
+</div>
+</section>
+<section id="ssec:cu3ast_Gaiasupdate" class="ltx_subsubsection">
+<h2 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">4.5.1.5 </span>Python tool for convenient access and usage of epoch astrometry data</h2>
+
+<div id="SSS5.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Author(s): Johannes Sahlmann, Ulrich Bastian</span></p>
+</div>
+<div id="SSS5.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">The epoch astrometry of a given source can be analysed with any source model of the user’s choice. An appropriate model for most sources is the single-star model employed in the main astrometric processing, but many sources will benefit from more complex models, e.g. multiple-star models that include orbital motion and/or other effects (see Section <a href="#ssec:cu3ast_epoch_meaning_and_uses" title="4.5.1.1 Astronomical meaning and potential usage of local plane coordinates ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.5.1.1</span></a>). For most sources, the <span class="ltx_text ltx_font_typewriter">EpochAstrometry</span> table makes it possible to reproduce the astrometric parameters published in the <span class="ltx_text ltx_font_typewriter">AllSourceAstrometry</span> table with negligible deviations.</p>
+</div>
+<div id="SSS5.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p">A small Python software package named <span class="ltx_text ltx_font_typewriter">Gaiasupdate</span> is available via this <a href="https://www.cosmos.esa.int/web/gaia/gaia-source-update" title="" class="ltx_ref ltx_href">Cosmos web page</a> that demonstrates how to retrieve, load, and process the EpochAstrometry for a given source, and to obtain its astrometric parameters assuming the default single-star model. This software is open source and can be used as a basis for implementing other source models and/or the inclusion of non-Gaia data. In this way, refined or extended solutions for a source can be produced, see the examples listed in Section <a href="#ssec:cu3ast_epoch_meaning_and_uses" title="4.5.1.1 Astronomical meaning and potential usage of local plane coordinates ‣ 4.5.1 Epoch astrometry ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.5.1.1</span></a>.</p>
+</div>
+</section>
+</section>
+</div>
+<footer class="ltx_page_footer">
+<div>
+<a href="./" title="4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="prev"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5 </span>Astrometric epoch data</span></a>&nbsp;<a href="../../../bib.html" title="Bibliography ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="bibliography"><span class="ltx_text ltx_ref_title">Bibliography</span></a>&nbsp;<a href="ssec_cu3ast_epoch_image.html" title="4.5.2 Epoch images ‣ 4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="next"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5.2 </span>Epoch images</span></a>
+</div>
+<div class="ltx_page_logo">
+<a href="https://www.cosmos.esa.int/web/esdc/cookie-policy">(Cookie policy) </a>Generated  on Mon Nov 30 11:10:53 2026 by <span class="ltx_page_logo_ltxml"><a href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span style="font-size:70%;position:relative; bottom:2.2pt;">A</span>T<span style="position:relative; bottom:-0.4ex;">E</span></span><span class="ltx_font_smallcaps">xml</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="[LOGO]"></a></span>
+</div></footer>
+</div>
+</div>
+<!--begin of third insertion point--><div class="esdc_tb"></div>
+<script>
+    $(document).ready(function() {
+
+	   var hs1 = new hideShow('button1');
+	   //var hs2 = new hideShow('button2');
+	   //var hs3 = new hideShow('button3');
+	   //var hs4 = new hideShow('button4');
+	   }); // end ready() 
+	</script><!--end of third insertion point-->
+</body>
+</html>

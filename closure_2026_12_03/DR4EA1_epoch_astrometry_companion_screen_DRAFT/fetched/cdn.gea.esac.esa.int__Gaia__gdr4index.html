@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title id="page-title">File Browser</title>
+    <style>
+      body {
+        font-family: monospace;
+      }
+      #file-list {
+        white-space: pre;
+      }
+      a {
+        text-decoration: none;
+      }
+    </style>
+    <meta name="author" content="Martin Morc with ♡ @ cdn77.com">
+  </head>
+  <body>
+    <h2 id="page-heading"></h2>
+    <hr />
+    <div id="file-list">Loading...</div>
+    <hr />
+    <script>
+      const urlParams = new URLSearchParams(window.location.search);
+      const prefix = urlParams.get('prefix') || '';
+      
+      const fetchUrl = prefix
+        ? `https://gaia-dr4.eu-1.cdn77-storage.com/?prefix=${prefix}&delimiter=/`
+        : 'https://gaia-dr4.eu-1.cdn77-storage.com/?delimiter=/';
+
+      const cdnBaseUrl = 'https://cdn.gea.esac.esa.int/';
+      const items = new Map();
+
+      const indexText = 'Index of /' + prefix;
+      document.getElementById('page-title').textContent = indexText;
+      document.getElementById('page-heading').textContent = indexText;
+
+      function formatDate(isoString) {
+        if (!isoString) return '-';
+        const date = new Date(isoString);
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                       'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = months[date.getMonth()];
+        const year = date.getFullYear();
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+
+        return `${day}-${month}-${year} ${hours}:${minutes}`;
+      }
+
+      function formatSize(bytes) {
+        if (bytes === 0) return '0';
+        const units = ['', 'K', 'M', 'G'];
+        const k = 1024;
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return Math.round(bytes / Math.pow(k, i)) + units[i];
+      }
+
+      init();
+
+      async function init() {
+        try {
+            await fetchData({ fetchUrl });
+            render();
+        } catch (e) {
+            console.error(e);
+            document.getElementById('file-list').textContent = "Error loading files.";
+        }
+      }
+
+      async function fetchData({ fetchUrl, marker = null }) {
+        const fullUrl = fetchUrl + (marker ? '&marker=' + marker : '');
+        const response = await fetch(fullUrl);
+        const data = await response.text();
+        
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(data, 'application/xml');
+
+        //Directory parsing
+        const commonPrefixes = doc.querySelectorAll('CommonPrefixes');
+        for (const cp of commonPrefixes) {
+            const prefixEl = cp.querySelector('Prefix');
+            if (prefixEl) {
+                const fullPrefix = prefixEl.textContent;
+                
+                let dirPath = fullPrefix;
+                if (prefix && fullPrefix.startsWith(prefix)) {
+                    dirPath = fullPrefix.substring(prefix.length);
+                }
+                
+                const dirName = dirPath.replace(/\/$/, '');
+
+                if (dirName && !items.has(dirName)) {
+                    items.set(dirName, {
+                        type: 'directory',
+                        date: '',
+                        size: 0
+                    });
+                }
+            }
+        }
+
+        //Key parsing
+        const contents = doc.querySelectorAll('Contents');
+        for (const item of contents) {
+            const key = item.querySelector('Key').textContent;
+            
+            if (key === prefix || key.endsWith('/')) continue; 
+
+            const size = parseInt(item.querySelector('Size').textContent);
+            const lastModified = item.querySelector('LastModified').textContent;
+
+            let fileName = key;
+            if (prefix && key.startsWith(prefix)) {
+                fileName = key.substring(prefix.length);
+            }
+
+            if (fileName) {
+                items.set(fileName, {
+                    type: 'file',
+                    date: lastModified,
+                    size: size,
+                    fullKey: key
+                });
+            }
+        }
+
+        //Pagination (ListObjects V1 compatible)
+        const nextMarker = doc.querySelector('NextMarker');
+        if (nextMarker) {
+            await fetchData({ fetchUrl, marker: nextMarker.textContent });
+        }
+      }
+
+      function render() {
+          const container = document.getElementById('file-list');
+          let output = '';
+
+          if (prefix) {
+            var parentPrefix = prefix.replace(/\/$/, '');
+            var lastSlashIndex = parentPrefix.lastIndexOf('/');
+            parentPrefix = lastSlashIndex >= 0
+              ? parentPrefix.substring(0, lastSlashIndex + 1)
+              : '';
+
+            var parentUrl = parentPrefix
+              ? window.location.pathname + "?prefix=" + parentPrefix
+              : window.location.pathname;
+
+            const name = '../'.padEnd(51);
+            output += `<a href='${parentUrl}'>${name}</a>-                       -\n`;
+          }
+
+          items.forEach((info, name) => {
+            const isDir = info.type === 'directory';
+            const displayName = isDir ? name + '/' : name;
+            const paddedName = displayName.padEnd(51);
+            const dateStr = info.date ? formatDate(info.date) : '-';
+            const sizeStr = isDir ? '-' : formatSize(info.size);
+            const paddedSize = sizeStr.padStart(20);
+
+            if (isDir) {
+              const newPrefix = prefix + name + '/';
+              const directory_url = window.location.pathname + "?prefix=" + newPrefix;
+              output += `<a href='${directory_url}'>${paddedName}</a>${dateStr}${paddedSize}\n`;
+            } else {
+              const asset_url = cdnBaseUrl + info.fullKey;
+              output += `<a href='${asset_url}'>${paddedName}</a>${dateStr}${paddedSize}\n`;
+            }
+          });
+
+          container.innerHTML = output;
+      }
+    </script>
+  </body>
+</html>

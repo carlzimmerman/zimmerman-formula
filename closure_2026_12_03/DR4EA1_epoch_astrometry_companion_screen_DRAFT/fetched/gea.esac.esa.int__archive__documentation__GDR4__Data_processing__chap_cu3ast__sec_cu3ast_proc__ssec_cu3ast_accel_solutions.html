@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>4.4.9 Acceleration solutions ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0</title>
+<!--Generated on Mon Nov 30 11:10:53 2026 by LaTeXML (version 0.8.7) http://dlmf.nist.gov/LaTeXML/.-->
+<!--Document created on November 30, 2026.-->
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="stylesheet" href="../../../gaia_index-8-2-2.css" type="text/css">
+<link rel="stylesheet" href="../../../esdc_a.css" type="text/css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=MML_HTMLorMML"></script>
+<script src="../../../collapse.js"></script>
+<script src="../../../navigation.js"></script>
+<script src="../../../jquery.min.js"></script>
+<link rel="up" href="./" title="4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="up up" href="../" title="Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="up up up" href="../../" title="Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="up up up up" href="../../../" title="Gaia Data Release 4 Documentation release 1.0">
+<link rel="start" href="../../../" title="Gaia Data Release 4 Documentation release 1.0">
+<link rel="prev" href="ssec_cu3ast_cali_crf4.html" title="4.4.8 Constructing the official Gaia Celestial Reference Frame 4 (Gaia CRF4) ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="next" href="../sec_cu3ast_epoch_data/" title="4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="subsection" href="ssec_cu3ast_proc_pre.html" title="4.4.1 AGIS pre-processing ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="subsection" href="ssec_cu3ast_proc_primary.html" title="4.4.2 Primary-source processing (AGIS) ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="subsection" href="ssec_cu3ast_proc_secondary.html" title="4.4.3 Secondary-source processing ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="subsection" href="ssec_cu3ast_proc_post.html" title="4.4.4 AGIS post-processing ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="subsection" href="ssec_cu3ast_proc_iter.html" title="4.4.5 AGIS-internal iteration strategy and convergence ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="subsection" href="ssec_cu3ast_proc_agisidu.html" title="4.4.6 AGIS-PhotPipe-IDU loop processing ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="subsection" href="ssec_cu3ast_cali_frame.html" title="4.4.7 Aligning the Gaia reference frame ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="subsection" href="ssec_cu3ast_cali_crf4.html" title="4.4.8 Constructing the official Gaia Celestial Reference Frame 4 (Gaia CRF4) ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_cu3ast_intro/" title="4.1 Introduction ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_cu3ast_prop/" title="4.2 Properties of the external input data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_cu3ast_cali/" title="4.3 Calibration models ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="./" title="4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_cu3ast_epoch_data/" title="4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="section" href="../sec_cu3ast_results/" title="4.6 Results: Astrometric properties of Gaia DR4 ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_cu2sim/" title="Chapter 2 Simulated data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_cu3pre/" title="Chapter 3 Pre-processing ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../" title="Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_cu5pho/" title="Chapter 5 Photometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_cu6spe/" title="Chapter 6 Spectroscopic data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_seapipe/" title="Chapter 7 SEAPipe ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_seadiffuse/" title="Chapter 8 Diffuse light imaging ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_sifcf/" title="Chapter 9 Crowded-field image analysis ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="chapter" href="../../chap_vbs/" title="Chapter 10 Very bright sources ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../../Introduction/" title="Part I Introduction to Gaia Data Release 4 ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../" title="Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../../Data_analysis/" title="Part III Gaia data analysis ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../../Catalogue_consolidation/" title="Part IV Gaia catalogue ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="part" href="../../../Gaia_archive/" title="Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="appendix" href="../../../Miscellaneous/" title="Miscellaneous ‣ Gaia Data Release 4 Documentation release 1.0">
+<link rel="bibliography" href="../../../bib.html" title="Bibliography ‣ Gaia Data Release 4 Documentation release 1.0">
+<style>
+
+.toc {
+	overflow: hidden;
+    float:left;
+    width: 150px;
+    height: 100%;
+    width: 15%;
+    
+}
+
+
+nav.ltx_page_navbar {
+    display: none;
+    /*margin-bottom: 1em;
+    padding: .25em;
+    border: black thin solid;
+    background-color: #EEEEFF;
+    width: 40em;*/
+	
+}
+
+figure.ltx_table figcaption::after {content: ' [Note that wide tables may scroll horizontally using scroll bars found below tables.]';}
+.ltx_page_main .ltx_page_content figure.ltx_table {max-width:100vw;}
+</style>
+<!-- Matomo --><script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//esdcwebanalytics.esac.esa.int/matomo/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '30']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script><!-- End Matomo Code -->
+</head>
+<body>
+<!--begin of second insertion point--><div class="esdc_tb">
+<div id="skiptocontent"><a href="#maincontent">skip to main content</a></div>
+<ul>
+<li class="esdc_external"><div class="esdch4"><a target="_blank" href="http://www.esa.int/"><span>→</span> European Space Agency
+
+					</a></div></li>
+<li class="esdc_external"><div class="esdch4"><a href="http://www.esa.int/About_Us/ESAC" target="_blank">About
+						ESAC</a></div></li>
+</ul>
+</div>
+<div id="esdc_top-title"><div class="title"><a href="/archive/documentation/GDR4/"><h3>gaia data release 4 documentation</h3></a></div></div>
+<div class="w3-container">
+<div id="search_box_nav" align="right"><form action="/archive/documentation/GDR4/search/search.php" method="get">
+<input name="query" id="query" size="auto" action="/archive/documentation/GDR4/search/include/js_suggest/suggest.php" columns="2" autocomplete="on" delay="1500" type="text"><input value="Search" type="submit"><input name="search" value="1" type="hidden">
+</form></div>
+<div class="buttonHolder"><p class="button" style="margin:0;padding:0;"><button id="button1" class="buttonControl" aria-controls="ltx_page_navbar"><span>Show</span> Contents</button></p></div>
+</div>
+<!--end of second insertion point--><div class="main-holder w3-container">
+<nav class="ltx_page_navbar"><a href="../../../" title="Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="start"><span class="ltx_text ltx_ref_title">Gaia Data Release 4 <span class="ltx_text"> </span><span class="ltx_ref" style="font-size:90%;">Documentation release 1.0</span></span></a>
+<nav class="ltx_TOC">
+<ol class="ltx_toclist">
+<li class="ltx_tocentry ltx_tocentry_paragraph"><a href="../../../#Ch0.S0.SS0.SSS0.Px1" title="Data release overview ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><a name="dr4summarya" class="ltx_anchor">Data release overview</a></span></a></li>
+<li class="ltx_tocentry ltx_tocentry_part"><a href="../../../Introduction/" title="Part I Introduction to Gaia Data Release 4 ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">I </span>Introduction to Gaia Data Release 4</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_part">
+<a href="../../" title="Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">II </span>Gaia data processing</span></a>
+<ol class="ltx_toclist ltx_toclist_part">
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_cu2sim/" title="Chapter 2 Simulated data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2 </span>Simulated data</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_cu3pre/" title="Chapter 3 Pre-processing ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3 </span>Pre-processing</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter">
+<a href="../" title="Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4 </span>Astrometric data</span></a>
+<ol class="ltx_toclist ltx_toclist_chapter">
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_cu3ast_intro/" title="4.1 Introduction ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.1 </span>Introduction</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_cu3ast_prop/" title="4.2 Properties of the external input data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.2 </span>Properties of the external input data</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_cu3ast_cali/" title="4.3 Calibration models ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.3 </span>Calibration models</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a href="./" title="4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4 </span>Processing steps and astrometric solutions</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="ssec_cu3ast_proc_pre.html" title="4.4.1 AGIS pre-processing ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.1 </span>AGIS pre-processing</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="ssec_cu3ast_proc_primary.html" title="4.4.2 Primary-source processing (AGIS) ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.2 </span>Primary-source processing (AGIS)</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="ssec_cu3ast_proc_secondary.html" title="4.4.3 Secondary-source processing ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.3 </span>Secondary-source processing</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="ssec_cu3ast_proc_post.html" title="4.4.4 AGIS post-processing ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.4 </span>AGIS post-processing</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="ssec_cu3ast_proc_iter.html" title="4.4.5 AGIS-internal iteration strategy and convergence ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.5 </span>AGIS-internal iteration strategy and convergence</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="ssec_cu3ast_proc_agisidu.html" title="4.4.6 AGIS-PhotPipe-IDU loop processing ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.6 </span>AGIS-PhotPipe-IDU loop processing</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="ssec_cu3ast_cali_frame.html" title="4.4.7 Aligning the Gaia reference frame ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.7 </span>Aligning the Gaia reference frame</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="ssec_cu3ast_cali_crf4.html" title="4.4.8 Constructing the official Gaia Celestial Reference Frame 4 (Gaia CRF4) ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.8 </span>Constructing the official Gaia Celestial Reference Frame 4 (Gaia CRF4)</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection ltx_ref_self">
+<span class="ltx_ref ltx_ref_self"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.9 </span>Acceleration solutions</span></span>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a href="#ssec:cu3ast_accel_sol_motivation" title="4.4.9.1 Motivation ‣ 4.4.9 Acceleration solutions ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.9.1 </span>Motivation</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a href="#ssec:cu3ast_accel_sol_actual" title="4.4.9.2 Actual production and delivery of acceleration solutions ‣ 4.4.9 Acceleration solutions ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.9.2 </span>Actual production and delivery of acceleration solutions</span></a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_cu3ast_epoch_data/" title="4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5 </span>Astrometric epoch data</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="../sec_cu3ast_results/" title="4.6 Results: Astrometric properties of Gaia DR4 ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.6 </span>Results: Astrometric properties of Gaia DR4</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_cu5pho/" title="Chapter 5 Photometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5 </span>Photometric data</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_cu6spe/" title="Chapter 6 Spectroscopic data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">6 </span>Spectroscopic data</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_seapipe/" title="Chapter 7 SEAPipe ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7 </span>SEAPipe</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_seadiffuse/" title="Chapter 8 Diffuse light imaging ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">8 </span>Diffuse light imaging</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_sifcf/" title="Chapter 9 Crowded-field image analysis ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">9 </span>Crowded-field image analysis</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_chapter"><a href="../../chap_vbs/" title="Chapter 10 Very bright sources ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">10 </span>Very bright sources</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_part"><a href="../../../Data_analysis/" title="Part III Gaia data analysis ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">III </span>Gaia data analysis</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_part"><a href="../../../Catalogue_consolidation/" title="Part IV Gaia catalogue ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">IV </span>Gaia catalogue</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_part"><a href="../../../Gaia_archive/" title="Part V Gaia archive ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">V </span>Gaia archive</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_appendix"><a href="../../../Miscellaneous/" title="Miscellaneous ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title">Miscellaneous</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_bibliography"><a href="../../../bib.html" title="Bibliography ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref"><span class="ltx_text ltx_ref_title">Bibliography</span></a></li>
+</ol></nav>
+</nav>
+<div class="ltx_page_main">
+<header class="ltx_page_header">
+<div>
+<a href="./" title="4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="up"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4 </span>Processing steps and astrometric solutions</span></a><a href="ssec_cu3ast_cali_crf4.html" title="4.4.8 Constructing the official Gaia Celestial Reference Frame 4 (Gaia CRF4) ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="prev"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.8 </span>Constructing the official Gaia Celestial Reference Frame 4 (Gaia CRF4)</span></a><a href="../sec_cu3ast_epoch_data/" title="4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="next"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5 </span>Astrometric epoch data</span></a>
+</div></header>
+<div class="ltx_page_content">
+<section class="ltx_subsection ltx_authors_1line">
+<h1 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.4.9 </span>Acceleration solutions</h1>
+
+<div id="p1" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Author(s): Ulrich Bastian</span></p>
+</div>
+<section id="ssec:cu3ast_accel_sol_motivation" class="ltx_subsubsection">
+<h2 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">4.4.9.1 </span>Motivation</h2>
+
+<div id="SSS1.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">The astrometric acceleration solutions published with Gaia DR3 were produced within the non-single stars processing pipeline. Due to the limited computational resources available for that pipeline, a heavy pre-selection was necessary to reduce the number of sources to be treated. This was mainly done by pre-selecting on a bad fit of the observations to the standard source model. It had, however, been known for a long time that this would exclude the majority of the possible statistically significant acceleration and jerk solutions, while emphasizing other – unrelated – astrometric disturbances in the sample of sources. In order to avoid an excessive proportion of spurious solutions in the published DR3 table, a strong post-fit filtering had thus to be applied in addition.</p>
+</div>
+<div id="SSS1.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">Towards the completion of Gaia DR3 it was realized that an extension of the AGIS software could be used to produce acceleration solutions for all Gaia sources, without any pre-selection. This would make it possible to investigate all Gaia sources for significant acceleration terms, thus strongly reducing the emphasis on sources astrometrically disturbed by other effects.</p>
+</div>
+<div id="SSS1.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p">A mechanism for a flexible choice of the source model(s) was implemented in 2020/21. Preliminary tests on the Gaia DR3 input data showed that in this way a catalogue of significant acceleration solutions could be produced which was an order of magnitude larger than the already completed Gaia DR3 catalogue, and which at the same time did not contain a higher proportion of spurious cases.</p>
+</div>
+<div id="SSS1.p4" class="ltx_para ltx_noindent">
+<p class="ltx_p">Thus it was decided to go along this path for Gaia DR4. The AGIS team was to finish and streamline the software additions and produce acceleration solutions for (essentially) all sources having enough observations in the DR4 mission time range. An agreed subset of these was to be delivered to the non-single stars team for detailed validation, post-fit filtering and actual catalogue production.</p>
+</div>
+</section>
+<section id="ssec:cu3ast_accel_sol_actual" class="ltx_subsubsection">
+<h2 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">4.4.9.2 </span>Actual production and delivery of acceleration solutions</h2>
+
+<div id="SSS2.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Technically, the operational production of the Gaia DR4 acceleration solutions was a secondary solution, consisting of one execution of the source
+update block of AGIS, using the calibration, attitude and global parameters
+from the primary solution. The major difference to the main secondary solution was the usage of the extended source model described in the previous subsection. There are ten adjusted parameters for all sources treated: The five standard astrometric parameters, the pseudocolour and the four acceleration and jerk parameters. This is why the acceleration solutions are often briefly called 10p solutions. Contrary to Gaia DR3, no acceleration solutions without jerk terms were produced; for Gaia DR4 this was no longer necessary, as sufficient numbers of observations were now available for all sources except for very faint ones and highly crowded ones. Secondly, given a significant acceleration, even a zero jerk can give valuable information on the actually underlying long-period binary orbit.</p>
+</div>
+<div id="SSS2.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">For acceleration solutions, the <span class="ltx_text ltx_font_typewriter">astrometric_params</span> parameter in the release tables takes the value 11111011111<math id="SSS2.p2.m1" class="ltx_Math" alttext="{}_{2}" display="inline"><msub><mi></mi><mn>2</mn></msub></math> = 2015.</p>
+</div>
+<div id="SSS2.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p">Contrary to all other operational AGIS runs, the production of the acceleration solutions was not done at the Gaia operations centre at ESAC, Villafranca, Spain but at the computing centre of the Technical University at Dresden, Germany. Apart from this, the algorithms used were the same as in the main AGIS secondary solution, including the new treatment of sources with blended observations, for instance. A total of 2.793 billion source were treated, among which 1.716 billion actually got a valid 10p solution (the remaining ones having insufficient or grossly discrepant observations). The number of 1.716 billion solutions favourably compares with the 1.855 billion accepted 6p solutions in the main secondary solution.
+</p>
+</div>
+<div id="SSS2.p4" class="ltx_para ltx_noindent">
+<p class="ltx_p">Of course, the vast majority of such solutions will have insignificant acceleration and jerk terms. Even among the significant terms, a proportion of accidental and spurious cases must be expected. Therefore it was agreed between the AGIS team and the non-single stars team not to deliver all 10p solutions, but instead a generously selected subset, dubbed the 10p release candidate.</p>
+</div>
+<div id="SSS2.p5" class="ltx_para ltx_noindent">
+<p class="ltx_p">It is quite obvious that a catalogue of stars with astrometric disturbances due to non-linear source motion cannot possibly aim at completeness (this statement equally holds for acceleration and orbital solutions): Any astrometric binarity signal can become arbitrarily small – depending on the distance of the object from the sun, on the length of the orbital period, and on the masses of the bodies involved in a system. For instance, even close-by systems involving considerable masses will display zero astrometric binarity signals if the mass-to-light ratio of the partners is equal, e.g. in twin main-sequence binaries and in some pairs of a White Dwarf and a main-sequence star. Therefore a compromise between the potential loss of real effects and the proportion of spurious ones had to be found. Extensive experimenting with many combinations of selection criteria ultimately led to the delivery of 14 253 041  sources (slightly under 1 percent of the total), based on the following criteria:</p>
+</div>
+<div id="SSS2.p6" class="ltx_para ltx_noindent">
+<ul id="Ch4.S4.I5" class="ltx_itemize">
+<li id="Ch4.S4.I5.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S4.I5.i1.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Parallax <math id="Ch4.S4.I5.i1.p1.m1" class="ltx_Math" alttext="&gt;" display="inline"><mo>&gt;</mo></math>0.5 mas: Astrophysical considerations in combination with the achievable precision of Gaia DR4 indicate that only very few real acceleration signals can be expected beyond 2 kpc from the sun. The vast majority of significant ones will be either accidental (i.e. in the normal tail of the noise distribution) or spurious (i.e. due to disturbances other than astrometric binarity).</p>
+</div>
+</li>
+<li id="Ch4.S4.I5.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S4.I5.i2.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p"><math id="Ch4.S4.I5.i2.p1.m1" class="ltx_Math" alttext="G" display="inline"><mi>G</mi></math> magnitude <math id="Ch4.S4.I5.i2.p1.m2" class="ltx_Math" alttext="&lt;" display="inline"><mo>&lt;</mo></math>18: This criterion is based on perfectly analogous considerations.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="SSS2.p7" class="ltx_para ltx_noindent">
+<p class="ltx_p">Note that both these criteria can potentially lead to the loss of a small number of astrophysically interesting cases. Examples are distant stellar black holes in the first instance, and white dwarfs with substellar or compact companions in the second.</p>
+</div>
+<div id="SSS2.p8" class="ltx_para ltx_noindent">
+<ul id="Ch4.S4.I6" class="ltx_itemize">
+<li id="Ch4.S4.I6.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S4.I6.i1.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Three-sigma significance criterion: Either the two-dimensional acceleration vector or the two-dimensional jerk vector (or both) shall be larger than three times their formal uncertainty, where the computation of that formal uncertainty takes the correlations between the two components of each vector into account.</p>
+</div>
+</li>
+<li id="Ch4.S4.I6.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S4.I6.i2.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Visibility periods used <math id="Ch4.S4.I6.i2.p1.m1" class="ltx_Math" alttext="&gt;" display="inline"><mo>&gt;</mo></math>11: This criterion makes sure that the observation history allows a well-conditioned adjustment problem (for a definition of the visibility periods concept see <cite class="ltx_cite ltx_citemacro_cite">Hernandez<span class="ltx_text ltx_bib_etal"> et al.</span> (<a href="../../../bib.html#bib21" title="Gaia Data Release 4: The astrometric solution" class="ltx_ref">2026</a>)</cite>). Note that this criterion assures a degree of freedom larger than about 90 (and usually larger than 200) for each source solution.</p>
+</div>
+</li>
+<li id="Ch4.S4.I6.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S4.I6.i3.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Maximum semi-axis of the 9-dimensional error ellipsoid <math id="Ch4.S4.I6.i3.p1.m1" class="ltx_Math" alttext="&lt;100" display="inline"><mrow><mi></mi><mo>&lt;</mo><mn>100</mn></mrow></math> mas: This criterion eliminates a variety of peculiar cases.</p>
+</div>
+</li>
+<li id="Ch4.S4.I6.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch4.S4.I6.i4.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Parallax significance <math id="Ch4.S4.I6.i4.p1.m1" class="ltx_Math" alttext="\varpi/\sigma_{\varpi}&gt;" display="inline"><mrow><mrow><mi>ϖ</mi><mo>/</mo><msub><mi>σ</mi><mi>ϖ</mi></msub></mrow><mo>&gt;</mo><mi></mi></mrow></math>20: This at first sight perhaps surprising criterion was found experimentally, but it can also be motivated theoretically. It is highly effective in eliminating spuriously large accelerations and jerks.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="SSS2.p9" class="ltx_para ltx_noindent">
+<p class="ltx_p">The resulting delivery of 14.23 million sources contains only about 0.4 percent (roughly 60 000 ) cases with acceleration terms that are suspiciously large astrophysically. A solution was considered to fall into this category if its solution implied a two-dimensional linear acceleration larger than 1.1 AU/year<math id="SSS2.p9.m1" class="ltx_Math" alttext="{}^{2}" display="inline"><msup><mi></mi><mn>2</mn></msup></math> over the 5.5 years mission time range entering Gaia DR4, where the linear acceleration is the product of the angular (astrometric) acceleration with the parallax-inferred distance of an object.</p>
+</div>
+<div id="SSS2.p10" class="ltx_para ltx_noindent">
+<p class="ltx_p">Both the reasoning and the results of the subsequent further validation, refinement and filtering of this 10p release candidate by the non-single stars team is described in <cite class="ltx_cite ltx_citemacro_cite">Arenou (<a href="../../../bib.html#bib37" title="Gaia Data Release 4: Astrometric binaries" class="ltx_ref">2026</a>)</cite>.</p>
+</div>
+</section>
+</section>
+</div>
+<footer class="ltx_page_footer">
+<div>
+<a href="ssec_cu3ast_cali_crf4.html" title="4.4.8 Constructing the official Gaia Celestial Reference Frame 4 (Gaia CRF4) ‣ 4.4 Processing steps and astrometric solutions ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="prev"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.8 </span>Constructing the official Gaia Celestial Reference Frame 4 (Gaia CRF4)</span></a>&nbsp;<a href="../../../bib.html" title="Bibliography ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="bibliography"><span class="ltx_text ltx_ref_title">Bibliography</span></a>&nbsp;<a href="../sec_cu3ast_epoch_data/" title="4.5 Astrometric epoch data ‣ Chapter 4 Astrometric data ‣ Part II Gaia data processing ‣ Gaia Data Release 4 Documentation release 1.0" class="ltx_ref" rel="next"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5 </span>Astrometric epoch data</span></a>
+</div>
+<div class="ltx_page_logo">
+<a href="https://www.cosmos.esa.int/web/esdc/cookie-policy">(Cookie policy) </a>Generated  on Mon Nov 30 11:10:53 2026 by <span class="ltx_page_logo_ltxml"><a href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span style="font-size:70%;position:relative; bottom:2.2pt;">A</span>T<span style="position:relative; bottom:-0.4ex;">E</span></span><span class="ltx_font_smallcaps">xml</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="[LOGO]"></a></span>
+</div></footer>
+</div>
+</div>
+<!--begin of third insertion point--><div class="esdc_tb"></div>
+<script>
+    $(document).ready(function() {
+
+	   var hs1 = new hideShow('button1');
+	   //var hs2 = new hideShow('button2');
+	   //var hs3 = new hideShow('button3');
+	   //var hs4 = new hideShow('button4');
+	   }); // end ready() 
+	</script><!--end of third insertion point-->
+</body>
+</html>
