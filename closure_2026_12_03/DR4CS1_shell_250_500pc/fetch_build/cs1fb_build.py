@@ -145,6 +145,8 @@ def write_parts(csv_bytes, open_path, sealed_path):
 
 
 def cones_from_manifest(path):
+    if str(PREP / "dr4_ready_1") not in sys.path:      # cmd_final calls this before import_chain() sets the path
+        sys.path.insert(0, str(PREP / "dr4_ready_1"))
     import cones_cut13
     entries = json.loads(Path(path).read_text())
     inc = [e for e in entries if e.get("include") is True]
