@@ -1,0 +1,40 @@
+--- rgk1_one1.py
++++ fbr1_one1.py
+@@ -21 +21,3 @@
+-sys.path.insert(0, HERE); import rgk1_layout_eval as E
++RGK = os.path.join(REPO, "closure_2026_11_29", "RGK1_kids_stack_rows_adopted_rule"); sys.path.insert(0, RGK); import rgk1_layout_eval as E
++EXCL = os.environ.get("FBR1_EXCL", "0") == "1"; XTAG = "_EXCL" if EXCL else ""; RSC = float(os.environ.get("FBR1_RTA_SCALE", "1")); XTAG += "" if RSC == 1.0 else "_RSC0"
++EXCL_ON = {"v": False}; RTA1 = {}; INS1 = {}
+@@ -36,2 +38,2 @@
+-    json.dump(RES, open(os.path.join(HERE, f"rgk1_one1{OTAG}.json"), "w"), indent=1, default=float)
+-    open(os.path.join(HERE, f"rgk1_one1{OTAG}.out"), "w").write("\n".join(OUT) + "\n")
++    json.dump(RES, open(os.path.join(HERE, f"fbr1_one1{OTAG}{XTAG}.json"), "w"), indent=1, default=float)
++    open(os.path.join(HERE, f"fbr1_one1{OTAG}{XTAG}.out"), "w").write("\n".join(OUT) + "\n")
+@@ -41,2 +43,2 @@
+-LY = np.load(os.path.join(HERE, f"rgk1_layout{TAG}.npz"))
+-LJ = json.load(open(os.path.join(HERE, f"rgk1_layout{TAG}.json")))
++LY = np.load(os.path.join(RGK, f"rgk1_layout{TAG}.npz"))
++LJ = json.load(open(os.path.join(RGK, f"rgk1_layout{TAG}.json")))
+@@ -149,0 +152,5 @@
++def rta1(a, ft):
++    """FBR1 A4: each host-free lens's r_ta = the layout's x_ta at the nearest node (log M_gal, z) x its r_M (d's units)."""
++    ii = np.clip(np.rint((S["lMg"] - LMG[0]) / (LMG[1] - LMG[0])).astype(int), 0, len(LMG) - 1)
++    z1_ = np.asarray(O["zl"])[O["idx1"]]; jj = np.clip(np.rint((z1_ - ZG[0]) / (ZG[1] - ZG[0])).astype(int), 0, len(ZG) - 1)
++    return RSC * LY["xta"][a, VIX["c"]][ii, jj] * np.sqrt(G_ * 10 ** S["lMg"] * Msun / A0[ft])
+@@ -167,0 +175,2 @@
++            INS = (d < RTA1[ft][li]) if EXCL_ON["v"] else np.zeros(len(d), bool)
++            if EXCL_ON["v"]: INS1.setdefault(ft, [0, 0]); INS1[ft][0] += int(INS.sum()); INS1[ft][1] += len(d)
+@@ -181,0 +191 @@
++                    K = np.where(INS, np.where(d < r2, 2 * np.log(r2 / np.maximum(r1, d)), 0.0) / (1 + X), K)   # FBR1 A4: baryons only, mass m_N
+@@ -270 +280 @@
+-PART = os.path.join(HERE, f"rgk1_one1{OTAG}_partial.json")
++PART = os.path.join(HERE, f"fbr1_one1{OTAG}{XTAG}_partial.json")
+@@ -309 +319 @@
+-        net, npr = neighbours_gen(ft, X, lams9, TB)
++        EXCL_ON["v"] = EXCL; RTA1[ft] = rta1(a, ft); net, npr = neighbours_gen(ft, X, lams9, TB); EXCL_ON["v"] = False
+@@ -327 +337 @@
+-RES["cfg"] = R["cfg"]; RES["KA_N"] = R["KA"]
++RES["cfg"] = R["cfg"]; RES["KA_N"] = R["KA"]; RES["FBR1_A4"] = dict(fix=EXCL, rta_scale=RSC, pairs_inside_rta=INS1)
+@@ -333 +343 @@
+-FZ = json.load(open(os.path.join(HERE, "rgk1_one1_partial.json")))["cfg"] if (A1 and os.path.exists(os.path.join(HERE, "rgk1_one1_partial.json"))) else {}
++FZ = json.load(open(os.path.join(RGK, "rgk1_one1_partial.json")))["cfg"] if (A1 and os.path.exists(os.path.join(RGK, "rgk1_one1_partial.json"))) else {}

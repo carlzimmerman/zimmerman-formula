@@ -1,0 +1,36 @@
+--- rgk1_ko2B.py
++++ fbr1_ko2B.py
+@@ -44 +44,2 @@
+-sys.path.insert(0, HERE); import rgk1_layout_eval as E
++RGK = os.path.join(REPO, "closure_2026_11_29", "RGK1_kids_stack_rows_adopted_rule"); sys.path.insert(0, RGK); import rgk1_layout_eval as E
++EXCL = os.environ.get("FBR1_EXCL", "0") == "1"; XTAG = "_EXCL" if EXCL else ""; RSC = float(os.environ.get("FBR1_RTA_SCALE", "1")); XTAG += "" if RSC == 1.0 else "_RSC0"
+@@ -409 +410 @@
+-    LYF = os.path.join(HERE, f"rgk1_layout{TAG}.npz"); LY = np.load(LYF); LJ = json.load(open(os.path.join(HERE, f"rgk1_layout{TAG}.json")))
++    LYF = os.path.join(RGK, f"rgk1_layout{TAG}.npz"); LY = np.load(LYF); LJ = json.load(open(os.path.join(RGK, f"rgk1_layout{TAG}.json")))
+@@ -414,2 +415,2 @@
+-        json.dump(dict(lane="RGK1", layout=LAYOUT, twin=MUT, stopped_at="KA-L1/KA-L2", KA_layout=LJ["KA"]), open(os.path.join(HERE, f"rgk1_ko2B_{LAYOUT}{TAG}.json"), "w"), indent=1)
+-        open(os.path.join(HERE, f"rgk1_ko2B_{LAYOUT}{TAG}.out"), "w").write("\n".join(OUT) + "\n"); sys.exit(0 if MUT else 1)
++        json.dump(dict(lane="RGK1", layout=LAYOUT, twin=MUT, stopped_at="KA-L1/KA-L2", KA_layout=LJ["KA"]), open(os.path.join(HERE, f"fbr1_ko2B_{LAYOUT}{TAG}{XTAG}.json"), "w"), indent=1)
++        open(os.path.join(HERE, f"fbr1_ko2B_{LAYOUT}{TAG}{XTAG}.out"), "w").write("\n".join(OUT) + "\n"); sys.exit(0 if MUT else 1)
+@@ -460,0 +462,7 @@
++    # FBR1 A4: the lens's turnaround radius (the layout's own x_ta at its Mgal and z, RGK1's corners) and the baryon-only point
++    _cor = E.corners(LMG, ZG, np.log10(ln["Mgal"]), zl)
++    RTA = {f: RSC * sum(wc * LY["xta"][fi, VI][ic, jc] for ic, jc, wc in _cor) * np.sqrt(G * Mg / A0[f]) / Mpc for fi, f in enumerate(FOOT)}
++    MCB = prof_fns(lambda x: 0.0 * np.asarray(x, float), 10.0, 0.0)["mc"]
++    check("FBR1 KA-X1 a profile with no cold part has the centre point pi to 1e-12", abs(MCB / math.pi - 1) < 1e-12, f"mc {MCB:.15f}")
++    P(f"  FBR1 A4: fix {'ON' if EXCL else 'OFF'}; r_ta(lens) median {np.median(RTA[FOOT[0]]):.3f} Mpc (canonical), scale {RSC}")
++    INSN = {f: [0, 0] for f in FOOT}
+@@ -508 +516,3 @@
+-    mcj = MCN[f][j]; rp0 = REl[:, 0] / ell
++    INS = (d < RTA[f][gl]) if (AMODE and EXCL) else np.zeros(len(d), bool)
++    if AMODE: INSN[f][0] += int(INS.sum()); INSN[f][1] += len(d)
++    mcj = np.where(INS, MCB, MCN[f][j]) if (AMODE and EXCL) else MCN[f][j]; rp0 = REl[:, 0] / ell
+@@ -513 +523 @@
+-        wt = sum(np.where(t_ == tix, w_, 0.0) for t_, w_ in CW); s_ = wt > 0
++        wt = sum(np.where(t_ == tix, w_, 0.0) for t_, w_ in CW) * (~INS); s_ = wt > 0
+@@ -685,2 +695,3 @@
+-json.dump(clean(RES), open(os.path.join(HERE, f"rgk1_ko2B_{LAYOUT}{TAG}.json"), "w"), indent=1)
+-open(os.path.join(HERE, f"rgk1_ko2B_{LAYOUT}{TAG}.out"), "w").write("\n".join(OUT) + "\n")
++RES["FBR1_A4"] = dict(fix=EXCL, rta_scale=RSC, pairs_inside_rta={f: INSN[f] for f in FOOT} if AMODE else None)
++json.dump(clean(RES), open(os.path.join(HERE, f"fbr1_ko2B_{LAYOUT}{TAG}{XTAG}.json"), "w"), indent=1)
++open(os.path.join(HERE, f"fbr1_ko2B_{LAYOUT}{TAG}{XTAG}.out"), "w").write("\n".join(OUT) + "\n")
