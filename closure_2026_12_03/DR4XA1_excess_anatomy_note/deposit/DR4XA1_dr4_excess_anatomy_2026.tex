@@ -1,0 +1,56 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{What Carries the Gaia DR4 Wide-Binary Excess?\\[4pt] \large A Flat Offset Already Present at High Acceleration, Tied to the Fainter Star, and a Rise Not Yet Separable from Companions}
+\author{Carl P.\ Zimmerman\\ \small Briar Creek Tech}
+\date{3 December 2026 \quad (note DR4XA1)}
+\begin{document}
+\maketitle
+\noindent\textbf{AI-assisted research programme; not peer reviewed. POST HOC, information only: every lane cited here fixed its criteria in a commit before its own numbers were computed, but after the Gaia DR4 data had been seen. No registered word changes in either direction. Several lanes' validation twins failed; where they did, the lane gives NO WORD and its numbers are reported as numbers only. $\kappa = 1/2$ is FITTED; the canonical and alt footings are never pooled; rule 6 stays ADOPTED; this note adopts nothing.}
+
+\section*{On this page}
+\begin{enumerate}
+\item \textbf{The registered results stand: UNDECIDED.} Within 250 pc, $\hat\gamma = 1.1375$ / $1.1575$ (canonical / alt), $\sigma = 0.0629$ / $0.0572$, below the 3-sigma line on both footings (doi:10.5281/zenodo.24763220). The disjoint 250--500 pc shell, registered before it was read, gives $1.0525$ / $1.0450$: also UNDECIDED, and smaller than within 250 pc.
+\item \textbf{Most of the excess is a flat offset that is already there where gravity is Newtonian.} At 0.3--2 kAU (internal accelerations far above $a_0$, where the acceleration templates add almost nothing) the excess is $\ensuremath{+0.0377 \pm 0.0063}$ (6.0 sigma), statistically the same as at 2--30 kAU. A flat velocity-scale offset over all separations is $\ensuremath{+0.090 \pm 0.004}$.
+\item \textbf{It follows the stars' astrometry, not the angle on the sky and not the separation alone.} The fainter star's magnitude describes the excess better than angle or separation by $\Delta\chi^2 = 31.2$; RUWE by $9.4$. Pairs with two bright stars sit at Newton; the excess follows each star's DR3-to-DR4 proper-motion change ($3.02$ sigma); the fitted bright/faint proper-motion frame term is only $0.011$ km\,s$^{-1}$ at 375 pc; Gaia's quoted errors explain only $6$\,\% / $5$\,\% of it. A RUWE-linked hidden-companion term removes about two thirds of the offset.
+\item \textbf{A rise with separation remains, and is not yet separable from companions.} Combining both samples, the excess rises with separation by $\ensuremath{+0.0318 \pm 0.0077}$ (about 4 sigma). In the cleanest pairs the rise is $\ensuremath{+0.017 \pm 0.021}$ (no word: twins failed), and a fixed companion velocity reproduces the slope. A joint boost-plus-companions model puts the boost $2.00$--$2.75$ sigma above zero.
+\end{enumerate}
+\noindent\textbf{In one line:} the DR4 wide-binary excess, as measured, is dominated by an astrometric or hidden-companion effect, not by a change in gravity at low acceleration; whether anything gravitational sits underneath it is open, and DR4 alone does not decide it.
+
+\section{The question}
+The registered Gaia DR4 wide-binary test (pre-registered before the data; results doi:10.5281/zenodo.24763220) found the relative velocities of pairs within 250 pc above the Newtonian expectation, $\hat\gamma \approx 1.14$, and read UNDECIDED on both footings. Release-day checks already showed the excess tracks astrometric quality: the cleanest third by RUWE reads $\hat\gamma = 1.065 \pm 0.065$ / $1.077 \pm 0.059$. This note collects the follow-up lanes of 2--3 December 2026 that ask what carries the excess. Each lane froze its own criteria, words and validation twins in a commit before computing its numbers; the commits are listed in the archive. Every number below is read by the build script from those lanes' committed outputs.
+
+\section{A flat offset, present at high acceleration}
+\begin{itemize}
+\item \textbf{Close pairs (DR4SX1).} 0.3--2 kAU, the same $<$250 pc sample: excess over Newton + noise + perspective $\ensuremath{+0.0377 \pm 0.0063}$; the 2--30 kAU pool $\ensuremath{+0.0545 \pm 0.0090}$; their difference $\ensuremath{+0.017 \pm 0.011}$, under 2 sigma. In this range the internal accelerations are about $20$--$1000 \, a_0$, and the acceleration templates (the pipeline's declared shape and the bare law) put only $0.004$ to $0.006$ there.
+\item \textbf{Anatomy of the offset (DR4OF1).} A constant velocity scale gives $\rho_0 = \ensuremath{+0.090 \pm 0.004}$. The best single term is RUWE-linked hidden companions (about $0.07$ km\,s$^{-1}$ per axis and $0.18$ added mass on the high-RUWE half); it leaves $\ensuremath{+0.029 \pm 0.007}$, and $\ensuremath{-0.001 \pm 0.007}$ if eccentricities are thermal. Word: OFFSET PARTLY IDENTIFIED (the Newton twin failed; stated systematic about 0.009).
+\item \textbf{Eccentricities (DR4EC1).} From separation--velocity angles, the close pool keeps an offset of $\ensuremath{+0.0685 \pm 0.0075}$ and wide minus close is $\ensuremath{+0.0149 \pm 0.0127}$ (NO WORD, twin TA failed).
+\end{itemize}
+
+\section{What the excess follows}
+\begin{itemize}
+\item \textbf{Not angle on the sky (DR4CT1).} If a neighbouring image disturbed the astrometry, the excess would follow angular separation $\theta$. It does not: at the same $\theta$ the 250--500 pc sample has about twice the excess of the $<$250 pc sample in every bin (no collapse, $\chi^2 = 45.9$ for 7 bins). Across distance slices, separation beats angle by $D_{ts} = -32.0$ (second path $-31.3$; margin 9). But separation does not bring the two samples onto one curve either, and the fainter star's magnitude beats both angle and separation by $31.2$, RUWE by $9.4$. The frozen rule alone reads EXCESS FOLLOWS NEITHER; the lane's word is NO WORD (twins TS and TC failed). The extra excess of close bright-plus-faint pairs, $\ensuremath{+0.042 \pm 0.010}$, does not change when the fainter star's astrometry is clean.
+\item \textbf{Not a bright/faint frame term (DR4FR1).} The spin of the faint-star proper-motion frame against the bright-star frame across $G = 13$ is $0.0061$ mas\,yr$^{-1}$ ($2.06$ sigma), $0.004$ / $0.011$ km\,s$^{-1}$ at 150 / 375 pc, more than five times below the $0.070$ km\,s$^{-1}$ per axis that DR4OF1's companion term needs. Word UNDECIDED only because that rotation sits just over the frozen 2-sigma line; all four twins bite.
+\item \textbf{Brightness (DR4BF1).} The brightest third of pairs reads $\ensuremath{+0.033 \pm 0.040}$ / $\ensuremath{+0.049 \pm 0.043}$ over Newton: BRIGHT PAIRS AT NEWTON (twin TW2 failed on both footings).
+\item \textbf{Quality versus acceleration (DR4BT1).} At fixed acceleration the excess rises with RUWE ($z_Q = 4.56$); at fixed RUWE it rises toward low acceleration ($z_A = 2.87$). NO WORD (twin T2m failed); the rule alone gives BOTH.
+\item \textbf{Motion change (DR4PMA1).} Each star's change in proper motion from DR3 to DR4 is a companion indicator no law of gravity can mimic. The binned excess follows it: $\ensuremath{+0.066 \pm 0.022}$ ($3.02$ sigma, clearing its line by 0.02 sigma).
+\item \textbf{Measurement noise (DR4NZ1).} Each pair's real errors on Newtonian mocks give a fraction $0.061$ / $0.052$ of the excess: NOISE NEGLIGIBLE.
+\end{itemize}
+
+\section{What is left: a rise with separation}
+DR4UX1 finds the excess rising with separation in both samples combined, $\ensuremath{+0.0318 \pm 0.0077}$ (RISE PRESENT on both footings). This is the dependence a low-acceleration effect needs. Three things keep it from being read as one. (i) In uncontaminated pairs the rise is $\ensuremath{+0.017 \pm 0.021}$ (DR4CP1; NO WORD, twins TWn and TWm failed). (ii) A fixed added velocity from companions produces the same slope (DR4BT1), and the rise templates on a free baseline are NOT SEPARABLE FROM COMPANIONS (DR4SR1). (iii) One per-pair model with a boost and companions per RUWE tercile (DR4JM1) puts the boost $2.00$--$2.75$ sigma above zero, at $0.53$ / $0.44$ of the declared shape's amplitude; the shape at the full registered size is disfavoured there. Angle versus AU (ASX1): slope $\ensuremath{-0.084 \pm 0.033}$ per decade of angle and $\ensuremath{+0.147 \pm 0.039}$ per decade of AU (NO WORD on test 1, twins failed).
+
+\section{What this means}
+For anyone using Gaia DR4 wide binaries to test gravity: the raw excess is not a clean gravitational signal. Its largest part is present where every theory predicts Newton, scales with the fainter star and astrometric quality, and is largely absorbed by a hidden-companion term. A test that does not model this will find a deviation from Newton in DR4 whatever the true law is. What could remain is a rise of a few per cent with separation, at 2--4 sigma depending on the treatment, not separable from companions with DR4 alone. The registered DR5 pre-registration (doi:10.5281/zenodo.24764094) and an epoch-astrometry companion screen are the routes to separate them.
+
+\section{Limits}
+Post hoc: the data were seen before every criterion here was written. Several lanes' twins failed, so their words are withheld; their numbers are reported for the record only. Samples overlap between lanes (the $<$250 pc sample U and the 250--500 pc shell V); the lanes are not independent tests and their significances must not be combined. Statistical errors unless stated. The self-built pipeline is the author's; no external team has reproduced these numbers. A Lean 4 certificate (\texttt{DR4XA1.lean}) checks the arithmetic of every comparison stated (ratios to sigma, margins, orderings), not the physics; its mutant, every theorem negated, does not compile. Files: this note and an archive of every lane output read, with each lane's frozen criteria and result, with sha256 of every file.
+
+\medskip\noindent POST HOC, information only. No registered word changes. $\kappa = 1/2$ FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
+\end{document}
