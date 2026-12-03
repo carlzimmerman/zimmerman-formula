@@ -36,4 +36,14 @@ the DP9 hook, writing the lane's data folder. This session stopped its own anony
 queue so the two never write the same files. No credential is read, printed or stored by this lane; the query text
 is unchanged. Files from the owner's queue are used as they land (sha256 printed in the run output).
 
+## D6 (2026-12-02, about 21:50 EST, before any DR4 number): DR4 run started before the BHB cross-match landed
+
+Owner's words, relayed by the coordinating session: "or just swing it now". As frozen, the DR4 run waits for the
+BHB DR3->DR4 cross-match (`ocr1_xm.csv`, still fetching in the owner's queue). The run starts now on the DR4
+Cepheid and RR Lyrae files. The anisotropy beta that the HR route takes from the BHB stars uses the BHB file's own
+DR3 proper motions until the cross-match lands (the code path already run in the DR3 BHB rehearsal). The HB slope
+from that run is printed as PENDING, not a DR4 word. When `ocr1_xm.csv` lands, the frozen run (DR4 proper motions for
+beta) is re-run and reported beside this one; neither replaces the other. Missing DR3 RR Lyrae rehearsal: the queue
+gave up on `ocr1_rrl_dr3.csv`; the HR code path stands on the twins (D3).
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
