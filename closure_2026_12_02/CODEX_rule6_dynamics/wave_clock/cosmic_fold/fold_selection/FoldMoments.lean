@@ -75,6 +75,20 @@ theorem distinguishingMoment {a : ℝ} (ha : 0 < a) : five a (fun y => y^3) < th
   have hp : 0 < a^3 := by positivity
   linarith
 
+/-- Any deterministic reading of the three nonzero stress/current components,
+    even after adding identical sources for a folding pair, gives identical
+    answers. The two populations above require different rank labels. -/
+theorem noMomentRank (a pairEnergy pairStress pairNumber : ℝ) (rank : ℝ → ℝ → ℝ → ℕ) :
+    ¬ (rank (pairEnergy + three a (fun _ => 1)) (pairStress + three a (fun y => 1-y^2))
+             (pairNumber + three a id) = 2 ∧
+       rank (pairEnergy + five a (fun _ => 1)) (pairStress + five a (fun y => 1-y^2))
+             (pairNumber + five a id) = 3) := by
+  obtain ⟨hE,hP,hN⟩ := sources a
+  rw [hE,hP,hN]
+  rintro ⟨second,third⟩
+  omega
+
+#print axioms noMomentRank
 #print axioms quadraticMoments
 #print axioms sources
 #print axioms oddPair

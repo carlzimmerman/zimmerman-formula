@@ -15,7 +15,7 @@ def run(path):
 
 
 def main():
-    out=run(source); assert out.returncode==0 and out.stdout.count('depends on axioms:')==9
+    out=run(source); assert out.returncode==0 and out.stdout.count('depends on axioms:')==10
     assert 'sorryAx' not in out.stdout and 'sorry' not in s
     text=['lake env lean FoldMoments.lean', 'Project: fable_independent_2026/lean_2026',
           'Lean: '+subprocess.check_output(['lake','env','lean','--version'],cwd=PROJECT,text=True).strip(),
@@ -29,7 +29,7 @@ def main():
             p=Path(tmp)/'Mutated.lean';p.write_text(s.replace('end FoldMoments',stmt+'\nend FoldMoments'))
             r=run(p); assert r.returncode==1 and r.stdout.count('error:')==1 and 'unsolved goals' in r.stdout
             detail=r.stdout[r.stdout.index('error:'):].strip();text.extend(['',label+' — rejected, exit 1',stmt,detail])
-    (HERE/'lean.txt').write_text('\n'.join(text)+'\n');print('9 declarations verified, no sorryAx, 3 isolated mutations rejected')
+    (HERE/'lean.txt').write_text('\n'.join(text)+'\n');print('10 declarations verified, no sorryAx, 3 isolated mutations rejected')
 
 
 if __name__=='__main__':main()

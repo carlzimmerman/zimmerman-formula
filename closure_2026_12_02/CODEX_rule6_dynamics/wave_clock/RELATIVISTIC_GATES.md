@@ -61,7 +61,7 @@ The prerelease July modified-inertia velocity range contains the 7–30 kAU meas
 
 ## Lean scope
 
-Twelve formal files in the table below contain **72 checked implications**. The corresponding verifiers reject **34 deliberate changes** to assumptions or conclusions. Action variation, numerical integrations, source-catalogue preparation and statistical interpretation still enter through explicitly stated premises. There is no all-gates theory certificate.
+Twelve formal files in the table below contain **73 checked implications**. The corresponding verifiers reject **34 deliberate changes** to assumptions or conclusions. Action variation, numerical integrations, source-catalogue preparation and statistical interpretation still enter through explicitly stated premises. There is no all-gates theory certificate.
 
 | Checked implication | Theorems | Compiler record |
 |---|---:|---|
@@ -76,4 +76,4 @@ Twelve formal files in the table below contain **72 checked implications**. The 
 | Convex vacuum energy and matching density | 4 | [Vacuum-matching checks](../vacuum-match-lean-verification.txt) |
 | Cold and ordinary material composition and the local acceleration law | 5 | [Aperture and radial constraints](../composition-lean-verification.txt) |
 | Characteristic ray speed and principal cone margins in the Maxwell completion | 4 | [Polarization checks](../polarization-ray-lean-verification.txt) |
-| Equal gravitational sources for different fold ranks | 9 | [Local source moment checks](cosmic_fold/fold_selection/lean.txt) |
+| Equal gravitational sources for different fold ranks | 10 | [Local source moment checks](cosmic_fold/fold_selection/lean.txt) |
