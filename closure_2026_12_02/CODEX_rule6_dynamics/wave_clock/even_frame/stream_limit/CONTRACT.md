@@ -1,0 +1,2 @@
+# Coherent counterpropagating streams
+Compute the principal even action and local translation current and stresses on two prescribed crossing saturated-mass carriers on a constant local rest frame. Include the full D0 amplitude potential, the derivative interaction and Cartesian nodes, both fits, several velocities, ratios, and galactic densities. Differentiate the averaged stress under envelope gradients and project the action onto individual modes. Distinguish a tested free-stream ansatz and its weak averages from convergence of coupled solutions or delivered halo stock.
