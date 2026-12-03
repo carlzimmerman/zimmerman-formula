@@ -1,0 +1,70 @@
+==============================================================================================================
+KAV1 action-internal vacuum-energy rule for kappa 
+==============================================================================================================
+  [PASS] I1 the script contains none of the section-2 forbidden constants   (hits [])
+  [PASS] KA2 Legendre: max_P [P.A - W(K|P|)] = (a0^2/K)[u - ln(1+u)], u = |A|/a0   (K|P|* = A*a0/(A + a0); residual 0)
+  [PASS] KA2b the eliminated term equals -(J(Y) - Lambda)/(2K): printed and operative forms agree   (residual 0)
+  [PASS] KA2c 1 + J_Y = mu(u) = u/(1+u)   (1 + J_Y = sqrt(Y)/(sqrt(Y) + a0))
+
+R0 (as adopted: Lambda is a separate term). Values at the attractor (A = 0, P = 0, Pi = 0, Q = Q-bar) and Minkowski (Q = 1):
+  [PASS] KA3 the blend below q = 1/2 is f = A q^6/30, so F(0) = F'(0) = ... = F^(5)(0) = 0   (f = A_c*q**6/30; F = A_c*Pi**6*gamma/(30*b**4))
+    W(0) = 0 (W is convex with its minimum at p = 0, W'(0) = 0); gamma F(0) = 0; dust term at Q = 1: 0
+    The sector's own vacuum energy in the static vacuum: 0.  On the attractor: 0 plus the dust's stiff term (below), which
+    scales as a^-6 (w = +1): it is not a vacuum energy.  What gravitates as vacuum: the separate Lambda alone.
+    dust stiff term / rho_DE today, P9 mu_K = 1e9 / Mpc: 3.94e-27   (grows as (1+z)^6 relative to a constant rho_DE)
+    dust stiff term / rho_DE today, P0 mu_K = 0.1 / Mpc: 3.94e-07   (grows as (1+z)^6 relative to a constant rho_DE)
+
+R1 (printed J-form: the dark energy is J(0) = Lambda).
+  [PASS] R1 the khronon/static equations are unchanged by J -> J + C; only the metric equation sees C, as Lambda   (J enters the matter-side field equations only through J_Y)
+
+R2 (Lambda-free; J -> 0 at the Newtonian end, mu -> 1).  Lambda_eff = J(0) = a^2 Delta_mu,  Delta_mu = 2 Int x(1 - mu) dx.
+  [PASS] I2 kappa^2 = EINSTEIN/Delta_mu carries no G, c or rho   (kappa^2 = 8*pi/Delta)
+  [PASS] I3 scaling G -> lambda G, rho -> mu rho, c -> nu c leaves kappa invariant
+  [PASS] I5 no Friedmann identity is used (H never enters the kappa line)
+  [PASS] KA1 Kr: Delta = 4 pi^4/15 (k01's constant) to 1e-6, and x(s) is monotone (the full AQUAL branch is admissible)   (numeric 25.9757576091)
+  [PASS] KA1 Ke: Delta = 2 (k01's constant) to 1e-6   (numeric 2.0)
+  [PASS] R2 Kx: Delta_mu diverges linearly in x (Delta(X)/X -> 2)   (Delta(X)/X at X = 1e2, 1e4, 1e6: 1.90770, 1.99816, 1.99997)
+  [PASS] R2 KB: Delta_mu diverges linearly in x (Delta(X)/X -> 1)   (Delta(X)/X at X = 1e2, 1e4, 1e6: 0.98377, 0.99972, 1.00000)
+  [PASS] R2 sign: Lambda_eff = a^2 Delta_mu > 0 for every finite kernel (J falls from J(0) to 0 because J_Y = mu - 1 < 0)
+    Kr: Delta = 4*pi**4/15 = 25.975758;  kappa^2 = 30/pi**3  ->  kappa = 0.98364 (rho_DE, MISS), kappa_crit = 0.81411 (rho_crit, MISS);  pi-weight of kappa^2: -3
+    Ke: Delta = 2 = 2.000000;  kappa^2 = 4*pi  ->  kappa = 3.54491 (rho_DE, MISS), kappa_crit = 2.93393 (rho_crit, MISS);  pi-weight of kappa^2: 1
+    Kx: Delta_mu diverges -> no finite Lambda-free vacuum; under this normalisation the vacuum energy is +infinity: CLOSURE
+    KB: Delta_mu diverges -> no finite Lambda-free vacuum; under this normalisation the vacuum energy is +infinity: CLOSURE
+  [PASS] KM the R2 kappa equals sqrt(8 pi / Delta_mu) (the declared Einstein coupling); fails under the mutation   (Kr 0.983639 vs 0.983639; Ke 3.544908 vs 3.544908)
+  [PASS] I4 rename: setting the law's kappa to 0.4 leaves R2's outputs unchanged (they are not consistency relations)
+
+R3 (any self-consistency condition imposed on the attractor or the static vacuum).
+    W(p) = (1/(2*K)) p^2 + (1/(3*K*a0)) p^3 + (1/(4*K*a0**2)) p^4 + O(p^5)
+    eliminated term = (1/(2*K)) A^2 + (-1/(3*K*a0)) A^3 + (1/(4*K*a0**2)) A^4 + O(A^5)
+    blend: F(Pi) = A_c*Pi**6*gamma/(30*b**4) for Pi <= b/2  (A_c = 734183424/8922115 = 82.2880)
+  [PASS] R3 a0 first appears at third order (cubic in P or A): the background and the quadratic action about A = 0 are a0-free   (W: order 3, coefficient 1/(3*K*a0); eliminated: order 3, coefficient -1/(3*K*a0))
+  [PASS] R3 b first appears at sixth order in Pi (coefficient gamma A_c/(30 b^4)); the stiffness has no quadratic term about Pi = 0
+
+R4 (the clock scalar is the dark energy; blend scale b = X, AC2q / QX19).
+  [PASS] R4 X = (1 + w) rho / 2 for a canonical scalar   (X = rho*(w + 1)/2)
+  [PASS] R4 b = X equals rho only at w = +1 (stiff kination); for any accelerating dark energy (w < -1/3) b < rho/3   (b = rho at w = [1])
+
+Premise A in the P9 action's terms (statement, not graded).
+    The law in the action's constants: a0^2 = Lambda*c**4*kappa**2/(8*pi)  ->  at kappa = 1/2: a0^2 = Lambda*c**4/(32*pi)
+    W's energy scale a0^2/K = kappa**2*rho/(4*pi) c^2  ->  at kappa = 1/2: rho/(16*pi) c^2
+    a0 is the saturation of the khronon force K|P| (W diverges as K|P| -> a0); Lambda is the coefficient of a separate term.
+    Premise A is the hand identity between these two constants: the saturation force squared, a0^2, equals G rho_DE c^2 / 4
+    (rho_DE through Newton's G), while rho_DE enters the metric through 8 pi G. No equation of (A) relates them (R1-R3).
+    P9 vs P0: mu_K enters only the dust term (mu_K^2/2K)(Q^2 - 1) and the dispersion; neither contains a0, Lambda or b.
+    The only change is the dust's stiff term: 3.9e-27 of rho_DE today at P9 against 3.9e-07 at P0,
+    and it is w = +1, never a vacuum term.  Premise A is unchanged by P9.
+    S8 consequence: a0 is a constant of (A), so the action cannot make a0 follow an evolving rho_DE(z) under any reading.
+
+WORDS
+  R0: CLOSURE (the sector's own vacuum energy is 0; the dark energy is the separate constant Lambda)
+  R1: CLOSURE (J(0) is a free zero mode: S6 not met; no symmetry, quantisation or dynamics of the action fixes it)
+  R2 Kx (adopted): CLOSURE (Delta diverges)
+  R2 KB: CLOSURE (Delta diverges)
+  R2 Kr: MISS both footings, kappa 0.9836 / 0.8141 (duplicate of K205's K5: no new trial)
+  R2 Ke: MISS both footings, kappa 3.5449 / 2.9339 (duplicate of K205's K5: no new trial)
+  R3: CLOSURE (background and linear order about the attractor and the static vacuum see neither a0 nor b)
+  R4 b: ADOPTED IDENTIFICATION (b = X gives b = rho_DE only at w = +1)
+  R4 a0: FREE (W's scale a0 is a separate constant of the action; the clock does not set it)
+  LANE WORD: ACTION SUPPLIES NO RULE.  kappa = 1/2 FITTED.
+
+checks: 20 of 20 pass
