@@ -130,3 +130,16 @@ anonymous rate. No rule, threshold or sample definition changes.
    star's scatter, and a shuffled long-period signal (mostly linear motion over 66 months) becomes scatter far above the
    per-transit error, which raises D1 / D2. T1 is therefore expected to FAIL in the real run; it is reported as failing and,
    by the frozen text, changes no word (only P1-P4 do).
+
+## D-EA1-L02 (lead, 2026-12-03 about 12:15 UTC): the requeue waiter started early; the limit held; the fetch restarted
+
+1. The requeue waiter of D-EA1-L01 broke on any DR4CS1 driver STATUS beginning "DONE" or "STOPPED"; it was meant to wait
+   for DONE. The DR4CS1 driver stopped at stage_f by design at 07:02 UTC, so the bulk readers ran 07:05-08:14 UTC
+   (`ea1a_nss_ids.py`, `ea1a_a4_info.py`, `ea1a_samples.py controls`; one connection each, in turn; 9.78 GB read). In that
+   window DR4CS1 made no bulk transfer: its W2, DR3-neighbourhood and VET1 reads had finished by 07:01 UTC, and its W3 cones
+   began at 08:28 UTC. So the shared 8-connection limit was not exceeded. Controls built: 20,000 (P1 2,553, P2 11,248, P3
+   142, P4 6,709).
+2. The DataLink fetch stopped at 11:01 UTC after ESA returned HTTP 500 five times on batch A1 16 (420 stars delivered:
+   K0 20, A1 400). Restarted by the lead at about 12:12 UTC, same command and limits, with the driver (the first driver restart
+   read the old STOPPED state before the fetch wrote RUNNING and exited; restarted again). Still the anonymous route
+   (about 60 stars per hour); the faster routes wait for the owner.
