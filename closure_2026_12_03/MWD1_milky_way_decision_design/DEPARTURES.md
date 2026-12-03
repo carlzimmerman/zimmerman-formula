@@ -25,3 +25,30 @@ reversed only by the owner, before the data are scored.
   sigma_phi^2 / sigma_R^2 0.5; sigma_z / sigma_R 0.6.
 - **C9.** No DR3 data are fetched. The rehearsal is R1, a code-path rehearsal reproducing SB1's DR4 curve from SB1's
   own input.
+
+## D1 (2026-12-03, before any DR4 row of design B was read): gate G2 as frozen fails by construction; the velocity step is HELD for the owner
+
+The run code was rehearsed on a stand-in (SB1's Ou+24 positions and errors; `run/g2_rehearsal.out`). R1 reproduces
+`sb1_dr4.json` with difference 0, and T1-T4 pass and bite (`run/twins.out`). **G2 FAILS for all three truths**, so as
+frozen design B reads **NO VERDICT (KNOWN ANSWER)**, with the as-computed word printed after it.
+
+The failure is in the criteria, not in the data, for two reasons:
+- **The mock contradicts repair 2.** C8's mock ellipsoid has no tilt, so its true cross term is 0, while repair 2
+  subtracts the spherical-alignment value. The bias is -0.82 % at 6-10 kpc and -0.59 % at 10-15 kpc (form B truth);
+  with T = 0 it is 0.00 % and -0.03 %.
+- **The pull test cannot pass on either error.**
+  - Divided by the claimed sigma_stat, the pull sd is 0.43-0.54 inside 15 kpc. That sigma carries the bracket
+    half-ranges (cross term, wedge, HNU), which the mock does not vary.
+  - Divided by the bootstrap half-width alone, the pull sd is 1.33-1.60, above the window. The bootstrap with held
+    edges does not capture the mock's distance-error scatter.
+
+**Decision taken here (the conservative option of decision 2026-12-03c: hold until morning).** No amendment is made
+without the owner, because any fix that passes would be a gate re-tuned after a rehearsal.
+- Everything that reads no velocity runs tonight: the Zhang index, the TAP fetch, the cross-match, G1, G2 on the real
+  positions, and the twins on the real positions.
+- **`--curve` (the first step that reads a DR4 velocity) is not run until the owner chooses:**
+  - **(a) Run as frozen.** The word is NO VERDICT (KNOWN ANSWER), with the as-computed LFL1 word printed after it.
+  - **(b) A dated amendment before any velocity is read.** It would tilt the mock to spherical alignment (the
+    sample's measured k = 0.93 +- 0.09), test the pulls against the random part only, and widen or recalibrate the
+    pull window for the distance-error scatter.
+- Either way the as-frozen G2 reading is printed first, always.

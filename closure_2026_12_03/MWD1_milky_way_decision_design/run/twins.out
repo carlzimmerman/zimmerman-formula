@@ -1,0 +1,22 @@
+MWD1 design B: TWINS T1-T4 (criteria 6) on synthetic samples built on a STAND-IN (SB1's Ou+24 positions and errors)
+criteria FROZEN_CRITERIA.md sha256 44fc61c4...afaf (matches); DEPARTURES.md sha256 3ce249c8c5e168c1; mwd1_run.py sha256 2347015f5fa285dd
+kappa = 1/2 and 5.41 FITTED; footings never pooled; not theory closed. Adopts nothing. Nothing here says the data favour the framework.
+STAND-IN positions (a rehearsal: the frozen G2 / twins run on design B's real positions after the cross-match): spec_plx_dr17_kin_output_new_solar6d_all_AP.fits sha256 02c932028149e5d4; sb1_pm_dr4.csv sha256 171a0fca8a5b30cd
+  SB1's Ou+24 rows 120309, finite 120293; used: sky positions, Ou+24 spectrophotometric parallax and its error, DR4 proper-motion errors and correlation, APOGEE RV errors; the stand-in's chemistry flag is SB1's [alpha/Fe] < 0.12 (design B uses Zhang [Fe/H] >= -0.6); its velocities are NOT used; magnitudes are not used by the mock
+  design B's parallax S/N cut (C5, w / err >= 5) applied to the stand-in as well: 118993 of 120293 kept (without it, a few S/N < 1 stars dominate the Monte Carlo covariance of their bins)
+T1: the form B mock file must not read PREDICTED HALO PREFERRED; the halo mock must not read FORM B PREFERRED (LFL1 unchanged, subprocess)
+   [LFL1] formB_canonical_s1 mock (norm_frac 0.0170): canonical LEVEL (Delta +3.99); alt LEVEL (Delta +2.15) -> ok
+   [LFL1] halo_1.17e12_s0.895 mock (norm_frac 0.0166): canonical LEVEL (Delta -2.13); alt LEVEL (Delta -0.84) -> ok
+   [LFL1_MUTATE=1] formB_canonical_s1 mock (norm_frac 0.0170): canonical LEVEL (Delta +3.99); alt LEVEL (Delta +2.15) -> ok
+   [LFL1_MUTATE=1] halo_1.17e12_s0.895 mock (norm_frac 0.0166): canonical LEVEL (Delta -2.13); alt LEVEL (Delta -0.84) -> ok
+   T1 PASS; bite (LFL1_MUTATE=1 produces a forbidden word): NO (both mocks read LEVEL-type words; T1 cannot bite on these mocks)
+T2: MUTATE v_phi x 1.02 (and the MC v_phi, as SB1): every bin's V must move 2.0 +- 0.2 %: 35 bins, min 1.830 %, max 1.935 %, median 1.876 % -> PASS
+T3 [repair 1 (MWD1)]: 5-star bin at R 60.00 kpc (N 5) injected; h 9.42 -> 9.41 kpc; largest |dV| at R <= 27.5: 0.0195 km/s (<= 0.2: yes)
+T3 [frozen SB1 rule (h over every bin)]: 5-star bin at R 60.00 kpc (N 5) injected; h 9.42 -> inf kpc; largest |dV| at R <= 27.5: 2.6491 km/s (<= 0.2: NO)
+   [info] with MWD1's own binning (NMIN 20) and no forced bin, the 5 stars form no bin: last bin R 26.18 kpc, bins 35 (without injection 35)
+   T3 PASS (repair 1 holds every scored bin within 0.2 km/s and the frozen SB1 rule fails, so the twin bites)
+T4: noise-free form B canonical (s = 0.89503) on 35 bins, 1 % errors, norm_frac 0: LFL1 canonical FORM B PREFERRED (Delta +95.11); alt BOTH EXCLUDED (Delta +29.09); with LFL1_MUTATE=1 canonical PREDICTED HALO PREFERRED (Delta +95.11); alt BOTH EXCLUDED (Delta +29.09)
+   T4 (the canonical footing, whose curve was injected): FORM B PREFERRED yes; swap detected yes -> PASS
+   [T1's rule on a decisive file] the T4 form B file under LFL1_MUTATE=1 reads the word T1 forbids for a form B mock: yes, the T1 rule bites
+TWINS (REHEARSAL ON A STAND-IN): T1 PASS, T2 PASS, T3 PASS, T4 PASS -> ALL PASS
+T1 and T4 are re-run on design B's real positions (--twins) before any velocity is read; T2 and T3 need only a synthetic sample.
