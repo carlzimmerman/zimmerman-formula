@@ -1,0 +1,119 @@
+KFP1 Lean run log. CONDITIONAL DERIVATION: kappa = 1/2 follows from premise A; premise A is not derived; kappa = 1/2 stays FITTED.
+Toolchain: Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+lean-toolchain: leanprover/lean4:v4.34.0-rc2; Mathlib (lake-manifest.json) rev 85e3a25e006c35636f0e53b0e9296caca2685bc0; project folder fable_independent_2026/lean_2026 used unchanged (same as PEV1, CUB1, ISO1, STR1, ANU1, LSR1).
+
+Commands (run from fable_independent_2026/lean_2026):
+  lake env lean ../../closure_2026_12_03/KFP1_kappa_half_formula_chain/KappaHalf.lean
+  lake env lean ../../closure_2026_12_03/KFP1_kappa_half_formula_chain/KappaHalf_MUTATE.lean
+
+=== KappaHalf.lean ===
+KFP1.T6_kappa_half_from_open_premise : ∀ (κ c G ρ : ℝ),
+  0 < c →
+    0 < G →
+      0 < ρ →
+        KFP1.VacuumSourcedPerSteradian (KFP1.a0 κ c G ρ) G ρ c →
+          κ = 1 / 2 ∧
+            KFP1.xi (KFP1.a0 κ c G ρ) c (KFP1.ell c G ρ) = 1 ∧
+              KFP1.Lam G ρ c = 32 * π * KFP1.a0 κ c G ρ ^ 2 / c ^ 4 ∧ G * ρ = 4 * KFP1.a0 κ c G ρ ^ 2 / c ^ 2
+KFP1.VacuumSourcedPerSteradian : ℝ → ℝ → ℝ → ℝ → Prop
+'KFP1.S1_c_over_ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.S1_a0_over_ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.S2_kappa_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.E1_half_iff_xi_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.E2_half_iff_Lambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.E3_half_iff_Grho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.K1_newton_kinematics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.K2_factor_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.K3_hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.K3_gamma_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.K4_schwarzschild_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.C1_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.C1_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.C2_solid_angle_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.T5_per_steradian_is_ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.T5_per_steradian_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.G1_kappa_of_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.C3_full_sky' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R1_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R2_friedmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R3_de_sitter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R4_free_fall_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R4_free_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R5_jeans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R6_uniform_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R6_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R7_tidal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.Rstar_only_lambda_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.T1_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.T6_kappa_half_from_open_premise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.T6_discharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.T6_premise_iff_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+=== KappaHalf_MUTATE.lean (E2: 16 pi in place of 32 pi; must fail) ===
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_03/KFP1_kappa_half_formula_chain/KappaHalf_MUTATE.lean:92:76: error: unsolved goals
+κ c G ρ : ℝ
+hκ : 0 < κ
+hc : 0 < c
+hG : 0 < G
+hρ : 0 < ρ
+⊢ 16 = 32
+../../closure_2026_12_03/KFP1_kappa_half_formula_chain/KappaHalf_MUTATE.lean:310:60: error: Application type mismatch: The argument
+  (E2_half_iff_Lambda κ c G ρ hκ hc hG hρ).mp hk
+has type
+  Lam G ρ c = 16 * π * a0 κ c G ρ ^ 2 / c ^ 4
+but is expected to have type
+  Lam G ρ c = 32 * π * a0 κ c G ρ ^ 2 / c ^ 4
+in the application
+  And.intro ((E2_half_iff_Lambda κ c G ρ hκ hc hG hρ).mp hk)
+KFP1.T6_kappa_half_from_open_premise : ∀ (κ c G ρ : ℝ),
+  0 < c →
+    0 < G →
+      0 < ρ →
+        KFP1.VacuumSourcedPerSteradian (KFP1.a0 κ c G ρ) G ρ c →
+          κ = 1 / 2 ∧
+            KFP1.xi (KFP1.a0 κ c G ρ) c (KFP1.ell c G ρ) = 1 ∧
+              KFP1.Lam G ρ c = 32 * π * KFP1.a0 κ c G ρ ^ 2 / c ^ 4 ∧ G * ρ = 4 * KFP1.a0 κ c G ρ ^ 2 / c ^ 2
+KFP1.VacuumSourcedPerSteradian : ℝ → ℝ → ℝ → ℝ → Prop
+'KFP1.S1_c_over_ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.S1_a0_over_ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.S2_kappa_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.E1_half_iff_xi_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.E2_half_iff_Lambda' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KFP1.E3_half_iff_Grho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.K1_newton_kinematics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.K2_factor_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.K3_hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.K3_gamma_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.K4_schwarzschild_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.C1_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.C1_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.C2_solid_angle_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.T5_per_steradian_is_ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.T5_per_steradian_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.G1_kappa_of_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.C3_full_sky' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R1_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R2_friedmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R3_de_sitter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R4_free_fall_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R4_free_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R5_jeans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R6_uniform_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R6_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.R7_tidal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.Rstar_only_lambda_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.T1_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KFP1.T6_kappa_half_from_open_premise' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KFP1.T6_discharge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KFP1.T6_premise_iff_half' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
+
+Reading the axiom lists: propext, Classical.choice and Quot.sound are Lean's foundational axioms, used by all of Mathlib's real analysis. No sorryAx and no project axiom appears. The open premise VacuumSourcedPerSteradian is not an axiom: it is a hypothesis in the type of T1/T6 (printed by #check above), so a theorem holds only where the premise is supplied.
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
