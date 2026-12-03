@@ -49,7 +49,7 @@ The Oort limit rho_tot(R0, 0) is not measured (no slice below |z| = 0.2).
   shift (0.18) and the estimator shift (0.27) are each larger than that gap, so it is not a finding.
 - The D6 cells were chosen from the twins; a twin pass on them is by construction.
 - The DR3 rehearsal did not run before DR4 (D10: the ARI mirror's queue held the job for over five hours); the full
-  code path was rehearsed on a tilted mock. The DR3 run is reported when it lands and changes no DR4 number.
+  code path was rehearsed on a tilted mock. The DR3 fetch was stopped on 2026-12-03 with no row received (D11): there is no DR3 rehearsal.
 
 ## Files
 FROZEN_CRITERIA.md, ADDENDUM_A1_HEADLINE.md, DEPARTURES.md; kzd1_predict.py/.out, kzd1_predictions.json,

@@ -86,3 +86,9 @@ The DR4 fetch finished at 01:02Z (48 files, 825,409 rows, hashes in the fetch lo
 format aside) was already rehearsed end to end on a tilted mock disc of 1.05e6 stars (non-scoring; R0 cell 75.3 vs
 truth 76.25). The DR4 run goes first; the DR3 rehearsal (ARI, else ESA logged in, one job at a time) is reported when it
 lands and can change no DR4 number. Committed before the DR4 scoring run.
+
+## D11. DR3 rehearsal stopped (2026-12-03, after the DR4 result)
+The DR3 rehearsal fetch (ARI mirror) had run about 5 hours without one row; asked through the coordinating session
+whether it was still needed (owner: "we need to do all of this.." of a list asking this), it was stopped. No DR3 row
+was ever received, so this lane has **no DR3 rehearsal**; the code path was rehearsed only on the tilted mock (D10).
+It could not have changed any DR4 number.
