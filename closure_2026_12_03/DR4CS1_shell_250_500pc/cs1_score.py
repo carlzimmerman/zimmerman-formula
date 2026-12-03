@@ -20,6 +20,12 @@ Footings are never pooled.  kappa = 1/2 FITTED; adopts nothing.  No line here sa
   python3 -B cs1_score.py --catalog NONVEL.csv --sealed SEALED.csv --predictions PRED.json --rungs RUNGS.json --twins TWINS.json
          --s8-inputs S8.json [--gpos GPOS.json] [--pins PINS.json] [--state-dir DIR] [--out-json OUT.json]
          [--second-run-after-crash]
+  ... or, in place of --rungs, --ladder-inputs LADDER.json (post_build lane, DEPARTURES D-CS1-PB01): the ladder rungs are FITTED
+  inside this one run, after the single unsealing: the NSS-off rung (k = 0) and the K = 50 seed builds (base_k, rung_k), each an
+  open + sealed file pair, all pinned; per sample (R, C1, C2 by the in_C1 / in_C2 columns) the frozen pipeline CLI at seed 20261216
+  on every base_k / rung_k (DP7's fit path 'pipeline'), Delta_bar = mean_k (rung_k - base_k) in DP7's layout, then
+  dp3_sigma_sys.py's own CLI (--base, --nss-off, --nss-off-seed-mean) for V1, V2 and the seed-mean NSS-off entry; the r_b NSS-off
+  entry is the same seed mean of DP8's weighted r_b (bins with < 20 pairs left out, D-CS1-20).
 """
 import sys
 sys.dont_write_bytecode = True
@@ -256,6 +262,160 @@ def arrays(rows):
     return s, H.G * Mt * H.MSUN / sm ** 2, vp / np.sqrt(H.G * Mt * H.MSUN / sm)
 
 
+LADDER_K = 50                     # criteria section 2: NSS-off seed mean K = 50 (DP7 on 12-02)
+SEED_FIT = 20261216               # DP7's fit path 'pipeline': the frozen CLI at its registered seed (seed_sweep.fit_via_pipeline_cli argv)
+DP3 = "dr4_push_2026_11_05/DP3_release_day/dp3_sigma_sys.py"
+
+
+def unseal_pair_file(open_path, sealed_path, what):
+    """join one sealed velocity file to its open file by (source_id1, source_id2), one to one (inside the single scoring run)."""
+    rows = read_csv(open_path)
+    sealed = read_csv(sealed_path)
+    vmap = {(r["source_id1"], r["source_id2"]): r["v_perp_kms"] for r in sealed}
+    if len(vmap) != len(sealed) or len(sealed) != len(rows):
+        raise Stop(6, f"ladder file {what}: {len(sealed)} sealed rows, {len(vmap)} keys, {len(rows)} open rows")
+    for r in rows:
+        k = (r["source_id1"], r["source_id2"])
+        if k not in vmap:
+            raise Stop(6, f"ladder file {what}: pair {k} has no sealed velocity")
+        r["v_perp_kms"] = vmap[k]
+    return rows
+
+
+def in_sample(r, sn):
+    if sn == "R":
+        return True
+    v = r.get("in_" + sn)
+    return v is not None and v not in ("", "nan") and float(v) > 0.5
+
+
+def run_jobs(jobs, nproc):
+    """jobs: list of (key, argv, log_path); at most nproc subprocesses at once (cwd ROOT, OMP_NUM_THREADS 1).  Returns
+    {key: (returncode, wall_s)}."""
+    pending, running, done = list(jobs), {}, {}
+    env = dict(os.environ, OMP_NUM_THREADS="1")
+    while pending or running:
+        while pending and len(running) < max(1, nproc):
+            key, argv, lp = pending.pop(0)
+            running[key] = (subprocess.Popen(argv, cwd=ROOT, stdout=open(lp, "w"), stderr=subprocess.STDOUT, env=env), time.time())
+        time.sleep(0.5)
+        for key in list(running):
+            pr, t0_ = running[key]
+            if pr.poll() is not None:
+                done[key] = (pr.returncode, time.time() - t0_)
+                del running[key]
+    return done
+
+
+def ladder_fit(LD, samples, tmp, P):
+    """DEPARTURES D-CS1-PB01: every ladder rung fitted after the single unsealing, in this run.  Returns the rungs dict in
+    load_rungs()'s layout ({sample: {canonical: {V1, V2, NSS}, alt: {...}, rb: {NSS}}}) and the details."""
+    t0 = time.time()
+    K_exp = int(LD["K_expected"])
+    nproc = int(LD.get("nproc", 3))
+    det = {"K_expected": K_exp, "dry_run_mock": bool(LD.get("dry_run_mock")), "samples": {}}
+    rung0 = unseal_pair_file(LD["nss_off"]["open"], LD["nss_off"]["sealed"], "NSS-off rung k = 0") if LD.get("nss_off") else None
+    seeds = []
+    for e in sorted(LD.get("seeds", []), key=lambda x: int(x["k"])):
+        seeds.append(dict(k=int(e["k"]), base=unseal_pair_file(e["base_open"], e["base_sealed"], f"base k = {e['k']}"),
+                          rung=unseal_pair_file(e["rung_open"], e["rung_sealed"], f"NSS-off rung k = {e['k']}")))
+    ks = [s["k"] for s in seeds]
+    complete = ks == list(range(1, K_exp + 1))
+    P(f"  [ladder] unsealed in this run: NSS-off rung k = 0 ({len(rung0) if rung0 is not None else 'ABSENT'} pairs), {len(seeds)} seed builds "
+      f"(k = {min(ks) if ks else '-'}..{max(ks) if ks else '-'}; expected 1..{K_exp}: {'complete' if complete else 'INCOMPLETE'})"
+      + ("  [DRY RUN ON MOCK DATA: K below the registered 50]" if LD.get("dry_run_mock") and K_exp != LADDER_K else ""))
+    ldir = os.path.join(tmp, "ladder"); os.makedirs(ldir, exist_ok=True)
+    jobs, have_col = [], {}
+    for sn in samples:
+        col = "in_" + sn
+        have_col[sn] = sn == "R" or (all(col in s["base"][0] and col in s["rung"][0] for s in seeds if s["base"] and s["rung"])
+                                     and (rung0 is None or (rung0 and col in rung0[0])))
+        if not have_col[sn]:
+            continue
+        for s in seeds:
+            for kind in ("base", "rung"):
+                rows = [r for r in s[kind] if in_sample(r, sn) and (kind == "base" or float(r["sep_kAU"]) < 30.0)]
+                cp = os.path.join(ldir, f"{sn}_{kind}_k{s['k']:02d}.csv"); write_sample(rows, cp)
+                jobs.append(((sn, s["k"], kind), [sys.executable, "-B", "prep_2026/gaia_dr4_prep/wide_binary_pipeline.py", "--catalog", cp,
+                                                  "--seed", str(SEED_FIT)], cp[:-4] + "_pipeline.log"))
+    P(f"  [ladder] {len(jobs)} frozen-pipeline fits (DP7 fit path 'pipeline', seed {SEED_FIT}) on {nproc} processes ...")
+    t1 = time.time()
+    res = run_jobs(jobs, nproc)
+    fits = {}
+    for (key, argv, lp) in jobs:
+        rc, w = res[key]
+        f = parse_cli(lp) if rc in (0, 1) else {}
+        fits[key] = dict(fit=f if set(f) == set(FOOTS) else None, exit=rc, wall_s=w, self_test_passed=(rc == 0))
+    walls = [v["wall_s"] for v in fits.values()]
+    P(f"  [ladder] fits done ({time.time() - t1:.0f} s; per fit median {np.median(walls) if walls else float('nan'):.0f} s); "
+      f"failed: {[k for k, v in fits.items() if v['fit'] is None]}")
+    RG, djobs = {}, []
+    for sn in samples:
+        d = {"have_columns": have_col[sn]}
+        RG[sn] = {f: {} for f in FOOTS}; RG[sn]["rb"] = {}
+        if not have_col[sn]:
+            P(f"  [ladder {sn}] the ladder files carry no in_{sn} column: V1 / V2 from the catalogue only, NSS-off rung NOT BUILT for {sn}")
+        # seed mean (DP7 layout) for gamma; the same seed mean for r_b
+        sm = {"K": K_exp, "fit_path": "pipeline", "fit_seed": SEED_FIT, "complete": False, "sample": sn}
+        ok_k = [s["k"] for s in seeds if have_col[sn] and fits.get((sn, s["k"], "base"), {}).get("fit") and fits.get((sn, s["k"], "rung"), {}).get("fit")]
+        sm["complete"] = bool(have_col[sn] and complete and ok_k == list(range(1, K_exp + 1)))
+        for f in FOOTS:
+            dl = {k: fits[(sn, k, "rung")]["fit"][f]["gamma"] - fits[(sn, k, "base")]["fit"][f]["gamma"] for k in ok_k}
+            v = np.array(list(dl.values()), float)
+            sm[f] = dict(K_done=len(v), delta_bar=float(v.mean()) if len(v) else None, sd=float(v.std(ddof=1)) if len(v) > 1 else None,
+                         se=float(v.std(ddof=1) / math.sqrt(len(v))) if len(v) > 1 else None, deltas=dl)
+        rbd = {}
+        for s in seeds:
+            if not have_col[sn]:
+                break
+            b_ = [r for r in s["base"] if in_sample(r, sn)]
+            u_ = [r for r in s["rung"] if in_sample(r, sn) and float(r["sep_kAU"]) < 30.0]
+            if len(b_) and len(u_):
+                sb_, _, vb_ = arrays(b_); su_, _, vu_ = arrays(u_)
+                rbd[s["k"]] = H.rb_stat(su_, vu_, nmin=20)["wmean"] - H.rb_stat(sb_, vb_, nmin=20)["wmean"]
+        rv = np.array(list(rbd.values()), float)
+        sm["rb"] = dict(K_done=len(rv), delta_bar=float(rv.mean()) if len(rv) else None, sd=float(rv.std(ddof=1)) if len(rv) > 1 else None, deltas=rbd)
+        smp = os.path.join(ldir, f"dp7_seed_mean_{sn}.json"); json.dump(sm, open(smp, "w"), indent=1, default=float)
+        d["seed_mean"] = sm
+        # dp3_sigma_sys.py's own CLI: V1, V2 post-filters of the sample, the NSS-off rung (k = 0) and the seed-mean entry
+        bcsv = os.path.join(ldir, f"{sn}_V0.csv"); write_sample(samples[sn], bcsv)
+        argv = [sys.executable, "-B", DP3, "--base", bcsv, "--out-json", os.path.join(ldir, f"dp3_{sn}.json"), "--tag", f"DR4CS1 S8 {sn}"]
+        if rung0 is not None and have_col[sn]:
+            rcsv = os.path.join(ldir, f"{sn}_nss_off_k00.csv"); write_sample([r for r in rung0 if in_sample(r, sn)], rcsv)
+            argv += ["--nss-off", rcsv]
+            if sm["complete"]:
+                argv += ["--nss-off-seed-mean", smp]
+        djobs.append((sn, argv, os.path.join(ldir, f"dp3_{sn}.log")))
+        det["samples"][sn] = d
+    t2 = time.time()
+    dres = run_jobs(djobs, nproc)
+    for sn, argv, lp in djobs:
+        rc, w = dres[sn]
+        d = det["samples"][sn]
+        jp = os.path.join(ldir, f"dp3_{sn}.json")
+        if rc != 0 or not os.path.exists(jp):
+            raise Stop(6, f"dp3_sigma_sys.py failed on {sn} (exit {rc}): {open(lp).read()[-400:]}")
+        J = json.load(open(jp))
+        sm = d["seed_mean"]
+        for f in FOOTS:
+            sh = J[f]["shifts"]
+            RG[sn][f] = {"V1": sh.get("V1 ladder: R_chance < 0.001"), "V2": sh.get("V2 ladder: sep 3-20 kAU"),
+                         "NSS": J[f].get("delta_bar") if "seed_mean_entry" in J[f] else None}
+        RG[sn]["rb"] = {"NSS": sm["rb"]["delta_bar"] if sm["complete"] else None}
+        d["dp3"] = {f: {k: J[f].get(k) for k in ("b", "shifts", "base_gamma", "base_sigma_fit", "seed_mean_entry", "delta_bar", "delta_bar_se",
+                                                   "single_seed_nss_off_shift", "b_single_seed")} for f in FOOTS}
+        d["dp3"]["fits"] = J.get("fits"); d["dp3_wall_s"] = w
+        P(f"  [ladder {sn}] dp3_sigma_sys.py: " + "; ".join(
+            f"{f} V1 {RG[sn][f]['V1']:+.4f}, V2 {RG[sn][f]['V2']:+.4f}, NSS-off seed mean "
+            + (f"{RG[sn][f]['NSS']:+.4f} (K {sm[f]['K_done']}, SE {sm[f]['se'] or float('nan'):.4f}; single seed "
+               f"{J[f].get('single_seed_nss_off_shift') if J[f].get('single_seed_nss_off_shift') is not None else float('nan'):+.4f})"
+               if RG[sn][f]["NSS"] is not None else f"NOT BUILT (K done {sm[f]['K_done']} of {K_exp})") for f in FOOTS)
+          + f"; r_b NSS-off seed mean " + (f"{RG[sn]['rb']['NSS']:+.5f} (K {sm['rb']['K_done']})" if RG[sn]["rb"]["NSS"] is not None else "NOT BUILT"))
+    det["wall_s"] = dict(total=time.time() - t0, fits=t2 - t1, dp3=time.time() - t2, n_fits=len(jobs), per_fit_median=float(np.median(walls)) if walls else None)
+    det["fits"] = {f"{k[0]}|k{k[1]:02d}|{k[2]}": v for k, v in fits.items()}
+    return RG, det
+
+
 def load_rungs(path):
     """rung shifts: {"R": {"canonical": {"V1": s, "V2": s, "NSS": s}, "alt": {...}, "rb": {...}}, "C1": ..., "C2": ...};
     a dp3_sigma_sys.py output (with the DP7 seed-mean entry) is accepted for the R sample."""
@@ -275,7 +435,9 @@ def load_rungs(path):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--catalog", required=True); ap.add_argument("--sealed", required=True); ap.add_argument("--predictions", required=True)
-    ap.add_argument("--rungs", required=True); ap.add_argument("--twins", required=True); ap.add_argument("--s8-inputs", required=True)
+    ap.add_argument("--rungs", default=None); ap.add_argument("--twins", required=True); ap.add_argument("--s8-inputs", required=True)
+    ap.add_argument("--ladder-inputs", default=None, help="in place of --rungs (D-CS1-PB01): the NSS-off rung and seed builds (open + sealed "
+                    "file pairs, all pinned); the rungs are fitted inside this run after the single unsealing")
     ap.add_argument("--gpos", default=None); ap.add_argument("--pins", default=None)
     ap.add_argument("--h4", default=None, help="the companion-template lane's JSON (cs1_h4.json layout) as PATH:LABEL, LABEL the key under "
                     "'H4' holding the shell catalogue's rows; its 'validation' word must read PASS; otherwise H4 = 0 (criteria section 3)")
@@ -283,6 +445,8 @@ def main(argv=None):
     ap.add_argument("--second-run-after-crash", action="store_true")
     ap.add_argument("--tag", default="")
     a = ap.parse_args(argv)
+    if (a.rungs is None) == (a.ladder_inputs is None):
+        ap.error("give exactly one of --rungs and --ladder-inputs")
     lines = []
     P = lambda s_="": (print(s_, flush=True), lines.append(s_))
     RES = {"tag": a.tag, "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
@@ -313,9 +477,17 @@ def _score(a, P, RES):
     pinned = {os.path.realpath(k if os.path.isabs(k) else os.path.join(ROOT, k)) for k in extra}
     need = [("sealed velocity file", a.sealed), ("predictions", a.predictions), ("twins file", a.twins)] + ([("H4 file", a.h4.partition(":")[0])] if a.h4 else [])
     unpinned = [nm for nm, pth in need if os.path.realpath(pth) not in pinned]
+    LD = None
+    if a.ladder_inputs:
+        LD = json.load(open(a.ladder_inputs))
+        lf = ([("NSS-off rung open", LD["nss_off"]["open"]), ("NSS-off rung sealed", LD["nss_off"]["sealed"])] if LD.get("nss_off") else []) + \
+             [(f"seed k = {e['k']} {nm}", e[nm]) for e in LD.get("seeds", []) for nm in ("base_open", "base_sealed", "rung_open", "rung_sealed")]
+        unpinned += [nm for nm, pth in lf if os.path.realpath(pth) not in pinned]
+        if int(LD.get("K_expected", -1)) != LADDER_K and not LD.get("dry_run_mock"):
+            raise Stop(3, f"ladder inputs: K_expected {LD.get('K_expected')} is not the registered {LADDER_K} (allowed only on mock data); nothing unsealed")
     if unpinned:
         raise Stop(3, f"G-hash FAILED: not pinned in --pins: {unpinned} (each must carry its committed sha256); nothing unsealed, no word")
-    P("  [G-hash] PASS (sealed file, predictions and twins file pinned)")
+    P("  [G-hash] PASS (sealed file, predictions and twins file pinned" + (", every ladder file pinned" if LD else "") + ")")
     # ------------------------------------------------ 2. velocity-free checks
     PR = json.load(open(a.predictions))
     D = PR["derived"]
@@ -358,7 +530,7 @@ def _score(a, P, RES):
     P(f"  [cut 13] pairs without cones dropped: {S8.get('cut13_missing_n', 0)} ({100 * c13:.2f} % of R)")
     if c13 > 0.05:
         caps.append("cut 13 incomplete")
-    RG = load_rungs(a.rungs)
+    RG = load_rungs(a.rungs) if a.rungs else None
     # ------------------------------------------------ 3. run-once guard
     os.makedirs(a.state_dir, exist_ok=True)
     marker = os.path.join(a.state_dir, "cs1_score_UNSEALED.json")
@@ -419,6 +591,8 @@ def _score(a, P, RES):
           f"weighted r_b {X[sn]['rb']['wmean']:+.4f} +- {X[sn]['rb']['werr']:.4f}; pipeline self-test exit {rc}")
         P(f"        r_b bins " + " ".join(f"{v:+.4f}+-{e:.4f}" for v, e in zip(X[sn]["rb"]["rb"], X[sn]["rb"]["sig"])))
     RES["x"] = X; RES["not_built"] = notbuilt
+    if LD is not None:                                  # D-CS1-PB01: the ladder rungs fitted here, after the single unsealing
+        RG, RES["ladder"] = ladder_fit(LD, samples, tmp, P)
     # ------------------------------------------------ sigma_sys per sample and footing
     s_all, gN_all, vt_all = arrays(cat)
     SYS = {}
