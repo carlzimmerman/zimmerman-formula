@@ -40,3 +40,33 @@ kept); the drop to about 1 in the public analysis is not reproduced by this cut 
   comparable without his method.
 - Not covered: gbms_multiples, vari_eclipsing_binary, isolation, his RV and CMD cuts; the IPD cut (A2) waits for its
   fetch.
+
+## A2: the IPD cut (amendment 62d51d61f0; departures D3-D5; data from the ARI mirror)
+
+| row | what | pairs kept | canonical | alt | VET1 word |
+|---|---|---|---|---|---|
+| I1 | ipd_frac_multi_peak >= 15 % (reading a) | 7,416 (0 removed) | | | already stricter in the registered catalogue |
+| I2 | ipd_gof_harmonic_amplitude < 0.15, both stars (his reading) | 4,290 (3,126 removed, 42 %) | 1.0775 +- 0.0575 (shift -1.26) | 1.1025 +- 0.0562 (-1.13) | No contamination signal from this veto |
+| I3 | I2 + RUWE < 1.15 | 4,258 | 1.0825 +- 0.0575 (-1.16) | 1.1000 +- 0.0575 (-1.18) | No contamination signal from this veto |
+| I4 | I3 + V1 union of 19 tables (his stack as far as we can copy it) | 4,136 | 1.0850 +- 0.0600 (-1.11) | 1.1150 +- 0.0575 (-0.87) | No contamination signal from this veto |
+| I5 | the 3,126 pairs I2 removes, alone | 3,126 | 1.2125 +- 0.0762 | 1.2325 +- 0.0775 | (information) |
+
+I6, random 4,136 of 7,416 pairs (I4's kept N), 5 draws: canonical 1.11 to 1.27, alt 1.14 to 1.27.
+
+**A1 section 4 sentence, as frozen (applied to I2 and I4; word "No contamination signal"):** On our 7,416 DR4 pairs,
+the IPD cut does not move gamma-hat by 2 sigma_fit (canonical 1.1375 to 1.0775, alt 1.1575 to 1.1025; 4,290 kept);
+the drop to about 1 in the public analysis is not reproduced by this cut alone here. His stack as far as we can copy
+it gives 1.0850 / 1.1150 (4,136 kept). gbms_multiples, vari_eclipsing_binary, isolation and his RV and CMD cuts are
+not included.
+
+**Plain notes (information, not words):**
+- This is the cut that does the work. It removes 42 % of the pairs, against about 3 % for the tables and for RUWE <
+  1.15, and moves gamma-hat down by about 0.06 on both footings. That is just under the frozen 2 sigma_fit line.
+- The pairs it removes read high (1.21 / 1.23). The pairs it keeps read lower than every random subset of the same
+  size on canonical (1.085 against 1.11-1.27), and lower than every alt draw (1.115 against 1.14-1.27). So the drop is
+  the selection, not the smaller sample.
+- What the cut selects is not settled here. A high ipd_gof_harmonic_amplitude flags a source whose image is not a
+  clean single point: often a close companion or a blend, which is contamination. It also depends on brightness and
+  scan pattern, which this variant cannot separate.
+- Kept pairs still sit about 1.3-2 sigma_fit above Newton (statistical error only). The public 0.99 is not reached
+  with the cuts we can copy.
