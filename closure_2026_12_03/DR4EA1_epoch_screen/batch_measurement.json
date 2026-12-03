@@ -1,0 +1,17 @@
+{
+ "note": "DR4EA1 phase A step 1, DataLink EPOCH_ASTROMETRY (DATAMODEL_GAIA) batch measurement, 2026-12-03 03:37-04:05 UTC, anonymous, generic client name, one or two connections. Catalogue component ids in sorted order (id columns only). Payloads in the gitignored data directory under probe/.",
+ "anonymous_quota": "ESA Gaia archive user quotas page: maximum number of sources per DataLink query 50 (anonymous), 5,000 (registered); anonymous active-query limit applies to the whole anonymous pool",
+ "requests": [
+  {"n_ids": 1, "client": "curl GET", "fmt": "ecsv", "http": 200, "bytes": 186782, "rows": 92, "wall_s": 74.2, "note": "the lead's probe star, repeated"},
+  {"n_ids": 10, "client": "python requests GET", "fmt": "ecsv", "http": null, "wall_s": 11.2, "error": "connection reset by peer"},
+  {"n_ids": 10, "client": "curl GET", "fmt": "ecsv", "http": 200, "bytes": 1505146, "rows": 794, "distinct_ids": 10, "wall_s": 367.6, "first_byte_s": 159},
+  {"n_ids": 10, "client": "python requests POST", "fmt": "csv", "http": 200, "bytes": 1564393, "rows": 780, "wall_s": 404.3, "note": "run in parallel with the FITS request"},
+  {"n_ids": 10, "client": "python requests POST", "fmt": "fits", "http": null, "wall_s": 302.1, "error": "connection reset by peer (no byte sent before the reset; FITS is not streamed)"},
+  {"n_ids": 100, "client": "curl POST", "fmt": "ecsv", "http": null, "wall_s": 11.0, "error": "connection reset by peer"},
+  {"n_ids": 100, "client": "curl POST", "fmt": "ecsv", "http": null, "wall_s": 200.0, "error": "client time-out at 200 s, 0 bytes (aborted by the lane)"},
+  {"n_ids": 50, "client": "curl POST", "fmt": "ecsv", "http": null, "wall_s": 200.0, "error": "client time-out at 200 s, 0 bytes (aborted by the lane)"},
+  {"n_ids": 1000, "client": null, "note": "not sent: 20 times the anonymous quota of 50 sources per request"}
+ ],
+ "reading": "time is linear in the number of stars: about 40 s per request plus about 33 s per star (10 ids, 368 s; 1 id, 74 s); bytes about 150 kB per star of ECSV (gzip about 0.38 of that). Format does not change the time (CSV 404 s for 10 in parallel with another request). Batching cannot beat about 33 s per star per connection.",
+ "choice": "batch 25 ids (inside the anonymous quota of 50; request overhead about 5 %), 2 connections"
+}
