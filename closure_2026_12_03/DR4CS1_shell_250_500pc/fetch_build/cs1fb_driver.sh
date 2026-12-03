@@ -75,6 +75,12 @@ if ! done_ dr3; then
   say "dr3: $(grep -E 'n_dr3_ids|components_with|dr3_ids_csv\"' $DRV/dr3.out | tr -d ' \n')"
   echo "DR3 ID LIST WRITTEN" > $DRV/STATUS_DR3
 fi
+# VET1 columns (Q4 of clean set C2) for the same components: spurious_signal and all_source_rvs by source_id, projected first
+if ! done_ vet1; then
+  CAPV=$($PY -c "print(min(60.0, 300.0 - $(total_gb) - 25.0))")
+  if $PY $F/cs1fb_ids.py vet1 --workers 4 --cap-gb $CAPV > $DRV/vet1.out 2>&1; then mark vet1; say "vet1: $(grep -E 'csv_rows|\"bytes\"' $DRV/vet1.out | tr -d ' \n')"
+  else say "vet1 NOT READ (C2 NOT BUILT by the frozen rule unless resolved): $(tail -2 $DRV/vet1.out | tr '\n' ' ')"; mark vet1; fi
+fi
 
 # 4. stage E (30 realisations, one file each), stage F (needed pairs, chunked chance density; re-worded gate passed)
 run stage_e $PY $F/cs1fb_stage_e.py --ext $SEXT --out $L/stage_E --nproc 4

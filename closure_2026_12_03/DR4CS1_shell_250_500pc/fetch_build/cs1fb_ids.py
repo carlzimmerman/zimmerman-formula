@@ -235,6 +235,129 @@ def cmd_dr3(a):
     return 0
 
 
+VET1_SRC = (("gaiadr4.spurious_signal", ("SpuriousSignal", "Main_source/SpuriousSignal"), ["astro_scanangle_sig35", "astro_n_obs"]),
+            ("gaiadr4.all_source_rvs", ("All-source/AllSourceRvs",), ["rv_nb_transits", "rv_renormalised_gof", "rv_chisq_pvalue"]))
+VET1_COLS = ["gaiadr4.all_source_rvs.rv_nb_transits", "gaiadr4.all_source_rvs.rv_renormalised_gof", "gaiadr4.all_source_rvs.rv_chisq_pvalue",
+             "gaiadr4.spurious_signal.astro_scanangle_sig35", "gaiadr4.spurious_signal.astro_n_obs"]
+
+
+def cmd_vet1(a):
+    """VET1's DR4 columns (closure_2026_12_01/VET1_dr4_information_vetoes/vet1_spec_dr4.json: V1 reading R1 from
+    gaiadr4.spurious_signal, V2's three columns from gaiadr4.all_source_rvs) for the components after cut 6, from ESA's bulk
+    files: footers first (source_id statistics per row group), the projected bytes printed and checked against the cap
+    before any data page, then two stages (source_id of the chosen row groups; the other columns only where a component
+    is found). At most one row per source_id per table, as vet1_fetch.py requires (else stop). Output in the layout of
+    ../_external_data/vet1/dr4/vet1_columns_dr4.csv (empty field = NULL or no row)."""
+    sys.path.insert(0, str(HERE))
+    import requests
+    import w2s_nss_ids as W
+    R = W.R
+    ids = np.unique(np.load(IDS / "cs1_components_after_cut6.npy"))
+    d = DATA / "vet1"; d.mkdir(parents=True, exist_ok=True)
+    counter = R.ByteCounter(start=0, cap=int(a.cap_gb * 1e9))
+    rec = dict(n_ids=int(len(ids)), cap_bytes=counter.cap, tables={})
+    plans = []
+    for table, folders, cols in VET1_SRC:
+        folder = None
+        for fo in folders:
+            r = requests.get(W.BASE + fo + "/_data_file_sizes.txt", headers={"User-Agent": W.UA}, timeout=120)
+            counter.add(len(r.content))
+            if r.status_code == 200:
+                folder = fo
+                (d / f"{table.split('.')[1]}_data_file_sizes.txt").write_bytes(r.content)
+                break
+        if folder is None:
+            rec["tables"][table] = dict(found=False, tried=list(folders))
+            continue
+        files = [(l.split("\t")[0], int(l.split("\t")[1])) for l in r.text.splitlines() if l.strip()]
+
+        def foot(x, folder=folder, cols=cols):
+            rel_, size = x
+            src = W.RangeSource(W.BASE + folder + "/" + rel_[2:], size, counter)
+            rp = R.RemoteParquet(src)
+            miss = [c for c in ["source_id"] + cols if c not in rp.names]
+            if miss:
+                raise SystemExit(f"B4 STOP {table} {rel_}: absent {miss}")
+            st = rp.rg_stats("source_id")
+            sel = []
+            for g, s in enumerate(st):
+                if s["min"] is None:
+                    sel.append(g); continue
+                i = np.searchsorted(ids, s["min"])
+                if i < len(ids) and ids[i] <= s["max"]:
+                    sel.append(g)
+            b1 = sum(rp.md.row_group(g).column(rp.names.index("source_id")).total_compressed_size for g in sel)
+            b2 = sum(rp.md.row_group(g).column(rp.names.index(c)).total_compressed_size for g in sel for c in cols)
+            return rel_, sel, b1, b2, rp, {c: str(rp.schema.field(c).type) for c in cols}
+        with ThreadPoolExecutor(max_workers=a.workers) as ex:
+            res = list(ex.map(foot, files))
+        b1 = sum(x[2] for x in res); b2 = sum(x[3] for x in res)
+        types = sorted({json.dumps(x[5], sort_keys=True) for x in res})
+        rec["tables"][table] = dict(found=True, folder=folder, files=len(files), files_selected=sum(1 for x in res if x[1]),
+                                    projected_stage1_bytes=int(b1), projected_stage2_upper_bytes=int(b2), types=[json.loads(x) for x in types])
+        plans.append((table, cols, [x for x in res if x[1]]))
+        print(f"{table}: {folder}, {len(files)} files, {rec['tables'][table]['files_selected']} with candidate row groups; projected "
+              f"{b1 / 1e9:.2f} GB (ids) + at most {b2 / 1e9:.2f} GB (columns); footers so far {counter.n / 1e9:.2f} GB", flush=True)
+    proj = counter.n + sum(t_["projected_stage1_bytes"] + t_["projected_stage2_upper_bytes"] for t_ in rec["tables"].values() if t_.get("found"))
+    rec["projected_total_bytes"] = int(proj)
+    if a.project_only or proj > counter.cap or any(not t_.get("found") for t_ in rec["tables"].values()):
+        rec["read"] = False
+        rec["why_not"] = ("projection only" if a.project_only else ("a table was not found" if any(not t_.get("found") for t_ in rec["tables"].values())
+                                                                     else "the projection exceeds the cap"))
+        (HERE / "shell_vet1.json").write_text(json.dumps(rec, indent=1) + "\n")
+        print("NOT READ:", rec["why_not"])
+        return 0 if a.project_only else 3
+    got = {}
+    for table, cols, items in plans:
+        def rd(item, cols=cols):
+            rel_, sel, _, _, rp, _ = item
+            out = []
+            for g in sel:
+                t1, _ = rp.read_columns(g, ["source_id"])
+                sid = t1.column("source_id").to_numpy(zero_copy_only=False)
+                m = np.isin(sid, ids)
+                if not m.any():
+                    continue
+                t2, _ = rp.read_columns(g, cols)
+                idx = np.flatnonzero(m)
+                row = {"source_id": sid[idx]}
+                for c in cols:
+                    col = t2.column(c).combine_chunks()
+                    row[c] = [None if v is None else v for v in col.take(idx).to_pylist()]
+                out.append(row)
+            return out
+        parts = []
+        with ThreadPoolExecutor(max_workers=a.workers) as ex:
+            for o in ex.map(rd, items):
+                parts.extend(o)
+        sid = np.concatenate([p_["source_id"] for p_ in parts]) if parts else np.zeros(0, np.int64)
+        u, c_ = np.unique(sid, return_counts=True)
+        if (c_ > 1).any():
+            raise SystemExit(f"STOP: duplicate rows per source_id in {table} ({int((c_ > 1).sum())} stars)")
+        vals = {}
+        for p_ in parts:
+            for i, s in enumerate(p_["source_id"].tolist()):
+                vals[s] = {f"{table}.{c}": p_[c][i] for c in cols}
+        got[table] = vals
+        rec["tables"][table]["rows_found"] = int(len(vals))
+    p = IDS / "cs1_vet1_columns.csv"
+    with open(p, "w") as f:
+        f.write("source_id," + ",".join(VET1_COLS) + "\n")
+        for s in ids.tolist():
+            r = {}
+            for table in got:
+                r.update(got[table].get(s, {}))
+            f.write(str(s) + "," + ",".join("" if r.get(c) is None else repr(r[c]) if isinstance(r[c], float) else str(r[c]) for c in VET1_COLS) + "\n")
+    tl = DATA / "transfer_ledger.json"
+    led = json.loads(tl.read_text()) if tl.exists() else {}
+    led["vet1"] = int(counter.n); tl.write_text(json.dumps(led, indent=1) + "\n")
+    rec.update(read=True, bytes=int(counter.n), csv=str(p.relative_to(REPO)), csv_sha256=sha_file(p), csv_rows=int(len(ids)),
+               note="one row per component after cut 6; an empty field is NULL or no row in that table (VET1: never a veto)")
+    (HERE / "shell_vet1.json").write_text(json.dumps(rec, indent=1) + "\n")
+    print(json.dumps({k: v for k, v in rec.items() if k != "tables"}, indent=1))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -242,8 +365,10 @@ def main():
     sp.add_parser("ids")
     d = sp.add_parser("dr3"); d.add_argument("--project-only", action="store_true"); d.add_argument("--workers", type=int, default=2)
     d.add_argument("--cap-gb", type=float, default=30.0)
+    v = sp.add_parser("vet1"); v.add_argument("--project-only", action="store_true"); v.add_argument("--workers", type=int, default=4)
+    v.add_argument("--cap-gb", type=float, default=40.0)
     a = ap.parse_args()
-    return {"transport": cmd_transport, "ids": cmd_ids, "dr3": cmd_dr3}[a.cmd](a)
+    return {"transport": cmd_transport, "ids": cmd_ids, "dr3": cmd_dr3, "vet1": cmd_vet1}[a.cmd](a)
 
 
 if __name__ == "__main__":
