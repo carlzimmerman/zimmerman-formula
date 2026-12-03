@@ -1,0 +1,255 @@
+KVR1 kvr1_rules.py
+kappa = 1/2 FITTED. Footings never pooled. Each rule: rho_R = A c^2/(G L^2), a_R = beta c^2/L, kappa = beta/sqrt(A).
+Footing conversion at the end only: kappa_alt = kappa_can * sqrt(Omega_L), Omega_L = 0.6847 (Planck 2018).
+
+== R01  black-hole bound on vacuum energy, sphere radius L, saturated; a = BH surface gravity c^2/(2L) = G M/L^2
+   native density V | hbar: CLASSICAL | class: DETERMINATE | independent: True
+   option: sphere, energy
+      kappa = sqrt(6)*sqrt(pi)/3 = 1.447203 (native footing)
+      A = G rho L^2/c^2 = 3/(8*pi) ; pi-weight of kappa^2 = 1 ; kappa^2 = 2*pi/3
+      canonical 1.447203 | alt 1.197511 | exactly 1/2: False | from 1/2: +189.44 % (canonical)
+   a0(z): FOLLOWS rho_DE (a ~ 1/L and rho ~ 1/L^2 whatever L does)
+   register duplicates: K843 (Bekenstein vs S_BH -> J = 3/(8 pi), 1.447), K343 RR-24, K179 OR18, K131 KS05
+   note: CKN keep O(1) loose; exact saturation is this lane's statement of it
+
+== R02  black-hole bound, cube of side s, saturated; a = c^2/(2R)
+   native density V | hbar: CLASSICAL | class: MENU | independent: True
+   option: R = s/2 (inscribed sphere)
+      kappa = 2 = 2.000000 (native footing)
+      pi-weight of kappa^2 = 0 ; kappa^2 = 4
+      canonical 2.000000 | alt 1.654932 | exactly 1/2: False | from 1/2: +300.00 % (canonical)
+   option: R = s sqrt3/2 (circumscribed = hoop in every orientation)
+      kappa = 2*3**(1/4)/3 = 0.877383 (native footing)
+      pi-weight of kappa^2 = 0 ; kappa^2 = 4*sqrt(3)/9
+      canonical 0.877383 | alt 0.726004 | exactly 1/2: False | from 1/2: +75.48 % (canonical)
+   option: R = s (side as size)
+      kappa = sqrt(2)/2 = 0.707107 (native footing)
+      pi-weight of kappa^2 = 0 ; kappa^2 = 1/2
+      canonical 0.707107 | alt 0.585107 | exactly 1/2: False | from 1/2: +41.42 % (canonical)
+   a0(z): FOLLOWS rho_DE
+   register duplicates: K058 p52 (cube source, VOID), K382 RV-14, K389 RV-21 (cube stories)
+   note: nothing in the bound fixes a cube; isotropy and the spherical Schwarzschild horizon select R01
+
+== R03  holographic dark energy, Hubble horizon L = c/H; rho = 3 C^2 c^2/(8 pi G L^2)
+   native density T | hbar: HBAR CANCELS (M_P^2 L^-2 is classical: hbar c/(8 pi G) x (hbar c)^-1 per length^2) | class: MENU | independent: True
+   option: C = 1, a = c^2/(2L) (black-hole bound origin)
+      kappa = sqrt(6)*sqrt(pi)/3 = 1.447203 (native footing)
+      A = G rho L^2/c^2 = 3/(8*pi) ; pi-weight of kappa^2 = 1 ; kappa^2 = 2*pi/3
+      canonical 1.748957 | alt 1.447203 | exactly 1/2: False | from 1/2: +249.79 % (canonical)
+   option: C = 1, a = c^2/L (horizon surface gravity, de Sitter limit)
+      kappa = 2*sqrt(6)*sqrt(pi)/3 = 2.894405 (native footing)
+      A = G rho L^2/c^2 = 3/(8*pi) ; pi-weight of kappa^2 = 1 ; kappa^2 = 8*pi/3
+      canonical 3.497914 | alt 2.894405 | exactly 1/2: False | from 1/2: +599.58 % (canonical)
+   a0(z): FOLLOWS H (rho_DE = 3 H^2/(8 pi G) = rho_total: Omega_DE = 1, w = 0 for the DE; excluded as a cosmology, Hsu 2004)
+   register duplicates: K645 W4-09/E1 (TRADE, = CKN), K343, K131
+   note: C is fitted in Li's fits (about 0.6-0.8); C = 1 only by saturation; with free C kappa^2 = 8 pi/(3 C^2): TRADE
+
+== R04  holographic dark energy, particle horizon; rho = 3 C^2 c^2/(8 pi G L^2)
+   native density V | hbar: HBAR CANCELS (M_P^2 L^-2 is classical: hbar c/(8 pi G) x (hbar c)^-1 per length^2) | class: MENU | independent: True
+   option: C = 1, a = c^2/(2L) (black-hole bound origin)
+      kappa = sqrt(6)*sqrt(pi)/3 = 1.447203 (native footing)
+      A = G rho L^2/c^2 = 3/(8*pi) ; pi-weight of kappa^2 = 1 ; kappa^2 = 2*pi/3
+      canonical 1.447203 | alt 1.197511 | exactly 1/2: False | from 1/2: +189.44 % (canonical)
+   option: C = 1, a = c^2/L (horizon surface gravity, de Sitter limit)
+      kappa = 2*sqrt(6)*sqrt(pi)/3 = 2.894405 (native footing)
+      A = G rho L^2/c^2 = 3/(8*pi) ; pi-weight of kappa^2 = 1 ; kappa^2 = 8*pi/3
+      canonical 2.894405 | alt 2.395022 | exactly 1/2: False | from 1/2: +478.88 % (canonical)
+   a0(z): FOLLOWS the particle horizon (a0 ~ 1/R_p rises into the past); gives w > -1/3, no acceleration (Li 2004): excluded as a cosmology
+   register duplicates: K645, K017 p14 (particle horizon, 0.55 cont, MISS)
+   note: C is fitted in Li's fits (about 0.6-0.8); C = 1 only by saturation; with free C kappa^2 = 8 pi/(3 C^2): TRADE
+
+== R05  holographic dark energy, future event horizon; rho = 3 C^2 c^2/(8 pi G L^2)
+   native density V | hbar: HBAR CANCELS (M_P^2 L^-2 is classical: hbar c/(8 pi G) x (hbar c)^-1 per length^2) | class: MENU | independent: True
+   option: C = 1, a = c^2/(2L) (black-hole bound origin)
+      kappa = sqrt(6)*sqrt(pi)/3 = 1.447203 (native footing)
+      A = G rho L^2/c^2 = 3/(8*pi) ; pi-weight of kappa^2 = 1 ; kappa^2 = 2*pi/3
+      canonical 1.447203 | alt 1.197511 | exactly 1/2: False | from 1/2: +189.44 % (canonical)
+   option: C = 1, a = c^2/L (horizon surface gravity, de Sitter limit)
+      kappa = 2*sqrt(6)*sqrt(pi)/3 = 2.894405 (native footing)
+      A = G rho L^2/c^2 = 3/(8*pi) ; pi-weight of kappa^2 = 1 ; kappa^2 = 8*pi/3
+      canonical 2.894405 | alt 2.395022 | exactly 1/2: False | from 1/2: +478.88 % (canonical)
+   a0(z): FOLLOWS rho_DE(z) of holographic DE (a ~ 1/R_h ~ sqrt(rho_DE)); w0 = -1/3 - 2 sqrt(Omega_DE)/(3C)
+   register duplicates: K645, K416 RV-48 (event vs apparent horizon), K418 RV-50
+   note: C is fitted in Li's fits (about 0.6-0.8); C = 1 only by saturation; with free C kappa^2 = 8 pi/(3 C^2): TRADE
+
+== R06  de Sitter-Unruh: T_Unruh(a) = T_Gibbons-Hawking -> a = c H_L
+   native density V | hbar: HBAR CANCELS (2*sqrt(6)*sqrt(pi)*sqrt(G)*c*sqrt(rho)/3) | class: DETERMINATE | independent: True
+   option: a = c H_L
+      kappa = 2*sqrt(6)*sqrt(pi)/3 = 2.894405 (native footing)
+      pi-weight of kappa^2 = 1 ; kappa^2 = 8*pi/3
+      canonical 2.894405 | alt 2.395022 | exactly 1/2: False | from 1/2: +478.88 % (canonical)
+   a0(z): FOLLOWS rho_DE (constant under Lambda)
+   register duplicates: K455 RT-13 (2.894 odd), K093 N, K163 OR2, K361 RR-43
+   note: campaign rules section 0: dS-Unruh never gives 1/2
+
+== R07  Milgrom 1999 excess temperature T(a) - T(0) in de Sitter -> a0 = 2 c H_L
+   native density V | hbar: HBAR CANCELS (a0 = 4*sqrt(6)*sqrt(pi)*sqrt(G)*c*sqrt(rho)/3) | class: DETERMINATE | independent: True
+   option: a0 = 2 c H_L
+      kappa = 4*sqrt(6)*sqrt(pi)/3 = 5.788810 (native footing)
+      pi-weight of kappa^2 = 1 ; kappa^2 = 32*pi/3
+      canonical 5.788810 | alt 4.790044 | exactly 1/2: False | from 1/2: +1057.76 % (canonical)
+   a0(z): FOLLOWS rho_DE (constant under Lambda)
+   register duplicates: K324 RR-01, K171 OR10, K191 OP3 (5.79 odd)
+   note: the one forced 1/2 in this family is the Taylor 1/2 of the temperature root; it lands on 2 c H_L
+
+== R08  elastic / entropic dark medium: a_M = c H / 6 (Verlinde)
+   native density T or V | hbar: HBAR CANCELS (entropy ratios) | class: MENU | independent: True
+   option: H = H0 written (native T): kappa_alt exact
+      kappa = sqrt(6)*sqrt(pi)/9 = 0.482401 (native footing)
+      pi-weight of kappa^2 = 1 ; kappa^2 = 2*pi/27
+      canonical 0.582986 | alt 0.482401 | exactly 1/2: False | from 1/2: +16.60 % (canonical)
+   option: H = H_L (de Sitter derivation, native V): kappa_can exact
+      kappa = sqrt(6)*sqrt(pi)/9 = 0.482401 (native footing)
+      pi-weight of kappa^2 = 1 ; kappa^2 = 2*pi/27
+      canonical 0.482401 | alt 0.399170 | exactly 1/2: False | from 1/2: -3.52 % (canonical)
+   a0(z): FOLLOWS H (H0 reading) or rho_DE (H_L reading)
+   register duplicates: K038 p33 (0.482 odd, local term fails SPARC, K039 p34), K240 sol61-31, K106 Y, K380 RV-12, K165 OR4
+   note: the two readings give the same closed form on different footings, so the canonical value is 0.4824 or 0.4824/sqrt(Omega_L)
+
+== R09  holographic equipartition N_sur = N_bulk in de Sitter; a = horizon surface gravity c H
+   native density V | hbar: HBAR CANCELS | class: DETERMINATE (but NOT INDEPENDENT) | independent: False
+   option: N_sur = N_bulk, a = c H
+      kappa = 2*sqrt(6)*sqrt(pi)/3 = 2.894405 (native footing)
+      pi-weight of kappa^2 = 1 ; kappa^2 = 8*pi/3
+      canonical 2.894405 | alt 2.395022 | exactly 1/2: False | from 1/2: +478.88 % (canonical)
+   a0(z): FOLLOWS rho_DE in de Sitter
+   register duplicates: K057 p51, K134 KS08, K380 RV-12, K412 RV-44, K366 RR-48
+   note: equilibrium gives rho = 3*H**2/(8*pi*G); minus the 8 pi G Friedmann density = 0 -> it is Friedmann rewritten (the area entropy A/4 L_P^2 encodes 8 pi G)
+
+== R10  cosmic information N_c = 4 pi: fixes Lambda L_P^2 ~ exp(-24 pi^2 mu)
+   native density V | hbar: CANNOT APPLY (hbar through L_P; the number needs the inflation and equality densities) | class: NO NUMBER | independent: True
+   a0(z): n/a
+   register duplicates: none by name (new by name; no trial)
+   note: it fixes the size of Lambda in Planck units, not a relation between rho_DE and an acceleration; the a0-Lambda relation would still come from another rule (R06 / R07 family)
+
+== R11  everpresent Lambda = alpha_s/sqrt(V4) (hbar cancels in Planck units)
+   native density T | hbar: HBAR CANCELS | class: TRADE | independent: True
+   option: a = c^2/V4^(1/4)
+      kappa = 2*sqrt(2)*sqrt(pi)/sqrt(alpha_s) 
+      free symbols survive in kappa: ['alpha_s'] -> CANNOT APPLY / TRADE
+   a0(z): FOLLOWS H on average, fluctuates in sign and size
+   register duplicates: K651 W4-09/E7 (TRADE, kappa^2 = 8 pi/alpha_s)
+   note: alpha_s is a random O(1) amplitude (about 0.01-0.02 in the 2004 simulations); no number
+
+== R12  vacuum-energy sequestering Lambda = <T>/4 over the whole history
+   native density T | hbar: CLASSICAL | class: NO NUMBER | independent: True
+   a0(z): set by the whole past and future history (finite spacetime volume required; <T> -> 0 for eternal expansion)
+   register duplicates: K206 KC2, K279 sol61-70, K303 sol61-94, K668 p63-C3
+   note: fixes the residual Lambda only once the full history is given; no length that a0 shares
+
+== R13  unimodular gravity: Lambda an integration constant
+   native density V | hbar: CLASSICAL | class: NO NUMBER | independent: True
+   a0(z): CONSTANT (free)
+   register duplicates: K594 XR20, K276 sol61-67
+   note: by construction the value is free
+
+== R14  running vacuum rho = rho_0 + 3 nu (H^2 - H0^2)/(8 pi G); pure-H^2 limit
+   native density T | hbar: CLASSICAL | class: TRADE | independent: True
+   option: pure H^2, a = c H
+      kappa = 2*sqrt(6)*sqrt(pi)/(3*sqrt(nu)) 
+      free symbols survive in kappa: ['nu'] -> CANNOT APPLY / TRADE
+   a0(z): FOLLOWS H (pure-H^2 limit); otherwise rho_0 dominated (constant)
+   register duplicates: K629 W4-05/V6
+   note: nu (about 1e-3 in fits) and rho_0 free
+
+== R15  gravitational self-energy rho c^2 = G m^2/lambda^4, lambda = hbar/(m c); a = c^2/lambda
+   native density V | hbar: CANNOT APPLY (hbar survives: kappa = c*hbar/(G*m**2)) | class: TRADE | independent: True
+   option: a = c^2/lambda
+      kappa = c*hbar/(G*m**2) 
+      free symbols survive in kappa: ['G', 'c', 'hbar', 'm'] -> CANNOT APPLY / TRADE
+   a0(z): CONSTANT (m fixed)
+   register duplicates: none by name (new by name; no trial)
+   note: kappa = (m_Planck/m)^2, about 1e38-1e40 for hadron masses; m is free
+
+== R16  self-tuning vacuum variables (q-theory; Fab Four)
+   native density V | hbar: CLASSICAL (q-theory equilibrium) | class: NO NUMBER | independent: True
+   a0(z): residual ~ H^2/G with a model-dependent coefficient (FOLLOWS H)
+   register duplicates: K237 sol61-28, K749, K296 sol61-87
+   note: equilibrium vacuum energy is exactly zero; any residual coefficient is model-dependent
+
+== R17  Bekenstein bound saturated by the vacuum in a sphere of radius L (S = horizon area entropy)
+   native density V | hbar: HBAR CANCELS | class: DETERMINATE | independent: True
+   option: saturated, a = c^2/(2L)
+      kappa = sqrt(6)*sqrt(pi)/3 = 1.447203 (native footing)
+      A = G rho L^2/c^2 = 3/(8*pi) ; pi-weight of kappa^2 = 1 ; kappa^2 = 2*pi/3
+      canonical 1.447203 | alt 1.197511 | exactly 1/2: False | from 1/2: +189.44 % (canonical)
+   a0(z): FOLLOWS rho_DE
+   register duplicates: K843 (Bekenstein vs S_BH, reduces to J = 3/(8 pi), 1.447)
+   note: identical to R01
+
+== R18  Ricci dark energy rho = 3 alpha (dH/dt + 2 H^2)/(8 pi G); a = c H
+   native density T | hbar: CLASSICAL | class: TRADE | independent: True
+   option: de Sitter, a = c H
+      kappa = 2*sqrt(3)*sqrt(pi)/(3*sqrt(alpha_R)) 
+      free symbols survive in kappa: ['alpha_R'] -> CANNOT APPLY / TRADE
+   a0(z): FOLLOWS H
+   register duplicates: none by name (K289 sol61-80 is a Ricci portal, a different mechanism)
+   note: alpha free; de Sitter self-consistency forces alpha = 1/2, which is Friedmann (not independent)
+
+== R19  black-hole bound on the vacuum's ACTIVE mass abs(rho + 3p/c^2) = 2 rho, sphere; a = c^2/(2L)
+   native density V | hbar: CLASSICAL | class: DETERMINATE | independent: True
+   option: sphere, active mass
+      kappa = 2*sqrt(3)*sqrt(pi)/3 = 2.046653 (native footing)
+      A = G rho L^2/c^2 = 3/(16*pi) ; pi-weight of kappa^2 = 1 ; kappa^2 = 4*pi/3
+      canonical 2.046653 | alt 1.693536 | exactly 1/2: False | from 1/2: +309.33 % (canonical)
+   a0(z): FOLLOWS rho_DE
+   register duplicates: value 2.05 appears only as a menu option in K057 p51 (a different mechanism); new as a determinate trial
+   note: variant of R01; with R01 it is the energy-vs-active-mass reading of 'mass'
+
+C5 R01 sphere: J = G rho L^2/c^2 = 3/(8*pi), kappa = sqrt(6)*sqrt(pi)/3 ; matches K843 (3/(8 pi), sqrt(2 pi/3)): True
+
+== The search for 1/2 (kappa = beta/sqrt(A); 1/2 <=> A = 4 beta^2)
+   cube with R = f s: kappa = sqrt(2)/(2*f**(3/2)) ; kappa = 1/2 needs f^3 = 2 (side = R/2^(1/3)): no natural cube reading
+   R01: A = 3/(8 pi) = (sphere volume 4 pi/3)^-1 x (Schwarzschild 1/2); beta = 1/2 -> kappa = sqrt(2 pi/3); off by sqrt(8 pi/3)
+   R06: A = 3/(8 pi) (Friedmann 8 pi G/3); beta = 1 (de Sitter surface gravity c H, no 1/2) -> sqrt(8 pi/3); off by 2 sqrt(8 pi/3)
+   R07: as R06 with beta = 2 -> 2 sqrt(8 pi/3)
+   R08: as R06 with beta = 1/6 -> sqrt(8 pi/3)/6 = 0.482401; off 1/2 by the factor sqrt(8 pi/3)/3 = 0.964802
+   R19: A = 3/(16 pi); beta = 1/2 -> sqrt(4 pi/3)
+   1/2 needs A = 1 with beta = 1/2: G rho l^2 = c^2 (no 4 pi/3, no 8 pi/3, no 2) and a0 = c^2/(2 l)
+
+== R05 second prediction (C = 1, flat, matter + holographic DE; information only)
+   w0 = -1/3 - 2 sqrt(Omega_DE)/3 = -0.8850
+   z = 1.0: a0(z)/a0(0) = 1.241 (law under Lambda: 1.000; a0 ~ H(z) rival: 1.791)
+   z = 1.5: a0(z)/a0(0) = 1.388 (law under Lambda: 1.000; a0 ~ H(z) rival: 2.369)
+   z = 2.0: a0(z)/a0(0) = 1.540 (law under Lambda: 1.000; a0 ~ H(z) rival: 3.033)
+   z = 2.5: a0(z)/a0(0) = 1.695 (law under Lambda: 1.000; a0 ~ H(z) rival: 3.769)
+   so R05 makes a0 RISE into the past (w > -1 throughout); the record's galaxy a0(z) cannot yet separate this (KAPPA_CLOSURE section 3)
+
+C1 forbidden-constant grep outside the grading block: PASS (none)
+C2 symbolic dependence printed per option above (free symbols -> CANNOT APPLY / TRADE)
+C3 scaling G, rho, c: PASS
+C4 pi-weight printed per determinate option
+
+== Grading against the measurements (sigma on the matching footing; read after every kappa was fixed)
+   R01 sphere, energy                                   can 1.4472 alt 1.1975 | in W_data False | M1 +20.84; M2 +12.92; M3a +10.84; M3b +10.93; M4 +13.66; M5 +5.59; M5 +5.72
+   R02 R = s/2 (inscribed sphere)                       can 2.0000 alt 1.6549 | in W_data False | M1 +33.70; M2 +20.20; M3a +16.66; M3b +16.79; M4 +21.23; M5 +9.16; M5 +9.38
+   R02 R = s sqrt3/2 (circumscribed = hoop in every ori can 0.8774 alt 0.7260 | in W_data False | M1 +7.59; M2 +5.43; M3a +4.85; M3b +4.88; M4 +5.85; M5 +1.92; M5 +1.95
+   R02 R = s (side as size)                             can 0.7071 alt 0.5851 | in W_data False | M1 +3.63; M2 +3.19; M3a +3.05; M3b +3.08; M4 +3.52; M5 +0.82; M5 +0.82
+   R03 C = 1, a = c^2/(2L) (black-hole bound origin)    can 1.7490 alt 1.4472 | in W_data False | M1 +27.86; M2 +16.89; M3a +14.02; M3b +14.13; M4 +17.79; M5 +7.54; M5 +7.72
+   R03 C = 1, a = c^2/L (horizon surface gravity, de Si can 3.4979 alt 2.8944 | in W_data False | M1 +68.53; M2 +39.91; M3a +32.43; M3b +32.68; M4 +41.75; M5 +18.83; M5 +19.30
+   R04 C = 1, a = c^2/(2L) (black-hole bound origin)    can 1.4472 alt 1.1975 | in W_data False | M1 +20.84; M2 +12.92; M3a +10.84; M3b +10.93; M4 +13.66; M5 +5.59; M5 +5.72
+   R04 C = 1, a = c^2/L (horizon surface gravity, de Si can 2.8944 alt 2.3950 | in W_data False | M1 +54.50; M2 +31.97; M3a +26.08; M3b +26.28; M4 +33.49; M5 +14.93; M5 +15.30
+   R05 C = 1, a = c^2/(2L) (black-hole bound origin)    can 1.4472 alt 1.1975 | in W_data False | M1 +20.84; M2 +12.92; M3a +10.84; M3b +10.93; M4 +13.66; M5 +5.59; M5 +5.72
+   R05 C = 1, a = c^2/L (horizon surface gravity, de Si can 2.8944 alt 2.3950 | in W_data False | M1 +54.50; M2 +31.97; M3a +26.08; M3b +26.28; M4 +33.49; M5 +14.93; M5 +15.30
+   R06 a = c H_L                                        can 2.8944 alt 2.3950 | in W_data False | M1 +54.50; M2 +31.97; M3a +26.08; M3b +26.28; M4 +33.49; M5 +14.93; M5 +15.30
+   R07 a0 = 2 c H_L                                     can 5.7888 alt 4.7900 | in W_data False | M1 +121.81; M2 +70.05; M3a +56.55; M3b +56.99; M4 +73.13; M5 +33.61; M5 +34.46
+   R08 H = H0 written (native T): kappa_alt exact       can 0.5830 alt 0.4824 | in W_data True | M1 +0.74; M2 +1.55; M3a +1.75; M3b +1.76; M4 +1.82; M5 +0.02; M5 -0.00
+   R08 H = H_L (de Sitter derivation, native V): kappa_ can 0.4824 alt 0.3992 | in W_data True | M1 -1.60; M2 +0.23; M3a +0.69; M3b +0.69; M4 +0.44; M5 -0.87; M5 -0.88
+   R09 N_sur = N_bulk, a = c H                          can 2.8944 alt 2.3950 | in W_data False | M1 +54.50; M2 +31.97; M3a +26.08; M3b +26.28; M4 +33.49; M5 +14.93; M5 +15.30
+   R17 saturated, a = c^2/(2L)                          can 1.4472 alt 1.1975 | in W_data False | M1 +20.84; M2 +12.92; M3a +10.84; M3b +10.93; M4 +13.66; M5 +5.59; M5 +5.72
+   R19 sphere, active mass                              can 2.0467 alt 1.6935 | in W_data False | M1 +34.78; M2 +20.81; M3a +17.15; M3b +17.29; M4 +21.87; M5 +9.46; M5 +9.69
+
+Independent determinate rules: R01 1.4472, R06 2.8944, R07 5.7888, R17 1.4472, R19 2.0467
+Nearest independent determinate value to 1/2: ('R01', 1.4472025091165353)
+Exact 1/2 among independent determinate rules: [] ; within 2 sigma of a measurement: []
+
+== Look-elsewhere (campaign style)
+   new determinate trials: 1 [('R19', 2.0467)]; new data-level landings: 0
+   determinate trials 60 -> 61; observed data-level landings 17; expected 16.71 (flat) / 16.32 (simple); excess +0.07 Poisson sigma
+   P_LEE(exact, simple) 0.2090 -> 0.2090
+   if R01 were also counted (K843 did not count it): trials 62, expected 16.99 (flat), landings 17
+   menus are never trials; this lane's menus with an option in W_data: ['R08']
+
+WORD: NO INDEPENDENT RULE GIVES ONE HALF
+checks failed: none
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
