@@ -138,3 +138,97 @@ shell the same error underestimate would show as a smaller z width than at 250 p
 per-pair mocks redraw parallax noise without that truncation (as DR4NZ1 did); the G-twin-N offset (mean x - gamma_N over the
 H0 twins, printed in cs1_twins.out) measures what this and the other unmodelled selections (the vtilde-error cut) do to the
 reference.
+
+## 2026-12-02 (field tables, q_R, companion template H4, G-veto twin, G-pos hook; before any shell data)
+
+Files: `cs1_field.py`, `cs1_field_250pc_tables.npz`, `cs1_qR.json` / `.out`, `cs1_h4.py`, `cs1_h4_calib.json` / `.out`,
+`cs1_h4_validation.json`, `cs1_h4.json`, `cs1_h4_run250.out`, `cs1_h4_runshell.out`, `cs1_vetotwin.py` / `.out` / `.json` (and
+`_MUTATE`), `cs1_gpos.py` / `.out`. No pair with d >= 250 pc had a velocity, vtilde, r_b or gamma formed; field stars were used
+inside 250 pc only.
+
+**D-CS1-F01 ("cut-6 survivors", the field's exclusion list).** Draft 1.3: the field excludes every component of "any candidate
+pair (cut-6 survivors)". Reading: the builder's stage-F candidates passing cuts 1, 2, 4, 5, 6 cumulatively with cut 3 DROPPED (any
+distance in the extract), so a star in a cut-6 survivor of either the 250 pc flow or the shell flow is excluded at both edges
+(16,599 pairs, 33,198 stars in the 250 pc extract; 13,141 pairs with cut 3 = d < 250). Stars removed before stage F (crowding,
+stage-D triples and clusters) are not candidates and can be field stars. The catalogue's components are excluded explicitly too.
+No velocity enters cuts 1-6.
+
+**D-CS1-F02 (a star's distance in the cells).** Each star's own 1000 / parallax, for field and sample stars alike, clipped into the
+sample's distance range (a component can sit a few pc outside the pair's builder distance).
+
+**D-CS1-F03 (cell merging).** "Merged with the nearest cell in distance first, then colour": within each (G, colour) column the
+25 pc bins are grouped outward from the inner edge, a group closing at >= 200 field stars, a short remainder joining the previous
+group (its nearest neighbour in distance); a column whose total is below 200 joins its more populated adjacent colour column (tie:
+bluer) and the distance grouping is redone on the merged column; NaN colour is its own column, or joins the G row's most populated
+column. Not in the criteria, last resort: a whole G row below 200 joins its more populated adjacent G row (4 such merges at the
+bright end inside 250 pc). Grid: G 2-17 (0.5), BP-RP -0.5 to 5.0 (0.25), values outside clipped. Q3's cells are built by the same
+rule on the field stars that have S. 250 pc: 531 Q1/Q2 cells and 532 Q3 cells, none below 200.
+
+**D-CS1-F04 (Q2 details).** HEALPix level 2 = nside 4 in ICRS (RA, Dec), nested; the distance bin is the raw 25 pc bin; the ridge is
+the plain median M_G (own parallax) of field stars in the 0.1-mag colour bin. A ridge bin needs >= 20 field stars (DR4HC1's 20);
+otherwise HEALPix level 1, level 0, all sky at the same distance bin, then all distances, are used in that order. A star with no
+ridge (or no colour) fails Q2. 250 pc catalogue stars by level used: 11,726 / 2,378 / 547 / 178 / 3; none without a ridge.
+
+**D-CS1-F05 (Q3 and Q4 details).** Q3: DR4PMA1's S with its frame term and k computed on FIELD stars only and applied to every
+matched star; DR3 match as DR4PMA1 step 1 (same id verified by propagated position < 50 mas and |dG| < 0.3, plus positional matches
+for changed ids). A star with no DR3 match fails Q3 (28 catalogue stars). Q4: V1 = R1, V2 = the three-condition rule from
+all_source_rvs; null never vetoes; a star with no VET1 row is not vetoed (VET1 section 3, R-d). The VET1 counts are reproduced
+(398 / 222).
+
+**D-CS1-F06 (q_R objective).** "Reproduces the pair-max RUWE edge 1.0127 as closely as possible": minimise the number of 250 pc
+pairs whose Q1 selection (both stars RUWE <= their cell's field quantile q) differs from the target set (pair-max RUWE <= the
+unrounded tercile edge 1.012740, 2,472 pairs, as DR4HC1 / DR4BT1 computed it), over q = 0.005 ... 0.995 in steps of 0.005.
+Result **q_R = 0.595** (633 pairs differ, Jaccard 0.781; Q1 passes 2,687 pairs). The level matching the count would be 0.570.
+
+**D-CS1-F07 (H4: what "reflex velocities" means).** Draft 3.4 keeps "the surviving companions' reflex velocities". Reading: the
+velocity Gaia would report, i.e. the DR4-fitted proper motion of the photocentre over the 66-month baseline (unresolved:
+(beta - B) x relative orbit; resolved: -B, the star's own reflex), masses unchanged. A variant H4+ adds each companion's mass to the
+wide orbit's true mass and the blend to the builder's photometric mass; it is printed as information only and enters no word.
+
+**D-CS1-F08 (H4 detector model, all PROVISIONAL).** The source distribution is the criteria's (unchanged). Everything else is this
+lane's model, fixed now and not to be changed after the shell data: companion fraction evaluated at the visible star's photometric
+mass; e = 0 below 12 d, else U(0, 0.9); an inner companion only if a_rel < s / 3 (stability); light from the builder's mass-luminosity
+relation, extended below 0.232 Msun as M_G = 11.1 + 4.8 ln(0.232 / M), dark below 0.075 Msun (from memory); resolution at 1.2
+arcsec; cut 8 = 0.15-1.2 arcsec with Delta G < 4; cut 13 = resolved with G_comp < 20; 70 epochs uniform over 66 months with random
+scan angles, a 4-parameter along-scan fit (parallax not fitted), DR3 window 34 months; RUWE^2 = RUWE_0^2 + var / sigma_eff^2 with
+sigma_eff = c_R x sigma_mu,DR4(G) x 5.5 yr; S built from the DR4-minus-DR3 fitted motion with the field's k and DR3 errors; the
+over-luminosity offset delta_0 Gaussian per colour bin from the field's faint-side quantiles; RUWE_0 Gaussian per G bin from the
+field's 5 % and 25 % quantiles; Q4 a random star veto at the 250 pc rate (4.09 %). The cuts not modelled (RV screen, chance
+alignment, A_V, vtilde error) are treated as independent of companions.
+
+**D-CS1-F09 (calibration of the RUWE response and of the multiple-star cut).** The brief allowed calibrating the proportionality
+on known multiples or the literature. Reading: the two constants are calibrated on non-velocity 250 pc data: c_R per G band
+(0-6-8-10-12-14-16-17) so that the template reproduces the field's fraction of RUWE >= 1.4 in each band (one constant missed the G
+dependence: too high at G 8-12, too low beyond G 14); D_N so that the template reproduces the fraction (3.02 %) of candidate-pair
+components (cuts 1, 2, 4, 7, 8 by themselves) listed in DR4's ASTROMETRIC multiple-star tables (two-body orbit, acceleration,
+multiple orbits, masses and their supplements, bh, vim_fl). The nss_ids files hold only the 45,944-star superset that was fetched,
+so a field-wide fraction does not exist; the any-table fraction (4.97 %) is printed as information. c_R and D_N stay fixed at S7
+(Gaia's response to a wobble does not depend on distance); only the field tables are replaced by the shell's.
+
+**D-CS1-F10 (template checks that are not met; information, not tuned).** On the 250 pc candidate components the template gives
+RUWE >= 1.4 for 7.4 % against 4.3 % observed, and P(S > 3 | detected) 0.75 against DR4PMA1's 0.49; its predicted excess on the
+250 pc R sample (r_b +0.081) is about twice the measured +0.041, and on C1 (+0.056) well above the measured strict-set +0.010. As
+fixed, the template likely overstates the companions that survive the cuts in wide-binary components. The frozen rule forbids
+tuning it to amplitudes; this is reported, not acted on.
+
+**D-CS1-F11 (H4 validation, "reproduce in sign").** Reading: the realisation mean (R = 64) of the predicted difference is positive by
+at least 2 standard errors of the mean, for both DR4BT1's RUWE ordering (top minus bottom third of the template's own R sample by
+mock pair-max RUWE) and DR4HC1's positive control (template-detected multiple-star pairs that pass every other modelled cut, minus
+R). The template's sets are forward-modelled: pairs whose drawn companions fail a modelled cut leave the set.
+
+**D-CS1-F12 (H4 excess definition).** Excess = statistic(H0 + H4) - statistic(H0) on the same mock pairs, the same noise and
+perspective draws (cs1_mocks' seeds 20261203000 + k), the same bootstrap seed; companions from 20261203300 + k. r_b is footing-free;
+gamma-hat per footing through the harness's fit. Shell rows now: one draw of cs1_shell_popmocks' planning population (18,000
+pairs) with the 250 pc field tables, distance bin clipped (a stand-in until the shell's own tables exist); S7 reruns `--catalog`
+on the real shell catalogue's non-velocity columns with the shell's tables.
+
+**D-CS1-F13 (G-veto twin reading).** "Cut by Q1-Q3 at the injection-predicted rate within 2 sigma": the rate of any of Q1-Q3 AND of
+each cut separately, every |z| < 2 (binomial sigmas of both sides), in two rows: real 250 pc field stars at their own distances,
+and the same stars moved to 250-500 pc (250 pc tables, distance bin clipped). The unplanted 90 % carry no companion. Observed
+side through the scoring code (cs1_field.query_cuts and ridge_lookup on catalogue-like rows); predicted side through the template's
+own threshold logic on an independent sample. Twin that bites: dropping the companions' RUWE response in the scoring path fails the
+gate (Q1 z -7.3 / -5.5).
+
+**D-CS1-F14 (G-pos hook).** "Pairs removed by cut 11/12" = pairs of the shell's NSS-off rung absent from the shell catalogue
+(DR4HC1's H4 definition; on 250 pc data 560 pairs, and 67 catalogue pairs are absent from the rung, as DR4HC1 found); top RUWE third =
+pair-max RUWE above the catalogue's 2/3 quantile (2,472 pairs above 1.038572 on 250 pc data). The hook reads source ids and RUWE only.
