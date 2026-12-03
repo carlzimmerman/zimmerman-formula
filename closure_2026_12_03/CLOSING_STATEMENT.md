@@ -169,16 +169,23 @@ kappa = 1/2 FITTED. Footings never pooled. Adopts nothing. Not theory closed.
 
 An addendum, not a rewrite. Nothing above is edited. Since this statement was written, the owner adopted P9
 (mu_K = 1e9 per Mpc, the pure-dust limit) as form B's stiffness (decision 2026-12-03d, after the data; STF1 and STF2).
-FBR1 (`FBR1_form_b_rows_at_p9/`, criteria 0649e68bee committed alone) graded the rows this statement had listed as open.
+FBR1 (`FBR1_form_b_rows_at_p9/`, criteria committed alone, origin def8bb4cd9) graded the rows this statement had listed as open.
 
 - **G11a, the KiDS large-radius lensing, re-graded with rule 6's adopted layout at P9: FAILS on both footings.**
   - Rule 6 keeps the share outside R_3 instead of cutting it off. At the frozen central corner that closes the
     0.5-1.1 Mpc shortfall from 0.77 dex to 0.07-0.08 dex, and the inner radii now sit within 1 sigma.
   - It still fails: 0.5-1.1 Mpc is short by 3.1-3.4 sigma at the central corner (5.5-5.8 sigma at the favourable one),
     and the measured neighbours' full halos over-predict 1.3-2.7 Mpc by 0.67 dex.
+  - **Audit (A2):** the neighbour term counted the region inside each lens's turnaround sphere twice (rule 5). With
+    the rule's own fix (neighbours there carry their baryons only), G11a still FAILS on both footings: 0.5-1.1 Mpc is
+    short by 0.14 dex (6 sigma) in every corner, and 1.3-2.7 Mpc is over by 0.32 dex at the central corner.
   - Checks: KRR1's harness reproduces its committed chi^2 exactly; an independent SI projection agrees within 0.07 %;
     the R_fold twin prints NO VERDICT.
 - **G13a, the outer cluster shear: FAILS on both footings at P9**, carried from the adopted rule-6 scorecard (row 20).
+- **G0b at P9: FAILS AT P9 TOO.** JCL1's obstruction does not depend on the stiffness. Its 'one length' result is
+  confirmed at P9 (`FBR1_form_b_rows_at_p9/G0B_AT_P9.md`), so the joint stays NOT CONSTRUCTIBLE.
+- **H2 at the superseded mu_K = 0:** the finer ladder meets every spectrum line (2.3 % against 5 %). At P9 the Jeans
+  obstruction below stands.
   Clusters keep the reference layout, which is P9's dust.
 - **At P0** (superseded, information only), both rows fail as well.
 - **G8:**

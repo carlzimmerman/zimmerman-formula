@@ -1,6 +1,6 @@
 # FBR1 RESULT: form B's open gate rows at the adopted stiffness P9, with rule 6
 
-2026-12-03. Criteria `FROZEN_CRITERIA.md` (0649e68bee) were committed alone first. Departure D1 (`DEPARTURES.md`): the
+2026-12-03. Criteria `FROZEN_CRITERIA.md` were committed alone first (origin def8bb4cd9; local 0649e68bee; an empty duplicate 6e5f595e33 also sits on origin). Departure D1 (`DEPARTURES.md`): the
 harness cut was moved to include KRR1's corner definitions, before any graded number.
 
 > The registered Gaia DR4 wide-binary label is UNDECIDED on both footings. kappa = 1/2 and 5.41 FITTED. Footings never
@@ -17,7 +17,8 @@ harness cut was moved to include KRR1's corner definitions, before any graded nu
 | **G13a**, outer cluster shear (row 20) at P9 | **FAILS** | **FAILS** | carried: the adopted rule-6 scorecard word (decision 2026-11-29c; SWA1 row 20, "Untouched: clusters keep the reference these lanes graded") |
 | G13a at P0 (superseded) | FAILS | FAILS | information only, by monotonicity: clusters fail with the data above the prediction, and P0 removes the clustered share (STF2 C5: 4e-39 of P9's cluster count) |
 | G8b (H2) at P9 | NOT DECIDED | NOT DECIDED | **obstruction named (D2):** the record's verified closed form makes every wavelength above about 1,300 AU in the Solar System Jeans-unstable at P9 (omega^2 -> -rho_0 K, e-fold about 55 Myr). The UV stays positive: no gradient instability from mu_K. Only rule 6 keeps the cold component out (G0) |
-| G8b (H2) at mu_K = 0 (v3s / P0, superseded) | see AMENDMENT A1's run | | V3X's W4c(b) spectrum on a finer ladder (16 / 20 / 24); its word is added when it lands |
+| G8b (H2) at mu_K = 0 (v3s / P0, superseded) | STEP 1 MET | STEP 1 MET | A1: V3X's W4c(b) spectrum on a 16 / 20 / 24 ladder. The 20 -> 24 change is 2.3 % / 2.3 % (< 5 %). Every omega^2 > 0, both matrices positive definite, precision holds. Only the tensor-speed line misses, by 1.1e-10 / 1.2e-10 (reported, a speed). The noscreen twin bites (omega^2 < 0). `fbr1_h2_ladder.out` |
+| G0b at P9 | FAILS AT P9 TOO | FAILS AT P9 TOO | A3, `G0B_AT_P9.md`: JCL1's obstruction is independent of the stiffness. Its 'one length' result (the Jeans wavenumber = mu_K) is checked at P9 by D2 |
 | G8c (H3) | FAILS (light cone, frozen) | FAILS | unchanged; the choice of criterion is the owner's: `G8C_DECISION_MEMO.md` |
 | G10b, G10d | as graded | as graded | not computed; they turn on measured mass-to-light ratios and a measured IMF |
 
@@ -48,8 +49,9 @@ How to read the table:
 - **Why it still fails.**
   - The 0.5-1.1 Mpc group stays short by 3.1-3.4 sigma in the CENTRAL corner, 5.5-5.8 sigma in the FAVOURABLE corner and
     11.6-11.8 sigma uncorrected.
-  - At the central corner the 1.3-2.7 Mpc group is over-predicted by 0.67 dex (15 sigma). The measured neighbours now
-    carry full rule-6 halos out to turnaround, and their summed lensing overshoots the data there.
+  - At the central corner the 1.3-2.7 Mpc group is over-predicted by 0.67 dex (15 sigma). The measured-neighbour term
+    (a1) drives that in the weighted fit: with the two-halo term in its place, the same group reads 0.14 dex short.
+    The audit below finds part of a1 double-counted under rule 5.
   - No corner passes chi^2: the best is 186 / 48.
   - The word does not depend on the 1.3-2.7 Mpc group: 0.5-1.1 Mpc fails in every corner by itself.
 - **A caveat on the corners.** KRR1's FAVOURABLE corner was built to raise the outer model, which was then too low. With
@@ -70,6 +72,49 @@ How to read the table:
 - **Twin.** The same script reading `rgk1_layout_MUTATE.npz` (R_fold in place of R_3) fails KA-R3 (R_set 185.8 kpc) and
   prints NO VERDICT (`fbr1_g11a_MUTATE.out`).
 - **No Lean.** This lane deposits nothing.
+
+## The audit of G11a's mass budget (AMENDMENT A2; departure D3)
+
+The audit was committed alone first (93731f679c). Script `fbr1_g11a_audit.py` -> `fbr1_g11a_audit.out` / `.json`; the
+sign diagnostic is `fbr1_g11a_audit_diag.py`.
+
+| check | canonical | alt |
+|---|---|---|
+| 1. mean density | CLEAN: a1 uses excess counts (real minus background); a uniform sheet gives ESD / Sigma 1.1e-3, the harness's own derivative error (D3) | CLEAN |
+| 2. counted twice inside the lens's turnaround sphere | **MATERIAL** | **MATERIAL** |
+| 3. cold mass inside r_ta / the region's charge (bins 1-4) | -4.68, -1.44, -0.11, 0.94 | the same |
+
+**What check 2 found.**
+- The reference layout's cold mass X M_b is the whole turnaround halo's charge (SRH1 line 4). Under rule 5 the
+  excess neighbours inside the lens's r_ta (0.69-1.41 Mpc) are part of that charge.
+- KRR1's a1 nevertheless gives each of them its own rule-6 halo. Their net excess there is negative, because B21's
+  lenses are isolated, so the stack subtracts 5.68, 2.44, 1.11 and 0.06 times the lens's own cold charge inside its
+  turnaround sphere.
+- The rule's fix: neighbours inside r_ta carry their baryons only. It moves the CENTRAL fit by +0.013 to +0.356 dex.
+  The materiality line is 0.02.
+- Checks: the reproduction at zero exclusion is exact; the doubled-count twin doubles the fraction; a direct summation
+  agrees to 0.
+- The same convention (lens and neighbours each with layout A) is in RGK1's re-grade of scorecard rows 12 and 13.
+  That is noted here and not re-graded.
+
+**G11a after the rule's own fix: FAILS / FAILS, every R_3 variant.**
+
+| footing | CENTRAL: 0.08-0.13 / 0.15-0.25 / 0.28-0.45 / 0.5-1.1 / 1.3-2.7 Mpc | chi^2 / 48 |
+|---|---|---|
+| canonical | +0.036 / +0.028 / +0.052 / **+0.142 (+6.2 sigma)** / **-0.316 (-8.6 sigma)** | 319 |
+| alt | -0.003 / +0.009 / +0.043 / **+0.139 (+6.0 sigma)** / **-0.317 (-8.6 sigma)** | 317 |
+
+- With the double count removed, 0.5-1.1 Mpc is short by 0.14 dex. Every corner now agrees on that: 0.135-0.145 dex,
+  5.5-6.3 sigma. The earlier 0.077 dex was partly the double count.
+- 1.3-2.7 Mpc stays over by 0.32 dex at the central corner.
+- The favourable corner, which uses the two-halo term and no a1, is unchanged (chi^2 186-196).
+- **G11a stands as FAILS, now on a mass budget that counts each region once.**
+
+## Candidate not run: the outer cluster shear computed under rule 6
+
+Ill-posed. Clusters are faster than v*(z), so rule 6 keeps the reference layout at every radius. That is the layout
+row 20 was graded with (SWA1 row 20). The record already has the share out to turnaround (a third of the miss closed,
+still FAILS) and "no mu_K fixes it" (V3S final verdict, S4).
 
 ## Form B's gate table after this lane (P9 adopted; nothing re-adopted)
 
