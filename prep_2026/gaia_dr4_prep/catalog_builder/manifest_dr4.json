@@ -1,0 +1,102 @@
+{
+  "table": "gaiadr4.gaia_source",
+  "columns": "source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, radial_velocity, radial_velocity_error",
+  "where": "parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10",
+  "sigma18_where": "parallax > 1 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag < 18",
+  "spec_json": null,
+  "spec_json_sha256": null,
+  "transport": "async",
+  "owner_go": "GO G3 2026-12-01 owner \"Yes, approve them\": DP5 fetch_extract_dr4.py --release dr4, 12 sky chunks + Sigma_18 map from gaiadr4.gaia_source (frozen WHERE); ~7 M rows, ~620 MB, ~2.8 h; anonymous async; on or after 2026-12-02 06:00 EST",
+  "tool": "dr4_push_2026_11_05/DP5_dr4_fetchers/fetch_extract_dr4.py",
+  "chunks": {
+    "0": {
+      "query": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, radial_velocity, radial_velocity_error FROM gaiadr4.gaia_source WHERE parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10 AND source_id >= 0 AND source_id < 576460752303423488",
+      "rows": 348035,
+      "sha256": "1bcdb38e210869016b712ea49f491b0f4f14e17a57191cb4d843791d06f572b7",
+      "seconds": 411.6,
+      "fetched_utc": "2026-12-02T14:42:11Z"
+    },
+    "1": {
+      "query": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, radial_velocity, radial_velocity_error FROM gaiadr4.gaia_source WHERE parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10 AND source_id >= 576460752303423488 AND source_id < 1152921504606846976",
+      "rows": 418044,
+      "sha256": "e417a76a76df6a5878e9b0818cb1c192f2c5075b0f4c26fcd184408178223291",
+      "seconds": 379.5,
+      "fetched_utc": "2026-12-02T14:48:30Z"
+    },
+    "2": {
+      "query": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, radial_velocity, radial_velocity_error FROM gaiadr4.gaia_source WHERE parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10 AND source_id >= 1152921504606846976 AND source_id < 1729382256910270464",
+      "rows": 397938,
+      "sha256": "56b3daff3bde207d6c5c42ff7502a00a2d67fd156e45948e60bfed7717818eef",
+      "seconds": 893.3,
+      "fetched_utc": "2026-12-02T15:03:24Z"
+    },
+    "3": {
+      "query": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, radial_velocity, radial_velocity_error FROM gaiadr4.gaia_source WHERE parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10 AND source_id >= 1729382256910270464 AND source_id < 2305843009213693952",
+      "rows": 386154,
+      "sha256": "a30a9cac2a938d4d01479be24cd42e78fcd3e225bac9bba79f584e83d4fb07d2",
+      "seconds": 754.7,
+      "fetched_utc": "2026-12-02T15:15:58Z"
+    },
+    "4": {
+      "query": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, radial_velocity, radial_velocity_error FROM gaiadr4.gaia_source WHERE parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10 AND source_id >= 2305843009213693952 AND source_id < 2882303761517117440",
+      "rows": 404198,
+      "sha256": "2391f65d29e71e578aafc23ed40d91af4220766fa465216bfff9db5546ef03fb",
+      "seconds": 191.2,
+      "fetched_utc": "2026-12-02T15:19:09Z"
+    },
+    "5": {
+      "query": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, radial_velocity, radial_velocity_error FROM gaiadr4.gaia_source WHERE parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10 AND source_id >= 2882303761517117440 AND source_id < 3458764513820540928",
+      "rows": 333348,
+      "sha256": "a18dad2a370ffae5dd5987282669596edb507b08fb257af1575aba8618ff1e5c",
+      "seconds": 291.4,
+      "fetched_utc": "2026-12-02T15:24:01Z"
+    },
+    "6": {
+      "query": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, radial_velocity, radial_velocity_error FROM gaiadr4.gaia_source WHERE parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10 AND source_id >= 3458764513820540928 AND source_id < 4035225266123964416",
+      "rows": 376896,
+      "sha256": "e127d067858975460de8b8a6bd146bc512598ae2f511aa68aaa748903d927995",
+      "seconds": 257.9,
+      "fetched_utc": "2026-12-02T15:28:19Z"
+    },
+    "7": {
+      "query": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, radial_velocity, radial_velocity_error FROM gaiadr4.gaia_source WHERE parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10 AND source_id >= 4035225266123964416 AND source_id < 4611686018427387904",
+      "rows": 484090,
+      "sha256": "74a8b795f667cf1b6762cb9bd350e85a506e9a3afc0185ebbb56204c0f25076c",
+      "seconds": 545.3,
+      "fetched_utc": "2026-12-02T15:37:24Z"
+    },
+    "8": {
+      "query": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, radial_velocity, radial_velocity_error FROM gaiadr4.gaia_source WHERE parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10 AND source_id >= 4611686018427387904 AND source_id < 5188146770730811392",
+      "rows": 469782,
+      "sha256": "349272c2604911d23df72788f7a200752814aac07b786f47a73a58ad6fad01e0",
+      "seconds": 343.3,
+      "fetched_utc": "2026-12-02T15:43:07Z"
+    },
+    "9": {
+      "query": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, radial_velocity, radial_velocity_error FROM gaiadr4.gaia_source WHERE parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10 AND source_id >= 5188146770730811392 AND source_id < 5764607523034234880",
+      "rows": 355689,
+      "sha256": "8a4f4c8f6f44609f75dd2f849c44df5f52388d48bc3906345d26094f4748e2d8",
+      "seconds": 781.9,
+      "fetched_utc": "2026-12-02T15:56:09Z"
+    },
+    "10": {
+      "query": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, radial_velocity, radial_velocity_error FROM gaiadr4.gaia_source WHERE parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10 AND source_id >= 5764607523034234880 AND source_id < 6341068275337658368",
+      "rows": 473754,
+      "sha256": "a535e219cf507fc173b4a39a6812fc123855fcfd8aba12b4391f128cdc60fc13",
+      "seconds": 664.4,
+      "fetched_utc": "2026-12-02T16:07:14Z"
+    },
+    "11": {
+      "query": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, radial_velocity, radial_velocity_error FROM gaiadr4.gaia_source WHERE parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10 AND source_id >= 6341068275337658368 AND source_id < 6917529027641081856",
+      "rows": 565584,
+      "sha256": "7792d76f51035e325e3340aed0b16b9e66ab74550073d87967b077dcb730aba7",
+      "seconds": 738.1,
+      "fetched_utc": "2026-12-02T16:19:32Z"
+    }
+  },
+  "sigma18": {
+    "query": "SELECT GAIA_HEALPIX_INDEX(7, source_id) AS hpx7, COUNT(*) AS n FROM gaiadr4.gaia_source WHERE parallax > 1 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag < 18 GROUP BY hpx7",
+    "sha256": "2b4ae25009ec5a89bf1dc08184ac2d8c839e651418cc34f80052bd9b54731823"
+  },
+  "total_rows": 5013512
+}

@@ -101,8 +101,9 @@ def cut_masks(S, a, b):
 def cmd_ids(a):
     IDS.mkdir(parents=True, exist_ok=True)
     S = dict(np.load(SEXT / "stage_A.npz"))
-    F = np.load(SF_DIR / "stage_F.npz")
-    fa, fb = F["a"], F["b"]
+    Dd = np.load(SEXT / "stage_D.npz")                       # stage F's candidates = stage D with s < S_KDE_AU (builder _f)
+    sel = 1000 / S["parallax"][Dd["a"]] * Dd["th"] < 200_000.0
+    fa, fb = Dd["a"][sel], Dd["b"][sel]
     cut, flow = cut_masks(S, fa, fb)
     names = list(cut)[:6]
     assert names == ["|b|>15", "G<17 both", "250<=d<500", "plx S/N>=40 both", "plx consistency", "2<s<30 kAU"], names
@@ -215,11 +216,18 @@ def cmd_dr3(a):
         for i in range(len(allr["source_id"])):
             f.write(f"{int(allr['source_id'][i])},{int(allr['dr3_source_id'][i])},{allr['angular_distance'][i]!r},{allr['magnitude_difference'][i]!r}\n")
     found = np.unique(allr["source_id"])
+    p1 = IDS / "cs1_components_dr3_ids.csv"                  # one column for the DR3 proper-motion request (every neighbour)
+    u3 = np.unique(allr["dr3_source_id"].astype(np.int64))
+    with open(p1, "w") as f:
+        f.write("dr3_source_id\n")
+        for x in u3.tolist():
+            f.write(f"{x}\n")
     led["dr3_neighbourhood"] = int(counter.n)
     tl.write_text(json.dumps(led, indent=1) + "\n")
     rec.update(read=True, bytes=int(counter.n), rows=int(len(allr["source_id"])), components_with_dr3_neighbour=int(len(found)),
                components_without=int(len(ids) - len(found)), csv=str(p.relative_to(REPO)), csv_sha256=sha_file(p),
                csv_bytes=p.stat().st_size, seconds=round(time.time() - t0, 1),
+               dr3_ids_csv=str(p1.relative_to(REPO)), dr3_ids_csv_sha256=sha_file(p1), n_dr3_ids=int(len(u3)), dr3_ids_csv_bytes=p1.stat().st_size,
                note="every dr3_neighbourhood row whose DR4 source_id is a component (several DR3 neighbours possible; sorted by "
                     "source_id then angular_distance); the choice of counterpart is left to the DR3 proper-motion request")
     (HERE / "shell_dr3n.json").write_text(json.dumps(rec, indent=1) + "\n")
