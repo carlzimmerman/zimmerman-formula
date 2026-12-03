@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LEDGER = os.path.join(HERE, 'LEDGER_2026-12-03.md')
+LEDGER = os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 else 'LEDGER_2026-12-03.md')
 BAD = []
 
 
@@ -121,6 +121,7 @@ def main():
         if os.path.isfile(p) and not fn.endswith('.pyc'):
             if prefix in open(p, encoding='utf-8', errors='replace').read():
                 BAD.append('%s: absolute home-directory prefix present' % fn)
+    print('ledger: %s' % os.path.basename(LEDGER))
     print('rows checked: %d (words %d, criterion excerpts %d, row hashes %d, rows with no word yet %d)' %
           (rows, words, crits, hashes, noword))
     print('decision / other-folder hashes checked: %d' % extra)

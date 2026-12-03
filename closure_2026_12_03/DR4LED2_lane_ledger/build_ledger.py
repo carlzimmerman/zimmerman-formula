@@ -13,7 +13,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import rows as R  # noqa: E402
 
-OUT = os.path.join(HERE, 'LEDGER_2026-12-03.md')
+V2 = len(sys.argv) > 1 and sys.argv[1] == 'v2'
+OUT = os.path.join(HERE, 'LEDGER_2026-12-03_v2.md' if V2 else 'LEDGER_2026-12-03.md')
+if len(sys.argv) > 2:
+    OUT = sys.argv[2]
+ALL = R.ROWS + (R.ROWS2 if V2 else [])
+PASS2 = set(id(r) for r in (R.ROWS2 if V2 else []))
 
 
 def git(*a):
@@ -61,8 +66,13 @@ def excerpt(path, key):
 def main():
     L = []
     w = L.append
-    w('# DR4LED2: every Gaia DR4 lane of 2026-12-01, 12-02 and 12-03, in one place')
+    w('# DR4LED2: every Gaia DR4 lane of 2026-12-01, 12-02 and 12-03, in one place' + (' (version 2)' if V2 else ''))
     w('')
+    if V2:
+        w('Version 2, written later on 2026-12-03: the first-pass rows of `LEDGER_2026-12-03.md` (unchanged in that file) plus')
+        w('%d rows for lanes that landed afterwards, each marked "(added in pass 2)". The closing lists are refreshed from the' % len(R.ROWS2))
+        w('files as they stand now; items since settled are listed with where they were settled (section L).')
+        w('')
     w('Bookkeeping only. This ledger copies; it computes no number, interprets nothing and gives no verdict. kappa = 1/2 and')
     w('5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing. The registered-results ledger of release day is')
     w('`closure_2026_12_02/DR4LED1_result_ledger/LEDGER_dr4_2026_12_02_final.md` (unchanged).')
@@ -81,12 +91,12 @@ def main():
     w('')
     counts = {}
     for g, title in R.GROUPS:
-        rows = [r for r in R.ROWS if r['group'] == g]
+        rows = [r for r in ALL if r['group'] == g]
         counts[g] = len(rows)
         w('## %s. %s (%d rows)' % (g, title, len(rows)))
         w('')
         for r in rows:
-            w('### %s' % r['id'])
+            w('### %s%s' % (r['id'], ' (added in pass 2)' if id(r) in PASS2 else ''))
             w('- ROW: `%s`' % r['id'])
             w('- Folder: `%s`' % r['folder'])
             w('- Question: %s' % r['question'])
@@ -121,19 +131,33 @@ def main():
     w('')
     w('## I. Folders of these three days with no criteria, result, pre-registration or decision file (listed, no row)')
     w('')
-    for p, why in R.OTHER:
+    for p, why in R.OTHER + (R.OTHER2 if V2 else []):
         w('- `%s`: %s; %s' % (p, why, commit_text('crit', p) if os.path.isfile(p) else 'folder'))
+    if V2:
+        for line in R.NOT_FOUND:
+            w('- Not found: ' + line)
     w('')
     w('## J. Decisions that are the owner\'s and still open (copied from the files named)')
     w('')
-    for line in R.OPEN_DECISIONS:
+    for line in (R.OPEN_DECISIONS2 if V2 else R.OPEN_DECISIONS):
         w('- ' + line)
     w('')
     w('## K. Checks that are owed (copied from the files named)')
     w('')
-    for line in R.OWED:
+    for line in (R.OWED2 if V2 else R.OWED):
         w('- ' + line)
     w('')
+    if V2:
+        w('## L. Settled since the first pass (with where it was settled)')
+        w('')
+        for line in R.SETTLED2:
+            w('- ' + line)
+        w('')
+        w('## M. Status of first-pass rows that moved (the rows above are unchanged)')
+        w('')
+        for line in R.STATUS_UPDATES:
+            w('- ' + line)
+        w('')
     w('Row count by group: ' + ', '.join('%s %d' % (g, counts[g]) for g, _ in R.GROUPS) +
       '; total %d.' % sum(counts.values()))
     w('')
