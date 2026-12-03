@@ -46,3 +46,12 @@
   harness's own precision.
 - **The new line is |ESD / Sigma| <= 2e-3.** The check's substance is unchanged: a1 uses excess counts (real minus
   background), so the mean density is subtracted by construction.
+
+## D4, 2026-12-03, before any row-12 number of AMENDMENT A4
+
+- **What happened.** The launch chain started the row-12 runs only if the KO2 cache rebuild exited 0. The copied
+  rebuild ends with `sys.exit(0 if kas_ok else 1)`, and KO2's KA-3b fails by design: that failure is why row 12's
+  frozen label is NO VERDICT. So the rebuild exited 1 and row 12 did not start.
+- **The check that it is the same rebuild.** `fbr1_ko2_cache.json` equals RGK1's committed `rgk1_ko2_rerun.json` with
+  0 differences (every value to 1e-9, runtime fields excluded). The cache is the one RGK1 used.
+- **The row-12 runs were started by hand**, with the same three settings A4 names (fix off, fix on, null twin).
