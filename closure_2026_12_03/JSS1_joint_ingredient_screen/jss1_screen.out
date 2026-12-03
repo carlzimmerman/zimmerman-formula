@@ -1,0 +1,21 @@
+C0 form B: clock equation = continuity of N_tot = rho + P_x (the phantom is the clock's charge, H1): True: PASS
+L1 (re-derived) K(Q) dust: k_J^2 = Q*mu**2*(Q + 1)/2 -> mu^2 at Q = 1: PASS
+I1a covariant 1+1: a_m + h_m^n d_n ln Q = 0, max |residual| 2.74e-16 at 40 random points: PASS  -> Q == 1 forces a_m == 0, so Y = 0, P = 0: no law
+I1a reduced: lambda equation is S = Q - 1 = 0: True; A = d_x S (vanishes on it); clock equation = continuity with lambda as an extra pressureless density: True
+LOCK (finite stiffness, reduced): on shell A = -(K/mu^2) d_x rho: PASS  (dust-free => no law; law on => dust gradient mu^2 A / K)
+LOCK at P9, SI, r = 1_kpc: hydrostatic cold 3.47e-08 kg/m^3 against the law's 5.01e-20: ratio 6.93e+11 (a scale, not a solution: the configuration is Jeans-unstable, FBR1 D2)
+LOCK at P9, SI, r = 10_kpc: hydrostatic cold 3.47e-08 kg/m^3 against the law's 5.01e-22: ratio 6.93e+13 (a scale, not a solution: the configuration is Jeans-unstable, FBR1 D2)
+LOCK at P9, SI, r = 100_kpc: hydrostatic cold 3.47e-08 kg/m^3 against the law's 5.01e-24: ratio 6.93e+15 (a scale, not a solution: the configuration is Jeans-unstable, FBR1 D2)
+I1b: every new term is linear in lambda and vanishes for lambda = const in the theta, P, Phi, rho equations; the lambda equation is the clock's own continuity: PASS {'new_terms_in_theta_eq_vanish_for_const_lambda': True, 'new_terms_in_theta_eq_linear_in_lambda': True, 'new_terms_in_P_eq_vanish_for_const_lambda': True, 'new_terms_in_P_eq_linear_in_lambda': True, 'new_terms_in_Phi_eq_vanish_for_const_lambda': True, 'new_terms_in_Phi_eq_linear_in_lambda': True, 'new_terms_in_rho_eq_vanish_for_const_lambda': True, 'new_terms_in_rho_eq_linear_in_lambda': True, 'lambda_eq_is_continuity': True, 'ok': True}
+I2a: sigma equation = continuity of P_x alone (sigma's charge IS the phantom): True; theta keeps dust only: True; zero start stays zero (upwind transport, max |N| 0.0e+00): PASS
+I2b: sigma equation = continuity of rho_s + P_x (form B's H1 on the second clock): PASS
+I2c: sum of the two clock equations = continuity of rho + rho_s + P_x (total charge conserved, exchange local): True; each clock's own charge exchanged: True: PASS
+I4a: clock equation = dust continuity only: True; Phi variation: -rho(t, x) - rho_b(t, x) + Derivative(Phi_N(t, x), (x, 2))/(4*pi*G) = 0 (PhiN sourced by the matter through the Poisson kernel): PASS  -> N1 is met (law sourced without the clock's charge)
+P9: mu_K = 1e9 per Mpc = 3.2408e-14 per m; 1/mu = 206.3 AU; Jeans wavelength 2 pi / mu = 1296 AU (FBR1 D2: unstable above about 1,300 AU)
+M1 at P9 [canonical]: P9 over FLH1's caps 2.8-21.46 per Mpc = +7.67 to +8.55 dex; hydrostatic cold mass / demand by FLH1's mu^2 scaling 7.49e+14-4.40e+16 (line 0.345)
+M1 at P9 [alt]: P9 over FLH1's caps 2.22-16.98 per Mpc = +7.77 to +8.65 dex; hydrostatic cold mass / demand by FLH1's mu^2 scaling 7.46e+14-4.36e+16 (line 0.215)
+CSD1 S-seed D_3 [canonical]: 0.0095-0.0681 (CSD1 RESULT.md:29-37); a constant gain would need 14.7-105.3, spread 0.86 dex; best single gain 39.3 leaves +-0.43 dex against CSD1's 0.10
+CSD1 S-seed D_3 [alt]: 0.0086-0.0616 (CSD1 RESULT.md:29-37); a constant gain would need 16.2-116.3, spread 0.86 dex; best single gain 43.4 leaves +-0.43 dex against CSD1's 0.10
+I3b constant surface source [newtonian_R3_M^1/3]: created/demand ~ M_b^-0.167; spread over log M_b 8-11.5 0.58 dex; best single s leaves +-0.29 dex (CSD1 tolerance 0.10)
+I3b constant surface source [deep_law_R3_M^1/4]: created/demand ~ M_b^-0.250; spread over log M_b 8-11.5 0.88 dex; best single s leaves +-0.44 dex (CSD1 tolerance 0.10)
+ALL DERIVATIONS: PASS
