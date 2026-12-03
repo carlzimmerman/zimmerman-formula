@@ -386,17 +386,32 @@ def cmd_candidates(a):
 
 
 def seal_with_sibling_or_own(csv_bytes, open_path, sealed_path):
+    """the sibling's cs1_seal.seal (criteria section 7; D-CS1-02) when it exists, else the own minimal split. The full CSV is
+    kept only inside the sealed folder (read-only), for the single unsealing at S8; nothing of it is printed."""
+    SEALED.mkdir(parents=True, exist_ok=True)
+    open_path.parent.mkdir(parents=True, exist_ok=True)
     sib = HERE.parent / "cs1_seal.py"
     if sib.exists():
-        import importlib.util
+        import importlib.util, contextlib, io as _io
         spec = importlib.util.spec_from_file_location("cs1_seal", sib)
         m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-        if hasattr(m, "seal_bytes"):
-            r = m.seal_bytes(csv_bytes, open_path, sealed_path)
-            r["sealer"] = "cs1_seal.py (sibling)"
-            return r
+        full = SEALED / (sealed_path.name.replace("_sealed_velocity.csv", "") + "_FULL_sealed.csv")
+        for q in (full, sealed_path):
+            if q.exists():
+                os.chmod(q, 0o644)
+        full.write_bytes(csv_bytes)
+        buf = _io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            sealed_cols, open_cols = m.seal(str(full), str(sealed_path), str(open_path))
+        for q in (full, sealed_path):
+            os.chmod(q, 0o444)
+        n = csv_bytes.count(b"\n") - 1
+        assert sum(1 for _ in open(open_path)) - 1 == n
+        return dict(sealer="cs1_seal.py (sibling) seal()", sealer_sha256=sha_file(sib), full_sha256=hashlib.sha256(csv_bytes).hexdigest(),
+                    full_path=rel(full), open_sha256=sha_file(open_path), sealed_sha256=sha_file(sealed_path), open_path=rel(open_path),
+                    sealed_path=rel(sealed_path), n_pairs=n, sealed_columns=sealed_cols, open_columns=open_cols)
     r = write_parts(csv_bytes, open_path, sealed_path)
-    r["sealer"] = "cs1fb_build.seal_split (own minimal sealer; cs1_seal.py " + ("present without seal_bytes()" if sib.exists() else "absent") + ")"
+    r["sealer"] = "cs1fb_build.seal_split (own minimal sealer; cs1_seal.py absent)"
     return r
 
 
@@ -440,6 +455,35 @@ def one_final(rung, missing, seed_offset, cones, nm, jdir):
     return 0
 
 
+def cmd_ladder(a):
+    """the two ladder rungs that are filters of the final catalogue (dp3_sigma_sys.py lines 77-78: R_chance < 0.001;
+    3.0 <= sep_kAU < 20.0), applied to the open file and, with the same row mask, to the sealed file (never read as values:
+    its lines are carried by position after the pair ids are checked equal)."""
+    name = "wide_binaries_cs1_shell"
+    o = (CAT / f"{name}_open.csv").read_text().splitlines(True)
+    s = (SEALED / f"{name}_sealed_velocity.csv").read_text().splitlines(True)
+    ho, hs = o[0].rstrip("\r\n").split(","), s[0].rstrip("\r\n").split(",")
+    io1, io2, ir, isp = ho.index("source_id1"), ho.index("source_id2"), ho.index("R_chance"), ho.index("sep_kAU")
+    assert len(o) == len(s) and hs[:2] == ["source_id1", "source_id2"]
+    out = {}
+    for tag, keep in (("R_chance_lt_0p001", lambda f: float(f[ir]) < 0.001), ("sep_3_20_kAU", lambda f: 3.0 <= float(f[isp]) < 20.0)):
+        oo, ss = [o[0]], [s[0]]
+        for lo, ls in zip(o[1:], s[1:]):
+            fo, fs = lo.rstrip("\r\n").split(","), ls.split(",", 2)
+            assert fo[io1] == fs[0] and fo[io2] == fs[1]
+            if keep(fo):
+                oo.append(lo); ss.append(ls)
+        po, ps = CAT / f"ladder_{tag}_open.csv", SEALED / f"ladder_{tag}_sealed_velocity.csv"
+        po.write_text("".join(oo))
+        if ps.exists():
+            os.chmod(ps, 0o644)
+        ps.write_text("".join(ss)); os.chmod(ps, 0o444)
+        out[tag] = dict(n_pairs=len(oo) - 1, open=rel(po), open_sha256=sha_file(po), sealed=rel(ps), sealed_sha256=sha_file(ps))
+    (HERE / "shell_ladder_rungs.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -457,6 +501,7 @@ def main():
     f.add_argument("--seed-offset", type=int, default=0)
     f.add_argument("--seeds", type=int, default=0, help="K: build base_k and rung_k for k = 1..K (DP7's per-k builds), sealed, no fit")
     sp.add_parser("gates")
+    sp.add_parser("ladder")
     a = ap.parse_args()
     if a.cmd == "e0":
         return cmd_e0(a)
@@ -468,6 +513,8 @@ def main():
         return cmd_candidates(a)
     if a.cmd == "final":
         return cmd_final(a)
+    if a.cmd == "ladder":
+        return cmd_ladder(a)
     if a.cmd == "gates":
         print(gates_ok())
 
