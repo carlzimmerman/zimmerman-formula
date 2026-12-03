@@ -324,7 +324,10 @@ def cmd_corr_cache(a):
         r = np.load(f)
         p = np.searchsorted(sid, r["source_id"])
         inb = (p < len(sid)) & (sid[np.minimum(p, len(sid) - 1)] == r["source_id"])
-        eq = {c: int((z[c][p[inb]].astype(np.float64) == r[c][inb].astype(np.float64)).sum()) for c in ("parallax_pmra_corr", "parallax_pmdec_corr")}
+        # NaN in both (a NULL correlation in the archive and in bulk) counts as equal; a value against a NaN does not
+        eq = {c: int(((z[c][p[inb]].astype(np.float64) == r[c][inb].astype(np.float64))
+                      | (np.isnan(z[c][p[inb]].astype(np.float64)) & np.isnan(r[c][inb].astype(np.float64)))).sum())
+              for c in ("parallax_pmra_corr", "parallax_pmdec_corr")}
         chk[name] = dict(stars=int(len(r["source_id"])), found_in_bulk=int(inb.sum()), equal=eq, dtype=str(r["parallax_pmra_corr"].dtype))
     rec = dict(step="stage-G correlation cache from the bulk extract", n_stars=int(len(need)), sha256=sha_file(SEXT / "stage_G_corr_primary.npz"),
                check_against_1202_archive=chk)
