@@ -340,7 +340,7 @@ def cmd_filter(a):
             cols_out[c] = v
         p = out / f"{table}_ids.fits"
         Table(cols_out).write(str(p), overwrite=True)
-        files[table] = str(p.relative_to(REPO)); rows[table] = int(len(d[cols[0]])); shas[table] = sha(p.read_bytes())
+        files[table] = str(p.resolve().relative_to(REPO)); rows[table] = int(len(d[cols[0]])); shas[table] = sha(p.read_bytes())
     man["cut12_nss"]["id_files"] = files
     man["cut12_nss"]["id_file_rows"] = rows
     man["cut12_nss"]["id_file_sha256"] = shas
