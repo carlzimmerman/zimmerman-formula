@@ -25,7 +25,7 @@ A new standalone Zenodo record (not a new version of any record), title "Gaia DR
 post hoc", creators and licence as DR4XA1's, related to DR4RES1 v2.0 (10.5281/zenodo.24763220), CLS1
 (10.5281/zenodo.24764103), DR5PRE1 (10.5281/zenodo.24764094) and DR4XA1 (10.5281/zenodo.24798824). Two files:
 
-- `DR4FIRST1_gaia_dr4_first_measurements_2026.pdf` (14 pages): page one (banner, the two parts, the commit dates, the
+- `DR4FIRST1_gaia_dr4_first_measurements_2026.pdf` (15 pages): page one (banner, the two parts, the commit dates, the
   provisional literature scan quoted verbatim with its limits, what is already deposited), then one section per lane with
   the lane's status line, what was measured, sample, method, result numbers, EXACT word, caveats and failed twins (all
   quoted verbatim from its RESULT.md), the result file's sha256, and the commits with dates.
