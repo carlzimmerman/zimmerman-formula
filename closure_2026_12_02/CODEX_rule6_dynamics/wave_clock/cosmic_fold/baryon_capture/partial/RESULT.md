@@ -1,0 +1,42 @@
+# A surviving baryon fold around an assembled compact host
+
+At fixed \(z=1.10\) the early-forming canonical cosmological seed can supply a compact host, a genuine third baryon fold and enough cold charge at that fold. With 90% of the initial ordinary matter eligible for central capture, the baseline run assembles **\(2.433\times10^{10}M_\odot\)** within 2 kpc. Its surviving ordinary third fold lies at **38.13 kpc**, versus **35.90 kpc** assigned to the measured host. It encloses **\(1.879\times10^{11}M_\odot\)** of cold material, **31.9% above** the compact-law requirement, and \(3.421\times10^{10}M_\odot\) of total baryons. The local acceleration is **10.7% above** the law using all those baryons. The force difference grows to **36.3% at one quarter** of the fold radius. [Prespecified comparison](CONTRACT.md) · [All runs and aperture inventories](results.json)
+
+Across the two fixed eligibility fractions, two fixed epochs, two hosts and three numerical settings, 18 partial-capture rows had both a compact host and a surviving ordinary five-to-seven fold. The other six sampled the late seed before a compact host formed. **None of the 18** brought the radius, cold stock and local force simultaneously within 15%. The closest had a maximum fractional discrepancy of 23.1%, from its stock. These repeated grid settings and deterministic seed choices do not give an incidence rate for galaxies.
+
+## Ordinary streams and their mass
+
+Initially the gas and the permanent collisionless ordinary material share exactly the same displacement and radial peculiar velocity at every baryon label. Cold material starts on its own independently supplied map. Both ordinary cohorts feel the same live gravitational field. Until gas at a label is captured, its trajectory coincides with its collisionless ordinary counterpart. The solver evolves that complete non-dark baryon map and the independent dark map. For initial eligible fraction \(f\), the former supplies \((1-f)dM_b\) at every label and another \(f dM_b\) until the label's first inward crossing of the 2 kpc physical surface. On that crossing only the eligible fraction stops there and radiates its incoming radial kinetic energy. Gravitational source mass follows the resulting inventory. No initial compact object, final host mass, force transition, or preferred fold rank is prescribed. [Conservative capture construction](../RESULT.md) · [Partial solver](partial.cpp)
+
+For \(0<f<1\), the full baryon map has positive material weight at every label. Uncaptured gas occupies a subset of those same phase-space streams. Counting both copies would create artificial folds. The geometric edge is the outermost five-to-seven transition of the full baryon map, with separate direct signed preimage counts on either side. At \(f=1\) the full map includes empty tracer orbits, so the counter uses only live gas intervals. At \(f=0\) each host reproduces the no-capture comparison's edge radii to the checked precision. The \(f=1\) control retains no ordinary third fold in any of its positive-host snapshots. It gives \(C/C_L=1.284\) for the early host at \(z=1.10\), reproducing the fully inelastic calculation. Its \(z=0\) ratios are .409 and .351 for the late and early hosts, compared with .400 and .365 in the surface-pinned scheme; the two treatments interpolate the last partially absorbed material element differently. [Counting and numerical controls](check_partial.py)
+
+## Results at fixed epochs
+
+Write \(D=C(<R_3)/C_L(M_c,R_3)\), where \(M_c\) is actual assembled compact mass. The reference radius \(R_A=R_{\rm XJ1}(M_c,z)\) uses that same measured mass. For the actual force diagnostic, \(b\) includes compact, free gas, and residual collisionless baryons inside the physical aperture, hence \(g/g_L=(b+C)/(b+C_L(b,r))\). Results below use the baseline 2 kpc force length.
+
+| Seed, epoch | Eligible gas | \(M_c\), \(10^{10}M_\odot\) | \(R_3/R_A\), kpc/kpc | \(D(R_3)\) | \(g/g_L(R_3)\) | \(g/g_L(R_3/2)\) | \(g/g_L(R_3/4)\) | \(D(R_A)\) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Late, 0 | .50 | 1.070 | 103.06 / 53.94 | .527 | .378 | .465 | .593 | .524 |
+| Late, 0 | .90 | 1.934 | 102.87 / 65.74 | .404 | .383 | .457 | .576 | .409 |
+| Early, 1.10 | .50 | 1.346 | 40.18 / 29.44 | 1.667 | 1.062 | 1.243 | 1.377 | 1.556 |
+| Early, 1.10 | .90 | 2.433 | 38.13 / 35.90 | 1.319 | 1.107 | 1.193 | 1.363 | 1.282 |
+| Early, 0 | .50 | 37.40 | 1,149.54 / 177.06 | .390 | .241 | .371 | .533 | .731 |
+| Early, 0 | .90 | 66.65 | 1,939.19 / 214.84 | .277 | .182 | .256 | .350 | .402 |
+
+The late seed has no compact host at \(z=1.10\) in either mixture. For the early \(z=1.10\) seed the baseline 50% and 90% rows respectively have \(C/b=5.494\) and 5.493 at the ordinary fold. Redistribution gives a significant compact baryon fraction and leaves the edge composition close to the initial mean. Inverting the compact law at the measured cold mass and radius would require \(M_c=C^2/(a_0r^2/G-C)\), or \(4.061\times10^{10}\) and \(4.480\times10^{10}M_\odot\). These exceed even the measured *total* baryons of \(3.467\times10^{10}\) and \(3.421\times10^{10}M_\odot\).
+
+At early \(z=1.10\), doubling the labels and halving the mesh and step with fixed 2 kpc softening gives the 90% row's radius, stock and force ratios **1.047, 1.334, 1.119**. With 1 kpc softening they become **1.153, 1.231, 1.036**. The 50% ratios span 1.338–1.433, 1.606–1.697 and 1.023–1.081 across all three grids. Half-radius forces across the six early configurations exceed the law by 12.9–25.2%, and quarter-radius forces exceed it by 34.9–54.1%. By today, both early mixtures assemble group-scale cores. Their late geometric ranks vary substantially with resolution.
+
+## Was the stock there when the third fold first formed?
+
+For the early 90% launch, a read-only diagnostic tested **every integration drift endpoint from launch** on all three grids. It records the previous and first endpoint with the outermost genuine five-to-seven baryon transition, together with the first endpoint where that transition exceeds twice the force length. Independent signed-stream counting checks each saved event. The output grid and differential equations remain the same as the fixed-epoch experiment.
+
+| Grid | First age bracket, Gyr | First \(R_3\), kpc | Already compact, \(10^9M_\odot\) | First resolved age, Gyr (\(z\)) | Resolved \(R_3/R_A\), kpc/kpc | Resolved compact/cold stock, \(10^9M_\odot\) | Resolved moving \(D\) | Resolved \(g/g_L\) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Baseline | 4.864876–4.865876 | .3297 | 1.139 | 4.920876 (1.26025) | 4.0176 / 15.620 | 2.621 / 11.983 | 2.868 | 1.993 |
+| Finer mesh, same softening | 4.862376–4.862876 | .0717 | 1.060 | 4.901376 (1.26659) | 4.0265 / 14.431 | 2.094 / 14.323 | 3.729 | 2.483 |
+| Finer mesh, 1 kpc softening | 4.817376–4.817876 | .0081 | .554 | 4.851876 (1.28287) | 2.0006 / 11.835 | 1.197 / 4.715 | 3.649 | 2.300 |
+
+The formal first endpoint ratios range from 51 to 5,261. All three radii lie below the force resolution and *inside* the 2 kpc support of the compact baryons; none is a resolved physical stock match there. For each first resolved row a positive compact host is already present, its archive mass interpolation is within range, and the cold mass exceeds the compact requirement at the live fold. The three corresponding demands are \(4.179,3.841,1.292\times10^9M_\odot\). The 1 kpc-softening case first clears the 2 kpc surface by only 0.55 pc. The measured live radius at this stage is just 17–28% of the archive radius assigned to that host. The later near-radius alignment at \(z=1.10\) follows several hundred Myr afterward. This endpoint check establishes a first discrete crossing bracket; it cannot establish the exact continuum fold-birth instant or a zero-softening limit. [Every-step instrument](birth.py) · [Clocks, mass and direct preimage checks](birth.json)
+
+Run `python3 -B check_partial.py --jobs 4` and `python3 -B birth.py` in this directory. The programs compile in temporary storage, conserve each cohort's positive initial mass and record the source hashes. The 50% and 90% fractions are illustrative choices. Their common initial data, perfect central gas capture and radial collisionless continuation provide a finite test of composition and third-rank timing. The nonlinear dark wave, frame, gas thermodynamics and an observationally selected galaxy population are outside this model.
