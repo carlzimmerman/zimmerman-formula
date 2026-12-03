@@ -52,3 +52,16 @@ Form B's constraints act instantaneously along the preferred time slices:
 Which causality criterion should grade gate G8c for form B?
 - A, the light cone: keeps the frozen reading, FAILS.
 - B, one global time: PASSES, recorded as decided after the row was graded.
+
+## A second question, added 2026-12-03 (FBR1 A5): H2's wording and the Jeans branch at P9
+
+- **Under ARA2's H2 as written, P9 adds no gradient instability** (`G8B_H2_AT_P9.md`).
+- **But at P9 the action's own Solar-System spectrum has a long-wavelength gravitational (Jeans) branch.** Every
+  wavelength above about 1,300 AU is unstable, with an e-fold of about 55 Myr. It comes from a mass term, so H2's
+  wording ("positive gradient energy") does not grade it.
+- Only rule 6 keeps the cold component out of the Solar System, and rule 6 is a rule, not part of the action (G0).
+
+**The question:** should G8 grade a Jeans instability of the cold component inside R_3?
+- **No (the wording as frozen):** H2's first step is met at P9, and G8b turns only on the non-radial Pi^6 test.
+- **Yes (a new dated decision, recorded as made after the row was read):** G8b at P9 reads FAILS for the action
+  alone, unless rule 6 is counted as part of the theory.
