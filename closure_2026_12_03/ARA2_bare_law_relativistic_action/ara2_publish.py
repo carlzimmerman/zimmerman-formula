@@ -55,24 +55,31 @@ def sha(p):
 def metadata():
     F = json.load(open(os.path.join(HERE, "ara2_facts.json")))
     src = json.load(open(CREATORS_FROM))["metadata"]
+    # 2026-12-03: title and description brought into line with the revised paper (title and page one of 017c535938);
+    # the label sentence quotes the paper's page one (registered label UNDECIDED on both footings).
     desc = (
-        "<p><b>This construction fails the Solar System.</b> One covariant action (general relativity plus a preferred "
-        "foliation, the khronon, whose acceleration enters one function) whose slow weak-field limit is exactly the wide-binary "
-        "law registered before Gaia DR4 (Arm A: one-field AQUAL with nu = 1/(1 - exp(-sqrt y)), no length), with "
-        "a0 = (1/2) c sqrt(G rho_Lambda), kappa = 1/2 FITTED. It recovers general relativity at high acceleration, sends "
-        "gravitational waves at c, bends light by the same potential that moves matter and has no dark-matter particle. "
-        f"Its Solar-System external-field quadrupole is {F['Q2_canonical_p']} s^-2 (canonical) and {F['Q2_alt_p']} s^-2 (alt), "
-        f"{F['park_canonical_p']}x and {F['park_alt_p']}x the Park et al. 2026 two-sigma bound: FAILS. It also fails the CMB "
-        "without a cold component, leaves clusters short, and its clock constraint acts instantaneously.</p>"
+        "<p><b>This construction fails.</b> One covariant action (general relativity plus a preferred foliation, the "
+        "khronon, whose acceleration enters one function) whose slow weak-field limit, for a system at rest in the clock "
+        "field, is exactly the wide-binary law registered before Gaia DR4 (Arm A: one-field AQUAL with "
+        "nu = 1/(1 - exp(-sqrt y)), no length), with a0 = (1/2) c sqrt(G rho_Lambda), kappa = 1/2 FITTED. For a Sun at rest "
+        f"its Solar-System external-field quadrupole is {F['Q2_canonical_p']} s^-2 (canonical) and {F['Q2_alt_p']} s^-2 (alt), "
+        f"{F['park_canonical_p']}x and {F['park_alt_p']}x the Park et al. 2026 two-sigma bound: FAILS. For the real Sun and "
+        "real wide binaries, which move through the clock field at more than 220 km/s, its own equations strip the effect "
+        "and both go Newtonian. Carried by this clock, the kernel violates the clock-inertia condition (a ghost or tachyon): "
+        "FAILS. It also fails the CMB without a cold component, leaves clusters short, and its clock constraint acts "
+        "instantaneously. It recovers general relativity at high acceleration, sends gravitational waves at c, bends light "
+        "by the same potential that moves matter and has no dark-matter particle.</p>"
         "<p>Written on 2 December 2026, the night Gaia DR4's first wide-binary number came in "
-        f"({F['g_can']} +- {F['s_can']} canonical, {F['g_alt']} +- {F['s_alt']} alt, statistical error only; "
-        "DOI 10.5281/zenodo.24760341), before its systematic error and any registered label exist; nothing here reads that fit "
-        "as a pass or a fail. The adopted theory of the research record remains form B unless its owner decides otherwise. "
-        "The paper adopts nothing and does not say that the data support the theory. AI-assisted research programme; not peer "
-        "reviewed. Footings never pooled.</p>")
+        f"({F['g_can']} +- {F['s_can']} canonical, {F['g_alt']} +- {F['s_alt']} alt, statistical error; "
+        "DOI 10.5281/zenodo.24760341). The registered label is UNDECIDED on both footings: with the systematic error added "
+        "the fit sits +2.19 / +2.75 standard errors from Newton and 0.38 / 0.60 below the bare law's floor, so the "
+        "registered test excludes neither. The adopted theory of the research record remains form B unless its owner "
+        "decides otherwise. The paper adopts nothing and does not say that the data support the theory. AI-assisted "
+        "research programme; not peer reviewed. Footings never pooled.</p>")
     return {"metadata": {
         "upload_type": "publication", "publication_type": "workingpaper", "language": "eng",
-        "title": "The Bare a0 Law Made Relativistic: One Action That Gives the Registered Wide-Binary Law and Fails the Solar System",
+        "title": ("The Bare a0 Law Made Relativistic: One Action, Which Fails the Solar System at Rest, Goes Newtonian in "
+                  "Motion and Is Unhealthy"),
         "version": "1.0", "creators": src["creators"], "description": desc,
         "keywords": ["modified gravity", "MOND", "khronon", "AQUAL", "wide binaries", "Gaia DR4", "Cassini quadrupole",
                      "negative results"],
