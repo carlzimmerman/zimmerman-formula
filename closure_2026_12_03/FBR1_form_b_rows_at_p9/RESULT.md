@@ -46,7 +46,7 @@ How to read the table:
   - The three inner radius groups now sit within 1 sigma, against 7-12 sigma short before.
 - **Why it still fails.**
   - The 0.5-1.1 Mpc group stays short by 3.1-3.4 sigma in the CENTRAL corner, 5.5-5.8 sigma in the FAVOURABLE corner and
-    11.6-11.7 sigma uncorrected.
+    11.6-11.8 sigma uncorrected.
   - At the central corner the 1.3-2.7 Mpc group is over-predicted by 0.67 dex (15 sigma). The measured neighbours now
     carry full rule-6 halos out to turnaround, and their summed lensing overshoots the data there.
   - No corner passes chi^2: the best is 186 / 48.
