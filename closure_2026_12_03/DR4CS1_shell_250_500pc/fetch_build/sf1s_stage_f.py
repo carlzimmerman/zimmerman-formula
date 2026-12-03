@@ -145,10 +145,15 @@ def main():
         P("candidate density for the needed rows done")
     gate = {}
     if a_.full_nc:
-        Nc = np.empty(len(Xc))
-        for f in range(10):
-            tr, te = fold != f, fold == f
-            Nc[te] = BC.kde_density(Xc[tr], Xc[te], len(Xc))
+        ckA = out / "ckpt_Nc_full.npy"
+        if ckA.exists():
+            Nc = np.load(ckA)
+        else:
+            Nc = np.empty(len(Xc))
+            for f in range(10):
+                tr, te = fold != f, fold == f
+                Nc[te] = BC.kde_density(Xc[tr], Xc[te], len(Xc))
+            np.save(ckA, Nc)
         gate["Nc_needed_rows_bit_equal"] = int((Nc[need].view(np.uint64) == Nc_need_full[need].view(np.uint64)).sum())
         gate["Nc_needed_rows_compared"] = int(len(need))
         P(f"gate: Nc on the needed rows bit-equal to the full computation on {gate['Nc_needed_rows_bit_equal']:,} of {len(need):,}")
