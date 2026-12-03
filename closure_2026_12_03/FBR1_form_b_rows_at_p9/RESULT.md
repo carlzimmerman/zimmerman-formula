@@ -110,6 +110,48 @@ sign diagnostic is `fbr1_g11a_audit_diag.py`.
 - The favourable corner, which uses the two-halo term and no a1, is unchanged (chi^2 186-196).
 - **G11a stands as FAILS, now on a mass budget that counts each region once.**
 
+## Scorecard rows 12 and 13 re-graded with the audit's fix (AMENDMENT A4; D4). Information only
+
+A4 was committed alone first (8ef7675095). Copies of RGK1's scripts are generated with asserted substitutions
+(`make_fbr1_r1213.py`, with diffs). The fix: lens-neighbour pairs at d < r_ta(lens) carry their baryons only.
+
+**The adopted scorecard words cannot move: rows 12 and 13 stay NO POWER / NO POWER.** Both rest on frozen known
+answers that failed (KO2's KA-3b; ONE1's kernel KA-N), and the neighbour convention enters neither. What moves is what
+RGK1 reported beside them.
+
+**Checks:**
+- The KO2 cache rebuild equals RGK1's committed rerun with 0 differences (D4).
+- With the fix off, both chains reproduce RGK1's committed outputs with 0 deviation; so does the row-12 null twin
+  (r_ta x 0).
+- KA-X1 (the baryon point = pi) passes.
+- The r_ta second route agrees (stored x_ta is where the cold mass reaches X, to 2.6e-12; `fbr1_rta_check.out`).
+- Pairs inside r_ta (real + shuffles): row 12 4.05 M of 78.4 M; row 13 1.07 M of 18.3 M (canonical), 1.07 M of
+  19.3 M (alt).
+
+**Row 12** (RGK1's reported comparison; word rule |d| <= 2 consistent; d in s_tot; `fbr1_r12_grade.out`):
+
+| type, design | canonical: committed -> fixed | alt: committed -> fixed | word moves? |
+|---|---|---|---|
+| late, primary | CONSISTENT, d +0.75 -> **MISSES (data above), d +2.80** (R_pred 0.140 -> -0.235) | CONSISTENT, +0.75 -> **MISSES, +2.85** (0.140 -> -0.243) | **YES, both footings** |
+| late, untied | MISSES, +3.52 -> MISSES, +3.24 | the same | no |
+| early, primary | MISSES, +4.92 -> MISSES, +13.92 | MISSES, +4.92 -> MISSES, +14.19 | no (further away) |
+| early, untied | MISSES, +3.16 -> MISSES, +3.30 | MISSES, +3.17 -> MISSES, +3.30 | no |
+
+R_pred is a fitted amplitude of the design's outer-field template, so it can be negative.
+
+**Row 13** (RGK1's post hoc A1 label; `fbr1_r13_grade.out`):
+
+| footing | committed: z all / late / early / type diff, chi^2 | fixed | label | word |
+|---|---|---|---|---|
+| canonical | +0.210 / -1.128 / +0.670 / +1.259, 0.91 | +0.593 / -1.297 / +1.108 / +1.574, 2.11 | PASSES -> **PASSES** | READING UNCHANGED -> **READING UNCHANGED, FRAGILE (k = 1)** |
+| alt | +0.698 / -1.025 / +1.113 / +1.308, 1.36 | +1.051 / -1.188 / +1.523 / +1.605, 2.69 | PASSES -> **PASSES** | FRAGILE (k = 1) -> the same |
+
+**For the owner's dated decision (erratum material, nothing changed here):**
+- Row 12's reported late-type comparison in the primary design reads MISSES on both footings once each region is
+  counted once.
+- Row 13's post hoc label holds, now FRAGILE on canonical as well as alt.
+- Neither adopted word (NO POWER, NO POWER) moves.
+
 ## Candidate not run: the outer cluster shear computed under rule 6
 
 Ill-posed. Clusters are faster than v*(z), so rule 6 keeps the reference layout at every radius. That is the layout

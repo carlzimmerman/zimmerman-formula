@@ -182,6 +182,12 @@ FBR1 (`FBR1_form_b_rows_at_p9/`, criteria committed alone, origin def8bb4cd9) gr
   - Checks: KRR1's harness reproduces its committed chi^2 exactly; an independent SI projection agrees within 0.07 %;
     the R_fold twin prints NO VERDICT.
 - **G13a, the outer cluster shear: FAILS on both footings at P9**, carried from the adopted rule-6 scorecard (row 20).
+- **Scorecard rows 12 and 13 with the audit's fix (A4, information):**
+  - The adopted words stay NO POWER / NO POWER.
+  - Row 12's reported late-type comparison (primary design) moves from CONSISTENT to MISSES, data above, on both
+    footings.
+  - Row 13's post hoc label stays PASSES on both footings, now FRAGILE on canonical too.
+  - This is erratum material for the owner.
 - **G0b at P9: FAILS AT P9 TOO.** JCL1's obstruction does not depend on the stiffness. Its 'one length' result is
   confirmed at P9 (`FBR1_form_b_rows_at_p9/G0B_AT_P9.md`), so the joint stays NOT CONSTRUCTIBLE.
 - **H2 at the superseded mu_K = 0:** the finer ladder meets every spectrum line (2.3 % against 5 %). At P9 the Jeans
