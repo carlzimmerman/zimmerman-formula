@@ -395,3 +395,9 @@ for the components only.
 accept the DR4CS1 chance-alignment check as matching within tolerance (same verdict for all 13,131 pairs), so the
 replication can run unattended?" the owner also answered "Yes, accept it". The gate was already settled by decision
 2026-12-03b (re-worded test, which passes); this answer agrees with it and changes nothing.
+
+**D-CS1-L03 (lead; owner decision 2026-12-03d, before unsealing).** DP10 stopped on one main-catalogue source missing from
+the bulk cone file. Identified (`fetch_build/dp10_identify.py` / `.json`): source 2284298873439076864 at 0.99992 of pair
+5444's cone radius (9 mas inside the edge; present in the cone file under another pair), parallax 2.572 mas against the
+pair's about 3.63 mas, so it cannot change cut 13. Owner: "Identify it; else drop its pair" -> explained, cones used, no pair
+dropped. The driver's DP10 step is marked done by the lead with this record; DP10's own output is unchanged.
