@@ -79,3 +79,10 @@ ESA's error text: "cannot take logarithm of a negative number": the database eva
 negative parallax before the parallax >= 0.12 cut. The predicate now reads `LOG10(ABS(g.parallax) + 0.000000001)`;
 for every row with parallax >= 0.12 it equals the frozen expression to 4e-8 mag, and the server-side M_obs window is
 only a margin ([-1.5, 1.5] around the applied [-1, 1]), so the selected rows are the same. Same change in the DR3 query.
+
+## D10. Order: DR4 scored before the DR3 rehearsal (the DR3 route blocked)
+The DR3 rehearsal job has sat in the ARI mirror's queue since 21:23Z (and a first one since 18:44Z) without starting.
+The DR4 fetch finished at 01:02Z (48 files, 825,409 rows, hashes in the fetch log). The full frozen code path (fetch
+format aside) was already rehearsed end to end on a tilted mock disc of 1.05e6 stars (non-scoring; R0 cell 75.3 vs
+truth 76.25). The DR4 run goes first; the DR3 rehearsal (ARI, else ESA logged in, one job at a time) is reported when it
+lands and can change no DR4 number. Committed before the DR4 scoring run.
