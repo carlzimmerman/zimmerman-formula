@@ -29,4 +29,11 @@ From 14:32 to 16:04 EST every ARI request timed out (pyvo's 10 s read timeout) o
 first queue gave up on all three DR4 tables. ESA still answers 429. `ocr1_fetch.py` now gives ARI a 180 s read
 timeout; the queue retries each table up to 12 times, 10 minutes apart, one query at a time. Query text unchanged.
 
+## D5 (2026-12-02, 20:14 EST, no DR4 row read yet): the owner runs the logged-in fetch queue
+
+The owner ("Yes, use login", relayed earlier today; D2) started `ocr1_fetch_queue.sh` himself, logged in through
+the DP9 hook, writing the lane's data folder. This session stopped its own anonymous ESA DR3 queue and its ARI DR4
+queue so the two never write the same files. No credential is read, printed or stored by this lane; the query text
+is unchanged. Files from the owner's queue are used as they land (sha256 printed in the run output).
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
