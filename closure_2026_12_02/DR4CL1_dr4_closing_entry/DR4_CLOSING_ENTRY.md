@@ -16,7 +16,8 @@ Gaia DR4 does not separate form B from LCDM. Every Milky Way test written for th
 sigma for both sides, and a search for a sharper DR4 test (alone or with outside data on the same objects) found none
 that reaches 3 sigma with a computable form-B prediction. Form B and LCDM both predict Newtonian wide binaries; the DR4
 wide-binary fit sits 2.7-3.0 sigma above both before its systematic error, and a post hoc check finds the same excess
-already present below 2 kAU, where both predict Newton. No 5-sigma no-go for LCDM survives its escapes; its sharpest sore spot is FIRE-2's dwarf RAR slope (3.2 sigma on
+already present below 2 kAU, where both predict Newton. The 250-500 pc replication (DR4CS1) reads UNDECIDED: a
+smaller excess, about 2 sigma above Newton and about 2 sigma below the 250 pc size. No 5-sigma no-go for LCDM survives its escapes; its sharpest sore spot is FIRE-2's dwarf RAR slope (3.2 sigma on
 the slope, 1.9 after look-elsewhere), where form B passes. Form B's
 relativistic family stays open only through rule 6; without rule 6 it is empty.
 
@@ -26,6 +27,7 @@ relativistic family stays open only through rule 6; without rule 6 it is empty.
 |---|---|---|---|
 | Release session, DR4RES1 early note | DR4 wide-binary gamma-hat (registered chain) | gamma-hat 1.1375 +- 0.0475 canonical / 1.1575 +- 0.0487 alt; form B's 1.000 at +2.67 / +2.99 sigma_tot, "not a kill"; NO LABEL until sigma_sys | DOI 10.5281/zenodo.24760341 |
 | DR4SX1 (post hoc, information only) | the same excess outside 2-30 kAU | EXCESS ALREADY PRESENT BELOW 2 kAU: +0.0377 +- 0.0063 (6.0 sigma) at 0.3-2 kAU against +0.0545 +- 0.0090 at 2-30 kAU | 99d19911ec |
+| DR4CS1 (2026-12-03) | replication on 13,111 new pairs at 250-500 pc | UNDECIDED both footings: gamma-hat 1.0525 +- 0.0365 canonical / 1.0450 alt; +2.00 / +1.6-1.8 sigma above the shell's Newton reference, -1.66 / -2.1-2.3 sigma below the 250 pc size; neither REPLICATED nor NOT REPLICATED | 395f188704 |
 | RPC1 | Newtonian control: registered method on 3,327 DR4 close resolved pairs | PRIMARY PASS (gamma_th 1.070, gamma_fl 0.955 inside 0.95-1.05); secondary UNDECIDED (gamma_mix 1.058 +- 0.019) | dd8b86a7fc |
 | BMS1 | DR4 dynamical masses and an nss_multiplicity companion veto | mass scale r = 0.958 +- 0.010, gamma-hat shift +0.0003 / +0.0016; veto shift 0.00 / -0.10 sigma_fit; twins fail their strict rules (reported) | c59caa83c0 |
 | QAC1 | Sun's acceleration from the DR4 quasar glide, g_R = 2.668 +- 0.120e-10 m/s^2 | form B EXCLUDED, LCDM predicted halo CONSISTENT, PREDICTED HALO PREFERRED, both footings | 42c023a3c1 |
@@ -50,7 +52,8 @@ relativistic family stays open only through rule 6; without rule 6 it is empty.
 
 ## 4. What would change it
 
-- The registered sigma_sys for the DR4 wide binaries (release session).
+- The registered sigma_sys and label for the 250 pc DR4 wide binaries (release session); DR4CS1 did not replicate
+  or refute the 250 pc size.
 - Published low-acceleration RAR slopes for NIHAO and EAGLE (LNG2's open escapes), or the FIRE-2 m12 set.
 - OCR1's frozen BHB run (the two halo routes disagree at 3.0 sigma).
 - A derivation of rule 6, or physics that does its job.
