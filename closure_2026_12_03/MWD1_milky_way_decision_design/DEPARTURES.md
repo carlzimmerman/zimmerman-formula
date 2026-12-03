@@ -52,3 +52,18 @@ without the owner, because any fix that passes would be a gate re-tuned after a 
     sample's measured k = 0.93 +- 0.09), test the pulls against the random part only, and widen or recalibrate the
     pull window for the distance-error scatter.
 - Either way the as-frozen G2 reading is printed first, always.
+
+## D2 (2026-12-03, about 06:00 UTC): the COUNT exceeds the frozen stop; the DR4 fetch waits for the owner
+
+The release-day session ran criteria 5(b)'s COUNT, logged in, through the DP9 hook. MWD1 never handled the login.
+Result: **24,615,914** rows, above the frozen 20,000,000. As frozen, nothing was fetched, and no chunk file exists. The
+query log is outside the repo (`mwd1_dr4/mwd1_dr4_fetch.log`).
+
+The owner chooses one of:
+- **(i)** raise the stop to 25 M rows (about 3-6 GB; WHERE unchanged);
+- **(ii)** a dated amendment tightening the WHERE before any row, for example `logg < 2.5` in place of
+  `logg < 3.0 OR logg IS NULL`, which drops the Zhang-logg bracket's null-logg rows;
+- **(iii)** stop design B here.
+
+The Zhang+23 download and index continue (capped at 1 MB/s at the coordinating session's request). The velocity step
+also stays held for D1.
