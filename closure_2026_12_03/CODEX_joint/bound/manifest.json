@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "claim_id": "joint-1-radial-bound",
+  "repository": {
+    "commit": "10600e4a4da6209847d885421cb75aa6fc026193",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "-B",
+    "closure_2026_12_03/CODEX_joint/force_bound.py",
+    "closure_2026_12_03/CODEX_joint/bound/result.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "Python",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "macOS-26.5.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "For each saved halo, matching the law at 10 kpc requires kappa>0.4, at 30 kpc kappa<0.4, even allowing both signs and arbitrary field sources.",
+    "coefficient_domain": "exact rational inequalities on decimal inputs, approximate bracket endpoints",
+    "conventions": "G=4.30091e-6 kpc (km/s)^2 per solar mass, native two accelerations and kpc conversion. Fixed width geometry.",
+    "inputs": [
+      "closure_2026_12_03/CODEX_joint/history_run/collapse.json",
+      "closure_2026_12_03/CODEX_joint/width_run/collapse.json"
+    ],
+    "bounds": {
+      "snapshots": 22
+    },
+    "non_claims": [
+      "Frozen snapshot masses, no statement on other trajectories."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-03T18:42:15.182942+00:00",
+    "runtime_seconds": 0.040502,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 60,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "closure_2026_12_03/CODEX_joint/force_bound.py",
+    "closure_2026_12_03/CODEX_joint/history_run/collapse.json",
+    "closure_2026_12_03/CODEX_joint/width_run/collapse.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "closure_2026_12_03/CODEX_joint/force_bound.py",
+      "sha256": "0d5198733d717ec66fa717da5c9f79e29705c73ad140c90c5a187155d08efc0d",
+      "sha256_after": "0d5198733d717ec66fa717da5c9f79e29705c73ad140c90c5a187155d08efc0d"
+    },
+    {
+      "path": "closure_2026_12_03/CODEX_joint/history_run/collapse.json",
+      "sha256": "b42391f6b40e31c9b91f935d77e21b59293c78f022c33dce2f43b01de1ee8541",
+      "sha256_after": "b42391f6b40e31c9b91f935d77e21b59293c78f022c33dce2f43b01de1ee8541"
+    },
+    {
+      "path": "closure_2026_12_03/CODEX_joint/width_run/collapse.json",
+      "sha256": "378408400372b31316e4a818a7c63558df45a062ebc25a622359f2dbb470dc86",
+      "sha256_after": "378408400372b31316e4a818a7c63558df45a062ebc25a622359f2dbb470dc86"
+    }
+  ],
+  "output_directory": "closure_2026_12_03/CODEX_joint/bound",
+  "declared_results": [
+    "closure_2026_12_03/CODEX_joint/bound/result.json"
+  ],
+  "outputs": [
+    {
+      "path": "closure_2026_12_03/CODEX_joint/bound/stdout.txt",
+      "sha256": "69f6d961fa14a7e0e295ad5b1839cd57b3f7933ffae1d523979fca1178dfa2ec",
+      "kind": "log"
+    },
+    {
+      "path": "closure_2026_12_03/CODEX_joint/bound/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "closure_2026_12_03/CODEX_joint/bound/result.json",
+      "sha256": "9d06b0b162384f44ad44118b21040ad73042d78460999783900ccb08366b1a51",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

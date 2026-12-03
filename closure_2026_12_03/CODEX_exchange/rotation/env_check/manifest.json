@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "claim_id": "exchange-2-SPARC-shape-env_check",
+  "repository": {
+    "commit": "a87d6e9a2856fb8296e98c0a5884ccaae871e3b9",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "-B",
+    "closure_2026_12_03/CODEX_exchange/rotation/shape.py",
+    "closure_2026_12_03/CODEX_exchange/env_check/snapshots.npz",
+    "closure_2026_12_03/CODEX_exchange/rotation/env_check/summary.json.gz"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "Python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "numpy",
+        "version": "1.26.2"
+      }
+    ],
+    "hardware": "macOS-26.5.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Measure the log speed and acceleration residuals for the entire snapshot suite on mass-matched SPARC galaxies in the 10 to 30 kpc radial interval, and test sensitivity to baryonic force matching and stellar weights. Test sensitivity of slopes in matched galaxies spanning a factor 1.5 or more in radius to substituting the SPARC disk force at fixed cold and added field profile, and to ordinary least-squares slopes.",
+    "coefficient_domain": "float64, deterministic",
+    "conventions": "Compact captured mass vs disk+bulge+1.33HI. Nominal disk and bulge M/L .5,.7, repeated with common factors .8 and 1.2. Signed component velocity squares. Gravity from cumulative mb+md+mfield, baryons mb. Interpolate with piecewise power laws. Equal weight per galaxy and equal weight per retained point within each galaxy.",
+    "inputs": [
+      "Lelli et al. SPARC Galaxy Sample, Mass Models and Bulges",
+      "exchange-2 saved snapshots, see execution_artifacts"
+    ],
+    "bounds": {
+      "rmin_kpc": 10,
+      "rmax_kpc": 30,
+      "mass_width_dex": 0.05,
+      "wider_width_dex": 0.1,
+      "quality_max": 2,
+      "inclination_min_deg": 30,
+      "relative_speed_error_max": 0.1
+    },
+    "non_claims": [
+      "No galaxy-specific fit, redshift extrapolation, population model, test of intrinsic scatter or statistical exclusion. Observations and launch histories differ."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-03T19:16:31.383495+00:00",
+    "runtime_seconds": 0.520501,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 60.0,
+    "max_output_bytes": 2097152,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "closure_2026_12_03/CODEX_exchange/rotation/shape.py",
+    "closure_2026_12_03/CODEX_exchange/rotation/compare.py",
+    "closure_2026_12_03/CODEX_exchange/rotation/Bulges.mrt",
+    "reviews/ugc08286_profile_2026_10_20/data/SPARC_Lelli2016c.mrt",
+    "reviews/ugc08286_profile_2026_10_20/data/MassModels_Lelli2016c.mrt",
+    "closure_2026_12_03/CODEX_exchange/env_check/snapshots.npz"
+  ],
+  "input_artifacts": [
+    {
+      "path": "closure_2026_12_03/CODEX_exchange/rotation/shape.py",
+      "sha256": "7d35e796ff05c60a4f17a1a56b0bedd603ecc84723a8842e112b1e586d8e2539",
+      "sha256_after": "7d35e796ff05c60a4f17a1a56b0bedd603ecc84723a8842e112b1e586d8e2539"
+    },
+    {
+      "path": "closure_2026_12_03/CODEX_exchange/rotation/compare.py",
+      "sha256": "b5612408d210bc0a5b56e5cb398640fde062158022a7d0b8e29b056150172a7f",
+      "sha256_after": "b5612408d210bc0a5b56e5cb398640fde062158022a7d0b8e29b056150172a7f"
+    },
+    {
+      "path": "closure_2026_12_03/CODEX_exchange/rotation/Bulges.mrt",
+      "sha256": "5af4fb0706df8cd097eded2ca7749fe3fb3240314afed333f84ab8c00b662a84",
+      "sha256_after": "5af4fb0706df8cd097eded2ca7749fe3fb3240314afed333f84ab8c00b662a84"
+    },
+    {
+      "path": "reviews/ugc08286_profile_2026_10_20/data/SPARC_Lelli2016c.mrt",
+      "sha256": "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243",
+      "sha256_after": "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243"
+    },
+    {
+      "path": "reviews/ugc08286_profile_2026_10_20/data/MassModels_Lelli2016c.mrt",
+      "sha256": "9108994b12cc401b94a1768beca61c53ec354779385c9c9cc571049f3043244c",
+      "sha256_after": "9108994b12cc401b94a1768beca61c53ec354779385c9c9cc571049f3043244c"
+    },
+    {
+      "path": "closure_2026_12_03/CODEX_exchange/env_check/snapshots.npz",
+      "sha256": "630fa616c5a099aa95867f3605abd7df5204afce667c9e70aa0f53fa29fdd983",
+      "sha256_after": "630fa616c5a099aa95867f3605abd7df5204afce667c9e70aa0f53fa29fdd983"
+    }
+  ],
+  "output_directory": "closure_2026_12_03/CODEX_exchange/rotation/env_check",
+  "declared_results": [
+    "closure_2026_12_03/CODEX_exchange/rotation/env_check/summary.json.gz"
+  ],
+  "outputs": [
+    {
+      "path": "closure_2026_12_03/CODEX_exchange/rotation/env_check/stdout.txt",
+      "sha256": "1604c8fdd08954db39aa915b7a1b67bf8da3bde2321ed4b02dc5f475fea37d14",
+      "kind": "log"
+    },
+    {
+      "path": "closure_2026_12_03/CODEX_exchange/rotation/env_check/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "closure_2026_12_03/CODEX_exchange/rotation/env_check/summary.json.gz",
+      "sha256": "54f267bdd456e32f1092733e72cfa8c8411a2fedf72c65c5d813f6ce406887d6",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

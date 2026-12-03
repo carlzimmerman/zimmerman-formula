@@ -1,0 +1,60 @@
+{
+  "claim_id": "exchange-2-impulse",
+  "mathematics": {
+    "assertion_tested": "Does the rotation force stay within 15% of the Form B target at sampled radii from 10–30 kpc, and what cumulative profiles predict lensing of those same objects? Tabulate paired zero-scattering, force-off, always-on and late-activation controls, exchange diagnostics and sensitivities.",
+    "coefficient_domain": "double precision, two separate native calibrations",
+    "conventions": "Physical kpc, Gyr, solar mass. sigma in cm^2/g; positive compact and cold masses. phi=psi prescribed. Outputs at z=0.30 and early at 1.10. Spectral profiles fixed. Gas capture 90% at 2 kpc. Perturbation amplitudes chosen from pilot compact masses. Central-impulse encounters. Negative rate codes select density-suppressed positive rates. Capture subset uses 45% eligible gas.",
+    "inputs": [
+      "canonical and alternate early and late archived wave launch from z=10"
+    ],
+    "bounds": {
+      "strict": 30,
+      "capture": 24,
+      "strict_check": 16
+    },
+    "non_claims": [
+      "No intrinsic prior on the shared exchange rate or cosmic turn-on. No evolved field waves, halos imposed or independent population fit."
+    ]
+  },
+  "execution_artifacts": [
+    "closure_2026_12_03/CODEX_exchange/evolve.cpp",
+    "closure_2026_12_03/CODEX_exchange/scatter.hpp",
+    "closure_2026_12_03/CODEX_exchange/launch.py",
+    "closure_2026_12_03/CODEX_exchange/test_halos.py",
+    "closure_2026_12_02/CODEX_rule6_dynamics/wave_clock/cosmic_fold/evolve.cpp",
+    "closure_2026_12_02/CODEX_rule6_dynamics/wave_clock/cosmic_fold/run.py",
+    "closure_2026_12_02/CODEX_rule6_dynamics/wave_clock/cosmic_fold/baryon_capture/partial/partial.cpp",
+    "closure_2026_12_02/CODEX_rule6_dynamics/wave_clock/cosmic_fold/baryon_capture/check.py",
+    "closure_2026_12_02/CODEX_rule6_dynamics/wave_clock/initial_spectrum/profiles/canonical_wave_b3_z1.csv",
+    "closure_2026_12_02/CODEX_rule6_dynamics/wave_clock/initial_spectrum/profiles/alt_wave_b3_z1.csv",
+    "fable52_push/COL1_clock_collapse/col1_lib.py",
+    "closure_2026_11_06/KD1_unpinned_kq_dust/kd1.json",
+    "closure_2026_12_02/CODEX_rule6_dynamics/wave_clock/initial_spectrum/profiles/canonical_wave_b1_z0.csv",
+    "closure_2026_12_02/CODEX_rule6_dynamics/wave_clock/initial_spectrum/profiles/alt_wave_b1_z0.csv",
+    "closure_2026_12_03/CODEX_exchange/strict.py",
+    "closure_2026_12_03/CODEX_exchange/impulse.hpp"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.9.6"
+    },
+    {
+      "name": "numpy",
+      "version": "1.26.2"
+    },
+    {
+      "name": "scipy",
+      "version": "1.11.4"
+    },
+    {
+      "name": "clang++",
+      "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+    }
+  ],
+  "randomness": {
+    "used": true,
+    "generator": "C++ std::mt19937_64 individual seeds 51, 127, 349 recorded per row",
+    "seed": 51
+  }
+}
