@@ -103,3 +103,13 @@ are controls.
    phase A (about 235,000 stars) needs weeks, not the GO line's "about 6 hours". The fetch runs in the stated order; the
    driver waits for it to end (DONE or the 60 GB cap). Stated here so the owner can choose a faster route (an archive login
    with 5,000 ids per request, or ESA's SFTP route on request) or a smaller field sample; no such change is made by the lane.
+
+## D-EA1-L01 (lead, 2026-12-03 about 04:25 UTC, transport): bulk readers deferred until DR4CS1's bulk reads end
+
+The lead's brief allowed "at most 1 bulk connection" beside DR4CS1. That was wrong: DR4CS1's download already used all 8 of
+the frozen 8-connection limit to ESA's bulk repository, so a 9th would exceed it. The lead stopped `ea1a_nss_ids.py`
+(about 0.14 GB read, no output written) and its chained `ea1a_a4_info.py` before it started. Both are requeued by a
+background waiter that starts them, one connection each in turn, only when DR4CS1's fetch driver STATUS reads DONE (all
+its bulk reads finished); then `ea1a_samples.py controls`. The DataLink fetch (a different host, gea.esac.esa.int, at most
+2 connections) is unaffected; its A2 queue needs the control ids only after the A1 catalogue stars, days away at the
+anonymous rate. No rule, threshold or sample definition changes.
