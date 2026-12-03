@@ -11,3 +11,9 @@
   stopped (no fit had started) and restarted with `VET1_FIT_GATE=idle`, VET1's own mode for after the release-day
   loop: it still waits while any heavy job (build_catalog, wide_binary_pipeline, seed_sweep, nss_off_rung) is alive.
   Same for A1 and A2 fits. Nothing else changed.
+- **D3 (2026-12-03, 03:15 UTC).** The A2 fetch from ESA TAP gave up: call 1 drew HTTP 429 on all 6 tries, 10 minutes apart
+  (02:21-03:12 UTC; `ipd_fetch.log`). As AMENDMENT_A2 section 1 allows, the same query (same ids, same columns, same
+  1,999-id calls) is sent to the ARI Heidelberg mirror (`twv1_ipd_fetch_ari.py`, which differs from the frozen script
+  only in the TAP endpoint). Before the switch, a two-id test query on ARI (the base catalogue's first pair) printed
+  both stars' amplitudes, 0.0552 and 0.1096, both below 0.15, so that pair passes I2. No other amplitude was seen before
+  the fetch.
