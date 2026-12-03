@@ -243,7 +243,7 @@ if __name__ == "__main__":
     t = B["tex"].replace(blk, ""); i = t.find("\\section*{Part II."); B["tex"] = t[:i] + blk.replace("PART II", "PART I") + t[i:]
     TW.append(("T3 a moved label (a Part II section moved into Part I)", B))
     B = copy.deepcopy(A); B["tex"] = B["tex"].replace("\\textbf{Method.} For each mass class", "\\textbf{Method.} The data support a boost. For each mass class", 1); TW.append(("T4 a forbidden word in free text", B))
-    B = copy.deepcopy(A); B["lean"] = B["lean"].replace("(2.668 ", "(2.678 ", 1); B["mut"] = B["mut"].replace("(2.668 ", "(2.678 ", 1); TW.append(("T5 a Lean literal off its printed number", B))
+    B = copy.deepcopy(A); B["lean"] = B["lean"].replace("((2.668 : ℝ)", "((2.678 : ℝ)", 1); B["mut"] = B["mut"].replace("((2.668 : ℝ)", "((2.678 : ℝ)", 1); TW.append(("T5 a Lean literal off its printed number", B))
     B = copy.deepcopy(A); hh = git("rev-parse", "--short=10", "origin/main~5").strip()
     B["tex"] = re.sub(r"(%%BEGIN LANE QAC1 .*?result added in )([0-9a-f]+)", lambda mm: mm.group(1) + hh, B["tex"], count=1, flags=re.S); TW.append(("T6 a wrong commit hash", B))
     B = copy.deepcopy(A); B["tex"] = B["tex"].replace("\\textbf{Method.} For each mass class", "\\textbf{Method.} About 7.25 sigma. For each mass class", 1); TW.append(("T7 a free-text number not in the result file", B))
