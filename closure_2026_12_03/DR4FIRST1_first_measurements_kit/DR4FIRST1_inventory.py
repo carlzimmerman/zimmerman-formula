@@ -67,7 +67,8 @@ def commits(rel):
     add = add.splitlines()[-1] if add else None
     on_origin = gitb("show", f"origin/main:{rel}") == gitb("show", f"HEAD:{rel}") and add is not None
     ladd = git("log", "--diff-filter=A", "--format=%h %cs", "--", rel); ladd = ladd.splitlines()[-1] if ladd else None
-    return dict(add=add, last=last, on_origin=on_origin, local_add=ladd)
+    llast = git("log", "-1", "--format=%h %cs", "--", rel)
+    return dict(add=add, last=last, on_origin=on_origin, local_add=ladd, local_last=llast)
 
 def deposited(lid, rel):
     proof = []; status = "NOT DEPOSITED"; s = sha_head(rel)

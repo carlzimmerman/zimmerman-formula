@@ -162,12 +162,16 @@ def audit(A):
         add = re.search(r"result added in ([0-9a-f]+) (\d{4}-\d{2}-\d{2})", mt); last = re.search(r"last changed in ([0-9a-f]+) (\d{4}-\d{2}-\d{2})", mt)
         if not (crit and add and last): bf.append(f"{lid}: commit line incomplete"); continue
         for path, h, d in ((crit.group(1), crit.group(2), crit.group(3)), (rel, add.group(1), add.group(2)), (rel, last.group(1), last.group(2))):
-            ok = git("cat-file", "-e", h + "^{commit}") is not None and subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", h, "origin/main"]).returncode == 0
+            anc = "HEAD" if ("LOCAL ONLY" in mt and h == last.group(1)) else "origin/main"
+            ok = git("cat-file", "-e", h + "^{commit}") is not None and subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", h, anc]).returncode == 0
             ok = ok and (git("show", "-s", "--format=%cs", h) or "").strip() == d and path in (git("show", "--name-only", "--format=", h) or "").split()
             if not ok: bf.append(f"{lid}: {h} {d} {path}")
-        lo = (git("log", "origin/main", "-1", "--format=%h", "--", rel) or "").strip()
-        if not lo or not lo.startswith(last.group(1)[:7]) and not last.group(1).startswith(lo): bf.append(f"{lid}: last change on origin/main is {lo}")
-    chk("C6 (f) every cited commit exists, is on origin/main, touches the path, carries the printed date", not bf, "; ".join(bf[:3]))
+        local = "LOCAL ONLY" in mt
+        ref = "HEAD" if local else "origin/main"
+        lo = (git("log", ref, "-1", "--format=%h", "--", rel) or "").strip()
+        if not lo or not lo.startswith(last.group(1)[:7]) and not last.group(1).startswith(lo): bf.append(f"{lid}: last change on {ref} is {lo}")
+        if local and git("show", f"origin/main:{rel}", binary=True) == git("show", f"HEAD:{rel}", binary=True): bf.append(f"{lid}: marked LOCAL ONLY but equal on origin/main")
+    chk("C6 (f) every cited commit exists, is on origin/main (or, marked LOCAL ONLY, on HEAD), touches the path, carries the printed date", not bf, "; ".join(bf[:3]))
     bs = []
     for lid, part, rel, block, pos in lanes:
         m = re.search(r"sha256 ([0-9a-f]{64})", metas[lid]); hb = git("show", f"HEAD:{rel}", binary=True)

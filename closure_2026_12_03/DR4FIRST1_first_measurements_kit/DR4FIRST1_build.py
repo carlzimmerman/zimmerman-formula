@@ -46,7 +46,8 @@ for L in LANES:
     row = BYID[L["id"]]; L["row"] = row
     if L.get("part") is None: L["part"] = row["part"]
     head = norm(git("show", f"HEAD:{row['result']}").decode())
-    cited = row["result_commits"]["last"].split()[0]
+    rc0 = row["result_commits"]; L["local_only"] = not rc0["on_origin"]
+    cited = (rc0["last"] if rc0["on_origin"] else rc0["local_last"]).split()[0]
     at = norm(git("show", f"{cited}:{row['result']}").decode())
     for k in ("status", "sample", "numbers", "word", "caveats"):
         for q in L[k]:
@@ -221,7 +222,7 @@ for part, head in (("I", "Part I. Criteria frozen before the lane's DR4 data wer
         extra = ""
         if row["status"] == "ARCHIVE ONLY":
             extra = " Its result file is already a member of the archive of the excess-anatomy record (doi:10.5281/zenodo.24798824) at this sha256, but that note's text does not state it."
-        T.append(r"\noindent\textbf{Record.} " + meta(f"Result file {row['result']}, sha256 {row['sha256']}. Criteria {row.get('criteria') or 'none'} added in {cm(cc.get('add'))}; result added in {cm(rc.get('add'))}, last changed in {cm(rc.get('last'))} (origin/main commit, commit date)." + extra))
+        T.append(r"\noindent\textbf{Record.} " + meta(f"Result file {row['result']}, sha256 {row['sha256']}. Criteria {row.get('criteria') or 'none'} added in {cm(cc.get('add'))}; result added in {cm(rc.get('add'))}, last changed in " + (f"{cm(rc.get('last'))} (origin/main commit, commit date)." if not L["local_only"] else f"{cm(rc.get('local_last'))} (LOCAL ONLY: a later change on this repository's main branch, not yet on origin/main, where the file was last changed in {cm(rc.get('last'))}).") + extra))
         T.append(f"%%END LANE {L['id']}")
 T.append(r"\section*{Certificate and files}")
 T.append(r"\noindent A Lean 4 certificate (DR4FIRST1.lean, " + str(len(TH)) + r" theorems) checks the arithmetic of the comparisons this note prints: that each printed sigma distance, ratio or difference is consistent with its printed inputs under half a unit of every last digit, and each printed threshold comparison. It checks nothing about the physics or the lanes' code. Its mutant, every theorem negated, fails on every theorem. Files: this note and an archive holding each lane's criteria, result and departures files, the scan, the inventory with its proof for every lane, and the kit, with the sha256 of every file. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.")

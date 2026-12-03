@@ -43,8 +43,8 @@ Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
 - criteria `closure_2026_12_02/RPC1_resolved_pair_newtonian_control/FROZEN_CRITERIA.md` added 2cb1f1844c 2026-12-02 (origin/main)
 - proof: DR4XA1 (10.5281/zenodo.24798824): `closure_2026_12_03/DR4XA1_excess_anatomy_note/deposit/DR4XA1_archive_manifest.json` holds `closure_2026_12_02/RPC1_resolved_pair_newtonian_control/RESULT.md` with sha256 cf70d5c37db8c21d... = HEAD; note source `closure_2026_12_03/DR4XA1_excess_anatomy_note/deposit/DR4XA1_dr4_excess_anatomy_2026.tex` prints neither `RPC1` nor a headline token
 ### TWV1  (NOT DEPOSITED; IN: DR4 measurement lane; ledger class: AUDIT / TRANSPORT; note part II)
-- result `closure_2026_12_02/TWV1_hidden_triple_veto_variant/RESULT.md` sha256 53f7a89f955119a0e33594cc296da31b76c2105992401f36cc5fcc06af3f1660
-- result added f7dc9cc9ee 2026-12-02, last changed f7dc9cc9ee 2026-12-02 (origin/main); HEAD copy on origin/main: True
+- result `closure_2026_12_02/TWV1_hidden_triple_veto_variant/RESULT.md` sha256 a1f7056b1852033a0a374416393233da71de53a595544431ad6654cbbe3596c9
+- result added f7dc9cc9ee 2026-12-02, last changed dda9044879 2026-12-03 (origin/main); HEAD copy on origin/main: True
 - criteria `closure_2026_12_02/TWV1_hidden_triple_veto_variant/FROZEN_CRITERIA.md` added d8fefabcd6 2026-12-02 (origin/main)
 - proof: no published archive holds the result file; no published note source names TWV1
 ### DR4AN2  (NOT DEPOSITED; IN: DR4 measurement lane; ledger class: POST HOC; note part II)

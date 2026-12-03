@@ -525,4 +525,34 @@ theorem TWV1_V1_alt_shift :
     (((1.1525 : ℝ) - (0.00005 : ℝ)) - ((1.1575 : ℝ) + (0.00005 : ℝ))) / ((0.0487 : ℝ) - (0.00005 : ℝ)) ≤ (((-0.10) : ℝ) + (0.005 : ℝ)) ∧ (((-0.10) : ℝ) - (0.005 : ℝ)) ≤ (((1.1525 : ℝ) + (0.00005 : ℝ)) - ((1.1575 : ℝ) - (0.00005 : ℝ))) / ((0.0487 : ℝ) + (0.00005 : ℝ)) := by
   norm_num [abs_lt]
 
+-- lane TWV1: printed 4,290 is consistent with 1 * 7,416 + -1 * 3,126 under half a unit of every printed last digit
+theorem TWV1_I2_count :
+    ((7416 : ℝ) + (-1 : ℝ) * (3126 : ℝ)) ≤ (4290 : ℝ) ∧ (4290 : ℝ) ≤ ((7416 : ℝ) + (-1 : ℝ) * (3126 : ℝ)) := by
+  norm_num [abs_lt]
+
+-- lane TWV1: printed 42 % is consistent with 100 * 3,126 / 7,416 under rounding
+theorem TWV1_I2_share :
+    (3126 : ℝ) / (7416 : ℝ) * (100 : ℝ) ≤ ((42 : ℝ) + (0.5 : ℝ)) ∧ ((42 : ℝ) - (0.5 : ℝ)) ≤ (3126 : ℝ) / (7416 : ℝ) * (100 : ℝ) := by
+  norm_num [abs_lt]
+
+-- lane TWV1: printed -1.26 is consistent with (1.0775 - 1.1375) / 0.0475 under half a unit of every printed last digit
+theorem TWV1_I2_canonical_shift :
+    (((1.0775 : ℝ) - (0.00005 : ℝ)) - ((1.1375 : ℝ) + (0.00005 : ℝ))) / ((0.0475 : ℝ) - (0.00005 : ℝ)) ≤ (((-1.26) : ℝ) + (0.005 : ℝ)) ∧ (((-1.26) : ℝ) - (0.005 : ℝ)) ≤ (((1.0775 : ℝ) + (0.00005 : ℝ)) - ((1.1375 : ℝ) - (0.00005 : ℝ))) / ((0.0475 : ℝ) + (0.00005 : ℝ)) := by
+  norm_num [abs_lt]
+
+-- lane TWV1: printed -1.13 is consistent with (1.1025 - 1.1575) / 0.0487 under half a unit of every printed last digit
+theorem TWV1_I2_alt_shift :
+    (((1.1025 : ℝ) - (0.00005 : ℝ)) - ((1.1575 : ℝ) + (0.00005 : ℝ))) / ((0.0487 : ℝ) - (0.00005 : ℝ)) ≤ (((-1.13) : ℝ) + (0.005 : ℝ)) ∧ (((-1.13) : ℝ) - (0.005 : ℝ)) ≤ (((1.1025 : ℝ) + (0.00005 : ℝ)) - ((1.1575 : ℝ) - (0.00005 : ℝ))) / ((0.0487 : ℝ) + (0.00005 : ℝ)) := by
+  norm_num [abs_lt]
+
+-- lane TWV1: |-1.26| < 2 as printed
+theorem TWV1_I2_canonical_below_2 :
+    |((-1.26) : ℝ)| < (2 : ℝ) := by
+  norm_num [abs_lt]
+
+-- lane TWV1: |-1.13| < 2 as printed
+theorem TWV1_I2_alt_below_2 :
+    |((-1.13) : ℝ)| < (2 : ℝ) := by
+  norm_num [abs_lt]
+
 end DR4FIRST1
