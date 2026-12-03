@@ -28,7 +28,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-DATA = REPO / "real_research" / "data" / "widebinaries" / "dr4ea1"
+DATA = Path(os.environ.get("EA1_DATA", str(REPO / "real_research" / "data" / "widebinaries" / "dr4ea1")))   # override: code tests only
 RAW, COMP = DATA / "raw", DATA / "compact"
 EXT = REPO / "real_research" / "data" / "widebinaries" / "dr4_extract"
 DRAFT = REPO / "closure_2026_12_03" / "DR4EA1_epoch_astrometry_companion_screen_DRAFT"

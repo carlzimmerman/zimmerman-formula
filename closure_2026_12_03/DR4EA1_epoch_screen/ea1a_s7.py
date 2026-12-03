@@ -58,13 +58,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--R", type=int, default=64)
     ap.add_argument("--nproc", type=int, default=4)
+    ap.add_argument("--test-catalog", default="", help="CODE TEST ONLY: a synthetic catalogue (the real non-velocity columns "
+                    "with v_perp_kms drawn from a Newtonian model); reads the dry-run S5 / S6 outputs, writes into data/dry_run/")
     a = ap.parse_args()
-    must = [f"{LANE}/{n}" for n in ("s5_calibration.json", "s5_controls.json", "s5_kchecks.json", "s5_injection.json",
-                                    "s5_hashes.json", "S5_SUMMARY.md", "s6_h4ea.json", "s6_h4ea.out")]
-    ok, why = committed_ok(must)
-    if not ok:
-        print(f"S7 REFUSED: {why} (S5 and S6 outputs must be committed before the velocity column is opened)")
-        return 4
+    global CAT, HERE
+    if a.test_catalog:
+        CAT = Path(a.test_catalog); HERE = DATA / "dry_run"
+        P("CODE TEST on a synthetic catalogue (not data; nothing here is a result)")
+    else:
+        must = [f"{LANE}/{n}" for n in ("s5_calibration.json", "s5_controls.json", "s5_kchecks.json", "s5_injection.json",
+                                        "s5_hashes.json", "S5_SUMMARY.md", "s6_h4ea.json", "s6_h4ea.out")]
+        ok, why = committed_ok(must)
+        if not ok:
+            print(f"S7 REFUSED: {why} (S5 and S6 outputs must be committed before the velocity column is opened)")
+            return 4
     sys.path.insert(0, str(CS1))
     import cs1_harness as H            # noqa: E402  read-only; hash-checks the frozen pipeline and DP8 at import
     import cs1_mocks as CM             # noqa: E402
