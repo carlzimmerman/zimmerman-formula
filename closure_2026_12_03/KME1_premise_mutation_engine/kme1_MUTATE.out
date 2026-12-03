@@ -1,0 +1,191 @@
+KME1 mutation engine on premise A  [MUTATE: F1 f = 1/2 -> 1]
+criteria FROZEN_CRITERIA.md (3a9276f18d); kappa = f sqrt(m s Q); canonical rho_DE, alt rho_total (Omega_L symbolic, 0.6847 at the end)
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
+
+mutants per footing: 151200  consistent: 538  inconsistent: 150662
+inconsistent by first failed clause:
+   1:S2 not with C3 or C4                            12096
+   1:S3 sources no field or length                   30240
+   1:S4 only with C3 and L6                          29484
+   1:S5 only with C5 and L6                          29484
+   2:C1 cone needs a solid-angle count                 864
+   2:closed shape needs the full-sky count            7776
+   2:count exceeds the full sky                        576
+   2:coupling already holds its count                32400
+   2:two directions only at D=1                        288
+   3:C3-C5 ball D=3 only                              3366
+   3:Gauss needs a closed region                       432
+   4:cylinder only at D=3                              576
+   5:C3 and C4 define no edge field                    126
+   5:L6 needs a rate or curvature equation             414
+   5:condition needs a ball at D=3                    1134
+   5:condition needs a ball or cone at D=3             612
+   5:no linear field in a cone                         162
+   6:Schwarzschild reading needs L5                    248
+   6:de Sitter reading needs the Hubble radius         254
+   6:no finite acceleration reaches c                  130
+
+exact kappa = 1/2, canonical footing: all mutants 228, consistent 0
+exact kappa = 1/2 for every Omega_L, alt footing: all mutants 164, consistent 0
+inconsistent mutants that land on 1/2 (never graded): 228
+
+known-answer checks:
+  [FAIL] KA1 premise A gives 1/2 -- 1
+  [PASS] KA2 S1 C4 L6 F3 = sqrt(8pi/3) -- 2*sqrt(6)*sqrt(pi)/3
+  [PASS] KA3 S1 C1 ball L5 F2 = sqrt(2pi/3) -- sqrt(6)*sqrt(pi)/3
+  [FAIL] KA4 S1 C1 O6 cone L1 F1 = sqrt(pi) -- 2*sqrt(pi)
+  [PASS] KA5 S2 C1 ball L5 F2 = sqrt(4pi/3) -- 2*sqrt(3)*sqrt(pi)/3
+  [PASS] KA6 L2b and L3 identical for every mutant 
+  [PASS] KA7 L4b with S1 gives X = 32/(3 pi) -- 32/(3*pi)
+  [PASS] KA8 no kappa depends on G, c or rho 
+
+consistent exact-1/2 mutants (canonical footing):
+  classes: TRIVIAL-A 0, TRIVIAL-K 0, other 0
+
+surplus targets for the exact hits (kind-matched, FROZEN section 5):
+  T1 cold share 5.41 +- 0.10: NOT REACHABLE (no axis holds baryons or the cold component)
+  T2 caustic index k = 3: NOT REACHABLE (no axis counts caustics; D = 3 is a different kind: NUMEROLOGY if cited)
+  T3 blend scale b/rho_DE = 1: NOT SURPLUS (every exact hit reads S1 on the footing: rho_DE is put in, not got out)
+  T4 Omega_L: footing coherence solved above; every exact hit gives Omega_L = 1 (pure vacuum), measured 0.6847 +- 0.0073: MISS
+  T5 a0(z): every exact hit reads rho_DE: a0 follows sqrt(rho_DE), the law's own design, no new number
+  T6 Lambda = 32 pi a0^2/c^4: identity of kappa = 1/2 (KFP1 E2), never counts
+  T7 second footing: the same premise on rho_total gives kappa_alt = 1/2 (a different a0, 1.13e-10 vs 9.36e-11);
+     one premise cannot give both; read on rho_DE it implies kappa_alt = sqrt(Omega_L)/2 = 0.4137, which is the law, not surplus
+
+distinct consistent kappa values: canonical 41, alt 58
+canonical footing (closed form, value, #mutants, register / KVR1 value duplicates |d| < 5e-4, distance to 0.551+-0.043 and 0.417+-0.095):
+  2*(2 - sqrt(2))/pi                   0.37292     4  e.g. S1.C1.O2.H2.L4a.F6.D1    reg - kvr1 -  (-4.1 / -0.5 sigma)
+  -1 + sqrt(2)                         0.41421     5  e.g. S1.C1.O1.H1.L1.F6.D1     reg - kvr1 -  (-3.2 / -0.0 sigma)
+  2*(-1 + sqrt(2))/sqrt(pi)            0.46739     2  e.g. S1.C1.O4.H2.L4a.F6.D2    reg - kvr1 -  (-1.9 / +0.5 sigma)
+  4*(-1 + sqrt(2))/pi                  0.52739     4  e.g. S2.C1.O2.H2.L4a.F6.D1    reg - kvr1 -  (-0.5 / +1.2 sigma)
+  4*sqrt(3)*(-1 + sqrt(2))/(3*sqrt(pi))   0.53970     3  e.g. S1.C1.O6.H2.L4a.F6.D3    reg - kvr1 -  (-0.3 / +1.3 sigma)
+  2 - sqrt(2)                          0.58579    10  e.g. S1.C1.O2.H1.L1.F6.D1     reg - kvr1 -  (+0.8 / +1.8 sigma)
+  2*(2 - sqrt(2))/sqrt(pi)             0.66099     6  e.g. S1.C1.O4.H4.L4a.F6.D2    reg - kvr1 -  (+2.6 / +2.6 sigma)
+  sqrt(pi)*(-1 + sqrt(2))              0.73417     6  e.g. S1.C1.O3.H1.L1.F6.D2     reg - kvr1 -  (+4.3 / +3.3 sigma)
+  4*sqrt(6)*(-1 + sqrt(2))/(3*sqrt(pi))   0.76324     6  e.g. S1.C1.O6.H2.L4b.F6.D3    reg - kvr1 -  (+4.9 / +3.6 sigma)
+  -2 + 2*sqrt(2)                       0.82843     5  e.g. S2.C1.O2.H1.L1.F6.D1     reg - kvr1 -  (+6.5 / +4.3 sigma)
+  2*sqrt(pi)*(-sqrt(3) + sqrt(6))/3    0.84775     4  e.g. S1.C1.O6.H2.L1.F6.D3     reg - kvr1 -  (+6.9 / +4.5 sigma)
+  2*sqrt(2)/pi                         0.90032    12  e.g. S1.C1.O2.H2.L4a.F1.D1    reg - kvr1 -  (+8.1 / +5.1 sigma)
+  4*(-1 + sqrt(2))/sqrt(pi)            0.93478     6  e.g. S1.C1.O6.H4.L4a.F6.D3    reg - kvr1 -  (+8.9 / +5.5 sigma)
+  1                                    1.00000    15  e.g. S1.C1.O1.H1.L1.F1.D1     reg K154 kvr1 -  (+10.4 / +6.1 sigma)
+  sqrt(pi)*(2 - sqrt(2))               1.03828    14  e.g. S1.C1.O4.H1.L1.F6.D2     reg - kvr1 -  (+11.3 / +6.5 sigma)
+  8*sqrt(3)*(-1 + sqrt(2))/(3*sqrt(pi))   1.07939     3  e.g. S2.C1.O6.H2.L4b.F6.D3    reg - kvr1 -  (+12.3 / +7.0 sigma)
+  2/sqrt(pi)                           1.12838     6  e.g. S1.C1.O4.H2.L4a.F1.D2    reg - kvr1 -  (+13.4 / +7.5 sigma)
+  2*sqrt(6)*sqrt(pi)*(-1 + sqrt(2))/3   1.19890    12  e.g. S1.C1.O6.H2.L2a.F6.D3    reg - kvr1 -  (+15.1 / +8.2 sigma)
+  4/pi                                 1.27324    12  e.g. S2.C1.O2.H2.L4a.F1.D1    reg - kvr1 -  (+16.8 / +9.0 sigma)
+  4*sqrt(3)/(3*sqrt(pi))               1.30294     9  e.g. S1.C1.O6.H2.L4a.F1.D3    reg - kvr1 -  (+17.5 / +9.3 sigma)
+  4*(2 - sqrt(2))/sqrt(pi)             1.32198     2  e.g. S2.C1.O6.H4.L4a.F6.D3    reg - kvr1 -  (+17.9 / +9.5 sigma)
+  sqrt(2)                              1.41421    30  e.g. S1.C1.O2.H1.L1.F1.D1     reg K148 kvr1 -  (+20.1 / +10.5 sigma)
+  sqrt(6)*sqrt(pi)/3                   1.44720     6  e.g. S1.C1.O6.H2.L5.F2.D3     reg K133,K392,K456,K729 kvr1 R01/R17 sqrt(2pi/3)  (+20.8 / +10.8 sigma)
+  2*sqrt(pi)*(-1 + sqrt(2))            1.46835    19  e.g. S1.C1.O6.H1.L1.F6.D3     reg - kvr1 -  (+21.3 / +11.1 sigma)
+  2*sqrt(2)/sqrt(pi)                   1.59577    18  e.g. S1.C1.O4.H4.L4a.F1.D2    reg - kvr1 -  (+24.3 / +12.4 sigma)
+  4*sqrt(pi)*(-sqrt(3) + sqrt(6))/3    1.69550     6  e.g. S2.C1.O6.H2.L2a.F6.D3    reg - kvr1 -  (+26.6 / +13.5 sigma)
+  sqrt(pi)                             1.77245    18  e.g. S1.C1.O3.H1.L1.F1.D2     reg - kvr1 -  (+28.4 / +14.3 sigma)
+  4*sqrt(6)/(3*sqrt(pi))               1.84264    18  e.g. S1.C1.O6.H2.L4b.F1.D3    reg - kvr1 -  (+30.0 / +15.0 sigma)
+  2                                    2.00000    15  e.g. S2.C1.O2.H1.L1.F1.D1     reg - kvr1 R02 2  (+33.7 / +16.7 sigma)
+  2*sqrt(3)*sqrt(pi)/3                 2.04665    18  e.g. S1.C1.O6.H2.L1.F1.D3     reg - kvr1 R19 sqrt(4pi/3)  (+34.8 / +17.2 sigma)
+  2*sqrt(pi)*(2 - sqrt(2))             2.07656    12  e.g. S1.C3.O7.H2.L6.F6.D3     reg - kvr1 -  (+35.5 / +17.5 sigma)
+  4/sqrt(pi)                           2.25676    18  e.g. S1.C1.O6.H4.L4a.F1.D3    reg - kvr1 -  (+39.7 / +19.4 sigma)
+  sqrt(2)*sqrt(pi)                     2.50663    42  e.g. S1.C1.O4.H1.L1.F1.D2     reg - kvr1 -  (+45.5 / +22.0 sigma)
+  8*sqrt(3)/(3*sqrt(pi))               2.60588     9  e.g. S2.C1.O6.H2.L4b.F1.D3    reg - kvr1 -  (+47.8 / +23.0 sigma)
+  2*sqrt(6)*sqrt(pi)/3                 2.89441    42  e.g. S1.C1.O6.H2.L2a.F1.D3    reg K023,K146,K184,K327,K455,K666 kvr1 R06/R09 sqrt(8pi/3)  (+54.5 / +26.1 sigma)
+  4*sqrt(2)/sqrt(pi)                   3.19154     6  e.g. S2.C1.O6.H4.L4a.F1.D3    reg - kvr1 -  (+61.4 / +29.2 sigma)
+  2*sqrt(pi)                           3.54491    57  e.g. S1.C1.O6.H1.L1.F1.D3     reg - kvr1 -  (+69.6 / +32.9 sigma)
+  4*sqrt(3)*sqrt(pi)/3                 4.09331    18  e.g. S2.C1.O6.H2.L2a.F1.D3    reg K637,K638 kvr1 -  (+82.4 / +38.7 sigma)
+  4*sqrt(pi)*(2 - sqrt(2))             4.15312     1  e.g. S4.C3.O7.H2.L6.F6.D3     reg - kvr1 -  (+83.8 / +39.3 sigma)
+  2*sqrt(2)*sqrt(pi)                   5.01326    36  e.g. S1.C3.O7.H2.L6.F1.D3     reg K624,K738 kvr1 -  (+103.8 / +48.4 sigma)
+  4*sqrt(2)*sqrt(pi)                  10.02651     3  e.g. S4.C3.O7.H2.L6.F1.D3     reg - kvr1 -  (+220.4 / +101.2 sigma)
+alt footing (closed form in Omega_L, value at 0.6847, #mutants; distance to 0.465+-0.076 and 0.345+-0.078):
+  2*(2 - sqrt(2))/pi                         0.37292     4  (-1.2 / +0.4 sigma)
+  2*(2 - sqrt(2))*sqrt(3*Omega_L - 1)/pi     0.38288     4  (-1.1 / +0.5 sigma)
+  -1 + sqrt(2)                               0.41421     5  (-0.7 / +0.9 sigma)
+  (-1 + sqrt(2))*sqrt(3*Omega_L - 1)         0.42527     5  (-0.5 / +1.0 sigma)
+  2*(-1 + sqrt(2))/sqrt(pi)                  0.46739     2  (+0.0 / +1.6 sigma)
+  2*(-1 + sqrt(2))*sqrt(3*Omega_L - 1)/sqrt(pi)   0.47987     2  (+0.2 / +1.7 sigma)
+  4*sqrt(3)*(-1 + sqrt(2))/(3*sqrt(pi))      0.53970     3  (+1.0 / +2.5 sigma)
+  4*(-sqrt(3) + sqrt(6))*sqrt(3*Omega_L - 1)/(3*sqrt(pi))   0.55410     3  (+1.2 / +2.7 sigma)
+  2 - sqrt(2)                                0.58579     5  (+1.6 / +3.1 sigma)
+  (2 - sqrt(2))*sqrt(3*Omega_L - 1)          0.60142     5  (+1.8 / +3.3 sigma)
+  2*(2 - sqrt(2))/sqrt(pi)                   0.66099     4  (+2.6 / +4.1 sigma)
+  2*(2 - sqrt(2))*sqrt(3*Omega_L - 1)/sqrt(pi)   0.67863     4  (+2.8 / +4.3 sigma)
+  sqrt(pi)*(-1 + sqrt(2))                    0.73417     6  (+3.5 / +5.0 sigma)
+  sqrt(pi)*(-1 + sqrt(2))*sqrt(3*Omega_L - 1)   0.75377     6  (+3.8 / +5.2 sigma)
+  4*sqrt(6)*(-1 + sqrt(2))/(3*sqrt(pi))      0.76324     3  (+3.9 / +5.4 sigma)
+  (-4/3 + 4*sqrt(2)/3)*sqrt(18*Omega_L - 6)/sqrt(pi)   0.78362     3  (+4.2 / +5.6 sigma)
+  2*sqrt(pi)*(-sqrt(3) + sqrt(6))/3          0.84775     4  (+5.0 / +6.4 sigma)
+  2*sqrt(pi)*(-sqrt(3) + sqrt(6))*sqrt(3*Omega_L - 1)/3   0.87038     5  (+5.3 / +6.7 sigma)
+  2*sqrt(2)/pi                               0.90032    12  (+5.7 / +7.1 sigma)
+  2*sqrt(6*Omega_L - 2)/pi                   0.92435    12  (+6.0 / +7.4 sigma)
+  4*(-1 + sqrt(2))/sqrt(pi)                  0.93478     2  (+6.2 / +7.6 sigma)
+  4*(-1 + sqrt(2))*sqrt(3*Omega_L - 1)/sqrt(pi)   0.95973     2  (+6.5 / +7.9 sigma)
+  1                                          1.00000    15  (+7.0 / +8.4 sigma)
+  sqrt(3*Omega_L - 1)                        1.02669    15  (+7.4 / +8.7 sigma)
+  sqrt(pi)*(2 - sqrt(2))                     1.03828     8  (+7.5 / +8.9 sigma)
+  sqrt(pi)*(2 - sqrt(2))*sqrt(3*Omega_L - 1)   1.06599     8  (+7.9 / +9.2 sigma)
+  2/sqrt(pi)                                 1.12838     6  (+8.7 / +10.0 sigma)
+  2*sqrt(3*Omega_L - 1)/sqrt(pi)             1.15850     6  (+9.1 / +10.4 sigma)
+  2*sqrt(6)*sqrt(pi)*(-1 + sqrt(2))/3        1.19890     7  (+9.7 / +10.9 sigma)
+  2*sqrt(6)*sqrt(pi)*(-1 + sqrt(2))*sqrt(3*Omega_L - 1)/3   1.23090     6  (+10.1 / +11.4 sigma)
+  4*sqrt(3)/(3*sqrt(pi))                     1.30294     9  (+11.0 / +12.3 sigma)
+  4*sqrt(9*Omega_L - 3)/(3*sqrt(pi))         1.33772     9  (+11.5 / +12.7 sigma)
+  sqrt(2)                                    1.41421    15  (+12.5 / +13.7 sigma)
+  sqrt(6)*sqrt(pi)/3                         1.44720     6  (+12.9 / +14.1 sigma)
+  sqrt(6*Omega_L - 2)                        1.45196    15  (+13.0 / +14.2 sigma)
+  2*sqrt(pi)*(-1 + sqrt(2))                  1.46835    11  (+13.2 / +14.4 sigma)
+  sqrt(6)*sqrt(pi)*sqrt(3*Omega_L - 1)/3     1.48583     6  (+13.4 / +14.6 sigma)
+  2*sqrt(pi)*(-1 + sqrt(2))*sqrt(3*Omega_L - 1)   1.50754    11  (+13.7 / +14.9 sigma)
+  2*sqrt(2)/sqrt(pi)                         1.59577    12  (+14.9 / +16.0 sigma)
+  2*sqrt(6*Omega_L - 2)/sqrt(pi)             1.63837    12  (+15.4 / +16.6 sigma)
+  sqrt(pi)                                   1.77245    18  (+17.2 / +18.3 sigma)
+  sqrt(pi)*sqrt(3*Omega_L - 1)               1.81977    18  (+17.8 / +18.9 sigma)
+  4*sqrt(6)/(3*sqrt(pi))                     1.84264     9  (+18.1 / +19.2 sigma)
+  4*sqrt(18*Omega_L - 6)/(3*sqrt(pi))        1.89182     9  (+18.8 / +19.8 sigma)
+  2*sqrt(3)*sqrt(pi)/3                       2.04665    12  (+20.8 / +21.8 sigma)
+  2*sqrt(pi)*(2 - sqrt(2))                   2.07656     1  (+21.2 / +22.2 sigma)
+  2*sqrt(3)*sqrt(pi)*sqrt(3*Omega_L - 1)/3   2.10129    19  (+21.5 / +22.5 sigma)
+  4/sqrt(pi)                                 2.25676     6  (+23.6 / +24.5 sigma)
+  4*sqrt(3*Omega_L - 1)/sqrt(pi)             2.31700     6  (+24.4 / +25.3 sigma)
+  sqrt(2)*sqrt(pi)                           2.50663    24  (+26.9 / +27.7 sigma)
+  sqrt(2)*sqrt(pi)*sqrt(3*Omega_L - 1)       2.57354    24  (+27.7 / +28.6 sigma)
+  2*sqrt(6)*sqrt(pi)/3                       2.89441    23  (+32.0 / +32.7 sigma)
+  2*sqrt(6)*sqrt(pi)*sqrt(3*Omega_L - 1)/3   2.97167    18  (+33.0 / +33.7 sigma)
+  2*sqrt(pi)                                 3.54491    33  (+40.5 / +41.0 sigma)
+  2*sqrt(pi)*(2 - sqrt(2))*sqrt(3*Omega_L + 1)   3.62899     1  (+41.6 / +42.1 sigma)
+  2*sqrt(pi)*sqrt(3*Omega_L - 1)             3.63953    33  (+41.8 / +42.2 sigma)
+  2*sqrt(2)*sqrt(pi)                         5.01326     3  (+59.8 / +59.8 sigma)
+  2*sqrt(2)*sqrt(pi)*sqrt(3*Omega_L + 1)     8.76116     3  (+109.2 / +107.9 sigma)
+distinct canonical values with a register value duplicate: 6 of 41; with a KVR1 duplicate: 4
+register rows whose kappa column is 0.5 (the exact hits duplicate them by value): -
+
+decoy ranks (consistent canonical mutants landing exactly):
+  1     15
+  2     15
+  1/4   0
+  1/3   0
+  1/2   0
+  2/3   0
+  3/4   0
+  3/2   0
+  rank of 1/2: 3 of 8
+
+shuffle null (20000 draws, seed 20261203; slot values pooled as contributions to kappa^2, consistency kept):
+  observed exact hits 0; null mean 4.207, P(E_exact >= observed) = 1.0000
+  observed mechanical joint landings 0 (all NUMEROLOGY, kind not matched); null mean 3.542, P(E_joint >= observed) = 1.0000
+  kind-matched joint landings observed: 0 (no exact hit reproduces any target of its kind)
+  level fixed in advance: P <= 0.0027
+
+checks:
+  [FAIL] KA1 premise A gives 1/2
+  [PASS] KA2 S1 C4 L6 F3 = sqrt(8pi/3)
+  [PASS] KA3 S1 C1 ball L5 F2 = sqrt(2pi/3)
+  [FAIL] KA4 S1 C1 O6 cone L1 F1 = sqrt(pi)
+  [PASS] KA5 S2 C1 ball L5 F2 = sqrt(4pi/3)
+  [PASS] KA6 L2b and L3 identical for every mutant
+  [PASS] KA7 L4b with S1 gives X = 32/(3 pi)
+  [PASS] KA8 no kappa depends on G, c or rho
+  [PASS] K-CLASS every exact hit classed
+checks: 7/9 pass
+
+ENGINE WORD: NO EXACT MUTANT
+  0 consistent exact hits: TRIVIAL-A 0, TRIVIAL-K 0, non-trivial 0; surplus 0
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.

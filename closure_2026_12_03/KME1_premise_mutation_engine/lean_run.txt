@@ -1,0 +1,123 @@
+KME1 Lean run log. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
+Toolchain: Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+lean-toolchain: leanprover/lean4:v4.34.0-rc2; Mathlib rev 85e3a25e006c35636f0e53b0e9296caca2685bc0; project folder fable_independent_2026/lean_2026 used unchanged (same as KFP1).
+
+Commands (run from fable_independent_2026/lean_2026):
+  lake env lean ../../closure_2026_12_03/KME1_premise_mutation_engine/KME1.lean
+  lake env lean ../../closure_2026_12_03/KME1_premise_mutation_engine/KME1_MUTATE.lean
+
+=== KME1.lean ===
+KME1.M1_kappa_of_mutant : ∀ (X f κ c G ρ : ℝ),
+  0 < X → 0 < c → 0 < G → 0 < ρ → KME1.Mutant X f (KME1.a0 κ c G ρ) G ρ c → κ = f * √X
+KME1.I1_library_any_kappa : ∀ (κ c G ρ ħ kB : ℝ),
+  0 < κ →
+    0 < c →
+      0 < G →
+        0 < ρ →
+          KME1.Library κ c G ρ ħ kB (κ * c * √(G * ρ)) (KME1.Hq G ρ) (8 * π * G * ρ / c ^ 2) (c / KME1.Hq G ρ)
+            (c * KME1.Hq G ρ) (4 * π / 3 * ρ * (c / KME1.Hq G ρ) ^ 3)
+            (G * (4 * π / 3 * ρ * (c / KME1.Hq G ρ) ^ 3) / (c / KME1.Hq G ρ) ^ 2)
+            (2 * G * (4 * π / 3 * ρ * (c / KME1.Hq G ρ) ^ 3) / c ^ 2) (√(3 * π / (32 * G * ρ)))
+            (8 * π * G * ρ / 3 * (c / KME1.Hq G ρ)) (ħ * (κ * c * √(G * ρ)) / (2 * π * c * kB))
+            (ħ * KME1.Hq G ρ / (2 * π * kB)) (c / KME1.Hq G ρ / c)
+KME1.I3_library_fixes_no_kappa : ¬∃ k0,
+    ∀ (κ : ℝ),
+      0 < κ →
+        (∃ a0 H Λ R gdS M gball rs tff acc TU TGH tlc,
+            KME1.Library κ 1 1 1 1 1 a0 H Λ R gdS M gball rs tff acc TU TGH tlc) →
+          κ = k0
+'KME1.M1_kappa_of_mutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.M2_trivialA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.M3_trivialK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.cone_integrand_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.H_L1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.apex_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.H_L2b_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.H_L3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.H_all_give_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.H_half_gives_premise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.I1_library_any_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.I2_same_library_two_kappas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.I3_library_fixes_no_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.I4_library_plus_premiseA' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+=== KME1_MUTATE.lean (M2 with 4 pi; premise A added to the library for every kappa; must fail) ===
+../../closure_2026_12_03/KME1_premise_mutation_engine/KME1_MUTATE.lean:62:18: error: linarith failed to find a contradiction
+case mp.refine_1.h1
+a G ρ c L : ℝ
+hL : 0 < L
+hEq : 4 * π * (G * ρ) * L ^ 2 = c ^ 2
+ha : a = 1 / 2 * c ^ 2 / L
+a✝ : G * ρ * L ^ 2 < c ^ 2
+⊢ False
+failed
+../../closure_2026_12_03/KME1_premise_mutation_engine/KME1_MUTATE.lean:66:24: error: linarith failed to find a contradiction
+case mpr.refine_1.h1
+a G ρ c L : ℝ
+hF : FactorReading a c L
+hL : 0 < L
+hS : G * ρ * L ^ 2 = c ^ 2
+a✝ : 4 * π * (G * ρ) * L ^ 2 < c ^ 2
+⊢ False
+failed
+../../closure_2026_12_03/KME1_premise_mutation_engine/KME1_MUTATE.lean:131:64: error: Application type mismatch: The argument
+  hm
+has type
+  Mutant (4 * π) (1 / 2) (a0 κ c G ρ) G ρ c
+but is expected to have type
+  Mutant 1 (1 / 2) (a0 κ c G ρ) G ρ c
+in the application
+  M1_kappa_of_mutant 1 (1 / 2) κ c G ρ one_pos hc hG hρ hm
+../../closure_2026_12_03/KME1_premise_mutation_engine/KME1_MUTATE.lean:139:2: error: unsolved goals
+case refine_1
+κ c G ρ : ℝ
+hc : 0 < c
+hG : 0 < G
+hρ : 0 < ρ
+hk : κ = 1 / 2
+hs : 0 < √(G * ρ)
+⊢ 4 * π * G * ρ = G * ρ
+../../closure_2026_12_03/KME1_premise_mutation_engine/KME1_MUTATE.lean:224:2: error: unsolved goals
+case refine_2
+κ c G ρ ħ kB : ℝ
+hκ : 0 < κ
+hc : 0 < c
+hG : 0 < G
+hρ : 0 < ρ
+hs : 0 < √(G * ρ)
+⊢ 1 = 2 * κ
+KME1.M1_kappa_of_mutant : ∀ (X f κ c G ρ : ℝ),
+  0 < X → 0 < c → 0 < G → 0 < ρ → KME1.Mutant X f (KME1.a0 κ c G ρ) G ρ c → κ = f * √X
+KME1.I1_library_any_kappa : ∀ (κ c G ρ ħ kB : ℝ),
+  0 < κ →
+    0 < c →
+      0 < G →
+        0 < ρ →
+          KME1.Library κ c G ρ ħ kB (κ * c * √(G * ρ)) (KME1.Hq G ρ) (8 * π * G * ρ / c ^ 2) (c / KME1.Hq G ρ)
+            (c * KME1.Hq G ρ) (4 * π / 3 * ρ * (c / KME1.Hq G ρ) ^ 3)
+            (G * (4 * π / 3 * ρ * (c / KME1.Hq G ρ) ^ 3) / (c / KME1.Hq G ρ) ^ 2)
+            (2 * G * (4 * π / 3 * ρ * (c / KME1.Hq G ρ) ^ 3) / c ^ 2) (√(3 * π / (32 * G * ρ)))
+            (8 * π * G * ρ / 3 * (c / KME1.Hq G ρ)) (ħ * (κ * c * √(G * ρ)) / (2 * π * c * kB))
+            (ħ * KME1.Hq G ρ / (2 * π * kB)) (c / KME1.Hq G ρ / c)
+KME1.I3_library_fixes_no_kappa : ¬∃ k0,
+    ∀ (κ : ℝ),
+      0 < κ →
+        (∃ a0 H Λ R gdS M gball rs tff acc TU TGH tlc,
+            KME1.Library κ 1 1 1 1 1 a0 H Λ R gdS M gball rs tff acc TU TGH tlc) →
+          κ = k0
+'KME1.M1_kappa_of_mutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.M2_trivialA_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KME1.M3_trivialK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.cone_integrand_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.H_L1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.apex_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.H_L2b_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.H_L3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.H_all_give_half' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KME1.H_half_gives_premise' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KME1.I1_library_any_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.I2_same_library_two_kappas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.I3_library_fixes_no_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KME1.I4_library_plus_premiseA' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
