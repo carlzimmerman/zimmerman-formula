@@ -1,0 +1,11 @@
+-- ASX1 test 2b (criteria section 7): NOT RUN by this lane (another lane's Gaia fetch was alive; one logged-in job at a time).
+-- Narrow in-list query on the component source_ids of samples U and V (chunks of at most 1,999 ids), DP9 logged-in route
+-- (dr4_push_2026_11_05/DP9_gaia_login_hook). Column names follow the DR3 gaia_source schema; check them against the DR4
+-- schema before sending (DR4 may rename or add the spurious-signal statistics).
+SELECT source_id,
+       scan_direction_strength_k1, scan_direction_strength_k2, scan_direction_strength_k3, scan_direction_strength_k4,
+       scan_direction_mean_k1, scan_direction_mean_k2, scan_direction_mean_k3, scan_direction_mean_k4,
+       astrometric_excess_noise, astrometric_excess_noise_sig,
+       ipd_gof_harmonic_amplitude, ipd_gof_harmonic_phase, ipd_frac_odd_win
+FROM gaiadr4.gaia_source
+WHERE source_id IN (<ids>)
