@@ -1,0 +1,28 @@
+RTG10 G10c. kappa = 1/2 and 5.41 FITTED; footings never pooled.
+
+== AGC 114905: inclination i0 = 31 +- 2 deg (Mancera Pina+2024; UD1 AMENDMENTS.md:11)
+[canonical] UD1 chi2/5 at i = 29 / 31 / 33: 665.7 / 843.6 / 1038.3 (p at 33: 3.0e-222); ud1.json 843.6 -> twin zero REPRODUCED
+[canonical] outer Delta (dex in g) at 29 / 31 / 33: -0.674 / -0.727 / -0.775; line 0
+[canonical] crosses inside +-1 sigma_i: chi2 False, Delta False; sigma_i needed: chi2 p>=0.01 at 7.5, Delta 0 at 9.1
+[canonical] twin 10x (11-51 deg): chi2 crosses True, Delta crosses True -> OK
+[canonical] SI by hand: Delta -0.7265 -> AGREES; WORD: FAILS
+[alt] UD1 chi2/5 at i = 29 / 31 / 33: 793.2 / 995.8 / 1216.7 (p at 33: 7.2e-261); ud1.json 995.8 -> twin zero REPRODUCED
+[alt] outer Delta (dex in g) at 29 / 31 / 33: -0.713 / -0.765 / -0.814; line 0
+[alt] crosses inside +-1 sigma_i: chi2 False, Delta False; sigma_i needed: chi2 p>=0.01 at 7.85, Delta 0 at 9.35
+[alt] twin 10x (11-51 deg): chi2 crosses True, Delta crosses True -> OK
+[alt] SI by hand: Delta -0.7652 -> AGREES; WORD: FAILS
+
+== HUDs (105): statistical inclination, stated per-row sigma 0.27 dex in g (UDP1 FROZEN_CRITERIA.md:67; udp1.py:34)
+[canonical] n 105; class median [95 %] at -1 / 0 / +1 sigma: -0.917 [-1.006, -0.840] / -0.647 [-0.736, -0.570] / -0.377 [-0.466, -0.300]
+[canonical] CDT1 printed -0.647 -> twin zero REPRODUCED; +1 sigma = sin i x 0.733 (i 60 -> 39.4 deg; -1 sigma needs sin i > 1 from 60 deg, unphysical, carried formally)
+[canonical] crosses 0 (median or interval) inside +-1 sigma: False; sigma needed for the median: 2.39
+[canonical] twin 10x: median +2.053 -> OK; WORD: FAILS
+[alt] n 105; class median [95 %] at -1 / 0 / +1 sigma: -0.956 [-1.044, -0.879] / -0.686 [-0.774, -0.609] / -0.416 [-0.504, -0.339]
+[alt] CDT1 printed -0.686 -> twin zero REPRODUCED; +1 sigma = sin i x 0.733 (i 60 -> 39.4 deg; -1 sigma needs sin i > 1 from 60 deg, unphysical, carried formally)
+[alt] crosses 0 (median or interval) inside +-1 sigma: False; sigma needed for the median: 2.54
+[alt] twin 10x: median +2.014 -> OK; WORD: FAILS
+
+SI second route (HUD UDP1 chain, own parser, n 105): median -0.6983 canonical / -0.7355 alt vs HIW1 KB1 -0.6982 / UDP1 alt -0.735 -> AGREES
+Malin 1: FAILS by the frozen rule (no mechanism in the action); not evaluated.
+
+kappa = 1/2 and 5.41 FITTED. Adopts nothing.
