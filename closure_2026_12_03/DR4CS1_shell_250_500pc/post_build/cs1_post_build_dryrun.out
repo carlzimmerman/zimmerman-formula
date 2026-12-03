@@ -1,0 +1,53 @@
+DR4CS1 post-build DRY RUN on MOCK shells (cs1_mockshell.py: 16,500 catalogue pairs, 1,100 rung-only pairs, 600 seed-reservoir pairs, 300,000 field stars, 4 seed builds; T_f and Newton truths share every non-velocity file). MOCK data only; nothing was written into the lane's real-result paths; the mock folder was deleted afterwards.
+
+DR4CS1 post-build DRY RUN on MOCK shells: word pattern check (R sample, primary word per footing; MOCK data only)
+  [T canonical] gamma-hat x 1.1000 (gamma_N 0.9893, T'_f 1.1233; z_N (b) +3.62, z_T (b) -0.76) -> REPLICATED; r_b +0.0637 -> REPLICATED  [ok]
+  [T alt      ] gamma-hat x 1.0950 (gamma_N 0.9905, T'_f 1.1445; z_N (b) +3.54, z_T (b) -1.67) -> REPLICATED; r_b +0.0637 -> REPLICATED  [ok]
+  [T] G-pos True; C1: canonical UNDECIDED; alt UNDECIDED
+  [N canonical] gamma-hat x 0.9675 (gamma_N 0.9893, T'_f 1.1233; z_N (b) -0.75, z_T (b) -5.40) -> NOT REPLICATED; r_b +0.0152 -> NOT REPLICATED  [ok]
+  [N alt      ] gamma-hat x 0.9625 (gamma_N 0.9905, T'_f 1.1445; z_N (b) -0.97, z_T (b) -6.34) -> NOT REPLICATED; r_b +0.0152 -> NOT REPLICATED  [ok]
+  [N] G-pos True; C1: canonical gamma-hat: UNDECIDED | r_b: BELOW THE SMALL BOOST; alt BELOW THE SMALL BOOST
+DRY RUN PASS (both injected truths' word patterns). MOCK data only. kappa = 1/2 FITTED; footings never pooled; adopts nothing. No line here says data confirm, support or rule out a theory.
+
+Step wall times (driver manifest, seconds; 3 processes, nice 10, machine loaded by a 6-8 stream download and its builder):
+  S5            2.8
+  S6            0.0
+  S7a         256.3
+  S7b          73.9
+  S7c          37.3
+  S7d           9.4
+  S7e          45.5
+  S7            0.1   sub-steps {'S7a': 256.3, 'S7b': 73.9, 'S7c': 37.3, 'S7d': 9.4, 'S7e': 45.5}
+  S8_T        426.4
+  S8_N        421.9
+  S8_T: ladder 374 s (24 pipeline fits 359 s, median 45 s per fit; dp3_sigma_sys 14 s)
+    sigma_sys R canonical: shifts V1 +0.0000, V2 +0.0200, NSS -0.0013 -> (b) 0.0200, (b') 0.0200
+    sigma_sys R alt: shifts V1 +0.0050, V2 +0.0175, NSS +0.0000 -> (b) 0.0200, (b') 0.0200
+    sigma_sys C1 canonical: shifts V1 -0.0025, V2 -0.0025, NSS -0.0006 -> (b) 0.0200, (b') 0.0200
+    sigma_sys C1 alt: shifts V1 +0.0000, V2 +0.0225, NSS -0.0019 -> (b) 0.0200, (b') 0.0200
+    sigma_sys C2 canonical: shifts V1 +0.0525, V2 +0.0150, NSS +0.0019 -> (b) 0.0262, (b') 0.0200
+    sigma_sys C2 alt: shifts V1 +0.1250, V2 -0.0325, NSS -0.0075 -> (b) 0.0787, (b') 0.0560
+    G-pos True: removed z +13.4, top RUWE third z +11.8
+  S8_N: ladder 366 s (24 pipeline fits 350 s, median 43 s per fit; dp3_sigma_sys 15 s)
+    sigma_sys R canonical: shifts V1 -0.0025, V2 +0.0250, NSS +0.0019 -> (b) 0.0200, (b') 0.0200
+    sigma_sys R alt: shifts V1 +0.0000, V2 +0.0225, NSS +0.0000 -> (b) 0.0200, (b') 0.0200
+    sigma_sys C1 canonical: shifts V1 -0.0050, V2 +0.0000, NSS -0.0006 -> (b) 0.0200, (b') 0.0200
+    sigma_sys C1 alt: shifts V1 -0.0050, V2 +0.0300, NSS +0.0000 -> (b) 0.0200, (b') 0.0200
+    sigma_sys C2 canonical: shifts V1 +0.0450, V2 +0.0000, NSS -0.0025 -> (b) 0.0237, (b') 0.0200
+    sigma_sys C2 alt: shifts V1 +0.1025, V2 -0.0200, NSS -0.0056 -> (b) 0.0612, (b') 0.0431
+    G-pos True: removed z +11.7, top RUWE third z +6.0
+  K = 50 (registered) extrapolated: 300 pipeline fits x median fit time / 3 processes; see RUNBOOK.md section 4.
+
+Second S8 run: refused by the driver before anything was touched (exit 4); cs1_score.py's own guard refuses too (exit 4, REFUSED).
+
+Information row (D-CS1-PB09), parallax zero-point bracket on the mock shell (cs1_plx_bracket.out):
+    [T_f truth] unshifted: N 22,875, median d 392 pc, gamma-hat canonical 1.1050 (+- 0.0162), alt 1.1050, r_b +0.0537 (+- 0.0043)
+    [T_f truth] parallax +0.044 mas: N 23,928 (+1,053); delta gamma-hat canonical -0.0075, alt -0.0125; delta r_b -0.0275
+    [T_f truth] parallax -0.044 mas: N 21,893 (-982); delta gamma-hat canonical +0.0075, alt +0.0075; delta r_b +0.0262
+    [Newton truth] unshifted: N 22,897, median d 392 pc, gamma-hat canonical 0.9775 (+- 0.0150), alt 0.9650, r_b +0.0004 (+- 0.0040)
+    [Newton truth] parallax +0.044 mas: N 23,946 (+1,049); delta gamma-hat canonical -0.0150, alt -0.0050; delta r_b -0.0221
+    [Newton truth] parallax -0.044 mas: N 21,909 (-988); delta gamma-hat canonical -0.0050, alt +0.0150; delta r_b +0.0262
+    [analytic] at the median parallax 2.553 mas a shift of +0.044 mas moves d by -1.72 %, vtilde (~ d^1.25) by -2.15 %, y (~ d^-1.5) by +2.59 % (signs reverse for -0.044 mas)
+  printed by the driver beside the S8 words: yes
+
+kappa = 1/2 FITTED; footings never pooled; adopts nothing. No line here says data confirm, support or rule out a theory.
