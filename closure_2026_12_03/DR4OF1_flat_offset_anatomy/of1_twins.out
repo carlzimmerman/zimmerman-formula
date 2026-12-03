@@ -1,0 +1,27 @@
+DR4OF1 twins and second path (POST HOC, information only). kappa = 1/2 FITTED; footings never pooled; adopts nothing. No line here says data confirm, support or rule out a theory.
+  headline model from of1_fit.json: best without a = cd; best single = d
+[twins] done (62 s)
+
+Confusion matrix (rows planted, columns single term; entry = AIC - row minimum; * = best):
+| planted | a | b | c | d | recovered size (planted) | pass |
+|---|---|---|---|---|---|---|
+| T_a (a) | 0.0* | 141.3 | 52.2 | 64.4 | a +0.0589 +- 0.0040 ({'a': 0.06}) | PASS |
+| T_b (b) | 141.9 | 0.0* | 88.0 | 102.0 | sb +0.0496 +- 0.0019 ({'sb': 0.05}) | PASS |
+| T_c (c) | 23.2 | 108.4 | 0.0* | 111.6 | dl +0.1059 +- 0.0103 ({'dl': 0.1}) | PASS |
+| T_d (d) | 1118.1 | 1691.9 | 1274.8 | 0.0* | sd +0.3077 +- 0.0071, mu +0.2549 +- 0.0392 ({'sd': 0.3, 'mu': 0.3}) | PASS |
+
+T_N Newton sky: flat a -0.0086 +- 0.0037; largest single-term chi2 improvement 8.0 (Newton chi2 75.9) -> FAIL
+T_M mutated subset (faintest quarter x 1.15) on a Newton sky, fitted with cd: faintest-quarter residual U +0.1119 (+10.5 sigma), S +0.1383 (+10.1 sigma); chi2 176.0 p 1.6e-09 -> CAUGHT
+  T_M fitted parameters: dl +0.0883 +- 0.0164, sd +0.0288 +- 0.0039, mu +0.1725 +- 0.0242; flat a alone +0.0261 +- 0.0039
+
+=== second path: per-cell mean ln(vtilde) against 16 skies drawn directly at alpha = 1.39 (no importance weights at the baseline) ===
+  Newton   chi2 1078.8 AIC 1078.8  
+  a        chi2 365.6 AIC 367.6  a +0.0998 +- 0.0039
+  b        chi2 632.0 AIC 634.0  sb +0.0611 +- 0.0017
+  c        chi2 346.5 AIC 348.5  dl -0.3008 +- 0.0117
+  d        chi2 189.6 AIC 193.6  sd +0.0986 +- 0.0044, mu +0.3019 +- 0.0182
+  e        chi2 358.1 AIC 360.1  al +0.2919 +- 0.0315
+  f        chi2 529.4 AIC 531.4  eta +3.0000 +- 0.0000
+  cd       chi2 157.2 AIC 163.2  dl -0.0991 +- 0.0172, sd +0.0854 +- 0.0043, mu +0.2123 +- 0.0250
+  acd      chi2 148.3 AIC 156.3  a -0.0323 +- 0.0105, dl -0.1568 +- 0.0257, sd +0.0797 +- 0.0043, mu +0.2864 +- 0.0343
+  second path best single d (headline d); rho0 +0.0998 +- 0.0039 (headline +0.0904 +- 0.0043); rho of cd: -0.0323 +- 0.0105 -> AGREE
