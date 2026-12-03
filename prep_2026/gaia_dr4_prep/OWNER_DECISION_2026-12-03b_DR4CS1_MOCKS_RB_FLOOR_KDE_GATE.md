@@ -40,6 +40,10 @@ WRAPPER EQUIVALENT (sha256 43badf73...), E-stageE 30 of 30 realisations identica
 2. **r_b floor:** for the r_b statistic, recipe (b') is floored at 0.020 x (rb_T,f - rb_N) / (T'_f - gamma_N), per
    footing, from the conditioned shell mocks (about 0.007); the no-floor and literal-0.020 variants are printed beside as
    information. Recipe (b) has no floor, as for gamma.
+   **Correction, 2026-12-03 about 01:55 UTC, before any shell row was scored:** the sentence just above is wrong. The
+   registered recipe (b) for gamma is floored too (`dp3_sigma_sys.py`: (b) = max(0.020, half the full spread)). So "the
+   same recipe" floors BOTH r_b recipes, (b) and (b'), at the scaled value, which is what the owner chose. `cs1_score.py`
+   applies the scaled floor to both.
 3. **Chance-score gate, re-worded (replaces item 2 of decision 2026-12-03):** on the 12-02 data the chunked route must give
    (i) |dR|/R < 1e-3 for every needed pair with reference R >= 1e-4, and (ii) the identical verdict for every one of the
    13,131 needed pairs at both R < 0.01 (cut 13 of the chain) and R < 0.001 (the sigma_sys ladder rung). If (i) or (ii)
