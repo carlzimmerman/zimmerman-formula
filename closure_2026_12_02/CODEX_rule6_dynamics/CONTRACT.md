@@ -1,0 +1,12 @@
+# Form B formation and gate audit
+
+Starting revision `c5c38532f1aa829bcf616254f891f0fee00f7e6a`. This is a follow-up calculation on previously inspected results. The two acceleration calibrations retain their separate values. The model under test is the adopted Form B clock and polarization action with the literal XJ1 mass profile.
+
+Closure requires the same evolution to start with cosmologically specified cold material, select the third caustic without an input radius or stream-number trigger, reproduce the radial mass profile and conserved budget, and satisfy the existing observational and mathematical gates. A positive mass supply, a solution obtained by reversing time from the desired endpoint, and a proof conditional on matching equations each address part of the target.
+
+* **Radial equilibrium.** On the existing TFD1 uncapped grid, derive the minimum work an omitted force or a departure from stationarity must supply, as a fraction of the full gravitational work on the interior annulus. Reconstruct the compact part of the potential from the mass law by two integrations. Check a strictly weaker and a strictly stronger hypothetical support against the necessary inequality. Report the minimum across all cells and under each calibration at zero redshift. Use the local compactness only to quantify a hypothetical correction proportional to that compactness.
+* **Junction.** Test whether a timelike front can transport nonzero conserved charge between pressureless falling material and a static polarized interior while conserving stress flux and maintaining the induced clock phase. Trace every matching hypothesis to its domain. Check the consequence in Lean with symbolic inputs and allow zero-flux and mixed-phase exceptions.
+* **Selection and delivery.** Test whether regular scalar evolution supplies a preferred third fold, and whether finite spherical inflow or mass bounds require a shortage. Compare the initialized growing patch with the diffuse-baryon target as well as with the compact-source target. Preserve different initial and boundary conditions.
+* **Phenomenology.** Carry the weak-lensing row on the third-caustic profile. A changed projection, mass assembly or slip would require a calculated observable and its own gate comparison.
+
+No observed result is a hypothesis hidden in a purported certification of the full theory. The Lean check is for explicitly stated mathematical implications. These tests leave the adopted record and release-day jobs intact.

@@ -1,0 +1,193 @@
+--- a/include/background.h
++++ b/include/background.h
+@@ -65,6 +65,8 @@
+ 
+   double Omega0_ur; /**< \f$ \Omega_{0 \nu r} \f$: ultra-relativistic neutrinos */
+ 
++  int even_on,even_passive;
++  double even_i0,even_mu,even_lambda,even_m,even_zhi;
+   double Omega0_cdm;      /**< \f$ \Omega_{0 cdm} \f$: cold dark matter */
+ 
+   double Omega0_idm; /**< \f$ \Omega_{0 idm} \f$: interacting dark matter with photons, baryons, and idr */
+--- a/include/perturbations.h
++++ b/include/perturbations.h
+@@ -472,6 +472,7 @@
+   int index_pt_delta_b;   /**< baryon density */
+   int index_pt_theta_b;   /**< baryon velocity */
+   int index_pt_delta_cdm; /**< cdm density */
++  int index_pt_even_x, index_pt_even_relative_theta;
+   int index_pt_theta_cdm; /**< cdm velocity */
+   int index_pt_delta_idm; /**< idm density */
+   int index_pt_theta_idm; /**< idm velocity */
+--- /dev/null
++++ b/include/even_wave.h
+@@ -0,0 +1,36 @@
++/* Conditional circular, single-U(1)-charge branch. Units of CLASS: Mpc. */
++#ifndef EVEN_WAVE_H
++#define EVEN_WAVE_H
++#include "background.h"
++struct even_material { double e_over_i,w,ca,d,extra; };
++static inline struct even_material even_at(const struct background *b,double a,double k) {
++  double I=b->even_i0/(a*a*a), x=I/(2.*b->even_mu*b->even_mu);
++  double h=hypot(1.,sqrt(b->even_lambda)*x), q=1.+x/h;
++  double iqprime=(x/h)/(h*h), e=iqprime/(q-iqprime);
++  double ys=2.*b->even_mu*b->even_mu/sqrt(b->even_lambda);
++  double alpha=.05*exp(-ys*q/I);
++  struct even_material mat;
++  if (b->even_passive) {
++    mat.e_over_i=1.; mat.w=mat.ca=mat.extra=0.; mat.d=5.e-6; return mat;
++  }
++  mat.e_over_i=1.+x/(1.+h);
++  mat.w=(x/h)/(1.+h)/mat.e_over_i;
++  mat.ca=iqprime/q;
++  mat.d=alpha*1.e-4;
++  mat.extra=0.;
++  if (b->even_m>0. && k>0.) {
++    /* Smooth finite-m correction from zero at z_hi to unity at z_hi/2. */
++    double t=fmax(0.,fmin(1.,log(a*(1.+b->even_zhi))/log(2.)));
++    double weight=t*t*(3.-2.*t);
++    double v=pow(k/(2.*a*b->even_m*q),2);
++    double A=1.-2.*alpha*e, T=1.+2.*alpha, base=T*e*A+A*A;
++    mat.extra=weight*v*A*A/(base*(base+T*v));
++  }
++  return mat;
++}
++static inline double even_pi(struct even_material f,double delta,double theta,double x,
++                             double conformal_h,double k) {
++  double r=delta-(1.+f.w)*x;
++  return f.ca*r + f.extra*(r+3.*conformal_h*(1.+f.w)*theta/(k*k));
++}
++#endif
+--- a/source/background.c
++++ b/source/background.c
+@@ -113,6 +113,7 @@
+  */
+ 
+ #include "background.h"
++#include "even_wave.h"
+ 
+ /**
+  * Background quantities at given redshift z.
+@@ -437,8 +438,13 @@
+   /* cdm */
+   if (pba->has_cdm == _TRUE_) {
+     pvecback[pba->index_bg_rho_cdm] = pba->Omega0_cdm * pow(pba->H0,2) / pow(a,3);
++    if (pba->even_on) {
++      struct even_material f=even_at(pba,a,0.);
++      pvecback[pba->index_bg_rho_cdm] *= f.e_over_i/even_at(pba,1.,0.).e_over_i;
++      p_tot += f.w*pvecback[pba->index_bg_rho_cdm];
++      dp_dloga -= 3.*(1.+f.w)*f.ca*pvecback[pba->index_bg_rho_cdm];
++    }
+     rho_tot += pvecback[pba->index_bg_rho_cdm];
+-    p_tot += 0.;
+     rho_m += pvecback[pba->index_bg_rho_cdm];
+   }
+ 
+@@ -808,6 +814,21 @@
+                     ) {
+ 
+   /** Summary: */
++
++  pba->even_on = getenv("EVEN_I0") != NULL;
++  pba->even_passive = getenv("EVEN_PASSIVE") != NULL;
++  if (pba->even_on) {
++    class_test(!getenv("EVEN_MU") || !getenv("EVEN_LAMBDA") || !getenv("EVEN_M") || !getenv("EVEN_ZHI"),
++               pba->error_message,"Incomplete orientation-even numerical parameters");
++    pba->even_i0=atof(getenv("EVEN_I0"));
++    pba->even_mu=atof(getenv("EVEN_MU"));
++    pba->even_lambda=atof(getenv("EVEN_LAMBDA"));
++    pba->even_m=atof(getenv("EVEN_M"));
++    pba->even_zhi=atof(getenv("EVEN_ZHI"));
++    class_test(!(pba->even_i0>0. && pba->even_mu>0. && pba->even_lambda>0.
++                 && pba->even_m>=0. && pba->even_zhi>0.),
++               pba->error_message,"Invalid orientation-even numerical parameters");
++  }
+ 
+   /** - write class version */
+   if (pba->background_verbose > 0) {
+--- a/source/perturbations.c
++++ b/source/perturbations.c
+@@ -25,6 +25,7 @@
+  */
+ 
+ #include "perturbations.h"
++#include "even_wave.h"
+ #include "parallel.h"
+ 
+ 
+@@ -723,6 +724,8 @@
+       printf("Computing sources\n");
+   }
+ 
++  class_test(pba->even_on && ppt->gauge != newtonian,ppt->error_message,
++             "Orientation-even scalar equations require Newtonian gauge");
+   class_test((ppt->gauge == synchronous) && (pba->has_cdm == _FALSE_),
+              ppt->error_message,
+              "In the synchronous gauge, it is not self-consistent to assume no CDM: the later is used to define the initial timelike hypersurface. You can either add a negligible amount of CDM, or switch to newtonian gauge");
+@@ -3917,6 +3920,8 @@
+ 
+     /* cdm */
+ 
++    class_define_index(ppv->index_pt_even_x,pba->even_on,index_pt,1);
++    class_define_index(ppv->index_pt_even_relative_theta,pba->even_on,index_pt,1);
+     class_define_index(ppv->index_pt_delta_cdm,pba->has_cdm,index_pt,1); /* cdm density */
+     class_define_index(ppv->index_pt_theta_cdm,pba->has_cdm && (ppt->gauge == newtonian),index_pt,1); /* cdm velocity */
+ 
+@@ -4372,6 +4377,10 @@
+         if (ppt->gauge == newtonian) {
+           ppv->y[ppv->index_pt_theta_cdm] =
+             ppw->pv->y[ppw->pv->index_pt_theta_cdm];
++          if (pba->even_on) {
++            ppv->y[ppv->index_pt_even_x]=ppw->pv->y[ppw->pv->index_pt_even_x];
++            ppv->y[ppv->index_pt_even_relative_theta]=ppw->pv->y[ppw->pv->index_pt_even_relative_theta];
++          }
+         }
+       }
+ 
+@@ -6951,6 +6960,15 @@
+         ppw->rho_plus_p_theta = ppw->rho_plus_p_theta + ppw->pvecback[pba->index_bg_rho_cdm]*y[ppw->pv->index_pt_theta_cdm]; // contribution to total perturbed stress-energy
+ 
+       ppw->rho_plus_p_tot += ppw->pvecback[pba->index_bg_rho_cdm];
++      if (pba->even_on) {
++        struct even_material f=even_at(pba,a,k);
++        double rho=ppw->pvecback[pba->index_bg_rho_cdm];
++        double th=y[ppw->pv->index_pt_theta_cdm];
++        ppw->rho_plus_p_tot += rho*f.w;
++        ppw->rho_plus_p_theta += rho*f.w*th;
++        ppw->delta_p += rho*even_pi(f,y[ppw->pv->index_pt_delta_cdm],th,
++                                   y[ppw->pv->index_pt_even_x],a_prime_over_a,k);
++      }
+ 
+       if (ppt->has_source_delta_m == _TRUE_) {
+         delta_rho_m += ppw->pvecback[pba->index_bg_rho_cdm]*y[ppw->pv->index_pt_delta_cdm]; // contribution to delta rho_matter
+@@ -6960,6 +6978,11 @@
+         if (ppt->gauge == newtonian)
+           rho_plus_p_theta_m += ppw->pvecback[pba->index_bg_rho_cdm]*y[ppw->pv->index_pt_theta_cdm]; // contribution to [(rho+p)theta]_matter
+         rho_plus_p_m += ppw->pvecback[pba->index_bg_rho_cdm];
++        if (pba->even_on) {
++          double rho_w=even_at(pba,a,k).w*ppw->pvecback[pba->index_bg_rho_cdm];
++          rho_plus_p_m += rho_w;
++          rho_plus_p_theta_m += rho_w*y[ppw->pv->index_pt_theta_cdm];
++        }
+       }
+     }
+ 
+@@ -9226,6 +9249,18 @@
+         dy[pv->index_pt_delta_cdm] = -(y[pv->index_pt_theta_cdm]+metric_continuity); /* cdm density */
+ 
+         dy[pv->index_pt_theta_cdm] = - a_prime_over_a*y[pv->index_pt_theta_cdm] + metric_euler; /* cdm velocity */
++        if (pba->even_on) {
++          struct even_material f=even_at(pba,a,k);
++          double delta=y[pv->index_pt_delta_cdm],theta=y[pv->index_pt_theta_cdm];
++          double x=y[pv->index_pt_even_x],rel=y[pv->index_pt_even_relative_theta];
++          double pi=even_pi(f,delta,theta,x,a_prime_over_a,k), hw=1.+f.w;
++          dy[pv->index_pt_delta_cdm]=-hw*(theta+metric_continuity)-3.*a_prime_over_a*(pi-f.w*delta);
++          dy[pv->index_pt_theta_cdm]=-a_prime_over_a*(1.-3.*f.ca)*theta+metric_euler+k*k*pi/hw;
++          dy[pv->index_pt_even_x]=-f.d*rel+3.*a_prime_over_a*f.ca*x;
++          dy[pv->index_pt_even_relative_theta]=-a_prime_over_a*rel
++            +1.5*a*a*pvecback[pba->index_bg_rho_cdm]*hw*x
++            -3.*a_prime_over_a*f.ca*theta-k*k*pi/hw;
++        }
+       }
+ 
+       /** - ----> synchronous gauge: cdm density only (velocity set to zero by definition of the gauge) */

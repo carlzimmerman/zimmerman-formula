@@ -1,0 +1,48 @@
+# Active divergence changes the scalar front and introduces an instantaneous twist response
+
+On the smooth branch $F''(\Pi)>0$, the regulated frame's physical scalar front returns to the metric cone. The transverse vector frequencies are real, their energies positive, and their real plane-wave phase speeds below light. Nevertheless the **frozen principal system lacks finite propagation for physical frame vorticity** whenever its polarization susceptibility is anisotropic. This follows from a nonremovable elliptic factor in the initial acceleration of the twist. It is present in all 1,173 archived inner-edge cells **if** the requested compact-law dark mass at the edge is carried by polarization. The mass profiles alone do not establish that allocation. [Action and previous zero-divergence result](../RESULT.md) · [Calculation](check.py) · [Results](results.json)
+
+## Exact auxiliary field and constrained principal system
+
+Use physical units with light speed one and the parent's measured and bare constants $G_m,G_b=bG_m$. Put $h^{ab}=g^{ab}+u^au^b$, $D_a=h_a{}^b\nabla_b$, $a=\nabla_u u$ and $\Pi=\nabla_aP^a-P\cdot a$. In an open active region set $\chi=\Gamma F'(\Pi)$, $B=1+\chi$. Let $J$ be the spatial Legendre transform of the regulated convex potential $\mathcal W$. On the constraints $uP=0$ and $u^2=-1$, integration by parts gives
+
+$$P\cdot a-\mathcal W(P)-\Gamma F(\Pi)\quad\longleftrightarrow\quad P\cdot(Ba+D\chi)-\mathcal W(P)+\Gamma F^*(\chi/\Gamma)\quad\longleftrightarrow\quad J(|Ba+D\chi|)+\Gamma F^*(\chi/\Gamma).$$
+
+Varying $P$ gives $\partial_P\mathcal W=Ba+D\chi$. Varying $\chi$ before eliminating $P$ gives $F^{*\prime}(\chi/\Gamma)=\Pi$. In particular the background Hessian must be evaluated at the actual polarization, or equivalently at $|Ba+D\chi|$; replacing that argument by $|a|$ requires a separate constitutive assumption. The scalar $\chi$ carries no derivative along $u$ in this representation. Its spatial equation is elliptic on a stationary hypersurface-orthogonal rest slice. The background may be curved and have a spatially varying lapse, density and polarization. Smoothness on the wavelength scale is the condition for freezing its principal coefficients; a junction discontinuity has two separate one-sided limits.
+
+Define $S=8\pi G_b(\mathcal W_{,PP})^{-1}$ with radial eigenvalue $d_p$ along $P$ and transverse eigenvalue $d_t$. If $P\ne0$ these are $8\pi G_b/\mathcal W''$ and $8\pi G_b p/\mathcal W'$. Positive definiteness holds on the regulated domain. In local rest coordinates let $\mathcal A=\dot v+\nabla n$ be the principal acceleration perturbation, with $v$ the spatial covariant tilt and $n$ the lapse perturbation. In curvature-action normalization the derivative square in the polar sector is $(B\mathcal A+\nabla\delta\chi)^TS(B\mathcal A+\nabla\delta\chi)$. Varying the background projectors or coefficients produces fewer derivatives. For $k\ne0$, $n_k=k/|k|$, eliminating $\delta\chi$ yields
+
+$$C_\infty=H\mathbf1+B^2\left[S-\frac{S n_k n_k^TS}{n_k^TS n_k}\right],\qquad C_\infty n_k=H n_k.$$
+
+Equivalently, in the primal action the leading spatial divergence suppresses the longitudinal auxiliary polarization, and the remaining susceptibility is the inverse Hessian restricted to transverse polarizations. The independently evaluated primal and dual reductions agree. The lapse and longitudinal shift of the [parent Einstein–æther reduction](../RESULT.md) now give $A\dot\zeta^2-(4/H-2)|\nabla\zeta|^2$, where $A=6+4/c_2$, $c_2=H/(1-2H)$ and $H=c_1=10^{-8}$. Thus the scalar speed is exactly one. For $\vartheta=\angle(k,P)$ put $d_k=d_p\cos^2\vartheta+d_t\sin^2\vartheta$. The two squared vector speeds are
+
+$$s_{\rm out}^2=\frac{H}{H+B^2d_t},\qquad s_{\rm in}^2=\frac{H}{H+B^2d_td_p/d_k}.$$
+
+Longitudinal and transverse reduced kinetic and gradient forms are positive. The two tensors keep their metric cone. The even Cartesian scalar has no derivative coupling to frame or metric perturbations in this principal block. At a wave node its two components are luminal. At finite amplitude their independent background-dependent cone is the one of the [same orientation-even wave Lagrangian](../../AUDIT.md). This classification of real roots leaves the constitutive elliptic constraint in the evolution problem.
+
+## Noncompact support in a local observable
+
+Orient $P$ along $z$, take $k_y=0$, $K=k_x^2+k_z^2$, $D=d_t k_x^2+d_p k_z^2$, $L=B^2d_td_p$, and $Q=HD+LK=a_x k_x^2+a_z k_z^2$. The in-plane transverse mode has $\omega^2=HKD/Q$. Start with $v=\nabla\times(f\,e_y)$, smooth compactly supported $f$ of nonzero integral, $\dot v=0$, and zero scalar, shift, lapse and constitutive perturbations. These satisfy all frozen principal constraints initially. Linearized vorticity is gauge invariant on a twist-free background. Its local $y$ component is half the spatial curl of $v$. Restricting its Fourier transform to $k_y=0$, its initial acceleration is proportional, up to sign and the factor of two, to
+
+$$\frac{H K^2 D}{Q}\,\widehat f(k_x,0,k_z).$$
+
+At $k_z=i\sqrt{a_x/a_z}\,k_x$ the denominator vanishes. Here $K/k_x^2=H(d_p-d_t)/a_z$ and $D/k_x^2=L(d_t-d_p)/a_z$ are nonzero whenever $d_t\ne d_p$ and $B\ne0$. The transform of $f$ is nonzero in a neighborhood of zero. A compactly supported acceleration would have an entire Fourier transform along this complex plane, as follows directly by differentiating the Fourier integral over its compact support. Thus the vorticity acceleration already has noncompact support. A finite domain of dependence for these data would force the acceleration to vanish on any open set separated from their support. This argument uses freely specifiable physical tilt data and a local twist component. A nonlocal lapse in a chosen gauge alone would not give that conclusion.
+
+A direct real-space check uses the two-dimensional Green function $-\ln\sqrt{x^2/a_x+z^2/a_z}/(2\pi\sqrt{a_xa_z})$. Away from the origin on $z=0$, six derivatives yield an absolute impulse kernel for the curl equal to $120H|(1-a_x/a_z)^2(d_t-d_pa_x/a_z)|/(2\pi\sqrt{a_xa_z}|x|^6)$. At $x_p=\mathcal W'/a_0=0.1$, $B=1+10^{-12}$ the coefficient is $3.18\times10^{-27}$ in the normalized principal coordinates. The independent 85-digit differentiation agrees to $1.7\times10^{-66}$ relative. This number illustrates a nonzero kernel; it supplies no absolute signal strength in a galaxy. Isotropic $S$, zero divergence on the inactive branch, or vanishing $B$ removes this particular pole. The result concerns the tangent principal problem. It does not compute a finite-source retarded signal on a self-consistent Galactic spacetime or demonstrate exponential growth.
+
+## Fixed-density switch and archived edge conditions
+
+The fixed-density AC21 smooth member has $q=\Pi/\rho_{\rm DE}$, $\rho_{\rm DE}=4a_0^2/(G_m c^2)$, $F''=0$ at $q\le0$, $F''=(734183424/8922115)q^4$ at $0<q\le1/2$, and $F''=1$ at $q\ge1$. Its smooth positive interpolation joins these pieces. At every $q>0$ the strict principal calculation applies. At $q\downarrow0$ its crossover moves to shorter wavelengths and the limits $q\to0$ and $k\to\infty$ need not commute. At fixed $k$, the inactive-branch response is recovered continuously. At $q=0$ the parent used the original primal Hessian directly. [AC21 analytic switch](../../../../../../action_search_2026_11_05/AC21_smooth_3d/README.md)
+
+An estimate retaining the constitutive Hessian and the dual mass $M=8\pi G_b/(\Gamma F'')$ replaces $d_k$ in the denominator of the rank-one subtraction by $d_k+M/k^2$. For $k\parallel P$, $C_{kk}(k)=H+B^2d_p/(1+k^2\ell_p^2)$, $\ell_p^2=\Gamma F''/\mathcal W''$. This block keeps the exact leading spatial stiffness at frozen density. It omits lower-derivative terms from background acceleration, curvature, charge and coefficient gradients; it is no finite-frequency field solve. The approximate axis scalar speed is $\sqrt{(4/C_{kk}(k)-2)/A}$.
+
+We use the 1,173 uncapped archive rows at four redshifts, retaining each separate footing. At the smooth inner face of $R_3$, assign the archived compact-law mass $M_d=M_b[\sqrt{1/4+(r/r_M)^2}-1/2]$ to $4\pi r^2p$, whence $\Pi=M'_d/(4\pi r^2)$ in the weak-field limit. A kinetic contribution or a different spacetime changes these edge inputs. On all cells the regulated potential equals the native branch there. We obtain $x_p=0.01872$–$0.85515$, $q=371$–469,135, and $B-1=6.3\times10^{-15}$–$7.0\times10^{-12}$ with $\Gamma=2\pi G_m L_*^2$ and $B-1=\Gamma F'/c^2$ in physical units. Here $d_t=2b/(1+x_p)$, $d_p=2b/(1+x_p)^2$. Their inequality makes the twist result operative. None of these 1,173 are observed measurements of $\Pi$ or solutions of the regulated field equations. [Frozen target cells](../../../../../../closure_2026_11_29/TFD1_third_caustic_dynamics/evolution/run/values.json) · [Four native edge mass checks](../../../../junction/native_edges.py)
+
+| Conditional result | Canonical at $z=0$, 191 rows | Alternative at $z=0$, 196 rows |
+|---|---:|---:|
+| $\Pi/\rho_{\rm DE}$ | 517–3,807 | 371–2,866 |
+| Radial screening length $\ell_p$ | 13.61–15.03 pc | 14.44–15.90 pc |
+| $1/k$ where radial polarization and bare $H$ contribute equally | 223.80 AU | 236.17 AU |
+| Axis $s/c$ at reduced wavelengths 1 and 10 AU | 0.9999900, 0.9990032 | 0.9999910, 0.9991048 |
+
+Across all four epochs $\ell_p$ ranges from 8.27 to 15.90 pc. The [zero-divergence radiation calculation](../radiation/RESULT.md) used a different background of this same action, with a much slower scalar mode. Emission by the finite-velocity source in the active background requires its own dispersive residues and matching. A separate action with dynamical polarization has a distinct [longitudinal obstruction](dynamical/RESULT.md).

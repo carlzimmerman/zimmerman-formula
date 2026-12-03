@@ -1,0 +1,5 @@
+# Single-mode gravitational radiation
+
+Use the parent regulated frame parameters and its local stationary principal symbol at total acceleration equal to the galaxy acceleration scale. Use minimal coupling and a straight conserved point-particle stress tensor. Test for on-shell coupling, including the lapse and shift, and compute the energy emitted into a finite macroscopic wavenumber interval. Consider paths parallel and perpendicular to the acceleration and an intermediate direction. Compare an axis-symmetric limit, spectral residues, independent angular quadratures, and solutions of the reconstructed constrained metric.
+
+The numeric illustration uses a 100 pc uniform path, total energy (10^{20}) eV, and reduced wavelengths (1/k=1)–10 AU. It assumes a background with zero projected polarization divergence, negligible wave density, and variation lengths longer than the modes and their formation length. It does not measure an actual path, estimate a high-frequency cutoff, or transfer the result to a screened nonzero-divergence cell. Run `python3 -B check.py` in this directory.
