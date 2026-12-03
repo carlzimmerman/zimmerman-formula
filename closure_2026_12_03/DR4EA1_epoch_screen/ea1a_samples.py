@@ -7,9 +7,9 @@ is read are in DEPARTURES.md (D-EA1-01).
   A3  field of section 1.3 in the 12-02 base extract (stage_A.npz): 25 <= 1000/parallax < 250 pc, |b| > 15 deg,
       RUWE < 1.4 and ipd_frac_multi_peak <= 2 by itself, not a component of any cut-6 candidate pair at any distance
       (stage_F pairs passing the builder's cuts 1, 2, 4, 5 and 6, the distance cut 3 left out); the field sorted by
-      source_id, permuted by default_rng(20261206).permutation; the first 200,000 in that order are the sample and the
-      fetch order; the injection subset = 50,000 of the 200,000 (sorted by source_id) by
-      default_rng(20261207).permutation(200000)[:50000]
+      source_id, permuted by default_rng(20261206).permutation; the first 20,000 in that order are the sample and the
+      fetch order (owner decision 2026-12-03f; was 200,000); the injection subset = 5,000 of the 20,000 (sorted by
+      source_id) by default_rng(20261207).permutation(20000)[:5000] (was 50,000 of 200,000)
   A2  positive controls P1-P4 (draft 2.1): P1 nss_acceleration_astro, P2 nss_two_body_orbit astrometric with P < 5 yr
       (both from ea1a_nss_ids.py, bulk), both in the sample's G and distance range (G < 17, 25-250 pc, |b| > 15);
       P3 components of DR4HC1 H4's 560 pairs (NSS-off rung minus the catalogue, id columns only); P4 stars with DR4PMA1
@@ -35,7 +35,7 @@ EXT = REPO / "real_research" / "data" / "widebinaries" / "dr4_extract"
 PMA1 = REPO / "real_research" / "data" / "widebinaries" / "dr4_extract_bulk" / "pma1" / "pma1_stars.npz"
 DATA = REPO / "real_research" / "data" / "widebinaries" / "dr4ea1"
 SEED_FIELD, SEED_INJ, SEED_CTRL = 20261206, 20261207, 20261209
-N_FIELD, N_INJ, N_CTRL = 200_000, 50_000, 20_000
+N_FIELD, N_INJ, N_CTRL = 20_000, 5_000, 20_000   # owner decision 2026-12-03f (was 200,000 / 50,000)
 
 
 def h(a):

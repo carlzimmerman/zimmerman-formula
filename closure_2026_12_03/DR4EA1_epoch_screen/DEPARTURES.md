@@ -143,3 +143,12 @@ anonymous rate. No rule, threshold or sample definition changes.
    K0 20, A1 400). Restarted by the lead at about 12:12 UTC, same command and limits, with the driver (the first driver restart
    read the old STOPPED state before the fetch wrote RUNNING and exited; restarted again). Still the anonymous route
    (about 60 stars per hour); the faster routes wait for the owner.
+
+## D-EA1-L03 (lead, owner decision 2026-12-03f, about 19:20 UTC): field sample 20,000 instead of 200,000
+
+The owner: "use a smaller field sample for the epoch screen". `ea1a_samples.py` now takes the first 20,000 of the same
+frozen permutation (seed 20261206) and an injection subset of 5,000 by the same rule (seed 20261207, permutation(20000)[:5000]).
+Checked after the rebuild: the catalogue list, P3 and P4 are byte-identical; the new field order equals the first 20,000 of
+the old one; the old file is kept as `samples_base_N200000.npz` (sha256 6e32b479d1e182bd...). The fetch stopped at a batch
+boundary (STOP_REQUEST), the file was rebuilt, and the fetch restarted on the shorter queue; the driver kept running. Only
+the 20 K0 field stars had been fetched; no field result had been computed. No threshold, FAR, pass mark or word changes.

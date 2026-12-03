@@ -5,7 +5,7 @@ Order (lead's priority rule; the frozen criteria fix the sets, not the order):
       belong to the field sample anyway, so the set is unchanged)
   A1  the 14,832 catalogue components (sorted by source_id)
   A2  the positive controls in their capped random order (waits for samples_controls.npz)
-  A3  the 200,000 field stars in the frozen seed's permutation order
+  A3  the 20,000 field stars (owner decision 2026-12-03f; was 200,000) in the frozen seed's permutation order
 A star already delivered in an earlier queue is not requested again.
 
 Transport: anonymous HTTPS POST to gea.esac.esa.int/data-server/data, at most 2 connections (2 worker threads, one curl
