@@ -497,6 +497,15 @@ def _score(a, P, RES):
             xg, sfg = X[sn]["gamma"][f]["gamma"], X[sn]["gamma"][f]["sigma_fit"]
             xr, sfr = X[sn]["rb"]["wmean"], X[sn]["rb"]["werr"]
             sg_, sr_ = SYS[sn][f], SYS[sn]["rb"]
+            # owner decision 2026-12-03b item 2: the r_b recipes are floored at 0.020 x (rb_T - rb_N) / (T' - gamma_N) of this
+            # footing's conditioned mocks (both (b) and (b'), as the gamma recipes are floored at 0.020); r_b's SYS entry was
+            # computed without a floor, so the floor is applied here per footing.
+            rb_floor = SYS_FLOOR * (pred["rb_T"] - pred["rb_N"]) / (pred["T_prime"] - pred["gamma_N"])
+            sr_ = dict(sr_, b=max(rb_floor, sr_["b"]), bprime=max(rb_floor, sr_["bprime"]), b_nofloor=sr_["b"],
+                       bprime_nofloor=sr_["bprime"], rb_floor=rb_floor)
+            P(f"  [r_b floor {sn} {f}] 0.020 x ({pred['rb_T']:+.4f} - {pred['rb_N']:+.4f}) / ({pred['T_prime']:.4f} - "
+              f"{pred['gamma_N']:.4f}) = {rb_floor:.4f} -> r_b (b) {sr_['b']:.4f} (no floor {sr_['b_nofloor']:.4f}), "
+              f"(b') {sr_['bprime']:.4f} (no floor {sr_['bprime_nofloor']:.4f})")
             if sn == "R":
                 rg = score_r(xg, sfg, pred, sg_["b"], sg_["bprime"], "gamma", PR.get("R", 64))
                 rr = score_r(xr, sfr, pred, sr_["b"], sr_["bprime"], "rb", PR.get("R", 64))

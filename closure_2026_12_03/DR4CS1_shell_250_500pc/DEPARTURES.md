@@ -304,3 +304,11 @@ cones; twins on the same inputs reproduce the NSS-off rung and the seed k = 1 ba
 **D-CS1-FB-07 (a pool hang, resumed).** The first E-KDE run stalled in a process pool after chunk 24 (one worker lost, the main
 process waiting at 0 % CPU); it was killed and resumed from its checkpoints with BLAS threads set to 1 (`e_kde_gate_run1_HUNG.out`).
 Long shell runs use the same environment and are watched for a stall.
+
+**D-CS1-L01 (lead; owner decision 2026-12-03b, before any shell row was scored).** D-CS1-25 (mocks conditioned on the
+builder's cuts) is ADOPTED by the owner ("Condition on cuts (Rec.)"); the unconditioned DR4NZ1-style references are
+printed beside as information. D-CS1-09 is REPLACED: both r_b sigma_sys recipes, (b) and (b'), are floored per footing at
+0.020 x (rb_T - rb_N) / (T'_f - gamma_N) of that footing's conditioned mocks ("Scaled floor ~0.007 (Rec.)");
+`cs1_score.py` applies it in the words loop and prints the no-floor values beside; the literal 0.020 variant stays printed
+as information. Score twins re-run after the edit: 11 of 11 caught. The E-KDE gate is re-worded by the same decision (item
+3); the fetch lane records its evaluation.
