@@ -16,7 +16,8 @@ harness cut was moved to include KRR1's corner definitions, before any graded nu
 | G11a at P0 (superseded) | FAILS | FAILS | information only: with no clustered share outside R_3, the layout falls to KRR1's truncated halo, which STILL FAILS |
 | **G13a**, outer cluster shear (row 20) at P9 | **FAILS** | **FAILS** | carried: the adopted rule-6 scorecard word (decision 2026-11-29c; SWA1 row 20, "Untouched: clusters keep the reference these lanes graded") |
 | G13a at P0 (superseded) | FAILS | FAILS | information only, by monotonicity: clusters fail with the data above the prediction, and P0 removes the clustered share (STF2 C5: 4e-39 of P9's cluster count) |
-| G8b (H2) | NOT DECIDED | NOT DECIDED | not computed: the meter stop leaves no room for the spectral-ladder run |
+| G8b (H2) at P9 | NOT DECIDED | NOT DECIDED | **obstruction named (D2):** the record's verified closed form makes every wavelength above about 1,300 AU in the Solar System Jeans-unstable at P9 (omega^2 -> -rho_0 K, e-fold about 55 Myr). The UV stays positive: no gradient instability from mu_K. Only rule 6 keeps the cold component out (G0) |
+| G8b (H2) at mu_K = 0 (v3s / P0, superseded) | see AMENDMENT A1's run | | V3X's W4c(b) spectrum on a finer ladder (16 / 20 / 24); its word is added when it lands |
 | G8c (H3) | FAILS (light cone, frozen) | FAILS | unchanged; the choice of criterion is the owner's: `G8C_DECISION_MEMO.md` |
 | G10b, G10d | as graded | as graded | not computed; they turn on measured mass-to-light ratios and a measured IMF |
 

@@ -182,7 +182,10 @@ FBR1 (`FBR1_form_b_rows_at_p9/`, criteria 0649e68bee committed alone) graded the
   Clusters keep the reference layout, which is P9's dust.
 - **At P0** (superseded, information only), both rows fail as well.
 - **G8:**
-  - H2 is still NOT DECIDED (not computed: the meter stop).
+  - H2 is still NOT DECIDED, with a new obstruction (FBR1 D2). At the adopted P9 the action's own Solar-System
+    spectrum is Jeans-unstable at every wavelength above about 1,300 AU (e-fold about 55 Myr). This is the record's
+    verified dispersion relation with mu_K = 1e9 per Mpc. It is not a gradient instability: the UV stays positive.
+    Only rule 6 keeps the cold component out, which is G0's FAIL seen from the health side.
   - H3 FAILS on the frozen light-cone criterion and PASSES on the one-global-time criterion. Which criterion grades
     the row is the owner's decision: `FBR1_form_b_rows_at_p9/G8C_DECISION_MEMO.md`.
 - **G10b and G10d:** unchanged. They need measured mass-to-light ratios and a measured IMF.

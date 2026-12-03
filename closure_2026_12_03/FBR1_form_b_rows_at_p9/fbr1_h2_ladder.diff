@@ -1,0 +1,21 @@
+--- v3x_w4c_health.py
++++ fbr1_h2_ladder.py
+@@ -27 +27 @@
+-sys.path.insert(0, HERE)
++sys.path.insert(0, os.path.join(ROOT, "rebuild_2026_10_22", "V3X_v3s_close_undecided"))
+@@ -583 +583 @@
+-        for nd in (8, 12, 16):
++        for nd in (16, 20, 24):
+@@ -610 +610 @@
+-                a_ = cases[f"nd12|l{l}|{br}|neumann"]; b_ = cases[f"nd16|l{l}|{br}|neumann"]
++                a_ = cases[f"nd20|l{l}|{br}|neumann"]; b_ = cases[f"nd24|l{l}|{br}|neumann"]
+@@ -631 +631 @@
+-        P(f"  [{f}] ladder 12 -> 16 per decade, lowest three omega^2: max rel change {mp.nstr(max(lad.values()), 4) if lad else '-'} (< 5e-2); "
++        P(f"  [{f}] ladder 20 -> 24 per decade, lowest three omega^2: max rel change {mp.nstr(max(lad.values()), 4) if lad else '-'} (< 5e-2); "
+@@ -812,3 +812,3 @@
+-json.dump(clean(RES), open(os.path.join(HERE, f"v3x_w4c_health{TAG}.json"), "w"), indent=1, sort_keys=True)
+-json.dump(clean(SIDE), open(os.path.join(HERE, f"v3x_w4c_health{TAG}_rss.json"), "w"), indent=1, sort_keys=True)
+-open(os.path.join(HERE, f"v3x_w4c_health{TAG}.out"), "w").write("\n".join(OUT) + "\n")
++json.dump(clean(RES), open(os.path.join(HERE, f"fbr1_h2_ladder{TAG}.json"), "w"), indent=1, sort_keys=True)
++json.dump(clean(SIDE), open(os.path.join(HERE, f"fbr1_h2_ladder{TAG}_rss.json"), "w"), indent=1, sort_keys=True)
++open(os.path.join(HERE, f"fbr1_h2_ladder{TAG}.out"), "w").write("\n".join(OUT) + "\n")
