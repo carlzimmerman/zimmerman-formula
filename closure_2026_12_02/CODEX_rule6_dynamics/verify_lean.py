@@ -11,7 +11,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1] / "fable_independent_2026/lean_2026"
 filename = sys.argv[1] if len(sys.argv) == 2 else "Rule6.lean"
-files = {"Rule6.lean", "MixedHalo.lean", "PureShock.lean", "ClockFocus.lean", "ClockFamily.lean", "DBITwoGates.lean", "CurvatureClock.lean", "WaveClock.lean", "EpochClock.lean", "FrameCone.lean", "GravityResponse.lean", "FrozenGaia.lean", "ColdFold.lean", "StationaryWave.lean", "EvenEpochBridge.lean", "VacuumMatching.lean", "ColdComposition.lean"}
+files = {"Rule6.lean", "MixedHalo.lean", "PureShock.lean", "ClockFocus.lean", "ClockFamily.lean", "DBITwoGates.lean", "CurvatureClock.lean", "WaveClock.lean", "EpochClock.lean", "FrameCone.lean", "GravityResponse.lean", "FrozenGaia.lean", "ColdFold.lean", "StationaryWave.lean", "EvenEpochBridge.lean", "VacuumMatching.lean", "ColdComposition.lean", "PolarizationRays.lean"}
 if len(sys.argv) > 2 or filename not in files:
     raise SystemExit("Usage: python3 verify_lean.py [" + "|".join(sorted(files)) + "]")
 SOURCE = HERE / filename
@@ -160,6 +160,12 @@ if filename == "ColdComposition.lean":
         ("erase the radial slip allowance on the outer aperture", "b q ≤ r+ε}", "b q ≤ r}"),
         ("double the critical baryonic acceleration numerator", "↔ A=f*(f+1)*B", "↔ A=2*f*(f+1)*B"),
         ("reverse the charge-stock requirement", "(hc : M ≤ C)", "(hc : C ≤ M)")
+    ]
+if filename == "PolarizationRays.lean":
+    controls = [
+        ("exclude genuine transverse waves from the dispersion", "w^2=A*p^2+B*q^2", "w^2=A*p^2"),
+        ("underestimate the compression cost", "20*u^2*z^2", "10*u^2*z^2"),
+        ("allow order-one stiffness beyond the cone margin", "g ≤ 682/1000", "g ≤ 2")
     ]
 with tempfile.TemporaryDirectory() as tmp:
     for i, (label, original, replacement) in enumerate(controls):
