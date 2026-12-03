@@ -8,7 +8,7 @@ nothing. Nothing here says the data confirm, support or rule out a theory.
 Owner's go (2026-12-03): "Yes, start it". Criteria `FROZEN_CRITERIA.md`, committed alone first (5cdba49597), before any
 binned excess of this lane. Samples: DR4SX1's U (23,524 pairs, d < 250 pc) and DR4UX1's shell sample V (27,418 pairs,
 250-500 pc, sha256 f1e214a6...), both read-only; V arrived before the 17:30 UTC fallback, so the primary reading is U + V.
-No network was used.
+No network was used for tests 1 and 2; test 2b used two logged-in TAP jobs (section below).
 
 ## The words
 
@@ -21,6 +21,10 @@ No network was used.
     fixed AU) passed (alpha +0.046 +- 0.028).
 - **Test 2 (slices only artefacts should move): ARTEFACT FINGERPRINT for faintness, colour, RUWE and parallax error;
   NO TREND for sky position (|b|, ecliptic latitude) and ipd_frac_multi_peak; UNDECIDED for distance.**
+
+- **Test 2b (Amendment A1, 3.82 sigma): ARTEFACT FINGERPRINT for astrometric_excess_noise, ipd_gof_harmonic_amplitude,
+  astro_scanangle_sig35, astro_scanangle_red_chi2 and phot_g_scanangle_sig24; NO TREND for scan_direction_strength_k1-k4;
+  UNDECIDED for astro_scanangle_ampl35_over_error; spurious_class NOT TESTABLE (every star 0).**
 
 In plain words: the angle test is too weak to decide. The star-property test is not. At a fixed physical separation, the
 excess sits almost entirely in the fainter, redder, higher-RUWE, larger-parallax-error stars, at 7 to 10 sigma. No
@@ -78,14 +82,59 @@ What a fingerprint here can and cannot mean (as said in the criteria): faint and
 unresolved companions (RUWE), or from proper-motion errors that are too small for faint stars. It is non-gravitational
 in all three cases; this lane does not tell them apart. The flat sky-position slices argue against scan-law artefacts.
 
+## Test 2b: scan-direction and spurious-signal slices (Amendment A1, POST HOC)
+
+Owner's go relayed by the coordinating session: "swing it". `AMENDMENT_A1_TEST2B.md` fixed the 11 variables and a 3.82-sigma
+fingerprint line before any value was fetched. Two logged-in TAP jobs ran one after the other through the DP9 hook (22:06 to
+22:45 UTC, after the release chain's G7 fetch and every other lane's TAP fetch ended; departures D-ASX1-01 to -03). Each job
+uploaded the 101,884 component ids of U and V and joined `gaiadr4.all_source_astrometry` or `gaiadr4.spurious_signal`. The
+section-5 rule is unchanged: same cells, same 64 Newton and template skies, same weights. The 8 earlier variables reproduce
+the table above to the last digit.
+
+| variable (pair value = larger of the two stars) | pairs U / V | trend (top - bottom) | z | templates' trend (T / H2 can) | word at 3.82 (at 3.6) |
+|---|---|---|---|---|---|
+| scan_direction_strength_k1 | all | -0.002 +- 0.009 | -0.2 | +0.003 / +0.003 | NO TREND (NO TREND) |
+| scan_direction_strength_k2 | all | 0.000 +- 0.009 | 0.0 | -0.001 / -0.002 | NO TREND (NO TREND) |
+| scan_direction_strength_k3 | all | -0.003 +- 0.009 | -0.4 | +0.001 / +0.001 | NO TREND (NO TREND) |
+| scan_direction_strength_k4 | all | -0.005 +- 0.009 | -0.5 | +0.002 / +0.004 | NO TREND (NO TREND) |
+| astrometric_excess_noise | all | +0.097 +- 0.009 | +11.2 | -0.009 / -0.017 | ARTEFACT FINGERPRINT (same) |
+| ipd_gof_harmonic_amplitude | all | +0.076 +- 0.010 | +7.8 | -0.007 / -0.011 | ARTEFACT FINGERPRINT (same) |
+| spurious_class | all | (every star is 0) | | | NOT TESTABLE (one group) |
+| astro_scanangle_sig35 | 13,585 / 17,034 | +0.089 +- 0.012 | +7.8 | 0.000 / +0.001 | ARTEFACT FINGERPRINT (same) |
+| astro_scanangle_ampl35_over_error | 13,585 / 17,034 | +0.040 +- 0.012 | +3.3 | -0.002 / -0.004 | UNDECIDED (UNDECIDED) |
+| phot_g_scanangle_sig24 | 19,723 / 22,977 | +0.048 +- 0.010 | +4.7 | -0.001 / 0.000 | ARTEFACT FINGERPRINT (same) |
+| astro_scanangle_red_chi2 | 13,585 / 17,034 | +0.086 +- 0.012 | +7.1 | -0.003 / -0.005 | ARTEFACT FINGERPRINT (same) |
+
+The 8 earlier words are unchanged at 3.82 sigma (`asx1_t2b.out`).
+
+In plain words: the excess does not follow how strongly the scan law is directional (k1-k4 flat, like the sky-position
+slices). It does follow every measure of a poor single-star astrometric fit: excess noise, the image-shape harmonic, the
+significance of scan-angle-dependent residuals, and their reduced chi^2. Gravity templates predict none of these (trends
+between -0.017 and +0.006).
+
+**Verified hard (post hoc, `asx1_t2b_split.py`, information):** with terciles stratified at fixed separation and fixed
+distance tercile, and separately at fixed separation and fixed faint-G tercile, per sample:
+
+| variable | U fixed d | U fixed G | V fixed d | V fixed G |
+|---|---|---|---|---|
+| astrometric_excess_noise | +0.081 (6.7) | +0.081 (6.4) | +0.104 (9.1) | +0.105 (9.0) |
+| ipd_gof_harmonic_amplitude | +0.056 (4.5) | +0.059 (4.4) | +0.119 (9.3) | +0.106 (8.1) |
+| astro_scanangle_sig35 | +0.066 (4.1) | +0.066 (4.3) | +0.108 (6.5) | +0.135 (8.5) |
+| phot_g_scanangle_sig24 | +0.013 (0.9) | +0.022 (1.5) | +0.088 (6.0) | +0.095 (6.5) |
+| astro_scanangle_red_chi2 | +0.087 (5.2) | +0.084 (5.0) | +0.085 (5.4) | +0.103 (6.2) |
+
+Four of five hold in both samples at both controls; the photometric scan-angle signal holds in V only. In U, the cleanest
+third in excess noise sits at +0.015 to +0.018 +- 0.008 and in scan-angle reduced chi^2 at +0.003 to +0.004 +- 0.012, both
+within about 2 sigma of Newton.
+
+What this can and cannot mean: these columns flag stars whose motion is not fit well by a single-star model, as expected
+from unresolved companions (a third body), blended images or perturbed centroids. Like RUWE, they point to an excess carried
+by poorly fitted stars and not by the gravity law. They do not separate a hidden third body from a measurement artefact.
+They are information only and move no registered word.
+
 ## Not done, and every caveat
 
-- **Test 2b not run.** scan_direction_strength_k1-k4, astrometric_excess_noise, ipd_gof_harmonic_amplitude and DR4's
-  spurious-signal statistics are not on disk. Another lane's Gaia fetch (DR4EA1) was running, and the rule allows one
-  logged-in job at a time, so none was started. The query is in `asx1_fetch_query.adql` (DR3 column names; check against
-  the DR4 schema). Run through the DP9 login hook, with in-lists of at most 1,999 ids:
-  `PYTHONPATH=dr4_push_2026_11_05/DP9_gaia_login_hook DR4_GAIA_CREDENTIALS=<owner's file> python3 <in-list runner> asx1_fetch_query.adql`
-  (the runner is the DP9 route's own; this lane wrote none).
+- Test 2b ran later (section below). `asx1_fetch_query.adql` is superseded by `asx1_fetch.py` (DR4 table names).
 - Angle and distance are one axis at fixed AU. ANGLE-DRIVEN would have meant "angle or distance".
 - Sample V: DR4UX1's fallback D-UX1-01 applies (R_chance not computed outside 2-30 kAU; the R cut is not applied there).
   Cuts 12 and 15 are not applied in either sample; cut 13 uses the extract fallback.
@@ -97,7 +146,7 @@ in all three cases; this lane does not tell them apart. The flat sky-position sl
 ## Files
 
 `FROZEN_CRITERIA.md` (5cdba49597); `asx1_precount.*` (counts before freezing); `asx1_run.py`, `asx1_results.out/.json`;
-`asx1_check.py/.out` (second path); `asx1_t2_split.py/.out` (post hoc split); `asx1_fetch_query.adql`. Scratch (not
+`asx1_check.py/.out` (second path); `asx1_t2_split.py/.out` (post hoc split); `asx1_fetch_query.adql` (superseded); test 2b: `AMENDMENT_A1_TEST2B.md`, `DEPARTURES.md`, `asx1_fetch.py`, `asx1_fetch_login.sh`, `asx1_t2b.py/.out/.json`, `asx1_t2b_split.py/.out`. Scratch (not
 committed): the 64-sky arrays for U and V, the copy of sample V. Run time 47 s (one process, nice 15).
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing. No registered label changes.
