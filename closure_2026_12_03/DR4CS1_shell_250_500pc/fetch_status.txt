@@ -1,0 +1,9 @@
+DR4CS1 fetch-and-build lane: W1-shell base extract download (ESA bulk GaiaSource, parallax > 1.75 mas)
+status: RUNNING
+started_utc: 2026-12-03T00:25:46Z
+pid_python: 11236   (launched under nohup + caffeinate -i + nice -n 10; caffeinate pid 11238)
+command: caffeinate -i nice -n 10 python3 -B closure_2026_12_03/DR4CS1_shell_250_500pc/fetch_build/w1s_extract.py run --workers 6
+log: real_research/data/widebinaries/dr4cs1_shell/w1s_run.log (gitignored data folder)
+expected: about 120-160 GB transferred (pilot extrapolation 117 GB; worst case 0.269 x 580.7 GB = 156 GB; cap 250 GB for this product, 300 GB in all); wall about 0.6-1.2 h at 6 streams (12-02: 87.9 GB in 28.6 min at 4 streams)
+checks passed before start: B1 offline 20/20, twins T1 (13/20) and T2 (17/20) bite, B4 footer audit (ipd_frac_multi_peak and the extra rv_nb_transits are int32 in bulk, as W1 departure D1), pilot WITHIN CAP, B2/B3/B5 audit 20/20 PASS, T1 on real files BITES 2/2
+gates E0 (WRAPPER EQUIVALENT, sha256 43badf73ec687097..., patch off and patch 0<=d<250) passed; E-KDE and E-stageE run in parallel; no shell row enters stages A-F before they pass

@@ -1,0 +1,22 @@
+W1 offline tests (W1_MUTATE=2)
+PASS  test file has several row groups  (5 row groups)
+PASS  B1 row-group reads equal a full scan (values, NULLs, types)  (4045 vs 4045 rows)
+PASS  B1 19-digit source_id survive as int64 (exact, incl. the range-edge ids)  (4042 ids with 19 digits)
+PASS  B1 float32 / float64 kept
+PASS  B1 NULLs come back as NULL (never 0)
+PASS  reader fetched footer by byte ranges and no read missed the prefetched chunks  (689,132 bytes of 573,144, misses 0)
+FAIL  B5-offline W1 rows equal the row-by-row SQL truth  (pipeline 1503, truth 1502)
+FAIL  boundary rows: only the strictly-inside ones pass W1  (passed ['G=18', 'G=prev(18)', 'b=next(10)', 'b=prev(-10)', 'ok', 'perr=prev(2)', 'plx=1.75', 'plx=2', 'plx=nextafter(1.75)', 'poe=nextafter(5)'])
+PASS  Sigma_18 counts equal the SQL truth (GROUP BY hpx7)
+PASS  chunk assignment by the printed ranges, ids on every range edge
+PASS  kept NULL floats are NaN, not 0
+PASS  D1: ipd_frac_multi_peak written as int16
+PASS  W1-shell extras: kept values and NULL masks equal the input rows
+FAIL  B3-offline pipeline equals independent read  (W1 rows: pipeline 1503, independent 1502)
+PASS  FITS columns and order as the SELECT
+PASS  FITS formats K D D D E D D E E E E E E I E E (as the archive's DR3 chunk minus non_single_star)  (K D D D E D D E E E E E E I E E)
+PASS  FITS round trip exact (NaN for NULL floats)
+PASS  B4 refuses a column with another datatype
+PASS  B4 refuses a missing column (no recomputed b)
+PASS  D1 refuses an ipd_frac_multi_peak value outside int16 (no clipping)
+17/20 PASS

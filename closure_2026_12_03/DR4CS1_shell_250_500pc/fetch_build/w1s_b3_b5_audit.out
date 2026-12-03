@@ -1,0 +1,44 @@
+W1-shell cap: min(250 GB, 300 GB - 0 bytes of other products) = 250,000,000,000 bytes
+spec: 16 columns, 12 ranges + Sigma_18 from closure_2026_12_03/DR4CS1_shell_250_500pc/fetch_build/CS1_queries.adql (sha256 206fc02d20e9024c...); 2813 listed files; bytes so far 123,068,612
+B2/B3/B5 audit: 20 files drawn with random.Random(20261202).sample from the 2813 listed
+  GaiaSource_7000021_001_001.parquet: row groups 2, footer source_id [4036491903525358592, 4036632611085899008], rows 863,165, w1 0, s18 1,992, chunks {}, in no range 0, B3 PASS
+  GaiaSource_A1222_001_002.parquet: row groups 1, footer source_id [6004994510431119744, 6005550073045451520], rows 261,410, w1 3,592, s18 4,694, chunks {'10': 3592}, in no range 0, B3 PASS
+  GaiaSource_703100_001_001.parquet: row groups 2, footer source_id [4152318856440179584, 4152881776367480832], rows 663,821, w1 0, s18 6,205, chunks {}, in no range 0, B3 PASS
+  GaiaSource_020_001_002.parquet: row groups 1, footer source_id [316809294697797120, 324259143106931456], rows 402,200, w1 29,286, s18 33,889, chunks {'0': 29286}, in no range 0, B3 PASS
+  GaiaSource_50111_001_001.parquet: row groups 3, footer source_id [2929591561899480960, 2931811682042084864], rows 1,016,949, w1 0, s18 17,743, chunks {}, in no range 0, B3 PASS
+  GaiaSource_A0201_001_002.parquet: row groups 2, footer source_id [5840487053865397888, 5841168686666747136], rows 648,656, w1 0, s18 6,375, chunks {}, in no range 0, B3 PASS
+  GaiaSource_7003230_001_002.parquet: row groups 1, footer source_id [4068573183311994752, 4068580021014988672], rows 56,948, w1 0, s18 119, chunks {}, in no range 0, B3 PASS
+  GaiaSource_A0323_001_002.parquet: row groups 3, footer source_id [5898415893419903232, 5899597112493158656], rows 1,016,949, w1 1,096, s18 11,398, chunks {'10': 1096}, in no range 0, B3 PASS
+  GaiaSource_7003223_001_002.parquet: row groups 1, footer source_id [4068408840788329344, 4068439283526081408], rows 277,840, w1 0, s18 502, chunks {}, in no range 0, B3 PASS
+  GaiaSource_0123_001_002.parquet: row groups 3, footer source_id [247816039568745728, 252182651212374528], rows 1,016,949, w1 0, s18 32,597, chunks {}, in no range 0, B3 PASS
+  GaiaSource_702310_001_002.parquet: row groups 1, footer source_id [4137103818847137536, 4137119177662302208], rows 20,743, w1 140, s18 121, chunks {'7': 140}, in no range 0, B3 PASS
+  GaiaSource_92312_001_002.parquet: row groups 1, footer source_id [5599589931724318336, 5600226106584321536], rows 396,825, w1 0, s18 5,053, chunks {}, in no range 0, B3 PASS
+  GaiaSource_A10212_001_001.parquet: row groups 3, footer source_id [5930114809342518912, 5930466966627120512], rows 1,016,949, w1 0, s18 4,487, chunks {}, in no range 0, B3 PASS
+  GaiaSource_1230_001_001.parquet: row groups 2, footer source_id [972777519512220928, 981784684407812736], rows 504,116, w1 32,902, s18 37,037, chunks {'1': 32902}, in no range 0, B3 PASS
+  GaiaSource_7120000_001_001.parquet: row groups 2, footer source_id [4251398048238903936, 4251538755791651840], rows 696,299, w1 0, s18 1,498, chunks {}, in no range 0, B3 PASS
+  GaiaSource_A332_001_001.parquet: row groups 1, footer source_id [6323053876828981248, 6332061041723999360], rows 415,554, w1 26,190, s18 27,831, chunks {'10': 26190}, in no range 0, B3 PASS
+  GaiaSource_53010_001_001.parquet: row groups 2, footer source_id [3323656525000547584, 3325908294754596736], rows 747,085, w1 0, s18 17,444, chunks {}, in no range 0, B3 PASS
+  GaiaSource_5313_001_002.parquet: row groups 2, footer source_id [3383248272816957952, 3386706889720400000], rows 636,506, w1 7,398, s18 22,145, chunks {'5': 7398}, in no range 0, B3 PASS
+  GaiaSource_31212_001_001.parquet: row groups 2, footer source_id [1959065842201900800, 1961317607663878528], rows 699,382, w1 7,895, s18 18,452, chunks {'3': 7895}, in no range 0, B3 PASS
+  GaiaSource_A10230_001_002.parquet: row groups 3, footer source_id [5933726159631614848, 5933961695618910080], rows 1,016,949, w1 0, s18 3,739, chunks {}, in no range 0, B3 PASS
+B2 partition map (sample footers): PASS (20 files, every row group's source_id span read from its footer)
+B3 selection audit: 20 of 20 files PASS; independent-read bytes 997,243,205
+B5 WHERE audit, summed over the 20 files (bulk column 'b' used for the latitude clause):
+  rows scanned 12,375,295
+  parallax > 1.75                       770,015
+  parallax_over_error > 5             1,894,521
+  parallax_error < 2                 11,019,895
+  phot_g_mean_mag IS NOT NULL        12,375,295
+  ABS(b) > 10                         2,289,644
+  all five (W1)                         108,499
+  parallax > 1                        1,733,934
+  phot_g_mean_mag < 18                2,255,400
+  Sigma_18 WHERE                        253,321
+  NULLs per compared column (each fails its clause): {'source_id': 0, 'parallax': 760962, 'parallax_over_error': 760962, 'parallax_error': 760962, 'phot_g_mean_mag': 0, 'b': 0}
+  stored NaN (non-NULL) per compared column: {'parallax': 0, 'parallax_over_error': 0, 'parallax_error': 0, 'phot_g_mean_mag': 0, 'b': 0}
+  W1 rows per chunk range: {'0': 29286, '1': 32902, '3': 7895, '5': 7398, '7': 140, '10': 30878}
+  T1 twin on GaiaSource_7000021_001_001.parquet: B3 FAILED as designed: rows scanned 473871 vs independent 863165 vs footer 863165
+  T1 twin on GaiaSource_A1222_001_002.parquet: B3 FAILED as designed: rows scanned 0 vs independent 261410 vs footer 261410
+T1: BITES (2 of 2)
+AUDIT PASS
+exit 0

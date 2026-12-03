@@ -1,0 +1,28 @@
+W1-shell cap: min(250 GB, 300 GB - 0 bytes of other products) = 250,000,000,000 bytes
+spec: 16 columns, 12 ranges + Sigma_18 from closure_2026_12_03/DR4CS1_shell_250_500pc/fetch_build/CS1_queries.adql (sha256 206fc02d20e9024c...); 2813 listed files; bytes so far 0
+B4 column audit on the footer of ./data/region=000/sector_001/GaiaSource_000_001_001.parquet (131,072 bytes fetched)
+column                   parquet  VOParquet  archive(vosi)  result
+source_id                int64    long       long           PASS
+ra                       double   double     double         PASS
+dec                      double   double     double         PASS
+parallax                 double   double     double         PASS
+parallax_error           float    float      float          PASS
+pmra                     double   double     double         PASS
+pmdec                    double   double     double         PASS
+pmra_error               float    float      float          PASS
+pmdec_error              float    float      float          PASS
+pmra_pmdec_corr          float    float      float          PASS
+phot_g_mean_mag          float    float      float          PASS
+bp_rp                    float    float      float          PASS
+ruwe                     float    float      float          PASS
+ipd_frac_multi_peak      int32    int        short          FAIL (departure D1: cast to short after range proof)
+radial_velocity          float    float      float          PASS
+radial_velocity_error    float    float      float          PASS
+parallax_over_error      float    float      float          PASS
+b                        double   double     double         PASS
+parallax_pmra_corr       float    float      float          PASS
+parallax_pmdec_corr      float    float      float          PASS
+rv_nb_transits           int32    int        short          FAIL
+rv_renormalised_gof      float    float      float          PASS
+B4 as frozen: FAIL: ipd_frac_multi_peak, rv_nb_transits
+latitude clause column: bulk column 'b' (double), read as stored, never recomputed

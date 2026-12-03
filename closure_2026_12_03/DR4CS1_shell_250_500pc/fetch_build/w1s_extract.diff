@@ -1,0 +1,226 @@
+--- closure_2026_12_02/DR4BLK1_bulk_transport/w1_extract.py
++++ closure_2026_12_03/DR4CS1_shell_250_500pc/fetch_build/w1s_extract.py
+@@ -1,5 +1,11 @@
+ #!/usr/bin/env python3
+-"""DR4BLK1 product W1: the G3 base extract from ESA's bulk Parquet files (criteria FROZEN_CRITERIA.md, section 2 W1).
++"""DR4CS1 W1-shell: PATCHED COPY of closure_2026_12_02/DR4BLK1_bulk_transport/w1_extract.py (diff: w1s_extract.diff),
++written by make_w1s.py. Shell base extract for 250 <= d < 500 pc: WHERE as W1 with parallax > 1.75 mas (GO DR4CS1 FETCH
++2026-12-03); new output folder; per-product cap 250 GB inside the GO line's 300 GB total; four extra phase-2 columns
++(parallax_pmra_corr, parallax_pmdec_corr, rv_nb_transits, rv_renormalised_gof) kept in separate files; memory guard 3 GB.
++Original docstring follows.
++
++DR4BLK1 product W1: the G3 base extract from ESA's bulk Parquet files (criteria FROZEN_CRITERIA.md, section 2 W1).
+ 
+ Transport only. For every GaiaSource data file: read the footer and the needed column chunks by byte ranges, apply the
+ frozen WHERE with SQL semantics (strict inequalities; a NULL in a compared column fails the row), keep the 16 SELECT
+@@ -19,7 +25,7 @@
+   python3 -B ... run [--workers 8]         # full run, resumable
+   python3 -B ... assemble                  # chunk files, Sigma_18 file, manifest, completeness
+ 
+-Twin T2 (W1_MUTATE=2): `>=` in place of `>` in the parallax clause.
++Twin T2 (W1_MUTATE=2): `>=` in place of `>` in the parallax clause (1.75 in this copy).
+ """
+ import sys
+ sys.dont_write_bytecode = True
+@@ -31,21 +37,24 @@
+ import pyarrow as pa
+ 
+ HERE = Path(__file__).resolve().parent
+-REPO = HERE.parents[1]
+-sys.path.insert(0, str(HERE))
++REPO = HERE.parents[2]
++sys.path.insert(0, str(REPO / "closure_2026_12_02" / "DR4BLK1_bulk_transport"))   # w1_reader, unedited
+ import w1_reader as R  # noqa: E402
+ 
+-ADQL = REPO / "dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G3_queries.adql"
++ADQL = HERE / "CS1_queries.adql"
+ VOSI = REPO / "dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/datamodel/vosi_tables.xml"
+-OUT = REPO / "real_research/data/widebinaries/dr4_extract_bulk"
+-PARTS = OUT / "parts"
+-LISTING = OUT / "listing"
+-CAP = 150 * 10 ** 9            # 150 GB, decimal
++SHELL = REPO / "real_research/data/widebinaries/dr4cs1_shell"
++OUT = SHELL / "side/real_research/data/widebinaries/dr4_extract"
++PARTS = SHELL / "w1s_parts"
++LISTING = SHELL / "w1s_listing"
++CAP = 250 * 10 ** 9            # 250 GB per product, decimal (GO DR4CS1 FETCH: 300 GB total over all products)
++TOTAL_CAP = 300 * 10 ** 9
++LEDGER = SHELL / "transfer_ledger.json"   # bytes of the lane's OTHER products
+ MUTATE = os.environ.get("W1_MUTATE", "")
+ LEVEL0 = 2 ** 35 * 4 ** 12
+ 
+ # the clauses implemented below, as text; checked against the frozen file's text before anything runs
+-WHERE_IMPL = ("parallax > 3.5 AND parallax_over_error > 5 AND parallax_error < 2 "
++WHERE_IMPL = ("parallax > 1.75 AND parallax_over_error > 5 AND parallax_error < 2 "
+               "AND phot_g_mean_mag IS NOT NULL AND ABS(b) > 10")
+ SIGMA_IMPL = "parallax > 1 AND parallax_over_error > 5 AND parallax_error < 2 AND phot_g_mean_mag < 18"
+ SIGMA_SELECT_IMPL = "GAIA_HEALPIX_INDEX(7, source_id) AS hpx7, COUNT(*) AS n"
+@@ -53,6 +62,7 @@
+ INT16 = (-32768, 32767)
+ FILTER_COLS = ["source_id", "parallax", "parallax_over_error", "parallax_error", "phot_g_mean_mag", "b"]
+ D1_COL = "ipd_frac_multi_peak"
++EXTRA_COLS = ["parallax_pmra_corr", "parallax_pmdec_corr", "rv_nb_transits", "rv_renormalised_gof"]
+ 
+ 
+ def _sha_file(p):
+@@ -112,7 +122,7 @@
+ 
+ 
+ def needed_columns(spec):
+-    return spec["columns"] + [c for c in FILTER_COLS if c not in spec["columns"]]
++    return spec["columns"] + [c for c in FILTER_COLS if c not in spec["columns"]] + EXTRA_COLS
+ 
+ 
+ def b4_check(rp, spec, vosi):
+@@ -126,7 +136,7 @@
+         got = rp.schema.field(c).type
+         want = VO2ARROW[vosi[c]["datatype"]]
+         if got != want:
+-            if c == D1_COL and got == pa.int32() and want == pa.int16():
++            if (c == D1_COL or c in EXTRA_COLS) and got == pa.int32() and want == pa.int16():
+                 continue          # departure D1, proved per file below
+             probs.append(f"{c}: bulk {got}, archive {vosi[c]['datatype']}")
+     return probs
+@@ -150,7 +160,7 @@
+                                                    ("parallax", "parallax_over_error", "parallax_error",
+                                                     "phot_g_mean_mag", "b"))
+     with np.errstate(invalid="ignore"):
+-        c1 = vp & ((p >= 3.5) if MUTATE == "2" else (p > 3.5))
++        c1 = vp & ((p >= 1.75) if MUTATE == "2" else (p > 1.75))
+         c2 = vq & (q > 5)
+         c3 = ve & (e < 2)
+         c4 = vg
+@@ -176,7 +186,7 @@
+         if st["min"] is None or st["max"] is None or st["min"] < INT16[0] or st["max"] > INT16[1]:
+             raise SystemExit(f"D1 STOP in {rel}: footer statistics of {D1_COL} {st} not inside int16")
+     sid_stats = rp.rg_stats("source_id")
+-    other = [c for c in spec["columns"] if c not in FILTER_COLS]
++    other = [c for c in spec["columns"] if c not in FILTER_COLS] + EXTRA_COLS
+     los = np.array([c["lo"] for c in spec["chunks"]], dtype=np.int64)
+     his = np.array([c["hi"] for c in spec["chunks"]], dtype=np.int64)
+     rec = dict(file=rel, listed_size=size, footer_sha256=rp.footer_sha256, num_rows_footer=rp.md.num_rows,
+@@ -236,6 +246,9 @@
+                 want = VO2NP[vosi[c]["datatype"]] if c != D1_COL else np.int16
+                 assert v.dtype == want, (c, v.dtype, want)
+                 row[c] = v
++            for c in EXTRA_COLS:                       # W1-shell extras: kept rows only, bulk type, NULL mask kept
++                v, valid = _vals(t2, c)
++                row["x_" + c], row["xv_" + c] = v[idx], valid[idx]
+             del t2
+             keep_parts.append(row)
+         rg_recs.append(dict(group=g, **rgrec))
+@@ -243,10 +256,12 @@
+     rec["row_groups"] = rg_recs
+     # chunk assignment
+     if keep_parts:
+-        allrows = {c: np.concatenate([p[c] for p in keep_parts]) for c in spec["columns"]}
++        allrows = {c: np.concatenate([p[c] for p in keep_parts]) for c in keep_parts[0]}
+     else:
+         allrows = {c: np.zeros(0, dtype=(VO2NP[vosi[c]["datatype"]] if c != D1_COL else np.int16))
+                    for c in spec["columns"]}
++        allrows.update({"x_" + c: np.zeros(0, VO2NP[vosi[c]["datatype"]]) for c in EXTRA_COLS})
++        allrows.update({"xv_" + c: np.zeros(0, bool) for c in EXTRA_COLS})
+     sid = allrows["source_id"]
+     kidx = np.searchsorted(his, sid, side="right")
+     inrange = (kidx < 12)
+@@ -374,11 +389,11 @@
+                 continue
+             recs.append(rec)
+             n_done += 1
+-            if rss_now() > 1_350_000_000:      # every job under 1.5 GB: stop before reaching it (resumable)
++            if rss_now() > 3_000_000_000:      # W1-shell: guard raised to 3 GB (more kept rows per file)
+                 stop.set()
+                 for g in futs:
+                     g.cancel()
+-                log(f"STOP: resident memory {rss_now():,d} bytes above the 1.35 GB guard; restart with fewer workers")
++                log(f"STOP: resident memory {rss_now():,d} bytes above the 3.0 GB guard; restart with fewer workers")
+                 raise SystemExit(5)
+             el = time.time() - t0
+             log(f"[{n_done}/{len(todo)}] {rec['file'].split('/')[-1]} rows {rec['counts']['scanned']:,d} "
+@@ -489,7 +504,7 @@
+     import pyarrow.compute as pc
+     import pyarrow.dataset as ds
+     f = ds.field
+-    w1 = ((f("parallax") > 3.5) & (f("parallax_over_error") > 5) & (f("parallax_error") < 2)
++    w1 = ((f("parallax") > 1.75) & (f("parallax_over_error") > 5) & (f("parallax_error") < 2)
+           & f("phot_g_mean_mag").is_valid() & (pc.abs(f("b")) > 10))
+     s18 = (f("parallax") > 1) & (f("parallax_over_error") > 5) & (f("parallax_error") < 2) & (f("phot_g_mean_mag") < 18)
+     a = t.filter(w1)
+@@ -525,6 +540,13 @@
+             eq = np.array_equal(x, y, equal_nan=True) if x.dtype.kind == "f" else np.array_equal(x, y)
+             if not eq:
+                 probs.append(f"{c}: values differ")
++        for c in EXTRA_COLS:                           # W1-shell extras against the independent read
++            col = a.column(c).combine_chunks()
++            valid = np.asarray(col.is_valid().to_numpy(zero_copy_only=False), bool)[o2]
++            y = (col.fill_null(float("nan")) if pa.types.is_floating(col.type) else col.fill_null(0)).to_numpy(zero_copy_only=False)[o2]
++            x, xv = part["x_" + c][o1], part["xv_" + c][o1]
++            if not (np.array_equal(xv, valid) and np.array_equal(x[xv], y[valid])):
++                probs.append(f"extra {c}: values differ")
+     hp = part["s18_hpx7"]; hn = part["s18_n"]
+     gi = g.column("hpx7").to_numpy(); gn = g.column("hpx7_count").to_numpy()
+     o = np.argsort(gi)
+@@ -591,7 +613,7 @@
+           f"({len(spans)} files, every row group's source_id span read from its footer)")
+     print(f"B3 selection audit: {n - fails} of {n} files PASS; independent-read bytes {ind_bytes:,d}")
+     print(f"B5 WHERE audit, summed over the {n} files (bulk column 'b' used for the latitude clause):")
+-    names = dict(c1="parallax > 3.5", c2="parallax_over_error > 5", c3="parallax_error < 2",
++    names = dict(c1="parallax > 1.75", c2="parallax_over_error > 5", c3="parallax_error < 2",
+                  c4="phot_g_mean_mag IS NOT NULL", c5="ABS(b) > 10", w1="all five (W1)",
+                  s1="parallax > 1", s4="phot_g_mean_mag < 18", s18="Sigma_18 WHERE")
+     print(f"  rows scanned {tot['scanned']:,d}")
+@@ -665,9 +687,9 @@
+                transport="bulk-download byte ranges",
+                transport_source=("ESA bulk-download repository https://cdn.gea.esac.esa.int/Gaia/gdr4/GaiaSource/ "
+                                  "(departure, owner 2026-12-02, decision 2026-12-02c)"),
+-               owner_go='Yes, go ahead (owner decision 2026-12-02c, bulk transport)',
+-               tool="closure_2026_12_02/DR4BLK1_bulk_transport/w1_extract.py",
+-               query_text_file="dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/G3_queries.adql",
++               owner_go='GO DR4CS1 FETCH 2026-12-03 (OWNER_APPROVAL_DR4.md; decision 2026-12-03)',
++               tool="closure_2026_12_03/DR4CS1_shell_250_500pc/fetch_build/w1s_extract.py (patched copy of W1)",
++               query_text_file="closure_2026_12_03/DR4CS1_shell_250_500pc/fetch_build/CS1_queries.adql",
+                query_text_sha256=spec["adql_sha256"], listing_sha256=listing_sha,
+                departures="closure_2026_12_02/DR4BLK1_bulk_transport/w1_DEPARTURES.md",
+                row_order="ascending source_id within a chunk (archive query has no ORDER BY)",
+@@ -694,6 +716,28 @@
+                                      repeated_source_id_rows=dup)
+         print(f"chunk {k:02d}: {n:,d} rows, repeated source_id rows {dup}")
+         del cols, parts
++    ex = {k: [] for k in ["source_id"] + ["x_" + c for c in EXTRA_COLS] + ["xv_" + c for c in EXTRA_COLS]}
++    for r in recs:
++        z = np.load(PARTS / r["part"])
++        for k in ex:
++            ex[k].append(z[k])
++    ex = {k: np.concatenate(v) for k, v in ex.items()}
++    o = np.argsort(ex["source_id"], kind="stable")
++    ex = {k: v[o] for k, v in ex.items()}
++    assert len(np.unique(ex["source_id"])) == len(ex["source_id"]), "repeated source_id among the extras"
++    for c in ("parallax_pmra_corr", "parallax_pmdec_corr"):
++        assert ex["x_" + c].dtype == np.float32, (c, ex["x_" + c].dtype)
++    np.savez(OUT / "corr_extract.npz", source_id=ex["source_id"], parallax_pmra_corr=ex["x_parallax_pmra_corr"],
++             parallax_pmdec_corr=ex["x_parallax_pmdec_corr"], parallax_pmra_corr_valid=ex["xv_parallax_pmra_corr"],
++             parallax_pmdec_corr_valid=ex["xv_parallax_pmdec_corr"])
++    np.savez(OUT / "vet1_gs_extract.npz", source_id=ex["source_id"], rv_nb_transits=ex["x_rv_nb_transits"],
++             rv_nb_transits_valid=ex["xv_rv_nb_transits"], rv_renormalised_gof=ex["x_rv_renormalised_gof"],
++             rv_renormalised_gof_valid=ex["xv_rv_renormalised_gof"])
++    man["extras"] = {f: dict(sha256=_sha_file(OUT / f), rows=int(len(ex["source_id"])),
++                             nulls={c: int((~ex["xv_" + c]).sum()) for c in EXTRA_COLS},
++                             dtypes={c: str(ex["x_" + c].dtype) for c in EXTRA_COLS})
++                     for f in ("corr_extract.npz", "vet1_gs_extract.npz")}
++    del ex
+     npix = 12 * 4 ** 7
+     acc = np.zeros(npix, np.int64)
+     for r in recs:
+@@ -750,7 +794,11 @@
+     gi = OUT / ".gitignore"
+     if not gi.exists():
+         gi.write_text("*\n!.gitignore\n")
+-    counter = R.ByteCounter(start=bytes_so_far(), cap=CAP)
++    import json as _j
++    other_products = sum(_j.loads(LEDGER.read_text()).values()) if LEDGER.exists() else 0
++    cap = min(CAP, TOTAL_CAP - other_products)
++    print(f"W1-shell cap: min(250 GB, 300 GB - {other_products:,d} bytes of other products) = {cap:,d} bytes", flush=True)
++    counter = R.ByteCounter(start=bytes_so_far(), cap=cap)
+     files, listing_sha = get_listing(counter)
+     print(f"spec: {len(spec['columns'])} columns, 12 ranges + Sigma_18 from {ADQL.relative_to(REPO)} "
+           f"(sha256 {spec['adql_sha256'][:16]}...); {len(files)} listed files; bytes so far {counter.n:,d}")

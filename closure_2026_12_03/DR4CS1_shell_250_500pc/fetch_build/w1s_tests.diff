@@ -1,0 +1,84 @@
+--- closure_2026_12_02/DR4BLK1_bulk_transport/w1_tests.py
++++ closure_2026_12_03/DR4CS1_shell_250_500pc/fetch_build/w1s_tests.py
+@@ -1,5 +1,8 @@
+ #!/usr/bin/env python3
+-"""DR4BLK1 W1 offline tests (check B1 and the twins T1, T2) on Parquet files written here with pyarrow.
++"""DR4CS1 W1-shell offline tests: PATCHED COPY of closure_2026_12_02/DR4BLK1_bulk_transport/w1_tests.py
++(threshold 1.75 mas, the four extra columns; diff: w1s_tests.diff). Original docstring follows.
++
++DR4BLK1 W1 offline tests (check B1 and the twins T1, T2) on Parquet files written here with pyarrow.
+ No network: the reader runs on a LocalSource with the same byte-range interface.
+ 
+   python3 -B closure_2026_12_02/DR4BLK1_bulk_transport/w1_tests.py              > w1_tests.out
+@@ -25,8 +28,9 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ sys.path.insert(0, str(HERE))
++sys.path.insert(0, str(HERE.parents[2] / "closure_2026_12_02" / "DR4BLK1_bulk_transport"))
+ import w1_reader as R  # noqa: E402
+-import w1_extract as X  # noqa: E402
++import w1s_extract as X  # noqa: E402
+ 
+ SPEC = X.load_spec()
+ VOSI, _ = X.vosi_columns(set(X.needed_columns(SPEC)))
+@@ -35,7 +39,9 @@
+          "pmra_error": pa.float32(), "pmdec": pa.float64(), "pmdec_error": pa.float32(),
+          "pmra_pmdec_corr": pa.float32(), "ipd_frac_multi_peak": pa.int32(), "ruwe": pa.float32(),
+          "phot_g_mean_mag": pa.float32(), "bp_rp": pa.float32(), "radial_velocity": pa.float32(),
+-         "radial_velocity_error": pa.float32(), "l": pa.float64(), "b": pa.float64(), "healpix_id": pa.string()}
++         "radial_velocity_error": pa.float32(), "l": pa.float64(), "b": pa.float64(), "healpix_id": pa.string(),
++         "parallax_pmra_corr": pa.float32(), "parallax_pmdec_corr": pa.float32(), "rv_nb_transits": pa.int32(),
++         "rv_renormalised_gof": pa.float32()}
+ L0 = X.LEVEL0
+ results = []
+ 
+@@ -61,7 +67,10 @@
+         "bp_rp": rng.uniform(-0.5, 4, n).astype(np.float32).tolist(),
+         "radial_velocity": rng.normal(0, 30, n).astype(np.float32).tolist(),
+         "radial_velocity_error": rng.uniform(0.1, 5, n).astype(np.float32).tolist(),
+-        "l": rng.uniform(0, 360, n).tolist(), "b": rng.uniform(-90, 90, n).tolist(), "healpix_id": ["x"] * n}
++        "l": rng.uniform(0, 360, n).tolist(), "b": rng.uniform(-90, 90, n).tolist(), "healpix_id": ["x"] * n,
++        "parallax_pmra_corr": rng.uniform(-1, 1, n).astype(np.float32).tolist(),
++        "parallax_pmdec_corr": rng.uniform(-1, 1, n).astype(np.float32).tolist(),
++        "rv_nb_transits": rng.integers(0, 60, n).tolist(), "rv_renormalised_gof": rng.uniform(0, 9, n).astype(np.float32).tolist()}
+     # random NULLs in every nullable column except source_id and ipd
+     for c in rows:
+         if c in ("source_id", "ipd_frac_multi_peak", "healpix_id"):
+@@ -75,7 +84,7 @@
+     """Rows placed on every WHERE boundary and with a NULL in each compared column. All otherwise pass W1."""
+     base = dict(parallax=5.0, parallax_over_error=np.float32(20), parallax_error=np.float32(0.2),
+                 phot_g_mean_mag=np.float32(15), b=30.0)
+-    variants = [("ok", {}), ("plx=3.5", dict(parallax=3.5)), ("plx=nextafter(3.5)", dict(parallax=np.nextafter(3.5, 9))),
++    variants = [("ok", {}), ("plx=1.75", dict(parallax=1.75)), ("plx=nextafter(1.75)", dict(parallax=np.nextafter(1.75, 9))),
+                 ("poe=5", dict(parallax_over_error=np.float32(5))),
+                 ("poe=nextafter(5)", dict(parallax_over_error=np.nextafter(np.float32(5), np.float32(9)))),
+                 ("perr=2", dict(parallax_error=np.float32(2))),
+@@ -109,7 +118,7 @@
+         if any(x is None for x in v):
+             return None
+         return True
+-    w1 = AND(gt(r["parallax"], 3.5), gt(r["parallax_over_error"], 5), lt(r["parallax_error"], 2),
++    w1 = AND(gt(r["parallax"], 1.75), gt(r["parallax_over_error"], 5), lt(r["parallax_error"], 2),
+              r["phot_g_mean_mag"] is not None, None if r["b"] is None else abs(r["b"]) > 10)
+     s18 = AND(gt(r["parallax"], 1), gt(r["parallax_over_error"], 5), lt(r["parallax_error"], 2),
+               lt(r["phot_g_mean_mag"], 18))
+@@ -196,7 +205,7 @@
+     got = z["source_id"]
+     check("B5-offline W1 rows equal the row-by-row SQL truth", np.array_equal(np.sort(got), np.sort(truth_w1)),
+           f"pipeline {len(got)}, truth {len(truth_w1)}")
+-    want_names = {"ok", "plx=nextafter(3.5)", "poe=nextafter(5)", "perr=prev(2)", "b=next(10)", "b=prev(-10)",
++    want_names = {"ok", "plx=nextafter(1.75)", "plx=2", "poe=nextafter(5)", "perr=prev(2)", "b=next(10)", "b=prev(-10)",
+                   "G=18", "G=prev(18)"}
+     passed = {name for j, (name, _) in enumerate(br) if ids_b[j] in set(got.tolist())}
+     check("boundary rows: only the strictly-inside ones pass W1", passed == want_names,
+@@ -211,6 +220,10 @@
+     rv = z["radial_velocity"]
+     check("kept NULL floats are NaN, not 0", rec["kept_nulls"]["radial_velocity"] == int(np.isnan(rv).sum()) > 0)
+     check("D1: ipd_frac_multi_peak written as int16", z["ipd_frac_multi_peak"].dtype == np.int16)
++    kept = np.isin(np.array(rows["source_id"]), got)
++    ex_ok = all(np.array_equal(z["x_" + c][z["xv_" + c]], np.array([v for v, k in zip(rows[c], kept) if k and v is not None], dtype=z["x_" + c].dtype))
++                and int((~z["xv_" + c]).sum()) == sum(1 for v, k in zip(rows[c], kept) if k and v is None) for c in X.EXTRA_COLS)
++    check("W1-shell extras: kept values and NULL masks equal the input rows", ex_ok)
+ 
+     # B3-offline: pipeline rows equal an independent full read + pyarrow-expression WHERE
+     X.PARTS_FOR_COMPARE = parts
