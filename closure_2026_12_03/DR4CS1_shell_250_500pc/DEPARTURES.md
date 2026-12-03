@@ -390,3 +390,8 @@ cut-6 survivor). They are mapped to DR3 ids by the same bulk dr3_neighbourhood r
 id file with a second column `role` (component / field): `real_research/data/widebinaries/dr4cs1_shell/ids/cs1_dr3_ids_for_pm.csv`.
 cs1_field.py's cell-merging rule handles cells that come out thin. Q4 (VET1) uses ESA's fixed thresholds, so VET1 columns are read
 for the components only.
+
+**D-CS1-L02 (lead, 2026-12-03 about 03:10 UTC; no change).** Relayed by the coordinating session: to the question "Do you
+accept the DR4CS1 chance-alignment check as matching within tolerance (same verdict for all 13,131 pairs), so the
+replication can run unattended?" the owner also answered "Yes, accept it". The gate was already settled by decision
+2026-12-03b (re-worded test, which passes); this answer agrees with it and changes nothing.
