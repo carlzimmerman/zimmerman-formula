@@ -43,9 +43,11 @@ def multipeak_map(stars):
     from astropy.table import Table
     m = {}
     for f in sorted(glob.glob(str(BULK / "chunk_*.fits"))):
-        t = Table.read(f, include_names=["source_id", "ipd_frac_multi_peak"])
-        sid = np.asarray(t["source_id"]); hit = np.isin(sid, list(stars))
-        for s, v in zip(sid[hit], np.asarray(t["ipd_frac_multi_peak"])[hit]): m[int(s)] = int(v)
+        from astropy.io import fits
+        with fits.open(f, memmap=True) as h:
+            sid = np.asarray(h[1].data["source_id"]); col = np.asarray(h[1].data["ipd_frac_multi_peak"])
+        hit = np.isin(sid, np.fromiter(stars, dtype=np.int64))
+        for s, v in zip(sid[hit], col[hit]): m[int(s)] = int(v)
     miss = [s for s in stars if s not in m]
     if miss: raise SystemExit(f"C6 FAIL: {len(miss)} components not in the bulk extract")
     over = [s for s in stars if m[s] > REG_A]

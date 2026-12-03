@@ -21,3 +21,7 @@
   UTC; `ipd_fetch_ari.log`); the script kept nothing. `twv1_ipd_fetch_ari.py` now stores each answered call under
   `data/parts/` and skips stored calls on a re-run. Query text, ids, columns and call size are unchanged. No amplitude
   was read from the discarded answers.
+- **D5 (2026-12-03, 22:10 UTC).** The ARI fetch completed (14,832 rows, sha256 67e1a0c6...). The first A2 checks run
+  stopped before any check printed: `multipeak_map` called astropy's FITS table reader with an argument it does not
+  accept. The bulk files are now read with `astropy.io.fits` (same two columns, same rows). No check result, count or
+  fit had been printed. Code otherwise unchanged.
