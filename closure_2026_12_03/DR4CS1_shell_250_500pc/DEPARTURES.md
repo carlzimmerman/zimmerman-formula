@@ -312,3 +312,70 @@ printed beside as information. D-CS1-09 is REPLACED: both r_b sigma_sys recipes,
 `cs1_score.py` applies it in the words loop and prints the no-floor values beside; the literal 0.020 variant stays printed
 as information. Score twins re-run after the edit: 11 of 11 caught. The E-KDE gate is re-worded by the same decision (item
 3); the fetch lane records its evaluation.
+
+## 2026-12-03 (post_build lane: the S5-S8 driver `post_build/cs1_post_build.py`; before any shell row was scored)
+
+Written before the shell catalogue existed; tested end to end on MOCK shells only (`post_build/cs1_mockshell.py`, both injected
+truths). None changes a threshold, a cut, a statistic or a word of the criteria. kappa = 1/2 FITTED; footings never pooled;
+adopts nothing.
+
+**D-CS1-PB01 (recorded change to `cs1_score.py`: the ladder is fitted inside the one scoring run).** Criteria section 2 computes
+sigma_sys on the shell's own ladder "exactly as dp3_sigma_sys.py and DP7 compute them on 12-02"; section 7 allows one unsealing,
+inside one scoring run. D-CS1-22 had the gamma-hat rung shifts passed in, which needs velocities before that run. Change:
+`cs1_score.py` takes `--ladder-inputs` in place of `--rungs`: the NSS-off rung (k = 0) and the seed builds base_k / rung_k
+(k = 1..50), each an open file (with the S5 flags) and its sealed velocity file, all pinned (an unpinned ladder file fails G-hash
+before anything is unsealed; K other than 50 is refused unless the file says it is a mock dry run). After the catalogue is
+unsealed, in the same run: per sample, the frozen pipeline CLI at seed 20261216 on every base_k and every rung_k (s < 30 kAU),
+i.e. DP7's fit path `pipeline` with `seed_sweep.fit_via_pipeline_cli`'s argv; Delta_bar = mean over k = 1..50 of
+(rung_k - base_k) per footing, written in DP7's layout; then `dp3_sigma_sys.py`'s own CLI (`--base` the sample, `--nss-off` the
+sample's k = 0 rung, `--nss-off-seed-mean` the seed mean) for V1, V2 and the seed-mean NSS-off entry, read by the existing
+`load_rungs` logic. A seed whose fit fails, or fewer than 50 seeds, leaves that NSS-off entry NOT BUILT, so the section 6 cap
+(UNDECIDED (sigma_sys incomplete)) applies. The `--rungs` path is unchanged. Score twins re-run after the change: 11 of 11 caught.
+
+**D-CS1-PB02 (the r_b NSS-off entry).** "For r_b, sigma_sys is the same recipe applied to the weighted mean r_b": the r_b NSS-off
+entry is the same seed mean, of DP8's weighted r_b (rung_k with s < 30 kAU minus base_k), with bins of fewer than 20 pairs left
+out (D-CS1-20). The V1 / V2 r_b shifts are computed by `cs1_score.py` from the unsealed catalogue, as before.
+
+**D-CS1-PB03 (the C1 / C2 ladders and the NSS-off realisation SD).** Draft 4.1's "computed on the shell sample" is read per
+sample: V1 and V2 are post-filters of the sample; the k = 0 NSS-off rung and every seed build are restricted to their own pairs
+that pass the sample's cleanliness cuts, with the flags computed at S5 for every pair of every build from the shell's field tables
+(non-velocity). The NSS-off rung's H0 realisation SD for (b') is the hook's definition (D-CS1-08, `cs1_mocks.nss_off_shift_sd`) on
+the k = 0 rung (s < 30 kAU): the SD over 64 conditioned H0 realisations of gamma(union) - gamma(base), base = rung pairs also in
+the catalogue, per sample by the same flags; r_b with bins of fewer than 20 pairs left out.
+
+**D-CS1-PB04 (C2 inputs).** Q3 needs DR3 proper motions (`--dr3-pm`: an npz or a table with source_id or dr3_source_id, ra, dec,
+pmra, pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, phot_g_mean_mag, matched as DR4PMA1 step 1 by `cs1_field.match_dr3`); Q4
+needs the VET1 columns of all_source_rvs and spurious_signal (`--vet1-csv`, the layout of `vet1_columns_dr4.csv`). Without
+either file C2 is NOT BUILT with the reason (criteria section 6) and is left out of S7 and S8; stars without a VET1 row are not
+vetoed (VET1 R-d).
+
+**D-CS1-PB05 (H4 when Q3 is not built).** `cs1_h4.py`'s detector model reads the DR3 error table and k from the field tables. If
+Q3 is not built, `cs1_h4.py --catalog` runs on the shell tables plus the 250 pc tables' Q3 block (DR3 errors, k, Q3 cells: the
+same cell-map shape). Those enter only the template's Q3, hence only C2, which is then NOT BUILT; the R and C1 excesses are
+unaffected. With the DR3 file the shell's own tables are used unchanged.
+
+**D-CS1-PB06 (H4 realisations).** `cs1_h4.py --catalog` runs with R = 64 (criteria section 1, "R = 64 realisations"), not its
+default 32. Its scorer block is merged into the predictions JSON as `H4` (the layout `cs1_score.py` reads).
+
+**D-CS1-PB07 (unconditioned references, owner decision 2026-12-03b item 1).** The DR4NZ1-style unconditioned per-pair
+references of the R sample (H0 f = 1.0 and T_f, R = 64) are computed at S7, stored in the predictions JSON as
+`unconditioned_information` and printed beside the S8 words; they enter no word.
+
+**D-CS1-PB08 (start, commit point and the S8 refusal).** S5 starts only when the fetch lane's driver reports DONE (the seed builds
+come last; `--force-incomplete` overrides and a missing ladder file then caps the words). S7 writes `manifest_S5_S7.json` (every
+S5-S7 output with its sha256, every open / flagged pair file with its sha256, every sealed file's sha256) and prints the git
+command; S8 refuses unless the working `manifest_S5_S7.json` equals `git show HEAD:` of it, the predictions' sha256 equals the
+committed one, every S5-S7 output and every open / flagged pair file hashes as committed, and every sealed file hashes as the
+fetch lane's seal record and as at the commit point. The only operation on a sealed file before S8 is hashing it.
+
+**D-CS1-PB09 (information row: the parallax zero-point bracket; the lead's request, decided before any shell data).** Lane OCR1
+found DR4 parallaxes about 0.044 mas below DR3's (12,088 Cepheids: p_DR4 = 0.991 p_DR3 - 0.044 mas;
+`closure_2026_12_02/OCR1_outer_curve_cepheids_rrlyrae/RESULT.md`); at 250-500 pc that is a 1-2 % distance scale. The frozen
+chain applies no zero-point correction and is not changed. On the MOCK shell only (`post_build/cs1_mockshell.py bracket`:
+cs1_shell_popmocks' population, 115,000 draws, the T_f truth and the Newton truth, no contamination) every star's observed
+parallax is shifted by +0.044 mas and by -0.044 mas before d, s, the masses from absolute magnitude, v_perp, vtilde and the
+modelled builder cuts are formed (G < 17, S/N >= 40, 250 <= d < 500, cut 5, 2 < s < 30 kAU, mass range, and the vtilde-error cut
+with the same random numbers for every shift); the frozen pipeline CLI (its default seed, so the same bootstrap stream) and DP8's
+weighted r_b are run on each catalogue; delta = shifted minus unshifted, per footing (`post_build/cs1_plx_bracket.json` / `.out`),
+with the analytic scale beside it (vtilde ~ d^1.25, y ~ d^-1.5). The driver prints these deltas beside the S8 result as an
+information row, never in a word; the file's sha256 is recorded in `manifest_S5_S7.json`.
