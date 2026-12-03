@@ -164,3 +164,43 @@ distances are in total sigma from gamma-hat 1.1375 +- 0.0629 / 1.1575 +- 0.0572 
 - **No new parameter was fitted to wide binaries.** Every post hoc line above is labelled POST HOC.
 
 kappa = 1/2 FITTED. Footings never pooled. Adopts nothing. Not theory closed.
+
+## Addendum, 2026-12-03 about 13:10 UTC: form B's open rows at the adopted stiffness P9 (FBR1)
+
+An addendum, not a rewrite. Nothing above is edited. Since this statement was written, the owner adopted P9
+(mu_K = 1e9 per Mpc, the pure-dust limit) as form B's stiffness (decision 2026-12-03d, after the data; STF1 and STF2).
+FBR1 (`FBR1_form_b_rows_at_p9/`, criteria 0649e68bee committed alone) graded the rows this statement had listed as open.
+
+- **G11a, the KiDS large-radius lensing, re-graded with rule 6's adopted layout at P9: FAILS on both footings.**
+  - Rule 6 keeps the share outside R_3 instead of cutting it off. At the frozen central corner that closes the
+    0.5-1.1 Mpc shortfall from 0.77 dex to 0.07-0.08 dex, and the inner radii now sit within 1 sigma.
+  - It still fails: 0.5-1.1 Mpc is short by 3.1-3.4 sigma at the central corner (5.5-5.8 sigma at the favourable one),
+    and the measured neighbours' full halos over-predict 1.3-2.7 Mpc by 0.67 dex.
+  - Checks: KRR1's harness reproduces its committed chi^2 exactly; an independent SI projection agrees within 0.07 %;
+    the R_fold twin prints NO VERDICT.
+- **G13a, the outer cluster shear: FAILS on both footings at P9**, carried from the adopted rule-6 scorecard (row 20).
+  Clusters keep the reference layout, which is P9's dust.
+- **At P0** (superseded, information only), both rows fail as well.
+- **G8:**
+  - H2 is still NOT DECIDED (not computed: the meter stop).
+  - H3 FAILS on the frozen light-cone criterion and PASSES on the one-global-time criterion. Which criterion grades
+    the row is the owner's decision: `FBR1_form_b_rows_at_p9/G8C_DECISION_MEMO.md`.
+- **G10b and G10d:** unchanged. They need measured mass-to-light ratios and a measured IMF.
+- **The wide-binary sector:** an information-only memo with a PROPOSED wording of G2 and G15, for the owner:
+  `FBR1_form_b_rows_at_p9/WB_SECTOR_MEMO.md`. Under the proposed G2 wording, form B's G2 would read PASSES on both
+  footings, recorded as reworded after the data. The registered label stays UNDECIDED.
+
+**Form B at P9, after FBR1:**
+
+| | P9 (adopted) | P0 (superseded) |
+|---|---|---|
+| PASSES | G1, G3, G4, G5, G6, G7, G9, G12, G14 (9) | the same gate words. The cosmology rows behind them (BBN, forest, CMB lensing, BAO, f sigma8) FAIL at P0 (STF2) |
+| FAILS | G0, G2, G8 (on H3 as frozen), G10, G11 (G11a now graded with rule 6), G13 (6) | the same 6 |
+| NOT DECIDED | G15 (the label is UNDECIDED) | G15 |
+
+Form B still does not pass every gate, and the name is not earned. The owner has three decisions open:
+1. H3's criterion.
+2. The G2 / G15 wording.
+3. The DR4CS1 fetch-and-unseal route to a decided label, which is running under its own GO.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing. Not theory closed.
