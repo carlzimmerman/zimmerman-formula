@@ -220,3 +220,25 @@ Form B still does not pass every gate, and the name is not earned. The owner has
 3. The DR4CS1 fetch-and-unseal route to a decided label, which is running under its own GO.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing. Not theory closed.
+
+## Addendum 2, 2026-12-03 afternoon: the closure batch at P9
+
+An addendum, not a rewrite. The owner relayed: "keep swinging lanes bro we need to find a crafty way to closure" and "we
+got a lot of tokens to burn so we need to push". Each lane's criteria were committed alone first. The four agent lanes
+were re-run by the session, and their outputs were identical.
+
+| lane | what it asked | word (canonical / alt) |
+|---|---|---|
+| FBR1 A5 | G8b (H2) at P9, read by the frozen wording | STEP 1 MET / MET. The Jeans branch is not covered by H2's wording and goes to the owner. G8b stays NOT DECIDED |
+| FBR1 A4 | scorecard rows 12 and 13 with each region counted once | the adopted words do not move. Row 12's reported late-type comparison: CONSISTENT -> MISSES. Row 13 post hoc: PASSES, now FRAGILE on both |
+| ISO1 | G11a with the model conditioned on B21's isolation | FAILS / FAILS. 0.18 dex short at 0.5-1.1 Mpc and 0.27 dex short at 1.3-2.7 Mpc |
+| RTG10 | red team of the G10 rows | G10b NOT DECIDED (red team, fragile) / PASSES. G10c FAILS / FAILS. G10d NOT DECIDED / NOT DECIDED (IMF). G10 stays FAILS |
+| RTG13 | red team of the outer cluster shear | FAILS / FAILS in every reading |
+| JSS1 | one-ingredient extensions of the action for the joint (G0) | 0 of 10 clear the screen (9 fail at the source, 1 at "one length") |
+
+- **Form B at P9: 9 PASSES, 6 FAILS (G0, G2, G8, G10, G11, G13), G15 NOT DECIDED.** No gate word moved, and the name
+  is not earned.
+- **What is left to the owner** is on one page: `OWNER_DECISIONS_OPEN_2026-12-03.md`. It covers the H3 criterion,
+  the Jeans branch, the G2 / G15 wording, the row-12/13 erratum, and whether the red-team words enter the table.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing. Not theory closed.
