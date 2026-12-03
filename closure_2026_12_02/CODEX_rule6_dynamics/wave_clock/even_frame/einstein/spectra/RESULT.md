@@ -1,5 +1,7 @@
 # Self-consistent primary spectra on the orientation-even adiabatic branch
 
+For a clean checkout, download the authors' **classy-3.3.4.0.tar.gz**, then run `python3 -B restore_class.py /path/to/classy-3.3.4.0.tar.gz` here before running the spectrum driver. The helper checks the published SHA-256 and restores the 114 C build inputs to the expected mirror path. An existing tree is checked in place. Both a native and a patched executable built from a new extraction reproduced every saved TT, EE and TE value in the canonical refined dust and $10^{-18}$ eV control arrays. [Official source release](https://pypi.org/project/classy/3.3.4.0/#files) · [Source verification](restore_class.py)
+
 A private CLASS build propagates the modified cold density, velocity, polarization and independent frame tilt in the same scalar Einstein system as the photon, baryon and neutrino hierarchies. Its **unlensed primary** TT, TE and EE spectra extend through $\ell=2500$. These are conditional spectra on the specified adiabatic, circular late-time branch, with the archived F1A parameters held fixed. No measured sky spectrum was fitted in this calculation. [Einstein sources](../RESULT.md) · [CLASS method](https://arxiv.org/abs/1104.2932)
 
 ## Closure and initial conditions
