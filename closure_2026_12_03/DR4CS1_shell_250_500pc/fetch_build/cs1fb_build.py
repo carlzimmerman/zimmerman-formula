@@ -232,10 +232,13 @@ def gates_ok():
     out["E0"] = e0.get("word")
     k = json.loads((HERE / "e_kde_gate.json").read_text()) if (HERE / "e_kde_gate.json").exists() else {}
     out["E-KDE"] = (k.get("gate") or {}).get("word")
+    kr = json.loads((HERE / "e_kde_gate_reworded.json").read_text()) if (HERE / "e_kde_gate_reworded.json").exists() else {}
+    out["E-KDE re-worded (OWNER_DECISION_2026-12-03b)"] = kr.get("word")
     s = json.loads((HERE / "e_stage_e_gate.json").read_text()) if (HERE / "e_stage_e_gate.json").exists() else {}
     out["E-stageE"] = s.get("word")
-    ok = (out["E0"] == "WRAPPER EQUIVALENT" and out["E-KDE"] == "CHUNKED ROUTE WITHIN TOLERANCE"
-          and out["E-stageE"] == "STAGE E PER REALISATION IDENTICAL")
+    kde_ok = (out["E-KDE"] == "CHUNKED ROUTE WITHIN TOLERANCE"
+              or out["E-KDE re-worded (OWNER_DECISION_2026-12-03b)"] == "CHUNKED ROUTE PASSES THE RE-WORDED GATE")
+    ok = out["E0"] == "WRAPPER EQUIVALENT" and kde_ok and out["E-stageE"] == "STAGE E PER REALISATION IDENTICAL"
     return ok, out
 
 

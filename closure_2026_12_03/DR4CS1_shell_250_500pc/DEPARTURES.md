@@ -262,3 +262,45 @@ reruns the gates at R = 64 (checkpointed).
 In the shell gamma_N is about 0.98-0.99 (planning and conditioned per-pair mocks), so the fault row x <= gamma_N - 3 sigma_tot needs
 sigma_tot <= about 0.028 to be reachable at all: a sub-Newton gamma-hat sits on the floor 0.900 and reads NOT REPLICATED under
 recipe (b) (sigma_tot about 0.045). The r_b fault row has no floor and catches such a sample (`cs1_score_twins.out`, case fault).
+
+## 2026-12-03 (fetch-and-build lane, `fetch_build/`; before any shell row entered a build stage)
+
+**D-CS1-FB-01 (W1-shell is a patched copy).** `fetch_build/make_w1s.py` writes `w1s_extract.py` and `w1s_tests.py` from W1's
+files (unedited; diffs `w1s_extract.diff`, `w1s_tests.diff`): parallax > 1.75 mas (GO DR4CS1 FETCH), a new output folder
+(`real_research/data/widebinaries/dr4cs1_shell/`), per-product cap 250 GB inside the GO line's 300 GB total, memory guard 3 GB, and
+four extra phase-2 columns kept in separate files (`corr_extract.npz`: parallax_pmra_corr, parallax_pmdec_corr; `vet1_gs_extract.npz`:
+rv_nb_transits, rv_renormalised_gof), never in the 16-column chunks. B4 on a footer: the two correlations are float (= archive);
+rv_nb_transits is int32 in bulk (short in the archive list), kept as int32 with its NULL mask (no cast), like W1's D1 column.
+
+**D-CS1-FB-02 (stage E per realisation).** `cs1fb_stage_e.py`: the builder's `_e` loop with one file per realisation and the same
+sequential mask draws; gate E-stageE on 12-02: 30 of 30 realisations array-for-array identical (`fetch_build/e_stage_e_gate.json`).
+
+**D-CS1-FB-03 (stage F route and its gate).** `sf1s_stage_f.py` (patched copy of DR4SF1's `sf1_stage_f.py`): (1) the needed set
+with the shell's distance line; (2) the candidate density on the needed rows only (bit-equal on 13,131 of 13,131 on 12-02); (3) the
+chance density summed over the 30 realisation chunks; plus Sigma_18 evaluated once per distinct primary star (features bit-equal in
+30 of 30 realisations). The gate as first worded (decision 2026-12-03 item 2) FAILED: identical R < 0.01 verdicts for 13,131, but 159
+pairs beyond |dR|/R = 1e-3, all with reference R <= 3.95e-6 (`e_kde_gate.json`, `e_kde_gate_breakdown.json`). The owner re-worded it
+(prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-03b_DR4CS1_MOCKS_RB_FLOOR_KDE_GATE.md, item 3, "Re-word the test (Rec.)"): (i)
+|dR|/R < 1e-3 for every needed pair with reference R >= 1e-4 and (ii) identical verdicts for all 13,131 at R < 0.01 and R < 0.001.
+Evaluated on the existing outputs: (i) 6,605 pairs, max 5.2e-4; (ii) 13,131 and 13,131 identical: PASSES
+(`e_kde_gate_reworded.json`). Stage F on the shell uses the chunked route.
+
+**D-CS1-FB-04 (stage-G correlations from the bulk extract).** The shell's `stage_G_corr_primary.npz` is written from
+`corr_extract.npz` (float32, the archive's type) for every needed star of stage F (a superset of every star the error cut can
+reach), so the driver's sync path finds every id cached and makes no query. Checked against the 12-02 archive caches for every star
+in them (`shell_corr_cache.json`).
+
+**D-CS1-FB-05 (multiple-star ids from bulk, W2).** `w2s_nss_ids.py` reads the id columns (and solution_type, acceleration_flag where
+selected on 12-02) of every row of the 19 tables from the bulk files and filters locally with fetch_nss_dr4's matching (source_id,
+plus source_id_secondary for two-source tables; union; identical rows once). The sample filtered to is the needed stars of stage F:
+every pair that can reach cut 12 passes the cuts that define the needed set, so the A17 flags of every such pair are those a
+complete table would give. Transport check: the bulk rows filtered to the 12-02 superset (45,944 ids) against the 19 archive id
+files of 12-02 (`w2s_check1202.json`).
+
+**D-CS1-FB-06 (E0 inputs).** E0 ran on a side root holding links to the live stage A and A_V files, a copy of the correlation cache
+as the G8 run read it (`release_2026_12_02/stage_G_corr_primary_before_G11S_prefetch.npz`), the SF1 side stage F, and the 12-02
+cones; twins on the same inputs reproduce the NSS-off rung and the seed k = 1 base and rung builds of G11S.
+
+**D-CS1-FB-07 (a pool hang, resumed).** The first E-KDE run stalled in a process pool after chunk 24 (one worker lost, the main
+process waiting at 0 % CPU); it was killed and resumed from its checkpoints with BLAS threads set to 1 (`e_kde_gate_run1_HUNG.out`).
+Long shell runs use the same environment and are watched for a stall.
