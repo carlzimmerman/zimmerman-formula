@@ -1,0 +1,128 @@
+{
+  "schema_version": 2,
+  "claim_id": "July_MI_lens_inventory_and_binary_mapping",
+  "repository": {
+    "commit": "654cd74b5ee680a2bd5bd6c2cc31b3cbe7567c0a",
+    "dirty": true
+  },
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "closure_2026_12_02/CODEX_MI_closure/gates/check_clusters.py",
+    "closure_2026_12_02/CODEX_MI_closure/gates/cluster_run/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "python",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "macOS-26.5.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Compare the measured gas plus stellar masses of all five XCV1 measured-star clusters to their same-aperture weak-lensing masses and the July spherical circular-force enhancement. Read the observed estimator response of the archived July canonical mocks on the correct G2 scale.",
+    "coefficient_domain": "Binary64, SI units for acceleration.",
+    "conventions": "Use stellar inventory rather than imputed-star rows. The X-COP gas/stars are from the existing analysis, and the weak-lensing NFW masses are interpolated to the HeCS R200. Contrast the July force using canonical and alternative a0 independently, and MI photon lensing of unity on both.",
+    "inputs": [
+      "XCV1 same-aperture comparison",
+      "previous 32-draw July forward run"
+    ],
+    "bounds": {
+      "measured_star_clusters": 5,
+      "canonical_mocks": 32
+    },
+    "non_claims": [
+      "No raw shear refit, cluster likelihood, or independence claim across these clusters",
+      "The July circular law does not supply gas or galaxy velocity distributions",
+      "The Gaia replay itself is archived and was not rerun here",
+      "Changes no registered release label"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-03T02:05:24.253710+00:00",
+    "runtime_seconds": 0.040594,
+    "exit_status": 1,
+    "status": "failed",
+    "timeout_seconds": 30.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [
+      "closure_2026_12_02/CODEX_MI_closure/gates/cluster_run/results.json"
+    ],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "closure_2026_12_02/CODEX_MI_closure/gates/check_clusters.py",
+    "closure_2026_11_10/XCV1_xcop_nonhydrostatic_mass/xcv1.json",
+    "closure_2026_12_02/CODEX_DR4_review/july_recovery.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "closure_2026_12_02/CODEX_MI_closure/gates/check_clusters.py",
+      "sha256": "d9c23a9ea1d805766ba296bb0f950daba9d5e1d4762771146d4501afa32a01a7",
+      "sha256_after": "d9c23a9ea1d805766ba296bb0f950daba9d5e1d4762771146d4501afa32a01a7"
+    },
+    {
+      "path": "closure_2026_11_10/XCV1_xcop_nonhydrostatic_mass/xcv1.json",
+      "sha256": "31d132254d996ae321069e701eedf0b981451fe04fa1c1feca872b70b1dc42c0",
+      "sha256_after": "31d132254d996ae321069e701eedf0b981451fe04fa1c1feca872b70b1dc42c0"
+    },
+    {
+      "path": "closure_2026_12_02/CODEX_DR4_review/july_recovery.json",
+      "sha256": "4430f682049d4f6fc7ed968c453923e0f781944ddc0606c49461f28e74950b33",
+      "sha256_after": "4430f682049d4f6fc7ed968c453923e0f781944ddc0606c49461f28e74950b33"
+    }
+  ],
+  "output_directory": "closure_2026_12_02/CODEX_MI_closure/gates/cluster_run",
+  "declared_results": [
+    "closure_2026_12_02/CODEX_MI_closure/gates/cluster_run/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "closure_2026_12_02/CODEX_MI_closure/gates/cluster_run/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "closure_2026_12_02/CODEX_MI_closure/gates/cluster_run/stderr.txt",
+      "sha256": "6e254ba4fdb100e1219b2a0cfd4f054fe1b8b8e4caef34fad929134f12d97bf4",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": false
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": false
+    }
+  ],
+  "result": "Run failed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The contract did not declare execution_artifacts, so its artifact list was not checked against --input.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "Declared results were not produced: closure_2026_12_02/CODEX_MI_closure/gates/cluster_run/results.json"
+  ]
+}

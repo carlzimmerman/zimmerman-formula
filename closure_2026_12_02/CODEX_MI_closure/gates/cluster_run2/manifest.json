@@ -1,0 +1,130 @@
+{
+  "schema_version": 2,
+  "claim_id": "July_MI_lens_inventory_and_binary_mapping",
+  "repository": {
+    "commit": "654cd74b5ee680a2bd5bd6c2cc31b3cbe7567c0a",
+    "dirty": true
+  },
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "closure_2026_12_02/CODEX_MI_closure/gates/check_clusters.py",
+    "closure_2026_12_02/CODEX_MI_closure/gates/cluster_run2/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "python",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "macOS-26.5.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Compare the measured gas plus stellar masses of all five XCV1 measured-star clusters to their same-aperture weak-lensing masses and the July spherical circular-force enhancement. Read the observed estimator response of the archived July canonical mocks on the correct G2 scale.",
+    "coefficient_domain": "Binary64, SI units for acceleration.",
+    "conventions": "Use stellar inventory rather than imputed-star rows. The X-COP gas/stars are from the existing analysis, and the weak-lensing NFW masses are interpolated to the HeCS R200. Contrast the July force using canonical and alternative a0 independently, and MI photon lensing of unity on both.",
+    "inputs": [
+      "XCV1 same-aperture comparison",
+      "previous 32-draw July forward run"
+    ],
+    "bounds": {
+      "measured_star_clusters": 5,
+      "canonical_mocks": 32
+    },
+    "non_claims": [
+      "No raw shear refit, cluster likelihood, or independence claim across these clusters",
+      "The July circular law does not supply gas or galaxy velocity distributions",
+      "The Gaia replay itself is archived and was not rerun here",
+      "Changes no registered release label"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-03T02:05:51.313365+00:00",
+    "runtime_seconds": 0.037626,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 30.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "closure_2026_12_02/CODEX_MI_closure/gates/check_clusters.py",
+    "closure_2026_11_10/XCV1_xcop_nonhydrostatic_mass/xcv1.json",
+    "closure_2026_12_02/CODEX_DR4_review/july_recovery.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "closure_2026_12_02/CODEX_MI_closure/gates/check_clusters.py",
+      "sha256": "b502b9d61537eff23a88138d33f459511382b391394588f50b76163ff17bfd13",
+      "sha256_after": "b502b9d61537eff23a88138d33f459511382b391394588f50b76163ff17bfd13"
+    },
+    {
+      "path": "closure_2026_11_10/XCV1_xcop_nonhydrostatic_mass/xcv1.json",
+      "sha256": "31d132254d996ae321069e701eedf0b981451fe04fa1c1feca872b70b1dc42c0",
+      "sha256_after": "31d132254d996ae321069e701eedf0b981451fe04fa1c1feca872b70b1dc42c0"
+    },
+    {
+      "path": "closure_2026_12_02/CODEX_DR4_review/july_recovery.json",
+      "sha256": "4430f682049d4f6fc7ed968c453923e0f781944ddc0606c49461f28e74950b33",
+      "sha256_after": "4430f682049d4f6fc7ed968c453923e0f781944ddc0606c49461f28e74950b33"
+    }
+  ],
+  "output_directory": "closure_2026_12_02/CODEX_MI_closure/gates/cluster_run2",
+  "declared_results": [
+    "closure_2026_12_02/CODEX_MI_closure/gates/cluster_run2/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "closure_2026_12_02/CODEX_MI_closure/gates/cluster_run2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "closure_2026_12_02/CODEX_MI_closure/gates/cluster_run2/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "closure_2026_12_02/CODEX_MI_closure/gates/cluster_run2/results.json",
+      "sha256": "fbce351b3e69464389b4813d13cd15ac51406ab98076992c94cf98a26566a500",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The contract did not declare execution_artifacts, so its artifact list was not checked against --input.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}
