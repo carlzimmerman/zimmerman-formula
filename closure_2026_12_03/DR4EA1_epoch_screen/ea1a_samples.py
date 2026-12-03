@@ -89,6 +89,9 @@ def base():
     fm = field_mask(S, excl)
     field_all = S["source_id"][fm]                               # sorted by source_id
     perm = np.random.default_rng(SEED_FIELD).permutation(len(field_all))
+    # owner decision 2026-12-03i: keep only G < 17 (the pairs' magnitude range), same frozen order, first N_FIELD
+    g_field = np.asarray(S["phot_g_mean_mag"][fm], float)
+    perm = perm[g_field[perm] < 17]
     field_order = field_all[perm[:N_FIELD]]                      # the sample, in fetch order
     field_sorted = np.sort(field_order)
     inj = np.sort(field_sorted[np.random.default_rng(SEED_INJ).permutation(N_FIELD)[:N_INJ]])

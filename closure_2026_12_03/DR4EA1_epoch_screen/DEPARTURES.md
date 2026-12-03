@@ -238,3 +238,13 @@ re-pointed inside the phase B processes only); phase A's processes, FETCH_STATE,
    and 3,000 B3 stars, injections at 10 per cell, mocks at R = 16, a stand-in for phase A's controls (all PASS, labelled) while
    phase A's S5 has not run, mock Newtonian velocities from one DR4CS1 conditioned mock sky; outputs under
    `data/phaseB_dry/out/` (gitignored); commit points simulated. K1 fails there by design (the rows belong to other stars).
+
+## D-EA1-L05 (lead, owner decision 2026-12-03i, about 21:08 UTC): field samples restricted to G < 17
+
+The owner: "Yes, G < 17 (Rec.)". `ea1a_samples.py` and `ea1b_samples.py` keep the frozen orders (seeds 20261206 and
+20261208) and skip stars with phot_g_mean_mag >= 17; the first 20,000 that remain are each field sample; injection 5,000 each
+by the existing rule. Before: 9,374 (phase A) and 5,801 (phase B) of the 20,000 were at G < 17. Checked after the rebuild:
+catalogue, P3 and P4 identical; field 20,000, all G < 17; controls 5,109 with the same first 5,000. Phase A's fetch stopped
+at a batch boundary and restarted (21:09 UTC); phase B's fetch had not started. Old lists kept as `samples_base_noGcut.npz`
+and `phaseB/samples_phaseB_noGcut.npz`. No field star's epoch data had been used (only the 20 old K0 stars were fetched;
+K0 is now the first 20 of the new order).
