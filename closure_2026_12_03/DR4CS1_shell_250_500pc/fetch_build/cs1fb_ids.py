@@ -116,6 +116,22 @@ def cmd_ids(a):
         f.write("source_id\n")
         for x in comp.tolist():
             f.write(f"{x}\n")
+    # the Q3 field sample (lead's rule, departure D-CS1-FB-08): cs1_field.py's field (not a component of any pair surviving
+    # cuts 1,2,4,5,6 at any distance, nor of a shell cut-6 survivor; passing cuts 1,2,4,7,8 alone; 250 <= 1000/plx < 500),
+    # then 300,000 drawn uniformly without replacement by numpy default_rng(20261203).choice
+    sys.path.insert(0, str(HERE.parent))
+    import cs1_field as CFd
+    B4 = {k: S[k] for k in ("source_id", "b", "phot_g_mean_mag", "parallax", "parallax_error", "ruwe", "ipd_frac_multi_peak", "ra", "dec")}
+    keep_any, flow_any = CFd.candidate_cut_flow(B4, fa, fb, dist_range=None)
+    cand_any = np.unique(np.concatenate([S["source_id"][fa[keep_any]], S["source_id"][fb[keep_any]]]))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        dst = 1000.0 / S["parallax"]
+    fieldq = ((dst >= 250) & (dst < 500)) & CFd.star_cuts(B4) & ~np.isin(S["source_id"], np.union1d(cand_any, comp))
+    fidx = np.flatnonzero(fieldq)
+    NQ3 = 300_000
+    pick = np.sort(np.random.default_rng(20261203).choice(fidx, size=min(NQ3, len(fidx)), replace=False))
+    q3_ids = S["source_id"][pick]
+    np.save(IDS / "cs1_field_q3_sample.npy", q3_ids)
     C = np.load(SEXT / "stage_C.npz")
     in_pair = np.zeros(len(S["source_id"]), bool)
     in_pair[C["a"]] = True; in_pair[C["b"]] = True
@@ -135,7 +151,13 @@ def cmd_ids(a):
                                  "(stage B, n_nbr > 30: excluded from the pair search, so never a candidate)"),
                field_file=str((IDS / "cs1_field_sample.npz").relative_to(REPO)), field_file_sha256=sha_file(IDS / "cs1_field_sample.npz"),
                n_field=int(field.sum()), n_field_in_shell=int(((dstar >= 250) & (dstar < 500) & field).sum()),
-               n_field_crowded=int(((nn > 30) & field).sum()), n_base=int(len(S["source_id"])))
+               n_field_crowded=int(((nn > 30) & field).sum()), n_base=int(len(S["source_id"])),
+               q3_field_definition=("cs1_field.py's field: 250 <= 1000/parallax < 500, cuts 1,2,4,7,8 passed alone (cs1_field.star_cuts), not a "
+                                    "component of any stage-F pair surviving cuts 1,2,4,5,6 at any distance (cs1_field.candidate_cut_flow, "
+                                    "dist_range None) nor of a shell cut-6 survivor; 300,000 drawn by numpy.random.default_rng(20261203)"
+                                    ".choice(indices, 300000, replace=False), sorted (lead's rule, D-CS1-FB-08)"),
+               n_q3_field_population=int(len(fidx)), n_q3_field_sample=int(len(q3_ids)), cut6_any_distance_survivors=int(keep_any.sum()),
+               q3_field_file=str((IDS / "cs1_field_q3_sample.npy").relative_to(REPO)), q3_field_file_sha256=sha_file(IDS / "cs1_field_q3_sample.npy"))
     (HERE / "shell_ids.json").write_text(json.dumps(rec, indent=1) + "\n")
     print(json.dumps({k: v for k, v in rec.items() if k.startswith("n_") or k.startswith("comp") or k.startswith("pairs")}, indent=1))
     return 0
@@ -147,7 +169,10 @@ def cmd_dr3(a):
     R = W.R
     folder = "Cross_match/Dr3Neighbourhood"
     W.FOLDER["dr3_neighbourhood"] = folder
-    ids = np.unique(np.load(IDS / "cs1_components_after_cut6.npy"))
+    comp = np.unique(np.load(IDS / "cs1_components_after_cut6.npy"))
+    fq = np.unique(np.load(IDS / "cs1_field_q3_sample.npy"))
+    assert not np.isin(fq, comp).any()
+    ids = np.union1d(comp, fq)
     d = DATA / "dr3n"; d.mkdir(parents=True, exist_ok=True)
     tl = DATA / "transfer_ledger.json"
     led = json.loads(tl.read_text()) if tl.exists() else {}
@@ -210,26 +235,32 @@ def cmd_dr3(a):
     allr = {c: np.concatenate([p[c] for p in parts]) for c in cols} if parts else {c: np.zeros(0) for c in cols}
     o = np.lexsort((allr["angular_distance"], allr["source_id"]))
     allr = {c: v[o] for c, v in allr.items()}
-    p = IDS / "cs1_components_dr3_neighbourhood.csv"
+    role = np.where(np.isin(allr["source_id"], comp), "component", "field")
+    p = IDS / "cs1_dr3_neighbourhood.csv"
     with open(p, "w") as f:
-        f.write(",".join(cols) + "\n")
+        f.write(",".join(cols) + ",role\n")
         for i in range(len(allr["source_id"])):
-            f.write(f"{int(allr['source_id'][i])},{int(allr['dr3_source_id'][i])},{allr['angular_distance'][i]!r},{allr['magnitude_difference'][i]!r}\n")
+            f.write(f"{int(allr['source_id'][i])},{int(allr['dr3_source_id'][i])},{allr['angular_distance'][i]!r},{allr['magnitude_difference'][i]!r},{role[i]}\n")
     found = np.unique(allr["source_id"])
-    p1 = IDS / "cs1_components_dr3_ids.csv"                  # one column for the DR3 proper-motion request (every neighbour)
+    p1 = IDS / "cs1_dr3_ids_for_pm.csv"                      # dr3_source_id, role: every DR3 neighbour of a component or a Q3 field star
+    pairs = sorted({(int(x), r) for x, r in zip(allr["dr3_source_id"].tolist(), role.tolist())})
     u3 = np.unique(allr["dr3_source_id"].astype(np.int64))
     with open(p1, "w") as f:
-        f.write("dr3_source_id\n")
-        for x in u3.tolist():
-            f.write(f"{x}\n")
+        f.write("dr3_source_id,role\n")
+        for x, r in pairs:
+            f.write(f"{x},{r}\n")
+    rec["n_rows_component"] = sum(1 for _, r in pairs if r == "component"); rec["n_rows_field"] = sum(1 for _, r in pairs if r == "field")
+    rec["components_without_dr3_neighbour"] = int(len(comp) - np.isin(comp, found).sum())
+    rec["field_without_dr3_neighbour"] = int(len(fq) - np.isin(fq, found).sum())
     led["dr3_neighbourhood"] = int(counter.n)
     tl.write_text(json.dumps(led, indent=1) + "\n")
     rec.update(read=True, bytes=int(counter.n), rows=int(len(allr["source_id"])), components_with_dr3_neighbour=int(len(found)),
                components_without=int(len(ids) - len(found)), csv=str(p.relative_to(REPO)), csv_sha256=sha_file(p),
                csv_bytes=p.stat().st_size, seconds=round(time.time() - t0, 1),
-               dr3_ids_csv=str(p1.relative_to(REPO)), dr3_ids_csv_sha256=sha_file(p1), n_dr3_ids=int(len(u3)), dr3_ids_csv_bytes=p1.stat().st_size,
-               note="every dr3_neighbourhood row whose DR4 source_id is a component (several DR3 neighbours possible; sorted by "
-                    "source_id then angular_distance); the choice of counterpart is left to the DR3 proper-motion request")
+               dr3_ids_csv=str(p1.relative_to(REPO)), dr3_ids_csv_sha256=sha_file(p1), n_dr3_ids=int(len(u3)), dr3_ids_csv_rows=len(pairs),
+               dr3_ids_csv_bytes=p1.stat().st_size, n_components=int(len(comp)), n_field_q3=int(len(fq)),
+               note="every dr3_neighbourhood row whose DR4 source_id is a component after cut 6 (role component) or a Q3 field-sample star "
+                    "(role field); several DR3 neighbours possible; the choice of counterpart is left to the DR3 proper-motion request")
     (HERE / "shell_dr3n.json").write_text(json.dumps(rec, indent=1) + "\n")
     print(json.dumps(rec, indent=1))
     return 0

@@ -379,3 +379,14 @@ with the same random numbers for every shift); the frozen pipeline CLI (its defa
 weighted r_b are run on each catalogue; delta = shifted minus unshifted, per footing (`post_build/cs1_plx_bracket.json` / `.out`),
 with the analytic scale beside it (vtilde ~ d^1.25, y ~ d^-1.5). The driver prints these deltas beside the S8 result as an
 information row, never in a word; the file's sha256 is recorded in `manifest_S5_S7.json`.
+
+**D-CS1-FB-08 (the Q3 field sample for the DR3 proper-motion request; the lead's rule, message of 2026-12-03 about 03:05 UTC,
+before any shell row was read).** Q3 is calibrated as "S <= the field median of S in its cell", so field stars need DR3 proper
+motions too; all 20-40 M are not obtainable by archive in-list queries. Rule: 300,000 stars drawn uniformly at random,
+`numpy.random.default_rng(20261203).choice(field_indices, 300000, replace=False)` (sorted), from the shell base extract's field as
+`cs1_field.py` defines it (250 <= 1000/parallax < 500; cuts 1, 2, 4, 7, 8 passed alone, `cs1_field.star_cuts`; not a component of
+any stage-F pair surviving cuts 1, 2, 4, 5, 6 at any distance, `cs1_field.candidate_cut_flow(dist_range=None)`, nor of a shell
+cut-6 survivor). They are mapped to DR3 ids by the same bulk dr3_neighbourhood read as the components and written into the same
+id file with a second column `role` (component / field): `real_research/data/widebinaries/dr4cs1_shell/ids/cs1_dr3_ids_for_pm.csv`.
+cs1_field.py's cell-merging rule handles cells that come out thin. Q4 (VET1) uses ESA's fixed thresholds, so VET1 columns are read
+for the components only.
