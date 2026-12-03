@@ -160,3 +160,81 @@ The owner: "Yes, cap at 5,000". `ea1a_samples.py controls` keeps the first 5,000
 5,109: P1 649, P2 2,813, P3 142, P4 1,715. Checked: the first 5,000 equal the old first 5,000; every star is in the old
 20,000; the old file is kept as `samples_controls_N20000.npz`. The fetch is restarted at a batch boundary so its plan
 reads the new list; no control star had been fetched. Pass marks unchanged.
+
+## D-EA1-B01 (2026-12-03 about 21:00 UTC, before any phase B epoch row is fetched): phase B lists, transport, S5B / S6B and the E / E1 scorer
+
+Owner decision 2026-12-03h ("approve phase B for the epoch screen"; GO DR4EA1 PHASE B recorded in `OWNER_APPROVAL_DR4.md`).
+Fixed in the `ea1b_*` code before the phase B fetch starts; no phase B epoch row exists and no E / E1 statistic has been
+computed. The frozen criteria and the draft are not edited; phase A's code is imported unchanged (its module globals are
+re-pointed inside the phase B processes only); phase A's processes, FETCH_STATE, manifest and queues are not touched.
+
+1. **Lists** (`ea1b_samples.py`; `samples_phaseB_summary.json`). B1 = the 26,222 components of DR4CS1's R catalogue
+   (13,111 pairs, `catalogue/wide_binaries_cs1_shell_open.csv`, two id columns only), sorted by source_id (fetch order).
+   B3 = the section 1.3 field of the shell base extract (21,299,840 stars): 250 <= 1000/parallax < 500 pc, |b| > 15 deg,
+   RUWE < 1.4 and ipd_frac_multi_peak <= 2 by itself, not a component of any cut-6 candidate pair at any distance = the
+   shell extract's stage-F pairs passing cuts 1, 2, 4, 5, 6 (cut 3 left out; `ea1a_samples.cut6_components`' formulas):
+   40,859 pairs, 81,718 stars, united with phase A's 33,198 from the 12-02 extract (81,972 in all; every R component is in
+   it). Field 8,991,208 stars, sorted by source_id, `default_rng(20261208).permutation`, the first 20,000 (sample and fetch
+   order; decision 2026-12-03f applied, the frozen text says 200,000). No magnitude cut (as phase A): 5,801 of the 20,000
+   have G < 17 (median G 18.3). Injection subset: `default_rng(20261207).permutation(20000)[:5000]` applied to the 20,000
+   sorted by source_id, phase A's rule verbatim (the criteria fix no phase B injection seed); 1,452 of them have G < 17 (only
+   G < 17 stars host injections, D-EA1-03 item 4). Positive controls: phase A's (no new control fetch).
+2. **Transport** (`ea1b_fetch.py`, `ea1b_start_after_A.sh`). `ea1a_fetch` imported unchanged, pointed at
+   `data/phaseB/` (raw, manifest, its own transfer ledger and 60 GB cap, FETCH_STATE, STOP_REQUEST, fetch.log) and the lane's
+   `fetch_status_phaseB.txt`; queues B1 then B3, then one retry of missing ids (R), every transport rule phase A's (25 ids per
+   request, 2 connections, anonymous, back-offs, a login request stops, 150 GB disk floor). The waiter starts it only when
+   phase A's FETCH_STATE reads DONE or "STOPPED: transfer cap" and no phase A fetch process is alive (checked twice, 2
+   minutes apart); any other phase A state keeps it waiting, so the lane never holds more than 2 DataLink connections. Phase
+   A's S5-S7 may run beside the phase B fetch. A file `data/phaseB/WAITER_STOP` ends the waiter before it starts anything.
+3. **S5B** (`ea1b_detect.py`). Cells, k scales, FAR 3 % (0.3 / 1 / 10 % printed), P5, K1-K3, T1-T3 and the injection grid
+   exactly as phase A, on shell field stars only; the cells' G / BP-RP and K1's reference astrometry come from the shell base
+   extract; the injection map's distance bins are 250-312.5-375-437.5-500 pc (phase A's 25-75-125-200-250; the other axes and
+   50 per cell unchanged); the planning comparison uses the planning grid's only shell distance, d = 400 pc (map bin
+   375-437.5 pc); K2 = coverage of the 26,222 R components; implementation seeds as D-EA1-03; at most 2 worker processes.
+   P1-P4 are not recomputed: phase A's committed `s5_controls.json` is read when E / E1 are built (commit and sha256
+   recorded); the controls pass only if its all-pass line is true and each of P1-P4 reads PASS. The driver waits up to 72 h
+   for that commit, then stops. O5 prune after S5B is committed: raw rows kept for R components and the injection subset.
+4. **S6B** (`ea1b_h4ea.py`). H4-EA as phase A's S6 (the draft's literature population, `ea1_power.py` above `run_sample`
+   unchanged, through the measured map), on the R catalogue's own 13,111 pairs (non-velocity columns) x 8 replicas in place
+   of the draft's planning shell (the 250 pc pairs moved to volume-uniform distances); population seeds 12 + 100 x scale
+   (the draft's shell seeds); detection draws 20261213 + 100 x scale (phase A's rule); low-acceleration third gN < 2.37 a0
+   (the draft's edge). E1 needs C1 in the model: Q1 = both stars' model RUWE <= the 0.595 quantile (DR4CS1's registered
+   q_R) of a model field's RUWE (the draft's `run_sample` field: same masses and distances, unconstrained companions,
+   passing RUWE < 1.4 and the IPD cut; seed 20261214 + 100 x scale); Q2 = both stars' blend shift -2.5 log10((L1 + L2)/L1)
+   > -0.35 mag (the field-ridge scatter removes stars independently of companions and is not modelled). H4-EA(E) and
+   H4-EA(E1) at x 1.0 (central), x 0.5 and x 1.5. The gamma proxy is computed on the canonical a0 and used on both footings,
+   as phase A's S7.
+5. **E / E1 and their words** (`ea1b_score.py`). A star passes if it is evaluable and not flagged at FAR 3 %; a star without
+   epoch rows or NOT EVALUABLE cannot pass; E = R pairs whose two stars pass; E1 = DR4CS1's `in_C1` and E.
+   - Predictions (velocity-free; committed with the twins before the velocities are joined): `cs1_mocks.run` on the R
+     catalogue's non-velocity columns with subsets E and E1 (how DR4CS1 mocked C1 / C2), conditioned, window 250-500 pc,
+     R = 64, seeds 20261203000 + k, DR4CS1's nine hypotheses; the R catalogue's parallax-pair z width.
+   - sigma_sys: no ladder was registered for E / E1, and the ladder's NSS-off and seed-build rungs hold pairs whose stars
+     are not fetched, so E takes DR4CS1's registered R values and E1 DR4CS1's registered C1 values ((b) and (b') per footing,
+     `cs1_score_result.json`); the r_b recipes are floored at 0.020 (rb_T - rb_N) / (T' - gamma_N) of the set's own mocks
+     (decision 2026-12-03b item 2). The sealed velocity file and the aug catalogue are checked against DR4CS1's pins first.
+   - H4-EA in place of H4 in `cs1_score.score_c` (x 1.0: gamma proxy for gamma-hat, r_b for r_b; sigma_comp = H4-EA / 2 on
+     the Newton side); DR4CS1's "companion template not validated" rule belongs to its H4 and does not apply to H4-EA.
+   - "UNDECIDED (no power)": (i) G-twin-B on E = DR4CS1's G-twin-B procedure with E's own pairs in place of the population
+     mocks: 16 conditioned mock skies at T_f per footing (seeds 20261205000 + j), the harness's fast fit (seeds
+     20261205500 + j), `cs1_score.score_r` with DR4CS1's twin sigma_sys (0.0412 / 0.0300; (b') 0.020); it passes if the mean
+     (x - T'_f) lies within the mean sigma_fit and NOT REPLICATED appears in at most 1 of 16 (each recipe and combined);
+     applied to E and E1; (ii) the planned separation H1a - (H0 + H4-EA) below 3 sigma_tot, with sigma_tot from mock
+     quantities only (the H0 realisation SD as the predicted sigma_fit, recipe (b) sigma_sys, sigma_noise, SD_mock / sqrt(R)).
+   - Precedence (phase A's S7 order): UNDECIDED (screen control failed) > NOT EVALUABLE (fewer than 1,000 pairs in E; applies
+     to E and E1) > UNDECIDED (no power) > the rule word ((b) and (b') combined); then DR4CS1's own gate outcomes as
+     `cs1_score` applies them (G-pos, G-twin-N; both passed on 12-03). Overall word per set and footing: `cs1_score.overall_c`.
+   - gamma-hat: the frozen pipeline CLI (default seed); r_b: DP8's CLI. A set for which the CLI prints no fit line for both
+     footings (or DP8 fails) reads NOT EVALUABLE (no fit) for that statistic unless an earlier row applies. Every table
+     carries "registered before DR4CS1 unsealed; scored after DR4CS1's aggregate words were printed".
+6. **Scorer twins** (`ea1b_twins.py`, after the predictions, before the velocities; any twin that does not bite stops the
+   scoring): TW1 footing swap (blocks swapped; a0 alone swapped) must be stopped by the footing-identity check; TW2 E cut to
+   999 pairs reads NOT EVALUABLE everywhere, 1,000 nowhere; TW3 each of P1-P4 failed in turn (and the all-pass line false)
+   reads UNDECIDED (screen control failed) everywhere; TW4 a planted companion population on 10 % of E's pairs (one star
+   each; seed 20261219; m2 log-uniform 0.01-0.5 Msun, P log-uniform 0.1-1,000 yr, e uniform 0-0.8, isotropic) injected with
+   the detector's own code must be cut at the injection map's predicted rate within 3 binomial SE + 0.05, while two
+   mutations (new flags ignored; a pair passing when either star passes) must fail that test.
+7. **Dry run** (`ea1b_driver.sh --dry-run`, `ea1b_dryrun.py`): phase A's delivered epoch rows relabelled onto 2,600 R pairs
+   and 3,000 B3 stars, injections at 10 per cell, mocks at R = 16, a stand-in for phase A's controls (all PASS, labelled) while
+   phase A's S5 has not run, mock Newtonian velocities from one DR4CS1 conditioned mock sky; outputs under
+   `data/phaseB_dry/out/` (gitignored); commit points simulated. K1 fails there by design (the rows belong to other stars).
