@@ -37,3 +37,12 @@
   - Inside R_3, rule 6 keeps the cold component out by rule. That is G0's FAIL (rules not built from the action), seen
     from the health side. It matches STF1: without rule 6, the action alone at 1e7 puts 1,590x the ephemeris bound
     inside Saturn's orbit.
+
+## D3, 2026-12-03 about 14:20 UTC, before any number of AMENDMENT A2
+
+- **A2's check 1 line was wrong.** A2 asked for a uniform sheet to give ESD "within 1e-6 of zero" in KRR1's
+  projection. `esd_from_M2` takes dM2/dlnR by central differences on a log grid of step 0.0402. For M2 proportional to
+  R^2, that leaves a relative error of (2 x 0.0402)^2 / 6 = 1.1e-3 by construction. The 1e-6 line was below the
+  harness's own precision.
+- **The new line is |ESD / Sigma| <= 2e-3.** The check's substance is unchanged: a1 uses excess counts (real minus
+  background), so the mean density is subtracted by construction.
