@@ -66,7 +66,7 @@ def native(binary, work, h, om, amplitude=AS, ns=1, pivot=PIVOT):
     return [
         kp,
         kp**3 * np.exp(sp(x)) / (2 * np.pi**2),
-        *[(sp(x + l) - sp(x - l)) / (2 * l) for l in [0.02, 0.04, 0.08]],
+        *[(sp(x + width) - sp(x - width)) / (2 * width) for width in [0.02, 0.04, 0.08]],
         (sp(x + np.log1p(0.001)) - sp(x)) / np.log1p(0.001),
     ]
 
