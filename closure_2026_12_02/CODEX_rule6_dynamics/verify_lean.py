@@ -11,7 +11,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1] / "fable_independent_2026/lean_2026"
 filename = sys.argv[1] if len(sys.argv) == 2 else "Rule6.lean"
-files = {"Rule6.lean", "MixedHalo.lean", "PureShock.lean", "ClockFocus.lean", "ClockFamily.lean", "DBITwoGates.lean", "CurvatureClock.lean", "WaveClock.lean", "EpochClock.lean", "FrameCone.lean", "GravityResponse.lean", "FrozenGaia.lean", "ColdFold.lean", "StationaryWave.lean", "EvenEpochBridge.lean", "VacuumMatching.lean"}
+files = {"Rule6.lean", "MixedHalo.lean", "PureShock.lean", "ClockFocus.lean", "ClockFamily.lean", "DBITwoGates.lean", "CurvatureClock.lean", "WaveClock.lean", "EpochClock.lean", "FrameCone.lean", "GravityResponse.lean", "FrozenGaia.lean", "ColdFold.lean", "StationaryWave.lean", "EvenEpochBridge.lean", "VacuumMatching.lean", "ColdComposition.lean"}
 if len(sys.argv) > 2 or filename not in files:
     raise SystemExit("Usage: python3 verify_lean.py [" + "|".join(sorted(files)) + "]")
 SOURCE = HERE / filename
@@ -154,6 +154,12 @@ if filename == "VacuumMatching.lean":
     controls = [
         ("double the inferred minimum matching density", "2*r/(1-r^2) ≤ x", "4*r/(1-r^2) ≤ x"),
         ("reverse the finite-energy tail condition", "(hi : omega ≤ qVac)", "(hi : qVac ≤ omega)")
+    ]
+if filename == "ColdComposition.lean":
+    controls = [
+        ("erase the radial slip allowance on the outer aperture", "b q ≤ r+ε}", "b q ≤ r}"),
+        ("double the critical baryonic acceleration numerator", "↔ A=f*(f+1)*B", "↔ A=2*f*(f+1)*B"),
+        ("reverse the charge-stock requirement", "(hc : M ≤ C)", "(hc : C ≤ M)")
     ]
 with tempfile.TemporaryDirectory() as tmp:
     for i, (label, original, replacement) in enumerate(controls):
