@@ -46,4 +46,11 @@ from that run is printed as PENDING, not a DR4 word. When `ocr1_xm.csv` lands, t
 beta) is re-run and reported beside this one; neither replaces the other. Missing DR3 RR Lyrae rehearsal: the queue
 gave up on `ocr1_rrl_dr3.csv`; the HR code path stands on the twins (D3).
 
+## D7 (2026-12-03, 02:15 EST): the BHB cross-match never landed
+
+The owner's queue exited without `ocr1_xm.csv` (the cross-match job gave up). This lane starts no fetch of its own
+(the queue is the owner's). The frozen BHB run with DR4 proper motions is NOT RUN; BHB stays PENDING, and the HR
+route's beta stays the one from the BHB file's DR3 proper motions (D6). Re-running `ocr1_fetch_queue.sh` fetches only
+the missing files (it skips any already on disk); then `ocr1.py --run dr4 ... ocr1_xm.csv` gives the frozen run.
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.

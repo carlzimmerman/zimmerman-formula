@@ -39,7 +39,7 @@ NO VERDICT; as computed:
 
 This run used the BHB file's own DR3 proper motions for beta (D6); its numbers equal the DR3 rehearsal (V30-60
 198.4 / 188.7 / 181.5 / 175.8). P5 labels: LFL1 LEVEL on every row, MWB1 NOT DIAGNOSTIC. The frozen run with DR4 proper
-motions follows when `ocr1_xm.csv` lands; it is reported beside this one.
+motions was NOT RUN: the owner's queue gave up on the cross-match at 02:15 EST (D7). BHB stays PENDING.
 
 ## Other rows (HR file, information)
 
