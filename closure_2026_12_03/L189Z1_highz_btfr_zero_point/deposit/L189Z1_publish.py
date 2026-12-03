@@ -46,7 +46,13 @@ def gates(argv):
     last = [l for l in r.stdout.splitlines() if l.strip()][-1:] or [""]
     if r.returncode != 0 or not last[0].startswith("AUDIT: PASS"): refuse(f"the audit does not pass ({last[0]!r})")
     for fn in COMMITTED:
-        if head_bytes(f"{REL}/{fn}") != open(os.path.join(HERE, fn), "rb").read(): refuse(f"{fn} is not committed at HEAD as it is on disk")
+        hb, disk = head_bytes(f"{REL}/{fn}"), open(os.path.join(HERE, fn), "rb").read()
+        if hb is not None and hb.startswith(b"version https://git-lfs.github.com/spec/v1"):     # LFS pointer: compare oid and size
+            ptr = dict(l.split(" ", 1) for l in hb.decode().splitlines() if " " in l)
+            same = ptr.get("oid") == "sha256:" + hashlib.sha256(disk).hexdigest() and ptr.get("size") == str(len(disk))
+        else:
+            same = hb == disk
+        if not same: refuse(f"{fn} is not committed at HEAD as it is on disk")
     meta = json.load(open(META))
     if "not a new version" not in meta["built_from"]["record"]: refuse("the metadata does not declare a new standalone record")
     return meta["metadata"], perm
