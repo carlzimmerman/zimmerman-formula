@@ -11,3 +11,15 @@
 - Precision note (seen on opening, before the test ran): e and q are given to 4 and 3 decimals. At q >= 3 AU that limits
   1/a to about +-2e-5 AU^-1 (rounding of e), recorded as departure D-OORT1-01.
 - No second table was fetched.
+
+## Second fetch (Amendment A1, owner decision 2026-12-03 "Yes, fetch it"), after the amendment commit 68b5729387
+
+- Catalogue: J/MNRAS/472/4634 (Krolikowska+ 2017, large-perihelion Oort-spike comets), served by the CfA VizieR mirror as
+  two tables (the one catalogue). Anonymous HTTPS GET, generic client name, no sign-in, no personal or project detail.
+- `https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/MNRAS/472/4634/tablea1&-out.all&-out.max=unlimited`
+  - 2026-12-03T20:26:30Z, HTTP 200, 20,191 bytes, sha256-a1 e924a6240f94c43577d5574ee713d2b022b8619fda6c362e93393a9380fd1e23
+- `https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/MNRAS/472/4634/tablec1&-out.all&-out.max=unlimited`
+  - 2026-12-03T20:26:31Z, HTTP 200, 23,431 bytes, sha256-c1 82c5426a9272f5d900c889e5ef657c49c2cd0ef5a7a467a36656c20216afa29e
+- Saved in `_external_data/oort1_comets_original/` (new folder, out of git via its own `.gitignore`). Tab-separated text,
+  101 data rows each; original 1/a in 1e-6 AU^-1 (header unit "10-6AU-1", as the amendment assumed). Parsed with
+  `python3 -I`; treated as untrusted data. No other table fetched.
