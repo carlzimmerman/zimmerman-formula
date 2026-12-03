@@ -275,26 +275,42 @@ def main():
             cc = chi[sl]; i0 = int(np.argmin(cc))
             P(f"      alone, best {nm}: chi2 {cc[i0]:.1f}, z " + " ".join(f"{x:+.2f}" for x in z[(slice(None),) + tuple(i0 if isinstance(q, slice) else q for q in sl)]))
     R["mix"] = MIX
-    json.dump({"chosen": {f: MIX[f]["chosen"] for f in FOOTS}}, open(os.path.join(HERE, "est1_mix.json"), "w"), indent=1)
+    mp_ = os.path.join(HERE, "est1_mix.json")
+    old = json.load(open(mp_)) if os.path.exists(mp_) else {}
+    newc = {f: MIX[f]["chosen"] for f in FOOTS}
+    if FINAL and old.get("chosen") and any(old["chosen"][f]["amps"] != newc[f]["amps"] for f in FOOTS):
+        P("  NOTE: the mix chosen now differs from the planted one in est1_mix.json; the planted one is verified below")
+    if not FINAL:
+        old["chosen"] = newc
+        json.dump(old, open(mp_, "w"), indent=1)
+    XM = json.load(open(mp_))
 
     # ---------------- final: verification, second path, words
     if FINAL:
         PX = parts("mix")
-        P(f"\n[6] direct verification of the chosen mixes ({len(PX)} skies per sample)")
+        P(f"\n[6] direct planting of the chosen mixes and of companions alone (D-EST1-03); "
+          f"{len(PX)} skies per sample, paired with Newton skies of the same draws")
         VER = {}
+        labels = [(f"MIX_{f}", XM["chosen"][f]["amps"]) for f in FOOTS] + [(f"MIX_{k}", v) for k, v in XM.get("extra", {}).items()]
+        for lab, amps in labels:
+            P(f"  {lab}: uniform {amps['uni'] * 100:.1f} %, TP6 x {amps['tp6']:.1f}, companions x {amps['comp']:.1f}, tail {amps['tail'] * 100:.0f} %")
+            for f in FOOTS:
+                zs = []
+                for s in SAMPLES:
+                    sig0 = np.array(A["samples"][s]["rb"]["sig"], float)
+                    rows = [p[s] for p in PX if lab in p.get(s, {}) and "H0" in p[s]]
+                    dg = np.array([r[lab]["g"][f] - r["H0"]["g"][f] for r in rows], float)
+                    dr = np.array([wmean(np.array(r[lab]["rb"]) - np.array(r["H0"]["rb"]), sig0)[0] for r in rows], float)
+                    for nm, dd, dv, sv in (("gamma", dg, D[(s, f, "free")][0], D[(s, f, "free")][1]), ("r_b", dr, D[(s, "rb")][0], D[(s, "rb")][1])):
+                        t, se = float(np.nanmean(dd)), float(np.nanstd(dd, ddof=1) / math.sqrt(np.isfinite(dd).sum()))
+                        zz = (dv - t) / math.hypot(sv, se); zs.append(zz)
+                        VER[f"{lab}:{f}:{s}:{nm}"] = dict(model=t, se=se, data=dv, z=zz, n=len(rows), within2=bool(abs(zz) < 2))
+                        P(f"    {f:9s} {s:5s} {nm:5s}: planted {t:+.4f} +- {se:.4f} (n {len(rows)}), data {dv:+.4f} +- {sv:.4f}, "
+                          f"data - planted {dv - t:+.4f}, z {zz:+.2f} -> {'within 2 sigma' if abs(zz) < 2 else 'NOT within 2 sigma'}")
+                VER[f"{lab}:{f}"] = bool(np.all(np.abs(zs) < 2))
+            P(f"    -> all four within 2 sigma: canonical {'yes' if VER[f'{lab}:canonical'] else 'no'}, alt {'yes' if VER[f'{lab}:alt'] else 'no'}")
         for f in FOOTS:
-            zs = []
-            for s in SAMPLES:
-                sig0 = np.array(A["samples"][s]["rb"]["sig"], float)
-                rows = [p[s] for p in PX]
-                dg = np.array([r[f"MIX_{f}"]["g"][f] - r["H0"]["g"][f] for r in rows], float)
-                dr = np.array([wmean(np.array(r[f"MIX_{f}"]["rb"]) - np.array(r["H0"]["rb"]), sig0)[0] for r in rows], float)
-                for nm, dd, dv, sv in (("gamma", dg, D[(s, f, "free")][0], D[(s, f, "free")][1]), ("r_b", dr, D[(s, "rb")][0], D[(s, "rb")][1])):
-                    t, se = float(np.nanmean(dd)), float(np.nanstd(dd, ddof=1) / math.sqrt(np.isfinite(dd).sum()))
-                    zz = (dv - t) / math.hypot(sv, se); zs.append(zz)
-                    VER[f"{f}:{s}:{nm}"] = dict(model=t, se=se, data=dv, z=zz)
-                    P(f"  {f:9s} {s:5s} {nm:5s}: mix {t:+.4f} +- {se:.4f}, data {dv:+.4f} +- {sv:.4f}, z {zz:+.2f}")
-            VER[f] = bool(np.all(np.abs(zs) < 2))
+            VER[f] = VER[f"MIX_{f}:{f}"]
         R["verify"] = VER
         P("\n[7] second path: the frozen pipeline's command line (wrapped; fixed-k lines)")
         SP = {}

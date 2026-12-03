@@ -111,7 +111,7 @@ def realisation(job):
             tmp = part + ".tmp"; json.dump(done, open(tmp, "w")); os.replace(tmp, part)
         else:  # mix
             seed, oi, z1, z2, zv = draws(s, k, E.SEED[s] + 100)
-            for f in E.FOOTS:
+            for f in list(E.MIXP):
                 h = f"MIX_{f}"
                 if h in done[s]:
                     continue
@@ -125,7 +125,7 @@ def realisation(job):
                     E.BOOST_FOR_COMP[0] = None
                 else:
                     sk, vt, gN, info = host_sky(s, "H0" if novel else h, seed, oi, z1, z2, zv)
-                res = full_stats(sk, vt, gN, k, 30 + E.FOOTS.index(f), kc)
+                res = full_stats(sk, vt, gN, k, 30 + list(E.MIXP).index(f), kc)
                 # the matching Newton sky of the same draws (paired reference)
                 if "H0" not in done[s]:
                     sk0, vt0, gN0, _ = host_sky(s, "H0", seed, oi, z1, z2, zv)
@@ -147,7 +147,9 @@ def main():
     if a.mode == "mix":
         X = json.load(open(os.path.join(E.HERE, "est1_mix.json")))
         for f in E.FOOTS:
-            E.MIXP[f] = X["chosen"][f]["amps"]
+            E.MIXP[f] = dict(X["chosen"][f]["amps"], foot=f)
+        for nm, amps in X.get("extra", {}).items():      # D-EST1-03: extra planted inputs (companions alone)
+            E.MIXP[nm] = dict(amps, foot="canonical")
         print(f"[est1_mocks] mixes {E.MIXP}", flush=True)
     cs, stars, Ms, fams, names = {}, {}, {}, {}, {}
     for s in E.SAMPLES:

@@ -202,7 +202,7 @@ def boost_est(hyp, c, pool, oi, _orig=Mk.boost_of):
         a0 = H.FOOT["canonical"]
         return np.where(c["_B"] == 1, wbp.gamma_of_y(G * Mt / r3 ** 2 / a0, 1.40, wbp.y_extN(a0)), 1.0)
     if hyp.startswith("MIX_"):
-        f = hyp.split("_", 1)[1]; p = MIXP[f]; a0 = H.FOOT[f]
+        p = MIXP[hyp.split("_", 1)[1]]; f = p.get("foot", hyp.split("_", 1)[1]); a0 = H.FOOT[f]
         fac = np.full(n, 1.0 + p["uni"])
         if p["tp6"] > 0:
             fac = fac * (1.0 + p["tp6"] * (wbp.gamma_of_y(G * Mt / r3 ** 2 / a0, TP6[f], wbp.y_extN(a0)) - 1.0))

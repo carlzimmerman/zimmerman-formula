@@ -33,3 +33,24 @@ verification of the chosen mixes (32) were started and then stopped unfinished w
 path was not run. So no word is given: K1, TW-U (r_b bite) and TW-B passed; TW-M, the mix verification and the second path are
 NOT EVALUATED. RESULT.md is not written. Rerun: `est1_mocks.py --mode mut` (k 0-24), `--mode mix` (k 0-32), `est1_cli.py`
 on the two CSV copies from `est1_data.py`, then `est1_result.py <scratch> --final`.
+
+## D-EST1-03 (coordinator's request, before the remaining compute): companions alone planted, and the partial run resumed
+
+The lane resumes from the stopped run (D-EST1-02); finished part files are kept, unfinished ones are completed with the same
+seeds. Added to the direct planting of section 5: companions alone (DR4TR1's central population at fraction scale 0.5, no
+velocity factor), at the level that best matches r_b in both samples by the straight-line transfer (least squares on the two
+r_b numbers: 0.521, rounded to the 0.1 grid), planted in the same 32 skies per sample as the chosen mixes and read back in
+gamma-hat (both footings) and r_b. It is reported number by number and does not enter the words. The planted mixes are the
+ones chosen by the preliminary stage B (`est1_mix.json`): canonical TP6 x 0.7 + companions x 0.4; alt uniform 0.5 % + TP6 x
+0.7 + companions x 0.3. The verification table now prints, for every planted input, each number's z and whether it is within
+2 sigma. All remaining compute (TW-M, plantings, CLI second path, final stage B) runs as one chained background job.
+
+## D-EST1-04 (after the run): TW-M failed; outcomes recorded, nothing rerun or retuned
+
+TW-M (brightness third B_1 boosted by the declared shape at 1.40, 24 skies per sample) caught B_1 as the largest |z| of its
+family with |z| >= 3 in 0.62 / 0.67 / 0.79 of the 250 pc skies (gamma canonical / gamma alt / r_b) and 0.79 / 0.96 / 0.96 of
+the shell skies, against the frozen 0.80. So the frozen rule gives NO WORD (twin failed) on both footings; the rule alone
+reads DISAGREEMENT NOT EXPLAINED on both. Reading: a one-third subset of 2,472 pairs boosted 40 % in the deep regime is found
+by leave-one-out only most of the time at 250 pc, so the influence table's z values are a coarse screen there (|z| >= 3 is
+missed for real carriers about a third of the time), sharper in the shell. Also: the bootstrap stage-A seed gives the shell
+E-free gamma-hat 1.0600 / 1.0500, where the CLI's own stream gives the registered 1.0525 / 1.0450 (K2 information).
