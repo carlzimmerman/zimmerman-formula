@@ -19,12 +19,16 @@ A boosted hypothesis is fitted on its own footing only; H0 on both.  Ladder rung
 V2 3 <= sep_kAU < 20 (filters on the pair's own catalogue columns, as dp3_sigma_sys.py filters), shift = rung - base, per sample;
 the NSS-off rung is a hook (nss_off_shift_sd) that needs the shell's NSS-off catalogue.
 
+Mock skies are by default CONDITIONED on the builder's cuts that act on noise or velocity (cuts 3, 4, 5, 6, 9 and the vtilde-error
+cut 15): a pair whose mock fails one of them is redrawn (orbit, noise, barycentre motion) until it passes (DEPARTURES D-CS1-25);
+--no-select gives DR4NZ1-style unconditioned skies.
 Perspective terms need the pair's systemic motion, which is sealed in the shell (criteria section 7).  The mocks therefore draw it
 from a fixed Galactic velocity model (DEPARTURES.md D-CS1-03): heliocentric space velocity (U, V, W) Gaussian with mean
 (-11.1, -12.24 - 8.0, -7.25) km/s (Schoenrich, Binney & Dehnen 2010 solar motion plus an 8 km/s asymmetric drift) and dispersions
 (37, 24, 19) km/s, projected at the pair's (l, b, d).  Validated on the 250 pc sample against DR4NZ1's measured-velocity D3 numbers.
 
-  python3 -B cs1_mocks.py --validate250 [--nproc 4]      (the 250 pc validation; writes cs1_mocks_250.out / .json)
+  python3 -B cs1_mocks.py --validate250 [--nproc 4]      (the 250 pc validation, DR4NZ1-style mocks for the identity and the H0
+                                                         comparison; the conditioned reference as information; cs1_mocks_250.out / .json)
   python3 -B cs1_mocks.py --catalog NONVEL.csv --stage-a A.npz --corr C.npz --out PRED.json [--subset-cols in_C1,in_C2]
 kappa = 1/2 FITTED; footings never pooled; adopts nothing.  No line here says data confirm, support or rule out a theory.
 """
@@ -183,6 +187,162 @@ def mock_obs(c, star, L1, L2, oi, pool, z1, z2, fpm=1.0, boost=None, persp=None)
     return sk, vt, gN
 
 
+# ---------------------------------------------------------------- selection-conditioned mocks (DEPARTURES D-CS1-25)
+SEL_ITERS = 25
+VT_TRIALS = 212
+
+
+_XS = np.concatenate([1 + np.logspace(-8, 0, 4000), np.logspace(np.log10(2.0), 4, 4000)[1:]])
+_PDF = _XS ** -2.6 / np.sqrt(_XS ** 2 - 1)
+_CDF = np.concatenate([[0], np.cumsum(0.5 * (_PDF[1:] + _PDF[:-1]) * np.diff(_XS))]); _CDF /= _CDF[-1]
+
+
+def _draw_x(rng, n):
+    """the builder's vt_error_mc inverse CDF of P(x) ~ x^-2.6 / sqrt(x^2 - 1), x >= 1 (same table, built once)."""
+    return np.interp(rng.random(n), _CDF, _XS)
+
+
+def vt_error_L(m1, m2, L1, L2, e1p, e2p, g1, g2, th_arcsec, rng, n_trials=VT_TRIALS):
+    """the maths of the builder's vt_error_mc (each star's full 3x3 covariance via its Cholesky factor)."""
+    n = len(g1)
+    th_rad = th_arcsec / 3600 * np.pi / 180
+    w1, w2 = e1p ** -2, e2p ** -2
+    tr = np.empty((n_trials, n))
+    for t in range(n_trials):
+        o1 = m1 + np.einsum("nij,nj->ni", L1, rng.standard_normal((n, 3)))
+        o2 = m2 + np.einsum("nij,nj->ni", L2, rng.standard_normal((n, 3)))
+        push = _draw_x(rng, n)
+        plx = (w1 * o1[:, 0] + w2 * o2[:, 0]) / (w1 + w2)
+        dbar = 1000 / plx
+        rsky = th_rad * dbar
+        dlos = rsky * np.sqrt(np.maximum(push ** 2 - 1, 0.0))
+        sgn = rng.choice([-1.0, 1.0], n)
+        dd1, dd2 = dbar + sgn * dlos / 2, dbar - sgn * dlos / 2
+        Ma = wbp.mass_of_MG(g1 - 5 * np.log10(dd1 / 10)) * (1 + 0.055 * rng.standard_normal(n))
+        Mb = wbp.mass_of_MG(g2 - 5 * np.log10(dd2 / 10)) * (1 + 0.055 * rng.standard_normal(n))
+        vx = 4.74047 * (o1[:, 1] * dd1 - o2[:, 1] * dd2) / 1000
+        vy = 4.74047 * (o1[:, 2] * dd1 - o2[:, 2] * dd2) / 1000
+        vc = np.sqrt(G * (Ma + Mb) * MSUN / (rsky * 206265 * H.AU)) / 1e3
+        tr[t] = np.hypot(vx, vy) / vc
+    return np.std(tr, axis=0)
+
+
+def mock_core(c, star, L1, L2, oi, pool, z1, z2, zv, fpm=1.0, boost=None, persp_on=True):
+    """mock_obs's maths (sk, vt, gN identical, checked) plus what the builder's noise- and velocity-dependent cuts need:
+    each star's observed parallax and ABSOLUTE proper motion (barycentre from the velocity model, each star's orbital share)."""
+    s, d = c["sep_kAU"], c["d_pc"]
+    M1c, M2c = c["M1_msun"], c["M2_msun"]
+    Mt_true = M1c + M2c
+    vscale = np.sqrt(G * Mt_true * MSUN / (s * KAU)) / 1e3
+    th_pa = np.radians(c["pa_deg"])
+    rot = np.arctan2(np.cos(th_pa), np.sin(th_pa)) - pool["phi"][oi]
+    vx, vy = pool["vx"][oi], pool["vy"][oi]
+    bst = 1.0 if boost is None else boost
+    vE = (vx * np.cos(rot) - vy * np.sin(rot)) * vscale * bst
+    vN = (vx * np.sin(rot) + vy * np.cos(rot)) * vscale * bst
+    k = 4.74047 * d / 1000
+    D = np.array([1.0, fpm, fpm])
+    n1 = np.einsum("nij,nj->ni", L1, z1) * D
+    n2 = np.einsum("nij,nj->ni", L2, z2) * D
+    p = 1000.0 / d
+    mE, mN, rv = systemic_draw(c["l_gal"], c["b_gal"], d, zv)
+    if persp_on:
+        zpc = pool["zl"][oi] * (s / pool["u"][oi]) * 1e3 / 206264.806
+        d1t, d2t = d - zpc / 2, d + zpc / 2
+        p1, p2 = 1000.0 / d1t + n1[:, 0], 1000.0 / d2t + n2[:, 0]
+        thr = (s * 1e3 / 206264.806) / d
+        f1, f2 = d / d1t, d / d2t
+        rE, rN = rv * thr * np.sin(th_pa) / k, rv * thr * np.cos(th_pa) / k
+    else:
+        p1, p2 = p + n1[:, 0], p + n2[:, 0]
+        f1 = f2 = 1.0
+        rE = rN = 0.0
+    q1, q2 = M2c / Mt_true, M1c / Mt_true
+    pm1E = mE * f1 + q1 * (-vE / k) + n1[:, 1]
+    pm1N = mN * f1 + q1 * (-vN / k) + n1[:, 2]
+    pm2E = mE * f2 - q2 * (-vE / k) - rE + n2[:, 1]
+    pm2N = mN * f2 - q2 * (-vN / k) - rN + n2[:, 2]
+    dE = pm1E - pm2E
+    dN = pm1N - pm2N
+    dist = 0.5 * (1000 / p1 + 1000 / p2)
+    th = s * 1e3 / d
+    sep_au = 1000 / p1 * th
+    M1 = wbp.mass_of_MG(star["phot_g_mean_mag1"] - 5 * np.log10(dist / 10))
+    M2 = wbp.mass_of_MG(star["phot_g_mean_mag2"] - 5 * np.log10(dist / 10))
+    vperp = 4.74047 * np.hypot(dE, dN) * dist / 1000
+    sk = sep_au / 1e3
+    Mt = M1 + M2
+    vt = vperp * 1e3 / np.sqrt(G * Mt * MSUN / (sk * KAU))
+    gN = G * Mt * MSUN / (sk * KAU) ** 2
+    return dict(sk=sk, vt=vt, gN=gN, p1=p1, p2=p2, pm1=np.stack([pm1E, pm1N], 1), pm2=np.stack([pm2E, pm2N], 1), dist=dist, sep_au=sep_au,
+                Mt=Mt, th=th)
+
+
+def cut_mask(o, star, dwin):
+    """the builder's cuts that act on noisy observables (cut 3 distance window, 4 parallax S/N, 5 parallax consistency, 6 separation,
+    9 mass range), in the builder's formulas, on one mock sky."""
+    p1, p2 = o["p1"], o["p2"]
+    e1, e2 = star["parallax_error1"], star["parallax_error2"]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        sd = np.hypot(1000 * e1 / p1 ** 2, 1000 * e2 / p2 ** 2)
+        ok = (o["dist"] >= dwin[0]) & (o["dist"] < dwin[1]) & (p1 / e1 >= 40) & (p2 / e2 >= 40) & (p1 > 0) & (p2 > 0)
+        ok &= np.abs(1000 / p1 - 1000 / p2) < np.minimum(4 * sd, 8)
+        ok &= (o["sep_au"] > 2000) & (o["sep_au"] < 30000) & (o["Mt"] > 0.464) & (o["Mt"] < 4.31)
+    return ok
+
+
+def _sub(d, ix):
+    return {k: (v[ix] if isinstance(v, np.ndarray) and v.ndim >= 1 and len(v) == GL_N[0] else v) for k, v in d.items()}
+
+
+GL_N = [0]
+VT_STAGE1, VT_ACCEPT, VT_REJECT = 24, 0.6, 1.6
+
+
+def vt_cut_pass(o, star, L1, L2, idx, srng):
+    """the vtilde-error cut on the pairs idx (two stages: 24 trials decide pairs far from the threshold, at most 0.6x or at least
+    1.6x it, where the 24-trial SD is within about 2.7 / 4 of its error; the rest get the builder's full 212 trials)."""
+    thr = 0.1 * np.maximum(1.0, o["vt"][idx] / 2)
+    m1 = np.column_stack([o["p1"][idx], o["pm1"][idx]]); m2 = np.column_stack([o["p2"][idx], o["pm2"][idx]])
+    args = (star["parallax_error1"][idx], star["parallax_error2"][idx], star["phot_g_mean_mag1"][idx], star["phot_g_mean_mag2"][idx], o["th"][idx])
+    s1 = vt_error_L(m1, m2, L1[idx], L2[idx], *args, srng, n_trials=VT_STAGE1)
+    ok = s1 <= VT_ACCEPT * thr
+    mid = np.flatnonzero((s1 > VT_ACCEPT * thr) & (s1 < VT_REJECT * thr))
+    if len(mid):
+        a2 = tuple(x[mid] for x in args)
+        s2 = vt_error_L(m1[mid], m2[mid], L1[idx][mid], L2[idx][mid], *a2, srng, n_trials=VT_TRIALS)
+        ok[mid] = s2 <= thr[mid]
+    return ok
+
+
+def conditioned_sky(c, star, L1, L2, pool, oi, z1, z2, zv, fpm, hb, persp_on, srng, dwin):
+    """rejection: each pair's orbit, noise and barycentre motion are redrawn until the mock pair passes every builder cut that acts
+    on noise or velocity (cuts 3, 4, 5, 6, 9 and the vtilde-error cut 15), so each mock sky is drawn conditional on the pair being
+    in the catalogue (at most SEL_ITERS rounds; pairs still failing keep their last draw and are counted)."""
+    oi, z1, z2, zv = oi.copy(), z1.copy(), z2.copy(), zv.copy()
+    n = len(oi)
+    GL_N[0] = n
+    todo = np.arange(n)
+    n_redrawn, it = 0, 0
+    for it in range(SEL_ITERS):
+        cs, ss = _sub(c, todo), _sub(star, todo)
+        o = mock_core(cs, ss, L1[todo], L2[todo], oi[todo], pool, z1[todo], z2[todo], zv[todo], fpm=fpm,
+                      boost=boost_of(hb, cs, pool, oi[todo]), persp_on=persp_on)
+        okc = cut_mask(o, ss, dwin)
+        j = np.flatnonzero(okc)
+        okv = np.zeros(len(todo), bool)
+        if len(j):
+            okv[j] = vt_cut_pass(o, ss, L1[todo], L2[todo], j, srng)
+        todo = todo[~(okc & okv)]
+        if len(todo) == 0:
+            break
+        n_redrawn += len(todo)
+        oi[todo] = nz.draw_orbits(pool, c["sep_kAU"][todo], srng)
+        z1[todo] = srng.standard_normal((len(todo), 3)); z2[todo] = srng.standard_normal((len(todo), 3)); zv[todo] = srng.standard_normal((len(todo), 3))
+    o = mock_core(c, star, L1, L2, oi, pool, z1, z2, zv, fpm=fpm, boost=boost_of(hb, c, pool, oi), persp_on=persp_on)
+    return o["sk"], o["vt"], o["gN"], dict(n_redrawn=int(n_redrawn), n_unresolved=int(len(todo)), iters=it + 1)
+
+
 def r3d_of(c, pool, oi):
     u, zl = pool["u"][oi], pool["zl"][oi]
     return (c["sep_kAU"] * KAU / u) * np.sqrt(u ** 2 + zl ** 2)
@@ -229,16 +389,22 @@ def realisation(k):
     persp = systemic_draw(c["l_gal"], c["b_gal"], c["d_pc"], zv)
     frng = np.random.default_rng(GL.get("fit_seed0", FIT_SEED0) + k)
     out = {}
-    for hyp in hyps:
+    for vi, hyp in enumerate(hyps):
         noP = hyp.endswith("_noP")
         hb = hyp[:-4] if noP else hyp
-        sk, vt, gN = mock_obs(c, star, GL["L1"], GL["L2"], oi, pool, z1, z2, fpm=hyp_fpm(hb), boost=boost_of(hb, c, pool, oi),
-                              persp=None if noP else persp)
-        res = {}
+        if GL.get("select", SELECT_DEFAULT):
+            srng = np.random.default_rng([seed0 + k, 77, vi])
+            sk, vt, gN, sel_info = conditioned_sky(c, star, GL["L1"], GL["L2"], pool, oi, z1, z2, zv, hyp_fpm(hb), hb, not noP, srng, GL["dwin"])
+        else:
+            sk, vt, gN = mock_obs(c, star, GL["L1"], GL["L2"], oi, pool, z1, z2, fpm=hyp_fpm(hb), boost=boost_of(hb, c, pool, oi),
+                                  persp=None if noP else persp)
+            sel_info = None
+        res = {"_sel": sel_info}
         for sn, m in subsets.items():
             r = {"rb": H.rb_stat(sk, vt, m), "gamma": {}}
             for f in hyp_foots(hb):
-                r["gamma"][f] = H.gamma_fit(gN, vt, f, frng, m)[:2]
+                if f in GL.get("fit_foots", FOOTS):
+                    r["gamma"][f] = H.gamma_fit(gN, vt, f, frng, m)[:2]
             if hb == "H0_f1.0" and GL.get("rungs", True):
                 r["rungs"] = {}
                 for rn, rm in GL["rung_masks"].items():
@@ -252,6 +418,9 @@ def realisation(k):
     return out
 
 
+SELECT_DEFAULT = True                    # DEPARTURES D-CS1-25: mock skies conditioned on the builder's noise / velocity cuts
+
+
 def _agg(vals):
     v = np.asarray(vals, float)
     return dict(mean=float(np.mean(v)), sd=float(np.std(v, ddof=1)) if len(v) > 1 else 0.0, n=int(len(v)))
@@ -259,11 +428,15 @@ def _agg(vals):
 
 def aggregate(raw, hyps, subsets):
     P = {}
+    sel = [r[h]["_sel"] for r in raw for h in hyps if r[h].get("_sel")]
+    if sel:
+        P["_selection"] = dict(mean_redrawn=float(np.mean([x["n_redrawn"] for x in sel])), max_unresolved=int(max(x["n_unresolved"] for x in sel)),
+                               mean_iters=float(np.mean([x["iters"] for x in sel])))
     for sn in subsets:
         S = {"gamma": {}, "rb": {}, "rb_bins": {}, "rungs": {}}
         for hyp in hyps:
             hb = hyp[:-4] if hyp.endswith("_noP") else hyp
-            S["gamma"][hyp] = {f: _agg([r[hyp][sn]["gamma"][f][0] for r in raw]) for f in hyp_foots(hb)}
+            S["gamma"][hyp] = {f: _agg([r[hyp][sn]["gamma"][f][0] for r in raw]) for f in hyp_foots(hb) if f in raw[0][hyp][sn]["gamma"]}
             S["rb"][hyp] = _agg([r[hyp][sn]["rb"]["wmean"] for r in raw])
             S["rb_bins"][hyp] = np.nanmean(np.array([r[hyp][sn]["rb"]["rb"] for r in raw], float), 0).tolist()
             if hyp == "H0_f1.0" and "rungs" in raw[0][hyp][sn]:
@@ -275,7 +448,8 @@ def aggregate(raw, hyps, subsets):
     return P
 
 
-def run(c, star, subsets, hyps, R=R_DEFAULT, nproc=4, seed0=SEED0, fit_seed0=FIT_SEED0, rungs=True, log=print):
+def run(c, star, subsets, hyps, R=R_DEFAULT, nproc=4, seed0=SEED0, fit_seed0=FIT_SEED0, rungs=True, log=print, select=None, dwin=(250.0, 500.0),
+        fit_foots=FOOTS):
     """per-pair predictions: returns the aggregated dict (and the raw per-realisation list)."""
     H.models(); H.dp8_model()
     if any(h.startswith("H2") for h in hyps):
@@ -284,6 +458,7 @@ def run(c, star, subsets, hyps, R=R_DEFAULT, nproc=4, seed0=SEED0, fit_seed0=FIT
     if "pool" not in GL:
         GL["pool"] = nz.orbit_pool(nz.NPOOL, np.random.default_rng(POOL_SEED))
     GL.update(c=c, star=star, subsets=subsets, hyps=list(hyps), seed0=seed0, fit_seed0=fit_seed0, rungs=rungs,
+              select=SELECT_DEFAULT if select is None else bool(select), dwin=tuple(dwin), fit_foots=tuple(fit_foots),
               L1=nz.chol(star, "1"), L2=nz.chol(star, "2"),
               rung_masks={"V1 R_chance < 0.001": c["R_chance"] < 0.001, "V2 sep 3-20 kAU": (c["sep_kAU"] >= 3.0) & (c["sep_kAU"] < 20.0)})
     t0 = time.time()
@@ -379,7 +554,7 @@ def validate250(nproc=4, R=R_DEFAULT):
     hyps = ["H0_f1.0", "H0_f1.3", "H0_f1.5", "H0_f1.0_noP", "T_canonical", "T_alt", "H1a_canonical", "H1a_alt", "H2_canonical", "H2_alt"]
     subsets = {"R": np.ones(n, bool)}
     P(f"  running R = {R} realisations x {len(hyps)} hypotheses on {nproc} processes ...")
-    agg, raw = run(c, star, subsets, hyps, R=R, nproc=nproc, log=P)
+    agg, raw = run(c, star, subsets, hyps, R=R, nproc=nproc, log=P, select=False, dwin=(0.0, 250.0))
     S0 = agg["R"]
     RES["predictions_250pc"] = agg
     # (4) comparison with DR4NZ1's published H0 numbers
@@ -444,7 +619,8 @@ def validate250(nproc=4, R=R_DEFAULT):
         stu = load_star_errors(os.path.join(EXT, "stage_A.npz"), os.path.join(EXT, "stage_G_corr_primary.npz"), cu["source_id1"], cu["source_id2"],
                                missing_corr_zero=True)
         P(f"    NSS-off hook: stars without a parallax-pm correlation row (set to 0, information run): {stu['n_corr_missing1']} / {stu['n_corr_missing2']}")
-        aggu, rawu = run(cu, stu, {"union": np.ones(len(inb), bool), "base": inb}, ["H0_f1.0"], R=R, nproc=nproc, rungs=False, log=P)
+        aggu, rawu = run(cu, stu, {"union": np.ones(len(inb), bool), "base": inb}, ["H0_f1.0"], R=R, nproc=nproc, rungs=False, log=P,
+                         select=False, dwin=(0.0, 250.0))
         sh = {f: [r["H0_f1.0"]["union"]["gamma"][f][0] - r["H0_f1.0"]["base"]["gamma"][f][0] for r in rawu] for f in FOOTS}
         shr = [r["H0_f1.0"]["union"]["rb"]["wmean"] - r["H0_f1.0"]["base"]["rb"]["wmean"] for r in rawu]
         RES["nss_off_hook_250pc"] = dict(n_union=int(len(inb)), n_base=int(inb.sum()),
@@ -455,6 +631,18 @@ def validate250(nproc=4, R=R_DEFAULT):
     except AssertionError as e:
         RES["nss_off_hook_250pc"] = dict(error=str(e))
         P(f"    NSS-off hook on the 250 pc rung: not run ({e})")
+    # (7) information: the same reference values from mock skies conditioned on the builder's cuts (D-CS1-25; cut 3 is d < 250 here)
+    aggc, rawc = run(c, star, subsets, ["H0_f1.0", "T_canonical", "T_alt"], R=R, nproc=nproc, rungs=False, log=P, select=True, dwin=(0.0, 250.0))
+    Sc = aggc["R"]
+    RES["reference_250pc_conditioned"] = dict(selection=aggc.get("_selection"), **{f: dict(gamma_N=Sc["gamma"]["H0_f1.0"][f]["mean"], gamma_N_sd=Sc["gamma"]["H0_f1.0"][f]["sd"],
+                                                                                         T_prime=Sc["gamma"][f"T_{f}"][f]["mean"], T_prime_sd=Sc["gamma"][f"T_{f}"][f]["sd"],
+                                                                                         rb_T=Sc["rb"][f"T_{f}"]["mean"]) for f in FOOTS},
+                                                  rb_N=Sc["rb"]["H0_f1.0"]["mean"], rb_N_sd=Sc["rb"]["H0_f1.0"]["sd"])
+    P("  [information] the same, mock skies conditioned on the builder's noise / velocity cuts (D-CS1-25; selection " + json.dumps(aggc.get("_selection")) + "):")
+    for f in FOOTS:
+        q = RES["reference_250pc_conditioned"][f]
+        P(f"    [{f:9s}] gamma_N {q['gamma_N']:.4f} (SD {q['gamma_N_sd']:.4f}); T'_f {q['T_prime']:.4f} (SD {q['T_prime_sd']:.4f}); rb_T {q['rb_T']:+.4f}")
+    P(f"    rb_N {RES['reference_250pc_conditioned']['rb_N']:+.4f} (SD {RES['reference_250pc_conditioned']['rb_N_sd']:.4f})")
     RES["K_PASS"] = bool(ident and ident13 and identT3 and ok_all)
     P(f"cs1_mocks validation {'PASS' if RES['K_PASS'] else 'FAIL'} (identity and H0 agreement); wall {time.time() - t0:.0f} s. " + H.HDR)
     json.dump(RES, open(os.path.join(HERE, "cs1_mocks_250.json"), "w"), indent=1, default=float)
@@ -469,6 +657,7 @@ def main():
     ap.add_argument("--subset-cols", default="", help="comma list of 0/1 columns of the non-velocity CSV, each a sample (e.g. in_C1,in_C2)")
     ap.add_argument("--ruwe-col", default="", help="optional pair RUWE_max column: adds the top-RUWE-third subset (G-pos)")
     ap.add_argument("--R", type=int, default=R_DEFAULT); ap.add_argument("--nproc", type=int, default=4)
+    ap.add_argument("--no-select", action="store_true", help="DR4NZ1-style mocks, not conditioned on the builder's cuts (D-CS1-25)")
     a = ap.parse_args()
     if a.validate250:
         return validate250(a.nproc, a.R)
@@ -485,10 +674,11 @@ def main():
     if a.ruwe_col and a.ruwe_col in c:
         subsets["ruwe_top_third"] = c[a.ruwe_col] > np.quantile(c[a.ruwe_col], 2 / 3)
     hyps = ["H0_f1.0", "H0_f1.3", "H0_f1.5", "T_canonical", "T_alt", "H1a_canonical", "H1a_alt", "H2_canonical", "H2_alt"]
-    agg, _ = run(c, star, subsets, hyps, R=a.R, nproc=a.nproc)
+    agg, _ = run(c, star, subsets, hyps, R=a.R, nproc=a.nproc, select=not a.no_select)
     zw = plx_z_width(star)
     out = dict(catalogue=os.path.basename(a.catalog), catalogue_sha256=H.sha256(a.catalog), R=a.R, seeds=f"{SEED0} + k",
-               parallax_z_width=zw, samples=agg, derived={sn: {f: derived(agg[sn], f, zw) for f in FOOTS} for sn in agg}, note=H.HDR)
+               selection_conditioned=bool(not a.no_select), selection=agg.get("_selection"),
+               parallax_z_width=zw, samples=agg, derived={sn: {f: derived(agg[sn], f, zw) for f in FOOTS} for sn in agg if not sn.startswith("_")}, note=H.HDR)
     json.dump(out, open(a.out, "w"), indent=1, default=float)
     print(f"predictions -> {a.out}")
     return 0

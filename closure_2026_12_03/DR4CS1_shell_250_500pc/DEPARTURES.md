@@ -105,9 +105,11 @@ sigma_fit(R)^2|) (nested-sample difference); information only.
 template not validated) for every C1 / C2 word placing x above Newton).
 
 **D-CS1-19 (mass-matched information row).** Draft 1.4: "a mass-matched reweighting of the shell to the 250 pc catalogue's (M_tot, s)
-distribution". The frozen fit takes no weights. Reading: a weighted resample with replacement of the shell's R sample (N equal to
-R's), weights = 250 pc cell fraction / shell cell fraction on 5 x 5 quantile cells of the 250 pc catalogue's (M_tot, s), fixed seed
-20261203; fitted by the harness's fast mode and DP8; information only.
+distribution". The frozen fit takes no weights. Reading: a rejection subsample of the shell's R sample (no duplicates), each pair kept
+with probability w / max(w), w = 250 pc cell fraction / shell cell fraction on 5 x 5 quantile cells of the 250 pc catalogue's
+(M_tot, s), fixed seed 20261203; fitted by the harness's fast mode and DP8 if at least 500 pairs remain; information only. (A
+weighted resample with replacement was tried on a mock and rejected before any data: the shell's heavier pairs give extreme weights
+and an effective N near 700, and the duplicated pairs break the frozen fit's bootstrap.)
 
 **D-CS1-20 (r_b of a ladder rung).** The rung V2 (3-20 kAU) empties DP8's 2-3 and 20-30 kAU bins on the data; in a mock, parallax
 noise scatters a few of the rung's pairs into them (n of 1-5, bootstrap SD near 0), which would dominate an inverse-variance mean.
@@ -232,3 +234,31 @@ gate (Q1 z -7.3 / -5.5).
 **D-CS1-F14 (G-pos hook).** "Pairs removed by cut 11/12" = pairs of the shell's NSS-off rung absent from the shell catalogue
 (DR4HC1's H4 definition; on 250 pc data 560 pairs, and 67 catalogue pairs are absent from the rung, as DR4HC1 found); top RUWE third =
 pair-max RUWE above the catalogue's 2/3 quantile (2,472 pairs above 1.038572 on 250 pc data). The hook reads source ids and RUWE only.
+
+**D-CS1-25 (mock skies conditioned on the builder's cuts; found by the twins, fixed before any shell data).** Criteria section 1
+and draft 2 item 1 ask for per-pair mocks with "observables computed as the builder computes them". DR4NZ1's mocks redraw every
+pair's orbit and noise without asking whether the mock pair would pass the builder's cuts. In the shell that matters: cut 5's 8 pc
+cap truncates the parallax noise (D-CS1-24) and the vtilde-error cut (cut 15) removes about 8 % of candidates, preferentially
+noisy pairs with large vtilde (the builder's sigma(vtilde) grows with vtilde). A first G-twin run with DR4NZ1-style mocks (stopped
+after 4 complete draws; `cs1_twins_literal.out`, information) showed the per-pair reference too high: mean x - gamma_N -0.034 /
+-0.032 on the H0 twins and mean x - T'_f -0.030 / -0.026 on the T twins (canonical / alt), against a mean sigma_fit of 0.024: G-twin-B
+FAILS on its mean criterion for both footings. With the conditioned skies (16 draws, `cs1_twins_R32.out`) the offsets are
++0.007 / +0.008 (H0) and +0.010 / +0.011 (T), and every gate passes.
+A diagnostic on three H0 twins gave x 0.9717 against per-pair gamma_N 1.0033 (unconditioned) and 0.9809 (conditioned).
+Reading adopted: each mock sky is drawn conditional on every pair passing the builder's cuts that act on noise or velocity
+(cut 3 distance window on the noisy distance, 4 parallax S/N, 5 parallax consistency, 6 separation window, 9 mass range, and
+15 the vtilde-error cut with the builder's vt_error_mc maths and each star's full covariance), by rejection: a failing pair's
+orbit, noise and barycentre motion are redrawn, at most 25 rounds (the few pairs still failing keep their last draw and are
+counted). The vtilde-error decision uses 24 trials for pairs far from the threshold (sigma <= 0.6x or >= 1.6x it) and the builder's
+212 trials otherwise. `cs1_mocks.py --no-select` keeps DR4NZ1's unconditioned skies. The 250 pc validation against DR4NZ1 uses
+the unconditioned skies (like with like); the conditioned 250 pc reference is printed beside it as information. **Flagged for the
+owner: this changes gamma_N, T'_f, rb_N and rb_T,f by about -0.02 in the shell.**
+
+**D-CS1-26 (twins' per-pair R).** For wall time the committed G-twin run computes each twin catalogue's per-pair predictions with
+R = 32 realisations (sigma_tot then uses SD_mock / sqrt(32)); the S8 predictions use the criteria's R = 64. `cs1_twins.py --R 64`
+reruns the gates at R = 64 (checkpointed).
+
+**D-CS1-27 (information for the owner, no change: the gamma-hat fault row and the grid floor).** The frozen GRID starts at 0.900.
+In the shell gamma_N is about 0.98-0.99 (planning and conditioned per-pair mocks), so the fault row x <= gamma_N - 3 sigma_tot needs
+sigma_tot <= about 0.028 to be reachable at all: a sub-Newton gamma-hat sits on the floor 0.900 and reads NOT REPLICATED under
+recipe (b) (sigma_tot about 0.045). The r_b fault row has no floor and catches such a sample (`cs1_score_twins.out`, case fault).
