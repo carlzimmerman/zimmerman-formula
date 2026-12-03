@@ -155,6 +155,14 @@ def disc_bin_fit(obs, ph, rh, idx):
     return dict(vR=th[0], V=th[1], vz=th[2], s=r.x, ids=ids[o], chi=ch[o], dof=dof[o])
 
 
+A3_NEAR = True
+
+
+def dc_ok(rows):
+    """AMENDMENT_A3 item 2: bins with the dispersion at its bound are NOT MEASURED and left out of the scored file."""
+    return [x for x in rows if x["s"] < 79.9]
+
+
 def disc_curve(pos, obs, seed=61202, nboot=200):
     R = np.hypot(pos[:, 0], pos[:, 1])
     ph, rh = phihat(pos)
@@ -471,6 +479,8 @@ def cep_sample(C, feh_mode="gradient", zp=0.0, quiet=False):
     n, ea, no = basis(D["ra"], D["dec"]); pos = P0 + d[:, None] * n; R = np.hypot(pos[:, 0], pos[:, 1])
     keep &= (D["ruwe"] < 1.4) & np.isfinite(D["pmra"]) & np.isfinite(D["pmdec"]) & np.isfinite(D["pmra_error"]) & np.isfinite(D["pmdec_error"])
     keep &= (d < 30) & ~masked(D["ra"], D["dec"], MASKS_CEP) & (np.abs(pos[:, 2]) < 3) & (R >= 4) & (R < 35)
+    if A3_NEAR:   # AMENDMENT_A3 item 1: near side of the Galactic centre only
+        keep &= d * np.cos(np.radians(D["l"])) * np.cos(np.radians(D["b"])) < R0
     k = np.where(keep)[0]
     rv = np.where(np.isfinite(D["avg_rv"][k]) & (D["avg_rv_err"][k] < 5), D["avg_rv"][k], np.nan)
     obs = disc_obs(n[k], ea[k], no[k], d[k], D["pmra"][k], D["pmdec"][k], D["pmra_error"][k], D["pmdec_error"][k],
@@ -646,7 +656,8 @@ def run(rel, cep_csv, rrl_csv, fits_path, xm_csv=None):
     for x in rows:
         say(f"    R {x['lo']:>5}-{x['hi']:<5} median {x['R']:6.2f}  N {x['N']:4d} (rv {x['nrv']:3d}, clipped {x['clipped']})  V {x['V']:7.2f} +- {x['sig']:5.2f}  s {x['s']:5.1f}  vR {x['vR']:+6.1f}  vz {x['vz']:+6.1f}  (drift s^2/V {x['s'] ** 2 / x['V']:.1f})")
     out["dc_rows"] = rows; out["dc_gate"] = gate
-    A_dc = mfile(f"OCR1 Cepheid disc curve ({REL})", REL, [x["R"] for x in rows], [x["V"] for x in rows], [x["sig"] for x in rows], 0.03)
+    good = dc_ok(rows); say(f"  A3: {len(rows) - len(good)} bin(s) at the dispersion bound -> NOT MEASURED, left out of the file")
+    A_dc = mfile(f"OCR1 Cepheid disc curve ({REL})", REL, [x["R"] for x in good], [x["V"] for x in good], [x["sig"] for x in good], 0.03)
     # ---- halo BHB
     say("\n[HB] DESI DR1 BHB, line-of-sight velocities" + (" with DR4 proper motions for beta" if rel == "dr4" else " with the file's DR3 proper motions for beta"))
     S = hb_sample(fits_path, read_csv(xm_csv) if xm_csv else None)
@@ -679,7 +690,7 @@ def run(rel, cep_csv, rrl_csv, fits_path, xm_csv=None):
     say("\n[BRACKETS] (a changed label = FRAGILE)")
     br = {}
     for nm, kw in (("no metallicity term", dict(feh_mode="zero")), ("Gaia metallicity", dict(feh_mode="gaia")), ("PW zp +0.05", dict(zp=0.05)), ("PW zp -0.05", dict(zp=-0.05))):
-        p_, o_, _, _, _ = cep_sample(C, quiet=True, **kw); rw = disc_curve(p_, o_, nboot=0) if False else disc_curve(p_, o_, nboot=30)
+        p_, o_, _, _, _ = cep_sample(C, quiet=True, **kw); rw = dc_ok(disc_curve(p_, o_, nboot=30))
         A = mfile("DC " + nm, REL, [x["R"] for x in rw], [x["V"] for x in rw], [x["sig"] for x in rw], 0.03)
         br[f"dc | {nm}"] = {f: {"MWB1": v["MWB1"], "LFL1": v["LFL1"]} for f, v in labels(SC, A).items()}
     J0 = None
