@@ -87,3 +87,79 @@ word could never tell the law from a sample of dynamically old comets.
   quoted 79 % from a 20,000-comet test run with no 1/a window.)
 - A decisive run needs a catalogue of original orbits with quality classes (about 230 or more dynamically new comets
   after cuts); that would be a second table and needs the owner's word. Not fetched.
+
+---
+
+## Addendum 2026-12-03 (Amendment A1): the original-orbit catalogue
+
+> **NO POWER, on both footings, again.** Catalogue J/MNRAS/472/4634 (Krolikowska+ 2017, large-perihelion Oort-spike
+> comets with original barycentric orbits and quality classes), fetched from the CfA VizieR mirror (two tables, 20,191 +
+> 23,431 bytes; sha256 in `FETCH_LOG.md`). The primary cut keeps **87 comets**; at N = 87 the unscreened law would be seen
+> at 3 sigma in 12 % of mocks (canonical 0.121, alt 0.120), below the frozen 0.5 gate, as the amendment said in advance.
+> What follows is information only. The first result above stands unchanged.
+
+Amendment `AMENDMENT_A1_ORIGINAL_ORBITS.md` (committed alone, 68b5729387, before the download; it disclosed the first
+look). Numbers: `oort1_data_orig.out`, `oort1_data_orig_result.json`, `oort1_twin_mutate_orig.out`. Catalogue as opened:
+101 rows per table, 100 distinct comets; original 1/a from -29 to +199 x 1e-6 AU^-1 (median +42); quality classes
+1a+ 31, 1a 46, 1b 18, 2a 4, 2b 2.
+
+### In plain words
+
+With real original orbits the sample is clean: every comet is dynamically new by its own catalogue values. Their aphelia
+avoid the Galactic equator and poles almost as strongly as the Newtonian tide predicts (V = 0.078 against Newton's
+0.107), and 2.7 sigma more strongly than the unscreened law allows (0.005). With only 87 comets the frozen rule says the
+test cannot decide, and it does not: this is a look, not a reading.
+
+### Primary sample (original 1/a in [-200, +100) x 1e-6, classes 1a+, 1a, 1b, 2a): N = 87
+
+| footing | power (seen 3 sigma) | word | V | sigma | Newton = form B (V_N) | d from Newton = form B | d from Newton floor (0.6 V_N) | unscreened V_U | d from unscreened | slight V_S | d from slight |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| canonical | 0.121 | **NO POWER** | +0.0784 | 0.0277 | +0.1065 | -1.02 | +0.52 | +0.0048 | +2.66 | +0.0079 | +2.54 |
+| alt | 0.120 | **NO POWER** | +0.0784 | 0.0277 | +0.1065 | -1.02 | +0.52 | +0.0038 | +2.69 | +0.0116 | +2.41 |
+
+Second path: eta = 0.96 +- 0.25 (Newton band 0.6-1.0; unscreened mocks about 0.1).
+
+### How it moves with the cut (sensitivity, no word)
+
+| cut | N | V | d Newton | d unscreened (can / alt) |
+|---|---|---|---|---|
+| primary | 87 | +0.078 +- 0.028 | -1.02 | +2.66 / +2.69 |
+| all quality classes | 88 | +0.080 +- 0.027 | -0.95 | +2.75 / +2.79 |
+| classes 1a+, 1a only | 68 | +0.088 +- 0.030 | -0.60 | +2.72 / +2.74 |
+| strict spike, 1/a in [0, 50) | 61 | +0.067 +- 0.033 | -1.19 | +1.91 / +1.93 |
+| 1/a in [0, 100), good classes | 85 | +0.077 +- 0.028 | -1.04 | +2.57 / +2.60 |
+
+The look does not depend on the quality class; the strictest energy cut loses a third of the comets and with them about
+0.7 sigma of separation.
+
+### The contamination caveat, addressed
+
+In the first look (proxy sample, no original orbits) V sat near the unscreened value, and dilution by dynamically old
+comets could explain it. With original orbits, every kept comet is in the Oort spike by its catalogue 1/a, and V
+returns to within 1 sigma of Newton. At N = 87, mocks show that a Newtonian sample with 10 % or 40 % old comets falls
+3 sigma below the Newton floor in 0.000 of mocks, and an all-old (isotropic) sample does so in only 0.16 (2 sigma in
+0.53). So at this N heavy contamination could fake the unscreened reading only rarely at 3 sigma, and the data lie
+the other way. The low first-look V is consistent with dilution of the proxy sample. That is a post hoc
+explanation, not a finding.
+
+### Twins at N = 87
+
+T1 (unscreened recovered) 0.956 PASS; T1b (Newton recovered) 0.99 PASS; T2 (strong selection, no AP word 1.000,
+within 2 sigma 0.954) PASS; T3 (great circle not read as AP) 1.000 PASS; T4 (one digit of one original eccentricity
+mutated: sha256 mismatch, run refused) PASS. Directions by two paths agree to 1e-16.
+
+### Information only
+
+- Centre-axis index G = +0.121 +- 0.020. It was frozen as not used, because its size depends on the unmodelled
+  transition zone. It is high against every template value seen so far (Newton about +0.05, unscreened +0.02 to +0.07
+  across variants, slight about +0.05). G predictions were not recomputed for this sample. No reading is made. This is
+  the longitude-structure territory of the published claims (Section 6 of the criteria), and the author knew those
+  claims. Not blind.
+- |sin b| counts in six bins: 8, 16, 19, 22, 18, 4 (Newton shape: deficit at the equator and pole bins).
+
+### Caveats
+
+The two samples overlap and are not independent. The catalogue's own selection is large-perihelion comets discovered
+to 2015. The quality-scale reading (classes kept) is PROVISIONAL. Every modelling caveat of the first result still
+applies. A decisive run needs about 230 or more Oort-spike comets with original orbits. Nothing was found on the host
+that answered, and nothing else was fetched.
