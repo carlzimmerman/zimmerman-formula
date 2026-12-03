@@ -16,7 +16,8 @@ Gaia DR4 does not separate form B from LCDM. Every Milky Way test written for th
 sigma for both sides, and a search for a sharper DR4 test (alone or with outside data on the same objects) found none
 that reaches 3 sigma with a computable form-B prediction. Form B and LCDM both predict Newtonian wide binaries; the DR4
 wide-binary fit sits 2.7-3.0 sigma above both before its systematic error, and a post hoc check finds the same excess
-already present below 2 kAU, where both predict Newton. No 5-sigma no-go for LCDM survives its escapes. Form B's
+already present below 2 kAU, where both predict Newton. No 5-sigma no-go for LCDM survives its escapes; its sharpest sore spot is FIRE-2's dwarf RAR slope (3.2 sigma on
+the slope, 1.9 after look-elsewhere), where form B passes. Form B's
 relativistic family stays open only through rule 6; without rule 6 it is empty.
 
 ## 2. Lane verdicts (release day, 2026-12-02)
@@ -34,7 +35,7 @@ relativistic family stays open only through rule 6; without rule 6 it is empty.
 | DRX1 | search: DR4 plus outside data for a sharp split | nothing reaches 3 sigma; nothing reaches 2 sigma with a computable form-B prediction; globular-cluster gate FAILS (ceiling 2.25 / 2.68 sigma) | d313e0f688, e86736bca4, de7682b2aa |
 | RPS1 | relativistic parameter space against between-regime data combinations | OPEN / OPEN, nothing pinned; adopted point killed by BBN and the forest (carried from KD1, FLH1); ACTION_ONLY (no rule 6) EMPTY / EMPTY | 8104001d5b |
 | LNG1 | the strongest no-go for LCDM after its escapes | NO 5-sigma no-go; best El Gordo 3.5-4.6 after look-elsewhere (form B no better); RAR slope TENSION (consistent), form B passes | 50d3fc2621 |
-| LNG2 | RAR slope and scatter jointly against published hydro suites (FIRE-2 m11, NIHAO / EAGLE published numbers) | PENDING | (to fill) |
+| LNG2 | RAR slope and scatter jointly against published hydro suites (FIRE-2 m11, NIHAO / EAGLE published numbers) | LCDM TENSION (consistent), FRAGILE: FIRE-2 m11 slope 0.243 against SPARC 0.605 (z_S -3.22), z_joint 3.23, 1.92 after look-elsewhere (variant V2 reaches 3.11); NIHAO and EAGLE open escapes (slopes unpublished); form B PASSES both footings (z_joint 0.48 / 0.57) | be1123f43b, cd96c7f8da |
 
 ## 3. What the day settles
 
@@ -50,7 +51,7 @@ relativistic family stays open only through rule 6; without rule 6 it is empty.
 ## 4. What would change it
 
 - The registered sigma_sys for the DR4 wide binaries (release session).
-- LNG2's verdict on the published hydro suites.
+- Published low-acceleration RAR slopes for NIHAO and EAGLE (LNG2's open escapes), or the FIRE-2 m12 set.
 - OCR1's frozen BHB run (the two halo routes disagree at 3.0 sigma).
 - A derivation of rule 6, or physics that does its job.
 - Same-object slip or E_G, a powered a0(z) sample, or the screening test outside 24-90 pc (RPS1).
