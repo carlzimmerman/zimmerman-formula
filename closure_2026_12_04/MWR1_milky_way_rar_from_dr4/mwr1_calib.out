@@ -1,0 +1,44 @@
+MWR1 calibration and forecast. POST HOC, information only. kappa = 1/2 and 5.41 FITTED. Footings never pooled.
+headline bins: 14 (data-frame R 6.25-12.74 kpc, R < 13); norm_frac 0.0160; sigma_stat 1.53-2.92; random-only 0.18-0.23 km/s
+  y range at s = 1 [canonical]: 0.644-1.891; Sun's bin (0.9-1.8) holds 8 bins
+  y range at s = 1 [alt]: 0.534-1.567; Sun's bin (0.9-1.8) holds 7 bins
+distance-bracket mode, V factor: canonical 0.9979-1.0029; alt 0.9979-1.0028
+
+=== K1: KDR4's a0 from KDR4's own inputs (release-day 39-bin file, B1 s = 1, floor 2 %, norm 0.03)
+  [canonical route] lane a0 1.0878e-10 vs KDR4 1.086e-10: +0.17 %  PASS (1 %)
+  [alt route] lane a0 1.0878e-10 vs KDR4 1.090e-10: -0.20 %  PASS (1 %)
+  (KDR4's kappa grid step 0.0025 quantises its a0 to 0.5 %; the lane fits a0 continuously)
+
+=== K2: a0 estimator (reading A) on 400 mocks per footing; truth s uniform on the band; noise from C at the truth
+  [canonical] mean pull -0.049 (|.| <= 0.2); 68 % coverage 0.688 (0.63-0.73); median 68 % half-width 16.4 % -> PASS
+  [alt] mean pull -0.044 (|.| <= 0.2); 68 % coverage 0.685 (0.63-0.73); median 68 % half-width 15.7 % -> PASS
+
+=== FORECAST (mocks; reading A for a0, nu_RAR band for the kernel)
+  [canonical] expected 68 % error on a0: 16.4 % (baryons marginalised), 11.5 % (baryons fixed); line 6.5 % -> a0 NOT READABLE
+  [canonical] expected 95 % half-width of d in the Sun's bin: 0.047 dex (marginalised), 0.030 dex (fixed); t* 0.0664 -> kernel READABLE
+  [alt] expected 68 % error on a0: 15.8 % (baryons marginalised), 10.9 % (baryons fixed); line 6.5 % -> a0 NOT READABLE
+  [alt] expected 95 % half-width of d in the Sun's bin: 0.048 dex (marginalised), 0.031 dex (fixed); t* 0.0786 -> kernel READABLE
+
+=== ERROR BUDGET (Asimov truth, s = 1 truth; contribution = sqrt(full^2 - without^2))
+  [canonical] full: a0 68 % 17.1 %; d sd (Sun's bin) 0.0241 dex
+    curve statistics                               a0   0.4 %   d 0.0003 dex
+    curve systematics (brackets + normalisation)   a0   7.4 %   d 0.0142 dex
+    model floor (2 %)                              a0  12.9 %   d 0.0070 dex
+    baryons (s band)                               a0  12.6 %   d 0.0184 dex
+    distance scale (x0.98 / x1.02 coherent)        a0   2.8 %   d 0.0016 dex
+  [alt] full: a0 68 % 16.3 %; d sd (Sun's bin) 0.0243 dex
+    curve statistics                               a0   0.4 %   d 0.0003 dex
+    curve systematics (brackets + normalisation)   a0   7.4 %   d 0.0143 dex
+    model floor (2 %)                              a0  12.0 %   d 0.0075 dex
+    baryons (s band)                               a0  12.0 %   d 0.0185 dex
+    distance scale (x0.98 / x1.02 coherent)        a0   2.5 %   d 0.0007 dex
+
+=== K3: kernel band on 400 mocks per footing (Gaussian-moment reading of the s mixture; flag = |mean| > 1.96 sd)
+  [canonical] null flag rate 0.037 (<= 0.083); plant 0.066: mean 0.0609, bias -0.215 sigma (|.| <= 0.2); flag rate 0.715 (>= 0.5 required) -> FAIL
+  [alt] null flag rate 0.045 (<= 0.083); plant 0.066: mean 0.0636, bias -0.102 sigma (|.| <= 0.2); flag rate 0.700 (>= 0.5 required) -> PASS
+
+=== T3: mocks with KLP1's survivor kernels (100 per footing)
+  [canonical] C_canonical_B1_0.1: mean departure over the Sun's bin -0.0134 dex; predicted flag False; flag rate 0.26; noise-free d -0.0210 +- 0.0233 -> PASS
+  [alt] C_alt_B1_0.15: mean departure over the Sun's bin +0.0501 dex; predicted flag True; flag rate 0.41; noise-free d +0.0417 +- 0.0233 -> FAIL
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
