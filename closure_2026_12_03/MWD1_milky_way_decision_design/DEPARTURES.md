@@ -95,3 +95,27 @@ Run after A1 and its code were committed (`run/g2a_rehearsal.out`; SB1's Ou+24 p
 - **Not changed.** As A1 requires, nothing is changed before the owner sees this. The real G2' on design B's positions
   still runs and decides. If it fails, the word is NO VERDICT (KNOWN ANSWER), with the as-computed word printed after
   it.
+
+## D4 (2026-12-04, about 11:55 UTC, before any DR4 velocity of design B is read): an information row V_c(R0), at no weight
+
+Asked for by the coordinating session after the fetch finished, for a comparison with the DR4 quasar acceleration
+(QAC1). It is not in FROZEN_CRITERIA.md, so it is written here first, before `--curve` runs.
+- **Changes nothing frozen.** No gate, cut, bin, error, scorer input or word reads it. It is printed under the word
+  as "information, at no weight (D4)".
+- **Definition.** V_c(R0) = linear interpolation in R of the scored file's V between the two bins whose mean R
+  bracket R0 (bins are SB1's 0.5 kpc steps from 6 kpc). The same weights give:
+  - its statistical error, from sigma_rand (Amendment A1.5);
+  - each bin-to-bin bracket half-range (cross term, wedge, HNU);
+  - each coherent half-range (R0 8.122 / 8.275, v_y +-3 km/s, h 16 / 84 %, distances x 1.02 / 0.98).
+  The systematic is the quadrature of the five half-ranges other than R0's, printed one by one.
+- **Frames.** It is printed at R0 = 8.178 kpc (the scored frame), and at 8.122 and 8.275 kpc from the coherent R0
+  runs already in section 7 (v_y scaled to keep v_y / R0). 8.34 kpc is not built, because no frozen run uses it.
+  Each line gives V_c(R0)^2 / R0 in m/s^2, using 1 kpc = 3.0857e19 m.
+- **What the data fix and what the frame fixes.** The Galactocentric v_phi of every star carries the frame's solar
+  v_y (247.3 km/s at 8.178 kpc, SB1's frame, which rests on the Sgr A* proper motion). The DR4 stars measure only
+  V_c(R0) - v_y,sun, that is, minus the Sun's peculiar azimuthal speed. So the row also prints
+  v_y,sun - V_c(R0), and states that V_c(R0) itself is not a Gaia-only number: it moves one-for-one with the
+  adopted v_y.
+- **Assumptions printed with it:** axisymmetry, steady state, and the section 4 asymmetric-drift terms (HNU, h,
+  cross term), each bracketed as above.
+- It grades no model and changes no label.
