@@ -1,0 +1,148 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em
+\setlength{\parskip}{2pt}
+\title{Gaia DR4 Wide Binaries: the Velocity Excess over Newtonian Mock Skies Rises with Distance from the Sun at Fixed Acceleration\\[4pt] \large A post hoc distance profile, a provisional hidden-companion model, and a calibrated zero-distance limit}
+\author{Carl P.\ Zimmerman\\ \small Briar Creek Tech}
+\date{4 December 2026 \quad (note WBD1)}
+\begin{document}
+\maketitle
+\vspace{-6pt}
+\noindent\textbf{AI-assisted research programme; not peer reviewed. Information only. POST HOC, not blind: each analysis below fixed its criteria in a commit before computing its own numbers, but each began after the near-far difference had been seen in these samples. Frozen words first. DR4FA1, per sample: U ($<$250\,pc) NO WORD (G0 failed) / NO WORD (G0 failed); V (250--500\,pc) NO WORD (twin failed: T\_N) / NO WORD (twin failed: T\_N, T\_S) (canonical / alt); U against V: U AND V DIFFER / U AND V DIFFER. DR4FA2: REPRODUCED; THE DIFFERENCE SURVIVES EVERY CHECK; SMOOTH TREND (footing-free statistic; the same words on both footings). DR4TD1, companion model against the near-far difference: NO WORD (a gating twin or the second path failed); zero-distance limit, slight boost TP6: NOT SEPARABLE (no power) / NOT SEPARABLE (no power), bare law BL: BELOW IT / BELOW IT (canonical / alt). Every other reading below is information only, DR4TD1's rule-alone reading included. No registered label changes: the registered DR4 wide-binary labels stay UNDECIDED on both footings. $\kappa = 1/2$ and 5.41 are FITTED; the canonical and alt footings are never pooled; rule 6 and P9 stay ADOPTED; cold dark energy is a gravitating field component, never a particle; this note adopts nothing.}
+
+\paragraph{Summary.}
+\emph{What is in print} (one PROVISIONAL look-up; Section~6). Unresolved companions of a wide pair's stars inflate its measured relative velocity~[9], and they are expected to grow in importance with distance: Hernandez (2023) restricts to D $<$ 125 pc because kinematic contaminants grow as the mean distance grows~[2]; Cookson et al.\ (2026) write that a faint close companion is harder to find farther out~[7, part of the page read]; a review states that RUWE is most sensitive to binaries that are nearby~[11, part read]. Several groups use nearby samples, and the look-up reads these choices as resting on that expectation: within 130 pc of the sun~[1], within 130 pc~[6], D $<$ 125 pc~[2], d $<$ 150 pc~[4]. Two papers compare two distance limits: Chae (2023) bins pairs within 80 and within 200\,pc at the same accelerations, and the companion fraction it calibrates rises from 0.43 to 0.65~[3]; Hernandez (2023) sets a 125-170 pc comparison sample beside its main one~[2]. A third, Cookson et al.\ (2026), compares 130 and 150\,pc~[7, part read]. The look-up found no continuous distance profile at fixed acceleration and no zero-distance extrapolation in print.
+\emph{What this note measures} in Gaia DR4 (Section~1 defines every term). (1) At matched Newtonian acceleration and matched absolute magnitude of the fainter star, wide pairs at 250--500\,pc carry more velocity excess over Newtonian mock skies than pairs within 250\,pc: $D_{UV} = +0.0741 \pm 0.0131$ (5.7$\sigma$). In nine distance slices the wide-pair excess goes from $+0.015 \pm 0.024$ (0--100\,pc) to $+0.123 \pm 0.017$ (450--500\,pc) with no step at the 250\,pc sample boundary. No check counted in the word moved $D_{UV}$ by a third (Section~2). (2) A provisional population of ordinary hidden companions, whose detection by Gaia falls with distance, matches the wide-pair excess slice by slice (mean residual $-0.004 \pm 0.005$) but makes only $44 \pm 8$\,\% of $D_{UV}$, and its excess climbs in close pairs where the data's does not; the analysis's word is NO WORD. (3) A straight-line extrapolation of the wide-pair excess to zero distance gives $+0.016 \pm 0.014$: 1.3$\sigma$ above the Newtonian mock value and 1.8$\sigma$ below the companions-only value, both calibrated on mock skies. Two readings stay open (Section~5).
+
+\paragraph{Terms.} An \emph{analysis} (DR4FA1, DR4FA2, DR4TD1) is a study whose criteria and \emph{frozen words} (fixed verdict phrases) were committed before its numbers; a \emph{departure} is a recorded change after that commit; a \emph{twin} is a mock sky with a known answer run before the data. The two \emph{footings} (canonical, alt) are two calibrations of the record's acceleration scale $a_0$; they enter only the planted templates of Section~4 and are never pooled. A \emph{companion} is an unresolved star or brown dwarf bound to one star of the wide pair. RUWE is Gaia's renormalised unit weight error (a single-star fit quality); ipd refers to Gaia's image-parameter flag for a second peak in the image.
+
+\section{Samples, statistic, mock skies, matching}
+\textbf{Samples.} U holds 23,524 pairs within 250\,pc and V 27,418 pairs at 250--500\,pc, from Gaia DR4 extracts built with the same cuts (magnitude limit G $<$ 17 both stars, RUWE $<$ 1.4, ipd $\le$ 2, A\_V $<$ 0.5, mass 0.464-4.31, RV screen, cut 12 and cut 15 NOT applied). The \emph{wide pool} ($2 \le s < 30$\,kAU projected separation) holds 8,409 (U) and 15,360 (V) pairs; the \emph{close pool} is 0.3--2\,kAU (1\,kAU = 1000\,au). \textbf{Statistic.} Each pair's scaled velocity is vtilde = v\_perp / sqrt(G M\_t / sep), with v\_perp = 4.74047 x $|$Delta mu$|$ x dist/1000 (proper motions in mas\,yr$^{-1}$, distance in pc), $M_t$ the sum of the two stars' photometric masses and $s$ the projected separation; $g_N = GM_t/s^2$. \textbf{Mock skies.} For each sample, 64 \emph{conditioned Newton skies}: each data pair gets a Newtonian orbit (thermal eccentricities) at its own masses, separation and distance, with the catalogue's stated errors and perspective added, and a mock pair is redrawn until it passes the cuts that act on noise or velocity (orbit pool, noise Cholesky, perspective, rejection on the cuts that act on noise or velocity). \textbf{Matching.} Cells are 6 equal-count bins of $\log g_N$ times 5 of $M_{\rm abs}$, the fainter star's absolute $G$ magnitude; a mock pair stays in its data pair's cell. Per cell, $\Delta = $ median of the data's $\tilde v$ ($\tilde v < 6$) over the pooled median of the mock values of the same pairs, minus 1; $\sigma^2$ = bootstrap$^2$ + mock$^2$. $D_{UV}$ is the mean of $\Delta_V - \Delta_U$ over cells with $n \ge 20$ in both, weighted by $1/(\sigma_U^2+\sigma_V^2)$. A distance \emph{slice} is compared with its own sample's skies; its \emph{level} is the weighted mean of its cells' $\Delta$; the \emph{rise} is the wide level minus the close level. None of this carries $a_0$, so none of it depends on the footing.
+
+\section{Result 1: the near-far difference and the distance profile (DR4FA1, DR4FA2)}
+DR4FA2's independent code path gives $D_{UV} = +0.0741 \pm 0.0131$ (30 cells), DR4FA1 gave $+0.0734 \pm 0.0130$ (word REPRODUCED; V above U in 24 of 30 cells). Information: matched $g_N$ only $+0.0601 \pm 0.0107$; matched $M_{\rm abs}$ only $+0.0754$; unmatched $+0.0538 \pm 0.0111$; a finer 10$\times$8 grid $+0.0736$. A boost that depends only on acceleration (the slight boost TP6 of Section~7, planted in mock skies) makes $D_{UV} = +0.0003$ (canonical) / $+0.0005$ (alt).
+\begin{center}\small
+\begin{tabular}{L{8.6cm}cc}
+\toprule
+check (each recomputes $D_{UV}$ in data and mocks) & $D_{UV}$ & change \\
+\midrule
+parallax zero point: measured DR4$-$DR3 offset, about $+0.035$\,mas (Z1) & $+0.0667 \pm 0.0127$ & -10\,\% \\
+\quad per star by $G$ / by colour (Z4 / Z5) & $+0.0635$ / $+0.0664$ & -14 / -10\,\% \\
+\quad ends of the allowed range, $-0.0045$ / $+0.0764$\,mas (Z6 / Z7) & $+0.0748$ / $+0.0556 \pm 0.0124$ & +1 / -25\,\% \\
+\quad stress value $+0.205$\,mas (information) & $+0.0243 \pm 0.0120$ & -67\,\% \\
+apparent in place of absolute magnitude (kept 95\,\% of U, 98\,\% of V) & $+0.0753 \to +0.0579 \pm 0.0111$ & -23\,\% \\
+chance-alignment model $R < 10^{-3}$ / $< 10^{-4}$ in both (E1a / E1b) & $+0.0653$ / $+0.0756 \pm 0.0182$ & -12 / +2\,\% \\
+model radial velocity for every pair; errors $\times$1.20 in both mocks (E2b; E4) & $+0.0752$; $+0.0709$ & +2; -4\,\% \\
+common parallax-consistency cut; both de-reddened (E5; E6) & $+0.0729$; $+0.0720$ & -2; -3\,\% \\
+information: perspective off; correlations off; cleanest-RUWE third (E2a; E3; E7) & $+0.0704$; $+0.0721$; $+0.0636 \pm 0.0208$ & -5; -3; -14\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+$D_{UV}$ reaches zero only at a parallax shift of $+0.331 \pm 0.056$\,mas, 9.4 times Z1's. On mock skies, an apparent-magnitude inflation sized to make the whole $D_{UV}$ was carried away by apparent-magnitude matching in 10 of 10 skies; the data lose 23.1\,\% of it instead. \textbf{Two pipeline differences could not be equalised} with the files on disk: the chance-alignment field densities (the field densities are each extract's own; cannot be recomputed here; E1 equalises only the thresholds) and cut 13's neighbour window for third stars ([0, 250) pc in U, [250, 500) pc in V). A pipeline difference would act as a step at 250\,pc. \textbf{Distance profile.} With the same matching, four slices give differences (value, $z$, and $z$ with D-FA2-01's widening by the scatter seen on Newton skies): 0--150 to 150--250\,pc $+0.0336 \pm 0.0184$ (1.82; 1.48); across 250\,pc, 150--250 to 250--350\,pc $+0.0540 \pm 0.0163$ (3.32; 3.32); 250--350 to 350--500\,pc $+0.0296 \pm 0.0151$ (1.95; 1.56); end to end $+0.1000 \pm 0.0259$ (3.86; 2.14); step contrast $C = d_{12} - 0.4(d_{01}+d_{23}) = +0.0288 \pm 0.0226$ (1.27; 1.18). The word SMOOTH TREND needs $d_{03}/\sigma \ge 2$ and $C/\sigma_C < 2$; it still holds with $d_{03}$'s widened $\sigma$. On mock skies a planted step read STEP in 10 of 10 and a planted linear trend read not STEP in 9 of 10. The nine-slice levels are the ``data'' columns of Table~1.
+
+\section{Result 2: an ordinary hidden-companion model against the profile (DR4TD1)}
+\textbf{Word first:} NO WORD (a gating twin or the second path failed). The frozen rule required an independent second code path to agree with the main path's model $D_{UV}$ within $0.010 + 0.25|D_1|$; weighted by pair counts it gave $+0.0508 \pm 0.0024$ against $+0.0319$, 0.0189 apart against 0.0180 (D-TD1-02; likely cause, not tested: its mock pairs never pass the host cuts). The paths agree on the sign and the rising shape, not the size. Rule-alone reading (information): THE COMPANION MODEL PREDICTS PART OF IT (f = 44 +- 8 \%).
+\textbf{The model.} The companion population of an earlier analysis (DR4TR1; PROVISIONAL, from memory: fraction 0.27-0.46 by mass; log P 5.03 $\pm$ 2.28; flat q above 0.1; e uniform below 0.9; stability a $<$ s / 3) is added to each mock pair: a companion's mass enters the wide orbit, the star's photocentre wobble enters the proper motion, and the blend enters the magnitude. A mock pair is kept only if neither star trips the RUWE veto, the ipd window or the resolved-third-star screen, as in the data. The detector (PROVISIONAL): the resolution limit 1.2 arcsec, the ipd window 0.15-1.2 arcsec with Delta G $<$ 4, the resolved-triple screen G2 $<$ 20, a Gaussian single-star RUWE by G, sigma\_eff by G, calibrated on the 250\,pc field and used unchanged to 500\,pc. Nearby, Gaia catches a companion more often and the pair is removed; farther out it hides. The kept fraction of wide pairs holding a companion is 0.170 at 0--100\,pc and 0.346 at 450--500\,pc (2.0 times); the first-draw RUWE / ipd / resolved-third-star veto rates go from 0.150 / 0.098 / 0.132 to 0.107 / 0.100 / 0.050, and the median added velocity of a companion-holding wide pair from 0.076 to 0.183\,km\,s$^{-1}$. Computing every star's detection as if at 150\,pc (DF) leaves $D_{UV} = +0.0053$ (84\,\% of the model's removed); no angular resolution (NR) +0.0179 (45\,\%); no RUWE veto (NV) +0.0262 (20\,\%). In this model the climb is selection.
+\begin{center}\small
+\resizebox{\textwidth}{!}{\begin{tabular}{lccccccccc}
+\toprule
+slice (pc) & $d_{\rm med}$ & wide: data & model & data$-$model ($z$) & close: data & model & data$-$model ($z$) & rise: data & data$-$model ($z$) \\
+\midrule
+0--100 & 79 & $+0.015 \pm 0.024$ & $+0.039$ & $-0.025$ ($-1.0$) & $+0.001 \pm 0.015$ & $+0.037$ & $-0.036$ ($-2.4$) & $+0.013 \pm 0.028$ & $+0.011$ ($+0.4$) \\
+100--150 & 128 & $+0.047 \pm 0.017$ & $+0.071$ & $-0.023$ ($-1.3$) & $+0.035 \pm 0.012$ & $+0.053$ & $-0.017$ ($-1.4$) & $+0.012 \pm 0.021$ & $-0.006$ ($-0.3$) \\
+150--200 & 176 & $+0.051 \pm 0.016$ & $+0.071$ & $-0.019$ ($-1.2$) & $+0.043 \pm 0.011$ & $+0.065$ & $-0.022$ ($-2.0$) & $+0.009 \pm 0.019$ & $+0.003$ ($+0.2$) \\
+200--250 & 225 & $+0.072 \pm 0.014$ & $+0.081$ & $-0.009$ ($-0.7$) & $+0.048 \pm 0.012$ & $+0.081$ & $-0.033$ ($-2.7$) & $+0.024 \pm 0.019$ & $+0.023$ ($+1.2$) \\
+250--300 & 275 & $+0.092 \pm 0.015$ & $+0.093$ & $-0.001$ ($-0.1$) & $+0.058 \pm 0.013$ & $+0.084$ & $-0.026$ ($-2.1$) & $+0.034 \pm 0.019$ & $+0.025$ ($+1.3$) \\
+300--350 & 324 & $+0.121 \pm 0.014$ & $+0.099$ & $+0.022$ ($+1.6$) & $+0.054 \pm 0.015$ & $+0.092$ & $-0.038$ ($-2.5$) & $+0.067 \pm 0.021$ & $+0.061$ ($+2.9$) \\
+350--400 & 374 & $+0.087 \pm 0.014$ & $+0.107$ & $-0.020$ ($-1.5$) & $+0.054 \pm 0.016$ & $+0.105$ & $-0.052$ ($-3.2$) & $+0.033 \pm 0.021$ & $+0.031$ ($+1.5$) \\
+400--450 & 425 & $+0.116 \pm 0.015$ & $+0.105$ & $+0.011$ ($+0.7$) & $+0.032 \pm 0.018$ & $+0.116$ & $-0.084$ ($-4.6$) & $+0.084 \pm 0.023$ & $+0.094$ ($+4.0$) \\
+450--500 & 474 & $+0.123 \pm 0.017$ & $+0.111$ & $+0.012$ ($+0.7$) & $+0.034 \pm 0.026$ & $+0.104$ & $-0.070$ ($-2.7$) & $+0.088 \pm 0.031$ & $+0.081$ ($+2.6$) \\
+\midrule
+mean over slices & & & & $-0.004 \pm 0.005$ & & & $-0.035 \pm 0.005$ & & $+0.032 \pm 0.007$ \\
+\bottomrule
+\end{tabular}}\\[2pt]
+\footnotesize Table 1. Levels by slice (data: DR4FA2 wide pool, DR4TD1 close pool and rise; model: central population, mean of 42 skies). $d_{\rm med}$: median distance of the slice's wide pairs.
+\end{center}
+\textbf{Against $D_{UV}$:} model $+0.0327 \pm 0.0021$, data minus model $+0.0414$ ($z$ 3.13), $f$ = model/data = $0.44 \pm 0.08$; the population's high and low corners, which bracket its uncertain inputs, give $0.63 \pm 0.12$ (HI) and $0.34 \pm 0.07$ (LO); only the companion fraction $\times$1.5 (F$_{\rm hi}$) comes within 2$\sigma$ ($f = 0.68$, $z$ 1.69; information). Slope of the wide level per 100\,pc: data $+0.0238 \pm 0.0045$, model $+0.0150$; the slope alone does not separate them, the matched $D_{UV}$ does. What the model misses is the rise from close to wide pairs, which in the data grows with distance (mean residual $+0.032$) and in the model does not. \textbf{What the trend in this model depends on:} the detector (DF removes most of it); the companion fraction scale (D\_UV 0.019-0.051 across 0.75-1.5); the RUWE a close pair's own partner adds, left out (may overstate kept companions in close pairs, where model and data differ most); eccentricity, mass-scale and chance-pair effects that grow with distance are not modelled.
+
+\section{Result 3: the zero-distance limit, calibrated on mock skies (DR4TD1)}
+The wide level is fitted over the nine slices: L1 linear in distance, evaluated at 0; L2 linear in $\ln d$, at 40\,pc; D the 0--100\,pc slice; D2 the 0--150\,pc mean. The same fit on mock skies with a known truth gives the value the data are compared with (not zero): Newton without companions (N), companions only (C), and companions plus a planted template (TP6 or BL, per footing). $\sigma_{\rm eff}$ = max(the data's fit $\sigma$, the scatter over the C skies).
+\begin{center}\small
+\begin{tabular}{lcccccc}
+\toprule
+statistic, form & data & N & C & TP6+C (can / alt) & BL+C (can / alt) & $\sigma_{\rm eff}$ \\
+\midrule
+wide L1 (headline) & $+0.016 \pm 0.014$ & $-0.003$ & $+0.042$ & $+0.072$ / $+0.079$ & $+0.147$ / $+0.154$ & 0.014 \\
+wide L2 & $-0.028 \pm 0.022$ & $-0.004$ & $+0.012$ & $+0.045$ / $+0.051$ & $+0.127$ / $+0.131$ & 0.022 \\
+wide D (0--100 pc) & $+0.015 \pm 0.024$ & $-0.001$ & $+0.034$ & $+0.075$ / $+0.081$ & $+0.146$ / $+0.164$ & 0.029 \\
+wide D2 (0--150 pc) & $+0.036 \pm 0.014$ & $-0.001$ & $+0.056$ & $+0.089$ / $+0.096$ & $+0.160$ / $+0.163$ & 0.014 \\
+close L1 & $+0.024 \pm 0.011$ & $+0.001$ & $+0.027$ & $+0.029$ / $+0.026$ & $+0.035$ / $+0.028$ & 0.011 \\
+rise L1 & $-0.019 \pm 0.019$ & $-0.005$ & $+0.010$ & $+0.038$ / $+0.048$ & $+0.110$ / $+0.126$ & 0.019 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Words} (wide L1 is the headline): TP6 NOT SEPARABLE (no power) (canonical) / NOT SEPARABLE (no power) (alt); BL BELOW IT (canonical) / BELOW IT (alt). Over all 12 statistic--form pairs: every TP6 word and every close-pool word is NOT SEPARABLE (no power); BL reads BELOW IT in 15 of the 16 wide and rise cases (the exception: rise D canonical, NOT SEPARABLE (no power)). \textbf{Power} (stated before the data): TP6 lies 2.20 / 2.66 $\sigma_{\rm eff}$ above companions only (canonical / alt; 2.12 / 2.56 with the data's own $\sigma$; D-TD1-01), below the frozen 3$\sigma$ line, so no word about TP6 was possible; BL lies 7.66 / 8.19 (7.36 / 7.87) above, and BL+C mock skies read AT the limit in 96\,\% / 100\,\% (false AT on C and N skies: 0\,\%). The close pool cannot see either template (separation below 0.8$\sigma$). \textbf{Information only, and only under this companion model:} the data's wide L1 limit lies $+1.3\sigma$ from N, $-1.8\sigma$ from C, $-3.7$ / $-4.3\sigma$ from TP6+C (canonical / alt; a reading against TP6 would have a high false-alarm rate at this separation, which is why the criteria withhold it) and $-8.9$ / $-9.3\sigma$ from BL+C (canonical / alt).
+
+\section{Two readings, at equal strength; what this note does not show}
+\begin{center}\small
+\begin{tabular}{L{3.0cm}L{7.0cm}L{7.0cm}}
+\toprule
+reading & in the analyses, for it & in the analyses, against it or open \\
+\midrule
+(a) Ordinary companions and measurement under Newtonian gravity make the excess and its trend &
+the model matches the wide level in every slice (mean residual $-0.004$); the data's zero-distance limit is below the companions-only limit ($-1.8\sigma$), leaving nothing at zero distance; no check removed the trend, but several distance-growing effects were not modelled (companions hidden in a component, chance pairs, a mass scale that changes with population); the companion fraction $\times$1.5 already gives 68\,\% of $D_{UV}$; at matched absolute magnitude, apparent faintness still carries excess (V $+0.0445 \pm 0.0136$, DR4FA1) &
+the model gives 44\,\% of $D_{UV}$ (3.1$\sigma$ short); its close-pair level climbs while the data's does not (mean residual $-0.035 \pm 0.005$); the data's close-to-wide rise grows with distance, the model's does not ($+0.032 \pm 0.007$); the two code paths' model $D_{UV}$ differ by about 0.02; matching apparent magnitude keeps 77\,\% of $D_{UV}$ \\
+(b) A distance-independent change of gravity sits under a distance-dependent contaminant &
+a boost that depends on acceleration acts in wide, not close, pairs at every distance, which is where the model falls short (the rise residual); the data's limit lies between N ($+1.3\sigma$) and C, where a TP6-size boost under fewer companions than modelled would also sit; the TP6 test has no power; at matched magnitude, low-$g_N$ pairs in V carry $+0.0475 \pm 0.0132$, the size a TP6 law gives ($+0.031$ canonical / $+0.038$ alt; DR4FA1) &
+such a boost makes $D_{UV}$ of only $+0.0003$ / $+0.0005$ (canonical / alt), so under (b) the whole trend is contamination and a common boost is at most about the nearest slice's level ($+0.015 \pm 0.024$); the bare law reads BELOW IT on both footings; DR4FA1's $g_N$ arm had power only 0.55 / 0.75 (canonical / alt), and wide-minus-narrow separation gives about the same number ($+0.0434$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Neither reading is chosen. \textbf{This note does not show:} which reading holds; any result about an outside paper (it grades none); anything about the registered slight boost (TP6: NOT SEPARABLE (no power)); that the companion model is right (it is PROVISIONAL, its population from memory and its detector from one field); that companions reproduce the close pairs (they do not); anything blind.
+
+\section{Prior work}
+Each statement is limited to what the look-up file records, as the authors state it, and grades nothing. Distance limits in use: within 130 pc of the sun~[1]; D $<$ 125 pc with a 125-170 pc comparison sample, chosen because contaminants grow with distance~[2]; within 130 pc~[6]; d $<$ 150 pc~[4]; within 250 pc, with a fitted close-binary fraction of 62.81\,\%~[5]; d $<$ 300 pc~[8]. Chae (2023)~[3]: within 80 and within 200\,pc, in their bin $x_0 = -10.3$, $\delta$ = 0.088 $\pm$ 0.034 and 0.109 $\pm$ 0.013, with calibrated multiplicity fractions 0.43 and 0.65; the paper calls the two consistent and ties the higher fraction to more hidden companions at larger distance. From the parts of pages read: Cookson et al.\ (2026)~[7] find that at d\_h $<$ 150 pc without an ipd filter their likelihood ratio turns from Newton to MOND, and recommend 150 pc with an ipd\_frac\_multi\_peak filter; Chae et al.\ (2026)~[4] give the share of pairs with $\tilde v > 1.4$ as 0.053 in its d $<$ 150 pc basic-cut sample, 0.075 in a comparable 150 pc literature sample, 0.108 in the full 300 pc literature sample; Shepherd et al.\ (2026)~[10] find RUWE detection of simulated triples 15 - 20\% better at the closer of 125 pc vs 300 pc. \textbf{What this note adds,} as far as that look-up shows: a profile in nine slices at fixed acceleration rather than two nested limits; a companion model with distance-dependent detection pushed through the statistic slice by slice, wide and close; a zero-distance limit calibrated on mock skies; all on DR4. The record's earlier public notes on these binaries (DR4FIRST1, doi:10.5281/zenodo.24808043; DR4XA1, doi:10.5281/zenodo.24798824) found that at the same $\theta$ the 250--500 pc sample has about twice the excess of the $<$250 pc sample in every bin.
+
+\section{Framework context, limits, lanes, reproduction}
+\textbf{Framework} (the record's own law, for context only). The record sets galaxies' acceleration scale from the dark-energy density, $a_0 = \kappa c \sqrt{G\rho}$, with $\kappa = 1/2$ and 5.41 FITTED, not derived; $a_0 = 9.36\times10^{-11}$ (canonical) and $1.13\times10^{-10}\,{\rm m\,s^{-2}}$ (alt), never pooled. TP6, the registered slight boost: the velocity factor 1 + (ginf - 1) yE / (yE + y), with $y = g_N/a_0$ and yE the Galaxy's external field in the same units, rising to $g_\infty = 1.0725$ (canonical) / $1.0900$ (alt) at low acceleration. BL, the bare law: the law without screening, applied to each mock orbit at its true 3-D separation (template H2 of analysis DR4SX1), per footing. \textbf{Limits.} POST HOC on samples examined many times; statistical errors only; the mock skies hold no companions or chance pairs except in DR4TD1's model; the references rest on one web look-up (40 entries, read through a summariser) and must be checked by a person before publication; the Gaia acknowledgement and data citation are not printed (no checked text is in the record's files).
+\begin{center}\small
+\begin{tabular}{L{1.5cm}L{6.0cm}L{8.6cm}}
+\toprule
+analysis & question & commits on the public branch: criteria / code / pre-data mock outputs / result \\
+\midrule
+DR4FA1 & faintness or acceleration; U against V & \texttt{81c2540025} / \texttt{82043990c4} / \texttt{e4174c6764} / \texttt{c28e1a411a} \\
+DR4FA2 & replication, checks, distance slices & \texttt{090121b558} / \texttt{59c302ac1d} / \texttt{9fc7636772} / \texttt{bd01ff5ac5} \\
+DR4TD1 & companion model, zero-distance limit & \texttt{5721c24af9} / \texttt{03593dd6a0} / \texttt{3fc45d3a44} / \texttt{37d44fadf7} \\
+DR4WBP1 & prior art (PROVISIONAL look-up) & \texttt{f0d7a2c8d1} \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\sloppy \textbf{Reproduction.} The analyses are in \texttt{closure\_2026\_12\_04/}; the kit is \texttt{WBD1\_wide\_binary\_distance\_note\_DRAFT/} there. \texttt{WBD1\_sources.py} reads every number from the analyses' files at the public commit \texttt{f0d7a2c8d1} (sha256 of each); \texttt{WBD1\_audit.py} re-reads, re-places and checks them. A Lean 4 certificate (28 theorems) checks the arithmetic stated here, nothing about the physics or code; its mutant fails on every theorem. $\kappa = 1/2$ and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.\par}
+
+{\footnotesize\sloppy
+\section*{References (one PROVISIONAL web look-up; titles not recorded; check each against its source)}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Hernandez, Cookson, Cortés, 2022, MNRAS, doi:10.1093/mnras/stab3038, arXiv:2107.14797. [read on the page]
+\item Hernandez, 2023, MNRAS 525, 1401, doi:10.1093/mnras/stad2306, arXiv:2304.07322. [read on the page]
+\item Chae, 2023, ApJ 952, 128, arXiv:2305.04613. [read on the page]
+\item Chae, Lee, Hernandez, Orlov, Lim, Turnshek, Lee, 2026, submitted to ApJ, arXiv:2601.21728. [read on the page; full text partly read]
+\item Banik, Pittordis, Sutherland, Famaey, Ibata, Mieske, Zhao, 2024, MNRAS 527, 4573, arXiv:2311.03436. [read on the page; full text partly read]
+\item Cookson, 2024, MNRAS, doi:10.1093/mnras/stae1820, arXiv:2408.13618. [read on the page]
+\item Cookson, Banik, El-Badry, Sutherland, Penoyre, Pittordis, Clarke, 2026, MNRAS 547, stag342, arXiv:2602.24035. [read on the page; full text partly read]
+\item Pittordis, Sutherland, Shepherd, 2025, OJAp 8, 109, doi:10.33232/001c.142887, arXiv:2504.07569. [read on the page; full text partly read]
+\item Belokurov, Penoyre, Oh et al., 2020, MNRAS, doi:10.1093/mnras/staa1522, arXiv:2003.05467. [read on the page]
+\item Shepherd, Sutherland, Pittordis, 2026, arXiv:2612.01848. [partly read: fields seen only]
+\item El-Badry, 2024, arXiv:2403.12146. [partly read: fields seen only]
+\end{enumerate}
+}
+\end{document}
