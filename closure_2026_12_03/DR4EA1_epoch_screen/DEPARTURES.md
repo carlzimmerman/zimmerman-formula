@@ -317,3 +317,14 @@ pass marks and words are unchanged. Each restart is listed here when phase A end
    first).
 6. **When it runs:** phase A once after the driver's S7 commit; phase B once after S5B's commit; outputs
    `ea1_d1_phase{A,B}.json` / `.out` beside this file.
+
+## D-EA1-L09 (lead, 2026-12-04 about 18:50 UTC): the watchdog gave up on batch A1 176; the fetch waits for the owner
+
+The watchdog (D-EA1-L07) restarted the fetch once (stop 16:57 UTC, restart 17:28 UTC) after batch A1 176 was reset for
+4,200 s. Batch 176 was then reset again for 4,200 s (stop 18:39 / 18:42 UTC), so by the owner decision of 2026-12-04 the
+watchdog gave up (18:43 UTC) and the fetch stays stopped. Batch 176 has been reset 14 times from 15:44 to 18:19 UTC and never
+delivered; 12 of the 14 resets came with no other request of this fetch in flight, while batches 170, 177, 178 and 179 were
+delivered in the same hours. Batch 131 needed 11 attempts on 2026-12-04, so a run of refusals alone is not proof, but 14 in a
+row while its neighbours get through points to something in this batch's request. Delivered so far: K0 20 and A1 4,450 of
+14,832 (1,100 stars in the 8 hours since 10:40 UTC). Splitting or skipping the batch needs the owner's word (decision
+2026-12-04 item 2); nothing was changed.
