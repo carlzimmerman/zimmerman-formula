@@ -1,0 +1,151 @@
+DR4RS1: what the chance rung R < 0.0001 selects. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing. POST HOC, information only.
+  no footing enters (Newtonian vtilde against Newton skies): no number here depends on the footing.
+
+G0: reproduction of DR4RC1 Q4 at R < 0.0001
+  U: kept wide n 4488 (Q4 4488), rise +0.0085 +- 0.0137 (Q4 +0.009) -> PASS
+  V: kept wide n 9228 (Q4 9228), rise +0.0301 +- 0.0121 (Q4 +0.030) -> PASS
+
+FX / CV: features against stage F's Xc; velocity conversion
+  U: wide pairs 8409, found in stage F 8409; per-column agreement (|diff| < 1e-5) 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000 -> PASS; sample R equal to stage F's R (rel 1e-6) 1.0000
+  U: CV median |dmu_stageA / dmu_from_vtilde - 1| = 0.0000 (median ratio 1.0000) -> PASS
+  V: wide pairs 15360, found in stage F 15360; per-column agreement (|diff| < 1e-5) 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000 -> PASS; sample R equal to stage F's R (rel 1e-6) 1.0000
+  V: CV median |dmu_stageA / dmu_from_vtilde - 1| = 0.0000 (median ratio 1.0000) -> PASS
+
+EG: kNN emulator of log10 R (k = 10, inverse-distance weights) on each sample's stage F candidates
+  U: rung agreement 0.9584, Spearman 0.987 -> PASS; removed real 3921, emulated 3855
+  V: rung agreement 0.9538, Spearman 0.984 -> PASS; removed real 6132, emulated 5917
+  U: mock R emulated for 64 skies x 8409 wide pairs (_external_data/dr4rs1_work/rs1_Rmock_U.npy); mean emulated removed fraction per sky 0.4653 (data emulated 0.4584, data real 0.4663)
+  V: mock R emulated for 64 skies x 15360 wide pairs (_external_data/dr4rs1_work/rs1_Rmock_V.npy); mean emulated removed fraction per sky 0.3943 (data emulated 0.3852, data real 0.3992)
+
+1. Descriptive (no Delta): quantiles 10/25/50/75/90 % of removed (R >= 1e-4 or NaN) and kept wide pairs
+  U: removed 3921, kept 4488
+    s_kAU     removed         3     4.505     7.138     12.01     18.31 | kept     2.162     2.455     3.138     4.411     6.651 | matched SMD +0.009
+    theta     removed     19.52     28.45     47.68     79.21     120.6 | kept     11.03     13.67     18.94     29.24     46.82 | matched SMD +0.168
+    dist      removed     87.15     126.3     171.7     211.9     233.5 | kept     103.9     138.4       183     218.1     237.1 | matched SMD -0.384
+    abs_b     removed     18.93     24.49     34.21     47.59     61.36 | kept     22.62     31.05     44.34     59.02     70.46 | matched SMD -0.625
+    sigma18   removed     382.9     481.6     645.2       840      1065 | kept       346     399.7     504.5     697.4     894.5 | matched SMD +0.663
+    vperp1    removed     9.408     15.93     25.07     35.65     49.09 | kept     15.52     26.64     42.77     61.55     82.86 | matched SMD -1.132
+    G_faint   removed     12.35     14.18     15.61     16.44      16.8 | kept     12.54     14.22     15.59     16.38     16.78 | matched SMD -0.047
+    sig_dplx  removed   0.01149   0.01537   0.02602   0.03885   0.04943 | kept   0.01142    0.0156   0.02621   0.03857   0.04907 | matched SMD +0.013
+    dplx_rel  removed    0.1752    0.4277    0.8611     1.388     1.926 | kept    0.1023    0.2799     0.622     1.089     1.568 | matched SMD +0.566
+    verf      removed        -2        -2        -2        -2        -2 | kept        -2        -2        -2        -2        -2 | matched SMD +0.082
+    log10R    removed     -3.89    -3.716    -3.396    -2.929    -2.507 | kept    -6.341    -5.319    -4.722     -4.35    -4.137 | matched SMD +1.231
+    removed fraction per wide bin: 0.161 0.333 0.620 0.760 0.840 0.895 0.923
+    within-sub-bin Spearman (rows/cols theta, dist, abs_b, sigma18, vperp1, G_faint, sig_dplx, dplx_rel, verf):
+      theta     +1.00 -0.97 +0.04 -0.04 -0.00 -0.12 -0.10 +0.04 -0.04
+      dist      -0.97 +1.00 -0.04 +0.04 -0.00 +0.13 +0.10 -0.04 +0.04
+      abs_b     +0.04 -0.04 +1.00 -0.93 +0.12 +0.02 +0.06 +0.01 +0.03
+      sigma18   -0.04 +0.04 -0.93 +1.00 -0.11 -0.03 -0.07 -0.02 -0.03
+      vperp1    -0.00 -0.00 +0.12 -0.11 +1.00 +0.05 +0.06 +0.02 +0.01
+      G_faint   -0.12 +0.13 +0.02 -0.03 +0.05 +1.00 +0.92 -0.00 +0.04
+      sig_dplx  -0.10 +0.10 +0.06 -0.07 +0.06 +0.92 +1.00 +0.00 +0.06
+      dplx_rel  +0.04 -0.04 +0.01 -0.02 +0.02 -0.00 +0.00 +1.00 -0.00
+      verf      -0.04 +0.04 +0.03 -0.03 +0.01 +0.04 +0.06 -0.00 +1.00
+  V: removed 6132, kept 9228
+    s_kAU     removed     3.196     4.871     8.394     14.18     20.85 | kept     2.195     2.547     3.437       5.2     7.893 | matched SMD +0.006
+    theta     removed     8.722     13.21     23.69      39.5     58.54 | kept     5.667     7.056     9.562     14.44     21.88 | matched SMD +0.042
+    dist      removed     271.3     303.8     362.6     424.4     466.2 | kept     276.3       312       371     432.9     472.2 | matched SMD -0.161
+    abs_b     removed     17.62     21.08     28.35     40.09     53.91 | kept     21.71     29.32     41.17     55.11     67.79 | matched SMD -0.887
+    sigma18   removed     427.2     563.7     761.7     953.1      1140 | kept     359.1     422.1     539.5     728.3     910.8 | matched SMD +0.984
+    vperp1    removed     9.463     15.79     25.03     37.06     50.77 | kept     17.12     27.89     43.22     62.62     84.28 | matched SMD -1.050
+    G_faint   removed     12.92     14.17     15.48     16.36     16.78 | kept     13.02     14.24     15.49     16.36     16.77 | matched SMD -0.001
+    sig_dplx  removed   0.01087   0.01463   0.02394    0.0362    0.0468 | kept   0.01132   0.01521   0.02459    0.0368   0.04782 | matched SMD -0.005
+    dplx_rel  removed    0.1335    0.3563     0.759     1.235     1.767 | kept    0.1092    0.2774    0.5604    0.9505     1.385 | matched SMD +0.521
+    verf      removed        -2        -2        -2        -2        -2 | kept        -2        -2        -2        -2        -2 | matched SMD +0.210
+    log10R    removed    -3.915    -3.772    -3.507    -3.142    -2.755 | kept    -5.916    -5.063    -4.592    -4.282    -4.116 | matched SMD +1.147
+    removed fraction per wide bin: 0.118 0.264 0.416 0.604 0.773 0.875 0.922
+    within-sub-bin Spearman (rows/cols theta, dist, abs_b, sigma18, vperp1, G_faint, sig_dplx, dplx_rel, verf):
+      theta     +1.00 -0.96 +0.06 -0.06 -0.03 +0.06 +0.08 +0.09 -0.06
+      dist      -0.96 +1.00 -0.06 +0.06 +0.03 -0.07 -0.09 -0.10 +0.06
+      abs_b     +0.06 -0.06 +1.00 -0.92 +0.16 +0.01 +0.05 -0.01 +0.01
+      sigma18   -0.06 +0.06 -0.92 +1.00 -0.13 -0.01 -0.05 +0.01 -0.01
+      vperp1    -0.03 +0.03 +0.16 -0.13 +1.00 +0.04 +0.05 +0.00 +0.00
+      G_faint   +0.06 -0.07 +0.01 -0.01 +0.04 +1.00 +0.93 -0.13 +0.11
+      sig_dplx  +0.08 -0.09 +0.05 -0.05 +0.05 +0.93 +1.00 -0.14 +0.13
+      dplx_rel  +0.09 -0.10 -0.01 +0.01 +0.00 -0.13 -0.14 +1.00 -0.03
+      verf      -0.06 +0.06 +0.01 -0.01 +0.00 +0.11 +0.13 -0.03 +1.00
+
+  rung attribution (emulator): fraction of removed pairs kept when one R feature is set to the kept median of its sub-bin
+    U: emulator calls 0.947 of the removed pairs removed; flipped to kept by feature: log10 theta 0.168, 4/plx1 0.063, 4 sigma_dplx 0.044, 4 log10 Sigma18 0.260, vperp1/50 0.609, |dplx|/sigma_dplx 0.171, 2 erf(z) 0.002
+    V: emulator calls 0.925 of the removed pairs removed; flipped to kept by feature: log10 theta 0.093, 4/plx1 0.086, 4 sigma_dplx 0.047, 4 log10 Sigma18 0.442, vperp1/50 0.583, |dplx|/sigma_dplx 0.199, 2 erf(z) 0.013
+
+2. Separation-matched removed - kept Delta (14 sub-bins, common inverse-variance weights)
+  U: D = +0.0073 +- 0.0188 (z +0.39; 14 cells); raw own-weight W removed +0.0576 +- 0.0130, kept +0.0464 +- 0.0118, raw diff +0.0111 +- 0.0176
+     per sub-bin Delta removed: -0.000 +0.041 +0.002 +0.111 +0.166 +0.003 +0.014 +0.045 +0.085 +0.149 -0.002 -0.015 +0.115 +0.134
+     per sub-bin Delta kept:    +0.035 +0.046 +0.031 +0.003 +0.053 +0.112 +0.191 +0.123 +0.008 +0.096 +0.187 -0.018 +0.128 +0.146
+     n removed / kept:          164/1113 228/935 340/954 452/631 328/272 389/167 372/146 341/79 344/77 307/47 190/23 167/19 168/19 131/6
+  V: D = +0.0300 +- 0.0163 (z +1.84; 14 cells); raw own-weight W removed +0.1307 +- 0.0112, kept +0.0894 +- 0.0090, raw diff +0.0413 +- 0.0144
+     per sub-bin Delta removed: +0.140 +0.097 +0.043 +0.151 +0.174 +0.126 +0.122 +0.207 +0.112 +0.215 +0.171 +0.135 +0.158 +0.052
+     per sub-bin Delta kept:    +0.091 +0.087 +0.087 +0.080 +0.114 +0.103 +0.054 +0.123 +0.071 +0.217 +0.070 -0.006 +0.149 -0.160
+     n removed / kept:          201/1954 287/1691 529/1756 583/1351 418/701 475/554 564/435 557/299 623/218 498/111 375/60 312/38 383/35 327/25
+
+3. Feature table at matched separation: Delta(high half) - Delta(low half), z; thirds top - bottom (information); mock-only high - low (mean of 64 skies, SD/8); representation
+  U theta     [FULL   ] half -0.0116 +- 0.0178 (z -0.65) | thirds -0.0452 +- 0.0214 (z -2.11) | mock hi-lo +0.0015 +- 0.0019 | data r_b hi-lo -0.0101
+  U dist      [FULL   ] half +0.0168 +- 0.0176 (z +0.95) | thirds +0.0462 +- 0.0208 (z +2.22) | mock hi-lo -0.0033 +- 0.0019 | data r_b hi-lo +0.0135
+  U abs_b     [FULL   ] half +0.0271 +- 0.0171 (z +1.58) | thirds +0.0375 +- 0.0221 (z +1.70) | mock hi-lo +0.0025 +- 0.0018 | data r_b hi-lo +0.0296
+  U sigma18   [FULL   ] half -0.0459 +- 0.0173 (z -2.65) | thirds -0.0380 +- 0.0223 (z -1.71) | mock hi-lo -0.0012 +- 0.0017 | data r_b hi-lo -0.0471
+  U vperp1    [PARTIAL] half +0.0023 +- 0.0179 (z +0.13) | thirds +0.0281 +- 0.0217 (z +1.29) | mock hi-lo +0.0046 +- 0.0016 | data r_b hi-lo +0.0069
+  U G_faint   [FULL   ] half +0.0544 +- 0.0172 (z +3.16) | thirds +0.0698 +- 0.0211 (z +3.31) | mock hi-lo +0.0054 +- 0.0018 | data r_b hi-lo +0.0598
+  U sig_dplx  [FULL   ] half +0.0543 +- 0.0182 (z +2.98) | thirds +0.0885 +- 0.0205 (z +4.32) | mock hi-lo +0.0041 +- 0.0018 | data r_b hi-lo +0.0584
+  U dplx_rel  [PARTIAL] half -0.0231 +- 0.0173 (z -1.33) | thirds -0.0154 +- 0.0220 (z -0.70) | mock hi-lo -0.0009 +- 0.0017 | data r_b hi-lo -0.0239
+  U verf      [NOT    ] half +0.0064 +- 0.0174 (z +0.37) | thirds +0.0123 +- 0.0210 (z +0.59) | mock hi-lo -0.0025 +- 0.0016 | data r_b hi-lo +0.0039
+  V theta     [FULL   ] half -0.0136 +- 0.0137 (z -0.99) | thirds -0.0083 +- 0.0171 (z -0.49) | mock hi-lo -0.0018 +- 0.0014 | data r_b hi-lo -0.0154
+  V dist      [FULL   ] half +0.0075 +- 0.0137 (z +0.55) | thirds +0.0161 +- 0.0173 (z +0.93) | mock hi-lo +0.0022 +- 0.0013 | data r_b hi-lo +0.0097
+  V abs_b     [FULL   ] half +0.0096 +- 0.0139 (z +0.69) | thirds +0.0080 +- 0.0174 (z +0.46) | mock hi-lo +0.0013 +- 0.0014 | data r_b hi-lo +0.0109
+  V sigma18   [FULL   ] half -0.0092 +- 0.0143 (z -0.64) | thirds -0.0148 +- 0.0177 (z -0.83) | mock hi-lo -0.0011 +- 0.0015 | data r_b hi-lo -0.0103
+  V vperp1    [PARTIAL] half -0.0004 +- 0.0136 (z -0.03) | thirds -0.0119 +- 0.0171 (z -0.70) | mock hi-lo +0.0010 +- 0.0013 | data r_b hi-lo +0.0006
+  V G_faint   [FULL   ] half +0.0836 +- 0.0134 (z +6.23) | thirds +0.1022 +- 0.0171 (z +5.98) | mock hi-lo +0.0154 +- 0.0012 | data r_b hi-lo +0.0991
+  V sig_dplx  [FULL   ] half +0.0780 +- 0.0139 (z +5.60) | thirds +0.1111 +- 0.0166 (z +6.70) | mock hi-lo +0.0165 +- 0.0014 | data r_b hi-lo +0.0945
+  V dplx_rel  [PARTIAL] half +0.0111 +- 0.0137 (z +0.81) | thirds +0.0235 +- 0.0167 (z +1.41) | mock hi-lo -0.0045 +- 0.0014 | data r_b hi-lo +0.0066
+  V verf      [NOT    ] half +0.0989 +- 0.0143 (z +6.91) | thirds +0.1498 +- 0.0173 (z +8.65) | mock hi-lo +0.0008 +- 0.0012 | data r_b hi-lo +0.0997
+
+   Mediation: D|k (14 sub-bins x terciles of feature k), D|rand (mean of 5 random terciles), rho_k = D|k / D|rand
+  U: D|rand -0.0183 (mean sig 0.0199; draws -0.0206 -0.0208 -0.0219 -0.0116 -0.0166); headline D +0.0073
+    theta     D|k -0.0234 +- 0.0193 (z -1.21, 38 cells), rho +1.28
+    dist      D|k -0.0208 +- 0.0192 (z -1.08, 38 cells), rho +1.14
+    abs_b     D|k -0.0013 +- 0.0210 (z -0.06, 35 cells), rho +0.07
+    sigma18   D|k -0.0017 +- 0.0221 (z -0.08, 34 cells), rho +0.10
+    vperp1    D|k -0.0036 +- 0.0221 (z -0.16, 29 cells), rho +0.19
+    G_faint   D|k -0.0177 +- 0.0196 (z -0.90, 36 cells), rho +0.97
+    sig_dplx  D|k -0.0042 +- 0.0196 (z -0.21, 37 cells), rho +0.23
+    dplx_rel  D|k -0.0132 +- 0.0207 (z -0.64, 36 cells), rho +0.72
+    verf      D|k -0.0166 +- 0.0198 (z -0.84, 38 cells), rho +0.91
+  V: D|rand +0.0321 (mean sig 0.0158; draws +0.0254 +0.0310 +0.0363 +0.0335 +0.0340); headline D +0.0300
+    theta     D|k +0.0256 +- 0.0162 (z +1.58, 42 cells), rho +0.80
+    dist      D|k +0.0254 +- 0.0160 (z +1.59, 42 cells), rho +0.79
+    abs_b     D|k +0.0442 +- 0.0172 (z +2.57, 40 cells), rho +1.38
+    sigma18   D|k +0.0636 +- 0.0179 (z +3.56, 41 cells), rho +1.98
+    vperp1    D|k +0.0503 +- 0.0190 (z +2.65, 33 cells), rho +1.57
+    G_faint   D|k +0.0345 +- 0.0164 (z +2.10, 41 cells), rho +1.08
+    sig_dplx  D|k +0.0429 +- 0.0161 (z +2.66, 42 cells), rho +1.34
+    dplx_rel  D|k +0.0287 +- 0.0160 (z +1.80, 42 cells), rho +0.90
+    verf      D|k +0.0252 +- 0.0161 (z +1.56, 42 cells), rho +0.79
+
+4. Velocity channel: D_emu (data by emulated R, mocks by the real pair's label), D_va (each mock sky by its own emulated R), D_va1 (data by real R, mocks by own emulated R)
+  U: D_emu +0.0114 +- 0.0196 (z +0.58); D_va +0.0027 +- 0.0203 (z +0.13); D_va1 +0.0013 +- 0.0196 (z +0.06); EG PASS
+  V: D_emu +0.0132 +- 0.0172 (z +0.77); D_va +0.0110 +- 0.0167 (z +0.66); D_va1 +0.0322 +- 0.0164 (z +1.97); EG PASS
+
+5. Twins
+  U sky 0: TN z -1.05 | TP z sigma18 +6.46 top sigma18 others [] -> True | TS D z -0.94 raw +0.0224 +- 0.0162 max|z_f| 1.00 -> True | TV z_va -1.16 naive -0.0195 (z -0.98)
+  U sky 1: TN z -0.32 | TP z sigma18 +7.26 top sigma18 others [] -> True | TS D z -1.37 raw +0.0488 +- 0.0142 max|z_f| 0.95 -> True | TV z_va -1.30 naive -0.0259 (z -1.36)
+  U sky 2: TN z -1.20 | TP z sigma18 +7.14 top sigma18 others [] -> True | TS D z +0.48 raw +0.0388 +- 0.0146 max|z_f| 2.65 -> True | TV z_va +0.56 naive +0.0075 (z +0.43)
+  U sky 3: TN z -1.43 | TP z sigma18 +7.11 top sigma18 others [] -> True | TS D z -0.94 raw +0.0287 +- 0.0161 max|z_f| 1.04 -> True | TV z_va -0.60 naive -0.0137 (z -0.71)
+  U sky 4: TN z +0.76 | TP z sigma18 +8.15 top sigma18 others [] -> True | TS D z +2.31 raw +0.0521 +- 0.0151 max|z_f| 1.27 -> False | TV z_va +2.82 naive +0.0428 (z +2.77)
+  U sky 5: TN z +2.22 | TP z sigma18 +8.45 top sigma18 others [] -> True | TS D z +0.21 raw +0.0452 +- 0.0161 max|z_f| 2.24 -> True | TV z_va +0.23 naive +0.0053 (z +0.30)
+  U sky 6: TN z -1.65 | TP z sigma18 +6.44 top sigma18 others [] -> True | TS D z -0.20 raw +0.0332 +- 0.0155 max|z_f| 1.71 -> True | TV z_va -0.35 naive -0.0067 (z -0.39)
+  U sky 7: TN z +1.03 | TP z sigma18 +9.56 top sigma18 others [] -> True | TS D z -0.28 raw +0.0544 +- 0.0158 max|z_f| 2.12 -> True | TV z_va +0.09 naive -0.0012 (z -0.06)
+  U sky 8: TN z -1.51 | TP z sigma18 +6.34 top sigma18 others [] -> True | TS D z -0.02 raw +0.0452 +- 0.0160 max|z_f| 2.71 -> True | TV z_va -0.29 naive -0.0028 (z -0.16)
+  U sky 9: TN z +0.64 | TP z sigma18 +6.59 top sigma18 others [] -> True | TS D z -0.45 raw +0.0187 +- 0.0164 max|z_f| 1.22 -> True | TV z_va -0.59 naive -0.0117 (z -0.62)
+  V sky 0: TN z -1.40 | TP z sigma18 +11.41 top sigma18 others [] -> True | TS D z +0.63 raw +0.0428 +- 0.0122 max|z_f| 1.62 -> True | TV z_va +0.48 naive +0.0073 (z +0.55)
+  V sky 1: TN z +0.59 | TP z sigma18 +10.93 top sigma18 others [] -> True | TS D z +1.10 raw +0.0598 +- 0.0123 max|z_f| 1.04 -> True | TV z_va +1.00 naive +0.0132 (z +0.94)
+  V sky 2: TN z +0.09 | TP z sigma18 +10.41 top sigma18 others [] -> True | TS D z +0.38 raw +0.0557 +- 0.0134 max|z_f| 0.93 -> True | TV z_va +0.37 naive +0.0058 (z +0.39)
+  V sky 3: TN z -1.06 | TP z sigma18 +9.99 top sigma18 others [] -> True | TS D z +1.67 raw +0.0813 +- 0.0129 max|z_f| 1.34 -> True | TV z_va +1.77 naive +0.0263 (z +1.79)
+  V sky 4: TN z -1.11 | TP z sigma18 +10.47 top sigma18 others [] -> True | TS D z -0.80 raw +0.0239 +- 0.0118 max|z_f| 1.06 -> True | TV z_va -1.18 naive -0.0159 (z -1.23)
+  V sky 5: TN z -0.68 | TP z sigma18 +11.09 top sigma18 others [] -> True | TS D z -1.63 raw +0.0509 +- 0.0122 max|z_f| 1.02 -> True | TV z_va -2.07 naive -0.0278 (z -2.04)
+  V sky 6: TN z -1.70 | TP z sigma18 +7.92 top sigma18 others ['theta'] -> False | TS D z -0.36 raw +0.0334 +- 0.0122 max|z_f| 2.41 -> True | TV z_va -0.23 naive -0.0012 (z -0.10)
+  V sky 7: TN z +1.68 | TP z sigma18 +9.51 top sigma18 others [] -> True | TS D z +0.09 raw +0.0269 +- 0.0124 max|z_f| 2.34 -> True | TV z_va +0.05 naive +0.0023 (z +0.17)
+  V sky 8: TN z -0.54 | TP z sigma18 +10.43 top sigma18 others [] -> True | TS D z -0.48 raw +0.0454 +- 0.0121 max|z_f| 1.46 -> True | TV z_va -0.05 naive -0.0007 (z -0.05)
+  V sky 9: TN z -0.74 | TP z sigma18 +7.52 top sigma18 others [] -> True | TS D z -1.17 raw +0.0325 +- 0.0116 max|z_f| 3.18 -> False | TV z_va -1.32 naive -0.0170 (z -1.29)
+  U: TN 9/10, TP 10/10, TS 9/10, TV 9/10 -> TN PASS, TP PASS, TS PASS, TV PASS
+  V: TN 10/10, TP 9/10, TS 9/10, TV 9/10 -> TN PASS, TP PASS, TS PASS, TV PASS
+wall 28 s. Words are formed by rs1_words.py after the second path (rs1_check.py). kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing. POST HOC, information only.
