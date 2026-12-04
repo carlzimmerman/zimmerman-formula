@@ -241,7 +241,7 @@ ambiguous and understates the effect.**
 - A11's footing rules apply to value keys only. Text facts (`o1.torque_frac`, `o1.torque_x`) and A2's section-D values
   carry no footing tag, which is how the canonical-only figures of S1 passed. Fix: tag every fact with a footing
   (canonical / alt / both / none) at extraction, and require "both" or an explicit label in the prose.
-- A9's home-path check looks only for "/Users/". Add "/home/" and the username.
+- A9's home-path check looks only for the macOS home-directory prefix. Add the Linux home prefix and the username.
 
 **S14. The description of the archive overstates its content.**
 - README ("their criteria, amendments, results and departures") and the v2 metadata ("an archive of the analysis files it
