@@ -1,0 +1,62 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Checking a Public Hidden-Triple Veto on the Gaia DR4 Wide Binaries\\[4pt] \large The Multiple-Star Tables and RUWE Barely Move $\hat\gamma$; the IPD Cut Moves It About Halfway to Newton}
+\author{Carl P.\ Zimmerman\\ \small Briar Creek Tech}
+\date{3 December 2026 \quad (note TWV1)}
+\begin{document}
+\maketitle
+\noindent\textbf{AI-assisted research programme; not peer reviewed. Information only, POST HOC: the criteria, words and twins were frozen in a commit before each count or fit, but after the Gaia DR4 data and the public claim had been seen. The registered DR4 result is unchanged and no theory verdict is drawn. $\kappa = 1/2$ is FITTED; the canonical and alt footings are never pooled; rule 6 stays ADOPTED; this note adopts nothing.}
+
+\section*{On this page}
+\begin{enumerate}
+\item \textbf{The claim.} A public analysis reported that a DR4 hidden-triple veto (seven non-single-star tables) plus quality cuts (third-body multiplicity, isolation, RUWE $<1.15$, radial velocities, CMD, and an IPD cut at 0.15, read by its author as \texttt{ipd\_gof\_harmonic\_amplitude}) take the wide-binary velocity ratio from about 1.15 to $0.99 \pm 0.04$ on 3,988 pairs.
+\item \textbf{The tables and RUWE barely move it.} On our registered 7,416 pairs ($\hat\gamma = 1.1375$ / $1.1575$, canonical / alt, statistical error only), the union of all 19 DR4 multiple-star tables we hold removes 222 pairs (3.0\,\%); RUWE $<1.15$ removes 223. Neither moves $\hat\gamma$ by more than 0.41\,$\sigma_\mathrm{fit}$.
+\item \textbf{The IPD cut does the work.} \texttt{ipd\_gof\_harmonic\_amplitude} $<0.15$ on both stars removes 3,126 pairs (42\,\%) and gives $1.0775 \pm 0.0575$ / $1.1025 \pm 0.0562$ (shifts $-1.26$ / $-1.13$\,$\sigma_\mathrm{fit}$, inside the frozen 2-sigma line: word ``No contamination signal from this veto''). His stack as far as we can copy it: $1.0850 \pm 0.0600$ / $1.1150 \pm 0.0575$.
+\item \textbf{The drop is the selection, not the smaller sample.} The pairs the cut removes read 1.2125 / 1.2325; the kept pairs sit below every random subset of the same size (1.11--1.27 / 1.14--1.27).
+\item \textbf{The public 0.99 is not reached} with the cuts we can copy: the IPD-cut sample still sits 1--2\,$\sigma_\mathrm{fit}$ above Newton.
+\end{enumerate}
+
+\section{Data and method}
+The base sample is the registered Gaia DR4 wide-binary catalogue of the pre-registered test (results: \url{https://doi.org/10.5281/zenodo.24763220}): 7,416 pairs within 250\,pc, RUWE $<1.4$, already vetoed against the DR4 non-single-star tables of the registered pipeline. Each row below is a labelled variant on that catalogue, fitted with the frozen pipeline through the same child-fit path as the registered vetoes; the shift is $(\hat\gamma_\mathrm{variant} - \hat\gamma_\mathrm{registered})/\sigma_\mathrm{fit}$ and the frozen words are ``Consistent with contamination'' (shift $\le -2$), ``Veto raises $\hat\gamma$'' ($\ge +2$) and ``No contamination signal from this veto'' otherwise. Rows with fewer than 1,000 pairs are NOT EVALUABLE. The two footings, $a_0 = 9.36\times10^{-11}$ (canonical) and $1.13\times10^{-10}$\,m\,s$^{-2}$ (alt), are never pooled. Errors are statistical only.
+
+The IPD amplitudes for all 14,832 component stars were fetched from the ARI Heidelberg Gaia mirror after the ESA archive refused the query (HTTP 429); the file's sha256 was committed before any count. Departures D1--D5 (output folder, fit gate, mirror switch, resumable fetch, a FITS reader fix) are listed in the archive; none changed a cut or a word.
+
+\section{Results}
+\begin{center}\small
+\begin{tabular}{llrll}
+\toprule
+row & cut & kept & canonical (shift) & alt (shift) \\
+\midrule
+ref & registered primary & 7,416 & $1.1375 \pm 0.0475$ & $1.1575 \pm 0.0487$ \\
+V1 & union of 19 DR4 tables & 7,194 & $1.1375 \pm 0.0475$ ($-0.00$) & $1.1525 \pm 0.0437$ ($-0.10$) \\
+R1 & RUWE $<1.15$, both stars & 7,193 & $1.1300 \pm 0.0475$ ($-0.16$) & $1.1375 \pm 0.0450$ ($-0.41$) \\
+R2 & R1 + V1 & 6,984 & $1.1375 \pm 0.0475$ ($-0.00$) & $1.1450 \pm 0.0450$ ($-0.26$) \\
+I2 & IPD amp.\ $<0.15$, both stars & 4,290 & $1.0775 \pm 0.0575$ ($-1.26$) & $1.1025 \pm 0.0562$ ($-1.13$) \\
+I3 & I2 + RUWE $<1.15$ & 4,258 & $1.0825 \pm 0.0575$ ($-1.16$) & $1.1000 \pm 0.0575$ ($-1.18$) \\
+I4 & I3 + V1 (his stack, as copyable) & 4,136 & $1.0850 \pm 0.0600$ ($-1.11$) & $1.1150 \pm 0.0575$ ($-0.87$) \\
+I5 & pairs I2 removes, alone & 3,126 & $1.2125 \pm 0.0762$ & $1.2325 \pm 0.0775$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Every fitted row with at least 1,000 pairs carries the word ``No contamination signal from this veto'' on both footings. Random subsets (5 draws each): 1,554 pairs (the kept count of the public analysis's first post, after its 7-table veto) 1.05--1.29 / 1.04--1.29; 7,193 pairs 1.12--1.15 / 1.13--1.16; 4,136 pairs 1.11--1.27 / 1.14--1.27. The other IPD reading, \texttt{ipd\_frac\_multi\_peak} $\ge 15$\,\%, removes 0 pairs: the registered catalogue already requires $\le 2$\,\%.
+
+\section{What this means}
+\begin{itemize}
+\item The public analysis's author reports that the seven tables cut 11.4\,\% of that sample. On our catalogue, already vetoed by the registered pipeline, all 19 tables together remove 3.0\,\%. The large drop in the public result therefore comes from the quality cuts or the base selection, not from the tables.
+\item Of the cuts we can copy, the IPD harmonic-amplitude cut is the only one that matters. A high amplitude flags a source whose image is not a clean single point, often a close companion or a blend; it also depends on brightness and scan pattern, which this check cannot separate.
+\item With that cut $\hat\gamma$ falls by about 0.06 on both footings (1.1--1.3\,$\sigma_\mathrm{fit}$, inside the frozen 2-sigma line), and the removed pairs read about 1.21. This agrees with the other post hoc DR4 checks that the raw excess carries an astrometric or companion component (\url{https://doi.org/10.5281/zenodo.24798824}). It does not decide whether anything gravitational remains.
+\item Not included: \texttt{gbms\_multiples}, \texttt{vari\_eclipsing\_binary}, isolation, and the radial-velocity and CMD cuts of the public analysis. At about 1,500--4,000 pairs our pipeline's $\sigma_\mathrm{fit}$ is 0.06--0.12, so a quoted $\pm0.04$ comes from a different estimator; the two errors are not comparable without that method.
+\end{itemize}
+
+\section*{Files}
+This record holds this note and an archive of the lane: frozen criteria, amendments A1 and A2, departures, the result file, every script, every committed result and log, and the fetched IPD column (sha256 checked). A Lean~4 certificate (\texttt{TWV1.lean}, 22 theorems) checks the arithmetic of every comparison stated here; its every-theorem-negated mutant does not compile.
+
+\medskip\noindent Information only, POST HOC. The registered DR4 result is unchanged. $\kappa = 1/2$ and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. This note adopts nothing.
+\end{document}
