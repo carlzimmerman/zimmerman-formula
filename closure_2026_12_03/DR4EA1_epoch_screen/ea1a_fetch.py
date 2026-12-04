@@ -18,6 +18,13 @@ all), then STOP. An early connection reset with no byte (the service refusing a 
 per batch with back-off, then STOP. STOP also when the transfer ledger (DataLink + bulk) would pass 60 GB, when free disk
 falls below 150 GB, or when the file STOP_REQUEST exists in the data directory. Resumable: manifest.jsonl.
 
+SPLIT (owner decision 2026-12-04 "Split batch 176", DEPARTURES D-EA1-L10): the batches listed in SPLIT only (phase A's A1
+176) are requested in groups of 5 ids; a group still refused after the full refusal back-off is requested one star at a
+time; a star refused on its own is recorded as without epoch data (`missing`, `refused_alone`) and not re-requested (no
+queue R retry). A group or star counts as refused on its own only if another request of ours was delivered during its
+back-off; otherwise the usual refusal STOP. Every other rule above applies to each split request unchanged. Split records
+carry `split` (the request's size); their (queue, batch) does not mark the batch done, the ids they cover do.
+
     nohup caffeinate -i nice -n 10 python3 -B ea1a_fetch.py run [--batch 25] [--conn 2] &
     python3 -B ea1a_fetch.py status
 """
@@ -43,6 +50,9 @@ MAX_IDS = 50
 WAIT_429 = (60, 180, 420, 900)
 WAIT_ERR = (30, 120, 300, 600)
 WAIT_REFUSED = (60, 120, 240, 480, 900, 1200, 1200)      # about 70 minutes in all, then STOP
+SPLIT = {("A1", 176): "OWNER_DECISION_2026-12-04_DR4EA1_SPLIT_BATCH_176.md"}    # D-EA1-L10; phase B queues never match
+SPLIT_SIZE = 5
+LAST_OK = [0.0]                                          # time of the last delivered request (any worker)
 
 sys.path.insert(0, str(HERE))
 import ea1a_core as C                                    # noqa: E402
@@ -82,6 +92,10 @@ class Stop(Exception):
     pass
 
 
+class Refused(Stop):
+    """the refusal STOP (a Stop: every caller outside do_split treats it exactly as before)"""
+
+
 def queues():
     B = np.load(DATA / "samples_base.npz")
     q = [("K0", B["field_order"][:20]), ("A1", B["cat"])]
@@ -117,10 +131,10 @@ def looks_like_login(path):
     return b"<html" in head and (b"login" in head or b"sign in" in head or b"password" in head)
 
 
-def do_batch(qname, k, ids, log):
+def do_batch(qname, k, ids, log, tag=""):
     RAW.mkdir(parents=True, exist_ok=True)
-    part = RAW / f"{qname}_{k:05d}.ecsv.part"
-    final = RAW / f"{qname}_{k:05d}.ecsv.gz"
+    part = RAW / f"{qname}_{k:05d}{tag}.ecsv.part"
+    final = RAW / f"{qname}_{k:05d}{tag}.ecsv.gz"
     n429 = nerr = nref = 0
     while True:
         if (DATA / "STOP_REQUEST").exists():
@@ -136,9 +150,9 @@ def do_batch(qname, k, ids, log):
             # an early connection reset with no byte: the service refusing a further concurrent request (seen while
             # another request from this machine was being served); DEPARTURES D-EA1-04
             if nref >= len(WAIT_REFUSED):
-                raise Stop(f"DataLink refused the connection (reset before any byte) for {sum(WAIT_REFUSED)} s "
-                           f"({qname} batch {k})")
-            log(f"{qname} {k}: refused (reset after {wall:.0f} s, no byte); back-off {WAIT_REFUSED[nref]} s")
+                raise Refused(f"DataLink refused the connection (reset before any byte) for {sum(WAIT_REFUSED)} s "
+                              f"({qname} batch {k})")
+            log(f"{qname} {k}{tag}: refused (reset after {wall:.0f} s, no byte); back-off {WAIT_REFUSED[nref]} s")
             time.sleep(WAIT_REFUSED[nref]); nref += 1
             continue
         if code == 429:
@@ -165,6 +179,7 @@ def do_batch(qname, k, ids, log):
                     part.unlink()
                     rows = sum(int(v["n_rows"]) for v in P.values())
                     missing = np.setdiff1d(np.asarray(ids, np.int64), got)
+                    LAST_OK[0] = time.time()
                     return {"queue": qname, "batch": k, "utc": utc(), "n_ids": int(len(ids)),
                             "ids_sha256": hashlib.sha256(np.asarray(ids, np.int64).tobytes()).hexdigest(),
                             "ids": [int(i) for i in ids], "bytes": int(len(body)), "sha256": sha, "rows": rows,
@@ -178,6 +193,41 @@ def do_batch(qname, k, ids, log):
         log(f"{qname} {k}: failed (HTTP {code}, curl exit {rc}, {size} bytes, {wall:.0f} s, {err.strip()[:160]}); "
             f"retry in {WAIT_ERR[nerr]} s")
         time.sleep(WAIT_ERR[nerr]); nerr += 1
+
+
+def do_split(qname, k, ids, log, commit):
+    """SPLIT (D-EA1-L10): the batch's remaining ids in groups of SPLIT_SIZE; a group still refused, one star at a time; a
+    star still refused on its own is recorded as without epoch data. Each record is committed as it lands (resumable)."""
+    decision = SPLIT[(qname, k)]
+
+    def one(sub):
+        t0 = time.time()
+        try:
+            r = do_batch(qname, k, np.asarray(sub, np.int64), log, tag=f"_n{len(sub)}_{int(sub[0])}")
+        except Refused as e:
+            if LAST_OK[0] <= t0:                          # nothing of ours was delivered meanwhile: the service, not this request
+                raise Refused(f"{e}; split request of {len(sub)} id(s), nothing else delivered during its back-off")
+            return None, time.time() - t0
+        r["split"] = len(sub); r["split_decision"] = decision
+        return r, 0.0
+
+    ids = [int(i) for i in ids]
+    log(f"{qname} {k}: SPLIT ({decision}): {len(ids)} ids in groups of {SPLIT_SIZE}")
+    for g in range(0, len(ids), SPLIT_SIZE):
+        sub = ids[g:g + SPLIT_SIZE]
+        r, _ = one(sub)
+        if r is not None:
+            commit(r); continue
+        log(f"{qname} {k}: group of {len(sub)} from {sub[0]} refused while others were delivered; one star at a time")
+        for sid in sub:
+            r, wall = one([sid])
+            if r is None:
+                r = {"queue": qname, "batch": k, "utc": utc(), "n_ids": 1,
+                     "ids_sha256": hashlib.sha256(np.asarray([sid], np.int64).tobytes()).hexdigest(), "ids": [sid],
+                     "bytes": 0, "sha256": None, "rows": 0, "n_found": 0, "missing": [sid], "wall_s": round(wall, 1),
+                     "file": None, "gz_bytes": 0, "split": 1, "split_decision": decision, "refused_alone": True}
+                log(f"{qname} {k}: star {sid} refused on its own while others were delivered; recorded as without epoch data")
+            commit(r)
 
 
 def write_status(pid, recs, t_start, n_total_planned, note=""):
@@ -230,7 +280,8 @@ def run(batch, conn):
     for r in recs:
         if r["queue"] == "R":
             retried.update(r["ids"])
-    done_keys = {(r["queue"], r["batch"]) for r in recs}
+    done_keys = {(r["queue"], r["batch"]) for r in recs if "split" not in r}      # a split batch is done by its ids
+    refused_alone = {i for r in recs if r.get("refused_alone") for i in r["ids"]}
     log(f"start pid {pid}; {len(recs)} batches done before; batch {batch}; connections {conn}")
     stop_reason = [None]
     jobs_lock = threading.Lock()
@@ -280,7 +331,7 @@ def run(batch, conn):
                     continue
                 state["i"] += 1
                 with LOCK:
-                    chunk = [i for i in j[2] if i not in delivered]
+                    chunk = [i for i in j[2] if i not in delivered and i not in refused_alone]
                 if not chunk:
                     continue
                 return (j[0], j[1], chunk)
@@ -295,19 +346,28 @@ def run(batch, conn):
                 time.sleep(60); continue
             name, k, ids = j
             try:
-                rec = do_batch(name, k, np.asarray(ids, np.int64), log)
+                if (name, k) in SPLIT:
+                    do_split(name, k, ids, log, commit)
+                else:
+                    commit(do_batch(name, k, np.asarray(ids, np.int64), log))
             except Stop as e:
                 stop_reason[0] = str(e); log(f"STOP: {e}"); return
             except Exception as e:  # noqa: BLE001
                 stop_reason[0] = f"unexpected error {e!r}"[:300]; log(f"STOP: {stop_reason[0]}"); return
-            rec["_session"] = t_start
-            with LOCK:
-                with open(MAN, "a") as f:
-                    f.write(json.dumps(rec) + "\n")
-                delivered.update(set(rec["ids"]) - set(rec["missing"]))
-            log(f"{name} {k}:{rec['n_ids']} ids, {rec['n_found']} found, {rec['rows']} rows, {rec['bytes'] / 1e6:.2f} MB, "
-                f"{rec['wall_s']:.0f} s")
-            write_status(pid, done_records(), t_start, planned)
+
+    def commit(rec):
+        rec["_session"] = t_start
+        with LOCK:
+            with open(MAN, "a") as f:
+                f.write(json.dumps(rec) + "\n")
+            delivered.update(set(rec["ids"]) - set(rec["missing"]))
+            if rec.get("refused_alone"):
+                refused_alone.update(rec["ids"])
+        name, k = rec["queue"], rec["batch"]
+        sp = f" (split {rec['split']})" if "split" in rec else ""
+        log(f"{name} {k}:{rec['n_ids']} ids, {rec['n_found']} found, {rec['rows']} rows, {rec['bytes'] / 1e6:.2f} MB, "
+            f"{rec['wall_s']:.0f} s{sp}")
+        write_status(pid, done_records(), t_start, planned)
 
     th = [threading.Thread(target=worker, daemon=True) for _ in range(conn)]
     for t in th:
@@ -317,7 +377,9 @@ def run(batch, conn):
     recs = done_records()
     # missing ids: one retry each (queue R), then final
     if stop_reason[0] is None:
-        miss = sorted(set().union(*[set(r["missing"]) for r in recs if r["queue"] != "R"]) - retried) if recs else []
+        refused_alone = {i for r in recs if r.get("refused_alone") for i in r["ids"]}     # SPLIT: never re-requested
+        miss = (sorted(set().union(*[set(r["missing"]) for r in recs if r["queue"] != "R"]) - retried - refused_alone)
+                if recs else [])
         k0 = 1 + max([r["batch"] for r in recs if r["queue"] == "R"], default=-1)
         for j, k in enumerate(range(0, len(miss), batch)):
             try:

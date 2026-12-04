@@ -1,0 +1,29 @@
+stand-in ids 500; batches of 25: 20
+T1 star-specific refusal in the split batch
+  PASS T1 DONE DONE
+  PASS T1 4 groups of 5 + 4 singles + 1 refused alone [5, 5, 1, 1, 1, 1, 1, 5, 5]
+  PASS T1 refused-alone record is the poison star 
+  PASS T1 poison never in an R request 
+  PASS T1 ghost retried once in R 
+  PASS T1 every other id delivered exactly once 
+  PASS T1 at most 2 requests in flight, at most 25 ids each 2
+  PASS T1 split files named apart 
+  PASS T1 no unsplit file for the split batch 
+  PASS T1 K2: all requested, without = poison + ghost {'n_requested': 500, 'without': [7, 114785234368723456]}
+  PASS T1 every raw file parses with the S5 reader 
+  PASS T6 re-run requests nothing (refused-alone star not re-requested) 0
+T2 service-wide refusal
+  PASS T2 STOPPED on a refusal (keepalive-restartable) STOPPED: DataLink refused the connection (reset before any byte) for 3.5 s (A1 batch 8); split request of 1 id(s), nothing else delivered during its back-off
+  PASS T2 token names a batch 
+  PASS T2 no star recorded as refused alone 
+T3 stop mid-split, resume
+  PASS T3 first run stopped on STOP_REQUEST STOPPED: STOP_REQUEST file present
+  PASS T3 resume DONE DONE
+  PASS T3 no delivered id requested again []
+  PASS T3 every other id delivered exactly once 
+  PASS T3 poison refused alone once 
+T4 non-split batch
+  PASS T4 usual STOP message STOPPED: DataLink refused the connection (reset before any byte) for 3.5 s (A1 batch 3)
+  PASS T4 nothing split 
+  PASS T7 SPLIT = {('A1', 176)} only {('A1', 176): 'OWNER_DECISION_2026-12-04_DR4EA1_SPLIT_BATCH_176.md'}
+{"all_pass": true, "n": 23, "results": {"T1 DONE": true, "T1 4 groups of 5 + 4 singles + 1 refused alone": true, "T1 refused-alone record is the poison star": true, "T1 poison never in an R request": true, "T1 ghost retried once in R": true, "T1 every other id delivered exactly once": true, "T1 at most 2 requests in flight, at most 25 ids each": true, "T1 split files named apart": true, "T1 no unsplit file for the split batch": true, "T1 K2: all requested, without = poison + ghost": true, "T1 every raw file parses with the S5 reader": true, "T6 re-run requests nothing (refused-alone star not re-requested)": true, "T2 STOPPED on a refusal (keepalive-restartable)": true, "T2 token names a batch": true, "T2 no star recorded as refused alone": true, "T3 first run stopped on STOP_REQUEST": true, "T3 resume DONE": true, "T3 no delivered id requested again": true, "T3 every other id delivered exactly once": true, "T3 poison refused alone once": true, "T4 usual STOP message": true, "T4 nothing split": true, "T7 SPLIT = {('A1', 176)} only": true}}

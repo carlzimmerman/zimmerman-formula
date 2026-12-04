@@ -328,3 +328,29 @@ delivered in the same hours. Batch 131 needed 11 attempts on 2026-12-04, so a ru
 row while its neighbours get through points to something in this batch's request. Delivered so far (manifest): K0 20 and
 A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Splitting or skipping the batch needs the owner's word (decision
 2026-12-04 item 2); nothing was changed.
+
+## D-EA1-L10 (lead, owner decision 2026-12-04 "Split batch 176", about 20:45 UTC): batch A1 176 requested in parts
+
+1. **Decision** `prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-04_DR4EA1_SPLIT_BATCH_176.md`, committed alone before the
+   code. The owner chose to split the batch out of three offered routes (split, skip its 25 stars, restart unchanged).
+2. **Code** (`ea1a_fetch.py`): a table `SPLIT` naming phase A's (A1, 176) only (phase B's queues B1 / B3 / R never match).
+   That batch's ids are requested in groups of 5 in source_id order; a group still refused after the full refusal back-off
+   (60 ... 1,200 s) is requested one star at a time; a star refused on its own after the full back-off is written to the
+   manifest as without epoch data (`missing`, `refused_alone: true`, `file: null`) and is not re-requested (it is left
+   out of the queue R retry). Guard: a group or star counts as refused on its own only if another request of this fetch
+   was delivered during its back-off; otherwise the usual refusal STOP (the watchdog restarts once, then gives up on the
+   same batch, unchanged). Split records carry `split` (5 or 1) and the decision's file name; raw files are
+   `A1_00176_n<size>_<first source_id>.ecsv.gz`; a split record does not mark the batch done (its ids do), so a stop
+   mid-split resumes with the batch's remaining ids. Everything else is unchanged: anonymous DataLink, at most 2
+   connections, at most 25 ids per request, every back-off and stop rule, the cap, the samples, thresholds, pass marks and
+   words. S5's K2 reads the split records as it reads any batch (ids asked; `missing` listed as without epoch rows).
+3. **Tests** (`test_ea1a_split.py`, output `test_ea1a_split.out`: 23 of 23 PASS; no network, scratch directories, a fake
+   service built from the rows of 20 delivered A1 files): one star refused in the split batch (4 groups and 4 single stars
+   delivered, the star recorded alone, never in queue R, every other id delivered once, K2 lists it, S5's reader parses
+   every file, a re-run requests nothing); a service-wide refusal (the usual refusal STOP, which the watchdog recognises,
+   no star dropped); a stop mid-split and a resume (no delivered id requested again); a refused non-split batch (the
+   unchanged STOP message); at most 2 requests in flight and at most 25 ids each. One test was re-timed after its first run:
+   on a resume the second worker starts 5 s after the first, longer than the test's 3.5 s back-off, so the guard (correctly)
+   stopped; the test then used a 7 s back-off. The real back-off is about 70 minutes.
+4. **Restart** with the same command and limits from the manifest, after this commit: the fetch, a new driver and the
+   watchdog. The phase A report lists every star of batch 176 recorded as without epoch data.
