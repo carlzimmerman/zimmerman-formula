@@ -26,3 +26,51 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. 
   session will have the kit reviewed. The builder's own read found and fixed, before the kit commit: wide tables, a
   ligature that hid a commit hash from the PDF text (commits now set in typewriter type), and footing-dependent numbers
   first printed for the canonical footing only (both footings now printed everywhere).
+
+## D7 (revision after the independent review; written and committed before the revised note is built)
+
+The independent review (`REVIEW_INDEPENDENT.md`, commit 6eb48b4c8b; 30 findings: 8 MUST FIX, 14 SHOULD FIX, 8
+OPTIONAL) and the coordinating session's own read of the PDF found faults of substance and framing, not of arithmetic.
+The kit is revised. Still DRAFT, NOT PUBLISHED. The statements of FROZEN_CRITERIA.md (8af4e257a2) that change, and why:
+
+- Section 1 "Its one finding ... shrinks to zero within its errors around host-free lenses" and section 2 item 3 "G1M at
+  each rung W10 / f20 / f30 / HF": host-free (HF) is not the last step of a nested ladder (review 1: bin 4 holds 24,554
+  HF lenses against 20,021 f30 lenses). The ladder is W10 -> f20 -> f30 only; HF is a separate selection (no more
+  massive galaxy in projection within R_h and +-230 Mpc), described as such, with its per-bin counts beside W10's.
+  The ladder's word (KSY1 T4) is still quoted exactly; KSY1 graded it on HF, and the note says so.
+- Section 2 item 5 "Two readings at equal strength": three readings (review 3), each with the lanes' readings for and
+  against it set in parallel (review 8); KSI2's result is placed under "fits either".
+- Section 2 item 2 "the fraction of DESI-matched centrals that fail B21's rule": the KSI1 veto is described by its
+  geometry (a cylinder of 3 Mpc physical radius and +-1000 km/s), not as "B21's rule" (review 4). Its size against the
+  rebuilt selection's cylinder and B21's stated sphere is quoted as the review's own estimate, with its assumptions, read
+  from the committed review file by `KIL1_sources.py`; it is not a lane number and is not certified in Lean.
+- Section 2 item 3 "the per-bin data-only ratios" and the statement that the change is in the data: the HF drop is
+  split into the model's own rise and the data's fall (review 6), from what the files hold. The +0.05 dex figure exists
+  only in KSY1 RESULT.md (no file value, no error, one footing); ISO1's table gives, per footing, the move of the 0.5-1.1
+  Mpc reading when only the neighbour counts change from the host-free set's to W10's (+0.142 -> +0.185 canonical,
+  +0.139 -> +0.181 alt). Both are quoted, labelled for what they are. The unweighted mean ratio (0.593) and its
+  random-subtracted twin are dropped (review 12).
+- Section 2 item 3, KSY1's tests: frozen words first everywhere, including KSY1's frozen T2 word RANDOM SIGNAL MATTERS
+  before its D6 reading (review 7, 29).
+- Section 3 sources, added: `REVIEW_INDEPENDENT.md` (the volume estimate, quoted as the review's), ISO1 RESULT.md's
+  CENTRAL before / after rows and its W10 definition sentences (mass estimator offset, window calibration), the KSI1
+  correction commit (adbf3541ed / f05d4c3348, review 14), KSI1's inner-group readings (review 13), KSI2's alt sigmas
+  (review 18).
+- One count for this note, not a lane number (coordinating session, item 5): the overlap of the HF mask
+  (`closure_2026_11_19/LTP1_late_type_lensing_prediction/evidence/hostfree.npz`, dmin >= 230, as `ksy1.py` builds it)
+  with CFG96's f20 / f30 flags (`real_research/data/lensing_rar/cfg96_isoflags.npz`), both indexed over the 181,477 W10
+  lenses. Script `KIL1_count_overlap.py` in this folder, output `KIL1_count_overlap.json`; seconds; read-only.
+- Section 2, framing (coordinating session): the summary leads with B21's own statement that the isolation is trusted to
+  about 0.3 Mpc (as the record transcribes it); the note's contribution is how the signal beyond that depends on the
+  lens selection. Title subtitle changed; internal labels thinned and a glossary added (review 23).
+- Section 4, audit: added A11 placement (every placeholder's key checked against a placement table, and the generated
+  TeX re-filled independently), A12 a second extraction route for json values (the audit's own key map), A13 stray
+  integers and a strict list of typed decimals (review 19), with planted-error twins for each.
+- Section 4, publish: the gate requires a committed, dated owner decision file that carries an affirmative line
+  authorising publication of KIL1 on Zenodo, dated not before the kit, committed by itself (review 20); the refusal test
+  adds a "do not publish" fixture and guards the helper import through an audit hook (review 21).
+- Section 4, archive: files that quote the owner's chat words are left out of the archive and cited by path and commit
+  (review 22; coordinating session item 7). This is a default the owner can reverse.
+- Page limit: 4 to 5 pages may become 6 if the added material needs it.
+
+Every finding's disposition is in `REVIEW_RESPONSE.md`. The review file is not edited.
