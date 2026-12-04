@@ -95,3 +95,30 @@ S4 were taken by the coordinating session. These statements of `FROZEN_CRITERIA.
   the two) before any upload. The refusal test covers each.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D13. Second reference check (committed alone, before the rebuild)
+
+Input: `closure_2026_12_04/REFCHK1_second_reference_check/REFCHECK.md` (origin 87d265a414; PROVISIONAL web look-ups), its
+kit 2 table and sections B, C and D. It is read at 87d265a414 (a descendant of the lane pin f7df5862b4, on origin/main);
+the lane sources stay pinned at f7df5862b4. What changes, and why:
+
+- **Reference labels.** Each entry carries how often it was read: "read on two pages" where REFCHECK.md's kit 2 table
+  matches every printed field on a second page (its entries 2, 4, 5, 7, 8, 9, 10, 11); "read on one page" for the
+  others (1, the JPL web citation; 3, the CODE web page). Entry 6 (the 1986 tide paper) keeps what the erratum prints and
+  adds "author list differs between two records; to be checked at the publisher" (REFCHECK.md: two authors on the
+  university portal, one in the DOI record); the README lists it. No field is filled or resolved here.
+- **Prior work.** The 2017 preprint's summary gains REFCHECK.md's qualifier (candidate outer-cloud comets that migrated
+  inward, to 10,000 au) and "no journal version seen" (its section C5). Summaries that REFCHECK.md says rest on a single
+  page or a fragment are labelled "from one page": the 2024 binding-energy sentence (a fragment on the second page), the
+  "with the external field" clause of the 2010 paper (first page only) and the 1986 mechanism (one page only).
+- **Latitude-pattern papers.** Matese and Whitman (1989) and Matese and Lissauer (2004) are added to the reference list
+  with the fields REFCHECK.md section D gives from DOI records, labelled "bibliographic record only; content not read",
+  and cited as "the papers usually cited for it, not read here"; the third (section D: no record page) is still stated
+  as not found and is not listed.
+- **Audit.** A14 checks the reference list against both look-up files: every printed field in CITATIONS.md or
+  REFCHECK.md (section D fields in REFCHECK.md), each label consistent with REFCHECK.md's kit 2 verdicts, the DIFFERS
+  note on entry 6, and the "bibliographic record only" label on the section D entries. A3 also checks REFCHECK.md's
+  blob at 87d265a414 and that commit on origin/main.
+- **Length.** Still at most 5 pages.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
