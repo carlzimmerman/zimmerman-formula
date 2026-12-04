@@ -105,7 +105,7 @@ def main():
         PE[pk] = []
         for k in tw:
             if pk == "none":
-                PE[pk].append(EV["N"][k]); continue
+                PE[pk].append(Z.evaluate(ctx, NV[k], f"N{k}", own=True)); continue
             if pk in ("tp6c", "tp6a"):
                 v = Z.plant(ctx, NV[k], "tp6", SK["N"][k], "canonical" if pk == "tp6c" else "alt")
             else:
