@@ -69,6 +69,11 @@ XM_ARCSEC, XM_DT_YR = 0.5, 1.5
 G1_SNR, G1_LO, G1_HI, G1_NMIN = 10.0, 0.97, 1.03, 100
 G2_SIG0, G2_SCALE, G2_PHI2, G2_ZR, G2_HNU, G2_NREAL = 35.0, 20.0, 0.5, 0.6, 3.0, 20
 G2_H_TRUE = G2_SCALE / 2.0            # sigma_R^2 ~ exp(-2 R / 20 kpc) -> h = 10 kpc exactly
+# AMENDMENT A1 (owner 2026-12-04 "Amend G2 first"; AMENDMENT_A1.md sha256 2865f411...534f): G2' sets A (calibration) and B (test)
+G2A_NREAL, G2B_OFFSET, G2A_MIN_POOL = 50, 500, 30
+AMEND_PATH = os.path.join(LANE, "AMENDMENT_A1.md")
+AMEND_SHA = "2865f4115fb9353eb6108c5b4ebfca603c52c56e99a2749c757939d0eb34534f"
+DIAG_RND = rp("dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/milky_way/diag_h_fit_lt_34p5/sb1_dr4_mwb1_random_only.json")
 ZONES = [(6.0, 10.0, "6-10"), (10.0, 15.0, "10-15"), (15.0, 22.0, "15-22"), (22.0, 27.5, "22-27.5"), (27.5, 1e9, ">27.5")]   # map/BUDGET.md section 4
 FREE_GB_MIN = 150.0
 MAX_WORKERS = 6
@@ -502,7 +507,7 @@ def sample_from_xmatch(X, logg_src="dr4", qf="lt8", dist="zhang", P=None):
 
 
 # ------------------------------------------------------------------ G2 mock (criteria 6, C8)
-def truth_curves():
+def truth_curves(amended=False):
     L1 = load_module("lfl1_score", LFL1_PY)
     S = L1.MW.Sealed(L1.MW.load_sealed()); H = L1.Halo(S)
     assert abs(S.s[2] - 1.0) < 1e-12 and abs(S.s[0] - 0.895) < 1e-4 and abs(L1.MASSES[2] - 1.17e12) < 1
@@ -510,12 +515,21 @@ def truth_curves():
     fL = H.tab[2][0]                                   # predicted halo 1.17e12 at s = S.s[0] = 0.89503 (the tabulated 0.895)
     D = json.load(open(DIAG_FILE))["curve"]; Rd, Vd = np.array(D["R"]), np.array(D["V"])
     sc = 8.122 / R0                                    # the scorers read the sealed curves at R x 8.122 / R0
-    return {"formB_canonical_s1": lambda R: np.interp(np.asarray(R) * sc, S.Rc, fB),
-            "halo_1.17e12_s0.895": lambda R: np.interp(np.asarray(R) * sc, S.Rc, fL),
-            "SB1_DR4_diag_shape": lambda R: np.interp(np.asarray(R), Rd, Vd)}, S, H, L1
+    if not amended:
+        return {"formB_canonical_s1": lambda R: np.interp(np.asarray(R) * sc, S.Rc, fB),
+                "halo_1.17e12_s0.895": lambda R: np.interp(np.asarray(R) * sc, S.Rc, fL),
+                "SB1_DR4_diag_shape": lambda R: np.interp(np.asarray(R), Rd, Vd)}, S, H, L1
+    # A1.2: the third truth is a weighted cubic of the diagnostic curve (R <= 27.5); every truth flat beyond 27.5 kpc
+    Dr = json.load(open(DIAG_RND))["curve"]; Rr, Vr, er = (np.array(Dr[k], float) for k in ("R", "V", "sigma_stat"))
+    m = (Rr <= RSCORE) & np.isfinite(Vr) & (er > 0)
+    cub = np.polyfit(Rr[m], Vr[m], 3, w=1.0 / er[m])  # np.polyfit's w multiplies residuals: 1/sigma -> chi2 weights 1/sigma^2
+    cl = lambda R: np.minimum(np.asarray(R, float), RSCORE)
+    return {"formB_canonical_s1": lambda R: np.interp(cl(R) * sc, S.Rc, fB),
+            "halo_1.17e12_s0.895": lambda R: np.interp(cl(R) * sc, S.Rc, fL),
+            "SB1_DR4_diag_smooth_cubic": lambda R: np.polyval(cub, cl(R))}, S, H, L1
 
 
-def mock_table(Tpos, vfun, seed):
+def mock_table(Tpos, vfun, seed, tilt=False):
     """Positions and errors of the sample (no velocity); true parallax drawn so that the observed w scatters by its error
     about it; Gaussian ellipsoid, Jeans-consistent mean (section 4 with T = 0, nu ~ exp(-R / 3 kpc)); each star's noise."""
     g = np.random.default_rng(seed); n = Tpos["ra"].size
@@ -531,8 +545,14 @@ def mock_table(Tpos, vfun, seed):
     x, y, z = c.x.to_value(u.kpc), c.y.to_value(u.kpc), c.z.to_value(u.kpc); R = np.hypot(x, y)
     sR = G2_SIG0 * np.exp(-(R - R0) / G2_SCALE); sP = math.sqrt(G2_PHI2) * sR; sZ = G2_ZR * sR
     Vt = vfun(R)
-    vbar = np.sqrt(np.clip(Vt ** 2 + sR ** 2 * (1.0 - R / G2_HNU - R / G2_H_TRUE) - sP ** 2, 0, None))
-    vR = sR * g.standard_normal(n); vphi = vbar + sP * g.standard_normal(n); vz = sZ * g.standard_normal(n)
+    if not tilt:                                                         # the frozen G2 (C8), draw order unchanged
+        vbar = np.sqrt(np.clip(Vt ** 2 + sR ** 2 * (1.0 - R / G2_HNU - R / G2_H_TRUE) - sP ** 2, 0, None))
+        vR = sR * g.standard_normal(n); vphi = vbar + sP * g.standard_normal(n); vz = sZ * g.standard_normal(n)
+    else:                                                                # A1.1: spherical alignment; mean with the estimator's own T = sR^2 - sZ^2
+        vbar = np.sqrt(np.clip(Vt ** 2 + sR ** 2 * (1.0 - R / G2_HNU - R / G2_H_TRUE) - sP ** 2 + (sR ** 2 - sZ ** 2), 0, None))
+        aa = sR * g.standard_normal(n); vphi = vbar + sP * g.standard_normal(n); bb = sZ * g.standard_normal(n)
+        al = np.arctan2(z, R)
+        vR = aa * np.cos(al) - bb * np.sin(al); vz = aa * np.sin(al) + bb * np.cos(al)
     cs, sn = x / R, y / R
     vx, vy = cs * vR + sn * vphi, sn * vR - cs * vphi                   # inverse of SB1's v_R, v_phi (v_phi > 0 = rotation)
     o = SkyCoord(x=x * u.kpc, y=y * u.kpc, z=z * u.kpc, v_x=vx * u.km / u.s, v_y=vy * u.km / u.s, v_z=vz * u.km / u.s, frame=fr).transform_to(ICRS())
@@ -622,6 +642,105 @@ def g2_eval(rows, tname, P, dt):
       f"   [info, scored bins only (R <= 27.5): bias rule {'PASS' if all(p['bias_ok'] for p in scored) else 'FAIL'}]")
     for p in per:
         p.pop("pulls"); p.pop("pulls_boot")
+    return dict(PASS=PASS, bias_pass=bias_pass, pull_pass=pull_pass, bins=per, zones=zones)
+
+
+# ------------------------------------------------------------------ G2' (AMENDMENT A1)
+def smock_lookup(table):
+    """A1.4 / A1.5: the pooled set-A fractional scatter for a bin: same edges, else interpolated in R (edge midpoints)."""
+    ek = {tuple(round(x, 9) for x in e): f for e, f in zip(table["edges"], table["frac_sd"])}
+    Rm, Fs = np.array(table["R_mid"], float), np.array(table["frac_sd"], float)
+    def f(edges, R):
+        out = np.interp(np.asarray(R, float), Rm, Fs)
+        if edges is not None:
+            for i, e in enumerate(edges):
+                key = tuple(round(x, 9) for x in e)
+                if key in ek:
+                    out[i] = ek[key]
+        return out
+    return f
+
+
+def g2a_run(Tpos, P, label, na=G2A_NREAL):
+    if sha(AMEND_PATH) != AMEND_SHA:
+        raise SystemExit("REFUSED: AMENDMENT_A1.md is not the committed amendment")
+    truths, S, H, L1 = truth_curves(amended=True)
+    P(f"G2' (AMENDMENT A1, sha256 {AMEND_SHA[:12]}) known-answer mock ({label}); C8's weaker test with the A1.1 tilt (spherical alignment).")
+    P(f"  truths: {', '.join(truths)} (A1.2: third = weighted cubic of SB1's DR4 diagnostic curve; all flat beyond {RSCORE} kpc)")
+    P(f"  set A (calibration) {na} and set B (test) {na} realisations per truth; seeds {SEED} + 1000 (truth + 1) [+ {G2B_OFFSET} for B] + r")
+    P(f"  positions: {Tpos['ra'].size} stars")
+    rows = {}
+    for k, (tname, fn) in enumerate(truths.items()):
+        t0 = time.time()
+        for setn, off in (("A", 0), ("B", G2B_OFFSET)):
+            rr = []
+            for r in range(na):
+                Tm = mock_table(Tpos, fn, SEED + 1000 * (k + 1) + off + r, tilt=True)
+                Pm = run_pipeline(Tm, CFG, keep=True)
+                sysv, _, _ = bin_to_bin(Tm, CFG, Pm)
+                rr.append(dict(edges=Pm["edges"], R=Pm["R"], V=Pm["V"], Vt=fn(Pm["R"]), half=Pm["half"], sys=sysv))
+            rows[(tname, setn)] = rr
+        P(f"  truth {tname}: sets A and B done ({time.time() - t0:.0f} s)")
+    acc, accR = {}, {}
+    for tname in truths:
+        for rw in rows[(tname, "A")]:
+            for i, e in enumerate(rw["edges"]):
+                if np.isfinite(rw["V"][i]):
+                    key = tuple(round(x, 9) for x in e)
+                    acc.setdefault(key, []).append((rw["V"][i] - rw["Vt"][i]) / rw["Vt"][i])
+    keys = sorted(acc); Rk = np.array([0.5 * (a + b) for a, b in keys])
+    sd = np.array([np.std(acc[kk], ddof=1) if len(acc[kk]) >= G2A_MIN_POOL else np.nan for kk in keys])
+    good = np.isfinite(sd); sdf = sd.copy()
+    if (~good).any() and good.any():
+        sdf[~good] = np.interp(Rk[~good], Rk[good], sd[good])
+    table = dict(edges=[list(kk) for kk in keys], R_mid=Rk.tolist(), frac_sd=sdf.tolist(), n=[len(acc[kk]) for kk in keys], interpolated=(~good).tolist())
+    P("  sigma_mock (set A, pooled over truths; % of V) at edge midpoints: " + ", ".join(f"{r:.2f}:{100 * s:.2f}{'*' if not g else ''}" for r, s, g in zip(Rk, sdf, good))
+      + "   (* = interpolated, fewer than 30 pooled values)")
+    look = smock_lookup(table); res = {}
+    for tname in truths:
+        res[tname] = g2a_eval(rows[(tname, "A")] + rows[(tname, "B")], rows[(tname, "B")], look, tname, P)
+    word = "PASS" if all(res[t]["PASS"] for t in res) else "FAIL"
+    P(f"G2' ({label}): " + "; ".join(f"{t}: {'PASS' if res[t]['PASS'] else 'FAIL'}" for t in res) + f" -> {word}"
+      + ("" if word == "PASS" else " -> NO VERDICT (KNOWN ANSWER), with the as-computed word printed after it"))
+    return dict(word=word, truths=res, sigma_mock=table, nA=na, nB=na, amendment_sha=AMEND_SHA)
+
+
+def g2a_eval(rows_all, rows_b, look, tname, P):
+    def collect(rows):
+        out = {}
+        for rw in rows:
+            srand = np.maximum(rw["half"], look(rw["edges"], rw["R"]) * rw["V"])
+            for i, e in enumerate(rw["edges"]):
+                if np.isfinite(rw["V"][i]):
+                    key = tuple(round(x, 9) for x in e); vt = rw["Vt"][i]
+                    d = out.setdefault(key, dict(rel=[], abs=[], R=[], sig=[], pull=[]))
+                    d["rel"].append((rw["V"][i] - vt) / vt); d["abs"].append(rw["V"][i] - vt); d["R"].append(rw["R"][i])
+                    d["sig"].append(math.hypot(srand[i], rw["sys"][i])); d["pull"].append((rw["V"][i] - vt) / srand[i])
+        return out
+    A, B = collect(rows_all), collect(rows_b); per = []
+    for key in sorted(A):
+        d = A[key]; Rb = float(np.mean(d["R"])); mrel = float(np.mean(d["rel"])); mabs = float(np.mean(d["abs"])); msig = float(np.mean(d["sig"]))
+        ok = abs(mrel) <= 0.005 if Rb < 22.0 else abs(mabs) <= msig / 3.0
+        per.append(dict(edges=list(key), R=Rb, n_real=len(d["rel"]), bias_pct=100 * mrel, bias_kms=mabs, sig_kms=msig, bias_ok=bool(ok),
+                        pulls=B.get(key, {}).get("pull", [])))
+    zones = []
+    for lo, hi, zn in ZONES:
+        sel = [p for p in per if lo <= p["R"] < hi]; pl = [x for p in sel for x in p["pulls"]]
+        if len(pl) >= 2:
+            sdv = float(np.std(pl, ddof=1)); zones.append(dict(zone=zn, bins=len(sel), n=len(pl), pull_mean=float(np.mean(pl)), pull_sd=sdv, pull_ok=bool(0.8 <= sdv <= 1.25)))
+        else:
+            zones.append(dict(zone=zn, bins=len(sel), n=len(pl), pull_ok=None, note="no bins in this zone: not evaluable, not counted"))
+    bias_pass = all(p["bias_ok"] for p in per); pull_pass = all(z["pull_ok"] for z in zones if z["pull_ok"] is not None)
+    P(f"  truth {tname}: {len(per)} bins; bias over sets A+B, pulls over set B against sigma_rand = max(bootstrap, sigma_mock x V)")
+    P("     R   n_real   bias %   bias km/s  sigma km/s  rule-ok")
+    for p in per:
+        P(f"   {p['R']:6.2f} {p['n_real']:6d} {p['bias_pct']:+7.3f} {p['bias_kms']:+9.3f} {p['sig_kms']:9.3f}   {'ok' if p['bias_ok'] else 'FAIL'}")
+    for z in zones:
+        P(f"   zone {z['zone']:>8s}: " + (z["note"] if z["pull_ok"] is None else f"bins {z['bins']:2d}, pulls {z['n']:4d}, mean {z['pull_mean']:+.2f}, sd {z['pull_sd']:.2f} (0.8-1.25: {'ok' if z['pull_ok'] else 'FAIL'})"))
+    PASS = bias_pass and pull_pass
+    P(f"   -> truth {tname}: bias rule {'PASS' if bias_pass else 'FAIL'}, pull rule {'PASS' if pull_pass else 'FAIL'} -> {'PASS' if PASS else 'FAIL'}")
+    for p in per:
+        p.pop("pulls")
     return dict(PASS=PASS, bias_pass=bias_pass, pull_pass=pull_pass, bins=per, zones=zones)
 
 
@@ -966,8 +1085,20 @@ def real_positions(a, P):
 
 
 def step_g2(a):
-    P = Log("g2_dr4"); header(P, "G2 known-answer mock on design B's real positions (criteria 6; C8). No velocity column is read.")
-    r = g2_run(real_positions(a, P), P, "design B real positions", a.nreal)
+    Tpos = None
+    P0 = Log("g2_dr4_frozen"); header(P0, "G2 AS FROZEN on design B's real positions (criteria 6; C8), printed first (A1.7). No velocity column is read.")
+    Tpos = real_positions(a, P0)
+    r0 = g2_run(Tpos, P0, "design B real positions, as frozen", a.nreal); P0.write(r0)
+    P = Log("g2_dr4"); header(P, "G2' (AMENDMENT A1) on design B's real positions: the gate that decides. No velocity column is read.")
+    r = g2a_run(Tpos, P, "design B real positions")
+    r["as_frozen_word"] = r0["word"]; P(f"G2 as frozen: {r0['word']}; G2' (Amendment A1): {r['word']}")
+    P.write(r); return 0
+
+
+def step_g2a_rehearsal(a):
+    P = Log("g2a_rehearsal"); header(P, "G2' (AMENDMENT A1) REHEARSAL ON A STAND-IN (SB1's Ou+24 positions); not design B's sample")
+    r = g2a_run(standin_positions(a, P), P, "STAND-IN")
+    P("This is a rehearsal on a stand-in, run after AMENDMENT_A1.md was committed. The real G2' runs on design B's positions (--gate-g2).")
     P.write(r); return 0
 
 
@@ -1070,6 +1201,11 @@ def step_build_file(a):
     cur = json.load(open(os.path.join(OUT, "curve.json"))); B = json.load(open(os.path.join(OUT, "brackets.json")))
     f = lambda x: np.array([np.nan if v is None else v for v in x], dtype=float)
     R, V, half, sysv = f(cur["R"]), f(cur["V"]), f(cur["half"]), f(B["sys"])
+    g2 = json.load(open(os.path.join(OUT, "g2_dr4.json"))); look = smock_lookup(g2["sigma_mock"])     # A1.5: sigma_rand = max(bootstrap, sigma_mock x V)
+    srand = lambda edges, Rx, Vx, hx: np.maximum(hx, look(edges, Rx) * Vx)
+    half_boot = half; half = srand(cur.get("edges"), R, V, half_boot)
+    P(f"A1.5: random error = max(bootstrap, set-A mock scatter x V); raised in {int(np.sum(half > half_boot))} of {half.size} bins "
+      f"(median ratio {np.nanmedian(half / half_boot):.3f})")
     sig = np.hypot(half, sysv); nf = B["norm_frac"]
     info = dict(N=cur["N"], h=cur["h"], n_disc=cur["n"], norm_medians=B["norm_medians"], counts=cur["counts"], word_line=WORD_LINE)
     prim = measurement_file(R, V, sig, nf, R0, FILE_ID, info)
@@ -1079,7 +1215,7 @@ def step_build_file(a):
     p2 = os.path.join(OUT, "mwd1_dr4_mwb1_random_only.json"); json.dump(rnd, open(p2, "w"), indent=1); P(f"wrote {tagf(p2)}")
     fd = os.path.join(OUT, "fragile"); os.makedirs(fd, exist_ok=True)
     for name, v in B["variants"].items():
-        Rv, Vv = f(v["R"]), f(v["V"]); hv = f(v["half"]) if v.get("half") is not None else half
+        Rv, Vv = f(v["R"]), f(v["V"]); hv = srand(None, Rv, Vv, f(v["half"])) if v.get("half") is not None else half
         A = measurement_file(Rv, Vv, np.hypot(hv, sysv), nf, v.get("r0", R0), FILE_ID + f", FRAGILE bracket {name} (no weight)", dict(info, variant=name))
         pp = os.path.join(fd, f"mwd1_dr4_mwb1_{name}.json"); json.dump(A, open(pp, "w"), indent=1)
         P(f"  FRAGILE file {os.path.basename(pp)}: {len(A['curve']['R'])} bins")
@@ -1115,7 +1251,8 @@ def step_score(a):
         final = (" / ".join(pre) + f"; as computed: {w}" if pre else w) + fr
         words[foot] = dict(final=final, as_computed=w, fragile=changed, delta=L["delta"].get(foot))
         P(f"[{foot}] WORD: {final}; Delta {L['delta'].get(foot)}; random-only variant (no weight): {rnd['words'].get(foot)}")
-    P(f"gates: G1 {g1['word']}; G2 {g2['word']}; twins {'ALL PASS' if tw.get('ALL_PASS') else 'NOT ALL PASS'}; R1 {'not found in the output folder' if r1.get('PASS') is None else 'PASS' if r1['PASS'] else 'FAIL'}")
+    P(f"G2 as frozen: {g2.get('as_frozen_word', 'not run')}; G2' (Amendment A1): {g2['word']}")
+    P(f"gates: G1 {g1['word']}; G2' {g2['word']}; twins {'ALL PASS' if tw.get('ALL_PASS') else 'NOT ALL PASS'}; R1 {'not found in the output folder' if r1.get('PASS') is None else 'PASS' if r1['PASS'] else 'FAIL'}")
     try:
         OD = load_module("mwd1_odds", ODDS_PY)
         A = json.load(open(path)); c = A["curve"]
@@ -1135,7 +1272,7 @@ def step_score(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for s in ("zhang-index", "xmatch", "gate-g1", "gate-g2", "twins", "curve", "brackets", "build-file", "score", "r1", "g2-rehearsal", "twins-rehearsal"):
+    for s in ("zhang-index", "xmatch", "gate-g1", "gate-g2", "twins", "curve", "brackets", "build-file", "score", "r1", "g2-rehearsal", "g2a-rehearsal", "twins-rehearsal"):
         ap.add_argument("--" + s, action="store_true")
     ap.add_argument("--watch", action="store_true", help="with --zhang-index: poll the download log every 60 s until all ten files are indexed")
     ap.add_argument("--zhang-dir", default=os.path.join(EXT, "mwd1_zhang23"))
@@ -1155,7 +1292,7 @@ def main():
     if a.out_dir:
         OUT = os.path.abspath(a.out_dir); os.makedirs(OUT, exist_ok=True)
     steps = [("zhang_index", step_zhang_index), ("xmatch", step_xmatch), ("gate_g1", step_g1), ("gate_g2", step_g2), ("twins", step_twins), ("curve", step_curve),
-             ("brackets", step_brackets), ("build_file", step_build_file), ("score", step_score), ("r1", step_r1), ("g2_rehearsal", step_g2_rehearsal),
+             ("brackets", step_brackets), ("build_file", step_build_file), ("score", step_score), ("r1", step_r1), ("g2_rehearsal", step_g2_rehearsal), ("g2a_rehearsal", step_g2a_rehearsal),
              ("twins_rehearsal", step_twins_rehearsal)]
     rc = 0; ran = False
     for k, fn in steps:
