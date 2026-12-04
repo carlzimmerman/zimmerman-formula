@@ -44,8 +44,13 @@ a neighbour with at least a tenth of their stellar mass within 3 Mpc and 1000 km
 | W10 (ISO1, the G11a reading) | +0.185 (7.5 s) / +0.181 | +0.273 / +0.272 | 199.1 / 195.8 |
 | M, matched | **-0.026 (-0.4 s) / -0.029** | -0.013 / -0.013 | 185.3 / 186.1 |
 | C, centrals | -0.138 (-1.7 s) / -0.141 | -1.395 (-3.4 s) / -1.374 | 363.8 / 364.8 |
-| I, isolated | +0.045 / +0.041 | A = -1.85 (-5.8 s), the veto's hole | 662.3 / 662.5 |
+| I, isolated | +0.045 / +0.041 | A = -1.85 (-5.8 s) | 662.3 / 662.5 |
 | null twin, random 4,417 of M | +0.167 (+1.2 s) / +0.165 | +0.138 / +0.137 | 62.9 / 63.6 |
+
+**Correction (D9): read only the G1M column.** The G3M and chi^2 columns of C and I are not readings of the sky. The data
+form divides by the re-measured W10 profile. That profile is consistent with zero in mass bin 1 at R = 2.6 Mpc, inside
+G3M, so the ratio there is unstable (KSY1 found and documented this, its D2). At G1M the W10 profile is at least 4 sigma
+positive in every bin, so G1M is well defined.
 
 **Differences from M (patch jackknife, models held fixed):**
 - Delta_C at G1M: -0.112 +- 0.054 dex on both footings (2.1 sigma).
@@ -66,8 +71,12 @@ satellites).
 2. **Within the matched lenses, removing spectroscopic satellites lowers the 0.5-1.1 Mpc signal further,** by 0.11 dex
    (2.1 sigma). The satellites carry 2.5 times the matched sample's signal there (2.7 sigma). This is the direction
    satellite contamination predicts. Neither number reaches its frozen bar.
-3. **Spectroscopic isolation with B21's rule leaves too few lenses to decide.** It also carves a deep hole at
-   1.3-2.7 Mpc, which form B's harness, built on photometric neighbour counts, does not reproduce.
+3. **Spectroscopic isolation with B21's rule leaves too few lenses to decide.** An earlier version of this file read I's
+   negative G3M as a hole that the veto carves. That reading is withdrawn: G3M is not well defined in this data form
+   (D9).
+4. **The photometric isolation ladder (KSY1, origin 8499183abb, a separate lane) points the same way.** The 0.5-1.1 Mpc
+   gap shrinks as photometric isolation tightens and closes around host-free lenses on both footings. KSI1's numbers do
+   not enter KSY1's word, and KSY1's do not enter this one.
 
 ## Checks
 
@@ -79,7 +88,7 @@ satellites).
 | KA-W10 (ISO1 chi^2) | PASS |
 | null twin | PASS, both footings |
 | bite | FAIL (2.7 sigma; frozen >= 3) |
-| KSY1 staging | K1 PASS, K3 PASS, K2 FAIL on its tolerance clause (D1) |
+| KSY1 staging | K1 PASS, K3 PASS; K2 FAIL as KSY1's staging code evaluated it. On the stacked bin the criteria name it passes (0.80 %; KSY1 D1). See this lane's D1 |
 
 ## Next step
 

@@ -12,8 +12,12 @@ a reading was changed by any of them.
   - K2's first clause, exact recovery to 1e-8: it reads 7e-13.
   - K1 (CFG110's sums reproduced, max relative difference 0).
   - K3 (patches equal CFG96's).
-- **Why the tolerance was too tight.** A bin 0.31 wide in ln R makes the pair average of 1 / R differ from
-  1 / (mean R) by a few per cent through the curvature of 1 / R. The 2 % tolerance missed that.
+- **The cause, as KSY1's session found it (KSY1 D1, origin 8499183abb).** The criteria name the stacked bin, but
+  KSY1's staging code evaluated the clause per lens and bin cell; some of those cells hold only 2-3 sources. On the
+  stacked bin the clause reads 0.80 % at most, a PASS. An earlier version of this entry put the failure down to the
+  tolerance being too tight; that reading is replaced by KSY1's.
+- **With K2 read on the stacked bin,** KSI1's only failing check is the bite (2.7 sigma against 3). The frozen word stays
+  NO VERDICT, and the word under the gates stays NO POWER.
 - **Frozen consequence.** Section 1 of the criteria makes this NO VERDICT on both footings. The run prints that word, and
   keeps the would-be words beside it.
 - **Ownership.** KSY1's own session owns the staging and its departure. This lane only records that it read the check as
@@ -68,3 +72,15 @@ a reading was changed by any of them.
 - No read path changes under the wrapper.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D9 (found after the result, from KSY1's D2): G3M and chi^2 are not defined in this data form
+
+- **The problem.** D_S = B21 x ESD_rec,S / ESD_rec,W10 divides by the re-measured W10 profile. In mass bin 1 at
+  R = 2.60 Mpc, which lies inside G3M, that profile is -0.03 +- 0.16, consistent with zero, so the ratio there is
+  unstable. KSY1's session found and documented this as its D2.
+- **What it breaks.** The G3M amplitudes and the chi^2 of every set: C's -1.4 dex and I's negative amplitude, and the
+  chi^2 of 360-660.
+- **What it does not break.** At G1M the W10 profile is at least 4 sigma positive in every bin. G1M decides this lane's
+  word, so the word is unaffected.
+- **Correction.** RESULT.md withdraws the earlier reading of I's G3M as a hole the veto carves, and says to read only the
+  G1M column.
