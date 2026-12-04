@@ -172,3 +172,22 @@ frozen, then G2') and the twins keep running on positions, since they read no ve
   is printed first beside every word.
   - Disclosure: unlike A1, A2 would be written AFTER the G1' numbers above were seen (they pass). It would be
     written before any velocity.
+
+## D6 (2026-12-04, about 12:06 UTC, before any DR4 velocity of design B is read): twins on design B's positions; T3 misses by 0.0009 km/s at the Monte Carlo noise floor
+
+`run/twins_dr4.out`: **T1 PASS, T2 PASS (1.81-1.93 %), T3 FAIL, T4 PASS -> NOT ALL PASS** as frozen.
+- **T3.** With repair 1, a 5-star bin injected at R = 60 kpc moves the largest scored bin (R 21.71 kpc, N 74) by
+  **0.2009 km/s**, against the frozen 0.2. The frozen SB1 rule moves it by 2.85 km/s (h -> infinity), so the twin
+  still bites.
+- **Why** (information only, `run/t3_info.out`, `run/mwd1_t3_info.py`; mock velocities, no DR4 velocity):
+  - Repair 1's h refitted without the injected bin is identical (9.337742 kpc). The injected bin does not enter the
+    h fit.
+  - The 0.044 kpc move of h (9.294 -> 9.338) comes from the Monte Carlo error draws. mc_cov draws (nmc, n) arrays
+    from one generator, so 5 more stars redraw every star's errors.
+  - With no injection and only the seed changed (SEED + 1, + 2, + 3), the largest scored-bin move is 0.144, 0.187
+    and 0.112 km/s. T3's 0.2 km/s limit sits at this sample's noise floor.
+  - On the stand-in (119 k stars) the same twin moved 0.0195 km/s.
+- **Consequence as frozen.** Criteria 6 asks each twin to bite and section 8 reports T1-T4. No section attaches a word
+  prefix to a twin. The word is unchanged, and "T3 FAIL (0.2009 against 0.2 km/s; noise floor 0.11-0.19)" is printed
+  beside it.
+- **Correction to D5's time.** D5 was written at about 12:05 UTC, not 12:20.
