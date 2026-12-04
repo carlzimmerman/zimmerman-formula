@@ -1,0 +1,22 @@
+GTL2 H1 sympy check [MUTATE: planted P Psi coupling]
+source rebuild_2026_10_22/V3W_v3s_weak_spots/w1_ppn.py @ 38e43279fa sha256 a520018f3565c4564f29953bae4ac9ce7386fb714495692be431a583241d5db9
+  L27: r, th, t = sp.symbols("r theta t", positive=True)
+  L28: G, m, a0, Lst, eps, Lam, muK = sp.symbols("G m a0 L_star epsilon Lambda mu_K", positive=True)
+  L29: K = 4 * sp.pi * G
+  L30: gL = K * Lst ** 2 / 2
+  L31: Phi = sp.Function("Phi")(r); Psi = sp.Function("Psi")(r); Pr = sp.Function("P")(r)
+  L34: def EL(L, f):
+  L35:     out = sp.diff(L, f) - sp.diff(sp.diff(L, sp.diff(f, r)), r) + sp.diff(sp.diff(L, sp.diff(f, r, 2)), r, 2)
+  L36:     return out
+  L39: def Wfun(u):
+  L40:     return (a0 ** 2 / K) * (-u / a0 - sp.log(1 - u / a0))
+  L44: L_GR = r ** 2 * sp.exp(Phi - Psi) * (sp.diff(Psi, r) ** 2 - 2 * sp.diff(Phi, r) * sp.diff(Psi, r)) / (8 * sp.pi * G)
+  L45: L_LAM = -r ** 2 * sp.exp(Phi - 3 * Psi) * 2 * Lam / (16 * sp.pi * G)
+  L46: L_KQ = r ** 2 * sp.exp(Phi - 3 * Psi) * 2 * muK ** 2 * (sp.exp(-Phi) - 1) ** 2 / (16 * sp.pi * G)   # Q = 1/N
+  L47: Smod = sp.exp(3 * Psi) * sp.diff(r ** 2 * sp.exp(-Psi) * Pr, r) / r ** 2                         # D_i P^i
+  L48: uP = K * sp.exp(Psi) * Pr                                                                          # K |P|, P_r > 0
+  L49: gLuse = 0 if MUT else gL
+  L50: L_P = r ** 2 * sp.exp(Phi - 3 * Psi) * (sp.exp(2 * Psi) * Pr * sp.diff(Phi, r) - Wfun(uP) - gLuse / 2 * Smod ** 2)
+TWIN planted r^2 P Psi': eps^0 0, eps^1 0; eps^2 - L2 = P*psid*r**2; undifferentiated Psi in eps^2 part: False -> H1 FAILS
+   linearised Psi equation (record's EL operator) minus -(r^2 (psi' - phi'))'/K = r*(-r*Derivative(p(r), r) - 2*p(r))
+TWIN BITES (H1 comparison fails)
