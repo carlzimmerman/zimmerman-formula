@@ -32,7 +32,7 @@ FT = ("canonical", "alt")
 FORBID = ("/" "users/", "cold dark matter", "cdm-like", "confirm", "support", "rules out", "ruled out", "rule out",
           "closes", "closed", "close the", "proves", "proven", "prove ", "favour", "favor", "we adopt", "is adopted here")
 # Typed numbers allowed in the PDF text (A13), each a label or definition, not a measurement.
-TYPED_DEC = {"0.01": "p line", "0.08": "radius-group edge", "0.13": "radius-group edge", "0.45": "radius-group edge",
+TYPED_DEC = {"0.001": "footing agreement bound on HFG1's split (Lean)", "0.01": "p line", "0.08": "radius-group edge", "0.13": "radius-group edge", "0.45": "radius-group edge",
              "0.5": "radius-group edge", "1.1": "radius-group edge", "1.3": "radius-group edge", "2.7": "radius-group edge",
              "0.3": "B21's trusted scale (as transcribed); the review's Omega_m", "0.7": "the review's h", "5.41": "FITTED constant",
              "2106.11677": "B21's arXiv id"}
@@ -41,7 +41,10 @@ JSON = {"ksi1": "closure_2026_12_03/KSI1_kids_spectroscopic_isolation/ksi1.json"
         "ksy1": "closure_2026_12_03/KSY1_kids_outer_systematics/ksy1.json",
         "t2d6": "closure_2026_12_03/KSY1_kids_outer_systematics/ksy1_t2_d6.json",
         "ksi2": "closure_2026_12_03/KSI2_where_the_gap_lives/ksi2.json",
-        "count": "closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_count_overlap.json"}
+        "count": "closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_count_overlap.json",
+        "hfg1": "closure_2026_12_04/HFG1_host_free_g11a_own_errors/hfg1.json",
+        "hfg1info": "closure_2026_12_04/HFG1_host_free_g11a_own_errors/hfg1_info_model.json"}
+CITE = "closure_2026_12_04/KIL1C_citation_lookup/CITATIONS.md"
 
 
 def head_sha(rel):
@@ -74,7 +77,7 @@ def load():
                 disk={k: hashlib.sha256(open(os.path.join(ROOT, k), "rb").read()).hexdigest() for k in srcs},
                 srctext={k: open(os.path.join(ROOT, k), encoding="utf-8").read() for k in srcs},
                 js={k: json.loads(open(os.path.join(ROOT, p), encoding="utf-8").read().replace("NaN", "null")) for k, p in JSON.items()},
-                zip=open(os.path.join(HERE, ZIP), "rb").read())
+                zip=open(os.path.join(HERE, ZIP), "rb").read(), cite=open(os.path.join(ROOT, CITE), encoding="utf-8").read())
 
 
 def recompute(V):
@@ -82,8 +85,6 @@ def recompute(V):
     D = {}
     C, Cv, I = V["ksi1.n.C"], V["ksi1.n.C_vetoed"], V["ksi1.n.I"]
     D["pct_vetoed"] = Cv / C * 100.0
-    D["pct_HF_in_f30"] = V["count.HF_and_f30"] / V["count.n_HF"] * 100.0
-    D["pct_HF_not_f30"] = (V["count.n_HF"] - V["count.HF_and_f30"]) / V["count.n_HF"] * 100.0
     D["pct_matched_any"] = V["ksi1.n.matched_any"] / V["ksi1.n.W10"] * 100.0
     D["pct_M"] = V["ksi1.n.M"] / V["ksi1.n.W10"] * 100.0
     D["pct_sat_in_M"] = V["ksi1.n.S_sat"] / V["ksi1.n.M"] * 100.0
@@ -103,8 +104,11 @@ def recompute(V):
                         ("ksi2null_z", f"ksi2.null.{ft}.D", f"ksi2.null.{ft}.sigma")):
             D[f"{ft}.{k}"] = V[a] / V[b]
         D[f"{ft}.twoDI"] = V[f"ksi1.{ft}.DI_sig"] * 2.0
-        D[f"{ft}.data_fall"] = abs(V[f"ksy1.{ft}.HF.D"]) - V["ksy1.model_up_dex"]
-        D[f"{ft}.counts_shift"] = V[f"iso1.{ft}.central_after.g1m"] - V[f"iso1.{ft}.central_before.g1m"]
+        D[f"{ft}.model_pct"] = V[f"hfg1.{ft}.split.model"] * 100.0 / V[f"hfg1.{ft}.split.D"]
+        D[f"{ft}.split_model_abs"] = abs(V[f"hfg1.{ft}.split.model"])
+        for g in ("G1M", "G3M"):
+            for st in ("HF", "W10"):
+                D[f"{ft}.a1.{g}.{st}"] = 0.0 - V[f"hfg1.{ft}.a1.{g}.{st}"]
         for r in ("f20", "f30", "HF"):
             D[f"{ft}.{r}.Dz"] = V[f"ksy1.{ft}.{r}.D"] / V[f"ksy1.{ft}.{r}.D_sig"]
         D[f"{ft}.t2bound"] = V[f"ksy1.t2.{ft}.sigma"] * 2.0 / V[f"ksy1.t2.{ft}.gap"]
@@ -138,6 +142,7 @@ def tex_of(expr, F, nth):
     G = G_of(F)
     m = re.match(r"(\w+)\((.*)\)$", expr.strip())
     if expr.strip() == "NTH": return str(nth)
+    if expr.strip() == "REFS": return None                 # the reference list is checked by A14
     f, args = m.group(1), eval(f"({m.group(2)},)")
     if f == "t": return None
     if f == "c": return "\\texttt{" + F["commits"][args[0]] + "}"
@@ -163,7 +168,7 @@ def placement_rules(body):
         names = [k for _, k, _ in keys]
         for idx, (pos, k, ph) in enumerate(keys):
             # footing twins: an alt key needs its canonical twin earlier in the line (except where the line names alt alone)
-            if ".alt." in k:
+            if ".alt." in k and not line.lstrip().startswith("alt &"):
                 twin = k.replace(".alt.", ".canonical.")
                 if twin in F_ALL and twin not in names[:idx] and "alt footing passes" not in line and "the alt footing" not in line:
                     bad.append(f"l{ln}: {k} without its canonical twin before it")
@@ -232,6 +237,18 @@ def json_route(F, js):
     for sp in ("SKY", "BRIGHT", "ZED"):
         M[f"ksi2.{sp}.n1"], M[f"ksi2.{sp}.n2"] = ("ksi2", "splits", sp, "n1"), ("ksi2", "splits", sp, "n2")
     for k in ("n_HF", "HF_and_f30", "HF_not_f30", "n_f30"): M[f"count.{k}"] = ("count", k)
+    for ft in FT:
+        for g in ("G100", "G200", "G300", "G1M", "G3M"):
+            M[f"hfg1.{ft}.{g}"] = ("hfg1", "WA", ft, "CENTRAL", g, "logA"); M[f"hfg1.{ft}.{g}_sig"] = ("hfg1", "WA", ft, "CENTRAL", g, "nsig")
+        M[f"hfg1.{ft}.chi2"], M[f"hfg1.{ft}.p"] = ("hfg1", "WA", ft, "CENTRAL", "chi2"), ("hfg1", "WA", ft, "CENTRAL", "p")
+        for st in ("HF345", "HF460"):
+            M[f"hfg1.{ft}.{st}.D"] = ("hfg1", "WB", ft, st, "G1M", "Delta"); M[f"hfg1.{ft}.{st}.D_sig"] = ("hfg1", "WB", ft, st, "G1M", "sigma")
+            M[f"hfg1.{ft}.{st}.chi2"] = ("hfg1", "WB", ft, st, "CENTRAL", "chi2")
+        for k, kk in (("split.D", "Delta_G1M"), ("split.data", "data_part"), ("split.model", "model_part"),
+                      ("a1.G1M.HF", "a1_share_G1M|HF"), ("a1.G1M.W10", "a1_share_G1M|W10"),
+                      ("a1.G3M.HF", "a1_share_G3M_additive|HF"), ("a1.G3M.W10", "a1_share_G3M_additive|W10")):
+            M[f"hfg1.{ft}.{k}"] = ("hfg1info", "rows", ft, kk)
+    for st in ("HF230", "HF345", "HF460"): M[f"hfg1.n.{st}"] = ("hfg1", "checks", "KA_sets", "sizes", st)
     for k, path in M.items():
         try:
             if abs(get(*path) - float(V[k])) > 1e-12 * max(1.0, abs(float(V[k]))): miss.append(k)
@@ -282,10 +299,11 @@ def audit(A):
     need1 = ["Information only", "Not blind", "POST HOC", "No registered word and no gate count changes", "FITTED", "never pooled",
              "adopts nothing", F["words"]["ksi1.word.canonical"], F["words"]["ksi1.would.canonical"], F["words"]["ksy1.word.frozen"],
              F["words"]["ksy1.word.T2frozen.canonical"], "recorded departures", "Three readings remain",
-             "as the record transcribes their statement", "not a finding of this note"]
+             "arXiv version", "the journal text was not read", "not a finding of this note",
+             F["words"]["hfg1.word.canonical"], F["words"]["hfg1.word.alt"], F["words"]["hfg1.recommendation"]]
     m8 = [s_ for s_ in need1 if s_ not in A["p1"]]
-    chk("A8 page one: banner, frozen words (KSI1, KSY1 code and T2), the catalogue authors' own caveat, three readings", not m8, f"missing {m8}")
-    words = sorted(set(F["words"].values()), key=len, reverse=True)
+    chk("A8 page one: banner, frozen words (KSI1, KSY1 code and T2, HFG1), the catalogue authors' own quoted caveat, three readings", not m8, f"missing {m8}")
+    words = sorted(set(F["words"].values()) | {norm(f_) for _, _, fl in F.get("references", []) for f_ in fl[1:2]}, key=len, reverse=True)
     def strip(b):
         b = norm(b)
         for wv in words: b = b.replace(wv, " ")
@@ -331,6 +349,21 @@ def audit(A):
     si = sorted(i_ for i_ in ints if i_ not in allowed and i_ not in TYPED_INT and i_ not in textnums)
     chk("A13 every decimal and every 3+ digit integer in the PDF text is a printed needle, a fact text, or on the typed list",
         not sd and not si, f"{len(decs)} decimals, {len(ints)} integers; stray {sd[:4]} {si[:4]}")
+    cit = " ".join(A["cite"].replace("`", "").split())
+    def norm_f(x): return " ".join(x.replace("`", "").split())
+    bad14 = []
+    for eid, st, fields in F.get("references", []):
+        real = F["text"].get(f"cite.{eid}.status")
+        if st != real or real not in ("READ ON THE PAGE", "PARTLY READ") or (real == "PARTLY READ" and eid != "E12"): bad14.append(f"{eid}:{st}")
+        for f_ in fields:
+            core = re.sub(r"^(doi:|arXiv:|made by )", "", f_).replace(" et al.", "")
+            if norm_f(core) not in cit: bad14.append(f"{eid}:{f_[:30]}")
+        if eid == "E12" and any("253" in f_ for f_ in fields): bad14.append("E12 article number")
+    for eid, _, fields in F.get("references", []):
+        t0 = fields[1] if len(fields) > 1 else fields[0]
+        if norm(norm_f(t0).split(",")[0])[:30] not in pt.replace("--", "-"): bad14.append(f"{eid} not in PDF")
+    chk("A14 references: only READ ON THE PAGE entries (E12 PARTLY READ, seen fields only); every printed field is in CITATIONS.md; each in the PDF",
+        F.get("references") and not bad14, f"{len(F.get('references', []))} references; bad {bad14[:4]}")
     return out
 
 
@@ -365,6 +398,11 @@ if __name__ == "__main__":
                                                        "$<<v('ksy1.alt.HF.D')>>\\pm<<n('ksy1.canonical.HF.D_sig')>>$ / $<<v('ksy1.alt.HF.D')>>", 1)
     TW.append(("T-i a wrong-footing placeholder in the body (alt value in the canonical slot)", B))
     B = copy.deepcopy(A); B["pdftext"] += " of 12,345 lenses"; TW.append(("T-j a stray integer in the PDF text", B))
+    B = copy.deepcopy(A)
+    for X in (B["F"], B["fresh"]): X["values"]["hfg1.canonical.split.data"] = X["values"]["hfg1.canonical.split.model"]
+    TW.append(("T-k an HFG1 value read from the wrong key (facts and fresh re-read agree)", B))
+    B = copy.deepcopy(A); B["F"]["references"][-1][2] = B["F"]["references"][-1][2] + ["253"]; TW.append(("T-l a reference field the look-up did not see (E12 article number)", B))
+    B = copy.deepcopy(A); B["F"]["references"].append(["E15", "PARTLY READ", ["Jeremy L. Tinker"]]); TW.append(("T-m a PARTLY READ entry printed as a reference", B))
     out = ["KIL1 deposit audit twins (DRAFT, NOT PUBLISHED)"]; nb = 0
     for nm, B in TW:
         res = audit(B); _, ok, last = report(res, "twin"); nb += (not ok)

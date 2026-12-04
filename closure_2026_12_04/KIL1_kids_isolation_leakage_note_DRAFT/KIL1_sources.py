@@ -25,13 +25,17 @@ LTP1 = "closure_2026_11_19/LTP1_late_type_lensing_prediction/PREDICTION.md"
 FBL1REC = C3 + "FBL1_form_b_lensing_note/FBL1_record.json"
 KIT = "closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/"
 REVIEW = KIT + "REVIEW_INDEPENDENT.md"
+HFG1 = "closure_2026_12_04/HFG1_host_free_g11a_own_errors/"
+KSY1ADD = KSY1 + "ADDENDUM_2026-12-04_REVIEW.md"
+CITE = "closure_2026_12_04/KIL1C_citation_lookup/CITATIONS.md"
 COUNT = KIT + "KIL1_count_overlap.json"
 SOURCES = [KSI1 + f for f in ("ksi1.json", "RESULT.md", "DEPARTURES.md", "FROZEN_CRITERIA.md")] + \
           [KSY1 + f for f in ("ksy1.json", "ksy1.out", "ksy1_perbin.out", "ksy1_stage_recheck.json", "ksy1_t2_d6.json",
                               "RESULT.md", "DEPARTURES.md", "FROZEN_CRITERIA.md")] + \
           [KSI2 + f for f in ("ksi2.json", "RESULT.md", "FROZEN_CRITERIA.md")] + \
-          [ISO1, CRL1, TAE1, LTP1, FBL1REC, REVIEW, COUNT]
-LANES = {"KSI1": KSI1, "KSY1": KSY1, "KSI2": KSI2}
+          [KSY1ADD] + [HFG1 + f for f in ("hfg1.json", "hfg1.out", "hfg1_info_model.json", "RESULT.md")] + \
+          [ISO1, CRL1, TAE1, LTP1, FBL1REC, COUNT, CITE]
+LANES = {"KSI1": KSI1, "KSY1": KSY1, "KSI2": KSI2, "HFG1": HFG1}
 NUM = r"[+-]?\d+(?:\.\d+)?"
 FT = ("canonical", "alt")
 
@@ -232,10 +236,66 @@ def facts(root):
     m = _m(t, r"canonical a0 = (" + NUM + r"e-\d+) m/s\^2; alt a0 = (" + NUM + r"e-\d+) m/s\^2")
     V["a0.canonical"], V["a0.alt"] = float(m.group(1)), float(m.group(2))
     T["fbl1.doi"] = json.loads(R(FBL1REC))["doi"]
-    t = R(REVIEW)
-    V["review.z"] = float(_one(t, r"h 0\.7, z = (" + NUM + r"), typical of the r < 19\.5 matched lenses"))
-    V["review.x_w10"] = float(_one(t, r"KSI1's cylinder is about \*\*(" + NUM + r") x\*\* W10's"))
-    V["review.x_b21"] = float(_one(t, r"about 750 Mpc\^3 physical, about \*\*(" + NUM + r") x\*\*"))
+    t = R(KSI1 + "DEPARTURES.md")
+    m = _m(t, r"At z = (" + NUM + r") it holds about (" + NUM + r") times the volume of B21's stated 3 Mpc sphere, and about (" + NUM + r") times W10's")
+    V["ksi1.d10.z"], V["ksi1.d10.x_b21"], V["ksi1.d10.x_w10"] = (float(x) for x in m.groups())
+    # KSY1 addendum
+    t = R(KSY1ADD)
+    m = _m(t, r"([0-9,]+) of its ([0-9,]+) lenses are not in f30, and ([0-9,]+) are not in f20")
+    V["ksy1add.HF_not_f30"], V["ksy1add.n_HF"], V["ksy1add.HF_not_f20"] = (_int(x) for x in m.groups())
+    m = _m(t, r"\| f20 \| ([0-9,]+) \| ([0-9,]+) \| ([0-9,]+) \| ([0-9,]+) \| ([0-9,]+) \|")
+    for b, x in zip((1, 2, 3, 4, 0), m.groups()):
+        V[f"ksy1add.f20.bin{b}" if b else "ksy1add.f20.all"] = _int(x)
+    m = _m(t, r"The host-free drop is (" + NUM + r") / (" + NUM + r") sigma")
+    V["ksy1add.drop_sig.canonical"], V["ksy1add.drop_sig.alt"] = float(m.group(1)), float(m.group(2))
+    T["ksy1add.gap_why"] = _one(t, r"(each is weighted by its own randoms' inverse covariance)")
+    # HFG1
+    d = J(HFG1 + "hfg1.json")
+    for ft in FT:
+        wa = d["WA"][ft]["CENTRAL"]
+        for grp in ("G100", "G200", "G300", "G1M", "G3M"):
+            V[f"hfg1.{ft}.{grp}"], V[f"hfg1.{ft}.{grp}_sig"] = wa[grp]["logA"], wa[grp]["nsig"]
+        V[f"hfg1.{ft}.chi2"], V[f"hfg1.{ft}.p"] = wa["chi2"], wa["p"]
+        for st in ("HF345", "HF460"):
+            x = d["WB"][ft][st]
+            V[f"hfg1.{ft}.{st}.D"], V[f"hfg1.{ft}.{st}.D_sig"] = x["G1M"]["Delta"], x["G1M"]["sigma"]
+            V[f"hfg1.{ft}.{st}.chi2"] = x["CENTRAL"]["chi2"]
+            W[f"hfg1.{st}.own.{ft}"] = x["own_G11a_word"]; WS[f"hfg1.{st}.own.{ft}"] = HFG1 + "hfg1.out"
+        W[f"hfg1.WB.{ft}"] = d["WB"][ft]["word"]; WS[f"hfg1.WB.{ft}"] = HFG1 + "hfg1.out"
+        W[f"hfg1.word.{ft}"] = d["words"][ft]; WS[f"hfg1.word.{ft}"] = HFG1 + "hfg1.out"
+        if d["recommendation"][ft] is not False:
+            raise KeyError("HFG1 recommendation is not none")
+    for st in ("W10", "HF230", "HF345", "HF460"):
+        V[f"hfg1.n.{st}"] = float(d["checks"]["KA_sets"]["sizes"][st])
+    d = J(HFG1 + "hfg1_info_model.json")
+    for ft in FT:
+        x = d["rows"][ft]
+        V[f"hfg1.{ft}.split.D"], V[f"hfg1.{ft}.split.data"], V[f"hfg1.{ft}.split.model"] = x["Delta_G1M"], x["data_part"], x["model_part"]
+        for k, kk in (("a1.G1M.W10", "a1_share_G1M|W10"), ("a1.G1M.HF", "a1_share_G1M|HF"),
+                      ("a1.G3M.W10", "a1_share_G3M_additive|W10"), ("a1.G3M.HF", "a1_share_G3M_additive|HF")):
+            V[f"hfg1.{ft}.{k}"] = x[kk]
+    t = R(HFG1 + "RESULT.md")
+    W["hfg1.recommendation"] = _one(t, r"\*\*(No recommendation)\.\*\*"); WS["hfg1.recommendation"] = HFG1 + "RESULT.md"
+    V["hfg1.depth345"] = float(_one(t, r"HF345 \(dmin >= (\d+)\)")); V["hfg1.depth460"] = float(_one(t, r"HF460 \(dmin >= (\d+)\)"))
+    V["hfg1.depth230"] = float(_one(t, r"host-free lenses \(dmin >= (\d+)\)"))
+    m = _m(t, r"They hold (\d+) % and (\d+) % of HF230's lenses")
+    V["hfg1.pct345"], V["hfg1.pct460"] = float(m.group(1)), float(m.group(2))
+    # citations (PROVISIONAL look-ups): the quote and the entries
+    t = R(CITE)
+    T["cite.trust_quote"] = _one(t, r'Fig\. A\.3\): > "(When testing these models, we can only use the ESD profile of isolated KiDS-bright lenses within R<0\.3 h70.1 Mpc\.)"')
+    T["cite.trust_where"] = _one(t, r"- (Appendix A), \"Isolated galaxy selection and validation\"")
+    T["cite.accuracy_quote"] = _one(t, r'> "(our sample is accurate to .80%, in spite of it being flux-limited\.)"')
+    T["cite.logmstar_unit"] = _one(t, r"units listed as (log Lsun/h\^2)")
+    for m in re.finditer(r"### (E\d+)\. ([^\n]+)\n(.*?)(?=\n### |\n---)", raw[CITE].decode("utf-8"), re.S):
+        eid, body = m.group(1), m.group(3)
+        st = re.search(r"- Status: \*\*([A-Z ]+)\*\*", body)
+        T[f"cite.{eid}.status"] = st.group(1) if st else "NONE"
+        T[f"cite.{eid}.head"] = m.group(2).strip()
+        for fld in ("Authors", "Title", "Journal", "DOI", "arXiv", "Official title on the page", "Version", "Name on the page",
+                    "Made by", "Page read", "Group finder"):
+            f_ = re.search(r"^- " + re.escape(fld) + r": (.+?)(?=\n- |\Z)", body, re.S | re.M)
+            if f_:
+                T[f"cite.{eid}.{fld.split()[0].lower()}"] = " ".join(f_.group(1).split())
     d = json.loads(R(COUNT))
     if d["label"] != "counted for this note, not a lane number":
         raise KeyError("count label")
@@ -255,8 +315,11 @@ def facts(root):
     def last(ref, rel):
         out = subprocess.run(["git", "-C", root, "log", "-1", ref, "--format=%h", "--", rel], capture_output=True, text=True).stdout.split()
         return out[0][:10] if out else "none"
-    C["KSI1.corr"] = last("origin/main", KSI1 + "RESULT.md")
-    C["KSI1.corr_local"] = last("HEAD", KSI1 + "RESULT.md")
+    def touching(ref, rel):
+        return [h[:10] for h in subprocess.run(["git", "-C", root, "log", ref, "--format=%h", "--", rel], capture_output=True, text=True).stdout.split()]
+    for ref, suf in (("origin/main", ""), ("HEAD", "_local")):
+        hs = touching(ref, KSI1 + "RESULT.md")          # newest first: second correction, first correction, result
+        C["KSI1.corr2" + suf], C["KSI1.corr1" + suf] = hs[0], hs[-2]
     C["review"] = last("HEAD", REVIEW)
 
     for rel in set(WS.values()):

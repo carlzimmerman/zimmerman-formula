@@ -44,3 +44,13 @@ No finding was judged wrong. One nuance: finding 1 inferred "at least 4,533" HF 
 count shows 24,141 (59.4 % of HF), so the point is stronger than the review could show.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## Update under D8 (after the analyses' own corrections, HFG1 and the citation look-up)
+
+- Finding 4: the volume ratios are now cited to KSI1 DEPARTURES D10 (the lane states them), not to the review.
+- Finding 6: the model / data split is now HFG1's measured one (model -0.034, data -0.145 on both footings), replacing
+  KSY1's unsourced "about 0.05" and ISO1's counts-only shift; the neighbour term's share is carried for HF and W10.
+- Finding 1: the overlap and per-bin counts are now cited to KSY1's addendum; this kit's count is kept as a second route.
+- Finding 17: a reference list is now printed, from the PROVISIONAL look-up's READ ON THE PAGE entries only (12
+  references, Hahn et al. 2023 with seen fields only); still to be checked by a person (README).
+- Finding 25: "as the record transcribes it" is replaced by B21's own sentence from the arXiv version, Appendix A.
