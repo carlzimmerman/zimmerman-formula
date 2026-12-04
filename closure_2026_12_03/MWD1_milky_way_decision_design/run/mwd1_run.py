@@ -73,6 +73,9 @@ G2_H_TRUE = G2_SCALE / 2.0            # sigma_R^2 ~ exp(-2 R / 20 kpc) -> h = 10
 G2A_NREAL, G2B_OFFSET, G2A_MIN_POOL = 50, 500, 30
 AMEND_PATH = os.path.join(LANE, "AMENDMENT_A1.md")
 AMEND_SHA = "2865f4115fb9353eb6108c5b4ebfca603c52c56e99a2749c757939d0eb34534f"
+AMEND2_PATH = os.path.join(LANE, "AMENDMENT_A2.md")
+AMEND2_SHA = "6e91bdd3ca4416e14e36215609213805e4e3d64dffb4dc03acd7b9ebec239f1f"
+G1A_EDGES = [0.0, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.5, 2.5, 5.0, float("inf")]   # A2.3, Zhang parallax in mas
 DIAG_RND = rp("dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/milky_way/diag_h_fit_lt_34p5/sb1_dr4_mwb1_random_only.json")
 ZONES = [(6.0, 10.0, "6-10"), (10.0, 15.0, "10-15"), (15.0, 22.0, "15-22"), (22.0, 27.5, "22-27.5"), (27.5, 1e9, ">27.5")]   # map/BUDGET.md section 4
 FREE_GB_MIN = 150.0
@@ -1047,7 +1050,7 @@ def load_xmatch(a):
 
 
 def step_g1(a):
-    P = Log("g1_dr4"); header(P, "G1 distance scale (criteria 6). No velocity column is read.")
+    P = Log("g1_dr4_frozen"); header(P, "G1 AS FROZEN, distance scale (criteria 6), printed first (A2.6). No velocity column is read.")
     X, p = load_xmatch(a); P(f"input {tagf(p)}")
     T, seq = sample_from_xmatch(X)
     P("sample (criteria 3 items 1-3, before any disc cut and before any velocity):"); [P(f"  {k:45s} {v}") for k, v in seq]
@@ -1069,6 +1072,35 @@ def step_g1(a):
     if N:
         q = np.percentile(ratio, [16, 50, 84]); P(f"  [info] 16/50/84th pct of the ratio {q[0]:.4f} / {q[1]:.4f} / {q[2]:.4f}")
     P.write(dict(word=word, N=N, median=med, sign=a.plx_bias_sign, null_bias=nb, counts=seq))
+    # G1' (AMENDMENT A2): no cut on the DR4 parallax or its S/N; overall and per Zhang-parallax bin
+    if sha(AMEND2_PATH) != AMEND2_SHA:
+        raise SystemExit("REFUSED: AMENDMENT_A2.md is not the committed amendment")
+    Q = Log("g1_dr4"); header(Q, f"G1' (AMENDMENT A2, sha256 {AMEND2_SHA[:12]}): the distance-scale gate that decides. No velocity column is read.")
+    Q(f"G1 as frozen (printed first): {word} (median {med:.4f} on {N} stars with DR4 S/N > {G1_SNR:g})")
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ma = np.isfinite(pc) & np.isfinite(T["parallax_error"])
+        ra = pc[ma] * (1.0 / T["z_w"][ma]); wz = T["z_w"][ma]
+    Na = int(ma.sum()); meda = float(np.median(ra)) if Na else float("nan")
+    Q(f"A2.1-A2.2: stars with a finite corrected parallax and error, NO cut on the DR4 parallax or its S/N: {Na}; median (corrected parallax x d) {meda:.4f} (in [{G1_LO}, {G1_HI}])")
+    bins, okb = [], True
+    for lo, hi in zip(G1A_EDGES[:-1], G1A_EDGES[1:]):
+        k = (wz >= lo) & (wz < hi); n = int(k.sum())
+        mb = float(np.median(ra[k])) if n else float("nan"); used = n >= G1_NMIN
+        inb = bool(used and G1_LO <= mb <= G1_HI)
+        if used and not inb:
+            okb = False
+        bins.append(dict(w_lo=lo, w_hi=hi, n=n, median=mb, counted=used, inside=inb))
+        Q(f"  A2.3 w_Z [{lo:5.2f},{hi:6.2f}) mas  n {n:8d}  median {mb:.4f}  " + ("in window" if inb else "OUTSIDE" if used else "not counted (< 100 stars)"))
+    if Na < G1_NMIN:
+        worda = "NOT EVALUABLE"
+    else:
+        worda = "PASS" if (G1_LO <= meda <= G1_HI and okb) else "FAIL"
+    Q(f"G1' (Amendment A2): overall {'in' if G1_LO <= meda <= G1_HI else 'OUTSIDE'} window; every counted bin in window: {okb} -> {worda}"
+      + ("" if worda == "PASS" else " -> NO VERDICT (DISTANCE SCALE), with the as-computed word printed after it"))
+    Q(f"G1 as frozen: {word}; G1' (Amendment A2): {worda}")
+    Q("Disclosed (A2): written after these numbers were seen in DEPARTURES D5 (bins 0.1-5 mas), before any velocity; the end bins [0, 0.1) and [5, inf) were not looked at.")
+    Q("Stated: Zhang's parallax uses the DR3 parallax as a measurement, so this gate is partly circular. It checks the scale, not independence.")
+    Q.write(dict(word=worda, as_frozen_word=word, as_frozen=dict(N=N, median=med), N=Na, median=meda, bins=bins, sign=a.plx_bias_sign, amendment_sha=AMEND2_SHA, counts=seq))
     return 0
 
 
@@ -1250,9 +1282,12 @@ def step_score(a):
             pre.append("NO VERDICT (KNOWN ANSWER)")
         final = (" / ".join(pre) + f"; as computed: {w}" if pre else w) + fr
         words[foot] = dict(final=final, as_computed=w, fragile=changed, delta=L["delta"].get(foot))
-        P(f"[{foot}] WORD: {final}; Delta {L['delta'].get(foot)}; random-only variant (no weight): {rnd['words'].get(foot)}")
+        gl = f"G1 as frozen: {g1.get('as_frozen_word', 'not run')}; G1' (Amendment A2): {g1['word']}; G2 as frozen: {g2.get('as_frozen_word', 'not run')}; G2' (Amendment A1): {g2['word']}"
+        words[foot]["gate_line"] = gl
+        P(f"[{foot}] WORD: {final}; Delta {L['delta'].get(foot)}; random-only variant (no weight): {rnd['words'].get(foot)}  [{gl}]")
+    P(f"G1 as frozen: {g1.get('as_frozen_word', 'not run')}; G1' (Amendment A2): {g1['word']}")
     P(f"G2 as frozen: {g2.get('as_frozen_word', 'not run')}; G2' (Amendment A1): {g2['word']}")
-    P(f"gates: G1 {g1['word']}; G2' {g2['word']}; twins {'ALL PASS' if tw.get('ALL_PASS') else 'NOT ALL PASS'}; R1 {'not found in the output folder' if r1.get('PASS') is None else 'PASS' if r1['PASS'] else 'FAIL'}")
+    P(f"gates: G1' {g1['word']}; G2' {g2['word']}; twins {'ALL PASS' if tw.get('ALL_PASS') else 'NOT ALL PASS'}; R1 {'not found in the output folder' if r1.get('PASS') is None else 'PASS' if r1['PASS'] else 'FAIL'}")
     try:
         OD = load_module("mwd1_odds", ODDS_PY)
         A = json.load(open(path)); c = A["curve"]
@@ -1266,7 +1301,7 @@ def step_score(a):
         odds = dict(error=str(e)); P(f"post hoc odds not computed: {e}")
     P(WORD_LINE)
     P.write(dict(words=words, lfl1=dict(words=L["words"], delta=L["delta"], chi2=L["chi2"]), mwb1=M["common"], fragile=frag, random_only=rnd["words"], odds=odds,
-                 gates=dict(G1=g1["word"], G2=g2["word"], twins=tw.get("ALL_PASS"), R1=r1.get("PASS"))))
+                 gates=dict(G1=g1["word"], G1_as_frozen=g1.get("as_frozen_word"), G2=g2["word"], G2_as_frozen=g2.get("as_frozen_word"), twins=tw.get("ALL_PASS"), R1=r1.get("PASS"))))
     return 0
 
 

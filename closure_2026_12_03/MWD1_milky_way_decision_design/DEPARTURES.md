@@ -191,3 +191,45 @@ frozen, then G2') and the twins keep running on positions, since they read no ve
   prefix to a twin. The word is unchanged, and "T3 FAIL (0.2009 against 0.2 km/s; noise floor 0.11-0.19)" is printed
   beside it.
 - **Correction to D5's time.** D5 was written at about 12:05 UTC, not 12:20.
+
+## D7 (2026-12-04, about 12:30 UTC, before any DR4 velocity of design B is read): G1' (Amendment A2) FAILS at the bin nobody had looked at; nothing is changed again
+
+`run/g1_dr4.out` (G1', the gate that decides) and `run/g1_dr4_frozen.out` (printed first): **G1 as frozen: FAIL; G1'
+(Amendment A2): FAIL.**
+- Overall, with no cut on the DR4 parallax, the median is 1.0007 over 3,275,995 stars (in the window).
+- Every bin from 0.1 to 5 mas is in the window (0.982-1.013).
+- **The bin [0, 0.1) mas, which A2 added without anyone having looked at it (531,288 stars, distances beyond 10 kpc),
+  reads 1.0872, outside [0.97, 1.03].** The bin [5, inf) holds 5 stars and is not counted.
+- Under A2.5 the word reads **NO VERDICT (DISTANCE SCALE)**, with the as-computed word printed after it. A2 is not
+  changed again.
+
+**Where it bites, by Galactocentric radius** (information only, `run/g1a_info.out`, `run/mwd1_g1a_info.py`):
+- Positions only, with the positional disc cuts and no |v_z| cut.
+- The median (corrected DR4 parallax x d) is 1.00-1.02 for R 6-13 kpc and then rises steadily:
+
+| R (kpc) | 13-14 | 14-15 | 15-16 | 16-17 | 17-18 | 18-19 | 19-20 | 20-21 | 21-22 | 22-23 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| median ratio | 1.040 | 1.067 | 1.074 | 1.085 | 1.098 | 1.122 | 1.155 | 1.199 | 1.235 | 1.365 |
+
+- Stars with Zhang parallax < 0.1 mas make up 0-7 % of the bins inside 17 kpc, 39 % at 17-18 kpc, and 97-100 % beyond
+  18 kpc.
+
+**Two readings, which this lane cannot separate now:**
+- **(i) A real scale offset.** Zhang's XP distances run long for distant giants, or DR4's tentative zero point misses
+  by a few uas there. In the [0, 0.1) bin, 1.087 is about +6 uas, near the quoted 7-8 uas quasar residual RMS.
+- **(ii) Selection on the noisy quantity again.** A2.3 bins on Zhang's own parallax, and the R bins use Zhang's
+  distance. Where the counts fall steeply, both collect stars whose Zhang parallax scattered low.
+  - This is the mirror image of the defect A2 was written to remove, now on the other side.
+  - A2.3 was written that way in this session, and the defect is recorded here rather than mended.
+  - G2' (A1) draws true parallaxes so that w_Z scatters about them, so it tests the random part of (ii) inside the
+    estimator. It does not test (i).
+- Either way, the distance scale beyond R about 13 kpc is not settled to the +-2 % that section 7's distance bracket
+  assumes.
+
+**Code.**
+- `run/mwd1_run.py` now runs G1 as frozen (written to `g1_dr4_frozen.*`), then G1' (written to `g1_dr4.*`, with
+  `as_frozen_word`).
+- Every per-footing word line in `--score` carries "G1 as frozen: <word>; G1' (Amendment A2): <word>; G2 as frozen:
+  <word>; G2' (Amendment A1): <word>".
+- The G2 run that is under way started from the pre-A2 file (mwd1_run.py sha256 c3f30e938b0adc4b). Its G2 and G2'
+  code path is unchanged by this edit.
