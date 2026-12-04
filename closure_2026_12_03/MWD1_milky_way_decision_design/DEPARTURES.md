@@ -119,3 +119,6 @@ Asked for by the coordinating session after the fetch finished, for a comparison
 - **Assumptions printed with it:** axisymmetry, steady state, and the section 4 asymmetric-drift terms (HNU, h,
   cross term), each bracketed as above.
 - It grades no model and changes no label.
+- **D4 correction (same hour, still before `--curve`).** "the quadrature of the five half-ranges other than R0's"
+  should read **six**: cross term, wedge, HNU, v_y, h and distances. The code (`run/mwd1_vc_r0_info.py`, 7e4300f776)
+  uses all six.
