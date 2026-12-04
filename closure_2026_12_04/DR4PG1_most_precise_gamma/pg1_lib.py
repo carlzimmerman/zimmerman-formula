@@ -418,8 +418,10 @@ def _fit_l3_at(row, rows, xx, tmpl, lnv, th0, maxit=40):
                 break
             lam *= 0.5
         dth = thn - th
-        th = thn; lp, l1, lf, l2, lff, lfm = r; O = lp.sum()
-        if np.max(np.abs(dth)) < 1e-7:
+        On = r[0].sum()
+        gain = On - O
+        th = thn; lp, l1, lf, l2, lff, lfm = r; O = On
+        if np.max(np.abs(dth)) < 1e-6 or (it >= 2 and abs(gain) < 1e-4):
             break
     return th, O, (lp, l1, lf, l2, lff, lfm), sub
 
@@ -444,7 +446,7 @@ def fit_l3(row, x, tmpl, maxit=40):
     gr = (math.sqrt(5) - 1) / 2
     c = b - gr * (b - a); d = a + gr * (b - a)
     fc, fd = prof(c), prof(d)
-    for _ in range(18):
+    for _ in range(10):
         if fc > fd:
             b, d, fd = d, c, fc
             c = b - gr * (b - a); fc = prof(c)
