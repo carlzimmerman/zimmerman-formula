@@ -11,7 +11,7 @@ word and quoted sentence is read from those lanes' committed files by `KHS1_sour
 A NEW record, related to Premise A Is a Unit (10.5281/zenodo.24752747) and the kappa-branch closure note
 (10.5281/zenodo.24721031); never a new version of them. AZT1 is out of scope (pending owner decision).
 
-An independent review of the PDF against the lane files follows the build; its findings go into DEPARTURES.md.
+The independent review was run and all 16 of its findings applied (DEPARTURES.md D5).
 
 From the repository root, in order (build && verify && publish):
 
