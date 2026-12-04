@@ -67,3 +67,15 @@ The owner chooses one of:
 
 The Zhang+23 download and index continue (capped at 1 MB/s at the coordinating session's request). The velocity step
 also stays held for D1.
+
+### D2 resolved (2026-12-03): the owner raised the stop to 25 M rows
+
+The release-day session asked the owner in its chat which D2 option to take. He selected "Raise stop to 25 M
+(Recommended)", option (i); that session records it in `prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-03j_MWD1_RAISE_STOP_25M.md`
+(origin 1db4cf7f9c), committed alone.
+- Only the stop changed: 20,000,000 -> 25,000,000 rows. The WHERE, the columns, the chunking and every other criterion
+  are unchanged.
+- The COUNT already run (24,615,914) is under the new stop.
+- The fetch runs in the release-day session under the owner's login (16 chunks, outside the repo). MWD1 never handles
+  the login.
+- D1 is not resolved: `--curve`, the first step that reads a DR4 velocity, stays held for the owner's choice on G2.
