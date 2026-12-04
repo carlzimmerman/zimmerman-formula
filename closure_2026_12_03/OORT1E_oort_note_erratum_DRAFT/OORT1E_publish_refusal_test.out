@@ -10,6 +10,7 @@ OORT1E publish refusal test (DRAFT, NOT FILED; sockets off, audit hook on helper
   [PASS] not a dated owner decision (this kit's README): REFUSED: the decision file is not a dated owner decision (OWNER_DECISION_YYYY-MM-DD...md) -- Zenodo not contacted, token not read
   [PASS] a dated owner decision on another question (no decision line): REFUSED: the decision file carries neither decision line -- Zenodo not contacted, token not read
   [PASS] --check mode with that decision: REFUSED: the decision file carries neither decision line -- Zenodo not contacted, token not read
+  [PASS] --resume without a deposition id: REFUSED: --resume needs a deposition id (digits) -- Zenodo not contacted, token not read
   [PASS] fixture: names the erratum without a decision line: REFUSED: the decision file carries neither decision line -- Zenodo not contacted, token not read
   [PASS] fixture: 'do not file' file, properly named and alone: REFUSED: the decision file negates filing or publishing -- Zenodo not contacted, token not read
   [PASS] fixture: decision line plus 'do not file' elsewhere: REFUSED: the decision file negates filing or publishing -- Zenodo not contacted, token not read
@@ -18,5 +19,14 @@ OORT1E publish refusal test (DRAFT, NOT FILED; sockets off, audit hook on helper
   [PASS] fixture: decision line, but committed with another file: REFUSED: the decision file was not committed by itself -- Zenodo not contacted, token not read
   [PASS] fixture: positive control, version-2 line (decision gate only; nothing else runs): decision gate passed, mode v2
   [PASS] fixture: positive control, standalone line (decision gate only; nothing else runs): decision gate passed, mode standalone
+  [PASS] fixture: committed alone first, later edited in a mixed commit: REFUSED: a commit that touched the decision file also touched other files -- Zenodo not contacted, token not read
+  [PASS] fixture: dated after the kit by name, but committed before the kit's last commit in history: REFUSED: the decision was not committed after the kit's last commit (history order) -- Zenodo not contacted, token not read
+  [PASS] resume: v2 resume of a draft of another concept: REFUSED (resume): the deposition to resume is not a draft of concept 10.5281/zenodo.21966645 -- nothing uploaded
+  [PASS] resume: v2 resume of a published deposition: REFUSED (resume): the deposition to resume is already published -- nothing uploaded
+  [PASS] resume: v2 resume of a draft holding a foreign file: REFUSED (resume): the deposition to resume holds other files: ['other.pdf'] -- nothing uploaded
+  [PASS] resume: standalone resume of a draft holding other files: REFUSED (resume): the deposition to resume holds other files: ['x.zip'] -- nothing uploaded
+  [PASS] resume: standalone resume of a draft of the August concept: REFUSED (resume): standalone mode cannot resume a draft of the August concept -- nothing uploaded
+  [PASS] resume: positive control: v2 draft of concept 21966645 holding the four inherited files: accepted
+  [PASS] post-decision gates, decision forced to pass, --check: no token, helper or network (REFUSED: OORT1E_audit.out is not committed at HEAD as it is on disk -- Zenodo not contacted, token not read)
 network calls 0, token / helper opens or specs 0
-REFUSAL TEST: PASS (2 guard self-tests, 9 end-to-end cases, 8 decision fixtures)
+REFUSAL TEST: PASS (2 guard self-tests, 10 end-to-end cases, 10 decision fixtures, 6 resume fixtures, 1 post-decision gate run)
