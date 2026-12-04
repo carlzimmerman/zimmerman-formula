@@ -1,0 +1,155 @@
+ESC1 (criteria 3bdaeeda5f). Units: G 6.6740e-11 m^3 kg^-1 s^-2, 1 kpc 3.0857e+19 m, 1 Msun 1.9890e+30 kg.
+  G from those SI values = 4.301969e-06 kpc (km/s)^2 / Msun (form B's outer mass); LFL1's G 4.300910e-06 (the halo); LFL1's G back in SI with these kpc and Msun 6.67236e-11; relative difference -2.46e-04
+  CFG553 sealed curve accepted by MWB1's hash gate (f8bea44f44c8); LFL1's pins accepted.
+  XJ1 layout prefix executed (30 s).
+
+== Checks ==
+C1 MW24 known answer [canonical]: from 30 kpc to 300 / 460 / infinity 376.4 / 408.3 / 490.0 km/s against (376, 408, 490) (cap 598 kpc); largest deviation 0.12% -> PASS
+C1 MW24 known answer [alt]: from 30 kpc to 300 / 460 / infinity 393.5 / 426.9 / 506.9 km/s against (394, 427, 507) (cap 544 kpc); largest deviation 0.12% -> PASS
+C2 point mass 1e12 and SIS 200 km/s, R 5 / 8.122 / 20 / 30, b 300 / 1341 / infinity: largest deviation 2.22e-16 -> PASS; information: the point mass read through the tabulated 1-kpc grid (V^2 linear in R) deviates 1.16e-03
+C5 copies: LFL1 K1 through ESC1's import 36 numbers, largest 0.0e+00; ESC1's halo class vs LFL1's halo_V 2.2e-16; XJ1 layout at M_b 6.681e10: R_3 99.5 / 99.4 kpc, r_ta 1341.1 / 1341.3 kpc (xj1_mw.out: 99, 1341) -> PASS
+
+== Q1: escape speeds (km/s); b = boundary; v_esc(R; b)^2 = 2 [Phi(b) - Phi(R)] ==
+  [canonical] form B at 60 kpc: sealed V 178.1, outer mass V 176.7 km/s (s = 1); jump over the band -0.86%, -0.84%, -0.81%, -0.79%, -0.77%; r_ta 1339 kpc (band 1299-1376), R_3 99.3 kpc
+  [alt] form B at 60 kpc: sealed V 186.0, outer mass V 184.5 km/s (s = 1); jump over the band -0.83%, -0.80%, -0.78%, -0.76%, -0.74%; r_ta 1339 kpc (band 1299-1376), R_3 99.2 kpc
+  potentials computed (492 s)
+
+  [canonical] radius | boundary | form B central (s = 1, R0 8.122) [census band] {variant envelope} | predicted halo central (1.17e12, c(M), s = 1) [band] {uncontracted}
+  [canonical] Sun (R0 set)  | 300 kpc  |  506.7 [ 489.8,  520.2] { 478.7,  538.0} |  504.0 [ 450.5,  547.7] { 460.5,  527.4}
+  [canonical] Sun (R0 set)  | 460 kpc  |  527.2 [ 509.6,  541.4] { 498.9,  560.3} |  516.3 [ 461.6,  560.4] { 473.7,  544.5}
+  [canonical] Sun (R0 set)  | 800 kpc  |  547.8 [ 529.5,  562.9] { 519.2,  583.0} |  528.0 [ 472.1,  572.4] { 486.1,  561.0}
+  [canonical] Sun (R0 set)  | r_ta     |  561.8 [ 542.2,  578.1] { 532.2,  600.1} |  535.6 [ 478.6,  580.3] { 493.8,  572.2}
+  [canonical] Sun (R0 set)  | infinity |  584.3 [ 564.2,  601.3] { 554.5,  624.1} |  551.3 [ 493.2,  595.6] { 510.9,  594.4}
+  [canonical] 5             | 300 kpc  |  552.5 [ 535.8,  568.4] { 520.8,  594.4} |  557.1 [ 503.0,  605.2] { 504.3,  571.5}
+  [canonical] 5             | 460 kpc  |  571.4 [ 554.0,  587.9] { 539.4,  614.6} |  568.3 [ 512.9,  616.7] { 516.4,  587.3}
+  [canonical] 5             | 800 kpc  |  590.5 [ 572.3,  607.7] { 558.2,  635.4} |  579.0 [ 522.4,  627.6] { 527.9,  602.6}
+  [canonical] 5             | r_ta     |  603.5 [ 584.1,  621.9] { 570.3,  651.1} |  585.9 [ 528.3,  634.9] { 534.9,  613.1}
+  [canonical] 5             | infinity |  624.5 [ 604.5,  643.4] { 591.2,  673.3} |  600.2 [ 541.6,  648.9] { 550.7,  633.8}
+  [canonical] 8.2           | 300 kpc  |  505.7 [ 491.5,  519.2] { 480.2,  536.8} |  502.9 [ 452.3,  546.5] { 462.0,  526.5}
+  [canonical] 8.2           | 460 kpc  |  526.2 [ 511.2,  540.4] { 500.3,  559.2} |  515.3 [ 463.3,  559.2] { 475.1,  543.7}
+  [canonical] 8.2           | 800 kpc  |  546.9 [ 531.0,  561.9] { 520.5,  581.9} |  527.0 [ 473.8,  571.2] { 487.6,  560.1}
+  [canonical] 8.2           | r_ta     |  560.9 [ 543.7,  577.2] { 533.5,  599.1} |  534.6 [ 480.3,  579.2] { 495.2,  571.3}
+  [canonical] 8.2           | infinity |  583.5 [ 565.6,  600.4] { 555.8,  623.1} |  550.3 [ 494.9,  594.5] { 512.2,  593.6}
+  [canonical] 12            | 300 kpc  |  466.9 [ 454.4,  478.7] { 446.8,  493.1} |  458.7 [ 411.2,  498.4] { 427.4,  490.0}
+  [canonical] 12            | 460 kpc  |  489.0 [ 475.7,  501.6] { 468.4,  517.3} |  472.2 [ 423.3,  512.3] { 441.6,  508.4}
+  [canonical] 12            | 800 kpc  |  511.2 [ 496.9,  524.7] { 489.9,  541.8} |  485.0 [ 434.8,  525.4] { 454.9,  526.0}
+  [canonical] 12            | r_ta     |  526.2 [ 510.4,  541.1] { 503.6,  560.2} |  493.2 [ 441.9,  534.0] { 463.1,  537.9}
+  [canonical] 12            | infinity |  550.2 [ 533.7,  565.7] { 527.2,  585.8} |  510.2 [ 457.7,  550.6] { 481.3,  561.5}
+  [canonical] 20            | 300 kpc  |  416.8 [ 406.1,  426.8] { 402.3,  439.8} |  400.9 [ 358.2,  435.0] { 380.8,  440.9}
+  [canonical] 20            | 460 kpc  |  441.4 [ 429.7,  452.4] { 426.1,  466.8} |  416.4 [ 372.0,  451.0] { 396.6,  461.3}
+  [canonical] 20            | 800 kpc  |  465.9 [ 453.1,  477.9] { 449.7,  493.8} |  430.8 [ 385.0,  465.7] { 411.5,  480.6}
+  [canonical] 20            | r_ta     |  482.2 [ 467.9,  495.8] { 464.6,  513.9} |  440.0 [ 392.9,  475.5] { 420.5,  493.6}
+  [canonical] 20            | infinity |  508.3 [ 493.2,  522.6] { 490.1,  541.8} |  459.0 [ 410.6,  494.0] { 440.4,  519.2}
+  [canonical] 30            | 300 kpc  |  378.3 [ 368.7,  387.3] { 366.8,  399.6} |  356.4 [ 317.8,  385.9] { 342.8,  400.4}
+  [canonical] 30            | 460 kpc  |  405.3 [ 394.6,  415.4] { 392.6,  429.1} |  373.7 [ 333.3,  403.7] { 360.3,  422.7}
+  [canonical] 30            | 800 kpc  |  431.8 [ 419.9,  443.0] { 417.8,  458.3} |  389.7 [ 347.7,  420.2] { 376.6,  443.7}
+  [canonical] 30            | r_ta     |  449.4 [ 435.8,  462.2] { 433.6,  479.9} |  399.9 [ 356.5,  431.0] { 386.4,  457.8}
+  [canonical] 30            | infinity |  477.3 [ 462.9,  490.9] { 460.6,  509.6} |  420.6 [ 375.9,  451.3] { 408.0,  485.2}
+
+  [alt] radius | boundary | form B central (s = 1, R0 8.122) [census band] {variant envelope} | predicted halo central (1.17e12, c(M), s = 1) [band] {uncontracted}
+  [alt] Sun (R0 set)  | 300 kpc  |  523.6 [ 506.3,  537.5] { 495.0,  555.8} |  504.0 [ 450.5,  547.7] { 460.5,  527.4}
+  [alt] Sun (R0 set)  | 460 kpc  |  543.8 [ 525.8,  558.4] { 514.9,  577.8} |  516.3 [ 461.6,  560.4] { 473.7,  544.5}
+  [alt] Sun (R0 set)  | 800 kpc  |  564.0 [ 545.2,  579.5] { 534.7,  600.0} |  528.0 [ 472.1,  572.4] { 486.1,  561.0}
+  [alt] Sun (R0 set)  | r_ta     |  577.6 [ 557.7,  594.3] { 547.4,  616.7} |  535.6 [ 478.6,  580.3] { 493.8,  572.2}
+  [alt] Sun (R0 set)  | infinity |  599.6 [ 579.1,  616.9] { 569.1,  640.1} |  551.3 [ 493.2,  595.6] { 510.9,  594.4}
+  [alt] 5             | 300 kpc  |  569.9 [ 552.9,  586.1] { 537.6,  612.4} |  557.1 [ 503.0,  605.2] { 504.3,  571.5}
+  [alt] 5             | 460 kpc  |  588.5 [ 570.8,  605.4] { 556.0,  632.5} |  568.3 [ 512.9,  616.7] { 516.4,  587.3}
+  [alt] 5             | 800 kpc  |  607.3 [ 588.7,  624.8] { 574.4,  652.8} |  579.0 [ 522.4,  627.6] { 527.9,  602.6}
+  [alt] 5             | r_ta     |  619.9 [ 600.2,  638.6] { 586.2,  668.2} |  585.9 [ 528.3,  634.9] { 534.9,  613.1}
+  [alt] 5             | infinity |  640.4 [ 620.1,  659.6] { 606.5,  689.9} |  600.2 [ 541.6,  648.9] { 550.7,  633.8}
+  [alt] 8.2           | 300 kpc  |  522.7 [ 508.0,  536.5] { 496.5,  554.6} |  502.9 [ 452.3,  546.5] { 462.0,  526.5}
+  [alt] 8.2           | 460 kpc  |  542.9 [ 527.4,  557.5] { 516.3,  576.7} |  515.3 [ 463.3,  559.2] { 475.1,  543.7}
+  [alt] 8.2           | 800 kpc  |  563.1 [ 546.8,  578.5] { 536.1,  599.0} |  527.0 [ 473.8,  571.2] { 487.6,  560.1}
+  [alt] 8.2           | r_ta     |  576.8 [ 559.2,  593.4] { 548.7,  615.7} |  534.6 [ 480.3,  579.2] { 495.2,  571.3}
+  [alt] 8.2           | infinity |  598.7 [ 580.5,  616.0] { 570.4,  639.1} |  550.3 [ 494.9,  594.5] { 512.2,  593.6}
+  [alt] 12            | 300 kpc  |  483.1 [ 470.3,  495.3] { 462.4,  510.2} |  458.7 [ 411.2,  498.4] { 427.4,  490.0}
+  [alt] 12            | 460 kpc  |  505.0 [ 491.2,  517.9] { 483.7,  534.1} |  472.2 [ 423.3,  512.3] { 441.6,  508.4}
+  [alt] 12            | 800 kpc  |  526.6 [ 511.9,  540.5] { 504.7,  558.1} |  485.0 [ 434.8,  525.4] { 454.9,  526.0}
+  [alt] 12            | r_ta     |  541.2 [ 525.1,  556.5] { 518.1,  576.0} |  493.2 [ 441.9,  534.0] { 463.1,  537.9}
+  [alt] 12            | infinity |  564.6 [ 547.8,  580.5] { 541.1,  601.0} |  510.2 [ 457.7,  550.6] { 481.3,  561.5}
+  [alt] 20            | 300 kpc  |  431.5 [ 420.5,  442.0] { 416.5,  455.6} |  400.9 [ 358.2,  435.0] { 380.8,  440.9}
+  [alt] 20            | 460 kpc  |  455.8 [ 443.7,  467.2] { 440.0,  482.2} |  416.4 [ 372.0,  451.0] { 396.6,  461.3}
+  [alt] 20            | 800 kpc  |  479.7 [ 466.6,  492.1] { 463.0,  509.2} |  430.8 [ 385.0,  465.7] { 411.5,  480.6}
+  [alt] 20            | r_ta     |  495.7 [ 481.0,  509.6] { 477.6,  528.2} |  440.0 [ 392.9,  475.5] { 420.5,  493.6}
+  [alt] 20            | infinity |  521.1 [ 505.7,  535.7] { 502.4,  555.3} |  459.0 [ 410.6,  494.0] { 440.4,  519.2}
+  [alt] 30            | 300 kpc  |  391.5 [ 381.5,  401.0] { 379.6,  413.7} |  356.4 [ 317.8,  385.9] { 342.8,  400.4}
+  [alt] 30            | 460 kpc  |  418.2 [ 407.0,  428.6] { 405.0,  442.9} |  373.7 [ 333.3,  403.7] { 360.3,  422.7}
+  [alt] 30            | 800 kpc  |  444.1 [ 431.8,  455.7] { 429.7,  474.1} |  389.7 [ 347.7,  420.2] { 376.6,  443.7}
+  [alt] 30            | r_ta     |  461.3 [ 447.4,  474.4] { 445.1,  494.4} |  399.9 [ 356.5,  431.0] { 386.4,  457.8}
+  [alt] 30            | infinity |  488.5 [ 473.8,  502.4] { 471.4,  521.6} |  420.6 [ 375.9,  451.3] { 408.0,  485.2}
+  [canonical] information: the adopted form (rule 6, CFG553 M_b 6.6418e+10) from 30 kpc to 300 / 460 / infinity: 378 / 405 / 477 km/s (MW24, pre-rule-6 model: (376, 408, 490))
+  [alt] information: the adopted form (rule 6, CFG553 M_b 6.6418e+10) from 30 kpc to 300 / 460 / infinity: 392 / 418 / 488 km/s (MW24, pre-rule-6 model: (394, 427, 507))
+
+== Q2: boundary-free differences v_esc(R1)^2 - v_esc(R2)^2 = 2 integral V^2/R dR, (km/s)^2 ==
+  [canonical] 8.122-30 kpc: form B [106529, 120585]; predicted halo [104545, 151056] (km/s)^2
+  [canonical] 8.122-60 kpc: form B [150915, 169331]; predicted halo [143688, 209682] (km/s)^2
+  [canonical] 30-60 kpc: form B [44385, 48746]; predicted halo [39143, 58626] (km/s)^2
+  [canonical] share of v_esc(R0; 300 kpc)^2 set beyond 60 kpc (the new information): form B 37.4%-37.8%; halo 26.7%-33.9%
+  [canonical] share of v_esc(R0; 460 kpc)^2 set beyond 60 kpc (the new information): form B 42.2%-42.4%; halo 29.4%-37.7%
+  [canonical] share of v_esc(R0; 800 kpc)^2 set beyond 60 kpc (the new information): form B 46.6%-46.6%; halo 31.8%-41.0%
+  [canonical] share of v_esc(R0; r_ta)^2 set beyond 60 kpc (the new information): form B 49.1%-49.3%; halo 33.3%-43.0%
+  [canonical] share of v_esc(R0; infinity)^2 set beyond 60 kpc (the new information): form B 53.0%-53.2%; halo 36.0%-47.2%
+  [alt] 8.122-30 kpc: form B [113476, 128138]; predicted halo [104545, 151056] (km/s)^2
+  [alt] 8.122-60 kpc: form B [161698, 181055]; predicted halo [143688, 209682] (km/s)^2
+  [alt] 30-60 kpc: form B [48223, 52917]; predicted halo [39143, 58626] (km/s)^2
+  [alt] share of v_esc(R0; 300 kpc)^2 set beyond 60 kpc (the new information): form B 37.3%-37.6%; halo 26.7%-33.9%
+  [alt] share of v_esc(R0; 460 kpc)^2 set beyond 60 kpc (the new information): form B 41.9%-42.1%; halo 29.4%-37.7%
+  [alt] share of v_esc(R0; 800 kpc)^2 set beyond 60 kpc (the new information): form B 46.1%-46.1%; halo 31.8%-41.0%
+  [alt] share of v_esc(R0; r_ta)^2 set beyond 60 kpc (the new information): form B 48.4%-48.7%; halo 33.3%-43.0%
+  [alt] share of v_esc(R0; infinity)^2 set beyond 60 kpc (the new information): form B 52.1%-52.4%; halo 36.0%-47.2%
+
+== Checks C3, C4 ==
+C3 mutant (cold contribution flipped): v_esc(R0) [canonical] 300 kpc 507 -> -341, 460 kpc 527 -> -369, 800 kpc 548 -> -396, r_ta 562 -> -415, infinity 584 -> -444; [alt] 300 kpc 524 -> -365, 460 kpc 544 -> -392, 800 kpc 564 -> -418, r_ta 578 -> -436, infinity 600 -> -464 -> PASS (moves)
+C4 second path: trapezoid on a log grid vs adaptive quad, largest deviation 1.0e-06 (line 2e-3); uncontracted NFW + point baryons vs analytic potential at 60 / 300 / 1341 kpc 3.3e-05 (line 1e-3) -> PASS
+
+== Q3: forecast at the Sun (R0 set in both bands) ==
+  [canonical] 300 kpc : form B [489.8, 520.2], halo [450.5, 547.7] -> gap 0.0 km/s (overlap), sigma_req 0.0 km/s, floor 10.1 -> bands overlap  (no word)
+  [canonical] 460 kpc : form B [509.6, 541.4], halo [461.6, 560.4] -> gap 0.0 km/s (overlap), sigma_req 0.0 km/s, floor 10.5 -> bands overlap  (no word)
+  [canonical] 800 kpc : form B [529.5, 562.9], halo [472.1, 572.4] -> gap 0.0 km/s (overlap), sigma_req 0.0 km/s, floor 11.0 -> bands overlap  (no word)
+  [canonical] r_ta    : form B [542.2, 578.1], halo [478.6, 580.3] -> gap 0.0 km/s (overlap), sigma_req 0.0 km/s, floor 11.2 -> bands overlap
+  [canonical] infinity: form B [564.2, 601.3], halo [493.2, 595.6] -> gap 0.0 km/s (overlap), sigma_req 0.0 km/s, floor 11.7 -> bands overlap
+  [alt] 300 kpc : form B [506.3, 537.5], halo [450.5, 547.7] -> gap 0.0 km/s (overlap), sigma_req 0.0 km/s, floor 10.5 -> bands overlap  (no word)
+  [alt] 460 kpc : form B [525.8, 558.4], halo [461.6, 560.4] -> gap 0.0 km/s (overlap), sigma_req 0.0 km/s, floor 10.9 -> bands overlap  (no word)
+  [alt] 800 kpc : form B [545.2, 579.5], halo [472.1, 572.4] -> gap 0.0 km/s (overlap), sigma_req 0.0 km/s, floor 11.3 -> bands overlap  (no word)
+  [alt] r_ta    : form B [557.7, 594.3], halo [478.6, 580.3] -> gap 0.0 km/s (overlap), sigma_req 0.0 km/s, floor 11.6 -> bands overlap
+  [alt] infinity: form B [579.1, 616.9], halo [493.2, 595.6] -> gap 0.0 km/s (overlap), sigma_req 0.0 km/s, floor 12.0 -> bands overlap
+
+== Q3: tail Monte Carlo, f(v) ~ (v_esc - v)^k on [v_cut, v_esc], v_cut 300, truth 550 km/s ==
+  k_true 1.0, N_tail    30: sigma(v_esc) fixed 22.0, gauss 0.5 25.3, gauss 1.0 28.2, flat 0.1-10 30.7 km/s (median fixed-k 542.7)
+  k_true 1.0, N_tail   100: sigma(v_esc) fixed 10.0, gauss 0.5 14.0, gauss 1.0 14.9, flat 0.1-10 15.2 km/s (median fixed-k 547.8)
+  k_true 1.0, N_tail   300: sigma(v_esc) fixed 5.7, gauss 0.5 8.4, gauss 1.0 8.7, flat 0.1-10 8.7 km/s (median fixed-k 549.0)
+  k_true 1.0, N_tail  1000: sigma(v_esc) fixed 2.4, gauss 0.5 4.2, gauss 1.0 4.4, flat 0.1-10 4.4 km/s (median fixed-k 549.4)
+  k_true 1.0, N_tail  3000: sigma(v_esc) fixed 1.5, gauss 0.5 1.9, gauss 1.0 1.9, flat 0.1-10 1.9 km/s (median fixed-k 549.8)
+  k_true 1.0, N_tail 10000: sigma(v_esc) fixed 0.7, gauss 0.5 0.9, gauss 1.0 0.9, flat 0.1-10 0.9 km/s (median fixed-k 549.8)
+  k_true 2.5, N_tail    30: sigma(v_esc) fixed 30.3, gauss 0.5 29.4, gauss 1.0 41.2, flat 0.1-10 85.6 km/s (median fixed-k 543.5)
+  k_true 2.5, N_tail   100: sigma(v_esc) fixed 17.1, gauss 0.5 17.5, gauss 1.0 26.6, flat 0.1-10 38.9 km/s (median fixed-k 548.2)
+  k_true 2.5, N_tail   300: sigma(v_esc) fixed 10.2, gauss 0.5 16.5, gauss 1.0 22.9, flat 0.1-10 27.4 km/s (median fixed-k 548.9)
+  k_true 2.5, N_tail  1000: sigma(v_esc) fixed 5.5, gauss 0.5 11.0, gauss 1.0 12.4, flat 0.1-10 13.5 km/s (median fixed-k 549.4)
+  k_true 2.5, N_tail  3000: sigma(v_esc) fixed 3.1, gauss 0.5 7.3, gauss 1.0 7.6, flat 0.1-10 7.7 km/s (median fixed-k 549.5)
+  k_true 2.5, N_tail 10000: sigma(v_esc) fixed 1.6, gauss 0.5 4.0, gauss 1.0 4.0, flat 0.1-10 4.0 km/s (median fixed-k 550.0)
+  k_true 4.0, N_tail    30: sigma(v_esc) fixed 38.1, gauss 0.5 37.7, gauss 1.0 37.6, flat 0.1-10 111.7 km/s (median fixed-k 548.0)
+  k_true 4.0, N_tail   100: sigma(v_esc) fixed 17.9, gauss 0.5 19.3, gauss 1.0 24.2, flat 0.1-10 78.7 km/s (median fixed-k 549.3)
+  k_true 4.0, N_tail   300: sigma(v_esc) fixed 11.4, gauss 0.5 13.5, gauss 1.0 22.5, flat 0.1-10 47.9 km/s (median fixed-k 550.3)
+  k_true 4.0, N_tail  1000: sigma(v_esc) fixed 6.3, gauss 0.5 10.2, gauss 1.0 15.6, flat 0.1-10 21.4 km/s (median fixed-k 549.9)
+  k_true 4.0, N_tail  3000: sigma(v_esc) fixed 3.3, gauss 0.5 9.9, gauss 1.0 12.7, flat 0.1-10 14.0 km/s (median fixed-k 550.0)
+  k_true 4.0, N_tail 10000: sigma(v_esc) fixed 1.8, gauss 0.5 6.3, gauss 1.0 7.2, flat 0.1-10 7.3 km/s (median fixed-k 549.7)
+C6 Monte Carlo sanity: k fixed, N 10000, median within 0.05% of the truth -> PASS
+
+  tail stars needed for sigma_req at the Sun (truth scan; priors as above):
+  [canonical] 300 kpc : bands overlap, no error separates them
+  [canonical] 460 kpc : bands overlap, no error separates them
+  [canonical] 800 kpc : bands overlap, no error separates them
+  [canonical] r_ta    : bands overlap, no error separates them
+  [canonical] infinity: bands overlap, no error separates them
+  [alt] 300 kpc : bands overlap, no error separates them
+  [alt] 460 kpc : bands overlap, no error separates them
+  [alt] 800 kpc : bands overlap, no error separates them
+  [alt] r_ta    : bands overlap, no error separates them
+  [alt] infinity: bands overlap, no error separates them
+  counts on disk (MWD1 products/PRODUCTS_SCAN.md): DR4 valid RVs 84,672,577; DR3 33,812,183; MWD1's red-giant |b| < 15 COUNT 24,615,914; about 100 bytes per row uncompressed. The number of DR4 stars above a Galactocentric 300 km/s: NOT ON DISK.
+
+== Words (rule-allowed conventions r_ta and infinity) ==
+  [canonical] NOT SEPARABLE
+  [alt] NOT SEPARABLE
+checks: ALL PASS; run time 792 s
+Information only. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
