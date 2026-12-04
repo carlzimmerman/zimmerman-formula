@@ -36,6 +36,10 @@ SOURCES = [NOTE, NOTE_META, O1 + "FROZEN_CRITERIA.md", O1 + "RESULT.md", O1 + "o
            O3D + "RESULT.md", O4 + "oort4_result.json", O4 + "RESULT.md", STANDING, RETRACTIONS, ZREC, KIL1_META,
            O1 + "oort1_forecast.json", O4 + "FROZEN_CRITERIA.md", CITE, KIL1_BODY]
 KIT_SOURCES = [LRV]
+REFCHK = "closure_2026_12_04/REFCHK1_second_reference_check/REFCHECK.md"
+REF2_PIN = "87d265a414"              # D13: the second reference check, read at its own origin commit (a descendant of PIN)
+SOURCES += [REFCHK]
+FILE_PIN = {REFCHK: REF2_PIN}
 RECORD_WIDE = (STANDING, RETRACTIONS, ZREC, KIL1_META, KIL1_BODY)   # audit A3: quoted text must still be there at HEAD
 FT = ("canonical", "alt")
 V1_ID = "21966646"
@@ -67,7 +71,7 @@ def facts(root):
     raw = {}
     def R(rel):
         if rel not in raw:
-            raw[rel] = open(os.path.join(root, rel), "rb").read() if rel in KIT_SOURCES else git(root, "show", f"{PIN}:{rel}")
+            raw[rel] = open(os.path.join(root, rel), "rb").read() if rel in KIT_SOURCES else git(root, "show", f"{FILE_PIN.get(rel, PIN)}:{rel}")
         return raw[rel].decode("utf-8")
     J = lambda rel: json.loads(R(rel))
     V, W, WS, T, C = {}, {}, {}, {}, {}
@@ -311,6 +315,20 @@ def facts(root):
     T["cite.A6.status"] = "PARTLY READ"
     T["cite.A6.name"] = _one(cit, r'general citation for data from the SSD website: "(NASA/JPL Solar System Dynamics)"')
     T["cite.A1.dn"] = _one(cit, r"dynamically new only for original semimajor axes above about ([\d,]+) au")
+    # D13: the second reference check (REFCHECK.md kit 2 table, sections B, C5, D); fields as that file gives them
+    rc = R(REFCHK); rcf = _flat(rc)
+    m = re.search(r"fully matched on a second page \*\*(\d+)\*\* \(([\d, ]+)\)", rcf)
+    T["ref2.two_pages"] = m.group(2)
+    T["ref2.differs"] = _one(rc, r"\*\*with a DIFFERS \d+\*\* \((\d+), authors")
+    T["ref2.differs_note"] = "author list differs between two records; to be checked at the publisher"
+    m = re.search(r'imprint of the EFE on the distribution of aphelia of (candidate outer OC comets)" "that migrated down to (r=10 000 au)\."', rcf)
+    T["ref2.c3.who"], T["ref2.c3.where"] = m.group(1), m.group(2)
+    T["ref2.c3.nojournal"] = "No evidence of journal publication was seen on any page."
+    if T["ref2.c3.nojournal"] not in rcf: raise KeyError("C5")
+    m = re.search(r'"(Matese, J\. J\., & Whitman, P\. G\.) \((1989)\)\. (The galactic disk tidal field and the nonrandom distribution of observed Oort cloud comets)\. (Icarus, 82\(2\), 389–401)\. https://doi\.org/(10\.1016/0019-1035\(89\)90046-8)"', rcf)
+    T["ref2.mw.author"], T["ref2.mw.year"], T["ref2.mw.title"], T["ref2.mw.journal"], T["ref2.mw.doi"] = m.groups()
+    m = re.search(r'"(Perihelion evolution of observed new comets implies the dominance of the galactic tide in making Oort cloud comets discernable)", (John J\. Matese, Jack J\. Lissauer), Icarus, (2004) \(August\), DOI (10\.1016/j\.icarus\.2004\.03\.019)\. DOI-fmt: "(Icarus, 170\(2\), 508–513)\."', rcf)
+    T["ref2.ml.title"], T["ref2.ml.author"], T["ref2.ml.year"], T["ref2.ml.doi"], T["ref2.ml.journal"] = m.groups()
     T["fetch.jpl.date"] = _one(R(O1 + "FETCH_LOG.md"), r"- Date \(UTC\): (\d{4}-\d\d-\d\d)T")
     # ------------------------------------------------------------------ commits (git log at PIN, which is on origin/main)
     def first(rev, rel):
@@ -323,8 +341,10 @@ def facts(root):
                          ("OORT1.res", O1 + "RESULT.md", last), ("OORT3D.res", O3D + "RESULT.md", last),
                          ("OORT4.crit", O4 + "FROZEN_CRITERIA.md", first), ("OORT4.res", O4 + "RESULT.md", last),
                          ("OORT1.fetchlog", O1 + "FETCH_LOG.md", last), ("STANDING", STANDING, last), ("CITE", CITE, last)):
+        if rel == REFCHK: continue
         C[key] = fn(PIN, rel)                          # on origin/main (D12: no local hashes)
 
+    C["REFCHK"] = git(root, "log", "-1", REF2_PIN, "--format=%h", "--", REFCHK).decode().strip()
     src = {rel: hashlib.sha256(raw[rel]).hexdigest() for rel in sorted(raw)}
     # footing tags (D12, S13): canonical / alt from the key, or the lane's own one-footing figures named here
     CANON_ONLY = ("o1.torque_frac", "o1.torque_x", "o1.shift", "o1.formB_Q2", "a2.U.none", "a2.U.plane30")
@@ -334,7 +354,7 @@ def facts(root):
         tag[k] = "alt" if "alt" in parts else ("canonical" if "canonical" in parts or k in CANON_ONLY else "none")
     old = {rel: hashlib.sha256(git(root, "show", f"{OLD_PIN}:{rel}")).hexdigest() for rel in raw
            if rel not in KIT_SOURCES and subprocess.run(["git", "-C", root, "cat-file", "-e", f"{OLD_PIN}:{rel}"], capture_output=True).returncode == 0}
-    return dict(values=V, words=W, wsrc=WS, text=T, commits=C, v1files=V1F, sources=src, pin=PIN, ftag=tag,
+    return dict(values=V, words=W, wsrc=WS, text=T, commits=C, v1files=V1F, sources=src, pin=PIN, file_pin=FILE_PIN, ftag=tag,
                 old_pin=OLD_PIN, old_pin_equal=sorted(k for k in old if old[k] == src[k]), old_pin_differ=sorted(k for k in old if old[k] != src[k]))
 
 

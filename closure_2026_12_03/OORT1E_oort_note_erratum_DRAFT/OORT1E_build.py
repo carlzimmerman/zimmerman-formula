@@ -93,6 +93,7 @@ def _tex_plain(t):
     t = t.replace("\\", "").replace("&", "\\&").replace("%", "\\%").replace("#", "\\#").replace("_", "\\_").replace("H₀", "H$_0$")
     t = t.replace(" x 1e-6", "$\\times10^{-6}$")
     t = re.sub(r"(-?\d+(?:\.\d+)?)e(-?\d+)", lambda m: f"${m.group(1)}\\times10^{{{int(m.group(2))}}}$", t)
+    t = t.replace("–", "--")
     for a_, b_ in UNI: t = t.replace(a_, b_)
     return re.sub(r"(?<![\\$])([<>])", r"$\1$", t)
 def e(k, nd=2):
@@ -173,28 +174,39 @@ P(f"Lean: {len(TH)} theorems; mutant negates every one")
 
 # ------------------------------------------------------------------ the erratum
 body = open(os.path.join(HERE, "OORT1E_note_body.tex")).read()
-REF_ORDER = ("A6", "A1", "A5", "A2", "A3", "B1", "C2", "C3", "C1", "C4", "C5")
+REF_ORDER = ("A6", "A1", "A5", "A2", "A3", "B1", "C2", "C3", "C1", "C4", "C5", "D-MW", "D-ML")
+TWO_PAGES = {int(x) for x in F["text"]["ref2.two_pages"].split(",")}     # REFCHECK.md kit 2: every printed field matched on a second page
+DIFFERS = int(F["text"]["ref2.differs"])
 REF_USED = []
 def refs_tex():
     T_ = F["text"]; items = []
     for eid in REF_ORDER:
-        st = T_[f"cite.{eid}.status"]
+        st = T_.get(f"cite.{eid}.status", "")
         if eid == "A6":
             fields = [T_["cite.A6.name"], T_["ref.jpl.name"], T_["ref.jpl.url"], "data retrieved " + T_["fetch.jpl.date"]]
             body_ = ", ".join(_tex_plain(x) if "://" not in x else "\\url{" + x + "}" for x in fields) + " (web resource; partly checked: the site's general data citation)"
         elif eid == "A5":
             fields = [T_["cite.A5.name"], T_["cite.A5.url"]]
             body_ = _tex_plain(fields[0]) + ", \\url{" + fields[1] + "} (web resource; partly checked: no citation wording on its pages); fetched from " + _tex_plain(T_["ref.code.host"]) + "; described in [4] and updated in [5]"
+        elif eid.startswith("D-"):
+            k_ = {"D-MW": "mw", "D-ML": "ml"}[eid]
+            fields = [T_[f"ref2.{k_}.author"], T_[f"ref2.{k_}.year"], T_[f"ref2.{k_}.title"], T_[f"ref2.{k_}.journal"], "doi:" + T_[f"ref2.{k_}.doi"]]
+            body_ = f"{_tex_plain(fields[0])} ({fields[1]}). {_tex_plain(fields[2])}. {_tex_plain(fields[3])}, {_tex_plain(fields[4])} (bibliographic record only; content not read)"
+            st = "REFCHECK SECTION D"
         elif st == "READ ON THE PAGE":
             fields = [T_[f"cite.{eid}.author"], T_[f"cite.{eid}.year"], T_[f"cite.{eid}.title"], T_[f"cite.{eid}.journal"], "doi:" + T_[f"cite.{eid}.doi"]] + (["arXiv:" + T_[f"cite.{eid}.arxiv"]] if T_[f"cite.{eid}.arxiv"] else [])
             body_ = f"{_tex_plain(fields[0])} ({fields[1]}). {_tex_plain(fields[2])}. {_tex_plain(fields[3])}, " + ", ".join(_tex_plain(x) for x in fields[4:])
         elif st == "PARTLY READ":
             fields = [T_[f"cite.{eid}.author"], T_[f"cite.{eid}.year"], T_[f"cite.{eid}.title"], "arXiv:" + T_[f"cite.{eid}.arxiv"]]
-            body_ = f"{_tex_plain(fields[0])} ({fields[1]}). {_tex_plain(fields[2])}. {fields[3]} (preprint; partly checked: no journal seen)"
+            body_ = f"{_tex_plain(fields[0])} ({fields[1]}). {_tex_plain(fields[2])}. {fields[3]} (preprint; no journal version seen)"
         else:
             raise SystemExit(f"reference {eid} has status {st}")
-        REF_USED.append([eid, st, fields]); items.append(f"\\item {body_}.")
-    return ("\\section*{References (PROVISIONAL web look-up; check each against its source before filing)}\n\\begin{enumerate}\\setlength{\\itemsep}{0pt}\n"
+        num = len(items) + 1
+        if not eid.startswith("D-"):
+            body_ += "; read on two pages" if num in TWO_PAGES else "; read on one page"
+        if num == DIFFERS: body_ += "; " + T_["ref2.differs_note"]
+        REF_USED.append([eid, st, fields, num]); items.append(f"\\item {body_}.")
+    return ("\\section*{References (PROVISIONAL web look-ups; check each against its source before filing)}\n\\begin{enumerate}\\setlength{\\itemsep}{0pt}\n"
             + "\n".join(items) + "\n\\end{enumerate}")
 env = {"v": v, "n": n, "i": i, "e": e, "t": t, "R": R, "u": u, "w": w, "c": c, "NTH": len(TH)}
 env["REFS"] = refs_tex()
@@ -303,7 +315,7 @@ KITF = ("FROZEN_CRITERIA.md", "OORT1E_sources.py", "OORT1E_note_body.tex", "OORT
 KIT = [f"{REL}/{f}" for f in KITF]
 LANE = sorted((set(F["sources"]) | set(LANE_DOCS)) - set(KIT))
 V1_FILES_LOCAL = (S.NOTE,)                       # a version 1 file (holds the repository URL with a username); cited, already in version 1
-def lane_bytes(rel): return git_bytes(S.PIN, rel)
+def lane_bytes(rel): return git_bytes(S.FILE_PIN.get(rel, S.PIN), rel)
 OWNER_PAT = re.compile(r"(?:owner's words:?|owner:|owner typed|owner's typed words in its chat:)\s*(?:>\s*)?\"([^\"]{2,120})\"|\"([Yy]es[ ,][^\"]{0,80})\"")
 def flat(b): return " ".join(b.decode("utf-8", errors="replace").split())
 CAND = {rel: (lane_bytes(rel) if rel in LANE else open(os.path.join(ROOT, rel), "rb").read()) for rel in LANE + KIT}

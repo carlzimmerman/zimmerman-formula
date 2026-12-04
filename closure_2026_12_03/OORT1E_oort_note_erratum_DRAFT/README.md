@@ -2,7 +2,8 @@
 
 > **DRAFT, NOT FILED.** Nothing is deposited. Zenodo has never been contacted by this kit and no token has been read.
 > Filing is the owner's act and needs his separate, recorded decision (below). Revised after the independent review
-> (`REVIEW_INDEPENDENT.md`; response in `REVIEW_RESPONSE.md`; departure D12).
+> (`REVIEW_INDEPENDENT.md`; response in `REVIEW_RESPONSE.md`; departure D12) and after a second reference check
+> (departure D13).
 
 The erratum corrects "The Oort Cloud as an External-Field-Effect Instrument: a Conditional Joint Signature with Gaia DR4",
 version 1 (2026-08-16), DOI 10.5281/zenodo.21966646, concept DOI 10.5281/zenodo.21966645 (source
@@ -92,19 +93,33 @@ record-wide `STANDING.md` and `RETRACTIONS.md`, the Zenodo listing, KIL1's metad
 
 ## What a person must check before filing
 
-1. **The references** come from `closure_2026_12_04/OORT1EC_citation_lookup/CITATIONS.md`, a PROVISIONAL look-up by a web
-   summariser: only entries READ ON THE PAGE are printed in full; PARTLY READ entries (the 2017 preprint, the CODE web page,
-   the JPL web citation) print only their seen fields and are labelled "partly checked". Each must be checked against the
-   publisher, arXiv or ADS page. The prior-work paragraph states only what that file records from each abstract; no full
-   text was read. The classical latitude-pattern papers could not be read on a page and are not cited.
-2. **The alt values computed from the lane's routine** (D12): x_ext, y_extN, r_M, r_eq, the alt tangential force and the
+References: two PROVISIONAL web look-ups by summarisers, `closure_2026_12_04/OORT1EC_citation_lookup/CITATIONS.md` (first)
+and `closure_2026_12_04/REFCHK1_second_reference_check/REFCHECK.md` (second, departure D13). Each printed reference says
+"read on two pages" (every printed field matched on a second page: entries 2, 4, 5, 7, 8, 9, 10, 11) or "read on one page"
+(1, 3, 6). No field was filled or resolved by this kit. Still open:
+
+1. **Entry 6, Heisler and Tremaine (1986): the author list differs between two records** (two authors on the university
+   portal both look-ups read; one author, "Heisler, J.", in the DOI record). The erratum prints the two-author form with
+   "author list differs between two records; to be checked at the publisher". Check it at the publisher (ScienceDirect) or
+   ADS, which neither look-up could read.
+2. **Entries read on one page only:** 1 (the JPL web citation: the SSD About page's form; the retrieval date 2026-12-03 is
+   from the lane's fetch log and cannot be checked on a page) and 3 (the CODE web catalogue: only its own page exists;
+   "fetched from apollo.astro.amu.edu.pl" is from the fetch log).
+3. **Entries 12 and 13 (Matese and Whitman 1989; Matese and Lissauer 2004): bibliographic record only; content not read.**
+   They are cited only as the papers usually cited for the latitude pattern. Whether they say what that implies needs a
+   reading of the papers. The third classical paper (section D of REFCHECK.md) was not found on any record page and is not
+   listed.
+4. **"From one page" summaries in Prior work:** the 2024 paper's binding-energy sentence (the second page gave a fragment),
+   the "with the external field" clause of the 2010 paper, and the 1986 tide mechanism; a person should read those
+   abstracts. Neither look-up read a full text.
+5. **The alt values computed from the lane's routine** (D12): x_ext, y_extN, r_M, r_eq, the alt tangential force and the
    alt 1/a shift are not lane numbers; the routine reproduces every canonical lane figure first. A person may prefer a lane
    to print them.
-3. **"About 30 times"** the vertical tide is the lane's canonical figure; the lane does not state its averaging and gives
+6. **"About 30 times"** the vertical tide is the lane's canonical figure; the lane does not state its averaging and gives
    no alt figure (the review's own estimate at peak angles is about 43 / 51).
-4. **The creators block** in each mode (above).
-5. **The publication date** is left to Zenodo (neither metadata file sets one, as version 1's did not).
-6. That version 1 is still the latest version of the concept (the script checks it at publish time and stops if not).
+7. **The creators block** in each mode (above): version 2 carries version 1's block unchanged; standalone carries KIL1's.
+8. **The publication date** is left to Zenodo (neither metadata file sets one, as version 1's did not).
+9. That version 1 is still the latest version of the concept (the script checks it at publish time and stops if not).
 
 ## Not in the lanes, therefore not in the erratum
 

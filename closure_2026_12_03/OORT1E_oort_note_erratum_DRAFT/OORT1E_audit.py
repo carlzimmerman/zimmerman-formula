@@ -31,6 +31,7 @@ FETCH_LOG = "closure_2026_12_03/OORT1_oort_cloud_efe_test/FETCH_LOG.md"
 ZREC = "closure_2026_12_02/DR4FRZ_freeze_proof/zenodo_records.json"
 KIL1_BODY = "closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_note_body.tex"
 CITE = "closure_2026_12_04/OORT1EC_citation_lookup/CITATIONS.md"
+REFCHK = "closure_2026_12_04/REFCHK1_second_reference_check/REFCHECK.md"
 NOTE_META = "opus_48_extended_research/papers/OORT_CLOUD_EFE_INSTRUMENT.zenodo.json"
 RECORD_WIDE = ("STANDING.md", "RETRACTIONS.md", ZREC, KIL1_META, KIL1_BODY)
 HOMEPAT = (b"/" b"Users/", b"/" b"home/", b"C:" b"\\Users", b"carl" b"zimmerman")      # any platform, and the username (S13)
@@ -79,7 +80,8 @@ def load():
                 metasa=json.load(open(os.path.join(HERE, "OORT1E.zenodo_standalone.json"))),
                 kil1=json.loads(git("show", f"HEAD:{KIL1_META}") or b"{}"), plan=json.load(open(os.path.join(HERE, "OORT1E_version2_plan.json"))),
                 build=rd("OORT1E_build.out"), mani=json.load(open(os.path.join(HERE, "OORT1E_archive_manifest.json"))),
-                pinb={k: (open(os.path.join(ROOT, k), "rb").read() if k in kitsrc else git("show", f"{pin}:{k}")) for k in srcs},
+                pinb={k: (open(os.path.join(ROOT, k), "rb").read() if k in kitsrc else git("show", f"{F.get('file_pin', {}).get(k, pin)}:{k}")) for k in srcs},
+                refchk=git("show", f"{F.get('file_pin', {}).get(REFCHK, pin)}:{REFCHK}") or b"",
                 headb={k: git("show", f"HEAD:{k}") for k in srcs}, kitsrc=kitsrc, cite=git("show", f"{pin}:{CITE}") or b"",
                 v1meta=json.loads(git("show", f"{pin}:{NOTE_META}") or b"{}"),
                 zrec_head=json.loads(git("show", f"HEAD:{ZREC}") or b"{}"), zip=open(os.path.join(HERE, ZIP), "rb").read(),
@@ -142,6 +144,7 @@ def tex_plain(t):
     t = t.replace("\\", "").replace("&", "\\&").replace("%", "\\%").replace("#", "\\#").replace("_", "\\_").replace("H₀", "H$_0$")
     t = t.replace(" x 1e-6", "$\\times10^{-6}$")
     t = re.sub(r"(-?\d+(?:\.\d+)?)e(-?\d+)", lambda m: f"${m.group(1)}\\times10^{{{int(m.group(2))}}}$", t)
+    t = t.replace("–", "--")
     for a_, b_ in UNI: t = t.replace(a_, b_)
     return re.sub(r"(?<![\\$])([<>])", r"$\1$", t)
 
@@ -339,7 +342,7 @@ def audit(A):
     mani = A["mani"]; cited = mani["cited_not_archived"]; ctxt = zb.get("OORT1E/CITED_NOT_ARCHIVED.txt", b"").decode()
     allb = {}
     for rel in set(cited) | set(k for k in zman if k != "CITED_NOT_ARCHIVED.txt"):
-        allb[rel] = (git("show", f"{F['pin']}:{rel}") if not rel.startswith(REL + "/") else (open(os.path.join(ROOT, rel), "rb").read() if os.path.isfile(os.path.join(ROOT, rel)) else b""))
+        allb[rel] = (git("show", f"{F.get('file_pin', {}).get(rel, F['pin'])}:{rel}") if not rel.startswith(REL + "/") else (open(os.path.join(ROOT, rel), "rb").read() if os.path.isfile(os.path.join(ROOT, rel)) else b""))
     laneeq_c = [rel for rel, h in cited.items() if git("show", f"{h}:{rel}") != allb.get(rel)]
     phr = {(a or b).encode() for rel, by in allb.items() for a, b in OWNER_PAT.findall(flat(by or b""))}
     leak = [nm for nm, b in zb.items() if any(p_ in flat(b).encode() for p_ in phr)]
@@ -377,7 +380,19 @@ def audit(A):
         not sd and not si, f"{len(decs)} decimals, {len(ints)} integers; stray {sd[:4]} {si[:4]}")
     fl = flat(A["fetchlog"]); cit = flat(A["cite"]).replace("`", "")
     bad14 = []
-    for eid, st, fields in F.get("references", []):
+    rcf = flat(A["refchk"])
+    kit2 = A["refchk"].decode().split("## Kit 2")[1].split("## Every DIFFERS")[0]
+    two = {int(x) for x in re.search(r"fully matched on a second page \*\*\d+\*\* \(([\d, ]+)\)", flat(kit2)).group(1).split(",")}
+    dif = int(re.search(r"\*\*with a DIFFERS \d+\*\* \((\d+),", flat(kit2)).group(1))
+    rows = {int(m.group(1)): m.group(0) for m in re.finditer(r"^\| (\d+) \|.*$", kit2, re.M)}
+    items = [x for x in A["tex"].split("References (PROVISIONAL")[-1].split("\\item ")[1:]]
+    for eid, st, fields, num in F.get("references", []):
+        item = norm(items[num - 1]) if num - 1 < len(items) else ""
+        if eid.startswith("D-"):
+            if st != "REFCHECK SECTION D" or "bibliographic record only; content not read" not in item: bad14.append(f"{eid}: label")
+            for f_ in fields:
+                if re.sub(r"^doi:", "", f_) not in rcf: bad14.append(f"{eid}:{f_[:30]} not in REFCHECK.md")
+            continue
         real = F["text"].get(f"cite.{eid}.status")
         if st != real or real not in ("READ ON THE PAGE", "PARTLY READ"): bad14.append(f"{eid}:{st}")
         if real == "PARTLY READ" and eid not in ("A5", "A6", "C3"): bad14.append(f"{eid}:partly")
@@ -385,13 +400,19 @@ def audit(A):
         for f_ in fields:
             core_ = re.sub(r"^(doi:|arXiv:|data retrieved )", "", f_)
             if core_ not in cit and core_ not in fl: bad14.append(f"{eid}:{f_[:30]}")
+        first = fields[0].split()[0] if eid in ("A5", "A6") else fields[0].split(",")[0].split()[-1]
+        if num not in rows or first not in rows[num]: bad14.append(f"{eid}: REFCHECK row {num} is not this entry")
+        want = "read on two pages" if num in two else "read on one page"
+        other = "read on one page" if num in two else "read on two pages"
+        if want not in item or other in item: bad14.append(f"{eid}: label not '{want}'")
+        if (num == dif) != ("author list differs between two records; to be checked at the publisher" in item): bad14.append(f"{eid}: DIFFERS note")
     sec = pt.split("References (PROVISIONAL")[-1] if "References (PROVISIONAL" in pt else ""
     tsec = A["tex"].split("References (PROVISIONAL")[-1]
     nitems = len(re.findall(r"\\item ", tsec))
-    for eid, st, fields in F.get("references", []):
+    for eid, st, fields, num in F.get("references", []):
         if eid not in ("A5", "A6") and norm(fields[2])[:30].lower() not in sec.lower(): bad14.append(f"{eid} title not in PDF")
-        if st == "PARTLY READ" and "partly checked" not in tsec: bad14.append(f"{eid} not labelled partly checked")
-    chk("A14 references: only entries of CITATIONS.md READ ON THE PAGE (PARTLY READ: seen fields only, labelled partly checked) or FETCH_LOG.md fields; each title in the PDF",
+        if st == "PARTLY READ" and eid in ("A5", "A6") and "partly checked" not in tsec: bad14.append(f"{eid} not labelled partly checked")
+    chk("A14 references against both look-ups: fields from CITATIONS.md READ ON THE PAGE (PARTLY READ: seen fields), FETCH_LOG.md or REFCHECK.md section D; labels 'read on two / one page' as REFCHECK.md's kit 2 verdicts; the DIFFERS note; 'bibliographic record only' on section D entries; each title in the PDF",
         F.get("references") and not bad14 and nitems == len(F["references"]), f"{len(F.get('references', []))} references; bad {bad14[:4]}; entries {nitems}")
     pl = A["plan"]; inh = pl.get("inherited_from_version_1", [])
     loc = [f_["name"] for f_ in inh if not os.path.isfile(os.path.join(ROOT, pl["local_copies_of_version_1_files"].get(f_["name"], "")))
@@ -445,6 +466,8 @@ if __name__ == "__main__":
     B = copy.deepcopy(A); lab = "the Sun's Newtonian pull (canonical, the lane's figure);"
     B["body"] = B["body"].replace(lab, "the Sun's Newtonian pull;", 1); B["tex"] = B["tex"].replace(lab, "the Sun's Newtonian pull;", 1)
     TW.append(("T-n a canonical-only figure printed without its footing label (body and TeX agree)", B))
+    B = copy.deepcopy(A); B["tex"] = B["tex"].replace("13-26, doi:10.1016/0019-1035(86)90060-6; read on one page", "13-26, doi:10.1016/0019-1035(86)90060-6; read on two pages", 1)
+    TW.append(("T-o a reference labelled 'read on two pages' that REFCHECK.md did not match twice (the 1986 paper)", B))
     out = ["OORT1E deposit audit twins (DRAFT, NOT FILED)"]; nb = 0
     for nm, B in TW:
         res = audit(B); _, ok, last = report(res, "twin"); nb += (not ok)
