@@ -163,3 +163,91 @@ The two samples overlap and are not independent. The catalogue's own selection i
 to 2015. The quality-scale reading (classes kept) is PROVISIONAL. Every modelling caveat of the first result still
 applies. A decisive run needs about 230 or more Oort-spike comets with original orbits. Nothing was found on the host
 that answered, and nothing else was fetched.
+
+---
+
+## Addendum 2026-12-04 (Amendments A2 and A3): the CODE catalogue
+
+> **UNDECIDED on both footings (primary reading, 261 comets; power 0.620 canonical / 0.618 alt, above the 0.5 gate).**
+> **Second reading (180 comets not among the 87 of the A1 look): NO POWER on both footings (power 0.380 / 0.361).**
+> V = +0.0615 +- 0.0160: 2.6 sigma below Newton = form B (+0.1036), at the Newton floor (-0.04 sigma), 3.5 / 3.6 sigma
+> above the unscreened law (+0.0048 / +0.0039). But the control of dynamically old comets from the same catalogue reads
+> V_ctrl = +0.073 +- 0.034, so the one-sided selection bound is B = 0.141 and the selection-free value can lie anywhere
+> in [V - B, V] = [-0.079, +0.062]: that interval reaches past the unscreened prediction, so A2's rule gives UNDECIDED.
+> Information only. Earlier results above stand unchanged.
+
+Amendments `AMENDMENT_A2_CODE_CATALOGUE.md` (589a90f4fa) and `AMENDMENT_A3_TEXT_EXPORT_ONLY.md` (da1e07eb1c), each
+committed alone before any statistic; owner decisions `OWNER_DECISION_2026-12-03_OORT1_THIRD_FETCH_CODE_CATALOGUE.md` and
+`OWNER_DECISION_2026-12-03_OORT1_RUN_ON_TEXT_EXPORT.md`; fetch and cap stop in `FETCH_LOG.md`; departure D-OORT1-02.
+Frame check `oort1_code_frame_check.py` / `.out` (4f086dce2d); run code `oort1_data_code.py`, `oort1_a2_lib.py`
+(40ad8621c7); numbers `oort1_data_code.out`, `oort1_data_code_result.json`, `oort1_twin_mutate_code.out`. Not blind (A2
+section 0, A3, D-OORT1-02). kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Nothing is
+adopted; no registered label changes. Nothing here says the data confirm, support, rule out or close anything.
+
+### In plain words
+
+CODE gives enough new comets (261) for the frozen test to have power for the first time. Their aphelia avoid the
+Galactic equator and poles: V is about 60 % of Newton's value, right at the floor the criteria allow for contamination,
+and well above the near-zero value of the unscreened law. Taken alone, by the frozen words, that would read NO
+ANISOTROPY BEYOND THE NEWTONIAN TIDE. A2, written before the data, added one more check: comets discovered over a
+century may be missed near the Milky Way's plane, and that alone would raise V. The check uses the catalogue's own
+dynamically old comets, which the tide should barely shape. They show V = +0.073 +- 0.034, almost as high as the new
+comets. Two readings follow at equal strength. (a) A discovery deficit near the Galactic plane inflates V for every comet
+in the catalogue; then the new comets' own excess is not measured, and the unscreened law's near-zero value is not
+excluded. (b) The old comets still carry a Galactic-tide signature of their own (A2 section 3 named this possibility:
+it makes B too large); then the new comets' V reads as the Newtonian pattern diluted toward the floor. The data here cannot
+tell (a) from (b), so the word is UNDECIDED.
+
+### The sample (A2 section 1 with A3)
+
+Text export only: 369 preferred original-stage orbits (sha256 96ab1ecd...ff94), all parsed; no fragment pairs. Frame
+gate (A3): all 100 comets of J/MNRAS/472/4634 found; angle between the two catalogues' perihelion directions median
+0.000 deg, maximum 0.005 deg, 100 % within 1 deg: PASS. Original 1/a in [-200, +100) x 1e-6 au^-1: 292; and drecip(a)
+<= 20 (Q-D): **261** (81 of the 87 among them). Kept 1/a from -48.8 to +93.0 (median +36.6); q from 0.01 to 14.1 au
+(median 3.59). Control (1/a >= +100, drecip(a) <= 20): **51**.
+
+### Readings (per footing; distances in sigma; V - B uses B = 0.1406)
+
+| reading | footing | N | power | word | V | sigma | d Newton = form B | d Newton floor | d unscreened | d slight | at V - B: d Newton / floor / unscreened / slight |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| primary | canonical | 261 | 0.620 | **UNDECIDED** | +0.0615 | 0.0160 | -2.63 | -0.04 | +3.53 | +3.31 | -11.39 / -8.81 / -5.24 / -5.45 |
+| primary | alt | 261 | 0.618 | **UNDECIDED** | +0.0615 | 0.0160 | -2.63 | -0.04 | +3.59 | +3.08 | -11.39 / -8.81 / -5.18 / -5.68 |
+| not among the 87 | canonical | 180 | 0.380 | **NO POWER** | +0.0525 | 0.0196 | -2.57 | -0.47 | +2.43 | +2.24 | -9.74 / -7.64 / -4.74 / -4.93 |
+| not among the 87 | alt | 180 | 0.361 | **NO POWER** | +0.0525 | 0.0196 | -2.57 | -0.47 | +2.48 | +2.06 | -9.74 / -7.64 / -4.70 / -5.12 |
+
+Predictions for the primary sample: Newton = form B +0.1036 (floor +0.0622), unscreened +0.0048 / +0.0039, slight
++0.0083 / +0.0120. V - B = -0.079 (primary), -0.088 (second). For information only: the frozen words on V alone, without
+A2's bound, would read NO ANISOTROPY BEYOND THE NEWTONIAN TIDE on the primary sample; A2 replaced that rule before the
+data, so it is not the word.
+
+Second path: eta = 0.74 +- 0.16 (primary), 0.60 +- 0.20 (second); Newton band 0.6-1.0, unscreened mocks about 0.1.
+
+### Sensitivity (no word; V, then d from Newton = form B / floor / unscreened canonical, alt)
+
+- q >= 3.35 au: N = 139, V = +0.062 +- 0.022; -1.84 / +0.01 / +2.59, +2.63.
+- strict spike 1/a in [0, 50): N = 189, V = +0.058 +- 0.019; -2.47 / -0.23 / +2.88, +2.94.
+- no uncertainty cut: N = 292, V = +0.059 +- 0.015; -2.92 / -0.23 / +3.49, +3.56.
+- in neither earlier look (not among the 87 nor the 81): N = 154, V = +0.057 +- 0.020; -2.28 / -0.24 / +2.58, +2.63.
+
+### Twins at N = 261, control 51
+
+T1 (unscreened recovered) 0.956 PASS; T1b (Newton recovered) 1.000 PASS; T2 (strong selection: no AP word 1.000, within 2
+sigma of V_N 0.948) PASS; T3 (great circle not AP) 1.000 PASS; T4 (one digit of the export mutated: refused) PASS; T5a 8 of 8
+cells PASS; T5b 8 of 8 cells PASS under the A2 rule (unscreened truth NN + SD at most 0.002; the frozen words alone read an
+unscreened truth as NN in 0.17-0.20 at a 30 % plane deficit and 0.94 at 60 %).
+
+### Information only
+
+- The control's V (+0.073 +- 0.034, 2.1 sigma above zero) is the number that decides the word. Whether it measures
+  discovery selection or a tidal signature of old comets is not known. A2's forecast assumed a control of about 74. With
+  51 comets sigma_ctrl is 0.034, so B is at least about 0.07 even for a control with V_ctrl = 0.
+- Centre-axis index G = +0.077 +- 0.015 (frozen as not used); |sin b| counts in six bins: 25, 46, 65, 54, 55, 16.
+- V is lower here (+0.062) than in the A1 look's 87 large-q comets (+0.078); the q >= 3.35 au half gives +0.062.
+
+### Caveats
+
+Not blind (both earlier looks; the over-cap page opened, D-OORT1-02). The control rule, the T5 selection model and the
+Q-D threshold are A2's PROVISIONAL choices. Every modelling caveat of the first result still applies. CODE is close to
+complete by discovery from 1900 to 2021, so its selection is a century of discovery; the old-comet control is the only
+in-catalogue measure of it. To make UNDECIDED decidable, the bias of V under discovery selection would have to be pinned
+down independently. That needs a larger or better-understood control, or discovery positions. Neither is here.
