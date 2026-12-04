@@ -1,0 +1,52 @@
+QAC2 forecast and twins (criteria ae09cad302). POST HOC, information only. Mocks only; no subsample of data fitted.
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+dr4 rows 2827692 (sha256 12a1ee61e5e23ada): baseline 2150487, flagged 677205; dr3 rows 1614173 (sha256 7cded2ced8fe1c99), finite 1614173
+truth (full baseline, l_max 6, replica): g_R 2.6600e-10, kept 2150225 of 2150487; mock universe 2150225 of 2150487 (flagged 677205 of 677205)
+split meta: {"G_tertiles": [19.842267990112305, 20.384737014770508], "q_tertiles": [0.9016538922535913, 1.1147832593729552]}
+  H: |b|<30 N 715770; |b|>=30 N 1434717
+  G1: |b|<20 N 344025; 20<=|b|<40 N 743962; |b|>=40 N 1062500
+  G2: b>0 N 1118126; b<0 N 1032361
+  E1: |beta|<25 N 783609; 25<=|beta|<50 N 809754; |beta|>=50 N 557124
+  E2: beta>0 N 1082608; beta<0 N 1067879
+  M: G<19.842 N 716828; 19.842<=G<20.385 N 716827; G>=20.385 N 716832
+  Q: q<0.902 N 716829; 0.902<=q<1.115 N 716829; q>=1.115 N 716829
+  R: in DR3 N 1463725; new in DR4 N 686762
+weight rows 52; flagged row 1
+
+== Calibration and power (500 Rademacher mocks; z_K = 2.974; difference 0.5e-10) ==
+  full-sample chi2/dof at l_max 6 (truth) = 1.203; formal sigma below is uninflated x sqrt(that)
+  H   |b|<30                       mock offset -0.0627; sd_mock(D) 0.3703 (formal 0.3649, ratio 1.015); part sd 0.3567 / formal 0.3543; power 0.052 -> NO POWER (no word)
+  G1  |b|<20                       mock offset -0.4514; sd_mock(D) 1.2989 (formal 1.2521, ratio 1.037); part sd 1.2941 / formal 1.2506; power 0.005 -> NO POWER (no word)
+  G1  20<=|b|<40                   mock offset -0.0604; sd_mock(D) 0.1704 (formal 0.1824, ratio 0.934); part sd 0.1632 / formal 0.1709; power 0.484 -> NO POWER (no word)
+  G1  |b|>=40                      mock offset -0.0967; sd_mock(D) 0.1998 (formal 0.2069, ratio 0.966); part sd 0.1401 / formal 0.1459; power 0.319 -> NO POWER (no word)
+  G2  b>0                          mock offset -5.3630; sd_mock(D) 4.4059 (formal 4.4241, ratio 0.996); part sd 3.1895 / formal 3.0958; power 0.003 -> NO POWER (no word)
+  E1  |beta|<25                    mock offset +0.1658; sd_mock(D) 0.5908 (formal 0.6095, ratio 0.969); part sd 0.5867 / formal 0.6056; power 0.017 -> NO POWER (no word)
+  E1  25<=|beta|<50                mock offset +0.0304; sd_mock(D) 0.0989 (formal 0.1003, ratio 0.986); part sd 0.0703 / formal 0.0734; power 0.981 -> POWERED
+  E1  |beta|>=50                   mock offset -0.0440; sd_mock(D) 0.3743 (formal 0.3512, ratio 1.066); part sd 0.3635 / formal 0.3448; power 0.051 -> NO POWER (no word)
+  E2  beta>0                       mock offset +2.1117; sd_mock(D) 2.7340 (formal 2.7448, ratio 0.996); part sd 1.9748 / formal 1.9674; power 0.003 -> NO POWER (no word)
+  M   G<19.842                     mock offset +0.0096; sd_mock(D) 0.1273 (formal 0.1263, ratio 1.008); part sd 0.0547 / formal 0.0543; power 0.830 -> POWERED
+  M   19.842<=G<20.385             mock offset -0.0103; sd_mock(D) 0.1412 (formal 0.1425, ratio 0.991); part sd 0.1282 / formal 0.1324; power 0.715 -> NO POWER (no word)
+  M   G>=20.385                    mock offset -0.0062; sd_mock(D) 0.2288 (formal 0.2308, ratio 0.991); part sd 0.2235 / formal 0.2252; power 0.215 -> NO POWER (no word)
+  Q   q<0.902                      mock offset -0.0658; sd_mock(D) 0.1088 (formal 0.1134, ratio 0.959); part sd 0.0834 / formal 0.0879; power 0.948 -> POWERED
+  Q   0.902<=q<1.115               mock offset +0.0661; sd_mock(D) 0.1072 (formal 0.1050, ratio 1.021); part sd 0.0858 / formal 0.0859; power 0.954 -> POWERED
+  Q   q>=1.115                     mock offset +0.0209; sd_mock(D) 0.2229 (formal 0.1992, ratio 1.119); part sd 0.2180 / formal 0.1910; power 0.232 -> NO POWER (no word)
+  R   in DR3                       mock offset -0.0284; sd_mock(D) 0.1705 (formal 0.1530, ratio 1.114); part sd 0.0530 / formal 0.0535; power 0.484 -> NO POWER (no word)
+  U   unreliable_astrometry flagged mock offset -0.0109; sd_mock(D) 0.5972 (formal 0.5746, ratio 1.039); part sd 0.5923 / formal 0.5725; power 0.016 -> NO POWER (no word)
+  ladder FULL: sd_mock[g_R(l) - g_R(3)] l1 0.0186 (offset +0.1012), l2 0.0108 (offset +0.0041), l4 0.0157 (offset +0.0241), l5 0.0181 (offset +0.0244), l6 0.0224 (offset -0.0081)
+  ladder |b|<30: sd_mock[g_R(l) - g_R(3)] l1 0.3480 (offset +0.0339), l2 0.3410 (offset +0.1898), l4 1.1026 (offset -0.1403), l5 3.3474 (offset +0.1291), l6 11.7624 (offset -0.4452)
+  ladder |b|>=30: sd_mock[g_R(l) - g_R(3)] l1 0.0668 (offset +0.2938), l2 0.0346 (offset +0.0105), l4 0.1318 (offset +0.1950), l5 0.1387 (offset +0.2112), l6 0.3824 (offset +0.0853)
+  path 2 (cells + polynomial basis) on H: offset -0.0376, sd 0.3856; sd(D2 - D1) 0.1037 -> agreement tolerance 3 x = 0.3112; corr(D1, D2) 0.963; path-2 power 0.047
+
+== Twins (10 fresh mock skies each, seed 20261211) ==
+  TW1 uniform +0.5e-10: full-sample shift +0.538; reads uniform in 9 of 10 (pass >= 9) -> PASS
+  TW2 |b| < 20 only: in-band amplitude 2.238e-10 (full-sample response 0.223 per unit); G1 |b|<20 z = [2.53, 0.13, 0.83, 1.93, 2.81, 1.62, 0.76, 1.74, 3.14, 3.32]; flagged 0 of 10 (pass >= 8) -> FAIL
+  TW3b g_R reversed on b < 0: G2 z = [0.5, 1.1, 2.3, 1.6, 0.3, 0.4, 0.8, 0.6, 1.6, 0.6]; flagged 0 of 10 (pass >= 9) -> FAIL
+  TW3a conversion mutated (Galactic x row negated): g_R -2.668 -> R1 would FAIL (CAUGHT); unmutated R1 path g_R 2.6685, kept 2150225 -> PASS (the full-sample value is QAC1's, already known)
+
+== Paired release test forecast: 1463672 common sources (baseline kept by the frozen full-sample fit and in DR3) ==
+  sd_mock of g_R(Delta) 0.1496 (g_phi 0.1528, a_z 0.1711); power at 0.5e-10 with |z| >= 3: 0.634 -> NOT DECIDABLE
+  TWP +0.5e-10 injected: z = [4.36, 2.23, 4.35, 2.99, 3.13, 2.44, 4.3, 3.18, 1.73, 3.24]; detected 6 of 10 (pass >= 8); null quiet 10 of 10 (pass >= 9) -> FAIL
+
+TWINS: A TWIN FAILED -> the lane word will be NO WORD
+Powered comparisons: E1 25<=|beta|<50, M G<19.842, Q q<0.902, Q 0.902<=q<1.115
+Unpowered (no word): H |b|<30, G1 |b|<20, G1 20<=|b|<40, G1 |b|>=40, G2 b>0, E1 |beta|<25, E1 |beta|>=50, E2 beta>0, M 19.842<=G<20.385, M G>=20.385, Q q>=1.115, R in DR3, U unreliable_astrometry flagged
