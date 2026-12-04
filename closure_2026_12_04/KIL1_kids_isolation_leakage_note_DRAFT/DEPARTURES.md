@@ -74,3 +74,36 @@ The kit is revised. Still DRAFT, NOT PUBLISHED. The statements of FROZEN_CRITERI
 - Page limit: 4 to 5 pages may become 6 if the added material needs it.
 
 Every finding's disposition is in `REVIEW_RESPONSE.md`. The review file is not edited.
+
+## D8 (second revision: corrected sources, a fourth analysis, references; committed alone before the rebuild)
+
+Three things changed after the D7 build (coordinating session's request of 2026-12-04). Still DRAFT, NOT PUBLISHED.
+
+1. **Corrected sources.** KSY1, KSI1 and KSI2 were corrected by their own chat after the review of this note (commit
+   0dc76c6d96 locally; e9fb87e02a on origin): KSY1 `ADDENDUM_2026-12-04_REVIEW.md` and a RESULT pointer; KSI1 RESULT
+   corrections and departure D10; KSI2 RESULT corrections. The source hashes recorded by the D7 build are stale. The
+   rebuild re-reads every file. Where a corrected lane file now states what the note took from the review or from this
+   kit's own count, the note cites the lane instead:
+   - the KSI1 veto's volume (about 6.6 x B21's sphere, 2.0 x W10's window, at z = 0.15) is read from KSI1 DEPARTURES
+     D10, no longer from `REVIEW_INDEPENDENT.md` (which stops being a source of numbers);
+   - the host-free / f30 / f20 overlap and the per-bin table are read from KSY1's addendum; this kit's own count
+     (`KIL1_count_overlap.json`) is kept as a second route and must agree (audit, Lean);
+   - the 6.84 / 6.83 sigma and the explanation of the two `gap_G1M` values are KSY1's addendum's.
+2. **A fourth analysis, HFG1** (`closure_2026_12_04/HFG1_host_free_g11a_own_errors/`; criteria a002f8b038, result
+   8e3fb67737 on origin; POST HOC, not blind). Its words are quoted exactly as `hfg1.json` / `hfg1.out` give them, with
+   "No recommendation" from its RESULT.md. It replaces the unsourced "+0.05 dex" model rise and ISO1's counts-only
+   shift: the -0.179 dex host-free drop is split by HFG1's information script into a data part and a model part, and
+   the neighbour term's share at 0.5-1.1 and 1.3-2.7 Mpc is carried for host-free and for W10. The convergence test
+   (host windows 345 and 460 Mpc against 230) is reported with what it does and does not say about the
+   projected-environment reading. The three-readings table gains HFG1's readings for and against each.
+3. **References.** A reference list is added, built only from
+   `closure_2026_12_04/KIL1C_citation_lookup/CITATIONS.md` (origin 04c31aa369; PROVISIONAL web look-ups): entries with
+   status READ ON THE PAGE in full; PARTLY READ entries only with the fields that file marks as seen, or the dataset
+   named without a citation; no field filled by this kit. The phrase "as the record transcribes it" for B21's trusted
+   radius is replaced by the quotation that file gives, attributed to the arXiv version (Appendix A), with a note that
+   the journal text was not read. The DESI catalogue's LOGMSTAR is given with the caveat that its unit was not
+   resolved. "KiDS DR4.1" is replaced by the KiDS-1000 (DR4) SOM-gold catalogue, as the look-up suggests.
+
+Changes to the kit: sources, the facts file, the Lean certificate and the audit (second json route, placement rules,
+twins) are extended to the new numbers; the page limit stays at 6. The frozen criteria's statements that D7 changed
+stay changed; nothing else in them changes.
