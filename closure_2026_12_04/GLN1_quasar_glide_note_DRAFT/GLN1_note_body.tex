@@ -1,0 +1,109 @@
+% GLN1 note body (DRAFT, NOT PUBLISHED). Filled by GLN1_build.py: every double-angle placeholder is a key read by GLN1_sources.py at the pin.
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em
+\setlength{\parskip}{3pt}
+\newcommand{\acc}{$\times10^{-10}$\,m\,s$^{-2}$}
+\newcommand{\kmm}{km\,s$^{-1}$\,Myr$^{-1}$}
+\title{The Gaia DR4 Quasar Glide and the Circular-Orbit Acceleration at the Sun: a Quantified Excess\\[4pt] \large Information only: the measured glide against $V_c^2/R_0$, under stated error treatments, with the checks made and three readings at equal strength}
+<<r('wbd1.author_tex')>>
+\date{4 December 2026 \quad (note GLN1)}
+\begin{document}
+\maketitle
+\vspace{-8pt}\small
+\noindent\textbf{AI-assisted research programme; not peer reviewed. Information only. This note re-states numbers already computed and seen in the record's analyses; it makes no new measurement and is not blind. The glide measurement (analysis QAC1) fixed its selection, fit and error budget in a commit before any quasar proper motion was read; the search for where the excess lives (QAC2) is POST HOC. Frozen words first: QAC2 <<w('q2.word')>> (split word <<w('q2.split')>>, release-test word <<w('q2.release')>>; supplementary joint fit, information only, <<w('q2.J')>>). The record's own circular speed at the Sun (analysis MWD1) is an information row at no weight from a rotation curve self-built by this project, and it is not a Gaia-only number. QAC1 also scored model bands; those labels compare models of the Galaxy and are not part of this note, which compares no theory of gravity. Statements read from web pages (QAC3, QAC4) are PROVISIONAL: read through a page summariser and not checked against the source PDFs.}
+
+\paragraph{Summary.} The Gaia DR4 quasar proper motions carry a dipole \emph{glide}, the aberration drift caused by the acceleration of the Solar System's barycentre relative to the quasars. The record's own DR4 fit gives the component towards the Galactic centre $g_R = <<n('q1.g')>> \pm <<n('q1.s_stat')>>$ (statistical) \acc; the Gaia Collaboration's DR4 paper~[<<rn('GDR4')>>] gives $a_X = <<n('c3.aX',2)>> \pm <<n('c3.s_aX',2)>>$ \kmm{} $= <<n('d.col_g')>> \pm <<n('d.col_s')>>$ \acc{} (PROVISIONAL). A circular orbit of radius $R_0$ has radial acceleration $V_c^2/R_0$: <<n('mw.8178.g')>> \acc{} from the record's own DR4 circular speed at $R_0 = <<n('mw.8178.R0')>>$\,kpc, and <<n('c4.exp',2)>> $\pm$ <<n('c4.s_exp',2)>> \kmm{} $= <<n('d.exp_g')>> \pm <<n('d.exp_s')>>$ \acc{} as printed in the Gaia EDR3 paper~[<<rn('EDR3')>>] (PROVISIONAL). The measured values are larger by <<n('d.pct_min',1)>> to <<n('d.pct_max',1)>>\,\%; Table~1 gives each difference in $\sigma$ under three stated error treatments, from <<n('d.z_min',1)>> to <<n('d.z_max',1)>>$\sigma$. Splits of the quasar sample show no part that carries the excess (largest $|z|$ <<n('q2.zmax',2)>>, at low power), and on the same sources DR4 sits $<<v('q2.pair.g')>> \pm <<n('q2.pair.sd')>>$ \acc{} above DR3, <<n('d.pair.share',0)>>\,\% of the excess. The excess has been stated in words before, by the Gaia Collaboration itself, and VLBI papers note maser-based expectations below their values (PROVISIONAL; Section~6); what this note adds is the quantification on DR4 values with the record's own DR4 circular speed, the splits and the same-source release comparison. Three readings are set out at equal strength; the note decides between none.
+
+\section{The measured glide}
+\textbf{What it is.} A constant acceleration $\mathbf a$ of the barycentre changes the aberration of every distant source at the rate $\mathbf a/c$ projected on the sky: a dipole (degree-1 spheroidal) field in proper motion. Quasars have no proper motion of their own at this level, so the glide measures the barycentre's acceleration relative to the distant quasars; no distance, parallax or rotation curve enters. The data are Gaia DR4~[<<rn('GMIS')>>, <<rn('GREL')>>]. $g_R$ (or $a_X$) is its component towards the Galactic centre, $g_\phi$ towards Galactic longitude 90$^\circ$, $a_z$ towards the north Galactic pole.
+\textbf{The record's fit} (QAC1). Gaia-CRF4 sources with five- or six-parameter solutions, flagged unreliable astrometry dropped, no magnitude or latitude cut: <<i('q1.n_of')>> sources, <<i('q1.n_kept')>> kept after iterated clipping at <<n('q1.clip',1)>> times the median normalised residual. Glide, frame spin and vector spherical harmonics up to degree $l_{\max} = <<n('q1.lmax_base',0)>>$ are fitted together, each source weighted by its proper-motion covariance. Amplitude $<<n('q1.A')>> \pm <<n('q1.sA')>>$\,$\mu$as\,yr$^{-1}$ towards $(l, b) = (<<n('q1.l',1)>>, <<n('q1.b',1)>>)^\circ$; $g_\phi = <<v('q1.gphi')>> \pm <<n('q1.s_gphi')>>$, $a_z = <<v('q1.az')>> \pm <<n('q1.s_az')>>$ \acc. Error budget for $g_R$ (\acc): statistical <<n('q1.s_stat')>>; fit degree (largest change over $l_{\max}$ 4--8) <<n('q1.s_lmax')>>; bright against faint half <<n('q1.s_mag')>>; together <<n('d.meas')>>. QAC1 also froze a \emph{model floor} of <<n('q1.floor_pct',0)>>\,\% of the measured value (<<n('q1.s_floor')>>) for the Sun's peculiar acceleration from non-axisymmetric pulls and the LMC; with it the total is <<n('q1.s_total')>>.
+\textbf{The Collaboration's fit} (QAC3's read of [<<rn('GDR4')>>], PROVISIONAL): <<i('c3.n')>> sources with $G^* \le <<n('c3.Gcut',1)>>$, $l_{\max} = <<n('c3.lmax',0)>>$ (chosen <<t('c3.lmax_arb')>>), bootstrap errors; amplitude $<<n('c3.A',2)>> \pm <<n('c3.sA',2)>>$\,$\mu$as\,yr$^{-1}$ towards $(l, b) = (<<n('c3.l',1)>>, <<n('c3.b',1)>>)^\circ$; $a_X = <<n('c3.aX',2)>> \pm <<n('c3.s_aX',2)>>$ \kmm. QAC3 notes that <<t('c3.one_error')>> (no separate systematic). With QAC3's constant 1 \kmm{} = <<n('c3.K11',5)>>$\times10^{-11}$\,m\,s$^{-2}$ this is $a_X = <<n('d.col_g')>> \pm <<n('d.col_s')>>$ \acc, equal to QAC3's own conversion (PROVISIONAL inputs). The record's and the Collaboration's values differ by <<v('d.colrec')>> \acc{} (amplitudes by <<v('d.colrecA',3)>>\,$\mu$as\,yr$^{-1}$); they are fits to largely the same quasars with different cuts, clipping and degree (PROVISIONAL), so no $\sigma$ is given for that difference.
+
+\section{The expected value $V_c^2/R_0$}
+For a circular orbit of radius $R$ in a steady, axisymmetric disc the radial acceleration is $V_c^2/R$, whatever law of gravity produces the potential: it is the kinematics of the orbit, not a model of the force. The comparison below therefore does not depend on a theory of gravity. It depends on $V_c(R_0)$, on $R_0$, and on whether the Sun's acceleration relative to the quasars is only that of a circular orbit.
+\textbf{(i) As printed} (Gaia EDR3 paper~[<<rn('EDR3')>>], through QAC4, PROVISIONAL): from $R_0 = <<n('c4.exp_R0')>>$\,kpc~[<<rn('GR19')>>], the Sgr~A* proper motion <<n('c4.sgra')>>\,mas\,yr$^{-1}$ along the plane~[<<rn('RB20')>>] and the Sun's peculiar velocity <<n('c4.vsun',2)>>\,km\,s$^{-1}$~[<<rn('S10')>>], the expected term is <<n('c4.exp',2)>> $\pm$ <<n('c4.s_exp',2)>> \kmm{} (<<n('c4.exp_uas',2)>> $\pm$ <<n('c4.s_exp_uas',2)>>\,$\mu$as\,yr$^{-1}$), i.e.\ $<<n('d.exp_g')>> \pm <<n('d.exp_s')>>$ \acc; QAC4's arithmetic gives the implied circular speed <<n('c4.exp_V',1)>>\,km\,s$^{-1}$.
+\textbf{(ii) The record's DR4 circular speed} (MWD1, information at no weight): $V_c(R_0) = <<n('mw.8178.Vc',2)>> \pm <<n('mw.8178.Vc_stat',2)>>$ (stat) $\pm$ <<n('mw.8178.Vc_syst',2)>> (syst)\,km\,s$^{-1}$ at $R_0 = <<n('mw.8178.R0')>>$\,kpc, from DR4 disc giants on a rotation curve self-built by this project (MWD1: ``<<t('mw.selfbuilt')>>''), so $V_c^2/R_0 = <<n('mw.8178.g')>> \pm <<n('mw.8178.g_stat')>>$ (stat) $\pm$ <<n('mw.8178.g_syst')>> (syst) \acc. MWD1 calls it ``<<t('mw.notgaia')>>'': the DR4 stars measure $v_{y,\odot} - V_c(R_0) = <<v('mw.8178.vyd',2)>>$\,km\,s$^{-1}$, and ``<<t('mw.moves')>>'' of the frame ($v_{y,\odot} = <<n('mw.8178.vy',2)>>$\,km\,s$^{-1}$, Sgr~A* based; its bracket contributes <<n('mw.syst.vy',2)>> of the <<n('mw.8178.Vc_syst',2)>>\,km\,s$^{-1}$). Assumptions: <<t('mw.assume')>>. At $R_0 = <<n('mw.8122.R0')>>$ and <<n('mw.8275.R0')>>\,kpc: $V_c = <<n('mw.8122.Vc',2)>>$ and <<n('mw.8275.Vc',2)>>\,km\,s$^{-1}$, $V_c^2/R_0 = <<n('mw.8122.g')>>$ and <<n('mw.8275.g')>> \acc.
+
+\section{The comparison}
+\textbf{Error treatments} (fixed in the kit's criteria before this text; errors in quadrature). \textbf{S}, statistical only: the glide's formal error and MWD1's statistical error. \textbf{M}, every measurement error the sources state: the glide's statistical, fit-degree and magnitude terms; MWD1's statistical and systematic errors; the printed expectation's stated error; the Collaboration's bootstrap error. \textbf{F}, M plus QAC1's <<n('q1.floor_pct',0)>>\,\% model floor on the measured side. Each $\sigma$ distance is the difference over the combined error, which is printed in brackets.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{L{3.7cm}cccccccc}
+\toprule
+measured against expected & measured & expected & difference & per cent & S & M & F & web input \\
+\midrule
+record $g_R$ against record $V_c^2/R_0$ & <<n('q1.g')>> & <<n('mw.8178.g')>> & <<v('d.r1.d')>> & <<v('d.r1.pct',1)>> & <<n('d.r1.zS',1)>> (<<n('d.r1.sS')>>) & <<n('d.r1.zM',1)>> (<<n('d.r1.sM')>>) & <<n('d.r1.zF',1)>> (<<n('d.r1.sF')>>) & none \\
+record $g_R$ against printed & <<n('q1.g')>> & <<n('d.exp_g')>> & <<v('d.r2.d')>> & <<v('d.r2.pct',1)>> & -- & <<n('d.r2.zM',1)>> (<<n('d.r2.sM')>>) & <<n('d.r2.zF',1)>> (<<n('d.r2.sF')>>) & PROVISIONAL \\
+Collaboration $a_X$ against printed (\kmm) & <<n('c3.aX',2)>> & <<n('c4.exp',2)>> & <<v('d.r3.d',2)>> & <<v('d.r3.pct',1)>> & -- & <<n('d.r3.zM',1)>> (<<n('d.r3.sM')>>) & <<n('d.r3.zF',1)>> (<<n('d.r3.sF')>>) & PROVISIONAL \\
+Collaboration $a_X$ against record $V_c^2/R_0$ & <<n('d.col_g')>> & <<n('mw.8178.g')>> & <<v('d.r4.d')>> & <<v('d.r4.pct',1)>> & -- & <<n('d.r4.zM',1)>> (<<n('d.r4.sM')>>) & <<n('d.r4.zF',1)>> (<<n('d.r4.sF')>>) & PROVISIONAL \\
+\bottomrule
+\end{tabular}\\[2pt]
+Table 1. Accelerations in \acc{} except the third row (\kmm); $R_0 = <<n('mw.8178.R0')>>$\,kpc for both expectations. S is given only where both sides state a statistical error separately.
+\end{center}
+\textbf{$R_0$.} The glide needs no $R_0$; the record's expectation does. At $R_0 = <<n('mw.8122.R0')>>$\,kpc the first row reads <<v('d.r1.8122.pct',1)>>\,\% (M: <<n('d.r1.8122.zM',1)>>$\sigma$), at <<n('mw.8275.R0')>>\,kpc <<v('d.r1.8275.pct',1)>>\,\% (M: <<n('d.r1.8275.zM',1)>>$\sigma$). \textbf{As a speed.} MWD1 notes that <<n('q1.g')>> \acc{} corresponds to $V_c = <<n('mw.vglide',1)>>$\,km\,s$^{-1}$ at <<n('mw.8178.R0')>>\,kpc: <<n('d.vd1',1)>>\,km\,s$^{-1}$ above the record's <<n('mw.8178.Vc',2)>> and <<n('d.vd2',1)>>\,km\,s$^{-1}$ above the printed expectation's implied <<n('c4.exp_V',1)>> (PROVISIONAL). \textbf{The same excess in the record's own Milky Way analysis.} MWR1's glide row sits <<n('mr.pct',0)>>\,\% above $V_c^2/R$ at the nearest bin of the self-built curve; QAC4's own arithmetic on the page values gave <<v('c4.la_pct',1)>>\,\%, <<n('c4.la_z',1)>>$\sigma$ for the third row's comparison with the page errors only (PROVISIONAL), as Table~1 does under M.
+
+\section{What was checked}
+\textbf{Where the excess lives} (QAC2, POST HOC). <<n('q2.nsplit',0)>> comparisons by Galactic latitude, hemisphere, ecliptic latitude, magnitude, proper-motion error at fixed magnitude, membership in DR3 and the unreliable-astrometry flag; each part fitted alone with QAC1's code, $z$ calibrated on <<n('q2.nmock',0)>> mock skies. A comparison has \emph{power} if it reaches $|z| \ge <<n('q2.zK',3)>>$ (the look-elsewhere line) for a true difference of <<n('q2.diffline',1)>> \acc{} at least <<n('q2.powline',2)>> of the time; <<n('q2.npow',0)>> of <<n('q2.nsplit',0)>> have it. Largest $|z|$: <<n('q2.zmax',2)>> (<<t('q2.largest.part')>>, power <<n('q2.largest.power',2)>>); the powered comparisons all lie within <<n('q2.zmax_pow',2)>>. The word is <<w('q2.word')>> because three frozen twins failed their pass lines; QAC2 gives the reason as power. A second code path for the $|b| < 30^\circ$ headline gives <<v('q2.path2.D2')>> against <<v('q2.path2.D1')>> (<<t('q2.path2')>>).
+\textbf{Fit degree and magnitude} (QAC1). $l_{\max}$ 1 to 8 gives $g_R$ from <<n('d.lmax_lo')>> to <<n('d.lmax_hi')>>; bright half $<<n('q1.bright')>> \pm <<n('q1.s_bright')>>$, faint half $<<n('q1.faint')>> \pm <<n('q1.s_faint')>>$; $|b| > 30^\circ$ only, $<<n('q1.b30')>> \pm <<n('q1.s_b30')>>$ (information).
+\textbf{DR3 against DR4 on the same sources} (QAC2). On <<i('q2.pair.N')>> common sources the DR4 minus DR3 glide gives $g_R = <<v('q2.pair.g')>>$ (mock sd <<n('q2.pair.sd')>>, $z = <<n('q2.pair.z',2)>>$, power <<n('q2.pair.power',2)>>, so no word); each release alone gives $<<n('q2.dr3.g')>> \pm <<n('q2.dr3.s')>>$ (DR3) and $<<n('q2.dr4.g')>> \pm <<n('q2.dr4.s')>>$ (DR4). The shift is <<n('d.pair.share',0)>>\,\% of the first row's difference. QAC1's DR3 rehearsal reproduced the EDR3 paper's amplitude ($<<n('q1.r1.A',2)>> \pm <<n('q1.r1.sA',2)>>$ against $<<n('q1.r1.ref',2)>> \pm <<n('q1.r1.sref',2)>>$\,$\mu$as\,yr$^{-1}$). The Collaboration (PROVISIONAL) compares $<<n('c3.edr3.dr4A',2)>>$ with EDR3's $<<n('c3.edr3.A',2)>> \pm <<n('c3.edr3.sA',2)>>$\,$\mu$as\,yr$^{-1}$: a difference of <<n('c3.edr3.diff',2)>>, <<n('c3.edr3.times',1)>> times the combined uncertainty, for which the authors suspect <<t('c3.edr3why')>>.
+\textbf{Stellar contamination} (QAC2 forward model, information). Every stellar reflex population tried lowers $g_R$, by <<v('q2.contam.max',3)>> to <<v('q2.contam.min',3)>> \acc{} per 1\,\% contamination; none can raise it.
+
+\section{Three readings, at equal strength}
+\begin{center}\footnotesize
+\begin{tabular}{L{3.1cm}L{6.8cm}L{6.8cm}}
+\toprule
+reading & in the files, for it & in the files, against it or open \\
+\midrule
+(a) The glide holds more than the axisymmetric radial acceleration: an acceleration of the Galaxy relative to the quasars, non-axisymmetric terms, or a systematic in the quasar frame &
+the glide's direction departs from simple Galactic-potential models <<t('c3.lmc')>> (PROVISIONAL); on the same sources DR4 moved from DR3 by <<n('d.pair.share',0)>>\,\% of the excess ($z$ <<n('q2.pair.z',2)>>), and the Collaboration suspects astrometric systematics for the EDR3 value (PROVISIONAL); $g_R$ moves by up to <<n('d.lmax_rng',2)>> with fit degree; with the power available, a systematic of <<n('q2.diffline',1)>> \acc{} living in part of the sky could hide in most splits (QAC2) &
+the printed budget of non-axisymmetric and external terms moves the radial component by <<v('c4.nax_lo',1)>> to <<v('c4.nax_hi',1)>>\,\% (bar <<n('c4.bar_lo',2)>>--<<n('c4.bar_hi',2)>> and spiral arms <<n('c4.spiral',2)>> \kmm, both azimuthal; LMC <<n('c4.lmc_lo',2)>>--<<n('c4.lmc_hi',2)>> \kmm{} in total, towards the LMC) against the <<n('d.pct_min',1)>>--<<n('d.pct_max',1)>>\,\% of Table~1 (PROVISIONAL); no powered split differs; stellar contamination lowers $g_R$; a frame-wide systematic would put the same pattern into every split, so the splits cannot tell it from an acceleration \\
+(b) The circular speed or $R_0$ is off &
+read as a circular speed the glide gives <<n('mw.vglide',1)>>\,km\,s$^{-1}$; Bovy turned the EDR3 glide into $V_0 = <<n('c4.bovyV',0)>> \pm <<n('c4.s_bovyV',0)>>$\,km\,s$^{-1}$ and wrote that ``<<t('c4.bovy_high')>>''~[<<rn('BOVY')>>] (PROVISIONAL); the record's $V_c(R_0)$ moves one-for-one with the adopted frame $v_{y,\odot}$, which the DR4 stars do not measure &
+recent values on the pages read lie at <<n('c4.vc_lo',2)>>--<<n('c4.vc_hi',1)>>\,km\,s$^{-1}$~[<<rn('VC')>>] and Reid et al.\ give $\Theta_0 = <<n('c4.reidT',0)>> \pm <<n('c4.s_reidT',0)>>$\,km\,s$^{-1}$~[<<rn('R19')>>] (PROVISIONAL); the record's <<n('mw.8178.Vc',2)>> would need <<n('d.vd1',1)>>\,km\,s$^{-1}$ more, <<n('d.vratio',1)>> times its stated systematic; $R_0$ from <<n('mw.8122.R0')>> to <<n('mw.8275.R0')>>\,kpc moves the first row only from <<v('d.r1.8122.pct',1)>> to <<v('d.r1.8275.pct',1)>>\,\% \\
+(c) The distance or frame conventions differ &
+both expectations rest on the Sgr~A* frame (the printed one through its proper motion and the Sun's peculiar velocity, the record's through $v_{y,\odot}$), so a change there moves both together; the record's and the Collaboration's fits differ in sample, magnitude cut, clipping and degree; QAC3 converted \kmm{} assuming a Julian-year Myr, the paper's convention not read (PROVISIONAL) &
+the two fits differ by only <<v('d.colrec')>> \acc, small beside the difference of Table~1; the third row compares the Collaboration's $a_X$ with the printed expectation in the paper's own units, with no conversion, and still reads <<v('d.r3.pct',1)>>\,\% (PROVISIONAL); the glide itself uses no distance \\
+\bottomrule
+\end{tabular}
+\end{center}
+No reading is chosen. \textbf{This note does not show} which reading holds; anything about a theory of gravity, the record's own included; that the PROVISIONAL statements read as their sources print them; anything blind. \textbf{Why it matters to the record:} two of its Milky Way analyses use the glide as $V_c^2/R_0$. The frozen criteria of DR4MJ1 let a joint comparison without the glide carry its word because <<t('mj.reason')>>; MWR1's glide row is the <<n('mr.pct',0)>>\,\% above. This note grades neither.
+
+\section{Prior work and credit}
+\textbf{The excess in words, before this note} (QAC4 and QAC3, PROVISIONAL). The Collaboration's DR4 paper says the glide is ``<<t('c4.dr4icrf')>>'' but ``<<t('c4.dr4quote')>>'' the EDR3 paper~[<<rn('GDR4')>>]; QAC4 records <<t('c4.dr4none')>> in that paragraph, and QAC3 that the circular speed and $R_0$ are not mentioned. The ICRF3 paper measured $<<n('c4.icrf',2)>> \pm <<n('c4.s_icrf',2)>>$\,$\mu$as\,yr$^{-1}$ and notes that maser-based estimates ``<<t('c4.icrf_maser')>>''\,$\mu$as\,yr$^{-1}$~[<<rn('ICRF3')>>]; in MacMillan et al.\ the VLBI estimates <<t('c4.mac')>>~[<<rn('MAC19')>>]; Bovy (above)~[<<rn('BOVY')>>]. Earlier: Titov et al.\ (2011), ``<<t('c4.titov11')>>''~[<<rn('TLG')>>]; Truebenbach \& Darling (2017), a detection ``<<t('c4.td17')>>''~[<<rn('TD17')>>]; Titov \& Krasna (2018), $<<n('c4.tk',1)>> \pm <<n('c4.s_tk',1)>>$\,$\mu$as\,yr$^{-1}$ against an expected <<n('c4.tk_iau',1)>> from the IAU values~[<<rn('TK18')>>]. On DR4, Akhmetov et al.\ give $<<n('c4.akh',3)>> \pm <<n('c4.s_akh',3)>>$ \acc, an amplitude ``<<t('c4.akh_word')>>'', with the direction offset <<t('c4.akh_why')>>~[<<rn('AKH')>>]. Further measurements~[<<rn('TL13')>>, <<rn('SEC')>>, <<rn('KOU')>>, <<rn('NM26')>>] and the inputs of the expectations~[<<rn('GR18')>>, <<rn('GR21')>>, <<rn('E19')>>, <<rn('E20')>>, <<rn('REV')>>, <<rn('DR4AS')>>] are listed with QAC4's labels. QAC4 found no explanation in print (<<t('c4.notfound_expl')>>).
+\textbf{What this note adds} is the quantification on DR4 values: the excess against the record's own DR4 circular speed under three stated error treatments, beside the printed expectation, with the splits and the same-source release comparison. No discovery is claimed, and no priority beyond that quantification.
+
+\section{Limits, analyses, reproduction}
+\textbf{Limits.} Every web-derived number and statement (QAC3, QAC4) is PROVISIONAL: read through a page summariser, not checked against the source PDF; the reference list rests on one look-up and must be checked by a person before publication. The record's circular speed comes from a curve self-built by this project and rests on the frame's $v_{y,\odot}$. The numbers were seen before this note was written. QAC2's splits have little power.
+\begin{center}\small
+\begin{tabular}{L{1.6cm}L{8.2cm}L{6.2cm}}
+\toprule
+analysis & content & public commits \\
+\midrule
+QAC1 & DR4 glide fit, error budget (criteria / result) & <<c('QAC1.crit')>> / <<c('QAC1.res')>> \\
+QAC2 & splits, release test, contamination (criteria / code / result) & <<c('QAC2.crit')>> / <<c('QAC2.code')>> / <<c('QAC2.res')>> \\
+QAC3, QAC4 & the Collaboration's paper; prior art (PROVISIONAL look-ups) & <<c('QAC3')>>; <<c('QAC4')>> \\
+MWD1 & DR4 $V_c(R_0)$ information row & <<c('MWD1.vc')>> \\
+DR4MJ1, MWR1 & where the record uses the glide & <<c('DR4MJ1.res')>>; <<c('MWR1.res')>> \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\sloppy \textbf{Reproduction.} The analyses are in the record's \texttt{closure\_2026\_12\_02/}, \texttt{closure\_2026\_12\_03/} and \texttt{closure\_2026\_12\_04/} folders; the kit is \texttt{GLN1\_quasar\_glide\_note\_DRAFT/}. \texttt{GLN1\_sources.py} reads every number at the public commit <<c('pin')>>; \texttt{GLN1\_audit.py} re-reads, re-places and checks them; a Lean 4 certificate (<<NTH>> theorems) checks the arithmetic stated here (differences, per cents, combined errors, $\sigma$ distances, the conversion), nothing about the physics or the code, and its mutant fails on every theorem. The archive holds the analyses' files and code; files that quote the owner's words and record-wide files are cited by path and public commit.\par}
+
+{\footnotesize\sloppy
+\section*{Acknowledgements}
+<<r('ack_tex')>>
+
+<<REFS>>
+
+\noindent The record's standard closing line follows; its terms are internal bookkeeping of the record and play no part in this note. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+}
+\end{document}
