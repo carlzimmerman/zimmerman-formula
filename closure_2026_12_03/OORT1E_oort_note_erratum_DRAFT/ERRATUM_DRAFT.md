@@ -90,7 +90,11 @@ Two catalogues were then examined under criteria frozen first:
 Neither can decide. What follows is a look, for information only, and carries no reading. With original orbits, V =
 +0.078 +- 0.028. The Newtonian value for that sample (which is also form B's) is +0.107, 1.0 sigma above the measurement.
 The unscreened law's value is +0.005 (canonical) / +0.004 (alt), 2.7 sigma below it. The two samples overlap and are not
-independent. A decisive run needs a larger catalogue of original orbits.
+independent. The look is also not corrected for one selection effect found afterwards (Amendment A2 of the lane): if
+fewer comets are discovered near the Galactic plane, V rises even for an erased pattern, from +0.006 to about +0.04 when
+30 % are lost inside 15 degrees of the plane. The size of that effect in the real catalogue is not measured, so the 2.7
+sigma above is an upper reading. A decisive run needs a larger catalogue of original orbits and a control for that
+selection.
 
 ### 5. Updated input: the quoted measured kappa (section 6, last bullet)
 
@@ -142,5 +146,6 @@ screened and predicts the Newtonian pattern; two comet catalogues were examined 
 | 81 comets, 0.09 / 0.10 | `RESULT.md`, "The test (step F)" |
 | 87 comets, 0.12 / 0.12, V = +0.0784 +- 0.0277, Newton +0.1065, unscreened +0.0048 / +0.0038 | `RESULT.md`, addendum; `oort1_data_orig_result.json` |
 | 6e-9 (form B against the unscreened departure) | `RESULT.md`, predictions table |
+| +0.006 to about +0.04 at a 30 % loss inside 15 degrees of the plane | the same folder, `AMENDMENT_A2_CODE_CATALOGUE.md`, section 0 and section 3; `oort1_a2_forecast.out` |
 | 0.58 +- 0.18 | `STANDING.md`, correction of 2026-10-19 |
 | 1.069, 1.169, 0.2687, 0.2916, -1.0, +2.7 sigma | recomputed here from the numbers above |
