@@ -1,0 +1,132 @@
+/-
+KIL1 (DRAFT, NOT PUBLISHED): Lean certificate for the arithmetic the KIL1 note states, and nothing else.
+Every number is a fact read from the source lanes' committed files by KIL1_build.py (marked /- fact ID -/) or a
+rounding the note prints (marked /- printed ... -/); KIL1_audit.py checks each against KIL1_facts.json.
+It certifies set sizes, fractions, differences, ratios and sigma distances; nothing about the physics or the code.
+kappa = 1/2 and 5.41 FITTED; footings never pooled. Adopts nothing.
+-/
+import Mathlib
+
+namespace KIL1
+
+theorem ksi1_set_sizes_add_up :
+    ¬ ((/- fact ksi1.n.M -/ (27588.0 : ℝ)) = (/- fact ksi1.n.C -/ (23709.0 : ℝ)) + (/- fact ksi1.n.S_sat -/ (3879.0 : ℝ)) ∧ (/- fact ksi1.n.C -/ (23709.0 : ℝ)) = (/- fact ksi1.n.C_vetoed -/ (19292.0 : ℝ)) + (/- fact ksi1.n.I -/ (4417.0 : ℝ)) ∧ (/- fact ksi1.n.M -/ (27588.0 : ℝ)) ≤ (/- fact ksi1.n.matched_any -/ (32492.0 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ksi1_vetoed_fraction_as_printed :
+    ¬ (|(/- fact ksi1.n.C_vetoed -/ (19292.0 : ℝ)) / (/- fact ksi1.n.C -/ (23709.0 : ℝ)) * 100 - (/- printed n d.pct_vetoed 0 -/ (81 : ℝ))| < 0.5 ∧ |(/- fact ksi1.n.C_vetoed -/ (19292.0 : ℝ)) / (/- fact ksi1.n.C -/ (23709.0 : ℝ)) * 100 - (/- printed n d.pct_vetoed 1 -/ (81.4 : ℝ))| < 0.05) := by norm_num [abs_lt, abs_le]
+
+theorem ksi1_below_power_floor :
+    ¬ ((/- fact ksi1.n.I -/ (4417.0 : ℝ)) < (/- fact ksi1.rule.floor -/ (5000.0 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ksi1_bite_below_bar_as_printed :
+    ¬ (((/- fact ksi1.bite.ratio -/ (2.537836636850293 : ℝ)) - 1) / (/- fact ksi1.bite.sigma -/ (0.5750854271806286 : ℝ)) < (/- fact ksi1.rule.bite_z -/ (3.0 : ℝ)) ∧ |((/- fact ksi1.bite.ratio -/ (2.537836636850293 : ℝ)) - 1) / (/- fact ksi1.bite.sigma -/ (0.5750854271806286 : ℝ)) - (/- printed a d.bite_z None -/ (2.7 : ℝ))| < 0.05) := by norm_num [abs_lt, abs_le]
+
+theorem ksi1_k2_per_cell_above_tolerance :
+    ¬ ((/- fact ksi1.k2.per_cell -/ (0.021480261000446532 : ℝ)) * 100 > (/- fact ksy1.rule.k2_tol_pct -/ (2.0 : ℝ)) ∧ (/- fact ksy1.k2.stacked -/ (0.007985599487556394 : ℝ)) * 100 < (/- fact ksy1.rule.k2_tol_pct -/ (2.0 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem hosted_fraction_as_printed :
+    ¬ (|(1 - (/- fact ksy1.n.HF -/ (40667.0 : ℝ)) / (/- fact ksy1.n.W10 -/ (181477.0 : ℝ))) * 100 - (/- printed n d.pct_hosted 1 -/ (77.6 : ℝ))| < 0.05 ∧ (/- fact ksy1.n.W10 -/ (181477.0 : ℝ)) = (/- fact ksi1.n.W10 -/ (181477.0 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ksi1_no_power_gap_unseeable_canonical :
+    ¬ ((/- fact ksi1.rule.gap -/ (0.185 : ℝ)) ≤ 2 * (/- fact ksi1.canonical.DI_sig -/ (0.1773151740150982 : ℝ)) ∧ |2 * (/- fact ksi1.canonical.DI_sig -/ (0.1773151740150982 : ℝ)) - (/- printed n d.canonical.twoDI 2 -/ (0.35 : ℝ))| < 0.005) := by norm_num [abs_lt, abs_le]
+
+theorem ksi1_delta_C_as_printed_canonical :
+    ¬ ((/- fact ksi1.canonical.DC -/ (-0.11251112276380885 : ℝ)) < 0 ∧ |(/- fact ksi1.canonical.DC -/ (-0.11251112276380885 : ℝ)) / (/- fact ksi1.canonical.DC_sig -/ (0.05441289931808977 : ℝ)) - (-(/- printed a d.canonical.DCz None -/ (2.1 : ℝ)))| < 0.05 ∧ (/- fact ksi1.canonical.DC -/ (-0.11251112276380885 : ℝ)) / (/- fact ksi1.canonical.DC_sig -/ (0.05441289931808977 : ℝ)) > -3) := by norm_num [abs_lt, abs_le]
+
+theorem ksi1_matched_within_two_sigma_canonical :
+    ¬ (|(/- fact ksi1.canonical.M.g1m_sig -/ (-0.38498334050958954 : ℝ))| ≤ 2 ∧ (/- fact ksy1.canonical.W10.g1m_sig -/ (7.471295062296834 : ℝ)) > 2) := by norm_num [abs_lt, abs_le]
+
+theorem ksi1_w10_minus_matched_as_printed_canonical :
+    ¬ (|((/- fact ksy1.canonical.W10.g1m -/ (0.1845015291748589 : ℝ)) - (/- fact ksi1.canonical.M.g1m -/ (-0.025887678028646482 : ℝ))) - (/- printed n d.canonical.w10_minus_M 2 -/ (0.21 : ℝ))| < 0.005) := by norm_num [abs_lt, abs_le]
+
+theorem ladder_monotone_canonical :
+    ¬ ((/- fact ksy1.canonical.HF.g1m -/ (0.005096343896081105 : ℝ)) < (/- fact ksy1.canonical.f30.g1m -/ (0.08300675659773833 : ℝ)) ∧ (/- fact ksy1.canonical.f30.g1m -/ (0.08300675659773833 : ℝ)) < (/- fact ksy1.canonical.f20.g1m -/ (0.14612706258903288 : ℝ)) ∧ (/- fact ksy1.canonical.f20.g1m -/ (0.14612706258903288 : ℝ)) < (/- fact ksy1.canonical.W10.g1m -/ (0.1845015291748589 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ladder_HF_passes_and_drops_canonical :
+    ¬ (|(/- fact ksy1.canonical.HF.g1m_sig -/ (0.1272903314516125 : ℝ))| ≤ 2 ∧ (/- fact ksy1.canonical.HF.D -/ (-0.1794051852787778 : ℝ)) < -(/- fact ksy1.rule.nsig_line -/ (2.0 : ℝ)) * (/- fact ksy1.canonical.HF.D_sig -/ (0.02624668608167229 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ladder_f20_sigma_distance_as_printed_canonical :
+    ¬ (|(/- fact ksy1.canonical.f20.D -/ (-0.03837446658582602 : ℝ)) / (/- fact ksy1.canonical.f20.D_sig -/ (0.02492784157189999 : ℝ)) - (/- printed s d.canonical.f20.Dz None -/ (-1.5 : ℝ))| < 0.05) := by norm_num [abs_lt, abs_le]
+
+theorem ladder_f30_sigma_distance_as_printed_canonical :
+    ¬ (|(/- fact ksy1.canonical.f30.D -/ (-0.10149477257712057 : ℝ)) / (/- fact ksy1.canonical.f30.D_sig -/ (0.04436096844277724 : ℝ)) - (/- printed s d.canonical.f30.Dz None -/ (-2.3 : ℝ))| < 0.05) := by norm_num [abs_lt, abs_le]
+
+theorem ladder_HF_sigma_distance_as_printed_canonical :
+    ¬ (|(/- fact ksy1.canonical.HF.D -/ (-0.1794051852787778 : ℝ)) / (/- fact ksy1.canonical.HF.D_sig -/ (0.02624668608167229 : ℝ)) - (/- printed s d.canonical.HF.Dz None -/ (-6.8 : ℝ))| < 0.05) := by norm_num [abs_lt, abs_le]
+
+theorem nulls_within_three_sigma_canonical :
+    ¬ (|(/- fact ksy1.canonical.null.D -/ (-0.0041748086827488595 : ℝ))| < 3 * (/- fact ksy1.canonical.null.sigma -/ (0.030540417592158947 : ℝ)) ∧ |(/- fact ksi1.canonical.null.delta -/ (0.19333016306588885 : ℝ))| < 3 * (/- fact ksi1.canonical.null.sigma -/ (0.1320138107560324 : ℝ)) ∧ |(/- fact ksi2.null.canonical.D -/ (0.039387021350202334 : ℝ))| < 3 * (/- fact ksi2.null.canonical.sigma -/ (0.03984133997608286 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem t2_random_bound_as_printed_canonical :
+    ¬ (|(/- fact ksy1.t2.canonical.amp -/ (-0.005533676912996166 : ℝ))| < 2 * (/- fact ksy1.t2.canonical.sigma -/ (0.1666610084511447 : ℝ)) ∧ |2 * (/- fact ksy1.t2.canonical.sigma -/ (0.1666610084511447 : ℝ)) / (/- fact ksy1.t2.canonical.gap -/ (1.1928234695150812 : ℝ)) - (/- printed n d.canonical.t2bound 2 -/ (0.28 : ℝ))| < 0.005) := by norm_num [abs_lt, abs_le]
+
+theorem hf_gate_still_fails_canonical :
+    ¬ ((/- fact ksy1.canonical.HFadd.p -/ (3.9383882891812725e-05 : ℝ)) < 0.01 ∧ |(/- fact ksy1.canonical.HFadd.G1M_sig -/ (0.258102708658397 : ℝ))| ≤ 2 ∧ |(/- fact ksy1.canonical.HFadd.G3M_sig -/ (0.3131232911522577 : ℝ))| ≤ 2) := by norm_num [abs_lt, abs_le]
+
+theorem ksi2_sky_same_in_both_halves_canonical :
+    ¬ (|(/- fact ksi2.SKY.canonical.D -/ (-0.055854779428710505 : ℝ))| ≤ 2 * (/- fact ksi2.SKY.canonical.D_sig -/ (0.04797986605540283 : ℝ)) ∧ 2 < (/- fact ksi2.SKY.canonical.half1.g1m_sig -/ (4.218071956328214 : ℝ)) ∧ 2 < (/- fact ksi2.SKY.canonical.half2.g1m_sig -/ (6.316901101127057 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ksi2_bright_same_in_both_halves_canonical :
+    ¬ (|(/- fact ksi2.BRIGHT.canonical.D -/ (-0.04747508849498344 : ℝ))| ≤ 2 * (/- fact ksi2.BRIGHT.canonical.D_sig -/ (0.04527843457227407 : ℝ)) ∧ 2 < (/- fact ksi2.BRIGHT.canonical.half1.g1m_sig -/ (4.411206572539359 : ℝ)) ∧ 2 < (/- fact ksi2.BRIGHT.canonical.half2.g1m_sig -/ (6.2801734144681705 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ksi2_zed_same_in_both_halves_canonical :
+    ¬ (|(/- fact ksi2.ZED.canonical.D -/ (-0.054285328221228946 : ℝ))| ≤ 2 * (/- fact ksi2.ZED.canonical.D_sig -/ (0.055746365874854154 : ℝ)) ∧ 2 < (/- fact ksi2.ZED.canonical.half1.g1m_sig -/ (2.512674116393066 : ℝ)) ∧ 2 < (/- fact ksi2.ZED.canonical.half2.g1m_sig -/ (7.086018185850536 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ksi1_no_power_gap_unseeable_alt :
+    ¬ ((/- fact ksi1.rule.gap -/ (0.185 : ℝ)) ≤ 2 * (/- fact ksi1.alt.DI_sig -/ (0.17769077293421925 : ℝ)) ∧ |2 * (/- fact ksi1.alt.DI_sig -/ (0.17769077293421925 : ℝ)) - (/- printed n d.alt.twoDI 2 -/ (0.36 : ℝ))| < 0.005) := by norm_num [abs_lt, abs_le]
+
+theorem ksi1_delta_C_as_printed_alt :
+    ¬ ((/- fact ksi1.alt.DC -/ (-0.11235741382704531 : ℝ)) < 0 ∧ |(/- fact ksi1.alt.DC -/ (-0.11235741382704531 : ℝ)) / (/- fact ksi1.alt.DC_sig -/ (0.05437258703730003 : ℝ)) - (-(/- printed a d.alt.DCz None -/ (2.1 : ℝ)))| < 0.05 ∧ (/- fact ksi1.alt.DC -/ (-0.11235741382704531 : ℝ)) / (/- fact ksi1.alt.DC_sig -/ (0.05437258703730003 : ℝ)) > -3) := by norm_num [abs_lt, abs_le]
+
+theorem ksi1_matched_within_two_sigma_alt :
+    ¬ (|(/- fact ksi1.alt.M.g1m_sig -/ (-0.4326871831685951 : ℝ))| ≤ 2 ∧ (/- fact ksy1.alt.W10.g1m_sig -/ (7.358244308606443 : ℝ)) > 2) := by norm_num [abs_lt, abs_le]
+
+theorem ksi1_w10_minus_matched_as_printed_alt :
+    ¬ (|((/- fact ksy1.alt.W10.g1m -/ (0.1811721399048982 : ℝ)) - (/- fact ksi1.alt.M.g1m -/ (-0.028994310266513775 : ℝ))) - (/- printed n d.alt.w10_minus_M 2 -/ (0.21 : ℝ))| < 0.005) := by norm_num [abs_lt, abs_le]
+
+theorem ladder_monotone_alt :
+    ¬ ((/- fact ksy1.alt.HF.g1m -/ (0.0018370278447732593 : ℝ)) < (/- fact ksy1.alt.f30.g1m -/ (0.07983872864078453 : ℝ)) ∧ (/- fact ksy1.alt.f30.g1m -/ (0.07983872864078453 : ℝ)) < (/- fact ksy1.alt.f20.g1m -/ (0.1428781605004804 : ℝ)) ∧ (/- fact ksy1.alt.f20.g1m -/ (0.1428781605004804 : ℝ)) < (/- fact ksy1.alt.W10.g1m -/ (0.1811721399048982 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ladder_HF_passes_and_drops_alt :
+    ¬ (|(/- fact ksy1.alt.HF.g1m_sig -/ (0.046054213246370275 : ℝ))| ≤ 2 ∧ (/- fact ksy1.alt.HF.D -/ (-0.17933511206012492 : ℝ)) < -(/- fact ksy1.rule.nsig_line -/ (2.0 : ℝ)) * (/- fact ksy1.alt.HF.D_sig -/ (0.02624636997640776 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ladder_f20_sigma_distance_as_printed_alt :
+    ¬ (|(/- fact ksy1.alt.f20.D -/ (-0.03829397940441778 : ℝ)) / (/- fact ksy1.alt.f20.D_sig -/ (0.02492414524863928 : ℝ)) - (/- printed s d.alt.f20.Dz None -/ (-1.5 : ℝ))| < 0.05) := by norm_num [abs_lt, abs_le]
+
+theorem ladder_f30_sigma_distance_as_printed_alt :
+    ¬ (|(/- fact ksy1.alt.f30.D -/ (-0.10133341126411366 : ℝ)) / (/- fact ksy1.alt.f30.D_sig -/ (0.04435416606273708 : ℝ)) - (/- printed s d.alt.f30.Dz None -/ (-2.3 : ℝ))| < 0.05) := by norm_num [abs_lt, abs_le]
+
+theorem ladder_HF_sigma_distance_as_printed_alt :
+    ¬ (|(/- fact ksy1.alt.HF.D -/ (-0.17933511206012492 : ℝ)) / (/- fact ksy1.alt.HF.D_sig -/ (0.02624636997640776 : ℝ)) - (/- printed s d.alt.HF.Dz None -/ (-6.8 : ℝ))| < 0.05) := by norm_num [abs_lt, abs_le]
+
+theorem nulls_within_three_sigma_alt :
+    ¬ (|(/- fact ksy1.alt.null.D -/ (-0.00440348271638924 : ℝ))| < 3 * (/- fact ksy1.alt.null.sigma -/ (0.030563227994801247 : ℝ)) ∧ |(/- fact ksi1.alt.null.delta -/ (0.1936009333783633 : ℝ))| < 3 * (/- fact ksi1.alt.null.sigma -/ (0.13203939937126788 : ℝ)) ∧ |(/- fact ksi2.null.alt.D -/ (0.03900826019350029 : ℝ))| < 3 * (/- fact ksi2.null.alt.sigma -/ (0.03990220247763084 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem t2_random_bound_as_printed_alt :
+    ¬ (|(/- fact ksy1.t2.alt.amp -/ (-0.005533676912996166 : ℝ))| < 2 * (/- fact ksy1.t2.alt.sigma -/ (0.1666610084511447 : ℝ)) ∧ |2 * (/- fact ksy1.t2.alt.sigma -/ (0.1666610084511447 : ℝ)) / (/- fact ksy1.t2.alt.gap -/ (1.181578110514891 : ℝ)) - (/- printed n d.alt.t2bound 2 -/ (0.28 : ℝ))| < 0.005) := by norm_num [abs_lt, abs_le]
+
+theorem hf_gate_still_fails_alt :
+    ¬ ((/- fact ksy1.alt.HFadd.p -/ (0.00010258396466148676 : ℝ)) < 0.01 ∧ |(/- fact ksy1.alt.HFadd.G1M_sig -/ (0.17650618241075483 : ℝ))| ≤ 2 ∧ |(/- fact ksy1.alt.HFadd.G3M_sig -/ (0.2923820945555081 : ℝ))| ≤ 2) := by norm_num [abs_lt, abs_le]
+
+theorem ksi2_sky_same_in_both_halves_alt :
+    ¬ (|(/- fact ksi2.SKY.alt.D -/ (-0.05597764437429212 : ℝ))| ≤ 2 * (/- fact ksi2.SKY.alt.D_sig -/ (0.04802387597571811 : ℝ)) ∧ 2 < (/- fact ksi2.SKY.alt.half1.g1m_sig -/ (4.136359617996736 : ℝ)) ∧ 2 < (/- fact ksi2.SKY.alt.half2.g1m_sig -/ (6.237142481908802 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ksi2_bright_same_in_both_halves_alt :
+    ¬ (|(/- fact ksi2.BRIGHT.alt.D -/ (-0.04697371508152634 : ℝ))| ≤ 2 * (/- fact ksi2.BRIGHT.alt.D_sig -/ (0.04532633158643102 : ℝ)) ∧ 2 < (/- fact ksi2.BRIGHT.alt.half1.g1m_sig -/ (4.340541474284699 : ℝ)) ∧ 2 < (/- fact ksi2.BRIGHT.alt.half2.g1m_sig -/ (6.191028191440619 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ksi2_zed_same_in_both_halves_alt :
+    ¬ (|(/- fact ksi2.ZED.alt.D -/ (-0.05377455422995192 : ℝ))| ≤ 2 * (/- fact ksi2.ZED.alt.D_sig -/ (0.055834356439400615 : ℝ)) ∧ 2 < (/- fact ksi2.ZED.alt.half1.g1m_sig -/ (2.4660069345052658 : ℝ)) ∧ 2 < (/- fact ksi2.ZED.alt.half2.g1m_sig -/ (6.982774031659999 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem hf_canonical_inner_group_fails :
+    ¬ (2 < (/- fact ksy1.canonical.HFadd.G100_sig -/ (2.561910767025171 : ℝ)) ∧ (/- fact ksy1.alt.HFadd.G100_sig -/ (1.5771059915081616 : ℝ)) < 2) := by norm_num [abs_lt, abs_le]
+
+theorem ksi2_sky_halves_add_to_w10 :
+    ¬ ((/- fact ksi2.SKY.n1 -/ (90804.0 : ℝ)) + (/- fact ksi2.SKY.n2 -/ (90673.0 : ℝ)) = (/- fact ksy1.n.W10 -/ (181477.0 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ksi2_bright_halves_add_to_w10 :
+    ¬ ((/- fact ksi2.BRIGHT.n1 -/ (64720.0 : ℝ)) + (/- fact ksi2.BRIGHT.n2 -/ (116757.0 : ℝ)) = (/- fact ksy1.n.W10 -/ (181477.0 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem ksi2_zed_halves_add_to_w10 :
+    ¬ ((/- fact ksi2.ZED.n1 -/ (48768.0 : ℝ)) + (/- fact ksi2.ZED.n2 -/ (132709.0 : ℝ)) = (/- fact ksy1.n.W10 -/ (181477.0 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+end KIL1

@@ -1,0 +1,132 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[hidelinks]{hyperref}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em
+\title{How Isolated Are Photometrically Isolated Lenses?\\[4pt] \large A DESI Spectroscopic Check and an Isolation Ladder for the KiDS Galaxy--Galaxy Lensing Signal at 0.5--1.1 Mpc}
+\author{Carl P.\ Zimmerman\\ \small Briar Creek Tech}
+\date{4 December 2026 \quad (note KIL1)}
+\begin{document}
+\maketitle
+\noindent\textbf{AI-assisted research programme; not peer reviewed. Information only. Not blind: every lane below fixed its criteria in a commit before computing its own numbers, but each began after the 0.5--1.1 Mpc excess was known; KSI1's readings are POST HOC information and KSI2 is POST HOC by its own statement. Frozen words: KSI1 \mbox{<<w('ksi1.word.canonical')>>} / \mbox{<<w('ksi1.word.alt')>>} (the word under its gates had they passed: <<w('ksi1.would.canonical')>> / <<w('ksi1.would.alt')>>); KSY1's frozen code reads <<w('ksy1.word.frozen')>>, and its words are read under recorded departures. No registered word and no gate count changes. $\kappa = 1/2$ and 5.41 are FITTED; the canonical and alt footings are never pooled; rule 6 and P9 stay ADOPTED; cold dark energy is a gravitating field component, never a particle; this note adopts nothing.}
+
+\paragraph{Summary for a lensing reader.}
+Brouwer et al.\ (2021, A\&A 650, A113, arXiv 2106.11677; B21) measured the excess surface density (ESD) around KiDS bright galaxies chosen as isolated with photometric redshifts. B21's one-line statement of the rule is ``<<t('iso1.b21_rule')>>'': no neighbour with more than a tenth of the lens's stellar mass within 3\,Mpc; as the record transcribes it, B21 trust the selection to about <<n('ksy1.b21_trusted_mpc',1)>>\,Mpc. The record rebuilds that selection on KiDS (``W10'': <<i('iso1.n_iso')>> lenses, against B21's <<i('iso1.n_b21')>>; the parent samples and stellar masses differ) and compares B21's ESD with its own model. At 0.5--1.1\,Mpc the data lie above the model by $<<v('ksy1.canonical.W10.g1m')>>$ / $<<v('ksy1.alt.W10.g1m')>>$\,dex ($<<s('ksy1.canonical.W10.g1m_sig')>>\sigma$ / $<<s('ksy1.alt.W10.g1m_sig')>>\sigma$; canonical / alt footing; ``the gap''). Three lanes asked whether the lens selection carries that excess.
+(i) \emph{Spectroscopic check} (KSI1). Of the <<i('ksi1.n.C')>> W10 centrals with a DESI DR1 spectroscopic match, <<i('ksi1.n.C_vetoed')>> (<<n('d.pct_vetoed',0)>>\,\%) have a spectroscopic neighbour that breaks B21's rule (at least a tenth of the lens's stellar mass within <<n('ksi1.rule.rp',0)>>\,Mpc and <<n('ksi1.rule.kms',0)>>\,km\,s$^{-1}$). The <<i('ksi1.n.S_sat')>> matched lenses that DESI's group finder calls satellites carry <<n('ksi1.bite.ratio',2)>>\,$\pm$\,<<n('ksi1.bite.sigma',2)>> times the matched sample's 0.5--1.1\,Mpc ESD. These are leads, not results: the lane's frozen word is <<w('ksi1.word.canonical')>>, and only <<i('ksi1.n.I')>> lenses survive spectroscopic isolation, below its floor of <<i('ksi1.rule.floor')>> (would-be <<w('ksi1.would.canonical')>>).
+(ii) \emph{Isolation ladder} (KSY1). Tightening the photometric isolation step by step, from W10 through two stricter redshift windows to host-free lenses (<<i('ksy1.n.HF')>>, no photometric host), the 0.5--1.1\,Mpc excess falls from $<<v('ksy1.canonical.W10.g1m')>>$ to $<<v('ksy1.canonical.HF.g1m')>>$\,dex (canonical; alt $<<v('ksy1.alt.HF.g1m')>>$), a drop of $<<v('ksy1.canonical.HF.D')>>\pm<<n('ksy1.canonical.HF.D_sig')>>$ / $<<v('ksy1.alt.HF.D')>>\pm<<n('ksy1.alt.HF.D_sig')>>$\,dex (<<a('d.canonical.HF.Dz')>>$\sigma$ / <<a('d.alt.HF.Dz')>>$\sigma$). Cross shear, uniform randoms, jackknife errors and a re-measurement of B21's profile show no measurement fault. In data alone, the host-free lenses' 0.5--1.1\,Mpc ESD is <<n('ksy1.bin3.HF.g1m',2)>>\,$\pm$\,<<n('ksy1.bin3.HF.g1m_sig',2)>> and <<n('ksy1.bin4.HF.g1m',2)>>\,$\pm$\,<<n('ksy1.bin4.HF.g1m_sig',2)>> of W10's in the two heaviest stellar-mass bins, with no matching drop inside 0.45\,Mpc. KSY1's frozen code reads <<w('ksy1.word.frozen')>>; under its recorded departures the ladder's word is <<w('ksy1.word.T4.canonical')>>.
+(iii) \emph{Where the gap lives} (KSI2). Split by sky, by lens brightness or by lens redshift, both halves carry the gap: <<w('ksi2.word.SKY.canonical')>> in every split, on both footings.
+Two accounts remain at equal strength (Section~4): the photometric isolated sample carries leaked satellites and hosted lenses, or the record's model under-predicts the signal of hosted lenses. The lanes do not separate them.
+
+\section{The spectroscopic check (KSI1): frozen word \mbox{<<w('ksi1.word.canonical')>>}}
+\textbf{Words first.} Frozen word, both footings: <<w('ksi1.word.canonical')>> / <<w('ksi1.word.alt')>>. Two checks read FAIL as frozen: KSY1's staging check K2 on its tolerance clause (<<n('ksi1.dep.k2_pct',2)>>\,\% against <<n('ksy1.rule.k2_tol_pct',0)>>\,\%; see Section~2), and the satellite ``bite'' at <<a('d.bite_z')>>$\sigma$ against the frozen <<n('ksi1.rule.bite_z',0)>>. The word under the gates had they passed: <<w('ksi1.would.canonical')>> / <<w('ksi1.would.alt')>>, because the spectroscopically isolated set holds <<i('ksi1.n.I')>> lenses (floor <<i('ksi1.rule.floor')>>) and twice its difference's error, <<n('d.canonical.twoDI',2)>> / <<n('d.alt.twoDI',2)>>\,dex, exceeds the <<n('ksi1.rule.gap',3)>>\,dex gap. Everything else in this section is a lead.
+
+\textbf{Sets.} <<i('ksi1.n.matched_any')>> of the <<i('ksi1.n.W10')>> W10 lenses lie within <<n('ksi1.rule.arcsec',1)>>\,arcsec of a galaxy in the DESI DR1 BGS group catalogue (bgs-groups v1.0, as staged). M: <<i('ksi1.n.M')>> matched with a spectroscopic redshift. C: <<i('ksi1.n.C')>> of them that the group finder calls centrals. S$_{\rm sat}$: the <<i('ksi1.n.S_sat')>> satellites. I: the <<i('ksi1.n.I')>> centrals with no spectroscopic neighbour of at least a tenth of their stellar mass (both masses from the catalogue's one estimator) within <<n('ksi1.rule.rp',0)>>\,Mpc projected (physical) and <<n('ksi1.rule.kms',0)>>\,km\,s$^{-1}$: B21's rule with spectroscopic redshifts. So <<i('ksi1.n.C_vetoed')>> of <<i('ksi1.n.C')>> matched centrals (<<n('d.pct_vetoed',1)>>\,\%) fail B21's rule at spectroscopic redshift. KSI1's caveats: this holds for DESI-matched lenses (<<t('ksi1.caveat.rmag')>>, KiDS-N, mostly at lower $z$, where faint neighbours are better covered); the radius is physical; DESI DR1's fibre completeness is partial, so if anything the veto misses neighbours.
+
+\textbf{Readings at 0.5--1.1 Mpc} (each set on its own model; $\log A = \log_{10}$(data/model); brackets $(A-1)/\sigma$). The other radius groups and $\chi^2$ are not readings of the sky in this data form for C and I (KSI1 D9), and are not quoted.
+\begin{center}\small
+\begin{tabular}{lrcc}
+\toprule
+set & lenses & canonical & alt \\
+\midrule
+W10 (B21's sample as rebuilt) & <<i('ksi1.n.W10')>> & $<<v('ksy1.canonical.W10.g1m')>>$ ($<<s('ksy1.canonical.W10.g1m_sig')>>$) & $<<v('ksy1.alt.W10.g1m')>>$ ($<<s('ksy1.alt.W10.g1m_sig')>>$) \\
+M, matched & <<i('ksi1.n.M')>> & $<<v('ksi1.canonical.M.g1m')>>$ ($<<s('ksi1.canonical.M.g1m_sig')>>$) & $<<v('ksi1.alt.M.g1m')>>$ ($<<s('ksi1.alt.M.g1m_sig')>>$) \\
+C, centrals & <<i('ksi1.n.C')>> & $<<v('ksi1.canonical.C.g1m')>>$ ($<<s('ksi1.canonical.C.g1m_sig')>>$) & $<<v('ksi1.alt.C.g1m')>>$ ($<<s('ksi1.alt.C.g1m_sig')>>$) \\
+I, spectroscopically isolated & <<i('ksi1.n.I')>> & $<<v('ksi1.canonical.I.g1m')>>$ ($<<s('ksi1.canonical.I.g1m_sig')>>$) & $<<v('ksi1.alt.I.g1m')>>$ ($<<s('ksi1.alt.I.g1m_sig')>>$) \\
+null twin (random <<i('ksi1.n.I')>> of M) & <<i('ksi1.n.I')>> & $<<v('ksi1.canonical.null.g1m')>>$ ($<<s('ksi1.canonical.null.g1m_sig')>>$) & $<<v('ksi1.alt.null.g1m')>>$ ($<<s('ksi1.alt.null.g1m_sig')>>$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item \textbf{Lead 1: the matched lenses show no gap.} M reads $<<v('ksi1.canonical.M.g1m')>>$ / $<<v('ksi1.alt.M.g1m')>>$\,dex, <<n('d.canonical.w10_minus_M',2)>> / <<n('d.alt.w10_minus_M',2)>>\,dex below W10. M is a subset of W10 and the lane did not test that difference: KSI1 calls it an observation, not a result. M also differs from W10 in footprint, brightness and redshift (Section~3).
+\item \textbf{Lead 2: removing satellites lowers the signal further.} $\Delta_C = \log A(C) - \log A(M) = <<v('ksi1.canonical.DC')>>\pm<<n('ksi1.canonical.DC_sig')>>$ / $<<v('ksi1.alt.DC')>>\pm<<n('ksi1.alt.DC_sig')>>$\,dex (<<a('d.canonical.DCz')>>$\sigma$ / <<a('d.alt.DCz')>>$\sigma$; patch jackknife, models held fixed). $\Delta_I = <<v('ksi1.canonical.DI')>>\pm<<n('ksi1.canonical.DI_sig')>>$ / $<<v('ksi1.alt.DI')>>\pm<<n('ksi1.alt.DI_sig')>>$\,dex: too noisy to read. The null twin's $\Delta$, $<<v('ksi1.canonical.null.delta')>>\pm<<n('ksi1.canonical.null.sigma')>>$ / $<<v('ksi1.alt.null.delta')>>\pm<<n('ksi1.alt.null.sigma')>>$, passes.
+\item \textbf{Lead 3: satellites carry the outer signal} (data only, no model). The pooled 0.5--1.1\,Mpc ESD of the <<i('ksi1.bite.n')>> spectroscopic satellites is <<n('ksi1.bite.ratio',2)>>\,$\pm$\,<<n('ksi1.bite.sigma',2)>> times that of M (<<a('d.bite_z')>>$\sigma$ above 1; frozen bar <<n('ksi1.rule.bite_z',0)>>$\sigma$). This is the direction satellite contamination predicts; neither this nor $\Delta_C$ reaches its frozen bar.
+\end{itemize}
+
+\section{The isolation ladder (KSY1): frozen code \mbox{<<w('ksy1.word.frozen')>>}, words read under departures}
+\textbf{Status first.} KSY1's frozen code reads <<w('ksy1.word.frozen')>>: its staging check K2 compared a planted $1/R$ profile with the profile at a bin's weighted mean $R$ to <<n('ksy1.rule.k2_tol_pct',0)>>\,\%, and the staging code did so per lens and bin cell (<<i('ksy1.dep.n_cells')>> cells, some holding 2--3 sources), where one cell reached <<n('ksy1.dep.k2_cell_pct',2)>>\,\%. On the stacked bin the criteria name it reads <<n('ksy1.dep.k2_stack_pct',2)>>\,\% at most (departure D1). Every word below is read under D1 and the lane's other recorded departures: D2 (the ratio data form is unstable at 1.3--2.7\,Mpc, so full grades use an additive form) and D6 (the frozen randoms sat on real galaxies; the random test uses uniform points). D1--D5 and D7--D9 were found by an independent review or by the run.
+
+\textbf{Method.} The record's estimator was run over all <<i('ksy1.n.W10')>> W10 lenses in B21's 15 radial bins (KiDS DR4.1 SOM-gold sources; background cut, $w\,\Sigma_{\rm crit}^{-2}$ weights, physical $R$; 50 sky patches). For each nested subset S, the data are B21's profile times $\mathrm{ESD}_{{\rm rec},S}/\mathrm{ESD}_{{\rm rec},{\rm W10}}$, so the estimator's calibration and $R$ convention cancel; the covariance is B21's scaled by the subset's jackknife noise; the model is the record's harness rebuilt from S's own masses and neighbour counts (Section~5). The rungs: f20 and f30 tighten W10's line-of-sight window from <<n('iso1.W',0)>> to <<n('iso1.f20',0)>> and <<n('iso1.f30',0)>>\,Mpc; HF (host-free) keeps lenses with no galaxy at least <<n('hf.dex',1)>>\,dex more massive within $R_h = \min(<<n('hf.rh_cap',0)>>\,{\rm Mpc}, \sqrt{GM_b/<<x('hf.gfloor')>>\,{\rm m\,s^{-2}}})$ projected and $|\Delta\chi| < <<n('hf.dchi',0)>>$\,Mpc. $\Delta$ is the change of $\log A$ at 0.5--1.1\,Mpc from W10, with its error from the 50 delete-one-patch replicates of the data ratio, models held fixed.
+\begin{center}\small
+\resizebox{\textwidth}{!}{\begin{tabular}{lrcccc}
+\toprule
+rung & lenses & canonical $\log A$ & alt $\log A$ & $\Delta$ from W10 (canonical / alt) & $\Delta/\sigma_\Delta$ \\
+\midrule
+W10 & <<i('ksy1.n.W10')>> & $<<v('ksy1.canonical.W10.g1m')>>$ ($<<s('ksy1.canonical.W10.g1m_sig')>>$) & $<<v('ksy1.alt.W10.g1m')>>$ ($<<s('ksy1.alt.W10.g1m_sig')>>$) & -- & -- \\
+f20 & <<i('ksy1.n.f20')>> & $<<v('ksy1.canonical.f20.g1m')>>$ ($<<s('ksy1.canonical.f20.g1m_sig')>>$) & $<<v('ksy1.alt.f20.g1m')>>$ ($<<s('ksy1.alt.f20.g1m_sig')>>$) & $<<v('ksy1.canonical.f20.D')>>\pm<<n('ksy1.canonical.f20.D_sig')>>$ / $<<v('ksy1.alt.f20.D')>>\pm<<n('ksy1.alt.f20.D_sig')>>$ & $<<s('d.canonical.f20.Dz')>>$ / $<<s('d.alt.f20.Dz')>>$ \\
+f30 & <<i('ksy1.n.f30')>> & $<<v('ksy1.canonical.f30.g1m')>>$ ($<<s('ksy1.canonical.f30.g1m_sig')>>$) & $<<v('ksy1.alt.f30.g1m')>>$ ($<<s('ksy1.alt.f30.g1m_sig')>>$) & $<<v('ksy1.canonical.f30.D')>>\pm<<n('ksy1.canonical.f30.D_sig')>>$ / $<<v('ksy1.alt.f30.D')>>\pm<<n('ksy1.alt.f30.D_sig')>>$ & $<<s('d.canonical.f30.Dz')>>$ / $<<s('d.alt.f30.Dz')>>$ \\
+\textbf{HF} & <<i('ksy1.n.HF')>> & $\mathbf{<<v('ksy1.canonical.HF.g1m')>>}$ ($<<s('ksy1.canonical.HF.g1m_sig')>>$) & $\mathbf{<<v('ksy1.alt.HF.g1m')>>}$ ($<<s('ksy1.alt.HF.g1m_sig')>>$) & $<<v('ksy1.canonical.HF.D')>>\pm<<n('ksy1.canonical.HF.D_sig')>>$ / $<<v('ksy1.alt.HF.D')>>\pm<<n('ksy1.alt.HF.D_sig')>>$ & $<<s('d.canonical.HF.Dz')>>$ / $<<s('d.alt.HF.Dz')>>$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+Sigma distances here are computed from the lane's unrounded values; KSY1's RESULT prints <<n('ksy1.result.drop_sig',1)>>$\sigma$ for the HF drop from rounded inputs. A null twin (a random <<i('ksy1.n.HF')>> of W10 on W10's model) gives $\Delta = <<v('ksy1.canonical.null.D')>>\pm<<n('ksy1.canonical.null.sigma')>>$ / $<<v('ksy1.alt.null.D')>>\pm<<n('ksy1.alt.null.sigma')>>$: the drop is not a small-sample effect. <<n('d.pct_hosted',1)>>\,\% of the rebuilt isolated sample has a photometric host in this sense.
+
+\textbf{Words} (under the departures above), both footings: the ladder (T4), \textbf{<<w('ksy1.word.T4.canonical')>>} / <<w('ksy1.word.T4.alt')>>; the lane, \textbf{<<w('ksy1.word.lane.canonical')>>} / <<w('ksy1.word.lane.alt')>>. In KSY1's frozen vocabulary ``measurement systematic'' includes the lens selection; the shear measurement itself shows no fault:
+\begin{center}\small
+\begin{tabular}{L{3.0cm}L{8.6cm}L{4.0cm}}
+\toprule
+check & result & word \\
+\midrule
+T1 cross shear, 0.5--1.1 Mpc & re-measured $\chi^2$ <<n('ksy1.t1.G1M.record.chi2',1)>> / <<n('ksy1.t1.G1M.record.n',0)>>, template amplitude $<<v('ksy1.t1.G1M.record.amp',3)>>\pm<<n('ksy1.t1.G1M.record.amp_sig',3)>>$; B21 <<n('ksy1.t1.G1M.B21.chi2',1)>> / <<n('ksy1.t1.G1M.B21.n',0)>> & <<w('ksy1.t1.G1M.record.word')>> \\
+T1 cross shear, 1.3--2.7 Mpc & re-measured $\chi^2$ <<n('ksy1.t1.G3M.record.chi2',1)>> / <<n('ksy1.t1.G3M.record.n',0)>>; B21 <<n('ksy1.t1.G3M.B21.chi2',1)>> / <<n('ksy1.t1.G3M.B21.n',0)>> & <<w('ksy1.t1.G3M.record.word')>> \\
+T2 uniform randoms (D6) & 0.5--1.1\,Mpc amplitude $<<v('ksy1.t2.canonical.amp',3)>>\pm<<n('ksy1.t2.canonical.sigma',3)>>\,M_\odot\,{\rm pc}^{-2}$; $2\sigma$ bound <<n('d.canonical.t2bound',2)>> / <<n('d.alt.t2bound',2)>> of the gap & <<w('ksy1.t2.word.canonical')>> \\
+T3 jackknife errors & jackknife / B21 $\sigma$ = <<n('ksy1.t3.ratio_g1m',2)>>; regraded 0.5--1.1\,Mpc $<<v('ksy1.canonical.t3.g1m')>>$ / $<<v('ksy1.alt.t3.g1m')>>$ & <<w('ksy1.word.T3.canonical')>> \\
+T0 reproduction & re-measured / B21 = <<n('ksy1.t0.ratio_inner',2)>> inside, <<n('ksy1.t0.ratio_g1m',2)>> at 0.5--1.1\,Mpc; shape $Q = <<n('ksy1.t0.Q',2)>>\pm<<n('ksy1.t0.Q_sig',2)>>$ & (information) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The change is in the data, and it is a change of shape} (post hoc, \texttt{ksy1\_perbin.out}). Per stellar-mass bin, the host-free / W10 ESD ratio over 0.5--1.1\,Mpc is <<n('ksy1.bin3.HF.g1m',2)>>\,$\pm$\,<<n('ksy1.bin3.HF.g1m_sig',2)>> (bin 3) and <<n('ksy1.bin4.HF.g1m',2)>>\,$\pm$\,<<n('ksy1.bin4.HF.g1m_sig',2)>> (bin 4); over 0.08--0.45\,Mpc it is <<n('ksy1.bin3.HF.in',2)>>\,$\pm$\,<<n('ksy1.bin3.HF.in_sig',2)>> and <<n('ksy1.bin4.HF.in',2)>>\,$\pm$\,<<n('ksy1.bin4.HF.in_sig',2)>>. Bin 2 reads <<n('ksy1.bin2.HF.g1m',2)>>\,$\pm$\,<<n('ksy1.bin2.HF.g1m_sig',2)>>; bin 1 (<<n('ksy1.bin1.HF.g1m',3)>>\,$\pm$\,<<n('ksy1.bin1.HF.g1m_sig',2)>>) is too sparse to read. The mean HF / W10 ratio over the 0.5--1.1\,Mpc points is <<n('ksy1.canonical.HF.rmean',3)>>, and <<n('ksy1.HF.rsub',3)>>\,$\pm$\,<<n('ksy1.HF.rsub_sig',3)>> with uniform randoms subtracted. The model moves the other way: for host-free lenses it is higher at 0.5--1.1\,Mpc ($<<v('ksy1.model_up_dex',2)>>$\,dex, from more counted neighbours).
+
+\textbf{The gate still fails on host-free lenses} (additive form, D2). 0.5--1.1 and 1.3--2.7\,Mpc pass ($<<v('ksy1.canonical.HFadd.G1M')>>$, $<<v('ksy1.canonical.HFadd.G3M')>>$ canonical; $<<v('ksy1.alt.HFadd.G1M')>>$, $<<v('ksy1.alt.HFadd.G3M')>>$ alt), but 0.08--0.13\,Mpc reads $<<v('ksy1.canonical.HFadd.G100')>>$ ($<<s('ksy1.canonical.HFadd.G100_sig')>>\sigma$, fails) canonical and $<<v('ksy1.alt.HFadd.G100')>>$ ($<<s('ksy1.alt.HFadd.G100_sig')>>\sigma$) alt, and $\chi^2 = <<n('ksy1.canonical.HFadd.chi2',1)>>$ / $<<n('ksy1.alt.HFadd.chi2',1)>>$ for 48 points ($p = <<pe('ksy1.canonical.HFadd.p')>>$ / $<<pe('ksy1.alt.HFadd.p')>>$) fails on both footings. On f30 the alt footing passes outright in the additive form ($\chi^2 = <<n('ksy1.alt.f30add.chi2',1)>>$, $p = <<n('ksy1.alt.f30add.p',2)>>$; canonical $p = <<n('ksy1.canonical.f30add.p',2)>>$), information only.
+
+\section{Where the gap lives (KSI2, POST HOC)}
+Each half of W10 is graded on its own model, as above. $\Delta$ is half 1 minus half 2 at 0.5--1.1\,Mpc.
+\begin{center}\small
+\resizebox{\textwidth}{!}{\begin{tabular}{llccc}
+\toprule
+split & half 1 / half 2 (lenses) & half 1, canonical / alt & half 2, canonical / alt & $\Delta$ (canonical / alt) \\
+\midrule
+sky & <<t('ksi2.SKY.h1')>> (<<i('ksi2.SKY.n1')>>) / <<t('ksi2.SKY.h2')>> (<<i('ksi2.SKY.n2')>>) & $<<v('ksi2.SKY.canonical.half1.g1m')>>$ / $<<v('ksi2.SKY.alt.half1.g1m')>>$ & $<<v('ksi2.SKY.canonical.half2.g1m')>>$ / $<<v('ksi2.SKY.alt.half2.g1m')>>$ & $<<v('ksi2.SKY.canonical.D')>>\pm<<n('ksi2.SKY.canonical.D_sig')>>$ / $<<v('ksi2.SKY.alt.D')>>$ \\
+brightness & <<t('ksi2.BRIGHT.h1')>> (<<i('ksi2.BRIGHT.n1')>>) / <<t('ksi2.BRIGHT.h2')>> (<<i('ksi2.BRIGHT.n2')>>) & $<<v('ksi2.BRIGHT.canonical.half1.g1m')>>$ / $<<v('ksi2.BRIGHT.alt.half1.g1m')>>$ & $<<v('ksi2.BRIGHT.canonical.half2.g1m')>>$ / $<<v('ksi2.BRIGHT.alt.half2.g1m')>>$ & $<<v('ksi2.BRIGHT.canonical.D')>>\pm<<n('ksi2.BRIGHT.canonical.D_sig')>>$ / $<<v('ksi2.BRIGHT.alt.D')>>$ \\
+redshift & <<t('ksi2.ZED.h1')>> (<<i('ksi2.ZED.n1')>>) / <<t('ksi2.ZED.h2')>> (<<i('ksi2.ZED.n2')>>) & $<<v('ksi2.ZED.canonical.half1.g1m')>>$ / $<<v('ksi2.ZED.alt.half1.g1m')>>$ & $<<v('ksi2.ZED.canonical.half2.g1m')>>$ / $<<v('ksi2.ZED.alt.half2.g1m')>>$ & $<<v('ksi2.ZED.canonical.D')>>\pm<<n('ksi2.ZED.canonical.D_sig')>>$ / $<<v('ksi2.ZED.alt.D')>>$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+Word in every split, both footings: \textbf{<<w('ksi2.word.SKY.canonical')>>} ($|\Delta| \le 2\sigma$; the largest is <<a('d.max_split_z')>>$\sigma$). Every half's 0.5--1.1\,Mpc group fails (<<a('d.min_half_sig')>>$\sigma$ to <<a('d.max_half_sig')>>$\sigma$). A random-halves null gives $\Delta = <<v('ksi2.null.canonical.D')>>\pm<<n('ksi2.null.canonical.sigma')>>$ / $<<v('ksi2.null.alt.D')>>\pm<<n('ksi2.null.alt.sigma')>>$ (passes). KSI1's matched lenses are KiDS-N, bright and mostly low-$z$, yet each of those halves alone still carries a gap: whatever removes the gap from the matched lenses is not their sky, brightness or redshift taken one at a time (it may be the combination or the spectroscopic match itself; KSI2 cannot say which). KSI2's departure D1: the redshift halves use W10's neighbour recount restricted to each half, checked to sum to W10's exactly.
+
+\section{What this does and does not show}
+\textbf{Two accounts, at equal strength; the lanes do not separate them.}
+\begin{enumerate}
+\item \emph{Data side.} Beyond the scale of about <<n('ksy1.b21_trusted_mpc',1)>>\,Mpc to which B21 trust it, B21's photometric isolated sample keeps leaked satellites and lenses with a host, and their 0.5--1.1\,Mpc ESD carries that environment. KSI1's leads (<<n('d.pct_vetoed',0)>>\,\% of matched centrals fail the rule spectroscopically; satellites carry <<n('ksi1.bite.ratio',2)>> times the signal) and KSY1's ladder point this way; KSI2 adds that the excess is spread evenly over sky, brightness and redshift, which fits a contamination of the sample rather than a defect of one region or population. An earlier record lane measured a leaked-satellite fraction of <<n('ksi1.cfg519_leak',3)>> for the W10 stack (CFG519, as KSI1's criteria quote it).
+\item \emph{Model side.} The record's model under-predicts the signal of hosted lenses. For example, its counted-once rule gives neighbours inside a lens's turnaround radius their baryons only; that is right for a central galaxy, but not for a satellite whose host owns the turnaround region (KSY1's example).
+\end{enumerate}
+\textbf{What does not change.} The registered word of the lensing gate G11a on B21's sample is <<w('iso1.word.canonical')>> / <<w('iso1.word.alt')>> (ISO1) and stays so; on host-free lenses G11a as a whole still fails (Section~2). Two model-side changes tried on 3 December leave the gap on W10: form B's own correlated matter (CRL1, <<w('crl1.word')>>) and the hard edge at turnaround (TAE1, frozen <<w('tae1.frozen')>>, under its departure D1 <<w('tae1.word')>>). Grading G11a on host-free lenses would be a new choice for the owner of the record; this note makes no such choice. No registered word and no gate count changes.
+
+\textbf{What it does not show.} It does not say which account holds, and it grades no rival model. It does not show that spectroscopic isolation removes the gap: too few lenses survive it (<<w('ksi1.would.canonical')>>). The matched-lens reading (Lead~1) is untested against W10. The 1.3--2.7\,Mpc group is not read in the ratio data form (KSY1 D2, KSI1 D9): there the re-measured W10 profile is consistent with zero in the lightest bin. The rebuilt sample is not B21's own list.
+
+\section{Framework context}
+The model is the record's ``form B'' (its adopted form) of a law that sets galaxies' acceleration scale from the dark-energy density, $a_0 = \kappa c\sqrt{G\rho}$, with $\kappa = 1/2$ and 5.41 (the background's cold component in units of the baryons) FITTED, not derived. The two footings are two calibrations of $a_0$, $<<e('a0.canonical')>>$ (canonical) and $<<e('a0.alt')>>\,{\rm m\,s^{-2}}$ (alt), graded separately and never pooled; every footing-dependent number above is given for both. Cold dark energy is form B's gravitating cold field component, never a particle. The lensing gate's harness (ISO1's build, the CENTRAL corner, rule 6's layout variant c with neighbours counted once, ``R6cX'') stacks, per B21 stellar-mass bin, the law's own halo inside the third caustic (rule 6, ADOPTED, not derived), beyond it a reference shape scaled to the turnaround budget, and measured neighbours, counted once; each lens set gets its own masses and neighbour recount. A radius group passes if $|A-1| \le 2\sigma$, and the gate also needs $\chi^2$ $p \ge 0.01$ over 48 points. P9 is the adopted dust stiffness.
+
+\section{Limits, status and reproduction}
+\textbf{Not blind.} G11a's 0.5--1.1\,Mpc excess, B21's trusted 0.3\,Mpc and earlier hints that the outer stack falls as isolation tightens were known before each lane. KSY1 (criteria <<c('KSY1.crit')>>) and KSI1 (<<c('KSI1.crit')>>) ran in parallel; KSI1 froze its criteria before reading any KSY1 number. KSI2 was named in KSI1's result and is POST HOC. Each lane had an independent review; KSI1 and KSI2's found no material defect. \textbf{Other limits.} DESI DR1's fibre completeness; KSI1's match makes no cut on photometric against spectroscopic redshift (its D7); B21 state their sample is about <<n('iso1.b21_accuracy_pct',0)>>\,\% accurate (as ISO1 quotes it); the bite is weighted by source weight times $\Sigma_{\rm crit}^{-2}$, not by lens count (KSI1 D5).
+\begin{center}\small
+\begin{tabular}{L{0.9cm}L{3.0cm}L{5.2cm}L{6.2cm}}
+\toprule
+lane & question & criteria / result (main; local twin) & frozen word \\
+\midrule
+KSI1 & DESI spectroscopic isolation & <<c('KSI1.crit')>> / <<c('KSI1.res')>>; <<c('KSI1.crit_local')>> / <<c('KSI1.res_local')>> & <<w('ksi1.word.canonical')>> (would-be <<w('ksi1.would.canonical')>>) \\
+KSY1 & isolation ladder, systematics & <<c('KSY1.crit')>> / <<c('KSY1.res')>>; <<c('KSY1.crit_local')>> / <<c('KSY1.res_local')>> & code <<w('ksy1.word.frozen')>>; words under D1--D9 \\
+KSI2 & sky, brightness, redshift splits & <<c('KSI2.crit')>> / <<c('KSI2.res')>>; <<c('KSI2.crit_local')>> / <<c('KSI2.res_local')>> & <<w('ksi2.word.SKY.canonical')>> \\
+\bottomrule
+\end{tabular}
+\end{center}
+All lanes are under \texttt{closure\_2026\_12\_03/} of the project repository; the kit is in \texttt{closure\_2026\_12\_04/}\allowbreak\texttt{KIL1\_kids\_isolation\_leakage\_note\_DRAFT/}. Every number here is read from the lanes' committed json, out and markdown files by \texttt{KIL1\_sources.py} (with the sha256 of each file); \texttt{KIL1\_build.py} fills this note from those facts and \texttt{KIL1\_audit.py} re-reads and checks them. A Lean 4 certificate (<<NTH>> theorems) checks the arithmetic stated here (set sizes, fractions, differences, ratios and sigma distances); it checks nothing about the physics or the lanes' code, and its mutant, every theorem negated, fails on every theorem. Related: the note on form B and galaxy--galaxy lensing beyond 0.5\,Mpc (FBL1, doi:<<t('fbl1.doi')>>). $\kappa = 1/2$ and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+\end{document}
