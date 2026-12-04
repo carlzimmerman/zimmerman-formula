@@ -293,3 +293,27 @@ driver goes on to S5-S7). Tested before the start on scratch copies with stand-i
 resets and after a failed batch, the same-batch guard, the 429 and login stops, a fetch ending at once, RUNNING with no
 process, the transfer cap and DONE. Route, connections, ids per request, back-off and stop rules, cap, samples, thresholds,
 pass marks and words are unchanged. Each restart is listed here when phase A ends.
+
+## D-EA1-L08 (lead, 2026-12-04 about 12:30 UTC): information row EA1D1, its code and its power, before any flag
+
+1. **Registered** `INFO_ROW_EA1D1.md` alone (417c187c0f), on the coordinating session's suggestion that the screen can test
+   DR4TD1's mechanism (vetoes catching fewer companions farther out). Registered after the velocity distance trend
+   (DR4FA1 / FA2 / TD1) was seen, before any pair star's screen outcome exists. Information only; no word.
+2. **Code** `ea1_d1row.py` (modes power / run / test) and the power output `ea1_d1_power.json` / `.out`, committed together
+   before any flag. The model is H4-EA's, loaded the same way, with H4-EA's population seeds; version (b) re-draws the same
+   companions with the distance set to 150 pc and keeps only its cut outcome (asserted: same companions).
+3. **One fix before the committed power run.** A first power run (not committed) used the planning detector's flags as
+   they are. That detector flags single stars below FAR (its field calibration includes field companions), so version (b)
+   fell below FAR and the A >= 0 fit separated (a) from (b) by level, not by distance shape; it read phase B as powered
+   for that reason. The committed code puts the planning detector on the registration's section 2 convention (a star with a
+   companion flagged with probability 1 - (1 - FAR)(1 - det); one without, FAR), the convention the measured map uses.
+4. **Power (committed):** phase A (0-250 pc) has power at every multiplicity scale (x 1.0: (a) skies Delta chi2 >= 9 in
+   1.000, (b) skies <= -9 in 1.000; mechanism shape 4.4 -> 5.7 % flagged, no-mechanism 8.7 -> 3.5 %). Phase B (250-500 pc)
+   has NO POWER (x 1.0: 0.155 / 0.000; both shapes flat), so every phase B comparison will carry NO POWER first. In the code
+   tests the phase B dry-run injection map did separate planted shapes, so this NO POWER is the cautious reading; it stands
+   as registered.
+5. **Code tests** (scratch output, synthetic flags on the real pair lists, the phase B dry-run map; not data): planted (a)
+   and (b) read back correctly in both phases (phase A Delta chi2 +85.4 / -48.7; phase B +56.4 / -16.0, each with NO POWER
+   first).
+6. **When it runs:** phase A once after the driver's S7 commit; phase B once after S5B's commit; outputs
+   `ea1_d1_phase{A,B}.json` / `.out` beside this file.
