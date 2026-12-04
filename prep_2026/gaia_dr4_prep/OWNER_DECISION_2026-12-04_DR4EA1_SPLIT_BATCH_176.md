@@ -1,4 +1,4 @@
-# Owner decision, 2026-12-04 (about 19:10 UTC): split DR4EA1 phase A batch A1 176
+# Owner decision, 2026-12-04 (about 20:45 UTC): split DR4EA1 phase A batch A1 176
 
 Written by the DR4CS1 / DR4EA1 side session on the owner's words in its own chat; committed alone, before any code for it
 is written. kappa = 1/2 FITTED; footings never pooled; not theory closed. Nothing adopted.
