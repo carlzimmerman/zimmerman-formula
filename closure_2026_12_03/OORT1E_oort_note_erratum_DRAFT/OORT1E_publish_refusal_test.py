@@ -145,9 +145,23 @@ except SystemExit as e: code = e.code
 ok = len(CALLS) == n0
 ok_all &= ok
 out.append(f"  [{'PASS' if ok else 'FAIL'}] post-decision gates, decision forced to pass, --check: no token, helper or network ({code})")
+# Part 5 (D14): the "latest version" guard's comparison, latest_is_version_1(status, record), on fixture records; no network
+liv = mod["latest_is_version_1"]
+LAT = [("the pointer resolves to version 1 itself (conceptrecid)", 200, dict(id=21966646, conceptrecid="21966645"), True),
+       ("the pointer resolves to version 1 itself (conceptdoi only)", 200, dict(id="21966646", conceptdoi="10.5281/zenodo.21966645"), True),
+       ("the pointer resolves to a later version of the same concept", 200, dict(id=29999999, conceptrecid="21966645"), False),
+       ("the pointer resolves to a record of another concept", 200, dict(id=21966646, conceptrecid="11111111"), False),
+       ("the pointer does not resolve (404)", 404, dict(status=404, message="not found"), False),
+       ("the pointer resolves to an empty answer", 200, {}, False),
+       ("the answer is not a record (a list)", 200, [], False)]
+for name, st_, rec_, want in LAT:
+    n0 = len(CALLS); got = liv(st_, rec_)
+    ok = (got is want) and len(CALLS) == n0
+    ok_all &= ok
+    out.append(f"  [{'PASS' if ok else 'FAIL'}] latest guard: {name}: {'version 1 is the latest' if got else 'stops and tells the owner'}")
 os.chdir(cwd)
 out.append(f"network calls {CALLS.count('network')}, token / helper opens or specs {len([c for c in CALLS if c != 'network'])}")
-out.append(f"REFUSAL TEST: {'PASS' if ok_all and not CALLS else 'FAIL'} ({len(SELF)} guard self-tests, {len(CASES)} end-to-end cases, {len(FIX)} decision fixtures, {len(RES)} resume fixtures, 1 post-decision gate run)")
+out.append(f"REFUSAL TEST: {'PASS' if ok_all and not CALLS else 'FAIL'} ({len(SELF)} guard self-tests, {len(CASES)} end-to-end cases, {len(FIX)} decision fixtures, {len(RES)} resume fixtures, 1 post-decision gate run, {len(LAT)} latest-guard fixtures)")
 builtins.open = _open
 print("\n".join(out)); _open(os.path.join(HERE, "OORT1E_publish_refusal_test.out"), "w").write("\n".join(out) + "\n")
 sys.exit(0 if ok_all and not CALLS else 1)

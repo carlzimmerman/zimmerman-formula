@@ -7,7 +7,7 @@ OORT1E publish refusal test (DRAFT, NOT FILED; sockets off, audit hook on helper
   [PASS] permission flag without a path: REFUSED: --owner-permission-recorded needs a path -- Zenodo not contacted, token not read
   [PASS] no decision file (the path does not exist): REFUSED: the decision file 'closure_2026_12_03/OWNER_DECISION_2026-12-05_OORT1E_ERRATUM.md' is not committed at HEAD -- Zenodo not contacted, token not read
   [PASS] not a dated owner decision (this kit's criteria, which quote both lines): REFUSED: the decision file is not a dated owner decision (OWNER_DECISION_YYYY-MM-DD...md) -- Zenodo not contacted, token not read
-  [PASS] not a dated owner decision (this kit's README): REFUSED: the decision file is not a dated owner decision (OWNER_DECISION_YYYY-MM-DD...md) -- Zenodo not contacted, token not read
+  [PASS] not a dated owner decision (this kit's README): REFUSED: the decision file differs from its committed copy -- Zenodo not contacted, token not read
   [PASS] a dated owner decision on another question (no decision line): REFUSED: the decision file carries neither decision line -- Zenodo not contacted, token not read
   [PASS] --check mode with that decision: REFUSED: the decision file carries neither decision line -- Zenodo not contacted, token not read
   [PASS] --resume without a deposition id: REFUSED: --resume needs a deposition id (digits) -- Zenodo not contacted, token not read
@@ -27,6 +27,13 @@ OORT1E publish refusal test (DRAFT, NOT FILED; sockets off, audit hook on helper
   [PASS] resume: standalone resume of a draft holding other files: REFUSED (resume): the deposition to resume holds other files: ['x.zip'] -- nothing uploaded
   [PASS] resume: standalone resume of a draft of the August concept: REFUSED (resume): standalone mode cannot resume a draft of the August concept -- nothing uploaded
   [PASS] resume: positive control: v2 draft of concept 21966645 holding the four inherited files: accepted
-  [PASS] post-decision gates, decision forced to pass, --check: no token, helper or network (REFUSED: OORT1E_audit.out is not committed at HEAD as it is on disk -- Zenodo not contacted, token not read)
+  [PASS] post-decision gates, decision forced to pass, --check: no token, helper or network (REFUSED: OORT1E_oort_erratum_2026.pdf is not committed at HEAD as it is on disk -- Zenodo not contacted, token not read)
+  [PASS] latest guard: the pointer resolves to version 1 itself (conceptrecid): version 1 is the latest
+  [PASS] latest guard: the pointer resolves to version 1 itself (conceptdoi only): version 1 is the latest
+  [PASS] latest guard: the pointer resolves to a later version of the same concept: stops and tells the owner
+  [PASS] latest guard: the pointer resolves to a record of another concept: stops and tells the owner
+  [PASS] latest guard: the pointer does not resolve (404): stops and tells the owner
+  [PASS] latest guard: the pointer resolves to an empty answer: stops and tells the owner
+  [PASS] latest guard: the answer is not a record (a list): stops and tells the owner
 network calls 0, token / helper opens or specs 0
-REFUSAL TEST: PASS (2 guard self-tests, 10 end-to-end cases, 10 decision fixtures, 6 resume fixtures, 1 post-decision gate run)
+REFUSAL TEST: PASS (2 guard self-tests, 10 end-to-end cases, 10 decision fixtures, 6 resume fixtures, 1 post-decision gate run, 7 latest-guard fixtures)

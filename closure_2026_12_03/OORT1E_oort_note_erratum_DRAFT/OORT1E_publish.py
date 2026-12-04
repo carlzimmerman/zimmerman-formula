@@ -160,6 +160,14 @@ def resume_check(mode, dep, inherited_names, new_names):
 def refuse_after_token(msg): sys.exit("REFUSED (resume): " + msg + " -- nothing uploaded")
 
 
+def latest_is_version_1(status, record):
+    """D14. Zenodo's links.latest on a deposition is a pointer address (.../records/<id>/versions/latest), so it is resolved
+    and the record it returns is compared with version 1: status 200, record id 21966646, concept 21966645."""
+    if status != 200 or not isinstance(record, dict): return False
+    concept = V1_CONCEPT.rsplit(".", 1)[1]
+    return str(record.get("id")) == str(V1_DEP) and (str(record.get("conceptrecid")) == concept or record.get("conceptdoi") == V1_CONCEPT)
+
+
 def helpers():
     spec = importlib.util.spec_from_file_location("dr4rec1pub", HELP); P = importlib.util.module_from_spec(spec); spec.loader.exec_module(P)
     return P
@@ -216,7 +224,11 @@ def publish_v2(meta, plan, perm):
             sys.exit(f"version 1 (deposition {V1_DEP}) is not the published record of concept {V1_CONCEPT} [{st}]")
         if _server_files(req, BASE, tok, V1_DEP) != inherited: sys.exit("version 1's files on Zenodo are not the four the plan lists -- refusing")
         latest = (v1.get("links") or {}).get("latest", "")
-        if latest and not latest.rstrip("/").endswith(str(V1_DEP)): sys.exit(f"version 1 is not the latest version of the concept ({latest}) -- tell the owner")
+        if latest:                                         # D14: resolve the pointer, then compare the record with version 1
+            st, lat = req("GET", latest, tok, tries=6)
+            if not latest_is_version_1(st, lat):
+                got = lat.get("id") if isinstance(lat, dict) else None
+                sys.exit(f"version 1 is not the latest version of the concept ({latest} resolves to record {got} [{st}]) -- tell the owner")
         st, nv = req("POST", f"{BASE}/deposit/depositions/{V1_DEP}/actions/newversion", tok, tries=1)
         if st not in (200, 201): sys.exit(f"newversion failed [{st}]")
         st, dep = req("GET", nv["links"]["latest_draft"], tok, tries=6)

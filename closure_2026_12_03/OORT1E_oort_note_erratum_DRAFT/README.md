@@ -1,9 +1,11 @@
 # OORT1E: erratum to the August Oort-cloud note (DRAFT, NOT FILED)
 
-> **DRAFT, NOT FILED.** Nothing is deposited. Zenodo has never been contacted by this kit and no token has been read.
-> Filing is the owner's act and needs his separate, recorded decision (below). Revised after the independent review
-> (`REVIEW_INDEPENDENT.md`; response in `REVIEW_RESPONSE.md`; departure D12) and after a second reference check
-> (departure D13).
+> **DRAFT, NOT FILED.** Nothing is deposited. Filing is the owner's act and needs his separate, recorded decision
+> (below). Revised after the independent review (`REVIEW_INDEPENDENT.md`; response in `REVIEW_RESPONSE.md`; departure
+> D12) and after a second reference check (departure D13). One filing attempt was made on 2026-12-04 on the owner's
+> recorded decision: the script read version 1's record on Zenodo and stopped at its own "latest version" guard before
+> the new-version call, so nothing was created, changed or uploaded. That guard was faulty and is corrected in departure
+> D14; the erratum's text and numbers are unchanged by it.
 
 The erratum corrects "The Oort Cloud as an External-Field-Effect Instrument: a Conditional Joint Signature with Gaia DR4",
 version 1 (2026-08-16), DOI 10.5281/zenodo.21966646, concept DOI 10.5281/zenodo.21966645 (source
