@@ -122,3 +122,53 @@ Asked for by the coordinating session after the fetch finished, for a comparison
 - **D4 correction (same hour, still before `--curve`).** "the quadrature of the five half-ranges other than R0's"
   should read **six**: cross term, wedge, HNU, v_y, h and distances. The code (`run/mwd1_vc_r0_info.py`, 7e4300f776)
   uses all six.
+
+## D5 (2026-12-04, about 12:20 UTC, before any DR4 velocity of design B is read): G1 as frozen FAILS, by its own selection; `--curve` is HELD for the owner
+
+**Fetch (transport only; the release-day session's account, nothing in the WHERE or columns changed).**
+- The cross-match read **24,615,914** DR4 rows from 29 chunk files with 0 duplicate source_ids, equal to the COUNT.
+- Chunk 09 came in eight source_id pieces. Chunk 13 was halved recursively by the row-cap rule.
+- Piece 13bb first came back truncated (475,103 of 2,498,656 rows). It was re-fetched in four parts, each kept only
+  when its rows equalled ESA's COUNT for that part. The bad file is kept outside the repo as
+  `TRUNCATED_mwd1_dr4_chunk_13bb.csv.bad`; the reader's `*.csv` pattern does not match it.
+- One rerun went out anonymously by mistake. ESA aborted its COUNT and nothing was fetched.
+- The ESA session expired once and the fetch logged in again.
+- Per-chunk sha256 and query text: `mwd1_dr4/mwd1_dr4_fetch.log` and `run5_13bb.out` (outside the repo).
+
+**Counts (`run/xmatch.out`).**
+- Matched within 0.5 arcsec: 22,791,144. A Zhang star claimed twice keeps the nearer, which drops 1,361 rows, leaving
+  22,789,783.
+- quality_flags < 8: 13,516,292; Zhang S/N >= 5: 11,724,438.
+- DR4 logg 0-2.2: 3,341,883 (BP-RP >= 1.0 removes none).
+- Separation median 0.013 arcsec.
+
+**G1 as frozen (`run/g1_dr4.out`): FAIL.**
+- The median of (corrected parallax x d) over 1,194,368 stars with corrected parallax / error > 10 is **1.0382**,
+  outside [0.97, 1.03].
+- So as frozen the word reads **NO VERDICT (DISTANCE SCALE)**, with the as-computed word printed after it.
+
+**Why (information only, `run/g1_info.out`, `run/mwd1_g1_info.py`; read after the FAIL; no velocity is read).**
+- The failure sits in the faint, distant stars. By Zhang parallax, the cut set reads:
+  - ratio **1.101** at w_Z 0.1-0.2 mas;
+  - 1.039 at 0.2-0.3 mas;
+  - 1.006-1.014 in every bin from 0.3 to 5 mas.
+- **Without G1's cut on the DR4 S/N, the same bins read 0.982, 0.995, 1.000, 1.008, 1.013, 1.013, 1.010 and 1.006.**
+  - All are inside [0.97, 1.03].
+  - Over all 3,275,995 sample stars with a finite corrected parallax, the median ratio is **1.0007** and the median
+    difference +0.1 uas.
+  - Only 24.8 % of the 0.1-0.2 mas stars pass the S/N > 10 cut. A cut on the very DR4 parallax being compared keeps
+    the stars that scattered high, so the gate's selection biases its own ratio upward where the parallax is small.
+- This is the same kind of defect as D1: the gate fails by construction, not on a distance-scale error.
+  - The record's distance bracket (x 1.02 / 0.98, a FRAGILE file) spans the 1.0-1.3 % offsets seen at 0.5-2.5 mas.
+  - tentative_parallax_bias on these stars has median -59 uas (subtracted, so +59 uas). Without it the median ratio is
+    0.81.
+
+**Decision taken here (conservative, decision 2026-12-03c): `--curve` is held until the owner chooses.** G2 (as
+frozen, then G2') and the twins keep running on positions, since they read no velocity.
+- **(a) Keep G1 as frozen.** The word is "NO VERDICT (DISTANCE SCALE); as computed: <word>", with this diagnosis
+  printed as information.
+- **(b) Amendment A2 before any velocity is read.** G1' is G1's median over the sample without a cut on the DR4
+  parallax it compares (here 1.0007), plus the same window for each Zhang-parallax bin of >= 100 stars. G1 as frozen
+  is printed first beside every word.
+  - Disclosure: unlike A1, A2 would be written AFTER the G1' numbers above were seen (they pass). It would be
+    written before any velocity.

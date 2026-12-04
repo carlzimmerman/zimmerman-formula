@@ -1,0 +1,37 @@
+MWD1 design B: G1 diagnosis (INFORMATION ONLY, after the frozen G1 read FAIL; no word changes)
+criteria FROZEN_CRITERIA.md sha256 44fc61c4...afaf (matches); DEPARTURES.md sha256 109e7d6cead1c51e; mwd1_run.py sha256 c3f30e938b0adc4b
+kappa = 1/2 and 5.41 FITTED; footings never pooled; not theory closed. Adopts nothing. Nothing here says the data favour the framework.
+input mwd1_xmatch.npz sha256 4318dcaae1864c8e
+G1's stars (corrected parallax / error > 10.0): 1194368
+tentative_parallax_bias on them: median -59.1 uas (16/84 % -65.3 / -51.0); subtracting it moves the parallax by +59.1 uas
+median ratio DR4 / Zhang parallax: corrected (G1 as frozen) 1.0382; uncorrected 0.8085; bias added instead 0.5484
+median difference corrected DR4 - Zhang parallax: +11.0 uas (uncorrected -47.5 uas)
+by Zhang parallax (a scale error gives a flat ratio; a zero-point offset gives a flat difference):
+  w_Z [ 0.10,  0.20) mas  n   463999  ratio 1.1009  diff corrected  +16.0 uas  uncorrected  -42.8 uas  bias  -58.5 uas
+  w_Z [ 0.20,  0.30) mas  n   353931  ratio 1.0393  diff corrected   +9.5 uas  uncorrected  -49.2 uas  bias  -59.4 uas
+  w_Z [ 0.30,  0.50) mas  n   232302  ratio 1.0061  diff corrected   +2.3 uas  uncorrected  -56.3 uas  bias  -59.8 uas
+  w_Z [ 0.50,  0.75) mas  n    88479  ratio 1.0084  diff corrected   +5.1 uas  uncorrected  -52.8 uas  bias  -59.0 uas
+  w_Z [ 0.75,  1.00) mas  n    33246  ratio 1.0136  diff corrected  +11.5 uas  uncorrected  -45.1 uas  bias  -58.2 uas
+  w_Z [ 1.00,  1.50) mas  n    16409  ratio 1.0133  diff corrected  +15.8 uas  uncorrected  -39.9 uas  bias  -57.5 uas
+  w_Z [ 1.50,  2.50) mas  n     3542  ratio 1.0107  diff corrected  +18.8 uas  uncorrected  -35.7 uas  bias  -57.0 uas
+  w_Z [ 2.50,  5.00) mas  n      272  ratio 1.0067  diff corrected  +20.2 uas  uncorrected  -34.5 uas  bias  -55.7 uas
+same Zhang-parallax bins WITHOUT G1's cut on DR4 S/N (a cut on the DR4 parallax keeps stars that scattered high where the parallax is near the cut; the median difference of an uncut set is not biased that way):
+  w_Z [ 0.10,  0.20) mas  n  1874455  ratio 0.9819  diff corrected   -2.5 uas  share passing G1's S/N cut 0.248
+  w_Z [ 0.20,  0.30) mas  n   477422  ratio 0.9949  diff corrected   -1.2 uas  share passing G1's S/N cut 0.741
+  w_Z [ 0.30,  0.50) mas  n   248868  ratio 0.9996  diff corrected   -0.2 uas  share passing G1's S/N cut 0.933
+  w_Z [ 0.50,  0.75) mas  n    89789  ratio 1.0076  diff corrected   +4.6 uas  share passing G1's S/N cut 0.985
+  w_Z [ 0.75,  1.00) mas  n    33610  ratio 1.0132  diff corrected  +11.2 uas  share passing G1's S/N cut 0.989
+  w_Z [ 1.00,  1.50) mas  n    16644  ratio 1.0130  diff corrected  +15.4 uas  share passing G1's S/N cut 0.986
+  w_Z [ 1.50,  2.50) mas  n     3617  ratio 1.0104  diff corrected  +18.2 uas  share passing G1's S/N cut 0.979
+  w_Z [ 2.50,  5.00) mas  n      297  ratio 1.0057  diff corrected  +17.1 uas  share passing G1's S/N cut 0.916
+  all 3275995 sample stars, no S/N cut: median ratio 1.0007; median difference +0.1 uas
+straight line through the binned medians, corrected DR4 = a x w_Z + b: a 1.0048, b +7.6 uas (a reading, not a fit with errors)
+by G magnitude:
+  G [6,9)  n     1997  ratio 1.0081  diff corrected  +14.8 uas  bias  -58.8 uas
+  G [9,10)  n     9650  ratio 1.0100  diff corrected  +12.4 uas  bias  -58.8 uas
+  G [10,11)  n    39408  ratio 1.0105  diff corrected   +8.9 uas  bias  -58.9 uas
+  G [11,12)  n   114893  ratio 1.0078  diff corrected   +4.5 uas  bias  -59.2 uas
+  G [12,13)  n   206011  ratio 0.9912  diff corrected   -3.2 uas  bias  -60.1 uas
+  G [13,14)  n   383371  ratio 1.0601  diff corrected  +13.5 uas  bias  -59.2 uas
+  G [14,16)  n   438075  ratio 1.0945  diff corrected  +16.6 uas  bias  -58.2 uas
+Reading: Zhang+23 add a constant 17 uas to DR3 parallaxes (products/PRODUCTS_SCAN.md); DR4's tentative_parallax_bias is a position-, colour- and magnitude-dependent zero point. A flat difference across parallax bins points at a zero-point mismatch between the two, not at a scale error in Zhang's spectrophotometry. INFORMATION ONLY: G1's frozen word stands.
