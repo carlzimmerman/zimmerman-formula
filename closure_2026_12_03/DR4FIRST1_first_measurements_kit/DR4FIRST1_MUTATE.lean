@@ -240,6 +240,41 @@ theorem WMC1_T2_below_mark :
     ¬ ((3 : ℝ) < (8 : ℝ)) := by
   norm_num [abs_lt]
 
+-- lane ASX1: printed +11.2 is consistent with (+0.097 - 0) / 0.009 under half a unit of every printed last digit
+theorem ASX1_excess_noise_z :
+    ¬ ((((0.097 : ℝ) - (0.0005 : ℝ)) - (0 : ℝ)) / ((0.009 : ℝ) + (0.0005 : ℝ)) ≤ ((11.2 : ℝ) + (0.05 : ℝ)) ∧ ((11.2 : ℝ) - (0.05 : ℝ)) ≤ (((0.097 : ℝ) + (0.0005 : ℝ)) - (0 : ℝ)) / ((0.009 : ℝ) - (0.0005 : ℝ))) := by
+  norm_num [abs_lt]
+
+-- lane ASX1: printed +7.8 is consistent with (+0.076 - 0) / 0.010 under half a unit of every printed last digit
+theorem ASX1_ipd_harmonic_z :
+    ¬ ((((0.076 : ℝ) - (0.0005 : ℝ)) - (0 : ℝ)) / ((0.010 : ℝ) + (0.0005 : ℝ)) ≤ ((7.8 : ℝ) + (0.05 : ℝ)) ∧ ((7.8 : ℝ) - (0.05 : ℝ)) ≤ (((0.076 : ℝ) + (0.0005 : ℝ)) - (0 : ℝ)) / ((0.010 : ℝ) - (0.0005 : ℝ))) := by
+  norm_num [abs_lt]
+
+-- lane ASX1: printed +7.8 is consistent with (+0.089 - 0) / 0.012 under half a unit of every printed last digit
+theorem ASX1_sig35_z :
+    ¬ ((((0.089 : ℝ) - (0.0005 : ℝ)) - (0 : ℝ)) / ((0.012 : ℝ) + (0.0005 : ℝ)) ≤ ((7.8 : ℝ) + (0.05 : ℝ)) ∧ ((7.8 : ℝ) - (0.05 : ℝ)) ≤ (((0.089 : ℝ) + (0.0005 : ℝ)) - (0 : ℝ)) / ((0.012 : ℝ) - (0.0005 : ℝ))) := by
+  norm_num [abs_lt]
+
+-- lane ASX1: printed +7.1 is consistent with (+0.086 - 0) / 0.012 under half a unit of every printed last digit
+theorem ASX1_red_chi2_z :
+    ¬ ((((0.086 : ℝ) - (0.0005 : ℝ)) - (0 : ℝ)) / ((0.012 : ℝ) + (0.0005 : ℝ)) ≤ ((7.1 : ℝ) + (0.05 : ℝ)) ∧ ((7.1 : ℝ) - (0.05 : ℝ)) ≤ (((0.086 : ℝ) + (0.0005 : ℝ)) - (0 : ℝ)) / ((0.012 : ℝ) - (0.0005 : ℝ))) := by
+  norm_num [abs_lt]
+
+-- lane ASX1: 3.82 < 4.7 as printed
+theorem ASX1_sig24_above_line :
+    ¬ ((3.82 : ℝ) < (4.7 : ℝ)) := by
+  norm_num [abs_lt]
+
+-- lane ASX1: 3.3 < 3.82 as printed
+theorem ASX1_ampl35_below_line :
+    ¬ ((3.3 : ℝ) < (3.82 : ℝ)) := by
+  norm_num [abs_lt]
+
+-- lane ASX1: |-0.2| < 3.82 as printed
+theorem ASX1_k1_flat :
+    ¬ (|((-0.2) : ℝ)| < (3.82 : ℝ)) := by
+  norm_num [abs_lt]
+
 -- lane DR4UX2: printed 3.7 is consistent with (+0.088 - 0) / 0.024 under half a unit of every printed last digit
 theorem DR4UX2_combined_far_above_newton :
     ¬ ((((0.088 : ℝ) - (0.0005 : ℝ)) - (0 : ℝ)) / ((0.024 : ℝ) + (0.0005 : ℝ)) ≤ ((3.7 : ℝ) + (0.05 : ℝ)) ∧ ((3.7 : ℝ) - (0.05 : ℝ)) ≤ (((0.088 : ℝ) + (0.0005 : ℝ)) - (0 : ℝ)) / ((0.024 : ℝ) - (0.0005 : ℝ))) := by

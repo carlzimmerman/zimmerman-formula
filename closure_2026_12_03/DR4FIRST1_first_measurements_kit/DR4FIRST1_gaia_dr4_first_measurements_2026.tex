@@ -25,7 +25,7 @@
 
 \medskip\noindent\textbf{Sections.}\\
 \noindent Part I: QAC1 (The Sun's acceleration from the DR4 quasar glide, \meta{result added 42c023a3c1 2026-12-02}); KZD1 (The vertical force K\_z from a self-built DR4 Jeans analysis, \meta{result added 7402e3ec54 2026-12-02}); OCR1 (The outer rotation curve and halo slope from DR4 Cepheids and RR Lyrae, \meta{result added 7b61219860 2026-12-02}); BMS1 (The DR4 binary mass scale and the nss\_multiplicity veto, \meta{result added c59caa83c0 2026-12-02}); RPC1 (The Newtonian control on DR4 resolved close pairs, \meta{result added dd8b86a7fc 2026-12-02}).\\
-\noindent Part II: DR4UG1 (One combined gamma from all DR4 pairs, with an empirical error, \meta{result added f0ddbace87 2026-12-03}); DR4ML1 (A mass scale by mass class, self-calibrated on close pairs, \meta{result added 52f3b58168 2026-12-03}); WMC1 (DR4's own mass calibration against the low-mass wide-binary excess, \meta{result added 1244d0a30d 2026-12-03}); DR4UX2 (The far pool (30-100 kAU) with the chance-alignment cut, \meta{result added 3b908b73d8 2026-12-03}); DR4SC1 (Why gamma-hat scatters between sub-samples, \meta{result added 400a70fe50 2026-12-03}); DR4NF1 (The DR4CS1 shell's near and far halves, \meta{result added 4ffe6c2f7e 2026-12-03}); DR4AN2 (A frame-consistent direction split on both DR4 samples, \meta{result added b3a7449b61 2026-12-03}); DR4EST1 (The anatomy of the two estimators, gamma-hat and r\_b, \meta{result added 49a981c022 2026-12-03}); DR4RV1 (Does the radial-velocity check see the offset?, \meta{result added 418e86a96d 2026-12-03}); DR4KN1 (Does the excess scale with acceleration or with orbital speed squared?, \meta{result added 1c7e074837 2026-12-03}); DR4VAR1 (The registration's reported sample variants on Gaia DR4, \meta{result added eda4a15d68 2026-12-03}); TWV1 (Hidden-triple veto variants: the 19 DR4 multiple-star tables, RUWE and the IPD cut, \meta{result added f7dc9cc9ee 2026-12-02}).\\
+\noindent Part II: DR4UG1 (One combined gamma from all DR4 pairs, with an empirical error, \meta{result added f0ddbace87 2026-12-03}); DR4ML1 (A mass scale by mass class, self-calibrated on close pairs, \meta{result added 52f3b58168 2026-12-03}); WMC1 (DR4's own mass calibration against the low-mass wide-binary excess, \meta{result added 1244d0a30d 2026-12-03}); ASX1 (Scan-direction and spurious-signal slices of the wide-binary excess (test 2b), \meta{result added ba7a311a06 2026-12-03}); DR4UX2 (The far pool (30-100 kAU) with the chance-alignment cut, \meta{result added 3b908b73d8 2026-12-03}); DR4SC1 (Why gamma-hat scatters between sub-samples, \meta{result added 400a70fe50 2026-12-03}); DR4NF1 (The DR4CS1 shell's near and far halves, \meta{result added 4ffe6c2f7e 2026-12-03}); DR4AN2 (A frame-consistent direction split on both DR4 samples, \meta{result added b3a7449b61 2026-12-03}); DR4EST1 (The anatomy of the two estimators, gamma-hat and r\_b, \meta{result added 49a981c022 2026-12-03}); DR4RV1 (Does the radial-velocity check see the offset?, \meta{result added 418e86a96d 2026-12-03}); DR4KN1 (Does the excess scale with acceleration or with orbital speed squared?, \meta{result added 1c7e074837 2026-12-03}); DR4VAR1 (The registration's reported sample variants on Gaia DR4, \meta{result added eda4a15d68 2026-12-03}); TWV1 (Hidden-triple veto variants: the 19 DR4 multiple-star tables, RUWE and the IPD cut, \meta{result added f7dc9cc9ee 2026-12-02}).\\
 %%END PAGEONE
 \section*{Part I. Criteria frozen before the lane's DR4 data were read}
 %%BEGIN LANE QAC1 PART I FILE closure_2026_12_02/QAC1_quasar_solar_acceleration/RESULT.md
@@ -268,6 +268,35 @@
 \end{itemize}
 \noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_03/WMC1\_wide\_binary\_mass\_calibration/RESULT.md, sha256 059fb317d167d62e0d7931901f944190850bdaf6dc975149462e81545738e053. Criteria closure\_2026\_12\_03/WMC1\_wide\_binary\_mass\_calibration/FROZEN\_CRITERIA.md added in 2fc45e0a74 2026-12-03; result added in 1244d0a30d 2026-12-03, last changed in 1244d0a30d 2026-12-03 (origin/main commit, commit date).}
 %%END LANE WMC1
+%%BEGIN LANE ASX1 PART II FILE closure_2026_12_03/ASX1_angle_vs_au_excess/RESULT.md
+\subsection*{ASX1: Scan-direction and spurious-signal slices of the wide-binary excess (test 2b)}
+\noindent\textbf{Status (the lane's words).} \q{POST HOC. Information only. No weight for any registered label in either direction} \q{AMENDMENT\_A1\_TEST2B.md fixed the 11 variables and a 3.82-sigma fingerprint line before any value was fetched.}\\
+\textbf{What was measured.} Test 2b of this lane, run after DR4XA1 was deposited: whether the excess, at fixed physical separation, moves with DR4's scan-direction strength and with DR4's per-star measures of a poor single-star astrometric fit.\\
+\textbf{Sample.} \q{DR4SX1's U (23,524 pairs, d \textless{} 250 pc)} \q{Each job uploaded the 101,884 component ids of U and V and joined gaiadr4.all\_source\_astrometry or gaiadr4.spurious\_signal.}\\
+\textbf{Method.} Pairs were split into thirds of each new variable at fixed separation, and the trend (top third minus bottom third) of the excess over 64 conditioned Newton skies was compared with the fingerprint line and with the gravity templates' trends. Earlier variables were re-run as a check, and a post hoc split held distance or the fainter star's G fixed.\\
+\textbf{Result.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{\textbar{} scan\_direction\_strength\_k1 \textbar{} all \textbar{} -0.002 +- 0.009 \textbar{} -0.2 \textbar{} +0.003 / +0.003 \textbar{} NO TREND (NO TREND) \textbar{}}
+\item \q{\textbar{} astrometric\_excess\_noise \textbar{} all \textbar{} +0.097 +- 0.009 \textbar{} +11.2 \textbar{} -0.009 / -0.017 \textbar{} ARTEFACT FINGERPRINT (same) \textbar{}}
+\item \q{\textbar{} ipd\_gof\_harmonic\_amplitude \textbar{} all \textbar{} +0.076 +- 0.010 \textbar{} +7.8 \textbar{} -0.007 / -0.011 \textbar{} ARTEFACT FINGERPRINT (same) \textbar{}}
+\item \q{\textbar{} astro\_scanangle\_sig35 \textbar{} 13,585 / 17,034 \textbar{} +0.089 +- 0.012 \textbar{} +7.8 \textbar{} 0.000 / +0.001 \textbar{} ARTEFACT FINGERPRINT (same) \textbar{}}
+\item \q{\textbar{} astro\_scanangle\_ampl35\_over\_error \textbar{} 13,585 / 17,034 \textbar{} +0.040 +- 0.012 \textbar{} +3.3 \textbar{} -0.002 / -0.004 \textbar{} UNDECIDED (UNDECIDED) \textbar{}}
+\item \q{\textbar{} phot\_g\_scanangle\_sig24 \textbar{} 19,723 / 22,977 \textbar{} +0.048 +- 0.010 \textbar{} +4.7 \textbar{} -0.001 / 0.000 \textbar{} ARTEFACT FINGERPRINT (same) \textbar{}}
+\item \q{\textbar{} astro\_scanangle\_red\_chi2 \textbar{} 13,585 / 17,034 \textbar{} +0.086 +- 0.012 \textbar{} +7.1 \textbar{} -0.003 / -0.005 \textbar{} ARTEFACT FINGERPRINT (same) \textbar{}}
+\end{itemize}
+\textbf{The lane's word.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{Test 2b (Amendment A1, 3.82 sigma): ARTEFACT FINGERPRINT for astrometric\_excess\_noise, ipd\_gof\_harmonic\_amplitude, astro\_scanangle\_sig35, astro\_scanangle\_red\_chi2 and phot\_g\_scanangle\_sig24; NO TREND for scan\_direction\_strength\_k1-k4; UNDECIDED for astro\_scanangle\_ampl35\_over\_error; spurious\_class NOT TESTABLE (every star 0).}
+\end{itemize}
+\textbf{The lane's caveats and failed twins.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \q{The 8 earlier variables reproduce the table above to the last digit.}
+\item \q{Four of five hold in both samples at both controls; the photometric scan-angle signal holds in V only.}
+\item \q{They do not separate a hidden third body from a measurement artefact.}
+\item \q{They are information only and move no registered word.}
+\end{itemize}
+\noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_03/ASX1\_angle\_vs\_au\_excess/RESULT.md, sha256 a9b124fb46c82861f19eef79c7850f2073e5f913ab8ed33334102d99f5cd0460. Criteria closure\_2026\_12\_03/ASX1\_angle\_vs\_au\_excess/FROZEN\_CRITERIA.md added in a68c947679 2026-12-03; result added in ba7a311a06 2026-12-03, last changed in d53d39fcfb 2026-12-03 (origin/main commit, commit date).}
+%%END LANE ASX1
 %%BEGIN LANE DR4UX2 PART II FILE closure_2026_12_03/DR4UX2_far_pool_30_100_kau/RESULT.md
 \subsection*{DR4UX2: The far pool (30-100 kAU) with the chance-alignment cut}
 \noindent\textbf{Status (the lane's words).} \q{POST HOC. Information only. No weight for any registered label in either direction.}\\
@@ -533,5 +562,5 @@
 \noindent\textbf{Record.} \meta{Result file closure\_2026\_12\_02/TWV1\_hidden\_triple\_veto\_variant/RESULT.md, sha256 a1f7056b1852033a0a374416393233da71de53a595544431ad6654cbbe3596c9. Criteria closure\_2026\_12\_02/TWV1\_hidden\_triple\_veto\_variant/FROZEN\_CRITERIA.md added in d8fefabcd6 2026-12-02; result added in f7dc9cc9ee 2026-12-02, last changed in dda9044879 2026-12-03 (origin/main commit, commit date).}
 %%END LANE TWV1
 \section*{Certificate and files}
-\noindent A Lean 4 certificate (DR4FIRST1.lean, 109 theorems) checks the arithmetic of the comparisons this note prints: that each printed sigma distance, ratio or difference is consistent with its printed inputs under half a unit of every last digit, and each printed threshold comparison. It checks nothing about the physics or the lanes' code. Its mutant, every theorem negated, fails on every theorem. Files: this note and an archive holding each lane's criteria, result and departures files, the scan, the inventory with its proof for every lane, and the kit, with the sha256 of every file. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
+\noindent A Lean 4 certificate (DR4FIRST1.lean, 116 theorems) checks the arithmetic of the comparisons this note prints: that each printed sigma distance, ratio or difference is consistent with its printed inputs under half a unit of every last digit, and each printed threshold comparison. It checks nothing about the physics or the lanes' code. Its mutant, every theorem negated, fails on every theorem. Files: this note and an archive holding each lane's criteria, result and departures files, the scan, the inventory with its proof for every lane, and the kit, with the sha256 of every file. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
 \end{document}

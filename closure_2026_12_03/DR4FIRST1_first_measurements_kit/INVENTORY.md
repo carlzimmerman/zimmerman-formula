@@ -47,6 +47,11 @@ Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
 - result added f7dc9cc9ee 2026-12-02, last changed dda9044879 2026-12-03 (origin/main); HEAD copy on origin/main: True
 - criteria `closure_2026_12_02/TWV1_hidden_triple_veto_variant/FROZEN_CRITERIA.md` added d8fefabcd6 2026-12-02 (origin/main)
 - proof: no published archive holds the result file; no published note source names TWV1
+### ASX1  (CHANGED SINCE DEPOSIT; IN: DR4 measurement lane; ledger class: POST HOC; note part II)
+- result `closure_2026_12_03/ASX1_angle_vs_au_excess/RESULT.md` sha256 a9b124fb46c82861f19eef79c7850f2073e5f913ab8ed33334102d99f5cd0460
+- result added ba7a311a06 2026-12-03, last changed d53d39fcfb 2026-12-03 (origin/main); HEAD copy on origin/main: True
+- criteria `closure_2026_12_03/ASX1_angle_vs_au_excess/FROZEN_CRITERIA.md` added a68c947679 2026-12-03 (origin/main)
+- proof: DR4XA1: `closure_2026_12_03/DR4XA1_excess_anatomy_note/deposit/DR4XA1_archive_manifest.json` holds `closure_2026_12_03/ASX1_angle_vs_au_excess/RESULT.md` with sha256 009b593b1b122200... != HEAD a9b124fb46c82861...
 ### DR4AN2  (NOT DEPOSITED; IN: DR4 measurement lane; ledger class: POST HOC; note part II)
 - result `closure_2026_12_03/DR4AN2_direction_split_union/RESULT.md` sha256 d3e699e1851244f7a91f86c4ea5e85ee4f5471ebed6f163837bcc7b83259d1df
 - result added b3a7449b61 2026-12-03, last changed b3a7449b61 2026-12-03 (origin/main); HEAD copy on origin/main: True
@@ -120,11 +125,6 @@ Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
 - result added 154af786f4 2026-12-02, last changed 154af786f4 2026-12-02 (origin/main); HEAD copy on origin/main: True
 - criteria `closure_2026_12_03/AST1_astra_ideas_against_dr4/FROZEN_CRITERIA.md` added 3d444580ad 2026-12-02 (origin/main)
 - proof: DR4RES1 v2.0 (10.5281/zenodo.24763220): `closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_archive_manifest.json` holds `closure_2026_12_03/AST1_astra_ideas_against_dr4/RESULT.md` with sha256 875feb9d7086aac3... = HEAD; note source `closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_gaia_dr4_results_2026.tex` prints `AST1`
-### ASX1  (DEPOSITED (note and archive); IN: DR4 measurement lane; ledger class: POST HOC)
-- result `closure_2026_12_03/ASX1_angle_vs_au_excess/RESULT.md` sha256 009b593b1b1222009d9a6e5b799212a7f08bca5ff2b39bc32d1925467082d099
-- result added ba7a311a06 2026-12-03, last changed ba7a311a06 2026-12-03 (origin/main); HEAD copy on origin/main: True
-- criteria `closure_2026_12_03/ASX1_angle_vs_au_excess/FROZEN_CRITERIA.md` added a68c947679 2026-12-03 (origin/main)
-- proof: DR4XA1 (10.5281/zenodo.24798824): `closure_2026_12_03/DR4XA1_excess_anatomy_note/deposit/DR4XA1_archive_manifest.json` holds `closure_2026_12_03/ASX1_angle_vs_au_excess/RESULT.md` with sha256 009b593b1b122200... = HEAD; note source `closure_2026_12_03/DR4XA1_excess_anatomy_note/deposit/DR4XA1_dr4_excess_anatomy_2026.tex` prints `ASX1`
 ### DR4BF1  (DEPOSITED (note and archive); IN: DR4 measurement lane; ledger class: POST HOC)
 - result `closure_2026_12_03/DR4BF1_bright_versus_faint_pairs/RESULT.md` sha256 9041f916151902acce28136c6b224ac6ee51d3514677cf4424144ea8b876d275
 - result added 1739908c6d 2026-12-03, last changed 1739908c6d 2026-12-03 (origin/main); HEAD copy on origin/main: True
@@ -272,6 +272,10 @@ Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
 - result `closure_2026_12_03/CODEX_exchange/RESULT.md`
 ### CODEX  (-; OUT: no committed RESULT.md; ledger class: -)
 - result `closure_2026_12_03/CODEX_joint/RESULT.md`
+### CRL1  (not assessed (out of scope); OUT: KiDS galaxy-lensing lane (no DR4 rows; landed after the criteria, departure D1); ledger class: not in the ledger)
+- result `closure_2026_12_03/CRL1_correlated_component_g11a/RESULT.md` sha256 bb26480afd13db96a97a02208e3eca014d8a3da1ccd7ccbf5c08c1fba717f33c
+- result added 512073be37 2026-12-03, last changed 512073be37 2026-12-03 (origin/main); HEAD copy on origin/main: True
+- criteria `closure_2026_12_03/CRL1_correlated_component_g11a/FROZEN_CRITERIA.md` added 0fce014822 2026-12-03 (origin/main)
 ### DR4HIS2  (not assessed (out of scope); OUT: re-scoring of predictions on other lanes' numbers; ledger class: POST HOC)
 - result `closure_2026_12_03/DR4HIS2_every_prediction_on_new_data/RESULT.md` sha256 b9bd46570296254b1bcf790feb987754d61a800aa3f9d8e6421b2b445ffac708
 - result added 5a178e0094 2026-12-03, last changed 5a178e0094 2026-12-03 (origin/main); HEAD copy on origin/main: True
@@ -327,6 +331,10 @@ Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
 - result `closure_2026_12_03/OORT1_oort_cloud_efe_test/RESULT.md` sha256 be432d8140b961dd8ec30e309137600df07bed489cbd0a50e8b5e2d1b28e0ec4
 - result added 13018fc070 2026-12-03, last changed 80d4f2a7e0 2026-12-03 (origin/main); HEAD copy on origin/main: True
 - criteria `closure_2026_12_03/OORT1_oort_cloud_efe_test/FROZEN_CRITERIA.md` added 4b98fba425 2026-12-03 (origin/main)
+### OSK1  (not assessed (out of scope); OUT: KiDS galaxy-lensing lane (no DR4 rows; landed after the criteria, departure D1); ledger class: not in the ledger)
+- result `closure_2026_12_03/OSK1_outskirts_one_parameter/RESULT.md` sha256 f33e655cf28bf1960a3f180385ac8309063e151a2f7ad0291fcc566c0964a136
+- result added 994bed817a 2026-12-03, last changed 994bed817a 2026-12-03 (origin/main); HEAD copy on origin/main: True
+- criteria `closure_2026_12_03/OSK1_outskirts_one_parameter/FROZEN_CRITERIA.md` added 7e63edc278 2026-12-03 (origin/main)
 ### RTG10  (not assessed (out of scope); OUT: theory, action or premise lane (no DR4 rows); ledger class: RED TEAM)
 - result `closure_2026_12_03/RTG10_red_team_g10_rows/RESULT.md` sha256 d10584338bff472ae6e7204b385e524c6fdeed9a65a7a4c3433b50a7bd970b90
 - result added c5e13cc266 2026-12-03, last changed c5e13cc266 2026-12-03 (origin/main); HEAD copy on origin/main: True
@@ -344,5 +352,5 @@ Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
 - result added 85268a7e18 2026-12-02, last changed 85268a7e18 2026-12-02 (origin/main); HEAD copy on origin/main: True
 - criteria `closure_2026_12_03/STF2_stiffness_head_to_head/FROZEN_CRITERIA.md` added 4932e6c73d 2026-12-02 (origin/main)
 
-Covered: 17 lanes (BMS1, KZD1, OCR1, QAC1, RPC1, TWV1, DR4AN2, DR4EST1, DR4KN1, DR4ML1, DR4NF1, DR4RV1, DR4SC1, DR4UG1, DR4UX2, DR4VAR1, WMC1).
+Covered: 18 lanes (BMS1, KZD1, OCR1, QAC1, RPC1, TWV1, ASX1, DR4AN2, DR4EST1, DR4KN1, DR4ML1, DR4NF1, DR4RV1, DR4SC1, DR4UG1, DR4UX2, DR4VAR1, WMC1).
 

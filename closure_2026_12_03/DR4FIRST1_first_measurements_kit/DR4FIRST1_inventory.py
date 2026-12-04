@@ -53,6 +53,7 @@ for blk in led.split("\n### ")[1:]:
 
 OUT = {  # FROZEN_CRITERIA.md section 1
     "theory, action or premise lane (no DR4 rows)": "ARA1 ARA3 ARA4 ARA6 AZT1 FBR1 ISO1 JSS1 KAV1 KFP1 KME1 KVR1 LNG1 LNG2 LSR1 RPS1 RTG10 RTG13 STF1 STF2 L189Z1 OORT1",
+    "KiDS galaxy-lensing lane (no DR4 rows; landed after the criteria, departure D1)": "CRL1 OSK1",
     "fit of the framework's own parameter": "KAP1",
     "re-scoring of predictions on other lanes' numbers": "DR4HIS1 DR4HIS2",
     "combination of other lanes' numbers": "DR4MJ1",

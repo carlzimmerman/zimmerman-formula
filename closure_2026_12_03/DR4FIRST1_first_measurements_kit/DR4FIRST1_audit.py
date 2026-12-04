@@ -87,6 +87,8 @@ def load():
 def expected_covered(crit):
     sec1 = crit.split("## 1.")[1].split("## 2.")[0]
     outids = set(re.findall(r"\b([A-Z][A-Z0-9]*\d[A-Z0-9]*)\b", sec1.split("out of scope")[1])) | {"CODEX"}
+    dep = os.path.join(ROOT, "closure_2026_12_03/DR4FIRST1_first_measurements_kit/DEPARTURES.md")   # departure D1
+    if os.path.isfile(dep): outids |= {x for ln in open(dep) if ln.strip().startswith("- OUT:") for x in ln.split(":", 1)[1].split()}
     recs = []
     for man, tex in RECORDS:
         m = json.load(open(os.path.join(ROOT, man)))
