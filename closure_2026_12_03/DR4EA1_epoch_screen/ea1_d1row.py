@@ -1,5 +1,5 @@
 """DR4EA1 information row EA1D1: flagged fraction of pair members by distance (INFO_ROW_EA1D1.md, registered alone as
-417c187c0f before this code and before any pair star's screen outcome existed). Information only; no word.
+1c4155bd49 on origin before this code and before any pair star's screen outcome existed). Information only; no word.
 
 Modes
   power            before any flag: model skies with the draft's planning detector (section 4 of the registration);
@@ -40,7 +40,7 @@ PH = {"A": dict(data=DATA, cat=REPO / "dr4_push_2026_11_05" / "DP3_release_day" 
                 pop_seed=11, label="POST HOC (the 250 pc velocities have been seen)"),
       "B": dict(data=DATA / "phaseB", cat=HB.CAT_R, pop_seed=12,
                 label="registered before DR4CS1 unsealed; scored after DR4CS1's aggregate words were printed")}
-TOPLINE = ("Information row EA1D1 (registered 417c187c0f after the velocity distance trend DR4FA1 / DR4FA2 / DR4TD1 was seen, "
+TOPLINE = ("Information row EA1D1 (registered 1c4155bd49 on origin after the velocity distance trend DR4FA1 / DR4FA2 / DR4TD1 was seen, "
            "before any pair star's screen outcome existed). No word; changes no gate, statistic or word. The screen cannot "
            "separate Newton from a 10 % boost at 3 sigma, and sees only periods below about 200 yr.")
 OUT = []
