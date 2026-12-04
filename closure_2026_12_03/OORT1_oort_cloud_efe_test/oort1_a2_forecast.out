@@ -1,0 +1,90 @@
+templates newton, unscreened canonical, unscreened alt: sha256 match runs/MANIFEST.txt
+
+A. Power = fraction of 1000 unscreened-template mocks with V at least 3 sigma below the Newton band floor
+   (frozen gate: the word is NO POWER below 0.5). Frozen mock selection (oort1_stats.select, nominal shape).
+   Seed 20261204 (the frozen gate seed), one generator run through the table in the order printed.
+
+  reading: all kept comets
+      N  canonical        alt  gate
+    140      0.260      0.270  NO POWER both
+    160      0.290      0.318  NO POWER both
+    200      0.438      0.411  NO POWER both
+    230      0.534      0.538  passes both
+    250      0.578      0.583  passes both
+    290      0.656      0.697  passes both
+
+  reading: not in the 87 of the A1 look (N - 87)
+      N  canonical        alt  gate
+     53      0.054      0.064  NO POWER both
+     73      0.083      0.092  NO POWER both
+    113      0.198      0.191  NO POWER both
+    143      0.271      0.278  NO POWER both
+    163      0.326      0.329  NO POWER both
+    203      0.465      0.472  NO POWER both
+
+B. Twin T5a: discovery-sky selection with NO Galactic-latitude dependence (two eras, declination, southern
+   deficit, ecliptic latitude), frozen V and frozen words. 500 mocks per cell, seed 20261205. Pass rules:
+   Newtonian truth: AP rate <= 0.05 and |V - V_N| <= 2 sigma in >= 0.90 (c = 0; with c = 0.2 the AP rate only).
+   Erased (unscreened) truth: NN rate <= 0.05 and |V - V_U| <= 2 sigma in >= 0.90.
+  N=250 k=1 truth=newton c=0.0: AP 0.000 NN 0.956 SD 0.044 |dN|<=2 0.948 |dU|<=2 0.000  PASS
+  N=250 k=1 truth=newton c=0.2: AP 0.000 NN 0.952 SD 0.000 |dN|<=2 0.766 |dU|<=2 0.000  PASS
+  N=250 k=1 truth=U_can  c=0.0: AP 0.530 NN 0.004 SD 0.002 |dN|<=2 0.000 |dU|<=2 0.948  PASS
+  N=250 k=1 truth=U_alt  c=0.0: AP 0.552 NN 0.002 SD 0.000 |dN|<=2 0.000 |dU|<=2 0.942  PASS
+  N=250 k=2 truth=newton c=0.0: AP 0.000 NN 0.970 SD 0.030 |dN|<=2 0.958 |dU|<=2 0.000  PASS
+  N=250 k=2 truth=newton c=0.2: AP 0.000 NN 0.976 SD 0.000 |dN|<=2 0.798 |dU|<=2 0.002  PASS
+  N=250 k=2 truth=U_can  c=0.0: AP 0.528 NN 0.012 SD 0.000 |dN|<=2 0.002 |dU|<=2 0.944  PASS
+  N=250 k=2 truth=U_alt  c=0.0: AP 0.532 NN 0.002 SD 0.000 |dN|<=2 0.000 |dU|<=2 0.948  PASS
+  N=163 k=1 truth=newton c=0.0: AP 0.000 NN 0.948 SD 0.034 |dN|<=2 0.952 |dU|<=2 0.000  PASS
+  N=163 k=1 truth=newton c=0.2: AP 0.000 NN 0.816 SD 0.000 |dN|<=2 0.854 |dU|<=2 0.034  PASS
+  N=163 k=1 truth=U_can  c=0.0: AP 0.314 NN 0.000 SD 0.006 |dN|<=2 0.002 |dU|<=2 0.948  PASS
+  N=163 k=1 truth=U_alt  c=0.0: AP 0.342 NN 0.004 SD 0.000 |dN|<=2 0.004 |dU|<=2 0.952  PASS
+  N=163 k=2 truth=newton c=0.0: AP 0.000 NN 0.956 SD 0.030 |dN|<=2 0.956 |dU|<=2 0.000  PASS
+  N=163 k=2 truth=newton c=0.2: AP 0.000 NN 0.814 SD 0.000 |dN|<=2 0.846 |dU|<=2 0.034  PASS
+  N=163 k=2 truth=U_can  c=0.0: AP 0.316 NN 0.004 SD 0.000 |dN|<=2 0.006 |dU|<=2 0.938  PASS
+  N=163 k=2 truth=U_alt  c=0.0: AP 0.328 NN 0.002 SD 0.002 |dN|<=2 0.008 |dU|<=2 0.934  PASS
+
+C. Twin T5b: the same selection PLUS a Galactic-plane discovery deficit (perihelion |b| < 15 deg loses a
+   fraction 'plane' of comets). Frozen V is blind to selection in ecliptic latitude, NOT in Galactic latitude.
+   'raw' = frozen V and frozen words; 'A2' = the A2 two-sided reading with the in-catalogue control of
+   N_ctrl = 74 old comets (B = max(0, V_ctrl + 2 sigma_ctrl)). 500 mocks per cell, seed 20261206.
+   T5b pass (A2 reading): Newtonian truth AP <= 0.05; erased truth NN + SD <= 0.05.
+  N=250 plane=0.3 truth=newton c=0.0: raw AP 0.000 NN 0.674 SD 0.326 [raw twin FAIL] | A2 AP 0.000 NN 0.134 SD 0.168 UD 0.698 [A2 twin PASS]
+  N=250 plane=0.3 truth=newton c=0.2: raw AP 0.000 NN 0.966 SD 0.032 [raw twin PASS] | A2 AP 0.000 NN 0.112 SD 0.016 UD 0.872 [A2 twin PASS]
+  N=250 plane=0.3 truth=U_can  c=0.0: raw AP 0.064 NN 0.168 SD 0.000 [raw twin FAIL] | A2 AP 0.064 NN 0.000 SD 0.000 UD 0.936 [A2 twin PASS]
+  N=250 plane=0.3 truth=U_alt  c=0.0: raw AP 0.056 NN 0.166 SD 0.000 [raw twin FAIL] | A2 AP 0.056 NN 0.000 SD 0.000 UD 0.944 [A2 twin PASS]
+  N=250 plane=0.6 truth=newton c=0.0: raw AP 0.000 NN 0.174 SD 0.826 [raw twin FAIL] | A2 AP 0.000 NN 0.006 SD 0.154 UD 0.840 [A2 twin PASS]
+  N=250 plane=0.6 truth=newton c=0.2: raw AP 0.000 NN 0.546 SD 0.454 [raw twin PASS] | A2 AP 0.000 NN 0.012 SD 0.046 UD 0.942 [A2 twin PASS]
+  N=250 plane=0.6 truth=U_can  c=0.0: raw AP 0.000 NN 0.932 SD 0.000 [raw twin FAIL] | A2 AP 0.000 NN 0.000 SD 0.000 UD 1.000 [A2 twin PASS]
+  N=250 plane=0.6 truth=U_alt  c=0.0: raw AP 0.000 NN 0.938 SD 0.000 [raw twin FAIL] | A2 AP 0.000 NN 0.000 SD 0.000 UD 1.000 [A2 twin PASS]
+  N=163 plane=0.3 truth=newton c=0.0: raw AP 0.000 NN 0.796 SD 0.204 [raw twin FAIL] | A2 AP 0.000 NN 0.102 SD 0.098 UD 0.800 [A2 twin PASS]
+  N=163 plane=0.3 truth=newton c=0.2: raw AP 0.000 NN 0.940 SD 0.040 [raw twin PASS] | A2 AP 0.000 NN 0.082 SD 0.024 UD 0.894 [A2 twin PASS]
+  N=163 plane=0.3 truth=U_can  c=0.0: raw AP 0.032 NN 0.118 SD 0.000 [raw twin FAIL] | A2 AP 0.032 NN 0.000 SD 0.000 UD 0.968 [A2 twin PASS]
+  N=163 plane=0.3 truth=U_alt  c=0.0: raw AP 0.032 NN 0.082 SD 0.000 [raw twin FAIL] | A2 AP 0.032 NN 0.000 SD 0.000 UD 0.968 [A2 twin PASS]
+  N=163 plane=0.6 truth=newton c=0.0: raw AP 0.000 NN 0.326 SD 0.674 [raw twin FAIL] | A2 AP 0.000 NN 0.006 SD 0.116 UD 0.878 [A2 twin PASS]
+  N=163 plane=0.6 truth=newton c=0.2: raw AP 0.000 NN 0.676 SD 0.324 [raw twin PASS] | A2 AP 0.000 NN 0.002 SD 0.032 UD 0.966 [A2 twin PASS]
+  N=163 plane=0.6 truth=U_can  c=0.0: raw AP 0.000 NN 0.760 SD 0.002 [raw twin FAIL] | A2 AP 0.000 NN 0.000 SD 0.000 UD 1.000 [A2 twin PASS]
+  N=163 plane=0.6 truth=U_alt  c=0.0: raw AP 0.000 NN 0.770 SD 0.000 [raw twin FAIL] | A2 AP 0.000 NN 0.000 SD 0.000 UD 1.000 [A2 twin PASS]
+
+   Newton-side reach of the A2 reading with NO plane deficit in truth (B still estimated from the control):
+  N=250 plane=0.0 truth=newton: A2 AP 0.000 NN 0.320 SD 0.026 UD 0.654
+  N=250 plane=0.0 truth=U_can : A2 AP 0.542 NN 0.000 SD 0.002 UD 0.456
+  N=290 plane=0.0 truth=newton: A2 AP 0.000 NN 0.358 SD 0.018 UD 0.624
+  N=290 plane=0.0 truth=U_can : A2 AP 0.622 NN 0.000 SD 0.000 UD 0.378
+  N=163 plane=0.0 truth=newton: A2 AP 0.000 NN 0.244 SD 0.026 UD 0.730
+  N=163 plane=0.0 truth=U_can : A2 AP 0.314 NN 0.000 SD 0.002 UD 0.684
+
+D. One selection at a time (400,000 template draws each, seed 20261207): V of the selected draws.
+   V conditions on ecliptic latitude, so only a selection in Galactic latitude should move it.
+  none                               Newton V +0.1040   unscreened V +0.0057
+  declination 0.6                    Newton V +0.1056   unscreened V +0.0053
+  declination 0.95                   Newton V +0.1055   unscreened V +0.0045
+  south of dec -40 deg, 90 % lost    Newton V +0.1042   unscreened V +0.0094
+  ecliptic 1.2                       Newton V +0.1031   unscreened V +0.0049
+  Galactic plane |b|<15, 30 % lost   Newton V +0.1222   unscreened V +0.0385
+  Galactic plane |b|<15, 60 % lost   Newton V +0.1427   unscreened V +0.0779
+
+   Galactic-latitude mask (drop |b| < bm; isotropic reference conditioned on beta inside the mask), no selection:
+  bm = 15 deg: Newton V_mask +0.0343   unscreened V_mask +0.0054   (unmasked: +0.104 / +0.006)
+  bm = 20 deg: Newton V_mask +0.0301   unscreened V_mask +0.0060   (unmasked: +0.104 / +0.006)
+
+Information only. No catalogue read, nothing fetched. Adopts nothing; no registered label changes.
