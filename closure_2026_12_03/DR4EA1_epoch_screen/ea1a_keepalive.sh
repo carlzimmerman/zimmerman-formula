@@ -1,0 +1,90 @@
+#!/bin/bash
+# DR4EA1 phase A keepalive (owner decision 2026-12-04, "keep it running and report when phase A finishes";
+# prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-04_DR4EA1_KEEP_RUNNING.md). Restarts the phase A fetch and driver after a
+# stop caused by the service, with the SAME command and limits, from the manifest. Nothing else changes.
+#
+#   restartable : FETCH_STATE "STOPPED: DataLink refused the connection ..." (early resets)
+#                 FETCH_STATE "STOPPED: <queue> batch <k> failed <n> times ..." (server errors / timeouts)
+#   never       : login request or redirect, HTTP 429 persisting, free disk < 150 GB, STOP_REQUEST, any other stop,
+#                 the same batch stopping the fetch twice in a row, more than 8 restarts in 24 hours -> "GAVE UP" and exit 2
+#   ends (0)    : FETCH_STATE DONE or "STOPPED: transfer cap" (the driver goes on to S5-S7), or a KEEPALIVE_STOP file
+#
+# A restart: wait 30 minutes after the stop is seen; check the state is unchanged, no fetch is alive and no STOP_REQUEST;
+# wait (up to 30 minutes) for the old driver to end on the STOPPED state; start the fetch; wait for RUNNING; start a new
+# driver. Every step is a line in data/keepalive.log and the lane's keepalive_status.txt.
+# Start:  nohup caffeinate -i nice -n 10 bash closure_2026_12_03/DR4EA1_epoch_screen/ea1a_keepalive.sh >/dev/null 2>&1 &
+# Test overrides (scratch only): EA1_KA_DATA, EA1_KA_STATUS, EA1_KA_FETCH, EA1_KA_DRIVER, EA1_KA_POLL, EA1_KA_COOL,
+# EA1_KA_DRVWAIT (seconds per driver-wait step).
+# kappa = 1/2 FITTED; footings never pooled; nothing adopted.
+set -u
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$HERE/../.." && pwd)"
+cd "$ROOT" || exit 9
+LANE="closure_2026_12_03/DR4EA1_epoch_screen"
+DATA="${EA1_KA_DATA:-real_research/data/widebinaries/dr4ea1}"
+STATUS="${EA1_KA_STATUS:-$LANE/keepalive_status.txt}"
+FETCH="${EA1_KA_FETCH:-$LANE/ea1a_fetch.py}"          # started as: python3 -B $FETCH run
+DRIVER="${EA1_KA_DRIVER:-$LANE/ea1a_driver.sh}"       # started as: bash $DRIVER
+POLL="${EA1_KA_POLL:-300}"
+COOL="${EA1_KA_COOL:-1800}"
+DRVWAIT="${EA1_KA_DRVWAIT:-60}"
+MAXDAY=8
+FBASE="$(basename "$FETCH")"; DBASE="$(basename "$DRIVER")"
+
+say() { local m="$(date -u +%Y-%m-%dT%H:%M:%SZ) $*"; echo "$m" >> "$DATA/keepalive.log"; echo "$m" > "$STATUS.tmp"; mv "$STATUS.tmp" "$STATUS"; }
+giveup() { say "GAVE UP: $*; the fetch stays stopped; the owner or lead decides"; exit 2; }
+state() { head -1 "$DATA/FETCH_STATE" 2>/dev/null || echo MISSING; }
+# processes by their own command line (python / bash only), never the shell that runs this check
+fetch_pids() { ps -axo pid=,comm= | awk '$2 ~ /[Pp]ython/ {print $1}' | while read -r p; do
+  ps -o args= -p "$p" 2>/dev/null | grep -qE "$FBASE run( |$)" && echo "$p"; done; }
+driver_pids() { ps -axo pid=,comm= | awk '$2 ~ /bash$/ {print $1}' | while read -r p; do
+  ps -o args= -p "$p" 2>/dev/null | grep -qE "^(/bin/)?bash [^ ]*$DBASE$" && echo "$p"; done; }
+free_gb() { df -k "$DATA" | awk 'NR==2 {print int($4 / 1000000)}'; }
+
+last_tok=""
+restarts=""
+say "keepalive start (pid $$); poll ${POLL} s, cool-down ${COOL} s, at most ${MAXDAY} restarts in 24 h"
+while true; do
+  [ -f "$DATA/KEEPALIVE_STOP" ] && { say "KEEPALIVE_STOP present: keepalive ends"; exit 0; }
+  st="$(state)"
+  case "$st" in
+    DONE*|"STOPPED: transfer cap"*) say "phase A fetch ended ($st); keepalive ends, the driver goes on"; exit 0 ;;
+    RUNNING*)
+      if [ -z "$(fetch_pids)" ]; then
+        sleep 120
+        [ "$(state)" = "$st" ] && [ -z "$(fetch_pids)" ] && giveup "FETCH_STATE reads RUNNING but no fetch process is alive"
+      fi
+      sleep "$POLL"; continue ;;
+  esac
+  if ! echo "$st" | grep -qE '^STOPPED: (DataLink refused the connection|[A-Z0-9]+ batch [0-9]+ failed [0-9]+ times)'; then
+    giveup "stop not restartable ($st)"
+  fi
+  tok="$(echo "$st" | grep -oE '[A-Z0-9]+ batch [0-9]+' | head -1)"
+  [ -n "$tok" ] && [ "$tok" = "$last_tok" ] && giveup "the same batch ($tok) stopped the fetch twice in a row ($st)"
+  now=$(date +%s); n=0; keep=""
+  for t in $restarts; do [ $((now - t)) -lt 86400 ] && { n=$((n + 1)); keep="$keep $t"; }; done
+  restarts="$keep"
+  [ "$n" -ge "$MAXDAY" ] && giveup "$n restarts in the last 24 hours ($st)"
+  say "fetch stopped ($st); restart after a ${COOL} s cool-down"
+  sleep "$COOL"
+  [ -f "$DATA/KEEPALIVE_STOP" ] && { say "KEEPALIVE_STOP present: keepalive ends"; exit 0; }
+  [ -f "$DATA/STOP_REQUEST" ] && giveup "STOP_REQUEST present"
+  [ "$(state)" != "$st" ] && { say "FETCH_STATE changed during the cool-down ($(state)); not restarting"; continue; }
+  [ -n "$(fetch_pids)" ] && { say "a fetch process is alive ($(fetch_pids | tr '\n' ' ')); not restarting"; continue; }
+  for i in $(seq 1 30); do [ -z "$(driver_pids)" ] && break; sleep "$DRVWAIT"; done
+  [ -n "$(driver_pids)" ] && giveup "the old driver ($(driver_pids | tr '\n' ' ')) is still alive"
+  [ "$(free_gb)" -lt 150 ] && giveup "free disk $(free_gb) GB < 150 GB"
+  nohup caffeinate -i nice -n 10 python3 -B "$FETCH" run >> "$DATA/fetch.out" 2>&1 < /dev/null &
+  ok=0
+  for i in $(seq 1 120); do [ "$(state)" != "$st" ] && { ok=1; break; }; sleep 1; done
+  [ "$ok" = 1 ] || giveup "the restarted fetch wrote no new state within 120 s ($(state))"
+  last_tok="$tok"
+  restarts="$restarts $(date +%s)"
+  if [ "$(state)" = "RUNNING" ]; then
+    nohup caffeinate -i nice -n 10 bash "$DRIVER" >> "$DATA/driver_restart.log" 2>&1 < /dev/null &
+    sleep 5
+    say "RESTART $((n + 1)) in 24 h: fetch pid $(fetch_pids | tr '\n' ' ')driver pid $(driver_pids | tr '\n' ' ')after: $st"
+  else
+    say "RESTART $((n + 1)) in 24 h: the fetch ended at once ($(state)); no driver started"
+  fi
+done

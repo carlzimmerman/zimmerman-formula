@@ -278,3 +278,18 @@ K0 is now the first 20 of the new order).
    different route (the owner's archive login, ESA's SFTP delivery) or dropping stars would need the owner's word.
    **Later the same morning:** batch A1 131 was delivered whole at 10:49:38 UTC (25 ids, 25 found, 2,355 rows, 4.36 MB,
    126 s) after three more resets; nothing was split or skipped.
+
+## D-EA1-L07 (lead, owner decision 2026-12-04, about 11:33 UTC): a restart watchdog for service stops
+
+The owner: "keep it running and report when phase A finishes". `ea1a_keepalive.sh` (started 11:32:52 UTC, detached, polls
+every 5 minutes) restarts the phase A fetch and a new driver after a stop the service caused: early resets ("DataLink refused
+the connection") or a batch failing its retries ("batch k failed n times"). It waits 30 minutes after the stop, checks that
+nothing else changed (same state, no fetch alive, no STOP_REQUEST), waits for the old driver to end, starts the fetch with
+the same command, and starts a new driver once the fetch writes RUNNING. It gives up ("GAVE UP" in `keepalive.log` and
+`keepalive_status.txt`; the fetch stays stopped) on a login request or redirect, persistent HTTP 429, free disk below 150 GB,
+STOP_REQUEST, any stop it does not recognise, RUNNING with no fetch process, the same batch stopping the fetch twice in a row,
+or more than 8 restarts in 24 hours; those wait for the owner or the lead. It ends by itself on DONE or the transfer cap (the
+driver goes on to S5-S7). Tested before the start on scratch copies with stand-in fetch and driver scripts: restart after
+resets and after a failed batch, the same-batch guard, the 429 and login stops, a fetch ending at once, RUNNING with no
+process, the transfer cap and DONE. Route, connections, ids per request, back-off and stop rules, cap, samples, thresholds,
+pass marks and words are unchanged. Each restart is listed here when phase A ends.
