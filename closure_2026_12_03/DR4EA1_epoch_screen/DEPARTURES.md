@@ -325,6 +325,6 @@ The watchdog (D-EA1-L07) restarted the fetch once (stop 16:57 UTC, restart 17:28
 watchdog gave up (18:43 UTC) and the fetch stays stopped. Batch 176 has been reset 14 times from 15:44 to 18:19 UTC and never
 delivered; 12 of the 14 resets came with no other request of this fetch in flight, while batches 170, 177, 178 and 179 were
 delivered in the same hours. Batch 131 needed 11 attempts on 2026-12-04, so a run of refusals alone is not proof, but 14 in a
-row while its neighbours get through points to something in this batch's request. Delivered so far: K0 20 and A1 4,450 of
-14,832 (1,100 stars in the 8 hours since 10:40 UTC). Splitting or skipping the batch needs the owner's word (decision
+row while its neighbours get through points to something in this batch's request. Delivered so far (manifest): K0 20 and
+A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Splitting or skipping the batch needs the owner's word (decision
 2026-12-04 item 2); nothing was changed.
