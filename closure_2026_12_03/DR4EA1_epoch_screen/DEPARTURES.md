@@ -248,3 +248,31 @@ catalogue, P3 and P4 identical; field 20,000, all G < 17; controls 5,109 with th
 at a batch boundary and restarted (21:09 UTC); phase B's fetch had not started. Old lists kept as `samples_base_noGcut.npz`
 and `phaseB/samples_phaseB_noGcut.npz`. No field star's epoch data had been used (only the 20 old K0 stars were fetched;
 K0 is now the first 20 of the new order).
+
+## D-EA1-L06 (lead, 2026-12-04 about 10:45 UTC): the fetch stopped on the refusal rule; restarted from the manifest
+
+1. **What happened.** From 06:39 UTC DataLink reset requests after 10-11 s with no byte, on and off; between 04:19 and
+   08:47 UTC four requests also ran into curl's 7,200 s limit with part of the body received (each retried and later
+   delivered whole). Batch A1 131 was reset at every attempt from 08:58 to 09:49 UTC on the D-EA1-04 back-off (60 ... 1,200 s),
+   so the 4,200 s rule fired at 10:09:41 UTC; the fetch let the batch in flight finish (A1 135, delivered whole at
+   10:34:07 UTC) and wrote "STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 131)".
+   Batches 132-134 were delivered while 131 was being refused. Delivered when it stopped: K0 20 and A1 3,375 of 14,832
+   (0.58 GB through DataLink; 0.599 GB DataLink and 9.78 GB bulk on the 60 GB ledger).
+2. **Not this fetch's own concurrency.** Of the 29 resets since the 21:09 UTC restart, 14 came while no other request of this
+   fetch was in flight (log read by the lead), so D-EA1-04's reading (a second concurrent request refused) does not explain
+   them. Another session's archive query on the same host held one connection from about 05:07 UTC; it is not this lane's,
+   the lane does not touch it, and whether the service counts it against this machine is not known.
+3. **Rule.** Frozen criteria section 0 item 6 (DataLink refuses: the lane stops that part and reports) and D-EA1-04 item 2
+   (an early reset is a refusal: back-off, then STOP). The stop was reported to the coordinating session (10:40 UTC). The
+   frozen text does not forbid a resume after the report; the precedent is D-EA1-L02.
+4. **Action.** The old phase A driver read the STOPPED state and ended as designed (no S5 run). The lead restarted the fetch
+   at 10:40:00 UTC (the old driver had ended at 10:39:41 UTC) with the same command (`ea1a_fetch.py run`, 25 ids per
+   request, 2 connections, anonymous, the same back-off and stop rules, the same 60 GB cap), from `manifest.jsonl` (136
+   batches done before); batch A1 131 is requested again, not skipped. A new driver started at 10:40:09 UTC, after the
+   fetch wrote RUNNING. The phase B waiter kept waiting (it starts only on phase A's DONE or the transfer cap). No route,
+   limit, sample, threshold, pass mark or word changes.
+5. **Batch A1 131.** Its first request after the restart was reset again (10:40:11 UTC; it started in the same second as
+   batch 136 on the other connection). Batch 131 has been reset 8 times and never delivered; batch 135 was reset 6 times
+   and then delivered whole, so 131 is not yet shown to be a batch the service cannot serve. If the rule fires again on
+   131 (about 70 minutes of resets), the lane stops again and reports. Splitting or skipping the batch, a faster or
+   different route (the owner's archive login, ESA's SFTP delivery) or dropping stars would need the owner's word.
