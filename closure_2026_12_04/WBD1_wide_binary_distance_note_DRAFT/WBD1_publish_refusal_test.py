@@ -101,6 +101,8 @@ FIX = [
     ("decision line, but dated before the kit", "closure_2026_12_04/OWNER_DECISION_2026-12-03_WBD1_ZENODO.md", HEAD_ + LINE,
      ["closure_2026_12_04/OWNER_DECISION_2026-12-03_WBD1_ZENODO.md"], "2026-12-04", None),
     ("decision line, but committed with another file", P_OK, HEAD_ + LINE, [P_OK, "README.md"], "2026-12-04", None),
+    ("decision line, but the file is outside closure_2026_12_04/", "closure_2026_12_03/OWNER_DECISION_2026-12-05_WBD1_ZENODO.md", HEAD_ + LINE,
+     ["closure_2026_12_03/OWNER_DECISION_2026-12-05_WBD1_ZENODO.md"], "2026-12-04", None),
     ("positive control (decision gate only; nothing else runs)", P_OK, HEAD_ + LINE, [P_OK], "2026-12-04", "standalone"),
     ("committed alone first, later edited in a mixed commit", P_OK, HEAD_ + LINE, [P_OK], "2026-12-04", None,
      dict(commits=[("h2", [P_OK, "README.md"]), ("h1", [P_OK])], after_kit=True)),

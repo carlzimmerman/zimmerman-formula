@@ -32,7 +32,11 @@ TD1J = "closure_2026_12_04/DR4TD1_distance_trend_and_companion_model/td1_results
 TD1T = "closure_2026_12_04/DR4TD1_distance_trend_and_companion_model/td1_twins.json"
 FA1W = "closure_2026_12_04/DR4FA1_faintness_or_acceleration/fa1_words.json"
 FA1R = "closure_2026_12_04/DR4FA1_faintness_or_acceleration/fa1_results.json"
-KIT_SRC = ("FROZEN_CRITERIA.md", "WBD1_sources.py", "WBD1_note_body.tex", "WBD1_build.py", "WBD1_audit.py", "WBD1_publish.py",
+TD2J = "closure_2026_12_04/DR4TD2_matched_distance_profile/td2_results.json"
+TD2T = "closure_2026_12_04/DR4TD2_matched_distance_profile/td2_twins.json"
+FA2T = "closure_2026_12_04/DR4FA2_near_far_difference_replication/fa2_twins.out"
+RCK = "closure_2026_12_04/WBD1C_reference_check/REFCHECK.md"
+KIT_SRC = ("REVIEW_INDEPENDENT.md", "REVIEW_RESPONSE.md", "FROZEN_CRITERIA.md", "WBD1_sources.py", "WBD1_note_body.tex", "WBD1_build.py", "WBD1_audit.py", "WBD1_publish.py",
            "WBD1_publish_refusal_test.py", "README.md", "DEPARTURES.md")
 FT = ("canonical", "alt")
 POOLS = ("wide", "close", "rise")
@@ -83,7 +87,7 @@ def load():
                 lean=open(os.path.join(HERE, "WBD1.lean")).read(), mut=open(os.path.join(HERE, "WBD1_MUTATE.lean")).read(),
                 c=open(os.path.join(HERE, "compile.txt")).read(), cm=open(os.path.join(HERE, "compile_MUTATE.txt")).read(),
                 tex=open(os.path.join(HERE, TEX)).read(), body=open(os.path.join(HERE, "WBD1_note_body.tex")).read(),
-                p1=norm(d[0].get_text()), pdftext=norm(" ".join(p.get_text() for p in d)),
+                p1=norm(d[0].get_text()), pdftext=norm(" ".join(p.get_text() for p in d)), pdftext_raw=" ".join(p.get_text() for p in d),
                 meta=json.load(open(os.path.join(HERE, "WBD1.zenodo.json"))), kil1=json.loads(blob("origin/main", KIL1M)),
                 build=open(os.path.join(HERE, "WBD1_build.out")).read(), mani=json.load(open(os.path.join(HERE, "WBD1_archive_manifest.json"))),
                 pinblob={k: hashlib.sha256(blob(pin, k) or b"").hexdigest() for k in srcs},
@@ -93,7 +97,9 @@ def load():
                 kit_disk={fn: open(os.path.join(HERE, fn), "rb").read() for fn in KIT_SRC if os.path.isfile(os.path.join(HERE, fn))},
                 kitfiles={fn: open(os.path.join(HERE, fn), "rb").read() for fn in os.listdir(HERE) if os.path.isfile(os.path.join(HERE, fn)) and fn != ZIP and not fn.endswith(".pdf")},
                 readme=open(os.path.join(HERE, "README.md")).read(),
-                js={"fa2": J(FA2J), "td1": J(TD1J), "td1t": J(TD1T), "fa1w": J(FA1W), "fa1r": J(FA1R)},
+                js={"fa2": J(FA2J), "td1": J(TD1J), "td1t": J(TD1T), "fa1w": J(FA1W), "fa1r": J(FA1R), "td2": J(TD2J), "td2t": J(TD2T)},
+                fa2t=(blob(pin, FA2T) or b"").decode("utf-8"), rck=(blob(pin, RCK) or b"").decode("utf-8"),
+                cmap=json.load(open(os.path.join(HERE, "WBD1_commit_map.json"))),
                 wbp=(blob(pin, WBP) or b"").decode("utf-8"),
                 zip=open(os.path.join(HERE, ZIP), "rb").read())
 
@@ -128,6 +134,20 @@ def recompute(V, W):
     D["q3.nforms"] = float(len({k.rsplit(".w.", 1)[0] for k in keys}))
     D["q3.tp6_ns"] = float(sum(1 for k in keys if ".w.TP6" in k and W[k] == "NOT SEPARABLE (no power)"))
     D["q3.close_ns"] = float(sum(1 for k in keys if ".close." in k and W[k] == "NOT SEPARABLE (no power)"))
+    import math
+    for pop in ("C", "HI", "LO", "F_hi"):
+        zs, num, den = [], 0.0, 0.0
+        for j in range(9):
+            r_ = V[f"td1.data.wide.{j}"] - V[f"td1.pop.{pop}.wide.{j}"]
+            s2 = V[f"td1.data.wide.{j}_sig"] ** 2 + V[f"td1.pop.{pop}.wide.{j}_sem"] ** 2
+            zs.append(r_ / math.sqrt(s2)); num += r_ / s2; den += 1.0 / s2
+        D[f"pop.{pop}.nfit"] = float(len([z for z in zs if -2 < z < 2])); D[f"pop.{pop}.zmax"] = sorted(zs)[-1]; D[f"pop.{pop}.wres"] = num / den
+    D["cw.0"], D["cw.8"] = V["td1.nclose.0"] / V["td1.nwide.0"], V["td1.nclose.8"] / V["td1.nwide.8"]
+    D["td2.Bz"] = V["td2.B"] / V["td2.B_sig"]
+    D["pow.same"], D["pow.low"] = V["td2.pow.same"] * 100.0, V["td2.pow.low"] * 100.0
+    D["tp6dev"] = max(max(abs(V[f"td2.pred.tp6c.{j}"] - V[f"td2.pred.none.{j}"]), abs(V[f"td2.pred.tp6a.{j}"] - V[f"td2.pred.none.{j}"])) for j in range(6))
+    sg = sorted(V[f"td2.q4.{j}_sig"] for j in range(6)); D["q4sigmin"], D["q4sigmax"] = sg[0], sg[-1]
+    mfs = sorted(V[f"td2.mf.{j}"] for j in range(8)); D["td2.mfmin"], D["td2.mfmax"] = mfs[0], mfs[-1]
     bl = [k for k in keys if ".w.BL" in k and ".close." not in k]
     D["q3.bl_wr"] = float(len(bl)); D["q3.bl_below"] = float(sum(1 for k in bl if W[k] == "BELOW IT"))
     return D
@@ -148,9 +168,11 @@ def fmt(expr, F):
 
 
 def _tex_plain(t):
+    t = t.replace("*", "")
     t = t.replace("\\", "\\textbackslash{}").replace("&", "\\&").replace("%", "\\%").replace("#", "\\#").replace("_", "\\_")
-    t = t.replace("<=", "$\\le$").replace(">=", "$\\ge$").replace("+-", "$\\pm$")
-    return re.sub(r"(?<![\\$])([<>|])", r"$\1$", t)
+    t = t.replace("\u2013", "--").replace("<=", "$\\le$").replace(">=", "$\\ge$").replace("+-", "$\\pm$")
+    t = re.sub(r"(?<![\\$])([<>|])", r"$\1$", t)
+    return t.replace("\u2020", "$^{\\dagger}$").replace("\u2248", "$\\approx$")
 
 
 def tex_of(expr, F, nth):
@@ -255,6 +277,32 @@ def json_route(F, js):
         M[f"td1.x.{j}"] = td1t["X"]["wide"][j]
         for k_ in ("pair", "f7", "f8", "f13", "vadd"):
             M[f"td1.diag.{j}.{k_}"] = td1t["DIAG"][j]["wide"][k_]
+    td2, td2t = js["td2"], js["td2t"]
+    pm = td2["Q1"]["P_main"]
+    for j in range(8):
+        for k in ("frac", "mf", "l", "s"):
+            M[f"td2.{k}.{j}"] = pm[k][j]
+    M["td2.B"], M["td2.B_sig"] = pm["B"]
+    M["td2.S"], M["td2.S_sig"] = td2["Q3"]["S"], td2["Q3"]["sS"]
+    M["td2.Slo"], M["td2.Shi"] = td2["Q3"]["bound"]; M["td2.Sflo"], M["td2.Sfhi"] = td2["Q3"]["bound_frac"]
+    for j in range(6):
+        M[f"td2.q4.{j}"], M[f"td2.q4.{j}_sig"] = td2["Q4"]["bins"][j][0], td2["Q4"]["bins"][j][1]
+        for k in ("none", "tp6c", "tp6a", "trend", "low"):
+            M[f"td2.pred.{k}.{j}"] = td2t["twins"][k]["q4_bins"][j]
+        M[f"td2.pred.C.{j}"] = td2t["companions"]["C"]["q4_bins"][j]
+    M["td2.L1"], M["td2.L1_sig"] = td2["Q2"]["P_main"]["L1"]["l"], td2["Q2"]["P_main"]["L1"]["s"]
+    for fam, (mu, _) in td2["Q2"]["P_main"]["L1"]["mu"].items():
+        M[f"td2.mu.{fam}"] = mu
+    M["td2.BLa.LO.sep"] = td2["Q2"]["P_main"]["L1"]["words"]["BLa"]["per"]["LO"]["sep"]
+    M["td2.c3.B"], M["td2.c3.B_sig"] = td2["Q5"]["C3"]["B"], td2["Q5"]["C3"]["se"]
+    for pop in ("C", "HI", "LO"):
+        M[f"td2.compB.{pop}"] = td2t["companions"][pop]["P_main_B"]
+    for pop in ("C", "HI", "LO", "F_hi"):
+        M[f"td1.R.{pop}"] = td1["MOD"][pop]["R"]
+        M[f"td1.pop.{pop}.limL1"] = td1["MOD"][pop]["lim"]["wide"]["L1"][0]
+        for j in range(9):
+            M[f"td1.pop.{pop}.wide.{j}"] = td1["MOD"][pop]["lev"]["wide"][0][j]
+    M["td1.Bclose.data"], M["td1.Bclose.data_sig"] = td1["data"]["limits"]["close"]["B"]
     miss = [k for k, x in M.items() if k not in V or abs(float(x) - float(V[k])) > 1e-12 * max(1.0, abs(float(x)))]
     return M, miss
 
@@ -318,14 +366,15 @@ def audit(A):
         f"{len(lits)} fact literals, {nth} theorems, mutant theorems with an error {hit}; tie {tie}; bad {bad7[:4]}")
     p1 = A["p1"]; cut = p1.find("Summary.")
     frozen = [W[k] for k in ("fa1.U.canonical", "fa1.U.alt", "fa1.V.canonical", "fa1.V.alt", "fa1.UV.canonical", "fa2.Q1", "fa2.overall",
-                             "fa2.Q5", "td1.q1.word", "td1.q3.wide.L1.w.TP6c", "td1.q3.wide.L1.w.BLc")]
+                             "fa2.Q5", "td2.q1", "td2.q2.TP6c.L1", "td2.q2.BLc.L1", "td2.q2.BLa.L1", "td2.q3", "td2.q4", "td2.q5c",
+                             "td1.q1.word", "td1.q3.wide.L1.w.TP6c", "td1.q3.wide.L1.w.BLc")]
     labels = ["Information only", "POST HOC, not blind", "Frozen words first", "information only", "No registered label changes",
               "FITTED", "never pooled", "adopts nothing", "never a particle"]
     m8 = [s_ for s_ in frozen + labels if s_ not in p1[:cut]] if cut > 0 else ["no Summary on page one"]
     order = cut > 0 and p1.find("Frozen words first") < min(p1.find(norm(f_)) for f_ in frozen) and max(p1.find(norm(f_)) for f_ in frozen) < p1.find("Every other reading")
     chk("A8 page one: every frozen word in the status paragraph before the summary, frozen words before the first information reading; status labels",
         not m8 and order, f"missing {m8[:4]}; order {order}")
-    strip_words = sorted(set(W.values()) | {norm(x) for x in F["text"].values()} | {norm(f_) for r_ in F["refs"] for f_ in r_[2]}, key=len, reverse=True)
+    strip_words = sorted(set(W.values()) | {norm(x) for x in F["text"].values()} | {norm(r_[2]) for r_ in F["refs"]} | {norm(r_[3]) for r_ in F["refs"]}, key=len, reverse=True)
     def strip(b):
         b = norm(b)
         for wv in strip_words: b = b.replace(wv, " ")
@@ -343,8 +392,10 @@ def audit(A):
     zman = {nm.split("/", 1)[1]: hashlib.sha256(b).hexdigest() for nm, b in zb.items()}
     mani = A["mani"]; cited = mani["cited_not_archived"]; ctxt = zb.get("WBD1/CITED_NOT_ARCHIVED.txt", b"").decode()
     arch_bad = [r_ for r_ in mani["archived"] if r_ in F["sources"] and mani["archived"][r_] != F["sources"][r_]]
-    cite_bad = [r_ for r_, h in cited.items() if f"{r_} @ {h}" not in ctxt or r_ in zman or not is_public(h)
-                or hashlib.sha256(blob(h, r_) or b"").hexdigest() != F["sources"].get(r_)]
+    cite_bad = [r_ for r_, h in cited.items() if f"{r_} @ {h}" not in ctxt or r_ in zman or not is_public(h) or blob(h, r_) is None
+                or (r_ in F["sources"] and hashlib.sha256(blob(h, r_)).hexdigest() != F["sources"][r_])]
+    arch_bad += [r_ for r_ in mani["archived"] if "/" in r_ and not r_.startswith(REL + "/") and r_ not in F["sources"]
+                 and hashlib.sha256(blob(F["pin"], r_) or b"").hexdigest() != mani["archived"][r_]]
     owner_pat = re.compile(r"(?:owner's words:?|owner:|owner typed|owner's typed words in its chat:|relaying the owner's)\s*(?:>\s*)?\"([^\"]{2,120})\"")
     leak = [nm for nm, b in zb.items() if owner_pat.search(" ".join(b.decode("utf-8", "replace").split()))]
     rel_ids = {r_["identifier"] for r_ in md.get("related_identifiers", [])}
@@ -367,7 +418,7 @@ def audit(A):
     M, miss12 = json_route(F, A["js"])
     chk("A12 second extraction route: json values re-read by this file's own key map", not miss12, f"{len(M)} values; differ {miss12[:4]}")
     allowed = {re.sub(r"^[+-]", "", nd) for _, nd in F["printed"] + F.get("printed_meta", []) if nd}
-    textnums = set(re.findall(r"\d+(?:\.\d+)?", " ".join(F["text"].values()) + " " + " ".join(W.values()) + " " + " ".join(" ".join(r_[2]) for r_ in F["refs"])))
+    textnums = set(re.findall(r"\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?", " ".join(F["text"].values()) + " " + " ".join(W.values()) + " " + " ".join(r_[2] for r_ in F["refs"])))
     ptn = re.sub(r"×\s?10\s?-?\d+", "×10^e", pt)
     decs = set(re.findall(r"(?<![\w.])\d+\.\d+(?![\w])", ptn))
     ints = set(re.findall(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d{3,})(?![\w.,]\d|[\w])", ptn))
@@ -375,27 +426,85 @@ def audit(A):
     si = sorted(i_ for i_ in ints if i_ not in allowed and i_ not in TYPED_INT and i_ not in textnums)
     chk("A13 every decimal and every 3+ digit integer in the PDF text is a printed needle, a fact text, or on the typed list",
         not sd and not si, f"{len(decs)} decimals, {len(ints)} integers; stray {sd[:4]} {si[:4]}")
-    wbp = A["wbp"]; bad14 = []
-    status_rows = dict(re.findall(r"^\| ((?:A\d+|B) [^|]+?) \| ([A-Z][A-Z ()a-zHTML]+?) \|", wbp, re.M))
-    lab_of = {"READ ON THE PAGE": "[read on the page]", "READ ON THE PAGE (HTML partly)": "[read on the page; full text partly read]",
-              "PARTLY READ": "[partly read: fields seen only]"}
-    for eid, st, fields, label in F["refs"]:
-        if status_rows.get(label) != st: bad14.append(f"{eid}: status {st!r} != {status_rows.get(label)!r}")
-        if st not in lab_of: bad14.append(f"{eid}: status {st} not allowed")
-        entry = " ".join(ref_entry_own(wbp, eid).split())
-        for f_ in fields:
-            core = re.sub(r"^(doi:|arXiv:)", "", f_)
-            if core not in entry: bad14.append(f"{eid}: field {f_!r} not in its entry")
-        line_pdf = norm(", ".join(fields)) + ". " + lab_of.get(st, "?")
-        if line_pdf not in pt: bad14.append(f"{eid}: printed reference line not in the PDF")
-    wflat = " ".join(wbp.split())
-    stmt_bad = [k for k, x in F["text"].items() if k.startswith("wbp.") and not k.endswith((".entry", ".status")) and x not in wflat]
-    one = "one PROVISIONAL web look-up" in pt and "must be checked by a person" in pt
-    chk("A14 references only from PRIOR_ART.md: status as its status table gives it (READ ON THE PAGE, or PARTLY READ labelled), every field verbatim in its entry, label printed; every prior-art statement verbatim in PRIOR_ART.md; the note says the list rests on one look-up",
-        F["refs"] and not bad14 and not stmt_bad and one, f"{len(F['refs'])} references; bad {bad14[:3]}; statements {stmt_bad[:3]}; one-look-up note {one}")
-    chk("A15 at most 5 pages; metadata title in the PDF text; README banner and metadata say DRAFT, NOT PUBLISHED",
-        A["npages"] <= 5 and norm(md["title"]) in pt and "DRAFT, NOT PUBLISHED" in A["readme"].splitlines()[0] + A["readme"][:400]
+    wbp, rck = A["wbp"], A["rck"]; bad14 = []
+    blk = rck[rck.index("## Ready-to-use reference block"):rck.index("Acknowledgement: the text quoted in section C")]
+    lines_ = {int(a_): b_ for a_, b_ in re.findall(r"^(\d+)\. (.+)$", blk, re.M)}
+    cnt = " ".join(rck[rck.index("**Count:**"):rck.index("## Every DIFFERS")].split())
+    want = {}
+    for x in re.search(r"page \*\*\d+\*\* \(([\d, ]+)\)", cnt).group(1).split(","): want[int(x)] = "read on two pages"
+    want[int(re.search(r"DIFFERS \d+\*\* \((\d+):", cnt).group(1))] = "read on two pages; author order differs between them, the publisher's printed"
+    for x in re.search(r"\((\d+), (\d+), (\d+): every bibliographic", cnt).groups(): want[int(x)] = "read on two pages; arXiv id on arXiv pages only"
+    for x in re.search(r"; (\d+), (\d+): arXiv only", cnt).groups(): want[int(x)] = "read on arXiv pages only"
+    want[int(re.search(r"; (\d+): article number", cnt).group(1))] = "read on two pages except the article number"
+    want[int(re.search(r"; (\d+): arXiv id on arXiv only, and a journal", cnt).group(1))] = "journal fields on one page (Crossref); arXiv id on arXiv pages only"
+    dtab = rck[rck.index("## D. References a referee"):rck.index("## Ready-to-use reference block")]
+    def prn(x):                                       # the printed reference line, normalised as the PDF text is
+        x = re.sub(r"^\([^)]*\) ", "", x).replace("; ", ", ").replace("*", "")
+        return norm(x.replace("--", "\u2013").replace('"', "\u201d")).replace("\u201d", '"')
+    ptq = pt.replace("\u201c", '"').replace("\u201d", '"')
+    for key, src, txt, label in F["refs"]:
+        m_ = re.match(r"REFCHECK block (\d+)$", src)
+        if m_:
+            n_ = int(m_.group(1))
+            if lines_.get(n_, "").rstrip(".") != txt: bad14.append(f"{key}: text not REFCHECK line {n_}")
+            if n_ in want and label != want[n_]: bad14.append(f"{key}: label {label!r} != {want[n_]!r}")
+            if n_ not in want and n_ not in (12, 13, 15): bad14.append(f"{key}: block line {n_} not allowed")
+        elif src.startswith("REFCHECK section D"):
+            tag = src.split()[3]
+            row = re.search(r"^\| " + tag + r" \|.*$", dtab, re.M)
+            if not row or txt not in row.group(0) or "READ ON THE PAGE" not in row.group(0) or label != "read on one page": bad14.append(f"{key}: not REFCHECK {tag}")
+        elif src.startswith("PRIOR_ART.md "):
+            tag = src.split()[1]
+            row = re.search(r"^\| " + tag + r" \| ([^|]+) \|(.*)$", wbp, re.M)
+            st_ok = (row and row.group(2).rstrip().endswith("READ ON THE PAGE |")) or re.search(r"^\| " + tag + r" [^|]+\| READ ON THE PAGE \|", wbp, re.M)
+            if not row or row.group(1).strip() != txt or not st_ok or not label.startswith("read on one page in the first look-up"):
+                bad14.append(f"{key}: not PRIOR_ART {tag} read on the page")
+        else:
+            bad14.append(f"{key}: unknown source {src}")
+        line_pdf = prn(txt) + ". [" + norm(label) + "]"
+        if norm(line_pdf).replace(" ", "") not in ptq.replace(" ", ""): bad14.append(f"{key}: printed line not in the PDF")
+    wflat, rflat = " ".join(wbp.split()), " ".join(rck.split())
+    stmt_bad = [k for k, x in F["text"].items() if k.startswith(("wbp.", "rc.")) and not k.endswith((".entry", ".status"))
+                and k not in ("rc.ack", "rc.ack_tex") and " ".join(x.split()) not in wflat and " ".join(x.split()) not in rflat]
+    one = "two PROVISIONAL web look-ups" in pt and "must be checked by a person" in pt
+    chk("A14 references only from REFCHECK.md (block lines 1-13, 15; section D rows read on the page) or PRIOR_ART.md (read on the page); page-count labels as REFCHECK.md's count gives them; each printed line in the PDF; every prior-art statement verbatim in a look-up file",
+        F["refs"] and not bad14 and not stmt_bad and one, f"{len(F['refs'])} references; bad {bad14[:3]}; statements {stmt_bad[:3]}; look-up note {one}")
+    chk("A15 at most 6 pages (D2); metadata title in the PDF text; README banner and metadata say DRAFT, NOT PUBLISHED",
+        A["npages"] <= 6 and norm(md["title"]).replace("-", "") in pt.replace("-", "") and "DRAFT, NOT PUBLISHED" in A["readme"][:400]
         and A["meta"]["built_from"]["status"] == "DRAFT, NOT PUBLISHED", f"pages {A['npages']}")
+    # A16: sky counts printed equal counts in the lanes' files (review finding 4)
+    js = A["js"]
+    allowed_sky = {int(x["R"]) for x in js["td1"]["MOD"].values()} | {int(v_["L1"]["R"]) for v_ in js["td2t"]["CAL"]["P_main"].values()}
+    allowed_sky |= {int(m_) for m_ in re.findall(r"U (\d+)/\1, V \1/\1 \(PASS\)", A["fa2t"])} | {len(re.findall(r"^  T-N sky \d+:", A["fa2t"], re.M))}
+    printed_sky = [int(m_) for m_ in re.findall(r"(\d+)(?: [a-z]+){0,3} skies", pt)]
+    bad16 = [x for x in printed_sky if x not in allowed_sky]
+    chk("A16 every sky count printed (N ... skies) equals a sky count in the lanes' files (td1 MOD R, td2 CAL R, DR4FA2's 64 and 10 twin skies)",
+        printed_sky and not bad16, f"printed {sorted(set(printed_sky))}; allowed {sorted(allowed_sky)}; bad {bad16}")
+    # A17: archive scan and commit map (findings 5, 17)
+    user = re.escape(os.path.basename(os.path.expanduser("~"))).encode()
+    scan = re.compile(rb"/Use" rb"rs/|/ho" rb"me/[a-z]|" + user + rb"|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z0-9.-]*[a-z]{2,}")
+    dirty = [nm for nm, b in zb.items() if scan.search(b) or owner_pat.search(" ".join(b.decode("utf-8", "replace").split()))]
+    hexc = re.compile(rb"(?<![0-9a-fA-F])([0-9a-f]{10})(?![0-9a-fA-F])")
+    unmapped = []
+    for nm, b in zb.items():
+        if nm.endswith(("COMMIT_MAP.txt", "WBD1_commit_map.json")): continue
+        for h in set(x.decode() for x in hexc.findall(b)):
+            if git("cat-file", "-e", h + "^{commit}").returncode != 0 or is_public(h): continue
+            tw = A["cmap"].get(h, {}).get("public")
+            ok = tw is not None and is_public(tw) and git("log", "-1", "--format=%s", tw).stdout == git("log", "-1", "--format=%s", h).stdout
+            if not ok and h not in A["cmap"]: unmapped.append(h)
+            elif tw is not None and not ok: unmapped.append(h + "(twin wrong)")
+    cmtxt = zb.get("WBD1/COMMIT_MAP.txt", b"").decode()
+    maptxt_ok = all(f"{h} -> {v['public'] or 'none'}" in cmtxt for h, v in A["cmap"].items())
+    code_in = [nm for nm in zb if nm.endswith(".py") and "/DR4" in nm]
+    chk("A17 archive: no home path, username, e-mail address or owner chat quote in any archived file; every non-public commit hash inside an archived file has its public twin (same subject) in COMMIT_MAP.txt; the analysis code is archived",
+        not dirty and not unmapped and maptxt_ok and len(code_in) >= 20, f"dirty {dirty[:3]}; unmapped {unmapped[:3]}; map text {maptxt_ok}; code files {len(code_in)}")
+    # A18: Gaia acknowledgement character for character (REFCHECK.md section C)
+    q_plain = rck[rck.index("**Acknowledgement text**"):].split("\n> ", 1)[1].split("\n")[0].strip()
+    q_tex = rck[rck.index("LaTeX version as given on the same page:"):].split("```\n", 1)[1].split("```")[0].rstrip("\n")
+    nows = lambda x: re.sub(r"\s+", "", x)
+    ok18 = q_tex in A["tex"] and F["text"]["rc.ack_tex"] == q_tex and F["text"]["rc.ack"] == q_plain and nows(q_plain) in nows(A["pdftext_raw"])
+    chk("A18 Gaia acknowledgement: the TeX holds REFCHECK.md's LaTeX version verbatim, and the PDF text equals its plain version character for character (whitespace aside)", ok18)
     return out
 
 
@@ -428,11 +537,15 @@ if __name__ == "__main__":
     TW.append(("T-g a footing label swapped (alt value under the canonical label)", B))
     B = copy.deepcopy(A); B["tex"] += "\nThis confirms the companion reading.\n"; TW.append(("T-h a forbidden word in the note's prose", B))
     B = copy.deepcopy(A); B["pdftext"] += " of 12,345 pairs at 0.777"; TW.append(("T-i a stray number in the PDF text", B))
-    B = copy.deepcopy(A); B["F"]["refs"][2][2][2] = "ApJ 953, 128"; TW.append(("T-j a reference field the look-up did not see (Chae 2023 ApJ 953)", B))
+    B = copy.deepcopy(A); B["F"]["refs"][2][2] = B["F"]["refs"][2][2].replace("ApJ, 952", "ApJ, 953"); TW.append(("T-j a reference field the look-up did not see (Chae 2023 ApJ 953)", B))
     B = copy.deepcopy(A); B["lean"] = re.sub(r"(/- fact fa2\.D1 -/ \()([^ ]+)", lambda m: m.group(1) + "0.0751", B["lean"], count=1); TW.append(("T-k a Lean literal moved off its fact", B))
     B = copy.deepcopy(A)
     for X in (B["F"], B["fresh"]): X["commits"]["FA1.crit"] = "e08b30c962"
     TW.append(("T-l a commit not on the public branch (DR4FA1's local criteria hash)", B))
+    B = copy.deepcopy(A); B["pdftext"] = B["pdftext"].replace("32 calibration skies", "42 calibration skies", 1)
+    TW.append(("T-m a wrong sky count in a caption (32 -> 42 calibration skies)", B))
+    B = copy.deepcopy(A); B["pdftext_raw"] = B["pdftext_raw"].replace("Multilateral", "Multilaterel", 1); TW.append(("T-n one character of the Gaia acknowledgement changed in the PDF", B))
+    B = copy.deepcopy(A); k0 = sorted(k for k, v in A["cmap"].items() if "/DR4" in v["first_seen_in"])[0]; B["cmap"] = {k: v for k, v in B["cmap"].items() if k != k0}; TW.append(("T-o a local hash inside an archived file left out of the commit map", B))
     out = ["WBD1 deposit audit twins (DRAFT, NOT PUBLISHED)"]; nb = 0
     for nm, B in TW:
         res = audit(B); _, ok, last = report(res, "twin"); nb += (not ok)

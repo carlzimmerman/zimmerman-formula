@@ -18,7 +18,8 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. 
 """
 import hashlib, json, os, re, subprocess, sys
 
-PIN = "f0d7a2c8d1"                         # origin/main as fetched in this checkout (FROZEN_CRITERIA.md section 1)
+PIN = "12098d9b15"                         # origin/main as fetched in this checkout (DEPARTURES D2; was f0d7a2c8d1)
+OLD_PIN = "f0d7a2c8d1"                     # every source that existed there must be byte-equal at PIN (D2)
 C4 = "closure_2026_12_04/"
 C3 = "closure_2026_12_03/"
 FA1 = C4 + "DR4FA1_faintness_or_acceleration/"
@@ -32,13 +33,18 @@ XA1R = C3 + "DR4XA1_excess_anatomy_note/deposit/DR4XA1_record.json"
 F1R = C3 + "DR4FIRST1_first_measurements_kit/DR4FIRST1_record.json"
 KIL1M = C4 + "KIL1_kids_isolation_leakage_note_DRAFT/KIL1.zenodo.json"
 KIL1B = C4 + "KIL1_kids_isolation_leakage_note_DRAFT/KIL1_note_body.tex"
+TD2 = C4 + "DR4TD2_matched_distance_profile/"
+RC = C4 + "WBD1C_reference_check/REFCHECK.md"
+REV = C4 + "WBD1_wide_binary_distance_note_DRAFT/REVIEW_INDEPENDENT.md"
 SOURCES = [FA1 + f for f in ("fa1_words.json", "fa1_words.out", "fa1_results.json", "RESULT.md", "DEPARTURES.md", "FROZEN_CRITERIA.md")] + \
           [FA2 + f for f in ("fa2_results.json", "fa2_results.out", "fa2_twins.out", "RESULT.md", "DEPARTURES.md", "FROZEN_CRITERIA.md")] + \
           [TD1 + f for f in ("td1_results.json", "td1_results.out", "td1_twins.json", "td1_twins.out", "td1_second.json",
                               "RESULT.md", "DEPARTURES.md", "FROZEN_CRITERIA.md")] + \
-          [WBP, PZ1C, SX1C, XA1B, XA1R, F1R, KIL1M, KIL1B]
+          [TD2 + f for f in ("td2_results.json", "td2_results.out", "td2_twins.json", "td2_twins.out", "RESULT.md", "DEPARTURES.md",
+                              "FROZEN_CRITERIA.md")] + \
+          [WBP, PZ1C, SX1C, XA1B, XA1R, F1R, KIL1M, KIL1B, RC, REV]
 LANES = {"FA1": (FA1, "fa1_run.py", "fa1_power.out"), "FA2": (FA2, "fa2_run.py", "fa2_twins.out"),
-         "TD1": (TD1, "td1_run.py", "td1_twins.out")}
+         "TD1": (TD1, "td1_run.py", "td1_twins.out"), "TD2": (TD2, "td2_run.py", "td2_twins.out")}
 FT = ("canonical", "alt")
 TPL = {"TP6c": "canonical", "TP6a": "alt", "BLc": "canonical", "BLa": "alt"}
 NUM = r"[+-]?\d+(?:\.\d+)?"
@@ -48,6 +54,11 @@ REFS = (("A1", "A1 Hernandez, Cookson, Cortés 2022"), ("A2", "A2 Hernandez 2023
         ("A8", "A8 Chae et al. 2026"), ("A13", "A13 Banik et al. 2024"), ("A14", "A14 Cookson 2024"),
         ("A16", "A16 Cookson et al. 2026"), ("A15", "A15 Pittordis et al. 2025"), ("BBEL", "B Belokurov et al. 2020"),
         ("BSHE", "B Shepherd et al. 2026"), ("BELB", "B El-Badry review 2024"))
+# reference numbering in the note: key -> REFCHECK.md ready-to-use block line (1-11 keep the first version's numbers)
+REFS_RC = (("A1", 1), ("A2", 2), ("A4", 3), ("A8", 4), ("A13", 5), ("A14", 6), ("A16", 7), ("A15", 8), ("BBEL", 9),
+           ("BSHE", 10), ("BELB", 11), ("GMIS", 12), ("GDR4", 13), ("EBRH", 15))
+RC_LABEL = {12: "read on the ESA and arXiv pages; \u2020 field seen on one page", 13: "read on the arXiv and ESA pages; title form differs between pages",
+            15: "read on one page; arXiv id from the first look-up"}
 BHEAD = {"BBEL": "**Belokurov, Penoyre, Oh et al. 2020", "BSHE": "**Shepherd, Sutherland, Pittordis 2026",
          "BELB": "**El-Badry 2024 review"}
 
@@ -252,6 +263,101 @@ def facts(root):
     t = R(TD1 + "DEPARTURES.md")
     T["td1.d01.5"] = _one(t, r"5\. \*\*Power table\.\*\* (sep in the power table uses sigma_eff = max\(the median own fit sigma of the C calibration skies, SD_C\); each sky's word uses its own fit sigma, as frozen)")
 
+    # ------------------------------------------------------------------ DR4TD1, more (populations, slopes, sky counts)
+    d = J(TD1 + "td1_results.json")
+    for pop in ("C", "HI", "LO", "F_hi", "F_lo"):
+        V[f"td1.R.{pop}"] = float(d["MOD"][pop]["R"])
+        for j in range(9):
+            V[f"td1.pop.{pop}.wide.{j}"], V[f"td1.pop.{pop}.wide.{j}_sem"] = d["MOD"][pop]["lev"]["wide"][0][j], d["MOD"][pop]["lev"]["wide"][1][j]
+        V[f"td1.pop.{pop}.Bclose"] = d["MOD"][pop]["B"]["close"][0]
+        V[f"td1.pop.{pop}.limL1"] = d["MOD"][pop]["lim"]["wide"]["L1"][0]
+    for pop in ("C", "HI", "LO"):
+        V[f"td1.pop.{pop}.wres"], V[f"td1.pop.{pop}.wres_sig"] = d["Q2"]["wide"][pop]["overall"]
+        V[f"td1.pop.{pop}.cres"], V[f"td1.pop.{pop}.cres_sig"] = d["Q2"]["close"][pop]["overall"]
+    V["td1.Bclose.data"], V["td1.Bclose.data_sig"] = d["data"]["limits"]["close"]["B"]
+    V["td1.Brise.data"], V["td1.Brise.data_sig"] = d["data"]["limits"]["rise"]["B"]
+    t = R(TD1 + "FROZEN_CRITERIA.md")
+    m = _m(t, r"U 0-100 ([0-9,]+) / ([0-9,]+); .*?450-500 ([0-9,]+) / ([0-9,]+)\.")
+    V["td1.nwide.0"], V["td1.nclose.0"], V["td1.nwide.8"], V["td1.nclose.8"] = (_num(x) for x in m.groups())
+
+    # ------------------------------------------------------------------ DR4TD2 (matched profile on one common cell mix)
+    d = J(TD2 + "td2_results.json")
+    for k, path in (("q1", ("Q1",)), ("q3", ("Q3",)), ("q4", ("Q4",)), ("q5c", ("Q5_close",)), ("q5r", ("Q5_rise",))):
+        W[f"td2.{k}"] = d["words"][path[0]]; WS[f"td2.{k}"] = TD2 + "td2_results.out"
+    for tp in ("TP6c", "TP6a", "BLc", "BLa"):
+        for fm in ("L1", "L2", "D"):
+            W[f"td2.q2.{tp}.{fm}"] = d["words"]["Q2"][tp][fm]; WS[f"td2.q2.{tp}.{fm}"] = TD2 + "td2_results.out"; FTG[f"td2.q2.{tp}.{fm}"] = TPL[tp]
+    pm = d["Q1"]["P_main"]
+    V["td2.lo"], V["td2.hi"], V["td2.ncell"] = float(pm["range"][0]), float(pm["range"][1]), float(pm["ncell"])
+    for j in range(8):
+        for k in ("pool", "kept", "frac", "mf", "x", "l", "s"):
+            V[f"td2.{k}.{j}"] = float(pm[k][j])
+    V["td2.B"], V["td2.B_sig"] = pm["B"]; V["td2.e2e"], V["td2.e2e_sig"] = pm["e2e"]
+    for g in ("A_main", "M_main", "P_near"):
+        V[f"td2.{g}.B"], V[f"td2.{g}.B_sig"] = d["Q1"][g]["B"]; V[f"td2.{g}.lo"] = float(d["Q1"][g]["range"][0]); V[f"td2.{g}.hi"] = float(d["Q1"][g]["range"][1])
+        W[f"td2.{g}.word"] = d["Q1"][g]["word"]; WS[f"td2.{g}.word"] = TD2 + "td2_results.out"
+    V["td2.near.l0"], V["td2.near.l0_sig"], V["td2.near.mf0"] = d["Q1"]["P_near"]["l"][0], d["Q1"]["P_near"]["s"][0], d["Q1"]["P_near"]["mf"][0]
+    V["td2.own.B"], V["td2.own.B_sig"] = d["own"]["B"]; V["td2.own.L1"], V["td2.own.L1_sig"] = d["own"]["L1"]
+    for j in range(9):
+        V[f"td2.own.l.{j}"] = d["own"]["l"][j]
+    q = d["Q3"]
+    V["td2.S"], V["td2.S_sig"], V["td2.Slo"], V["td2.Shi"], V["td2.Sflo"], V["td2.Sfhi"] = q["S"], q["sS"], q["bound"][0], q["bound"][1], q["bound_frac"][0], q["bound_frac"][1]
+    V["td2.Spow"], V["td2.Spowfull"] = q["power"], q["power_full"]
+    q = d["Q4"]
+    for j in range(6):
+        V[f"td2.q4.{j}"], V[f"td2.q4.{j}_sig"] = q["bins"][j][0], q["bins"][j][1]
+    V["td2.q4.low"], V["td2.q4.low_sig"] = q["low"][0], q["low"][1]; V["td2.q4.high"], V["td2.q4.high_sig"] = q["high"][0], q["high"][1]
+    V["td2.q4.LH"], V["td2.q4.LH_sig"] = q["LH"]; V["td2.q4.chi2"], V["td2.q4.dof"], V["td2.q4.p"] = q["info"]["chi2"], float(q["info"]["dof"]), q["info"]["p"]
+    L1 = d["Q2"]["P_main"]["L1"]
+    V["td2.L1"], V["td2.L1_sig"] = L1["l"], L1["s"]
+    for fam, (mu, sem) in L1["mu"].items():
+        V[f"td2.mu.{fam}"] = mu
+        if fam.split("_")[0] in TPL: FTG[f"td2.mu.{fam}"] = TPL[fam.split("_")[0]]
+    x = L1["words"]["BLa"]["per"]["LO"]
+    V["td2.BLa.LO.sep"], V["td2.BLa.LO.zT"] = x["sep"], x["zT"]; FTG["td2.BLa.LO.sep"] = FTG["td2.BLa.LO.zT"] = "alt"
+    W["td2.BLa.LO.word"] = x["word"]; WS["td2.BLa.LO.word"] = TD2 + "td2_results.out"; FTG["td2.BLa.LO.word"] = "alt"
+    for pop in ("N", "C", "HI", "LO"):
+        V[f"td2.zP.{pop}"] = L1["words"]["TP6c"]["per"][pop]["zC"]
+        for tp in ("TP6c", "TP6a", "BLc", "BLa"):
+            V[f"td2.sep.{tp}.{pop}"] = L1["words"][tp]["per"][pop]["sep"]; FTG[f"td2.sep.{tp}.{pop}"] = TPL[tp]
+    W["td2.near.D.BLa"] = d["Q2"]["P_near"]["D"]["words"]["BLa"]["combined"]; WS["td2.near.D.BLa"] = TD2 + "td2_results.out"; FTG["td2.near.D.BLa"] = "alt"
+    c3 = d["Q5"]["C3"]
+    V["td2.c3.B"], V["td2.c3.B_sig"] = c3["B"], c3["se"]; V["td2.c3.rB"], V["td2.c3.rB_sig"] = c3["rise"]["B"], c3["rise"]["se"]
+    V["td2.c2.B"], V["td2.c2.B_sig"] = d["Q5"]["C2"]["B"], d["Q5"]["C2"]["se"]
+    W["td2.c2.word"] = d["Q5"]["C2"]["word"]; WS["td2.c2.word"] = TD2 + "td2_results.out"
+    d = J(TD2 + "td2_twins.json")
+    for k in ("none", "tp6c", "tp6a", "boost", "trend", "low", "mix"):
+        for j in range(6):
+            V[f"td2.pred.{k}.{j}"] = d["twins"][k]["q4_bins"][j]
+    for pop in ("C", "HI", "LO"):
+        for j in range(6):
+            V[f"td2.pred.{pop}.{j}"] = d["companions"][pop]["q4_bins"][j]
+        V[f"td2.compB.{pop}"] = d["companions"][pop]["P_main_B"]
+    V["td2.mixB"] = d["twins"]["mix"]["P_main"]["B"]
+    V["td2.pow.same"], V["td2.pow.low"] = d["pow"]["q4_same"], d["pow"]["q4_low"]
+    V["td2.R.C"], V["td2.R.N"] = float(d["CAL"]["P_main"]["C"]["L1"]["R"]), float(d["CAL"]["P_main"]["N"]["L1"]["R"])
+    for pop in ("C", "HI", "LO"):
+        V[f"td2.prof.{pop}.0"], V[f"td2.prof.{pop}.7"] = d["model_profiles"][pop]["P_main"][0], d["model_profiles"][pop]["P_main"][7]
+    t = R(TD2 + "DEPARTURES.md")
+    V["td2.mix_own"] = _num(_one(t, r"mean own-mix slope (" + NUM + r") per 100 pc"))
+    t = R(TD2 + "FROZEN_CRITERIA.md")
+    T["td2.mfslices"] = _one(t, r"Fainter-star median mass per slice (0\.32, [0-9., ]+ Msun) \(wide\)")
+    T["td2.theta3"] = _one(t, r"close share below 3 / 4 arcsec per slice (0\.00 / 0\.04 \(0-100\) rising to 0\.55 / 0\.92 \(450-500\))")
+
+    # ------------------------------------------------------------------ the independent review's recomputations (labelled as such, never an analysis number)
+    t = R(REV)
+    T["rev.vceil"] = _one(t, r"the median noiseless ceiling in vtilde falls from (2\.18) \(0-100 pc\) to (?:1\.68)")
+    T["rev.vceil2"] = _one(t, r"the median noiseless ceiling in vtilde falls from 2\.18 \(0-100 pc\) to (1\.68) \(450-500 pc\)")
+    T["rev.rchance"] = _one(t, r"chance pairs are at most (0\.1 %) per slice")
+    T["rev.ipd"] = _one(t, r"Define \"ipd <= 2\" as (ipd_frac_multi_peak <= 2 \(%\))")
+    # DR4SX1's description of the host cuts the mocks share with the data
+    t = R(SX1C)
+    T["sx1.orbit"] = _one(t, r"\((parallax consistency within 6 sigma below 4 arcsec, 3 sigma above); (dmu < dmu_orb\(5 Msun\) \+ 2 sigma_dmu with the brighter star's parallax)\)", 2)
+    T["sx1.plx"] = _one(t, r"\((parallax consistency within 6 sigma below 4 arcsec, 3 sigma above); dmu < dmu_orb")
+    t = R(FA2 + "FROZEN_CRITERIA.md")
+    T["fa2.bmin"] = _one(t, r"superseded by the later cuts \(\\\|b\\\| > (\d+), S/N >= 40\)")
+    T["fa2.P1cuts"] = _one(t, r"superseded by the later cuts \(\\\|b\\\| > 15, (S/N >= 40)\)")
+
     # ------------------------------------------------------------------ context
     t = R(PZ1C)
     T["ctx.vtilde"] = _one(t, r"(vtilde = v_perp / sqrt\(G M_t / sep\))")
@@ -276,16 +382,48 @@ def facts(root):
     T["kil1.license"] = km["license"]
     T["kil1.author_tex"] = _one(R(KIL1B), r"(\\author\{Carl P\.\\ Zimmerman\\\\ \\small Briar Creek Tech\})")
 
-    # ------------------------------------------------------------------ prior art (PROVISIONAL look-up)
+    # ------------------------------------------------------------------ references: PRIOR_ART.md (first look-up) + REFCHECK.md (second check)
     wbp = R(WBP)
-    refs = []
-    for eid, label in REFS:
+    rc = R(RC)
+    for eid, label in REFS:                                  # first look-up statuses, kept as facts
         row = re.search(r"^\| " + re.escape(label) + r" \| ([A-Z ()a-zHTML]+?) \|", wbp, re.M)
-        status = row.group(1).strip()
-        entry = ref_entry(wbp, eid)
-        T[f"wbp.{eid}.entry"] = entry
-        T[f"wbp.{eid}.status"] = status
-        refs.append([eid, status, ref_fields(entry, eid), label])
+        T[f"wbp.{eid}.status"] = row.group(1).strip()
+    blk = rc[rc.index("## Ready-to-use reference block"):rc.index("Acknowledgement: the text quoted in section C")]
+    lines = dict(re.findall(r"^(\d+)\. (.+)$", blk, re.M))
+    cnt = _flat(rc[rc.index("**Count:**"):rc.index("## Every DIFFERS")])
+    grp = {}
+    for n_ in re.search(r"fully matched on a second page \*\*\d+\*\* \(([\d, ]+)\)", cnt).group(1).split(","): grp[int(n_)] = "read on two pages"
+    grp[int(re.search(r"with a DIFFERS \d+\*\* \((\d+):", cnt).group(1))] = "read on two pages; author order differs between them, the publisher's printed"
+    for n_ in re.search(r"\((\d+), (\d+), (\d+): every bibliographic field matches", cnt).groups(): grp[int(n_)] = "read on two pages; arXiv id on arXiv pages only"
+    for n_ in re.search(r"; (\d+), (\d+): arXiv only", cnt).groups(): grp[int(n_)] = "read on arXiv pages only"
+    grp[int(re.search(r"; (\d+): article number", cnt).group(1))] = "read on two pages except the article number"
+    grp[int(re.search(r"; (\d+): arXiv id on arXiv only, and a journal version", cnt).group(1))] = "journal fields on one page (Crossref); arXiv id on arXiv pages only"
+    dtab = rc[rc.index("## D. References a referee would expect"):rc.index("## Ready-to-use reference block")]
+    def drow(tag):
+        m_ = re.search(r"^\| " + tag + r" \| [^|]+\| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", dtab, re.M)
+        return [x.strip() for x in m_.groups()]
+    ctab = {m_.group(1): m_.group(2).strip() for m_ in re.finditer(r"^\| ([AC]\d+) \| ([^|]+) \|", wbp, re.M)}
+    refs = []
+    for key, n_ in REFS_RC:
+        refs.append([key, "REFCHECK block " + str(n_), lines[str(n_)].rstrip("."), grp.get(n_) or RC_LABEL[n_]])
+    for key, tag in (("SAG", "D4a"), ("PAS", "D4b")):
+        f_, what, pages, st = drow(tag)
+        refs.append([key, "REFCHECK section D " + tag + " (" + st + ")", f_, "read on one page"])
+        T[f"rc.{key}.what"] = what
+    for key, tag in (("RAG", "C1"), ("MOE", "C9"), ("PS23", "A12"), ("CH24", "A6")):
+        refs.append([key, "PRIOR_ART.md " + tag, ctab[tag], "read on one page in the first look-up; title not recorded"])
+    T["rc.EBRH.what"] = drow("D1")[1]
+    T["rc.ack"] = rc[rc.index("**Acknowledgement text**"):].split("\n> ", 1)[1].split("\n")[0].strip()
+    T["rc.ack_tex"] = rc[rc.index("LaTeX version as given on the same page:"):].split("```\n", 1)[1].split("```")[0].rstrip("\n")
+    T["rc.ack_url"] = _one(rc, r"URL: (https://gea\.esac\.esa\.int/archive/documentation/GDR4/Miscellaneous/sec_credit_and_citation_instructions/)")
+    T["rc.cite_ask"] = _one(rc, r"\*\*How to cite Gaia DR4\*\* \(same page, exact\): \"(If you have used Gaia DR4 data in your research, please cite both the Gaia mission paper and the Gaia DR4 release paper:)\"")
+    T["rc.hern.cut"] = _one(rc, r"Cut: \"(for a distance cut of D < 125 pc leaves only 1352 binary pairs\.)\"")
+    T["rc.banik.ar5iv"] = _one(rc, r"ar5iv \(2311\.03436\): \"(Indranil Banik, Will Sutherland, Charalambos Pittordis, Benoit Famaey, Rodrigo Ibata, Steffen Mieske, Hongsheng Zhao)\"")
+    T["rc.pas.wbp"] = _one(wbp, r"\| A18 \|[^|]+\|[^|]+\|[^|]+\|[^|]+\| (14 removed \(12 for RV variability\); 9 of 12 fit bound orbits, 3 do not) \|")
+    T["rc.ps23"] = _one(wbp, r"\| A12 \|[^|]+\| EDR3 \| (73,159 candidates, d < 300 pc, G < 17) \|")
+    T["rc.ch24"] = _one(wbp, r"\| A6 \|[^|]+\|[^|]+\|[^|]+\|[^|]+\| (Gamma = 0\.068 \+- 0\.015 \(stat\) -0\.015/\+0\.024 \(syst\) for s/r_M ≳ 0\.7)")
+    T["rc.moe"] = _one(wbp, r"companions \(q > 0\.1, log P < 8\) per primary: (0\.50 \+- 0\.04) \(solar-type\)")
+    T["rc.rag"] = _one(wbp, r"\| (single 56 % \+- 2 %, double 33 % \+- 2 %, triple 8 % \+- 1 %, higher 3 % \+- 1 %) \|")
     # statements the note makes about the papers (text fragments as PRIOR_ART.md records them)
     T["wbp.chae.m80"] = _one(wbp, r"within 80 pc \(clean\) f_multi = (" + NUM + r")")
     T["wbp.chae.m200"] = _one(wbp, r"within 200 pc \(clean\) f_multi = (" + NUM + r")")
@@ -293,6 +431,8 @@ def facts(root):
     T["wbp.chae.d80"], T["wbp.chae.x0"] = m.group(1), m.group(2)
     T["wbp.chae.d200"] = _one(wbp, r"within 200 pc \(clean\) f_multi = 0\.65, delta = 0\.034 \+- 0\.007 and (0\.109 \+- 0\.013)")
     T["wbp.hern.main"] = _one(wbp, r"Main sample (D < 125 pc), with a")
+    T["wbp.chae.200why"] = _one(wbp, r"\"(The distance limit of 200 pc insures that two stars are separated more than 1 arcsec)\"")
+    T["wbp.chae26.why"] = _one(wbp, r"d < 150 pc: \"(relatively nearby and thus have highest data qualities)\"")
     T["wbp.hern.comp"] = _one(wbp, r"with a (125-170 pc) comparison sample")
     T["wbp.hcc.lim"] = _one(wbp, r"423 pairs \"(within 130 pc of the sun)\"")
     T["wbp.c24.lim"] = _one(wbp, r"\| A14 \|[^|]+\| DR3 \| (within 130 pc) \|")
@@ -319,12 +459,18 @@ def facts(root):
         C[f"{lid}.pre"] = first_add(dd + pre)
         C[f"{lid}.res"] = first_add(dd + "RESULT.md")
     C["WBP1"] = first_add(WBP)
+    C["WBD1C"] = first_add(RC)
+    C["review"] = first_add(REV)
     C["pin"] = git(root, "rev-parse", "--short=10", PIN).decode().strip()
 
     for rel in SOURCES:
         R(rel)
     for rel in set(WS.values()):
         R(rel)
+    old_bad = [rel for rel in sorted(raw) if subprocess.run(["git", "-C", root, "cat-file", "-e", f"{OLD_PIN}:{rel}"], capture_output=True).returncode == 0
+               and git(root, "show", f"{OLD_PIN}:{rel}") != raw[rel] and rel not in (KIL1M, KIL1B)]
+    if old_bad:
+        raise RuntimeError(f"source changed between {OLD_PIN} and {PIN}: {old_bad}")
     if disk_bad:
         raise RuntimeError(f"source blob at {PIN} differs from the disk bytes: {disk_bad}")
     src = {rel: hashlib.sha256(raw[rel]).hexdigest() for rel in sorted(raw)}

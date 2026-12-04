@@ -2,7 +2,7 @@
 """WBD1 deposit kit (DRAFT, NOT PUBLISHED), step 3: publish the wide-binary distance note on Zenodo as a NEW standalone
 record, only on the owner's recorded decision. Never run without that decision. Nothing in this kit has run it.
 
-The decision file must be a dated owner decision (file name OWNER_DECISION_YYYY-MM-DD*.md), dated not before the kit's
+The decision file must be a dated owner decision (file name OWNER_DECISION_YYYY-MM-DD*.md) in closure_2026_12_04/, dated not before the kit's
 last commit, committed by itself (every commit that touched it touched only that file), in a commit that descends from the
 kit's last commit, with no negation of publishing anywhere in it, and it must carry exactly once this line (a line of its
 own):
@@ -29,8 +29,9 @@ PDF = os.path.join(HERE, "WBD1_wide_binary_distance_2026.pdf"); ZIP = os.path.jo
 META = os.path.join(HERE, "WBD1.zenodo.json"); MANI = os.path.join(HERE, "WBD1_archive_manifest.json")
 RECEIPT = os.path.join(HERE, "WBD1_record.json")
 HELP = os.path.join(ROOT, "closure_2026_11_15", "DR4REC1_gaia_dr4_predata_record", "DR4REC1_zenodo_publish.py")
-COMMITTED = ("WBD1_wide_binary_distance_2026.pdf", "WBD1_archive_2026.zip", "WBD1.zenodo.json", "WBD1_archive_manifest.json",
+COMMITTED = ("WBD1_wide_binary_distance_2026.pdf", "WBD1_archive_2026.zip", "WBD1.zenodo.json", "WBD1_archive_manifest.json", "WBD1_commit_map.json",
              "WBD1.lean", "WBD1_facts.json", "WBD1_build.out", "WBD1_audit.out")
+DECISION_DIR = "closure_2026_12_04"                                    # D2 (review O8)
 RELATED = ("10.5281/zenodo.24808043", "10.5281/zenodo.24798824")       # DR4FIRST1, DR4XA1 (checked against the metadata)
 
 AFFIRM = re.compile(rb"^[ \t]*(?:[-*][ \t]*)?DECISION: publish the wide-binary distance note WBD1 on Zenodo\.?[ \t]*$", re.M)
@@ -77,6 +78,7 @@ def decision_gate(perm, dec, kdate):
     if dec["disk"] != b: refuse("the decision file differs from its committed copy")
     m = re.fullmatch(r"OWNER_DECISION_(20\d\d-\d\d-\d\d)[A-Za-z0-9_.-]*\.md", os.path.basename(perm))
     if not m: refuse("the decision file is not a dated owner decision (OWNER_DECISION_YYYY-MM-DD...md)")
+    if os.path.dirname(os.path.normpath(perm)) != DECISION_DIR: refuse(f"the decision file is not in {DECISION_DIR}/ (D2)")
     if NEGATE.search(b): refuse("the decision file negates publishing")
     n = len(AFFIRM.findall(b))
     if n == 0: refuse("the decision file does not carry the line 'DECISION: publish the wide-binary distance note WBD1 on Zenodo'")
