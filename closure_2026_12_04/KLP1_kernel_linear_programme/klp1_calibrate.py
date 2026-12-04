@@ -65,7 +65,7 @@ def main():
             a0 = C.A0_ENG_SUN[f]; et = C.GEXT / a0; rows = {}
             for k in ["nu_RAR", "mu_2", "mu_3", "mu_4", "mu_5", "mu_10", "mu_exp"]:
                 nm = C.NM1[k]; y = C.yNe_of(nm, et)
-                qe = abs(C.q_kt7(nm, y)); qs = abs(C.resp_q(G, y, SQ) @ G.nodes_of(nm))
+                qe = abs(C.q_kt7(nm, y)); qs = abs(C.resp_q_swap(G, y) @ G.nodes_of(nm))          # D3
                 if TWIN == "K1":
                     qs *= 1.05
                 rows[k] = dict(engine=qe * C.q2_factor(a0), superposed=qs * C.q2_factor(a0), rel=qs / qe - 1, ok=abs(qs / qe - 1) < 0.02)
@@ -101,7 +101,7 @@ def main():
         for k in C.KNAMES:
             nm = C.NM1[k]; y = C.yNe_of(nm, C.eta(f))
             if "pv" not in yNe_cache.get(y, {}):
-                pv = C.resp_force_ratio_mean(G, y, x[deep]) - C.resp_force_ratio_mean(G, y, x[anc])
+                pv = C.resp_ratio_band(G, y, x[deep]) - C.resp_ratio_band(G, y, x[anc])          # D3
                 yNe_cache[y] = dict(pv=pv)
             Pv[k] = float(yNe_cache[y]["pv"] @ G.nodes_of(nm))
         X = np.array([Pv[k] for k in FIT]); Y = np.array([eng[k][f] for k in FIT])

@@ -199,3 +199,164 @@ def gamma_avg_table(grid, v, yNe, x):
     gfr = -X ** -2.0 + yNe * M; gft = -yNe * np.sqrt(1 - M ** 2)
     gm = np.sqrt(gfr ** 2 + gft ** 2)
     return -(X[:, 0] ** 2) * (0.5 * (grid.eval_table(v, gm) * gfr) @ _W96)
+
+
+# ------------------------------------------------------------------ D3: exact band integration over s = |g_N|
+_GLX, _GLW = np.polynomial.legendre.leggauss(8)
+
+
+def band_accumulate(grid, g, yNe, sign, poly, outer):
+    """sum_i outer_i * int_{-1}^{1} (nu(s) - 1) poly_i(M) dM as a vector over nodes, with s^2 = g_i^2 + yNe^2 + sign 2 yNe g_i M.
+    Each hat is integrated exactly over its segment in ln s intersected with the band [|g - yNe|, g + yNe].
+    poly(M, mask) returns the polynomial values for the points in mask (M has the masked shape x 8)."""
+    g = np.asarray(g, float).ravel(); outer = np.asarray(outer, float).ravel()
+    L0, D, n = grid.ln[0], grid.d, grid.n
+    tlo = np.log(np.maximum(np.abs(g - yNe), 1e-300)); thi = np.log(g + yNe)
+    jlo = np.floor((tlo - L0) / D).astype(np.int64); jhi = np.floor((thi - L0) / D).astype(np.int64)
+    jlo = np.clip(jlo, -1, n); jhi = np.clip(jhi, -1, n)
+    out = np.zeros(n)
+    beta = 2.0 * yNe * g; alpha = g * g + yNe * yNe
+    for o in range(int((jhi - jlo).max()) + 1):
+        j = jlo + o
+        m = (j <= jhi) & (j <= n - 1)
+        if not m.any():
+            continue
+        jj = j[m]
+        a_seg = np.where(jj == -1, L0 - 60.0, L0 + jj * D); b_seg = L0 + (jj + 1) * D
+        a = np.maximum(a_seg, tlo[m]); b = np.minimum(b_seg, thi[m])
+        ok = b > a
+        if not ok.any():
+            continue
+        idx = np.nonzero(m)[0][ok]; jj = jj[ok]; a = a[ok]; b = b[ok]
+        t = 0.5 * (a + b)[:, None] + 0.5 * (b - a)[:, None] * _GLX[None, :]
+        w = 0.5 * (b - a)[:, None] * _GLW[None, :]
+        s2 = np.exp(2 * t)
+        M = sign * (s2 - alpha[idx][:, None]) / beta[idx][:, None]
+        jac = 2 * s2 / beta[idx][:, None]                      # |dM/dt| = 2 s^2 / (2 yNe g)
+        base = poly(np.clip(M, -1, 1), idx) * jac * w * outer[idx][:, None]
+        Lj = L0 + jj[:, None] * D
+        tail = jj == -1; top = jj == n - 1; mid = ~(tail | top)
+        if tail.any():
+            out[0] += np.sum(base[tail] * np.exp(-0.5 * (t[tail] - L0)))
+        if top.any():
+            out[n - 1] += np.sum(base[top] * (1 - (t[top] - Lj[top]) / D))
+        if mid.any():
+            f = (t[mid] - Lj[mid]) / D
+            out += np.bincount(jj[mid], weights=np.sum(base[mid] * (1 - f), 1), minlength=n)
+            out += np.bincount(jj[mid] + 1, weights=np.sum(base[mid] * f, 1), minlength=n)
+    return out
+
+
+class SunGrid:
+    """the engine's outer grid (nr 20000 in ln r on [1e-7, 1e5], trapezoid)"""
+
+    def __init__(s, nr=20000, rmin=1e-7, rmax=1e5):
+        u = np.linspace(math.log(rmin), math.log(rmax), nr); r = np.exp(u)
+        tw = np.full(nr, u[1] - u[0]); tw[0] *= 0.5; tw[-1] *= 0.5
+        s.g = 1.0 / r ** 2; s.ow = tw / r
+
+
+def resp_q_band(grid, yNe, SG):
+    """KT7 q = 1.5 int du / r int dM (nu - 1) [yNe (3M - 5M^3) + g (1 - 3M^2)], M from y^2 = yNe^2 + g^2 + 2 yNe g M."""
+    g = SG.g
+    poly = lambda M, idx: yNe * (3 * M - 5 * M ** 3) + g[idx][:, None] * (1 - 3 * M * M)
+    return 1.5 * band_accumulate(grid, g, yNe, +1.0, poly, SG.ow)
+
+
+def resp_mono_band(grid, yNe, x):
+    """CW1 l = 0: 0.5 int dM (nu - 1) (-g + yNe M), |g_N|^2 = g^2 + yNe^2 - 2 g yNe M, g = x^-2."""
+    g = np.atleast_1d(np.asarray(x, float)) ** -2.0
+    poly = lambda M, idx: -g[idx][:, None] + yNe * M
+    return band_accumulate(grid, g, yNe, -1.0, poly, 0.5 * np.ones_like(g))
+
+
+def resp_ratio_band(grid, yNe, x):
+    """mean over x of (gamma_avg - 1) = - x^2 x monopole(x)."""
+    x = np.asarray(x, float); g = x ** -2.0
+    poly = lambda M, idx: -g[idx][:, None] + yNe * M
+    return band_accumulate(grid, g, yNe, -1.0, poly, -0.5 * x ** 2) / x.size
+
+
+def _K_sun(s, yNe, glo=1e-10, ghi=1e14, npan=60):
+    """K(s) with q = int ds K(s) (nu(s) - 1): K = (0.75 s / yNe) int g^-1/2 P(M) d ln g over the band of g that reaches s,
+    P = yNe (3M - 5M^3) + g (1 - 3M^2), M = (s^2 - yNe^2 - g^2) / (2 yNe g); g in [1e-10, 1e14] as the engine's r range."""
+    s = np.atleast_1d(np.asarray(s, float))
+    a = np.log(np.maximum(np.maximum(np.abs(s - yNe), glo), 1e-300)); b = np.log(np.minimum(s + yNe, ghi))
+    out = np.zeros_like(s)
+    ok = b > a
+    if not ok.any():
+        return out
+    a, b, ss = a[ok], b[ok], s[ok]
+    e = np.linspace(0, 1, npan + 1)
+    tot = np.zeros_like(ss)
+    for p in range(npan):
+        lo = a + (b - a) * e[p]; hi = a + (b - a) * e[p + 1]
+        t = 0.5 * (lo + hi)[:, None] + 0.5 * (hi - lo)[:, None] * _GLX[None, :]
+        w = 0.5 * (hi - lo)[:, None] * _GLW[None, :]
+        g = np.exp(t)
+        M = np.clip((ss[:, None] ** 2 - yNe * yNe - g * g) / (2 * yNe * g), -1, 1)
+        P = yNe * (3 * M - 5 * M ** 3) + g * (1 - 3 * M * M)
+        tot += np.sum(w * g ** -0.5 * P, 1)
+    out[ok] = 0.75 * ss / yNe * tot
+    return out
+
+
+def resp_q_swap(grid, yNe):
+    """the KT7 q per hat with the order of integration swapped (outer s = |g_N|, inner g), DEPARTURES D3."""
+    L0, D, n = grid.ln[0], grid.d, grid.n
+    out = np.zeros(n)
+    # interior segments; the segment holding s = yNe (K ~ |s - yNe|^-1/2) is split there and integrated in tau,
+    # t = ln yNe +- tau^2, with 4 panels x 8 nodes on each side
+    ly = math.log(yNe)
+    for jseg in range(n - 1):
+        a = L0 + jseg * D; b = a + D
+        if a < ly < b:
+            pieces = []
+            for lo, hi, sg in ((ly, a, -1.0), (ly, b, 1.0)):
+                T = math.sqrt(abs(hi - lo)); e = np.linspace(0, T, 5)
+                for p in range(4):
+                    tau = 0.5 * (e[p] + e[p + 1]) + 0.5 * (e[p + 1] - e[p]) * _GLX
+                    ww = 0.5 * (e[p + 1] - e[p]) * _GLW * 2 * tau
+                    pieces.append((ly + sg * tau ** 2, ww))
+            t = np.concatenate([q[0] for q in pieces]); w = np.concatenate([q[1] for q in pieces])
+        else:
+            t = 0.5 * (a + b) + 0.5 * D * _GLX; w = 0.5 * D * _GLW
+        s = np.exp(t); Kv = K_sun(s, yNe) * s * w
+        f = (t - a) / D
+        out[jseg] += np.sum(Kv * (1 - f)); out[jseg + 1] += np.sum(Kv * f)
+    # top tail
+    t = L0 + (n - 1) * D + 0.5 * D * (1 + _GLX); s = np.exp(t)
+    out[-1] += np.sum(K_sun(s, yNe) * s * 0.5 * D * _GLW * (1 - (t - (L0 + (n - 1) * D)) / D))
+    # bottom tail, 40 e-folds below y_0 in 20 panels
+    for p in range(20):
+        lo, hi = L0 - 40 + 2 * p, L0 - 38 + 2 * p
+        t = 0.5 * (lo + hi) + 0.5 * (hi - lo) * _GLX; s = np.exp(t)
+        out[0] += np.sum(K_sun(s, yNe) * s * 0.5 * (hi - lo) * _GLW * np.exp(-0.5 * (t - L0)))
+    return out
+
+
+_GM32, _GW32 = np.polynomial.legendre.leggauss(32)
+
+
+def _K_sun_M(s, yNe):
+    """K(s) for s > 2 yNe with M as the inner variable: g = -yNe M + R, R = sqrt(s^2 - yNe^2 (1 - M^2)),
+    |dg / dM| = yNe g / R, K = 0.75 s int_{-1}^{1} g^-1/2 P / R dM (no cancellation in M; GL in M is exact for the
+    polynomial part)."""
+    s = np.atleast_1d(np.asarray(s, float))[:, None]; M = _GM32[None, :]
+    R = np.sqrt(s * s - yNe * yNe * (1 - M * M)); g = -yNe * M + R
+    P = yNe * (3 * M - 5 * M ** 3) + g * (1 - 3 * M * M)
+    return 0.75 * s[:, 0] * np.sum(_GW32[None, :] * g ** -0.5 * P / R, 1)
+
+
+S_CONT = 1e5
+
+
+def K_sun(s, yNe):
+    """above s = 1e5 the inner integral loses precision in floating point; K is continued as K(1e5) (s / 1e5)^-3/2, its
+    asymptotic power (checked between 1e3 and 1e5)."""
+    s = np.atleast_1d(np.asarray(s, float)); out = np.empty_like(s)
+    big = s > 2 * yNe
+    out[big] = _K_sun_M(np.minimum(s[big], S_CONT), yNe) * (np.maximum(s[big], S_CONT) / S_CONT) ** -1.5
+    if (~big).any():
+        out[~big] = _K_sun(s[~big], yNe)
+    return out

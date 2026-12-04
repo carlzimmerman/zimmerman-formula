@@ -22,6 +22,7 @@ import klp1_core as C  # noqa: E402
 
 CACHE = os.path.join(HERE, "cache"); os.makedirs(CACHE, exist_ok=True)
 OUT = []
+NV = []
 TLIST = [0.02, 0.05, 0.10, 0.15]
 CLASSES = ("B1", "B2")
 
@@ -35,7 +36,7 @@ class Resp:
     def __init__(s, foot, per_dex=16, shift=0.0):
         s.foot, s.G = foot, C.Grid(per_dex=per_dex, shift=shift)
         s.a0 = C.A0[foot]; s.eta = C.eta(foot)
-        s.path = os.path.join(CACHE, f"resp_{foot}_{per_dex}_{shift:g}.pkl")
+        s.path = os.path.join(CACHE, f"resp_d3_{foot}_{per_dex}_{shift:g}.pkl")
         s.d = pickle.load(open(s.path, "rb")) if os.path.exists(s.path) else {}
         s.SQ = None; s.px = None; s.dirty = 0
 
@@ -48,16 +49,14 @@ class Resp:
     def get(s, ye, need_proxy):
         key = round(float(ye), 12)
         e = s.d.get(key, {})
-        if "q" not in e:
-            if s.SQ is None:
-                s.SQ = C.SunQuad()
-            e["q"] = C.resp_q(s.G, ye, s.SQ)
+        if "q" not in e:                      # DEPARTURES D3: exact band integration
+            e["q"] = C.resp_q_swap(s.G, ye)
             xm = C.R_MARS / math.sqrt(C.GM_SUN / s.a0); xs = C.R_SAT / math.sqrt(C.GM_SUN / s.a0)
-            e["mars"] = C.resp_mono(s.G, ye, xm); e["sat"] = C.resp_mono(s.G, ye, xs)
+            e["mars"] = C.resp_mono_band(s.G, ye, xm); e["sat"] = C.resp_mono_band(s.G, ye, xs)
             s.dirty += 1
         if need_proxy and "p" not in e:
             x, deep, anc = s._pairs()
-            e["p"] = C.resp_force_ratio_mean(s.G, ye, x[deep]) - C.resp_force_ratio_mean(s.G, ye, x[anc])
+            e["p"] = C.resp_ratio_band(s.G, ye, x[deep]) - C.resp_ratio_band(s.G, ye, x[anc])
             s.dirty += 1
         s.d[key] = e
         if s.dirty >= 10:
@@ -136,13 +135,42 @@ def build(R, ye, cls, question, t=None, g1_mult=1.0, fix_rar=False):
                 qrow=qrow, prow=e.get("p"))
 
 
+HOPT = {"primal_feasibility_tolerance": 1e-10, "dual_feasibility_tolerance": 1e-10}
+
+
+def col_scale(L):
+    """sigma_j = 1 / max(1, |coefficient of node j in any dense row|) (DEPARTURES D2)."""
+    n = L["n"]; m = np.abs(L["A_ub"][:, :n]).max(axis=0)
+    sig = np.ones(L["nvar"]); sig[:n] = 1.0 / np.maximum(1.0, m)
+    return sig
+
+
+def verify(L, x):
+    """project onto exact monotonicity (running minimum) and re-evaluate every row and the objective (D2)."""
+    n = L["n"]; v = np.minimum.accumulate(np.maximum(x[:n], 0.0))
+    xx = x.copy(); xx[:n] = v
+    if L["sense"] == 1:                      # Question A: s = |Q2| / Park exactly
+        xx[n] = abs(float(L["qrow"] @ v))
+    viol_ub = float(np.max(L["A_ub"] @ xx - L["b_ub"])) if L["A_ub"].shape[0] else 0.0
+    viol_eq = float(np.max(np.abs(L["A_eq"] @ xx - L["b_eq"])))
+    viol_bd = float(max(np.max(L["lb"] - xx), np.max(xx - L["ub"])))
+    worst = max(viol_ub, viol_eq / max(1.0, abs(float(L["b_eq"][0]))), viol_bd)
+    obj = float(L["sense"] * (L["c"] @ xx))
+    return xx, obj, worst, worst <= 1e-6
+
+
 def solve(L):
-    r = linprog(L["c"], A_ub=L["A_ub"], b_ub=L["b_ub"], A_eq=L["A_eq"], b_eq=L["b_eq"], bounds=list(zip(L["lb"], L["ub"])),
-                method="highs")
+    sig = col_scale(L)
+    r = linprog(L["c"] * sig, A_ub=L["A_ub"] * sig[None, :], b_ub=L["b_ub"], A_eq=L["A_eq"] * sig[None, :], b_eq=L["b_eq"],
+                bounds=list(zip(L["lb"] / sig, L["ub"] / sig)), method="highs", options=HOPT)
     out = dict(status=int(r.status), message=r.message)
     if r.status == 0:
-        out.update(fun=float(r.fun), x=r.x, obj=float(L["sense"] * r.fun),
-                   duals=dict(ineq=r.ineqlin.marginals, eq=r.eqlin.marginals, lo=r.lower.marginals, up=r.upper.marginals))
+        x = r.x * sig
+        xx, obj, worst, ok = verify(L, x)
+        out.update(fun=float(r.fun), x=xx, x_raw=x, obj=obj, obj_raw=float(L["sense"] * r.fun), worst=worst, verified=ok,
+                   duals=dict(ineq=r.ineqlin.marginals, eq=r.eqlin.marginals))
+        if not ok:
+            out["status"] = 99          # NOT VERIFIED: treated as no feasible kernel at this y_e, counted separately
     return out
 
 
@@ -167,6 +195,8 @@ def scan(R, cls, question, t=None, npts=None, g1_mult=1.0, fix_rar=False, refine
         if L is None:
             rec.append((ye, None)); return
         s = solve(L)
+        if s["status"] == 99:
+            NV.append((R.foot, cls, question, t, ye, s["worst"]))
         rec.append((ye, s["obj"] if s["status"] == 0 else None))
         if s["status"] == 0:
             feas += 1
@@ -261,6 +291,10 @@ def main():
                                                  Q2_overPark=float(best[0]["qrow"] @ best[1]["x"][:R.G.n]), x=best[1]["x"].tolist(),
                                                  ye_on_edge=bool(abs(math.log(best[0]['ye'] / (R.eta * 1e-3))) < 1e-9 or abs(math.log(best[0]['ye'] / R.eta)) < 1e-9))
                 res["K3"][f"B_{foot}_{cls}"] = k3
+                prof = sorted((ye, o) for ye, o in rec)
+                res["B"][f"{foot}_{cls}"]["profile"] = prof
+                for ye, o in prof[::6]:
+                    P(f"      profile: y_e {ye:.5f} (nu(y_e) {R.eta / ye:.3f}) max P {o if o is None else round(o, 5)}")
                 SAVE[f"B_{foot}_{cls}"] = (best[0], best[1])
                 P(f"  B {cls}: max P = {p:.5f} -> gamma_v (map) {g:.4f} at y_e {best[0]['ye']:.4f} ({feas} feasible y_e), Q2 {res['B'][f'{foot}_{cls}']['Q2_overPark']:+.3f} x Park; doubled {pdd:.5f} (K3 {k3:.4f}) -> {w}")
             # ---- Question C
@@ -278,6 +312,8 @@ def main():
                     res["C"][f"{foot}_{cls}_{t}"] = dict(maxP=p, gamma_mapped=g, ye=best[0]["ye"], feasible_ye=feas, doubled=pdd, K3_rel=k3,
                                                          word=w, x=best[1]["x"].tolist())
                     res["K3"][f"C_{foot}_{cls}_{t}"] = k3
+                    if t == 0.05:
+                        SAVE[f"C_{foot}_{cls}"] = (best[0], best[1])
                     P(f"  C {cls} t {t:.2f}: max P = {p:.5f} -> gamma_v (map) {g:.4f} at y_e {best[0]['ye']:.4f}; doubled {pdd} (K3 {k3}) -> {w}")
             # ---- twins (a), (b) on Question B
             ta, _, _ = scan(R, cls, "B", fix_rar=True)
@@ -288,12 +324,14 @@ def main():
             P(f"  twins {cls}: (a) nu_RAR fixed -> {'INFEASIBLE (as required)' if ta is None else 'FEASIBLE (TWIN FAILS)'}; "
               f"(b) G1 line x 100 -> max P {tb[1]['obj'] if tb else None} ({'rises' if res['twins'][f'{foot}_{cls}']['b_rises'] else 'DOES NOT RISE'})")
         R.save(); R2.save()
+    res["not_verified"] = [list(map(lambda z: z if not isinstance(z, float) else float(z), r)) for r in NV]
+    P(f"\nprogrammes NOT VERIFIED after projection (D2): {len(NV)}" + (f"; worst {max(r[-1] for r in NV):.3g}" if NV else ""))
     # ---- K3 summary
     vals = [v for v in res["K3"].values() if v is not None]
     res["K3_pass"] = bool(all(v < 0.02 for v in vals))
     P(f"\nK3 {'PASS' if res['K3_pass'] else 'FAIL'}: max change {max(vals):.4f} over {len(vals)} optima")
     # ---- save headline programmes for the certificates and audit
-    pickle.dump({k: (L, dict(x=s["x"], obj=s["obj"], fun=s["fun"], duals=s["duals"])) for k, (L, s) in SAVE.items()},
+    pickle.dump({k: (L, dict(x=s["x"], obj=s["obj"], fun=s["fun"], duals=s["duals"], worst=s["worst"])) for k, (L, s) in SAVE.items()},
                 open(os.path.join(HERE, "cache", "headline_lps.pkl"), "wb"))
     P(f"wall {time.time() - t0:.0f} s")
     json.dump(res, open(os.path.join(HERE, "klp1_lp.json"), "w"), indent=1, default=float)
