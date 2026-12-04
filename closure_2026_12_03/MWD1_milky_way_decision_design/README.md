@@ -9,6 +9,14 @@ favour the framework. Self-built only.
 odds on the existing curve run from level (profile likelihood 0.79 : 1 canonical, 1.12 : 1 alt) to about 2-3.4 : 1 for
 form B (Bayes factor over the baryon band), "not worth more than a bare mention".**
 
+**2026-12-04, design B run (`RESULT.md`): canonical NO VERDICT (DISTANCE SCALE); as computed: LEVEL (Delta -0.43),
+FRAGILE (the DR4 GSP-Phot distance bracket reads PREDICTED HALO PREFERRED, -11.24). Alt NO VERDICT (DISTANCE SCALE); as
+computed: LEVEL (Delta +1.62), not FRAGILE. Self-built only. G1 as frozen: FAIL; G1' (A2): FAIL; G2 as frozen: FAIL;
+G2' (A1): PASS. Zhang's distances run 4-23 % longer than DR4's parallaxes imply at R 13-22 kpc.**
+- `FROZEN_CRITERIA.md`, `AMENDMENT_A1.md` (G2), `AMENDMENT_A2.md` (G1), `DEPARTURES.md` (C1-C9, D1-D7), `RESULT.md`;
+  `run/` holds the run code (`mwd1_run.py`), every step's `.out` / `.json`, the measurement files and the
+  information scripts (`mwd1_g1_info.py`, `mwd1_g1a_info.py`, `mwd1_t3_info.py`, `mwd1_vc_r0_info.py`).
+
 - `MAP.md`: the chain, LFL1's exact rule, the two predictions with every fitted parameter, the point-by-point error
   budget, the post hoc odds and the scorer's ceiling on today's curve.
 - `PREREG_DRAFT.md`: designs, power tables, the one design with new stars (B), its mock test, twins and draft GO
