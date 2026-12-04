@@ -354,3 +354,16 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
    stopped; the test then used a 7 s back-off. The real back-off is about 70 minutes.
 4. **Restart** with the same command and limits from the manifest, after this commit: the fetch, a new driver and the
    watchdog. The phase A report lists every star of batch 176 recorded as without epoch data.
+5. **Second word** (relayed verbatim by the coordinating session): "Split it", on the option "split into single-star
+   requests with the same limits, keep every star that delivers, and skip and list by id any that still fails"
+   (`OWNER_DECISION_2026-12-04_DR4EA1_SPLIT_BATCH_176_COORDINATING_CHAT.md`, a21cea5c20 on origin). Same outcome per star as
+   the running code; the limits are DataLink's (2 connections).
+6. **Outcome (2026-12-04): all 25 stars of batch 176 delivered; no star recorded as without epoch data.** Restarted 20:55
+   UTC; four groups of 5 delivered from 20:56 to 21:00 UTC (each on its first or second try). The fifth group (from
+   source_id 1884564789731271680) was then reset for 4,200 s from 21:00 to 22:11 UTC while batch A1 181 on the other
+   connection was reset for the same 70 minutes and nothing was delivered, so the guard stopped the fetch (22:11 UTC) as a
+   service-wide refusal instead of breaking the group into single stars. The watchdog restarted it after its cool-down
+   (22:45 UTC, its restart 1 of this run), and the fifth group was delivered on its first try (22:45:38 UTC). The pattern
+   (14 resets of the whole batch, then 4 of 5 groups through in minutes, then a 70-minute refusal of everything) points
+   to the service rather than one star in the batch. Raw files `A1_00176_n5_<first source_id>.ecsv.gz`, five records with
+   `split: 5` in the manifest.
