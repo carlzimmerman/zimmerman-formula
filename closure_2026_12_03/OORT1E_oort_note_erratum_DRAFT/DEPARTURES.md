@@ -48,3 +48,50 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. 
   OORT3D's transfer maxima below the measured values, and B_T equal on both footings. Item 8's "about +0.04" is certified as
   stated; the erratum prints the two values to four decimals (+0.0057, +0.0385).
 - **K3 (build).** A15 also checks the page count (3 to 4), which the criteria state in section 1.
+
+## D12. Revision after the independent review (committed alone, before the rebuild)
+
+Review: `REVIEW_INDEPENDENT.md` (3 MUST FIX, 15 SHOULD FIX, 9 OPTIONAL; not edited). Checked reference list:
+`closure_2026_12_04/OORT1EC_citation_lookup/CITATIONS.md` (PROVISIONAL web look-ups). Decisions M1, M2, M3, S10, S11, S7 and
+S4 were taken by the coordinating session. These statements of `FROZEN_CRITERIA.md` change, and why:
+
+- **Section 1, author block.** Version-2 mode carries version 1's creators block unchanged, exactly as
+  `OORT_CLOUD_EFE_INSTRUMENT.zenodo.json` holds it (a new version must not silently alter the record's creator metadata;
+  S10). Standalone mode and the PDF's author line keep KIL1's block. Licence unchanged (cc-by-4.0 in both).
+- **Section 1, length.** At most 5 pages (was 3 to 4), to carry the definitions, the prior-work paragraph and the
+  energy-channel sentence the review asks for.
+- **Section 2, content.** (a) "What stands" no longer keeps version 1's section 3 margin: the slack product is unchanged
+  arithmetic, but "6.7 orders" and "the ~0.17 signal" were priced against the figure withdrawn in item 1 and are withdrawn
+  with it; the qualitative verdict was not re-examined (M1). (b) The geography bullet is restricted to the canonical
+  footing; version 1's alt-footing zone figures were canonical values carried over (M2). (c) The prior-art flag is
+  replaced by a "Prior work" paragraph built only from CITATIONS.md entries READ ON THE PAGE (PARTLY READ entries: only the
+  fields marked seen, labelled "partly checked"), limited to what that file records from each abstract (S7). (d) New
+  statements: the lanes did not test the predicted shift of original 1/a against the catalogues' values, with the 2024
+  paper's reported result beside it, ungraded (S4); OORT4's frozen framing of reading (b) before its post-result reading
+  (S5); sample definitions and the complete list of unmodelled effects (S6); the status of the correlated pair under form B
+  (S8); plain-word definitions of every record term (S15). (e) The withdrawn items are numbered W1-W3 (S9).
+- **Section 2, references.** No longer only FETCH_LOG.md: the catalogue papers and the database's web citation come from
+  CITATIONS.md (READ ON THE PAGE, or PARTLY READ with seen fields only); FETCH_LOG.md still gives the versions and hosts
+  fetched.
+- **Section 3, pin.** Sources are read at **origin/main f7df5862b4** (was the local commit 90e9f2b914, which is not on the
+  public branch; M3). The build verifies that every source blob at f7df5862b4 equals the blob read at 90e9f2b914. Every
+  commit the erratum, archive or metadata names is on origin/main; the local-hash column is dropped.
+- **Section 3, numbers.** (a) Unselected-sky V: the values of `oort1_forecast.json` with their effective template sizes;
+  the criteria table's +0.103 / +0.100 are named as what it printed (S11; replaces D10's choice). (b) Footing labels on every
+  figure the lanes give for one footing only (S1). (c) **Computed for this erratum from the lane's routine, not lane
+  numbers:** x_ext, y_extN, the equality radius r_eq and r_eq / r_M per footing; the tangential-force fraction at 45 deg
+  per footing; the shift of original 1/a per footing; by `OORT1E_lane_routine_values.py`, which imports OORT1's
+  `oort1_common.py` read-only (its blob checked equal to origin/main's) and reproduces each canonical lane figure before
+  printing an alt one (M2; S1, S4 by the same route). (d) Every fact carries a footing tag (canonical / alt / both / none).
+- **Section 4, audit.** A3 against the origin pin; A7 ties `compile.txt` to the sha256 of the Lean file it compiled; A9's
+  home-path check covers any platform and the username; A10 checks the creators per mode; A11 applies footing rules to
+  text facts through the footing tags; A14 checks references against CITATIONS.md. Twins gain: a `compile.txt` for another
+  Lean file; a canonical-only figure printed without its footing label.
+- **Section 5, Lean.** The A2 rounding statement is dropped (the erratum prints the values; O6). Added: the alt geography
+  arithmetic (r_eq / r_M), the loss-cone ratio of S2, form B's quadrupole ratio on both footings, the overlap bound of O3.
+- **Section 6, gate.** Every commit that touched the decision file must touch only that file; its adding commit must
+  descend from the kit's last commit (not only a later file-name date); `--resume` needs an id and the deposition must be
+  shown to belong to this record (v2: unpublished draft of concept 21966645; standalone: unpublished, holding no files but
+  the two) before any upload. The refusal test covers each.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
