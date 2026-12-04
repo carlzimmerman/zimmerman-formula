@@ -70,6 +70,8 @@ def facts(root):
         F[f"fbr1.aud.{ft}.g05"], F[f"fbr1.aud.{ft}.g05_sig"] = _vs(parts[3])
         F[f"fbr1.aud.{ft}.g13"], F[f"fbr1.aud.{ft}.g13_sig"] = _vs(parts[4])
         F[f"fbr1.aud.{ft}.chi2"] = float(cells[2])
+    cells = _row(t, "canonical | FAVOURABLE", after="## G11a in numbers")
+    F["fbr1.fav.c.g13"], F["fbr1.fav.c.g13_sig"] = _vs(cells[6])
     cells = _row(t, "canonical | UNCORRECTED", after="## G11a in numbers")
     F["fbr1.unc.c.g05"], F["fbr1.unc.c.g05_sig"] = _vs(cells[5])
     cells = _row(t, "KRR1, truncated halo", after="## G11a in numbers")
@@ -89,6 +91,11 @@ def facts(root):
         F[f"iso1.{ft}.chi2"] = float(m.group(1)); F[f"iso1.{ft}.p"] = m.group(2)
         cells = _row(t, "FAVOURABLE | after", after=marker)
         F[f"iso1.fav.{ft}.chi2"] = float(re.match(NUM, cells[7]).group(0))
+    for ft, marker in (("c", "**Canonical**"), ("a", "**Alt**")):
+        cells = _row(t, "FAVOURABLE | after", after=marker)
+        F[f"iso1.fav.{ft}.p"] = _one(cells[7], r"\(p ([0-9.]+e-\d+)\)")
+    F["iso1.n_iso"] = float(_one(t, r"W10 isolates ([0-9,]+) lenses").replace(",", ""))
+    F["iso1.n_b21"] = float(_one(t, r"The isolated sample holds ([0-9,]+) galaxies").replace(",", ""))
     F["iso1.window_shift_max"] = float(_one(t, r"the window moves the shortfall by at most (" + NUM + r") dex"))
 
     # ---------------- OSK1: one multiplier m on the cold dark energy outside R_3 (POST HOC)
@@ -147,6 +154,10 @@ def facts(root):
         for i, cell in enumerate(("f034h672", "f034h686", "f0615h672", "f0615h686")):
             F[f"rtg13.shiftgen.{ft}.{cell}"] = sg[i]; F[f"rtg13.shiftstr.{ft}.{cell}"] = ss[i]; F[f"rtg13.widengen.{ft}.{cell}"] = wg[i]
         F[f"rtg13.word.{ft}"] = cells[6]
+    F["rtg13.widengen.c.f0615h686_exact"] = float(_one(t, rf"h 0\.686 sits at \+2\.00 \(canonical, ({NUM})\)"))
+    m = re.search(rf"stays over the line by ({NUM}) to ({NUM}) in Z", t)
+    F["rtg13.widen_margin_lo"], F["rtg13.widen_margin_hi"] = float(m.group(1)), float(m.group(2))
+    F["rtg13.ota1_alt_agree"] = float(_one(t, rf"Canonical and alt agree in Z to ({NUM})"))
     m = re.search(rf"({NUM}) / ({NUM}) times the stated sizes in the\s+headline cell, ({NUM}) to ({NUM}) / ({NUM}) to ({NUM}) in the easiest cell", t)
     F["rtg13.scale.shift.head"], F["rtg13.scale.widen.head"] = float(m.group(1)), float(m.group(2))
     F["rtg13.scale.shift.easy_lo"], F["rtg13.scale.shift.easy_hi"] = float(m.group(3)), float(m.group(4))
@@ -160,6 +171,13 @@ def facts(root):
             out = subprocess.run(["git", "-C", root, "log", "origin/main", "--diff-filter=A", "--format=%h", "--", f"{d}/{fn}"],
                                  capture_output=True, text=True).stdout.split()
             F[f"lane.{lid}.{kind}"] = out[-1][:10] if out else "none"
+        out = subprocess.run(["git", "-C", root, "log", "HEAD", "--diff-filter=A", "--format=%h", "--", f"{d}/FROZEN_CRITERIA.md"],
+                             capture_output=True, text=True).stdout.split()
+        F[f"lane.{lid}.crit_local"] = out[-1][:10] if out else "none"
+    for key, rel in (("lane.FBR1.a2", C3 + "FBR1_form_b_rows_at_p9/AMENDMENT_A2_G11A_AUDIT.md"), ("lane.ISO1.a1", C3 + "ISO1_g11a_isolation_selection/AMENDMENT_A1_WINDOW.md")):
+        for ref, suf in (("origin/main", ""), ("HEAD", "_local")):
+            out = subprocess.run(["git", "-C", root, "log", ref, "--diff-filter=A", "--format=%h", "--", rel], capture_output=True, text=True).stdout.split()
+            F[key + suf] = out[-1][:10] if out else "none"
 
     # ---------------- P9 (context)
     t = R(P9)

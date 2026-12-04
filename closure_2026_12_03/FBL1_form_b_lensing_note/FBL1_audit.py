@@ -84,6 +84,7 @@ def audit(A):
             ("(6-8 sigma)", 6 <= min(sig) and max(sig) <= 8), (f"Z = {g('rtg13.z0.c'):.2f}", True),
             (f"Z {min(zg):.2f}-{max(zg):.2f}", True),
             ("18-31 %", round(min(bud)) == 18 and round(max(bud)) == 31), ("196-199", round(min(chis)) == 196 and round(max(chis)) == 199),
+            (f"only {g('rtg13.widen_margin_lo'):.2f}-{g('rtg13.widen_margin_hi'):.2f} in Z", True),
             (f"mu_K = 1e{int(g('p9.muK_exp'))} per Mpc", True)]
     badf = [s for s, ok in figs if s not in d or not ok]
     chk("A9 metadata: PAPER72 v1.8 and CLS1 related; new standalone record; banner; every summary figure consistent with the facts",

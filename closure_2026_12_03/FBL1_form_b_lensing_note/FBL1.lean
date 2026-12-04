@@ -105,6 +105,18 @@ theorem rtg13_strict_above_generous_a :
 theorem rtg13_widened_h672_above_line_a :
     (/- fact rule.z_line -/ (2.0 : ℝ)) < (/- fact rtg13.widengen.a.f034h672 -/ (2.18 : ℝ)) ∧ (/- fact rule.z_line -/ (2.0 : ℝ)) < (/- fact rtg13.widengen.a.f0615h672 -/ (2.03 : ℝ)) ∧ (/- fact rtg13.widengen.a.f0615h686 -/ (1.96 : ℝ)) ≤ (/- fact rule.z_line -/ (2.0 : ℝ)) := by norm_num [abs_lt, abs_le]
 
+theorem rtg13_widened_easy_h686_just_below_line :
+    (/- fact rtg13.widengen.c.f0615h686_exact -/ (1.996 : ℝ)) < (/- fact rule.z_line -/ (2.0 : ℝ)) ∧ (/- fact rtg13.widengen.a.f0615h686 -/ (1.96 : ℝ)) < (/- fact rule.z_line -/ (2.0 : ℝ)) := by norm_num [abs_lt, abs_le]
+
+theorem rtg13_widened_h672_margin_c :
+    (/- fact rtg13.widen_margin_lo -/ (0.03 : ℝ)) ≤ (/- fact rtg13.widengen.c.f0615h672 -/ (2.06 : ℝ)) - (/- fact rule.z_line -/ (2.0 : ℝ)) ∧ (/- fact rtg13.widengen.c.f0615h672 -/ (2.06 : ℝ)) - (/- fact rule.z_line -/ (2.0 : ℝ)) ≤ (/- fact rtg13.widen_margin_hi -/ (0.06 : ℝ)) := by norm_num [abs_lt, abs_le]
+
+theorem rtg13_widened_h672_margin_a :
+    (/- fact rtg13.widen_margin_lo -/ (0.03 : ℝ)) ≤ (/- fact rtg13.widengen.a.f0615h672 -/ (2.03 : ℝ)) - (/- fact rule.z_line -/ (2.0 : ℝ)) ∧ (/- fact rtg13.widengen.a.f0615h672 -/ (2.03 : ℝ)) - (/- fact rule.z_line -/ (2.0 : ℝ)) ≤ (/- fact rtg13.widen_margin_hi -/ (0.06 : ℝ)) := by norm_num [abs_lt, abs_le]
+
+theorem fbr1_favourable_outer_group_short :
+    (/- fact rule.zero -/ (0.0 : ℝ)) < (/- fact fbr1.fav.c.g13 -/ (0.14 : ℝ)) ∧ (/- fact rule.group_line -/ (2.0 : ℝ)) < (/- fact fbr1.fav.c.g13_sig -/ (3.7 : ℝ)) := by norm_num [abs_lt, abs_le]
+
 theorem rtg13_carriers_must_grow_to_reach_line :
     (/- fact rule.one -/ (1.0 : ℝ)) < (/- fact rtg13.scale.shift.easy_lo -/ (1.09 : ℝ)) ∧ (/- fact rtg13.scale.shift.easy_hi -/ (1.11 : ℝ)) < (/- fact rtg13.scale.shift.head -/ (1.4 : ℝ)) := by norm_num [abs_lt, abs_le]
 

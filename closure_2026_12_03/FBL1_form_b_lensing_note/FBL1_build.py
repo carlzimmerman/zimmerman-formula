@@ -66,6 +66,10 @@ for ft in ("c", "a"):
     TH.append((f"rtg13_generous_shift_every_cell_above_line_{ft}", " ∧ ".join(f"{L('rule.z_line')} < {L(f'rtg13.shiftgen.{ft}.{c}')}" for c in cells)))
     TH.append((f"rtg13_strict_above_generous_{ft}", " ∧ ".join(f"{L(f'rtg13.shiftgen.{ft}.{c}')} < {L(f'rtg13.shiftstr.{ft}.{c}')}" for c in cells)))
     TH.append((f"rtg13_widened_h672_above_line_{ft}", f"{L('rule.z_line')} < {L(f'rtg13.widengen.{ft}.f034h672')} ∧ {L('rule.z_line')} < {L(f'rtg13.widengen.{ft}.f0615h672')} ∧ {L(f'rtg13.widengen.{ft}.f0615h686')} ≤ {L('rule.z_line')}"))
+TH.append(("rtg13_widened_easy_h686_just_below_line", f"{L('rtg13.widengen.c.f0615h686_exact')} < {L('rule.z_line')} ∧ {L('rtg13.widengen.a.f0615h686')} < {L('rule.z_line')}"))
+for ft in ("c", "a"):
+    TH.append((f"rtg13_widened_h672_margin_{ft}", f"{L('rtg13.widen_margin_lo')} ≤ {L(f'rtg13.widengen.{ft}.f0615h672')} - {L('rule.z_line')} ∧ {L(f'rtg13.widengen.{ft}.f0615h672')} - {L('rule.z_line')} ≤ {L('rtg13.widen_margin_hi')}"))
+TH.append(("fbr1_favourable_outer_group_short", f"{L('rule.zero')} < {L('fbr1.fav.c.g13')} ∧ {L('rule.group_line')} < {L('fbr1.fav.c.g13_sig')}"))
 TH.append(("rtg13_carriers_must_grow_to_reach_line", f"{L('rule.one')} < {L('rtg13.scale.shift.easy_lo')} ∧ {L('rtg13.scale.shift.easy_hi')} < {L('rtg13.scale.shift.head')}"))
 TH.append(("rtg13_base_equals_osk1_base", f"|{L('rtg13.z0.c')} - {L('osk1.z.m1.f034.h672')}| < 0.005"))
 TH.append(("fbr1_krr1_truncated_further_short", f"{L('fbr1.pre.c.g05')} < {L('fbr1.krr.c.g05')} ∧ {L('fbr1.fav.c.g05')} < {L('fbr1.unc.c.g05')}"))

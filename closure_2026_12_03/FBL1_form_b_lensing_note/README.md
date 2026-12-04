@@ -10,7 +10,7 @@ failing. Lanes: FBR1, ISO1, OSK1, CRL1, RTG13 (all `closure_2026_12_03/`). It co
 read from those lanes' committed RESULT.md files by `FBL1_sources.py`. No registered word changes. A NEW record, related
 to PAPER72 v1.8 (10.5281/zenodo.24667539) and CLS1 (10.5281/zenodo.24764103); never a new version of them.
 
-Open before publication: the independent review (DEPARTURES.md D1).
+The independent review was run and all 16 of its findings applied (DEPARTURES.md D3).
 
 From the repository root, in order (build && verify && publish):
 
