@@ -176,7 +176,7 @@ def report():
             k4 = n_["frac_p05"] <= 0.10
             R["K"][f"{rk}_{tm}"] = dict(K1=bool(k1), K2=bool(k2), K3=bool(k3), K4=bool(k4),
                                         K1_N=n_["mean"] / n_["sbar"], K1_P=(p_["mean"] - 1) / p_["sbar"],
-                                        K2_N=n_["cover"], K2_P=p_["cover"], K3=n_["ratio"], K4=n_["frac_p05"])
+                                        K2_N=n_["cover"], K2_P=p_["cover"], K3_ratio=n_["ratio"], K4_frac=n_["frac_p05"])
             out(f"  {rk:2s} {tm:5s}: K1 {'PASS' if k1 else 'FAIL'} (Newton {n_['mean'] / n_['sbar']:+.3f}, planted "
                 f"{(p_['mean'] - 1) / p_['sbar']:+.3f} sigma-bar); K2 {'PASS' if k2 else 'FAIL'} ({n_['cover']:.3f} / "
                 f"{p_['cover']:.3f}); K3 {'PASS' if k3 else 'FAIL'} (SD/bound {n_['ratio']:.3f}); K4 {'PASS' if k4 else 'FAIL'} "
