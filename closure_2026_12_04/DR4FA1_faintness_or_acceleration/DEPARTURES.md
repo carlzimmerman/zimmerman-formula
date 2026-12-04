@@ -24,3 +24,17 @@ beside it. The second question's twin T-UV-N passed (10 of 10), so its frozen wo
    sqrt(10)).
 3. The amended reading on the data is printed as information only, beside the frozen NO WORD, and only where all amended
    twins pass. No registered or lane word changes.
+
+## D-FA1-02 (2026-12-04, written after fa1_run.py's one run, before the diagnostic below is run)
+
+**What happened.** G0 failed in U: F_s +0.05096 +- 0.01705 against DR4RS1's +0.05435 +- 0.01722 (difference 0.0034,
+tolerance 0.001); V passed (+0.08286 against +0.08364, difference 0.0008). Pool, cells, halves and the Newton stack are
+built as DR4RS1 builds them, but the bootstrap seeds differ (this lane's keys, not DR4RS1's), and the matched difference
+uses inverse-variance weights from the bootstrap sigmas, so the value moves with the seeds. The G0 tolerance (0.001) was
+set without allowing for that. **Frozen consequence, unchanged:** U reads NO WORD (G0 failed); U's amended reading
+(D-FA1-01) is NOT GIVEN.
+
+**Diagnostic (information only, `fa1_d2.py`):** recompute U's and V's F_s with DR4RS1's own module functions
+(`rs1_run.cell_ids`, `cell_rb`, `cell_boot`) and DR4RS1's bootstrap key ("U" / "V", "half_G_faint") on this lane's pool and
+labels. If it returns DR4RS1's numbers to 1e-5, the G0 miss is the seed of the bootstrap weights and nothing else. This
+changes no word.
