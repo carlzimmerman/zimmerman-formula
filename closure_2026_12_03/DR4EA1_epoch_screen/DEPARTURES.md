@@ -276,3 +276,5 @@ K0 is now the first 20 of the new order).
    and then delivered whole, so 131 is not yet shown to be a batch the service cannot serve. If the rule fires again on
    131 (about 70 minutes of resets), the lane stops again and reports. Splitting or skipping the batch, a faster or
    different route (the owner's archive login, ESA's SFTP delivery) or dropping stars would need the owner's word.
+   **Later the same morning:** batch A1 131 was delivered whole at 10:49:38 UTC (25 ids, 25 found, 2,355 rows, 4.36 MB,
+   126 s) after three more resets; nothing was split or skipped.
