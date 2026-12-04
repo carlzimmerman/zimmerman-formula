@@ -1,5 +1,7 @@
 # ARA7 engine — result (kernel-only draws first, at the coordinator's priority)
 
+**2026-12-04: the full grammar (3,712 draws) has been run. See `RESULT_FULL_RUN.md`: no survivor; 74 draws are reported under the post hoc reading (a').**
+
 - **Calibration: PASS** (8 / 8 cases of section 4 and 7 / 7 tool checks, both footings, same code; two fixes found by
   calibration were logged and re-run; both planted twins are caught).
 - **Draws evaluated: the 14 kernel-only draws** (screen none, content none, clock off; one-field AQUAL and QUMOND-type;

@@ -1,0 +1,84 @@
+{
+ "calibration": [
+  {
+   "case": "1 nu_RAR, one field, no screen -> G1 FAILS (6.13x / 6.89x Park within 2 %)",
+   "ok": true,
+   "detail": "6.133x / 6.894x Park -> FAILS"
+  },
+  {
+   "case": "2 mu_10, one field, no screen -> G1 PASSES and G2 FAILS (gamma_v about 1.00)",
+   "ok": true,
+   "detail": "G1 0.191x / 0.503x Park; gamma [0.9989, 0.9989] / [0.9967, 0.9967] -> G2 FAILS"
+  },
+  {
+   "case": "3 v3s Lstar 21.7 / 22.9 pc -> G1 PASSES; G2 reads Newtonian",
+   "ok": true,
+   "detail": "G1 PASSES (C6 Cassini floor 0.069 / 0.063 pc); gamma_v 1.0002 / 1.0005"
+  },
+  {
+   "case": "4 simple mu, fixed Lstar 0.09 pc -> G3 FAILS (Mars ratio within a factor 2 of ARA6's 1.27e4)",
+   "ok": true,
+   "detail": "hedgehog GM/L^2 1.72e-11 m/s^2 + tide: Mars 1.23e+04x, Saturn 2.46e+03x bound (Mars 1.23e+04x)"
+  },
+  {
+   "case": "5 nu_RAR unscreened -> G6 FAILS (9 of 9 cells)",
+   "ok": true,
+   "detail": "canonical: FAILS 9/9 cells excluded (quoted, G6 lane / D10); alt: FAILS 9/9 cells excluded (quoted, G6 lane / D10)"
+  },
+  {
+   "case": "6 nu_RAR (a): pooled chi2 within 10 % of ARA5's 37.5 / 74.5; (a') bare-law excess within 10 % of DR4BT1's 0.099 / 0.152 (can) and 0.123 / 0.187 (alt)",
+   "ok": true,
+   "detail": "chi2 37.5 / 74.5; (a') cleanest third +0.0991 / +0.1228, lowest-acc +0.1515 / +0.1868"
+  },
+  {
+   "case": "7 isotropic split field with nu_RAR -> gamma_v between 1.23 and 1.33",
+   "ok": true,
+   "detail": "[1.2514, 1.2739] / [1.3017, 1.3292]"
+  },
+  {
+   "case": "8 nu_RAR, clock-carried -> H0 FAILS",
+   "ok": true,
+   "detail": "FAILS: x q(x) peaks at x = 3.19, then falls (worst step -4.1e-04)"
+  }
+ ],
+ "checks": [
+  {
+   "label": "T1 FiltSolver(xi = 0) equals ARA5's CW1 solver",
+   "ok": true,
+   "detail": "max |d gr| 0.0e+00"
+  },
+  {
+   "label": "T2 KT7 integral, nu_RAR plain QUMOND canonical: |Q2| = ARA2/ARA3a's 2.4645e-26 within 3 %",
+   "ok": true,
+   "detail": "2.4645e-26"
+  },
+  {
+   "label": "T3 KT7 integral, simple nu, KT16's convention (eta = 2.32e-10 / a0): q = 0.348 within 1 % (KT16 README table)",
+   "ok": true,
+   "detail": "q 0.3476"
+  },
+  {
+   "label": "T4 second route (CW1 multipole l = 2 near the Sun) vs KT7 integral, nu_RAR canonical, within 5 %",
+   "ok": true,
+   "detail": "2.4645e-26 vs 2.4645e-26"
+  },
+  {
+   "label": "T5 isotropic split field (ARA3a solver, nu_RAR, ell 0.3 pc, n 1, M1) |Q2| = 4.4e-30 within 5 % (ARA3a RESULT)",
+   "ok": true,
+   "detail": "4.396e-30"
+  },
+  {
+   "label": "T6 e4's V1 inside this run (nu_RAR benchmark call): Arm A reproduces the band anchors within 0.01",
+   "ok": true,
+   "detail": "1.1614/1.1814, 1.1917/1.2267"
+  },
+  {
+   "label": "T7 simple mu (form B's law) meets the clock inertia condition (FAMILIES.md, family N line)",
+   "ok": true,
+   "detail": "(xq)' >= 0 on 1e-8..1e6"
+  }
+ ],
+ "pass_": true,
+ "twin": "",
+ "engine_sha256": "11708b73b02444d9136462b325a541c82f502fd7965e63655a1ac082b2d148c6"
+}
