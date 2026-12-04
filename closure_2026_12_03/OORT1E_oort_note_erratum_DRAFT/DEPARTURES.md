@@ -122,3 +122,37 @@ the lane sources stay pinned at f7df5862b4. What changes, and why:
 - **Length.** Still at most 5 pages.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D14. The publish script's "latest version" guard corrected after the first filing attempt (committed alone, before the rebuild)
+
+What happened on 2026-12-04. With the owner's dated decision for version 2 committed and every gate passing in `--check`,
+`OORT1E_publish.py --publish` stopped at its own guard with the message that version 1 is not the latest version of the
+concept. It stopped before the new-version call: nothing was created, changed or uploaded on Zenodo. The public record,
+read without credentials the same hour, lists one version only for concept 10.5281/zenodo.21966645, and that version is
+version 1 (record 21966646, the four August files).
+
+The fault. Zenodo's `links.latest` on a deposition is a pointer address of the form `.../records/<id>/versions/latest`.
+The guard compared the end of that address with the deposition number, so it could never be satisfied, whatever the state
+of the record. The refusal test had no case for it, because the test never reaches the server.
+
+The correction, and nothing else:
+
+- `OORT1E_publish.py`: the guard now resolves the pointer (one GET with the same helper) and compares the record it
+  returns with version 1: status 200, record id 21966646, and concept 21966645 by `conceptrecid` or `conceptdoi`. The
+  comparison is a pure function, `latest_is_version_1(status, record)`. If the pointer resolves to anything else the
+  script stops with the same message as before, now naming what it resolved to. The guard still runs before the
+  new-version call; no other line of the publish path changes.
+- `OORT1E_publish_refusal_test.py`: a new part exercises `latest_is_version_1` offline on fixture records (version 1
+  itself; a later version of the same concept; a record of another concept; a non-200 answer; an empty answer), with the
+  same counters showing no network call and no token or helper open.
+- The archive and its manifest are rebuilt, because the two files above are kit files inside the archive. The build's md5
+  lines for the archive change with it.
+
+What does not change: the erratum's text and every number in it, the facts file, the Lean certificate, the metadata, the
+version-2 plan (the four version 1 files inherited, two files added, none removed), the lane pin and the reference pins.
+
+The first decision file for version 2 was committed before this revision, so by the script's own history rule it no longer
+opens the gate. The owner's word on this correction is recorded in a new dated decision file committed by itself after the
+revised kit; this file is cited there by path and commit.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
