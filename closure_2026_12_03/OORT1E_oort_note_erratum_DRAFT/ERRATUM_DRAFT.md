@@ -102,8 +102,15 @@ the tide's pattern.
 Two readings of the control stand at equal strength. Either discovery selection raises V for the whole catalogue, or old
 comets keep a tidal pattern of their own and the control overstates the bias. The data cannot tell which, so the
 selection-free value lies between -0.079 and +0.062, an interval that contains the unscreened value. On the comets not
-used in the second catalogue (180) the test has no power. The three samples overlap and are not independent. Settling
-it needs an independent measure of how comet discovery depends on Galactic latitude.
+used in the second catalogue (180) the test has no power. The three samples overlap and are not independent.
+
+A fourth run then measured the discovery selection directly, under criteria frozen first (lane OORT4). Of the catalogue's
+369 comets, 65 were first observed within 15 degrees of the Galactic plane, against 106 expected from their own orbits:
+a deficit of 39 +- 7 %, 5.3 sigma from none. So comets near the plane are under-discovered, and by a large amount. In
+the lane's model a deficit of that size raises V by at most about 0.026. Taking that off, V = +0.035 +- 0.016, which is
+1.9 sigma above the unscreened value and 1.7 sigma below the Newtonian floor. That step rests on a model (parabolic
+positions, a step-shaped selection, selection acting only on the sky position at first observation, which may be a
+precovery) and is information only. The comet test does not decide between the Newtonian pattern and the erased one.
 
 ### 5. Updated input: the quoted measured kappa (section 6, last bullet)
 
@@ -158,4 +165,5 @@ screened and predicts the Newtonian pattern; three comet catalogues were examine
 | 6e-9 (form B against the unscreened departure) | `RESULT.md`, predictions table |
 | +0.006 to about +0.04 at a 30 % loss inside 15 degrees of the plane | the same folder, `AMENDMENT_A2_CODE_CATALOGUE.md`, section 0 and section 3; `oort1_a2_forecast.out` |
 | 0.58 +- 0.18 | `STANDING.md`, correction of 2026-10-19 |
+| 65 against 106.13 (T2 = -0.3875 +- 0.0719, 5.33 sigma from no deficit), B_T = 0.026, V - B_T = +0.0355, +1.91 / +1.97 and -1.67 sigma | `closure_2026_12_03/OORT4_first_observation_selection_test/RESULT.md`, `oort4_result.json` |
 | 1.069, 1.169, 0.2687, 0.2916, 2.6, 3.5 and 3.6 sigma | recomputed here from the numbers above |
