@@ -1,0 +1,82 @@
+FTG1: footing comparison across the record at kappa = 1/2. POST HOC, not blind. Information only; adopts nothing.
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED.  [MUTATE: prediction columns swapped]
+
+SECOND PATH (SI, record constants from CFG493's script: H0 67.4, Omega_Lambda 0.685, G 6.67430e-11)
+  rho_crit 8.53286e-27 kg/m^3; rho_Lambda 5.84501e-27 kg/m^3 (FP0 rho_Lambda 5.84245e-27, rel +4.38e-04)
+  [PASS] canonical a0(1/2) = 9.36238e-11; 3 digits 9.36e-11 vs quoted 9.36e-11: True; vs record FP0 9.36032e-11 rel +2.19e-04 (tol 1e-3)
+  [PASS] alt       a0(1/2) = 1.13120e-10; 3 digits 1.13e-10 vs quoted 1.13e-10: True; vs record FP0 1.13120e-10 rel +0.00e+00 (tol 1e-3)
+  footing separation log10(a0_alt / a0_can) = 0.0822 dex (= -0.5 log10 Omega_Lambda 0.0822); ratio 1.2082
+
+PER ROW (z = (datum - prediction) / error; Delta chi2 = chi2_canonical - chi2_alt; negative = canonical nearer)
+  [A] CFG493 combined a0 (SPARC gas, MIGHTEE-HI, WALLABY)
+      datum log a0 -10.1073 +- 0.0985 dex; pred can -9.9465, alt -10.0286; z -1.633 / -0.799; Delta chi2 +2.028
+      source campaign_fresh_gravity/CFG493_kappa_combined/cfg493_kappa_combined.out @ 01e24734d4
+  [B] DR4MJ1 J3 (curve + vertical force + RR Lyrae slope), mean over 4 R0
+      datum joint profile +- chi2; pred can Delta_J3 +1.6075, alt Delta_J3 +3.0550; z -; Delta chi2 -1.447
+      source closure_2026_12_03/DR4MJ1_milky_way_joint_odds/dr4mj1.out @ 28e9aac8c0  (chi2_formB,can - chi2_formB,alt = -1.4475 (halo chi2 identical on both footings))
+  [C] REL-WB 250 pc gamma-hat vs bare law (law-first anchor)
+      datum 1.1375 / 1.1575 +- 0.0629 / 0.0572; pred can 1.1917, alt 1.1614; z -0.862 / -0.068; Delta chi2 +0.738
+      source dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/RESULT_WIDE_BINARIES_2026-12-02.md @ f1e9d9db8d  (the datum depends on the footing)
+  [C] DR4CS1 shell R gamma-hat vs bare law H2 (mock mean)
+      datum 1.0525 / 1.045 +- 0.0365 / 0.0405; pred can 1.2255, alt 1.1762; z -4.735 / -3.236; Delta chi2 +11.953
+      source closure_2026_12_03/DR4CS1_shell_250_500pc/post_build/out/S8/cs1_score.out @ 759cafe085; closure_2026_12_03/DR4CS1_shell_250_500pc/post_build/out/cs1_predictions.json @ e0b9fe7309  (the datum depends on the footing)
+  [D] G11a at P9, rule 6 layout, audit fix, variant c, CENTRAL
+      datum B21 raw ESD (48 points) +- chi2/48; pred can chi2 316.9, alt chi2 319.0; z -; Delta chi2 -2.100
+      source closure_2026_12_03/FBR1_form_b_rows_at_p9/fbr1_g11a_audit.out @ 2d652a497c
+
+TALLIES OVER THE FOUR INDEPENDENT BLOCKS (shared systematics inside each block)
+  block A: Delta chi2 raw   +2.028; best-footing p 0.424; not rescaled -> used   +2.028  (alt nearer)
+  block B: Delta chi2 raw   -1.447; best-footing p 1; not rescaled -> used   -1.447  (canonical nearer)
+  block C: Delta chi2 raw  +11.366; best-footing p 0.00266; RESCALED by chi2_min/dof -> used   +1.916  (alt nearer)
+  block D: Delta chi2 raw   -2.100; best-footing p 2.75e-41; RESCALED by chi2_min/dof -> used   -0.318  (canonical nearer)
+  (i)  sign tally: canonical nearer in 2 of 4 blocks, alt nearer in 2 of 4
+  (ii) Delta chi2 (used) = +2.179; unscaled sum (information) = +9.846
+       information: block C with rho = 0: raw +12.690, used +2.423; total used +2.685
+       information: without block C: +0.263; block B at R0 8.178 only: -1.580
+       block B rescale test used the per-probe profile sum chi2_F(C+K+O) = 17.318 as chi2_min (joint chi2 not printed; DEPARTURES D1)
+
+(iii) DIRECT MEASUREMENTS OF THE ACCELERATION SCALE (CFG493 + KDR4; inverse variance in log a0, per footing)
+  KDR4 [canonical]: kappa_best 0.5800 -> log a0 -9.9643 (a0 1.0858e-10); stat 0.0671, sys (stellar mass) 0.0315, total 0.0741 dex
+  KDR4 [alt]: kappa_best 0.4825 -> log a0 -9.9619 (a0 1.0916e-10); stat 0.0664, sys (stellar mass) 0.0314, total 0.0734 dex
+  [canonical scan] combined log a0 -10.0159 +- 0.0592 (stat 0.0539, sys 0.0244) -> a0 9.6399e-11 m/s^2; CFG493 vs KDR4 -1.16 sigma
+      z vs canonical 9.36e-11: +0.21;  z vs alt 1.13e-10: -1.17;  kappa_canonical = 0.5148 +- 0.0702 (+0.21 sigma from 1/2)
+  [alt scan] combined log a0 -10.0139 +- 0.0589 (stat 0.0536, sys 0.0244) -> a0 9.6859e-11 m/s^2; CFG493 vs KDR4 -1.18 sigma
+      z vs canonical 9.36e-11: +0.25;  z vs alt 1.13e-10: -1.14;  kappa_alt = 0.4281 +- 0.0580 (-1.14 sigma from 1/2)
+  variants (each replaces CFG493 in the combination; canonical scan for KDR4):
+    SPARC estimator A (Planck-consistent)                log a0 -10.0741 +- 0.0704 (alone: Delta chi2  +2.87) -> with KDR4 -10.0220 +- 0.0510; z can +0.13, z alt -1.48
+    SPARC estimator B (shape only)                       log a0 -9.9612 +- 0.1371 (alone: Delta chi2  -0.23) -> with KDR4 -9.9636 +- 0.0652; z can +1.00, z alt -0.26
+    SPARC estimator C (profile likelihood)               log a0 -10.0906 +- 0.0771 (alone: Delta chi2  +2.85) -> with KDR4 -10.0249 +- 0.0534; z can +0.07, z alt -1.47
+    SPARC Hubble-flow gas points (tabulated H0 73)       log a0 -10.1797 +- 0.0850 (alone: Delta chi2  +4.37) -> with KDR4 -10.0573 +- 0.0558; z can -0.51, z alt -1.98
+    PAPER43 pool (quadrature kernel, mixed H0)           log a0 -10.0800 +- 0.0582 (alone: Delta chi2  +4.49) -> with KDR4 -10.0358 +- 0.0458; z can -0.16, z alt -1.95
+    Desmond 2023 (literature, SPARC, free M/L)           log a0 -9.9245 +- 0.0365 (alone: Delta chi2  -7.77) -> with KDR4 -9.9323 +- 0.0327; z can +2.94, z alt +0.43
+    KiDS late, z 0.20 (stat only; M* band +-0.17)        log a0 -9.8061 +- 0.1054 (alone: Delta chi2  -2.68) -> with KDR4 -9.9120 +- 0.0606; z can +1.92, z alt +0.57
+    KiDS late, z 0.40                                    log a0 -10.1943 +- 0.1805 (alone: Delta chi2  +1.04) -> with KDR4 -9.9974 +- 0.0685; z can +0.46, z alt -0.74
+    external SPARC RAR (OUT4 table, FINAL-16 J0)         log a0 -9.9208 +- 0.0869 (alone: Delta chi2  -1.45) -> with KDR4 -9.9460 +- 0.0564; z can +1.47, z alt +0.01
+
+VARIANTS (information only; never in a tally)
+  B: J4 (adds quasar glide), mean over 4 R0                                   Delta chi2   -5.870  (canonical nearer)
+  B: curve alone (DR4MJ1 C, profile)                                          Delta chi2   -0.702  (canonical nearer)
+  B: curve alone (KDR4 chi2 at kappa = 1/2)                                   Delta chi2   -0.830  (canonical nearer)
+  B: probe K alone (DR4MJ1)                                                   Delta chi2   -0.052  (canonical nearer)
+  B: probe O alone (DR4MJ1)                                                   Delta chi2   -0.532  (canonical nearer)
+  B: probe Q alone (DR4MJ1)                                                   Delta chi2   -5.888  (canonical nearer)
+  C: DR4HIS2 M3 (all 20,527 pairs, empirical error) vs law-first anchor       Delta chi2   +0.559  (alt nearer)
+  C: DR4CS1 C1 (3,591 pairs) vs H2                                            Delta chi2   +1.375  (alt nearer)
+  C: block C, rho = 0 (raw)                                                   Delta chi2  +12.690  (alt nearer)
+  D: row 11 (XJ1 Ec3 early-type z, pre-P9)                                    Delta chi2   +0.761  (alt nearer)
+  row 25 (WLJ2 Ec3, pre-P9) T1 raw KiDS: 5.761 / 5.861 widths                 Delta chi2   +1.162  (alt nearer)
+  row 25 (WLJ2 Ec3, pre-P9) T3 Legacy: 1.857 / 2.233 widths                   Delta chi2   +1.538  (alt nearer)
+  row 25 (WLJ2 Ec3, pre-P9) T2 DES: 2.203 / 2.210 widths                      Delta chi2   +0.031  (alt nearer)
+
+TWINS (pass marks frozen: the wrong word in 0 of 20; the right word's rate is the lane's power)
+  effective separations: D_B = 1.109 (KDR4 total sigma, canonical scan); D_D = 1.606 (G11a group z, 1 decimal)
+  (not run in the MUTATE pass)
+
+FORECAST
+  separation 0.0822 dex; a datum on one footing puts the other at 3 sigma when sigma <= 0.0274 dex = 6.5 % in a0
+  today: direct subset sigma 0.0592 dex (14.6 %) -> separation = 1.39 sigma
+  CFG493's shared-systematic floor alone 0.0385 dex (9.3 %) > 0.0274: the gas-mass scale (S_gas, the largest systematic; removing it cuts sigma by 0.0126 dex) sets that floor
+  KDR4's stellar-mass term alone 0.0315 dex (7.5 %) vs 0.0274
+
+WORD: LEVEL  (Delta chi2 used +2.179; sign tally canonical 2 / alt 2; twins and mutant not run in this pass)
+Information only. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
