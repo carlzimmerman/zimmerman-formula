@@ -44,3 +44,22 @@ this data form (D4).
    region or one population.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## Corrections, 2026-12-04 (after an independent review of the KIL1 draft note; no word changes)
+
+The lead session relayed these points from `closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/REVIEW_INDEPENDENT.md`
+(origin 7cbc8ddd57), findings 28, 8(b) and 1-3. Each was checked against this lane's files and holds. No word moves.
+
+1. **Rounding.** The canonical BRIGHT Delta is -0.0475 in `ksi2.json` (-0.047). The table printed -0.048. Alt is
+   -0.0470 (-0.047), as printed.
+2. **An even spread does not pick an account.**
+   - Item 3 of "What it says" reads the evenness as fitting a contamination of the isolated sample.
+   - It fits equally well a shortfall of form B's harness for hosted lenses that is spread the same way, or a dependence
+     of the outer signal on projected environment.
+   - This lane does not separate the three.
+3. **KSY1's host-free set is not the last step of a nested ladder.**
+   - The nested ladder is W10 -> f20 -> f30.
+   - Host-free is a separate rule: no galaxy at least 0.3 dex more massive in projection within R_h and
+     |dchi| < 230 Mpc. 24,141 of its 40,667 lenses are not in f30.
+   - It selects emptier sight lines: -2.14e11 Msun of excess neighbour baryons per lens (ISO1, section 4).
+   - KSY1's addendum of 2026-12-04 records this.

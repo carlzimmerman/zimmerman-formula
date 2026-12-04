@@ -1,5 +1,12 @@
 # KSY1 result: the 0.5-1.1 Mpc gap closes around host-free lenses (canonical / alt)
 
+> **Addendum 2026-12-04** (`ADDENDUM_2026-12-04_REVIEW.md`; no word changes):
+> - Host-free is a separate selection on projected environment, not a nested step after f30. 24,141 of its lenses
+>   are not in f30.
+> - T2's frozen word is RANDOM SIGNAL MATTERS. NEGLIGIBLE is D6's reading.
+> - Of the host-free drop of -0.179 dex, -0.034 is the model's rise and -0.145 the data's fall.
+> - A third reading, selection on emptier sight lines, stands beside the two accounts.
+
 **The question.** Does a measurement systematic carry KiDS's 0.5-1.1 Mpc excess over form B? The excess is +0.185 /
 +0.181 dex, 7.5 sigma, in G11a.
 

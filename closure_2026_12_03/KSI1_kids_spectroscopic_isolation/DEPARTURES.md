@@ -84,3 +84,12 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. 
   word, so the word is unaffected.
 - **Correction.** RESULT.md withdraws the earlier reading of I's G3M as a hole the veto carves, and says to read only the
   G1M column.
+
+## D10 (found after the result, by an independent review of the KIL1 draft, finding 4): the veto's volume
+
+- The I veto is a 3 Mpc physical, +-1000 km/s cylinder, fixed in the criteria. At z = 0.15 it holds about 6.6 times the
+  volume of B21's stated 3 Mpc sphere, and about 2.0 times W10's 3 Mpc, |dchi| < 10 Mpc window.
+- Both masses are DESI's LOGMSTAR. The threshold is >= 0.1, against B21's > 0.1.
+- The 81 % count is therefore a count of neighbours in that cylinder, not of B21's rule failing. RESULT.md's corrections
+  section says so.
+- The words do not change. I fixed only who enters the I set, and I is under the power floor in any case.

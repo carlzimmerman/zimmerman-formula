@@ -100,3 +100,35 @@ The decisive follow-up is to localise the gap on the full sample, splitting W10 
 That needs its own criteria, committed first.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## Corrections, 2026-12-04 (after an independent review of the KIL1 draft note; no word changes)
+
+The lead session relayed these points from `closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/REVIEW_INDEPENDENT.md`
+(origin 7cbc8ddd57), findings 4, 8 and 7. Each was checked against this lane's files and holds. The frozen word (NO VERDICT),
+the would-be word (NO POWER) and G11a's frozen word (FAILS / FAILS) do not move. See also D10 in `DEPARTURES.md`.
+
+1. **"81 % fail B21's own isolation rule" overstates the veto.**
+   - The geometry:
+     - This lane's veto is a cylinder, 3 Mpc physical in radius, with |Delta v| <= 1000 km/s.
+     - At z = 0.15 (flat Omega_m 0.3, h 0.7) its half-length is 13.3 Mpc physical (15.3 comoving). That gives about
+       750 Mpc^3 physical.
+     - B21's stated rule is a 3 Mpc sphere: 113 Mpc^3. That is about 6.6 times smaller.
+     - The record's W10 window is 3 Mpc comoving and |dchi| < 10 Mpc. The cylinder is about 2.0 times that volume.
+   - The masses also differ. This lane's veto uses DESI's LOGMSTAR for both galaxies, where W10 uses LePhare + 0.15 dex.
+     Its threshold is >= 0.1, where B21's is > 0.1.
+   - **Read instead:** 19,292 of the 23,709 matched centrals (81 %) have a spectroscopic neighbour with at least a tenth of
+     their DESI stellar mass inside a 3 Mpc, +-1000 km/s cylinder. That veto is modelled on B21's rule and is several
+     times its volume. It is a lead, not a measurement of how often B21's rule fails.
+2. **A contrary reading belongs beside item 1 of "What it says".**
+   - The matched set M carries no gap: -0.026 / -0.029 dex.
+   - Yet most of its centrals have a neighbour inside the cylinder above, and 14.1 % of M (3,879 of 27,588) are
+     spectroscopic satellites.
+   - Taken alone, that reads against the leakage account as much as for it.
+3. **Rounding.** At G1M, Delta_C is -0.1125 on canonical (`ksi1.json`), which rounds to -0.113, and -0.1124 on alt
+   (-0.112). The table printed -0.112 for both.
+4. **KSY1's host-free rung, cited in item 4 of "What it says", is not a step of a nested ladder.**
+   - 24,141 of its 40,667 lenses are not in f30. Host-free is a different rule: no galaxy at least 0.3 dex more massive
+     in projection within R_h and |dchi| < 230 Mpc.
+   - It selects emptier sight lines: -2.14e11 Msun of excess neighbour baryons per lens (ISO1, section 4).
+   - A lower outer signal around such lenses can follow from that selection in any gravity model. KSY1's addendum of
+     2026-12-04 records this.
