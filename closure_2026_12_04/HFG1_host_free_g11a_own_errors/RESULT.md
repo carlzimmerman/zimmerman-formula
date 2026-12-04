@@ -2,8 +2,9 @@
 
 **Words, per footing:**
 - **canonical:** FAILS AROUND HOST-FREE LENSES; ISOLATION CONVERGED.
-- **alt:** FAILS (FRAGILE: the additive data form with the own covariance reads PASSES) AROUND HOST-FREE LENSES;
-  ISOLATION CONVERGED.
+- **alt:** FAILS (FRAGILE: F1 additive, own covariance reads PASSES) AROUND HOST-FREE LENSES; ISOLATION CONVERGED.
+  This is the word exactly as `hfg1.out` and `hfg1.json` print it. F1 is KSY1's additive data form graded with this
+  lane's own covariance.
 
 **No recommendation.** The rule (criteria, section 4) needs W-A to read PASSES and not be FRAGILE. Neither footing
 qualifies.
@@ -126,8 +127,9 @@ Values are canonical / alt. The sigmas come from the joint patch jackknife, with
    - The chi^2 fails on both. The innermost group fails on canonical (+0.11 dex, 2.6 sigma).
    - So the registered failure on B21's sample does not become a pass when the isolation is cleaned and the errors are
      the measurement's own.
-2. **The host-free reading is stable as the host window deepens.** That rules out leakage of hosts beyond 230 Mpc as
-   the reason the 0.5-1.1 Mpc gap closes there.
+2. **The host-free reading is stable as the host window deepens.** That speaks against hosts leaking in beyond
+   230 Mpc as the reason the 0.5-1.1 Mpc gap closes there. It does not address the selection on projected environment
+   at 230 Mpc itself (item 3).
 3. **Host-free is a selection on projected environment, not a tighter step of W10's ladder.**
    - 24,141 of its 40,667 lenses are not in f30.
    - It keeps 5.5 % of bin 1 and 54 % of bin 4.
