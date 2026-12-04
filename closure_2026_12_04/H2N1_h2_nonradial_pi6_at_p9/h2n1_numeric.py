@@ -195,6 +195,51 @@ def closed_root(xi, Hinv, G, mu2, rho):
     return rho * (k2 / chi - 1.0)
 
 
+def closed_root_stable(xi, Hinv, Hm, G, mu2, rho):
+    """rho (k^2/chi - 1), K = 1, written as rho [ (k^2 - qH) + G qH k^2 - mu2 (1 + G qH) ] / [qH + mu2 (1 + G qH)]
+    with k^2 - qH = sum over H's eigenbasis of (xi.e_a)^2 (1 - 1/h_a) (no cancellation)."""
+    w, U = np.linalg.eigh(Hm)
+    proj = (xi @ U) ** 2
+    k2 = proj.sum(1)
+    qH = (proj / w).sum(1)
+    k2mq = (proj * (1 - 1 / w)).sum(1)
+    num = k2mq + G * qH * k2 - mu2 * (1 + G * qH)
+    den = qH + mu2 * (1 + G * qH)
+    return rho * num / den
+
+
+def pencil_root_mp(xi, Hm, G, mu2, rho, dps=60):
+    """mpmath version of the hand-built plane-wave determinant (Q_matrix), one direction; returns the omega^2 root from
+    det Q linear in omega^2 (three samples, colinearity reported) and the closed form in mpmath beside it."""
+    with mp.workdps(dps):
+        xv = [mp.mpf(float(v)) for v in xi]; Hmm = mp.matrix(Hm.tolist()); Gm = mp.mpf(G); mu2m = mp.mpf(mu2); rhom = mp.mpf(rho)
+        k2 = sum(v * v for v in xv)
+        def det_at(w2):
+            om = mp.sqrt(w2)
+            a = [mp.mpf(1), mp.mpc(0, 1) * om, 0, 0, 0]; b = [0, 0, xv[0], xv[1], xv[2]]
+            Q = mp.matrix(5, 5)
+            Q[0, 0] -= k2; Q[1, 1] -= rhom * k2
+            for i in range(3):
+                for j in range(3):
+                    Q[2 + i, 2 + j] -= Hmm[i, j]
+            for i in range(5):
+                for j in range(5):
+                    Q[i, j] += -Gm * mp.conj(b[i]) * b[j] + mu2m * mp.conj(a[i]) * a[j] \
+                               - (mp.mpc(0, 1) * mp.conj(a[i]) * b[j] - mp.mpc(0, 1) * mp.conj(b[i]) * a[j])
+            return mp.re(mp.det(Q))
+        Hinv = mp.inverse(Hmm)
+        qH = sum(xv[i] * Hinv[i, j] * xv[j] for i in range(3) for j in range(3))
+        chi = qH / (1 + Gm * qH) + mu2m
+        rc = rhom * (k2 / chi - 1)
+        wsc = abs(rc) if rc != 0 else mp.mpf(1)
+        d0, d1, d2 = det_at(0), det_at(wsc), det_at(2 * wsc)
+        slope = (d1 - d0) / wsc
+        root = -d0 / slope
+        colin = abs((d2 - d0) / (2 * wsc) - slope) / abs(slope)
+        return float(root), float(colin), float(rc)
+
+
+
 def point_eval(rho, theta, gam, MT, ML, phat, mu, scales, dirs, label):
     """All G-checks at one background point, every direction. Returns a summary dict."""
     G = gam * theta
@@ -205,37 +250,42 @@ def point_eval(rho, theta, gam, MT, ML, phat, mu, scales, dirs, label):
     HN = np.broadcast_to(Hm, (N, 3, 3)); HiN = np.broadcast_to(Hinv, (N, 3, 3))
     out = dict(label=label, rho=float(rho), theta=float(theta), G=float(G), MT=float(MT), ML=float(ML), mu=float(mu))
     # G2: lambda_min(H + G xi xi^T) (unit xi and scaled)
-    lam = []
-    for s in scales:
-        xi = dirs * s
-        SPm = HN + G * np.einsum("ni,nj->nij", xi, xi)
-        lam.append(float(np.min(np.linalg.eigvalsh(SPm))))
+    # H2N1 D4: at large |xi| H + G xi xi^T is too ill-conditioned for float64 (G |xi|^2 / h up to ~1e25), so G2 / G3
+    # are evaluated in mpmath (50 digits) on every 100th direction at every scale (no closed form used)
+    lam, sx = [], []
+    with mp.workdps(50):
+        Hmp = mp.matrix(Hm.tolist())
+        for s in scales:
+            for d_ in dirs[::100]:
+                xv = mp.matrix([mp.mpf(float(v)) * mp.mpf(s) for v in d_])
+                SPm = Hmp + mp.mpf(G) * (xv * xv.T)
+                ev = mp.eigsy(SPm, eigvals_only=True)
+                lam.append(float(min(ev)))
+                sx.append(float((xv.T * mp.lu_solve(SPm, xv))[0] / mp.mpf(s) ** 2))
     out["G2_lambda_min_SP"] = min(lam)
-    # G3: xi.S_P^-1.xi
-    sx = []
-    for s in scales:
-        xi = dirs * s
-        SPm = HN + G * np.einsum("ni,nj->nij", xi, xi)
-        sx.append(float(np.min(np.einsum("ni,ni->n", xi, np.linalg.solve(SPm, xi[..., None])[..., 0]) / s ** 2)))
     out["G3_min_sigmaXi_over_k2"] = min(sx)
     # G5: closed form and pencil roots; c^2 from the largest scale
     c2_formula = rho * G / (1 + G * mu * mu) if G != 0 else 0.0
     out["c2_formula"] = float(c2_formula)
+    # H2N1 D4: float64 determinants fail at these scales (G down to 1e-23, |xi| up to 1e10); the pencil root is taken
+    # in mpmath (60 digits) on every 100th direction; the closed form is evaluated on all 2000 directions in a
+    # cancellation-free float form and, beside the pencil, in mpmath.
     agree, colin_max, roots_min, c2_num = 0.0, 0.0, [], None
+    hT = [MT, MT, ML]
     for s in scales:
         xi = dirs * s
-        rc = closed_root(xi, HiN, G, mu * mu, rho)
-        wsc = max(float(np.max(np.abs(rc))), 1e-300)
-        rp, colin = pencil_root(xi, HN, G, mu * mu, rho, wsc)
-        sc = np.maximum(np.abs(rc), 1e-12 * wsc)
-        sel = np.abs(rc) > 1e-12 * wsc
-        if sel.any():
-            agree = max(agree, float(np.max(np.abs(rp[sel] - rc[sel]) / sc[sel])))
-        colin_max = max(colin_max, float(np.max(colin)))
-        roots_min.append(dict(k=s, min_root_formula=float(rc.min()), min_root_pencil=float(rp.min()),
-                              graded=bool(s >= 10 * mu)))
+        rc = closed_root_stable(xi, Hinv, Hm, G, mu * mu, rho)
+        rp_list, rcm_list = [], []
+        for d_ in dirs[::100]:
+            rpm, colin, rcm = pencil_root_mp(d_ * s, Hm, G, mu * mu, rho)
+            rp_list.append(rpm); rcm_list.append(rcm)
+            colin_max = max(colin_max, colin)
+            if abs(rcm) > 0:
+                agree = max(agree, abs(rpm / rcm - 1))
+        roots_min.append(dict(k=s, min_root_formula=float(rc.min()), min_root_pencil=float(min(rp_list)),
+                              min_root_formula_mp=float(min(rcm_list)), graded=bool(s >= 10 * mu)))
         if s == max(scales):
-            c2_num = float(np.min(rp) / s ** 2)
+            c2_num = float(min(rp_list) / s ** 2)
     out["route_agreement_maxrel"] = agree; out["pencil_colinearity_max"] = colin_max
     out["roots_by_k"] = roots_min; out["c2_from_pencil_min_over_dirs"] = c2_num
     return out
@@ -424,6 +474,7 @@ def spectrum_theta(rho_f, rho_c, rf, rc, l, gcell, M, inner, dps, mu2=0.0, nlow=
         w0, route = omega2(V)
         if w0 is not None:
             out["omega2_low"] = [mp.nstr(v, 20) for v in w0[:nlow]]
+            out["_w0_full"] = [mp.nstr(v, dps) for v in w0[:nlow]]   # H2N1 D3: full precision for K3
             out["omega2_min"] = mp.nstr(w0[0], 20); out["omega2_max"] = mp.nstr(w0[-1], 12)
             out["all_positive"] = bool(w0[0] > 0); out["n_negative"] = int(sum(1 for v in w0 if v < 0)); out["route"] = route
         else:
@@ -497,6 +548,9 @@ def run_case(foot, bgname, nd, l, bracket, dps=30, noscreen=False, theta_sign=1.
     return o
 
 
+K3_ONLY = False
+
+
 def stage_spec(foot):
     # K3 first (uniform ball through the per-cell path)
     k3 = []
@@ -515,10 +569,11 @@ def stage_spec(foot):
                     if i < n - 1: Lh[i, i + 1] = Lh[i + 1, i] = eL[i] / (sq[i] * sq[i + 1])
                 lam = sorted(mp.eigsy(Lh, eigvals_only=True))
                 pred = [1 + 0.5 * v for v in lam[:5]]
-                dev = max(abs(mp.mpf(a_) / b_ - 1) for a_, b_ in zip(o["omega2_low"], pred))
+                dev = max(abs(mp.mpf(a_) / b_ - 1) for a_, b_ in zip(o["_w0_full"], pred))
             k3.append(dict(nd=nd, l=l, max_rel_dev=mp.nstr(dev, 3)))
     jsave(os.path.join(CK, f"K3_{foot}.json"), k3)
     print("K3", foot, k3, flush=True)
+    if K3_ONLY: return
     for bgname, brs in (("B3", ("lo", "hi")), ("B4", ("lo", "hi")), ("B5", ("lo", "hi"))):
         for nd in (16, 20, 24):
             for l in range(9):
@@ -551,6 +606,7 @@ if __name__ == "__main__":
     if st == "bg": stage_bg()
     elif st == "point": stage_point()
     elif st == "spec": stage_spec(sys.argv[2])
+    elif st == "k3": K3_ONLY = True; stage_spec(sys.argv[2])
     elif st == "twins": stage_twins(sys.argv[2])
     elif st == "prec": stage_prec(sys.argv[2])
     elif st == "time":

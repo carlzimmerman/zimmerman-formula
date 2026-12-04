@@ -1,0 +1,170 @@
+{
+ "checks": {
+  "S1": {
+   "ok": true,
+   "detail": "generic stiffness F(div P): EL(L2 - L2s[gamma_L -> F''(Pi-bar)]) residuals ['0', '0', '0', '0', '0']; F'(Pi-bar) absent from L2: True (div P is linear in P in flat PN, so the blend enters L2 only as Theta = f'')"
+  },
+  "S1b": {
+   "ok": true,
+   "detail": "EL(L2) = linearised EL(L) with generic F (d Theta = F3(Pi-bar) d Pi-bar, chain rule): residuals ['0', '0', '0', '0', '0']"
+  },
+  "K2a": {
+   "ok": true,
+   "detail": "Pi^6 term off (F = gamma Pi^2/2): L2 = V3X's L2s, EL residuals ['0', '0', '0', '0', '0']"
+  },
+  "S2": {
+   "ok": true,
+   "detail": "5-field plane-wave det, H = diag(h1,h2,h3), general xi, G, mu, rho: degree 1 in omega^2; omega^2 = 0 root multiplicity 0; the one non-zero root minus rho (k^2/chi - K), chi = xi.(H + G xi xi^T)^-1.xi + mu^2/K: ['0']; Sherman-Morrison xi.S_P^-1.xi = qH/(1 + G qH): residual 0"
+  },
+  "S3": {
+   "ok": true,
+   "detail": "principal limit Omega^2/|xi|^2 -> Gp*K*rhop/(Gp*mup**2 + K) for every unit xi (expected rho G K/(K + G mu^2); residual 0; no h, no direction); mu = 0: Omega^2 = rho [G k^2 + (k^2/qH - K)] (residual 0); k^2 - K qH = sum xi_i^2 (1 - K/h_i) (residual 0) >= 0 under h_i >= K; G = 0 (q <= 0): lim Omega^2/|xi|^2 = 0 (no |xi|^2 term: the root is order 0, degenerate)"
+  },
+  "K2b": {
+   "ok": true,
+   "detail": "Pi^6 term off (G = gamma_L Theta, Theta = 1): root = rho |xi|^2 (gamma_L + 1/(xi.H^-1.xi)) - K rho (V3X W4c-c-sym) residual 0; uniaxial H with mu = FBR1 D2 / V3X b0 rho (k^2/chi - K) residual 0"
+  },
+  "S4": {
+   "ok": true,
+   "detail": "blend f'' (form.json, 4 exact pieces): piece 1 = 734183424/8922115 q^4 (zero only at 0); pieces 2-4: no real root in the closed piece, ends > 0 (exact Sturm count); f'' continuous at the knots True, f''(1-) = 1; f'' = 0 for q <= 0, 1 for q >= 1: so f'' >= 0 for every real q and f'' > 0 for every q > 0 (I3, exact). Smallest interior minimum 0.00571753 at q = 0.908445; max f'' 6.23851"
+  },
+  "TW2-alg": {
+   "ok": true,
+   "detail": "wrong-sign Pi^6 (Theta -> -f''): principal coefficient Gp*K*rhop/(Gp*mup**2 - K) -> -1/2 (mu = 0), -1 (mu = 1, K - G mu^2 > 0); full root at G = -1/2, rho = K = h = 1, xi = (10,0,0): -50 < 0 (bites)"
+  },
+  "TW3-alg": {
+   "ok": true,
+   "detail": "h1 = K/2 < K, G = 1/1000, rho = K = 1, mu = 0, xi = (1,0,0): full root -499/1000 < 0 (counter-instance: I4 is needed for G5's full-root line at mu = 0)"
+  }
+ },
+ "S1": {
+  "generic_F_EL_residuals": [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "F_prime_appears_in_L2": false
+ },
+ "S2": {
+  "det": "(xi1**2 + xi2**2 + xi3**2)*(G*K*h1*h2*mu**2*rho*xi3**2 - G*K*h1*h2*rho*xi1**2*xi3**2 - G*K*h1*h2*rho*xi2**2*xi3**2 - G*K*h1*h2*rho*xi3**4 + G*K*h1*h3*mu**2*rho*xi2**2 - G*K*h1*h3*rho*xi1**2*xi2**2 - G*K*h1*h3*rho*xi2**4 - G*K*h1*h3*rho*xi2**2*xi3**2 + G*K*h2*h3*mu**2*rho*xi1**2 - G*K*h2*h3*rho*xi1**4 - G*K*h2*h3*rho*xi1**2*xi2**2 - G*K*h2*h3*rho*xi1**2*xi3**2 + G*h1*h2*mu**2*omega**2*xi3**2 + G*h1*h3*mu**2*omega**2*xi2**2 + G*h2*h3*mu**2*omega**2*xi1**2 + K**2*h1*h2*rho*xi3**2 + K**2*h1*h3*rho*xi2**2 + K**2*h2*h3*rho*xi1**2 + K*h1*h2*h3*mu**2*rho - K*h1*h2*h3*rho*xi1**2 - K*h1*h2*h3*rho*xi2**2 - K*h1*h2*h3*rho*xi3**2 + K*h1*h2*omega**2*xi3**2 + K*h1*h3*omega**2*xi2**2 + K*h2*h3*omega**2*xi1**2 + h1*h2*h3*mu**2*omega**2)/K**2",
+  "nonzero_roots": [
+   "K*rho*(-G*h1*h2*mu**2*xi3**2 + G*h1*h2*xi1**2*xi3**2 + G*h1*h2*xi2**2*xi3**2 + G*h1*h2*xi3**4 - G*h1*h3*mu**2*xi2**2 + G*h1*h3*xi1**2*xi2**2 + G*h1*h3*xi2**4 + G*h1*h3*xi2**2*xi3**2 - G*h2*h3*mu**2*xi1**2 + G*h2*h3*xi1**4 + G*h2*h3*xi1**2*xi2**2 + G*h2*h3*xi1**2*xi3**2 - K*h1*h2*xi3**2 - K*h1*h3*xi2**2 - K*h2*h3*xi1**2 - h1*h2*h3*mu**2 + h1*h2*h3*xi1**2 + h1*h2*h3*xi2**2 + h1*h2*h3*xi3**2)/(G*h1*h2*mu**2*xi3**2 + G*h1*h3*mu**2*xi2**2 + G*h2*h3*mu**2*xi1**2 + K*h1*h2*xi3**2 + K*h1*h3*xi2**2 + K*h2*h3*xi1**2 + h1*h2*h3*mu**2)"
+  ],
+  "zero_root_multiplicity": 0,
+  "residual_vs_rho_k2_over_chi_minus_K": [
+   "0"
+  ],
+  "sherman_morrison_residual": "0"
+ },
+ "S3": {
+  "principal_limit": "Gp*K*rhop*(e1**2 + e2**2 + e3**2)/(Gp*mup**2 + K)",
+  "principal_limit_unit_xi": "Gp*K*rhop/(Gp*mup**2 + K)",
+  "expected": "Gp*K*rhop/(Gp*mup**2 + K)",
+  "mu0_decomposition_residual": "0",
+  "lemma_k2_minus_KqH_residual": "0",
+  "G0_order0_limit": "0",
+  "inequalities": [
+   "I1 K > 0",
+   "I2 gamma_L > 0",
+   "I3 f''(q) >= 0 for all q, > 0 for q > 0",
+   "I4 h_i >= K (M_T, M_L >= 1)",
+   "I5 rho_tau > 0",
+   "I6 mu^2 >= 0"
+  ],
+  "reduction": [
+   "G1: gamma_L Theta (xi.dP)^2 >= 0 <= I2, I3",
+   "G2: v.(H + G xi xi^T).v = sum h_i v_i^2 + G (xi.v)^2 >= K |v|^2 > 0 <= I1, I4, G >= 0",
+   "G3: xi.S_P^-1.xi = qH/(1 + G qH) > 0 <= I1, I4, G >= 0, xi != 0",
+   "G4: rho_tau |xi|^2 > 0 <= I5",
+   "G5: c^2 = rho G K/(K + G mu^2) > 0 <= I1, I2, I3 (q > 0), I5, I6; mu = 0 full root rho [G k^2 + sum xi_i^2 (1 - K/h_i)/qH ...] >= rho G k^2 > 0"
+  ]
+ },
+ "S4": {
+  "pieces": [
+   {
+    "lo": "0",
+    "hi": "1/2",
+    "degree": 4,
+    "roots_in_closed_piece": 1,
+    "f2_lo": "0",
+    "f2_hi": "45886464/8922115",
+    "f2_lo_float": 0.0,
+    "f2_hi_float": 5.143002976312231,
+    "min_at": "0",
+    "min_value": "0",
+    "max_at": "0.500000000000000000000000000000",
+    "max_value": "5.14300297631223090040870354170",
+    "ok": true,
+    "note": "zero only at q = 0 (f'' = A q^4)"
+   },
+   {
+    "lo": "1/2",
+    "hi": "5/8",
+    "degree": 13,
+    "roots_in_closed_piece": 0,
+    "f2_lo": "45886464/8922115",
+    "f2_hi": "384564850929/23388789145600",
+    "f2_lo_float": 5.143002976312231,
+    "f2_hi_float": 0.01644227277158322,
+    "min_at": "0.618299698772878860877001177872",
+    "min_value": "0.0141978474570850188284303322700",
+    "max_at": "0.532786645780726857572155462716",
+    "max_value": "6.23850871769123187859689862786",
+    "ok": true,
+    "note": "no root in the closed piece, both ends > 0"
+   },
+   {
+    "lo": "5/8",
+    "hi": "9/10",
+    "degree": 10,
+    "roots_in_closed_piece": 0,
+    "f2_lo": "384564850929/23388789145600",
+    "f2_hi": "3241106233344/435650146484375",
+    "f2_lo_float": 0.01644227277158322,
+    "f2_hi_float": 0.007439699629391139,
+    "min_at": "0.900000000000000000000000000000",
+    "min_value": "0.00743969962939113876026031944220",
+    "max_at": "0.750000000000000000000000000000",
+    "max_value": "0.0692876021321037668759033031966",
+    "ok": true,
+    "note": "no root in the closed piece, both ends > 0"
+   },
+   {
+    "lo": "9/10",
+    "hi": "1",
+    "degree": 10,
+    "roots_in_closed_piece": 0,
+    "f2_lo": "3241106233344/435650146484375",
+    "f2_hi": "1",
+    "f2_lo_float": 0.007439699629391139,
+    "f2_hi_float": 1.0,
+    "min_at": "0.908444643483432805190350080071",
+    "min_value": "0.00571752975829097490996015257730",
+    "max_at": "1.00000000000000000000000000000",
+    "max_value": "1.00000000000000000000000000000",
+    "ok": true,
+    "note": "no root in the closed piece, both ends > 0"
+   }
+  ],
+  "continuity_at_knots": true,
+  "f2_at_1": "1",
+  "A_first_piece": "734183424/8922115",
+  "f2_max": "6.23850871769123187859689862786",
+  "f2_below_0": "0 (f = 0 for q <= 0)",
+  "f2_above_1": "1 (f = q^2/2)",
+  "smallest_interior_min": {
+   "at": "0.908444643483432805190350080071",
+   "value": "0.00571752975829097490996015257730"
+  }
+ },
+ "twins": {
+  "TW2_principal": "Gp*K*rhop/(Gp*mup**2 - K)",
+  "TW2_value": "-1/2",
+  "TW2_value_mu1": "-1",
+  "TW2_root": "-50",
+  "TW3_root": "-499/1000"
+ },
+ "seconds": 2.5
+}

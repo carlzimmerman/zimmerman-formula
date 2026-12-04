@@ -1,0 +1,24 @@
+H2N1 route (i): symbolic principal symbol of form B's PN quadratic action with the Pi^6 blend
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+S1 PASS generic stiffness F(div P): EL(L2 - L2s[gamma_L -> F''(Pi-bar)]) residuals ['0', '0', '0', '0', '0']; F'(Pi-bar) absent from L2: True (div P is linear in P in flat PN, so the blend enters L2 only as Theta = f'')
+S1b PASS EL(L2) = linearised EL(L) with generic F (d Theta = F3(Pi-bar) d Pi-bar, chain rule): residuals ['0', '0', '0', '0', '0']
+K2a PASS Pi^6 term off (F = gamma Pi^2/2): L2 = V3X's L2s, EL residuals ['0', '0', '0', '0', '0']
+  [S1 1s]
+S2 PASS 5-field plane-wave det, H = diag(h1,h2,h3), general xi, G, mu, rho: degree 1 in omega^2; omega^2 = 0 root multiplicity 0; the one non-zero root minus rho (k^2/chi - K), chi = xi.(H + G xi xi^T)^-1.xi + mu^2/K: ['0']; Sherman-Morrison xi.S_P^-1.xi = qH/(1 + G qH): residual 0
+  [S2 2s]
+S3 PASS principal limit Omega^2/|xi|^2 -> Gp*K*rhop/(Gp*mup**2 + K) for every unit xi (expected rho G K/(K + G mu^2); residual 0; no h, no direction); mu = 0: Omega^2 = rho [G k^2 + (k^2/qH - K)] (residual 0); k^2 - K qH = sum xi_i^2 (1 - K/h_i) (residual 0) >= 0 under h_i >= K; G = 0 (q <= 0): lim Omega^2/|xi|^2 = 0 (no |xi|^2 term: the root is order 0, degenerate)
+K2b PASS Pi^6 term off (G = gamma_L Theta, Theta = 1): root = rho |xi|^2 (gamma_L + 1/(xi.H^-1.xi)) - K rho (V3X W4c-c-sym) residual 0; uniaxial H with mu = FBR1 D2 / V3X b0 rho (k^2/chi - K) residual 0
+  [S3 2s]
+S4 PASS blend f'' (form.json, 4 exact pieces): piece 1 = 734183424/8922115 q^4 (zero only at 0); pieces 2-4: no real root in the closed piece, ends > 0 (exact Sturm count); f'' continuous at the knots True, f''(1-) = 1; f'' = 0 for q <= 0, 1 for q >= 1: so f'' >= 0 for every real q and f'' > 0 for every q > 0 (I3, exact). Smallest interior minimum 0.00571753 at q = 0.908445; max f'' 6.23851
+    piece (0, 1/2] deg 4: roots in closed piece 1; f'' ends 0 / 5.143; min 0 at 0.000000; max 5.143
+    piece (1/2, 5/8] deg 13: roots in closed piece 0; f'' ends 5.143 / 0.0164423; min 0.0141978 at 0.618300; max 6.23851
+    piece (5/8, 9/10] deg 10: roots in closed piece 0; f'' ends 0.0164423 / 0.0074397; min 0.0074397 at 0.900000; max 0.0692876
+    piece (9/10, 1] deg 10: roots in closed piece 0; f'' ends 0.0074397 / 1; min 0.00571753 at 0.908445; max 1
+  [S4 3s]
+TW2-alg PASS wrong-sign Pi^6 (Theta -> -f''): principal coefficient Gp*K*rhop/(Gp*mup**2 - K) -> -1/2 (mu = 0), -1 (mu = 1, K - G mu^2 > 0); full root at G = -1/2, rho = K = h = 1, xi = (10,0,0): -50 < 0 (bites)
+TW3-alg PASS h1 = K/2 < K, G = 1/1000, rho = K = 1, mu = 0, xi = (1,0,0): full root -499/1000 < 0 (counter-instance: I4 is needed for G5's full-root line at mu = 0)
+H2N1 route (i): 9/9 checks PASS (2.5 s)
+
+real	0m2.702s
+user	0m2.664s
+sys	0m0.036s

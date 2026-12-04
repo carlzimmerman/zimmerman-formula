@@ -1,0 +1,51 @@
+H2N1 Lean run log (criteria d10bb6a4cc). Certified under the stated hypotheses I1-I6; the hypotheses holding on the backgrounds rests on the numerical route, and f'' >= 0 on pieces 2-4 on sympy's exact Sturm counts.
+Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+lean-toolchain: leanprover/lean4:v4.34.0-rc2; Mathlib rev 85e3a25e006c35636f0e53b0e9296caca2685bc0; project folder fable_independent_2026/lean_2026 used unchanged (no lake update / lake clean).
+
+Commands (run from fable_independent_2026/lean_2026):
+  lake env lean ../../closure_2026_12_04/H2N1_h2_nonradial_pi6_at_p9/H2N1.lean
+  lake env lean ../../closure_2026_12_04/H2N1_h2_nonradial_pi6_at_p9/H2N1_MUTATE.lean
+
+sha256:
+d08c2790a7fe5bc4632b740ad736ff5d0bf36dff58b3748b798fa156d614f00b  H2N1.lean
+2db06915d79774316ec40013760c1eff546f51ea4c6cbd9990f8789f6fdc51f3  H2N1_MUTATE.lean
+
+=== H2N1.lean ===
+../../closure_2026_12_04/H2N1_h2_nonradial_pi6_at_p9/H2N1.lean:50:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+../../closure_2026_12_04/H2N1_h2_nonradial_pi6_at_p9/H2N1.lean:93:40: warning: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+exit 0
+
+=== H2N1_MUTATE.lean (must fail) ===
+../../closure_2026_12_04/H2N1_h2_nonradial_pi6_at_p9/H2N1_MUTATE.lean:22:2: error: failed to prove positivity/nonnegativity/nonzeroness
+../../closure_2026_12_04/H2N1_h2_nonradial_pi6_at_p9/H2N1_MUTATE.lean:29:2: error: linarith failed to find a contradiction
+K G h1 h2 h3 x1 x2 x3 v1 v2 v3 : ℝ
+hK : 0 < K
+hG : 0 ≤ G
+hv : 0 < v1 ^ 2 + v2 ^ 2 + v3 ^ 2
+a4 : 0 ≤ G * (x1 * v1 + x2 * v2 + x3 * v3) ^ 2
+a5 : 0 < K * (v1 ^ 2 + v2 ^ 2 + v3 ^ 2)
+a✝ : h1 * v1 ^ 2 + h2 * v2 ^ 2 + h3 * v3 ^ 2 + G * (x1 * v1 + x2 * v2 + x3 * v3) ^ 2 ≤ 0
+⊢ False
+failed
+../../closure_2026_12_04/H2N1_h2_nonradial_pi6_at_p9/H2N1_MUTATE.lean:34:30: error: linarith failed to find a contradiction
+K G rho nu : ℝ
+hK : 0 < K
+hG : G < 0
+hrho : 0 < rho
+hnu : 0 ≤ nu
+a✝ : K + G * nu ≤ 0
+⊢ False
+failed
+../../closure_2026_12_04/H2N1_h2_nonradial_pi6_at_p9/H2N1_MUTATE.lean:35:2: error: failed to prove positivity/nonnegativity/nonzeroness
+exit 1
