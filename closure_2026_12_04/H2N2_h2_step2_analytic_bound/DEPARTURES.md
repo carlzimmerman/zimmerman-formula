@@ -23,3 +23,13 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. 
   stored per-rung noscreen minima (nd 20: -0.14744782 / -0.05470783; nd 24: -0.14172650 / -0.05923417). K1, K2, the
   sympy checks (18 / 18 PASS), the bound values c (h2n2_bounds_*.json) and the Lean compile had also been read. No
   graded eigenvalue other than D1's timing case had been computed.
+
+## D3 (2026-12-04): N4 read at 70 digits after the grade had read it at double precision
+
+- **What:** `h2n2_numeric.py grade` parsed the 50- and 60-digit result strings at mpmath's default 15 digits, so its
+  printed N4 maximum (0.00e+00) only shows agreement beyond 1e-15. `h2n2_prec_check.py` (written after the grade was
+  read) reads the same strings at 70 digits: max relative difference 4.96e-48 (canonical) / 4.99e-48 (alt). Both are far
+  below the 1e-10 line; the word is unchanged. The eigenvalues themselves are resolved to the bisection tolerance
+  (1e-13 relative); the 50 / 60 agreement shows that every inertia count agreed at both precisions.
+- **Numbers seen:** the whole graded output (`h2n2_grade.out`). The same script reports the edge-cell Rayleigh
+  quotient at nd 192 (reported, not graded, as frozen).
