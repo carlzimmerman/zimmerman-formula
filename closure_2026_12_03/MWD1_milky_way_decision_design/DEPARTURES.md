@@ -79,3 +79,19 @@ The release-day session asked the owner in its chat which D2 option to take. He 
 - The fetch runs in the release-day session under the owner's login (16 chunks, outside the repo). MWD1 never handles
   the login.
 - D1 is not resolved: `--curve`, the first step that reads a DR4 velocity, stays held for the owner's choice on G2.
+
+## D3 (2026-12-04): the stand-in rehearsal of G2' (Amendment A1) fails at one bin; nothing changed, as A1 requires
+
+Run after A1 and its code were committed (`run/g2a_rehearsal.out`; SB1's Ou+24 positions, not design B's sample;
+50 + 50 realisations per truth; 96-100 s per truth).
+- **Tilt.** With the tilt, the cross-term bias is gone. Form B canonical (s = 1) and the 1.17e12 halo (s = 0.895)
+  both **PASS**. Every bin is within the bias rule, and the pull sd lies between 0.94 and 1.05 in every zone against
+  sigma_rand.
+- **The smooth DR4-shape truth FAILS at one bin.** The pull rule passes (sd 0.95-1.05). The bias rule fails only at
+  the outermost scored bin, R = 26.18 kpc (about 20 stars per realisation): +1.454 % (+2.59 km/s) against
+  sigma_stat / 3 = 1.40 km/s. Where the true curve falls steeply, distance errors carry faster inner stars into the
+  last bin and the estimator reads high there. That is a real property of the estimator at the edge of the data, and
+  the gate is right to catch it.
+- **Not changed.** As A1 requires, nothing is changed before the owner sees this. The real G2' on design B's positions
+  still runs and decides. If it fails, the word is NO VERDICT (KNOWN ANSWER), with the as-computed word printed after
+  it.

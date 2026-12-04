@@ -1,0 +1,145 @@
+MWD1 design B: G2' (AMENDMENT A1) REHEARSAL ON A STAND-IN (SB1's Ou+24 positions); not design B's sample
+criteria FROZEN_CRITERIA.md sha256 44fc61c4...afaf (matches); DEPARTURES.md sha256 657edaa1d377bd21; mwd1_run.py sha256 c3f30e938b0adc4b
+kappa = 1/2 and 5.41 FITTED; footings never pooled; not theory closed. Adopts nothing. Nothing here says the data favour the framework.
+STAND-IN positions (a rehearsal: the frozen G2 / twins run on design B's real positions after the cross-match): spec_plx_dr17_kin_output_new_solar6d_all_AP.fits sha256 02c932028149e5d4; sb1_pm_dr4.csv sha256 171a0fca8a5b30cd
+  SB1's Ou+24 rows 120309, finite 120293; used: sky positions, Ou+24 spectrophotometric parallax and its error, DR4 proper-motion errors and correlation, APOGEE RV errors; the stand-in's chemistry flag is SB1's [alpha/Fe] < 0.12 (design B uses Zhang [Fe/H] >= -0.6); its velocities are NOT used; magnitudes are not used by the mock
+  design B's parallax S/N cut (C5, w / err >= 5) applied to the stand-in as well: 118993 of 120293 kept (without it, a few S/N < 1 stars dominate the Monte Carlo covariance of their bins)
+G2' (AMENDMENT A1, sha256 2865f4115fb9) known-answer mock (STAND-IN); C8's weaker test with the A1.1 tilt (spherical alignment).
+  truths: formB_canonical_s1, halo_1.17e12_s0.895, SB1_DR4_diag_smooth_cubic (A1.2: third = weighted cubic of SB1's DR4 diagnostic curve; all flat beyond 27.5 kpc)
+  set A (calibration) 50 and set B (test) 50 realisations per truth; seeds 20261203 + 1000 (truth + 1) [+ 500 for B] + r
+  positions: 118993 stars
+  truth formB_canonical_s1: sets A and B done (96 s)
+  truth halo_1.17e12_s0.895: sets A and B done (96 s)
+  truth SB1_DR4_diag_smooth_cubic: sets A and B done (100 s)
+  sigma_mock (set A, pooled over truths; % of V) at edge midpoints: 6.25:0.40, 6.75:0.41, 7.25:0.41, 7.75:0.28, 8.25:0.22, 8.75:0.28, 9.25:0.24, 9.75:0.23, 10.25:0.23, 10.75:0.21, 11.25:0.21, 11.75:0.21, 12.25:0.22, 12.75:0.23, 13.25:0.25, 13.75:0.27, 14.25:0.29, 14.75:0.38, 15.25:0.41, 15.75:0.46, 16.25:0.57, 16.75:0.65, 17.25:0.66, 17.75:0.75, 18.25:0.83, 18.75:0.92, 19.25:0.94, 19.75:0.87, 20.25:0.99, 20.75:1.05, 21.25:1.21, 21.75:1.33, 22.50:1.46, 23.50:1.51, 28.25:1.56   (* = interpolated, fewer than 30 pooled values)
+  truth formB_canonical_s1: 35 bins; bias over sets A+B, pulls over set B against sigma_rand = max(bootstrap, sigma_mock x V)
+     R   n_real   bias %   bias km/s  sigma km/s  rule-ok
+     6.25    100  +0.062    +0.138     1.994   ok
+     6.75    100  +0.012    +0.027     1.956   ok
+     7.22    100  +0.011    +0.024     1.939   ok
+     7.83    100  +0.043    +0.096     1.755   ok
+     8.22    100  -0.014    -0.033     1.667   ok
+     8.76    100  -0.024    -0.054     1.748   ok
+     9.26    100  +0.005    +0.010     1.636   ok
+     9.75    100  +0.001    +0.002     1.623   ok
+    10.25    100  -0.022    -0.049     1.607   ok
+    10.75    100  -0.049    -0.109     1.578   ok
+    11.25    100  -0.013    -0.028     1.562   ok
+    11.75    100  -0.028    -0.060     1.565   ok
+    12.24    100  +0.013    +0.027     1.560   ok
+    12.74    100  +0.020    +0.042     1.539   ok
+    13.23    100  -0.032    -0.069     1.563   ok
+    13.74    100  -0.017    -0.035     1.555   ok
+    14.23    100  -0.013    -0.028     1.557   ok
+    14.73    100  -0.049    -0.103     1.653   ok
+    15.23    100  +0.046    +0.095     1.709   ok
+    15.72    100  +0.071    +0.148     1.817   ok
+    16.24    100  +0.066    +0.136     1.984   ok
+    16.77    100  +0.106    +0.219     2.172   ok
+    17.22    100  +0.035    +0.071     2.089   ok
+    17.77    100  -0.108    -0.221     2.255   ok
+    18.27    100  +0.126    +0.256     2.348   ok
+    18.75    100  +0.083    +0.167     2.425   ok
+    19.23    100  +0.111    +0.223     2.504   ok
+    19.72    100  +0.027    +0.053     2.524   ok
+    20.23    100  +0.179    +0.358     2.641   ok
+    20.75    100  +0.025    +0.050     2.915   ok
+    21.22    100  -0.148    -0.294     3.246   ok
+    21.74    100  -0.046    -0.091     3.624   ok
+    22.44    100  +0.026    +0.051     3.419   ok
+    23.37    100  -0.146    -0.285     3.584   ok
+    26.18    100  +0.283    +0.544     3.886   ok
+   zone     6-10: bins  8, pulls  400, mean +0.02, sd 0.94 (0.8-1.25: ok)
+   zone    10-15: bins 10, pulls  500, mean -0.08, sd 0.99 (0.8-1.25: ok)
+   zone    15-22: bins 14, pulls  700, mean +0.02, sd 1.01 (0.8-1.25: ok)
+   zone  22-27.5: bins  3, pulls  150, mean +0.10, sd 1.05 (0.8-1.25: ok)
+   zone    >27.5: no bins in this zone: not evaluable, not counted
+   -> truth formB_canonical_s1: bias rule PASS, pull rule PASS -> PASS
+  truth halo_1.17e12_s0.895: 35 bins; bias over sets A+B, pulls over set B against sigma_rand = max(bootstrap, sigma_mock x V)
+     R   n_real   bias %   bias km/s  sigma km/s  rule-ok
+     6.25    100  +0.094    +0.219     1.922   ok
+     6.75    100  +0.070    +0.163     2.003   ok
+     7.22    100  -0.007    -0.017     1.935   ok
+     7.83    100  +0.018    +0.043     1.721   ok
+     8.22    100  -0.051    -0.119     1.651   ok
+     8.76    100  -0.012    -0.029     1.687   ok
+     9.26    100  -0.024    -0.055     1.610   ok
+     9.75    100  -0.017    -0.039     1.599   ok
+    10.25    100  -0.031    -0.070     1.581   ok
+    10.75    100  +0.020    +0.044     1.560   ok
+    11.25    100  -0.018    -0.041     1.531   ok
+    11.75    100  +0.014    +0.031     1.525   ok
+    12.24    100  +0.021    +0.048     1.516   ok
+    12.74    100  +0.029    +0.065     1.524   ok
+    13.23    100  -0.047    -0.103     1.527   ok
+    13.74    100  +0.008    +0.018     1.524   ok
+    14.23    100  +0.022    +0.048     1.545   ok
+    14.73    100  -0.001    -0.003     1.644   ok
+    15.23    100  -0.027    -0.058     1.695   ok
+    15.72    100  +0.043    +0.091     1.763   ok
+    16.24    100  +0.005    +0.011     1.880   ok
+    16.77    100  -0.047    -0.099     2.090   ok
+    17.22    100  -0.010    -0.021     2.081   ok
+    17.77    100  +0.102    +0.213     2.229   ok
+    18.27    100  +0.072    +0.149     2.313   ok
+    18.75    100  +0.079    +0.165     2.391   ok
+    19.23    100  -0.012    -0.026     2.510   ok
+    19.72    100  -0.073    -0.150     2.501   ok
+    20.23    100  -0.143    -0.294     2.597   ok
+    20.75    100  -0.187    -0.382     2.975   ok
+    21.22    100  +0.116    +0.236     3.210   ok
+    21.74    100  -0.051    -0.105     3.670   ok
+    22.44    100  +0.067    +0.136     3.446   ok
+    23.37    100  -0.087    -0.174     3.682   ok
+    26.18    100  +0.149    +0.294     3.960   ok
+   zone     6-10: bins  8, pulls  400, mean -0.02, sd 1.02 (0.8-1.25: ok)
+   zone    10-15: bins 10, pulls  500, mean -0.01, sd 0.97 (0.8-1.25: ok)
+   zone    15-22: bins 14, pulls  700, mean -0.04, sd 0.97 (0.8-1.25: ok)
+   zone  22-27.5: bins  3, pulls  150, mean -0.08, sd 0.94 (0.8-1.25: ok)
+   zone    >27.5: no bins in this zone: not evaluable, not counted
+   -> truth halo_1.17e12_s0.895: bias rule PASS, pull rule PASS -> PASS
+  truth SB1_DR4_diag_smooth_cubic: 35 bins; bias over sets A+B, pulls over set B against sigma_rand = max(bootstrap, sigma_mock x V)
+     R   n_real   bias %   bias km/s  sigma km/s  rule-ok
+     6.25    100  +0.080    +0.184     1.912   ok
+     6.75    100  -0.012    -0.027     2.013   ok
+     7.22    100  +0.003    +0.008     1.928   ok
+     7.83    100  -0.064    -0.147     1.711   ok
+     8.22    100  -0.018    -0.041     1.609   ok
+     8.76    100  -0.059    -0.135     1.713   ok
+     9.26    100  -0.029    -0.067     1.636   ok
+     9.75    100  -0.029    -0.067     1.588   ok
+    10.25    100  -0.047    -0.107     1.593   ok
+    10.75    100  -0.016    -0.037     1.557   ok
+    11.25    100  -0.030    -0.069     1.536   ok
+    11.75    100  -0.010    -0.023     1.535   ok
+    12.24    100  -0.014    -0.032     1.506   ok
+    12.74    100  -0.018    -0.041     1.494   ok
+    13.23    100  +0.012    +0.028     1.495   ok
+    13.74    100  -0.057    -0.126     1.514   ok
+    14.23    100  -0.017    -0.037     1.527   ok
+    14.73    100  -0.068    -0.150     1.635   ok
+    15.23    100  -0.051    -0.112     1.657   ok
+    15.72    100  -0.040    -0.088     1.746   ok
+    16.24    100  -0.150    -0.326     1.924   ok
+    16.77    100  -0.095    -0.204     2.080   ok
+    17.22    100  -0.096    -0.206     2.103   ok
+    17.77    100  -0.091    -0.193     2.173   ok
+    18.27    100  -0.140    -0.295     2.287   ok
+    18.75    100  -0.112    -0.235     2.443   ok
+    19.23    100  -0.108    -0.226     2.533   ok
+    19.72    100  -0.051    -0.106     2.566   ok
+    20.23    100  -0.164    -0.335     2.676   ok
+    20.75    100  -0.127    -0.258     2.955   ok
+    21.22    100  -0.065    -0.132     3.289   ok
+    21.74    100  -0.312    -0.622     3.575   ok
+    22.44    100  -0.318    -0.624     3.520   ok
+    23.37    100  +0.154    +0.296     3.561   ok
+    26.18    100  +1.454    +2.587     4.207   FAIL
+   zone     6-10: bins  8, pulls  400, mean -0.04, sd 0.95 (0.8-1.25: ok)
+   zone    10-15: bins 10, pulls  500, mean -0.11, sd 0.95 (0.8-1.25: ok)
+   zone    15-22: bins 14, pulls  700, mean -0.16, sd 0.97 (0.8-1.25: ok)
+   zone  22-27.5: bins  3, pulls  150, mean +0.25, sd 1.05 (0.8-1.25: ok)
+   zone    >27.5: no bins in this zone: not evaluable, not counted
+   -> truth SB1_DR4_diag_smooth_cubic: bias rule FAIL, pull rule PASS -> FAIL
+G2' (STAND-IN): formB_canonical_s1: PASS; halo_1.17e12_s0.895: PASS; SB1_DR4_diag_smooth_cubic: FAIL -> FAIL -> NO VERDICT (KNOWN ANSWER), with the as-computed word printed after it
+This is a rehearsal on a stand-in, run after AMENDMENT_A1.md was committed. The real G2' runs on design B's positions (--gate-g2).
