@@ -91,13 +91,11 @@ def certify(L, s):
 def lean_file(name, C, claim, twin=False):
     def row(aI):
         return "[" + ", ".join(f"({i}, {v})" for i, v in sorted(aI.items())) + "]"
-    L = [HDR, f"\nnamespace {name}\nopen KLP1\n"]
+    L = [HDR, f"\nnamespace {name}\nopen KLP1\n", "set_option maxRecDepth 1000000", "set_option maxHeartbeats 0"]
     L.append(f"def cD : List ℤ := [{', '.join(str(v) for v in C['cD'])}]")
     L.append("def prog : List (Row × ℤ) := [\n  " + ",\n  ".join(f"({row(a)}, {b})" for a, b in C["prog"]) + "]")
     L.append(f"def lams : List ℤ := [{', '.join(str(v) for v in C['lams'])}]")
     n = C["n"]
-    L.append("set_option maxRecDepth 1000000")
-    L.append("set_option maxHeartbeats 0")
     L.append(f"theorem c_len : cD.length = {n} := by decide +kernel")
     L.append("theorem c_nn : lams.all (fun l => decide (0 ≤ l)) = true := by decide +kernel")
     L.append(f"theorem c_idx : prog.all (fun c => c.1.all (fun p => decide (p.1 < {n}))) = true := by decide +kernel")
