@@ -1,0 +1,51 @@
+H2N2 Lean run log (criteria 87be9cbf08). Certified under the stated hypotheses: the finite-sum / pointwise implication from the background inequalities to the bound (T1-T5, exact-rational edge instances). Not certified: the elimination and integration step (Woodbury, boundary terms), operator monotonicity of the inverse, the compactness / Weyl sharpness argument, f'' >= 0 on pieces 2-4 of the blend (H2N1's exact Sturm counts), or that I3-I5 hold on the backgrounds.
+Toolchain: Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+lean-toolchain: leanprover/lean4:v4.34.0-rc2; Mathlib rev 85e3a25e006c35636f0e53b0e9296caca2685bc0; project folder fable_independent_2026/lean_2026 used unchanged (no lake update / lake clean).
+
+Commands (run from fable_independent_2026/lean_2026):
+  lake env lean ../../closure_2026_12_04/H2N2_h2_step2_analytic_bound/H2N2.lean
+  lake env lean ../../closure_2026_12_04/H2N2_h2_step2_analytic_bound/H2N2_MUTATE.lean
+
+sha256:
+c8af7eaa2279bb7e3bc42abfde92c8bcc6b6a46c0185eae8329bc463432fe16f  H2N2.lean
+9642dcc5214abad20e7323f57906a32eb9b0be38f2327bf3acc73d14f94b9fab  H2N2_MUTATE.lean
+
+=== H2N2.lean ===
+exit 0
+
+=== H2N2_MUTATE.lean (must fail) ===
+../../closure_2026_12_04/H2N2_h2_step2_analytic_bound/H2N2_MUTATE.lean:23:66: error: linarith failed to find a contradiction
+ι : Type u_1
+s : Finset ι
+m Q c : ℝ
+G u : ι → ℝ
+hm : 0 ≤ m
+hQ : 0 ≤ Q
+h1 : c * ∑ i ∈ s, u i ^ 2 = ∑ i ∈ s, c * u i ^ 2
+i : ι
+hi : i ∈ s
+a✝ : G i < c
+⊢ False
+failed
+../../closure_2026_12_04/H2N2_h2_step2_analytic_bound/H2N2_MUTATE.lean:32:53: error: linarith failed to find a contradiction
+K G c q k : ℝ
+hq : 0 < q
+hk : 0 < k
+hGc : c ≤ G
+e : 1 / q - K / k = (k - K * q) / (q * k)
+a✝ : k - K * q < 0
+⊢ False
+failed
+../../closure_2026_12_04/H2N2_h2_step2_analytic_bound/H2N2_MUTATE.lean:41:2: error: linarith failed to find a contradiction
+K G c q k : ℝ
+hq : 0 < q
+hk : 0 < k
+hKq : K * q ≤ k
+hc : 0 < c
+hGc : G ≤ -c
+e : 1 / q - K / k = (k - K * q) / (q * k)
+this : 0 ≤ (k - K * q) / (q * k)
+a✝ : G + 1 / q - K / k < c
+⊢ False
+failed
+exit 1
