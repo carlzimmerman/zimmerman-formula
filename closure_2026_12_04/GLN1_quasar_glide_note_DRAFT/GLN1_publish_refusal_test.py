@@ -13,6 +13,8 @@ Part 2: decision-file fixtures passed to the script's own decision_gate() withou
 must pass decision_gate() alone (nothing else runs).
 Part 3: resume fixtures through resume_check(). Part 4: the post-decision gates in --check with the decision gate forced to
 pass (they run the audit in a subprocess; no token, helper or network in this process).
+Scope: the guards watch this process only; git subprocesses and the audit subprocess of Part 4 are not watched, and a
+token taken from an environment variable would not be seen by the file-name guard (review finding 15).
 Output: GLN1_publish_refusal_test.out (no paths). kappa = 1/2 and 5.41 FITTED. Adopts nothing.
 """
 import socket
@@ -59,7 +61,8 @@ for label, fn in (("io.open_code", lambda: io.open_code(HELPER_PATH)),
 del CALLS[:]
 
 KIT = "closure_2026_12_04/GLN1_quasar_glide_note_DRAFT/"
-OTHER = "closure_2026_12_03/OWNER_DECISION_2026-12-03_OORT4_FOURTH_COMET_RUN.md"   # a real, committed owner decision on another question
+OTHER = "closure_2026_12_04/OWNER_DECISION_2026-12-04_KIL1_ZENODO_DEPOSIT.md"   # a real, committed owner decision on another question, in the right folder (review finding 15)
+OTHER_DIR = "closure_2026_12_03/OWNER_DECISION_2026-12-03_OORT4_FOURTH_COMET_RUN.md"   # a committed owner decision outside closure_2026_12_04/
 CASES = [
     ("no mode", []),
     ("both modes", ["--check", "--publish", "--owner-permission-recorded", OTHER]),
@@ -71,6 +74,7 @@ CASES = [
     ("a dated owner decision on another question (no decision line)", ["--publish", "--owner-permission-recorded", OTHER]),
     ("--check mode with that decision", ["--check", "--owner-permission-recorded", OTHER]),
     ("--resume without a deposition id", ["--publish", "--owner-permission-recorded", OTHER, "--resume"]),
+    ("a dated owner decision outside closure_2026_12_04/", ["--publish", "--owner-permission-recorded", OTHER_DIR]),
 ]
 out = ["GLN1 publish refusal test (DRAFT, NOT PUBLISHED; sockets off, audit hook on helper / token opens, helper spec blocked)"]
 ok_all = all(ok for _, ok in SELF)

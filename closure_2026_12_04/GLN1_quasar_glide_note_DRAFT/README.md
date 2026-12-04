@@ -2,23 +2,24 @@
 
 **DRAFT, NOT PUBLISHED.** Nothing is deposited. Zenodo has never been contacted from this kit, and no token has been read.
 Drafted 2026-12-04 at the coordinating session's request. That request is not permission to publish. Publishing is the
-owner's act and needs his separate word, recorded as below. An independent review and a second reference check are still
-to come.
+owner's act and needs his separate word, recorded as below.
 
-**The note.** `GLN1_quasar_glide_2026.pdf` (4 pages): "The Gaia DR4 Quasar Glide and the Circular-Orbit Acceleration at
-the Sun: a Quantified Excess". It re-states numbers from QAC1 (the record's DR4 glide), QAC2 (where the excess lives), QAC3
-(the Gaia Collaboration's paper, PROVISIONAL), QAC4 (prior art, PROVISIONAL), MWD1 (the record's own DR4 V_c(R0), a
-self-built curve), DR4MJ1 and MWR1 (where the record uses the glide). It makes no new measurement; every number is read by
-`GLN1_sources.py` at the public commit 38e43279fa (origin/main), each blob equal to the disk bytes. Its own arithmetic
-(differences, per cents, quadrature errors, sigma distances, one unit conversion) is recomputed by the audit and
-certified in Lean. It compares no theory of gravity; QAC1's model-band labels are deliberately not printed. Frozen word
-printed first: QAC2 NO WORD (split and release test; supplementary joint fit NO WORD). A NEW standalone record if
-published, related to DR4FIRST1 (10.5281/zenodo.24808043) and DR4XA1 (10.5281/zenodo.24798824), as WBD1 is.
+**Revised** after the independent review (`REVIEW_INDEPENDENT.md`; response in `REVIEW_RESPONSE.md`) and the second
+reference check (`closure_2026_12_04/GLN1C_reference_check/REFCHECK.md`), under departure D1 (`DEPARTURES.md`, committed
+alone first). The coordinating session corrected its brief: the note now discloses the authors' stake (section 1).
 
-Headline (1e-10 m/s^2; R0 = 8.178 kpc): record glide 2.668 +- 0.049 (stat); record V_c^2/R0 2.093; printed expectation
-2.212 (6.98 +- 0.12 km/s/Myr); Collaboration a_X 2.681 +- 0.063 (8.46 +- 0.20 km/s/Myr). Differences +27.5 % (S 11.7,
-M 6.9, F 4.3 sigma), +20.6 % (M 6.9, F 3.6), +21.2 % (M 6.3, F 3.6), +28.1 % (M 6.6, F 4.2). Treatments: S statistical
-only; M every stated measurement error; F M plus QAC1's 4 % model floor.
+**The note.** `GLN1_quasar_glide_2026.pdf` (6 pages): "The Gaia DR4 Quasar Glide and the Circular-Orbit Acceleration at
+the Sun: a Quantified Excess". It re-states numbers from QAC1 (the record's DR4 glide and its frozen labels), QAC2 (where
+the excess lives), QAC3 (the Gaia Collaboration's paper, PROVISIONAL), QAC4 and GLN1C (prior art and the second reference
+check, PROVISIONAL), MWD1 and DR4MWV1 (the record's own DR4 V_c(R0), a self-built curve, with two errors), DR4MJ1 and MWR1
+(where the record uses the glide). It makes no new measurement; every number is read by `GLN1_sources.py` at the public
+commit b7e1302c13 (origin/main), each blob equal to the disk bytes and to its blob at the first pin 38e43279fa. Frozen word
+first: QAC2 NO WORD. A NEW standalone record if published, related to DR4FIRST1 (10.5281/zenodo.24808043) and DR4XA1
+(10.5281/zenodo.24798824), as WBD1 is.
+
+Headline (summary, first sentence): 20.6 to 28.2 % above V_c^2/R0, 2.7 to 6.9 sigma under treatments M and F and the
+record's two errors for its circular speed; on the same sources DR4 sits +0.286 +- 0.148e-10 m/s^2 above DR3, 50 % of the
+first difference, and no treatment contains a large-scale astrometric systematic of that kind.
 
 ## Rebuild and check
 
@@ -49,42 +50,40 @@ is committed.
 
 ## What a person must check before any publication
 
-1. **References.** One PROVISIONAL web look-up (QAC4), read through a summariser; the note prints each entry of QAC4's
-   per-entry table with QAC4's own label (READ ON THE PAGE / PARTLY READ / NOT FOUND) and the fields QAC4 records. No
-   second reference check has been run for GLN1 yet. The owner's own read of the Gaia DR4 glide paper (arXiv 2612.06165),
-   the EDR3 paper's expected value (6.98 +- 0.12 km/s/Myr, Sect. 3), Bovy's V0, and each quoted sentence is needed.
-2. **The Gaia acknowledgement** is printed as WBD1 prints it (from the DR4 credit page via WBD1C's REFCHECK.md); the two
-   Gaia reference lines are WBD1's. No DR4 data DOI is printed (none was found for WBD1).
-3. **The record's V_c(R0)** is from a curve self-built by this project and moves one-for-one with the frame's v_y; say so
-   wherever the note is quoted.
-4. **The repository's address is not printed** (it contains an account name). Naming it is the owner's choice.
-5. **Author block and licence** are copied from WBD1's metadata and note (cc-by-4.0); confirm.
-
-## Choices and what is left out
-
-- QAC1's frozen labels compare model bands (form B and a predicted halo); the brief forbids any statement that favours or
-  disfavours a theory, so the note says those labels exist and are not part of it, and prints none of them. DR4MJ1's model
-  odds are left out for the same reason; only its frozen reason for leaving the glide out of the carrying joint is quoted.
-- QAC1's RED_TEAM.md literature values (Eilers 229.0, GRAVITY + Sgr A* 234.8 / 236.3, the "DR4 self-built 229.2 +- 9.8")
-  are from memory and are not used; the record's expectation is MWD1's later V_c(R0) row.
-- The vertical and azimuthal glide components are printed as information only; no expectation is compared for them.
+1. **References.** Two PROVISIONAL web look-ups (QAC4, then GLN1C's REFCHECK.md); 116 of 122 printed fields matched a
+   second read (28 on arxiv.org only), 0 differ. **Six fields were NOT READ a second time and are left for a person:** the
+   arXiv id of [5] Titov & Lambert 2013 (1310.2723); the authors and year of MacMillan 2014 and of Titov & Lambert 2016 in
+   [6] (four fields; values known only from other papers' tables); the "2021" of Bovy "2020/2021" in [13]. Also NOT READ:
+   the Collaboration's bootstrap-error statement and the "towards the Galactic centre" label of a_X ([1]), and the LMC term's
+   direction in the EDR3 paper ([3]). REFCHECK.md section D lists titles and DOIs seen on one page for a person to add.
+2. **"Sect. 4 of" (review finding 9).** The DR4 paper says its glide is higher than expected from "Sect. 4 of" the EDR3
+   paper; QAC4 read the expected value in that paper's HTML Sects. 3.1-3.5 and REFCHECK.md in Sect. 3.1. The note's
+   identification of that expectation with 6.98 km/s/Myr rests on this; check the numbering in the source.
+3. **The owner's own read** of the DR4 glide paper (arXiv 2612.06165), of the EDR3 expected value, of Bovy's V0 and of each
+   quoted sentence; and of the Y / Z sign conventions (the note uses QAC3's axis names).
+4. **The record's V_c(R0)** is from a curve self-built by this project, moves one-for-one with the frame's v_y, and has two
+   record errors (3.44 and 9.80 km/s); which is the better estimate is for the MWD1 / MWB1 owners (review, "Not checked").
+5. **The Gaia acknowledgement** is printed as WBD1 prints it; no DR4 data DOI is printed. **The repository's address is
+   not printed** (it contains an account name). **Author block and licence** are copied from WBD1 (cc-by-4.0); confirm.
+6. **Fetch before the pre-publication audit.** The audit compares with the local origin/main and prints which commit; run
+   `git fetch origin` first (review O25; not done inside the audit, because the publish gate and the refusal test run it).
+7. **The refusal test's guards watch its own process only**: git and the audit subprocess are not watched, and a token read
+   from an environment variable would not be seen by the file-name guard.
 
 ## Where the source files read differently (report only)
 
-1. QAC1 RED_TEAM.md quotes the DR4 self-built curve as V_c = 229.2 +- 9.8 km/s at 8.178 kpc; MWD1's later information row
-   gives 229.81 +- 0.20 (stat) +- 3.44 (syst). The note uses MWD1's.
-2. QAC4 labels the Gaia DR4 astrometric-solution paper (arXiv 2612.03167) "NOT FOUND on the page (search excerpt only)"
-   (for the specific 5 uas/yr sentence); QAC3 read its abstract and HTML in parts. The note prints QAC4's label.
+1. QAC1 RED_TEAM.md rounds the earlier self-built V_c(R0) to 229.2 +- 9.8; BLIND_RERUN.md prints 229.15 +- 9.80, which the
+   note uses (the earlier README called it "from memory"; that was wrong: `qac1_redteam_vc.py` reads it from DR4MWV1).
+2. QAC4 labels arXiv 2612.03167 "NOT FOUND on the page (search excerpt only)"; QAC3 read it in parts; REFCHECK.md matched
+   its title on ESA's list. The note prints both labels and says what QAC4's refers to.
 3. QAC3: the paper's CRF4 has 2,827,696 sources against QAC1's 2,827,692 rows read; cause not known.
-4. QAC4: secondary sources differ on Xu et al. 2012's error (0.32 / 0.4) and Titov & Lambert 2013's amplitude (6.4 / 6.3);
-   Akhmetov et al.'s pixelised Galactic amplitude is 5.595 +- 0.105 in its table and 5.594 +- 0.110 in its Sect. 4.2.
-5. QAC4 marks the record's bar term (1-2 % of the radial force, RED_TEAM.md) DIFFERS from the page (0.6-1.3 %, azimuthal),
-   and Eilers et al.'s systematic DIFFERS (record 2 %; page 2-5 %, under 3 % at the Sun).
-6. QAC4's lane arithmetic (+21.2 %, 6.3 sigma for a_X against 6.98) equals the note's third row under M (certified in Lean).
+4. QAC4's "maser proper motions and parallaxes" for MacMillan et al. against the Crossref abstract's "astrometric
+   measurements" (REFCHECK.md B.27); the note prints only the numbers.
+5. The review's 63 % share against the printed expectation; this kit computes 59 % (0.286 / (2.701 - 2.212)).
 
 ## Files
 
-`FROZEN_CRITERIA.md` (committed alone first), `GLN1_sources.py`, `GLN1_note_body.tex`, `GLN1_build.py` (-> facts, TeX /
+`FROZEN_CRITERIA.md` (committed alone first), `DEPARTURES.md` (D1, committed alone), `REVIEW_INDEPENDENT.md`, `REVIEW_RESPONSE.md`, `GLN1_sources.py`, `GLN1_note_body.tex`, `GLN1_build.py` (-> facts, TeX /
 PDF, Lean and mutant, compile outputs, metadata, archive, manifest, `GLN1_commit_map.json`), `GLN1_audit.py`,
 `GLN1_publish.py` (gates copied from WBD1_publish.py), `GLN1_publish_refusal_test.py`, and their outputs.
 

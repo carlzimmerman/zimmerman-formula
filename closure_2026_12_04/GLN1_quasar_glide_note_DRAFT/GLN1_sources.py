@@ -20,7 +20,8 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. 
 """
 import hashlib, json, os, re, subprocess, sys
 
-PIN = "38e43279fa"                         # origin/main as fetched before FROZEN_CRITERIA.md was committed
+PIN = "b7e1302c13"                         # origin/main holding the review and REFCHECK.md (DEPARTURES D1; was 38e43279fa)
+OLD_PIN = "38e43279fa"                     # every source that existed there must be byte-equal at PIN (D1)
 Q1 = "closure_2026_12_02/QAC1_quasar_solar_acceleration/"
 Q2 = "closure_2026_12_04/QAC2_where_the_glide_excess_lives/"
 Q3 = "closure_2026_12_04/QAC3_collaboration_glide_paper_read/READ.md"
@@ -33,9 +34,11 @@ WBT = "closure_2026_12_04/WBD1_wide_binary_distance_note_DRAFT/WBD1_wide_binary_
 RC = "closure_2026_12_04/WBD1C_reference_check/REFCHECK.md"
 F1R = "closure_2026_12_03/DR4FIRST1_first_measurements_kit/DR4FIRST1_record.json"
 XA1R = "closure_2026_12_03/DR4XA1_excess_anatomy_note/deposit/DR4XA1_record.json"
-LANE_FILES = [Q1 + f for f in ("qac1_dr4.json", "qac1_dr4.out", "RESULT.md", "FROZEN_CRITERIA.md")] + \
+RC2 = "closure_2026_12_04/GLN1C_reference_check/REFCHECK.md"
+BR = "closure_2026_12_02/DR4MWV1_milky_way_blind_rerun/BLIND_RERUN.md"
+LANE_FILES = [Q1 + f for f in ("qac1_dr4.json", "qac1_dr4.out", "RESULT.md", "FROZEN_CRITERIA.md", "RED_TEAM.md", "qac1_redteam_vc.out")] + \
              [Q2 + f for f in ("qac2_run.json", "qac2_run.out", "RESULT.md", "FROZEN_CRITERIA.md", "DEPARTURES.md")] + \
-             [Q3, Q4, MW + "run/vc_r0_info.json", MW + "run/vc_r0_info.out", MW + "RESULT.md",
+             [Q3, Q4, MW + "run/vc_r0_info.json", MW + "run/vc_r0_info.out", MW + "RESULT.md", MW + "DEPARTURES.md", BR, RC2,
               MJ + "FROZEN_CRITERIA.md", MJ + "RESULT.md", MR + "mwr1_run.out", MR + "RESULT.md"]
 RECORD_WIDE = [WBM, WBT, RC, F1R, XA1R]
 SOURCES = LANE_FILES + RECORD_WIDE
@@ -55,6 +58,28 @@ REFS4 = (("GDR4", "Gaia DR4 (Klioner et al.) 2026", 14), ("AKH", "Akhmetov et al
          ("VC", "Poder et al. 2023; Fedorov et al. 2025; Feng et al. 2025; Zavada & Piska 2026", None),
          ("E20", "Eilers et al. 2020 (spirals)", None))
 GAIA_REFS = (("GMIS", "The Gaia mission"), ("GREL", "Gaia Data Release 4: Content and properties"))
+# Author diacritics as REFCHECK.md (GLN1C) shows them; each target must appear in REFCHECK.md
+DIAC = (("Krasna", "Krásná"), ("Schoenrich", "Schönrich"), ("Poder", "Põder"), ("Piska", "Píška"), ("Korzynski", "Korzyński"))
+# REFCHECK.md's NOT READ fields per reference number (descriptors as its field count states them; checked by the audit)
+NOTREAD = {5: "arXiv id", 6: "MacMillan 2014 authors and year, Titov & Lambert 2016 authors and year", 13: "\"2021\" of \"2020/2021\""}
+
+
+def diac(t):
+    for a, b in DIAC:
+        t = t.replace(a, b)
+    return t
+
+
+def rc2_label(rc, n):
+    """The second-check label of reference n from REFCHECK.md's own field count (NOT READ fields; arXiv-only MATCHES)."""
+    cnt = _flat(rc[rc.index("**Field count**"):rc.index("## B. Numbers")])
+    same = {int(x) for x in re.findall(r"\[(\d+)\]", cnt[cnt.index("same site):"):])}
+    nr = {int(x) for x in re.findall(r"\[(\d+)\]", cnt[cnt.index("NOT READ **"):cnt.index("Of the 116")])}
+    if n in nr:
+        return "second check: read on two pages except the " + NOTREAD[n] + " (read on one page)"
+    if n in same:
+        return "second check: read on two pages, both arXiv"
+    return "second check: read on two pages"
 
 
 def git(root, *args):
@@ -141,7 +166,16 @@ def facts(root):
     V["q1.b30"], V["q1.s_b30"] = _num(m.group(1)), _num(m.group(2))
     m = _m(t, r"R1 rehearsal \(DR3\) \| A = (" + NUM + r") \+- (" + NUM + r") against Klioner\+21's (" + NUM + r") \+- (" + NUM + r")")
     V["q1.r1.A"], V["q1.r1.sA"], V["q1.r1.ref"], V["q1.r1.sref"] = (_num(x) for x in m.groups())
-    V["q1.rows"] = _num(_one(R(Q1 + "qac1_dr4.out"), r"dr4: (\d+) rows read"))
+    V["q1.n5"] = _num(_one(t, r"\(5-parameter: ([0-9,]+) sources, uninformative\)"))
+    text("q1.rt.read", Q1 + "RESULT.md", _one(t, r"(Read against the direct V_c, both forms are CONSISTENT and the comparison is LEVEL on both footings)\."))
+    o1 = R(Q1 + "qac1_dr4.out")
+    V["q1.rows"] = _num(_one(o1, r"dr4: (\d+) rows read"))
+    for ft in ("canonical", "alt"):
+        W[f"q1.label.{ft}"] = _one(o1, r"LABEL \[" + ft + r"\]: (form B [A-Z ]+; LCDM predicted halo [A-Z ]+; like for like: [A-Z ]+?) (?:\[|A1)"); WS[f"q1.label.{ft}"] = Q1 + "qac1_dr4.out"
+        W[f"q1.A1.{ft}"] = _one(o1, r"A1 LABEL \[" + ft + r"\] \(secondary, central baryons s = 1\): ([A-Z ]+?)(?: \[|$| A1)"); WS[f"q1.A1.{ft}"] = Q1 + "qac1_dr4.out"
+    t = R(Q1 + "RED_TEAM.md")
+    m = _m(t, r"DR4 self-built curve \(DR4MWV1, MWB1 detail\): 229\.2 \+- 9\.8 at R0 8\.178 \| (" + NUM + r") \+- (" + NUM + r") \| \+28 % \| (" + NUM + r") sigma \| (" + NUM + r") sigma \|")
+    V["rt.g"], V["rt.s"], V["rt.zM"], V["rt.zF"] = (_num(x) for x in m.groups())
     t = R(Q1 + "FROZEN_CRITERIA.md")
     V["q1.floor_pct"] = _num(_one(t, r"sigma_floor \(model side, the Sun's peculiar acceleration from non-axisymmetric pulls and the LMC\): (\d+) % of the measured g_R"))
     V["q1.lmax_base"] = _num(_one(t, r"\*\*Baseline l_max = (\d+)\.\*\*"))
@@ -172,6 +206,12 @@ def facts(root):
         V[f"q2.pair.lmax.{L}"] = p["ladder"][str(L)]
     V["q2.path2.D1"], V["q2.path2.D2"] = d["table"][0]["D"], d["path2"]["D2"]
     text("q2.path2", out2, _one(R(out2), r"same threshold decision (?:True|False) -> ([A-Z]+)"))
+    pw = [r_ for r_ in d["table"] if r_["power"] >= 0.8]
+    text("q2.powered", out2, ", ".join(r_["part"] for r_ in pw))
+    text("q2.nocol", Q2 + "RESULT.md", _one(R(Q2 + "RESULT.md"), r"(No colour or redshift column exists in the files); those splits were not done"))
+    text("q2.toy", Q2 + "RESULT.md", _one(R(Q2 + "RESULT.md"), r"(The contamination model is a toy: three reflex populations, one distance law each, no intrinsic streaming of the stars beyond the solar motion)"))
+    text("q2.hide", Q2 + "RESULT.md", _one(R(Q2 + "RESULT.md"), r"(a systematic of about 0\.5e-10 that lives in a part of the sky could hide in most splits)"))
+    text("q2.mocklow", Q2 + "RESULT.md", _one(R(Q2 + "RESULT.md"), r"so (the mock sds could be slightly low)"))
     V["q2.contam.min"] = min(c_["dgR"] for c_ in d["contamination"])
     V["q2.contam.max"] = max(c_["dgR"] for c_ in d["contamination"])
     t = R(Q2 + "FROZEN_CRITERIA.md")
@@ -200,6 +240,12 @@ def facts(root):
     text("c3.not_mentioned", Q3, _one(t, r"- (Galactic circular speed, R0, Sgr A\*'s proper motion, the bar, spiral arms, non-equilibrium terms): \*\*not mentioned\*\*"))
     text("c3.edr3why", Q3, _one(t, r"The authors suspect (unaccounted systematics in the astrometry affecting the glide, its uncertainty, or both)"))
     text("c3.lmax_arb", Q3, _one(t, r"chosen (\"somewhat arbitrarily\")"))
+    m = _m(t, r"\| g_Y \(direction of rotation\) \| " + NUM + r" \+- " + NUM + r" microarcsec/yr; a_Y = (" + NUM + r") \+- (" + NUM + r") km/s/Myr \|")
+    V["c3.aY"], V["c3.s_aY"] = _num(m.group(1)), _num(m.group(2))
+    m = _m(t, r"\| g_Z \(north Galactic pole\) \| " + NUM + r" \+- " + NUM + r" microarcsec/yr; a_Z = (" + NUM + r") \+- (" + NUM + r") km/s/Myr \|")
+    V["c3.aZ"], V["c3.s_aZ"] = _num(m.group(1)), _num(m.group(2))
+    text("c3.believe", Q3, _one(t, r"they believe (DR4 systematics are considerably smaller than EDR3's, so the DR4 uncertainties may be more realistic)"))
+    text("c3.mainly", Q3, _one(t, r"amplitude different at about 2 sigma, (attributed mainly to systematic errors in the EDR3 proper motions)"))
     text("c3.lmc", Q3, _one(t, r"it departs from simple Galactic-potential models (\"in the general direction of the LMC and SMC\")"))
 
     # ------------------------------------------------------------------ QAC4: prior art and the printed expectation (PROVISIONAL)
@@ -207,7 +253,20 @@ def facts(root):
     m = _m(t, r"\*\*-(" + NUM + r") \+- (" + NUM + r") km/s/Myr = (" + NUM + r") \+- (" + NUM + r") uas/yr\*\*")
     V["c4.exp"], V["c4.s_exp"], V["c4.exp_uas"], V["c4.s_exp_uas"] = (_num(x) for x in m.groups())
     V["c4.exp_R0"] = _num(_one(t, r"expected centripetal term from R0 = (" + NUM + r") \+- " + NUM + r" \(stat\)"))
-    V["c4.sgra"] = _num(_one(t, r"the Sgr A\* proper motion -(" + NUM + r") \+- " + NUM + r" mas/yr along the plane \(Reid & Brunthaler 2020\)"))
+    V["c4.sgra"] = _num(_one(t, r"the Sgr A\* proper motion (-" + NUM + r") \+- " + NUM + r" mas/yr along the plane \(Reid & Brunthaler 2020\)"))
+    V["c4.k474"] = _num(_one(t, r"lane arithmetic: (" + NUM + r") x 6\.411 x 8\.178 - 12\.24 = "))
+    m = _m(t, r"expected vector from \(\+(" + NUM + r"), (" + NUM + r"), (" + NUM + r")\) to \(\+(" + NUM + r"), (" + NUM + r"), (" + NUM + r")\)")
+    V["c4.X_lo"], V["c4.Y_a"], V["c4.Z_a"], V["c4.X_hi"], V["c4.Y_b"], V["c4.Z_b"] = (_num(x) for x in m.groups())
+    text("c4.edr3_verdict", Q4, _one(t, r"Verdict as printed: \"(our estimate of the solar system acceleration agrees with the theoretical expectations from galactic dynamics)\""))
+    V["c4.edr3_meas"], V["c4.s_edr3_meas"] = (_num(x) for x in _m(t, r"galactic dynamics\" \((" + NUM + r") \+- (" + NUM + r") measured\)").groups())
+    m = _m(t, r"R = 8\.4 \+- 0\.6 kpc, V = 254 \+- 16 km/s it is (" + NUM + r") uas/yr; de Grijs & Bono \(2016\) give an expected range (" + NUM + r")-(" + NUM + r") uas/yr")
+    V["c4.tk_reid"], V["c4.tk_dg_lo"], V["c4.tk_dg_hi"] = (_num(x) for x in m.groups())
+    text("c4.tk_flag", Q4, _one(t, r"but (the page did not show them flagging it as too high)"))
+    m = _m(t, r"the VLBI estimates (" + NUM + r")-(" + NUM + r") are described as close to independent estimates of (" + NUM + r")-(" + NUM + r") uas/yr")
+    V["c4.mac_lo"], V["c4.mac_hi"], V["c4.mac_ind_lo"], V["c4.mac_ind_hi"] = (_num(x) for x in m.groups())
+    text("c4.kou", Q4, _one(t, r"dipole \"(in mild tension, at the level of 2-3 sigma, with the constant-in-redshift signature)\""))
+    m = _m(t, r"Akhmetov's pixelised Galactic (" + NUM + r") \+- (" + NUM + r") against 4\.80 \+- 0\.08 is \+(" + NUM + r") %, (" + NUM + r") sigma")
+    V["c4.akhA"], V["c4.s_akhA"], V["c4.la_akh_pct"], V["c4.la_akh_z"] = (_num(x) for x in m.groups())
     V["c4.vsun"] = _num(_one(t, r"the Schoenrich et al\. \(2010\) correction (" + NUM + r") \+- 2 km/s"))
     V["c4.exp_V"] = _num(_one(t, r"lane arithmetic: 4\.74047 x 6\.411 x 8\.178 - 12\.24 = (" + NUM + r") km/s"))
     m = _m(t, r"X component (" + NUM + r") % to (" + NUM + r") % about 6\.98")
@@ -224,6 +283,8 @@ def facts(root):
     text("c4.icrf_maser", Q4, m.group(1)); V["c4.icrf"], V["c4.s_icrf"] = _num(m.group(2)), _num(m.group(3))
     text("c4.mac", Q4, _one(t, r"the VLBI estimates (5\.1-6\.4 are described as close to independent estimates of 4\.8-5\.4 uas/yr from maser proper motions and parallaxes)"))
     text("c4.bovy_high", Q4, _one(t, r"\"Suffice it to say that (the observed value of a~ is at the high end of that implied by previous measurements of V0)\""))
+    V["c4.bovyR0"] = _num(_one(t, r"with R0 = (" + NUM + r") \+- " + NUM + r" kpc: \*\*V0 = "))
+    V["c4.reidR0"] = _num(_one(t, r"\| Reid et al\. 2019 masers \| - \| R0 = (" + NUM + r") \+- "))
     V["c4.bovyV"], V["c4.s_bovyV"] = (_num(x) for x in _m(t, r"\*\*V0 = (" + NUM + r") \+- (" + NUM + r") km/s\*\*").groups())
     text("c4.titov11", Q4, _one(t, r"\"(Within the error bars, the magnitude and the direction of the dipole component agree with predictions\.)\""))
     text("c4.td17", Q4, _one(t, r"detection \"(at a lower amplitude than expected or previously measured)\""))
@@ -233,7 +294,9 @@ def facts(root):
     m = _m(t, r"acceleration \((" + NUM + r") \+- (" + NUM + r")\) e-10 m/s\^2 \| pixelised Galactic")
     V["c4.akh"], V["c4.s_akh"] = _num(m.group(1)), _num(m.group(2))
     text("c4.akh_word", Q4, _one(t, r"amplitude \"(consistent with previous determinations)\"; the 6\.4 deg offset"))
-    text("c4.akh_why", Q4, _one(t, r"the 6\.4 deg offset from the GC is (attributed to the non-axisymmetric Galactic potential)"))
+    rc2 = R(RC2)
+    text("rc2.akh_may", RC2, _one(rc2, r"the offset \(about 6\.4°\) \"(may reflect the non-axisymmetric structure of the Galactic gravitational potential)\""))
+    text("rc2.akh_lmc", RC2, _one(rc2, r"; (the LMC named as a likely contributor) \| arXiv-HTML"))
     m = _m(t, r"Poder et al\. 2023 \(A&A 676, A134\): (" + NUM + r") \+- " + NUM + r"; Fedorov et al\. 2025 \(MNRAS 2026\): (" + NUM + r") \+- " + NUM + r"; Feng et al\. 2025 \(Cepheids\): (" + NUM + r") \+- " + NUM + r"; Zavada & Piska 2026 \(Galaxies 14, 101\): (" + NUM + r") \+- ")
     vcs = [_num(x) for x in m.groups()]
     V["c4.vc_lo"], V["c4.vc_hi"] = min(vcs), max(vcs)
@@ -249,7 +312,8 @@ def facts(root):
     for key, name, arow in REFS4:
         st, urls = rows4[name]
         head, ids, label = ref_fields(name, st, urls, q4_paper(t, arow) if arow else None)
-        refs.append([key, "PRIOR_ART.md per-entry table: " + name + ((" ; table A row " + str(arow)) if arow else ""), [head] + ["arXiv " + a for a in ids], label])
+        refs.append([key, "PRIOR_ART.md per-entry table: " + name + ((" ; table A row " + str(arow)) if arow else ""), [diac(head)] + ["arXiv " + a for a in ids],
+                     rc2_label(rc2, len(refs) + 1) + "; first look-up: " + label])
 
     # ------------------------------------------------------------------ MWD1: the record's own DR4 V_c(R0) (self-built)
     d = J(MW + "run/vc_r0_info.json")["rows"]
@@ -260,17 +324,37 @@ def facts(root):
         V[f"mw.{k}.g"], V[f"mw.{k}.g_stat"], V[f"mw.{k}.g_syst"] = r_["Vc2_over_R0"] * 1e10, r_["Vc2_over_R0_stat"] * 1e10, r_["Vc2_over_R0_syst"] * 1e10
         V[f"mw.{k}.vy"], V[f"mw.{k}.vyd"] = r_["vy_sun"], r_["vy_minus_Vc"]
     V["mw.syst.vy"] = d["8.178"]["syst_halves"]["vy"]
+    V["mw.syst.dist"] = d["8.178"]["syst_halves"]["dist"]
+    t = R(MW + "DEPARTURES.md")
+    text("mw.six", MW + "DEPARTURES.md", _one(t, r"should read \*\*six\*\*: (cross term, wedge, HNU, v_y, h and distances)"))
+    V["mw.vy_pm"] = _num(_one(t, r"v_y \+-(\d+) km/s, h 16 / 84 %"))
+    t = R(BR)
+    m = _m(t, r"V\(20\) " + NUM + r" \+- " + NUM + r"; V_c\(R0\) (" + NUM + r") \+- (" + NUM + r")\.")
+    V["old.Vc"], V["old.sVc"] = _num(m.group(1)), _num(m.group(2))
+    text("old.mix", BR, _one(t, r"\*\*The bootstrap mixes the two regimes\.\*\* (In 86 of 100 resamples h is infinite)"))
+    text("old.mixend", BR, _one(t, r"(The error bars are therefore drawn from a mixture)\."))
     t = R(MW + "RESULT.md")
     V["mw.vglide"] = _num(_one(t, r"a centripetal acceleration of 2\.668e-10 m/s\^2 corresponds to V_c = (" + NUM + r") km/s at 8\.178 kpc"))
     text("mw.notgaia", MW + "RESULT.md", _one(t, r"\*\*(Not a Gaia-only number)\.\*\*"))
     text("mw.selfbuilt", MW + "RESULT.md", _one(t, r"(Self-built only); not blind to SB1's curve"))
     text("mw.moves", MW + "RESULT.md", _one(t, r"(V_c\(R0\) moves one-for-one with the adopted v_y), which comes from SB1's frame \(Sgr A\* based\)"))
+    W["mw.word"] = _one(t, r"\*\*Canonical: (NO VERDICT \(DISTANCE SCALE\));"); WS["mw.word"] = MW + "RESULT.md"
+    V["mw.ngiants"] = _num(_one(t, r"- ([0-9,]+) disc giants, 21-61,230 per bin"))
     text("mw.assume", MW + "RESULT.md", _one(t, r"\*\*Assumptions:\*\* (axisymmetry, steady state, and the section 4 drift terms, each bracketed)\."))
 
     # ------------------------------------------------------------------ DR4MJ1 and MWR1: why it matters to the record
     t = R(MJ + "FROZEN_CRITERIA.md")
     text("mj.reason", MJ + "FROZEN_CRITERIA.md", _one(t, r"so (the mapping g_R = V_c\^2 / R0 that turns the glide into a model prediction is in doubt)"))
+    text("mj.disclose", MJ + "FROZEN_CRITERIA.md", _one(t, r"Disclosed plainly: (this choice is made knowing that QAC1's lane word is halo-side, so dropping it moves the word's input toward form B)"))
     t = R(MJ + "RESULT.md")
+    text("mj.same", MJ + "RESULT.md", _one(t, r"(J3 and J4 give the same word on both footings)\."))
+    W["mj.J3"] = _one(t, r"\*\*J3 = curve \+ vertical force \+ RR Lyrae slope \(carries the word\)\*\* \| \*\*([A-Z]+)\*\*"); WS["mj.J3"] = MJ + "RESULT.md"
+    W["mj.J4"] = _one(t, r"\| J4 = J3 \+ quasar glide \(printed beside\) \| ([A-Z]+) "); WS["mj.J4"] = MJ + "RESULT.md"
+    m = _m(t, r"the observed J3 value is \*\*(" + NUM + r") : 1 \(canonical\) and (" + NUM + r") : 1 \(alt\)\*\* for form B")
+    V["mj.j3c"], V["mj.j3a"] = _num(m.group(1)), _num(m.group(2))
+    m = _m(t, r"Adding the quasar glide \(J4\) turns it to \*\*(" + NUM + r") : 1 canonical\*\* \(P\(form B\) " + NUM + r"\) and \*\*(" + NUM + r") : 1 alt\*\*")
+    V["mj.j4c"], V["mj.j4a"] = _num(m.group(1)), _num(m.group(2))
+    text("mj.depends", MJ + "RESULT.md", _one(t, r"(Which of those two you believe depends almost entirely on whether the glide measures the axisymmetric radial force)"))
     text("mj.selfbuilt", MJ + "RESULT.md", _one(t, r"\*\*(The rotation curve and the vertical force are self-built by this project) and so"))
     V["mr.pct"] = _num(_one(R(MR + "mwr1_run.out"), r"\(the glide sits \+(\d+) % above V_c\^2 / R of the nearest headline bin\)"))
 
@@ -291,7 +375,7 @@ def facts(root):
     for key, title in GAIA_REFS:
         line = [l for l in wt.splitlines() if l.startswith("\\item Gaia Collaboration") and title in l][0]
         T[f"wbd1.ref.{key}"] = line; TS[f"wbd1.ref.{key}"] = WBT
-        refs.append([key, "WBD1 TeX reference line (" + title + ")", [line], "as WBD1 prints it"])
+        refs.append([key, "WBD1 TeX reference line (" + title + ")", [line], rc2_label(rc2, len(refs) + 1)])
     T["doi.first1"] = json.loads(R(F1R))["doi"]; TS["doi.first1"] = F1R
     T["doi.xa1"] = json.loads(R(XA1R))["doi"]; TS["doi.xa1"] = XA1R
 
@@ -299,16 +383,25 @@ def facts(root):
     def first_add(rel):
         out = git(root, "log", "origin/main", "--diff-filter=A", "--format=%H", "--", rel).decode().split()
         return out[-1][:10] if out else "none"
-    for key, rel in (("QAC1.crit", Q1 + "FROZEN_CRITERIA.md"), ("QAC1.res", Q1 + "RESULT.md"), ("QAC2.crit", Q2 + "FROZEN_CRITERIA.md"),
-                     ("QAC2.code", Q2 + "qac2_run.py"), ("QAC2.res", Q2 + "RESULT.md"), ("QAC3", Q3), ("QAC4", Q4),
-                     ("MWD1.vc", MW + "run/vc_r0_info.out"), ("DR4MJ1.res", MJ + "RESULT.md"), ("MWR1.res", MR + "RESULT.md")):
+    def last_at_pin(rel):
+        return git(root, "log", "-1", "--format=%H", PIN, "--", rel).decode().strip()[:10] or "none"
+    for key, rel in (("QAC1.crit", Q1 + "FROZEN_CRITERIA.md"), ("QAC2.crit", Q2 + "FROZEN_CRITERIA.md"),
+                     ("QAC2.code", Q2 + "qac2_run.py"), ("QAC3", Q3), ("QAC4", Q4), ("GLN1C", RC2), ("DR4MWV1", BR)):
         C[key] = first_add(rel)
+    for key, rel in (("QAC1.res", Q1 + "RESULT.md"), ("QAC1.rt", Q1 + "RED_TEAM.md"), ("QAC2.res", Q2 + "RESULT.md"),
+                     ("MWD1.vc", MW + "run/vc_r0_info.out"), ("MWD1.res", MW + "RESULT.md"), ("DR4MJ1.res", MJ + "RESULT.md"),
+                     ("DR4MJ1.crit", MJ + "FROZEN_CRITERIA.md"), ("MWR1.res", MR + "RESULT.md")):
+        C[key] = last_at_pin(rel)
     C["pin"] = git(root, "rev-parse", "--short=10", PIN).decode().strip()
 
     for rel in SOURCES:
         R(rel)
     for rel in set(WS.values()) | set(TS.values()):
         R(rel)
+    old_bad = [rel for rel in sorted(raw) if subprocess.run(["git", "-C", root, "cat-file", "-e", f"{OLD_PIN}:{rel}"], capture_output=True).returncode == 0
+               and git(root, "show", f"{OLD_PIN}:{rel}") != raw[rel]]
+    if old_bad:
+        raise RuntimeError(f"source changed between {OLD_PIN} and {PIN}: {old_bad}")
     if disk_bad:
         raise RuntimeError(f"source blob at {PIN} differs from the disk bytes: {disk_bad}")
     src = {rel: hashlib.sha256(raw[rel]).hexdigest() for rel in sorted(raw)}

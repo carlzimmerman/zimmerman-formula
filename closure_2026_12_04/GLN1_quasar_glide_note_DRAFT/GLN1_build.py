@@ -79,9 +79,37 @@ def derived(V):
         for t_ in ("S", "M", "F"):
             if f"{r_}.s{t_}" in D:
                 D[f"{r_}.z{t_}"] = D[f"{r_}.d"] / D[f"{r_}.s{t_}"]
-    D["pct_min"] = min(D[f"{r_}.pct"] for r_ in ROWS); D["pct_max"] = max(D[f"{r_}.pct"] for r_ in ROWS)
-    zs = [D[f"{r_}.z{t_}"] for r_ in ROWS for t_ in ("S", "M", "F") if f"{r_}.z{t_}" in D]
+    # the record's earlier error for the same self-built V_c(R0) (DR4MWV1 / MWB1 detail): V_c^2/R0 scaled from MWD1's
+    rat = V["old.Vc"] / V["mw.8178.Vc"]
+    D["old.g"] = e * rat ** 2; D["old.s"] = 2.0 * D["old.g"] * V["old.sVc"] / V["old.Vc"]
+    D["old.d"] = g - D["old.g"]; D["old.pct"] = 100.0 * D["old.d"] / D["old.g"]
+    D["old.sM"] = math.sqrt(st ** 2 + lm ** 2 + mg ** 2 + D["old.s"] ** 2); D["old.sF"] = math.sqrt(st ** 2 + lm ** 2 + mg ** 2 + fl ** 2 + D["old.s"] ** 2)
+    D["old.zM"], D["old.zF"] = D["old.d"] / D["old.sM"], D["old.d"] / D["old.sF"]
+    MF = [D[f"{r_}.pct"] for r_ in ROWS] + [D["old.pct"]]
+    D["pct_min"], D["pct_max"] = min(MF), max(MF)
+    zs = [D[f"{r_}.z{t_}"] for r_ in ROWS for t_ in ("M", "F")] + [D["old.zM"], D["old.zF"]]
     D["z_min"], D["z_max"] = min(zs), max(zs)
+    # the printed expected X range (EDR3, every term), Y and Z ranges, in 1e-10 m/s^2 where needed
+    D["w_X.rec_lo"] = 100.0 * (g / (V["c4.X_hi"] * K) - 1.0); D["w_X.rec_hi"] = 100.0 * (g / (V["c4.X_lo"] * K) - 1.0)
+    D["w_X.col_lo"] = 100.0 * (a / V["c4.X_hi"] - 1.0); D["w_X.col_hi"] = 100.0 * (a / V["c4.X_lo"] - 1.0)
+    for k_, x_ in (("Ya", "c4.Y_a"), ("Yb", "c4.Y_b"), ("Za", "c4.Z_a"), ("Zb", "c4.Z_b"), ("colY", "c3.aY"), ("colZ", "c3.aZ")):
+        D[f"w_yz.{k_}"] = V[x_] * K
+    D["w_akh.rec"] = 100.0 * (V["c4.akh"] / e - 1.0)
+    # release-to-release shifts, the only sizes the sources give for a large-scale systematic of the glide
+    D["w_sys.edr3"] = V["c3.edr3.diff"] * V["c4.uas_si"] / 10.0
+    D["w_sys.edr3_r2"] = 100.0 * D["w_sys.edr3"] / D["r2.d"]; D["w_sys.edr3_r1"] = 100.0 * D["w_sys.edr3"] / D["r1.d"]
+    # solar frames of the two expectations
+    D["w_fr.vprint"] = V["c4.k474"] * abs(V["c4.sgra"]) * V["c4.exp_R0"]
+    D["w_fr.dframe"] = D["w_fr.vprint"] - V["mw.8178.vy"]
+    D["w_fr.dpec"] = V["mw.8178.vyd"] - V["c4.vsun"]
+    D["w_fr.dtot"] = V["c4.exp_V"] - V["mw.8178.Vc"]
+    # fit degree, same-source shares, DR3 alone
+    D["lm.d1"] = V["q1.lmax.1"] - V["q1.lmax.3"]
+    D["lm.dmax"] = max(abs(V[f"q1.lmax.{L}"] - V["q1.lmax.3"]) for L in range(2, 9))
+    D["dr4.share_rec"] = 100.0 * V["q2.pair.g"] / (V["q2.dr4.g"] - e)
+    D["w_dr4.share_print"] = 100.0 * V["q2.pair.g"] / (V["q2.dr4.g"] - D["exp_g"])
+    D["w_dr3.pct"] = 100.0 * (V["q2.dr3.g"] / D["exp_g"] - 1.0)
+    D["w_dr3.z"] = (V["q2.dr3.g"] - D["exp_g"]) / math.sqrt(V["q2.dr3.s"] ** 2 + D["exp_s"] ** 2)
     D["colrec"] = D["col_g"] - g
     D["colrecA"] = V["c3.A"] - V["q1.A"]
     D["pair.share"] = 100.0 * V["q2.pair.g"] / D["r1.d"]
@@ -108,6 +136,7 @@ def tex_plain(t):
     t = re.sub(r"(?<![\\$])([<>|])", r"$\1$", t)
     t = t.replace("~", "\\textasciitilde{}")
     t = re.sub(r'"([^"]*)"', r"``\1''", t)
+    t = t.replace("\u0144", "\\'{n}").replace("\u0161", "\\v{s}")
     return t.replace("†", "$^{\\dagger}$").replace("≈", "$\\approx$")
 def t(k): _rec(f"t({k!r})", None); return tex_plain(F["text"][k])
 def r(k): _rec(f"r({k!r})", None); return F["text"][k]
@@ -162,7 +191,8 @@ for k in ("8122", "8275"):
     TH.append((f"r1_at_R0_{k}_per_cent_and_sigma_as_printed", f"|{dx} / {mw(k, 'g')} * 100 - {PR('v', f'd.r1.{k}.pct', 1)}| < {HALF(1)} ∧ " + zband(dx, terms, f"d.r1.{k}.zM")))
 TH.append(("qac4_lane_arithmetic_equals_row_three", f"|({L('c3.aX')} - {L('c4.exp')}) / {L('c4.exp')} * 100 - {L('c4.la_pct')}| < {HALF(1)} ∧ "
            + zband(f"({L('c3.aX')} - {L('c4.exp')})", [L("c3.s_aX"), L("c4.s_exp")], "c4.la_z")))
-TH.append(("extremes_as_printed", " ∧ ".join(f"{PR('n', 'd.pct_min', 1)} - {HALF(1)} ≤ {ROWX[r_][0]} / {ROWX[r_][1]} * 100 ∧ {ROWX[r_][0]} / {ROWX[r_][1]} * 100 < {PR('n', 'd.pct_max', 1)} + {HALF(1)}" for r_ in ROWS)))
+TH.append(("extremes_as_printed", " ∧ ".join(f"{PR('n', 'd.pct_min', 1)} - {HALF(1)} ≤ {ROWX[r_][0]} / {ROWX[r_][1]} * 100 ∧ {ROWX[r_][0]} / {ROWX[r_][1]} * 100 < {PR('n', 'd.pct_max', 1)} + {HALF(1)}" for r_ in ROWS)
+           + f" ∧ {PR('n', 'd.z_min', 1)} = {PR('n', 'd.old.zF', 1)} ∧ {PR('n', 'd.z_max', 1)} = {PR('n', 'd.r1.zM', 1)}"))
 TH.append(("collaboration_minus_record_as_printed", f"|{COLG} - {G_} - {PR('v', 'd.colrec', 3)}| < {HALF(3)} ∧ |{L('c3.A')} - {L('q1.A')} - {PR('v', 'd.colrecA', 3)}| < {HALF(3)}"))
 TH.append(("same_source_release_shift_share_as_printed", f"|{L('q2.pair.g')} / ({G_} - {mw('8178', 'g')}) * 100 - {PR('n', 'd.pair.share', 0)}| < {HALF(0)}"))
 lm_keys = [f"q1.lmax.{L_}" for L_ in range(1, 9)]
@@ -174,7 +204,27 @@ TH.append(("splits_power_count_and_largest_z", " ∧ ".join((f"{L(k + '.power')}
                                                           else f"{L(k + '.power')} < {L('q2.powline')}") + f" ∧ |{L(k + '.z')}| < {PR('n', 'q2.zmax', 2)} + {HALF(2)}" for k in pw)
            + f" ∧ {L('q2.npow')} = ({sum(1 for k in pw if V[k + '.power'] >= V['q2.powline'])} : ℝ) ∧ |{L('q2.zmax')}| < {L('q2.zK')}"))
 TH.append(("speeds_as_printed", f"|{L('mw.vglide')} - {L('mw.8178.Vc')} - {PR('n', 'd.vd1', 1)}| < {HALF(1)} ∧ |{L('mw.vglide')} - {L('c4.exp_V')} - {PR('n', 'd.vd2', 1)}| < {HALF(1)} ∧ |({L('mw.vglide')} - {L('mw.8178.Vc')}) / {L('mw.8178.Vc_syst')} - {PR('n', 'd.vratio', 1)}| < {HALF(1)}"))
-TH.append(("every_contamination_population_lowers_the_glide", f"{L('q2.contam.min')} ≤ {L('q2.contam.max')} ∧ {L('q2.contam.max')} < 0"))
+OLDG = f"({mw('8178', 'g')} * ({L('old.Vc')} / {L('mw.8178.Vc')}) ^ 2)"
+OLDS = f"(2 * {OLDG} * {L('old.sVc')} / {L('old.Vc')})"
+TH.append(("earlier_circular_speed_error_row_as_printed", f"|{OLDG} - {PR('n', 'd.old.g', 3)}| < {HALF(3)} ∧ |{OLDS} - {PR('n', 'd.old.s', 3)}| < {HALF(3)} ∧ |{OLDG} - {L('rt.g')}| < {HALF(3)} ∧ |{OLDS} - {L('rt.s')}| < {HALF(3)} ∧ "
+           f"|({G_} - {OLDG}) / {OLDG} * 100 - {PR('v', 'd.old.pct', 1)}| < {HALF(1)} ∧ |{G_} - {OLDG} - {PR('v', 'd.old.d', 3)}| < {HALF(3)} ∧ "
+           + zband(f"({G_} - {OLDG})", [ST, LM, MG, OLDS], "d.old.zM") + " ∧ " + zband(f"({G_} - {OLDG})", [ST, LM, MG, FL, OLDS], "d.old.zF")
+           + f" ∧ |{PR('n', 'd.old.zM', 1)} - {L('rt.zM')}| < (1 / 10 : ℝ) ∧ |{PR('n', 'd.old.zF', 1)} - {L('rt.zF')}| < (1 / 10 : ℝ)"))
+XHI, XLO = f"({L('c4.X_hi')} * {K_})", f"({L('c4.X_lo')} * {K_})"
+TH.append(("printed_X_range_per_cents_as_printed", f"|({G_} / {XHI} - 1) * 100 - {PR('v', 'd.w_X.rec_lo', 1)}| < {HALF(1)} ∧ |({G_} / {XLO} - 1) * 100 - {PR('v', 'd.w_X.rec_hi', 1)}| < {HALF(1)} ∧ "
+           f"|({L('c3.aX')} / {L('c4.X_hi')} - 1) * 100 - {PR('v', 'd.w_X.col_lo', 1)}| < {HALF(1)} ∧ |({L('c3.aX')} / {L('c4.X_lo')} - 1) * 100 - {PR('v', 'd.w_X.col_hi', 1)}| < {HALF(1)} ∧ {L('c4.X_lo')} < {L('c4.exp')} ∧ {L('c4.exp')} < {L('c4.X_hi')}"))
+TH.append(("non_radial_ranges_converted_as_printed", " ∧ ".join(f"|{L(x_)} * {K_} - {PR('v', 'd.w_yz.' + k_, 3)}| < {HALF(3)}" for k_, x_ in (("Ya", "c4.Y_a"), ("Yb", "c4.Y_b"), ("Za", "c4.Z_a"), ("Zb", "c4.Z_b"), ("colY", "c3.aY"), ("colZ", "c3.aZ")))))
+TH.append(("amplitude_of_akhmetov_against_record_as_printed", f"|({L('c4.akh')} / {mw('8178', 'g')} - 1) * 100 - {PR('v', 'd.w_akh.rec', 1)}| < {HALF(1)}"))
+TH.append(("release_shifts_as_shares_of_the_differences", f"|{L('c3.edr3.diff')} * {L('c4.uas_si')} / 10 - {PR('n', 'd.w_sys.edr3', 3)}| < {HALF(3)} ∧ |{L('c3.edr3.diff')} * {L('c4.uas_si')} / 10 / ({G_} - {EXPG}) * 100 - {PR('n', 'd.w_sys.edr3_r2', 0)}| < {HALF(0)} ∧ "
+           f"|{L('c3.edr3.diff')} * {L('c4.uas_si')} / 10 / ({G_} - {mw('8178', 'g')}) * 100 - {PR('n', 'd.w_sys.edr3_r1', 0)}| < {HALF(0)}"))
+TH.append(("solar_frames_split_the_gap_between_expectations", f"|{L('c4.k474')} * (-{L('c4.sgra')}) * {L('c4.exp_R0')} - {PR('n', 'd.w_fr.vprint', 2)}| < {HALF(2)} ∧ |{L('c4.k474')} * (-{L('c4.sgra')}) * {L('c4.exp_R0')} - {L('mw.8178.vy')} - {PR('n', 'd.w_fr.dframe', 2)}| < {HALF(2)} ∧ "
+           f"|{L('mw.8178.vyd')} - {L('c4.vsun')} - {PR('n', 'd.w_fr.dpec', 2)}| < {HALF(2)} ∧ |{L('c4.exp_V')} - {L('mw.8178.Vc')} - {PR('n', 'd.w_fr.dtot', 2)}| < {HALF(2)} ∧ "
+           f"|({L('c4.k474')} * (-{L('c4.sgra')}) * {L('c4.exp_R0')} - {L('mw.8178.vy')}) + ({L('mw.8178.vyd')} - {L('c4.vsun')}) - ({L('c4.exp_V')} - {L('mw.8178.Vc')})| < (1 / 10 : ℝ)"))
+TH.append(("fit_degree_split_as_printed", f"|{L('q1.lmax.1')} - {L('q1.lmax.3')} - {PR('n', 'd.lm.d1', 2)}| < {HALF(2)} ∧ " + " ∧ ".join(f"|{L(f'q1.lmax.{L_}')} - {L('q1.lmax.3')}| < {PR('n', 'd.lm.dmax', 3)} + {HALF(3)}" for L_ in range(2, 9))))
+TH.append(("same_source_shares_and_dr3_alone_as_printed", f"|{L('q2.pair.g')} / ({L('q2.dr4.g')} - {mw('8178', 'g')}) * 100 - {PR('n', 'd.dr4.share_rec', 0)}| < {HALF(0)} ∧ |{L('q2.pair.g')} / ({L('q2.dr4.g')} - {EXPG}) * 100 - {PR('n', 'd.w_dr4.share_print', 0)}| < {HALF(0)} ∧ "
+           f"|({L('q2.dr3.g')} / {EXPG} - 1) * 100 - {PR('v', 'd.w_dr3.pct', 1)}| < {HALF(1)} ∧ " + zband(f"({L('q2.dr3.g')} - {EXPG})", [L("q2.dr3.s"), EXPS], "d.w_dr3.z")))
+TH.append(("disclosed_odds_as_quoted_in_order", f"{L('mj.j4c')} < 1 ∧ 1 < {L('mj.j4a')} ∧ 1 < {L('mj.j3c')} ∧ {L('mj.j3c')} < {L('mj.j3a')}"))
+TH.append(("contamination_shifts_negative", f"{L('q2.contam.min')} ≤ {L('q2.contam.max')} ∧ {L('q2.contam.max')} < 0"))
 HEADER = ("/-\nGLN1 (DRAFT, NOT PUBLISHED): Lean certificate for the arithmetic the GLN1 note states, and nothing else.\n"
           "Every number is a fact read from the source lanes' committed files by GLN1_build.py (marked /- fact ID -/) or a\n"
           "rounding the note prints (marked /- printed ... -/); decimal literals are exact rationals. GLN1_audit.py checks each\n"
@@ -193,7 +243,7 @@ P(f"Lean: {len(TH)} theorems; mutant negates every one")
 def ref_item(key, src, fields, label):
     _rec(f"ref({key!r})", None)
     if src.startswith("WBD1 TeX"):
-        return fields[0]
+        return fields[0] + " [" + tex_plain(label) + "]"
     return "\\item " + "; ".join(tex_plain(f_) for f_ in fields) + ". [" + tex_plain(label) + "]"
 def refs_tex():
     return ("\\section*{References}\nOne PROVISIONAL web look-up (QAC4), each entry with its own label; the two Gaia lines as the record's WBD1 note prints them. Check each against its source.\n"
@@ -258,7 +308,7 @@ SCAN = re.compile(rb"/Use" rb"rs/|/ho" rb"me/[a-z]|[A-Za-z]:\\\\Use" rb"rs|" + _
 OWNER_PAT = re.compile(r"(?:owner's words:?|owner:|owner typed|owner's typed words in its chat:|relaying the owner's|[Oo]wner's words, \d{4}-\d\d-\d\d[^:]*:)\s*(?:\*\*)?\s*(?:>\s*)?\"([^\"]{2,120})\"|\"([Yy]es[ ,][^\"]{0,80})\"|on the owner's words \"")
 def blob(rel): return subprocess.run(["git", "-C", ROOT, "show", f"{F['pin']}:{rel}"], capture_output=True).stdout
 def quotes_owner(b): return bool(OWNER_PAT.search(" ".join(b.decode("utf-8", "replace").split())))
-KITF = ("FROZEN_CRITERIA.md", "GLN1_sources.py", "GLN1_note_body.tex", "GLN1_build.py", "GLN1.lean", "GLN1_MUTATE.lean",
+KITF = ("FROZEN_CRITERIA.md", "DEPARTURES.md", "REVIEW_INDEPENDENT.md", "REVIEW_RESPONSE.md", "GLN1_sources.py", "GLN1_note_body.tex", "GLN1_build.py", "GLN1.lean", "GLN1_MUTATE.lean",
         "GLN1_facts.json", "GLN1.zenodo.json", "README.md", "GLN1_audit.py", "GLN1_publish.py",
         "GLN1_publish_refusal_test.py", "compile.txt", "compile_MUTATE.txt", "GLN1_commit_map.json")
 def last_origin_commit(rel):
