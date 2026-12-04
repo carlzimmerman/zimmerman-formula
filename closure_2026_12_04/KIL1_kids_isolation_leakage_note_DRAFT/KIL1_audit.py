@@ -430,7 +430,8 @@ if __name__ == "__main__":
     B = copy.deepcopy(A)
     for X in (B["F"], B["fresh"]): X["values"]["hfg1.canonical.split.data"] = X["values"]["hfg1.canonical.split.model"]
     TW.append(("T-k an HFG1 value read from the wrong key (facts and fresh re-read agree)", B))
-    B = copy.deepcopy(A); B["F"]["references"][-1][2] = B["F"]["references"][-1][2] + ["253"]; TW.append(("T-l a reference field the look-up did not see (E12 article number)", B))
+    B = copy.deepcopy(A); B["F"]["references"][-1][2][2] = B["F"]["references"][-1][2][2].replace("article 253", "article 254")
+    TW.append(("T-l a reference field neither look-up saw (Hahn et al. 2023 article 254)", B))
     B = copy.deepcopy(A); B["F"]["references"].append(["E15", "PARTLY READ", ["Jeremy L. Tinker"], "read on two pages"]); TW.append(("T-m a PARTLY READ entry printed as a reference", B))
     B = copy.deepcopy(A); B["pdftext"] = B["pdftext"].replace("Contract No. AST-0950945", "Contract No. AST-0950954"); TW.append(("T-n one character of the DESI acknowledgement changed in the PDF", B))
     B = copy.deepcopy(A); B["F"]["references"][9][3] = "read on two pages"; TW.append(("T-o a one-page reference labelled as read on two pages", B))
