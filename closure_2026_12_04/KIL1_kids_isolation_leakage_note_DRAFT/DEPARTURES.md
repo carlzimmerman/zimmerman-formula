@@ -107,3 +107,30 @@ Three things changed after the D7 build (coordinating session's request of 2026-
 Changes to the kit: sources, the facts file, the Lean certificate and the audit (second json route, placement rules,
 twins) are extended to the new numbers; the page limit stays at 6. The frozen criteria's statements that D7 changed
 stay changed; nothing else in them changes.
+
+## D9 (third rebuild: a second reference check; HFG1's reworded RESULT; committed alone before the rebuild)
+
+Still DRAFT, NOT PUBLISHED. Two inputs changed after the D8 build:
+
+1. **A second, independent reference check**, `closure_2026_12_04/REFCHK1_second_reference_check/REFCHECK.md`
+   (origin 87d265a414; PROVISIONAL web look-ups), becomes a source. From it the note takes only what two reads support:
+   - each reference is labelled "read on two pages" where its kit-1 table row matches in every printed field, and "read
+     on one page" (or the field named) where it does not;
+   - Wright et al. 2020: the one title it reports as DIFFERS is printed in the DOI record's form; the arXiv form is kept
+     in the facts file beside it;
+   - Hahn et al. 2023: the article number it now saw on two pages; DESI DR1: the year it saw on two pages;
+   - "KiDS DR4.1": defined on the KiDS DR4 page as a re-release of April 2020 correcting photometry flags on 196 tiles;
+     the note says so in one sentence, citing that page as REFCHECK.md gives it (this supersedes the look-up's NOT FOUND);
+   - an Acknowledgements paragraph with the DESI and KiDS texts exactly as REFCHECK.md quotes them from the official
+     pages;
+   - the mass column's caveat states both official descriptions as REFCHECK.md quotes them (group-catalogue page: a
+     luminosity unit with the description "stellar mass"; FastSpecFit data model: Msun, logarithmic stellar mass), and
+     does not resolve them.
+   No field is filled by this kit. The audit checks every printed reference field against both look-up files and the
+   acknowledgement texts against REFCHECK.md.
+2. **HFG1's RESULT.md was reworded by its own chat** (origin d98202de6e; local 913d75bb06): "speaks against" in place of
+   the earlier phrase, and the alt word printed exactly as its output files print it. The source hash is refreshed; the
+   note's quoted strings from that file are re-read. The README's list of inconsistencies drops the two points this
+   rewording resolved.
+
+The page limit stays at 6.
