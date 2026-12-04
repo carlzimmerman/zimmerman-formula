@@ -1,5 +1,7 @@
 {
  "commits": {
+  "KSI1.corr": "adbf3541ed",
+  "KSI1.corr_local": "f05d4c3348",
   "KSI1.crit": "825ec29243",
   "KSI1.crit_local": "586fe0c6c7",
   "KSI1.res": "c3bccb9fee",
@@ -11,7 +13,8 @@
   "KSY1.crit": "2905432260",
   "KSY1.crit_local": "1a09206416",
   "KSY1.res": "8499183abb",
-  "KSY1.res_local": "c694c7a765"
+  "KSY1.res_local": "c694c7a765",
+  "review": "6eb48b4c8b"
  },
  "derived": {
   "BRIGHT.nsum": 181477.0,
@@ -20,11 +23,16 @@
   "SKY.nsum": 181477.0,
   "ZED.nsum": 181477.0,
   "alt.BRIGHT.Dz": -1.0363449552927968,
+  "alt.BRIGHT.twoD": 0.09065266317286204,
   "alt.DCz": -2.0664349435859513,
   "alt.DIz": 0.393213422077007,
   "alt.HF.Dz": -6.832758671821094,
   "alt.SKY.Dz": -1.1656211256791436,
+  "alt.SKY.twoD": 0.09604775195143622,
   "alt.ZED.Dz": -0.9631086961361455,
+  "alt.ZED.twoD": 0.11166871287880123,
+  "alt.counts_shift": 0.04199999999999998,
+  "alt.data_fall": 0.12933511206012493,
   "alt.f20.Dz": -1.536420969401485,
   "alt.f30.Dz": -2.284642464493231,
   "alt.ksi1null_z": 1.4662360954399445,
@@ -33,13 +41,22 @@
   "alt.t2bound": 0.28209901142890936,
   "alt.twoDI": 0.3553815458684385,
   "alt.w10_minus_M": 0.21016645017141197,
+  "bin1.keep": 5.491716185903742,
+  "bin2.keep": 9.159720226118617,
+  "bin3.keep": 21.712678118066833,
+  "bin4.keep": 54.39521488701816,
   "bite_z": 2.6741012103011848,
   "canonical.BRIGHT.Dz": -1.048514352217788,
+  "canonical.BRIGHT.twoD": 0.09055686914454814,
   "canonical.DCz": -2.067728868959646,
   "canonical.DIz": 0.3972712911002711,
   "canonical.HF.Dz": -6.835346173628146,
   "canonical.SKY.Dz": -1.1641295405913479,
+  "canonical.SKY.twoD": 0.09595973211080566,
   "canonical.ZED.Dz": -0.9737913381312584,
+  "canonical.ZED.twoD": 0.11149273174970831,
+  "canonical.counts_shift": 0.04300000000000001,
+  "canonical.data_fall": 0.1294051852787778,
   "canonical.f20.Dz": -1.5394219541688599,
   "canonical.f30.Dz": -2.287929595316257,
   "canonical.ksi1null_z": 1.4644692245356956,
@@ -48,11 +65,17 @@
   "canonical.t2bound": 0.27943951927588656,
   "canonical.twoDI": 0.3546303480301964,
   "canonical.w10_minus_M": 0.21038920720350537,
+  "hf_outside_bins": 5.0,
   "max_half_sig": 7.086018185850536,
   "max_split_z": 1.1656211256791436,
   "min_half_sig": 2.4660069345052658,
-  "pct_hosted": 77.5910996985844,
-  "pct_vetoed": 81.36994390315914
+  "pct_HF_in_f30": 40.63737182482111,
+  "pct_HF_not_f30": 59.36262817517889,
+  "pct_M": 15.201926414917592,
+  "pct_matched_any": 17.904197226094766,
+  "pct_sat_in_M": 14.060461070030447,
+  "pct_vetoed": 81.36994390315914,
+  "w10_outside_bins": 46.0
  },
  "printed": [
   [
@@ -76,20 +99,16 @@
    "NO VERDICT"
   ],
   [
-   "t('iso1.b21_rule')",
-   null
+   "w('ksy1.word.T2frozen.canonical')",
+   "RANDOM SIGNAL MATTERS"
+  ],
+  [
+   "w('ksy1.word.T2frozen.alt')",
+   "RANDOM SIGNAL MATTERS"
   ],
   [
    "n('ksy1.b21_trusted_mpc',1)",
    "0.3"
-  ],
-  [
-   "i('iso1.n_iso')",
-   "181,477"
-  ],
-  [
-   "i('iso1.n_b21')",
-   "259,383"
   ],
   [
    "v('ksy1.canonical.W10.g1m',3)",
@@ -106,6 +125,14 @@
   [
    "s('ksy1.alt.W10.g1m_sig')",
    "+7.4"
+  ],
+  [
+   "w('ksi1.word.canonical')",
+   "NO VERDICT"
+  ],
+  [
+   "w('ksi1.would.canonical')",
+   "NO POWER"
   ],
   [
    "i('ksi1.n.C')",
@@ -128,8 +155,12 @@
    "1000"
   ],
   [
-   "i('ksi1.n.S_sat')",
-   "3,879"
+   "n('review.x_w10',1)",
+   "2.0"
+  ],
+  [
+   "n('review.x_b21',1)",
+   "6.6"
   ],
   [
    "n('ksi1.bite.ratio',2)",
@@ -140,28 +171,16 @@
    "0.58"
   ],
   [
-   "w('ksi1.word.canonical')",
+   "w('ksy1.word.frozen')",
    "NO VERDICT"
   ],
   [
-   "i('ksi1.n.I')",
-   "4,417"
+   "v('ksy1.canonical.f30.g1m',3)",
+   "+0.083"
   ],
   [
-   "i('ksi1.rule.floor')",
-   "5,000"
-  ],
-  [
-   "w('ksi1.would.canonical')",
-   "NO POWER"
-  ],
-  [
-   "i('ksy1.n.HF')",
-   "40,667"
-  ],
-  [
-   "v('ksy1.canonical.W10.g1m',3)",
-   "+0.185"
+   "v('ksy1.alt.f30.g1m',3)",
+   "+0.080"
   ],
   [
    "v('ksy1.canonical.HF.g1m',3)",
@@ -188,44 +207,204 @@
    "0.026"
   ],
   [
-   "a('d.canonical.HF.Dz')",
-   "6.8"
-  ],
-  [
-   "a('d.alt.HF.Dz')",
-   "6.8"
-  ],
-  [
-   "n('ksy1.bin3.HF.g1m',2)",
-   "0.48"
-  ],
-  [
-   "n('ksy1.bin3.HF.g1m_sig',2)",
-   "0.15"
-  ],
-  [
-   "n('ksy1.bin4.HF.g1m',2)",
-   "0.85"
-  ],
-  [
-   "n('ksy1.bin4.HF.g1m_sig',2)",
+   "n('ksy1.model_up_dex',2)",
    "0.05"
-  ],
-  [
-   "w('ksy1.word.frozen')",
-   "NO VERDICT"
-  ],
-  [
-   "w('ksy1.word.T4.canonical')",
-   "THE 0.5-1.1 Mpc GAP IS ISOLATION LEAKAGE"
   ],
   [
    "w('ksi2.word.SKY.canonical')",
    "THE GAP IS THE SAME IN BOTH HALVES"
   ],
   [
-   "w('ksi1.word.canonical')",
-   "NO VERDICT"
+   "t('iso1.b21_rule')",
+   null
+  ],
+  [
+   "t('iso1.w10_rule')",
+   null
+  ],
+  [
+   "n('iso1.W',0)",
+   "10"
+  ],
+  [
+   "t('iso1.calib')",
+   null
+  ],
+  [
+   "n('iso1.lephare_dex',2)",
+   "0.15"
+  ],
+  [
+   "n('iso1.cut.r',0)",
+   "20"
+  ],
+  [
+   "n('iso1.cut.zlo',1)",
+   "0.1"
+  ],
+  [
+   "n('iso1.cut.zhi',1)",
+   "0.5"
+  ],
+  [
+   "n('iso1.cut.logm',0)",
+   "11"
+  ],
+  [
+   "i('iso1.n_iso')",
+   "181,477"
+  ],
+  [
+   "i('iso1.n_b21')",
+   "259,383"
+  ],
+  [
+   "n('iso1.b21_accuracy_pct',0)",
+   "80"
+  ],
+  [
+   "n('iso1.f20',0)",
+   "20"
+  ],
+  [
+   "n('iso1.f30',0)",
+   "30"
+  ],
+  [
+   "n('hf.dex',1)",
+   "0.3"
+  ],
+  [
+   "n('hf.rh_cap',0)",
+   "3"
+  ],
+  [
+   "n('hf.dchi',0)",
+   "230"
+  ],
+  [
+   "n('hf.dchi',0)",
+   "230"
+  ],
+  [
+   "i('count.n_HF')",
+   "40,667"
+  ],
+  [
+   "i('count.HF_and_f30')",
+   "16,526"
+  ],
+  [
+   "n('d.pct_HF_in_f30',1)",
+   "40.6"
+  ],
+  [
+   "i('count.HF_not_f30')",
+   "24,141"
+  ],
+  [
+   "i('ksy1.bin1.HF.nW10')",
+   "50,822"
+  ],
+  [
+   "i('ksy1.bin2.HF.nW10')",
+   "41,748"
+  ],
+  [
+   "i('ksy1.bin3.HF.nW10')",
+   "43,721"
+  ],
+  [
+   "i('ksy1.bin4.HF.nW10')",
+   "45,140"
+  ],
+  [
+   "i('ksy1.bin1.f30.n')",
+   "8,856"
+  ],
+  [
+   "i('ksy1.bin2.f30.n')",
+   "12,205"
+  ],
+  [
+   "i('ksy1.bin3.f30.n')",
+   "16,179"
+  ],
+  [
+   "i('ksy1.bin4.f30.n')",
+   "20,021"
+  ],
+  [
+   "i('ksy1.bin1.HF.n')",
+   "2,791"
+  ],
+  [
+   "n('d.bin1.keep',1)",
+   "5.5"
+  ],
+  [
+   "i('ksy1.bin2.HF.n')",
+   "3,824"
+  ],
+  [
+   "n('d.bin2.keep',1)",
+   "9.2"
+  ],
+  [
+   "i('ksy1.bin3.HF.n')",
+   "9,493"
+  ],
+  [
+   "n('d.bin3.keep',1)",
+   "21.7"
+  ],
+  [
+   "i('ksy1.bin4.HF.n')",
+   "24,554"
+  ],
+  [
+   "n('d.bin4.keep',1)",
+   "54.4"
+  ],
+  [
+   "n('d.w10_outside_bins',0)",
+   "46"
+  ],
+  [
+   "n('d.hf_outside_bins',0)",
+   "5"
+  ],
+  [
+   "e('iso1.excess_mb.HF',2)",
+   "-2.14"
+  ],
+  [
+   "e('iso1.excess_mb.W10',2)",
+   "2.78"
+  ],
+  [
+   "n('ksi1.rule.rp',0)",
+   "3"
+  ],
+  [
+   "n('ksi1.rule.kms',0)",
+   "1000"
+  ],
+  [
+   "n('review.z',2)",
+   "0.15"
+  ],
+  [
+   "n('review.x_w10',1)",
+   "2.0"
+  ],
+  [
+   "n('review.x_b21',1)",
+   "6.6"
+  ],
+  [
+   "i('ksy1.n.W10')",
+   "181,477"
   ],
   [
    "w('ksi1.word.canonical')",
@@ -284,8 +463,8 @@
    "32,492"
   ],
   [
-   "i('ksi1.n.W10')",
-   "181,477"
+   "n('d.pct_matched_any',1)",
+   "17.9"
   ],
   [
    "n('ksi1.rule.arcsec',1)",
@@ -296,6 +475,10 @@
    "27,588"
   ],
   [
+   "n('d.pct_M',1)",
+   "15.2"
+  ],
+  [
    "i('ksi1.n.C')",
    "23,709"
   ],
@@ -304,16 +487,12 @@
    "3,879"
   ],
   [
+   "n('d.pct_sat_in_M',1)",
+   "14.1"
+  ],
+  [
    "i('ksi1.n.I')",
    "4,417"
-  ],
-  [
-   "n('ksi1.rule.rp',0)",
-   "3"
-  ],
-  [
-   "n('ksi1.rule.kms',0)",
-   "1000"
   ],
   [
    "i('ksi1.n.C_vetoed')",
@@ -416,10 +595,6 @@
    "4,417"
   ],
   [
-   "i('ksi1.n.I')",
-   "4,417"
-  ],
-  [
    "v('ksi1.canonical.null.g1m',3)",
    "+0.167"
   ],
@@ -434,14 +609,6 @@
   [
    "s('ksi1.alt.null.g1m_sig')",
    "+1.2"
-  ],
-  [
-   "v('ksi1.canonical.M.g1m',3)",
-   "-0.026"
-  ],
-  [
-   "v('ksi1.alt.M.g1m',3)",
-   "-0.029"
   ],
   [
    "n('d.canonical.w10_minus_M',2)",
@@ -508,10 +675,6 @@
    "0.132"
   ],
   [
-   "i('ksi1.bite.n')",
-   "3,879"
-  ],
-  [
    "n('ksi1.bite.ratio',2)",
    "2.54"
   ],
@@ -526,10 +689,6 @@
   [
    "n('ksi1.rule.bite_z',0)",
    "3"
-  ],
-  [
-   "w('ksy1.word.frozen')",
-   "NO VERDICT"
   ],
   [
    "w('ksy1.word.frozen')",
@@ -552,32 +711,20 @@
    "0.80"
   ],
   [
-   "i('ksy1.n.W10')",
-   "181,477"
+   "w('ksy1.word.T2frozen.canonical')",
+   "RANDOM SIGNAL MATTERS"
   ],
   [
-   "n('iso1.W',0)",
-   "10"
+   "w('ksy1.word.T2frozen.alt')",
+   "RANDOM SIGNAL MATTERS"
   ],
   [
-   "n('iso1.f20',0)",
-   "20"
+   "n('ksy1.t2frozen.canonical.amp',2)",
+   "1.03"
   ],
   [
-   "n('iso1.f30',0)",
-   "30"
-  ],
-  [
-   "n('hf.dex',1)",
-   "0.3"
-  ],
-  [
-   "n('hf.rh_cap',0)",
-   "3"
-  ],
-  [
-   "n('hf.dchi',0)",
-   "230"
+   "n('ksy1.t2frozen.canonical.sigma',2)",
+   "0.12"
   ],
   [
    "i('ksy1.n.W10')",
@@ -756,10 +903,6 @@
    "0.031"
   ],
   [
-   "n('d.pct_hosted',1)",
-   "77.6"
-  ],
-  [
    "w('ksy1.word.T4.canonical')",
    "THE 0.5-1.1 Mpc GAP IS ISOLATION LEAKAGE"
   ],
@@ -776,104 +919,44 @@
    "A MEASUREMENT SYSTEMATIC CLOSES THE 0.5-1.1 Mpc GAP"
   ],
   [
-   "n('ksy1.t1.G1M.record.chi2',1)",
-   "12.1"
+   "v('ksy1.model_up_dex',2)",
+   "+0.05"
   ],
   [
-   "n('ksy1.t1.G1M.record.n',0)",
-   "12"
+   "n('d.canonical.data_fall',2)",
+   "0.13"
   ],
   [
-   "v('ksy1.t1.G1M.record.amp',3)",
-   "+0.060"
+   "n('d.alt.data_fall',2)",
+   "0.13"
   ],
   [
-   "n('ksy1.t1.G1M.record.amp_sig',3)",
+   "v('iso1.canonical.central_before.g1m',3)",
+   "+0.142"
+  ],
+  [
+   "v('iso1.canonical.central_after.g1m',3)",
+   "+0.185"
+  ],
+  [
+   "v('iso1.alt.central_before.g1m',3)",
+   "+0.139"
+  ],
+  [
+   "v('iso1.alt.central_after.g1m',3)",
+   "+0.181"
+  ],
+  [
+   "n('d.canonical.counts_shift',3)",
    "0.043"
   ],
   [
-   "n('ksy1.t1.G1M.B21.chi2',1)",
-   "8.4"
+   "n('d.alt.counts_shift',3)",
+   "0.042"
   ],
   [
-   "n('ksy1.t1.G1M.B21.n',0)",
-   "12"
-  ],
-  [
-   "w('ksy1.t1.G1M.record.word')",
-   "CROSS NULL PASSES"
-  ],
-  [
-   "n('ksy1.t1.G3M.record.chi2',1)",
-   "14.6"
-  ],
-  [
-   "n('ksy1.t1.G3M.record.n',0)",
-   "12"
-  ],
-  [
-   "n('ksy1.t1.G3M.B21.chi2',1)",
-   "18.4"
-  ],
-  [
-   "n('ksy1.t1.G3M.B21.n',0)",
-   "12"
-  ],
-  [
-   "w('ksy1.t1.G3M.record.word')",
-   "CROSS NULL PASSES"
-  ],
-  [
-   "v('ksy1.t2.canonical.amp',3)",
-   "-0.006"
-  ],
-  [
-   "n('ksy1.t2.canonical.sigma',3)",
-   "0.167"
-  ],
-  [
-   "n('d.canonical.t2bound',2)",
-   "0.28"
-  ],
-  [
-   "n('d.alt.t2bound',2)",
-   "0.28"
-  ],
-  [
-   "w('ksy1.t2.word.canonical')",
-   "RANDOM SIGNAL NEGLIGIBLE"
-  ],
-  [
-   "n('ksy1.t3.ratio_g1m',2)",
-   "1.19"
-  ],
-  [
-   "v('ksy1.canonical.t3.g1m',3)",
-   "+0.193"
-  ],
-  [
-   "v('ksy1.alt.t3.g1m',3)",
-   "+0.189"
-  ],
-  [
-   "w('ksy1.word.T3.canonical')",
-   "G11a FAILS WITH JACKKNIFE ERRORS"
-  ],
-  [
-   "n('ksy1.t0.ratio_inner',2)",
-   "1.10"
-  ],
-  [
-   "n('ksy1.t0.ratio_g1m',2)",
-   "1.12"
-  ],
-  [
-   "n('ksy1.t0.Q',2)",
-   "1.01"
-  ],
-  [
-   "n('ksy1.t0.Q_sig',2)",
-   "0.07"
+   "a('d.canonical.HF.Dz')",
+   "6.8"
   ],
   [
    "n('ksy1.bin3.HF.g1m',2)",
@@ -924,20 +1007,132 @@
    "0.50"
   ],
   [
-   "n('ksy1.canonical.HF.rmean',3)",
-   "0.593"
+   "n('ksy1.bin3.f30.g1m',2)",
+   "1.06"
   ],
   [
-   "n('ksy1.HF.rsub',3)",
-   "0.555"
+   "n('ksy1.bin3.f30.g1m_sig',2)",
+   "0.15"
   ],
   [
-   "n('ksy1.HF.rsub_sig',3)",
-   "0.202"
+   "n('ksy1.bin4.f30.g1m',2)",
+   "0.74"
   ],
   [
-   "v('ksy1.model_up_dex',2)",
-   "+0.05"
+   "n('ksy1.bin4.f30.g1m_sig',2)",
+   "0.09"
+  ],
+  [
+   "n('ksy1.t1.G1M.record.chi2',1)",
+   "12.1"
+  ],
+  [
+   "n('ksy1.t1.G1M.record.n',0)",
+   "12"
+  ],
+  [
+   "v('ksy1.t1.G1M.record.amp',3)",
+   "+0.060"
+  ],
+  [
+   "n('ksy1.t1.G1M.record.amp_sig',3)",
+   "0.043"
+  ],
+  [
+   "n('ksy1.t1.G1M.B21.chi2',1)",
+   "8.4"
+  ],
+  [
+   "n('ksy1.t1.G1M.B21.n',0)",
+   "12"
+  ],
+  [
+   "w('ksy1.t1.G1M.record.word')",
+   "CROSS NULL PASSES"
+  ],
+  [
+   "n('ksy1.t1.G3M.record.chi2',1)",
+   "14.6"
+  ],
+  [
+   "n('ksy1.t1.G3M.record.n',0)",
+   "12"
+  ],
+  [
+   "n('ksy1.t1.G3M.B21.chi2',1)",
+   "18.4"
+  ],
+  [
+   "n('ksy1.t1.G3M.B21.n',0)",
+   "12"
+  ],
+  [
+   "w('ksy1.t1.G3M.record.word')",
+   "CROSS NULL PASSES"
+  ],
+  [
+   "n('ksy1.t2frozen.canonical.frand',3)",
+   "0.853"
+  ],
+  [
+   "n('ksy1.t2frozen.alt.frand',3)",
+   "0.860"
+  ],
+  [
+   "v('ksy1.t2.canonical.amp',3)",
+   "-0.006"
+  ],
+  [
+   "n('ksy1.t2.canonical.sigma',3)",
+   "0.167"
+  ],
+  [
+   "n('d.canonical.t2bound',2)",
+   "0.28"
+  ],
+  [
+   "n('d.alt.t2bound',2)",
+   "0.28"
+  ],
+  [
+   "w('ksy1.word.T2frozen.canonical')",
+   "RANDOM SIGNAL MATTERS"
+  ],
+  [
+   "w('ksy1.t2.word.canonical')",
+   "RANDOM SIGNAL NEGLIGIBLE"
+  ],
+  [
+   "n('ksy1.t3.ratio_g1m',2)",
+   "1.19"
+  ],
+  [
+   "v('ksy1.canonical.t3.g1m',3)",
+   "+0.193"
+  ],
+  [
+   "v('ksy1.alt.t3.g1m',3)",
+   "+0.189"
+  ],
+  [
+   "w('ksy1.word.T3.canonical')",
+   "G11a FAILS WITH JACKKNIFE ERRORS"
+  ],
+  [
+   "n('ksy1.t0.ratio_inner',2)",
+   "1.10"
+  ],
+  [
+   "n('ksy1.t0.ratio_g1m',2)",
+   "1.12"
+  ],
+  [
+   "n('ksy1.t0.Q',2)",
+   "1.01"
+  ],
+  [
+   "n('ksy1.t0.Q_sig',2)",
+   "0.07"
   ],
   [
    "v('ksy1.canonical.HFadd.G1M',3)",
@@ -1044,6 +1239,10 @@
    "-0.056"
   ],
   [
+   "n('ksi2.SKY.alt.D_sig',3)",
+   "0.048"
+  ],
+  [
    "t('ksi2.BRIGHT.h1')",
    null
   ],
@@ -1086,6 +1285,10 @@
   [
    "v('ksi2.BRIGHT.alt.D',3)",
    "-0.047"
+  ],
+  [
+   "n('ksi2.BRIGHT.alt.D_sig',3)",
+   "0.045"
   ],
   [
    "t('ksi2.ZED.h1')",
@@ -1132,12 +1335,28 @@
    "-0.054"
   ],
   [
+   "n('ksi2.ZED.alt.D_sig',3)",
+   "0.056"
+  ],
+  [
    "w('ksi2.word.SKY.canonical')",
    "THE GAP IS THE SAME IN BOTH HALVES"
   ],
   [
    "a('d.max_split_z')",
    "1.2"
+  ],
+  [
+   "n('d.canonical.SKY.twoD',2)",
+   "0.10"
+  ],
+  [
+   "n('d.canonical.BRIGHT.twoD',2)",
+   "0.09"
+  ],
+  [
+   "n('d.canonical.ZED.twoD',2)",
+   "0.11"
   ],
   [
    "a('d.min_half_sig')",
@@ -1164,10 +1383,6 @@
    "0.040"
   ],
   [
-   "n('ksy1.b21_trusted_mpc',1)",
-   "0.3"
-  ],
-  [
    "n('d.pct_vetoed',0)",
    "81"
   ],
@@ -1176,8 +1391,44 @@
    "2.54"
   ],
   [
-   "n('ksi1.cfg519_leak',3)",
-   "0.223"
+   "a('d.bite_z')",
+   "2.7"
+  ],
+  [
+   "a('d.canonical.DCz')",
+   "2.1"
+  ],
+  [
+   "n('d.pct_vetoed',0)",
+   "81"
+  ],
+  [
+   "n('d.pct_sat_in_M',1)",
+   "14.1"
+  ],
+  [
+   "n('ksy1.model_up_dex',2)",
+   "0.05"
+  ],
+  [
+   "n('d.bin1.keep',1)",
+   "5.5"
+  ],
+  [
+   "n('d.bin4.keep',1)",
+   "54.4"
+  ],
+  [
+   "e('iso1.excess_mb.HF',2)",
+   "-2.14"
+  ],
+  [
+   "n('d.pct_HF_not_f30',1)",
+   "59.4"
+  ],
+  [
+   "s('d.canonical.f30.Dz')",
+   "-2.3"
   ],
   [
    "w('iso1.word.canonical')",
@@ -1204,24 +1455,16 @@
    "NO POWER"
   ],
   [
-   "e('a0.canonical')",
+   "e('a0.canonical',4)",
    "9.3603"
   ],
   [
-   "e('a0.alt')",
+   "e('a0.alt',4)",
    "1.1312"
   ],
   [
-   "c('KSY1.crit')",
-   "2905432260"
-  ],
-  [
-   "c('KSI1.crit')",
-   "825ec29243"
-  ],
-  [
-   "n('iso1.b21_accuracy_pct',0)",
-   "80"
+   "n('ksy1.b21_trusted_mpc',1)",
+   "0.3"
   ],
   [
    "c('KSI1.crit')",
@@ -1232,12 +1475,20 @@
    "c3bccb9fee"
   ],
   [
+   "c('KSI1.corr')",
+   "adbf3541ed"
+  ],
+  [
    "c('KSI1.crit_local')",
    "586fe0c6c7"
   ],
   [
    "c('KSI1.res_local')",
    "13eab4cc8d"
+  ],
+  [
+   "c('KSI1.corr_local')",
+   "f05d4c3348"
   ],
   [
    "w('ksi1.word.canonical')",
@@ -1268,6 +1519,10 @@
    "NO VERDICT"
   ],
   [
+   "w('ksy1.word.T2frozen.canonical')",
+   "RANDOM SIGNAL MATTERS"
+  ],
+  [
    "c('KSI2.crit')",
    "49a2af55cb"
   ],
@@ -1286,6 +1541,10 @@
   [
    "w('ksi2.word.SKY.canonical')",
    "THE GAP IS THE SAME IN BOTH HALVES"
+  ],
+  [
+   "c('review')",
+   "6eb48b4c8b"
   ],
   [
    "t('fbl1.doi')",
@@ -1310,6 +1569,14 @@
    "NO VERDICT"
   ],
   [
+   "w('ksy1.word.T2frozen.canonical')",
+   "RANDOM SIGNAL MATTERS"
+  ],
+  [
+   "n('ksy1.b21_trusted_mpc',1)",
+   "0.3"
+  ],
+  [
    "i('iso1.n_iso')",
    "181,477"
   ],
@@ -1320,6 +1587,10 @@
   [
    "v('ksy1.alt.W10.g1m',3)",
    "+0.181"
+  ],
+  [
+   "w('ksi1.word.canonical')",
+   "NO VERDICT"
   ],
   [
    "i('ksi1.n.C_vetoed')",
@@ -1342,10 +1613,6 @@
    "0.58"
   ],
   [
-   "w('ksi1.word.canonical')",
-   "NO VERDICT"
-  ],
-  [
    "i('ksi1.n.I')",
    "4,417"
   ],
@@ -1354,8 +1621,16 @@
    "5,000"
   ],
   [
-   "i('ksy1.n.HF')",
-   "40,667"
+   "w('ksy1.word.frozen')",
+   "NO VERDICT"
+  ],
+  [
+   "v('ksy1.canonical.f30.g1m',3)",
+   "+0.083"
+  ],
+  [
+   "v('ksy1.alt.f30.g1m',3)",
+   "+0.080"
   ],
   [
    "v('ksy1.canonical.HF.g1m',3)",
@@ -1366,20 +1641,8 @@
    "+0.002"
   ],
   [
-   "v('ksy1.canonical.HF.D',3)",
-   "-0.179"
-  ],
-  [
-   "n('ksy1.canonical.HF.D_sig',3)",
-   "0.026"
-  ],
-  [
-   "a('d.canonical.HF.Dz')",
-   "6.8"
-  ],
-  [
-   "w('ksy1.word.T4.canonical')",
-   "THE 0.5-1.1 Mpc GAP IS ISOLATION LEAKAGE"
+   "n('ksy1.model_up_dex',2)",
+   "0.05"
   ],
   [
    "w('ksi2.word.SKY.canonical')",
@@ -1406,11 +1669,15 @@
   "closure_2026_12_03/KSY1_kids_outer_systematics/ksy1_perbin.out": "268f24983be9f5e03e852f04f8830fa44c414d08f5815f0ca5be41f255178f63",
   "closure_2026_12_03/KSY1_kids_outer_systematics/ksy1_stage_recheck.json": "a2432f1f9c44a92577a1cb5a87278f9d182c32dd5142ddcbde8cf84ec74bd2fc",
   "closure_2026_12_03/KSY1_kids_outer_systematics/ksy1_t2_d6.json": "07ddfb00f43b30e3e068e3c8fb90f1767d90efcad4020399efe7948962848bf4",
-  "closure_2026_12_03/TAE1_turnaround_edge_g11a/RESULT.md": "08afb13dc8663a790a1ac5f4debdd3de19acc9952b1588be22d589f399acb3b3"
+  "closure_2026_12_03/TAE1_turnaround_edge_g11a/RESULT.md": "08afb13dc8663a790a1ac5f4debdd3de19acc9952b1588be22d589f399acb3b3",
+  "closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_count_overlap.json": "32519590fcc5be58246e2cfe7a713b45ad97fc8262c0b4f59e78b945aac8976d",
+  "closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/REVIEW_INDEPENDENT.md": "244f78734bf644aa935363228e32a683e24ee58e3c6087fe1fdfa869a6b81bcd"
  },
  "text": {
   "fbl1.doi": "10.5281/zenodo.24810483",
   "iso1.b21_rule": "In short: r_sat(f_M⋆ > 0.1) > 3 h70^-1 Mpc.",
+  "iso1.calib": "calibrated the window to B21's isolated fraction",
+  "iso1.w10_rule": "no pool galaxy with log M* > log M*_lens - 1 within 3 Mpc transverse and |dchi| < W",
   "ksi1.caveat.rmag": "r < 19.5",
   "ksi2.BRIGHT.h1": "r < 19.5",
   "ksi2.BRIGHT.h2": "19.5 <= r < 20",
@@ -1422,30 +1689,54 @@
  "values": {
   "a0.alt": 1.1312e-10,
   "a0.canonical": 9.3603e-11,
+  "count.HF_and_f20": 24343.0,
+  "count.HF_and_f30": 16526.0,
+  "count.HF_not_f20": 16324.0,
+  "count.HF_not_f30": 24141.0,
+  "count.n_HF": 40667.0,
+  "count.n_W10": 181477.0,
+  "count.n_f20": 93020.0,
+  "count.n_f30": 57265.0,
   "hf.dchi": 230.0,
   "hf.dex": 0.3,
   "hf.gfloor": 1e-15,
   "hf.rh_cap": 3.0,
   "iso1.W": 10.0,
+  "iso1.alt.central_after.g1m": 0.181,
+  "iso1.alt.central_before.g1m": 0.139,
   "iso1.b21_accuracy_pct": 80.0,
+  "iso1.canonical.central_after.g1m": 0.185,
+  "iso1.canonical.central_before.g1m": 0.142,
   "iso1.cut.logm": 11.0,
   "iso1.cut.r": 20.0,
   "iso1.cut.zhi": 0.5,
   "iso1.cut.zlo": 0.1,
+  "iso1.excess_mb.HF": -214000000000.0,
+  "iso1.excess_mb.W10": 27800000000.0,
   "iso1.f20": 20.0,
   "iso1.f30": 30.0,
+  "iso1.lephare_dex": 0.15,
   "iso1.n_b21": 259383.0,
   "iso1.n_iso": 181477.0,
   "iso1.n_parent": 605531.0,
   "iso1.pct_iso": 30.0,
+  "ksi1.alt.C.G100_sig": -0.24739491050340137,
+  "ksi1.alt.C.G200_sig": -0.12896431737804256,
+  "ksi1.alt.C.G300_sig": -1.0421971673693635,
   "ksi1.alt.C.g1m": -0.1413517240935591,
   "ksi1.alt.C.g1m_sig": -1.712109592110953,
   "ksi1.alt.DC": -0.11235741382704531,
   "ksi1.alt.DC_sig": 0.05437258703730003,
   "ksi1.alt.DI": 0.06987039689697276,
   "ksi1.alt.DI_sig": 0.17769077293421925,
+  "ksi1.alt.I.G100_sig": -0.5948863781462326,
+  "ksi1.alt.I.G200_sig": -0.5053393132960106,
+  "ksi1.alt.I.G300_sig": 0.15417192813621966,
   "ksi1.alt.I.g1m": 0.04087608663045899,
   "ksi1.alt.I.g1m_sig": 0.25047601767491634,
+  "ksi1.alt.M.G100_sig": -0.17233488214589238,
+  "ksi1.alt.M.G200_sig": -0.5092824202274872,
+  "ksi1.alt.M.G300_sig": 0.28561556976097685,
   "ksi1.alt.M.g1m": -0.028994310266513775,
   "ksi1.alt.M.g1m_sig": -0.4326871831685951,
   "ksi1.alt.null.delta": 0.1936009333783633,
@@ -1456,14 +1747,23 @@
   "ksi1.bite.ratio": 2.537836636850293,
   "ksi1.bite.sigma": 0.5750854271806286,
   "ksi1.bite.z": 2.6741012103011848,
+  "ksi1.canonical.C.G100_sig": 0.3994999988450366,
+  "ksi1.canonical.C.G200_sig": 0.24511369563846006,
+  "ksi1.canonical.C.G300_sig": -0.9148695859472785,
   "ksi1.canonical.C.g1m": -0.13839880079245534,
   "ksi1.canonical.C.g1m_sig": -1.6695951264062863,
   "ksi1.canonical.DC": -0.11251112276380885,
   "ksi1.canonical.DC_sig": 0.05441289931808977,
   "ksi1.canonical.DI": 0.0704422281126473,
   "ksi1.canonical.DI_sig": 0.1773151740150982,
+  "ksi1.canonical.I.G100_sig": -0.3184625986564664,
+  "ksi1.canonical.I.G200_sig": -0.3701500080750069,
+  "ksi1.canonical.I.G300_sig": 0.20989051945762235,
   "ksi1.canonical.I.g1m": 0.044554550084000825,
   "ksi1.canonical.I.g1m_sig": 0.27234266872013124,
+  "ksi1.canonical.M.G100_sig": 0.5368150959306074,
+  "ksi1.canonical.M.G200_sig": -0.06442878539355228,
+  "ksi1.canonical.M.G300_sig": 0.42371933882206747,
   "ksi1.canonical.M.g1m": -0.025887678028646482,
   "ksi1.canonical.M.g1m_sig": -0.38498334050958954,
   "ksi1.canonical.null.delta": 0.19333016306588885,
@@ -1710,7 +2010,16 @@
   "ksy1.t2.d6a.chi2": 16.507116381162277,
   "ksy1.t2.d6a.n": 16.0,
   "ksy1.t2.d6a.p": 0.4181623500342303,
-  "ksy1.t3.ratio_g1m": 1.1888578433652834
+  "ksy1.t2frozen.alt.amp": 1.027713533302732,
+  "ksy1.t2frozen.alt.frand": 0.8602569444280381,
+  "ksy1.t2frozen.alt.sigma": 0.12241721455750305,
+  "ksy1.t2frozen.canonical.amp": 1.027713533302732,
+  "ksy1.t2frozen.canonical.frand": 0.8532214502597312,
+  "ksy1.t2frozen.canonical.sigma": 0.12241721455750305,
+  "ksy1.t3.ratio_g1m": 1.1888578433652834,
+  "review.x_b21": 6.6,
+  "review.x_w10": 2.0,
+  "review.z": 0.15
  },
  "words": {
   "crl1.word": "G11a FAILS EVEN AT THE UPPER BOUND",
@@ -1732,6 +2041,8 @@
   "ksy1.t1.G3M.record.word": "CROSS NULL PASSES",
   "ksy1.t2.word.alt": "RANDOM SIGNAL NEGLIGIBLE",
   "ksy1.t2.word.canonical": "RANDOM SIGNAL NEGLIGIBLE",
+  "ksy1.word.T2frozen.alt": "RANDOM SIGNAL MATTERS",
+  "ksy1.word.T2frozen.canonical": "RANDOM SIGNAL MATTERS",
   "ksy1.word.T3.alt": "G11a FAILS WITH JACKKNIFE ERRORS",
   "ksy1.word.T3.canonical": "G11a FAILS WITH JACKKNIFE ERRORS",
   "ksy1.word.T4.alt": "THE 0.5-1.1 Mpc GAP IS ISOLATION LEAKAGE",
@@ -1762,6 +2073,8 @@
   "ksy1.t1.G3M.record.word": "closure_2026_12_03/KSY1_kids_outer_systematics/RESULT.md",
   "ksy1.t2.word.alt": "closure_2026_12_03/KSY1_kids_outer_systematics/RESULT.md",
   "ksy1.t2.word.canonical": "closure_2026_12_03/KSY1_kids_outer_systematics/RESULT.md",
+  "ksy1.word.T2frozen.alt": "closure_2026_12_03/KSY1_kids_outer_systematics/RESULT.md",
+  "ksy1.word.T2frozen.canonical": "closure_2026_12_03/KSY1_kids_outer_systematics/RESULT.md",
   "ksy1.word.T3.alt": "closure_2026_12_03/KSY1_kids_outer_systematics/RESULT.md",
   "ksy1.word.T3.canonical": "closure_2026_12_03/KSY1_kids_outer_systematics/RESULT.md",
   "ksy1.word.T4.alt": "closure_2026_12_03/KSY1_kids_outer_systematics/RESULT.md",

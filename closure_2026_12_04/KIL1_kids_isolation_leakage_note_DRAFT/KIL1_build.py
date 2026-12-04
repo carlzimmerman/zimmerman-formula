@@ -42,7 +42,15 @@ def derived(V):
     """The derived arithmetic of FROZEN_CRITERIA.md section 3 (the audit recomputes it with this same function)."""
     D = {}
     D["pct_vetoed"] = 100.0 * V["ksi1.n.C_vetoed"] / V["ksi1.n.C"]
-    D["pct_hosted"] = 100.0 * (1.0 - V["ksy1.n.HF"] / V["ksy1.n.W10"])
+    D["pct_HF_in_f30"] = 100.0 * V["count.HF_and_f30"] / V["count.n_HF"]
+    D["pct_HF_not_f30"] = 100.0 * V["count.HF_not_f30"] / V["count.n_HF"]
+    D["pct_matched_any"] = 100.0 * V["ksi1.n.matched_any"] / V["ksi1.n.W10"]
+    D["pct_M"] = 100.0 * V["ksi1.n.M"] / V["ksi1.n.W10"]
+    D["pct_sat_in_M"] = 100.0 * V["ksi1.n.S_sat"] / V["ksi1.n.M"]
+    D["w10_outside_bins"] = V["ksy1.n.W10"] - sum(V[f"ksy1.bin{b}.HF.nW10"] for b in (1, 2, 3, 4))
+    D["hf_outside_bins"] = V["ksy1.n.HF"] - sum(V[f"ksy1.bin{b}.HF.n"] for b in (1, 2, 3, 4))
+    for b in (1, 2, 3, 4):
+        D[f"bin{b}.keep"] = 100.0 * V[f"ksy1.bin{b}.HF.n"] / V[f"ksy1.bin{b}.HF.nW10"]
     D["bite_z"] = (V["ksi1.bite.ratio"] - 1.0) / V["ksi1.bite.sigma"]
     for ft in FT:
         D[f"{ft}.w10_minus_M"] = V[f"ksy1.{ft}.W10.g1m"] - V[f"ksi1.{ft}.M.g1m"]
@@ -54,9 +62,12 @@ def derived(V):
         D[f"{ft}.ksi2null_z"] = V[f"ksi2.null.{ft}.D"] / V[f"ksi2.null.{ft}.sigma"]
         for r in ("f20", "f30", "HF"):
             D[f"{ft}.{r}.Dz"] = V[f"ksy1.{ft}.{r}.D"] / V[f"ksy1.{ft}.{r}.D_sig"]
+        D[f"{ft}.data_fall"] = -V[f"ksy1.{ft}.HF.D"] - V["ksy1.model_up_dex"]
+        D[f"{ft}.counts_shift"] = V[f"iso1.{ft}.central_after.g1m"] - V[f"iso1.{ft}.central_before.g1m"]
         D[f"{ft}.t2bound"] = 2.0 * V[f"ksy1.t2.{ft}.sigma"] / V[f"ksy1.t2.{ft}.gap"]
         for sp in ("SKY", "BRIGHT", "ZED"):
             D[f"{ft}.{sp}.Dz"] = V[f"ksi2.{sp}.{ft}.D"] / V[f"ksi2.{sp}.{ft}.D_sig"]
+            D[f"{ft}.{sp}.twoD"] = 2.0 * V[f"ksi2.{sp}.{ft}.D_sig"]
     D["max_split_z"] = max(abs(D[f"{ft}.{sp}.Dz"]) for ft in FT for sp in ("SKY", "BRIGHT", "ZED"))
     hs = [V[f"ksi2.{sp}.{ft}.{h}.g1m_sig"] for sp in ("SKY", "BRIGHT", "ZED") for ft in FT for h in ("half1", "half2")]
     D["min_half_sig"], D["max_half_sig"] = min(hs), max(hs)
@@ -80,11 +91,18 @@ def a(k): return _rec(f"a({k!r})", f"{abs(G(k)):.1f}")
 def i(k): return _rec(f"i({k!r})", f"{int(round(G(k))):,}")
 def pe(k):
     m_, e_ = f"{G(k):.1e}".split("e"); _rec(f"pe({k!r})", m_); return f"{m_}\\times10^{{{int(e_)}}}"
-def e(k):
-    m_, e_ = f"{G(k):.4e}".split("e"); _rec(f"e({k!r})", m_); return f"{m_}\\times10^{{{int(e_)}}}"
+def e(k, nd=4):
+    m_, e_ = f"{G(k):.{nd}e}".split("e"); _rec(f"e({k!r},{nd})", m_); return f"{m_}\\times10^{{{int(e_)}}}"
 def x(k):
     ex = int(round(math.log10(G(k)))); assert abs(10.0 ** ex - G(k)) < 1e-30; return f"10^{{{ex}}}"
 def tex_text(t):
+    for raw, tx in (("r_sat(f_M⋆ > 0.1) > 3 h70^-1 Mpc", "$r_{\\rm sat}(f_{M_\\star} > 0.1) > 3\\,h_{70}^{-1}$\\,Mpc"),
+                    ("log M* > log M*_lens - 1", "$\\log M_\\star > \\log M_{\\star,\\rm lens} - 1$"),
+                    ("|dchi| < W", "$|\\Delta\\chi| < W$")):
+        t = t.replace(raw, "\x00" + tx + "\x01")
+    parts = re.split(r"(\x00[^\x01]*\x01)", t)
+    return "".join(p_[1:-1] if p_.startswith("\x00") else _tex_plain(p_) for p_ in parts)
+def _tex_plain(t):
     t = t.replace("_", "\\_").replace("<=", "$\\le$").replace(">=", "$\\ge$").replace("⋆", "$_\\star$").replace("^-1", "$^{-1}$")
     return re.sub(r"(?<![\\$])([<>])", r"$\1$", t)
 def t(k): _rec(f"t({k!r})", None); return tex_text(F["text"][k])
@@ -103,13 +121,20 @@ TH.append(("ksi1_vetoed_fraction_as_printed", f"|{L('ksi1.n.C_vetoed')} / {L('ks
 TH.append(("ksi1_below_power_floor", f"{L('ksi1.n.I')} < {L('ksi1.rule.floor')}"))
 TH.append(("ksi1_bite_below_bar_as_printed", f"({L('ksi1.bite.ratio')} - 1) / {L('ksi1.bite.sigma')} < {L('ksi1.rule.bite_z')} ∧ |({L('ksi1.bite.ratio')} - 1) / {L('ksi1.bite.sigma')} - {PR('a', 'd.bite_z')}| < 0.05"))
 TH.append(("ksi1_k2_per_cell_above_tolerance", f"{L('ksi1.k2.per_cell')} * 100 > {L('ksy1.rule.k2_tol_pct')} ∧ {L('ksy1.k2.stacked')} * 100 < {L('ksy1.rule.k2_tol_pct')}"))
-TH.append(("hosted_fraction_as_printed", f"|(1 - {L('ksy1.n.HF')} / {L('ksy1.n.W10')}) * 100 - {PR('n', 'd.pct_hosted', 1)}| < 0.05 ∧ {L('ksy1.n.W10')} = {L('ksi1.n.W10')}"))
+TH.append(("hf_not_nested_in_f30", f"{L('count.HF_and_f30')} + {L('count.HF_not_f30')} = {L('count.n_HF')} ∧ {L('count.n_HF')} = {L('ksy1.n.HF')} ∧ {L('count.n_f30')} = {L('ksy1.n.f30')} ∧ {L('ksy1.bin4.f30.n')} < {L('ksy1.bin4.HF.n')} ∧ |{L('count.HF_and_f30')} / {L('count.n_HF')} * 100 - {PR('n', 'd.pct_HF_in_f30', 1)}| < 0.05 ∧ |{L('count.HF_not_f30')} / {L('count.n_HF')} * 100 - {PR('n', 'd.pct_HF_not_f30', 1)}| < 0.05"))
+TH.append(("hf_kept_per_bin_as_printed", " ∧ ".join(f"|{L(f'ksy1.bin{b}.HF.n')} / {L(f'ksy1.bin{b}.HF.nW10')} * 100 - {PR('n', f'd.bin{b}.keep', 1)}| < 0.05" for b in (1, 2, 3, 4)) + f" ∧ {L('ksy1.n.W10')} - ({L('ksy1.bin1.HF.nW10')} + {L('ksy1.bin2.HF.nW10')} + {L('ksy1.bin3.HF.nW10')} + {L('ksy1.bin4.HF.nW10')}) = {PR('n', 'd.w10_outside_bins', 0)} ∧ {L('ksy1.n.HF')} - ({L('ksy1.bin1.HF.n')} + {L('ksy1.bin2.HF.n')} + {L('ksy1.bin3.HF.n')} + {L('ksy1.bin4.HF.n')}) = {PR('n', 'd.hf_outside_bins', 0)}"))
+TH.append(("ksi1_matched_fractions_as_printed", f"|{L('ksi1.n.matched_any')} / {L('ksi1.n.W10')} * 100 - {PR('n', 'd.pct_matched_any', 1)}| < 0.05 ∧ |{L('ksi1.n.M')} / {L('ksi1.n.W10')} * 100 - {PR('n', 'd.pct_M', 1)}| < 0.05 ∧ |{L('ksi1.n.S_sat')} / {L('ksi1.n.M')} * 100 - {PR('n', 'd.pct_sat_in_M', 1)}| < 0.05"))
+TH.append(("hf_lines_of_sight_underdense", f"{L('iso1.excess_mb.HF')} < 0 ∧ 0 < {L('iso1.excess_mb.W10')}"))
+TH.append(("ksi1_inner_groups_pass", " ∧ ".join(f"|{L(f'ksi1.{ft}.{st}.{g}_sig')}| ≤ 2" for ft in FT for st in ("M", "C", "I") for g in ("G100", "G200", "G300"))))
+TH.append(("ksi2_largest_split_and_half_range_as_printed", " ∧ ".join(f"|{L(f'ksi2.{sp}.{ft}.D')} / {L(f'ksi2.{sp}.{ft}.D_sig')}| < {PR('a', 'd.max_split_z')} + 0.05" for sp in ("SKY", "BRIGHT", "ZED") for ft in FT) + " ∧ " + " ∧ ".join(f"{PR('a', 'd.min_half_sig')} - 0.05 ≤ {L(f'ksi2.{sp}.{ft}.{h}.g1m_sig')} ∧ {L(f'ksi2.{sp}.{ft}.{h}.g1m_sig')} < {PR('a', 'd.max_half_sig')} + 0.05" for sp in ("SKY", "BRIGHT", "ZED") for ft in FT for h in ("half1", "half2"))))
 for ft in FT:
     TH.append((f"ksi1_no_power_gap_unseeable_{ft}", f"{L('ksi1.rule.gap')} ≤ 2 * {L(f'ksi1.{ft}.DI_sig')} ∧ |2 * {L(f'ksi1.{ft}.DI_sig')} - {PR('n', f'd.{ft}.twoDI', 2)}| < 0.005"))
     TH.append((f"ksi1_delta_C_as_printed_{ft}", f"{L(f'ksi1.{ft}.DC')} < 0 ∧ |{L(f'ksi1.{ft}.DC')} / {L(f'ksi1.{ft}.DC_sig')} - (-{PR('a', f'd.{ft}.DCz')})| < 0.05 ∧ {L(f'ksi1.{ft}.DC')} / {L(f'ksi1.{ft}.DC_sig')} > -3"))
     TH.append((f"ksi1_matched_within_two_sigma_{ft}", f"|{L(f'ksi1.{ft}.M.g1m_sig')}| ≤ 2 ∧ {L(f'ksy1.{ft}.W10.g1m_sig')} > 2"))
     TH.append((f"ksi1_w10_minus_matched_as_printed_{ft}", f"|({L(f'ksy1.{ft}.W10.g1m')} - {L(f'ksi1.{ft}.M.g1m')}) - {PR('n', f'd.{ft}.w10_minus_M', 2)}| < 0.005"))
-    TH.append((f"ladder_monotone_{ft}", f"{L(f'ksy1.{ft}.HF.g1m')} < {L(f'ksy1.{ft}.f30.g1m')} ∧ {L(f'ksy1.{ft}.f30.g1m')} < {L(f'ksy1.{ft}.f20.g1m')} ∧ {L(f'ksy1.{ft}.f20.g1m')} < {L(f'ksy1.{ft}.W10.g1m')}"))
+    TH.append((f"nested_selections_fall_{ft}", f"{L(f'ksy1.{ft}.f30.g1m')} < {L(f'ksy1.{ft}.f20.g1m')} ∧ {L(f'ksy1.{ft}.f20.g1m')} < {L(f'ksy1.{ft}.W10.g1m')} ∧ {L(f'ksy1.{ft}.HF.g1m')} < {L(f'ksy1.{ft}.f30.g1m')}"))
+    TH.append((f"hf_fall_model_and_data_as_printed_{ft}", f"|(-{L(f'ksy1.{ft}.HF.D')} - {L('ksy1.model_up_dex')}) - {PR('n', f'd.{ft}.data_fall', 2)}| < 0.005 ∧ |({L(f'iso1.{ft}.central_after.g1m')} - {L(f'iso1.{ft}.central_before.g1m')}) - {PR('n', f'd.{ft}.counts_shift', 3)}| < 0.0005 ∧ 0 < {L(f'iso1.{ft}.central_after.g1m')} - {L(f'iso1.{ft}.central_before.g1m')}"))
+    TH.append((f"ksi2_smallest_visible_difference_as_printed_{ft}", " ∧ ".join(f"|2 * {L(f'ksi2.{sp}.{ft}.D_sig')} - {PR('n', f'd.{ft}.{sp}.twoD', 2)}| < 0.005" for sp in ("SKY", "BRIGHT", "ZED"))))
     TH.append((f"ladder_HF_passes_and_drops_{ft}", f"|{L(f'ksy1.{ft}.HF.g1m_sig')}| ≤ 2 ∧ {L(f'ksy1.{ft}.HF.D')} < -{L('ksy1.rule.nsig_line')} * {L(f'ksy1.{ft}.HF.D_sig')}"))
     for r in ("f20", "f30", "HF"):
         TH.append((f"ladder_{r}_sigma_distance_as_printed_{ft}", f"|{L(f'ksy1.{ft}.{r}.D')} / {L(f'ksy1.{ft}.{r}.D_sig')} - {PR('s', f'd.{ft}.{r}.Dz')}| < 0.05"))
@@ -144,31 +169,34 @@ open(os.path.join(HERE, TEX), "w").write(T)
 # ------------------------------------------------------------------ metadata (creators and licence copied from FBL1's)
 fb = json.load(open(os.path.join(ROOT, FBL1_META)))["metadata"]
 NEED_META_START = len(NEED)
-title = "How Isolated Are Photometrically Isolated Lenses? A DESI Spectroscopic Check and an Isolation Ladder for the KiDS Galaxy-Galaxy Lensing Signal at 0.5-1.1 Mpc"
-desc = ("<p><b>AI-assisted research programme; not peer reviewed. Information only. Not blind: each lane began after the "
-        "0.5-1.1 Mpc excess was known; KSI1's readings are POST HOC information and KSI2 is POST HOC by its own statement. "
-        f"Frozen words: KSI1 {w('ksi1.word.canonical')} / {w('ksi1.word.alt')} (would-be {w('ksi1.would.canonical')}); KSY1's frozen code "
-        f"{w('ksy1.word.frozen')}, its words read under recorded departures. No registered word and no gate count changes. "
-        "kappa = 1/2 and 5.41 FITTED; the canonical and alt footings are never pooled; rule 6 and P9 stay ADOPTED; cold dark "
-        "energy is a gravitating field component, never a particle; this note adopts nothing.</b></p>"
-        "<p>B21 (Brouwer et al. 2021, A&amp;A 650, A113) measured the excess surface density around KiDS bright galaxies "
-        "chosen as isolated with photometric redshifts. On the record's rebuild of that sample "
-        f"({i('iso1.n_iso')} lenses) the data lie above the record's model at 0.5-1.1 Mpc by {v('ksy1.canonical.W10.g1m')} / "
-        f"{v('ksy1.alt.W10.g1m')} dex. Three lanes tested the lens selection. (i) DESI DR1: {i('ksi1.n.C_vetoed')} of "
-        f"{i('ksi1.n.C')} spectroscopically matched centrals ({n('d.pct_vetoed', 0)} %) break the isolation rule at "
-        f"spectroscopic redshift; matched satellites carry {n('ksi1.bite.ratio', 2)} +- {n('ksi1.bite.sigma', 2)} times the "
-        f"matched sample's 0.5-1.1 Mpc signal; leads only (frozen word {w('ksi1.word.canonical')}; {i('ksi1.n.I')} lenses survive "
-        f"spectroscopic isolation, below the floor of {i('ksi1.rule.floor')}). (ii) Tightening photometric isolation to "
-        f"host-free lenses ({i('ksy1.n.HF')}) lowers the excess to {v('ksy1.canonical.HF.g1m')} / {v('ksy1.alt.HF.g1m')} dex, "
-        f"a drop of {v('ksy1.canonical.HF.D')} +- {n('ksy1.canonical.HF.D_sig')} dex ({a('d.canonical.HF.Dz')} sigma); cross shear, "
-        f"uniform randoms, jackknife errors and a re-measurement show no measurement fault; ladder word under departures: "
-        f"{w('ksy1.word.T4.canonical')}. (iii) Split by sky, brightness or redshift: {w('ksi2.word.SKY.canonical')}. "
-        "Two accounts stay open at equal strength: leaked satellites and hosted lenses in the photometric sample, or a "
-        "model that under-predicts hosted lenses. The lensing gate still fails on host-free lenses.</p>"
-        "<p>Files: the note (PDF) and an archive of every lane file read, each lane's frozen criteria, result and departures, "
-        "the kit and a Lean 4 certificate of the stated arithmetic (its every-theorem-negated mutant fails on every theorem), "
-        "with sha256 of every file.</p><p>kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. "
-        "Adopts nothing.</p>")
+title = "How Isolated Are Photometrically Isolated Lenses? The KiDS Galaxy-Galaxy Lensing Signal at 0.5-1.1 Mpc Under Stricter Photometric Selections and a DESI Spectroscopic Check"
+desc = ("<p><b>AI-assisted research programme; not peer reviewed. Information only. Not blind: each analysis began after "
+        "the 0.5-1.1 Mpc excess was known; KSI1's readings are POST HOC information and KSI2 is POST HOC by its own statement. "
+        f"Frozen words first: KSI1 {w('ksi1.word.canonical')} / {w('ksi1.word.alt')} (would-be {w('ksi1.would.canonical')}); KSY1's frozen code "
+        f"{w('ksy1.word.frozen')} and frozen random-point word {w('ksy1.word.T2frozen.canonical')}; KSY1's other words are read under "
+        "recorded departures. No registered word and no gate count changes. kappa = 1/2 and 5.41 FITTED; the canonical and alt "
+        "footings are never pooled; rule 6 and P9 stay ADOPTED; cold dark energy is a gravitating field component, never a "
+        "particle; this note adopts nothing.</b></p>"
+        "<p>B21 (Brouwer et al. 2021, A&amp;A 650, A113) measured the excess surface density around KiDS bright galaxies chosen "
+        f"as isolated with photometric redshifts and, as the record transcribes it, trust that isolation only to about {n('ksy1.b21_trusted_mpc', 1)} Mpc. "
+        "This note measures how the signal beyond that, at 0.5-1.1 Mpc, depends on the lens selection, against one fixed "
+        f"reference model, which on the record's rebuild of B21's sample ({i('iso1.n_iso')} lenses) lies below the data by "
+        f"{v('ksy1.canonical.W10.g1m')} / {v('ksy1.alt.W10.g1m')} dex. (i) DESI DR1 (leads only; frozen word {w('ksi1.word.canonical')}): "
+        f"{i('ksi1.n.C_vetoed')} of {i('ksi1.n.C')} spectroscopically matched centrals ({n('d.pct_vetoed', 0)} %) fail a spectroscopic "
+        "cylinder veto modelled on B21's rule but larger in volume; matched satellites carry "
+        f"{n('ksi1.bite.ratio', 2)} +- {n('ksi1.bite.sigma', 2)} times the matched sample's 0.5-1.1 Mpc signal, yet the matched sample "
+        f"shows no excess; {i('ksi1.n.I')} lenses pass the veto, below the floor of {i('ksi1.rule.floor')}. (ii) Stricter photometric "
+        f"selections (frozen code {w('ksy1.word.frozen')}; words under departures): widening the line-of-sight window lowers the "
+        f"excess to {v('ksy1.canonical.f30.g1m')} / {v('ksy1.alt.f30.g1m')} dex; a separate host-free selection (no more massive galaxy "
+        f"in projection) reads {v('ksy1.canonical.HF.g1m')} / {v('ksy1.alt.HF.g1m')} dex, of whose fall about {n('ksy1.model_up_dex', 2)} dex is "
+        "the model's own rise; no shear-measurement fault is found. (iii) Sky, brightness and redshift splits: "
+        f"{w('ksi2.word.SKY.canonical')}. Three readings stay open: leaked satellites and hosted lenses; a model that "
+        "under-predicts hosted lenses; a selection on projected environment that lowers the outer signal in any gravity "
+        "model. The lensing test still fails on host-free lenses.</p>"
+        "<p>Files: the note (PDF) and an archive of the analysis files read (files quoting the owner's chat words are cited by "
+        "path and commit, not archived), the kit and a Lean 4 certificate of the stated arithmetic (its every-theorem-negated "
+        "mutant fails on every theorem), with sha256 of every file.</p><p>kappa = 1/2 and 5.41 FITTED. Footings never pooled. "
+        "Rule 6 and P9 stay ADOPTED. Adopts nothing.</p>")
 META = {"metadata": {"upload_type": "publication", "publication_type": "workingpaper", "language": "eng", "title": title,
                      "version": "1.0", "creators": fb["creators"], "description": desc,
                      "keywords": ["weak lensing", "galaxy-galaxy lensing", "KiDS", "DESI", "isolation criteria",
@@ -197,9 +225,21 @@ for d in LANES:
         rel = d + fn
         if tracked(rel): EXTRA.append(rel)
 KITF = ("FROZEN_CRITERIA.md", "KIL1_sources.py", "KIL1_note_body.tex", "KIL1_build.py", "KIL1.lean", "KIL1_MUTATE.lean",
-        "KIL1_facts.json", "KIL1.zenodo.json", "DEPARTURES.md", "README.md")
+        "KIL1_facts.json", "KIL1.zenodo.json", "DEPARTURES.md", "README.md", "REVIEW_RESPONSE.md", "REVIEW_INDEPENDENT.md",
+        "KIL1_count_overlap.py", "KIL1_count_overlap.json", "KIL1_audit.py", "KIL1_publish.py", "KIL1_publish_refusal_test.py")
 KIT = [os.path.relpath(os.path.join(HERE, f), ROOT) for f in KITF if os.path.isfile(os.path.join(HERE, f))]
-ARCH = sorted(set(F["sources"]) | set(EXTRA) | set(KIT))
+CAND = sorted(set(F["sources"]) | set(EXTRA) | set(KIT))
+# Files that quote the owner's chat words are cited by path and commit, not archived (review 22; a default the owner can reverse).
+OWNER_PAT = re.compile(r"(?:owner typed|owner's typed words in its chat:|relaying the owner's)\s*\"([^\"]{2,120})\"")
+PHRASES = set()
+for rel in CAND:
+    PHRASES |= set(OWNER_PAT.findall(" ".join(open(os.path.join(ROOT, rel), encoding="utf-8", errors="replace").read().split())))
+def quotes_owner(rel):
+    txt = " ".join(open(os.path.join(ROOT, rel), encoding="utf-8", errors="replace").read().split())
+    return any(ph in txt for ph in PHRASES)
+CITED = {rel: subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%h", "HEAD", "--", rel], capture_output=True, text=True).stdout.strip()
+         for rel in CAND if quotes_owner(rel)}
+ARCH = [rel for rel in CAND if rel not in CITED]
 MANI = {}
 with zipfile.ZipFile(os.path.join(HERE, ZIP), "w", zipfile.ZIP_DEFLATED) as z:
     for rel in ARCH:
@@ -207,8 +247,12 @@ with zipfile.ZipFile(os.path.join(HERE, ZIP), "w", zipfile.ZIP_DEFLATED) as z:
         if b"/" b"Users/" in b: finish(f"BUILD: FAILED (home path in {rel})", 1)
         zi = zipfile.ZipInfo(f"KIL1/{rel}", date_time=(2026, 12, 4, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
         z.writestr(zi, b); MANI[rel] = hashlib.sha256(b).hexdigest()
-json.dump(MANI, open(os.path.join(HERE, "KIL1_archive_manifest.json"), "w"), indent=1, sort_keys=True)
-P(f"archive: {len(MANI)} files ({len(F['sources'])} sources read, {len(EXTRA)} lane criteria / result / departures) in {ZIP}")
+    cited_txt = "Cited by repository path and commit, not archived (they quote the owner's chat words; the owner can reverse this):\n" + \
+                "".join(f"{rel} @ {h}\n" for rel, h in sorted(CITED.items()))
+    zi = zipfile.ZipInfo("KIL1/CITED_NOT_ARCHIVED.txt", date_time=(2026, 12, 4, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
+    z.writestr(zi, cited_txt.encode()); MANI["CITED_NOT_ARCHIVED.txt"] = hashlib.sha256(cited_txt.encode()).hexdigest()
+json.dump({"archived": MANI, "cited_not_archived": CITED}, open(os.path.join(HERE, "KIL1_archive_manifest.json"), "w"), indent=1, sort_keys=True)
+P(f"archive: {len(MANI)} files in {ZIP}; {len(CITED)} files cited by path and commit, not archived: {', '.join(sorted(os.path.basename(os.path.dirname(r_)) + '/' + os.path.basename(r_) for r_ in CITED))}")
 
 # ------------------------------------------------------------------ compile
 rt, _ = run(SANDBOX + ["tectonic", "--only-cached", TEX], HERE, os.path.join(HERE, "KIL1_tex_build.txt"))
@@ -225,7 +269,7 @@ errl = {int(m.group(1)) for m in re.finditer(r"KIL1_MUTATE\.lean:(\d+):\d+: erro
 nerr = sum(any(starts[j] <= q < starts[j + 1] for q in errl) for j in range(len(starts) - 1))
 P(f"Lean: KIL1.lean exit {rl} (must be 0, no error, no sorry); mutant exit {rm}, theorems with an error {nerr} of {len(TH)} (must be all)")
 if rl != 0 or "error" in tl or "sorry" in tl or rm == 0 or nerr < len(TH): finish("BUILD: FAILED (Lean)", 1)
-if not 4 <= npages <= 5: finish(f"BUILD: FAILED (PDF has {npages} pages; the criteria ask for 4 to 5)", 1)
+if not 4 <= npages <= 6: finish(f"BUILD: FAILED (PDF has {npages} pages; the criteria ask for 4 to 5, 6 under D7)", 1)
 for fn in (PDF, ZIP):
     P(f"md5 {fn} {hashlib.md5(open(os.path.join(HERE, fn), 'rb').read()).hexdigest()}")
 finish("BUILD: FINAL", 0)

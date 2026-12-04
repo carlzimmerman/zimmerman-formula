@@ -23,11 +23,14 @@ CRL1 = C3 + "CRL1_correlated_component_g11a/RESULT.md"
 TAE1 = C3 + "TAE1_turnaround_edge_g11a/RESULT.md"
 LTP1 = "closure_2026_11_19/LTP1_late_type_lensing_prediction/PREDICTION.md"
 FBL1REC = C3 + "FBL1_form_b_lensing_note/FBL1_record.json"
+KIT = "closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/"
+REVIEW = KIT + "REVIEW_INDEPENDENT.md"
+COUNT = KIT + "KIL1_count_overlap.json"
 SOURCES = [KSI1 + f for f in ("ksi1.json", "RESULT.md", "DEPARTURES.md", "FROZEN_CRITERIA.md")] + \
           [KSY1 + f for f in ("ksy1.json", "ksy1.out", "ksy1_perbin.out", "ksy1_stage_recheck.json", "ksy1_t2_d6.json",
                               "RESULT.md", "DEPARTURES.md", "FROZEN_CRITERIA.md")] + \
           [KSI2 + f for f in ("ksi2.json", "RESULT.md", "FROZEN_CRITERIA.md")] + \
-          [ISO1, CRL1, TAE1, LTP1, FBL1REC]
+          [ISO1, CRL1, TAE1, LTP1, FBL1REC, REVIEW, COUNT]
 LANES = {"KSI1": KSI1, "KSY1": KSY1, "KSI2": KSI2}
 NUM = r"[+-]?\d+(?:\.\d+)?"
 FT = ("canonical", "alt")
@@ -69,6 +72,9 @@ def facts(root):
         for s in ("M", "C", "I", "null"):
             V[f"ksi1.{ft}.{s}.g1m"] = r[s]["G1M"]["logA"]
             V[f"ksi1.{ft}.{s}.g1m_sig"] = r[s]["G1M"]["nsig"]
+        for s in ("M", "C", "I"):
+            for grp in ("G100", "G200", "G300"):
+                V[f"ksi1.{ft}.{s}.{grp}_sig"] = r[s][grp]["nsig"]
         for s in ("C", "I"):
             V[f"ksi1.{ft}.D{s}"] = r[f"Delta_{s}"]["G1M"]
             V[f"ksi1.{ft}.D{s}_sig"] = r[f"Delta_{s}"]["sigma_G1M"]
@@ -127,6 +133,10 @@ def facts(root):
             V[f"ksy1.t1.{grp}.{who}.chi2"], V[f"ksy1.t1.{grp}.{who}.n"], V[f"ksy1.t1.{grp}.{who}.p"] = x["chi2"], float(x["n"]), x["p"]
             V[f"ksy1.t1.{grp}.{who}.amp"], V[f"ksy1.t1.{grp}.{who}.amp_sig"] = x["amp"], x["sigma"]
             W[f"ksy1.t1.{grp}.{who}.word"] = x["word"]; WS[f"ksy1.t1.{grp}.{who}.word"] = KSY1 + "RESULT.md"
+    for ft in FT:
+        W[f"ksy1.word.T2frozen.{ft}"] = d["words"][ft]["T2"]; WS[f"ksy1.word.T2frozen.{ft}"] = KSY1 + "RESULT.md"
+        V[f"ksy1.t2frozen.{ft}.frand"] = d["T2"][ft]["f_rand"]
+        V[f"ksy1.t2frozen.{ft}.amp"], V[f"ksy1.t2frozen.{ft}.sigma"] = d["T2"][ft]["amp_G1M"], d["T2"][ft]["sigma"]
     V["ksy1.t3.ratio_g1m"] = d["T3"]["ratio_median"]["G1M"]
     V["ksy1.t0.Q"], V["ksy1.t0.Q_sig"] = d["T0"]["Q_pooled"], d["T0"]["sigma_Q_pooled"]
     V["ksy1.t0.ratio_g1m"], V["ksy1.t0.ratio_inner"] = d["T0"]["ratio_G1M_mean"], d["T0"]["ratio_I_mean"]
@@ -195,6 +205,18 @@ def facts(root):
     V["iso1.f20"], V["iso1.f30"] = (float(x) for x in _m(t, r"\|dchi\| < (\d+) and < (\d+) Mpc").groups())
     m = _m(t, r"Lens cuts: r < (\d+), (" + NUM + r") < z < (" + NUM + r"), unmasked, log M\* < (\d+)")
     V["iso1.cut.r"], V["iso1.cut.zlo"], V["iso1.cut.zhi"], V["iso1.cut.logm"] = (float(x) for x in m.groups())
+    T["iso1.w10_rule"] = _one(t, r"`(no pool galaxy with log M\* > log M\*_lens - 1 within 3 Mpc transverse and \|dchi\| < W)`")
+    T["iso1.calib"] = _one(t, r"(calibrated the window to B21's isolated fraction)")
+    V["iso1.lephare_dex"] = float(_one(t, r"LePhare masses \+ (" + NUM + r") dex"))
+    for ft, mk in (("canonical", "**Canonical**"), ("alt", "**Alt**")):
+        sub = t[t.index(mk):]
+        for when in ("before", "after"):
+            m = _m(sub, r"\| CENTRAL \| " + when + r" \|(?: [^|]+ \|){3} \*\*(" + NUM + r") \(")
+            V[f"iso1.{ft}.central_{when}.g1m"] = float(m.group(1))
+    m = _m(t, r"\| host-free \(old input\) \| [0-9,]+ \| (" + NUM + r"e\d+) Msun")
+    V["iso1.excess_mb.HF"] = float(m.group(1))
+    m = _m(t, r"\| \*\*isolated W10 \(new input\)\*\* \| \*\*[0-9,]+\*\* \| \*\*(" + NUM + r"e\d+) Msun")
+    V["iso1.excess_mb.W10"] = float(m.group(1))
     V["iso1.b21_accuracy_pct"] = float(_one(t, r"B21 states its sample is about (\d+) % accurate"))
     m = _m(t, r"\*\*G11a with isolation-conditioned inputs: (FAILS) \(canonical\) / (FAILS) \(alt\)")
     W["iso1.word.canonical"], W["iso1.word.alt"] = m.group(1), m.group(2); WS["iso1.word.canonical"] = WS["iso1.word.alt"] = ISO1
@@ -210,6 +232,15 @@ def facts(root):
     m = _m(t, r"canonical a0 = (" + NUM + r"e-\d+) m/s\^2; alt a0 = (" + NUM + r"e-\d+) m/s\^2")
     V["a0.canonical"], V["a0.alt"] = float(m.group(1)), float(m.group(2))
     T["fbl1.doi"] = json.loads(R(FBL1REC))["doi"]
+    t = R(REVIEW)
+    V["review.z"] = float(_one(t, r"h 0\.7, z = (" + NUM + r"), typical of the r < 19\.5 matched lenses"))
+    V["review.x_w10"] = float(_one(t, r"KSI1's cylinder is about \*\*(" + NUM + r") x\*\* W10's"))
+    V["review.x_b21"] = float(_one(t, r"about 750 Mpc\^3 physical, about \*\*(" + NUM + r") x\*\*"))
+    d = json.loads(R(COUNT))
+    if d["label"] != "counted for this note, not a lane number":
+        raise KeyError("count label")
+    for k in ("n_W10", "n_HF", "n_f20", "n_f30", "HF_and_f30", "HF_not_f30", "HF_and_f20", "HF_not_f20"):
+        V[f"count.{k}"] = float(d[k])
 
     # ------------------------------------------------------------------ commits (git log; the ledger's definition)
     C = {}
@@ -221,6 +252,12 @@ def facts(root):
         for kind, fn in (("crit", "FROZEN_CRITERIA.md"), ("res", "RESULT.md")):
             C[f"{lid}.{kind}"] = first_add("origin/main", d_ + fn)
             C[f"{lid}.{kind}_local"] = first_add("HEAD", d_ + fn)
+    def last(ref, rel):
+        out = subprocess.run(["git", "-C", root, "log", "-1", ref, "--format=%h", "--", rel], capture_output=True, text=True).stdout.split()
+        return out[0][:10] if out else "none"
+    C["KSI1.corr"] = last("origin/main", KSI1 + "RESULT.md")
+    C["KSI1.corr_local"] = last("HEAD", KSI1 + "RESULT.md")
+    C["review"] = last("HEAD", REVIEW)
 
     for rel in set(WS.values()):
         R(rel)                                                      # every word's file is hashed too

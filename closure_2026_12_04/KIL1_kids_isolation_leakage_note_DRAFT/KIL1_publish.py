@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
 """KIL1 deposit kit (DRAFT, NOT PUBLISHED), step 3: publish ONE NEW standalone Zenodo record (never a new version of anything).
-Copied from FBL1_publish.py (closure_2026_12_03/FBL1_form_b_lensing_note/) with one gate added: the decision file must be a
-dated owner decision (file name OWNER_DECISION_YYYY-MM-DD*.md) that names KIL1 and Zenodo. Never run without that file.
+Copied from FBL1_publish.py (closure_2026_12_03/FBL1_form_b_lensing_note/) with the decision gate made strict (review 20,
+DEPARTURES D3 and D7). The decision file must be: a dated owner decision (file name OWNER_DECISION_YYYY-MM-DD*.md), dated
+not before the commit that holds this kit's PDF, committed by itself (its adding commit touches that one file), and it
+must carry the affirmative line
+
+    DECISION: publish KIL1 on Zenodo
+
+with no negation of publishing anywhere in the file ("do not publish", "not publish", "don't publish", "no publication"),
+and name KIL1 as a whole word. Never run without that file.
 
   python3 -B KIL1_publish.py --owner-permission-recorded <committed decision file> --check     gates only; no network; token not read
   python3 -B KIL1_publish.py --owner-permission-recorded <committed decision file> --publish   gates, then the record; token read, never printed
@@ -29,18 +36,41 @@ def md5(p): return hashlib.md5(open(p, "rb").read()).hexdigest()
 def head_bytes(rel):
     r = subprocess.run(["git", "-C", ROOT, "show", f"HEAD:{rel}"], capture_output=True); return r.stdout if r.returncode == 0 else None
 
+AFFIRM = re.compile(rb"^\s*(?:[-*]\s*)?DECISION:\s*publish KIL1 on Zenodo\.?\s*$", re.M)
+NEGATE = re.compile(rb"(do not|don't|not)\s+publish|no publication", re.I)
+
+def read_decision(perm):
+    """The committed decision file: its bytes at HEAD, on disk, and the files its adding commit touched (or None)."""
+    hb = head_bytes(perm)
+    disk = open(os.path.join(ROOT, perm), "rb").read() if os.path.isfile(os.path.join(ROOT, perm)) else None
+    add = subprocess.run(["git", "-C", ROOT, "log", "--diff-filter=A", "--format=%H", "--", perm], capture_output=True, text=True).stdout.split()
+    files = subprocess.run(["git", "-C", ROOT, "show", "--name-only", "--format=", add[-1]], capture_output=True, text=True).stdout.split() if add else None
+    return dict(head=hb, disk=disk, add_files=files)
+
+def kit_date():
+    out = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%cs", "--", os.path.relpath(PDF, ROOT)], capture_output=True, text=True).stdout.strip()
+    return out or "9999-12-31"
+
+def decision_gate(perm, dec, kdate):
+    b = dec["head"]
+    if b is None or dec["disk"] is None: refuse(f"the decision file {perm!r} is not committed at HEAD")
+    if dec["disk"] != b: refuse("the decision file differs from its committed copy")
+    m = re.fullmatch(r"OWNER_DECISION_(20\d\d-\d\d-\d\d)[A-Za-z0-9_.-]*\.md", os.path.basename(perm))
+    if not m: refuse("the decision file is not a dated owner decision (OWNER_DECISION_YYYY-MM-DD...md)")
+    if not re.search(rb"\bKIL1\b", b) or b"Zenodo" not in b: refuse("the decision file does not name KIL1 and Zenodo")
+    if NEGATE.search(b): refuse("the decision file negates publication")
+    if not AFFIRM.search(b): refuse("the decision file has no affirmative line 'DECISION: publish KIL1 on Zenodo'")
+    if m.group(1) < kdate: refuse(f"the decision is dated {m.group(1)}, before the kit ({kdate})")
+    if dec["add_files"] != [perm]: refuse("the decision file was not committed by itself")
+
 def gates(argv):
     if "--check" in argv and "--publish" in argv or ("--check" not in argv and "--publish" not in argv):
         refuse("say exactly one of --check / --publish")
     if "--owner-permission-recorded" not in argv: refuse("no --owner-permission-recorded <committed decision file>")
     i = argv.index("--owner-permission-recorded")
     if i + 1 >= len(argv): refuse("--owner-permission-recorded needs a path")
-    perm = argv[i + 1]; b = head_bytes(perm)
-    if b is None or not os.path.isfile(os.path.join(ROOT, perm)): refuse(f"the decision file {perm!r} is not committed at HEAD")
-    if open(os.path.join(ROOT, perm), "rb").read() != b: refuse("the decision file differs from its committed copy")
-    if not re.fullmatch(r"OWNER_DECISION_20\d\d-\d\d-\d\d[A-Za-z0-9_.-]*\.md", os.path.basename(perm)):
-        refuse("the decision file is not a dated owner decision (OWNER_DECISION_YYYY-MM-DD...md)")
-    if b"KIL1" not in b or b"Zenodo" not in b: refuse("the decision file does not name KIL1 and Zenodo")
+    perm = argv[i + 1]
+    decision_gate(perm, read_decision(perm), kit_date())
     if os.path.exists(RECEIPT) and "--resume" not in argv: refuse("KIL1_record.json exists: the record is already published (run once)")
     lines = [l for l in open(os.path.join(HERE, "KIL1_build.out")).read().splitlines() if l.strip()] if os.path.exists(os.path.join(HERE, "KIL1_build.out")) else []
     if not lines or lines[-1] != "BUILD: FINAL": refuse("the build is not FINAL")
