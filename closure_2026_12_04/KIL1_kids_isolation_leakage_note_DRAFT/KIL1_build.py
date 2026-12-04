@@ -101,12 +101,12 @@ def tex_text(t):
                     ("log M* > log M*_lens - 1", "$\\log M_\\star > \\log M_{\\star,\\rm lens} - 1$"),
                     ("|dchi| < W", "$|\\Delta\\chi| < W$"),
                     ("R<0.3 h70−1 Mpc", "$R<0.3\\,h_{70}^{-1}$\\,Mpc"), ("∼80%", "$\\sim$80\\%"),
-                    ("log Lsun/h^2", "$\\log L_\\odot/h^2$")):
+                    ("log Lsun/h^2", "$\\log L_\\odot/h^2$"), ("\\log L_\\odot / h^2", "$\\log L_\\odot/h^2$")):
         t = t.replace(raw, "\x00" + tx + "\x01")
     parts = re.split(r"(\x00[^\x01]*\x01)", t)
     return "".join(p_[1:-1] if p_.startswith("\x00") else _tex_plain(p_) for p_ in parts)
 def _tex_plain(t):
-    t = t.replace("\\", "").replace("&", "\\&").replace("%", "\\%").replace("#", "\\#").replace("_", "\\_").replace("<=", "$\\le$").replace(">=", "$\\ge$").replace("⋆", "$_\\star$").replace("^-1", "$^{-1}$")
+    t = t.replace("\\", "").replace("–", "--").replace("&", "\\&").replace("%", "\\%").replace("#", "\\#").replace("_", "\\_").replace("<=", "$\\le$").replace(">=", "$\\ge$").replace("⋆", "$_\\star$").replace("^-1", "$^{-1}$")
     return re.sub(r"(?<![\\$])([<>])", r"$\1$", t)
 def t(k): _rec(f"t({k!r})", None); return tex_text(F["text"][k])
 def w(k): return _rec(f"w({k!r})", F["words"][k])
@@ -192,10 +192,25 @@ def refs_tex():
                       "doi:" + _clean(T_[f"cite.{eid}.doi"]), "arXiv:" + _clean(T_[f"cite.{eid}.arxiv"])]
             url = None
             if st == "PARTLY READ" and eid != "E12": raise SystemExit(f"PARTLY READ reference {eid} not allowed")
-        REF_USED.append([eid, st, fields])
+        num = str(REF_ORDER.index(eid) + 1)
+        two = T_["refchk.two_pages"].split(",")
+        if eid == "E4" and num == T_["refchk.differs"]:
+            fields[1] = T_["refchk.E4.title_doi"]                  # the DOI record's form; the arXiv form stays in the facts file
+            label = "read on two pages; title as in the DOI record"
+        elif num in two:
+            label = "read on two pages"
+        elif num == T_["refchk.doi_one_page"]:
+            label = "read on two pages, DOI on one page"
+        elif num == T_["refchk.one_page"]:
+            label = "read on one page"
+        else:
+            raise SystemExit(f"reference {num} has no second-check verdict")
+        if eid == "E12": fields[2] = fields[2] + ", article " + T_["refchk.E12.article"]
+        if eid == "E11": fields[2] = fields[2] + " (" + T_["refchk.E11.year"] + ")"
+        REF_USED.append([eid, st, fields, label])
         body_ = ", ".join(tex_text(f_.replace("`", "")) for f_ in fields) + (f", \\url{{{url}}}" if url else "")
-        items.append(f"\\item {body_}.")
-    return ("\\section*{References (PROVISIONAL look-up; check each against its source)}\n\\begin{enumerate}\\setlength{\\itemsep}{0pt}\n"
+        items.append(f"\\item {body_}. [{label}]")
+    return ("\\section*{References (two PROVISIONAL look-ups; check each against its source)}\n\\begin{enumerate}\\setlength{\\itemsep}{0pt}\n"
             + "\n".join(items) + "\n\\end{enumerate}")
 env = {"v": v, "n": n, "s": s, "a": a, "i": i, "pe": pe, "e": e, "x": x, "t": t, "w": w, "c": c, "NTH": len(TH), "REFS": None}
 env["REFS"] = refs_tex()

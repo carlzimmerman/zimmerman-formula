@@ -45,6 +45,7 @@ JSON = {"ksi1": "closure_2026_12_03/KSI1_kids_spectroscopic_isolation/ksi1.json"
         "hfg1": "closure_2026_12_04/HFG1_host_free_g11a_own_errors/hfg1.json",
         "hfg1info": "closure_2026_12_04/HFG1_host_free_g11a_own_errors/hfg1_info_model.json"}
 CITE = "closure_2026_12_04/KIL1C_citation_lookup/CITATIONS.md"
+REFCHK = "closure_2026_12_04/REFCHK1_second_reference_check/REFCHECK.md"
 
 
 def head_sha(rel):
@@ -55,6 +56,7 @@ def head_sha(rel):
 def norm(s):
     for lig, rep in (("ﬀ", "ff"), ("ﬁ", "fi"), ("ﬂ", "fl"), ("ﬃ", "ffi"), ("ﬄ", "ffl")):
         s = s.replace(lig, rep)
+    s = s.replace("\u2019", "'").replace("\u2018", "'")
     return " ".join(s.replace("−", "-").replace("–", "-").split())
 
 
@@ -77,7 +79,8 @@ def load():
                 disk={k: hashlib.sha256(open(os.path.join(ROOT, k), "rb").read()).hexdigest() for k in srcs},
                 srctext={k: open(os.path.join(ROOT, k), encoding="utf-8").read() for k in srcs},
                 js={k: json.loads(open(os.path.join(ROOT, p), encoding="utf-8").read().replace("NaN", "null")) for k, p in JSON.items()},
-                zip=open(os.path.join(HERE, ZIP), "rb").read(), cite=open(os.path.join(ROOT, CITE), encoding="utf-8").read())
+                zip=open(os.path.join(HERE, ZIP), "rb").read(), cite=open(os.path.join(ROOT, CITE), encoding="utf-8").read(),
+                refchk=open(os.path.join(ROOT, REFCHK), encoding="utf-8").read())
 
 
 def recompute(V):
@@ -303,9 +306,9 @@ def audit(A):
              F["words"]["hfg1.word.canonical"], F["words"]["hfg1.word.alt"], F["words"]["hfg1.recommendation"]]
     m8 = [s_ for s_ in need1 if s_ not in A["p1"]]
     chk("A8 page one: banner, frozen words (KSI1, KSY1 code and T2, HFG1), the catalogue authors' own quoted caveat, three readings", not m8, f"missing {m8}")
-    words = sorted(set(F["words"].values()) | {norm(f_) for _, _, fl in F.get("references", []) for f_ in fl[1:2]}, key=len, reverse=True)
+    words = sorted(set(F["words"].values()) | {norm(f_) for r_ in F.get("references", []) for f_ in r_[2][1:2]} | {norm(F["text"][k_]) for k_ in ("refchk.ack_desi", "refchk.ack_kids")}, key=len, reverse=True)
     def strip(b):
-        b = norm(b)
+        b = norm(b.replace("--", "\u2013"))
         for wv in words: b = b.replace(wv, " ")
         return b.lower()
     md = A["meta"]["metadata"]
@@ -349,21 +352,47 @@ def audit(A):
     si = sorted(i_ for i_ in ints if i_ not in allowed and i_ not in TYPED_INT and i_ not in textnums)
     chk("A13 every decimal and every 3+ digit integer in the PDF text is a printed needle, a fact text, or on the typed list",
         not sd and not si, f"{len(decs)} decimals, {len(ints)} integers; stray {sd[:4]} {si[:4]}")
-    cit = " ".join(A["cite"].replace("`", "").split())
+    cit = " ".join(A["cite"].replace("`", "").split()); rck = " ".join(A["refchk"].replace("`", "").split())
     def norm_f(x): return " ".join(x.replace("`", "").split())
     bad14 = []
-    for eid, st, fields in F.get("references", []):
+    k1 = rck[rck.index("## Kit 1: KIL1"):rck.index("## Kit 2: OORT1E")]
+    two = re.search(r"fully matched on a second page \*\*\d+\*\* \(([0-9, ]+);", k1).group(1).replace(" ", "").split(",")
+    refs = F.get("references", [])
+    for idx, ref in enumerate(refs):
+        eid, st, fields, label = (ref + [None])[:4] if len(ref) < 4 else ref
+        num = str(idx + 1)
         real = F["text"].get(f"cite.{eid}.status")
         if st != real or real not in ("READ ON THE PAGE", "PARTLY READ") or (real == "PARTLY READ" and eid != "E12"): bad14.append(f"{eid}:{st}")
         for f_ in fields:
             core = re.sub(r"^(doi:|arXiv:|made by )", "", f_).replace(" et al.", "")
-            if norm_f(core) not in cit: bad14.append(f"{eid}:{f_[:30]}")
-        if eid == "E12" and any("253" in f_ for f_ in fields): bad14.append("E12 article number")
-    for eid, _, fields in F.get("references", []):
-        t0 = fields[1] if len(fields) > 1 else fields[0]
-        if norm(norm_f(t0).split(",")[0])[:30] not in pt.replace("--", "-"): bad14.append(f"{eid} not in PDF")
-    chk("A14 references: only READ ON THE PAGE entries (E12 PARTLY READ, seen fields only); every printed field is in CITATIONS.md; each in the PDF",
-        F.get("references") and not bad14, f"{len(F.get('references', []))} references; bad {bad14[:4]}")
+            pieces = [core]
+            if eid == "E12" and ", article " in core: pieces = core.split(", article ")
+            if eid == "E11" and core.endswith(")") and " (" in core: pieces = [core[:core.rindex(" (")], core[core.rindex(" (") + 2:-1]]
+            for pc in pieces:
+                if norm_f(pc) not in cit and norm_f(pc) not in rck: bad14.append(f"{eid}:{pc[:30]}")
+        if eid == "E12" and not any(", article " in f_ for f_ in fields if "253" in f_ and "now seen on two pages: 253" in k1): bad14.append("E12 article not two-page")
+        want = ("read on two pages; title as in the DOI record" if eid == "E4" else "read on two pages" if num in two
+                else "read on two pages, DOI on one page" if "(10: the only page re-read; " + num + ": the DOI field only)" in k1
+                else "read on one page" if "(" + num + ": the only page re-read;" in k1 else None)
+        if label != want: bad14.append(f"{num} label {label!r} != {want!r}")
+        if norm(f"[{label}]") not in pt: bad14.append(f"{num} label not in PDF")
+    for ref in refs:
+        t0 = ref[2][1] if len(ref[2]) > 1 else ref[2][0]
+        if norm(norm_f(t0).split(",")[0])[:30] not in pt.replace("--", "-"): bad14.append(f"{ref[0]} not in PDF")
+    chk("A14 references: only READ ON THE PAGE entries (E12 PARTLY READ); every printed field in CITATIONS.md or REFCHECK.md; one-page / two-page labels as REFCHECK.md's kit-1 table gives them",
+        refs and not bad14, f"{len(refs)} references; bad {bad14[:4]}")
+    bad15 = []
+    for key, head in (("refchk.ack_desi", "### C1. DESI required acknowledgement"), ("refchk.ack_kids", "### C2. KiDS required acknowledgement")):
+        sub = A["refchk"][A["refchk"].index(head):]
+        q = []; started = False
+        for ln in sub.splitlines()[1:]:
+            if ln.startswith("> "): q.append(ln[2:]); started = True
+            elif started: break
+        own = " ".join(" ".join(q).split())
+        if F["text"][key] != own: bad15.append(f"{key} differs from REFCHECK.md")
+        if norm(own) not in pt: bad15.append(f"{key} not verbatim in the PDF")
+    chk("A15 acknowledgements: DESI and KiDS texts equal REFCHECK.md's quotations and appear verbatim in the PDF text",
+        not bad15, ", ".join(bad15))
     return out
 
 
@@ -402,7 +431,9 @@ if __name__ == "__main__":
     for X in (B["F"], B["fresh"]): X["values"]["hfg1.canonical.split.data"] = X["values"]["hfg1.canonical.split.model"]
     TW.append(("T-k an HFG1 value read from the wrong key (facts and fresh re-read agree)", B))
     B = copy.deepcopy(A); B["F"]["references"][-1][2] = B["F"]["references"][-1][2] + ["253"]; TW.append(("T-l a reference field the look-up did not see (E12 article number)", B))
-    B = copy.deepcopy(A); B["F"]["references"].append(["E15", "PARTLY READ", ["Jeremy L. Tinker"]]); TW.append(("T-m a PARTLY READ entry printed as a reference", B))
+    B = copy.deepcopy(A); B["F"]["references"].append(["E15", "PARTLY READ", ["Jeremy L. Tinker"], "read on two pages"]); TW.append(("T-m a PARTLY READ entry printed as a reference", B))
+    B = copy.deepcopy(A); B["pdftext"] = B["pdftext"].replace("Contract No. AST-0950945", "Contract No. AST-0950954"); TW.append(("T-n one character of the DESI acknowledgement changed in the PDF", B))
+    B = copy.deepcopy(A); B["F"]["references"][9][3] = "read on two pages"; TW.append(("T-o a one-page reference labelled as read on two pages", B))
     out = ["KIL1 deposit audit twins (DRAFT, NOT PUBLISHED)"]; nb = 0
     for nm, B in TW:
         res = audit(B); _, ok, last = report(res, "twin"); nb += (not ok)

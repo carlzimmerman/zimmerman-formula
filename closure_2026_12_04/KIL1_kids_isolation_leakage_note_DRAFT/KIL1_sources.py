@@ -28,13 +28,14 @@ REVIEW = KIT + "REVIEW_INDEPENDENT.md"
 HFG1 = "closure_2026_12_04/HFG1_host_free_g11a_own_errors/"
 KSY1ADD = KSY1 + "ADDENDUM_2026-12-04_REVIEW.md"
 CITE = "closure_2026_12_04/KIL1C_citation_lookup/CITATIONS.md"
+REFCHK = "closure_2026_12_04/REFCHK1_second_reference_check/REFCHECK.md"
 COUNT = KIT + "KIL1_count_overlap.json"
 SOURCES = [KSI1 + f for f in ("ksi1.json", "RESULT.md", "DEPARTURES.md", "FROZEN_CRITERIA.md")] + \
           [KSY1 + f for f in ("ksy1.json", "ksy1.out", "ksy1_perbin.out", "ksy1_stage_recheck.json", "ksy1_t2_d6.json",
                               "RESULT.md", "DEPARTURES.md", "FROZEN_CRITERIA.md")] + \
           [KSI2 + f for f in ("ksi2.json", "RESULT.md", "FROZEN_CRITERIA.md")] + \
           [KSY1ADD] + [HFG1 + f for f in ("hfg1.json", "hfg1.out", "hfg1_info_model.json", "RESULT.md")] + \
-          [ISO1, CRL1, TAE1, LTP1, FBL1REC, COUNT, CITE]
+          [ISO1, CRL1, TAE1, LTP1, FBL1REC, COUNT, CITE, REFCHK]
 LANES = {"KSI1": KSI1, "KSY1": KSY1, "KSI2": KSI2, "HFG1": HFG1}
 NUM = r"[+-]?\d+(?:\.\d+)?"
 FT = ("canonical", "alt")
@@ -236,6 +237,38 @@ def facts(root):
     m = _m(t, r"canonical a0 = (" + NUM + r"e-\d+) m/s\^2; alt a0 = (" + NUM + r"e-\d+) m/s\^2")
     V["a0.canonical"], V["a0.alt"] = float(m.group(1)), float(m.group(2))
     T["fbl1.doi"] = json.loads(R(FBL1REC))["doi"]
+    # second reference check (PROVISIONAL web look-ups; D9)
+    t = R(REFCHK)
+    k1 = t[t.index("## Kit 1: KIL1"):t.index("## Kit 2: OORT1E")]
+    m = _m(k1, r"fully matched on a second page \*\*(\d+)\*\* \(([0-9, ]+);")
+    T["refchk.two_pages"] = ",".join(x.strip() for x in m.group(2).split(","))
+    m = _m(k1, r"with a DIFFERS (\d+)\*\* \((\d+), title form\)")
+    T["refchk.differs"] = m.group(2)
+    m = _m(k1, r"not seen twice on a different page (\d+)\*\* \((\d+): the only page re-read; (\d+): the DOI field only\)")
+    T["refchk.one_page"], T["refchk.doi_one_page"] = m.group(2), m.group(3)
+    dif = t[t.index("## Every DIFFERS"):t.index("Differences in fields the kits do not print")]
+    m = _m(dif, r'Kit prints: "(Photometric Redshift Calibration with Self Organising Maps)".*?Second pages: "(Photometric redshift calibration with self-organising maps)" \(DOI-fmt and CR')
+    T["refchk.E4.title_arxiv"], T["refchk.E4.title_doi"] = m.group(1), m.group(2)
+    T["refchk.E12.article"] = _one(k1, r"not printed by the kit; now seen on two pages: (\d+)\*\* \(IOP, DOI-fmt\)")
+    T["refchk.E11.year"] = _one(k1, r"not printed \(IOP / DOI-fmt: (\d{4}); published")
+    def quote_after(head):
+        sub = t[t.index(head):]
+        lines, started = [], False
+        for ln in sub.splitlines()[1:]:
+            if ln.startswith("> "): lines.append(ln[2:]); started = True
+            elif started: break
+        return " ".join(" ".join(lines).split())
+    T["refchk.ack_desi"] = quote_after("### C1. DESI required acknowledgement")
+    T["refchk.ack_kids"] = quote_after("### C2. KiDS required acknowledgement")
+    c3 = t[t.index("### C3."):t.index("### C4.")]
+    T["refchk.logm_group_unit"] = _one(c3, r"\| LOGMSTAR \| float64 \| \\\((\\log L_\\odot / h\^2)\\\) \|")
+    T["refchk.logm_group_desc"] = _one(c3, r"\| float64 \| [^|]+\| (Stellar mass estimated from the) \[fastspecfit VAC\]")
+    m = _m(c3, r"\| LOGMSTAR \| float32 \| (Msun) \| (Logarithmic stellar mass \(h=1\.0, Chabrier\+2003 initial mass function\)\.) \|")
+    T["refchk.logm_fsf_unit"], T["refchk.logm_fsf_desc"] = m.group(1), m.group(2)
+    c4 = t[t.index("### C4."):t.index("### C5.")]
+    T["refchk.dr41_url"] = _one(c4, r"URL: (https://kids\.strw\.leidenuniv\.nl/DR4/index\.php)")
+    T["refchk.dr41_date"] = _one(c4, r'dated "\((April 16 2020)\)"')
+    V["refchk.dr41_tiles"] = float(_one(c4, r"of sources on (\d+) tiles has incorrect photometry flags"))
     t = R(KSI1 + "DEPARTURES.md")
     m = _m(t, r"At z = (" + NUM + r") it holds about (" + NUM + r") times the volume of B21's stated 3 Mpc sphere, and about (" + NUM + r") times W10's")
     V["ksi1.d10.z"], V["ksi1.d10.x_b21"], V["ksi1.d10.x_w10"] = (float(x) for x in m.groups())

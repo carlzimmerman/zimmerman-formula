@@ -3,7 +3,8 @@
 **DRAFT, NOT PUBLISHED.** Nothing is deposited. Zenodo has never been contacted from this kit, and no token has been
 read. Drafted 2026-12-04 at the coordinating session's request after the DR4LIT4 literature scan; revised the same day
 after an independent review (`REVIEW_INDEPENDENT.md`, 30 findings; response in `REVIEW_RESPONSE.md`; departure D7), and
-again after the analyses corrected their own files, HFG1 landed and a citation look-up was made (departure D8).
+again after the analyses corrected their own files, HFG1 landed and a citation look-up was made (departure D8), and
+after a second, independent reference check (departure D9).
 That request is not permission to publish.
 
 **The note.** `KIL1_kids_isolation_leakage_2026.pdf` (6 pages): "How Isolated Are Photometrically Isolated Lenses? The
@@ -22,19 +23,28 @@ overlap count labelled "counted for this note, not an analysis number" (D7):
 Three readings are set out with the readings for and against each; the analyses do not separate them. No registered
 word and no gate count changes. A NEW standalone record if published, related to FBL1 (10.5281/zenodo.24810483).
 
-## What a person must do before any publication
+## What a person must do before any publication (still open after D9)
 
-1. Check every reference in the note against its source (publisher, arXiv or ADS page). The list comes from
-   `closure_2026_12_04/KIL1C_citation_lookup/CITATIONS.md`, a PROVISIONAL look-up through a web summariser; only its
-   READ ON THE PAGE entries are printed in full, and Hahn et al. 2023 only with the fields it marks as seen.
-2. Check the quoted B21 sentence against the A&A journal text (only the arXiv version was read, as rendered by ar5iv).
-3. Resolve the unit of the DESI group catalogue's LOGMSTAR column before calling it a stellar mass: the look-up read the
-   catalogue page as listing "log Lsun/h^2" and could not settle it. The note says so where it uses the masses.
-4. Add DESI's required acknowledgement text, verbatim, from DESI's Data License and Acknowledgments page (not read by the
-   look-up); also the KiDS acknowledgement the KiDS pages ask for, copied by a person.
-5. Note that no definition of "KiDS DR4.1" was found beyond the SOM-gold catalogue's file name; the note now says
-   "KiDS-1000 (DR4) SOM-gold weak-lensing sources" and cites the DR4 and KiDS-1000 papers.
-6. The group-finder's satellite purity (which bears on Lead 3 and on C) was not found by the look-up.
+1. **Read the references yourself.** The list rests on two PROVISIONAL look-ups through web summarisers
+   (`closure_2026_12_04/KIL1C_citation_lookup/CITATIONS.md`, `closure_2026_12_04/REFCHK1_second_reference_check/REFCHECK.md`).
+   Each entry is labelled in the note: nine read on two pages; Wright et al. 2020 read on two pages with its title
+   printed in the DOI record's form (the arXiv form, "Photometric Redshift Calibration with Self Organising Maps", is
+   kept in `KIL1_facts.json`); the group catalogue [10] read on one page only (no other page exists for it); the
+   group-catalogue paper [11] with its DOI read on one page only. Also copy the acknowledgement texts' characters
+   (dashes, apostrophes) from the official pages; the note prints them as REFCHECK.md quotes them.
+2. **The journal text of B21's quotations was not readable** (A&A pages returned 403 to both look-ups). Both quoted
+   sentences were read on two arXiv renderings (ar5iv and arxiv.org/html); check them against the A&A text.
+3. **The unit of the group catalogue's LOGMSTAR column is unresolved.** The group-catalogue page gives a luminosity
+   unit (log Lsun/h^2) with the description "Stellar mass estimated from the" FastSpecFit catalogue; FastSpecFit's
+   "latest" data model gives Msun, "Logarithmic stellar mass (h=1.0, Chabrier+2003 initial mass function)". The note
+   states both and resolves neither; whether the DR1 data model reads the same was not checked.
+
+Done in this revision: the DESI and KiDS acknowledgement texts are in the note (audit A15 checks them against
+REFCHECK.md); DESI's page also asks that the DR1 paper be cited (it is, [9]) and puts its data under CC BY 4.0 with
+changes indicated on redistribution: the kit redistributes no DESI data (its archive holds the analyses' derived
+numbers, not DESI files). The KiDS bright-sample page asks for Bilicki et al. 2021 (cited, [6]) and the KiDS DR4
+acknowledgement (included). "KiDS DR4.1" is defined on the KiDS DR4 page (a re-release of April 16 2020 with updated
+catalogues for 196 tiles); the note says so and cites that page.
 
 ## What the owner would need to say to publish
 
@@ -58,8 +68,8 @@ public repository; a deposit would be a further distribution. The owner can reve
     caffeinate -i nice -n 17 python3 -I -B closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_count_overlap.py        # the one count (seconds)
     caffeinate -i nice -n 17 python3 -I -B closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_build.py               # ends "BUILD: FINAL"
     # commit the kit, then (A3 compares every source with HEAD):
-    caffeinate -i nice -n 17 python3 -I -B closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_audit.py               # "AUDIT: PASS (14 of 14 checks pass)"
-    caffeinate -i nice -n 17 python3 -I -B closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_audit.py --twin        # "13 of 13 twins bite"
+    caffeinate -i nice -n 17 python3 -I -B closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_audit.py               # "AUDIT: PASS (15 of 15 checks pass)"
+    caffeinate -i nice -n 17 python3 -I -B closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_audit.py --twin        # "15 of 15 twins bite"
     caffeinate -i nice -n 17 python3 -I -B closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_publish_refusal_test.py # REFUSAL TEST: PASS
 
 The overlap count reads `real_research/data/lensing_rar/cfg96_isoflags.npz`, which is git-ignored staged data; its
@@ -90,6 +100,7 @@ sha256 is recorded in `KIL1_count_overlap.json`. The Lean certificate (`KIL1.lea
 - A leaked-satellite fraction measured in these analyses; a model-side test for hosted lenses; a size estimate of
   satellite contamination (review 30).
 - B21's own isolated lens list.
+- The group finder's satellite purity on DESI DR1 (not found by either reference look-up).
 
 ## Arithmetic statements the Lean certificate does not cover
 
@@ -102,28 +113,22 @@ The per-group HFG1 values and the reference fields are quotations, checked by th
 Resolved by the analyses' own corrections of 2026-12-04 (0dc76c6d96 / e9fb87e02a): the 6.9 vs 6.84 sigma, the KSI1
 Delta_C rounding (-0.113), the KSI2 BRIGHT rounding (-0.047), the definition of "host", the two gap_G1M values (weights
 from different randoms), and the HF model's mechanism (KSY1's addendum now gives a deficit, not "more counted
-neighbours"). Still open or new:
-1. HFG1's alt word differs between its files: `hfg1.json` / `hfg1.out` give "FAILS (FRAGILE: F1 additive, own
-   covariance reads PASSES) AROUND HOST-FREE LENSES; ISOLATION CONVERGED"; RESULT.md gives "FAILS (FRAGILE: the additive
-   data form with the own covariance reads PASSES) AROUND HOST-FREE LENSES; ISOLATION CONVERGED". The note quotes the
-   json / out form and glosses F1.
-2. What the note said before against HFG1: the D7 note gave the HF model's rise as "about 0.05 dex" (KSY1 RESULT text)
+neighbours"). HFG1's own rewording (origin d98202de6e) resolved two more: its RESULT.md now prints the alt word
+exactly as its output files do, and says "speaks against" for the depth convergence, as the note does. Still open:
+1. What the note said before against HFG1: the D7 note gave the HF model's rise as "about 0.05 dex" (KSY1 RESULT text)
    and ISO1's counts-only shift 0.043 / 0.042; HFG1 measures the model part as -0.034 / -0.034 and the data part as
    -0.145 / -0.145 (`hfg1_info_model.json`). The D7 note's "data fall about 0.13" becomes 0.145.
-3. Around HF the 0.5-1.1 Mpc reading is +0.005 / +0.002 in KSY1's ratio form, +0.010 / +0.007 in its additive form,
+2. Around HF the 0.5-1.1 Mpc reading is +0.005 / +0.002 in KSY1's ratio form, +0.010 / +0.007 in its additive form,
    and +0.034 / +0.031 on HFG1's own profile and errors; all pass. Different data forms, not a conflict.
-4. HFG1 RESULT.md says the depth convergence "rules out leakage of hosts beyond 230 Mpc as the reason" the gap is absent
-   there; the note says only that it speaks against hosts leaking in beyond 230 Mpc and does not remove the
-   projected-environment reading at 230 Mpc.
-5. KSY1's addendum's f20 bins sum to 93,012, not 93,020 (8 lenses outside B21's bins), as W10's sum to 181,431 (46).
-6. This kit's own: commit 4f1eda82b5's message says "292 printed needles"; its KIL1_audit.out said 309.
+3. KSY1's addendum's f20 bins sum to 93,012, not 93,020 (8 lenses outside B21's bins), as W10's sum to 181,431 (46).
+4. This kit's own: commit 4f1eda82b5's message says "292 printed needles"; its KIL1_audit.out said 309.
 
 ## Files
 
 | file | what it is |
 |---|---|
 | `FROZEN_CRITERIA.md` | committed alone first (8af4e257a2) |
-| `DEPARTURES.md` | D1-D8 (D7 and D8 each committed alone before a rebuild) |
+| `DEPARTURES.md` | D1-D9 (D7, D8 and D9 each committed alone before a rebuild) |
 | `REVIEW_INDEPENDENT.md`, `REVIEW_RESPONSE.md` | the review (not edited) and the response table |
 | `KIL1_count_overlap.py` -> `.json` | the one count for this note (not an analysis number) |
 | `KIL1_sources.py` | reads every number and word from the files; sha256 of each |
@@ -131,7 +136,7 @@ neighbours"). Still open or new:
 | `KIL1_note_body.tex` -> `KIL1_kids_isolation_leakage_2026.tex` / `.pdf` | the note |
 | `KIL1_facts.json` | values, words, texts, commits, source sha256, derived values, every printed needle |
 | `KIL1.lean`, `KIL1_MUTATE.lean`, `compile.txt`, `compile_MUTATE.txt` | the certificate, its mutant, both outputs |
-| `KIL1_audit.py` -> `KIL1_audit.out`, `KIL1_audit_MUTATE.out` | audit A1-A14 and 13 planted-error twins |
+| `KIL1_audit.py` -> `KIL1_audit.out`, `KIL1_audit_MUTATE.out` | audit A1-A15 and 15 planted-error twins |
 | `KIL1_publish.py`, `KIL1_publish_refusal_test.py` -> `.out` | the publish script and its refusal test |
 | `KIL1.zenodo.json` | metadata for a new standalone record (creators and licence copied from FBL1's) |
 | `KIL1_archive_2026.zip`, `KIL1_archive_manifest.json` | archive with sha256; owner-quoting files cited, not archived |
