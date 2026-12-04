@@ -296,7 +296,7 @@ pass marks and words are unchanged. Each restart is listed here when phase A end
 
 ## D-EA1-L08 (lead, 2026-12-04 about 12:30 UTC): information row EA1D1, its code and its power, before any flag
 
-1. **Registered** `INFO_ROW_EA1D1.md` alone (417c187c0f), on the coordinating session's suggestion that the screen can test
+1. **Registered** `INFO_ROW_EA1D1.md` alone (1c4155bd49 on origin; 417c187c0f in the local history), on the coordinating session's suggestion that the screen can test
    DR4TD1's mechanism (vetoes catching fewer companions farther out). Registered after the velocity distance trend
    (DR4FA1 / FA2 / TD1) was seen, before any pair star's screen outcome exists. Information only; no word.
 2. **Code** `ea1_d1row.py` (modes power / run / test) and the power output `ea1_d1_power.json` / `.out`, committed together
