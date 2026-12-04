@@ -22,7 +22,8 @@ The line chooses the mode:
   python3 -B OORT1E_publish.py --owner-permission-recorded <committed decision file> --publish   gates, then Zenodo; token read, never printed
   ... --publish --resume <draft id>                                                             finish a draft this script created
 
-Gates (all before any import of the HTTP helpers or any token read): the decision gate; OORT1E_build.out ends "BUILD: FINAL";
+Gates (all before any import of the HTTP helpers or any token read): the decision gate (every commit that touched the
+decision file touched only it; its adding commit descends from the kit's last commit; D12); --resume carries an id; OORT1E_build.out ends "BUILD: FINAL";
 the PDF's and archive's md5 equal those the build printed; the audit re-runs here and must end "AUDIT: PASS"; every deposit
 file and every kit file in the archive is committed at HEAD byte for byte; no receipt exists yet (run once); the mode's plan
 and metadata check out. Token mechanism: the HTTP helpers and token() of
@@ -62,13 +63,20 @@ def committed_as_on_disk(rel, disk):
     return hb == disk
 
 
+def _git(*a): return subprocess.run(["git", "-C", ROOT] + list(a), capture_output=True, text=True)
+
+
 def read_decision(perm):
-    """The decision file: its bytes at HEAD, on disk, and the files its adding commit touched (or None)."""
+    """The decision file: its bytes at HEAD and on disk; the files touched by EVERY commit that touched it (D12, S12 i);
+    whether its adding commit descends from the kit's last commit (S12 ii)."""
     hb = head_bytes(perm)
     disk = open(os.path.join(ROOT, perm), "rb").read() if os.path.isfile(os.path.join(ROOT, perm)) else None
-    add = subprocess.run(["git", "-C", ROOT, "log", "--diff-filter=A", "--format=%H", "--", perm], capture_output=True, text=True).stdout.split()
-    files = subprocess.run(["git", "-C", ROOT, "show", "--name-only", "--format=", add[-1]], capture_output=True, text=True).stdout.split() if add else None
-    return dict(head=hb, disk=disk, add_files=files)
+    hist = _git("log", "--format=%H", "--", perm).stdout.split()
+    add = _git("log", "--diff-filter=A", "--format=%H", "--", perm).stdout.split()
+    commits = [(h, _git("show", "--name-only", "--format=", h).stdout.split()) for h in hist]
+    kit_last = _git("log", "-1", "--format=%H", "--", REL).stdout.strip()
+    after = bool(add and kit_last and add[-1] != kit_last and _git("merge-base", "--is-ancestor", kit_last, add[-1]).returncode == 0)
+    return dict(head=hb, disk=disk, add_files=(commits[-1][1] if commits else None), commits=commits, after_kit=after)
 
 
 def kit_date():
@@ -90,6 +98,8 @@ def decision_gate(perm, dec, kdate):
     if sum(hits.values()) != 1: refuse("the decision line appears more than once")
     if m.group(1) < kdate: refuse(f"the decision is dated {m.group(1)}, before the kit ({kdate})")
     if dec["add_files"] != [perm]: refuse("the decision file was not committed by itself")
+    if not dec.get("commits") or any(files != [perm] for _, files in dec["commits"]): refuse("a commit that touched the decision file also touched other files")
+    if not dec.get("after_kit"): refuse("the decision was not committed after the kit's last commit (history order)")
     return "v2" if hits["v2"] else "standalone"
 
 
@@ -99,6 +109,9 @@ def gates(argv):
     i = argv.index("--owner-permission-recorded")
     if i + 1 >= len(argv) or argv[i + 1].startswith("--"): refuse("--owner-permission-recorded needs a path")
     perm = argv[i + 1]
+    if "--resume" in argv:
+        j = argv.index("--resume")
+        if j + 1 >= len(argv) or not re.fullmatch(r"\d{1,12}", argv[j + 1]): refuse("--resume needs a deposition id (digits)")
     mode = decision_gate(perm, read_decision(perm), kit_date())
     if os.path.exists(RECEIPT[mode]) and "--resume" not in argv: refuse(f"{os.path.basename(RECEIPT[mode])} exists: already filed (run once)")
     if os.path.exists(RECEIPT["v2" if mode == "standalone" else "standalone"]): refuse("the erratum was already filed in the other mode")
@@ -129,6 +142,22 @@ def gates(argv):
         if "not a new version" not in meta["built_from"]["record"] or not any(r_["identifier"] == V1_DOI for r_ in meta["metadata"].get("related_identifiers", [])):
             refuse("the standalone metadata does not declare a new record related to the August DOI")
     return mode, meta["metadata"], plan, perm
+
+
+def resume_check(mode, dep, inherited_names, new_names):
+    """Before any upload on --resume (S12 iii): the deposition must be an unpublished draft of THIS record."""
+    if dep.get("submitted"): refuse_after_token("the deposition to resume is already published")
+    got = {f.get("filename") for f in dep.get("files", [])}
+    if mode == "v2":
+        if str(dep.get("conceptrecid")) != V1_CONCEPT.rsplit(".", 1)[1]: refuse_after_token("the deposition to resume is not a draft of concept " + V1_CONCEPT)
+        if not got <= set(inherited_names) | set(new_names): refuse_after_token(f"the deposition to resume holds other files: {sorted(got)}")
+    else:
+        if str(dep.get("conceptrecid") or "") == V1_CONCEPT.rsplit(".", 1)[1]: refuse_after_token("standalone mode cannot resume a draft of the August concept")
+        if not got <= set(new_names): refuse_after_token(f"the deposition to resume holds other files: {sorted(got)}")
+    return True
+
+
+def refuse_after_token(msg): sys.exit("REFUSED (resume): " + msg + " -- nothing uploaded")
 
 
 def helpers():
@@ -180,6 +209,7 @@ def publish_v2(meta, plan, perm):
         dep_id = sys.argv[sys.argv.index("--resume") + 1]
         st, dep = req("GET", f"{BASE}/deposit/depositions/{dep_id}", tok, tries=6)
         if st != 200: sys.exit(f"cannot fetch draft {dep_id} [{st}]")
+        resume_check("v2", dep, list(inherited), list(new))
     else:
         st, v1 = req("GET", f"{BASE}/deposit/depositions/{V1_DEP}", tok, tries=6)
         if st != 200 or not v1.get("submitted") or v1.get("conceptdoi") != V1_CONCEPT or v1.get("doi") != V1_DOI:
@@ -211,6 +241,7 @@ def publish_standalone(meta, perm):
         dep_id = sys.argv[sys.argv.index("--resume") + 1]
         st, dep = req("GET", f"{BASE}/deposit/depositions/{dep_id}", tok, tries=6)
         if st != 200: sys.exit(f"cannot fetch draft {dep_id} [{st}]")
+        resume_check("standalone", dep, [], list(new))
     else:
         st, dep = req("POST", f"{BASE}/deposit/depositions", tok, data={})
         if st not in (200, 201): sys.exit(f"create failed [{st}]")

@@ -15,7 +15,8 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. 
 """
 import hashlib, json, os, re, subprocess, sys
 
-PIN = "90e9f2b914"
+PIN = "f7df5862b4"                   # origin/main (D12; was the local commit 90e9f2b914)
+OLD_PIN = "90e9f2b914"               # the build checks every source blob here equals the one at PIN
 C3 = "closure_2026_12_03/"
 O1 = C3 + "OORT1_oort_cloud_efe_test/"
 O3D = C3 + "OORT3D_comet_selection_design/"
@@ -25,11 +26,17 @@ NOTE_META = "opus_48_extended_research/papers/OORT_CLOUD_EFE_INSTRUMENT.zenodo.j
 ZREC = "closure_2026_12_02/DR4FRZ_freeze_proof/zenodo_records.json"
 KIL1_META = "closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1.zenodo.json"
 STANDING, RETRACTIONS = "STANDING.md", "RETRACTIONS.md"
+CITE = "closure_2026_12_04/OORT1EC_citation_lookup/CITATIONS.md"
+KIL1_BODY = "closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_note_body.tex"
+KITDIR = "closure_2026_12_03/OORT1E_oort_note_erratum_DRAFT/"
+LRV = KITDIR + "OORT1E_lane_routine_values.json"     # a kit file (read from disk): computed from the lane's routine
 SOURCES = [NOTE, NOTE_META, O1 + "FROZEN_CRITERIA.md", O1 + "RESULT.md", O1 + "oort1_data_result.json",
            O1 + "oort1_data_orig_result.json", O1 + "oort1_data_code_result.json", O1 + "oort1_fwd_summary.json",
            O1 + "oort1_a2_forecast.out", O1 + "AMENDMENT_A2_CODE_CATALOGUE.md", O1 + "FETCH_LOG.md",
-           O3D + "RESULT.md", O4 + "oort4_result.json", O4 + "RESULT.md", STANDING, RETRACTIONS, ZREC, KIL1_META]
-RECORD_WIDE = (STANDING, RETRACTIONS, ZREC)          # audit A3: quoted text must still be there at HEAD
+           O3D + "RESULT.md", O4 + "oort4_result.json", O4 + "RESULT.md", STANDING, RETRACTIONS, ZREC, KIL1_META,
+           O1 + "oort1_forecast.json", O4 + "FROZEN_CRITERIA.md", CITE, KIL1_BODY]
+KIT_SOURCES = [LRV]
+RECORD_WIDE = (STANDING, RETRACTIONS, ZREC, KIL1_META, KIL1_BODY)   # audit A3: quoted text must still be there at HEAD
 FT = ("canonical", "alt")
 V1_ID = "21966646"
 
@@ -60,7 +67,7 @@ def facts(root):
     raw = {}
     def R(rel):
         if rel not in raw:
-            raw[rel] = git(root, "show", f"{PIN}:{rel}")
+            raw[rel] = open(os.path.join(root, rel), "rb").read() if rel in KIT_SOURCES else git(root, "show", f"{PIN}:{rel}")
         return raw[rel].decode("utf-8")
     J = lambda rel: json.loads(R(rel))
     V, W, WS, T, C = {}, {}, {}, {}, {}
@@ -85,6 +92,15 @@ def facts(root):
         if s not in _flat(n):
             raise KeyError(s)
         T[k] = s.replace("a₀", "a0").replace("§", "section ").replace("*", "")
+    fn_ = _flat(n)
+    T["v1.zone.canonical"] = _one(n, r"\| Sun \| canonical \| [\d,]+ \| ~([\d,]+) \|")
+    T["v1.zone.alt"] = _one(n, r"\| Sun \| alt \| [\d,]+ \| ~([\d,]+) \|")
+    T["v1.zone.frac"] = _one(n, r"i\.e\. beyond (0\.\d+) r_M\. The isolated")
+    T["v1.xext"] = _one(n, r"x_ext = g_ext/a₀ = (\d\.\d)")
+    T["v1.slack_m"], T["v1.slack_e"] = re.search(r"leaks a factor ~(\d)×10([⁰¹²³⁴⁵⁶⁷⁸⁹]) of model slack", fn_).groups()
+    T["v1.slack_e"] = str("⁰¹²³⁴⁵⁶⁷⁸⁹".index(T["v1.slack_e"]))
+    T["v1.orders"] = _one(n, r"is \*\*dead by (\d\.\d) orders of magnitude\*\*")
+    T["v1.signal"] = _one(n, r"against the ~(0\.\d+) signal")
     meta1 = J(NOTE_META)["metadata"]
     T["v1.title"] = meta1["title"]
 
@@ -228,7 +244,75 @@ def facts(root):
             raise KeyError(s)
         T[k] = s
 
-    # ------------------------------------------------------------------ commits (git log at PIN; origin/main where it holds the same blob)
+
+    # ------------------------------------------------------------------ D12 additions
+    fj = J(O1 + "oort1_forecast.json")["templates"]
+    for k, kk in (("newton", "newton"), ("formB", "formb"), ("U.canonical", "U_can"), ("U.alt", "U_alt"), ("S.canonical", "S_can"), ("S.alt", "S_alt")):
+        V[f"tpl.{k}.V"], V[f"tpl.{k}.neff"] = fj[kk]["V_nosel"], fj[kk]["neff"]
+    m = re.search(r"Q2, (\d\.\d+e-\d+) / (\d\.\d+e-\d+) s\^-2, equals the far-field anisotropy", _flat(c))
+    V["o1.Q2.canonical"], V["o1.Q2.alt"] = float(m.group(1)), float(m.group(2))
+    V["o1.Q2.formB"] = _num(_one(c, r"leaves Q2 at (1\.9e-34) s\^-2"))
+    V["o1.ring_frac"] = _num(_one(c, r"the one deficit \((0\.\d+) of isotropic\) lies within about \d+ deg"))
+    T["o1.ring_deg"] = _one(c, r"lies within about (\d+) deg of the great circle")
+    T["o1.barrier"] = _one(c, r"previous perihelion exceeded (\d+) AU \(a jumper\)")
+    T["o1.unmodelled"] = "passing stars, planetary perturbations beyond the 15 AU barrier criterion (creepers), the Coriolis term, the Sun's vertical oscillation"
+    if T["o1.unmodelled"] not in _flat(c): raise KeyError("unmodelled list")
+    T["o1.jpl_window"] = _one(c, r"barycentric 1/a at the osculating epoch in (\[-2e-4, \+1e-4\)) AU\^-1")
+    T["code.window"] = _one(R(O1 + "AMENDMENT_A2_CODE_CATALOGUE.md"), r"Original 1/a in \*\*(\[-200, \+100\) x 1e-6) au\^-1\*\*")
+    T["code.qd"] = _one(R(O1 + "AMENDMENT_A2_CODE_CATALOGUE.md"), r"uncertainty in the export is at most \*\*(20) x 1e-6 au\^-1\*\*")
+    T["code.span"] = _one(r1, r"CODE is close to complete by discovery (from 1900 to 2021)")
+    T["a1.span"] = _one(r1, r"large-perihelion comets discovered (to 2015)")
+    T["a1.classes"] = _one(r1, r"### Primary sample \(original 1/a in \[-200, \+100\) x 1e-6, classes (1a\+, 1a, 1b, 2a)\)")
+    V["code.neither.N"] = float(dc["sensitivity"]["in neither earlier look"]["N"])
+    T["o4.frozen_b"] = "Reading (b) predicts no deficit."
+    if T["o4.frozen_b"] not in _flat(R(O4 + "FROZEN_CRITERIA.md")): raise KeyError("o4 frozen b")
+    T["o4.maxcell"] = _one(r4, r"\((every comet lost within 30 deg of the plane on the centre side, half on the anticentre side)\)")
+    st0 = _flat(st)
+    T["formB.notrel"] = "Form B is not a complete relativistic theory."
+    if T["formB.notrel"] not in st0.replace("**", ""): raise KeyError("form B item 3")
+    kb_ = _flat(R(KIL1_BODY))
+    T["def.rule6"] = "the law's own halo inside the third caustic (rule 6, ADOPTED, not derived)"
+    T["def.p9"] = "P9 is the adopted dust stiffness."
+    T["def.541"] = "5.41 (the background's cold component in units of the baryons)"
+    for k in ("def.rule6", "def.p9", "def.541"):
+        if T[k] not in kb_: raise KeyError(k)
+    T["v1.notes"] = meta1["notes"]
+    T["v1.creators"] = json.dumps(meta1["creators"], ensure_ascii=False)
+    lr = json.loads(R(LRV))
+    if not all(lr["reproduces_lane_canonical"].values()) or lr["pin"] != PIN: raise KeyError("lane-routine values do not reproduce the lane")
+    for ft in FT:
+        for k in ("a0", "gext", "x_ext", "y_extN", "r_M", "r_eq", "r_eq_over_r_M", "rc", "kbar", "dinva", "tang_20k", "tang_60k"):
+            V[f"lr.{ft}.{k}"] = lr[ft][k]
+    # the checked reference list (CITATIONS.md): fields as the file gives them, trailing commentary dropped
+    cit = R(CITE)
+    ents = {}
+    for blk in re.split(r"\n#### ", cit)[1:]:
+        eid = blk.split(".", 1)[0].strip()
+        f_ = {}
+        for ln in blk.splitlines():
+            mm = re.match(r"- (Authors?|Year|Title|Journal|DOI|arXiv|Status): (.*)$", ln)
+            if mm: f_["Author" if mm.group(1).startswith("Author") else mm.group(1)] = mm.group(2).strip()
+        ents[eid] = f_
+    def core(x): return re.sub(r"\s*\(.*$", "", x).strip()
+    for eid in ("A1", "A2", "A3", "B1", "C1", "C2", "C3", "C4", "C5"):
+        e = ents[eid]
+        st_ = re.sub(r"\*\*", "", e["Status"]).split(" (")[0].strip()
+        T[f"cite.{eid}.status"] = st_
+        T[f"cite.{eid}.author"] = e["Author"]
+        T[f"cite.{eid}.year"] = e["Year"].split(" ")[0]
+        T[f"cite.{eid}.title"] = e["Title"]
+        T[f"cite.{eid}.arxiv"] = core(e["arXiv"]).split(" ")[0] if "arXiv" in e else ""
+        if st_ == "READ ON THE PAGE":
+            T[f"cite.{eid}.journal"] = core(e["Journal"])
+            T[f"cite.{eid}.doi"] = e["DOI"].split(" ")[0]
+    T["cite.A5.status"] = "PARTLY READ"
+    T["cite.A5.name"] = _one(cit, r'Name and version on the page: "(CODE Catalogue ver 3\.4\.0, 2025-07-31)"')
+    T["cite.A5.url"] = _one(cit, r"hosted at (https://pad2\.astro\.amu\.edu\.pl/comets/)")
+    T["cite.A6.status"] = "PARTLY READ"
+    T["cite.A6.name"] = _one(cit, r'general citation for data from the SSD website: "(NASA/JPL Solar System Dynamics)"')
+    T["cite.A1.dn"] = _one(cit, r"dynamically new only for original semimajor axes above about ([\d,]+) au")
+    T["fetch.jpl.date"] = _one(R(O1 + "FETCH_LOG.md"), r"- Date \(UTC\): (\d{4}-\d\d-\d\d)T")
+    # ------------------------------------------------------------------ commits (git log at PIN, which is on origin/main)
     def first(rev, rel):
         out = git(root, "log", rev, "--diff-filter=A", "--format=%h", "--", rel).decode().split()
         return out[-1] if out else ""
@@ -237,12 +321,21 @@ def facts(root):
     for key, rel, fn in (("OORT1.crit", O1 + "FROZEN_CRITERIA.md", first), ("OORT1.A1", O1 + "AMENDMENT_A1_ORIGINAL_ORBITS.md", first),
                          ("OORT1.A2", O1 + "AMENDMENT_A2_CODE_CATALOGUE.md", first), ("OORT1.A3", O1 + "AMENDMENT_A3_TEXT_EXPORT_ONLY.md", first),
                          ("OORT1.res", O1 + "RESULT.md", last), ("OORT3D.res", O3D + "RESULT.md", last),
-                         ("OORT4.crit", O4 + "FROZEN_CRITERIA.md", first), ("OORT4.res", O4 + "RESULT.md", last)):
-        C[key + "_local"] = fn(PIN, rel)
-        C[key] = fn("origin/main", rel)
+                         ("OORT4.crit", O4 + "FROZEN_CRITERIA.md", first), ("OORT4.res", O4 + "RESULT.md", last),
+                         ("OORT1.fetchlog", O1 + "FETCH_LOG.md", last), ("STANDING", STANDING, last), ("CITE", CITE, last)):
+        C[key] = fn(PIN, rel)                          # on origin/main (D12: no local hashes)
 
     src = {rel: hashlib.sha256(raw[rel]).hexdigest() for rel in sorted(raw)}
-    return dict(values=V, words=W, wsrc=WS, text=T, commits=C, v1files=V1F, sources=src, pin=PIN)
+    # footing tags (D12, S13): canonical / alt from the key, or the lane's own one-footing figures named here
+    CANON_ONLY = ("o1.torque_frac", "o1.torque_x", "o1.shift", "o1.formB_Q2", "a2.U.none", "a2.U.plane30")
+    tag = {}
+    for k in list(V) + list(T) + list(W):
+        parts = k.split(".")
+        tag[k] = "alt" if "alt" in parts else ("canonical" if "canonical" in parts or k in CANON_ONLY else "none")
+    old = {rel: hashlib.sha256(git(root, "show", f"{OLD_PIN}:{rel}")).hexdigest() for rel in raw
+           if rel not in KIT_SOURCES and subprocess.run(["git", "-C", root, "cat-file", "-e", f"{OLD_PIN}:{rel}"], capture_output=True).returncode == 0}
+    return dict(values=V, words=W, wsrc=WS, text=T, commits=C, v1files=V1F, sources=src, pin=PIN, ftag=tag,
+                old_pin=OLD_PIN, old_pin_equal=sorted(k for k in old if old[k] == src[k]), old_pin_differ=sorted(k for k in old if old[k] != src[k]))
 
 
 if __name__ == "__main__":

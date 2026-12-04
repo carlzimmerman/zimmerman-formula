@@ -2,7 +2,7 @@
 OORT1E (DRAFT, NOT FILED): Lean certificate for the arithmetic the Oort erratum states, and nothing else.
 Every number is a fact read from the lanes' committed files by OORT1E_build.py (marked /- fact ID -/) or a
 rounding the erratum prints (marked /- printed ... -/); OORT1E_audit.py checks each against OORT1E_facts.json.
-Powers are certified by rational bounds (a^7 < r^3 < b^7), never by floating point.
+Powers are certified by rational bounds (a^7 < r^3 < b^7), never by floating point; pi by 3.141592 < pi < 3.141593.
 kappa = 1/2 and 5.41 FITTED; footings never pooled. Adopts nothing.
 -/
 import Mathlib
@@ -66,8 +66,41 @@ theorem o4_transfer_information_as_printed_alt :
 theorem forward_route_fractions_as_printed :
     ¬ (|(/- fact fwd.U.canonical.frac -/ (0.4627561464376889 : ℝ)) * 100 - (/- printed d.fwd.canonical.pct 0 -/ (46 : ℝ))| < 0.5 ∧ |(/- fact fwd.U.alt.frac -/ (0.591377975597836 : ℝ)) * 100 - (/- printed d.fwd.alt.pct 0 -/ (59 : ℝ))| < 0.5 ∧ (/- fact fwd.newton.frac -/ (0.0 : ℝ)) = 0) := by norm_num [abs_lt, abs_le]
 
-theorem a2_selection_caveat_rounding :
-    ¬ (|(/- fact a2.U.none -/ (0.0057 : ℝ)) - 0.006| ≤ 0.0005 ∧ |(/- fact a2.U.plane30 -/ (0.0385 : ℝ)) - 0.04| < 0.005 ∧ (/- fact a2.U.none -/ (0.0057 : ℝ)) < (/- fact a2.U.plane30 -/ (0.0385 : ℝ))) := by norm_num [abs_lt, abs_le]
+theorem a2_selection_raises_V_canonical_template :
+    ¬ ((/- fact a2.U.none -/ (0.0057 : ℝ)) < (/- fact a2.U.plane30 -/ (0.0385 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem floor_is_sixty_percent_of_newton :
+    ¬ (1 - (/- fact o1.CMAX -/ (0.4 : ℝ)) = (/- printed d.floor_frac 1 -/ (0.6 : ℝ)) ∧ |(/- fact code.floor -/ (0.06217257351377676 : ℝ)) - (1 - (/- fact o1.CMAX -/ (0.4 : ℝ))) * (/- fact code.VN -/ (0.1036209558562946 : ℝ))| < 0.000000001) := by norm_num [abs_lt, abs_le]
+
+theorem ring_deficit_as_printed :
+    ¬ (|(1 - (/- fact o1.ring_frac -/ (0.78 : ℝ))) * 100 - (/- printed d.ring_pct 0 -/ (22 : ℝ))| < 0.5) := by norm_num [abs_lt, abs_le]
+
+theorem loss_cone_value_as_printed :
+    ¬ (((/- printed d.lc 3 -/ (0.032 : ℝ)) - 0.0005) ^ 2 < (2 * 15.0 / 30000.0) ∧ (2 * 15.0 / 30000.0) < ((/- printed d.lc 3 -/ (0.032 : ℝ)) + 0.0005) ^ 2) := by norm_num [abs_lt, abs_le]
+
+theorem delta_J_over_circular_and_loss_cone_canonical :
+    ¬ (|3.141592 * (/- fact o1.delta.canonical -/ (0.2687 : ℝ)) - (/- printed d.dJ.canonical 2 -/ (0.84 : ℝ))| < 0.005 ∧ |3.141593 * (/- fact o1.delta.canonical -/ (0.2687 : ℝ)) - (/- printed d.dJ.canonical 2 -/ (0.84 : ℝ))| < 0.005 ∧ ((/- printed d.dJlc.canonical 0 -/ (27 : ℝ)) - 0.5) ^ 2 * (2 * 15.0 / 30000.0) < (3.141592 * (/- fact o1.delta.canonical -/ (0.2687 : ℝ))) ^ 2 ∧ (3.141593 * (/- fact o1.delta.canonical -/ (0.2687 : ℝ))) ^ 2 < ((/- printed d.dJlc.canonical 0 -/ (27 : ℝ)) + 0.5) ^ 2 * (2 * 15.0 / 30000.0)) := by norm_num [abs_lt, abs_le]
+
+theorem form_b_quadrupole_ratio_as_printed_canonical :
+    ¬ (|(/- fact o1.Q2.formB -/ (1.9e-34 : ℝ)) / (/- fact o1.Q2.canonical -/ (3.189e-26 : ℝ)) * 1000000000 - (/- printed d.qb9.canonical 1 -/ (6.0 : ℝ))| < 0.05) := by norm_num [abs_lt, abs_le]
+
+theorem lane_routine_geography_as_printed_canonical :
+    ¬ (|(/- fact lr.canonical.r_eq -/ (7009.0246688458665 : ℝ)) / (/- fact lr.canonical.r_M -/ (7959.773007270437 : ℝ)) - (/- printed lr.canonical.r_eq_over_r_M 2 -/ (0.88 : ℝ))| < 0.005 ∧ |(/- fact lr.canonical.r_eq_over_r_M -/ (0.8805558478167456 : ℝ)) - (/- fact lr.canonical.r_eq -/ (7009.0246688458665 : ℝ)) / (/- fact lr.canonical.r_M -/ (7959.773007270437 : ℝ))| < 0.000001) := by norm_num [abs_lt, abs_le]
+
+theorem delta_J_over_circular_and_loss_cone_alt :
+    ¬ (|3.141592 * (/- fact o1.delta.alt -/ (0.2916 : ℝ)) - (/- printed d.dJ.alt 2 -/ (0.92 : ℝ))| < 0.005 ∧ |3.141593 * (/- fact o1.delta.alt -/ (0.2916 : ℝ)) - (/- printed d.dJ.alt 2 -/ (0.92 : ℝ))| < 0.005 ∧ ((/- printed d.dJlc.alt 0 -/ (29 : ℝ)) - 0.5) ^ 2 * (2 * 15.0 / 30000.0) < (3.141592 * (/- fact o1.delta.alt -/ (0.2916 : ℝ))) ^ 2 ∧ (3.141593 * (/- fact o1.delta.alt -/ (0.2916 : ℝ))) ^ 2 < ((/- printed d.dJlc.alt 0 -/ (29 : ℝ)) + 0.5) ^ 2 * (2 * 15.0 / 30000.0)) := by norm_num [abs_lt, abs_le]
+
+theorem form_b_quadrupole_ratio_as_printed_alt :
+    ¬ (|(/- fact o1.Q2.formB -/ (1.9e-34 : ℝ)) / (/- fact o1.Q2.alt -/ (3.585e-26 : ℝ)) * 1000000000 - (/- printed d.qb9.alt 1 -/ (5.3 : ℝ))| < 0.05) := by norm_num [abs_lt, abs_le]
+
+theorem lane_routine_geography_as_printed_alt :
+    ¬ (|(/- fact lr.alt.r_eq -/ (7270.866108293352 : ℝ)) / (/- fact lr.alt.r_M -/ (7244.3493513346 : ℝ)) - (/- printed lr.alt.r_eq_over_r_M 2 -/ (1.00 : ℝ))| < 0.005 ∧ |(/- fact lr.alt.r_eq_over_r_M -/ (1.0036603365841084 : ℝ)) - (/- fact lr.alt.r_eq -/ (7270.866108293352 : ℝ)) / (/- fact lr.alt.r_M -/ (7244.3493513346 : ℝ))| < 0.000001) := by norm_num [abs_lt, abs_le]
+
+theorem alt_zone_starts_later_than_canonical :
+    ¬ ((/- fact lr.canonical.r_eq_over_r_M -/ (0.8805558478167456 : ℝ)) < 0.885 ∧ 1 < (/- fact lr.alt.r_eq_over_r_M -/ (1.0036603365841084 : ℝ)) ∧ (/- fact lr.canonical.r_eq -/ (7009.0246688458665 : ℝ)) < (/- fact lr.alt.r_eq -/ (7270.866108293352 : ℝ))) := by norm_num [abs_lt, abs_le]
+
+theorem jpl_overlap_at_least :
+    ¬ ((/- fact code2.N -/ (180.0 : ℝ)) - (/- fact code.neither.N -/ (154.0 : ℝ)) = (/- printed d.o3 0 -/ (26 : ℝ)) ∧ (/- printed d.o3 0 -/ (26 : ℝ)) ≤ (/- fact jpl.N -/ (81.0 : ℝ))) := by norm_num [abs_lt, abs_le]
 
 theorem o3d_transfer_short_of_measured :
     ¬ ((/- fact o3d.maxN -/ (0.024 : ℝ)) < (/- fact code.V -/ (0.06145207979215442 : ℝ)) ∧ (/- fact o3d.maxO -/ (0.054 : ℝ)) < (/- fact code.ctrl.V -/ (0.07259651868671321 : ℝ)) ∧ (/- fact o4.canonical.BT -/ (0.026 : ℝ)) = (/- fact o4.alt.BT -/ (0.026 : ℝ))) := by norm_num [abs_lt, abs_le]

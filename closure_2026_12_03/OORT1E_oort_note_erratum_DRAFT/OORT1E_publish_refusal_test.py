@@ -70,6 +70,7 @@ CASES = [
     ("not a dated owner decision (this kit's README)", ["--publish", "--owner-permission-recorded", KIT + "README.md"]),
     ("a dated owner decision on another question (no decision line)", ["--publish", "--owner-permission-recorded", OTHER]),
     ("--check mode with that decision", ["--check", "--owner-permission-recorded", OTHER]),
+    ("--resume without a deposition id", ["--publish", "--owner-permission-recorded", OTHER, "--resume"]),
 ]
 out = ["OORT1E publish refusal test (DRAFT, NOT FILED; sockets off, audit hook on helper / token opens, helper spec blocked)"]
 ok_all = all(ok for _, ok in SELF)
@@ -90,6 +91,7 @@ P_OK = "closure_2026_12_03/OWNER_DECISION_2026-12-05_OORT1E_ERRATUM.md"
 L_V2 = b"DECISION: file the Oort erratum as version 2 of 10.5281/zenodo.21966645\n"
 L_SA = b"DECISION: publish the Oort erratum as a standalone record\n"
 HEAD_ = b"# Owner decision 2026-12-05: the Oort erratum (OORT1E)\n\n"
+OKC = lambda files: dict(commits=[("h1", files)], after_kit=True)
 FIX = [
     ("names the erratum without a decision line", P_OK, HEAD_ + b"The Oort erratum kit OORT1E is ready; file it when convenient.\n", [P_OK], "2026-12-04", None),
     ("'do not file' file, properly named and alone", P_OK, HEAD_ + b"Do not file the Oort erratum.\n", [P_OK], "2026-12-04", None),
@@ -101,16 +103,51 @@ FIX = [
     ("positive control, version-2 line (decision gate only; nothing else runs)", P_OK, HEAD_ + L_V2, [P_OK], "2026-12-04", "v2"),
     ("positive control, standalone line (decision gate only; nothing else runs)", P_OK, HEAD_ + L_SA, [P_OK], "2026-12-04", "standalone"),
 ]
-for name, perm, b, files, kdate, want in FIX:
+FIX += [
+    ("committed alone first, later edited in a mixed commit", P_OK, HEAD_ + L_V2, [P_OK], "2026-12-04", None,
+     dict(commits=[("h2", [P_OK, "README.md"]), ("h1", [P_OK])], after_kit=True)),
+    ("dated after the kit by name, but committed before the kit's last commit in history", P_OK, HEAD_ + L_V2, [P_OK], "2026-12-04", None,
+     dict(commits=[("h1", [P_OK])], after_kit=False)),
+]
+for row in FIX:
+    name, perm, b, files, kdate, want = row[:6]
+    extra = row[6] if len(row) > 6 else OKC(files)
     n0 = len(CALLS); code = None; got = None
-    try: got = gate(perm, dict(head=b, disk=b, add_files=files), kdate)
+    try: got = gate(perm, dict(head=b, disk=b, add_files=files, **extra), kdate)
     except SystemExit as e: code = e.code
     ok = (got == want) and (want is not None or (isinstance(code, str) and code.startswith("REFUSED:"))) and len(CALLS) == n0
     ok_all &= ok
     out.append(f"  [{'PASS' if ok else 'FAIL'}] fixture: {name}: {('decision gate passed, mode ' + got) if got else code}")
+# Part 3: resume checks (S12 iii) through the script's own resume_check(), on fixture depositions; no network
+rc = mod["resume_check"]
+INH = ["OORT_CLOUD_EFE_INSTRUMENT.pdf", "tabby_exo_oort_a0_2026.py", "OORT_CLOUD_EFE_INSTRUMENT.md", "stage61_drain_reading_fork_2026.py"]
+NEW = ["OORT1E_oort_erratum_2026.pdf", "OORT1E_archive_2026.zip"]
+RES = [("v2 resume of a draft of another concept", "v2", dict(submitted=False, conceptrecid="99999999", files=[]), False),
+       ("v2 resume of a published deposition", "v2", dict(submitted=True, conceptrecid="21966645", files=[]), False),
+       ("v2 resume of a draft holding a foreign file", "v2", dict(submitted=False, conceptrecid="21966645", files=[{"filename": "other.pdf"}]), False),
+       ("standalone resume of a draft holding other files", "standalone", dict(submitted=False, conceptrecid="123", files=[{"filename": "x.zip"}]), False),
+       ("standalone resume of a draft of the August concept", "standalone", dict(submitted=False, conceptrecid="21966645", files=[]), False),
+       ("positive control: v2 draft of concept 21966645 holding the four inherited files", "v2",
+        dict(submitted=False, conceptrecid="21966645", files=[{"filename": f} for f in INH]), True)]
+for name, mode, dep, want in RES:
+    n0 = len(CALLS); code = None; got = False
+    try: got = rc(mode, dep, INH, NEW)
+    except SystemExit as e: code = e.code
+    ok = (bool(got) == want) and (want or (isinstance(code, str) and code.startswith("REFUSED"))) and len(CALLS) == n0
+    ok_all &= ok
+    out.append(f"  [{'PASS' if ok else 'FAIL'}] resume: {name}: {'accepted' if got else code}")
+# Part 4: the post-decision gates in --check with the decision gate forced to pass: they must stop or pass with no token / helper / network
+g = runpy.run_path(SCRIPT, run_name="oort1e_publish_post_gates")
+g["decision_gate"].__globals__["decision_gate"] = lambda perm, dec, kd: "v2"
+n0 = len(CALLS); code = None
+try: res = g["gates"](["--check", "--owner-permission-recorded", OTHER]); code = "gates passed (--check would exit here)"
+except SystemExit as e: code = e.code
+ok = len(CALLS) == n0
+ok_all &= ok
+out.append(f"  [{'PASS' if ok else 'FAIL'}] post-decision gates, decision forced to pass, --check: no token, helper or network ({code})")
 os.chdir(cwd)
 out.append(f"network calls {CALLS.count('network')}, token / helper opens or specs {len([c for c in CALLS if c != 'network'])}")
-out.append(f"REFUSAL TEST: {'PASS' if ok_all and not CALLS else 'FAIL'} ({len(SELF)} guard self-tests, {len(CASES)} end-to-end cases, {len(FIX)} decision fixtures)")
+out.append(f"REFUSAL TEST: {'PASS' if ok_all and not CALLS else 'FAIL'} ({len(SELF)} guard self-tests, {len(CASES)} end-to-end cases, {len(FIX)} decision fixtures, {len(RES)} resume fixtures, 1 post-decision gate run)")
 builtins.open = _open
 print("\n".join(out)); _open(os.path.join(HERE, "OORT1E_publish_refusal_test.out"), "w").write("\n".join(out) + "\n")
 sys.exit(0 if ok_all and not CALLS else 1)
