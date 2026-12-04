@@ -20,9 +20,21 @@ for l in open(os.path.join(ROOT, "real_research/data/globular_clusters/baumgardt
             par[s] = dict(ra=float(c[1]), dec=float(c[2]), Rsun=num(c[3]), rhl=float(c[11]), rt=float(c[13]))
 assert set(par) == set(SAMPLE), set(SAMPLE) - set(par)
 def log(m): print(datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M:%SZ"), m, flush=True)
+from astropy.table import Table
 from astroquery.gaia import Gaia  # the DP9 hook logs in on this import when it is on PYTHONPATH
 Gaia.ROW_LIMIT = -1
-for s in SAMPLE:
+def rdeg_of(s): p = par[s]; return math.degrees(min(0.3 * p["rt"], 5 * p["rhl"]) / (p["Rsun"] * 1000.))
+ORDER = sorted(SAMPLE, key=rdeg_of)                 # small cones first (fetch order only; rows unchanged)
+def run(q, out):
+    for a in range(1, 7):
+        try:
+            t = Gaia.launch_job_async(q, dump_to_file=False).get_results()
+            t.write(out + ".tmp.fits", overwrite=True); os.replace(out + ".tmp.fits", out); return t
+        except Exception as e:
+            log(f"  error {type(e).__name__}: {str(e).splitlines()[0][:200] if str(e) else ''} (attempt {a})")
+            if a == 6: return None
+            time.sleep(300)
+for s in ORDER:
     p = par[s]; rpc = min(0.3 * p["rt"], 5 * p["rhl"]); rdeg = math.degrees(rpc / (p["Rsun"] * 1000.))
     out = os.path.join(SCR, "gfc1_" + s.replace(" ", "_") + ".fits")
     if os.path.exists(out): log(f"{s}: already on disk"); continue
@@ -30,14 +42,19 @@ for s in SAMPLE:
          f"phot_g_mean_mag, bp_rp, ruwe FROM gaiadr4.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), "
          f"CIRCLE('ICRS', {p['ra']:.5f}, {p['dec']:.5f}, {rdeg:.5f})) AND phot_g_mean_mag < 19.5 AND ruwe < 1.4 "
          f"AND pmra IS NOT NULL")
-    for a in range(1, 7):
-        try:
-            log(f"{s}: cone {rpc:.1f} pc = {rdeg:.4f} deg, attempt {a}")
-            t = Gaia.launch_job_async(q, dump_to_file=False).get_results()
-            t.write(out + ".tmp.fits", overwrite=True); os.replace(out + ".tmp.fits", out)
-            log(f"{s}: rows {len(t)}, sha256 {hashlib.sha256(open(out, 'rb').read()).hexdigest()}"); break
-        except Exception as e:
-            log(f"{s}: error {type(e).__name__}: {str(e).splitlines()[0][:200] if str(e) else ''}")
-            if a == 6: log(f"{s}: gave up"); break
-            time.sleep(300)
+    if rdeg <= 0.25:
+        log(f"{s}: cone {rpc:.1f} pc = {rdeg:.4f} deg"); t = run(q, out)
+        if t is None: log(f"{s}: gave up"); continue
+    else:                                            # four exact quadrants about the centre, then stacked
+        from astropy.table import vstack
+        parts = []
+        for k, (c1, c2) in enumerate(((">=", ">="), (">=", "<"), ("<", ">="), ("<", "<"))):
+            qq = q + f" AND ra {c1} {p['ra']:.5f} AND dec {c2} {p['dec']:.5f}"; po = out + f".q{k}.fits"
+            log(f"{s}: cone {rpc:.1f} pc = {rdeg:.4f} deg, quadrant {k}")
+            tk = Table.read(po) if os.path.exists(po) else run(qq, po)
+            if tk is None: break
+            parts.append(tk)
+        if len(parts) < 4: log(f"{s}: gave up"); continue
+        t = vstack(parts); t.write(out, overwrite=True)
+    log(f"{s}: rows {len(t)}, sha256 {hashlib.sha256(open(out, 'rb').read()).hexdigest()}")
 log("done")

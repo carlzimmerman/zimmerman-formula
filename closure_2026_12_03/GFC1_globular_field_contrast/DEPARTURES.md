@@ -21,3 +21,7 @@ Footings never pooled. Adopts nothing.
   over the 27 clusters.
 - **D6 (not changed, recorded).** pmra_pmdec_corr is not used; V2 (radial / tangential, information only) fits without
   the truncation; no perspective correction. None enters the word.
+- **D7 (fetch only; rows unchanged).** The first fetch stalled on omega Cen (three attempts, network errors). It was
+  stopped by hand and restarted with the small cones first and the cones wider than 0.3 deg (later 0.25 deg, for M22
+  after six archive errors) fetched as four exact RA / Dec quadrants about the centre and stacked. The ADQL selection
+  is unchanged. `fetch/gfc1_fetch_log.txt` has every attempt and each file's sha256.
