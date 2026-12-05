@@ -24,7 +24,7 @@ def feet_uniform_tau(cfun, x0, x1, dtau, ngrid=400001, logspace=False):
 
 
 def lattice(E, d, r0, v0, P0, M0inv=None, Pi0lab=None, t_end=1.0, near=None, exact=None, max_layers=10 ** 7,
-            ncorr=2, verbose=False):
+            ncorr=2, verbose=False, record_all=False):
     """Massau lattice. Layer n holds P(j, j + n). Returns dict with breaking info and diagnostics.
     M0inv: function charge -> label (for J); Pi0lab: Pi_0(label); near: (lo, hi) label window for J and breaking;
     exact: function (r, t) -> (Pi, v) for KA-c."""
@@ -38,6 +38,7 @@ def lattice(E, d, r0, v0, P0, M0inv=None, Pi0lab=None, t_end=1.0, near=None, exa
     bad = np.zeros(len(r0), bool)
     dp_old = np.full(len(r0), np.nan); dm_old = np.full(len(r0), np.nan)
     tb, info = np.inf, None
+    allx, Jhalf_lab = [], None
     Mdisc, Jmin, Jhalf_t, exact_err, maxspeed, tmax_good = 0.0, np.inf, None, 0.0, 0.0, 0.0
     n = 0
     while len(r) > 1 and n < max_layers:
@@ -77,6 +78,9 @@ def lattice(E, d, r0, v0, P0, M0inv=None, Pi0lab=None, t_end=1.0, near=None, exa
                 # crossing time: linear in the order-reversal measure between the previous and this lattice point
                 tc = np.where(np.isfinite(dold[idx]) & (dold[idx] > 0),
                               tref[idx] + (tn[idx] - tref[idx]) * dold[idx] / (dold[idx] - dnew[idx]), tref[idx])
+                if record_all and M0inv:
+                    for kk, ii in enumerate(idx):
+                        allx.append((float(tc[kk]), float(M0inv[0](Mn[ii])), fam, float(cn[ii])))
                 k = int(np.argmin(tc))
                 if tc[k] < tb:
                     i = idx[k]
@@ -100,11 +104,12 @@ def lattice(E, d, r0, v0, P0, M0inv=None, Pi0lab=None, t_end=1.0, near=None, exa
                     Jmin = min(Jmin, float(J[sel].min()))
                     if Jhalf_t is None and np.any(J[sel] <= 0.5):
                         Jhalf_t = float(t[g][sel][J[sel] <= 0.5].min())
+                        Jhalf_lab = float(lab[sel][J[sel] <= 0.5][np.argmin(t[g][sel][J[sel] <= 0.5])])
             if exact is not None:
                 Pe, ve = exact(r[g], t[g])
                 exact_err = max(exact_err, float(np.max(np.abs(P[g] - Pe) / Pe)), float(np.max(np.abs(v[g] - ve) / np.abs(ve))))
         # stop: nothing good left below min(t_end, tb)
-        lim = min(t_end, tb)
+        lim = t_end if record_all else min(t_end, tb)
         if not np.any(g & (t < lim)):
             break
         if verbose and n % 500 == 0:
@@ -112,7 +117,7 @@ def lattice(E, d, r0, v0, P0, M0inv=None, Pi0lab=None, t_end=1.0, near=None, exa
                   flush=True)
     return dict(tb=None if not np.isfinite(tb) else tb, info=info, layers=n, tmax_good=tmax_good, Mdisc=Mdisc,
                 Jmin_before_tb=None if not np.isfinite(Jmin) else Jmin, Jhalf_t=Jhalf_t, exact_err=exact_err,
-                maxspeed=maxspeed)
+                maxspeed=maxspeed, crossings=allx if record_all else None, Jhalf_label=Jhalf_lab)
 
 
 # ------------------------------------------------------------------ known answers
@@ -194,7 +199,7 @@ Pi0f = lambda a: np.tanh(2.5 * (a - 1)) + 0.1 * np.sin(2 * (a - 1))
 v0f = lambda a: 0.1 * np.cos(1.3 * (a - 1)) + 0.05
 
 
-def row(name, dtau, xmin, tend):
+def row(name, dtau, xmin, tend, record_all=False):
     kind, b = ROWS[name]; E = eos.EOS(kind, b)
     # label <-> charge table (d = 3, from the switch a = 1)
     al = np.concatenate([np.linspace(1.0, 1.0 + 1e-3, 20001)[:-1], np.linspace(1.0 + 1e-3, 3.25, 2000001)])
@@ -203,7 +208,20 @@ def row(name, dtau, xmin, tend):
     M0inv = (lambda M: np.interp(M, Mt, al), float(np.interp(1.0 + xmin, al, Mt)))
     r0 = 1.0 + feet_uniform_tau(lambda x: E.c(Pi0f(1.0 + x)), xmin, 2.25, dtau, ngrid=800001, logspace=True)
     t0 = time.time()
-    o = lattice(E, 3, r0, v0f(r0), Pi0f(r0), M0inv=M0inv, Pi0lab=Pi0f, t_end=tend, near=(0.5, 1.5), verbose=True)
+    o = lattice(E, 3, r0, v0f(r0), Pi0f(r0), M0inv=M0inv, Pi0lab=Pi0f, t_end=tend, near=(0.5, 1.5), verbose=True,
+                record_all=record_all)
+    if record_all:  # INFORMATION: every crossing to t_end, summarised by label bins of 0.01
+        X = sorted(o.pop("crossings"))
+        bins = {}
+        for tc, lab, fam, cc in X:
+            kb = round(lab, 2)
+            if kb not in bins or tc < bins[kb][0]: bins[kb] = (tc, fam, cc)
+        o["first_crossing_per_label_bin"] = sorted([[k, v[0], v[1], v[2]] for k, v in bins.items()])
+        o["n_crossing_cells"] = len(X)
+        with open(os.path.join(HERE, "moc_allx.jsonl"), "a") as fh:
+            fh.write(json.dumps(dict(o, row=name, dtau=dtau, xmin=xmin, tend=tend)) + "\n")
+        print(json.dumps(o)[:3000], flush=True)
+        return
     o.update(row=name, dtau=dtau, xmin=xmin, tend=tend, nfeet=len(r0), wall=round(time.time() - t0, 1))
     with open(os.path.join(HERE, "moc_rows.jsonl"), "a") as fh:
         fh.write(json.dumps(o) + "\n")
@@ -215,3 +233,5 @@ if __name__ == "__main__":
         ka()
     elif sys.argv[1] == "row":
         row(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]))
+    elif sys.argv[1] == "rowall":  # information only
+        row(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), record_all=True)
