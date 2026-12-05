@@ -194,7 +194,8 @@ def ka():
 
 
 # ------------------------------------------------------------------ graded rows
-ROWS = {"form_b0.8": ("form", 0.8), "form_b0.4": ("form", 0.4), "m6": ("m6", 0.0)}
+ROWS = {"form_b0.8": ("form", 0.8), "form_b0.4": ("form", 0.4), "m6": ("m6", 0.0),
+        "form_b0.2": ("form", 0.2)}  # b0.2: information only (BL3 row form_v3s_b0.2)
 Pi0f = lambda a: np.tanh(2.5 * (a - 1)) + 0.1 * np.sin(2 * (a - 1))
 v0f = lambda a: 0.1 * np.cos(1.3 * (a - 1)) + 0.05
 
