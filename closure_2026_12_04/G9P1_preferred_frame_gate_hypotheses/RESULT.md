@@ -6,7 +6,7 @@
 
 **Record.** Criteria `FROZEN_CRITERIA.md` committed alone first (880b74911f). Sources pinned to origin/main 5c27df068b
 (sha256 in the criteria; every cited file is unchanged from that pin in the working tree). Departures D1-D4
-(`DEPARTURES.md`). Compute: one process, 126 s, 139 MB RSS (sympy); Lean 30 s.
+(`DEPARTURES.md`). Compute: one process, 126 s, 139 MB RSS (sympy; run logs are git-ignored and kept locally); Lean 30 s.
 
 ## Per hypothesis
 
@@ -179,7 +179,7 @@ PASSES word, so it is not MISMATCH. What remains:
 ## Files
 
 `FROZEN_CRITERIA.md`, `DEPARTURES.md`, `WEB_LOOKUP.md`, `g9p1_direct.py`, `g9p1_direct.{out,json}`,
-`g9p1_direct_MUTATE.{out,json}`, `run_main.log`, `run_mutate.log`, `G9P1.lean`, `G9P1_MUTATE.lean`,
+`g9p1_direct_MUTATE.{out,json}`, `G9P1.lean`, `G9P1_MUTATE.lean`,
 `G9P1_axioms_check.lean`, `lean_main.out`, `lean_axioms.out`, `lean_mutate.out`.
 
 ## Limits
