@@ -418,3 +418,8 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
    seeded oldest restart was already outside the window, and the pattern for a real restart needed a pid the stand-in
    fetch no longer had. Both fixed (a fresh clock per E test; a pattern that excludes only the seeded lines) before the
    run archived here.
+4. **Swap**: code and tests pushed first (origin 9e8a426d93). The running watchdog (started 02:13 UTC) kept reading its
+   own copy of the file, so the in-place change did not touch it. It made its seventh restart in 24 hours at 15:32:23 UTC
+   (A1 batch 209). It was then ended while the restarted fetch and driver ran, and the new watchdog was started at
+   15:32:51 UTC. Its start line reads "from the log: 7 restarts in 24 h, last restart's batch 'A1 batch 209'". Free disk
+   at 15:25 UTC was 163.2 GB by the watchdog's measure (df) and 167.1 GB by the fetch's: both floors are 150 GB.
