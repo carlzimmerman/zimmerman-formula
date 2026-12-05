@@ -1,0 +1,11 @@
+--- closure_2026_11_08/XF1_moving_host_field/xf1_hydro.py	2026-11-09 01:05:15
++++ closure_2026_12_05/XF2_moving_disc_own_clock/xf1_hydro_ka1.py	2026-12-05 08:30:15
+@@ -50,7 +50,7 @@
+ NFORCE = a.nforce if a.nforce is not None else 10
+ tag = f"{a.cell}_{a.foot}_r{a.row}_V{a.vi}_{a.bc}_{a.start}_{a.res}" + ("_REDUCED" if a.reduced else "") + ("_NOGRAV" if a.nograv else "") \
+       + ("_NOWIND" if a.nowind else "") + (f"_t{TEND:g}" if TEND != DEF[2] else "") + (f"_M{a.Mover:g}" if a.Mover is not None else "") + (f"_{HHSTART}" if (a.start == "hedgehog" and not POINT) else "") + a.suffix
+-D = os.path.join(HERE, "parts", tag); os.makedirs(D, exist_ok=True)
++D = os.path.join(HERE, "work", "xf1_parts", tag); os.makedirs(D, exist_ok=True)   # XF2 KA1: output folder only
+ if os.path.exists(os.path.join(D, "done.json")):
+     print("already done", tag); sys.exit(0)
+ PAR = dict(tag=tag, cell=a.cell, foot=a.foot, row=a.row, row_name=row["name"], vi=a.vi, V_kms=dv["V_kms"], gpar=GPAR, M_inf=MINF, x_e=XE, kappa_q=KQ,

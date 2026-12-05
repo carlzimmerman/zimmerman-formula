@@ -1,0 +1,56 @@
+XF2 known answers. POST HOC, information only. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
+
+=== KA1: XF1's own code rerun on two XF1 rows (copy; output folder only changed, xf1_hydro_ka1.diff) ===
+  B1_canonical_r0_V1_transmit_hedgehog_coarse_d10: max rel diff vs XF1's committed snap_04 {'q': 0.0, 'u': 0.0, 'v': 0.0, 's': 0.0}; Gauss swept fraction inside r = 1 a: 0.99977 (XF1 recorded 0.9998) -> PASS
+  B2_canonical_r6_V1_transmit_hedgehog_coarse_d10: max rel diff vs XF1's committed snap_04 {'q': 0.0, 'u': 0.0, 'v': 0.0, 's': 0.0}; Gauss swept fraction inside r = 1 a: 0.99978 (XF1 recorded 0.9998) -> PASS
+
+=== KA3 (a): isolated (x_e = 0) static solve vs the law g = (g_N/2)(1 + sqrt(1 + 4 a0/g_N)), sphere average, line 1 % ===
+  [canonical] plummer: g/law at ['1RA', '3RA', '10RA', '30RA', '5Rd'] = [1.00008, 1.00011, 1.00001, 1.00004, 1.00024] (Newton 9, res 4.9e-12) -> PASS
+  [canonical] point  : g/law at ['1RA', '3RA', '10RA', '30RA', '5Rd'] = [1.00002, 1.00007, 1.00001, 1.00004, 1.00021] (Newton 7, res 2.9e-11) -> PASS
+  [alt] plummer: g/law at ['1RA', '3RA', '10RA', '30RA', '5Rd'] = [1.00008, 1.00011, 1.00001, 1.00004, 1.00024] (Newton 9, res 5.3e-12) -> PASS
+  [alt] point  : g/law at ['1RA', '3RA', '10RA', '30RA', '5Rd'] = [1.00002, 1.00007, 1.00001, 1.00004, 1.00022] (Newton 7, res 5.0e-11) -> PASS
+
+=== KA3 (b) [D4; the D2 and D3 versions FAILED, see DEPARTURES.md]: the kernel's linear limit ===
+    (i) Jacobian at grad u = 0 vs XF1's FVPoisson D operator (line 1e-9 rel); (ii) weak point mass (f_in x 1e-6): nonlinear vs XF1 linear phi_t
+    radial gradient on the rings 1, 3, 10, 30 R_A (line 1 %, max over angles); (iii) reported: full mass, A_h reversed (D3 comparison)
+  [canonical] (i) Jacobian vs XF1 D operator: max rel 4.62e-16; (ii) weak mass (g_N/g_ext at r_in 1.8e-03): max |g_nl/g_lin - 1| {'1RA': 0.00045309046710750867, '3RA': 0.00025886312913248055, '10RA': 9.288775104365765e-05, '30RA': 3.240034170370887e-05} -> PASS
+       (iii) full mass at 90 R_A, A_h +z: up 1.0961 eq 1.0007 down 0.8547; A_h -z: up 0.8547 eq 1.0050 down 1.0961
+  [alt] (i) Jacobian vs XF1 D operator: max rel 3.39e-16; (ii) weak mass (g_N/g_ext at r_in 1.7e-03): max |g_nl/g_lin - 1| {'1RA': 0.0004595950576818941, '3RA': 0.0002630191323215181, '10RA': 9.438253195426238e-05, '30RA': 3.292217829042876e-05} -> PASS
+       (iii) full mass at 90 R_A, A_h +z: up 1.0982 eq 1.0005 down 0.8523; A_h -z: up 0.8523 eq 1.0049 down 1.0982
+
+=== KA3 (c): isolated disc, in-plane rotation curve of the static solve at 5 R_d vs the algebraic law on the in-plane g_N, line 5 % ===
+=== KA3 (d): the static boost g/g_N at 5 R_d, hosted (x_e of the group) and isolated, per cell (reported) ===
+  [canonical] M1e+08_w90   gpar 0.093: in-plane at 5 R_d: law boost 7.353; static isolated 7.453 (V/V_law 1.0068 -> PASS); hosted 4.737; sphere: isolated 8.051, hosted 4.768
+  [canonical] M1e+08_w150  gpar 0.033: in-plane at 5 R_d: law boost 7.352; static isolated 7.455 (V/V_law 1.0070 -> PASS); hosted 4.723; sphere: isolated 8.050, hosted 4.762
+  [canonical] M1e+09_w90   gpar 0.441: in-plane at 5 R_d: law boost 5.066; static isolated 5.129 (V/V_law 1.0062 -> PASS); hosted 4.457; sphere: isolated 5.527, hosted 4.445
+  [canonical] M1e+09_w150  gpar 0.159: in-plane at 5 R_d: law boost 5.065; static isolated 5.127 (V/V_law 1.0062 -> PASS); hosted 4.446; sphere: isolated 5.526, hosted 4.440
+  [canonical] M1e+09_w250  gpar 0.057: in-plane at 5 R_d: law boost 5.064; static isolated 5.133 (V/V_law 1.0068 -> PASS); hosted 4.406; sphere: isolated 5.526, hosted 4.414
+  [canonical] M1e+10_w150  gpar 0.757: in-plane at 5 R_d: law boost 3.553; static isolated 3.595 (V/V_law 1.0059 -> PASS); hosted 3.462; sphere: isolated 3.857, hosted 3.648
+  [canonical] M1e+10_w250  gpar 0.273: in-plane at 5 R_d: law boost 3.553; static isolated 3.596 (V/V_law 1.0059 -> PASS); hosted 3.460; sphere: isolated 3.858, hosted 3.647
+  [canonical] M1e+10_w430  gpar 0.092: in-plane at 5 R_d: law boost 3.553; static isolated 3.598 (V/V_law 1.0064 -> PASS); hosted 3.435; sphere: isolated 3.857, hosted 3.632
+  [canonical] M1e+11_w250  gpar 1.298: in-plane at 5 R_d: law boost 2.561; static isolated 2.589 (V/V_law 1.0056 -> PASS); hosted 2.570; sphere: isolated 2.760, hosted 2.714
+  [canonical] M1e+11_w430  gpar 0.439: in-plane at 5 R_d: law boost 2.561; static isolated 2.590 (V/V_law 1.0056 -> PASS); hosted 2.570; sphere: isolated 2.760, hosted 2.715
+  [canonical] M2e+11_w430  gpar 0.702: in-plane at 5 R_d: law boost 2.337; static isolated 2.363 (V/V_law 1.0055 -> PASS); hosted 2.354; sphere: isolated 2.512, hosted 2.483
+  [alt] M1e+08_w90   gpar 0.093: in-plane at 5 R_d: law boost 8.030; static isolated 8.140 (V/V_law 1.0068 -> PASS); hosted 5.143; sphere: isolated 8.798, hosted 5.180
+  [alt] M1e+08_w150  gpar 0.033: in-plane at 5 R_d: law boost 8.029; static isolated 8.142 (V/V_law 1.0070 -> PASS); hosted 5.128; sphere: isolated 8.796, hosted 5.174
+  [alt] M1e+09_w90   gpar 0.441: in-plane at 5 R_d: law boost 5.514; static isolated 5.583 (V/V_law 1.0062 -> PASS); hosted 4.839; sphere: isolated 6.022, hosted 4.823
+  [alt] M1e+09_w150  gpar 0.159: in-plane at 5 R_d: law boost 5.513; static isolated 5.581 (V/V_law 1.0062 -> PASS); hosted 4.827; sphere: isolated 6.020, hosted 4.816
+  [alt] M1e+09_w250  gpar 0.057: in-plane at 5 R_d: law boost 5.512; static isolated 5.588 (V/V_law 1.0069 -> PASS); hosted 4.782; sphere: isolated 6.020, hosted 4.787
+  [alt] M1e+10_w150  gpar 0.757: in-plane at 5 R_d: law boost 3.849; static isolated 3.895 (V/V_law 1.0060 -> PASS); hosted 3.744; sphere: isolated 4.184, hosted 3.949
+  [alt] M1e+10_w250  gpar 0.273: in-plane at 5 R_d: law boost 3.849; static isolated 3.895 (V/V_law 1.0060 -> PASS); hosted 3.743; sphere: isolated 4.184, hosted 3.948
+  [alt] M1e+10_w430  gpar 0.092: in-plane at 5 R_d: law boost 3.848; static isolated 3.898 (V/V_law 1.0065 -> PASS); hosted 3.715; sphere: isolated 4.183, hosted 3.930
+  [alt] M1e+11_w250  gpar 1.298: in-plane at 5 R_d: law boost 2.754; static isolated 2.785 (V/V_law 1.0057 -> PASS); hosted 2.762; sphere: isolated 2.973, hosted 2.922
+  [alt] M1e+11_w430  gpar 0.439: in-plane at 5 R_d: law boost 2.754; static isolated 2.786 (V/V_law 1.0057 -> PASS); hosted 2.763; sphere: isolated 2.974, hosted 2.922
+  [alt] M2e+11_w430  gpar 0.702: in-plane at 5 R_d: law boost 2.506; static isolated 2.534 (V/V_law 1.0056 -> PASS); hosted 2.524; sphere: isolated 2.700, hosted 2.667
+
+=== KA4: every force off; planted tracer ring (D1): centroid speed vs w, line 2 %; planted hedgehog f(t) (information) ===
+  ring centroid: z from 10.000 to -4.978 over t 0-15.0; fitted speed 0.9994 w (line |speed - 1| <= 0.02) -> PASS
+  planted hedgehog, forces off, t    0.0: f {'1RA': 1.0, '3RA': 1.0, '10RA': 1.0, '30RA': 1.0, '5Rd': 1.0}
+  planted hedgehog, forces off, t   10.0: f {'1RA': 1.0, '3RA': 1.0, '10RA': 1.0, '30RA': 1.0, '5Rd': 1.0}
+  planted hedgehog, forces off, t   20.0: f {'1RA': 1.0, '3RA': 1.0, '10RA': 1.0, '30RA': 1.0, '5Rd': 1.0}
+  planted hedgehog, forces off, t   40.0: f {'1RA': 1.0, '3RA': 1.0, '10RA': 1.0, '30RA': 1.3482, '5Rd': 1.0}
+  planted hedgehog, forces off, t   60.0: f {'1RA': 1.0, '3RA': 1.0, '10RA': 1.0, '30RA': 1.7617, '5Rd': 1.0}
+  planted hedgehog, forces off, t  100.0: f {'1RA': 1.0211, '3RA': 1.2889, '10RA': 1.3005, '30RA': 2.0, '5Rd': 1.2928}
+
+KA1 True, KA3a True, KA3b True, KA3c True, KA4 True -> ALL PASS (KA2 is graded from the C1 runs)
+POST HOC, information only. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
