@@ -128,7 +128,7 @@ for row in FIX:
     ok_all &= ok
     out.append(f"  [{'PASS' if ok else 'FAIL'}] fixture: {name}: {('decision gate passed (' + got + ')') if got else code}")
 rc = mod["resume_check"]
-NEW = ["WBN1_dr4_wide_binaries_day_three_2026.pdf", "WBN1_archive_2026.zip"]
+NEW = ["WBN1_dr4_wide_binaries_three_days_after_release_2026.pdf", "WBN1_archive_2026.zip"]
 RES = [("resume of a published deposition", dict(submitted=True, files=[]), False),
        ("resume of a draft holding a foreign file", dict(submitted=False, files=[{"filename": "other.pdf"}]), False),
        ("positive control: an unpublished draft holding this record's PDF", dict(submitted=False, files=[{"filename": NEW[0]}]), True)]

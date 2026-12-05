@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WBN1 kit (DRAFT, NOT PUBLISHED): publish the results note "Gaia DR4 wide binaries, day three" on Zenodo as a NEW
+"""WBN1 kit (DRAFT, NOT PUBLISHED): publish the results note "Gaia DR4 wide binaries, three days after release" on Zenodo as a NEW
 standalone record, only on the owner's recorded decision. Never run without that decision. Nothing in this kit has run it.
 
 The decision file must be a dated owner decision (file name OWNER_DECISION_YYYY-MM-DD*.md) in closure_2026_12_05/, dated not before the kit's
@@ -16,7 +16,8 @@ own):
 Gates (all before any import of the HTTP helper or any token read): the decision gate; --resume carries a numeric id;
 WBN1_build.out ends "BUILD: FINAL"; the PDF's and archive's md5 equal those the build printed; the audit (wbn1_audit.py) re-runs here and
 must end "AUDIT: PASS"; every deposit file and every file in the archive is committed at HEAD byte for byte; no receipt
-exists yet (run once); the metadata declares a NEW standalone record related to the four earlier DOIs (GEX1, DR4FIRST1, DR4XA1, WBD1). Token mechanism: the HTTP
+exists yet (run once); the metadata declares a NEW standalone record related to the five earlier DOIs (GEX1, DR4FIRST1, DR4XA1, WBD1, the
+registered results DR4RES1). Token mechanism: the HTTP
 helpers and token() of closure_2026_11_15/DR4REC1_gaia_dr4_predata_record/DR4REC1_zenodo_publish.py, imported read-only,
 only inside publish().
 Copied from closure_2026_12_05/GEX1_the_question_is_gamma_explainer/GEX1_publish.py with its gates unchanged in logic
@@ -27,15 +28,16 @@ import hashlib, importlib.util, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 REL = os.path.relpath(HERE, ROOT)
-PDF = os.path.join(HERE, "WBN1_dr4_wide_binaries_day_three_2026.pdf"); ZIP = os.path.join(HERE, "WBN1_archive_2026.zip")
+PDF = os.path.join(HERE, "WBN1_dr4_wide_binaries_three_days_after_release_2026.pdf"); ZIP = os.path.join(HERE, "WBN1_archive_2026.zip")
 META = os.path.join(HERE, "WBN1_zenodo_metadata.json"); MANI = os.path.join(HERE, "WBN1_archive_manifest.json")
 RECEIPT = os.path.join(HERE, "WBN1_record.json")
 AUDIT = os.path.join(HERE, "wbn1_audit.py")
 HELP = os.path.join(ROOT, "closure_2026_11_15", "DR4REC1_gaia_dr4_predata_record", "DR4REC1_zenodo_publish.py")
-COMMITTED = ("WBN1_dr4_wide_binaries_day_three_2026.pdf", "WBN1_archive_2026.zip", "WBN1_zenodo_metadata.json", "WBN1_archive_manifest.json",
+COMMITTED = ("WBN1_dr4_wide_binaries_three_days_after_release_2026.pdf", "WBN1_archive_2026.zip", "WBN1_zenodo_metadata.json", "WBN1_archive_manifest.json",
              "data/facts.json", "WBN1_build.out", "wbn1_audit.out")
 DECISION_DIR = "closure_2026_12_05"
-RELATED = ("10.5281/zenodo.24863666", "10.5281/zenodo.24808043", "10.5281/zenodo.24798824", "10.5281/zenodo.24848142")   # GEX1, DR4FIRST1, DR4XA1, WBD1 (checked against the metadata)
+RELATED = ("10.5281/zenodo.24863666", "10.5281/zenodo.24808043", "10.5281/zenodo.24798824", "10.5281/zenodo.24848142",
+           "10.5281/zenodo.24763220")   # GEX1, DR4FIRST1, DR4XA1, WBD1, DR4RES1 results (checked against the metadata)
 
 AFFIRM = re.compile(rb"^(?:[-*][ \t]*)?DECISION: publish the note WBN1 on Zenodo\.?[ \t]*$", re.M)   # at column 0 (review O1)
 NEGATE = re.compile(rb"(?:do not|don't|dont|not|never|no longer)\s+(?:yet\s+)?(?:publish|deposit|upload)|\bno (?:publication|deposit)\b|\bhold off\b|\bwithdraw|\bwait\b|\bnot yet\b|\bcancel|\brevoke|\brescind", re.I)   # widened (review O1)
@@ -123,7 +125,7 @@ def gates(argv):
     meta = json.load(open(META))
     rel_ids = {r_["identifier"] for r_ in meta["metadata"].get("related_identifiers", [])}
     if "NEW standalone record" not in meta["built_from"]["record"] or not set(RELATED) <= rel_ids:
-        refuse("the metadata does not declare a new standalone record related to the four earlier DOIs")
+        refuse("the metadata does not declare a new standalone record related to the five earlier DOIs")
     return meta["metadata"], perm
 
 
@@ -177,7 +179,7 @@ def publish(meta, perm):
     after = _server_files(req, BASE, tok, dep_id); same = after == new
     doi = pub.get("doi") or pub.get("metadata", {}).get("doi")
     print(f"PUBLISHED  DOI = {doi}  deposition {dep_id}; " + ("every file's md5 and size read back equal" if same else "WARNING: read-back differs; tell the owner"))
-    json.dump(dict(record="WBN1 results note Gaia DR4 wide binaries, day three, version 1.0 (new standalone record)", deposition_id=int(dep_id), doi=doi,
+    json.dump(dict(record="WBN1 results note Gaia DR4 wide binaries, three days after release, version 1.0 (new standalone record)", deposition_id=int(dep_id), doi=doi,
                    conceptdoi=pub.get("conceptdoi"), permission=perm, related=list(RELATED),
                    files=[dict(name=k, md5=v[0], bytes=v[1]) for k, v in sorted(after.items())], read_back_equal=same,
                    line="kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing."),

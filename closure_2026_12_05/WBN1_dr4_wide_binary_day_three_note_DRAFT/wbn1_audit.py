@@ -14,7 +14,8 @@ Checks
   A5  required statements: UNDECIDED on both footings in the abstract and in the last section; every numbered section
       header carries a status (REGISTERED, POST HOC (information only), PRE-REGISTERED (no data read)); both readings in
       every numbered section; the D4 statement; NOT REPRODUCED; no per-pair gamma; 5 sigma out of reach; UNVERIFIED;
-      noticed after the data were seen; the theory named in one sentence at most; kappa and 5.41 only as FITTED.
+      noticed after the data were seen; the theory in two sentences at most (its origin of the templates, and what the
+      adopted form predicts, review S10); kappa and 5.41 only as FITTED.
   A6  no home-directory path, e-mail address, account name or repository address in any file of this folder (work/
       excluded: git-ignored), in any archive member or in the PDF text.
   A7  the metadata: title elements, NEW standalone record, version 1.0, creators / upload type / publication type /
@@ -26,21 +27,33 @@ Checks
       deposit-status words in the files written for it (the verbatim pre-registration files are exempt: they are copies).
   A10 (needs the repository) each fact's text is on its source line at the pinned commit; each quoted commit is an
       ancestor of the pin with the quoted hash and time.
+  A11 (review M1) the title's day count equals the days from the release date (facts: the outcome map's "DR4 2026-12-02")
+      to the note's date, in the record's usage (DR4LIT4 "day three" scanned on 2026-12-04, so the release day is day one).
+  A12 (review M2) every (earlier, later) pair of the stated order of events is an ancestry at the pin; every owner decision
+      file at the pin that names the epoch-RV fetch is named in the PDF by the commit that added it; the approval-first
+      sentence is present; if any quoted commit's recorded date is earlier than its parent's, the note says replayed commits
+      keep their originals' dates.
+  A13 (review M3, S5) each sentence that prints a number measured on the project's extracts says "extract"; none begins
+      "In DR4"; the note gives DR4's data-model cause ("any module other than AGIS", all_source_astrometry) and not the old
+      extract-artefact cause.
+  A14 (review S7) every DOI printed in the PDF is among the metadata's related identifiers.
 It uploads nothing and reads no credential.
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
 """
 import copy, hashlib, json, os, re, subprocess, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TEX = "WBN1_dr4_wide_binaries_day_three_2026.tex"; PDF = TEX.replace(".tex", ".pdf"); MAC = "WBN1_facts_macros.tex"
+TEX = "WBN1_dr4_wide_binaries_three_days_after_release_2026.tex"; PDF = TEX.replace(".tex", ".pdf"); MAC = "WBN1_facts_macros.tex"
 ZIP = "WBN1_archive_2026.zip"; META = "WBN1_zenodo_metadata.json"; MANI = "WBN1_archive_manifest.json"
 FORBID = re.compile(r"\bconfirm\w*|\bsupport\w*|\brul(?:e|es|ed|ing)\s+out\b|\bprov(?:e|es|ed|en|ing)\b|\bfavou?r\w*"
                     r"|\bcloses\b|\bclosed\b|\bclosing\b|\bclosure\b|\bbreakthrough\w*|\bdiscover\w*|\bdark[- ]matter\b"
                     r"|\bcold dark energy\b", re.I)
 TOK = re.compile(r"(?<![\w.\\])\d(?:[\d,]*\d)?(?:\.\d+)?(?:e-?\d+)?(?![\w])")
 MACRO = re.compile(r"\\Q[a-p]{8}\{\}")
-STATUS = ("[REGISTERED]", "[POST HOC (information only)]", "[PRE-REGISTERED (no data read)]", "[REGISTERED label unchanged: UNDECIDED]")
-DOIS4 = ("10.5281/zenodo.24863666", "10.5281/zenodo.24808043", "10.5281/zenodo.24798824", "10.5281/zenodo.24848142")
+STATUS = ("[REGISTERED]", "[POST HOC (information only)]", "[PRE-REGISTERED (no epoch-RV value read)]", "[REGISTERED label unchanged: UNDECIDED]")
+DOIS4 = ("10.5281/zenodo.24863666", "10.5281/zenodo.24808043", "10.5281/zenodo.24798824", "10.5281/zenodo.24848142",
+         "10.5281/zenodo.24763220")
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 
 
 def git(*a):
@@ -162,27 +175,29 @@ def audit(A):
             "noticed after the data": "was noticed after the data were seen",
             "the lane's own limits quoted": "It cannot say what the true population is."}
     miss5 = [k for k, v in need.items() if v not in fl]
-    theory = [s for s in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", prose(A["tex"]))) if re.search(r"acceleration law|theory", s)]
+    theory = [s for s in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", prose(A["tex"]))) if re.search(r"acceleration law|theory|adopted form|form B", s)]
     kap = [m.group(0) for m in re.finditer(r"\$\\kappa = 1/2\$[^.]*", B) if "FITTED" not in m.group(0)]
     ok5 = ("UNDECIDED on both footings" in abstract and "UNDECIDED on both footings" in last and len(numbered) == 8 and not nostatus
-           and not noreadings and not miss5 and len(theory) <= 1 and not kap)
+           and not noreadings and not miss5 and len(theory) <= 2 and not kap)
     chk("A5 UNDECIDED on both footings in abstract and last section; status in every header; both readings in every section; "
-        "required statements; theory in at most one sentence; kappa FITTED", ok5,
+        "required statements; theory in at most two sentences; kappa FITTED", ok5,
         f"sections {len(numbered)}; no status {nostatus}; no readings {noreadings}; missing {miss5}; theory sentences {len(theory)}; kappa {kap[:2]}")
     pat = ident_patterns()
     leak = sorted({k for k, b in A["files"].items() if k != ZIP and pat.search(b)})   # the archive's members are scanned one by one
-    chk(f"A6 no home path, e-mail address, account name or repository address ({len(A['files'])} files, archive members and the PDF text)",
-        not leak, f"in {leak[:4]}")
+    chk("A6 no home path, e-mail address, account name or repository address in any kit file, archive member or the PDF text",
+        not leak, f"in {leak[:4]} ({len(A['files'])} scanned)")
     md, gm = A["meta"]["metadata"], F["gex1_meta"]
-    title_need = ["Gaia DR4 wide binaries", "day three", "injection audit", "companion fingerprints", "missing-RUWE population",
-                  "pre-registered epoch-RV veto"]
+    title_need = ["Gaia DR4 wide binaries", "three days after release", "injection audit", "companion fingerprints",
+                  "what a missing RUWE means", "pre-registered epoch-RV veto"]
     rel = md["related_identifiers"]
     dtext = re.sub(r"<[^>]+>", " ", d)
     allforms = {f for fs in show.values() for f in fs}
     dbad = [t for t in TOK.findall(re.sub(r"10\.5281/zenodo\.\d+", " ", dtext)) if t not in allforms and t not in [str(i) for i in range(10)]]
     dneed = ["UNDECIDED on both footings", "nothing in this note changes it", "information only", "equal strength",
              "No new registered measurement", "no per-pair gamma exists", "out of reach", "provisional", "NOT REPRODUCED",
-             "noticed after the data were seen", "before any epoch radial velocity was read", "kappa = 1/2 and 5.41 are FITTED"]
+             "noticed after the data were seen", "before any epoch radial velocity was fetched or read",
+             "approval to fetch preceded the criteria", "kappa = 1/2 and 5.41 are FITTED", "data model prescribes",
+             "all_source_astrometry", "no power against the high companion corner", "not a new property of DR4"]
     ok7 = (all(s in md["title"] for s in title_need) and "NEW standalone record" in A["meta"]["built_from"]["record"]
            and md["version"] == "1.0" and md["creators"] == gm["creators"] and md["license"] == gm["license"]
            and md["upload_type"] == gm["upload_type"] and md["publication_type"] == gm["publication_type"]
@@ -209,6 +224,53 @@ def audit(A):
     bad9 += [n for n in names_ if not n.startswith("WBN1/prereg/") and STALE.search(A["files"]["zip:" + n])]
     chk("A9 archive: a reader's README; no deposit tooling, kit README or other lane's file; no deposit-status words outside the verbatim copies",
         "WBN1/README_FOR_READERS.md" in names_ and not bad9, f"{bad9[:4]}")
+    # A11: the day count in the title
+    import datetime
+    rel = datetime.date.fromisoformat(F["facts"]["rel.date"]["text"].split()[-1])
+    note = datetime.date.fromisoformat(re.search(r"Date (\d{4}-\d\d-\d\d)", A["tex"]).group(1))
+    lit = F["facts"]["lit4.day3"]["text"]; lit_day = datetime.date.fromisoformat(F["facts"]["lit4.time"]["text"].split()[-1])
+    usage_ok = "day three" in lit and (lit_day - rel).days + 1 == 3            # the record counts the release day as day one
+    ndays = (note - rel).days
+    want = f"{WORDS.get(ndays, str(ndays))} days after release"
+    tt = re.search(r"\\Large\\bfseries ([^}]*)\}", A["tex"]).group(1)
+    chk(f"A11 the title's day count matches the release date ({rel}) and the note's date ({note}): '{want}'",
+        usage_ok and want in tt and want in A["meta"]["metadata"]["title"] and not re.search(r"\bday (?:one|two|three|four|five)\b", tt + A["meta"]["metadata"]["title"]),
+        f"title {tt!r}")
+    # A12: order of events, the sweep of owner decisions on the epoch-RV fetch, replayed dates
+    bad12 = []
+    if r is not None and r.returncode == 0:
+        for a_, b_ in F["order"]:
+            if git("merge-base", "--is-ancestor", F["git"][a_]["commit"], F["git"][b_]["commit"]).returncode != 0: bad12.append(f"{a_}<{b_}")
+        top = r.stdout.strip()
+        gtop = lambda *a_: subprocess.run(["git", "-C", top, *a_], capture_output=True, text=True)
+        files_ = gtop("grep", "-l", "-I", "-E", "epoch-RV|EPOCH_PARAMETERS_RVS|epoch RV", F["pin"], "--", "**/OWNER_DECISION_*").stdout.split()
+        for fl_ in files_:
+            path_ = fl_.split(":", 1)[1]
+            add_ = gtop("log", "--diff-filter=A", "--format=%h", "--abbrev=10", F["pin"], "--", path_).stdout.split()
+            if not add_ or add_[-1][:10] not in A["pdftext"]: bad12.append(f"unnamed decision {os.path.basename(path_)}")
+        if not files_: bad12.append("no decision files found")
+    else:
+        bad12.append("no repository")
+    flat12 = re.sub(r"\s+", " ", A["pdftext"])
+    if "The approval to fetch therefore preceded the criteria by five minutes." not in flat12: bad12.append("approval-first sentence")
+    if any(g_.get("replayed_date") for g_ in F["git"].values()) and "replayed commits keep" not in flat12: bad12.append("replayed-date statement")
+    chk("A12 the stated order of events is the history's; every owner decision on the epoch-RV fetch is named; approval first; replayed dates labelled",
+        not bad12, f"{bad12[:4]}")
+    # A13: scope words for extract-measured facts; the data-model cause
+    sc = set(F["extract_scope"])
+    rev = {n: k for n, (k, f_) in defs.items()}
+    bad13 = []
+    for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z(\\])", re.sub(r"\s+", " ", B)):
+        keys = {rev.get(m_) for m_ in re.findall(r"\\Q[a-p]{8}", sent)}
+        if keys & sc:
+            if "extract" not in sent: bad13.append(sent[:50])
+            if re.search(r"\bIn DR4\b", sent): bad13.append("In DR4: " + sent[:40])
+    if "any module other than AGIS" not in flat12 or "all_source_astrometry" not in flat12: bad13.append("data-model cause missing")
+    if re.search(r"because the integer column has no null marker|null read as 0", flat12): bad13.append("old extract-artefact cause")
+    chk("A13 extract-measured numbers carry the word extract; DR4's data-model cause given, the old cause absent", not bad13, f"{bad13[:3]}")
+    pdois = set(re.findall(r"10\.5281/zenodo\.\d+", A["pdftext"]))
+    relids = {r_["identifier"] for r_ in A["meta"]["metadata"]["related_identifiers"]}
+    chk(f"A14 every DOI printed in the PDF ({len(pdois)}) is a related identifier of the metadata", pdois and pdois <= relids, f"missing {sorted(pdois - relids)}")
     if r is None or r.returncode != 0:
         chk("A10 sources re-read at the pinned commit (repository not available)", False, "no repository")
     else:
@@ -272,6 +334,20 @@ if __name__ == "__main__":
         B["F"]["facts"]["tia.pdr4"]["text"] = B["F"]["facts"]["tia.pdr4"]["text"].replace("1.027 (0.046)", "1.017 (0.046)")
     twin("T11 a fact's source text altered in facts.json (DR4TIA1 P-DR4 mean)", t11)
     twin("T12 the D4 statement dropped from the PDF text", lambda B: B.__setitem__("pdftext", re.sub(r"D4\s+loosened\s+this", "D4 changed this", B["pdftext"])))
+    def t13(B):
+        B["tex"] = B["tex"].replace("Gaia DR4 wide binaries, three days after release}", "Gaia DR4 wide binaries, day three}", 1)
+        B["meta"]["metadata"]["title"] = B["meta"]["metadata"]["title"].replace("three days after release", "day three")
+    twin("T13 the old title 'day three' restored (review M1)", t13)
+    twin("T14 the correction decision c65bbedea6 left unnamed in the PDF (review M2)", lambda B: B.__setitem__("pdftext", B["pdftext"].replace("c65bbedea6", "a correction")))
+    twin("T15 a stated order that the history does not show (the scorer before the criteria)",
+         lambda B: B["F"].__setitem__("order", B["F"]["order"] + [["git.scorer", "git.crit"]]))
+    twin("T16 the approval-first sentence dropped (review M2)", lambda B: B.__setitem__("pdftext", re.sub(r"The\s+approval\s+to\s+fetch\s+therefore", "Then", B["pdftext"])))
+    twin("T17 an extract-measured number stated as a DR4 property (review M3, S5)",
+         lambda B: B.__setitem__("tex", B["tex"].replace("In the project's extracts a RUWE is missing", "In DR4 a RUWE is missing", 1)))
+    twin("T18 the old extract-artefact cause restored (review M3)",
+         lambda B: B.__setitem__("pdftext", B["pdftext"].replace("any module other than AGIS", "a module", 2) + " because the integer column has no null marker"))
+    twin("T19 a DOI printed in the PDF missing from the related identifiers (review S7)",
+         lambda B: B["meta"]["metadata"].__setitem__("related_identifiers", [x for x in B["meta"]["metadata"]["related_identifiers"] if x["identifier"] != "10.5281/zenodo.24763220"]))
     out = ["WBN1 audit twins: each planted error must make the audit fail"]; nb = 0
     for nm, B in TW:
         res = audit(B); _, ok, last = report(res, "twin"); nb += (not ok)

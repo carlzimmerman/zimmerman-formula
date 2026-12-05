@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""WBN1 "Gaia DR4 wide binaries, day three": read every number the note quotes from the record's committed files.
+"""WBN1 "Gaia DR4 wide binaries, three days after release": read every number the note quotes from the record's committed files.
 
 This is the one script of the note that needs the project's repository. It reads each source file as a git blob at ONE
-pinned commit (PIN below: the public branch's head when the note was started), finds the line that holds each number,
+pinned commit (PIN below: the public branch's head at the review revision), finds the line that holds each number,
 checks that the exact source text is on that line, and writes
 
     data/facts.json      every fact: its exact source text, the numbers in it, path:line, the pinned commit, and the
                          printable forms the note may use (the build turns each used form into a TeX macro)
     data/c*.csv          the small tables the charts are drawn from (wbn1_charts.py reads only these)
-    prereg/*             the pre-registration's frozen files, copied byte for byte from the pinned commit
+    prereg/*             the six pre-registration files, copied byte for byte from the pinned commit
     data/prereg_manifest.json   their git blob hashes and the commit that last touched each, at the pin
 
 Commit hashes and commit times quoted by the note are read with git at the pinned commit's history (each such commit
@@ -21,7 +21,8 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
 """
 import csv, hashlib, json, os, re, subprocess, sys
 
-PIN = "9813359093ece68c7cbdbdd72751b6684942fdd6"   # git rev-parse origin/main when WBN1 was started (2026-12-05)
+PIN = "4faabfa34e192d54aff164e9be83996ec42bc0ac"   # git rev-parse origin/main at the review revision (2026-12-05); first pin 9813359093,
+# moved so that the DR4RW1 erratum (4faabfa34e) and the epoch-RV fetch code's first commit (3146531d75) are ancestors
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 DATA = os.path.join(HERE, "data")
@@ -44,6 +45,12 @@ PG3 = C5 + "DR4PG3_planted_density_template/RESULT.md"
 RVD = C5 + "DR4RVV1_epoch_rv_stability_veto_prereg/"
 RVC, RVDEP, RVR, RVF = RVD + "FROZEN_CRITERIA.md", RVD + "DEPARTURES.md", RVD + "RESULT.md", RVD + "rvv1_forecast.out"
 FETCH = "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-05e_DR4EA1_EPOCH_RV_FIRST.md"
+GO = C5 + "OWNER_DECISION_2026-12-05d_EPOCH_RV_ASTROMETRY_FETCH_GO.md"
+CORR = C5 + "OWNER_DECISION_2026-12-05d_EPOCH_FETCH_CORRECTION.md"
+WBA = "closure_2026_12_02/DR4WBA_wide_binary_chain_audit/AUDIT.md"
+ERR = C5 + "DR4RW1_ruwe_model_recalibrated_on_dr4/ERRATUM_2026-12-05.md"
+LIT4 = "closure_2026_12_04/DR4LIT4_post_release_scan_day_three/SCAN.md"
+RES1 = "closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_record_v2_0.json"
 GEX = C5 + "GEX1_the_question_is_gamma_explainer/"
 GEXT, GEXZ = GEX + "GEX1_the_question_is_gamma_2026.tex", GEX + "GEX1_zenodo_metadata.json"
 GEXR = GEX + "GEX1_record.json"
@@ -275,7 +282,7 @@ FACTS = [
     ("rv.res.q", RVR, "By mass ratio, 0.15 are caught", "By mass ratio, 0.15 are caught at q 0.1-0.4 and 0.35 at q 0.7-1."),
     ("rv.res.hidden", RVR, "Companions that stay hidden are those with periods beyond about 10^3.5 days", "Companions that stay hidden are those with periods beyond about 10^3.5 days"),
     ("rv.res.grvs", RVR, "every star fainter than G_RVS 14.", "every star fainter than G_RVS 14."),
-    ("rv.res.sep", RVR, "| central | 1.90 / 2.82 |", "| central | 1.90 / 2.82 |"),
+    ("rv.res.sep", RVR, "| central | 1.90 / 2.82 |", "| central | 1.90 / 2.82 | 1.69 / 2.05 | 1.97 / 2.86 | 3.99 / 4.44 | 0.32 / 0.49 |"),
     ("rv.res.110", RVR, "A boost of only 1.10 is separated from P-DR4 by S of about 1.0 / 1.3.", "A boost of only 1.10 is separated from P-DR4 by S of about 1.0 / 1.3."),
     ("rv.res.nopower", RVR, "In the central case the NO POWER line sits at 3,512 QUIET pairs", "the NO POWER line sits at 3,512 QUIET pairs (canonical) and"),
     ("rv.res.nopower2", RVR, "1,589 (alt).", "1,589 (alt)."),
@@ -307,6 +314,46 @@ FACTS = [
     ("rvf.TRa", RVF, "TRa   QUIET 3277 ACTIVE 125", "alt QUIET 1.1696 (sd 0.0717, sigma_fit 0.0574)"),
     ("rvf.Scan", RVF, "[canonical] vs PDR4: registered-size boost S = 1.90", "registered-size boost S = 1.90"),
     ("rvf.Salt", RVF, "[alt] vs PDR4: registered-size boost S = 2.82", "registered-size boost S = 2.82"),
+    # review revision: day count, order of events, the DR4 data model, scope words, caveats restored
+    ("rel.date", OM, "DR4 OUTCOME MAP", "DR4 2026-12-02"),
+    ("lit4.day3", LIT4, "# DR4LIT4: post-release literature scan, day three", "post-release literature scan, day three (Gaia DR4, released 2026-12-02)"),
+    ("lit4.time", LIT4, "- Scan time: 2026-12-04", "Scan time: 2026-12-04"),
+    ("vp.formb", VP, "| Wide binaries, 250 pc (gate G15) |", "form B and LCDM both predict 1.000"),
+    ("go.yes", GO, "wide-binary sample?\": \"Yes, GO\".", "\"Yes, GO\""),
+    ("go.posthoc", GO, "criterion is committed first, before any fetched value is read.", "criterion is committed first, before any fetched value is read."),
+    ("corr.freeze", CORR, "It is freezing the RV-stability veto's criteria", "It is freezing the RV-stability veto's criteria and its mock-sky forecast (lane DR4RVV1) before any fetched"),
+    ("dm.ruwe", WBA, "- ESA, DM-gs `ruwe`:", "\"set to null for sources that only have a two-parameter solution, as well as sources for which the astrometry is stemming"),
+    ("dm.ruwe2", WBA, "from gaia_source_environment, crowded_field_source, nss_two_body_orbit, nss_vim_fl", "from gaia_source_environment, crowded_field_source, nss_two_body_orbit, nss_vim_fl, nss_multiple_orbits, and for non-Jerk solutions stemming"),
+    ("dm.asa", WBA, "DM-asa keeps an AGIS `ruwe` for the same source_id", "DM-asa keeps an AGIS `ruwe` for the same source_id"),
+    ("dm.ipd", WBA, "\"is zero when the astrometry originates from any module other than AGIS\"", "\"is zero when the astrometry originates from any module other than AGIS\""),
+    ("err.prescribed", ERR, "It is prescribed by the release, not", "It is prescribed by the release, not"),
+    ("err.notnew", ERR, "extract; it is not a new property of DR4.", "it is not a new property of DR4."),
+    ("err.stands", ERR, "  table, the core) stands as a measurement on the project's two extracts", "stands as a measurement on the project's two extracts"),
+    ("rwi.inner", RWI, "volume**, not only pair candidates: parallax > 3.5 mas", "parallax > 3.5 mas, parallax_over_error > 5, parallax_error < 2 mas, |b| > 10 deg"),
+    ("rwi.shell", RWI, "1.75 mas and the same other conditions", "1.75 mas and the same other conditions"),
+    ("rwi.nbr", RWI, "- **Neighbours.** Missing rate by the separation of the nearest OTHER extract star", "Missing rate by the separation of the nearest OTHER extract star (6,218,933 evaluable stars, G < 17,"),
+    ("rwi.nbr2", RWI, "  |b| > 14.5):", "|b| > 14.5"),
+    ("rw.select", RW, "- **Wide-pair components carry a smaller high-RUWE tail than isolated field stars.**", "Part of this is the record's own"),
+    ("rw.select2", RW, "selection: cut C4, parallax consistency, removes companions", "selection: cut C4, parallax consistency, removes companions that disturb the parallax"),
+    ("rw.select3", RW, "not separate that part.", "not separate that part."),
+    ("tia.frozenrule", TIA, "13,141) turned out to be mostly missing RUWE values", "read literally it gives sf 2.01, which is T2"),
+    ("tia.coarse", TIA, "candidates and is a coarse factor-2 band", "a coarse factor-2 band"),
+    ("tia.notlike", TIA, "not like for like (D2 item 4).", "not like for like"),
+    ("tia.smoke", TIA, "D1: one timing smoke-test sky of P-C", "D1: one timing smoke-test sky of P-C (first-draw flow, veto share 0.308) was seen before the blind run"),
+    ("ts1.hc1", TS1, "DR4HC1 H1 (+0.054 +- 0.022 on the registered catalogue)", "DR4HC1 H1 (+0.054 +- 0.022 on the registered catalogue)"),
+    ("ts1.pma1", TS1, "This extends DR4PMA1", "This extends DR4PMA1 (top vs bottom S tercile, +3.02 sigma, on the registered catalogue)"),
+    ("ts3.Ecentral", TS3, "| central | E | 1.5751", "| central | E | 1.5751 +- 0.0096 |"),
+    ("ts3.Ehigh", TS3, "| high | E | 1.5812", "| high | E | 1.5812 +- 0.0097 |"),
+    ("ts3.Ethermal", TS3, "| thermal | E | 1.5663", "| thermal | E | 1.5663 +- 0.0096 |"),
+    ("ts3.KA1fail", TS3, "Under the central law KA1 fails for E:", "the Newton skies read 1.4095 +- 0.0013 against sqrt 2"),
+    ("ts3.KA1word", TS3, "reads NO WORD (check failed).", "reads NO WORD (check failed)."),
+    ("rv.dep.ceiling", RVDEP, "exist only for external_apparent_grvs <= 14;", "exist only for external_apparent_grvs <= 14; by that column 10,535 of 14,832 sample stars and 3,772 of 7,416 pairs are"),
+    ("rv.lib.seeds", RVD + "rvv1_lib.py", "RANGE_SEED = 20261205800", "RANGE_SEED = 20261205800"),
+    ("rv.lib.guard", RVD + "rvv1_lib.py", "CRITERIA_COMMIT = ", "CRITERIA_COMMIT = \"ac219a7d95\""),
+    ("cs1.zN", CS1, "| canonical | 1.0525 |", "| +2.00 | -1.66 |"),
+    ("cs1.zNa", CS1, "| alt | 1.0450 |", "| +1.63 / +1.77 | -2.11 / -2.29 |"),
+    ("doi.res", RES1, '"doi": "10.5281/zenodo.24763220"', "10.5281/zenodo.24763220"),
+    ("doi.res.concept", RES1, '"concept_doi":', "10.5281/zenodo.24760340"),
     # the related records (titles and DOIs) and the deposit conventions copied from GEX1
     ("doi.gex1", GEXR, '"doi":', "10.5281/zenodo.24863666"),
     ("doi.first1", VP, "**First-measurements note:**", "10.5281/zenodo.24808043"),
@@ -334,8 +381,17 @@ GITC = [
     ("git.result", "77cfaa3f9e", RVR, "pre-registration result"),
     ("git.D5", "12a9e52244", RVDEP, "departure D5"),
     ("git.header", "463675b24c", RVD + "rvv1_score.py", "scorer header comment per D5"),
-    ("git.fetch", "0d0187a313", FETCH, "owner decision to fetch the epoch RVs"),
+    ("git.fetch", "0d0187a313", FETCH, "owner decision on when to run the epoch-RV fetch (\"RV first\")"),
+    ("git.go", "ab41d47cde", GO, "owner GO for the epoch-RV and epoch-astrometry fetch"),
+    ("git.corr", "c65bbedea6", CORR, "correction to the GO: the veto is frozen before any fetched value is read"),
+    ("git.fetchcode", "3146531d75", "closure_2026_12_03/DR4EA1_epoch_screen/ea1rv_fetch.py", "first commit of the epoch-RV fetch code"),
+    ("git.erratum", "4faabfa34e", ERR, "DR4RW1 erratum"),
 ]
+# the order of events the note states: (earlier, later), checked with git merge-base --is-ancestor at the pin
+ORDER = [("git.go", "git.crit"), ("git.corr", "git.crit"), ("git.crit", "git.D1"), ("git.D4", "git.scorer"), ("git.scorer", "git.result"),
+         ("git.result", "git.fetch"), ("git.fetch", "git.D5"), ("git.fetch", "git.header"), ("git.header", "git.fetchcode")]
+# facts measured on the project's extracts (the note must say so wherever it prints one; audit A13)
+EXTRACT_SCOPE = ["rw.missing", "rw.bright", "rw.bright2", "rw.nss", "rw.nss41", "rw.nbr34", "rw.nbr76", "rw.ipd0"] + [f"rw.b.{i}" for i in range(9)]
 # the lane's own files cite the same commits by their hashes before they were replayed onto the public branch
 LOCAL_ALIASES = [("git.crit", "ac219a7d95", RVC), ("git.scorer", "06e56132ce", RVD + "rvv1_score.py")]
 
@@ -401,6 +457,13 @@ def main():
         if not same: sys.exit(f"SOURCES: FAILED ({key}: the lane's cited commit {local} does not hold the same {path})")
         gitf[key]["lane_cites"] = local
     pin_time = git("show", "-s", "--format=%cI", PIN).stdout.strip()
+    for a_, b_ in ORDER:
+        if git("merge-base", "--is-ancestor", gitf[a_]["commit"], gitf[b_]["commit"]).returncode != 0:
+            sys.exit(f"SOURCES: FAILED (order: {a_} is not before {b_} in the history)")
+    for k, g in gitf.items():
+        par = git("show", "-s", "--format=%cI", g["commit"] + "^").stdout.strip()
+        g["parent_time"] = par
+        g["replayed_date"] = par > g["time"]       # recorded date earlier than its parent's: a date carried over from a replayed original
     # ---------------------------------------------------------------- derived numbers (stated arithmetic)
     der = {}
     # ---------------------------------------------------------------- printable forms
@@ -435,7 +498,7 @@ def main():
     json.dump({"pin": PIN, "files": pman, "note": "copied byte for byte from the pinned commit; git hash-object of each copy equals git_blob"},
               open(os.path.join(DATA, "prereg_manifest.json"), "w"), indent=1, sort_keys=True)
     json.dump({"gex1_meta": gex_meta, "pin": PIN, "pin_short": PIN[:10], "pin_time": pin_time, "pins": pins,
-               "facts": out, "git": gitf, "derived": der, "show": show},
+               "facts": out, "git": gitf, "order": ORDER, "extract_scope": EXTRACT_SCOPE, "derived": der, "show": show},
               open(os.path.join(DATA, "facts.json"), "w"), indent=1, ensure_ascii=False, sort_keys=True)
 
     # ---------------------------------------------------------------- chart tables

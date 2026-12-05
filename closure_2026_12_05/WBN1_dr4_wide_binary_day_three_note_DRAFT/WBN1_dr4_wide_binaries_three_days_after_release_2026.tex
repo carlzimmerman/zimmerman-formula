@@ -1,5 +1,5 @@
-\documentclass[11pt]{article}
-\usepackage[margin=0.9in]{geometry}
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -7,14 +7,14 @@
 \usepackage{microtype,booktabs,array,graphicx,tabularx,enumitem}
 \usepackage[hidelinks]{hyperref}
 \input{WBN1_facts_macros.tex}
-\linespread{1.04}
+\linespread{1.05}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \hyphenpenalty=3000 \emergencystretch=2em
 \renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.8}
 \begin{document}
 \begin{center}
-{\Large\bfseries Gaia DR4 wide binaries, day three}\\[5pt]
-{\large An injection audit, companion fingerprints, the missing-RUWE population, and a pre-registered epoch-RV veto}\\[8pt]
+{\Large\bfseries Gaia DR4 wide binaries, three days after release}\\[5pt]
+{\large An injection audit, companion fingerprints, what a missing RUWE means, and a pre-registered epoch-RV veto}\\[8pt]
 Carl P.\ Zimmerman\\ \small Briar Creek Tech\\[4pt]
 {\small 5 December 2026}
 \end{center}
@@ -34,13 +34,16 @@ and nothing in this note changes it. The note reports five post hoc analyses and
 registered vetoes remove \Qchkegkfg{} to \Qcaooogan{}\,\% of pairs where DR4's removed \Qmkmmngld{}\,\%.
 (2) Split tests that carry a companion fingerprint read at about the size a companion model predicts in three of four tests with
 power; a boost cancels in such differences. (3) The escape-speed edge sits beyond the central companion model under every
-eccentricity law tried, while its near-minus-far difference, noticed after the data were seen, reads as companions predict; no
-single reading reproduces every statistic. (4) In DR4, a missing RUWE is common (\Qnpkhkjac{} to
-\Qkoepgkil{}\,\% of stars), goes with DR4's own astrometric non-single-star lists (\Qaacebcii{}\,\% of listed
-candidate components lack one, against \Qpogibbfo{}\,\%), and in the project's extract passes an ipd cut by
-construction. (5) Two per-pair companion models failed their own mock calibration, so no per-pair $\gamma$ exists. (6) An
-epoch radial-velocity stability veto was frozen, with its scorer, before any epoch radial velocity was read; its forecast
-separates the two readings by about \Qkphnhkgk{} / \Qpfdgoaie{} $\sigma$ at best. Two readings, a
+eccentricity law tried (under the central measured law the edge's known answer failed, so its word there is NO WORD), while its near-minus-far difference, noticed after the data were seen, reads as companions predict; no
+single reading reproduces every statistic. (4) In the project's DR4 extracts a RUWE is missing for \Qnpkhkjac{} to
+\Qkoepgkil{}\,\% of stars, as DR4's data model prescribes for astrometry from modules other than AGIS (non-single-star,
+crowded-field and environment solutions): \Qaacebcii{}\,\% of listed astrometric non-single-star candidate components lack
+one, against \Qpogibbfo{}\,\%, and such stars carry ipd\_frac\_multi\_peak $=0$ by DR4's definition, so an ipd cut cannot
+act on them. (5) Two per-pair companion models failed their own mock calibration, so no per-pair $\gamma$ exists. (6) An
+epoch radial-velocity stability veto was frozen, with its scorer, before any epoch radial velocity was fetched or read (the
+owner's approval to fetch preceded the criteria by five minutes); its forecast separates the registered-size boost from DR4-rate
+companions by $S = \Qbhipkjag{}$ / \Qlannjeci{} (about \Qnodekppl{} / \Qdhfjfeao{}
+at the archive's ceiling) and has no power against the high companion corner (\Qffcjjaac{} / \Qngckolna{}). Two readings, a
 gravity boost at low acceleration and unrecognised companions with measurement effects, are given at equal strength
 throughout.
 \end{abstract}
@@ -50,7 +53,9 @@ throughout.
 fixed in writing before the data, on \Qjjclbodl{} pairs within \Qeahhebmo{}\,pc. The pipeline reports $\hat\gamma$, the
 asymptotic velocity boost of a declared shape: $\hat\gamma = 1$ is Newton. The registered boost templates come from the
 project's own acceleration law, on two footings (canonical and alt: two calibrations of its acceleration scale, always
-reported side by side and never pooled), whose constants $\kappa = 1/2$ and \Qaijgjnik{} are FITTED.
+reported side by side and never pooled), whose constants $\kappa = 1/2$ and \Qaijgjnik{} are FITTED. The record's verdict page gives the project's currently
+adopted form (``form B'') and standard gravity both predicting \Qfbioogkd{} for these pairs, so a reading of 1 is what
+both give; the registered boost templates are those of the unscreened law.
 
 \textbf{The numbers.}
 \begin{center}\small
@@ -68,8 +73,8 @@ registered label & \textbf{UNDECIDED} & \textbf{UNDECIDED} \\
 \end{center}
 The registered rule needed a \Qapklkpbk{}-$\sigma$ gap before it would exclude anything; none was reached. A
 registered repeat on \Qcdogddjd{} different pairs at \Qjhmaookg{} to \Qmhaccbin{}\,pc read
-\Qmcidmmgk{} (canonical) and \Qemoakkio{} (alt), again UNDECIDED on both footings: about
-\Qihhafaha{}\,$\sigma$ above that shell's own Newton reference and \Qkfihnhak{} to \Qohdpomji{}\,$\sigma$ below
+\Qmcidmmgk{} (canonical) and \Qemoakkio{} (alt), again UNDECIDED on both footings: \Qefgjhfjh{} to
+\Qcdbjhbcd{}\,$\sigma$ above that shell's own Newton reference and \Qkfihnhak{} to \Qohdpomji{}\,$\sigma$ below
 what the \Qeahhebmo{}\,pc value would give there. Neither ``replicated'' nor ``not replicated'' was reached. The
 registered results are archived under doi:10.5281/zenodo.24763220.
 
@@ -83,7 +88,8 @@ whose test has not been run.
 \textbf{What was done.} Lane DR4TIA1 replaced every relative velocity of the \Qjjclbodl{} registered pairs by a Newtonian orbit, added
 Gaia-like noise from each star's own covariance, injected hidden companions from stated populations, ran the registered cuts
 and vetoes, and read each sky through a byte copy of the registered pipeline (checked to print the registered numbers on the
-registered input). The injected outputs were written before they were compared. The registration itself made this test
+registered input). The injected outputs were written before they were compared; one smoke-test sky of P-C (veto share \Qbclbdhfc{})
+was seen before the blind run. The registration itself made this test
 information only: it changes no systematic error, band or verdict.
 
 \textbf{Known answers.} \Qobffhnkc{} Newtonian skies without companions read \Qkakgcfmn{}\,$\pm$\,\Qikklafma{}
@@ -113,7 +119,12 @@ their skies reach it. The P-DR4 companion fraction was scaled to DR4's own RUWE 
 have a RUWE (\Qejdpmabl{} of \Qkphdbnic{}, sf \Qeflbjbhp{}). The two populations that reach
 the registered value (P-HI, T2) make the registered vetoes remove \Qchkegkfg{}\,\% and \Qcaooogan{}\,\% of the
 pairs reaching the veto stage, where DR4's vetoes removed \Qmkmmngld{}\,\% of the real candidates; the passing
-populations remove \Qgicamceh{} to \Qagipmkad{}\,\%. Their word is therefore NO WORD (veto counts fail).
+populations remove \Qgicamceh{} to \Qagipmkad{}\,\%. Their word is therefore NO WORD (veto counts fail). T2 is
+also the population the frozen rule would have called P-DR4: the frozen target was mostly missing-RUWE removals, and read literally
+it gives sf \Qbfdohipo{}, which is T2, which reaches the registered value; the lane's departure D2 re-targeted P-DR4
+on pairs whose two stars have a RUWE (sf \Qeflbjbhp{}). The veto check behind both NO WORDs is, in the lane's words,
+``a coarse factor-2 band'', and the model's ipd, triple and parallax-consistency rows are ``not like for like''
+with DR4's counts.
 
 \textbf{The patterns.} In the seven separation bins P-DR4 and P-LO match the data's profile ($\chi^2$
 \Qflepeepb{} and \Qgemkfffh{} against a limit of \Qehgplfga{}); P-C just misses
@@ -151,7 +162,9 @@ model cannot make, was not tried; the data's top-RUWE concentration is itself a 
 Newtonian mock pairs with Gaia noise, minus 1) between two groups, and forecast each on mock skies before reading the data. Four
 tests had power. \textbf{Read this first:} every statistic is a difference between groups. A boost of gravity acts on all
 pairs alike, so it cancels: on every split the planted boost read within about \Qopnpodid{}--\Qcgcbbocp{}
-of plain Newton. A companion-like split therefore says companions are present at about the modelled size; it does not say no
+of plain Newton. Two of the tests repeat, on the same velocities, statistics earlier lanes had read: T1 matches
+DR4HC1 H1 (\Qpaildcnn{}\,$\pm$\,\Qcfdchkbp{} on the registered catalogue) and T5 extends DR4PMA1 (\Qhnkcnmla{}\,$\sigma$
+on the registered catalogue). A companion-like split therefore says companions are present at about the modelled size; it does not say no
 boost lies underneath.
 
 \textbf{The numbers} (data; companion model C; boost alone):
@@ -202,7 +215,10 @@ samples' edges, $D_E$.
 \Qeeddihji{}\,\% beyond $\sqrt2$; the central companion model moves it to \Qjgjbdlmc{}, the slight boost
 (the pipeline's shape at a smaller size) to \Qldaklkcf{}, and the registered unscreened template to
 \Qdpgfdnjc{} (canonical) and \Qaenjdmbi{} (alt). DR4TS2's frozen word for $E$ is NO WORD, because one check
-failed. Under the measured laws the edge reads \Qkjnkabed{} to \Qmflbldbo{}: \Qpgaobnlj{} to
+failed. Under the measured laws the edge reads \Qcgnonieb{} to \Qmffipflo{} (thermal
+\Qhfjefkcp{}); under the central measured law the Newtonian known answer failed (Newton skies read
+\Qmhhappmp{}\,$\pm$\,\Qjlelfgne{} against $\sqrt2$), so every word for $E$ under that law is NO WORD. Under every law the
+edge lies \Qpgaobnlj{} to
 \Qjjhijfii{}\,$\sigma$ beyond the central companion model (\Qjolkehmc{}--\Qefnigjil{}),
 \Qhimfbhlb{} to \Qaeghhned{}\,$\sigma$ beyond the slight boost, and \Qdkfhhpal{}\,$\sigma$ (thermal) to
 \Qgacncbid{}--\Qlaiolggm{}\,$\sigma$ (measured laws) from the alt unscreened template. The edge's shape $K$, which
@@ -227,23 +243,35 @@ model under every law, and the alt unscreened template comes within \Qdkfhhpal{}
 which no boost reading gives, and the slight boost misses $E$ by \Qhimfbhlb{}--\Qaeghhned{}\,$\sigma$. The data
 would need a companion population between C and the high corner, which the record does not hold.
 
-\section*{5\quad What a missing RUWE means in DR4 [POST HOC (information only)]}
-\textbf{What was done.} Lane DR4RW1 recalibrated a single-star RUWE model on DR4 itself: the core from isolated field stars,
-a blend response from chance alignments by angular separation, and the missing-RUWE rate. It is velocity-free by construction
-(an audit checks that no pair motion is formed or read), so it is blind to the velocity excess; it is post hoc only in that
-earlier failures motivated it.
+\section*{5\quad What a missing RUWE means [POST HOC (information only)]}
+\textbf{What was done.} Lane DR4RW1 recalibrated a single-star RUWE model on DR4 data: the core from isolated field stars, a
+blend response from chance alignments by angular separation, and the missing-RUWE rate. It is velocity-free by construction (an
+audit checks that no pair motion is formed or read), so it is blind to the velocity excess; it is post hoc only in that earlier
+failures motivated it. It worked on the project's two volume extracts of DR4: an inner extract (parallax above
+\Qikobbcga{}\,mas, parallax\_over\_error above \Qbdbdcgii{}, parallax error below \Qglfdmcha{}\,mas,
+$|b|$ above \Qhdjakpkm{}\,deg) and a wider shell (parallax above \Qjjkbdgak{}\,mas, the same other conditions).
+This section is not a finding about DR4: it is a measurement on those extracts, plus a pointer to DR4's data model, which several
+pipelines, the project's included, will meet.
 
-\textbf{The numbers.} A RUWE is missing for \Qfkjpmbda{}\,\% of stars in the wider shell
-extract and \Qlakmlndf{}\,\% inside \Qeahhebmo{}\,pc, more often for bright stars
-(\Qkjcdjkpe{}\,\% at $G<$\Qemhhmdmk{} against \Qpoeddnji{}\,\% at $G$ \Qebpjeoic{}--\Qlfgionhd{}).
-Among candidate pair components inside \Qeahhebmo{}\,pc, \Qaacebcii{}\,\% of those on DR4's astrometric
-non-single-star lists lack a RUWE, against \Qpogibbfo{}\,\% of matched unlisted stars; at least \Qjdghpofl{}\,\% of
-missing-RUWE components are listed. The missing rate is \Qmjpkcecc{}\,\% for stars with a neighbour within
-2\,arcsec and \Qieibmbhc{}\,\% for stars with none within \Qeekmgnln{}\,arcsec. In the project's extract,
-ipd\_frac\_multi\_peak reads 0 for \Qmeddlian{}\,\% of missing-RUWE stars (against \Qiiggaeaa{}\,\% above 0 for
-the others), because the integer column has no null marker there: a missing-RUWE star passes an ipd cut by construction.
-Of DR4's \Qjmmpoeim{} RUWE-stage removals among the \Qepokfkhk{} registered candidates,
-\Qdkiigdkb{} were missing values. The blend response:
+\textbf{What the data model says.} As the record quoted it on release day (lane DR4WBA), the main source table's ruwe is
+``set to null for sources that only have a two-parameter solution, as well as sources for which the astrometry is stemming from gaia\_source\_environment, crowded\_field\_source, nss\_two\_body\_orbit, nss\_vim\_fl, nss\_multiple\_orbits, and for non-Jerk solutions stemming [\dots]'', while
+all\_source\_astrometry keeps an AGIS ruwe for the same source; and ipd\_frac\_multi\_peak ``is zero when the astrometry originates from any module other than AGIS''.
+A missing RUWE therefore marks astrometry that did not come from the single-star solution. An erratum beside the lane
+(\Qhgjgekmh{}) corrects the lane's first reading of the cause.
+
+\textbf{The numbers.} In the project's extracts a RUWE is missing for \Qfkjpmbda{}\,\% of the shell's stars and
+\Qlakmlndf{}\,\% of the inner extract's, more often for bright stars (\Qkjcdjkpe{}\,\% at
+$G<$\Qemhhmdmk{} against \Qpoeddnji{}\,\% at $G$ \Qebpjeoic{}--\Qlfgionhd{}). The lane
+measured the association the data model prescribes on its candidate pair components in the inner extract: \Qaacebcii{}\,\% of
+those on DR4's astrometric non-single-star lists lack a RUWE, against \Qpogibbfo{}\,\% of matched unlisted stars, and at least
+\Qjdghpofl{}\,\% of missing-RUWE components are listed. In the extracts the missing rate is \Qmjpkcecc{}\,\% for
+stars whose nearest other extract star lies within 2\,arcsec and \Qieibmbhc{}\,\% for stars with no other extract star
+within \Qeekmgnln{}\,arcsec (on \Qjlpdikii{} extract stars with $G<$\Qhfejgnna{} and $|b|>$\Qllcabmog{};
+neighbours outside the extract are not counted). In the extracts ipd\_frac\_multi\_peak reads 0 for \Qmeddlian{}\,\% of
+missing-RUWE stars (against \Qiiggaeaa{}\,\% above 0 for the others), as DR4's data model sets it for astrometry from any
+module other than AGIS (the extract's integer column also has no null marker). Of DR4's \Qjmmpoeim{} RUWE-stage removals
+among the \Qepokfkhk{} registered candidates, \Qdkiigdkb{} were missing values. The blend response in the
+inner extract:
 
 \begin{center}\small
 \begin{tabular}{lrcccc}
@@ -261,8 +289,8 @@ angle (arcsec) & stars & purity & RUWE missing & ipd $>0$ & RUWE $\geq$ \Qbcjnpj
 \Qhndejihl{}--\Qfonjgcjk{} & \Qadonbgbd{} & \Qcladmbpg{} & \Qhnakjggp{} & \Qikbkedkp{} & \Qhnakjggp{} \\
 \bottomrule
 \end{tabular}\\[2pt]
-{\footnotesize Excess shares over each star's own isolated cell, chance alignments, fit half of the lane's split. Below
-1\,arcsec the set is \Qfapbakjg{}\,\% something other than chance alignments (purity \Qgagjkdfn{}): that row is
+{\footnotesize Excess shares over each star's own isolated cell, chance alignments in the extract, fit half of the lane's
+split. Below 1\,arcsec the extract's set is \Qfapbakjg{}\,\% something other than chance alignments (purity \Qgagjkdfn{}): that row is
 not a blend calibration.\par}
 \end{center}
 
@@ -283,22 +311,23 @@ and a re-estimate on the validation half agrees in only \Qfhmldmhh{}\,\% of \Qnc
 and its failed known answer, to the estimator's own scatter (\Qpejicong{}), larger than the frozen known-answer tolerance
 of \Qbfgdgjek{}. Close pairs'
 components sit higher than the model, and for candidate pairs the missing share below 1\,arcsec is over-predicted
-(\Qggdohogn{} against \Qdckodabi{}) while the ipd shares at \Qabpnnecn{}--\Qpjhdockk{}\,arcsec
+(observed \Qggdohogn{} against modelled \Qdckodabi{}) while the ipd shares at \Qabpnnecn{}--\Qpjhdockk{}\,arcsec
 are under-predicted \Qaoefdgia{}--\Qpjhdockk{}x. What this means: the measured numbers above (missing rates,
-the non-single-star association, the blend table) are measurements on DR4; the model built from them does not yet reproduce
+the non-single-star association, the blend table) are measurements on the project's extracts; the model built from them does not yet reproduce
 DR4's own distributions, and should not be used as a drop-in calibration without its stated failures.
 
-\textbf{Practical advice for anyone applying RUWE and ipd cuts to DR4 pairs.} Treat a missing RUWE as information, not as a
-pass or a random dropout: count it separately, and note that in this sample a missing RUWE is far more common among DR4's listed astrometric binaries
-than among other stars. Check how a missing ipd\_frac\_multi\_peak is stored in your extract before cutting on it, since a null read as
-0 passes any ipd cut. Record the angular separation of every pair: below about 4\,arcsec the partner's own light raises ipd,
+\textbf{Practical advice for anyone applying RUWE and ipd cuts to DR4 pairs.} A missing RUWE in the main source table marks
+non-AGIS astrometry (a multiplicity or crowding solution, or a two-parameter one); it is not a random dropout, and it should be
+counted apart, not treated as a pass or a fail without thought. The AGIS RUWE of such a star is kept in all\_source\_astrometry. A
+cut on ipd\_frac\_multi\_peak cannot act on such a star, because the column is zero for it by rule. Record the angular separation of every pair: below about 4\,arcsec the partner's own light raises ipd,
 RUWE and the missing rate, and a RUWE or ipd veto there removes blends as well as companions. Report veto counts by stage, with
 missing values counted apart, so that forward models can be checked against them.
 
 \textbf{Two readings.} \emph{Companions:} the central and low companion populations, added on this core plus blend, reproduce
 the high-RUWE tail at $\geq$ 4\,arcsec, and missing RUWE is partly a companion veto that earlier models lacked. \emph{A boost:} the
 same tail is matched by the field-like model with no added population, and wide-pair components show a smaller RUWE $\geq$ \Qbcjnpjal{}
-share than isolated field stars. Neither statement is a velocity result.
+share than isolated field stars (the lane notes that part of this is the record's own selection: cut C4, parallax consistency,
+removes companions that disturb the parallax, and it did not separate that part). Neither statement is a velocity result.
 
 \section*{6\quad Two per-pair companion models that did not calibrate [POST HOC (information only)]}
 \textbf{DR4FM1} tried to repair the forward model only where every gravity model predicts Newton (\Qoeokgadk{}--\Qpocoafof{}\,kAU),
@@ -323,7 +352,7 @@ the RUWE distribution (now partly measured, section 5), distance-dependent noise
 readings:} nothing here bears on the wide pairs for either reading; a misfit in the Newtonian window is a model or measurement
 problem under both.
 
-\section*{7\quad A pre-registered test: the epoch radial-velocity veto [PRE-REGISTERED (no data read)]}
+\section*{7\quad A pre-registered test: the epoch radial-velocity veto [PRE-REGISTERED (no epoch-RV value read)]}
 \textbf{What is frozen.} Lane DR4RVV1 fixed, before any epoch radial velocity (RV) was read, a per-star stability rule on
 Gaia DR4's per-transit RVs: a star is evaluable with at least \Qjfaopodi{} valid transits over at least
 \Qnncmfean{}\,yr, and fails on a constancy test ($p<\Qmncflgck{}$, with a label-blind error
@@ -348,7 +377,8 @@ compare QUIET with the untested set. D2 (\Qomilgbgc{}, \Qaffoiiej{}): one spurio
 control after mock numbers were seen and before any epoch-RV value existed}: it now passes if both quantities lie within
 2\,sd of at least one frozen prediction for the same pairs, with the registered window printed beside it. D5
 (\Qkoknhmdo{}, \Qdjlmejkd{}): the product's verified validity coding mapped onto the converter's columns, with no
-threshold changed. All times are commit times on 2026-12-05 (UTC$-$5).
+threshold changed. All times are the commits' recorded dates on 2026-12-05 (UTC$-$5); replayed commits keep their originals'
+dates.
 
 \textbf{The forecast} (mock skies through the registered pipeline's copy, \Qlihofhhi{} skies per hypothesis and
 scanning case). The veto catches most short-period companions and few long-period ones: the share of evaluable companion-holding
@@ -359,10 +389,12 @@ stars caught, central case, is \Qpdejkhpp{} for $\log_{10}$ of the period in day
 $G_{\rm RVS}$ \Qdmnligbj{} stay hidden, and those are the companions that move $\hat\gamma$. So on about
 \Qgpcgnbbp{} quiet pairs DR4-rate companions are forecast to read \Qblbdaomg{} /
 \Qmbcppndo{}, not 1, against \Qonmanblh{} / \Qdlkmhgih{} for the registered-size boost; the
-separation is $S = \Qbhipkjag{}$ / \Qlannjeci{} (canonical / alt). The canonical footing sits at the
+separation from DR4-rate companions is $S = \Qbhipkjag{}$ / \Qlannjeci{} (canonical / alt), from the
+central population \Qicbnofib{} / \Qbbiehijh{}, and from the high companion corner, which reaches the
+registered value, only \Qffcjjaac{} / \Qngckolna{}: no power there (chart 4 shows the two overlapping). The canonical footing sits at the
 NO POWER edge (\Qgnfdhgia{} quiet pairs needed; \Qjahfkiph{} for alt). 5\,$\sigma$ would need
 about \Qjhmolemh{} / \Qcolfhjga{} quiet pairs; the sample has \Qjjclbodl{} pairs, of which at most
-\Qlledkmdl{} have RVs at all, so 5\,$\sigma$ is out of reach. The quiet pairs are also brighter and heavier than
+\Qdmdmljgh{} have both stars at $G_{\rm RVS}\leq$\Qkndmdlin{}, where DR4 computes epoch RVs, so 5\,$\sigma$ is out of reach. The quiet pairs are also brighter and heavier than
 the sample (median total mass \Qmocnbele{} against \Qejafncnc{} M$_\odot$), while the excess sits in
 the light half.
 
@@ -376,14 +408,24 @@ the project, with a per-transit error scaled by \Qmcbloinm{} / \Qebppapgf{} / \Q
 The eligibility proxy (at most \Qpnenldjo{} pairs) differs from the archive's ceiling. The companion population
 is the provisional P-DR4 of section 2.
 
-\textbf{When it was fixed.} The frozen criteria were committed alone in \Qmopnfaag{} at \Qgkjghlga{}, and the
-scorer in \Qhfphimoi{} at \Qlkjlkcik{} (a comment-only header per D5 followed in \Qddbonpbi{} at
-\Qeaccdhfa{}); the lane's own files cite these two commits as \Qmpfaiilb{} and
-\Qnfahhimn{}, the same file contents before the commits were replayed onto the public branch. Both are in the
-public history at the pinned commit \Qkebegnci{}. Each departure, and the lane's result file, states that no epoch-RV
-value existed when it was written. The owner's decision to fetch the epoch RVs came after, in \Qjgjaagmm{} at
-\Qjegicjge{}, and orders that the raw RV files land unread until the lane's own order (converter, calibration, counts,
-then one scoring run) allows. The archive carries the frozen files verbatim with their git blob hashes.
+\textbf{When it was fixed, and in what order.} The owner approved the epoch-RV fetch first: a GO in \Qkgbpkhap{} at
+\Qgbelgfgg{}, with results post hoc unless a frozen ``criterion is committed first, before any fetched value is read.''; a correction in \Qniemnpke{} at
+\Qmboijmnf{} recorded that the coordinating session was freezing the veto's criteria and forecast before any fetched epoch
+RV was read. \textbf{The approval to fetch therefore preceded the criteria by five minutes.} The frozen criteria followed,
+committed alone in \Qmopnfaag{} at \Qgkjghlga{}; then departures D1 to D4, the forecast, the scorer
+(\Qhfphimoi{} at \Qlkjlkcik{}) and the lane's result (\Qegjbinkl{}). The owner's decision on when to
+run the fetch (``RV first'', \Qjgjaagmm{} at \Qjegicjge{}) came after the scorer and orders that the raw RV files
+land unread until the lane's own order (converter, calibration, counts, then one scoring run) allows; D5 and the scorer's
+comment-only header (\Qddbonpbi{}) were placed after it on the public branch. The first code to fetch epoch RVs was
+committed in \Qkalnclic{} at \Qogpmepeb{}. What the pre-registration rests on is that no epoch radial
+velocity had been fetched or read when the criteria, the departures and the scorer were committed: each departure and the result
+file say so, and the fetch code came later. Printed times are the commits' recorded dates; replayed commits keep the dates of
+their originals, so D1's and D5's printed times are earlier than their places in the history. The lane's own files cite the
+criteria and the scorer as \Qmpfaiilb{} and \Qnfahhimn{}, local commits with the same file
+contents before they were replayed onto the public branch; the scorer's guard names \Qmpfaiilb{}, so an outside
+reader running the scorer must point the guard at the public hash \Qmopnfaag{}, and the blob hashes in the archive's
+manifest show the files are the same. All the public commits named here are in the history of the pinned commit
+\Qpoaaahck{}.
 
 \textbf{Two readings, for when the data arrive.} If quiet pairs read near the registered value with the fit's scale factor
 like the boost prediction, the excess is not made by the companions this veto can see; but the veto is blind to the
@@ -394,27 +436,33 @@ heavy, bright quiet subsample is not where the full sample's excess sits.
 \section*{8\quad What would decide it, and what this note is not [REGISTERED label unchanged: UNDECIDED]}
 This note makes no new registered measurement. Every post hoc number in it is information only, and the registered Gaia DR4
 wide-binary label stays \textbf{UNDECIDED on both footings}. Sections 2 to 6 say what stated companion models do to the
-registered pipeline, where the data carry companion-like fingerprints and where they do not, what DR4's RUWE column means for
-pair vetoes, and which per-pair models failed. Read as a boost, the injection audit leaves a \Qjbbllejl{} to
+registered pipeline, where the data carry companion-like fingerprints and where they do not, what a missing RUWE means for
+pair vetoes, and which per-pair models failed.
+
+\textbf{Two readings.} Read as a boost, the injection audit leaves a \Qjbbllejl{} to
 \Qcpejndnc{}\,$\sigma$ gap that DR4-rate companions do not fill and an edge that companions as modelled do not reach;
 read as companions and measurement effects, three fingerprint tests and the near-minus-far edge look as companions predict,
 and the population that would close the gap may simply hide from every veto. Neither reading reproduces every statistic.
 
-What would decide it: (i) the pre-registered epoch-RV veto of section 7, run once, which at best separates the two readings by
-about 2--3\,$\sigma$; (ii) Gaia's epoch astrometry and the non-single-star orbital columns, which would give the companion
+What would decide it: (i) the pre-registered epoch-RV veto of section 7, run once, which separates the registered-size boost from DR4-rate
+companions by about 2--3\,$\sigma$ and has no power against the high companion corner; (ii) Gaia's epoch astrometry and the non-single-star orbital columns, which would give the companion
 population's period and mass-ratio shapes from DR4 itself instead of from a provisional model; (iii) a companion model and a
 boost template that both pass their own mock calibration and then fit the real pairs; and (iv) a later Gaia release.
 
 \section*{Data, code and sources}
 {\small\raggedright
 The archive holds the scripts that made this note (\texttt{wbn1\_sources.py} needs a copy of the project's repository and reads
-every quoted number at the pinned commit \Qkebegnci{}; \texttt{wbn1\_charts.py} redraws the charts from
+every quoted number at the pinned commit \Qpoaaahck{}; \texttt{wbn1\_charts.py} redraws the charts from
 \texttt{data/*.csv} alone; \texttt{wbn1\_build.py} and \texttt{wbn1\_audit.py} need the repository and a TeX set-up), the data
-tables with the file and line of every number (\texttt{data/facts.json}), and the pre-registration's six frozen files,
-byte for byte, with their git blob and commit hashes. Lanes: DR4TIA1, DR4TS1, DR4TS2, DR4TS3, DR4RW1, DR4FM1, DR4PG3, DR4RVV1
+tables with the file and line of every number (\texttt{data/facts.json}), and the six pre-registration files
+(criteria, departures, result, scorer, library, forecast output), byte for byte, with their git blob and commit hashes; the
+statistic's lookup tables are not archived and are regenerated from the fixed seeds in the library (for example
+\Qacbbipee{}). Lanes: DR4TIA1, DR4TS1, DR4TS2, DR4TS3, DR4RW1, DR4FM1, DR4PG3, DR4RVV1
 (\texttt{closure\_2026\_12\_05/}); registered reading: the release-day outcome map and lane DR4CS1. Related records:
 ``The Question Is $\gamma$: what Gaia DR4 wide binaries can and cannot yet say'' (doi:10.5281/zenodo.24863666); ``Gaia DR4: first measurements, registered and post hoc'' (doi:10.5281/zenodo.24808043);
-``What Carries the Gaia DR4 Wide-Binary Excess? \dots'' (doi:10.5281/zenodo.24798824); ``Gaia DR4 Wide Binaries: at Matched Acceleration \dots'' (doi:10.5281/zenodo.24848142).\par}
+``What Carries the Gaia DR4 Wide-Binary Excess? \dots'' (doi:10.5281/zenodo.24798824); ``Gaia DR4 Wide Binaries: at Matched Acceleration \dots'' (doi:10.5281/zenodo.24848142); the
+registered results (doi:10.5281/zenodo.24763220). DR4's data model: as quoted by lane DR4WBA (\texttt{closure\_2026\_12\_02/}); the
+DR4RW1 erratum.\par}
 
 {\footnotesize\sloppy
 \section*{Acknowledgements}

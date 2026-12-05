@@ -114,7 +114,7 @@ def chart3():
     ax.set_ylim(-0.08, 1.02)
     ax.set_xlabel("angle to the nearest neighbour, arcsec (bin centre; log scale)")
     ax.set_ylabel("excess share over isolated stars")
-    ax.set_title("What a close neighbour does to RUWE and ipd in DR4 (DR4RW1)")
+    ax.set_title("What a close neighbour does to RUWE and ipd in the DR4 extract (DR4RW1)")
     ax.legend(loc="upper right")
     save(fig, "chart3_blend")
 

@@ -1,24 +1,34 @@
-# WBN1: "Gaia DR4 wide binaries, day three" (kit README; not in the deposited archive)
+# WBN1: "Gaia DR4 wide binaries, three days after release" (kit README; not in the deposited archive)
 
 **DRAFT, NOT PUBLISHED.** Nothing in this kit has been uploaded, and Zenodo has never been contacted. The kit publishes
 only on the owner's recorded decision (below). This file is the kit's own README and is not archived; the archive carries
 `README_FOR_READERS.md`, which says nothing about deposit status.
 
-**What it is.** A short results note for working astronomers (`WBN1_dr4_wide_binaries_day_three_2026.pdf`, 10 pages, 4
+**Names.** After the independent review (M1) the note was retitled from "day three" to "three days after release" (the
+record counts the release day, 2026-12-02, as day one). The PDF and TeX were renamed to
+`WBN1_dr4_wide_binaries_three_days_after_release_2026.*`; the kit FOLDER keeps its name
+(`WBN1_dr4_wide_binary_day_three_note_DRAFT`).
+
+**What it is.** A short results note for working astronomers (`WBN1_dr4_wide_binaries_three_days_after_release_2026.pdf`, 10 pages, 4
 charts) on what the 2026-12-05 lanes found that is useful to anyone working on Gaia DR4 wide binaries: the blind
 injection audit through the registered pipeline (DR4TIA1), the companion-fingerprint splits (DR4TS1), the escape-speed
-edge (DR4TS2, DR4TS3), what a missing RUWE means in DR4 (DR4RW1), two per-pair companion models that did not calibrate
+edge (DR4TS2, DR4TS3), what a missing RUWE means (DR4RW1, read with its erratum and DR4's data model as DR4WBA quotes it), two per-pair companion models that did not calibrate
 (DR4FM1, DR4PG3), and the pre-registered epoch-RV stability veto (DR4RVV1), whose six frozen files the archive carries
-verbatim with their git blob hashes. No breakthrough and no new registered measurement: **the registered Gaia DR4
+verbatim with their git blob hashes. No new registered measurement: **the registered Gaia DR4
 wide-binary label stays UNDECIDED on both footings**, said in the abstract and the conclusion. Every section header carries
-its status (REGISTERED, POST HOC (information only), PRE-REGISTERED (no data read)); both readings (a gravity boost at low
+its status (REGISTERED, POST HOC (information only), PRE-REGISTERED (no epoch-RV value read)); both readings (a gravity boost at low
 acceleration; unrecognised companions and measurement effects) are given at equal strength in every section.
 
-**Pinned commit.** Every number is read by `wbn1_sources.py` from committed files at `9813359093ece68c7cbdbdd72751b6684942fdd6`
-(`git rev-parse origin/main` when the kit was started, 2026-12-05 15:43:34 -05:00), with `path:line` in `data/facts.json`.
+**Pinned commit.** Every number is read by `wbn1_sources.py` from committed files at `4faabfa34e192d54aff164e9be83996ec42bc0ac`
+(`git rev-parse origin/main` at the review revision; the pin's commit date is 2026-12-05 16:29:44 -05:00), with `path:line`
+in `data/facts.json`. The first build used `9813359093`; the pin moved so that the DR4RW1 erratum (4faabfa34e) and the
+first commit of the epoch-RV fetch code (3146531d75), both cited in the revised note, are ancestors of it.
 The TeX takes each number from a macro that `wbn1_build.py` generates from `facts.json` (`WBN1_facts_macros.tex`, with
 the fact key and source beside each); no number is typed into the text. Commit hashes and times quoted for DR4RVV1 are
 read with git and checked to be ancestors of the pin.
+
+**History.** First built at de4456d58a / 43e102c3a6. The independent review (`REVIEW_INDEPENDENT.md`, 14d42feb21; 3 MUST
+FIX, 10 SHOULD FIX, 9 NOTE) is answered item by item in `REVIEW_RESPONSE.md`.
 
 ## Files and how to run (from this folder)
 
@@ -31,7 +41,7 @@ at 160 GB or more.
 | `nice -n 17 python3 -B wbn1_sources.py` | needs the repository: writes `data/facts.json`, `data/c*.csv`, `prereg/*` (verbatim) and `data/prereg_manifest.json` |
 | `nice -n 17 python3 -B wbn1_charts.py` | `charts/chart1..chart4` (PDF without creation date, PNG) from `data/*.csv` only |
 | `nice -n 17 python3 -B wbn1_build.py` | the macros, the TeX and the PDF (tectonic `--only-cached` under a sandbox that denies network, SOURCE_DATE_EPOCH 2026-12-05 00:00 UTC), `WBN1_zenodo_metadata.json`, `WBN1_archive_2026.zip`, `WBN1_archive_manifest.json`; `WBN1_build.out` ends `BUILD: FINAL`. A second run gives the same PDF and archive bytes. |
-| `nice -n 17 python3 -B wbn1_audit.py` / `--twin` | `wbn1_audit.out` (10 checks, and the Zenodo description printed in full) / `wbn1_audit_twins.out` (12 planted errors, each must bite) |
+| `nice -n 17 python3 -B wbn1_audit.py` / `--twin` | `wbn1_audit.out` (14 checks, and the Zenodo description printed in full) / `wbn1_audit_twins.out` (19 planted errors, each must bite) |
 | `nice -n 17 python3 -I -B closure_2026_12_05/WBN1_dr4_wide_binary_day_three_note_DRAFT/WBN1_publish_refusal_test.py` (from the repository root) | `WBN1_publish_refusal_test.out` |
 
 Charts: chart1 = injection audit (section 2), chart2 = fingerprints (section 3), chart3 = blend response (section 5),
@@ -39,18 +49,19 @@ chart4 = the veto's forecast (section 7).
 
 The archive holds `README_FOR_READERS.md`, the four `wbn1_*.py` scripts, `WBN1_facts_macros.tex`, `data/`, `charts/` and
 `prereg/` (DR4RVV1's `FROZEN_CRITERIA.md`, `DEPARTURES.md`, `RESULT.md`, `rvv1_score.py`, `rvv1_lib.py`,
-`rvv1_forecast.out`, byte for byte from the pin). The deposit tooling (`WBN1_publish.py`, `WBN1_publish_refusal_test.py`)
+`rvv1_forecast.out`, byte for byte from the pin: the six pre-registration files). The deposit tooling (`WBN1_publish.py`, `WBN1_publish_refusal_test.py`)
 and this README stay out of it.
 
 ## The deposit part (DRAFT, NOT PUBLISHED)
 
-`WBN1_zenodo_metadata.json`: title "Gaia DR4 wide binaries, day three: an injection audit, companion fingerprints, the
-missing-RUWE population, and a pre-registered epoch-RV veto", creators, upload type, publication type and licence
+`WBN1_zenodo_metadata.json`: title "Gaia DR4 wide binaries, three days after release: an injection audit, companion
+fingerprints, what a missing RUWE means, and a pre-registered epoch-RV veto", creators, upload type, publication type and licence
 cc-by-4.0 as GEX1 sets them (read from GEX1's committed metadata at the pin), version 1.0, a NEW standalone record, related
 identifiers with GEX1's relation type: GEX1 (10.5281/zenodo.24863666), DR4FIRST1 (10.5281/zenodo.24808043), DR4XA1
-(10.5281/zenodo.24798824), WBD1 (10.5281/zenodo.24848142). Two files to deposit: the PDF and the archive.
+(10.5281/zenodo.24798824), WBD1 (10.5281/zenodo.24848142), and the registered results DR4RES1 v2.0 (10.5281/zenodo.24763220,
+printed in the note; review S7). Two files to deposit: the PDF and the archive.
 `WBN1_publish.py` is GEX1's publish script with its gates unchanged in logic (names, decision line, deposit files and
-related DOIs changed); it finds the token only where GEX1's does, by the same code, and only inside its publish step.
+related DOIs changed, the registered results DOI added to its checked list); it finds the token only where GEX1's does, by the same code, and only inside its publish step.
 
 ## What the owner would write to publish
 
