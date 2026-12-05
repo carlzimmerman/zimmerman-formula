@@ -69,3 +69,14 @@ script runs per passing cell and skips cells already run; its output files are n
 later invocation does not overwrite an earlier one).
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## C5 (compute note): companion-population sky jobs
+
+The fresh BL skies are complete. The companion-population V-sample sky jobs (HI, TC; DR4TR1's companion draw over every V
+pair) peaked at 1.53-2.04 GB resident per worker for about 3 minutes (memory free 94 %, swap flat), over C3's 1.5 GB; the
+no-companion skies stayed at about 1.3 GB; reported to the coordinating session. On its word, the TP6 companion-population
+sky jobs (TC_TP6c, TC_TP6a, 60 each, frozen counts kept) run at up to 2.2 GB each with at most 2 processes and nothing
+else from this lane beside them, started at >= 40 % memory free with swap flat across two reads. Fit workers stay at
+1.5 GB or under, 4 processes.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
