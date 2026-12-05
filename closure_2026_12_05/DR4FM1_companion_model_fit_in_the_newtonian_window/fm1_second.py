@@ -56,7 +56,7 @@ def ledoit_wolf(R):
 
 class Second:
     def __init__(self, ridge=1e-8):
-        des = read("DES")
+        des = [x for x in read("DES") if np.all(np.isfinite(x[2]))]   # departure D3
         U = np.array([unit(t) for _, t, _ in des]); Y = np.array([s for _, _, s in des])
         P = leg(U)
         A = P.T @ P + ridge * np.eye(P.shape[1])
@@ -71,6 +71,7 @@ class Second:
             tp = read("TPL_" + T)
             if not tp:
                 continue
+            tp = [x for x in tp if x[0] in kidx and np.all(np.isfinite(x[2]))]
             X = np.array([np.r_[1.0, U[kidx[k]]] for k, _, _ in tp])
             Dl = np.array([s[2 * NC:] - Y[kidx[k]][2 * NC:] for k, _, s in tp])
             self.resp[T] = np.linalg.lstsq(X, Dl, rcond=None)[0]

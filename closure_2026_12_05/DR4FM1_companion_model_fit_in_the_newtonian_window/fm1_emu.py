@@ -43,6 +43,8 @@ def hartlap(N, nfeat, p):
 class Emu:
     def __init__(self):
         S, M = load_stats("DES")
+        good = np.all(np.isfinite(S), 1)          # departure D3
+        S = S[good]; M = [m for m, g_ in zip(M, good) if g_]
         th = np.array([F.theta_of(m["nu"]) for m in M])
         self.u = F.to_unit(th)
         self.N = len(S)
@@ -59,6 +61,8 @@ class Emu:
             ST, MT = load_stats("TPL_" + T)
             if len(ST) == 0:
                 continue
+            keep = [i for i, m in enumerate(MT) if m["k"] in idx and np.all(np.isfinite(ST[i]))]
+            ST = ST[keep]; MT = [MT[i] for i in keep]
             ks = [m["k"] for m in MT]
             Dl = ST[:, IW] - S[[idx[k] for k in ks]][:, IW]
             X = np.hstack([np.ones((len(ks), 1)), self.u[[idx[k] for k in ks]]])
