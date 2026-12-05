@@ -1,0 +1,243 @@
+FMC3 main run. POST HOC, information only. Form C adopts nothing; no gate word of form B changes.
+Criteria d89d483b76; departures D1, D2. Frozen word: NO VERDICT on every footing and mu_K (KA2 fails with the frozen
+far-field measure, D1). Every word below is read under D1 / D2.
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+== Known answers (before any graded number) ==
+KA1 mu_K = 0: max |g/g_law - 1| = 2.22e-16 (line 1e-8); Q_enc(30 Mpc)/Q_enc(3 Mpc) = 10.00-10.06 (> 5) -> PASS
+    meaning: at mu_K = 0 the enclosed charge grows as r without bound; no finite radius compensates it, and with I0 = 0
+    the compensating charge would have to sit at infinity (a non-normalisable configuration).
+KA2 Helmholtz mu_K 0.1 a0 x 1e-20: |dC| 7.8e-10, max g err 4.9e-07, zeros of g to 10/mu_K: 3, to 60/mu_K: 19 -> PASS
+KA2 Helmholtz mu_K 1.0 a0 x 1e-20: |dC| 1.5e-08, max g err 6.5e-06, zeros of g to 10/mu_K: 3, to 60/mu_K: 19 -> PASS
+KA2 Yukawa   mu_K 0.1 a0 x 1e-20: |dC| 2.6e-11, max g err 3.2e-11, zeros of g to 10/mu_K: 0, to 60/mu_K: 1 -> PASS
+KA2 Helmholtz mu_K 0.1 a0 x 1e-08: |dC| 1.7e-05, max g err 7.8e-02, zeros of g to 10/mu_K: 3, to 60/mu_K: 28  (information, D2) -> FAIL
+KA3 canonical: d ln g / d ln r at 30 r_M = -1.0166, g r / v_L^2 = 1.0168 (lines 2e-2) -> PASS
+KA3 alt: d ln g / d ln r at 30 r_M = -1.0166, g r / v_L^2 = 1.0168 (lines 2e-2) -> PASS
+KA4 canonical 1e10 mu_K 0.1: rtol 1e-9 vs 1e-11 max d(g/g_law) 5.9e-04 (1e-5); window/r_max doubled, r <= 3 Mpc 1.8e-04 (1e-3); at 10-30 Mpc 3.1e-04 (information) -> FAIL
+KA4 alt 1e10 mu_K 0.1: rtol 1e-9 vs 1e-11 max d(g/g_law) 1.4e-03 (1e-5); window/r_max doubled, r <= 3 Mpc 3.3e-04 (1e-3); at 10-30 Mpc 1.3e-03 (information) -> FAIL
+KA-L projection: point mass 0.0e+00, SIS -1.4e-10 (1e-3) -> PASS
+[isolated done 3158 s]
+[cells done 3271 s]
+[lensing done 4282 s]
+== KA5 second route (fixed-step RK4 in SI, written apart) ==
+KA5 1e+09 canonical mu_K 0.1: max |g_RK4 - g| / decade max = 2.7e-03 (1e-4) -> FAIL
+KA5 1e+11 alt mu_K 1.0: max |g_RK4 - g| / decade max = 2.1e-03 (1e-4) -> FAIL
+KA5 1e+12 canonical mu_K 0.01: max |g_RK4 - g| / decade max = 1.4e-04 (1e-4) -> FAIL
+Known answers all pass: False
+Largest |gamma_L F'(Pi)| on every isolated grid: 6.9e-09 (line 1e-6) -> OK
+
+== Isolated solutions at C* (g / g_law at 0.1, 0.3, 1, 3, 10, 30 Mpc; first exit from [0.9, 1.1]; first zero of g;
+   first Phi > 0 (rho_K < 0, Q < 1); first rho_Q < 0; R_comp) ==
+[canonical | mu_K 0.01 per Mpc]
+  M_b 1e+08: 1.000 1.003 1.050 1.007 0.596 -2.993 | exit 1440 kpc | g=0 3737 | Phi>0 2166 | rhoQ<0 2920 | R_comp 3738 kpc | c* -9.295 band (-10.0, -9.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 258.68 (258.68, 0.00); 779.12 (779.11, 0.01); 2721.50 (2721.40, 0.10); 7825.89 (7825.87, 0.01); 15447.95 (15448.59, -0.64); -232669.69 (-232659.73, -9.96)
+  M_b 1e+09: 1.000 1.001 1.021 1.149 -1.123 -2.464 | exit 2114 kpc | g=0 5484 | Phi>0 3177 | rhoQ<0 4286 | R_comp 5487 kpc | c* -8.527 band (-9.0, -8.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 81.45 (81.45, 0.00); 245.60 (245.60, 0.00); 836.58 (836.54, 0.04); 2825.11 (2824.79, 0.32); -9203.01 (-9200.75, -2.26); -60568.05 (-60560.98, -7.07)
+  M_b 1e+10: 1.000 1.000 1.009 1.095 -1.346 2.527 | exit 3100 kpc | g=0 8050 | Phi>0 4663 | rhoQ<0 6291 | R_comp 8054 kpc | c* -7.759 band (-8.0, -7.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 25.42 (25.42, 0.00); 77.27 (77.27, 0.00); 260.85 (260.84, 0.02); 850.67 (850.47, 0.20); -3489.66 (-3486.85, -2.81); 19643.83 (19638.45, 5.38)
+  M_b 1e+11: 1.000 1.000 1.003 1.045 0.926 1.699 | exit 4546 kpc | g=0 11813 | Phi>0 6845 | rhoQ<0 9226 | R_comp 11822 kpc | c* -6.991 band (-7.0, -6.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 7.71 (7.71, 0.00); 24.09 (24.09, 0.00); 81.72 (81.71, 0.01); 256.49 (256.40, 0.09); 758.13 (758.28, -0.14); 4176.55 (4174.67, 1.89)
+  M_b 1e+12: 1.000 1.000 1.001 1.019 1.152 -1.487 | exit 6658 kpc | g=0 17334 | Phi>0 10046 | rhoQ<0 13542 | R_comp 17339 kpc | c* -6.223 band (-7.0, -6.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 2.14 (2.14, 0.00); 7.29 (7.29, 0.00); 25.45 (25.45, 0.00); 78.74 (78.71, 0.04); 298.05 (297.72, 0.33); -1158.07 (-1154.86, -3.21)
+[canonical | mu_K 0.1 per Mpc (form C)]
+  M_b 1e+08: 1.009 1.095 -1.346 2.527 4.236 -5.827 | exit 310 kpc | g=0 805 | Phi>0 466 | rhoQ<0 629 | R_comp 805 kpc | c* -7.759 band (-8.0, -7.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 260.85 (260.84, 0.02); 850.67 (850.47, 0.20); -3489.67 (-3486.86, -2.81); 19643.84 (19638.45, 5.38); 109784.33 (109767.39, 16.94); -452989.63 (-452954.69, -34.95)
+  M_b 1e+09: 1.003 1.045 0.926 1.699 3.561 -4.298 | exit 455 kpc | g=0 1181 | Phi>0 684 | rhoQ<0 923 | R_comp 1182 kpc | c* -6.992 band (-7.0, -6.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 81.72 (81.71, 0.01); 256.49 (256.40, 0.09); 758.29 (758.44, -0.14); 4177.10 (4175.21, 1.89); 29184.31 (29172.63, 11.68); -105668.18 (-105648.71, -19.47)
+  M_b 1e+10: 1.001 1.019 1.152 -1.488 -2.687 -4.419 | exit 666 kpc | g=0 1734 | Phi>0 1005 | rhoQ<0 1354 | R_comp 1734 kpc | c* -6.223 band (-7.0, -6.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 25.45 (25.45, 0.00); 78.74 (78.71, 0.04); 298.08 (297.75, 0.33); -1158.32 (-1155.11, -3.21); -6964.76 (-6956.54, -8.21); -34359.75 (-34339.23, -20.52)
+  M_b 1e+11: 1.000 1.008 1.104 -1.166 2.118 -2.955 | exit 973 kpc | g=0 2543 | Phi>0 1473 | rhoQ<0 1985 | R_comp 2543 kpc | c* -5.454 band (-6.0, -5.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 7.71 (7.71, 0.00); 24.28 (24.27, 0.02); 90.06 (89.84, 0.22); -288.23 (-285.88, -2.36); 1735.72 (1732.24, 3.48); -7267.88 (-7258.16, -9.73)
+  M_b 1e+12: 1.000 1.003 1.052 1.004 0.528 -2.991 | exit 1416 kpc | g=0 3727 | Phi>0 2159 | rhoQ<0 2906 | R_comp 3727 kpc | c* -4.682 band (-5.0, -4.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 2.14 (2.14, 0.00); 7.32 (7.31, 0.01); 26.80 (26.69, 0.11); 77.56 (77.55, 0.01); 136.12 (136.85, -0.72); -2327.73 (-2317.81, -9.92)
+[canonical | mu_K 0.765 per Mpc (TK1 A5 ceiling, alt)]
+  M_b 1e+08: 1.136 -1.696 2.076 2.558 7.409 11.617 | exit 80 kpc | g=0 207 | Phi>0 120 | rhoQ<0 162 | R_comp 207 kpc | c* -6.402 band (-7.0, -6.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 294.02 (293.73, 0.29); -1320.12 (-1316.25, -3.87); 5379.49 (5376.19, 3.31); 19883.46 (19877.92, 5.54); 191997.27 (191943.39, 53.88); 903120.13 (902986.20, 133.93)
+  M_b 1e+09: 1.077 0.304 -1.758 -3.314 -5.323 3.927 | exit 117 kpc | g=0 304 | Phi>0 176 | rhoQ<0 237 | R_comp 304 kpc | c* -5.633 band (-6.0, -5.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 87.77 (87.61, 0.16); 73.95 (74.85, -0.91); -1442.83 (-1438.75, -4.09); -8150.97 (-8138.99, -11.97); -43626.20 (-43596.88, -29.32); 96548.72 (96534.30, 14.42)
+  M_b 1e+10: 1.035 1.133 2.008 -3.147 -5.459 7.746 | exit 170 kpc | g=0 446 | Phi>0 258 | rhoQ<0 348 | R_comp 446 kpc | c* -4.862 band (-5.0, -4.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 26.36 (26.29, 0.07); 87.63 (87.35, 0.28); 520.27 (517.26, 3.02); -2449.47 (-2438.59, -10.88); -14149.29 (-14118.54, -30.74); 60223.16 (60164.22, 58.95)
+  M_b 1e+11: 1.016 1.133 -1.743 -2.239 4.491 5.691 | exit 245 kpc | g=0 653 | Phi>0 378 | rhoQ<0 508 | R_comp 653 kpc | c* -4.088 band (-5.0, -4.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 7.85 (7.82, 0.03); 27.44 (27.16, 0.28); -144.71 (-140.70, -4.01); -552.66 (-546.67, -5.99); 3681.34 (3662.26, 19.08); 13993.28 (13961.95, 31.33)
+  M_b 1e+12: 1.007 1.078 -0.600 -2.330 3.692 6.245 | exit 347 kpc | g=0 953 | Phi>0 552 | rhoQ<0 739 | R_comp 953 kpc | c* -3.307 band (-4.0, -3.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 2.16 (2.15, 0.01); 7.93 (7.78, 0.15); -16.84 (-15.48, -1.37); -183.33 (-176.99, -6.34); 957.70 (945.21, 12.49); 4857.24 (4819.50, 37.74)
+[canonical | mu_K 1.0 per Mpc (TK1 A5 ceiling, canonical)]
+  M_b 1e+08: 1.152 -1.488 -2.686 -4.420 7.731 -10.876 | exit 67 kpc | g=0 173 | Phi>0 100 | rhoQ<0 135 | R_comp 173 kpc | c* -6.223 band (-7.0, -6.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 298.06 (297.73, 0.33); -1158.18 (-1154.97, -3.21); -6964.13 (-6955.92, -8.21); -34362.26 (-34341.74, -20.52); 200333.78 (200275.03, 58.75); -845521.16 (-845401.90, -119.27)
+  M_b 1e+09: 1.104 -1.166 2.118 -2.955 -6.866 -10.547 | exit 97 kpc | g=0 254 | Phi>0 147 | rhoQ<0 198 | R_comp 254 kpc | c* -5.454 band (-6.0, -5.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 90.06 (89.84, 0.22); -288.23 (-285.87, -2.36); 1735.74 (1732.26, 3.48); -7267.75 (-7258.02, -9.73); -56272.09 (-56223.98, -48.11); -259294.98 (-259182.79, -112.19)
+  M_b 1e+10: 1.052 1.004 0.528 -2.991 5.218 7.511 | exit 142 kpc | g=0 373 | Phi>0 216 | rhoQ<0 291 | R_comp 373 kpc | c* -4.682 band (-5.0, -4.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 26.80 (26.69, 0.11); 77.56 (77.55, 0.01); 136.07 (136.79, -0.72); -2327.69 (-2317.77, -9.92); 13524.27 (13498.08, 26.19); 58391.65 (58336.29, 55.36)
+  M_b 1e+11: 1.024 1.155 -1.089 -2.530 -5.016 6.328 | exit 204 kpc | g=0 545 | Phi>0 316 | rhoQ<0 424 | R_comp 545 kpc | c* -3.907 band (-4.0, -3.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 7.92 (7.87, 0.05); 27.99 (27.66, 0.33); -90.80 (-88.61, -2.18); -624.21 (-616.85, -7.36); -4113.78 (-4087.74, -26.03); 15560.09 (15521.13, 38.96)
+  M_b 1e+12: 1.012 1.108 -1.400 2.591 4.323 -6.823 | exit 286 kpc | g=0 795 | Phi>0 460 | rhoQ<0 616 | R_comp 796 kpc | c* -3.123 band (-4.0, -3.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 2.18 (2.16, 0.02); 8.18 (7.97, 0.21); -37.98 (-35.05, -2.93); 201.77 (196.19, 5.58); 1121.53 (1104.07, 17.46); -5308.97 (-5261.76, -47.21)
+[alt | mu_K 0.01 per Mpc]
+  M_b 1e+08: 1.000 1.003 1.054 0.962 -1.251 2.955 | exit 1395 kpc | g=0 3621 | Phi>0 2099 | rhoQ<0 2829 | R_comp 3622 kpc | c* -9.358 band (-10.0, -9.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 284.43 (284.43, 0.00); 856.75 (856.75, 0.01); 3001.56 (3001.45, 0.11); 8222.67 (8222.74, -0.07); -35647.45 (-35644.89, -2.57); 252558.08 (252550.35, 7.73)
+  M_b 1e+09: 1.000 1.001 1.023 1.151 -0.694 -3.019 | exit 2048 kpc | g=0 5314 | Phi>0 3081 | rhoQ<0 4153 | R_comp 5317 kpc | c* -8.590 band (-9.0, -8.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 89.59 (89.59, 0.00); 270.07 (270.06, 0.00); 921.19 (921.15, 0.05); 3109.93 (3109.61, 0.32); -6256.47 (-6254.99, -1.48); -81582.28 (-81572.17, -10.11)
+  M_b 1e+10: 1.000 1.000 1.009 1.100 -1.442 2.432 | exit 3003 kpc | g=0 7800 | Phi>0 4522 | rhoQ<0 6095 | R_comp 7804 kpc | c* -7.823 band (-8.0, -7.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 27.99 (27.99, 0.00); 85.00 (85.00, 0.00); 287.01 (286.99, 0.02); 939.56 (939.35, 0.21); -4108.92 (-4105.84, -3.08); 20785.61 (20780.69, 4.91)
+  M_b 1e+11: 1.000 1.000 1.004 1.048 0.861 1.232 | exit 4405 kpc | g=0 11448 | Phi>0 6637 | rhoQ<0 8946 | R_comp 11455 kpc | c* -7.055 band (-8.0, -6.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 8.52 (8.52, 0.00); 26.53 (26.53, 0.00); 89.91 (89.90, 0.01); 282.86 (282.76, 0.10); 775.14 (775.40, -0.26); 3329.49 (3328.97, 0.52)
+  M_b 1e+12: 1.000 1.000 1.001 1.021 1.151 -1.300 | exit 6456 kpc | g=0 16796 | Phi>0 9734 | rhoQ<0 13121 | R_comp 16800 kpc | c* -6.286 band (-7.0, -6.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 2.39 (2.39, 0.00); 8.06 (8.06, 0.00); 28.03 (28.03, 0.00); 86.74 (86.70, 0.04); 327.53 (327.20, 0.32); -1112.82 (-1110.13, -2.69)
+[alt | mu_K 0.1 per Mpc (form C)]
+  M_b 1e+08: 1.009 1.100 -1.442 2.432 -4.035 -5.473 | exit 300 kpc | g=0 780 | Phi>0 452 | rhoQ<0 610 | R_comp 780 kpc | c* -7.823 band (-8.0, -7.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 287.01 (286.99, 0.02); 939.55 (939.34, 0.21); -4109.09 (-4106.02, -3.08); 20785.05 (20780.14, 4.91); -114961.55 (-114944.27, -17.28); -467729.13 (-467698.18, -30.95)
+  M_b 1e+09: 1.004 1.048 0.861 1.232 -1.886 -5.258 | exit 441 kpc | g=0 1145 | Phi>0 663 | rhoQ<0 894 | R_comp 1145 kpc | c* -7.055 band (-8.0, -6.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 89.91 (89.90, 0.01); 282.85 (282.75, 0.10); 774.84 (775.10, -0.26); 3327.93 (3327.42, 0.52); -16989.31 (-16984.75, -4.56); -142116.17 (-142087.53, -28.65)
+  M_b 1e+10: 1.001 1.021 1.151 -1.300 1.156 4.867 | exit 646 kpc | g=0 1680 | Phi>0 973 | rhoQ<0 1312 | R_comp 1680 kpc | c* -6.286 band (-7.0, -6.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 28.03 (28.03, 0.00); 86.74 (86.70, 0.04); 327.54 (327.21, 0.32); -1112.96 (-1110.27, -2.69); 3293.32 (3292.98, 0.34); 41600.49 (41577.81, 22.68)
+  M_b 1e+11: 1.001 1.008 1.110 -1.280 0.862 -1.768 | exit 944 kpc | g=0 2464 | Phi>0 1428 | rhoQ<0 1924 | R_comp 2464 kpc | c* -5.517 band (-6.0, -5.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 8.53 (8.53, 0.00); 26.76 (26.74, 0.02); 99.52 (99.29, 0.23); -347.60 (-344.96, -2.64); 776.11 (776.37, -0.26); -4781.16 (-4777.04, -4.13)
+  M_b 1e+12: 1.000 1.003 1.056 0.958 -1.283 2.981 | exit 1374 kpc | g=0 3612 | Phi>0 2092 | rhoQ<0 2818 | R_comp 3614 kpc | c* -4.746 band (-5.0, -4.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 2.39 (2.39, 0.00); 8.09 (8.08, 0.01); 29.60 (29.49, 0.11); 81.40 (81.48, -0.08); -367.02 (-364.38, -2.64); 2548.10 (2540.23, 7.87)
+[alt | mu_K 0.765 per Mpc (TK1 A5 ceiling, alt)]
+  M_b 1e+08: 1.140 -1.723 2.826 -2.232 -7.588 9.126 | exit 77 kpc | g=0 201 | Phi>0 116 | rhoQ<0 157 | R_comp 201 kpc | c* -6.465 band (-7.0, -6.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 324.46 (324.16, 0.30); -1474.80 (-1470.83, -3.97); 8050.45 (8043.47, 6.98); -19077.81 (-19071.83, -5.98); -216169.95 (-216111.39, -58.56); 779956.38 (779874.10, 82.28)
+  M_b 1e+09: 1.081 -0.362 -0.617 -2.402 4.839 7.025 | exit 113 kpc | g=0 295 | Phi>0 171 | rhoQ<0 230 | R_comp 295 kpc | c* -5.696 band (-6.0, -5.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 96.94 (96.77, 0.17); -98.99 (-97.86, -1.13); -557.24 (-555.86, -1.38); -6493.14 (-6486.37, -6.77); 43590.45 (43568.04, 22.40); 189857.40 (189809.06, 48.34)
+  M_b 1e+10: 1.038 1.121 2.074 -2.806 -5.180 -8.332 | exit 165 kpc | g=0 432 | Phi>0 250 | rhoQ<0 337 | R_comp 432 kpc | c* -4.926 band (-5.0, -4.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 29.09 (29.02, 0.08); 95.38 (95.12, 0.26); 590.86 (587.57, 3.29); -2400.92 (-2392.06, -8.86); -14759.56 (-14731.77, -27.79); -71210.75 (-71140.39, -70.36)
+  M_b 1e+11: 1.017 1.138 -1.730 0.703 -4.168 -7.010 | exit 238 kpc | g=0 633 | Phi>0 366 | rhoQ<0 493 | R_comp 633 kpc | c* -4.152 band (-5.0, -4.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 8.68 (8.65, 0.03); 30.33 (30.04, 0.29); -157.70 (-153.73, -3.97); 189.48 (189.98, -0.50); -3758.09 (-3739.78, -18.31); -18951.09 (-18901.06, -50.04)
+  M_b 1e+12: 1.008 1.082 -0.782 -2.069 0.841 -4.532 | exit 338 kpc | g=0 924 | Phi>0 535 | rhoQ<0 717 | R_comp 924 kpc | c* -3.371 band (-4.0, -3.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 2.42 (2.41, 0.01); 8.80 (8.64, 0.16); -23.68 (-22.06, -1.62); -178.84 (-173.61, -5.23); 239.08 (239.37, -0.29); -3876.17 (-3854.72, -21.45)
+[alt | mu_K 1.0 per Mpc (TK1 A5 ceiling, canonical)]
+  M_b 1e+08: 1.151 -1.300 1.156 4.867 7.303 12.105 | exit 65 kpc | g=0 168 | Phi>0 97 | rhoQ<0 131 | R_comp 168 kpc | c* -6.286 band (-7.0, -6.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 327.55 (327.22, 0.32); -1113.04 (-1110.35, -2.69); 3292.27 (3291.93, 0.34); 41600.85 (41578.17, 22.68); 208054.68 (208002.36, 52.32); 1034576.85 (1034431.33, 145.52)
+  M_b 1e+09: 1.110 -1.280 0.862 -1.768 -6.252 11.156 | exit 94 kpc | g=0 246 | Phi>0 143 | rhoQ<0 192 | R_comp 246 kpc | c* -5.517 band (-6.0, -5.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 99.52 (99.29, 0.23); -347.63 (-344.99, -2.64); 775.59 (775.84, -0.26); -4779.24 (-4775.11, -4.12); -56331.37 (-56291.30, -40.07); 301516.72 (301393.31, 123.42)
+  M_b 1e+10: 1.056 0.959 -1.282 2.981 1.276 -9.587 | exit 137 kpc | g=0 361 | Phi>0 209 | rhoQ<0 282 | R_comp 361 kpc | c* -4.746 band (-5.0, -4.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 29.60 (29.49, 0.11); 81.41 (81.49, -0.08); -366.95 (-364.30, -2.64); 2547.93 (2540.06, 7.86); 3633.43 (3632.80, 0.63); -81941.48 (-81848.66, -92.82)
+  M_b 1e+11: 1.025 1.156 -0.623 -3.044 3.688 8.157 | exit 198 kpc | g=0 529 | Phi>0 306 | rhoQ<0 411 | R_comp 529 kpc | c* -3.971 band (-4.0, -3.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 8.77 (8.72, 0.05); 30.83 (30.50, 0.33); -57.45 (-56.06, -1.39); -825.32 (-815.13, -10.20); 3323.48 (3310.92, 12.56); 22047.39 (21982.03, 65.35)
+  M_b 1e+12: 1.012 1.112 -1.492 2.439 -4.064 4.214 | exit 279 kpc | g=0 771 | Phi>0 447 | rhoQ<0 597 | R_comp 771 kpc | c* -3.188 band (-4.0, -3.0) interior True
+      Q_enc/M_b (phantom, K) at 0.1..30 Mpc: 2.43 (2.41, 0.02); 9.08 (8.86, 0.22); -44.25 (-41.06, -3.19); 208.67 (203.82, 4.85); -1160.70 (-1143.36, -17.34); 3602.42 (3585.73, 16.69)
+
+== Wigner-Seitz cells (zero flux at R_cell = n^(-1/3)/2, Driver+2022 GSMF n(M* >= M_b/sqrt(10)), h70 = 1) ==
+[canonical | mu_K 0.01]
+  M_b 1e+08: R_cell 1163 kpc (n 7.96e-02; baryon cell 157) roots 1 | 1.000 0.993 0.611 - - - | exit 683 | g=0 1163 | Phi>0 804 | R_comp 1163 | negative charge -23326486.89 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -5.7e-10
+  M_b 1e+09: R_cell 1679 kpc (n 2.64e-02; baryon cell 338) roots 1 | 1.000 0.998 0.895 - - - | exit 986 | g=0 1679 | Phi>0 1162 | R_comp 1679 | negative charge -16324244.70 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -1.8e-10
+  M_b 1e+10: R_cell 2334 kpc (n 9.83e-03; baryon cell 728) roots 1 | 1.000 0.999 0.963 - - - | exit 1365 | g=0 - | Phi>0 1615 | R_comp - | negative charge -9672064.20 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 6.9e-11
+  M_b 1e+11: R_cell 3629 kpc (n 2.61e-03; baryon cell 1568) roots 1 | 1.000 1.000 0.991 0.668 - - | exit 2129 | g=0 3629 | Phi>0 2511 | R_comp 3629 | negative charge -1737650.38 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -8.2e-11
+  M_b 1e+12: R_cell 27028 kpc (n 6.33e-06; baryon cell 3379) roots 1 | 1.000 1.000 1.002 1.035 1.562 - | exit 4547 | g=0 - | Phi>0 19415 | R_comp - | negative charge -38132017.83 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 1.9e-12
+[canonical | mu_K 0.1]
+  M_b 1e+08: R_cell 1163 kpc (n 7.96e-02; baryon cell 157) roots 1 | 1.013 1.198 1.577 - - - | exit 223 | g=0 1163 | Phi>0 833 | R_comp 1163 | negative charge -65737506.55 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -1.5e-09
+  M_b 1e+09: R_cell 1679 kpc (n 2.64e-02; baryon cell 338) roots 1 | 1.005 1.079 1.754 - - - | exit 331 | g=0 - | Phi>0 1202 | R_comp - | negative charge -45388466.05 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 4.5e-10
+  M_b 1e+10: R_cell 2334 kpc (n 9.83e-03; baryon cell 728) roots 1 | 1.002 1.028 1.403 - - - | exit 503 | g=0 - | Phi>0 1665 | R_comp 2334 | negative charge -86828460.31 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -4.4e-11
+  M_b 1e+11: R_cell 3629 kpc (n 2.61e-03; baryon cell 1568) roots 1 | 1.001 1.011 1.220 1.649 - - | exit 707 | g=0 3629 | Phi>0 2597 | R_comp 3629 | negative charge -5819581.14 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -1.7e-10
+  M_b 1e+12: R_cell 27028 kpc (n 6.33e-06; baryon cell 3379) roots 14 | 1.000 1.002 1.025 -0.472 -1.161 - | exit 2142 | g=0 2865 | Phi>0 1233 | R_comp 2867 | negative charge -11790.83 M_b, beyond 0.8 R 0.387, inside 0.5 R 0.137: SPREAD | cell mean / phantom(<100 kpc) 3.0e-09
+[canonical | mu_K 0.765]
+  M_b 1e+08: R_cell 1163 kpc (n 7.96e-02; baryon cell 157) roots 11 | 1.241 -1.511 -2.560 - - - | exit 64 | g=0 254 | Phi>0 166 | R_comp 254 | negative charge -8947092.58 M_b, beyond 0.8 R 0.998, inside 0.5 R 0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 1.3e-07
+  M_b 1e+09: R_cell 1679 kpc (n 2.64e-02; baryon cell 338) roots 9 | 1.010 -1.409 -2.196 - - - | exit 155 | g=0 216 | Phi>0 81 | R_comp 216 | negative charge -3507821.55 M_b, beyond 0.8 R 0.997, inside 0.5 R 0.001: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -9.9e-08
+  M_b 1e+10: R_cell 2334 kpc (n 9.83e-03; baryon cell 728) roots 9 | 1.056 1.524 -0.984 - - - | exit 128 | g=0 606 | Phi>0 411 | R_comp 606 | negative charge -6356.89 M_b, beyond 0.8 R 0.579, inside 0.5 R 0.109: SPREAD | cell mean / phantom(<100 kpc) 2.4e-07
+  M_b 1e+11: R_cell 3629 kpc (n 2.61e-03; baryon cell 1568) roots 11 | 1.019 1.212 -1.767 -2.938 - - | exit 204 | g=0 775 | Phi>0 499 | R_comp 775 | negative charge -392615.13 M_b, beyond 0.8 R 0.994, inside 0.5 R 0.001: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 3.6e-08
+  M_b 1e+12: R_cell 27028 kpc (n 6.33e-06; baryon cell 3379) roots 30 | 1.008 1.101 0.869 -2.443 -2.104 - | exit 299 | g=0 1093 | Phi>0 690 | R_comp 1093 | negative charge -948757.42 M_b, beyond 0.8 R 0.935, inside 0.5 R 0.021: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 2.6e-08
+[canonical | mu_K 1.0]
+  M_b 1e+08: R_cell 1163 kpc (n 7.96e-02; baryon cell 157) roots 12 | 1.279 -1.872 -3.139 - - - | exit 56 | g=0 203 | Phi>0 130 | R_comp 203 | negative charge -1664720.28 M_b, beyond 0.8 R 0.988, inside 0.5 R 0.005: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -9.5e-07
+  M_b 1e+09: R_cell 1679 kpc (n 2.64e-02; baryon cell 338) roots 12 | 1.132 -0.822 2.500 - - - | exit 87 | g=0 280 | Phi>0 173 | R_comp 280 | negative charge -639312.66 M_b, beyond 0.8 R 0.986, inside 0.5 R 0.005: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -5.8e-07
+  M_b 1e+10: R_cell 2334 kpc (n 9.83e-03; baryon cell 728) roots 10 | 1.009 -0.923 -0.428 - - - | exit 177 | g=0 253 | Phi>0 87 | R_comp 253 | negative charge -8388.92 M_b, beyond 0.8 R 0.471, inside 0.5 R 0.209: SPREAD | cell mean / phantom(<100 kpc) -1.3e-07
+  M_b 1e+11: R_cell 3629 kpc (n 2.61e-03; baryon cell 1568) roots 12 | 1.015 0.945 0.741 -2.128 - - | exit 320 | g=0 425 | Phi>0 187 | R_comp 425 | negative charge -318418.56 M_b, beyond 0.8 R 0.994, inside 0.5 R 0.002: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -7.1e-08
+  M_b 1e+12: R_cell 27028 kpc (n 6.33e-06; baryon cell 3379) roots 34 | 1.008 1.036 -1.774 2.839 -3.667 - | exit 472 | g=0 625 | Phi>0 279 | R_comp 624 | negative charge -159683.31 M_b, beyond 0.8 R 0.438, inside 0.5 R 0.150: SPREAD | cell mean / phantom(<100 kpc) 3.2e-08
+[alt | mu_K 0.01]
+  M_b 1e+08: R_cell 1163 kpc (n 7.96e-02; baryon cell 157) roots 1 | 1.000 0.993 0.612 - - - | exit 685 | g=0 1163 | Phi>0 805 | R_comp 1163 | negative charge -49633816.01 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -2.9e-10
+  M_b 1e+09: R_cell 1679 kpc (n 2.64e-02; baryon cell 338) roots 1 | 1.000 0.998 0.896 - - - | exit 987 | g=0 - | Phi>0 1162 | R_comp - | negative charge -12129504.65 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 2.6e-10
+  M_b 1e+10: R_cell 2334 kpc (n 9.83e-03; baryon cell 728) roots 1 | 1.000 0.999 0.964 - - - | exit 1368 | g=0 2334 | Phi>0 1615 | R_comp 2334 | negative charge -8622707.73 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -8.5e-11
+  M_b 1e+11: R_cell 3629 kpc (n 2.61e-03; baryon cell 1568) roots 1 | 1.000 1.000 0.991 0.668 - - | exit 2134 | g=0 - | Phi>0 2511 | R_comp - | negative charge -2195937.15 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 7.1e-11
+  M_b 1e+12: R_cell 27028 kpc (n 6.33e-06; baryon cell 3379) roots 1 | 1.000 1.000 1.002 1.040 1.637 - | exit 4309 | g=0 - | Phi>0 19430 | R_comp - | negative charge -28090988.43 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 3.2e-12
+[alt | mu_K 0.1]
+  M_b 1e+08: R_cell 1163 kpc (n 7.96e-02; baryon cell 157) roots 1 | 1.015 1.226 1.685 - - - | exit 212 | g=0 1163 | Phi>0 833 | R_comp 1163 | negative charge -44049190.81 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -2.8e-09
+  M_b 1e+09: R_cell 1679 kpc (n 2.64e-02; baryon cell 338) roots 1 | 1.005 1.090 1.855 - - - | exit 314 | g=0 - | Phi>0 1203 | R_comp - | negative charge -7043670.85 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 3.6e-09
+  M_b 1e+10: R_cell 2334 kpc (n 9.83e-03; baryon cell 728) roots 1 | 1.002 1.032 1.457 - - - | exit 477 | g=0 2334 | Phi>0 1668 | R_comp 2334 | negative charge -9459800.29 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -5.0e-10
+  M_b 1e+11: R_cell 3629 kpc (n 2.61e-03; baryon cell 1568) roots 1 | 1.001 1.013 1.250 1.759 - - | exit 671 | g=0 - | Phi>0 2599 | R_comp - | negative charge -6277754.49 M_b, beyond 0.8 R 1.000, inside 0.5 R -0.000: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 2.0e-10
+  M_b 1e+12: R_cell 27028 kpc (n 6.33e-06; baryon cell 3379) roots 14 | 1.000 1.002 1.010 -0.983 -1.726 - | exit 1757 | g=0 2490 | Phi>0 877 | R_comp 2491 | negative charge -14667.34 M_b, beyond 0.8 R 0.392, inside 0.5 R 0.134: SPREAD | cell mean / phantom(<100 kpc) 1.9e-09
+[alt | mu_K 0.765]
+  M_b 1e+08: R_cell 1163 kpc (n 7.96e-02; baryon cell 157) roots 9 | 0.767 -2.197 -2.667 - - - | exit 84 | g=0 125 | Phi>0 34 | R_comp 125 | negative charge -5531348.51 M_b, beyond 0.8 R 0.995, inside 0.5 R 0.002: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -5.7e-07
+  M_b 1e+09: R_cell 1679 kpc (n 2.64e-02; baryon cell 338) roots 11 | 1.130 1.390 -2.688 - - - | exit 89 | g=0 375 | Phi>0 249 | R_comp 375 | negative charge -2144094.51 M_b, beyond 0.8 R 0.994, inside 0.5 R 0.001: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -1.5e-07
+  M_b 1e+10: R_cell 2334 kpc (n 9.83e-03; baryon cell 728) roots 9 | 1.021 0.668 2.222 - - - | exit 254 | g=0 337 | Phi>0 149 | R_comp 337 | negative charge -542486.16 M_b, beyond 0.8 R 0.991, inside 0.5 R 0.003: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -1.4e-07
+  M_b 1e+11: R_cell 3629 kpc (n 2.61e-03; baryon cell 1568) roots 10 | 1.023 1.266 -1.819 -3.163 - - | exit 187 | g=0 813 | Phi>0 540 | R_comp 813 | negative charge -107775.67 M_b, beyond 0.8 R 0.975, inside 0.5 R 0.003: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 1.7e-07
+  M_b 1e+12: R_cell 27028 kpc (n 6.33e-06; baryon cell 3379) roots 28 | 1.006 1.047 -1.333 -1.922 3.919 - | exit 595 | g=0 765 | Phi>0 367 | R_comp 765 | negative charge -1597214.36 M_b, beyond 0.8 R 0.948, inside 0.5 R 0.014: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 1.8e-08
+[alt | mu_K 1.0]
+  M_b 1e+08: R_cell 1163 kpc (n 7.96e-02; baryon cell 157) roots 14 | 1.370 -2.064 -3.376 - - - | exit 51 | g=0 214 | Phi>0 142 | R_comp 214 | negative charge -5737375.98 M_b, beyond 0.8 R 0.996, inside 0.5 R 0.002: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 3.3e-07
+  M_b 1e+09: R_cell 1679 kpc (n 2.64e-02; baryon cell 338) roots 12 | 0.981 -1.891 2.272 - - - | exit 124 | g=0 173 | Phi>0 63 | R_comp 173 | negative charge -1363799.39 M_b, beyond 0.8 R 0.992, inside 0.5 R 0.003: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -4.6e-07
+  M_b 1e+10: R_cell 2334 kpc (n 9.83e-03; baryon cell 728) roots 12 | 1.090 1.606 2.516 - - - | exit 105 | g=0 482 | Phi>0 324 | R_comp 482 | negative charge -9327.01 M_b, beyond 0.8 R 0.442, inside 0.5 R 0.219: SPREAD | cell mean / phantom(<100 kpc) 3.6e-07
+  M_b 1e+11: R_cell 3629 kpc (n 2.61e-03; baryon cell 1568) roots 12 | 1.034 1.330 -1.887 -1.179 - - | exit 160 | g=0 655 | Phi>0 429 | R_comp 655 | negative charge -448113.53 M_b, beyond 0.8 R 0.995, inside 0.5 R 0.002: AT THE CELL EDGE | cell mean / phantom(<100 kpc) 5.7e-08
+  M_b 1e+12: R_cell 27028 kpc (n 6.33e-06; baryon cell 3379) roots 32 | 1.014 1.148 -1.245 2.687 1.600 - | exit 245 | g=0 866 | Phi>0 541 | R_comp 866 | negative charge -1336254.16 M_b, beyond 0.8 R 0.923, inside 0.5 R 0.024: AT THE CELL EDGE | cell mean / phantom(<100 kpc) -3.2e-08
+
+== Twins ==
+T1 sign flip: Newtonian zeros of g inside 10/mu_K (D3): Helmholtz 3, Yukawa 0; form C 1e10 canonical g/g_law at 3 Mpc main -1.488 vs twin -0.278 -> BITES
+T2 planted I0 (q0 1e-6): cell mean -2.684e-06 vs mu_K^2 q0 / K = 1.850e-10 (main -2.7e-06) -> BITES
+T3 background subtraction dropped: cell mean -1.877e-01 (main -2.7e-06; line 1e-3 x 6.08e+04) -> DOES NOT BITE
+
+== Lensing, 0.5-3 Mpc (information only; not a grade of G11a). ESD_C / ESD_law, single mass at KRR1's bin medians ==
+[canonical | mu_K 0.01]  R (Mpc): 0.5 0.75 1 1.5 2 3
+  log M_b 10.111: isolated 1.000 0.999 1.000 1.004 1.016 1.072 | cell (R_cell 2421 kpc) 1.092 1.260 1.535 2.428 3.663 - | r_step 438 kpc | proj. conv 8.0e-05
+  log M_b 10.567: isolated 1.000 0.999 0.999 1.001 1.007 1.039 | cell (R_cell 2866 kpc) 1.399 1.232 3.375 2.313 13.729 - | r_step 741 kpc | proj. conv 1.7e-05
+  log M_b 10.771: isolated 1.000 0.999 0.999 1.001 1.005 1.029 | cell (R_cell 3156 kpc) 1.053 1.154 1.321 1.881 2.755 4.429 | r_step 937 kpc | proj. conv 6.2e-06
+  log M_b 10.951: isolated 1.000 0.999 0.999 1.000 1.003 1.022 | cell (R_cell 3509 kpc) 1.023 1.068 1.142 1.393 1.792 2.906 | r_step 1153 kpc | proj. conv 8.9e-06
+[canonical | mu_K 0.1]  R (Mpc): 0.5 0.75 1 1.5 2 3
+  log M_b 10.111: isolated 1.029 1.118 1.284 1.913 -0.035 -3.419 | cell (R_cell 2421 kpc) 1.182 1.570 2.238 4.430 7.423 - | r_step 438 kpc | proj. conv 2.6e-02
+  log M_b 10.567: isolated 1.015 1.067 1.169 1.546 2.420 -1.871 | cell (R_cell 2866 kpc) 1.121 1.324 1.843 3.081 5.808 - | r_step 741 kpc | proj. conv 8.0e-04
+  log M_b 10.771: isolated 1.010 1.051 1.132 1.438 2.027 -1.269 | cell (R_cell 3156 kpc) 1.099 1.318 1.706 3.059 5.174 9.341 | r_step 937 kpc | proj. conv 6.4e-04
+  log M_b 10.951: isolated 1.008 1.040 1.106 1.361 1.839 -0.743 | cell (R_cell 3509 kpc) 1.063 1.211 1.483 2.458 4.021 8.317 | r_step 1153 kpc | proj. conv 9.5e-03
+[canonical | mu_K 0.765]  R (Mpc): 0.5 0.75 1 1.5 2 3
+  log M_b 10.111: isolated 0.267 -3.281 1.820 -7.200 -4.163 18.700 | cell (R_cell 2421 kpc) 2.630 -1.644 -6.373 -1.596 9.652 - | r_step 438 kpc | proj. conv 4.2e-02
+  log M_b 10.567: isolated 2.245 -1.659 -4.592 4.377 2.913 1.084 | cell (R_cell 2866 kpc) 2.040 1.681 -3.284 5.143 -9.463 - | r_step 741 kpc | proj. conv 6.5e-03
+  log M_b 10.771: isolated 1.937 -1.064 -3.512 5.599 -9.506 7.132 | cell (R_cell 3156 kpc) 1.843 3.525 -2.047 1.316 -3.970 -11.347 | r_step 937 kpc | proj. conv 4.1e-03
+  log M_b 10.951: isolated 1.760 -0.528 -2.840 3.866 -5.628 -14.483 | cell (R_cell 3509 kpc) 1.716 0.940 -2.307 2.973 -3.953 -10.580 | r_step 1153 kpc | proj. conv 2.4e-03
+[canonical | mu_K 1.0]  R (Mpc): 0.5 0.75 1 1.5 2 3
+  log M_b 10.111: isolated -1.256 -3.125 6.408 7.836 10.820 0.948 | cell (R_cell 2421 kpc) -2.479 0.323 8.010 7.409 6.366 - | r_step 438 kpc | proj. conv 8.6e-02
+  log M_b 10.567: isolated 0.209 -3.196 1.940 -7.402 -4.626 20.721 | cell (R_cell 2866 kpc) 2.762 -2.452 -1.356 -5.106 5.867 - | r_step 741 kpc | proj. conv 3.3e-03
+  log M_b 10.771: isolated 4.687 -2.492 -0.444 -3.829 10.835 -3.375 | cell (R_cell 3156 kpc) 2.345 -1.268 -5.157 2.867 5.177 -9.661 | r_step 937 kpc | proj. conv 9.6e-03
+  log M_b 10.951: isolated 2.456 -1.923 -5.633 0.008 5.431 -7.132 | cell (R_cell 3509 kpc) 0.172 -2.453 -1.484 -1.387 6.440 -7.271 | r_step 1153 kpc | proj. conv 3.1e-01
+[alt | mu_K 0.01]  R (Mpc): 0.5 0.75 1 1.5 2 3
+  log M_b 10.111: isolated 1.000 0.999 1.000 1.005 1.018 1.080 | cell (R_cell 2421 kpc) 1.106 1.300 1.617 2.646 4.069 - | r_step 399 kpc | proj. conv 3.2e-05
+  log M_b 10.567: isolated 1.000 0.999 0.999 1.002 1.008 1.044 | cell (R_cell 2866 kpc) 1.118 1.303 1.702 2.711 4.760 - | r_step 674 kpc | proj. conv 3.9e-05
+  log M_b 10.771: isolated 1.000 0.999 0.999 1.001 1.006 1.033 | cell (R_cell 3156 kpc) 1.088 1.255 1.532 2.461 3.913 6.664 | r_step 853 kpc | proj. conv 1.4e-04
+  log M_b 10.951: isolated 1.000 0.999 0.999 1.000 1.004 1.025 | cell (R_cell 3509 kpc) 1.028 1.081 1.170 1.471 1.947 3.281 | r_step 1049 kpc | proj. conv 4.5e-05
+[alt | mu_K 0.1]  R (Mpc): 0.5 0.75 1 1.5 2 3
+  log M_b 10.111: isolated 1.033 1.131 1.310 2.016 -0.321 -3.780 | cell (R_cell 2421 kpc) 1.216 1.676 2.462 5.037 8.548 - | r_step 399 kpc | proj. conv 1.5e-03
+  log M_b 10.567: isolated 1.017 1.074 1.185 1.597 2.722 -2.125 | cell (R_cell 2866 kpc) 1.118 1.474 1.842 3.960 5.822 - | r_step 674 kpc | proj. conv 1.3e-03
+  log M_b 10.771: isolated 1.012 1.057 1.146 1.479 2.159 -1.510 | cell (R_cell 3156 kpc) 1.105 1.337 1.752 3.196 5.450 9.888 | r_step 853 kpc | proj. conv 5.1e-04
+  log M_b 10.951: isolated 1.009 1.045 1.118 1.395 1.906 -0.985 | cell (R_cell 3509 kpc) 1.071 1.236 1.541 2.630 4.371 9.149 | r_step 1049 kpc | proj. conv 2.3e-04
+[alt | mu_K 0.765]  R (Mpc): 0.5 0.75 1 1.5 2 3
+  log M_b 10.111: isolated -0.069 -3.461 2.602 -9.147 -7.593 -3.586 | cell (R_cell 2421 kpc) 2.792 -1.499 -6.651 -1.214 10.570 - | r_step 399 kpc | proj. conv 7.2e-02
+  log M_b 10.567: isolated 2.445 -1.905 -5.452 0.062 5.374 -7.072 | cell (R_cell 2866 kpc) 2.163 6.266 -3.338 5.492 -9.878 - | r_step 674 kpc | proj. conv 1.4e-01
+  log M_b 10.771: isolated 2.045 -1.301 -3.886 6.634 -3.019 11.606 | cell (R_cell 3156 kpc) 1.941 -0.685 -3.474 5.797 -10.449 8.077 | r_step 853 kpc | proj. conv 7.2e-03
+  log M_b 10.951: isolated 1.834 -0.777 -3.133 4.630 -7.093 0.369 | cell (R_cell 3509 kpc) 1.782 3.965 -2.099 2.807 -3.498 -10.602 | r_step 1049 kpc | proj. conv 6.3e-02
+[alt | mu_K 1.0]  R (Mpc): 0.5 0.75 1 1.5 2 3
+  log M_b 10.111: isolated -1.496 -0.620 8.268 10.439 17.642 -15.144 | cell (R_cell 2421 kpc) 2.675 -4.739 4.679 3.215 3.048 - | r_step 399 kpc | proj. conv 1.0e-02
+  log M_b 10.567: isolated -0.111 -3.527 2.712 -9.587 -8.035 -4.974 | cell (R_cell 2866 kpc) -1.863 -5.230 3.760 -10.055 -3.357 - | r_step 674 kpc | proj. conv 3.2e-02
+  log M_b 10.771: isolated 0.903 -2.760 0.661 -5.259 3.345 7.875 | cell (R_cell 3156 kpc) 2.480 -0.963 -5.300 6.517 5.527 -9.865 | r_step 853 kpc | proj. conv 2.6e-02
+  log M_b 10.951: isolated 2.790 -2.173 -3.490 -1.955 7.679 -12.987 | cell (R_cell 3509 kpc) 2.248 -1.281 -4.735 4.620 4.527 -6.393 | r_step 1049 kpc | proj. conv 2.3e-03
+
+== W1 words (isolated, five masses, at C* and both band ends; under D1 / D2) ==
+W1 [canonical, mu_K 0.01]: NOT BYPASSED: THE COMPENSATION CUTS THE LAW INSIDE 3 Mpc
+    reported first: reversal <= 3 Mpc False; rho_Q < 0 <= 3 Mpc True; rho_K < 0 (Q < 1) <= 3 Mpc True; law leaves [0.9, 1.1] inside 1 Mpc False
+    first exit (kpc) per mass: 1e+08: 1440, 1e+09: 2114, 1e+10: 3100, 1e+11: 4546, 1e+12: 6658; largest |g/g_law - 1| over 0.1-3 Mpc 0.151
+W1 [canonical, mu_K 0.1]: NOT BYPASSED: THE COMPENSATION CUTS THE LAW INSIDE 3 Mpc
+    reported first: reversal <= 3 Mpc True; rho_Q < 0 <= 3 Mpc True; rho_K < 0 (Q < 1) <= 3 Mpc True; law leaves [0.9, 1.1] inside 1 Mpc True
+    first exit (kpc) per mass: 1e+08: 310, 1e+09: 455, 1e+10: 666, 1e+11: 973, 1e+12: 1416; largest |g/g_law - 1| over 0.1-3 Mpc 3.328
+W1 [canonical, mu_K 0.765]: NOT BYPASSED: THE COMPENSATION CUTS THE LAW INSIDE 3 Mpc
+    reported first: reversal <= 3 Mpc True; rho_Q < 0 <= 3 Mpc True; rho_K < 0 (Q < 1) <= 3 Mpc True; law leaves [0.9, 1.1] inside 1 Mpc True
+    first exit (kpc) per mass: 1e+08: 80, 1e+09: 117, 1e+10: 170, 1e+11: 245, 1e+12: 347; largest |g/g_law - 1| over 0.1-3 Mpc 5.438
+W1 [canonical, mu_K 1.0]: NOT BYPASSED: THE COMPENSATION CUTS THE LAW INSIDE 3 Mpc
+    reported first: reversal <= 3 Mpc True; rho_Q < 0 <= 3 Mpc True; rho_K < 0 (Q < 1) <= 3 Mpc True; law leaves [0.9, 1.1] inside 1 Mpc True
+    first exit (kpc) per mass: 1e+08: 67, 1e+09: 97, 1e+10: 142, 1e+11: 204, 1e+12: 286; largest |g/g_law - 1| over 0.1-3 Mpc 5.790
+W1 [alt, mu_K 0.01]: NOT BYPASSED: THE COMPENSATION CUTS THE LAW INSIDE 3 Mpc
+    reported first: reversal <= 3 Mpc False; rho_Q < 0 <= 3 Mpc True; rho_K < 0 (Q < 1) <= 3 Mpc True; law leaves [0.9, 1.1] inside 1 Mpc False
+    first exit (kpc) per mass: 1e+08: 1395, 1e+09: 2048, 1e+10: 3003, 1e+11: 4405, 1e+12: 6456; largest |g/g_law - 1| over 0.1-3 Mpc 0.151
+W1 [alt, mu_K 0.1]: NOT BYPASSED: THE COMPENSATION CUTS THE LAW INSIDE 3 Mpc
+    reported first: reversal <= 3 Mpc True; rho_Q < 0 <= 3 Mpc True; rho_K < 0 (Q < 1) <= 3 Mpc True; law leaves [0.9, 1.1] inside 1 Mpc True
+    first exit (kpc) per mass: 1e+08: 300, 1e+09: 441, 1e+10: 646, 1e+11: 944, 1e+12: 1374; largest |g/g_law - 1| over 0.1-3 Mpc 3.328
+W1 [alt, mu_K 0.765]: NOT BYPASSED: THE COMPENSATION CUTS THE LAW INSIDE 3 Mpc
+    reported first: reversal <= 3 Mpc True; rho_Q < 0 <= 3 Mpc True; rho_K < 0 (Q < 1) <= 3 Mpc True; law leaves [0.9, 1.1] inside 1 Mpc True
+    first exit (kpc) per mass: 1e+08: 77, 1e+09: 113, 1e+10: 165, 1e+11: 238, 1e+12: 338; largest |g/g_law - 1| over 0.1-3 Mpc 5.561
+W1 [alt, mu_K 1.0]: NOT BYPASSED: THE COMPENSATION CUTS THE LAW INSIDE 3 Mpc
+    reported first: reversal <= 3 Mpc True; rho_Q < 0 <= 3 Mpc True; rho_K < 0 (Q < 1) <= 3 Mpc True; law leaves [0.9, 1.1] inside 1 Mpc True
+    first exit (kpc) per mass: 1e+08: 65, 1e+09: 94, 1e+10: 137, 1e+11: 198, 1e+12: 279; largest |g/g_law - 1| over 0.1-3 Mpc 5.896
+A known answer failed: every word above is a would-be word; the lane reads NO VERDICT.
+[total 4301 s]
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
