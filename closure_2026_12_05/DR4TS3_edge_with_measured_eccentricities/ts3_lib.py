@@ -119,6 +119,18 @@ def load_sample(t):
     return sm
 
 
+_FLAT = {}
+
+
+def flat_slot():
+    """the flat pool's u and W only (DR4SX1's orbit_pool_x(ecc='flat') = alpha 0 with the same streams): base_draws draws from it,
+    so its random stream must be consumed exactly as DR4TS2 did; the flat orbits themselves are never used here."""
+    if not _FLAT:
+        p = pool_for(0.0)
+        _FLAT.update(u=p["u"], W=p["W"])
+    return _FLAT
+
+
 def gl_of(sm, pool, keep_data=False):
     """fa2_lib.transformed2 at a = 1, b = 0 (line for line), with the given orbit pool as the thermal slot."""
     rw = sm["raw"]
@@ -128,7 +140,7 @@ def gl_of(sm, pool, keep_data=False):
     c.update(sep_kAU=o["sk"], M1_msun=o["M1"], M2_msun=o["M2"], d_pc=o["dist"])
     G_["c"] = c
     G_["n"] = len(o["sk"])
-    G_["pool_thermal"], G_["pool_flat"] = pool, None
+    G_["pool_thermal"], G_["pool_flat"] = pool, flat_slot()
     if keep_data:
         return o, G_
     del o
