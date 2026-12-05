@@ -65,7 +65,7 @@ is committed.
    record errors (3.44 and 9.80 km/s); which is the better estimate is for the MWD1 / MWB1 owners (review, "Not checked").
 5. **The Gaia acknowledgement** is printed as WBD1 prints it; no DR4 data DOI is printed. **The repository's address is
    not printed** (it contains an account name). **Author block and licence** are copied from WBD1 (cc-by-4.0); confirm.
-6. **Fetch before the pre-publication audit.** The audit compares with the local origin/main and prints which commit; run
+6. **Fetch before the pre-publication audit.** The audit compares with the local origin/main and prints which commit on its standard output; run
    `git fetch origin` first (review O25; not done inside the audit, because the publish gate and the refusal test run it).
 7. **The refusal test's guards watch its own process only**: git and the audit subprocess are not watched, and a token read
    from an environment variable would not be seen by the file-name guard.

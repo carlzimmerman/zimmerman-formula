@@ -569,7 +569,9 @@ if __name__ == "__main__":
     A = load()
     if "--twin" not in sys.argv:
         lines, ok, last = report(audit(A), "AUDIT")
-        txt = "\n".join(["GLN1 deposit audit (DRAFT, NOT PUBLISHED); compared with origin/main " + A["origin"] + " as fetched (fetch before the pre-publication run)"] + lines + [last]); print(txt)
+        txt = "\n".join(["GLN1 deposit audit (DRAFT, NOT PUBLISHED)"] + lines + [last])
+        print("compared with the local origin/main " + A["origin"] + " (stdout only, so the committed output does not move when origin does; fetch before the pre-publication run)")
+        print(txt)
         open(os.path.join(HERE, "GLN1_audit.out"), "w").write(txt + "\n"); sys.exit(0 if ok else 1)
     TW = []
     B = copy.deepcopy(A); B["F"]["values"]["q1.g"] += 0.001; TW.append(("T-a a wrong number (record glide + 0.001 in the facts)", B))
