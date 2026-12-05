@@ -46,7 +46,9 @@ def summary(th, w):
     for j in range(th.shape[1]):
         o = np.argsort(th[:, j]); cw = np.cumsum(w[o])
         qs.append([float(th[o, j][np.searchsorted(cw, x)]) for x in (0.16, 0.5, 0.84)])
-    cor = np.corrcoef(th.T, aweights=w)
+    cv = np.cov(th.T, aweights=w)
+    dd = np.sqrt(np.maximum(np.diag(cv), 1e-300))
+    cor = cv / np.outer(dd, dd)
     return mu, sd, np.array(qs), cor
 
 
