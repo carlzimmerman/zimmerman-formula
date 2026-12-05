@@ -61,3 +61,12 @@ job and the coordinator was told. The lane's folder is 3.4 MB. Information runs 
 above 157 GB a minute apart. The T-EOS2 plant (D3) drives charged speeds from 4 (dr 2e-3) to 14 (dr 1e-3), so its
 time step collapses; its (dr 5e-4, N_theta 64) and (dr 1e-3, N_theta 128) runs are dropped for compute (the other
 three are kept and reported as such). T-GRID2 keeps all five grids. No graded run or word is affected.
+
+## C3 (compute note), 2026-12-05
+
+Coordinator's message: the disk drop is swap from another lane (13.3 GB of swap in use against 3.4 GB at 15:18 UTC),
+not this lane (folder 3.4 MB). Resume the information runs without waiting for 157 GB; the floor is now 152 GB free
+(decimal) and the F/work/ cap 20 MB; check before each batch and stop only under 152 GB. If the information runs
+would take more than about 40 min in all, the long 1-D run (D4) is dropped and said so here before RESULT.md.
+Estimate at resumption: about 25 min (fifth rung for b0.4, info1d, the long run) beside about 20 min (D3 twins), two
+processes, so all are kept. The workers' disk line is changed from 157 to 152 GB.
