@@ -17,3 +17,27 @@
   DEAD (then DEAD AT the earlier of the two).
 - Why it is not tuning: it adds a case taken from the theory's own published papers, it removes none, and it is fixed
   before any number is computed.
+
+## D2 (2026-12-05, after the web reads, before any script or graded number): two readings of SIV's weak field
+
+- What was seen: the sources give SIV's weak field two ways. (R-EoM) the equation of motion as solved: the extra term
+  (psi0/tau0) dr/dtau lies along the velocity, two-body orbits expand at adot/a = psi0/tau0 with v^2 = GM/r constant
+  (arXiv 2310.16913 eqs. 41-59; 2302.06206 eqs. 56-64), and its size relative to Newton is x = psi0 v r^2/(tau0 G M)
+  (2302.06206 eq. 70). (R-RATIO) the ratio argument that reads x as an added radial acceleration and, through
+  g_c = (4 pi / 3) G rho_c r taken at r = r_H0 (2302.06206 eqs. 74-80), reaches g = g_N + sqrt(a0 g_N) with a constant
+  a0 (and the review's eq. 28, arXiv 2311.14569). They give different predictions where x is evaluated at the system's
+  own radius.
+- Change: every cell whose value depends on the weak-field law (item 1's form word, item 4, G1, G2, G5, G10-information)
+  is computed under both readings and both are printed. A cell's word is the common word if the readings agree; if they
+  differ the cell reads NOT DECIDED (form word: one word per reading, printed). Cells that both readings share (the
+  orbital drift of item 3, which follows from the equation of motion and which the SIV papers apply to the Earth-Moon
+  system themselves) are unaffected.
+- Why it is not tuning: both readings are the sources' own; neither is dropped; fixed before any number.
+
+## D3 (2026-12-05, same time): G7 when a published fit keeps an uncharacterised non-baryonic component
+
+- What was seen: arXiv 2311.14569 section 3.7 (two reads) states that its nucleosynthesis fits need a non-zero
+  non-baryonic ("dark matter") content, Omega_m above Omega_b, without saying what it is; the galaxy papers use none.
+- Change: G7 reads NOT DECIDED (FROM THE LITERATURE (PROVISIONAL)) when a published fit of the theory keeps a
+  non-baryonic matter component whose nature (particle or not) is not stated; the frozen PASSES / FAILS branches apply
+  only when the source settles it.
