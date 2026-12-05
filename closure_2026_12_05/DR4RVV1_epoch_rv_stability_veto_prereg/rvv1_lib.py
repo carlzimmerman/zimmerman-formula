@@ -134,6 +134,7 @@ def star_test(t, v, e, f=1.0, double=False, n_invalid_scatter=0, n_all=None):
     ee = f * e
     w = 1.0 / ee ** 2
     vb = np.sum(w * v) / np.sum(w)
+    chi2_raw = float(np.sum((v - vb) ** 2 * w))         # all valid transits, dof N - 1 (used by the C1 calibration)
     dropped = False
     if n >= 6:                                   # D2: drop the single most deviant transit
         j = int(np.argmax(np.abs(v - vb) / ee))
@@ -158,7 +159,7 @@ def star_test(t, v, e, f=1.0, double=False, n_invalid_scatter=0, n_all=None):
     ztr = float(abs(b[1]) / math.sqrt(cov[1, 1]))
     z = (v - vb) / ee
     R = float(z.max() - z.min())
-    out.update(chi2=chi2, p=p, ztr=ztr, R=R, l1=p < P_CHI2, l2=ztr > Z_TREND, l3=R > rline, dropped=dropped)
+    out.update(chi2=chi2, p=p, ztr=ztr, R=R, l1=p < P_CHI2, l2=ztr > Z_TREND, l3=R > rline, dropped=dropped, chi2_raw=chi2_raw)
     out["status"] = "FAIL" if (out["l1"] or out["l2"] or out["l3"] or out["dl"]) else "PASS"
     return out
 
@@ -173,7 +174,8 @@ def pair_labels(status1, status2):
 
 
 def calibrate(chi2, dof, grvs):
-    """C1: f_b^2 = median(chi2 / dof) / median of chi2_dof / dof, per 1-mag G_RVS bin (bins from 4 to 14)."""
+    """C1 (chi2 of ALL valid transits, dof N - 1; the median is robust to a rare spurious transit):
+    f_b^2 = median(chi2 / dof) / median of chi2_dof / dof, per 1-mag G_RVS bin (bins from 4 to 14)."""
     chi2, dof, grvs = (np.asarray(x, float) for x in (chi2, dof, grvs))
     edges = np.arange(4.0, 15.0, 1.0)
     out = []

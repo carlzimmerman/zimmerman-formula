@@ -81,7 +81,7 @@ def one_sky(h, k, S, pool, mods, sf):
             if ep[j] is None:
                 continue
             r = R.star_test(*ep[j])
-            status[j] = r["status"]; chi2[j] = r["chi2"]; dof[j] = r["n"] - 1
+            status[j] = r["status"]; chi2[j] = r.get("chi2_raw", r["chi2"]); dof[j] = r["n"] - 1
         cal = R.calibrate(chi2[np.isfinite(chi2)], dof[np.isfinite(chi2)], grvs_m[np.isfinite(chi2)])
         lab = R.pair_labels(status[:n][ki], status[n:][ki])
         cres = dict(counts={x: int((lab == x).sum()) for x in ("QUIET", "ACTIVE", "NE")}, cal_f=[c[2] for c in cal])
