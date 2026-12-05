@@ -423,3 +423,51 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
    (A1 batch 209). It was then ended while the restarted fetch and driver ran, and the new watchdog was started at
    15:32:51 UTC. Its start line reads "from the log: 7 restarts in 24 h, last restart's batch 'A1 batch 209'". Free disk
    at 15:25 UTC was 163.2 GB by the watchdog's measure (df) and 167.1 GB by the fetch's: both floors are 150 GB.
+
+## D-EA1-L13 (lead, owner decision 2026-12-05e "RV first", about 20:27 UTC): phase A paused for the epoch-RV fetch
+
+1. **Decision** `prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-05e_DR4EA1_EPOCH_RV_FIRST.md`, committed alone before the
+   code (origin 0d0187a313), under the GO of 2026-12-05d (origin ab41d47cde). Sizing origin ed8faaba42: 10,535 stars with
+   `external_apparent_grvs` <= 14; 422 anonymous requests for both products. Controls' RVs are not covered (sized only,
+   origin 32ba9122d5).
+2. **A conflicting relay, and a withdrawn first pause.**
+   - The pause files went in at 20:29 UTC. At about 20:31 the coordinating chat relayed a paste of outside advice that
+     the owner had sent there at about the same minute, with no words of his own: "put remaining astrometry first and
+     epoch-RV second".
+   - The lane asked the owner in its chat which stood, and withdrew the pause before it took effect. The watchdog had
+     ended on `KEEPALIVE_STOP` at 20:33:13; `STOP_REQUEST` was removed at 20:33:18, while both fetch workers were in
+     1,200 s back-offs and had not read it. A new watchdog started at 20:33:29 and rebuilt "8 restarts in 24 h, last
+     restart's batch 'A1 batch 211'".
+   - At about 20:34 the coordinating chat withdrew its relay: the owner's typed answer in this chat outranks the paste.
+     The pause files went back in at 20:34:37.
+3. **Code** (`ea1rv_fetch.py`): phase A's transport and failure rules, with phase A's watchdog rules inside the same
+   process (cool-down 1,800 s after a refusal stop; at most 8 resumes in any 24 hours, waiting for the window at the
+   cap; a STOP for the owner when the same batch causes two refusal stops in a row while other requests were delivered
+   in the 4,200 s before).
+   - Requests: at most 50 ids, 2 connections, anonymous.
+   - Products: `EPOCH_PARAMETERS_RVS_SINGLE` (RS) and `_DOUBLE` (RD) for every batch. RS ids with no record are
+     retried once (RR).
+   - Its own data folder (`real_research/data/widebinaries/dr4ea1/rv/`), `STOP_REQUEST` and `FETCH_STATE`. Its bytes
+     count against the lane's shared 60 GB transfer ledger.
+   - Only each response's source_id column is parsed. No RV value is parsed, printed or summarised; the raw files stay
+     unread until DR4RVV1's converter is committed (coordinating chat, origin 463675b24c).
+4. **Tests** (`test_ea1rv_fetch.py`, output `test_ea1rv_fetch.out`). A local stand-in service with synthetic rows,
+   scratch directories, no network beyond 127.0.0.1, waits scaled by 0.002.
+   - The fetch passes 17 of 17, twice: a normal run; a service-wide refusal with a cool-down and resume; the cap waiting
+     for the window; login; `STOP_REQUEST` during the cool-down; the same-batch rule; a kill and restart with no
+     delivered batch requested again; persistent 429; ids not requested; the disk floor. Every run checks <= 50 ids per
+     request and <= 2 requests at once.
+   - Twins: with the same-batch rule removed, only T6 fails; with the cap made to give up, only T3 fails.
+   - Earlier runs found three faults, all fixed before the archived run:
+     - a kill and restart could leave the killed process's curl writing the same `.part` file (part and tmp names now
+       carry the pid and thread);
+     - two workers committing at once could race on the status tmp file and stop the fetch with an "unexpected error"
+       (now under the lock, one tmp per thread);
+     - the harness crashed on a timeout instead of failing the test.
+   - Phase A's `ea1a_fetch.py` has the same latent status-file race. It has not fired there (requests are slow), and
+     phase A's code is not changed here; a fix before phase A resumes needs its own departure.
+5. **Format probe refused.** `ea1rv_probe.py` (two requests, one at a time, phase A stopped; prints column names and
+   row counts only) was refused at 20:54 UTC: both connections were reset before any byte, the same refusal phase A
+   sees. ESA's file format for these products is therefore not yet seen. If the first response is not ECSV / CSV with
+   a `source_id` column, the fetch fails its parse five times and STOPS, keeping nothing (a safe failure); the parser is
+   then adapted under a further departure.
