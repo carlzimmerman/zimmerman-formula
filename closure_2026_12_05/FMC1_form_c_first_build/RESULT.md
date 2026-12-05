@@ -10,7 +10,8 @@
 
 **Record.**
 - **The owner's ask:** "common bro.. we need to figure it out", "ultrathink", then "Build form C (Recommended)".
-- **Decision:** b3f427e8c7. **Criteria:** origin f0fd88247b, committed alone first. **Code:** committed before the
+- **Decision:** b3f427e8c7. **Criteria:** origin f0fd88247b, committed alone first. Commit 6145365abc on origin is an
+  empty replay duplicate of that criteria commit, with no file changes, made when the result was pushed. **Code:** committed before the
   first run.
 - **Departures:** D1-D10 in `DEPARTURES.md`.
 - **Review:** an independent Opus review found one real bug, the X-COP radius units (D6). It was fixed, the lane was
