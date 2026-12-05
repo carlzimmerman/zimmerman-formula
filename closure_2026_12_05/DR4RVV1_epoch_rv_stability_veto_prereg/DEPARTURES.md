@@ -68,3 +68,26 @@ as a secondary discriminator (companions raise both; a boost does not).
 Also (no change of a line): the mock test showed C1 reading 1.35-1.38 against an injected 1.30 when companions are present
 (companions widen the median chi2 slightly; the label-blind calibration is therefore slightly conservative); C1 now uses the
 chi2 of all valid transits (dof N - 1), not the dropped-one chi2, whose median is not that of chi2(N - 2).
+
+## D5 (before any epoch-RV value exists; maps the verified validity coding onto the converter's columns; no threshold changes)
+
+Seen: the fetch session's check of the archive's data-model pages (origin 32ba9122d5; no value read): per-transit
+`rv_validity_flag` and `rv_invalid_reason` bits 8 (bright neighbour), 9 (high outlier probability), 10 (scan-angle
+signal), 11 (no RV), 12 (per-star rv_std_dev >= 577 km/s), 15 (duplicated transit), 62 (star assumed double-lined); the
+source flag `rv_assumed_sb2`; the DOUBLE product. The converter is a transcription of these rules:
+1. Rows with bit 15 are DROPPED before anything is counted (they are not transits). Rows with bit 11 carry no RV and are
+   dropped too; a star left with no rows is NOT EVALUABLE (its count is 0).
+2. `valid` = 1 iff `rv_validity_flag` is true. The flag is authoritative; reason bits do not override it. If the flag is
+   true while bits 8, 9, 10, 12 or 62 are set, the transit is used (and counted by bit in the report); if the flag is false
+   with no bit set, the transit is unused (counted as "invalid, no reason").
+3. `invalid_scatter` = 1 iff `valid` = 0 AND bit 9 is set (an outlier transit: the only per-transit code a companion's
+   large velocity swing can produce). CHANGE of the D2 / section 2 wording: transits invalid for a bright neighbour (bit 8),
+   scan-angle signal (bit 10) or the gross per-star 577 km/s scatter (bit 12) are NOT scatter-like; they mark blends or
+   spurious data, not binaries, so they are simply unused, and a star left with too few valid transits is NOT EVALUABLE,
+   never ACTIVE through them. The ">= 50 % invalid_scatter -> ACTIVE" line is unchanged and now reads bit 9.
+4. `double_lined.txt` = the union of: any record in `rvs_epoch_parameters_double` (D3); `rv_assumed_sb2` true; any
+   transit with bit 62. The three are not assumed equivalent; the converter writes their per-source membership beside the
+   list (`double_lined_sources.csv`: source_id, in_double, assumed_sb2, bit62) for the report. A double-lined star FAILS.
+5. `source_validity.csv` is NOT written: the product has per-transit flags, so section 2's per-transit rule applies and
+   D2's source-level fallback is not used.
+No frozen threshold changes (N_MIN 5, span 2.0 yr, 99 % / 99.5 % / 4 sigma lines, C1-C4, words).
