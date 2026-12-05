@@ -30,3 +30,17 @@ passes, run after every graded 2-D job (the 2-process cap), each labelled INFORM
   khronon phase acquires at the leading shock, d[theta]/dt = s [v] - [B] (B = v^2/2 + h, s from the shock track),
   integrated to t_end; under both closures the energy change normalised by the initial kinetic energy as well as by
   E(0). Shock states are read 8 cells either side of the detected leading shock at every output (5e-4).
+
+## D3 (information twins, not graded), 2026-12-05, written after the frozen twins read blind and before these runs
+
+As frozen, the twins do not bite: T-EOS (h - 0.5 Pi, elliptic only where f'' < 0.5, i.e. the thin layer q < 0.28 next
+to the vacuum edge) reads BOUNDED, NOT CONVERGED, and T-GRID (central theta flux) carries no GRID MODE flag. So the
+frozen 2-D word is NOT DECIDED (TWIN BLIND), and it stays so. To learn whether the 2-D measures can see an instability
+at all (information only; nothing below changes a frozen word), two stronger plants on the same configuration
+(form b0.8, closure A, l2, eps 0.1, both ladders), with the same lines:
+- T-EOS2: h_twin = h_blend - 2 Pi (c^2 = Pi (f'' - 2) < 0 everywhere except the f'' spike near q = 0.52): elliptic
+  in the bulk.
+- T-GRID2: the theta flux of HLL with the sign of its dissipation term reversed (anti-diffusion at the grid scale),
+  plus the 1e-6 checkerboard seed.
+Code: shk_core.py gains EOS kind 'twin2' and theta_flux 'anti'; run2d.py gains variants tEOS2 / tGRID2. No other
+code path changes (checked by rerunning nothing graded).
