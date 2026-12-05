@@ -1,0 +1,69 @@
+== C1: twist of u = -N d tau; u_psi and the clock's angular velocity in a stationary axisymmetric metric ==
+C1a_no_twist PASS  (u ^ du)_[abc] for u = -N d tau, generic N and tau: [0, 0, 0, 0]
+C1b_upsi_zero_and_zamo PASS  tau = t + f(R, z): u_psi = 0; d psi/d t of the clock - (-g_tpsi / g_psipsi) = 0 (the clock turns only at the frame-dragging rate)
+
+== C2: a winding clock tau = t + f + m psi, static axisymmetric weak field g = diag(-c^2 al^2, 1, R^2, 1) ==
+C2_winding_clock PASS  g^ab d tau d tau = -1/(alpha**2*c**2) + m**2/R**2; at R = m c alpha: 0; at R = m c alpha / 2: 3/(alpha**2*c**2) (> 0: spacelike); non-constant m(R): d(u_R/N)/d psi = -Derivative(m(R), R); tube radius for co-motion at speed V at R_0: R*V/c
+  tube radius, V_c(R0) 229.8 km/s at 8.178 kpc: 6.269 pc (the clock is not timelike inside it)
+
+== C3: falling (geodesic, irrotational) clock whose flow line is the Sun's orbit: focusing time ==
+C3_focusing_time PASS  theta(t) = -sqrt(3)*sqrt(a_R)*tan(sqrt(3)*sqrt(a_R)*t/3); limit at t_c = (pi/2) sqrt(3/(4 pi G rho)): -oo
+  rho = 0.1 Msun/pc^3 (round, stated): t_c = 36.2 Myr for zero initial expansion; any finite initial expansion: <= 72.4 Myr; one Galactic orbit 219 Myr; the Sun's age 4570 Myr
+
+== C4: perturbed FRW (conformal Newtonian), clock tau = T(eta) + chi with T' = a (background Q = 1) ==
+  background Q = sqrt(a(eta)**(-2)); delta Q = (-Phi(eta, x, y, z) + Derivative(chi(eta, x, y, z), eta))*sqrt(a(eta)**(-2))
+C4i_acc_is_minus_grad_dQ FAIL  a_i(clock, Christoffels) + d_i delta Q = [-Derivative(a(eta), eta)*Derivative(chi(eta, x, y, z), x)/a(eta), -Derivative(a(eta), eta)*Derivative(chi(eta, x, y, z), y)/a(eta), -Derivative(a(eta), eta)*Derivative(chi(eta, x, y, z), z)/a(eta)]
+C4ii_same_operator_as_dust FAIL  dust: a_i - (v_i' + H v_i + d_i Phi) = [0, 0, 0]; clock u^eta = dust u^eta: False; v_clock = [-Derivative(chi(eta, x, y, z), x)/(sqrt(a(eta)**(-2))*a(eta)), -Derivative(chi(eta, x, y, z), y)/(sqrt(a(eta)**(-2))*a(eta)), -Derivative(chi(eta, x, y, z), z)/(sqrt(a(eta)**(-2))*a(eta))]; a_i(clock) - (v' + H v + d_i Phi)[v = v_clock] = [sqrt(a(eta)**(-2))*a(eta)*Derivative(chi(eta, x, y, z), eta, x) + sqrt(a(eta)**(-2))*Derivative(a(eta), eta)*Derivative(chi(eta, x, y, z), x) - Derivative(chi(eta, x, y, z), eta, x) - Derivative(a(eta), eta)*Derivative(chi(eta, x, y, z), x)/a(eta), sqrt(a(eta)**(-2))*a(eta)*Derivative(chi(eta, x, y, z), eta, y) + sqrt(a(eta)**(-2))*Derivative(a(eta), eta)*Derivative(chi(eta, x, y, z), y) - Derivative(chi(eta, x, y, z), eta, y) - Derivative(a(eta), eta)*Derivative(chi(eta, x, y, z), y)/a(eta), sqrt(a(eta)**(-2))*a(eta)*Derivative(chi(eta, x, y, z), eta, z) + sqrt(a(eta)**(-2))*Derivative(a(eta), eta)*Derivative(chi(eta, x, y, z), z) - Derivative(chi(eta, x, y, z), eta, z) - Derivative(a(eta), eta)*Derivative(chi(eta, x, y, z), z)/a(eta)]
+  => C4iii: the clock's peculiar velocity obeys v' + H v + grad Phi = -grad(delta Q) exactly at first order
+  (k / mu_K)^2 at P9 (1/mu_K = 206 AU): 1/Mpc 1.00e-18, 1/kpc 1.00e-12, 1/pc 1.00e-06, 1/AU 4.25e+04
+
+== C5: MS3's 0.617 and 0.063 (MS3.json) ==
+C5_ms3_numbers PASS  Mars (MS3 'G1_Mars', line 1.4e-15 m/s^2) Umax 0.6173 at ['M490_reflect_uniform_medium', 'qB', 'alt', 24.6, 220000.0]; Cassini (MS3 'G3', Q_eff line 5.2e-27 s^-2) Umax 0.06299 at ['M234_transmit_hedgehog_medium', 'qB', 'canonical', 21.68, 220000.0]
+  M234_q_G1_Mars     cell ['canonical', 21.68, 220000.0] TINY_ABS     rung means ['0.00124', '0.00124', '0.00123']  ladder U 0.00131
+  M234_q_G3          cell ['canonical', 21.68, 220000.0] TINY_ABS     rung means ['2.12e-06', '2.14e-06', '2.15e-06']  ladder U 2.41e-06
+  M234_qB_G1_Mars    cell ['canonical', 21.68, 220000.0] NOISE        rung means ['0.0406', '0.0261', '0.0188']  ladder U 0.0778
+  M234_qB_G3         cell ['canonical', 21.68, 220000.0] NOISE        rung means ['0.00945', '0.00759', '0.00711']  ladder U 0.0132
+  M490_q_G1_Mars     cell ['canonical', 21.68, 220000.0] TINY_ABS     rung means ['0.0012', '0.0012', '0.00124']  ladder U 0.00148
+  M490_q_G3          cell ['alt', 22.85, 220000.0] TINY_ABS     rung means ['1.56e-06', '1.59e-06', '1.59e-06']  ladder U 1.78e-06
+  M490_qB_G1_Mars    cell ['alt', 22.85, 220000.0] OSCILLATORY  rung means ['0.0694', '0.0495', '0.078']  ladder U 0.189
+  M490_qB_G3         cell ['alt', 22.85, 220000.0] NOISE        rung means ['0.0306', '0.0245', '0.023']  ladder U 0.0427
+  cells in MS3 (footing, L* pc, V m/s): [('alt', 22.85, 220000.0), ('alt', 24.6, 220000.0), ('canonical', 21.68, 220000.0), ('canonical', 21.68, 369000.0)]; mu_K = 0 (MS3 README:87)
+  margins (1/x): Mars_bracket 1.62, Cassini_bracket 15.9, Mars_at_rest_24pc 5.78, Mars_at_rest_21p68 4.72, Mars_qB_ultra_rung_max 12.8, Mars_qB_any_rung_max 12.8, Cassini_qB_any_rung_max 32.6, Cassini_at_rest 2.78e+07, Mars_q_reading 805
+
+== C6: quoted excerpts at the cited lines ==
+  ok  covariant_push_2026_10_22/C6_literal_cassini/README.md:103  "It is O(ε) and static, in a uniform Galactic field."
+  ok  covariant_push_2026_10_22/C6_literal_cassini/README.md:45  "At 24 pc that is Mars 0.173"
+  ok  covariant_push_2026_10_22/C6_literal_cassini/README.md:47  "γ_v − 1 = 8.1e-6 (24 pc)"
+  ok  rebuild_2026_10_22/V3W_v3s_weak_spots/README.md:20  "γ − 1 = 0 at O(GM)"
+  ok  doors_push_2026_10_22/D10_native_Lstar/README.md:8  "Each cluster is a Plummer sphere at its own R_GC."
+  ok  cq_lanes_2026_11_04/CQ2_v3s_dr4_seal/SEALED_PREDICTION.md:13  "**V3S-REST** (static hedgehog"
+  ok  cq_lanes_2026_11_04/CQ2_v3s_dr4_seal/SEALED_PREDICTION.md:15  "**V3S-MOVE** (X15: at β = 0 a moving binary carries no hedgehog)"
+  ok  closure_2026_12_04/G9P1_preferred_frame_gate_hypotheses/RESULT.md:119  "It needs no assumption that the Sun is at rest in the khronon frame"
+  ok  closure_2026_12_04/G9P1_preferred_frame_gate_hypotheses/RESULT.md:32-33  "the comparison assumes form B's khronon frame is the CMB frame"
+  ok  closure_2026_11_29/FORM6_form_b_six_rules_adopted/FORM_B_SIX_RULES.md:67  "the Milky Way's rows to 82 kpc"
+  ok  closure_2026_11_13/CJ1_candidate_completion/COMPLETED_FORM.md:26  "Where the clock stands still around baryons"
+  ok  closure_2026_11_13/CJ1_candidate_completion/COMPLETED_FORM.md:126-127  "How a falling clock becomes a standing one.** Rule 6 here says where e"
+  ok  finish_2026_11_04/FN1_action_call/OWNER_DECISION_2026-11-04_ADOPT_V3S_SCOPED.md:25  "the Sun is at rest in the khronon frame"
+  ok  closure_2026_12_03/ARA3_action_search_all_gates/formB_full_gates/TABLE.md:40  "moving Sun, Cassini at most 0.063 of the line"
+  ok  closure_2026_12_03/ARA3_action_search_all_gates/formB_full_gates/TABLE.md:42  "moving Sun, Mars at most 0.617"
+  ok  closure_2026_11_06/MS3_moving_sun_light/README.md:42  "| G1 Mars | [0, 0.617] |"
+  ok  closure_2026_11_06/MS3_moving_sun_light/README.md:47  "| G3 Cassini | [1.6e-7, 0.063] |"
+  ok  closure_2026_11_06/MS3_moving_sun_light/README.md:87  "PN order, mu_K = 0"
+  ok  closure_2026_12_04/MVS1_moving_sources_at_p9/FROZEN_CRITERIA.md:36  "u = 229.8 km/s (V_c as stated in JDB1)"
+  ok  closure_2026_12_03/MWD1_milky_way_decision_design/RESULT.md:95  "| 8.178 (scored frame) | 247.30 |"
+  ok  action_search_2026_11_05/AC15_moving_sun_nonlinear/README.md:99  "galaxies moving through their own khronon"
+  ok  rebuild_2026_10_22/X15_c1_preferred_frame/FROZEN_CRITERIA.md:73  "(369/w)"
+  ok  closure_2026_12_04/JDB1_dust_band_at_p9_consequences/RESULT.md:77  "a star has no R_3 of its own in the Galaxy"
+C6_quotes_at_lines PASS  23/23 excerpts at their cited lines
+
+== C7: R_A and the planets' largest |delta V|/w ==
+  w 229.8 km/s: R_A 0.0336 AU; Mercury 0.098, Earth 0.0379, Mars 0.0249, Jupiter 0.00729, Saturn 0.00398; Mercury at 11.5 R_A
+  w 247.3 km/s: R_A 0.0290 AU; Mercury 0.0846, Earth 0.0327, Mars 0.0215, Jupiter 0.00629, Saturn 0.00343; Mercury at 13.3 R_A
+  w 369.0 km/s: R_A 0.0130 AU; Mercury 0.038, Earth 0.0147, Mars 0.00965, Jupiter 0.00283, Saturn 0.00154; Mercury at 29.7 R_A
+C7_RA_and_planets PASS  R_A(229.8) = 0.0336 AU; largest relative deviation from KFR1's table 0.610%
+
+== C8: the charge a clock standing in the Galaxy needs in the dust limit (P9), estimate ==
+  g = V_c^2/R0 = 2.093e-10 m/s^2; required charge-density difference across R0 ~ mu^2 g R0 / (4 pi G) = 6.61e-08 kg/m^3, 9.8e+13 times 0.01 Msun/pc^3
+
+7/9 checks pass; 1 s
+max RSS 66 MB
