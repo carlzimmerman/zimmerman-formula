@@ -14,6 +14,10 @@ GEX1 publish refusal test (DRAFT, NOT PUBLISHED; sockets off, audit hook on help
   [PASS] fixture: 'do not publish' file, properly named and alone: REFUSED: the decision file negates publishing -- Zenodo not contacted, token not read
   [PASS] fixture: decision line plus 'not yet publish' elsewhere: REFUSED: the decision file negates publishing -- Zenodo not contacted, token not read
   [PASS] fixture: decision line twice: REFUSED: the decision line appears more than once -- Zenodo not contacted, token not read
+  [PASS] fixture: decision line plus a bare 'Not yet.': REFUSED: the decision file negates publishing -- Zenodo not contacted, token not read
+  [PASS] fixture: decision line plus 'cancel': REFUSED: the decision file negates publishing -- Zenodo not contacted, token not read
+  [PASS] fixture: decision line plus 'revoke': REFUSED: the decision file negates publishing -- Zenodo not contacted, token not read
+  [PASS] fixture: the decision line indented (a quoted instruction, not a decision): REFUSED: the decision file does not carry the line 'DECISION: publish the explainer GEX1 on Zenodo' -- Zenodo not contacted, token not read
   [PASS] fixture: another note's line (KIL1): REFUSED: the decision file does not carry the line 'DECISION: publish the explainer GEX1 on Zenodo' -- Zenodo not contacted, token not read
   [PASS] fixture: the line with a different note id (GEX10): REFUSED: the decision file does not carry the line 'DECISION: publish the explainer GEX1 on Zenodo' -- Zenodo not contacted, token not read
   [PASS] fixture: a dated owner decision on another question in the right folder (no decision line): REFUSED: the decision file does not carry the line 'DECISION: publish the explainer GEX1 on Zenodo' -- Zenodo not contacted, token not read
@@ -26,7 +30,7 @@ GEX1 publish refusal test (DRAFT, NOT PUBLISHED; sockets off, audit hook on help
   [PASS] resume: resume of a published deposition: REFUSED (resume): the deposition to resume is already published -- nothing uploaded
   [PASS] resume: resume of a draft holding a foreign file: REFUSED (resume): the deposition to resume holds other files: ['other.pdf'] -- nothing uploaded
   [PASS] resume: positive control: an unpublished draft holding this record's PDF: accepted
-  [PASS] post-decision gates, decision forced to pass, --check: no token, helper or network (REFUSED: GEX1_the_question_is_gamma_2026.pdf is not committed at HEAD as it is on disk -- Zenodo not contacted, token not read)
+  [PASS] post-decision gates, decision forced to pass, --check: no token, helper or network (gates passed (--check would exit here))
   [PASS] a failing audit (stand-in), decision forced to pass, --publish: REFUSED: the audit does not pass ('AUDIT: FAIL (stand-in)') -- Zenodo not contacted, token not read
 network calls 0, token / helper opens or specs 0
-REFUSAL TEST: PASS (2 guard self-tests, 9 end-to-end cases, 13 decision fixtures, 3 resume fixtures, 2 post-decision gate runs)
+REFUSAL TEST: PASS (2 guard self-tests, 9 end-to-end cases, 17 decision fixtures, 3 resume fixtures, 2 post-decision gate runs)
