@@ -18,3 +18,15 @@ beyond the lane's 5 h with the other rows and twins. Change, for the m6 row only
 dr = 4e-3, 2e-3, 1e-3 at N_theta 64, the angular ladder N_theta = 32, 64, 128 at dr = 2e-3, and the eps = 0.05 run is at
 (dr 2e-3, N_theta 64). Every line, tolerance and word of section 7 is unchanged; the m6 2-D words are read on these
 grids and say so. The form rows keep the frozen grids. The 1-D ladder is unchanged for all rows.
+
+## D2 (information runs, not graded), 2026-12-05, written after the graded 1-D outputs and before these runs
+
+The frozen 1-D words are read on the frozen ladder only and are not changed by anything below. Two information
+passes, run after every graded 2-D job (the 2-process cap), each labelled INFORMATION in RESULT.md:
+- (a) A fifth 1-D rung, dr = 6.25e-5, for all six (row, closure), with run1d.py unchanged (outputs to
+  `parts_1d_info.jsonl` and work/), to show whether the quantities that miss the frozen lines (the leading shock's
+  Delta_v at BL3's T_half time, the Pi ratio of a shock next to the vacuum edge, b0.4's T_half_w) keep converging.
+- (b) `info1d.py`: the third current made visible per closure at dr 2.5e-4. Under closure A, the jump the
+  khronon phase acquires at the leading shock, d[theta]/dt = s [v] - [B] (B = v^2/2 + h, s from the shock track),
+  integrated to t_end; under both closures the energy change normalised by the initial kinetic energy as well as by
+  E(0). Shock states are read 8 cells either side of the detected leading shock at every output (5e-4).
