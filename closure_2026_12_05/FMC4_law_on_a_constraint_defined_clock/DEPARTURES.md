@@ -24,3 +24,19 @@ shells' enclosed matter mass was interpolated from the full cumulative sum, whil
 half-own-mass convention. At eps = 0 the leaves then drifted from the matter shells and the known answer KA-f read
 t_fold / t_sc = 1.045 (line: within 0.02 of 1). The leaves now use the same convention, so at eps = 0 they are the
 matter shells exactly. The criteria's KA-f line is unchanged and is graded on the corrected code.
+
+## D2 (2026-12-05, after the graded run's second-route line and before RESULT.md): diagnosing the second-route miss
+
+**What the graded run printed** (`fmc4_numbers.out`, line 16): on the pure matter background of D1, unseeded from
+a = 1e-4, the ODE reads A / g_N = 0.063026 against the analytic eps = 0.062793: relative difference 3.72e-3, over the
+1e-3 line. **The check FAILS as frozen and as amended by D1. By the frozen rule the lane's word is NO VERDICT, and the
+would-be words are printed beside it in RESULT.md.**
+
+**Diagnosis to be run (information only; it does not change the frozen word).** The analytic result keeps only the
+k^2 pi term of the clock equation. The ODE also keeps the cuscuton's H terms, a^2 (3 H Phi + 3 H-dot pi). Relative to
+k^2 pi these are of order (a H / k)^2, and in a matter era their integrand goes as 1/t, so they add a term of order
+(a H / k)^2 ln(t / t_i), large at a = 1e-4 where (a H / k)^2 is about 0.1 at k = 0.1 h/Mpc. The diagnostic
+`fmc4_second_route_D2.py` runs the same equations (a copy of `clock_linear`, matter only) (i) with the H terms
+switched off, where the analytic result is exact and the line 1e-3 must be met; (ii) with the H terms on at
+k = 0.1, 1, 10 h/Mpc, where the difference must fall as (a H / k)^2. If (i) misses 1e-3 the code is wrong and the
+NO VERDICT stands for that reason too.
