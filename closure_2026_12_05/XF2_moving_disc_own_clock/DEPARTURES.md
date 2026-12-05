@@ -98,3 +98,23 @@ Every graded run (H on both grids, U on grid A, the C1, C2, T2 and T3 runs) stay
 trimmed list; runs already finished or running are not restarted.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D6 (2026-12-05, before the affected runs): force cadence by a lag-growth rule; grid cut to the 7 cells nearest gpar 0.25
+
+1. **Force cadence.** The at-rest run of M2e+11_w430 (canonical, XF1's cadence: forces every 10 steps) ran away at
+   t = 102 at r_in next to the axis (net force 5e3 w^2/R_A, speed 40 w); the alt twin stalled the same way. A restoring
+   force applied with a lag tau grows an oscillation of frequency omega at rate omega^2 tau / 2, and omega^2 ~ kq q_total
+   reaches 24 w^2/R_A^2 in the densest phantom cells. Rule (computed per run before it starts, from the start's own
+   charge: the static phantom for H, HM and C1; the background for U): Gamma10 = 0.5 max(kq q_total) (10 dt_cap) t_end;
+   XF1's every-10-steps cadence is kept iff Gamma10 <= 10, otherwise the forces are recomputed at both RK stages (no
+   lag). The finished at-rest runs with Gamma10 2.1-9.5 drifted by 3e-8 to 2.2e-3 (C1 line 0.02), which sets the
+   threshold. Superseded runs (M2e+11_w430 at rest, canonical and alt; M1e+09_w90 canonical H grid A, Gamma10 26.6,
+   stopped mid-run) are moved to work/dev_runs_D1 and rerun under the rule. Gamma10 and the cadence are printed per run.
+2. **Grid cut (criteria section 11 rule).** With the slower cadence the full grid does not fit. Kept, nearest gpar 0.25
+   in |log10(gpar / 0.25)|: M1e+10_w250 (0.273), M1e+09_w150 (0.159), M1e+11_w430 (0.439), M1e+09_w90 (0.441),
+   M1e+08_w90 (0.093), M1e+10_w430 (0.092), M2e+11_w430 (0.702), both footings. Cut: M1e+10_w150 (0.757),
+   M1e+09_w250 (0.057), M1e+11_w250 (1.298), M1e+08_w150 (0.033). Consequences, stated now: no cell with gpar >= 1
+   remains (HE2 cannot be marked; the gpar range graded is 0.09-0.70), and the movers' range above 0.70 (to 1.85) is not
+   computed. Two finished grid-A runs of M1e+08_w150 (canonical H, U) are not graded.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
