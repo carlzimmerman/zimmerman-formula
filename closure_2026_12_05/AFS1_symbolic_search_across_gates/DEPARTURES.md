@@ -32,3 +32,23 @@ Seen: no target value; the incumbent's gate-card known answers (`gatecard_known.
   slopes by a log-log least-squares fit on the grid points in range); on the sealed form-B curves this reproduces the
   sealed bands within 0.08 km/s and 0.0013 in slope, and the sealed chi2 7.72 / 7.01 reproduce.
 - **KiDS incumbent:** KRR1's `M3_formB(f, M_b, z, 3)` is evaluated at z = 0 for every bin (section 8 named no z).
+
+## D4 (2026-12-05, after the controls ran and their first read was printed, before any real read): A1's null is taken WITHOUT the hard filters
+
+Seen: the controls' read only (planted recoveries, scrambled losses, structure controls); no real-data loss. With the
+hard filters on, the scrambled fronts keep few entries: PySR W3 keeps 3 per footing and PySR W0 keeps NONE, so N(k) is
+infinite for W0 and A1 (L <= 0.9 N(k)) would pass any filter-passing real W0 entry by construction. The look-elsewhere
+null measures how well noise can be fitted; the filters are a separate requirement that stays on for every real
+candidate. So N(k) is now the best scrambled SEARCH loss at complexity <= k over ALL scrambled entries that are finite
+on the search rows, with no filter. An unfiltered set contains the filtered one, so this null is lower (stricter) for
+every engine.
+
+## D5 (same time, same numbers seen): the structure tests read NO VERDICT on real data
+
+The frozen structure control on P1 required lm and lx to be the only relevant leaves (Delta R^2_val >= 0.02 for both,
+< 0.02 for the rest). It fails on both footings: ly 0.096, lphi 0.108-0.113, lrho 0.22-0.24, le 0.03. Cause, stated
+after the fact: the six leaves carry four independent quantities (g_N, r, M_sys, g_e), and lx = (lphi - ly) - 2 lm + a
+constant exactly, so dropping one leaf leaves it recoverable from the others and the drop-one Delta R^2 measures the
+interpolant's retraining, not relevance. Section 5 names no consequence for this control; this lane applies the
+planted rule by analogy: engine (a) reads NO VERDICT on real data, and its real-data numbers are printed as
+information only. Engines (b) and (c) are unaffected (their planted forms were recovered).
