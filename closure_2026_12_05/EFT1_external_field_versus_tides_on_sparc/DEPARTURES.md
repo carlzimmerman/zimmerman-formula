@@ -52,3 +52,28 @@ internal acceleration, and the residuals correlate with internal acceleration, s
    unchanged.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D4 (after the second forecast run, under D3; before any data run; that output was not committed)
+
+**What was seen.** Under D3, K2 and K4 PASS everywhere; K3 PASSES in samples A and C full / A undisturbed and FAILS in C
+undisturbed (paired -0.0089 / -0.0090 against b_pred -0.0077 / -0.0078) and in sample K (paired -0.095 to -0.099 against
+b_pred -0.051 to -0.054). Separations: A and C |S| 0.09-0.12; K |S| 1.6-1.8; direct comparison A and C 0.29-0.48, K 3.66-4.61.
+Tide plants: S_T 0.34-0.41 (A), 1.03-1.17 (K). No data slope was formed.
+
+**Cause.** By linearity of least squares, the paired difference b_F1 - b_0 of a realization is exactly the noise-free slope of
+that realization's planted deficits on that realization's design. When U is reassigned between galaxies, the deficit
+delta_i(U) (which depends on galaxy i's own internal acceleration) projects differently on the design, so the permuted mean
+is not the slope the real galaxies would show. K3 as written compared two different quantities. The slope the data would
+show under P1 with the table exact is b_r + b_pred(real design), where b_r is the residuals' own slope (distributed as Z).
+
+**Changes (data run and words):**
+1. **b_BL := mean b_0 + b_pred** (b_pred = the noise-free slope of the real galaxies' P1 deficits at their real U on the
+   real design), and **S := |b_pred| / sd(b_0)**, read as a magnitude (the frozen "S < 2" was written for a positive plant;
+   P1's plant is negative). The permuted F1 / F2 / F3 means stay in the forecast as information on how the slope moves when
+   the field is reassigned or diluted.
+2. **K3** is the identity check: in every realization |(b_F1 - b_0) - slope(delta(U_perm) on X_perm)| <= 1e-10; the mean
+   paired difference beside b_pred(real) is reported as information.
+3. The direct comparison is unchanged from D3 (no-effect line mean s_0; bare-law line mean s_0 + 1, which is the F1 mean by
+   the same linearity).
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
