@@ -61,8 +61,9 @@ LMG = L["LMG"]; FL = list(L["foots"]); VL = list(L["variants"]); IZ0 = int(np.ar
 def node(f, lg, iz=IZ0):
     i = int(np.argmin(np.abs(LMG - lg))); fi, vi = FL.index(f), VL.index("c")
     return {k: float(L[k][fi, vi, i, iz]) for k in ("xs", "xta", "xf", "xset", "mode", "rM")}
-FB = {"mode0": 0, "xset_ge_xta": 0}
+FB = {"mode0": 0, "xset_ge_xta": 0, "beyond_grid_top": 0}
 def radii(f, Mb):
+    if math.log10(Mb) > LMG[-1]: FB["beyond_grid_top"] += 1                         # DEPARTURES D7: nearest node is the grid's top (13.0)
     p = node(f, math.log10(Mb)); r = rM(Mb, A0[f]); rta = p["xta"] * r
     if int(round(p["mode"])) == 0: R3 = 0.535 * p["xf"] * r; FB["mode0"] += 1
     else: R3 = p["xset"] * r
@@ -121,10 +122,11 @@ for k in ("W1", "W2", "W4", "W-C1", "W-C2", "W-C4"): P(f"  {k}: {RES['B'][k]['wo
 def sparc(ups=0.5):
     out = []
     for ln in open(os.path.join(DATA, "SPARC_Lelli2016c.mrt")):
-        if len(ln) < 96 or not ln[:11].strip() or ln.startswith(("Title", "Authors", "Table", "Byte", "Note", "   ")): continue
-        try: Lum = float(ln[34:41]); MHI = float(ln[74:81])
-        except ValueError: continue
-        if Lum > 0: out.append((ln[:11].strip(), (ups * Lum + 1.33 * MHI) * 1e9))
+        if len(ln.rstrip("\n")) != 131: continue                                        # the 175 data rows (fixed width 131)
+        c = ln.split()                                                                   # DEPARTURES D3: the byte table is offset in this file; columns by whitespace
+        try: Lum = float(c[7]); MHI = float(c[13])
+        except (ValueError, IndexError): continue
+        if Lum > 0: out.append((c[0], (ups * Lum + 1.33 * MHI) * 1e9))
     return out
 def groups(star=1.0):
     out = []
@@ -132,18 +134,28 @@ def groups(star=1.0):
         if ln.startswith("#") or ln.startswith("name") or not ln.strip(): continue
         c = ln.rstrip("\n").split("\t"); out.append((c[0], float(c[8]) * 1e12 * star))
     return out
-def xcop():
+NOSTAR = []
+def xcop(star_missing=1.0):                                    # DEPARTURES D2: 5 of 12 clusters have no stellar profile on disk
     from astropy.io import fits
     R5 = json.load(open(os.path.join(DATA, "xcop", "xcop_r500_ettori2019.json"))); out = []; beyond = []
     for nm, d in R5.items():
-        fg = fits.open(os.path.join(DATA, "xcop", nm, f"{nm}_fgas_profile.fits"))[1].data; ms = fits.open(os.path.join(DATA, "xcop", nm, f"{nm}_mstar.fits"))[1].data
-        r5 = d["R500"]; mg = float(np.exp(np.interp(np.log(r5), np.log(fg["RADIUS"]), np.log(fg["MGAS"]))))
-        mst = float(np.exp(np.interp(np.log(r5), np.log(ms["RADIUS"]), np.log(ms["MSTAR"]))))
-        if r5 > fg["RADIUS"][-1] or r5 > ms["RADIUS"][-1]: beyond.append(nm)
-        out.append((nm, mg + mst))
+        if not os.path.isdir(os.path.join(DATA, "xcop", nm)): continue       # the 12 X-COP systems with profiles on disk (criteria section 4)
+        fg = fits.open(os.path.join(DATA, "xcop", nm, f"{nm}_fgas_profile.fits"))[1].data
+        r5 = 1.0; mg = float(np.exp(np.interp(np.log(r5), np.log(fg["RADIUS"]), np.log(fg["MGAS"]))))   # DEPARTURES D6: RADIUS is R/R500 (TUNIT1)
+        msf = os.path.join(DATA, "xcop", nm, f"{nm}_mstar.fits")
+        if os.path.exists(msf):
+            ms = fits.open(msf)[1].data; mst = float(np.exp(np.interp(np.log(r5), np.log(ms["RADIUS"]), np.log(ms["MSTAR"]))))
+            if r5 > ms["RADIUS"][-1]: beyond.append(nm + " (stars)")
+            mb = mg + mst
+        else:
+            if nm not in NOSTAR: NOSTAR.append(nm)
+            mb = mg * star_missing
+        if r5 > fg["RADIUS"][-1]: beyond.append(nm + " (gas)")
+        out.append((nm, mb))
     return out, beyond
 SP_ = sparc(); GR_ = groups(); XC_, XB = xcop()
-P(f"\nPart C. samples: SPARC {len(SP_)}, groups {len(GR_)}, X-COP {len(XC_)} (R500 beyond a profile's last radius, value held at the edge: {XB or 'none'})")
+P(f"\nPart C. samples: SPARC {len(SP_)}, groups {len(GR_)}, X-COP {len(XC_)} (R500 beyond a profile's last radius, value held at the edge: {XB or 'none'}; "
+  f"no stellar profile on disk, gas only (D2): {NOSTAR})"); RES["C"]["xcop_no_stellar_profile"] = list(NOSTAR)
 LINES = {"galaxies": lambda fr: fr <= 0.05, "groups": lambda fr: 0.10 <= fr <= 0.90, "clusters": lambda fr: fr >= 0.80}
 def sort(f, samples, vb):
     res = {}
@@ -161,11 +173,13 @@ for f in FOOTS:
         P(f"  {cls:9s}: retained {b['retained']}/{b['n']} = {b['fraction']:.3f} -> {b['word']}; escape speed R_3 -> r_ta median {np.median(ve):.0f} km/s "
           f"(range {ve.min():.0f}-{ve.max():.0f}); log M_b {b['logMb_range']}")
     frag = {}
-    for nm, smp in (("SPARC Upsilon 0.4", {"galaxies": sparc(0.4)}), ("SPARC Upsilon 0.6", {"galaxies": sparc(0.6)}), ("groups stars x1.3", {"groups": groups(1.3)})):
+    for nm, smp in (("SPARC Upsilon 0.4", {"galaxies": sparc(0.4)}), ("SPARC Upsilon 0.6", {"galaxies": sparc(0.6)}), ("groups stars x1.3", {"groups": groups(1.3)}),
+                    ("clusters stars x1.15 where missing (D2)", {"clusters": xcop(1.15)[0]})):
         r = sort(f, smp, VS[f]); cls = list(smp)[0]; frag[nm] = dict(fraction=r[cls]["fraction"], word=r[cls]["word"])
         P(f"  fragility {nm}: {cls} retained fraction {r[cls]['fraction']:.3f} -> {r[cls]['word']}")
     RES["C"][f]["fragility"] = frag
-    fr_cls = sorted({k.split()[0].replace("SPARC", "galaxies") for k, v in frag.items() if v["word"] != base["galaxies" if k.startswith("SPARC") else "groups"]["word"]})
+    cls_of = lambda k: "galaxies" if k.startswith("SPARC") else ("groups" if k.startswith("groups") else "clusters")
+    fr_cls = sorted({cls_of(k) for k, v in frag.items() if v["word"] != base[cls_of(k)]["word"]})
     passing = [c for c in SAMP if base[c]["word"] == "CONSISTENT"]
     w = "ONE BARRIER SORTS ALL THREE" if len(passing) == 3 else ("ONE BARRIER SORTS " + (", ".join(passing).upper() if passing else "NONE"))
     if fr_cls: w += f" (FRAGILE: {', '.join(fr_cls)})"
@@ -184,6 +198,13 @@ for f in FOOTS:
     oks = all(s["rel"] <= 1e-4 for s in sr); RES["checks"][f"second_route|{f}"] = dict(rows=sr, pass_=bool(oks)); ok_all &= oks
     P("  second route (scipy quad): " + "; ".join(f"{s['cls']} {s['name']} rel {s['rel']:.1e}" for s in sr) + f" -> {'PASS' if oks else 'FAIL'}")
 RES["C"]["fallbacks"] = dict(FB); P(f"\nlayout fallbacks used (counted over every call): {FB}")
+# INFORMATION (POST HOC, DEPARTURES D4): the window of v_b that would make all three class words CONSISTENT
+for f in FOOTS:
+    b_ = RES["C"][f]["base"]; vg = np.array(b_["galaxies"]["vesc_kms"]); vr = np.array(b_["groups"]["vesc_kms"]); vc = np.array(b_["clusters"]["vesc_kms"])
+    lo = max(np.quantile(vg, 0.95), np.quantile(vr, 0.10)); hi = min(np.quantile(vc, 0.20), np.quantile(vr, 0.90))
+    RES["C"][f]["info_window_kms"] = [float(lo), float(hi)] if lo < hi else None
+    P(f"INFORMATION [{f}] (post hoc): v_b window where all three classes read CONSISTENT: "
+      + (f"{lo:.0f}-{hi:.0f} km/s = {lo / (VS[f] / 1e3):.2f}-{hi / (VS[f] / 1e3):.2f} x v*(0)" if lo < hi else "empty"))
 # W-C3 from Part C's galaxy class
 for f in FOOTS:
     RES["B"].setdefault("W-C3", {})[f] = "PASSES BY CONSTRUCTION" if RES["C"][f]["base"]["galaxies"]["word"] == "CONSISTENT" else "OPEN"

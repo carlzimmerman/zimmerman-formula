@@ -1,0 +1,47 @@
+FMC1. KA-v*: v*(0) = 668.54 / 807.93 km/s (JNT2 668.5 / 807.9) -> PASS
+Part A. A1 FRW: U(0) = 0 and dU/d|A|(0) = 0 -> PASSES (the law-clock is inert with I0 = 0; the background is P9's dust + GR + Lambda)
+  A2 linear: S(y) - y^2 = -y**4 (O(y^4)), so U is second order about A = 0 -> PASSES
+  A3 static: d/dt[v^2/2 + Phi + U] = 0 along a path (sympy) -> PASSES: a step U reflects every element with E below its top
+  A4 Solar System: g(1 AU) = 5.930e-03 m/s^2; 1 - S = 0.0e+00 / 0.0e+00 at a_b = a0/100 -> PASSES
+KA-pot: numeric / deep-MOND closed form 1.00612 (g_N/a0 at R_3 1.2e-03); a0 -> 0: numeric / Newton 1.000000 -> FAIL; information: numeric / exact closed form of the law 1.00000000
+KA-node: r_ta at log M_b 10.7308, ISO1's node 1.0036106340 Mpc vs this lane 1.0036106340 -> PASS
+Part B, W3 [canonical]: cost / standing energy = (rho_s / rho_ph)(v_b/c)^2/2 per B21 bin: 6.94e-09 (R_3 63 kpc), 8.17e-09 (R_3 92 kpc), 9.17e-09 (R_3 111 kpc), 9.89e-09 (R_3 129 kpc) -> PAYABLE IN BUDGET (TRANSFER NOT COMPUTED)
+Part B, W3 [alt]: cost / standing energy = (rho_s / rho_ph)(v_b/c)^2/2 per B21 bin: 9.21e-09 (R_3 63 kpc), 1.08e-08 (R_3 92 kpc), 1.22e-08 (R_3 111 kpc), 1.31e-08 (R_3 129 kpc) -> PAYABLE IN BUDGET (TRANSFER NOT COMPUTED)
+  W1: OPEN -- the law is not limited by the cold share (by construction), but the law-clock's phantom charge has zero cosmic mean and must be compensated somewhere; E17 (NOGO1 door H5) graded a Gauss-neutral layer around each system (the exterior is 5-28 % of the law at 100 kpc); whether form C's dynamics place the compensation that close is not computed
+  W2: BYPASSED BY CONSTRUCTION, conditional on W-C1 -- exclusion is by U, not by a stiffness; sigma keeps one stiffness (P9) everywhere
+  W4: NOT NEEDED -- nothing converts; the kicked cold field carries the energy as its own motion
+  W-C1: OPEN (decisive) -- below the law-clock's Jeans length 1/mu_K (10 Mpc) the clock is not geodesic on the web; there the law and U would both be on (growth enhanced; the cold field expelled from the web); not computed
+  W-C2: SHARED WITH FORM B -- a single-stream scalar cannot multistream; the clusters' collisionless reading (Bullet) is the same open question as for form B's reference layout
+  W-C4: STATED -- a_b = a0/100 is one new choice; v_b reuses v*(0)
+
+Part C. samples: SPARC 175, groups 20, X-COP 12 (R500 beyond a profile's last radius, value held at the edge: none; no stellar profile on disk, gas only (D2): ['A1644', 'A2255', 'A3158', 'A3266', 'RXC1825'])
+
+================ [canonical] v_b = v*(0) = 668.5 km/s
+  galaxies : retained 0/175 = 0.000 -> CONSISTENT; escape speed R_3 -> r_ta median 200 km/s (range 64-554); log M_b [7.69, 11.43]
+  groups   : retained 20/20 = 1.000 -> INCONSISTENT; escape speed R_3 -> r_ta median 1009 km/s (range 832-1431); log M_b [12.13, 13.06]
+  clusters : retained 12/12 = 1.000 -> CONSISTENT; escape speed R_3 -> r_ta median 2353 km/s (range 2004-2730); log M_b [13.65, 14.18]
+  fragility SPARC Upsilon 0.4: galaxies retained fraction 0.000 -> CONSISTENT
+  fragility SPARC Upsilon 0.6: galaxies retained fraction 0.000 -> CONSISTENT
+  fragility groups stars x1.3: groups retained fraction 1.000 -> INCONSISTENT
+  fragility clusters stars x1.15 where missing (D2): clusters retained fraction 1.000 -> CONSISTENT
+  PART C WORD [canonical]: ONE BARRIER SORTS GALAXIES, CLUSTERS
+  twins: T-up (v_b x 10) clusters retain 0.000 -> INCONSISTENT; T-down (v_b / 10) galaxies retain 0.983 -> INCONSISTENT -> PASS (both bite)
+  second route (scipy quad): galaxies NGC6195 rel 4.0e-10; groups IC1633 rel 7.8e-10; clusters A2255 rel 7.8e-10 -> PASS
+
+================ [alt] v_b = v*(0) = 807.9 km/s
+  galaxies : retained 0/175 = 0.000 -> CONSISTENT; escape speed R_3 -> r_ta median 210 km/s (range 67-581); log M_b [7.69, 11.43]
+  groups   : retained 20/20 = 1.000 -> INCONSISTENT; escape speed R_3 -> r_ta median 1056 km/s (range 872-1497); log M_b [12.13, 13.06]
+  clusters : retained 12/12 = 1.000 -> CONSISTENT; escape speed R_3 -> r_ta median 2463 km/s (range 2098-2857); log M_b [13.65, 14.18]
+  fragility SPARC Upsilon 0.4: galaxies retained fraction 0.000 -> CONSISTENT
+  fragility SPARC Upsilon 0.6: galaxies retained fraction 0.000 -> CONSISTENT
+  fragility groups stars x1.3: groups retained fraction 1.000 -> INCONSISTENT
+  fragility clusters stars x1.15 where missing (D2): clusters retained fraction 1.000 -> CONSISTENT
+  PART C WORD [alt]: ONE BARRIER SORTS GALAXIES, CLUSTERS
+  twins: T-up (v_b x 10) clusters retain 0.000 -> INCONSISTENT; T-down (v_b / 10) galaxies retain 0.966 -> INCONSISTENT -> PASS (both bite)
+  second route (scipy quad): galaxies NGC6195 rel 3.6e-10; groups IC1633 rel 7.0e-10; clusters A2255 rel 7.0e-10 -> PASS
+
+layout fallbacks used (counted over every call): {'mode0': 0, 'xset_ge_xta': 0, 'beyond_grid_top': 84}
+INFORMATION [canonical] (post hoc): v_b window where all three classes read CONSISTENT: 881-1316 km/s = 1.32-1.97 x v*(0)
+INFORMATION [alt] (post hoc): v_b window where all three classes read CONSISTENT: 923-1377 km/s = 1.14-1.70 x v*(0)
+W-C3 (Solar System, from the galaxy class): {'canonical': 'PASSES BY CONSTRUCTION', 'alt': 'PASSES BY CONSTRUCTION'}
+A check failed: NO VERDICT on the words above.
