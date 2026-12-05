@@ -41,3 +41,13 @@
 - Change: G7 reads NOT DECIDED (FROM THE LITERATURE (PROVISIONAL)) when a published fit of the theory keeps a
   non-baryonic matter component whose nature (particle or not) is not stated; the frozen PASSES / FAILS branches apply
   only when the source settles it.
+
+## D4 (2026-12-05, before the grading script exists): density bracket inside items 2 and 3
+
+- The frozen text says how the Omega_m bracket enters item 1's word ("at every Omega_m of the bracket") but not items 2
+  and 3. The same convention is applied there: inside a case (SIV-a: 0.25, 0.315, 0.35; SIV-b: 0.045, 0.055) item 2 is
+  DEAD only if row 2a reads EXCLUDES at every Omega_m, SURVIVES only if AGREES at every Omega_m, else NOT DECIDED; item 3
+  FAILS only if row 3a FAILS at every Omega_m, PASSES only if it PASSES at every Omega_m, else NOT DECIDED. Each Omega_m is
+  printed. This is the convention least able to kill.
+- Row 3c (lunar) is computed at the SIV papers' own Omega_m = 0.30 (psi0 = 0.331, their 0.92 cm/yr) and at each case's
+  values beside it.
