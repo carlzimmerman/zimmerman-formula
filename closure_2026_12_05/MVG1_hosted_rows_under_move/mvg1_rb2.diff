@@ -1,0 +1,13 @@
+39,40c39,40
+<         "DP": dict(a=True, b=True, ddex=0.2), "C6": dict(a=True, b=True, cap=True), "MUTATE": dict(a=True, b=True, twin=True)}
+< CFGR = dict(a=False, b=False, hdex=0.0, ddex=0.0, cap=False, twin=False); CFGR.update(RUNS[RUN])
+---
+>         "DP": dict(a=True, b=True, ddex=0.2), "C6": dict(a=True, b=True, cap=True), "MUTATE": dict(a=True, b=True, twin=True), "MOVE": dict(a=True, b=True, move=True)}
+> CFGR = dict(a=False, b=False, hdex=0.0, ddex=0.0, cap=False, twin=False, move=False); CFGR.update(RUNS[RUN])
+43c43
+< TAG = "rgd1_run_" + RUN
+---
+> TAG = "mvg1_run_" + RUN
+285a286,287
+>     if CFGR["move"]:   # MVG1, CQ2 = MOVE: the swept state, hosted phantom removed (r_J -> 0 gives g = g_N)
+>         return np.full(np.broadcast_shapes(np.shape(y), np.shape(K)), 1e-30)
