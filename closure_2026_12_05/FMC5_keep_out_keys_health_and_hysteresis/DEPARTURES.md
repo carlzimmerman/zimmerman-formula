@@ -14,3 +14,22 @@
   grid is the shells' mass per bin, smoothed over 5 bins, with the cosmic mean beyond the outermost cold shell; the
   peculiar field is set to zero beyond the outermost shell. Units kpc, Gyr, Msun. Two processes, each a shard of the
   job list.
+
+## D2 (Part 4 compute and softening; before any graded Part 4 run)
+
+- **Why.** A development run of the frozen model (KA-U0, 1e10, canonical; output discarded) needed more than 4e5 steps
+  (170 s, stopped at z 0.75), because inner shells reached radii far below the galaxy's scale. The full grid (246 runs)
+  would not fit the lane's budget.
+- **Changes.**
+  1. Newtonian gravity is Plummer-softened at the galaxy's Hernquist scale a_h = 0.3 r_M (a = -G M(<r) r / (r^2 +
+     a_h^2)^1.5). R_3 and 100 kpc lie far outside a_h for every system, so the measured masses are not affected by
+     the softening itself; the phantom and U are unsoftened.
+  2. 600 cold and 600 baryon shells (not 1200); a step cap of 3e5 (any run that hits it is flagged and its last snapshot
+     printed).
+  3. The grid is cut as the criteria allow: the full (v_b, p_b) grid and the log wall run on M_b = 1e10, 1e11, the
+     group and the cluster. The primary point (v*(0), a0/100, S2) also runs on M_b = 1e8, 1e9 and 1e12, so the
+     galaxy class at that point has all five masses; at other grid points the galaxy class is read from 1e10 and 1e11
+     only, and RIGHT PHASES there means both read LAW PHASE (stated as a reduced reading). KA-U0 and T-AKEY run on all seven
+     systems; 162 runs in all.
+- KA-E (energy across a step) was rerun with a test-shell angular momentum (pericentre about 10 kpc) after the first
+  version sent the shell through r = 0 of a point mass (energy error 2e8, a singularity of the test, not of the step).
