@@ -1,0 +1,71 @@
+== D1: pure cuscuton on FRW (law sector off) ==
+E_tau (N general): (-3*M_c*Derivative(a(t), t) - N(t)*a(t)*Derivative(V(tau(t)), tau(t)))*a(t)**2
+rho_c = V(tau(t))  p_c = M_c*Derivative(tau(t), t)/N(t) - V(tau(t))
+continuity residual on shell: 0
+E_tau / a^3 at N = 1: -3*M_c*Derivative(a(t), t)/a(t) - Derivative(V(tau(t)), tau(t))
+quadratic V: H^2 (1 - eps) - (2K/3)(rho_rest + V0) minus Friedmann = 0  with eps = 3 K Mc^2 / m^2
+K (rho_c + p_c) / |Hdot| = 3*K*M_c**2/m2  (= eps)
+KA-c1: PASS
+
+== D2: pure cuscuton quadratic action on Minkowski ==
+cuscuton L2 = M_c*(3*Psi(t, x)**2 - 6*Psi(t, x)*Derivative(pi(t, x), t) - Derivative(pi(t, x), x)**2)/2
+coefficient of pi_t^2: 0 ; of pi_x^2: -M_c/2
+KA-c2: PASS
+A_x at first order: Derivative(Phi(t, x), x) - Derivative(pi(t, x), t, x) ; theta at first order: -3*Derivative(Psi(t, x), t) - Derivative(pi(t, x), (x, 2))
+check A_x = d_x(Phi - pi_t): PASS
+
+== D3: the clock equation at linear order about FRW ==
+law-sector part of E_pi (linear): 2*Mp2*chi*(-a(t)*Derivative(Phi(t, x), t, (x, 2)) + a(t)*Derivative(pi(t, x), (t, 2), (x, 2)) - Derivative(Phi(t, x), (x, 2))*Derivative(a(t), t) + Derivative(a(t), t)*Derivative(pi(t, x), t, (x, 2)))
+cuscuton part of E_pi (linear, on the background): (3*Phi(t, x)*a(t)*Derivative(a(t), t) + 3*a(t)**2*Derivative(Psi(t, x), t) + 3*a(t)*pi(t, x)*Derivative(a(t), (t, 2)) - 3*pi(t, x)*Derivative(a(t), t)**2 + Derivative(pi(t, x), (x, 2)))*M(t)*a(t)
+K(Q) part of E_pi (linear, I0 = 0): 2*Mp2*mu_K**2*(3*Phi(t, x)*Derivative(a(t), t) + a(t)*Derivative(Phi(t, x), t) - a(t)*Derivative(pi(t, x), (t, 2)) - 3*Derivative(a(t), t)*Derivative(pi(t, x), t))*a(t)**2
+E_law -/+ d_t[2 chi Mp2 a d_x^2(Phi - pi_t)] residuals: 4*Mp2*chi*(-a(t)*Derivative(Phi(t, x), t, (x, 2)) + a(t)*Derivative(pi(t, x), (t, 2), (x, 2)) - Derivative(Phi(t, x), (x, 2))*Derivative(a(t), t) + Derivative(a(t), t)*Derivative(pi(t, x), t, (x, 2))) | 0
+E_KQ + d_t[2 Mp2 mu_K^2 a^3 (pi_t - Phi)] residual: 0
+E_cus - (1) a^3 M (delta theta - 3 Hdot pi) residual: 2*(3*Phi(t, x)*a(t)*Derivative(a(t), t) + 3*a(t)**2*Derivative(Psi(t, x), t) + 3*a(t)*pi(t, x)*Derivative(a(t), (t, 2)) - 3*pi(t, x)*Derivative(a(t), t)**2 + Derivative(pi(t, x), (x, 2)))*M(t)*a(t)
+E_cus - (-1) a^3 M (delta theta - 3 Hdot pi) residual: 0
+T1 (K(Q), I0 = 0): linear clock equation is d_t(charge) = 0: BITES (conservation reproduced)
+cuscuton term has no time derivative on the charge: (zero charge stays zero) BROKEN
+
+== D4: dispersion relations (Minkowski, Newtonian gauge) ==
+GR quadratic (Newtonian gauge, Minkowski): Mp2*(2*Phi(t, x)*Derivative(Psi(t, x), (x, 2)) + 2*Psi(t, x)*Derivative(Psi(t, x), (x, 2)) - 3*Derivative(Psi(t, x), t)**2 + 3*Derivative(Psi(t, x), x)**2)
+[GR only] det = -4*Mp2**2*k**4
+    omega^2 roots: []; extra propagating modes (degree in omega^2): 0
+[C1 cuscuton + law] det = -2*Mp2*k**2*(3*M_c**2*chi*k**2 + 9*M_c**2*chi*omega**2 + 2*M_c*Mp2*chi*k**4 + 6*M_c*Mp2*chi*k**2*omega**2 - 2*M_c*Mp2*k**4 + 4*Mp2**2*chi*k**4*omega**2)
+    omega^2 roots: [-M_c*k**2*(3*M_c*chi + 2*Mp2*chi*k**2 - 2*Mp2*k**2)/(chi*(9*M_c**2 + 6*M_c*Mp2*k**2 + 4*Mp2**2*k**4))]; extra propagating modes (degree in omega^2): 1
+[C2 CMC multiplier + law] det = -4*Mp2**2*k**6*(chi*k**2 + 3*chi*omega**2 - k**2)
+    omega^2 roots: [-k**2*(chi - 1)/(3*chi)]; extra propagating modes (degree in omega^2): 1
+[C3 (div n)^2 + law] det = -4*Mp2**3*k**6*(beta*chi*k**2 + 3*beta*chi*omega**2 - beta*k**2 + 2*chi*omega**2)
+    omega^2 roots: [-beta*k**2*(chi - 1)/(chi*(3*beta + 2))]; extra propagating modes (degree in omega^2): 1
+[T1 K(Q) + law (I0 = 0)] det = -8*Mp2**3*k**4*omega**2*(chi*k**2 + mu_K**2)
+    omega^2 roots: [0]; extra propagating modes (degree in omega^2): 1
+[T2 wrong-sign cuscuton + law] det = 2*Mp2*k**2*(-3*M_c**2*chi*k**2 - 9*M_c**2*chi*omega**2 + 2*M_c*Mp2*chi*k**4 + 6*M_c*Mp2*chi*k**2*omega**2 - 2*M_c*Mp2*k**4 - 4*Mp2**2*chi*k**4*omega**2)
+    omega^2 roots: [M_c*k**2*(-3*M_c*chi + 2*Mp2*chi*k**2 - 2*Mp2*k**2)/(chi*(9*M_c**2 - 6*M_c*Mp2*k**2 + 4*Mp2**2*k**4))]; extra propagating modes (degree in omega^2): 1
+[law alone on the clock] det = -8*Mp2**3*chi*k**6*omega**2
+    omega^2 roots: [0]; extra propagating modes (degree in omega^2): 1
+-- kinetic sign of the extra mode (Schur complement on the non-pi block) --
+    dynamical field taken as Psi
+[C1 cuscuton + law] det(constraint block) = -2*M_c*Mp2*chi*k**4; S(omega) = (3*M_c**2*chi*k**2 + 9*M_c**2*chi*omega**2 + 2*M_c*Mp2*chi*k**4 + 6*M_c*Mp2*chi*k**2*omega**2 - 2*M_c*Mp2*k**4 + 4*Mp2**2*chi*k**4*omega**2)/(M_c*chi*k**2)
+    coefficient of omega^2 in S (positive = no ghost): (9*M_c**2 + 6*M_c*Mp2*k**2 + 4*Mp2**2*k**4)/(M_c*k**2)
+    dynamical field taken as Psi
+[C2 CMC multiplier + law] det(constraint block) = -2*Mp2*chi*k**6; S(omega) = 2*Mp2*(chi*k**2 + 3*chi*omega**2 - k**2)/chi
+    coefficient of omega^2 in S (positive = no ghost): 6*Mp2
+    dynamical field taken as Psi
+[C3 (div n)^2 + law] det(constraint block) = -2*Mp2**2*beta*chi*k**6; S(omega) = 2*Mp2*(beta*chi*k**2 + 3*beta*chi*omega**2 - beta*k**2 + 2*chi*omega**2)/(beta*chi)
+    coefficient of omega^2 in S (positive = no ghost): 2*Mp2*(3*beta + 2)/beta
+[T1 K(Q) + law (I0 = 0)] det(constraint block) = 0; S(omega) = n/a
+    dynamical field taken as Psi
+[T2 wrong-sign cuscuton + law] det(constraint block) = 2*M_c*Mp2*chi*k**4; S(omega) = (-3*M_c**2*chi*k**2 - 9*M_c**2*chi*omega**2 + 2*M_c*Mp2*chi*k**4 + 6*M_c*Mp2*chi*k**2*omega**2 - 2*M_c*Mp2*k**4 - 4*Mp2**2*chi*k**4*omega**2)/(M_c*chi*k**2)
+    coefficient of omega^2 in S (positive = no ghost): -(9*M_c**2 - 6*M_c*Mp2*k**2 + 4*Mp2**2*k**4)/(M_c*k**2)
+[law alone on the clock] det(constraint block) = 0; S(omega) = n/a
+C1 omega^2 for k^2 >> Mc/Mp2: M_c*(1 - chi)/(2*Mp2*chi)  = K Mc (1 - chi)/chi with K = 1/(2 Mp2): True
+T2 omega^2 for k^2 >> Mc/Mp2: M_c*(chi - 1)/(2*Mp2*chi)
+C3 beta -> oo: k**2*(1 - chi)/(3*chi)  (C2's root)
+
+== D5: a source moving through the clock (C1), linear, Minkowski ==
+A / d_x Phi = M_c*(3*M_c*k**2 + 9*M_c*omega**2 + 2*Mp2*k**4)/(3*M_c**2*k**2 + 9*M_c**2*omega**2 - 6*M_c*Mp2*chi*k**2*omega**2 + 2*M_c*Mp2*k**4 - 6*M_c*Mp2*k**2*omega**2 - 4*Mp2**2*chi*k**4*omega**2 + 12*Mp2**2*chi*k**2*omega**4)
+A / g_N (g_N the Newtonian field of the source) = -M_c*(3*M_c*k**2 + 9*M_c*omega**2 + 2*Mp2*k**4)/(3*M_c**2*chi*k**2 + 9*M_c**2*chi*omega**2 + 2*M_c*Mp2*chi*k**4 + 6*M_c*Mp2*chi*k**2*omega**2 - 2*M_c*Mp2*k**4 + 4*Mp2**2*chi*k**4*omega**2)
+static limit A / g_N = -(3*M_c + 2*Mp2*k**2)/(3*M_c*chi + 2*Mp2*chi*k**2 - 2*Mp2*k**2)  (the law's linear response 1/(1 - chi))
+A / g_N with omega = w k, for k^2 >> Mc/Mp2 (leading): 0
+relative difference from 1/[(1 - chi) - chi omega^2/(K Mc)] as Mc/(Mp2 k^2) -> 0: -3*m_/(2*Mp2*chi - 2*Mp2 + 3*chi*m_)
+A(omega)/A(0) to order omega^2: (9*M_c**3*chi + 12*M_c**2*Mp2*chi*k**2 - 18*M_c**2*Mp2*chi*omega**2 - 6*M_c**2*Mp2*k**2 - 18*M_c**2*Mp2*omega**2 + 4*M_c*Mp2**2*chi*k**4 - 24*M_c*Mp2**2*chi*k**2*omega**2 - 4*M_c*Mp2**2*k**4 - 8*Mp2**3*chi*k**4*omega**2)/(M_c*(9*M_c**2*chi + 12*M_c*Mp2*chi*k**2 - 6*M_c*Mp2*k**2 + 4*Mp2**2*chi*k**4 - 4*Mp2**2*k**4))
+
+checks: {'KA_c1': True, 'KA_c2': True, 'A_linear': True, 'T1_bites': True}  runtime 51.2 s
