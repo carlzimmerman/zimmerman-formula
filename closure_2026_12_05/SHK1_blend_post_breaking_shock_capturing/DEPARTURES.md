@@ -44,3 +44,12 @@ at all (information only; nothing below changes a frozen word), two stronger pla
   plus the 1e-6 checkerboard seed.
 Code: shk_core.py gains EOS kind 'twin2' and theta_flux 'anti'; run2d.py gains variants tEOS2 / tGRID2. No other
 code path changes (checked by rerunning nothing graded).
+
+## D4 (information, not graded), 2026-12-05, written before the runs
+
+At the frozen t_end the leading shock of the form rows sits 0.005-0.008 outside the vacuum edge (b0.8 A: shock
+1.029, front 1.021), so the frozen window ends just as the shock reaches the switch. To see what happens when it
+arrives (shock breakout into the soft side: bounded, or a vacuum catastrophe), `info_long.py` runs the 1-D spherical
+problem to 2 t_end for every row and closure at dr 2.5e-4 and 1.25e-4, printing every 0.005: front radius, leading
+shock radius and Delta_v, charged speed, number of vacuum/charged transitions, compression C, min Pi, finiteness.
+The breakdown flags of section 5 are applied to it as information. Nothing here changes a frozen word.
