@@ -149,3 +149,15 @@ the last checkpoint is reported as information only. The resumed copy of that ru
 runs from their checkpoint) is allowed to finish or fail once; it is not rerun again.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## Compute note C-N1 (2026-12-05; changes no frozen line): pause for the disk floor, and the new floor
+
+The coordinating session set a free-disk floor of 170 GB (decimal) and a work/ limit of 5 GB. Free disk fell from
+195.9 GB to 165.4 GB in about 30 minutes while XF2's work/ held 108 MB and its four processes about 650 MB RSS. XF2
+paused every run near 15:10 UTC (SIGTERM, all checkpointed; launcher stopped) and reported it. While paused, free disk
+held at 165.4 and then 164.1 GB. The coordinator found that the drop is a macOS update snapshot, not a lane. New rule
+for XF2 from 15:20 UTC: floor 157 GB free (decimal); work/ under 1 GB; free disk checked before each batch of runs
+(the launcher checks before every start), and the lane pauses and reports if it is under 157 GB. The paused runs
+resume from their checkpoints unchanged.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
