@@ -1,0 +1,62 @@
+{
+ "KA1": {
+  "a": "P_X + P_XX*phidot0**2",
+  "b": "P_X",
+  "c1": "-P_XX*phidot0/2",
+  "c2": "phidot0*(3*P_XX + P_XXX*phidot0**2)/6",
+  "cs2": "P_X/(P_X + P_XX*phidot0**2)",
+  "residual": "0",
+  "residual_Xn3": "0",
+  "cs2_ok": true,
+  "c1_negative": true,
+  "PASS": true
+ },
+ "TW1": {
+  "residual": "4*(-P_X**3*(P_X + P_XX*phidot0**2)**3 + 1)/(P_X**(3/2)*P_XX**2*phidot0**2*(P_X + P_XX*phidot0**2)**(3/2))",
+  "KA1_PASS_under_planted_error": false,
+  "BITES": true
+ },
+ "KA3": {
+  "L2_residual_vs_record": "0",
+  "L2_PASS": true,
+  "dispersion": {
+   "det": "k**2*(G*k**2*mu**2*omega2 + K**2*rho*(-M*k**2 + M*mu**2 + k**2) + K*(-G*k**4*rho + G*k**2*mu**2*rho + M*mu**2*omega2 + k**2*omega2))/K**2",
+   "roots": [
+    "K*rho*(G*k**4 - G*k**2*mu**2 + K*M*k**2 - K*M*mu**2 - K*k**2)/(G*k**2*mu**2 + K*M*mu**2 + K*k**2)"
+   ],
+   "target": "rho*(-K + k**2/(mu**2/K + k**2/(K*M*(G*k**2/(K*M) + 1))))",
+   "PASS": true,
+   "V_mu0": "(G*k**2 + K*M - K)/k**2",
+   "V_mu0_closed_form_ok": true
+  },
+  "PASS": true
+ },
+ "vertices": {
+  "V1_coeff_dD_gradsig2": "-1/2",
+  "V1_coeff_dphi_gradsig2": "mu_K**2/(2*K)",
+  "V1_coeff_dsigt_gradsig2": "-mu_K**2/(2*K)",
+  "V2_coeff_dD3": "-gamma_L*Subs(Derivative(f(_xi_1), (_xi_1, 3)), _xi_1, Dbar/b)/(6*b)",
+  "W3_terms": "K*dP_x*(-K**2*Pbar**2*dP_x**2*Subs(Derivative(W(_xi_1), (_xi_1, 3)), _xi_1, K*Pbar) - 3*K*Pbar*(dP_y**2 + dP_z**2)*Subs(Derivative(W(_xi_1), (_xi_1, 2)), _xi_1, K*Pbar) + 3*(dP_y**2 + dP_z**2)*Subs(Derivative(W(_xi_1), _xi_1), _xi_1, K*Pbar))/(6*Pbar**2)"
+ },
+ "V1_is_minus_drho_tot_gradsig2_over_2": true,
+ "TW2": {
+  "vertices": {
+   "V1_coeff_dD_gradsig2": "0",
+   "V1_coeff_dphi_gradsig2": "0",
+   "V1_coeff_dsigt_gradsig2": "0",
+   "V2_coeff_dD3": "-gamma_L*Subs(Derivative(f(_xi_1), (_xi_1, 3)), _xi_1, Dbar/b)/(6*b)",
+   "W3_terms": "K*dP_x*(-K**2*Pbar**2*dP_x**2*Subs(Derivative(W(_xi_1), (_xi_1, 3)), _xi_1, K*Pbar) - 3*K*Pbar*(dP_y**2 + dP_z**2)*Subs(Derivative(W(_xi_1), (_xi_1, 2)), _xi_1, K*Pbar) + 3*(dP_y**2 + dP_z**2)*Subs(Derivative(W(_xi_1), _xi_1), _xi_1, K*Pbar))/(6*Pbar**2)"
+  },
+  "V1_vanishes": true,
+  "BITES": true
+ },
+ "B1": {
+  "det_mu0": "k**4*omega2/K",
+  "det_mu": "k**2*omega2*(k**2 + mu**2)/K",
+  "identically_zero_mu0": false,
+  "identically_zero_mu": false,
+  "cubic_V1_on_B1": "-(dD - mu_K^2 dXi1/K) |grad dsig|^2 / 2 (background-independent; non-zero)"
+ },
+ "ALL_KA_PASS": true,
+ "ALL_TWINS_BITE": true
+}

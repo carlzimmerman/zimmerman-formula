@@ -1,0 +1,13 @@
+KSC1 symbolic part
+KA1 k-essence: a = P_X + P_XX*phidot0**2, b = P_X, c1 = -P_XX*phidot0/2, c2 = phidot0*(3*P_XX + P_XXX*phidot0**2)/6
+KA1 residual (1/g1)^2 - [2 sqrt(w c_s)/(1-c_s^2)]^2 = 0; X^3 instance 0; c_s^2 ok True; PASS True
+TW1 (power +3/2): KA1 PASS = False -> twin bites: True
+KA3 L2 vs record residual = 0; dispersion root = rho(k^2/chi - K): True; V(mu=0) = (G*k**2 + K*M - K)/k**2 closed form ok True
+V1: coefficient of dD |grad dsig|^2 (x-component) = -1/2; of dphi = mu_K**2/(2*K); of dsig_t = -mu_K**2/(2*K)
+V2: coefficient of dD^3 = -gamma_L*Subs(Derivative(f(_xi_1), (_xi_1, 3)), _xi_1, Dbar/b)/(6*b)
+W3 (cubic in dP alone) = K*dP_x*(-K**2*Pbar**2*dP_x**2*Subs(Derivative(W(_xi_1), (_xi_1, 3)), _xi_1, K*Pbar) - 3*K*Pbar*(dP_y**2 + dP_z**2)*Subs(Derivative(W(_xi_1), (_xi_1, 2)), _xi_1, K*Pbar) + 3*(dP_y**2 + dP_z**2)*Subs(Derivative(W(_xi_1), _xi_1), _xi_1, K*Pbar))/(6*Pbar**2)
+V1 == -(dD - mu^2 dXi1/K)|grad dsig|^2/2 exactly: True
+TW2 (no |grad sigma|^2/2 in Xi): V1 coefficients 0, 0, 0 -> vanishes True; bites True
+B1 Minkowski: plane-wave determinant (mu = 0) = k**4*omega2/K; identically zero: False
+B1 Minkowski: with mu_K: det = k**2*omega2*(k**2 + mu**2)/K; identically zero: False
+ALL KA PASS (KA1, KA3): True; ALL TWINS BITE: True
