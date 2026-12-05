@@ -49,3 +49,13 @@ the frozen plan (stage A up to 2,000 fits; about 14,000 CPU-s of calibration per
    NO WORD (COMPUTE), with the remaining job list. Calibration counts and marks of every calibrated cell stay as frozen.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## C3 (compute note): up to 4 processes at 1.5 GB each
+
+On the coordinating session's word (workers measured at 0.79-0.90 GB peak resident): up to 4 processes, each at most 1.5 GB
+resident (checked on each stage's first chunk), under the same memory / swap / disk checks; back to 2 if memory free falls
+under 35 %. The extra processes are used to run, after the BL cells in D1's order, the TP6 sampling-noise test and the TP6
+calibrations, so that no cell ends as NO WORD (COMPUTE); if even 4 processes cannot finish in about 8 hours, the coordinating
+session is told which cells would be left before they end on compute.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
