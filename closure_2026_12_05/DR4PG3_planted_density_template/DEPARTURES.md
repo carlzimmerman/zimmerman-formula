@@ -37,3 +37,34 @@ low-velocity tail (where vtilde is noise-dominated and the A-information is smal
 and K8 measure.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D2 (2026-12-05, before any calibration fit): the companion states' A-response is a per-pair, per-state shift measured in the forward model, not a 256-sky density difference
+
+**What had been seen.** After D1 (committed 5da461c0e6): the TP6c smoke and diagnostic fits on single mock skies only
+(NR 0, NR 1, P_TP6c 0 and 1, C 0 and C 1, TP6c; plus the L2 bound 0.121). No calibration fit had been run; no line of
+section 7 had been evaluated; no data velocity had been read.
+
+**What went wrong.** No-companion part after D1: NR 0 reads -0.046 +- 0.132 (second path -0.020 +- 0.132), NR 1
+-0.152 +- 0.153, P_TP6c 0 and 1 read 1.104 +- 0.113 and 0.990 +- 0.123 for truth 1. The companion part did not hold: C 1
+(Newtonian pairs with companions) read A = 1.78 +- 0.02 at LC, C 0 read +0.077 +- 0.055. The 256-sky control-variate
+differences Delta_k are not small: the companion draws do not stay common between nodes (a boost changes which draws the
+window cut rejects, and every redraw redraws the companions), so Delta_k carries the full sampling noise of a 256-sky
+density, up to the peak of a single kernel (3.3) for both-star cells with one draw. Interpolated in A, that noise gives the
+companion likelihood sharp A-structure, the same failure as D1 in the bulk, where a taper cannot remove it.
+
+**Change.** For the one-star (S) and both-star (B) states the density is DR4PG2's table at a shifted argument,
+  S_{i,b}(y; A) = S_PG2,i,b(y - delta_S,i(A)),  B_{i,b}(y; A) = B_PG2,i,b(y - delta_B,i(A)),
+where delta_{s,i}(A_k) at the nodes is measured in the forward model with the template inside it (acting on the wide
+orbit only, the wobble unboosted): the median over the 256 paired table skies (this lane's companion node skies at A_k and
+DR4PG2's T skies 0-255 at A = 0, same seeds) of x(A_k) - x(0), over draws of pair i in state s in both skies with
+vtilde < 6 in both (one-star: codes 1 or 2, matched code). Shrinkage for sparse states, m = 20 pseudo-draws:
+delta_S toward the same pair's no-companion-state median delta_0 (code 0 draws of the same skies), delta_B toward the
+shrunk delta_S; a pair with no matched draw at all takes the target. delta(0) = 0; between nodes delta is interpolated
+with the same Catmull-Rom weights; derivatives in y from DR4PG2's table channels and in A from the weights. The
+goodness of fit uses DR4PG2's cumulative tables at the same shifted argument. The no-companion state keeps the planted
+densities of section 3.3 with D1. The companion-state weights, f and RUWE-bin conditioning are unchanged; the response is
+one per pair and state (not per RUWE bin), an approximation stated here and measured by K7. The Delta tables built under
+section 3.3 are not used. The second path implements the same with its own medians read from the same delta files and its
+own interpolation.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
