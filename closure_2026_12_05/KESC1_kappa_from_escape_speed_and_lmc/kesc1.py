@@ -154,12 +154,13 @@ def vcurve(kappa, foot, s, h, R):
     return np.sqrt(np.maximum(R * g_in(mix_of(s), a0_of(kappa, foot), R, h), 0))
 
 
-def ccov(M, st):
-    u = NORM * M
-    return np.diag(st ** 2 + (FLOOR * M) ** 2) + np.outer(u, u)
+def ccov(M, st, norm=None, floor=None):
+    norm = NORM if norm is None else norm; floor = FLOOR if floor is None else floor
+    u = norm * M
+    return np.diag(st ** 2 + (floor * M) ** 2) + np.outer(u, u)
 
 
-def fisher_curve(foot, R=None, st=None):
+def fisher_curve(foot, R=None, st=None, norm=None, floor=None):
     """F over (ln kappa, ln s, h) at the fiducial, KDR4's covariance with the model in place of V."""
     R = CR if R is None else R; st = CST if st is None else st
     M0 = vcurve(0.5, foot, 1.0, 0.0, R)
@@ -167,7 +168,7 @@ def fisher_curve(foot, R=None, st=None):
     J = np.vstack([(vcurve(0.5 * math.exp(d), foot, 1.0, 0.0, R) - vcurve(0.5 * math.exp(-d), foot, 1.0, 0.0, R)) / (2 * d),
                    (vcurve(0.5, foot, math.exp(d), 0.0, R) - vcurve(0.5, foot, math.exp(-d), 0.0, R)) / (2 * d),
                    (vcurve(0.5, foot, 1.0, 0.25, R) - vcurve(0.5, foot, 1.0, -0.25, R)) / 0.5]).T
-    return J.T @ np.linalg.solve(ccov(M0, st), J)
+    return J.T @ np.linalg.solve(ccov(M0, st, norm, floor), J)
 
 
 def sig0(F, prior_diag):
@@ -354,7 +355,7 @@ def lmc_section(RES):
                 cols["g"] = (fn(0.0, 0.0, d) - fn(0.0, 0.0, -d)) / (2 * d)
             pri = {"M": 0.30, "i": math.radians(5.0), "g": 0.10, "neq": 0.05, "bar": 0.20}
 
-            def sk(use):
+            def sk(use, pri=pri):
                 if np.max(np.abs(cols["k"])) < 1e-6:
                     return float("inf")
                 names = ["k"] + list(use)
@@ -367,6 +368,11 @@ def lmc_section(RES):
             P(f"    sigma(kappa)/kappa, 5 % errors at 1-8 kpc: statistical only {stat:.3f}; with each term alone: "
               + ", ".join(f"{t} {alone[t]:.3f}" for t in terms) + f"; all terms {allt:.3f}")
             res_f["reading_" + name] = dict(dlnv_dlnk=dk.tolist(), stat=stat, alone=alone, all=allt)
+            if name == "K":
+                pri2 = dict(pri); pri2["i"] = math.radians(1.0); pri2["M"] = 0.10
+                tight = sk(terms, pri2)
+                P(f"    [D2, information] reading K, all terms with inclination prior 1 deg and mass prior 10 %: {tight:.3f}")
+                res_f["reading_K"]["D2_tight"] = tight
         out[f] = res_f
     # word
     def kdep(rd):
@@ -457,6 +463,9 @@ def main():
                 P(f"   {nm:5s} {int(e * 100):2d} %: escape sigma(kappa)/kappa {se:.4f} (convention known: {se0:.4f}; T1 {'ok' if t1 else 'FAIL'});"
                   f" ratio to curve {r:.2f} -> {word_esc(r)}")
         Fe = fisher_esc(D, dconv, SCEN["Xall"], 0.05)
+        one = {n: ellipse(Fe, pr)[0] for n, pr in (("s only", [None, S_PRI, 0, 0]), ("h only", [None, 0, H_PRI, 0]), ("t only", [None, 0, 0, T_PRI]), ("none", [None, 0, 0, 0]))}
+        P(f"   [D2, information] escape Xall 5 %, one nuisance free at a time: " + ", ".join(f"{k} {v:.4f}" for k, v in one.items()))
+        RES.setdefault("D2", {}).setdefault(f, {})["esc_one_nuisance"] = one
         se_flat, sse, rhoe = ellipse(Fe, [None, np.inf, H_PRI, T_PRI])
         Fj = Fc + Fe
         sj_flat, ssj, rhoj = ellipse(Fj, [None, np.inf, H_PRI, T_PRI])
@@ -485,6 +494,10 @@ def main():
         Sext = np.concatenate([CST, fr * vcurve(0.5, f, 1.0, 0.0, np.arange(CR[-1] + dR, 40.0 + 1e-9, dR))])
         Fx = pad3to4(fisher_curve(f, Rext, Sext))
         ext = {lab: ellipse(Fx, [None, p, H_PRI, 0])[0] for lab, p in (("10.5 %", 0.105), ("5 %", 0.05), ("2 %", 0.02), ("fixed", 0))}
+        d2 = {lab: ellipse(pad3to4(fisher_curve(f, norm=nm, floor=fl)), [None, S_PRI, H_PRI, 0])[0]
+              for lab, nm, fl in (("no normalisation", 0.0, FLOOR), ("no floor", NORM, 0.0), ("neither", 0.0, 0.0))}
+        P(f"[{f}] [D2, information] curve with the census prior: " + ", ".join(f"{k} {v:.4f}" for k, v in d2.items()))
+        RES.setdefault("D2", {}).setdefault(f, {})["curve_terms"] = d2
         P(f"[{f}] sigma(kappa)/kappa by stellar-mass prior: " + ", ".join(f"{k} {v:.4f}" for k, v in row.items()))
         P(f"[{f}] curve extended to 40 kpc ({len(Rext) - len(CR)} extra bins, spacing {dR:.3f} kpc, frac stat {fr:.4f}): "
           + ", ".join(f"{k} {v:.4f}" for k, v in ext.items()) + "  [distance scale beyond ~13 kpc NOT in this error model: MWD1, OCR1]")
