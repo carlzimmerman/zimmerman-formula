@@ -1,0 +1,38 @@
+# XF2 departures (append-only; each entry committed alone, before it is used)
+
+POST HOC, information only; adopts nothing. kappa = 1/2 and 5.41 FITTED. Footings never pooled.
+
+## D1 (2026-12-05, before any known-answer or grid run): core treatment, run length, graded time, near-vacuum cells, KA4, l = 1 line, readout split
+
+Found in three development runs of the cell M1e+10_w250 (canonical, grid A; H, U and the no-wind hold; not graded,
+moved to work/dev_runs_D1, git-ignored) and in static solves of three cells. No grid number existed when this was written.
+
+1. **Disc core.** With a uniform face-0 flux f_in the disc's static phantom carried a spurious charge of -5e3 rho_h in
+   the first radial cell (the isolated disc showed it too, so it is not the host field). Negative total charge is
+   dynamically unstable in the A1 system as evolved (a frame displacement xi gives xi'' = -kq (q + s)(k^2/(k.J.k) - 1) k (k.xi),
+   with k^2/(k.J.k) > 1, so q + s < 0 grows): the H run ran away at t = 26.7 from that cell, the mechanism of XF1's B3/B4
+   hold runaway. Change: the disc's face-0 flux is its own Newtonian radial field at r_in per theta (one Poisson solve on
+   the grid extended 80 cells inward), and the first cell's static phantom is set equal to the second cell's, the core
+   taking the rest of the Gauss flux through face 0. For any such choice chi = phi_b + Phi_q still holds exactly, so the
+   static state stays a fixed point of the kernel (residual 9e-13 measured). After the change the only negative-charge
+   regions are the hosted state's own EFE cones (1 + s down to -23, r 12-40 R_A, downstream hemisphere), on both the disc
+   and the point mass; they are reported, and their growth rate (kq |q + s| <= 5e-4 there) is too slow to matter in a run.
+2. **Run length.** t_end = 10 r_max / w (was 5). The standing-clock front moves inward at about w/2 from r_s = 1.5 r_max,
+   reaches the centre near 3 r_max and the swept shell leaves the readout spheres later; at 5 r_max the development run
+   ended mid-transient (f at 1 R_A fell from 0.87 to 0.02 in the last 10 % of the run).
+3. **Graded time t_g = t_end for every cell.** When the wind reaches the readouts is set by r_s, a choice of the start,
+   not by the group, so grading at t_cross would grade the start. f at t_cross and t_strip are reported beside t_cross as
+   information.
+4. **Near-vacuum cells.** Downstream of the standing region the wind leaves a rarefied gap (q to 1e-4 rho_h). In cells
+   with q < 1e-6 rho_h the frame speed is clipped to 5 w (the only clip), counted per run; C3 flags cells with
+   q <= 1e-6 rho_h or |w| >= 5 w (was q <= 1e-8).
+5. **KA4.** The planted hedgehog's charge starts leaving through r_out at t = 0, so its centroid is not a clean speed. KA4
+   uses a planted tracer ring (centre R = z = 10 R_A, width 1.5 R_A) with every force off: its centroid must move at w to
+   2 % over t in [0, 15]. The planted hedgehog with every force off is run and its f(t) reported (information).
+6. **C1's l = 1 line** applies to the drift from the start's own value: the hosted static phantom carries an EFE dipole
+   (l = 1 ratio 0.276 at M1e+10_w250), so the line is |l1(t) - l1(0)| <= 1e-2.
+7. **Readout split (reported, not graded).** Beside the graded total f: f_s, the phantom tracer plus the core, and
+   f_q = f - f_s, the compression of the host background charge (the standing region's background is swept into a
+   shell by the front and passes through the spheres).
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
