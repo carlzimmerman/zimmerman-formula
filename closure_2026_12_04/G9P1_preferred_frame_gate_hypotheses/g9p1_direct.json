@@ -1,0 +1,121 @@
+{
+ "lane": "G9P1",
+ "criteria": "880b74911f",
+ "mutate": false,
+ "checks": {
+  "KA0": {
+   "ok": true,
+   "detail": "G_N=G gamma=1 a=-4 b=1"
+  },
+  "KA1": {
+   "ok": true,
+   "detail": "alpha1+4alpha=0; alpha2-lit=0; G_N-G/(1-alpha/2)=0; gamma=1"
+  },
+  "TW2_bites": {
+   "ok": true,
+   "detail": "alpha2 - planted = 2*alpha/(alpha - 2)"
+  },
+  "KA2": {
+   "ok": true,
+   "detail": "h00 - record hedgehog = 0; h_xx - h00 (Phi - Psi) = 0"
+  },
+  "T1_solved_exact": {
+   "ok": true,
+   "detail": "alpha1=0 alpha2=0 gamma=1 G_N=G P=[0, 0, 0]"
+  },
+  "T1_metric_equals_GR": {
+   "ok": true,
+   "detail": "differences [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+  },
+  "TW1_bites": {
+   "ok": true,
+   "detail": "planted P_i d_t h_0i: the linear system has no solution (the read alpha1 = alpha2 = 0 is not returned)"
+  },
+  "TW1b_bites": {
+   "ok": true,
+   "detail": "alpha1 = -32*pi*G/(4*pi*G + k_x**2*s + k_z**2*s)"
+  },
+  "T3_alpha1_equals_X15": {
+   "ok": true,
+   "detail": "alpha1 + 4 eta(k) = 0 (information row)"
+  }
+ },
+ "khronon_linear": {
+  "a": [
+   "0",
+   "-Derivative(h00(t, x, y, z), x)/2 - Derivative(chi(t, x, y, z), t, x)",
+   "-Derivative(h00(t, x, y, z), y)/2 - Derivative(chi(t, x, y, z), t, y)",
+   "-Derivative(h00(t, x, y, z), z)/2 - Derivative(chi(t, x, y, z), t, z)"
+  ],
+  "theta": "-Derivative(chi(t, x, y, z), (x, 2)) - Derivative(chi(t, x, y, z), (y, 2)) - Derivative(chi(t, x, y, z), (z, 2)) - Derivative(h01(t, x, y, z), x) - Derivative(h02(t, x, y, z), y) - Derivative(h03(t, x, y, z), z) + Derivative(h11(t, x, y, z), t)/2 + Derivative(h22(t, x, y, z), t)/2 + Derivative(h33(t, x, y, z), t)/2",
+  "Qm1": "h00(t, x, y, z)/2 + Derivative(chi(t, x, y, z), t)"
+ },
+ "report": {
+  "KA0": {
+   "G_N": "G",
+   "gamma": "1",
+   "a": "-4",
+   "b": "1",
+   "alpha1": "0",
+   "alpha2": "0",
+   "h00_v2_dir": "8*pi*G*M*(k_x**2 - 2*k_z**2)",
+   "residual_h00_shape": "None",
+   "h00_v2_after_gauge_times_k4": "8*pi*G*M*(k_x**2 + k_z**2)"
+  },
+  "KA1": {
+   "G_N": "-2*G/(alpha - 2)",
+   "gamma": "1",
+   "a": "2*alpha - 4",
+   "b": "(-2*alpha**2*lambda - alpha**2 + 2*alpha*lambda - 2*lambda)/(lambda*(alpha - 2))",
+   "alpha1": "-4*alpha",
+   "alpha2": "alpha*(-2*alpha*lambda - alpha + lambda)/(lambda*(alpha - 2))",
+   "h00_v2_dir": "16*pi*G*M*(alpha**2*k_z**2 - alpha*k_x**2*lambda + 5*alpha*k_z**2*lambda + 2*k_x**2*lambda - 4*k_z**2*lambda)/(lambda*(alpha**2 - 4*alpha + 4))",
+   "residual_h00_shape": "None",
+   "h00_v2_after_gauge_times_k4": "-16*pi*G*M*(k_x**2 + k_z**2)/(alpha - 2)"
+  },
+  "KA2": {
+   "h00": "8*pi*G*M*(L_star**2*k_x**2 + L_star**2*k_z**2 + 2)/(L_star**2*(k_x**4 + 2*k_x**2*k_z**2 + k_z**4))",
+   "hxx": "8*pi*G*M*(L_star**2*k_x**2 + L_star**2*k_z**2 + 2)/(L_star**2*(k_x**4 + 2*k_x**2*k_z**2 + k_z**4))"
+  },
+  "T1": {
+   "G_N": "G",
+   "gamma": "1",
+   "a": "-4",
+   "b": "1",
+   "alpha1": "0",
+   "alpha2": "0",
+   "h00_v2_dir": "8*pi*G*M*(k_x**2 - 2*k_z**2)",
+   "residual_h00_shape": "None",
+   "h00_v2_after_gauge_times_k4": "8*pi*G*M*(k_x**2 + k_z**2)",
+   "P": [
+    "0",
+    "0",
+    "0"
+   ],
+   "chi": "4*I*pi*G*M*(-k_x**2*v**2 - k_x**2 + 2*k_z**2*v**2 - k_z**2)/(k_z*v*(k_x**4 + 2*k_x**2*k_z**2 + k_z**4))"
+  },
+  "T2": {
+   "G_N": "G",
+   "gamma": "1",
+   "a": "-4",
+   "b": "1",
+   "alpha1": "0",
+   "alpha2": "0",
+   "h00_v2_dir": "8*pi*G*M*(k_x**2 - 2*k_z**2)",
+   "residual_h00_shape": "None",
+   "h00_v2_after_gauge_times_k4": "8*pi*G*M*(k_x**2 + k_z**2)"
+  },
+  "TW1": "no solution",
+  "TW1b_T3": {
+   "G_N": "G*(4*pi*G + k_x**2*s + k_z**2*s)/(s*(k_x**2 + k_z**2))",
+   "gamma": "1",
+   "a": "4*s*(-k_x**2 - k_z**2)/(4*pi*G + k_x**2*s + k_z**2*s)",
+   "b": "(k_x**2 + k_z**2)**3*(48*pi**2*G**2*lambda + 32*pi**2*G**2 + k_z**4*lambda*s**2)/(k_z**4*lambda*s*(k_x**4 + 2*k_x**2*k_z**2 + k_z**4)*(4*pi*G + k_x**2*s + k_z**2*s))",
+   "alpha1": "-32*pi*G/(4*pi*G + k_x**2*s + k_z**2*s)",
+   "alpha2": "4*pi*G*(12*pi*G*k_x**2*lambda + 8*pi*G*k_x**2 + 12*pi*G*k_z**2*lambda + 8*pi*G*k_z**2 - k_z**4*lambda*s)/(k_z**4*lambda*s*(4*pi*G + k_x**2*s + k_z**2*s))",
+   "h00_v2_dir": "8*pi*G*M*(48*pi**2*G**2*k_z**2*lambda + 32*pi**2*G**2*k_z**2 + 4*pi*G*k_x**4*lambda*s + 8*pi*G*k_x**2*k_z**2*lambda*s + 4*pi*G*k_z**4*lambda*s + k_x**6*lambda*s**2 - 3*k_x**2*k_z**4*lambda*s**2 - 2*k_z**6*lambda*s**2)/(lambda*s**2*(k_x**4 + 2*k_x**2*k_z**2 + k_z**4))",
+   "residual_h00_shape": "None",
+   "h00_v2_after_gauge_times_k4": "8*pi*G*M*(k_z**2*(48*pi**2*G**2*k_z**2*lambda + 32*pi**2*G**2*k_z**2 + 4*pi*G*k_x**4*lambda*s + 8*pi*G*k_x**2*k_z**2*lambda*s + 4*pi*G*k_z**4*lambda*s + k_x**6*lambda*s**2 - 3*k_x**2*k_z**4*lambda*s**2 - 2*k_z**6*lambda*s**2) - (k_x**4 + 2*k_x**2*k_z**2 + k_z**4)*(48*pi**2*G**2*lambda + 32*pi**2*G**2 - 3*k_z**4*lambda*s**2))/(k_z**2*lambda*s**2*(k_x**4 + 2*k_x**2*k_z**2 + k_z**4))"
+  }
+ }
+}
