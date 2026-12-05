@@ -137,10 +137,7 @@ def tertile_groups(lD):
 
 
 def perm_within(groups, n, rng):
-    p = np.arange(n)
-    for g in groups:
-        p[g] = g[rng.permutation(len(g))]
-    return p
+    return rng.permutation(n)            # D3: free joint permutation (groups ignored)
 
 
 def bootstrap(y, X, col, rng, nb=NBOOT):
@@ -219,7 +216,7 @@ def forecast(a, which, rng):
     d_real = delta_of(a["dg"], a["U"])
     bpred = ols(d_real, design(cols_of(a, which)))[1]
     sd_delta = float(np.std(d_real))
-    res = {k: [] for k in ("b0", "bF1", "bF2", "bF3", "s0", "sF1", "cT0", "cTp", "bTleak")}
+    res = {k: [] for k in ("b0", "bF1", "dF1", "idF1", "bF2", "bF3", "s0", "sF1", "cT0", "cTp", "dcT", "bTleak")}
     sdT = float(np.std(a["T"])) if hasT else float("nan")
     for r in range(NREAL):
         p = perm_within(groups, n, rng)
@@ -227,7 +224,8 @@ def forecast(a, which, rng):
         X = design(cols_of(a, which, Up, Tp))
         b0 = ols(a["y"], X); res["b0"].append(b0[1])
         dP = delta_of(a["dg"], Up)
-        res["bF1"].append(ols(a["y"] + dP, X)[1])
+        res["bF1"].append(ols(a["y"] + dP, X)[1]); res["dF1"].append(res["bF1"][-1] - b0[1])
+        res["idF1"].append(abs(res["dF1"][-1] - ols(dP, X)[1]))
         mu = a["U"].mean(); Ut = mu + math.sqrt(0.5) * (Up - mu); Uo = Ut + rng.normal(0, math.sqrt(0.5) * np.std(a["U"]), n)
         res["bF2"].append(ols(a["y"] + delta_of(a["dg"], Ut), design(cols_of(a, which, Uo, Tp)))[1])
         if np.all(np.isfinite(a["Uno"])) and which != "K":
@@ -238,7 +236,7 @@ def forecast(a, which, rng):
             res["cT0"].append(b0[2])
             beta_T = sd_delta
             cp = ols(a["y"] + beta_T * (Tp - Tp.mean()) / sdT, X)
-            res["cTp"].append(cp[2]); res["bTleak"].append(cp[1] - b0[1])
+            res["cTp"].append(cp[2]); res["dcT"].append(cp[2] - b0[2]); res["bTleak"].append(cp[1] - b0[1])
     R = {k: np.array(v) for k, v in res.items()}
     sd0 = float(np.std(R["b0"])); out = dict(n=n, b_pred=float(bpred), sd_delta=sd_delta, mean_delta=float(np.mean(d_real)),
                                              b0_mean=float(R["b0"].mean()), b0_sd=sd0)
@@ -249,12 +247,15 @@ def forecast(a, which, rng):
     lam = float(max(0.0, 1 - np.mean(a["eU"] ** 2) / np.var(a["U"]))) if np.all(np.isfinite(a["eU"])) else float("nan")
     out["lambda_table"] = lam; out["b_dilute_table"] = lam * bpred if lam == lam else float("nan")
     out["K2_pass"] = bool(abs(out["b0_mean"]) < 3 * sd0 / math.sqrt(NREAL))
-    out["K3_pass"] = bool(abs(out["bF1_mean"] - bpred) <= max(0.10 * abs(bpred), 3 * sd0 / math.sqrt(NREAL)))
+    out["dF1_mean"] = float(R["dF1"].mean())
+    out["K3_identity_max"] = float(R["idF1"].max()); out["K3_pass"] = bool(out["K3_identity_max"] <= 1e-10)  # D4
+    out["S_real"] = float(abs(bpred) / sd0); out["b_BL_real"] = float(out["b0_mean"] + bpred)            # D4
     if hasT:
         sdc = float(np.std(R["cT0"])); out["cT0_sd"] = sdc; out["cT_target"] = sd_delta / sdT
         out["cTp_mean"] = float(R["cTp"].mean()); out["S_T"] = float((R["cTp"].mean() - R["cT0"].mean()) / sdc)
         out["leak_b_in_sd0"] = float(R["bTleak"].mean() / sd0)
-        out["K4_pass"] = bool(abs(out["cTp_mean"] - out["cT_target"]) <= 0.10 * abs(out["cT_target"]))
+        out["dcT_mean"] = float(R["dcT"].mean())
+        out["K4_pass"] = bool(abs(out["dcT_mean"] - out["cT_target"]) <= 0.10 * abs(out["cT_target"]))  # D3
         r = np.corrcoef(a["U"], a["T"])[0, 1]; out["corr_UT"] = float(r)
         Xo = np.column_stack(cols_of(a, which)); vif = []
         for j in (0, 1):
@@ -264,9 +265,10 @@ def forecast(a, which, rng):
     return out
 
 
-def word(b, sb, bBL, S):
-    if not (S >= 2): return "NO POWER"
-    z0 = b / sb; z1 = (b - bBL) / sb
+def word(b, sb, bBL, S, bZ=0.0):
+    if not (abs(S) >= 2) or np.sign(S) != np.sign(bBL - bZ): return "NO POWER"
+    z0 = (b - bZ) / sb; z1 = (b - bBL) / sb   # D3: no-effect line from the forecast
+    b = b - bZ; bBL = bBL - bZ
     if abs(z0) < 2 and abs(z1) < 2: return "NO POWER"
     if np.sign(b) != np.sign(bBL) and abs(z0) >= 2: return "OPPOSITE SIGN"
     if abs(z1) < 2 and abs(z0) >= 2: return "UNIFORM-FIELD SLOPE AS THE BARE LAW PREDICTS"
@@ -323,12 +325,13 @@ def main():
                     rng = np.random.default_rng(SEED)
                     o = forecast(a, w, rng); key = f"{f}|{w}|{'und' if u else 'full'}"; J["forecast"][key] = o
                     P(f"[{key}] N {o['n']}; P1 deficit mean {o['mean_delta']:+.4f} sd {o['sd_delta']:.4f} dex; b_pred {o['b_pred']:+.4f}; "
-                      f"Z: b0 {o['b0_mean']:+.4f} +- {o['b0_sd']:.4f}; F1 {o['bF1_mean']:+.4f} (S {o['S_F1']:.2f}); F2 {o['bF2_mean']:+.4f} (S {o['S_F2']:.2f})"
+                      f"Z: b0 {o['b0_mean']:+.4f} +- {o['b0_sd']:.4f}; F1 {o['bF1_mean']:+.4f} (paired {o['dF1_mean']:+.4f}; S {o['S_F1']:.2f}); F2 {o['bF2_mean']:+.4f} (S {o['S_F2']:.2f})"
                       + (f"; F3 {o['bF3_mean']:+.4f} (S {o['S_F3']:.2f})" if 'bF3_mean' in o else "")
-                      + f"; lambda_table {o['lambda_table']:.2f} -> diluted slope {o['b_dilute_table']:+.4f}")
+                      + f"; lambda_table {o['lambda_table']:.2f} -> diluted slope {o['b_dilute_table']:+.4f}"
+                      f"\n    D4: b_BL = {o['b_BL_real']:+.4f}, |S| = {o['S_real']:.2f}; K3 identity max {o['K3_identity_max']:.1e}")
                     P(f"    direct: s0 {o['s0_mean']:+.3f} +- {o['s0_sd']:.3f}; F1 s {o['sF1_mean']:+.3f}; S_direct {o['S_direct']:.2f}; "
                       f"K2 {'PASS' if o['K2_pass'] else 'FAIL'}; K3 {'PASS' if o['K3_pass'] else 'FAIL'}"
-                      + (f"; tide: target c_T {o['cT_target']:+.4f}, recovered {o['cTp_mean']:+.4f}, S_T {o['S_T']:.2f}, leak into b {o['leak_b_in_sd0']:+.2f} sd0; "
+                      + (f"; tide: target c_T {o['cT_target']:+.4f}, recovered (paired) {o['dcT_mean']:+.4f}, S_T {o['S_T']:.2f}, leak into b {o['leak_b_in_sd0']:+.2f} sd0; "
                          f"corr(U,T) {o['corr_UT']:+.2f}, VIF U {o['VIF_U']:.2f} T {o['VIF_T']:.2f}; K4 {'PASS' if o['K4_pass'] else 'FAIL'}" if w != "C" else ""))
         json.dump(J, open(os.path.join(HERE, "eft1_forecast.json"), "w"), indent=1)
         open(os.path.join(HERE, "eft1_forecast.out"), "w").write("\n".join(L) + "\n"); return
@@ -346,11 +349,11 @@ def main():
                     for k in range(NPERM):
                         p = perm_within(groups, n, rng); bp[k] = ols(a["y"], design(cols_of(a, w, a["U"][p], a["T"][p] if w != "C" else None)))[1]
                     pperm = float((1 + np.sum(np.abs(bp) >= abs(coef[1]) - 1e-15)) / (1 + NPERM))
-                    W_ = word(coef[1], sb, fc["bF1_mean"], fc["S_F1"])
-                    o = dict(n=n, b=float(coef[1]), sb=sb, ci=list(ci), p_perm=pperm, word=W_, b_BL=fc["bF1_mean"], S=fc["S_F1"])
+                    W_ = word(coef[1], sb, fc["b_BL_real"], -fc["S_real"] if fc["b_pred"] < 0 else fc["S_real"], fc["b0_mean"])  # D4
+                    o = dict(n=n, b=float(coef[1]), sb=sb, ci=list(ci), p_perm=pperm, word=W_, b_BL=fc["b_BL_real"], S=fc["S_real"], bZ=fc["b0_mean"], s0=fc["s0_mean"], sBL=fc["sF1_mean"])
                     d_real = delta_of(a["dg"], a["U"]); o["b_sweep"] = float(ols(a["dB"], X)[1]); o["n_sweep_moved"] = int(np.sum(a["dB"] < 0))
                     Xd = np.column_stack([np.ones(n), d_real]); s = ols(a["y"], Xd)[1]; ss, sci = bootstrap(a["y"], Xd, 1, rng)
-                    o.update(s=float(s), ss=ss, word_direct=word(s, ss, fc["sF1_mean"], fc["S_direct"]))
+                    o.update(s=float(s), ss=ss, word_direct=word(s, ss, fc["sF1_mean"], fc["S_direct"], fc["s0_mean"]))
                     Xd2 = np.column_stack([d_real] + cols_of(a, w)[1:]); Xd2 = np.column_stack([np.ones(n), Xd2])
                     o["s_cov"] = float(ols(a["y"], Xd2)[1]); o["ss_cov"] = bootstrap(a["y"], Xd2, 1, rng)[0]
                     if w != "C":
@@ -373,8 +376,8 @@ def main():
                     if w == "A" and not u:
                         J["per_galaxy"][f] = [dict(name=info[i]["name"], r=float(a["y"][j]), U=float(a["U"][j]), T=float(a["T"][j]), delta=float(d_real[j]),
                                                    dB=float(a["dB"][j])) for j, i in enumerate(S)]
-                    P(f"[{key}] N {n}: b = {o['b']:+.4f} +- {sb:.4f} (95 % {ci[0]:+.4f} .. {ci[1]:+.4f}; perm p {pperm:.3f}); b_BL {o['b_BL']:+.4f}, S {o['S']:.2f} -> **{W_}**")
-                    P(f"    form B SWEEP projected slope {o['b_sweep']:+.4f} ({o['n_sweep_moved']} moved); direct s = {o['s']:+.3f} +- {ss:.3f} -> {o['word_direct']}; "
+                    P(f"[{key}] N {n}: b = {o['b']:+.4f} +- {sb:.4f} (95 % {ci[0]:+.4f} .. {ci[1]:+.4f}; perm p {pperm:.3f}); no-effect line {o['bZ']:+.4f}, b_BL {o['b_BL']:+.4f}, S {o['S']:.2f} -> **{W_}**")
+                    P(f"    form B SWEEP projected slope {o['b_sweep']:+.4f} ({o['n_sweep_moved']} moved); direct s = {o['s']:+.3f} +- {ss:.3f} (no-effect {o['s0']:+.3f}, bare law {o['sBL']:+.3f}) -> {o['word_direct']}; "
                       f"with covariates {o['s_cov']:+.3f} +- {o['ss_cov']:.3f}"
                       + (f"; tide c_T {o['cT']:+.4f} +- {o['scT']:.4f} -> {o['tword']}" if w != "C" else ""))
                     P("    sensitivities (no word): " + "; ".join(f"{k} {v[0]:+.4f}" + (f" +- {v[1]:.4f}" if isinstance(v, tuple) else "")
