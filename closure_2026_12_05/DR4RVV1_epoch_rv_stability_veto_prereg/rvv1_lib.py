@@ -26,6 +26,7 @@ N_MIN, SPAN_MIN, P_CHI2, Z_TREND, RANGE_Q = 5, 2.0, 0.01, 4.0, 0.995
 T_SPAN = 66.0 / 12.0
 CASES = {"low": (12.0, 1.5), "central": (23.0, 1.0), "high": (40.0, 0.67)}   # (mean transits, error scale k)
 RANGE_SEED = 20261205800
+DROP_SEED = 20261205801
 CRITERIA_COMMIT = "ac219a7d95"
 
 
@@ -73,6 +74,44 @@ def range_table(nmax=120):
 _RT = {}
 
 
+def _drop_stats(x):
+    """x (draws, N) standard normals: drop the most deviant from the mean (unit errors), return chi2 and range of the rest."""
+    m = x.mean(1, keepdims=True)
+    j = np.argmax(np.abs(x - m), 1)
+    keep = np.ones_like(x, bool); keep[np.arange(len(x)), j] = False
+    y = x[keep].reshape(len(x), x.shape[1] - 1)
+    chi2 = ((y - y.mean(1, keepdims=True)) ** 2).sum(1)
+    return chi2, y.max(1) - y.min(1)
+
+
+def drop_table(nmax=120):
+    """D2: 99 % of the dropped-one chi2 and 99.5 % of the dropped-one range, N = 6..nmax (200,000 draws each)."""
+    path = os.path.join(HERE, "rvv1_drop_table.json")
+    if os.path.exists(path):
+        d = json.load(open(path))
+        return {int(k): v for k, v in d["chi2_q99"].items()}, {int(k): v for k, v in d["range_q995"].items()}
+    rng = np.random.default_rng(DROP_SEED)
+    qc, qr = {}, {}
+    for n in range(6, nmax + 1):
+        c = np.empty(200_000); r = np.empty(200_000)
+        for k in range(0, 200_000, 20_000):
+            c[k:k + 20_000], r[k:k + 20_000] = _drop_stats(rng.standard_normal((20_000, n)))
+        qc[n] = float(np.quantile(c, 0.99)); qr[n] = float(np.quantile(r, 0.995))
+    json.dump({"note": "D2: dropped-one statistics of N standard normals, 200,000 draws per N, seed 20261205801",
+               "chi2_q99": qc, "range_q995": qr}, open(path, "w"), indent=0)
+    return qc, qr
+
+
+_DT = {}
+
+
+def drop_lines(n):
+    if not _DT:
+        qc, qr = drop_table(); _DT["c"], _DT["r"] = qc, qr
+    m = min(int(n), max(_DT["c"]))
+    return _DT["c"][m], _DT["r"][m]
+
+
 def range_line(n):
     if not _RT:
         _RT.update(range_table())
@@ -95,16 +134,31 @@ def star_test(t, v, e, f=1.0, double=False, n_invalid_scatter=0, n_all=None):
     ee = f * e
     w = 1.0 / ee ** 2
     vb = np.sum(w * v) / np.sum(w)
+    dropped = False
+    if n >= 6:                                   # D2: drop the single most deviant transit
+        j = int(np.argmax(np.abs(v - vb) / ee))
+        keep = np.arange(n) != j
+        t, v, ee = t[keep], v[keep], ee[keep]
+        w = 1.0 / ee ** 2
+        vb = np.sum(w * v) / np.sum(w)
+        dropped = True
+    nk = len(t)
     chi2 = float(np.sum((v - vb) ** 2 * w))
-    p = float(stats.chi2.sf(chi2, n - 1))
-    X = np.stack([np.ones(n), t - t.mean()], 1)
+    if dropped:
+        c99, r995 = drop_lines(n)
+        p = 0.0 if chi2 > c99 else 1.0           # line form: fails iff chi2 > 99 % of the dropped-one null
+        rline = r995
+    else:
+        p = float(stats.chi2.sf(chi2, n - 1))
+        rline = range_line(n)
+    X = np.stack([np.ones(nk), t - t.mean()], 1)
     A = X.T @ (X * w[:, None])
     cov = np.linalg.inv(A)
     b = cov @ (X.T @ (w * v))
     ztr = float(abs(b[1]) / math.sqrt(cov[1, 1]))
     z = (v - vb) / ee
     R = float(z.max() - z.min())
-    out.update(chi2=chi2, p=p, ztr=ztr, R=R, l1=p < P_CHI2, l2=ztr > Z_TREND, l3=R > range_line(n))
+    out.update(chi2=chi2, p=p, ztr=ztr, R=R, l1=p < P_CHI2, l2=ztr > Z_TREND, l3=R > rline, dropped=dropped)
     out["status"] = "FAIL" if (out["l1"] or out["l2"] or out["l3"] or out["dl"]) else "PASS"
     return out
 
