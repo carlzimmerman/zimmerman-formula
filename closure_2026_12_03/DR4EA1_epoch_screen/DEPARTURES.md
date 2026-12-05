@@ -389,4 +389,5 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
    log; a login stop still gives up). The same tests on the watchdog it replaces fail 7 of 9, as they must.
 4. **Swap**: the new file was installed as a new file (the running watchdog keeps reading its own copy); the running
    watchdog (started 20:55 UTC on 12-04) is ended and the new one started while the fetch runs. Batch 194 had in fact been
-   delivered at 01:24 UTC, before the owner's word.
+   delivered at 01:24 UTC, before the owner's word. Swapped at 02:13 UTC; the new watchdog's start line reads "from the
+   log: 3 restarts in 24 h, last restart's batch 'A1 batch 194'".
