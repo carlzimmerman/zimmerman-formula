@@ -31,3 +31,11 @@ all three P_i, lambda and the scalar keep their perturbations. T2 (already print
 unchanged. Separately, case (d)'s frozen point B3 failed its own consistency check (FC = 0: spatial diffeomorphisms not
 first class, because the frozen background is not a solution); its R1/R2 rows are reported NOT EVALUATED, and (d) is
 read from R3 and the decoupled dust calculation in `dof1_formc.py`.
+
+## D4 (after the ADM run printed its word; committed alone before the extra row is computed)
+`dof1_adm.py` printed **MISMATCH** (worst 9.2e-3), from one row only: E3 by the Stueckelberg route with tau = t + pert
+and P_m taken from T1 unchanged, so that n.P != 0 for the tilted clock (E1 violated). The same check at tau = t (E1
+holds) gives ratio -1 exactly (residual 0), and every E1, E2, E4, E5 row on T1-T3 is <= 2.5e-51. The frozen word
+stays MISMATCH as printed. Added, as a labelled extra row (not a re-grade): tau = t + pert with P projected onto the
+tilted slices (P_m = h_m^n V_n, so E1 holds), to decide whether the printed E3 is an identity on the E1 shell only.
+Run with `python3 dof1_adm.py --e3shell` (only the E3 rows are computed).
