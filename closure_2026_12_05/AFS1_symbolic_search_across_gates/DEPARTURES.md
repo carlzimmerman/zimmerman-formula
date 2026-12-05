@@ -52,3 +52,10 @@ constant exactly, so dropping one leaf leaves it recoverable from the others and
 interpolant's retraining, not relevance. Section 5 names no consequence for this control; this lane applies the
 planted rule by analogy: engine (a) reads NO VERDICT on real data, and its real-data numbers are printed as
 information only. Engines (b) and (c) are unaffected (their planted forms were recovered).
+
+## D6 (same time, same numbers seen): D4 cannot reach the enumeration's null
+
+The enumeration applies the hard filters inside the engine (section 8), so its chunk files hold only filter-passing
+entries and an unfiltered enumeration null cannot be formed without re-running it. The enumeration's N(k) therefore
+stays the filtered one (every one of its 1,161-1,222 kept scrambled entries passes the filters); D4 applies to PySR
+only. Stated so the reader does not take D4's "every engine" literally.
