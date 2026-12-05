@@ -47,3 +47,21 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. 
    5 R_d, isolated disc.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D3 (2026-12-05, after the first known-answer run, before any grid run): KA3 (b) replaced; the failed version reported
+
+The first run of xf2_ka.py (kept as work/xf2_ka_first_run_D3.out) gave KA1, KA3 (a), KA3 (c) and KA4 PASS and
+**KA3 (b) FAIL**: the static charge of the hosted point mass in the shell 60-120 R_A was -0.0677 (nonlinear) against
+-0.1592 (XF1's linear start), canonical, ratio 0.425; alt -0.0748 / -0.1777, ratio 0.421. The quantity was badly chosen:
+the far field of a linear (anisotropic Coulomb) response is homogeneous of degree -1, so the flux of its gradient through
+every sphere is the same and its shell charge vanishes at leading order. What D2's test compared is the subleading
+remainder (the dipole of the nonlinear core, whose EFE response is not symmetric up / down, and the r_out boundary),
+0.3-0.7 % of the static charge inside 30 R_A. It does not test the kernel's far field.
+
+Replacement (same grid, r_out 300 R_A): the radial gradient of the static total potential (nonlinear phi1 against
+XF1's linear phi_t, both the potential of all gravitating charge) on the cell ring nearest r = 90 R_A. Lines: the
+area-weighted mean of |g_nl / g_lin - 1| <= 3 %, and the largest over angles <= 10 % (the nonlinear core reaches
+r_nl = sqrt(G M_b / g_ext), 6.5 R_A at M1e+10_w250, so a core dipole can move the field by about r_nl / r = 7 % on the
+axis). The failed version stays in the record as the first result of KA3 (b).
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
