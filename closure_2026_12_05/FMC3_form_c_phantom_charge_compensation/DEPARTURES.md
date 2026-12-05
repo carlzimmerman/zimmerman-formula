@@ -58,3 +58,12 @@ I = a0^2 Sum_{n >= 0} (-1)^n (n + 2) x^(n+3) / (n + 3) for x < 0.05 (cancellatio
   sqrt(a0 g_N) / g_N = 1e-4 (r / r_M) at that scale, which reaches 4 % at 30 Mpc and exceeds KA2's own line. KA2 runs at
   a0 x 1e-20, where that correction is below 1e-8 at every reported radius. The 1e-8 run is printed beside it as
   information.
+
+## D3 (before any graded number): twin T1 counts zeros of g inside 10 / mu_K
+
+- **Found in the known-answer run.** The Yukawa (s_K = -1) Newtonian solution selected by the isolated rule shows one
+  zero of g, at 129.6 Mpc = 13 / mu_K (M_b 1e10, canonical, mu_K 0.1). There the decaying solution has fallen by
+  e^(-2 k r) ~ 5e-12 against the growing one, which is the level of double-precision cancellation in the selected
+  offset (c* = -0.99961). It is the float floor, not a reversal of the Yukawa field.
+- **Change.** T1's bite test counts zeros of g at r <= 10 / mu_K (where e^(-2 k r) = 2e-9, far above the floor) for
+  both signs. The full count to 60 / mu_K is printed beside it. Nothing else in T1 changes.
