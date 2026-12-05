@@ -141,6 +141,7 @@ def tex_plain(t):
 def t(k): _rec(f"t({k!r})", None); return tex_plain(F["text"][k])
 def r(k): _rec(f"r({k!r})", None); return F["text"][k]
 def w(k): word = F["words"][k]; _rec(f"w({k!r})", word); return tex_plain(word)
+def tm(k): _rec(f"t({k!r})", None); return F["text"][k]      # plain text for the metadata (no TeX escaping)
 def c(k): return "\\texttt{" + _rec(f"c({k!r})", F["commits"][k]) + "}"
 RN = {ref[0]: str(j + 1) for j, ref in enumerate(F["refs"])}
 def rn(eid): return _rec(f"rn({eid!r})", RN[eid])
@@ -261,16 +262,22 @@ title = "The Gaia DR4 Quasar Glide and the Circular-Orbit Acceleration at the Su
 desc = ("<p><b>AI-assisted research programme; not peer reviewed. Information only. A re-statement of numbers already computed "
         "and seen in the record's analyses; no new measurement; not blind. Frozen words first: QAC2 (where the excess lives, POST HOC) "
         f"{w('q2.word')}. The record's circular speed at the Sun comes from a rotation curve self-built by this project. Statements "
-        "read from web pages are PROVISIONAL. The note compares no theory of gravity.</b></p>"
+        "read from web pages are PROVISIONAL. The note decides between no theories of gravity; its section 1 discloses the authors' "
+        f"interest: the record's frozen labels for this measurement, taken as V_c^2/R0, read {w('q1.label.canonical')} on both of "
+        "the record's calibrations (form B is the authors' own adopted law); the record's post hoc red-team reading against the "
+        f"directly measured circular speed, information only, says: \"{tm('q1.rt.read')}\".</b></p>"
         "<p>The Gaia DR4 quasar proper motions carry a glide, the aberration drift from the Solar System barycentre's acceleration "
         f"relative to the quasars. The record's DR4 fit gives the component towards the Galactic centre {n('q1.g')} +- {n('q1.s_stat')} "
         f"(statistical) x 1e-10 m/s^2; the Gaia Collaboration's paper gives {n('d.col_g')} +- {n('d.col_s')} (PROVISIONAL). A circular "
         f"orbit at the Sun has radial acceleration V_c^2/R0, whatever law of gravity sets the potential: {n('mw.8178.g')} from the record's "
         f"own DR4 circular speed at R0 = {n('mw.8178.R0')} kpc, and {n('d.exp_g')} as printed in the Gaia EDR3 paper (PROVISIONAL). The "
         f"measured values are larger by {n('d.pct_min', 1)} to {n('d.pct_max', 1)} per cent, {n('d.z_min', 1)} to {n('d.z_max', 1)} sigma "
-        "under three stated error treatments (statistical only; every stated measurement error; plus a 4 per cent model floor). "
-        "Splits of the quasar sample show no part that carries the excess, at low power; on the same sources DR4 sits "
-        f"{v('q2.pair.g')} +- {n('q2.pair.sd')} above DR3. The excess has been stated in words before, by the Gaia Collaboration "
+        "under two stated error treatments (every stated measurement error; the same plus a 4 per cent model floor) and the "
+        f"record's two errors for its own circular speed. On the same sources DR4 sits {v('q2.pair.g')} +- {n('q2.pair.sd')} above "
+        f"DR3, {n('d.pair.share', 0)} per cent of the first difference, and no treatment contains a large-scale astrometric "
+        f"systematic of that kind. The search for where the excess lives (QAC2, POST HOC) reads {w('q2.word')}: {n('q2.npow', 0)} "
+        f"of {n('q2.nsplit', 0)} comparisons had power, none of them a latitude band or hemisphere, and no split differs by more "
+        f"than |z| = {n('q2.zmax', 2)}. The excess has been stated in words before, by the Gaia Collaboration "
         "itself and for VLBI values; this note adds the quantification on DR4 values with the record's own circular speed and the "
         "splits. Three readings (more than the axisymmetric radial acceleration in the glide; a circular speed or R0 that is off; "
         "differing distance or frame conventions) are set out at equal strength, and none is chosen.</p>"

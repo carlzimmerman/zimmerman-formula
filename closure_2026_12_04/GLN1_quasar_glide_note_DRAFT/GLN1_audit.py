@@ -15,7 +15,8 @@ Run after the kit is committed (A3 compares the kit's own source files with HEAD
  metadata a NEW standalone record with WBD1's creators, licence and related identifiers; A11 placement (refill equality;
  sigma rule; every line with a web-derived key says PROVISIONAL); A12 second extraction route for json values; A13 strict
  number check; A14 references against QAC4's per-entry table (fields and labels) and WBD1's two Gaia lines; A15 pages,
- title, DRAFT labels; A16 the Gaia acknowledgement character for character.
+ title, DRAFT labels; A16 the Gaia acknowledgement character for character; A17 the disclosure section; A18 the
+ metadata description (D2).
 Twins (each must fail at least one check): a wrong number, a wrong sigma distance, a value placed with a wrong sigma, a
 missing PROVISIONAL label, a reference field that differs from the look-up file, an unpinned source, a Lean literal moved,
 two values swapped, a forbidden word, a stray number, a commit not on the public branch, one character of the
@@ -556,6 +557,15 @@ def audit(A):
     odds = all(f"{F['values'][k]:{f}}" in pt for k, f in (("mj.j3c", ".1f"), ("mj.j3a", ".1f"), ("mj.j4c", ".3f"), ("mj.j4a", ".1f")))
     chk("A17 disclosure of interest: its own section with QAC1's frozen labels verbatim, QAC1's red-team reading, DR4MJ1's reason, disclosure, odds and statement, the framework's stake and the note's non-decision",
         not miss17 and odds and dis > 0 and dis < pt.find("The measured glide"), f"missing {miss17[:3]}; odds {odds}")
+    d_ = A["meta"]["metadata"]["description"]
+    bad18 = [x for x in ("no part that carries", "statistical only;", "compares no theory") if x in d_]
+    want18 = [F["words"]["q1.label.canonical"], F["text"]["q1.rt.read"], "section 1 discloses the authors' interest",
+              f"{F['derived']['pair.share']:.0f} per cent of the first difference", "no treatment contains a large-scale astrometric systematic",
+              f"reads {F['words']['q2.word']}: {F['values']['q2.npow']:.0f} of {F['values']['q2.nsplit']:.0f} comparisons had power",
+              f"|z| = {F['values']['q2.zmax']:.2f}", f"{F['derived']['z_min']:.1f} to {F['derived']['z_max']:.1f} sigma under two stated error treatments"]
+    miss18 = [x for x in want18 if x not in d_]
+    chk("A18 metadata description (D2): no pre-review wording (no part that carries / statistical only; / compares no theory); carries the disclosure labels and red-team reading, the M / F sigma range, the 50 per cent shift with the no-systematic clause, and QAC2's NO WORD with 4 of 17",
+        not bad18 and not miss18, f"old wording {bad18[:2]}; missing {miss18[:2]}")
     return out
 
 
@@ -617,6 +627,14 @@ if __name__ == "__main__":
     TW.append(("T-r the reference check's DIFFERS undone ('attributed' restored)", B))
     B = copy.deepcopy(A); B["pdftext"] = B["pdftext"].replace("−6.411", "6.411").replace("-6.411", "6.411")
     TW.append(("T-s the minus sign of the Sgr A* proper motion dropped", B))
+    B = copy.deepcopy(A); dd = B["meta"]["metadata"]["description"]
+    i0 = dd.index("The search for where the excess lives"); i1 = dd.index("The excess has been stated")
+    B["meta"]["metadata"]["description"] = dd[:i0] + "Splits of the quasar sample show no part that carries the excess, at low power. " + dd[i1:]
+    TW.append(("T-t the pre-review 'Splits ... no part that carries the excess' sentence restored in the metadata", B))
+    B = copy.deepcopy(A); dd = B["meta"]["metadata"]["description"]
+    i0 = dd.index("The note decides between no theories of gravity"); i1 = dd.index("</b></p>", i0)
+    B["meta"]["metadata"]["description"] = dd[:i0] + "The note compares no theory of gravity." + dd[i1:]
+    TW.append(("T-u the metadata disclosure dropped (the pre-review banner sentence restored)", B))
     out = ["GLN1 deposit audit twins (DRAFT, NOT PUBLISHED)"]; nb = 0
     for nm, B in TW:
         res = audit(B); _, ok, last = report(res, "twin"); nb += (not ok)

@@ -7,6 +7,7 @@ owner's act and needs his separate word, recorded as below.
 **Revised** after the independent review (`REVIEW_INDEPENDENT.md`; response in `REVIEW_RESPONSE.md`) and the second
 reference check (`closure_2026_12_04/GLN1C_reference_check/REFCHECK.md`), under departure D1 (`DEPARTURES.md`, committed
 alone first). The coordinating session corrected its brief: the note now discloses the authors' stake (section 1).
+The Zenodo metadata description was corrected afterwards under D2 (metadata only; the note's text is unchanged).
 
 **The note.** `GLN1_quasar_glide_2026.pdf` (6 pages): "The Gaia DR4 Quasar Glide and the Circular-Orbit Acceleration at
 the Sun: a Quantified Excess". It re-states numbers from QAC1 (the record's DR4 glide and its frozen labels), QAC2 (where
@@ -83,7 +84,7 @@ is committed.
 
 ## Files
 
-`FROZEN_CRITERIA.md` (committed alone first), `DEPARTURES.md` (D1, committed alone), `REVIEW_INDEPENDENT.md`, `REVIEW_RESPONSE.md`, `GLN1_sources.py`, `GLN1_note_body.tex`, `GLN1_build.py` (-> facts, TeX /
+`FROZEN_CRITERIA.md` (committed alone first), `DEPARTURES.md` (D1, D2, each committed alone), `REVIEW_INDEPENDENT.md`, `REVIEW_RESPONSE.md`, `GLN1_sources.py`, `GLN1_note_body.tex`, `GLN1_build.py` (-> facts, TeX /
 PDF, Lean and mutant, compile outputs, metadata, archive, manifest, `GLN1_commit_map.json`), `GLN1_audit.py`,
 `GLN1_publish.py` (gates copied from WBD1_publish.py), `GLN1_publish_refusal_test.py`, and their outputs.
 
