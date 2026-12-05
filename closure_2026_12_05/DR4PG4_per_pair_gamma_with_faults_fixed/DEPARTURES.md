@@ -59,3 +59,13 @@ calibrations, so that no cell ends as NO WORD (COMPUTE); if even 4 processes can
 session is told which cells would be left before they end on compute.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## C4 (compute note): wall time extended by up to 2 hours
+
+On the coordinating session's word: the wall budget is extended by up to 2 hours beyond the 8 so that the TP6 sampling-noise
+test and the TP6c and TP6a calibrations finish (no cell ends NO WORD (COMPUTE)); same machine checks. Each BL cell is
+reported as soon as its calibration is committed and, if it passes every line, its one data run is made then (the data
+script runs per passing cell and skips cells already run; its output files are named by the cells of each invocation so a
+later invocation does not overwrite an earlier one).
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
