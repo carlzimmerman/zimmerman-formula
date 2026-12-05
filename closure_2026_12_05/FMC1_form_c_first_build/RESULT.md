@@ -105,3 +105,22 @@ class on the record's side. That is 1.3-2.0 x v*(0) on canonical and 1.1-1.7 x o
 4. **The groups:** whether a barrier tied to the record's own numbers, not a new one, sorts them.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Form B stays adopted. Adopts nothing.
+
+## Addendum 2026-12-05: where the step actually sits (the lead session's reading, checked here; no word changes)
+
+- **Where the action puts the step.** U turns on where the law-clock's acceleration exceeds a_b = a0 / 100. In the
+  deep regime g = sqrt(G M_b a0) / r, so that is r_step = 100 r_M:
+  - about 0.85 Mpc for a Milky-Way M_b of 6e10 Msun, close to the turnaround radius;
+  - about 40 Mpc for a 1e14 Msun cluster.
+- **What Part C used instead.** It took the escape speed from R_3, an R_3 to r_ta proxy. The action's own boundary is
+  r_step.
+- **What follows:**
+  - For galaxies the whole turnaround sphere is inside the step, and the kick v_b exceeds the escape speed from it.
+    Exclusion holds, and more strongly.
+  - For clusters the cold field sits inside the step out to tens of Mpc. It is kicked by v_b and stays bound where
+    the escape speed exceeds v_b, as Part C found.
+  - **A new consequence.** Around galaxies the cold field is excluded from the whole Mpc-scale sphere. So form C's
+    lensing at 0.5-3 Mpc is the law's phantom plus neighbours, with no reference layout. That differs from rule 6, and
+    it can be checked against KRR1 / KSY1 / HFG1.
+- **Also noted.** Typical accelerations on the cosmic web today, 0.01 to 0.03 a0, sit above a_b. So W-C1 decides more
+  than growth: it decides whether the barrier is on almost everywhere outside voids. a_b may be forced, not free.
