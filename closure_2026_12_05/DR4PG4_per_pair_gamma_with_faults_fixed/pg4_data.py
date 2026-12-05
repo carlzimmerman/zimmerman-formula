@@ -105,8 +105,9 @@ def main():
     out("Two readings at equal strength for any excess: a real boost; contamination the forward model does not contain. "
         "Not a measurement of gravity.")
     out(f"wall {time.time() - t0:.0f} s; peak resident {L.rss_gb():.2f} GB. " + L.HDR)
-    json.dump(Rr, open(os.path.join(L.HERE, "pg4_data.json"), "w"), indent=1, default=L.jdump)
-    open(os.path.join(L.HERE, "pg4_data.out"), "w").write("\n".join(lines) + "\n")
+    tag = "_".join(Rr["words"]) or "none"
+    json.dump(Rr, open(os.path.join(L.HERE, f"pg4_data_{tag}.json"), "w"), indent=1, default=L.jdump)
+    open(os.path.join(L.HERE, f"pg4_data_{tag}.out"), "w").write("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":
