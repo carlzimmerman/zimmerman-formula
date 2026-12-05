@@ -15,3 +15,8 @@
   frozen plan by one step the plan did not name: P's longitudinal part (sigma) has no kinetic term at eta = 0, so the
   lane also states the zeta'^2 coefficient after sigma is eliminated through its own equation (`G8a_sigma_eliminated`).
   It is positive for K'' >= 0 and gamma_L >= 0. This adds a theorem; it changes no word.
+- **D4 (2026-12-05 UTC, after all Lean runs; seen: lean_run.txt, the ledger draft).** Two ledger words outside
+  section 3's list, both narrower than any listed word: "OUT OF SCOPE (H2N4)" for G8b, which the criteria (section 2)
+  leave to H2N4 and do not certify here; and "CERTIFIED (aggregation only)" for the gate word G8, as GTL1 wrote for
+  aggregated gates, so that the step from sub-row words to G8's word is not counted as a certificate of G8's sub-rows.
+  Neither counts toward a fully certified gate.
