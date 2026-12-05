@@ -369,7 +369,7 @@ def sky_job(arg):
 
 def stage_sky(nproc, cells):
     fams = ["NR", "C", "HI", "LO"] + [p + tm for tm in cells for p in ("P_", "TC_", "K8m_", "K8f_")]
-    jobs = [(t, f, ch) for f in fams for t in L.TAGS for ch in range((L.NSKY[f] + L.CHUNK - 1) // L.CHUNK)]
+    jobs = [(t, f, ch) for t in L.TAGS for f in fams for ch in range((L.NSKY[f] + L.CHUNK - 1) // L.CHUNK)]
     os.makedirs(L.SKIES4, exist_ok=True)
     cpu, wall, peak = pool_run(sky_job, jobs[:1], 1)
     if peak > 1.5:

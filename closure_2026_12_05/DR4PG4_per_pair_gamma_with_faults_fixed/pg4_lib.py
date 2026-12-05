@@ -304,6 +304,9 @@ def gls(t):
     """per-sample sky inputs written by pg4_prep.py (loaded on first use in a process)."""
     import pickle
     if t not in _GLS:
+        _GLS.clear()                     # one sample's sky inputs at a time (resident memory)
+        import gc
+        gc.collect()
         with open(os.path.join(WORK, "prep", f"GLs_{t}.pkl"), "rb") as fh:
             _GLS[t] = pickle.load(fh)
     return _GLS[t]
