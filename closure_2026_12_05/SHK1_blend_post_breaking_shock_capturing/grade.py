@@ -194,7 +194,7 @@ def grade2d(lines):
                 if o5 and o10 and o5.get("G_ns") and o10.get("G_ns"):
                     lines.append(f"   linearity (information): G_ns eps 0.05 {o5['G_ns']:.4g} vs eps 0.1 {o10['G_ns']:.4g}; G_F {o5['G_F']:.4g} vs {o10['G_F']:.4g}")
     tw = {}
-    for v in ("tEOS", "tGRID", "cSEED"):
+    for v in ("tEOS", "tGRID", "cSEED", "tEOS2", "tGRID2"):
         w = word_for("b0.8", "A", "l2", 0.1, v)
         if w is None: continue
         tw[v] = w

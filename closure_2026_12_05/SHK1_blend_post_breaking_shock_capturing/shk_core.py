@@ -78,11 +78,13 @@ class EOS:
     def all(self, P):
         P = np.maximum(np.asarray(P, float), 0.0)
         k, b = self.kind, self.b
-        if k in ("form", "twin"):
+        if k in ("form", "twin", "twin2"):
             T = np.stack([blend_exact(P / b, i) for i in range(3)]) if self.exact else blend_tab(P / b)
             h = b * T[1]; F = b * b * T[2]; c2 = P * T[0]
             if k == "twin":
                 h = h - 0.5 * P; F = F - 0.25 * P * P; c2 = c2 - 0.5 * P
+            if k == "twin2":   # DEPARTURES D3 (information twin)
+                h = h - 2.0 * P; F = F - P * P; c2 = c2 - 2.0 * P
         elif k == "m6":
             h = P ** 5; F = P ** 6 / 6.0; c2 = 5.0 * P ** 5
         elif k == "gamma14":
@@ -102,7 +104,7 @@ class EOS:
     def cmax(self, P1, P2):
         """largest |c| over Pi in [min, max] (exact for monotone pieces via the local maxima; twin: 9 samples)."""
         lo, hi = np.minimum(P1, P2), np.maximum(P1, P2)
-        if self.kind == "twin":
+        if self.kind in ("twin", "twin2"):
             return np.max(np.stack([self.c(lo + (hi - lo) * s) for s in np.linspace(0, 1, 9)]), axis=0)
         cm = np.maximum(self.c(lo), self.c(hi))
         for pk in self.peaks:
@@ -281,6 +283,11 @@ class Solver:
                       0.5 * (PL * uL * tL + PR * uR * tR)]
             else:
                 Ft = [0.5 * (PL * uL + PR * uR), 0.5 * (0.5 * (uL * uL + tL * tL) + hL + 0.5 * (uR * uR + tR * tR) + hR), None]
+        elif self.thf == "anti":   # DEPARTURES D3: HLL with the dissipation sign reversed
+            Fh, _, _ = self.hll(PL, PR, uL, uR, tL, tR, "t")
+            hL, _, pL, _ = self.E.all(PL); hR, _, pR, _ = self.E.all(PR)
+            Fc = [0.5 * (PL * uL + PR * uR), 0.5 * (PL * uL * uL + pL + PR * uR * uR + pR), 0.5 * (PL * uL * tL + PR * uR * tR)]
+            Ft = [2 * c - h for c, h in zip(Fc, Fh)]
         else:
             Ft, _, _ = self.hll(PL, PR, uL, uR, tL, tR, "t")
         # Ft[0] charge, Ft[1] normal (theta) momentum / B, Ft[2] tangential (= radial) momentum flux

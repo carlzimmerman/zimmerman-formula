@@ -60,13 +60,13 @@ def main(row, cl, geom, eps, dr, nth, variant):
     rhi, s0 = R2(row)
     N = int(round((rhi - 0.6) / dr)); rhi = 0.6 + N * dr
     rf = np.linspace(0.6, rhi, N + 1)
-    E = S.EOS("twin", b) if variant == "tEOS" else S.EOS(kind, b)
-    s = S.Solver(E, cl, "axi", rf, nth=nth, theta_flux="central" if variant == "tGRID" else "hll")
+    E = S.EOS("twin", b) if variant == "tEOS" else (S.EOS("twin2", b) if variant == "tEOS2" else S.EOS(kind, b))
+    s = S.Solver(E, cl, "axi", rf, nth=nth, theta_flux={"tGRID": "central", "tGRID2": "anti"}.get(variant, "hll"))
     l = {"sph": 0, "l1": 1, "l2": 2}[geom]
     r = s.rc[:, None]; th = s.tc[None, :]
     a = r - eps * S.Pl(l, np.cos(th))
     P0 = S.Pi0f(a)
-    if variant in ("tGRID", "cSEED"):
+    if variant in ("tGRID", "cSEED", "tGRID2"):
         P0 = P0 * (1.0 + 1e-6 * (-1.0) ** np.arange(nth))[None, :]
     vr = S.v0f(a) + 0 * th
     vt = -S.v0f(a) * eps * S.dPl_dth(l, th) / r

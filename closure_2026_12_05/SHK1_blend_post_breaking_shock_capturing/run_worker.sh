@@ -1,13 +1,13 @@
 #!/bin/bash
 # SHK1 worker: runs the jobs of work/jobs_wK.txt one at a time (a finished job is skipped by the script itself).
-# Before each job: free disk >= 157 GB (DEPARTURES C1) and memory free >= 20 %; otherwise wait (disk: stop).
+# Before each job: free disk >= 152 GB (DEPARTURES C1, C3) and memory free >= 20 %; otherwise wait (disk: stop).
 # Usage (repo root): bash closure_2026_12_05/SHK1_blend_post_breaking_shock_capturing/run_worker.sh K
 # kappa = 1/2 and 5.41 FITTED. Adopts nothing.
 F=closure_2026_12_05/SHK1_blend_post_breaking_shock_capturing
 while read -r job; do
   [ -z "$job" ] && continue
   free=$(df -k . | awk 'NR==2{printf "%d", $4*1024/1e9}')
-  if [ "$free" -lt 157 ]; then echo "DISK $free GB < 157: stop before $job" >> $F/work/worker_$1.log; exit 2; fi
+  if [ "$free" -lt 152 ]; then echo "DISK $free GB < 152: stop before $job" >> $F/work/worker_$1.log; exit 2; fi
   while true; do
     m=$(memory_pressure | tail -1 | grep -o '[0-9]*%' | tr -d '%')
     [ "$m" -ge 20 ] && break
