@@ -5,8 +5,8 @@
 > pass with a certificate, which no regression delivers by itself. kappa = 1/2 and 5.41 FITTED. Footings never pooled.
 > Rule 6 and P9 stay ADOPTED. The registered DR4 wide-binary label is UNDECIDED on both footings. Adopts nothing.
 
-Status: built; no search has run. Criteria `FROZEN_CRITERIA.md` (6d1aa1590c); inventory `INVENTORY.md`; departures
-`DEPARTURES.md` (D1-D3).
+Status: run complete. Result: NO HIT IN THIS GRAMMAR on both footings (see `RESULT.md`). Criteria `FROZEN_CRITERIA.md` (6d1aa1590c); inventory `INVENTORY.md`; departures
+`DEPARTURES.md` (D1-D6).
 
 ## Files
 - `afs1_common.py`: constants, the law, the six leaves, operators, frozen filter points, targets, controls' targets.
