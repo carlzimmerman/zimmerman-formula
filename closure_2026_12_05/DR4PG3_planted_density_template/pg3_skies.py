@@ -82,15 +82,23 @@ def job(arg):
 
 
 def job_list(kinds):
+    """ordered per template (companion node skies first, then no-companion node skies), then the calibration skies."""
     jobs = []
-    if "C" in kinds:
-        for t in ("V", "U"):
-            for tm in R.TM:
+    for tm in R.TM:
+        if "C" in kinds:
+            for t in ("V", "U"):
                 for kn in range(len(R.NODES[tm])):
                     if kn == R.K0[tm]:
                         continue
                     for ch in range(R.NC_SKY // R.CHUNK):
                         jobs.append(("C", t, tm, kn, ch))
+        if "N" in kinds:
+            for kn in range(len(R.NODES[tm])):
+                if kn == R.K0[tm]:
+                    continue
+                for t in R.TAGS:
+                    for ch in range(R.NN_SKY // R.CHUNK):
+                        jobs.append(("N", t, tm, kn, ch))
     if "cal" in kinds:
         for tm in R.TM:
             for t in R.TAGS:
@@ -98,14 +106,6 @@ def job_list(kinds):
                 for fam in ("K8m_" + tm, "K8f_" + tm):
                     for ch in range((R.NSKY[fam] + R.CHUNK - 1) // R.CHUNK):
                         jobs.append(("cal", t, fam, 0, ch))
-    if "N" in kinds:
-        for tm in R.TM:
-            for kn in range(len(R.NODES[tm])):
-                if kn == R.K0[tm]:
-                    continue
-                for t in R.TAGS:
-                    for ch in range(R.NN_SKY // R.CHUNK):
-                        jobs.append(("N", t, tm, kn, ch))
     return jobs
 
 
