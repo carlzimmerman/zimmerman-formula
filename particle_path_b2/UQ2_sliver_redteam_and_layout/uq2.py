@@ -79,7 +79,9 @@ def m_crit(C, sdm, r, sstar):
     return (T_AGE * G * G * C * C * hbar ** 3 / (sdm ** 4 * r ** 6 * sstar ** 2)) ** (1 / 3)
 
 
-R = dict(lane="UQ2", mutate=MUT, checks={}, partA={}, partB={})
+BANNER = "B2, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-12-05). Nothing here is the framework's theory."
+R = dict(banner=BANNER, lane="UQ2", mutate=MUT, checks={}, partA={}, partB={})
+P(BANNER)
 CHK = R["checks"]
 P("=" * 110)
 P("UQ2  sliver red-team and layout" + ("   *** MUTATE: every bound x 1e-3 (twin KA2) ***" if MUT else ""))
