@@ -80,3 +80,13 @@ DR4PG2's shift template went positive (+3.2 sigma-bar). No calibration fit had b
 two-sided, |mean| <= 0.5 sigma-bar; the frozen text carried DR4PG2's sign). Nothing else changes.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## C1 (2026-12-05, compute note only, no change to any method or line)
+
+At the coordinating session's request (another lane's fetch on this machine stops below 150 GB free): free disk is kept at
+or above 170 GB (decimal) at every stage and `work/` at or under 30 GB. Section 10 already allows the no-companion node
+skies to be deleted once their tables are built (they are reproducible from their seeds): TP6c's were deleted at 197.9 GB
+free and `work/` at 11 GB; each other template's are deleted right after its tables are built. Disk is checked before
+each stage that writes tables or skies.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
