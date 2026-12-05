@@ -1,0 +1,431 @@
+{
+ "checks": [
+  {
+   "id": "KA1",
+   "pass": true,
+   "value": "residuals {1: 0, 0: 0}",
+   "line": "X3's B1-S reproduced on Theta 1 and 0",
+   "required": true
+  },
+  {
+   "id": "KA2",
+   "pass": true,
+   "value": "beta_min {'canonical': 1.9935466978219455e-06, 'alt': 2.197554215500931e-06}; beta_max(0.1) 1.0049251e-05, (0.03) 1.1167536e-04",
+   "line": "X14's C1 window reproduced (relative <= 1e-6)",
+   "required": true
+  },
+  {
+   "id": "KA3",
+   "pass": true,
+   "value": "grades {'P1': 'PASS', 'P2': 'PASS', 'P4': 'PASS (3)', 'P5': 'PASS', 'P6': 'PASS', 'FT': 'FAIL'}; Mach_min {'canonical': 311.44805157080117, 'alt': 279.9601785036546}; q_K(S4) {'canonical': 0.01657429678469224, 'alt': 0.016483849289581604}",
+   "line": "X14's C3 row reproduced",
+   "required": true
+  },
+  {
+   "id": "KA4",
+   "pass": true,
+   "value": "residual 0; exponents {'rho+': {'n': 4, 'coef': 'nu**2/4', 'coef_positive': True}, 'rho-': {'n': 4, 'coef': 'nu**2/4', 'coef_positive': True}}; Q_nu nu**2/(8*z**2); P4 FAIL (4), P6 FAIL, FT PASS-LIT",
+   "line": "X14's C5 row reproduced",
+   "required": true
+  },
+  {
+   "id": "KA5",
+   "pass": true,
+   "value": "c1 DuDu + c3 DuDu^T - (c1+c3) K_ij K^ij = 0 (exact, TT about u = dt): kinetic (1 - c13) K_ij K^ij, gradient unchanged -> c_T^2 = 1/(1 - c13); grades P4 FAIL (5), P5 PASS-WITH-BOUND, P6 FAIL, FT FAIL",
+   "line": "X14's C7 row reproduced",
+   "required": true
+  },
+  {
+   "id": "K-sym",
+   "pass": true,
+   "value": "curl(v(x,t) e_x) = 0, curl(v(r,t) e_r) = 0",
+   "line": "no vorticity in X14's FT geometries, any class",
+   "required": false
+  },
+  {
+   "id": "C10-F",
+   "pass": true,
+   "value": "V ^ dV = d tau ^ d alpha ^ d beta (all four components, residual 0)",
+   "line": "C10 has a slicing iff d tau, d alpha, d beta are dependent (alpha = 0 is the linear-cosmology sector)",
+   "required": false
+  },
+  {
+   "id": "C10-K",
+   "pass": true,
+   "value": "EL(alpha) = Pi.d beta (res 0); EL(beta) - alpha EL(tau) = -+Pi.d alpha (res 0); L_Pi(d\u03b1^d\u03b2) = d(Pi.d\u03b1)^d\u03b2 + d\u03b1^d(Pi.d\u03b2) (residual 0)",
+   "line": "C10: alpha, beta are carried by the conserved current, so d alpha ^ d beta = 0 is Lie-transported: NEVER BEFORE A FOLD (while Pi is a regular forward flow)",
+   "required": false
+  },
+  {
+   "id": "M1",
+   "pass": true,
+   "value": "with Pi.d alpha = s = x^2 + y, d s ^ d beta has component (x,y) = -1",
+   "line": "MUTATE: a sourced alpha generates vorticity from alpha = 0 (K-gen bites)",
+   "required": true
+  },
+  {
+   "id": "F-I1",
+   "pass": true,
+   "value": "X = gamma^2 omega^2 obeys X = A(kappa^2 + w^2 X)^2 + B(kappa^2 + w^2 X) + M^2; discriminant = -4*A*M**2*w**4 - 4*A*kappa**2*w**2 + B**2*w**4 - 2*B*w**2 + 1; complex iff kappa^2 > [-M**2*w**2 + (B*w**2 - 1)**2/(4*A*w**2)]",
+   "line": "I1 K4 reproduced: on any slice tilted by w != 0 against a frame whose stiffness symbol is p^4, Hadamard ill-posed",
+   "required": false
+  },
+  {
+   "id": "C11-K",
+   "pass": true,
+   "value": "fluid P = -p(J) J F^-T: curl_q(F^T div P) = 0 exactly (Piola identity [0, 0, 0]); neo-Hookean shear mu0 F on x = q + grad psi, psi = q1**2*q2/2 + q1*q3**3/5 + q2*q3**2/3: curl_q(F^T div P) at q = (1/2,1/3,1/7) = [-3*mu_0/5, 16*mu_0/525, 4*mu_0/35]",
+   "line": "C11: the fluid limit keeps Kelvin; a solid's shear generates circulation before any crossing",
+   "required": false
+  },
+  {
+   "id": "C11-F",
+   "pass": true,
+   "value": "rotating labels: (J ^ dJ)_012 = -2*Omega",
+   "line": "C11: the label current twists when the medium rotates; no slicing there",
+   "required": false
+  },
+  {
+   "id": "C11-speeds",
+   "pass": true,
+   "value": "c_T^2 = 4*mu_s/(3*rho_0), c_L^2 = 16*mu_s/(9*rho_0) (c_L^2 = 4/3 c_T^2 on a dust bulk); TT shear term s2 = 2/3",
+   "line": "C11: shear acts as a longitudinal pressure in planar compression (n = 2)",
+   "required": false
+  },
+  {
+   "id": "C7'-map",
+   "pass": true,
+   "value": "F_ab F^ab = 2(D_a u_b D^a u^b - D_a u_b D^b u^a) (flat, residual 0) -> c1 = -c3, c2 = c4 = 0, c13 = 0; F = du is metric-free and vanishes for u = -dt, so no TT term: c_T = c exactly",
+   "line": "C7' is X14's C7 class (Einstein-aether) at c13 = 0, c123 = 0",
+   "required": false
+  },
+  {
+   "id": "C7'-K",
+   "pass": true,
+   "value": "linear Minkowski: curl of the du equation's source = +-d_t curl P (residual 0); law response curl at (0.3, 0.7, 0) for two unequal masses = 0.6917 (non-zero)",
+   "line": "C7': a moving non-symmetric source drives u's vorticity through the law's own polarisation, before any fold",
+   "required": false
+  },
+  {
+   "id": "C5'-P3",
+   "pass": true,
+   "value": "det coefficients all vanish at zero dust charge: True; lambda_Phi = 2*mu**2*varepsilon*(varepsilon + 1)/(K*rho_0**4*s**2*(s - 1)*(s + 1)); sup over the sweep of (low-branch omega^2)/(k^2 varepsilon) = 0.4992 (<= 1); negative low roots in sweep: 32",
+   "line": "C5': the amplitude's healing and dispersion scale with the dust charge; every speed <= c sqrt(varepsilon)",
+   "required": false
+  },
+  {
+   "id": "M2",
+   "pass": true,
+   "value": "window at 0.1 per Mpc non-empty, at P9 empty: beta_max(P9) = 1.005e-25 vs beta_min {'canonical': 1.9935466978219455e-06, 'alt': 2.197554215500931e-06}; window edge mu_K = {'canonical': 0.2245179202787366, 'alt': 0.2138427272650842} per Mpc",
+   "line": "MUTATE M2: C1 at 0.1 differs from C1 at P9 (the window closes with mu_K)",
+   "required": true
+  },
+  {
+   "id": "C1-DOF",
+   "pass": true,
+   "value": "one omega^2 root (+2 tensor = 3); zero charge: omega^2 = B*k**2*(M_theta*k**2 - M_theta*mu_K**2 - k**2)/(M_theta*mu_K**2 + k**2); at M_theta = 1: -B*k**2*mu_K**2/(k**2 + mu_K**2) -> -B*mu_K**2",
+   "line": "C1: no extra DOF; the khronon's omega = 0 Jordan pair becomes a band omega^2 = -B k^2 mu_K^2/(k^2 + mu_K^2) < 0 (no k^4 branch)",
+   "required": false
+  },
+  {
+   "id": "C1-L-P1",
+   "pass": true,
+   "value": "(a) alpha theta^2 on the static branch: 0; (b) gamma_L F(Pi + c theta) at sigma = 0: c*gamma_L*(Derivative(F(Pi(z)), (Pi(z), 2))*Derivative(Pi(z), (z, 2)) + Derivative(F(Pi(z)), (Pi(z), 3))*Derivative(Pi(z), z)**2)",
+   "line": "C1-L: reading (a) leaves the static screen; reading (b) sources the clock wherever F'(Pi) curves (inside the screen)",
+   "required": false
+  },
+  {
+   "id": "T1",
+   "pass": true,
+   "value": "exponents {'rho+': {'n': 2, 'coef': 'c_s**2', 'coef_positive': True}, 'rho-': {'n': 2, 'coef': 'c_s**2', 'coef_positive': True}}; c_s 100 km/s >= 74.8 at all folds (halts: FT COND met on the galaxy side); N-web: 100 > 13 km/s -> N FAIL; Jeans length at the 156 kpc phantom 593 kpc",
+   "line": "twin: halts the fold in FT and fails N",
+   "required": true
+  }
+ ],
+ "known_answers": {
+  "beta_min": {
+   "canonical": 1.9935466978219455e-06,
+   "alt": 2.197554215500931e-06
+  },
+  "beta_max": {
+   "mu_0.1": 1.0049250737135537e-05,
+   "mu_0.03": 0.00011167536237177899,
+   "mu_P9": 1.0049099258258347e-25
+  },
+  "Mach_min": {
+   "canonical": 311.44805157080117,
+   "alt": 279.9601785036546
+  },
+  "q_K_S4": {
+   "canonical": 0.01657429678469224,
+   "alt": 0.016483849289581604
+  },
+  "C5_exponents": {
+   "rho+": {
+    "n": 4,
+    "coef": "nu**2/4",
+    "coef_positive": true
+   },
+   "rho-": {
+    "n": 4,
+    "coef": "nu**2/4",
+    "coef_positive": true
+   }
+  },
+  "C7_TT_residual": "0"
+ },
+ "N_lines": {
+  "rho_web_z2": 6.116005527508857e-26,
+  "w_max_m_s": 74800.0,
+  "forest_cs_m_s": 13000.0,
+  "gamma_min_power_law": {
+   "canonical": 2.116810975076461,
+   "alt": 2.0840266289241685
+  },
+  "gamma_2_window": {
+   "canonical": false,
+   "alt": false
+  },
+  "gamma_1_window": {
+   "canonical": false,
+   "alt": false
+  }
+ },
+ "F_I1": {
+  "discriminant": "-4*A*M**2*w**4 - 4*A*kappa**2*w**2 + (-B*w**2 + 1)**2",
+  "kappa_c2": "[-M**2*w**2 + (B*w**2 - 1)**2/(4*A*w**2)]"
+ },
+ "C1_L_beta": {
+  "canonical": {
+   "rho_DE": 5.842414940514416e-27,
+   "beta": {
+    "L*=25pc": {
+     "(a-i) D = 1/(K L*)^2": 2.0,
+     "(a-ii) D = rho_DE/K": 6.488998645583393e-17,
+     "(b) quadratic branch, c = a0/(K c^2)": 6.454726313507567e-19,
+     "(b) quadratic branch, c = rho_DE L*": 1.0526775855595779e-33
+    },
+    "floor 21.7pc": {
+     "(a-i) D = 1/(K L*)^2": 2.0,
+     "(a-ii) D = rho_DE/K": 4.8889673155500205e-17,
+     "(b) quadratic branch, c = a0/(K c^2)": 4.863145718028123e-19,
+     "(b) quadratic branch, c = rho_DE L*": 5.9755003531290935e-34
+    }
+   }
+  },
+  "alt": {
+   "rho_DE": 8.532801736469525e-27,
+   "beta": {
+    "L*=25pc": {
+     "(a-i) D = 1/(K L*)^2": 2.0,
+     "(a-ii) D = rho_DE/K": 9.477132226097447e-17,
+     "(b) quadratic branch, c = a0/(K c^2)": 9.427077750743168e-19,
+     "(b) quadratic branch, c = rho_DE L*": 2.2454008807733688e-33
+    },
+    "floor 22.9pc": {
+     "(a-i) D = 1/(K L*)^2": 2.0,
+     "(a-ii) D = rho_DE/K": 7.951844657100417e-17,
+     "(b) quadratic branch, c = a0/(K c^2)": 7.909846149227556e-19,
+     "(b) quadratic branch, c = rho_DE L*": 1.5807958362664113e-33
+    }
+   }
+  }
+ },
+ "C3_at_P9_information": {
+  "canonical": {
+   "q_K_P9_min": 25348928.592308734,
+   "c_s_max_m_s": 0.014398018988607032
+  },
+  "alt": {
+   "q_K_P9_min": 23592099.70051517,
+   "c_s_max_m_s": 0.015199322882820426
+  }
+ },
+ "classes": {
+  "C10": {
+   "graded_form": "n ~ d tau + alpha d beta; alpha, beta only through V; no new constant",
+   "P1": "PASS (alpha = 0 sector is the adopted action)",
+   "P2": "PASS",
+   "P3": "n = 0 as the adopted action (X14 F5d: omega^2 -> K rho (M_theta - 1)); Clebsch modes omega = 0",
+   "P4": "FAIL (4: the pair (beta, alpha) adds one canonical pair; {pi_alpha, pi_beta - alpha pi_tau} = p_tau, second class)",
+   "P5": "PASS (scalars; tensor principal part GR's)",
+   "P6": "PASS in the vorticity-free sector (as the adopted action, G8b with its limits)",
+   "FT": "FAIL (n = 0; vorticity is zero before the fold, and zero by symmetry in X14's planar and spherical folds)",
+   "F": "SLICING WHILE IRROTATIONAL (V ^ dV = d tau ^ d alpha ^ d beta); where it fails, P lives on a twisting distribution and I1's ill-posedness applies (see F-I1)",
+   "K": "NEVER BEFORE A FOLD: zero vorticity is Lie-transported by the conserved current Pi; the proof stops where Pi stops being a forward flow (a fold, or a zero of the sign-indefinite charge)",
+   "N": "PASS (no constant in the graded form)",
+   "SC": [],
+   "summary": "FAILS (P4; FT)"
+  },
+  "C11": {
+   "graded_form": "labels phi^I, n ~ eps d phi d phi d phi, dust bulk + constant shear speed c_T; law sector on n's planes",
+   "P1": "PASS-WITH-BOUND (static shear stress of a strained medium, -> 0 as c_T -> 0)",
+   "P2": "PASS-WITH-BOUND",
+   "P3": "n = 2, coefficient c_L^2 = 4/3 c_T^2 > 0 (a pressure on the label density, both signs of the law charge)",
+   "P4": "FAIL (5: three label scalars, one longitudinal and two transverse, + 2 tensor; fluid limit: transverse at omega = 0)",
+   "P5": "FAIL as frozen (shear gives the graviton a mass, m_g^2 = 32 pi G mu_s s2/c^2, s2 = 2/3; the group speed -> 0 as k -> 0); size at the N-gal edge and today's mean density: m_g = 3.92e-37 eV, |c_T/c - 1| at 100 Hz = 4.5e-49",
+   "P6": "PASS (c_L^2, c_T^2 > 0; label density positive; the P9 dust charge is >= 0)",
+   "FT": "COND (n = 2), window empty (N)",
+   "F": "SLICING WHILE IRROTATIONAL; NO SLICING once the medium carries vorticity (C11-F), then I1 applies (F-I1): ILL-POSED WHERE n TWISTS",
+   "K": "GENERATED BEFORE A FOLD by shear (C11-K counterexample at second order); fluid limit NEVER (Kelvin); zero in X14's planar and spherical folds by symmetry",
+   "N": "FAIL: one constant c_T (speed; mu_s = 3/4 rho c_T^2). N-gal needs c_T >= 64.78 km/s, N-web allows c_T <= 11.26 km/s: window empty. A density-dependent modulus c^2 ~ rho^(gamma-1) opens only for gamma >= 2.12 / 2.08",
+   "SC": [
+    "c_T (or mu_s)",
+    "the modulus' density dependence"
+   ],
+   "summary": "FAILS (P4; P5 as frozen; F; N)"
+  },
+  "C7'": {
+   "graded_form": "u dynamical, u.u = -1, -(c_omega/4) F^2, F = du, replacing -d tau/Q in the law sector",
+   "same_class_as_C7": "yes: Einstein-aether with c1 = -c3 (c13 = 0), c2 = c4 = 0 (c123 = 0, c14 = c1)",
+   "differs_from_C7": "P5: c_T = c exactly (c13 = 0), not a bound; spin-0 aether speed c_0^2 = c123(2 - c14)/(c14(1 - c13)(2 + c13 + 3 c2)) = 0 and spin-1 c_1^2 = 1 (literature formulas from memory, UNVERIFIED HERE); no Q, so the K(Q) dust term has no argument: the cold component is the multiplier current lambda u (conserved because d_m d_n F^{mn} = 0), a Gauss-law density of the frame's acceleration",
+   "P1": "PASS-WITH-BOUND (static u = Killing normal: F = -dN ^ dt != 0; Gauss term renormalises the static coupling ~ c14)",
+   "P2": "PASS-WITH-BOUND",
+   "P3": "- (as X14 C7)",
+   "P4": "FAIL (5: 2 tensor + 2 vector + 1 scalar, as X14 C7; the scalar is degenerate at c123 = 0)",
+   "P5": "PASS (F metric-free, zero on u = -dt)",
+   "P6": "FAIL: degenerate spin-0 (c123 = 0, zero kinetic coefficient) and the law's stiffness on a twisting frame (F); X14 C7's v4 negative-energy band not re-derived for this form",
+   "FT": "FAIL for the claimed mechanism: the spin-up needs vorticity, which is zero by symmetry in X14's planar and spherical folds (K-sym); there the frame is khronometric with an extra c14 a^2 term. Not computed: whether the Gauss self-interaction of the multiplier current lambda u stops a symmetric fold (that would be a different mechanism, a self-charged dust, and is not the pasted claim)",
+   "F": "SLICING WHILE IRROTATIONAL; K shows the twist is driven off symmetry, so ILL-POSED WHERE n TWISTS (I1 K1, K4 carry over: the stiffness symbol is p^4 on u's planes for any unit u)",
+   "K": "GENERATED BEFORE A FOLD at linear order by d_t curl P of the law's own polarisation (moving, non-symmetric sources); zero in static and in planar or spherical configurations",
+   "N": "one constant c_omega (dimensionless after the 1/(16 pi G) normalisation; sets G renormalisation c14/2); no window computed: P4 and FT fail first",
+   "SC": [
+    "c_omega"
+   ],
+   "summary": "FAILS (P4; P6; FT; F)"
+  },
+  "C5'": {
+   "graded_form": "Phi = rho e^{i m tau}, Qt = |dPhi|^2/(m^2 rho_0^2) in mu_K^2 (Qt - 1)^2/(2K), Mexican hat; no canonical term",
+   "hidden_constant": "m: the pasted e^{i tau} with Q -> |grad Phi|^2/rho_0^2 is dimensionally consistent only with a phase normalisation m (1/length), as in the wave_clock lane",
+   "background": "lambda_Phi fixed by the amplitude equation: 2*mu**2*varepsilon*(varepsilon + 1)/(K*rho_0**4*s**2*(s - 1)*(s + 1)) (s = rhobar/rho_0 > 1 for lambda_Phi > 0)",
+   "low_k": "low-k omega^2/k^2 = -(s**2 - varepsilon - 1)/(8*s**2*varepsilon + 5*s**2 - 5*varepsilon - 3) (negative, a gradient instability, where lambda_Phi is below its threshold)",
+   "P1": "PASS-WITH-BOUND after mu_K -> mu_K/2 (at rho = rho_0, Qt = Q^2, so (Qt - 1)^2 ~ 4 (Q - 1)^2); amplitude gradients enter the static equations through the (Qt - 1)-weighted term",
+   "P2": "PASS-WITH-BOUND",
+   "P3": "n = 2 with coefficient ~ varepsilon/2 (the dust's own speed); a k^4 band only for m^2 << k^2 << m^2/sigma; every coefficient vanishes with the dust charge",
+   "P4": "FAIL (4: the amplitude, as X14 C5)",
+   "P5": "PASS (minimally coupled scalars)",
+   "P6": "FAIL: the whole quadratic form is proportional to the dust charge (degenerate at zero charge, ghost below it); amplitude gradient coefficient ~ (Qt - 1): no healing length at zero charge",
+   "FT": "FAIL (the coefficient of every restoring term vanishes at zero dust charge, so X14's zero-charge fold F2 is untouched; at non-zero charge the speeds are <= c sqrt(varepsilon))",
+   "F": "SLICING where rho > 0 and d tau is timelike (n = -d tau/Q exactly); none at amplitude zeros (phase vortices) or current reversals (wave_clock)",
+   "K": "NEVER while rho > 0 (n is a gradient); vorticity only at amplitude zeros, which the record's examples build from several superposed waves (wave_clock RESULT.md:51-53), the field analogue of crossing streams",
+   "N": "FAIL: constants m (1/length), lambda_Phi rho_0^4/mu_K^2 (dimensionless), rho_0 (normalisation); at P9 every speed <= c sqrt(varepsilon), varepsilon = 2 K rho/mu_K^2 = 2.5e-23-5.1e-21 at the fold locations: c_eff <= 2.15e-02 m/s against 74.8 km/s, for every value of the constants",
+   "SC": [
+    "m",
+    "lambda_Phi rho_0^4 / mu_K^2",
+    "rho_0"
+   ],
+   "summary": "FAILS (P4; P6; FT; N)"
+  },
+  "C1_at_P9": {
+   "graded_form": "X14 C1 at mu_K = 1e9 per Mpc",
+   "P1": "PASS",
+   "P2": "PASS",
+   "P3": "n = 2, B(M_theta - 1) > 0 (X14)",
+   "P4": "PASS (3)",
+   "P5": "PASS",
+   "P6": "FAIL at P6(c): beta_max(P9) = 1.005e-25 < beta_min (rate <= H0 needs beta below it)",
+   "FT": "COND; window EMPTY at P9 (beta_min > beta_max)",
+   "F": "SLICING (n is a gradient)",
+   "K": "NEVER (scalar gradient)",
+   "N": "FAIL: beta; window [1.99e-06 / 2.20e-06, 1.00e-25] empty; it exists only for mu_K <= 0.2245 / 0.2138 per Mpc",
+   "SC": [
+    "beta"
+   ],
+   "summary": "FAILS (P6(c); FT window; N)"
+  },
+  "C1_free": {
+   "graded_form": "X14 C1 at mu_K = 1e9 per Mpc",
+   "P1": "PASS",
+   "P2": "PASS",
+   "P3": "n = 2, B(M_theta - 1) > 0 (X14)",
+   "P4": "PASS (3)",
+   "P5": "PASS",
+   "P6": "FAIL at P6(c): beta_max(P9) = 1.005e-25 < beta_min (rate <= H0 needs beta below it)",
+   "FT": "COND; window EMPTY at P9 (beta_min > beta_max)",
+   "F": "SLICING (n is a gradient)",
+   "K": "NEVER (scalar gradient)",
+   "N": "FAIL: beta; window [1.99e-06 / 2.20e-06, 1.00e-25] empty; it exists only for mu_K <= 0.2245 / 0.2138 per Mpc",
+   "SC": [
+    "beta"
+   ],
+   "summary": "FAILS (P6(c); FT window; N)",
+   "claim_i_no_extra_DOF": "HOLDS: 3 (one omega^2 root + 2), DOF1's count; the Minkowski omega = 0 Jordan pair becomes omega^2 = -B*k**2*mu_K**2/(k**2 + mu_K**2) (a bounded-rate unstable band, rate -> sqrt(B) mu_K; no k^4 branch); with the law's field on, omega^2 = B*k**2*(M_theta*k**2 - M_theta*mu_K**2 - k**2)/(M_theta*mu_K**2 + k**2)",
+   "claim_ii_smooth_core": "NOT DECIDED: X14's FT for this class is linear and subsonic (COND); no nonlinear planar or spherical solver of L1 + the C1 term exists on the record and none was built here"
+  },
+  "C1_L": {
+   "graded_form": "reading (a) alpha theta^2, alpha = gamma_L x D; reading (b) gamma_L F(Pi + c theta)",
+   "beta_by_reading": {
+    "canonical": {
+     "(a-i) D = 1/(K L*)^2": {
+      "beta": 2.0,
+      "subsonic_all_folds": true,
+      "IR_band_ok_P9": false,
+      "min_Mach_at_folds": 0.0004015767870258009
+     },
+     "(a-ii) D = rho_DE/K": {
+      "beta": 6.488998645583393e-17,
+      "subsonic_all_folds": false,
+      "IR_band_ok_P9": false,
+      "min_Mach_at_folds": 35250.45775891234
+     },
+     "(b) quadratic branch, c = a0/(K c^2)": {
+      "beta": 6.454726313507567e-19,
+      "subsonic_all_folds": false,
+      "IR_band_ok_P9": false,
+      "min_Mach_at_folds": 353439.17644870165
+     },
+     "(b) quadratic branch, c = rho_DE L*": {
+      "beta": 1.0526775855595779e-33,
+      "subsonic_all_folds": false,
+      "IR_band_ok_P9": true,
+      "min_Mach_at_folds": 8751971907601.487
+     }
+    },
+    "alt": {
+     "(a-i) D = 1/(K L*)^2": {
+      "beta": 2.0,
+      "subsonic_all_folds": true,
+      "IR_band_ok_P9": false,
+      "min_Mach_at_folds": 0.00042867609018067235
+     },
+     "(a-ii) D = rho_DE/K": {
+      "beta": 9.477132226097447e-17,
+      "subsonic_all_folds": false,
+      "IR_band_ok_P9": false,
+      "min_Mach_at_folds": 31136.93020401545
+     },
+     "(b) quadratic branch, c = a0/(K c^2)": {
+      "beta": 9.427077750743168e-19,
+      "subsonic_all_folds": false,
+      "IR_band_ok_P9": false,
+      "min_Mach_at_folds": 312194.83853838843
+     },
+     "(b) quadratic branch, c = rho_DE L*": {
+      "beta": 2.2454008807733688e-33,
+      "subsonic_all_folds": false,
+      "IR_band_ok_P9": true,
+      "min_Mach_at_folds": 6396866964978.708
+     }
+    }
+   },
+   "P1": "(a) PASS; (b) FAIL: the clock is sourced by -gamma_L c d_z^2 F'(Pi) inside the screen (C1-L-P1)",
+   "P2": "(a) PASS; (b) FAIL with P1: Cassini, planets and the 21.7 / 22.9 pc floor NOT CHECKED",
+   "P3": "(a) as C1; (b) beta_eff = (c K L*)^2 f''(Pi/b): zero at P = 0 (f ~ q^6 near 0), so no IR band and no C1 term on FRW",
+   "P4": "PASS (3)",
+   "P5": "PASS",
+   "P6": "(a-i) beta = 2 and (a-ii) fail P6(c) at P9; (b) quadratic-branch values below beta_max(P9) only for the rho_DE^2 reading",
+   "FT": "COND, window EMPTY at P9 for every reading; at the natural readings beta << beta_min (Mach >> 1): the fold is neither halted nor measurably delayed; beta = 2 (a-i) is subsonic everywhere but fails P6(c) by 25 orders",
+   "F": "SLICING",
+   "K": "NEVER (scalar gradient)",
+   "N": "FAIL: alpha needs a dimensional partner D for gamma_L (a choice: 1/(K L*)^2, rho_DE/K, a0/(K c^2), rho_DE L*), with an O(1) number; with D = 1/(K L*)^2, L* drops out (beta = 2); window at P9 empty for every beta",
+   "SC": [
+    "the partner D and its number"
+   ],
+   "summary": "FAILS (P1 for (b); P6(c) or FT window for (a); N)"
+  }
+ },
+ "required_failures": [],
+ "n_checks": 20,
+ "n_pass": 20,
+ "runtime_s": 9.054660081863403,
+ "peak_rss_gb": 0.107986944
+}
