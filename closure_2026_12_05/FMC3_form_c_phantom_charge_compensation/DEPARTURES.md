@@ -40,3 +40,21 @@ I = a0^2 Sum_{n >= 0} (-1)^n (n + 2) x^(n+3) / (n + 3) for x < 0.05 (cancellatio
    baryons' mean does. So the cell's perturbation equation is unchanged, and the planted q0 = Q-bar - 1 enters the
    computed cell-averaged charge, mu_K^2 (q0 - Phi) / K. Putting q0 inside the perturbation equation would let zero flux
    absorb it and the twin could not bite.
+
+## D2 (before any graded number): taper the window average of D1, and two numerical fixes
+
+- **Found while checking KA2 under D1.** The Helmholtz Hamiltonian in (Phi, F) is
+  (k^2 R^2 / 2)[1 + sin(2 theta) / (k r) + cos^2(theta) / (k r)^2], so it carries a phase-dependent term of order
+  1 / (k r). A plain log-uniform mean over [30, 60] / mu_K leaves boundary terms of order 1 / (k r)^2. That biased the
+  selected homogeneous part to B / A of about 4e-5, and KA2's largest g error to 1.1e-4 (mu_K 1.00 per Mpc, at 10 Mpc)
+  against the 1e-4 line.
+- **Change.** E(C) is the Hann-tapered mean of H over the same window: weight sin^2(pi (r - w1) / (w2 - w1)), 8000
+  samples uniform in r. A smooth taper suppresses the oscillating terms' boundary contributions. Nothing else in the
+  selection changes.
+- **Numerical fixes (no criterion change).** (a) The DOP853 step is capped at 0.01 in ln r, so the cubic Hermite output
+  between steps is accurate to about 1e-10. Before the cap, Phi(r_M) carried a 1e-4 interpolation error. (b) After the
+  bounded minimiser, a three-point parabolic polish is applied to c* (exact for a quadratic E).
+- **KA2's a0 scale.** The criteria's a0 x 1e-8 is not Newtonian enough: the law's first correction is
+  sqrt(a0 g_N) / g_N = 1e-4 (r / r_M) at that scale, which reaches 4 % at 30 Mpc and exceeds KA2's own line. KA2 runs at
+  a0 x 1e-20, where that correction is below 1e-8 at every reported radius. The 1e-8 run is printed beside it as
+  information.
