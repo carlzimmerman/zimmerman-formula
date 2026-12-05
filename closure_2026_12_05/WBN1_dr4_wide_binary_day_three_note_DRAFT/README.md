@@ -1,8 +1,13 @@
 # WBN1: "Gaia DR4 wide binaries, three days after release" (kit README; not in the deposited archive)
 
-**DRAFT, NOT PUBLISHED.** Nothing in this kit has been uploaded, and Zenodo has never been contacted. The kit publishes
-only on the owner's recorded decision (below). This file is the kit's own README and is not archived; the archive carries
-`README_FOR_READERS.md`, which says nothing about deposit status.
+**PUBLISHED 2026-12-05 23:46 UTC: DOI 10.5281/zenodo.24878866** (concept DOI 10.5281/zenodo.24878865), version 1.0, a
+new standalone record, on the owner's recorded decision `closure_2026_12_05/OWNER_DECISION_2026-12-05f_WBN1_ZENODO.md`
+("Yes, publish"). Receipt: `WBN1_record.json` (the PDF and the archive, md5 and size read back equal; the public record
+was also read back by the coordinating session: status published, the same two checksums, title, creator, licence and the
+five related records as in the metadata). Zenodo shows the publication date as 2026-12-06 (its own clock); the note is
+dated 5 December 2026. The kit below is as it stood at the deposit (last kit commit 58501659d4); the sections that describe
+how to publish are kept as the record of the gates, and the folder keeps its DRAFT name. This file is the kit's own README
+and is not archived; the archive carries `README_FOR_READERS.md`, which says nothing about deposit status.
 
 **Names.** After the independent review (M1) the note was retitled from "day three" to "three days after release" (the
 record counts the release day, 2026-12-02, as day one). The PDF and TeX were renamed to
