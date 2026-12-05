@@ -1,9 +1,10 @@
 # "Gaia DR4 wide binaries, three days after release": the scripts, data and pre-registration behind the note
 
-This archive goes with the results note "Gaia DR4 wide binaries, three days after release: an injection audit, companion
-fingerprints, what a missing RUWE means, and a pre-registered epoch-RV veto" (2026-12-05, cc-by-4.0). The note makes no new
+This archive goes with the results note "Gaia DR4 wide binaries, three days after release: an injection audit, a companion
+fit without pair velocities, companion fingerprints, what a missing RUWE means, and a pre-registered epoch-RV veto"
+(2026-12-05, cc-by-4.0). The note makes no new
 registered measurement: every number in it is quoted from the project's committed files at one pinned commit
-(`4faabfa34e`). The registered Gaia DR4 wide-binary label is **UNDECIDED on both footings** (canonical and alt, never
+(`c3d3b37961`). The registered Gaia DR4 wide-binary label is **UNDECIDED on both footings** (canonical and alt, never
 pooled), and nothing in the note changes it. Every post hoc number is information only.
 
 ## What is here
@@ -34,7 +35,11 @@ pooled), and nothing in the note changes it. Every post hoc number is informatio
 - Sections 2 to 6 of the note are post hoc: designed after the registered DR4 reading was seen. Their numbers are
   information only and change no registered label.
 - The companion populations and the detector model of the injection audit are provisional; only the companion fraction
-  was taken from DR4.
+  was taken from DR4. A later lane (DR4TIA2, section 3 of the note) found that this detector model does not reproduce DR4's
+  own pair-velocity-free observables (9 of 29 held-out shares beyond 3 sigma; word NO WORD, THE DETECTOR MODEL DOES NOT
+  FIT): DR4 lists binaries that keep single-star astrometry, and far more bright ones than the model makes. The audit's
+  shortfall rests on that model; its known answers do not. DR4TIA2's fitted parameters are a misfitting model's
+  preferences, not a measured population, and no gamma-hat was formed from them.
 - The RUWE lane's numbers are measurements on the project's two volume extracts of DR4 (inner: parallax above 3.5 mas,
   parallax_over_error above 5, parallax error below 2 mas, |b| above 10 deg; shell: parallax above 1.75 mas, the same
   other conditions; a "neighbour" is another star of the extract), not statements about all of DR4. A missing RUWE in the

@@ -21,8 +21,8 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
 """
 import csv, hashlib, json, os, re, subprocess, sys
 
-PIN = "4faabfa34e192d54aff164e9be83996ec42bc0ac"   # git rev-parse origin/main at the review revision (2026-12-05); first pin 9813359093,
-# moved so that the DR4RW1 erratum (4faabfa34e) and the epoch-RV fetch code's first commit (3146531d75) are ancestors
+PIN = "c3d3b37961229e646a750cb745e0e16ad400278b"   # git rev-parse origin/main at the DR4TIA2 revision (2026-12-05); earlier pins
+# 9813359093 (first build) and 4faabfa34e (review revision); moved to include DR4TIA2's result (c3d3b37961)
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 DATA = os.path.join(HERE, "data")
@@ -51,6 +51,8 @@ WBA = "closure_2026_12_02/DR4WBA_wide_binary_chain_audit/AUDIT.md"
 ERR = C5 + "DR4RW1_ruwe_model_recalibrated_on_dr4/ERRATUM_2026-12-05.md"
 LIT4 = "closure_2026_12_04/DR4LIT4_post_release_scan_day_three/SCAN.md"
 RES1 = "closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_record_v2_0.json"
+T2D = C5 + "DR4TIA2_velocity_free_companion_fit_then_blind_gamma/"
+T2R, T2C, T2F = T2D + "RESULT.md", T2D + "tia2v_checks.out", T2D + "FROZEN_CRITERIA.md"
 GEX = C5 + "GEX1_the_question_is_gamma_explainer/"
 GEXT, GEXZ = GEX + "GEX1_the_question_is_gamma_2026.tex", GEX + "GEX1_zenodo_metadata.json"
 GEXR = GEX + "GEX1_record.json"
@@ -354,6 +356,53 @@ FACTS = [
     ("cs1.zNa", CS1, "| alt | 1.0450 |", "| +1.63 / +1.77 | -2.11 / -2.29 |"),
     ("doi.res", RES1, '"doi": "10.5281/zenodo.24763220"', "10.5281/zenodo.24763220"),
     ("doi.res.concept", RES1, '"concept_doi":', "10.5281/zenodo.24760340"),
+    # DR4TIA2: companions fitted without pair velocities (velocity-free stages; no gamma formed)
+    ("tia2.design", T2F, "# DR4TIA2 frozen criteria:", "fit the companions without pair velocities, then predict gamma-hat once, blind"),
+    ("tia2.n25", T2F, "The 25 fitted shares:", "The 25 fitted shares"),
+    ("tia2.word", T2R, "- **canonical: NO WORD", "canonical: NO WORD (THE DETECTOR MODEL DOES NOT FIT)"),
+    ("tia2.worda", T2R, "- **alt: NO WORD", "alt: NO WORD (THE DETECTOR MODEL DOES NOT FIT)"),
+    ("tia2.nine", T2R, "The best companion population cannot reproduce", "(9 of 29 beyond 3 sigma)"),
+    ("tia2.nogamma", T2R, "Stage 3 did not run, so no sky was drawn", "Stage 3 did not run, so no sky was drawn and no gamma-hat was formed."),
+    ("tia2.audit", T2R, "- `tia2v_audit.py` PASSES on every", "`tia2v_audit.py` PASSES on every `tia2v_*.py` file."),
+    ("tia2.twins", T2R, "- Both planted twins BITE:", "Both planted twins BITE: a planted token and a planted import each make the audit fail."),
+    ("tia2.rebuild", T2R, "registered flow exactly (13,141). The mass range leaves 13,131 pairs.", "registered flow exactly (13,141). The mass range leaves 13,131 pairs."),
+    ("tia2.fithalf", T2R, "## 2. Stage 1: the fit", "(fit half, 6,650 pairs, 25 shares)"),
+    ("tia2.held", T2R, "| PPC, held-out half", "(6,481 pairs, 200 posterior draws)"),
+    ("tia2.bank", T2R, "**Bank.** 16,000 mocks", "16,000 mocks in three rounds"),
+    ("tia2.chi2", T2R, "chi2_min is 138 for 18 dof", "chi2_min is 138 for 18 dof"),
+    ("tia2.ess", T2R, "**Posterior.** The importance-sampling ESS is 7.3", "The importance-sampling ESS is 7.3"),
+    ("tia2.wall", T2R, "| lgain |", "**at the prior wall (0.5)**"),
+    ("tia2.sf", T2R, "- It wants many companions", "It wants many companions (sf about 1.8, against the record's central 1)"),
+    ("tia2.notpop", T2R, "These numbers describe what a misfitting model does.", "These numbers describe what a misfitting model does. They are not a measured companion population."),
+    ("tia2.p.astro", T2R, "| pair_astro_after_ipd | 0.041 |", "| pair_astro_after_ipd | 0.041 | 0.000 | **+8.2** |"),
+    ("tia2.p.astroG0", T2R, "| astro_G0 (G < 12.5) |", "| astro_G0 (G < 12.5) | 0.176 | 0.061 | **+6.1** |"),
+    ("tia2.p.missG0", T2R, "| miss_G0 (replacement, G < 12.5) |", "| miss_G0 (replacement, G < 12.5) | 0.132 | 0.049 | **+5.7** |"),
+    ("tia2.p.R75", T2R, "| R75 (ridge >= 0.75 mag) |", "| R75 (ridge >= 0.75 mag) | 0.100 | 0.053 | +4.4 |"),
+    ("tia2.p.t25", T2R, "| t2.5_G0 / t2.5_G1 |", "| t2.5_G0 / t2.5_G1 | 0.029 / 0.044 | 0.011 / 0.019 | +4.1 / +3.8 |"),
+    ("tia2.p.S", T2R, "| S3 / S5 |", "| S3 / S5 | 0.092 / 0.061 | 0.132 / 0.086 | -4.0 / -3.7 |"),
+    ("tia2.p.t115", T2R, "| t1.15_G0 |", "| t1.15_G0 | 0.069 | 0.101 | -3.5 |"),
+    ("tia2.p.pairmiss", T2R, "| pair_miss |", "| pair_miss | 0.156 | 0.107 | +2.9 |"),
+    ("tia2.threshold", T2R, "| pair_astro_after_ipd | 0.041 |", "In the model, listing is a threshold on the same RUWE excess"),
+    ("tia2.keep", T2R, "| pair_astro_after_ipd | 0.041 |", "Real DR4 lists astrometric binaries (JerkColour and some alternative orbits) that KEEP single-star astrometry at RUWE < 1.4."),
+    ("tia2.bright", T2R, "| astro_G0 (G < 12.5) |", "DR4 lists far more bright stars than the model can make."),
+    ("tia2.ts1", T2R, "This echoes DR4TS1's count:", "615 modelled against 240 observed"),
+    ("tia2.see1", T2R, "| log P 1.5-4.5 d (about 1 month to 90 yr) |", "| log P 1.5-4.5 d (about 1 month to 90 yr) | RUWE and astrometric listing"),
+    ("tia2.see2", T2R, "| log P 2.0-5.0 d (about 0.3-270 yr) |", "| log P 2.0-5.0 d (about 0.3-270 yr) | S (DR3-to-DR4 motion change)"),
+    ("tia2.see3", T2R, "| any period below resolution |", "the ridge, for q >= 0.7 only (0.72 of such companions)"),
+    ("tia2.see4", T2R, "| log P >= 6.0 d (rho >= 1.3 arcsec) |", "| log P >= 6.0 d (rho >= 1.3 arcsec) | selection"),
+    ("tia2.see5", T2R, "| log P 4.5-6.0 d (0.15-1.2 arcsec) |", "| log P 4.5-6.0 d (0.15-1.2 arcsec) | only the H4 ipd rule (0.22-0.85 of companions)"),
+    ("tia2.wu", T2R, "**The unconstrained range W_U**", "has 13 cells"),
+    ("tia2.wu2", T2R, "- log P 4.5-6.0 d (about 90-2,700 yr;", "log P 4.5-6.0 d (about 90-2,700 yr; 0.15-1 arcsec at these distances)"),
+    ("tia2.wu3", T2R, "The second range is the one that matters for the velocities", "these are slow, unresolved, not-bright companions, which kick a"),
+    ("tia2.ka1", T2R, "| KA1 (truth = the record's central population) |", "ESS 1.6 |"),
+    ("tia2.ka2", T2R, "| KA2 (sf 0.6, muP 4.4, gq 0.8) |", "ESS 2.7 |"),
+    ("tia2.df", T2R, "| Twin DF (sf doubled) |", "| Twin DF (sf doubled) | BITES: 20 of 29 beyond 3; worst S3 -12.7 |"),
+    ("tia2.Sover", T2R, "  (0.132 against 0.092).", "(0.132 against 0.092)"),
+    ("tia2.nolimit", T2R, "- Nothing here limits companions.", "Nothing here limits companions. The model fails, so no population is excluded."),
+    ("tia2.pref", T2R, "What cuts against this reading: this is a misfitting model's preference", "this is a misfitting model's preference, not a measurement."),
+    ("tia2.sbound", T2R, "What cuts against this reading: the same model fails elsewhere", "the same model fails elsewhere, so its S prediction is not a reliable bound either."),
+    ("tia2.need1", T2R, "1. **NSS orbital and acceleration columns**", "NSS orbital and acceleration columns"),
+    ("tia2.need2", T2R, "2. **all_source_astrometry `ruwe`**", "all_source_astrometry `ruwe`** (the single-star RUWE kept for replaced stars)"),
     # the related records (titles and DOIs) and the deposit conventions copied from GEX1
     ("doi.gex1", GEXR, '"doi":', "10.5281/zenodo.24863666"),
     ("doi.first1", VP, "**First-measurements note:**", "10.5281/zenodo.24808043"),
@@ -386,11 +435,13 @@ GITC = [
     ("git.corr", "c65bbedea6", CORR, "correction to the GO: the veto is frozen before any fetched value is read"),
     ("git.fetchcode", "3146531d75", "closure_2026_12_03/DR4EA1_epoch_screen/ea1rv_fetch.py", "first commit of the epoch-RV fetch code"),
     ("git.erratum", "4faabfa34e", ERR, "DR4RW1 erratum"),
+    ("git.tia2", "c3d3b37961", T2R, "DR4TIA2 result"),
 ]
 # the order of events the note states: (earlier, later), checked with git merge-base --is-ancestor at the pin
 ORDER = [("git.go", "git.crit"), ("git.corr", "git.crit"), ("git.crit", "git.D1"), ("git.D4", "git.scorer"), ("git.scorer", "git.result"),
          ("git.result", "git.fetch"), ("git.fetch", "git.D5"), ("git.fetch", "git.header"), ("git.header", "git.fetchcode")]
 # facts measured on the project's extracts (the note must say so wherever it prints one; audit A13)
+PARAM_KEYS = ["tia2.sf"]   # DR4TIA2's fitted parameters: printed only beside "a misfitting model's preferences" (audit A16)
 EXTRACT_SCOPE = ["rw.missing", "rw.bright", "rw.bright2", "rw.nss", "rw.nss41", "rw.nbr34", "rw.nbr76", "rw.ipd0"] + [f"rw.b.{i}" for i in range(9)]
 # the lane's own files cite the same commits by their hashes before they were replayed onto the public branch
 LOCAL_ALIASES = [("git.crit", "ac219a7d95", RVC), ("git.scorer", "06e56132ce", RVD + "rvv1_score.py")]
@@ -498,7 +549,7 @@ def main():
     json.dump({"pin": PIN, "files": pman, "note": "copied byte for byte from the pinned commit; git hash-object of each copy equals git_blob"},
               open(os.path.join(DATA, "prereg_manifest.json"), "w"), indent=1, sort_keys=True)
     json.dump({"gex1_meta": gex_meta, "pin": PIN, "pin_short": PIN[:10], "pin_time": pin_time, "pins": pins,
-               "facts": out, "git": gitf, "order": ORDER, "extract_scope": EXTRACT_SCOPE, "derived": der, "show": show},
+               "facts": out, "git": gitf, "order": ORDER, "extract_scope": EXTRACT_SCOPE, "param_keys": PARAM_KEYS, "derived": der, "show": show},
               open(os.path.join(DATA, "facts.json"), "w"), indent=1, ensure_ascii=False, sort_keys=True)
 
     # ---------------------------------------------------------------- chart tables

@@ -37,6 +37,10 @@ Checks
       "In DR4"; the note gives DR4's data-model cause ("any module other than AGIS", all_source_astrometry) and not the old
       extract-artefact cause.
   A14 (review S7) every DOI printed in the PDF is among the metadata's related identifiers.
+  A15 (DR4TIA2 revision) the abstract and the description both say the injection audit's detector model was later found not
+      to fit DR4's pair-velocity-free observables.
+  A16 (DR4TIA2 revision) a fitted parameter of DR4TIA2 is printed only in a sentence that calls it a misfitting model's
+      preferences; no parameter table (posterior mean, muP, sdP, lgain, lDN, eps_ipd) is printed.
 It uploads nothing and reads no credential.
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
 """
@@ -134,8 +138,8 @@ def audit(A):
     F = A["F"]; show = F["show"]
     lines = [l for l in A["build"] if l.strip()]
     md5ok = all(f"md5 {f} {hashlib.md5(open(os.path.join(HERE, f), 'rb').read()).hexdigest()}" in lines for f in (PDF, ZIP))
-    chk("A1 build FINAL, the PDF and archive are the build's, 8-10 pages", lines and lines[-1] == "BUILD: FINAL" and md5ok
-        and 8 <= A["pages"] <= 10, f"{A['pages']} pages")
+    chk("A1 build FINAL, the PDF and archive are the build's, 8-11 pages", lines and lines[-1] == "BUILD: FINAL" and md5ok
+        and 8 <= A["pages"] <= 11, f"{A['pages']} pages")
     # A2: the macro file and the text
     defs = {}
     badm = []
@@ -177,7 +181,7 @@ def audit(A):
     miss5 = [k for k, v in need.items() if v not in fl]
     theory = [s for s in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", prose(A["tex"]))) if re.search(r"acceleration law|theory|adopted form|form B", s)]
     kap = [m.group(0) for m in re.finditer(r"\$\\kappa = 1/2\$[^.]*", B) if "FITTED" not in m.group(0)]
-    ok5 = ("UNDECIDED on both footings" in abstract and "UNDECIDED on both footings" in last and len(numbered) == 8 and not nostatus
+    ok5 = ("UNDECIDED on both footings" in abstract and "UNDECIDED on both footings" in last and len(numbered) == 9 and not nostatus
            and not noreadings and not miss5 and len(theory) <= 2 and not kap)
     chk("A5 UNDECIDED on both footings in abstract and last section; status in every header; both readings in every section; "
         "required statements; theory in at most two sentences; kappa FITTED", ok5,
@@ -187,7 +191,8 @@ def audit(A):
     chk("A6 no home path, e-mail address, account name or repository address in any kit file, archive member or the PDF text",
         not leak, f"in {leak[:4]} ({len(A['files'])} scanned)")
     md, gm = A["meta"]["metadata"], F["gex1_meta"]
-    title_need = ["Gaia DR4 wide binaries", "three days after release", "injection audit", "companion fingerprints",
+    title_need = ["Gaia DR4 wide binaries", "three days after release", "injection audit", "a companion fit without pair velocities",
+                  "companion fingerprints",
                   "what a missing RUWE means", "pre-registered epoch-RV veto"]
     rel = md["related_identifiers"]
     dtext = re.sub(r"<[^>]+>", " ", d)
@@ -271,6 +276,18 @@ def audit(A):
     pdois = set(re.findall(r"10\.5281/zenodo\.\d+", A["pdftext"]))
     relids = {r_["identifier"] for r_ in A["meta"]["metadata"]["related_identifiers"]}
     chk(f"A14 every DOI printed in the PDF ({len(pdois)}) is a related identifier of the metadata", pdois and pdois <= relids, f"missing {sorted(pdois - relids)}")
+    SOFT = "the detector model behind these populations was later found not to fit DR4's pair-velocity-free observables"
+    abs15 = re.sub(r"\s+", " ", abstract)
+    chk("A15 the abstract and the description both carry the injection audit's softening sentence",
+        SOFT in abs15 and SOFT in d, f"abstract {SOFT in abs15}; description {SOFT in d}")
+    pk = set(F.get("param_keys", []))
+    bad16 = []
+    for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z(\\])", re.sub(r"\s+", " ", B)):
+        keys = {rev.get(m_) for m_ in re.findall(r"\\Q[a-p]{8}", sent)}
+        if keys & pk and "misfitting model's preferences" not in sent: bad16.append(sent[:60])
+    for w in ("posterior mean", "muP", "sdP", "lgain", "lDN", "eps_ipd", "eps\\_ipd"):
+        if w in B or w in A["pdftext"]: bad16.append("parameter word " + w)
+    chk("A16 DR4TIA2's fitted parameters appear only as a misfitting model's preferences; no parameter table", not bad16, f"{bad16[:3]}")
     if r is None or r.returncode != 0:
         chk("A10 sources re-read at the pinned commit (repository not available)", False, "no repository")
     else:
@@ -321,7 +338,7 @@ if __name__ == "__main__":
              "and nothing in this note changes it.", "and the audit rules out companions.", 1)))
     twin("T6 a home path in a file", lambda B: B["files"].__setitem__("README.md", B["files"].get("README.md", b"") + ("\n/Use" + "rs/someone/x\n").encode()))
     def t7(B):
-        i = B["tex"].rfind("\\section*{8\\quad")
+        i = B["tex"].rfind("\\section*{9\\quad")
         B["tex"] = B["tex"][:i] + B["tex"][i:].replace("UNDECIDED on both footings", "undecided", 1)
     twin("T7 'UNDECIDED on both footings' dropped from the last section", t7)
     twin("T8 a section header's status removed", lambda B: B.__setitem__("tex", B["tex"].replace(" [POST HOC (information only)]}", "}", 1)))
@@ -348,6 +365,14 @@ if __name__ == "__main__":
          lambda B: B.__setitem__("pdftext", B["pdftext"].replace("any module other than AGIS", "a module", 2) + " because the integer column has no null marker"))
     twin("T19 a DOI printed in the PDF missing from the related identifiers (review S7)",
          lambda B: B["meta"]["metadata"].__setitem__("related_identifiers", [x for x in B["meta"]["metadata"]["related_identifiers"] if x["identifier"] != "10.5281/zenodo.24763220"]))
+    twin("T20 the softening sentence dropped from the abstract (DR4TIA2 revision)",
+         lambda B: B.__setitem__("tex", B["tex"].replace("the detector model behind these populations was later found not to fit DR4's pair-velocity-free\nobservables", "x", 1).replace("the detector model behind these populations was later found not to fit DR4's pair-velocity-free observables", "x", 1)))
+    twin("T21 the softening sentence dropped from the description (DR4TIA2 revision)",
+         lambda B: B["meta"]["metadata"].__setitem__("description", B["meta"]["metadata"]["description"].replace("was later found not to fit", "was found to fit", 1)))
+    twin("T22 DR4TIA2's fitted fraction printed as a measured population (DR4TIA2 revision)",
+         lambda B: B.__setitem__("tex", B["tex"].replace("but these are a\nmisfitting model's preferences, not a measured population", "and this is the measured companion population", 1)))
+    twin("T23 a DR4TIA2 parameter table printed (posterior mean, muP)",
+         lambda B: B.__setitem__("pdftext", B["pdftext"] + " posterior mean muP 4.32 "))
     out = ["WBN1 audit twins: each planted error must make the audit fail"]; nb = 0
     for nm, B in TW:
         res = audit(B); _, ok, last = report(res, "twin"); nb += (not ok)

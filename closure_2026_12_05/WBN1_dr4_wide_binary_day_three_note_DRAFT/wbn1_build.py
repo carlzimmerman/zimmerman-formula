@@ -28,8 +28,8 @@ MAC = "WBN1_facts_macros.tex"
 ZIP = "WBN1_archive_2026.zip"; META = "WBN1_zenodo_metadata.json"; MANI = "WBN1_archive_manifest.json"
 SANDBOX = ["sandbox-exec", "-p", "(version 1)(allow default)(deny network*)"]
 ARCHIVE_FILES = ["README_FOR_READERS.md", "wbn1_sources.py", "wbn1_charts.py", "wbn1_build.py", "wbn1_audit.py", MAC]
-TITLE = ("Gaia DR4 wide binaries, three days after release: an injection audit, companion fingerprints, what a missing "
-         "RUWE means, and a pre-registered epoch-RV veto")
+TITLE = ("Gaia DR4 wide binaries, three days after release: an injection audit, a companion fit without pair velocities, "
+         "companion fingerprints, what a missing RUWE means, and a pre-registered epoch-RV veto")
 LOG = []
 
 
@@ -102,20 +102,22 @@ BODY = rf"""
 \begin{{abstract}}
 \noindent The registered Gaia DR4 wide-binary reading is $\hat\gamma = {g['canonical']}$ (total $\sigma$ {sb['canonical']}) on the
 canonical footing and {g['alt']} ({sb['alt']}) on the alt footing, on {NP} pairs. Its label is \textbf{{{U} on both footings}},
-and nothing in this note changes it. The note reports five post hoc analyses and one pre-registration, all run on 5 December
+and nothing in this note changes it. The note reports six post hoc analyses and one pre-registration, all run on 5 December
 2026. (1) A blind injection audit through the registered pipeline: Newtonian skies read {N("tia.p0v", "0.9930")} /
 {N("tia.p0v", "0.9923")}, a planted {N("tia.tb", "1.10")} is read back, and companion populations whose veto rates match DR4's read
 {N("tia.plo", "1.020")} to {N("tia.pc", "1.039")}, short of the registered value by {N("tia.short", "0.10")} to
 {N("tia.short", "0.14")} ({N("tia.short", "1.6")} to {N("tia.short", "2.4")} total $\sigma$); populations that do reach it make the
-registered vetoes remove {N("tia.veto", "43")} to {N("tia.veto", "58")}\,\% of pairs where DR4's removed {N("tia.veto", "19")}\,\%.
-(2) Split tests that carry a companion fingerprint read at about the size a companion model predicts in three of four tests with
-power; a boost cancels in such differences. (3) The escape-speed edge sits beyond the central companion model under every
+registered vetoes remove {N("tia.veto", "43")} to {N("tia.veto", "58")}\,\% of pairs where DR4's removed {N("tia.veto", "19")}\,\%;
+the detector model behind these populations was later found not to fit DR4's pair-velocity-free observables (section 3), while the known answers do not depend on it. (2) A fit of the companion population to
+{N("tia2.n25", "25")} shares that involve no pair velocity failed its held-out check ({N("tia2.nine", "9")} of {N("tia2.nine", "29")}
+beyond {N("tia2.nine", "3")}\,$\sigma$), so by its frozen rule no $\hat\gamma$ was formed. (3) Split tests that carry a companion fingerprint read at about the size a companion model predicts in three of four tests with
+power; a boost cancels in such differences. (4) The escape-speed edge sits beyond the central companion model under every
 eccentricity law tried (under the central measured law the edge's known answer failed, so its word there is NO WORD), while its near-minus-far difference, noticed after the data were seen, reads as companions predict; no
-single reading reproduces every statistic. (4) In the project's DR4 extracts a RUWE is missing for {N("rw.missing", "10")} to
+single reading reproduces every statistic. (5) In the project's DR4 extracts a RUWE is missing for {N("rw.missing", "10")} to
 {N("rw.missing", "16")}\,\% of stars, as DR4's data model prescribes for astrometry from modules other than AGIS (non-single-star,
 crowded-field and environment solutions): {N("rw.nss", "68")}\,\% of listed astrometric non-single-star candidate components lack
 one, against {N("rw.nss", "6.9")}\,\%, and such stars carry ipd\_frac\_multi\_peak $=0$ by DR4's definition, so an ipd cut cannot
-act on them. (5) Two per-pair companion models failed their own mock calibration, so no per-pair $\gamma$ exists. (6) An
+act on them. (6) Two per-pair companion models failed their own mock calibration, so no per-pair $\gamma$ exists. (7) An
 epoch radial-velocity stability veto was frozen, with its scorer, before any epoch radial velocity was fetched or read (the
 owner's approval to fetch preceded the criteria by five minutes); its forecast separates the registered-size boost from DR4-rate
 companions by $S = {N("rv.res.sep", "1.90")}$ / {N("rv.res.sep", "2.82")} (about {N("rv.res.ceiling", "2.0")} / {N("rv.res.ceiling", "3.0")}
@@ -157,7 +159,7 @@ registered results are archived under doi:{DOI['results']}.
 \textbf{{Its limits, and the two readings.}} A $\hat\gamma$ above 1 is what a gravity boost at low acceleration gives. It is
 also what unrecognised companions give: a hidden companion adds mass the Newtonian prediction does not count and makes its star
 wobble. The pipeline cannot tell these apart by $\hat\gamma$ alone. Everything below is about that question. Sections
-2 to 6 are post hoc (designed after the DR4 reading was seen) and information only; section 7 is a pre-registration
+2 to 7 are post hoc (designed after the DR4 reading was seen) and information only; section 8 is a pre-registration
 whose test has not been run.
 
 \section*{{2\quad A blind injection audit through the registered pipeline [POST HOC (information only)]}}
@@ -223,6 +225,11 @@ companion fraction was taken from DR4; the period, eccentricity and mass-ratio s
 because no orbital column was on disk. A population with more companions where the vetoes cannot see them (long periods, faint
 companions, low-mass primaries) was not tried, and {N("tia.limit", "1.6")}--{N("tia.limit", "2.4")} total $\sigma$ is not a large
 distance. The registered sample has no pairs below 2\,kAU, so that range was not evaluated. ``{FACT["tia.cannot"]["text"]}''
+The populations were run through the record's detector model, and lane DR4TIA2 (section 3) later found that model does not
+reproduce DR4's own pair-velocity-free observables: it lists a star as a binary only through a threshold on its RUWE excess,
+while DR4 lists binaries that keep single-star astrometry, and DR4 lists far more bright binaries than the model can make
+({N("tia2.p.astroG0", "0.176")} against {N("tia2.p.astroG0", "0.061")}). The shortfall of {N("tia.short", "1.6")}--{N("tia.short", "2.4")}\,$\sigma$
+and the veto-count words rest on that model; the known answers (Newtonian skies read near 1, a planted boost is read back) do not.
 
 \textbf{{Two readings.}} \emph{{A boost:}} companion populations that match DR4's veto counts fall short by {N("tia.short", "1.6")}
 to {N("tia.short", "2.4")}\,$\sigma$, and the data's excess sits where these companions put less (light half) with a $\kappa$ where
@@ -230,7 +237,64 @@ companion skies do not sit. \emph{{Companions and measurement effects:}} the sho
 model are provisional, and a population whose extra companions are invisible to RUWE, NSS and ipd at DR4's depth, which this
 model cannot make, was not tried; the data's top-RUWE concentration is itself a sign of something a single-star model misses.
 
-\section*{{3\quad Companion fingerprints [POST HOC (information only)]}}
+\section*{{3\quad A companion fit without pair velocities: the detector model does not fit [POST HOC (information only)]}}
+\textbf{{What was done.}} Lane DR4TIA2 was frozen to ``{FACT["tia2.design"]["text"]}'': fit a companion population, with the
+detector model of section 2, to {N("tia2.n25", "25")} shares that involve no pair velocity (missing RUWE, RUWE tails and ipd by
+magnitude, DR4's astrometric listing, the DR3-to-DR4 motion change, the photometric ridge), check the fit on a held-out half,
+and only then predict $\hat\gamma$ once. An audit checks that no fitting or checking code forms or reads any pair motion
+(\texttt{{tia2v\_audit.py}} passes), and both planted twins (a planted token and a planted import) make it fail. The candidates
+were rebuilt from per-star columns: the registered flow is reproduced exactly ({N("tia2.rebuild", "13,141")}), the mass range
+leaves {N("tia2.rebuild", "13,131")}, split into a fit half of {N("tia2.fithalf", "6,650")} and a held-out half of
+{N("tia2.held", "6,481")} pairs.
+
+\textbf{{The fit.}} {N("tia2.bank", "16,000")} mocks give $\chi^2_{{\min}} = {N("tia2.chi2", "138")}$ for {N("tia2.chi2", "18")}
+degrees of freedom, an effective sample size of {N("tia2.ess", "7.3")}, and one detector nuisance at its prior wall. The fit
+pulls toward many companions (a fraction scale of about {N("tia2.sf", "1.8")} against the record's central 1), but these are a
+misfitting model's preferences, not a measured population, and the note prints no table of them.
+
+\textbf{{The held-out check:}} {N("tia2.nine", "9")} of {N("tia2.nine", "29")} shares lie beyond {N("tia2.nine", "3")}\,$\sigma$.
+\begin{{center}}\small
+\begin{{tabular}}{{lccc}}
+\toprule
+held-out share & real & predicted & $z$ \\
+\midrule
+astrometric listing left after the ipd cut (pairs) & {N("tia2.p.astro", "0.041")} & {N("tia2.p.astro", "0.000")} & {N("tia2.p.astro", "+8.2")} \\
+astrometric listing, $G<{N("tia2.p.astroG0", "12.5")}$ & {N("tia2.p.astroG0", "0.176")} & {N("tia2.p.astroG0", "0.061")} & {N("tia2.p.astroG0", "+6.1")} \\
+RUWE replaced by the data model, $G<{N("tia2.p.missG0", "12.5")}$ & {N("tia2.p.missG0", "0.132")} & {N("tia2.p.missG0", "0.049")} & {N("tia2.p.missG0", "+5.7")} \\
+lifted $\geq {N("tia2.p.R75", "0.75")}$\,mag above the ridge & {N("tia2.p.R75", "0.100")} & {N("tia2.p.R75", "0.053")} & {N("tia2.p.R75", "+4.4")} \\
+RUWE $\geq {N("tia2.p.t25", "2.5")}$, two magnitude bins & {N("tia2.p.t25", "0.029")} / {N("tia2.p.t25", "0.044")} & {N("tia2.p.t25", "0.011")} / {N("tia2.p.t25", "0.019")} & {N("tia2.p.t25", "+4.1")} / {N("tia2.p.t25", "+3.8")} \\
+DR3-to-DR4 motion change, two thresholds & {N("tia2.p.S", "0.092")} / {N("tia2.p.S", "0.061")} & {N("tia2.p.S", "0.132")} / {N("tia2.p.S", "0.086")} & {N("tia2.p.S", "-4.0")} / {N("tia2.p.S", "-3.7")} \\
+RUWE $\geq {N("tia2.p.t115", "1.15")}$, bright bin & {N("tia2.p.t115", "0.069")} & {N("tia2.p.t115", "0.101")} & {N("tia2.p.t115", "-3.5")} \\
+\bottomrule
+\end{{tabular}}
+\end{{center}}
+In the lane's words: ``{FACT["tia2.threshold"]["text"]}'', so every listed mock star fails the RUWE cut first, whereas ``Real DR4
+lists astrometric binaries [\dots] that KEEP single-star astrometry at RUWE $<$ {N("tia2.keep", "1.4")}''; and ``{FACT["tia2.bright"]["text"]}'' The
+motion-change shares are over-predicted, echoing DR4TS1's {FACT["tia2.ts1"]["text"].replace("615", N("tia2.ts1", "615")).replace("240", N("tia2.ts1", "240"))}.
+The lane's word on both footings is \textbf{{NO WORD (THE DETECTOR MODEL DOES NOT FIT)}}. By its frozen rule the third stage did
+not run: no sky was drawn and no $\hat\gamma$ was formed.
+
+\textbf{{What each observable sees.}} RUWE and the astrometric listing see periods of $\log P = {N("tia2.see1", "1.5")}$--{N("tia2.see1", "4.5")}\,d
+(about 1 month to {N("tia2.see1", "90")}\,yr); the motion change {N("tia2.see2", "2.0")}--{N("tia2.see2", "5.0")} (about
+{N("tia2.see2", "0.3")}--{N("tia2.see2", "270")}\,yr); the ridge any unresolved period, for mass ratios $q \geq {N("tia2.see3", "0.7")}$
+only; resolved companions ($\log P \geq {N("tia2.see4", "6.0")}$) are removed by the selection; and $\log P$
+{N("tia2.see5", "4.5")}--{N("tia2.see5", "6.0")} only by an ipd rule that DR4RW1 could not calibrate and the fit mostly switched off.
+Of {N("tia2.wu", "13")} cells that no calibrated observable sees, the ones that matter for the velocities are at
+$\log P$ {N("tia2.wu2", "4.5")}--{N("tia2.wu2", "6.0")} (about {N("tia2.wu2", "90")}--{N("tia2.wu2", "2,700")}\,yr;
+{N("tia2.wu2", "0.15")}--{N("tia2.wu2", "1")}\,arcsec at these distances): slow, unresolved, not-bright companions, which kick a
+wide orbit and are invisible to RUWE, the motion change, the listing and the ridge.
+
+\textbf{{Its limits.}} The known answers pass only at effective sample sizes of {N("tia2.ka1", "1.6")} and {N("tia2.ka2", "2.7")};
+the twin with the companion fraction doubled bites ({N("tia2.df", "20")} of {N("tia2.df", "29")} shares beyond {N("tia2.df", "3")}\,$\sigma$,
+worst $z$ {N("tia2.df", "-12.7")}). The detector inherits DR4RW1's stated failures.
+
+\textbf{{Two readings.}} \emph{{Companions could still account for the registered reading:}} nothing here limits companions (the
+model fails, so no population is excluded); the fit pulled toward many companions; DR4 lists more bright binaries than the model
+can make; and the velocity-relevant range is seen by no calibrated observable. Against it, in the lane's words: ``{FACT["tia2.pref"]["text"]}''
+\emph{{A residual could remain:}} the motion change, the observable closest to a velocity kick, is the one the companion-rich fit
+over-predicts ({N("tia2.Sover", "0.132")} against {N("tia2.Sover", "0.092")}). Against it: ``{FACT["tia2.sbound"]["text"]}''
+
+\section*{{4\quad Companion fingerprints [POST HOC (information only)]}}
 \textbf{{What was done.}} Lane DR4TS1 named eight split tests on {N("ts1.n", "23,308")} pairs at
 {N("ts1.n", "0.3")}--{N("ts1.n", "30")}\,kAU within {N("dr4.sample", "250")}\,pc, each comparing the excess $r_b$ (speed ratio over
 Newtonian mock pairs with Gaia noise, minus 1) between two groups, and forecast each on mock skies before reading the data. Four
@@ -275,7 +339,7 @@ fingerprint at about the modelled size, {N("ts1.T1z", "2.29")} to {N("ts1.T4z", 
 statistics cannot exclude a boost under a companion population. With four independent tests, chance gives about
 {N("ts1.chance", "0.2")} crossings of a 2-$\sigma$ line per reading.
 
-\section*{{4\quad The escape-speed edge [POST HOC (information only)]}}
+\section*{{5\quad The escape-speed edge [POST HOC (information only)]}}
 \textbf{{What was done.}} Bound Newtonian pairs end near a scaled speed of $\sqrt2$; calibrated on Newtonian mock skies with Gaia
 noise, the measured edge $E$ reads {N("ts2.edge", "1.414")} by construction. Lane DR4TS2 measured $E$ under thermal
 eccentricities; lane DR4TS3 repeated it with eccentricity laws $f(e) \propto e^\alpha$ measured from the same pairs' angles
@@ -315,7 +379,7 @@ model under every law, and the alt unscreened template comes within {N("ts3.BLa"
 which no boost reading gives, and the slight boost misses $E$ by {N("ts3.TP6", "11")}--{N("ts3.TP6", "13")}\,$\sigma$. The data
 would need a companion population between C and the high corner, which the record does not hold.
 
-\section*{{5\quad What a missing RUWE means [POST HOC (information only)]}}
+\section*{{6\quad What a missing RUWE means [POST HOC (information only)]}}
 \textbf{{What was done.}} Lane DR4RW1 recalibrated a single-star RUWE model on DR4 data: the core from isolated field stars, a
 blend response from chance alignments by angular separation, and the missing-RUWE rate. It is velocity-free by construction (an
 audit checks that no pair motion is formed or read), so it is blind to the velocity excess; it is post hoc only in that earlier
@@ -400,7 +464,7 @@ same tail is matched by the field-like model with no added population, and wide-
 share than isolated field stars (the lane notes that part of this is the record's own selection: cut C4, parallax consistency,
 removes companions that disturb the parallax, and it did not separate that part). Neither statement is a velocity result.
 
-\section*{{6\quad Two per-pair companion models that did not calibrate [POST HOC (information only)]}}
+\section*{{7\quad Two per-pair companion models that did not calibrate [POST HOC (information only)]}}
 \textbf{{DR4FM1}} tried to repair the forward model only where every gravity model predicts Newton ({N("fm1.window", "0.3")}--{N("fm1.window", "2")}\,kAU),
 check it on held-out pairs and then predict the wide pairs. On the real training pairs, with nine nuisance components free, the
 {N("fm1.chi2", "41")} statistics gave $\chi^2$ {N("fm1.chi2", "816")} on {N("fm1.chi2", "32")} degrees of freedom; the worst misfit was the RUWE
@@ -419,11 +483,11 @@ was never run. Word: NO WORD on both footings.
 
 \textbf{{What this means.}} No per-pair $\gamma$ exists from either lane: neither model passed its own calibration, and no
 data velocity entered either result. Both nulls are reported because they show where per-pair modelling of DR4 pairs breaks:
-the RUWE distribution (now partly measured, section 5), distance-dependent noise, and the template's response. \emph{{Two
+the RUWE distribution (now partly measured, section 6), distance-dependent noise, and the template's response. \emph{{Two
 readings:}} nothing here bears on the wide pairs for either reading; a misfit in the Newtonian window is a model or measurement
 problem under both.
 
-\section*{{7\quad A pre-registered test: the epoch radial-velocity veto [PRE-REGISTERED (no epoch-RV value read)]}}
+\section*{{8\quad A pre-registered test: the epoch radial-velocity veto [PRE-REGISTERED (no epoch-RV value read)]}}
 \textbf{{What is frozen.}} Lane DR4RVV1 fixed, before any epoch radial velocity (RV) was read, a per-star stability rule on
 Gaia DR4's per-transit RVs: a star is evaluable with at least {N("rv.crit.evaluable", "5")} valid transits over at least
 {N("rv.crit.evaluable", "2.0")}\,yr, and fails on a constancy test ($p<{N("rv.crit.L1", "0.01")}$, with a label-blind error
@@ -494,7 +558,7 @@ criteria and the scorer as {N("git.crit", "ac219a7d95")} and {N("git.scorer", "0
 contents before they were replayed onto the public branch; the scorer's guard names {N("git.crit", "ac219a7d95")}, so an outside
 reader running the scorer must point the guard at the public hash {G("git.crit", "h")}, and the blob hashes in the archive's
 manifest show the files are the same. All the public commits named here are in the history of the pinned commit
-{N("pin", "4faabfa34e")}.
+{N("pin", "c3d3b37961")}.
 
 \textbf{{Two readings, for when the data arrive.}} If quiet pairs read near the registered value with the fit's scale factor
 like the boost prediction, the excess is not made by the companions this veto can see; but the veto is blind to the
@@ -502,31 +566,33 @@ long-period companions that matter, and $S$ is about 2--3, not 5. If quiet pairs
 scale factor raised, that is what DR4-rate companions predict and a boost does not; but the population is provisional, and the
 heavy, bright quiet subsample is not where the full sample's excess sits.
 
-\section*{{8\quad What would decide it, and what this note is not [REGISTERED label unchanged: {U}]}}
+\section*{{9\quad What would decide it, and what this note is not [REGISTERED label unchanged: {U}]}}
 This note makes no new registered measurement. Every post hoc number in it is information only, and the registered Gaia DR4
-wide-binary label stays \textbf{{{U} on both footings}}. Sections 2 to 6 say what stated companion models do to the
+wide-binary label stays \textbf{{{U} on both footings}}. Sections 2 to 7 say what stated companion models do to the
 registered pipeline, where the data carry companion-like fingerprints and where they do not, what a missing RUWE means for
 pair vetoes, and which per-pair models failed.
 
 \textbf{{Two readings.}} Read as a boost, the injection audit leaves a {N("tia.short", "1.6")} to
-{N("tia.short", "2.4")}\,$\sigma$ gap that DR4-rate companions do not fill and an edge that companions as modelled do not reach;
+{N("tia.short", "2.4")}\,$\sigma$ gap that DR4-rate companions do not fill (in a detector model that, section 3 shows, does not fit DR4) and an edge that companions as modelled do not reach;
 read as companions and measurement effects, three fingerprint tests and the near-minus-far edge look as companions predict,
 and the population that would close the gap may simply hide from every veto. Neither reading reproduces every statistic.
 
-What would decide it: (i) the pre-registered epoch-RV veto of section 7, run once, which separates the registered-size boost from DR4-rate
-companions by about 2--3\,$\sigma$ and has no power against the high companion corner; (ii) Gaia's epoch astrometry and the non-single-star orbital columns, which would give the companion
+What would decide it: (i) the pre-registered epoch-RV veto of section 8, run once, which separates the registered-size boost from DR4-rate
+companions by about 2--3\,$\sigma$ and has no power against the high companion corner; (ii) DR4's own detection function for binaries, which section 3 shows the record's threshold model lacks: the
+non-single-star tables' orbital and acceleration columns, and the single-star RUWE kept in all\_source\_astrometry for stars
+whose solution was replaced, none of them on the project's disk; with Gaia's epoch astrometry these would give the companion
 population's period and mass-ratio shapes from DR4 itself instead of from a provisional model; (iii) a companion model and a
 boost template that both pass their own mock calibration and then fit the real pairs; and (iv) a later Gaia release.
 
 \section*{{Data, code and sources}}
 {{\small\raggedright
 The archive holds the scripts that made this note (\texttt{{wbn1\_sources.py}} needs a copy of the project's repository and reads
-every quoted number at the pinned commit {N("pin", "4faabfa34e")}; \texttt{{wbn1\_charts.py}} redraws the charts from
+every quoted number at the pinned commit {N("pin", "c3d3b37961")}; \texttt{{wbn1\_charts.py}} redraws the charts from
 \texttt{{data/*.csv}} alone; \texttt{{wbn1\_build.py}} and \texttt{{wbn1\_audit.py}} need the repository and a TeX set-up), the data
 tables with the file and line of every number (\texttt{{data/facts.json}}), and the six pre-registration files
 (criteria, departures, result, scorer, library, forecast output), byte for byte, with their git blob and commit hashes; the
 statistic's lookup tables are not archived and are regenerated from the fixed seeds in the library (for example
-{N("rv.lib.seeds", "20261205800")}). Lanes: DR4TIA1, DR4TS1, DR4TS2, DR4TS3, DR4RW1, DR4FM1, DR4PG3, DR4RVV1
+{N("rv.lib.seeds", "20261205800")}). Lanes: DR4TIA1, DR4TIA2, DR4TS1, DR4TS2, DR4TS3, DR4RW1, DR4FM1, DR4PG3, DR4RVV1
 (\texttt{{closure\_2026\_12\_05/}}); registered reading: the release-day outcome map and lane DR4CS1. Related records:
 ``{FACT["title.gex1"]["text"].replace("γ", "$\\gamma$")}'' (doi:{DOI['gex1']}); ``{FACT["title.first1"]["text"]}'' (doi:{DOI['first1']});
 ``{FACT["title.xa1"]["text"]} \dots'' (doi:{DOI['xa1']}); ``{FACT["title.wbd1"]["text"]} \dots'' (doi:{DOI['wbd1']}); the
@@ -558,7 +624,8 @@ HEAD = rf"""\documentclass[10pt]{{article}}
 \begin{{document}}
 \begin{{center}}
 {{\Large\bfseries Gaia DR4 wide binaries, three days after release}}\\[5pt]
-{{\large An injection audit, companion fingerprints, what a missing RUWE means, and a pre-registered epoch-RV veto}}\\[8pt]
+{{\large An injection audit, a companion fit without pair velocities, companion fingerprints, what a missing RUWE means, and a
+pre-registered epoch-RV veto}}\\[8pt]
 {AUTHOR}\\[4pt]
 {{\small 5 December 2026}}
 \end{{center}}
@@ -587,7 +654,7 @@ if r.returncode != 0 or not os.path.isfile(os.path.join(HERE, PDF)):
 info = subprocess.run(["pdfinfo", PDF], cwd=HERE, capture_output=True, text=True).stdout
 npages = int(re.search(r"Pages:\s+(\d+)", info).group(1))
 P(f"PDF: {PDF} ({npages} pages), tectonic offline (sandbox denies network), exit 0")
-if not 8 <= npages <= 10: finish(f"BUILD: FAILED (PDF has {npages} pages; 8 to 10 wanted)", 1)
+if not 8 <= npages <= 11: finish(f"BUILD: FAILED (PDF has {npages} pages; 8 to 11 wanted)", 1)
 
 # ---------------------------------------------------------------- Zenodo metadata (as GEX1 sets creators, upload type, licence)
 gm = FJ["gex1_meta"]
@@ -598,25 +665,30 @@ DESC = ("<p><b>Results note. AI-assisted research programme; not peer reviewed. 
         "note changes it. kappa = 1/2 and 5.41 are FITTED.</b></p>"
         f"<p>On Gaia DR4 the registered pipeline read gamma-hat {D('dr4.canonical.gamma', '1.1375')} (total sigma "
         f"{D('dr4.canonical.sigma_b', '0.0629')}) canonical and {D('dr4.alt.gamma', '1.1575')} ({D('dr4.alt.sigma_b', '0.0572')}) "
-        f"alt on {D('dr4.npairs', '7,416')} pairs. This note reports five post hoc analyses and one pre-registration. "
+        f"alt on {D('dr4.npairs', '7,416')} pairs. This note reports six post hoc analyses and one pre-registration. "
         "(1) A blind injection audit through the registered pipeline: Newtonian skies read "
         f"{D('tia.p0v', '0.9930')} / {D('tia.p0v', '0.9923')}, a planted {D('tia.tb', '1.10')} is read back, and companion populations whose veto "
         f"rates match DR4's read {D('tia.plo', '1.020')} to {D('tia.pc', '1.039')}, short of the registered value by "
         f"{D('tia.short', '0.10')} to {D('tia.short', '0.14')} ({D('tia.short', '1.6')} to {D('tia.short', '2.4')} total sigma); "
         f"populations that reach it make the vetoes remove {D('tia.veto', '43')} to {D('tia.veto', '58')} % of pairs against "
-        f"DR4's {D('tia.veto', '19')} %. The populations and detector model are provisional. "
-        "(2) Companion-fingerprint split tests read at about the size a companion model predicts in three of four tests with "
+        f"DR4's {D('tia.veto', '19')} %. The populations and detector model are provisional, and "
+        "the detector model behind these populations was later found not to fit DR4's pair-velocity-free observables, while the known answers do not depend on it. "
+        f"(2) A fit of the companion population to {D('tia2.n25', '25')} shares that involve no pair velocity failed its "
+        f"held-out check ({D('tia2.nine', '9')} of {D('tia2.nine', '29')} beyond 3 sigma; word NO WORD, THE DETECTOR MODEL DOES NOT "
+        "FIT): DR4 lists binaries that keep single-star astrometry and far more bright binaries than the model makes, so by its "
+        "frozen rule no gamma-hat was formed, and the slow, unresolved, faint companions that would move the velocities are "
+        "seen by no calibrated observable. (3) Companion-fingerprint split tests read at about the size a companion model predicts in three of four tests with "
         "power (two of them repeat earlier lanes' statistics on the same velocities); a boost cancels in such differences. "
-        "(3) The escape-speed edge lies beyond the central companion model under every eccentricity law tried (under the "
+        "(4) The escape-speed edge lies beyond the central companion model under every eccentricity law tried (under the "
         "central measured law its known answer failed, so its word there is NO WORD), while its near-minus-far difference, "
         "noticed after the data were seen, reads as companions predict; no single reading reproduces every statistic. "
-        f"(4) In the project's DR4 extracts a RUWE is missing for {D('rw.missing', '10')} to {D('rw.missing', '16')} % of stars, as "
+        f"(5) In the project's DR4 extracts a RUWE is missing for {D('rw.missing', '10')} to {D('rw.missing', '16')} % of stars, as "
         "DR4's data model prescribes for astrometry from modules other than AGIS (non-single-star, crowded-field and environment "
         f"solutions): {D('rw.nss', '68')} % of listed astrometric non-single-star candidate components lack one, against "
         f"{D('rw.nss', '6.9')} %; such stars carry ipd_frac_multi_peak = 0 by DR4's definition, so an ipd cut cannot act on them, "
         "and their AGIS RUWE is kept in all_source_astrometry. These are measurements on the extracts plus a pointer to the data "
-        "model, not a new property of DR4; the lane's model of core and blend is NOT REPRODUCED. (5) Two per-pair companion "
-        "models failed their own mock calibration: no per-pair gamma exists. (6) An epoch radial-velocity stability veto was "
+        "model, not a new property of DR4; the lane's model of core and blend is NOT REPRODUCED. (6) Two per-pair companion "
+        "models failed their own mock calibration: no per-pair gamma exists. (7) An epoch radial-velocity stability veto was "
         "frozen, with its scorer, before any epoch radial velocity was fetched or read (the owner's approval to fetch preceded "
         "the criteria by five minutes); its forecast separates the registered-size boost from DR4-rate companions by "
         f"S = {D('rv.res.sep', '1.90')} / {D('rv.res.sep', '2.82')} on about {D('rv.res.PDR4', '3,158')} quiet pairs, has no "
