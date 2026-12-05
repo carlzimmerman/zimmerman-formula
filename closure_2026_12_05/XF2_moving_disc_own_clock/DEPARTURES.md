@@ -161,3 +161,11 @@ for XF2 from 15:20 UTC: floor 157 GB free (decimal); work/ under 1 GB; free disk
 resume from their checkpoints unchanged.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D9 (2026-12-05, before the affected runs started): point-mass comparison and HM dropped
+
+The machine's load (about 17 on 16 cores, other lanes) slows every run; the lane is past its wall budget. The point-mass
+comparison (2 runs) and HM (1 run), both information only, are dropped. HE3 cannot be marked. Every graded run, the C1,
+C2, T2 and T3 runs stay.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
