@@ -403,6 +403,7 @@ if __name__ == "__main__":
         if os.path.exists(fn): done = {json.loads(l)["job"]["id"] for l in open(fn) if l.strip()}
         for j in J:
             if j["id"] % n != sh or j["id"] in done: continue
+            if j["cls"] == "GRID" and ((j["key"] == "P_S2" and j["pb_div"] in (10, 1)) or (j["key"] == "P_LOG" and j["vb_x"] != 1.0)): continue   # D4
             if only and j["cls"] != only and not (only == "GRID100" and j["cls"] == "GRID" and j["pb_div"] == 100 and j["key"] == "P_S2"): continue
             r = do_job(j); open(fn, "a").write(json.dumps(r, default=float) + "\n")
             print(j["id"], j["cls"], j["foot"], j["sys"], j["key"], j["vb_x"], j["pb_div"], r["final"]["phase"], round(r["final"]["phi"], 3), r["seconds"], "s", flush=True)
