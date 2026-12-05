@@ -26,3 +26,14 @@ skies are deleted (every design point moves with the box). Nothing else changes.
 orbit-pool cache holds one pool instead of two (resident memory 1.60 GB in the smoke test against the 2 GB limit).
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D3 (after the 900 design skies, before any calibration-chain number and any data velocity): design skies with an empty bin
+
+Seen: design sky k = 520 (f = 0.001, bbl = 0.007) has fewer than 10 window pairs in RUWE bin 4 (ruwe_max >= 1.15) in both
+halves, so its ruwe3 median and 90th percentile are undefined (NaN); no other design sky has a NaN. With almost no
+companions and no blend term the model puts almost no pair above RUWE 1.15 (the data have 3,638). Rule: a design sky with
+any undefined statistic is dropped from the emulator, the covariance and the template-response regression, in both
+implementations (899 skies). Also seen while checking this: the design skies' unresolved-pair counts (median 688 of 51,000
+pairs per sky; correlation with f 0.07, with bbl 0.17). No calibration-chain, REP or data number had been formed.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
