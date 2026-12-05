@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype,booktabs,array,graphicx,tabularx,enumitem}
+\usepackage[hidelinks]{hyperref}
+\input{WBN1_facts_macros.tex}
+\linespread{1.04}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hyphenpenalty=3000 \emergencystretch=2em
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.8}
+\begin{document}
+\begin{center}
+{\Large\bfseries Gaia DR4 wide binaries, day three}\\[5pt]
+{\large An injection audit, companion fingerprints, the missing-RUWE population, and a pre-registered epoch-RV veto}\\[8pt]
+Carl P.\ Zimmerman\\ \small Briar Creek Tech\\[4pt]
+{\small 5 December 2026}
+\end{center}
+\vspace{-4pt}
+{\footnotesize\noindent Results note. No new registered measurement: every number is quoted from the project's committed
+files at one pinned commit, through generated macros. Post hoc results are information only. Date 2026-12-05. AI-assisted
+research programme; not peer reviewed. The registered Gaia DR4 wide-binary label is UNDECIDED on both footings.\par}
+
+\begin{abstract}
+\noindent The registered Gaia DR4 wide-binary reading is $\hat\gamma = \Qelaabnnm{}$ (total $\sigma$ \Qafaoclng{}) on the
+canonical footing and \Qaihhepdh{} (\Qmkefbbja{}) on the alt footing, on \Qjjclbodl{} pairs. Its label is \textbf{UNDECIDED on both footings},
+and nothing in this note changes it. The note reports five post hoc analyses and one pre-registration, all run on 5 December
+2026. (1) A blind injection audit through the registered pipeline: Newtonian skies read \Qkakgcfmn{} /
+\Qeobbffkc{}, a planted \Qdaodbkcc{} is read back, and companion populations whose veto rates match DR4's read
+\Qianepaab{} to \Qhfiiddkh{}, short of the registered value by \Qlbghaccf{} to
+\Qgjhnfilf{} (\Qjbbllejl{} to \Qcpejndnc{} total $\sigma$); populations that do reach it make the
+registered vetoes remove \Qchkegkfg{} to \Qcaooogan{}\,\% of pairs where DR4's removed \Qmkmmngld{}\,\%.
+(2) Split tests that carry a companion fingerprint read at about the size a companion model predicts in three of four tests with
+power; a boost cancels in such differences. (3) The escape-speed edge sits beyond the central companion model under every
+eccentricity law tried, while its near-minus-far difference, noticed after the data were seen, reads as companions predict; no
+single reading reproduces every statistic. (4) In DR4, a missing RUWE is common (\Qnpkhkjac{} to
+\Qkoepgkil{}\,\% of stars), goes with DR4's own astrometric non-single-star lists (\Qaacebcii{}\,\% of listed
+candidate components lack one, against \Qpogibbfo{}\,\%), and in the project's extract passes an ipd cut by
+construction. (5) Two per-pair companion models failed their own mock calibration, so no per-pair $\gamma$ exists. (6) An
+epoch radial-velocity stability veto was frozen, with its scorer, before any epoch radial velocity was read; its forecast
+separates the two readings by about \Qkphnhkgk{} / \Qpfdgoaie{} $\sigma$ at best. Two readings, a
+gravity boost at low acceleration and unrecognised companions with measurement effects, are given at equal strength
+throughout.
+\end{abstract}
+
+\section*{1\quad Where things stood [REGISTERED]}
+\textbf{What was done.} On the release day of Gaia DR4 (2 December 2026) the project ran its registered wide-binary pipeline,
+fixed in writing before the data, on \Qjjclbodl{} pairs within \Qeahhebmo{}\,pc. The pipeline reports $\hat\gamma$, the
+asymptotic velocity boost of a declared shape: $\hat\gamma = 1$ is Newton. The registered boost templates come from the
+project's own acceleration law, on two footings (canonical and alt: two calibrations of its acceleration scale, always
+reported side by side and never pooled), whose constants $\kappa = 1/2$ and \Qaijgjnik{} are FITTED.
+
+\textbf{The numbers.}
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+ & canonical & alt \\
+\midrule
+$\hat\gamma$ & \Qelaabnnm{} & \Qaihhepdh{} \\
+fit error & \Qamalihpa{} & \Qdnpnejpf{} \\
+total error $\sigma$ (fit and systematics) & \Qafaoclng{} & \Qmkefbbja{} \\
+above Newton, in total $\sigma$ & \Qkclmlmap{} & \Qkfeddjik{} \\
+registered label & \textbf{UNDECIDED} & \textbf{UNDECIDED} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The registered rule needed a \Qapklkpbk{}-$\sigma$ gap before it would exclude anything; none was reached. A
+registered repeat on \Qcdogddjd{} different pairs at \Qjhmaookg{} to \Qmhaccbin{}\,pc read
+\Qmcidmmgk{} (canonical) and \Qemoakkio{} (alt), again UNDECIDED on both footings: about
+\Qihhafaha{}\,$\sigma$ above that shell's own Newton reference and \Qkfihnhak{} to \Qohdpomji{}\,$\sigma$ below
+what the \Qeahhebmo{}\,pc value would give there. Neither ``replicated'' nor ``not replicated'' was reached. The
+registered results are archived under doi:10.5281/zenodo.24763220.
+
+\textbf{Its limits, and the two readings.} A $\hat\gamma$ above 1 is what a gravity boost at low acceleration gives. It is
+also what unrecognised companions give: a hidden companion adds mass the Newtonian prediction does not count and makes its star
+wobble. The pipeline cannot tell these apart by $\hat\gamma$ alone. Everything below is about that question. Sections
+2 to 6 are post hoc (designed after the DR4 reading was seen) and information only; section 7 is a pre-registration
+whose test has not been run.
+
+\section*{2\quad A blind injection audit through the registered pipeline [POST HOC (information only)]}
+\textbf{What was done.} Lane DR4TIA1 replaced every relative velocity of the \Qjjclbodl{} registered pairs by a Newtonian orbit, added
+Gaia-like noise from each star's own covariance, injected hidden companions from stated populations, ran the registered cuts
+and vetoes, and read each sky through a byte copy of the registered pipeline (checked to print the registered numbers on the
+registered input). The injected outputs were written before they were compared. The registration itself made this test
+information only: it changes no systematic error, band or verdict.
+
+\textbf{Known answers.} \Qobffhnkc{} Newtonian skies without companions read \Qkakgcfmn{}\,$\pm$\,\Qikklafma{}
+(sd over skies \Qpidlkajd{}) canonical and \Qeobbffkc{}\,$\pm$\,\Qikklafma{} (sd \Qikgoojjn{}) alt; no
+Newtonian sky reached the registered reading (largest \Qgbifeial{} / \Qamenoijb{}). A planted boost of
+\Qdaodbkcc{} with no companions read back \Qmlamncel{}\,$\pm$\,\Qjmpenoid{} and \Qaboejjof{}\,$\pm$\,\Qpihplebe{}.
+
+\begin{center}\small
+\begin{tabular}{lccccl}
+\toprule
+population & pairs with a & hidden mass & $\hat\gamma$ canonical & $\hat\gamma$ alt & lane's word \\
+ & companion & per pair (M$_\odot$) & mean (sd) & mean (sd) & \\
+\midrule
+P-LO (low corner) & \Qedljkpah{}\,\% & \Qilpcajgb{} & \Qianepaab{} (\Qdfkgbmpd{}) & \Qoiakdbgj{} (\Qlpjfopem{}) & FALL SHORT \\
+P-DR4 (DR4 rate) & \Qheploona{}\,\% & \Qfhnibpob{} & \Qindlgjbn{} (\Qlnihabko{}) & \Qindlgjbn{} (\Qkkdipeon{}) & FALL SHORT \\
+P-C (central) & \Qpgaiekjp{}\,\% & \Qaamapkme{} & \Qddfdmkda{} (\Qpcigoiam{}) & \Qhfiiddkh{} (\Qlmkbldal{}) & FALL SHORT \\
+P-HI (high corner) & \Qgllendkc{}\,\% & \Qdpjdmjfe{} & \Qjifcjakb{} (\Qflaollee{}) & \Qhblaolpd{} (\Qjhhfdgdm{}) & NO WORD \\
+T2 (twice central) & \Qblpigjcg{}\,\% & \Qhcjplgcj{} & \Qaildfnkd{} (\Qiejapogk{}) & \Qhjdfipck{} (\Qhejclkho{}) & NO WORD \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The numbers.} The three populations whose veto counts match DR4's within a factor 2 read \Qianepaab{} to
+\Qhfiiddkh{} and fall short of the registered value by \Qlbghaccf{} to \Qgjhnfilf{}, that is
+\Qjbbllejl{} to \Qcpejndnc{} registered total $\sigma$; \Qeahdhogg{} to \Qlbhhollm{}\,\% of
+their skies reach it. The P-DR4 companion fraction was scaled to DR4's own RUWE rate on candidate pairs whose two stars both
+have a RUWE (\Qejdpmabl{} of \Qkphdbnic{}, sf \Qeflbjbhp{}). The two populations that reach
+the registered value (P-HI, T2) make the registered vetoes remove \Qchkegkfg{}\,\% and \Qcaooogan{}\,\% of the
+pairs reaching the veto stage, where DR4's vetoes removed \Qmkmmngld{}\,\% of the real candidates; the passing
+populations remove \Qgicamceh{} to \Qagipmkad{}\,\%. Their word is therefore NO WORD (veto counts fail).
+
+\textbf{The patterns.} In the seven separation bins P-DR4 and P-LO match the data's profile ($\chi^2$
+\Qflepeepb{} and \Qgemkfffh{} against a limit of \Qehgplfga{}); P-C just misses
+(\Qnpejmhoh{}). The shortfall in $\hat\gamma$ comes from the contrast between the weakest-pull bins and the anchor
+bins that the fit reads, not from the overall level. Every companion population puts more excess in the heavier mass half; the
+data put it in the lighter half (\Qeolipdco{} against \Qebkbjkpk{}; $z$ \Qjlknadcg{} to
+\Qedbhkfii{} for the heavy half). The data's excess sits in the top RUWE third (\Qoipaddii{}, against
+\Qllpekahi{} and \Qhfplegnm{} in the lower two); the populations spread theirs evenly (lower-third
+$z$ \Qlnkkpgnp{} to \Qmbgjnchc{}). The fit's scale factor $\kappa$ (its normalisation) reads
+\Qbffnepen{} / \Qmkbdnpod{} on the data, and \Qephgpcme{} (P-DR4), \Qkmndegoe{}
+(P-C), \Qncpiilcc{} (P-LO), \Qoibibole{} (P-HI) and \Qbegahbhd{} (T2) on companion skies:
+the skies that reach the registered $\hat\gamma$ do it with a $\kappa$ \Qkndkknhh{}--\Qhkjfmlam{} above the
+data's, outside the registration's \Qdimamdeo{}--\Qhcmhmaag{} window, because companions raise the anchor
+bins too.
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.97\linewidth]{charts/chart1_injection.pdf}\\[2pt]
+\parbox{0.95\linewidth}{\small\textit{Chart 1 (post hoc). Each row is one injected population (mean over skies; bars: sd over skies), canonical footing in dark blue circles, alt in orange squares. The solid and dashed vertical lines are the registered DR4 readings. Hollow markers: populations whose veto counts fail (NO WORD).}}\end{figure}
+
+
+\textbf{Its limits, as the lane states them.} ``Every population number and the detector model are PROVISIONAL.'' Only the
+companion fraction was taken from DR4; the period, eccentricity and mass-ratio shapes were not (P-DR4 uses DR4TR1's central shapes),
+because no orbital column was on disk. A population with more companions where the vetoes cannot see them (long periods, faint
+companions, low-mass primaries) was not tried, and \Qocbfgdkb{}--\Qmcmehpil{} total $\sigma$ is not a large
+distance. The registered sample has no pairs below 2\,kAU, so that range was not evaluated. ``The audit says what each stated population does to the registered pipeline. It cannot say what the true population is.''
+
+\textbf{Two readings.} \emph{A boost:} companion populations that match DR4's veto counts fall short by \Qjbbllejl{}
+to \Qcpejndnc{}\,$\sigma$, and the data's excess sits where these companions put less (light half) with a $\kappa$ where
+companion skies do not sit. \emph{Companions and measurement effects:} the shortfall is modest, the populations and detector
+model are provisional, and a population whose extra companions are invisible to RUWE, NSS and ipd at DR4's depth, which this
+model cannot make, was not tried; the data's top-RUWE concentration is itself a sign of something a single-star model misses.
+
+\section*{3\quad Companion fingerprints [POST HOC (information only)]}
+\textbf{What was done.} Lane DR4TS1 named eight split tests on \Qlkjmmldl{} pairs at
+\Qeekekjmp{}--\Qjhnaomno{}\,kAU within \Qeahhebmo{}\,pc, each comparing the excess $r_b$ (speed ratio over
+Newtonian mock pairs with Gaia noise, minus 1) between two groups, and forecast each on mock skies before reading the data. Four
+tests had power. \textbf{Read this first:} every statistic is a difference between groups. A boost of gravity acts on all
+pairs alike, so it cancels: on every split the planted boost read within about \Qopnpodid{}--\Qcgcbbocp{}
+of plain Newton. A companion-like split therefore says companions are present at about the modelled size; it does not say no
+boost lies underneath.
+
+\textbf{The numbers} (data; companion model C; boost alone):
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item T1, over-luminous pairs minus pairs on the main-sequence ridge: \Qohldlkol{}\,$\pm$\,\Qljajboji{}; C
+\Qgkeknikn{}; boost \Qlihnegch{} to \Qpjaepono{} ($z$ against C \Qmhjajold{}, against the
+boost \Qfbacleko{} to \Qfkokpgjh{}).
+\item T2, a strict multiplicity veto at \Qeekekjmp{}--2\,kAU, flagged minus clean: \Qbhnbdoba{}\,$\pm$\,\Qapfpajcb{};
+C \Qgognkjll{} ($z$ \Qjdkbmdhn{}); boost \Qapfmjcdc{} to \Qfgcnffkp{}. Here the data
+show no difference.
+\item T4, tail minus core of the speed distribution: \Qfofgbkpb{}\,$\pm$\,\Qhingaopg{}; C \Qapajlhpn{}; boost
+\Qcmeceoba{} to \Qhmndkbcl{} ($z$ against the boost \Qnchaodnk{} to \Qdbhcflff{}).
+\item T5, pairs whose proper motion changed between DR3 and DR4 (\Qfbnmpnpf{}) minus the rest
+(\Qkibcjdkb{}): \Qnmacffmp{}\,$\pm$\,\Qlcifjpog{}; C \Qkbklpndp{}; boost \Qdnomceod{} to
+\Qdfdbdeim{} ($z$ against the boost \Qmboboifm{} to \Qnnilbiof{}).
+\end{itemize}
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.97\linewidth]{charts/chart2_fingerprints.pdf}\\[2pt]
+\parbox{0.95\linewidth}{\small\textit{Chart 2 (post hoc). For the four tests with power (T1 ridge, T2 strict veto, T4 tail minus core, T5 motion change, as listed above): the data (black, 1 sigma), the central companion population with its LO-to-HI range (orange), and the range of the four boost-alone templates (grey bar). A boost cancels in these differences.}}\end{figure}
+
+
+\textbf{What cuts against the companion model as built.} T2: the close flagged pairs carry too little; their flag is mostly
+ipd\_frac\_multi\_peak (\Qomodhpjf{} of \Qefnoclhn{}), which the pair's own partner can trigger at a
+few arcsec and which the model does not model. Counts: the companion skies hold about \Qindeekkf{} wide pairs with a
+significant motion change, the data \Qnpffgicn{}, noise alone about \Qbnoeocgl{}: the model's companions
+with periods of \Qkjgfnaej{}--\Qbijoipaf{} years are too many, or the cuts remove more of them, by a factor
+of about \Qmlgkeloo{} in the excess count. The close-pool ridge split (\Qlbfmmlld{}\,$\pm$\,\Qibndhokn{}) sits
+\Qfgfajpgk{}\,$\sigma$ above the model's \Qglokigfa{}, where blended photometry can move stars off
+the ridge with no companion. A tail-heavy excess (T4) is what any added heavy-tailed velocity gives, including error tails and
+chance alignments. And the levels do not separate the readings: the wide pool's core excess (\Qamaheenc{}) sits at
+the boost-alone core (\Qoapcbeje{}) and below the companions-alone core (\Qmpmngbdc{}).
+
+\textbf{Two readings.} \emph{A boost:} the differences cannot see it, the strict veto shows no difference, and the overall
+level sits where a boost puts it. \emph{Companions and measurement effects:} three of the four tests with power show the
+fingerprint at about the modelled size, \Qfojflhgk{} to \Qilbabfmb{}\,$\sigma$ from a boost alone. These
+statistics cannot exclude a boost under a companion population. With four independent tests, chance gives about
+\Qohdgkann{} crossings of a 2-$\sigma$ line per reading.
+
+\section*{4\quad The escape-speed edge [POST HOC (information only)]}
+\textbf{What was done.} Bound Newtonian pairs end near a scaled speed of $\sqrt2$; calibrated on Newtonian mock skies with Gaia
+noise, the measured edge $E$ reads \Qdkjbomik{} by construction. Lane DR4TS2 measured $E$ under thermal
+eccentricities; lane DR4TS3 repeated it with eccentricity laws $f(e) \propto e^\alpha$ measured from the same pairs' angles
+(wide pool $\alpha = \Qhfphjnnk{} \pm \Qgojocekk{}$; post hoc and partly circular), and added the
+difference between the near (under \Qeahhebmo{}\,pc) and far (\Qjhmaookg{}--\Qmhaccbin{}\,pc)
+samples' edges, $D_E$.
+
+\textbf{The numbers.} Under thermal orbits the data's edge sits at \Qokdddndd{}\,$\pm$\,\Qocjncbbk{},
+\Qeeddihji{}\,\% beyond $\sqrt2$; the central companion model moves it to \Qjgjbdlmc{}, the slight boost
+(the pipeline's shape at a smaller size) to \Qldaklkcf{}, and the registered unscreened template to
+\Qdpgfdnjc{} (canonical) and \Qaenjdmbi{} (alt). DR4TS2's frozen word for $E$ is NO WORD, because one check
+failed. Under the measured laws the edge reads \Qkjnkabed{} to \Qmflbldbo{}: \Qpgaobnlj{} to
+\Qjjhijfii{}\,$\sigma$ beyond the central companion model (\Qjolkehmc{}--\Qefnigjil{}),
+\Qhimfbhlb{} to \Qaeghhned{}\,$\sigma$ beyond the slight boost, and \Qdkfhhpal{}\,$\sigma$ (thermal) to
+\Qgacncbid{}--\Qlaiolggm{}\,$\sigma$ (measured laws) from the alt unscreened template. The edge's shape $K$, which
+under thermal orbits read \Qnojeniad{} (no reading predicted that sign), reads \Qochgnpfm{} to
+\Qojgdncme{} under the measured laws, inside the range every reading predicts: that mismatch came from the
+eccentricity assumption. The near-minus-far edge $D_E$: the near edge is lower by \Qppbogbmo{} to
+\Qafdiegmn{} ($\pm$\Qanphfghp{}); the central companion model predicts \Qoefkfkpf{} to
+\Qneokfpkg{} (more companions are screened out nearby), every boost reading \Qhlhofodf{} to
+\Qemkilklg{}; the data sit \Qfklaghdi{} to \Qgiianbal{}\,$\sigma$ from C and \Qpicdfppm{}
+to \Qeodkcmde{}\,$\sigma$ from every boost reading.
+
+\textbf{Its limits.} $D_E$ was noticed after the data were seen: it was read off DR4TS2's files, where the data values were
+already known, and is a difference of two edges. No single reading reproduces every statistic: no cell of the grid (one law with
+one population, or one boost with no companions) has the median shift, $E$, $K$ and $D_E$ all within 2\,$\sigma$. The central
+companion model falls short of the median shift by \Qoifiecca{}--\Qljbeiiah{}\,$\sigma$ under the measured
+laws; the high corner overshoots by \Qdgpapfha{}--\Qplpcmabj{}\,$\sigma$. A boost plus companions was not built. Of
+\Qbngfipla{} graded words, about \Qamneoejp{} to \Qiiolednc{} could cross a 2-$\sigma$ line by chance.
+
+\textbf{Two readings.} \emph{A boost:} the far sample's edge and the overall edge lie well beyond the central companion
+model under every law, and the alt unscreened template comes within \Qdkfhhpal{}--\Qlaiolggm{}\,$\sigma$.
+\emph{Companions and measurement effects:} $D_E$ has the size and sign the central companion model predicts under every law,
+which no boost reading gives, and the slight boost misses $E$ by \Qhimfbhlb{}--\Qaeghhned{}\,$\sigma$. The data
+would need a companion population between C and the high corner, which the record does not hold.
+
+\section*{5\quad What a missing RUWE means in DR4 [POST HOC (information only)]}
+\textbf{What was done.} Lane DR4RW1 recalibrated a single-star RUWE model on DR4 itself: the core from isolated field stars,
+a blend response from chance alignments by angular separation, and the missing-RUWE rate. It is velocity-free by construction
+(an audit checks that no pair motion is formed or read), so it is blind to the velocity excess; it is post hoc only in that
+earlier failures motivated it.
+
+\textbf{The numbers.} A RUWE is missing for \Qfkjpmbda{}\,\% of stars in the wider shell
+extract and \Qlakmlndf{}\,\% inside \Qeahhebmo{}\,pc, more often for bright stars
+(\Qkjcdjkpe{}\,\% at $G<$\Qemhhmdmk{} against \Qpoeddnji{}\,\% at $G$ \Qebpjeoic{}--\Qlfgionhd{}).
+Among candidate pair components inside \Qeahhebmo{}\,pc, \Qaacebcii{}\,\% of those on DR4's astrometric
+non-single-star lists lack a RUWE, against \Qpogibbfo{}\,\% of matched unlisted stars; at least \Qjdghpofl{}\,\% of
+missing-RUWE components are listed. The missing rate is \Qmjpkcecc{}\,\% for stars with a neighbour within
+2\,arcsec and \Qieibmbhc{}\,\% for stars with none within \Qeekmgnln{}\,arcsec. In the project's extract,
+ipd\_frac\_multi\_peak reads 0 for \Qmeddlian{}\,\% of missing-RUWE stars (against \Qiiggaeaa{}\,\% above 0 for
+the others), because the integer column has no null marker there: a missing-RUWE star passes an ipd cut by construction.
+Of DR4's \Qjmmpoeim{} RUWE-stage removals among the \Qepokfkhk{} registered candidates,
+\Qdkiigdkb{} were missing values. The blend response:
+
+\begin{center}\small
+\begin{tabular}{lrcccc}
+\toprule
+angle (arcsec) & stars & purity & RUWE missing & ipd $>0$ & RUWE $\geq$ \Qbcjnpjal{} \\
+\midrule
+\Qmaaegcdg{}--\Qmhdjkgfb{} & \Qkgeohiof{} & \Qgagjkdfn{} & \Qippibakf{}\,$\pm$\,\Qakdhkjol{} & \Qhjophljc{} & \Qmdfibljf{} \\
+\Qlpldiiah{}--\Qelhpggnk{} & \Qbhldfddb{} & \Qpefkeclp{} & \Qfhagjbfn{}\,$\pm$\,\Qacigceje{} & \Qlnhebefg{}\,$\pm$\,\Qalcobhcg{} & \Qgopkhaid{}\,$\pm$\,\Qacigceje{} \\
+\Qieickape{}--\Qafklfehb{} & \Qgceodmib{} & \Qkkiphnpi{} & \Qaiijbdee{}\,$\pm$\,\Qogfaiibi{} & \Qlfejamkm{}\,$\pm$\,\Qogfaiibi{} & \Qlincoalk{}\,$\pm$\,\Qogfaiibi{} \\
+\Qcjbeabgi{}--\Qefclbode{} & \Qgkbndnpe{} & \Qfogjlgkh{} & \Qlidmoldb{}\,$\pm$\,\Qlfipdglj{} & \Qloeomeem{}\,$\pm$\,\Qhgaclbap{} & \Qdomchaib{}\,$\pm$\,\Qhgaclbap{} \\
+\Qlebojphn{}--\Qlkgagpfa{} & \Qgddclofb{} & \Qkokbidbm{} & \Qmpmlggfo{} & \Qainliagb{} & \Qimggeeep{}\,$\pm$\,\Qlccjcgin{} \\
+\Qnldfhbhg{}--\Qlgkffdjp{} & \Qhkpjibem{} & \Qflcciall{} & \Qggghcapg{} & \Qgepmfiik{}\,$\pm$\,\Qcmelfnmd{} & \Qbankkjne{}\,$\pm$\,\Qcmelfnmd{} \\
+\Qbnkdiicn{}--\Qdkmpnjnb{} & \Qbjaodfcb{} & \Qpjjjflff{} & \Qgeplfgei{} & \Qpnojmekd{}\,$\pm$\,\Qcocgdaeo{} & \Qgeplfgei{} \\
+\Qdficabop{}--\Qhhebkobc{} & \Qmlephohm{} & \Qgngdjpjn{} & \Qlfkadihd{} & \Qghmbhajh{}\,$\pm$\,\Qiogdaggh{} & \Qcjjcbidf{} \\
+\Qhndejihl{}--\Qfonjgcjk{} & \Qadonbgbd{} & \Qcladmbpg{} & \Qhnakjggp{} & \Qikbkedkp{} & \Qhnakjggp{} \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Excess shares over each star's own isolated cell, chance alignments, fit half of the lane's split. Below
+1\,arcsec the set is \Qfapbakjg{}\,\% something other than chance alignments (purity \Qgagjkdfn{}): that row is
+not a blend calibration.\par}
+\end{center}
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.92\linewidth]{charts/chart3_blend.pdf}\\[2pt]
+\parbox{0.95\linewidth}{\small\textit{Chart 3 (post hoc; velocity-free). The blend response by angle to the nearest neighbour: excess share of missing RUWE (black, solid), of ipd\_frac\_multi\_peak above 0 (dark blue, dashed) and of RUWE at or above \Qbcjnpjal{} (orange, dotted). The shaded bin is not a blend calibration.}}\end{figure}
+
+
+The single-star core sits at \Qgmelcknh{}--\Qomlpajpm{}; the earlier proxy's centre was
+\Qmeaocbag{}--\Qlhcndnlf{} higher at $G$ \Qiedocphe{}--\Qdakebdfk{}, and its width
+(\Qdpbcdolg{}--\Qnmfjhkdp{}) matches the proxy's to within \Qlbeegaok{}: the core is not wider than
+the proxy. Below \Qdbhcllmg{}\,arcsec the observed share of RUWE $\geq$ \Qbklhcoae{} is \Qmfnkjjlg{}--\Qdalcofpj{}\,\% against
+\Qoopbeihg{}--\Qbghhbfol{}\,\% in the field-like model: the small-angle behaviour of physical pairs is still
+under-predicted.
+
+\textbf{Its limits: NOT REPRODUCED.} The lane's own word for its core and blend is \textbf{NOT REPRODUCED}. The
+field core's lower-bin shares miss tolerance in \Qjdkaonge{} of \Qhkmbiljb{} checks (by up to \Qiikgljhg{}),
+and a re-estimate on the validation half agrees in only \Qfhmldmhh{}\,\% of \Qncckepja{} cells; the lane traces this,
+and its failed known answer, to the estimator's own scatter (\Qpejicong{}), larger than the frozen known-answer tolerance
+of \Qbfgdgjek{}. Close pairs'
+components sit higher than the model, and for candidate pairs the missing share below 1\,arcsec is over-predicted
+(\Qggdohogn{} against \Qdckodabi{}) while the ipd shares at \Qabpnnecn{}--\Qpjhdockk{}\,arcsec
+are under-predicted \Qaoefdgia{}--\Qpjhdockk{}x. What this means: the measured numbers above (missing rates,
+the non-single-star association, the blend table) are measurements on DR4; the model built from them does not yet reproduce
+DR4's own distributions, and should not be used as a drop-in calibration without its stated failures.
+
+\textbf{Practical advice for anyone applying RUWE and ipd cuts to DR4 pairs.} Treat a missing RUWE as information, not as a
+pass or a random dropout: count it separately, and note that in this sample a missing RUWE is far more common among DR4's listed astrometric binaries
+than among other stars. Check how a missing ipd\_frac\_multi\_peak is stored in your extract before cutting on it, since a null read as
+0 passes any ipd cut. Record the angular separation of every pair: below about 4\,arcsec the partner's own light raises ipd,
+RUWE and the missing rate, and a RUWE or ipd veto there removes blends as well as companions. Report veto counts by stage, with
+missing values counted apart, so that forward models can be checked against them.
+
+\textbf{Two readings.} \emph{Companions:} the central and low companion populations, added on this core plus blend, reproduce
+the high-RUWE tail at $\geq$ 4\,arcsec, and missing RUWE is partly a companion veto that earlier models lacked. \emph{A boost:} the
+same tail is matched by the field-like model with no added population, and wide-pair components show a smaller RUWE $\geq$ \Qbcjnpjal{}
+share than isolated field stars. Neither statement is a velocity result.
+
+\section*{6\quad Two per-pair companion models that did not calibrate [POST HOC (information only)]}
+\textbf{DR4FM1} tried to repair the forward model only where every gravity model predicts Newton (\Qoeokgadk{}--\Qpocoafof{}\,kAU),
+check it on held-out pairs and then predict the wide pairs. On the real training pairs, with nine nuisance components free, the
+\Qhibfkmil{} statistics gave $\chi^2$ \Qedfoppii{} on \Qnipendce{} degrees of freedom; the worst misfit was the RUWE
+distribution itself (\Qhpilmjjn{}\,\% of close pairs at RUWE $\geq$ \Qbklhcoae{} against \Qndldkldg{}\,\% in the model,
+the gap that led to DR4RW1). The chain also failed its own mock calibration: a distance-dependent noise read as a negative boost
+(A = \Qpifcpagi{} to \Qdkafaleb{} in units of its error), and planted boosts read low (\Qpjlggamf{} and
+\Qgpgpejaa{} for the slight boost against a truth of 1). By its frozen rule the held-out and wide-pair velocities entered
+no number. Word: NO WORD on both footings.
+
+\textbf{DR4PG3} replaced a first-order template, which had read planted boosts \Qkeaphece{}--\Qbffndmkl{}\,\%
+low, by per-pair planted densities. The planted boost then read high: \Qjbdeafik{} and \Qfgidlpka{} (slight
+boost) and \Qlfgdpdmg{} and \Qmcciikil{} (unscreened template) for a truth of 1, outside the lane's marks; with
+both a boost and companions it read \Qohlogifa{} / \Qaoobpjjf{} and \Qlpcgdkdb{} /
+\Qbcihghlm{}. The companion part still held on mock skies. Mock-sky lines failed for every template, so its data script
+was never run. Word: NO WORD on both footings.
+
+\textbf{What this means.} No per-pair $\gamma$ exists from either lane: neither model passed its own calibration, and no
+data velocity entered either result. Both nulls are reported because they show where per-pair modelling of DR4 pairs breaks:
+the RUWE distribution (now partly measured, section 5), distance-dependent noise, and the template's response. \emph{Two
+readings:} nothing here bears on the wide pairs for either reading; a misfit in the Newtonian window is a model or measurement
+problem under both.
+
+\section*{7\quad A pre-registered test: the epoch radial-velocity veto [PRE-REGISTERED (no data read)]}
+\textbf{What is frozen.} Lane DR4RVV1 fixed, before any epoch radial velocity (RV) was read, a per-star stability rule on
+Gaia DR4's per-transit RVs: a star is evaluable with at least \Qjfaopodi{} valid transits over at least
+\Qnncmfean{}\,yr, and fails on a constancy test ($p<\Qmncflgck{}$, with a label-blind error
+calibration per magnitude bin), a linear trend above \Qbndllako{}\,$\sigma$, a range above the
+\Qhpofciff{}th percentile for its number of transits, or a double-lined flag. Pairs are RV-QUIET (both stars pass),
+RV-ACTIVE (either fails) or untested (never counted as quiet). The registered pipeline's copy then reads $\hat\gamma$ on the
+realised QUIET pairs, both footings, and compares it with mock predictions for the same quiet pairs: H$_N$, Newton with
+DR4-rate companions (P-DR4 of section 2) seen through the veto, and H$_B$, the registered-size boost. The controls (a
+false-alarm rate on clean stars of at most \Qhdllebdo{}; known multiple stars caught more often than the rest, not
+evaluable below \Qnibagjkg{} such stars; a Newtonian control on the fit's scale factor and anchor bins), the twins and
+the words (EXCESS PERSISTS ON RV-QUIET PAIRS, EXCESS FALLS TO THE COMPANION PREDICTION, BETWEEN, NO POWER, NO WORD) are frozen. What
+is prospective is which pairs the epoch RVs call quiet; the pair velocities themselves are catalogue values many analyses have
+read.
+
+\textbf{Departures, in order.} D1 (\Qolochhjc{}, \Qcdlehhfi{}): the ACTIVE set is too small for the fit, so twins
+compare QUIET with the untested set. D2 (\Qomilgbgc{}, \Qaffoiiej{}): one spurious transit cannot make a star ACTIVE
+(the most deviant transit is dropped when there are six or more), and a rule for source-level validity flags. D3
+(\Qnmpligoo{}, \Qflpanhna{}): double-lined means any record in the double-lined product. D4 (\Qahclenji{},
+\Qljjhnaje{}): the Newtonian control as first frozen required the fit's scale factor in [\Qkjkacdde{},
+\Qdncmplcg{}] and the anchor bins near Newtonian skies; on mock skies that failed whenever companions remained
+(only \Qbilnkejd{} of P-DR4 skies inside the window), so one outcome could never be read. \textbf{D4 loosened this
+control after mock numbers were seen and before any epoch-RV value existed}: it now passes if both quantities lie within
+2\,sd of at least one frozen prediction for the same pairs, with the registered window printed beside it. D5
+(\Qkoknhmdo{}, \Qdjlmejkd{}): the product's verified validity coding mapped onto the converter's columns, with no
+threshold changed. All times are commit times on 2026-12-05 (UTC$-$5).
+
+\textbf{The forecast} (mock skies through the registered pipeline's copy, \Qlihofhhi{} skies per hypothesis and
+scanning case). The veto catches most short-period companions and few long-period ones: the share of evaluable companion-holding
+stars caught, central case, is \Qpdejkhpp{} for $\log_{10}$ of the period in days \Qelklophb{}--\Qginbolmm{},
+\Qffnjnbkd{} for \Qginbolmm{}--\Qohpoadfk{}, \Qhpcpiinm{} for
+\Qohpoadfk{}--\Qkhmbjbil{}, and \Qdklefbml{} or less beyond. Long-period companions
+(beyond about $\Qlbehkbon{}^{\Qjggcjblc{}}$ days), face-on and low-mass-ratio ones, and every star fainter than
+$G_{\rm RVS}$ \Qdmnligbj{} stay hidden, and those are the companions that move $\hat\gamma$. So on about
+\Qgpcgnbbp{} quiet pairs DR4-rate companions are forecast to read \Qblbdaomg{} /
+\Qmbcppndo{}, not 1, against \Qonmanblh{} / \Qdlkmhgih{} for the registered-size boost; the
+separation is $S = \Qbhipkjag{}$ / \Qlannjeci{} (canonical / alt). The canonical footing sits at the
+NO POWER edge (\Qgnfdhgia{} quiet pairs needed; \Qjahfkiph{} for alt). 5\,$\sigma$ would need
+about \Qjhmolemh{} / \Qcolfhjga{} quiet pairs; the sample has \Qjjclbodl{} pairs, of which at most
+\Qlledkmdl{} have RVs at all, so 5\,$\sigma$ is out of reach. The quiet pairs are also brighter and heavier than
+the sample (median total mass \Qmocnbele{} against \Qejafncnc{} M$_\odot$), while the excess sits in
+the light half.
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.97\linewidth]{charts/chart4_rv_forecast.pdf}\\[2pt]
+\parbox{0.95\linewidth}{\small\textit{Chart 4 (pre-registered forecast; mock skies only, no epoch-RV value). Forecast gamma-hat on the RV-quiet pairs for each hypothesis, central scanning case (mean over skies; bars: sd over skies). Filled markers: the two frozen predictions H$_N$ (DR4-rate companions) and H$_B$ (registered-size boost); the separation S between them is in the legend.}}\end{figure}
+
+
+\textbf{Unverified inputs.} The mock scanning model is PROVISIONAL: \Qnnceljnn{} / \Qgopgacoc{} /
+\Qdipmghim{} transits per star, the central \Qgopgacoc{} being an UNVERIFIED figure relayed from outside
+the project, with a per-transit error scaled by \Qmcbloinm{} / \Qebppapgf{} / \Qfohkpekj{}.
+The eligibility proxy (at most \Qpnenldjo{} pairs) differs from the archive's ceiling. The companion population
+is the provisional P-DR4 of section 2.
+
+\textbf{When it was fixed.} The frozen criteria were committed alone in \Qmopnfaag{} at \Qgkjghlga{}, and the
+scorer in \Qhfphimoi{} at \Qlkjlkcik{} (a comment-only header per D5 followed in \Qddbonpbi{} at
+\Qeaccdhfa{}); the lane's own files cite these two commits as \Qmpfaiilb{} and
+\Qnfahhimn{}, the same file contents before the commits were replayed onto the public branch. Both are in the
+public history at the pinned commit \Qkebegnci{}. Each departure, and the lane's result file, states that no epoch-RV
+value existed when it was written. The owner's decision to fetch the epoch RVs came after, in \Qjgjaagmm{} at
+\Qjegicjge{}, and orders that the raw RV files land unread until the lane's own order (converter, calibration, counts,
+then one scoring run) allows. The archive carries the frozen files verbatim with their git blob hashes.
+
+\textbf{Two readings, for when the data arrive.} If quiet pairs read near the registered value with the fit's scale factor
+like the boost prediction, the excess is not made by the companions this veto can see; but the veto is blind to the
+long-period companions that matter, and $S$ is about 2--3, not 5. If quiet pairs read near \Qblbdaomg{} with the
+scale factor raised, that is what DR4-rate companions predict and a boost does not; but the population is provisional, and the
+heavy, bright quiet subsample is not where the full sample's excess sits.
+
+\section*{8\quad What would decide it, and what this note is not [REGISTERED label unchanged: UNDECIDED]}
+This note makes no new registered measurement. Every post hoc number in it is information only, and the registered Gaia DR4
+wide-binary label stays \textbf{UNDECIDED on both footings}. Sections 2 to 6 say what stated companion models do to the
+registered pipeline, where the data carry companion-like fingerprints and where they do not, what DR4's RUWE column means for
+pair vetoes, and which per-pair models failed. Read as a boost, the injection audit leaves a \Qjbbllejl{} to
+\Qcpejndnc{}\,$\sigma$ gap that DR4-rate companions do not fill and an edge that companions as modelled do not reach;
+read as companions and measurement effects, three fingerprint tests and the near-minus-far edge look as companions predict,
+and the population that would close the gap may simply hide from every veto. Neither reading reproduces every statistic.
+
+What would decide it: (i) the pre-registered epoch-RV veto of section 7, run once, which at best separates the two readings by
+about 2--3\,$\sigma$; (ii) Gaia's epoch astrometry and the non-single-star orbital columns, which would give the companion
+population's period and mass-ratio shapes from DR4 itself instead of from a provisional model; (iii) a companion model and a
+boost template that both pass their own mock calibration and then fit the real pairs; and (iv) a later Gaia release.
+
+\section*{Data, code and sources}
+{\small\raggedright
+The archive holds the scripts that made this note (\texttt{wbn1\_sources.py} needs a copy of the project's repository and reads
+every quoted number at the pinned commit \Qkebegnci{}; \texttt{wbn1\_charts.py} redraws the charts from
+\texttt{data/*.csv} alone; \texttt{wbn1\_build.py} and \texttt{wbn1\_audit.py} need the repository and a TeX set-up), the data
+tables with the file and line of every number (\texttt{data/facts.json}), and the pre-registration's six frozen files,
+byte for byte, with their git blob and commit hashes. Lanes: DR4TIA1, DR4TS1, DR4TS2, DR4TS3, DR4RW1, DR4FM1, DR4PG3, DR4RVV1
+(\texttt{closure\_2026\_12\_05/}); registered reading: the release-day outcome map and lane DR4CS1. Related records:
+``The Question Is $\gamma$: what Gaia DR4 wide binaries can and cannot yet say'' (doi:10.5281/zenodo.24863666); ``Gaia DR4: first measurements, registered and post hoc'' (doi:10.5281/zenodo.24808043);
+``What Carries the Gaia DR4 Wide-Binary Excess? \dots'' (doi:10.5281/zenodo.24798824); ``Gaia DR4 Wide Binaries: at Matched Acceleration \dots'' (doi:10.5281/zenodo.24848142).\par}
+
+{\footnotesize\sloppy
+\section*{Acknowledgements}
+This work has made use of data from the European Space Agency (ESA) mission
+{\it Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the {\it Gaia}
+Data Processing and Analysis Consortium (DPAC,
+\url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC
+has been provided by national institutions, in particular the institutions
+participating in the {\it Gaia} Multilateral Agreement.
+\par}
+
+{\footnotesize Licence: cc-by-4.0 (Creative Commons Attribution 4.0). AI-assisted research programme; not peer reviewed. The two
+footings, canonical and alt, are never pooled. $\kappa = 1/2$ and \Qaijgjnik{} are FITTED.\par}
+\end{document}
