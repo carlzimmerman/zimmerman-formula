@@ -27,7 +27,8 @@ pair, last hex digit parity; fit half 6,650 pairs, held-out half 6,481.
   nss_multiple_orbits and supp with an orbital type): 2,811 stars. Spectroscopic-only listings 263; any table 3,171;
   resolved-pair tables 115 (information).
 - Missing RUWE: 74.4 % of the astrometrically listed components lack a RUWE (DR4RW1 found 68 % inside 250 pc); 0.48 % of the
-  unlisted ones do. A missing RUWE in this set is almost entirely an astrometric binary of DR4's own NSS processing.
+  unlisted ones do. A missing RUWE in this set is almost entirely an astrometric binary of DR4's own NSS processing (see the
+  re-labelling section: prescribed by the data model).
 - DR4PMA1's S is present for 26,187 of 26,262 stars. S > 3: 2,430 stars (0.0928); noise alone (S^2 is chi-square with 2
   degrees of freedom after DR4PMA1's median scaling) gives exp(-4.5) = 0.0111, about 291 stars. S > 5: 1,605 (noise 0.10).
   These counts are before the RUWE, ipd and NSS cuts; DR4TS1's 240 wide pairs were counted after them on another sample.
@@ -38,7 +39,7 @@ G bins: G0 = G < 12.5, G1 = 12.5-14.5, G2 = 14.5-17.
 
 | observable | definition | full | fit half | held-out half |
 |---|---|---|---|---|
-| miss_G0 / G1 / G2 | share of stars with no RUWE | 0.1346 / 0.0829 / 0.0456 | 0.1376 / 0.0817 / 0.0461 | 0.1317 / 0.0841 / 0.0450 |
+| miss_G0 / G1 / G2 | share of stars with no RUWE (= single-star astrometry replaced) | 0.1346 / 0.0829 / 0.0456 | 0.1376 / 0.0817 / 0.0461 | 0.1317 / 0.0841 / 0.0450 |
 | t1.15_G0 / G1 / G2 | share with RUWE >= 1.15 (finite RUWE, partner >= 10") | 0.0733 / 0.0954 / 0.0660 | 0.0782 / 0.0951 / 0.0715 | 0.0685 / 0.0958 / 0.0604 |
 | t1.4_G0 / G1 / G2 | RUWE >= 1.4 (same stars) | 0.0533 / 0.0717 / 0.0420 | 0.0571 / 0.0703 / 0.0465 | 0.0496 / 0.0731 / 0.0374 |
 | t2.5_G0 / G1 / G2 | RUWE >= 2.5 (same stars) | 0.0281 / 0.0421 / 0.0184 | 0.0277 / 0.0403 / 0.0219 | 0.0285 / 0.0440 / 0.0148 |
@@ -78,6 +79,30 @@ information only (stage 3 runs them inside the registered pipeline's copy as DR4
 - The ridge: unresolved companions bright enough to lift the system, at any period below the resolution limit.
 - Nothing here sees a faint companion with a period of centuries to millennia that is too slow for S and RUWE, too faint
   for the ridge and unresolved, or a companion seen only through the uncalibrated ipd rule. Stage 1 measures that range.
+
+## Re-labelling under the DR4 data model (added before the criteria, on the coordinator's correction; no number changes)
+
+The DR4 data model, quoted on release day in `closure_2026_12_02/DR4WBA_wide_binary_chain_audit/AUDIT.md` lines 73-86 (see
+also `closure_2026_12_05/DR4RW1_ruwe_model_recalibrated_on_dr4/ERRATUM_2026-12-05.md`), prescribes that `ruwe` in the main
+source table is null when a star's astrometry is not the single-star (AGIS) solution: two-parameter solutions, the environment
+and crowded-field solutions, nss_two_body_orbit, nss_vim_fl, nss_multiple_orbits and the non-jerk solutions of
+nss_acceleration_astro; and that `ipd_frac_multi_peak` is zero by rule for such stars. A missing RUWE is therefore a
+**replacement of the single-star solution**, not a noise statistic crossing a threshold. This re-labels:
+
+- **miss_G0-2**: the share of stars whose DR4 astrometry was replaced (binary, crowded-field, environment or two-parameter
+  solution). Not a RUWE measurement.
+- **pair_miss**: 2,071 of the registered "RUWE < 1.4 both" stage's 3,178 removals are replacements; the "RUWE" stage of the
+  registered flow removes every star with non-single-star or crowded-field astrometry before the "NSS screen" stage.
+- **t1.15 / t1.4 / t2.5**, **ipd2**, **pair_ruwe14_finite**, **pair_ipd2_after_ruwe**, **pair_astro_after_ipd**: statistics of
+  stars that KEPT single-star astrometry only. The later screens (ipd, NSS) see only those stars; the astrometric listings
+  that survive to the NSS stage are those whose solution did not replace the single-star one (mostly JerkColour, some
+  OrbitalAlternative).
+- **astro_G0-2**: the share of stars with an astrometric NSS solution of any kind (replacing or not).
+- The 74.4 % / 0.48 % split is the data model at work, measured on this extract.
+
+Measured share lacking a RUWE by listed solution type (all candidate components; a star can sit in several tables):
+Orbital 0.966 (1,531), OrbitalAlternative 0.729 (1,680), AstroSpectroSB1 1.000 (491), nss_multiple_orbits types 1.000 (217),
+JerkColour 0.174 (270), SB1 0.471 (556; many also hold an astrometric solution), SB2 0.126 (87), EclipsingBinary 0.158 (19).
 
 ## Not on disk (nothing fetched)
 
