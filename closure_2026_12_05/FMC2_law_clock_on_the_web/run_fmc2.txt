@@ -1,0 +1,19 @@
+FMC2. KA-metric: delta Q = -Phi(t, x) + Derivative(chi(t, x), t) -> PASS; A_x (first order) = Derivative(Phi(t, x), x) - Derivative(chi(t, x), t, x) = -d_x(chi_t - Phi): PASS; A_t = 0
+KA-W: W(p) = p**2/(2*K) + O(p^3) -> PASS; P* = [A*a_0/(K*(A + a_0))]; max [P A - W] = A**2*a_0*(-1/2 - (-a_0 - 1)/(2*a_0))/K + O(A^3) -> PASS
+L1: the Euler-Lagrange equation in chi is d_t(a^3 rho_Q) = 0 with rho_Q = mu^2 dQ/K - (1 - kappa_U) lap(dQ)/(a^2 K): True; Fourier bracket k**2*(1 - kappa_U)/a(t)**2 + mu_K**2
+H [canonical]: kappa_U(0) = 4 pi G rho_s v_b^2 / a_b^2 = a0/10 0.009715 (z_1 3.687), a0/100 0.9715 (z_1 0.009688), a0/1000 97.15 (z_1 -0.7825) -> V0'S BARRIER FLIPS THE CLOCK'S A^2 SIGN AT z = 0.0097
+H [alt]: kappa_U(0) = 4 pi G rho_s v_b^2 / a_b^2 = a0/10 0.009715 (z_1 3.687), a0/100 0.9715 (z_1 0.009688), a0/1000 97.15 (z_1 -0.7825) -> V0'S BARRIER FLIPS THE CLOCK'S A^2 SIGN AT z = 0.0097
+  closed form at a_b = a0/100: kappa_U(0) = 150 Omega_c / (1 + X)^2 = 0.9715 (footing-free, since v*(0) / a0 = 1 / (10 (1 + X) H0))
+  L1 word, quartic-onset barrier (S = y^4/(1+y^4), kappa_U = 0): GEODESIC AT LINEAR ORDER FOR EVERY mu_K >= 0
+  L1 word, v0 (S = y^2/(1+y^2)) at z > z_1 where kappa_U > 1: DEGENERATE AT k_0, bracket zero at k_0 = ['mu_K'] (a = 1 units)
+Twins: T-sign (mu^2 -> -mu^2) DEGENERATE AT k_0 at k = ['mu_K']; T-kappa (kappa_U = 2) DEGENERATE AT k_0 at k = ['mu_K'] -> PASS (both bite)
+L2: substituting Q = 1, P = 0, lambda = 0 (A = 0): E2_lhs -> 0; E2_rhs -> 0; lambda -> 0; rho_Q -> 0; T^Q -> 0; T^W -> 0; T^P (gamma part) -> 0; U (barrier) -> 0; dU/d|A| (barrier force on the clock and on sigma) -> 0 -> THE GEODESIC STATE IS EXACT WHILE SINGLE-VALUED
+  D2 well-conditioned form (the same Euler-Lagrange equation in u = chi_t - Phi; mu_K**2*(-a(t)*Derivative(u(t), t) - 3*u(t)*Derivative(a(t), t))*a(t)**2/K = 0): u = 0 start stays exactly 0 in every mode: True; u = 1e-6 start: max drift of a^3 rho_Q 3.1e-12 (line 1e-8) -> PASS
+Second route (double precision, DOP853 rtol 1e-13, kappa_U = 0, a 1e-3 -> 1, matter + Lambda growth):
+  delta Q = 0 start: max |dQ|/|Phi| 1.7e-10 (line 1e-10)
+  delta Q = 1e-6 Phi start, as frozen: max drift of a^3 rho_Q 1.9e+02 (line 1e-8); delta Q decays by -1.6e-05 to 1.1e-03, below double precision's resolution of chi_t - Phi (D2)
+  under D2, inside the resolvable window |dQ| >= 1e-4 |dQ_0|: max drift 3.6e-01 (line 1e-4 there)
+  -> as frozen FAIL; under D2 FAIL
+
+LANE WORD (both footings): W-C1 CLOSES AT LINEAR ORDER: THE WEB STAYS LAW-FREE AND BARRIER-FREE; THE LAW CAN SWITCH ON ONLY WHERE THE CLOCK'S CONGRUENCE FOLDS (for the quartic-onset barrier; v0's quadratic barrier makes the clock's linear equation DEGENERATE above z_1)
+A check failed: NO VERDICT on the words above.

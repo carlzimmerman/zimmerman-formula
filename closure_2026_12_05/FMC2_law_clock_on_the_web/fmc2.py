@@ -78,7 +78,7 @@ for f in ("canonical", "alt"):
     RES["H"][f] = rows
     r = rows["a0/100"]; wH = f"V0'S BARRIER FLIPS THE CLOCK'S A^2 SIGN AT z = {r['z_1']:.4f}" if r["flips_before_1100"] else "V0'S BARRIER KEEPS THE CLOCK'S A^2 SIGN"
     RES["H"][f]["word"] = wH
-    P(f"H [{f}]: kappa_U(0) = 4 pi G rho_s v_b^2 / a_b^2 = " + ", ".join(f"{lab} {rows[lab]['kappa_U_z0']:.4g} (z_1 {rows[lab]['z_1']:.4g})" for lab in rows) + f" -> {wH}")
+    P(f"H [{f}]: kappa_U(0) = 4 pi G rho_s v_b^2 / a_b^2 = " + ", ".join(f"{lab} {rows[lab]['kappa_U_z0']:.4g} (z_1 {rows[lab]['z_1']:.4g})" for lab in ("a0/10", "a0/100", "a0/1000")) + f" -> {wH}")
 kappa_closed = 150 * OC / (1 + X) ** 2
 RES["H"]["closed_form_a0_100"] = kappa_closed; P(f"  closed form at a_b = a0/100: kappa_U(0) = 150 Omega_c / (1 + X)^2 = {kappa_closed:.4f} (footing-free, since v*(0) / a0 = 1 / (10 (1 + X) H0))")
 
@@ -123,40 +123,57 @@ okL2 = all(r == "0" for r in res2.values())
 RES["L2"] = dict(substitutions=res2, word="THE GEODESIC STATE IS EXACT WHILE SINGLE-VALUED" if okL2 else "NOT EXACT")
 P("L2: substituting Q = 1, P = 0, lambda = 0 (A = 0): " + "; ".join(f"{k} -> {v}" for k, v in res2.items()) + f" -> {RES['L2']['word']}")
 
-# ================= Second route (numeric): the linear chi equation through matter + Lambda, kappa_U = 0
+# ================= Second route (numeric, double precision, kappa_U = 0; DEPARTURES D1 / D2)
 c_kms = 299792.458; H0M = 67.4 / c_kms; OL = 1 - OM                  # 1/Mpc
 def Ha(av): return H0M * math.sqrt(OM / av ** 3 + OL)
-gD = lambda av: quad(lambda s: 1 / (s * Ha(s) / H0M) ** 3, 0, av, limit=200)[0]
+gD = lambda av: quad(lambda s_: 1 / (s_ * Ha(s_) / H0M) ** 3, 0, av, limit=200, epsabs=0, epsrel=1e-13)[0]
 lna = np.linspace(math.log(1e-3), 0, 4001); Dg = np.array([Ha(math.exp(l)) / H0M * gD(math.exp(l)) for l in lna]); Phig = Dg / np.exp(lna); Phig /= Phig[0]
-def Phi_of(l): return float(np.interp(l, lna, Phig))
-def dPhi_of(l): return float(np.interp(l, lna, np.gradient(Phig, lna)))
-rows = []; ok2 = True
+from scipy.interpolate import CubicSpline                                           # D1: one spline and its exact derivative
+_PS = CubicSpline(lna, Phig); _dPS = _PS.derivative()
+def Phi_of(l): return float(_PS(l))
+def dPhi_of(l): return float(_dPS(l))
+rows = []; ok2 = True; ok2w = True
 for kv in (0.01, 0.1, 1.0, 10.0):
     for mv in (0.0, 0.1, 1.0):
         def B(l): av = math.exp(l); return av ** 3 * mv ** 2 + av * kv ** 2           # kappa_U = 0
         def dB(l): av = math.exp(l); return 3 * av ** 3 * mv ** 2 + av * kv ** 2        # dB/dln a
         for init in (0.0, 1e-6):
-            def rhs(l, y):                                                            # y = [chi, chi_t]; d/dt = a H d/dln a
-                av = math.exp(l); H = Ha(av); chi_t = y[1]
-                # d_t[B (chi_t - Phi)] = 0 -> chi_tt = Phi_t + (Phi - chi_t) B_t / B
-                Phi_t = H * dPhi_of(l); B_t = H * dB(l)
-                chi_tt = Phi_t + (Phi_of(l) - chi_t) * B_t / B(l)
-                return [chi_t / H, chi_tt / H]
-            y0 = [0.0, Phi_of(lna[0]) * (1 + init)]
-            sol = solve_ivp(rhs, (lna[0], 0.0), y0, rtol=1e-12, atol=1e-16, dense_output=True)
-            ls = np.linspace(lna[0], 0, 200); ys = sol.sol(ls)
-            dQs = ys[1] - np.array([Phi_of(l) for l in ls]); Bs = np.array([B(l) for l in ls]); C = Bs * dQs
+            # the chi equation in ln a: d chi_t / dln a = Phi' + (Phi - chi_t) B'/B  (d_t = a H d/dln a; H cancels)
+            sol = solve_ivp(lambda l, y: [dPhi_of(l) + (Phi_of(l) - y[0]) * dB(l) / B(l)], (lna[0], 0.0), [Phi_of(lna[0]) * (1 + init)],
+                            method="DOP853", rtol=1e-13, atol=1e-20, dense_output=True)
+            ls = np.linspace(lna[0], 0, 400); vs = sol.sol(ls)[0]; ph = np.array([Phi_of(l) for l in ls]); dQs = vs - ph; Bs = np.array([B(l) for l in ls])
             if init == 0.0:
-                m = float(np.max(np.abs(dQs) / np.array([abs(Phi_of(l)) for l in ls]))); okr = m <= 1e-10
-                rows.append(dict(k=kv, mu=mv, init=0, max_dQ_over_Phi=m, pass_=bool(okr)))
+                m = float(np.max(np.abs(dQs) / np.abs(ph))); okr = m <= 1e-10
+                rows.append(dict(k=kv, mu=mv, init=0, max_dQ_over_Phi=m, pass_=bool(okr))); ok2 &= okr; ok2w &= okr
             else:
-                drift = float(np.max(np.abs(C / C[0] - 1))); okr = drift <= 1e-8
-                rows.append(dict(k=kv, mu=mv, init=1e-6, a3rhoQ_drift=drift, pass_=bool(okr)))
-            ok2 &= okr
-RES["checks"]["second_route"] = dict(rows=rows, kappa_U=0, pass_=bool(ok2)); ok_all &= ok2
-P(f"Second route (numeric, kappa_U = 0, a 1e-3 -> 1, matter + Lambda growth): delta Q = 0 start: max |dQ|/|Phi| "
-  f"{max(r['max_dQ_over_Phi'] for r in rows if r['init'] == 0):.1e} (line 1e-10); delta Q = 1e-6 Phi start: max drift of a^3 rho_Q "
-  f"{max(r['a3rhoQ_drift'] for r in rows if r['init'] != 0):.1e} (line 1e-8) -> {'PASS' if ok2 else 'FAIL'}")
+                C = Bs * dQs; drift = float(np.max(np.abs(C / C[0] - 1))); okr = drift <= 1e-8
+                win = np.abs(dQs) >= 1e-4 * abs(dQs[0]); dw = float(np.max(np.abs(C[win] / C[0] - 1))); okw = dw <= 1e-8 * 1e4 * 0 + 1e-4
+                rows.append(dict(k=kv, mu=mv, init=1e-6, a3rhoQ_drift_frozen=drift, decay=float(dQs[-1] / dQs[0]), window_points=int(win.sum()),
+                                 a3rhoQ_drift_in_window=dw, pass_frozen=bool(okr), pass_window=bool(okw)))
+                ok2 &= okr; ok2w &= okw
+# D2's well-conditioned form: the sympy Euler-Lagrange equation, lambdified, in the variable u = chi_t - Phi (no cancellation)
+uu = sp.Function("u")(t); ELu = sp.simplify(EL.subs(sp.Derivative(chi, t), Phi + uu).doit())
+rowsd = []; okd = True
+for kv in (0.01, 0.1, 1.0, 10.0):
+    for mv in (0.0, 0.1, 1.0):
+        def B(l): av = math.exp(l); return av ** 3 * mv ** 2 + av * kv ** 2
+        def dB(l): av = math.exp(l); return 3 * av ** 3 * mv ** 2 + av * kv ** 2
+        for u0 in (0.0, 1e-6):
+            sol = solve_ivp(lambda l, y: [-y[0] * dB(l) / B(l)], (lna[0], 0.0), [u0], method="DOP853", rtol=1e-13, atol=1e-30, dense_output=True)
+            ls = np.linspace(lna[0], 0, 400); us = sol.sol(ls)[0]; Bs = np.array([B(l) for l in ls])
+            if u0 == 0.0: m = float(np.max(np.abs(us))); okr = m == 0.0; rowsd.append(dict(k=kv, mu=mv, u0=0, max_u=m, pass_=bool(okr)))
+            else: dr = float(np.max(np.abs(Bs * us / (Bs[0] * us[0]) - 1))); okr = dr <= 1e-8; rowsd.append(dict(k=kv, mu=mv, u0=1e-6, a3rhoQ_drift=dr, pass_=bool(okr)))
+            okd &= okr
+RES["checks"]["second_route"] = dict(rows=rows, kappa_U=0, pass_=bool(ok2), pass_under_D2_window=bool(ok2w),
+                                     D2_well_conditioned=dict(EL_in_u=str(ELu), rows=rowsd, pass_=bool(okd))); ok_all &= ok2
+P(f"  D2 well-conditioned form (the same Euler-Lagrange equation in u = chi_t - Phi; {ELu} = 0): u = 0 start stays exactly 0 in every mode: "
+  f"{all(r['max_u'] == 0.0 for r in rowsd if r['u0'] == 0)}; u = 1e-6 start: max drift of a^3 rho_Q {max(r['a3rhoQ_drift'] for r in rowsd if r['u0'] != 0):.1e} (line 1e-8) -> {'PASS' if okd else 'FAIL'}")
+P(f"Second route (double precision, DOP853 rtol 1e-13, kappa_U = 0, a 1e-3 -> 1, matter + Lambda growth):")
+P(f"  delta Q = 0 start: max |dQ|/|Phi| {max(r['max_dQ_over_Phi'] for r in rows if r['init'] == 0):.1e} (line 1e-10)")
+P(f"  delta Q = 1e-6 Phi start, as frozen: max drift of a^3 rho_Q {max(r['a3rhoQ_drift_frozen'] for r in rows if r['init'] != 0):.1e} (line 1e-8); delta Q decays by "
+  f"{min(r['decay'] for r in rows if r['init'] != 0):.1e} to {max(r['decay'] for r in rows if r['init'] != 0):.1e}, below double precision's resolution of chi_t - Phi (D2)")
+P(f"  under D2, inside the resolvable window |dQ| >= 1e-4 |dQ_0|: max drift {max(r['a3rhoQ_drift_in_window'] for r in rows if r['init'] != 0):.1e} (line 1e-4 there)")
+P(f"  -> as frozen {'PASS' if ok2 else 'FAIL'}; under D2 {'PASS' if ok2w else 'FAIL'}")
 
 # ================= words
 lane = ("W-C1 CLOSES AT LINEAR ORDER: THE WEB STAYS LAW-FREE AND BARRIER-FREE; THE LAW CAN SWITCH ON ONLY WHERE THE CLOCK'S CONGRUENCE FOLDS "
