@@ -65,3 +65,23 @@ r_nl = sqrt(G M_b / g_ext), 6.5 R_A at M1e+10_w250, so a core dipole can move th
 axis). The failed version stays in the record as the first result of KA3 (b).
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D4 (2026-12-05, after the second known-answer run, before any grid run): KA3 (b) replaced again; the D3 version FAILED
+
+The D3 version (kept as work/xf2_ka_second_run_D4.out) FAILED: at r = 88 R_A the nonlinear / linear radial gradient was
+1.0961 on the upstream axis, 1.0007 at the equator and 0.8547 on the downstream axis (canonical; alt 1.0982 / 1.0005 /
+0.8523): mean |dev| 0.060, max 0.145, against 3 % and 10 %. The symmetric part agrees to 0.07 %; the disagreement is
+antisymmetric up / down, i.e. a dipole. The nonlinear hosted core is not symmetric about the equator (|A_h + g| differs
+upstream and downstream), so its far field carries a dipole that the linear response of a point source does not have;
+D3's 7 % bound on it was an underestimate. That is a property of the nonlinear state, so the D3 test did not isolate the
+kernel either.
+
+Replacement, which tests only the kernel's linear limit:
+(i) the Jacobian of the nonlinear flux at grad u = 0 equals XF1's FVPoisson D operator (D = diag(1/(1+x_e), 1/(1+x_e),
+    1/(1+x_e)^2)) on the cell's grid to 1e-9 relative (max |difference| / max |entry|);
+(ii) a weak point mass (f_in x 1e-6, so g_N / g_ext <= 2e-3 at r_in): the nonlinear static total-potential gradient
+    equals XF1's linear phi_t gradient at every cell of the readout rings 1, 3, 10, 30 R_A to 1 % (max over angles);
+(iii) reported, not a line: the full-mass D3 comparison with A_h reversed, to show the up / down ratios swap (the dipole
+    follows the host field).
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
