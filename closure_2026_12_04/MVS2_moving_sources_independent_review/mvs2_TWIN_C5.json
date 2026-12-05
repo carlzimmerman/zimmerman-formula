@@ -1,0 +1,277 @@
+{
+ "lane": "MVS2_moving_sources_independent_review",
+ "twin": "C5",
+ "checks": {
+  "C1": {
+   "ok": true,
+   "detail": "my EL solution minus MVS1's fluid form = 0; pole^2 = rho(k^2/chi - K): True; rho -> 0 at omega != 0: -K/k**2"
+  },
+  "C2": {
+   "ok": true,
+   "detail": "Mach 0.6: quadrature 1.111111 x static, closed form 1.111111, rel +0.00e+00; Mach 3.0: quadrature 0.222228 x static, closed form 0.222222, rel +2.38e-05; Mach 1.5: quadrature 0.889000 x static, closed form 0.888889, rel +1.25e-04 (pass on Mach 0.6 and 3, 1 %; Mach 1.5 information)"
+  },
+  "C3": {
+   "ok": true,
+   "detail": "canonical|mu0|L24: v 834.1 m/s, Mach 275.5; canonical|mu0|L25: v 868.9 m/s, Mach 264.5; canonical|P9|L24: v 0.04915 m/s, Mach 4.675e+06; canonical|P9|L25: v 0.04915 m/s, Mach 4.675e+06; alt|mu0|L24: v 894.5 m/s, Mach 256.9; alt|mu0|L25: v 931.7 m/s, Mach 246.6; alt|P9|L24: v 0.05271 m/s, Mach 4.36e+06; alt|P9|L25: v 0.05271 m/s, Mach 4.36e+06; KSC1 KA v(1 AU, hedgehog, mu 0) 2.978e+04 m/s"
+  },
+  "C4a": {
+   "ok": true,
+   "detail": "canonical: G alpha 6.377e-21 m/s^2, Q_eff = (5/4) sqrt(7/3) G alpha / s_Saturn = 8.496e-33 s^-2 (46 x static, 1.63e-06 of Park); alt: G alpha 7.333e-21 m/s^2, Q_eff = (5/4) sqrt(7/3) G alpha / s_Saturn = 9.769e-33 s^-2 (62 x static, 1.88e-06 of Park)"
+  },
+  "C4b": {
+   "ok": true,
+   "detail": "canonical: 2 G alpha / 1 deg = 7.307e-19; max |a_rel| at Mars on a 1-deg grid 7.315e-19, on a 0.01-deg grid 2.432e-17, over the planets' real geometry 3.132e-20 m/s^2 (2.24e-05 of Mars's line, against MVS1's 5.23e-04); alt: 2 G alpha / 1 deg = 8.403e-19; max |a_rel| at Mars on a 1-deg grid 8.412e-19, on a 0.01-deg grid 2.797e-17, over the planets' real geometry 3.602e-20 m/s^2 (2.57e-05 of Mars's line, against MVS1's 6.01e-04) (DIAGNOSED = PASS)"
+  },
+  "C5": {
+   "ok": false,
+   "detail": "canonical: supply 1.829e+27 kg, cap P9 2.462e+23 (quadrature 2.462e+23), cap mu0 8.549e+14, ratio 2.880e+08; Mars monopole 2.258e+05, l>=2 (lopsided at R_c) 1.32e+03, alpha2-eq 1.19e+04 x line; Jupiter core 2.054e+19 kg (1.1e-08 of M_J), 3.23 x Mars's line at 3.68 AU; alt: supply 2.103e+27 kg, cap P9 2.462e+23 (quadrature 2.462e+23), cap mu0 8.549e+14, ratio 2.880e+08; Mars monopole 2.258e+05, l>=2 (lopsided at R_c) 1.32e+03, alpha2-eq 1.19e+04 x line; Jupiter core 2.054e+19 kg (1.1e-08 of M_J), 3.23 x Mars's line at 3.68 AU"
+  }
+ },
+ "numbers": {
+  "C1_dphi": "K*(G*K*k**4*rho - G*k**2*mu**2*omega**2 + K**2*M*k**2*rho - K*M*mu**2*omega**2 - K*k**2*omega**2)/(k**2*(-G*K*k**4*rho + G*K*k**2*mu**2*rho + G*k**2*mu**2*omega**2 - K**2*M*k**2*rho + K**2*M*mu**2*rho + K**2*k**2*rho + K*M*mu**2*omega**2 + K*k**2*omega**2))",
+  "chi_k_dependence": {
+   "1 AU|mu0": 8.171241461241152e-14,
+   "1 AU|P9": 0.0,
+   "100 AU|mu0": 8.161261666472797e-10,
+   "100 AU|P9": 0.0,
+   "1 pc|mu0": 0.0034602076124566894,
+   "1 pc|P9": 1.2014611527888519e-11
+  },
+  "C2": {
+   "0.6": [
+    1.1111111111111112,
+    1.1111111111111112
+   ],
+   "3.0": [
+    0.22222750704741767,
+    0.2222222222222222
+   ],
+   "1.5": [
+    0.8889996019552222,
+    0.8888888888888888
+   ]
+  },
+  "C3": {
+   "canonical|mu0|L24": {
+    "v": 834.1459552668028,
+    "Mach": 275.49135561833197
+   },
+   "canonical|mu0|L25": {
+    "v": 868.9020367362529,
+    "Mach": 264.4717013935987
+   },
+   "canonical|P9|L24": {
+    "v": 0.04915252170370633,
+    "Mach": 4675243.345300675
+   },
+   "canonical|P9|L25": {
+    "v": 0.04915252171039653,
+    "Mach": 4675243.344664322
+   },
+   "alt|mu0|L24": {
+    "v": 894.4783764699365,
+    "Mach": 256.90950842982573
+   },
+   "alt|mu0|L25": {
+    "v": 931.7483088228504,
+    "Mach": 246.63312809263275
+   },
+   "alt|P9|L24": {
+    "v": 0.05270764371071247,
+    "Mach": 4359898.941058044
+   },
+   "alt|P9|L25": {
+    "v": 0.05270764371788657,
+    "Mach": 4359898.940464614
+   }
+  },
+  "C4": {
+   "canonical": {
+    "G_alpha": 6.376789833076606e-21,
+    "Qeff_closed": 8.495903839640803e-33,
+    "Qeff_over_static": 45.67690236366023,
+    "Qeff_over_park": 1.633827661469385e-06,
+    "axis_model_1deg": 7.307262885544445e-19,
+    "max_rel_1deg_grid": 7.315074638806154e-19,
+    "max_rel_fine_grid": 2.432368958288793e-17,
+    "max_rel_planet_geometry": 3.1322437502069903e-20,
+    "mars_ratio_1deg": 0.0005225053313432967,
+    "mars_ratio_geometry": 2.2373169644335645e-05,
+    "alpha2_eq_closed": 3.4944679088348913e-12
+   },
+   "alt": {
+    "G_alpha": 7.332595020584734e-21,
+    "Qeff_closed": 9.769339090772646e-33,
+    "Qeff_over_static": 61.8312600681813,
+    "Qeff_over_park": 1.8787190559178164e-06,
+    "axis_model_1deg": 8.402534951162965e-19,
+    "max_rel_1deg_grid": 8.411517593616027e-19,
+    "max_rel_fine_grid": 2.7969522249674277e-17,
+    "max_rel_planet_geometry": 3.6017299499024447e-20,
+    "mars_ratio_1deg": 0.0006008226852582876,
+    "mars_ratio_geometry": 2.5726642499303175e-05,
+    "alpha2_eq_closed": 4.018247215080838e-12
+   }
+  },
+  "beta_apex_deg": 59.57421784906914,
+  "C5": {
+   "canonical": {
+    "R_A_AU": 0.03359821222333365,
+    "supply": 1.8286398564283714e+27,
+    "cap_P9": 2.462038072607092e+23,
+    "cap_mu0": 854874327798037.8,
+    "cap_quad_P9": 2.4620380726070925e+23,
+    "cap_ratio": 288000001.0,
+    "m": 2.462038072607092e+23,
+    "mono_mars": 225814.43188360933,
+    "l2_mars": 1317.0290197427016,
+    "alpha2eq_over_line": 11894.126511994635,
+    "jupiter_core": 2.0544072117399765e+19,
+    "jupiter_mono_mars": 3.2333581968892884,
+    "jupiter_core_over_MJ": 1.0823352427745891e-08
+   },
+   "alt": {
+    "R_A_AU": 0.03359821222333365,
+    "supply": 2.1027312890473898e+27,
+    "cap_P9": 2.4620380726070925e+23,
+    "cap_mu0": 854874327798037.6,
+    "cap_quad_P9": 2.4620380726070925e+23,
+    "cap_ratio": 288000001.0000001,
+    "m": 2.4620380726070925e+23,
+    "mono_mars": 225814.4318836094,
+    "l2_mars": 1317.029019742702,
+    "alpha2eq_over_line": 11894.126511994637,
+    "jupiter_core": 2.0544072117399765e+19,
+    "jupiter_mono_mars": 3.2333581968892884,
+    "jupiter_core_over_MJ": 1.0823352427745891e-08
+   }
+  },
+  "C6": {
+   "canonical|Sun|4.57Gyr": {
+    "m": 2.462038072607092e+23,
+    "r_out_AU": 0.17778502807862273,
+    "r_out_Rsun": 38.229497833695085,
+    "self_grav": 1.23819445304244e-07,
+    "P_ram_over_P_core": 1.0248010858245524e-11,
+    "skin_over_r": 3.2012514518927633e-06,
+    "skin_mass_frac": 3.074403257473658e-11,
+    "l2_mars_hydrostatic": 2.8343548159390104e-07,
+    "l2_mars_lopsided_Rc": 1317.0290197427016,
+    "t_sound_hr": 104.5857649577548,
+    "dM_over_M_per_yr": 2.7093970526092777e-17,
+    "drag_ram_over_mars_line": 0.0001275357966615321,
+    "drag_accretion_over_mars_line": 0.00014092585410478708
+   },
+   "canonical|Sun|230Myr": {
+    "m": 2.462038072607092e+23,
+    "r_out_AU": 0.17778502807862273,
+    "r_out_Rsun": 38.229497833695085,
+    "self_grav": 1.23819445304244e-07,
+    "P_ram_over_P_core": 1.0248010858245524e-11,
+    "skin_over_r": 3.2012514518927633e-06,
+    "skin_mass_frac": 3.074403257473658e-11,
+    "l2_mars_hydrostatic": 2.8343548159390104e-07,
+    "l2_mars_lopsided_Rc": 1317.0290197427016,
+    "t_sound_hr": 104.5857649577548,
+    "dM_over_M_per_yr": 5.383454143662783e-16,
+    "drag_ram_over_mars_line": 0.0001275357966615321,
+    "drag_accretion_over_mars_line": 0.002800135448951639
+   },
+   "canonical|box_min|4.57Gyr": {
+    "m": 2.462038072607092e+23,
+    "r_out_AU": 0.17778502807862273,
+    "r_out_Rsun": 38.229497833695085,
+    "self_grav": 1.23819445304244e-07,
+    "P_ram_over_P_core": 1.2609409333411718e-12,
+    "skin_over_r": 1.1229162628358233e-06,
+    "skin_mass_frac": 3.782822800023516e-12,
+    "l2_mars_hydrostatic": 3.4874611829227194e-08,
+    "l2_mars_lopsided_Rc": 1317.0290197427016,
+    "t_sound_hr": 104.5857649577548,
+    "dM_over_M_per_yr": 2.7093970526092777e-17,
+    "drag_ram_over_mars_line": 1.5692323974014016e-05,
+    "drag_accretion_over_mars_line": 0.00014092585410478708
+   },
+   "canonical|box_min|230Myr": {
+    "m": 2.462038072607092e+23,
+    "r_out_AU": 0.17778502807862273,
+    "r_out_Rsun": 38.229497833695085,
+    "self_grav": 1.23819445304244e-07,
+    "P_ram_over_P_core": 1.2609409333411718e-12,
+    "skin_over_r": 1.1229162628358233e-06,
+    "skin_mass_frac": 3.782822800023516e-12,
+    "l2_mars_hydrostatic": 3.4874611829227194e-08,
+    "l2_mars_lopsided_Rc": 1317.0290197427016,
+    "t_sound_hr": 104.5857649577548,
+    "dM_over_M_per_yr": 5.383454143662783e-16,
+    "drag_ram_over_mars_line": 1.5692323974014016e-05,
+    "drag_accretion_over_mars_line": 0.002800135448951639
+   },
+   "alt|Sun|4.57Gyr": {
+    "m": 2.4620380726070925e+23,
+    "r_out_AU": 0.17778502807862273,
+    "r_out_Rsun": 38.229497833695085,
+    "self_grav": 1.2381944530424402e-07,
+    "P_ram_over_P_core": 1.1784066177042953e-11,
+    "skin_over_r": 3.4327927663992407e-06,
+    "skin_mass_frac": 3.535219853112886e-11,
+    "l2_mars_hydrostatic": 3.259190996404141e-07,
+    "l2_mars_lopsided_Rc": 1317.029019742702,
+    "t_sound_hr": 104.5857649577548,
+    "dM_over_M_per_yr": 2.7093970526092783e-17,
+    "drag_ram_over_mars_line": 0.00014665190041169464,
+    "drag_accretion_over_mars_line": 0.00014092585410478708
+   },
+   "alt|Sun|230Myr": {
+    "m": 2.4620380726070925e+23,
+    "r_out_AU": 0.17778502807862273,
+    "r_out_Rsun": 38.229497833695085,
+    "self_grav": 1.2381944530424402e-07,
+    "P_ram_over_P_core": 1.1784066177042953e-11,
+    "skin_over_r": 3.4327927663992407e-06,
+    "skin_mass_frac": 3.535219853112886e-11,
+    "l2_mars_hydrostatic": 3.259190996404141e-07,
+    "l2_mars_lopsided_Rc": 1317.029019742702,
+    "t_sound_hr": 104.5857649577548,
+    "dM_over_M_per_yr": 5.383454143662783e-16,
+    "drag_ram_over_mars_line": 0.00014665190041169464,
+    "drag_accretion_over_mars_line": 0.002800135448951639
+   },
+   "alt|box_min|4.57Gyr": {
+    "m": 2.4620380726070925e+23,
+    "r_out_AU": 0.17778502807862273,
+    "r_out_Rsun": 38.229497833695085,
+    "self_grav": 1.2381944530424402e-07,
+    "P_ram_over_P_core": 1.4214243248573207e-12,
+    "skin_over_r": 1.1922350124272146e-06,
+    "skin_mass_frac": 4.264272974571962e-12,
+    "l2_mars_hydrostatic": 3.9313198789310636e-08,
+    "l2_mars_lopsided_Rc": 1317.029019742702,
+    "t_sound_hr": 104.5857649577548,
+    "dM_over_M_per_yr": 2.7093970526092783e-17,
+    "drag_ram_over_mars_line": 1.768952884343398e-05,
+    "drag_accretion_over_mars_line": 0.00014092585410478708
+   },
+   "alt|box_min|230Myr": {
+    "m": 2.4620380726070925e+23,
+    "r_out_AU": 0.17778502807862273,
+    "r_out_Rsun": 38.229497833695085,
+    "self_grav": 1.2381944530424402e-07,
+    "P_ram_over_P_core": 1.4214243248573207e-12,
+    "skin_over_r": 1.1922350124272146e-06,
+    "skin_mass_frac": 4.264272974571962e-12,
+    "l2_mars_hydrostatic": 3.9313198789310636e-08,
+    "l2_mars_lopsided_Rc": 1317.029019742702,
+    "t_sound_hr": 104.5857649577548,
+    "dM_over_M_per_yr": 5.383454143662783e-16,
+    "drag_ram_over_mars_line": 1.768952884343398e-05,
+    "drag_accretion_over_mars_line": 0.002800135448951639
+   },
+   "canonical|wake_geometry_mars": 2.2373169644335645e-05,
+   "canonical|ambient_inside_mars_over_line": 0.00013925559646072873,
+   "alt|wake_geometry_mars": 2.5726642499303175e-05,
+   "alt|ambient_inside_mars_over_line": 0.00016012835924119595
+  }
+ },
+ "all_pass": false
+}
