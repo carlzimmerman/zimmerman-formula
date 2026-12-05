@@ -367,13 +367,15 @@ def sky_job(arg):
     return str(arg), time.time() - t0, L.rss_gb()
 
 
-def stage_sky(nproc, cells):
+def stage_sky(nproc, cells, cap=1.5, fams_only=None):
     fams = ["NR", "C", "HI", "LO"] + [p + tm for tm in cells for p in ("P_", "TC_", "K8m_", "K8f_")]
+    if fams_only:
+        fams = [f for f in fams if f in fams_only]
     jobs = [(t, f, ch) for t in L.TAGS for f in fams for ch in range((L.NSKY[f] + L.CHUNK - 1) // L.CHUNK)]
     os.makedirs(L.SKIES4, exist_ok=True)
     cpu, wall, peak = pool_run(sky_job, jobs[:1], 1)
-    if peak > 1.5:
-        raise SystemExit(f"peak resident {peak:.2f} GB > 1.5 GB (C3)")
+    if peak > cap:
+        raise SystemExit(f"peak resident {peak:.2f} GB > {cap} GB (C3 / C5)")
     c2, w2, p2 = pool_run(sky_job, jobs[1:], nproc)
     out(f"Fresh skies {fams}: cpu {cpu + c2:.0f} s, wall {wall + w2:.0f} s, peak resident {max(peak, p2):.2f} GB")
 
@@ -386,7 +388,8 @@ def save_frozen(upd):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--stage", required=True); ap.add_argument("--nproc", type=int, default=2)
-    ap.add_argument("--K", default="1024,4096"); ap.add_argument("--tm", default="TP6c"); ap.add_argument("--Kmax", type=int, default=4096)
+    ap.add_argument("--K", default="1024,4096"); ap.add_argument("--cap", type=float, default=1.5)
+    ap.add_argument("--fams", default=""); ap.add_argument("--tm", default="TP6c"); ap.add_argument("--Kmax", type=int, default=4096)
     a = ap.parse_args()
     signal.signal(signal.SIGTERM, _term)
     os.makedirs(FITS, exist_ok=True)
@@ -408,7 +411,8 @@ def main():
         r = stage_C(a.nproc, cells, fz["tau"], fz.get("Kstar"))
         save_frozen({"cfac": r["c"], "cells": r["cells"]})
     elif a.stage == "sky":
-        stage_sky(a.nproc, fz.get("cells", []))
+        stage_sky(a.nproc, fz.get("cells", []) if not a.tm or a.stage != "sky" else a.tm.split(","), a.cap,
+                  a.fams.split(",") if a.fams else None)
     else:
         raise SystemExit("unknown stage")
     tag = a.stage + (f"_{a.tm}" if a.stage.startswith("B") and a.stage != "Bfit" else "")
