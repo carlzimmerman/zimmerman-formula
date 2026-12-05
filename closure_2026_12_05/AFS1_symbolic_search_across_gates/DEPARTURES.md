@@ -12,3 +12,10 @@ against the 1.4e-15 line. With the filters on, every engine would drop the plant
 test would fail by construction, not by the engine's power. So the G3 S2 and G6 filters are switched off in the planted
 runs (enumeration P1N0 / P1N1, PySR P1 / P2) and in their recovery read; they stay on in every real and scrambled run
 and read. The filters themselves are tested by the gate-card twin (section 5).
+
+## D2 (2026-12-05, before any search run): the mutate check on the REAL fronts runs as the first step of the real read
+
+Seen: no target value. Section 5 lists the mutate check (null margin 1e-6) on the real and scrambled fronts among the
+controls read before the real read. To keep every real-front loss out of the controls stage, the controls read applies
+it to the scrambled and planted fronts only; the real read applies it to the real fronts as its first step and refuses
+to continue if any entry passes.
