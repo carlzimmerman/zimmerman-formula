@@ -163,6 +163,8 @@ def grade_core_snap(fpath, twin=""):
     conv = Gn * un["Mu"] / un["RA"] ** 2
     out = dict(t=float(s["t"]), m_sum_code=float(m.sum()), m_sum_kg=float(m.sum() * un["Mu"]),
                a_sun_SI=a_sun * conv, I=[float(x) for x in I])
+    clip = (np.abs(s["u"]) >= 3.0 - 1e-9) | (np.abs(s["v"]) >= 3.0 - 1e-9)
+    out["clipped_charge_frac"] = float(m[clip].sum() / m.sum())             # D2 diagnostic
     drop = 1 if twin == "T2" else 0                              # T2: removes l = 1 instead of l = 0
     geo = (TH >= GEO[0]) & (TH <= GEO[1])
     for pl, (dAU, line) in PLAN.items():
@@ -217,6 +219,7 @@ def run_stats(tag, twin=""):
     st["m_sum_kg"] = [r["m_sum_kg"] for r in rows]; st["edge_RA"] = rows[-1]["edge_min_max_RA"]
     st["frac_moment_l1_4"] = rows[-1]["frac_moment_l1_4"]; st["a_sun_SI"] = [r["a_sun_SI"] for r in rows]
     st["frac_l_Mars_last"] = rows[-1]["Mars"]["frac_l"]
+    st["clipped_charge_frac_max"] = max(r["clipped_charge_frac"] for r in rows)
     return st
 
 
@@ -431,7 +434,8 @@ def grade():
             P(f"  {key:30s} {r:7s} abs {x['Mars_absorbed'][0]:.3e} ({x['Mars_absorbed'][1]:.1e}) / {x['Saturn_absorbed'][0]:.3e}; "
               f"cnt {x['Mars_counted'][0]:.3e}; a2 {x['alpha2'][0]:.3e} ({x['alpha2'][1]:.1e}); l>=2 {x['Mars_l_ge2'][0]:.3e}; "
               f"drag {x['Mars_drag'][0]:.3e}; geo {x['Mars_absorbed_geo'][0]:.3e}; Qeff/Park {x['Saturn_Qeff_over_park'][0]:.3e}; "
-              f"edge {x['edge_RA'][0]:.4f}-{x['edge_RA'][1]:.4f}; m {x['m_sum_kg'][-1]:.4e}")
+              f"edge {x['edge_RA'][0]:.4f}-{x['edge_RA'][1]:.4f}; m {x['m_sum_kg'][-1]:.4e} (t6 {x['m_sum_kg'][0]:.4e}); "
+              f"clipped {x['clipped_charge_frac_max']:.1e}")
 
 
 if A.mode == "ka1":

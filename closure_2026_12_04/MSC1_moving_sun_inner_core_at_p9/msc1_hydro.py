@@ -34,7 +34,11 @@ ap.add_argument("--foot", choices=("canonical", "alt"), default="canonical")
 ap.add_argument("--reading", choices=("S", "N", "static"), default="S")
 ap.add_argument("--twin", default="")
 ap.add_argument("--wind_mult", type=float, default=1.0)
+ap.add_argument("--seed", type=float, default=0.0, help="diagnostic: l=1 seed amplitude on the core")
+ap.add_argument("--vacr", type=float, default=1e-6)
+ap.add_argument("--vacfix", type=int, default=0, help="D3: 1 = near-vacuum wave-speed fix (core mode only)")
 a = ap.parse_args()
+VACFIX = bool(a.vacfix) and a.core > 0; VACR = a.vacr
 CORE = a.core > 0
 if a.tend is None:
     a.tend = 10.0 if CORE else 3000.0
@@ -59,7 +63,8 @@ if CORE:
     a.rin, a.rout = UN["rin"], UN["rout"]
     a.bc = "reflect"
     tag = f"core{a.core:.4g}_{a.foot}_{a.reading}_{a.res}" + (f"_{a.twin}" if a.twin else "") \
-          + (f"_wind{a.wind_mult:g}" if a.wind_mult != 1.0 else "") + (f"_t{a.tend:g}" if a.tend != 10.0 else "") + a.suffix
+          + (f"_wind{a.wind_mult:g}" if a.wind_mult != 1.0 else "") + (f"_t{a.tend:g}" if a.tend != 10.0 else "") \
+          + (f"_vf{a.vacr:g}" if VACFIX else "") + (f"_seed{a.seed:g}" if a.seed else "") + a.suffix
 else:
     tag = f"M{a.M:g}_{a.bc}_{a.start}_{a.res}" + ("_MUTATE" if a.mutate else "") + ("_NOGRAV" if a.nograv else "") \
           + ("_NOWIND" if a.nowind else "") + (f"_t{a.tend:g}" if a.tend != 3000.0 else "") + a.suffix
@@ -137,6 +142,7 @@ if CORE:
         QB.append(np.maximum(QWc * n_, FLOOR)); UB.append(ur_); VB.append(vt_ * avg); INC.append(inc_)
     n_f, ur_f, vt_f, inc_f = ballistic(re[-1], 0.5 * (te[:-1] + te[1:]))
     PEXT = np.where(inc_f, QWc * n_f * ur_f ** 2, 0.0)                               # Newtonian impact pressure
+    VAC_Q = np.inf; VMAX = 3.0                   # D2: every cell; 3 exceeds every physical speed in the domain (2.87 at R_sun)
 
 
 def bc(W):
@@ -176,7 +182,11 @@ def minmod(a_, b_):
 
 def hll(qL, uL, vL, qR, uR, vR):
     cL = np.sqrt(qL / M2); cR = np.sqrt(qR / M2)
-    SL = np.minimum(uL - cL, uR - cR); SR = np.maximum(uL + cL, uR + cR)
+    if VACFIX:                                          # D3: a near-vacuum side's velocity does not set the wave speeds
+        uRs = np.where(qR < VACR * qL, uL, uR); uLs = np.where(qL < VACR * qR, uR, uL)
+        SL = np.minimum(uLs - cL, uRs - cR); SR = np.maximum(uLs + cL, uRs + cR)
+    else:
+        SL = np.minimum(uL - cL, uR - cR); SR = np.maximum(uL + cL, uR + cR)
     pL = qL ** 2 / (2 * M2); pR = qR ** 2 / (2 * M2)
     FL = (qL * uL, qL * uL * uL + pL, qL * uL * vL); FR = (qR * uR, qR * uR * uR + pR, qR * uR * vR)
     UL = (qL, qL * uL, qL * vL); UR = (qR, qR * uR, qR * vR)
@@ -273,6 +283,7 @@ elif CORE:
     else:
         n_, ur_, vt_, _ = ballistic(RC, TC)
         qo = np.maximum(QWc * n_, FLOOR); uo = ur_; vo_ = vt_ * (SC / np.sin(TC[0]))[None, :]
+    qh = qh * (1 + a.seed * np.cos(TC))                 # diagnostic seed (0 in every graded run)
     q0 = np.where(inside, qh, qo); u0 = np.where(inside, 0.0, uo); v0 = np.where(inside, 0.0, vo_)
     U = [q0.copy(), q0 * u0, q0 * v0]; tnow = 0.0; nstep = 0; nsnap = 0
 else:
@@ -321,6 +332,11 @@ while nsnap < len(SNAPS):
     k2 = RHS(W)
     U = [0.5 * (U[k] + U1[k] + dt * k2[k]) for k in range(3)]
     U[0] = np.maximum(U[0], FLOOR)
+    if CORE and a.reading == "N":                        # D2: velocity limiter in near-vacuum cells (reading N only)
+        qn_ = U[0]; vac = qn_ < VAC_Q
+        if np.any(vac):
+            U[1] = np.where(vac, np.clip(U[1] / qn_, -VMAX, VMAX) * qn_, U[1])
+            U[2] = np.where(vac, np.clip(U[2] / qn_, -VMAX, VMAX) * qn_, U[2])
     tnow += dt; nstep += 1
     if not np.all(np.isfinite(U[0])):
         json.dump(dict(tag=tag, error="non-finite", t=tnow, n=nstep), open(os.path.join(D, "error.json"), "w")); sys.exit(2)
