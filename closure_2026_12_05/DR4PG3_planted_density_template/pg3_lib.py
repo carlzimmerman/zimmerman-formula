@@ -251,6 +251,28 @@ def tab(tm, name):
     return os.path.join(TAB, f"{tm}_{name}.npy")
 
 
+def masses(tm, row):
+    """D1: per pair and node, M_k = integral below ln 6 of s (N_k - N-bar) dx; cached under work/tables."""
+    fns = [tab(tm, "MN")]
+    if all(os.path.exists(f) for f in fns):
+        return tuple(np.load(f) for f in fns)
+    below = XGRID < LN6
+    n = row.n
+    K = len(NODES[tm])
+    MN = np.zeros((n, K))
+    for i0 in range(0, n, 2000):
+        i1 = min(n, i0 + 2000)
+        t = np.asarray(row.NA[i0:i1, :, :, 0], np.float64)          # (m, NG, K)
+        nb = t.mean(2, keepdims=True)
+        s = nb / (nb + TAU)
+        MN[i0:i1] = ((s * (t - nb)) * below[None, :, None]).sum(1) * DX
+    out = [MN]
+    for f, M in zip(fns, out):
+        tmp = f[:-4] + ".tmp.npy"
+        np.save(tmp, M); os.replace(tmp, f)
+    return tuple(out)
+
+
 class Row3:
     """DR4PG2's U+V row (cells, slices, jitters, weights, node-0 tables) plus one template's node tables (memory-mapped)."""
 
@@ -274,6 +296,8 @@ class Row3:
         self.E, self.W = b.E, b.W
         self.cell, self.slice, self.cells, self.slices = b.cell, b.slice, b.cells, b.slices
         self.gof_group = b.gof_group
+        (self.MN,) = masses(tm, self)
+        self.DEL = np.load(tab(tm, "DEL"))     # (n, K, 3) D2: node shifts delta_0, delta_S, delta_B
 
     def x_of(self, vt_by_tag, cfg):
         return self.base.x_of(vt_by_tag, cfg)
@@ -290,34 +314,65 @@ def _idx(y):
     return i0, w, off
 
 
-def _comp_N(row, rows, i0, wx, off, w, w1, w2, k0, k1):
-    """no-companion component at A: value, y, yy, A, AA, Ay (each (m, J))."""
-    r = rows[:, None]
-    a = row.NA[r, i0, k0:k1, :].astype(np.float64)          # (m, J, k, 3)
-    b = row.NA[r, i0 + 1, k0:k1, :].astype(np.float64)
-    t = a + (b - a) * wx[..., None, None]
-    t[off] = 0.0
-    W0, W1, W2 = w[k0:k1], w1[k0:k1], w2[k0:k1]
-    v = t[..., 0] @ W0
-    vy = t[..., 1] @ W0
-    vyy = t[..., 2] @ W0
-    vA = t[..., 0] @ W1
-    vAA = t[..., 0] @ W2
-    vAy = t[..., 1] @ W1
-    neg = v < 0
-    if neg.any():
-        for q in (vy, vyy, vA, vAA, vAy):
-            q[neg] = 0.0
-        v[neg] = 0.0
+TAU = 0.01   # DEPARTURES.md D1: taper scale (density per unit x)
+
+
+def _taper(c0, c1, c2):
+    """s = c0 / (c0 + tau) and its first two y-derivatives from a density's channels."""
+    c0 = np.maximum(c0, 0.0)
+    q = c0 + TAU
+    s = c0 / q
+    ds = TAU * c1 / q ** 2
+    dds = TAU * (c2 * q - 2 * c1 ** 2) / q ** 3
+    return s, ds, dds
+
+
+def _normed(V, Vy, Vyy, VA, VAA, VAy, M, w, w1, w2):
+    """divide a tapered density by its exact mass m(A) = 1 + sum_k w_k M_k (D1) and carry the derivatives."""
+    m = (1.0 + M @ w)[:, None]; mA = (M @ w1)[:, None]; mAA = (M @ w2)[:, None]
+    v = V / m; vy = Vy / m; vyy = Vyy / m
+    vA = VA / m - V * mA / m ** 2
+    vAA = VAA / m - 2 * VA * mA / m ** 2 - V * mAA / m ** 2 + 2 * V * mA ** 2 / m ** 3
+    vAy = VAy / m - Vy * mA / m ** 2
     return v, vy, vyy, vA, vAA, vAy
 
 
-def _comp_SB(T0, DL, r2, i0, wx, off, w, w1, w2, k0, k1):
-    """companion component at A: DR4PG2's table T0 (3 channels) plus the interpolated node difference DL (central
-    differences in x for the derivatives)."""
+def _clip(c):
+    v = c[0]
+    neg = v < 0
+    if neg.any():
+        for q in c[1:]:
+            q[neg] = 0.0
+        v[neg] = 0.0
+    return c
+
+
+def _comp_N(row, rows, i0, wx, off, w, w1, w2, k0=None, k1=None):
+    """no-companion component at A (D1: tapered toward the node mean, normalised): value, y, yy, A, AA, Ay (each (m, J))."""
+    r = rows[:, None]
+    a = row.NA[r, i0].astype(np.float64)                    # (m, J, K, 3)
+    b = row.NA[r, i0 + 1].astype(np.float64)
+    t = a + (b - a) * wx[..., None, None]
+    t[off] = 0.0
+    nb = t.mean(2)                                          # node mean, (m, J, 3)
+    I0, I1, I2 = t[..., 0] @ w, t[..., 1] @ w, t[..., 2] @ w
+    IA, IAA, IAy = t[..., 0] @ w1, t[..., 0] @ w2, t[..., 1] @ w1
+    s, ds, dds = _taper(nb[..., 0], nb[..., 1], nb[..., 2])
+    D0, D1, D2 = I0 - nb[..., 0], I1 - nb[..., 1], I2 - nb[..., 2]
+    V = nb[..., 0] + s * D0
+    Vy = nb[..., 1] + ds * D0 + s * D1
+    Vyy = nb[..., 2] + dds * D0 + 2 * ds * D1 + s * D2
+    c = _normed(V, Vy, Vyy, s * IA, s * IAA, ds * IA + s * IAy, row.MN[rows], w, w1, w2)
+    return _clip(c)
+
+
+def _comp_SB(T0, DL, M, r2, i0, wx, off, w, w1, w2, k0, k1):
+    """companion component at A: DR4PG2's table T0 (3 channels) plus the tapered, interpolated node difference DL (central
+    differences in x for its derivatives), normalised (D1)."""
     r = r2[:, None]
     a = T0[r, i0].astype(np.float64); b = T0[r, i0 + 1].astype(np.float64)
     base = a + (b - a) * wx[..., None]
+    base[off] = 0.0
     im1 = np.maximum(i0 - 1, 0); ip2 = np.minimum(i0 + 2, NG - 1)
     g = [DL[r, ii, k0:k1].astype(np.float64) for ii in (im1, i0, i0 + 1, ip2)]     # (m, J, k) each
     wv = wx[..., None]
@@ -326,21 +381,44 @@ def _comp_SB(T0, DL, r2, i0, wx, off, w, w1, w2, k0, k1):
     dp = g[2] + (g[3] - g[2]) * wv
     d1 = (dp - dm) / (2 * DX)
     d2 = (dp - 2 * d0 + dm) / DX ** 2
-    W0, W1, W2 = w[k0:k1], w1[k0:k1], w2[k0:k1]
-    v = base[..., 0] + d0 @ W0
-    vy = base[..., 1] + d1 @ W0
-    vyy = base[..., 2] + d2 @ W0
-    vA = d0 @ W1
-    vAA = d0 @ W2
-    vAy = d1 @ W1
-    for q in (v, vy, vyy, vA, vAA, vAy):
+    for q in (dm, d0, dp, d1, d2):
         q[off] = 0.0
-    neg = v < 0
-    if neg.any():
-        for q in (vy, vyy, vA, vAA, vAy):
-            q[neg] = 0.0
-        v[neg] = 0.0
-    return v, vy, vyy, vA, vAA, vAy
+    W0, W1, W2 = w[k0:k1], w1[k0:k1], w2[k0:k1]
+    D0, D1, D2 = d0 @ W0, d1 @ W0, d2 @ W0
+    DA, DAA, DAy = d0 @ W1, d0 @ W2, d1 @ W1
+    s, ds, dds = _taper(base[..., 0], base[..., 1], base[..., 2])
+    V = base[..., 0] + s * D0
+    Vy = base[..., 1] + ds * D0 + s * D1
+    Vyy = base[..., 2] + dds * D0 + 2 * ds * D1 + s * D2
+    c = _normed(V, Vy, Vyy, s * DA, s * DAA, ds * DA + s * DAy, M[r2], w, w1, w2)
+    return _clip(c)
+
+
+def _comp_shift(T0, r2, y, d, dA, dAA):
+    """D2: companion state at A = DR4PG2's table at y - delta_i(A), normalised below ln 6 (value, y, yy, A, AA, Ay)."""
+    dd = d[:, None]
+    u = y - dd
+    i0, wx, off = _idx(u)
+    r = r2[:, None]
+    a = T0[r, i0].astype(np.float64); b = T0[r, i0 + 1].astype(np.float64)
+    t = a + (b - a) * wx[..., None]
+    t[off] = 0.0
+    v0, v1, v2 = t[..., 0], t[..., 1], t[..., 2]
+    # mass below ln 6 of the shifted density: m = 1 - int_{ln6 - delta}^{ln6} T0, m_delta = -T0(ln6 - delta), m_dd = T0'(ln6 - delta)
+    e = np.stack([np.full(len(d), LN6) - d, np.full(len(d), LN6) - d / 2], 1)
+    j0, wj, offj = _idx(e)
+    aa = T0[r, j0].astype(np.float64); bb = T0[r, j0 + 1].astype(np.float64)
+    te = aa + (bb - aa) * wj[..., None]
+    te[offj] = 0.0
+    m = (1.0 - d * te[:, 1, 0])[:, None]
+    md = -te[:, 0, 0][:, None]; mdd = te[:, 0, 1][:, None]
+    dAc, dAAc = dA[:, None], dAA[:, None]
+    mA = md * dAc; mAA = mdd * dAc ** 2 + md * dAAc
+    V, Vy, Vyy = v0, v1, v2
+    VA = -v1 * dAc; VAA = v2 * dAc ** 2 - v1 * dAAc; VAy = -v2 * dAc
+    c = (V / m, Vy / m, Vyy / m, VA / m - V * mA / m ** 2,
+         VAA / m - 2 * VA * mA / m ** 2 - V * mAA / m ** 2 + 2 * V * mA ** 2 / m ** 3, VAy / m - Vy * mA / m ** 2)
+    return _clip(list(c))
 
 
 def _parts(row, rows, bins, x, mu, A, f, comp):
@@ -350,7 +428,7 @@ def _parts(row, rows, bins, x, mu, A, f, comp):
     w, w1, w2 = cr_weights(row.nodes, A)
     k0, k1 = support(w, w1, w2)
     fl = Q.floor_d(y)
-    cN = _comp_N(row, rows, i0, wx, off, w, w1, w2, k0, k1)
+    cN = _comp_N(row, rows, i0, wx, off, w, w1, w2)
     e1 = 1 - EPS
     if not comp:
         p = np.maximum(e1 * cN[0] + EPS * fl, 1e-300)
@@ -362,8 +440,9 @@ def _parts(row, rows, bins, x, mu, A, f, comp):
         return dict(lp=np.log(p).mean(1), lA=rA.mean(1), lm=(-ry).mean(1), lAA=(pAA / p - rA ** 2).mean(1),
                     lmm=(pyy / p - ry ** 2).mean(1), lAm=(-pAy / p + rA * ry).mean(1), lf=z, lff=z, lmf=z, lAf=z, pi=None)
     r2 = rows * NB + bins
-    cS = _comp_SB(row.ST2, row.DS, r2, i0, wx, off, w, w1, w2, k0, k1)
-    cB = _comp_SB(row.BT2, row.DB, r2, i0, wx, off, w, w1, w2, k0, k1)
+    Dl = row.DEL[rows]                                       # (m, K, 3)
+    cS = _comp_shift(row.ST2, r2, y, Dl[:, :, 1] @ w, Dl[:, :, 1] @ w1, Dl[:, :, 1] @ w2)
+    cB = _comp_shift(row.BT2, r2, y, Dl[:, :, 2] @ w, Dl[:, :, 2] @ w1, Dl[:, :, 2] @ w2)
     pi, d1, d2 = Q.pis(row.W[rows, bins], f)
     comps = (cN, cS, cB)
     m = [pi[k][:, None] for k in range(3)]
@@ -481,16 +560,19 @@ def fit(row, x, bins, rung="LC", maxit=40, A0=0.0):
 
 
 # ------------------------------------------------------------------ goodness of fit (DR4PG2's statistic, CDFs at A)
-def _cdf(fetch, y):
-    """DR4PG1's histogram-CDF formula on a combined cumulative table given by fetch(idx) -> values (m,)."""
+def _cdf(fetch, y, top_at=None):
+    """DR4PG1's histogram-CDF formula on a cumulative table given by fetch(idx) -> values (m,); normalised at top_at
+    (default ln 6; D2's shifted companion states pass ln 6 - delta)."""
     u = (y - (X0 - DX / 2)) / DX
     i0 = np.clip(np.floor(u).astype(np.int64), 0, NG - 1)
     w = np.clip(u - i0, 0.0, 1.0)
     c = fetch(i0) * (1 - w) + fetch(i0 + 1) * w
     c = np.where(u < 0, 0.0, np.where(u > NG, fetch(np.full_like(i0, NG)), c))
-    k6 = int(np.clip(np.floor((LN6 - (X0 - DX / 2)) / DX), 0, NG - 1))
-    w6 = (LN6 - (X0 - DX / 2)) / DX - k6
-    top = fetch(np.full_like(i0, k6)) * (1 - w6) + fetch(np.full_like(i0, k6 + 1)) * w6
+    tt = np.full(len(y), LN6) if top_at is None else np.asarray(top_at, float)
+    u6 = (tt - (X0 - DX / 2)) / DX
+    k6 = np.clip(np.floor(u6).astype(np.int64), 0, NG - 1)
+    w6 = np.clip(u6 - k6, 0.0, 1.0)
+    top = fetch(k6) * (1 - w6) + fetch(k6 + 1) * w6
     return np.clip(c / np.maximum(top, 1e-12), 0.0, 1.0)
 
 
@@ -504,8 +586,9 @@ def gof(row, x, res):
     if res["rung"] == "LC":
         r2 = rows * NB + res["bins"]
         b = row.base
-        cS = _cdf(lambda ii: np.asarray(b.SCZ2[r2, ii], np.float64) + np.asarray(row.DSCZ[r2, ii], np.float64) @ w, y)
-        cB = _cdf(lambda ii: np.asarray(b.BCZ2[r2, ii], np.float64) + np.asarray(row.DBCZ[r2, ii], np.float64) @ w, y)
+        Dl = row.DEL[rows]
+        cS = _cdf(lambda ii: np.asarray(b.SCZ2[r2, ii], np.float64), y - Dl[:, :, 1] @ w, LN6 - Dl[:, :, 1] @ w)
+        cB = _cdf(lambda ii: np.asarray(b.BCZ2[r2, ii], np.float64), y - Dl[:, :, 2] @ w, LN6 - Dl[:, :, 2] @ w)
         pi = res["pi"]
         u = (1 - EPS) * (pi[0] * cN + pi[1] * cS + pi[2] * cB) + EPS * fl
     else:
@@ -525,14 +608,20 @@ def gof(row, x, res):
 
 # ------------------------------------------------------------------ the bound (criteria section 6)
 def bound_l2(row):
-    """sigma_CR(A) at L2 at A = 0: per-pair Fisher terms from N_i(x; A) and its A-derivative at A = 0."""
+    """sigma_CR(A) at L2 at A = 0: per-pair Fisher terms from N_i(x; A) (tapered and normalised, D1) and its A-derivative."""
     w, w1, _ = cr_weights(row.nodes, 0.0)
     n = row.n
     IAA = np.zeros(n); IAm = np.zeros(n); Imm = np.zeros(n)
     for i0 in range(0, n, 2000):
         i1 = min(n, i0 + 2000)
         t = np.asarray(row.NA[i0:i1], np.float64)          # (m, NG, K, 3)
-        v = t[..., 0] @ w; vy = t[..., 1] @ w; vA = t[..., 0] @ w1
+        nb = t.mean(2)
+        s, ds, dds = _taper(nb[..., 0], nb[..., 1], nb[..., 2])
+        D0, D1 = t[..., 0] @ w - nb[..., 0], t[..., 1] @ w - nb[..., 1]
+        IA, IAy = t[..., 0] @ w1, t[..., 1] @ w1
+        V = nb[..., 0] + s * D0; Vy = nb[..., 1] + ds * D0 + s * D1
+        z = np.zeros_like(V)
+        v, vy, _, vA, _, _ = _normed(V, Vy, z, s * IA, z, z, row.MN[i0:i1], w, w1, w1 * 0)
         ok = v > 1e-10
         with np.errstate(divide="ignore", invalid="ignore"):
             IAA[i0:i1] = np.where(ok, vA ** 2 / v, 0).sum(1) * DX

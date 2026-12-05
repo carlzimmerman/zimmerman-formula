@@ -2,6 +2,7 @@
 """DR4PG3 node tables (criteria section 3.3).  Mock skies only: no data vtilde.
 - check0: node 0 rebuilt from DR4PG1's D skies with this lane's code must equal DR4PG1's TN (DR4PG2's copy N_TN).
 - zero:   DR4PG2's companion construction on its T skies 0-255 (A = 0 partner of the control variate), per sample.
+- delta:  D2, per-pair per-state median paired shifts at the nodes (run also at the end of tmpl).
 - tmpl:   per template, NA (n, NG, K, 3) and NCZ (n, NG + 1, K) for the no-companion state (node 0 = DR4PG2's N_TN / N_CZ),
           DS / DB (n NB, NG, K) and DSCZ / DBCZ (n NB, NG + 1, K), float16, = S_256(A_k) - S_256(0) (0 at node 0).
   caffeinate -i nice -n 17 python3 -I -B pg3_tables.py --stage check0|zero|tmpl [--tm TP6c]
@@ -187,6 +188,57 @@ def stage_tmpl(cfg, tm):
     return summ
 
 
+def stage_delta(cfg, tm):
+    """D2: per pair, the median paired shift x(A_k) - x(0) by companion state over the 256 common-seed table skies, with
+    shrinkage (m = 20) of delta_S toward delta_0 and of delta_B toward delta_S.  DEL (n, K, 3): delta_0, delta_S, delta_B;
+    DELN (n, K, 3): matched draw counts."""
+    if os.path.exists(R.tab(tm, "DEL")):
+        return {}
+    nodes = R.NODES[tm]; K = len(nodes); k0 = R.K0[tm]
+    n = sum(len(cfg[t]["idx"]) for t in R.TAGS)
+    DEL = np.zeros((n, K, 3)); CNT = np.zeros((n, K, 3), np.int64)
+    summ = {}
+    o = 0
+    for t in R.TAGS:
+        ix = cfg[t]["idx"]; nt = len(ix)
+        z0 = [np.load(Q.sky_path(t, "T", ch)) for ch in range(R.NC_SKY // R.CHUNK)]
+        v0 = np.concatenate([z["vt"] for z in z0])[:, ix].astype(np.float64)
+        c0 = np.concatenate([z["code"] for z in z0])[:, ix]
+        for kn in range(K):
+            if kn == k0:
+                continue
+            zA = [np.load(R.csky_path(t, tm, kn, ch)) for ch in range(R.NC_SKY // R.CHUNK)]
+            vA = np.concatenate([z["vt"] for z in zA])[:, ix].astype(np.float64)
+            cA = np.concatenate([z["code"] for z in zA])[:, ix]
+            ok = (v0 < Q.L.VTCAP) & (vA < Q.L.VTCAP) & (c0 == cA)
+            dx = np.log(np.maximum(vA, 1e-30)) - np.log(np.maximum(v0, 1e-30))
+            med, cnt = [], []
+            for msk in (ok & (c0 == 0), ok & ((c0 == 1) | (c0 == 2)), ok & (c0 == 3)):
+                cnt.append(msk.sum(0))
+                with np.errstate(all="ignore"):
+                    import warnings
+                    with warnings.catch_warnings():
+                        warnings.simplefilter("ignore")
+                        m_ = np.nanmedian(np.where(msk, dx, np.nan), axis=0)
+                med.append(np.where(cnt[-1] > 0, m_, 0.0))
+            d0 = med[0]
+            dS = (cnt[1] * med[1] + 20.0 * d0) / (cnt[1] + 20.0)
+            dB = (cnt[2] * med[2] + 20.0 * dS) / (cnt[2] + 20.0)
+            DEL[o:o + nt, kn] = np.stack([d0, dS, dB], 1)
+            CNT[o:o + nt, kn] = np.stack(cnt, 1)
+            A = float(nodes[kn])
+            summ[f"{t}_{A:g}"] = dict(med_d0=float(np.median(d0)), med_dS=float(np.median(dS)), med_dB=float(np.median(dB)),
+                                      med_cnt=[float(np.median(c)) for c in cnt])
+            out(f"{tm} {t} node A = {A:+.3f}: median over pairs of delta_0 {np.median(d0):+.5f}, delta_S {np.median(dS):+.5f}, "
+                f"delta_B {np.median(dB):+.5f}; matched draws per pair (median) none / one / both "
+                f"{[int(np.median(c)) for c in cnt]}")
+        o += nt
+    for name, arr in (("DELN", CNT), ("DEL", DEL)):
+        tmp = R.tab(tm, name)[:-4] + ".tmp.npy"
+        np.save(tmp, arr); os.replace(tmp, R.tab(tm, name))
+    return summ
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--stage", default="tmpl"); ap.add_argument("--tm", default="")
     a = ap.parse_args()
@@ -201,6 +253,9 @@ def main():
         summ = stage_zero(cfg)
     elif a.stage == "tmpl":
         summ = stage_tmpl(cfg, a.tm)
+        summ["delta"] = stage_delta(cfg, a.tm)
+    elif a.stage == "delta":
+        summ = stage_delta(cfg, a.tm)
     out(f"wall {time.time() - t0:.0f} s, cpu {time.process_time() - c0:.0f} s. " + R.HDR)
     tag = a.stage + (("_" + a.tm) if a.tm else "")
     fn = os.path.join(R.HERE, f"pg3_tables_{tag}.out")
