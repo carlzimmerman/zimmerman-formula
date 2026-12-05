@@ -46,3 +46,14 @@
   tidal-torque picture: angular momentum is acquired before turnaround). Everything else is unchanged.
 - **Disclosure.** The first launch was stopped after 9 runs (8 KA-U0 and one more); its outputs are discarded and every
   run is repeated under D3. The KA-U0 line itself is unchanged.
+
+## D4 (Part 4 grid cut for time; before the affected runs)
+
+- **Why.** The |A|-key runs take about 60 s each and the lane's four hours would be exceeded by about 30 minutes.
+- **What was already seen (disclosed).** The KA-U0 rows (14, all phi >= 4) and the two canonical KA-wall rows, which
+  read phi = 18.3 (1e10) and 4.8 (cluster) against the frozen line <= 0.05. So Part 4 is NO VERDICT as frozen whatever
+  the rest gives, and the grid's words are would-be words.
+- **The cut.** The S2 grid keeps p_b = a0/100 (FMC1's) and a0/1000 (the only p_b that meets Part 3's web line), at
+  v_b = 1, 1.5 and 2 v*(0). p_b = a0/10 and a0 are dropped (both already fail Part 3's line by 1.4e3 and 1.4e5). The
+  log wall keeps v_b = v*(0) only. The known-answer and twin runs are unchanged. Job ids are unchanged (dropped ids are
+  skipped).
