@@ -44,3 +44,10 @@ Change (before use):
    pipeline removes pairs whose star sits in two pairs (stage D) before cut 8, which takes most resolved and partly
    resolved companions out earlier; the model's ipd and triple rates are therefore not comparable with DR4's cut-8 and
    cut-13 counts, and the veto check reads the combined share only.
+
+## D3 (2026-12-05, after the D2 calibration rerun, before any blind sky)
+
+Arithmetic correction of D2's numbers, rule unchanged. D2 wrote 1,196 / 11,060 = 0.1081; 1,196 counted the 93 pairs that
+hold one star without RUWE and one at RUWE >= 1.4. D2's rule as written ("pairs whose two stars both HAVE a RUWE") gives
+1,103 / 11,060 = 0.0997 (`tia1_calib.out`), so sf_DR4 = 0.7923, and the veto check's real share is
+1 - (1 - 0.0997)(9,822 / 9,963)(9,543 / 9,816)(8,951 / 9,543)(8,932 / 8,951) = 0.192. Seen: the rerun's output only.
