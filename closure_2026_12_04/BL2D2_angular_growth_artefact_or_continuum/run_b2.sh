@@ -21,6 +21,7 @@ fi
 for G in "$@"; do
   # E runs first (the known answer KB-1 lives there), then D
   for N in 800 1600 3200; do for R in form_b0.8 form_b0.4 m6 v3smax; do run E $R $G $N; done; done
+  [ "$ONLY_E" = 1 ] && continue
   for N in 800 1600 3200 6400 12800; do for R in m4 m5 m6 n3 v3smax form_b0.4 form_b0.8 twin_b0.8; do run D $R $G $N; done; done
 done
 echo "RUNNER DONE $*"
