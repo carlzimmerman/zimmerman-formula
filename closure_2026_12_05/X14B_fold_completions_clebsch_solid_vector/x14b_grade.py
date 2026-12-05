@@ -693,7 +693,7 @@ win_p9 = {f: BMIN[f] <= BMAX["mu_P9"] for f in FOOT}
 mu_edge = {f: math.sqrt((2 * H0_SI ** 2 / BMIN[f] + 3 * H0_SI ** 2) / C_SI ** 2) * MPC for f in FOOT}
 check("M2", all(BMIN[f] <= BMAX["mu_0.1"] for f in FOOT) and not any(win_p9.values()),
       f"window at 0.1 per Mpc non-empty, at P9 empty: beta_max(P9) = {BMAX['mu_P9']:.3e} vs beta_min {BMIN}; "
-      f"window edge mu_K = {mu_edge} per Mpc", "MUTATE M2: C1 at 0.1 differs from C1 at P9 (the window closes with mu_K)")
+      f"window edge mu_K = {mu_edge} per Mpc", "MUTATE M2: C1 at 0.1 differs from C1 at P9 (the window shrinks to empty as mu_K grows)")
 # DOF / dispersion at zero charge (C1-free (i)): r0 = 0
 w2c1_0 = to_Mth(disp(0, cont_extra=Bc * k ** 2 / K))
 w2_mink = sp.factor(sp.simplify(w2c1_0.subs(r0, 0)))
