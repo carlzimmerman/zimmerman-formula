@@ -134,6 +134,9 @@ class Metric:
 
 
 # ------------------------------------------------------------------ rays
+RUN2 = "--run2" in sys.argv          # DEPARTURES D2: tighter ray tolerance; |a| stencils within 1e-3 R of the surface
+RTOL, ATOL = (2.3e-14, 1e-16) if RUN2 else (1e-12, 1e-13)
+SURF_SKIP = 1e-3 if RUN2 else 0.0
 class Seg:
     def __init__(self, sols):
         self.sols = sols
@@ -170,7 +173,7 @@ def trace(met, w, b, r_start, rtol=1e-12):
     for evs in plan:
         rr = max(y[0], 1.0)
         smax = 50 * r0 / max(w, 1e-3)
-        sol = solve_ivp(rhs, [0, smax], y, method="DOP853", rtol=rtol, atol=1e-13 * rr, events=[cross] + evs,
+        sol = solve_ivp(rhs, [0, smax], y, method="DOP853", rtol=RTOL, atol=ATOL * rr, events=[cross] + evs,
                         dense_output=True)
         sols.append(sol)
         if xc is None and len(sol.t_events[0]):
@@ -204,6 +207,7 @@ def ka1_residuals(met, seg, E, L, nsamp=30):
         # a stencil that straddles the surface (where lam' and nu'' jump) is not a smooth-difference point: skip it
         rlo, rhi = sol.sol(s - 2 * h)[0], sol.sol(s + 2 * h)[0]
         sm = (np.sign(rlo - met.R) == np.sign(r - met.R)) & (np.sign(rhi - met.R) == np.sign(r - met.R))
+        sm &= (np.abs(rlo / met.R - 1) > SURF_SKIP) & (np.abs(rhi / met.R - 1) > SURF_SKIP) & (np.abs(r / met.R - 1) > SURF_SKIP)
         s, h, r, pr = s[sm], h[sm], r[sm], pr[sm]
         if len(s) == 0:
             continue
@@ -353,7 +357,7 @@ check("KA3_fold_outer", len(k3) > 0 and max(k3) < 0.05, f"max relative change of
 say(f"total {time.time() - T0:.0f} s")
 n_ok = sum(1 for cc in RES["checks"].values() if cc["ok"])
 say(f"{n_ok}/{len(RES['checks'])} checks pass")
-sfx = "_quick" if quick else ""
+sfx = "_quick" if quick else ("_run2" if RUN2 else "")
 with open(os.path.join(HERE, f"g9h1_star{sfx}.json"), "w") as fh:
     json.dump(RES, fh, indent=1, default=str)
 with open(os.path.join(HERE, f"g9h1_star{sfx}.out"), "w") as fh:
