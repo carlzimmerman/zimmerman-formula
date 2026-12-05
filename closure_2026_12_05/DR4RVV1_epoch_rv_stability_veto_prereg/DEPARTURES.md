@@ -36,3 +36,18 @@ are redrawn under this entry. No epoch-RV value exists on disk.
 4. C1 stays the label-blind median calibration on the sample's own stars; the relayed 1.6 is quoted beside the calibrated
    factors as information. The paper's note on neighbour contamination against angular separation: the QUIET / ACTIVE shares
    are reported by angular-separation tercile (information, no line).
+
+## D3 (before any epoch-RV value exists; after verified product facts relayed by the coordinator from the fetch session)
+
+Seen: the relayed facts (archive HTML pages; no epoch value): epoch RVs are a DataLink product, one record per transit,
+retrieval types EPOCH_PARAMETERS_RVS_SINGLE (6,910,423,894 records) and EPOCH_PARAMETERS_RVS_DOUBLE (787,312); epoch RVs
+exist only for external_apparent_grvs <= 14; by that column 10,535 of 14,832 sample stars and 3,772 of 7,416 pairs are
+eligible (`closure_2026_12_03/DR4EA1_epoch_screen/ea1rv_size.*`). The forecast was running (mock only) and none of its
+numbers had been read.
+1. Double-lined (section 2): a star with ANY record in the DOUBLE product is double-lined; the converter writes those
+   source_ids to `double_lined.txt`. Its SINGLE records are still used for the evaluability count but the star FAILS.
+2. Eligibility in the scorer is decided by the data (stars with records); the forecast's eligibility proxy (combined RV on
+   disk and G_RVS estimated from G and BP-RP below 14: 3,361 pairs) is reported beside the archive's column-based ceiling
+   (3,772 pairs). They differ because the archive uses external_apparent_grvs (not on disk here) and does not require a
+   combined RV; the forecast's power is scaled to both counts by S(N) = S0 sqrt(N / N0).
+3. Disk floor for every run in this lane raised to 157 GB (coordinator).
