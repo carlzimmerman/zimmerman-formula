@@ -19,3 +19,16 @@ Seen: no target value. Section 5 lists the mutate check (null margin 1e-6) on th
 controls read before the real read. To keep every real-front loss out of the controls stage, the controls read applies
 it to the scrambled and planted fronts only; the real read applies it to the real fronts as its first step and refuses
 to continue if any entry passes.
+
+## D3 (2026-12-05, before any search run): gate-card wiring as built (G11c, G12, KiDS incumbent)
+
+Seen: no target value; the incumbent's gate-card known answers (`gatecard_known.json`, all pass) only.
+- **G11c** (lensing = dynamics) reads NOT COMPUTED HERE for every candidate: V3W's `w3_lensing.py` is not wired. The
+  G11 roll-up for a candidate is therefore FAILS if G11a FAILS, else NOT DECIDED (G11b and G11c uncomputed). The
+  incumbent's G11 stays FAILS through G11a, as recorded.
+- **G12:** the Milky Way's in-plane Newtonian baryon field on CFG553's P2 + P5 grids is built with LFL1's own
+  `baryon_profile` construction (V_b^2 = the sealed NFW-model V_c^2 minus G M_NFW/R, per baryon scale), not by executing
+  CFG532's McMillan field as section 8 says. A candidate's model bands are recomputed from its curves (V at the radius;
+  slopes by a log-log least-squares fit on the grid points in range); on the sealed form-B curves this reproduces the
+  sealed bands within 0.08 km/s and 0.0013 in slope, and the sealed chi2 7.72 / 7.01 reproduce.
+- **KiDS incumbent:** KRR1's `M3_formB(f, M_b, z, 3)` is evaluated at z = 0 for every bin (section 8 named no z).
