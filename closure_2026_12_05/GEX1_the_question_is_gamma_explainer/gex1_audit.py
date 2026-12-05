@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gex1_audit.py -- audit of the explainer kit "The Question Is gamma" (DRAFT, NOT PUBLISHED).
+"""gex1_audit.py -- audit of the explainer kit "The Question Is gamma".
 
     nice -n 17 python3 -B gex1_audit.py           -> gex1_audit.out        (ends "AUDIT: PASS" or "AUDIT: FAIL")
     nice -n 17 python3 -B gex1_audit.py --twin    -> gex1_audit_twins.out  (planted errors; each must make the audit fail)
@@ -22,8 +22,10 @@ Checks
   A9  the archive: sorted names, fixed timestamps, contents equal the files on disk and the manifest.
   A10 (needs the repository) each fact's source line, at its pinned commit, still holds the fact's text.
   A11 required statements in the PDF (review M1, M4, M5); A12 required statements in the description (M4, M5, M7);
-  A13 the archive carries a reader's README with no deposit-status words, and no deposit tooling (M8).
-Nothing is uploaded; Zenodo is never contacted; no token is read.
+  A13 every archived file is free of deposit-status words (it must stay true after a deposit); the archive carries a
+      reader's README and no deposit tooling (M8; second look S3).
+  A14 the printed bound on gamma - 1 out to 30,000 AU really bounds the seal's largest value (second look B1).
+It uploads nothing and reads no credential.
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
 """
 import copy, csv, hashlib, json, os, re, subprocess, sys, zipfile
@@ -188,10 +190,16 @@ def audit(A):
     missd = [x[:40] for x in REQ_D if x not in d]
     chk("A12 description: the distance qualifier with the registered repeat beside it, and DR4PG2 as its source says", not missd, f"missing {missd}")
     rd = A["files"].get("zip:GEX1/README_FOR_READERS.md", b"").decode()
+    STALE = re.compile(("NOT " + "PUBLISHED|has been " + "uploaded|Nothing is " + "uploaded|never " + "contacted|OWNER_" + "DECISION").encode(), re.I)
     bad13 = [n for n in names_ if re.search(r"GEX1_publish|/README\.md$", n)]
-    bad13 += [w for w in ("NOT PUBLISHED", "uploaded", "OWNER_DECISION", "token") if w in rd]
-    chk("A13 archive: a reader's README that stays true after a deposit (no deposit-status words); no deposit tooling archived",
+    bad13 += [n for n in names_ if STALE.search(A["files"]["zip:" + n])]
+    chk("A13 archive: every archived file stays true after a deposit (no deposit-status words); a reader's README; no deposit tooling",
         rd and not bad13, f"{bad13[:4]}")
+    import math
+    p30 = F["facts"]["v3s.30kau.canonical"]["numbers"][-1]
+    m14 = re.search(r"stays\s*below\s*([0-9.]+)\s*:\s*Newton", re.sub(r"\s+", " ", A["pdftext"]))
+    chk("A14 the printed bound on gamma - 1 out to 30,000 AU is above the seal's largest speed value (sqrt(1 + pull) - 1)",
+        m14 and float(m14.group(1)) >= math.sqrt(1 + p30) - 1, f"printed {m14.group(1) if m14 else None}, largest {math.sqrt(1 + p30) - 1:.8f}")
     r = git("rev-parse", "--show-toplevel")
     if r is None or r.returncode != 0:
         chk("A10 sources re-read at the pinned commits (repository not available)", False, "no repository")
@@ -217,7 +225,7 @@ if __name__ == "__main__":
     A = load()
     if "--twin" not in sys.argv:
         lines, ok, last = report(audit(A), "AUDIT")
-        txt = "\n".join(["GEX1 audit (DRAFT, NOT PUBLISHED)"] + lines + [last])
+        txt = "\n".join(["GEX1 audit"] + lines + [last])
         print(txt); open(os.path.join(HERE, "gex1_audit.out"), "w").write(txt + "\n"); sys.exit(0 if ok else 1)
     g = A["F"]["facts"]["dr4.canonical.gamma"]["text"].split()[-1]
     TW = []
@@ -241,9 +249,14 @@ if __name__ == "__main__":
     B = copy.deepcopy(A); B["pdftext"] = re.sub(r"\s+", " ", B["pdftext"]).replace(
         "Modelling is: both the hidden companions and the shape of the boost itself.", "Knowing the hidden companions is.", 1)
     TW.append(("T9 section 6's old closing line restored (companions as the limit)", B))
-    B = copy.deepcopy(A); B["files"]["zip:GEX1/README_FOR_READERS.md"] += b"\nDRAFT, NOT PUBLISHED. Nothing has been uploaded.\n"
+    B = copy.deepcopy(A); B["files"]["zip:GEX1/README_FOR_READERS.md"] += ("\nDRAFT, NOT " + "PUBLISHED. Nothing has been " + "uploaded.\n").encode()
     TW.append(("T10 a deposit-status sentence in the archived README", B))
-    out = ["GEX1 audit twins (DRAFT, NOT PUBLISHED): each planted error must make the audit fail"]; nb = 0
+    B = copy.deepcopy(A); B["files"]["zip:GEX1/gex1_build.py"] = B["files"]["zip:GEX1/gex1_build.py"].replace(
+        b"it uploads nothing.", ("DRAFT, NOT " + "PUBLISHED. Nothing is " + "uploaded.").encode(), 1)
+    TW.append(("T11 the old deposit-status docstring restored in the archived gex1_build.py", B))
+    B = copy.deepcopy(A); B["pdftext"] = re.sub(r"(stays\s*below\s*)0\.000023", r"\g<1>0.000022", B["pdftext"], count=1)
+    TW.append(("T12 the false bound 0.000022 restored in section 2", B))
+    out = ["GEX1 audit twins: each planted error must make the audit fail"]; nb = 0
     for nm, B in TW:
         res = audit(B); _, ok, last = report(res, "twin"); nb += (not ok)
         failed = [r[0].split(" ")[0] for r in res if not r[1]]

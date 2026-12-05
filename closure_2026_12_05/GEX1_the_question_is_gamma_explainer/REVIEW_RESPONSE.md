@@ -61,4 +61,18 @@ by `gex1_audit.py`. Section numbers below are the explainer's. Totals: 36 findin
 - O3 (an outside constant would break the audit's quoting rule).
 - Part of M6: the verdict page's summary sentence (a summary judgment, not a clue; its facts are given as clues).
 
+## Second look (REVIEW_SECOND_LOOK.md, f11f30fd7e)
+
+Each item checked at its source before it was applied; all five applied.
+
+| # | status | what was done, and where |
+|---|---|---|
+| B1 | applied | §2: "Out to 30,000 AU, γ − 1 stays below 0.000023". Checked: sqrt(1 + 4.450e-05) − 1 = 0.00002225 (SEALED_PREDICTION.md, canonical row, 30 kAU). `gex1_sources.py` now keeps the speed to 4 significant figures (2.225e-05 / 2.006e-05) and writes a separate bound rounded UP (`seal.bound30.*`); new audit check A14 (the printed bound must exceed the largest value) with twin T12 (0.000022 restored). The description never carried it. |
+| S1 | applied | §3: "That is 1.6 to 2.0 sigma above Newton" (DR4CS1 RESULT.md table: +2.00 canonical; +1.63 / +1.77 alt). |
+| S2 | applied | Clue 6: "After that population is taken out, the 250 pc γ is still 2.1 to 2.3 sigma above what it predicts"; table row "flat in separation", column (b): "and it leaves the 250 pc γ 2.1 to 2.3 sigma too high" (DR4TR1 RESULT.md: "the 250 pc gamma-hat sits 2.1 / 2.3 sigma above the central population"). |
+| S3 | applied | `gex1_build.py` docstring: "Builds the explainer PDF, the metadata and the archive; it uploads nothing." Its metadata "status" field and `gex1_audit.py`'s own headers no longer carry deposit-status words. A13 now scans every archived file; new twin T11 (the old docstring restored in the archived build script). |
+| S4 | applied | Clue 6: "(lane DR4TR1, whose own word is NO WORD: three of its checks failed)" (RESULT.md: "Three twins failed as frozen"). |
+| note | applied | Kit README: the decision line is shown in a fenced block at the left margin, with "The line must start at the left margin, with no spaces before it". |
+| A5 | unchanged | REVIEW_SECOND_LOOK.md does not quote DR4PG1's two no-word values, so A5 keeps its single exception. |
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.

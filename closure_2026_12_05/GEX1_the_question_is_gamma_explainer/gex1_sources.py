@@ -75,6 +75,8 @@ FACTS = [
     ("cs1.n", CS1, "**Registered primary word (R sample", "13,111 new pairs): UNDECIDED on both footings"),
     ("cs1.canonical", CS1, "| canonical | 1.0525 |", "| canonical | 1.0525 | 0.0300 | 0.0200 / 0.0200 | 0.0365 |"),
     ("cs1.alt", CS1, "| alt | 1.0450 |", "| alt | 1.0450 | 0.0287 |"),
+    ("cs1.zN.canonical", CS1, "| canonical | 1.0525 |", "| +2.00 | -1.66 |"),
+    ("cs1.zN.alt", CS1, "| alt | 1.0450 |", "| +1.63 / +1.77 | -2.11 / -2.29 |"),
     ("cs1.z", CS1, "That is about 2 sigma above the shell's own Newton reference", "about 2 sigma above the shell's own Newton reference and about 1.7 to 2.3 sigma below"),
     ("cs1.neither", CS1, "Neither \"replicated\"", "Neither \"replicated\" nor \"not replicated\" is reached"),
     ("kappa.fitted", OM, "DR4 OUTCOME MAP", "kappa = 1/2 FITTED"),
@@ -134,6 +136,9 @@ FACTS = [
     ("asx1", VP, "**Star properties:**", "an ARTEFACT FINGERPRINT at 4.7-11.2 sigma"),
     ("asx1.bright", VP, "The brightest third sits near Newton", "The brightest third sits near Newton, about +0.01 +- 0.009"),
     ("tr1.word", TR1, "**NO WORD (twin failed), both footings.**", "NO WORD (twin failed), both footings"),
+    ("tr1.three", TR1, "**NO WORD (twin failed), both footings.**", "Three twins failed as frozen"),
+    ("tr1.resid", TR1, "while the data show the reverse", "the 250 pc gamma-hat sits 2.1 / 2.3"),
+    ("tr1.resid2", TR1, "sigma above the central population, and the shell", "sigma above the central population"),
     ("tr1.size", TR1, "+0.091 in the combined 2-30 kAU pool", "+0.091 in the combined 2-30 kAU pool, where the data read +0.086 +- 0.006"),
     ("tr1.flat", TR1, "It also makes the excess nearly flat with separation", "It also makes the excess nearly flat with separation"),
     ("tr1.close2", TR1, "(+0.069 against +0.046 +- 0.005)", "(+0.069 against +0.046 +- 0.005) and therefore too small a rise (+0.014 against +0.032 +- 0.008, 2.3 sigma)"),
@@ -241,7 +246,9 @@ def main():
     for f in ("canonical", "alt"):
         p20, p30 = out[f"v3s.30kau.{f}"]["numbers"]
         der[f"seal.speed20.{f}"] = {"value": float(f"{math.sqrt(1 + p20) - 1:.2g}"), "how": f"sqrt(1 + pull ratio {p20:g}) - 1 at 20 kAU ({f}), 2 significant figures"}
-        der[f"seal.speed30.{f}"] = {"value": float(f"{math.sqrt(1 + p30) - 1:.2g}"), "how": f"sqrt(1 + pull ratio {p30:g}) - 1 at 30 kAU ({f}), 2 significant figures"}
+        der[f"seal.speed30.{f}"] = {"value": float(f"{math.sqrt(1 + p30) - 1:.4g}"), "how": f"sqrt(1 + pull ratio {p30:g}) - 1 at 30 kAU ({f}), 4 significant figures"}
+        der[f"seal.bound30.{f}"] = {"value": math.ceil((math.sqrt(1 + p30) - 1) * 1e6) / 1e6,
+                                    "how": f"sqrt(1 + {p30:g}) - 1 rounded UP to the next 0.000001 ({f}): a true upper bound"}
     der["dr4.alt.to_screened_line"] = {"value": round((out["dr4.alt.excl"]["numbers"][-1] - out["dr4.alt.gamma"]["numbers"][0]) / out["dr4.alt.sigma_b"]["numbers"][0], 2),
                                        "how": "(1.1716 - 1.1575) / 0.0572: alt reading below the screened-exclusion line, in sigma"}
     tcv = [x for x in out["pg2.tc"]["numbers"] + out["pg2.tc2"]["numbers"] if 0.5 < x < 1]
@@ -263,6 +270,7 @@ def main():
     add("v3s.20kau.canonical", "0.00001985", "1.00002")
     add("v3s.20kau.alt", "0.00001789")
     add("v3s.30kau.canonical", "30,000"); add("cs1.n", "13,111")
+    add("cs1.zN.alt", "1.6"); add("cs1.zN.canonical", "2.0")
     add("ara5.const", "1.044"); add("a0.canonical", "9.36"); add("a0.alt", "1.13")
     add("seal.20kau", "20,000"); add("window.bins", "2,000", "30,000", "3,000", "5,000", "7,000", "10,000", "15,000", "20,000")
     add("ara5.armA.rise", "7,000"); add("sx1.range", "300", "2,000"); add("dr4.three_sigma", "three")

@@ -48,9 +48,12 @@ the token only where that script does, by the same code, and only inside its pub
 1. Read the explainer and the checks (`gex1_audit.out`, `gex1_audit_twins.out`, `GEX1_publish_refusal_test.out`).
 2. Create `closure_2026_12_05/OWNER_DECISION_YYYY-MM-DD_GEX1_ZENODO.md` (in that folder; dated on or after the kit's
    last commit) holding exactly this line once, starting at the beginning of a line, and nothing that negates publishing
-   (no "do not", "not yet", "hold off", "wait", "withdraw", "cancel", "revoke", "rescind"):
+   (no "do not", "not yet", "hold off", "wait", "withdraw", "cancel", "revoke", "rescind"). The line must start at the
+   left margin, with no spaces before it (the gate refuses an indented line):
 
-       DECISION: publish the explainer GEX1 on Zenodo
+```
+DECISION: publish the explainer GEX1 on Zenodo
+```
 
 3. Commit that file by itself, after the kit's last commit.
 4. `python3 -B closure_2026_12_05/GEX1_the_question_is_gamma_explainer/GEX1_publish.py --owner-permission-recorded <file> --check`,

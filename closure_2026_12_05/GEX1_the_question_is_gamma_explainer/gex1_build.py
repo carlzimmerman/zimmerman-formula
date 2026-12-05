@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gex1_build.py -- build the explainer "The Question Is gamma" (PDF), its Zenodo metadata and its archive.
 
-DRAFT, NOT PUBLISHED. Nothing is uploaded; Zenodo is never contacted; no token is read.
+Builds the explainer PDF, the metadata and the archive; it uploads nothing.
 
     nice -n 17 python3 -B gex1_build.py
 
@@ -143,7 +143,7 @@ length. At {S("seal.20kau", "20,000")}\,AU the pull is stronger than Newton's by
 $\gamma - 1 \approx {S("seal.speed20.canonical", "0.0000099")}$ or ${S("seal.speed20.alt", "0.0000089")}$. A longer
 screening length gives less; an earlier calculation with {S("c6.20kau", "24")}\,pc gave ${S("c6.20kau", "0.0000081")}$.
 For a moving pair the sealed reading is Newton exactly. Out to {S("v3s.30kau.canonical", "30,000")}\,AU, $\gamma - 1$ stays
-below ${S("seal.speed30.canonical", "0.000022")}$: Newton, for any measurement Gaia can make. Standard gravity also
+below ${S("seal.bound30.canonical", "0.000023")}$: Newton, for any measurement Gaia can make. Standard gravity also
 predicts $\gamma = 1$.
 
 So a value inside the band is what the boost would give, and a value of 1 is what no boost gives. Section 4 shows why
@@ -183,7 +183,7 @@ results are archived under doi:{DOI['results']}.
 
 \textbf{{A registered repeat.}} The project also registered a repeat on {S("cs1.n", "13,111")} different pairs, at 250 to
 500\,pc. They read $\gamma$ = {S("cs1.canonical", "1.0525")} (canonical) and {S("cs1.alt", "1.0450")} (alt): again
-\textbf{{{U}}} on both footings. That is about {S("cs1.z", "2")} sigma above Newton, and {S("cs1.z", "1.7")} to
+\textbf{{{U}}} on both footings. That is {S("cs1.zN.alt", "1.6")} to {S("cs1.zN.canonical", "2.0")} sigma above Newton, and {S("cs1.z", "1.7")} to
 {S("cs1.z", "2.3")} sigma below what the 250\,pc value would give there. So the repeat neither matches nor contradicts
 the 250\,pc reading.
 
@@ -251,8 +251,9 @@ ${S("asx1.bright", "+0.01")} \pm {S("asx1.bright", "0.009")}$ (lane ASX1). A sta
 with Newton's gravity, gives about the right overall size (${S("tr1.size", "+0.091")}$ against
 ${S("tr1.size", "+0.086")} \pm {S("tr1.size", "0.006")}$) and a nearly flat shape. But it gives too little rise with separation
 ({S("tr1.close2", "2.3")} sigma) and too little excess in the farther high-RUWE pairs ({S("tr1.ruwe", "5.7")} sigma).
-In $\gamma$ it puts the 250--500\,pc pairs above the nearer ones; the data show the reverse (lane DR4TR1, whose own word is
-NO WORD: one of its checks failed).
+In $\gamma$ it puts the 250--500\,pc pairs above the nearer ones; the data show the reverse. After that population is taken
+out, the 250\,pc $\gamma$ is still {S("tr1.resid", "2.1")} to {S("tr1.resid", "2.3")} sigma above what it predicts (lane
+DR4TR1, whose own word is NO WORD: three of its checks failed).
 
 \section*{{6\quad Precision is not the problem}}
 Two more post hoc lanes asked how precisely $\gamma$ could be measured at all.
@@ -295,7 +296,7 @@ pairs assume make some pairs look faster. (Flat instead of thermal orbit shapes 
 clue & what (a) says & what (b) says \\
 \midrule
 $\gamma$ above 1 by two to three sigma & expected; a little below the band, within its error & expected; companions can only raise $\gamma$ \\
-flat in separation (1) & not expected for the registered form, which rises; a flat boost needs another form & expected: a standard companion population is nearly flat; but it gives too little rise \\
+flat in separation (1) & not expected for the registered form, which rises; a flat boost needs another form & expected: a standard companion population is nearly flat; but it gives too little rise; and it leaves the 250\,pc $\gamma$ {S("tr1.resid", "2.1")} to {S("tr1.resid", "2.3")} sigma too high \\
 excess below {S("sx1.range", "2,000")}\,AU (2) & not expected: every model predicts Newton there & expected; but the standard population puts too much there (${S("tr1.close2", "+0.069")}$ against ${S("tr1.close2", "+0.046")}$) \\
 lower-mass pairs (3) & partly expected: lighter pairs feel a weaker pull; a difference remains at the same pull & expected if fainter stars hide companions more easily; but a radial-velocity test (speed towards or away from us) points the other way, though it sees only very fast wobbles in the lower-mass half \\
 fit quality and star properties (4, 6) & not expected: gravity does not know a star's measurement quality & expected: a wobbling star has a high RUWE; but the standard population puts too little in the far high-RUWE pairs ({S("tr1.ruwe", "5.7")} sigma), and in $\gamma$ the fainter half does not read higher \\
@@ -425,7 +426,7 @@ META_D = {"metadata": {"upload_type": wb["upload_type"], "publication_type": wb[
                        "related_identifiers": [{"identifier": DOI[k], "relation": wb["relation"][0],
                                                 "resource_type": wb["resource_type"][0]} for k in ("first1", "xa1", "wbd1")]},
           "built_from": {"creators_license": wb["source"], "pin": FJ["origin_main"],
-                         "record": "NEW standalone record (not a new version of any other record)", "status": "DRAFT, NOT PUBLISHED"}}
+                         "record": "NEW standalone record (not a new version of any other record)", "status": "built by gex1_build.py; deposit status is kept in the kit README, outside the archive"}}
 json.dump(META_D, open(os.path.join(HERE, META), "w"), indent=1, ensure_ascii=False)
 P(f"metadata: {META} (creators and licence {wb['license']} copied from WBD1; relation '{wb['relation'][0]}')")
 
