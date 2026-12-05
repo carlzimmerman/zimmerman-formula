@@ -57,8 +57,8 @@ def bl3_events():
     return E
 
 
-def run_job(row, N, twin=False):
-    tag = f"{row}_{N}{'_TA' if twin else ''}"
+def run_job(row, N, twin=False, win=None):
+    tag = f"{row}_{N}{'_TA' if twin else ''}" + (f"_w{win[0]}_{win[1]}" if win else "")
     hp, hpp = hfuns(row)
     an = np.linspace(0.25, 3.25, N + 1); am = 0.5 * (an[1:] + an[:-1]); da = an[1] - an[0]
     area0 = (an[1:] ** 3 - an[:-1] ** 3) / 3
@@ -68,7 +68,7 @@ def run_job(row, N, twin=False):
     sgn = -1.0 if twin else 1.0
     Th_bl3, T0_bl3 = bl3_events()[(BL3NAME[row], N)]
     dt = 0.1 * da; nmeas = int(round(0.01 / dt)); dt_m = 0.01 / nmeas
-    t_b = T0_bl3 - 2 * dt
+    t_b = T0_bl3 - 2 * dt if win is None else win[1]
 
     def bg(X):
         area = (X[1:] ** 3 - X[:-1] ** 3) / 3
@@ -132,8 +132,9 @@ def run_job(row, N, twin=False):
         if tcur >= t_next_g - 1e-12:
             gradlog.append([tcur, float(np.max(np.abs(np.diff(Vb)[near_c[:]] / da)))]); t_next_g += 0.001
         J = ((X[1:] ** 3 - X[:-1] ** 3) / 3) / area0
-        if Th is None and np.any(J[near_c] <= 0.5):
-            Th = tcur
+        if Th is None and np.any(J[near_c] <= 0.5): Th = tcur
+        start = (t_a is None) and ((win is None and Th is not None) or (win is not None and tcur >= win[0] - 1e-12))
+        if start:
             rng = np.random.default_rng(12345); w = np.exp(-((an - 1.05) / 0.08) ** 2)
             n1 = rng.standard_normal(N + 1) * w; n2 = rng.standard_normal(N + 1) * w
             U = np.tile(n1, (len(LS), 1)); W = n2[None, :] / sL * np.ones((len(LS), 1))
@@ -169,12 +170,13 @@ def run_job(row, N, twin=False):
         best = -np.inf; j0 = 0
         for j in range(len(tt)):
             while tt[j] - tt[j0] > 0.005: j0 += 1
-            if tt[j] - tt[j0] >= 0.0049: best = max(best, (lq[j, k] - lq[j0, k]) / (tt[j] - tt[j0]))
+            if tt[j] - tt[j0] >= (0.0049 if win is None else 0.005 - 1.5 * dt): best = max(best, (lq[j, k] - lq[j0, k]) / (tt[j] - tt[j0]))
         sub.append(float(best))
     rec = dict(row=row, N=N, twin=twin, Th=Th, T0=T0, Th_bl3=Th_bl3, T0_bl3=T0_bl3, t_a=t_a, t_b=t_end_pert,
                l=[int(x) for x in LS], Gamma=[float(x) for x in G], Gamma_sub005=sub, peak_a=peak,
                lngrowth=[float(x) for x in lq[-1]], gradlog=gradlog, wall_s=round(time.time() - t0w, 1))
-    with open(os.path.join(HERE, "a2_parts.jsonl"), "a") as fh: fh.write(json.dumps(rec) + "\n")
+    rec["win"] = win
+    with open(os.path.join(HERE, "a2_parts.jsonl" if win is None else "a2_info_parts.jsonl"), "a") as fh: fh.write(json.dumps(rec) + "\n")
     if os.path.exists(ck): os.remove(ck)
     print(f"{tag}: Th {Th} ({Th_bl3}) T0 {T0} ({T0_bl3}) Gamma {[round(x, 1) for x in G]} wall {rec['wall_s']}", flush=True)
 
@@ -237,6 +239,28 @@ def grade():
     open(os.path.join(HERE, "a2_grade.out"), "w").write("\n".join(txt) + "\n"); print("\n".join(txt))
 
 
+def info():
+    """DEPARTURES D1 (information only): I1 l-dependent excess in the frozen window; I2 smooth-window readings."""
+    txt = ["INFORMATION ONLY (DEPARTURES D1); the lane word is the frozen one.", "I1: dGamma(l) = Gamma(l) - Gamma(2), frozen window"]
+    for ln in open(os.path.join(HERE, "a2_parts.jsonl")):
+        o = json.loads(ln); G = np.array(o["Gamma"])
+        txt.append(f"  {o['row']:10s} N {o['N']:5d}{' TA' if o['twin'] else '   '} " + " ".join(f"{a}:{g - G[0]:+.1f}" for a, g in zip(o["l"], G)))
+    txt.append("I2: smooth-window runs (A2 frozen BOUNDED / UNBOUNDED lines applied, Gamma floor 10)")
+    l = None
+    for ln in open(os.path.join(HERE, "a2_info_parts.jsonl")):
+        o = json.loads(ln); l = np.array(o["l"]); top = np.isin(l, [128, 256, 512, 1024])
+        Gh = np.maximum(np.array(o["Gamma"]), 10.0); g = Gh[top]
+        qq = float(np.polyfit(np.log(l[top]), np.log(g), 1)[0]); ratio = float(g[-1] / g[0])
+        w = "BOUNDED" if (ratio <= 1.5 and qq <= 0.15) else ("UNBOUNDED" if (ratio >= 2 and np.all(np.diff(g) >= 0)) else "NOT DECIDED")
+        txt.append(f"  {o['row']:10s} N {o['N']:5d}{' TA' if o['twin'] else '   '} window {o['win']}  {w:11s} q {qq:+.3f} G(1024)/G(128) {ratio:.3f}")
+        txt.append("     Gamma(l) " + " ".join(f"{a}:{x:.1f}" for a, x in zip(o["l"], o["Gamma"])))
+        txt.append("     max 0.005-window slope " + " ".join(f"{a}:{x:.1f}" for a, x in zip(o["l"], o["Gamma_sub005"])))
+    open(os.path.join(HERE, "a2_info.out"), "w").write("\n".join(txt) + "\n"); print("\n".join(txt))
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "job": run_job(sys.argv[2], int(sys.argv[3]), len(sys.argv) > 4 and sys.argv[4] == "twin")
+    if sys.argv[1] == "job":
+        win = [float(sys.argv[5]), float(sys.argv[6])] if len(sys.argv) > 6 else None
+        run_job(sys.argv[2], int(sys.argv[3]), len(sys.argv) > 4 and sys.argv[4] == "twin", win)
+    elif sys.argv[1] == "info": info()
     else: grade()
