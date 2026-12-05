@@ -84,3 +84,26 @@ I = a0^2 Sum_{n >= 0} (-1)^n (n + 2) x^(n+3) / (n + 3) for x < 0.05 (cancellatio
   so.
 - **Also.** The known-answer-only run (`fmc3.py ka`) was stopped during KA4 because the main run repeats every known
   answer; its partial log is not kept. KA1-KA3 had passed there as they pass in the main run.
+
+## D5 (independent Opus review of the code, during the main run; committed before the re-run of the two affected checks)
+
+The review read the criteria, D1-D4, `fmc3_derive.py`, `fmc3_lib.py` and `fmc3.py`. It found the derivation correct
+(the + sign of mu_K^2 Phi follows from the action as printed; T^Q_nn = (mu_K^2 / 2K)(Q^2 - 1)), and the solver,
+Hamiltonian, I(y), selection, cells, profile quantities, ESD kernel and GSMF correct. Its findings:
+
+1. **MATERIAL, twin T2 units.** Phi is in (km/s)^2 while q0 = Q-bar - 1 is dimensionless; the planted term must be
+   mu_K^2 (q0 c^2 - Phi) / (4 pi G). The main run's T2 omits c^2, so its plant is 9e10 times too small, and its bite
+   test does not subtract the unplanted mean. **Fix:** T2 is re-run in `fmc3_fix.py` with q0 c^2 and the test
+   |m1 - m0| >= 0.5 mu_K^2 q0 c^2 / K. The main run's T2 line is superseded and kept as printed.
+2. **MATERIAL, KA5's constants.** The RK4 route used G Msun = 6.6743e-11 x 1.98892e30, which differs from the main
+   solver's G = 4.30091e-6 kpc (km/s)^2 / Msun by 2.6e-4, enough to move a deep-regime phase. **Fix:** KA5 is re-run
+   in `fmc3_fix.py` with GM = G M kpc 1e6 from the main solver's constant (the integrator is otherwise unchanged and
+   still written apart). The main run's KA5 lines are superseded and kept as printed.
+3. **MATERIAL if it occurs:** the word loop does not apply the criteria's "OPEN if every cell is NOT PLACED" clause.
+   RESULT.md applies it by hand from the cell table.
+4. **MINOR.** The run header names D1-D2 only and `allka` includes KA4 (failing by D4), so the run ends with the
+   NO VERDICT line; that is the frozen reading, and RESULT.md gives the D1-D4 reading beside it.
+5. **MINOR.** The cell-average line (<= 1e-6 of the mean phantom density inside 100 kpc) is printed, not tested;
+   RESULT.md tests it. KA5 checks isolated rows only. The gamma_L check runs on isolated grids only.
+6. **MINOR, disclosed.** R_comp is searched at r > r_M only (to avoid the Newtonian core's cancellation floor).
+   The selection band is the contiguous run of grid points with E <= 2 E* around the minimum.
