@@ -16,3 +16,15 @@ Seen before writing: the same first run. KA6 froze "1.9733e13 m = 0.6395 pc". In
 6.395e-4 pc. The code's own SI line printed 0.00064 pc, the correct value; the frozen comparison value was wrong. Change:
 KA6 compares with 6.395e-4 pc to 1e-3. The script's lengths all come from the SI constants, not from KA6, so no graded
 number changes.
+
+## D3 (POST HOC information, added after every graded number was seen; no frozen word changes)
+
+Seen before writing: the full first run, including the frozen words (P3 and P7 TRANSFERS WITH A CHANGED NUMBER, P6 THE
+THEORY DOES NOT SAY by reading, window SLIVER CLOSED (by P7) in every convention and footing) and the layouts
+(Segue 1 sigma_dm 0.98 / 0.20 km/s, Ursa Major III 0.40 / 0.08 km/s, Eridanus II 3.4 / 2.4 km/s under readings I / E).
+The frozen validity test checks the granule size only at the transferred mass. It does not ask whether the formula
+holds at the sliver masses themselves. Added, as POST HOC information beside the frozen words:
+- m_v, the mass at which r_g = hbar / (m sigma_dm) equals the system size (r_1/2 for P3 and P7, R_e for P6), under the
+  reference layout and under each theory reading, per footing; and lambda_hbar / size at 2e-20, 2.5e-20 and 5e-20 eV.
+- A POST HOC window in which a heating bound counts at the sliver only if the sliver lies inside its formula's regime
+  (m >= m_v under that reading). Printed as POST HOC, never as the lane word.
