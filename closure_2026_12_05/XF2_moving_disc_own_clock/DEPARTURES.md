@@ -85,3 +85,16 @@ Replacement, which tests only the kernel's linear limit:
     follows the host field).
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D5 (2026-12-05, before any of the affected runs started): three run groups trimmed to fit the budget
+
+Measured cost: a grid-A H or U run takes 8-10 min (not the 4 min of the development runs at half the length), so the 138
+runs would end about an hour past the lane's wall budget. Trimmed, none of them used by a word:
+1. U start on grid B (22 runs): the attractor test is frozen on grid A; no word reads U on grid B.
+2. The point-mass comparison: one run per mass (the criteria's "one point-mass run per mass"), canonical footing only
+   (5 runs instead of 10).
+3. HM (information): canonical footing only (2 runs instead of 4).
+Every graded run (H on both grids, U on grid A, the C1, C2, T2 and T3 runs) stays. The launcher is restarted on the
+trimmed list; runs already finished or running are not restarted.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
