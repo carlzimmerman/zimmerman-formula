@@ -1,0 +1,42 @@
+# FMC3 departures (append-only; each entry committed alone before it is used)
+
+POST HOC, information only. Form C adopts nothing. Criteria: FROZEN_CRITERIA.md (commit d89d483b76).
+
+## D1 (MATERIAL; before any graded number): the far-field amplitude measure of the isolated selection, plus four implementation notes
+
+**What happened.** Debugging KA2 (the Newtonian Green's function, M_b 1e10, canonical, mu_K 0.1, a0 x 1e-8) with the
+frozen measure E(C) = max |Phi| over r in [30, 60] / mu_K gave C* off the exact offset by 7.6e-5 of G M_b / r_M, and
+g_r off the exact cos(mu_K r) / r solution by 0.6 % at 3 Mpc and by a factor 2.6 at 30 Mpc. The line is 1e-4. As
+frozen, KA2 FAILS, so the frozen word is **NO VERDICT** on every footing and mu_K; it is printed so.
+
+**Why.** max |Phi| over a window is not phase-independent. The free part B sin(kr)/r shifts the phase of the
+oscillation, which moves the first extremum inside the window and changes its 1/r weight at first order in B. The
+minimum of E is therefore displaced from the Green's function (B = 0). The design of the measure is at fault, not the
+solver: the same run's g_r at 100-300 kpc agrees with the exact form to 7e-6.
+
+**The replacement (used for every word below; nothing else in the selection changes).** The static equations are a
+Hamiltonian system in r: Phi' = dH/dF, F' = -dH/dPhi, with
+    H(Phi, F; r) = V(F, r) + mu_K^2 r^2 Phi^2 / 2,   V = r^2 I(|F| / r^2),   I(y) = Int_0^y g(y') dy',
+g(y) the law's inversion. For the Helmholtz case at k r >> 1, H = k^2 (A^2 + B^2) / 2 exactly, phase-independent and
+smallest at B = 0. In the deep regime H drifts slowly (the adiabatic invariant is the conserved quantity) but is
+phase-averaged. The new measure is E(C) = mean of H over 4000 log-uniform samples of r in [30, 60] / mu_K. For the
+Yukawa twin (s_K = -1) the same positive form is used; there the growing branch dominates any measure.
+I(y) in closed form: with x = g / a0, I = a0^2 [t^2/2 - t - ln t - 1/t + 3/2]_{t = 1 + x} (exact), and the series
+I = a0^2 Sum_{n >= 0} (-1)^n (n + 2) x^(n+3) / (n + 3) for x < 0.05 (cancellation).
+
+**Implementation notes (no criterion changes; disclosed):**
+1. **Integrator.** DOP853 through scipy's Fortran `ode` wrapper (rtol as frozen, atol 1e-16 of the natural scales),
+   with step-wise output and cubic Hermite interpolation between steps; zeros of g_r and Phi located by linear
+   interpolation plus one Hermite secant step. solve_ivp gave the same endpoint to 1e-6 after 888 oscillations but was
+   seven times slower.
+2. **The offset parameter.** The scan runs over c, with Phi(r0) = Phi_law(r0) + c v_L^2 (Phi_law the law's potential
+   relative to r_M, mu_K = 0). C = Phi(r_M) is read from the solution and printed; C = c v_L^2 to O(mu_K^2 r_M^2).
+3. **The reference radius in KA2.** r_M and v_L^2 are the footing's own (true a0) even when a0 is scaled by 1e-8 for
+   the Newtonian known answer, so r0 = 0.01 r_M stays a physical radius.
+4. **The core.** F(r0) = G M_b (1 + s_K mu_K^2 r0^2 / 2), the K-term inside r0 for a point mass (Phi ~ -G M_b / r).
+5. **GSMF.** The number density follows `compute_population.py` lines 29-37 exactly at h70 = 1, including its
+   `add_log10_phi_for_SDSS_and_z0` = 0.0807 dex, which the criteria's list of parameters left out.
+6. **Twin T2 reading.** A planted I0 is a uniform cosmic charge; its gravity belongs to the FRW background, as the
+   baryons' mean does. So the cell's perturbation equation is unchanged, and the planted q0 = Q-bar - 1 enters the
+   computed cell-averaged charge, mu_K^2 (q0 - Phi) / K. Putting q0 inside the perturbation equation would let zero flux
+   absorb it and the twin could not bite.
