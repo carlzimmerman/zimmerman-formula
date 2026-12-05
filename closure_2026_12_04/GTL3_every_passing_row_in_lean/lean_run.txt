@@ -1,0 +1,305 @@
+GTL3 lean runs; pin 21f11e37cc; project fable_independent_2026/lean_2026 (not edited)
+lean-toolchain: leanprover/lean4:v4.34.0-rc2
+
+== GTL3.lean  sha256 88f9c297862e58b6a60a778a0d819bcb5d65c533ad81dcb378a67fc45c007c70
+  swap used 3541 M; free memory 14109 M; other Lean processes: none
+$ cd fable_independent_2026/lean_2026 && nice -n 15 lake env lean ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3.lean   (exit 0, 7 s)
+  | 'GTL3.revised_words_canonical' depends on axioms: [propext]
+  | 'GTL3.revised_words_alt' depends on axioms: [propext]
+  | 'GTL3.G8_word' depends on axioms: [propext]
+  | 'GTL3.count_revised_canonical' depends on axioms: [propext]
+  | 'GTL3.count_revised_alt' depends on axioms: [propext]
+  | 'GTL3.revised_carries_both' does not depend on any axioms
+  | 'GTL3.dropping_A_is_another_table' does not depend on any axioms
+  | 'GTL3.dropping_flag_is_another_table' depends on axioms: [propext]
+  | 'GTL3.g8c_back_gives_9_6_1' depends on axioms: [propext]
+  | 'GTL3.frozen_counts' depends on axioms: [propext]
+  | 'GTL3.G10_not_moved_by_G10b' depends on axioms: [propext]
+  | 'GTL3.G0a_phi_momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3.G0a_psi_momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3.G0a_P_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3.G0a_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3.G0a_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3.G0a_static_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3.G8a_KQ_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3.G8a_kin_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3.G8a_sigma_eliminated' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3.G8a_tensor_minkowski' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3.G8c_critA_instantaneous_outside_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3.R21_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+  -> exit 0; 23 #print axioms lines; non-standard axioms none; sorry: none; OK
+
+== GTL3_PROPOSED.lean  sha256 93a855de5ee0fc02056bbb5aef7fe59140f04fdc703d8772b50f63c9c3573672
+  swap used 3541 M; free memory 23801 M; other Lean processes: none
+$ cd fable_independent_2026/lean_2026 && nice -n 15 lake env lean ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_PROPOSED.lean   (exit 0, 25 s)
+  | 'GTL3P.G7_under_P7' depends on axioms: [propext]
+  | 'GTL3P.G14_under_P14a' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3P.G14_under_P14b_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3P.G14_under_P14b_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3P.G5r_under_P5r_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'GTL3P.G5r_under_P5r_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  -> exit 0; 6 #print axioms lines; non-standard axioms none; sorry: none; OK
+
+== GTL3_MUTATE.lean  sha256 eee0e5173d79f19958290f64d9ff644112f61bee8317cac3284d99751e8e9710
+  swap used 3541 M; free memory 23170 M; other Lean processes: none
+$ cd fable_independent_2026/lean_2026 && nice -n 15 lake env lean ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean   (exit 1, 6 s)
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:65:29: error: Tactic `decide` proved that the proposition
+  |   words revised Footing.canonical =
+  |     [fails, passes, fails, passes, passes, passes, passes, passes, passes, passes, fails, fails, passes, fails, passes,
+  |       passes]
+  | is false
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:71:33: error: Tactic `decide` proved that the proposition
+  |   words revised Footing.alt =
+  |     [fails, passes, fails, passes, passes, passes, passes, passes, passes, passes, passes, fails, passes, fails, passes,
+  |       notDecided]
+  | is false
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:75:60: error: Tactic `decide` proved that the proposition
+  |   gateWord ((frozen.gates Footing.canonical).getD 8 []) = passes ∧
+  |     gateWord ((frozen.gates Footing.alt).getD 8 []) = passes
+  | is false
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:81:99: error: Tactic `decide` proved that the proposition
+  |   count (mkTable { critA := fails, critB := fails, chosenAfterGrading := false } passes) Footing.canonical passes = 10 ∧
+  |     count (mkTable { critA := fails, critB := fails, chosenAfterGrading := false } passes) Footing.canonical fails = 5 ∧
+  |       count (mkTable { critA := fails, critB := fails, chosenAfterGrading := false } passes) Footing.canonical
+  |           notDecided =
+  |         1
+  | is false
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:87:86: error: Tactic `decide` proved that the proposition
+  |   count (mkTable g8cDecided notDecided) Footing.alt passes = 10 ∧
+  |     count (mkTable g8cDecided notDecided) Footing.alt fails = 5 ∧
+  |       count (mkTable g8cDecided notDecided) Footing.alt notDecided = 1
+  | is false
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:91:106: error: Tactic `decide` proved that the proposition
+  |   revised.g8c.critA = passes ∧ revised.g8c.critB = passes ∧ revised.g8c.chosenAfterGrading = true
+  | is false
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:96:8: error(lean.unknownIdentifier): Unknown identifier `hA`
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:97:2: error: No goals to be solved
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:104:38: error(lean.unknownIdentifier): Unknown identifier `hF`
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:101:98: error: unsolved goals
+  | c : Causality
+  | w : Word
+  | h : mkTable c w = revised
+  | h1 : c.chosenAfterGrading = true
+  | ⊢ False
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:110:70: error: Tactic `decide` proved that the proposition
+  |   count revised Footing.canonical passes = 9 ∧
+  |     count revised Footing.canonical fails = 6 ∧ count revised Footing.canonical notDecided = 1
+  | is false
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:115:67: error: Tactic `decide` proved that the proposition
+  |   count frozen Footing.canonical passes = 10 ∧
+  |     count frozen Footing.canonical fails = 5 ∧ count frozen Footing.canonical notDecided = 1
+  | is false
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:119:57: error: Tactic `decide` proved that the proposition
+  |   gateWord [passes, passes, fails, fails] = passes ∧ gateWord [passes, fails, fails, fails] = fails
+  | is false
+  | Try this:
+  |   [apply] ring_nf
+  |   
+  |   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+  |     
+  |   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:126:90: error: unsolved goals
+  | K a0 r phid psid p h : ℝ
+  | hK : K ≠ 0
+  | ⊢ -(r ^ 2 * psid * h * 2) + r ^ 2 * h * K * p * 2 = r ^ 2 * psid * h * 2 + r ^ 2 * h * K * p * 2
+  | Try this:
+  |   [apply] ring_nf
+  |   
+  |   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+  |     
+  |   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:132:55: error: unsolved goals
+  | K a0 r phid psid p h : ℝ
+  | hK : K ≠ 0
+  | ⊢ r ^ 2 * psid * h * 2 - r ^ 2 * h * phid * 2 + r ^ 2 * h ^ 2 =
+  |     r ^ 2 * psid * h * 2 + r ^ 2 * h * phid * 2 + r ^ 2 * h ^ 2
+  | Try this:
+  |   [apply] ring_nf
+  |   
+  |   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+  |     
+  |   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:137:86: error: unsolved goals
+  | K a0 r phid psid p : ℝ
+  | hK : K ≠ 0
+  | ha : a0 ≠ 0
+  | hu : K * p / a0 < 1
+  | hs : 1 - K * p / a0 ≠ 0
+  | hin : HasDerivAt (fun q => 1 - K * q / a0) (-(K / a0)) p
+  | hlog : HasDerivAt (fun y => Real.log (1 - K * y / a0)) (-(K / a0) / (1 - K * p / a0)) p
+  | hq : HasDerivAt (fun q => q * phid) phid p
+  | hq2 : HasDerivAt (fun q => -(K * q) / a0) (-(K / a0)) p
+  | hall :
+  |   HasDerivAt
+  |     ((fun x => r ^ 2 * (psid ^ 2 - 2 * phid * psid) / (2 * K)) + fun y =>
+  |       r ^ 2 *
+  |         ((fun q => q * phid) - fun y => a0 ^ 2 / K * ((fun q => -(K * q) / a0) - fun y => Real.log (1 - K * y / a0)) y)
+  |           y)
+  |     (0 + r ^ 2 * (phid - a0 ^ 2 / K * (-(K / a0) - -(K / a0) / (1 - K * p / a0)))) p
+  | e :
+  |   (fun q => L2s K a0 r phid psid q) = fun q =>
+  |     r ^ 2 * (psid ^ 2 - 2 * phid * psid) / (2 * K) +
+  |       r ^ 2 * (q * phid - a0 ^ 2 / K * (-(K * q) / a0 - Real.log (1 - K * q / a0)))
+  | hs' : a0 - K * p ≠ 0
+  | ⊢ -(a0 * K * p * r ^ 2) + a0 * r ^ 2 * phid - K * p * r ^ 2 * phid =
+  |     a0 * K * p * r ^ 2 + a0 * r ^ 2 * phid - K * p * r ^ 2 * phid
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:170:2: error: linarith failed to find a contradiction
+  | case h1
+  | K r m psid p : ℝ
+  | hK : K ≠ 0
+  | hr : r ≠ 0
+  | hflux : r ^ 2 * (-psid + K * p) = -m
+  | a✝ : r ^ 2 * (psid - K * p) < m * 2
+  | ⊢ False
+  | failed
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:179:4: error: `field_simp` made no progress at `hP`
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:195:6: error: Type mismatch
+  |   h
+  | has type
+  |   phid - K * p = 0
+  | but is expected to have type
+  |   phid - K * p / (1 - K * p / a0) = 0
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:196:23: error: `simp` made no progress
+  | Try this:
+  |   [apply] ring_nf
+  |   
+  |   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+  |     
+  |   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:201:81: error: unsolved goals
+  | mu Q h : ℝ
+  | ⊢ mu ^ 2 - mu ^ 2 * Q * 2 + mu ^ 2 * Q * h * 2 + mu ^ 2 * Q ^ 2 - mu ^ 2 * h * 2 + mu ^ 2 * h ^ 2 =
+  |     mu ^ 2 - mu ^ 2 * Q * 2 + mu ^ 2 * Q * h * 2 + mu ^ 2 * Q ^ 2 - mu ^ 2 * h * 2 + mu ^ 2 * h ^ 2 * 2
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:212:25: error: failed to prove positivity/nonnegativity/nonzeroness
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:225:59: error(lean.unknownIdentifier): Unknown identifier `hgL`
+  | Try this:
+  |   [apply] ring_nf
+  |   
+  |   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+  |     
+  |   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:229:2: error: unsolved goals
+  | case refine_1
+  | a K Nb H k Kq2 gL : ℝ
+  | ha : 0 < a
+  | hK : 0 < K
+  | hN : 0 < Nb
+  | hH : H ≠ 0
+  | hk : k ≠ 0
+  | hKq : 0 ≤ Kq2
+  | hk2 : 0 < k ^ 2
+  | ha2 : 0 < a ^ 2
+  | hH2 : 0 < H ^ 2
+  | hS : 0 < K * a ^ 2 + gL * k ^ 2
+  | hV : 0 < Nb * k ^ 2 * (K * a ^ 2 + gL * k ^ 2) / (2 * a)
+  | hS' : K * a ^ 2 + gL * k ^ 2 ≠ 0
+  | ⊢ Kq2 + K * Nb ^ 2 * k ^ 2 * (K * a ^ 2 + k ^ 2 * gL)⁻¹ * 2 =
+  |     Kq2 * K * a ^ 2 * (K * a ^ 2 + k ^ 2 * gL)⁻¹ + Kq2 * k ^ 2 * gL * (K * a ^ 2 + k ^ 2 * gL)⁻¹ +
+  |       K * Nb ^ 2 * k ^ 2 * (K * a ^ 2 + k ^ 2 * gL)⁻¹ * 2
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:237:37: error: failed to prove positivity/nonnegativity/nonzeroness
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:244:54: error: unsolved goals
+  | K k : ℝ
+  | hK : 0 < K
+  | this : 16 * K ≠ 0
+  | ⊢ k ^ 2 * 2 = k ^ 2
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:251:26: error(lean.unknownIdentifier): Unknown identifier `hx`
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_MUTATE.lean:257:78: error: unsolved goals
+  | ⊢ False
+  twin TWIN_revised_words_canonical: FAILS (bites)
+  twin TWIN_revised_words_alt: FAILS (bites)
+  twin TWIN_G8_word: FAILS (bites)
+  twin TWIN_count_revised_canonical: FAILS (bites)
+  twin TWIN_count_revised_alt: FAILS (bites)
+  twin TWIN_revised_carries_both: FAILS (bites)
+  twin TWIN_dropping_A_is_another_table: FAILS (bites)
+  twin TWIN_dropping_flag_is_another_table: FAILS (bites)
+  twin TWIN_g8c_back_gives_9_6_1: FAILS (bites)
+  twin TWIN_frozen_counts: FAILS (bites)
+  twin TWIN_G10_not_moved_by_G10b: FAILS (bites)
+  twin TWIN_G0a_phi_momentum: FAILS (bites)
+  twin TWIN_G0a_psi_momentum: FAILS (bites)
+  twin TWIN_G0a_P_equation: FAILS (bites)
+  twin TWIN_G0a_gauss: FAILS (bites)
+  twin TWIN_G0a_law: FAILS (bites)
+  twin TWIN_G0a_static_limit: FAILS (bites)
+  twin TWIN_G8a_KQ_second: FAILS (bites)
+  twin TWIN_G8a_kin_entries: FAILS (bites)
+  twin TWIN_G8a_sigma_eliminated: FAILS (bites)
+  twin TWIN_G8a_tensor_minkowski: FAILS (bites)
+  twin TWIN_G8c_critA_instantaneous_outside_cone: FAILS (bites)
+  twin TWIN_R21_canonical: FAILS (bites)
+  -> 23 of 23 twins fail; stray errors none; OK
+
+== GTL3_PROPOSED_MUTATE.lean  sha256 f1df86df80ff98bac82d41cf52ecc82a17116e0c2ae9287f91d690517cfa4d83
+  swap used 3541 M; free memory 23038 M; other Lean processes: none
+$ cd fable_independent_2026/lean_2026 && nice -n 15 lake env lean ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_PROPOSED_MUTATE.lean   (exit 1, 5 s)
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_PROPOSED_MUTATE.lean:19:40: error: Tactic `decide` proved that the proposition
+  |   ∀ f ∈ [Field.metric, Field.khronon, Field.covectorP, Field.standardModelMatter, Field.newParticleSpecies],
+  |     isSpeciesBeyondSM f = false
+  | is false
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_PROPOSED_MUTATE.lean:25:48: error: unsolved goals
+  | ⊢ False
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_PROPOSED_MUTATE.lean:32:43: error: unsolved goals
+  | ⊢ False
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_PROPOSED_MUTATE.lean:39:43: error: unsolved goals
+  | ⊢ False
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_PROPOSED_MUTATE.lean:44:76: error: unsolved goals
+  | ⊢ False
+  | ../../closure_2026_12_04/GTL3_every_passing_row_in_lean/GTL3_PROPOSED_MUTATE.lean:48:76: error: unsolved goals
+  | ⊢ False
+  twin TWIN_G7_under_P7: FAILS (bites)
+  twin TWIN_G14_under_P14a: FAILS (bites)
+  twin TWIN_G14_under_P14b_canonical: FAILS (bites)
+  twin TWIN_G14_under_P14b_alt: FAILS (bites)
+  twin TWIN_G5r_under_P5r_canonical: FAILS (bites)
+  twin TWIN_G5r_under_P5r_alt: FAILS (bites)
+  -> 6 of 6 twins fail; stray errors none; OK
+
+== cited SV2_causality.lean  sha256 4600010a875fd1bf2c849130177e393054c6eb36fc04c782778f5c111948f716  bytes equal to the pin: True
+  swap used 3541 M; free memory 23925 M; other Lean processes: none
+$ cd fable_independent_2026/lean_2026 && nice -n 15 lake env lean SV2_causality.lean   (exit 0, 33 s)
+  | SV2_causality.lean:27:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+  | If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+  | ```
+  | open Lean.Parser.Tactic in
+  | macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  |   `(tactic| push $cfg:optConfig Not $[$loc]?)
+  | ```
+  | 'SV2C.tau_advances' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'SV2C.chain_advances' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'SV2C.no_closed_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'SV2C.luminal_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'SV2C.boosted_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+  -> exit 0; axioms standard only; OK
+
+== cited SV2_causality_MUTATE.lean  sha256 38769e06742f4729e4e49e1d180971df610b566bd195798bdffbec522ef38c8f  bytes equal to the pin: True
+  swap used 3541 M; free memory 22912 M; other Lean processes: none
+$ cd fable_independent_2026/lean_2026 && nice -n 15 lake env lean SV2_causality_MUTATE.lean   (exit 1, 6 s)
+  | SV2_causality_MUTATE.lean:15:2: error: linarith failed to find a contradiction
+  | u0 u1 u2 u3 k0 k1 k2 k3 : ℝ
+  | hu0 : 0 < u0
+  | hk0 : 0 < k0
+  | hu : u1 ^ 2 + u2 ^ 2 + u3 ^ 2 < u0 ^ 2
+  | hk : k0 ^ 2 < k1 ^ 2 + k2 ^ 2 + k3 ^ 2
+  | a✝ : u0 * k0 - (u1 * k1 + u2 * k2 + u3 * k3) ≤ 0
+  | ⊢ False
+  | failed
+  | SV2_causality_MUTATE.lean:21:2: error: failed to prove positivity/nonnegativity/nonzeroness
+  | SV2_causality_MUTATE.lean:25:2: error: linarith failed to find a contradiction
+  | case h2
+  | c w L t : ℝ
+  | hc : 0 < c
+  | hL : 0 < L
+  | hreach : L - |w| * t ≤ c * t
+  | a✝ : 0 < t
+  | ⊢ False
+  | failed
+  | 'SV2CM.tau_advances_spacelike' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+  | 'SV2CM.chain_any_sign' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+  | 'SV2CM.luminal_return_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+  cited twin tau_advances_spacelike: FAILS (bites)
+  cited twin chain_any_sign: FAILS (bites)
+  cited twin luminal_return_zero: FAILS (bites)
+  -> OK
+
+ALL LEAN RUNS OK

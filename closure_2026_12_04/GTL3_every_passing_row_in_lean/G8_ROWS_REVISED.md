@@ -1,0 +1,39 @@
+# Gate G8 (health) of form B, rows as they read after the owner's decision of 2026-12-04
+
+> This file transcribes a decision; it computes nothing, relabels nothing and adopts nothing. The frozen table
+> `closure_2026_12_03/ARA3_action_search_all_gates/formB_full_gates/TABLE.md` is left as committed (its G8 rows, lines
+> 47-50, still read FAILS / PASSES / NOT DECIDED / FAILS). kappa = 1/2 and 5.41 FITTED; footings never pooled; rule 6
+> and P9 stay ADOPTED. Cold dark energy is a gravitating field component, never a particle.
+
+**The decision.** `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:30` "The owner's answer, verbatim, about 02:35:" (the answer: Yes, adopt it).
+
+**How.** Every cell quotes a committed file at origin/main 21f11e37cc (`git show 21f11e37cc:<path>`); each
+`path:line` carries a verbatim excerpt of at most 20 words. `check_g8_rows.py` re-reads every excerpt from git and
+checks the required elements (`check_g8_rows.out`); its planted-error twin is `check_g8_rows_TWIN.out`. Words used:
+PASSES / FAILS / NOT DECIDED.
+
+**Reading rule (unchanged).** `closure_2026_12_03/ARA3_action_search_all_gates/formB_full_gates/TABLE.md:26` "if any sub-row reads FAILS (the criteria: a family dies at the first FAILS), else NOT DECIDED".
+
+## The rows (both footings; no G8 row differs by footing)
+
+| id | gate (what PASSES needs) | footing | word | source: `path:line` "excerpt" | limits and what travels with the word |
+|---|---|---|---|---|---|
+| **G8** | health: `closure_2026_12_03/ARA3_action_search_all_gates/FROZEN_CRITERIA.md:46` "\| G8 \| health H1, H2, H3 \| as ARA2 rows H1-H3 \|" | both | **PASSES** | `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:51` "it: G8 reads PASSES."; `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:50` "G8a PASSES (unchanged), G8b PASSES with limits, G8c PASSES by criterion B with A's FAILS beside" | **Criterion A (light cone) reads FAILS beside this word; criterion B was chosen after grading.** Two of three parts are choices of what the gate grades: `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:56` "It changes no number and re-runs nothing. Two of the three parts are choices of what the gate grades;". Not the name: `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:58` "It does not meet the owner's rule for the name (decision 2026-12-02m) for G8:"; `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:59` "takes the operator inequality as a hypothesis." |
+| G8a | H1 no ghost: `closure_2026_12_03/ARA2_bare_law_relativistic_action/FROZEN_CRITERIA.md:59` "From the quadratic action of every new field on Minkowski and FRW: PASSES iff no kinetic term" | both | PASSES | unchanged: `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:50` "G8a PASSES (unchanged)"; `covariant_push_2026_10_22/C5_health/README.md:7` "It has no ghost and no gradient instability on any background tested where the frozen-coefficient (WKB) expansion"; `rebuild_2026_10_22/V3X_v3s_close_undecided/README.md:27` "**W4c (a)** quadratic action \| **PASS.**" | WKB scope, as the record states it (C5:7). |
+| G8b | H2 no gradient instability: `closure_2026_12_03/ARA2_bare_law_relativistic_action/FROZEN_CRITERIA.md:60` "PASSES iff the operator of every new field's constraint or wave equation is elliptic / has positive gradient energy" | both | PASSES (with limits) | `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:45` "**PASSES, with limits.** The limits are the review's L1 to L5 and travel"; the review: `closure_2026_12_04/H2N3_h2_step2_independent_review/REVIEW.md:11` "\| **canonical** (a0 = 9.36e-11) \| **STEP 2 MET STANDS WITH LIMITS** \|"; `closure_2026_12_04/H2N3_h2_step2_independent_review/REVIEW.md:12` "\| **alt** (a0 = 1.13e-10) \| **STEP 2 MET STANDS WITH LIMITS** \|" | **L1** `closure_2026_12_04/H2N3_h2_step2_independent_review/REVIEW.md:18` "The positive floor c > 0 in the plain L2 norm holds only on the truncated graded domains,"; **L2** `closure_2026_12_04/H2N3_h2_step2_independent_review/REVIEW.md:22` "The Theta-weighted norm (c_w = 1) was chosen after H2N1's numbers were seen, as H2N2 discloses."; **L3** `closure_2026_12_04/H2N3_h2_step2_independent_review/REVIEW.md:27` "No operator-level line at mu_K = 1e9 / Mpc is graded."; **L4** `closure_2026_12_04/H2N3_h2_step2_independent_review/REVIEW.md:35` "**Minkowski is degenerate, not positive.**"; **L5** `closure_2026_12_04/H2N3_h2_step2_independent_review/REVIEW.md:38` "It is the linear test only. BL3's nonlinear sense (the crossing of a non-spherical switch surface) is". **The Jeans branch, stated in words:** `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:42` "the action alone clumps on long wavelengths at P9; only rule 6 keeps the cold component"; **left out of G8 and charged under G0:** `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:41` "Not graded in G8: H2's wording as frozen covers gradient instabilities."; `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:43` "and the charge stays where it already is, under G0 (rule 6 is a rule, not a solution of". The operator step is assumed in the Lean file of the bound (decision line 59 above); lane H2N4 works on it. |
+| G8c | H3 causality: `closure_2026_12_03/ARA2_bare_law_relativistic_action/FROZEN_CRITERIA.md:61` "\| H3 \| Causality (instantaneous modes) \| PASSES or FAILS only if computed;" | both | **PASSES by criterion B; criterion A FAILS (printed beside it); criterion B chosen after grading** | **B:** `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:37` "Graded by criterion B, one global time with no closed signal loops: **PASSES**."; `closure_2026_11_06/CLOSURE_FINAL.md:66` "tau-ordering: PASS (one global time, no closed signal loops)." **A:** `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:38` "Criterion A, the light cone, reads **FAILS** for form B and for every theory of its family;"; `closure_2026_11_06/CLOSURE_FINAL.md:66` "Light-cone: FAIL." and "about 1e-67 m/s at 3 light-seconds from 1000 kg at 1 m/s"; `covariant_push_2026_10_22/C5_health/README.md:19` "Its constraints propagate instantaneously. It passes criterion B". **Chosen after grading:** `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:39` "The choice of criterion was made **after the"; `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:40` "row had been graded** under criterion A, and every place that shows it says so." | **Printed everywhere G8c or G8 is shown:** `closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:39` "beside the word wherever G8c or G8 is shown, in tables and in summaries." The light-cone fail is settled in class: `closure_2026_11_06/SV2_causality/README.md:16` "Neither alpha a^2 nor beta K_ij K^ij nor lambda K^2, at any healthy value, removes the instantaneous mode". Before the decision the frozen table read FAILS: `closure_2026_12_03/ARA3_action_search_all_gates/formB_full_gates/TABLE.md:30` "including ARA2's own reading of H3 (strict light-cone causality)." |
+
+## Counts after the decision (both footings, each counted on its own)
+
+`closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:51` "Counts on both footings become 10 PASSES (G1, G3, G4, G5, G6, G7, G8, G9, G12, G14), 5 FAILS" and
+`closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md:52` "(G0, G2, G10, G11, G13), 1 NOT DECIDED (G15)."
+
+| footing | PASSES | FAILS | NOT DECIDED |
+|---|---|---|---|
+| canonical | 10 | 5 | 1 |
+| alt | 10 | 5 | 1 |
+
+G8 reads PASSES with criterion A's FAILS printed beside it and criterion B chosen after grading; G8b reads PASSES
+with limits L1-L5. Before the decision: `closure_2026_12_03/ARA3_action_search_all_gates/formB_full_gates/TABLE.md:149` "PASSES: G1, G3, G4, G5, G6, G7, G9, G12, G14 (9)." and "FAILS: G0, G2, G8, G10, G11, G13 (6)."
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
