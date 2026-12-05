@@ -236,8 +236,15 @@ These are stated wherever the action is stated.
    - The owner's G8 package grades H3 by one global time, with no closed signal loops: PASSES.
    - Read against the light cone it FAILS, for form B and its whole family, and that line is printed beside the word.
    - "The choice of criterion was made **after the row had been graded** under criterion A" [R41].
-3. **Screened stars and the law.** "An isolated point Sun reaches only 0.71/0.67 of the law at $10^3L_\star$, so whether
-   a galaxy built from screened stars shows the law is open." [R34]
+3. **Screened stars and the law: answered by SSG1** (`closure_2026_11_30/SSG1_screened_star_superposition/`).
+   - "**WORD [canonical]: SUMS TO THE LAW.**" [R45] The same holds on alt. The largest |R - 1| is 6.4e-9 / 6.8e-9 over a
+     sphere and a disc at 1-30 kpc, against a line of 1e-3.
+   - **Scope.** "Since the response is linear, the coarse-grained field is the smooth law at first order, exactly." [R46]
+     That is first order about the galaxy's own field. The second-order correction is a deficit, "only 7e-6 to 3e-5 of
+     x0" [R47].
+   - The lone star is the exception: it recovers the law only beyond L*^2 / (2 r_M), about 6 kpc for the Sun.
+   - Before SSG1 the question was open; PAPER70 said so: "An isolated point Sun reaches only 0.71/0.67 of the law at
+     $10^3L_\star$, so whether a galaxy built from screened stars shows the law is open." [R34]
 4. **Rule 6 is load-bearing everywhere at P9.** It is adopted, not derived, and without it the family is EMPTY (RPS1).
    - At P9 the K(Q) dust is Jeans-unstable inside the Solar System at every wavelength above about 1,300 AU, with an
      e-fold of about 55 Myr. Only rule 6 keeps it out. The G8 package leaves this branch out of G8 and charges it to

@@ -10,7 +10,7 @@ import os, re, subprocess, sys
 import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-PIN = "7a2c010ce6ad217fb63d49272c7af8b59ee518c5"          # origin/main after the G8 package and the 12-04/05 lanes (2026-12-05)
+PIN = "9f9b08f9db62e4c6ec8e6f688db82f8b0111482d"          # origin/main after the SSG1 amendment (2026-12-05)
 DOC = os.path.join(HERE, "FORM_B_RELATIVISTIC_THEORY.md")
 MUT = "--mutate" in sys.argv; OUT = []; N = [0, 0]
 def P(s): print(s); OUT.append(s)
@@ -72,7 +72,10 @@ Q = [("R01", CF, "The metric, one clock field that picks a slicing, and a polari
      ("R41", "closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md", "The choice of criterion was made **after the row had been graded** under criterion A"),
      ("R42", "closure_2026_12_05/BL2D3_blend_shock_independent_review/REVIEW.md", "Past breaking the action fixes the solution only after a choice of jump conditions"),
      ("R43", "closure_2026_12_04/KFR2_khronon_frame_independent_review/REVIEW.md", "**STANDS WITH LIMITS**: it removes the inventory's contradictions and changes no gate word under the record's primary reading"),
-     ("R44", "closure_2026_12_04/JDB1_dust_band_at_p9_consequences/RESULT.md", "For the action alone (Case A, no rule 6), on both footings, the planetary")]
+     ("R44", "closure_2026_12_04/JDB1_dust_band_at_p9_consequences/RESULT.md", "For the action alone (Case A, no rule 6), on both footings, the planetary"),
+     ("R45", "closure_2026_11_30/SSG1_screened_star_superposition/RESULT.md", "**WORD [canonical]: SUMS TO THE LAW.**"),
+     ("R46", "closure_2026_11_30/SSG1_screened_star_superposition/RESULT.md", "Since the response is linear, the coarse-grained field is the smooth law at first order, exactly."),
+     ("R47", "closure_2026_11_30/SSG1_screened_star_superposition/RESULT.md", "only 7e-6 to 3e-5 of x0")]
 
 doc = open(DOC).read(); doc_flat = re.sub(r"\s+", " ", doc)
 def in_doc(s):
