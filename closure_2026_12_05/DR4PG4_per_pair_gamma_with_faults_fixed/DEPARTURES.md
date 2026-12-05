@@ -16,3 +16,20 @@ The sky inputs (`--what gls`) are not written: the forward model's perspective t
 the measured radial velocity, so that step waits for the coordinating session's word.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## C2 (compute note): the sky-input file (coordinating session's option (i))
+
+On the coordinating session's word, a second single loader run (`pg4_prep.py --what gls`, same conditions as C1) writes
+work/prep/GLs_<sample>.pkl holding only what the forward model reads. Where the record's star table is read: `td1_lib.mock_cx`
+reads phot_g_mean_mag1/2 and star 1's pmra1, pmdec1 (perspective term, the system's motion); `pz1_scan.cut_win` reads
+parallax_error1/2, pmra_error1/2, pmdec_error1/2; `star_response_x` reads the magnitudes; L1 / L2 (Cholesky factors of each
+star's astrometric covariance) are carried precomputed. Star 2's proper motion and both radial_velocity columns are not
+read by the forward model, so they are simply not written (no substitution is needed: a mock sky never uses star 2's
+systemic motion). vr_meas (the system's measured radial velocity where present, as the record defines it) is written as
+the systemic motion, as allowed. The c dict (separation, masses, distance, l, b, position angle, R_chance) and the mock
+orbit pools carry no velocity. The script asserts the exact star-column list and fails on any other velocity column; a
+planted-column twin (pmra2 added) must make it fail, and is run before writing. Known answer before any new sky is graded:
+skies drawn from the file reproduce DR4PG2's PT sky 0 (A = 1, TP6c and BLa), DR4PG1's D sky 0 (A = 0), DR4PG2's T sky 0 and
+DR4PG3's K8f_TP6c sky 0 bit for bit, both samples.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
