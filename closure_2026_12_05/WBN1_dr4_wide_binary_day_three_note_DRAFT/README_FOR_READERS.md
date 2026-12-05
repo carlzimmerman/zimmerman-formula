@@ -4,7 +4,7 @@ This archive goes with the results note "Gaia DR4 wide binaries, three days afte
 fit without pair velocities, companion fingerprints, what a missing RUWE means, and a pre-registered epoch-RV veto"
 (2026-12-05, cc-by-4.0). The note makes no new
 registered measurement: every number in it is quoted from the project's committed files at one pinned commit
-(`c3d3b37961`). The registered Gaia DR4 wide-binary label is **UNDECIDED on both footings** (canonical and alt, never
+(`d3d6d257aa`). The registered Gaia DR4 wide-binary label is **UNDECIDED on both footings** (canonical and alt, never
 pooled), and nothing in the note changes it. Every post hoc number is information only.
 
 ## What is here
@@ -32,14 +32,21 @@ pooled), and nothing in the note changes it. Every post hoc number is informatio
 
 ## What to keep in mind
 
-- Sections 2 to 6 of the note are post hoc: designed after the registered DR4 reading was seen. Their numbers are
+- Sections 2 to 7 of the note are post hoc: designed after the registered DR4 reading was seen. Their numbers are
   information only and change no registered label.
 - The companion populations and the detector model of the injection audit are provisional; only the companion fraction
-  was taken from DR4. A later lane (DR4TIA2, section 3 of the note) found that this detector model does not reproduce DR4's
-  own pair-velocity-free observables (9 of 29 held-out shares beyond 3 sigma; word NO WORD, THE DETECTOR MODEL DOES NOT
-  FIT): DR4 lists binaries that keep single-star astrometry, and far more bright ones than the model makes. The audit's
-  shortfall rests on that model; its known answers do not. DR4TIA2's fitted parameters are a misfitting model's
-  preferences, not a measured population, and no gamma-hat was formed from them.
+  was taken from DR4. A later lane (DR4TIA2, section 3 of the note) built a more flexible version of that model: it keeps the
+  same orbit-to-RUWE response and the rule that a star is listed as a binary only when its RUWE excess crosses a threshold,
+  and adds DR4RW1's measured core and blend, missing RUWE as DR4's data model prescribes, and three free detector terms
+  (gain, listing threshold, ipd efficiency). Even so it did not reproduce DR4's own pair-velocity-free observables (9 of 26
+  held-out shares and flow numbers beyond 3 sigma, on a fit of 22 shares with chi-square 138 for 15 degrees of freedom;
+  word NO WORD, THE DETECTOR MODEL DOES NOT FIT): DR4 lists binaries that keep single-star astrometry, and far more bright
+  ones than the model makes. The lane's own files print 25 shares, 18 degrees of freedom and 29 checked quantities; an
+  erratum beside the lane gives the counts used here, which the note recomputes from the lane's check output. The audit's
+  shortfall rests on the shared response and listing rule; its known answers carry no companions and do not depend on them.
+  DR4TIA2's fitted parameters are a misfitting model's preferences, not a measured population, and no gamma-hat was formed
+  from them. The velocity-relevant companions (about 90 to 2,700 yr) lie in cells where every counted observable sees fewer
+  than 20 % of companions.
 - The RUWE lane's numbers are measurements on the project's two volume extracts of DR4 (inner: parallax above 3.5 mas,
   parallax_over_error above 5, parallax error below 2 mas, |b| above 10 deg; shell: parallax above 1.75 mas, the same
   other conditions; a "neighbour" is another star of the extract), not statements about all of DR4. A missing RUWE in the

@@ -20,11 +20,12 @@ wide-binary label stays UNDECIDED on both footings**, said in the abstract and t
 its status (REGISTERED, POST HOC (information only), PRE-REGISTERED (no epoch-RV value read)); both readings (a gravity boost at low
 acceleration; unrecognised companions and measurement effects) are given at equal strength in every section.
 
-**Pinned commit.** Every number is read by `wbn1_sources.py` from committed files at `c3d3b37961229e646a750cb745e0e16ad400278b`
-(`git rev-parse origin/main` at the DR4TIA2 revision; the pin's commit date is 2026-12-05 18:04:08 -05:00), with `path:line`
+**Pinned commit.** Every number is read by `wbn1_sources.py` from committed files at `d3d6d257aacb7455ac628ce19def6130169fa368`
+(`git rev-parse origin/main` at the second-look revision; the pin's commit date is 2026-12-05 18:26:35 -05:00), with `path:line`
 in `data/facts.json`. The first build used `9813359093`; the review revision moved it to `4faabfa34e` (so that the DR4RW1
-erratum and the first commit of the epoch-RV fetch code, 3146531d75, are ancestors), and the DR4TIA2 revision to
-`c3d3b37961` (DR4TIA2's result).
+erratum and the first commit of the epoch-RV fetch code, 3146531d75, are ancestors), the DR4TIA2 revision to
+`c3d3b37961` (DR4TIA2's result), and the second-look revision to `d3d6d257aa` (DR4TIA2's erratum; DR4TIA2's counts are
+recomputed from its `tia2v_checks.json`).
 The TeX takes each number from a macro that `wbn1_build.py` generates from `facts.json` (`WBN1_facts_macros.tex`, with
 the fact key and source beside each); no number is typed into the text. Commit hashes and times quoted for DR4RVV1 are
 read with git and checked to be ancestors of the pin.
@@ -43,7 +44,7 @@ at 160 GB or more.
 | `nice -n 17 python3 -B wbn1_sources.py` | needs the repository: writes `data/facts.json`, `data/c*.csv`, `prereg/*` (verbatim) and `data/prereg_manifest.json` |
 | `nice -n 17 python3 -B wbn1_charts.py` | `charts/chart1..chart4` (PDF without creation date, PNG) from `data/*.csv` only |
 | `nice -n 17 python3 -B wbn1_build.py` | the macros, the TeX and the PDF (tectonic `--only-cached` under a sandbox that denies network, SOURCE_DATE_EPOCH 2026-12-05 00:00 UTC), `WBN1_zenodo_metadata.json`, `WBN1_archive_2026.zip`, `WBN1_archive_manifest.json`; `WBN1_build.out` ends `BUILD: FINAL`. A second run gives the same PDF and archive bytes. |
-| `nice -n 17 python3 -B wbn1_audit.py` / `--twin` | `wbn1_audit.out` (16 checks, and the Zenodo description printed in full) / `wbn1_audit_twins.out` (23 planted errors, each must bite) |
+| `nice -n 17 python3 -B wbn1_audit.py` / `--twin` | `wbn1_audit.out` (17 checks, and the Zenodo description printed in full) / `wbn1_audit_twins.out` (26 planted errors, each must bite) |
 | `nice -n 17 python3 -I -B closure_2026_12_05/WBN1_dr4_wide_binary_day_three_note_DRAFT/WBN1_publish_refusal_test.py` (from the repository root) | `WBN1_publish_refusal_test.out` |
 
 Charts: chart1 = injection audit (section 2), chart2 = fingerprints (section 4), chart3 = blend response (section 6),

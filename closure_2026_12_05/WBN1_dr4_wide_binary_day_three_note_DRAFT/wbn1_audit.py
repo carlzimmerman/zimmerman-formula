@@ -39,6 +39,9 @@ Checks
   A14 (review S7) every DOI printed in the PDF is among the metadata's related identifiers.
   A15 (DR4TIA2 revision) the abstract and the description both say the injection audit's detector model was later found not
       to fit DR4's pair-velocity-free observables.
+  A17 (second look W1) DR4TIA2's counts are recomputed here from its own check output (tia2v_checks.json: the names list,
+      |z| > 3 in the held-out and twin arrays) and its parameter table, and must equal the computed facts; the note prints
+      them, and the lane's misprinted 25 / 18 / 29 only in the erratum sentence.
   A16 (DR4TIA2 revision) a fitted parameter of DR4TIA2 is printed only in a sentence that calls it a misfitting model's
       preferences; no parameter table (posterior mean, muP, sdP, lgain, lDN, eps_ipd) is printed.
 It uploads nothing and reads no credential.
@@ -209,7 +212,7 @@ def audit(A):
            and sorted(r["identifier"] for r in rel) == sorted(DOIS4) and all(r["relation"] == gm["relation"][0] and
            r["resource_type"] == gm["resource_type"][0] for r in rel) and not dbad and not fw["description"]
            and all(s in d for s in dneed))
-    chk("A7 metadata: title, NEW standalone, 1.0, GEX1's creators / types / licence / relation, the four DOIs; description numbers, words, statements",
+    chk("A7 metadata: title, NEW standalone, 1.0, GEX1's creators / types / licence / relation, the five DOIs; description numbers, words, statements",
         ok7, f"description numbers {dbad[:4]}; missing {[s for s in dneed if s not in d][:4]}")
     names_ = [n for n, _ in A["zipinfo"]]
     zman = {n[len("WBN1/"):]: hashlib.sha256(A["files"]["zip:" + n]).hexdigest() for n in names_}
@@ -276,7 +279,8 @@ def audit(A):
     pdois = set(re.findall(r"10\.5281/zenodo\.\d+", A["pdftext"]))
     relids = {r_["identifier"] for r_ in A["meta"]["metadata"]["related_identifiers"]}
     chk(f"A14 every DOI printed in the PDF ({len(pdois)}) is a related identifier of the metadata", pdois and pdois <= relids, f"missing {sorted(pdois - relids)}")
-    SOFT = "the detector model behind these populations was later found not to fit DR4's pair-velocity-free observables"
+    SOFT = ("the orbit-to-RUWE response and threshold listing rule behind these populations were later found not to fit DR4's "
+            "pair-velocity-free observables")
     abs15 = re.sub(r"\s+", " ", abstract)
     chk("A15 the abstract and the description both carry the injection audit's softening sentence",
         SOFT in abs15 and SOFT in d, f"abstract {SOFT in abs15}; description {SOFT in d}")
@@ -288,11 +292,44 @@ def audit(A):
     for w in ("posterior mean", "muP", "sdP", "lgain", "lDN", "eps_ipd", "eps\\_ipd"):
         if w in B or w in A["pdftext"]: bad16.append("parameter word " + w)
     chk("A16 DR4TIA2's fitted parameters appear only as a misfitting model's preferences; no parameter table", not bad16, f"{bad16[:3]}")
+    bad17 = []
+    if r is not None and r.returncode == 0:
+        top17 = r.stdout.strip()
+        T2 = "closure_2026_12_05/DR4TIA2_velocity_free_companion_fit_then_blind_gamma/"
+        J = json.loads(subprocess.run(["git", "-C", top17, "show", f"{F['pin']}:{T2}tia2v_checks.json"], capture_output=True, text=True).stdout)
+        nfl = sum(1 for n_ in J["names"] if n_.startswith("pair_"))
+        res_ = subprocess.run(["git", "-C", top17, "show", f"{F['pin']}:{T2}RESULT.md"], capture_output=True, text=True).stdout.splitlines()
+        i0 = next(i for i, l_ in enumerate(res_) if l_.startswith("| parameter | posterior mean"))
+        npar = 0
+        for l_ in res_[i0 + 2:]:
+            if not l_.startswith("|"): break
+            npar += 1
+        want17 = {"tia2.nshares": len(J["names"]) - nfl, "tia2.nchecked": len(J["names"]), "tia2.npar": npar,
+                  "tia2.ppc3": sum(1 for z_ in J["ppc"]["z"] if abs(z_) > 3), "tia2.df3": sum(1 for z_ in J["df"]["z"] if abs(z_) > 3)}
+        want17["tia2.dof"] = want17["tia2.nshares"] - npar
+        for k_, v_ in want17.items():
+            if F["facts"].get(k_, {}).get("text") != str(v_): bad17.append(f"{k_} fact")
+        used_vals = {}
+        for n_ in used:
+            if n_ in defs: used_vals.setdefault(defs[n_][0], set()).add(defs[n_][1])
+        for k_, v_ in want17.items():
+            if k_ in ("tia2.npar",): continue
+            if used_vals.get(k_) and used_vals[k_] != {str(v_)}: bad17.append(f"{k_} printed {used_vals[k_]}")
+        for k_ in ("tia2.nshares", "tia2.nchecked", "tia2.ppc3", "tia2.df3", "tia2.dof"):
+            if not used_vals.get(k_): bad17.append(f"{k_} not printed")
+    else:
+        bad17.append("no repository")
+    for k_, f_ in (("tia2.n25", "25"), ("tia2.nine", "29"), ("tia2.chi2", "18"), ("tia2.df", "29")):
+        if any(defs[n_] == (k_, f_) for n_ in used if n_ in defs): bad17.append(f"misprint {f_} from {k_}")
+    if re.search(r"\bof\s+29\b|\b25\s+shares\s+that|for\s+18\s+degrees", flat12): bad17.append("old count in the PDF text")
+    chk("A17 DR4TIA2's counts recomputed from its check output (22 shares, 26 checked, 9 and 20 beyond 3 sigma, 15 dof) and printed so",
+        not bad17, f"{bad17[:4]}")
     if r is None or r.returncode != 0:
         chk("A10 sources re-read at the pinned commit (repository not available)", False, "no repository")
     else:
         miss = []
         for k, v in F["facts"].items():
+            if v.get("computed"): continue          # computed from a file, not quoted from a line: re-done in A17
             path, line = v["source"].rsplit(":", 1)
             b = subprocess.run(["git", "-C", HERE, "show", f"{F['pin']}:{path}"], capture_output=True, text=True).stdout.splitlines()
             ln = int(line.split("-")[0]) - 1
@@ -330,7 +367,7 @@ if __name__ == "__main__":
         B["mac"] = B["mac"][:m.start()] + m.group(1) + "1.1385" + m.group(2) + B["mac"][m.end():]
     twin("T2 a wrong value in a generated macro (1.1375 -> 1.1385)", t2)
     twin("T3 a forbidden word in the text ('confirms')",
-         lambda B: B.__setitem__("tex", B["tex"].replace("Neither reading reproduces every statistic.", "This confirms a boost.", 1)))
+         lambda B: B.__setitem__("tex", B["tex"].replace("Neither reading reproduces every statistic", "This confirms a boost. Neither reading reproduces every statistic", 1)))
     twin("T4 a wrong number in the description (1.1375 -> 1.1395)",
          lambda B: B["meta"]["metadata"].__setitem__("description", B["meta"]["metadata"]["description"].replace("1.1375", "1.1395", 1)))
     twin("T5 a forbidden word in the description ('rules out')",
@@ -366,13 +403,21 @@ if __name__ == "__main__":
     twin("T19 a DOI printed in the PDF missing from the related identifiers (review S7)",
          lambda B: B["meta"]["metadata"].__setitem__("related_identifiers", [x for x in B["meta"]["metadata"]["related_identifiers"] if x["identifier"] != "10.5281/zenodo.24763220"]))
     twin("T20 the softening sentence dropped from the abstract (DR4TIA2 revision)",
-         lambda B: B.__setitem__("tex", B["tex"].replace("the detector model behind these populations was later found not to fit DR4's pair-velocity-free\nobservables", "x", 1).replace("the detector model behind these populations was later found not to fit DR4's pair-velocity-free observables", "x", 1)))
+         lambda B: B.__setitem__("tex", B["tex"].replace("the orbit-to-RUWE response and threshold listing rule behind these populations were later found not to fit DR4's pair-velocity-free observables", "x", 1)))
     twin("T21 the softening sentence dropped from the description (DR4TIA2 revision)",
-         lambda B: B["meta"]["metadata"].__setitem__("description", B["meta"]["metadata"]["description"].replace("was later found not to fit", "was found to fit", 1)))
+         lambda B: B["meta"]["metadata"].__setitem__("description", B["meta"]["metadata"]["description"].replace("were later found not to fit", "were found to fit", 1)))
     twin("T22 DR4TIA2's fitted fraction printed as a measured population (DR4TIA2 revision)",
          lambda B: B.__setitem__("tex", B["tex"].replace("but these are a\nmisfitting model's preferences, not a measured population", "and this is the measured companion population", 1)))
     twin("T23 a DR4TIA2 parameter table printed (posterior mean, muP)",
          lambda B: B.__setitem__("pdftext", B["pdftext"] + " posterior mean muP 4.32 "))
+    def t24(B):
+        m = re.search(r"(\\newcommand\{\\Q[a-p]{8}\}\{)26(\} % tia2\.nchecked)", B["mac"])
+        B["mac"] = B["mac"][:m.start()] + m.group(1) + "29" + m.group(2) + B["mac"][m.end():]
+    twin("T24 the lane's misprinted 29 planted as the checked count (second look W1)", t24)
+    def t25(B):
+        B["F"]["facts"]["tia2.nshares"]["text"] = "25"
+    twin("T25 the computed share count replaced by the lane's printed 25 in facts.json (second look W1)", t25)
+    twin("T26 '9 of 29' restored in the PDF text (second look W1)", lambda B: B.__setitem__("pdftext", B["pdftext"] + " 9 of 29 shares "))
     out = ["WBN1 audit twins: each planted error must make the audit fail"]; nb = 0
     for nm, B in TW:
         res = audit(B); _, ok, last = report(res, "twin"); nb += (not ok)

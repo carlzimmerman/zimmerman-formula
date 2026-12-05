@@ -21,8 +21,8 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
 """
 import csv, hashlib, json, os, re, subprocess, sys
 
-PIN = "c3d3b37961229e646a750cb745e0e16ad400278b"   # git rev-parse origin/main at the DR4TIA2 revision (2026-12-05); earlier pins
-# 9813359093 (first build) and 4faabfa34e (review revision); moved to include DR4TIA2's result (c3d3b37961)
+PIN = "d3d6d257aacb7455ac628ce19def6130169fa368"   # git rev-parse origin/main at the second-look revision (2026-12-05); earlier
+# pins 9813359093 (first build), 4faabfa34e (review revision), c3d3b37961 (DR4TIA2); moved to include DR4TIA2's erratum
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 DATA = os.path.join(HERE, "data")
@@ -53,6 +53,7 @@ LIT4 = "closure_2026_12_04/DR4LIT4_post_release_scan_day_three/SCAN.md"
 RES1 = "closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_record_v2_0.json"
 T2D = C5 + "DR4TIA2_velocity_free_companion_fit_then_blind_gamma/"
 T2R, T2C, T2F = T2D + "RESULT.md", T2D + "tia2v_checks.out", T2D + "FROZEN_CRITERIA.md"
+T2J, T2E = T2D + "tia2v_checks.json", T2D + "ERRATUM_2026-12-05.md"
 GEX = C5 + "GEX1_the_question_is_gamma_explainer/"
 GEXT, GEXZ = GEX + "GEX1_the_question_is_gamma_2026.tex", GEX + "GEX1_zenodo_metadata.json"
 GEXR = GEX + "GEX1_record.json"
@@ -389,7 +390,11 @@ FACTS = [
     ("tia2.see1", T2R, "| log P 1.5-4.5 d (about 1 month to 90 yr) |", "| log P 1.5-4.5 d (about 1 month to 90 yr) | RUWE and astrometric listing"),
     ("tia2.see2", T2R, "| log P 2.0-5.0 d (about 0.3-270 yr) |", "| log P 2.0-5.0 d (about 0.3-270 yr) | S (DR3-to-DR4 motion change)"),
     ("tia2.see3", T2R, "| any period below resolution |", "the ridge, for q >= 0.7 only (0.72 of such companions)"),
-    ("tia2.see4", T2R, "| log P >= 6.0 d (rho >= 1.3 arcsec) |", "| log P >= 6.0 d (rho >= 1.3 arcsec) | selection"),
+    ("tia2.see4", T2R, "| log P >= 6.0 d (rho >= 1.3 arcsec) |", "| log P >= 6.0 d (rho >= 1.3 arcsec) | selection: resolved companions with G2 < 20 are taken out"),
+    ("tia2.wudef", T2R, "**The unconstrained range W_U**", "(cells where every counted signal sees fewer than 20 % of companions)"),
+    ("tia2.err.shares", T2E, "| fitted shares | 25 |", "| fitted shares | 25 | **22** |"),
+    ("tia2.err.dof", T2E, "| degrees of freedom of the fit | 18 |", "| degrees of freedom of the fit | 18 | **15** (22 shares, 7 parameters) |"),
+    ("tia2.err.n", T2E, "| quantities in the held-out check and in the twin | 29 |", "| quantities in the held-out check and in the twin | 29 | **26** (22 shares and 4 cut-flow numbers) |"),
     ("tia2.see5", T2R, "| log P 4.5-6.0 d (0.15-1.2 arcsec) |", "| log P 4.5-6.0 d (0.15-1.2 arcsec) | only the H4 ipd rule (0.22-0.85 of companions)"),
     ("tia2.wu", T2R, "**The unconstrained range W_U**", "has 13 cells"),
     ("tia2.wu2", T2R, "- log P 4.5-6.0 d (about 90-2,700 yr;", "log P 4.5-6.0 d (about 90-2,700 yr; 0.15-1 arcsec at these distances)"),
@@ -436,6 +441,7 @@ GITC = [
     ("git.fetchcode", "3146531d75", "closure_2026_12_03/DR4EA1_epoch_screen/ea1rv_fetch.py", "first commit of the epoch-RV fetch code"),
     ("git.erratum", "4faabfa34e", ERR, "DR4RW1 erratum"),
     ("git.tia2", "c3d3b37961", T2R, "DR4TIA2 result"),
+    ("git.tia2err", "d3d6d257aa", T2E, "DR4TIA2 erratum"),
 ]
 # the order of events the note states: (earlier, later), checked with git merge-base --is-ancestor at the pin
 ORDER = [("git.go", "git.crit"), ("git.corr", "git.crit"), ("git.crit", "git.D1"), ("git.D4", "git.scorer"), ("git.scorer", "git.result"),
@@ -468,6 +474,29 @@ def forms_of(text):
     return out
 
 
+def tia2_counts(pin):
+    """DR4TIA2's counts computed from its own check output and parameter table at the pin, not from its printed text
+    (the lane prints 25, 18 and 29; see its erratum). Used by the audit too (A17)."""
+    J = json.loads(blob(pin, T2J).decode())
+    names = J["names"]; nflow = sum(1 for n in names if n.startswith("pair_"))
+    nsh = len(names) - nflow
+    lines = blob(pin, T2R).decode().splitlines()
+    i0 = next(i for i, l in enumerate(lines) if l.startswith("| parameter | posterior mean"))
+    npar = 0
+    for l in lines[i0 + 2:]:
+        if not l.startswith("|"): break
+        npar += 1
+    ppc = sum(1 for z in J["ppc"]["z"] if abs(z) > 3); dfz = sum(1 for z in J["df"]["z"] if abs(z) > 3)
+    src = f"{T2J}: computed"
+    def F_(k, v, how): return (k, {"text": str(v), "numbers": [float(v)], "source": src, "commit": pin[:10], "computed": True, "how": how})
+    return dict([F_("tia2.nshares", nsh, "len(names) minus the names starting pair_ (the 4 flow numbers)"),
+                 F_("tia2.nchecked", len(names), "len(names) of tia2v_checks.json"),
+                 F_("tia2.ppc3", ppc, "count of |z| > 3 in ppc.z"),
+                 F_("tia2.df3", dfz, "count of |z| > 3 in df.z"),
+                 F_("tia2.npar", npar, "rows of RESULT.md's parameter table"),
+                 F_("tia2.dof", nsh - npar, "fitted shares minus parameters")])
+
+
 def main():
     if git("cat-file", "-e", PIN + "^{commit}").returncode != 0:
         sys.exit("SOURCES: FAILED (the pinned commit is not in this repository)")
@@ -489,6 +518,7 @@ def main():
         out[key] = {"text": vt, "numbers": [float(x.replace(",", "")) for x in NUM.findall(vt) if re.search(r"\d", x)],
                     "source": f"{path}:{i + 1}", "commit": PIN[:10]}
     if bad: sys.exit("SOURCES: FAILED\n  " + "\n  ".join(bad))
+    out.update(tia2_counts(PIN))
     i0 = int(out["gex1.ack1"]["source"].rsplit(":", 1)[1]) - 1
     out["gex1.ack"] = {"text": "\n".join(files[GEXT][i0:i0 + ACK_LINES]), "numbers": [],
                        "source": f"{GEXT}:{i0 + 1}-{i0 + ACK_LINES}", "commit": PIN[:10]}
