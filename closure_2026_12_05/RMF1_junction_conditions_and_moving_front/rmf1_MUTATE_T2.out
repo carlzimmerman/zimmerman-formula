@@ -1,0 +1,75 @@
+RMF1 junction conditions and moving front. Adopts nothing. kappa = 1/2 and 5.41 FITTED.  [MUTATE T2]
+
+== item 1: junction set, machine checks
+C1a k-essence form of T^Q: eps+p-Q n_c = 0; n_c - dp/dQ = 0; eps/n_c - (1+(Q-1)/2) = 0; p/n_c - (Q-1)/2 = 0
+C1b Theta^N_T - J^N d_T tau = 0 (tangential energy flux = charge flux x phase rate)
+C1c d/dt[psi] - (s[v] - [v^2/2+h]) = 0; jump_set Bernoulli + SHK1 B = 0
+C1d lab energy jump + j [h + w^2/2] given charge and momentum = 0
+C1e N sqrt(h) P.dlnN - [-N sqrt(h) Pi] - d_r(r^2 N P) = 0; EL_P - r^2 (d_r[N(1+gamma F')] - N K W') = 0; N(D.X + X.DlnN) - D.(N X) = 0
+item 1 checks: ALL PASS
+
+== known answers KA1-KA3
+KA1 canonical scalar: [dL/dphi_N] = 0 -> phi_N2 = [phiN1]: only the trivial corner -> PASS
+KA2 dust: charge+momentum solutions [{rho2: rho1, u2: u1}]; nontrivial (rho2,u2) with rho>0: 0 -> PASS; sticky loss - m1 m2 (a-b)^2/(2(m1+m2)) = 0 -> PASS
+KA3 jump_set charge + SHK1 A-charge = 0; momentum + SHK1 A-momentum = -Pi1*s**2 + Pi1*s*v1 + Pi2*s**2 - Pi2*s*v2 - 2*p2 (= 0 on the charge equation: False); Bernoulli + SHK1 B = 0 -> FAIL
+
+== item 2: the deciding equation and convexity
+deciding identity: [h + w^2/2] on a charge+momentum jump - Integral(chord - p dV) = 0
+C2a W''(p) = a0**2/(K*(a0 - y)**2)  (> 0 on [0, a0): strictly convex)
+C2b law Lagrangian L''(y) = y*(2*a0 + y)/(a0 + y)**2  (> 0 for y > 0)
+C2c blend: f = 122363904/44610575 q^6 on [0,1/2] (RTS1 constant: True); f'(1) = 1; min f'' per piece [('[0,1/2]', 0.0, 1), ('[1/2,5/8]', 0.014174641963563772, 0), ('[5/8,9/10]', 0.007439699968472269, 0), ('[9/10,1]', 0.00444793701171875, 0), ('[1,oo)', 1.0)] -> f'' >= 0: True; f = 0 for q <= 0 (not strictly convex)
+C2d p''(V) ~ 3f'' + q f''' < 0 on q in (0.5400563622060186, 0.9082388262997507) (BL2D3: [0.540, 0.908]) -> PASS
+C2e K(Q) dust p(V) = K/(2 mu^2 V^2): p'' = 3*K/(Vp**4*mu**2); m6 p(V) = (5/6) V^-6: p'' = 35/Vp**8 (both > 0: no corner)
+C2f equal-area (all-three-conserved) jumps of the blend, q in (0, 3]: {'n_pairs_on_grid': 5144, 'q_low_side_range': [0.33251551050212536, 0.9962585556377915], 'q_high_side_range': [0.5418243863175073, 1.1559108736856123], 'examples': [(0.333, 0.9321314239193116), (0.875, 0.9197807209965259), (1.155, 0.47655284009983717)], 'widest_pair': [1.1360000000000001, 0.43204022417726945], 'widest_pair_mass_flux_sq': 0.3876791520381348, 'widest_pair_w2_over_c2_low_high': [1.6767426423161969, 0.26444627429182177]}
+item 2 word: THE ACTION FIXES NEITHER; S_act = ['charge', 'momentum', 'bernoulli']; count: 3 jump equations, unknowns (downstream Pi, v, front speed s) = 3 per upstream state; trivial root always; nontrivial iff the equal-area chord exists (C2f)
+
+== item 3a: front from the falling clock to CKC1 held state
+Newtonian solutions (V, n1, u) with downstream at rest, e2 = h2/2: []
+relativistic solutions (V, n1, e2) at h1 = 0: []
+KA5 relativistic -> Newtonian (e2 -> beta^2/2, V -> beta/2, n1/n2 -> 1/3, phase holds): FAIL
+KA4 Newtonian front price vs CKC1 (16 cells): max rel inf -> FAIL
+
+cell | R_k kpc | c_in/v_f^2 | KE_max/v_f^2 | cost/KE (N) | CKC1 | u_req N km/s | V N km/s | gamma_req-1 | beta_R/beta_N-1 | beta_av | cost/B_R | rel change R vs N | pot. bound | h1(P9)/c_in | rho2/rho_law (literal)
+canonical|9.4|2 | 42.4 | 278.5 | 2.762 | nan | 100.8 | nan | nan | 1.731e-05 | nan | 5.859e-04 | 100.8 | nan | 1.72e-07 | 6.7e-19 | 0.009917
+canonical|9.4|3 | 33.2 | 452.7 | 3.522 | nan | 128.6 | nan | nan | 2.814e-05 | nan | 6.616e-04 | 128.6 | nan | 2.19e-07 | 6.7e-19 | 0.007779
+canonical|10.45|2 | 95.0 | 55.36 | 4.125 | nan | 13.42 | nan | nan | 1.153e-05 | nan | 1.311e-03 | 13.42 | nan | 8.59e-07 | 6.7e-19 | 0.07452
+canonical|10.45|3 | 74.6 | 89.88 | 5.257 | nan | 17.1 | nan | nan | 1.871e-05 | nan | 1.480e-03 | 17.1 | nan | 1.09e-06 | 6.7e-19 | 0.05849
+canonical|10.7|2 | 115.2 | 37.68 | 4.539 | nan | 8.301 | nan | nan | 1.046e-05 | nan | 1.587e-03 | 8.301 | nan | 1.26e-06 | 6.7e-19 | 0.1205
+canonical|10.7|3 | 90.4 | 61.17 | 5.784 | nan | 10.58 | nan | nan | 1.698e-05 | nan | 1.792e-03 | 10.58 | nan | 1.61e-06 | 6.7e-19 | 0.09456
+canonical|10.9|2 | 134.3 | 27.69 | 4.899 | nan | 5.653 | nan | nan | 9.679e-06 | nan | 1.851e-03 | 5.653 | nan | 1.71e-06 | 6.7e-19 | 0.1769
+canonical|10.9|3 | 105.4 | 44.94 | 6.242 | nan | 7.199 | nan | nan | 1.571e-05 | nan | 2.089e-03 | 7.199 | nan | 2.18e-06 | 6.7e-19 | 0.1389
+alt|9.4|2 | 42.4 | 476 | 2.513 | nan | 189.5 | nan | nan | 3.253e-05 | nan | 5.860e-04 | 189.5 | nan | 1.72e-07 | 3.9e-19 | 0.005278
+alt|9.4|3 | 33.2 | 773.9 | 3.204 | nan | 241.5 | nan | nan | 5.288e-05 | nan | 6.617e-04 | 241.5 | nan | 2.19e-07 | 3.9e-19 | 0.00414
+alt|10.45|2 | 95.0 | 94.65 | 3.754 | nan | 25.22 | nan | nan | 2.166e-05 | nan | 1.311e-03 | 25.22 | nan | 8.59e-07 | 3.9e-19 | 0.03966
+alt|10.45|3 | 74.5 | 153.7 | 4.784 | nan | 32.13 | nan | nan | 3.517e-05 | nan | 1.480e-03 | 32.13 | nan | 1.09e-06 | 3.9e-19 | 0.03113
+alt|10.7|2 | 115.1 | 64.43 | 4.13 | nan | 15.6 | nan | nan | 1.966e-05 | nan | 1.588e-03 | 15.6 | nan | 1.26e-06 | 3.9e-19 | 0.0641
+alt|10.7|3 | 90.3 | 104.6 | 5.263 | nan | 19.88 | nan | nan | 3.193e-05 | nan | 1.792e-03 | 19.88 | nan | 1.61e-06 | 3.9e-19 | 0.05031
+alt|10.9|2 | 134.3 | 47.36 | 4.458 | nan | 10.62 | nan | nan | 1.820e-05 | nan | 1.851e-03 | 10.62 | nan | 1.71e-06 | 3.9e-19 | 0.09413
+alt|10.9|3 | 105.4 | 76.89 | 5.681 | nan | 13.53 | nan | nan | 2.954e-05 | nan | 2.089e-03 | 13.53 | nan | 2.18e-06 | 3.9e-19 | 0.07389
+
+== item 3b: the action at P9, standing state = the law's polarization (charge, energy, stress at R_k)
+cell | q = Pi/rho_DE | W/(Pi v_f^2) | gamma F / W | e_P/v_f^2 | e_P/KE_max | normal stress / W | n1/n2 from bulk eqs (no layer) | C_law (M_b) the law needs inside | polarization charge inside a front with P = 0 outside
+canonical|9.4|2 | 666.9 | 0.4925 | 1.77e-07 | 0.4925 | 0.1783 | -0.99999982 | -0.999999 | 21.41 | 0 (identity C1e)
+canonical|9.4|3 | 1084.0 | 0.4905 | 2.88e-07 | 0.4905 | 0.1393 | -0.99999971 | -0.999999 | 16.69 | 0 (identity C1e)
+canonical|10.45|2 | 444.0 | 0.4889 | 3.54e-08 | 0.4889 | 0.1185 | -0.99999996 | -1.000000 | 14.17 | 0 (identity C1e)
+canonical|10.45|3 | 720.9 | 0.4860 | 5.78e-08 | 0.4860 | 0.0924 | -0.99999994 | -1.000000 | 11.02 | 0 (identity C1e)
+canonical|10.7|2 | 403.0 | 0.4878 | 2.41e-08 | 0.4878 | 0.1075 | -0.99999998 | -1.000000 | 12.84 | 0 (identity C1e)
+canonical|10.7|3 | 654.3 | 0.4846 | 3.94e-08 | 0.4846 | 0.0838 | -0.99999996 | -1.000000 | 9.97 | 0 (identity C1e)
+canonical|10.9|2 | 372.9 | 0.4869 | 1.78e-08 | 0.4869 | 0.0994 | -0.99999998 | -1.000000 | 11.86 | 0 (identity C1e)
+canonical|10.9|3 | 605.1 | 0.4835 | 2.90e-08 | 0.4835 | 0.0775 | -0.99999997 | -1.000000 | 9.21 | 0 (identity C1e)
+alt|9.4|2 | 502.1 | 0.4932 | 1.77e-07 | 0.4932 | 0.1963 | -0.99999982 | -0.999999 | 23.58 | 0 (identity C1e)
+alt|9.4|3 | 816.3 | 0.4913 | 2.88e-07 | 0.4913 | 0.1534 | -0.99999971 | -0.999999 | 18.39 | 0 (identity C1e)
+alt|10.45|2 | 334.4 | 0.4899 | 3.53e-08 | 0.4899 | 0.1305 | -0.99999996 | -1.000000 | 15.63 | 0 (identity C1e)
+alt|10.45|3 | 543.0 | 0.4872 | 5.77e-08 | 0.4872 | 0.1018 | -0.99999994 | -1.000000 | 12.16 | 0 (identity C1e)
+alt|10.7|2 | 303.6 | 0.4889 | 2.41e-08 | 0.4889 | 0.1184 | -0.99999998 | -1.000000 | 14.16 | 0 (identity C1e)
+alt|10.7|3 | 492.9 | 0.4860 | 3.94e-08 | 0.4860 | 0.0923 | -0.99999996 | -1.000000 | 11.01 | 0 (identity C1e)
+alt|10.9|2 | 280.9 | 0.4881 | 1.77e-08 | 0.4881 | 0.1095 | -0.99999998 | -1.000000 | 13.08 | 0 (identity C1e)
+alt|10.9|3 | 456.1 | 0.4849 | 2.90e-08 | 0.4849 | 0.0853 | -0.99999997 | -1.000000 | 10.16 | 0 (identity C1e)
+[canonical] item 3a: NOT DECIDED (a known answer fails)
+[canonical] item 3b: NOT DECIDED (a known answer fails)
+[alt] item 3a: NOT DECIDED (a known answer fails)
+[alt] item 3b: NOT DECIDED (a known answer fails)
+
+known answers: {"KA1_canonical_scalar_no_corner": true, "KA2_dust_trivial_only": true, "KA2_sticky_loss": true, "KA3_SHK1_pairs": false, "KA3_BL2D3_band": true, "KA5_relativistic_to_newtonian": false, "KA4_CKC1_price_maxrel": Infinity, "KA4": false}
+ALL KNOWN ANSWERS PASS: False
+runtime 32.8 s

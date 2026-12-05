@@ -1,0 +1,5 @@
+cd closure_2026_12_05/RMF1_junction_conditions_and_moving_front
+PYTHONHASHSEED=0 OMP_NUM_THREADS=1 nice -n 17 python3 -I -B rmf1.py              # exit 0, about 33 s, under 0.7 GB
+PYTHONHASHSEED=0 OMP_NUM_THREADS=1 nice -n 17 python3 -I -B rmf1.py --mutate T1  # likewise T2, T3; each fails >= 2 known answers
+cd fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_12_05/RMF1_junction_conditions_and_moving_front/RMF1.lean          # exit 0 (compile.txt)
+cd fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_12_05/RMF1_junction_conditions_and_moving_front/RMF1_MUTATE.lean   # exit 1, all four twin theorems fail (compile_MUTATE.txt)
