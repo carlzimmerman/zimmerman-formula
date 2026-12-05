@@ -50,7 +50,7 @@ PAR = [
     ("f", 0.0, 2.5, ("flat", 0.0, 2.5)),          # companion fraction scale (DR4TR1 central 1, bracket 0.75-1.5)
     ("muP", 4.0, 6.0, ("flat", 4.0, 6.0)),        # mean log10 P/day (DR4TR1 central 5.03, bracket 4.6-5.4)
     ("gq", -1.0, 1.0, ("flat", -1.0, 1.0)),       # mass-ratio slope (DR4TR1 central 0, bracket +-0.5)
-    ("bbl", 0.0, 1.0, ("flat", 0.0, 1.0)),        # blended-light RUWE term amplitude
+    ("bbl", 0.0, 0.4, ("flat", 0.0, 0.4)),        # blended-light RUWE term amplitude (departure D2)
     ("ms", 0.85, 1.20, ("gauss", 0.958, 0.040)),  # true / assumed mass (BMS1 r = 0.958 +- 0.010, widened)
     ("zp", -0.04, 0.12, ("gauss", 0.036, 0.020)),  # DR4 parallax too small by zp mas (DR4PZ1 Q1 +0.036, range -0.005..0.076)
     ("alpha", 0.5, 2.3, ("gauss", 1.39, 0.12)),    # eccentricity law p(e) ~ e^alpha (DR4EC1 1.39 +- 0.06, widened)
@@ -184,7 +184,7 @@ def pool_of(alpha):
     key = round(float(alpha), 2)
     if key in _POOLS:
         return _POOLS[key]
-    if len(_POOLS) >= 2:
+    if len(_POOLS) >= 1:
         _POOLS.pop(next(iter(_POOLS)))
     rng = np.random.default_rng(SEED_POOL)
     n = NPOOL
