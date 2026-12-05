@@ -90,3 +90,22 @@ free and `work/` at 11 GB; each other template's are deleted right after its tab
 each stage that writes tables or skies.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## C2 (2026-12-05, compute note): new disk rule from the coordinating session
+
+Free disk fell to about 164 GB (decimal), not from this lane (the system staging an update). New rule: floor 157 GB free
+(decimal), checked before each stage that writes tables or skies (pause and report if under it); `work/` at or under 13 GB in
+total, deleting finished intermediates inside `work/` as the lane goes. This replaces C1's 170 GB / 30 GB.
+
+## D4 (2026-12-05, after the smoke, before any calibration line is evaluated; compute only, no number changes)
+
+The 13 GB cap of C2 cannot hold the Delta tables of section 3.3 (DS, DB, DSCZ, DBCZ: about 4.4 GB per template), which D2
+made unused (no fit, goodness of fit or bound reads them; Row3 only memory-maps them). Change: `pg3_tables.py --stage tmpl`
+writes only NA and NCZ (then the D2 shifts); `pg3_lib.Row3` no longer opens DS / DB / DSCZ / DBCZ; the existence test in
+`pg3_cal.py` / `pg3_checks.py` looks for NA and DEL instead of DBCZ. TP6c's Delta tables, the zero-node 256-sky tables they
+needed, every template's no-companion node skies once its tables are built and its companion node skies once its D2 shifts are
+built are deleted (all reproducible from committed code and seeds). The likelihood, every fit already made (TP6c
+calibration chunks written before this entry, by code whose every computed number is unchanged) and every line are
+untouched. Seen at this point: TP6c calibration fit chunks were being written (not inspected; no line evaluated).
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
