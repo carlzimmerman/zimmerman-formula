@@ -21,3 +21,13 @@ rho_s = mu_s^2 (Q_s - 1)/K, U = (v_b^2/2) S(|A|/a_b), S(y) = y^2/(1 + y^2). Ques
 Twin TW5: S(y) = y (linear in |A|) must show at linear order where y^2/(1 + y^2) does not.
 Words: as section 5 of the criteria (counts, spectrum labels); reported under its own heading in RESULT.md, marked
 "form C version 0, a construction programme; information only". Priority: cases (a)-(d) first; (e) as far as it gets.
+
+## D3 (ADM check, compute only; before the T1 / T3 rows were produced)
+The first T1 run of `dof1_adm.py` (committed version, 6e392b3abc) ran 25 min without finishing, in sympy's 4x4 inverse
+of the explicit metric. Changes, none to a line or word: the printed side uses the closed-form ADM inverse metric and
+sqrt(-g) = N sqrt(h) instead of a 4x4 inversion; T1's leaf metric is diagonal (three perturbed diagonal entries; every
+component, off-diagonal ones included, is still varied in the Euler-Lagrange step); lapse, all three shift components,
+all three P_i, lambda and the scalar keep their perturbations. T2 (already printed, all residuals <= 5e-52) is
+unchanged. Separately, case (d)'s frozen point B3 failed its own consistency check (FC = 0: spatial diffeomorphisms not
+first class, because the frozen background is not a solution); its R1/R2 rows are reported NOT EVALUATED, and (d) is
+read from R3 and the decoupled dust calculation in `dof1_formc.py`.
