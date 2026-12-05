@@ -1,0 +1,33 @@
+1. linearisation  U'' = d_r(c^2 D) + h_r d_r U,  V'' = c^2 D / r + h_r (U - V) / r,  D = (r^2 U)_r / r^2 - L V / r
+   residual radial: 0   residual tangential: 0
+   rigid translation (l = 1, U = V = const) forces: 0 0
+2. [system] characteristic polynomial in s = sigma^2: K**2*c2_r*h_r + c2*h_r*k_r**2/r - 2*I*c2*h_r*k_r/r**2 - I*c2_r*h_r*k_r/r - 2*c2_r*h_r/r**2 - I*h_r**2*k_r/r + s**2 + s*(K**2*c2 + c2*k_r**2 - 2*I*c2*k_r/r - I*c2_r*k_r - 2*c2_r/r - I*h_r*k_r + h_r/r)
+   [system] k_r fixed: roots s ~ (coef of K^2, then the K-independent part / limit):
+      K^2 * (-c2)  +  [-c2*k_r**2 + 2*I*c2*k_r/r + I*c2_r*k_r + 2*c2_r/r + I*h_r*k_r - h_r/r + c2_r*h_r/c2]
+      K^2 * (0)  +  [-c2_r*h_r/c2]
+   [system] k_r = kappa K: roots s ~ (coef of K^2, then the K-independent part / limit):
+      K^2 * (-c2*(kappa**2 + sqrt(kappa**4 + 2*kappa**2 + 1) + 1)/2)  +  [(lower orders: numeric probe below)]
+      K^2 * (0)  +  [(lower orders: numeric probe below)]
+2. [TA_twin] characteristic polynomial in s = sigma^2: 2*I*K**2*c2*h_r*k_r + K**2*c2_r*h_r + c2*h_r*k_r**2/r - 2*I*c2*h_r*k_r/r**2 - I*c2_r*h_r*k_r/r - 2*c2_r*h_r/r**2 - I*h_r**2*k_r/r + s**2 + s*(-K**2*c2 + c2*k_r**2 - 2*I*c2*k_r/r - I*c2_r*k_r - 2*c2_r/r - I*h_r*k_r + h_r/r)
+   [TA_twin] k_r fixed: roots s ~ (coef of K^2, then the K-independent part / limit):
+      K^2 * (0)  +  [h_r*(2*I*c2*k_r + c2_r)/c2]
+      K^2 * (c2)  +  [-c2*k_r**2 + 2*I*c2*k_r/r + I*c2_r*k_r + 2*c2_r/r - I*h_r*k_r - h_r/r - c2_r*h_r/c2]
+   [TA_twin] k_r = kappa K: roots s ~ (coef of K^2, then the K-independent part / limit):
+      K^2 * (c2*(-kappa**2 - sqrt(kappa**4 - 2*kappa**2 + 1) + 1)/2)  +  [(lower orders: numeric probe below)]
+      K^2 * (c2*(-kappa**2 + sqrt(kappa**4 - 2*kappa**2 + 1) + 1)/2)  +  [(lower orders: numeric probe below)]
+   reading: in the system the acoustic root is s = -c^2 (k_r^2 + K^2) + O(K) (sigma = +- i c |k| + O(1), real speeds)
+   and the other root has no K^2 term: it tends to a K-independent value (with k_r fixed: -h_r c2_r / c2).
+   In the twin the transverse root is s = +c^2 K^2: sigma = c K, growth rising like K (Hadamard).
+   probe {'r': 1.05, 'c2': 0.05, 'c2_r': 2.0, 'h_r': 5.0} system: max Re sigma (k_r = 0, 0.3K, K, 3K) at K = 1e1 ... 1e8: ['9.39', '14.8', '15', '15.1', '15.1', '15.1', '15.1', '15.1']
+   probe {'r': 1.05, 'c2': 0.05, 'c2_r': 2.0, 'h_r': 5.0} TA twin: max Re sigma (k_r = 0, 0.3K, K, 3K) at K = 1e1 ... 1e8: ['9.5', '21', '223', '2.24e+03', '2.24e+04', '2.24e+05', '2.24e+06', '2.24e+07']
+   probe {'r': 1.02, 'c2': 0.0001, 'c2_r': 0.02, 'h_r': 50.0} system: max Re sigma (k_r = 0, 0.3K, K, 3K) at K = 1e1 ... 1e8: ['27.4', '86.6', '273', '838', '2e+03', '2.37e+03', '2.37e+03', '2.37e+03']
+   probe {'r': 1.05, 'c2': 1.0, 'c2_r': -3.0, 'h_r': -40.0} system: max Re sigma (k_r = 0, 0.3K, K, 3K) at K = 1e1 ... 1e8: ['17.2', '19.5', '19.5', '19.5', '19.5', '19.5', '19.5', '19.5']
+   (sup over K of max Re sigma at fixed coefficients is finite in the system: radial-direction part -> h_r / (2 c),
+    transverse part -> sqrt(max(0, -c2_r h_r / c2)); intermediate K can show a sqrt(K) rise while c^2 k^2 < |h_r| k_r)
+   A1 system: BOUNDED-SYMBOL   A1 twin TA: UNBOUNDED-SYMBOL
+3. f'' on (0, 1/2]: min 0, zeros strictly inside: 0
+3. f'' on (1/2, 5/8]: min 0.0141978, zeros strictly inside: 0
+3. f'' on (5/8, 9/10]: min 0.0074397, zeros strictly inside: 0
+3. f'' on (9/10, 1]: min 0.00571753, zeros strictly inside: 0
+   q >= 1: f'' = 1.  So h' = f''(Pi / b) >= 0 on the stiff side for every b (zero only at Pi = 0); m6: h' = 5 Pi^4 >= 0.
+   Soft side (Pi_0 <= 0): h = 0, the perturbation equations read U'' = V'' = 0 (ballistic; at most linear in t).
