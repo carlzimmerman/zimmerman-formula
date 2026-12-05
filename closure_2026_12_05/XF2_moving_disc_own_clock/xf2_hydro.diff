@@ -1,5 +1,5 @@
 --- closure_2026_11_08/XF1_moving_host_field/xf1_hydro.py	2026-11-09 01:05:15
-+++ closure_2026_12_05/XF2_moving_disc_own_clock/xf2_hydro.py	2026-12-05 08:47:58
++++ closure_2026_12_05/XF2_moving_disc_own_clock/xf2_hydro.py	2026-12-05 10:03:58
 @@ -1,66 +1,70 @@
  #!/usr/bin/env python3
 -"""XF1 Stage B: axisymmetric (ln r, theta) flow of the khronon charge past a hosted body, the Stage A system (A1) evolved
@@ -69,7 +69,7 @@
 +ap.add_argument("--nowind", action="store_true", help="frame at rest everywhere, outer boundary at rest (C1)")
 +ap.add_argument("--legsign", type=float, default=1.0)
 +ap.add_argument("--domcell", default=None, help="C1: take the domain / t_end of this cell (default: --cell)")
-+ap.add_argument("--nforce", type=int, default=10); ap.add_argument("--chunk", type=int, default=64); ap.add_argument("--rss_mb", type=float, default=1500.0)
++ap.add_argument("--nforce", type=int, default=None, help="force cadence; default (D6): 10 (XF1) if the lag growth Gamma10 <= 10, else 0 = forces at both RK stages"); ap.add_argument("--chunk", type=int, default=64); ap.add_argument("--rss_mb", type=float, default=1500.0)
 +ap.add_argument("--tend", type=float, default=None)
  a = ap.parse_args()
  
@@ -94,7 +94,7 @@
 +TEND = float(a.tend) if a.tend is not None else float(dom["t_end"])
 +RD = float(cell["Rd_over_RA"]); Z0 = float(cell["z0_over_Rd"]) * RD
 +RREAD = {k: float(v) for k, v in cell["r_read"].items()}
-+NFORCE = a.nforce
++NFORCE = a.nforce          # resolved after the static state (D6)
 +tag = f"{a.cell}_{a.foot}_{a.start}_{a.res}" + ("_NOGRAV" if a.nograv else "") + ("_NOWIND" if a.nowind else "") + ("_LEGNEG" if a.legsign < 0 else "") \
 +      + (f"_dom{a.domcell}" if a.domcell else "") + (f"_t{TEND:g}" if a.tend is not None else "")
 +D = os.path.join(HERE, "work", "parts", tag); os.makedirs(D, exist_ok=True)
@@ -116,7 +116,7 @@
  te = np.linspace(0, np.pi, NT + 1)
  G = 2
  lr = np.log(RIN) + dln * (np.arange(-G, NR + G) + 0.5)
-@@ -71,26 +75,28 @@
+@@ -71,26 +75,33 @@
  rm, rp = re[:-1][:, None], re[1:][:, None]
  cm, cp = np.cos(te[:-1])[None, :], np.cos(te[1:])[None, :]
  VOL = (rp ** 3 - rm ** 3) / 3 * (cm - cp)
@@ -155,11 +155,16 @@
 +Q_STATIC = K.q_enclosed(OPS, KDQ_S, DF0_S, list(RREAD.values())); DF0_STATIC = DF0_S.copy()
 +STATIC_INFO.update(body=BODY_INFO, f_in_minmax=[float(np.min(F_IN)), float(np.max(F_IN))], wall_s=time.monotonic() - T0s, s_min=float(DQ_S.min()), s_max=float(DQ_S.max()),
 +                   Q_static={k: float(v) for k, v in zip(RREAD, Q_STATIC)}, core_Qk=float(2 * np.pi * np.sum(DF0_S * OPS.AR[0])))
++# D6: lag growth of the force cadence, Gamma(N) = 0.5 * max(kq q_total) * N * dt_cap * t_end; N = 10 kept iff Gamma(10) <= 1
++_W2 = float(np.max(KDQ_S + KQ)) if a.start in ("H", "HM") else KQ; _DTC = 0.4 * float(np.min(np.diff(re))); GAMMA10 = 0.5 * _W2 * 10 * _DTC * TEND
++if NFORCE is None:                                         # D7: every phantom-carrying run without lag; U keeps XF1's cadence
++    NFORCE = 0 if a.start in ("H", "HM") else 10
++STATIC_INFO.update(max_kq_qtotal=_W2, Gamma10=GAMMA10, nforce=NFORCE); PAR["nforce"] = NFORCE; PAR["Gamma10"] = GAMMA10
 +# the static fixed point of the force kernel (reported): grad chi - grad Phi_q - body gravity at the static state
  I = (slice(G, G + NR), slice(G, G + NT))
  _tm, _tp = te[:-1], te[1:]
  SC = ((_tp - _tm) / 2 - (np.sin(2 * _tp) - np.sin(2 * _tm)) / 4) / (np.cos(_tm) - np.cos(_tp))
-@@ -100,57 +106,36 @@
+@@ -100,57 +111,36 @@
  wind_u = -CCg; wind_v = np.abs(SCg)
  SINF = np.concatenate([np.zeros(G - 2), np.sin(te), np.zeros(G - 2)])
  up_mask = np.cos(tcg) > 0
@@ -236,7 +241,7 @@
          else:
              q[i] = np.where(up_mask, 1.0, q[G + NR - 1]); u[i] = np.where(up_mask, wind_u, np.maximum(u[G + NR - 1], 0.0))
              v[i] = np.where(up_mask, wind_v, v[G + NR - 1]); c[i] = np.where(up_mask, 0.0, c[G + NR - 1])
-@@ -162,7 +147,6 @@
+@@ -162,7 +152,6 @@
  
  
  def hll(qL, uL, vL, qR, uR, vR, cL=None, cR=None):
@@ -244,7 +249,7 @@
      cs_L = np.sqrt(qL / M2); cs_R = np.sqrt(qR / M2)
      SL = np.minimum(uL - cs_L, uR - cs_R); SR = np.maximum(uL + cs_L, uR + cs_R)
      pL = qL ** 2 / (2 * M2); pR = qR ** 2 / (2 * M2)
-@@ -177,9 +161,6 @@
+@@ -177,9 +166,6 @@
      return out
  
  
@@ -254,7 +259,7 @@
  def recon_(f, ax):
      d = np.diff(f, axis=ax)
      if ax == 0:
-@@ -191,15 +172,28 @@
+@@ -191,15 +177,28 @@
      return fL[:, :-1], fR[:, 1:]
  
  
@@ -286,7 +291,7 @@
  
  
  def rhs_chunked(W, CHK):
-@@ -212,6 +206,9 @@
+@@ -212,6 +211,9 @@
          gs = slice(i0, i1 + 2 * G)
          qL, qR = recon_(q[gs], 0); uL, uR = recon_(u[gs], 0); vL, vR = recon_(v[gs], 0); cL, cR = recon_(c[gs], 0)
          Fr = hll(np.maximum(qL[:, js], 1e-14), uL[:, js], vL[:, js], np.maximum(qR[:, js], 1e-14), uR[:, js], vR[:, js], cL[:, js], cR[:, js])
@@ -296,7 +301,7 @@
          ts = slice(G + i0, G + i1)
          qL, qR = recon_(q[ts], 1); uL, uR = recon_(u[ts], 1); cL, cR = recon_(c[ts], 1)
          vL, vR = recon_(v[ts] / SING[ts], 1)
-@@ -234,7 +231,8 @@
+@@ -234,7 +236,8 @@
      return q, U[1] / q, U[2] / q, U[3] / q
  
  
@@ -306,7 +311,7 @@
  
  
  def dt_of(W):
-@@ -244,32 +242,69 @@
+@@ -244,32 +247,69 @@
      return min(0.4 * min(np.min(drr / (np.abs(u) + cs)), np.min(RC * dth / (np.abs(v) + cs))), DT_CAP)
  
  
@@ -388,7 +393,7 @@
      os.replace(ck + ".tmp.npz", ck)
  
  
-@@ -279,49 +314,69 @@
+@@ -279,49 +319,76 @@
      return Wg
  
  
@@ -417,10 +422,16 @@
 +    print(f"{tag} static fixed point: max|net force| / max gravity {fr0}", flush=True)
  while nsnap < len(SNAPS):
      W = full(U)
-     if nstep % NFORCE == 0:
+-    if nstep % NFORCE == 0:
++    if NFORCE == 0 or nstep % NFORCE == 0:
          force_update(W[0], W[3])
      dt = min(dt_of(W), SNAPS[nsnap] - tnow)
 -    k1 = rhs_chunked(W, a.chunk)
++    if dt < 1e-6:                                          # D7 stall guard
++        tmp = os.path.join(D, "done.json.tmp")
++        json.dump(dict(tag=tag, t=tnow, steps=nstep, wall_s=time.monotonic() - T0, NR=NR, NT=NT, par=PAR, static=STATIC_INFO, kernel=KSTAT, stalled=True,
++                       readout_keys=list(RREAD), ts=TS, peak_rss_mb=0.0, args=vars(a)), open(tmp, "w"), indent=0, default=float)
++        os.replace(tmp, os.path.join(D, "done.json")); print("STALLED", tag, "t", tnow, flush=True); sys.exit(5)
 +    if os.environ.get("XF2_DEBUG") and dt < 1e-4:
 +        q_, u_, v_ = (x_[I] for x_ in W[:3]); spd = np.hypot(u_, v_); ii = np.unravel_index(np.argmax(spd), spd.shape)
 +        print("DEBUG t", tnow, "dt", dt, "max speed", spd[ii], "at r", RC[ii], "theta", TC[ii], "q", q_[ii], "s", U[3][ii], "FR", FR_R[ii], FR_T[ii], "GRAV", GRAV[ii],
@@ -430,6 +441,8 @@
      U1 = [U[k] + dt * k1[k] for k in range(4)]
      W = full(U1)
 -    k2 = rhs_chunked(W, a.chunk)
++    if NFORCE == 0:                                       # D6: forces at the second RK stage too (no lag)
++        force_update(W[0], W[3])
 +    k2 = rhs_chunked(W, a.chunk); fl2 = F0FLUX["v"]
      U = [0.5 * (U[k] + U1[k] + dt * k2[k]) for k in range(4)]
      U[0] = np.maximum(U[0], 1e-14)
