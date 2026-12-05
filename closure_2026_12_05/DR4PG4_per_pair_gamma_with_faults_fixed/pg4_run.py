@@ -129,8 +129,8 @@ def load(ts):
 def first_then_rest(ts, nproc):
     """run the first chunk alone and check its peak resident memory (<= 2 GB) before the rest start."""
     cpu, wall, peak = pool_run(fit_job, ts[:1], 1)
-    if peak > 2.0:
-        raise SystemExit(f"first chunk's peak resident memory {peak:.2f} GB exceeds 2 GB: stage not run")
+    if peak > 1.5:
+        raise SystemExit(f"first chunk's peak resident memory {peak:.2f} GB exceeds 1.5 GB (C3): stage not run")
     c2, w2, p2 = pool_run(fit_job, ts[1:], nproc)
     return cpu + c2, wall + w2, max(peak, p2)
 
@@ -221,8 +221,8 @@ def stage_Bsky(nproc, Kmax, tms):
     jobs = [(tm, kn, t, b) for tm in tms for kn in range(len(L.NODES[tm])) for t in L.TAGS for b in range(Kmax // HB)]
     os.makedirs(L.TAB4, exist_ok=True)
     cpu, wall, peak = pool_run(hist_job, jobs[:1], 1)
-    if peak > 2.0:
-        raise SystemExit(f"peak resident {peak:.2f} GB > 2 GB")
+    if peak > 1.5:
+        raise SystemExit(f"peak resident {peak:.2f} GB > 1.5 GB (C3)")
     c2, w2, p2 = pool_run(hist_job, jobs[1:], nproc)
     out(f"Stage B skies {tms} up to K = {Kmax}: cpu {cpu + c2:.0f} s, wall {wall + w2:.0f} s, peak resident {max(peak, p2):.2f} GB")
 
@@ -372,6 +372,8 @@ def stage_sky(nproc, cells):
     jobs = [(t, f, ch) for f in fams for t in L.TAGS for ch in range((L.NSKY[f] + L.CHUNK - 1) // L.CHUNK)]
     os.makedirs(L.SKIES4, exist_ok=True)
     cpu, wall, peak = pool_run(sky_job, jobs[:1], 1)
+    if peak > 1.5:
+        raise SystemExit(f"peak resident {peak:.2f} GB > 1.5 GB (C3)")
     c2, w2, p2 = pool_run(sky_job, jobs[1:], nproc)
     out(f"Fresh skies {fams}: cpu {cpu + c2:.0f} s, wall {wall + w2:.0f} s, peak resident {max(peak, p2):.2f} GB")
 
