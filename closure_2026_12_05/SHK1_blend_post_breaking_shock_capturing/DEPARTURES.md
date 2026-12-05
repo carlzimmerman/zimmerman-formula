@@ -9,3 +9,12 @@ is probably staging a system update; no lane caused it). This lane's floor is 15
 cap is 1.5 GB (not 3 GB). Free disk is checked before each batch of runs; below 157 GB the lane pauses and reports.
 Only the profiles and scalars the grader reads are written; no full-field snapshots beyond those the convergence check
 needs. No line of FROZEN_CRITERIA.md changes.
+
+## D1 (compute, m6 2-D grids), 2026-12-05, written before any graded 2-D run
+
+Measured cost (2-D sphere known-answer run, form b0.8, dr 1e-3, N_theta 64: 71 s) puts the m6 2-D ladders as frozen
+(domain to R2 = 2.83, t_end 0.330, signal speed 2.8) at about 55 min per (closure, deformation), 220 min for m6 alone,
+beyond the lane's 5 h with the other rows and twins. Change, for the m6 row only: the 2-D radial ladder is
+dr = 4e-3, 2e-3, 1e-3 at N_theta 64, the angular ladder N_theta = 32, 64, 128 at dr = 2e-3, and the eps = 0.05 run is at
+(dr 2e-3, N_theta 64). Every line, tolerance and word of section 7 is unchanged; the m6 2-D words are read on these
+grids and say so. The form rows keep the frozen grids. The 1-D ladder is unchanged for all rows.
