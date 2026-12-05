@@ -139,3 +139,13 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. 
    (canonical). T2 and T3 unchanged.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D8 (2026-12-05, before grading): a run that ends non-finite counts as a runaway
+
+The grid-A H run of M1e+09_w90 (canonical, lag-free) went non-finite at t = 143 (step 46726; time step 3e-3 until then,
+no stall first). D7's stall guard catches a collapsing time step, not a sudden NaN. Rule: a run that ends with
+error.json (non-finite) is a runaway; its cell's word is NOT DECIDED (ARTEFACT: C3 runaway), and its time series up to
+the last checkpoint is reported as information only. The resumed copy of that run (the launcher restarts unfinished
+runs from their checkpoint) is allowed to finish or fail once; it is not rerun again.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
