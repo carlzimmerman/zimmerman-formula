@@ -70,3 +70,10 @@ not this lane (folder 3.4 MB). Resume the information runs without waiting for 1
 would take more than about 40 min in all, the long 1-D run (D4) is dropped and said so here before RESULT.md.
 Estimate at resumption: about 25 min (fifth rung for b0.4, info1d, the long run) beside about 20 min (D3 twins), two
 processes, so all are kept. The workers' disk line is changed from 157 to 152 GB.
+
+## C4 (compute note, information twins), 2026-12-05
+
+T-GRID2 drives charged speeds from 25 (dr 2e-3) to 147 (dr 1e-3), so its time step collapses; its (dr 5e-4,
+N_theta 64) run was stopped by hand after 3 min with no output, to keep the information runs near the coordinator's
+40 min. Its radial ladder therefore has two rungs (reported as such); its angular ladder (N_theta 32, 64, 128 at
+dr 1e-3) is run in full, wall time permitting, and any rung not finished by 18:35 UTC is stopped and reported missing.
