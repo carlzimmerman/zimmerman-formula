@@ -18,3 +18,14 @@ plane; the in-plane value is used as the radial field, stated as a limit).
 ratio at 40, 100, 300 and 800 kpc is printed. If this fails the word is NOT READY.
 
 Nothing else changes: no prior, threshold, scenario or word rule.
+
+## D2 (2026-12-05): information-only prints to name each route's dominant term (no word, threshold or prior changes)
+
+Added after the first full run (`kesc1.out`), because the frozen prints do not say which term dominates and the report
+asks for it. Printed beside the frozen numbers, labelled information:
+- curve (route 1): sigma(kappa)/kappa with the census prior, (i) with MWB1's 3 % normalisation term removed, (ii) with the
+  2 % model floor removed, (iii) with both removed;
+- escape (route 3), Xall at 5 %: sigma(kappa)/kappa with only one nuisance free at a time (s, h, t; the others fixed);
+- LMC reading K: sigma(kappa)/kappa with the inclination prior at 1 deg and the baryonic-mass prior at 10 % (the other
+  priors unchanged).
+None of these enters a word. The frozen words stand as printed by the first full run.
