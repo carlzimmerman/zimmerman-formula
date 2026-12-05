@@ -106,9 +106,9 @@ weak in both directions.
 
 - **A real boost.** Nothing in this lane bears on the wide pairs. What cuts against reading the window's failure as a sign of
   a boost: the window is where every gravity model predicts Newton, so a misfit there is a model or measurement problem.
-  What cuts in its favour, as far as this lane goes: none of the nine contamination components, alone or together, makes the
+  What counts for it, as far as this lane goes: none of the nine contamination components, alone or together, makes the
   close pairs look like the model.
-- **Newtonian pairs with hidden companions and other contamination.** What cuts in its favour:
+- **Newtonian pairs with hidden companions and other contamination.** What counts for it:
   - the data ask strongly for companions (f 1.5, short periods, low mass ratios) and for a blended-light RUWE term;
   - the data's RUWE distribution is broader than the model's at every separation, which points at a measurement-quality
     term the model does not have.
