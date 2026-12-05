@@ -117,7 +117,7 @@ reference has a lower median.
   undershoots it.
 - Against: D_E reads AS COMPANIONS PREDICT under every measured law. The near pairs' edge is lower than the far pairs' by about
   what screening of nearby companions predicts, while every boost reading predicts no distance difference (2.8-3.7 sigma away).
-  TP6, the boost of the size the registered gamma read, misses E by 11-13 sigma. Under the measured laws K no longer favours
+  TP6, the boost of the size the registered gamma read, misses E by 11-13 sigma. Under the measured laws K no longer points to
   any boost-like shape.
 
 **Hidden companions.**
