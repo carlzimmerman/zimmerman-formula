@@ -67,3 +67,20 @@ I = a0^2 Sum_{n >= 0} (-1)^n (n + 2) x^(n+3) / (n + 3) for x < 0.05 (cancellatio
   offset (c* = -0.99961). It is the float floor, not a reversal of the Yukawa field.
 - **Change.** T1's bite test counts zeros of g at r <= 10 / mu_K (where e^(-2 k r) = 2e-9, far above the floor) for
   both signs. The full count to 60 / mu_K is printed beside it. Nothing else in T1 changes.
+
+## D4 (before the graded run): KA4's rtol line is not met; how the words are read
+
+- **What the known-answer run showed.** At M_b 1e10, canonical, mu_K 0.1, changing rtol from 1e-9 to 1e-11 moves the
+  selected offset c* from -6.22335 to -6.22305 and the reported g / g_law by up to 5.9e-4 (at 3-30 Mpc; 1e-6 or less
+  at 0.1-0.3 Mpc). The frozen line is 1e-5, so KA4 FAILS as frozen. The window-doubling half of KA4 passes (1.8e-4
+  against 1e-3).
+- **Why.** The selection window sits hundreds of oscillations out (888 zeros of g to 60 / mu_K at this mass). The
+  phase error accumulated over them, of order rtol times the number of steps, shifts the window's mean H and so c*,
+  by about 5e-5 in units of v_L^2.
+- **Reading.** The frozen word was already NO VERDICT (D1); KA4 adds a second reason, and the run prints both. The
+  words under D1-D3 are read with this precision stated: every reported g / g_law carries an uncertainty of up to
+  about 6e-4 from the selection's integration error. The word lines are 0.01 and 0.1, and any reversal is a change of
+  sign, so a 6e-4 shift can move a word only if a reported ratio sits within 6e-4 of a line; RESULT.md checks and says
+  so.
+- **Also.** The known-answer-only run (`fmc3.py ka`) was stopped during KA4 because the main run repeats every known
+  answer; its partial log is not kept. KA1-KA3 had passed there as they pass in the main run.
