@@ -25,3 +25,30 @@ sample sizes (A 82 / 73, C 102 / 88, K 130 / 115, canonical and alt equal). No o
 or printed.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D3 (after the first forecast run; before any data run; the forecast output was not committed)
+
+**What was seen.** The first forecast (code 672f56e26e, frozen design) gave, per footing / sample: P1's predicted deficits
+for Chae's fields mean -0.002 dex, sd 0.006 dex; b_pred -0.008 to -0.010 per dex of log e_N; the Z distribution sd 0.06-0.12;
+F1 separations S of -0.1 to -0.25 (samples A and C) and -1.2 to -1.5 (sample K, local proxy); direct-comparison S 0.5-1.2
+(A, C) and 3.4-3.8 (K). **K2 FAILED** in samples A and C (Z mean +0.008 to +0.043, against a line of about 0.006-0.011), so
+K3 and K4 failed with it (they compared the F1 / tide-plant means with the planted sizes without removing the Z offset).
+No data slope was formed.
+
+**Cause.** Permuting U within tertiles of log D keeps the tertile-level mean of U, and the real residuals carry a
+tertile-level structure that the linear log D covariate does not absorb; the permutation null is then not centred on zero.
+In the direct comparison, a further offset is expected and real: delta_i(permuted U) still scales with each galaxy's own
+internal acceleration, and the residuals correlate with internal acceleration, so the no-effect expectation of s is not 0.
+
+**Changes (all forecast and data runs from here):**
+1. The permutation (Z, F1, F2, F3, tide plant, and the data run's permutation null) is a **free joint permutation** of the
+   rows (U, error, noclu, T) over the whole sample (D1's joint U-T permutation kept; the log-D tertiles dropped). log D stays in
+   the design.
+2. **K3** reads the paired difference: |mean(b_F1 - b_0) - b_pred| <= max(0.10 |b_pred|, 3 sd(b_F1 - b_0) / sqrt(R)).
+   **K4** likewise: |mean(c_T,plant - c_T,0) - beta_T / sd(T)| <= 0.10 beta_T / sd(T).
+3. **Words** take the no-effect expectation from the forecast: z0 = (b - mean b_0) / sigma_b and z1 = (b - mean b_F1) / sigma_b;
+   the sign test compares sign(b - mean b_0) with sign(mean b_F1 - mean b_0). For b, mean b_0 should now be near 0 (K2); for the
+   direct comparison the offset mean s_0 is the no-effect line and mean s_F1 the bare-law line. The numeric thresholds are
+   unchanged.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
