@@ -8,7 +8,10 @@
 #   never       : login request or redirect, HTTP 429 persisting, free disk < 150 GB, STOP_REQUEST, any other stop,
 #                 the same batch stopping the fetch twice in a row while other requests were delivered (owner decision
 #                 2026-12-05: if nothing was delivered in the 4,200 s before the stop, the whole service was refusing and
-#                 the restart goes ahead), more than 8 restarts in 24 hours -> "GAVE UP" and exit 2
+#                 the restart goes ahead) -> "GAVE UP" and exit 2
+#   cap         : at most 8 restarts in any 24 hours. A restartable stop that finds 8 already does not give up (owner
+#                 decision 2026-12-05c, "Yes, wait it out"): the watchdog waits until enough of the oldest restarts are
+#                 more than 24 hours old for the count to fall below 8, then handles the stop as usual (DEPARTURES D-EA1-L12)
 #   ends (0)    : FETCH_STATE DONE or "STOPPED: transfer cap" (the driver goes on to S5-S7), or a KEEPALIVE_STOP file
 #
 # A restart: wait 30 minutes after the stop is seen; check the state is unchanged, no fetch is alive and no STOP_REQUEST;
@@ -81,7 +84,18 @@ while true; do
   now=$(date +%s); n=0; keep=""
   for t in $restarts; do [ $((now - t)) -lt 86400 ] && { n=$((n + 1)); keep="$keep $t"; }; done
   restarts="$keep"
-  [ "$n" -ge "$MAXDAY" ] && giveup "$n restarts in the last 24 hours ($st)"
+  if [ "$n" -ge "$MAXDAY" ]; then                   # owner decision 2026-12-05c: wait for the 24 h window, then as usual
+    free_at=$(( $(printf '%s\n' $restarts | sort -n | sed -n "$((n - MAXDAY + 1))p") + 86400 ))
+    say "fetch stopped ($st); $n restarts in the last 24 hours (cap $MAXDAY): waiting until $(date -u -r "$free_at" +%Y-%m-%dT%H:%M:%SZ) for the count to fall below $MAXDAY (owner decision 2026-12-05c), then the usual cool-down"
+    while [ "$(date +%s)" -lt "$free_at" ]; do
+      [ -f "$DATA/KEEPALIVE_STOP" ] && { say "KEEPALIVE_STOP present: keepalive ends"; exit 0; }
+      [ -f "$DATA/STOP_REQUEST" ] && giveup "STOP_REQUEST present"
+      [ "$(state)" != "$st" ] && break
+      s=$(( free_at - $(date +%s) )); [ "$s" -gt "$POLL" ] && s="$POLL"; [ "$s" -gt 0 ] && sleep "$s"
+    done
+    [ "$(state)" != "$st" ] && say "FETCH_STATE changed during the wait for the 24-hour window ($(state)); not restarting"
+    continue                                         # back to the top: the state is read again and the count is below the cap
+  fi
   say "fetch stopped ($st); restart after a ${COOL} s cool-down"
   sleep "$COOL"
   [ -f "$DATA/KEEPALIVE_STOP" ] && { say "KEEPALIVE_STOP present: keepalive ends"; exit 0; }

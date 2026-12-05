@@ -1,0 +1,139 @@
+== revised watchdog (D-EA1-L12)
+A rebuild from the log (one restart 30 h ago, 176 restart then GAVE UP, 194 restart 1 h ago); a different batch stops
+  PASS A start line: 2 restarts in 24 h, last batch 'A1 batch 194'
+  PASS A different batch restarts (RESTART 3), then ends on DONE (exit 0)
+B same batch twice, nothing delivered for 5,000 s (the whole service refusing) -> restart as usual
+  PASS B logs the service-wide reading
+  PASS B restarted (RESTART 2) and ended on DONE (exit 0)
+C same batch twice, a delivery 100 s before the stop -> GAVE UP
+  PASS C GAVE UP (exit 2) naming the deliveries
+  PASS C no restart
+D a GAVE UP after the last restart clears the batch: same batch, recent delivery -> restart
+  PASS D restarted (exit 0)
+E1 the cap: 8 restarts in 24 h (rebuilt from the log), the oldest leaves the window in about 12 s -> wait, then restart
+  PASS E1 no GAVE UP
+  PASS E1 logs the wait, until the oldest restart is 24 h old
+  PASS E1 restarted as the 8th in 24 h, not before the window freed, after the cool-down, and ended on DONE (exit 0)
+E2 nine restarts in 24 h: waits until the second-oldest leaves the window
+  PASS E2 logs 9 restarts and waits for the second-oldest
+  PASS E2 restarted (RESTART 8) and ended on DONE (exit 0)
+E3 KEEPALIVE_STOP during the wait -> the watchdog ends (exit 0), no restart
+  PASS E3 ended on KEEPALIVE_STOP during the wait (exit 0), no restart
+E4 STOP_REQUEST during the wait -> GAVE UP (exit 2)
+  PASS E4 GAVE UP on STOP_REQUEST during the wait (exit 2)
+E5 FETCH_STATE changes during the wait (another hand ended it: DONE) -> no restart, the watchdog ends (exit 0)
+  PASS E5 logs the change, ends on DONE (exit 0), no restart
+F unchanged stops: login request -> GAVE UP
+  PASS F login stop not restarted (exit 2)
+RESULT: 16 PASS, 0 FAIL
+
+== twin: the L11 watchdog (origin da37a9eafc) on the same tests
+A rebuild from the log (one restart 30 h ago, 176 restart then GAVE UP, 194 restart 1 h ago); a different batch stops
+  PASS A start line: 2 restarts in 24 h, last batch 'A1 batch 194'
+  PASS A different batch restarts (RESTART 3), then ends on DONE (exit 0)
+B same batch twice, nothing delivered for 5,000 s (the whole service refusing) -> restart as usual
+  PASS B logs the service-wide reading
+  PASS B restarted (RESTART 2) and ended on DONE (exit 0)
+C same batch twice, a delivery 100 s before the stop -> GAVE UP
+  PASS C GAVE UP (exit 2) naming the deliveries
+  PASS C no restart
+D a GAVE UP after the last restart clears the batch: same batch, recent delivery -> restart
+  PASS D restarted (exit 0)
+E1 the cap: 8 restarts in 24 h (rebuilt from the log), the oldest leaves the window in about 12 s -> wait, then restart
+  FAIL E1 no GAVE UP
+      2026-12-05T14:21:35Z RESTART 1 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 301)
+      2026-12-05T13:21:35Z RESTART 2 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 302)
+      2026-12-05T12:21:35Z RESTART 3 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 303)
+      2026-12-05T11:21:35Z RESTART 4 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 304)
+      2026-12-05T10:21:35Z RESTART 5 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 305)
+      2026-12-05T09:21:35Z RESTART 6 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 306)
+      2026-12-05T08:21:35Z RESTART 7 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 307)
+      2026-12-04T15:21:47Z RESTART 8 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 308)
+      2026-12-05T15:21:36Z keepalive start (pid 17668); poll 1 s, cool-down 2 s, at most 8 restarts in 24 h; from the log: 8 restarts in 24 h, last restart's batch 'A1 batch 308'
+      2026-12-05T15:21:36Z GAVE UP: 8 restarts in the last 24 hours (STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 400)); the fetch stays stopped; the owner or lead decides
+  FAIL E1 logs the wait, until the oldest restart is 24 h old
+      2026-12-05T14:21:35Z RESTART 1 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 301)
+      2026-12-05T13:21:35Z RESTART 2 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 302)
+      2026-12-05T12:21:35Z RESTART 3 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 303)
+      2026-12-05T11:21:35Z RESTART 4 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 304)
+      2026-12-05T10:21:35Z RESTART 5 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 305)
+      2026-12-05T09:21:35Z RESTART 6 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 306)
+      2026-12-05T08:21:35Z RESTART 7 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 307)
+      2026-12-04T15:21:47Z RESTART 8 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 308)
+      2026-12-05T15:21:36Z keepalive start (pid 17668); poll 1 s, cool-down 2 s, at most 8 restarts in 24 h; from the log: 8 restarts in 24 h, last restart's batch 'A1 batch 308'
+      2026-12-05T15:21:36Z GAVE UP: 8 restarts in the last 24 hours (STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 400)); the fetch stays stopped; the owner or lead decides
+  FAIL E1 restarted as the 8th in 24 h, not before the window freed, after the cool-down, and ended on DONE (exit 0)
+      2026-12-05T14:21:35Z RESTART 1 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 301)
+      2026-12-05T13:21:35Z RESTART 2 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 302)
+      2026-12-05T12:21:35Z RESTART 3 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 303)
+      2026-12-05T11:21:35Z RESTART 4 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 304)
+      2026-12-05T10:21:35Z RESTART 5 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 305)
+      2026-12-05T09:21:35Z RESTART 6 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 306)
+      2026-12-05T08:21:35Z RESTART 7 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 307)
+      2026-12-04T15:21:47Z RESTART 8 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 308)
+      2026-12-05T15:21:36Z keepalive start (pid 17668); poll 1 s, cool-down 2 s, at most 8 restarts in 24 h; from the log: 8 restarts in 24 h, last restart's batch 'A1 batch 308'
+      2026-12-05T15:21:36Z GAVE UP: 8 restarts in the last 24 hours (STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 400)); the fetch stays stopped; the owner or lead decides
+E2 nine restarts in 24 h: waits until the second-oldest leaves the window
+  FAIL E2 logs 9 restarts and waits for the second-oldest
+      2026-12-05T14:21:36Z RESTART 1 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 301)
+      2026-12-05T13:21:36Z RESTART 2 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 302)
+      2026-12-05T12:21:36Z RESTART 3 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 303)
+      2026-12-05T11:21:36Z RESTART 4 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 304)
+      2026-12-05T10:21:36Z RESTART 5 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 305)
+      2026-12-05T09:21:36Z RESTART 6 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 306)
+      2026-12-05T08:21:36Z RESTART 7 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 307)
+      2026-12-04T15:21:50Z RESTART 8 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 308)
+      2026-12-04T15:21:42Z RESTART 9 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 309)
+      2026-12-05T15:21:36Z keepalive start (pid 17790); poll 1 s, cool-down 2 s, at most 8 restarts in 24 h; from the log: 9 restarts in 24 h, last restart's batch 'A1 batch 309'
+      2026-12-05T15:21:36Z GAVE UP: 9 restarts in the last 24 hours (STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 401)); the fetch stays stopped; the owner or lead decides
+  FAIL E2 restarted (RESTART 8) and ended on DONE (exit 0)
+      2026-12-05T14:21:36Z RESTART 1 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 301)
+      2026-12-05T13:21:36Z RESTART 2 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 302)
+      2026-12-05T12:21:36Z RESTART 3 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 303)
+      2026-12-05T11:21:36Z RESTART 4 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 304)
+      2026-12-05T10:21:36Z RESTART 5 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 305)
+      2026-12-05T09:21:36Z RESTART 6 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 306)
+      2026-12-05T08:21:36Z RESTART 7 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 307)
+      2026-12-04T15:21:50Z RESTART 8 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 308)
+      2026-12-04T15:21:42Z RESTART 9 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 309)
+      2026-12-05T15:21:36Z keepalive start (pid 17790); poll 1 s, cool-down 2 s, at most 8 restarts in 24 h; from the log: 9 restarts in 24 h, last restart's batch 'A1 batch 309'
+      2026-12-05T15:21:36Z GAVE UP: 9 restarts in the last 24 hours (STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 401)); the fetch stays stopped; the owner or lead decides
+E3 KEEPALIVE_STOP during the wait -> the watchdog ends (exit 0), no restart
+  FAIL E3 ended on KEEPALIVE_STOP during the wait (exit 0), no restart
+      2026-12-05T14:21:36Z RESTART 1 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 301)
+      2026-12-05T13:21:36Z RESTART 2 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 302)
+      2026-12-05T12:21:36Z RESTART 3 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 303)
+      2026-12-05T11:21:36Z RESTART 4 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 304)
+      2026-12-05T10:21:36Z RESTART 5 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 305)
+      2026-12-05T09:21:36Z RESTART 6 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 306)
+      2026-12-05T08:21:36Z RESTART 7 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 307)
+      2026-12-04T16:21:36Z RESTART 8 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 308)
+      2026-12-05T15:21:36Z keepalive start (pid 17910); poll 1 s, cool-down 2 s, at most 8 restarts in 24 h; from the log: 8 restarts in 24 h, last restart's batch 'A1 batch 308'
+      2026-12-05T15:21:36Z GAVE UP: 8 restarts in the last 24 hours (STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 402)); the fetch stays stopped; the owner or lead decides
+E4 STOP_REQUEST during the wait -> GAVE UP (exit 2)
+  FAIL E4 GAVE UP on STOP_REQUEST during the wait (exit 2)
+      2026-12-05T14:21:40Z RESTART 1 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 301)
+      2026-12-05T13:21:40Z RESTART 2 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 302)
+      2026-12-05T12:21:40Z RESTART 3 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 303)
+      2026-12-05T11:21:40Z RESTART 4 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 304)
+      2026-12-05T10:21:40Z RESTART 5 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 305)
+      2026-12-05T09:21:40Z RESTART 6 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 306)
+      2026-12-05T08:21:40Z RESTART 7 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 307)
+      2026-12-04T16:21:40Z RESTART 8 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 308)
+      2026-12-05T15:21:40Z keepalive start (pid 18030); poll 1 s, cool-down 2 s, at most 8 restarts in 24 h; from the log: 8 restarts in 24 h, last restart's batch 'A1 batch 308'
+      2026-12-05T15:21:40Z GAVE UP: 8 restarts in the last 24 hours (STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 403)); the fetch stays stopped; the owner or lead decides
+E5 FETCH_STATE changes during the wait (another hand ended it: DONE) -> no restart, the watchdog ends (exit 0)
+  FAIL E5 logs the change, ends on DONE (exit 0), no restart
+      2026-12-05T14:21:44Z RESTART 1 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 301)
+      2026-12-05T13:21:44Z RESTART 2 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 302)
+      2026-12-05T12:21:44Z RESTART 3 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 303)
+      2026-12-05T11:21:44Z RESTART 4 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 304)
+      2026-12-05T10:21:44Z RESTART 5 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 305)
+      2026-12-05T09:21:44Z RESTART 6 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 306)
+      2026-12-05T08:21:44Z RESTART 7 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 307)
+      2026-12-04T16:21:44Z RESTART 8 in 24 h: fetch pid seeded driver pid seeded after: STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 308)
+      2026-12-05T15:21:44Z keepalive start (pid 18151); poll 1 s, cool-down 2 s, at most 8 restarts in 24 h; from the log: 8 restarts in 24 h, last restart's batch 'A1 batch 308'
+      2026-12-05T15:21:44Z GAVE UP: 8 restarts in the last 24 hours (STOPPED: DataLink refused the connection (reset before any byte) for 4200 s (A1 batch 404)); the fetch stays stopped; the owner or lead decides
+F unchanged stops: login request -> GAVE UP
+  PASS F login stop not restarted (exit 2)
+RESULT: 8 PASS, 8 FAIL

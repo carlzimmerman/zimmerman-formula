@@ -391,3 +391,30 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
    watchdog (started 20:55 UTC on 12-04) is ended and the new one started while the fetch runs. Batch 194 had in fact been
    delivered at 01:24 UTC, before the owner's word. Swapped at 02:13 UTC; the new watchdog's start line reads "from the
    log: 3 restarts in 24 h, last restart's batch 'A1 batch 194'".
+
+## D-EA1-L12 (lead, owner decision 2026-12-05c "Yes, wait it out", about 15:13 UTC): at the 8-a-day cap the watchdog waits for the 24-hour window
+
+1. **Decision** `prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-05c_DR4EA1_WAIT_OUT_RESTART_CAP.md`, committed alone
+   before the code (origin 2676909a3c). On 12-05 ESA's DataLink refused most requests: 25 stars delivered in the 6 hours
+   before 15:06 UTC, 200 in 12 hours, 900 in 24 hours (about 88 an hour over the 48 hours before); 5,220 of 39,961 planned
+   stars in. The fetch stopped on the refusal rule at 00:45, 03:38, 05:48, 12:27 and 15:00 UTC, with watchdog restarts at
+   01:15, 04:08, 06:19 and 12:57 UTC (and 17:28 and 22:45 UTC on 12-04). Under D-EA1-L07 / L11 a ninth restart within
+   24 hours is refused (GAVE UP): if ESA kept refusing, that would have happened at about 21:00 UTC on 12-05.
+2. **Code** (`ea1a_keepalive.sh`): a restartable stop that finds 8 or more restarts in the last 24 hours no longer gives
+   up. The watchdog logs the time at which enough of the oldest restarts are more than 24 hours old for the count to fall
+   below 8, waits until then (polling every 300 s), and goes back to the top of its loop, where the stop is handled as
+   usual (the same-batch rule, the 30-minute cool-down, the restart). During the wait it still ends on `KEEPALIVE_STOP`,
+   still gives up on `STOP_REQUEST`, and does not restart if `FETCH_STATE` changes. The cap of 8 restarts in any 24 hours
+   stays. Unchanged: the cool-down, the restartable stops, the same-batch rule of D-EA1-L11 and every stop that waits for
+   the owner; route, 2 connections, 25 ids, back-off, samples, fetch order, thresholds and words.
+3. **Tests** (`test_ea1a_keepalive_l12.sh` with the stand-ins of D-EA1-L11; output `test_ea1a_keepalive_l12.out`;
+   scratch directories, no network, the real processes never matched): the revised watchdog passes 16 of 16. A to D and F
+   are L11's tests, unchanged. E1 to E5 replace L11's test E, which expected GAVE UP at the cap: 8 restarts in 24 h,
+   oldest leaving the window in 12 s (waits, logs the right time, restarts as the 8th after the window frees and the
+   cool-down); 9 restarts (waits for the second-oldest); `KEEPALIVE_STOP`, `STOP_REQUEST` and a changed `FETCH_STATE`
+   during the wait (ends, gives up, does not restart). The same tests on the watchdog it replaces (L11, origin da37a9eafc)
+   pass A to D and F and fail all 8 checks of E1 to E5, as they must. A first run of the test file failed E1 and E2 for
+   two faults in the test, not in the watchdog: the script's clock was read once at its start, so after tests A to D the
+   seeded oldest restart was already outside the window, and the pattern for a real restart needed a pid the stand-in
+   fetch no longer had. Both fixed (a fresh clock per E test; a pattern that excludes only the seeded lines) before the
+   run archived here.
