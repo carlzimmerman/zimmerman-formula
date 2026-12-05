@@ -107,7 +107,8 @@ L and N items are numbered L1, L2, ... and N1, N2, ... in table order; the secon
      mass model: no halo, potential, mass or cosmology enters (read twice).
    - **N5:** for M31 and M33, systemic line-of-sight velocities fixed (-300, -180 km/s) and rotation-curve shape fixed
      (r0 = 6.85 and 1.47 kpc, alpha = 2) to "approximately literature-consistent values" (Sect. 4.1, Table 4; read
-     twice; source of r0 NOT READ). The quoted v0 depends on these.
+     twice; source of r0 NOT READ). The quoted v0 depends on these. Second pass: the page gives r0 in degrees,
+     0.5 deg (M31) and 0.1 deg (M33); at the fixed distances these are 6.85 and 1.47 kpc, so the two reads agree.
 3. **Model-neutral re-read.** Best-fit parameters (Table 4) and bin layouts (Table 5) are given; whether binned
    rotation curves are released (Sect. 7) is NOT READ.
 4. **Record rows.** None named by the scans.
