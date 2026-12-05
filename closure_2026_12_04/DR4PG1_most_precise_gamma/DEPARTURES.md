@@ -34,4 +34,12 @@ part's log is work/cal_part1.log. What had been seen: mock-sky fit progress line
 calibration summary and no data velocity. After the restart swap use stayed flat (1.93 GB, no new swap-outs) with about
 14 GB resident for the 7 processes; more than 200 GB free on /. Nothing else changes.
 
+## D3 (2026-12-04, during the calibration fits, before any data number): compute only, 6 -> 4 processes
+
+About 28 minutes after D2 the swap in use had grown from 1.93 to 3.78 GB (of 4.1 GB; about 158,000 new swap-outs); another
+program outside this lane held about 29 GB resident. Following the coordinator's rule (drop back to 4 if swap grows), the
+stage was stopped cleanly after 571 of 712 chunks (no partial files) and restarted with `--nproc 4` under nice 10; the
+second part's log is work/cal_part2.log. In-flight L3 chunks were recomputed from the start (deterministic, so no number
+changes). What had been seen: progress lines only; no calibration summary, no data velocity.
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
