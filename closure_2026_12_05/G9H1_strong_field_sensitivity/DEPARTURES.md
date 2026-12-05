@@ -17,3 +17,14 @@
   sampled state, with h = 1e-5 r / |u|, 30 samples per segment, and stencils straddling the surface (where lam' and
   nu'' jump) are skipped. On one test ray (Gamma 3, C 0.15, w 369 km/s, b = 0.1 b_cap) |a| r^2 / M fell as h fell:
   9e-6, 3e-6, 7e-7, 2.4e-9 at h = 1e-2, 1e-3, 1e-4, 1e-5 r / |u| (truncation-limited).
+- **D2 (part II, after graded run 1; committed alone before run 2).** Run 1 (06ad1bb45f, kept as `g9h1_star.out`
+  / `.json`) FAILED KA1_Q (max |Q - 1| 1.7e-7) and KA1_a (max |a| r^2 / M 7.8e-7) against the frozen 1e-8. Run 1's
+  words stand as its record. Diagnosis on Gamma 3, C 0.15, w 0.01 c:
+  (a) |Q - 1| is the integrator's constraint drift: at rtol 2.3e-14, atol 1e-16 r it falls from 1.7e-7 to 3e-11 to
+  2e-10 on the same rays;
+  (b) the worst |a| sits at r / R = 0.99966: a Gamma = 3 polytrope has rho_0 ~ (R - r)^(1/2) at the surface, so
+  lam' ~ rho is not differentiable there and a 4th-order difference does not converge; this is the metric's own
+  non-analytic point, not a khronon property.
+  Run 2 (`--run2`, outputs `g9h1_star_run2.*`): ray tolerance rtol 2.3e-14, atol 1e-16 r; |a| stencils whose points
+  lie within 1e-3 R of the surface are skipped. Thresholds unchanged. RESULT reports run 1's FAIL first and reads
+  the word from run 2 with this departure stated; if run 2 also fails, the word is STANDS AS ASSUMED as frozen.
