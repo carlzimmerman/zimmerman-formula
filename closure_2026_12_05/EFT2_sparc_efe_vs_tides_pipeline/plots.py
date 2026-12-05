@@ -31,7 +31,7 @@ def plot_a(P, out, title):
     cb = fig.colorbar(sc, ax=ax, pad=0.02); cb.set_label(r"$\log_{10} T_i$ (tidal / internal acceleration at $R_{\max}$)")
     ax.set_xlabel(r"$\log_{10} e_i$  (catalogue field, baryons, units of $a_0$)")
     ax.set_ylabel(r"$\Delta_i$ = outer $\langle\log_{10}(g_{\rm obs}/g_{\rm iso})\rangle$  [dex]")
-    ax.set_title(title); ax.grid(color=GRID, lw=0.5); ax.legend(loc="lower left", frameon=False, fontsize=8.5)
+    ax.set_title(title); ax.grid(color=GRID, lw=0.5); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, frameon=False, fontsize=8.5)
     save(fig, out, "plot_a_delta_vs_e")
 
 
@@ -51,15 +51,17 @@ def plot_b(P, fc, out, title):
     cs = ax.contour(xc, yc, Hs.T, levels=sorted([l95, l68]), colors=[DARK, DARK], linewidths=[1.0, 1.8], linestyles=["--", "-"])
     ax.axvline(0, color="#777777", lw=0.9, ls=":"); ax.axhline(0, color="#777777", lw=0.9, ls=":")
     ax.plot([P["b"][1]], [P["b"][2]], "o", color=DARK, ms=5)
+    ax.set_ylim(ax.get_ylim()[0], ax.get_ylim()[1] + 0.35 * (ax.get_ylim()[1] - ax.get_ylim()[0]))
     ax.annotate("data", (P["b"][1], P["b"][2]), xytext=(8, 6), textcoords="offset points", color=INK, fontsize=8.5)
-    offs = {"a_angle_average": (-80, 22), "b_actual_1d": (12, -24), "c_chae2020_fit": (14, 18)}
-    for k, d in fc["formulas"].items():
+    xr = ax.get_xlim(); yr = ax.get_ylim()
+    for i, (k, d) in enumerate(fc["formulas"].items()):
         ax.plot([d["b_EFE"]], [d["b_tidal"]], marker="x", color=INK, ms=7, mew=1.6)
-        ax.annotate(f"planted {LABELS[k]}", (d["b_EFE"], d["b_tidal"]), xytext=offs.get(k, (10, 10)), textcoords="offset points",
-                    fontsize=8, color=INK, arrowprops=dict(arrowstyle="-", color="#555555", lw=0.6))
+        tx = xr[0] + 0.36 * (xr[1] - xr[0]); ty = yr[1] - (0.10 + 0.08 * i) * (yr[1] - yr[0])
+        ax.annotate(f"planted, bare law {LABELS[k]}: ({d['b_EFE']:+.4f}, {d['b_tidal']:+.4f})", (d["b_EFE"], d["b_tidal"]), xytext=(tx, ty),
+                    textcoords="data", fontsize=7.5, color=INK, va="center", arrowprops=dict(arrowstyle="-", color="#777777", lw=0.5))
     ax.plot([], [], color=DARK, lw=1.8, label="68 % contour"); ax.plot([], [], color=DARK, lw=1.0, ls="--", label="95 % contour")
     ax.set_xlabel(r"$b_{\rm EFE}$  [dex per dex of $e$]"); ax.set_ylabel(r"$b_{\rm tidal}$  [dex per dex of $T$]")
-    ax.set_title(title); ax.grid(color=GRID, lw=0.5); ax.legend(loc="upper right", frameon=False, fontsize=8)
+    ax.set_title(title); ax.grid(color=GRID, lw=0.5); ax.legend(loc="lower left", frameon=False, fontsize=8)
     save(fig, out, "plot_b_bootstrap_contours")
 
 
@@ -97,5 +99,5 @@ def plot_c(P, out, title, outer_points, T_LOW):
 
 def make_all(P, fc, out, T_LOW, g_iso, outer_points):
     n = len(P["S"]); a0 = P["a0"]
-    t = f"{n} SPARC galaxies (pasted cuts), canonical footing a0 = {a0:.3e} m/s$^2$"
-    plot_a(P, out, "(a) " + t); plot_b(P, fc, out, "(b) joint bootstrap, " + t); plot_c(P, out, "(c) stacked outer curves, " + t, outer_points, T_LOW)
+    t = f"{n} SPARC galaxies (pasted cuts), canonical footing a$_0$ = {a0:.3e} m/s$^2$"
+    plot_a(P, out, "(a) " + t); plot_b(P, fc, out, "(b) joint bootstrap (5,000)\n" + t); plot_c(P, out, "(c) stacked outer curves\n" + t, outer_points, T_LOW)
