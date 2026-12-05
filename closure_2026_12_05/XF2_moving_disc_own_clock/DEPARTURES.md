@@ -36,3 +36,14 @@ moved to work/dev_runs_D1, git-ignored) and in static solves of three cells. No 
    shell by the front and passes through the spheres).
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D2 (2026-12-05, before the known-answer script ran): KA3 (b) and (c) made exact
+
+1. **KA3 (b).** Q_enc(r >= 30 R_A) mixes the inner region, where the body's field exceeds the host's and the nonlinear
+   and linear phantoms must differ, with the far field. The known answer is put where it is a known answer: the charge
+   in the shell 60-120 R_A of the hosted point mass on a grid with r_out = 300 R_A (g_N/g_ext <= 0.006 there), nonlinear
+   static solve against XF1's linear FVForces.static_start on the same grid, line 3 %.
+2. **KA3 (c).** The 5 % line applies to the rotation speed: V_static / V_law = sqrt(g_static / g_law) in the plane at
+   5 R_d, isolated disc.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
