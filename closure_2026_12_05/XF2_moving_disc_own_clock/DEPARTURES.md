@@ -118,3 +118,24 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. 
    computed. Two finished grid-A runs of M1e+08_w150 (canonical H, U) are not graded.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D7 (2026-12-05, before the affected runs): every phantom-carrying run without lag; grid cut to 5 cells; stall guard; comparisons trimmed
+
+1. **Cadence.** The grid-A H run of M1e+09_w150 (canonical; Gamma10 2.25, so XF1's cadence under D6) ran away at
+   t = 108.6 when the standing-clock front reached the centre (first-cell charge -3e18 rho_h at the upstream axis, net
+   force 1.3e3 w^2/R_A, speed 8e16 w). The same run without lag (forces at both RK stages) passed t = 110 with maximum
+   speed 1.01 w. The front compresses the charge, so the static-state Gamma underestimates the lag growth during the
+   run. Rule now: every run carrying a phantom (H, HM, T2, T3, the point-mass runs) recomputes the forces at both RK
+   stages; U runs keep XF1's cadence (their charge stays near the background). The finished C1 at-rest runs at XF1's
+   cadence (eight, all within 2.2e-3 of 1) are kept: lag only adds growth, so they are the harsher hold. Superseded:
+   M1e+08_w90 canonical H A, M1e+10_w250 canonical H A (partial), the two debug runs; moved to work/dev_runs_D1.
+2. **Grid cut (section 11 rule, again).** At the lag-free cost (about 20 min per grid-A H run) seven cells do not fit.
+   Kept, the five nearest gpar 0.25: M1e+10_w250 (0.273), M1e+09_w150 (0.159), M1e+11_w430 (0.439), M1e+09_w90
+   (0.441), M1e+08_w90 (0.093). Cut in addition to D6: M1e+10_w430 (0.092) and M2e+11_w430 (0.702). Graded gpar range:
+   0.09-0.44; above 0.44 nothing is computed.
+3. **Stall guard.** A run whose time step falls below 1e-6 R_A/w stops and is recorded as stalled; its cell's word is
+   NOT DECIDED (ARTEFACT: C3 runaway).
+4. **Comparisons trimmed.** Point-mass comparison at M_b 1e10 and 1e11 only (canonical); HM at M1e+10_w250 only
+   (canonical). T2 and T3 unchanged.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
