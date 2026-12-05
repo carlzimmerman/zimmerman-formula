@@ -10,7 +10,7 @@ import os, re, subprocess, sys
 import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-PIN = "e9fb87e02a627f7a0320abe612d4527895125840"          # origin/main when the document was written (2026-12-05)
+PIN = "d5206cebf4e4c45b29b3ce86f945cdea591dc9e9"          # origin/main after the G8 package (2026-12-05)
 DOC = os.path.join(HERE, "FORM_B_RELATIVISTIC_THEORY.md")
 MUT = "--mutate" in sys.argv; OUT = []; N = [0, 0]
 def P(s): print(s); OUT.append(s)
@@ -65,7 +65,11 @@ Q = [("R01", CF, "The metric, one clock field that picks a slicing, and a polari
      ("R34", P70, r"An isolated point Sun reaches only 0.71/0.67 of the law at $10^3L_\star$, so whether a galaxy built from screened stars shows the law is open."),
      ("R35", P70, r"$\kappa$ is fitted; a Lean proof shows that it is not derivable from the programme's premises."),
      ("R36", TAB, "covariant field equations derived and certified"),
-     ("R37", "closure_2026_12_03/STF1_stiffness_point_repair/FROZEN_CRITERIA.md", "XJ1 exact junction, L* 25 pc, eta 1, f_hot 5.41, n 6, b rho_DE")]
+     ("R37", "closure_2026_12_03/STF1_stiffness_point_repair/FROZEN_CRITERIA.md", "XJ1 exact junction, L* 25 pc, eta 1, f_hot 5.41, n 6, b rho_DE"),
+     ("R38", "closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md", "**PASSES, with limits.**"),
+     ("R39", "closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md", "Criterion A, the light cone, reads **FAILS** for form B and for every theory of its family"),
+     ("R40", "closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md", "Counts on both footings become 10 PASSES (G1, G3, G4, G5, G6, G7, G8, G9, G12, G14), 5 FAILS (G0, G2, G10, G11, G13), 1 NOT DECIDED (G15)."),
+     ("R41", "closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md", "The choice of criterion was made **after the row had been graded** under criterion A")]
 
 doc = open(DOC).read(); doc_flat = re.sub(r"\s+", " ", doc)
 def in_doc(s):

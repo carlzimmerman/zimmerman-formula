@@ -185,8 +185,10 @@ certified" [R36] (ARA3, sub-row G0a).
 ## 7. The theory regime by regime: which equation, and the word it earns
 
 Gate words are ARA3's table (`closure_2026_12_03/ARA3_action_search_all_gates/formB_full_gates/TABLE.md`), unchanged at
-P9. The open-decisions page written after FBR1 says: "**9 PASSES, 6 FAILS, 1 NOT DECIDED.** The batch moved no gate
-word, and the name is not earned." [R26]
+P9 (the open-decisions page written after FBR1: "**9 PASSES, 6 FAILS, 1 NOT DECIDED.** The batch moved no gate word, and
+the name is not earned." [R26]). G8 is the exception. It reads by the owner's G8 package
+(`closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md`, the owner's "Yes, adopt it", about 02:35 UTC on
+2026-12-05).
 Cosmology rows are STF2's at P9.
 
 | regime | what governs it | prediction | word |
@@ -203,16 +205,22 @@ Cosmology rows are STF2's at P9.
 | **Cosmological background** | FRW with P = 0: "$\bar Q=1+I_0/(2\mu_K^2a^3)$ and a dust-like $\rho\propto a^{-3}(1+w_0/a^3)$." [R30]; at P9 the stiff part is negligible | dust, 5.41 times the baryons | G14 PASSES (by construction: 5.41 is fitted to the CMB) |
 | **Early universe at P9** | the same, at mu_K = 1e9 per Mpc | BBN stiff phase 5.3e-6 (line 0.067); DESI DR2 BAO (carried from CSA1, because STF2's absolute-BAO check failed); DESI DR1 f sigma8; PR4 CMB-lensing amplitude 0.993 +- 0.024 | STF2: "P9 passes 7 of the 8 data rows" [R31]; KiDS S8 FAILS (sigma8 0.827, 5.6 widths above raw KiDS) |
 | **Lyman-alpha forest** | rule 6's third caustic | holds at flux level, blind, fragile to the gas smoothing scale | not a gate; at matter level (the older gate) it PASSES canonical and FAILS alt |
-| **Health** | the quadratic action | no ghost (H1); gradient stability not decided (H2); instantaneous constraints (H3) | G8 FAILS on H3 read as light-cone causality; PASSES if read as one global time (the owner's open choice) |
+| **Health** | the quadratic action | no ghost (H1); no gradient instability, with limits (H2); instantaneous constraints on each slice (H3) | **G8 PASSES, by the owner's G8 package**: G8a PASSES; G8b "**PASSES, with limits.**" [R38]; G8c PASSES by one global time. Printed beside it: "Criterion A, the light cone, reads **FAILS** for form B and for every theory of its family" [R39]. The criterion was chosen after grading |
 | **Dark-matter particle** | none | cold dark energy is a field component | G7 PASSES |
 
-**The count at P9, both footings:**
-- PASSES: G1, G3, G4, G5, G6, G7, G9, G12, G14 (9);
-- FAILS: G0, G2, G8, G10, G11, G13 (6);
+**The count at P9, both footings, with the G8 package:**
+- PASSES: G1, G3, G4, G5, G6, G7, G8, G9, G12, G14 (10);
+- FAILS: G0, G2, G10, G11, G13 (5);
 - NOT DECIDED: G15 (1).
 
-The record's line: "**Counts, both footings.** PASSES: G1, G3, G4, G5, G6, G7, G9, G12, G14 (9). FAILS: G0, G2, G8,
-G10, G11, G13 (6)." [R32]
+The decision's line: "Counts on both footings become 10 PASSES (G1, G3, G4, G5, G6, G7, G8, G9, G12, G14), 5 FAILS
+(G0, G2, G10, G11, G13), 1 NOT DECIDED (G15)." [R40]
+
+**Before the decision,** the frozen table's count stood as follows: "**Counts, both footings.** PASSES: G1, G3, G4, G5,
+G6, G7, G9, G12, G14 (9). FAILS: G0, G2, G8, G10, G11, G13 (6)." [R32]
+- G8 moved by the owner's choice of what the gate grades. Two parts are choices and one is a calculation with its
+  review.
+- The frozen table is left as committed.
 
 ## 8. Limits stated with the theory
 
@@ -223,13 +231,17 @@ These are stated wherever the action is stated.
    ordinary gas shocks after about sqrt(a / Pi) of a crossing time (AC20, as the Pi^6 decision states). Weak or shock
    solutions are not graded.
 2. **Causality.** The P equation and the lapse equation are constraints on each slice, so they act instantaneously
-   along it. The signal is about 1e-67 m/s at 3 light-seconds from 1000 kg moving at 1 m/s (ARA3 G8c). Read against the
-   light cone, H3 FAILS. Read against one global time, it PASSES. Which reading grades it is the owner's open decision.
+   along it. The signal is about 1e-67 m/s at 3 light-seconds from 1000 kg moving at 1 m/s (ARA3 G8c).
+   - The owner's G8 package grades H3 by one global time, with no closed signal loops: PASSES.
+   - Read against the light cone it FAILS, for form B and its whole family, and that line is printed beside the word.
+   - "The choice of criterion was made **after the row had been graded** under criterion A" [R41].
 3. **Screened stars and the law.** "An isolated point Sun reaches only 0.71/0.67 of the law at $10^3L_\star$, so whether
    a galaxy built from screened stars shows the law is open." [R34]
 4. **Rule 6 is load-bearing everywhere at P9.** It is adopted, not derived, and without it the family is EMPTY (RPS1).
    - At P9 the K(Q) dust is Jeans-unstable inside the Solar System at every wavelength above about 1,300 AU, with an
-     e-fold of about 55 Myr. Only rule 6 keeps it out (the owner's open decision 2 asks whether G8 grades this).
+     e-fold of about 55 Myr. Only rule 6 keeps it out. The G8 package leaves this branch out of G8 and charges it to
+     G0. G8b's own limits travel with its word: a positive floor on the graded domains only; a linear test only; the
+     P9 word rests on the mu_K = 0 operator bound.
    - In galaxies, too, the law holds by rules 4 and 6, not as a static solution of the action at P9 (section 7).
 5. **The fitted and chosen numbers** of section 5 carry no predictive weight as fits.
 
@@ -257,12 +269,15 @@ frozen.
 - The Gaia DR4 wide-binary label read UNDECIDED on both footings: survival, never confirmation.
 - The Milky Way seal read NOT DIAGNOSTIC, and the like-for-like test LEVEL.
 
-**The owner's open decisions** (`closure_2026_12_03/OWNER_DECISIONS_OPEN_2026-12-03.md`):
-1. which causality criterion grades H3 (light cone or one global time);
-2. whether G8 grades the cold component's Jeans instability inside the Solar System at P9;
-3. the G2 / G15 wording: both are Arm A's gates by construction, so a screened form can never pass both;
-4. an erratum to scorecard rows 12 and 13;
-5. whether the red-team words enter the gate table.
+**The owner's open decisions** (`closure_2026_12_03/OWNER_DECISIONS_OPEN_2026-12-03.md`). Items 1 and 2 there, the
+causality criterion and the Jeans branch, were decided by the G8 package. Three remain:
+1. the G2 / G15 wording: both are Arm A's gates by construction, so a screened form can never pass both;
+2. an erratum to scorecard rows 12 and 13;
+3. whether the red-team words enter the gate table.
+
+**Health questions the G8 package leaves open and named:**
+- the nonlinear test of the blend;
+- whether a vanishing sound speed far from the source is a strong-coupling problem.
 
 **What would make it a derived theory, not a specified one** (none exists in the record):
 - an action outside form B's family whose solutions place the cold charge as rules 5 and 6 do;
@@ -284,11 +299,11 @@ It gives a defined prediction in every regime:
 - galaxies follow the law inside the third caustic, by rules 4 and 6 at P9;
 - the cosmology is dust at 5.41 times the baryons.
 
-It passes 9 of the 16 gates and fails 6:
+It passes 10 of the 16 gates and fails 5. G8 PASSES by the owner's package, by one global time, with the light-cone
+fail printed beside it. The 5 fails are:
 - G0, because rules 5 and 6 are rules, not solutions of the action, and rule 6 is not constructible in its family
   (member sense);
 - G2, Arm A's wide-binary band;
-- G8, instantaneous constraints read against the light cone;
 - G10, low-surface-brightness discs;
 - G11, KiDS lensing beyond 0.5 Mpc;
 - G13, the outer cluster shear.
