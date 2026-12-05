@@ -1,0 +1,8 @@
+sympy linearisation vs the coded 3 x 3 symbol (9 entries, a concrete background and mode): max |diff| = 0.00e+00
+K1 uniform gas at rest, k = 50, c = 1.3: sigma = [-0.-65.j  0. +0.j  0.+65.j] (expect 0, +-i 65)
+K1 moving gas V = 0.4: sigma = [-0.-85.j -0.-20.j  0.+45.j] expect [0.-85.j 0.-20.j 0.+45.j] -> PASS
+K2 planted h' = -1 (c^2 < 0): max Re sigma at |k| 1e1, 1e3, 1e5 = ['10', '1000', '1e+05'] -> UNBOUNDED (bites)
+form_b0.8: c from 3.00e-09; max Re sigma rise from |k| 1e5 to 1e8 (relative, worst point) 1.80e-06; worst (max Re sigma(1e8) - beta)/|beta| -1.35e-06; beta range [8.53e-06, 75.9], beta at x = 5e-5: 8.53e-06 -> BOUNDED
+form_b0.4: c from 1.20e-08; max Re sigma rise from |k| 1e5 to 1e8 (relative, worst point) 1.21e-05; worst (max Re sigma(1e8) - beta)/|beta| -6.11e-07; beta range [9.65e-06, 124], beta at x = 5e-5: 9.65e-06 -> BOUNDED
+m6: c from 4.73e-10; max Re sigma rise from |k| 1e5 to 1e8 (relative, worst point) 9.81e-08; worst (max Re sigma(1e8) - beta)/|beta| -8.63e-05; beta range [8.45e-06, 6.14], beta at x = 5e-5: 8.45e-06 -> BOUNDED
+soft side (h = 0): |k|, max Re sigma, ||exp(0.01 M)||: [('1e+02', '-0.0889', '1.16'), ('1e+03', '-0.0889', '3.3'), ('1e+04', '-0.0889', '30'), ('1e+05', '-0.0889', '299')] (eigenvalues bounded; norm grows like |k|: Jordan block, weakly hyperbolic in Eulerian density)
