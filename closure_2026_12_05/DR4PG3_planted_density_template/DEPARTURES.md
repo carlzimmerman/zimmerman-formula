@@ -119,3 +119,12 @@ the process count is the lever. Fits are chunked and resumable; chunks in flight
 code and inputs). `df` is checked every few chunks (pause and report under 153 GB). Sky counts, criteria and lines unchanged.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## C4 (2026-12-05, compute note only): the coordinating session stopped the fits for disk (swap)
+
+At 17:44 UTC the coordinating session sent SIGTERM to the calibration's parent process: free disk was falling about 1 GB
+every two minutes (158.1 to 157.1 GB in a minute; swap in use 13.3 to 14.7 GB) toward another lane's 150 GB stop. The handler
+ran and every worker exited; `work/cal/` held 228 of 444 chunk checkpoints, no temporary file. The fits restart resumably
+with 2 processes (C3), with `df` checked every few chunks (pause under 153 GB). No frozen line, sky count or method changes.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
