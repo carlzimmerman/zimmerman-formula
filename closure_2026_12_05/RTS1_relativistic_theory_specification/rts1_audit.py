@@ -10,7 +10,7 @@ import os, re, subprocess, sys
 import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-PIN = "9f9b08f9db62e4c6ec8e6f688db82f8b0111482d"          # origin/main after the SSG1 amendment (2026-12-05)
+PIN = "874e1a311239a30bbcd38633313498fa7f6e3dc8"          # origin/main after FCL1 (2026-12-05)
 DOC = os.path.join(HERE, "FORM_B_RELATIVISTIC_THEORY.md")
 MUT = "--mutate" in sys.argv; OUT = []; N = [0, 0]
 def P(s): print(s); OUT.append(s)
@@ -75,7 +75,8 @@ Q = [("R01", CF, "The metric, one clock field that picks a slicing, and a polari
      ("R44", "closure_2026_12_04/JDB1_dust_band_at_p9_consequences/RESULT.md", "For the action alone (Case A, no rule 6), on both footings, the planetary"),
      ("R45", "closure_2026_11_30/SSG1_screened_star_superposition/RESULT.md", "**WORD [canonical]: SUMS TO THE LAW.**"),
      ("R46", "closure_2026_11_30/SSG1_screened_star_superposition/RESULT.md", "Since the response is linear, the coarse-grained field is the smooth law at first order, exactly."),
-     ("R47", "closure_2026_11_30/SSG1_screened_star_superposition/RESULT.md", "only 7e-6 to 3e-5 of x0")]
+     ("R47", "closure_2026_11_30/SSG1_screened_star_superposition/RESULT.md", "only 7e-6 to 3e-5 of x0"),
+     ("R48", "closure_2026_12_05/FCL1_form_c_closure_statement/FORM_C_CLOSURE_STATEMENT.md", "**Form C is CLOSED in the member sense: every member written and graded fails at a named wall, on both footings.**")]
 
 doc = open(DOC).read(); doc_flat = re.sub(r"\s+", " ", doc)
 def in_doc(s):

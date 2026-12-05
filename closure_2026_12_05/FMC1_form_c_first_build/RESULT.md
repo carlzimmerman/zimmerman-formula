@@ -124,3 +124,15 @@ kappa = 1/2 and 5.41 FITTED. Footings never pooled. Form B stays adopted. Adopts
     it can be checked against KRR1 / KSY1 / HFG1.
 - **Also noted.** Typical accelerations on the cosmic web today, 0.01 to 0.03 a0, sit above a_b. So W-C1 decides more
   than growth: it decides whether the barrier is on almost everywhere outside voids. a_b may be forced, not free.
+
+## Addendum 2026-12-05 (later): the "kick" has no mechanism in the action
+
+- Part C and the addendum above assumed that cold field already inside a standing region "is kicked by v_b" when the
+  step turns on.
+- FMC5 (origin 36bd03183e), Part 4, shows this does not happen. A step that rises in place forms its plateau around the
+  cold field already there and exerts no force on it. Only matter crossing the edge later meets the wall.
+- In a two-component collapse from the Hubble flow, the cold field leads the collapse and every galaxy ends in the cold
+  phase.
+- Part C's sorting is therefore a statement about energies only, with no mechanism behind it. W3's "PAYABLE IN BUDGET"
+  stands as a budget statement.
+- Form C as a whole: FCL1 (origin 874e1a3112).

@@ -179,6 +179,11 @@ Two constants are fitted, one integer is chosen by looking, and one stiffness po
 - **kappa = 1/2 and the share 5.41.** Both are fitted. For kappa: "$\kappa$ is fitted; a Lean proof shows that it is
   not derivable from the programme's premises." [R35]
 
+**The two-field route is closed too.** After the owner's "Build form C" (decision b3f427e8c7), FCL1 states:
+"**Form C is CLOSED in the member sense: every member written and graded fails at a named wall, on both footings.**"
+[R48] (`closure_2026_12_05/FCL1_form_c_closure_statement/`). Its data line (FMC6): KiDS lensing around host-free lenses
+asks for rule 6's own structure.
+
 **So G0 reads FAILS.** The law's action (rules 1-4) PASSES on its own: "covariant field equations derived and
 certified" [R36] (ARA3, sub-row G0a).
 
