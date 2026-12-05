@@ -12,3 +12,16 @@ plant into b is the paired difference b(tide plant) - b(Z) of the same realizati
 Numbers seen: only the inventory's regressor-only correlations.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D2 (after the first known-answer run; before any forecast or data run)
+
+**K1's field-dominated line was a wrong hand limit.** The criteria asked g / g_N at e = 10, x = 0.01 to sit within 2 % of
+nu(10). The known-answer run gave -0.0258 against it, so K0-K1 read FAIL. The prescription's own linear limit (x << e) is not
+nu(e) but the angle average of the anisotropic response, nu(e) (1 + L / 3) with L = d ln nu / d ln y at y = e; for the simple
+kernel at e = 10, L / 3 = -0.0258, which is exactly the number returned. The code is unchanged; the line is corrected to:
+**g / g_N at e = 10, x = 0.001 equals nu(10) (1 + L(10) / 3) to 0.2 %** (x lowered so the next order is negligible), keeping
+the other K1 lines. Numbers seen: K0 PASS (0 difference), K1 e = 0 PASS, deficits <= 0 PASS, the -0.0258 above, and the
+sample sizes (A 82 / 73, C 102 / 88, K 130 / 115, canonical and alt equal). No outer residual against environment was formed
+or printed.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
