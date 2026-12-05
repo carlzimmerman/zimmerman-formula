@@ -1,0 +1,27 @@
+FMC3 derivation (sympy). POST HOC, information only. Adopts nothing.
+S1  r^2 sqrt(-g) R / sin(theta), through O(eps^2):
+    2*epsilon*r*(-epsilon*r*Phi(r)*Derivative(Phi(r), (r, 2)) + 2*epsilon*r*Phi(r)*Derivative(Psi(r), (r, 2)) + epsilon*r*Psi(r)*Derivative(Phi(r), (r, 2)) - 2*epsilon*r*Psi(r)*Derivative(Psi(r), (r, 2)) - epsilon*r*Derivative(Phi(r), r)**2 + epsilon*r*Derivative(Phi(r), r)*Derivative(Psi(r), r) - epsilon*r*Derivative(Psi(r), r)**2 - 2*epsilon*Phi(r)*Derivative(Phi(r), r) + 4*epsilon*Phi(r)*Derivative(Psi(r), r) + 2*epsilon*Psi(r)*Derivative(Phi(r), r) - 4*epsilon*Psi(r)*Derivative(Psi(r), r) - r*Derivative(Phi(r), (r, 2)) + 2*r*Derivative(Psi(r), (r, 2)) - 2*Derivative(Phi(r), r) + 4*Derivative(Psi(r), r))
+S1  O(eps^2) reduced Lagrangian (per r^2 dr dOmega):
+    r*(2*K*r*(alpha*p(r) - Phi(r)*rho(r) + p(r)*Derivative(Phi(r), r)) + 2*alpha**2*r*log((-K*p(r) + alpha)/alpha) + mu_K**2*r*Phi(r)**2 - r*Phi(r)*Derivative(Phi(r), (r, 2)) + 2*r*Phi(r)*Derivative(Psi(r), (r, 2)) + r*Psi(r)*Derivative(Phi(r), (r, 2)) - 2*r*Psi(r)*Derivative(Psi(r), (r, 2)) - r*Derivative(Phi(r), r)**2 + r*Derivative(Phi(r), r)*Derivative(Psi(r), r) - r*Derivative(Psi(r), r)**2 - 2*Phi(r)*Derivative(Phi(r), r) + 4*Phi(r)*Derivative(Psi(r), r) + 2*Psi(r)*Derivative(Phi(r), r) - 4*Psi(r)*Derivative(Psi(r), r))/(2*K)
+S1  E_Psi = r*(r*Derivative(Phi(r), (r, 2)) - r*Derivative(Psi(r), (r, 2)) + 2*Derivative(Phi(r), r) - 2*Derivative(Psi(r), r))/K
+S1  E_p   = r**2*(alpha**2 + (alpha + Derivative(Phi(r), r))*(K*p(r) - alpha))/(K*p(r) - alpha)
+S1  E_Phi = r*(-K*r*rho(r) - K*r*Derivative(p(r), r) - 2*K*p(r) + mu_K**2*r*Phi(r) + r*Derivative(Psi(r), (r, 2)) + 2*Derivative(Psi(r), r))/K
+S1  E_Psi at Psi = Phi: 0   (zero => Psi = Phi solves the Psi equation)
+S1  p equation solved: K p = [alpha*g/(alpha + g)]
+S1  K p - (1 - mu(g/a0)) g = 0  (the law's polarization)
+S1  E_Phi / (r^2 [div(mu grad Phi) + mu_K^2 Phi - K rho]) = 1/K
+S1  residual = 0
+S1  derived: div(mu(|grad Phi|/a0) grad Phi) + mu_K^2 Phi = 4 pi G rho_b  (K = 4 pi G); sign of mu_K^2 Phi: +
+S1  meaning: in the Newtonian regime (mu -> 1) the operator is (lap + mu_K^2): Helmholtz, oscillating Green's
+    function cos(mu_K r)/r. The K-sector charge gravitates as positive mass where Phi < 0, so it anti-screens.
+S1  PASS
+S2  rho_K = mu_K^2 (Q - 1)/K with Q = e^{-Phi}: series -mu_K**2*x/K + mu_K**2*x**2/(2*K) + O(x**3)
+S2  T^Q_nn = mu_K**2*(Q - 1)*(Q + 1)/(2*K)  -> negative exactly where Q < 1 (Phi > 0)
+S2  T^Q_nn - (mu_K^2/2K)(Q^2 - 1) = 0: PASS
+S2  T^Q_nn and rho_K agree at linear order: O(x**2)
+S2  polarization part: rho_P = div[(1 + gamma_L F') P]/Q; at gamma_L = 0 and O(Phi): div P = div((1 - mu) grad Phi)/K
+S3  (r^2 g)' - K r^2 (rho + rho_P + rho_K) - field equation = 0  (0: Q_enc = r^2 g_r/G - M_b)
+S4  (lap + k^2) cos(kr)/r = 0; (lap - k^2) exp(-kr)/r = 0; (lap + k^2) sin(kr)/r = 0 (the free regular part)
+S4  PASS
+ALL: PASS
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
