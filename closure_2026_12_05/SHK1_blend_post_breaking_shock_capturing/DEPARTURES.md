@@ -53,3 +53,11 @@ arrives (shock breakout into the soft side: bounded, or a vacuum catastrophe), `
 problem to 2 t_end for every row and closure at dr 2.5e-4 and 1.25e-4, printing every 0.005: front radius, leading
 shock radius and Delta_v, charged speed, number of vacuum/charged transitions, compression C, min Pi, finiteness.
 The breakdown flags of section 5 are applied to it as information. Nothing here changes a frozen word.
+
+## C2 (compute note, information runs only), 2026-12-05
+
+At about 17:36 UTC free disk read 155 GB, under the 157 GB floor; the workers stopped themselves before their next
+job and the coordinator was told. The lane's folder is 3.4 MB. Information runs resume only after two readings at or
+above 157 GB a minute apart. The T-EOS2 plant (D3) drives charged speeds from 4 (dr 2e-3) to 14 (dr 1e-3), so its
+time step collapses; its (dr 5e-4, N_theta 64) and (dr 1e-3, N_theta 128) runs are dropped for compute (the other
+three are kept and reported as such). T-GRID2 keeps all five grids. No graded run or word is affected.
