@@ -1,0 +1,253 @@
+====================================================================================================
+MVS1 Part A: the record's L2 with a moving point source (sympy)
+KA1 PASS :: dphi(record L2) - fluid form = 0; pole = rho(k^2/chi - K): True; non-Newtonian part K^2 rho_b rho/(k^2(omega^2 - rho V k^2)) residual 0
+KA2 PASS :: (a) omega = 0, mu = 0, M = 1, G = K L^2/2 equals X15 S0-5 U_N: residual 0; static = -K rho_b/(k^2 - K chi): 0; (c) P9 static denominator = k^2 - mu^2 - 2/L^2 + O(k^-2): residual 0; (b) perpendicular kernel 1/(2 k_perp^3 (1+a)) True, int J1/x = 1, Mach 0 gives G M_b/L^2: True; axis kernel True
+KA3 PASS :: rho -> 0 at omega != 0: dphi = -K*rho_b/k**2 (Newton, mu_K symbolic: no hedgehog); omega -> 0 first: K*rho_b*(-G*k**2 - K*M)/(G*k**4 - G*k**2*mu**2 + K*M*k**2 - K*M*mu**2 - K*k**2) (hedgehog kept); limits do not commute
+KA4 FAIL :: Mach 10: cone (hyperbolic) False, none upstream; lambda(T)/T = -K*M_b*rho/(u**2 + v**2) -> -K*M_b*rho/u**2 as v -> 0 (target +4 pi G M rho / u^2: False); drag on the source = X15 3c 4 pi G GM rho lnLambda / w^2: False
+====================================================================================================
+MVS1 Part B: numbers
+KA5 PASS :: v(1 AU, mu 0) 2.978e+04 m/s (29.8e3); v(1 AU, P9) 1.755 (1.8); v(30 AU, P9) 0.317 (0.32); lines 10 %
+KA2c PASS :: static P9 (Case A) extra acceleration at Mars from -GM cos(mu' r)/r: 6.9691e-08 m/s^2 (JDB1 6.97e-8; line 1 %)
+KA6 PASS :: core cap alone, max over AC15's 12 cells: G1 Earth 4.275e-04 (1.018 of 4.2e-4), G1 Mars 1.144e-03 (0.953 of 1.2e-3); window [0.80, 1.05]
+C-CONE PASS :: Mach 2: quadrature 0.249981, closed form 2/Mach^2 x g_s 0.250000, rel -7.47e-05; Mach 10: quadrature 0.009999, closed form 2/Mach^2 x g_s 0.010000, rel -9.86e-05; line 1 %
+----------------------------------------------------------------------------------------------------
+Mach scan: abeam and on-axis non-Newtonian acceleration / static hedgehog (V constant)
+  Mach 0        abeam 1   axis                        1   elliptic: squashed hedgehog on both sides, no wake
+  Mach 0.3      abeam 1.024   axis                    1.048   elliptic: squashed hedgehog on both sides, no wake
+  Mach 0.9      abeam 1.393   axis                     2.05   elliptic: squashed hedgehog on both sides, no wake
+  Mach 0.99     abeam 1.753   axis                    3.997   elliptic: squashed hedgehog on both sides, no wake
+  Mach 1.01     abeam 1.961   axis wake (line mass, ln L_w)   Mach cone half-angle 81.9 deg downstream; nothing upstream; axis field ~ ln(L_w / s)
+  Mach 2        abeam 0.5   axis wake (line mass, ln L_w)   Mach cone half-angle 30 deg downstream; nothing upstream; axis field ~ ln(L_w / s)
+  Mach 10       abeam 0.02   axis wake (line mass, ln L_w)   Mach cone half-angle 5.74 deg downstream; nothing upstream; axis field ~ ln(L_w / s)
+  Mach 100      abeam 0.0002   axis wake (line mass, ln L_w)   Mach cone half-angle 0.573 deg downstream; nothing upstream; axis field ~ ln(L_w / s)
+  Mach 10000    abeam 2e-08   axis wake (line mass, ln L_w)   Mach cone half-angle 0.00573 deg downstream; nothing upstream; axis field ~ ln(L_w / s)
+  Mach 1e+06    abeam 2e-12   axis wake (line mass, ln L_w)   Mach cone half-angle 5.73e-05 deg downstream; nothing upstream; axis field ~ ln(L_w / s)
+  Mach 1e+07    abeam 2e-14   axis wake (line mass, ln L_w)   Mach cone half-angle 5.73e-06 deg downstream; nothing upstream; axis field ~ ln(L_w / s)
+====================================================================================================
+[canonical] a0 9.3603e-11; ambient at the Sun 0.0447 Msun/pc^3 (box min 0.0055 beside); L* floor 21.68 pc
+  phase speeds v(k = 1/s) and Mach numbers
+    1 AU      own hedgehog      mu0  v  2.978e+04 m/s   Mach: Sun 7.72, orbit 1, WB relative 1.22
+    1 AU      own hedgehog      P9   v  1.755e+00 m/s   Mach: Sun 1.31e+05, orbit 1.7e+04, WB relative 2.08e+04
+    1 AU      Galactic ambient  mu0  v  8.341e+02 m/s   Mach: Sun 275, orbit 35.7, WB relative 43.7
+    1 AU      Galactic ambient  P9   v  4.915e-02 m/s   Mach: Sun 4.68e+06, orbit 6.06e+05, WB relative 7.42e+05
+    1.524 AU  own hedgehog      mu0  v  2.413e+04 m/s   Mach: Sun 9.52, orbit 1, WB relative 1.22
+    1.524 AU  own hedgehog      P9   v  1.422e+00 m/s   Mach: Sun 1.62e+05, orbit 1.7e+04, WB relative 2.08e+04
+    1.524 AU  Galactic ambient  mu0  v  8.341e+02 m/s   Mach: Sun 275, orbit 28.9, WB relative 35.4
+    1.524 AU  Galactic ambient  P9   v  4.915e-02 m/s   Mach: Sun 4.68e+06, orbit 4.91e+05, WB relative 6.01e+05
+    9.58 AU   own hedgehog      mu0  v  9.623e+03 m/s   Mach: Sun 23.9, orbit 1, WB relative 1.22
+    9.58 AU   own hedgehog      P9   v  5.664e-01 m/s   Mach: Sun 4.06e+05, orbit 1.7e+04, WB relative 2.08e+04
+    9.58 AU   Galactic ambient  mu0  v  8.341e+02 m/s   Mach: Sun 275, orbit 11.5, WB relative 14.1
+    9.58 AU   Galactic ambient  P9   v  4.910e-02 m/s   Mach: Sun 4.68e+06, orbit 1.96e+05, WB relative 2.4e+05
+    30 AU     own hedgehog      mu0  v  5.438e+03 m/s   Mach: Sun 42.3, orbit 1, WB relative 1.22
+    30 AU     own hedgehog      P9   v  3.170e-01 m/s   Mach: Sun 7.25e+05, orbit 1.72e+04, WB relative 2.1e+04
+    30 AU     Galactic ambient  mu0  v  8.341e+02 m/s   Mach: Sun 275, orbit 6.52, WB relative 7.98
+    30 AU     Galactic ambient  P9   v  4.863e-02 m/s   Mach: Sun 4.73e+06, orbit 1.12e+05, WB relative 1.37e+05
+    20 kAU    own hedgehog      mu0  v  2.106e+02 m/s   Mach: Sun 1.09e+03, orbit 1, WB relative 1.22
+    20 kAU    own hedgehog      P9   v    dust branch   Mach: Sun inf, orbit inf, WB relative inf
+    20 kAU    Galactic ambient  mu0  v  8.341e+02 m/s   Mach: Sun 275, orbit 0.252, WB relative 0.309
+    20 kAU    Galactic ambient  P9   v    dust branch   Mach: Sun inf, orbit inf, WB relative inf
+    0.1 pc    own hedgehog      mu0  v  2.074e+02 m/s   Mach: Sun 1.11e+03, orbit 1, WB relative 1.22
+    0.1 pc    own hedgehog      P9   v    dust branch   Mach: Sun inf, orbit inf, WB relative inf
+    0.1 pc    Galactic ambient  mu0  v  8.341e+02 m/s   Mach: Sun 275, orbit 0.249, WB relative 0.304
+    0.1 pc    Galactic ambient  P9   v    dust branch   Mach: Sun inf, orbit inf, WB relative inf
+  Sun F-R3 u 229.8 km/s, free: v_amb 8.341e+02 m/s, Mach 2.755e+02, r_nl 1.680e-02 AU, R_A 0.0336 AU; core cap 8.549e+14 kg, supply(4.57 Gyr) 7.958e+21 kg -> m 8.549e+14 kg
+      Earth  validity 1.68e-02; wake |a_rel| 7.316e-19 m/s^2 = 8.410e-05 of line; wake Q_eff 8.138e-32 s^-2; core monopole 2.930e-04 of line (230 Myr 2.930e-04), core l>=2 3.970e-06; core Q_eff 2.309e-31
+      Mars   validity 1.10e-02; wake |a_rel| 7.315e-19 m/s^2 = 5.225e-04 of line; wake Q_eff 5.340e-32 s^-2; core monopole 7.841e-04 of line (230 Myr 7.841e-04), core l>=2 4.573e-06; core Q_eff 2.808e-32
+      Saturn validity 1.75e-03; wake |a_rel| 7.310e-19 m/s^2 = 1.044e-04 of line; wake Q_eff 8.495e-33 s^-2; core monopole 3.969e-06 of line (230 Myr 3.969e-06), core l>=2 5.857e-10; core Q_eff 2.861e-36
+      alpha2-eq at 1 AU: wake 3.494e-12, core 9.912e-12 (230 Myr 9.912e-12); line 2.4e-07
+  Sun F-R3 u 229.8 km/s, op: v_amb 4.915e-02 m/s, Mach 4.675e+06, r_nl 1.680e-02 AU, R_A 0.0336 AU; core cap 2.462e+23 kg, supply(4.57 Gyr) 7.958e+21 kg -> m 7.958e+21 kg
+      Earth  validity 1.68e-02; wake |a_rel| 7.316e-19 m/s^2 = 8.410e-05 of line; wake Q_eff 8.138e-32 s^-2; core monopole 2.728e+03 of line (230 Myr 1.373e+02), core l>=2 3.695e+01; core Q_eff 2.149e-24
+      Mars   validity 1.10e-02; wake |a_rel| 7.315e-19 m/s^2 = 5.225e-04 of line; wake Q_eff 5.340e-32 s^-2; core monopole 7.299e+03 of line (230 Myr 3.673e+02), core l>=2 4.257e+01; core Q_eff 2.614e-25
+      Saturn validity 1.75e-03; wake |a_rel| 7.311e-19 m/s^2 = 1.044e-04 of line; wake Q_eff 8.495e-33 s^-2; core monopole 3.694e+01 of line (230 Myr 1.859e+00), core l>=2 5.452e-03; core Q_eff 2.663e-29
+      alpha2-eq at 1 AU: wake 3.494e-12, core 9.226e-05 (230 Myr 4.643e-06); line 2.4e-07
+  Sun F-R3 u 220 km/s, free: v_amb 8.341e+02 m/s, Mach 2.637e+02, r_nl 1.833e-02 AU, R_A 0.0367 AU; core cap 1.018e+15 kg, supply(4.57 Gyr) 9.069e+21 kg -> m 1.018e+15 kg
+      Earth  validity 1.83e-02; wake |a_rel| 7.983e-19 m/s^2 = 9.176e-05 of line; wake Q_eff 8.879e-32 s^-2; core monopole 3.489e-04 of line (230 Myr 3.489e-04), core l>=2 5.626e-06; core Q_eff 3.272e-31
+      Mars   validity 1.20e-02; wake |a_rel| 7.981e-19 m/s^2 = 5.701e-04 of line; wake Q_eff 5.826e-32 s^-2; core monopole 9.334e-04 of line (230 Myr 9.334e-04), core l>=2 6.481e-06; core Q_eff 3.980e-32
+      Saturn validity 1.91e-03; wake |a_rel| 7.976e-19 m/s^2 = 1.139e-04 of line; wake Q_eff 9.269e-33 s^-2; core monopole 4.724e-06 of line (230 Myr 4.724e-06), core l>=2 8.301e-10; core Q_eff 4.054e-36
+      alpha2-eq at 1 AU: wake 4.160e-12, core 1.533e-11 (230 Myr 1.533e-11); line 2.4e-07
+  Sun F-R3 u 220 km/s, op: v_amb 4.915e-02 m/s, Mach 4.476e+06, r_nl 1.833e-02 AU, R_A 0.0367 AU; core cap 2.931e+23 kg, supply(4.57 Gyr) 9.069e+21 kg -> m 9.069e+21 kg
+      Earth  validity 1.83e-02; wake |a_rel| 7.983e-19 m/s^2 = 9.176e-05 of line; wake Q_eff 8.879e-32 s^-2; core monopole 3.109e+03 of line (230 Myr 1.565e+02), core l>=2 5.013e+01; core Q_eff 2.915e-24
+      Mars   validity 1.20e-02; wake |a_rel| 7.982e-19 m/s^2 = 5.701e-04 of line; wake Q_eff 5.826e-32 s^-2; core monopole 8.318e+03 of line (230 Myr 4.186e+02), core l>=2 5.775e+01; core Q_eff 3.546e-25
+      Saturn validity 1.91e-03; wake |a_rel| 7.977e-19 m/s^2 = 1.140e-04 of line; wake Q_eff 9.269e-33 s^-2; core monopole 4.210e+01 of line (230 Myr 2.119e+00), core l>=2 7.397e-03; core Q_eff 3.613e-29
+      alpha2-eq at 1 AU: wake 4.160e-12, core 1.366e-04 (230 Myr 6.874e-06); line 2.4e-07
+  Sun F-R3 u 369 km/s, free: v_amb 8.341e+02 m/s, Mach 4.424e+02, r_nl 6.515e-03 AU, R_A 0.0130 AU; core cap 1.286e+14 kg, supply(4.57 Gyr) 1.922e+21 kg -> m 1.286e+14 kg
+      Earth  validity 6.52e-03; wake |a_rel| 2.836e-19 m/s^2 = 3.260e-05 of line; wake Q_eff 3.156e-32 s^-2; core monopole 4.408e-05 of line (230 Myr 4.408e-05), core l>=2 8.981e-08; core Q_eff 5.223e-33
+      Mars   validity 4.28e-03; wake |a_rel| 2.836e-19 m/s^2 = 2.026e-04 of line; wake Q_eff 2.071e-32 s^-2; core monopole 1.179e-04 of line (230 Myr 1.179e-04), core l>=2 1.035e-07; core Q_eff 6.353e-34
+      Saturn validity 6.80e-04; wake |a_rel| 2.835e-19 m/s^2 = 4.049e-05 of line; wake Q_eff 3.295e-33 s^-2; core monopole 5.969e-07 of line (230 Myr 5.969e-07), core l>=2 1.325e-11; core Q_eff 6.473e-38
+      alpha2-eq at 1 AU: wake 5.256e-13, core 8.697e-14 (230 Myr 8.697e-14); line 2.4e-07
+  Sun F-R3 u 369 km/s, op: v_amb 4.915e-02 m/s, Mach 7.507e+06, r_nl 6.515e-03 AU, R_A 0.0130 AU; core cap 3.703e+22 kg, supply(4.57 Gyr) 1.922e+21 kg -> m 1.922e+21 kg
+      Earth  validity 6.52e-03; wake |a_rel| 2.836e-19 m/s^2 = 3.260e-05 of line; wake Q_eff 3.156e-32 s^-2; core monopole 6.588e+02 of line (230 Myr 3.316e+01), core l>=2 1.342e+00; core Q_eff 7.807e-26
+      Mars   validity 4.28e-03; wake |a_rel| 2.836e-19 m/s^2 = 2.026e-04 of line; wake Q_eff 2.071e-32 s^-2; core monopole 1.763e+03 of line (230 Myr 8.872e+01), core l>=2 1.546e+00; core Q_eff 9.496e-27
+      Saturn validity 6.80e-04; wake |a_rel| 2.835e-19 m/s^2 = 4.050e-05 of line; wake Q_eff 3.295e-33 s^-2; core monopole 8.922e+00 of line (230 Myr 4.490e-01), core l>=2 1.981e-04; core Q_eff 9.675e-31
+      alpha2-eq at 1 AU: wake 5.256e-13, core 1.300e-06 (230 Myr 6.543e-08); line 2.4e-07
+  F-own Earth: own wake drag in the Sun's static hedgehog 1.462e-20 m/s^2 = 1.681e-06 of line; validity at the body's surface 7.05e-02
+  F-own Mars: own wake drag in the Sun's static hedgehog 1.637e-21 m/s^2 = 1.169e-06 of line; validity at the body's surface 2.17e-02
+  F-own Saturn: own wake drag in the Sun's static hedgehog 1.033e-18 m/s^2 = 1.476e-04 of line; validity at the body's surface 7.04e+00
+  F-own free: planets through the Sun's static hedgehog: Earth Mach 1, R_A 899 km, exterior core False, m 8.21e+01 kg, at Mars 0.00e+00 of line, Q_eff@Saturn 0.00e+00 of Park, validity at Mars 5.7e-06; Mars Mach 1, R_A 147 km, exterior core False, m 2.36e-01 kg, at Earth 0.00e+00 of line, Q_eff@Saturn 0.00e+00 of Park, validity at Earth 9.4e-07; Jupiter Mach 1, R_A 1.49e+06 km, exterior core True, m 7.13e+10 kg, at Mars 1.12e-08 of line, Q_eff@Saturn 1.49e-09 of Park, validity at Mars 1.3e-03; Saturn Mach 1, R_A 8.19e+05 km, exterior core True, m 6.49e+09 kg, at Mars 2.13e-10 of line, Q_eff@Saturn 2.83e-11 of Park, validity at Mars 3.4e-04
+  F-own op: planets through the Sun's static hedgehog: Earth Mach 1.7e+04, R_A 899 km, exterior core False, m 2.36e+10 kg, at Mars 0.00e+00 of line, Q_eff@Saturn 0.00e+00 of Park, validity at Mars 5.7e-06; Mars Mach 1.7e+04, R_A 147 km, exterior core False, m 6.81e+07 kg, at Earth 0.00e+00 of line, Q_eff@Saturn 0.00e+00 of Park, validity at Earth 9.4e-07; Jupiter Mach 1.7e+04, R_A 1.49e+06 km, exterior core True, m 2.05e+19 kg, at Mars 3.23e+00 of line, Q_eff@Saturn 4.29e-01 of Park, validity at Mars 1.3e-03; Saturn Mach 1.7e+04, R_A 8.19e+05 km, exterior core True, m 1.87e+18 kg, at Mars 6.14e-02 of line, Q_eff@Saturn 8.15e-03 of Park, validity at Mars 3.4e-04
+  F-own GC Pal 4 free: own phantom 4.59e-20 kg/m^3, c 3.25e+03 m/s, star Mach 0.271, star core 4.97e+23 kg, phantom share collected onto stars 6.74e-07
+  F-own GC Pal 4 op: own phantom 4.59e-20 kg/m^3, c 0.191 m/s, star Mach 4.6e+03, star core 5.38e+29 kg, phantom share collected onto stars 7.29e-01
+  F-own GC Pal 14 free: own phantom 1.17e-20 kg/m^3, c 1.64e+03 m/s, star Mach 0.433, star core 1.17e+24 kg, phantom share collected onto stars 7.45e-07
+  F-own GC Pal 14 op: own phantom 1.17e-20 kg/m^3, c 0.0967 m/s, star Mach 7.34e+03, star core 2.61e+29 kg, phantom share collected onto stars 1.66e-01
+  F-own MW: a 1 Msun star at 229.8 km/s through the Milky Way's clock collects 4.30e-16 (free) / 4.00e-09 (op) of its mass in 4.57 Gyr
+  WB F-R3 u 229.8, free: validity 1.26e-06; wake gamma_v - 1 4.931e-08; core (10 Gyr supply / star mass) 2.418e-16; moving total 4.931e-08 (static 8.1e-6; band low edge 0.1614)
+  WB F-R3 u 229.8, op: validity 1.26e-06; wake gamma_v - 1 4.931e-08; core (10 Gyr supply / star mass) 3.002e-09; moving total 5.232e-08 (static 8.1e-6; band low edge 0.1614)
+  WB F-R3 u 220, free: validity 1.37e-06; wake gamma_v - 1 5.380e-08; core (10 Gyr supply / star mass) 2.879e-16; moving total 5.380e-08 (static 8.1e-6; band low edge 0.1614)
+  WB F-R3 u 220, op: validity 1.37e-06; wake gamma_v - 1 5.380e-08; core (10 Gyr supply / star mass) 3.421e-09; moving total 5.722e-08 (static 8.1e-6; band low edge 0.1614)
+  WB F-R3 u 369, free: validity 4.89e-07; wake gamma_v - 1 1.913e-08; core (10 Gyr supply / star mass) 3.638e-17; moving total 1.913e-08 (static 8.1e-6; band low edge 0.1614)
+  WB F-R3 u 369, op: validity 4.89e-07; wake gamma_v - 1 1.913e-08; core (10 Gyr supply / star mass) 7.250e-10; moving total 1.986e-08 (static 8.1e-6; band low edge 0.1614)
+  WB F-own: relative orbit 257.9 m/s; each star at 129.0 m/s through its partner's static configuration: validity ratio G M_star / (s (u_rel/2)^2) = 2.00 (KSC1's 0.5 for the relative orbit)
+  GC Pal 4    ambient phantom 3.145e-24 kg/m^3 (x_e here 0.0923, D10 0.0923); M 3.069e+04 Msun; static sigma boost at 24 pc +0.320 (canonical D10); moving: max deviation 2.905e-05, min Mach 168, max validity 3.33e-03, star-core fraction <= 2.02e-10
+  GC Pal 14   ambient phantom 7.211e-24 kg/m^3 (x_e here 0.1411, D10 0.1411); M 1.931e+04 Msun; static sigma boost at 24 pc +0.607 (canonical D10); moving: max deviation 2.016e-04, min Mach 93.7, max validity 1.20e-03, star-core fraction <= 4.63e-10
+  GC NGC 2419 ambient phantom 3.697e-24 kg/m^3 (x_e here 0.1002, D10 0.1002); M 8.385e+05 Msun; static sigma boost at 24 pc +0.271 (canonical D10); moving: max deviation 5.287e-05, min Mach 134, max validity 7.30e-02, star-core fraction <= 2.37e-10
+====================================================================================================
+[alt] a0 1.1312e-10; ambient at the Sun 0.0514 Msun/pc^3 (box min 0.0062 beside); L* floor 22.85 pc
+  phase speeds v(k = 1/s) and Mach numbers
+    1 AU      own hedgehog      mu0  v  2.978e+04 m/s   Mach: Sun 7.72, orbit 1, WB relative 1.22
+    1 AU      own hedgehog      P9   v  1.755e+00 m/s   Mach: Sun 1.31e+05, orbit 1.7e+04, WB relative 2.08e+04
+    1 AU      Galactic ambient  mu0  v  8.945e+02 m/s   Mach: Sun 257, orbit 33.3, WB relative 40.8
+    1 AU      Galactic ambient  P9   v  5.271e-02 m/s   Mach: Sun 4.36e+06, orbit 5.65e+05, WB relative 6.92e+05
+    1.524 AU  own hedgehog      mu0  v  2.413e+04 m/s   Mach: Sun 9.52, orbit 1, WB relative 1.22
+    1.524 AU  own hedgehog      P9   v  1.422e+00 m/s   Mach: Sun 1.62e+05, orbit 1.7e+04, WB relative 2.08e+04
+    1.524 AU  Galactic ambient  mu0  v  8.945e+02 m/s   Mach: Sun 257, orbit 27, WB relative 33
+    1.524 AU  Galactic ambient  P9   v  5.271e-02 m/s   Mach: Sun 4.36e+06, orbit 4.58e+05, WB relative 5.61e+05
+    9.58 AU   own hedgehog      mu0  v  9.623e+03 m/s   Mach: Sun 23.9, orbit 1, WB relative 1.22
+    9.58 AU   own hedgehog      P9   v  5.664e-01 m/s   Mach: Sun 4.06e+05, orbit 1.7e+04, WB relative 2.08e+04
+    9.58 AU   Galactic ambient  mu0  v  8.945e+02 m/s   Mach: Sun 257, orbit 10.8, WB relative 13.2
+    9.58 AU   Galactic ambient  P9   v  5.265e-02 m/s   Mach: Sun 4.36e+06, orbit 1.83e+05, WB relative 2.24e+05
+    30 AU     own hedgehog      mu0  v  5.438e+03 m/s   Mach: Sun 42.3, orbit 1, WB relative 1.22
+    30 AU     own hedgehog      P9   v  3.170e-01 m/s   Mach: Sun 7.25e+05, orbit 1.72e+04, WB relative 2.1e+04
+    30 AU     Galactic ambient  mu0  v  8.945e+02 m/s   Mach: Sun 257, orbit 6.08, WB relative 7.45
+    30 AU     Galactic ambient  P9   v  5.215e-02 m/s   Mach: Sun 4.41e+06, orbit 1.04e+05, WB relative 1.28e+05
+    20 kAU    own hedgehog      mu0  v  2.106e+02 m/s   Mach: Sun 1.09e+03, orbit 1, WB relative 1.22
+    20 kAU    own hedgehog      P9   v    dust branch   Mach: Sun inf, orbit inf, WB relative inf
+    20 kAU    Galactic ambient  mu0  v  8.945e+02 m/s   Mach: Sun 257, orbit 0.235, WB relative 0.288
+    20 kAU    Galactic ambient  P9   v    dust branch   Mach: Sun inf, orbit inf, WB relative inf
+    0.1 pc    own hedgehog      mu0  v  2.074e+02 m/s   Mach: Sun 1.11e+03, orbit 1, WB relative 1.22
+    0.1 pc    own hedgehog      P9   v    dust branch   Mach: Sun inf, orbit inf, WB relative inf
+    0.1 pc    Galactic ambient  mu0  v  8.945e+02 m/s   Mach: Sun 257, orbit 0.232, WB relative 0.284
+    0.1 pc    Galactic ambient  P9   v    dust branch   Mach: Sun inf, orbit inf, WB relative inf
+  Sun F-R3 u 229.8 km/s, free: v_amb 8.945e+02 m/s, Mach 2.569e+02, r_nl 1.680e-02 AU, R_A 0.0336 AU; core cap 8.549e+14 kg, supply(4.57 Gyr) 9.150e+21 kg -> m 8.549e+14 kg
+      Earth  validity 1.68e-02; wake |a_rel| 8.413e-19 m/s^2 = 9.670e-05 of line; wake Q_eff 9.358e-32 s^-2; core monopole 2.930e-04 of line (230 Myr 2.930e-04), core l>=2 3.970e-06; core Q_eff 2.309e-31
+      Mars   validity 1.10e-02; wake |a_rel| 8.411e-19 m/s^2 = 6.008e-04 of line; wake Q_eff 6.140e-32 s^-2; core monopole 7.841e-04 of line (230 Myr 7.841e-04), core l>=2 4.573e-06; core Q_eff 2.808e-32
+      Saturn validity 1.75e-03; wake |a_rel| 8.406e-19 m/s^2 = 1.201e-04 of line; wake Q_eff 9.768e-33 s^-2; core monopole 3.969e-06 of line (230 Myr 3.969e-06), core l>=2 5.857e-10; core Q_eff 2.861e-36
+      alpha2-eq at 1 AU: wake 4.018e-12, core 9.912e-12 (230 Myr 9.912e-12); line 2.4e-07
+  Sun F-R3 u 229.8 km/s, op: v_amb 5.271e-02 m/s, Mach 4.360e+06, r_nl 1.680e-02 AU, R_A 0.0336 AU; core cap 2.462e+23 kg, supply(4.57 Gyr) 9.150e+21 kg -> m 9.150e+21 kg
+      Earth  validity 1.68e-02; wake |a_rel| 8.413e-19 m/s^2 = 9.670e-05 of line; wake Q_eff 9.358e-32 s^-2; core monopole 3.137e+03 of line (230 Myr 1.579e+02), core l>=2 4.249e+01; core Q_eff 2.471e-24
+      Mars   validity 1.10e-02; wake |a_rel| 8.412e-19 m/s^2 = 6.008e-04 of line; wake Q_eff 6.141e-32 s^-2; core monopole 8.392e+03 of line (230 Myr 4.224e+02), core l>=2 4.895e+01; core Q_eff 3.006e-25
+      Saturn validity 1.75e-03; wake |a_rel| 8.406e-19 m/s^2 = 1.201e-04 of line; wake Q_eff 9.768e-33 s^-2; core monopole 4.248e+01 of line (230 Myr 2.138e+00), core l>=2 6.270e-03; core Q_eff 3.062e-29
+      alpha2-eq at 1 AU: wake 4.018e-12, core 1.061e-04 (230 Myr 5.339e-06); line 2.4e-07
+  Sun F-R3 u 220 km/s, free: v_amb 8.945e+02 m/s, Mach 2.460e+02, r_nl 1.833e-02 AU, R_A 0.0367 AU; core cap 1.018e+15 kg, supply(4.57 Gyr) 1.043e+22 kg -> m 1.018e+15 kg
+      Earth  validity 1.83e-02; wake |a_rel| 9.179e-19 m/s^2 = 1.055e-04 of line; wake Q_eff 1.021e-31 s^-2; core monopole 3.489e-04 of line (230 Myr 3.489e-04), core l>=2 5.626e-06; core Q_eff 3.272e-31
+      Mars   validity 1.20e-02; wake |a_rel| 9.178e-19 m/s^2 = 6.556e-04 of line; wake Q_eff 6.700e-32 s^-2; core monopole 9.334e-04 of line (230 Myr 9.334e-04), core l>=2 6.481e-06; core Q_eff 3.980e-32
+      Saturn validity 1.91e-03; wake |a_rel| 9.172e-19 m/s^2 = 1.310e-04 of line; wake Q_eff 1.066e-32 s^-2; core monopole 4.724e-06 of line (230 Myr 4.724e-06), core l>=2 8.301e-10; core Q_eff 4.054e-36
+      alpha2-eq at 1 AU: wake 4.783e-12, core 1.533e-11 (230 Myr 1.533e-11); line 2.4e-07
+  Sun F-R3 u 220 km/s, op: v_amb 5.271e-02 m/s, Mach 4.174e+06, r_nl 1.833e-02 AU, R_A 0.0367 AU; core cap 2.931e+23 kg, supply(4.57 Gyr) 1.043e+22 kg -> m 1.043e+22 kg
+      Earth  validity 1.83e-02; wake |a_rel| 9.180e-19 m/s^2 = 1.055e-04 of line; wake Q_eff 1.021e-31 s^-2; core monopole 3.575e+03 of line (230 Myr 1.799e+02), core l>=2 5.765e+01; core Q_eff 3.352e-24
+      Mars   validity 1.20e-02; wake |a_rel| 9.178e-19 m/s^2 = 6.556e-04 of line; wake Q_eff 6.700e-32 s^-2; core monopole 9.565e+03 of line (230 Myr 4.814e+02), core l>=2 6.641e+01; core Q_eff 4.078e-25
+      Saturn validity 1.91e-03; wake |a_rel| 9.172e-19 m/s^2 = 1.310e-04 of line; wake Q_eff 1.066e-32 s^-2; core monopole 4.841e+01 of line (230 Myr 2.436e+00), core l>=2 8.506e-03; core Q_eff 4.155e-29
+      alpha2-eq at 1 AU: wake 4.783e-12, core 1.570e-04 (230 Myr 7.904e-06); line 2.4e-07
+  Sun F-R3 u 369 km/s, free: v_amb 8.945e+02 m/s, Mach 4.125e+02, r_nl 6.515e-03 AU, R_A 0.0130 AU; core cap 1.286e+14 kg, supply(4.57 Gyr) 2.210e+21 kg -> m 1.286e+14 kg
+      Earth  validity 6.52e-03; wake |a_rel| 3.262e-19 m/s^2 = 3.749e-05 of line; wake Q_eff 3.629e-32 s^-2; core monopole 4.408e-05 of line (230 Myr 4.408e-05), core l>=2 8.981e-08; core Q_eff 5.223e-33
+      Mars   validity 4.28e-03; wake |a_rel| 3.261e-19 m/s^2 = 2.329e-04 of line; wake Q_eff 2.382e-32 s^-2; core monopole 1.179e-04 of line (230 Myr 1.179e-04), core l>=2 1.035e-07; core Q_eff 6.353e-34
+      Saturn validity 6.80e-04; wake |a_rel| 3.260e-19 m/s^2 = 4.656e-05 of line; wake Q_eff 3.789e-33 s^-2; core monopole 5.969e-07 of line (230 Myr 5.969e-07), core l>=2 1.325e-11; core Q_eff 6.473e-38
+      alpha2-eq at 1 AU: wake 6.044e-13, core 8.697e-14 (230 Myr 8.697e-14); line 2.4e-07
+  Sun F-R3 u 369 km/s, op: v_amb 5.271e-02 m/s, Mach 7.001e+06, r_nl 6.515e-03 AU, R_A 0.0130 AU; core cap 3.703e+22 kg, supply(4.57 Gyr) 2.210e+21 kg -> m 2.210e+21 kg
+      Earth  validity 6.52e-03; wake |a_rel| 3.262e-19 m/s^2 = 3.749e-05 of line; wake Q_eff 3.629e-32 s^-2; core monopole 7.576e+02 of line (230 Myr 3.813e+01), core l>=2 1.544e+00; core Q_eff 8.977e-26
+      Mars   validity 4.28e-03; wake |a_rel| 3.261e-19 m/s^2 = 2.329e-04 of line; wake Q_eff 2.382e-32 s^-2; core monopole 2.027e+03 of line (230 Myr 1.020e+02), core l>=2 1.778e+00; core Q_eff 1.092e-26
+      Saturn validity 6.80e-04; wake |a_rel| 3.260e-19 m/s^2 = 4.656e-05 of line; wake Q_eff 3.789e-33 s^-2; core monopole 1.026e+01 of line (230 Myr 5.163e-01), core l>=2 2.278e-04; core Q_eff 1.113e-30
+      alpha2-eq at 1 AU: wake 6.044e-13, core 1.495e-06 (230 Myr 7.523e-08); line 2.4e-07
+  F-own Earth: own wake drag in the Sun's static hedgehog 1.462e-20 m/s^2 = 1.681e-06 of line; validity at the body's surface 7.05e-02
+  F-own Mars: own wake drag in the Sun's static hedgehog 1.637e-21 m/s^2 = 1.169e-06 of line; validity at the body's surface 2.17e-02
+  F-own Saturn: own wake drag in the Sun's static hedgehog 1.033e-18 m/s^2 = 1.476e-04 of line; validity at the body's surface 7.04e+00
+  F-own free: planets through the Sun's static hedgehog: Earth Mach 1, R_A 899 km, exterior core False, m 8.21e+01 kg, at Mars 0.00e+00 of line, Q_eff@Saturn 0.00e+00 of Park, validity at Mars 5.7e-06; Mars Mach 1, R_A 147 km, exterior core False, m 2.36e-01 kg, at Earth 0.00e+00 of line, Q_eff@Saturn 0.00e+00 of Park, validity at Earth 9.4e-07; Jupiter Mach 1, R_A 1.49e+06 km, exterior core True, m 7.13e+10 kg, at Mars 1.12e-08 of line, Q_eff@Saturn 1.49e-09 of Park, validity at Mars 1.3e-03; Saturn Mach 1, R_A 8.19e+05 km, exterior core True, m 6.49e+09 kg, at Mars 2.13e-10 of line, Q_eff@Saturn 2.83e-11 of Park, validity at Mars 3.4e-04
+  F-own op: planets through the Sun's static hedgehog: Earth Mach 1.7e+04, R_A 899 km, exterior core False, m 2.36e+10 kg, at Mars 0.00e+00 of line, Q_eff@Saturn 0.00e+00 of Park, validity at Mars 5.7e-06; Mars Mach 1.7e+04, R_A 147 km, exterior core False, m 6.81e+07 kg, at Earth 0.00e+00 of line, Q_eff@Saturn 0.00e+00 of Park, validity at Earth 9.4e-07; Jupiter Mach 1.7e+04, R_A 1.49e+06 km, exterior core True, m 2.05e+19 kg, at Mars 3.23e+00 of line, Q_eff@Saturn 4.29e-01 of Park, validity at Mars 1.3e-03; Saturn Mach 1.7e+04, R_A 8.19e+05 km, exterior core True, m 1.87e+18 kg, at Mars 6.14e-02 of line, Q_eff@Saturn 8.15e-03 of Park, validity at Mars 3.4e-04
+  F-own GC Pal 4 free: own phantom 4.59e-20 kg/m^3, c 3.25e+03 m/s, star Mach 0.271, star core 4.97e+23 kg, phantom share collected onto stars 6.74e-07
+  F-own GC Pal 4 op: own phantom 4.59e-20 kg/m^3, c 0.191 m/s, star Mach 4.6e+03, star core 5.38e+29 kg, phantom share collected onto stars 7.29e-01
+  F-own GC Pal 14 free: own phantom 1.17e-20 kg/m^3, c 1.64e+03 m/s, star Mach 0.433, star core 1.17e+24 kg, phantom share collected onto stars 7.45e-07
+  F-own GC Pal 14 op: own phantom 1.17e-20 kg/m^3, c 0.0967 m/s, star Mach 7.34e+03, star core 2.61e+29 kg, phantom share collected onto stars 1.66e-01
+  F-own MW: a 1 Msun star at 229.8 km/s through the Milky Way's clock collects 4.30e-16 (free) / 4.60e-09 (op) of its mass in 4.57 Gyr
+  WB F-R3 u 229.8, free: validity 1.26e-06; wake gamma_v - 1 5.670e-08; core (10 Gyr supply / star mass) 2.418e-16; moving total 5.670e-08 (static 8.1e-6; band low edge 0.1917)
+  WB F-R3 u 229.8, op: validity 1.26e-06; wake gamma_v - 1 5.671e-08; core (10 Gyr supply / star mass) 3.451e-09; moving total 6.016e-08 (static 8.1e-6; band low edge 0.1917)
+  WB F-R3 u 220, free: validity 1.37e-06; wake gamma_v - 1 6.187e-08; core (10 Gyr supply / star mass) 2.879e-16; moving total 6.187e-08 (static 8.1e-6; band low edge 0.1917)
+  WB F-R3 u 220, op: validity 1.37e-06; wake gamma_v - 1 6.187e-08; core (10 Gyr supply / star mass) 3.934e-09; moving total 6.580e-08 (static 8.1e-6; band low edge 0.1917)
+  WB F-R3 u 369, free: validity 4.89e-07; wake gamma_v - 1 2.200e-08; core (10 Gyr supply / star mass) 3.638e-17; moving total 2.200e-08 (static 8.1e-6; band low edge 0.1917)
+  WB F-R3 u 369, op: validity 4.89e-07; wake gamma_v - 1 2.200e-08; core (10 Gyr supply / star mass) 8.336e-10; moving total 2.283e-08 (static 8.1e-6; band low edge 0.1917)
+  WB F-own: relative orbit 257.9 m/s; each star at 129.0 m/s through its partner's static configuration: validity ratio G M_star / (s (u_rel/2)^2) = 2.00 (KSC1's 0.5 for the relative orbit)
+  GC Pal 4    ambient phantom 3.459e-24 kg/m^3 (x_e here 0.0836, D10 0.0836); M 3.069e+04 Msun; static sigma boost at 24 pc +0.320 (canonical D10); moving: max deviation 3.194e-05, min Mach 146, max validity 3.33e-03, star-core fraction <= 2.22e-10
+  GC Pal 14   ambient phantom 7.933e-24 kg/m^3 (x_e here 0.1276, D10 0.1276); M 1.931e+04 Msun; static sigma boost at 24 pc +0.607 (canonical D10); moving: max deviation 2.218e-04, min Mach 81.7, max validity 1.20e-03, star-core fraction <= 5.09e-10
+  GC NGC 2419 ambient phantom 4.066e-24 kg/m^3 (x_e here 0.0908, D10 0.0908); M 8.385e+05 Msun; static sigma boost at 24 pc +0.271 (canonical D10); moving: max deviation 5.815e-05, min Mach 117, max validity 7.30e-02, star-core fraction <= 2.61e-10
+====================================================================================================
+all known answers pass: False
+[canonical] ROW WORDS
+  G1   NO VERDICT
+        F-own x free     STATIC ONLY, UNCHANGED BY MOTION   Sun at rest: Q2 is the static one; planets' own exterior cores (rule 2, monopole counted) give Q_eff at Saturn <= 1.52e-09 of Park's line; validity at the nearest planet <= 1.3e-03
+        F-own x op       STATIC ONLY, MOTION NOT TESTED     Sun at rest: Q2 is the static one; planets' own exterior cores (rule 2, monopole counted) give Q_eff at Saturn <= 4.37e-01 of Park's line; validity at the nearest planet <= 1.3e-03
+        F-R3 x free      ALREADY MOVING                     MS3 (mu_K = 0, nonlinear): Cassini [1.6e-7, 0.063] of Park's line, PASS (moving Sun, scoped)
+        F-R3 x op        CHANGED BY MOTION                  moving Q_eff 8.495e-33 s^-2 [x0.5, x2] + core <= 2.663e-29 against static 1.860e-34; 5.125e-03 of Park's line at most: the row's PASSES would not change
+        beside: UNCHANGED BY RULE (rule-held reading)
+  G2   NO VERDICT
+        F-own x free     STATIC ONLY, MOTION NOT TESTED     each star moves through its partner's static configuration with validity ratio 2.00 > 0.1 (transonic at mu_K = 0, supersonic at op); the row's FAILS could move only if gamma_v - 1 rose x2e4 to the band
+        F-own x op       STATIC ONLY, MOTION NOT TESTED     each star moves through its partner's static configuration with validity ratio 2.00 > 0.1 (transonic at mu_K = 0, supersonic at op); the row's FAILS could move only if gamma_v - 1 rose x2e4 to the band
+        F-R3 x free      ALREADY MOVING                     CQ2 V3S-MOVE (X15 linear; mu_K-free by KA3): gamma_r = 1; uncovered ambient wake + cores 4.93e-08 (x2 bracket) <= 1e-2 of the band edge; moving number replaces the static 8.1e-6
+        F-R3 x op        ALREADY MOVING                     CQ2 V3S-MOVE (X15 linear; mu_K-free by KA3): gamma_r = 1; uncovered ambient wake + cores 5.23e-08 (x2 bracket) <= 1e-2 of the band edge; moving number replaces the static 8.1e-6
+        beside: UNCHANGED BY RULE (rule-held reading)
+  G3   NO VERDICT
+        F-own x free     STATIC ONLY, UNCHANGED BY MOTION   Sun at rest; planets' own exterior cores (rule 2, monopole counted): worst 1.12e-08 of Mars's line; validity at the nearest planet <= 1.3e-03
+        F-own x op       STATIC ONLY, MOTION NOT TESTED     Sun at rest; planets' own exterior cores (rule 2, monopole counted): worst 3.23e+00 of Mars's line; validity at the nearest planet <= 1.3e-03
+        F-R3 x free      ALREADY MOVING                     MS3: Mars [0, 0.617], Saturn [5.2e-6, 0.221], Earth [0, 0.040] of the lines; PPN gamma = 1 for a moving source (X15, G9P1)
+        F-R3 x op        STATIC ONLY, MOTION NOT TESTED     core bound (monopole counted, record's grader) up to 7.299e+03 of a planet's line; l >= 2 only 4.257e+01; MS3's cap at op is 2.880e+08 x its mu_K = 0 value
+        beside: UNCHANGED BY RULE (rule-held reading)
+  G6   NO VERDICT
+        F-own x free     STATIC ONLY, UNCHANGED BY MOTION   cluster at rest; stars at sigma through its own phantom (star Mach <= 0.433) collect <= 7.45e-07 of the phantom onto their own cores in 4.57 Gyr (rule 2 line 1e-2; a larger share redistributes the boost)
+        F-own x op       STATIC ONLY, MOTION NOT TESTED     cluster at rest; stars at sigma through its own phantom (star Mach <= 7.34e+03) collect <= 7.29e-01 of the phantom onto their own cores in 4.57 Gyr (rule 2 line 1e-2; a larger share redistributes the boost)
+        F-R3 x free      CHANGED BY MOTION                  sigma boost over Newton: static +0.32 to +0.61 at L* 24 pc -> moving <= 4.03e-04 (x2 bracket); validity <= 3.3e-03; the row's PASSES would not change (Newton fits: D10 'No finite L* beats Newton'), but its L* floor no longer follows
+        F-R3 x op        CHANGED BY MOTION                  sigma boost over Newton: static +0.32 to +0.61 at L* 24 pc -> moving <= 4.03e-04 (x2 bracket); validity <= 3.3e-03; the row's PASSES would not change (Newton fits: D10 'No finite L* beats Newton'), but its L* floor no longer follows
+        beside: UNCHANGED BY RULE (rule-held reading)
+  G9   NO VERDICT
+        F-own x free     STATIC ONLY, UNCHANGED BY MOTION   Sun at rest in the clock: w = 0, so the Sun's field has no preferred-frame term; Earth's core lies inside the Earth (exterior False); the exterior cores of Jupiter and Saturn co-move with them and enter neither LLR's alpha1 nor the solar-spin alpha2 (argument, rule 3)
+        F-own x op       STATIC ONLY, UNCHANGED BY MOTION   Sun at rest in the clock: w = 0, so the Sun's field has no preferred-frame term; Earth's core lies inside the Earth (exterior False); the exterior cores of Jupiter and Saturn co-move with them and enter neither LLR's alpha1 nor the solar-spin alpha2 (argument, rule 3)
+        F-R3 x free      ALREADY MOVING                     X15 S0-5 / G9P1: alpha1 = alpha2 = 0 for a moving source, mu_K-free (KA3); uncovered: wake 3.49e-12 and core 9.91e-12 (230 Myr 9.91e-12) in alpha2-equivalent at 1 AU, line 2.4e-07
+        F-R3 x op        STATIC ONLY, MOTION NOT TESTED     X15 S0-5 / G9P1: alpha1 = alpha2 = 0 for a moving source, mu_K-free (KA3); uncovered: wake 3.49e-12 and core 9.23e-05 (230 Myr 4.64e-06) in alpha2-equivalent at 1 AU, line 2.4e-07
+        beside: UNCHANGED BY RULE (rule-held reading)
+  G12  NO VERDICT
+        own = R3 x free  STATIC ONLY, UNCHANGED BY MOTION   stars at 229.8 km/s collect <= 4.3e-16 of their mass as core charge (rule 2); the Milky Way's source is stationary in its own clock (axisymmetric disc; stars are test bodies); the rows (<= 27 kpc) lie inside its own R_3 (99.49 / 99.45 kpc); its motion through the cosmic clock acts outside R_3
+        own = R3 x op    STATIC ONLY, UNCHANGED BY MOTION   stars at 229.8 km/s collect <= 4.0e-09 of their mass as core charge (rule 2); the Milky Way's source is stationary in its own clock (axisymmetric disc; stars are test bodies); the rows (<= 27 kpc) lie inside its own R_3 (99.49 / 99.45 kpc); its motion through the cosmic clock acts outside R_3
+        beside: UNCHANGED BY RULE (rule-held reading)
+[alt] ROW WORDS
+  G1   NO VERDICT
+        F-own x free     STATIC ONLY, UNCHANGED BY MOTION   Sun at rest: Q2 is the static one; planets' own exterior cores (rule 2, monopole counted) give Q_eff at Saturn <= 1.52e-09 of Park's line; validity at the nearest planet <= 1.3e-03
+        F-own x op       STATIC ONLY, MOTION NOT TESTED     Sun at rest: Q2 is the static one; planets' own exterior cores (rule 2, monopole counted) give Q_eff at Saturn <= 4.37e-01 of Park's line; validity at the nearest planet <= 1.3e-03
+        F-R3 x free      ALREADY MOVING                     MS3 (mu_K = 0, nonlinear): Cassini [1.6e-7, 0.063] of Park's line, PASS (moving Sun, scoped)
+        F-R3 x op        CHANGED BY MOTION                  moving Q_eff 9.768e-33 s^-2 [x0.5, x2] + core <= 3.062e-29 against static 1.580e-34; 5.893e-03 of Park's line at most: the row's PASSES would not change
+        beside: UNCHANGED BY RULE (rule-held reading)
+  G2   NO VERDICT
+        F-own x free     STATIC ONLY, MOTION NOT TESTED     each star moves through its partner's static configuration with validity ratio 2.00 > 0.1 (transonic at mu_K = 0, supersonic at op); the row's FAILS could move only if gamma_v - 1 rose x2e4 to the band
+        F-own x op       STATIC ONLY, MOTION NOT TESTED     each star moves through its partner's static configuration with validity ratio 2.00 > 0.1 (transonic at mu_K = 0, supersonic at op); the row's FAILS could move only if gamma_v - 1 rose x2e4 to the band
+        F-R3 x free      ALREADY MOVING                     CQ2 V3S-MOVE (X15 linear; mu_K-free by KA3): gamma_r = 1; uncovered ambient wake + cores 5.67e-08 (x2 bracket) <= 1e-2 of the band edge; moving number replaces the static 8.1e-6
+        F-R3 x op        ALREADY MOVING                     CQ2 V3S-MOVE (X15 linear; mu_K-free by KA3): gamma_r = 1; uncovered ambient wake + cores 6.02e-08 (x2 bracket) <= 1e-2 of the band edge; moving number replaces the static 8.1e-6
+        beside: UNCHANGED BY RULE (rule-held reading)
+  G3   NO VERDICT
+        F-own x free     STATIC ONLY, UNCHANGED BY MOTION   Sun at rest; planets' own exterior cores (rule 2, monopole counted): worst 1.12e-08 of Mars's line; validity at the nearest planet <= 1.3e-03
+        F-own x op       STATIC ONLY, MOTION NOT TESTED     Sun at rest; planets' own exterior cores (rule 2, monopole counted): worst 3.23e+00 of Mars's line; validity at the nearest planet <= 1.3e-03
+        F-R3 x free      ALREADY MOVING                     MS3: Mars [0, 0.617], Saturn [5.2e-6, 0.221], Earth [0, 0.040] of the lines; PPN gamma = 1 for a moving source (X15, G9P1)
+        F-R3 x op        STATIC ONLY, MOTION NOT TESTED     core bound (monopole counted, record's grader) up to 8.392e+03 of a planet's line; l >= 2 only 4.895e+01; MS3's cap at op is 2.880e+08 x its mu_K = 0 value
+        beside: UNCHANGED BY RULE (rule-held reading)
+  G6   NO VERDICT
+        F-own x free     STATIC ONLY, UNCHANGED BY MOTION   cluster at rest; stars at sigma through its own phantom (star Mach <= 0.433) collect <= 7.45e-07 of the phantom onto their own cores in 4.57 Gyr (rule 2 line 1e-2; a larger share redistributes the boost)
+        F-own x op       STATIC ONLY, MOTION NOT TESTED     cluster at rest; stars at sigma through its own phantom (star Mach <= 7.34e+03) collect <= 7.29e-01 of the phantom onto their own cores in 4.57 Gyr (rule 2 line 1e-2; a larger share redistributes the boost)
+        F-R3 x free      CHANGED BY MOTION                  sigma boost over Newton: static +0.32 to +0.61 at L* 24 pc -> moving <= 4.44e-04 (x2 bracket); validity <= 3.3e-03; the row's PASSES would not change (Newton fits: D10 'No finite L* beats Newton'), but its L* floor no longer follows
+        F-R3 x op        CHANGED BY MOTION                  sigma boost over Newton: static +0.32 to +0.61 at L* 24 pc -> moving <= 4.44e-04 (x2 bracket); validity <= 3.3e-03; the row's PASSES would not change (Newton fits: D10 'No finite L* beats Newton'), but its L* floor no longer follows
+        beside: UNCHANGED BY RULE (rule-held reading)
+  G9   NO VERDICT
+        F-own x free     STATIC ONLY, UNCHANGED BY MOTION   Sun at rest in the clock: w = 0, so the Sun's field has no preferred-frame term; Earth's core lies inside the Earth (exterior False); the exterior cores of Jupiter and Saturn co-move with them and enter neither LLR's alpha1 nor the solar-spin alpha2 (argument, rule 3)
+        F-own x op       STATIC ONLY, UNCHANGED BY MOTION   Sun at rest in the clock: w = 0, so the Sun's field has no preferred-frame term; Earth's core lies inside the Earth (exterior False); the exterior cores of Jupiter and Saturn co-move with them and enter neither LLR's alpha1 nor the solar-spin alpha2 (argument, rule 3)
+        F-R3 x free      ALREADY MOVING                     X15 S0-5 / G9P1: alpha1 = alpha2 = 0 for a moving source, mu_K-free (KA3); uncovered: wake 4.02e-12 and core 9.91e-12 (230 Myr 9.91e-12) in alpha2-equivalent at 1 AU, line 2.4e-07
+        F-R3 x op        STATIC ONLY, MOTION NOT TESTED     X15 S0-5 / G9P1: alpha1 = alpha2 = 0 for a moving source, mu_K-free (KA3); uncovered: wake 4.02e-12 and core 1.06e-04 (230 Myr 5.34e-06) in alpha2-equivalent at 1 AU, line 2.4e-07
+        beside: UNCHANGED BY RULE (rule-held reading)
+  G12  NO VERDICT
+        own = R3 x free  STATIC ONLY, UNCHANGED BY MOTION   stars at 229.8 km/s collect <= 4.3e-16 of their mass as core charge (rule 2); the Milky Way's source is stationary in its own clock (axisymmetric disc; stars are test bodies); the rows (<= 27 kpc) lie inside its own R_3 (99.49 / 99.45 kpc); its motion through the cosmic clock acts outside R_3
+        own = R3 x op    STATIC ONLY, UNCHANGED BY MOTION   stars at 229.8 km/s collect <= 4.6e-09 of their mass as core charge (rule 2); the Milky Way's source is stationary in its own clock (axisymmetric disc; stars are test bodies); the rows (<= 27 kpc) lie inside its own R_3 (99.49 / 99.45 kpc); its motion through the cosmic clock acts outside R_3
+        beside: UNCHANGED BY RULE (rule-held reading)
+NO VERDICT: a known answer failed
+done

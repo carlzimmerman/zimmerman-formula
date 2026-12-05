@@ -1,0 +1,2159 @@
+{
+ "lane": "MVS1_moving_sources_at_p9",
+ "criteria": "2dfb60217b",
+ "twin": null,
+ "checks": {
+  "KA1": {
+   "ok": true,
+   "detail": "dphi(record L2) - fluid form = 0; pole = rho(k^2/chi - K): True; non-Newtonian part K^2 rho_b rho/(k^2(omega^2 - rho V k^2)) residual 0"
+  },
+  "KA2": {
+   "ok": true,
+   "detail": "(a) omega = 0, mu = 0, M = 1, G = K L^2/2 equals X15 S0-5 U_N: residual 0; static = -K rho_b/(k^2 - K chi): 0; (c) P9 static denominator = k^2 - mu^2 - 2/L^2 + O(k^-2): residual 0; (b) perpendicular kernel 1/(2 k_perp^3 (1+a)) True, int J1/x = 1, Mach 0 gives G M_b/L^2: True; axis kernel True"
+  },
+  "KA3": {
+   "ok": true,
+   "detail": "rho -> 0 at omega != 0: dphi = -K*rho_b/k**2 (Newton, mu_K symbolic: no hedgehog); omega -> 0 first: K*rho_b*(-G*k**2 - K*M)/(G*k**4 - G*k**2*mu**2 + K*M*k**2 - K*M*mu**2 - K*k**2) (hedgehog kept); limits do not commute"
+  },
+  "KA4": {
+   "ok": true,
+   "detail": "Mach 10: cone (hyperbolic) True, none upstream; lambda(T)/T = K*M_b*rho/(u**2 - v**2) -> K*M_b*rho/u**2 as v -> 0 (target +4 pi G M rho / u^2: True); drag on the source = X15 3c 4 pi G GM rho lnLambda / w^2: True"
+  },
+  "KA5": {
+   "ok": true,
+   "detail": "v(1 AU, mu 0) 2.978e+04 m/s (29.8e3); v(1 AU, P9) 1.755 (1.8); v(30 AU, P9) 0.317 (0.32); lines 10 %"
+  },
+  "KA2c": {
+   "ok": true,
+   "detail": "static P9 (Case A) extra acceleration at Mars from -GM cos(mu' r)/r: 6.9691e-08 m/s^2 (JDB1 6.97e-8; line 1 %)"
+  },
+  "KA6": {
+   "ok": true,
+   "detail": "core cap alone, max over AC15's 12 cells: G1 Earth 4.275e-04 (1.018 of 4.2e-4), G1 Mars 1.144e-03 (0.953 of 1.2e-3); window [0.80, 1.05]"
+  },
+  "C-CONE": {
+   "ok": true,
+   "detail": "Mach 2: quadrature 0.249981, closed form 2/Mach^2 x g_s 0.250000, rel -7.47e-05; Mach 10: quadrature 0.009999, closed form 2/Mach^2 x g_s 0.010000, rel -9.86e-05; line 1 %"
+  }
+ },
+ "A": {
+  "dphi_fluid": "-K*rho_b*(-k**2*rho/(mu**2/K + k**2/(K*M*(G*k**2/(K*M) + 1))) + omega2)/(k**2*(K*rho - k**2*rho/(mu**2/K + k**2/(K*M*(G*k**2/(K*M) + 1))) + omega2))",
+  "dphi_x": "K**2*rho*rho_b/(k**2*(-k**2*rho*(-K/k**2 + 1/(mu**2/K + k**2/(K*M*(G*k**2/(K*M) + 1)))) + omega2))",
+  "perp_subsonic": "2/(1 + sqrt(1 - Mach^2))",
+  "perp_supersonic": "2*(sin(atan2(0, Mach**2 - 1)/2)*sqrt(Abs(Mach**2 - 1)) + 1)/(2*sin(atan2(0, Mach**2 - 1)/2)*sqrt(Abs(Mach**2 - 1)) + Abs(Mach**2 - 1) + 1)",
+  "axis_subsonic": "-ln(1 - Mach^2)/Mach^2"
+ },
+ "KA5": {
+  "1AU_mu0": 29784.691831696808,
+  "1AU_P9": 1.7550591682348513,
+  "30AU_P9": 0.31702493852383384
+ },
+ "KA6": {
+  "Earth": 0.00042751486888622934,
+  "Mars": 0.0011438590351249755
+ },
+ "C_CONE": {
+  "2.0": [
+   0.24998133085091254,
+   0.25,
+   -7.467659634985413e-05
+  ],
+  "10.0": [
+   0.009999014269302884,
+   0.01,
+   -9.857306971161606e-05
+  ]
+ },
+ "mach_scan": [
+  {
+   "Mach": 0.0,
+   "perp": 1.0,
+   "axis": 1.0,
+   "cone_deg": null,
+   "far": "elliptic: squashed hedgehog on both sides, no wake"
+  },
+  {
+   "Mach": 0.3,
+   "perp": 1.0235733018456523,
+   "axis": 1.0478964385693477,
+   "cone_deg": null,
+   "far": "elliptic: squashed hedgehog on both sides, no wake"
+  },
+  {
+   "Mach": 0.9,
+   "perp": 1.392864458385019,
+   "axis": 2.0502854405205566,
+   "cone_deg": null,
+   "far": "elliptic: squashed hedgehog on both sides, no wake"
+  },
+  {
+   "Mach": 0.99,
+   "perp": 1.7527449039962066,
+   "axis": 3.996567235232822,
+   "cone_deg": null,
+   "far": "elliptic: squashed hedgehog on both sides, no wake"
+  },
+  {
+   "Mach": 1.01,
+   "perp": 1.9605920988138417,
+   "axis": null,
+   "cone_deg": 81.93069884060621,
+   "far": "Mach cone half-angle 81.9 deg downstream; nothing upstream; axis field ~ ln(L_w / s)"
+  },
+  {
+   "Mach": 2.0,
+   "perp": 0.5,
+   "axis": null,
+   "cone_deg": 29.999999999999996,
+   "far": "Mach cone half-angle 30 deg downstream; nothing upstream; axis field ~ ln(L_w / s)"
+  },
+  {
+   "Mach": 10.0,
+   "perp": 0.02,
+   "axis": null,
+   "cone_deg": 5.739170477266787,
+   "far": "Mach cone half-angle 5.74 deg downstream; nothing upstream; axis field ~ ln(L_w / s)"
+  },
+  {
+   "Mach": 100.0,
+   "perp": 0.0002,
+   "axis": null,
+   "cone_deg": 0.5729673448571527,
+   "far": "Mach cone half-angle 0.573 deg downstream; nothing upstream; axis field ~ ln(L_w / s)"
+  },
+  {
+   "Mach": 10000.0,
+   "perp": 2e-08,
+   "axis": null,
+   "cone_deg": 0.0057295779608575285,
+   "far": "Mach cone half-angle 0.00573 deg downstream; nothing upstream; axis field ~ ln(L_w / s)"
+  },
+  {
+   "Mach": 1000000.0,
+   "perp": 2e-12,
+   "axis": null,
+   "cone_deg": 5.729577951309187e-05,
+   "far": "Mach cone half-angle 5.73e-05 deg downstream; nothing upstream; axis field ~ ln(L_w / s)"
+  },
+  {
+   "Mach": 10000000.0,
+   "perp": 2e-14,
+   "axis": null,
+   "cone_deg": 5.7295779513082416e-06,
+   "far": "Mach cone half-angle 5.73e-06 deg downstream; nothing upstream; axis field ~ ln(L_w / s)"
+  }
+ ],
+ "phase_speeds": {
+  "canonical": [
+   {
+    "s": "1 AU",
+    "bg": "own hedgehog",
+    "mu": "mu0",
+    "v": 29784.691831696808,
+    "mach": {
+     "u_sun": 7.715372759218791,
+     "u_orb": 0.9999999999999999,
+     "u_wb_rel": 1.2247448713915887
+    }
+   },
+   {
+    "s": "1 AU",
+    "bg": "own hedgehog",
+    "mu": "P9",
+    "v": 1.7550591682348513,
+    "mach": {
+     "u_sun": 130935.75655977518,
+     "u_orb": 16970.76222316352,
+     "u_wb_rel": 20784.85399642564
+    }
+   },
+   {
+    "s": "1 AU",
+    "bg": "Galactic ambient",
+    "mu": "mu0",
+    "v": 834.145955266803,
+    "mach": {
+     "u_sun": 275.4913556183319,
+     "u_orb": 35.70681083284774,
+     "u_wb_rel": 43.73173344127989
+    }
+   },
+   {
+    "s": "1 AU",
+    "bg": "Galactic ambient",
+    "mu": "P9",
+    "v": 0.049151944049293836,
+    "mach": {
+     "u_sun": 4675298.2907356955,
+     "u_orb": 605971.7963917385,
+     "u_wb_rel": 742160.8498387297
+    }
+   },
+   {
+    "s": "1.524 AU",
+    "bg": "own hedgehog",
+    "mu": "mu0",
+    "v": 24126.85018688483,
+    "mach": {
+     "u_sun": 9.52465813896078,
+     "u_orb": 1.0000000000000002,
+     "u_wb_rel": 1.2247448713915892
+    }
+   },
+   {
+    "s": "1.524 AU",
+    "bg": "own hedgehog",
+    "mu": "P9",
+    "v": 1.421649472751301,
+    "mach": {
+     "u_sun": 161643.22106438153,
+     "u_orb": 16971.026015430114,
+     "u_wb_rel": 20785.177074651267
+    }
+   },
+   {
+    "s": "1.524 AU",
+    "bg": "Galactic ambient",
+    "mu": "mu0",
+    "v": 834.1459552668028,
+    "mach": {
+     "u_sun": 275.49135561833197,
+     "u_orb": 28.924015077394728,
+     "u_wb_rel": 35.424539126092185
+    }
+   },
+   {
+    "s": "1.524 AU",
+    "bg": "Galactic ambient",
+    "mu": "P9",
+    "v": 0.04915118004700451,
+    "mach": {
+     "u_sun": 4675370.96322482,
+     "u_orb": 490870.21234915865,
+     "u_wb_rel": 601190.7750935323
+    }
+   },
+   {
+    "s": "9.58 AU",
+    "bg": "own hedgehog",
+    "mu": "mu0",
+    "v": 9622.997134610881,
+    "mach": {
+     "u_sun": 23.88029392355132,
+     "u_orb": 1.0000000000000002,
+     "u_wb_rel": 1.2247448713915894
+    }
+   },
+   {
+    "s": "9.58 AU",
+    "bg": "own hedgehog",
+    "mu": "P9",
+    "v": 0.5664286166062822,
+    "mach": {
+     "u_sun": 405699.84153842856,
+     "u_orb": 16988.896486668353,
+     "u_wb_rel": 20807.06384264965
+    }
+   },
+   {
+    "s": "9.58 AU",
+    "bg": "Galactic ambient",
+    "mu": "mu0",
+    "v": 834.1459552668028,
+    "mach": {
+     "u_sun": 275.49135561833197,
+     "u_orb": 11.536346935271002,
+     "u_wb_rel": 14.129081743567236
+    }
+   },
+   {
+    "s": "9.58 AU",
+    "bg": "Galactic ambient",
+    "mu": "P9",
+    "v": 0.049099478351721064,
+    "mach": {
+     "u_sun": 4680294.123571781,
+     "u_orb": 195989.80391761273,
+     "u_wb_rel": 240037.50719313938
+    }
+   },
+   {
+    "s": "30 AU",
+    "bg": "own hedgehog",
+    "mu": "mu0",
+    "v": 5437.915861520068,
+    "mach": {
+     "u_sun": 42.258836997850075,
+     "u_orb": 1.0000000000000002,
+     "u_wb_rel": 1.2247448713915892
+    }
+   },
+   {
+    "s": "30 AU",
+    "bg": "own hedgehog",
+    "mu": "P9",
+    "v": 0.31702493852383384,
+    "mach": {
+     "u_sun": 724864.1102811024,
+     "u_orb": 17152.95928087136,
+     "u_wb_rel": 21007.99890843596
+    }
+   },
+   {
+    "s": "30 AU",
+    "bg": "Galactic ambient",
+    "mu": "mu0",
+    "v": 834.1459552668028,
+    "mach": {
+     "u_sun": 275.49135561833197,
+     "u_orb": 6.5191419165735125,
+     "u_wb_rel": 7.984285628197344
+    }
+   },
+   {
+    "s": "30 AU",
+    "bg": "Galactic ambient",
+    "mu": "P9",
+    "v": 0.048629856901545025,
+    "mach": {
+     "u_sun": 4725492.005153299,
+     "u_orb": 111822.57584120713,
+     "u_wb_rel": 136954.12626731544
+    }
+   },
+   {
+    "s": "20 kAU",
+    "bg": "own hedgehog",
+    "mu": "mu0",
+    "v": 210.6095756974438,
+    "mach": {
+     "u_sun": 1091.1184794851144,
+     "u_orb": 1.0,
+     "u_wb_rel": 1.224744871391589
+    }
+   },
+   {
+    "s": "20 kAU",
+    "bg": "own hedgehog",
+    "mu": "P9",
+    "v": NaN,
+    "mach": {
+     "u_sun": Infinity,
+     "u_orb": Infinity,
+     "u_wb_rel": Infinity
+    }
+   },
+   {
+    "s": "20 kAU",
+    "bg": "Galactic ambient",
+    "mu": "mu0",
+    "v": 834.1459552668028,
+    "mach": {
+     "u_sun": 275.49135561833197,
+     "u_orb": 0.2524852807445191,
+     "u_wb_rel": 0.3092300526937153
+    }
+   },
+   {
+    "s": "20 kAU",
+    "bg": "Galactic ambient",
+    "mu": "P9",
+    "v": NaN,
+    "mach": {
+     "u_sun": Infinity,
+     "u_orb": Infinity,
+     "u_wb_rel": Infinity
+    }
+   },
+   {
+    "s": "0.1 pc",
+    "bg": "own hedgehog",
+    "mu": "mu0",
+    "v": 207.38652971250613,
+    "mach": {
+     "u_sun": 1108.075824975542,
+     "u_orb": 1.0,
+     "u_wb_rel": 1.2247448713915892
+    }
+   },
+   {
+    "s": "0.1 pc",
+    "bg": "own hedgehog",
+    "mu": "P9",
+    "v": NaN,
+    "mach": {
+     "u_sun": Infinity,
+     "u_orb": Infinity,
+     "u_wb_rel": Infinity
+    }
+   },
+   {
+    "s": "0.1 pc",
+    "bg": "Galactic ambient",
+    "mu": "mu0",
+    "v": 834.1459552668028,
+    "mach": {
+     "u_sun": 275.49135561833197,
+     "u_orb": 0.2486213934181018,
+     "u_wb_rel": 0.30449777650705073
+    }
+   },
+   {
+    "s": "0.1 pc",
+    "bg": "Galactic ambient",
+    "mu": "P9",
+    "v": NaN,
+    "mach": {
+     "u_sun": Infinity,
+     "u_orb": Infinity,
+     "u_wb_rel": Infinity
+    }
+   }
+  ],
+  "alt": [
+   {
+    "s": "1 AU",
+    "bg": "own hedgehog",
+    "mu": "mu0",
+    "v": 29784.691831696808,
+    "mach": {
+     "u_sun": 7.715372759218791,
+     "u_orb": 0.9999999999999999,
+     "u_wb_rel": 1.2247448713915887
+    }
+   },
+   {
+    "s": "1 AU",
+    "bg": "own hedgehog",
+    "mu": "P9",
+    "v": 1.7550591682348513,
+    "mach": {
+     "u_sun": 130935.75655977518,
+     "u_orb": 16970.76222316352,
+     "u_wb_rel": 20784.85399642564
+    }
+   },
+   {
+    "s": "1 AU",
+    "bg": "Galactic ambient",
+    "mu": "mu0",
+    "v": 894.4783764699365,
+    "mach": {
+     "u_sun": 256.90950842982573,
+     "u_orb": 33.29839224201511,
+     "u_wb_rel": 40.782035123993474
+    }
+   },
+   {
+    "s": "1 AU",
+    "bg": "Galactic ambient",
+    "mu": "P9",
+    "v": 0.052707024275495194,
+    "mach": {
+     "u_sun": 4359950.180432397,
+     "u_orb": 565099.0971528713,
+     "u_wb_rel": 692102.2210659963
+    }
+   },
+   {
+    "s": "1.524 AU",
+    "bg": "own hedgehog",
+    "mu": "mu0",
+    "v": 24126.85018688483,
+    "mach": {
+     "u_sun": 9.52465813896078,
+     "u_orb": 1.0000000000000002,
+     "u_wb_rel": 1.2247448713915892
+    }
+   },
+   {
+    "s": "1.524 AU",
+    "bg": "own hedgehog",
+    "mu": "P9",
+    "v": 1.421649472751301,
+    "mach": {
+     "u_sun": 161643.22106438153,
+     "u_orb": 16971.026015430114,
+     "u_wb_rel": 20785.177074651267
+    }
+   },
+   {
+    "s": "1.524 AU",
+    "bg": "Galactic ambient",
+    "mu": "mu0",
+    "v": 894.4783764699364,
+    "mach": {
+     "u_sun": 256.9095084298258,
+     "u_orb": 26.97309495854061,
+     "u_wb_rel": 33.03515971603094
+    }
+   },
+   {
+    "s": "1.524 AU",
+    "bg": "Galactic ambient",
+    "mu": "P9",
+    "v": 0.05270620501416201,
+    "mach": {
+     "u_sun": 4360017.951173934,
+     "u_orb": 457761.09625805944,
+     "u_wb_rel": 560640.5549646498
+    }
+   },
+   {
+    "s": "9.58 AU",
+    "bg": "own hedgehog",
+    "mu": "mu0",
+    "v": 9622.997134610881,
+    "mach": {
+     "u_sun": 23.88029392355132,
+     "u_orb": 1.0000000000000002,
+     "u_wb_rel": 1.2247448713915894
+    }
+   },
+   {
+    "s": "9.58 AU",
+    "bg": "own hedgehog",
+    "mu": "P9",
+    "v": 0.5664286166062822,
+    "mach": {
+     "u_sun": 405699.84153842856,
+     "u_orb": 16988.896486668353,
+     "u_wb_rel": 20807.06384264965
+    }
+   },
+   {
+    "s": "9.58 AU",
+    "bg": "Galactic ambient",
+    "mu": "mu0",
+    "v": 894.4783764699364,
+    "mach": {
+     "u_sun": 256.9095084298258,
+     "u_orb": 10.758222208331174,
+     "u_wb_rel": 13.176077474944702
+    }
+   },
+   {
+    "s": "9.58 AU",
+    "bg": "Galactic ambient",
+    "mu": "P9",
+    "v": 0.05265076381928973,
+    "mach": {
+     "u_sun": 4364609.04515516,
+     "u_orb": 182770.32347791494,
+     "u_wb_rel": 223847.01632215804
+    }
+   },
+   {
+    "s": "30 AU",
+    "bg": "own hedgehog",
+    "mu": "mu0",
+    "v": 5437.915861520068,
+    "mach": {
+     "u_sun": 42.258836997850075,
+     "u_orb": 1.0000000000000002,
+     "u_wb_rel": 1.2247448713915892
+    }
+   },
+   {
+    "s": "30 AU",
+    "bg": "own hedgehog",
+    "mu": "P9",
+    "v": 0.31702493852383384,
+    "mach": {
+     "u_sun": 724864.1102811024,
+     "u_orb": 17152.95928087136,
+     "u_wb_rel": 21007.99890843596
+    }
+   },
+   {
+    "s": "30 AU",
+    "bg": "Galactic ambient",
+    "mu": "mu0",
+    "v": 894.4783764699365,
+    "mach": {
+     "u_sun": 256.90950842982573,
+     "u_orb": 6.079426853202233,
+     "u_wb_rel": 7.445746859459741
+    }
+   },
+   {
+    "s": "30 AU",
+    "bg": "Galactic ambient",
+    "mu": "P9",
+    "v": 0.052147175412900384,
+    "mach": {
+     "u_sun": 4406758.336965479,
+     "u_orb": 104280.16126401382,
+     "u_wb_rel": 127716.59269598876
+    }
+   },
+   {
+    "s": "20 kAU",
+    "bg": "own hedgehog",
+    "mu": "mu0",
+    "v": 210.6095756974438,
+    "mach": {
+     "u_sun": 1091.1184794851144,
+     "u_orb": 1.0,
+     "u_wb_rel": 1.224744871391589
+    }
+   },
+   {
+    "s": "20 kAU",
+    "bg": "own hedgehog",
+    "mu": "P9",
+    "v": NaN,
+    "mach": {
+     "u_sun": Infinity,
+     "u_orb": Infinity,
+     "u_wb_rel": Infinity
+    }
+   },
+   {
+    "s": "20 kAU",
+    "bg": "Galactic ambient",
+    "mu": "mu0",
+    "v": 894.4783764699365,
+    "mach": {
+     "u_sun": 256.90950842982573,
+     "u_orb": 0.23545518956938408,
+     "u_wb_rel": 0.2883725358676375
+    }
+   },
+   {
+    "s": "20 kAU",
+    "bg": "Galactic ambient",
+    "mu": "P9",
+    "v": NaN,
+    "mach": {
+     "u_sun": Infinity,
+     "u_orb": Infinity,
+     "u_wb_rel": Infinity
+    }
+   },
+   {
+    "s": "0.1 pc",
+    "bg": "own hedgehog",
+    "mu": "mu0",
+    "v": 207.38652971250613,
+    "mach": {
+     "u_sun": 1108.075824975542,
+     "u_orb": 1.0,
+     "u_wb_rel": 1.2247448713915892
+    }
+   },
+   {
+    "s": "0.1 pc",
+    "bg": "own hedgehog",
+    "mu": "P9",
+    "v": NaN,
+    "mach": {
+     "u_sun": Infinity,
+     "u_orb": Infinity,
+     "u_wb_rel": Infinity
+    }
+   },
+   {
+    "s": "0.1 pc",
+    "bg": "Galactic ambient",
+    "mu": "mu0",
+    "v": 894.4783764699365,
+    "mach": {
+     "u_sun": 256.90950842982573,
+     "u_orb": 0.23185192081552394,
+     "u_wb_rel": 0.28395945094110175
+    }
+   },
+   {
+    "s": "0.1 pc",
+    "bg": "Galactic ambient",
+    "mu": "P9",
+    "v": NaN,
+    "mach": {
+     "u_sun": Infinity,
+     "u_orb": Infinity,
+     "u_wb_rel": Infinity
+    }
+   }
+  ]
+ },
+ "words": {
+  "canonical": {
+   "G1": {
+    "word": "CHANGED BY MOTION",
+    "cells": {
+     "F-own x free": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "Sun at rest; but Saturn (validity 7.04 at its surface: its own core, R_A = 8.19e+05 km) moves through the hedgehog with a nonlinear core of its own (rule 3 needs <= 0.1)"
+     },
+     "F-own x op": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "Sun at rest; but Saturn (validity 7.04 at its surface: its own core, R_A = 8.19e+05 km) moves through the hedgehog with a nonlinear core of its own (rule 3 needs <= 0.1)"
+     },
+     "F-R3 x free": {
+      "word": "ALREADY MOVING",
+      "why": "MS3 (mu_K = 0, nonlinear): Cassini [1.6e-7, 0.063] of Park's line, PASS (moving Sun, scoped)"
+     },
+     "F-R3 x op": {
+      "word": "CHANGED BY MOTION",
+      "why": "moving Q_eff 8.495e-33 s^-2 [x0.5, x2] + core <= 2.663e-29 against static 1.860e-34; 5.125e-03 of Park's line at most: the row's PASSES would not change"
+     }
+    },
+    "beside": "UNCHANGED BY RULE (rule-held reading)"
+   },
+   "G2": {
+    "word": "STATIC ONLY, MOTION NOT TESTED",
+    "cells": {
+     "F-own x free": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "each star moves through its partner's static configuration with validity ratio 2.00 > 0.1 (transonic at mu_K = 0, supersonic at op); the row's FAILS could move only if gamma_v - 1 rose x2e4 to the band"
+     },
+     "F-own x op": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "each star moves through its partner's static configuration with validity ratio 2.00 > 0.1 (transonic at mu_K = 0, supersonic at op); the row's FAILS could move only if gamma_v - 1 rose x2e4 to the band"
+     },
+     "F-R3 x free": {
+      "word": "ALREADY MOVING",
+      "why": "CQ2 V3S-MOVE (X15 linear; mu_K-free by KA3): gamma_r = 1; uncovered ambient wake + cores 4.93e-08 (x2 bracket) <= 1e-2 of the band edge; moving number replaces the static 8.1e-6"
+     },
+     "F-R3 x op": {
+      "word": "ALREADY MOVING",
+      "why": "CQ2 V3S-MOVE (X15 linear; mu_K-free by KA3): gamma_r = 1; uncovered ambient wake + cores 5.23e-08 (x2 bracket) <= 1e-2 of the band edge; moving number replaces the static 8.1e-6"
+     }
+    },
+    "beside": "UNCHANGED BY RULE (rule-held reading)"
+   },
+   "G3": {
+    "word": "STATIC ONLY, MOTION NOT TESTED",
+    "cells": {
+     "F-own x free": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "Sun at rest; but Saturn (validity 7.04 at its surface: its own core, R_A = 8.19e+05 km) moves through the hedgehog with a nonlinear core of its own (rule 3 needs <= 0.1)"
+     },
+     "F-own x op": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "Sun at rest; but Saturn (validity 7.04 at its surface: its own core, R_A = 8.19e+05 km) moves through the hedgehog with a nonlinear core of its own (rule 3 needs <= 0.1)"
+     },
+     "F-R3 x free": {
+      "word": "ALREADY MOVING",
+      "why": "MS3: Mars [0, 0.617], Saturn [5.2e-6, 0.221], Earth [0, 0.040] of the lines; PPN gamma = 1 for a moving source (X15, G9P1)"
+     },
+     "F-R3 x op": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "core bound (monopole counted, record's grader) up to 7.299e+03 of a planet's line; l >= 2 only 4.257e+01; MS3's cap at op is 2.880e+08 x its mu_K = 0 value"
+     }
+    },
+    "beside": "UNCHANGED BY RULE (rule-held reading)"
+   },
+   "G6": {
+    "word": "CHANGED BY MOTION",
+    "cells": {
+     "F-own x free": {
+      "word": "STATIC ONLY, UNCHANGED BY MOTION",
+      "why": "cluster at rest in its own clock; smooth density stationary; stars are test bodies"
+     },
+     "F-own x op": {
+      "word": "STATIC ONLY, UNCHANGED BY MOTION",
+      "why": "cluster at rest in its own clock; smooth density stationary; stars are test bodies"
+     },
+     "F-R3 x free": {
+      "word": "CHANGED BY MOTION",
+      "why": "sigma boost over Newton: static +0.32 to +0.61 at L* 24 pc -> moving <= 4.03e-04 (x2 bracket); validity <= 3.3e-03; the row's PASSES would not change (Newton fits: D10 'No finite L* beats Newton'), but its L* floor no longer follows"
+     },
+     "F-R3 x op": {
+      "word": "CHANGED BY MOTION",
+      "why": "sigma boost over Newton: static +0.32 to +0.61 at L* 24 pc -> moving <= 4.03e-04 (x2 bracket); validity <= 3.3e-03; the row's PASSES would not change (Newton fits: D10 'No finite L* beats Newton'), but its L* floor no longer follows"
+     }
+    },
+    "beside": "UNCHANGED BY RULE (rule-held reading)"
+   },
+   "G9": {
+    "word": "STATIC ONLY, MOTION NOT TESTED",
+    "cells": {
+     "F-own x free": {
+      "word": "STATIC ONLY, UNCHANGED BY MOTION",
+      "why": "Sun at rest in the clock: w = 0, no preferred-frame term"
+     },
+     "F-own x op": {
+      "word": "STATIC ONLY, UNCHANGED BY MOTION",
+      "why": "Sun at rest in the clock: w = 0, no preferred-frame term"
+     },
+     "F-R3 x free": {
+      "word": "ALREADY MOVING",
+      "why": "X15 S0-5 / G9P1: alpha1 = alpha2 = 0 for a moving source, mu_K-free (KA3); uncovered: wake 3.49e-12 and core 9.91e-12 (230 Myr 9.91e-12) in alpha2-equivalent at 1 AU, line 2.4e-07"
+     },
+     "F-R3 x op": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "X15 S0-5 / G9P1: alpha1 = alpha2 = 0 for a moving source, mu_K-free (KA3); uncovered: wake 3.49e-12 and core 9.23e-05 (230 Myr 4.64e-06) in alpha2-equivalent at 1 AU, line 2.4e-07"
+     }
+    },
+    "beside": "UNCHANGED BY RULE (rule-held reading)"
+   },
+   "G12": {
+    "word": "STATIC ONLY, UNCHANGED BY MOTION",
+    "cells": {
+     "own = R3 x free": {
+      "word": "STATIC ONLY, UNCHANGED BY MOTION",
+      "why": "the Milky Way's source is stationary in its own clock (axisymmetric disc; stars are test bodies); the rows (<= 27 kpc) lie inside its own R_3 (99.49 / 99.45 kpc); its motion through the cosmic clock acts outside R_3"
+     },
+     "own = R3 x op": {
+      "word": "STATIC ONLY, UNCHANGED BY MOTION",
+      "why": "the Milky Way's source is stationary in its own clock (axisymmetric disc; stars are test bodies); the rows (<= 27 kpc) lie inside its own R_3 (99.49 / 99.45 kpc); its motion through the cosmic clock acts outside R_3"
+     }
+    },
+    "beside": "UNCHANGED BY RULE (rule-held reading)"
+   }
+  },
+  "alt": {
+   "G1": {
+    "word": "CHANGED BY MOTION",
+    "cells": {
+     "F-own x free": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "Sun at rest; but Saturn (validity 7.04 at its surface: its own core, R_A = 8.19e+05 km) moves through the hedgehog with a nonlinear core of its own (rule 3 needs <= 0.1)"
+     },
+     "F-own x op": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "Sun at rest; but Saturn (validity 7.04 at its surface: its own core, R_A = 8.19e+05 km) moves through the hedgehog with a nonlinear core of its own (rule 3 needs <= 0.1)"
+     },
+     "F-R3 x free": {
+      "word": "ALREADY MOVING",
+      "why": "MS3 (mu_K = 0, nonlinear): Cassini [1.6e-7, 0.063] of Park's line, PASS (moving Sun, scoped)"
+     },
+     "F-R3 x op": {
+      "word": "CHANGED BY MOTION",
+      "why": "moving Q_eff 9.768e-33 s^-2 [x0.5, x2] + core <= 3.062e-29 against static 1.580e-34; 5.893e-03 of Park's line at most: the row's PASSES would not change"
+     }
+    },
+    "beside": "UNCHANGED BY RULE (rule-held reading)"
+   },
+   "G2": {
+    "word": "STATIC ONLY, MOTION NOT TESTED",
+    "cells": {
+     "F-own x free": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "each star moves through its partner's static configuration with validity ratio 2.00 > 0.1 (transonic at mu_K = 0, supersonic at op); the row's FAILS could move only if gamma_v - 1 rose x2e4 to the band"
+     },
+     "F-own x op": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "each star moves through its partner's static configuration with validity ratio 2.00 > 0.1 (transonic at mu_K = 0, supersonic at op); the row's FAILS could move only if gamma_v - 1 rose x2e4 to the band"
+     },
+     "F-R3 x free": {
+      "word": "ALREADY MOVING",
+      "why": "CQ2 V3S-MOVE (X15 linear; mu_K-free by KA3): gamma_r = 1; uncovered ambient wake + cores 5.67e-08 (x2 bracket) <= 1e-2 of the band edge; moving number replaces the static 8.1e-6"
+     },
+     "F-R3 x op": {
+      "word": "ALREADY MOVING",
+      "why": "CQ2 V3S-MOVE (X15 linear; mu_K-free by KA3): gamma_r = 1; uncovered ambient wake + cores 6.02e-08 (x2 bracket) <= 1e-2 of the band edge; moving number replaces the static 8.1e-6"
+     }
+    },
+    "beside": "UNCHANGED BY RULE (rule-held reading)"
+   },
+   "G3": {
+    "word": "STATIC ONLY, MOTION NOT TESTED",
+    "cells": {
+     "F-own x free": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "Sun at rest; but Saturn (validity 7.04 at its surface: its own core, R_A = 8.19e+05 km) moves through the hedgehog with a nonlinear core of its own (rule 3 needs <= 0.1)"
+     },
+     "F-own x op": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "Sun at rest; but Saturn (validity 7.04 at its surface: its own core, R_A = 8.19e+05 km) moves through the hedgehog with a nonlinear core of its own (rule 3 needs <= 0.1)"
+     },
+     "F-R3 x free": {
+      "word": "ALREADY MOVING",
+      "why": "MS3: Mars [0, 0.617], Saturn [5.2e-6, 0.221], Earth [0, 0.040] of the lines; PPN gamma = 1 for a moving source (X15, G9P1)"
+     },
+     "F-R3 x op": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "core bound (monopole counted, record's grader) up to 8.392e+03 of a planet's line; l >= 2 only 4.895e+01; MS3's cap at op is 2.880e+08 x its mu_K = 0 value"
+     }
+    },
+    "beside": "UNCHANGED BY RULE (rule-held reading)"
+   },
+   "G6": {
+    "word": "CHANGED BY MOTION",
+    "cells": {
+     "F-own x free": {
+      "word": "STATIC ONLY, UNCHANGED BY MOTION",
+      "why": "cluster at rest in its own clock; smooth density stationary; stars are test bodies"
+     },
+     "F-own x op": {
+      "word": "STATIC ONLY, UNCHANGED BY MOTION",
+      "why": "cluster at rest in its own clock; smooth density stationary; stars are test bodies"
+     },
+     "F-R3 x free": {
+      "word": "CHANGED BY MOTION",
+      "why": "sigma boost over Newton: static +0.32 to +0.61 at L* 24 pc -> moving <= 4.44e-04 (x2 bracket); validity <= 3.3e-03; the row's PASSES would not change (Newton fits: D10 'No finite L* beats Newton'), but its L* floor no longer follows"
+     },
+     "F-R3 x op": {
+      "word": "CHANGED BY MOTION",
+      "why": "sigma boost over Newton: static +0.32 to +0.61 at L* 24 pc -> moving <= 4.44e-04 (x2 bracket); validity <= 3.3e-03; the row's PASSES would not change (Newton fits: D10 'No finite L* beats Newton'), but its L* floor no longer follows"
+     }
+    },
+    "beside": "UNCHANGED BY RULE (rule-held reading)"
+   },
+   "G9": {
+    "word": "STATIC ONLY, MOTION NOT TESTED",
+    "cells": {
+     "F-own x free": {
+      "word": "STATIC ONLY, UNCHANGED BY MOTION",
+      "why": "Sun at rest in the clock: w = 0, no preferred-frame term"
+     },
+     "F-own x op": {
+      "word": "STATIC ONLY, UNCHANGED BY MOTION",
+      "why": "Sun at rest in the clock: w = 0, no preferred-frame term"
+     },
+     "F-R3 x free": {
+      "word": "ALREADY MOVING",
+      "why": "X15 S0-5 / G9P1: alpha1 = alpha2 = 0 for a moving source, mu_K-free (KA3); uncovered: wake 4.02e-12 and core 9.91e-12 (230 Myr 9.91e-12) in alpha2-equivalent at 1 AU, line 2.4e-07"
+     },
+     "F-R3 x op": {
+      "word": "STATIC ONLY, MOTION NOT TESTED",
+      "why": "X15 S0-5 / G9P1: alpha1 = alpha2 = 0 for a moving source, mu_K-free (KA3); uncovered: wake 4.02e-12 and core 1.06e-04 (230 Myr 5.34e-06) in alpha2-equivalent at 1 AU, line 2.4e-07"
+     }
+    },
+    "beside": "UNCHANGED BY RULE (rule-held reading)"
+   },
+   "G12": {
+    "word": "STATIC ONLY, UNCHANGED BY MOTION",
+    "cells": {
+     "own = R3 x free": {
+      "word": "STATIC ONLY, UNCHANGED BY MOTION",
+      "why": "the Milky Way's source is stationary in its own clock (axisymmetric disc; stars are test bodies); the rows (<= 27 kpc) lie inside its own R_3 (99.49 / 99.45 kpc); its motion through the cosmic clock acts outside R_3"
+     },
+     "own = R3 x op": {
+      "word": "STATIC ONLY, UNCHANGED BY MOTION",
+      "why": "the Milky Way's source is stationary in its own clock (axisymmetric disc; stars are test bodies); the rows (<= 27 kpc) lie inside its own R_3 (99.49 / 99.45 kpc); its motion through the cosmic clock acts outside R_3"
+     }
+    },
+    "beside": "UNCHANGED BY RULE (rule-held reading)"
+   }
+  }
+ },
+ "rows": {
+  "canonical": {
+   "sun": {
+    "229.8|free": {
+     "Earth": {
+      "s_AU": 1.0,
+      "valid_ratio": 0.016799106111666826,
+      "wake_rel": 7.316490784421947e-19,
+      "wake_rel_over_line": 8.409759522324076e-05,
+      "wake_Qeff": 8.138415986597621e-32,
+      "core_mono_over_line": 0.00029304743349919997,
+      "core_l2_over_line": 3.969643501846028e-06,
+      "core_Qeff": 2.308582221421982e-31,
+      "core_mono_over_line_230Myr": 0.00029304743349919997
+     },
+     "Mars": {
+      "s_AU": 1.524,
+      "valid_ratio": 0.011023035506343062,
+      "wake_rel": 7.315180013854913e-19,
+      "wake_rel_over_line": 0.0005225128581324937,
+      "wake_Qeff": 5.340182268917964e-32,
+      "core_mono_over_line": 0.0007840778857622619,
+      "core_l2_over_line": 4.573017413783626e-06,
+      "core_Qeff": 2.8081513543124885e-32,
+      "core_mono_over_line_230Myr": 0.0007840778857622619
+     },
+     "Saturn": {
+      "s_AU": 9.58,
+      "valid_ratio": 0.0017535601369172056,
+      "wake_rel": 7.310632475516949e-19,
+      "wake_rel_over_line": 0.00010443760679309928,
+      "wake_Qeff": 8.495242982842836e-33,
+      "core_mono_over_line": 3.968515826731429e-06,
+      "core_l2_over_line": 5.857478221233782e-10,
+      "core_Qeff": 2.8609996284591916e-36,
+      "core_mono_over_line_230Myr": 3.968515826731429e-06
+     },
+     "alpha2_eq": {
+      "wake": 3.4941845878931876e-12,
+      "core": 9.911772058912987e-12,
+      "core_230Myr": 9.911772058912987e-12
+     },
+     "core": {
+      "RA": 5026221007.9374275,
+      "Rc": 10052442015.874855,
+      "cap": 854874327798037.8,
+      "supply": 7.957527660697874e+21,
+      "m": 854874327798037.8
+     },
+     "core_230Myr": {
+      "RA": 5026221007.9374275,
+      "Rc": 10052442015.874855,
+      "cap": 854874327798037.8,
+      "supply": 4.0048826301105275e+20,
+      "m": 854874327798037.8
+     },
+     "v_ambient": 834.1459552668028,
+     "Mach": 275.49135561833197,
+     "r_nl_AU": 0.016799106111666826
+    },
+    "229.8|op": {
+     "Earth": {
+      "s_AU": 1.0,
+      "valid_ratio": 0.016799106111666826,
+      "wake_rel": 7.316394382237226e-19,
+      "wake_rel_over_line": 8.409648715215202e-05,
+      "wake_Qeff": 8.138308754714967e-32,
+      "core_mono_over_line": 2727.8080322904716,
+      "core_l2_over_line": 36.95110139804323,
+      "core_Qeff": 2.1489248520632592e-24,
+      "core_mono_over_line_230Myr": 137.28574341943292
+     },
+     "Mars": {
+      "s_AU": 1.524,
+      "valid_ratio": 0.011023035506343062,
+      "wake_rel": 7.315083628940926e-19,
+      "wake_rel_over_line": 0.0005225059734957803,
+      "wake_Qeff": 5.340111906601839e-32,
+      "core_mono_over_line": 7298.5247786838845,
+      "core_l2_over_line": 42.56755803717771,
+      "core_Qeff": 2.6139446876274667e-25,
+      "core_mono_over_line_230Myr": 367.32181599503133
+     },
+     "Saturn": {
+      "s_AU": 9.58,
+      "valid_ratio": 0.0017535601369172056,
+      "wake_rel": 7.310536150521393e-19,
+      "wake_rel_over_line": 0.00010443623072173419,
+      "wake_Qeff": 8.495131049402698e-33,
+      "core_mono_over_line": 36.940604526602705,
+      "core_l2_over_line": 0.0054523856257869706,
+      "core_Qeff": 2.6631380707561604e-29,
+      "core_mono_over_line_230Myr": 1.8591551512294575
+     },
+     "alpha2_eq": {
+      "wake": 3.4941385484682775e-12,
+      "core": 9.226291837361857e-05,
+      "core_230Myr": 4.643429152282773e-06
+     },
+     "core": {
+      "RA": 5026221007.9374275,
+      "Rc": 10052442015.874855,
+      "cap": 2.462038072607092e+23,
+      "supply": 7.957527660697874e+21,
+      "m": 7.957527660697874e+21
+     },
+     "core_230Myr": {
+      "RA": 5026221007.9374275,
+      "Rc": 10052442015.874855,
+      "cap": 2.462038072607092e+23,
+      "supply": 4.0048826301105275e+20,
+      "m": 4.0048826301105275e+20
+     },
+     "v_ambient": 0.04915252170370633,
+     "Mach": 4675243.345300675,
+     "r_nl_AU": 0.016799106111666826
+    },
+    "220|free": {
+     "Earth": {
+      "s_AU": 1.0,
+      "valid_ratio": 0.018329088171676576,
+      "wake_rel": 7.983153871720879e-19,
+      "wake_rel_over_line": 9.176038933012504e-05,
+      "wake_Qeff": 8.879622377581336e-32,
+      "core_mono_over_line": 0.00034885688317637294,
+      "core_l2_over_line": 5.625618204881888e-06,
+      "core_Qeff": 3.2716293456222583e-31,
+      "core_mono_over_line_230Myr": 0.00034885688317637294
+     },
+     "Mars": {
+      "s_AU": 1.524,
+      "valid_ratio": 0.012026960742569932,
+      "wake_rel": 7.981708880072148e-19,
+      "wake_rel_over_line": 0.0005701220628622963,
+      "wake_Qeff": 5.826545984799856e-32,
+      "core_mono_over_line": 0.0009334016822068146,
+      "core_l2_over_line": 6.480695307339188e-06,
+      "core_Qeff": 3.979598513956634e-32,
+      "core_mono_over_line_230Myr": 0.0009334016822068146
+     },
+     "Saturn": {
+      "s_AU": 9.58,
+      "valid_ratio": 0.0019132659886927532,
+      "wake_rel": 7.976651221568225e-19,
+      "wake_rel_over_line": 0.0001139521603081175,
+      "wake_Qeff": 9.268960096760145e-33,
+      "core_mono_over_line": 4.724300245930708e-06,
+      "core_l2_over_line": 8.300981209206343e-10,
+      "core_Qeff": 4.0544929504464665e-36,
+      "core_mono_over_line_230Myr": 4.724300245930708e-06
+     },
+     "alpha2_eq": {
+      "wake": 4.159634228725591e-12,
+      "core": 1.5325856023012842e-11,
+      "core_230Myr": 1.5325856023012842e-11
+     },
+     "core": {
+      "RA": 5483985124.710744,
+      "Rc": 10967970249.421488,
+      "cap": 1017680960184674.5,
+      "supply": 9.069016405321534e+21,
+      "m": 1017680960184674.5
+     },
+     "core_230Myr": {
+      "RA": 5483985124.710744,
+      "Rc": 10967970249.421488,
+      "cap": 1017680960184674.5,
+      "supply": 4.564275214932064e+20,
+      "m": 1017680960184674.5
+     },
+     "v_ambient": 834.1459552668028,
+     "Mach": 263.7428121672456,
+     "r_nl_AU": 0.018329088171676576
+    },
+    "220|op": {
+     "Earth": {
+      "s_AU": 1.0,
+      "valid_ratio": 0.018329088171676576,
+      "wake_rel": 7.983039105723958e-19,
+      "wake_rel_over_line": 9.175907018073514e-05,
+      "wake_Qeff": 8.879494723933314e-32,
+      "core_mono_over_line": 3108.8218414361845,
+      "core_l2_over_line": 50.13243421680124,
+      "core_Qeff": 2.915497230310316e-24,
+      "core_mono_over_line_230Myr": 156.4614931138561
+     },
+     "Mars": {
+      "s_AU": 1.524,
+      "valid_ratio": 0.012026960742569932,
+      "wake_rel": 7.981594134848459e-19,
+      "wake_rel_over_line": 0.00057011386677489,
+      "wake_Qeff": 5.826462222245694e-32,
+      "core_mono_over_line": 8317.965550964225,
+      "core_l2_over_line": 57.752413928903586,
+      "core_Qeff": 3.5464006522355116e-25,
+      "core_mono_over_line_230Myr": 418.62846317763064
+     },
+     "Saturn": {
+      "s_AU": 9.58,
+      "valid_ratio": 0.0019132659886927532,
+      "wake_rel": 7.976536549053547e-19,
+      "wake_rel_over_line": 0.00011395052212933638,
+      "wake_Qeff": 9.26882684598444e-33,
+      "core_mono_over_line": 42.10038126903276,
+      "core_l2_over_line": 0.007397380683323094,
+      "core_Qeff": 3.613142479956288e-29,
+      "core_mono_over_line_230Myr": 2.118837569338629
+     },
+     "alpha2_eq": {
+      "wake": 4.1595744297317655e-12,
+      "core": 0.0001365756510498902,
+      "core_230Myr": 6.8736104467121986e-06
+     },
+     "core": {
+      "RA": 5483985124.710744,
+      "Rc": 10967970249.421488,
+      "cap": 2.9309211755086717e+23,
+      "supply": 9.069016405321534e+21,
+      "m": 9.069016405321534e+21
+     },
+     "core_230Myr": {
+      "RA": 5483985124.710744,
+      "Rc": 10967970249.421488,
+      "cap": 2.9309211755086717e+23,
+      "supply": 4.564275214932064e+20,
+      "m": 4.564275214932064e+20
+     },
+     "v_ambient": 0.04915252170370633,
+     "Mach": 4475863.951114658,
+     "r_nl_AU": 0.018329088171676576
+    },
+    "369|free": {
+     "Earth": {
+      "s_AU": 1.0,
+      "valid_ratio": 0.006515286076843929,
+      "wake_rel": 2.836484547863001e-19,
+      "wake_rel_over_line": 3.260327066509196e-05,
+      "wake_Qeff": 3.15634955362909e-32,
+      "core_mono_over_line": 4.407908339423245e-05,
+      "core_l2_over_line": 8.981332437289595e-08,
+      "core_Qeff": 5.223175426147257e-33,
+      "core_mono_over_line_230Myr": 4.407908339423245e-05
+     },
+     "Mars": {
+      "s_AU": 1.524,
+      "valid_ratio": 0.004275122097666621,
+      "wake_rel": 2.836065056988385e-19,
+      "wake_rel_over_line": 0.00020257607549917033,
+      "wake_Qeff": 2.0710956420005753e-32,
+      "core_mono_over_line": 0.00011793802150525422,
+      "core_l2_over_line": 1.0346468043189569e-07,
+      "core_Qeff": 6.3534523529825315e-34,
+      "core_mono_over_line_230Myr": 0.00011793802150525422
+     },
+     "Saturn": {
+      "s_AU": 9.58,
+      "valid_ratio": 0.000680092492363667,
+      "wake_rel": 2.834673625182743e-19,
+      "wake_rel_over_line": 4.0495337502610614e-05,
+      "wake_Qeff": 3.294728400441115e-33,
+      "core_mono_over_line": 5.969290977540792e-07,
+      "core_l2_over_line": 1.3252565154684476e-11,
+      "core_Qeff": 6.473021759814109e-38,
+      "core_mono_over_line_230Myr": 5.969290977540792e-07
+     },
+     "alpha2_eq": {
+      "wake": 5.255794417110269e-13,
+      "core": 8.697368836340946e-14,
+      "core_230Myr": 8.697368836340946e-14
+     },
+     "core": {
+      "RA": 1949345848.194417,
+      "Rc": 3898691696.388834,
+      "cap": 128586953779620.75,
+      "supply": 1.921981183320258e+21,
+      "m": 128586953779620.75
+     },
+     "core_230Myr": {
+      "RA": 1949345848.194417,
+      "Rc": 3898691696.388834,
+      "cap": 128586953779620.75,
+      "supply": 9.672990638154472e+19,
+      "m": 128586953779620.75
+     },
+     "v_ambient": 834.1459552668028,
+     "Mach": 442.3686258623346,
+     "r_nl_AU": 0.00651528607684393
+    },
+    "369|op": {
+     "Earth": {
+      "s_AU": 1.0,
+      "valid_ratio": 0.006515286076843929,
+      "wake_rel": 2.8364700530777727e-19,
+      "wake_rel_over_line": 3.26031040583652e-05,
+      "wake_Qeff": 3.1563334242943056e-32,
+      "core_mono_over_line": 658.8473120447001,
+      "core_l2_over_line": 1.342434161337933,
+      "core_Qeff": 7.807047753414326e-26,
+      "core_mono_over_line_230Myr": 33.158617455203725
+     },
+     "Mars": {
+      "s_AU": 1.524,
+      "valid_ratio": 0.004275122097666621,
+      "wake_rel": 2.8360505643468063e-19,
+      "wake_rel_over_line": 0.00020257504031048615,
+      "wake_Qeff": 2.0710850584468806e-32,
+      "core_mono_over_line": 1762.8122563631596,
+      "core_l2_over_line": 1.5464801294628951,
+      "core_Qeff": 9.496465630939888e-27,
+      "core_mono_over_line_230Myr": 88.71921640339754
+     },
+     "Saturn": {
+      "s_AU": 9.58,
+      "valid_ratio": 0.000680092492363667,
+      "wake_rel": 2.834659139651552e-19,
+      "wake_rel_over_line": 4.049513056645074e-05,
+      "wake_Qeff": 3.294711563973386e-33,
+      "core_mono_over_line": 8.922262017544645,
+      "core_l2_over_line": 0.00019808526533479572,
+      "core_Qeff": 9.675185278055037e-31,
+      "core_mono_over_line_230Myr": 0.4490416332681113
+     },
+     "alpha2_eq": {
+      "wake": 5.255767559353777e-13,
+      "core": 1.2999902988986268e-06,
+      "core_230Myr": 6.542620760321317e-08
+     },
+     "core": {
+      "RA": 1949345848.194417,
+      "Rc": 3898691696.388834,
+      "cap": 3.7033042817117724e+22,
+      "supply": 1.921981183320258e+21,
+      "m": 1.921981183320258e+21
+     },
+     "core_230Myr": {
+      "RA": 1949345848.194417,
+      "Rc": 3898691696.388834,
+      "cap": 3.7033042817117724e+22,
+      "supply": 9.672990638154472e+19,
+      "m": 9.672990638154472e+19
+     },
+     "v_ambient": 0.04915252170370633,
+     "Mach": 7507244.536187768,
+     "r_nl_AU": 0.00651528607684393
+    }
+   },
+   "own": {
+    "Earth": {
+     "own_drag": 1.462191896808634e-20,
+     "over_line": 1.6806803411593496e-06,
+     "RA_body_m": 898605.9633526066,
+     "valid_outside_body": 0.07052314890539998
+    },
+    "Mars": {
+     "own_drag": 1.6369537332619766e-21,
+     "over_line": 1.1692526666156975e-06,
+     "RA_body_m": 147152.11331973417,
+     "valid_outside_body": 0.021703851522084684
+    },
+    "Saturn": {
+     "own_drag": 1.0328537097224346e-18,
+     "over_line": 0.0001475505299603478,
+     "RA_body_m": 819205128.3931819,
+     "valid_outside_body": 7.037844745645892
+    }
+   },
+   "wb": {
+    "229.8|free": {
+     "valid": 1.2599710584421074e-06,
+     "wake_gamma": 4.931469665350058e-08,
+     "core_gamma": 2.418494795459149e-16,
+     "moving_gamma": 4.931469689535006e-08,
+     "Mach": 275.49135561833197
+    },
+    "229.8|op": {
+     "valid": 1.2599710584421074e-06,
+     "wake_gamma": 4.931404688236904e-08,
+     "core_gamma": 3.001557328770747e-09,
+     "moving_gamma": 5.2315604211139787e-08,
+     "Mach": 4675243.345300675
+    },
+    "220|free": {
+     "valid": 1.3747231829143212e-06,
+     "wake_gamma": 5.3804786791956253e-08,
+     "core_gamma": 2.8790852943076916e-16,
+     "moving_gamma": 5.3804787079864784e-08,
+     "Mach": 263.7428121672456
+    },
+    "220|op": {
+     "valid": 1.3747231829143212e-06,
+     "wake_gamma": 5.3804013293149326e-08,
+     "core_gamma": 3.4208077956901115e-09,
+     "moving_gamma": 5.722482108883944e-08,
+     "Mach": 4475863.951114658
+    },
+    "369|free": {
+     "valid": 4.886612323136078e-07,
+     "wake_gamma": 1.9131600468152735e-08,
+     "core_gamma": 3.6378081358577046e-17,
+     "moving_gamma": 1.9131600504530815e-08,
+     "Mach": 442.3686258623346
+    },
+    "369|op": {
+     "valid": 4.886612323136078e-07,
+     "wake_gamma": 1.9131502703319116e-08,
+     "core_gamma": 7.24965963366624e-10,
+     "moving_gamma": 1.985646866668574e-08,
+     "Mach": 7507244.536187768
+    }
+   },
+   "wb_own_valid": 2.0,
+   "gc": {
+    "Pal 4": {
+     "rho_amb": 3.144970630717259e-24,
+     "x_e_here": 0.09228339723504674,
+     "x_e_D10": 0.0923,
+     "M": 6.1035291261999995e+34,
+     "rh_pc": 15.88,
+     "static_dev_24pc": 0.31958762886597936,
+     "cells": {
+      "50|free": {
+       "v": 298.02245243921453,
+       "Mach": 167.77259428196317,
+       "valid": 0.003325413787264133,
+       "moving_dev": 2.904688420950982e-05,
+       "star_core_frac": 4.796039144557104e-14
+      },
+      "50|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.003325413787264133,
+       "moving_dev": 2.9045852262223692e-05,
+       "star_core_frac": 2.019468610594299e-10
+      },
+      "100|free": {
+       "v": 298.02245243921453,
+       "Mach": 335.54518856392633,
+       "valid": 0.0008313534468160332,
+       "moving_dev": 7.261531385046219e-06,
+       "star_core_frac": 2.99752446534819e-15
+      },
+      "100|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.0008313534468160332,
+       "moving_dev": 7.2614668900254125e-06,
+       "star_core_frac": 2.5243357632428738e-11
+      },
+      "200|free": {
+       "v": 298.02245243921453,
+       "Mach": 671.0903771278527,
+       "valid": 0.0002078383617040083,
+       "moving_dev": 1.8153712543380324e-06,
+       "star_core_frac": 1.8734527908426188e-16
+      },
+      "200|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.0002078383617040083,
+       "moving_dev": 1.8153672234249713e-06,
+       "star_core_frac": 3.1554197040535923e-12
+      },
+      "300|free": {
+       "v": 298.02245243921453,
+       "Mach": 1006.6355656917789,
+       "valid": 9.237260520178147e-05,
+       "moving_dev": 8.068307526831685e-07,
+       "star_core_frac": 3.700647488084184e-17
+      },
+      "300|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 9.237260520178147e-05,
+       "moving_dev": 8.06829956454332e-07,
+       "star_core_frac": 9.349391715714347e-13
+      }
+     }
+    },
+    "Pal 14": {
+     "rho_amb": 7.210659472523364e-24,
+     "x_e_here": 0.14112347469650274,
+     "x_e_D10": 0.1411,
+     "M": 3.8387811044e+34,
+     "rh_pc": 27.63,
+     "static_dev_24pc": 0.607142857142857,
+     "cells": {
+      "50|free": {
+       "v": 533.5583804979861,
+       "Mach": 93.71045761352954,
+       "valid": 0.0012020641172911775,
+       "moving_dev": 0.00020162873066040124,
+       "star_core_frac": 4.7960391445571047e-14
+      },
+      "50|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.0012020641172911775,
+       "moving_dev": 0.0002016057704269901,
+       "star_core_frac": 4.6301546743297753e-10
+      },
+      "100|free": {
+       "v": 533.5583804979861,
+       "Mach": 187.42091522705908,
+       "valid": 0.0003005160293227944,
+       "moving_dev": 5.040292278195241e-05,
+       "star_core_frac": 2.9975244653481904e-15
+      },
+      "100|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.0003005160293227944,
+       "moving_dev": 5.04014878886365e-05,
+       "star_core_frac": 5.787693342912219e-11
+      },
+      "200|free": {
+       "v": 533.5583804979861,
+       "Mach": 374.84183045411817,
+       "valid": 7.51290073306986e-05,
+       "moving_dev": 1.2600467465321541e-05,
+       "star_core_frac": 1.873452790842619e-16
+      },
+      "200|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 7.51290073306986e-05,
+       "moving_dev": 1.2600377786362734e-05,
+       "star_core_frac": 7.234616678640274e-12
+      },
+      "300|free": {
+       "v": 533.5583804979861,
+       "Mach": 562.2627456811773,
+       "valid": 3.339066992475493e-05,
+       "moving_dev": 5.600186516249237e-06,
+       "star_core_frac": 3.700647488084184e-17
+      },
+      "300|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 3.339066992475493e-05,
+       "moving_dev": 5.600168801954209e-06,
+       "star_core_frac": 2.1435901270045254e-12
+      }
+     }
+    },
+    "NGC 2419": {
+     "rho_amb": 3.6974035184955746e-24,
+     "x_e_here": 0.10021998536888484,
+     "x_e_D10": 0.1002,
+     "M": 1.66734601429e+36,
+     "rh_pc": 19.76,
+     "static_dev_24pc": 0.2706422018348622,
+     "cells": {
+      "50|free": {
+       "v": 372.3450520604048,
+       "Mach": 134.2840457347842,
+       "valid": 0.0730052286024649,
+       "moving_dev": 5.287632210661908e-05,
+       "star_core_frac": 4.796039144557103e-14
+      },
+      "50|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.0730052286024649,
+       "moving_dev": 5.2873389779580526e-05,
+       "star_core_frac": 2.374200341769111e-10
+      },
+      "100|free": {
+       "v": 372.3450520604048,
+       "Mach": 268.5680914695684,
+       "valid": 0.018251307150616226,
+       "moving_dev": 1.3218539291117244e-05,
+       "star_core_frac": 2.9975244653481892e-15
+      },
+      "100|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.018251307150616226,
+       "moving_dev": 1.3218356028181074e-05,
+       "star_core_frac": 2.9677504272113885e-11
+      },
+      "200|free": {
+       "v": 372.3450520604048,
+       "Mach": 537.1361829391368,
+       "valid": 0.004562826787654056,
+       "moving_dev": 3.3046015750512243e-06,
+       "star_core_frac": 1.8734527908426183e-16
+      },
+      "200|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.004562826787654056,
+       "moving_dev": 3.3045901212329507e-06,
+       "star_core_frac": 3.709688034014236e-12
+      },
+      "300|free": {
+       "v": 372.3450520604048,
+       "Mach": 805.7042744087053,
+       "valid": 0.002027923016735136,
+       "moving_dev": 1.468709157472806e-06,
+       "star_core_frac": 3.700647488084184e-17
+      },
+      "300|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.002027923016735136,
+       "moving_dev": 1.4687068949942717e-06,
+       "star_core_frac": 1.0991668248931067e-12
+      }
+     }
+    }
+   }
+  },
+  "alt": {
+   "sun": {
+    "229.8|free": {
+     "Earth": {
+      "s_AU": 1.0,
+      "valid_ratio": 0.016799106111666826,
+      "wake_rel": 8.413162618280293e-19,
+      "wake_rel_over_line": 9.670301860092291e-05,
+      "wake_Qeff": 9.358286529416771e-32,
+      "core_mono_over_line": 0.00029304743349919997,
+      "core_l2_over_line": 3.969643501846026e-06,
+      "core_Qeff": 2.308582221421981e-31,
+      "core_mono_over_line_230Myr": 0.00029304743349919997
+     },
+     "Mars": {
+      "s_AU": 1.524,
+      "valid_ratio": 0.011023035506343062,
+      "wake_rel": 8.411655375770101e-19,
+      "wake_rel_over_line": 0.0006008325268407215,
+      "wake_Qeff": 6.140624400883938e-32,
+      "core_mono_over_line": 0.0007840778857622619,
+      "core_l2_over_line": 4.5730174137836245e-06,
+      "core_Qeff": 2.8081513543124874e-32,
+      "core_mono_over_line_230Myr": 0.0007840778857622619
+     },
+     "Saturn": {
+      "s_AU": 9.58,
+      "valid_ratio": 0.0017535601369172056,
+      "wake_rel": 8.406426205027267e-19,
+      "wake_rel_over_line": 0.00012009180292896095,
+      "wake_Qeff": 9.768598471911848e-33,
+      "core_mono_over_line": 3.968515826731428e-06,
+      "core_l2_over_line": 5.857478221233781e-10,
+      "core_Qeff": 2.860999628459191e-36,
+      "core_mono_over_line_230Myr": 3.968515826731428e-06
+     },
+     "alpha2_eq": {
+      "wake": 4.0179293629161155e-12,
+      "core": 9.911772058912984e-12,
+      "core_230Myr": 9.911772058912984e-12
+     },
+     "core": {
+      "RA": 5026221007.9374275,
+      "Rc": 10052442015.874855,
+      "cap": 854874327798037.6,
+      "supply": 9.15026670603738e+21,
+      "m": 854874327798037.6
+     },
+     "core_230Myr": {
+      "RA": 5026221007.9374275,
+      "Rc": 10052442015.874855,
+      "cap": 854874327798037.6,
+      "supply": 4.6051670511785496e+20,
+      "m": 854874327798037.6
+     },
+     "v_ambient": 894.4783764699365,
+     "Mach": 256.90950842982573,
+     "r_nl_AU": 0.016799106111666826
+    },
+    "229.8|op": {
+     "Earth": {
+      "s_AU": 1.0,
+      "valid_ratio": 0.016799106111666826,
+      "wake_rel": 8.413035150939511e-19,
+      "wake_rel_over_line": 9.670155345907483e-05,
+      "wake_Qeff": 9.358144742558211e-32,
+      "core_mono_over_line": 3136.674113193071,
+      "core_l2_over_line": 42.48963337493115,
+      "core_Qeff": 2.4710232079653594e-24,
+      "core_mono_over_line_230Myr": 157.86324858520925
+     },
+     "Mars": {
+      "s_AU": 1.524,
+      "valid_ratio": 0.011023035506343062,
+      "wake_rel": 8.411527931265465e-19,
+      "wake_rel_over_line": 0.0006008234236618188,
+      "wake_Qeff": 6.140531364638397e-32,
+      "core_mono_over_line": 8392.487105690196,
+      "core_l2_over_line": 48.94793027093815,
+      "core_Qeff": 3.005744003222636e-25,
+      "core_mono_over_line_230Myr": 422.37900094283265
+     },
+     "Saturn": {
+      "s_AU": 9.58,
+      "valid_ratio": 0.0017535601369172056,
+      "wake_rel": 8.40629883974949e-19,
+      "wake_rel_over_line": 0.00012008998342499272,
+      "wake_Qeff": 9.768450468440756e-33,
+      "core_mono_over_line": 42.47756314692124,
+      "core_l2_over_line": 0.006269633583119695,
+      "core_Qeff": 3.062310891205071e-29,
+      "core_mono_over_line_230Myr": 2.1378204647247014
+     },
+     "alpha2_eq": {
+      "wake": 4.017868487500462e-12,
+      "core": 0.00010609203589270686,
+      "core_230Myr": 5.3394241258911534e-06
+     },
+     "core": {
+      "RA": 5026221007.9374275,
+      "Rc": 10052442015.874855,
+      "cap": 2.462038072607092e+23,
+      "supply": 9.15026670603738e+21,
+      "m": 9.15026670603738e+21
+     },
+     "core_230Myr": {
+      "RA": 5026221007.9374275,
+      "Rc": 10052442015.874855,
+      "cap": 2.462038072607092e+23,
+      "supply": 4.6051670511785496e+20,
+      "m": 4.6051670511785496e+20
+     },
+     "v_ambient": 0.05270764371071247,
+     "Mach": 4359898.941058044,
+     "r_nl_AU": 0.016799106111666826
+    },
+    "220|free": {
+     "Earth": {
+      "s_AU": 1.0,
+      "valid_ratio": 0.018329088171676576,
+      "wake_rel": 9.17975376302167e-19,
+      "wake_rel_over_line": 0.00010551441106921459,
+      "wake_Qeff": 1.0210594489924637e-31,
+      "core_mono_over_line": 0.00034885688317637284,
+      "core_l2_over_line": 5.625618204881886e-06,
+      "core_Qeff": 3.271629345622258e-31,
+      "core_mono_over_line_230Myr": 0.00034885688317637284
+     },
+     "Mars": {
+      "s_AU": 1.524,
+      "valid_ratio": 0.012026960742569932,
+      "wake_rel": 9.178092180677389e-19,
+      "wake_rel_over_line": 0.0006555780129055278,
+      "wake_Qeff": 6.699890580695471e-32,
+      "core_mono_over_line": 0.0009334016822068144,
+      "core_l2_over_line": 6.480695307339187e-06,
+      "core_Qeff": 3.9795985139566335e-32,
+      "core_mono_over_line_230Myr": 0.0009334016822068144
+     },
+     "Saturn": {
+      "s_AU": 9.58,
+      "valid_ratio": 0.0019132659886927532,
+      "wake_rel": 9.172276426599548e-19,
+      "wake_rel_over_line": 0.00013103252037999355,
+      "wake_Qeff": 1.0658290281606466e-32,
+      "core_mono_over_line": 4.724300245930707e-06,
+      "core_l2_over_line": 8.300981209206341e-10,
+      "core_Qeff": 4.054492950446466e-36,
+      "core_mono_over_line_230Myr": 4.724300245930707e-06
+     },
+     "alpha2_eq": {
+      "wake": 4.7831243863656515e-12,
+      "core": 1.532585602301284e-11,
+      "core_230Myr": 1.532585602301284e-11
+     },
+     "core": {
+      "RA": 5483985124.710744,
+      "Rc": 10967970249.421488,
+      "cap": 1017680960184674.4,
+      "supply": 1.042835443475452e+22,
+      "m": 1017680960184674.4
+     },
+     "core_230Myr": {
+      "RA": 5483985124.710744,
+      "Rc": 10967970249.421488,
+      "cap": 1017680960184674.4,
+      "supply": 5.248405951845819e+20,
+      "m": 1017680960184674.4
+     },
+     "v_ambient": 894.4783764699365,
+     "Mach": 245.95340232620393,
+     "r_nl_AU": 0.018329088171676576
+    },
+    "220|op": {
+     "Earth": {
+      "s_AU": 1.0,
+      "valid_ratio": 0.018329088171676576,
+      "wake_rel": 9.179602014188245e-19,
+      "wake_rel_over_line": 0.00010551266682974994,
+      "wake_Qeff": 1.021042570045136e-31,
+      "core_mono_over_line": 3574.7973747163296,
+      "core_l2_over_line": 57.64669169448735,
+      "core_Qeff": 3.3524956965984406e-24,
+      "core_mono_over_line_230Myr": 179.91321579535133
+     },
+     "Mars": {
+      "s_AU": 1.524,
+      "valid_ratio": 0.012026960742569932,
+      "wake_rel": 9.177940459311276e-19,
+      "wake_rel_over_line": 0.0006555671756650911,
+      "wake_Qeff": 6.699779826027539e-32,
+      "core_mono_over_line": 9564.729962406294,
+      "core_l2_over_line": 66.40881601668112,
+      "core_Qeff": 4.0779640609598515e-25,
+      "core_mono_over_line_230Myr": 481.37590620425544
+     },
+     "Saturn": {
+      "s_AU": 9.58,
+      "valid_ratio": 0.0019132659886927532,
+      "wake_rel": 9.172124801372606e-19,
+      "wake_rel_over_line": 0.00013103035430532293,
+      "wake_Qeff": 1.06581140913558e-32,
+      "core_mono_over_line": 48.410729244480635,
+      "core_l2_over_line": 0.008506160338317836,
+      "core_Qeff": 4.154709697309917e-29,
+      "core_mono_over_line_230Myr": 2.4364261982999
+     },
+     "alpha2_eq": {
+      "wake": 4.783045317409717e-12,
+      "core": 0.00015704672178891183,
+      "core_230Myr": 7.90388315349009e-06
+     },
+     "core": {
+      "RA": 5483985124.710744,
+      "Rc": 10967970249.421488,
+      "cap": 2.930921175508672e+23,
+      "supply": 1.042835443475452e+22,
+      "m": 1.042835443475452e+22
+     },
+     "core_230Myr": {
+      "RA": 5483985124.710744,
+      "Rc": 10967970249.421488,
+      "cap": 2.930921175508672e+23,
+      "supply": 5.248405951845819e+20,
+      "m": 5.248405951845819e+20
+     },
+     "v_ambient": 0.05270764371071247,
+     "Mach": 4173967.6546247597,
+     "r_nl_AU": 0.018329088171676576
+    },
+    "369|free": {
+     "Earth": {
+      "s_AU": 1.0,
+      "valid_ratio": 0.006515286076843929,
+      "wake_rel": 3.261642448149264e-19,
+      "wake_rel_over_line": 3.749014308217545e-05,
+      "wake_Qeff": 3.6294517074206366e-32,
+      "core_mono_over_line": 4.407908339423245e-05,
+      "core_l2_over_line": 8.981332437289593e-08,
+      "core_Qeff": 5.2231754261472565e-33,
+      "core_mono_over_line_230Myr": 4.407908339423245e-05
+     },
+     "Mars": {
+      "s_AU": 1.524,
+      "valid_ratio": 0.004275122097666621,
+      "wake_rel": 3.2611600801969004e-19,
+      "wake_rel_over_line": 0.00023294000572835,
+      "wake_Qeff": 2.3815301462563416e-32,
+      "core_mono_over_line": 0.00011793802150525422,
+      "core_l2_over_line": 1.0346468043189567e-07,
+      "core_Qeff": 6.35345235298253e-34,
+      "core_mono_over_line_230Myr": 0.00011793802150525422
+     },
+     "Saturn": {
+      "s_AU": 9.58,
+      "valid_ratio": 0.000680092492363667,
+      "wake_rel": 3.259560088036039e-19,
+      "wake_rel_over_line": 4.656514411480056e-05,
+      "wake_Qeff": 3.788572024514585e-33,
+      "core_mono_over_line": 5.969290977540792e-07,
+      "core_l2_over_line": 1.3252565154684473e-11,
+      "core_Qeff": 6.473021759814108e-38,
+      "core_mono_over_line_230Myr": 5.969290977540792e-07
+     },
+     "alpha2_eq": {
+      "wake": 6.043580312294631e-13,
+      "core": 8.697368836340944e-14,
+      "core_230Myr": 8.697368836340944e-14
+     },
+     "core": {
+      "RA": 1949345848.194417,
+      "Rc": 3898691696.388834,
+      "cap": 128586953779620.73,
+      "supply": 2.2100633741087537e+21,
+      "m": 128586953779620.73
+     },
+     "core_230Myr": {
+      "RA": 1949345848.194417,
+      "Rc": 3898691696.388834,
+      "cap": 128586953779620.73,
+      "supply": 1.1122857243873377e+20,
+      "m": 128586953779620.73
+     },
+     "v_ambient": 894.4783764699365,
+     "Mach": 412.5309339016784,
+     "r_nl_AU": 0.00651528607684393
+    },
+    "369|op": {
+     "Earth": {
+      "s_AU": 1.0,
+      "valid_ratio": 0.006515286076843929,
+      "wake_rel": 3.261623282510022e-19,
+      "wake_rel_over_line": 3.748992278747152e-05,
+      "wake_Qeff": 3.629430380508451e-32,
+      "core_mono_over_line": 757.6007122840625,
+      "core_l2_over_line": 1.543649125117892,
+      "core_Qeff": 8.977231644865692e-26,
+      "core_mono_over_line_230Myr": 38.12870105587185
+     },
+     "Mars": {
+      "s_AU": 1.524,
+      "valid_ratio": 0.004275122097666621,
+      "wake_rel": 3.2611409173920867e-19,
+      "wake_rel_over_line": 0.0002329386369565776,
+      "wake_Qeff": 2.3815161522185668e-32,
+      "core_mono_over_line": 2027.0369122386226,
+      "core_l2_over_line": 1.7782791645278038,
+      "core_Qeff": 1.091987323110314e-26,
+      "core_mono_over_line_230Myr": 102.01717501419762
+     },
+     "Saturn": {
+      "s_AU": 9.58,
+      "valid_ratio": 0.000680092492363667,
+      "wake_rel": 3.2595409346328913e-19,
+      "wake_rel_over_line": 4.656487049475559e-05,
+      "wake_Qeff": 3.788549762600282e-33,
+      "core_mono_over_line": 10.259603304290714,
+      "core_l2_over_line": 0.00022777589794649892,
+      "core_Qeff": 1.1125380834273579e-30,
+      "core_mono_over_line_230Myr": 0.5163476498877164
+     },
+     "alpha2_eq": {
+      "wake": 6.043544799793846e-13,
+      "core": 1.4948434309483094e-06,
+      "core_230Myr": 7.52328203759543e-08
+     },
+     "core": {
+      "RA": 1949345848.194417,
+      "Rc": 3898691696.388834,
+      "cap": 3.7033042817117724e+22,
+      "supply": 2.2100633741087537e+21,
+      "m": 2.2100633741087537e+21
+     },
+     "core_230Myr": {
+      "RA": 1949345848.194417,
+      "Rc": 3898691696.388834,
+      "cap": 3.7033042817117724e+22,
+      "supply": 1.1122857243873377e+20,
+      "m": 1.1122857243873377e+20
+     },
+     "v_ambient": 0.05270764371071247,
+     "Mach": 7000882.111620619,
+     "r_nl_AU": 0.00651528607684393
+    }
+   },
+   "own": {
+    "Earth": {
+     "own_drag": 1.462191896808634e-20,
+     "over_line": 1.6806803411593496e-06,
+     "RA_body_m": 898605.9633526066,
+     "valid_outside_body": 0.07052314890539998
+    },
+    "Mars": {
+     "own_drag": 1.6369537332619766e-21,
+     "over_line": 1.1692526666156975e-06,
+     "RA_body_m": 147152.11331973417,
+     "valid_outside_body": 0.021703851522084684
+    },
+    "Saturn": {
+     "own_drag": 1.0328537097224346e-18,
+     "over_line": 0.0001475505299603478,
+     "RA_body_m": 819205128.3931819,
+     "valid_outside_body": 7.037844745645892
+    }
+   },
+   "wb": {
+    "229.8|free": {
+     "valid": 1.2599710584421074e-06,
+     "wake_gamma": 5.6706496958957476e-08,
+     "core_gamma": 2.418494795459148e-16,
+     "moving_gamma": 5.6706497200806956e-08,
+     "Mach": 256.90950842982573
+    },
+    "229.8|op": {
+     "valid": 1.2599710584421074e-06,
+     "wake_gamma": 5.670563780209811e-08,
+     "core_gamma": 3.451455183418712e-09,
+     "moving_gamma": 6.015709298551683e-08,
+     "Mach": 4359898.941058044
+    },
+    "220|free": {
+     "valid": 1.3747231829143212e-06,
+     "wake_gamma": 6.186961969650337e-08,
+     "core_gamma": 2.8790852943076916e-16,
+     "moving_gamma": 6.186961998441189e-08,
+     "Mach": 245.95340232620393
+    },
+    "220|op": {
+     "valid": 1.3747231829143212e-06,
+     "wake_gamma": 6.186859694111623e-08,
+     "core_gamma": 3.933546324350599e-09,
+     "moving_gamma": 6.580214326546683e-08,
+     "Mach": 4173967.6546247597
+    },
+    "369|free": {
+     "valid": 4.886612323136078e-07,
+     "wake_gamma": 2.1999217388641004e-08,
+     "core_gamma": 3.637808135857704e-17,
+     "moving_gamma": 2.1999217425019084e-08,
+     "Mach": 412.5309339016784
+    },
+    "369|op": {
+     "valid": 4.886612323136078e-07,
+     "wake_gamma": 2.1999088119700343e-08,
+     "core_gamma": 8.336297654819795e-10,
+     "moving_gamma": 2.283271788518232e-08,
+     "Mach": 7000882.111620619
+    }
+   },
+   "wb_own_valid": 2.0,
+   "gc": {
+    "Pal 4": {
+     "rho_amb": 3.458607132832842e-24,
+     "x_e_here": 0.08361187675549091,
+     "x_e_D10": 0.0836,
+     "M": 6.1035291261999995e+34,
+     "rh_pc": 15.88,
+     "static_dev_24pc": 0.31958762886597936,
+     "cells": {
+      "50|free": {
+       "v": 342.175436013169,
+       "Mach": 146.12387312944256,
+       "valid": 0.003325413787264133,
+       "moving_dev": 3.194398569970605e-05,
+       "star_core_frac": 4.7960391445571047e-14
+      },
+      "50|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.003325413787264133,
+       "moving_dev": 3.19424896474867e-05,
+       "star_core_frac": 2.220862882761019e-10
+      },
+      "100|free": {
+       "v": 342.175436013169,
+       "Mach": 292.2477462588851,
+       "valid": 0.0008313534468160332,
+       "moving_dev": 7.985720117770218e-06,
+       "star_core_frac": 2.9975244653481904e-15
+      },
+      "100|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.0008313534468160332,
+       "moving_dev": 7.985626617741623e-06,
+       "star_core_frac": 2.776078603451274e-11
+      },
+      "200|free": {
+       "v": 342.175436013169,
+       "Mach": 584.4954925177702,
+       "valid": 0.0002078383617040083,
+       "moving_dev": 1.996413049010903e-06,
+       "star_core_frac": 1.873452790842619e-16
+      },
+      "200|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.0002078383617040083,
+       "moving_dev": 1.9964072053088187e-06,
+       "star_core_frac": 3.4700982543140924e-12
+      },
+      "300|free": {
+       "v": 342.175436013169,
+       "Mach": 876.7432387766554,
+       "valid": 9.237260520178147e-05,
+       "moving_dev": 8.872933328506266e-07,
+       "star_core_frac": 3.700647488084184e-17
+      },
+      "300|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 9.237260520178147e-05,
+       "moving_dev": 8.872921785408674e-07,
+       "star_core_frac": 1.0281772605375087e-12
+      }
+     }
+    },
+    "Pal 14": {
+     "rho_amb": 7.933174865541872e-24,
+     "x_e_here": 0.12761089629262584,
+     "x_e_D10": 0.1276,
+     "M": 3.8387811044e+34,
+     "rh_pc": 27.63,
+     "static_dev_24pc": 0.607142857142857,
+     "cells": {
+      "50|free": {
+       "v": 612.0619669134577,
+       "Mach": 81.69107492847981,
+       "valid": 0.0012020641172911775,
+       "moving_dev": 0.00022184011539971802,
+       "star_core_frac": 4.7960391445571047e-14
+      },
+      "50|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.0012020641172911775,
+       "moving_dev": 0.00022180687311529687,
+       "star_core_frac": 5.094100869127566e-10
+      },
+      "100|free": {
+       "v": 612.0619669134577,
+       "Mach": 163.38214985695961,
+       "valid": 0.0003005160293227944,
+       "moving_dev": 5.545384550914047e-05,
+       "star_core_frac": 2.9975244653481904e-15
+      },
+      "100|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.0003005160293227944,
+       "moving_dev": 5.545176809800439e-05,
+       "star_core_frac": 6.367626086409457e-11
+      },
+      "200|free": {
+       "v": 612.0619669134577,
+       "Mach": 326.76429971391923,
+       "valid": 7.51290073306986e-05,
+       "moving_dev": 1.3863078255901687e-05,
+       "star_core_frac": 1.873452790842619e-16
+      },
+      "200|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 7.51290073306986e-05,
+       "moving_dev": 1.3862948421293804e-05,
+       "star_core_frac": 7.959532608011822e-12
+      },
+      "300|free": {
+       "v": 612.0619669134577,
+       "Mach": 490.1464495708788,
+       "valid": 3.339066992475493e-05,
+       "moving_dev": 6.1613370424516855e-06,
+       "star_core_frac": 3.700647488084184e-17
+      },
+      "300|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 3.339066992475493e-05,
+       "moving_dev": 6.1613113962387185e-06,
+       "star_core_frac": 2.3583800320035027e-12
+      }
+     }
+    },
+    "NGC 2419": {
+     "rho_amb": 4.066379153638833e-24,
+     "x_e_here": 0.09077305601228976,
+     "x_e_D10": 0.0908,
+     "M": 1.66734601429e+36,
+     "rh_pc": 19.76,
+     "static_dev_24pc": 0.2706422018348622,
+     "cells": {
+      "50|free": {
+       "v": 427.49563895044196,
+       "Mach": 116.96025747246587,
+       "valid": 0.0730052286024649,
+       "moving_dev": 5.81540443204898e-05,
+       "star_core_frac": 4.796039144557104e-14
+      },
+      "50|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.0730052286024649,
+       "moving_dev": 5.814979320119996e-05,
+       "star_core_frac": 2.611129331174638e-10
+      },
+      "100|free": {
+       "v": 427.49563895044196,
+       "Mach": 233.92051494493174,
+       "valid": 0.018251307150616226,
+       "moving_dev": 1.4537723420700229e-05,
+       "star_core_frac": 2.99752446534819e-15
+      },
+      "100|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.018251307150616226,
+       "moving_dev": 1.4537457740139282e-05,
+       "star_core_frac": 3.263911663968297e-11
+      },
+      "200|free": {
+       "v": 427.49563895044196,
+       "Mach": 467.8410298898635,
+       "valid": 0.004562826787654056,
+       "moving_dev": 3.63438226522389e-06,
+       "star_core_frac": 1.8734527908426188e-16
+      },
+      "200|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.004562826787654056,
+       "moving_dev": 3.63436566041083e-06,
+       "star_core_frac": 4.0798895799603716e-12
+      },
+      "300|free": {
+       "v": 427.49563895044196,
+       "Mach": 701.7615448347952,
+       "valid": 0.002027923016735136,
+       "moving_dev": 1.6152770986592387e-06,
+       "star_core_frac": 3.700647488084184e-17
+      },
+      "300|op": {
+       "v": NaN,
+       "Mach": Infinity,
+       "valid": 0.002027923016735136,
+       "moving_dev": 1.6152738187041007e-06,
+       "star_core_frac": 1.20885617184011e-12
+      }
+     }
+    }
+   }
+  }
+ },
+ "all_known_answers_pass": true
+}
