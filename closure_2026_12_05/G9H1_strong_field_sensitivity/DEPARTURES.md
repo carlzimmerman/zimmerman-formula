@@ -4,3 +4,16 @@
   update, not a lane. The disk floor is 157 GB free (not 170), and F/work/ stays under 0.5 GB (not 1 GB). Checked
   before each heavy step; below 157 GB the lane pauses and reports. F/work/ is not git-ignored in this repository, so
   this lane writes no work/ folder at all; every output is small and committed by explicit path.
+- **D1 (part II, implementation, after a development run; committed before the graded run).** A `--quick` development
+  run of `g9h1_star.py` (6 impact parameters; output kept as `g9h1_star_quick.out` / `.json`, NOT graded) showed three
+  code faults, fixed without changing any criterion, threshold or check:
+  (a) at w = 369 km/s the rays never reached the star (solver stop: the affine parameter ~1e11 could not resolve the
+  step at the surface); the rays are now integrated in three segments (in to 200 R, the near zone, out), the affine
+  parameter reset at each joint;
+  (b) the geodesic right-hand side used the TOV formula for nu' while Q used the nu spline, so |Q - 1| measured that
+  mismatch (1.6e-7) rather than the khronon; nu' and lam' are now the derivatives of the same splines;
+  (c) the |a| residual differenced the dense-output interpolant, whose noise does not fall with the step (1e-4 to
+  6e-3 relative, measured); u^r at s +- h, s +- 2h now comes from fresh short integrations (rtol 1e-13) started at the
+  sampled state, with h = 1e-5 r / |u|, 30 samples per segment, and stencils straddling the surface (where lam' and
+  nu'' jump) are skipped. On one test ray (Gamma 3, C 0.15, w 369 km/s, b = 0.1 b_cap) |a| r^2 / M fell as h fell:
+  9e-6, 3e-6, 7e-7, 2.4e-9 at h = 1e-2, 1e-3, 1e-4, 1e-5 r / |u| (truncation-limited).
