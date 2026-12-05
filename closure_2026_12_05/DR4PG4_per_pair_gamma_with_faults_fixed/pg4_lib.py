@@ -86,11 +86,15 @@ class LazyMap:
     def __array__(self, dtype=None, copy=None):
         return self._open()
 
-    def take(self, idx):
-        a = self._open()
-        out = np.take(a, idx, axis=0)
-        del a
-        return out
+    def take(self, idx, rows=1500):
+        """np.take along axis 0, in blocks of index rows, the map reopened per block (bounded resident pages)."""
+        idx = np.asarray(idx)
+        parts = []
+        for i0 in range(0, idx.shape[0], rows):
+            a = self._open()
+            parts.append(np.take(a, idx[i0:i0 + rows], axis=0))
+            del a
+        return np.concatenate(parts) if parts else np.take(self._open(), idx, axis=0)
 
 
 def pg2_tab(name):
