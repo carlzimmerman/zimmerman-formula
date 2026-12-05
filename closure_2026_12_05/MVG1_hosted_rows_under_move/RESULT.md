@@ -45,3 +45,9 @@ decision, the criteria and this result are committed locally and held from origi
 
 `FROZEN_CRITERIA.md`, `mvg1_rb2.py`, `mvg1_rb2.diff`, `runs/mvg1_run_ON.*`, `runs/mvg1_run_MOVE.*`, `mvg1_grade.py`,
 `mvg1.out` / `.json`.
+
+## Note 2026-12-05, after the owner's answer
+
+The owner withdrew CQ2 = MOVE for now (`closure_2026_12_05/OWNER_DECISION_2026-12-05c_CQ2_MOVE_WITHDRAWN.md`). MVG1 is
+pushed as information only: no row word changes, and the hosted rows keep their static grading. The rows above say what
+MOVE would cost if it returns.
