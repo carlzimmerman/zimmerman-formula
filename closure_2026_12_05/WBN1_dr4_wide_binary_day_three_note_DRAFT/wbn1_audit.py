@@ -56,7 +56,7 @@ def ident_patterns():
         m = re.search(r"[:/]([^/:]+)/[^/]+?(?:\.git)?$", r.stdout.strip())
         if m: names.add(m.group(1))
     pats += [re.escape(n) for n in names if len(n) >= 4]
-    pats += [r"github\.com", r"particle" r"_path"]
+    pats += [r"(?<!git-lfs\.)github\.com", r"particle" r"_path"]   # a repository web address (the LFS spec URL is not one)
     return re.compile("|".join(pats).encode(), re.I)
 
 
