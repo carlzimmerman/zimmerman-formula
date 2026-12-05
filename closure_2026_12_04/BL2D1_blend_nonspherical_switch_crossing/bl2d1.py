@@ -80,7 +80,7 @@ def moment(R, Z):
     for k in range(4):
         (r1, z1), (r2, z2) = P[k], P[(k + 1) % 4]
         s = s + (r1 + r2) * (r1 * z2 - r2 * z1)
-    return s / 6.0
+    return -s / 6.0  # the label order (a out, alpha from +z toward +rho) is clockwise in (rho, z): flip to positive (D2)
 
 
 class Sim:
