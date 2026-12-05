@@ -93,12 +93,12 @@ H = T_AGE * G * G * Cq * Cq * hbar ** 3 / (m ** 3 * sd ** 4 * r ** 6)
 E1 = 9 * (ss / sd) ** 4 * (hbar / m) ** 3 * T_AGE / r ** 4
 CHK["KA3"] = abs(H / E1 - 1) < 1e-12
 # KA4: point-mass law v^4 = G M a0 at r = 100 sqrt(G M / a0)
-Mp = 1e10 * Msun; a0 = A0["canonical"]; rr = 100 * math.sqrt(G * Mp / a0)
+Mp = 1e10 * Msun; a0 = A0["canonical"]; rr = 1000 * math.sqrt(G * Mp / a0)   # D1: was 100 (next-order term exactly 1 %)
 v4 = (law(G * Mp / rr ** 2, a0) * rr) ** 2
 CHK["KA4"] = abs(v4 / (G * Mp * a0) - 1) < 0.01
 # KA6: SI cross-check, hbar c / 1e-20 eV in pc
 lam = 1.9733e-7 / 1e-20 / pc
-CHK["KA6"] = abs((hbar * c / (1e-20 * eV)) / pc / lam - 1) < 1e-3 and abs(lam - 0.6395) < 1e-3
+CHK["KA6"] = abs((hbar * c / (1e-20 * eV)) / pc / lam - 1) < 1e-3 and abs(lam / 6.395e-4 - 1) < 1e-3   # D2: frozen 0.6395 was a x1000 slip
 # KA5 below (f = 1 when theory inputs equal the reference)
 P(f"  [KA3] {'PASS' if CHK['KA3'] else 'FAIL'} (H) = D&K Eq. 1 at G C/r = 3 sigma*^2 (ratio {H / E1:.15f})")
 P(f"  [KA4] {'PASS' if CHK['KA4'] else 'FAIL'} law point-mass limit v^4 / (G M a0) = {v4 / (G * Mp * a0):.5f}")
@@ -278,6 +278,46 @@ for foot in A0:
             wword = "NOT DECIDED (readings I / E differ: " + per["I"][0] + " / " + per["E"][0] + ")"
         R["partA"]["window"][foot][cn] = dict(record=[lo_rec, hi], I=per["I"][0], E=per["E"][0], word=wword)
         P(f"    [{foot}] {cn:7s} record [{lo_rec:.3e}, {hi:.3e}] eV  I: {per['I'][0]}  |  E: {per['E'][0]}  ->  {wword}")
+
+# D3 (POST HOC information): the diffusion regime's lower edge m_v and a regime-gated window
+P("\n  POST HOC (D3): diffusion regime at the sliver masses (m_v: r_g = size)")
+MSL = [2e-20, 2.5e-20, 5e-20]
+ph = {}
+refs = {"P3": (6e3, 4 / 3 * 24.2 * pc), "P7": (math.sqrt(3) * 1.9e3 / math.sqrt(2), 4.0 * pc), "P6": (6.9e3, 247.97 * pc)}
+for foot in A0:
+    ph[foot] = {}
+    for bid in ("P3", "P7", "P6"):
+        sref, size_ref = refs[bid]
+        mv_ref = to_eV(hbar / (size_ref * sref))
+        rows = []
+        for q in heat[foot][bid]:
+            sdm = q["sigma_dm_kms"] * 1e3; size = q["size_pc"] * pc
+            mv = to_eV(hbar / (size * sdm))
+            ratios = [hbar / (to_kg(mE) * sdm) / size for mE in MSL]
+            rows.append(dict(reading=q["reading"], d_kpc=q["d_kpc"], m_v=mv, lam_over_size=ratios, bound=q["m_bound"]))
+            P(f"    [{foot}] {bid} {q['reading']}@{q['d_kpc']:.0f} kpc: m_v {mv:.3g} eV (reference layout {mv_ref:.3g}); lambda_hbar/size at 2e-20/2.5e-20/5e-20 eV: "
+              + "/".join(f"{x:.3g}" for x in ratios) + f"; sliver inside the regime: {'yes' if mv <= 2e-20 else ('part' if mv <= 5e-20 else 'no')}")
+        ph[foot][bid] = dict(m_v_ref=mv_ref, rows=rows)
+P("  POST HOC window (a heating bound counts at the sliver only where the sliver lies inside its regime, m >= m_v)")
+R["partA"]["posthoc_D3"] = {"regime": ph, "window": {}}
+for foot in A0:
+    R["partA"]["posthoc_D3"]["window"][foot] = {}
+    for cn, fac in CONV.items():
+        lo_rec, hi = record_window(foot, fac)
+        per = {}
+        for rd in ("I", "E"):
+            trans = {k: pub[k] * FMUT for k in ("P1", "P2", "P5")}
+            und = {"P4": pub["P4"] * FMUT}
+            for bid in ("P3", "P6", "P7"):
+                rows = [q for q in ph[foot][bid]["rows"] if q["reading"] == rd]
+                if all(q["m_v"] <= lo_rec for q in rows) or all(q["m_v"] <= 2e-20 for q in rows):
+                    trans[bid] = min(q["bound"] for q in rows)
+                elif any(q["m_v"] < hi for q in rows):
+                    und[bid] = min(q["bound"] for q in rows)
+            per[rd] = window_word(lo_rec, hi, trans, und)[0]
+        w = per["I"] if per["I"] == per["E"] else f"NOT DECIDED (readings differ: {per['I']} / {per['E']})"
+        R["partA"]["posthoc_D3"]["window"][foot][cn] = dict(I=per["I"], E=per["E"], word=w)
+        P(f"    [{foot}] {cn:7s} I: {per['I']}  |  E: {per['E']}  ->  POST HOC {w}")
 
 # KA2 twin: under MUTATE all windows must read open
 if MUT:
