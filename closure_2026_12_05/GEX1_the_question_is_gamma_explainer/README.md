@@ -1,9 +1,11 @@
 # GEX1: "The Question Is γ" (kit README; not in the deposited archive)
 
-**DRAFT, NOT PUBLISHED.** Nothing in this folder has been uploaded anywhere. Zenodo has never been contacted from this
-kit and no token has been read. Publishing is the owner's act and needs his separate word, recorded as described below.
-This line changes only when a receipt `GEX1_record.json` exists. This file is the kit's own README and is not archived;
-the archive carries `README_FOR_READERS.md`, which says nothing about deposit status.
+**PUBLISHED 2026-12-05: DOI 10.5281/zenodo.24863666** (concept DOI 10.5281/zenodo.24863665), version 1.0, a new standalone
+record, on the owner's recorded decision `closure_2026_12_05/OWNER_DECISION_2026-12-05_GEX1_ZENODO.md`. Receipt:
+`GEX1_record.json` (the PDF and the archive, md5 and size read back equal; the public record was read back by the
+coordinating session). The kit below is as it stood at the deposit (local 758cea90eb); the sections that describe how to
+publish are kept as the record of the gates. This file is the kit's own README and is not archived; the archive carries
+`README_FOR_READERS.md`, which says nothing about deposit status.
 
 **What it is.** A short explainer for a curious non-specialist (`GEX1_the_question_is_gamma_2026.pdf`, 8 pages, 5
 charts): what γ is and how the registered pipeline reads it, why it is the question, what the registered Gaia DR4 reading
