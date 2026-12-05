@@ -14,6 +14,7 @@ import sympy as sp
 import mpmath as mp
 
 MUT = "--mutate" in sys.argv
+E3SHELL = "--e3shell" in sys.argv
 mp.mp.dps = 50
 t0 = time.time()
 t, x, y, z = sp.symbols("t x y z", real=True)
@@ -131,11 +132,11 @@ def el_at(Lfun, f, key, idx, coords, pt):
 
 
 # ------------------------------------------------------------------ printed equations (covariant)
-def printed(g, tau, Pl, lam, phi, pt, mutate=False):
+def printed(g, tau, Pl, lam, phi, pt, mutate=False, gi_sg=None):
     """Return E4 tensor E_mn = G + Lam g - 2K (T^Q + T^W + T^P + T^mat), E2 vector E^m (upper), sqrt(-g), J_cov,
     J_adm (QX17B checker form), at pt.  Everything symbolic, then evaluated."""
     d = lambda e, c: sp.diff(e, X[c])
-    gi = g.inv(); sg = sp.sqrt(-g.det())
+    gi, sg = gi_sg if gi_sg is not None else (g.inv(), sp.sqrt(-g.det()))
     Gam = [[[sum(gi[a, e] * (d(g[e, b], c) + d(g[e, c], b) - d(g[b, c], e)) for e in range(4)) / 2
              for c in range(4)] for b in range(4)] for a in range(4)]
     Ric = sp.Matrix(4, 4, lambda b, c: sum(d(Gam[a][b][c], a) for a in range(4)) - sum(d(Gam[a][b][a], c) for a in range(4))
@@ -197,6 +198,18 @@ def printed(g, tau, Pl, lam, phi, pt, mutate=False):
              "nu": [vals(e) for e in nu], "hmix": hmix.applyfunc(vals)})
 
 
+def adm_inv(f):
+    """closed-form g^mn and sqrt(-g) from the ADM fields (no 4x4 inversion)."""
+    N, s, h = f["N"], f["s"], f["h"]
+    hinv = h.inv() if not h.is_diagonal() else sp.diag(*[1 / h[i, i] for i in range(3)])
+    gi = sp.zeros(4, 4); gi[0, 0] = -1 / N ** 2
+    for i in range(3):
+        gi[0, i + 1] = gi[i + 1, 0] = s[i] / N ** 2
+        for j in range(3):
+            gi[i + 1, j + 1] = hinv[i, j] - s[i] * s[j] / N ** 2
+    return gi, N * sp.sqrt(h.det())
+
+
 def adm_to_cov(f):
     N, s, h, P, Pp = f["N"], f["s"], f["h"], f["P"], f["Pp"]
     sl = [sum(h[i, j] * s[j] for j in range(3)) for i in range(3)]
@@ -213,7 +226,7 @@ def adm_to_cov(f):
 def check_config(name, f, coords, pt):
     log(f"== {name}")
     g, Pl = adm_to_cov(f)
-    pr = printed(g, t, Pl, f["lam"], f["phi"], pt, mutate=MUT)
+    pr = printed(g, t, Pl, f["lam"], f["phi"], pt, mutate=MUT, gi_sg=adm_inv(f))
     # d g^{mn} / d(ADM var): differentiate the inverse-metric formula
     Ns, ss, hs = sp.Symbol("Nn"), sp.symbols("S1:4"), sp.Matrix(3, 3, lambda i, j: sp.Symbol(f"h{min(i,j)}{max(i,j)}"))
     hinv = hs.inv()
@@ -259,8 +272,7 @@ def check_config(name, f, coords, pt):
     rows.append({"eq": "E1 via lambda", "EL_adm": float(el), "printed": float(cv), "rel": float(abs(el - cv) / (abs(sg) + 1e-40))})
     # E5: scalar
     el = sp.N(el_at(L_adm, f, "phi", None, coords, pt), 50)
-    gcov, _ = adm_to_cov(f)
-    gi = gcov.inv(); sgf = sp.sqrt(-gcov.det())
+    gi, sgf = adm_inv(f)
     box = sum(sp.diff(sgf * sum(gi[m, n] * sp.diff(f["phi"], X[n]) for n in range(4)), X[m]) for m in range(4))
     cv = sp.N(box.subs(pt), 50)
     rows.append({"eq": "E5 (box phi) via phi", "EL_adm": float(el), "printed": float(cv), "rel": float(abs(el - cv) / (abs(cv) + 1e-40))})
@@ -281,7 +293,7 @@ def L_cov(f):
     """Covariant Lagrangian density, form U (QX17's), tau a field (Stueckelberg).  Gravity omitted (tau-independent)."""
     g, tau, Pl, lam = f["g"], f["tau"], f["Pl"], f["lam"]
     d = lambda e, c: sp.diff(e, X[c])
-    gi = g.inv(); sg = sp.sqrt(-g.det())
+    gi, sg = f["gi"], f["sg"]
     dtau = [d(tau, a) for a in range(4)]
     Q = sp.sqrt(-sum(gi[a, b] * dtau[a] * dtau[b] for a in range(4) for b in range(4)))
     nl = [-dtau[a] / Q for a in range(4)]
@@ -299,7 +311,7 @@ def L_cov(f):
 def E3_printed(f, pt):
     g, tau, Pl, lam = f["g"], f["tau"], f["Pl"], f["lam"]
     d = lambda e, c: sp.diff(e, X[c])
-    gi = g.inv(); sg = sp.sqrt(-g.det())
+    gi, sg = f["gi"], f["sg"]
     dtau = [d(tau, a) for a in range(4)]
     Q = sp.sqrt(-sum(gi[a, b] * dtau[a] * dtau[b] for a in range(4) for b in range(4)))
     nl = [-dtau[a] / Q for a in range(4)]
@@ -333,8 +345,7 @@ out = {"mutate": MUT, "configs": []}
 e = sp.Rational(1, 10)
 # T1: Minkowski + perturbation, fields of (t, z), P spatial (Pp = 0), lambda arbitrary
 T1 = {"N": 1 + e * (t / 3 + z / 5 + t * z / 7), "s": [e * (z / 4 - t / 9), e * (t * z / 6), e * (t / 5 + z ** 2 / 8)],
-      "h": sp.Matrix(3, 3, lambda i, j: sp.KroneckerDelta(i, j) + e * [[t / 3 + z ** 2 / 5, z / 7, t * z / 9], [z / 7, z / 4 - t / 6, t / 8],
-                                                                     [t * z / 9, t / 8, z ** 2 / 3 + t / 5]][i][j]),
+      "h": sp.diag(1 + e * (t / 3 + z ** 2 / 5), 1 + e * (z / 4 - t / 6), 1 + e * (z ** 2 / 3 + t / 5)),   # diagonal (D3)
       "P": [sp.Rational(1, 5) + t / 7 + z / 9, sp.Rational(1, 7) - z / 5, sp.Rational(1, 6) + t * z / 4], "Pp": sp.Integer(0),
       "lam": sp.Rational(1, 3) + t / 5 - z / 7, "phi": t / 3 + z ** 2 / 5 + t * z / 4}
 # T2: FRW with P = 0
@@ -349,8 +360,8 @@ T3 = {"N": 1 + Phi, "s": [sp.Integer(0)] * 3, "h": sp.eye(3) * (1 - 2 * Phi), "P
       "Pp": sp.Integer(0), "lam": sp.Rational(1, 9) + r2 / 11, "phi": r2 / 6}
 pts = {"T1": {t: sp.Rational(3, 10), x: 0, y: 0, z: sp.Rational(-1, 5)}, "T2": {t: sp.Rational(1, 2), x: 0, y: 0, z: 0},
        "T3": {t: 0, x: sp.Rational(3, 10), y: sp.Rational(-1, 5), z: sp.Rational(2, 5)}}
-for name, f, coords in [("T2 FRW, P = 0", T2, (t,)), ("T1 Minkowski + perturbation", T1, (t, z)),
-                        ("T3 static spherical weak field", T3, (x, y, z))]:
+for name, f, coords in ([] if E3SHELL else [("T2 FRW, P = 0", T2, (t,))]) + ([] if E3SHELL else [ ("T1 Minkowski + perturbation", T1, (t, z)),
+                        ("T3 static spherical weak field", T3, (x, y, z))]):
     key = name.split()[0]
     res = check_config(name, f, coords, pts[key])
     out["configs"].append(res)
@@ -358,8 +369,18 @@ for name, f, coords in [("T2 FRW, P = 0", T2, (t,)), ("T1 Minkowski + perturbati
 
 # E3 by the Stueckelberg route: tau = t + perturbation, P with a normal part allowed by tau's tilt (P_m from T1)
 gT1, PlT1 = adm_to_cov(T1)
-for tname, tau_ in [("T1 tau = t + pert", t + e * (t * z / 3 + z ** 2 / 5)), ("T1 tau = t", t)]:
-    fc = {"g": gT1, "tau": tau_, "Pl": PlT1, "lam": T1["lam"]}
+giT1, sgT1 = adm_inv(T1)
+tau_tilt = t + e * (t * z / 3 + z ** 2 / 5)
+dtt = [sp.diff(tau_tilt, X[a]) for a in range(4)]
+Qt = sp.sqrt(-sum(giT1[a, b] * dtt[a] * dtt[b] for a in range(4) for b in range(4)))
+nlt = [-dtt[a] / Qt for a in range(4)]
+nut = [sum(giT1[a, b] * nlt[b] for b in range(4)) for a in range(4)]
+nV = sum(nut[a] * PlT1[a] for a in range(4))
+Pproj = [PlT1[a] + nlt[a] * nV for a in range(4)]                 # h_m^n V_n: n.P = 0 for the tilted clock
+rows_e3 = [("T1 tau = t + pert, P projected (D4)", tau_tilt, Pproj)] if E3SHELL else \
+          [("T1 tau = t + pert", tau_tilt, PlT1), ("T1 tau = t", t, PlT1)]
+for tname, tau_, Pl_ in rows_e3:
+    fc = {"g": gT1, "gi": giT1, "sg": sgT1, "tau": tau_, "Pl": Pl_, "lam": T1["lam"]}
     elt = sp.N(el_at(L_cov, fc, "tau", None, (t, z), pts["T1"]), 50)
     e3 = E3_printed(fc, pts["T1"])
     row = {"eq": f"E3 ({tname})", "EL_tau": float(elt), "sqrtg_E3": float(e3), "ratio": float(elt / e3) if e3 != 0 else None,
@@ -370,9 +391,9 @@ for tname, tau_ in [("T1 tau = t + pert", t + e * (t * z / 3 + z ** 2 / 5)), ("T
 worst = max([r["rel"] for c in out["configs"] for r in c["rows"]] + [r["rel_minus"] for r in out.get("E3", [])])
 out["worst_rel"] = worst
 out["word_ADM"] = "REPRODUCED" if worst <= 1e-25 else "MISMATCH"
-Jflip = max(c["J"]["J_plus_Jadm"] for c in out["configs"] if c["config"].startswith("T1"))
-Jsame = max(c["J"]["J_minus_Jadm"] for c in out["configs"] if c["config"].startswith("T1"))
+Jflip = max((c["J"]["J_plus_Jadm"] for c in out["configs"]), default=None)
+Jsame = max((c["J"]["J_minus_Jadm"] for c in out["configs"]), default=None)
 out["QX17B_row"] = {"T1_J_plus_Jadm": Jflip, "T1_J_minus_Jadm": Jsame}
 out["seconds"] = round(time.time() - t0, 1)
 log("WORD (ADM row):", out["word_ADM"], f"worst rel {worst:.2e}", f"({out['seconds']} s)")
-json.dump(out, open("dof1_adm_MUTATE.json" if MUT else "dof1_adm.json", "w"), indent=1)
+json.dump(out, open("dof1_adm_E3SHELL.json" if E3SHELL else ("dof1_adm_MUTATE.json" if MUT else "dof1_adm.json"), "w"), indent=1)
