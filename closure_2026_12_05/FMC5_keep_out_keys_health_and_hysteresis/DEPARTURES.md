@@ -57,3 +57,12 @@
   v_b = 1, 1.5 and 2 v*(0). p_b = a0/10 and a0 are dropped (both already fail Part 3's line by 1.4e3 and 1.4e5). The
   log wall keeps v_b = v*(0) only. The known-answer and twin runs are unchanged. Job ids are unchanged (dropped ids are
   skipped).
+
+## D5 (Part 4 second cut for time; before the affected runs)
+
+- **Why.** With the machine loaded, runs now take about 100 s each; D4's list would need about another hour.
+- **Seen before this entry (disclosed):** T-sign canonical (cold mass in R_3 17.24 against KA-U0's 17.34 x the share's
+  scale: does not bite) and T-AKEY canonical 1e8, 1e9, 1e10 (phi 38, 26, 17: the |A| key does not empty galaxies).
+- **The cut.** The S2 grid keeps v_b = v*(0) only (p_b = a0/100 on all seven systems, a0/1000 on the four kept ones);
+  v_b = 1.5 and 2 v*(0) are dropped. T-AKEY keeps canonical 1e8-1e10 (done), the canonical group and cluster, and alt
+  1e10, group and cluster. KA-wall alt, T-sign alt, the fluid repeat and the log wall at v* are kept.
