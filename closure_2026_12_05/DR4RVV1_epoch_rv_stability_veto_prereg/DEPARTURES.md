@@ -51,3 +51,20 @@ numbers had been read.
    (3,772 pairs). They differ because the archive uses external_apparent_grvs (not on disk here) and does not require a
    combined RV; the forecast's power is scaled to both counts by S(N) = S0 sqrt(N / N0).
 3. Disk floor for every run in this lane raised to 157 GB (coordinator).
+
+## D4 (before any epoch-RV value exists; after the forecast commit and one mock test of the scorer)
+
+Seen: the forecast (committed) and the scorer's mock test (work/ only): on QUIET pairs the fit's kappa and the anchor-bin
+median under the hypotheses (central case, canonical): P-0 kappa 1.004 +- 0.019, anchor 0.530 +- 0.009; P-DR4 1.040 +-
+0.026, 0.554 +- 0.010; P-C 1.062, 0.566; P-LO 1.026, 0.544; P-HI 1.137, 0.615; registered-size boost 0.996 / 0.994,
+0.542 / 0.543. The share of P-DR4 skies inside [0.95, 1.05] is 0.62 and its anchor sits 2.7 P-0 sd above P-0's.
+Problem: C4 as frozen (kappa in [0.95, 1.05] AND anchors within 2 sd of the P-0 skies) fails most of the time exactly when
+companions remain, so it would turn "EXCESS FALLS TO THE COMPANION PREDICTION" into NO WORD and only one outcome could be
+read. Change (before use): C4 passes if the QUIET subsample's kappa and anchor-bin median BOTH lie within 2 sd of at least
+one frozen prediction for the same pairs (P-0, H_N = P-DR4, or H_B on that footing); if they match none, the estimator's
+Newtonian window behaves like no modelled sky and the word is NO WORD. The registration's [0.95, 1.05] kappa window is
+printed beside it as the registered pipeline's own flag (not a word-blocker). The anchor level and kappa are also reported
+as a secondary discriminator (companions raise both; a boost does not).
+Also (no change of a line): the mock test showed C1 reading 1.35-1.38 against an injected 1.30 when companions are present
+(companions widen the median chi2 slightly; the label-blind calibration is therefore slightly conservative); C1 now uses the
+chi2 of all valid transits (dof N - 1), not the dropped-one chi2, whose median is not that of chi2(N - 2).
