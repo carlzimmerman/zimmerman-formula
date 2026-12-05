@@ -68,3 +68,15 @@ section 3.3 are not used. The second path implements the same with its own media
 own interpolation.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D3 (2026-12-05, before any calibration fit): twin (b)'s bite is two-sided
+
+**What had been seen.** After D2 (2a5e6ad107): the smoke runs on NR sky 0 and C sky 0 (TP6c) and diagnostic single-sky
+fits (C 0-2, TC_TP6c 0-1, NR 0; TP6c). On C sky 0, L2 read A = -0.853 +- 0.072 (outside the grid): with the planted-density
+template the shape response to A is not a pure shift, and companions pull the no-companion-only rung negative, where
+DR4PG2's shift template went positive (+3.2 sigma-bar). No calibration fit had been run.
+
+**Change.** Twin (b)'s required bite is |mean A-hat at L2| >= 1 sigma-bar on the C skies (the twin's own check is
+two-sided, |mean| <= 0.5 sigma-bar; the frozen text carried DR4PG2's sign). Nothing else changes.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
