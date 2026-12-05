@@ -21,7 +21,10 @@ import klp2_g6 as G6  # noqa: E402
 import klp2_margin as M  # noqa: E402
 
 C = K.C
-OUTJ = os.path.join(K.HERE, "klp2_audit.json")
+# optional: python3 klp2_audit.py KEY[,KEY...] SUFFIX  -> only those survivors, written to klp2_audit_SUFFIX.json / .out
+KEYS = sys.argv[1].split(",") if len(sys.argv) > 1 else list(K.SURV)
+SUF = ("_" + sys.argv[2]) if len(sys.argv) > 2 else ""
+OUTJ = os.path.join(K.HERE, f"klp2_audit{SUF}.json")
 RES = json.load(open(OUTJ)) if os.path.exists(OUTJ) else {}
 LOG = []
 AU = 1.495978707e11
@@ -76,6 +79,8 @@ def main():
     P(f"KLP2 audit. Scope: {K.SCOPE}. Calibration: {calok}; twins: {twin_ok}")
     F = GA.F25()
     for key, (col, foot, cls, t) in K.SURV.items():
+        if key not in KEYS:
+            continue
         if key in RES:
             P(f"\n[{key}] done earlier (checkpoint): {RES[key]['word']}"); continue
         P(f"\n[{key}] {col}: footing {foot}, class {cls}, t = {t}")
@@ -122,8 +127,8 @@ def main():
         P(f"  WORD [{key}, {foot}, {cls}]: {word}. Scope: {K.SCOPE}.")
         RES[key] = r
         json.dump(RES, open(OUTJ, "w"), indent=1, default=float)
-    prev = open(os.path.join(K.HERE, "klp2_audit.out")).read() if os.path.exists(os.path.join(K.HERE, "klp2_audit.out")) else ""
-    open(os.path.join(K.HERE, "klp2_audit.out"), "w").write(prev + "\n".join(LOG) + "\n")
+    prev = open(os.path.join(K.HERE, f"klp2_audit{SUF}.out")).read() if os.path.exists(os.path.join(K.HERE, f"klp2_audit{SUF}.out")) else ""
+    open(os.path.join(K.HERE, f"klp2_audit{SUF}.out"), "w").write(prev + "\n".join(LOG) + "\n")
 
 
 if __name__ == "__main__":
