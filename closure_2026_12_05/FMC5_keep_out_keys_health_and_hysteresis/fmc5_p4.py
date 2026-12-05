@@ -125,6 +125,7 @@ class Run:
         Lm = np.sqrt(0.2 * Gk * Mmid * rta)
         s.xout = float(x[-1])
         s.rc, s.vc, s.mc, s.Lc, s.lagc = r.copy(), v.copy(), FS * dM, Lm.copy(), np.arange(N + 1)
+        s.turned_c = np.zeros(N + 1, bool)   # D3: L acts only after the shell's first turnaround
         s.rb, s.vb_, s.mb, s.Lb = r.copy(), v.copy(), FB * dM, Lm.copy()
         s.inner_b = Mmid <= s.Msys * (1 + 1e-12); s.rmax_b = r.copy(); s.turned = np.zeros(N + 1, bool)
         s.alive_b = np.ones(N + 1, bool); s.Mcapt = 0.0
@@ -190,7 +191,7 @@ class Run:
         rb = s.rb[s.alive_b]; rall = np.concatenate([s.rc, rb]); mall = np.concatenate([s.mc, s.mb[s.alive_b]])
         o = np.argsort(rall); cm = np.cumsum(mall[o]) - 0.5 * mall[o]; Menc = np.empty_like(cm); Menc[o] = cm
         Menc = Menc + s.hern(rall)
-        Lall = np.concatenate([s.Lc, s.Lb[s.alive_b]])
+        Lall = np.concatenate([s.Lc * s.turned_c, (s.Lb * s.turned)[s.alive_b]])
         a = -Gk * Menc * rall / (rall ** 2 + s.ah ** 2) ** 1.5 + OL * H0 ** 2 * rall + Lall ** 2 / rall ** 3   # D2: Plummer softening at a_h
         a += s.interp(s.gsg * s.pg, rall)
         nc = s.rc.size; return a[:nc], a[nc:], rall, Menc, Lall
@@ -211,7 +212,7 @@ class Run:
         s.vc += 0.5 * dt * ac; s.vb_[s.alive_b] += 0.5 * dt * ab
         # baryon capture
         al = s.alive_b; s.rmax_b = np.where(al, np.maximum(s.rmax_b, s.rb), s.rmax_b)
-        s.turned |= al & (s.vb_ < 0)
+        s.turned |= al & (s.vb_ < 0); s.turned_c |= s.vc < 0
         cap = al & s.inner_b & s.turned & (s.rb < 0.25 * s.rmax_b)
         if cap.any(): s.Mcapt += float(s.mb[cap].sum()); s.alive_b[cap] = False
     def stick(s):
@@ -221,7 +222,7 @@ class Run:
             i = bad[0]; m1, m2 = s.mc[i], s.mc[i + 1]; m = m1 + m2
             s.rc[i] = (m1 * s.rc[i] + m2 * s.rc[i + 1]) / m; s.vc[i] = (m1 * s.vc[i] + m2 * s.vc[i + 1]) / m
             s.Lc[i] = (m1 * s.Lc[i] + m2 * s.Lc[i + 1]) / m; s.mc[i] = m
-            s.rc = np.delete(s.rc, i + 1); s.vc = np.delete(s.vc, i + 1); s.Lc = np.delete(s.Lc, i + 1); s.mc = np.delete(s.mc, i + 1)
+            s.rc = np.delete(s.rc, i + 1); s.vc = np.delete(s.vc, i + 1); s.Lc = np.delete(s.Lc, i + 1); s.mc = np.delete(s.mc, i + 1); s.turned_c[i] |= s.turned_c[i + 1]; s.turned_c = np.delete(s.turned_c, i + 1)
     def dt_now(s):
         ac, ab, rall, Menc, Lall = s.accel()
         v = np.concatenate([s.vc, s.vb_[s.alive_b]]); a = np.abs(np.concatenate([ac, ab])) + 1e-30
