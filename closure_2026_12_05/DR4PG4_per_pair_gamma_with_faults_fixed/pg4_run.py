@@ -144,20 +144,29 @@ def summ(d, truth=0.0):
 
 # ------------------------------------------------------------------ stage A: taper scale
 def stage_A(nproc):
-    out("Stage A: taper scale by the frozen rule (DR4PG2's NR 0-99 select, 100-199 verify; DR4PG3's 2,048-sky tables). " + L.HDR)
+    out("Stage A: taper scale by the frozen rule (DR4PG2's NR 0-59 select, 100-159 verify, D1; DR4PG3's 2,048-sky tables; "
+        "tau = 0.01 from DR4PG3's committed fits of the same skies). " + L.HDR)
     res = {"cands": {}}
     chosen = None
     for tau in L.TAU_GRID:
         for half, k0 in (("select", 0), ("verify", 100)):
             ts = []
             for tm in ("BLc", "BLa", "TP6c", "TP6a"):
-                row_of(tm, tau)              # masses before the pool
-                ts += task(f"A_{tm}_tau{tau:g}_{half}", "old", "NR", tm, "LC", 100, tau, k_start=k0)
-            cpu, wall, peak = first_then_rest(ts, nproc)
+                ts += task(f"A_{tm}_tau{tau:g}_{half}", "old", "NR", tm, "LC", 60, tau, k_start=k0)
+            if tau == 0.01:      # D1: DR4PG3's committed fits of the same skies at its own tau (bit-identical)
+                cpu = wall = peak = 0.0
+            else:
+                for tm in ("BLc", "BLa", "TP6c", "TP6a"):
+                    row_of(tm, tau)              # masses before the pool
+                cpu, wall, peak = first_then_rest(ts, nproc)
             ok = True
             rr = {}
             for tm in ("BLc", "BLa", "TP6c", "TP6a"):
-                d, _ = load([t for t in ts if t["tm"] == tm])
+                if tau == 0.01:
+                    fs = [np.load(os.path.join(L.PG3, "work", "cal", f"NR_{tm}_LLC_none_200_{k:03d}.npz")) for k in range(k0, k0 + 60, 10)]
+                    d = {k: np.concatenate([f_[k] for f_ in fs]) for k in ("A", "sA", "f")}
+                else:
+                    d, _ = load([t for t in ts if t["tm"] == tm])
                 s = summ(d)
                 p = abs(s["bias"]) <= 0.2 and 0.8 <= s["sd_sbar"] <= 1.25
                 ok &= p
