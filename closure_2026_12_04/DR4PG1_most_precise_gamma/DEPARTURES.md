@@ -23,4 +23,15 @@ timings. **No data velocity had entered any number.** The changes:
    A = -2.15 +- 0.20 with f about 0.2 per tercile and v_c 0.29 km/s, while L2 read +0.83 +- 0.17. The L3 model as frozen is
    kept unchanged; twin (b) will grade it on 60 skies.
 
+## D2 (2026-12-04, during the calibration fits, before any data number): compute only, 2 -> 6 processes
+
+On the coordinator's instruction (the other heavy lanes on the machine had finished), the calibration stage was stopped
+cleanly after 561 of 712 chunks (every L0-L2 chunk and the first L3 chunks) and restarted with the same command and
+`--nproc 6` under nice 10. Checked first: each chunk's result is written to its own file under work/cal/ by an atomic
+rename, a rerun skips finished chunks (no partial files were left), and each chunk's fits are deterministic (fixed skies,
+fixed per-pair jitters, no random draw inside a fit), so no number depends on the process count or the order. The first
+part's log is work/cal_part1.log. What had been seen: mock-sky fit progress lines only (chunk names and timings); no
+calibration summary and no data velocity. After the restart swap use stayed flat (1.93 GB, no new swap-outs) with about
+14 GB resident for the 7 processes; more than 200 GB free on /. Nothing else changes.
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
