@@ -111,6 +111,7 @@ def main():
     ap.add_argument("--nw", type=int, default=1)
     ap.add_argument("--k0", type=int, default=0)
     ap.add_argument("--k1", type=int, default=None)
+    ap.add_argument("--max", type=int, default=10**9, help="exit after this many skies (memory: a fresh process per chunk)")
     a = ap.parse_args()
     F.install_sigterm()
     fam = a.fam
@@ -141,6 +142,9 @@ def main():
         else:
             run_one(cf, fam, k)
         done += 1
+        if done >= a.max:
+            print(f"CHUNK END after {done} skies, rss {F.rss_gb():.2f} GB", file=log, flush=True)
+            return
         print(f"{fam} k={k} {time.time() - ts:.1f}s rss={F.rss_gb():.2f}GB disk={fd:.1f}GB", file=log, flush=True)
     print(f"DONE {fam} worker {a.worker}: {done} skies in {time.time() - t0:.0f}s, rss {F.rss_gb():.2f} GB", file=log, flush=True)
 
