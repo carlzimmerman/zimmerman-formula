@@ -329,3 +329,123 @@ against one population only, the central law's failed check, the frozen-rule pop
 balanced and well-sourced information-only record and fit to deposit.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+---
+
+## SECOND LOOK (the DR4TIA2 revision)
+
+Reviewed: kit commits 58c3a8c630, 4a3de6ec4a, 402da8e8fb, 9f99ce2a84; PDF `WBN1_dr4_wide_binaries_three_days_after_release_2026.pdf`
+(11 pages, every page read), its TeX, `WBN1_zenodo_metadata.json`, README_FOR_READERS.md, README.md; pin c3d3b37961 (public;
+every commit the note names is its ancestor). DR4TIA2's RESULT.md, FROZEN_CRITERIA.md, `tia2v_checks.out` / `.json`,
+`tia2v_post.out`, `tia2v_lib.py` and DR4TIA1's `tia1_lib.py` opened directly. REVIEW_RESPONSE.md not used as evidence.
+
+**Counts for this second look: 1 MUST FIX, 3 SHOULD FIX, 5 NOTE.**
+
+### 1. Were the first review's items applied? (read from the PDF)
+
+All three MUST FIX and all ten SHOULD FIX are applied as written: M1 title "three days after release" (PDF, metadata,
+both READMEs); M2 section 8 "When it was fixed, and in what order" names ab41d47cde first, 0d0187a313 as the run-order
+decision after the scorer, D5 and the header after it, 3146531d75 as the first fetch code, and labels carried-over dates;
+M3 section 6 scoped to the extracts with DR4's data-model text and the AGIS RUWE pointer, the old cause gone (erratum
+4faabfa34e is an ancestor of the pin); S1-S10 present (S7: 24763220 is now a related identifier; S10 says "standard
+gravity" where the verdict page says "LCDM", an acceptable paraphrase). The first review's N1, N2, N4, N5 and N9 are
+applied. One application introduced an error: README_FOR_READERS line 34 still says "Sections 2 to 6 of the note are post
+hoc"; after renumbering, sections 2 to 7 are (SF2).
+
+### 2. The new section 3 against DR4TIA2's own files
+
+Agree with the files: candidates reproduce 13,141; mass range 13,131; halves 6,650 / 6,481 (sum 13,131); 16,000 mocks in
+three rounds; chi2_min 138(.1); ESS 7.3; lgain 0.480 at the 0.5 wall; sf about 1.8 (posterior 1.79); all nine held-out
+misses (real, predicted, z): pair_astro_after_ipd 0.041 / 0.000 / +8.2(3), astro_G0 0.176 / 0.061 / +6.1, miss_G0 0.132 /
+0.049 / +5.7, R75 0.100 / 0.053 / +4.4, t2.5_G0 / G1 0.029 / 0.044, 0.011 / 0.019, +4.1 / +3.8, S3 / S5 0.092 / 0.061,
+0.132 / 0.086, -4.0 / -3.7, t1.15_G0 0.069 / 0.101 / -3.5; twin DF worst S3 -12.65; KA1 ESS 1.6, KA2 ESS 2.7; period
+ranges log P 1.5-4.5 (10^1.5 d = 32 d, 10^4.5 d = 87 yr), 2.0-5.0 (0.27-274 yr), 4.5-6.0 (87-2,740 yr), 0.15-1 arcsec;
+13 cells; 615 against 240. The lane's word is quoted exactly ("NO WORD (THE DETECTOR MODEL DOES NOT FIT)"), and the
+section says plainly "no sky was drawn and no gamma-hat was formed". No fitted value is presented as a measured property:
+sf about 1.8 is printed once as "a misfitting model's preferences, not a measured population", with no parameter table
+(the "Two readings" paragraph reuses the pull toward many companions as the lane does, with the lane's counter-sentence).
+
+**MUST FIX W1. The counts "25 shares", "18 degrees of freedom", "9 of 29" and "20 of 29" are wrong in the lane, and the
+note copies them.** `tia2v_lib.py` lines 42 and 351-353 define the fitted shares as OBS_NAMES = miss_G0-2, t1.15 / t1.4 /
+t2.5 x G0-2, ipd2_G0-2, astro_G0-2, S3, S5, R35, R75: **22** shares (FROZEN_CRITERIA.md section 1 lists exactly these 22
+names and calls them "the 25 fitted shares"). Plus 4 flow numbers, the held-out check covers **26** quantities:
+`tia2v_checks.json` `names` has 26 entries, `ppc.z` has 26 values of which 9 exceed 3, `df.z` has 26 of which 20 exceed 3.
+`tia2v_post.out` line 2 prints "for 25 shares, 7 parameters (dof 18)" from a hard-coded string (`tia2v_post.py` line 70);
+the true count is 22 - 7 = **15**. `tia2v_checks.py` line 95 hard-codes "of 29". The word does not change (chi2 138 for 15
+dof is worse, and 9 misses remain), but four printed numbers are false.
+Correction: in the abstract item (2), section 3 (tex line 169 and the fit and check paragraphs), the "Its limits" twin
+sentence, the Zenodo description item (2) and README_FOR_READERS: "22 shares", "chi2_min = 138 for 15 degrees of freedom",
+"9 of 26 shares and flow numbers beyond 3 sigma", "20 of 26"; add once: "(the lane's files print 25, 29 and 18 degrees of
+freedom; its own share list and check output hold 22 shares and 26 checked quantities)". Change the facts so that the
+audit reads the counts from `tia2v_checks.json` (`len(names)`, the count of |z| > 3) instead of from the lane's text.
+
+**SHOULD FIX SF3. "Of 13 cells that no calibrated observable sees" (tex line 209), "seen by no calibrated observable"
+(tex line 220, description item 2).** The lane's definition is cells "where every counted signal sees fewer than 20 % of
+companions" (RESULT.md line 74). Write "13 cells in which every counted observable sees fewer than 20 % of companions".
+NOTE: "resolved companions (log P >= 6.0) are removed by the selection" omits the lane's "with G2 < 20".
+
+### 3. The softening: "the same detector model"
+
+What the code shows. DR4TIA1 (`tia1_lib.py` lines 186-187, 264-283, 365-383): RUWE = sqrt(ruwe0(G)^2 + excess) with the H4
+proxy core `ruwe0`; NSS listing = excess > D_N_any_table (0.0575, any NSS table); H4's ipd geometry rule; resolved and
+triple rules; an RV model; no missing RUWE ("the model has no missing RUWE", D2). DR4TIA2 (`tia2v_lib.py` lines 151, 530,
+573; FROZEN_CRITERIA section 2; D1): the same orbit arithmetic and H4 orbit-to-RUWE response (excess with H4's sig_eff and
+c_R), but DR4RW1's measured core by G, colour and ecliptic latitude and its blend draw; astrometric listing = 10^lgain x
+excess > D_N (0.182, the astrometric threshold, not the any-table one) x 10^lDN; missing RUWE modelled by the data model's
+replacement; eps_ipd on the ipd rule; no RV or triple observable. RESULT.md line 157: "The detector inherits DR4RW1's
+stated failures and H4's orbit-to-RUWE response".
+
+So "the same detector model" overstates it. What is shared is H4's orbit-to-RUWE response and the rule that a star is
+listed only when its RUWE excess crosses a threshold. DR4TIA2's version is the more flexible one: it has a better core,
+missing RUWE and three free detector nuisances. Its failing shares (bright-star listing, listed stars at RUWE < 1.4) are
+the ones that rule governs, so the inference carries over to DR4TIA1 a fortiori for the shared part. It is not a test of
+DR4TIA1's exact settings.
+
+**SHOULD FIX SF1.** Replace tex lines 155-159 with:
+> The populations were run through the record's detector model. Lane DR4TIA2 (section 3) built a more flexible version of it.
+> It keeps the same orbit-to-RUWE response and the same rule that a star is listed as a binary only when its RUWE excess
+> crosses a threshold. It adds DR4RW1's measured single-star core, missing RUWE as DR4's data model prescribes, and free
+> RUWE gain, listing threshold and ipd efficiency. Even so, no population reproduced DR4's pair-velocity-free observables:
+> DR4 lists binaries that keep single-star astrometry, and it lists far more bright binaries than the model can make (0.176
+> against 0.061). The shortfall of 1.6-2.4 sigma and the veto-count words rest on that shared response and listing rule
+> (and on a cruder core with no missing RUWE). The known answers have no companions and do not depend on them: Newtonian
+> skies read near 1, and a planted boost is read back.
+
+In section 3, tex line 169: "with the detector model of section 2" -> "with section 2's orbit-to-RUWE response and listing
+rule, DR4RW1's core and blend, the data model's missing RUWE and three free detector nuisances (gain, listing threshold,
+ipd efficiency; D1)". Section 3 "Its limits": add "and H4's orbit-to-RUWE response" after "DR4RW1's stated failures". In the
+abstract item (1), section 9 and description item (1): "the detector model behind these populations" -> "the orbit-to-RUWE
+response and threshold listing rule behind these populations". The same change goes in README_FOR_READERS line 38.
+
+Known answers: correct as stated. P-0 and the planted boost carry no companions, so the companion detector terms
+(excess, listing, ipd, triple) are zero. DR4TIA1's P-0 veto row is 0 at RUWE, ipd, NSS and triple. "Do not depend on its
+companion terms" is the precise form.
+
+### 4. Abstract, section 9, Zenodo description
+
+Every number in the abstract and description matches the body, apart from W1's counts (25, 29). Both readings remain at
+equal strength. In section 9 the parenthesis "(in a detector model that, section 3 shows, does not fit DR4)" is attached to
+the boost reading only. Section 2's text now says the veto-count words, which bear on the companion side, rest on it too
+(NOTE: put the parenthesis after "Neither reading reproduces every statistic", or repeat it on the companion side). No
+forbidden word: the grep hits are "approved" and "closest", which are false positives.
+
+### 5. Renumbering
+
+The PDF cross-references are all correct: sections 2-7 are post hoc, section 8 is the pre-registration, "P-DR4 of section
+2", "section 6" for RUWE, "section 3" for DR4TIA2, and charts 1-4 sit in sections 2, 4, 6 and 8. The kit README maps the
+charts correctly. Error: README_FOR_READERS line 34 "Sections 2 to 6" (**SHOULD FIX SF2**: "Sections 2 to 7"). NOTE: audit
+check A7's label still says "the four DOIs", while the metadata holds five (A14 checks them).
+
+### 6. Audit re-run
+
+`python3 -B wbn1_audit.py` gives AUDIT: PASS (16 of 16). `--twin` bites 23 of 23. Both committed outputs are unchanged by
+the re-run. Neither catches W1, because the audit checks the note's text against the lane's text and the lane's text is
+wrong. The proposed fix is in W1.
+
+### Judgment (second look)
+
+The note is not fit to deposit as it stands: W1 puts four false counts (25 shares, 18 dof, 9 of 29, 20 of 29) into the
+abstract, body and description. Once W1 is fixed, and SF1 replaces "the same detector model" with the shared-response
+wording, it is fit to deposit.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
