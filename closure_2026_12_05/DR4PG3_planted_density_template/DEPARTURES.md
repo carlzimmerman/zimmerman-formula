@@ -109,3 +109,13 @@ calibration chunks written before this entry, by code whose every computed numbe
 untouched. Seen at this point: TP6c calibration fit chunks were being written (not inspected; no line evaluated).
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## C3 (2026-12-05, compute note only): calibration continues with 2 processes
+
+At the coordinating session's request (swap growth pushing free disk toward the 157 GB floor; another lane's registered fetch
+stops below 150 GB): the calibration fits continue with 2 processes instead of 4 from the next restart. The tables were
+already shared read-only memory maps; the per-process private memory is the fit's working arrays (about 1-2 GB each), so
+the process count is the lever. Fits are chunked and resumable; chunks in flight at the restart are recomputed (identical
+code and inputs). `df` is checked every few chunks (pause and report under 153 GB). Sky counts, criteria and lines unchanged.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
