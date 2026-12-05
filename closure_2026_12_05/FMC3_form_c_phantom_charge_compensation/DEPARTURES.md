@@ -107,3 +107,20 @@ Hamiltonian, I(y), selection, cells, profile quantities, ESD kernel and GSMF cor
    RESULT.md tests it. KA5 checks isolated rows only. The gamma_L check runs on isolated grids only.
 6. **MINOR, disclosed.** R_comp is searched at r > r_M only (to avoid the Newtonian core's cancellation floor).
    The selection band is the contiguous run of grid points with E <= 2 E* around the minimum.
+
+## D6 (after the main run, POST HOC; committed before the re-computation it describes)
+
+1. **The cells' negative-charge totals are not trustworthy as printed.** At a zero-flux edge the deep-regime field goes
+   to zero as g ~ sqrt(R_cell - r) (dy/dg = 2 g / a0 -> 0), so dQ_clock/dr has an integrable inverse-square-root spike
+   at R_cell. The trapezoid sum of its negative part on the log grid returns values like -6e7 M_b, while Q_clock itself
+   only falls from about 7e2 M_b to 0 there (checked by hand at M_b 1e10, canonical, mu_K 0.1). The labels (AT THE CELL
+   EDGE etc.) are unaffected in kind, but the totals and shares are recomputed in `fmc3_fix.py` from the increments of
+   Q_clock(r) itself on a uniform grid in r (no derivative), and those are the numbers RESULT.md quotes.
+2. **KA4 on alt.** The main run's KA4 on the alt footing gives 1.4e-3 between rtol 1e-9 and 1e-11 (canonical 5.9e-4),
+   above the 6e-4 that D4 stated. The words' precision is therefore stated as 1.4e-3.
+3. **Twin T3 does not bite as frozen.** Dropping the background subtraction moves the cell-averaged charge by exactly
+   -M_b / V (-0.188 against a residue of -2.7e-6 Msun / kpc^3 at M_b 1e10), but the frozen line (1e-3 of the mean
+   phantom density inside 100 kpc, 61 Msun / kpc^3) is far above that shift. The line was badly chosen; the twin's
+   effect is printed, and T3 is reported as NOT BITING AS FROZEN.
+4. `fmc3_fix.py` failed at its JSON write (a numpy bool) after printing T2, the cell-average line and KA5; the bool
+   is cast and the script re-run.
