@@ -74,7 +74,7 @@ def check_grad(cfg):
     base = Q.Row(cfg)
     res = {}
     ok = True
-    for tm, fam in [(t_, f_) for t_, f_ in (("TP6c", "C"), ("BLa", "NR")) if os.path.exists(R.tab(t_, "DBCZ"))]:
+    for tm, fam in [(t_, f_) for t_, f_ in (("TP6c", "C"), ("BLa", "NR")) if os.path.exists(R.tab(t_, "DEL"))]:
         row = R.Row3(cfg, tm, base=base)
         vt, rb = {}, {}
         for t in R.TAGS:

@@ -280,7 +280,7 @@ def main():
     smp, cfg, edges = R.setup()
     G["cfg"] = cfg
     G["base"] = Q.Row(cfg)
-    G["rows"] = {tm: R.Row3(cfg, tm, base=G["base"]) for tm in TM if os.path.exists(R.tab(tm, "DBCZ"))}
+    G["rows"] = {tm: R.Row3(cfg, tm, base=G["base"]) for tm in TM if os.path.exists(R.tab(tm, "DEL"))}
     G["tb"] = {}
     dU = cfg["U"]["conf"]["d"][cfg["U"]["idx"]].mean(); dV = cfg["V"]["conf"]["d"][cfg["V"]["idx"]].mean()
     G["kd"] = 0.074 / (dV - dU)

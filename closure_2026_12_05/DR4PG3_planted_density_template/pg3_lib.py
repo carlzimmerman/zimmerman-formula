@@ -284,10 +284,7 @@ class Row3:
         ld = (lambda f: np.load(f)) if inram else (lambda f: np.load(f, mmap_mode="r"))
         self.NA = ld(tab(tm, "NA"))          # (n, NG, K, 3) float32: N_i(x; A_k), d/dx, d2/dx2
         self.NCZ = ld(tab(tm, "NCZ"))        # (n, NG + 1, K) float32
-        self.DS = ld(tab(tm, "DS"))          # (n * NB, NG, K) float16: S(A_k) - S_PG2 (0 at node 0)
-        self.DB = ld(tab(tm, "DB"))
-        self.DSCZ = ld(tab(tm, "DSCZ"))      # (n * NB, NG + 1, K) float16
-        self.DBCZ = ld(tab(tm, "DBCZ"))
+        # D4: the Delta tables of section 3.3 (unused since D2) are not opened
         if inram:
             self.ST2 = np.asarray(b.ST2); self.BT2 = np.asarray(b.BT2)
         else:

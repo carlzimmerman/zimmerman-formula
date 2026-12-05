@@ -3,8 +3,8 @@
 - check0: node 0 rebuilt from DR4PG1's D skies with this lane's code must equal DR4PG1's TN (DR4PG2's copy N_TN).
 - zero:   DR4PG2's companion construction on its T skies 0-255 (A = 0 partner of the control variate), per sample.
 - delta:  D2, per-pair per-state median paired shifts at the nodes (run also at the end of tmpl).
-- tmpl:   per template, NA (n, NG, K, 3) and NCZ (n, NG + 1, K) for the no-companion state (node 0 = DR4PG2's N_TN / N_CZ),
-          DS / DB (n NB, NG, K) and DSCZ / DBCZ (n NB, NG + 1, K), float16, = S_256(A_k) - S_256(0) (0 at node 0).
+- tmpl:   per template, NA (n, NG, K, 3) and NCZ (n, NG + 1, K) for the no-companion state (node 0 = DR4PG2's N_TN / N_CZ);
+          the companion Delta tables of section 3.3 are not written (DEPARTURES.md D4; unused since D2).
   caffeinate -i nice -n 17 python3 -I -B pg3_tables.py --stage check0|zero|tmpl [--tm TP6c]
 POST HOC (the data velocities were seen by DR4PG1), information only. Registered label UNDECIDED on both footings.
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
@@ -135,11 +135,10 @@ def stage_zero(cfg):
 
 
 def stage_tmpl(cfg, tm):
+    """no-companion node tables NA, NCZ (node 0 = DR4PG2's N_TN / N_CZ).  D4: the companion Delta tables are not written."""
     nodes = R.NODES[tm]; K = len(nodes); k0 = R.K0[tm]
     n = sum(len(cfg[t]["idx"]) for t in R.TAGS)
-    names = {"NA": ((n, NG, K, 3), np.float32), "NCZ": ((n, NG + 1, K), np.float32), "DS": ((n * NB, NG, K), np.float16),
-             "DB": ((n * NB, NG, K), np.float16), "DSCZ": ((n * NB, NG + 1, K), np.float16),
-             "DBCZ": ((n * NB, NG + 1, K), np.float16)}
+    names = {"NA": ((n, NG, K, 3), np.float32), "NCZ": ((n, NG + 1, K), np.float32)}
     if all(os.path.exists(R.tab(tm, k)) for k in names):
         return {}
     tmps = {k: R.tab(tm, k)[:-4] + ".tmp.npy" for k in names}
@@ -148,44 +147,24 @@ def stage_tmpl(cfg, tm):
     for i0 in range(0, n, 4000):
         i1 = min(n, i0 + 4000)
         mm["NA"][i0:i1, :, k0, :] = TN[i0:i1]; mm["NCZ"][i0:i1, :, k0] = CZN[i0:i1]
-        for k in ("DS", "DB", "DSCZ", "DBCZ"):
-            mm[k][i0 * NB:i1 * NB, :, k0] = 0
-    summ = {"state_frac": {}, "dmax": {}}
     o = 0
     for t in R.TAGS:
         ix = cfg[t]["idx"]; nt = len(ix)
-        z0 = {k: np.load(zpath(t, k)) for k in ("S", "B", "SCZ", "BCZ", "cnt")}
-        fr0 = z0["cnt"].sum(2).sum(0) / z0["cnt"].sum()
         for kn in range(K):
             if kn == k0:
                 continue
-            A = float(nodes[kn])
             chunks = (np.load(R.nsky_path(t, tm, kn, ch)) for ch in range(R.NN_SKY // R.CHUNK))
             tn, cz, KK = n_tables(chunks, ix)
             assert KK == R.NN_SKY
             mm["NA"][o:o + nt, :, kn, :] = tn; mm["NCZ"][o:o + nt, :, kn] = cz
-            del tn, cz
-            chunks = []
-            for ch in range(R.NC_SKY // R.CHUNK):
-                z = np.load(R.csky_path(t, tm, kn, ch))
-                chunks.append((z["vt"], z["code"], z["rb"]))
-            r = comp_tables(chunks, ix)
-            for cls, key in (("S", "DS"), ("B", "DB"), ("SCZ", "DSCZ"), ("BCZ", "DBCZ")):
-                dl = (r[cls] - z0[cls]).reshape(nt * NB, -1)
-                mm[key][o * NB:(o + nt) * NB, :, kn] = dl.astype(np.float16)
-                summ["dmax"][f"{t}_{key}_{A:g}"] = float(np.max(np.abs(dl)))
-            fr = r["cnt"].sum(2).sum(0) / r["cnt"].sum()
-            summ["state_frac"][f"{t}_{A:g}"] = fr.tolist()
-            out(f"{tm} {t} node A = {A:+.3f}: no-companion table from {R.NN_SKY} skies; companion difference from {r['K']} skies; "
-                f"state fractions {np.round(fr, 4).tolist()} (A = 0: {np.round(fr0, 4).tolist()}); max |Delta S| "
-                f"{summ['dmax'][f'{t}_DS_{A:g}']:.3f}, |Delta B| {summ['dmax'][f'{t}_DB_{A:g}']:.3f}")
+            out(f"{tm} {t} node A = {float(nodes[kn]):+.3f}: no-companion table from {R.NN_SKY} skies")
         o += nt
     for k in mm:
         mm[k].flush()
     del mm
     for k in names:
         os.replace(tmps[k], R.tab(tm, k))
-    return summ
+    return {}
 
 
 def stage_delta(cfg, tm):
