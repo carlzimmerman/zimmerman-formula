@@ -475,14 +475,28 @@ def orbit_signature(C, idx, rng):
     return dict(var4=var4, m5=p5[:, [2, 3]], plx5=p5[:, 4], m3=p3[:, [2, 3]], proj=np.hypot(em[:, 0], nm[:, 0]))
 
 
-def star_draw(X, p, rng, sub=None):
-    """companion terms for stars sub (default all) of the view X. Returns per-star arrays (zeros where no companion)."""
+def cell_companions(Mv, s_au, rng, lo, hi, qlo, qhi):
+    """sensitivity runs: every star gets one companion with log10 P uniform in [lo, hi) and q uniform in [qlo, qhi)."""
+    n = len(Mv)
+    logP = rng.uniform(lo, hi, n); q = rng.uniform(qlo, qhi, n); e = 0.9 * rng.random(n)
+    ci = rng.uniform(-1, 1, n); Om = rng.uniform(0, 2 * np.pi, n); om = rng.uniform(0, 2 * np.pi, n); M0 = rng.uniform(0, 2 * np.pi, n)
+    Pd = 10 ** logP
+    e = np.where(Pd < P_CIRC_D, 0.0, e)
+    Pyr = Pd / 365.25
+    a = (Pyr ** 2 * Mv * (1 + q)) ** (1 / 3)
+    return dict(has=a < STAB * s_au, q=q, Mc=q * Mv, Pyr=Pyr, a=a, e=e, ci=ci, Om=Om, om=om, M0=M0, logP=logP)
+
+
+def star_draw(X, p, rng, sub=None, cell=None):
+    """companion terms for stars sub (default all) of the view X. Returns per-star arrays (zeros where no companion).
+    cell = (lo, hi, qlo, qhi): sensitivity runs only (every star one companion in that cell)."""
     sub = np.arange(len(X["G"])) if sub is None else sub
     m = len(sub)
     Mv, Gv, dv, s_au = X["M"][sub], X["G"][sub], X["d"][sub], X["s_au"][sub]
-    C = draw_companions(Mv, s_au, rng, p)
+    C = draw_companions(Mv, s_au, rng, p) if cell is None else cell_companions(Mv, s_au, rng, *cell)
     out = dict(has=np.zeros(m, bool), exc=np.zeros(m), dplx=np.zeros(m), dm43=np.zeros((m, 2)), lift=np.zeros(m),
-               ipdc=np.zeros(m, bool), sel_out=np.zeros(m, bool), logP=np.full(m, np.nan), rho=np.full(m, np.nan))
+               ipdc=np.zeros(m, bool), sel_out=np.zeros(m, bool), logP=np.full(m, np.nan), rho=np.full(m, np.nan),
+               q=np.full(m, np.nan))
     idx = np.flatnonzero(C["has"])
     O = orbit_signature(C, idx, rng)
     MGv = Gv - 5 * np.log10(dv / 10.0)
@@ -497,7 +511,7 @@ def star_draw(X, p, rng, sub=None):
     resolved = rho >= RHO_RES
     fac = np.where(resolved, -Bf, bet - Bf)
     out["has"][idx] = True
-    out["logP"][idx] = C["logP"][idx]; out["rho"][idx] = rho
+    out["logP"][idx] = C["logP"][idx]; out["rho"][idx] = rho; out["q"][idx] = C["q"][idx]
     out["lift"][idx] = np.where(resolved, 0.0, 2.5 * np.log10(1 + lr))
     Gb = Gv[idx] - out["lift"][idx]
     out["exc"][idx] = O["var4"] * (a_mas * fac) ** 2 / sig_eff(Gb) ** 2
@@ -604,3 +618,40 @@ def chi2(o, c, s):
 
 def theta_of(vec):
     return {k: float(x) for k, x in zip(PARAMS, vec)}
+
+
+def s_signal(X, dm43):
+    """noise-free S signal |L3^-1 dmu43| / sqrt(kscale) (NaN without an S entry)."""
+    ok = np.isfinite(X["ks"]) & np.isfinite(X["sa"])
+    sa, sd, rr = X["sa"], X["sd"], np.nan_to_num(X["rr"])
+    w0 = dm43[:, 0] / sa
+    w1 = (dm43[:, 1] - rr * sd * w0) / (sd * np.sqrt(np.maximum(1 - rr ** 2, 1e-6)))
+    return np.where(ok, np.hypot(w0, w1) / np.sqrt(np.where(ok, X["ks"], 1.0)), np.nan)
+
+
+LOGP_CELLS = [(x, x + 0.5) for x in np.arange(0.0, 8.0, 0.5)]
+Q_CELLS = [(0.1, 0.3), (0.3, 0.5), (0.5, 0.7), (0.7, 1.0)]
+
+
+def sensitivity(X, seed, lgain=0.0, lDN=0.0):
+    """per (log P, q) cell: share of companions seen by each noise-free signal (FROZEN_CRITERIA section 3; D1)."""
+    D = det()
+    rng = np.random.default_rng(seed)
+    rows = []
+    for lo, hi in LOGP_CELLS:
+        for qlo, qhi in Q_CELLS:
+            cs = star_draw(X, None, rng, cell=(lo, hi, qlo, qhi))
+            h = cs["has"]
+            if h.sum() == 0:
+                rows.append(dict(logP=(lo, hi), q=(qlo, qhi), n=0)); continue
+            exc = 10 ** lgain * cs["exc"]
+            sig = dict(ruwe=np.sqrt(1 + exc) >= 1.4, listed=exc > D["D_N"] * 10 ** lDN, S=s_signal(X, cs["dm43"]) > 3,
+                       ridge=cs["lift"] >= 0.35, selected_out=cs["sel_out"], ipd_rule=cs["ipdc"])
+            anyc = sig["ruwe"] | sig["listed"] | sig["S"] | sig["ridge"] | sig["selected_out"]
+            r = dict(logP=(lo, hi), q=(qlo, qhi), n=int(h.sum()), seen_any=float(anyc[h].mean()),
+                     ipd_or_any=float((anyc | sig["ipd_rule"])[h].mean()))
+            for k, v in sig.items():
+                r[k] = float(v[h].mean())
+            r["rho_med"] = float(np.nanmedian(cs["rho"][h]))
+            rows.append(r)
+    return rows
