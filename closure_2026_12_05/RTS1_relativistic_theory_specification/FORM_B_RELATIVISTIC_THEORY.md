@@ -208,7 +208,8 @@ Cosmology rows are STF2's at P9.
 | **Health** | the quadratic action | no ghost (H1); no gradient instability, with limits (H2); instantaneous constraints on each slice (H3) | **G8 PASSES, by the owner's G8 package**: G8a PASSES; G8b "**PASSES, with limits.**" [R38]; G8c PASSES by one global time. Printed beside it: "Criterion A, the light cone, reads **FAILS** for form B and for every theory of its family" [R39]. The criterion was chosen after grading |
 | **Dark-matter particle** | none | cold dark energy is a field component | G7 PASSES |
 
-**The count at P9, both footings, with the G8 package:**
+**The count at P9, both footings, by decision** (the owner's G8 package; the light-cone FAILS is printed beside G8; the
+revised G8 rows are in `closure_2026_12_04/GTL3_every_passing_row_in_lean/G8_ROWS_REVISED.md`):
 - PASSES: G1, G3, G4, G5, G6, G7, G8, G9, G12, G14 (10);
 - FAILS: G0, G2, G10, G11, G13 (5);
 - NOT DECIDED: G15 (1).
@@ -244,6 +245,15 @@ These are stated wherever the action is stated.
      P9 word rests on the mu_K = 0 operator bound.
    - In galaxies, too, the law holds by rules 4 and 6, not as a static solution of the action at P9 (section 7).
 5. **The fitted and chosen numbers** of section 5 carry no predictive weight as fits.
+6. **Past shock formation, the action alone does not fix the solution.** BL2D3's review (PROPOSED wording for limit
+   L5, not applied) says: "Past breaking the action fixes the solution only after a choice of jump conditions" [R42].
+   The choice is which two of charge, momentum, energy or the phase's Bernoulli law, together with an admissibility
+   rule. Neither is made in the record.
+7. **The clock's rest frame for systems inside a host** is not fixed by an adopted statement.
+   - KFR1 proposes a convention, and KFR2 reviewed it: "**STANDS WITH LIMITS**: it removes the inventory's
+     contradictions and changes no gate word under the record's primary reading" [R43].
+   - It is not adopted. Its consequences for hosted systems are under test (HSG1 / HSG2, FCG1 / FCG2; a disc-galaxy
+     run is in progress).
 
 ## 9. The audit's independent checks of two equations (sympy; `rts1_audit.py`)
 
@@ -276,8 +286,22 @@ causality criterion and the Jeans branch, were decided by the G8 package. Three 
 3. whether the red-team words enter the gate table.
 
 **Health questions the G8 package leaves open and named:**
-- the nonlinear test of the blend;
-- whether a vanishing sound speed far from the source is a strong-coupling problem.
+- **The nonlinear test of the blend.** Section 8, item 6.
+- **Strong coupling.** KSC1 reads **NOT DECIDED** at P9 on both footings. At 1 AU the strong-coupling length is
+  41-44 micrometres, against the frozen laboratory scale of 50 micrometres. At mu_K = 0 it reads WEAKLY COUPLED ON
+  THE SCALES USED.
+
+**Lanes landed on 2026-12-04/05 that bear on the specification.** All are information only, and none moves a gate word.
+- **The action alone at P9, in the Solar System (JDB1).** "For the action alone (Case A, no rule 6), on both footings,
+  the planetary" [R44] ephemerides are exceeded, by about 1e7 times the bounds. With rule 6, nothing reads outside.
+  This is section 8, item 4, measured.
+- **The moving Sun's inner core at P9 (MSC1).** NOT DECIDED (KNOWN ANSWER FAILED) everywhere. The core's l >= 2 part
+  stays far under every line. The deciding l = 1 term is the solver's.
+- **Lean certificates.** The step from each row's numbers to its word is indexed, row by row, in
+  `closure_2026_12_05/GTL5_remaining_lean_gaps/GTL5_INDEX.md`. The statuses run from NOT CERTIFIED up to CERTIFIED.
+  - G8b's chain is certified in its discretised form (H2N5: "G8b CHAIN CERTIFIED (DISCRETISED)" on both footings).
+  - Its continuum step is certified under three named hypotheses.
+  - It counts for G8b only on an owner line.
 
 **What would make it a derived theory, not a specified one** (none exists in the record):
 - an action outside form B's family whose solutions place the cold charge as rules 5 and 6 do;
@@ -299,8 +323,8 @@ It gives a defined prediction in every regime:
 - galaxies follow the law inside the third caustic, by rules 4 and 6 at P9;
 - the cosmology is dust at 5.41 times the baryons.
 
-It passes 10 of the 16 gates and fails 5. G8 PASSES by the owner's package, by one global time, with the light-cone
-fail printed beside it. The 5 fails are:
+By decision, it passes 10 of the 16 gates and fails 5. G8 PASSES by the owner's package, graded by one global time,
+with the light-cone FAILS printed beside it (criterion chosen after grading). The 5 fails are:
 - G0, because rules 5 and 6 are rules, not solutions of the action, and rule 6 is not constructible in its family
   (member sense);
 - G2, Arm A's wide-binary band;

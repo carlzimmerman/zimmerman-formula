@@ -10,7 +10,7 @@ import os, re, subprocess, sys
 import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-PIN = "d5206cebf4e4c45b29b3ce86f945cdea591dc9e9"          # origin/main after the G8 package (2026-12-05)
+PIN = "7a2c010ce6ad217fb63d49272c7af8b59ee518c5"          # origin/main after the G8 package and the 12-04/05 lanes (2026-12-05)
 DOC = os.path.join(HERE, "FORM_B_RELATIVISTIC_THEORY.md")
 MUT = "--mutate" in sys.argv; OUT = []; N = [0, 0]
 def P(s): print(s); OUT.append(s)
@@ -69,7 +69,10 @@ Q = [("R01", CF, "The metric, one clock field that picks a slicing, and a polari
      ("R38", "closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md", "**PASSES, with limits.**"),
      ("R39", "closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md", "Criterion A, the light cone, reads **FAILS** for form B and for every theory of its family"),
      ("R40", "closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md", "Counts on both footings become 10 PASSES (G1, G3, G4, G5, G6, G7, G8, G9, G12, G14), 5 FAILS (G0, G2, G10, G11, G13), 1 NOT DECIDED (G15)."),
-     ("R41", "closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md", "The choice of criterion was made **after the row had been graded** under criterion A")]
+     ("R41", "closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md", "The choice of criterion was made **after the row had been graded** under criterion A"),
+     ("R42", "closure_2026_12_05/BL2D3_blend_shock_independent_review/REVIEW.md", "Past breaking the action fixes the solution only after a choice of jump conditions"),
+     ("R43", "closure_2026_12_04/KFR2_khronon_frame_independent_review/REVIEW.md", "**STANDS WITH LIMITS**: it removes the inventory's contradictions and changes no gate word under the record's primary reading"),
+     ("R44", "closure_2026_12_04/JDB1_dust_band_at_p9_consequences/RESULT.md", "For the action alone (Case A, no rule 6), on both footings, the planetary")]
 
 doc = open(DOC).read(); doc_flat = re.sub(r"\s+", " ", doc)
 def in_doc(s):
