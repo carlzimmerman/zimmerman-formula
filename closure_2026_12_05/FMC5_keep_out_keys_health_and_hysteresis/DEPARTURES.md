@@ -33,3 +33,16 @@
      systems; 162 runs in all.
 - KA-E (energy across a step) was rerun with a test-shell angular momentum (pericentre about 10 kpc) after the first
   version sent the shell through r = 0 of a point mass (energy error 2e8, a singularity of the test, not of the step).
+
+## D3 (Part 4 angular momentum switched on at turnaround; found in the first graded runs, which are discarded)
+
+- **What was seen.** In the first launch of the graded job list, KA-U0 read phi = 0.196 for the canonical cluster
+  (below its 0.5 line). The cause is a model error, not physics: each shell carried its full angular momentum
+  L = sqrt(0.2 G M r_ta,est) from z_i = 30, when its radius is about 1/7 of r_ta. The centrifugal term L^2 / r^3 then
+  exceeded gravity (1.6e4 against 1.1e4 kpc/Gyr^2 for the cluster's system shell) and threw the shell outward at
+  13,400 km/s; at z = 0 the system's Lagrangian mass sat inside 115 Mpc and only 20 % of the baryons had been
+  captured.
+- **The change.** A shell's angular momentum is zero until its first turnaround (first v_r < 0), then L as frozen (the
+  tidal-torque picture: angular momentum is acquired before turnaround). Everything else is unchanged.
+- **Disclosure.** The first launch was stopped after 9 runs (8 KA-U0 and one more); its outputs are discarded and every
+  run is repeated under D3. The KA-U0 line itself is unchanged.
