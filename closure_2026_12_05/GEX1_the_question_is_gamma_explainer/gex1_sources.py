@@ -41,6 +41,13 @@ WBDT = "closure_2026_12_04/WBD1_wide_binary_distance_note_DRAFT/WBD1_wide_binary
 WBDZ = "closure_2026_12_04/WBD1_wide_binary_distance_note_DRAFT/WBD1.zenodo.json"
 FIRZ = "closure_2026_12_03/DR4FIRST1_first_measurements_kit/DR4FIRST1.zenodo.json"
 XAZ = "closure_2026_12_03/DR4XA1_excess_anatomy_note/deposit/DR4XA1.zenodo.json"
+AM10 = "prep_2026/gaia_dr4_prep/AMENDMENT10_HASH.txt"
+PG1C = "closure_2026_12_04/DR4PG1_most_precise_gamma/FROZEN_CRITERIA.md"
+ARA5O = "closure_2026_12_03/ARA5_dr4_shape_test/ara5.out"
+SEALR = "cq_lanes_2026_11_04/CQ2_v3s_dr4_seal/README.md"
+CS1 = "closure_2026_12_03/DR4CS1_shell_250_500pc/RESULT.md"
+TR1 = "closure_2026_12_03/DR4TR1_hidden_triples_forward_model/RESULT.md"
+TD1 = "closure_2026_12_04/DR4TD1_distance_trend_and_companion_model/RESULT.md"
 
 # ---------------------------------------------------------------- facts: (key, path, text that identifies the line, exact value text on that line)
 # The value text must occur on the identified line; its numbers are parsed from it. "show" lists the forms the
@@ -49,8 +56,27 @@ FACTS = [
     # theory: the two footings, the registered band, the screened prediction
     ("a0.canonical", ARA5, "## Table, canonical footing", "9.36e-11"),
     ("a0.alt", ARA5, "## Table, alt footing", "1.13e-10"),
-    ("band.canonical", ARA3, "| G2 | b' wide binaries |", "1.1614-1.1814 canonical"),
-    ("band.alt", ARA3, "| G2 | b' wide binaries |", "1.1917-1.2267 alt"),
+    ("band.canonical", AM10, "superseded by a COMPUTED BAND", "canonical 1.1614-1.1814"),
+    ("band.alt", AM10, "superseded by a COMPUTED BAND", "alt 1.1917-1.2267"),
+    ("band.floors", OM, "frozen rows: Newton 1.000", "law-first anchor = Arm A floor (canonical 1.1614, alt 1.1917)"),
+    ("gamma.def", PG1C, "(i) gamma exactly as the registered pipeline defines it", "the asymptotic velocity boost g_inf of the declared shape"),
+    ("ara5.declared", ARA5, "What passes the shape:", "the pipeline's declared shape at 1.137 or 1.09 (r_b 0.02-0.13)"),
+    ("rho.def", WBDT, "\\textbf{Framework}", "The record sets galaxies' acceleration scale from the dark-energy density"),
+    ("footing.def", WBDT, "\\paragraph{Terms.}", "two calibrations of the record's acceleration scale $a_0$"),
+    ("tp6.def", WBDT, "\\textbf{Framework}", "rising to $g_\\infty = 1.0725$ (canonical) / $1.0900$ (alt)"),
+    ("bl.def", WBDT, "\\textbf{Framework}", "BL, the bare law: the law without screening, per footing"),
+    ("seal.pull", SEALR, "relative anomalous acceleration is", "relative anomalous acceleration is G M_tot F(r/L★)/L★²"),
+    ("seal.L2", SEAL, "Larger L★ lowers it as", "Larger L★ lowers it as L★⁻²"),
+    ("v3s.30kau.canonical", SEAL, "| γ_r − 1, canonical |", "1.985e-05 | 4.450e-05"),
+    ("v3s.30kau.alt", SEAL, "| γ_r − 1, alt |", "1.789e-05 | 4.013e-05"),
+    ("dr4.canonical.excl", OM, "[canonical] D2 rows", "law-first excluded if gamma-hat <= 0.9727; screened excluded if >= 1.1887"),
+    ("dr4.alt.excl", OM, "[alt] D2 rows", "law-first excluded if gamma-hat <= 1.0201; screened excluded if >= 1.1716"),
+    ("dr4.alt.robust", OM, "[alt] robustness (A3.2)", "(e) SCREENED_EXCLUDED"),
+    ("cs1.n", CS1, "**Registered primary word (R sample", "13,111 new pairs): UNDECIDED on both footings"),
+    ("cs1.canonical", CS1, "| canonical | 1.0525 |", "| canonical | 1.0525 | 0.0300 | 0.0200 / 0.0200 | 0.0365 |"),
+    ("cs1.alt", CS1, "| alt | 1.0450 |", "| alt | 1.0450 | 0.0287 |"),
+    ("cs1.z", CS1, "That is about 2 sigma above the shell's own Newton reference", "about 2 sigma above the shell's own Newton reference and about 1.7 to 2.3 sigma below"),
+    ("cs1.neither", CS1, "Neither \"replicated\"", "Neither \"replicated\" nor \"not replicated\" is reached"),
     ("kappa.fitted", OM, "DR4 OUTCOME MAP", "kappa = 1/2 FITTED"),
     ("standing.line", VP, "kappa = 1/2 and 5.41 FITTED. Footings never pooled (canonical / alt).", "kappa = 1/2 and 5.41 FITTED"),
     ("v3s.L.floor", SEAL, "V3S-REST", "L★ floor 21.682 / 22.849 pc"),
@@ -81,6 +107,9 @@ FACTS = [
     ("ara5.const", ARA5, "| M0 Newton | 0.9937 (0.016) |", "1.044, 5.1 (0.53)"),
     ("ara5.armA.rise", ARA5, "The single-number fit", "r_b rising to 0.15-0.26 beyond 7 kAU"),
     ("ara5.measured.flat", ARA5, "The single-number fit", "measured bins stay at 0.05-0.10"),
+    ("ara5.m1.canonical", ARA5O, "1.1656(0.0160)", "+0.043 +0.089 +0.135 +0.151 +0.157 +0.155 +0.157"),
+    ("ara5.m1.alt", ARA5O, "1.2044(0.0183)", "+0.054 +0.109 +0.166 +0.186 +0.195 +0.193 +0.194"),
+    ("sx1.ecc", SX1, "Flat vs thermal moves every bin", "Flat vs thermal moves every bin by about 0.12"),
     ("nz1.bin.0", NZ1, "| 2-3 | 2286 |", "| 2-3 | 2286 | +0.0310 +- 0.0164 | +0.0012 | +0.0023 +- 0.0019 |"),
     ("nz1.bin.1", NZ1, "| 3-5 | 2215 |", "| 3-5 | 2215 | +0.0291 +- 0.0155 | +0.0011 | +0.0028 +- 0.0017 |"),
     ("nz1.bin.2", NZ1, "| 5-7 | 1052 |", "| 5-7 | 1052 | +0.0810 +- 0.0254 | +0.0078 | +0.0089 +- 0.0026 |"),
@@ -99,6 +128,20 @@ FACTS = [
     ("hc1.mass.low", HC1, "| mass halves (NZ1) |", "+0.073 +- 0.014"),
     ("hc1.mass.high", HC1, "| mass halves (NZ1) |", "+0.013 +- 0.012"),
     ("hc1.mass.z", HC1, "| mass halves (NZ1) |", "(+3.21)"),
+    ("hc1.h5", HC1, "| H5 distance (median split) |", "+0.010 +- 0.020 (+0.52)"),
+    ("hc1.h7", HC1, "| H7 cell-matched mass (seed 7) |", "+0.055 +- 0.026 (+2.10)"),
+    ("hc1.rvpower", HC1, "so it sees only companions that induce", "so it sees only companions that induce more than about 12 km/s"),
+    ("asx1", VP, "**Star properties:**", "an ARTEFACT FINGERPRINT at 4.7-11.2 sigma"),
+    ("asx1.bright", VP, "The brightest third sits near Newton", "The brightest third sits near Newton, about +0.01 +- 0.009"),
+    ("tr1.word", TR1, "**NO WORD (twin failed), both footings.**", "NO WORD (twin failed), both footings"),
+    ("tr1.size", TR1, "+0.091 in the combined 2-30 kAU pool", "+0.091 in the combined 2-30 kAU pool, where the data read +0.086 +- 0.006"),
+    ("tr1.flat", TR1, "It also makes the excess nearly flat with separation", "It also makes the excess nearly flat with separation"),
+    ("tr1.close2", TR1, "(+0.069 against +0.046 +- 0.005)", "(+0.069 against +0.046 +- 0.005) and therefore too small a rise (+0.014 against +0.032 +- 0.008, 2.3 sigma)"),
+    ("tr1.ruwe", TR1, "the shell's high-RUWE wide pairs", "the shell's high-RUWE wide pairs (+0.14 against +0.23, 5.7 sigma)"),
+    ("tr1.shell", TR1, "while the data show the reverse", "(+0.107 against +0.034), while the data show the reverse (+0.066 against +0.131)"),
+    ("td1.word", TD1, "| **Q1** central population (headline) |", "NO WORD (the second path failed, D-TD1-02)"),
+    ("td1.range", TD1, "| Q1 HI corner / LO corner |", "f = 63 +- 12 % / 34 +- 7 %"),
+    ("nz1.faint", NZ1, "is largest in the faint half", "that half's gamma-hat is not the larger one"),
     ("sx1.close", SX1, "+ perspective: **+0.0377", "+0.0377 +- 0.0063 (6.0 sigma)"),
     ("sx1.wide", SX1, "+ perspective: **+0.0377", "+0.0545 +- 0.0090"),
     ("sx1.range", SX1, "Pooled 0.3-2 kAU excess", "0.3-2 kAU"),
@@ -119,6 +162,11 @@ FACTS = [
     ("pg2.new", PG2, "| **K5** central companions C", "-0.30 / 0.617 PASS | -0.28 / 0.567 PASS | -0.19 / 0.667 PASS | -0.20 / 0.667 PASS"),
     ("pg2.planted.tp6", PG2, "- TP6: 0.943", "0.943 (canonical) and 0.925 (alt)"),
     ("pg2.planted.bl", PG2, "- BL: 0.842", "0.842 and 0.802"),
+    ("pg2.template", PG2, "**What fails is the template", "What fails is the template, not the companions."),
+    ("pg2.moved", PG2, "So the accuracy problem has moved.", "Companions are handled to within half an error on every population"),
+    ("pg2.tc", PG2, "the TC skies read", "the TC skies read 0.75 / 0.78"),
+    ("pg2.tc2", PG2, "(TP6) and 0.70 / 0.68 (BL) where the truth is 1", "(TP6) and 0.70 / 0.68 (BL) where the truth is 1"),
+    ("pg2.untested", PG2, "**The companion model on real data is untested.**", "The companion model on real data is untested."),
     ("pg2.word", PG2, "| canonical | gamma (TP6, declared shape) |", "**NO WORD**"),
     # published notes
     ("doi.wbd1", WBDR, '"doi":', "10.5281/zenodo.24848142"),
@@ -189,6 +237,16 @@ def main():
     lo, hi = out["pg2.planted.bl"]["numbers"][1], out["pg2.planted.tp6"]["numbers"][0]
     der["pg2.low_pct_range"] = {"value": [round(100 * (1 - hi)), round(100 * (1 - lo))],
                                 "how": "100 x (1 - read/truth) for the four planted-boost readings 0.943, 0.925, 0.842, 0.802"}
+    import math
+    for f in ("canonical", "alt"):
+        p20, p30 = out[f"v3s.30kau.{f}"]["numbers"]
+        der[f"seal.speed20.{f}"] = {"value": float(f"{math.sqrt(1 + p20) - 1:.2g}"), "how": f"sqrt(1 + pull ratio {p20:g}) - 1 at 20 kAU ({f}), 2 significant figures"}
+        der[f"seal.speed30.{f}"] = {"value": float(f"{math.sqrt(1 + p30) - 1:.2g}"), "how": f"sqrt(1 + pull ratio {p30:g}) - 1 at 30 kAU ({f}), 2 significant figures"}
+    der["dr4.alt.to_screened_line"] = {"value": round((out["dr4.alt.excl"]["numbers"][-1] - out["dr4.alt.gamma"]["numbers"][0]) / out["dr4.alt.sigma_b"]["numbers"][0], 2),
+                                       "how": "(1.1716 - 1.1575) / 0.0572: alt reading below the screened-exclusion line, in sigma"}
+    tcv = [x for x in out["pg2.tc"]["numbers"] + out["pg2.tc2"]["numbers"] if 0.5 < x < 1]
+    der["pg2.tc_low_pct_range"] = {"value": [round(100 * (1 - max(tcv))), round(100 * (1 - min(tcv)))],
+                                   "how": "100 x (1 - read/truth) for the TC skies 0.75, 0.78, 0.70, 0.68"}
     for f in ("canonical", "alt"):
         g, sb = out[f"dr4.{f}.gamma"]["numbers"][0], out[f"dr4.{f}.sigma_b"]["numbers"][0]
         der[f"dr4.{f}.excess"] = {"value": round(g - 1, 4), "how": f"gamma-hat - 1 ({f})"}
@@ -204,6 +262,7 @@ def main():
     add("c6.20kau", "0.0000081")
     add("v3s.20kau.canonical", "0.00001985", "1.00002")
     add("v3s.20kau.alt", "0.00001789")
+    add("v3s.30kau.canonical", "30,000"); add("cs1.n", "13,111")
     add("ara5.const", "1.044"); add("a0.canonical", "9.36"); add("a0.alt", "1.13")
     add("seal.20kau", "20,000"); add("window.bins", "2,000", "30,000", "3,000", "5,000", "7,000", "10,000", "15,000", "20,000")
     add("ara5.armA.rise", "7,000"); add("sx1.range", "300", "2,000"); add("dr4.three_sigma", "three")
@@ -213,7 +272,7 @@ def main():
     for k, d in der.items():
         v = d["value"]
         if isinstance(v, list): add(k, *[str(x) for x in v])
-        else: add(k, f"{v}", f"+{v}", f"{v:.3f}" if abs(v) < 1 else f"{v}")
+        else: add(k, f"{v}", f"+{v}", f"{v:.3f}" if abs(v) < 1 else f"{v}", f"{v:.10f}".rstrip("0"))
     add("dr4.canonical.excess", "0.1375", "+0.1375"); add("dr4.alt.excess", "0.1575", "+0.1575")
 
     wz = json.loads("\n".join(files[WBDZ]))["metadata"]
@@ -243,8 +302,10 @@ def main():
     for i, (a, b) in enumerate(edges):
         n = out[f"nz1.bin.{i}"]["numbers"]  # 2-3 parses as [2, -3]; take the tail
         meas, err, _nl, nn, nne = n[-5:]
-        rows.append([a, b, int(n[-6]), meas, err, nn, nne, out[f"nz1.bin.{i}"]["source"]])
-    W("c5_bins.csv", ["s_lo_kau", "s_hi_kau", "n_pairs", "measured_rb", "err", "newton_noise_rb", "newton_noise_err", "source"], rows)
+        rows.append([a, b, int(n[-6]), meas, err, nn, nne, out["ara5.m1.canonical"]["numbers"][i], out["ara5.m1.alt"]["numbers"][i],
+                     out[f"nz1.bin.{i}"]["source"], out["ara5.m1.canonical"]["source"], out["ara5.m1.alt"]["source"]])
+    W("c5_bins.csv", ["s_lo_kau", "s_hi_kau", "n_pairs", "measured_rb", "err", "newton_noise_rb", "newton_noise_err",
+                      "registered_law_rb_canonical", "registered_law_rb_alt", "source", "source_law_canonical", "source_law_alt"], rows)
     W("c5_constant.csv", ["c", "c_minus_1", "chi2", "p", "source"],
       [[N("ara5.const"), der["ara5.const_minus_1"]["value"], N("ara5.const", 1), N("ara5.const", 2), out["ara5.const"]["source"]]])
     old, new = out["pg2.old"]["numbers"], out["pg2.new"]["numbers"]

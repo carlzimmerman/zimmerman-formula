@@ -13,7 +13,7 @@ Checks
   A4  no forbidden word in the explainer's text or the metadata description (confirm, support, rule out, prove,
       favour, close / closed, derived, dark matter).
   A5  the two gamma values of DR4PG1 that carry no word do not occur in any file of this folder (PDF and archive
-      included).
+      included), except the independent review, which quotes them to say they are absent.
   A6  no home-directory path, e-mail address or account name in any file of this folder (work/ excluded: git-ignored).
   A7  page one carries the small print and the date; the text says UNDECIDED on both footings, POST HOC / information
       only, TOY, and both readings with "Neither is preferred".
@@ -21,6 +21,8 @@ Checks
       the three related DOIs; the description passes A2 and A4 and carries the required statements.
   A9  the archive: sorted names, fixed timestamps, contents equal the files on disk and the manifest.
   A10 (needs the repository) each fact's source line, at its pinned commit, still holds the fact's text.
+  A11 required statements in the PDF (review M1, M4, M5); A12 required statements in the description (M4, M5, M7);
+  A13 the archive carries a reader's README with no deposit-status words, and no deposit tooling (M8).
 Nothing is uploaded; Zenodo is never contacted; no token is read.
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
 """
@@ -96,7 +98,7 @@ def load():
     A = {}
     A["F"] = json.load(open(os.path.join(HERE, "data", "facts.json")))
     A["tex"] = open(os.path.join(HERE, TEX)).read()
-    A["pdftext"] = subprocess.run(["pdftotext", "-layout", PDF, "-"], cwd=HERE, capture_output=True, text=True).stdout.replace("\ufb01", "fi").replace("\ufb02", "fl")
+    A["pdftext"] = subprocess.run(["pdftotext", "-layout", PDF, "-"], cwd=HERE, capture_output=True, text=True).stdout.replace("\ufb01", "fi").replace("\ufb02", "fl").replace("\ufb00", "ff").replace("\ufb03", "ffi").replace("\ufb04", "ffl")
     A["pages"] = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", PDF], cwd=HERE, capture_output=True, text=True).stdout).group(1))
     A["meta"] = json.load(open(os.path.join(HERE, META)))
     A["mani"] = json.load(open(os.path.join(HERE, MANI)))
@@ -128,7 +130,7 @@ def audit(A):
     F = A["F"]
     lines = [l for l in A["build"] if l.strip()]
     md5ok = all(f"md5 {f} {hashlib.md5(open(os.path.join(HERE, f), 'rb').read()).hexdigest()}" in lines for f in (PDF, ZIP))
-    chk("A1 build FINAL, PDF and archive are the build's, 5-7 pages", lines and lines[-1] == "BUILD: FINAL" and md5ok and 5 <= A["pages"] <= 7,
+    chk("A1 build FINAL, PDF and archive are the build's, 5-8 pages", lines and lines[-1] == "BUILD: FINAL" and md5ok and 5 <= A["pages"] <= 8,
         f"{A['pages']} pages")
     text = prose(A["tex"])
     bad = numbers_ok(text, F, A["toy"])
@@ -141,7 +143,7 @@ def audit(A):
     fd = sorted({m.group(0) for m in FORBID.finditer(A["meta"]["metadata"]["description"])})
     chk("A4 no forbidden word in the text or the metadata description", not fw and not fd, f"text {fw[:4]}; description {fd[:4]}")
     nw = re.compile(("|".join(r"(?<![\d.])" + re.escape(n) + r"(?!\d)" for n in NOWORD)).encode())
-    hit = sorted({k for k, b in A["files"].items() if nw.search(b)})
+    hit = sorted({k for k, b in A["files"].items() if nw.search(b) and k != "REVIEW_INDEPENDENT.md"})   # the reviewer's file quotes them to say they are absent
     chk("A5 DR4PG1's two no-word gamma values occur in no file (PDF and archive included)", not hit, f"in {hit[:4]}")
     pat, names = ident_patterns()
     leak = sorted({k for k, b in A["files"].items() if pat.search(b)})
@@ -158,7 +160,8 @@ def audit(A):
     d = md["description"]
     dbad = numbers_ok(re.sub(r"<[^>]+>", " ", d), F, A["toy"], toy_ok=False)
     dneed = ["No new measurement", "the simulation is a toy", f"UNDECIDED on both footings", "equal strength", "neither is preferred",
-             "post hoc", "information only", "Python files", "not the registered pipeline", "kappa = 1/2 is FITTED"]
+             "post hoc", "information only", "Python files", "not the registered pipeline", "kappa = 1/2 is FITTED",
+             "the boost a fixed shape reaches at the weakest pulls"]
     chk("A8 metadata: title, NEW standalone, version, WBD1's creators / licence / relation, three DOIs; description numbers, words and statements",
         md["title"].startswith("The Question Is \u03b3") and "NEW standalone record" in A["meta"]["built_from"]["record"] and md["version"] == "1.0"
         and md["creators"] == wb["creators"] and md["license"] == wb["license"] and md["upload_type"] == wb["upload_type"]
@@ -171,6 +174,24 @@ def audit(A):
     chk("A9 archive: sorted names, fixed timestamps, members = disk = manifest; deposit sha256 = manifest",
         names_ == sorted(names_) and all(t == (2026, 12, 5, 0, 0, 0) for _, t in A["zipinfo"]) and zman == disk == A["mani"]["archived"]
         and dep == A["mani"]["deposit"], f"{len(names_)} members")
+    REQ_PDF = {"the pipeline's gamma explained (M1)": "It reports the boost that shape reaches for the weakest pulls.",
+               "the registered 250-500 pc repeat (M5)": "The project also registered a repeat on 13,111 different pairs, at 250 to 500 pc. They read gamma = 1.0525 (canonical) and 1.0450 (alt): again UNDECIDED on both footings.",
+               "DR4PG2 stated as its source says (M4)": "So the companion part works on mock skies. The boost part does not yet:",
+               "DR4PG2's fit to real pairs untested (M4)": "Its fit to the real pairs is untested.",
+               "section 6 closing line (M4)": "So counting more pairs is not what limits the answer. Modelling is: both the hidden companions and the shape of the boost itself."}
+    ftn = re.sub(r"\s+", "", A["pdftext"]).replace("\u03b3", "gamma").replace("\u2019", "'")
+    miss = [k for k, v in REQ_PDF.items() if re.sub(r"\s+", "", v) not in ftn]
+    chk("A11 required statements in the PDF: gamma explained, the registered repeat, DR4PG2's finding, section 6's close", not miss, f"missing {miss}")
+    REQ_D = ["and, at matched acceleration, in pairs farther from us (in gamma the registered repeat at 250-500 pc read lower, also UNDECIDED)",
+             "a per-pair companion model works on mock skies, the boost step still reads low, and its fit to real pairs is untested",
+             "A registered repeat on 13,111 pairs at 250-500 pc read 1.0525 / 1.0450, also UNDECIDED"]
+    missd = [x[:40] for x in REQ_D if x not in d]
+    chk("A12 description: the distance qualifier with the registered repeat beside it, and DR4PG2 as its source says", not missd, f"missing {missd}")
+    rd = A["files"].get("zip:GEX1/README_FOR_READERS.md", b"").decode()
+    bad13 = [n for n in names_ if re.search(r"GEX1_publish|/README\.md$", n)]
+    bad13 += [w for w in ("NOT PUBLISHED", "uploaded", "OWNER_DECISION", "token") if w in rd]
+    chk("A13 archive: a reader's README that stays true after a deposit (no deposit-status words); no deposit tooling archived",
+        rd and not bad13, f"{bad13[:4]}")
     r = git("rev-parse", "--show-toplevel")
     if r is None or r.returncode != 0:
         chk("A10 sources re-read at the pinned commits (repository not available)", False, "no repository")
@@ -211,6 +232,17 @@ if __name__ == "__main__":
     B = copy.deepcopy(A); B["files"]["pdf-text"] += ("gamma " + NOWORD[0]).encode()
     TW.append(("T5 a DR4PG1 no-word gamma value printed", B))
     B = copy.deepcopy(A); B["files"]["README.md"] += ("\nsee /Use" + "rs/someone/x\n").encode(); TW.append(("T6 a home path in a file", B))
+    B = copy.deepcopy(A); B["pdftext"] = re.sub(r"The project also registered a repeat.*?nor contradicts", "", B["pdftext"], flags=re.S)
+    TW.append(("T7 the registered 250-500 pc repeat dropped from the PDF text", B))
+    B = copy.deepcopy(A); B["meta"]["metadata"]["description"] = B["meta"]["metadata"]["description"].replace(
+        "and, at matched acceleration, in pairs farther from us (in gamma the registered repeat at 250-500 pc read lower, also UNDECIDED)",
+        "and in more distant pairs", 1)
+    TW.append(("T8 the description's distance qualifier and repeat dropped (the old sentence restored)", B))
+    B = copy.deepcopy(A); B["pdftext"] = re.sub(r"\s+", " ", B["pdftext"]).replace(
+        "Modelling is: both the hidden companions and the shape of the boost itself.", "Knowing the hidden companions is.", 1)
+    TW.append(("T9 section 6's old closing line restored (companions as the limit)", B))
+    B = copy.deepcopy(A); B["files"]["zip:GEX1/README_FOR_READERS.md"] += b"\nDRAFT, NOT PUBLISHED. Nothing has been uploaded.\n"
+    TW.append(("T10 a deposit-status sentence in the archived README", B))
     out = ["GEX1 audit twins (DRAFT, NOT PUBLISHED): each planted error must make the audit fail"]; nb = 0
     for nm, B in TW:
         res = audit(B); _, ok, last = report(res, "twin"); nb += (not ok)

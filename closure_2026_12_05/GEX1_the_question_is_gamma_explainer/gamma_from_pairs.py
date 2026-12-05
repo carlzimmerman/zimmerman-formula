@@ -21,6 +21,8 @@ For each pair it computes
 and then gamma in each separation bin = median(ratio) / median(ratio of Newtonian mock pairs), with a bootstrap error.
 The Newtonian mock pairs are drawn here (thermal eccentricities, random phases and viewing angles, log-uniform orbit
 sizes); for such a population the ratio's distribution does not depend on mass or separation.
+The result depends on the assumed eccentricity distribution (thermal here, f(e) = 2e). The project found that flat
+versus thermal eccentricities moves its excess statistic r_b by about 0.12 (lane DR4SX1).
 
 Usage:
     python3 gamma_from_pairs.py data/toy_pairs_boost.csv          # gamma per separation bin, written to work/

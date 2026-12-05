@@ -36,8 +36,8 @@ COMMITTED = ("GEX1_the_question_is_gamma_2026.pdf", "GEX1_archive_2026.zip", "GE
 DECISION_DIR = "closure_2026_12_05"
 RELATED = ("10.5281/zenodo.24808043", "10.5281/zenodo.24798824", "10.5281/zenodo.24848142")   # DR4FIRST1, DR4XA1, WBD1 (checked against the metadata)
 
-AFFIRM = re.compile(rb"^[ \t]*(?:[-*][ \t]*)?DECISION: publish the explainer GEX1 on Zenodo\.?[ \t]*$", re.M)
-NEGATE = re.compile(rb"(?:do not|don't|dont|not|never|no longer)\s+(?:yet\s+)?(?:publish|deposit|upload)|\bno (?:publication|deposit)\b|\bhold off\b|\bwithdraw|\bwait\b", re.I)
+AFFIRM = re.compile(rb"^(?:[-*][ \t]*)?DECISION: publish the explainer GEX1 on Zenodo\.?[ \t]*$", re.M)   # at column 0 (review O1)
+NEGATE = re.compile(rb"(?:do not|don't|dont|not|never|no longer)\s+(?:yet\s+)?(?:publish|deposit|upload)|\bno (?:publication|deposit)\b|\bhold off\b|\bwithdraw|\bwait\b|\bnot yet\b|\bcancel|\brevoke|\brescind", re.I)   # widened (review O1)
 
 
 def refuse(msg): sys.exit("REFUSED: " + msg + " -- Zenodo not contacted, token not read")

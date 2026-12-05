@@ -23,8 +23,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TEX = "GEX1_the_question_is_gamma_2026.tex"; PDF = TEX.replace(".tex", ".pdf")
 ZIP = "GEX1_archive_2026.zip"; META = "GEX1_zenodo_metadata.json"; MANI = "GEX1_archive_manifest.json"
 SANDBOX = ["sandbox-exec", "-p", "(version 1)(allow default)(deny network*)"]
-ARCHIVE_FILES = ["README.md", "gamma_toy.py", "gamma_from_pairs.py", "gex1_charts.py", "gex1_sources.py", "gex1_build.py",
-                 "gex1_audit.py", "GEX1_publish.py", "GEX1_publish_refusal_test.py"]
+ARCHIVE_FILES = ["README_FOR_READERS.md", "gamma_toy.py", "gamma_from_pairs.py", "gex1_charts.py", "gex1_sources.py", "gex1_build.py",
+                 "gex1_audit.py"]           # the deposit tooling (GEX1_publish*.py) and the kit README stay out of the archive
 LOG = []
 
 
@@ -92,6 +92,7 @@ DOI = {k: W(f"doi.{k}") for k in ("wbd1", "first1", "xa1")}
 DOI["results"] = W("dr4.results_doi")
 old = FACT["pg2.old"]["numbers"][0::2]; new = FACT["pg2.new"]["numbers"][0::2]
 lowpct = FJ["derived"]["pg2.low_pct_range"]["value"]
+tclow = FJ["derived"]["pg2.tc_low_pct_range"]["value"]
 
 
 def fig(name, caption, width="0.84\\linewidth"):
@@ -103,57 +104,61 @@ BODY = rf"""
 \section*{{1\quad What is $\gamma$?}}
 Many stars come in pairs. In some pairs the two stars are very far apart: thousands of times the distance from the Earth
 to the Sun. That distance is called an \emph{{astronomical unit}}, or AU. Such pairs are called \emph{{wide binaries}}.
-
 The two stars orbit each other, very slowly. Gaia, a space telescope of the European Space Agency, measures where each
 star is and how it moves across the sky.
 
 Newton's law of gravity says how fast the two stars should move around each other. You need only their two masses and
-the distance between them. That is \emph{{Newton's prediction}}.
-
-$\gamma$ (the Greek letter gamma) compares what is seen with that prediction:
+the distance between them. $\gamma$ (the Greek letter gamma) compares what is seen with that prediction:
 \[ \gamma \;=\; \frac{{\text{{speed seen}}}}{{\text{{speed Newton predicts}}}}. \]
 If Newton is right, $\gamma = 1$. If gravity pulls harder when it is very weak, as some theories say, $\gamma$ is larger
 than 1.
 
-One pair cannot tell us $\gamma$. We see only the motion across the sky, not the motion towards us or away from us. We
-also catch each orbit at one random moment. So $\gamma$ is measured from thousands of pairs at once. They are compared
-with \emph{{mock pairs}}: pairs made in a computer that obey Newton exactly. A whole computer-made catalogue of mock
-pairs is called a \emph{{mock sky}}.
+One pair cannot tell us $\gamma$. We see only the motion across the sky, and we catch each orbit at one random moment.
+So $\gamma$ is measured from thousands of pairs at once. They are compared with \emph{{mock pairs}}: pairs made in a
+computer that obey Newton exactly. A computer-made catalogue of them is a \emph{{mock sky}}.
+
+The project's \emph{{pipeline}} (its fixed measuring method) reads $\gamma$ more carefully. It assumes a fixed shape for how
+a boost would switch on as the pull between the stars gets weaker. It reports the boost that shape reaches for the weakest
+pulls. A plain average over all pairs therefore comes out smaller than $\gamma - 1$: the same shape at $\gamma =
+{S("ara5.declared", "1.137")}$ gives an average excess of only {S("ara5.declared", "0.02")} to {S("ara5.declared", "0.13")}
+in the separation bins of section 5.
 
 \section*{{2\quad Why $\gamma$ is the question}}
-This project has a law for galaxies: $a_0 = \kappa\, c\, \sqrt{{G \rho}}$. Here $a_0$ is an acceleration. Below it,
-gravity in galaxies seems to pull harder than Newton says. The number $\kappa = 1/2$ is FITTED to data. It is not worked
-out from first principles.
+This project has a law for galaxies: $a_0 = \kappa\, c\, \sqrt{{G \rho}}$. Here $a_0$ is an acceleration: below it, gravity
+in galaxies seems to pull harder than Newton says. $c$ is the speed of light, $G$ is Newton's constant and $\rho$ is the
+density of dark energy. The number $\kappa = 1/2$ is FITTED to data, not worked out from first principles. The project
+uses two calibrations of $a_0$, called \emph{{footings}}: canonical, ${S("a0.canonical", "9.36")}\times10^{{-11}}$\,m/s$^2$,
+and alt, ${S("a0.alt", "1.13")}\times10^{{-10}}$\,m/s$^2$. They are always shown side by side, never combined.
 
-The project uses two values of $a_0$, called \emph{{footings}}. The canonical footing is
-${S("a0.canonical", "9.36")}\times10^{{-11}}$\,m/s$^2$. The alt footing is ${S("a0.alt", "1.13")}\times10^{{-10}}$\,m/s$^2$.
-Results on the two footings are always shown side by side. They are never combined.
+Wide binaries feel accelerations near $a_0$. So the law, with nothing to switch it off (\emph{{unscreened}}), predicts a
+boost. Before the data came out, the project \emph{{registered}} (fixed in writing) where that boost should land: $\gamma$
+= {band['canonical'][0]} to {band['canonical'][1]} (canonical) and {band['alt'][0]} to {band['alt'][1]} (alt). This is the
+\emph{{registered band}}.
 
-Wide binaries feel accelerations near $a_0$. So the law, used with nothing to switch it off (\emph{{unscreened}}),
-predicts a boost. Before the data came out, the project registered where that boost should land. On the canonical
-footing it is $\gamma$ = {band['canonical'][0]} to {band['canonical'][1]}. On the alt footing it is {band['alt'][0]} to
-{band['alt'][1]}. We call this the \emph{{registered band}}.
-
-The project's adopted theory works differently. It is \emph{{screened}}: the extra pull is switched off inside a
-screening length of {S("v3s.L.floor", "21.7")}\,pc (canonical) or {S("v3s.L.floor", "22.8")}\,pc (alt). A parsec (pc) is a
-distance far larger than any binary orbit. Its sealed prediction for Gaia DR4, at {S("seal.20kau", "20,000")}\,AU, is
-$\gamma - 1 = {S("v3s.20kau.canonical", "0.00001985")}$ (canonical) and ${S("v3s.20kau.alt", "0.00001789")}$ (alt). An
-earlier calculation, with a screening length of {S("c6.20kau", "24")}\,pc, gave ${S("c6.20kau", "0.0000081")}$. That is
-$\gamma = {S("v3s.20kau.canonical", "1.00002")}$ at most: Newton, for any measurement Gaia can make. Standard gravity also
+The project's adopted theory is different. It is \emph{{screened}}: the extra pull is switched off inside a screening
+length, at least {S("v3s.L.floor", "21.7")}\,pc (canonical) or {S("v3s.L.floor", "22.8")}\,pc (alt). A parsec (pc) is far
+larger than any binary orbit. Its \emph{{sealed}} prediction (written and locked before the data) uses that shortest
+length. At {S("seal.20kau", "20,000")}\,AU the pull is stronger than Newton's by ${S("v3s.20kau.canonical", "0.00001985")}$
+(canonical) or ${S("v3s.20kau.alt", "0.00001789")}$ (alt). In speed that is about half as much:
+$\gamma - 1 \approx {S("seal.speed20.canonical", "0.0000099")}$ or ${S("seal.speed20.alt", "0.0000089")}$. A longer
+screening length gives less; an earlier calculation with {S("c6.20kau", "24")}\,pc gave ${S("c6.20kau", "0.0000081")}$.
+For a moving pair the sealed reading is Newton exactly. Out to {S("v3s.30kau.canonical", "30,000")}\,AU, $\gamma - 1$ stays
+below ${S("seal.speed30.canonical", "0.000022")}$: Newton, for any measurement Gaia can make. Standard gravity also
 predicts $\gamma = 1$.
 
-So $\gamma$ separates two answers. A value inside the band means ``boost''. A value of 1 means ``no boost''.
+So a value inside the band is what the boost would give, and a value of 1 is what no boost gives. Section 4 shows why
+the real answer is harder.
 
-{fig("C1_headline", "Chart 1. Read along each row: the dot is what Gaia DR4 read, the shaded box is the boost the unscreened law registered, and the dashed line is Newton. The two rows are never combined.")}
+{fig("chart1_headline", "Chart 1. Read along each row: the dot is what Gaia DR4 read (bars: one total sigma), the shaded box is the boost the unscreened law registered, and the dashed line is Newton. The two rows are never combined.")}
 
 \section*{{3\quad What Gaia DR4 read}}
-Gaia's fourth data release (DR4) came out on 2 December 2026. The project then ran its registered pipeline: the method
-it had fixed before seeing the data. It used {S("dr4.npairs", "7,416")} pairs within {S("dr4.sample", "250")}\,pc of
-the Sun, at separations from {S("window.bins", "2,000")} to {S("window.bins", "30,000")}\,AU.
+Gaia's fourth data release (DR4) came out on 2 December 2026. The project ran its registered pipeline on
+{S("dr4.npairs", "7,416")} pairs within {S("dr4.sample", "250")}\,pc of the Sun, at separations from
+{S("window.bins", "2,000")} to {S("window.bins", "30,000")}\,AU.
 
-Every measurement has an error bar. Its size is called \emph{{sigma}} ($\sigma$). A reading two sigma away from a value
-is interesting, but it can still happen by chance or by a small flaw in the method. The registered rule asked for
-{S("dr4.three_sigma", "three")} sigma before it would say more.
+Every measurement has an error bar, called \emph{{sigma}} ($\sigma$). The total error here adds the fit's error to the
+known \emph{{systematics}}: errors that come from the method, not from chance. The registered rule needed a three-sigma gap
+before it would say a theory was excluded.
 
 \begin{{center}}
 \begin{{tabular}}{{lcc}}
@@ -162,7 +167,7 @@ is interesting, but it can still happen by chance or by a small flaw in the meth
 \midrule
 $\gamma$ read & {g['canonical']} & {g['alt']} \\
 error of the fit & {sf['canonical']} & {sf['alt']} \\
-total error, $\sigma$ (fit and known systematics) & {sb['canonical']} & {sb['alt']} \\
+total error, $\sigma$ & {sb['canonical']} & {sb['alt']} \\
 above Newton by & ${zN['canonical']}\,\sigma$ & ${zN['alt']}\,\sigma$ \\
 below the bottom of the registered band by & ${zB['canonical']}\,\sigma$ & ${zB['alt']}\,\sigma$ \\
 registered label & \textbf{{{U}}} & \textbf{{{U}}} \\
@@ -170,102 +175,131 @@ registered label & \textbf{{{U}}} & \textbf{{{U}}} \\
 \end{{tabular}}
 \end{{center}}
 
-\textbf{{What {U} means.}} The reading is above Newton by two to three sigma. It is not far below the registered band.
-And the pipeline registered before the data cannot tell a real boost from contamination. So the label is neither a pass
-nor a fail for any theory. (The registered results are archived under doi:{DOI['results']}.)
+\textbf{{What {U} means.}} The rule would have excluded the screened theory, and standard gravity with it, at $\gamma$ of
+{S("dr4.canonical.excl", "1.1887")} or more (canonical) or {S("dr4.alt.excl", "1.1716")} or more (alt). It would have
+excluded the boost three sigma below the band. Neither happened. On the alt footing the reading came within
+{S("dr4.alt.to_screened_line", "0.25")} sigma of the first line. One of the registered robustness checks did cross it there. Separately, the pipeline cannot tell a real boost from contamination (section 4). The registered
+results are archived under doi:{DOI['results']}.
+
+\textbf{{A registered repeat.}} The project also registered a repeat on {S("cs1.n", "13,111")} different pairs, at 250 to
+500\,pc. They read $\gamma$ = {S("cs1.canonical", "1.0525")} (canonical) and {S("cs1.alt", "1.0450")} (alt): again
+\textbf{{{U}}} on both footings. That is about {S("cs1.z", "2")} sigma above Newton, and {S("cs1.z", "1.7")} to
+{S("cs1.z", "2.3")} sigma below what the 250\,pc value would give there. So the repeat neither matches nor contradicts
+the 250\,pc reading.
 
 \section*{{4\quad Why a boost and contamination look alike}}
-Many stars have a \emph{{hidden companion}}: another star, or a brown dwarf, orbiting near one of the two. It is too
-faint, or too near its star, to be seen on its own. Gaia still sees just two stars. The hidden companion does two
-things. It adds mass that the measurement does not count, so Newton's prediction comes out too low. And it makes its
-star wobble, which adds speed. Both make the pair look faster than Newton allows. Both raise $\gamma$.
+Many stars have a \emph{{hidden companion}}: another star, or a brown dwarf (a ``failed star'' too light to shine like
+the Sun), orbiting near one of the two. It is too faint, or too near its star, to be seen on its own. It does two things.
+It adds mass that the measurement does not count, so Newton's prediction comes out too low. And it makes its star wobble,
+which adds speed. Both raise $\gamma$.
 
-A TOY shows this (the file \texttt{{gamma\_toy.py}}; it is not the project's pipeline, and none of its numbers is a
-result). The toy makes {T("x", "pairs_per_case", None)} mock pairs in each of three cases. In the first, gravity is
-Newton's: the toy reads $\gamma = {T("newton", "gamma_read")} \pm {T("newton", "bootstrap_error")}$. In the second, every
-orbit is made faster by a planted boost of {T("x", "gamma_boost", 2)}: the toy reads ${T("boost", "gamma_read")} \pm
-{T("boost", "bootstrap_error")}$. In the third, gravity is Newton's again, but half of the pairs hide a companion: the
-toy reads ${T("companions", "gamma_read")} \pm {T("companions", "bootstrap_error")}$. That is above 1, although gravity in
-this toy is exactly Newton's. The toy's companion settings were chosen to make the effect easy to see. Its size says
-nothing about real stars.
+A TOY shows this (\texttt{{gamma\_toy.py}}; it is not the project's pipeline, and none of its numbers is a result). It
+makes {T("x", "pairs_per_case", None)} mock pairs in each of three cases. With Newton's gravity the toy reads
+$\gamma = {T("newton", "gamma_read")} \pm {T("newton", "bootstrap_error")}$. With every orbit made faster by a planted
+boost of {T("x", "gamma_boost", 2)}, it reads ${T("boost", "gamma_read")} \pm {T("boost", "bootstrap_error")}$. With
+Newton's gravity again, but a quarter of the pairs hiding a companion {T("x", "companion_orbit_au_lo", None)} to
+{T("x", "companion_orbit_au_hi", None)}\,AU from its star, it reads ${T("companions", "gamma_read")} \pm
+{T("companions", "bootstrap_error")}$. That is above 1, although gravity in this toy is exactly Newton's. The toy's
+companion settings were chosen to make the effect easy to see; its size says nothing about real stars.
 
-{fig("C3_toy_lookalikes", "Chart 2 (TOY). A boost moves the whole curve to the right; hidden companions move part of it and add a long tail. One number, gamma, can come out similar for both.")}
+{fig("chart2_toy", "Chart 2 (TOY). A boost moves the whole curve to the right; hidden companions move part of it and add a long tail. One number, gamma, can come out similar for both.")}
 
 \section*{{5\quad Clues from the follow-up work}}
-After the release the project ran more analyses. They are \emph{{post hoc}}: designed after the DR4 result was seen. Their
-findings are information only. They change no registered label. Their errors are statistical only. Most of them use
-$r_b$: in a group of pairs, the typical speed ratio of the real pairs divided by that of Newtonian mock pairs, minus 1.
-$r_b = 0$ means Newton.
+After the release the project ran more analyses. Each is called a \emph{{lane}} and has a short code name, such as ARA5.
+They are \emph{{post hoc}}: designed after the DR4 result was seen. Their findings are information only, and they change no
+registered label. Their errors are statistical only. A lane whose own checks fail gives NO WORD: its numbers are not read
+as a result. Most use $r_b$: the typical speed ratio of a group of real pairs,
+divided by that of Newtonian mock pairs, minus 1. The mock pairs include Gaia's measurement errors (``Newton + Gaia
+noise''). So $r_b = 0$ means Newton.
 
 \textbf{{Clue 1: separation.}} In seven bins from {S("window.bins", "2,000")} to {S("window.bins", "30,000")}\,AU the
-excess stays roughly the same. One constant, ${S("ara5.const_minus_1", "+0.044")}$, fits all seven bins well (Chart 3).
-The registered form of the unscreened law predicts an excess that rises to {S("ara5.armA.rise", "0.15")} to
-{S("ara5.armA.rise", "0.26")} beyond {S("ara5.armA.rise", "7,000")}\,AU; the measured bins stay at
-{S("ara5.measured.flat", "0.05")} to {S("ara5.measured.flat", "0.10")} (lanes ARA5 and DR4NZ1).
+excess stays roughly the same: one constant, ${S("ara5.const_minus_1", "+0.044")}$, fits all seven bins (Chart 3). The
+registered form of the unscreened law predicts a rise. Beyond {S("ara5.armA.rise", "7,000")}\,AU it predicts
+${S("ara5.m1.canonical", "+0.151")}$ to ${S("ara5.m1.canonical", "+0.157")}$ (canonical) and
+${S("ara5.m1.alt", "+0.186")}$ to ${S("ara5.m1.alt", "+0.195")}$ (alt). There the measured bins sit at
+{S("ara5.measured.flat", "0.05")} to {S("ara5.measured.flat", "0.10")}; the first two bins read
+${S("nz1.bin.0", "+0.0310")}$ and ${S("nz1.bin.1", "+0.0291")}$ (lanes ARA5, DR4NZ1).
 
-\textbf{{Clue 2: below {S("sx1.range", "2,000")}\,AU.}} The excess is already there in pairs at {S("sx1.range", "300")}
-to {S("sx1.range", "2,000")}\,AU: {pm("sx1.close")}. There the pull between the stars is strong, and every model
-predicts Newton, the unscreened law included (lane DR4SX1).
+\textbf{{Clue 2: below {S("sx1.range", "2,000")}\,AU.}} The excess is already there at {S("sx1.range", "300")} to
+{S("sx1.range", "2,000")}\,AU: {pm("sx1.close")}. There the pull between the stars is strong, and every model predicts
+Newton, the unscreened law included (lane DR4SX1).
 
-{fig("C5_separation_bins", "Chart 3 (post hoc). The black dots sit above the Newton line in every bin, by about the same amount; the dashed line is one constant for all bins.")}
+{fig("chart3_separation", "Chart 3 (post hoc). The black dots sit above the Newton line by about the same amount in every bin; the registered unscreened law (coloured lines, one per footing) rises well above them beyond 7,000 AU.")}
 
-\textbf{{Clue 3: star mass.}} The excess sits mostly in the lower-mass half of the pairs: {pm("hc1.mass.low")}, against
-{pm("hc1.mass.high")} for the higher-mass half. Gaia's stated measurement errors account for about
-{S("nz1.noise_share", "5")}\,\% of the excess (lanes DR4NZ1 and DR4HC1).
+\textbf{{Clue 3: star mass.}} The excess sits mostly in the lower-mass half: {pm("hc1.mass.low")}, against
+{pm("hc1.mass.high")} for the higher-mass half. Comparing pairs at the same pull still leaves a difference,
+{pm("hc1.h7")}. Gaia's stated errors make about {S("nz1.noise_share", "5")}\,\% of the excess (lanes DR4NZ1, DR4HC1).
 
 \textbf{{Clue 4: fit quality.}} RUWE is a number Gaia gives each star. It grows when a single-star model fits the star's
 motion badly, for example when the star wobbles. In the third of pairs with the highest RUWE the excess is
-{pm("hc1.ruwe.top")}. In the cleanest third it is {pm("hc1.ruwe.bottom")}. The lane's own word is
-\textbf{{{W("hc1.word")}}}: some companion tests point that way, others do not reach two sigma, and no simple companion
+{pm("hc1.ruwe.top")}. In the cleanest third it is {pm("hc1.ruwe.bottom")}. The lane's word is
+\textbf{{{W("hc1.word")}}}. Some companion tests point that way and others do not reach two sigma. No simple companion
 recipe matches every pattern at once (lane DR4HC1).
 
-{fig("C2_contamination_clues", "Chart 4 (post hoc). The excess is large in the lower-mass half and in the least clean third, and near zero in the higher-mass half and in the cleanest third.")}
+{fig("chart4_splits", "Chart 4 (post hoc). The excess is large in the lower-mass half and in the least clean third, and near zero in the higher-mass half and in the cleanest third.")}
 
-\textbf{{Clue 5: distance from us.}} At matched acceleration and star type, pairs at {S("wbd1.nearfar", "250")} to
-{S("wbd1.nearfar", "500")}\,pc carry more excess than pairs within {S("wbd1.nearfar", "250")}\,pc:
-{pm("fa2.duv")}. On one common mix of stars the excess rises by {pm("td2.slope")} per
-{S("td2.range", "100")}\,pc, between {S("td2.range", "100")} and {S("td2.range", "500")}\,pc (published note WBD1).
+\textbf{{Clue 5: distance from us.}} Compared at the same pull and the same kind of star, pairs at
+{S("wbd1.nearfar", "250")} to {S("wbd1.nearfar", "500")}\,pc carry more excess than pairs within
+{S("wbd1.nearfar", "250")}\,pc: {pm("fa2.duv")}. On one fixed mix of stars it rises by {pm("td2.slope")} per
+{S("td2.range", "100")}\,pc, from {S("td2.range", "100")} to {S("td2.range", "500")}\,pc (published note WBD1). Inside
+{S("wbd1.nearfar", "250")}\,pc alone, the nearer and farther halves do not differ ({pm("hc1.h5")}). In $\gamma$, the
+registered repeat at 250 to 500\,pc read lower, not higher (section 3).
+
+\textbf{{Clue 6: star properties.}} The excess grows with signs of poorer Gaia measurements (faintness, colour, RUWE,
+excess noise), at {S("asx1", "4.7")} to {S("asx1", "11.2")} sigma. The brightest third of pairs sits near Newton,
+${S("asx1.bright", "+0.01")} \pm {S("asx1.bright", "0.009")}$ (lane ASX1). A standard population of hidden companions,
+with Newton's gravity, gives about the right overall size (${S("tr1.size", "+0.091")}$ against
+${S("tr1.size", "+0.086")} \pm {S("tr1.size", "0.006")}$) and a nearly flat shape. But it gives too little rise with separation
+({S("tr1.close2", "2.3")} sigma) and too little excess in the farther high-RUWE pairs ({S("tr1.ruwe", "5.7")} sigma).
+In $\gamma$ it puts the 250--500\,pc pairs above the nearer ones; the data show the reverse (lane DR4TR1, whose own word is
+NO WORD: one of its checks failed).
 
 \section*{{6\quad Precision is not the problem}}
 Two more post hoc lanes asked how precisely $\gamma$ could be measured at all.
 
-The first (DR4PG1) used a larger set of {S("pg1.npairs", "49,612")} pairs. With perfect knowledge of everything else,
-no method could measure $\gamma$ on them better than $\pm{S("pg1.bound", "0.0083")}$ (canonical) or
-$\pm{S("pg1.bound", "0.0084")}$ (alt). That is far smaller than the registered fit error of {sf['canonical']}. But on
-mock skies of Newtonian pairs with a realistic population of hidden companions, that lane's method read a boost of about
-${S("pg1.comp_bias_gamma", "+0.041")}$ in $\gamma$ (canonical). ``That bias is five times the statistical error,'' the
-lane writes. Its model also failed to describe the real data, so every reading of that lane is
+The first (DR4PG1) used {S("pg1.npairs", "49,612")} pairs. If each pair's Newtonian behaviour were known exactly from its
+own mock skies, no method could measure $\gamma$ better than $\pm{S("pg1.bound", "0.0083")}$ (canonical) or
+$\pm{S("pg1.bound", "0.0084")}$ (alt). The registered fit, on {S("dr4.npairs", "7,416")} pairs, has an error of
+{sf['canonical']}. But on mock skies of Newtonian pairs with hidden companions, this lane's method read a boost of
+A\,=\,${S("pg1.comp_A", "+0.57")}$ on its own scale. By the lane's rule, $\gamma = 1 + {S("pg1.tp6_scale", "0.0725")}\,A$,
+that is about ${S("pg1.comp_bias_gamma", "+0.041")}$ in $\gamma$ (our conversion, canonical). ``That bias is five times the
+statistical error,'' the lane writes. Its model also failed to describe the real data, so every reading of that lane is
 \textbf{{{W("pg1.word").strip("*")}}}, and none of its values is a measurement.
 
 The second (DR4PG2) built a model of hidden companions pair by pair. On mock skies of Newtonian pairs with companions, the
-earlier method read a false boost of ${S("pg2.old", "+3.12")}$ to ${S("pg2.old", "+3.58")}$ sigma. The new model read
-${S("pg2.new", "-0.19")}$ to ${S("pg2.new", "-0.30")}$ sigma: no false boost. But on mock skies with a planted boost and
-no companions, it read the boost {S("pg2.low_pct_range", str(lowpct[0]))} to {S("pg2.low_pct_range", str(lowpct[1]))}\,\%
-too low. Its rule, fixed in advance, then allowed no run on the real data: \textbf{{{W("pg2.word").strip("*")}}}. The two
-boost shapes it tested are called ``slight boost'' and ``bare law''.
+earlier method read a false boost of ${S("pg2.old", "+3.12")}$ to ${S("pg2.old", "+3.58")}$ sigma; the new model read
+${S("pg2.new", "-0.19")}$ to ${S("pg2.new", "-0.30")}$ sigma. So the companion part works on mock skies. The boost part does
+not yet: with a planted boost and no companions it read the boost {S("pg2.low_pct_range", str(lowpct[0]))} to
+{S("pg2.low_pct_range", str(lowpct[1]))}\,\% too low, and with both a boost and companions
+{S("pg2.tc_low_pct_range", str(tclow[0]))} to {S("pg2.tc_low_pct_range", str(tclow[1]))}\,\% too low. Its fit to the real
+pairs is untested. Its rule, fixed in advance, allowed no run on the real data: \textbf{{{W("pg2.word").strip("*")}}}. The
+boost shapes it tried are the pipeline's shape at a smaller size, $\gamma$ = {S("tp6.def", "1.0725")} (canonical) or
+{S("tp6.def", "1.0900")} (alt), called the ``slight boost'', and the unscreened law, called the ``bare law''.
 
-So counting more pairs is not what limits the answer. Knowing the hidden companions is.
+So counting more pairs is not what limits the answer. Modelling is: both the hidden companions and the shape of the boost
+itself.
 
-{fig("C4_precision_vs_bias", width="0.74\\linewidth", caption="Chart 5 (post hoc, mock skies except the registered fit error). A: the counting limit is small next to the companion bias. B: the per-pair companion model removes the false signal. C: it still reads a planted boost too low.")}
+{fig("chart5_precision", width="0.9\\linewidth", caption="Chart 5 (post hoc; mock skies, except the registered fit error). A: the counting limit is small next to the companion bias. B: the per-pair companion model removes the false signal. C: it still reads a planted boost too low.")}
 
 \section*{{7\quad Two readings, side by side}}
-Here are the two readings, at equal strength. Neither is preferred.
-
+Here are the two readings, at equal strength. Neither is preferred.\par
 \textbf{{(a) A real boost.}} Gravity between the two stars is stronger than Newton's.\par
-\textbf{{(b) Hidden companions and other contamination.}} Gravity is Newton's, and unseen third stars, measurement flaws or
-chance alignments make some pairs look faster.
+\textbf{{(b) Hidden companions and other contamination.}} Gravity is Newton's. Unseen companions, measurement flaws, chance
+alignments (two unrelated stars that only look near each other on the sky), or a different mix of orbit shapes from the one the mock
+pairs assume make some pairs look faster. (Flat instead of thermal orbit shapes moves $r_b$ by about
+{S("sx1.ecc", "0.12")}, lane DR4SX1.)
 
 \begin{{center}}\small
-\begin{{tabularx}}{{\linewidth}}{{>{{\raggedright\arraybackslash}}p{{3.0cm}}>{{\raggedright\arraybackslash}}X>{{\raggedright\arraybackslash}}X}}
+\begin{{tabularx}}{{\linewidth}}{{>{{\raggedright\arraybackslash}}p{{2.6cm}}>{{\raggedright\arraybackslash}}X>{{\raggedright\arraybackslash}}X}}
 \toprule
 clue & what (a) says & what (b) says \\
 \midrule
 $\gamma$ above 1 by two to three sigma & expected; a little below the band, within its error & expected; companions can only raise $\gamma$ \\
-flat in separation (Clue 1) & the registered unscreened form rises with separation; a flat boost needs another form & a constant offset fits; whether companions give one depends on their population, which is poorly known \\
-excess below {S("sx1.range", "2,000")}\,AU (Clue 2) & not expected: every model predicts Newton there & expected: companions do not depend on the pull between the stars \\
-larger in lower-mass pairs (Clue 3) & partly expected: lighter pairs feel a weaker pull; at matched acceleration a difference remains & expected if lighter, fainter stars hide companions more easily; but a radial-velocity test points the other way: {W("hc1.rv").replace("HIGH", "high")} \\
-larger at high RUWE (Clue 4) & not expected: gravity does not know Gaia's fit quality & expected: a wobbling star has a high RUWE; but no simple companion recipe matches every pattern \\
-larger farther away (Clue 5) & not expected: gravity does not depend on our distance & expected: companions are harder to see far away; but a provisional companion model makes only {S("wbd1.comp_share", "44")} $\pm$ {S("wbd1.comp_share", "8")}\,\% of the difference \\
+flat in separation (1) & not expected for the registered form, which rises; a flat boost needs another form & expected: a standard companion population is nearly flat; but it gives too little rise \\
+excess below {S("sx1.range", "2,000")}\,AU (2) & not expected: every model predicts Newton there & expected; but the standard population puts too much there (${S("tr1.close2", "+0.069")}$ against ${S("tr1.close2", "+0.046")}$) \\
+lower-mass pairs (3) & partly expected: lighter pairs feel a weaker pull; a difference remains at the same pull & expected if fainter stars hide companions more easily; but a radial-velocity test (speed towards or away from us) points the other way, though it sees only very fast wobbles in the lower-mass half \\
+fit quality and star properties (4, 6) & not expected: gravity does not know a star's measurement quality & expected: a wobbling star has a high RUWE; but the standard population puts too little in the far high-RUWE pairs ({S("tr1.ruwe", "5.7")} sigma), and in $\gamma$ the fainter half does not read higher \\
+distance from us (5) & not expected: gravity does not depend on our distance; and in $\gamma$ the farther repeat read lower & expected for $r_b$, since companions are harder to see far away; not expected in $\gamma$, where the farther repeat read lower; a provisional companion model (no word: its check failed) makes {S("wbd1.comp_share", "44")} $\pm$ {S("wbd1.comp_share", "8")}\,\% of the $r_b$ difference ({S("td1.range", "34")} to {S("td1.range", "63")}\,\% across its range) \\
 \bottomrule
 \end{{tabularx}}
 \end{{center}}
@@ -275,8 +309,8 @@ well enough to say how much of the excess it makes. Each reading has clues that 
 
 \section*{{8\quad What would decide it}}
 \begin{{itemize}}[leftmargin=1.4em,itemsep=2pt]
-\item \textbf{{A companion model that passes every mock-sky test}}, and is then fitted to the real pairs. A lane on this is
-running. Nothing from it is reported here.
+\item \textbf{{A model of companions and of the boost that passes every mock-sky test}}, and is then fitted to the real
+pairs. A lane on this is running. Nothing from it is reported here.
 \item \textbf{{Gaia's epoch astrometry}}: the separate position measurements behind each star's motion. They can reveal a
 hidden companion star by star, so that contaminated pairs can be set aside. A run is in progress. Nothing from it is
 reported here.
@@ -284,26 +318,27 @@ reported here.
 \end{{itemize}}
 The answer is not in yet.
 
-What each outcome would mean for the project: a $\gamma$ inside the band is the boost the unscreened law registered, and
-it is not what the screened action predicts; a $\gamma$ of 1 is what the screened action, and standard gravity, predict.
+What would each outcome mean for the project? Suppose $\gamma$ settles inside the band, in pairs known to be clean. That is
+the boost the unscreened law registered, and not what the screened theory predicts. Suppose $\gamma$ settles at 1. That is
+what the screened theory, and standard gravity, predict.
 
 \section*{{Run it yourself}}
-Every chart and number here can be re-made with the Python files that come with this explainer (Python 3, numpy and
-matplotlib; see the README). \texttt{{gamma\_toy.py}} runs the TOY above. \texttt{{gamma\_from\_pairs.py}} measures
-$\gamma$, simply, from any table of pairs; it is not the registered pipeline and will not reproduce the registered
-numbers. \texttt{{gex1\_charts.py}} draws the charts from the small tables in \texttt{{data/}}.
-\texttt{{gex1\_sources.py}} reads every data number from the project's public repository at a pinned commit
-(\texttt{{{FJ['origin_main']}}}) and records the file and line it came from.
+Every chart can be redrawn, and the toy re-run, with the Python files that come with this explainer (Python 3, numpy and
+matplotlib; see the README). \texttt{{gamma\_toy.py}} runs the TOY above. \texttt{{gamma\_from\_pairs.py}} measures $\gamma$,
+simply, from any table of pairs; it is not the registered pipeline and will not reproduce the registered numbers.
+\texttt{{gex1\_charts.py}} draws the charts from the small tables in \texttt{{data/}}. \texttt{{gex1\_sources.py}} (it needs
+a copy of the project's repository) shows the file and line each quoted number came from, at a pinned commit
+(\texttt{{{FJ['origin_main']}}}).
 
 \section*{{Sources}}
 {{\small\raggedright
-Registered DR4 reading: the outcome map of the release-day run (\texttt{{dr4\_push\_2026\_11\_05/DP3\_release\_day/}}).
-Registered band: lane ARA3 (\texttt{{closure\_2026\_12\_03/}}). Screened prediction:
-lanes CQ2 (\texttt{{cq\_lanes\_2026\_11\_04/}}) and C6 (\texttt{{covariant\_push\_2026\_10\_22/}}).
-Post hoc lanes: ARA5, DR4NZ1, DR4HC1, DR4SX1 (\texttt{{closure\_2026\_12\_03/}}); DR4FA2, DR4TD2, DR4PG1, DR4PG2
-(\texttt{{closure\_2026\_12\_04/}}). Published notes: ``{W("title.first1")}'' (doi:{DOI['first1']});
-``{W("title.xa1")} \dots'' (doi:{DOI['xa1']}); ``{W("title.wbd1")} \dots'' (doi:{DOI['wbd1']}). Every number's file and
-line is in \texttt{{data/facts.json}}.\par}}
+Registered DR4 reading: the release-day outcome map (\texttt{{dr4\_push\_2026\_11\_05/}}) and lane DR4CS1 (the repeat).
+Registered band: \texttt{{prep\_2026/gaia\_dr4\_prep/}}. Screened prediction: lanes CQ2
+(\texttt{{cq\_lanes\_2026\_11\_04/}}) and C6 (\texttt{{covariant\_push\_2026\_10\_22/}}). Post hoc lanes: ARA5, DR4NZ1, DR4HC1,
+DR4SX1, ASX1, DR4TR1 (\texttt{{closure\_2026\_12\_03/}}); DR4FA2, DR4TD1, DR4TD2, DR4PG1, DR4PG2
+(\texttt{{closure\_2026\_12\_04/}}). Published notes: ``{W("title.first1")}'' (doi:{DOI['first1']}); ``{W("title.xa1")}
+\dots'' (doi:{DOI['xa1']}); ``{W("title.wbd1")} \dots'' (doi:{DOI['wbd1']}). Every number's file and line is in
+\texttt{{data/facts.json}}.\par}}
 
 {{\footnotesize\sloppy
 \section*{{Acknowledgements}}
@@ -343,7 +378,8 @@ open(os.path.join(HERE, TEX), "w").write(TEXT)
 P(f"TeX written: {TEX}; facts used {len(set(USED))} of {len(FACT)}")
 
 # ---------------------------------------------------------------- PDF
-r = subprocess.run(["nice", "-n", "17"] + SANDBOX + ["tectonic", "--only-cached", TEX], cwd=HERE, capture_output=True, text=True)
+r = subprocess.run(["nice", "-n", "17"] + SANDBOX + ["tectonic", "--only-cached", TEX], cwd=HERE, capture_output=True, text=True,
+                   env=dict(os.environ, SOURCE_DATE_EPOCH="1796428800"))   # 2026-12-05 00:00 UTC: a reproducible PDF
 log = (r.stdout + r.stderr).replace(os.path.expanduser("~"), "~")
 open(os.path.join(HERE, "work", "tectonic.log") if os.path.isdir(os.path.join(HERE, "work")) else os.devnull, "w").write(log)
 if r.returncode != 0 or not os.path.isfile(os.path.join(HERE, PDF)):
@@ -351,7 +387,7 @@ if r.returncode != 0 or not os.path.isfile(os.path.join(HERE, PDF)):
 info = subprocess.run(["pdfinfo", PDF], cwd=HERE, capture_output=True, text=True).stdout
 npages = int(re.search(r"Pages:\s+(\d+)", info).group(1))
 P(f"PDF: {PDF} ({npages} pages), tectonic offline (sandbox denies network), exit 0")
-if not 5 <= npages <= 7: finish(f"BUILD: FAILED (PDF has {npages} pages; 5 to 7 wanted)", 1)
+if not 5 <= npages <= 8: finish(f"BUILD: FAILED (PDF has {npages} pages; 5 to 8 wanted)", 1)
 
 # ---------------------------------------------------------------- Zenodo metadata (creators and licence as WBD1 sets them)
 wb = FJ["wbd1_meta"]                          # read from WBD1's committed metadata by gex1_sources.py
@@ -359,22 +395,28 @@ if len(wb["relation"]) != 1 or len(wb["resource_type"]) != 1: finish("BUILD: FAI
 DESC = ("<p><b>Explainer for a general reader. AI-assisted research programme; not peer reviewed. No new measurement: every "
         "data number is quoted from the project's committed files, and the simulation is a toy. The registered Gaia DR4 "
         f"wide-binary label is {U} on both footings (canonical and alt, never pooled). kappa = 1/2 is FITTED.</b></p>"
-        "<p>gamma is the speed of a wide binary star pair divided by the speed Newton's gravity predicts; Newton gives "
-        "gamma = 1. The project's galaxy law, used unscreened, registered a band before the data "
+        "<p>gamma compares the speed of a wide binary star pair with the speed Newton's gravity predicts; Newton gives "
+        "gamma = 1. The registered pipeline reports gamma as the boost a fixed shape reaches at the weakest pulls. The "
+        "project's galaxy law, used unscreened, registered a band before the data "
         f"({band['canonical'][0]}-{band['canonical'][1]} canonical, {band['alt'][0]}-{band['alt'][1]} alt); its adopted "
-        "screened action predicts Newton. On Gaia DR4 the registered pipeline read gamma-hat "
+        "screened theory predicts Newton. On Gaia DR4 the registered pipeline read gamma-hat "
         f"{g['canonical']} (sigma {sb['canonical']}, {zN['canonical']} sigma above Newton) on the canonical footing and "
-        f"{g['alt']} (sigma {sb['alt']}, {zN['alt']} sigma) on the alt footing: label {U}. The explainer says what that "
-        "means, why a real boost and hidden companions look alike, and what the post hoc analyses found (information "
-        "only): the excess is roughly constant over 2,000-30,000 AU, already present below 2,000 AU, and larger in "
-        "lower-mass pairs, in pairs with poorer Gaia fit quality and in more distant pairs; counting statistics are not "
-        "the limit, knowledge of hidden companions is. Two readings, a real boost and Newtonian pairs with hidden "
-        "companions and other contamination, are set out at equal strength, each with the clues that do not fit it; "
-        "neither is preferred. The answer is not in yet.</p>"
-        "<p>Files: the PDF (with five charts) and an archive with the README, the Python files (a toy simulation, a "
-        "simplified gamma estimator that is not the registered pipeline, the chart, source, build and audit scripts) and "
-        "the small data tables with the file and line of every number.</p>"
-        "<p>kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.</p>")
+        f"{g['alt']} (sigma {sb['alt']}, {zN['alt']} sigma) on the alt footing: label {U}. A registered repeat on "
+        f"{S('cs1.n', '13,111')} pairs at 250-500 pc read {S('cs1.canonical', '1.0525')} / {S('cs1.alt', '1.0450')}, also {U}. "
+        "The explainer says what that means, why a real boost and hidden companions look alike, and what the post hoc "
+        "analyses found (information only): the excess is roughly constant over 2,000-30,000 AU, already present below "
+        "2,000 AU, and larger in lower-mass pairs, in pairs with poorer Gaia fit quality and, at matched acceleration, in "
+        "pairs farther from us (in gamma the registered repeat at 250-500 pc read lower, also UNDECIDED). Counting "
+        "statistics are not the limit; modelling the hidden companions and the boost's shape is: a per-pair companion "
+        "model works on mock skies, the boost step still reads low, and its fit to real pairs is untested. Two readings, "
+        "a real boost and Newtonian pairs with hidden companions and other contamination, are set out at equal strength, "
+        "each with the clues that do not fit it; neither is preferred. The answer is not in yet.</p>"
+        "<p>Files: the PDF (with five charts) and an archive with a reader's README, the Python files (a toy simulation, "
+        "a simplified gamma estimator that is not the registered pipeline, and the chart, source, build and audit scripts, "
+        "the last three needing the project's repository or its TeX set-up) and the small data tables with the file and "
+        "line of every number.</p>"
+        "<p>Project bookkeeping line: kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. "
+        "Adopts nothing.</p>")
 META_D = {"metadata": {"upload_type": wb["upload_type"], "publication_type": wb["publication_type"], "language": "eng",
                        "title": "The Question Is \u03b3: what Gaia DR4 wide binaries can and cannot yet say", "version": "1.0",
                        "creators": wb["creators"], "description": DESC,

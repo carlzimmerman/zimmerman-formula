@@ -24,6 +24,10 @@ Writes (inside this folder only):
     data/toy_pairs_companions.csv
     toy_known_answers.out         the printed report
 
+Assumptions (TOY): thermal eccentricities (f(e) = 2e) for every orbit; the project found that flat versus thermal
+eccentricities moves its excess statistic r_b by about 0.12 (lane DR4SX1), so the eccentricity law matters for real data.
+The bootstrap error leaves out the reference median's own Monte Carlo error (about 0.1-0.2 %), negligible here.
+
 Units: masses in solar masses, separations in astronomical units (AU; 1 AU = Earth-Sun distance), speeds in km/s.
 """
 import csv, os, sys
@@ -37,9 +41,10 @@ K_PM = 4.74047            # km/s per (mas/yr x kpc)
 
 N_PAIRS = 20000           # pairs kept per case (projected separation 2,000-30,000 AU)
 GAMMA_BOOST = 1.17        # the planted boost (TOY choice, inside the range discussed in the explainer)
-F_COMP = 0.50             # TOY: fraction of pairs where one star hides a close companion
+F_COMP = 0.25             # TOY: fraction of pairs where one star hides a close companion
 COMP_Q = (0.05, 0.40)     # TOY: companion mass / host mass, uniform
-COMP_A = (100.0, 3000.0)  # TOY: companion orbit size in AU, log-uniform (periods of centuries or more)
+COMP_A = (10.0, 300.0)    # TOY: companion orbit size in AU, log-uniform (periods of decades to millennia, long against
+                          # Gaia's few-year baseline), and never more than a tenth of the wide orbit (a stable triple)
 S_RANGE = (2000.0, 30000.0)
 N_BOOT = 400
 OUT = []
@@ -97,7 +102,8 @@ def make_case(rng, case):
         if case == "boost":
             v = GAMMA_BOOST * v                         # the planted boost: every orbit faster by GAMMA_BOOST
         if case == "companions":
-            ain = np.exp(rng.uniform(np.log(COMP_A[0]), np.log(COMP_A[1]), n))
+            ain_hi = np.minimum(COMP_A[1], a / 10.0)        # keep the inner orbit well inside the wide one
+            ain = np.exp(rng.uniform(np.log(COMP_A[0]), np.log(ain_hi), n))
             _, vin = orbits(rng, n, ain, mhost + mc)
             wobble = (mc / (mhost + mc))[:, None] * vin  # the visible host's reflex motion (companion assumed dark)
             sign = np.where(host_is_1, -1.0, 1.0)[:, None]   # relative velocity = v2 - v1
