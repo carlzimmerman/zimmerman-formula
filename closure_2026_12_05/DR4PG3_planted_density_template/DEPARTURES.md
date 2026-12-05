@@ -128,3 +128,14 @@ ran and every worker exited; `work/cal/` held 228 of 444 chunk checkpoints, no t
 with 2 processes (C3), with `df` checked every few chunks (pause under 153 GB). No frozen line, sky count or method changes.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## C5 (2026-12-05, compute note only): further stages capped by the coordinating session
+
+The coordinating session reported that the two pg3_diag.py processes held about 4.7 GB each at 20:12 UTC (the calibration
+ones about 8.7 GB each earlier), with a local model holding 24 GB; swap grew from 8 to 14 GB in 25 minutes and free disk came
+within 2-3 GB of another lane's stop, recovering when the processes ended. Binding for any further stage: at most 2 processes
+of at most 2 GB resident each, memory free >= 40 %, swap not rising, free disk >= 158 GB, checked before and during. No
+further stage runs in this lane: every compute stage had finished when this note was received (no data run; the mock lines
+failed), so only the write-up follows. work/ stays at 7.8 GB (node tables, calibration and diagnostic checkpoints).
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
