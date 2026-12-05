@@ -190,7 +190,7 @@ not on disk (NEEDS.md).
 
 **Status.** DONE BUT NOT DIAGNOSTIC on the member lists on disk (the asymmetry's sign repeats; its significance and size
 do not); OPEN, NEEDS DATA NOT ON DISK for DR4 tail members with a common selection (NEEDS.md). A robust large asymmetry
-would cut against form B and LCDM alike; it would favour the bare law only if its own N-body prediction were computed,
+would cut against form B and LCDM alike; it would bear on the bare law only once its own N-body prediction were computed,
 which the record has not done.
 
 ## 10. Outer dispersion profiles of distant halo globular clusters (departure D1)
