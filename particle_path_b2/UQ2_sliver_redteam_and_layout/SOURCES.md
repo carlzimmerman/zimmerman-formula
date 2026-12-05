@@ -55,7 +55,7 @@ page" and nothing is filled from memory unless marked "from memory".
 - Reply, May, Dalal & Kravtsov 2025 (arXiv:2509.02781; HTML v1): the cited tidal simulations "exhibit no evidence of
   tidal suppression of FDM heating"; truncated halos at 160 and 320 pc change nothing significant; full nonlinear runs
   heat more than the perturbative method (soliton fluctuations), so the perturbative bound is conservative;
-  self-interactions do not change the bound; "Segue 1 alone rules out all masses below 1e-19 eV". No direct reply to
+  self-interactions do not change the bound; by their account Segue 1 alone excludes every mass below 1e-19 eV. No direct reply to
   the quasi-particle / diffusion-validity objection was found ("not found").
 
 ## P4. Milky Way satellites, Nadler et al. 2021 (arXiv:2008.00022, abstract page)
