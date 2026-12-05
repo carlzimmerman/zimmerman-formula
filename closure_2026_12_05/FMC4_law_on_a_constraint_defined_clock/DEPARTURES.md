@@ -40,3 +40,15 @@ k^2 pi these are of order (a H / k)^2, and in a matter era their integrand goes 
 switched off, where the analytic result is exact and the line 1e-3 must be met; (ii) with the H terms on at
 k = 0.1, 1, 10 h/Mpc, where the difference must fall as (a H / k)^2. If (i) misses 1e-3 the code is wrong and the
 NO VERDICT stands for that reason too.
+
+### D2 outcome (appended after the diagnostic ran; information only; the frozen word stays NO VERDICT)
+
+- `fmc4_second_route_D2.out`: with the H terms off the ODE still reads 0.0630264 against eps = 0.0627929 (3.72e-3), and
+  with them on the miss is the same at k = 0.1, 1, 10 h/Mpc. **The H terms are not the cause; the registered diagnosis
+  was wrong.**
+- What the code holds that the analytic result left out (worked by hand here, not run): the clock's own force on the
+  matter, g_N (1 + eps), with the local density (1 - eps) of the H-inferred one, makes delta grow as
+  a^(1 - (3/5) eps^2), so Phi_N decays as t^(-beta), beta = (2/5) eps^2. Carrying that through pi = Int Phi_N dt and the
+  Y integral gives A / g_N = eps [1 + (5/2) beta] = eps (1 + eps^2), i.e. 1 + 3.94e-3 at eps_max. The ODE's 3.72e-3
+  sits 2.2e-4 from that, inside the 1e-3 line. So the miss is an order-eps^2 term of the physics that the registered
+  analytic result dropped, not a code error. This reading is post hoc; it is stated, not graded.
