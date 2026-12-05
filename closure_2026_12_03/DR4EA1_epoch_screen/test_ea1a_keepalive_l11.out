@@ -1,0 +1,29 @@
+# revised watchdog (installed):
+A rebuild from the log (one restart 30 h ago, 176 restart then GAVE UP, 194 restart 1 h ago); a different batch stops
+  PASS A start line: 2 restarts in 24 h, last batch 'A1 batch 194'
+  PASS A different batch restarts (RESTART 3), then ends on DONE (exit 0)
+B same batch twice, nothing delivered for 5,000 s (the whole service refusing) -> restart as usual
+  PASS B logs the service-wide reading
+  PASS B restarted (RESTART 2) and ended on DONE (exit 0)
+C same batch twice, a delivery 100 s before the stop -> GAVE UP
+  PASS C GAVE UP (exit 2) naming the deliveries
+  PASS C no restart
+D a GAVE UP after the last restart clears the batch: same batch, recent delivery -> restart
+  PASS D restarted (exit 0)
+E the cap: 8 restarts in the last 24 h (rebuilt from the log) -> GAVE UP
+  PASS E GAVE UP on 8 restarts in 24 h (exit 2)
+F unchanged stops: login request -> GAVE UP
+  PASS F login stop not restarted (exit 2)
+RESULT: 9 PASS, 0 FAIL
+
+# the same tests on the watchdog it replaces (they must fail where the rule changed):
+  FAIL A start line: 2 restarts in 24 h, last batch 'A1 batch 194'
+  FAIL A different batch restarts (RESTART 3), then ends on DONE (exit 0)
+  FAIL B logs the service-wide reading
+  FAIL B restarted (RESTART 2) and ended on DONE (exit 0)
+  FAIL C GAVE UP (exit 2) naming the deliveries
+  PASS C no restart
+  FAIL D restarted (exit 0)
+  FAIL E GAVE UP on 8 restarts in 24 h (exit 2)
+  PASS F login stop not restarted (exit 2)
+RESULT: 2 PASS, 7 FAIL

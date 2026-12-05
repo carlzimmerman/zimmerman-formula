@@ -367,3 +367,26 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
    (14 resets of the whole batch, then 4 of 5 groups through in minutes, then a 70-minute refusal of everything) points
    to the service rather than one star in the batch. Raw files `A1_00176_n5_<first source_id>.ecsv.gz`, five records with
    `split: 5` in the manifest.
+
+## D-EA1-L11 (lead, owner decision 2026-12-05 "Yes, keep restarting", about 02:05 UTC): the watchdog restarts through a service-wide refusal
+
+1. **Decision** `prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-05_DR4EA1_RESTART_ON_SERVICE_WIDE_REFUSAL.md`, committed
+   alone before the code. Night of 12-04 to 12-05: ESA refused nearly every request; the fetch stopped at 22:11 UTC (A1 176's
+   fifth group, with 181 refused too) and at 00:45 UTC (A1 194, with 186 and 195 refused too); the watchdog restarted it at
+   22:45 and 01:15 UTC. Under D-EA1-L07 a second stop on batch 194 would have ended the run overnight for the owner's word.
+2. **Code** (`ea1a_keepalive.sh`): the same-batch give-up applies only if something was delivered in the 4,200 s before
+   the stop (stop time = `FETCH_STATE`'s last write, last delivery = `manifest.jsonl`'s last write, which changes only when
+   a batch lands). If nothing was, the log says so and the restart goes ahead as usual. On start the watchdog rebuilds
+   its 24-hour restart count and the last restart's batch from `keepalive.log` (RESTART lines; a GAVE UP clears the batch),
+   so a new watchdog keeps the earlier restarts; this counts a restart of the earlier watchdog (17:28 UTC on 12-04) that the
+   running one did not, which only brings the 8-a-day cap closer. Unchanged: the 8-a-day cap, the 30-minute cool-down, the
+   restartable stops and every stop that waits for the owner; route, 2 connections, 25 ids, back-off, samples, thresholds
+   and words.
+3. **Tests** (`test_ea1a_keepalive_l11.sh` with the stand-in `test_ka_fake_fetch.py` / `test_ka_fake_driver.sh`; output
+   `test_ea1a_keepalive_l11.out`; scratch directories, no network, the real processes never matched): the revised watchdog
+   passes 9 of 9 (the rebuild from the log; a different batch; the same batch with nothing delivered for 5,000 s restarts;
+   the same batch with a delivery 100 s before the stop gives up; a GAVE UP clears the batch; the cap rebuilt from the
+   log; a login stop still gives up). The same tests on the watchdog it replaces fail 7 of 9, as they must.
+4. **Swap**: the new file was installed as a new file (the running watchdog keeps reading its own copy); the running
+   watchdog (started 20:55 UTC on 12-04) is ended and the new one started while the fetch runs. Batch 194 had in fact been
+   delivered at 01:24 UTC, before the owner's word.
