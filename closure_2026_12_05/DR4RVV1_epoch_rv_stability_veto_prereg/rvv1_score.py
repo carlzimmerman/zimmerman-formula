@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""DR4RVV1 scorer (criteria FROZEN_CRITERIA.md ac219a7d95, departures D1, D2). Three stages, in order, each on the normalised
-epoch directory EPOCH_DIR (section 1: epoch_rv.csv with source_id,t_yr,rv,rv_err,valid,invalid_scatter; optional
-source_validity.csv with source_id,valid,scatter_like; optional double_lined.txt; optional astrometric_motion_corrected.txt):
+"""DR4RVV1 scorer (criteria FROZEN_CRITERIA.md ac219a7d95, departures D1-D5). Three stages, in order, each on the normalised
+epoch directory EPOCH_DIR (section 1 as transcribed by D5: epoch_rv.csv with source_id,t_yr,rv,rv_err,valid,invalid_scatter,
+one row per rvs_epoch_parameters_single transit, rows with rv_invalid_reason bit 15 (duplicate) or bit 11 (no RV) dropped,
+valid = rv_validity_flag, invalid_scatter = (not valid) and bit 9; double_lined.txt = DOUBLE product OR rv_assumed_sb2 OR
+bit 62, with double_lined_sources.csv beside it; source_validity.csv not written (D5); optional
+astrometric_motion_corrected.txt):
   python3 -I -B rvv1_score.py EPOCH_DIR --calibrate     reads epoch RVs only -> calibration.json (commit it before going on)
   python3 -I -B rvv1_score.py EPOCH_DIR --counts        epoch RVs + non-velocity columns -> counts.json / counts.out, and the
                                                         mock predictions on the realised QUIET pairs (power BEFORE velocities)
