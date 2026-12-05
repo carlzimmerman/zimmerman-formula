@@ -33,3 +33,19 @@ skies drawn from the file reproduce DR4PG2's PT sky 0 (A = 1, TP6c and BLa), DR4
 DR4PG3's K8f_TP6c sky 0 bit for bit, both samples.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D1 (before any stage-A number was read; compute)
+
+**Seen:** the first 50 fits of stage A at tau = 0.01 (BLc, DR4PG2's NR 0-49), only to check them against DR4PG3; no
+mean, no pass/fail read. **Measured:** about 12 s per fit with 2 niced processes beside another lane's 6-core search, so
+the frozen plan (stage A up to 2,000 fits; about 14,000 CPU-s of calibration per cell) does not fit 8 hours.
+**Changes:**
+1. tau = 0.01 is DR4PG3's own setting, and DR4PG3's committed calibration fits of the same NR skies are this computation:
+   the 50 fits redone here are identical to DR4PG3's bit for bit (max |difference| 0 in A and sigma_A). Stage A reads tau
+   = 0.01 from DR4PG3's fit files and computes only smaller candidates.
+2. Stage A halves are NR 0-59 (select) and NR 100-159 (verify), 60 skies each, for every candidate (marks unchanged).
+3. Order: A, then C for BL only, the fresh skies, the calibration of BLc, then BLa; stage B (the TP6 sampling-noise test),
+   C for TP6 and the TP6 calibrations run only if the budget still allows. A cell not calibrated within the budget is
+   NO WORD (COMPUTE), with the remaining job list. Calibration counts and marks of every calibrated cell stay as frozen.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
