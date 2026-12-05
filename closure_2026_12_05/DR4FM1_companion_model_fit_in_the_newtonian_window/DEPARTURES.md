@@ -13,3 +13,16 @@ is exactly 2 H^-1. The second implementation (C7) uses the same cap in its own c
 velocity, no statistic exists yet).
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D2 (after a two-sky smoke test of the design family, before any calibration sky and any data velocity): the blend term's box
+
+Seen: the 96 statistics and the counts of unresolved pairs (pairs that never pass the cuts and vetoes in 25 redraws) of
+design skies k = 0 and 1 (mock only; bbl 0.80 and 0.66): 557 / 1,916 and 147 / 758 unresolved (U / V); the RUWE-share
+statistics at theta < 2.5 arcsec put no pair in RUWE bin 2 on sky 0. At bbl >~ 0.5 the blend term alone pushes faint
+stars at 1.5-2 arcsec over the RUWE 1.4 veto in every redraw, so such pairs (which exist in the data) cannot be drawn and
+are kept with a failing draw; that region of the box carries no usable model and would dominate the emulator's residual
+variance. Change: the design box and flat prior of bbl become [0, 0.4] (section 4, row 4; section 6). The two smoke-test
+skies are deleted (every design point moves with the box). Nothing else changes. Also (code only, not a criterion): the
+orbit-pool cache holds one pool instead of two (resident memory 1.60 GB in the smoke test against the 2 GB limit).
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
