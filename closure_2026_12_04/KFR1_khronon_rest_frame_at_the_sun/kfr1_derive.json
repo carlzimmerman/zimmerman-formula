@@ -1,0 +1,164 @@
+{
+ "lane": "KFR1",
+ "criteria": "2ed41bbd0e",
+ "checks": {
+  "KA4_gradient_vorticity_zero": {
+   "ok": true,
+   "detail": "u_[a d_b u_c] for u = -N dphi, generic phi: [0, 0, 0, 0]"
+  },
+  "KA4_rigid_rotation_control": {
+   "ok": true,
+   "detail": "rigidly rotating congruence: [2*Omega/(Omega**2*x**2 + Omega**2*y**2 - 1), 0, 0, 0]"
+  },
+  "E1_no_corotation": {
+   "ok": true,
+   "detail": "stationary axisymmetric single-valued clock: u_psi / N = 0; helical clock t + f + m psi: u_psi / N = -m, loop integral of d_psi phi = 2*pi*m (not single-valued unless m = 0)"
+  },
+  "L0_a_and_Q": {
+   "ok": true,
+   "detail": "a_i = [Derivative(Phi(t, x, y, z), x) - Derivative(chi(t, x, y, z), t, x), Derivative(Phi(t, x, y, z), y) - Derivative(chi(t, x, y, z), t, y), Derivative(Phi(t, x, y, z), z) - Derivative(chi(t, x, y, z), t, z)]; Q - 1 = -Phi(t, x, y, z) + Derivative(chi(t, x, y, z), t)  (expect a_i = d_i(Phi - chi_t), Q - 1 = -(Phi - chi_t))"
+  },
+  "L1_clock_eq_is_conservation": {
+   "ok": true,
+   "detail": "EL_chi - d_t J = 0; EL_chi + d_t J = -2*Derivative(P1(t, x, y, z), t, x) - 2*Derivative(P2(t, x, y, z), t, y) - 2*Derivative(P3(t, x, y, z), t, z) + mu**2*Derivative(Phi(t, x, y, z), t)/(2*pi*G) - mu**2*Derivative(chi(t, x, y, z), (t, 2))/(2*pi*G)  (J = -div P + (mu^2/K)(Phi - chi_t))"
+  },
+  "L1_P_equation": {
+   "ok": true,
+   "detail": "EL_P - (a - K P + s grad div P) = [0, 0, 0]"
+  },
+  "L2_omega_J_zero": {
+   "ok": true,
+   "detail": "Fourier clock equation / J~ = -I*omega  -> omega J~ = 0: charge only where static in the clock's frame"
+  },
+  "KA2_moving_source": {
+   "ok": true,
+   "detail": "P~ = [0, 0, 0], X~ = 0, J~ = 0, Phi~ + 4 pi G M/k^2 = 0"
+  },
+  "KA1_static_hedgehog": {
+   "ok": true,
+   "detail": "Phi~(mu=0, s=K L*^2/2) - record hedgehog = 0"
+  },
+  "L3_static_charge_is_initial_data": {
+   "ok": true,
+   "detail": "static fields: the clock equation is empty; J depends on the free drift rate f(x) (f = 0, a stationary clock, gives KA1); g(x) (a steady O(GM) tilt of the leaves) is not fixed at linear order"
+  },
+  "L4_clock_velocity": {
+   "ok": true,
+   "detail": "delta V_R = -GM*z/(R*w*sqrt(R**2 + z**2)) - GM/(R*w); delta V_z = GM/(w*sqrt(R**2 + z**2))  (= (R_A/2r) w [-cot(theta/2), 1], theta from the downstream axis)"
+  },
+  "F1_clock_accel_FRW": {
+   "ok": true,
+   "detail": "a_i(clock) - (d_i Phi + v_i' + H v_i), v = -grad chi: [0, 0, 0]"
+  },
+  "KA3_dust_geodesic": {
+   "ok": true,
+   "detail": "a_i(dust) - (v_i' + H v_i + d_i Phi) = [0, 0, 0]  (geodesic <=> v' + H v + grad Phi = 0)"
+  },
+  "T1_bites_KA1": {
+   "ok": true,
+   "detail": "s -> -s: Phi~ - hedgehog = 16*pi*G*M/(L_star**2*(k_x**4 + 2*k_x**2*k_z**2 + k_z**4))"
+  },
+  "T2_bites_KA2": {
+   "ok": true,
+   "detail": "chi for chi_t in the mu term: moving source P~ = [4*pi*G*M*k_x*mu**2*(k_z*w - I)/(4*pi*G*k_x**4*k_z**2*w**2 + 8*pi*G*k_x**2*k_z**4*w**2 - 4*pi*G*k_x**2*k_z**2*mu**2*w**2 + 4*pi*G*k_z**6*w**2 - 4*pi*G*k_z**4*mu**2*w**2 + k_x**4*mu**2*s + 2*k_x**2*k_z**2*mu**2*s + k_z**4*mu**2*s), 0, 4*pi*G*M*k_z*mu**2*(k_z*w - I)/(4*pi*G*k_x**4*k_z**2*w**2 + 8*pi*G*k_x**2*k_z**4*w**2 - 4*pi*G*k_x**2*k_z**2*mu**2*w**2 + 4*pi*G*k_z**6*w**2 - 4*pi*G*k_z**4*mu**2*w**2 + k_x**4*mu**2*s + 2*k_x**2*k_z**2*mu**2*s + k_z**4*mu**2*s)]"
+  },
+  "T3_bites_F1": {
+   "ok": true,
+   "detail": "Christoffel (Hubble) terms dropped: residual [Derivative(a(t), t)*Derivative(chiF(t, x, y, z), x)/a(t), Derivative(a(t), t)*Derivative(chiF(t, x, y, z), y)/a(t), Derivative(a(t), t)*Derivative(chiF(t, x, y, z), z)/a(t)]"
+  }
+ },
+ "numbers": {
+  "galactic_229.8": {
+   "w_kms": 229.8,
+   "R_A_AU": 0.03359821222333365,
+   "Mercury": {
+    "RA_over_2r": 0.04340854292420369,
+    "max_dV_over_w": 0.09797193729399829
+   },
+   "Earth": {
+    "RA_over_2r": 0.016799106111666826,
+    "max_dV_over_w": 0.03791513973277734
+   },
+   "Mars": {
+    "RA_over_2r": 0.011023035506343062,
+    "max_dV_over_w": 0.02487870061205862
+   },
+   "Jupiter": {
+    "RA_over_2r": 0.0032287345976680423,
+    "max_dV_over_w": 0.0072871688896362355
+   },
+   "Saturn": {
+    "RA_over_2r": 0.0017614665106078248,
+    "max_dV_over_w": 0.003975583488809619
+   }
+  },
+  "cmb_369": {
+   "w_kms": 369.0,
+   "R_A_AU": 0.01303057215368786,
+   "Mercury": {
+    "RA_over_2r": 0.016835364539648397
+   },
+   "Earth": {
+    "RA_over_2r": 0.00651528607684393
+   },
+   "Mars": {
+    "RA_over_2r": 0.004275122097666621
+   },
+   "Jupiter": {
+    "RA_over_2r": 0.0012522171971639303
+   },
+   "Saturn": {
+    "RA_over_2r": 0.0006831588630432976
+   }
+  },
+  "clock_sound_speed_kms": {
+   "mu0_L24_canonical": 0.8341197822141562,
+   "mu0_L24_alt": 0.8945114830673415,
+   "P9_canonical": 4.915508021390374e-05,
+   "P9_alt": 5.2706422018348625e-05
+  },
+  "frame_drag_kms_estimate": 0.0005400931367786231
+ },
+ "E1": {
+  "u_psi_axisymmetric": "0",
+  "u_psi_helical": "-m",
+  "loop": "2*pi*m"
+ },
+ "L1": {
+  "EL_chi": "(-4*pi*G*(Derivative(P1(t, x, y, z), t, x) + Derivative(P2(t, x, y, z), t, y) + Derivative(P3(t, x, y, z), t, z)) + mu**2*Derivative(Phi(t, x, y, z), t) - mu**2*Derivative(chi(t, x, y, z), (t, 2)))/(4*pi*G)",
+  "EL_Phi": "(-4*pi*G*(rho(t, x, y, z) + Derivative(P1(t, x, y, z), x) + Derivative(P2(t, x, y, z), y) + Derivative(P3(t, x, y, z), z)) + mu**2*Phi(t, x, y, z) - mu**2*Derivative(chi(t, x, y, z), t) + Derivative(Phi(t, x, y, z), (x, 2)) + Derivative(Phi(t, x, y, z), (y, 2)) + Derivative(Phi(t, x, y, z), (z, 2)))/(4*pi*G)"
+ },
+ "KA2": {
+  "P": [
+   "0",
+   "0",
+   "0"
+  ],
+  "X": "0",
+  "J": "0",
+  "Phi": "-4*pi*G*M/(k_x**2 + k_z**2)",
+  "chi": "-4*I*pi*G*M/(k_z*w*(k_x**2 + k_z**2))"
+ },
+ "KA1": {
+  "Phi_static_general": "-4*pi*G*M*(4*pi*G + k_x**2*s + k_z**2*s)/(-4*pi*G*mu**2 + k_x**4*s + 2*k_x**2*k_z**2*s - k_x**2*mu**2*s + k_z**4*s - k_z**2*mu**2*s)",
+  "residual": "0"
+ },
+ "L4": {
+  "dVR": "-GM*z/(R*w*sqrt(R**2 + z**2)) - GM/(R*w)",
+  "dVz": "GM/(w*sqrt(R**2 + z**2))"
+ },
+ "F": {
+  "F1_residual": [
+   "0",
+   "0",
+   "0"
+  ],
+  "KA3_residual": [
+   "0",
+   "0",
+   "0"
+  ],
+  "D": "Eq(D(t), C1/a(t))"
+ },
+ "maxrss_MB": 72.220672
+}

@@ -1,0 +1,43 @@
+== KA4 / E1: kinematics of a gradient congruence (exact, all orders) ==
+KA4_gradient_vorticity_zero PASS  u_[a d_b u_c] for u = -N dphi, generic phi: [0, 0, 0, 0]
+KA4_rigid_rotation_control PASS  rigidly rotating congruence: [2*Omega/(Omega**2*x**2 + Omega**2*y**2 - 1), 0, 0, 0]
+E1_no_corotation PASS  stationary axisymmetric single-valued clock: u_psi / N = 0; helical clock t + f + m psi: u_psi / N = -m, loop integral of d_psi phi = 2*pi*m (not single-valued unless m = 0)
+
+== L: linear, Minkowski background, Newtonian limit of the metric ==
+L0_a_and_Q PASS  a_i = [Derivative(Phi(t, x, y, z), x) - Derivative(chi(t, x, y, z), t, x), Derivative(Phi(t, x, y, z), y) - Derivative(chi(t, x, y, z), t, y), Derivative(Phi(t, x, y, z), z) - Derivative(chi(t, x, y, z), t, z)]; Q - 1 = -Phi(t, x, y, z) + Derivative(chi(t, x, y, z), t)  (expect a_i = d_i(Phi - chi_t), Q - 1 = -(Phi - chi_t))
+L1_clock_eq_is_conservation PASS  EL_chi - d_t J = 0; EL_chi + d_t J = -2*Derivative(P1(t, x, y, z), t, x) - 2*Derivative(P2(t, x, y, z), t, y) - 2*Derivative(P3(t, x, y, z), t, z) + mu**2*Derivative(Phi(t, x, y, z), t)/(2*pi*G) - mu**2*Derivative(chi(t, x, y, z), (t, 2))/(2*pi*G)  (J = -div P + (mu^2/K)(Phi - chi_t))
+L1_P_equation PASS  EL_P - (a - K P + s grad div P) = [0, 0, 0]
+  EL_Phi (Poisson, read as lap Phi = 4 pi G (rho + rho_P)): (-4*pi*G*(rho(t, x, y, z) + Derivative(P1(t, x, y, z), x) + Derivative(P2(t, x, y, z), y) + Derivative(P3(t, x, y, z), z)) + mu**2*Phi(t, x, y, z) - mu**2*Derivative(chi(t, x, y, z), t) + Derivative(Phi(t, x, y, z), (x, 2)) + Derivative(Phi(t, x, y, z), (y, 2)) + Derivative(Phi(t, x, y, z), (z, 2)))/(4*pi*G)
+L2_omega_J_zero PASS  Fourier clock equation / J~ = -I*omega  -> omega J~ = 0: charge only where static in the clock's frame
+  omega != 0 solutions: 1
+  omega != 0: P~ = [0, 0, 0], Phi~ = -4*pi*G*M/(k_x**2 + k_z**2), chi~ = -4*I*pi*G*M/(omega*(k_x**2 + k_z**2)), X~ = 0
+KA2_moving_source PASS  P~ = [0, 0, 0], X~ = 0, J~ = 0, Phi~ + 4 pi G M/k^2 = 0
+  omega = 0: clock equation becomes 0 (no condition)
+KA1_static_hedgehog PASS  Phi~(mu=0, s=K L*^2/2) - record hedgehog = 0
+  static, mu and s symbolic: Phi~ = -4*pi*G*M*(4*pi*G + k_x**2*s + k_z**2*s)/(-4*pi*G*mu**2 + k_x**4*s + 2*k_x**2*k_z**2*s - k_x**2*mu**2*s + k_z**4*s - k_z**2*mu**2*s)
+  static family chi = t f(x) + g(x): clock equation -> 0; J = (-pi*G*(Derivative(Ps1(x, y, z), x) + Derivative(Ps2(x, y, z), y) + Derivative(Ps3(x, y, z), z)) + mu**2*(Phis(x, y, z) - f(x, y, z))/4)/(pi*G)
+  P equation x-component: -4*pi*G*Ps1(x, y, z) + s*Derivative(Ps1(x, y, z), (x, 2)) + s*Derivative(Ps2(x, y, z), x, y) + s*Derivative(Ps3(x, y, z), x, z) + Derivative(Phis(x, y, z), x) - Derivative(f(x, y, z), x)
+L3_static_charge_is_initial_data PASS  static fields: the clock equation is empty; J depends on the free drift rate f(x) (f = 0, a stationary clock, gives KA1); g(x) (a steady O(GM) tilt of the leaves) is not fixed at linear order
+
+== L4: the clock's velocity near a moving point mass (X = 0: chi_t = Phi in the clock frame) ==
+L4_clock_velocity PASS  delta V_R = -GM*z/(R*w*sqrt(R**2 + z**2)) - GM/(R*w); delta V_z = GM/(w*sqrt(R**2 + z**2))  (= (R_A/2r) w [-cot(theta/2), 1], theta from the downstream axis)
+
+== F: perturbed FRW, conformal Newtonian gauge ==
+F1_clock_accel_FRW PASS  a_i(clock) - (d_i Phi + v_i' + H v_i), v = -grad chi: [0, 0, 0]
+KA3_dust_geodesic PASS  a_i(dust) - (v_i' + H v_i + d_i Phi) = [0, 0, 0]  (geodesic <=> v' + H v + grad Phi = 0)
+  where both accelerations vanish: D' + H D = 0 -> Eq(D(t), C1/a(t))
+
+== twins ==
+T1_bites_KA1 PASS  s -> -s: Phi~ - hedgehog = 16*pi*G*M/(L_star**2*(k_x**4 + 2*k_x**2*k_z**2 + k_z**4))
+T2_bites_KA2 PASS  chi for chi_t in the mu term: moving source P~ = [4*pi*G*M*k_x*mu**2*(k_z*w - I)/(4*pi*G*k_x**4*k_z**2*w**2 + 8*pi*G*k_x**2*k_z**4*w**2 - 4*pi*G*k_x**2*k_z**2*mu**2*w**2 + 4*pi*G*k_z**6*w**2 - 4*pi*G*k_z**4*mu**2*w**2 + k_x**4*mu**2*s + 2*k_x**2*k_z**2*mu**2*s + k_z**4*mu**2*s), 0, 4*pi*G*M*k_z*mu**2*(k_z*w - I)/(4*pi*G*k_x**4*k_z**2*w**2 + 8*pi*G*k_x**2*k_z**4*w**2 - 4*pi*G*k_x**2*k_z**2*mu**2*w**2 + 4*pi*G*k_z**6*w**2 - 4*pi*G*k_z**4*mu**2*w**2 + k_x**4*mu**2*s + 2*k_x**2*k_z**2*mu**2*s + k_z**4*mu**2*s)]
+T3_bites_F1 PASS  Christoffel (Hubble) terms dropped: residual [Derivative(a(t), t)*Derivative(chiF(t, x, y, z), x)/a(t), Derivative(a(t), t)*Derivative(chiF(t, x, y, z), y)/a(t), Derivative(a(t), t)*Derivative(chiF(t, x, y, z), z)/a(t)]
+
+== N: numbers from the record's constants (stated, not data) ==
+  w = 229.8 km/s: R_A = 0.0336 AU; Mercury R_A/2r 0.0434, max |dV|/w 0.098; Earth R_A/2r 0.0168, max |dV|/w 0.0379; Mars R_A/2r 0.011, max |dV|/w 0.0249; Jupiter R_A/2r 0.00323, max |dV|/w 0.00729; Saturn R_A/2r 0.00176, max |dV|/w 0.00398
+  w = 369.0 km/s: R_A = 0.0130 AU; Mercury R_A/2r 0.0168; Earth R_A/2r 0.00652; Mars R_A/2r 0.00428; Jupiter R_A/2r 0.00125; Saturn R_A/2r 0.000683
+  clock sound speed c_s = u / Mach (km/s): mu0_L24_canonical 0.834, mu0_L24_alt 0.895, P9_canonical 4.92e-05, P9_alt 5.27e-05
+  F-own needs the Sun's speed through the clock below c_s; the stated speeds are 229.8 (galactic) and 369 (CMB): ratios 276 / 257 (mu_K = 0) and 4.68e+06 / 4.36e+06 (P9)
+  frame-dragging azimuthal speed of the clock, estimate 4 (v_c/c)^2 v_c = 0.00054 km/s
+
+16/16 checks pass; 3 s
+max RSS 72 MB
