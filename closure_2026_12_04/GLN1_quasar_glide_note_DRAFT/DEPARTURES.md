@@ -62,4 +62,19 @@ correction of its own brief. Nothing is published; Zenodo is not contacted; no t
 refusal test run the audit, and a fetch there would contact the remote during the refusal test; the README asks the
 owner to fetch before the pre-publication audit, and the audit output records the origin/main commit it compared with.
 
+## D2 (2026-12-04, committed alone before any kit file changes): the Zenodo metadata description, corrected
+
+The first revision (D1) missed the metadata description: `desc` in `GLN1_build.py`, written to `GLN1.zenodo.json`, kept
+pre-review wording. Found by the coordinating session reading the metadata before the publish step. Metadata only; the
+note's text stays as reviewed (its PDF text must be identical to the copy at origin/main eac440939e).
+- MUST FIX 4: the sentence "Splits of the quasar sample show no part that carries the excess, at low power" is replaced by
+  QAC2's word as the note gives it (NO WORD; 4 of 17 comparisons had power, none a latitude band or hemisphere; no split
+  differs by more than |z| = 1.84).
+- MUST FIX 3: the sigma range is said to be over two treatments (M and F) and the record's two circular-speed errors, not
+  "three stated error treatments (statistical only; ...)"; the same sentence as the note's summary adds that the DR4 minus
+  DR3 shift is 50 per cent of the first difference and that no treatment contains a large-scale astrometric systematic.
+- MUST FIX 1: "The note compares no theory of gravity" is replaced by a short disclosure pointing to section 1, with QAC1's
+  frozen labels and its post hoc red-team reading from the same facts keys section 1 uses.
+- Audit: a new check A18 on the description and two new twins (the old sentence restored; the disclosure dropped).
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
