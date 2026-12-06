@@ -28,3 +28,23 @@
 - Output ALL PASS, exit 0; twin (sign of P.A in Pi flipped) FAILS the Pi = D_i P^i check, exit 1.
 - Status: the observation survives as algebra but not as structure: A is not a connection on P in form B; the packaging
   is a rewriting of Pi as the scalar part of a Dirac derivative. Carried into O3 / O4 with curl P as the vector part.
+
+## O1 (T1) symmetry tie of a0, b, Lambda (`scripts/verify_o1_symmetry.py`)
+
+- Known answer first: W(K|P|) = K|P|^2/2 + K^2|P|^3/(3 a0) + ...; a0 first appears at cubic order, F has no quadratic
+  term, Lambda multiplies no non-metric field. The quadratic part L2 = mu_K^2 dQ^2/(2K) - K|P|^2/2 + P.A contains none
+  of a0, b, Lambda (KDL1 C1 reproduced). So no symmetry of the quadratic part can tie them.
+- (a) Potential part with the packaging q = (dQ, K P / c): the form mu^2 dQ^2 - c^2 |KP/c|^2 is indefinite, so no
+  compact SO(4) (hence no Spin(7) / G2 acting with dQ inside) preserves it; SO(1,3) preserves it iff c = mu_K. With the
+  theory's own unit c = a0 (no new constant) the tie is mu_K = a0/c^2 = 1.04e-27 / 1.26e-27 per m (canonical / alt),
+  against P9's 3.24e-14 per m: a factor 3.1e13 / 2.6e13. It ties I4 to I1 (I4 = I1), never fixes I1, and contradicts
+  the adopted P9. With a free c it ties nothing (HOSTS, NOT FORCES).
+- (b) The gradient coupling P.A = -P.grad dQ is not invariant under the dQ-P mixing: its variation is non-zero and not a
+  total derivative (Euler-Lagrange operator non-zero). Even L2 has no such symmetry.
+- (c) G2 = Der(O) computed (dimension 14); its only invariant symmetric forms on Im O are multiples of the identity.
+  In any slot assignment of (P, A, one scalar), L2 has P^2 coefficient -K/2 and A^2 coefficient 0 (A = -D ln Q; the
+  lapse gradient enters ADM's sqrt(-g) R only through a total derivative), so G2 invariance needs K = 0. Lambda, as a
+  constant multiplying no field, is a singlet of every field symmetry and cannot be tied by one.
+- Output ALL PASS (12 checks), exit 0. Twin (an a0-dependent quadratic term planted in W) FAILS the first check, exit 1.
+- **Status: KILLED, FAILS (the packaged Lagrangian is not invariant under SO(4), G2 or Spin(7); the one tie the
+  potential admits, mu_K = a0/c^2, contradicts P9 by 13 orders and does not touch I1 or K b/Lambda).**
