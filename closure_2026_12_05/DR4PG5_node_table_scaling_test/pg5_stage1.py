@@ -362,8 +362,8 @@ def report():
     tabout = {}
     for fam, truth in FAMS:
         sb = known["2048"][fam]["sbar"]
-        bK = {1024: bias_of(known["1024"], fam, sb), 2048: bias_of(known["2048"], fam, sb)}
-        for tag in (4096, 8192, 16384, 32768, 65536):
+        bK = {1024: bias_of(known["1024"], fam, sb), 2048: bias_of(known["2048"], fam, sb), 4096: bias_of(known["4096"], fam, sb)}
+        for tag in (8192, 16384, 32768, 65536):
             if str(tag) in fits:
                 bK[tag] = bias_of(fits[str(tag)], fam, sb)
         blk4 = [bK[4096]] + [bias_of(fits[str(t)], fam, sb) for t in (40961, 40962, 40963) if str(t) in fits]
