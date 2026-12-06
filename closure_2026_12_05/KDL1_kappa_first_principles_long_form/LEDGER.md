@@ -245,3 +245,23 @@ no rational r gives 1/2. A MENU that reaches two decoys.
 **Status: KILLED** - the natural one-scale matchings give kappa = 3.545 or 4.342 (MISS on both footings' windows), 1/2
 needs r = 16 pi, and rational r reaches the decoys sqrt(2 pi/3) and 5.789. Ledger rows: KAV1 R2 (3.545, exponential
 carrier), K595 (the stiffness term's own vacuum: TRADE with L*), K665.
+
+---
+
+## C7 WAL: the action's own clock wall in de Sitter (ADDED 2026-12-05, written and committed BEFORE its algebra)
+
+**Why added.** C1 and C4 leave one place where a0 could meet Lambda inside the action: nonlinear order, where a0 first
+appears. The extreme nonlinear limit of the law sector is |A| -> infinity, where the Legendre dual J(A) of the adopted
+W grows linearly, J -> (a0/K)|A|. That makes a thin layer across which l = ln Q jumps by Delta_l cost a finite surface
+energy sigma = (a0/K)|Delta_l| - a "clock wall" whose tension is set by a0 alone. No ledger row used the law's own
+large-|A| asymptote as a tension (the membrane rows K008, K089, K144, K149, K365, K562 use four-form membranes or
+inserted tensions).
+
+**Statement (frozen here).** Starting assumption: a static spherical clock wall of tension sigma = (a0/K) Delta_l in
+de Sitter, matched by Israel's condition for a Z2-symmetric thin wall, 1/R^2 = H^2 + (K sigma/2)^2 (K sigma/2 = 2 pi G
+sigma; GENERAL KNOWLEDGE, UNVERIFIED HERE, quoted for domain walls in de Sitter), with Delta_l and R fixed by the
+action's own structure, would fix a0/H. Computed: (i) the tension limit of J over a layer of width w -> 0; (ii) kappa as
+a function of (Delta_l, R/R_H); (iii) the natural set: Delta_l in {ln 2 (Q from 1 to 2 or 1/2), 1 (one e-fold of the
+rate)}, R/R_H in {1/sqrt(2) (C3's M2 radius), 1/2}; (iv) the decoy test over that set and over rational R/R_H of height
+<= 32 at Delta_l = 1. Kill tests: MENU / TRADE if (Delta_l, R) are not fixed by the action; hidden assumption that the
+wall carries a pure tension (RMF1 assumed [Q] = 0, so a jump in Q lies outside its corner class).
