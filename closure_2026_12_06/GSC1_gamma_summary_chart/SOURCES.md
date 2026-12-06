@@ -45,3 +45,20 @@ All source files were committed and unmodified in the working tree when the char
   P-HI and T2 reach the registered value but fail that check (RESULT.md lines 34-35) and are not drawn.
 - The Newton-skies bar is the sky-to-sky sd (0.04), not an error on the mean (0.0072).
 - No row was left out: every item asked for was found in a committed file.
+
+## Simple version (`gsc1_chart_simple.py` -> `gsc1_gamma_summary_simple.png` / `.pdf`)
+
+Same pinned numbers and the same pin check (49 pins with the two added for this version). Plain-language labels:
+
+| label on the simple chart | record term | file | line |
+|---|---|---|---|
+| setting A (dark-energy density) | canonical footing, rho = rho_DE | `closure_2026_12_03/KFP1_kappa_half_formula_chain/FORMULAS.md` | 23 |
+| setting B (critical density) | alt footing, rho = rho_crit | same | 23 |
+| "+2.2 sigma" / "+2.8 sigma" | (g-1)/sigma +2.19 / +2.75, rounded | `outcome_map_dr4.out` | 4 / 11 |
+| "its own Newton baseline 0.98" | 0.9793 / 0.9788, both rounded to 0.98 | `closure_2026_12_03/DR4CS1_shell_250_500pc/RESULT.md` | 17 / 18 |
+| "Excess is also present below 2 kAU, where no boost is predicted" | EXCESS ALREADY PRESENT BELOW 2 kAU; templates +0.004 to +0.006 | `closure_2026_12_03/DR4SX1_rb_outside_2_30_kau/RESULT.md` | 15, 23 |
+| "Undecided" | registered LABEL UNDECIDED, both footings | `outcome_map_dr4.out` | 6 / 13 |
+
+The mock-sky "±" on the simple chart is the sky-to-sky sd, as on the full chart. The companion row is the range of the
+three populations that pass DR4TIA1's veto-count check (open marker at the DR4-rate one). The band row (gate G2) is
+dropped in the simple version. The caption line is wrapped onto two lines so the DOI is not cut off.
