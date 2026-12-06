@@ -91,3 +91,11 @@ commits what exists, writes RESULT.md with BLc's failed calibration as the lane'
 (machine), and hands back. Nothing else changes.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D3 (machine guard, the coordinating session's own guard; committed before use)
+
+The local model is no longer resident. From the next dispatch boundary (no running fit killed): up to 6 processes, each
+at most 1.5 GB, when memory free is >= 50 % at the start of a stage; at most 2 processes when it reads under 50 % there;
+dispatch waits while it is under 30 % (as D2). Disk floor 156 GB and the swap rule unchanged. Nothing else changes.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
