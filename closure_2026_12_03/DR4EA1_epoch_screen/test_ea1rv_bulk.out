@@ -7,7 +7,7 @@ B1 plan, check, run, assemble, then the converter
   PASS B1 run reused the 1 check file(s) in planned regions (downloads = files - reused)
   PASS B1 ledger counts the bulk bytes
   PASS B1 run again: nothing downloaded (resumable)
-  PASS B1 assemble: RS and RD for batches 1-2, FETCH_STATE DONE
+  PASS B1 assemble: RS and RD for batches 1-2; 2 of 70 without SINGLE rows (> 1 %) -> not DONE (DR4RVV1 D9 item 4)
   PASS B1 assemble: the two remaining stars without SINGLE rows are missing; 68 found
   PASS B1 star_source.csv names every star's source (50 datalink, 70 bulk; D8 item 1)
   PASS B1 assemble: no star of no interest written
@@ -25,10 +25,22 @@ B6 HTTP 503 twice on one file: retried, then done
   PASS B6 two 503s logged, run completes
 B7 STOP_REQUEST stops the run
   PASS B7 STOPPED: STOP_REQUEST
-RESULT: 19 PASS, 0 FAIL
+B8 the second check (DR4RVV1 D9): pick rule, pass, a differing star, the byte limit, the commit guard
+  PASS B8 select: the regions not in the first check, most fetched stars first
+  PASS B8 check2 refuses while the region list is not committed
+  PASS B8 check2 passes on the picked regions (identifiers only)
+  PASS B8 check2 fails on one differing star (exit 2)
+  PASS B8 no room for one region: nothing picked, check2 not run, stated
+B9 no remaining star without a SINGLE row: assemble writes DONE
+  PASS B9 FETCH_STATE DONE, rs_no_single_row 0
+RESULT: 25 PASS, 0 FAIL
 == twin m1: no MD5 check
-  FAIL B4 STOPPED on MD5 mismatch twice; the bad file not in the manifest e
-RESULT: 18 PASS, 1 FAIL
-== twin m2: the row-selection check always passes
-  FAIL B2 check exit 2, one star differing, no pass 36Z", "regions": ["001"
-RESULT: 18 PASS, 1 FAIL
+  FAIL B4 STOPPED on MD5 mismatch twice; the bad file not in the manifest <scratch>
+RESULT: 24 PASS, 1 FAIL
+== twin m2: both row-selection checks always pass
+  FAIL B2 check exit 2, one star differing, no pass 32Z", "regions": ["001", "000", "0020"], "b
+  FAIL B8 check2 fails on one differing star (exit 2) {"utc": "2026-12-06T23:10:37Z", "run": tr
+RESULT: 23 PASS, 2 FAIL
+== twin m3: D9 item 4 (1 % missing rows) ignored
+  FAIL B1 assemble: RS and RD for batches 1-2; 2 of 70 without SINGLE rows (> 1 %) -> not DONE 
+RESULT: 24 PASS, 1 FAIL

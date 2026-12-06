@@ -561,3 +561,18 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
      a check that fails on one differing transit; the D8 guard; MD5 mismatch twice; the cap; the disk floor; two 503s
      retried; `STOP_REQUEST`.
    - Twins: with the MD5 check removed, only B4 fails; with the check made to always pass, only B2 fails.
+4. **The row-selection check passed** before the run (origin 935019f8c3): regions 413, 410, 403 and 411, 0.90 GB.
+   - 310 DataLink-fetched stars compared on identifiers only, all identical: 9,010 rows on each side.
+   - The run started at 23:04:25 UTC with `--d8 54a225d318`. It streams 404 SINGLE and 303 DOUBLE files (74.9 GB),
+     which hold only 49 of the 4,450 DataLink-fetched stars, all in one region.
+5. **DR4RVV1 departure D9** (origin 87c25d2b49) fixes how D8 item 2 is applied. This lane added, after the run started
+   and without touching it:
+   - `check2-select`: D9's pick rule, from metadata alone. Round-robin over HEALPix base pixels in rising order, each
+     taking its region with the most fetched stars not yet checked. "The lower region number" in a tie is read as
+     string order of the region names. It stops before 3.0 GB or the 90 GB cap.
+   - `check2`: refuses unless the picked list is committed unchanged as `ea1rv_bulk_check2_regions.json`, then makes
+     the same identifier-only comparison.
+   - D9 item 4 in `assemble`: if more than 1 % of the bulk-source stars have no SINGLE row, `rv/FETCH_STATE` is not
+     set DONE (so the converter refuses) until a further departure.
+   - Tests: 25 of 25. Twins: with no MD5 check, B4 fails; with both checks always passing, B2 and B8 fail; with
+     D9 item 4 ignored, B1 fails.

@@ -48,7 +48,10 @@ MIN_FREE = float(os.environ.get("EA1RVB_MIN_FREE_GB", "150")) * 1e9
 SCALE = float(os.environ.get("EA1RVB_SCALE", "1"))
 WAIT = tuple(w * SCALE for w in (30, 120, 300, 600))
 CONN, BATCH = 4, 50
-CHECK_MIN_STARS, CHECK_MAX_BYTES = 300, 3e9
+CHECK_MIN_STARS = int(os.environ.get("EA1RVB_CHECK_MIN", "300"))   # tests may lower it
+CHECK_MAX_BYTES = 3e9
+CHECK2_MAX_BYTES = float(os.environ.get("EA1RVB_CHECK2_MAX_GB", "3.0")) * 1e9   # DR4RVV1 D9 item 2
+MISSING_MAX = 0.01                                     # DR4RVV1 D9 item 4
 LOCK = threading.Lock()
 
 sys.path.insert(0, str(HERE))
@@ -271,6 +274,98 @@ def check():
     return res
 
 
+def compare(regions, by, sizes, md5):
+    """Identifier-only comparison of the fetched stars in `regions` (shared by both checks)."""
+    sel = [s for r in regions for s in by[r]]
+    bulk = {s: [] for s in sel}
+    for r in regions:
+        for f in sorted(x for x in sizes if region_of_file(x) == r):
+            loc = fetch_file("RS", f, sizes[f], md5[f])
+            t = read_cols(loc, ["source_id", "transit_id"], by[r])
+            for s, tr in zip(t.column("source_id").to_pylist(), t.column("transit_id").to_pylist()):
+                bulk[int(s)].append(int(tr))
+            loc.unlink()
+    bulk = {s: sorted(v) for s, v in bulk.items()}
+    dl = datalink_transits(sel)
+    diff = [s for s in sel if bulk[s] != dl[s]]
+    return sel, bulk, dl, diff
+
+
+def fetched_by_region(sizes):
+    ids, T = targets()
+    done_bulk = {s for r in records(RV / "manifest.jsonl") if r.get("source") == "bulk" for s in r["ids"]}
+    fetched = [s for s in ids if s not in done_bulk and not any(s in b for b in T["RS"].values())]
+    regs = sorted({region_of_file(f) for f in sizes}, key=len, reverse=True)
+    by = {}
+    for s in fetched:
+        q = hpx_path(s)
+        r = next((x for x in regs if q.startswith(x)), None)
+        if r:
+            by.setdefault(r, []).append(s)
+    return by
+
+
+def check2_select():
+    """DR4RVV1 D9 item 2: the second check's regions, from plan metadata alone."""
+    M = meta()
+    sizes, md5 = M["RS"]
+    first = set(json.loads((BULK / "check.json").read_text())["regions"])
+    by = fetched_by_region(sizes)
+    rbytes = {r: sum(v for f, v in sizes.items() if region_of_file(f) == r) for r in by}
+    cand = {r: v for r, v in by.items() if r not in first}
+    pix = {}
+    for r, v in cand.items():
+        pix.setdefault(min((int(s) >> 35) >> 24 for s in v), []).append(r)
+    for p in pix:                                   # most fetched stars first; ties: the lower region name
+        pix[p].sort(key=lambda r: (-len(cand[r]), r))
+    L = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"bulk_bytes": 0, "datalink_bytes": 0}
+    used = L.get("bulk_bytes", 0) + L.get("datalink_bytes", 0)
+    pick, b, why = [], 0, "every candidate region taken"
+    order = sorted(pix)
+    while any(pix[p] for p in order) and why == "every candidate region taken":
+        for p in order:
+            if not pix[p]:
+                continue
+            r = pix[p][0]
+            if b + rbytes[r] > CHECK2_MAX_BYTES:
+                why = f"stopped before region {r}: the check's download would pass {CHECK2_MAX_BYTES / 1e9:.1f} GB"; break
+            if used + b + rbytes[r] > CAP:
+                why = f"stopped before region {r}: the lane's transfer would pass its {CAP / 1e9:.0f} GB cap"; break
+            pix[p].pop(0); pick.append(r); b += rbytes[r]
+    res = dict(utc=utc(), rule="DR4RVV1 D9 item 2", first_check_regions=sorted(first), candidates=len(cand),
+               picked=pick, picked_stars=sum(len(cand[r]) for r in pick), bytes=b, ledger_before=used, stop=why,
+               run=bool(pick))
+    (BULK / "check2_regions.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps(res))
+    return res
+
+
+def check2():
+    """DR4RVV1 D9 item 2: needs check2_regions.json committed (unchanged) before any download."""
+    sel_file = BULK / "check2_regions.json"
+    R = json.loads(sel_file.read_text())
+    lane_copy = HERE / "ea1rv_bulk_check2_regions.json"
+    if not os.environ.get("EA1RVB_NO_GIT"):
+        rel = os.path.relpath(lane_copy, REPO)
+        a = subprocess.run(["git", "-C", str(REPO), "ls-files", "--error-unmatch", rel], capture_output=True)
+        b = subprocess.run(["git", "-C", str(REPO), "diff", "--quiet", "HEAD", "--", rel])
+        if a.returncode or b.returncode or json.loads(lane_copy.read_text())["picked"] != R["picked"]:
+            raise Stop("the second check's region list is not committed unchanged (ea1rv_bulk_check2_regions.json)")
+    if not R["picked"]:
+        res = dict(utc=utc(), run=False, why=R["stop"], stars_compared=0, **{"pass": None})
+    else:
+        M = meta()
+        sizes, md5 = M["RS"]
+        by = fetched_by_region(sizes)
+        sel, bulk, dl, diff = compare(R["picked"], by, sizes, md5)
+        res = dict(utc=utc(), run=True, regions=R["picked"], stars_compared=len(sel), identical=len(sel) - len(diff),
+                   differing=diff[:50], n_differing=len(diff), rows_bulk=sum(len(v) for v in bulk.values()),
+                   rows_datalink=sum(len(v) for v in dl.values()), **{"pass": not diff and len(sel) > 0})
+    (BULK / "check2.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps({k: v for k, v in res.items() if k != "differing"}))
+    return res
+
+
 def d8_ok(h):
     if os.environ.get("EA1RVB_NO_GIT"):
         return True
@@ -413,9 +508,15 @@ def assemble():
         w = csv.writer(fh); w.writerow(["source_id", "batch", "source"])
         for s in sorted(src):
             w.writerow([s, src[s][0], src[s][1]])
-    if complete:
+    rs_t = sum(r["n_ids"] for r in recs if r["queue"] == "RS")
+    rs_m = sum(len(r["missing"]) for r in recs if r["queue"] == "RS")
+    d9_ok = rs_m <= MISSING_MAX * rs_t
+    if complete and d9_ok:
         (RV / "FETCH_STATE").write_text("DONE\n")
-    res = dict(utc=utc(), batches_written=len(recs), complete=complete,
+    elif complete:
+        (RV / "FETCH_STATE").write_text(f"STOPPED: DR4RVV1 D9 item 4: {rs_m} of {rs_t} bulk-source stars have "
+                                        f"no SINGLE row (more than 1 %); no bulk record used until a departure\n")
+    res = dict(utc=utc(), batches_written=len(recs), complete=complete, rs_no_single_row=rs_m, d9_item4_ok=d9_ok,
                stars_by_source={k: sum(1 for v in src.values() if v[1] == k) for k in ("datalink", "bulk")},
                rs_found=sum(r["n_found"] for r in recs if r["queue"] == "RS"),
                rs_target=sum(r["n_ids"] for r in recs if r["queue"] == "RS"),
@@ -436,6 +537,12 @@ def main():
                 sys.exit(2)
         elif cmd == "run":
             run(sys.argv[sys.argv.index("--d8") + 1] if "--d8" in sys.argv else "")
+        elif cmd == "check2-select":
+            check2_select()
+        elif cmd == "check2":
+            r = check2()
+            if r.get("pass") is False:
+                sys.exit(2)
         elif cmd == "assemble":
             assemble()
         else:

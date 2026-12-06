@@ -53,14 +53,14 @@ def sid_for(region, k):
     return (h << 35) + 1 + k
 
 
-def build(root):
+def build(root, missing=True):
     """Synthetic repository + a DataLink-like rv folder. Returns (ids, info)."""
     shutil.rmtree(root, ignore_errors=True)
     repo, rv = root / "repo", root / "rv"
     (rv / "raw").mkdir(parents=True)
     rng = random.Random(7)
     ids = sorted(sid_for(REGIONS[i % len(REGIONS)], 1000 + i) for i in range(120))
-    no_rs = {ids[60], ids[101]}                 # remaining stars with no SINGLE record
+    no_rs = {ids[60], ids[101]} if missing else set()     # remaining stars with no SINGLE record
     sb2 = {ids[3], ids[75]}                     # one fetched, one remaining star with DOUBLE records
     rows = {}
     for s in ids:
@@ -165,9 +165,9 @@ def bulk(root, *args, env_extra=None):
     return p.returncode, p.stdout + p.stderr
 
 
-def fresh(name, **plan):
+def fresh(name, missing=True, **plan):
     root = T / name
-    ids, info = build(root)
+    ids, info = build(root, missing)
     PLAN.clear(); PLAN.update(plan, repo=info["repo"]); INFL.update(now=0, max=0, n=0)
     return root, ids, info
 
@@ -205,9 +205,9 @@ rc, out = bulk(root, "assemble")
 M = [json.loads(x) for x in (root / "rv/manifest.jsonl").read_text().splitlines()]
 bk = [m for m in M if m.get("source") == "bulk"]
 rsb = [m for m in bk if m["queue"] == "RS"]
-check("B1 assemble: RS and RD for batches 1-2, FETCH_STATE DONE",
+check("B1 assemble: RS and RD for batches 1-2; 2 of 70 without SINGLE rows (> 1 %) -> not DONE (DR4RVV1 D9 item 4)",
       rc == 0 and sorted((m["queue"], m["batch"]) for m in bk) == [("RD", 1), ("RD", 2), ("RS", 1), ("RS", 2)]
-      and (root / "rv/FETCH_STATE").read_text().strip() == "DONE", out[-300:])
+      and (root / "rv/FETCH_STATE").read_text().startswith("STOPPED: DR4RVV1 D9 item 4: 2 of 70"), out[-300:])
 check("B1 assemble: the two remaining stars without SINGLE rows are missing; 68 found",
       sorted(s for m in rsb for s in m["missing"]) == sorted(info["no_rs"]) and sum(m["n_found"] for m in rsb) == 68)
 SS = list(csv.DictReader(open(root / "rv/star_source.csv"))) if (root / "rv/star_source.csv").exists() else []
@@ -278,6 +278,50 @@ bulk(root, "plan"); bulk(root, "check")
 (root / "rv/bulk/STOP_REQUEST").touch()
 rc, out = bulk(root, "run", "--d8", "x")
 check("B7 STOPPED: STOP_REQUEST", rc == 3 and "STOP_REQUEST" in out, out[-200:])
+
+print("B8 the second check (DR4RVV1 D9): pick rule, pass, a differing star, the byte limit, the commit guard")
+root, ids, info = fresh("B8")
+E8 = {"EA1RVB_CHECK_MIN": "20"}
+bulk(root, "plan"); rc, out = bulk(root, "check", env_extra=E8)
+first = json.loads((root / "rv/bulk/check.json").read_text())["regions"]
+rc, out = bulk(root, "check2-select")
+R = json.loads((root / "rv/bulk/check2_regions.json").read_text()) if rc == 0 else {}
+fetched_regs = {next(x for x in sorted(REGIONS, key=len, reverse=True) if hpx(s).startswith(x)) for s in ids[:50]}
+rest = sorted(fetched_regs - set(first),
+              key=lambda r: (-sum(1 for s in ids[:50] if hpx(s).startswith(r) and not any(
+                  hpx(s).startswith(x) for x in REGIONS if len(x) > len(r) and x.startswith(r))), r))
+check("B8 select: the regions not in the first check, most fetched stars first", rc == 0 and len(first) == 1
+      and R.get("picked") == rest and R.get("run"), f"{first} {R.get('picked')} {rest}")
+env = dict(os.environ, EA1RVB_URL=BASEURL, EA1RVB_RV=str(root / "rv"), EA1RVB_IDS=str(root / "ids.txt"))
+p = subprocess.run([sys.executable, "-I", "-B", str(BULKPY), "check2"], env=env, capture_output=True, text=True)
+check("B8 check2 refuses while the region list is not committed", p.returncode == 3 and "not committed" in p.stdout,
+      p.stdout[-200:])
+rc, out = bulk(root, "check2")
+C2 = json.loads((root / "rv/bulk/check2.json").read_text()) if (root / "rv/bulk/check2.json").exists() else {}
+check("B8 check2 passes on the picked regions (identifiers only)", rc == 0 and C2.get("pass")
+      and C2.get("stars_compared") == 50 - sum(1 for s in ids[:50] if any(hpx(s).startswith(x) for x in first)),
+      out[-300:])
+txt = gzip.open(root / "rv/raw/RS_00000.ecsv.gz", "rt").read()
+victim = next(s for s in ids[:50] if not any(hpx(s).startswith(x) for x in first))
+txt = txt.replace(f"{victim},{victim % 100000 * 10 + 1},", f"{victim},888888,", 1)
+with gzip.open(root / "rv/raw/RS_00000.ecsv.gz", "wt") as g:
+    g.write(txt)
+rc, out = bulk(root, "check2")
+C2 = json.loads((root / "rv/bulk/check2.json").read_text())
+check("B8 check2 fails on one differing star (exit 2)", rc == 2 and C2["n_differing"] == 1 and not C2["pass"], out[-200:])
+rc, out = bulk(root, "check2-select", env_extra={"EA1RVB_CHECK2_MAX_GB": "0.000000001"})
+R = json.loads((root / "rv/bulk/check2_regions.json").read_text())
+rc2, out2 = bulk(root, "check2")
+C2 = json.loads((root / "rv/bulk/check2.json").read_text())
+check("B8 no room for one region: nothing picked, check2 not run, stated", rc == 0 and R["picked"] == [] and not R["run"]
+      and "stopped before region" in R["stop"] and rc2 == 0 and C2["run"] is False, out[-200:])
+
+print("B9 no remaining star without a SINGLE row: assemble writes DONE")
+root, ids, info = fresh("B9", missing=False)
+bulk(root, "plan"); bulk(root, "check"); bulk(root, "run", "--d8", "x")
+rc, out = bulk(root, "assemble")
+check("B9 FETCH_STATE DONE, rs_no_single_row 0", rc == 0 and (root / "rv/FETCH_STATE").read_text().strip() == "DONE"
+      and json.loads((root / "rv/bulk/assemble.json").read_text())["rs_no_single_row"] == 0, out[-200:])
 
 print(f"RESULT: {passed} PASS, {failed} FAIL")
 srv.shutdown()
