@@ -167,3 +167,50 @@ invariants carrying hbar, which the law does not contain (HE family). Frame / ba
 **Status: KILLED** - the action has four dimensionless invariants and no equation fixes any of them; I1 is a modulus of
 the background and linear sector, so there is no symmetry-breaking condition inside the action. Ledger rows: K515
 (CFG893), K086, K298, K755, K759, K764, K606, K609.
+
+---
+
+## C5 PIW: pi-weight of the action's normalisation K = 4 pi G (frozen 691232003d; worked 2026-12-05)
+
+**Starting assumption.** Every coefficient of the action is written with K = 4 pi G, so the pi-content of a relation
+among them can be tracked as a weight, and the weight of kappa^2 = 8 pi I1 decides which kinds of relation can give 1/2.
+
+**Script.** `scripts/verify_c5_piw.py` -> `.out` (all PASS); `--mutate` (Lambda = 4 pi G rho, a planted factor 2 in
+the Einstein coupling) -> `_MUTATE.out` (4 FAIL, exit 1).
+
+**Derivation, step by step.**
+1. With G = K/(4 pi) and rho_DE = Lambda/(2K): kappa^2 = 8 pi a0^2/Lambda = 8 pi I1. The action's coefficients
+   (1/(4K), Lambda, a0, b, gamma_L = K L*^2/2, mu_K, A_c) have pi-weight 0; kappa^2 has weight +1 relative to I1.
+2. Local relations (weight 0): any relation the action's local equations could impose with algebraic coefficients gives
+   I1 algebraic, so kappa^2 = 8 pi x algebraic: transcendental, never 1/4. kappa = 1/2 needs I1 = 1/(32 pi), which is
+   not algebraic. (Values of W's logarithm at algebraic points are not covered by this line; a relation landing on
+   1/(32 pi) through them would be a coincidence of transcendentals, not a selection.)
+3. Horizon / period relations a0 = q pi^m H (H^2 = Lambda/3): kappa^2 = (8/3) q^2 pi^(2m+1), odd weight, never
+   rational (the record's HT pi-parity, L4 / LN5 / CFG263; K614's restricted theorem).
+4. Relations written with G in place of K: a0^2 = q G rho_DE gives kappa^2 = q exactly; with the full-sphere K,
+   kappa^2 = 4 pi q; with the Gauss flux divided by a solid angle Omega0, kappa^2 = 4 pi q / Omega0. So kappa^2 is
+   rational only when the vacuum's source is read through one division of K by a solid angle in pi Q (Omega0 = 4 pi:
+   per steradian), AND then q = 1/4 must still be supplied: the kinematic factor (1/2)^2. That is premise A in KFP1's
+   two parts, P2 (per steradian) and P1 (the factor 1/2), and KAV1's "saturation force squared equals G rho_DE c^2 / 4".
+5. The alt footing: kappa_DE^2 = 1/(4 Omega_Lambda(t)) involves a state, not a coefficient: no relation inside the
+   action can produce it. An action-level mechanism can only fix kappa against rho_DE.
+
+**What is new against the record.** The pi-parity results on record are stated for horizon identifications (L4, K614)
+and for standard lengths (KFP1 R1-R7, KVR1's structural reading). Here the same obstruction is written as a weight
+carried by the action's own coefficients, which covers every local relation the action could impose (C1-C4, C6)
+at once, and shows that the only exit (weight 0 for kappa^2) is G in place of K, i.e. premise A's per-steradian
+count. It is a selection rule, not a value.
+
+**Attacks.** Hidden assumption: "natural" relations have algebraic (or Q pi^m) coefficients; a relation with an
+arbitrary transcendental coefficient escapes the rule but is then a fit, not a selection. Frame / background: none.
+Circularity: reaching 1/2 needs premise A by name. Solar System / AZT1: untouched.
+
+**Decoy test.** Local (K-type) relations reach sqrt(2 pi / 3) (I1 = 1/12) and 5.789 (I1 = 4/3), never 1/2. Horizon
+relations reach both Milgrom values and sqrt(2 pi / 3), never 1/2. G-type relations reach 1/2 (q = 1/4) and 0.6
+(q = 9/25) alike, and their simplest member q = 1 gives kappa = 1 (outside the canonical 2 sigma window). Without
+premise A's factor, G-type is a MENU. 1/sqrt(pi) is reached by no class with a rational of height <= 32.
+
+**Status: CONDITIONAL (needs X = premise A by name: the per-steradian reading of G and the kinematic factor 1/2);
+without X a MENU.** Under the frozen rule this does not lift the lane word: the record already holds this conditional
+(KFP1 T6). Kept as an in-action selection rule. Ledger rows: K614, K843, K848, L4 / LN5 / CFG263; KFP1, KVR1, STR1,
+"Premise A Is a Unit".
