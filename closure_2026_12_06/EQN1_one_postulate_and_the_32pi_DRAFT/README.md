@@ -1,7 +1,6 @@
 # EQN1: "One Postulate for the Galaxy Acceleration Scale" (kit README; not in the deposited archive)
 
-**Status: DRAFT, NOT PUBLISHED.** Nothing in this kit has contacted Zenodo or read a token. Publication needs the
-owner's own later yes, recorded by the coordinating session as a decision file (below). This lane builds the draft only.
+**Status: PUBLISHED on Zenodo, 2026-12-06 17:46 UTC: DOI 10.5281/zenodo.24900125 (concept DOI 10.5281/zenodo.24900124), version 1.0, a new standalone record.** Published on the owner's recorded decision (`closure_2026_12_06/OWNER_DECISION_2026-12-06_EQN1_ZENODO.md`); receipt `EQN1_record.json`; the public record was read back (status published, both files' md5 and sizes equal). The folder keeps its DRAFT name. A changed text is a new version and needs the owner's own new yes.
 
 ## The owner's words (coordinating chat, 2026-12-06, verbatim)
 
@@ -51,7 +50,7 @@ The archive holds `README_FOR_READERS.md`, the reader script and its output, the
 audit scripts, and the two Lean files with their runs (13 members, sha256 in the manifest). The deposit tooling and this
 README stay out of it.
 
-## The deposit part (DRAFT, NOT PUBLISHED)
+## The deposit part (as it stood before publication; published 2026-12-06, see the status line at the top)
 
 `EQN1_zenodo_metadata.json`: title "One Postulate for the Galaxy Acceleration Scale: a0 = (1/2) c sqrt(G rho_Lambda), and
 How It Turns Einstein's 8 pi into 32 pi"; creators, upload type (publication, working paper) and licence (cc-by-4.0) copied from KHS1's
