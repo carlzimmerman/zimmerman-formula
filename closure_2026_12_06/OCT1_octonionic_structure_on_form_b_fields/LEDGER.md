@@ -91,3 +91,20 @@
   associator checks, exit 1.
 - **Status: KILLED, NOT A FOLD TERM (non-zero on aspherical single-stream solutions; identically zero at a planar
   fold); as an action term FAILS P1.**
+
+## O4 (T2) Fueter-type regularity (`scripts/verify_o4_fueter.py`)
+
+- (a) 3D (Moisil-Teodorescu) operator on f = s + P: D f = -div P + (grad s + curl P) (componentwise). Not a rewriting:
+  E2 is algebraic in P and E3 is the divergence of the clock current; neither is div P = 0. As a constraint it removes
+  the law: on the static branch K rho_b = div(A - K P), so div P = 0 deletes the law's own phantom source. Spherical:
+  div P = 0 gives K P = C/r^2; with K|P| = a0 g/(a0 + g) this forces g = C a0/(a0 r^2 - C), with r g -> 0 at large r
+  (Newtonian tail, no flat curve) and no positive g inside r^2 = C/a0, against form B's r g -> sqrt(a0 G M).
+  FAILS P1 (static limit: the law is lost).
+- (b) 4D Fueter operator (d_t + D)(s + P) = 0: d_t s = div P, d_t P = -grad s - curl P; then d_t^2 P = -lap P (sympy),
+  plane waves omega^2 = -k^2: Hadamard growth (the Fueter system is elliptic, the Euclidean Cauchy-Riemann system),
+  P6(a) FAILS. Four new real fields on a first-order evolution add two canonical pairs (DOF 3 -> 5), P4 FAILS; if s is
+  identified with the clock rate instead, P still gains three first-order evolution equations, so P4 fails all the
+  same (at least one new pair).
+- Output ALL PASS, exit 0. Twin (sign of div P flipped in the 3D operator) FAILS (a1), (b1), (b2), exit 1. Checks (b3)
+  and (b4) are bookkeeping (the dispersion root and the pair count), stated as such; (b2) carries the derivation.
+- **Status: KILLED, FAILS (3D: P1, the law's halo removed; 4D: P4, DOF 5, and P6(a), Hadamard growth).**
