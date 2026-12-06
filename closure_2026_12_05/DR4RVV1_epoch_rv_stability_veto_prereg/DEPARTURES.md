@@ -205,3 +205,45 @@ This departure, like D6 and D7, postdates the Zenodo copy of the pre-registratio
 disclosed with them wherever the result is reported.
 
 No frozen threshold changes.
+
+## D9 (2026-12-06, before any bulk-derived record is used and before any epoch-RV value is read; how D8's item 2 is applied; no threshold changes)
+
+Seen, with no value read by anyone (identifiers and plan metadata only):
+- The fetch session's first row-selection check (its record `ea1rv_bulk_check.json`, origin 935019f8c3, committed
+  before its bulk run started at 23:04 UTC): four regions (413, 410, 403, 411), 0.90 GB, 310 stars already fetched
+  through DataLink. The (source_id, transit_id) lists are identical for all 310: 9,010 rows on each side, none
+  differing. The coordinating session read the record's summary fields.
+- The fetch session's plan metadata (about 23:08 UTC): the 4,450 stars already fetched are the first 4,450 in
+  source_id order; the 6,085 stars read from the bulk files sit elsewhere on the sky; only 49 fetched stars sit in
+  the 404 SINGLE files of the bulk run, all in one region, and the run does not read their rows.
+
+What D8's item 2 left open: it says "for stars already fetched through DataLink" and gives no number. The first check
+covered 310 of 4,450 (7.0 %), in four neighbouring regions. This departure states that coverage and fixes, before it
+runs, a second check that widens it.
+
+1. The first check stands as the pass D8's item 2 asked for before the bulk run. Its coverage, 310 of 4,450 stars in
+   four regions, is stated wherever the result is reported.
+2. A second identifier-only check runs after the bulk run and before the converter. Its regions are picked from plan
+   metadata alone, by this rule: take the regions that hold stars already fetched through DataLink and were not in
+   the first check; a region's HEALPix base pixel is the one its fetched stars' source_ids give (the lower one if
+   they give two); go round the base pixels that hold such regions in rising order, each time taking that pixel's
+   region with the most fetched stars not yet taken (ties: the lower region number); stop before the region that
+   would take the check's download past 3.0 GB or the fetch lane's transfer past its cap. The comparison is the first
+   check's: for each fetched star in the picked regions, the list of (source_id, transit_id) in the bulk files against
+   the DataLink list; no value is compared or printed.
+3. If the lists differ for any star in the second check, D8's item 2 applies as written: no bulk-derived record is
+   used until a further departure, committed alone, says how the difference is handled. If the cap leaves no room
+   for even one region, the second check is not run, that is stated, and 310 stays the coverage.
+4. Reported with the result, identifiers only: how many of the stars read from the bulk files have no SINGLE row. For
+   comparison, all 4,450 stars fetched through DataLink had SINGLE records. If more than 1 % of the bulk-source stars
+   (61 of 6,085) have none, a row-selection fault is suspected and no bulk-derived record is used until a further
+   departure, committed alone, says how it is handled.
+
+What does not change: everything D8 left unchanged. No epoch-RV value is read before the fetch reads DONE; the order
+converter, `--calibrate` (calibration.json committed), `--counts`, `--score` once; every threshold, the statistic and
+the calibration. The download cap and the transport limits are the fetch lane's own criteria (DR4EA1).
+
+This departure, like D6, D7 and D8, postdates the Zenodo copy of the pre-registration (DOI 10.5281/zenodo.24878866)
+and is disclosed with them wherever the result is reported.
+
+No frozen threshold changes.
