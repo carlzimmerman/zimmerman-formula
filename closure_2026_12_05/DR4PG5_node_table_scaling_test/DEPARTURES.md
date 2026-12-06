@@ -42,3 +42,29 @@ the words use c = 0.75 as section 1 freezes; the c = 0.75 biases at 1,024 / 2,04
 points, and both sets are printed side by side.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D4 (information line I2, added by the coordinating session after the stage-1 word was read; committed before any new sky or fit; information only, it changes no word, and no stage 2 follows in this lane whatever it shows)
+
+**Why:** the mean over the 100 planted skies has a sampling error of about 0.11 sigma-bar, common to every K, so a level
+near 0.2 is only about two of those errors from zero; the ladder alone cannot tell a table-independent bias from the luck
+of those 100 skies.
+
+**Skies (no data velocity):** 300 more planted skies per family, indices k = 100-399, with the same generators and their
+natural next seeds: P_TP6c by DR4PG2's `pg2_lib.make_sky` (seed 41,000,000,000 + 3 x 10,000,000 + sample x 1,000,000 + k;
+population TW0, TP6c at A = 1), K8f_TP6c by DR4PG3's `pg3_lib.make_sky3` (seed 42,000,000,000 + 5 x 10,000,000 +
+sample x 1,000,000 + k; TW0, A = 2.226). Twin: 100 P_TP6c skies with seeds k = 400-499 of the same rule but the template
+planted at A = 1.2 (an offset of +0.2 in A), fitted as if the truth were 1.
+
+**Fits:** K = 32,768 and K = 4,096 TP6c tables (rebuilt from the node histograms, which this lane had deleted after the
+ladder as regenerable: groups 0-7 are regenerated from the same seeds), tau = 0.001, c = 0.75, LC, as the ladder.
+
+**Reported, per family and K:** the bias on the original 100, on the new 300 and on all 400, each with its standard error
+(per-sky SD / sqrt(n)), in the 2,048-sky sigma-bar units of the ladder.
+
+**Read in advance (per family, at K = 32,768, on the new 300 alone):** "the new 300 alone read within 2 standard errors of
+zero" if |b| <= 2 SE; "the new 300 alone reproduce a positive level more than 2 standard errors from zero" if b > 2 SE;
+"the new 300 alone read a negative level more than 2 standard errors from zero" if b < -2 SE. Which holds is printed; no
+lane word is attached. **Twin (must show the offset):** the A = 1.2 skies, fitted at K = 32,768, must read the positive
+level more than 2 SE from zero, and their mean A-hat must lie within 2 SE of 1.2 plus the new-300 P_TP6c bias in A.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
