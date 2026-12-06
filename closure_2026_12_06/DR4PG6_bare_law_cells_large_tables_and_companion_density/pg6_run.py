@@ -220,9 +220,11 @@ def sky_job6(arg):
     return str(arg), time.time() - t0, L.rss_gb()
 
 
-def step_sky(fams):
+def step_sky(fams, nmax=None):
     jobs = [(t, f, ch) for t in L.TAGS for f in fams for ch in range((NSKY[f] + L.CHUNK - 1) // L.CHUNK)]
     n = GD.install(RUN)
+    if nmax:
+        n = min(n, nmax); RUN.guarded = GD.guard_factory(n)
     cpu, wall, peak = RUN.pool_run(sky_job6, jobs, n)
     out(f"skies {fams}: cpu {cpu:.0f} s, wall {wall:.0f} s, peak resident {peak:.2f} GB")
 
@@ -246,7 +248,7 @@ def step_stageC(cells):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--step", required=True); ap.add_argument("--K", type=int, default=4096)
-    ap.add_argument("--half", type=int, default=0); ap.add_argument("--fams", default=""); ap.add_argument("--cells", default="BLc,BLa")
+    ap.add_argument("--half", type=int, default=0); ap.add_argument("--nmax", type=int, default=0); ap.add_argument("--fams", default=""); ap.add_argument("--cells", default="BLc,BLa")
     a = ap.parse_args()
     signal.signal(signal.SIGTERM, _term)
     os.makedirs(FITS, exist_ok=True)
@@ -264,7 +266,7 @@ def main():
     elif a.step == "stageC":
         step_stageC(a.cells.split(","))
     elif a.step == "sky":
-        step_sky(a.fams.split(","))
+        step_sky(a.fams.split(","), a.nmax or None)
     out(f"[{a.step}] wall {time.time() - t0:.0f} s. " + L.HDR)
     open(os.path.join(L.HERE, f"pg6_{a.step}.out"), "a").write("\n".join(lines) + "\n")
 
