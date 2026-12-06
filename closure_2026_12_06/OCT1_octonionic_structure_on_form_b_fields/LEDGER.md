@@ -108,3 +108,15 @@
 - Output ALL PASS, exit 0. Twin (sign of div P flipped in the 3D operator) FAILS (a1), (b1), (b2), exit 1. Checks (b3)
   and (b4) are bookkeeping (the dispersion root and the pair count), stated as such; (b2) carries the derivation.
 - **Status: KILLED, FAILS (3D: P1, the law's halo removed; 4D: P4, DOF 5, and P6(a), Hadamard growth).**
+
+## O5 (T1, own addition, frozen in the criteria) unit-norm packaging (`scripts/verify_o5_unit_norm.py`)
+
+- q = (Q, K P/c), |q| = 1. With c = a0 (the theory's own unit, no new constant) on the static law branch
+  (K|P| = a0 u/(1 + u)): Q = sqrt(1 - (u/(1+u))^2). At the law's transition u = 1, 1 - Q = 1 - sqrt(3)/2 = 0.134,
+  against |Phi|/c^2 <~ 1e-5 in galaxies: a redshift four orders too large where the law is unscreened. On the
+  unscreened branch u -> infinity gives Q -> 0 (infinite lapse); inside the 25 pc screen P is suppressed, so (1c) is
+  stated for the unscreened branch only and is not used as the Solar-System reading. FAILS P1.
+- With c free: 1 - Q = (K|P|/c)^2/2 + ...; a redshift bound gives only c >= ~7e3 a0 (illustrative, Earth-orbit-size
+  1e-8 with K|P| at its ceiling a0): a bound, not a value; a0 and I1 untouched (HOSTS, NOT FORCES).
+- Output ALL PASS, exit 0. Twin (square dropped in the norm) FAILS (1a), exit 1.
+- **Status: KILLED, FAILS P1 at c = a0; HOSTS, NOT FORCES with c free.**
