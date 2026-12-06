@@ -214,8 +214,8 @@ def A9_kit_hygiene(C):
     for n, t in C["kit"].items():
         if not t: continue
         if re.search(r"/U[s]ers/|/home/\w", t): errs.append(f"{n}: home path")
-        if re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", t) and n != "EQN1_publish.py": errs.append(f"{n}: e-mail address")
-        if re.search(r"github\.com", t): errs.append(f"{n}: repository address")
+        if re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", t): errs.append(f"{n}: e-mail address")
+        if re.search(r"(?<!git-lfs\.)github\.com", t): errs.append(f"{n}: repository address")   # the Git LFS spec URL is not the repository
     return errs
 
 
