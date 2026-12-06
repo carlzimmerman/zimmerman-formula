@@ -119,4 +119,32 @@ Result:
 screen: weight 0), HBAR (the convergent-integral route: the coupling carries hbar), LEDGER DUPLICATE (K356, K083,
 K818, K843).**
 
+## B4: 2-D conformal data on a Rindler screen and on the horizon
+
+Principle (frozen): a 2-D CFT of central charge c_c on a Rindler screen at acceleration a0 carries thermal energy per
+length u2 = pi c_c (k_B T)^2 / (6 hbar c) at the Unruh temperature; partners Q1 (same CFT on the de Sitter horizon),
+Q2 (classical vacuum energy times an area), Q3 (4-D bath at the same temperature over a stated length); plus the
+trace anomaly on the horizon sphere and Cardy counting. Script `scripts/verify_b4_cft.py` (out `verify_b4_cft.out`;
+twin `verify_b4_cft_MUTATE.out`, exit 1: a planted factor 2 in u2 bit). About 64 MB. Script fault fixed before
+grading: sympy left the free-boson integral unevaluated on the first run; replaced by the Bose integral pi^2/6 checked
+numerically with mpmath; no grade had been read.
+
+Ledger rows checked: HT family (K078 L4, K495 CFG263: only-a-and-H mechanisms cannot give 1/2), HE family (K460 RT-18,
+K498 CFG264: the hbar of the 1/4), K376 (equipartition on horizon screens: MENU), K740 (van Putten: pi-odd, out).
+
+Result:
+- u2(a) = c_c hbar a^2 / (24 pi c^3): exactly one 1/pi per a^2 (the 4-D bath gives g hbar a^4 / (480 pi^2 c^7), weight
+  -2). This is the one place in the lane where a single 1/pi arises from the 2-D structure itself. It comes with hbar
+  and with the free number c_c.
+- Q1 (same CFT at the horizon's cH): hbar and pi cancel, X = c_H / (3 c_a), weight 0; equal charges give the decoy 2.894.
+- Q2 (classical partner): a0 = 3^(1/4) Lambda^(1/4) c^(11/4) / (G c_c hbar)^(1/4), 3.0e21 / 3.3e21 m/s^2 at the two
+  footings (c_c = 1), 31.5 decades high. HBAR.
+- Q3 (4-D bath over a length): length L0 drops a0 entirely (the rule becomes the false identity 20 pi c_c / g = 1);
+  lengths 1/sqrt(Lambda) and R give X = 20 pi c_c / g and 20 pi c_c / (3 g), weight +1.
+- Trace anomaly over the horizon sphere: -c_c / 3, weight 0 and a0 absent. Cardy S = 2 pi sqrt(c_c L_0 / 6) carries
+  one pi, and matching it to an area brings A / (4 hbar G).
+
+**B4: KILLED: PARITY (Q1, Q3, the anomaly), HBAR (Q2, Cardy), TRADE (c_c, c_H, g and the matching length), LEDGER
+DUPLICATE (HT family K078 / K495; HE family K460 / K498).**
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
