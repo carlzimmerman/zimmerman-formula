@@ -90,3 +90,47 @@ test bites: a clock inertia shifted by (a0^2/Lambda) mu_K^2/K would mix scales a
 **Status: KILLED** - every health condition of the action is homogeneous in a0 (a0 is the unit of the argument it
 reads), so no hyperbolicity, ghost, sound-speed, convexity or inertia condition bounds I1. Ledger rows: K177, K178,
 K280, K273, K143, K694, K699; DOF1, G8 package, RMF1 (consistent).
+
+---
+
+## C3 FOL: foliation / extrinsic curvature on de Sitter (frozen 691232003d; worked 2026-12-05)
+
+**Starting assumption.** The khronon of this action has a definite acceleration A and expansion theta in each slicing
+of de Sitter, and its law sector (which reads |A| against a0 and saturates at K|P| = a0) might be regular, or
+consistent between slicings, at one ratio a0/H only.
+
+**Script.** `scripts/verify_c3_fol.py` -> `.out` (all PASS, exit 0); `--mutate` (Newtonian H^2 r for the static
+acceleration) -> `_MUTATE.out` (2 FAIL, exit 1). A first run failed line 1 on a sympy Abs simplification (the same line
+failed in both modes, so it was a script fault, not a result); fixed by writing |A| = -N d_r ln N, rerun; both outputs
+committed are the rerun's.
+
+**Derivation, step by step.**
+1. Static slicing: N = sqrt(1 - H^2 r^2), |A| = H^2 r / sqrt(1 - H^2 r^2), theta = 0. Flat cosmological slicing:
+   N = 1, A = 0, theta = 3H. The action's own de Sitter solution (C1) is the cosmological one: there the law sector is
+   off (A = 0) and a0 is never compared with anything.
+2. On the static clock (taken as a test field): K|P| = a0 u/(1+u) -> a0 at the horizon for every a0 > 0 (P reaches W's
+   wall); the law sector's energy J(A) integrated over the static slice's proper volume diverges toward the horizon as
+   C/eps with C = 2 pi a0/(H K) > 0. So regularity (M1) holds only at a0 = 0: no positive kappa is selected.
+3. Crossover |A| = a0 at H r_x = beta/sqrt(1 + beta^2), beta = a0/H, beta^2 = 3 I1 = 3 kappa^2/(8 pi): it exists for
+   every kappa and fixes nothing.
+4. M2: the static |A| equals the cosmological theta/3 = H at H r = 1/sqrt(2), with no a0 in it.
+5. M3: identifying a0 with a slicing quantity built from H gives a0 = f H, kappa = f sqrt(8 pi/3): f = 1 -> 2.894,
+   1/2 -> 1.4472, 1/(2 pi) -> 0.4607, 2 -> 5.789, 3 -> 8.683, 1/(4 pi) -> 0.2303. 1/2 needs f = sqrt(3/(32 pi)) = 0.1727,
+   which no slicing quantity supplies. Every M3 value has kappa^2 of odd pi weight (the record's HT pi-parity, L4).
+
+**How it differs from the HT controls.** K455, K327, K392, K361, K163 identify a0 with a temperature or surface
+gravity of a test observer; here the acceleration is the khronon's own A entering W through E2, and M1 tests the action's
+own law-sector energy at the horizon. The difference does not survive: M1 selects only a0 = 0, and M3 is an HT row
+with a new label (a0 = f H). K024 (khronon universal horizon in SdS: Lambda cancels) is the nearest control and agrees.
+
+**Attacks.** Hidden assumption: the static khronon is a test field; with back-reaction the static clock is not a
+solution of E3 near the horizon at all (its law-sector energy diverges), which strengthens M1's negative. Frame: the
+answer depends on the slicing chosen, and the action's own background chooses the cosmological one, where the law is
+off. AZT1 (constant a0) and the Solar System: untouched. Circularity: none.
+
+**Decoy test.** The natural slicing set reaches sqrt(2 pi/3) (f = 1/2), the Milgrom 0.4607 (f = 1/(2 pi)) and the
+Milgrom 5.789 (f = 2), and does not reach 1/2. MENU.
+
+**Status: KILLED** - regularity of the law sector at the static horizon selects only a0 = 0, slicing consistency is
+a0-free, and identifying a0 with a slicing quantity is an HT menu (a0 = f H) that reaches three decoys and not 1/2.
+Ledger rows: K455, K327, K392, K361, K163, K024, K025, K110; KVR1 R06 / R07.
