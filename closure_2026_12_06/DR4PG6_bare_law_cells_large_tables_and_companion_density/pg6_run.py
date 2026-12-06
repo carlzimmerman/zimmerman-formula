@@ -120,10 +120,22 @@ def step_prior(K):
 
 
 def step_tables(K, half):
-    for tm in G6.TMS:
+    import shutil
+
+    def drop_prior():
+        """after the last template's part files exist: the prior-draw histograms and the copied sky inputs are no longer
+        needed (regenerable from the seeds); removed to keep work/ under 10 GB."""
+        shutil.rmtree(G6.PRIOR, ignore_errors=True)
+        for t in L.TAGS:
+            f = os.path.join(L.WORK, "prep", f"GLs_{t}.pkl")
+            if os.path.exists(f):
+                os.remove(f)
+        out("  removed work/prior (histograms) and the copied sky inputs before the last assembly (disk)")
+    for i, tm in enumerate(G6.TMS):
         tag = K if half is None else (20480 + half)
         t0 = time.time()
-        rss = G6.build_tables(tm, K if half is None else 2048, tag, half)
+        last = (i == len(G6.TMS) - 1) and half is None and K == 16384
+        rss = G6.build_tables(tm, K if half is None else 2048, tag, half, before_assemble=drop_prior if last else None)
         out(f"tables {tm} K = {K} half {half} (tag {tag}): wall {time.time() - t0:.0f} s, child peak resident {rss:.2f} GB")
         if rss > 1.5:
             raise SystemExit("table build over 1.5 GB resident")

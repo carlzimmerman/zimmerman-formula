@@ -230,10 +230,12 @@ def _assemble_child(tm, tag, parts, cfg):
                 del src
             o += nt
         os.replace(tmp, path)
+        for (t, kn) in parts:                     # this name's part files are no longer needed (disk)
+            os.remove(parts[(t, kn)] + suf + ".npy")
     return L.rss_gb()
 
 
-def build_tables(tm, K, tag=None, half=None):
+def build_tables(tm, K, tag=None, half=None, before_assemble=None):
     """NA, NCZ, SA, BA for template tm from K prior skies (half = 1 or 2: skies 0-2,047 / 2,048-4,095, K = 2,048)."""
     tag = tag or K
     if all(os.path.exists(tab6(tm, n_, tag)) for n_ in ("NA", "NCZ", "SA", "BA")):
@@ -247,11 +249,10 @@ def build_tables(tm, K, tag=None, half=None):
             with mp.get_context("fork").Pool(1) as Pp:
                 rss = max(rss, Pp.apply(_table_child, (tm, K, half, t, kn, cfg, part)))
             parts[(t, kn)] = part
+    if before_assemble:
+        before_assemble()
     with mp.get_context("fork").Pool(1) as Pp:
         rss = max(rss, Pp.apply(_assemble_child, (tm, tag, parts, cfg)))
-    for p in parts.values():
-        for suf in ("_N", "_CZ", "_S", "_B"):
-            os.remove(p + suf + ".npy")
     return rss
 
 
