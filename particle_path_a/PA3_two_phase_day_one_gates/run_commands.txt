@@ -1,0 +1,11 @@
+PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). Nothing here is the framework's theory.
+# PA3 run commands (from this folder), one process at a time, one thread, nice 17
+shasum -a 256 CRITERIA.md > CRITERIA_SHA256.txt     # frozen 2026-12-06T18:40:06Z, committed alone (82fd667a05) before any script
+cp ../PA2_local_phase_rule/pa2.py pa2_lib.py        # byte-identical copy, git blob 233562a07fe766ce3a53cab3a3108507bdfb2fd3
+/usr/bin/time -l nice -n 17 python3 pa3.py > run_main.log 2> run_time.txt        # -> pa3.out / pa3.json (exit 0; 27.6 s, 120 MB peak RSS)
+#   first run (before D1's fixes; its text kept as pa3_first_run.out, its timing as run_time_first.txt)
+/usr/bin/time -l nice -n 17 python3 pa3_p56.py > run_p56.log 2> run_time_p56.txt # -> pa3_p56.out / .json (exit 0; 34.5 s, 99 MB)
+nice -n 17 python3 pa3_oracle.py                                                 # D3 -> pa3_oracle.out / .json (a few seconds)
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../particle_path_a/PA3_two_phase_day_one_gates/PA3.lean          # exit 0, two unused-variable warnings -> compile.txt
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../particle_path_a/PA3_two_phase_day_one_gates/PA3_MUTATE.lean   # must fail: exit 1, an error inside each of the 5 theorems -> compile_MUTATE.txt
+# *.log files are git-ignored; run_main.log = pa3.out, run_p56.log = pa3_p56.out, run_main_first.log = pa3_first_run.out
