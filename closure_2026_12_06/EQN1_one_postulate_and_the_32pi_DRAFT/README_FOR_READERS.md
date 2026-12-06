@@ -10,8 +10,9 @@ states the postulate behind it (the galaxy acceleration scale is the acceleratio
 the vacuum length L = c / sqrt(G rho_Lambda)), and shows how Einstein's 8 pi becomes 32 pi = 2^2 x 8 pi. It gives the
 numbers on the record's two density footings (canonical rho_Lambda, alt rho_crit; never pooled), the measured
 coefficients on record, what would count against the postulate, and what is not established: the postulate is not
-derived, and the framework it belongs to still fails several of its own gates; its Gaia DR4 wide-binary label is
-UNDECIDED.
+derived; by the record's own count (by the author's decision) the framework it belongs to passes 10 of 16 gates, fails 5
+and leaves 1 NOT DECIDED (graded by the light cone, 9 / 6 / 1); no registered prediction has come true; its Gaia DR4
+wide-binary label is UNDECIDED, and its separate wide-binary band gate FAILS.
 
 ## What is here
 
@@ -25,8 +26,13 @@ UNDECIDED.
 
 ## What to keep in mind
 
-- The coefficient one half is FITTED. Measurements on record put 0.5 inside their ranges on some footings and outside on
-  one (the combined galaxy routes on the alt footing, 0.345 +- 0.078); the note says which.
+- The coefficient one half is FITTED. Measurements on record put 0.5 inside their ranges except one (the combined galaxy
+  routes on the alt footing, 0.345 +- 0.078, where 0.5 lies 1.63 sigma away on the record's own error; the record's
+  verdict is CONSISTENT BUT NOT DISCRIMINATING on both footings); the note says which.
+- If the postulate holds, a0 is not independent of Lambda on the canonical footing; this counts as one constant fewer
+  only once the postulate has a reason, and it has none yet.
+- The relatives table's abstract column was read by the project's coordinating session on 2026-12-06; it is not a full
+  literature search.
 - On the alt footing the quantity 8 pi G rho / c^2 is 3 H0^2 / c^2, not the cosmological constant.
 - The arXiv relatives in the note's table are given as quoted in search summaries and the record's ledger, not re-derived.
 

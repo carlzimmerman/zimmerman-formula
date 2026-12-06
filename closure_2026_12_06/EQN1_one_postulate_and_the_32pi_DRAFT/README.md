@@ -13,13 +13,19 @@ The first is answered by the chain in section 3 of the note; the note is the sec
 
 ## What it is
 
-A 4-page note, `EQN1_one_postulate_and_the_32pi_2026.pdf`: the equation a0 = (1/2) c sqrt(G rho_Lambda) =
+A 5-page note, `EQN1_one_postulate_and_the_32pi_2026.pdf`: the equation a0 = (1/2) c sqrt(G rho_Lambda) =
 c^2 sqrt(Lambda / (32 pi)), boxed; the postulate in plain words (the galaxy acceleration scale is the acceleration whose
 horizon, c^2 / a0, lies at twice the vacuum length L = c / sqrt(G rho_Lambda)); the chain back to 32 pi = 2^2 x 8 pi
 through Einstein's rho_Lambda = Lambda c^2 / (8 pi G); the numbers on both footings (never pooled); the measured
 coefficients on record, with which ranges contain 0.5 and which do not; what it predicts; what it means for general
 relativity; what is and is not established; earlier statements and relatives. A postulate and its consequences, not a
 derivation; the one half was first found by fitting and stays FITTED; the Gaia DR4 wide-binary label is UNDECIDED.
+
+Title (revised after the independent review): "One Postulate for the Galaxy Acceleration Scale: a0 = (1/2) c sqrt(G
+rho_Lambda), and How It Turns Einstein's 8 pi into 32 pi". The file name stem is unchanged.
+
+**Revision.** The independent review (`REVIEW_INDEPENDENT.md`, 233e52e7e6: 3 MUST FIX, 8 SHOULD FIX, 6 NOTE) and the
+coordinating session's decisions and items (a)-(f) are answered item by item in `REVIEW_RESPONSE.md`.
 
 **Pinned commit.** Every number and quoted word is read by `EQN1_sources.py` with `git show` at origin/main
 `5aec09fa8e97e2021ae64fd979d9bf7ecbd8f64e` (the local branch had diverged from origin by replayed commits; origin was
@@ -34,9 +40,9 @@ check K4 reproduces the record's a0 (TCN1 `RESULT.md` line 5). The light-year is
 
 | command | what it does |
 |---|---|
-| `nice -n 17 python3 -I -B closure_2026_12_06/EQN1_one_postulate_and_the_32pi_DRAFT/EQN1_sources.py` | reads 56 facts from git at the pin, derives 29 SI values; writes `EQN1_facts.json` |
+| `nice -n 17 python3 -I -B closure_2026_12_06/EQN1_one_postulate_and_the_32pi_DRAFT/EQN1_sources.py` | reads 90 facts from git at the pin, derives 32 SI values; writes `EQN1_facts.json` |
 | `nice -n 17 python3 -I -B closure_2026_12_06/EQN1_one_postulate_and_the_32pi_DRAFT/EQN1_build.py` | macros, the PDF (tectonic, SOURCE_DATE_EPOCH 2026-12-06), `EQN1_archive_2026.zip`, `EQN1_archive_manifest.json`; `EQN1_build.out` ends `BUILD: FINAL`; a second run gives the same bytes |
-| `... EQN1_audit.py` / `... EQN1_audit.py --twin` | `EQN1_audit.out` (11 checks; prints the Zenodo description in full) / `EQN1_audit_twins.out` (37 planted errors, each must bite) |
+| `... EQN1_audit.py` / `... EQN1_audit.py --twin` | `EQN1_audit.out` (11 checks; prints the Zenodo description in full) / `EQN1_audit_twins.out` (52 planted errors, each must bite) |
 | `python3 closure_2026_12_06/EQN1_one_postulate_and_the_32pi_DRAFT/EQN1_reader.py` | the readers' 27-line check: every number of the table and the 32 pi chain from c, G and the two densities (`EQN1_reader.out`) |
 | `cd fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_12_06/EQN1_one_postulate_and_the_32pi_DRAFT/EQN1.lean` | the Lean check: `compile.txt` (exit 0, 3 theorems, no sorry); the same for `EQN1_MUTATE.lean` gives `compile_MUTATE.txt` (exit 1, every theorem fails) |
 | `nice -n 17 python3 -I -B closure_2026_12_06/EQN1_one_postulate_and_the_32pi_DRAFT/EQN1_publish_refusal_test.py` | `EQN1_publish_refusal_test.out`: with no decision file present, every path refuses; no network, no token |
@@ -48,7 +54,7 @@ README stay out of it.
 ## The deposit part (DRAFT, NOT PUBLISHED)
 
 `EQN1_zenodo_metadata.json`: title "One Postulate for the Galaxy Acceleration Scale: a0 = (1/2) c sqrt(G rho_Lambda), and
-Why the Constant Is 32 pi"; creators, upload type (publication, working paper) and licence (cc-by-4.0) copied from KHS1's
+How It Turns Einstein's 8 pi into 32 pi"; creators, upload type (publication, working paper) and licence (cc-by-4.0) copied from KHS1's
 metadata; version 1.0, a NEW standalone record; related identifiers ("references"): KHS1 (10.5281/zenodo.24827962),
 Premise A Is a Unit (10.5281/zenodo.24752747), the June 2026 record (10.5281/zenodo.20670670). The description's first
 sentence says this is a postulate and not a derivation. Two files to deposit: the PDF and the archive.
@@ -80,10 +86,14 @@ owner must write the decision file himself, or approve its exact text, before it
 - "The June 2026 record": the top-level README lists many June 2026 records; the note cites the one its badge labels
   "Falsification Map (June 2026)", the earliest June title carrying the formula a0 = c^2 sqrt(Lambda/32 pi)
   (10.5281/zenodo.20670670, README line 962 at the pin).
-- "The fold of its clock field": read as gate G0b, the joint (rule 6), where the falling clock field turns into the
-  standing halo; ARA3's gate table line 39 grades it FAILS ("rules 5 (hot branch) and 6 (the joint)").
+- "The fold of its clock field": read as gate G0, the joint (rule 6), where the falling clock field turns into the
+  standing halo; after the revision the note names the five failing gates in RTS1's words (lines 338-345).
 - The footings' a0 differ by a factor 1.209 (0.082 dex): the alt value is 20.9 % above the canonical one (18.9 % of
   their mean). The note prints the factor and the half gap (0.041 dex, about 10 %), not a single percentage.
+- The kernel systematic (CFG493 line 18, 0.06 to 0.09 dex; 0.417 to 0.489 is 0.069 dex) is printed as "comparable to
+  the whole footing gap and larger than half of it", not "larger than the gap": its lower end is below 0.082 dex.
+- The relatives table's abstract column comes from the coordinating session's reading of the four arXiv abstract pages
+  on 2026-12-06; this lane had no web access and did not re-check it.
 - The record's own menus already hold a Rindler horizon at L (ISO1 F2, KME1 F4, factor 1); the note says the postulate
   puts it at 2L and that this restates the factor one half rather than giving a reason for it.
 
