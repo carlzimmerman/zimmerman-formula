@@ -110,7 +110,7 @@ Each configuration is l1 or l2 at eps 0.1. The runs SHK1 dropped (T-EOS2 and T-G
 - **In the ten BOUNDED AND CONVERGED configurations:**
   - G_ns 0.77-1.34, the same on both ladders;
   - G_F 0.93-1.01 and S_l / eps 0.97-1.01 where converged;
-  - K falls 2.3-2.6x per angular doubling, so no grid mode.
+  - K falls 2.2-3.4x per angular doubling, so no grid mode.
 - **b0.8 A l2:**
   - radial G_F reads 1.0058, 0.9964, 0.9798, with the steps growing. The angular ladder converges (1.0058, 1.0018,
     1.0014).
