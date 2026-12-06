@@ -214,3 +214,34 @@ premise A's factor, G-type is a MENU. 1/sqrt(pi) is reached by no class with a r
 without X a MENU.** Under the frozen rule this does not lift the lane word: the record already holds this conditional
 (KFP1 T6). Kept as an in-action selection rule. Ledger rows: K614, K843, K848, L4 / LN5 / CFG263; KFP1, KVR1, STR1,
 "Premise A Is a Unit".
+
+---
+
+## C6 ONE: one energy scale for the clock sector (frozen 691232003d; worked 2026-12-05)
+
+**Starting assumption.** The stiffness scale b of F and the law's energy scale a0^2/K of W are one scale of the clock
+sector, b = r a0^2/K with r fixed by the action's own structure; with b = rho_DE adopted this fixes I1.
+
+**Script.** `scripts/verify_c6_one.py` -> `.out` (all PASS); `--mutate` -> `_MUTATE.out` (2 FAIL, exit 1). The first
+twin (rho_DE written as Lambda/K) did not bite, because kappa(r) = sqrt(4 pi / r) does not depend on how rho_DE is
+written; it was replaced, before any result was graded, by a planted G = K/(8 pi), which bites. Both outputs committed
+are from the replaced twin; the change is stated in the script's docstring.
+
+**Derivation, step by step.**
+1. b = r a0^2/K and b = rho_DE give a0^2 = K rho_DE / r, so kappa^2 = a0^2/(G rho_DE) = 4 pi / r.
+2. R_nat (frozen): r = 1 (equal energy scales) -> kappa = 2 sqrt(pi) = 3.5449 (KAV1's exponential-carrier value);
+   sqrt(K b) = a0 (the acceleration scale of b equals a0) -> r = 1 again, 3.5449; a saturated P (|P| = a0/K) over the
+   de Sitter radius giving a charge (a0/K) H = b -> kappa = sqrt(6 pi) = 4.3416. All outside every measured window.
+3. 1/2 needs r = 16 pi, which carries pi (C5: a weight-0 r cannot give 1/2).
+
+**Attacks.** Hidden assumption: that b = rho_DE is a real identification rather than a convenient scale (KAV1: it is
+ADOPTED, not derived; it equals rho_DE only at kination in the clock-as-dark-energy reading). Background: the onset of
+F (Pi ~ b) is never reached on the screened side, where gamma_L F' >> 1 sets in at Pi ~ 2/(K L*^2), about 1e16 rho_DE
+(I3 = 6.5e-17), so the "one scale" has no dynamical role in the screen as run. Circularity: none. Windows: MISS.
+
+**Decoy test.** Over rational r of height <= 32: r = 6 gives sqrt(2 pi / 3) and r = 3/8 gives 5.789 (Milgrom 2H);
+no rational r gives 1/2. A MENU that reaches two decoys.
+
+**Status: KILLED** - the natural one-scale matchings give kappa = 3.545 or 4.342 (MISS on both footings' windows), 1/2
+needs r = 16 pi, and rational r reaches the decoys sqrt(2 pi/3) and 5.789. Ledger rows: KAV1 R2 (3.545, exponential
+carrier), K595 (the stiffness term's own vacuum: TRADE with L*), K665.
