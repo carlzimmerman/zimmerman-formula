@@ -1,0 +1,11 @@
+PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). Nothing here is the framework's theory.
+(a) C^2 at O(e^2) = 0; paste's (16/3)(Phi'' - Phi'/r)^2 minus it = -16*(r*Derivative(Phi(r), (r, 2)) - Derivative(Phi(r), r))**2/(3*r**2) -> IDENTITY FAILS
+    point mass Phi = -GM/r: C^2 = 0 (paste: 48 G^2 M^2 / (c^4 r^6))
+(b) with the source outside r_s only: chi'(r) = log((r/r_s)**(4*sqrt(3)*GM/r**2));  chi(r) = Piecewise((4*sqrt(3)*GM*(log(r_s/r) - 1)/r, Ne(1/r, 1) & ((r < 1) | (1/r < 1))), (4*sqrt(3)*GM*(meijerg(((), (1, 1, 2)), ((0, 0, 1), ()), r) - meijerg(((1, 1), (2,)), ((1,), (0, 0)), r) + log(r_s))/r, Ne(1/r, 1)), (4*sqrt(3)*GM*Integral((log(r_s) - log(rr))/rr**2, (rr, r, oo)), True))
+    chi(r) / (Phi(r) = -GM/r) = Piecewise((4*sqrt(3)*(1 - log(r_s/r)), Ne(1/r, 1) & ((r < 1) | (1/r < 1))), (-4*sqrt(3)*(meijerg(((), (1, 1, 2)), ((0, 0, 1), ()), r) - meijerg(((1, 1), (2,)), ((1,), (0, 0)), r) + log(r_s)), Ne(1/r, 1)), (-4*sqrt(3)*r*Integral((log(r_s) - log(rr))/rr**2, (rr, r, oo)), True))  : depth |Phi| times 4 sqrt(3) (1 + ln(r / r_s)); r_s (where the source starts) is not fixed by the operator
+(c) dwarf: M 1e+08 Msun, r 1.0 kpc, inner radius r_s 0.3 kpc (stated): |Phi|/c^2 4.79e-09, |chi| 7.31e-08, |chi| / depth 15.3; r_s x 0.1 -> 31.2; |C| = Lambda at r = 68 kpc
+(c) Milky-Way-like: M 6e+10 Msun, r 30.0 kpc, inner radius r_s 3.0 kpc (stated): |Phi|/c^2 9.57e-08, |chi| 2.19e-06, |chi| / depth 22.9; r_s x 0.1 -> 38.8; |C| = Lambda at r = 574 kpc
+(c) cluster: M 1e+14 Msun, r 1000.0 kpc, inner radius r_s 50.0 kpc (stated): |Phi|/c^2 4.79e-06, |chi| 1.32e-04, |chi| / depth 27.7; r_s x 0.1 -> 43.6; |C| = Lambda at r = 6804 kpc
+(d) FLRW: C = 0 so the source sqrt(0 + eps^2) - eps = 0: background untouched (and chi = const is a solution).
+    linear order with eps > 0: source = deltaC**2/(2*eps) : second order in delta C, so chi is not sourced at linear order.
+    eps = 0: source = |delta C| = Abs(deltaC): first order, not differentiable at delta C = 0 (d/d deltaC = sign); linear perturbation theory does not exist
