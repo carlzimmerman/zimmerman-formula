@@ -160,17 +160,13 @@ def table_path(tag):
     return L.tab4(TM, "NA", tag)
 
 
-def build(tag, swap=None):
-    """NA for the tag's skies (DR4PG1's smooth_tables); swap = (i, j) exchanges two nodes (the mutation twin)."""
+def _build_child(tag, swap, path):
     from numpy.lib.format import open_memmap
-    path = table_path(tag) if swap is None else os.path.join(L.TAB4, f"{TM}_twin_NA.npy")
-    if os.path.exists(path):
-        return path
-    os.makedirs(L.TAB4, exist_ok=True)
     cfg = RUN.G["cfg"]
     n = sum(len(cfg[t]["idx"]) for t in L.TAGS)
     Kn = len(NODES)
-    mm = open_memmap(path[:-4] + ".tmp.npy", mode="w+", dtype=np.float32, shape=(n, L.NG, Kn, 3))
+    tmp = path[:-4] + ".tmp.npy"
+    mm = open_memmap(tmp, mode="w+", dtype=np.float32, shape=(n, L.NG, Kn, 3)); del mm
     o = 0
     for t in L.TAGS:
         nt = len(cfg[t]["idx"])
@@ -178,11 +174,28 @@ def build(tag, swap=None):
             src = kn if swap is None else (swap[1] if kn == swap[0] else swap[0] if kn == swap[1] else kn)
             c = counts(tag, src, t)
             d0, d1, d2 = P.smooth_tables(c, NSK[tag], L.Q.HK / L.DX)
-            mm[o:o + nt, :, kn, :] = np.stack([d0, d1, d2], -1).astype(np.float32)
+            blk = np.stack([d0, d1, d2], -1).astype(np.float32)
             del c, d0, d1, d2
+            mm = np.load(tmp, mmap_mode="r+")
+            mm[o:o + nt, :, kn, :] = blk
+            mm.flush(); del mm, blk
         o += nt
-    mm.flush(); del mm
-    os.replace(path[:-4] + ".tmp.npy", path)
+    os.replace(tmp, path)
+    return L.rss_gb()
+
+
+def build(tag, swap=None):
+    """NA for the tag's skies (DR4PG1's smooth_tables), built in a child process that writes one node and sample at a time
+    and exits (bounded resident memory); swap = (i, j) exchanges two nodes (the mutation twin)."""
+    path = table_path(tag) if swap is None else os.path.join(L.TAB4, f"{TM}_twin_NA.npy")
+    if os.path.exists(path):
+        return path
+    os.makedirs(L.TAB4, exist_ok=True)
+    with mp.get_context("fork").Pool(1) as Pp:
+        rss = Pp.apply(_build_child, (tag, swap, path))
+    print(f"  table {tag} built; child peak resident {rss:.2f} GB", flush=True)
+    if rss > 1.5:
+        raise SystemExit(f"table build reached {rss:.2f} GB resident (> 1.5): stopped")
     return path
 
 
