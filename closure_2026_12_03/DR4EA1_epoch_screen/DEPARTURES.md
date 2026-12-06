@@ -498,6 +498,17 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
    - The converter is committed here before any epoch-RV value is read. It refuses to run on real data unless the
      fetch reads DONE and the file is committed and unchanged.
 
+7. **A disk-floor stop and a restart.**
+   - The fetch stopped itself at 17:54:00 UTC on 12-06 ("free disk 149.4 GB < 150 GB"; df read 145.9 GB at 17:54:23),
+     after 89 of 211 batches of each product: 4,450 of 10,535 stars, all with SINGLE records (174,896 rows), one with a
+     DOUBLE record. ESA had answered HTTP 503 at 17:44, its first 503s.
+   - The cause was swap (14.3 GB), from the coordinating chat's compute lanes while the owner's local model held about
+     22 GB. The RV data were 19 MB. The coordinating chat paused its lanes at 17:55 UTC.
+   - Free disk then held at or above 155 GB (df) for 10 minutes, and the fetch was restarted with the same command and
+     limits from its manifest at 18:09:55 UTC (pid 21307), as the lead's call (precedents D-EA1-L02, L06). It met HTTP
+     503 at once.
+   - This run uses `ea1rv_fetch.py` as revised by D-EA1-L14.
+
 ## D-EA1-L14 (lead, 2026-12-06 about 08:30 UTC, phase A paused): three races in the fetch's bookkeeping fixed before phase A resumes
 
 1. **Found** while testing the epoch-RV fetch (D-EA1-L13 item 4). No rule, limit, order or word changes; bookkeeping only.
