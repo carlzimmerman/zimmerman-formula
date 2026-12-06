@@ -235,3 +235,31 @@ readings K203, K361; HT pi-parity L4).** Useful as an explanation: S2's scale c^
 holding speed reaches c, is where the horizon decoys live; any horizon matching lands in the odd pi-weight class.
 
 ---
+
+## H6 (own): dust-stiffness holding of the cold component, the G0 Jeans branch (frozen a8c966c522; worked 2026-12-06)
+
+**Starting assumption.** The cold component is held against its own Jeans collapse (the branch the G8 package charges
+to G0) by the dust stiffness. The stiffness carries c (mu_K c is a rate), so a holding condition set at the law's scale
+might tie mu_K, and through it a0, to the vacuum.
+
+**Script.** `scripts/verify_h6_stiffness_hold.py` -> `.out` (6 / 6 PASS, exit 0); `--mutate` (P = (mu^2/(2K))(Q - 1)^3)
+-> `_MUTATE.out` (2 FAIL, exit 1).
+
+**Derivation.** Clock dust as a k-essence of the clock rate, P(Q) = (mu_K^2/(2K))(Q - 1)^2: n = (mu^2/K)(Q - 1),
+rho = (mu^2/(2K))(Q^2 - 1), p = P. Known answers reproduced: c_s^2 = (Q - 1)/Q (DOF1; FBC1 C2); the Jeans wavenumber
+k_J^2 = K rho / c_s^2 = mu_K^2 Q (Q + 1)/2 -> mu_K^2 at Q -> 1 (JCL1 [N39]). The holding condition k < k_J is
+density-free at leading order and contains no a0 (BLIND). Tying the holding scale to the law, mu_K = n a0 / c^2
+(n = 1/2, 1, 2), gives mu_K = 1.6e-5 to 7.8e-5 per Mpc on both footings: 1e-14 of P9's mu_K and 1e-7 of the early-dust
+line mu_K >= 198 per Mpc (FBC1 C4 / C5), so the dust would not be cold at z = 3400 (FAILS); and it would trade kappa
+for I4 = mu_K^2 / Lambda = n^2 kappa^2 / (8 pi) (KDL1 C4), chosen after the data at P9 (I4 = 9.6e24).
+
+**Attacks.** Hidden assumption: Newtonian Jeans with the gravitating density rho (relativistic corrections are
+O(Q - 1)); the action's -K rho mixing term (KSC1) is the record's; no a0 appears in it at quadratic order (KDL1 C2).
+Circularity: none. Footings: given per footing above.
+
+**Decoy test.** No number for kappa (BLIND).
+
+**Status: KILLED (BLIND: the stiffness holding condition is a0-free; TRADE for I4 if mu_K is tied to a0; FAILS the
+cosmological early-dust line when it is).** Ledger rows: K104 (vacuum Jeans frequency is 0), K346, K595; JCL1 [N39].
+
+---
