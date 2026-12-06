@@ -471,3 +471,29 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
    sees. ESA's file format for these products is therefore not yet seen. If the first response is not ECSV / CSV with
    a `source_id` column, the fetch fails its parse five times and STOPS, keeping nothing (a safe failure); the parser is
    then adapted under a further departure.
+6. **The run, the format, and the converter.**
+   - The fetch started at 21:08:57 UTC on 12-05. ESA refused nearly everything overnight: one empty DOUBLE batch
+     (HTTP 200, 0 bytes) at 21:10, and six cool-down resumes, within the cap of 8. Delivery resumed at about 08:12 UTC on
+     12-06. By 08:20: 20 RS batches, 1,000 of 1,000 stars with records; 21 RD batches, all empty.
+   - The SINGLE product's format was seen from one file's ECSV header only (column names, types, units, descriptions;
+     no data row printed). Four points beyond DR4RVV1's D5 went to the coordinating chat, which committed them as
+     DR4RVV1 departure D6 (origin 3c9b3dcde5) before the converter was written:
+     - `rv_assumed_sb2` is set per transit;
+     - `obs_time_rv` is in days, so t_yr = obs_time_rv / 365.25;
+     - valid rows with unusable values are dropped, invalid rows are kept with nan;
+     - duplicates are kept once, or the converter stops if the copies differ.
+   - The converter `ea1rv_convert.py` transcribes D5 and D6. Three readings of the lead's, stated in its docstring
+     before any value:
+     - an empty `rv_invalid_reason` is read as 0 and counted;
+     - an empty or unreadable `rv_validity_flag` stops it;
+     - the star-level `rv_assumed_sb2` and bit-62 flags use every row except bit-15 rows, and the report counts the
+       stars whose flag comes only from bit-11 rows.
+   - Tests (`test_ea1rv_convert.py`, output `test_ea1rv_convert.out`; synthetic files only; also reads the output with
+     DR4RVV1's own `rvv1_score.read_epochs`): 23 of 23.
+   - Twins: each fails the test aimed at it:
+     - dropping invalid rows without a finite RV fails C1's nan check and the reader check;
+     - removing the per-star unit guard fails H1;
+     - setting `invalid_scatter` from bit 9 regardless of validity fails C1's valid-bit-9 check.
+     Each twin also fails G1 only because a copy outside the repository cannot find the real data folder.
+   - The converter is committed here before any epoch-RV value is read. It refuses to run on real data unless the
+     fetch reads DONE and the file is committed and unchanged.

@@ -1,0 +1,42 @@
+== the converter (ea1rv_convert.py)
+C1 the full rule set on synthetic files
+  PASS C1 exit 0
+  PASS C1 bit-15 rows dropped (2), bit-11 rows dropped (4)
+  PASS C1 valid rows with an unusable value dropped (2)
+  PASS C1 invalid rows kept with nan (1005: 8 rows, 2 nan), counted by bit 8
+  PASS C1 invalid_scatter = invalid AND bit 9 (1006: 4)
+  PASS C1 identical duplicates kept once (1010: 6 rows; 6 counted)
+  PASS C1 double_lined = {1007 sb2, 1008 bit62, 1009 DOUBLE, 1011 sb2 on a bit-11 row}
+  PASS C1 assumed_sb2 only from bit-11 rows reported (1)
+  PASS C1 invalid with no reason (1), empty sb2 flag counted (1)
+  PASS C1 t_yr = obs_time_rv / 365.25
+  PASS C1 star with no rows (1012) reported; DOUBLE batches with records 1 of 2
+  PASS C1 double_lined_sources.csv has every requested star and n_sb2_true / n_rows
+  PASS C1 valid rows with bit 62 counted (6); a valid bit-9 row is used, not invalid_scatter
+  PASS C1 DR4RVV1's reader (rvv1_score.read_epochs) reads the output as written
+C2 a whole sample with no DOUBLE record: the sentence at the top of the report
+  PASS C2 report starts with the no-DOUBLE sentence
+H1-H7 guards: each stops and writes nothing
+  PASS H1 STOPPED, nothing written (span more than 2,200 d)
+  PASS H2 STOPPED, nothing written (the whole sample spans)
+  PASS H3 STOPPED, nothing written (two copies differ)
+  PASS H4 STOPPED, nothing written (missing)
+  PASS H5 STOPPED, nothing written (rv_validity_flag is '')
+  PASS H6 STOPPED, nothing written (missing)
+  PASS H7 STOPPED, nothing written (were not requested)
+G1 the real run refuses while the epoch-RV fetch is not DONE (reads FETCH_STATE only)
+  PASS G1 STOPPED: the fetch is not DONE
+RESULT: 23 PASS, 0 FAIL
+== twin m1: invalid rows without a finite RV dropped
+  FAIL C1 invalid rows kept with nan (1005: 8 rows, 2 nan), counted by bit 8 
+  FAIL C1 DR4RVV1's reader (rvv1_score.read_epochs) reads the output as written 
+  FAIL G1 STOPPED: the fetch is not DONE 
+RESULT: 20 PASS, 3 FAIL
+== twin m2: per-star unit guard removed
+  FAIL H1 STOPPED, nothing written (span more than 2,200 d) 0
+  FAIL G1 STOPPED: the fetch is not DONE 
+RESULT: 21 PASS, 2 FAIL
+== twin m3: invalid_scatter from bit 9 regardless of validity
+  FAIL C1 valid rows with bit 62 counted (6); a valid bit-9 row is used, not invalid_scatter 
+  FAIL G1 STOPPED: the fetch is not DONE 
+RESULT: 21 PASS, 2 FAIL
