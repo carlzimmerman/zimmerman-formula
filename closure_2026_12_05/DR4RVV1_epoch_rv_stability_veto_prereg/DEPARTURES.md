@@ -91,3 +91,56 @@ source flag `rv_assumed_sb2`; the DOUBLE product. The converter is a transcripti
 5. `source_validity.csv` is NOT written: the product has per-transit flags, so section 2's per-transit rule applies and
    D2's source-level fallback is not used.
 No frozen threshold changes (N_MIN 5, span 2.0 yr, 99 % / 99.5 % / 4 sigma lines, C1-C4, words).
+
+## D6 (2026-12-06, before any epoch-RV value is read; after the SINGLE product's file header was seen; transcription only, no threshold changes)
+
+Seen, as relayed by the fetch session (which read the ECSV header only; the coordinating session has opened no epoch
+file): the SINGLE product's column names, types, units and descriptions; the row counts of its first two batches (50
+of 50 stars with records in each; 1,543 and 1,620 transit rows); every DOUBLE batch so far answered with an empty
+body. No data row and no value of any column was printed or read. The header differs from D5's assumptions in four
+places, so the converter's mapping is fixed here before it is written.
+
+Columns the converter reads from SINGLE: `source_id`, `transit_id`, `rv_validity_flag` (bool), `rv_invalid_reason`
+(int64 bit mask), `rv_assumed_sb2` (bool, per transit), `radial_velocity` (km/s, barycentric frame, used as given),
+`radial_velocity_error` (km/s), `obs_time_rv` (d). No other SINGLE column enters any line.
+
+1. **`rv_assumed_sb2` is per transit, not a source flag** (D5 item 4 assumed a source-level flag). A star counts as
+   assumed double-lined if ANY of its SINGLE rows has the flag true: the same "any transit" form D5 item 4 already
+   uses for bit 62. An empty flag counts as false and is counted. `double_lined_sources.csv` gains two columns,
+   `n_sb2_true` and `n_rows`, beside `in_double, assumed_sb2, bit62`. The union rule of D5 item 4 is unchanged.
+2. **Time.** `t_yr = obs_time_rv / 365.25`. The scorer uses t only as the span of the valid transits and as
+   t - mean(t) (`rvv1_lib.star_test`), so the zero point of `obs_time_rv` does not matter. `obs_time_bary_corr` is NOT
+   added: it is at most about 0.006 d against a 2.0 yr line, and leaving it out removes any dependence on a second
+   column's unit and sign. Unit guard, run inside the converter: if any star's `obs_time_rv` values span more than
+   2,200 d (6.0 yr; DR4 covers 66 months), or the whole sample spans less than 1,000 d, the converter stops and
+   writes nothing (the unit is then not days, and the 2.0 yr evaluability line could not be applied).
+3. **Rows whose values cannot be used.** After D5 item 1's drop of bit-15 and bit-11 rows:
+   - a row with `rv_validity_flag` TRUE whose `radial_velocity`, `radial_velocity_error` or `obs_time_rv` is empty or
+     not finite, or whose error is <= 0, is DROPPED and counted ("valid flag, unusable value"), as D5 item 1 drops
+     rows that carry no RV. One such row would otherwise make the star's chi2 not a number;
+   - a row with `rv_validity_flag` FALSE is KEPT whatever its value columns hold, and empty or non-finite values are
+     written as `nan`. The scorer never uses the values of an invalid row; it uses only the count of rows and the
+     count with `invalid_scatter`, which D5 item 3 defines from the flag and bit 9 alone. Dropping such rows for a
+     missing value would silently switch off the ">= 50 % invalid_scatter -> ACTIVE" line if the archive blanks the
+     velocity of invalidated transits. The converter reports how many invalid rows have no finite velocity, by bit.
+4. **Duplicates, the DOUBLE product, unused columns.**
+   - A (`source_id`, `transit_id`) present more than once (a batch and its retry) is kept once. If two copies differ
+     in any column the converter reads, the converter stops and writes nothing.
+   - `in_double` = the star's `source_id` appears in a DOUBLE file (D3 item 1), taken from the source_id column of the
+     DOUBLE files as the fetch manifest lists them; an empty body is "no record" for that batch. No other DOUBLE
+     column is read. The converter reports the number of DOUBLE batches with records and the cross-count of
+     `in_double`, `assumed_sb2` and `bit62`. If the whole sample returns no DOUBLE record, that sentence is printed
+     at the top of the converter's report and of `--counts`; the union with the two flags still stands, and no line
+     changes.
+   - Not used, because D1-D5 name none of them: `radial_velocity_status`, `outlier_status`,
+     `rv_outlier_probability`, `rv_outlier_condition` (bit 9 carries outliers), `raw_radial_velocity_error`,
+     `radial_velocity_mc_error`, `rad_vel_bary_corr`, `obs_time_bary_corr`, `rv_systematic_corr`, and every `vbroad`,
+     `grvs`, emission-line and signal-to-noise column. The converter may print value counts of the two status
+     columns as information; they enter no line.
+
+Stated limits of this entry: it was written after the header and two row counts were known, and before any value. If
+the DOUBLE product's columns, once seen, do not carry `source_id`, or any column named above is missing from a later
+batch, a further departure is committed alone before the converter runs on it.
+
+No frozen threshold changes (N_MIN 5, span 2.0 yr, 99 % / 99.5 % / 4 sigma lines, C1-C4, words). The converter is
+committed before any value is read, as section 1 requires.
