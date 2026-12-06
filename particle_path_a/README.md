@@ -34,6 +34,7 @@ only: `closure_2026_11_30/OWNER_DECISION_2026-11-30_PATH_A_PARTICLE_LIFT.md` (co
 |---|---|---|
 | PA1 | `PA1_phonon_sector_triage/` | Feasibility triage on paper: can a Legendre + Pi^6 phonon sector of a two-phase dark medium be healthy, give the a0 law, pass Cassini and MICROSCOPE, leave a pressureless medium at z = 1100 and in hot clusters, and say what fixes a0? |
 | PA2 | `PA2_local_phase_rule/` | Candidate R in the reverse phase order with a local rule (condensed where T_medium(r) < T_c(rho(r)) of an ideal Bose gas; new constant: the medium's mass m). Does one m pass QX28's ellipticals, X-COP and groups gates together, keep the galaxies on the law, and stay entropy-consistent and dust-like early? |
+| PA3 | `PA3_two_phase_day_one_gates/` | As a class, can a two-phase dark medium pass the hot-system gates with one phase rule (rho > C sigma^n, or Newtonian acceleration below g_c) and few constants while unlike baryonic matter, and what do its core's own gravity (P5) and lensing (P6) do? Word: NO RULE IN THIS FAMILY SORTS THEM (both footings) |
 | PA4 | `PA4_vacuum_scale_coincidence/` | Postulate that the dark medium's superfluid scale is the dark-energy scale (Lambda_s^4 = rho). With alpha fixed by a0 and m by QX28's K_min, does it reproduce the record's other numbers (v*, L*, the core, the early-universe Jeans line), or contradict them? |
 
 kappa = 1/2 and 5.41 FITTED. Adopts nothing.
