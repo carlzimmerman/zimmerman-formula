@@ -166,3 +166,42 @@ batches of 50 stars are therefore the expected answer, and a whole-sample count 
 fault of the retrieval. D6 item 4's sentence is still printed if it happens.
 
 No frozen threshold changes.
+
+## D8 (2026-12-06, before any epoch-RV value is read; a second source for the same product; no threshold changes)
+
+Seen, with no data row and no value read by anyone:
+- ESA's DataLink data server answered HTTP 503 from 17:44 UTC on 2026-12-06. The fetch stopped at 89 of 211 SINGLE
+  batches (4,450 of 10,535 stars) and restarted at 22:53 UTC.
+- The coordinating session's listing of folder names in ESA's bulk repository (21:15 to 21:17 UTC, names only).
+- The fetch session's report (about 21:20 UTC), from the two size listings and one file footer:
+  `Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/` is Parquet with the same 32 columns, in the same order, as the
+  DataLink SINGLE files (the integer widths of columns this lane does not read differ); every column D6 uses is
+  there; 2,160 files, 319.5 GB, in 1,788 sky regions; the 6,085 stars not yet fetched sit in 304 files, 74.9 GB;
+  `RvsEpochParametersDouble/` is about 0.1 GB in all.
+
+The owner's words, coordinating chat, 2026-12-06, verbatim: "try the download again too" (about 20:53 UTC); "try rv
+download" (about 21:08); "any other mirror or anywhere that has it?" (about 21:12); and, after he was shown the bulk
+route, its size and the higher download cap it needs: "we need RV rigorously bro quit holding me back" (about 22:54).
+
+What changes (the source of the records only):
+1. Stars not yet fetched through DataLink may be read from the bulk files of the same two products (SINGLE and
+   DOUBLE). Stars already fetched through DataLink stay as fetched. Each star's records come from exactly one source,
+   and the fetch session's ledger names the source of every star.
+2. Before any bulk-derived record is used, the row-selection check must pass: for stars already fetched through
+   DataLink, the list of (source_id, transit_id) in the bulk files equals the DataLink list exactly. Identifiers only
+   are compared; no value is compared or printed. If the lists differ for any star, the bulk source is not used until
+   a further departure, committed alone, says how the difference is handled.
+3. Bulk-derived records are written to batch files with the same columns as the DataLink batches, so the converter
+   (origin 6b9109be36) runs unchanged. D5, D6 and D7 apply to every row whatever its source. DOUBLE membership (D6)
+   is taken by source_id from the same source as the star's SINGLE records.
+4. The result states how many stars and pairs came from each source. A split of the score by source, if printed, is
+   information only; the registered statistic is the one over the whole sample.
+
+What does not change: no epoch-RV value is read before the fetch reads DONE; the order converter, `--calibrate`
+(calibration.json committed), `--counts`, `--score` once; every threshold, the statistic and the calibration. The
+download cap and the transport limits are the fetch lane's own criteria (DR4EA1) and its own departures.
+
+This departure, like D6 and D7, postdates the Zenodo copy of the pre-registration (DOI 10.5281/zenodo.24878866) and is
+disclosed with them wherever the result is reported.
+
+No frozen threshold changes.
