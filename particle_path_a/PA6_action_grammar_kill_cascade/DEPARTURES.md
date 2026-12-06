@@ -39,3 +39,26 @@ one part. Nothing of its graders, tiers or data is copied here.
    TRUSTED.
 
 Nothing else changes: criteria order, the stop at step F, the budget and the lane words are as frozen.
+
+## D2 (2026-12-06, written about 21:55 UTC, before the cascade script exists): five clarifications of how gates are computed
+
+1. **T0.speed for pressureless media.** CRITERIA section 2 writes "c_s^2 in (0, 1]", which was meant for scalar fields.
+   A pressureless fluid or collisionless medium has c_s^2 = 0 and characteristics along its timelike flow; it reads
+   PASSES on this gate. A scalar field's speeds are computed from its effective metric
+   G^{mu nu} = P_X g^{mu nu} - P_XX d^mu phi d^nu phi, on a timelike and on a spacelike (static) background.
+2. **Declared properties (D1 trap 1).** CRITERIA section 3 gave class D "Jeans 0, Delta N_eff 0" as stated properties.
+   Under D1 those are declarations, not computations: T1.jeans and T1.neff read NOT EVALUABLE for D, DS, DB (no
+   production history compiled), and T1.neff for S. T1.cold for D, DS, DB, S, F, LF reads PASSES (BY CONSTRUCTION) when
+   the class carries a pressureless amount set to the fitted share, as the record's G14 reads PASSES TRIVIALLY.
+   For K, T1.cold is computed: w of the shift-symmetric P(X) background in the law's deep regime (sympy).
+3. **SPARC with a medium (capacity bound).** The bracket of CRITERIA section 3 is replaced by an exact pointwise
+   interval: any medium under the ceiling has 0 <= M_f(<R) <= M_U(<R), so each residual lies between its no-medium and
+   its filled value. Per galaxy and Upsilon column, the smallest possible weighted sum of squares (distance of 0 to the
+   interval) and the largest (the larger end) are taken; Upsilon is chosen per galaxy as in the record's grader. FAILS
+   (trusted) iff the lower-bound rms exceeds 0.0660; PASSES iff the upper-bound rms is at most 0.0660 and the U median
+   of that choice lies in [0.50, 0.80]; otherwise NOT EVALUABLE.
+4. **W in the cascade.** No disc-convolution compiler is built: T2 gates for W read NOT EVALUABLE (Tier 0 and Tier 1 are
+   computed from `weyl_audit.py`'s results). chi_W is reported in the audit only, not searched (its r_s is per object).
+5. **K at Tier 0.** T0.ppn for K is computed as the scalar's share of the pull at 1 AU, nu_n(g_N/(s a0)) - 1, which
+   does not lens (|gamma_eff - 1| equals that share); T0.speed from item 1. T2.SS from delta g = (nu_n - 1) g_N at Mars
+   and Saturn, no external field (stated).
