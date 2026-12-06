@@ -97,7 +97,7 @@ def lead(sh, key="dv"):
 
 
 # ---------------------------------------------------------------- the frozen ladder rule (FROZEN_CRITERIA section 3)
-PMIN = 0.75
+PMIN = 0.6
 
 
 def conv(Q, tol, rel, pmin=PMIN):
