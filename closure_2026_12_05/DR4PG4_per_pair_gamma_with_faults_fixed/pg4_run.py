@@ -52,7 +52,7 @@ def guarded(jobs):
             free, used, disk = machine()
             rising = last is not None and used > last + 256
             last = used
-            if free >= 35 and disk >= 158 and not rising:
+            if free >= 30 and disk >= 156 and not rising:      # D2
                 break
             print(f"  [guard] memory free {free:.0f} %, swap used {used:.0f} MB{' (rising)' if rising else ''}, disk "
                   f"{disk:.1f} GB: waiting", flush=True)
