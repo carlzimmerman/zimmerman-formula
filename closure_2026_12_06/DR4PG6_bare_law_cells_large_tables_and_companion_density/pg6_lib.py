@@ -28,7 +28,7 @@ TAU = 0.001
 PRIOR = os.path.join(L.WORK, "prior")
 TAB6 = os.path.join(L.WORK, "tables6")
 SKYBLOCK = 1024
-CHUNK_PAIRS = 5300
+CHUNK_PAIRS = 2650
 
 
 # ------------------------------------------------------------------ prior draws
