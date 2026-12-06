@@ -207,3 +207,31 @@ the codimension statement (pi-free in G only for sources localised in >= 2 direc
 Ledger rows: K810, K843, K725, K182, K746, K433; KDL1 C5; KFP1.
 
 ---
+
+## H5 (own): the largest held system, a law-regime system held at speed c (frozen a8c966c522; worked 2026-12-06)
+
+**Starting assumption.** S2 shows c meets the law at O(1) only at the radius c^2/a0. A holding mechanism that carries c
+at O(1) must therefore act on the largest held system, one whose holding speed is c. Matching that system to the
+vacuum's own horizon might fix a0 / (c sqrt(G rho_DE)).
+
+**Script.** `scripts/verify_h5_largest_held.py` -> `.out` (5 / 5 PASS, exit 0); `--mutate` (horizon radius G M / c^2,
+the 2 dropped) -> `_MUTATE.out` (2 FAIL, exit 1).
+
+**Derivation.** Known answers: the de Sitter horizon mass c^3/(2 G H_Lambda) equals the vacuum sphere mass
+(4 pi/3) rho_DE R_Lambda^3; the deep-law mass with flat speed c is c^4/(G a0). Natural set: (a) v = c with g = a0 at
+R_Lambda gives a0 = c H_Lambda, kappa = sqrt(8 pi/3) = 2.894; (b) c^4/(G a0) = horizon mass gives a0 = 2 c H_Lambda,
+kappa = 5.789; (c) the same with the vacuum sphere mass gives 5.789 again (the known-answer identity); (d) r_M of that
+mass equal to R_Lambda gives 2.894 again. 1/2 needs the light-speed holding radius c^2/a0 to be sqrt(32 pi/3) R_Lambda
+= 2 c / sqrt(G rho_DE): twice the G-length, which no horizon construction supplies (C5 weight rule).
+
+**Attacks.** Hidden assumption: the deep-law relations hold up to horizon scale (they do not: the static clock's A
+diverges at the horizon, KDL1 C3, so (a)-(d) are identifications, not solutions). Circularity: none. This is the
+"universe as the largest MOND system" reading with a new label (holding at speed c).
+
+**Decoy test.** Every natural member is a named decoy (2.894, 5.789: the Milgrom cH and 2cH values); 1/2 not reached.
+
+**Status: KILLED (MENU; LEDGER DUPLICATE of the a0 = 2 c H family K171, K191, K324, K457, K461 and the a0 = c H
+readings K203, K361; HT pi-parity L4).** Useful as an explanation: S2's scale c^2/a0, the only place a law-regime
+holding speed reaches c, is where the horizon decoys live; any horizon matching lands in the odd pi-weight class.
+
+---
