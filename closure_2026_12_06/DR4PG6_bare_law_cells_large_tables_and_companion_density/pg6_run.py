@@ -186,18 +186,38 @@ def sky_seed6(t, fam, k):
     return SEED0 + FAMID[fam] * 10_000_000 + L.TAGS.index(t) * 1_000_000 + k
 
 
+def _gls_sub(GLs, idx):
+    n = GLs["n"]
+    g = dict(GLs)
+    g["c"] = G6.D.SX.sub(GLs["c"], idx, n); g["star"] = G6.D.SX.sub(GLs["star"], idx, n)
+    for k in ("L1", "L2", "has_rv", "vr_meas"):
+        g[k] = GLs[k][idx]
+    g["n"] = len(idx)
+    return g
+
+
 def make_sky6(GLs, t, fam, k):
+    """one grading sky; companion-population families in two pair halves (DEPARTURES.md D1)."""
     seed = sky_seed6(t, fam, k)
-    base = L.PZ.base_draws(GLs, seed)
-    srng = np.random.default_rng([seed, 77, 0])
-    crng = np.random.default_rng([seed, 900 + FAMID[fam]])
     tm = fam.split("_", 1)[1] if "_" in fam else None
-    pop = L.T.pop_of("TW0") if fam in ("NR", "CALNR") or fam.startswith("P_") or fam.startswith("K8") else (
-        L.T.pop_of("C") if fam == "C" or fam.startswith("TC_") else L.T.pop_of(fam))
-    o, st, u = R.sky_cx_A(GLs, base, srng, *L.PZ.WIN[t], pop=pop, crng=crng, tmpl=(L.TEMPL[tm] if tm else None),
-                          A=(R.a_true(fam) if tm else 1.0))
-    code = st["has1"].astype(np.int8) + 2 * st["has2"].astype(np.int8)
-    return np.asarray(o["vt"], np.float32), code, Q.ruwe_bin(st["ruwe_max"]), int(u)
+    tw0 = fam in ("NR", "CALNR") or fam.startswith("P_") or fam.startswith("K8")
+    pop = L.T.pop_of("TW0") if tw0 else (L.T.pop_of("C") if fam == "C" or fam.startswith("TC_") else L.T.pop_of(fam))
+    tmpl = L.TEMPL[tm] if tm else None
+    A = R.a_true(fam) if tm else 1.0
+    n = GLs["n"]
+    halves = [np.arange(n)] if tw0 else [np.arange(0, n, 2), np.arange(1, n, 2)]
+    V = np.empty(n, np.float32); C = np.zeros(n, np.int8); B = np.zeros(n, np.int8); un = 0
+    for h, idx in enumerate(halves):
+        g = GLs if tw0 else _gls_sub(GLs, idx)
+        sd = seed + 500_000 * h
+        base = L.PZ.base_draws(g, sd)
+        srng = np.random.default_rng([sd, 77, 0])
+        crng = np.random.default_rng([seed, 900 + FAMID[fam]] + ([] if tw0 else [h]))
+        o, st, u = R.sky_cx_A(g, base, srng, *L.PZ.WIN[t], pop=pop, crng=crng, tmpl=tmpl, A=A)
+        V[idx] = np.asarray(o["vt"], np.float32)
+        C[idx] = st["has1"].astype(np.int8) + 2 * st["has2"].astype(np.int8)
+        B[idx] = Q.ruwe_bin(st["ruwe_max"]); un += int(u)
+    return V, C, B, un
 
 
 def sky6_path(t, fam, ch):
