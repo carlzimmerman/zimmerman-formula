@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\input{EQN1_facts_macros.tex}
+\newcommand{\rhoL}{\rho_\Lambda}
+\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+
+\title{One Postulate for the Galaxy Acceleration Scale:\\[2pt]
+$a_0 = \tfrac12\, c\sqrt{G\rhoL}$, and Why the Constant Is $32\pi$}
+\author{\authorName\\ \small \affil}
+\date{6 December 2026 \quad (version 1.0)}
+
+\begin{document}
+\maketitle
+\begin{center}\textbf{A postulate and its consequences. Not a derivation: the one half was first found by fitting.}\end{center}
+
+\noindent\small AI-assisted research programme; not peer reviewed. The coefficient one half is FITTED in the record and
+stays FITTED. The two density footings (canonical, $\rhoL$; alt, $\rho_\mathrm{crit}$) are never pooled or averaged.
+Cold dark energy, where mentioned, is a gravitating field component, never a particle. This note adopts nothing and
+changes no graded word.\normalsize
+
+\section{The equation}
+\[
+\boxed{\;a_0 \;=\; \tfrac12\, c\,\sqrt{G\,\rhoL} \;=\; c^2\sqrt{\frac{\Lambda}{32\pi}}\;}
+\]
+Here $a_0$ is the acceleration below which galaxy dynamics depart from Newton's, $\rhoL$ is the dark-energy density,
+$\Lambda$ the cosmological constant, $c$ the speed of light and $G$ Newton's constant.
+
+\section{The postulate in plain words}
+\begin{enumerate}
+\item[(i)] The dark-energy density defines one length, $L = c/\sqrt{G\rhoL}$, that is $G\rhoL L^2 = c^2$.
+\item[(ii)] An observer with constant proper acceleration $a$ has a horizon at distance $c^2/a$ behind it. This is the
+exact statement of special relativity (the Rindler horizon).
+\item[(iii)] \textbf{Postulate.} The galaxy acceleration scale is the acceleration whose horizon lies at twice the vacuum
+length: $c^2/a_0 = 2L$. Hence $a_0 = c^2/(2L)$.
+\end{enumerate}
+The record stated the same premise earlier (``premise A'') with a Newtonian reading of the factor: ``\wordPone''
+($v^2 = 2aL$). In special relativity a constant proper acceleration $c^2/(2L)$ held over the distance $L$ from rest
+reaches only $\vRel\,c$, not $c$. The horizon wording gives the same equation without that reading. The record's menus
+already hold the horizon at $L$ (``\wordISO''; ``\wordKME'', factor \wordKMEf); the postulate puts it at $2L$, which
+restates the factor one half and is not a reason for it. Neither wording is derived.
+
+\section{The chain back to $32\pi$}
+\begin{align*}
+\rhoL &= \frac{\Lambda c^2}{8\pi G} &&\text{(Einstein's field equations with a cosmological constant)}\\
+L^2 &= \frac{c^2}{G\rhoL} = \frac{8\pi}{\Lambda} &&\text{(the vacuum length)}\\
+a_0^2 &= \frac{c^4}{4L^2} = \frac{c^4\Lambda}{32\pi}, \qquad\text{i.e.}\qquad \Lambda = \frac{32\pi\,a_0^2}{c^4} &&\text{(the postulate)}
+\end{align*}
+So $32\pi = 2^2\times 8\pi$: the postulate's factor 2, squared, times Einstein's $8\pi$. The algebra (for positive $c$,
+$G$, $\rho$, $L$, with $a_0 = c^2/(2L)$, $G\rho L^2 = c^2$ and $\Lambda = 8\pi G\rho/c^2$, it follows that
+$a_0^2 = c^2G\rho/4$ and $\Lambda = 32\pi a_0^2/c^4$) is checked in Lean~4 in the archive; the mutated copy, with $c^2/L$,
+$16\pi$ or $2\times8\pi$ planted, fails on every theorem. Lean checks the algebra, not the physics.
+
+\section{Numbers}
+Inputs, as the record uses them: $c = \cVal$~m\,s$^{-1}$, $G = \GVal$~m$^3$\,kg$^{-1}$\,s$^{-2}$,
+$H_0 = \HzeroVal$~km\,s$^{-1}$\,Mpc$^{-1}$, $\Omega_\Lambda = \OmegaL$; $\rhoL = \Omega_\Lambda\,\rho_\mathrm{crit}$ and
+$\rho_\mathrm{crit} = 3H_0^2/(8\pi G)$. Every value below was recomputed in SI from these and agrees with the record's
+own values ($\aCanRec$ and $\aAltRec$~m\,s$^{-2}$). A light-year is $c$ times a Julian year.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+ & canonical ($\rhoL$) & alt ($\rho_\mathrm{crit}$) \\
+\midrule
+density $\rho$ (kg\,m$^{-3}$) & $\rhoCan$ & $\rhoAlt$ \\
+length $L = c/\sqrt{G\rho}$ (m) & $\LCan$ & $\LAlt$ \\
+\quad in billions of light-years & \LCanGly & \LAltGly \\
+$a_0 = c^2/(2L)$ (m\,s$^{-2}$) & $\aCan$ & $\aAlt$ \\
+$8\pi G\rho/c^2$ (m$^{-2}$) & $\LamCan$ ($=\Lambda$) & $\LamAlt$ ($=3H_0^2/c^2$, not $\Lambda$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On the alt footing the chain is read with $\rho_\mathrm{crit}$ in place of $\rhoL$; the relation to $\Lambda$ itself is
+the canonical footing's.
+
+\textbf{Measured coefficients on record}, for $a_0 = \kappa\, c\sqrt{G\rho}$ (the postulate says $\kappa = 1/2$),
+each beside its footing:
+\begin{itemize}
+\item Combined galaxy routes (CFG493): $\kappa = \kCanC \pm \kCanCe$ canonical, which contains $0.5$ within its quoted
+error ($0.5$ lies \kCanSig\ errors above); $\kappa = \kAltC \pm \kAltCe$ alt, which does \emph{not} contain $0.5$
+($0.5$ lies \kAltSig\ errors above). Shared systematics alone leave a floor of \floorDex~dex (\floorPct\,\%).
+\item The Gaia DR4 Milky Way rotation curve (KDR4): best $\kappa = \kapCan$ canonical, 68\,\% range \kapCanLo\ to
+\kapCanHi, which contains $0.5$, at its lower edge; best $\kappa = \kapAlt$ alt, 68\,\% range \kapAltLo\ to \kapAltHi,
+which contains $0.5$. Both ranges are at the central stellar mass; KDR4's own words: ``\wordKDRlimit''.
+\end{itemize}
+With the single fixed $a_0$, the SPARC rotation-curve scatter is \sparcCan~dex canonical and \sparcAlt~dex alt, against
+the record's line of \sparcLine~dex.
+
+\section{What it predicts}
+On the canonical footing, if $\rhoL$ is constant then $a_0$ is the same at every redshift: a measured drift of $a_0$
+with redshift would count against the postulate as written. (The alt footing uses today's $\rho_\mathrm{crit}$ as a
+number.) The two footings give values of $a_0$ that differ by a factor \ratioFoot\ (\ratioDex~dex). A measurement of
+$a_0$, or of $\kappa$ on one stated footing, with an error below about half that gap (\halfGapDex~dex, about
+\halfGapPct\,\%) would tell them apart at one standard error. The record's measurements cannot do that today: the
+shared-systematics floor alone is \floorDex~dex (\floorPct\,\%), close to the half gap, and the combined errors above
+are more than twice as wide.
+
+\section{What this means for general relativity}
+The chain uses Einstein's equations and changes none of them: its first line is Einstein's.
+Where accelerations are far above $a_0$, nothing changes.
+If the postulate holds, the cosmological constant and the galaxy acceleration scale are one constant seen twice,
+$\Lambda = 32\pi a_0^2/c^4$, so nature has one free constant fewer.
+It does not explain the value of $\Lambda$, and it does not derive the postulate.
+
+\section{What is and is not established}
+The one half was first found by fitting and stays FITTED in the record. The postulate is not derived from the
+framework's action. The record's searches for a reason for it have come back negative:
+KFP1, ``\wordKFP''; STR1, ``\wordSTR''; KVR1, ``\wordKVR''; KDL1, ``\wordKDL''; OCT1, ``\wordOCT''; HOLD1, ``\wordHOLD'',
+which also finds that the framework's rules trade $\kappa$ for a dividing speed $v_*$, $\kappa = \holdCan\,v_*/c$
+canonical and $\holdAlt\,v_*/c$ alt, so they fix neither. The unsolved part is plain $G$ multiplying a uniform density,
+where the field equations carry $4\pi G$ or $8\pi G$; see ``\pasTitle'' (\pasDOI).
+The framework still fails its own gates on \failCluster\ (\failClusterW), on galaxy-galaxy lensing beyond 0.5~Mpc
+(\failGGLW: \failGGL), on \failLSB\ (\failLSBW), and on the joint where its clock field folds into the standing halo
+(\failJoint: \failJointW; the joint is put in as a rule, not a solution of the action).
+\wordWB
+
+\section{Earlier statements and relatives}
+We have not found this coefficient or this postulate elsewhere; searches of 2026-12-06 and the record's own surveys;
+coefficients as quoted in search summaries and the record's ledger, not re-derived from the papers.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+source & relation, as quoted & identifier \\
+\midrule
+Milgrom & $2\pi a_0 \sim cH_0 \sim c^2\sqrt{\Lambda/3}$, noted as a coincidence & arXiv:2001.09729 \\
+Verlinde (2016) & $a_0 = cH_0/6$ & arXiv:1611.02269 \\
+a comment on Verlinde & argues $cH_0/9$ & arXiv:1909.01734 \\
+a logotrope paper (2026) & $a_0 \sim cH_0/4$ & arXiv:2603.21302 \\
+Blanchet and Marsat (2011) & a preferred-time-foliation family tying $a_0$ to $\Lambda$; the record's ledger row K322
+reads it ``\kThreeTwoTwo'' & arXiv:1107.5264 \\
+\midrule
+this note & $a_0 = c^2\sqrt{\Lambda/32\pi} = cH_\Lambda/\cHratio$, with $H_\Lambda = c\sqrt{\Lambda/3}$ & \\
+\bottomrule
+\end{tabularx}
+\end{center}
+The formula's earlier public appearances are the author's own Zenodo records: ``\juneTitle'' (\juneDOI, June 2026) and
+the status note ``\khsTitle'' (\khsDOI). What is different here: the length is built from the density with plain $G$,
+not from the Hubble or de Sitter radius; the coefficient is exactly one half (in Hubble terms $a_0 = cH_\Lambda/\cHratio$;
+the record's HOLD1 prints $c^2/a_0 = \holdSTwo\,c/H$ on both footings); and it is anchored to $\rhoL$.
+
+\section*{Sources}
+\small Every number and quoted word is a macro in \texttt{EQN1\_facts\_macros.tex}, read from the research record's
+committed files at origin commit 5aec09fa8e, with path and line beside it; \texttt{EQN1\_audit.py} re-reads each and
+recomputes every number in SI; \texttt{EQN1\_reader.py} reproduces the table from $c$, $G$ and the two densities.
+Footing inputs: VNT1 (\path{closure_2026_11_20/VNT1_oort_comets_form_b/vnt1.py}, lines 7--10) and TCN1
+(\path{closure_2026_12_01/TCN1_theta_coupled_khronon_nogo/RESULT.md}, line 5). CFG493:
+\path{campaign_fresh_gravity/CFG493_kappa_combined/README.md}, lines 8, 9, 15. KDR4:
+\path{closure_2026_12_02/KAP1_kappa_from_dr4_mw_curve/RESULT.md}, lines 11--12. SPARC scatter (gate G10a):
+\path{closure_2026_12_04/GTL1_gate_table_in_lean/LEDGER.md}, lines 60--61; the wide-binary label, line 3.
+Gate words: \path{closure_2026_12_03/ARA3_action_search_all_gates/formB_full_gates/TABLE.md}, lines 39, 56,
+59, 64. The six searches: KFP1 \path{closure_2026_12_03/KFP1_kappa_half_formula_chain/FORMULAS.md} (lines 3, 44,
+45); STR1 \path{closure_2026_12_01/STR1_per_steradian_reason/RESULT.md}; KVR1
+\path{closure_2026_12_03/KVR1_vacuum_energy_rules/RESULT.md}; KDL1
+\path{closure_2026_12_05/KDL1_kappa_first_principles_long_form/RESULT.md}; OCT1
+\path{closure_2026_12_06/OCT1_octonionic_structure_on_form_b_fields/RESULT.md}; HOLD1
+\path{closure_2026_12_06/HOLD1_holding_mechanism_tie_a0_to_lambda/RESULT.md} (lines 1, 16, 17). Horizon menus:
+ISO1 \path{closure_2026_12_01/ISO1_isotropic_c2_over_2l/RESULT.md}, line 45; KME1
+\path{closure_2026_12_03/KME1_premise_mutation_engine/FROZEN_CRITERIA.md}, line 108. K322:
+\path{campaign_fresh_gravity/CFG894_kappa_campaign_ledger/KAPPA_ATTEMPTS_LEDGER.md}, line 395.
+
+\medskip
+\noindent\textbf{kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.}
+\end{document}

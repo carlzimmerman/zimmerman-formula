@@ -58,6 +58,7 @@ READ = [
     ("kap1_alt_best", KAP1, r"^\| alt \(rho_total\)", r"\| " + NUM + r" \(chi2", "num"),
     ("kap1_alt_lo", KAP1, r"^\| alt \(rho_total\)", r"\) \| " + NUM + r" - [0-9.]+ \| 0\.350", "num"),
     ("kap1_alt_hi", KAP1, r"^\| alt \(rho_total\)", r"\) \| [0-9.]+ - " + NUM + r" \| 0\.350", "num"),
+    ("kap1_limit", KAP1, r"The stellar mass is the limit", r"(The stellar mass is the limit)", "str"),
     ("sparc_line", GTL1, r"^\| G10a \| canonical", r"against a line of " + NUM, "num"),
     ("sparc_can", GTL1, r"^\| G10a \| canonical", r"\| OD:25 " + NUM + r" \|", "num"),
     ("sparc_alt", GTL1, r"^\| G10a \| alt", r"\| OD:25 " + NUM + r" \|", "num"),
