@@ -18,7 +18,7 @@ for o in sorted(P, key=lambda o: (o["row"], o["cl"], -o["dr"])):
         if not c: break
         z = min(c, key=lambda q: abs(q[0] - r)); r = z[0]; last = (e[0], z[0], z[2])
     lines.append(f"{o['row']} {o['cl']} dr {o['dr']:g}: t1-leading shock last seen t {last[0]:.4f} at r {last[1]:.5f} (dv_x {last[2]}); t_end {o['t_end']}; front at t_end {o['front_end']:.5f}")
-g = json.load(open(os.path.join(HERE, "grade_shr_1d.json")))
+g = json.load(open(os.path.join(HERE, "grade_shr.json")))
 lines.append("Misses of the frozen rule: spread (max - min) over the three finest rungs / tolerance")
 for cell, v in g["one_d"].items():
     for q, r in v["Q"].items():
