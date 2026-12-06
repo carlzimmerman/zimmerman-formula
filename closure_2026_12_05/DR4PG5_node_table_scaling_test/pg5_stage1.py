@@ -194,19 +194,20 @@ def same(a, b):
     return worst
 
 
-def fit_tag(tag, fams=FAMS, k1=100):
+def fit_tag(tag, fams=FAMS, k1=100, cfac=None, prefix="S1"):
     """bias fits on both families with the table of `tag` (2048 = DR4PG3's table through pg4_lib, as DR4PG4)."""
     fz = L.frozen()
-    RUN.row_of(TM, fz["tau"], tag, fz["cfac"])           # masses in the parent
+    cfac = fz["cfac"] if cfac is None else cfac
+    RUN.row_of(TM, fz["tau"], tag, cfac)           # masses in the parent
     ts = []
     for fam, _ in fams:
-        ts += RUN.task(f"S1_{fam}_K{tag}", "old", fam, TM, "LC", k1, fz["tau"], K=tag, cfac=fz["cfac"])
+        ts += RUN.task(f"{prefix}_{fam}_K{tag}", "old", fam, TM, "LC", k1, fz["tau"], K=tag, cfac=cfac)
     np_ = nproc_now()
     RUN.guarded = guard_factory(np_)
     cpu, wall, peak = RUN.first_then_rest(ts, np_)
     res = {}
     for fam, truth in fams:
-        d, _ = RUN.load([t for t in ts if t["name"] == f"S1_{fam}_K{tag}"])
+        d, _ = RUN.load([t for t in ts if t["name"] == f"{prefix}_{fam}_K{tag}"])
         res[fam] = dict(mean=float(np.mean(d["A"])), se=float(np.std(d["A"], ddof=1) / math.sqrt(len(d["A"]))),
                         sbar=float(np.mean(d["sA"])), truth=truth, n=len(d["A"]))
     return res, dict(cpu=cpu, wall=wall, peak=peak, nproc=np_)
@@ -267,6 +268,36 @@ def step_known():
                                               fits={str(k): v for k, v in res.items()}), "compute_known": comp})
     if not ok:
         raise SystemExit("known answer failed: stage 1 stops")
+
+
+def step_known_c1():
+    """D3: the known answer as DR4PG4 ran its stage B (c = 1): sky-by-sky equality with DR4PG4's fit files and its biases."""
+    out("Known answer at c = 1 (DEPARTURES.md D3; mock skies only). " + L.HDR)
+    import glob
+    build(1024)
+    pg4 = os.path.join(L.ROOT, "closure_2026_12_05", "DR4PG4_per_pair_gamma_with_faults_fixed", "work", "fits")
+    res = {}; ok = True; comp = {}
+    for tag in (2048, 1024, 4096):
+        r, c = fit_tag(tag, cfac=1.0, prefix="S1c1")
+        res[tag] = r; comp[str(tag)] = c
+        for fam, _ in FAMS:
+            mine = np.concatenate([np.load(f)["A"] for f in sorted(glob.glob(os.path.join(RUN.FITS, f"S1c1_{fam}_K{tag}_*.npz")))])
+            theirs = np.concatenate([np.load(f)["A"] for f in sorted(glob.glob(os.path.join(pg4, f"B_{fam}_K{tag}_*.npz")))])
+            dmax = float(np.max(np.abs(mine - theirs)))
+            ok &= dmax == 0.0
+            out(f"  c = 1, {fam} K = {tag}: max |A(DR4PG5) - A(DR4PG4)| over 100 skies = {dmax:.3g}")
+    for fam, _ in FAMS:
+        sb = res[2048][fam]["sbar"]
+        for K in (1024, 2048, 4096):
+            b = bias_of(res[K], fam, sb)
+            m = round(b, 3) == PG4_REF[fam][K]
+            ok &= m
+            out(f"  c = 1, {fam} K = {K:5d}: b {b:+.4f} (DR4PG4 {PG4_REF[fam][K]:+.3f}): {'reproduced' if m else 'DIFFERENT'}")
+    out(f"KNOWN ANSWER (c = 1, D3): {'PASS' if ok else 'FAIL'}")
+    os.remove(table_path(1024))
+    save_json("pg5_stage1.json", {"known_c1": dict(pass_=bool(ok), fits={str(k): v for k, v in res.items()}), "compute_known_c1": comp})
+    if not ok:
+        raise SystemExit("known answer (c = 1) failed: stage 1 stops")
 
 
 def step_ladder(tags):
@@ -390,6 +421,8 @@ def main():
         step_hist()
     elif a.step == "known":
         step_known()
+    elif a.step == "known_c1":
+        step_known_c1()
     elif a.step == "ladder":
         step_ladder([int(x) for x in a.tags.split(",")])
     elif a.step == "report":
