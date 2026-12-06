@@ -252,9 +252,10 @@ def run_once(ids_all, batch, conn, log):
         with LOCK:
             with open(MAN, "a") as f:
                 f.write(json.dumps(rec) + "\n")
+            recs_now = records()            # read under the lock, never during the other worker's append
         log(f"{rec['queue']} {rec['batch']}: {rec['n_ids']} ids, {rec['n_found']} with records, {rec['rows']} rows, "
             f"{rec['bytes'] / 1e6:.2f} MB, {rec['wall_s']:.0f} s")
-        write_status("RUNNING", records(), len(ids_all))
+        write_status("RUNNING", recs_now, len(ids_all))
 
     def worker():
         while stop[0] is None:

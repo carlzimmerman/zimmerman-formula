@@ -252,11 +252,21 @@ def write_status(pid, recs, t_start, n_total_planned, note=""):
     if rate:
         lines.append(f"rate this session {rate:.0f} stars/h; planned stars {n_total_planned:,}; projected finish {eta}; "
                      f"projected DataLink GB for all planned stars {bps * n_total_planned / 1e9:.1f}")
-    tmp = STATUS.with_suffix(".tmp"); tmp.write_text("\n".join(lines) + "\n"); os.replace(tmp, STATUS)
+    with LOCK:                       # D-EA1-L14: two workers committing at once must not share one tmp file
+        tmp = STATUS.with_suffix(f".{threading.get_ident()}.tmp")
+        tmp.write_text("\n".join(lines) + "\n"); os.replace(tmp, STATUS)
 
 
 def dir_bytes(p):
-    return sum(f.stat().st_size for f in Path(p).rglob("*") if f.is_file())
+    """D-EA1-L14: a file another worker renames or deletes during the walk (.part, .tmp) is skipped, not an error."""
+    n = 0
+    for f in Path(p).rglob("*"):
+        try:
+            if f.is_file():
+                n += f.stat().st_size
+        except FileNotFoundError:
+            pass
+    return n
 
 
 def run(batch, conn):
@@ -363,11 +373,12 @@ def run(batch, conn):
             delivered.update(set(rec["ids"]) - set(rec["missing"]))
             if rec.get("refused_alone"):
                 refused_alone.update(rec["ids"])
+            recs_now = done_records()        # D-EA1-L14: read under the lock, never during the other worker's append
         name, k = rec["queue"], rec["batch"]
         sp = f" (split {rec['split']})" if "split" in rec else ""
         log(f"{name} {k}:{rec['n_ids']} ids, {rec['n_found']} found, {rec['rows']} rows, {rec['bytes'] / 1e6:.2f} MB, "
             f"{rec['wall_s']:.0f} s{sp}")
-        write_status(pid, done_records(), t_start, planned)
+        write_status(pid, recs_now, t_start, planned)
 
     th = [threading.Thread(target=worker, daemon=True) for _ in range(conn)]
     for t in th:

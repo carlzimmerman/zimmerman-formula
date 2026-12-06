@@ -1,0 +1,29 @@
+== the RV fetch (ea1rv_fetch.py) after D-EA1-L14's commit-read fix
+T1 normal run: 120 ids, two with no RS record, two double-lined
+  PASS T1 DONE
+  PASS T1 3 RS + 3 RD batches, every id requested once per product
+  PASS T1 RS missing = the two ids, retried once (RR), still missing
+  PASS T1 RD found exactly the two double-lined ids
+  PASS T1 rows counted from source_id (RS 3 per star found)
+  PASS T1 raw files gzip-kept, no .part left
+  PASS T1 <= 50 ids per request and <= 2 requests at once
+T2 the service refuses everything for 10 s: refusal stop, cool-down, resume, DONE
+  PASS T2 refusal stop, cool-down, RESUME 1, then DONE
+T3 the cap: 8 resumes in the last 24 h (rebuilt from the log), the oldest leaving in about 25 s
+  PASS T3 start line counts 8 resumes
+  PASS T3 waits for the window (no stop), then resumes as the 8th and ends DONE
+T4 login redirect: STOP at once, nothing kept
+  PASS T4 STOPPED on the login, no manifest
+T5 STOP_REQUEST during the cool-down: STOPPED, no resume
+  PASS T5 STOPPED on STOP_REQUEST, no RESUME
+T6 the same batch causes two refusal stops while other requests are delivered: STOP for the owner
+  PASS T6 one resume, then STOPPED naming the same batch (RS batch 1)
+T7 killed mid-run, restarted: no delivered batch is requested again; DONE
+  PASS T7 DONE after restart; 20 RS + 20 RD batches, none requested twice after the restart
+T8 HTTP 429 persisting: STOP
+  PASS T8 STOPPED on persistent 429
+T9 a response with an id not requested: retried, then STOP; nothing kept
+  PASS T9 STOPPED (failed 5 times, returned ids not requested), no manifest
+T10 free disk below the floor: STOP before any request
+  PASS T10 STOPPED on free disk, no request
+RESULT: 17 PASS, 0 FAIL

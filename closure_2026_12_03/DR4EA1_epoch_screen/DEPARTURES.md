@@ -497,3 +497,26 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
      Each twin also fails G1 only because a copy outside the repository cannot find the real data folder.
    - The converter is committed here before any epoch-RV value is read. It refuses to run on real data unless the
      fetch reads DONE and the file is committed and unchanged.
+
+## D-EA1-L14 (lead, 2026-12-06 about 08:30 UTC, phase A paused): three races in the fetch's bookkeeping fixed before phase A resumes
+
+1. **Found** while testing the epoch-RV fetch (D-EA1-L13 item 4). No rule, limit, order or word changes; bookkeeping only.
+   Each race can stop a fetch with "unexpected error ... FileNotFoundError", and the watchdog then gives up for the owner
+   ("stop not restartable"). None had fired in phase A.
+   - Two workers committing at once wrote the same status tmp file.
+   - The data-folder size walk failed when another worker renamed or deleted a `.part` / `.tmp` file during it.
+   - The commit re-read the manifest outside the lock, while the other worker could be appending.
+2. **Code.**
+   - `ea1a_fetch.py`: status written under the lock, with one tmp file per thread; `dir_bytes` skips a file that vanishes
+     during the walk; the commit reads the manifest under the lock.
+   - `ea1rv_fetch.py`: the commit reads the manifest under the lock (its status write was already fixed in L13).
+3. **Tests.**
+   - Race test (`test_ea1a_status_race.py`, output `test_ea1a_status_race.out`; two threads, 4,000 status writes, scratch
+     paths only): the revised `ea1a_fetch.py` has 0 errors in each of 3 runs. Twin: the file it replaces (origin
+     8589a53fc2) has 1,989 errors.
+   - Phase A's split suite on the revised file: 23 of 23 (`test_ea1a_split_l14.out`; same stand-in service as
+     D-EA1-L10).
+   - The RV fetch's suite on its revised file: 17 of 17 (`test_ea1rv_fetch_l14.out`).
+4. **When it takes effect.** The running RV fetch (started 21:08:57 UTC on 12-05) keeps the code it loaded, so the
+   commit-read fix applies to it only if it is restarted. Phase A resumes on the revised `ea1a_fetch.py` with the same
+   command and limits.
