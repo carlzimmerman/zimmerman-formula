@@ -49,11 +49,17 @@ def main():
             if len(a1[k]) or len(a2[k]):
                 worst = max(worst, float(np.max(np.abs(a1[k] - a2[k]))))
         nfile += 1
+    twin = {}
+    for tm in ("BLc", "BLa"):
+        d = C4.load_task(("TC_" + tm, tm, "LC", None, 60, False))
+        twin[tm] = dict(mean=float(np.mean(d["A"])), sbar=float(np.mean(d["sA"])),
+                        bias=float((np.mean(d["A"]) - 1) / np.mean(d["sA"])))
     lines = [f"DR4PG6 known answer: {nfile} fit chunks re-run from the copied code vs DR4PG4's files: max |difference| in A, "
-             f"sigma_A, f = {worst:.3g} ({'PASS' if worst == 0.0 else 'FAIL'}). " + L.HDR]
+             f"sigma_A, f = {worst:.3g} ({'PASS' if worst == 0.0 else 'FAIL'}); DR4PG4's scaled shift on TC skies: BLc "
+             f"{twin['BLc']['bias']:+.3f}, BLa {twin['BLa']['bias']:+.3f} sigma-bar. " + L.HDR]
     print("\n".join(lines), flush=True)
     open(os.path.join(L.HERE, "pg6_known.out"), "w").write("\n".join(lines) + "\n")
-    json.dump(dict(nfile=nfile, worst=worst, pass_=worst == 0.0), open(os.path.join(L.HERE, "pg6_known.json"), "w"))
+    json.dump(dict(nfile=nfile, worst=worst, pass_=worst == 0.0, twin_TC=twin), open(os.path.join(L.HERE, "pg6_known.json"), "w"))
 
 
 if __name__ == "__main__":
