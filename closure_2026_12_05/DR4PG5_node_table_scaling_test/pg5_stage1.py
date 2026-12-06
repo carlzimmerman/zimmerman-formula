@@ -160,26 +160,27 @@ def table_path(tag):
     return L.tab4(TM, "NA", tag)
 
 
-def _build_child(tag, swap, path):
+def _node_child(tag, src, t, part):
+    """one node and sample: DR4PG1's smooth_tables on the counts, written to a part file (n_t, NG, 3) float32."""
+    c = counts(tag, src, t)
+    d0, d1, d2 = P.smooth_tables(c, NSK[tag], L.Q.HK / L.DX)
+    del c
+    np.save(part, np.stack([d0, d1, d2], -1).astype(np.float32))
+    return L.rss_gb()
+
+
+def _assemble_child(parts, path, n, Kn):
+    """interleave the part files into NA (n, NG, Kn, 3), 2,000 rows at a time, maps reopened per block."""
     from numpy.lib.format import open_memmap
-    cfg = RUN.G["cfg"]
-    n = sum(len(cfg[t]["idx"]) for t in L.TAGS)
-    Kn = len(NODES)
     tmp = path[:-4] + ".tmp.npy"
     mm = open_memmap(tmp, mode="w+", dtype=np.float32, shape=(n, L.NG, Kn, 3)); del mm
-    o = 0
-    for t in L.TAGS:
-        nt = len(cfg[t]["idx"])
-        for kn in range(Kn):
-            src = kn if swap is None else (swap[1] if kn == swap[0] else swap[0] if kn == swap[1] else kn)
-            c = counts(tag, src, t)
-            d0, d1, d2 = P.smooth_tables(c, NSK[tag], L.Q.HK / L.DX)
-            blk = np.stack([d0, d1, d2], -1).astype(np.float32)
-            del c, d0, d1, d2
+    for (o, nt, files) in parts:
+        for i0 in range(0, nt, 2000):
+            i1 = min(nt, i0 + 2000)
+            blk = np.stack([np.load(f, mmap_mode="r")[i0:i1] for f in files], 2)
             mm = np.load(tmp, mmap_mode="r+")
-            mm[o:o + nt, :, kn, :] = blk
+            mm[o + i0:o + i1] = blk
             mm.flush(); del mm, blk
-        o += nt
     os.replace(tmp, path)
     return L.rss_gb()
 
@@ -191,8 +192,26 @@ def build(tag, swap=None):
     if os.path.exists(path):
         return path
     os.makedirs(L.TAB4, exist_ok=True)
+    cfg = RUN.G["cfg"]
+    n = sum(len(cfg[t]["idx"]) for t in L.TAGS)
+    Kn = len(NODES)
+    rss = 0.0
+    parts = []
+    o = 0
+    for t in L.TAGS:
+        nt = len(cfg[t]["idx"]); files = []
+        for kn in range(Kn):
+            src = kn if swap is None else (swap[1] if kn == swap[0] else swap[0] if kn == swap[1] else kn)
+            part = os.path.join(L.TAB4, f"part_{tag}_{t}_{kn}.npy")
+            with mp.get_context("fork").Pool(1) as Pp:
+                rss = max(rss, Pp.apply(_node_child, (tag, src, t, part)))
+            files.append(part)
+        parts.append((o, nt, files)); o += nt
     with mp.get_context("fork").Pool(1) as Pp:
-        rss = Pp.apply(_build_child, (tag, swap, path))
+        rss = max(rss, Pp.apply(_assemble_child, (parts, path, n, Kn)))
+    for _, _, files in parts:
+        for f in files:
+            os.remove(f)
     print(f"  table {tag} built; child peak resident {rss:.2f} GB", flush=True)
     if rss > 1.5:
         raise SystemExit(f"table build reached {rss:.2f} GB resident (> 1.5): stopped")
