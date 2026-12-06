@@ -1,0 +1,38 @@
+Known answers
+  [FAIL] K1 S^2 heat trace R^2/t + 1/3 + t/15 (R=1, t=1e-3)  (sum=972.301436816 asym=1000.3334)
+  [PASS] K1 S^2 Weyl count N(k) ~ R^2 k^2 = A k^2/(4 pi)  (N=159600, R^2k^2=160000)
+  [PASS] K2 kappa^2 = 8 pi X, footing canonical (rho_DE)  (8 pi X = 0.250000000000)
+  [PASS] K2 kappa^2 = 8 pi X, footing alt (rho_crit)  (8 pi X = 0.250000000000)
+  [PASS] K3 EQN1 menu kappa = sqrt(2/(3n))  (sqrt(6)/(3*sqrt(n)))
+  [PASS] K3 n = 8/3 gives 1/2
+  [PASS] K4 Dirichlet square N ~ S k^2/(4 pi) - P k/(4 pi)  (N=28447, Weyl=28456.9)
+  [PASS] K4 periodic square N ~ S k^2/(4 pi)  (N=28649)
+
+B1 Weyl area term: X = alpha/(4*pi*N)  kappa = sqrt(2)*sqrt(alpha)/sqrt(N)  weight -1
+  [PASS] B1 Weyl: kappa = sqrt(2 alpha / N)
+  N needed for kappa = 1/2: {'1': '8', '1/3': '8/3'}
+  [PASS] B1 Weyl: alpha = 1 needs N = 8; alpha = 1/3 needs N = 8/3 (not an integer)
+
+  Weyl menu kappa = sqrt(2 alpha / N), integers N with kappa in [0.32, 0.68]:
+    alpha = 1.0000: 15 values in range: [(5, 0.6325), (6, 0.5774), (7, 0.5345), (8, 0.5), (9, 0.4714), (10, 0.4472), (11, 0.4264), (12, 0.4082), (13, 0.3922), (14, 0.378), (15, 0.3651), (16, 0.3536), (17, 0.343), (18, 0.3333), (19, 0.3244)]
+    alpha = 0.3333: 5 values in range: [(2, 0.5774), (3, 0.4714), (4, 0.4082), (5, 0.3651), (6, 0.3333)]
+  [PASS] B1 Weyl menu: alpha = 1 has 15 integer N in range (N = 5..19)
+  [PASS] B1 Weyl menu: alpha = 1/3 has N = 2..6 in range and none equal to 1/2
+  alpha=1.0000: at kappa = 1/2 Weyl area term 8.0000; with Dirichlet boundary 4.8085; Neumann 11.1915
+  alpha=0.3333: at kappa = 1/2 Weyl area term 2.6667; with Dirichlet boundary 0.8240; Neumann 4.5093
+  [PASS] B1 boundary term: at kappa = 1/2, alpha = 1 Dirichlet two-term count is 8 - sqrt(32/pi) (not an integer)
+
+  exact staircases at kappa = 1/2 (X = 1/(32 pi)), and the kappa plateau of that count:
+    Dirichlet alpha=1.0000: N =   8 modes; this N holds for kappa in (0.3989, 0.4426]
+    Dirichlet alpha=0.3333: N =   1 modes; this N holds for kappa in (0.4607, 0.6515]
+    Neumann   alpha=1.0000: N =  13 modes; this N holds for kappa in (0.4426, 0.5046]
+    Neumann   alpha=0.3333: N =   4 modes; this N holds for kappa in (0.4607, 0.6515]
+    periodic  alpha=1.0000: N =   9 modes; this N holds for kappa in (0.3989, 0.5642]
+    periodic  alpha=0.3333: N =   1 modes; this N holds for kappa in (0.4607, inf]
+  [FAIL] B1 exact Dirichlet, alpha = 1: 6 modes at kappa = 1/2, plateau (0.4426, 0.5046]
+  [PASS] B1 threshold variant: X = alpha/(pi^2 r), weight -2 (PARITY)
+  threshold kappas (Dirichlet/Neumann, alpha=1) sqrt(8/(pi r)): [(1, 1.5958), (2, 1.1284), (4, 0.7979), (5, 0.7136), (8, 0.5642), (9, 0.5319), (10, 0.5046), (13, 0.4426), (16, 0.3989), (17, 0.387), (18, 0.3761), (20, 0.3568), (25, 0.3192)]
+  [PASS] B1 threshold: no integer r gives kappa = 1/2 (needs r = 32/pi)
+  decoys reached by threshold kappas: [('1/sqrt(pi)', 0.5641895835477563)]
+
+CHECKS FAILED: ['K1 S^2 heat trace R^2/t + 1/3 + t/15 (R=1, t=1e-3)', 'B1 exact Dirichlet, alpha = 1: 6 modes at kappa = 1/2, plateau (0.4426, 0.5046]']  (mutation twin bit)
