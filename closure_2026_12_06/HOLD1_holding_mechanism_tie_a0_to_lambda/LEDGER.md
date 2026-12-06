@@ -73,3 +73,41 @@ apparent second expression for the cold amount is the definition of v*; the thir
 S_lambda-covariant and returns a0 proportional to M_b^(1/3). Ledger rows: CFG893 (K515) R5-R7; CJ1 lemma; FBC1 rows 7-8.
 
 ---
+
+## H2: the law as an output of a one-scale clock sector (frozen a8c966c522; worked 2026-12-06)
+
+**Starting assumption.** Drop W's independent constant: a clock sector with one scale S built from Lambda might have a
+static held state whose effective law has an emergent a0 = N sqrt(S) (c = 1), N computed.
+
+**Script.** `scripts/verify_h2_onescale.py` -> `.out` (18 / 18 PASS, exit 0); `--mutate` (an extra s^3/6 planted in the
+adopted shape) -> `_MUTATE.out` (3 FAIL, exit 1).
+
+**Derivation.** Static spherical normalisation: K L_eff'(g) = g_N, K = 4 pi G; Newton is L = g^2/(2K).
+1. **(a) Analytic one-scale sectors cannot give the law's form.** L_eff = g^2/(2K) - (S/K) j(g^2/S) with j'(0) = 1/2
+   (DBI sqrt(1+y) - 1, ln(1+y)/2, (e^y - 1)/2): the leading weak-field power is g^4 (sympy), so g ~ r^(-2/3) and
+   v^2 ~ r^(1/3); in general an L_eff analytic in g^2 has an even deep power n >= 4, and flat curves need n = 3. The
+   deep law requires a term non-analytic in g^2 (|g|^3). The adopted action has one (W in |P|), which is a choice of
+   form, not an output of one-scale structure.
+2. **(b) Non-analytic one-scale sectors give the law, with a0 = sqrt(S) / (3 c3).** The three frozen shapes (the
+   adopted s^2/2 - s + ln(1+s), s^3/(3 + 2s), (s^2/2)(1 - e^(-2s/3))) all have no s^2 at small s and s^2/2 at large
+   s; the adopted shape reproduces g_N = g^2/(g + sqrt(S)) exactly (known answer). Each gives N = 1 only because the
+   s^3 coefficient c3 = 1/3 was written into it; c3 is a free shape number of the one-scale ansatz.
+3. **The number.** kappa = N sqrt(8 pi S / Lambda). At N = 1: S = Lambda -> 2 sqrt(2 pi) = 5.013 (K738's value);
+   S = H^2 -> 2.894 (decoy); S = K rho_DE -> 2 sqrt(pi) = 3.545 (decoy; KAV1 R2, KDL1 C6); S = G rho_DE -> 1 (K154).
+   1/2 needs N = 1/2 in the G rho_DE unit: the vacuum read through G, not K, and the factor 1/2: premise A's two parts
+   (KFP1 P2 and P1). In the other units 1/2 needs N with a sqrt(pi) (C5's weight rule).
+
+**Attacks.** Hidden assumption: the static AQUAL reduction of the clock sector (the action's static weak limit at
+mu_K = 0, RTS1 [R29]); at P9 the static branch is not the action's solution in galaxies (G0), so this is the law-form
+question only. Frame: static. Circularity: none (no a0 put in). The question "can the FORM emerge" is answered: only
+with a non-analytic term put in by hand, and then its scale is the free number c3.
+
+**Decoy test.** Natural units at the natural normalisation: 5.013, 2.894, 3.545, 1. Two named decoys; 1/2 not reached.
+
+**Status: CONDITIONAL on premise A by name (the G rho_DE unit with the factor 1/2); without it a MENU (2.894, 3.545)
+and a TRADE for the shape number c3; LEDGER DUPLICATE in its scale part (K154, K738, KAV1 R2, KDL1 C5 / C6).** New
+here: the law's form cannot emerge from any analytic one-scale sector (even deep power), so a one-scale clock sector
+must carry a non-analytic |A|^3 term, and its coefficient is exactly where the number lives. Under the frozen lane-word
+rule this conditional does not lift the word (premise A, already on the record as KFP1 T6 / KDL1 C5).
+
+---
