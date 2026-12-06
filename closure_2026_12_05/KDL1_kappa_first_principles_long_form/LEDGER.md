@@ -265,3 +265,28 @@ a function of (Delta_l, R/R_H); (iii) the natural set: Delta_l in {ln 2 (Q from 
 rate)}, R/R_H in {1/sqrt(2) (C3's M2 radius), 1/2}; (iv) the decoy test over that set and over rational R/R_H of height
 <= 32 at Delta_l = 1. Kill tests: MENU / TRADE if (Delta_l, R) are not fixed by the action; hidden assumption that the
 wall carries a pure tension (RMF1 assumed [Q] = 0, so a jump in Q lies outside its corner class).
+
+**C7 result (worked 2026-12-05, after the entry above was committed at 495e7633e8).**
+
+**Script.** `scripts/verify_c7_wal.py` -> `.out` (all PASS); `--mutate` ((K sigma)^2 for (K sigma/2)^2) ->
+`_MUTATE.out` (4 FAIL, exit 1). The first run stopped on a numerical root finder returning a complex value (exit 1, no
+graded line affected); the root was replaced by its exact form x = 1/sqrt(1 + 3/(128 pi)) and the script rerun; the
+committed outputs are the rerun's.
+
+**Derivation.** (i) lim_{w->0} w J(Delta_l / w) = (a0/K) Delta_l: the wall tension is set by a0 alone (J/|A| -> a0/K).
+(ii) Israel: a0 = (2H/Delta_l) sqrt(1/x^2 - 1), x = R/R_H, so kappa = (2/Delta_l) sqrt(1/x^2 - 1) sqrt(8 pi/3): a wall
+exists for every a0 (any x < 1). (iii) Natural set: (1, 1/sqrt 2) -> 5.789 (= 2 sqrt(8 pi / 3), the Milgrom 2 H decoy);
+(1, 1/2) -> 10.03; (ln 2, 1/sqrt 2) -> 8.35; (ln 2, 1/2) -> 14.47. (iv) 1/2 at Delta_l = 1 needs x = 0.99629, a wall
+0.37 % inside the horizon, for no structural reason; no rational x of height <= 32 hits any target within 0.1 %.
+
+**Attacks.** Hidden assumptions: the wall's surface stress is taken as a pure tension (not computed from T^W + T^P;
+RMF1's corner class assumed [Q] = 0 and found the action's only surface layer to be a dust-like polarization skin with
+zero surface stress, so a tension wall may not be a solution at all); Z2 symmetry; a thin wall. Background: de Sitter
+only. Circularity: none. AZT1: untouched.
+
+**Decoy test.** The most natural point lands exactly on the Milgrom 2 H decoy (5.789); 1/2 needs a tuned radius. MENU.
+
+**Status: KILLED** - the law sector's clock wall has tension (a0/K) Delta_l, but Israel's condition leaves (Delta_l, R)
+free (a TRADE), its most natural point is the decoy 5.789, and 1/2 needs a wall tuned to 0.37 % of the horizon; its
+pure-tension stress is also outside the action's corner class (RMF1). Ledger rows: K008, K089, K144, K149, K365, K562
+(membrane class); RMF1 (junction conditions).
