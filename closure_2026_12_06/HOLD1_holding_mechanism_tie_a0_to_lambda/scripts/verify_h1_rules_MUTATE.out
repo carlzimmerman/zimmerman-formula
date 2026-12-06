@@ -1,0 +1,21 @@
+# verify_h1_rules MUTATE run
+# kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+[FAIL] KA v*(0) canonical from E1 = E2 :: 4285.31 vs 668.5 km/s
+[FAIL] KA v*(0) alt from E1 = E2 :: 5178.83 vs 807.9 km/s
+[FAIL] E3 (deep law) ratio^2 = v*/v200 identically: E3 is E1 + E2, i.e. the definition of v* :: residual 10**(2/3)*a0*(1 - q)/(100*G**(1/3)*H**(4/3)*M**(1/3)*q**2)
+  exact-law ratio at r200 as a function of w = v200/v*: (sqrt(w) + sqrt(4*q + w))/(2*q*sqrt(w))
+[FAIL] KA exact-law ratio = 1 at v200 = q v*/(q-1) = 1.18484 v* :: [0.18484288354898337] vs 1.18484
+[PASS] KA E4 junction x_t^2 = X(X+1) (FLD1 criterion (c)) :: [sqrt(q)*sqrt(q - 1)]
+[PASS] S_lambda: shell ODE right side scales as lambda (so R_fold, R_3 -> lambda R)
+[PASS] S_lambda: r_M -> lambda r_M and Psi = a0^3/(G M H^4) invariant
+E4 with R_3 = 0.535 R_fold(GM, a0, H, t): R_3/r_M = phi(Psi), so E4 fixes Psi = Psi_* and a0 = (Psi_* G M H^4)^(1/3): mass exponent 1/3, no c. NEWTONIAN (CFG893 class R5/R7); or, read at one mass, a TRADE of kappa for that mass.
+[PASS] E4 contains no c :: symbols in E1-E4: G, M, a0, H, q, X, 0.535; c absent
+v*/c (canonical, a0 = kappa c sqrt(G rho_DE)) = sqrt(6)*sqrt(Omega_L)*kappa/(40*sqrt(pi)*q)
+[PASS] v*/c is kappa sqrt(3 Omega_L/(8 pi))/(10 q)
+  canonical: kappa = 224.216 v*/c; 1/2 needs v*(0) = 668.5 km/s; natural rational speeds -> {'1/100': (2.2422, [], False), '1/300': (0.7474, [], False), '1/500': (0.4484, [], False), '1/1000': (0.2242, [], False)}
+[PASS] TRADE canonical: 1/2 needs v* = the record's own v*(0) (kappa exchanged for v*)
+[PASS] no natural rational v*/c reaches 1/2 (canonical)
+  alt: kappa = 185.531 v*/c; 1/2 needs v*(0) = 807.9 km/s; natural rational speeds -> {'1/100': (1.8553, [], False), '1/300': (0.6184, [], False), '1/500': (0.3711, [], False), '1/1000': (0.1855, [], False)}
+[PASS] TRADE alt: 1/2 needs v* = the record's own v*(0) (kappa exchanged for v*)
+[PASS] no natural rational v*/c reaches 1/2 (alt)
+# checks failed: 4
