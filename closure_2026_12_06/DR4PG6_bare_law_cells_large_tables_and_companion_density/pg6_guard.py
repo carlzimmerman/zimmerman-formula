@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """DR4PG6 machine guard (criteria section 6): 10 processes at >= 40 % memory free, 4 at 30-40 %, wait below 30 %; swap not
-rising by more than 256 MB between checks; free disk >= 156 GB decimal.  Installed into pg4_run's pool dispatch.
+rising by more than 256 MB between checks; free disk >= 158 GB decimal (D2; was 156); from D2, 10 processes only at >= 60 % free, else 4.  Installed into pg4_run's pool dispatch.
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
 """
 import subprocess, os, time
@@ -17,7 +17,7 @@ def machine():
 
 def nproc_now():
     free, _, _ = machine()
-    return 10 if free >= 40 else 4
+    return 10 if free >= 60 else 4                    # D2: at most 4 while the local model is loaded
 
 
 def guard_factory(nproc):
@@ -30,7 +30,7 @@ def guard_factory(nproc):
                 free, used, disk = machine()
                 rising = last is not None and used > last + 256
                 last = used
-                if free >= need and disk >= 156 and not rising:
+                if free >= need and disk >= 158 and not rising:
                     break
                 print(f"  [guard] memory free {free:.0f} % (need {need}), swap {used:.0f} MB{' rising' if rising else ''}, "
                       f"disk {disk:.1f} GB: waiting", flush=True)
@@ -43,7 +43,7 @@ def install(RUN):
     """choose the process count now and install the matching guard into pg4_run; returns the count."""
     while True:
         free, _, disk = machine()
-        if free >= 30 and disk >= 156:
+        if free >= 30 and disk >= 158:
             break
         print(f"  [guard] memory free {free:.0f} %, disk {disk:.1f} GB: waiting to start", flush=True)
         time.sleep(90)
