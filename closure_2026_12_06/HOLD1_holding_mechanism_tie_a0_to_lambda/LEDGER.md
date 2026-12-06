@@ -157,3 +157,53 @@ that part).** New here: the action's dust-like skin cannot hold a held/free cloc
 Ledger rows: K497, K008, K089, K144, K149, K365, K562; KDL1 C2, C7; RMF1.
 
 ---
+
+## H4: the localised-source normalisation (frozen a8c966c522; worked 2026-12-06)
+
+**Starting assumption.** The 4 pi of K = 4 pi G cancels against the 1/(4 pi r) of a point source's Green's function,
+which is how a pi-free G M / r^2 arises. If a holding mechanism let the vacuum enter as a localised source, G rather
+than 4 pi G might multiply rho_DE without that being premise A by another name.
+
+**Script.** `scripts/verify_h4_localised.py` -> `.out` (11 / 11 PASS, exit 0); `--mutate` (sphere volume 4 pi l^3,
+the /3 dropped) -> `_MUTATE.out` (2 FAIL, exit 1). Script fault fixed before grading: `nsimplify` turned
+pi^(3/2) sqrt(6)/4 into a product of rational powers of primes, so the static-patch rows were mis-weighted and one
+line failed in both modes; `nsimplify` was removed, the rows now read pi-weight 3, and the line passes. No graded line
+was read before the fix.
+
+**Derivation.**
+1. **Known answers (Gauss, K = 4 pi G).** Point g = G M / r^2 and line g = 2 G lambda / r are pi-free in G; plane
+   g = 2 pi G Sigma = K Sigma / 2 and uniform sphere g = (4 pi/3) G rho r = K rho r / 3 are pi-free in K. The Green's
+   function 1/(4 pi r) carries flux -1. **The cancellation that gives G happens only for sources localised in at least
+   two transverse directions; a uniform density (codimension 0) always enters through K.** The vacuum is uniform.
+2. **Making the vacuum a localised source.** a0 = f G m / l^2 with m = rho_DE V gives kappa = f (V / l^3)(l / L_rho),
+   L_rho = c / sqrt(G rho_DE). Frozen set (14 rows): l in {R_Lambda, 1/sqrt(Lambda), L_rho}, V in {sphere, static
+   patch (pi^2 R^3, known answer), per steradian l^3/3}, f in {1, 2}. Values: sphere at R_Lambda 1.4472 = sqrt(2 pi/3)
+   (f = 1) and 2.8944 (f = 2), both named decoys; static patch 3.410 / 6.820 (weight 3); per steradian at R_Lambda
+   0.1152 / 0.2303; at 1/sqrt(Lambda) 0.836 / 1.671 (sphere), 0.0665 / 0.133; sphere at L_rho 4 pi/3, 8 pi/3.
+3. **pi-weight.** kappa^2 is rational (weight 0) only for the per-steradian volume AND the length L_rho together, and
+   then kappa = 1/3 or 2/3, not 1/2. Every GR length (R_Lambda, 1/sqrt(Lambda)) carries (8 pi/3)^(-1/2) from
+   Friedmann's coefficient, and every rotationally symmetric volume carries 4 pi/3 or pi^2. 1/2 inside the weight-0
+   class needs l = (3/2) L_rho (f = 1) or (3/4) L_rho (f = 2), lengths nothing supplies.
+
+**The precise condition.** G, not 4 pi G, multiplies rho_DE in a localised-source construction if and only if the
+vacuum's mass is counted with a pi-free measure (per steradian, i.e. the flux divided by the full solid angle) AND the
+distance is measured in the G-length c / sqrt(G rho_DE) rather than a de Sitter length. The first is premise A's part
+P2 by definition; the second is the unit in which premise A's statement a0^2 = G rho_DE c^2 / 4 is written. No
+construction in the frozen set meets it without naming premise A, and the ones that meet it with it give 1/3 and 2/3;
+1/2 then needs premise A's own factor (P1) stated directly.
+
+**Attacks.** Hidden assumption: the localised field is read with the Newtonian Gauss law (at horizon-size l the
+weak-field reading is itself an approximation; it only moves rational factors, not pi-weights). Frame: static.
+Circularity: none. Footings: the formula kappa = f (V/l^3)(l/L_rho) is footing-free in form; on the alt footing rho is
+rho_crit and the same values result.
+
+**Decoy test.** sqrt(2 pi/3) and 2.894 reached by the most natural members (the Hubble-sphere vacuum mass at R_Lambda,
+without and with the active factor 2); 1/2 not reached.
+
+**Status: CONDITIONAL on premise A by name (the per-steradian count with the G-length); the mechanism adds nothing to
+premise A (inside its class the natural members give 1/3 and 2/3); without it a MENU (sqrt(2 pi/3), 2.894); LEDGER
+DUPLICATE of K810 ("the 4pi stays on the source") and K843 (per-steradian coupling in the premise screen).** New here:
+the codimension statement (pi-free in G only for sources localised in >= 2 directions) and the two-part condition.
+Ledger rows: K810, K843, K725, K182, K746, K433; KDL1 C5; KFP1.
+
+---
