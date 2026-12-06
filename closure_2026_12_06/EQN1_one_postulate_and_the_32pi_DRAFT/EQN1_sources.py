@@ -32,6 +32,8 @@ PAS_META = "closure_2026_12_02/paper_premise_a_steradian/PAS_premise_a_is_a_unit
 KHS1_REC = "closure_2026_12_03/KHS1_kappa_half_status_note/KHS1_record.json"
 KHS1_META = "closure_2026_12_03/KHS1_kappa_half_status_note/KHS1.zenodo.json"
 README = "README.md"
+RTS1 = "closure_2026_12_05/RTS1_relativistic_theory_specification/FORM_B_RELATIVISTIC_THEORY.md"
+AZT1 = "closure_2026_12_03/AZT1_a0_of_z_consistency/RESULT.md"
 K322 = "campaign_fresh_gravity/CFG894_kappa_campaign_ledger/KAPPA_ATTEMPTS_LEDGER.md"
 NUM = r"([0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
 
@@ -44,8 +46,8 @@ READ = [
     ("Omega_L", VNT1, r"^A0 = \{\"canonical\": a0of", r"a0of\(" + NUM + r"\), \"alt\"", "num"),
     ("Omega_alt", VNT1, r"^A0 = \{\"canonical\": a0of", r"\"alt\": a0of\(" + NUM + r"\)", "num"),
     ("a0_formula_line", VNT1, r"^def a0of", r"(return 0\.5 \* c \* math\.sqrt\(3 \* Om \* H0 \*\* 2 / \(8 \* math\.pi\)\))", "str"),
-    ("a0_can_record", TCN1, r"canonical a0 = 9\.3603e-11", r"canonical a0 = " + NUM, "num"),
-    ("a0_alt_record", TCN1, r"canonical a0 = 9\.3603e-11", r"alt a0 = " + NUM, "num"),
+    ("a0_can_record", RTS1, r"Footings never pooled: canonical a0 = ", r"canonical a0 = " + NUM, "num"),
+    ("a0_alt_record", RTS1, r"Footings never pooled: canonical a0 = ", r"alt a0 = " + NUM, "num"),
     ("cfg493_can", CFG493, r"Canonical footing .*κ = 0\.417", r"κ = " + NUM + " ±", "num"),
     ("cfg493_can_err", CFG493, r"Canonical footing .*κ = 0\.417", r"± " + NUM, "num"),
     ("cfg493_alt", CFG493, r"Alt footing .*κ = 0\.345", r"κ = " + NUM + " ±", "num"),
@@ -59,15 +61,48 @@ READ = [
     ("kap1_alt_lo", KAP1, r"^\| alt \(rho_total\)", r"\) \| " + NUM + r" - [0-9.]+ \| 0\.350", "num"),
     ("kap1_alt_hi", KAP1, r"^\| alt \(rho_total\)", r"\) \| [0-9.]+ - " + NUM + r" \| 0\.350", "num"),
     ("kap1_limit", KAP1, r"The stellar mass is the limit", r"(The stellar mass is the limit)", "str"),
+    ("cfg493_err_dex", CFG493, r"Combined a₀ = 7\.81", r"± " + NUM + r" dex", "num"),
+    ("cfg493_verdict", CFG493, r"Verdict as frozen:", r"(CONSISTENT BUT NOT DISCRIMINATING on both footings)", "str"),
+    ("cfg493_sig_can", CFG493, r"^  - Canonical: ½ sits at", r"½ sits at " + NUM + "σ", "num"),
+    ("cfg493_sig_alt", CFG493, r"^  - Alt: ½ sits at", r"½ sits at " + NUM + "σ", "num"),
+    ("cfg493_milgrom_sig", CFG493, r"^  - Canonical: ½ sits at", r"Milgrom's cH₀/2π at " + NUM + "σ", "num"),
+    ("cfg493_kernel_lo", CFG493, r"The kernel is the law-definition term", r"by \+" + NUM + r" to", "num"),
+    ("cfg493_kernel_hi", CFG493, r"The kernel is the law-definition term", r"to \+" + NUM + r" dex", "num"),
+    ("cfg493_kernel_kappa", CFG493, r"The kernel is the law-definition term", r"κ_Λ 0\.417 → " + NUM, "num"),
+    ("kap1_after", KAP1, r"A measurement made after the data", r"(A measurement made after the data)", "str"),
+    ("kap1_selfbuilt", KAP1, r"Self-built curve$", r"(Self-built curve)", "str"),
+    ("kap1_notindep", KAP1, r"^only; not independent of the theory's author", r"(not independent of the theory's author)", "str"),
+    ("kap1_env_can_lo", KAP1, r"^\| canonical \(rho_Lambda\)", r"\*\*" + NUM + r" - ", "num"),
+    ("kap1_env_can_hi", KAP1, r"^\| canonical \(rho_Lambda\)", r" - " + NUM + r"\*\*", "num"),
+    ("kap1_env_alt_lo", KAP1, r"^\| alt \(rho_total\)", r"\*\*" + NUM + r" - ", "num"),
+    ("kap1_env_alt_hi", KAP1, r"^\| alt \(rho_total\)", r" - " + NUM + r"\*\*", "num"),
+    ("rts1_pass_n", RTS1, r"^- PASSES: G1, G3, G4, G5, G6, G7, G8, G9, G12, G14", r"G14 \(([0-9]+)\);", "num"),
+    ("rts1_fail_n", RTS1, r"^- FAILS: G0, G2, G10, G11, G13", r"G13 \(([0-9]+)\);", "num"),
+    ("rts1_fail_list", RTS1, r"^- FAILS: G0, G2, G10, G11, G13", r"FAILS: (G0, G2, G10, G11, G13)", "str"),
+    ("rts1_nd_n", RTS1, r"^- NOT DECIDED: G15", r"G15 \(([0-9]+)\)", "num"),
+    ("rts1_frozen_pass", RTS1, r"FAILS: G0, G2, G8, G10, G11, G13 \(6\)", r"G14 \(([0-9]+)\)\. FAILS", "num"),
+    ("rts1_frozen_fail", RTS1, r"FAILS: G0, G2, G8, G10, G11, G13 \(6\)", r"G13 \(([0-9]+)\)", "num"),
+    ("rts1_global", RTS1, r"^By decision, it passes 10 of the 16 gates", r"(graded by one global time)", "str"),
+    ("rts1_g0", RTS1, r"^- G0, because rules 5 and 6", r"(rules 5 and 6 are rules, not solutions of the action)", "str"),
+    ("rts1_g2", RTS1, r"^- G2, Arm A's", r"(Arm A's wide-binary band)", "str"),
+    ("rts1_g10", RTS1, r"^- G10, low-surface", r"(low-surface-brightness discs)", "str"),
+    ("rts1_g11", RTS1, r"^- G11, KiDS", r"(KiDS lensing beyond 0\.5 Mpc)", "str"),
+    ("rts1_g13", RTS1, r"^- G13, the outer", r"(the outer cluster shear)", "str"),
+    ("rts1_noreg", RTS1, r"No registered prediction has come true", r"(No registered prediction has come true)", "str"),
+    ("rts1_541", RTS1, r"5\.41 is fitted to the CMB", r"(5\.41 is fitted to the CMB)", "str"),
+    ("g2_fails", GTL1, r"^\| G2 \| canonical \| FAILS", r"\| G2 \| canonical \| (FAILS) \|", "str"),
+    ("g10_sparc", TABLE, r"^\| \*\*G10\*\* \|", r"(the SPARC grader passes)", "str"),
+    ("g10d_xray", TABLE, r"^\| G10d \| X-ray ellipticals", r"\| (X-ray ellipticals) \(7 systems", "str"),
+    ("azt1_word", AZT1, r"^# AZT1 result", r"(form B's a0 is constant; the evolving a0\(z\) is the law's, and no healthy action carries it)", "str"),
+    ("k074", K322, r"^\| K074 \|", r"(Milgrom cH/2pi thermal reading) \(A\*Lambda=12pi\^3\) \| ([0-9.]+) \|", "str2"),
+    ("k347", K322, r"^\| K347 \|", r"\| (thermal Marongwe-Kauffman a0=cH_L/2pi) \| ([0-9.]+) \|", "str2"),
+    ("k489", K322, r"^\| K489 \|", r"\| (Verlinde a_V=cH/6 mapped onto the law) \| ([0-9.]+) \|", "str2"),
+    ("k489_word", K322, r"^\| K489 \|", r"(DATA-LEVEL landing but shape test G1 fails 0/16)", "str"),
+    ("k559", K322, r"^\| K559 \|", r"\| (Verlinde entropic on H_Lambda) \| ([0-9.]+) \|", "str2"),
     ("sparc_line", GTL1, r"^\| G10a \| canonical", r"against a line of " + NUM, "num"),
     ("sparc_can", GTL1, r"^\| G10a \| canonical", r"\| OD:25 " + NUM + r" \|", "num"),
     ("sparc_alt", GTL1, r"^\| G10a \| alt", r"\| OD:25 " + NUM + r" \|", "num"),
     ("wb_undecided", GTL1, r"wide-binary label is UNDECIDED", r"(The registered Gaia DR4 wide-binary label is UNDECIDED on both footings\.)", "str"),
-    ("fail_cluster", TABLE, r"^\| G13a \| outer cluster shear", r"\| (outer cluster shear) \(scorecard row 20\) \| both \| (FAILS) \|", "str2"),
-    ("fail_ggl", TABLE, r"^\| G11a \| KiDS outer lensing", r"(the truncated halo re-read at 0\.5-1 Mpc is short by 0\.68-0\.77 dex)", "str"),
-    ("fail_ggl_word", TABLE, r"^\| G11a \| KiDS outer lensing", r"\| both \| (FAILS) \|", "str"),
-    ("fail_lsb", TABLE, r"^\| G10c \| low-surface-brightness discs", r"\| (low-surface-brightness discs): .*\| both \| (FAILS) \|", "str2"),
-    ("fail_joint", TABLE, r"^\| G0b \| rules 5 \(hot branch\) and 6 \(the joint\)", r"\| (rules 5 \(hot branch\) and 6 \(the joint\)) \| both \| (FAILS) \|", "str2"),
     ("kfp1_word", KFP1, r"^\*\*CONDITIONAL DERIVATION", r"(CONDITIONAL DERIVATION: kappa = 1/2 follows from premise A; premise A is not derived; kappa = 1/2 stays FITTED\.)", "str"),
     ("kfp1_p1", KFP1, r"^\| P1 \|", r"(a0 is the uniform acceleration that takes a body from rest to c over the vacuum's length L)", "str"),
     ("kfp1_k3_v", KFP1, r"^\| K3 \|", r"= \(sqrt\(5\)/3\) c = " + NUM + " c", "num"),
@@ -144,8 +179,11 @@ def derive(F):
     D["half_gap_pct"] = (10 ** (D["ratio_dex"] / 2) - 1) * 100
     D["v_over_c_rel"] = math.sqrt(1 - 1 / 1.5 ** 2)          # gamma = 1 + a L / c^2 = 3/2 at a = c^2/(2L)
     D["two_sqrt_8pi_3"] = 2 * math.sqrt(8 * math.pi / 3)
-    D["cfg493_can_sig"] = (0.5 - v["cfg493_can"]) / v["cfg493_can_err"]
-    D["cfg493_alt_sig"] = (0.5 - v["cfg493_alt"]) / v["cfg493_alt_err"]
+    D["cfg493_can_sig_log"] = math.log10(0.5 / v["cfg493_can"]) / v["cfg493_err_dex"]   # the record's own (log) measure
+    D["cfg493_alt_sig_log"] = math.log10(0.5 / v["cfg493_alt"]) / v["cfg493_err_dex"]
+    D["milgrom_kappa_alt"] = (c * H0 / (2 * math.pi)) / (c * math.sqrt(G * D["rho_alt"]))   # a0 = c H0 / (2 pi)
+    D["milgrom_kappa_can"] = (c * H0 / (2 * math.pi)) / (c * math.sqrt(G * D["rho_can"]))
+    D["dS_radii_2L"] = 2 * D["L_can"] / math.sqrt(3 / D["Lambda_can"])                 # 2L in de Sitter radii sqrt(3/Lambda)
     return D
 
 
