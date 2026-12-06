@@ -41,3 +41,14 @@ and the local model not loaded, else at most 4), and the coordinator is told bef
 or number changes.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D4 (compute; 12-06, BLa's stage D, after the coordinator's go for up to 10 processes past the 1.5 GB cap)
+
+BLa's stage D stopped at its own first-chunk check (D_C_BLa_LLC_none_60, peak 1.61 GB > 1.5 GB; that chunk's fit file was
+written whole and is kept). The coordinator confirmed that the 1.5 GB per-process cap was an operating guard and that about
+20 GB in all is acceptable while the local model is not loaded. The first-chunk check in `pg6_run.run_fits` is raised from
+1.5 to 2.2 GB; memory is watched every 2 minutes during the run (not only at the first chunk), and if memory free falls below
+60 %, the local model loads, or free disk falls below 160 GB, all but 4 fit workers are paused (SIGSTOP, no work lost) until
+it clears. No frozen line, mark, twin, seed or number changes.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
