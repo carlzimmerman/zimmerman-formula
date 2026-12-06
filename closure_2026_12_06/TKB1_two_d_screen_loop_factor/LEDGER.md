@@ -87,4 +87,36 @@ Result:
 **B2: KILLED: HBAR (P1), PARITY (P2; P3 except four rows), TRADE (P3: boundary condition, field count g, plate area,
 gap all chosen), MENU (P3 weight -1 values 8.94 to 25.3, none in range), LEDGER DUPLICATE (K335).**
 
+## B3: screen stiffness / induced coefficients
+
+Principle (frozen): the screen's one-loop induced coefficients (proper-time heat kernel, free scalar, xi = 0) against
+the 4-D ones; the 2-D/4-D measure ratio; the closed-screen value of the 2-D R-term; convergent 2-D integrals I_n.
+Script `scripts/verify_b3_induced.py` (out `verify_b3_induced.out`; twin `verify_b3_induced_MUTATE.out`, exit 1: a
+wrong power planted in I_3 bit). About 66 MB. Script fault fixed before grading: the first run expanded the
+proper-time integrals with sympy series, which returned a spurious -i pi branch term and failed the "logarithmic" check;
+replaced by closed forms (E1 and its s^-2 partner) checked against mpmath at m^2 delta = 1e-6; no grade had been read.
+
+Ledger rows checked: K356 (RR-38, heat-kernel a0/a2 ratio on dS4: regulator-dependent), K083 (heat-kernel filtered
+vacuum: filter-blind), K818 (KT4: kappa^2 = pi alpha needs alpha = 1/(4 pi); "fluctuating amplitude brings T or hbar"),
+K224 (2-D fermion sheets: vacuum counterterm free), K843 (KC2: heat-kernel / Sakharov premise screened, no survivor).
+
+Result:
+- Measures: d = 1..6 give 1/(2 pi), 1/(4 pi), 1/(4 pi^2), 1/(16 pi^2), 1/(24 pi^3), 1/(128 pi^3), weight -ceil(d/2).
+  The 2-D/4-D ratio is 4 pi (weight +1). The measure's weight is not the observable's: the integrand and the scale
+  that carries the dimension decide that.
+- Convergent 2-D integrals: I_n m^(2n-2) = 1/(4 pi (n - 1)), n = 2..9. The pasted "1/8" beside 1/(4 pi) is the n = 9
+  integral (an eight-propagator loop): an index, with every other n equally available, times couplings and symmetry
+  factors that the construction does not fix, and a coupling that carries hbar.
+- Divergent ones: the 2-D tension (1/(8 pi))[1/delta + m^2(ln(m^2 delta) + gamma - 1)] and R-term
+  (1/(48 pi))(ln(1/(m^2 delta)) - gamma); MS-bar gives -1 where proper time gives gamma - 1. The coefficient beside
+  1/(4 pi) is a logarithm of a cutoff and scheme-dependent. The 4-D R-term is the quadratic-cutoff Sakharov term.
+- Closed screen: the 2-D R-term integrates by Gauss-Bonnet to (1/(48 pi)) 4 pi chi = chi/12: weight 0 (O1's
+  cancellation again, now as topology).
+- Ratio rule (2-D tension at m^2 = a0^2/c^4 against 4-D vacuum at m^2 = Lambda, with the length 1/sqrt(Lambda) chosen to
+  match dimensions): hbar cancels, X = l4 / (8 pi l2), weight -1; 1/2 needs the ratio of regulator logs l4/l2 = 1/4.
+
+**B3: KILLED: TRADE (the diagram index n, or the cutoff / log ratio l4/l2, and the matching length), PARITY (closed
+screen: weight 0), HBAR (the convergent-integral route: the coupling carries hbar), LEDGER DUPLICATE (K356, K083,
+K818, K843).**
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
