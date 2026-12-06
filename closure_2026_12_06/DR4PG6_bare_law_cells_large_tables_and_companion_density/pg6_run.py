@@ -133,10 +133,24 @@ def step_tables(K, half):
 def step_stageA():
     out("Stage A (fix 1, gate): planted companion densities from 4,096 prior skies on DR4PG4's fresh TC skies. " + L.HDR)
     ts = []
+    comp = {}
     for tm in G6.TMS:
-        for tag in (4096, 20481, 20482):
-            ts += task6(f"A_TC_{tm}_K{tag}", "fresh", "TC_" + tm, tm, "LC", 60, tag)
-    comp = run_fits(ts)
+        for tag, K, half in ((4096, 4096, None), (20481, 2048, 1), (20482, 2048, 2)):
+            t0 = time.time()
+            rss = G6.build_tables(tm, K, tag, half)
+            if rss > 1.5:
+                raise SystemExit(f"table build reached {rss:.2f} GB resident")
+            tb = time.time() - t0
+            tt = task6(f"A_TC_{tm}_K{tag}", "fresh", "TC_" + tm, tm, "LC", 60, tag)
+            c = run_fits(tt)
+            c.update(build_wall=tb, build_rss=rss)
+            comp[f"{tm}_{tag}"] = c
+            out(f"  {tm} tag {tag}: tables built in {tb:.0f} s (child peak {rss:.2f} GB); fits cpu {c['cpu']:.0f} s, wall "
+                f"{c['wall']:.0f} s, peak {c['peak']:.2f} GB")
+            ts += tt
+            X["rows"].pop((tm, tag), None)
+            for n_ in ("NA", "NCZ", "SA", "BA"):
+                os.remove(G6.tab6(tm, n_, tag))
     res = {}
     known = json.load(open(os.path.join(L.HERE, "pg6_known.json")))
     for tm in G6.TMS:
