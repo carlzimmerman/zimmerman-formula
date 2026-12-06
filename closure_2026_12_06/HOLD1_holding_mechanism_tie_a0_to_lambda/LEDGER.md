@@ -111,3 +111,49 @@ must carry a non-analytic |A|^3 term, and its coefficient is exactly where the n
 rule this conditional does not lift the word (premise A, already on the record as KFP1 T6 / KDL1 C5).
 
 ---
+
+## H3: a held clock joined to the cosmological clock (frozen a8c966c522; worked 2026-12-06)
+
+**Starting assumption.** A held (static) clock region inside a halo must join the free-fall (comoving) clock of the
+expanding exterior; the junction, under the action's own corner conditions (RMF1) or with an added holding stress,
+might carry a condition in which c, a0 and Lambda meet.
+
+**Script.** `scripts/verify_h3_junction.py` -> `.out` (14 / 14 PASS, exit 0); `--mutate` (wrong Legendre sign,
+W = A J' + J) -> `_MUTATE.out` (2 FAIL, exit 1). Script faults fixed before grading: the first run stopped on sympy
+(it could not simplify log(1-x) + log(1/(1-x)) to 0, and `solve` could not handle u and log(1+u) together); the
+known-answer line was made numeric (residual 8.9e-16) and the root line was replaced by W(0) = 0 with dW/du > 0. Both
+outputs committed are from the fixed script; no graded line changed meaning.
+
+**Derivation.**
+1. **Known answer.** The held clock's law-sector normal stress is T_NN = A J'(A) - J(A) = W(P) =
+   (a0^2/K)[-x - ln(1 - x)], x = K|P|/a0, whose series is p^2/(2K) + p^3/(3 K a0) (KAV1 R3). W > 0 for every held
+   clock with A > 0, and W(0) = 0 with dW/du = (a0^2/K) u/(1+u)^2 > 0.
+2. **The junction condition.** On the free-fall side A = 0, P = 0, W = 0. RMF1's set allows no stressed layer; the only
+   surface layer is the dust-like polarization skin (surface energy = jump of P_N, zero surface stress). Without the
+   skin, [T_NN] = 0 forces W(P_j) = 0, so A_j = 0. With the skin, the thin-shell relation S^ab Kbar_ab = [T_NN] reads
+   W(P) = +- sigma A (one-sided or averaged); for the adopted J it has no root with u > 0 in any of the three
+   readings tested (residual of one sign at u = 1e-3 ... 1e3). **The action's own junction set can join a held clock
+   to the free-fall clock only where the held clock's acceleration vanishes.**
+3. **Where that is.** In Schwarzschild-de Sitter with the vacuum's outward pull (8 pi/3) G rho r: with the vacuum
+   inside mu, r_0 = (3 M / (8 pi rho))^(1/3), a0-free (the turnaround of KDL1 C2); with it outside mu (deep law),
+   r_0^2 = 3 sqrt(G M a0) / (8 pi G rho): a junction exists for every a0, and r_0 -> lambda r_0 under S_lambda. No c.
+   For M_b = 6e10 M_sun: r_0 = 0.436 / 2.963 Mpc canonical, 0.384 / 2.570 Mpc alt; the relativistic term there is
+   (H0 r_0 / c)^2 <= 4.4e-7 / 3.3e-7. c enters only at that order.
+4. **With an added holding stress.** A tension sigma_h on the junction adds one unknown to the one Israel equation:
+   sigma_h or R_j stays free (TRADE). This is KDL1 C7 (menu, natural point 5.789) and K497 (a MOND wall matched to the
+   vacuum needs sigma = (4/3) a0 / G; nothing supplies it).
+
+**Attacks.** Hidden assumption: the static normal stress of the clock sector is the AQUAL-reduction form W(P) (the
+action's static weak limit at mu_K = 0; at P9 the static branch is not a solution in galaxies, G0). The skin's
+weight term is written with the static normal acceleration (one-sided or averaged); the sign of the result does not
+depend on that choice. Frame: static interior, comoving exterior; the comoving exterior is the action's own
+cosmological solution (KDL1 C1). Circularity: none. Solar System / AZT1: untouched.
+
+**Decoy test.** Nothing produces a number without an added tension; with one, KDL1 C7's menu (5.789 natural).
+
+**Status: KILLED (NEWTONIAN: the junction lies at the held clock's zero-acceleration surface, which exists for every
+a0 and carries c only at (H r/c)^2 ~ 4e-7; TRADE with an added holding stress; LEDGER DUPLICATE of KDL1 C7 / K497 in
+that part).** New here: the action's dust-like skin cannot hold a held/free clock junction anywhere but at A = 0.
+Ledger rows: K497, K008, K089, K144, K149, K365, K562; KDL1 C2, C7; RMF1.
+
+---
