@@ -13,3 +13,17 @@ pairs are independent in the forward model, so the sky's distribution is unchang
 TW0 families (CALNR, NR, P, K8m, K8f) are drawn whole, as frozen. Nothing had been read from any grading sky.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D2 (compute; coordinator's stop for the shared disk, 12-06 17:55 UTC, during stage C, before lambda was read)
+
+The coordinating session stopped this lane's stage-C processes with SIGTERM at 17:55 UTC on 12-06: free disk on the shared
+volume fell to 148 GB (decimal), below the stop line of the owner's priority job. Interrupted: stage C's fits of the 200 CALNR
+Newton skies on the 16,384-sky tables, for both cells (BLc and BLa); one chunk (C_CALNR_BLc_000) had finished, the rest had
+not. Every stage-C output (that finished chunk included) is discarded and stage C is re-run whole; no lambda had been
+computed or read. On the coordinator's terms, for the rest of the lane: nothing is dispatched until free disk (statvfs,
+decimal) has read at least 160 GB on three checks 5 minutes apart; then at most 4 processes while memory free is below 60 %
+(the local model loaded), up to 10 otherwise (the 30 % / 40 % memory floors and the 256 MB swap rule unchanged); the guard's
+disk floor is raised from 156 to 158 GB. If the hold lasts more than 6 hours, the lane hands back what exists with the cells'
+stage reached and NOT RUN (machine) for the rest. No frozen line, mark, twin or seed changes.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
