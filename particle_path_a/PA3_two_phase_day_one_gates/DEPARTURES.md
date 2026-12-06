@@ -34,3 +34,13 @@ What the first run showed that bears on the checks (its words are already seen, 
   30 kpc raises the acceleration by about 22 % (0.088 dex); tolerated extra mass inside 30 kpc about 0.3 x baryons.
 
 kappa = 1/2 and 5.41 FITTED. Adopts nothing.
+
+## D3 (2026-12-06 about 19:25 UTC, after pa3.py and pa3_p56.py; POST HOC, reporting only)
+
+H4 (X-COP) passed in no interval of any family. Added, reported only, no word changes: an oracle bound, `pa3_oracle.py`.
+For each X-COP point take whichever of the two phases (QX28's condensed d_c or normal d_n) is closer to the data, and
+grade H4 on that best-possible layout; also the best layout of each host taken whole (every 2^5 per host, which is
+what any local rule can at most reach). If even the oracle fails H4, no phase rule of any form on these two phases
+passes X-COP. Reading A only; both footings.
+
+kappa = 1/2 and 5.41 FITTED. Adopts nothing.
