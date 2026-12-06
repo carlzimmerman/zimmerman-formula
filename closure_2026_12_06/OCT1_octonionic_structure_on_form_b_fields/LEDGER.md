@@ -48,3 +48,19 @@
 - Output ALL PASS (12 checks), exit 0. Twin (an a0-dependent quadratic term planted in W) FAILS the first check, exit 1.
 - **Status: KILLED, FAILS (the packaged Lagrangian is not invariant under SO(4), G2 or Spin(7); the one tie the
   potential admits, mu_K = a0/c^2, contradicts P9 by 13 orders and does not touch I1 or K b/Lambda).**
+
+## O2 (T1) norms, identities, Jordan 1/2, doubling (`scripts/verify_o2_norms.py`)
+
+- Every Cayley-Dickson structure constant is 0 or +-1; the Jordan product, Re, the norm, the associator and the
+  alternativity / Moufang identities have rational coefficients; dimension ratios are rational. Octonion algebra
+  supplies pi-weight 0 only.
+- In the action's units (K = 4 pi G, Lambda = 2 K rho_DE), a0^2 = q K rho_DE gives kappa^2 = 4 pi q and
+  a0^2 = q Lambda gives kappa^2 = 8 pi q; kappa = 1/2 needs q = 1/(16 pi) or 1/(32 pi): no rational reaches it
+  (KDL1 C5's weight rule, reproduced).
+- Only the G-type relation a0^2 = q G rho_DE (premise A by name) gives kappa^2 = q. Over octonion-natural rationals:
+  q = 1 (norm) -> 1.000; 1/2 (Jordan, Re; H/O) -> 0.707; 1/4 (Jordan squared) -> 0.500; 1/8 (1/dim O) -> 0.354;
+  3/8 -> 0.612; 1/7 -> 0.378; 2/7 -> 0.535; ... Values 1.000, 0.707, 0.354 and 0.612 are already in the kappa ledger
+  (0.354 in K818's menu). No equation of form B puts a0 as a Jordan product; "1/4 = (1/2)^2" is a count.
+- Output ALL PASS, exit 0. Twin (a pi planted in the Jordan factor) FAILS the rationality check, exit 1.
+- **Status: KILLED, MENU (and CONDITIONAL on premise A by name, which does not lift the word; NUMEROLOGY for the
+  Jordan-squared reading).**
