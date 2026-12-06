@@ -531,3 +531,33 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
 4. **When it takes effect.** The running RV fetch (started 21:08:57 UTC on 12-05) keeps the code it loaded, so the
    commit-read fix applies to it only if it is restarted. Phase A resumes on the revised `ea1a_fetch.py` with the same
    command and limits.
+
+## D-EA1-L15 (lead, owner decision 2026-12-06 about 22:54 UTC, read first-hand): the remaining epoch-RV stars from ESA's bulk files
+
+1. **Decision** `prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-06_DR4EA1_RV_BULK_ROUTE.md`, committed alone before the
+   code (origin f7442c2a6d).
+   - The owner's words were typed in the coordinating chat: "we need RV rigorously bro quit holding me back". This
+     lane read them first-hand in that session's transcript, right after it told him the bulk route needed his answer.
+   - The coordinating chat's DR4RVV1 departure D8 (origin 54a225d318) allows the second source under its four
+     conditions.
+   - DataLink was stopped (`rv/STOP_REQUEST`, 22:56:50 UTC) so that no batch comes from both sources.
+2. **Code** `ea1rv_bulk.py`, in four modes, in order:
+   - **plan:** the two size listings and MD5 lists; each star mapped to its file by the HEALPix level-12 path of its
+     source_id (the longest listed region that prefixes it).
+   - **check:** D8 item 2. Identifiers only: for regions rich in stars already fetched through DataLink, the multiset of
+     transit_id per star in the bulk SINGLE files against the DataLink files. Any difference: exit, no run.
+   - **run:** needs the check's pass and D8's commit. Up to 4 downloads at once, each MD5-verified (one re-download,
+     then STOP), read for the target stars' rows, written to a per-file extract, then deleted. The transfer cap is
+     90 GB; the 150 GB disk floor and `bulk/STOP_REQUEST` stop it; HTTP failures are retried 4 times, then STOP.
+   - **assemble:** per missing DataLink batch, RS / RD batch files with the same columns. Their records go into
+     `rv/manifest.jsonl` with `"source": "bulk"`; `rv/star_source.csv` names every star's source (D8 items 1 and 3);
+     `rv/FETCH_STATE` becomes DONE once every batch of both products exists.
+   - Values are written, never printed. The converter (origin 6b9109be36) runs unchanged.
+3. **Tests** (`test_ea1rv_bulk.py`, output `test_ea1rv_bulk.out`): a local stand-in repository with synthetic Parquet
+   files in the real 32-column layout; no Gaia file opened.
+   - 19 of 19, covering: plan; run refused before the check; check passes; run with MD5, the cache emptied and at most
+     4 downloads at once; reuse of the check's cached file; the ledger; resume; assemble, with missing stars, no star
+     of no interest, and the per-star source list; the committed converter reading DataLink and bulk batches together;
+     a check that fails on one differing transit; the D8 guard; MD5 mismatch twice; the cap; the disk floor; two 503s
+     retried; `STOP_REQUEST`.
+   - Twins: with the MD5 check removed, only B4 fails; with the check made to always pass, only B2 fails.

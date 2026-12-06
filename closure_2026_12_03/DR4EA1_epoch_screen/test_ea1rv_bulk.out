@@ -1,0 +1,34 @@
+== the bulk extractor (ea1rv_bulk.py)
+B1 plan, check, run, assemble, then the converter
+  PASS B1 plan: 70 target stars (batches 1-2) in 3 regions, one SINGLE file each, none unmapped
+  PASS B1 run refuses before the check has passed
+  PASS B1 check passes: 50 already-fetched stars compared, all identical
+  PASS B1 run: every planned file done, MD5 ok, cache emptied, <= 4 downloads at once
+  PASS B1 run reused the 1 check file(s) in planned regions (downloads = files - reused)
+  PASS B1 ledger counts the bulk bytes
+  PASS B1 run again: nothing downloaded (resumable)
+  PASS B1 assemble: RS and RD for batches 1-2, FETCH_STATE DONE
+  PASS B1 assemble: the two remaining stars without SINGLE rows are missing; 68 found
+  PASS B1 star_source.csv names every star's source (50 datalink, 70 bulk; D8 item 1)
+  PASS B1 assemble: no star of no interest written
+  PASS B1 the committed converter reads DataLink and bulk batches together: 118 stars with rows, both DOUBLE stars
+B2 check fails when a DataLink transit list differs
+  PASS B2 check exit 2, one star differing, no pass
+B3 D8 guard: a commit without DR4RVV1's D8 refuses
+  PASS B3 STOPPED: D8 not in that commit
+B4 an MD5 mismatch twice: STOP, that file not extracted
+  PASS B4 STOPPED on MD5 mismatch twice; the bad file not in the manifest
+B5 the transfer cap and the disk floor stop before a download
+  PASS B5 STOPPED on the transfer cap
+  PASS B5 STOPPED on the disk floor
+B6 HTTP 503 twice on one file: retried, then done
+  PASS B6 two 503s logged, run completes
+B7 STOP_REQUEST stops the run
+  PASS B7 STOPPED: STOP_REQUEST
+RESULT: 19 PASS, 0 FAIL
+== twin m1: no MD5 check
+  FAIL B4 STOPPED on MD5 mismatch twice; the bad file not in the manifest e
+RESULT: 18 PASS, 1 FAIL
+== twin m2: the row-selection check always passes
+  FAIL B2 check exit 2, one star differing, no pass 36Z", "regions": ["001"
+RESULT: 18 PASS, 1 FAIL
