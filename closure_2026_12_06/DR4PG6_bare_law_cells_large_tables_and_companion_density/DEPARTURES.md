@@ -27,3 +27,17 @@ disk floor is raised from 156 to 158 GB. If the hold lasts more than 6 hours, th
 stage reached and NOT RUN (machine) for the rest. No frozen line, mark, twin or seed changes.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D3 (compute; recorded 12-06 after the reboot, before BLa's stage D fits)
+
+Machine-rule breach in BLc's stage D fits (12-06, before the owner's reboot at about 20:08 UTC): the lane's per-process cap of
+1.5 GB resident was exceeded. The stage's guard checked only the first fit chunk against 1.5 GB (it read 1.42 GB) and then
+ran the rest with 10 processes; later chunks reached 1.51-1.61 GB (C L2, K8m, K8f, NR L0-L2) and 1.88-1.92 GB (C, second path
+S2). Lane peak 1.92 GB per process, at most about 19 GB in all on a 64 GB machine; the memory floors, swap rule and disk
+floor held. The fits themselves are unaffected: all 128 chunk files were checked present, whole (lengths k1 - k0, finite) and
+written atomically; none is refitted. BLa's stage D runs the same code, so the same peaks (up to about 1.95 GB per process)
+are expected; it runs under the coordinator's post-reboot terms (disk floor 158 GB; 10 processes only at >= 60 % memory free
+and the local model not loaded, else at most 4), and the coordinator is told before launch. No frozen line, mark, twin, seed
+or number changes.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
