@@ -51,3 +51,42 @@ condition. Solar System / AZT1 / windows: no number produced. Circularity: none 
 **Status: KILLED** - a0, Lambda and b enter the action as additively separable constants and the background and linear
 sector are blind to a0 and b, so no equation, constraint or Noether identity relates them. Ledger rows: K205, K010,
 K014, K532, K534, K206, K208, K595, K665; KAV1 R0-R3 (reproduced as known answers).
+
+---
+
+## C2 HYP: hyperbolicity, ghost-freedom, sound speeds, convexity, clock inertia (frozen 691232003d; worked 2026-12-05)
+
+**Starting assumption.** Requiring real, subluminal characteristics, positive kinetic terms, convex W and F and a
+positive clock inertia, on both sides of the screen and around de Sitter, could bound a dimensionless combination
+containing a0.
+
+**Script.** `scripts/verify_c2_hyp.py` -> `.out` (18 / 18 PASS); `--mutate` -> `_MUTATE.out` (2 FAIL, exit 1).
+
+**Derivation, step by step.**
+1. W'' = 1 / (K (1 - x)^2), x = K|P|/a0: positive on the whole domain; a0 is the unit of its own argument.
+2. The Legendre dual: J'/A = 1/(K(1+u)), J'' = 1/(K(1+u)^2), u = |A|/a0. The static operator div(mu grad Phi) has
+   eigenvalues mu(u) = u/(1+u) (transverse) and d(u mu)/du = (u^2 + 2u)/(1+u)^2 (longitudinal): elliptic for u > 0,
+   degenerate only at u = 0, for every a0.
+3. F: f'' = A_c q^4 >= 0 (q <= 1/2) and 1 (q >= 1), q = Pi/b; the C^4 layer's convexity is taken from the record
+   (RMF1, AC21), not recomputed here.
+4. The screen's coefficient on the quadratic branch: 1 + gamma_L F' = 1 + K L*^2 Pi/2 = 1 + (I3)(2 I2)(q)/2 with
+   I3 = Lambda L*^2, I2 = K b/Lambda: positive, no a0.
+5. Dust branch (DOF1 section 4): c_s^2 = (Qbar - 1)/Qbar in [0, 1) for Qbar >= 1; inertia chi = (Qbar^2 mu_K^2 + k^2)/(K Qbar) > 0:
+   functions of Qbar and k/mu_K only.
+6. Schwarzschild-de Sitter static clock: the operator's degenerate surface (u = 0) is the turnaround radius
+   (3 GM/Lambda)^(1/3), where Lambda first meets the law: its position is a0-free.
+7. Scale test: each condition, written in its dimensionless argument, is unchanged under a0 -> s a0 (7 lines). The
+   domains those arguments take on solutions (u in [0, inf) by C1's bijection, q >= 0, Qbar >= 1) do not depend on I1.
+   De Sitter's quadratic order is blind to a0 and b (C1 line e).
+
+**Attacks.** Hidden assumptions: frozen-coefficient (local, linear) health; the khronon-metric mixing (the -K rho Jeans
+term of KSC1) and backgrounds with P != 0 at nonlinear order are not computed; neither contains a0 at quadratic order
+about de Sitter. Frame / gauge: conditions are on scalar invariants (u, q, Qbar). Background: Minkowski, de Sitter,
+dust FRW, static law branch, SdS. Solar System / AZT1 / windows: no number. Circularity: none. The mutation shows the
+test bites: a clock inertia shifted by (a0^2/Lambda) mu_K^2/K would mix scales and fails.
+
+**Decoy test.** Every target passes equally (kappa drops out of every condition).
+
+**Status: KILLED** - every health condition of the action is homogeneous in a0 (a0 is the unit of the argument it
+reads), so no hyperbolicity, ghost, sound-speed, convexity or inertia condition bounds I1. Ledger rows: K177, K178,
+K280, K273, K143, K694, K699; DOF1, G8 package, RMF1 (consistent).
