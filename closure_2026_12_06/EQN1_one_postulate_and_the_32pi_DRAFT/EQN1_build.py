@@ -80,7 +80,7 @@ def macro_value(F, key):
     kind, k = key.split(":", 1)
     if kind == "r":
         return F["read"][k]["value"], F["read"][k]["source"], F["pin"]
-    return F["derived"][k], "derived in SI by EQN1_sources.derive() from c, G, Mpc, H0, Omega_L (" + F["read"]["c"]["source"] + "-10)", F["pin"]
+    return F["derived"][k], F["read"]["c"]["source"] + "-10 (derived in SI by EQN1_sources.derive() from c, G, Mpc, H0, Omega_L)", F["pin"]
 
 
 def write_macros(F):
