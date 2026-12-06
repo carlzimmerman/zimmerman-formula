@@ -1,0 +1,6 @@
+PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). Nothing here is the framework's theory.
+# PA7 run commands (from this folder). Stages cached in cache/A_*.json; delete a cache file to recompute that stage.
+nice -n 17 python3 -I -B pa7.py A > run_A.log 2>&1     # first run: ka, formB, D, DS (Pool 5), info; 6.5 min
+nice -n 17 python3 -I -B pa7.py A > run_A2.log 2>&1    # after D1: info re-run (KA4 ii corrected) + D1 stage; 1.4 min
+# lightest re-run of the gate table from cache: python3 -I -B pa7.py A   (reads cache, seconds)
+# Lean (one at a time): cd ../../fable_independent_2026/lean_2026 && lake env lean ../../particle_path_a/PA7_forward_halo_compiler_sparc/PA7.lean   (exit 0); PA7_MUTATE.lean (exit 1)
