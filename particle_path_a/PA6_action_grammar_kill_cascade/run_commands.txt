@@ -1,0 +1,7 @@
+PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). Nothing here is the framework's theory.
+# PA6 run commands (from this folder), one process, one thread, nice 17
+shasum -a 256 CRITERIA.md > CRITERIA_SHA256.txt        # frozen, committed alone (bd21dc5c99) before any script
+nice -n 17 python3 weyl_audit.py ; nice -n 17 python3 weyl_audit.py --twin      # -> weyl_audit(.out/.json), _TWIN (KA FAILS: twin bites)
+nice -n 17 python3 weyl_chi.py ; nice -n 17 python3 weyl_chi.py --twin          # -> weyl_chi(.out/.json), _TWIN (identity FAILS: twin bites)
+/usr/bin/time -l nice -n 17 env OMP_NUM_THREADS=1 python3 pa6_cascade.py > run_cascade.log 2> run_time_cascade.txt   # exit 0, 7.1 s, 135 MB; -> pa6_cascade.out / .json
+# banner key added as the first key of each .json after the runs (metadata only)
