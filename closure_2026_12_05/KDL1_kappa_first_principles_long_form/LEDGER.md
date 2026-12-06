@@ -134,3 +134,36 @@ Milgrom 5.789 (f = 2), and does not reach 1/2. MENU.
 **Status: KILLED** - regularity of the law sector at the static horizon selects only a0 = 0, slicing consistency is
 a0-free, and identifying a0 with a slicing quantity is an HT menu (a0 = f H) that reaches three decoys and not 1/2.
 Ledger rows: K455, K327, K392, K361, K163, K024, K025, K110; KVR1 R06 / R07.
+
+---
+
+## C4 SCL: scale symmetry / dimensional reduction (frozen 691232003d; worked 2026-12-05)
+
+**Starting assumption.** A derivation of kappa needs a symmetry-breaking condition that is not a choice of units.
+
+**Script.** `scripts/verify_c4_scl.py` -> `.out` (all PASS); `--mutate` (b given dimension M L^-2) -> `_MUTATE.out`
+(1 FAIL, exit 1).
+
+**Derivation, step by step.**
+1. At c = 1 the constants (K, Lambda, a0, b, L*, mu_K) have dimensions (L M^-1, L^-2, L^-1, M L^-3, L, L^-1). The
+   dimension matrix has rank 2, so there are exactly 4 independent dimensionless invariants:
+   I1 = a0^2/Lambda = kappa^2/(8 pi), I2 = K b/Lambda, I3 = Lambda L*^2, I4 = mu_K^2/Lambda (rank 4: they span all).
+2. The mass-unit scaling (K -> K/s; P, Pi, b, lambda n.P -> s x) multiplies the whole Lagrangian by s: a covariance
+   with unchanged equations (matter's action scales with it). The length scaling is ordinary dimensional analysis.
+3. The clock rescaling tau -> c tau leaves n, A = -D ln Q and Pi unchanged; only the dust term (Q - 1)^2 breaks it, so
+   mu_K's term is what fixes the clock's unit. No term fixes P's unit apart from the unit coefficient of P.A.
+4. Status of each invariant: I2 = 1/2 by the ADOPTED identification b = rho_DE (KAV1: not derivable); I1 FITTED;
+   I3 = 6.49e-17 at L* = 25 pc (fitted, from the globular-cluster floor); I4 = 9.63e24 at mu_K = 1e9 / Mpc (P9, chosen
+   after the data). No equation of the action fixes any of them.
+5. C1 line e: a0 -> s a0 at fixed (Lambda, b, mu_K, L*) is a symmetry of the background and the linear sector, so I1 is
+   a modulus there. Any condition fixing it must come from nonlinear order (where a0 first appears, -A^3/(3 K a0)) or
+   from outside the action. The c-free limit carries CFG893's S_lambda, as on record.
+
+**Attacks.** Hidden assumption: c = 1 with no hbar (classical action); restoring hbar adds the Planck length and
+invariants carrying hbar, which the law does not contain (HE family). Frame / background: none. Circularity: none.
+
+**Decoy test.** Every target passes equally (a classification fixes no value).
+
+**Status: KILLED** - the action has four dimensionless invariants and no equation fixes any of them; I1 is a modulus of
+the background and linear sector, so there is no symmetry-breaking condition inside the action. Ledger rows: K515
+(CFG893), K086, K298, K755, K759, K764, K606, K609.
