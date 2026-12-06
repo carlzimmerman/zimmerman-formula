@@ -14,3 +14,11 @@ doublings 8,192 -> 16,384 -> 32,768 change b by less than s; STILL FALLING: the 
 s(16,384)). Histogram jobs beyond group 7 are stopped when sets 0 and 1 are complete.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D2 (compute; the coordinating session's budget change, committed before use)
+
+The ladder stays at K = 32,768 as D1 set it (no further cut). Wall budget extended from 5 to 9 hours from the first new
+table. If another lane's processes finish and cores free up, up to 8 processes may run under the same floors (memory free
+>= 40 %, each <= 1.5 GB resident, disk >= 156 GB decimal). Nothing else changes.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
