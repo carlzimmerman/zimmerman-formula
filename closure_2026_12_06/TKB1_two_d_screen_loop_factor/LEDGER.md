@@ -62,4 +62,29 @@ Result:
 ("8 modes" holds only for the Weyl term, which is not a count), PARITY (the exact threshold reading, weight -2),
 LEDGER DUPLICATE (GB family, K408; K165; K376).**
 
+## B2: Casimir energy of a free 2-D field on the screen
+
+Principle (frozen): zeta-regularised Casimir energy of a massless scalar on a 1+1 worldsheet of length L0 (periodic,
+Dirichlet) or a 2+1 square torus of side L0, equated to P1 the classical vacuum energy in L0^3, P2 the same field at
+the de Sitter length R, or P3 a 3+1 parallel-plate Casimir energy. Script `scripts/verify_b2_casimir.py` (out
+`verify_b2_casimir.out`; twin `verify_b2_casimir_MUTATE.out`, exit 1: the planted sign of zeta(-1) bit). About 62 MB.
+
+Ledger rows checked: K335 (RR-13, zeta / Casimir horizon zero-point energy: double-count), K083 (spectral sums:
+filter-blind), K204 / K429 (O(hbar) bath drifts), K460 / K498 (the hbar obstruction).
+
+Result:
+- Known values reproduced: -pi hbar c / (6 L) (periodic), -pi hbar c / (24 L) (Dirichlet), both weight +1 with hbar.
+  The 2+1 torus gives -0.71887 hbar c / L = pi * 4 zeta(-1/2) beta(-1/2), not rational x pi^e (Epstein identity
+  checked at s = 2 by a lattice sum).
+- P1 (classical partner): a0 = sqrt(2) 3^(1/4) Lambda^(1/4) c^(11/4) / (2 sqrt(pi) G^(1/4) hbar^(1/4)): hbar stays;
+  numerically 1.2e21 m/s^2 (canonical) and 1.3e21 (alt), 31 decades above a0. HBAR.
+- P2 (same field at R): hbar and pi cancel, X = 1/3, weight 0, kappa = sqrt(8 pi / 3) = 2.894, a record decoy. PARITY.
+- P3 (3+1 plates, hbar cancels): 28 geometry rows (2 boundary conditions x field count g in {1, 2} x 4 plate areas x
+  2 gaps; area L0^2 with gap L0 has no solution, L0 drops out). Weights spread over 2/3, -1, -2, 2, 4. The weight -1
+  rows (gap L0, plate area R^2) give kappa = 8.94, 12.65, 17.89, 25.30: none near 1/2, none in range. The two in-range
+  rows (0.4761) have weight 4. No row gives 1/2.
+
+**B2: KILLED: HBAR (P1), PARITY (P2; P3 except four rows), TRADE (P3: boundary condition, field count g, plate area,
+gap all chosen), MENU (P3 weight -1 values 8.94 to 25.3, none in range), LEDGER DUPLICATE (K335).**
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
