@@ -144,3 +144,25 @@ batch, a further departure is committed alone before the converter runs on it.
 
 No frozen threshold changes (N_MIN 5, span 2.0 yr, 99 % / 99.5 % / 4 sigma lines, C1-C4, words). The converter is
 committed before any value is read, as section 1 requires.
+
+## D7 (2026-12-06, before any epoch-RV value is read; after the converter was committed; three readings D5 and D6 left open)
+
+Seen: the fetch session's report of its converter (`closure_2026_12_03/DR4EA1_epoch_screen/ea1rv_convert.py`, origin
+6b9109be36, committed before any value was read), which states three readings in its docstring; and its fetch count
+at 08:20 UTC (20 of 211 SINGLE batches, 1,000 of 1,000 stars with records; 21 DOUBLE batches, all empty). No value.
+The three readings are taken as this lane's, unchanged:
+1. An empty `rv_invalid_reason` is read as 0 (no bit set) and counted. With the validity flag false this is D5 item
+   2's "invalid, no reason": the transit is unused.
+2. An empty or unreadable `rv_validity_flag` STOPS the converter; it writes nothing. No rule here covers that case, so
+   it would need a further departure committed alone before the converter runs again.
+3. The star-level flags `assumed_sb2` (D6 item 1) and `bit62` (D5 item 4) are taken over every SINGLE row of the star
+   except bit-15 rows (duplicated transits, D5 item 1). A bit-11 row (no RV) therefore still marks its star. The
+   converter reports the number of stars whose flag comes only from bit-11 rows.
+
+Note on the empty DOUBLE batches (no line changes): by D3's record counts the DOUBLE product holds 787,312 records
+against 6,910,423,894 SINGLE records, about 1 in 8,800. A sample of about 10,535 stars with about 31 transits each
+would hold of order 40 DOUBLE records if they were spread evenly, and they are concentrated in a few stars. Empty
+batches of 50 stars are therefore the expected answer, and a whole-sample count of zero would not by itself show a
+fault of the retrieval. D6 item 4's sentence is still printed if it happens.
+
+No frozen threshold changes.
