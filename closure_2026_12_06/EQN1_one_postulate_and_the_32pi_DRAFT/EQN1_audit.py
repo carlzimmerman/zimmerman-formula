@@ -104,7 +104,17 @@ def A2_si_recompute(C):
     if abs(r - 1 / math.sqrt(v["Omega_L"])) > 1e-12 or round(r, 3) != 1.209: errs.append(f"footing ratio {r}")
     if round((10 ** (math.log10(r) / 2) - 1) * 100) != 10: errs.append("half gap is not about 10 %")
     if not (v["cfg493_floor_dex"] < math.log10(r) / 2): errs.append("floor vs half gap statement")
-    if not (v["cfg493_can_err"] / v["cfg493_can"] > 2 * v["cfg493_floor_pct"] / 100): errs.append("'combined errors more than twice as wide' fails")
+    if round(math.log10(0.5 / v["cfg493_can"]) / v["cfg493_err_dex"], 2) != v["cfg493_sig_can"]: errs.append("CFG493 canonical 0.80 sigma not reproduced")
+    if round(math.log10(0.5 / v["cfg493_alt"]) / v["cfg493_err_dex"], 2) != v["cfg493_sig_alt"]: errs.append("CFG493 alt 1.63 sigma not reproduced")
+    mk_alt = math.sqrt(8 * math.pi / 3) / (2 * math.pi); mk_can = mk_alt / math.sqrt(v["Omega_L"])
+    if abs(D["milgrom_kappa_alt"] - mk_alt) > 1e-12 or abs(D["milgrom_kappa_can"] - mk_can) > 1e-12: errs.append("Milgrom kappa")
+    if f"{mk_alt:.3f}" != v["k074"][1] or (round(mk_alt, 3), round(mk_can, 3)) != (0.461, 0.557): errs.append("Milgrom kappa 0.461 / 0.557 vs ledger K074")
+    if round(2 * math.sqrt(8 * math.pi / 3), 2) != round(D["dS_radii_2L"], 2): errs.append("2L in de Sitter radii")
+    gap = math.log10(r); kern = math.log10(v["cfg493_kernel_kappa"] / v["cfg493_can"])
+    if not (gap / 2 < v["cfg493_kernel_lo"] < gap < v["cfg493_kernel_hi"] and gap / 2 < kern): errs.append("kernel shift is not 'comparable to the gap and larger than half of it'")
+    if (v["rts1_pass_n"], v["rts1_fail_n"], v["rts1_nd_n"], v["rts1_total"], v["rts1_frozen_pass"], v["rts1_frozen_fail"]) != (10, 5, 1, 16, 9, 6) \
+            or v["rts1_pass_n"] + v["rts1_fail_n"] + v["rts1_nd_n"] != v["rts1_total"]: errs.append("RTS1 gate count")
+    if v["rts1_fail_list"].count("G") != v["rts1_fail_n"]: errs.append("RTS1 fail list length")
     return errs
 
 
@@ -113,13 +123,16 @@ def A3_containment(C):
     v = {k: d["value"] for k, d in C["facts"]["read"].items()}; errs = []
     want = dict(cfg_can=abs(0.5 - v["cfg493_can"]) <= v["cfg493_can_err"], cfg_alt=abs(0.5 - v["cfg493_alt"]) <= v["cfg493_alt_err"],
                 kap_can=v["kap1_can_lo"] <= 0.5 <= v["kap1_can_hi"], kap_alt=v["kap1_alt_lo"] <= 0.5 <= v["kap1_alt_hi"])
-    if want != dict(cfg_can=True, cfg_alt=False, kap_can=True, kap_alt=True): errs.append(f"containment changed: {want}")
+    want.update(env_can=v["kap1_env_can_lo"] <= 0.5 <= v["kap1_env_can_hi"], env_alt=v["kap1_env_alt_lo"] <= 0.5 <= v["kap1_env_alt_hi"])
+    if want != dict(cfg_can=True, cfg_alt=False, kap_can=True, kap_alt=True, env_can=True, env_alt=True): errs.append(f"containment changed: {want}")
     t = " ".join(C["tex"].split())
-    if "\\kCanC \\pm \\kCanCe$ canonical, which contains $0.5$" not in t: errs.append("TeX: CFG493 canonical containment sentence")
-    if "\\kAltC \\pm \\kAltCe$ alt, which does \\emph{not} contain $0.5$" not in t: errs.append("TeX: CFG493 alt must say does not contain")
-    if t.count("which contains $0.5$") != 3: errs.append("TeX: expected three 'which contains $0.5$' (CFG493 can, KDR4 can, KDR4 alt)")
+    if "the alt range $\\pm\\kAltCe$ does \\emph{not} contain $0.5$" not in t: errs.append("TeX: CFG493 alt must say does not contain")
+    if "The canonical range at one sigma contains $0.5$" not in t: errs.append("TeX: CFG493 canonical containment")
+    if "0.5$ lies \\kCanSigRec\\,$\\sigma$ (canonical) and \\kAltSigRec\\,$\\sigma$ (alt)" not in t: errs.append("TeX: CFG493's own sigmas")
+    if "\\envCanLo\\ to \\envCanHi\\ across the stellar-mass envelope, which contains $0.5$" not in t or "across the envelope, both containing $0.5$" not in t: errs.append("TeX: KDR4 envelope containment")
     d = plain(C["meta"]["metadata"]["description"])
-    if "0.345 +- 0.078 alt (does not contain 0.5)" not in d or "0.417 +- 0.095 canonical (contains 0.5)" not in d or "(both contain 0.5)" not in d:
+    if "0.345 +- 0.078 alt (does not contain 0.5)" not in d or "0.417 +- 0.095 canonical (contains 0.5)" not in d or "both stellar-mass envelopes, contain 0.5" not in d \
+            or "0.80 sigma and 1.63 sigma" not in d or v["cfg493_verdict"] not in d:
         errs.append("description containment words")
     return errs
 
@@ -138,7 +151,7 @@ def A4_macros(C):
     return errs
 
 
-ALLOWED_TEX_NUMS = {"0.5", "1.0", "2001.09729", "1611.02269", "1909.01734", "2603.21302", "1107.5264", "11pt", "2.3cm", "0.45em", "5.41"}
+ALLOWED_TEX_NUMS = {"0.5", "1.0", "2001.09729", "1611.02269", "1909.01734", "2603.21302", "1107.5264", "11pt", "2.3cm", "0.45em", "0.4em", "2.2cm", "3.4cm", "5.41"}
 
 
 def A5_no_typed_numbers(C):
@@ -159,8 +172,14 @@ def A6_pdf(C):
     for s in (f"{D['a0_can']:.4e}".split("e")[0], f"{D['a0_alt']:.4e}".split("e")[0], f"{D['L_can_Gly']:.1f}", f"{D['L_alt_Gly']:.1f}",
               f"{v['cfg493_can']:.3f} ± {v['cfg493_can_err']:.3f}", f"{v['cfg493_alt']:.3f} ± {v['cfg493_alt_err']:.3f}",
               f"{v['kap1_can_lo']}", f"{v['kap1_can_hi']}", f"{v['sparc_can']}", f"{v['sparc_alt']}", "0.0660", "224.2", "185.5",
-              "0.7454", "1.209", "10.5281/zenodo.24752747", "10.5281/zenodo.24827962", "10.5281/zenodo.20670670", "never pooled"):
-        if s not in t: errs.append(f"PDF lacks {s!r}")
+              "0.7454", "1.209", "10.5281/zenodo.24752747", "10.5281/zenodo.24827962", "10.5281/zenodo.20670670", "never pooled",
+              "passes 10 of its 16 gates", "9 PASSES / 6", "No registered prediction has come true", "wide-binary band G2",
+              "CONSISTENT BUT NOT DISCRIMINATING", "0.80", "1.63", "0.461", "0.557", "5.79 de Sitter radii", "How It Turns Einstein",
+              "has none yet", "addition to general relativity", "not independent of the theory", "This is not a full literature search"):
+        if s not in " ".join(t.split()): errs.append(f"PDF lacks {s!r}")
+    for s in ("nature has one free constant fewer", "0.87 errors", "1.99 errors", "1909.01734", "2603.21302", "0.68-0.77", "Why the Constant Is",
+              "more than the footing gap"):
+        if s in " ".join(t.split()): errs.append(f"PDF still carries {s!r}")
     if re.search(r"/U[s]ers/|@[\w-]+\.\w|github\.com", t): errs.append("PDF carries a home path, e-mail or repository address")
     return errs
 
@@ -171,7 +190,14 @@ def A7_metadata(C):
     d = plain(m["description"]); errs = word_rules(d, "description") + word_rules(m["title"] + " postulate FITTED UNDECIDED", "title")
     first = sentences(d)[0]
     if "postulate" not in first or "not a derivation" not in first: errs.append(f"first sentence: {first[:100]!r}")
-    if "Postulate" not in m["title"]: errs.append("title lacks 'Postulate'")
+    if "Postulate" not in m["title"] or "How It Turns Einstein's 8 pi into 32 pi" not in m["title"] or "Why" in m["title"]: errs.append("title")
+    for need_s in ("No registered prediction has come true", "only once the postulate has a reason, and it has none yet",
+                   "does not follow sqrt(rho_Lambda(z))", "If rho_Lambda is constant", "not independent of the author",
+                   "passes 10 of its 16 gates, fails 5", "9 / 6 / 1", "UNDECIDED on both footings", "which FAILS",
+                   "this is not a full literature search", "addition to general relativity"):
+        if need_s not in d: errs.append(f"description lacks {need_s!r}")
+    for bad in ("nature has one free constant fewer", "0.68-0.77", "1909.01734", "2603.21302"):
+        if bad in d: errs.append(f"description still carries {bad!r}")
     if m["creators"] != [dict(name=v["khs1_creator"], affiliation=v["khs1_affil"])]: errs.append("creators differ from KHS1")
     if (m["upload_type"], m["publication_type"], m["license"]) != (v["khs1_upload"], v["khs1_pubtype"], v["khs1_license"]): errs.append("types / licence differ from KHS1")
     rel = {r["identifier"] for r in m["related_identifiers"]}
@@ -184,6 +210,7 @@ def A7_metadata(C):
                f"{v['cfg493_alt_err']:.3f}", f"{v['cfg493_floor_pct']:.1f}", f"{v['kap1_can_best']:.3f}", f"{v['kap1_can_lo']}", f"{v['kap1_can_hi']}",
                f"{v['kap1_alt_best']}", f"{v['kap1_alt_lo']}", f"{v['kap1_alt_hi']:.4f}", f"{v['sparc_can']}", f"{v['sparc_alt']}",
                f"{v['sparc_line']:.4f}", f"{v['kfp1_k3_v']}", f"{D['ratio_alt_can']:.3f}", f"{v['H0_m_s_Mpc'] / 1000:.1f}", f"{v['Omega_L']}",
+               f"{v['cfg493_sig_can']:.2f}", f"{v['cfg493_sig_alt']:.2f}", f"{v['cfg493_err_dex']:.3f}", f"{D['dS_radii_2L']:.2f}",
                "0.5", "5.41", "1.0"}
     for n in re.findall(r"(?<![\w.])\d+\.\d+(?:e-?\d+)?", d):
         if n not in allowed and not re.fullmatch(r"10\.5281", n): errs.append(f"description number {n!r} not from a fact")
@@ -272,7 +299,7 @@ def twins(C0):
         T("Omega_Lambda 0.6847 -> 0.69", "A2_si_recompute", setr("Omega_L", 0.69)),
         T("HOLD1's 5.79 read as 5.80", "A2_si_recompute", setr("hold1_s2", 5.80)),
         T("CFG493 alt error widened to 0.2 (would contain 0.5)", "A3_containment", setr("cfg493_alt_err", 0.2)),
-        T("the TeX rounds the alt miss into a hit", "A3_containment", tex(lambda t: t.replace("which does \\emph{not} contain $0.5$", "which contains $0.5$"))),
+        T("the TeX rounds the alt miss into a hit", "A3_containment", tex(lambda t: t.replace("does \\emph{not} contain $0.5$", "contains $0.5$"))),
         T("the description calls the alt range a hit", "A3_containment", desc(lambda d: d.replace("(does not contain 0.5)", "(contains 0.5)"))),
         T("a macro edited by hand", "A4_macros", lambda C: C.__setitem__("macros", C["macros"].replace("{9.3603", "{9.3604", 1))),
         T("a macro loses its source", "A4_macros", lambda C: C.__setitem__("macros", re.sub(r"\| origin [0-9a-f]+", "", C["macros"], count=1))),
@@ -301,6 +328,21 @@ def twins(C0):
         T("the repository's address in a kit file", "A9_kit_hygiene", lambda C: C["kit"].__setitem__("EQN1_build.py", C["kit"]["EQN1_build.py"] + "# git" + "hub.com/x/y")),
         T("manifest hash of the PDF altered", "A10_archive", lambda C: C["mani"]["deposit"].__setitem__(PDF, "0" * 64)),
         T("manifest lists a file the zip lacks", "A10_archive", lambda C: C["mani"]["archived"].__setitem__("EQN1_build.out", C["mani"]["deposit"][PDF])),
+        T("RTS1 count read as 11 passes", "A2_si_recompute", setr("rts1_pass_n", 11.0)),
+        T("CFG493's 1.63 sigma read as 1.99", "A2_si_recompute", setr("cfg493_sig_alt", 1.99)),
+        T("ledger K074 read as kappa 0.471", "A2_si_recompute", setr("k074", ["Milgrom cH/2pi thermal reading", "0.471"])),
+        T("kernel shift read as 0.02 dex (below the half gap)", "A2_si_recompute", setr("cfg493_kernel_lo", 0.02)),
+        T("KDR4 envelope alt read 0.51-0.61 (would miss 0.5)", "A3_containment", setr("kap1_env_alt_lo", 0.51)),
+        T("the TeX drops CFG493's own sigmas", "A3_containment", tex(lambda t: t.replace("\\kAltSigRec\\,$\\sigma$ (alt)", "1.99 errors (alt)"))),
+        T("the description drops CFG493's verdict", "A3_containment", desc(lambda d: d.replace("CONSISTENT BUT NOT DISCRIMINATING on both footings", "consistent"))),
+        T("PDF restores 'nature has one free constant fewer'", "A6_pdf", pdf(lambda t: t + "\nso nature has one free constant fewer.\n")),
+        T("PDF restores a removed arXiv row", "A6_pdf", pdf(lambda t: t + "\narXiv:2603.21302\n")),
+        T("PDF drops 'No registered prediction has come true'", "A6_pdf", pdf(lambda t: t.replace("No registered prediction has come true", "Some predictions held"))),
+        T("PDF drops the frozen 9 / 6 count", "A6_pdf", pdf(lambda t: t.replace("9 PASSES / 6", "10 PASSES / 5"))),
+        T("description drops the drift condition", "A7_metadata", desc(lambda d: d.replace("If rho_Lambda is constant, a0", "A0"))),
+        T("description restores the unconditional constant claim", "A7_metadata", desc(lambda d: d.replace("</p><p>Files", " So nature has one free constant fewer.</p><p>Files"))),
+        T("title goes back to 'Why the Constant Is 32 pi'", "A7_metadata", lambda C: C["meta"]["metadata"].__setitem__("title", "One Postulate for the Galaxy Acceleration Scale: a0 = (1/2) c sqrt(G rho_Lambda), and Why the Constant Is 32 pi")),
+        T("description drops G2's FAILS", "A7_metadata", desc(lambda d: d.replace("which FAILS", "which is open"))),
         T("reader output edited", "A11_reader", lambda C: C.__setitem__("reader_out", C["reader_out"].replace("9.3603e-11", "9.3604e-11"))),
     ]
 
