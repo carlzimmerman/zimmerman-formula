@@ -1,0 +1,9 @@
+PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). Nothing here is the framework's theory.
+# PA5 run commands (from this folder), one process at a time, one thread, nice 17
+shasum -a 256 CRITERIA.md > CRITERIA_SHA256.txt     # frozen 2026-12-06T19:09:52Z, committed alone (802a1a884a) before any script
+cp ../PA3_two_phase_day_one_gates/pa2_lib.py pa2_lib.py   # byte-identical copy of PA2's pa2.py, git blob 233562a07fe766ce3a53cab3a3108507bdfb2fd3
+/usr/bin/time -l nice -n 17 python3 pa5.py > run_main.log 2> run_time.txt            # -> pa5.out / pa5.json (exit 0; 13.6 s, 106 MB peak)
+/usr/bin/time -l nice -n 17 python3 pa5_abund.py > run_abund.log 2> run_time_abund.txt # -> pa5_abund.out / .json (exit 0; 0.5 s; needs pa5.json)
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../particle_path_a/PA5_pauli_limited_fermion_medium/PA5.lean          # exit 0 -> compile.txt
+cd ../../fable_independent_2026/lean_2026 && lake env lean ../../particle_path_a/PA5_pauli_limited_fermion_medium/PA5_MUTATE.lean   # must fail: exit 1, an error in each of the 3 theorems -> compile_MUTATE.txt
+# *.log files are git-ignored; run_main.log = pa5.out, run_abund.log = pa5_abund.out
