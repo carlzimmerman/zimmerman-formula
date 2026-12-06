@@ -64,3 +64,30 @@
 - Output ALL PASS, exit 0. Twin (a pi planted in the Jordan factor) FAILS the rationality check, exit 1.
 - **Status: KILLED, MENU (and CONDITIONAL on premise A by name, which does not lift the word; NUMEROLOGY for the
   Jordan-squared reading).**
+
+## O3 (T2) the unused vector part or an associator as a fold indicator (`scripts/verify_o3_fold_indicator.py`)
+
+- Static unscreened law (E2, F' = 0): K P = a0 A/(a0 + |A|) (sympy inversion), so P is parallel to A and A x P = 0:
+  both readings of the vector part (S's curl P, the coordinator's curl P - A x P) are curl P on this branch.
+- Spherical: curl P = 0. Aspherical single-stream static solution (oblate cored potential ln N = (1/2) ln(1 + x^2 + y^2
+  + z^2/0.81), units K = a0 = 1): K rho_b = div(A - K P) > 0 at the four sample points, and |curl K P| = 1.6e-2,
+  9.0e-3, 2.5e-3, 2.1e-4 there. The vector part is non-zero on a single-stream solution with no fold.
+  The octonion associator [P, A l, curl P] (P and curl P in the first quaternion copy, A in the second) is non-zero
+  at the sample point (1.0, 0.3, 0.8).
+- Planar infall (all vectors along x, functions of (t, x); the K-sym planar class where the Zel'dovich-type fold
+  forms): curl P = 0 identically and every associator of x-aligned packaged fields vanishes identically, before and at
+  shell crossing. The object cannot switch on at a planar fold.
+- General point: at a fold the single-valued clock ceases to exist (its gradient diverges), so any local object built
+  from the packaged fields is either a smooth function on single-stream solutions or undefined at the fold; it cannot be
+  zero on one and non-zero exactly at the other. As an action term (for example |curl P|^2): P carries no time
+  derivative, so P4 is not broken (3 DOF), but P1 changes (the static aspherical law is altered wherever curl P != 0),
+  and FT does nothing at the planar fold.
+- Script faults fixed before grading (recorded): the first run used flattening z^2/0.49 and then z^2/0.64; both gave
+  K rho_b < 0 at the sample point (0.2, 0.1, 3.0) (a flattened logarithmic potential has negative density along the
+  minor axis when flattened strongly), so the check K rho_b > 0 failed; replaced by z^2/0.81, positive at all sample
+  points. On a wider grid the density at z = 10 core radii on the axis is still slightly negative (-2.3e-4); the
+  conclusion is local (curl P at a point depends only on N near it), so the region where rho_b > 0 suffices.
+- Output ALL PASS, exit 0. Twin (law inversion replaced by K P = A, curl-free on a gradient) FAILS the curl and
+  associator checks, exit 1.
+- **Status: KILLED, NOT A FOLD TERM (non-zero on aspherical single-stream solutions; identically zero at a planar
+  fold); as an action term FAILS P1.**
