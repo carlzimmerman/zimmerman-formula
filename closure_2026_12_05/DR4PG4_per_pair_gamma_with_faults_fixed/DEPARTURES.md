@@ -80,3 +80,14 @@ else from this lane beside them, started at >= 40 % memory free with swap flat a
 1.5 GB or under, 4 processes.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
+
+## D2 (machine guard, the coordinating session's own guard; committed before use)
+
+While the local model is resident: disk floor 158 -> 156 GB (decimal, statvfs / 1e9; not lower, the epoch fetch stops near
+154), memory floor 35 % -> 30 % free, swap rule unchanged (not rising by more than 256 MB between checks), at most 2
+processes of at most 1.5 GB each for the rest of the lane (not 4). Checked before every dispatch; below 156 GB the lane
+pauses and waits. If after 45 minutes of waiting under these floors nothing has been dispatched, the lane stops: it
+commits what exists, writes RESULT.md with BLc's failed calibration as the lane's reading and BLa / TP6 as NOT RUN
+(machine), and hands back. Nothing else changes.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
