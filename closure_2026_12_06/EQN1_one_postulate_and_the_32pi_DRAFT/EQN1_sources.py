@@ -82,6 +82,7 @@ READ = [
     ("rts1_nd_n", RTS1, r"^- NOT DECIDED: G15", r"G15 \(([0-9]+)\)", "num"),
     ("rts1_frozen_pass", RTS1, r"FAILS: G0, G2, G8, G10, G11, G13 \(6\)", r"G14 \(([0-9]+)\)\. FAILS", "num"),
     ("rts1_frozen_fail", RTS1, r"FAILS: G0, G2, G8, G10, G11, G13 \(6\)", r"G13 \(([0-9]+)\)", "num"),
+    ("rts1_total", RTS1, r"^By decision, it passes 10 of the 16 gates", r"passes [0-9]+ of the ([0-9]+) gates", "num"),
     ("rts1_global", RTS1, r"^By decision, it passes 10 of the 16 gates", r"(graded by one global time)", "str"),
     ("rts1_g0", RTS1, r"^- G0, because rules 5 and 6", r"(rules 5 and 6 are rules, not solutions of the action)", "str"),
     ("rts1_g2", RTS1, r"^- G2, Arm A's", r"(Arm A's wide-binary band)", "str"),
