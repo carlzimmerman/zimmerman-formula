@@ -99,8 +99,8 @@ def run_fits(ts):
         row6(tm, tag)                  # masses in the parent
     n = GD.install(RUN)
     cpu, wall, peak = RUN.pool_run(fit_job6, ts[:1], 1)
-    if peak > 1.5:
-        raise SystemExit(f"first fit chunk's peak resident {peak:.2f} GB > 1.5 GB: stage not run")
+    if peak > 2.2:                     # D4: was 1.5 (coordinator's go; memory watched during the run)
+        raise SystemExit(f"first fit chunk's peak resident {peak:.2f} GB > 2.2 GB: stage not run")
     c2, w2, p2 = RUN.pool_run(fit_job6, ts[1:], n)
     return dict(cpu=cpu + c2, wall=wall + w2, peak=max(peak, p2), nproc=n)
 
