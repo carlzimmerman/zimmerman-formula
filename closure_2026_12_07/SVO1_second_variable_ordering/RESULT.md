@@ -101,7 +101,10 @@ already read.
 ## What was done and not done
 
 Done: criteria, departure D1, `svo1.py` with both tables, both footings, the matched-input row, three controls, post-hoc
-lines. Not done: the optional Lean check of the word from the printed numbers (see below if present); clusters (C)
-on any per-system scale; FRIDA's 9 rows (not in the ledger's G10c line).
+lines; `SVO1.lean` checks from the printed numbers (milli-dex) that every variable fails T1 on both footings, that the
+matched D-U and D-E rows differ on both, and the mock's T2 in D as frozen (fails) and under D1 (passes); it compiles
+with `decide` only, no sorry, no axiom (`compile.txt`, exit 0). Its twin `SVO1_MUTATE.lean` (a 0.095 class mean read
+as a T1 fail; a 0.090 difference read as DIFFERENT) fails as planted (`compile_MUTATE.txt`, exit 1). Not done: clusters
+(C) on any per-system scale; FRIDA's 9 rows (not in the ledger's G10c line).
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
