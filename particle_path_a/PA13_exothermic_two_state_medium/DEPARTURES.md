@@ -60,3 +60,38 @@ kappa = 1/2 and 5.41 FITTED. Adopts nothing.
 two runs printed every row, so it is POST-RESULT.
 
 kappa = 1/2 and 5.41 FITTED. Adopts nothing.
+
+## D3 (POST-RESULT, 2026-12-07): PA12's joint gate G* replaces T2.SPARC for every PA13 row and for K6 / K7
+
+**Request.** The coordinating session relayed a request from the outside model, passed on by the owner: port PA12's
+joint gate G* into PA13 to fix K7, then re-grade half A.
+
+**Not blind.** PA13's half-A rows were already seen in all three earlier runs: 0.172 to 0.183 dex free-Upsilon rms,
+U 1.20, all information. PA12's result is also known. In particular, form B graded by G* fails its fixed-Upsilon part:
+0.1195 canonical (PA12 RESULT.md:77). So G* is a gate that the adopted law does not pass on half A either.
+
+**G\*, as PA12 froze it.** PA12 CRITERIA.md section 2 (3), code `pa12.py` lines 120-146, origin b5e208a1e3. The two
+parts are joined by AND:
+- T2.SPARC unchanged: free per-galaxy Upsilon, pooled weighted rms <= 0.0660 and 0.50 <= U_median <= 0.80;
+- the pooled weighted rms at fixed Upsilon 0.5 (bulge 0.7, the grader's own I50 column) <= 0.0660.
+
+The functions are copied verbatim into `pa13.py`. They are not imported, because importing `pa12.py` would load PA10's
+solver.
+
+**What changes.**
+- K6 (planted pass) and K7 (planted fail) are graded by G*. K6 must pass G*. K7 must fail G*.
+- Every B0 row, at zero scatter and as the Monte Carlo median, is graded by G*. The MC word needs the median free rms,
+  the median U and the median fixed-Upsilon rms all inside.
+- The free-only T2.SPARC word is printed beside each row.
+- Form B is graded by G* beside the rows, per footing.
+
+**What does not change.** K1 to K5, the physics, the benchmark, the 3200-point grid of D2, the twins, the information
+rows and the word rules of criteria section 4:
+- a FAIL word needs K1 to K6;
+- a PASS word needs K1 to K7.
+
+K5 (0.00214 against 0.002 after D2) is untouched by G*. No further grid change is made to clear it. If K5 still misses,
+every SPARC word stays NOT EVALUABLE, and K7's new outcome is reported as information. Half B stays unread whatever
+happens. Any word read through this run carries the label "via D1 + D2 + D3 (post-result)".
+
+kappa = 1/2 and 5.41 FITTED. Adopts nothing.
