@@ -75,3 +75,10 @@ printed H2 residue signs; a MUTATE file that must fail.
 ## Not covered (stated)
 Cubic and higher orders; the Boulware-Deser question (RETRACTIONS 2026-08-19 stays as written); cosmology;
 the record's G2a Cassini failure of the law's nu in BIMOND (AX1) is untouched.
+
+## RESULT (appended after the run; the text above is unchanged)
+Controls C1-C4 PASS (after D-pre). H1: (alpha, beta) = (-1, 1) TT GHOST at every point (det = -1); (1, 1) TT HEALTHY,
+TT KINETIC TERM VANISHES IN THE DEEP-MOND LIMIT (p = 0.500). H2: NO EXTRA POLE (EXTRA MODE DOES NOT COUPLE TO A
+CONSERVED SOURCE) everywhere; the mutation cannot change it, so H2 words are not used for the mode. D1 (post result):
+WOKEN MODE IS THE BROKEN SHIFT ALONG g*; WOKEN MODE HAS NO PROPAGATING FREQUENCY, ONLY w^2 = 0 (Jacobian-carrying
+power; HIGHER-DERIVATIVE not printed). See README.md.
