@@ -1,0 +1,48 @@
+CAN1 numerics -- MUTATE (S -> 1 - S). kappa = 1/2 FITTED; footings never pooled; adopts nothing.
+S(z) = 1 - exp(-z^-2); z_h = 1.2011; L* = 25 pc; A: z = L*^2 |Hess|/c^2; B: z = L* |Hess| / |grad Phi_N|
+  family A: S = 1/2 at r = 81.2 AU around the Sun (0.0102 r_M canonical)
+  family B: S = 1/2 at ~0.342 pc around the Sun in a 1.778e-10 field (8.86 r_M canonical)
+
+ITEM 1d: the screen at galaxy scales on SPARC (175 galaxies, QX8 loader; Ud 0.5, Ub 0.7)
+  points 3389 in 175 galaxies; SBdisk tercile edges 3.42 / 63.30 Lsun/pc^2
+  family A: z median 5.493e-12 max 5.776e-08; S_gal min 0.000000; hole fraction f median 2.643e-12 p95 2.235e-10 max 8.064e-09
+    canonical kappa_f 3.0: Delta median -0.4479 p05 -0.8106 p95 -0.0490 max|D| 1.3362 dex; tercile medians (low/mid/high SB) -0.6435 / -0.4852 / -0.1480 -> LAW MOVED
+    canonical kappa_f 2.4: Delta median -0.4479 p05 -0.8106 p95 -0.0490 max|D| 1.3362 dex; tercile medians (low/mid/high SB) -0.6435 / -0.4852 / -0.1480
+    alt kappa_f 3.0: Delta median -0.4805 p05 -0.8485 p95 -0.0575 max|D| 1.3764 dex; tercile medians (low/mid/high SB) -0.6796 / -0.5187 / -0.1672 -> LAW MOVED
+    alt kappa_f 2.4: Delta median -0.4805 p05 -0.8485 p95 -0.0575 max|D| 1.3764 dex; tercile medians (low/mid/high SB) -0.6796 / -0.5187 / -0.1672
+  family B: z median 1.151e-02 max 6.181e+00; S_gal min 0.000000; hole fraction f median 5.531e-03 p95 8.799e-02 max 1.000e+00
+    canonical kappa_f 3.0: Delta median -0.4479 p05 -0.8105 p95 -0.0490 max|D| 1.3361 dex; tercile medians (low/mid/high SB) -0.6435 / -0.4852 / -0.1471 -> LAW MOVED
+    canonical kappa_f 2.4: Delta median -0.4479 p05 -0.8090 p95 -0.0489 max|D| 1.3361 dex; tercile medians (low/mid/high SB) -0.6435 / -0.4852 / -0.1468
+    alt kappa_f 3.0: Delta median -0.4805 p05 -0.8484 p95 -0.0575 max|D| 1.3763 dex; tercile medians (low/mid/high SB) -0.6796 / -0.5187 / -0.1662 -> LAW MOVED
+    alt kappa_f 2.4: Delta median -0.4805 p05 -0.8468 p95 -0.0574 max|D| 1.3763 dex; tercile medians (low/mid/high SB) -0.6796 / -0.5187 / -0.1659
+  [FAIL] K5: S = 1, f = 0 returns the law at every point: max |Delta| nan; S(z -> 0) - 1 = 1.0e+00
+
+ITEM 2a' (planetary tail), 2b (alpha1 order), 2c (LLR / binary pulsar order)
+  A canonical: Mars dg 9.36e-11 (S 1.00e+00) / 1.4e-15; Saturn dg 9.36e-11 (S 1.00e+00) / 7.0e-15 -> FAILS
+     1 AU: S 1.00e+00, eta_eff 4.98e-16, |alpha1| 1.99e-15 (line 1e-4) -> PASSES; alpha2: ALPHA2 UNDEFINED, NONZERO eta
+     double neutron star (1e9 m, 2.8 Msun): S 1.00e+00, eta_eff 1.27e-25; alpha1-hat line 1e-5 / (4 eta) = 2.0e+19 -> BELOW BY >= 10^3
+  A alt: Mars dg 1.13e-10 (S 1.00e+00) / 1.4e-15; Saturn dg 1.13e-10 (S 1.00e+00) / 7.0e-15 -> FAILS
+     1 AU: S 1.00e+00, eta_eff 7.27e-16, |alpha1| 2.91e-15 (line 1e-4) -> PASSES; alpha2: ALPHA2 UNDEFINED, NONZERO eta
+     double neutron star (1e9 m, 2.8 Msun): S 1.00e+00, eta_eff 1.85e-25; alpha1-hat line 1e-5 / (4 eta) = 1.3e+19 -> BELOW BY >= 10^3
+  B canonical: Mars dg 9.36e-11 (S 1.00e+00) / 1.4e-15; Saturn dg 9.36e-11 (S 1.00e+00) / 7.0e-15 -> FAILS
+     1 AU: S 1.00e+00, eta_eff 4.98e-16, |alpha1| 1.99e-15 (line 1e-4) -> PASSES; alpha2: ALPHA2 UNDEFINED, NONZERO eta
+     double neutron star (1e9 m, 2.8 Msun): S 1.00e+00, eta_eff 1.27e-25; alpha1-hat line 1e-5 / (4 eta) = 2.0e+19 -> BELOW BY >= 10^3
+  B alt: Mars dg 1.13e-10 (S 1.00e+00) / 1.4e-15; Saturn dg 1.13e-10 (S 1.00e+00) / 7.0e-15 -> FAILS
+     1 AU: S 1.00e+00, eta_eff 7.27e-16, |alpha1| 2.91e-15 (line 1e-4) -> PASSES; alpha2: ALPHA2 UNDEFINED, NONZERO eta
+     double neutron star (1e9 m, 2.8 Msun): S 1.00e+00, eta_eff 1.85e-25; alpha1-hat line 1e-5 / (4 eta) = 1.3e+19 -> BELOW BY >= 10^3
+  alpha term in neutron-star structure: 2 pi G alpha rho / c^2 = 3.48e-18 at l = 38.6 um, rho 5e17 kg/m^3
+
+ITEM 2a: Cassini Q2 at 1.778e-10 (ARA2 solver, frozen screen on Newton + uniform external field)
+  [FAIL] K2_canonical: S = 1: q_zz 0.0000 vs 0.2642; Q2 1.2450e-38 vs 3.114e-26
+  [FAIL] K2_alt: S = 1: q_zz 0.0000 vs 0.2221; Q2 1.4629e-38 vs 3.480e-26
+  [FAIL] K3: S = 0 (Newton): |q_zz| 2.64e-01
+  family A canonical: |Q2| 7.124e-34 s^-2 (7.916e-08 of the 9.0e-27 line; harmonic spread 1.6e+01; 16 its) -> PASSES
+    (info, n = 4: |Q2| 3.749e-34)
+  family A alt: |Q2| 1.745e-33 s^-2 (1.939e-07 of the 9.0e-27 line; harmonic spread 1.6e+01; 16 its) -> PASSES
+    (info, n = 4: |Q2| 1.098e-33)
+  family B canonical: |Q2| 3.425e-26 s^-2 (3.806e+00 of the 9.0e-27 line; harmonic spread 3.8e-03; 16 its) -> FAILS
+    (info, n = 4: |Q2| 3.420e-26)
+  family B alt: |Q2| 3.895e-26 s^-2 (4.327e+00 of the 9.0e-27 line; harmonic spread 3.6e-03; 16 its) -> FAILS
+    (info, n = 4: |Q2| 3.887e-26)
+
+controls failed: ['K5', 'K2_canonical', 'K2_alt', 'K3']; 24.8 s

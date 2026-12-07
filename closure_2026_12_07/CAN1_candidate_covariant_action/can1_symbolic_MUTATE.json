@@ -1,0 +1,148 @@
+{
+ "mutate": true,
+ "checks": {
+  "K1": {
+   "ok": false,
+   "detail": "Psi eq lap(Psi - Phi) = 0: True; AQUAL with mu = x/(1+x): False; Gauss inversion g = [gN + sqrt(gN^2 + 4 a0 gN)]/2: True; J coefficient (M_Pl^2/2) 2 a0^2 = a0^2/K: False",
+   "required": true
+  },
+  "K6": {
+   "ok": true,
+   "detail": "Phi = -(GM/r)(1 - e^(-r/l)) solves lap Phi - alpha lap^2 Phi = 0 (r > 0) at alpha = l^2: True",
+   "required": true
+  },
+  "K4": {
+   "ok": true,
+   "detail": "GDS1 KA1 True, KA2 True reproduced in this copy of disp (KA3 below)",
+   "required": true
+  },
+  "K4-KA3": {
+   "ok": true,
+   "detail": "alpha = 0, S0 = 1 returns the adopted action's omega^2 exactly",
+   "required": true
+  }
+ },
+ "1a": {
+  "word": "DOES NOT REPRODUCE THE LAW",
+  "psi_eq": "r*(r*Derivative(Phi(r), (r, 2)) - r*Derivative(Psi(r), (r, 2)) + 2*Derivative(Phi(r), r) - 2*Derivative(Psi(r), r))/(4*pi*G)",
+  "phi_eq": "r*(-8*pi*G*a0**2*r*rho(r) - 16*pi*G*a0*r*rho(r)*Derivative(Phi(r), r) - 8*pi*G*r*rho(r)*Derivative(Phi(r), r)**2 + a0**2*r*Derivative(Phi(r), (r, 2)) + 2*a0**2*Derivative(Phi(r), r) + 4*a0*r*Derivative(Phi(r), r)*Derivative(Phi(r), (r, 2)) + 6*a0*Derivative(Phi(r), r)**2 + 2*r*Derivative(Phi(r), r)**2*Derivative(Phi(r), (r, 2)) + 4*Derivative(Phi(r), r)**3)/(8*pi*G*(a0**2 + 2*a0*Derivative(Phi(r), r) + Derivative(Phi(r), r)**2))"
+ },
+ "1b": {
+  "word": "C2 IDENTIFIED (s = +1)",
+  "extra": "alpha*r*(-r*Derivative(Phi(r), (r, 4)) - 4*Derivative(Phi(r), (r, 3)))/(4*pi*G)"
+ },
+ "1c": {
+  "families": {
+   "A": {
+    "L_nonGR_has_Psi": false,
+    "phi_eq_has_Sprime": true,
+    "phi_eq_order_in_Phi": 4
+   },
+   "B": {
+    "L_nonGR_has_Psi": false,
+    "phi_eq_has_Sprime": true,
+    "phi_eq_order_in_Phi": 4
+   }
+  },
+  "fixed_S_mu_eff": false
+ },
+ "3": {
+  "word": "PHI = PSI AT O(GM) HOLDS",
+  "per_family": {
+   "A": true,
+   "B": true
+  },
+  "info_eps3_psi": "a0*r**2*(3*(a0 + Derivative(Phi(r), r))*(a0*log((a0 + Derivative(Phi(r), r))/a0) - Derivative(Phi(r), r)) + Derivative(Phi(r), r)**2)/(8*pi*G*(a0 + Derivative(Phi(r), r)))"
+ },
+ "4a": {
+  "word": "3 DOF (UNITARY GAUGE, STRUCTURAL)",
+  "ax": true,
+  "Da": true,
+  "no_dt": true
+ },
+ "5iii": {
+  "identity": false,
+  "word": "OPEN: NEW TERM"
+ },
+ "4b": {
+  "omega2": "K*rho0*(M_L*M_T*alpha*k**4 + M_L*M_T*k**2 - M_L*M_T*mu_K**2 - M_L*S0*k**2*sin(theta)**2 + M_T*S0*k**2*sin(theta)**2 - M_T*S0*k**2)/((alpha*k**2 + 1)*(M_L*M_T*mu_K**2 + M_L*S0*k**2*sin(theta)**2 - M_T*S0*k**2*sin(theta)**2 + M_T*S0*k**2))",
+  "minkowski_mu0": "0",
+  "minkowski_P9": "0",
+  "roots": 1,
+  "ghost": "NO GHOST",
+  "gradient": "GRADIENT UNSTABLE (new)",
+  "n_backgrounds": 66,
+  "n_new_unstable": 144,
+  "examples": [
+   {
+    "muK": 0.0,
+    "rho0": -1.0,
+    "ML": 1.0,
+    "MT": 1.0,
+    "theta": 0.0,
+    "alpha": 0.01,
+    "S0": 1.0,
+    "min_w2": -0.9999000099990001
+   },
+   {
+    "muK": 0.0,
+    "rho0": -1.0,
+    "ML": 1.0,
+    "MT": 1.0,
+    "theta": 0.0,
+    "alpha": 0.01,
+    "S0": 0.5,
+    "min_w2": -1.999900009999
+   },
+   {
+    "muK": 0.0,
+    "rho0": -1.0,
+    "ML": 1.0,
+    "MT": 1.0,
+    "theta": 0.0,
+    "alpha": 0.01,
+    "S0": 0.01,
+    "min_w2": -99.999900009999
+   },
+   {
+    "muK": 0.0,
+    "rho0": -1.0,
+    "ML": 1.0,
+    "MT": 1.0,
+    "theta": 0.0,
+    "alpha": 1.0,
+    "S0": 1.0,
+    "min_w2": -0.999999000001
+   },
+   {
+    "muK": 0.0,
+    "rho0": -1.0,
+    "ML": 1.0,
+    "MT": 1.0,
+    "theta": 0.0,
+    "alpha": 1.0,
+    "S0": 0.5,
+    "min_w2": -1.999999000001
+   }
+  ]
+ },
+ "7": {
+  "word": "FAILS LOCALLY",
+  "coef_SJ": {
+   "A": "L4*(L4*T_xx**2*a_z**2*Subs(Derivative(Sw(_xi_1), (_xi_1, 2)), _xi_1, L4*(T_xx**2 + T_yy**2 + T_zz**2)) - 2*L4*T_xx*T_yy*a_z**2*Subs(Derivative(Sw(_xi_1), (_xi_1, 2)), _xi_1, L4*(T_xx**2 + T_yy**2 + T_zz**2)) + L4*T_yy**2*a_z**2*Subs(Derivative(Sw(_xi_1), (_xi_1, 2)), _xi_1, L4*(T_xx**2 + T_yy**2 + T_zz**2)) + a_x**2*Subs(Derivative(Sw(_xi_1), _xi_1), _xi_1, L4*(T_xx**2 + T_yy**2 + T_zz**2)) + a_z**2*Subs(Derivative(Sw(_xi_1), _xi_1), _xi_1, L4*(T_xx**2 + T_yy**2 + T_zz**2)))*Jx(sqrt(a_x**2 + a_z**2)/a0)/2",
+   "B": "L2*(L2*a_z**2*(T_xx**2 - 2*T_xx*T_yy + T_yy**2)*Subs(Derivative(Sw(_xi_1), (_xi_1, 2)), _xi_1, L2*(T_xx**2 + T_yy**2 + T_zz**2)/(a_x**2 + a_z**2)) + (a_x**4 + 2*a_x**2*a_z**2 + a_z**4)*Subs(Derivative(Sw(_xi_1), _xi_1), _xi_1, L2*(T_xx**2 + T_yy**2 + T_zz**2)/(a_x**2 + a_z**2)))*Jx(sqrt(a_x**2 + a_z**2)/a0)/(2*(a_x**4 + 2*a_x**2*a_z**2 + a_z**4))"
+  },
+  "coef_alpha_grad": "0",
+  "coef_alpha_mass": "G0**2*((T_xx - T_yy)**2 + 2*(T_xx + T_yy)*(T_xx + T_yy + T_zz) - (T_xx + T_yy + T_zz)**2/2)",
+  "max_dcT2": {
+   "canonical|A": 9.667573413973367e-25,
+   "canonical|B": 1.497751096548028e-14,
+   "alt|A": 2.0621297685499592e-24,
+   "alt|B": 2.1874538675438364e-14
+  }
+ },
+ "fails": [
+  "K1"
+ ],
+ "seconds": 25.4
+}
