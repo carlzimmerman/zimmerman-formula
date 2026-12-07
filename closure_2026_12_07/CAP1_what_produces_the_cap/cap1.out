@@ -1,0 +1,69 @@
+CAP1: which mechanism classes produce the cap g_d = a0 g / (a0 + g)
+kappa = 1/2 FITTED. Footings never pooled. Adopts nothing. Accelerations in units of the deep-regime constant unless stated.
+
+Response-function classes (p = P_s f(g / a_s); weak-field series f = c1 x - c2 x^2 + ...):
+  A1 hard rods / excluded volume (Tonks, Clausius)
+     f(x) = x/(x + 1);  c1 = 1, c2 = 1, f(inf) = 1
+     matched scales: a_s = 1 a0, P_s = 1 a0;  M1 EXACT;  M3 cap = 1 a0 -> ONE.  WORD: PRODUCES THE CAP
+  A2 two-state occupancy (Langmuir, Michaelis-Menten, fugacity)
+     f(x) = x/(x + 1);  c1 = 1, c2 = 1, f(inf) = 1
+     matched scales: a_s = 1 a0, P_s = 1 a0;  M1 EXACT;  M3 cap = 1 a0 -> ONE.  WORD: PRODUCES THE CAP
+  A3 two processes in series (dead time, velocity saturation)
+     f(x) = x/(x + 1);  c1 = 1, c2 = 1, f(inf) = 1
+     matched scales: a_s = 1 a0, P_s = 1 a0;  M1 EXACT;  M3 cap = 1 a0 -> ONE.  WORD: PRODUCES THE CAP
+  A4 occupancy driven by the square of the field (optical two-level)
+     f(x) = x**2/(x**2 + 1);  c1 = 0, c2 = -1, f(inf) = 1
+     M2 NOT MOND: p starts at order g^2: g_N -> g (Newton) in weak fields.  WORD: NOT MOND
+  B1 classical dipoles (Langevin)
+     f(x) = coth(3*x) - 1/(3*x);  c1 = 1, c2 = 0, f(inf) = 1
+     M2 NOT MOND: slope-matched p = g + (-3/5) g^3 / a_s^2 + ...: g_N proportional to g^3, so g grows as g_N^(1/3), not sqrt(g_N).  WORD: NOT MOND
+  B2 two orientations (tanh)
+     f(x) = tanh(x);  c1 = 1, c2 = 0, f(inf) = 1
+     M2 NOT MOND: slope-matched p = g + (-1/3) g^3 / a_s^2 + ...: g_N proportional to g^3, so g grows as g_N^(1/3), not sqrt(g_N).  WORD: NOT MOND
+  C4 paralyzable dead time
+     f(x) = x*exp(-x);  c1 = 1, c2 = 1, f(inf) = 0
+     matched scales: a_s = 1 a0, P_s = 1 a0;  M1 MISS (max 0.0862 dex at y = 1.78);  M3 cap = 0 a0 -> ZERO.  WORD: DIFFERENT CURVE
+
+Published interpolation laws, p = g - g_N (g_N miss = RSM1's metric, max |g^2 / (a0 + g) / g_N - 1| on the same 41-point grid):
+  C1 square-root cap (standard mu = x / sqrt(1 + x^2))
+     M1 MISS (max 0.1045 dex at y = 1; g_N miss 29.276 % at y = 0.75);  M2 deep limit g_N a0 / g^2 = 1.000000;  p / a0 at y = 1e2, 1e4, 1e6: 0.0050, 0.0000, 0.000001 (decays as a0^2 / (2 g)) -> M3 ZERO.  WORD: DIFFERENT CURVE
+  C2 horizon temperature difference (g^2 = g_N^2 + a0 g_N)
+     M1 MISS (max 0.0624 dex at y = 0.562; g_N miss 19.994 % at y = 0.32);  M2 deep limit g_N a0 / g^2 = 1.000000;  p / a0 at y = 1e2, 1e4, 1e6: 0.4988, 0.5000, 0.500000 (tends to a0 / 2) -> M3 0.500 (finite, not one).  WORD: DIFFERENT CURVE
+  C3 Bose occupation (McGaugh's exponential function)
+     M1 MISS (max 0.0199 dex at y = 7.5; g_N miss 5.017 % at y = 5.6);  M2 deep limit g_N a0 / g^2 = 0.999900;  p / a0 at y = 1e2, 1e4, 1e6: 0.0045, 0.0000, 0.000000 (decays as g exp(-sqrt(g_N / a0))) -> M3 ZERO.  WORD: DIFFERENT CURVE
+
+  D1 ring (one-loop, Gaussian) resummation: sum_{k>=2} x^k / k = -x - ln(1 - x) (numeric check at x = 0.3: ok); drive dW/dx = -x/(x - 1); inverted response = u/(u + 1):  M1 EXACT, M3 ONE.  WORD: PRODUCES THE CAP
+
+Control K0:
+  law p(g) = g - g_N equals a0 g / (a0 + g): max relative residual 3.47e-15 (<= 1e-12); series slope 1, curvature -1, cap 1: True
+  RSM1's numbers: C2 0.0624 dex (0.062), C3 g_N miss 5.017 % (5.017), C1 29.276 % (29.276): PASS
+  K0 PASS
+
+M5 (the action's W, a0 = K = 1): W(p) = -p - ln(1 - p).
+  integral of the drive over the response, int_0^p g dp' with g = p' / (1 - p'): equals W: True  (frozen M5: MATCHES for every M1-EXACT class; it follows from M1 for an isotropic response)
+  stricter reading (information): is W the class's own free energy, with the field as the thermodynamic conjugate of the density?
+     hard rods: chemical potential = ln(n / (1 - n)) + n / (1 - n) (numeric check True); equals n / (1 - n) alone: False
+     lattice gas: chemical potential = log(n) - log(1 - n); equals n / (1 - n): False
+     So the field maps to the PRESSURE of hard rods (or the FUGACITY of a two-state site), not to the conjugate chemical potential: the match is at the level of the equation of state, not of a free energy.
+
+M4 literal size (classes whose scale is a literal length c^2 / a0 or time c / a0):
+  [canonical] c^2 / a0 = 9.602e+26 m = 7.00 Hubble radii;  c / a0 = 101.5 Gyr = 7.35 ages of the universe:  FAILS LITERAL
+  [alt] c^2 / a0 = 7.945e+26 m = 5.79 Hubble radii;  c / a0 = 84.0 Gyr = 6.09 ages of the universe:  FAILS LITERAL
+  State-space classes (occupancy, fugacity): NOT APPLICABLE (only the ratio g / a0 enters).
+
+M7 beyond the static law (information):
+  [canonical] strong-field tail of every M1-EXACT class: p -> a0 (1 - a0 / g). At Earth's orbit (g_N = 5.93e-3 m/s^2) p = 9.3603e-11 m/s^2 = 2557 x the record's inner-planet bound 3.66e-14: unscreened, FAILS; a mechanism for the cap must also switch the cap off there.
+  [alt] strong-field tail of every M1-EXACT class: p -> a0 (1 - a0 / g). At Earth's orbit (g_N = 5.93e-3 m/s^2) p = 1.1312e-10 m/s^2 = 3091 x the record's inner-planet bound 3.66e-14: unscreened, FAILS; a mechanism for the cap must also switch the cap off there.
+  weak field: every M1-EXACT class responds to the magnitude |g| (p = |g| - g^2 / a0 + ...); alignment classes are odd and analytic in g and have no g^2 term.
+  fluctuations (formulae only, no observable identified): two-state occupancy variance per site theta (1 - theta) = a0 g / (a0 + g)^2; hard rods relative density fluctuation (1 - n b)^2 = (a0 / (a0 + g))^2.
+  relaxation (two-state kinetics): rate k_off (1 + g / a0), faster in strong fields; k_off is a new constant, no size.
+
+M2 for the M1-EXACT classes. In every one the weak-field slope is P_s / a_s, and a slope s < 1 gives g = g_N / (1 - s) (Newton with a rescaled constant, no deep regime). Slope exactly one is one equality:
+  general slope s: g_N / a_s = -x*(s - 1) + O(x^2), so the deep regime needs s = 1 exactly.
+  A1 TUNED-1: density and pressure-over-kT must convert to accelerations with the same constant
+  A2 TUNED-1: the cap (sites times strength per site) must equal the half-occupancy field
+  A3 TUNED-1: the first stage must pass the field with coefficient exactly one
+  D1 TUNED-1: the coefficient of the ring sum must equal the quadratic term p^2 / (2 K)
+
+Classes that PRODUCE THE CAP: A1, A2, A3, D1.  M6 (a0): INPUT in each (the rod length b, the half-occupancy field, the limiting rate, the loop coupling are free constants).
+LANE WORD: SHAPE CLASS FOUND, a0 INPUT
