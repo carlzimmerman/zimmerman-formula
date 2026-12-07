@@ -1,0 +1,322 @@
+==============================================================================================================
+PSR1 field tables: L (exact AQUAL, mu = x/(1+x)), H (LFL1 predicted halo), Hfit, N on MWC1 census rows
+kappa = 1/2 FITTED; footings never pooled; adopts nothing; a halo is a comparison model only
+a0 canonical 9.360324825027975e-11 / alt 1.1312035414413022e-10 m/s^2; R0 8.122 kpc; z_Sun 0 (the census files place the Sun in the symmetry plane)
+==============================================================================================================
+  grid level f = 1.0: 192 x 169 cells; dR = 0.200 kpc to 20 kpc then x1.080; dz first 0.0100 kpc x1.060 (dz at z 0.1 / 1 / 5 kpc: 0.0159 / 0.0684 / 0.2936); box R, z to 3226 / 3151 kpc; dR at R0 0.200
+  grid level f = 1.5: 286 x 250 cells; dR = 0.133 kpc to 20 kpc then x1.053; dz first 0.0067 kpc x1.040 (dz at z 0.1 / 1 / 5 kpc: 0.0103 / 0.0456 / 0.2022); box R, z to 3104 / 3021 kpc; dR at R0 0.133
+  grid level f = 2.0: 380 x 332 cells; dR = 0.100 kpc to 20 kpc then x1.040; dz first 0.0050 kpc x1.030 (dz at z 0.1 / 1 / 5 kpc: 0.0078 / 0.0341 / 0.1542); box R, z to 3044 / 3046 kpc; dR at R0 0.100
+
+--- census rows (MWC1 run/mwc1_inputs.json, rows list, halo_free = true; Q_ point twins and C_MUTATE are not in that list)
+    R_Lian_F_Lia     M* 1.9029e+10  spec {"kind": "comp", "disc": "F", "Sigma0": 31.712, "Mb": 6730000000.0}
+    R_McK_F_Lia      M* 1.9684e+10  spec {"kind": "comp", "disc": "F", "Sigma0": 33.4, "Mb": 6730000000.0}
+    R_Fly_F_Lia      M* 2.0498e+10  spec {"kind": "comp", "disc": "F", "Sigma0": 35.5, "Mb": 6730000000.0}
+    R_APO_F_Lia      M* 2.3574e+10  spec {"kind": "comp", "disc": "F", "Sigma0": 43.43, "Mb": 6730000000.0}
+    R_Lian_L_Lia     M* 2.5802e+10  spec {"kind": "comp", "disc": "L", "Sigma0": 31.712, "Mb": 6730000000.0}
+    R_McK_L_Lia      M* 2.6817e+10  spec {"kind": "comp", "disc": "L", "Sigma0": 33.4, "Mb": 6730000000.0}
+    R_Fly_L_Lia      M* 2.8080e+10  spec {"kind": "comp", "disc": "L", "Sigma0": 35.5, "Mb": 6730000000.0}
+    R_Lian_F_Val     M* 3.2299e+10  spec {"kind": "comp", "disc": "F", "Sigma0": 31.712, "Mb": 20000000000.0}
+    R_APO_L_Lia      M* 3.2849e+10  spec {"kind": "comp", "disc": "L", "Sigma0": 43.43, "Mb": 6730000000.0}
+    R_McK_F_Val      M* 3.2954e+10  spec {"kind": "comp", "disc": "F", "Sigma0": 33.4, "Mb": 20000000000.0}
+    R_Fly_F_Val      M* 3.3768e+10  spec {"kind": "comp", "disc": "F", "Sigma0": 35.5, "Mb": 20000000000.0}
+    R_APO_F_Val      M* 3.6844e+10  spec {"kind": "comp", "disc": "F", "Sigma0": 43.43, "Mb": 20000000000.0}
+    R_Lian_L_Val     M* 3.8007e+10  spec {"kind": "comp", "disc": "L", "Sigma0": 31.712, "Mb": 18935743494.026665}
+    R_McK_L_Val      M* 3.8966e+10  spec {"kind": "comp", "disc": "L", "Sigma0": 33.4, "Mb": 18879094118.960983}
+    R_Fly_L_Val      M* 4.0158e+10  spec {"kind": "comp", "disc": "L", "Sigma0": 35.5, "Mb": 18808618000.692062}
+    R_APO_L_Val      M* 4.4661e+10  spec {"kind": "comp", "disc": "L", "Sigma0": 43.43, "Mb": 18542486754.08609}
+  taken: low = R_Lian_F_Lia (1.9029e+10); middle1 = R_Lian_F_Val (3.2299e+10); middle2 = R_APO_L_Lia (3.2849e+10); high = R_APO_L_Val (4.4661e+10); mcmillan_info = mcm (5.4300e+10)  [16 rows: the median falls between two rows equidistant from it, so both are taken]
+
+--- K0 (a): Newtonian K_z of an exponential disc (Sigma0 896 Msun/pc^2, R_d 2.5, h 0.3 exponential) at R0 vs Hankel reference
+    f = 1.5: K_z/ref - 1 at z 0.1/0.2/0.5/1.0/1.5 = -0.0383% / -0.0223% / -0.0005% / +0.0119% / +0.0125%; g_R(R0,0)/ref - 1 = +0.0232% (information)
+    f = 2.0: K_z/ref - 1 at z 0.1/0.2/0.5/1.0/1.5 = -0.0238% / -0.0090% / -0.0079% / +0.0013% / +0.0039%; g_R(R0,0)/ref - 1 = +0.0124% (information)
+  [PASS] K0(a) exponential-disc K_z within 2 % (production grid): max |dev| 0.0238%
+
+--- K0 (b): AQUAL solver on a Plummer sphere (M 5e10, b 1.5 kpc) vs the algebraic law's V_c (exact in spherical symmetry)
+    [canonical] f = 1.5: Picard it 15 (change 4.5e-10); V_c/law - 1 at R 1/2/4/8.12/12/16 = -0.1684% / +0.0103% / +0.0433% / +0.0146% / +0.0075% / +0.0043%; |g| at 45 deg r = 6: -0.0167%
+    [canonical] f = 2.0: Picard it 15 (change 5.0e-10); V_c/law - 1 at R 1/2/4/8.12/12/16 = -0.1738% / +0.0059% / +0.0244% / +0.0077% / +0.0042% / +0.0024%; |g| at 45 deg r = 6: -0.0079%
+  [PASS] K0(b) [canonical] AQUAL spherical V_c within 1 %: max |dev| 0.1738%
+    [alt] f = 1.5: Picard it 15 (change 4.9e-10); V_c/law - 1 at R 1/2/4/8.12/12/16 = -0.1660% / +0.0102% / +0.0421% / +0.0141% / +0.0072% / +0.0041%; |g| at 45 deg r = 6: -0.0168%
+    [alt] f = 2.0: Picard it 15 (change 5.4e-10); V_c/law - 1 at R 1/2/4/8.12/12/16 = -0.1715% / +0.0059% / +0.0237% / +0.0074% / +0.0041% / +0.0023%; |g| at 45 deg r = 6: -0.0081%
+  [PASS] K0(b) [alt] AQUAL spherical V_c within 1 %: max |dev| 0.1715%
+
+--- LFL1 halo copy check (LFL1's K1 recipe): V at 8.178 and 20 kpc on Ou+24's radii, CFG553 sealed tab, cautun20 rows
+  [PASS] LFL1 halo copy reproduces SBP1_lcdm_predicted.json (12 cautun20 rows x 2 numbers): max rel diff 0.0e+00
+
+--- census low = R_Lian_F_Lia: M* 1.9029e+10; s 0.35045; hook norm 2.875042; CFG-grid baryon mass 3.100659e+10 vs MWC1 tab B1_s1 Mb_grid 3.100659e+10 (+0.00e+00); tab sha256 586f36ea5ea7d687
+  [PASS] [R_Lian_F_Lia] baryon density reconstructs MWC1's B1_s1 grid mass
+    f = 1.0 [canonical] AQUAL Picard it 15, last change 8.1e-10; M_tot 3.1123e+10
+    f = 1.0 [alt] AQUAL Picard it 15, last change 8.6e-10; M_tot 3.1123e+10
+    f = 1.0 done in 2.0 s (total 16 s)
+    f = 1.5 [canonical] AQUAL Picard it 15, last change 8.5e-10; M_tot 3.1080e+10
+    f = 1.5 [alt] AQUAL Picard it 15, last change 9.0e-10; M_tot 3.1080e+10
+    f = 1.5 done in 4.9 s (total 21 s)
+    f = 2.0 [canonical] AQUAL Picard it 15, last change 8.6e-10; M_tot 3.1084e+10
+    f = 2.0 [alt] AQUAL Picard it 15, last change 9.2e-10; M_tot 3.1084e+10
+    f = 2.0 done in 10.7 s (total 32 s)
+  [PASS] K0(d) [R_Lian_F_Lia] N V_c(R0) 103.38 vs MWC1 tab baryons (NFW Vc - fitted NFW) 103.04 km/s (+0.328%)
+  [PASS] K0(d) [R_Lian_F_Lia] Hfit V_c(R0) 233.72 vs MWC1 tab NFW Vc_R0 233.57 km/s (+0.065%)
+  [PASS] K0(d) [R_Lian_F_Lia] H M200 8.5e+11 V_c(R0) 166.33 vs LFL1 halo_V on MWC1's tab 165.96 km/s (+0.221%)
+  [PASS] K0(d) [R_Lian_F_Lia] H M200 1.01e+12 V_c(R0) 168.43 vs LFL1 halo_V on MWC1's tab 168.07 km/s (+0.215%)
+  [PASS] K0(d) [R_Lian_F_Lia] H M200 1.17e+12 V_c(R0) 170.23 vs LFL1 halo_V on MWC1's tab 169.88 km/s (+0.211%)
+  [PASS] K0(d) [R_Lian_F_Lia] H M200 1.38e+12 V_c(R0) 172.28 vs LFL1 halo_V on MWC1's tab 171.93 km/s (+0.206%)
+  [info] K0(d) [R_Lian_F_Lia] [canonical] L V_c(R0) 144.30 km/s; MWC1 stores no AQUAL-with-the-law model: its PD (QUMOND, exponential nu, a0 9.36e-11) 142.80, RMv 153.51 (+1.056% vs PD); not graded
+  [info] K0(d) [R_Lian_F_Lia] [alt] L V_c(R0) 148.95 km/s; MWC1 stores no AQUAL-with-the-law model: its PD (QUMOND, exponential nu, a0 1.13e-10) 147.51, RMv 158.34 (+0.979% vs PD); not graded
+
+--- census middle1 = R_Lian_F_Val: M* 3.2299e+10; s 0.59483; hook norm 1.691666; CFG-grid baryon mass 4.432942e+10 vs MWC1 tab B1_s1 Mb_grid 4.432942e+10 (+2.22e-16); tab sha256 20d23cd6e2769161
+  [PASS] [R_Lian_F_Val] baryon density reconstructs MWC1's B1_s1 grid mass
+    f = 1.0 [canonical] AQUAL Picard it 14, last change 7.3e-10; M_tot 4.4452e+10
+    f = 1.0 [alt] AQUAL Picard it 14, last change 7.8e-10; M_tot 4.4452e+10
+    f = 1.0 done in 1.8 s (total 34 s)
+    f = 1.5 [canonical] AQUAL Picard it 14, last change 7.4e-10; M_tot 4.4409e+10
+    f = 1.5 [alt] AQUAL Picard it 14, last change 7.8e-10; M_tot 4.4409e+10
+    f = 1.5 done in 4.6 s (total 38 s)
+    f = 2.0 [canonical] AQUAL Picard it 14, last change 7.4e-10; M_tot 4.4412e+10
+    f = 2.0 [alt] AQUAL Picard it 14, last change 7.8e-10; M_tot 4.4412e+10
+    f = 2.0 done in 9.5 s (total 48 s)
+  [PASS] K0(d) [R_Lian_F_Val] N V_c(R0) 133.70 vs MWC1 tab baryons (NFW Vc - fitted NFW) 133.50 km/s (+0.150%)
+  [PASS] K0(d) [R_Lian_F_Val] Hfit V_c(R0) 233.61 vs MWC1 tab NFW Vc_R0 233.49 km/s (+0.050%)
+  [PASS] K0(d) [R_Lian_F_Val] H M200 8.5e+11 V_c(R0) 195.11 vs LFL1 halo_V on MWC1's tab 194.84 km/s (+0.137%)
+  [PASS] K0(d) [R_Lian_F_Val] H M200 1.01e+12 V_c(R0) 197.09 vs LFL1 halo_V on MWC1's tab 196.83 km/s (+0.135%)
+  [PASS] K0(d) [R_Lian_F_Val] H M200 1.17e+12 V_c(R0) 198.81 vs LFL1 halo_V on MWC1's tab 198.54 km/s (+0.132%)
+  [PASS] K0(d) [R_Lian_F_Val] H M200 1.38e+12 V_c(R0) 200.75 vs LFL1 halo_V on MWC1's tab 200.49 km/s (+0.130%)
+  [info] K0(d) [R_Lian_F_Val] [canonical] L V_c(R0) 173.83 km/s; MWC1 stores no AQUAL-with-the-law model: its PD (QUMOND, exponential nu, a0 9.36e-11) 171.79, RMv 180.73 (+1.188% vs PD); not graded
+  [info] K0(d) [R_Lian_F_Val] [alt] L V_c(R0) 178.80 km/s; MWC1 stores no AQUAL-with-the-law model: its PD (QUMOND, exponential nu, a0 1.13e-10) 176.89, RMv 185.93 (+1.081% vs PD); not graded
+
+--- census middle2 = R_APO_L_Lia: M* 3.2849e+10; s 0.60495; hook norm 1.660635; CFG-grid baryon mass 4.488120e+10 vs MWC1 tab B1_s1 Mb_grid 4.488120e+10 (+2.22e-16); tab sha256 9cf193f429cc0ad9
+  [PASS] [R_APO_L_Lia] baryon density reconstructs MWC1's B1_s1 grid mass
+    f = 1.0 [canonical] AQUAL Picard it 15, last change 3.5e-10; M_tot 4.4911e+10
+    f = 1.0 [alt] AQUAL Picard it 15, last change 4.0e-10; M_tot 4.4911e+10
+    f = 1.0 done in 2.0 s (total 50 s)
+    f = 1.5 [canonical] AQUAL Picard it 15, last change 3.6e-10; M_tot 4.4911e+10
+    f = 1.5 [alt] AQUAL Picard it 15, last change 4.6e-10; M_tot 4.4911e+10
+    f = 1.5 done in 5.0 s (total 55 s)
+    f = 2.0 [canonical] AQUAL Picard it 15, last change 3.9e-10; M_tot 4.4911e+10
+    f = 2.0 [alt] AQUAL Picard it 15, last change 5.0e-10; M_tot 4.4911e+10
+    f = 2.0 done in 10.0 s (total 65 s)
+  [PASS] K0(d) [R_APO_L_Lia] N V_c(R0) 145.17 vs MWC1 tab baryons (NFW Vc - fitted NFW) 145.11 km/s (+0.047%)
+  [PASS] K0(d) [R_APO_L_Lia] Hfit V_c(R0) 235.05 vs MWC1 tab NFW Vc_R0 235.00 km/s (+0.018%)
+  [PASS] K0(d) [R_APO_L_Lia] H M200 8.5e+11 V_c(R0) 206.17 vs LFL1 halo_V on MWC1's tab 205.89 km/s (+0.135%)
+  [PASS] K0(d) [R_APO_L_Lia] H M200 1.01e+12 V_c(R0) 208.13 vs LFL1 halo_V on MWC1's tab 207.85 km/s (+0.132%)
+  [PASS] K0(d) [R_APO_L_Lia] H M200 1.17e+12 V_c(R0) 209.81 vs LFL1 halo_V on MWC1's tab 209.54 km/s (+0.130%)
+  [PASS] K0(d) [R_APO_L_Lia] H M200 1.38e+12 V_c(R0) 211.72 vs LFL1 halo_V on MWC1's tab 211.45 km/s (+0.128%)
+  [info] K0(d) [R_APO_L_Lia] [canonical] L V_c(R0) 185.64 km/s; MWC1 stores no AQUAL-with-the-law model: its PD (QUMOND, exponential nu, a0 9.36e-11) 183.55, RMv 198.02 (+1.137% vs PD); not graded
+  [info] K0(d) [R_APO_L_Lia] [alt] L V_c(R0) 190.77 km/s; MWC1 stores no AQUAL-with-the-law model: its PD (QUMOND, exponential nu, a0 1.13e-10) 188.84, RMv 203.13 (+1.020% vs PD); not graded
+
+--- census high = R_APO_L_Val: M* 4.4661e+10; s 0.82249; hook norm 1.221349; CFG-grid baryon mass 5.674072e+10 vs MWC1 tab B1_s1 Mb_grid 5.674072e+10 (+0.00e+00); tab sha256 95fe857937ac05d2
+  [PASS] [R_APO_L_Val] baryon density reconstructs MWC1's B1_s1 grid mass
+    f = 1.0 [canonical] AQUAL Picard it 14, last change 5.1e-10; M_tot 5.6776e+10
+    f = 1.0 [alt] AQUAL Picard it 14, last change 5.5e-10; M_tot 5.6776e+10
+    f = 1.0 done in 1.9 s (total 67 s)
+    f = 1.5 [canonical] AQUAL Picard it 14, last change 5.1e-10; M_tot 5.6775e+10
+    f = 1.5 [alt] AQUAL Picard it 14, last change 5.6e-10; M_tot 5.6775e+10
+    f = 1.5 done in 4.6 s (total 71 s)
+    f = 2.0 [canonical] AQUAL Picard it 14, last change 5.1e-10; M_tot 5.6775e+10
+    f = 2.0 [alt] AQUAL Picard it 14, last change 5.6e-10; M_tot 5.6775e+10
+    f = 2.0 done in 9.6 s (total 81 s)
+  [PASS] K0(d) [R_APO_L_Val] N V_c(R0) 165.75 vs MWC1 tab baryons (NFW Vc - fitted NFW) 165.73 km/s (+0.009%)
+  [PASS] K0(d) [R_APO_L_Val] Hfit V_c(R0) 235.22 vs MWC1 tab NFW Vc_R0 235.21 km/s (+0.005%)
+  [PASS] K0(d) [R_APO_L_Val] H M200 8.5e+11 V_c(R0) 226.21 vs LFL1 halo_V on MWC1's tab 225.99 km/s (+0.097%)
+  [PASS] K0(d) [R_APO_L_Val] H M200 1.01e+12 V_c(R0) 228.13 vs LFL1 halo_V on MWC1's tab 227.91 km/s (+0.095%)
+  [PASS] K0(d) [R_APO_L_Val] H M200 1.17e+12 V_c(R0) 229.77 vs LFL1 halo_V on MWC1's tab 229.56 km/s (+0.094%)
+  [PASS] K0(d) [R_APO_L_Val] H M200 1.38e+12 V_c(R0) 231.64 vs LFL1 halo_V on MWC1's tab 231.42 km/s (+0.093%)
+  [info] K0(d) [R_APO_L_Val] [canonical] L V_c(R0) 204.92 km/s; MWC1 stores no AQUAL-with-the-law model: its PD (QUMOND, exponential nu, a0 9.36e-11) 202.28, RMv 215.63 (+1.305% vs PD); not graded
+  [info] K0(d) [R_APO_L_Val] [alt] L V_c(R0) 210.13 km/s; MWC1 stores no AQUAL-with-the-law model: its PD (QUMOND, exponential nu, a0 1.13e-10) 207.69, RMv 220.89 (+1.176% vs PD); not graded
+
+--- census mcmillan_info = mcm: M* 5.4300e+10; s 1.00000; hook norm 1.000000; CFG-grid baryon mass 6.641782e+10 vs MWC1 tab B1_s1 Mb_grid 6.641782e+10 (-1.11e-16); tab sha256 b3de70ba259ed399
+  [PASS] [mcm] baryon density reconstructs MWC1's B1_s1 grid mass
+    f = 1.0 [canonical] AQUAL Picard it 14, last change 7.0e-10; M_tot 6.6461e+10
+    f = 1.0 [alt] AQUAL Picard it 14, last change 8.9e-10; M_tot 6.6461e+10
+    f = 1.0 done in 1.8 s (total 83 s)
+    f = 1.5 [canonical] AQUAL Picard it 14, last change 6.6e-10; M_tot 6.6461e+10
+    f = 1.5 [alt] AQUAL Picard it 14, last change 8.4e-10; M_tot 6.6461e+10
+    f = 1.5 done in 4.6 s (total 87 s)
+    f = 2.0 [canonical] AQUAL Picard it 14, last change 6.5e-10; M_tot 6.6461e+10
+    f = 2.0 [alt] AQUAL Picard it 14, last change 8.5e-10; M_tot 6.6461e+10
+    f = 2.0 done in 10.0 s (total 97 s)
+  [PASS] K0(d) [mcm] N V_c(R0) 177.23 vs MWC1 tab baryons (NFW Vc - fitted NFW) 177.27 km/s (-0.018%)
+  [PASS] K0(d) [mcm] Hfit V_c(R0) 234.18 vs MWC1 tab NFW Vc_R0 234.21 km/s (-0.010%)
+  [PASS] K0(d) [mcm] H M200 8.5e+11 V_c(R0) 237.52 vs LFL1 halo_V on MWC1's tab 237.47 km/s (+0.019%)
+  [PASS] K0(d) [mcm] H M200 1.01e+12 V_c(R0) 239.41 vs LFL1 halo_V on MWC1's tab 239.37 km/s (+0.018%)
+  [PASS] K0(d) [mcm] H M200 1.17e+12 V_c(R0) 241.04 vs LFL1 halo_V on MWC1's tab 241.00 km/s (+0.018%)
+  [PASS] K0(d) [mcm] H M200 1.38e+12 V_c(R0) 242.89 vs LFL1 halo_V on MWC1's tab 242.84 km/s (+0.018%)
+  [info] K0(d) [mcm] [canonical] L V_c(R0) 215.32 km/s; MWC1 stores no AQUAL-with-the-law model: its PD (QUMOND, exponential nu, a0 9.36e-11) 212.32, RMv 226.37 (+1.412% vs PD); not graded
+  [info] K0(d) [mcm] [alt] L V_c(R0) 220.53 km/s; MWC1 stores no AQUAL-with-the-law model: its PD (QUMOND, exponential nu, a0 1.13e-10) 217.74, RMv 231.66 (+1.280% vs PD); not graded
+
+--- K0 (c): grid ladder at R0 (f = 1.5 vs 2.0; f = 1.0 beside as information); K_z = -g_z, g_R signed
+  [PASS] K0(c) H_M085 -         R_APO_L_Lia    max |change| 0.033%; z 0.2: K_z -0.033% g_R -0.003% (f1 -0.05%/-0.00%); z 0.5: K_z -0.004% g_R -0.002% (f1 -0.04%/-0.00%); z 1.0: K_z +0.002% g_R -0.000% (f1 -0.01%/+0.00%)
+  [PASS] K0(c) H_M085 -         R_APO_L_Val    max |change| 0.031%; z 0.2: K_z -0.031% g_R +0.001% (f1 -0.05%/+0.01%); z 0.5: K_z -0.002% g_R +0.002% (f1 -0.03%/+0.01%); z 1.0: K_z +0.003% g_R +0.003% (f1 -0.00%/+0.01%)
+  [PASS] K0(c) H_M085 -         R_Lian_F_Lia   max |change| 0.041%; z 0.2: K_z -0.041% g_R -0.018% (f1 -0.04%/+0.07%); z 0.5: K_z -0.010% g_R -0.015% (f1 -0.02%/+0.08%); z 1.0: K_z -0.007% g_R -0.011% (f1 +0.02%/+0.09%)
+  [PASS] K0(c) H_M085 -         R_Lian_F_Val   max |change| 0.038%; z 0.2: K_z -0.038% g_R -0.008% (f1 -0.04%/+0.06%); z 0.5: K_z -0.007% g_R -0.006% (f1 -0.02%/+0.07%); z 1.0: K_z -0.003% g_R -0.003% (f1 +0.02%/+0.07%)
+  [PASS] K0(c) H_M085 -         mcm            max |change| 0.022%; z 0.2: K_z -0.022% g_R +0.007% (f1 -0.04%/+0.02%); z 0.5: K_z +0.006% g_R +0.007% (f1 -0.03%/+0.02%); z 1.0: K_z +0.009% g_R +0.007% (f1 -0.01%/+0.02%)
+  [PASS] K0(c) H_M101 -         R_APO_L_Lia    max |change| 0.033%; z 0.2: K_z -0.033% g_R -0.003% (f1 -0.05%/-0.00%); z 0.5: K_z -0.003% g_R -0.002% (f1 -0.04%/-0.00%); z 1.0: K_z +0.002% g_R -0.000% (f1 -0.01%/+0.00%)
+  [PASS] K0(c) H_M101 -         R_APO_L_Val    max |change| 0.031%; z 0.2: K_z -0.031% g_R +0.001% (f1 -0.05%/+0.01%); z 0.5: K_z -0.002% g_R +0.002% (f1 -0.03%/+0.01%); z 1.0: K_z +0.003% g_R +0.003% (f1 -0.00%/+0.01%)
+  [PASS] K0(c) H_M101 -         R_Lian_F_Lia   max |change| 0.041%; z 0.2: K_z -0.041% g_R -0.018% (f1 -0.04%/+0.07%); z 0.5: K_z -0.010% g_R -0.015% (f1 -0.02%/+0.07%); z 1.0: K_z -0.007% g_R -0.011% (f1 +0.02%/+0.08%)
+  [PASS] K0(c) H_M101 -         R_Lian_F_Val   max |change| 0.038%; z 0.2: K_z -0.038% g_R -0.007% (f1 -0.04%/+0.06%); z 0.5: K_z -0.007% g_R -0.006% (f1 -0.02%/+0.07%); z 1.0: K_z -0.003% g_R -0.003% (f1 +0.02%/+0.07%)
+  [PASS] K0(c) H_M101 -         mcm            max |change| 0.022%; z 0.2: K_z -0.022% g_R +0.007% (f1 -0.04%/+0.02%); z 0.5: K_z +0.006% g_R +0.007% (f1 -0.03%/+0.02%); z 1.0: K_z +0.009% g_R +0.006% (f1 -0.01%/+0.02%)
+  [PASS] K0(c) H_M117 -         R_APO_L_Lia    max |change| 0.033%; z 0.2: K_z -0.033% g_R -0.003% (f1 -0.05%/-0.00%); z 0.5: K_z -0.003% g_R -0.002% (f1 -0.04%/-0.00%); z 1.0: K_z +0.002% g_R -0.000% (f1 -0.01%/+0.00%)
+  [PASS] K0(c) H_M117 -         R_APO_L_Val    max |change| 0.031%; z 0.2: K_z -0.031% g_R +0.001% (f1 -0.05%/+0.01%); z 0.5: K_z -0.002% g_R +0.002% (f1 -0.03%/+0.01%); z 1.0: K_z +0.003% g_R +0.003% (f1 -0.00%/+0.01%)
+  [PASS] K0(c) H_M117 -         R_Lian_F_Lia   max |change| 0.041%; z 0.2: K_z -0.041% g_R -0.017% (f1 -0.04%/+0.07%); z 0.5: K_z -0.010% g_R -0.015% (f1 -0.02%/+0.07%); z 1.0: K_z -0.007% g_R -0.011% (f1 +0.02%/+0.08%)
+  [PASS] K0(c) H_M117 -         R_Lian_F_Val   max |change| 0.038%; z 0.2: K_z -0.038% g_R -0.007% (f1 -0.04%/+0.06%); z 0.5: K_z -0.007% g_R -0.005% (f1 -0.02%/+0.06%); z 1.0: K_z -0.003% g_R -0.003% (f1 +0.02%/+0.07%)
+  [PASS] K0(c) H_M117 -         mcm            max |change| 0.022%; z 0.2: K_z -0.022% g_R +0.007% (f1 -0.04%/+0.02%); z 0.5: K_z +0.006% g_R +0.007% (f1 -0.03%/+0.02%); z 1.0: K_z +0.008% g_R +0.006% (f1 -0.01%/+0.02%)
+  [PASS] K0(c) H_M138 -         R_APO_L_Lia    max |change| 0.033%; z 0.2: K_z -0.033% g_R -0.003% (f1 -0.05%/-0.00%); z 0.5: K_z -0.003% g_R -0.002% (f1 -0.04%/-0.00%); z 1.0: K_z +0.002% g_R -0.000% (f1 -0.01%/+0.00%)
+  [PASS] K0(c) H_M138 -         R_APO_L_Val    max |change| 0.031%; z 0.2: K_z -0.031% g_R +0.001% (f1 -0.05%/+0.01%); z 0.5: K_z -0.002% g_R +0.002% (f1 -0.03%/+0.01%); z 1.0: K_z +0.003% g_R +0.003% (f1 -0.00%/+0.01%)
+  [PASS] K0(c) H_M138 -         R_Lian_F_Lia   max |change| 0.040%; z 0.2: K_z -0.040% g_R -0.017% (f1 -0.04%/+0.06%); z 0.5: K_z -0.010% g_R -0.014% (f1 -0.02%/+0.07%); z 1.0: K_z -0.007% g_R -0.011% (f1 +0.02%/+0.08%)
+  [PASS] K0(c) H_M138 -         R_Lian_F_Val   max |change| 0.037%; z 0.2: K_z -0.037% g_R -0.007% (f1 -0.04%/+0.06%); z 0.5: K_z -0.007% g_R -0.005% (f1 -0.02%/+0.06%); z 1.0: K_z -0.003% g_R -0.003% (f1 +0.02%/+0.07%)
+  [PASS] K0(c) H_M138 -         mcm            max |change| 0.022%; z 0.2: K_z -0.022% g_R +0.007% (f1 -0.04%/+0.02%); z 0.5: K_z +0.006% g_R +0.007% (f1 -0.03%/+0.02%); z 1.0: K_z +0.008% g_R +0.006% (f1 -0.01%/+0.02%)
+  [PASS] K0(c) Hfit   -         R_APO_L_Lia    max |change| 0.031%; z 0.2: K_z -0.031% g_R -0.001% (f1 -0.05%/-0.00%); z 0.5: K_z -0.003% g_R -0.001% (f1 -0.04%/-0.00%); z 1.0: K_z +0.003% g_R +0.001% (f1 -0.01%/+0.00%)
+  [PASS] K0(c) Hfit   -         R_APO_L_Val    max |change| 0.031%; z 0.2: K_z -0.031% g_R +0.001% (f1 -0.05%/+0.00%); z 0.5: K_z -0.002% g_R +0.001% (f1 -0.03%/+0.01%); z 1.0: K_z +0.003% g_R +0.003% (f1 -0.00%/+0.01%)
+  [PASS] K0(c) Hfit   -         R_Lian_F_Lia   max |change| 0.035%; z 0.2: K_z -0.035% g_R -0.006% (f1 -0.04%/+0.04%); z 0.5: K_z -0.006% g_R -0.005% (f1 -0.02%/+0.04%); z 1.0: K_z -0.002% g_R -0.003% (f1 +0.02%/+0.04%)
+  [PASS] K0(c) Hfit   -         R_Lian_F_Val   max |change| 0.035%; z 0.2: K_z -0.035% g_R -0.004% (f1 -0.04%/+0.05%); z 0.5: K_z -0.005% g_R -0.003% (f1 -0.02%/+0.05%); z 1.0: K_z -0.001% g_R -0.001% (f1 +0.02%/+0.05%)
+  [PASS] K0(c) Hfit   -         mcm            max |change| 0.023%; z 0.2: K_z -0.023% g_R +0.007% (f1 -0.04%/+0.02%); z 0.5: K_z +0.006% g_R +0.007% (f1 -0.03%/+0.02%); z 1.0: K_z +0.008% g_R +0.006% (f1 -0.01%/+0.02%)
+  [PASS] K0(c) L      alt       R_APO_L_Lia    max |change| 0.036%; z 0.2: K_z -0.036% g_R -0.008% (f1 -0.05%/-0.01%); z 0.5: K_z -0.005% g_R -0.006% (f1 -0.04%/-0.01%); z 1.0: K_z -0.001% g_R -0.002% (f1 -0.01%/+0.00%)
+  [PASS] K0(c) L      alt       R_APO_L_Val    max |change| 0.036%; z 0.2: K_z -0.036% g_R -0.002% (f1 -0.05%/+0.00%); z 0.5: K_z -0.005% g_R -0.000% (f1 -0.04%/+0.00%); z 1.0: K_z -0.000% g_R +0.002% (f1 -0.01%/+0.01%)
+  [PASS] K0(c) L      alt       R_Lian_F_Lia   max |change| 0.036%; z 0.2: K_z -0.032% g_R -0.036% (f1 -0.10%/+0.12%); z 0.5: K_z -0.004% g_R -0.032% (f1 -0.07%/+0.14%); z 1.0: K_z -0.005% g_R -0.024% (f1 -0.03%/+0.18%)
+  [PASS] K0(c) L      alt       R_Lian_F_Val   max |change| 0.038%; z 0.2: K_z -0.038% g_R -0.015% (f1 -0.09%/+0.09%); z 0.5: K_z -0.008% g_R -0.012% (f1 -0.06%/+0.10%); z 1.0: K_z -0.006% g_R -0.006% (f1 -0.01%/+0.12%)
+  [PASS] K0(c) L      alt       mcm            max |change| 0.029%; z 0.2: K_z -0.029% g_R +0.007% (f1 -0.05%/+0.02%); z 0.5: K_z +0.002% g_R +0.007% (f1 -0.04%/+0.02%); z 1.0: K_z +0.005% g_R +0.007% (f1 -0.01%/+0.02%)
+  [PASS] K0(c) L      canonical R_APO_L_Lia    max |change| 0.036%; z 0.2: K_z -0.036% g_R -0.008% (f1 -0.05%/-0.01%); z 0.5: K_z -0.005% g_R -0.006% (f1 -0.04%/-0.01%); z 1.0: K_z -0.001% g_R -0.002% (f1 -0.01%/+0.00%)
+  [PASS] K0(c) L      canonical R_APO_L_Val    max |change| 0.036%; z 0.2: K_z -0.036% g_R -0.002% (f1 -0.05%/+0.00%); z 0.5: K_z -0.005% g_R -0.000% (f1 -0.04%/+0.01%); z 1.0: K_z +0.000% g_R +0.003% (f1 -0.01%/+0.01%)
+  [PASS] K0(c) L      canonical R_Lian_F_Lia   max |change| 0.037%; z 0.2: K_z -0.033% g_R -0.037% (f1 -0.10%/+0.13%); z 0.5: K_z -0.005% g_R -0.033% (f1 -0.07%/+0.14%); z 1.0: K_z -0.006% g_R -0.025% (f1 -0.03%/+0.18%)
+  [PASS] K0(c) L      canonical R_Lian_F_Val   max |change| 0.039%; z 0.2: K_z -0.039% g_R -0.015% (f1 -0.08%/+0.10%); z 0.5: K_z -0.008% g_R -0.012% (f1 -0.06%/+0.11%); z 1.0: K_z -0.006% g_R -0.006% (f1 -0.01%/+0.12%)
+  [PASS] K0(c) L      canonical mcm            max |change| 0.029%; z 0.2: K_z -0.029% g_R +0.007% (f1 -0.05%/+0.02%); z 0.5: K_z +0.002% g_R +0.007% (f1 -0.04%/+0.02%); z 1.0: K_z +0.006% g_R +0.007% (f1 -0.01%/+0.02%)
+  [PASS] K0(c) N      -         R_APO_L_Lia    max |change| 0.036%; z 0.2: K_z -0.036% g_R -0.008% (f1 -0.05%/-0.01%); z 0.5: K_z -0.005% g_R -0.006% (f1 -0.04%/-0.01%); z 1.0: K_z +0.000% g_R -0.002% (f1 -0.01%/+0.00%)
+  [PASS] K0(c) N      -         R_APO_L_Val    max |change| 0.035%; z 0.2: K_z -0.035% g_R +0.000% (f1 -0.05%/+0.01%); z 0.5: K_z -0.003% g_R +0.001% (f1 -0.04%/+0.01%); z 1.0: K_z +0.002% g_R +0.004% (f1 -0.01%/+0.02%)
+  [PASS] K0(c) N      -         R_Lian_F_Lia   max |change| 0.047%; z 0.2: K_z -0.044% g_R -0.047% (f1 -0.05%/+0.18%); z 0.5: K_z -0.012% g_R -0.041% (f1 -0.03%/+0.20%); z 1.0: K_z -0.010% g_R -0.032% (f1 +0.03%/+0.24%)
+  [PASS] K0(c) N      -         R_Lian_F_Val   max |change| 0.042%; z 0.2: K_z -0.042% g_R -0.018% (f1 -0.05%/+0.13%); z 0.5: K_z -0.010% g_R -0.014% (f1 -0.02%/+0.15%); z 1.0: K_z -0.006% g_R -0.008% (f1 +0.03%/+0.16%)
+  [PASS] K0(c) N      -         mcm            max |change| 0.025%; z 0.2: K_z -0.025% g_R +0.011% (f1 -0.04%/+0.03%); z 0.5: K_z +0.006% g_R +0.011% (f1 -0.03%/+0.03%); z 1.0: K_z +0.008% g_R +0.010% (f1 -0.01%/+0.03%)
+
+--- K_z(R0, z) for z = 0.2 / 0.5 / 1.0 / 1.5 kpc [1e-10 m/s^2] (K_z/2piG in Msun/pc^2) and g_R(R0, 0) [1e-10 m/s^2], production grid
+  census low R_Lian_F_Lia (M* 1.9029e+10; LFL1 best M200 canonical 8.5e+11, alt 8.5e+11; Hfit M200 4.075e+11 c 56.658)
+    H_M085 -          K_z  0.2295 (  26.2) /  0.3416 (  39.0) /  0.4059 (  46.4) /  0.4396 (  50.2)   g_R  -1.1039
+    H_M101 -          K_z  0.2302 (  26.3) /  0.3433 (  39.2) /  0.4094 (  46.7) /  0.4447 (  50.8)   g_R  -1.1319
+    H_M117 -          K_z  0.2308 (  26.4) /  0.3448 (  39.4) /  0.4123 (  47.1) /  0.4492 (  51.3)   g_R  -1.1563
+    H_M138 -          K_z  0.2315 (  26.4) /  0.3465 (  39.6) /  0.4158 (  47.5) /  0.4542 (  51.9)   g_R  -1.1843
+    Hfit   -          K_z  0.2560 (  29.2) /  0.4075 (  46.5) /  0.5358 (  61.2) /  0.6298 (  71.9)   g_R  -2.1796
+    L      alt        K_z  0.4551 (  52.0) /  0.6218 (  71.0) /  0.6738 (  76.9) /  0.6731 (  76.9)   g_R  -0.8853
+    L      canonical  K_z  0.4264 (  48.7) /  0.5837 (  66.7) /  0.6324 (  72.2) /  0.6313 (  72.1)   g_R  -0.8309
+    N      -          K_z  0.2128 (  24.3) /  0.3000 (  34.3) /  0.3234 (  36.9) /  0.3173 (  36.2)   g_R  -0.4264
+    L[canonical] / H_M085 - 1: K_z +85.80% / +70.90% / +55.78% / +43.59%; g_R(R0,0) -24.73%
+    L[canonical] / H_M101 - 1: K_z +85.24% / +70.04% / +54.48% / +41.95%; g_R(R0,0) -26.59%
+    L[canonical] / H_M117 - 1: K_z +84.76% / +69.30% / +53.36% / +40.55%; g_R(R0,0) -28.14%
+    L[canonical] / H_M138 - 1: K_z +84.21% / +68.46% / +52.10% / +38.98%; g_R(R0,0) -29.84%
+    L[alt] / H_M085 - 1: K_z +98.28% / +82.06% / +65.98% / +53.11%; g_R(R0,0) -19.80%
+    L[alt] / H_M101 - 1: K_z +97.68% / +81.15% / +64.59% / +51.36%; g_R(R0,0) -21.79%
+    L[alt] / H_M117 - 1: K_z +97.17% / +80.36% / +63.40% / +49.86%; g_R(R0,0) -23.44%
+    L[alt] / H_M138 - 1: K_z +96.58% / +79.47% / +62.06% / +48.18%; g_R(R0,0) -25.25%
+  census middle1 R_Lian_F_Val (M* 3.2299e+10; LFL1 best M200 canonical 8.5e+11, alt 8.5e+11; Hfit M200 4.273e+11 c 40.292)
+    H_M085 -          K_z  0.2398 (  27.4) /  0.3674 (  42.0) /  0.4569 (  52.2) /  0.5140 (  58.7)   g_R  -1.5189
+    H_M101 -          K_z  0.2406 (  27.5) /  0.3693 (  42.2) /  0.4607 (  52.6) /  0.5196 (  59.3)   g_R  -1.5500
+    H_M117 -          K_z  0.2413 (  27.6) /  0.3710 (  42.4) /  0.4640 (  53.0) /  0.5245 (  59.9)   g_R  -1.5771
+    H_M138 -          K_z  0.2420 (  27.6) /  0.3729 (  42.6) /  0.4678 (  53.4) /  0.5301 (  60.5)   g_R  -1.6080
+    Hfit   -          K_z  0.2561 (  29.2) /  0.4078 (  46.6) /  0.5365 (  61.3) /  0.6307 (  72.0)   g_R  -2.1775
+    L      alt        K_z  0.4040 (  46.1) /  0.5753 (  65.7) /  0.6501 (  74.2) /  0.6751 (  77.1)   g_R  -1.2756
+    L      canonical  K_z  0.3812 (  43.5) /  0.5434 (  62.0) /  0.6141 (  70.1) /  0.6374 (  72.8)   g_R  -1.2056
+    N      -          K_z  0.2200 (  25.1) /  0.3179 (  36.3) /  0.3589 (  41.0) /  0.3691 (  42.1)   g_R  -0.7132
+    L[canonical] / H_M085 - 1: K_z +58.93% / +47.90% / +34.41% / +24.02%; g_R(R0,0) -20.62%
+    L[canonical] / H_M101 - 1: K_z +58.42% / +47.13% / +33.30% / +22.67%; g_R(R0,0) -22.22%
+    L[canonical] / H_M117 - 1: K_z +57.98% / +46.48% / +32.35% / +21.53%; g_R(R0,0) -23.55%
+    L[canonical] / H_M138 - 1: K_z +57.49% / +45.73% / +31.28% / +20.24%; g_R(R0,0) -25.02%
+    L[alt] / H_M085 - 1: K_z +68.46% / +56.60% / +42.29% / +31.34%; g_R(R0,0) -16.01%
+    L[alt] / H_M101 - 1: K_z +67.92% / +55.78% / +41.12% / +29.92%; g_R(R0,0) -17.70%
+    L[alt] / H_M117 - 1: K_z +67.46% / +55.09% / +40.12% / +28.70%; g_R(R0,0) -19.11%
+    L[alt] / H_M138 - 1: K_z +66.93% / +54.30% / +38.99% / +27.34%; g_R(R0,0) -20.67%
+  census middle2 R_APO_L_Lia (M* 3.2849e+10; LFL1 best M200 canonical 1.17e+12, alt 1.17e+12; Hfit M200 4.721e+11 c 33.216)
+    H_M085 -          K_z  0.2871 (  32.8) /  0.4453 (  50.8) /  0.5486 (  62.6) /  0.6060 (  69.2)   g_R  -1.6961
+    H_M101 -          K_z  0.2879 (  32.9) /  0.4473 (  51.1) /  0.5525 (  63.1) /  0.6119 (  69.9)   g_R  -1.7284
+    H_M117 -          K_z  0.2886 (  33.0) /  0.4490 (  51.3) /  0.5559 (  63.5) /  0.6170 (  70.4)   g_R  -1.7565
+    H_M138 -          K_z  0.2894 (  33.0) /  0.4510 (  51.5) /  0.5599 (  63.9) /  0.6228 (  71.1)   g_R  -1.7887
+    Hfit   -          K_z  0.2996 (  34.2) /  0.4765 (  54.4) /  0.6101 (  69.7) /  0.6963 (  79.5)   g_R  -2.2044
+    L      alt        K_z  0.4619 (  52.7) /  0.6751 (  77.1) /  0.7720 (  88.1) /  0.7998 (  91.3)   g_R  -1.4521
+    L      canonical  K_z  0.4372 (  49.9) /  0.6395 (  73.0) /  0.7309 (  83.5) /  0.7565 (  86.4)   g_R  -1.3751
+    N      -          K_z  0.2661 (  30.4) /  0.3928 (  44.9) /  0.4445 (  50.8) /  0.4523 (  51.6)   g_R  -0.8409
+    L[canonical] / H_M085 - 1: K_z +52.26% / +43.61% / +33.23% / +24.82%; g_R(R0,0) -18.93%
+    L[canonical] / H_M101 - 1: K_z +51.83% / +42.97% / +32.28% / +23.63%; g_R(R0,0) -20.44%
+    L[canonical] / H_M117 - 1: K_z +51.47% / +42.42% / +31.46% / +22.61%; g_R(R0,0) -21.72%
+    L[canonical] / H_M138 - 1: K_z +51.06% / +41.80% / +30.54% / +21.46%; g_R(R0,0) -23.12%
+    L[alt] / H_M085 - 1: K_z +60.86% / +51.61% / +40.73% / +31.97%; g_R(R0,0) -14.38%
+    L[alt] / H_M101 - 1: K_z +60.41% / +50.93% / +39.72% / +30.71%; g_R(R0,0) -15.99%
+    L[alt] / H_M117 - 1: K_z +60.03% / +50.35% / +38.86% / +29.63%; g_R(R0,0) -17.33%
+    L[alt] / H_M138 - 1: K_z +59.59% / +49.70% / +37.88% / +28.42%; g_R(R0,0) -18.82%
+  census high R_APO_L_Val (M* 4.4661e+10; LFL1 best M200 canonical 1.38e+12, alt 1.38e+12; Hfit M200 5.333e+11 c 23.354)
+    H_M085 -          K_z  0.2959 (  33.8) /  0.4670 (  53.3) /  0.5913 (  67.5) /  0.6683 (  76.3)   g_R  -2.0418
+    H_M101 -          K_z  0.2967 (  33.9) /  0.4692 (  53.6) /  0.5955 (  68.0) /  0.6745 (  77.0)   g_R  -2.0765
+    H_M117 -          K_z  0.2975 (  34.0) /  0.4710 (  53.8) /  0.5992 (  68.4) /  0.6800 (  77.6)   g_R  -2.1066
+    H_M138 -          K_z  0.2983 (  34.1) /  0.4731 (  54.0) /  0.6034 (  68.9) /  0.6862 (  78.4)   g_R  -2.1410
+    Hfit   -          K_z  0.3000 (  34.3) /  0.4772 (  54.5) /  0.6114 (  69.8) /  0.6980 (  79.7)   g_R  -2.2078
+    L      alt        K_z  0.4401 (  50.3) /  0.6565 (  75.0) /  0.7704 (  88.0) /  0.8173 (  93.3)   g_R  -1.7619
+    L      canonical  K_z  0.4184 (  47.8) /  0.6244 (  71.3) /  0.7324 (  83.6) /  0.7764 (  88.7)   g_R  -1.6756
+    N      -          K_z  0.2726 (  31.1) /  0.4090 (  46.7) /  0.4763 (  54.4) /  0.4986 (  56.9)   g_R  -1.0962
+    L[canonical] / H_M085 - 1: K_z +41.41% / +33.69% / +23.87% / +16.18%; g_R(R0,0) -17.94%
+    L[canonical] / H_M101 - 1: K_z +41.00% / +33.08% / +22.99% / +15.10%; g_R(R0,0) -19.31%
+    L[canonical] / H_M117 - 1: K_z +40.65% / +32.56% / +22.24% / +14.18%; g_R(R0,0) -20.46%
+    L[canonical] / H_M138 - 1: K_z +40.25% / +31.97% / +21.39% / +13.14%; g_R(R0,0) -21.74%
+    L[alt] / H_M085 - 1: K_z +48.76% / +40.56% / +30.29% / +22.30%; g_R(R0,0) -13.71%
+    L[alt] / H_M101 - 1: K_z +48.33% / +39.92% / +29.36% / +21.16%; g_R(R0,0) -15.15%
+    L[alt] / H_M117 - 1: K_z +47.96% / +39.37% / +28.57% / +20.19%; g_R(R0,0) -16.36%
+    L[alt] / H_M138 - 1: K_z +47.55% / +38.75% / +27.68% / +19.10%; g_R(R0,0) -17.71%
+  census mcmillan_info mcm (M* 5.4300e+10; LFL1 best M200 canonical 1.17e+12, alt 1.17e+12; Hfit M200 5.714e+11 c 18.333)
+    H_M085 -          K_z  0.3001 (  34.3) /  0.4942 (  56.4) /  0.6530 (  74.6) /  0.7520 (  85.9)   g_R  -2.2510
+    H_M101 -          K_z  0.3010 (  34.4) /  0.4964 (  56.7) /  0.6574 (  75.1) /  0.7585 (  86.6)   g_R  -2.2870
+    H_M117 -          K_z  0.3018 (  34.5) /  0.4983 (  56.9) /  0.6612 (  75.5) /  0.7642 (  87.3)   g_R  -2.3183
+    H_M138 -          K_z  0.3027 (  34.6) /  0.5005 (  57.2) /  0.6655 (  76.0) /  0.7706 (  88.0)   g_R  -2.3539
+    Hfit   -          K_z  0.2986 (  34.1) /  0.4903 (  56.0) /  0.6455 (  73.7) /  0.7412 (  84.6)   g_R  -2.1883
+    L      alt        K_z  0.4311 (  49.2) /  0.6733 (  76.9) /  0.8306 (  94.8) /  0.9052 ( 103.4)   g_R  -1.9405
+    L      canonical  K_z  0.4106 (  46.9) /  0.6417 (  73.3) /  0.7915 (  90.4) /  0.8619 (  98.4)   g_R  -1.8499
+    N      -          K_z  0.2756 (  31.5) /  0.4330 (  49.4) /  0.5318 (  60.7) /  0.5733 (  65.5)   g_R  -1.2534
+    L[canonical] / H_M085 - 1: K_z +36.81% / +29.85% / +21.21% / +14.61%; g_R(R0,0) -17.82%
+    L[canonical] / H_M101 - 1: K_z +36.41% / +29.27% / +20.40% / +13.63%; g_R(R0,0) -19.12%
+    L[canonical] / H_M117 - 1: K_z +36.06% / +28.78% / +19.71% / +12.79%; g_R(R0,0) -20.21%
+    L[canonical] / H_M138 - 1: K_z +35.66% / +28.21% / +18.92% / +11.85%; g_R(R0,0) -21.41%
+    L[alt] / H_M085 - 1: K_z +43.64% / +36.25% / +27.21% / +20.37%; g_R(R0,0) -13.79%
+    L[alt] / H_M101 - 1: K_z +43.21% / +35.64% / +26.36% / +19.33%; g_R(R0,0) -15.15%
+    L[alt] / H_M117 - 1: K_z +42.85% / +35.12% / +25.63% / +18.45%; g_R(R0,0) -16.30%
+    L[alt] / H_M138 - 1: K_z +42.43% / +34.53% / +24.81% / +17.46%; g_R(R0,0) -17.56%
+
+--- tables written (production grid f = 2.0): psr1_fields/<model>[_<footing>]__<census>.npz
+    H_M085__R_APO_L_Lia.npz                      170 x 240  sha256 6a17c580bf48186831e96acea26d5d38aaa55a2d73251e15fd6286daa4c00ee6
+    H_M085__R_APO_L_Val.npz                      170 x 240  sha256 1a376eaa13e29a21c7154a9644f85491220228981942fbd0954b82c2bbe52718
+    H_M085__R_Lian_F_Lia.npz                     170 x 240  sha256 ab68db642ad71ba0bf85757808aef84e6578e5547e7bdf63cd36145ca7d959fc
+    H_M085__R_Lian_F_Val.npz                     170 x 240  sha256 0bb38d79be66f4c9144c37793db36d325a1e7ee9700a5db582f09263ceefb2b4
+    H_M085__mcm.npz                              170 x 240  sha256 93d5dabdf185f8d178056e052d7ce15c54d5a40c5270e58ea1713157cfdfc7b0
+    H_M101__R_APO_L_Lia.npz                      170 x 240  sha256 fda38b00d22d41f6446a21f1808dd1609641fdc85f35286106788e54256009b6
+    H_M101__R_APO_L_Val.npz                      170 x 240  sha256 fedfd3da936d046fc9803d62721b493e0732afd549beb6228f137be19e478554
+    H_M101__R_Lian_F_Lia.npz                     170 x 240  sha256 6918fc577d0a0d1762feeb8542468283d5873eb5dea065bb0c801f3243b98232
+    H_M101__R_Lian_F_Val.npz                     170 x 240  sha256 4a8190d35c36f8b0131a3f4a1107a9b7461fd326045b2a332bd76496a049d428
+    H_M101__mcm.npz                              170 x 240  sha256 cb138469d45249893c2109c940854937b058522800c5d2b6d4b867cce2d849e8
+    H_M117__R_APO_L_Lia.npz                      170 x 240  sha256 acd1c0d6b4b5df035b9c7317e272d4c59f5ffeac58530bd3a1dc79c5818799df
+    H_M117__R_APO_L_Val.npz                      170 x 240  sha256 75847aea15aa0e9ca588c311830531285c7aadc7b0aafec1005d7f2eee328ee3
+    H_M117__R_Lian_F_Lia.npz                     170 x 240  sha256 8b67b05637d5d217c7bffb3fbad3ccafee1fcdc7e0309fddf9f5e1adca2a72bd
+    H_M117__R_Lian_F_Val.npz                     170 x 240  sha256 18ba580b4092c2f5214181e499baf5eff2663402affcb346d48e63b29edddb94
+    H_M117__mcm.npz                              170 x 240  sha256 f28551f0f7a58e9132395d81467aa4ff7e0d9b8e3802d749eb95ef4e9df62a7d
+    H_M138__R_APO_L_Lia.npz                      170 x 240  sha256 569aab9e41f2cea4f5351abe52a3c2bb1950fafa9fc4846eb64ef747d622bceb
+    H_M138__R_APO_L_Val.npz                      170 x 240  sha256 993efe58f89cb74e84f0c2f7aca057b40c1523f6ad37478f5b03201079dc0f23
+    H_M138__R_Lian_F_Lia.npz                     170 x 240  sha256 ef44afdd61629042459b1830914976102dfbfe1b057c8d68aff35963c6022cf9
+    H_M138__R_Lian_F_Val.npz                     170 x 240  sha256 ce213e1fbf6a8806719beb55a7449d1728b21435281ee8273899b40219904b38
+    H_M138__mcm.npz                              170 x 240  sha256 0fdcd8a43cbc6ebce8dee24a4c2bf08dd286bcbb782cb37208212237742ea81f
+    Hfit__R_APO_L_Lia.npz                        170 x 240  sha256 c0214bd454fdfde78dfc04accb00ddceb1d36cbe7a7e4fa6fd4db5a71a178cc9
+    Hfit__R_APO_L_Val.npz                        170 x 240  sha256 cc9e5889bf05b88fa3c4f5c96b38584dd4ec88440f59538036806b2bfb17e0db
+    Hfit__R_Lian_F_Lia.npz                       170 x 240  sha256 db7a06d2136f12c506aaafca76f891e623e83907a175fe898b64ecd6d586f235
+    Hfit__R_Lian_F_Val.npz                       170 x 240  sha256 c2905d78f7af397dbe543bc0416dbc5005742971cc87652d3f5c3a5e46518536
+    Hfit__mcm.npz                                170 x 240  sha256 bac64b2aa57962a449bb0c337403d4c58a7d9e76380e6ba17faa355f04147a85
+    L_alt__R_APO_L_Lia.npz                       170 x 240  sha256 5ef3d1269076cbbb7656d369a5e33783d0f9b2a2b0d61ec8a374f732cbd48329
+    L_alt__R_APO_L_Val.npz                       170 x 240  sha256 cb71ae6449d6a48cda1b7df3969e16f8d7047b08d12d59f789b5e7766e088730
+    L_alt__R_Lian_F_Lia.npz                      170 x 240  sha256 e4c298cf6252a84b093d29da1b22ec3640f7af1a5d964ec9e86c1596e406385e
+    L_alt__R_Lian_F_Val.npz                      170 x 240  sha256 bb664c1661e3f015809e3cef53b547f2dcacb43d29d97b45f59d7bacdb1a6198
+    L_alt__mcm.npz                               170 x 240  sha256 566a6b4bd22c06e89c67c5e0dd3ef2561fa0e4a01583c6d9f555141bc4f08cd5
+    L_canonical__R_APO_L_Lia.npz                 170 x 240  sha256 d35ca49ad33c8f5192b572afb07da5fd55a56cc1c2878f9b611262eea6399c46
+    L_canonical__R_APO_L_Val.npz                 170 x 240  sha256 425e09ac1d42ed2fddfb84bcb892e2508074f03b20c22524431d524edaf224b6
+    L_canonical__R_Lian_F_Lia.npz                170 x 240  sha256 9a2f9553e67362fddc8f8182a659516f3a191af7e99c217cabb333dcdcdefe40
+    L_canonical__R_Lian_F_Val.npz                170 x 240  sha256 d5a4d322f171232aeb900c2eb0aab95bee0f430e5e39d762024f126f5a44b783
+    L_canonical__mcm.npz                         170 x 240  sha256 cff893618c13fc80b4bd9082371fa9baf1045b281e0606a98618f5f300fd8889
+    N__R_APO_L_Lia.npz                           170 x 240  sha256 c32507474c20101095416c77cc880027bbfc88df5ba0176a1f72e25ad0101b5f
+    N__R_APO_L_Val.npz                           170 x 240  sha256 49ce58c7618b1a74677df736839af980c3cbdc475e20d4a9297e0434f4603467
+    N__R_Lian_F_Lia.npz                          170 x 240  sha256 8644f3bdd434a934267a5ed3e0fd5b8671726a6f56741ba9b425beac034ab39c
+    N__R_Lian_F_Val.npz                          170 x 240  sha256 e5c73379e0d01b26d2c011928aece7ebf850b671f796ded891287a770be4fa55
+    N__mcm.npz                                   170 x 240  sha256 bf4772323df51769c095a51905c5af00da3e4d98567de9ae715497ef192414f6
+
+--- K0 (e): psr1_eval on a pulsar placed at the Sun (d = 0) and a mirror pair
+  [PASS] K0(e) Delta a_los at the Sun = 0 exactly for every table and direction (max |value| 0.0e+00 m/s^2)
+    information: mirror pair b = +-40 deg, d 1 kpc (H_M085__R_APO_L_Lia): -4.0258e-11 / -4.0258e-11 m/s^2 (equal by symmetry with z_Sun = 0)
+    information: MUTATE (n reversed) on the same pulsar: 4.0258e-11 m/s^2 (= minus the primary)
+
+K0 checks: 80 / 80 pass
+run time 97 s
