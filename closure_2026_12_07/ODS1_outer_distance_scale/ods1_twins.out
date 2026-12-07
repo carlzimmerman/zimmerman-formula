@@ -1,0 +1,28 @@
+ODS1: twins and MUTATE on SYNTHETIC parallaxes (criteria 5); no real d is read here
+criteria FROZEN_CRITERIA.md sha256 d0558b0b...578b (matches); ods1.py sha256 71a423c220bfd40e; mwd1_run.py sha256 15bcd2eb553b75b9
+kappa = 1/2 and 5.41 FITTED; footings never pooled; not theory closed. Adopts nothing. The test compares Zhang's scale with DR4's tentatively corrected parallaxes; it cannot say which is right.
+input mwd1_xmatch.npz sha256 4318dcaae1864c8e (= MWD1's printed prefix)
+input mwd1_vel.npz sha256 f7d645ee002eb317; velocities joined for 3784418 of 3784418
+  cross-matched                                                22789783
+  quality_flags < 8, DR4 logg 0-2.2, BP-RP >= 1.0              3882702
+  finite w_D, sigma_D; w_Z > 0, sigma_Z (no Zhang S/N cut)     3784418
+  [T-null] Z0 R  6.0-13.0 kpc  n   518718  f +0.0000 +- 0.0000  median d  +0.00 uas  -> WITHIN BRACKET
+  [T-null] Z1 R 13.0-17.0 kpc  n    47522  f +0.0009 +- 0.0006  median d  +0.13 uas  -> WITHIN BRACKET
+  [T-null] Z2 R 17.0-22.0 kpc  n     4765  f -0.0008 +- 0.0045  median d  -0.08 uas  -> WITHIN BRACKET
+  [T-null] Z3 R 22.0-27.5 kpc  n      193  f +0.0017 +- 0.0337  median d  +0.12 uas  -> UNRESOLVED
+  [T-null] sample: S/N cut 3269560, disc 571208  -> lane word UNRESOLVED
+T-null: every counted zone |f| <= 2 sigma_f + 0.002: PASS
+  [information] MWD1's D7 statistic on the synthetic null (no offset anywhere): median w_D / w_Z by R from 1 / w_Z: 6-7: 0.998, 7-8: 0.999, 8-9: 0.999, 9-10: 0.999, 10-11: 0.999, 11-12: 0.998, 12-13: 0.999, 13-14: 1.004, 14-15: 1.007, 15-16: 1.016, 16-17: 1.027, 17-18: 1.020, 18-19: 1.017, 19-20: 1.024, 20-21: 1.077, 21-22: 1.118, 22-23: 0.997, 23-24: 1.119, 24-25: 1.203
+  [T-inject] Z0 R  6.0-13.0 kpc  n   515871  f +0.0001 +- 0.0000  median d  +0.03 uas  -> WITHIN BRACKET
+  [T-inject] Z1 R 13.0-17.0 kpc  n    45286  f +0.0873 +- 0.0007  median d +12.93 uas  -> ZHANG LONG
+  [T-inject] Z2 R 17.0-22.0 kpc  n     6014  f +0.1017 +- 0.0043  median d  +9.65 uas  -> ZHANG LONG
+  [T-inject] Z3 R 22.0-27.5 kpc  n      326  f +0.1598 +- 0.0356  median d +10.41 uas  -> ZHANG LONG
+  [T-inject] sample: S/N cut 3257313, disc 567519  -> lane word ZHANG LONG BEYOND 13 KPC
+T-inject (Zhang 10 % long beyond true R 13 kpc): Z2 ZHANG LONG, f +0.1017 in [0.07, 0.13]: PASS
+  [MUTATE on T-null] Z0 R  6.0-13.0 kpc  n   518766  f -0.0010 +- 0.0000  median d  -0.43 uas  -> WITHIN BRACKET
+  [MUTATE on T-null] Z1 R 13.0-17.0 kpc  n    45810  f +0.0064 +- 0.0006  median d  +0.98 uas  -> WITHIN BRACKET
+  [MUTATE on T-null] Z2 R 17.0-22.0 kpc  n     4551  f +0.0252 +- 0.0048  median d  +2.45 uas  -> UNRESOLVED
+  [MUTATE on T-null] Z3 R 22.0-27.5 kpc  n      190  f +0.0638 +- 0.0447  median d  +4.09 uas  -> UNRESOLVED
+  [MUTATE on T-null] sample: S/N cut 3160462, disc 569324  (MUTATE: binning and S/N on w_Z)  -> lane word UNRESOLVED
+MUTATE (bin and cut on w_Z, MWD1's selection) on the synthetic null: bites (Z1 / Z2 read LONG or SHORT): NO
+TWINS: T-null PASS, T-inject PASS, MUTATE bites NO -> NOT ALL PASS
