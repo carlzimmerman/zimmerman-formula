@@ -47,3 +47,9 @@ not a0/(2 pi G); MUTATE file claims 2 (nu(1) - 1) <= 1 and must fail.
 
 ## Not covered
 Non-spherical geometry of the enclosed mass (disks), distance and inclination errors, the H033 recipe (r_M from total mass).
+
+## RESULT (appended after the run; the text above is unchanged)
+Controls C1-C3 PASS (after D-pre). canonical: PRIMARY LAW PREFERRED (median 2.191 +/- 0.040, law 2.095, a0/2piG 2.029),
+BRACKET a0/2piG PREFERRED (1.652 +/- 0.071) -> NOT DECIDED (UPSILON). alt: PRIMARY NOT DECIDED (2.184 +/- 0.073, law 2.177,
+a0/2piG 2.111), BRACKET a0/2piG PREFERRED (1.627) -> NOT DECIDED (UPSILON). Mutation: NO WORD everywhere (after D1, which
+changed only the mutation path; real output byte-identical). Lean exit 0 / mutate exit 1. See README.md.
