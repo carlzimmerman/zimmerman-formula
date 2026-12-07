@@ -112,4 +112,29 @@ Verified: every number above (one run, fixed seeds). Inferred, not checked: that
 reading of the candidate's s (an anisotropic or non-isothermal medium would change s by order unity, which cannot
 rescue U's sign); that the toy instability argument of the pasted text does not change the static phenomenology.
 
+## D2 (POST RESULT, 2026-12-07): the record's own crossing speed on each footing
+
+Written by the coordinating session; departure committed alone before the run (DEPARTURES.md D2). **The statements above
+that 669 km/s is not found in the record are superseded:** the record holds this scale as the joint's crossing speed,
+v*(0) = 668.53 km/s (canonical) / 807.93 km/s (alt) (JNT2; DSC1 RESULT.md KA-B). The frozen run used 669 km/s on both
+footings, so its alt rows used the canonical speed. `python3 -I -B pa9_d2.py` (25 s) runs pa9.py unchanged except for
+v*, one footing per run, and writes only `pa9_d2_*` files. The frozen words above stand as the frozen words.
+
+| footing, v*(0) | form | D rms / U_median (gate) | U mean | E mean | C mean | word under D2 |
+|---|---|---|---|---|---|---|
+| canonical, 668.53 km/s | S1 | 0.055558 / 0.57 (P) | -0.6122 | +0.1997 | +0.3467 | KILLED (U, E, C) |
+| canonical, 668.53 km/s | S2 | 0.055484 / 0.57 (P) | -0.6131 | +0.1954 | +0.1764 | KILLED (U, E, C) |
+| alt, 807.93 km/s | S1 | 0.055852 / 0.51 (P) | -0.6499 | +0.1810 | +0.3420 | KILLED (U, E, C) |
+| alt, 807.93 km/s | S2 | 0.056098 / 0.51 (P) | -0.6506 | +0.1775 | +0.2321 | KILLED (U, E, C) |
+
+- Canonical: unchanged to the third decimal (669 against 668.53 km/s).
+- Alt: s is smaller by (669 / 807.93)^2 = 0.686, the hot classes move less, and S2's cluster mean is +0.2321, outside
+  the 0.15 class line. The frozen alt S2 word KILLED (U, E), with clusters at +0.0894, came from running alt at the
+  canonical speed. Under D2 no form on either footing brings any hot class inside its line.
+- The direction (alt E and C closer to the law's +0.189 / +0.435) was stated in D2 before the run and is what the run
+  shows. The s = 0 and v* x 3 controls behave in both runs. Part 1 does not use v* and is unchanged.
+- Lean: `PA9_D2.lean` (exit 0, no sorry, no axiom; `compile_D2.txt`) checks the four words under D2 and the two speed
+  ratios from the printed numbers; `PA9_D2_MUTATE.lean` moves alt S2's C from 0.2321 to 0.1321 and fails as it must
+  (exit 1; `compile_D2_MUTATE.txt`).
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
