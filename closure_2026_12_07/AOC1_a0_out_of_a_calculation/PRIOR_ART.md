@@ -30,8 +30,8 @@ KVR1 R12 and `kappa_closure/k02`.
 
 ## T5: Euclidean selection of Lambda
 
-PROVISIONAL, from memory: Baum (1983) and Hawking (1984) select Lambda through the Euclidean action of S^4, which
-favours Lambda -> 0. Under T5's default sign the law's sector does not change that outcome.
+PROVISIONAL, from memory: Baum (1983) and Hawking (1984) select Lambda through the Euclidean action of S^4, whose
+weight peaks at Lambda -> 0. Under T5's default sign the law's sector does not change that outcome.
 
 ## OUTPUT IN BAND
 
