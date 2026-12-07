@@ -1,0 +1,90 @@
+==============================================================================================================
+AOC1 candidates (MUTATE: W normalisation halved)
+==============================================================================================================
+  [PASS] KA0 law string (udp1.py line 63)  y = np.maximum(np.asarray(y, float), 1e-14); return 0.5 + np.sqrt(0.25 + 1.0 / y)
+  [FAIL] KA1 max_P[P A - W] = (a0^2/K) j(A/a0)  j_action(u) = u - log(2*u + 1)/2; max residual 2.51e+00
+  [FAIL] KA2 static mu(u) = u/(1+u) and g^2/(a0+g) = g_N  mu = (2*u - 1)/(2*u + 1)
+  [PASS] KA3 T1 constraint = 3H^2 + 2 a0^2 (J - 2yJ') = 8 pi G rho; J = -Lambda/(2 a0^2) gives 3H^2 - Lambda = 8 pi G rho  derived (x2/K): 2*(2*H**2*beta*Subs(Derivative(J(_xi_1), _xi_1), _xi_1, -H**2*beta/a0**2) + 3*H**2/2 - K*rho + a0**2*J(-H**2*beta/a0**2))
+  [PASS] KA4 h at kappa = 1/2 = sqrt(32 pi/3); alt kappa = 1/2 on rho_crit  h_can = 5.79008 vs 5.78881; kappa_alt(a0_alt) = 0.50000
+
+T1 TWO-BRANCH FUNCTION: Y = A^2 - beta1 K_mn K^mn - beta2 K^2, no separate Lambda; beta = 3 beta1 + 9 beta2
+  (beta1, beta2) = (1, 0), beta = +3 cont A: h = 0.191561  kappa_can 15.11  kappa_alt 12.51  s0 0.401 H2 FAIL  H3 FAIL  attractor True  J'(y0)>0 False  routes agree True
+  (beta1, beta2) = (1, 0), beta = +3 cont B: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (1, 0), beta = +3 cont C: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (1, 0), beta = +3 cont D: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (1, 0), beta = +3 cont E: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (-1, 0), beta = -3 cont A': h = 0.191561  kappa_can 15.11  kappa_alt 12.51  s0 0.401 H2 FAIL  H3 FAIL  attractor True  J'(y0)>0 True  routes agree False
+  (beta1, beta2) = (0, 1), beta = +9 cont A: h = 0.429994  kappa_can 6.731  kappa_alt 5.571  s0 1.56 H2 FAIL  H3 pass  attractor True  J'(y0)>0 False  routes agree True
+  (beta1, beta2) = (0, 1), beta = +9 cont B: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (0, 1), beta = +9 cont C: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (0, 1), beta = +9 cont D: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (0, 1), beta = +9 cont E: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (0, -1), beta = -9 cont A': h = 0.429994  kappa_can 6.731  kappa_alt 5.571  s0 1.56 H2 FAIL  H3 pass  attractor True  J'(y0)>0 True  routes agree False
+  (beta1, beta2) = (1/3, 0), beta = +1 cont A: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (1/3, 0), beta = +1 cont B: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (1/3, 0), beta = +1 cont C: h = 0.13255  kappa_can 21.84  kappa_alt 18.07  s0 0.16 H2 FAIL  H3 FAIL  attractor False  J'(y0)>0 False  routes agree True
+  (beta1, beta2) = (1/3, 0), beta = +1 cont D: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (1/3, 0), beta = +1 cont E: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (-1/3, 0), beta = -1 cont A': no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (0, 1/3), beta = +3 cont A: h = 0.191561  kappa_can 15.11  kappa_alt 12.51  s0 0.401 H2 FAIL  H3 FAIL  attractor True  J'(y0)>0 False  routes agree True
+  (beta1, beta2) = (0, 1/3), beta = +3 cont B: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (0, 1/3), beta = +3 cont C: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (0, 1/3), beta = +3 cont D: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (0, 1/3), beta = +3 cont E: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (0, -1/3), beta = -3 cont A': h = 0.191561  kappa_can 15.11  kappa_alt 12.51  s0 0.401 H2 FAIL  H3 FAIL  attractor True  J'(y0)>0 True  routes agree False
+  (beta1, beta2) = (1, -1), beta = -6 cont A': h = 0.349513  kappa_can 8.281  kappa_alt 6.854  s0 1.03 H2 FAIL  H3 pass  attractor True  J'(y0)>0 True  routes agree False
+  (beta1, beta2) = (-1, 1), beta = +6 cont A: h = 0.349513  kappa_can 8.281  kappa_alt 6.854  s0 1.03 H2 FAIL  H3 pass  attractor True  J'(y0)>0 False  routes agree True
+  (beta1, beta2) = (-1, 1), beta = +6 cont B: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (-1, 1), beta = +6 cont C: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (-1, 1), beta = +6 cont D: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (-1, 1), beta = +6 cont E: no positive root -> NO EQUATION  (routes agree True)
+  (beta1, beta2) = (1, -1/3), beta = +0: Y = shear only, zero on FRW -> NO EQUATION
+  (beta1, beta2) = (-1, 1/3), beta = +0: Y = shear only, zero on FRW -> NO EQUATION
+  beta that each continuation would need for h = 5.7888 (kappa_can = 1/2): solve Psi(s) = 3 h^2/2, |beta| = s^2/h^2
+    cont A': s = none; |beta| = none (Psi < 0 or no root)  (beta < 0)
+    cont A: s = none; |beta| = none (Psi < 0 or no root)
+    cont C: s = none; |beta| = none (Psi < 0 or no root)
+    cont E: s = none; |beta| = none (Psi < 0 or no root)
+    cont B: s = none; |beta| = none (Psi < 0 or no root)
+    cont D: s = none; |beta| = none (Psi < 0 or no root)
+  LEMMA: in band needs Psi(s) in [34.11, 243.87]; H2 needs s <= 0.008276, where
+    cont A: max of Psi on (0, s_max] = 6.702e-05  (below 34.11: in band and H2 cannot hold together)
+    cont C: max of Psi on (0, s_max] = 7.004e-05  (below 34.11: in band and H2 cannot hold together)
+    cont E: max of Psi on (0, s_max] = -1.712e-09  (below 34.11: in band and H2 cannot hold together)
+
+Structure averages (T2-T4): f1 = 2 j - u j' (T3 constraint), f_j = j, f_c = u j' - j, f_p = u j' (T4 bounds)
+  canonical: generous totals (largest Maxwell + largest point-mass cell): <2j - uj'> = 2.989e-03, <j> = 1.335e-02, <uj' - j> = 1.037e-02, <uj'> = 2.372e-02
+  alt: generous totals (largest Maxwell + largest point-mass cell): <2j - uj'> = 2.326e-03, <j> = 1.102e-02, <uj' - j> = 8.691e-03, <uj'> = 1.971e-02
+
+T2 DYNAMICAL a0: a0(phi) = kappa sqrt(G V(phi)); on FRW A = 0, so the law's term and its phi-derivative vanish
+  d/dphi[(a0(phi)^2/K) j(A/a0(phi))] at A -> 0: 0  (no background source; kappa stays a coupling)
+  canonical: structure-sourced term / potential term (kappa = 1/2) <= 2.97e-05
+  alt: structure-sourced term / potential term (kappa = 1/2) <= 2.31e-05
+
+T3 GLOBAL a0 VARIATION, Lambda = N a0^2: N = <2 j - u j'>, kappa_can = sqrt(8 pi / N)
+  canonical: N <= 2.989e-03 (needed 32 pi = 100.53); kappa_can >= 91.7, kappa_alt >= 75.9  -> DECOY in size; DUPLICATE of k02
+  alt: N <= 2.326e-03 (needed 32 pi = 100.53); kappa_can >= 104, kappa_alt >= 86  -> DECOY in size; DUPLICATE of k02
+
+T4 BACKREACTION: rho_DE = (a0^2/(4 pi G)) X, X = max(<j>, <uj' - j>, <uj'>); kappa_can = sqrt(4 pi / X)
+  canonical: X <= 2.372e-02 (needed 16 pi = 50.27); kappa_can >= 23, kappa_alt >= 19  -> DECOY in size; DUPLICATE of k02 G2
+  alt: X <= 1.971e-02 (needed 16 pi = 50.27); kappa_can >= 25.3, kappa_alt >= 20.9  -> DECOY in size; DUPLICATE of k02 G2
+
+T5 EUCLIDEAN STATIONARITY on S^4, static-patch khronon: D(h) = h^2 + 4 G2(h) - h G2'(h) = 0 (default sign)
+  default sign: min D over h in [1e-3, 1e4] = 1.415e-05 (>0 means no stationary point); roots: []
+  opposite sign (information only): roots h = [1.2927170700482802] -> kappa_can 2.239 / kappa_alt 1.853
+
+T6 STIFFNESS-SCALE GLOBAL VARIATION: b = Lambda/(8 pi G), Lambda varied: 2 c6 (K b L*^2 / c^2) <q^6> = 1
+  canonical: K b L*^2 / c^2 = 3.245e-17; needed <q^6> = 5.618e+15 against <= 0.0156 on the q^6 branch -> no solution at the record's b; Lambda would be set by L* and <Pi^6>: TUNED
+  alt: K b L*^2 / c^2 = 4.739e-17; needed <q^6> = 3.847e+15 against <= 0.0156 on the q^6 branch -> no solution at the record's b; Lambda would be set by L* and <Pi^6>: TUNED
+
+T7 LOCAL a0 FIELD: sigma [2 j(u) - u j'(u) - N] = 0, N = 32 pi
+  background (A = 0): 2 j(0) - 0 = 0 != N -> sigma = 0 (a0 = 0, Lambda = 0)
+  inside structure: u* = 105.3889; a0_local = g/u*; the law becomes g = g_N (1 + 1/u*) = 1.00949 g_N everywhere -> static law broken: EXCLUDED
+
+T8 ONE-LOOP VACUUM: needs Planck's constant -> EXCLUDED (no number computed)
+
+T1 menu rule: 0 members in band, 9 outside -> DECOY
+  kappa_can range over members with roots: 6.731 to 21.84
+
+RESULT: FAILS: KA1 max_P[P A - W] = (a0^2/K) j(A/a0); KA2 static mu(u) = u/(1+u) and g^2/(a0+g) = g_N; KA5 routes disagree (beta1, beta2) = (-1, 0), beta = -3 A'; KA5 routes disagree (beta1, beta2) = (0, -1), beta = -9 A'; KA5 routes disagree (beta1, beta2) = (0, -1/3), beta = -3 A'; KA5 routes disagree (beta1, beta2) = (1, -1), beta = -6 A'
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
