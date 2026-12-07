@@ -268,6 +268,8 @@ for f in FOOTS:
 
 P("\n" + FOOTER)
 RES["footer"] = FOOTER
-json.dump(RES, open(os.path.join(HERE, "pa9.json"), "w"), indent=1, default=float)
+BANNER = "PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). "\
+         "Nothing here is the framework's theory."
+json.dump({"banner": BANNER, **RES}, open(os.path.join(HERE, "pa9.json"), "w"), indent=1, default=float)
 open(os.path.join(HERE, "pa9.out"), "w").write("\n".join(OUT) + "\n")
 # kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
