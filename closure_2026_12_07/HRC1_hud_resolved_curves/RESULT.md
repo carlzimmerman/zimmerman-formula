@@ -116,4 +116,49 @@ row is large where the tilt is low.
 - The criteria did not freeze how to treat asymmetric or one-sided errors. I used the mean of the two sides, or the one
   side given, and applied tilt errors side by side, before the outcome was computed.
 
+## D1 (post-result departure): same-paper control from the non-UDG dwarfs of Siljeg+2024
+
+DEPARTURES.md D1 (51a4bd6875) was committed alone before any control row was transcribed. The power statement
+(3b4673a25e) was committed before the read. Run: `python3 -I -B hrc1_d1.py [--power | --mutate]`. hrc1.out and
+hrc1.json stay byte-identical. The frozen HRC1 words above stand (tilt-safe NOT EVALUABLE; D-pre.1 control NOT
+EVALUABLE, n_ctrl = 0). D1 is printed beside them, not in place of them.
+
+| footing | control word (n_ctrl 6) | M_ctrl | seven Siljeg UDGs | difference word | d (seven minus controls) | power at -0.30 |
+|---|---|---|---|---|---|---|
+| canonical | **CONTROLS ON THE LAW** | -0.009 +- 0.139 | -0.224 +- 0.194 | **NO DIFFERENCE DETECTED (LOW POWER)** | -0.215 +- 0.239 | 0.001 |
+| alt | **CONTROLS ON THE LAW** | -0.044 +- 0.167 | -0.258 +- 0.221 | **NO DIFFERENCE DETECTED (LOW POWER)** | -0.214 +- 0.277 | 0.000 |
+
+- **Against bare Newtonian baryons** (same on both footings): controls +0.730 +- 0.076, seven UDGs +0.557 +- 0.115,
+  d -0.172 +- 0.138.
+- **Planted check (i)** (both sets on the law): NO DIFFERENCE DETECTED in 1.000 of draws, PASS.
+- **Range-matched set** (controls inside the seven's log g_N range, -11.57 to -11.40) has n 4, so NOT EVALUABLE:
+  M_ctrl -0.009 / -0.043, d -0.216 / -0.215. The set without the two paper-flagged rows is also n 4, NOT EVALUABLE.
+- **Information** (all 15 HRC1 rows minus controls): -0.540 +- 0.226 / -0.539 +- 0.266.
+- **Mutation** (nu = 1) moves M_ctrl by +0.74 dex, as it must.
+- **Why the power is so low:** each side keeps its own systematic term (0.12 to 0.19), as D1 froze, so a 0.30 dex
+  offset is almost never detected.
+
+**Information rows for AGC 114905 (no word):**
+- **Mancera Pina 2022 text values:** V_circ about 23 km/s, i 32 +- 3, radius "about 10 kpc", D 76, M_HI 9.7e8,
+  M_star 1.3e8; the speed error is the 10 % fallback. This row reads Delta -0.984 / -1.017, and -0.181 against
+  Newtonian baryons.
+- **Mancera Pina 2024:** skipped. The paper does not state the outermost ring radius as a number (five rings 6 arcsec
+  apart; flat V_rot about 25 km/s).
+
+**Law reading.** Ordinary dwarfs measured with the same instrument and the same 3D fit sit on the law (-0.01 / -0.04).
+So the method itself does not put a galaxy below the law. The seven Siljeg UDGs read -0.22 / -0.26, and the difference
+of -0.21 is inside its error. The seven have tilts of 31 to 43 degrees, with one-sided tilt errors as large as the tilt.
+Five of their seven s_row exceed 0.38, so their low can still be a tilt effect that this control cannot test.
+
+**Data reading.** Ordinary dwarfs through the same pipeline sit on the law, so no method offset is visible at the
+0.15 dex line. The UDG low is therefore not a method artefact shared with normal dwarfs. The seven Siljeg UDGs read
+lower than the controls by 0.21 dex, against the law and against baryons alike. The difference has the sign and about
+the size of a class offset, but the test was built with almost no power to detect it.
+
+**Limits.**
+- n_ctrl 6 (4 range-matched); distances are Hubble-flow with 15 % errors.
+- The controls are faster rotators (V 75 to 94 km/s) than most of the seven.
+- The two flagged rows include the only control with a low tilt (UGC 12027, i 27).
+- I am not blind to the tables I saw while transcribing the seven, or to the paper's BTFR headline (D1 lists both).
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
