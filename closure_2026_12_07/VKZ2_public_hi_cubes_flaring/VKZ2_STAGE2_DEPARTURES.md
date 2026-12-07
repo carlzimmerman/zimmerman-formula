@@ -20,3 +20,16 @@ cube has been fitted. The only check run so far is control C1 on a synthetic dis
   - a stop at a relative chi^2 change < 1e-5 over 2 iterations, or 40 iterations per pass.
 
   The rule is the same for the data and every mock.
+
+## D4 (PRE-RESULT, committed alone before any mock or real pass 2; no h or sigma has been read from any cube)
+
+- **Grid.** The frozen K1 grid of 240 x 96 FAILED its own control C2b: AQUAL h_pred was 6.4 % off at 360 x 144 on
+  NGC 5229, against a 3 % line.
+- **Diagnosis.** The miss is RADIAL. The grid spans ln(r_max / r_min) of about 12, and 240 cells is too coarse for it.
+  Doubling theta at 240 radial changes nothing, while 360 and 480 radial agree to about 1 %. Even the Newtonian h moved
+  by 4.6 %.
+- **Change.** The K1 grid becomes 480 x 96, and the C2b ladder becomes 480 x 96 vs 720 x 144 (same 3 % line).
+- **Result.** C2a (Kuzmin) passes at 0.06 % (line 3 %). C2b passes at 0.97 % on NGC 5229; a side check on NGC 891 gave
+  0.44 %.
+- **Planted layers rebuilt.** The planted P_A / P_H layers were recomputed on the 480 x 96 grid before any mock was
+  fitted. Ring values moved by up to 0.08 kpc. The superseded 240 x 96 files are kept in the cache, unused.
