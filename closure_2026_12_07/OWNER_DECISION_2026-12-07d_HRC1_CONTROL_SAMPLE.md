@@ -26,4 +26,9 @@ Recorded by the coordinating session and committed by itself. A change is a new 
   joint's crossing speed v*(0) = 668.53 km/s canonical / 807.93 km/s alt (PA9 departure D2, the same hour).
 - Nothing is adopted, relabelled or re-graded by this file.
 
+## Erratum (same hour)
+
+The paste arrived at about 02:43, not 02:55: the time above was written before the clock was read (this file was
+committed at 02:44). The text is otherwise unchanged.
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
