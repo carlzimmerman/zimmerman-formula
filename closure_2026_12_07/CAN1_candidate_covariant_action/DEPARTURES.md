@@ -29,3 +29,20 @@ printed numerator: 2 a0 Phi'^2 + 2 Phi'^3 + 2 a0 r Phi' Phi'' + r Phi'^2 Phi'' o
 
 No criterion, threshold or word definition changes. No numerical item had been run when this was found. The MUTATE
 twin (m1) is unchanged and must still fail K1.
+
+## D2 (PRE-RESULT for items 1c and 3, method only)
+
+**What happened.** Run 2 (D1 corrected) printed 1a, 1b, K1 and K6. It then spent more than 30 CPU minutes in
+`sp.simplify` of the generic-S Euler-Lagrange expressions for 1c without finishing. The same happened in the MUTATE run.
+Both were stopped. No 1c, 3, 4 or 7 word had printed.
+
+**The change:**
+- 1c now forms the Phi equation of the non-GR part (S J and alpha) unsimplified. It reports whether S' terms appear and
+  the highest derivative of Phi.
+- 3 is read from the O(eps^2) non-GR Lagrangian. That Lagrangian is the eps -> 0 limit of the exact expressions, built
+  with the exact spatial metric, so Psi enters it only if the limit keeps it. 3 PASSES iff the non-GR Lagrangian carries
+  no Psi (so the Psi equation is 1a's GR one), 1a's Psi equation is lap(Psi - Phi) = 0, and the alpha term leaves it
+  unchanged.
+- This is the criteria's reading ("the O(eps) Psi equation is lap(Psi - Phi_N) = 0 with no S, S', J or alpha term"),
+  tested on the Lagrangian rather than on a simplified equation.
+- No threshold or word definition changes.
