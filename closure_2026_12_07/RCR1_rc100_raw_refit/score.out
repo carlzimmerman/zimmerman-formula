@@ -1,0 +1,65 @@
+== K0: RCZ1 point estimates on RCZ1 inputs (imported code, no score run)
+  canonical p=0 D_abs: 0.0690 (RCZ1 0.0690) pass
+  alt p=1 D_diff: -0.0961 (RCZ1 -0.0961) pass
+== K1: gas scaling by hand at z=1, log M*=10.7, dMS=0
+  hand -0.345528 code -0.345528 mu_gas 0.4513 pass
+== K2: NFW V_DM(R200) = V200, M200 = 1e12, z = 0
+  c 8.330 R200 206.3 kpc V200 144.41 km/s V_DM(R200) 144.41 pass
+== K3: SMHM inversion round trip
+  log M_halo [11.608, 11.883, 12.295, 13.042, 13.994] max |dlog M*| 1.8e-15 pass
+== K4: law limits
+  |nu(1e6)-1| 1.00e-06  nu(1e-6)/y^-1/2 1.000500 pass
+controls: ALL PASS
+N = 100 (z >= 1.5: 56)
+
+==== footing canonical (a0 = 9.3603e-11)
+model    stat   D        boot    sys     tot     z      chi2/N
+law_p0   D_abs  -0.0597  0.0123  0.0517  0.0532  -1.12  1.29
+law_p0   D_diff -0.0658  0.0236  0.0332  0.0408  -1.61
+law_p1   D_abs  -0.1017  0.0121  0.0472  0.0487  -2.09  1.89
+law_p1   D_diff -0.0863  0.0223  0.0295  0.0370  -2.33
+lcdm     D_abs  -0.0849  0.0123  0.0466  0.0482  -1.76  1.66
+lcdm     D_diff -0.0753  0.0231  0.0332  0.0405  -1.86
+mock medians |z| (abs, diff): planted -> {model: [abs, diff]}
+  planted law_p0 {'law_p0': [0.14, 0.34], 'law_p1': [0.81, 0.61], 'lcdm': [0.53, 0.39]}
+  planted law_p1 {'law_p0': [0.74, 0.59], 'law_p1': [0.16, 0.39], 'lcdm': [0.28, 0.44]}
+  planted lcdm {'law_p0': [0.5, 0.44], 'law_p1': [0.3, 0.45], 'lcdm': [0.17, 0.34]}
+WORD canonical G1: LAW CONSISTENT AT R_e
+WORD canonical G2_abs: NOT EVALUABLE (controls C1 fail, C2 fail; read would say: CONSTANT a0 STANDS, HUBBLE-TIED DOES NOT)
+WORD canonical G2_diff: NOT EVALUABLE (controls C1 fail, C2 fail; read would say: CONSTANT a0 STANDS, HUBBLE-TIED DOES NOT)
+WORD canonical G3: NOT EVALUABLE (control C3 fail; read would say: NOT SEPARATED)
+information (D_abs, D_diff; law p=0 weights; no words):
+  nu_RAR kernel                          -0.0524  -0.0640
+  B/T = 0                                -0.0396  -0.0687
+  spherical                              -0.0396  -0.0624
+  Planck distances                       -0.0446  -0.0648
+  kinematic M_baryon (table)             -0.0084  -0.0355
+  LCDM M200c = 0.85 M_vir                -0.0807  -0.0759
+  median log(M_bar_kin / M_bar_free)     -0.1225  -0.0558
+
+==== footing alt (a0 = 1.1312e-10)
+model    stat   D        boot    sys     tot     z      chi2/N
+law_p0   D_abs  -0.0677  0.0119  0.0507  0.0521  -1.30  1.35
+law_p0   D_diff -0.0630  0.0233  0.0326  0.0401  -1.57
+law_p1   D_abs  -0.1128  0.0118  0.0463  0.0477  -2.36  2.08
+law_p1   D_diff -0.0858  0.0224  0.0288  0.0365  -2.35
+lcdm     D_abs  -0.0849  0.0123  0.0466  0.0482  -1.76  1.66
+lcdm     D_diff -0.0753  0.0233  0.0332  0.0406  -1.86
+mock medians |z| (abs, diff): planted -> {model: [abs, diff]}
+  planted law_p0 {'law_p0': [0.17, 0.33], 'law_p1': [0.93, 0.59], 'lcdm': [0.4, 0.37]}
+  planted law_p1 {'law_p0': [0.81, 0.61], 'law_p1': [0.17, 0.39], 'lcdm': [0.51, 0.43]}
+  planted lcdm {'law_p0': [0.33, 0.44], 'law_p1': [0.55, 0.48], 'lcdm': [0.16, 0.34]}
+WORD alt G1: LAW CONSISTENT AT R_e
+WORD alt G2_abs: NOT EVALUABLE (controls C1 fail, C2 fail; read would say: CONSTANT a0 STANDS, HUBBLE-TIED DOES NOT)
+WORD alt G2_diff: NOT EVALUABLE (controls C1 fail, C2 fail; read would say: CONSTANT a0 STANDS, HUBBLE-TIED DOES NOT)
+WORD alt G3: NOT EVALUABLE (control C3 fail; read would say: NOT SEPARATED)
+information (D_abs, D_diff; law p=0 weights; no words):
+  nu_RAR kernel                          -0.0607  -0.0612
+  B/T = 0                                -0.0479  -0.0659
+  spherical                              -0.0479  -0.0597
+  Planck distances                       -0.0530  -0.0620
+  kinematic M_baryon (table)             -0.0173  -0.0334
+  LCDM M200c = 0.85 M_vir                -0.0807  -0.0759
+  median log(M_bar_kin / M_bar_free)     -0.1225  -0.0558
+
+kappa = 1/2 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
