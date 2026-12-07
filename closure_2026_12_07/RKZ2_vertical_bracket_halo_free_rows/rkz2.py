@@ -323,7 +323,15 @@ def pulsars():
                 say(f"    {lab:<13} S(RM-v, halo) {min(S_h):.2f}-{max(S_h):.2f} | S(RM-v, exact field) {S_e:.2f}")
                 for nm, cR, cE, h0, h1, N in rows:
                     say(f"       {nm:<15} N {N:2d}: chi2 RM-v {cR:8.1f} | exact field {cE:8.1f} | halo {h0:8.1f}-{h1:8.1f} | chi2_H - chi2_RMv {h0 - cR:+7.1f} to {h1 - cR:+7.1f} | chi2_EF - chi2_RMv {cE - cR:+7.1f}")
-                out[f"{comp}|{foot}|{tag}"] = dict(S_halo=[min(S_h), max(S_h)], S_EF=S_e, rows=[list(x) for x in rows])
+                # added after the block's first run (information, like the rest): where the data sit on the line from RM-v to another model
+                keep = [n for n in names if n not in out5]; lam = {}
+                for lab2, other in (("exact field", pe), ("halo M117", lambda n: P[(comp, n, f"H_M117__{tag}")])):
+                    S2 = sum(((other(n) - RM[n]) / sg[n]) ** 2 for n in keep)
+                    lm = sum((meas[(comp, n)] - RM[n]) * (other(n) - RM[n]) / sg[n] ** 2 for n in keep) / S2
+                    cm = sum(((meas[(comp, n)] - RM[n] - lm * (other(n) - RM[n])) / sg[n]) ** 2 for n in keep)
+                    er = math.sqrt(cm / (len(keep) - 1) / S2); lam[lab2] = [lm, er]
+                    say(f"       line RM-v (0) -> {lab2} (1), outliers removed, error x sqrt(chi2/dof): {lm:+.2f} +- {er:.2f}  ({abs(lm) / er:.1f} sigma from RM-v, {abs(1 - lm) / er:.1f} from the {lab2})")
+                out[f"{comp}|{foot}|{tag}"] = dict(S_halo=[min(S_h), max(S_h)], S_EF=S_e, rows=[list(x) for x in rows], line=lam)
     json.dump(out, open(os.path.join(HERE, "rkz2_pulsars.json"), "w"), indent=1)
     return 0
 
