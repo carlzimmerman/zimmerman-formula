@@ -22,3 +22,12 @@ graded Z rows are unaffected while P = 0, but every charged (Ch) row and every C
 the early SATURATION of the C1 information rungs (t ~ 0.001-0.3) is that defect (with -2KP the C1 coupling is
 S_tt = -B K S_zz, an anti-wave). Fix: the second subtraction is removed; nothing else changes (criteria, rungs,
 tolerances and words as frozen). The re-run is the graded run.
+
+## D3 (method, after the (c) Dirac rows finished and before any R3 number)
+
+`rgr1_dof.py` finished every known answer, graded row, spectrum, the twin and the static identification in 228 s. It
+then sat in `sp.simplify(det A + det(M_full) S')` for the R3 extension (symbolic 4x4 with W', W'', F', F'' and k) and
+was stopped by SIGTERM at 2017 s; its handler wrote every finished row to `rgr1_dof.json` / `.out` (no R3 number, no
+(c) word). R3 now runs in `rgr1_r3.py`: the same block and the same S', the identity checked EXACTLY at 200 random
+rational points (sympy Rational arithmetic, residual must be 0 at every point) instead of one symbolic simplify,
+then the frozen 20,000-point sweep for e2 = +1 and -1. (c)'s word is then formed exactly as frozen.
