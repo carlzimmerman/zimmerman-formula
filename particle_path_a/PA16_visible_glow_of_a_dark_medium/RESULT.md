@@ -6,6 +6,12 @@ PATH A, a quarantined lane: the no-particle rule is lifted here only (owner deci
   citations. Not blind (my chat estimate is quoted in the criteria). One run; no departures.
 - Model: neutral particle X, X -> gamma gamma (axion-like), photons at m/2; m 3.30-6.52 eV (photons 380-751 nm).
   Crossing gives X gamma -> X gamma, not X e -> X e, so the medium stays collisionless with baryons.
+  **CORRECTION (2026-12-07, after the result; the criteria's same sentence is left as frozen):** that reason is wrong.
+  X -> gamma gamma is a three-point vertex; with one photon on the Coulomb field of a nucleus it gives tree-level
+  Primakoff conversion X + Z -> gamma + Z, cross-section ~ alpha Z^2 g^2 (x a log), about 1e-47 cm^2 for water at
+  g ~ 1e-10 GeV^-1. X gamma -> X gamma needs two vertices (order g^4). The conclusion stands for a different reason:
+  at every allowed coupling the medium's mean free path in ordinary matter is astronomically long, so it is
+  collisionless in practice. No PA16 number depends on this sentence. (Caught by an outside review pasted by the owner.)
 - kappa = 1/2 and 5.41 FITTED. **Adopts nothing.** The record's form B, cold component and phantom mass have no photon
   coupling and emit nothing.
 
