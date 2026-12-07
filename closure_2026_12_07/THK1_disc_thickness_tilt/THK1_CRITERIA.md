@@ -47,3 +47,8 @@ about +0.15 to +0.16, G10b still FAILS by a hair, NOT RESOLVED. Low confidence.
 ## Not covered
 No flaring, no radially varying thickness, no hydrostatic gas model; QUMOND not re-run (QMD1 showed it tracks AQUAL);
 footing-consistent distances not re-run.
+
+## RESULT (appended after the run; the text above is unchanged)
+KT1-KT3 PASS (KT1 0; KT3 exact; KT2 ladder 0.0030). Mutation bites (+0.66 / +0.69). Canonical P3 tilt +0.220 (dt +0.050):
+G10b ON THICK DISCS FAILS, NOT RESOLVED, HOLDS. Alt +0.110 (dt +0.020) PASSES, HOLDS. G10a passes both. Info: gas 0.40
+alone +0.240; slow stars alone +0.170 (no change). By-hand expectation (dt -0.01 to -0.03) WRONG IN SIGN. See README.md.
