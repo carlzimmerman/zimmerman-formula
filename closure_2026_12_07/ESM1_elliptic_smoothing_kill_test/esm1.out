@@ -1,0 +1,112 @@
+ESM1 Neon's elliptic smoothing of g_N inside nu, SPARC exact field. kappa = 1/2 FITTED; not theory closed; footings never pooled.
+subset H (top SBdisk tercile): 59 galaxies, SBdisk >= 965.7 L/pc^2
+KE2 smoothing operator (Plummer manufactured), via D1: 240x72 max rel 6.36e-04, 160x48 smoother's added error 1.75e-03 (2e-3) -> PASS  [as frozen, 160x48: 2.27e-03 -> FAIL]
+KE3 Kuzmin at l = 0 max rel 0.0053 (0.02) -> PASS
+KE4 far field at l = 1.0, R 16/32 max |dv/v| 4.39e-04 (0.005) -> PASS
+sheet information |a_bar_z|/|g_Nz| at R 2 kpc, z = h, 3h (h 0.04 kpc) vs vertical-sheet 1 - exp(-z/l):
+   l 0.2: 0.219 / 0.398   (sheet 0.181 / 0.451)
+   l 0.4: 0.103 / 0.201   (sheet 0.095 / 0.259)
+   l 0.7: 0.050 / 0.101   (sheet 0.056 / 0.158)
+   l 1.0: 0.030 / 0.061   (sheet 0.039 / 0.113)
+   l 1.5: 0.016 / 0.033   (sheet 0.026 / 0.077)
+
+=== canonical (a0 9.3603e-11)
+KE1 l = 0 vs QMD1 parts: max |dT| 5.93e-09 (1e-6) -> PASS
+KE6 grader on QMD1 parts: t +0.180000, S 0.056207 -> PASS
+
+ l = 0.0 kpc  [ladder max |dT| 0.0038 -> PASS]
+  form N, l 0.0                      n 175  S exact 0.0562 @ U 0.58 (PASSES)  | law 0.0541 @ 0.52
+                                     tilt exact +0.180 (boot sd 0.121; U lo 0.720 n 47, hi 0.540 n 53) -> TILT FAILS, NOT RESOLVED  | law +0.020
+
+ l = 0.2 kpc  [ladder max |dT| 0.0046 -> PASS]
+  form N, l 0.2                      n 175  S exact 0.0563 @ U 0.57 (PASSES)  | law 0.0541 @ 0.52
+                                     tilt exact +0.140 (boot sd 0.115; U lo 0.680 n 47, hi 0.540 n 53) -> TILT PASSES, NOT RESOLVED  | law +0.020
+  KILL ROW: K +0.0445 dex in V (line +0.020; 23 pts, 13 galaxies); galaxy-equal +0.0391, max galaxy +0.0608
+     beside: bulge subset 0.0076 (14 pts); data residual log V_pred/V_obs at own U: l 0.0953 vs l=0 0.0504 (23 pts)
+  form P (information): S 0.0560 @ U 0.58, t +0.180, K -0.0042
+  WORDS l 0.2 canonical: KILLED AT THE INNER CURVES / G10b PASSES, NOT RESOLVED / G10a PASSES (via D1)
+
+ l = 0.4 kpc  [ladder max |dT| 0.0051 -> FAIL]
+  form N, l 0.4                      n 175  S exact 0.0569 @ U 0.55 (PASSES)  | law 0.0541 @ 0.52
+                                     tilt exact +0.070 (boot sd 0.099; U lo 0.610 n 47, hi 0.540 n 53) -> TILT PASSES, NOT RESOLVED  | law +0.020
+  KILL ROW: K +0.0603 dex in V (line +0.020; 65 pts, 23 galaxies); galaxy-equal +0.0536, max galaxy +0.1198
+     beside: bulge subset 0.0125 (37 pts); data residual log V_pred/V_obs at own U: l 0.0873 vs l=0 0.0315 (65 pts)
+  form P (information): S 0.0558 @ U 0.60, t +0.190, K -0.0059
+  WORDS l 0.4 canonical: GRADER FAILED (a control failed): no word
+
+ l = 0.7 kpc  [ladder max |dT| 0.0058 -> FAIL]
+  form N, l 0.7                      n 175  S exact 0.0588 @ U 0.51 (PASSES)  | law 0.0541 @ 0.52
+                                     tilt exact -0.040 (boot sd 0.096; U lo 0.490 n 47, hi 0.530 n 53) -> TILT PASSES, NOT RESOLVED  | law +0.020
+  KILL ROW: K +0.0763 dex in V (line +0.020; 130 pts, 38 galaxies); galaxy-equal +0.0697, max galaxy +0.1375
+     beside: bulge subset 0.0191 (76 pts); data residual log V_pred/V_obs at own U: l 0.0897 vs l=0 0.0181 (130 pts)
+  form P (information): S 0.0557 @ U 0.62, t +0.300, K -0.0058
+  WORDS l 0.7 canonical: GRADER FAILED (a control failed): no word
+
+ l = 1.0 kpc  [ladder max |dT| 0.0060 -> FAIL]
+  form N, l 1.0                      n 175  S exact 0.0617 @ U 0.46 (FAILS)  | law 0.0541 @ 0.52
+                                     tilt exact -0.090 (boot sd 0.078; U lo 0.430 n 47, hi 0.520 n 53) -> TILT PASSES, NOT RESOLVED  | law +0.020
+  KILL ROW: K +0.0895 dex in V (line +0.020; 184 pts, 41 galaxies); galaxy-equal +0.0858, max galaxy +0.1547
+     beside: bulge subset 0.0259 (110 pts); data residual log V_pred/V_obs at own U: l 0.0946 vs l=0 0.0127 (184 pts)
+  form P (information): S 0.0559 @ U 0.63, t +0.410, K -0.0077
+  WORDS l 1.0 canonical: GRADER FAILED (a control failed): no word
+
+ l = 1.5 kpc  [ladder max |dT| 0.0059 -> FAIL]
+  form N, l 1.5                      n 175  S exact 0.0676 @ U 0.40 (FAILS)  | law 0.0541 @ 0.52
+                                     tilt exact -0.200 (boot sd 0.040; U lo 0.300 n 47, hi 0.500 n 53) -> TILT FAILS, RESOLVED  | law +0.020
+  KILL ROW: K +0.1007 dex in V (line +0.020; 277 pts, 46 galaxies); galaxy-equal +0.0963, max galaxy +0.1872
+     beside: bulge subset 0.0351 (170 pts); data residual log V_pred/V_obs at own U: l 0.1119 vs l=0 0.012 (277 pts)
+  form P (information): S 0.0566 @ U 0.66, t +0.530, K -0.0148
+  WORDS l 1.5 canonical: GRADER FAILED (a control failed): no word
+
+ SUMMARY canonical: ESM KILLED
+
+=== alt (a0 1.1312e-10)
+KE1 l = 0 vs QMD1 parts: max |dT| 4.00e-09 (1e-6) -> PASS
+KE6 grader on QMD1 parts: t +0.090000, S 0.056021 -> PASS
+
+ l = 0.0 kpc  [ladder max |dT| 0.0039 -> PASS]
+  form N, l 0.0                      n 175  S exact 0.0560 @ U 0.52 (PASSES)  | law 0.0537 @ 0.44
+                                     tilt exact +0.090 (boot sd 0.088; U lo 0.600 n 47, hi 0.510 n 53) -> TILT PASSES, NOT RESOLVED  | law -0.020
+
+ l = 0.2 kpc  [ladder max |dT| 0.0047 -> PASS]
+  form N, l 0.2                      n 175  S exact 0.0562 @ U 0.51 (PASSES)  | law 0.0537 @ 0.44
+                                     tilt exact +0.060 (boot sd 0.086; U lo 0.570 n 47, hi 0.510 n 53) -> TILT PASSES, NOT RESOLVED  | law -0.020
+  KILL ROW: K +0.0461 dex in V (line +0.020; 23 pts, 13 galaxies); galaxy-equal +0.0413, max galaxy +0.0629
+     beside: bulge subset 0.009 (14 pts); data residual log V_pred/V_obs at own U: l 0.0837 vs l=0 0.0444 (23 pts)
+  form P (information): S 0.0557 @ U 0.52, t +0.090, K -0.0052
+  WORDS l 0.2 alt: KILLED AT THE INNER CURVES / G10b PASSES, NOT RESOLVED / G10a PASSES (via D1)
+
+ l = 0.4 kpc  [ladder max |dT| 0.0051 -> FAIL]
+  form N, l 0.4                      n 175  S exact 0.0569 @ U 0.48 (FAILS)  | law 0.0537 @ 0.44
+                                     tilt exact -0.010 (boot sd 0.100; U lo 0.490 n 47, hi 0.500 n 53) -> TILT PASSES, NOT RESOLVED  | law -0.020
+  KILL ROW: K +0.0632 dex in V (line +0.020; 65 pts, 23 galaxies); galaxy-equal +0.0564, max galaxy +0.1243
+     beside: bulge subset 0.0146 (37 pts); data residual log V_pred/V_obs at own U: l 0.0787 vs l=0 0.0245 (65 pts)
+  form P (information): S 0.0553 @ U 0.53, t +0.140, K -0.0075
+  WORDS l 0.4 alt: GRADER FAILED (a control failed): no word
+
+ l = 0.7 kpc  [ladder max |dT| 0.0058 -> FAIL]
+  form N, l 0.7                      n 175  S exact 0.0592 @ U 0.44 (FAILS)  | law 0.0537 @ 0.44
+                                     tilt exact -0.080 (boot sd 0.079; U lo 0.410 n 47, hi 0.490 n 53) -> TILT PASSES, NOT RESOLVED  | law -0.020
+  KILL ROW: K +0.0796 dex in V (line +0.020; 130 pts, 38 galaxies); galaxy-equal +0.0729, max galaxy +0.1397
+     beside: bulge subset 0.0222 (76 pts); data residual log V_pred/V_obs at own U: l 0.0912 vs l=0 0.0112 (130 pts)
+  form P (information): S 0.0549 @ U 0.54, t +0.170, K -0.0073
+  WORDS l 0.7 alt: GRADER FAILED (a control failed): no word
+
+ l = 1.0 kpc  [ladder max |dT| 0.0060 -> FAIL]
+  form N, l 1.0                      n 175  S exact 0.0624 @ U 0.40 (FAILS)  | law 0.0537 @ 0.44
+                                     tilt exact -0.170 (boot sd 0.051; U lo 0.300 n 47, hi 0.470 n 53) -> TILT FAILS, RESOLVED  | law -0.020
+  KILL ROW: K +0.0936 dex in V (line +0.020; 184 pts, 41 galaxies); galaxy-equal +0.0906, max galaxy +0.1571
+     beside: bulge subset 0.0297 (110 pts); data residual log V_pred/V_obs at own U: l 0.0984 vs l=0 0.0072 (184 pts)
+  form P (information): S 0.0548 @ U 0.57, t +0.280, K -0.0097
+  WORDS l 1.0 alt: GRADER FAILED (a control failed): no word
+
+ l = 1.5 kpc  [ladder max |dT| 0.0060 -> FAIL]
+  form N, l 1.5                      n 175  S exact 0.0689 @ U 0.36 (FAILS)  | law 0.0537 @ 0.44
+                                     tilt exact -0.150 (boot sd 0.029; U lo 0.300 n 47, hi 0.450 n 53) -> TILT FAILS, RESOLVED  | law -0.020
+  KILL ROW: K +0.1053 dex in V (line +0.020; 277 pts, 46 galaxies); galaxy-equal +0.1018, max galaxy +0.1905
+     beside: bulge subset 0.0399 (170 pts); data residual log V_pred/V_obs at own U: l 0.1132 vs l=0 0.0061 (277 pts)
+  form P (information): S 0.0549 @ U 0.60, t +0.430, K -0.0178
+  WORDS l 1.5 alt: GRADER FAILED (a control failed): no word
+
+ SUMMARY alt: ESM BREAKS ALT
+kappa = 1/2 FITTED; not theory closed. Adopts nothing.
