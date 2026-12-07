@@ -1,0 +1,20 @@
+MAS2 D3 run; blocks ['mas1best', 'pairdeep']; 8 workers; exclusion 1e-05 eps
+
+== Part B with the D3 engine ==
+  mas1best lambda 0.1 D 1    N    6: A = 1.8513  Q4 0.0002 Q7 0.0001 PASS  | peak 0.00646 eps from member 0; 1+|C| 1.8450 (spread 0.075); A_out 1.4824  [21 s]
+  mas1best lambda 0.1 D 2    N   36: A = 2.3691  Q4 0.0003 Q7 0.0002 PASS  | peak 0.00286 eps from member 0; 1+|C| 2.3657 (spread 0.061); A_out 2.0666  [174 s]
+  mas1best lambda 0.1 D 3    N  216: A = 2.9114  Q4 0.0001 Q7 0.0001 PASS  | peak 0.0061 eps from member 0; 1+|C| 2.9086 (spread 0.060); A_out 2.6143  [2469 s]
+  -> mas1best lambda 0.1: GROWS PER LEVEL; A(1/2/3) = 1.8513 / 2.3691 / 2.9114; per level +0.5178, +0.5423; slope +0.5300 a0 per decade
+  mas1best lambda 0.03 D 2   N   36: A = 2.4449  Q4 0.0001 Q7 0.0001 PASS  | peak 0.00648 eps from member 0; 1+|C| 2.4423 (spread 0.057); A_out 2.1714  [154 s]
+  mas1best lambda 0.03 D 3   N  216: A = 3.0573  Q4 0.0001 Q7 0.0001 PASS  | peak 0.00666 eps from member 0; 1+|C| 3.0545 (spread 0.057); A_out 2.7825  [2278 s]
+  -> mas1best lambda 0.03: GROWS PER LEVEL; A(1/2/3) = 1.8513 / 2.4449 / 3.0573; per level +0.5936, +0.6124; slope +0.3960 a0 per decade
+
+== Pair hierarchy beyond the frozen depth (information) ==
+  pair lambda 0.1 D 4        N   16: A = 2.2837  Q4 0.0000 Q7 0.0000 PASS  | peak 0.0001 eps from member 0; 1+|C| 2.2829 (spread 0.031); A_out 2.1548  [52 s]
+  pair lambda 0.1 D 5        N   32: A = 2.5954  Q4 0.0000 Q7 0.0000 PASS  | peak 0.0001 eps from member 0; 1+|C| 2.5946 (spread 0.031); A_out 2.4665  [99 s]
+  -> pair lambda 0.1 (information, beyond the frozen depth): A = 2.2837 / 2.5954
+  pair lambda 0.03 D 4       N   16: A = 2.3406  Q4 0.0003 Q7 0.0000 PASS  | peak 0.0001 eps from member 0; 1+|C| 2.3397 (spread 0.029); A_out 2.2208  [65 s]
+  pair lambda 0.03 D 5       N   32: A = 2.6719  Q4 0.0002 Q7 0.0000 PASS  | peak 0.0001 eps from member 0; 1+|C| 2.6710 (spread 0.029); A_out 2.5520  [142 s]
+  -> pair lambda 0.03 (information, beyond the frozen depth): A = 2.3406 / 2.6719
+D3 run complete
+exit 0

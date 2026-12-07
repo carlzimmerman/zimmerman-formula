@@ -1,0 +1,22 @@
+MAS2 D3 run; blocks all; 6 workers; exclusion 1e-05 eps
+
+== Controls at the D3 cutoff ==
+Q1 3.64e-05 (line 1e-3) -> PASS
+Q6 d 5e-08 (graded): max error 1.50e-03
+Q6 d 1e-06 (graded): max error 4.56e-05
+Q6 d 0.0001 (graded): max error 4.24e-05
+Q6 d 0.01 (graded): max error 5.39e-05
+Q6 d 0.1 (graded): max error 4.69e-05
+Q6 d 0.5 (graded): max error 1.68e-05
+Q6 d 1e-08 (information): max error 3.71e-02
+Q6 graded max 1.50e-03 (line 1e-2) -> PASS
+Q2 (Kuzmin) does not depend on the inner cutoff (its quadrature is the frozen Quad(1e-4, 1e4)); D1's 1.70e-3 PASS carries.
+
+== Part B with the D3 engine ==
+  pair lambda 0.1 D 1        N    2: A = 1.3455  Q4 0.0000 Q7 0.0000 PASS  | peak 0.0001 eps from member 0; 1+|C| 1.3448 (spread 0.028); A_out 1.2300  [13 s]
+  pair lambda 0.1 D 2        N    4: A = 1.6602  Q4 0.0001 Q7 0.0001 PASS  | peak 0.0001 eps from member 0; 1+|C| 1.6593 (spread 0.031); A_out 1.5324  [21 s]
+  pair lambda 0.1 D 3        N    8: A = 1.9721  Q4 0.0000 Q7 0.0001 PASS  | peak 0.0001 eps from member 0; 1+|C| 1.9712 (spread 0.031); A_out 1.8432  [38 s]
+  -> pair lambda 0.1: GROWS PER LEVEL; A(1/2/3) = 1.3455 / 1.6602 / 1.9721; per level +0.3147, +0.3119; slope +0.3133 a0 per decade
+  pair lambda 0.03 D 2       N    4: A = 1.6776  Q4 0.0002 Q7 0.0000 PASS  | peak 0.0001 eps from member 0; 1+|C| 1.6767 (spread 0.029); A_out 1.5579  [21 s]
+  pair lambda 0.03 D 3       N    8: A = 2.0088  Q4 0.0000 Q7 0.0000 PASS  | peak 0.0001 eps from member 0; 1+|C| 2.0080 (spread 0.029); A_out 1.8890  [39 s]
+  -> pair lambda 0.03: GROWS PER LEVEL; A(1/2/3) = 1.3455 / 1.6776 / 2.0088; per level +0.3321, +0.3312; slope +0.2178 a0 per decade

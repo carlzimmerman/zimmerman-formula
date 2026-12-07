@@ -58,3 +58,12 @@ depends on geometry only. The free search beats every family by about 0.35 a0. I
 The screened theory (zero in the Solar System by construction); time dependence; relativistic effects; tidal (gradient)
 anomalies; and structure spanning many decades of scale, where the extra field could grow slowly (about as the log of
 the range). The last is the queued follow-up lane (N up to 32 masses, nested arrangements over 3 to 4 decades).
+
+## Dated note, 2026-12-07 (from MAS2, POST RESULT; nothing above edited)
+MAS2's diagnosis showed that a grid maximum is a lower bound for these sups. Near a member, where the field is strong,
+the extra field is that member's own radial a0 term (a pure gradient) plus a smooth vector C, so the local sup, a0 + |C|,
+is approached along a ray that a grid samples only where a point happens to lie near it. For E0's best configuration the
+converged quadrature sup is **1.848 a0** (inner-cutoff ladder 1.8484 / 1.8480 / 1.8479, inside member 0's core) against
+the grid's 1.775. MAS1's word CAPPED (<= 2) stands for its own cases. The open case named above (structure across
+scales) is answered in `../MAS2_many_masses_and_nested_scales/RESULT.md`: nested arrangements grow by about 0.3 to
+0.5 a0 per level and pass 2 a0.
