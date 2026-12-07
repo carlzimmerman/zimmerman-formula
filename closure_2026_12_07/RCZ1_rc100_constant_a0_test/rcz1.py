@@ -90,7 +90,8 @@ def wmean(x, w):
 
 def stats(res, w, hi):
     Dabs = wmean(res, w)
-    Dd = np.sum((w * res)[..., hi], -1) / np.sum(w[..., hi], -1) - np.sum((w * res)[..., ~hi], -1) / np.sum(w[..., ~hi], -1)
+    h = hi.astype(float); lo = 1.0 - h  # masks multiply (a 2-D boolean index would pool bootstrap rows)
+    Dd = np.sum(w * res * h, -1) / np.sum(w * h, -1) - np.sum(w * res * lo, -1) / np.sum(w * lo, -1)
     return Dabs, Dd
 
 
