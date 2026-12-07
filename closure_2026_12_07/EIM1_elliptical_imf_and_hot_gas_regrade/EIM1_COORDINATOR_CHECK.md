@@ -55,9 +55,9 @@ with a galaxy-to-galaxy error of 0.084. The frozen gas-sign control bites even l
 
 ## 4. What the rows say by radius
 
-- At 2 Re, rows G and C read -0.07 to 0.00: on the law.
-- At 8 Re they read +0.18 to +0.29 canonical and +0.15 to +0.26 alt, above the 0.15 line in every row except
-  G + gas on alt at the as-read gas (+0.153).
+- At 2 Re, rows G and C (with or without gas) read -0.07 to 0.00 canonical and -0.08 to -0.01 alt: on the law.
+- At 8 Re they read +0.18 to +0.29 canonical and +0.15 to +0.26 alt, above the 0.15 line in every row on both
+  footings (the lowest is G + gas on alt at the as-read gas, +0.153).
 - The growth from 2 Re to 8 Re is +0.24 to +0.29 dex canonical in every row (+0.26 with Kroupa). Measured stellar mass
   functions lower the mean by lowering all three radii together; they do not remove the outward growth.
 
