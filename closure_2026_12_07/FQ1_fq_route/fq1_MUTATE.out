@@ -1,0 +1,45 @@
+FQ1: f(Q) route, items 1-5 -- MUTATE (M1 mu_2 in item 1; M2 H = 0 in item 5b; M3 drop Q.Qtilde in the static K0 line)
+kappa = 1/2 FITTED; footings never pooled; E1/E2 moot (D1); adopts nothing.
+K0 FRW (lapse N, Cartesian comoving): Q = -6*Derivative(a(t), t)**2/(N(t)**2*a(t)**2); equals -6 H^2/N^2 (D1): True
+K0 static weak field Phi = Psi: Q to O(eps^2) = 2*eps**2*(Derivative(Phi(x, y, z), x)**2 + Derivative(Phi(x, y, z), y)**2 + Derivative(Phi(x, y, z), z)**2); equals -2 |grad Phi|^2: False [M3: Q.Qtilde dropped]
+K0 embedded (comoving, a(t), Phi(x)): Q - [-6 H^2 - 2 |grad_x Phi|^2/a^2] to O(eps^2) = -12*eps*(2*eps*Phi(x, y, z) - 1)*Phi(x, y, z)*Derivative(a(t), t)**2/a(t)**2
+   every leftover term carries H and a power of Phi: True  -> Q_tot = -(6 H^2/c^2 + 2 g^2/c^4)(1 + O(Phi))
+K0 Friedmann (dL/dN at N = 1, /a^3; f0 = f, fp = f' at Q = -6H^2): 6*H**2*fp/kappa + f0/(2*kappa) - rho = 0
+K0 f = Q gives 3*H**2/kappa - rho = 0, i.e. GR 3H^2 = kappa rho: True
+
+=== ITEM 1: static weak limit (asymptotically Minkowski)
+f(Q) = -(4/l^2)[u^2/2 - u + ln(1+u)], u = l sqrt(-Q/2), l = c^2/a0
+1a: f'(Q) = u/(u + 1) ; equals u/(1+u): True; f/Q -> 1 at large |Q|; small u: f = -4*u**3/(3*ell**2) + u**4/ell**2 + O(u**5)
+1 [canonical] Plummer max |g/(nu g_N) - 1| = 2.14e-01 (<= 1e-8); Kuzmin curl 2.74e-07, div(mu g) 2.39e-01 (<= 1e-5) -> FAILS
+1 [alt] Plummer max |g/(nu g_N) - 1| = 2.14e-01 (<= 1e-8); Kuzmin curl 2.69e-07, div(mu g) 2.41e-01 (<= 1e-5) -> FAILS
+
+=== ITEM 2: Solar System and lensing
+
+=== ITEM 3: DOF / strong coupling
+Q = O(h^2) around Minkowski, so S_2 = f'(0) x S_STEGR + f(0) x (sqrt(-g))_2. Law's f: f(0) = 0, f'(0) = 0
+-> the quadratic action of every mode (tensors included) vanishes; leading term ~ -(4/3) l (-Q/2)^(3/2), O(|dh|^3) -> STRONGLY COUPLED (FAILS)
+info: tensor kinetic coefficient on the static galactic background f'(Qbar) = mu(x): x=0.01: 0.0099, x=0.1: 0.0909, x=1.0: 0.5000
+info (PROVISIONAL, literature): FRW branches infinitely strongly coupled or ghostly for nonlinear f (arXiv:2311.04201)
+
+=== ITEM 4: GW speed on flat FRW
+background Q = -6.0*Derivative(a(t), t)**2/a(t)**2; first-order delta Q = 0; L2 coefficients: (h_t)^2: 0.5*f1*a(t)**3, (h_z)^2: -0.5*f1*a(t)
+c_T^2 = 1.00000000000000; K2 (f = Q): c_T^2 = 1.00000000000000, (h_t)^2 coefficient 0.5*a(t)**3
+4 [canonical] |c_T - 1| = 0 (sympy) vs 7e-16; effective Planck mass^2 x f'(Q_FRW) = mu(u_F) = 0.9238 (u_F 12.117) -> PASSES
+4 [alt] |c_T - 1| = 0 (sympy) vs 7e-16; effective Planck mass^2 x f'(Q_FRW) = mu(u_F) = 0.9093 (u_F 10.027) -> PASSES
+
+=== ITEM 5: cosmology
+5a the sqrt(-Q) term drops out of Friedmann (12 H^2 F' + F = 0 at Q = -6H^2): True
+5a [canonical] H0 67.4: u_F 12.117; Omega_f +0.02248 (hand formula +0.02248); f' = mu(u_F) 0.9238
+5a [canonical] H0 73: u_F 13.124; Omega_f +0.01996 (hand formula +0.01996); f' = mu(u_F) 0.9292
+5b [canonical] (H0 0 MUTATE): y=0.01: nu_eff 10.5125 vs nu 10.5125 (+0.000 dex); y=0.1: nu_eff 3.7016 vs nu 3.7016 (+0.000 dex); y=1.0: nu_eff 1.6180 vs nu 1.6180 (+0.000 dex); info H0 73 at y = 0.1: +0.000 dex
+5 [canonical] K3 (H = 0 returns the law): max rel 2.2e-16 (<= 1e-8): True; Q_FRW/Q_static(g = a0) = u_F^2 = 146.8
+5 [canonical] background: SANE; embedding: LAW KEPT
+5a [alt] H0 67.4: u_F 10.027; Omega_f +0.02966 (hand formula +0.02966); f' = mu(u_F) 0.9093
+5a [alt] H0 73: u_F 10.860; Omega_f +0.02641 (hand formula +0.02641); f' = mu(u_F) 0.9157
+5b [alt] (H0 0 MUTATE): y=0.01: nu_eff 10.5125 vs nu 10.5125 (+0.000 dex); y=0.1: nu_eff 3.7016 vs nu 3.7016 (+0.000 dex); y=1.0: nu_eff 1.6180 vs nu 1.6180 (+0.000 dex); info H0 73 at y = 0.1: +0.000 dex
+5 [alt] K3 (H = 0 returns the law): max rel 2.2e-16 (<= 1e-8): True; Q_FRW/Q_static(g = a0) = u_F^2 = 100.5
+5 [alt] background: SANE; embedding: LAW KEPT
+
+=== WORDS
+MUTATE M1 item 1 -> FAILS: True; M2 item 5b -> LAW KEPT: True; M3 static Q != -2|grad Phi|^2: True
+runtime 2 s
