@@ -233,8 +233,13 @@ G6, G7, G9, G12, G14 (9). FAILS: G0, G2, G8, G10, G11, G13 (6)." [R32]
 [R49]
 - Three things are always printed beside it:
   - the frozen flag NEITHER DESCRIBES THE DATA (chi^2 per pulsar 31 to 41 for every model);
-  - its size, about 2 to 4 sigma against the law's vertical pull;
+  - its size, about 2 to 4 sigma against the exact-field reading of the law off the plane;
   - that it was made a gate after it had been graded.
+- **Scope (lane author's note, 2026-12-07).** G16 graded only the exact-field reading. It did not grade form B's
+  vertical bracket (decision 2026-11-24b: RM-v, RM-phi, PD, kill-only). On that bracket RKZ2 reads NO VERDICT for
+  form B. See `closure_2026_12_07/PSR1_pulsar_line_of_sight_accelerations/G16_SCOPE_NOTE_2026-12-07.md` and
+  `closure_2026_12_07/RKZ2_vertical_bracket_halo_free_rows/RESULT.md`. G16's word and the counts stand until the owner
+  decides how it should read.
 - The tally over seventeen rows becomes "**10 PASSES / 6 FAILS / 1 NOT DECIDED over seventeen
   rows**" [R50]. The sixteen frozen gates' counts above are unchanged.
 
