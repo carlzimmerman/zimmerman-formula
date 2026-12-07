@@ -1,0 +1,83 @@
+NLW1 Deffayet-Woodard (arXiv:2512.10513) stage 1. kappa = 1/2 FITTED; footings never pooled; adopts nothing.
+K0 FRW: R_ab u^a u^b + (3/c^2)(H^2 + Hdot) = 0; box F - [-(1/(c^2 a^3)) d_t(a^3 Fdot)] = 0 -> PASS
+K2 static: f = 0 -> mu_eff = 1; f = Z/2 -> mu_eff = 0; Psi-flux = c**4*(-p + q)/(4*pi*G) (zero iff Psi' = Phi') -> PASS
+(i)(b) sympy: f_law' = 1/(2 + sqrt Z): True; mu_eff(f_law) = x/(x + 1) == x/(1+x): True
+       series in s = sqrt Z: f_law = -s**3/6 + s**2/2; f_DW = -s**3/6 + s**2/2; both = s^2/2 - s^3/6 (paper Eq. 29): True
+       mu_DW(x) = (x/3 + exp(2*x/3) - 1)*exp(-2*x/3)
+       Plummer (1e10 Msun, b 1 kpc, 0.1-300 kpc), law's mu solved by root: max rel residual canonical 4.22e-15, alt 6.55e-15 (line 1e-8)
+(i)(c) Psi-equation flux (c^4/4 pi G)(Psi' - Phi') with no MOND term in it -> Phi = Psi, gamma = 1 -> MGMI1 eta = 0 row: HOLDS
+(i)(a) paper's f: well-posed True; mu_DW vs law: x 0.3: 0.2631 vs 0.2308, x 1: 0.6577 vs 0.5000, x 3: 1.0000 vs 0.7500, x 6: 1.0183 vs 0.8571, x 10: 1.0030 vs 0.9091
+       max |log10(nu_DW/nu)| over y 0.01-100: 0.1051 dex at y = 2.188 (dimensionless: same both footings)
+(i) word: PASSES (law admissible True, lensing HOLDS); paper's f: OTHER INTERPOLATION
+K1 paper's Om (1e-4, 0.3, 0.7): zero of I at z = 0.1031 (0.0880 +- 0.003) False; (6 cH0/a0) sqrt(Om_r) = 0.3300 (1/3 +- 5 %) True
+   Eq. 47 (ODE in a) vs Eq. 51 (z-integral), canonical: z 0 1.97801752e+00 / 1.97801753e+00; z 1 3.10869934e+02 / 3.10869933e+02 -> True
+K1 -> FAIL
+(ii) cosmology H0 67.4, Om_m 0.315, Om_r 9.1e-05: zero of Zc at z = 0.0777
+  [canonical] Zc(z): z 0.0000: 1.978; z 0.0880: 0.03579; z 0.0777: 5.191e-32; z 0.1000: 0.1676; z 0.2500: 10.23; z 0.5000: 63.06; z 1.0000: 310.9; z 2.0000: 1466; Zc(0) at H0 73: 2.32
+  [canonical] comoving-drift cross term at r = 50 kpc, x = 0.37: 2 sqrt(Zc(0)) (2x)(H r/c) = 2.34e-05 (vs 4x^2 = 0.55)
+  [canonical] z 0.0000 DW: well-posed False | y 0.01: 3 root(s), dex +0.825 (largest) -0.738 (smallest) | y 0.1: 3 root(s), dex +0.288 (largest) -0.272 (smallest) | y 1.0: 1 root(s), dex -0.070 (largest) -0.070 (smallest)
+  [canonical] z 0.0000 E1: well-posed False | y 0.01: 3 root(s), dex +0.825 (largest) -0.738 (smallest) | y 0.1: 3 root(s), dex +0.290 (largest) -0.272 (smallest) | y 1.0: 1 root(s), dex +0.012 (largest) +0.012 (smallest)
+  [canonical] z 0.0000 E2: well-posed False | y 0.01: 3 root(s), dex +0.825 (largest) -0.637 (smallest) | y 0.1: 3 root(s), dex +0.290 (largest) -0.166 (smallest) | y 1.0: 1 root(s), dex +0.012 (largest) +0.012 (smallest)
+  [canonical] z 0.5000 DW: well-posed False | y 0.01: 1 root(s), dex -1.032 (largest) -1.032 (smallest) | y 0.1: 1 root(s), dex -0.578 (largest) -0.578 (smallest) | y 1.0: 3 root(s), dex +0.391 (largest) -0.218 (smallest)
+  [canonical] z 0.5000 E1: well-posed False | y 0.01: 1 root(s), dex -1.032 (largest) -1.032 (smallest) | y 0.1: 1 root(s), dex -0.578 (largest) -0.578 (smallest) | y 1.0: 3 root(s), dex +0.391 (largest) -0.218 (smallest)
+  [canonical] z 0.5000 E2: well-posed False | y 0.01: 1 root(s), dex -0.924 (largest) -0.924 (smallest) | y 0.1: 1 root(s), dex -0.471 (largest) -0.471 (smallest) | y 1.0: 3 root(s), dex +0.391 (largest) -0.107 (smallest)
+  [canonical] z 0.0880 DW: well-posed False | y 0.01: 1 root(s), dex +0.077 (largest) +0.077 (smallest) | y 0.1: 1 root(s), dex -0.028 (largest) -0.028 (smallest) | y 1.0: 1 root(s), dex -0.092 (largest) -0.092 (smallest)
+  [canonical] z 0.0880 E1: well-posed False | y 0.01: 1 root(s), dex +0.083 (largest) +0.083 (smallest) | y 0.1: 1 root(s), dex +0.006 (largest) +0.006 (smallest) | y 1.0: 1 root(s), dex +0.000 (largest) +0.000 (smallest)
+  [canonical] z 0.0880 E2: well-posed False | y 0.01: 1 root(s), dex +0.083 (largest) +0.083 (smallest) | y 0.1: 1 root(s), dex +0.006 (largest) +0.006 (smallest) | y 1.0: 1 root(s), dex +0.000 (largest) +0.000 (smallest)
+  [canonical] z 0.0777 DW: well-posed True  | y 0.01: 1 root(s), dex -0.012 (largest) -0.012 (smallest) | y 0.1: 1 root(s), dex -0.036 (largest) -0.036 (smallest) | y 1.0: 1 root(s), dex -0.092 (largest) -0.092 (smallest)
+  [canonical] z 0.0777 E1: well-posed True  | y 0.01: 1 root(s), dex +0.000 (largest) +0.000 (smallest) | y 0.1: 1 root(s), dex +0.000 (largest) +0.000 (smallest) | y 1.0: 1 root(s), dex -0.000 (largest) -0.000 (smallest)
+  [canonical] z 0.0777 E2: well-posed True  | y 0.01: 1 root(s), dex +0.000 (largest) +0.000 (smallest) | y 0.1: 1 root(s), dex +0.000 (largest) +0.000 (smallest) | y 1.0: 1 root(s), dex -0.000 (largest) -0.000 (smallest)
+  [canonical] z 0.1000 DW: well-posed False | y 0.01: 3 root(s), dex +0.301 (largest) -0.279 (smallest) | y 0.1: 1 root(s), dex +0.000 (largest) +0.000 (smallest) | y 1.0: 1 root(s), dex -0.090 (largest) -0.090 (smallest)
+  [canonical] z 0.1000 E1: well-posed False | y 0.01: 3 root(s), dex +0.302 (largest) -0.279 (smallest) | y 0.1: 1 root(s), dex +0.029 (largest) +0.029 (smallest) | y 1.0: 1 root(s), dex +0.001 (largest) +0.001 (smallest)
+  [canonical] z 0.1000 E2: well-posed False | y 0.01: 3 root(s), dex +0.302 (largest) -0.235 (smallest) | y 0.1: 1 root(s), dex +0.029 (largest) +0.029 (smallest) | y 1.0: 1 root(s), dex +0.001 (largest) +0.001 (smallest)
+  [canonical] z 0.2500 DW: well-posed False | y 0.01: 1 root(s), dex -0.946 (largest) -0.946 (smallest) | y 0.1: 3 root(s), dex +0.636 (largest) -0.492 (smallest) | y 1.0: 1 root(s), dex +0.042 (largest) +0.042 (smallest)
+  [canonical] z 0.2500 E1: well-posed False | y 0.01: 1 root(s), dex -0.946 (largest) -0.946 (smallest) | y 0.1: 3 root(s), dex +0.636 (largest) -0.492 (smallest) | y 1.0: 1 root(s), dex +0.076 (largest) +0.076 (smallest)
+  [canonical] z 0.2500 E2: well-posed False | y 0.01: 1 root(s), dex -0.811 (largest) -0.811 (smallest) | y 0.1: 3 root(s), dex +0.636 (largest) -0.357 (smallest) | y 1.0: 1 root(s), dex +0.076 (largest) +0.076 (smallest)
+  [canonical] z 1.0000 DW: well-posed False | y 0.01: 1 root(s), dex -1.024 (largest) -1.024 (smallest) | y 0.1: 1 root(s), dex -0.571 (largest) -0.571 (smallest) | y 1.0: 1 root(s), dex -0.211 (largest) -0.211 (smallest)
+  [canonical] z 1.0000 E1: well-posed False | y 0.01: 1 root(s), dex -1.024 (largest) -1.024 (smallest) | y 0.1: 1 root(s), dex -0.571 (largest) -0.571 (smallest) | y 1.0: 3 root(s), dex +0.736 (largest) -0.211 (smallest)
+  [canonical] z 1.0000 E2: well-posed False | y 0.01: 1 root(s), dex -0.975 (largest) -0.975 (smallest) | y 0.1: 1 root(s), dex -0.522 (largest) -0.522 (smallest) | y 1.0: 3 root(s), dex +0.736 (largest) -0.162 (smallest)
+  [canonical] z 2.0000 DW: well-posed False | y 0.01: 1 root(s), dex -1.022 (largest) -1.022 (smallest) | y 0.1: 1 root(s), dex -0.568 (largest) -0.568 (smallest) | y 1.0: 1 root(s), dex -0.209 (largest) -0.209 (smallest)
+  [canonical] z 2.0000 E1: well-posed False | y 0.01: 1 root(s), dex -1.022 (largest) -1.022 (smallest) | y 0.1: 1 root(s), dex -0.568 (largest) -0.568 (smallest) | y 1.0: 1 root(s), dex -0.209 (largest) -0.209 (smallest)
+  [canonical] z 2.0000 E2: well-posed False | y 0.01: 1 root(s), dex -1.000 (largest) -1.000 (smallest) | y 0.1: 1 root(s), dex -0.546 (largest) -0.546 (smallest) | y 1.0: 1 root(s), dex -0.187 (largest) -0.187 (smallest)
+  [canonical] (ii-a) LAW LOST TODAY (FAILS); (ii-b) a0 DRIFTS (FAILS); (ii) word: FAILS
+  [alt] Zc(z): z 0.0000: 1.354; z 0.0880: 0.02451; z 0.0777: 3.554e-32; z 0.1000: 0.1147; z 0.2500: 7.006; z 0.5000: 43.18; z 1.0000: 212.9; z 2.0000: 1004; Zc(0) at H0 73: 1.589
+  [alt] comoving-drift cross term at r = 50 kpc, x = 0.37: 2 sqrt(Zc(0)) (2x)(H r/c) = 1.94e-05 (vs 4x^2 = 0.55)
+  [alt] z 0.0000 DW: well-posed False | y 0.01: 3 root(s), dex +0.743 (largest) -0.678 (smallest) | y 0.1: 3 root(s), dex +0.216 (largest) -0.194 (smallest) | y 1.0: 1 root(s), dex -0.077 (largest) -0.077 (smallest)
+  [alt] z 0.0000 E1: well-posed False | y 0.01: 3 root(s), dex +0.743 (largest) -0.678 (smallest) | y 0.1: 3 root(s), dex +0.219 (largest) -0.194 (smallest) | y 1.0: 1 root(s), dex +0.008 (largest) +0.008 (smallest)
+  [alt] z 0.0000 E2: well-posed False | y 0.01: 3 root(s), dex +0.743 (largest) -0.587 (smallest) | y 0.1: 3 root(s), dex +0.219 (largest) -0.090 (smallest) | y 1.0: 1 root(s), dex +0.008 (largest) +0.008 (smallest)
+  [alt] z 0.5000 DW: well-posed False | y 0.01: 1 root(s), dex -1.026 (largest) -1.026 (smallest) | y 0.1: 3 root(s), dex +0.948 (largest) -0.573 (smallest) | y 1.0: 3 root(s), dex +0.310 (largest) -0.211 (smallest)
+  [alt] z 0.5000 E1: well-posed False | y 0.01: 1 root(s), dex -1.026 (largest) -1.026 (smallest) | y 0.1: 3 root(s), dex +0.948 (largest) -0.573 (smallest) | y 1.0: 3 root(s), dex +0.311 (largest) -0.211 (smallest)
+  [alt] z 0.5000 E2: well-posed False | y 0.01: 1 root(s), dex -0.906 (largest) -0.906 (smallest) | y 0.1: 3 root(s), dex +0.948 (largest) -0.453 (smallest) | y 1.0: 3 root(s), dex +0.311 (largest) -0.084 (smallest)
+  [alt] z 0.0880 DW: well-posed False | y 0.01: 1 root(s), dex +0.050 (largest) +0.050 (smallest) | y 0.1: 1 root(s), dex -0.031 (largest) -0.031 (smallest) | y 1.0: 1 root(s), dex -0.092 (largest) -0.092 (smallest)
+  [alt] z 0.0880 E1: well-posed False | y 0.01: 1 root(s), dex +0.057 (largest) +0.057 (smallest) | y 0.1: 1 root(s), dex +0.004 (largest) +0.004 (smallest) | y 1.0: 1 root(s), dex +0.000 (largest) +0.000 (smallest)
+  [alt] z 0.0880 E2: well-posed False | y 0.01: 1 root(s), dex +0.057 (largest) +0.057 (smallest) | y 0.1: 1 root(s), dex +0.004 (largest) +0.004 (smallest) | y 1.0: 1 root(s), dex +0.000 (largest) +0.000 (smallest)
+  [alt] z 0.0777 DW: well-posed True  | y 0.01: 1 root(s), dex -0.012 (largest) -0.012 (smallest) | y 0.1: 1 root(s), dex -0.036 (largest) -0.036 (smallest) | y 1.0: 1 root(s), dex -0.092 (largest) -0.092 (smallest)
+  [alt] z 0.0777 E1: well-posed True  | y 0.01: 1 root(s), dex +0.000 (largest) +0.000 (smallest) | y 0.1: 1 root(s), dex +0.000 (largest) +0.000 (smallest) | y 1.0: 1 root(s), dex -0.000 (largest) -0.000 (smallest)
+  [alt] z 0.0777 E2: well-posed True  | y 0.01: 1 root(s), dex +0.000 (largest) +0.000 (smallest) | y 0.1: 1 root(s), dex +0.000 (largest) +0.000 (smallest) | y 1.0: 1 root(s), dex -0.000 (largest) -0.000 (smallest)
+  [alt] z 0.1000 DW: well-posed False | y 0.01: 3 root(s), dex +0.231 (largest) -0.181 (smallest) | y 0.1: 1 root(s), dex -0.011 (largest) -0.011 (smallest) | y 1.0: 1 root(s), dex -0.091 (largest) -0.091 (smallest)
+  [alt] z 0.1000 E1: well-posed False | y 0.01: 3 root(s), dex +0.232 (largest) -0.181 (smallest) | y 0.1: 1 root(s), dex +0.020 (largest) +0.020 (smallest) | y 1.0: 1 root(s), dex +0.001 (largest) +0.001 (smallest)
+  [alt] z 0.1000 E2: well-posed False | y 0.01: 3 root(s), dex +0.232 (largest) -0.140 (smallest) | y 0.1: 1 root(s), dex +0.020 (largest) +0.020 (smallest) | y 1.0: 1 root(s), dex +0.001 (largest) +0.001 (smallest)
+  [alt] z 0.2500 DW: well-posed False | y 0.01: 1 root(s), dex -0.907 (largest) -0.907 (smallest) | y 0.1: 3 root(s), dex +0.554 (largest) -0.453 (smallest) | y 1.0: 1 root(s), dex -0.003 (largest) -0.003 (smallest)
+  [alt] z 0.2500 E1: well-posed False | y 0.01: 1 root(s), dex -0.907 (largest) -0.907 (smallest) | y 0.1: 3 root(s), dex +0.554 (largest) -0.453 (smallest) | y 1.0: 1 root(s), dex +0.049 (largest) +0.049 (smallest)
+  [alt] z 0.2500 E2: well-posed False | y 0.01: 1 root(s), dex -0.777 (largest) -0.777 (smallest) | y 0.1: 3 root(s), dex +0.554 (largest) -0.322 (smallest) | y 1.0: 1 root(s), dex +0.049 (largest) +0.049 (smallest)
+  [alt] z 1.0000 DW: well-posed False | y 0.01: 1 root(s), dex -1.026 (largest) -1.026 (smallest) | y 0.1: 1 root(s), dex -0.573 (largest) -0.573 (smallest) | y 1.0: 3 root(s), dex +0.654 (largest) -0.214 (smallest)
+  [alt] z 1.0000 E1: well-posed False | y 0.01: 1 root(s), dex -1.026 (largest) -1.026 (smallest) | y 0.1: 1 root(s), dex -0.573 (largest) -0.573 (smallest) | y 1.0: 3 root(s), dex +0.654 (largest) -0.214 (smallest)
+  [alt] z 1.0000 E2: well-posed False | y 0.01: 1 root(s), dex -0.966 (largest) -0.966 (smallest) | y 0.1: 1 root(s), dex -0.513 (largest) -0.513 (smallest) | y 1.0: 3 root(s), dex +0.654 (largest) -0.153 (smallest)
+  [alt] z 2.0000 DW: well-posed False | y 0.01: 1 root(s), dex -1.022 (largest) -1.022 (smallest) | y 0.1: 1 root(s), dex -0.568 (largest) -0.568 (smallest) | y 1.0: 1 root(s), dex -0.209 (largest) -0.209 (smallest)
+  [alt] z 2.0000 E1: well-posed False | y 0.01: 1 root(s), dex -1.022 (largest) -1.022 (smallest) | y 0.1: 1 root(s), dex -0.568 (largest) -0.568 (smallest) | y 1.0: 1 root(s), dex -0.209 (largest) -0.209 (smallest)
+  [alt] z 2.0000 E2: well-posed False | y 0.01: 1 root(s), dex -0.995 (largest) -0.995 (smallest) | y 0.1: 1 root(s), dex -0.542 (largest) -0.542 (smallest) | y 1.0: 1 root(s), dex -0.182 (largest) -0.182 (smallest)
+  [alt] (ii-a) LAW LOST TODAY (FAILS); (ii-b) a0 DRIFTS (FAILS); (ii) word: FAILS
+K3 Zc = 0: max |nu_eff/nu - 1| for E1, E2 = 2.22e-16 (line 1e-8) -> PASS
+(iii) [canonical] law (Zc = 0): q_zz 0.2642 (CQ2X1 0.2642), Q2 3.114e-26 vs 9.0e-27 -> FAILS (CASSINI)
+      [canonical] info DW Zc = 0: q_zz 1.6125e-01, Q2 1.901e-26 (above the line; it 12, change 7.2e-11)
+      [canonical] info DW Zc(0) = 1.98: NOT WELL-POSED (x mu not increasing or mu <= 0): solver not run
+      [canonical] info E1 Zc(0): NOT WELL-POSED (x mu not increasing or mu <= 0): solver not run
+      [canonical] info E2 Zc(0): NOT WELL-POSED (x mu not increasing or mu <= 0): solver not run
+(iii) [alt] law (Zc = 0): q_zz 0.2221 (CQ2X1 0.2221), Q2 3.480e-26 vs 9.0e-27 -> FAILS (CASSINI)
+      [alt] info DW Zc = 0: q_zz 1.6260e-01, Q2 2.547e-26 (above the line; it 12, change 6.7e-11)
+      [alt] info DW Zc(0) = 1.35: NOT WELL-POSED (x mu not increasing or mu <= 0): solver not run
+      [alt] info E1 Zc(0): NOT WELL-POSED (x mu not increasing or mu <= 0): solver not run
+      [alt] info E2 Zc(0): NOT WELL-POSED (x mu not increasing or mu <= 0): solver not run
+K4 Newton |q| 1.12e-13 (<= 1e-6) True; CQ2X1 mu_1 reproduced within 1e-3: True -> PASS
+FINAL [canonical]: FAILS AT (ii); also (iii)
+FINAL [alt]: FAILS AT (ii); also (iii)
