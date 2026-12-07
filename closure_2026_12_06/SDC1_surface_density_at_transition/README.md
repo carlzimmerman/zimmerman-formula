@@ -28,3 +28,10 @@ At Upsilon = 1 the baryons overshoot (21 / 30 galaxies have negative Sigma) and 
 Mutation (V_obs := V_bar): every Sigma zero, NO WORD everywhere. Lean: SDC1.lean exit 0, SDC1_MUTATE.lean exit 1.
 Files: sdc1.py, sdc1.out, sdc1_MUTATE.out, SDC1.lean, SDC1_MUTATE.lean and their outputs, departures.
 Not covered: disk (non-spherical) geometry, distance and inclination errors, the H033 total-mass recipe.
+
+## D2 (post result): the standing law, not the RAR kernel
+The criteria above named the RAR kernel 1/(1 - exp(-sqrt y)) as the record's law. The standing law is g^2/(a0 + g) = g_N
+(nu(1) = golden ratio), whose column is (sqrt 5 - 1) a0/(2 pi G) = 1.236 x a0/(2 pi G): log10 2.121 (canonical) / 2.203 (alt).
+Same SPARC medians. Words: canonical PRIMARY LAW PREFERRED (0.071 above the law, 0.163 = 4 SE above a0/2piG), alt PRIMARY
+NOT DECIDED (0.019 below the law); BRACKET a0/2piG PREFERRED on both; footing words NOT DECIDED (UPSILON), as before.
+Files: SDC1_DEPARTURE_D2_POST_RESULT.md, sdc1_simple.out, sdc1_simple_MUTATE.out, SDC1_D2.lean (exit 0), SDC1_D2_MUTATE.lean (exit 1).

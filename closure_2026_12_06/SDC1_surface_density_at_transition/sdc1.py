@@ -6,11 +6,12 @@ MUTATE = os.environ.get("MUTATE") == "1"
 G = 6.67430e-11; KPC = 3.0856775814913673e19; PC = KPC / 1e3; MSUN = 1.98892e30
 SIG_UNIT = MSUN / PC**2                       # kg/m^2 per Msun/pc^2
 FOOT = {"canonical": 9.3603e-11, "alt": 1.1312e-10}
-nu = lambda y: 1.0 / (1.0 - math.exp(-math.sqrt(y)))
+LAW = os.environ.get("LAW", "rar")   # D2: "simple" = the standing law g^2/(a0 + g) = g_N
+nu = (lambda y: 0.5 + math.sqrt(0.25 + 1.0 / y)) if LAW == "simple" else (lambda y: 1.0 / (1.0 - math.exp(-math.sqrt(y))))
 NU1 = nu(1.0)
 sig_half = lambda a0: a0 / (2 * math.pi * G) / SIG_UNIT
 sig_law = lambda a0: (NU1 - 1) * a0 / (math.pi * G) / SIG_UNIT
-out = {"mutate": MUTATE, "nu1": NU1, "law_over_half": 2 * (NU1 - 1)}
+out = {"mutate": MUTATE, "law": LAW, "nu1": NU1, "law_over_half": 2 * (NU1 - 1)}
 
 
 def sigma_at_transition(r, gbar, gobs, a0):

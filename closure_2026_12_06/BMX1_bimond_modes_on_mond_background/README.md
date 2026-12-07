@@ -44,3 +44,10 @@ alone before its script ran). BIMOND is NOT a record form (AX1 BIMOND: FAIL, unt
   Cassini failure of the law's nu inside BIMOND is unchanged, so BIMOND stays FAIL on the record either way.
 
 Files: bmx1.py / .out / _MUTATE.out, bmx1_d1.py / .out / _MUTATE.out, BMX1.lean, BMX1_MUTATE.lean and their outputs.
+
+## Fix forward (2026-12-07): which law set the background
+The criteria and script set the background with the RAR kernel g = g_N/(1 - exp(-sqrt(g_N/a0))) and called it the
+record's law; the standing law is g^2/(a0 + g) = g_N. Not re-run. What does not depend on it: the alpha + beta = 0 TT
+ghost (det = -beta^2 for every c0) and the D1 rank / woken-mode words (they hold at every printed point, for any c1 != 0).
+What does: the intermediate-x values of c0 and the TT eigenvalues; the deep-MOND exponent p = 1/2 is read at x = 1e-4 to
+1e-6, where the two functions agree to better than 1e-4 relative (nu = 100.50 both at x = 1e-4).
