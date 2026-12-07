@@ -108,6 +108,41 @@ def rows(p, sh, cw, dl=None, rg=RG, mshift=0.0, info=False):
 def word(g): return "PASSES" if g["gate"] else "FAILS"
 def grade(gd, mask=None): return P7.grade(NM, gd, mask)
 
+# ---------------------------------------------------------------- D3: PA12's joint gate G* (pa12.py 120-146, origin b5e208a1e3, copied verbatim)
+def fixed_row(q, lgp):
+    qf = dict(q); qf["OK"] = q["OK"][:, I50:I50 + 1]; return P5.fit_mean(qf, lgp[:, I50:I50 + 1])
+def fixed_rms(rows):
+    return float(math.sqrt(sum(float(r[0]) for r in rows) / sum(float(r[1]) for r in rows)))
+def gstar_from_rows(rows_free, rows_fixed):
+    o = P5.pool(rows_free); fx = fixed_rms(rows_fixed)
+    return dict(rms=o["rms"], U=o["U"], gate_free=o["gate"], rms_fixed=fx, gate=bool(o["gate"] and fx <= LINE),
+                word=("PASSES" if (o["gate"] and fx <= LINE) else "FAILS"), word_free_only=("PASSES" if o["gate"] else "FAILS"))
+def gstar(names, gd, mask=None):
+    rf, rx = [], []
+    for nm in names:
+        q = GAL[nm]
+        if mask is not None:
+            q = dict(q); q["OK"] = q["OK"] & mask[nm][:, None]
+            if not q["OK"].any(): continue
+        lgp = np.log10(np.maximum(q["GB"] + gd[nm], 1e-300)); rf.append(P5.fit_mean(q, lgp)); rx.append(fixed_row(q, lgp))
+    return gstar_from_rows(rf, rx)
+def gstar_formB(names, f, mask=None):
+    SP = {it["name"]: it for it in P5.sparc_set(f)}; a0 = Q8.FOOT[f]; rf, rx = [], []
+    for nm in names:
+        q = GAL[nm]
+        if mask is not None:
+            q = dict(q); q["OK"] = q["OK"] & mask[nm][:, None]
+            if not q["OK"].any(): continue
+        lgp = np.log10(np.maximum(Q8.nu(q["GB"] / a0) * q["GB"], 1e-300)) + SP[nm]["Tf"]; rf.append(P5.fit_mean(q, lgp)); rx.append(fixed_row(q, lgp))
+    return gstar_from_rows(rf, rx)
+def mc_gstar(gs):
+    r = np.array([g["rms"] for g in gs]); u = np.array([g["U"] for g in gs]); x = np.array([g["rms_fixed"] for g in gs])
+    rm, um, xm = float(np.median(r)), float(np.median(u)), float(np.median(x))
+    return dict(rms_med=rm, U_med=um, fixed_med=xm, p16=float(np.percentile(r, 16)), p84=float(np.percentile(r, 84)),
+                fixed_p16=float(np.percentile(x, 16)), fixed_p84=float(np.percentile(x, 84)), frac_pass=float(np.mean([g["gate"] for g in gs])),
+                word="PASSES" if (rm <= LINE and 0.5 <= um <= 0.8 and xm <= LINE) else "FAILS",
+                word_free_only="PASSES" if (rm <= LINE and 0.5 <= um <= 0.8) else "FAILS")
+
 if __name__ == "__main__":
     t0 = time.time(); RES = {}
     P(P5.BANNER); P(f"PA13 half A: {len(NM)} galaxies. Benchmark B0 {B0} (unverified inputs). Halo rows use no a0.")
@@ -160,18 +195,19 @@ if __name__ == "__main__":
 
     # ---------------- K6 / K7 planted pass / fail (mock = B0 model itself, M-DM, Z, Upsilon 0.50)
     def mock_grade(gen):
-        rngm = np.random.default_rng(9400); rws = []
+        rngm = np.random.default_rng(9400); rws = []; rwx = []
         for nm in NM:
             q = GAL[nm]; m = dict(q)
             V = np.sqrt(np.maximum(q["GB"][:, I50] + gen[nm][:, I50], 0) * q["Rm"]) / 1e3
             V = np.abs(V + rngm.normal(0, 1, len(V)) * q["eV"]); m["GO"] = np.maximum((V * 1e3) ** 2 / q["Rm"], 1e-300)
             m["OK"] = q["OK"] & (V > 0)[:, None]
-            rws.append(P5.fit_mean(m, np.log10(np.maximum(q["GB"] + g4[nm], 1e-300))))
-        return P5.pool(rws)
+            lgp = np.log10(np.maximum(q["GB"] + g4[nm], 1e-300)); rws.append(P5.fit_mean(m, lgp)); rwx.append(fixed_row(m, lgp))
+        return gstar_from_rows(rws, rwx)                                                # D3: graded by G*
     k6 = mock_grade(g4); k7 = mock_grade(rows(B0, "M", "DM", mshift=0.5))
-    K6 = dict(rms=k6["rms"], U=k6["U"], ok=bool(k6["gate"])); K7 = dict(rms=k7["rms"], U=k7["U"], ok=bool(not k7["gate"]))
-    P(f"K6 planted pass: rms {k6['rms']:.4f} U {k6['U']:.2f} {word(k6)} -> {K6['ok']}")
-    P(f"K7 planted fail (+0.5 dex halo mass): rms {k7['rms']:.4f} U {k7['U']:.2f} {word(k7)} -> {K7['ok']}")
+    K6 = dict(rms=k6["rms"], U=k6["U"], rms_fixed=k6["rms_fixed"], free_only=k6["word_free_only"], ok=bool(k6["gate"]))
+    K7 = dict(rms=k7["rms"], U=k7["U"], rms_fixed=k7["rms_fixed"], free_only=k7["word_free_only"], ok=bool(not k7["gate"]))
+    P(f"K6 planted pass (G*, D3): free {k6['rms']:.4f} U {k6['U']:.2f}, fixed-Upsilon {k6['rms_fixed']:.4f} -> G* {word(k6)} (T2.SPARC alone {k6['word_free_only']}) -> {K6['ok']}")
+    P(f"K7 planted fail (+0.5 dex halo mass; G*, D3): free {k7['rms']:.4f} U {k7['U']:.2f}, fixed-Upsilon {k7['rms_fixed']:.4f} -> G* {word(k7)} (T2.SPARC alone {k7['word_free_only']}) -> {K7['ok']}")
     fail_trusted = K1ok and K2["ok"] and K3["ok"] and K4["ok"] and K5["ok"] and K6["ok"]
     pass_trusted = fail_trusted and K7["ok"]
     P(f"trust: a FAIL word {'can' if fail_trusted else 'CANNOT'} be read; a PASS word {'can' if pass_trusted else 'CANNOT'} be read")
@@ -179,20 +215,20 @@ if __name__ == "__main__":
 
     # ---------------- form B beside (per footing)
     MASK = {f: P7.subset_mask(NM, f) for f in FEET}
-    FB = {f: dict(all=P7.formB(NM, f), sub=P7.formB(NM, f, MASK[f])) for f in FEET}
-    for f in FEET: P(f"form B law-only half A {f}: rms {FB[f]['all']['rms']:.6f} U {FB[f]['all']['U']:.2f} {word(FB[f]['all'])}; subset g_b<0.1a0 {FB[f]['sub']['rms']:.4f}")
+    FB = {f: dict(all=gstar_formB(NM, f), sub=gstar_formB(NM, f, MASK[f])) for f in FEET}
+    for f in FEET: P(f"form B law-only half A {f}: free {FB[f]['all']['rms']:.6f} U {FB[f]['all']['U']:.2f}, fixed-Upsilon {FB[f]['all']['rms_fixed']:.4f} -> G* {word(FB[f]['all'])} (T2.SPARC alone {FB[f]['all']['word_free_only']}); subset g_b<0.1a0 {FB[f]['sub']['rms']:.4f}")
     RES["formB"] = FB
 
     # ---------------- gate rows
     DLS = P7.draws(NM, NDRAW, 7000); ROWS = {}
-    P("row | Z rms / U | word Z | MC median rms [16, 84] / U | frac pass | word MC | subset canonical / alt (Z)")
+    P("row (G*, D3) | Z free rms / U / fixed-U rms | word Z (T2 alone) | MC median free rms [16, 84] / U / fixed-U | frac pass | word MC (T2 alone) | subset canonical / alt (Z)")
     for sh, cw in COMBOS:
-        gz = rows(B0, sh, cw); z = grade(gz); zs = {f: grade(gz, MASK[f]) for f in FEET}
-        mcs = [grade(rows(B0, sh, cw, dl=dl)) for dl in DLS]; mc = P7.mc_summary(mcs)
+        gz = rows(B0, sh, cw); z = gstar(NM, gz); zs = {f: gstar(NM, gz, MASK[f]) for f in FEET}
+        mcs = [gstar(NM, rows(B0, sh, cw, dl=dl)) for dl in DLS]; mc = mc_gstar(mcs)
         wz = word(z) if (fail_trusted and (not z["gate"] or pass_trusted)) else "NOT EVALUABLE"
         wm = mc["word"] if (fail_trusted and (mc["word"] == "FAILS" or pass_trusted)) else "NOT EVALUABLE"
         ROWS[f"{sh}-{cw}"] = dict(Z=z, Zsub=zs, MC=mc, word_Z=wz, word_MC=wm)
-        P(f"B0 {sh}-{cw} | {z['rms']:.4f} / {z['U']:.2f} | {wz} | {mc['rms_med']:.4f} [{mc['p16']:.4f}, {mc['p84']:.4f}] / {mc['U_med']:.2f} | {mc['frac_pass']:.2f} | {wm} | {zs['canonical']['rms']:.4f} / {zs['alt']['rms']:.4f}")
+        P(f"B0 {sh}-{cw} | {z['rms']:.4f} / {z['U']:.2f} / {z['rms_fixed']:.4f} | {wz} ({z['word_free_only']}) | {mc['rms_med']:.4f} [{mc['p16']:.4f}, {mc['p84']:.4f}] / {mc['U_med']:.2f} / {mc['fixed_med']:.4f} | {mc['frac_pass']:.2f} | {wm} ({mc['word_free_only']}) | {zs['canonical']['rms']:.4f} / {zs['alt']['rms']:.4f}")
     RES["rows"] = ROWS
     anyp = any(r["word_Z"] == "PASSES" or r["word_MC"] == "PASSES" for r in ROWS.values())
     alln = all(r["word_Z"] == "NOT EVALUABLE" and r["word_MC"] == "NOT EVALUABLE" for r in ROWS.values())

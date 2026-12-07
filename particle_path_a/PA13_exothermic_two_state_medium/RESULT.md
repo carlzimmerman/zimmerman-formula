@@ -132,5 +132,45 @@ QX5 tables. Also the paper's journal record: INSPIRE and Crossref agree on PRD 1
   not graded. The benchmark's cut-off at v_th is ad hoc for an exothermic process.
 - Other benchmarks (v_kick, sigma0) were not scanned: one registered benchmark only.
 
+## Re-grade via D3 (POST-RESULT): PA12's joint gate G*
+
+Requested by the outside model, relayed by the owner through the coordinating session. D3 (d80aac2474) was committed
+alone before any new number.
+- **G\*.** T2.SPARC (free Upsilon) AND pooled rms at fixed Upsilon 0.5 <= 0.0660. Copied verbatim from PA12
+  (origin b5e208a1e3).
+- **Not blind.** The half-A rows above, and form B failing G*, were known before D3.
+- **Unchanged.** K5 and the 3200-point grid. Half B is unread.
+- **Run.** `pa13.py` -> `pa13.out` / `pa13.json`. The D2-run outputs are kept as `pa13_D2_run.*`.
+- **Lean.** `PA13_D3.lean` exit 0, `PA13_D3_MUTATE.lean` exit 1.
+
+**Word: SPARC half A NOT EVALUABLE (grader not trusted), canonical and alt, via D1 + D2 + D3.** K7 is now caught, but K5
+still misses (0.00214 against 0.002 dex, untouched by G*). No further grid change was made.
+
+| check | via D1 + D2 (T2.SPARC) | via D1 + D2 + D3 (G*) |
+|---|---|---|
+| K1 sigma x 0 = PA7 D | PASS (difference 0.0) | PASS (difference 0.0) |
+| K2 rate equation against RK4 | PASS (8.6e-11) | PASS (8.6e-11) |
+| K3 f_esc against Monte Carlo | PASS (8.6e-5) | PASS (8.6e-5) |
+| K4 potential / Jeans | PASS (1.2e-6 / 5.2e-6) | PASS (1.2e-6 / 5.2e-6) |
+| K5 grid 3200 against 6400 | MISS (0.00214 dex) | MISS (0.00214 dex) |
+| K6 planted pass | PASS (0.0332, U 0.50) | PASS (free 0.0332, U 0.50; fixed 0.0340) |
+| K7 planted fail (+0.5 dex) | MISS (passes, 0.0567, U 0.62) | PASS: caught (free 0.0567, U 0.62 passes T2; fixed 0.1675 fails G*) |
+
+Information only, under G*. Halo rows use no a0, so they read the same on both footings.
+
+| B0 row | Z free rms / U / fixed-Upsilon rms | MC median free / U / fixed | MC draws passing G* |
+|---|---|---|---|
+| M-DM | 0.1811 / 1.20 / 0.2923 | 0.1809 / 1.20 / 0.3001 | 0 of 20 |
+| M-Du | 0.1725 / 1.20 / 0.2773 | 0.1734 / 1.20 / 0.2836 | 0 of 20 |
+| B-DM | 0.1833 / 1.20 / 0.3235 | 0.1820 / 1.20 / 0.3309 | 0 of 20 |
+| B-Du | 0.1752 / 1.20 / 0.3014 | 0.1749 / 1.20 / 0.3083 | 0 of 20 |
+
+- Every row fails both parts of G*. The fixed-Upsilon part reads 4.2 to 5.0 times the line.
+- **Form B under G*.** Canonical: free 0.050746, U 0.57; fixed 0.1195. Alt: free 0.051658, U 0.52; fixed 0.1056. It
+  FAILS G* on both footings, by its fixed-Upsilon part only, as PA12 found. So G* is a gate the adopted law does not pass
+  on half A either. A G* pass for a halo class would be a pass where form B fails. A G* fail tells nothing about a halo
+  class relative to form B.
+- Twins, claims and hot-system rows do not depend on the gate, and their numbers are unchanged.
+
 kappa = 1/2 and 5.41 FITTED. Form B, rule 6 and P9 stay ADOPTED. Footings never pooled. A pass would not be an
 adoption. Adopts nothing.
