@@ -1,0 +1,113 @@
+FTG2: footing comparison across the record at kappa = 1/2, re-tallied. POST HOC, NOT BLIND. Information only; adopts nothing.
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Form B, rule 6 and P9 stay ADOPTED.  [MUTATE: prediction columns swapped]
+
+K4 [PASS] canonical a0(1/2) SI 9.36238e-11 (3 digits 9.36e-11); record 9.36032e-11, rel +2.19e-04
+K4 [PASS] alt       a0(1/2) SI 1.13120e-10 (3 digits 1.13e-10); record 1.13120e-10, rel +0.00e+00
+   footing separation 0.0822 dex
+
+K1 [PASS] FTG1 reproduced: Delta chi2 used +2.17909 vs ftg1.json +2.17909 (D1 target, tol 1e-3); signs can 2 / alt 2 (need 2 / 2)
+K2 [PASS] MWC1 rows: chi2_L,best - chi2_F reproduces the band Delta in mwc1_grade.out to 0.01 on all 12 rows; halo chi2 identical on both footings
+K3 [PASS] every copied literal found (48 sources cited)
+
+PER ROW (z = (datum - prediction) / error; Delta chi2 = chi2_can - chi2_alt; negative = canonical nearer)
+  [A] A1 CFG493 combined a0 (SPARC gas points, MIGHTEE-HI, WALLABY)
+      datum log a0 -10.1073 +- 0.0985; pred -9.9465 / -10.0286; z -1.633 / -0.799; Delta chi2 +2.028
+      source campaign_fresh_gravity/CFG493_kappa_combined/cfg493_kappa_combined.out @ 01e24734d4
+  [A] A2 exact-field G10b tilt (QX11), against zero tilt
+      datum t +0.090 +- 0.097 / +0.170 +- 0.127; pred 0 / 0; z +0.928 / +1.339; Delta chi2 -0.931
+      source closure_2026_11_06/QX11_fg1_tilt_exact/qx11.out @ 1883bb4d2e
+  [B] MWC1 halo-free census rows, G12 / LFL1 vector (median of 12; median row R_Lian_F_Val)
+      datum DR4 curve, 39 bins; pred chi2_F per row; z -; Delta chi2 -2.732
+      source closure_2026_12_07/MWC1_milky_way_census_bracket/run/mwc1_grade.out @ c9d39377da; closure_2026_12_07/MWC1_milky_way_census_bracket/RESULT.md @ c9d39377da
+  [C] REL-WB 250 pc gamma-hat vs bare law
+      datum 1.1375 / 1.1575; pred 1.1917 / 1.1614; z -0.862 / -0.068; Delta chi2 +0.738
+      source dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/RESULT_WIDE_BINARIES_2026-12-02.md @ f1e9d9db8d
+  [C] DR4CS1 shell R gamma-hat vs bare law H2
+      datum 1.0525 / 1.045; pred 1.2255 / 1.1762; z -4.735 / -3.236; Delta chi2 +11.953
+      source closure_2026_12_03/DR4CS1_shell_250_500pc/post_build/out/S8/cs1_score.out @ 759cafe085; closure_2026_12_03/DR4CS1_shell_250_500pc/post_build/out/cs1_predictions.json @ e0b9fe7309
+  [D] G11a at P9, FBR1 audit, variant c, CENTRAL
+      datum B21 raw ESD, 48 points; pred chi2 316.9 / 319.0; z -; Delta chi2 -2.100
+      source closure_2026_12_03/FBR1_form_b_rows_at_p9/fbr1_g11a_audit.out @ 2d652a497c
+  [F] RCR1 G1 RC100 V(R_e), law p = 0, halo-free baryons
+      datum D_abs -0.0677 +- 0.0521 / -0.0597 +- 0.0532; pred 0 / 0; z -1.298 / -1.124; Delta chi2 +0.422
+      source closure_2026_12_07/RCR1_rc100_raw_refit/rcr1.json @ d6469fb59e; closure_2026_12_07/RCR1_rc100_raw_refit/score.out @ d6469fb59e
+
+BLOCK B ROWS (MWC1 halo-free, undisputed; band convention; per-row rescale at 39 dof if p < 0.01)
+  R_Lian_L_Lia   M 2.580e10  chi2_F can   44.904 alt   51.222  halo   30.092  d raw  -6.318  p_best 0.238           used  -6.318  K2 ok
+  R_Lian_L_Val   M 3.801e10  chi2_F can   15.411 alt   19.613  halo    9.146  d raw  -4.202  p_best 1           used  -4.202  K2 ok
+  R_Lian_F_Lia   M 1.903e10  chi2_F can  185.808 alt  188.839  halo  120.179  d raw  -3.032  p_best 5.17e-21  RESCALED used  -0.636  K2 ok
+  R_Lian_F_Val   M 3.230e10  chi2_F can   61.636 alt   63.295  halo   25.055  d raw  -1.659  p_best 0.0119           used  -1.659  K2 ok
+  R_McK_L_Lia    M 2.682e10  chi2_F can   44.905 alt   51.192  halo   30.154  d raw  -6.287  p_best 0.238           used  -6.287  K2 ok
+  R_McK_L_Val    M 3.897e10  chi2_F can   14.973 alt   19.065  halo    8.942  d raw  -4.091  p_best 1           used  -4.091  K2 ok
+  R_McK_F_Lia    M 1.968e10  chi2_F can  189.580 alt  192.448  halo  122.523  d raw  -2.868  p_best 1.13e-21  RESCALED used  -0.590  K2 ok
+  R_McK_F_Val    M 3.295e10  chi2_F can   62.932 alt   64.309  halo   25.192  d raw  -1.377  p_best 0.00894  RESCALED used  -0.853  K2 ok
+  R_Fly_L_Lia    M 2.808e10  chi2_F can   40.555 alt   46.502  halo   26.577  d raw  -5.947  p_best 0.402           used  -5.947  K2 ok
+  R_Fly_L_Val    M 4.016e10  chi2_F can   13.708 alt   17.513  halo    8.556  d raw  -3.805  p_best 1           used  -3.805  K2 ok
+  R_Fly_F_Lia    M 2.050e10  chi2_F can  190.272 alt  192.637  halo  120.884  d raw  -2.365  p_best 8.55e-22  RESCALED used  -0.485  K2 ok
+  R_Fly_F_Val    M 3.377e10  chi2_F can   63.686 alt   64.606  halo   24.633  d raw  -0.920  p_best 0.00754  RESCALED used  -0.563  K2 ok
+  median used -2.732 (median raw -3.418); rows nearer alt 0 / 12
+
+TALLIES OVER THE FIVE INDEPENDENT BLOCKS
+  block A: Delta chi2 raw   +1.097; best-footing p 0.297; not rescaled -> used   +1.097 (alt nearer)
+  block B: Delta chi2 raw   -3.418; best-footing p 0.0119; rescaled per row (section 2; p shown is the median-nearest row's) -> used   -2.732 (canonical nearer)
+  block C: Delta chi2 raw  +11.366; best-footing p 0.00266; RESCALED -> used   +1.916 (alt nearer)
+  block D: Delta chi2 raw   -2.100; best-footing p 2.75e-41; RESCALED -> used   -0.318 (canonical nearer)
+  block F: Delta chi2 raw   +0.422; best-footing p 0.261; not rescaled -> used   +0.422 (alt nearer)
+  (i)  sign tally: canonical nearer in 2 of 5, alt nearer in 3 of 5 (majority needs 3)
+  (ii) Delta chi2 (used) = +0.386; unscaled (information) = +7.366
+
+SENSITIVITIES (information; never change the word)
+  S1 B = FTG1's DR4MJ1 J3 (McMillan census band)                         Delta chi2   +1.670; can 2 / alt 3 of 5 -> rule would read LEVEL
+  S2 tilt as its own block (6 blocks)                                    Delta chi2   +0.386; can 3 / alt 3 of 6 -> rule would read LEVEL
+  S3 tilt left out (strict R-var)                                        Delta chi2   +1.317; can 2 / alt 3 of 5 -> rule would read LEVEL
+  S4 A2 = SPD1 H2 (footing-H0 distances; frozen word GRADER FAILED)      Delta chi2   +0.802; can 2 / alt 3 of 5 -> rule would read LEVEL
+  S4 A2 = SPD1 H1 P (TRGB/Ceph/SN distances, n 50)                       Delta chi2   +1.114; can 2 / alt 3 of 5 -> rule would read LEVEL
+  S4 A2 = QMD1 (QUMOND)                                                  Delta chi2   +0.150; can 2 / alt 3 of 5 -> rule would read LEVEL
+  S4 A2 = THK1 P3 (thick discs)                                          Delta chi2   -0.732; can 3 / alt 2 of 5 -> rule would read LEVEL
+  S5 F: alt on the Hubble-tied branch (p = 1), canonical flat            Delta chi2   +4.280; can 2 / alt 3 of 5 -> rule would read LEVEL
+  S6 B = lowest single row R_Lian_L_Lia (-6.318)                         Delta chi2   -3.201; can 2 / alt 3 of 5 -> rule would read LEVEL
+  S6 B = highest single row R_Fly_F_Lia (-0.485)                         Delta chi2   +2.633; can 2 / alt 3 of 5 -> rule would read LEVEL
+  S6 B = knife-edge single row R_Fly_L_Val (-3.805)                      Delta chi2   -0.688; can 2 / alt 3 of 5 -> rule would read LEVEL
+  S7 block C with rho = 0                                                Delta chi2   +0.892; can 2 / alt 3 of 5 -> rule would read LEVEL
+
+INFORMATION ROWS (never tallied)
+  G11c KiDS isolated A vs 1 (V3W, pre-P9; block D lenses)                               z +0.19 / +0.63; Delta chi2 -0.357
+  G10d QX18 ellipticals D (Kroupa) vs 0, CFG32-style error (NFW+stars masses)           z +1.22 / +1.33; Delta chi2 -0.281
+  A0ZB3 MUSE-DARK flat level median r vs 0, bootstrap CI only (NON-DIAGNOSTIC)          z -2.00 / -1.17; Delta chi2 +2.606
+  MWR1 reading B a0 1.17e-10 (same DR4 curve as B)                                      z -0.21 / -1.25; Delta chi2 -1.518
+  FTG1 variant (as FTG1 printed it): B: J4 (adds quasar glide), mean over 4 R0                              +5.870
+  FTG1 variant (as FTG1 printed it): B: curve alone (DR4MJ1 C, profile)                                     +0.702
+  FTG1 variant (as FTG1 printed it): B: curve alone (KDR4 chi2 at kappa = 1/2)                              +0.830
+  FTG1 variant (as FTG1 printed it): B: probe K alone (DR4MJ1)                                              +0.052
+  FTG1 variant (as FTG1 printed it): B: probe O alone (DR4MJ1)                                              +0.532
+  FTG1 variant (as FTG1 printed it): B: probe Q alone (DR4MJ1)                                              +5.888
+  FTG1 variant (as FTG1 printed it): C: DR4HIS2 M3 (all 20,527 pairs, empirical error) vs law-first anchor  -4.594
+  FTG1 variant (as FTG1 printed it): C: DR4CS1 C1 (3,591 pairs) vs H2                                       -1.105
+  FTG1 variant (as FTG1 printed it): C: block C, rho = 0 (raw)                                              -8.551
+  FTG1 variant (as FTG1 printed it): D: row 11 (XJ1 Ec3 early-type z, pre-P9)                               -0.761
+  FTG1 variant (as FTG1 printed it): row 25 (WLJ2 Ec3, pre-P9) T1 raw KiDS: 5.761 / 5.861 widths            -1.162
+  FTG1 variant (as FTG1 printed it): row 25 (WLJ2 Ec3, pre-P9) T3 Legacy: 1.857 / 2.233 widths              -1.538
+  FTG1 variant (as FTG1 printed it): row 25 (WLJ2 Ec3, pre-P9) T2 DES: 2.203 / 2.210 widths                 -0.031
+  G10a (QX11 README): rms 0.0560 @ U 0.58 / 0.0558 @ U 0.52, both PASS; no datum with an error (left out, rule (a))
+
+(iii) DIRECT MEASUREMENTS OF a0 (CFG493 + KDR4 per footing, FTG1's recipe; MWS1 ran it per census)
+  McMillan 2017 (halo-fitted, FTG1)    [canonical scan] log a0 -10.0159 +- 0.0592 (a0 9.641e-11); z vs 9.36e-11 +0.21, vs 1.13e-10 -1.17; kappa_canonical 0.5148 +- 0.0702 -> canonical nearer
+  McMillan 2017 (halo-fitted, FTG1)    [alt       scan] log a0 -10.0139 +- 0.0589 (a0 9.685e-11); z vs 9.36e-11 +0.25, vs 1.13e-10 -1.15; kappa_alt 0.4281 +- 0.0580 -> canonical nearer
+  N1 Lian+2025 total 2.61e10           [canonical scan] log a0 -9.8862 +- 0.0657 (a0 1.300e-10); z vs 9.36e-11 +2.17, vs 1.13e-10 +0.92; kappa_canonical 0.6941 +- 0.1051 -> alt nearer
+  N1 Lian+2025 total 2.61e10           [alt       scan] log a0 -9.8847 +- 0.0655 (a0 1.304e-10); z vs 9.36e-11 +2.20, vs 1.13e-10 +0.94; kappa_alt 0.5764 +- 0.0869 -> alt nearer
+  N2 star-count components 5.27e10     [canonical scan] log a0 -10.0085 +- 0.0584 (a0 9.806e-11); z vs 9.36e-11 +0.34, vs 1.13e-10 -1.06; kappa_canonical 0.5237 +- 0.0704 -> canonical nearer
+  N2 star-count components 5.27e10     [alt       scan] log a0 -10.0070 +- 0.0583 (a0 9.840e-11); z vs 9.36e-11 +0.37, vs 1.13e-10 -1.04; kappa_alt 0.4350 +- 0.0583 -> canonical nearer
+  N3 local anchor 3.85e10              [canonical scan] log a0 -9.9480 +- 0.0611 (a0 1.127e-10); z vs 9.36e-11 +1.32, vs 1.13e-10 -0.03; kappa_canonical 0.6020 +- 0.0847 -> alt nearer
+  N3 local anchor 3.85e10              [alt       scan] log a0 -9.9476 +- 0.0611 (a0 1.128e-10); z vs 9.36e-11 +1.33, vs 1.13e-10 -0.02; kappa_alt 0.4987 +- 0.0701 -> alt nearer
+  check: McMillan line reproduces FTG1's combined log a0 -10.0159: PASS
+  information: A0ZB3 flat-branch implied log a0 -10.1846 (canonical anchor) / -10.1845 (alt anchor) -> a0 6.54e-11 (NON-DIAGNOSTIC; systematic 0.7-0.9 dex)
+  information: MWR1 reading B 1.17e-10 (68 % 0.98-1.38e-10), canonical -1.25 sigma, alt -0.21 sigma (same DR4 curve as KDR4)
+  STATEMENT 'the level of a0 says canonical, the thin-disc field shape says alt': NOT SUPPORTED: (a) fails on the halo-free censuses; (b) fails (the tilt is not alt nearer)
+
+TWINS (pass mark: the wrong NEARER word in 0 of 20; the right word's rate is the power)
+  effective separations: D_B 1.054 (KDR4 on MWS1 census N3, total sigma 0.0779); D_D 1.606
+  (not run in the MUTATE pass)
+
+WORD: LEVEL  (Delta chi2 used +0.386; blocks canonical 2 / alt 3 of 5; controls K1 True, K2 True, K4 True; twins n/a)
+Information only. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Form B, rule 6 and P9 stay ADOPTED. Adopts nothing.
+Any footing choice is the owner's dated decision.
