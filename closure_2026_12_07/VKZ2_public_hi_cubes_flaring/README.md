@@ -1,0 +1,29 @@
+# VKZ2: public edge-on HI cubes for a self-fitted HI flaring test (follow-up to VKZ1's NOT EVALUABLE). Stage 1 word: GATE REACHED, 5 AVAILABLE (exactly on the line), stage 2 CAN BE PROPOSED
+
+kappa = 1/2 FITTED. Form B, rule 6 and P9 stay ADOPTED. Adopts nothing. Stage 1 is an availability audit only: no
+fit, no thickness, no K_z.
+
+- Criteria: `VKZ2_STAGE1_CRITERIA.md`, committed alone and pushed before any archive query.
+- Result, table and stage-2 proposal: `RESULT.md`.
+
+## In short
+
+- **The outside claim, partly true.** HALOGAS DR1 is public on Zenodo (DOI 10.5281/zenodo.3715549) and holds NGC 891,
+  4244, 4565 and 5023, but NOT NGC 4013.
+- **What counts.** All A1-A6 hold for 4 HALOGAS galaxies: NGC 891, IC 2233 (UGC 4278), NGC 5023 (UGC 8286) and
+  NGC 5229 (UGC 8550). Three of these are SPARC galaxies under their UGC names. The beam along the minor axis is
+  0.45-0.78 kpc.
+- **The fifth.** UGC 1281 comes from the Apertif DR1 archive. It is a public but UNCLEANED cube; its measured
+  dirty-beam main lobe is 27.6" x 14.6", so b_z <= 0.71 kpc. The galaxy is detected at S/N 18.
+- **What does not count.**
+  - NGC 4244 and NGC 4565 are well resolved but are not in SPARC (A5).
+  - NGC 5907's public cube has 20.6 km/s channels (A4) and a MARGINAL beam.
+- **Count: 5 against the gate of 5.** If the full 8.5 GB Apertif beam cube is counted in UGC 1281's data set, the
+  count is 4 and the word is NOT EVALUABLE. The search is a lower bound: CDS and HyperLEDA were refusing queries,
+  and WHISP has no live download route.
+- **Tools.** 3DBarolo 1.8 has a prebuilt macOS ARM binary. pyBBarolo is source-only and needs FFTW, cfitsio and
+  wcslib. TiRiFiC is built from source.
+- **Stage 2 estimate.** About 2-4 GB of data and about 10-30 CPU-hours. Mock-injection recovery decides whether the
+  dwarfs' thin HI layers are resolved well enough to give the test power.
+
+Lean: `VKZ2.lean` exit 0; `VKZ2_MUTATE.lean` exit 1 (`VKZ2_lean.out`, `VKZ2_MUTATE_lean.out`).
