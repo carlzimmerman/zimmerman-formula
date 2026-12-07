@@ -594,3 +594,17 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
 3. **What phase A needs.** About 6 GB more through DataLink (about 0.18 MB per star over the 34,666 planned stars not
    yet fetched). The ledger is at 89.88 GB, so finishing needs the cap at about 96 GB. Raising the cap, or counting
    the RV bulk bytes apart from phase A's cap, is the owner's call. Until then phase A holds; nothing is lost.
+
+## D-EA1-L17 (lead, owner decision 2026-12-07 about 01:28 UTC, read first-hand): the transfer cap is 100 GB; phase A resumes
+
+1. **Decision** `prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-12-07_DR4EA1_CAP_100GB.md`, committed alone before the code
+   (local afc0c3f4a8): "raid the cap i dont give a fuck", read as the 100 GB put to him.
+2. **Code.** `ea1a_fetch.py`: `CAP_BYTES` changes from 60e9 to 100e9, and the docstring, stop message and status line
+   now print the constant. No other line changes; the stand-in tests do not exercise the cap's value. Syntax checked.
+3. **Headroom.** The ledger is at 89.88 GB, leaving about 10.1 GB, against about 6.1 GB that phase A still needs (about
+   0.18 MB per star over 34,666 stars). If the cap were still reached before the planned stars are in, the driver must
+   not go on to S5 ("No, full run only"): the lead stops it, as in D-EA1-L16.
+4. **No bulk alternative.** ESA's epoch astrometry is 62 TB in all, and the remaining stars (20,000 random field stars,
+   5,109 controls and 9,557 catalogue stars) are spread over the sky. A bulk read would touch a large share of that,
+   far beyond 100 GB, so phase A stays on DataLink (anonymous, 2 connections). DataLink answered 503 at 01:27 UTC, so
+   the watchdog's failed-batch restarts apply.

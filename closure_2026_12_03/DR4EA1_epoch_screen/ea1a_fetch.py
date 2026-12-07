@@ -15,7 +15,7 @@ parses, and every returned source_id was requested; ids missing from a response 
 batch ('R' queue) and then recorded as without epoch data. HTTP 429: back-off 60 / 180 / 420 / 900 s (30 minutes in
 all), then STOP. An early connection reset with no byte (the service refusing a further concurrent request): back-off
 60 ... 1200 s (about 70 minutes in all), then STOP (DEPARTURES D-EA1-04). A login request (HTTP 401 / 403, or an HTML login page) STOPS at once. Other failures: up to 4 retries
-per batch with back-off, then STOP. STOP also when the transfer ledger (DataLink + bulk) would pass 60 GB, when free disk
+per batch with back-off, then STOP. STOP also when the transfer ledger (DataLink + bulk) would pass CAP_BYTES (100 GB), when free disk
 falls below 150 GB, or when the file STOP_REQUEST exists in the data directory. Resumable: manifest.jsonl.
 
 SPLIT (owner decision 2026-12-04 "Split batch 176", DEPARTURES D-EA1-L10): the batches listed in SPLIT only (phase A's A1
@@ -44,7 +44,7 @@ LEDGER = DATA / "transfer_ledger.json"
 STATUS = HERE / "fetch_status.txt"
 URL = "https://gea.esac.esa.int/data-server/data"
 UA = "datalink-epoch-client/1.0"
-CAP_BYTES = 60e9
+CAP_BYTES = 100e9                                       # owner 2026-12-07 (D-EA1-L17); was 60e9, then 90 GB for the RV bulk route
 MIN_FREE = 150e9
 MAX_IDS = 50
 WAIT_429 = (60, 180, 420, 900)
@@ -143,7 +143,7 @@ def do_batch(qname, k, ids, log, tag=""):
             raise Stop(f"free disk {free_bytes() / 1e9:.1f} GB < 150 GB")
         L = ledger()
         if L["datalink_bytes"] + L["bulk_bytes"] > CAP_BYTES - 50e6:
-            raise Stop(f"transfer cap: {(L['datalink_bytes'] + L['bulk_bytes']) / 1e9:.2f} GB of 60 GB used")
+            raise Stop(f"transfer cap: {(L['datalink_bytes'] + L['bulk_bytes']) / 1e9:.2f} GB of {CAP_BYTES / 1e9:.0f} GB used")
         code, size, wall, rc, err = request(ids, part, log)
         ledger_add_datalink(size)
         if code == 0 and size == 0 and wall < 60 and rc in (52, 56):
@@ -247,7 +247,7 @@ def write_status(pid, recs, t_start, n_total_planned, note=""):
         bps = sum(r["bytes"] for r in recent) / max(stars, 1)
     lines = [f"DR4EA1 phase A fetch status, {utc()}", f"PID {pid}", f"state {note or 'RUNNING'}",
              f"per queue (batches / stars / bytes): {json.dumps(by_q)}",
-             f"transfer ledger: DataLink {L['datalink_bytes'] / 1e9:.3f} GB, bulk {L['bulk_bytes'] / 1e9:.3f} GB, cap 60 GB",
+             f"transfer ledger: DataLink {L['datalink_bytes'] / 1e9:.3f} GB, bulk {L['bulk_bytes'] / 1e9:.3f} GB, cap {CAP_BYTES / 1e9:.0f} GB",
              f"free disk {free_bytes() / 1e9:.0f} GB (stop below 150 GB); data kept {dir_bytes(DATA) / 1e9:.2f} GB"]
     if rate:
         lines.append(f"rate this session {rate:.0f} stars/h; planned stars {n_total_planned:,}; projected finish {eta}; "
