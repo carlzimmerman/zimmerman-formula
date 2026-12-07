@@ -1,5 +1,7 @@
 # PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). Nothing here is the framework's theory.
 """PA11: is there a dark medium whose response to baryons is nu(y) = 1/(1 - exp(-sqrt y)) = 1 + n(sqrt y)?
+TARGET LABEL (D2): the RAR fitting function 1/(1 - exp(-sqrt y)), which is NOT the record's law (1/2 + sqrt(1/4 + 1/y)).
+PA11_TARGET=record (D2, information only) compares with the record's law and writes pa11_D2_record.*.
 Criteria: CRITERIA.md (committed alone, 48ef995e7d). Units in the shape runs: G = M = a0 = 1, r_M = 1, x = 1/r.
 PA11_MUTATE=1 compares every mechanism with the twin nu_mut(y) = 1/(1 - exp(-y)) and writes pa11_MUTATE.*.
 kappa = 1/2 FITTED. Footings never pooled. Adopts nothing."""
@@ -12,15 +14,20 @@ BANNER = ("PATH A, a quarantined lane: the no-particle rule is lifted here only 
           "Nothing here is the framework's theory.")
 HERE = os.path.dirname(os.path.abspath(__file__))
 MUT = os.environ.get("PA11_MUTATE", "0") == "1"
-TAG = "pa11_MUTATE" if MUT else "pa11"
+REC = os.environ.get("PA11_TARGET", "") == "record"   # D2: information only, compare with the record's law
+TAG = "pa11_MUTATE" if MUT else ("pa11_D2_record" if REC else "pa11")
+TARGET_LABEL = ("target = the RAR fitting function 1/(1 - exp(-sqrt y)), which is NOT the record's law"
+                + ("; THIS FILE (D2, information only, post criteria): compared with the record's law nu = 1/2 + sqrt(1/4 + 1/y)" if REC else "")
+                + ("; THIS FILE: mutation twin 1/(1 - exp(-y))" if MUT else ""))
 OUT = []
 def say(*a):
     s = " ".join(str(t) for t in a); OUT.append(s); print(s, flush=True)
-R = {"banner": BANNER, "mutate": MUT}
+R = {"banner": BANNER, "target_label": TARGET_LABEL, "mutate": MUT, "D2_record_law_run": REC}
 t0 = time.time()
 
 # ------------------------------------------------------------------ 0. identities (sympy + mpmath 40 digits)
-say("PA11", "MUTATE (target = 1/(1-exp(-y)))" if MUT else "main (target = 1/(1-exp(-sqrt y)))")
+say("PA11", "MUTATE (target = 1/(1-exp(-y)))" if MUT else ("D2 INFORMATION ONLY (target = the record's law 1/2 + sqrt(1/4 + 1/y))" if REC else "main (target = 1/(1-exp(-sqrt y)))"))
+say("LABEL:", TARGET_LABEL)
 x, y, r, M, a0, G = sp.symbols("x y r M a0 G", positive=True)
 nfun = 1 / (sp.exp(x) - 1)
 checks = {}
@@ -56,7 +63,13 @@ if not all(checks.values()):
 Y = np.logspace(-3, 2, 2001); X = np.sqrt(Y)
 def nu_law(yv): return 1.0 / (-np.expm1(-np.sqrt(yv)))
 def nu_twin(yv): return 1.0 / (-np.expm1(-yv))
-TGT = nu_twin(Y) if MUT else nu_law(Y)
+def nu_record(yv): return 0.5 + np.sqrt(0.25 + 1.0 / yv)
+TGT = nu_twin(Y) if MUT else (nu_record(Y) if REC else nu_law(Y))
+if REC:
+    xr_ = 2 * np.arcsinh(np.sqrt(Y) / 2)
+    say(f"  D2 identity record law = 1 + n(2 arsinh(sqrt(y)/2)): max rel diff {np.max(np.abs(1 + 1/np.expm1(xr_) - TGT) / TGT):.2e}")
+xo_ = np.log(TGT / (TGT - 1))
+say(f"  D2 note: any nu > 1 is 1 + n(x) with x = ln(nu/(nu-1)); check max rel diff {np.max(np.abs(1 + 1/np.expm1(xo_) - TGT) / TGT):.2e}")
 LT = np.log10(TGT)
 SLOPE_T = (LT[1] - LT[0]) / (np.log10(Y[1]) - np.log10(Y[0]))
 def D_of(nu_m):  # nu_m shape (..., 2001)
@@ -185,12 +198,14 @@ say("\nInverse test: is rho_target an equilibrium rho = rhoQ g32(exp(lnz - (s|Ph
 xx = X; nn = 1 / np.expm1(xx)
 if MUT:   # the twin's density: M_d = n(y) = n(x^2); rho = (1/(4 pi r^2)) dM_d/dr, r = 1/x
     n_t = 1 / np.expm1(xx**2); rho_tg = 2 * xx**5 * n_t * (n_t + 1) / (4 * np.pi)
+elif REC:  # numeric: M_d = nu - 1, rho = x^4 (-dM_d/dx) / (4 pi), r = 1/x
+    n_t = TGT - 1; rho_tg = xx**4 * (-np.gradient(n_t, xx)) / (4 * np.pi)
 else:
     n_t = nn; rho_tg = xx**4 * nn * (nn + 1) / (4 * np.pi)
 # Phi_d (G = M = 1): dPhi_d/dr = M_d / r^2 -> dPhi_d/dx = -n_t(x); integrate from the largest x (constant drops out)
 Phid = np.concatenate([[0.0], np.cumsum(0.5 * (n_t[1:] + n_t[:-1]) * np.diff(xx))])
 Phid = -(Phid - Phid[-1])
-if not MUT:
+if not MUT and not REC:
     chk = np.max(np.abs((Phid - Phid[-1]) - (np.log1p(nn) - np.log1p(nn[-1]))))
     say(f"  check: trapezoid Phi_d against sigma_*^2 ln nu, max difference {chk:.2e}")
 # Boltzmann limit, analytic: d ln rho/dx = 4/x - (2n+1) must equal (-s + beta n)/c: not possible (4/x term)
@@ -198,7 +213,7 @@ xs, cs_, bs_, ss_ = sp.symbols("x c beta s", positive=True)
 nS = 1 / (sp.exp(xs) - 1)
 lhs = sp.diff(sp.log(xs**4 * nS * (nS + 1)), xs)
 checks_inv = sp.simplify(lhs - (4 / xs - (2 * nS + 1))) == 0
-say(f"  Boltzmann limit: d ln rho_target/dx = 4/x - (2n+1) (sympy {'PASS' if checks_inv else 'FAIL'}); "
+if not REC: say(f"  Boltzmann limit: d ln rho_target/dx = 4/x - (2n+1) (sympy {'PASS' if checks_inv else 'FAIL'}); "
     "an equilibrium needs it equal to (-s + beta n)/c for all x; the 4/x term has no partner, so IS NOT (analytic).")
 rQs = np.logspace(-6, 4, 41); cs = np.logspace(-1.5, 1, 41); bs = np.linspace(0, 4, 41)
 inv = {}
@@ -329,7 +344,7 @@ def bose_far(par, sgn, bsg, r_max=2e3):
     l1, l2 = math.log(1e3) - 0.05, math.log(1e3) + 0.05
     sl = (math.log(np.interp(l2, ts, nu_r)) - math.log(np.interp(l1, ts, nu_r))) / (l2 - l1)
     return -0.5 * sl, float(np.interp(math.log(1e3), ts, nu_r))
-yv6 = np.array([1e-6 * 0.999, 1e-6 * 1.001]); tg6 = (nu_twin(yv6) if MUT else nu_law(yv6))
+yv6 = np.array([1e-6 * 0.999, 1e-6 * 1.001]); tg6 = (nu_twin(yv6) if MUT else (nu_record(yv6) if REC else nu_law(yv6)))
 tgt_slope6 = float(np.diff(np.log(tg6))[0] / np.diff(np.log(yv6))[0])
 I1 = {}
 for nm, v in list(rows.items()):
@@ -368,10 +383,10 @@ top = max((v["word"] for v in mech.values()), key=lambda w: order[w])
 lane = {"REPRODUCES THE FORM": "A MECHANISM REPRODUCES THE FORM", "REPRODUCES THE LOW-ACCELERATION LIMIT ONLY": "LOW-ACCELERATION LIMIT ONLY",
         "DOES NOT": "NONE"}[top]
 R["lane_word"] = lane
-say(f"LANE WORD{' (MUTATE)' if MUT else ''}: {lane}")
+say(f"LANE WORD{' (MUTATE)' if MUT else (' (D2 INFORMATION ONLY, against the record law; not a word)' if REC else '')}: {lane}")
 
 # ------------------------------------------------------------------ kill tests on the target form (information; graded only for a REPRODUCES mechanism)
-if not MUT:
+if not MUT and not REC:
     MSUN = 1.98847e30; KPC = 3.0856775814913673e19; AU = 1.495978707e11
     kt = {}
     for f, a0v in A0.items():
