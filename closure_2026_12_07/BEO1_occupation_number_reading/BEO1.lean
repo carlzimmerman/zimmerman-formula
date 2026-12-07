@@ -61,6 +61,7 @@ theorem I0_core (u w : ℝ) (hu : 0 < u) (hw : 0 ≤ w) (hw2 : w ^ 2 = 1 + u ^ 2
   have h1 : (2 * u) ≠ 0 := by positivity
   have h2 : 2 * u * (u + w) ≠ 0 := by positivity
   field_simp
+  nlinarith [hd]
 
 theorem I0_law (u : ℝ) (hu : 0 < u) :
     1 / 2 + Real.sqrt (1 / 4 + 1 / (4 * u ^ 2)) = (u + Real.sqrt (1 + u ^ 2)) / (2 * u) := by
@@ -69,4 +70,3 @@ theorem I0_law (u : ℝ) (hu : 0 < u) :
     ring
   rw [h4, Real.sqrt_div' _ (by positivity : (0:ℝ) ≤ (2 * u) ^ 2), Real.sqrt_sq (by positivity : (0:ℝ) ≤ 2 * u)]
   field_simp
-  ring

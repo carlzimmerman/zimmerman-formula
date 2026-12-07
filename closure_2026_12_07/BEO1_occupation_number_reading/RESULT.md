@@ -1,4 +1,4 @@
-BEO1 WORDS: A IDENTITIES HOLD (Python, 40 digits; mutation bites), Lean NOT CERTIFIED (Mathlib package deleted during compile, see below) / B PARTLY KNOWN (provisional) / C1 NO WORD (mutation M1 fails: shuffled g_N also reads PINNED AT ONE), both footings / C2 NO POWER, both footings / C3 NO POWER (K3 fails), both footings.
+BEO1 WORDS: A IDENTITIES HOLD (Python, 40 digits; mutation bites), Lean exit 0 and mutate exit 1 after the Mathlib restore (see the update below) / B PARTLY KNOWN (provisional) / C1 NO WORD (mutation M1 fails: shuffled g_N also reads PINNED AT ONE), both footings / C2 NO POWER, both footings / C3 NO POWER (K3 fails), both footings.
 
 # BEO1 RESULT: reading the law's boost as an occupation number of field modes, and the fugacity family
 
@@ -34,6 +34,14 @@ redundant tactic). On the second compile, the system git refused every command u
 and failed to clone it again. compile.txt exit=1. BEO1_MUTATE.lean was not compiled (compile_MUTATE.txt). The shared
 Mathlib package needs restoring before any lane can compile Lean; that needs an owner action (accept the Xcode licence),
 then a Mathlib clone at the manifest revision and `lake exe cache get`.
+
+**Update, 2026-12-07, by the coordinating session (after the result commit).** The Mathlib package was restored at the
+manifest revision 85e3a25e00 with a working git first on the PATH (`lake exe cache get`; the compiled files came from
+the local cache, none were downloaded). Two proof endings were then fixed in `BEO1.lean`: `I0_core` needed a closing
+`nlinarith [hd]` after `field_simp`, and the last `ring` of `I0_law` had no goal left. **BEO1.lean now compiles: exit 0,
+seven theorems, no `sorry`. BEO1_MUTATE.lean: exit 1** (`compile.txt`, `compile_MUTATE.txt`, run 3 appended). So I1, I2,
+I3, the saturation bound and I0 are certified in Lean; I4 to I8 stay Python-only. No word of parts B or C changes. Any
+`lake` run must have a working git first on the PATH until the licence is accepted, or the package is deleted again.
 
 ## Part B: prior art (PRIOR_ART.md, provisional)
 
