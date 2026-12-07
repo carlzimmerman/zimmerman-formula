@@ -33,3 +33,30 @@ the grid top). It is POST-RESULT. It can change K5's verdict and the row numbers
 the label "via D1 (post-result)".
 
 kappa = 1/2 and 5.41 FITTED. Adopts nothing.
+
+## D2 (POST-RESULT, 2026-12-07): radial grid raised from 400 to 3200 points; K5 compares 3200 with 6400
+
+**What happened in the D1 run.** That run is kept as `pa13_D1_run.out`, `pa13_D1_run.json`,
+`pa13_twins_D1_run.json` and `run_D1.log`, with the script as `pa13_D1_run.py`.
+- No halo acceleration was <= 0.
+- K5 still missed: 0.115 dex against 0.002.
+- K7 again passed the planted fail (0.0567, U 0.62).
+- Every SPARC row read NOT EVALUABLE again. That word stands as the D1 run's word.
+
+**Diagnosis.** This was run in a scratch script outside the repo. It used the same code with only the grid size changed.
+- For B0, M-DM, Z, the pooled rms is 0.181078 at 400 points and 0.181081 at 800, 1600 and 3200 points.
+- The largest grid difference in g_halo falls to 0.115, then 0.032, then 0.0065 dex at 400/800, 800/1600 and 1600/3200,
+  so it converges roughly as n^-2.
+- In every case the largest difference sits in NGC7793, at radii where g_halo / g_B is about 3e-5. That is the edge of
+  the evacuated zone, where the escape fraction switches from 0 to 1 over a narrow range of radius.
+
+**Change.**
+- RG = geomspace(1e-3, 300 kpc, 3200) for every row, twin, control and information number.
+- K5 compares 3200 with 6400 points, at the frozen tolerance of 0.002 dex.
+- Nothing else changes. K1 to K7 keep their frozen tolerances, and the words follow criteria section 4.
+- Any word read through this run carries the label "via D1 + D2 (post-result)".
+
+**Disclosed.** This is a resolution change only. No tolerance, physics input or word rule moves. It is written after
+two runs printed every row, so it is POST-RESULT.
+
+kappa = 1/2 and 5.41 FITTED. Adopts nothing.
