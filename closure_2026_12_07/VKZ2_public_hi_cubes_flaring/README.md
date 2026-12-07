@@ -1,4 +1,25 @@
-# VKZ2: public edge-on HI cubes for a self-fitted HI flaring test (follow-up to VKZ1's NOT EVALUABLE). Stage 1 word: GATE REACHED, 5 AVAILABLE (exactly on the line), stage 2 CAN BE PROPOSED
+# VKZ2: public edge-on HI cubes for a self-fitted HI flaring test (follow-up to VKZ1's NOT EVALUABLE). Stage 2 word: AQUAL PREFERRED on both footings (sample of 5, gate reached 5/5, C4 6/6), every row flagged NEITHER DESCRIBES THE DATA
+
+## Stage 2 (`RESULT_STAGE2.md`)
+
+- **Set-up.** Criteria `VKZ2_STAGE2_CRITERIA.md` and departures D1-D4 were committed before any fit. The data manifest
+  is `VKZ2_STAGE2_DATA_MANIFEST.md`.
+- **Gate: 5 of 5 galaxies pass mock recovery.** Resolved rings: NGC 891 9, UGC 4278 9, UGC 8286 10, UGC 8550 9,
+  UGC 1281 6 (dirty beam). The strict A6 reading gives 4.
+- **Power.** C4 recovers both planted answers in 6 of 6 realizations.
+- **Words.**
+  - Sample, both footings: AQUAL PREFERRED.
+  - Per galaxy, canonical: AQUAL PREFERRED x 4, and UGC 1281 DEGENERATE (NON-THERMAL PRESSURE).
+  - Per galaxy, alt: AQUAL PREFERRED x 3, UGC 4278 DEGENERATE (NON-THERMAL PRESSURE), and UGC 1281 DEGENERATE (WITH
+    OBLATE HALOS).
+  - The best halo is always the flattest, q = 0.5.
+- **Flag on every row: NEITHER DESCRIBES THE DATA.** chi2/N is 10-9000, because the mock-recovery errors measure noise,
+  not model error. With errors scaled post-result, the sample still reads Dmin 23.6 canonical and 22.9 alt; leaving
+  out any one galaxy gives at least 10.2.
+- **Checks.** MUTATE passes. Lean: `VKZ2S2.lean` exits 0 and `VKZ2S2_MUTATE.lean` exits 1.
+- **Expectation.** The stated guess (NOT EVALUABLE, or HALO PREFERRED) was wrong.
+
+## Stage 1
 
 kappa = 1/2 FITTED. Form B, rule 6 and P9 stay ADOPTED. Adopts nothing. Stage 1 is an availability audit only: no
 fit, no thickness, no K_z.
