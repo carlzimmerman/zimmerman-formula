@@ -10,7 +10,7 @@ import os, re, subprocess, sys
 import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-PIN = "61997d6a42990b4a2acd200e9410551ec6909e12"          # origin/main after the G16 decision (2026-12-07)
+PIN = "e8f0699cee33b079acc8dc5f52acacd1aa259925"          # origin/main after decision 12-07n (2026-12-07)
 DOC = os.path.join(HERE, "FORM_B_RELATIVISTIC_THEORY.md")
 MUT = "--mutate" in sys.argv; OUT = []; N = [0, 0]
 def P(s): print(s); OUT.append(s)
@@ -78,7 +78,9 @@ Q = [("R01", CF, "The metric, one clock field that picks a slicing, and a polari
      ("R47", "closure_2026_11_30/SSG1_screened_star_superposition/RESULT.md", "only 7e-6 to 3e-5 of x0"),
      ("R48", "closure_2026_12_05/FCL1_form_c_closure_statement/FORM_C_CLOSURE_STATEMENT.md", "**Form C is CLOSED in the member sense: every member written and graded fails at a named wall, on both footings.**"),
      ("R49", "closure_2026_12_07/OWNER_DECISION_2026-12-07l_PULSAR_VERTICAL_FIELD_ROW.md", "**G16, the Milky Way's off-plane (vertical) field from pulsar line-of-sight accelerations: FAILS on both footings.**"),
-     ("R50", "closure_2026_12_07/OWNER_DECISION_2026-12-07l_PULSAR_VERTICAL_FIELD_ROW.md", "**10 PASSES / 6 FAILS / 1 NOT DECIDED over seventeen rows**")]
+     ("R50", "closure_2026_12_07/OWNER_DECISION_2026-12-07l_PULSAR_VERTICAL_FIELD_ROW.md", "**10 PASSES / 6 FAILS / 1 NOT DECIDED over seventeen rows**"),
+     ("R51", "closure_2026_12_07/OWNER_DECISION_2026-12-07n_G16_NOT_DECIDED_FOR_FORM_B.md", "**G16, the Milky Way's off-plane (vertical) field from pulsar line-of-sight accelerations: NOT DECIDED for form B on both footings.**"),
+     ("R52", "closure_2026_12_07/OWNER_DECISION_2026-12-07n_G16_NOT_DECIDED_FOR_FORM_B.md", "**10 PASSES / 5 FAILS / 2 NOT DECIDED over seventeen rows**")]
 
 doc = open(DOC).read(); doc_flat = re.sub(r"\s+", " ", doc)
 def in_doc(s):

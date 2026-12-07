@@ -228,20 +228,30 @@ G6, G7, G9, G12, G14 (9). FAILS: G0, G2, G8, G10, G11, G13 (6)." [R32]
   review.
 - The frozen table is left as committed.
 
-**Note 2026-12-07: a seventeenth row, G16.** The owner added it on 2026-12-07 (`closure_2026_12_07/OWNER_DECISION_2026-12-07l_PULSAR_VERTICAL_FIELD_ROW.md`):
-"**G16, the Milky Way's off-plane (vertical) field from pulsar line-of-sight accelerations: FAILS on both footings.**"
-[R49]
-- Three things are always printed beside it:
-  - the frozen flag NEITHER DESCRIBES THE DATA (chi^2 per pulsar 31 to 41 for every model);
-  - its size, about 2 to 4 sigma against the exact-field reading of the law off the plane;
-  - that it was made a gate after it had been graded.
-- **Scope (lane author's note, 2026-12-07).** G16 graded only the exact-field reading. It did not grade form B's
-  vertical bracket (decision 2026-11-24b: RM-v, RM-phi, PD, kill-only). On that bracket RKZ2 reads NO VERDICT for
-  form B. See `closure_2026_12_07/PSR1_pulsar_line_of_sight_accelerations/G16_SCOPE_NOTE_2026-12-07.md` and
-  `closure_2026_12_07/RKZ2_vertical_bracket_halo_free_rows/RESULT.md`. G16's word and the counts stand until the owner
-  decides how it should read.
-- The tally over seventeen rows becomes "**10 PASSES / 6 FAILS / 1 NOT DECIDED over seventeen
-  rows**" [R50]. The sixteen frozen gates' counts above are unchanged.
+**Note 2026-12-07: a seventeenth row, G16 (pulsars).**
+- **How it was added.** The owner added it by decision 12-07l
+  (`closure_2026_12_07/OWNER_DECISION_2026-12-07l_PULSAR_VERTICAL_FIELD_ROW.md`):
+  "**G16, the Milky Way's off-plane (vertical) field from pulsar line-of-sight accelerations: FAILS on both footings.**"
+  [R49] That decision stays as written.
+- **How it reads now.** Its word was changed by decision 12-07n
+  (`closure_2026_12_07/OWNER_DECISION_2026-12-07n_G16_NOT_DECIDED_FOR_FORM_B.md`, the owner's "Yes, change it"):
+  "**G16, the Milky Way's off-plane (vertical) field from pulsar line-of-sight accelerations: NOT DECIDED for form B on
+  both footings.**" [R51]
+- **Why.** Form B does not fix the cold component's shape around a disc. By the decision of 2026-11-24 a vertical row
+  is scored kill-only on a bracket of three readings, and PSR1 graded only one of them. RKZ2 and RKZ3 read the bracket
+  as NO VERDICT. The row now reads as in `closure_2026_12_07/PSR1_pulsar_line_of_sight_accelerations/G16_ROW_2026-12-07n.md`.
+- **Always printed beside it:**
+  1. The exact-field (disc-hugging) reading alone FAILS on both footings. It carries the flag NEITHER DESCRIBES THE DATA
+     (chi^2 per pulsar 31 to 41 for every model), and its size is about 2 to 4 sigma.
+  2. The round reading was read on the pulsars only after the result.
+  3. NOT DECIDED is not PASSES. Of the three readings only the exact field solves a field equation, and no equation of
+     the record produces a round reading. Section 7's isolated-galaxies row says why: at P9 no static solution of the
+     action yields the law in galaxies.
+  4. The row was made a gate after it had been graded, and its word has been changed once.
+- **Tally by decision:** "**10 PASSES / 5 FAILS / 2 NOT DECIDED over seventeen rows**" [R52].
+  - FAILS: G0, G2, G10, G11, G13. NOT DECIDED: G15, G16.
+  - Decision 12-07l's "**10 PASSES / 6 FAILS / 1 NOT DECIDED over seventeen rows**" [R50] is superseded.
+  - The sixteen frozen gates' counts above are unchanged.
 
 ## 8. Limits stated with the theory
 
@@ -350,7 +360,7 @@ It gives a defined prediction in every regime:
 - galaxies follow the law inside the third caustic, by rules 4 and 6 at P9;
 - the cosmology is dust at 5.41 times the baryons.
 
-By decision, it passes 10 of the 16 frozen gates and fails 5. The seventeenth row, G16 (pulsars), FAILS, for 6 fails over 17 rows. G8 PASSES by the owner's package, graded by one global time,
+By decision, it passes 10 of the 16 frozen gates and fails 5. The seventeenth row, G16 (pulsars), reads NOT DECIDED for form B (its exact-field reading alone FAILS), for 10 / 5 / 2 over 17 rows. G8 PASSES by the owner's package, graded by one global time,
 with the light-cone FAILS printed beside it (criterion chosen after grading). The 5 fails are:
 - G0, because rules 5 and 6 are rules, not solutions of the action, and rule 6 is not constructible in its family
   (member sense);
@@ -359,7 +369,7 @@ with the light-cone FAILS printed beside it (criterion chosen after grading). Th
 - G11, KiDS lensing beyond 0.5 Mpc;
 - G13, the outer cluster shear.
 
-One gate, G15, is NOT DECIDED. No registered prediction has come true. The record says the missing step is a derivation,
+One gate, G15, is NOT DECIDED, and so is the added row G16. No registered prediction has come true. The record says the missing step is a derivation,
 not a measurement.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 ADOPTED. Adopts nothing.
