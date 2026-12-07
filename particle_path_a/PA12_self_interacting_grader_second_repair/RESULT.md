@@ -85,6 +85,46 @@ Zero-scatter rows: free-Upsilon rms / U, then fixed-Upsilon rms; the 0.0660 line
   Upsilon 0.5. These are rms of log g residuals at zero halo scatter, not a scatter of halo draws, so they are not the
   same quantity.
 
+## Departure D1 (POST RESULT): pointwise T6, then the Monte Carlo
+
+`DEPARTURE_D1_T6_POINTWISE.md` was committed alone (c505793191) before any new number. It answers a request the owner
+relayed from Neon, an outside model, through the coordinating session. It changes a trust check AFTER that check
+failed, and the read is NOT blind. The frozen word above stands; the D1 word is reported beside it.
+Run: `pa12_d1.py` -> `pa12_d1_A.out` / `.json`, `cache/D1_T6.json`, `cache/MC.json`, `run_D1.log`. Lean `PA12_D1.lean`
+exit 0, `PA12_D1_MUTATE.lean` exit 1.
+
+| T6 | what it tests | result |
+|---|---|---|
+| old (frozen) | does the pooled score depend on sigma? sigma x 10 must move the free-Upsilon rms >= 5 % | 0.0968 -> 0.0986, 1.9 %: **FAIL** |
+| new (D1) | does the model curve depend on sigma? RMS over all 1664 half-A points of \|Delta log10 g_pred\| at fixed Upsilon 0.5, >= 0.03 dex | S = 0.0701: **PASS** (MUTATE sigma x 1: S = 0, fails as it must) |
+
+The new T6 is weaker: it passed while the score stays nearly blind to sigma. With it, every other check as above, and T2
+on the DS2 rows, the grader counts as trusted under D1. The Monte Carlo ran on the 8 DS2 rows (20 draws, seeds 7000 + k).
+The DS1 rows stay NOT EVALUABLE row by row (T2).
+
+| DS2 row | Z free / U, fixed | MC median free [16, 84] U | MC median fixed [16, 84] | MC pass (G* / free only) | MC solved | word Z, MC |
+|---|---|---|---|---|---|---|
+| M-DM none | 0.1119 / 0.44, 0.2019 | 0.1164 [0.1044, 0.1277] 0.43 | 0.2207 [0.2001, 0.2346] | 0 / 0 of 20 | 100.00 % | FAILS, FAILS |
+| M-DM AC | 0.1141 / 0.30, 0.2660 | 0.1281 [0.1105, 0.1396] 0.30 | 0.2790 [0.2486, 0.2978] | 0 / 0 | 99.82 % | FAILS, FAILS |
+| M-Du none | 0.0968 / 0.57, 0.1737 | 0.1020 [0.0910, 0.1083] 0.59 | 0.1881 [0.1743, 0.2020] | 0 / 0 | 100.00 % | FAILS, FAILS |
+| M-Du AC | 0.0912 / 0.37, 0.2218 | 0.0991 [0.0883, 0.1092] 0.36 | 0.2338 [0.2085, 0.2522] | 0 / 0 | 99.98 % | FAILS, FAILS |
+| B-DM none | 0.1189 / 0.43, 0.2505 | 0.1234 [0.1129, 0.1336] 0.42 | 0.2647 [0.2476, 0.2841] | 0 / 0 | 100.00 % | FAILS, FAILS |
+| B-DM AC | 0.1198 / 0.30, 0.3117 | 0.1321 [0.1140, 0.1431] 0.30 | 0.3250 [0.2943, 0.3460] | 0 / 0 | 99.83 % | FAILS, FAILS |
+| B-Du none | 0.1026 / 0.56, 0.2146 | 0.1077 [0.0985, 0.1124] 0.58 | 0.2265 [0.2140, 0.2405] | 0 / 0 | 100.00 % | FAILS, FAILS |
+| B-Du AC | 0.0949 / 0.35, 0.2639 | 0.1016 [0.0898, 0.1114] 0.35 | 0.2755 [0.2520, 0.2945] | 0 / 0 | 99.98 % | FAILS, FAILS |
+
+**Word under D1 (both footings; halo rows use no a0): NO REGISTERED DS ROW PASSES ON HALF A.** The frozen word without
+D1 stays NOT EVALUABLE (grader not trusted).
+
+- The fail does not hang on G*'s fixed-Upsilon part, which form B also fails. With Upsilon free, under T2.SPARC alone,
+  every DS2 row also fails: lowest zero-scatter 0.0912; lowest Monte Carlo median 0.0991; 0 of 20 draws pass in any row.
+- The lowest Monte Carlo 16th percentile is 0.0883. Form B on the same galaxies: 0.0507 / 0.0517.
+- The outside claim of 0.167 dex scatter, unverified and not adopted: the DS2 (3 cm^2/g, velocity-dependent) Monte Carlo
+  medians read 0.099 to 0.132 dex with Upsilon free and 0.188 to 0.325 at fixed Upsilon 0.5. These are rms of the grader's
+  log g residuals, not the outside model's statistic, so the two are not like for like. The claim is neither confirmed
+  nor matched here.
+- The caveat goes with this word: it is graded by a gate whose rms barely depends on the cross section for these inputs.
+
 ## Owner's condition
 
 The medium must be unlike baryonic matter. DS meets this if its scattering mediator is not a standard-model field and
