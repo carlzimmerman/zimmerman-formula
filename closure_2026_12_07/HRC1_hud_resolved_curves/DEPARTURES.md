@@ -49,4 +49,53 @@ Every row and every class mean is also reported against bare Newtonian baryons: 
 same radius, same errors, so the result says whether the resolved galaxies sit near the law, near the baryons alone,
 or between. Delta_N carries no word.
 
+## D1 (POST-RESULT; committed alone before any non-UDG row is transcribed or graded): same-paper control from Siljeg+2024
+
+Asked by the coordinating session after RESULT (e30f971272) because D-pre.1 returned n_ctrl = 0. Source: the
+already-fetched `raw/2409.18825` (no new fetch). The frozen HRC1 words and the D-pre.1 control word (NOT EVALUABLE,
+n_ctrl = 0) stand. D1's rows are printed beside them and never replace them.
+
+**What I already saw (not blind).** While transcribing the seven UDG rows I had on screen the whole of the paper's
+"HI parameters and kinematics" table (every row's i, R_out and V_circ), its "Global properties" table (D, M_HI, M_star
+for all 24) and the starred rows of its optical table. I read the paper's headline that its standard dwarfs lie on the
+SPARC BTFR and its UDGs are "slightly offset". The HRC1 RESULT is known: the seven Siljeg UDG rows read
+-0.52, -0.07, -0.30, -0.26, -0.12, -0.43, -0.20 (canonical). No non-UDG Delta has been computed.
+
+**Sample.** Every galaxy in Siljeg+2024's kinematic table (tab:HI_par) with a tabulated V_circ that the paper does NOT
+mark as a UDG (the "*" of its optical table), and for which the paper tabulates the inputs the seven used (D, M_HI,
+M_star, i with errors, R_out, V_circ with errors, R_e,r). One row per galaxy. Rows the paper flags unreliable
+(dagger) are kept; results are also given without them. A row missing any of these inputs is dropped and listed.
+
+**Pipeline.** Byte-for-byte the treatment of the seven: hrc1.py's functions unchanged (mass model, law, corners, s_row);
+speed = the paper's V_circ; D error 15 % (table note); R_d = R_e,r / 1.678; R_HI from the HI mass-size relation;
+asymmetric errors: mean of the two sides, or the one side given; tilt errors side by side with the 3 deg floor. No new
+choices.
+
+**Statistics (both footings; each against the law and against bare Newtonian baryons).** M_ctrl = weighted mean of
+the controls, E_ctrl = combined error built exactly as HRC1's E (random max(sqrt(1/sum w), SD/sqrt n), systematic =
+largest corner shift of the weighted mean). UDG side U7 = the seven Siljeg UDG rows, same construction.
+d = M(U7) - M_ctrl, error e_d = sqrt(E(U7)^2 + E_ctrl^2) (each side keeps its own systematic term; conservative).
+Also: controls restricted to the range [min, max] of log10 g_N(R_out) (central mass model, canonical) spanned by the
+seven; and, as information, (all 15 HRC1 rows) minus controls. Against Newtonian baryons the same with Delta_N and
+random errors only.
+
+**Words.** Control word: n_ctrl < 5 -> NOT EVALUABLE; |M_ctrl| <= 0.15 -> CONTROLS ON THE LAW;
+M_ctrl <= -0.15 and M_ctrl + 2 E_ctrl < -0.05 -> CONTROLS LOW TOO; otherwise MIXED.
+Difference word: NOT EVALUABLE if the control word is; SAME METHOD, DIFFERENT MISS if |d| > 0.15 and |d| >= 2 e_d;
+otherwise NO DIFFERENCE DETECTED. The frozen pair of words is the all-controls set on each footing; the range-matched
+set and the without-dagger set are information.
+
+**Planted checks (before the word is read; 1000 draws, seed 20261208, each row's own s_row).** (i) Both sets on the law:
+the difference word must be NO DIFFERENCE DETECTED in >= 95 %, else the difference word is NOT EVALUABLE.
+(ii) -0.30 dex planted on the seven: the detection rate (SAME METHOD, DIFFERENT MISS) is the power; if under 50 %, a
+NO DIFFERENCE DETECTED word is printed as NO DIFFERENCE DETECTED (LOW POWER).
+
+**Information rows (no word): AGC 114905 at the text values of MP2022 (2112.00017) and MP2024 (2404.06537)**, speed,
+tilt, radius, distance and masses as those papers state them in their own text; if a needed number is not stated
+numerically, the row is skipped and that is said. No number from any third-party summary.
+
+**Outputs.** `python3 -I -B hrc1_d1.py` (imports hrc1.py's functions read-only by executing its source up to its controls
+section) -> hrc1_d1.out / .json / hrc1_d1_table.csv; `--mutate` (nu = 1) -> hrc1_d1_MUTATE.*; hrc1.out / hrc1.json stay
+byte-identical. The mutation must move M_ctrl by > 0.10 dex.
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
