@@ -99,6 +99,13 @@ gravitationally (through chi in the field equation), carries no electromagnetic 
 baryons and has no mirror-sector content. The condition is met as specified. Its density inside bound systems is set
 to zero in this lane, so its own mass plays no part in any graded number.
 
+## Lean
+
+`PA9.lean` checks every word above from the printed numbers (arithmetic only, no sorry, no axiom): exit 0
+(`compile.txt`). `PA9_MUTATE.lean` moves alt S2's E mean 0.1723 -> 0.1423 and fails as it must: exit 1
+(`compile_MUTATE.txt`). Run: `cd fable_independent_2026/lean_2026 && lake env lean
+../../particle_path_a/PA9_kinetic_polarization_kill_test/PA9.lean`.
+
 ## Verified / inferred
 
 Verified: every number above (one run, fixed seeds). Inferred, not checked: that sigma_m^2 = V_c^2 / 2 is the right
