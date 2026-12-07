@@ -107,3 +107,14 @@ below G10a's U window, so MI's G10a reads FAILS on alt (known from QX11, restate
 ## Not covered
 QUMOND not re-run (QMD1 tracks AQUAL); thicker discs (THK1) not re-run with T_BM; no MI theory is built, solved or graded
 beyond circular orbits; lensing and wide-binary MI costs are cited from the record, not recomputed.
+
+## RESULT (appended after the run; the text above is unchanged)
+Controls KM1 (Kuzmin: exact vs g_BM 0.0047, radial-only 0.1456), KQ1 (0), KQ2, KB1, KQ4 (2.3e-14 / 0) pass, and the
+mutation bites (+0.65 to +0.70; planted share 0.5000). KL fails for row S (0.2131) and passes for row Z (0.0031).
+FROZEN WORDS: part A GRADER FAILED. Via D1 (POST RESULT, DEPARTURES.md), row Z is trusted. It reads VERTICAL NORM
+EXPLAINS MOST (share 0.847 canonical / 0.843 alt; Neon's ~95 % NOT CONSISTENT by a hair). g_BM DOES NOT REPRODUCE the
+exact tilt on canonical (+0.270 vs +0.170) and REPRODUCES AT THE LINE on alt (+0.120 vs +0.090, a tie on the 0.01 grid;
+float word DOES NOT). Row S (not trusted): share 1.37, tilt +0.340 / +0.240.
+MI circular orbits = algebraic law, reproduced: +0.020 / -0.020 (G10b passes both); G10a alt U 0.44 FAILS (restated).
+MI's costs are cited from the record (lensing 21 sigma; G5, G11c, the screening rows, G8). See README.md.
+Lean exit 0 / MUTATE exit 1. Adopts nothing.

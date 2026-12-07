@@ -1,0 +1,66 @@
+MIN1 vertical-field norm (BM95) vs QX8's exact field; MI circular-orbit control. kappa = 1/2 FITTED; not theory closed; footings never pooled. Adopts nothing.
+KM1 Kuzmin (QX8 KA3 set-up): exact vs g_BM max rel 0.0047 (<= 0.02); vs radial-only algebraic 0.1456 (> 0.02); 2 pi G Sigma = g_z(0+) to 2.2e-16; row S |g_N| vs analytic 2.2e-16 -> PASS
+KM2 Miyamoto-Nagai b/a 0.05 (info), V_exact/V_model - 1 at R 1, 2, 4, 8, 16 kpc:
+    alg  : -0.1253, -0.0609, -0.0244, -0.0079, -0.0022
+    rowS : +0.0432, +0.0155, +0.0012, -0.0007, -0.0003
+    rowZ : -0.0203, -0.0185, -0.0104, -0.0039, -0.0012
+    log10(g/g_alg): exact -0.1162, -0.0545, -0.0214, -0.0069, -0.0019 | row S -0.1530, -0.0679, -0.0225, -0.0062, -0.0016 | row Z -0.0984, -0.0383, -0.0124, -0.0035, -0.0009
+KQ4 gas weights recovered max rel 2.3e-14 (1e-8); disc Sigma deposit vs QX8 M_disk max rel 0.0e+00 (1e-12) -> PASS
+
+=== canonical (a0 9.3603e-11)
+KQ1 rebuilt components + exact_T vs QX8 parts (galaxies (0, 60, 120)): max |dT| 0.0e+00 (1e-6) -> PASS
+KQ2 exact field (QX8 parts): t +0.170000 (QX11 +0.170000), S 0.056047 -> PASS
+KB1 = KQ3 MI circular orbits (= algebraic law on catalogue g_NR): t +0.020000 (QX11 law +0.020000), S 0.054087 @ U 0.52 (QX11 0.054087 @ 0.52) -> PASS
+KL ladder 240x72 vs 160x48 on 12 galaxies: max |dT_BM| row S 0.2131, row Z 0.0031 (0.005) -> FAIL
+  exact field (QX8)                  n 175  S exact 0.0560 @ U 0.58 (PASSES)  | law 0.0541 @ 0.52
+                                     tilt exact +0.170 (boot sd 0.126; U lo 0.710 n 47, hi 0.540 n 53) -> TILT FAILS, NOT RESOLVED  | law +0.020
+  MI circular = algebraic (KB1)      n 175  S exact 0.0541 @ U 0.52 (PASSES)  | law 0.0541 @ 0.52
+                                     tilt exact +0.020 (boot sd 0.100; U lo 0.550 n 47, hi 0.530 n 53) -> TILT PASSES, NOT RESOLVED  | law +0.020
+--- row S (2 pi G Sigma_disc)
+  share s = median T_BM/T over 1802 points (T < -0.01, U 0.50): 1.372 [IQR 1.047, 1.744]; median remainder T - T_BM +0.0187
+  by SBdisk(R_1) class: [0,50) 1.499 (n 405); [50,200) 1.457 (n 521); [200,1000) 1.187 (n 556); [1000,1e+09) 1.320 (n 320)
+  g_BM row S                         n 175  S exact 0.0564 @ U 0.62 (PASSES)  | law 0.0541 @ 0.52
+                                     tilt exact +0.340 (boot sd 0.149; U lo 0.890 n 47, hi 0.550 n 53) -> TILT FAILS, NOT RESOLVED  | law +0.020
+  FROZEN WORDS: GRADER FAILED (KL guards all of part A as frozen)
+  VIA D1 (POST RESULT): row NOT TRUSTED (own ladder 0.2131 > 0.005); numbers above are information only
+--- row Z (|dPhi_N/dz| at z = z_d)
+  share s = median T_BM/T over 1802 points (T < -0.01, U 0.50): 0.847 [IQR 0.632, 1.114]; median remainder T - T_BM -0.0055
+  by SBdisk(R_1) class: [0,50) 1.148 (n 405); [50,200) 0.937 (n 521); [200,1000) 0.664 (n 556); [1000,1e+09) 0.700 (n 320)
+  g_BM row Z                         n 175  S exact 0.0546 @ U 0.58 (PASSES)  | law 0.0541 @ 0.52
+                                     tilt exact +0.270 (boot sd 0.123; U lo 0.810 n 47, hi 0.540 n 53) -> TILT FAILS, NOT RESOLVED  | law +0.020
+  FROZEN WORDS: GRADER FAILED (KL guards all of part A as frozen)
+  VIA D1 (POST RESULT), row trusted (own ladder 0.0031): SHARE VERTICAL NORM EXPLAINS MOST; Neon's ~95 % NOT CONSISTENT
+  VIA D1: g_BM DOES NOT REPRODUCE THE EXACT TILT (|+0.270 - +0.170| = 0.100 vs 0.03; unrounded float word: DOES NOT REPRODUCE); G10b on g_BM FAILS; G10a on g_BM PASSES
+KB2 (info) |log10 g_NR,dep / g_NR,cat| at U 0.50: median 0.0065, 90th pct 0.0680, max 6.14; graded g_NR = catalogue
+    largest |T_dep| at U 0.50: 5.47 dex in UGC02953 (one point where the deposited g_NR nears zero; it dominates the rms below)
+  MI on QX8's deposited g_NR (info)  n 175  S exact 1.7372 @ U 0.55 (FAILS)  | law 0.0541 @ 0.52
+                                     tilt exact +0.020 (boot sd 0.120; U lo 0.570 n 47, hi 0.550 n 53) -> TILT PASSES, NOT RESOLVED  | law +0.020
+
+=== alt (a0 1.1312e-10)
+KQ1 rebuilt components + exact_T vs QX8 parts (galaxies (0, 60, 120)): max |dT| 0.0e+00 (1e-6) -> PASS
+KQ2 exact field (QX8 parts): t +0.090000 (QX11 +0.090000), S 0.055826 -> PASS
+KB1 = KQ3 MI circular orbits (= algebraic law on catalogue g_NR): t -0.020000 (QX11 law -0.020000), S 0.053718 @ U 0.44 (QX11 0.053718 @ 0.44) -> PASS
+  exact field (QX8)                  n 175  S exact 0.0558 @ U 0.52 (PASSES)  | law 0.0537 @ 0.44
+                                     tilt exact +0.090 (boot sd 0.094; U lo 0.600 n 47, hi 0.510 n 53) -> TILT PASSES, NOT RESOLVED  | law -0.020
+  MI circular = algebraic (KB1)      n 175  S exact 0.0537 @ U 0.44 (FAILS)  | law 0.0537 @ 0.44
+                                     tilt exact -0.020 (boot sd 0.070; U lo 0.440 n 47, hi 0.460 n 53) -> TILT PASSES, RESOLVED  | law -0.020
+--- row S (2 pi G Sigma_disc)
+  share s = median T_BM/T over 1836 points (T < -0.01, U 0.50): 1.371 [IQR 1.036, 1.746]; median remainder T - T_BM +0.0190
+  by SBdisk(R_1) class: [0,50) 1.500 (n 406); [50,200) 1.461 (n 523); [200,1000) 1.185 (n 569); [1000,1e+09) 1.304 (n 338)
+  g_BM row S                         n 175  S exact 0.0558 @ U 0.55 (PASSES)  | law 0.0537 @ 0.44
+                                     tilt exact +0.240 (boot sd 0.113; U lo 0.750 n 47, hi 0.510 n 53) -> TILT FAILS, NOT RESOLVED  | law -0.020
+  FROZEN WORDS: GRADER FAILED (KL guards all of part A as frozen)
+  VIA D1 (POST RESULT): row NOT TRUSTED (own ladder 0.2131 > 0.005); numbers above are information only
+--- row Z (|dPhi_N/dz| at z = z_d)
+  share s = median T_BM/T over 1836 points (T < -0.01, U 0.50): 0.843 [IQR 0.627, 1.112]; median remainder T - T_BM -0.0058
+  by SBdisk(R_1) class: [0,50) 1.149 (n 406); [50,200) 0.939 (n 523); [200,1000) 0.662 (n 569); [1000,1e+09) 0.699 (n 338)
+  g_BM row Z                         n 175  S exact 0.0536 @ U 0.53 (PASSES)  | law 0.0537 @ 0.44
+                                     tilt exact +0.120 (boot sd 0.091; U lo 0.620 n 47, hi 0.500 n 53) -> TILT PASSES, NOT RESOLVED  | law -0.020
+  FROZEN WORDS: GRADER FAILED (KL guards all of part A as frozen)
+  VIA D1 (POST RESULT), row trusted (own ladder 0.0031): SHARE VERTICAL NORM EXPLAINS MOST; Neon's ~95 % NOT CONSISTENT
+  VIA D1: g_BM REPRODUCES THE EXACT TILT (|+0.120 - +0.090| = 0.030 vs 0.03, AT THE LINE; unrounded float word: DOES NOT REPRODUCE); G10b on g_BM PASSES; G10a on g_BM PASSES
+KB2 (info) |log10 g_NR,dep / g_NR,cat| at U 0.50: median 0.0065, 90th pct 0.0680, max 6.14; graded g_NR = catalogue
+    largest |T_dep| at U 0.50: 5.43 dex in UGC02953 (one point where the deposited g_NR nears zero; it dominates the rms below)
+  MI on QX8's deposited g_NR (info)  n 175  S exact 1.7372 @ U 0.47 (FAILS)  | law 0.0537 @ 0.44
+                                     tilt exact -0.040 (boot sd 0.080; U lo 0.460 n 47, hi 0.500 n 53) -> TILT PASSES, NOT RESOLVED  | law -0.020
+kappa = 1/2 FITTED; not theory closed.
