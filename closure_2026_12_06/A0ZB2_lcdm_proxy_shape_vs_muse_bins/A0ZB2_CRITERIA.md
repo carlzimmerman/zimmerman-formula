@@ -28,3 +28,29 @@ data's 2.710 / 1.990 = 1.362.
 ## Control (before the real bins): planted bins = P exactly with real sigmas: P reads CONSISTENT and
 FLAT reads EXCLUDED or DISFAVOURED under c68 (the proxy's rise must be detectable at all; if FLAT reads
 CONSISTENT on planted P, print LOW POWER and read no H1 word).
+
+---
+
+## RESULT (appended after the run; sections above unchanged)
+
+Control PASSED with power: planted proxy reads CONSISTENT (chi2 0); flat on planted proxy reads DISFAVOURED
+(13.4 / 3), so the proxy's rise is detectable at these errors.
+
+Shape only, one free amplitude, 3 dof. Data rise across the bins 1.362.
+
+| shape | rise | c68 | c95 | amplitude |
+|---|---|---|---|---|
+| FLAT | 1.000 | 28.8, EXCLUDED | 110.8, EXCLUDED | 2.28 |
+| H(z) (rho_crit branch) | 1.584 | 5.49, p 0.14, CONSISTENT | 21.1, EXCLUDED | 1.39 |
+| P, LCDM-native proxy (primary) | 1.250 | **4.04, p 0.26, CONSISTENT** | 15.5, EXCLUDED | 1.94 |
+| MG, Magneticum power law (PROVISIONAL) | 1.575 | 5.48, p 0.14, CONSISTENT | 21.1, EXCLUDED | 1.17 |
+
+Proxy sensitivities (c68): M 1e13 1.32 CONSISTENT; dlogc -0.1 3.06 and +0.1 5.11 CONSISTENT; M 1e11 9.91
+DISFAVOURED.
+
+H1: P under c68 CONSISTENT -> the record's NON-DIAGNOSTIC grade is SUPPORTED by the bins' shape. The
+proxy fits the shape best of the four, but H(z) sits only Delta chi2 1.45 behind it: the four bins do not
+separate LCDM's apparent rise from the rho_crit branch. So A0ZB1's "only rho_crit(z) fits the shape" is not
+distinctive: an LCDM-shaped rise fits as well or better. Under c95 every shape is excluded (the bins would
+then need more structure than any of these laws). Information, not graded: the fitted amplitudes put
+a0(z = 0) at 1.94 (proxy), 1.39 (H), 2.28 (flat), against SPARC 1.20 +- 0.26 (sys). Adopts nothing.
