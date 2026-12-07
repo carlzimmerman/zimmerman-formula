@@ -1,0 +1,81 @@
+PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). Nothing here is the framework's theory.
+PA11 main (target = 1/(1-exp(-sqrt y)))
+  identity nu = 1 + n: PASS
+  identity dn/dx = -n(n+1): PASS
+  identity rho_d = M r_M n(n+1)/(4 pi r^4): PASS
+  identity x = |Phi_N|/sigma^2: PASS
+  identity dPhi/dr = G(M + M_d)/r^2: PASS
+  identity low-acc series 1/x + 1/2 + x/12: PASS
+  identity mpmath 40 digits nu = 1 + n: PASS
+  identity nu = 1/2 + coth(x/2)/2: PASS
+  identity n(x) x^k -> 0 (k = 10): PASS
+grid y in [1e-3, 1e2], 2001 points; target slope at y=1e-3: -0.4921
+g_3/2 table: zeta(3/2) = 2.612375348685, g(-1) = 0.4284409531 (mpmath 0.4284407346)
+
+M1 ideal Bose medium, attractive (energy -|Phi_N|)
+  M1a test medium, normal phase (Mc=0): D = 0.1780 dex; low-acc right: False; tags: -; word: DOES NOT; params {'c': 0.07498942093324558, 'lnz': -4.5, 'rhoQ': 0.01, 'Mc': 0.0}
+  M1a test medium, with condensate (Mc in 0, .01, .1): D = 0.1461 dex; low-acc right: True; tags: -; word: REPRODUCES THE LOW-ACCELERATION LIMIT ONLY; params {'c': 0.07498942093324558, 'lnz': -4.5, 'rhoQ': 0.01, 'Mc': 0.1}
+  M1b self-gravitating, normal phase (Mc=0): D = 0.0764 dex; low-acc right: False; tags: -; word: DOES NOT; params {'c': 0.5623413251903491, 'lnz': -0.5, 'rhoQ': 0.03162277660168379, 'Mc': 0.0}
+  M1b self-gravitating, with condensate (Mc in 0, .01, .1): D = 0.0729 dex; low-acc right: False; tags: -; word: DOES NOT; params {'c': 0.5623413251903491, 'lnz': -0.5, 'rhoQ': 0.03162277660168379, 'Mc': 0.01}
+  M1b z=1 exactly, condensate Mc in {.01, .1}: D = 0.1368 dex; low-acc right: False; tags: -; word: DOES NOT; params {'c': 0.5623413251903491, 'lnz': 0.0, 'rhoQ': 0.03162277660168379, 'Mc': 0.01}
+
+M2 the hole sign (energy +|Phi_N|)
+  M2a test medium: D = 0.5769 dex; low-acc right: False; tags: -; word: DOES NOT; params {'c': 10.0, 'lnz': -7.0, 'rhoQ': 1.0, 'Mc': 0.0}
+  M2b self-gravitating: D = 0.2225 dex; low-acc right: False; tags: -; word: DOES NOT; params {'c': 0.4216965034285822, 'lnz': -6.5, 'rhoQ': 100.0, 'Mc': 0.0}
+
+Inverse test: is rho_target an equilibrium rho = rhoQ g32(exp(lnz - (s|Phi_N| + beta Phi_d)/sigma^2))?
+  check: trapezoid Phi_d against sigma_*^2 ln nu, max difference 6.84e-06
+  Boltzmann limit: d ln rho_target/dx = 4/x - (2n+1) (sympy PASS); an equilibrium needs it equal to (-s + beta n)/c for all x; the 4/x term has no partner, so IS NOT (analytic).
+  Bose LDA s=-1: smallest spread of the implied ln z = 3.793 at {'rhoQ': 0.1778279410038923, 'c': 3.651741272548377, 'beta': 3.5} -> IS NOT
+  Bose LDA s=+1: smallest spread of the implied ln z = 4.044 at {'rhoQ': 0.1778279410038923, 'c': 1.7782794100389228, 'beta': 4.0} -> IS NOT
+
+M3 two-fluid superfluid medium, phonon force
+  M3a pure phonon nu = 1 + 1/x (PA1): D = 0.1134 dex; low-acc right: True; tags: -; word: REPRODUCES THE LOW-ACCELERATION LIMIT ONLY; params {}
+  M3b semi-ideal superfluid fraction, s=-1, p=1: D = 0.0852 dex; low-acc right: True; tags: -; word: REPRODUCES THE LOW-ACCELERATION LIMIT ONLY; params {'c': 10.0, 'lnz': 10.5, 'q': 0.1778279410038923}
+  M3b semi-ideal superfluid fraction, s=-1, p=2: D = 0.0856 dex; low-acc right: True; tags: -; word: REPRODUCES THE LOW-ACCELERATION LIMIT ONLY; params {'c': 10.0, 'lnz': 7.5, 'q': 0.5623413251903491}
+  M3b semi-ideal superfluid fraction, s=+1, p=1: D = 0.0576 dex; low-acc right: True; tags: -; word: REPRODUCES THE LOW-ACCELERATION LIMIT ONLY; params {'c': 0.251188643150958, 'lnz': 9.0, 'q': 0.31622776601683794}
+  M3b semi-ideal superfluid fraction, s=+1, p=2: D = 0.0567 dex; low-acc right: True; tags: -; word: REPRODUCES THE LOW-ACCELERATION LIMIT ONLY; params {'c': 0.6309573444801934, 'lnz': 3.5, 'q': 1.7782794100389228}
+  fraction the target needs f_s^(p/2) = x n(x): at y=1e-3 0.9843, y=1 0.5820, y=100 4.540e-04
+
+M4 thermal (KMS) reading, x = hbar omega / k T
+  M4a static linear response (T-independent): D = 0.7691 dex; low-acc right: False; tags: -; word: DOES NOT; params {'chi0': 4.4668359215096345}
+  M4b symmetrised fluctuation coth(kx/2), k scanned: D = 0.0498 dex; low-acc right: True; tags: ['POSTULATED RESPONSE']; word: REPRODUCES THE LOW-ACCELERATION LIMIT ONLY; params {'k': 1.7579236139586931}
+  M4c emission weight 1 + n(x), omega = sqrt(g_N/l): D = 0.0000 dex; low-acc right: True; tags: ['POSTULATED RESPONSE', 'FORM INSERTED']; word: REPRODUCES THE LOW-ACCELERATION LIMIT ONLY (lane: DOES NOT); params {}
+  M4d classical (Rayleigh-Jeans) equipartition 1 + kT/hbar omega: D = 0.1134 dex; low-acc right: True; tags: -; word: REPRODUCES THE LOW-ACCELERATION LIMIT ONLY; params {}
+  l = a0 (hbar / k T)^2 per footing (omega = sqrt(g_N / l)); ratios to named lengths; '*' = within 1 % of a named number (COINCIDENCE)
+   [canonical] T_GH(H_Lambda): T = 2.1972e-30 K, l = 1.1312e+27 m; R_dS=c/H_Lambda 6.8198; c/H0 8.2418; L=c/sqrt(G rho) 2.3562; 2pi R_dS=c/H_Lambda 1.0854; 2pi c/H0 1.3117; 2pi L=c/sqrt(G rho) 0.375
+   [canonical] T_GH(H0): T = 2.6554e-30 K, l = 7.7452e+26 m; R_dS=c/H_Lambda 4.6695; c/H0 5.6431; L=c/sqrt(G rho) 1.6133; 2pi R_dS=c/H_Lambda 0.74317; 2pi c/H0 0.89813; 2pi L=c/sqrt(G rho) 0.25676
+   [canonical] T_Unruh(a0): T = 3.7956e-31 K, l = 3.7906e+28 m; R_dS=c/H_Lambda 228.53; c/H0 276.18; L=c/sqrt(G rho) 78.957; 2pi R_dS=c/H_Lambda 36.372; 2pi c/H0 43.956; 2pi L=c/sqrt(G rho) 12.566
+   [canonical] T_GH-form(sqrt(G rho)): T = 7.5912e-31 K, l = 9.4765e+27 m; R_dS=c/H_Lambda 57.133; c/H0 69.046; L=c/sqrt(G rho) 19.739; 2pi R_dS=c/H_Lambda 9.093; 2pi c/H0 10.989; 2pi L=c/sqrt(G rho) 3.1416*pi
+   [canonical] T_CMB: T = 2.7255e+00 K, l = 7.3516e-34 m; R_dS=c/H_Lambda 4.4322e-60; c/H0 5.3564e-60; L=c/sqrt(G rho) 1.5313e-60; 2pi R_dS=c/H_Lambda 7.0541e-61; 2pi c/H0 8.525e-61; 2pi L=c/sqrt(G rho) 2.4372e-61
+   [alt] T_GH(H_Lambda): T = 2.6554e-30 K, l = 9.3601e+26 m; R_dS=c/H_Lambda 6.8198; c/H0 6.8198; L=c/sqrt(G rho) 2.3562; 2pi R_dS=c/H_Lambda 1.0854; 2pi c/H0 1.0854; 2pi L=c/sqrt(G rho) 0.375
+   [alt] T_GH(H0): T = 2.6554e-30 K, l = 9.3601e+26 m; R_dS=c/H_Lambda 6.8198; c/H0 6.8198; L=c/sqrt(G rho) 2.3562; 2pi R_dS=c/H_Lambda 1.0854; 2pi c/H0 1.0854; 2pi L=c/sqrt(G rho) 0.375
+   [alt] T_Unruh(a0): T = 4.5870e-31 K, l = 3.1366e+28 m; R_dS=c/H_Lambda 228.53; c/H0 228.53; L=c/sqrt(G rho) 78.957; 2pi R_dS=c/H_Lambda 36.372; 2pi c/H0 36.372; 2pi L=c/sqrt(G rho) 12.566
+   [alt] T_GH-form(sqrt(G rho)): T = 9.1741e-31 K, l = 7.8415e+27 m; R_dS=c/H_Lambda 57.133; c/H0 57.133; L=c/sqrt(G rho) 19.739; 2pi R_dS=c/H_Lambda 9.093; 2pi c/H0 9.093; 2pi L=c/sqrt(G rho) 3.1416*pi
+   [alt] T_CMB: T = 2.7255e+00 K, l = 8.8845e-34 m; R_dS=c/H_Lambda 6.4733e-60; c/H0 6.4733e-60; L=c/sqrt(G rho) 2.2365e-60; 2pi R_dS=c/H_Lambda 1.0303e-60; 2pi c/H0 1.0303e-60; 2pi L=c/sqrt(G rho) 3.5595e-61
+
+M5 polarised quantum oscillators
+  harmonic oscillator static susceptibility = 1/(m omega^2), independent of beta and hbar: PASS
+  M5a harmonic oscillators, linear static response: D = 0.7691 dex; low-acc right: False; tags: -; word: DOES NOT; params {'chi0': 4.4668359215096345}
+  M5b pendulum-type oscillators (omega = sqrt(g/l)), mass dipole: D = 0.2369 dex; low-acc right: False; tags: -; word: DOES NOT; params {'A': 0.12589254117941676, 'B': 0.0001}
+  M5c required susceptibility chi0 n(hbar omega/kT), hbar omega/kT = sqrt(g_N/a0): D = 0.0000 dex; low-acc right: True; tags: ['POSTULATED RESPONSE', 'FORM INSERTED']; word: REPRODUCES THE LOW-ACCELERATION LIMIT ONLY (lane: DOES NOT); params {}
+
+D1 information only (does not change any word)
+  I1 M1a test medium, normal phase (Mc=0) [best_D]: slope d log nu/d log y at y=1e-6 = -1.4899 (target -0.4998); nu = 4.767e+05 (target 1001)
+  I1 M1a test medium, with condensate (Mc in 0, .01, .1) [best_D]: slope d log nu/d log y at y=1e-6 = -1.4899 (target -0.4998); nu = 4.767e+05 (target 1001)
+  I1 M1a test medium, with condensate (Mc in 0, .01, .1) [best_with_lowacc_right]: slope d log nu/d log y at y=1e-6 = -1.4818 (target -0.4998); nu = 1.777e+05 (target 1001)
+  I1 M1b self-gravitating, normal phase (Mc=0) [best_D]: slope d log nu/d log y at y=1e-6 = -0.4961 (target -0.4998); nu = 1105 (target 1001)
+  I1 M1b self-gravitating, with condensate (Mc in 0, .01, .1) [best_D]: slope d log nu/d log y at y=1e-6 = -0.4958 (target -0.4998); nu = 1105 (target 1001)
+  I1 M1b z=1 exactly, condensate Mc in {.01, .1} [best_D]: slope d log nu/d log y at y=1e-6 = -0.4827 (target -0.4998); nu = 1115 (target 1001)
+  I1 M2a test medium [best_D]: slope d log nu/d log y at y=1e-6 = -1.5001 (target -0.4998); nu = 3.82e+06 (target 1001)
+  I1 M2b self-gravitating [best_D]: slope d log nu/d log y at y=1e-6 = -0.4840 (target -0.4998); nu = 898.1 (target 1001)
+  I2 M1b c=1/2 normal phase: D = 0.1331 dex at {'c': 0.5, 'lnz': -0.5, 'rhoQ': 0.03162277660168379, 'Mc': 0.0}; frozen low-acc check passes for some point: False (best such D None); far slope -0.4903
+  I2 M1b c=1/2 with condensate: D = 0.1331 dex at {'c': 0.5, 'lnz': -0.5, 'rhoQ': 0.03162277660168379, 'Mc': 0.0}; frozen low-acc check passes for some point: False (best such D None); far slope -0.4903
+MECHANISM M1: REPRODUCES THE LOW-ACCELERATION LIMIT ONLY; smallest D (rows not FORM INSERTED) = 0.0729 dex
+MECHANISM M2: DOES NOT; smallest D (rows not FORM INSERTED) = 0.2225 dex
+MECHANISM M3: REPRODUCES THE LOW-ACCELERATION LIMIT ONLY; smallest D (rows not FORM INSERTED) = 0.0567 dex
+MECHANISM M4: REPRODUCES THE LOW-ACCELERATION LIMIT ONLY; smallest D (rows not FORM INSERTED) = 0.0498 dex
+MECHANISM M5: DOES NOT; smallest D (rows not FORM INSERTED) = 0.2369 dex
+LANE WORD: LOW-ACCELERATION LIMIT ONLY
+  kill-test numbers of the target form [canonical]: r_M(1e11) = 12.203 kpc; K-a M_d(<100 kpc) = 7.7049e+11 Msun = 1.424 x share; K-c Saturn g_N = 6.4581e-05, x = 830.6, extra = 1.17933e-365 m/s^2; K-d cluster y = 0.1489, nu = 3.1235; K-e z for faint rows: {'y=0.1, nu=0.1dex': 0.2821698773706754, 'y=0.1, nu=0.2dex': 0.506305377954891, 'y=0.01, nu=0.1dex': 0.227302453652005, 'y=0.01, nu=0.2dex': 0.40785521040989986}
+  kill-test numbers of the target form [alt]: r_M(1e11) = 11.100 kpc; K-a M_d(<100 kpc) = 8.5179e+11 Msun = 1.574 x share; K-c Saturn g_N = 6.4581e-05, x = 755.6, extra = 4.61087e-333 m/s^2; K-d cluster y = 0.1232, nu = 3.3780; K-e z for faint rows: {'y=0.1, nu=0.1dex': 0.2821698773706754, 'y=0.1, nu=0.2dex': 0.506305377954891, 'y=0.01, nu=0.1dex': 0.227302453652005, 'y=0.01, nu=0.2dex': 0.40785521040989986}
