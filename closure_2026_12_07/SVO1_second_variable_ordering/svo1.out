@@ -1,0 +1,75 @@
+SVO1: one second variable across D (SPARC control), U (HUDs + AGC 114905), E (7 X-ray ellipticals); C (clusters) NOT EVALUABLE as frozen (G13a grades a stacked Z). Diagnostic. Footings never pooled.
+
+================ [canonical] a0 = 9.3603e-11 (QX18 9.3603e-11) ================
+  reproduction D   : -0.0031 vs -0.003 -> OK
+  reproduction HUD : -0.6466 vs -0.650 -> OK
+  reproduction AGC : -0.7265 vs -0.730 -> OK
+  reproduction E   : +0.2099 vs +0.210 -> OK
+  max |R0 - LAW| per class: D 1.11e-16, U 1.11e-16, E 0.00e+00
+  n per class: D 153, U 106, E 7; evaluable: D, U, E
+  --- form B r ---
+  var                 beta     sd | T1 class means       D       U       E | within-class b +- s (n, range, power)
+  X1 log V         +0.778  0.050 | FAIL  +0.133  -0.074  -0.060 | D +0.179+-0.038 (153, 1.32, P/NO); U +1.583+-0.158 (106, 1.27, P/NO); E +1.271+-0.942 (7, 0.27, -) => FAILS (T1)
+  X2 log g_N/a0    +0.362  0.044 | FAIL  +0.216  -0.209  -0.007 | D +0.013+-0.026 (153, 2.22, P/NO); U +0.305+-0.110 (106, 1.30, P/ok); E -0.531+-0.362 (7, 0.67, -) => FAILS (T1)
+  X3 log size      +0.385  0.069 | FAIL  +0.123  -0.437  +0.314 | D +0.036+-0.025 (153, 2.30, P/NO); U -0.004+-0.201 (106, 0.70, -); E -0.526+-1.605 (7, 0.15, -) => FAILS (T1)
+  X4 log M_b       +0.250  0.027 | FAIL  +0.193  -0.233  +0.040 | D +0.018+-0.011 (153, 3.74, P/NO); U +0.338+-0.118 (106, 1.49, P/ok); E -0.433+-0.309 (7, 0.76, -) => FAILS (T1)
+  X5 gas fraction  -0.795  0.079 | FAIL  +0.143  -0.147  +0.004 | D -0.085+-0.038 (153, 0.93, P/NO); U +0.836+-0.432 (106, 0.33, -); E +nan+-nan (7, 0.00, -) => FAILS (T1)
+  X6 hot/cold      +0.513  0.073 | FAIL  +0.308  -0.308  +0.000 | D +nan+-nan (153, 0.00, -); U +nan+-nan (106, 0.00, -); E +nan+-nan (7, 0.00, -) => FAILS (T1)
+  --- law-only r (second table) ---
+  var                 beta     sd | T1 class means       D       U       E | within-class b +- s (n, range, power)
+  X1 log V         +0.778  0.050 | FAIL  +0.133  -0.074  -0.060 | D +0.179+-0.038 (153, 1.32, P/NO); U +1.583+-0.158 (106, 1.27, P/NO); E +1.271+-0.942 (7, 0.27, -) => FAILS (T1)
+  X2 log g_N/a0    +0.362  0.044 | FAIL  +0.216  -0.209  -0.007 | D +0.013+-0.026 (153, 2.22, P/NO); U +0.305+-0.110 (106, 1.30, P/ok); E -0.531+-0.362 (7, 0.67, -) => FAILS (T1)
+  X3 log size      +0.385  0.069 | FAIL  +0.123  -0.437  +0.314 | D +0.036+-0.025 (153, 2.30, P/NO); U -0.004+-0.201 (106, 0.70, -); E -0.526+-1.605 (7, 0.15, -) => FAILS (T1)
+  X4 log M_b       +0.250  0.027 | FAIL  +0.193  -0.233  +0.040 | D +0.018+-0.011 (153, 3.74, P/NO); U +0.338+-0.118 (106, 1.49, P/ok); E -0.433+-0.309 (7, 0.76, -) => FAILS (T1)
+  X5 gas fraction  -0.795  0.079 | FAIL  +0.143  -0.147  +0.004 | D -0.085+-0.038 (153, 0.93, P/NO); U +0.836+-0.432 (106, 0.33, -); E +nan+-nan (7, 0.00, -) => FAILS (T1)
+  X6 hot/cold      +0.513  0.073 | FAIL  +0.308  -0.308  +0.000 | D +nan+-nan (153, 0.00, -); U +nan+-nan (106, 0.00, -); E +nan+-nan (7, 0.00, -) => FAILS (T1)
+  matched X2 +-0.2 D-U: n 120/101, +0.004 vs -0.607, diff +0.611 +- 0.037  DIFFERENT
+  matched X2 +-0.2 D-E: n 14/7, -0.020 vs +0.210, diff -0.230 +- 0.081  DIFFERENT
+  matched X2 +-0.2 U-E: NO OVERLAP (n 0/0)
+  matched-input word: SAME INPUT, DIFFERENT MISS
+  CONTROL decoy: FAILS (T1) -> behaves
+  CONTROL shuffle: X1 FAILS (T1), X2 FAILS (T1), X3 FAILS (T1), X4 FAILS (T1), X5 FAILS (T1) -> behaves
+  CONTROL mock (beta0 0.30 on X4): FAILS (T2: D), beta +0.327 +- 0.040; within D +0.295+-0.010 P; U +0.235+-0.117 P; E +0.352+-0.477 -> MISBEHAVES; under D1: PASSES -> behaves
+  WORD [canonical] (as frozen): NOT EVALUABLE (a control misbehaves: the planted mock fails T2 in D)
+  word under D1 [canonical] (post result, beside): NO LISTED VARIABLE ORDERS THE MISSES
+  variable words under D1: X1 FAILS (T1), X2 FAILS (T1), X3 FAILS (T1), X4 FAILS (T1), X5 FAILS (T1), X6 FAILS (T1)
+  POST HOC class-offsets-only: D mean +0.005, rms 0.140; U mean -0.611, rms 0.335; E mean +0.210, rms 0.186
+  POST HOC best pair: X1+X4 coef +1.371, +1.942, -0.540; class means D +0.006, U +0.003, E -0.009 (worst 0.009)
+
+================ [alt] a0 = 1.1312e-10 (QX18 1.1312e-10) ================
+  reproduction D   : -0.0404 vs -0.040 -> OK
+  reproduction HUD : -0.6861 vs -0.686 -> OK
+  reproduction AGC : -0.7652 vs -0.765 -> OK
+  reproduction E   : +0.1888 vs +0.189 -> OK
+  max |R0 - LAW| per class: D 4.16e-17, U 5.55e-17, E 0.00e+00
+  n per class: D 153, U 106, E 7; evaluable: D, U, E
+  --- form B r ---
+  var                 beta     sd | T1 class means       D       U       E | within-class b +- s (n, range, power)
+  X1 log V         +0.792  0.049 | FAIL  +0.130  -0.073  -0.057 | D +0.185+-0.038 (153, 1.32, P/NO); U +1.585+-0.158 (106, 1.27, P/NO); E +1.282+-0.932 (7, 0.27, -) => FAILS (T1)
+  X2 log g_N/a0    +0.372  0.044 | FAIL  +0.215  -0.209  -0.006 | D +0.021+-0.026 (153, 2.22, P/NO); U +0.308+-0.110 (106, 1.30, P/ok); E -0.516+-0.359 (7, 0.67, -) => FAILS (T1)
+  X3 log size      +0.390  0.070 | FAIL  +0.120  -0.443  +0.324 | D +0.036+-0.025 (153, 2.30, P/NO); U -0.008+-0.201 (106, 0.70, -); E -0.519+-1.590 (7, 0.15, -) => FAILS (T1)
+  X4 log M_b       +0.257  0.027 | FAIL  +0.191  -0.234  +0.042 | D +0.019+-0.011 (153, 3.74, P/NO); U +0.339+-0.118 (106, 1.49, P/ok); E -0.422+-0.306 (7, 0.76, -) => FAILS (T1)
+  X5 gas fraction  -0.813  0.078 | FAIL  +0.140  -0.146  +0.006 | D -0.092+-0.038 (153, 0.93, P/NO); U +0.845+-0.432 (106, 0.33, -); E +nan+-nan (7, 0.00, -) => FAILS (T1)
+  X6 hot/cold      +0.528  0.073 | FAIL  +0.309  -0.309  -0.000 | D +nan+-nan (153, 0.00, -); U +nan+-nan (106, 0.00, -); E +nan+-nan (7, 0.00, -) => FAILS (T1)
+  --- law-only r (second table) ---
+  var                 beta     sd | T1 class means       D       U       E | within-class b +- s (n, range, power)
+  X1 log V         +0.792  0.049 | FAIL  +0.130  -0.073  -0.057 | D +0.185+-0.038 (153, 1.32, P/NO); U +1.585+-0.158 (106, 1.27, P/NO); E +1.282+-0.932 (7, 0.27, -) => FAILS (T1)
+  X2 log g_N/a0    +0.372  0.044 | FAIL  +0.215  -0.209  -0.006 | D +0.021+-0.026 (153, 2.22, P/NO); U +0.308+-0.110 (106, 1.30, P/ok); E -0.516+-0.359 (7, 0.67, -) => FAILS (T1)
+  X3 log size      +0.390  0.070 | FAIL  +0.120  -0.443  +0.324 | D +0.036+-0.025 (153, 2.30, P/NO); U -0.008+-0.201 (106, 0.70, -); E -0.519+-1.590 (7, 0.15, -) => FAILS (T1)
+  X4 log M_b       +0.257  0.027 | FAIL  +0.191  -0.234  +0.042 | D +0.019+-0.011 (153, 3.74, P/NO); U +0.339+-0.118 (106, 1.49, P/ok); E -0.422+-0.306 (7, 0.76, -) => FAILS (T1)
+  X5 gas fraction  -0.813  0.078 | FAIL  +0.140  -0.146  +0.006 | D -0.092+-0.038 (153, 0.93, P/NO); U +0.845+-0.432 (106, 0.33, -); E +nan+-nan (7, 0.00, -) => FAILS (T1)
+  X6 hot/cold      +0.528  0.073 | FAIL  +0.309  -0.309  -0.000 | D +nan+-nan (153, 0.00, -); U +nan+-nan (106, 0.00, -); E +nan+-nan (7, 0.00, -) => FAILS (T1)
+  matched X2 +-0.2 D-U: n 120/101, -0.032 vs -0.645, diff +0.612 +- 0.037  DIFFERENT
+  matched X2 +-0.2 D-E: n 14/7, -0.047 vs +0.189, diff -0.236 +- 0.081  DIFFERENT
+  matched X2 +-0.2 U-E: NO OVERLAP (n 0/0)
+  matched-input word: SAME INPUT, DIFFERENT MISS
+  CONTROL decoy: FAILS (T1) -> behaves
+  CONTROL shuffle: X1 FAILS (T1), X2 FAILS (T1), X3 FAILS (T1), X4 FAILS (T1), X5 FAILS (T1) -> behaves
+  CONTROL mock (beta0 0.30 on X4): FAILS (T2: D), beta +0.327 +- 0.040; within D +0.295+-0.010 P; U +0.235+-0.117 P; E +0.352+-0.473 -> MISBEHAVES; under D1: PASSES -> behaves
+  WORD [alt] (as frozen): NOT EVALUABLE (a control misbehaves: the planted mock fails T2 in D)
+  word under D1 [alt] (post result, beside): NO LISTED VARIABLE ORDERS THE MISSES
+  variable words under D1: X1 FAILS (T1), X2 FAILS (T1), X3 FAILS (T1), X4 FAILS (T1), X5 FAILS (T1), X6 FAILS (T1)
+  POST HOC class-offsets-only: D mean -0.030, rms 0.140; U mean -0.649, rms 0.335; E mean +0.189, rms 0.185
+  POST HOC best pair: X1+X4 coef +1.287, +1.947, -0.536; class means D +0.004, U +0.003, E -0.007 (worst 0.007)
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
