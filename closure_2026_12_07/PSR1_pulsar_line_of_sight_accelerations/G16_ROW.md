@@ -50,3 +50,9 @@ the manner of G12's letter ("does not prefer the rival"). The owner has decided 
 One acceleration per pulsar from published tables; two compilations that share most of their timing data; the law
 read as exact AQUAL off the plane (form B's static limit inside R_3); neither model matched to the measured rotation
 speed on the halo-free rows; two blind-handling slips recorded before the grade. Full list: `RESULT.md`.
+
+## Superseded in word (added 2026-12-07, after decision 12-07n)
+
+The owner's decision 2026-12-07n changed G16's word to NOT DECIDED for form B, with the exact-field reading's FAILS
+printed beside it, and the counts over seventeen rows to 10 / 5 / 2. The row as it now reads is in
+G16_ROW_2026-12-07n.md, beside this file. Everything above is kept as it was written under decision 12-07l.
