@@ -158,18 +158,30 @@ still misses (0.00214 against 0.002 dex, untouched by G*). No further grid chang
 
 Information only, under G*. Halo rows use no a0, so they read the same on both footings.
 
-| B0 row | Z free rms / U / fixed-Upsilon rms | MC median free / U / fixed | MC draws passing G* |
-|---|---|---|---|
-| M-DM | 0.1811 / 1.20 / 0.2923 | 0.1809 / 1.20 / 0.3001 | 0 of 20 |
-| M-Du | 0.1725 / 1.20 / 0.2773 | 0.1734 / 1.20 / 0.2836 | 0 of 20 |
-| B-DM | 0.1833 / 1.20 / 0.3235 | 0.1820 / 1.20 / 0.3309 | 0 of 20 |
-| B-Du | 0.1752 / 1.20 / 0.3014 | 0.1749 / 1.20 / 0.3083 | 0 of 20 |
+Form B and the PA13 rows, graded by G* like for like: same half, grader and gate, both numbers taken from `pa13.out`.
 
-- Every row fails both parts of G*. The fixed-Upsilon part reads 4.2 to 5.0 times the line.
-- **Form B under G*.** Canonical: free 0.050746, U 0.57; fixed 0.1195. Alt: free 0.051658, U 0.52; fixed 0.1056. It
-  FAILS G* on both footings, by its fixed-Upsilon part only, as PA12 found. So G* is a gate the adopted law does not pass
-  on half A either. A G* pass for a halo class would be a pass where form B fails. A G* fail tells nothing about a halo
-  class relative to form B.
+| row (half A, G*) | Z free rms / U | T2.SPARC part | fixed-Upsilon rms | fixed part (<= 0.0660) | G* | MC median free / U / fixed (draws passing) |
+|---|---|---|---|---|---|---|
+| form B, canonical | 0.0507 / 0.57 | PASSES | **0.1195** | FAILS | FAILS | - |
+| form B, alt | 0.0517 / 0.52 | PASSES | **0.1056** | FAILS | FAILS | - |
+| PA13 B0 M-DM | 0.1811 / 1.20 | FAILS | 0.2923 | FAILS | FAILS | 0.1809 / 1.20 / 0.3001 (0 of 20) |
+| PA13 B0 M-Du | 0.1725 / 1.20 | FAILS | 0.2773 | FAILS | FAILS | 0.1734 / 1.20 / 0.2836 (0 of 20) |
+| PA13 B0 B-DM | 0.1833 / 1.20 | FAILS | 0.3235 | FAILS | FAILS | 0.1820 / 1.20 / 0.3309 (0 of 20) |
+| PA13 B0 B-Du | 0.1752 / 1.20 | FAILS | 0.3014 | FAILS | FAILS | 0.1749 / 1.20 / 0.3083 (0 of 20) |
+
+- **G*'s line was not set for this purpose.** The 0.0660 line in G*'s fixed-Upsilon part is reused from T2.SPARC, a gate
+  where Upsilon is free. The record's own law fails it: 0.1195 canonical and 0.1056 alt (PA12 `pa12_A.out` lines 13-14,
+  and this run). So **the G* FAIL for PA13 is a fail the law shares**, and it carries no word against PA13 relative to
+  form B. No new line is set here after seeing these numbers.
+- **What can be read like for like** (information, not a word):
+  - The PA13 fixed-Upsilon rms is 2.3 to 2.7 times form B's on the canonical footing (0.2773 to 0.3235 against 0.1195),
+    and 2.6 to 3.1 times on the alt footing (against 0.1056).
+  - The free-Upsilon part separates the two without G*'s fixed part. Form B passes T2.SPARC (0.0507 / 0.0517) and every
+    PA13 row fails it (0.172 to 0.183, U at the grid top). That fail is not shared by the law.
+- **K7 is a trust check, answered apart from the class word.** Yes, the planted fail is caught under G*. Its free part
+  passes T2 (0.0567, U 0.62); its fixed part reads 0.1675 against 0.0660. This answers only whether the grader can see a
+  +0.5 dex halo-mass error. It does not make G* a fair word-bearing gate. The class word stays NOT EVALUABLE because K5
+  misses.
 - Twins, claims and hot-system rows do not depend on the gate, and their numbers are unchanged.
 
 kappa = 1/2 and 5.41 FITTED. Form B, rule 6 and P9 stay ADOPTED. Footings never pooled. A pass would not be an
