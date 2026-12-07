@@ -1,0 +1,50 @@
+CAN2 symbolic -- MUTATE (tidal-norm z_P). kappa = 1/2 FITTED; adopts nothing.
+
+ITEM 1a: static weak limit (spherical, p = K P, D = div p, L*K: -Phi'^2/2 + p Phi' - K W(p) - U(D, p) - K rho Phi)
+  Phi equation: r*(-K*r*rho(r) + r*(Derivative(Phi(r), (r, 2)) - Derivative(p(r), r)) - 2*p(r) + 2*Derivative(Phi(r), r)) = 0  (contains U: False)
+  U = 0: p equation solves p = [a0*g/(a0 + g)]; Phi' - p = g^2/(a0 + g) = g_N (the law): True
+  [PASS] K1a: U = 0 gives the law exactly (Phi' - p = g^2/(a0+g))
+  -> 1a: REPRODUCES THE LAW
+
+ITEM 3: lensing, weak static metric -(1+2 eps Phi) dt^2 + (1 - 2 eps Psi) dx^2, P = eps p(x)
+  Pi carries Phi: False; new term O(1), O(eps) coefficients zero: True; O(eps^2) coefficient carries Psi: False, Phi: False
+  -> 3: PHI = PSI AT O(GM) HOLDS  (Psi enters only at O(eps^3), multiplied by P^2: a slip of order a0 r / c^2)
+
+ITEM 4a: Pi (4D, unitary gauge) = (1/sqrt(gamma)) d_i(sqrt(gamma) gamma^ij P_j) at 50 random rational points
+  Pi_4D - Pi_3D exactly zero at all 50 points: True (max residual 0); |P|^2 = gamma^ij P_i P_j: True
+  -> 4a: 3 DOF (UNITARY GAUGE, STRUCTURAL); Pi has no lapse, no shift, no time derivative, so 2b CARRIES G9 iff this holds
+
+ITEM 4b: X3/X14 linear PN system (CAN1's copy of disp, CAN1 origin 239e2482e5) with the candidate's theta
+  [PASS] K4: GDS1 KA1 True, KA2 True; Theta = 0 returns form B's omega^2 exactly: True
+  omega^2 at M_L = M_T = 1 (P0 = 0): K*rho0*(-K*mu_K**2 + Theta*gamma_L*k**4 - Theta*gamma_L*k**2*mu_K**2)/(K*k**2 + K*mu_K**2 + Theta*gamma_L*k**2*mu_K**2)
+  ... at mu_K = 0: Theta*gamma_L*k**2*rho0
+  theta_eff(k L*): 1e-3 -> 2.828e-03, 1e-1 -> 2.781e-01, 1 -> 1.5858, 10 -> 1.9977, 1e3 -> 2.000000
+  roots 1 + 2 tensor = 3; G >= 0 (energy added non-negative); backgrounds with form B omega^2 >= 0: 66; new negative omega^2: 12
+    rho0 -1.0, mu_K 0.0, theta_P 0.000: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 9.994e+00, k=100 1.000e+02, k=1000 1.000e+03
+    rho0 -1.0, mu_K 0.0, theta_P 0.785: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 9.994e+00, k=100 1.000e+02, k=1000 1.000e+03
+    rho0 -1.0, mu_K 0.0, theta_P 1.571: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 9.994e+00, k=100 1.000e+02, k=1000 1.000e+03
+    rho0 -0.1, mu_K 0.0, theta_P 0.000: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 3.160e+00, k=100 3.162e+01, k=1000 3.162e+02
+    rho0 -0.1, mu_K 0.0, theta_P 0.785: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 3.160e+00, k=100 3.162e+01, k=1000 3.162e+02
+    rho0 -0.1, mu_K 0.0, theta_P 1.571: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 3.160e+00, k=100 3.162e+01, k=1000 3.162e+02
+    rho0 -1.0, mu_K 1.0, theta_P 0.000: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 7.016e+00, k=100 7.071e+01, k=1000 7.071e+02
+    rho0 -1.0, mu_K 1.0, theta_P 0.785: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 7.016e+00, k=100 7.071e+01, k=1000 7.071e+02
+    rho0 -1.0, mu_K 1.0, theta_P 1.571: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 7.016e+00, k=100 7.071e+01, k=1000 7.071e+02
+    rho0 -0.1, mu_K 1.0, theta_P 0.000: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 2.219e+00, k=100 2.236e+01, k=1000 2.236e+02
+    rho0 -0.1, mu_K 1.0, theta_P 0.785: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 2.219e+00, k=100 2.236e+01, k=1000 2.236e+02
+    rho0 -0.1, mu_K 1.0, theta_P 1.571: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 2.219e+00, k=100 2.236e+01, k=1000 2.236e+02
+  -> 4b: NO GHOST; GRADIENT UNSTABLE (new), UNBOUNDED (rate grows ~ k)
+  4c (information): G is degree-2 homogeneous and non-analytic at P = 0 (z_P = 0/0); on P0 != 0 backgrounds it is Pi^6/|P0|^4 with no quadratic term (theta = 0, form B unchanged); on P0 = 0 it switches the full stiffness on.
+  -> item 4: FAILS AT 4
+
+ITEM 7: exact eps^2 tensor action of sqrt(gamma) N G at a generic static background point
+  plus: principal coef(G1^2) = N0*(G_T*(P0_0**2 + P0_1**2 + P0_2**2)*exp(4*w0) + G_TT*(B_00**2*P0_2**2 - 2*B_00*B_02*P0_0*P0_2 - 2*B_00*B_11*P0_2**2 + 2*B_00*B_12*P0_1*P0_2 - 2*B_00*B_20*P0_0*P0_2 + 2*B_00*B_21*P0_1*P0_2 + 4*B_00*P0_0**2*P0_2*w_z - 4*B_00*P0_1**2*P0_2*w_z + B_02**2*P0_0**2 + 2*B_02*B_11*P0_0*P0_2 - 2*B_02*B_12*P0 ...; G2^2 0, G1 G2 0, G0 G2 0 -> 7a FAILS
+     eps*delta coupling monomials outside {G0 Q0_j, G0 Q1_z, G0 n}: 9 -> 7b FAILS
+  cross: principal coef(G1^2) = N0*(G_T*(P0_0**2 + P0_1**2 + P0_2**2)*exp(4*w0) + G_TT*(B_01**2*P0_2**2 - 2*B_01*B_02*P0_1*P0_2 + 2*B_01*B_10*P0_2**2 - 2*B_01*B_12*P0_0*P0_2 - 2*B_01*B_20*P0_1*P0_2 - 2*B_01*B_21*P0_0*P0_2 + 8*B_01*P0_0*P0_1*P0_2*w_z + B_02**2*P0_1**2 - 2*B_02*B_10*P0_1*P0_2 + 2*B_02*B_12*P0_0*P0_1 + 2*B_02*B_20*P0 ...; G2^2 0, G1 G2 0, G0 G2 0 -> 7a FAILS
+     eps*delta coupling monomials outside {G0 Q0_j, G0 Q1_z, G0 n}: 9 -> 7b FAILS
+  7c: f(u) = u^6/(1+u^4) (G = gamma_L (|P|/L*)^2 f(L* Pi/|P|)), f'' = 2*u**4*(u**8 + 15)/(u**4 + 1)**3 > 0 for u != 0: True; at Pi = 0 every coupling coefficient carries u^4 or higher
+  -> 7: FAILS LOCALLY
+
+CONTROL K7: CAN1's item 7 code (verbatim exec, family B) must reproduce 2.9955e-14 / 4.3749e-14
+
+WORDS: 1a REPRODUCES THE LAW; 3 PHI = PSI AT O(GM) HOLDS; 4 FAILS AT 4 (NO GHOST; GRADIENT UNSTABLE (new), UNBOUNDED (rate grows ~ k)); 7 FAILS LOCALLY
+controls failed: none; 50.9 s

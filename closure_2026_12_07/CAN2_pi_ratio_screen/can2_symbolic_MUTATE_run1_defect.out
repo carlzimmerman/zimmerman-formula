@@ -1,0 +1,153 @@
+CAN2 symbolic -- MUTATE (tidal-norm z_P). kappa = 1/2 FITTED; adopts nothing.
+
+ITEM 1a: static weak limit (spherical, p = K P, D = div p, L*K: -Phi'^2/2 + p Phi' - K W(p) - U(D, p) - K rho Phi)
+  Phi equation: r*(-K*r*rho(r) + r*(Derivative(Phi(r), (r, 2)) - Derivative(p(r), r)) - 2*p(r) + 2*Derivative(Phi(r), r)) = 0  (contains U: False)
+  U = 0: p equation solves p = [a0*g/(a0 + g)]; Phi' - p = g^2/(a0 + g) = g_N (the law): True
+  [PASS] K1a: U = 0 gives the law exactly (Phi' - p = g^2/(a0+g))
+  -> 1a: REPRODUCES THE LAW
+
+ITEM 3: lensing, weak static metric -(1+2 eps Phi) dt^2 + (1 - 2 eps Psi) dx^2, P = eps p(x)
+  Pi carries Phi: False; new term O(1), O(eps) coefficients zero: True; O(eps^2) coefficient carries Psi: False, Phi: False
+  -> 3: PHI = PSI AT O(GM) HOLDS  (Psi enters only at O(eps^3), multiplied by P^2: a slip of order a0 r / c^2)
+
+ITEM 4a: Pi (4D, unitary gauge) = (1/sqrt(gamma)) d_i(sqrt(gamma) gamma^ij P_j) at 50 random rational points
+  Pi_4D - Pi_3D exactly zero at all 50 points: True (max residual 0); |P|^2 = gamma^ij P_i P_j: True
+  -> 4a: 3 DOF (UNITARY GAUGE, STRUCTURAL); Pi has no lapse, no shift, no time derivative, so 2b CARRIES G9 iff this holds
+
+ITEM 4b: X3/X14 linear PN system (CAN1's copy of disp, CAN1 origin 239e2482e5) with the candidate's theta
+  [PASS] K4: GDS1 KA1 True, KA2 True; Theta = 0 returns form B's omega^2 exactly: True
+  omega^2 at M_L = M_T = 1 (P0 = 0): K*rho0*(-K*mu_K**2 + Theta*gamma_L*k**4 - Theta*gamma_L*k**2*mu_K**2)/(K*k**2 + K*mu_K**2 + Theta*gamma_L*k**2*mu_K**2)
+  ... at mu_K = 0: Theta*gamma_L*k**2*rho0
+  theta_eff(k L*): 1e-3 -> 2.828e-03, 1e-1 -> 2.781e-01, 1 -> 1.5858, 10 -> 1.9977, 1e3 -> 2.000000
+  roots 1 + 2 tensor = 3; G >= 0 (energy added non-negative); backgrounds with form B omega^2 >= 0: 66; new negative omega^2: 12
+    rho0 -1.0, mu_K 0.0, theta_P 0.000: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 9.994e+00, k=100 1.000e+02, k=1000 1.000e+03
+    rho0 -1.0, mu_K 0.0, theta_P 0.785: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 9.994e+00, k=100 1.000e+02, k=1000 1.000e+03
+    rho0 -1.0, mu_K 0.0, theta_P 1.571: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 9.994e+00, k=100 1.000e+02, k=1000 1.000e+03
+    rho0 -0.1, mu_K 0.0, theta_P 0.000: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 3.160e+00, k=100 3.162e+01, k=1000 3.162e+02
+    rho0 -0.1, mu_K 0.0, theta_P 0.785: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 3.160e+00, k=100 3.162e+01, k=1000 3.162e+02
+    rho0 -0.1, mu_K 0.0, theta_P 1.571: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 3.160e+00, k=100 3.162e+01, k=1000 3.162e+02
+    rho0 -1.0, mu_K 1.0, theta_P 0.000: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 7.016e+00, k=100 7.071e+01, k=1000 7.071e+02
+    rho0 -1.0, mu_K 1.0, theta_P 0.785: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 7.016e+00, k=100 7.071e+01, k=1000 7.071e+02
+    rho0 -1.0, mu_K 1.0, theta_P 1.571: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 7.016e+00, k=100 7.071e+01, k=1000 7.071e+02
+    rho0 -0.1, mu_K 1.0, theta_P 0.000: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 2.219e+00, k=100 2.236e+01, k=1000 2.236e+02
+    rho0 -0.1, mu_K 1.0, theta_P 0.785: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 2.219e+00, k=100 2.236e+01, k=1000 2.236e+02
+    rho0 -0.1, mu_K 1.0, theta_P 1.571: rate (units sqrt(K |rho0|)/..., L* = 1) k=10 2.219e+00, k=100 2.236e+01, k=1000 2.236e+02
+  -> 4b: NO GHOST; GRADIENT UNSTABLE (new), UNBOUNDED (rate grows ~ k)
+  4c (information): G is degree-2 homogeneous and non-analytic at P = 0 (z_P = 0/0); on P0 != 0 backgrounds it is Pi^6/|P0|^4 with no quadratic term (theta = 0, form B unchanged); on P0 = 0 it switches the full stiffness on.
+  -> item 4: FAILS AT 4
+
+ITEM 7: exact eps^2 tensor action of sqrt(gamma) N G at a generic static background point
+Traceback (most recent call last):
+  File "<python>/lib/python3.13/site-packages/sympy/core/mul.py", line 1972, in _eval_nseries
+    s = t.nseries(x, n=n1, logx=logx, cdir=cdir)
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3396, in nseries
+    return self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/add.py", line 507, in _eval_nseries
+    terms = [t.nseries(x, n=n, logx=logx, cdir=cdir) for t in self.args]
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3396, in nseries
+    return self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/power.py", line 1598, in _eval_nseries
+    raise NotImplementedError()
+NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<python>/lib/python3.13/site-packages/sympy/core/mul.py", line 1972, in _eval_nseries
+    s = t.nseries(x, n=n1, logx=logx, cdir=cdir)
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3396, in nseries
+    return self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/add.py", line 507, in _eval_nseries
+    terms = [t.nseries(x, n=n, logx=logx, cdir=cdir) for t in self.args]
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3396, in nseries
+    return self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/mul.py", line 1986, in _eval_nseries
+    facs = [t.nseries(x, n=ceiling(n-n0), logx=logx, cdir=cdir) for t in self.args]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3396, in nseries
+    return self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/add.py", line 507, in _eval_nseries
+    terms = [t.nseries(x, n=n, logx=logx, cdir=cdir) for t in self.args]
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3396, in nseries
+    return self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/power.py", line 1598, in _eval_nseries
+    raise NotImplementedError()
+NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<python>/lib/python3.13/site-packages/sympy/core/mul.py", line 1972, in _eval_nseries
+    s = t.nseries(x, n=n1, logx=logx, cdir=cdir)
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3396, in nseries
+    return self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/add.py", line 507, in _eval_nseries
+    terms = [t.nseries(x, n=n, logx=logx, cdir=cdir) for t in self.args]
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3396, in nseries
+    return self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/power.py", line 1598, in _eval_nseries
+    raise NotImplementedError()
+NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<repo>/closure_2026_12_07/CAN2_pi_ratio_screen/can2_symbolic.py", line 392, in <module>
+    L_ee, L_ed = second_order(vals, MUTATE)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/closure_2026_12_07/CAN2_pi_ratio_screen/can2_symbolic.py", line 337, in second_order
+    s = sp.series(sp.series(v, eps, 0, 3).removeO(), dl, 0, 2).removeO()
+        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/series/series.py", line 63, in series
+    return expr.series(x, x0, n, dir)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3015, in series
+    rv = self.subs(x, xpos).series(xpos, x0, n, dir, logx=logx, cdir=cdir)
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3023, in series
+    s1 = self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+  File "<python>/lib/python3.13/site-packages/sympy/core/add.py", line 507, in _eval_nseries
+    terms = [t.nseries(x, n=n, logx=logx, cdir=cdir) for t in self.args]
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3396, in nseries
+    return self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/mul.py", line 1986, in _eval_nseries
+    facs = [t.nseries(x, n=ceiling(n-n0), logx=logx, cdir=cdir) for t in self.args]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3396, in nseries
+    return self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/add.py", line 507, in _eval_nseries
+    terms = [t.nseries(x, n=n, logx=logx, cdir=cdir) for t in self.args]
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3396, in nseries
+    return self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/mul.py", line 1986, in _eval_nseries
+    facs = [t.nseries(x, n=ceiling(n-n0), logx=logx, cdir=cdir) for t in self.args]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3396, in nseries
+    return self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/add.py", line 507, in _eval_nseries
+    terms = [t.nseries(x, n=n, logx=logx, cdir=cdir) for t in self.args]
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/expr.py", line 3396, in nseries
+    return self._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/sympy/core/power.py", line 1598, in _eval_nseries
+    raise NotImplementedError()
+NotImplementedError
+symM exit 1
