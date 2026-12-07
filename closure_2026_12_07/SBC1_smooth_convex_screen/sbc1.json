@@ -1,0 +1,441 @@
+{
+ "lane": "SBC1",
+ "criteria": "e4e085940e (origin cba882a998)",
+ "mutate": false,
+ "controls": {
+  "K1": {
+   "ok": true,
+   "detail": "c_G = 0.25: g - q^2/2 -> 0 (needs 0); c_G = 1/2: g/(q^2/2) -> 2 (needs 2)"
+  },
+  "K2": {
+   "ok": true,
+   "detail": "v3 s^2: c^2 = gamma_L*(rho_d + s0); smoothed max at s0 = -eps: c^2/(eps gamma_L) = -0.058058 (X3: (5 sqrt2 - 8)/16 = -0.058058)"
+  },
+  "K3_canonical": {
+   "ok": true,
+   "detail": "RTS1 blend, b1: p(Mars) 2.2307e-16 vs hedgehog 2.2307e-16 (1.00000); w r/GM at 1 AU 1.000000; solver status (0, 1); D1 boundary-stable {'pmars': True, 'w1': True}"
+  },
+  "K4_canonical": {
+   "ok": true,
+   "detail": "stiffness nearly off (L* = 0.01 pc): p(1 kpc) 3.612409e-15 vs law 3.612414e-15 (r_out 3e3 pc: 3.612409e-15); status 1/1"
+  },
+  "K3_alt": {
+   "ok": true,
+   "detail": "RTS1 blend, b1: p(Mars) 2.2307e-16 vs hedgehog 2.2307e-16 (1.00000); w r/GM at 1 AU 1.000000; solver status (0, 1); D1 boundary-stable {'pmars': True, 'w1': True}"
+  },
+  "K4_alt": {
+   "ok": true,
+   "detail": "stiffness nearly off (L* = 0.01 pc): p(1 kpc) 3.971206e-15 vs law 3.971212e-15 (r_out 3e3 pc: 3.971206e-15); status 1/1"
+  },
+  "KC": {
+   "ok": true,
+   "detail": "C6 table vs L*^-3: 24->50 1.003/0.998, 24->90 1.002/0.999"
+  },
+  "K5_canonical": {
+   "ok": false,
+   "detail": "L* = 0: max |Delta| 0.0e+00; b1 G vs RTS1 blend where both finite and q >= 1: max diff 1.2e-04 dex; non-finite points coincide: True (1)"
+  },
+  "K5_alt": {
+   "ok": false,
+   "detail": "L* = 0: max |Delta| 0.0e+00; b1 G vs RTS1 blend where both finite and q >= 1: max diff 1.3e-04 dex; non-finite points coincide: True (1)"
+  }
+ },
+ "1a": {
+  "fpp": "2*u**4*(u**8 + 15)/(u**12 + 3*u**8 + 3*u**4 + 1)",
+  "neon_formula": true,
+  "word": "HOLDS"
+ },
+ "1b_sym": {
+  "vals": {
+   "-1/2": "-3841/9826",
+   "-1": "-2",
+   "-2": "-8672/4913"
+  },
+  "word": "SOFT-SIDE HADAMARD"
+ },
+ "1c": {
+  "sixth_derivative": "360",
+  "c_over_w": "24526*q**8/10647 - 30*q**4/13 + 5/2",
+  "first_nonlinear_exponent": "13/5",
+  "word": "NOT MET"
+ },
+ "2sym": {
+  "plus_2a": {
+   "principal": "0",
+   "c12": "0",
+   "c22": "0",
+   "ok": true
+  },
+  "plus_2b": {
+   "n_terms": 2,
+   "with_derivative_of_h": 0,
+   "ok": true
+  },
+  "cross_2a": {
+   "principal": "0",
+   "c12": "0",
+   "c22": "0",
+   "ok": true
+  },
+  "cross_2b": {
+   "n_terms": 2,
+   "with_derivative_of_h": 0,
+   "ok": true
+  }
+ },
+ "4": {
+  "identity": true,
+  "word": "3 DOF (DOF1 LEVEL, STRUCTURAL)"
+ },
+ "3": {
+  "word": "UNCHANGED"
+ },
+ "1b_num": {
+  "canonical|b1": {
+   "b": 5.842414940514416e-27,
+   "c2": -2.9160105687671347,
+   "rate_per_k": 1.7076330310599916
+  },
+  "canonical|b2": {
+   "b": 1.446717139444071e-19,
+   "c2": -72207169.66508412,
+   "rate_per_k": 8497.48019503924
+  },
+  "alt|b1": {
+   "b": 8.532801736469525e-27,
+   "c2": -4.258810833889332,
+   "rate_per_k": 2.0636886475167064
+  },
+  "alt|b2": {
+   "b": 1.7483696336005611e-19,
+   "c2": -87262962.00457588,
+   "rate_per_k": 9341.464660564525
+  }
+ },
+ "2c": {
+  "canonical|b1": 2.160660074115089e-31,
+  "canonical|b2": 2.160660074115089e-31,
+  "alt|b1": 3.155627291119159e-31,
+  "alt|b2": 3.155627291119159e-31
+ },
+ "2_word": "PASSES (c_T = 1 EXACTLY AT THE PRINCIPAL LEVEL)",
+ "5": {
+  "canonical|b1": {
+   "solver_status": [
+    0,
+    0
+   ],
+   "boundary_stable": {
+    "w1": true,
+    "w10": true,
+    "pmars": true,
+    "psat": true
+   },
+   "w_r_GM_1AU": 0.9999999993538666,
+   "w_r_GM_10AU": 0.9999999935386654,
+   "claim": "HOLDS",
+   "r_half_AU": NaN,
+   "p_mars": 2.2307039202227296e-16,
+   "p_saturn": 2.2307039125231567e-16,
+   "mars_frac": 0.15933599430162354,
+   "saturn_frac": 0.03186719875033081,
+   "word_5b": "PASSES",
+   "q": {
+    "1AU": 608609238.4909337,
+    "10AU": 60860923.34149487,
+    "rM": 76453.09549730958,
+    "1pc": 2950.227577031947
+   },
+   "q_min": 63728.8336964034,
+   "eps": 1.8187682855368605e-19,
+   "Q2": 1.6456089599999996e-34,
+   "word_5c": "PASSES (CARRIED EXACTLY)"
+  },
+  "canonical|b2": {
+   "solver_status": [
+    1,
+    1
+   ],
+   "boundary_stable": {
+    "w1": true,
+    "w10": true,
+    "pmars": true,
+    "psat": true,
+    "Lsat": true,
+    "rstar": true
+   },
+   "w_r_GM_1AU": 0.9999989199401551,
+   "w_r_GM_10AU": 0.9999891994015511,
+   "claim": "HOLDS",
+   "r_half_AU": 478399.1814271089,
+   "p_mars": 2.2306904818910207e-16,
+   "p_saturn": 2.2138720863598852e-16,
+   "mars_frac": 0.15933503442078717,
+   "saturn_frac": 0.0316267440908555,
+   "word_5b": "PASSES",
+   "q": {
+    "1AU": 24.577949819577324,
+    "10AU": 2.3910073857823972,
+    "rM": 0.2525424731265101,
+    "1pc": 0.1253262869142866
+   },
+   "r_star_pc": 1.314403995663227,
+   "r_star_over_rM": 34.05750120674739,
+   "L_eff_saturn_pc": 24.207971818232135,
+   "Q2_hi": 1.132296219826609e-30,
+   "Q2_lo": 1.8124726175719024e-34,
+   "word_5c": "PASSES (BRACKET)",
+   "Leff_rM_pc": 6.1377657535618155
+  },
+  "alt|b1": {
+   "solver_status": [
+    0,
+    0
+   ],
+   "boundary_stable": {
+    "w1": true,
+    "w10": true,
+    "pmars": true,
+    "psat": true
+   },
+   "w_r_GM_1AU": 0.9999999993160039,
+   "w_r_GM_10AU": 0.9999999931600398,
+   "claim": "HOLDS",
+   "r_half_AU": NaN,
+   "p_mars": 2.230703920136917e-16,
+   "p_saturn": 2.230703911986159e-16,
+   "mars_frac": 0.15933599429549405,
+   "saturn_frac": 0.03186719874265941,
+   "word_5b": "PASSES",
+   "q": {
+    "1AU": 416715144.4012227,
+    "10AU": 41671514.07836913,
+    "rM": 57546.738436459644,
+    "1pc": 2020.0069760513704
+   },
+   "q_min": 49188.741818124465,
+   "eps": 5.124581431109204e-19,
+   "Q2": 1.3978828799999998e-34,
+   "word_5c": "PASSES (CARRIED EXACTLY)"
+  },
+  "alt|b2": {
+   "solver_status": [
+    1,
+    1
+   ],
+   "boundary_stable": {
+    "w1": true,
+    "w10": true,
+    "pmars": true,
+    "psat": true,
+    "Lsat": true,
+    "rstar": true
+   },
+   "w_r_GM_1AU": 0.9999988853957554,
+   "w_r_GM_10AU": 0.9999888539575534,
+   "claim": "HOLDS",
+   "r_half_AU": 463541.2678795553,
+   "p_mars": 2.2306779493473117e-16,
+   "p_saturn": 2.19516744849927e-16,
+   "mars_frac": 0.15933413923909368,
+   "saturn_frac": 0.031359534978561,
+   "word_5b": "PASSES",
+   "q": {
+    "1AU": 20.337363987566896,
+    "10AU": 1.9201913978351601,
+    "rM": 0.24780658459058713,
+    "1pc": 0.12044798725189089
+   },
+   "r_star_pc": 1.2477642864751262,
+   "r_star_over_rM": 35.541951937184145,
+   "L_eff_saturn_pc": 23.536750381230647,
+   "Q2_hi": 1.1243283429008036e-30,
+   "Q2_lo": 1.6751407660928967e-34,
+   "word_5c": "PASSES (BRACKET)",
+   "Leff_rM_pc": 5.912342586091238
+  }
+ },
+ "5_words": {
+  "b1": "PASSES",
+  "b2": "PASSES (BRACKET)"
+ },
+ "6": {
+  "canonical|b1": {
+   "word": "SMALL SHIFT",
+   "maxabs": Infinity,
+   "terciles": [
+    -3.076032487635772e-06,
+    -3.9967321990632235e-05,
+    -7.847193450074285e-07
+   ],
+   "newtonian_points": 2,
+   "median": -3.8013691953050194e-06,
+   "p05": -0.000942853857909216,
+   "p95": -3.0334756268878474e-08,
+   "q_median": 239814.57900245034,
+   "CamB": {
+    "R_kpc": 0.16,
+    "q": 4235415.525119638,
+    "Delta": -0.05853444313791121
+   },
+   "UGC04305": {
+    "R_kpc": 0.25,
+    "q": 5367163.032386471,
+    "Delta": -0.04624950075641622
+   }
+  },
+  "canonical|b2": {
+   "word": "SMALL SHIFT",
+   "maxabs": Infinity,
+   "terciles": [
+    -4.821637332766436e-17,
+    -6.485753133659213e-12,
+    -2.356575246453533e-11
+   ],
+   "newtonian_points": 1,
+   "median": -9.320948209847438e-13,
+   "p05": -2.54896244092057e-07,
+   "p95": 0.0,
+   "q_median": 0.009684659434224223,
+   "CamB": {
+    "R_kpc": 0.16,
+    "q": 0.1710427993737217,
+    "Delta": -0.000269085322202192
+   },
+   "UGC04305": {
+    "R_kpc": 0.25,
+    "q": 0.2167472316021705,
+    "Delta": -0.0006073043980228275
+   }
+  },
+  "canonical|RTS1 blend (info)": {
+   "word": "SMALL SHIFT",
+   "maxabs": Infinity,
+   "terciles": [
+    -3.0569773123608606e-06,
+    -3.9967321990632235e-05,
+    -7.847193450074285e-07
+   ],
+   "newtonian_points": 2,
+   "median": -3.7573719207357316e-06,
+   "p05": -0.0009327027592423934,
+   "p95": -2.9222925080817616e-08,
+   "q_median": 239814.57900245034,
+   "CamB": {
+    "R_kpc": 0.16,
+    "q": 4235415.525119638,
+    "Delta": -0.05853444313791121
+   },
+   "UGC04305": {
+    "R_kpc": 0.25,
+    "q": 5367163.032386471,
+    "Delta": -0.04624950075641622
+   }
+  },
+  "canonical|b1_cG_half_info": {
+   "word": "SMALL SHIFT",
+   "maxabs": Infinity,
+   "terciles": [
+    -6.152086762430436e-06,
+    -7.993832245109503e-05,
+    -1.5694401079135683e-06
+   ],
+   "newtonian_points": 3
+  },
+  "alt|b1": {
+   "word": "SMALL SHIFT",
+   "maxabs": Infinity,
+   "terciles": [
+    -3.694616681309462e-06,
+    -4.6533545607601196e-05,
+    -1.133782562722008e-06
+   ],
+   "newtonian_points": 2,
+   "median": -4.947163215504037e-06,
+   "p05": -0.0010916633637413598,
+   "p95": -4.978188088202388e-08,
+   "q_median": 185512.13479701022,
+   "CamB": {
+    "R_kpc": 0.16,
+    "q": 3210715.0841135634,
+    "Delta": -0.06652709980190291
+   },
+   "UGC04305": {
+    "R_kpc": 0.25,
+    "q": 4070892.259436167,
+    "Delta": -0.05260107485355002
+   }
+  },
+  "alt|b2": {
+   "word": "SMALL SHIFT",
+   "maxabs": 0.8055961503217717,
+   "terciles": [
+    -4.821637332766436e-17,
+    -5.9473208927014735e-12,
+    -3.0831043814376115e-11
+   ],
+   "newtonian_points": 1,
+   "median": -9.596986947148917e-13,
+   "p05": -2.3012844654457115e-07,
+   "p95": 0.0,
+   "q_median": 0.009053796379843446,
+   "CamB": {
+    "R_kpc": 0.16,
+    "q": 0.1566968146696386,
+    "Delta": -0.0002142341597231439
+   },
+   "UGC04305": {
+    "R_kpc": 0.25,
+    "q": 0.19867718972424805,
+    "Delta": -0.0004860283388144238
+   }
+  },
+  "alt|RTS1 blend (info)": {
+   "word": "SMALL SHIFT",
+   "maxabs": Infinity,
+   "terciles": [
+    -3.5140350077312954e-06,
+    -4.6533545607601196e-05,
+    -1.133782562722008e-06
+   ],
+   "newtonian_points": 2,
+   "median": -4.8683434481637794e-06,
+   "p05": -0.0010849824131469554,
+   "p95": -4.7611442601613466e-08,
+   "q_median": 185512.13479701022,
+   "CamB": {
+    "R_kpc": 0.16,
+    "q": 3210715.0841135634,
+    "Delta": -0.06652709980190286
+   },
+   "UGC04305": {
+    "R_kpc": 0.25,
+    "q": 4070892.259436167,
+    "Delta": -0.05260107485355002
+   }
+  },
+  "alt|b1_cG_half_info": {
+   "word": "SMALL SHIFT",
+   "maxabs": Infinity,
+   "terciles": [
+    -7.3892647936159e-06,
+    -9.307207786254373e-05,
+    -2.2675680855245254e-06
+   ],
+   "newtonian_points": 3
+  }
+ },
+ "6_words": {
+  "b1": "FAILS AT 6",
+  "b2": "FAILS AT 6"
+ },
+ "final": {
+  "b1": "FAILS AT 1 (also fails / not passed: 6)",
+  "b2": "FAILS AT 1 (also fails / not passed: 6)"
+ },
+ "fails": [
+  "K5_canonical",
+  "K5_alt"
+ ],
+ "seconds": 516.6
+}

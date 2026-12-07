@@ -1,0 +1,44 @@
+SBC1 -- MUTATE (M1 c_G = 1/2, M2 one-sided G+ in 1b, M3 tidal |D_i P_j|^2 in item 2). kappa = 1/2 FITTED; footings never pooled; adopts nothing. c_G = 0.5; L* = 25 pc.
+  canonical: a0 9.3603e-11; b1 = rho_DE = 5.8424e-27 kg/m^3; b2 = a0/(K L*) = 1.4467e-19 kg/m^3 (2.4762e+07 x b1); r_M = 7960.5 AU
+  alt: a0 1.1312e-10; b1 = rho_DE = 8.5328e-27 kg/m^3; b2 = a0/(K L*) = 1.7484e-19 kg/m^3 (2.0490e+07 x b1); r_M = 7241.3 AU
+
+=== SYMBOLIC (sympy) ===
+1a: f = u^6/(1+u^4): f'' = 2*u**4*(u**8 + 15)/(u**12 + 3*u**8 + 3*u**4 + 1); equals Neon's u^4(30+2u^8)/(1+u^4)^3: True
+    numerator factored 2*u**4*(u**8 + 15): a sum of even powers with positive coefficients, zero only at u = 0
+    f(0), f'(0), f''(0) = [0, 0, 0]
+    c_G = 0.5: lim (g - q^2/2) = oo; c_G = 1/2 ratio g/(q^2/2) -> 2
+  [FAIL] K1: c_G = 0.5: g - q^2/2 -> oo (needs 0); c_G = 1/2: g/(q^2/2) -> 2 (needs 2)
+    leaf convexity: G convex in Pi (G'' >= 0) and W strictly convex in the vector P (X3 B3-S) -> convex. 1a DOES NOT
+  [PASS] K2: v3 s^2: c^2 = gamma_L*(rho_d + s0); smoothed max at s0 = -eps: c^2/(eps gamma_L) = -0.058058 (X3: (5 sqrt2 - 8)/16 = -0.058058)
+1b: c^2(s0)/(gamma_L b) at rho_d = 0, s0/b = -1/2, -1, -2: {'-1/2': 0, '-1': 0, '-2': 0}  (MUTATE M2: one-sided G+)
+    1b word (both b, the sign is scale-free): HYPERBOLIC ON BOTH SIDES
+1c (information, G+): 6th derivative at 0+ = 360 (left side 0) -> C^5, not C-infinity; c/w = 24526*q**8/10647 - 30*q**4/13 + 5/2 (q ~ w^(2/5)): first non-linear term w^13/5 -> AC21 T1 (i) NOT MET
+2a plus: [coef(G1^2) - coef(G0 G2)] = Gv1*p0_0**2/2 + Gv1*p1_0**2/2 + Gv1*p2_0**2/2 + Gv2*p0_0**2*p0_3**2/2 + Gv2*p0_0**2*p0_3*p2_1 + Gv2*p0_0**2*p2_1**2/2 - Gv2*p0_0*p0_1*p0_3*p2_0 - Gv2*p0_0*p0_1*; coef(G1 G2) = 0; coef(G2^2) = 0 -> NONZERO
+2b plus: eps*delta coefficient has 46 terms, 26 with G1 or G2 -> DERIVATIVE COUPLING
+2a cross: [coef(G1^2) - coef(G0 G2)] = Gv1*p0_0**2/2 + Gv1*p1_0**2/2 + Gv1*p2_0**2/2 + Gv2*p0_0**2*p1_3**2/2 + Gv2*p0_0**2*p1_3*p2_2 + Gv2*p0_0**2*p2_2**2/2 - Gv2*p0_0*p0_2*p1_3*p2_0 - Gv2*p0_0*p0_2*; coef(G1 G2) = 0; coef(G2^2) = 0 -> NONZERO
+2b cross: eps*delta coefficient has 46 terms, 26 with G1 or G2 -> DERIVATIVE COUPLING
+item 4: Pi (4D, P^0 = 0, A = d ln N) minus the 3D slice divergence at the origin, orders eps^0..2: IDENTICALLY 0
+item 3: G(0), G'(0), G''(0) = [0, 0, 0] -> no quadratic term on Pi0 = 0 backgrounds; GDS1 / X14 dispersion is form B's (theta = 0). UNCHANGED. Form B's rho0 < 0 class (RGR1, CAN1 item 4): NOT REMOVED (carried).
+
+=== ITEM 1b numbers: soft-side rate sqrt(|c^2|) at s0 = -b, rho_d = 0 (frozen-coefficient growth = sqrt|c^2| k) ===
+  canonical b1 (b = 5.842e-27 kg/m^3): c^2 = -0.000e+00 m^2/s^2 -> sqrt|c^2| = 0.000e+00 m/s (e-fold time at k = 1/AU: inf yr)
+  canonical b2 (b = 1.447e-19 kg/m^3): c^2 = -0.000e+00 m^2/s^2 -> sqrt|c^2| = 0.000e+00 m/s (e-fold time at k = 1/AU: inf yr)
+  alt b1 (b = 8.533e-27 kg/m^3): c^2 = -0.000e+00 m^2/s^2 -> sqrt|c^2| = 0.000e+00 m/s (e-fold time at k = 1/AU: inf yr)
+  alt b2 (b = 1.748e-19 kg/m^3): c^2 = -0.000e+00 m^2/s^2 -> sqrt|c^2| = 0.000e+00 m/s (e-fold time at k = 1/AU: inf yr)
+
+=== ITEM 2c: size of the mass-like terms (f = 10 Hz) ===
+  canonical b1: max |dv| over the Sun at 1 AU and nuclei 1e-3..100 pc = 6.173e-32 (line 7e-16)
+  canonical b2: max |dv| over the Sun at 1 AU and nuclei 1e-3..100 pc = 6.173e-32 (line 7e-16)
+  alt b1: max |dv| over the Sun at 1 AU and nuclei 1e-3..100 pc = 9.016e-32 (line 7e-16)
+  alt b2: max |dv| over the Sun at 1 AU and nuclei 1e-3..100 pc = 9.016e-32 (line 7e-16)
+  ITEM 2: FAILS LOCALLY  (RTS1 G4 beside: c_T = c, |dv/c| <= 5.1e-32)
+
+=== WORDS ===
+  item 1: 1a DOES NOT, 1b HYPERBOLIC ON BOTH SIDES -> FAILS AT 1
+  item 2: FAILS LOCALLY
+  item 3: UNCHANGED (rho0 < 0 class NOT REMOVED)
+  item 4: 3 DOF (DOF1 LEVEL, STRUCTURAL)
+  b1: item 5 skipped; item 6 skipped -> FINAL: FAILS AT 1 (also fails / not passed: 2, 5, 6)
+  b2: item 5 skipped; item 6 skipped -> FINAL: FAILS AT 1 (also fails / not passed: 2, 5, 6)
+
+controls failed: ['K1']; 3.7 s

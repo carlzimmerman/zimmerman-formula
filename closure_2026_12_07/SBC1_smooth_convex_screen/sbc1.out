@@ -1,0 +1,87 @@
+SBC1. kappa = 1/2 FITTED; footings never pooled; adopts nothing. c_G = 0.25; L* = 25 pc.
+  canonical: a0 9.3603e-11; b1 = rho_DE = 5.8424e-27 kg/m^3; b2 = a0/(K L*) = 1.4467e-19 kg/m^3 (2.4762e+07 x b1); r_M = 7960.5 AU
+  alt: a0 1.1312e-10; b1 = rho_DE = 8.5328e-27 kg/m^3; b2 = a0/(K L*) = 1.7484e-19 kg/m^3 (2.0490e+07 x b1); r_M = 7241.3 AU
+
+=== SYMBOLIC (sympy) ===
+1a: f = u^6/(1+u^4): f'' = 2*u**4*(u**8 + 15)/(u**12 + 3*u**8 + 3*u**4 + 1); equals Neon's u^4(30+2u^8)/(1+u^4)^3: True
+    numerator factored 2*u**4*(u**8 + 15): a sum of even powers with positive coefficients, zero only at u = 0
+    f(0), f'(0), f''(0) = [0, 0, 0]
+    c_G = 0.25: lim (g - q^2/2) = 0; c_G = 1/2 ratio g/(q^2/2) -> 2
+  [PASS] K1: c_G = 0.25: g - q^2/2 -> 0 (needs 0); c_G = 1/2: g/(q^2/2) -> 2 (needs 2)
+    leaf convexity: G convex in Pi (G'' >= 0) and W strictly convex in the vector P (X3 B3-S) -> convex. 1a HOLDS
+  [PASS] K2: v3 s^2: c^2 = gamma_L*(rho_d + s0); smoothed max at s0 = -eps: c^2/(eps gamma_L) = -0.058058 (X3: (5 sqrt2 - 8)/16 = -0.058058)
+1b: c^2(s0)/(gamma_L b) at rho_d = 0, s0/b = -1/2, -1, -2: {'-1/2': -3841/9826, '-1': -2, '-2': -8672/4913}
+    1b word (both b, the sign is scale-free): SOFT-SIDE HADAMARD
+1c (information, G+): 6th derivative at 0+ = 360 (left side 0) -> C^5, not C-infinity; c/w = 24526*q**8/10647 - 30*q**4/13 + 5/2 (q ~ w^(2/5)): first non-linear term w^13/5 -> AC21 T1 (i) NOT MET
+2a plus: [coef(G1^2) - coef(G0 G2)] = 0; coef(G1 G2) = 0; coef(G2^2) = 0 -> ZERO
+2b plus: eps*delta coefficient has 2 terms, 0 with G1 or G2 -> NO DERIVATIVE ON h
+2a cross: [coef(G1^2) - coef(G0 G2)] = 0; coef(G1 G2) = 0; coef(G2^2) = 0 -> ZERO
+2b cross: eps*delta coefficient has 2 terms, 0 with G1 or G2 -> NO DERIVATIVE ON h
+item 4: Pi (4D, P^0 = 0, A = d ln N) minus the 3D slice divergence at the origin, orders eps^0..2: IDENTICALLY 0
+item 3: G(0), G'(0), G''(0) = [0, 0, 0] -> no quadratic term on Pi0 = 0 backgrounds; GDS1 / X14 dispersion is form B's (theta = 0). UNCHANGED. Form B's rho0 < 0 class (RGR1, CAN1 item 4): NOT REMOVED (carried).
+
+=== ITEM 1b numbers: soft-side rate sqrt(|c^2|) at s0 = -b, rho_d = 0 (frozen-coefficient growth = sqrt|c^2| k) ===
+  canonical b1 (b = 5.842e-27 kg/m^3): c^2 = -2.916e+00 m^2/s^2 -> sqrt|c^2| = 1.708e+00 m/s (e-fold time at k = 1/AU: 2.776e+03 yr)
+  canonical b2 (b = 1.447e-19 kg/m^3): c^2 = -7.221e+07 m^2/s^2 -> sqrt|c^2| = 8.497e+03 m/s (e-fold time at k = 1/AU: 5.578e-01 yr)
+  alt b1 (b = 8.533e-27 kg/m^3): c^2 = -4.259e+00 m^2/s^2 -> sqrt|c^2| = 2.064e+00 m/s (e-fold time at k = 1/AU: 2.297e+03 yr)
+  alt b2 (b = 1.748e-19 kg/m^3): c^2 = -8.726e+07 m^2/s^2 -> sqrt|c^2| = 9.341e+03 m/s (e-fold time at k = 1/AU: 5.074e-01 yr)
+
+=== ITEM 2c: size of the mass-like terms (f = 10 Hz) ===
+  canonical b1: max |dv| over the Sun at 1 AU and nuclei 1e-3..100 pc = 2.161e-31 (line 7e-16)
+  canonical b2: max |dv| over the Sun at 1 AU and nuclei 1e-3..100 pc = 2.161e-31 (line 7e-16)
+  alt b1: max |dv| over the Sun at 1 AU and nuclei 1e-3..100 pc = 3.156e-31 (line 7e-16)
+  alt b2: max |dv| over the Sun at 1 AU and nuclei 1e-3..100 pc = 3.156e-31 (line 7e-16)
+  ITEM 2: PASSES (c_T = 1 EXACTLY AT THE PRINCIPAL LEVEL)  (RTS1 G4 beside: c_T = c, |dv/c| <= 5.1e-32)
+
+=== ITEM 5: Solar System (D1: status-1 solutions accepted per read-out if r_out 1e3 / 1e4 pc agree within 1e-3) ===
+  [PASS] K3_canonical: RTS1 blend, b1: p(Mars) 2.2307e-16 vs hedgehog 2.2307e-16 (1.00000); w r/GM at 1 AU 1.000000; solver status (0, 1); D1 boundary-stable {'pmars': True, 'w1': True}
+  [PASS] K4_canonical: stiffness nearly off (L* = 0.01 pc): p(1 kpc) 3.612409e-15 vs law 3.612414e-15 (r_out 3e3 pc: 3.612409e-15); status 1/1
+  [PASS] K3_alt: RTS1 blend, b1: p(Mars) 2.2307e-16 vs hedgehog 2.2307e-16 (1.00000); w r/GM at 1 AU 1.000000; solver status (0, 1); D1 boundary-stable {'pmars': True, 'w1': True}
+  [PASS] K4_alt: stiffness nearly off (L* = 0.01 pc): p(1 kpc) 3.971206e-15 vs law 3.971212e-15 (r_out 3e3 pc: 3.971206e-15); status 1/1
+  canonical b1: q_min = 6.3729e+04, eps = 1.819e-19 -> Q2 = RTS1/C6's 1.646e-34 s^-2 (1.83e-08 of the line) -> PASSES (CARRIED EXACTLY)
+  canonical b1: solver status (0, 0), boundary-stable True; w r/GM at 1 / 10 AU = 1.000000 / 1.000000 -> Neon's G'(Pi) = GM/r HOLDS (w r/GM = 1/2 at nan AU); q at 1 AU / 10 AU / r_M / 1 pc = 6.086e+08 / 6.086e+07 / 7.645e+04 / 2.950e+03
+     planets: Mars 2.231e-16 (0.159 of 1.4e-15), Saturn 2.231e-16 (0.032 of 7.0e-15) -> PASSES
+  canonical b2: L_eff(Saturn) = 24.208 pc, L_eff(r_M) = 6.138 pc; r* = 1.314 pc (34.1 r_M) -> Q2 in [1.81e-34, 1.13e-30] s^-2 (Neon ~1.4e-28) -> PASSES (BRACKET)
+  canonical b2: solver status (1, 1), boundary-stable True; w r/GM at 1 / 10 AU = 0.999999 / 0.999989 -> Neon's G'(Pi) = GM/r HOLDS (w r/GM = 1/2 at 4.784e+05 AU); q at 1 AU / 10 AU / r_M / 1 pc = 2.458e+01 / 2.391e+00 / 2.525e-01 / 1.253e-01
+     planets: Mars 2.231e-16 (0.159 of 1.4e-15), Saturn 2.214e-16 (0.032 of 7.0e-15) -> PASSES
+  alt b1: q_min = 4.9189e+04, eps = 5.125e-19 -> Q2 = RTS1/C6's 1.398e-34 s^-2 (1.55e-08 of the line) -> PASSES (CARRIED EXACTLY)
+  alt b1: solver status (0, 0), boundary-stable True; w r/GM at 1 / 10 AU = 1.000000 / 1.000000 -> Neon's G'(Pi) = GM/r HOLDS (w r/GM = 1/2 at nan AU); q at 1 AU / 10 AU / r_M / 1 pc = 4.167e+08 / 4.167e+07 / 5.755e+04 / 2.020e+03
+     planets: Mars 2.231e-16 (0.159 of 1.4e-15), Saturn 2.231e-16 (0.032 of 7.0e-15) -> PASSES
+  alt b2: L_eff(Saturn) = 23.537 pc, L_eff(r_M) = 5.912 pc; r* = 1.248 pc (35.5 r_M) -> Q2 in [1.68e-34, 1.12e-30] s^-2 (Neon ~1.4e-28) -> PASSES (BRACKET)
+  alt b2: solver status (1, 1), boundary-stable True; w r/GM at 1 / 10 AU = 0.999999 / 0.999989 -> Neon's G'(Pi) = GM/r HOLDS (w r/GM = 1/2 at 4.635e+05 AU); q at 1 AU / 10 AU / r_M / 1 pc = 2.034e+01 / 1.920e+00 / 2.478e-01 / 1.204e-01
+     planets: Mars 2.231e-16 (0.159 of 1.4e-15), Saturn 2.195e-16 (0.031 of 7.0e-15) -> PASSES
+  ITEM 5 b1: PASSES
+  ITEM 5 b2: PASSES (BRACKET)
+  (info) Neon's c_G = 1/2 on b1: stiffness doubled = L*_eff 35.36 pc; Q2 x (24/35.36)^3 = 5.816e-35 / 4.940e-35
+  [PASS] KC: C6 table vs L*^-3: 24->50 1.003/0.998, 24->90 1.002/0.999
+
+=== ITEM 6: SPARC (CAN2 1c estimator; QX8 loader, Ud 0.5, Ub 0.7) ===
+  3389 points in 175 galaxies; SBdisk tercile edges 3.42 / 63.30
+  [FAIL] K5_canonical: L* = 0: max |Delta| 0.0e+00; b1 G vs RTS1 blend where both finite and q >= 1: max diff 1.2e-04 dex; non-finite points coincide: True (1)
+  canonical b1: median -3.80e-06 p05 -9.43e-04 p95 -3.03e-08 max|D| inf dex; terciles -3.08e-06/-4.00e-05/-7.85e-07; Newtonian points 2; median |q| 2.40e+05 -> SMALL SHIFT
+     CamB innermost R 0.160 kpc q 4.235e+06 Delta -5.85e-02; UGC 4305 R 0.250 kpc q 5.367e+06 Delta -4.62e-02
+  canonical b2: median -9.32e-13 p05 -2.55e-07 p95 +0.00e+00 max|D| inf dex; terciles -4.82e-17/-6.49e-12/-2.36e-11; Newtonian points 1; median |q| 9.68e-03 -> SMALL SHIFT
+     CamB innermost R 0.160 kpc q 1.710e-01 Delta -2.69e-04; UGC 4305 R 0.250 kpc q 2.167e-01 Delta -6.07e-04
+  canonical RTS1 blend (info): median -3.76e-06 p05 -9.33e-04 p95 -2.92e-08 max|D| inf dex; terciles -3.06e-06/-4.00e-05/-7.85e-07; Newtonian points 2; median |q| 2.40e+05 -> SMALL SHIFT
+     CamB innermost R 0.160 kpc q 4.235e+06 Delta -5.85e-02; UGC 4305 R 0.250 kpc q 5.367e+06 Delta -4.62e-02
+  (info) canonical b1 at Neon's c_G = 1/2: max|D| inf, terciles -6.15e-06/-7.99e-05/-1.57e-06, Newtonian 3 -> SMALL SHIFT
+  [FAIL] K5_alt: L* = 0: max |Delta| 0.0e+00; b1 G vs RTS1 blend where both finite and q >= 1: max diff 1.3e-04 dex; non-finite points coincide: True (1)
+  alt b1: median -4.95e-06 p05 -1.09e-03 p95 -4.98e-08 max|D| inf dex; terciles -3.69e-06/-4.65e-05/-1.13e-06; Newtonian points 2; median |q| 1.86e+05 -> SMALL SHIFT
+     CamB innermost R 0.160 kpc q 3.211e+06 Delta -6.65e-02; UGC 4305 R 0.250 kpc q 4.071e+06 Delta -5.26e-02
+  alt b2: median -9.60e-13 p05 -2.30e-07 p95 +0.00e+00 max|D| 8.056e-01 dex; terciles -4.82e-17/-5.95e-12/-3.08e-11; Newtonian points 1; median |q| 9.05e-03 -> SMALL SHIFT
+     CamB innermost R 0.160 kpc q 1.567e-01 Delta -2.14e-04; UGC 4305 R 0.250 kpc q 1.987e-01 Delta -4.86e-04
+  alt RTS1 blend (info): median -4.87e-06 p05 -1.08e-03 p95 -4.76e-08 max|D| inf dex; terciles -3.51e-06/-4.65e-05/-1.13e-06; Newtonian points 2; median |q| 1.86e+05 -> SMALL SHIFT
+     CamB innermost R 0.160 kpc q 3.211e+06 Delta -6.65e-02; UGC 4305 R 0.250 kpc q 4.071e+06 Delta -5.26e-02
+  (info) alt b1 at Neon's c_G = 1/2: max|D| inf, terciles -7.39e-06/-9.31e-05/-2.27e-06, Newtonian 3 -> SMALL SHIFT
+  ITEM 6 b1: FAILS AT 6
+  ITEM 6 b2: FAILS AT 6
+
+=== WORDS ===
+  item 1: 1a HOLDS, 1b SOFT-SIDE HADAMARD -> FAILS AT 1
+  item 2: PASSES (c_T = 1 EXACTLY AT THE PRINCIPAL LEVEL)
+  item 3: UNCHANGED (rho0 < 0 class NOT REMOVED)
+  item 4: 3 DOF (DOF1 LEVEL, STRUCTURAL)
+  b1: item 5 PASSES; item 6 FAILS AT 6 -> FINAL: FAILS AT 1 (also fails / not passed: 6)
+  b2: item 5 PASSES (BRACKET); item 6 FAILS AT 6 -> FINAL: FAILS AT 1 (also fails / not passed: 6)
+
+controls failed: ['K5_canonical', 'K5_alt']; 516.6 s
