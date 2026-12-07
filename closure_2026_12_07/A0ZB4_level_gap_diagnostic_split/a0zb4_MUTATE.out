@@ -1,0 +1,113 @@
+A0ZB4: is A0ZB3's level gap pressure support, baryon-mass calibration, or a0 itself?  Criteria: A0ZB4_CRITERIA.md (frozen,
+committed alone before any number).  kappa = 1/2 FITTED.  Adopts nothing.
+S 109; f_AD median 1.596 (16-84 1.15-3.25); v/sigma median 1.61; x > 1.05 in 85, x < 1 in 22; f_H2 median 0.632
+MUTATE=1: model B replaced by a constant (degenerate with A); P2 must FAIL
+
+KNOWN-ANSWER CONTROLS
+  [PASS] K1 A0ZB3 primary reproduced: b_ii -0.238558 (rec -0.238558); max |median r - rec| 4.1e-07
+  [PASS] K2 a0_emp = g_obs (x - 1) equals A0ZB3's implied a0: max rel 3.2e-15 over 85
+  [PASS] K3 levers: fixed g_b 2 + 1/(x-1) and -(1 + 1/(x-1)); R199 velocity lever 1: rel errs 1.3e-10, 8.2e-11, 1.4e-10
+
+PLANTED WORLDS (F_canonical, 200 noisy realisations each; seed 47)
+  [sigma 0.10 (gating)] P1 S1b {'NO PRESSURE TREND': 172, 'PRESSURE-DEPENDENT (-)': 27, 'PRESSURE-DEPENDENT (+)': 1}; P2 shape {'NOT SEPARATED': 200}; P3 shape {'NOT SEPARATED': 200}; P3 S1b false-positive check (50) {'NO PRESSURE TREND': 43, 'PRESSURE-DEPENDENT (+)': 7}; planted robust scatter of R 0.200
+  [sigma 0.20 (stress)] P1 S1b {'NO PRESSURE TREND': 183, 'PRESSURE-DEPENDENT (+)': 3, 'PRESSURE-DEPENDENT (-)': 14}; P2 shape {'NOT SEPARATED': 200}; P3 shape {'NOT SEPARATED': 200}; P3 S1b false-positive check (50) {'NO PRESSURE TREND': 48, 'PRESSURE-DEPENDENT (+)': 2}; planted robust scatter of R 0.379
+  [FAIL] P1 planted AD +30 %: S1b negative in >= 70 %, positive in <= 10 %: {'NO PRESSURE TREND': 172, 'PRESSURE-DEPENDENT (-)': 27, 'PRESSURE-DEPENDENT (+)': 1}
+  [FAIL] P2 planted mass +0.08 dex: MASS CALIBRATION in >= 70 %, FLAT A0 in <= 10 %: {'NOT SEPARATED': 200}
+  [FAIL] P3 planted a0 x 0.70: FLAT A0 in >= 70 %, MASS CALIBRATION in <= 10 %: {'NOT SEPARATED': 200}
+  real data robust scatter of R (F_can, x > 1.05): 0.614
+
+PER BRANCH (primary: reading bD, R199 SED + H2 baryons, nu_std)
+
+  F_canonical
+    S1a r by f_AD tercile: f_AD 1.16 (v/sig 3.1): +0.149 [+0.090, +0.211] s_L +0.360 | f_AD 1.60 (v/sig 1.6): -0.136 [-0.188, -0.019] s_L -0.383 | f_AD 3.24 (v/sig 0.8): -0.281 [-0.366, -0.219] s_L -1.328
+    S1b slope of r on log10 f_AD -0.886 [-1.086, -0.661] -> PRESSURE-DEPENDENT (-) NOT TRUSTED; rotation-tercile gap PRESENT
+    S2 shape (x > 1.05, n 85): c -0.038, delta +0.038, dAIC +0.00 -> NOT SEPARATED NOT TRUSTED; joint c +2.962 delta +3.000 (AIC A -86.3 B -86.3 A+B -84.3)
+    S2 rows: X15 (n 71) dAIC +0.00 NOT SEPARATED; T thin disc (n 55) dAIC +0.00 NOT SEPARATED
+    S2b R by y tercile: y 0.07: R +0.228 [-0.012, +0.457] | y 0.26: R -0.053 [-0.396, +0.030] | y 0.87: R -0.365 [-0.953, +0.136]; slope R on log y -0.496 [-0.835, -0.215]
+    S2b r by f_H2 tercile: f_H2 0.47: -0.026 [-0.180, +0.108] | f_H2 0.63: -0.086 [-0.249, +0.024] | f_H2 0.71: -0.145 [-0.199, +0.011]; slope r on f_H2 -0.209 [-0.661, +0.292]
+    OVERALL: UNDECIDED
+
+  F_alt
+    S1a r by f_AD tercile: f_AD 1.16 (v/sig 3.1): +0.116 [+0.055, +0.175] s_L +0.278 | f_AD 1.60 (v/sig 1.6): -0.170 [-0.222, -0.050] s_L -0.465 | f_AD 3.24 (v/sig 0.8): -0.310 [-0.394, -0.252] s_L -1.410
+    S1b slope of r on log10 f_AD -0.875 [-1.074, -0.653] -> PRESSURE-DEPENDENT (-) NOT TRUSTED; rotation-tercile gap PRESENT
+    S2 shape (x > 1.05, n 85): c -0.120, delta +0.120, dAIC +0.00 -> NOT SEPARATED NOT TRUSTED; joint c +2.880 delta +3.000 (AIC A -86.3 B -86.3 A+B -84.3)
+    S2 rows: X15 (n 71) dAIC +0.00 NOT SEPARATED; T thin disc (n 55) dAIC +0.00 NOT SEPARATED
+    S2b R by y tercile: y 0.06: R +0.146 [-0.094, +0.375] | y 0.22: R -0.136 [-0.478, -0.053] | y 0.72: R -0.447 [-1.035, +0.054]; slope R on log y -0.496 [-0.835, -0.215]
+    S2b r by f_H2 tercile: f_H2 0.47: -0.061 [-0.206, +0.077] | f_H2 0.63: -0.120 [-0.276, -0.006] | f_H2 0.71: -0.180 [-0.234, -0.020]; slope r on f_H2 -0.221 [-0.675, +0.265]
+    OVERALL: UNDECIDED
+
+  D_canonical
+    S1a r by f_AD tercile: f_AD 1.16 (v/sig 3.1): +0.141 [+0.079, +0.202] s_L +0.339 | f_AD 1.60 (v/sig 1.6): -0.142 [-0.185, -0.021] s_L -0.393 | f_AD 3.24 (v/sig 0.8): -0.284 [-0.373, -0.209] s_L -1.332
+    S1b slope of r on log10 f_AD -0.878 [-1.079, -0.655] -> PRESSURE-DEPENDENT (-) NOT TRUSTED; rotation-tercile gap PRESENT
+    S2 shape (x > 1.05, n 85): c -0.047, delta +0.047, dAIC +0.00 -> NOT SEPARATED NOT TRUSTED; joint c +2.952 delta +2.999 (AIC A -86.7 B -86.7 A+B -84.7)
+    S2 rows: X15 (n 71) dAIC +0.00 NOT SEPARATED; T thin disc (n 55) dAIC +0.00 NOT SEPARATED
+    S2b R by y tercile: y 0.07: R +0.203 [-0.025, +0.446] | y 0.26: R -0.058 [-0.406, +0.022] | y 0.88: R -0.350 [-0.957, +0.147]; slope R on log y -0.475 [-0.820, -0.209]
+    S2b r by f_H2 tercile: f_H2 0.47: -0.034 [-0.186, +0.104] | f_H2 0.63: -0.095 [-0.254, +0.027] | f_H2 0.71: -0.145 [-0.197, +0.007]; slope r on f_H2 -0.184 [-0.640, +0.310]
+    OVERALL: UNDECIDED
+
+  D_alt
+    S1a r by f_AD tercile: f_AD 1.16 (v/sig 3.1): +0.108 [+0.043, +0.167] s_L +0.257 | f_AD 1.60 (v/sig 1.6): -0.175 [-0.221, -0.051] s_L -0.476 | f_AD 3.24 (v/sig 0.8): -0.313 [-0.400, -0.242] s_L -1.414
+    S1b slope of r on log10 f_AD -0.865 [-1.062, -0.650] -> PRESSURE-DEPENDENT (-) NOT TRUSTED; rotation-tercile gap PRESENT
+    S2 shape (x > 1.05, n 85): c -0.130, delta +0.130, dAIC +0.00 -> NOT SEPARATED NOT TRUSTED; joint c +1.044 delta +1.174 (AIC A -86.7 B -86.7 A+B -84.7)
+    S2 rows: X15 (n 71) dAIC +0.00 NOT SEPARATED; T thin disc (n 55) dAIC +0.00 NOT SEPARATED
+    S2b R by y tercile: y 0.06: R +0.121 [-0.107, +0.363] | y 0.22: R -0.140 [-0.488, -0.060] | y 0.73: R -0.432 [-1.039, +0.065]; slope R on log y -0.475 [-0.820, -0.209]
+    S2b r by f_H2 tercile: f_H2 0.47: -0.069 [-0.212, +0.074] | f_H2 0.63: -0.129 [-0.282, -0.007] | f_H2 0.71: -0.181 [-0.226, -0.025]; slope r on f_H2 -0.213 [-0.647, +0.281]
+    OVERALL: UNDECIDED
+
+  E_canonical
+    S1a r by f_AD tercile: f_AD 1.16 (v/sig 3.1): +0.077 [+0.022, +0.137] s_L +0.174 | f_AD 1.60 (v/sig 1.6): -0.200 [-0.264, -0.102] s_L -0.555 | f_AD 3.24 (v/sig 0.8): -0.355 [-0.442, -0.309] s_L -1.582
+    S1b slope of r on log10 f_AD -0.887 [-1.096, -0.650] -> PRESSURE-DEPENDENT (-) NOT TRUSTED; rotation-tercile gap PRESENT
+    S2 shape (x > 1.05, n 85): c -0.248, delta +0.248, dAIC +0.00 -> NOT SEPARATED NOT TRUSTED; joint c +1.977 delta +2.225 (AIC A -81.9 B -81.9 A+B -79.9)
+    S2 rows: X15 (n 71) dAIC +0.00 NOT SEPARATED; T thin disc (n 55) dAIC +0.00 NOT SEPARATED
+    S2b R by y tercile: y 0.05: R +0.064 [-0.221, +0.174] | y 0.16: R -0.267 [-0.481, -0.217] | y 0.49: R -0.677 [-1.205, -0.150]; slope R on log y -0.530 [-0.901, -0.207]
+    S2b r by f_H2 tercile: f_H2 0.47: -0.102 [-0.241, +0.059] | f_H2 0.63: -0.172 [-0.321, -0.091] | f_H2 0.71: -0.228 [-0.325, -0.096]; slope r on f_H2 -0.349 [-0.786, +0.145]
+    OVERALL: UNDECIDED
+
+  E_alt
+    S1a r by f_AD tercile: f_AD 1.16 (v/sig 3.1): +0.042 [-0.010, +0.101] s_L +0.092 | f_AD 1.60 (v/sig 1.6): -0.235 [-0.298, -0.140] s_L -0.638 | f_AD 3.24 (v/sig 0.8): -0.387 [-0.473, -0.342] s_L -1.664
+    S1b slope of r on log10 f_AD -0.876 [-1.083, -0.638] -> PRESSURE-DEPENDENT (-) NOT TRUSTED; rotation-tercile gap ABSENT
+    S2 shape (x > 1.05, n 85): c -0.330, delta +0.330, dAIC +0.00 -> NOT SEPARATED NOT TRUSTED; joint c +2.221 delta +2.551 (AIC A -81.9 B -81.9 A+B -79.9)
+    S2 rows: X15 (n 71) dAIC +0.00 NOT SEPARATED; T thin disc (n 55) dAIC +0.00 NOT SEPARATED
+    S2b R by y tercile: y 0.04: R -0.018 [-0.303, +0.092] | y 0.13: R -0.349 [-0.563, -0.300] | y 0.40: R -0.759 [-1.288, -0.232]; slope R on log y -0.530 [-0.901, -0.207]
+    S2b r by f_H2 tercile: f_H2 0.47: -0.133 [-0.275, +0.027] | f_H2 0.63: -0.205 [-0.353, -0.126] | f_H2 0.71: -0.264 [-0.363, -0.131]; slope r on f_H2 -0.364 [-0.797, +0.115]
+    OVERALL: UNDECIDED
+
+  III
+    S1a r by f_AD tercile: f_AD 1.16 (v/sig 3.1): -0.006 [-0.053, +0.058] s_L -0.014 | f_AD 1.60 (v/sig 1.6): -0.268 [-0.337, -0.186] s_L -0.731 | f_AD 3.24 (v/sig 0.8): -0.429 [-0.514, -0.382] s_L -1.771
+    S1b slope of r on log10 f_AD -0.863 [-1.079, -0.628] -> PRESSURE-DEPENDENT (-) NOT TRUSTED; rotation-tercile gap ABSENT
+    S2 shape (x > 1.05, n 85): c -0.425, delta +0.425, dAIC +0.00 -> NOT SEPARATED NOT TRUSTED; joint c +2.575 delta +3.000 (AIC A -80.8 B -80.8 A+B -78.8)
+    S2 rows: X15 (n 71) dAIC +0.00 NOT SEPARATED; T thin disc (n 55) dAIC +0.00 NOT SEPARATED
+    S2b R by y tercile: y 0.03: R -0.096 [-0.427, +0.025] | y 0.11: R -0.468 [-0.691, -0.363] | y 0.32: R -0.828 [-1.394, -0.332]; slope R on log y -0.543 [-0.917, -0.216]
+    S2b r by f_H2 tercile: f_H2 0.47: -0.174 [-0.318, -0.006] | f_H2 0.63: -0.243 [-0.388, -0.173] | f_H2 0.71: -0.305 [-0.392, -0.176]; slope r on f_H2 -0.378 [-0.821, +0.091]
+    OVERALL: UNDECIDED
+
+  P_canonical
+    S1a r by f_AD tercile: f_AD 1.16 (v/sig 3.1): +0.126 [+0.073, +0.189] s_L +0.311 | f_AD 1.60 (v/sig 1.6): -0.162 [-0.222, -0.045] s_L -0.443 | f_AD 3.24 (v/sig 0.8): -0.303 [-0.385, -0.260] s_L -1.419
+    S1b slope of r on log10 f_AD -0.896 [-1.092, -0.667] -> PRESSURE-DEPENDENT (-) NOT TRUSTED; rotation-tercile gap PRESENT
+    S2 shape (x > 1.05, n 85): c -0.112, delta +0.112, dAIC +0.00 -> NOT SEPARATED NOT TRUSTED; joint c +1.684 delta +1.796 (AIC A -84.6 B -84.6 A+B -82.6)
+    S2 rows: X15 (n 71) dAIC +0.00 NOT SEPARATED; T thin disc (n 55) dAIC +0.00 NOT SEPARATED
+    S2b R by y tercile: y 0.07: R +0.184 [-0.080, +0.399] | y 0.22: R -0.124 [-0.454, -0.038] | y 0.65: R -0.535 [-1.045, -0.018]; slope R on log y -0.528 [-0.865, -0.204]
+    S2b r by f_H2 tercile: f_H2 0.47: -0.051 [-0.195, +0.096] | f_H2 0.63: -0.114 [-0.275, -0.024] | f_H2 0.71: -0.177 [-0.241, -0.023]; slope r on f_H2 -0.269 [-0.716, +0.234]
+    OVERALL: UNDECIDED
+
+  P_alt
+    S1a r by f_AD tercile: f_AD 1.16 (v/sig 3.1): +0.096 [+0.036, +0.153] s_L +0.228 | f_AD 1.60 (v/sig 1.6): -0.196 [-0.258, -0.081] s_L -0.525 | f_AD 3.24 (v/sig 0.8): -0.334 [-0.415, -0.292] s_L -1.501
+    S1b slope of r on log10 f_AD -0.881 [-1.073, -0.660] -> PRESSURE-DEPENDENT (-) NOT TRUSTED; rotation-tercile gap PRESENT
+    S2 shape (x > 1.05, n 85): c -0.194, delta +0.194, dAIC +0.00 -> NOT SEPARATED NOT TRUSTED; joint c +0.537 delta +0.731 (AIC A -84.6 B -84.6 A+B -82.6)
+    S2 rows: X15 (n 71) dAIC +0.00 NOT SEPARATED; T thin disc (n 55) dAIC +0.00 NOT SEPARATED
+    S2b R by y tercile: y 0.05: R +0.102 [-0.162, +0.317] | y 0.19: R -0.206 [-0.537, -0.120] | y 0.53: R -0.617 [-1.127, -0.100]; slope R on log y -0.528 [-0.865, -0.204]
+    S2b r by f_H2 tercile: f_H2 0.47: -0.086 [-0.222, +0.058] | f_H2 0.63: -0.146 [-0.304, -0.055] | f_H2 0.71: -0.213 [-0.279, -0.058]; slope r on f_H2 -0.293 [-0.726, +0.197]
+    OVERALL: UNDECIDED
+
+VERDICT TABLE
+  F_canonical  S1b PRESSURE-DEPENDENT (-) NOT TRUSTED rot gap PRESENT  S2 NOT SEPARATED NOT TRUSTED    -> UNDECIDED
+  F_alt        S1b PRESSURE-DEPENDENT (-) NOT TRUSTED rot gap PRESENT  S2 NOT SEPARATED NOT TRUSTED    -> UNDECIDED
+  D_canonical  S1b PRESSURE-DEPENDENT (-) NOT TRUSTED rot gap PRESENT  S2 NOT SEPARATED NOT TRUSTED    -> UNDECIDED
+  D_alt        S1b PRESSURE-DEPENDENT (-) NOT TRUSTED rot gap PRESENT  S2 NOT SEPARATED NOT TRUSTED    -> UNDECIDED
+  E_canonical  S1b PRESSURE-DEPENDENT (-) NOT TRUSTED rot gap PRESENT  S2 NOT SEPARATED NOT TRUSTED    -> UNDECIDED
+  E_alt        S1b PRESSURE-DEPENDENT (-) NOT TRUSTED rot gap ABSENT   S2 NOT SEPARATED NOT TRUSTED    -> UNDECIDED
+  III          S1b PRESSURE-DEPENDENT (-) NOT TRUSTED rot gap ABSENT   S2 NOT SEPARATED NOT TRUSTED    -> UNDECIDED
+  P_canonical  S1b PRESSURE-DEPENDENT (-) NOT TRUSTED rot gap PRESENT  S2 NOT SEPARATED NOT TRUSTED    -> UNDECIDED
+  P_alt        S1b PRESSURE-DEPENDENT (-) NOT TRUSTED rot gap PRESENT  S2 NOT SEPARATED NOT TRUSTED    -> UNDECIDED
+
+Standing grade beside: MUSE-DARK III NON-DIAGNOSTIC (record). Face-value words on one model output per galaxy plus an SED mass. Adopts nothing.
