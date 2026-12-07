@@ -1,0 +1,150 @@
+{
+ "checks": {
+  "R1 symbolic: g_N = g - g/(1 + 2 L g / c^2)": {
+   "pass": true,
+   "detail": "residual 0"
+  },
+  "R2 symbolic: c^2/g_d = c^2/g + 2 L": {
+   "pass": true,
+   "detail": "residual 0"
+  },
+  "R3 symbolic: g g_d = a0 g_N": {
+   "pass": true,
+   "detail": "residual 0"
+  },
+  "R4 symbolic: g_d = a0 g/(g + a0), sup = a0": {
+   "pass": true,
+   "detail": "residual 0, limit g->oo a0"
+  },
+  "R6: span c^2/a0 = L/kappa; span = 2L <=> kappa = 1/2": {
+   "pass": true,
+   "detail": "solution [1/2]"
+  },
+  "R5a: s/(c^2/a0) = 1/(y nu (nu - 1))": {
+   "pass": true,
+   "detail": "1/(nu*y*(nu - 1))"
+  },
+  "R5b: constant span C c^2/a0 <=> nu = 1/2 + sqrt(1/4 + C/y) (the record's family, a0 -> a0/C); C = 1 is the record's nu": {
+   "pass": true,
+   "detail": "nu > 1 root: [1/2 + sqrt(4*C + y)/(2*sqrt(y))]"
+  },
+  "R5c: record law span ratio is 1 to 1e-30 everywhere": {
+   "pass": true,
+   "detail": ""
+  },
+  "R5d: no rival has a constant span (ratio spread > 1e-3)": {
+   "pass": true,
+   "detail": ""
+  },
+  "R7 worldline: x^2 - c^2 t^2 = X^2, |u|^2 = -c^2, proper acceleration c^2/X": {
+   "pass": true,
+   "detail": "accel = c**2/X"
+  },
+  "R7(i): acceleration at X + h equals a/(1 + a h/c^2)": {
+   "pass": true,
+   "detail": ""
+  },
+  "R7(ii): Rindler metric diag(-X^2, 1); redshift factor N(X+h)/N(X) = 1 + a h/c^2": {
+   "pass": true,
+   "detail": "metric [[-Xs**2, 0], [0, 1]]"
+  },
+  "R7(iii): Unruh T(X) N(X) is constant (Tolman), T(X+h) = T(X)/(1 + a h/c^2)": {
+   "pass": true,
+   "detail": ""
+  },
+  "R7(iv): force at a holder h up the string = m a/(1 + a h/c^2) = m x (acceleration at X + h)": {
+   "pass": true,
+   "detail": ""
+  },
+  "R8 (information): argmax_p [p g/K - W(p)] = a0 g/(a0 + g) = g_d": {
+   "pass": true,
+   "detail": "p* = [a0*g/(a0 + g)]"
+  },
+  "numeric R1-R4 canonical <= 1e-12": {
+   "pass": true,
+   "detail": "R1 3.77e-15 R2 1.58e-13 R3 1.58e-13 R4 1.58e-13; max g_d/a0 on grid 0.999002"
+  },
+  "numeric R1-R4 alt <= 1e-12": {
+   "pass": true,
+   "detail": "R1 4.55e-15 R2 1.47e-13 R3 1.47e-13 R4 1.47e-13; max g_d/a0 on grid 0.999002"
+  },
+  "twins canonical": {
+   "pass": 1.0,
+   "detail": "M1 4.921e-01 M2 5.017e-02"
+  },
+  "twins alt": {
+   "pass": 1.0,
+   "detail": "M1 4.921e-01 M2 5.017e-02"
+  }
+ },
+ "R5": {
+  "record law 1/2 + sqrt(1/4 + 1/y)": {
+   "min": 1.0,
+   "max": 1.0,
+   "at_1e-3": 1.0,
+   "at_1": 1.0,
+   "at_1e2": 1.0,
+   "max_gN_dev": 4.591774807899561e-41,
+   "y_at_max_dev": 7.498942093324558
+  },
+  "McGaugh 1/(1 - exp(-sqrt y))": {
+   "min": 1.0000833361111607,
+   "max": 220.24465840206645,
+   "at_1e-3": 1.0000833361111607,
+   "at_1": 1.0861612696304876,
+   "at_1e2": 220.24465840206645,
+   "max_gN_dev": 0.05017355925894375,
+   "y_at_max_dev": 5.623413251903491
+  },
+  "standard mu x/sqrt(1 + x^2)": {
+   "min": 1.032130808283791,
+   "max": 200.01499837533117,
+   "at_1e-3": 1.032130808283791,
+   "at_1": 2.890053638263964,
+   "at_1e2": 200.01499837533117,
+   "max_gN_dev": 0.2927558762623418,
+   "y_at_max_dev": 0.7498942093324559
+  },
+  "sqrt(1 + 1/y)": {
+   "min": 1.0316069770620506,
+   "max": 1.995037190209989,
+   "at_1e-3": 1.0316069770620506,
+   "at_1": 1.7071067811865475,
+   "at_1e2": 1.995037190209989,
+   "max_gN_dev": 0.19993797858942108,
+   "y_at_max_dev": 0.31622776601683794
+  }
+ },
+ "numeric": {
+  "canonical": {
+   "R1": 3.774758283725532e-15,
+   "R2": 1.5798473640415978e-13,
+   "R3": 1.580957587066223e-13,
+   "R4": 1.5831780331154732e-13,
+   "max_gd_over_a0": 0.9990019950139115,
+   "two_L_m": 9.60175202823831e+26,
+   "L_m": 4.800876014119155e+26
+  },
+  "alt": {
+   "R1": 4.551914400963142e-15,
+   "R2": 1.468825061579082e-13,
+   "R3": 1.4721557306529576e-13,
+   "R4": 1.4699352846037073e-13,
+   "max_gd_over_a0": 0.9990019950138931,
+   "two_L_m": 7.945123453129268e+26,
+   "L_m": 3.972561726564634e+26
+  }
+ },
+ "twins": {
+  "canonical": {
+   "M1_span_L": 0.49209529387609385,
+   "M2_rule_on_McGaugh": 0.05017355925894362
+  },
+  "alt": {
+   "M1_span_L": 0.4920952938760941,
+   "M2_rule_on_McGaugh": 0.05017355925894362
+  }
+ },
+ "all_pass": true,
+ "mutate": false
+}

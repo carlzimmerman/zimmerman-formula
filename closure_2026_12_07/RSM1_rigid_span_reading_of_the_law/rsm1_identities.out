@@ -1,0 +1,35 @@
+RSM1 Part A identities
+record nu source: y = np.maximum(np.asarray(y, float), 1e-14); return 0.5 + np.sqrt(0.25 + 1.0 / y)
+record footings: {'canonical': 9.360324825027975e-11, 'alt': 1.1312035414413022e-10}
+[PASS] R1 symbolic: g_N = g - g/(1 + 2 L g / c^2)  residual 0
+[PASS] R2 symbolic: c^2/g_d = c^2/g + 2 L  residual 0
+[PASS] R3 symbolic: g g_d = a0 g_N  residual 0
+[PASS] R4 symbolic: g_d = a0 g/(g + a0), sup = a0  residual 0, limit g->oo a0
+[PASS] R6: span c^2/a0 = L/kappa; span = 2L <=> kappa = 1/2  solution [1/2]
+[PASS] R5a: s/(c^2/a0) = 1/(y nu (nu - 1))  1/(nu*y*(nu - 1))
+[PASS] R5b: constant span C c^2/a0 <=> nu = 1/2 + sqrt(1/4 + C/y) (the record's family, a0 -> a0/C); C = 1 is the record's nu  nu > 1 root: [1/2 + sqrt(4*C + y)/(2*sqrt(y))]
+
+R5 table: s(g) / (c^2/a0) on 1e-3 <= y <= 1e2 (41 log points); and, information only, the brief's metric:
+          max |g_N(rule, span c^2/a0, g from the rival) / g_N - 1|
+  record law 1/2 + sqrt(1/4 + 1/y)     ratio min 1 max 1 | y=1e-3 1, y=1 1, y=1e2 1 | g_N dev max 0.000 % at y = 7.5
+  McGaugh 1/(1 - exp(-sqrt y))         ratio min 1.00008 max 220.245 | y=1e-3 1.00008, y=1 1.08616, y=1e2 220.245 | g_N dev max 5.017 % at y = 5.62
+  standard mu x/sqrt(1 + x^2)          ratio min 1.03213 max 200.015 | y=1e-3 1.03213, y=1 2.89005, y=1e2 200.015 | g_N dev max 29.276 % at y = 0.75
+  sqrt(1 + 1/y)                        ratio min 1.03161 max 1.99504 | y=1e-3 1.03161, y=1 1.70711, y=1e2 1.99504 | g_N dev max 19.994 % at y = 0.316
+[PASS] R5c: record law span ratio is 1 to 1e-30 everywhere  
+[PASS] R5d: no rival has a constant span (ratio spread > 1e-3)  
+[PASS] R7 worldline: x^2 - c^2 t^2 = X^2, |u|^2 = -c^2, proper acceleration c^2/X  accel = c**2/X
+[PASS] R7(i): acceleration at X + h equals a/(1 + a h/c^2)  
+[PASS] R7(ii): Rindler metric diag(-X^2, 1); redshift factor N(X+h)/N(X) = 1 + a h/c^2  metric [[-Xs**2, 0], [0, 1]]
+[PASS] R7(iii): Unruh T(X) N(X) is constant (Tolman), T(X+h) = T(X)/(1 + a h/c^2)  
+[PASS] R7(iv): force at a holder h up the string = m a/(1 + a h/c^2) = m x (acceleration at X + h)  
+[PASS] R8 (information): argmax_p [p g/K - W(p)] = a0 g/(a0 + g) = g_d  p* = [a0*g/(a0 + g)]
+
+canonical: a0 = 9.360324825027975e-11  L = c^2/(2 a0) = 4.800876e+26 m, span used 9.601752e+26 m
+[PASS] numeric R1-R4 canonical <= 1e-12  R1 3.77e-15 R2 1.58e-13 R3 1.58e-13 R4 1.58e-13; max g_d/a0 on grid 0.999002
+alt: a0 = 1.1312035414413022e-10  L = c^2/(2 a0) = 3.972562e+26 m, span used 7.945123e+26 m
+[PASS] numeric R1-R4 alt <= 1e-12  R1 4.55e-15 R2 1.47e-13 R3 1.47e-13 R4 1.47e-13; max g_d/a0 on grid 0.999002
+[BITES] twins canonical: M1 (span L) residual 0.4921; M2 (rule on McGaugh, y 1e-3..1e3) residual 0.0502
+[BITES] twins alt: M1 (span L) residual 0.4921; M2 (rule on McGaugh, y 1e-3..1e3) residual 0.0502
+
+Part A word: IDENTITIES HOLD
+kappa = 1/2 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
