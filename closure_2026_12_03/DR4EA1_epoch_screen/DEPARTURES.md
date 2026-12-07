@@ -576,3 +576,21 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
      set DONE (so the converter refuses) until a further departure.
    - Tests: 25 of 25. Twins: with no MD5 check, B4 fails; with both checks always passing, B2 and B8 fail; with
      D9 item 4 ignored, B1 fails.
+
+## D-EA1-L16 (lead, 2026-12-07 01:19 UTC): phase A's resume stopped on the shared transfer cap; its driver stopped before S5
+
+1. **What happened.** The epoch-RV fetch read DONE at 01:13:36 UTC on 12-07 (D-EA1-L15; DataLink 4,450 / bulk 6,085
+   stars). Phase A then resumed with its usual command at 01:19:13: fetch, driver, then watchdog.
+   - The fetch stopped at once: "STOP: transfer cap: 89.88 GB of 60 GB used". The lane's transfer ledger is shared,
+     and the RV bulk route brought it to 89.88 GB (DataLink 1.00, bulk 88.88). `ea1a_fetch.py` still holds the
+     original 60 GB cap; the owner's 2026-12-06 decision raised the lane's cap to 90 GB for the bulk route.
+2. **The driver was stopped before S5.**
+   - `ea1a_driver.sh` treats "STOPPED: transfer cap" as the end of the fetch and goes on to S5-S7 with what was
+     delivered. Here that would have screened 5,295 of 39,961 planned stars, against the owner's "No, full run only"
+     (decision 2026-12-05b).
+   - The driver (started 01:19:13) was killed at 01:19:43, during its first 600 s wait; its log shows "driver start"
+     and nothing after. The watchdog is ended by `KEEPALIVE_STOP`, and `STOP_REQUEST` is back in place.
+   - No S5 output exists, and no epoch-astrometry statistic was computed.
+3. **What phase A needs.** About 6 GB more through DataLink (about 0.18 MB per star over the 34,666 planned stars not
+   yet fetched). The ledger is at 89.88 GB, so finishing needs the cap at about 96 GB. Raising the cap, or counting
+   the RV bulk bytes apart from phase A's cap, is the owner's call. Until then phase A holds; nothing is lost.
