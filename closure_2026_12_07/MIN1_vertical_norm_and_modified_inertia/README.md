@@ -21,7 +21,7 @@ vertical field at the plane entering |g_N| (Brada & Milgrom 1995, BM95: g_BM = n
     grid, not robust, and the unrounded float word is DOES NOT REPRODUCE. G10b on g_BM FAILS canonical and PASSES alt.
     G10a on g_BM passes both (0.0546 @ 0.58; 0.0536 @ 0.53).
 - Row S (information only, not trusted): share 1.37 / 1.37 (OVERSHOOTS), tilt +0.340 / +0.240.
-- **Modified inertia (control, no new graded word).** Milgrom 1994 (Ann. Phys. 229, 384): in any MI theory, a circular
+- **Modified inertia (not graded; see below).** Milgrom 1994 (Ann. Phys. 229, 384): in any MI theory, a circular
   orbit in a stationary axisymmetric potential obeys V^2/R = nu(g_NR/a0) g_NR exactly. The conditions are an isolated
   system, a stationary axisymmetric potential and an exactly circular orbit. On SPARC that is the algebraic law on the
   catalogue V_bar, reproduced, not quoted (KB1, exact to 1e-9):
@@ -44,28 +44,30 @@ On (2): MI's circular-orbit theorem does give the algebraic law, and the algebra
 SPARC rotation curves alone, then, the G10b fail is a property of the field-theory completion, not of the law. MI also
 fails G10a on alt, as the algebraic law does.
 
-## What MI costs (written, not graded; record lines cited)
-- **Lensing.** Pure MI changes how matter responds, not the field, so light sees only the baryons' potential. The record closed
-  the MI arm on this: "Lensing excludes pure MI at 21σ" (RETRACTIONS.md:92; STANDING.md:399, "the modified-inertia arm is
-  closed as physics, 21σ by lensing"). Form B's rows G5 ("one potential: Psi = Phi ... lensing mass = dynamical mass") and
-  G11c ("lensing = dynamics", PASSES) are field-theory features (RTS1 table, FORM_B_RELATIVISTIC_THEORY.md:203, 208).
-- **Relativistic specification.** RTS1's form B is an action with field equations; its static weak limit is
-  div[mu(|grad Phi|/a0) grad Phi] + mu_K^2 Phi = 4 pi G rho_b (RTS1:206). That is the AQUAL-type field whose disc solution
-  this lane and QX8 grade. MI is not a solution of it. The record's covariant MI actions v1-v11 hit three no-goes ("the prefactor is
-  the Frenet torsion: it works for linear acceleration and fails for orbits", RETRACTIONS.md). G8 (health) is graded on that action.
-- **Solar System, wide binaries, external field.** G1, G3, G9 pass through the action's short-range stiffness ("inside L*,
-  the Cassini hedgehog screens the law"). G2 and G15 rest on the same screening ("Wide binaries: screened, inside L*").
-  These are field constructs (RTS1:201, 204). MI would need its own screening and its own external-field rule, which acts on the
-  orbit's acceleration, not on the potential. None is in the record.
-- **Non-circular orbits.** The theorem covers exactly circular orbits only. For eccentric orbits, bars, warps,
-  dispersion-supported dwarfs and UDGs (G10c), and clusters (G13), MI gives a time-nonlocal functional of the whole orbit
-  with no general closed form. Every such row would need a new MI prediction.
-- **Vertical dynamics.** Vertical oscillation in a disc is not a circular orbit. The record's K_z row (RKZ) FAILS
-  "generic to the mu-law family" (GTL1 LEDGER), computed in a field theory. The Milky Way vertical rows are not scored for
-  the adopted theory (RTS1:176).
-- **Nonlocality in time.** Milgrom 1994: a Galilei-invariant MI theory with the right limits must be nonlocal in time.
-- Does any record row already use a field-theory feature MI would lose? Yes: G5 and G11c (lensing = dynamics), G1, G3 and G9
-  (screening by the action's stiffness), G2 and G15 (screened wide binaries), and G8 (the action's health).
+## Modified inertia (not graded; withdrawn as a graded row on the owner's instruction, 2026-12-07, recorded in the criteria before any number)
+Milgrom 1994's theorem makes MI's circular-orbit prediction in a stationary axisymmetric potential exactly the algebraic
+law on g_NR. So MI's SPARC grade is QX11's algebraic grade, reproduced here as control KB1: +0.020 / -0.020.
+Its costs, lensing first:
+- **Lensing is baryon-only.** Pure MI changes how matter responds, not the field, so light sees only the baryons'
+  potential. Record rows that would fail, found by grep:
+  - G5 ("light and matter see one potential ... M_lens / M_dyn = 1 to 6.5e-5", GTL1 LEDGER:42): MI gives M_lens = M_bar.
+  - G11c ("lensing = dynamics", A = 1.129 +- 0.206 canonical, 1.035 +- 0.187 alt, PASSES; LEDGER:74-75): MI would put A
+    at M_bar / M_dyn, far below 1 in the MOND regime.
+  - The KiDS-1000 isolated-lens RAR (Brouwer 2021), as the record's own MI lensing solve graded it
+    (prep_2026/mi_lensing_final/SOLVE.md:168-172, SYNTHESIS.md:35-37): Delta chi^2 (MI - lensing = dynamics) +722
+    canonical / +754 alt on the reliable rail, ~27 sigma formal. At g_bar = 1.3e-13 MI predicts 8.0e-14 against a
+    measured 6.0e-12, 1.9 dex short and the wrong slope. These are the lines behind "lensing excludes pure MI at 21σ"
+    (RETRACTIONS.md:92) and STANDING.md:399.
+  - G11a (KiDS 0.5-3 Mpc profile, already FAILS: +0.142, +6.2 sigma; -0.316, -8.6 sigma; LEDGER:70) would fail far
+    harder on baryons alone.
+- **No covariant completion consistent with form B is known.** The record's own MI actions (v1-v11 no-goes; "the
+  prefactor is the Frenet torsion", RETRACTIONS.md) and its lensing-completion swing end in a "SHARPENED-NO-GO (as
+  modified inertia)". The only lensing completion there is completed as modified gravity, with a0 free
+  (prep_2026/mi_lensing_completion/SYNTHESIS.md:20). No published relativistic MI construction that recovers MOND
+  lensing is known to me. Form B's other field-theory rows would also need replacing: the screening rows G1/G3/G9 and
+  G2/G15, and G8 on the action.
+- **Non-circular orbits.** The theorem covers exactly circular orbits only. Eccentric orbits, bars, vertical oscillation
+  (the RKZ row) and pressure-supported systems (G10c, G13) need time-nonlocal orbit functionals with no general form.
 
 ## Controls
 - KM1 BM95 Kuzmin, on QX8's solver and set-up: the exact field matches g_BM to 0.0047 (line 0.02), and the radial-only
