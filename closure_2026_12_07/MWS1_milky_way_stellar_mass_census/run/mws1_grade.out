@@ -1,0 +1,36 @@
+MWS1 grade (criteria MWS1_CRITERIA.md, local bd7ae6c169 / origin bf4c6bb122). Adopts nothing.
+=== controls at McMillan's census (5.43 +- 0.57e10)
+  [PASS] K1 G12: LFL1 7.72 / 7.24 / -0.48 and 7.01 / 7.24 / +0.23; every MWB1 row NOT DIAGNOSTIC; PASSES / PASSES
+  [PASS] K2 KDR4 (widened grid): kappa_best 0.5800 / 0.4825, envelopes 0.4675-0.7350 / 0.3875-0.6075
+  [PASS] K3 FTG1 (iii): kappa 0.5148 / 0.4281 equal ftg1.json
+  [PASS] K4 KZD1: predictions sha 11ff66f712c1 = committed; labels, headline and K_z(R0, 1.1) 72.00 equal
+  [PASS] K5 MWR1: words and a0 medians equal mwr1_run.json
+  [PASS] K6 census used in every tab (s list and B1_s1 stellar mass)
+  [PASS] MUTATE 1 (census substitution skipped) caught by K6: DETECTED
+controls 7/7
+
+=== HOLDS / FLIPS (against the committed word; full-string comparison)
+  G12|canonical          N1 FLIPS  N2 HOLDS  N3 HOLDS   -> DEPENDS ON THE CENSUS (flips on N1)
+      N1: FAILS
+  KDR4|canonical         N1 FLIPS  N2 HOLDS  N3 FLIPS   -> DEPENDS ON THE CENSUS (flips on N1, N3)
+      N1: OUTSIDE
+      N3: OUTSIDE
+  FTG1(iii)|canonical    N1 FLIPS  N2 HOLDS  N3 HOLDS   -> DEPENDS ON THE CENSUS (flips on N1)
+      N1: OUTSIDE 2 SIGMA
+  KZD1|canonical         N1 FLIPS  N2 HOLDS  N3 HOLDS   -> DEPENDS ON THE CENSUS (flips on N1)
+      N1: {'MW12_vector': ('NOT DIAGNOSTIC (tracer dependent)', 'NOT DIAGNOSTIC (tracer dependent)', 'NOT DIAGNOSTIC (tracer dependent)')}
+  G12|alt                N1 FLIPS  N2 HOLDS  N3 HOLDS   -> DEPENDS ON THE CENSUS (flips on N1)
+      N1: FAILS
+  KDR4|alt               N1 FLIPS  N2 HOLDS  N3 HOLDS   -> DEPENDS ON THE CENSUS (flips on N1)
+      N1: OUTSIDE
+  FTG1(iii)|alt          N1 HOLDS  N2 HOLDS  N3 HOLDS   -> HOLDS
+  KZD1|alt               N1 FLIPS  N2 HOLDS  N3 HOLDS   -> DEPENDS ON THE CENSUS (flips on N1)
+      N1: {'MW12_vector': ('NOT DIAGNOSTIC (tracer dependent)', 'NOT DIAGNOSTIC (tracer dependent)', 'NOT DIAGNOSTIC (tracer dependent)')}
+  MWR1 a0_A              N1 FLIPS  N2 FLIPS  N3 FLIPS   -> FLIPS
+      N1: DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+      N2: THE MILKY WAY SEPARATES THE FOOTINGS (canonical outside 3 sigma)
+      N3: DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+  MWR1 a0_B              N1 FLIPS  N2 HOLDS  N3 FLIPS   -> DEPENDS ON THE CENSUS (flips on N1, N3)
+      N1: DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+      N3: DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+  MWR1 kernel_alt        N1 HOLDS  N2 HOLDS  N3 HOLDS   -> HOLDS
