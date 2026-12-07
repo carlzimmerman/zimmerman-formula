@@ -1,0 +1,11 @@
+MAS2 run, part B
+
+== Part B: nested hierarchies (direct quadrature) ==
+Q1 lone mass, no subtraction: |d| = 3.64e-05 a0 (line 1e-3) -> PASS
+Q2 Kuzmin, no subtraction: max |d| = 1.70e-03 a0 (line 1e-2) -> PASS
+Q3 MAS1 E0 best (6 masses): quadrature 2.3307 vs FFT n160 1.7748: |d| 0.5559 (line 0.03) -> FAIL
+  pair     lambda 0.1   D 1: N    2  A = 1.3386  (Q4 ladder 0.0001)  at [-0.0, -0.0, -0.5072]
+  pair     lambda 0.1   D 2: N    4  A = 1.6527  (Q4 ladder 0.0000)  at [-0.0, 0.0, 0.5507]
+  pair     lambda 0.1   D 3: N    8  A = 1.9646  (Q4 ladder 0.0000)  at [-0.0, 0.0, 0.5551]
+  -> pair lambda 0.1: GROWS PER LEVEL; A(1/2/3) = 1.3386 / 1.6527 / 1.9646; slope +0.3130 a0 per decade
+Q4 quadrature ladder (40/decade, 8000 dirs) worst |dA| = 0.0001 (line 0.01) -> PASS
