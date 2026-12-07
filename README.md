@@ -1,5 +1,11 @@
 # The Zimmerman Programme
 
+<img width="704" height="774" alt="Kepler's model of the solar system, Mysterium Cosmographicum (1596)" src="https://github.com/user-attachments/assets/2a72f526-4e02-4063-bafc-5e1f079a8fa7" />
+
+> *"Geometria una et aeterna est in mente Dei refulgens."*
+>
+> — Johannes Kepler, *Harmonices Mundi* (1619)
+
 **One claim: the galactic acceleration scale is set by the dark-energy density.**
 
 **Start here (29 November 2026): what changed since the bounded closure statement.** The form is unchanged: form B, as the
