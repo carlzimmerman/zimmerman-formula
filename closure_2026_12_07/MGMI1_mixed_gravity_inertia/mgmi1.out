@@ -1,0 +1,59 @@
+MGMI1 stage 2. kappa = 1/2 FITTED; footings never pooled; adopts nothing.
+
+S0 monotone s(y), a(y) on 1e-10..1e10, every eta: WELL-POSED
+S1 max |nu_G nu_k / nu - 1| over y and eta: 2.00e-15 (<= 1e-10) -> EXACT
+S2 DML slopes (Milgrom Eqs. 29, 36) max deviation 1.00e-04 (<= 1e-3) -> MATCHES MILGROM
+KL0 nu_G(eta=0) = nu, nu_k = 1: max 0.0e+00; KL2 nu_G(eta=1) = 1: max 0.0e+00 (<= 1e-12)
+G5 (literal): M_lens/M_dyn = nu^-eta; at y = 0.1: nu 3.7016, at y = 1: nu 1.6180; e.g. eta 0.05 -> 0.9367 / 0.9762. FAILS literally for every eta > 0 (printed, not a window gate)
+KL1 [CANONICAL] confront.py rail chi2(F=1) 84.399 / mine 84.399; chi2(MI) 806.561 / mine 806.561; record Delta chi2 +722.2
+KL1 [ALT] confront.py rail chi2(F=1) 55.556 / mine 55.556; chi2(MI) 809.234 / mine 809.234; record Delta chi2 +753.7
+KL1 max rel 0.0e+00 (<= 1e-6) -> PASS
+
+=== canonical (a0 9.3603e-11 m/s^2)
+KL0 eta = 0 D1 A 1.128998 vs V3W 1.128998: |d| 0.0e+00 (<= 1e-6) -> PASS
+ eta |  A_D1   s_tot  L1 | r_D2  A_D2  s_D2  z_D2  L2 | dchi2 rail  full   prof  L3
+ 0.00 | 1.129 0.206  P | 1.000 0.974 0.248 +0.00  P |     +0.00     +0.0    +0.0  P
+ 0.01 | 1.152 0.213  P | 0.978 0.996 0.254 +0.00  P |     +8.84    +27.0    +1.6  F
+ 0.02 | 1.176 0.220  P | 0.956 1.019 0.260 +0.07  P |    +18.02    +55.0    +3.3  F
+ 0.03 | 1.200 0.227  P | 0.935 1.042 0.266 +0.16  P |    +27.50    +83.6    +5.0  F
+ 0.04 | 1.225 0.235  P | 0.914 1.066 0.272 +0.24  P |    +37.23   +112.9    +6.7  F
+ 0.05 | 1.250 0.242  P | 0.894 1.090 0.278 +0.32  P |    +47.20   +142.6    +8.5  F
+ 0.06 | 1.275 0.250  P | 0.874 1.114 0.284 +0.40  P |    +57.37   +172.6   +10.4  F
+ 0.08 | 1.327 0.266  P | 0.836 1.165 0.297 +0.56  P |    +78.18   +233.0   +14.2  F
+ 0.10 | 1.380 0.284  P | 0.799 1.219 0.311 +0.70  P |    +99.47   +293.3   +18.2  F
+ 0.15 | 1.519 0.330  P | 0.715 1.363 0.347 +1.04  P |   +153.62   +440.0   +28.9  F
+ 0.20 | 1.667 0.382  P | 0.639 1.524 0.388 +1.35  P |   +207.51   +576.7   +41.2  F
+ 0.30 | 1.993 0.506  P | 0.512 1.904 0.485 +1.86  P |   +309.38   +811.5  +102.6  F
+ 0.40 | 2.358 0.659  F | 0.410 2.376 0.606 +2.27  F |   +399.18   +995.1  +193.9  F
+ 0.50 | 2.764 0.843  F | 0.329 2.963 0.755 +2.60  F |   +475.45  +1135.4  +291.0  F
+ 0.75 | 3.966 1.468  F | 0.190 5.122 1.306 +3.16  F |   +612.87  +1354.4  +500.0  F
+ 1.00 | 5.468 2.377  P | 0.111 8.794 2.242 +3.48  F |   +694.23  +1464.7  +640.3  F
+windows (largest contiguous eta from 0): L1 G11c D1 <= 0.32; L2 G11c D2 PROXY <= 0.33; L3 KiDS RAR <= 0.00
+KL2 eta = 1 KiDS rail Delta chi2 +694.2 (record's MI, old relation + stress dressing: +722 / +754; both >> 4: PASS)
+SS Earth g_N 5.93e-03: a - g_N = 9.3603e-11 m/s^2 for every eta (circular law exact) vs bound 3.66e-14 -> ratio 2557; split eta 0/0.5/1: gravity (light) 9.360e-11 / 4.680e-11 / 0.000e+00, inertia 0.000e+00 / 4.680e-11 / 9.360e-11 -> FAILS UNSCREENED (every eta)
+WORDS [canonical]: lensing window eta in [0, 0.00] (EMPTY beyond eta = 0); G5 literal FAILS for eta > 0; Solar System FAILS UNSCREENED (every eta); stage 3 NOT TRIGGERED
+
+=== alt (a0 1.1312e-10 m/s^2)
+KL0 eta = 0 D1 A 1.034652 vs V3W 1.034652: |d| 0.0e+00 (<= 1e-6) -> PASS
+ eta |  A_D1   s_tot  L1 | r_D2  A_D2  s_D2  z_D2  L2 | dchi2 rail  full   prof  L3
+ 0.00 | 1.035 0.187  P | 1.000 0.890 0.227 -0.09  P |     +0.00     +0.0    +0.0  P
+ 0.01 | 1.057 0.194  P | 0.977 0.911 0.233 +0.00  P |     +7.44    +24.2    +1.6  F
+ 0.02 | 1.080 0.200  P | 0.954 0.933 0.238 +0.00  P |    +15.42    +50.0    +3.2  F
+ 0.03 | 1.103 0.207  P | 0.932 0.955 0.244 +0.00  P |    +23.86    +77.0    +4.9  F
+ 0.04 | 1.127 0.214  P | 0.911 0.977 0.249 +0.00  P |    +32.74   +105.1    +6.7  F
+ 0.05 | 1.151 0.221  P | 0.890 1.000 0.255 +0.00  P |    +41.99   +134.0    +8.4  F
+ 0.06 | 1.175 0.228  P | 0.869 1.024 0.261 +0.09  P |    +51.58   +163.6   +10.3  F
+ 0.08 | 1.225 0.244  P | 0.830 1.073 0.274 +0.27  P |    +71.60   +224.0   +14.1  F
+ 0.10 | 1.277 0.260  P | 0.792 1.124 0.287 +0.43  P |    +92.51   +285.3   +18.1  F
+ 0.15 | 1.412 0.304  P | 0.705 1.262 0.322 +0.81  P |   +147.12   +437.3   +28.8  F
+ 0.20 | 1.557 0.354  P | 0.628 1.418 0.362 +1.15  P |   +202.81   +581.3   +40.5  F
+ 0.30 | 1.878 0.474  P | 0.498 1.787 0.456 +1.73  P |   +310.14   +831.3   +87.6  F
+ 0.40 | 2.242 0.623  P | 0.395 2.251 0.575 +2.18  F |   +405.86  +1027.9  +175.8  F
+ 0.50 | 2.651 0.805  F | 0.314 2.833 0.723 +2.53  F |   +487.40  +1177.9  +275.3  F
+ 0.75 | 3.886 1.435  F | 0.178 5.008 1.278 +3.14  F |   +633.69  +1410.5  +494.3  F
+ 1.00 | 5.468 2.377  P | 0.101 8.795 2.245 +3.47  F |   +719.06  +1525.9  +641.0  F
+windows (largest contiguous eta from 0): L1 G11c D1 <= 0.40; L2 G11c D2 PROXY <= 0.35; L3 KiDS RAR <= 0.00
+KL2 eta = 1 KiDS rail Delta chi2 +719.1 (record's MI, old relation + stress dressing: +722 / +754; both >> 4: PASS)
+SS Earth g_N 5.93e-03: a - g_N = 1.1312e-10 m/s^2 for every eta (circular law exact) vs bound 3.66e-14 -> ratio 3091; split eta 0/0.5/1: gravity (light) 1.131e-10 / 5.656e-11 / 0.000e+00, inertia 0.000e+00 / 5.656e-11 / 1.131e-10 -> FAILS UNSCREENED (every eta)
+WORDS [alt]: lensing window eta in [0, 0.00] (EMPTY beyond eta = 0); G5 literal FAILS for eta > 0; Solar System FAILS UNSCREENED (every eta); stage 3 NOT TRIGGERED
+kappa = 1/2 FITTED; not theory closed; adopts nothing.
