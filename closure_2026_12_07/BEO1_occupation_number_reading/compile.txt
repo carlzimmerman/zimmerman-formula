@@ -1,0 +1,25 @@
+BEO1.lean compile log (command: cd fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_12_07/BEO1_occupation_number_reading/BEO1.lean)
+
+Run 1 (first draft of BEO1.lean; Mathlib present; 33 s):
+../../closure_2026_12_07/BEO1_occupation_number_reading/BEO1.lean:26:30: error(lean.unknownIdentifier): Unknown constant `Real.one_lt_exp.mpr`
+../../closure_2026_12_07/BEO1_occupation_number_reading/BEO1.lean:39:33: error(lean.unknownIdentifier): Unknown constant `Real.exp_lt_one.mpr`
+../../closure_2026_12_07/BEO1_occupation_number_reading/BEO1.lean:69:2: error: No goals to be solved
+(the other theorems raised no error: I1_rational, I2_rational, saturation, I0_law elaborated in that run)
+exit=1
+
+Run 2 (the three fixes now in BEO1.lean):
+info: mathlib: URL has changed; deleting '.../fable_independent_2026/lean_2026/.lake/packages/mathlib' and cloning again
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: stderr:
+You have not agreed to the Xcode license agreements. Please run 'sudo xcodebuild -license' from within a Terminal window to review and agree to the Xcode and Apple SDKs license.
+error: external command 'git' exited with code 69
+exit=1
+
+Between run 1 and run 2 the system git (/usr/bin/git, Xcode's) began refusing every command until the Xcode licence is
+accepted (exit 69). lake could not read the Mathlib package's remote URL, took that as "URL has changed", deleted the
+package folder .lake/packages/mathlib and failed to clone it again. The package is gone; the olean cache tarballs remain
+in the user cache (about 889 MB). Restoring needs the licence accepted (an owner action) and then a Mathlib clone at the
+manifest's revision plus `lake exe cache get` (network). This lane did not attempt either. BEO1.lean is NOT certified;
+BEO1_MUTATE.lean was not compiled.
+
+exit=1

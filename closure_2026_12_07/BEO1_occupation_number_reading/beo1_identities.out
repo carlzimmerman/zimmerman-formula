@@ -1,0 +1,17 @@
+BEO1 Part A identities. 40 digits; y 1e-4..1e2 (25), r 0.05..50 r_M (25).
+  I0 nu_L = 1 + n(2 arsinh(sqrt(y)/2))                         max rel dev   7.7856e-40  PASS
+  I0b any nu>1: nu = 1 + n(ln(nu/(nu-1))) (empty form, nu_L)   max rel dev   7.7856e-40  PASS
+  I1 nu_E = 1 + n(sqrt y)                                      max rel dev    7.164e-40  PASS
+  I2 nu_E = 1/2 + (1/2) coth(sqrt(y)/2)                        max rel dev   4.0937e-40  PASS
+  I3 nu_E = sum_k exp(-k sqrt y)                               max rel dev   3.9475e-40  PASS
+  I4 M_phantom(<r) = M nu(y) - M = M n(r_M/r)                  max rel dev     2.66e-40  PASS
+  I5 rho_phantom = M r_M n(n+1)/(4 pi r^4)                     max rel dev   1.7219e-41  PASS
+  I6 dPhi/dr = g_N nu, Phi = Phi_N - s2 ln(1 - e^(Phi_N/s2))   max rel dev   2.2959e-41  PASS
+  saturation nu_z <= 1/(1-z) (t >= 1)                          max rel dev          0.0  PASS
+  sympy I3: sum q^k = 1/(1 - q) for Abs(q) < 1; q = exp(-x) with x > 0 lies in (0, 1), so this branch applies
+  sympy I1 difference: 0;  I2 difference: 0;  I3 difference: 0
+  I7 lim y^k (nu_E - 1), k = 1..6: [0, 0, 0, 0, 0, 0]
+  I8 series nu_E(x = sqrt y): -x**3/720 + x/12 + 1/2 + 1/x;  minus stated: 0
+  contrast: lim y (nu_L - 1) = 1 (nu_L - 1 ~ 1/y, a power law)
+WORD: IDENTITIES HOLD
+kappa = 1/2 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
