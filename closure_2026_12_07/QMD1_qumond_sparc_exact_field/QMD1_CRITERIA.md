@@ -53,3 +53,10 @@ both footings. Low confidence.
 No relativistic completion of QUMOND (its lensing and PPN are not graded here); footing-consistent distances (SPD1's
 H2) not re-run; the other G10 sub-rows (G10c HUDs, G10d ellipticals) are spherical or point statistics where QUMOND =
 the law, so they carry.
+
+## RESULT (appended after the run; the text above is unchanged)
+KQ1-KQ5 PASS (Newton 1.7e-13; Plummer 6.2e-4; Kuzmin 0.0053; ladder 0.0038 / 0.0039; grader exact). Mutations bite.
+Canonical: G10a ON QUMOND PASSES (0.0562 @ U 0.58); G10b ON QUMOND FAILS, NOT RESOLVED (+0.180, sd 0.121); both SAME as
+AQUAL (+0.170). Alt: G10a PASSES (0.0560 @ 0.52); G10b PASSES, NOT RESOLVED (+0.090, sd 0.088); SAME as AQUAL.
+QUMOND's thin-disc deficit is 7-11 % smaller than AQUAL's in every surface-brightness bin. By-hand expectation (half
+AQUAL's size, tilt ~+0.10, G10b passes) WRONG. See README.md.
