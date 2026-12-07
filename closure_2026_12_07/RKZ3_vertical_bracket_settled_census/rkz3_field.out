@@ -1,0 +1,202 @@
+==============================================================================================================
+RKZ3 field tables: N, L (exact AQUAL, mu = x/(1+x)) both footings, H (LFL1 predicted halo, 4 M200) on MWH1's corners x 3 columns
+kappa = 1/2 FITTED; footings never pooled; adopts nothing; blind: no K_z(R0, 1.1 kpc) of a new variant is computed
+a0 canonical 9.360324825027975e-11 / alt 1.1312035414413022e-10 m/s^2; R0 8.122 kpc (MWH1 tabs: settings.R0_kpc 8.122 / 8.122 / 8.122)
+grid level f = 2.0: 380 x 332 cells; dR = 0.100 kpc to 20 kpc then x1.040; dz first 0.0050 kpc x1.030 (dz at z 0.1 / 1 / 5 kpc: 0.0078 / 0.0341 / 0.1542); box R, z to 3044 / 3046 kpc; dR at R0 0.100
+saved extent: R 0.050 .. first centre >= 17.5 kpc; |z| 0.0025 .. first centre >= 18.0 kpc
+==============================================================================================================
+
+--- C1: PSR1 row R_APO_L_Lia re-solved through this code path vs committed psr1_fields tables, R0, z 0.2/0.5/1.0
+  R_APO_L_Lia: s 0.604950, hook norm 1.660635
+    [canonical] AQUAL Picard it 15, last change 3.9e-10, 11.1 s; M_tot 4.4911e+10
+    [alt] AQUAL Picard it 15, last change 5.0e-10, 7.0 s; M_tot 4.4911e+10
+    Newton 0.9 s
+    N z 0.2: g_R +0.00e+00 g_z +0.00e+00; N z 0.5: g_R +0.00e+00 g_z +0.00e+00; N z 1.0: g_R +0.00e+00 g_z +0.00e+00; L_canonical z 0.2: g_R +0.00e+00 g_z +0.00e+00; L_canonical z 0.5: g_R +0.00e+00 g_z +0.00e+00; L_canonical z 1.0: g_R +0.00e+00 g_z +0.00e+00
+[PASS] C1 R_APO_L_Lia (N, L_canonical) vs committed PSR1 tables: max |rel diff| 0.00e+00 (line 1e-3)
+  mcm: s 1.000000, hook norm 1.000000
+    [canonical] AQUAL Picard it 14, last change 6.5e-10, 6.2 s; M_tot 6.6461e+10
+    [alt] AQUAL Picard it 14, last change 8.5e-10, 7.0 s; M_tot 6.6461e+10
+    Newton 0.4 s
+    N z 0.2: g_R +0.00e+00 g_z +0.00e+00; N z 0.5: g_R +0.00e+00 g_z +0.00e+00; N z 1.0: g_R +0.00e+00 g_z +0.00e+00; L_canonical z 0.2: g_R +0.00e+00 g_z +0.00e+00; L_canonical z 0.5: g_R +0.00e+00 g_z +0.00e+00; L_canonical z 1.0: g_R +0.00e+00 g_z +0.00e+00; L_alt z 0.2: g_R +0.00e+00 g_z +0.00e+00; L_alt z 0.5: g_R +0.00e+00 g_z +0.00e+00; L_alt z 1.0: g_R +0.00e+00 g_z +0.00e+00
+[PASS] mcm consistency (N, L_canonical, L_alt) vs committed PSR1 tables: max |rel diff| 0.00e+00 (line 1e-3)
+    wrote N__mcm.npz                         176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 5c64ab9269224502
+    wrote L_canonical__mcm.npz               176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 d05bab010f651540
+    wrote L_alt__mcm.npz                     176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 81f6a95a96a0e256
+
+--- MWH1 corners (mwh1_inputs.json census) and variants
+
+  variant H1_sm: spec {"kind": "comp", "disc": "L", "Sigma0": 33.062855103266195, "Mb": 6980807453.416149}, s 0.936479 (disc Sigma0 x s = 30.9627); A = s1 x norm = 0.494748 x 2.030505 = 1.004588
+    C2 stellar column at R0 (all z, stars incl. bulge) 31.10472 vs 33.0628551 x s = 30.96267 (+4.588e-03)
+[PASS] C2 [H1_sm] stellar column 31.1047 = 33.0628551 x 0.93648 within 1 %
+    C2 grid masses (CFG514 grid, mwc1_common._grid_mass): stars 2.570376e+10; stars + gas 3.760540e+10
+    [canonical] AQUAL Picard it 15, last change 3.7e-10, 7.2 s; M_tot 3.7630e+10
+    [alt] AQUAL Picard it 15, last change 4.9e-10, 6.5 s; M_tot 3.7630e+10
+    Newton 0.5 s
+    wrote N__H1_sm.npz                       176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 76abc947ae3a44d5
+    wrote L_canonical__H1_sm.npz             176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 216ef6619c83e96b
+    wrote L_alt__H1_sm.npz                   176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 25b55742da056e48
+    wrote H_M085__H1_sm.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 cd6e5ef7994e372b
+    wrote H_M101__H1_sm.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 d9da5509e596a8fd
+    wrote H_M117__H1_sm.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 8d5a4da573297066
+    wrote H_M138__H1_sm.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 649faa6b0823ac66
+
+  variant H1_s0: spec {"kind": "comp", "disc": "L", "Sigma0": 33.062855103266195, "Mb": 6980807453.416149}, s 1.000000 (disc Sigma0 x s = 33.0629); A = s1 x norm = 0.494748 x 2.030505 = 1.004588
+    C2 stellar column at R0 (all z, stars incl. bulge) 33.21454 vs 33.0628551 x s = 33.06286 (+4.588e-03)
+[PASS] C2 [H1_s0] stellar column 33.2145 = 33.0628551 x 1.00000 within 1 %
+    C2 grid masses (CFG514 grid, mwc1_common._grid_mass): stars 2.697175e+10; stars + gas 3.887339e+10
+    C2 norm 2.030504867390 vs MWH1 log 2.030504867390; Mg_shape 2.684858e+10 vs log 2.684858e+10; tab s1 0.494747647412 vs M/5.43e10 0.494747647412
+[PASS] C2 [H1] stars + gas grid mass 3.887339e+10 reproduces MWH1 tab B1_s1 Mb_grid 3.887339e+10 (+4.44e-16)
+[PASS] C2 [H1] hook norm reproduces MWH1's logged norm (+0.00e+00)
+    C2 stellar grid mass 2.697175e+10 vs MWH1 stored M 2.686480e+10: +3.981e-03  [by MWH1's construction the stellar grid mass is s1 x Mg_mcm = M x Mg_mcm/5.43e10, Mg_mcm = 5.451618e+10; expected ratio +3.981e-03]
+[PASS] C2 [H1] stellar grid mass equals MWH1's own s1 x Mg_mcm (+2.22e-16); vs stored M +3.981e-03 (NOT within 1e-6: MWH1 rescales to McMillan's GRID mass, see README)
+    [canonical] AQUAL Picard it 15, last change 3.7e-10, 6.1 s; M_tot 3.8899e+10
+    [alt] AQUAL Picard it 15, last change 4.8e-10, 6.1 s; M_tot 3.8899e+10
+    Newton 0.4 s
+    wrote N__H1_s0.npz                       176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 da9d828099731fd9
+    wrote L_canonical__H1_s0.npz             176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 e0a506300a4cdfc4
+    wrote L_alt__H1_s0.npz                   176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 699645ee68cecc1d
+    wrote H_M085__H1_s0.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 3d71e0e1c4caffa8
+    wrote H_M101__H1_s0.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 c16012695680119b
+    wrote H_M117__H1_s0.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 8037876de8ba123a
+    wrote H_M138__H1_s0.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 bb288274cf7482ed
+
+  variant H1_sp: spec {"kind": "comp", "disc": "L", "Sigma0": 33.062855103266195, "Mb": 6980807453.416149}, s 1.063521 (disc Sigma0 x s = 35.1630); A = s1 x norm = 0.494748 x 2.030505 = 1.004588
+    C2 stellar column at R0 (all z, stars incl. bulge) 35.32436 vs 33.0628551 x s = 35.16304 (+4.588e-03)
+[PASS] C2 [H1_sp] stellar column 35.3244 = 33.0628551 x 1.06352 within 1 %
+    C2 grid masses (CFG514 grid, mwc1_common._grid_mass): stars 2.823974e+10; stars + gas 4.014138e+10
+    [canonical] AQUAL Picard it 15, last change 3.7e-10, 6.6 s; M_tot 4.0168e+10
+    [alt] AQUAL Picard it 15, last change 4.8e-10, 6.3 s; M_tot 4.0168e+10
+    Newton 0.4 s
+    wrote N__H1_sp.npz                       176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 4a835c70a5e8e2dc
+    wrote L_canonical__H1_sp.npz             176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 bfb600f6fb2ba19d
+    wrote L_alt__H1_sp.npz                   176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 810e39d6a10cef73
+    wrote H_M085__H1_sp.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 90b29ce0a213e973
+    wrote H_M101__H1_sp.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 135b73e054e3995a
+    wrote H_M117__H1_sp.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 f534fb86d11927ff
+    wrote H_M138__H1_sp.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 1f64b320b89caa4c
+
+  variant H2_sm: spec {"kind": "comp", "disc": "L", "Sigma0": 33.062855103266195, "Mb": 20108803918.288574}, s 0.936479 (disc Sigma0 x s = 30.9627); A = s1 x norm = 0.736516 x 1.363890 = 1.004527
+    C2 stellar column at R0 (all z, stars incl. bulge) 31.10285 vs 33.0628551 x s = 30.96267 (+4.527e-03)
+[PASS] C2 [H2_sm] stellar column 31.1029 = 33.0628551 x 0.93648 within 1 %
+    C2 grid masses (CFG514 grid, mwc1_common._grid_mass): stars 3.888409e+10; stars + gas 5.078573e+10
+    [canonical] AQUAL Picard it 14, last change 4.4e-10, 5.7 s; M_tot 5.0816e+10
+    [alt] AQUAL Picard it 14, last change 4.8e-10, 6.8 s; M_tot 5.0816e+10
+    Newton 0.5 s
+    wrote N__H2_sm.npz                       176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 5b7c06199b0efa7d
+    wrote L_canonical__H2_sm.npz             176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 de47b50190415ae0
+    wrote L_alt__H2_sm.npz                   176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 45aadb7ff7eb0ebc
+    wrote H_M085__H2_sm.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 8215f66f11cd04a8
+    wrote H_M101__H2_sm.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 b3078cef0210c874
+    wrote H_M117__H2_sm.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 ea1329b1b1a69c4f
+    wrote H_M138__H2_sm.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 b5a129026c636f98
+
+  variant H2_s0: spec {"kind": "comp", "disc": "L", "Sigma0": 33.062855103266195, "Mb": 20108803918.288574}, s 1.000000 (disc Sigma0 x s = 33.0629); A = s1 x norm = 0.736516 x 1.363890 = 1.004527
+    C2 stellar column at R0 (all z, stars incl. bulge) 33.21254 vs 33.0628551 x s = 33.06286 (+4.527e-03)
+[PASS] C2 [H2_s0] stellar column 33.2125 = 33.0628551 x 1.00000 within 1 %
+    C2 grid masses (CFG514 grid, mwc1_common._grid_mass): stars 4.015201e+10; stars + gas 5.205365e+10
+    C2 norm 1.363890442315 vs MWH1 log 1.363890442315; Mg_shape 3.997108e+10 vs log 3.997108e+10; tab s1 0.736515538110 vs M/5.43e10 0.736515538110
+[PASS] C2 [H2] stars + gas grid mass 5.205365e+10 reproduces MWH1 tab B1_s1 Mb_grid 5.205365e+10 (+0.00e+00)
+[PASS] C2 [H2] hook norm reproduces MWH1's logged norm (+0.00e+00)
+    C2 stellar grid mass 4.015201e+10 vs MWH1 stored M 3.999279e+10: +3.981e-03  [by MWH1's construction the stellar grid mass is s1 x Mg_mcm = M x Mg_mcm/5.43e10, Mg_mcm = 5.451618e+10; expected ratio +3.981e-03]
+[PASS] C2 [H2] stellar grid mass equals MWH1's own s1 x Mg_mcm (+0.00e+00); vs stored M +3.981e-03 (NOT within 1e-6: MWH1 rescales to McMillan's GRID mass, see README)
+    [canonical] AQUAL Picard it 14, last change 4.5e-10, 6.9 s; M_tot 5.2085e+10
+    [alt] AQUAL Picard it 14, last change 4.9e-10, 7.0 s; M_tot 5.2085e+10
+    Newton 0.5 s
+    wrote N__H2_s0.npz                       176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 6a06c47a6f441adb
+    wrote L_canonical__H2_s0.npz             176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 3b3c75005e8a473f
+    wrote L_alt__H2_s0.npz                   176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 762fcd9c6c22b35f
+    wrote H_M085__H2_s0.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 be1eabe1b99aa22a
+    wrote H_M101__H2_s0.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 783abda95f4adea3
+    wrote H_M117__H2_s0.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 fda6776716a96ed3
+    wrote H_M138__H2_s0.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 3e3f03a32000a924
+
+  variant H2_sp: spec {"kind": "comp", "disc": "L", "Sigma0": 33.062855103266195, "Mb": 20108803918.288574}, s 1.063521 (disc Sigma0 x s = 35.1630); A = s1 x norm = 0.736516 x 1.363890 = 1.004527
+    C2 stellar column at R0 (all z, stars incl. bulge) 35.32223 vs 33.0628551 x s = 35.16304 (+4.527e-03)
+[PASS] C2 [H2_sp] stellar column 35.3222 = 33.0628551 x 1.06352 within 1 %
+    C2 grid masses (CFG514 grid, mwc1_common._grid_mass): stars 4.141993e+10; stars + gas 5.332157e+10
+    [canonical] AQUAL Picard it 14, last change 4.6e-10, 8.1 s; M_tot 5.3353e+10
+    [alt] AQUAL Picard it 14, last change 4.9e-10, 5.2 s; M_tot 5.3353e+10
+    Newton 0.5 s
+    wrote N__H2_sp.npz                       176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 fc352d7dd7d8afbc
+    wrote L_canonical__H2_sp.npz             176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 b5e0cae4b7a9ae53
+    wrote L_alt__H2_sp.npz                   176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 41268ae13cfdb47d
+    wrote H_M085__H2_sp.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 5223f34dcdd39960
+    wrote H_M101__H2_sp.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 df35834202d12662
+    wrote H_M117__H2_sp.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 f88ed5886087a86b
+    wrote H_M138__H2_sp.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 c041bb30dbb5ffff
+
+  variant H3_sm: spec {"kind": "comp", "disc": "E", "Sigma0": 33.062855103266195, "Mb": 15621044951.91019}, s 0.936479 (disc Sigma0 x s = 30.9627); A = s1 x norm = 0.865832 x 1.160285 = 1.004612
+    C2 stellar column at R0 (all z, stars incl. bulge) 31.10549 vs 33.0628551 x s = 30.96267 (+4.613e-03)
+[PASS] C2 [H3_sm] stellar column 31.1055 = 33.0628551 x 0.93648 within 1 %
+    C2 grid masses (CFG514 grid, mwc1_common._grid_mass): stars 4.519997e+10; stars + gas 5.710161e+10
+    [canonical] AQUAL Picard it 14, last change 3.6e-10, 4.9 s; M_tot 5.7139e+10
+    [alt] AQUAL Picard it 14, last change 4.0e-10, 4.8 s; M_tot 5.7139e+10
+    Newton 0.3 s
+    wrote N__H3_sm.npz                       176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 966d57916674d7b5
+    wrote L_canonical__H3_sm.npz             176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 32467003d30244e3
+    wrote L_alt__H3_sm.npz                   176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 1643b8feb939be32
+    wrote H_M085__H3_sm.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 548e1943345fb91b
+    wrote H_M101__H3_sm.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 54b16943c5c74ec4
+    wrote H_M117__H3_sm.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 cdaf4070c62d5d31
+    wrote H_M138__H3_sm.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 ea7a60f345780410
+
+  variant H3_s0: spec {"kind": "comp", "disc": "E", "Sigma0": 33.062855103266195, "Mb": 15621044951.91019}, s 1.000000 (disc Sigma0 x s = 33.0629); A = s1 x norm = 0.865832 x 1.160285 = 1.004612
+    C2 stellar column at R0 (all z, stars incl. bulge) 33.21536 vs 33.0628551 x s = 33.06286 (+4.613e-03)
+[PASS] C2 [H3_s0] stellar column 33.2154 = 33.0628551 x 1.00000 within 1 %
+    C2 grid masses (CFG514 grid, mwc1_common._grid_mass): stars 4.720185e+10; stars + gas 5.910349e+10
+    C2 norm 1.160284999065 vs MWH1 log 1.160284999065; Mg_shape 4.698516e+10 vs log 4.698516e+10; tab s1 0.865832074826 vs M/5.43e10 0.865832074826
+[PASS] C2 [H3] stars + gas grid mass 5.910349e+10 reproduces MWH1 tab B1_s1 Mb_grid 5.910349e+10 (+0.00e+00)
+[PASS] C2 [H3] hook norm reproduces MWH1's logged norm (+0.00e+00)
+    C2 stellar grid mass 4.720185e+10 vs MWH1 stored M 4.701468e+10: +3.981e-03  [by MWH1's construction the stellar grid mass is s1 x Mg_mcm = M x Mg_mcm/5.43e10, Mg_mcm = 5.451618e+10; expected ratio +3.981e-03]
+[PASS] C2 [H3] stellar grid mass equals MWH1's own s1 x Mg_mcm (+0.00e+00); vs stored M +3.981e-03 (NOT within 1e-6: MWH1 rescales to McMillan's GRID mass, see README)
+    [canonical] AQUAL Picard it 14, last change 3.6e-10, 4.8 s; M_tot 5.9142e+10
+    [alt] AQUAL Picard it 14, last change 4.0e-10, 5.1 s; M_tot 5.9142e+10
+    Newton 0.3 s
+    wrote N__H3_s0.npz                       176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 7dea77225b02fe10
+    wrote L_canonical__H3_s0.npz             176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 61af42254c36ced7
+    wrote L_alt__H3_s0.npz                   176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 0d269a38655cd81d
+    wrote H_M085__H3_s0.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 1e0bd06f4509bd80
+    wrote H_M101__H3_s0.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 2ef6667133791e15
+    wrote H_M117__H3_s0.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 014198d950c33b98
+    wrote H_M138__H3_s0.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 d338b76f8ca2c523
+
+  variant H3_sp: spec {"kind": "comp", "disc": "E", "Sigma0": 33.062855103266195, "Mb": 15621044951.91019}, s 1.063521 (disc Sigma0 x s = 35.1630); A = s1 x norm = 0.865832 x 1.160285 = 1.004612
+    C2 stellar column at R0 (all z, stars incl. bulge) 35.32523 vs 33.0628551 x s = 35.16304 (+4.613e-03)
+[PASS] C2 [H3_sp] stellar column 35.3252 = 33.0628551 x 1.06352 within 1 %
+    C2 grid masses (CFG514 grid, mwc1_common._grid_mass): stars 4.920374e+10; stars + gas 6.110538e+10
+    [canonical] AQUAL Picard it 14, last change 3.5e-10, 4.8 s; M_tot 6.1146e+10
+    [alt] AQUAL Picard it 14, last change 4.0e-10, 4.6 s; M_tot 6.1146e+10
+    Newton 0.3 s
+    wrote N__H3_sp.npz                       176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 adaa47fa95498dd0
+    wrote L_canonical__H3_sp.npz             176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 b72ef260f9ef42d0
+    wrote L_alt__H3_sp.npz                   176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 92e937a5cbb5d768
+    wrote H_M085__H3_sp.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 383ab4d202ceea9a
+    wrote H_M101__H3_sp.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 ad1ce4f92f7e2d51
+    wrote H_M117__H3_sp.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 cf1db14bd4b7c75f
+    wrote H_M138__H3_sp.npz                  176 x 320  R 0.050..17.550  z -18.430..18.430  sha256 8ba17f9415516203
+
+--- C3: psr1_grade.k0f's K0(f) (5 boxes, 3 loops) on every L table
+[PASS] C3 L canonical mcm     flux(mu g_L)/flux(g_N) - 1: +0.000% +0.002% +0.003% +0.001% +0.000% | circulation: -0.001% -0.005% -0.010%
+[PASS] C3 L alt       mcm     flux(mu g_L)/flux(g_N) - 1: +0.000% +0.002% +0.003% +0.002% +0.000% | circulation: -0.001% -0.004% -0.010%
+[PASS] C3 L canonical H1_sm   flux(mu g_L)/flux(g_N) - 1: -0.000% -0.000% +0.001% +0.001% +0.000% | circulation: +0.001% -0.002% -0.014%
+[PASS] C3 L alt       H1_sm   flux(mu g_L)/flux(g_N) - 1: -0.000% -0.000% +0.001% +0.002% +0.000% | circulation: +0.001% -0.002% -0.013%
+[PASS] C3 L canonical H1_s0   flux(mu g_L)/flux(g_N) - 1: -0.000% -0.000% +0.001% +0.001% +0.000% | circulation: +0.001% -0.002% -0.013%
+[PASS] C3 L alt       H1_s0   flux(mu g_L)/flux(g_N) - 1: -0.000% -0.000% +0.001% +0.001% +0.000% | circulation: +0.001% -0.002% -0.013%
+[PASS] C3 L canonical H1_sp   flux(mu g_L)/flux(g_N) - 1: -0.000% -0.000% +0.001% +0.001% +0.000% | circulation: +0.001% -0.002% -0.013%
+[PASS] C3 L alt       H1_sp   flux(mu g_L)/flux(g_N) - 1: -0.000% -0.000% +0.001% +0.001% +0.000% | circulation: +0.001% -0.002% -0.013%
+[PASS] C3 L canonical H2_sm   flux(mu g_L)/flux(g_N) - 1: +0.000% +0.001% +0.004% +0.002% +0.000% | circulation: +0.001% -0.005% -0.023%
+[PASS] C3 L alt       H2_sm   flux(mu g_L)/flux(g_N) - 1: +0.000% +0.001% +0.004% +0.003% +0.000% | circulation: +0.001% -0.005% -0.022%
+[PASS] C3 L canonical H2_s0   flux(mu g_L)/flux(g_N) - 1: +0.000% +0.000% +0.004% +0.002% +0.000% | circulation: +0.001% -0.005% -0.023%
+[PASS] C3 L alt       H2_s0   flux(mu g_L)/flux(g_N) - 1: +0.000% +0.001% +0.004% +0.002% +0.000% | circulation: +0.001% -0.004% -0.022%
+[PASS] C3 L canonical H2_sp   flux(mu g_L)/flux(g_N) - 1: +0.000% +0.000% +0.004% +0.002% +0.000% | circulation: +0.001% -0.005% -0.022%
+[PASS] C3 L alt       H2_sp   flux(mu g_L)/flux(g_N) - 1: +0.000% +0.000% +0.004% +0.002% +0.000% | circulation: +0.001% -0.004% -0.022%
+[PASS] C3 L canonical H3_sm   flux(mu g_L)/flux(g_N) - 1: +0.000% +0.002% +0.005% +0.002% +0.000% | circulation: -0.001% -0.005% -0.017%
+[PASS] C3 L alt       H3_sm   flux(mu g_L)/flux(g_N) - 1: +0.000% +0.002% +0.005% +0.002% +0.000% | circulation: -0.001% -0.005% -0.017%
+[PASS] C3 L canonical H3_s0   flux(mu g_L)/flux(g_N) - 1: +0.000% +0.002% +0.004% +0.002% +0.000% | circulation: -0.001% -0.005% -0.017%
+[PASS] C3 L alt       H3_s0   flux(mu g_L)/flux(g_N) - 1: +0.000% +0.002% +0.005% +0.002% +0.000% | circulation: -0.001% -0.005% -0.016%
+[PASS] C3 L canonical H3_sp   flux(mu g_L)/flux(g_N) - 1: +0.000% +0.002% +0.004% +0.002% +0.000% | circulation: -0.001% -0.005% -0.016%
+[PASS] C3 L alt       H3_sp   flux(mu g_L)/flux(g_N) - 1: +0.000% +0.002% +0.005% +0.002% +0.000% | circulation: -0.001% -0.005% -0.016%
+
+per-solve time (mean of 11): Newton 0.5 s, AQUAL canonical 6.6 s, alt 6.0 s
+controls: 40 / 40 pass
+66 tables written; run time 155 s
