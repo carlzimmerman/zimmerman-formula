@@ -87,9 +87,15 @@ moves with geometry and kernel. These rows carry no systematic term and give no 
 ## Departures
 D0 only (code fix before the read: the bootstrap bin split pooled resamples; forecast unchanged). See `DEPARTURES.md`.
 
+## Lean
+`RCZ1.lean` checks the four statistic words from the printed z, S and control medians (in hundredths, by `decide`;
+no sorry, no axiom): `cd fable_independent_2026/lean_2026 && lake env lean
+../../closure_2026_12_07/RCZ1_rc100_constant_a0_test/RCZ1.lean` exits 0. `RCZ1_MUTATE.lean` moves the canonical C1
+median from 1.93 to 2.13, and its canonical_diff theorem then fails (exit 1), as it must.
+
 ## What surprised me
-The forecast assumed sigma_obs 0.10. The real median error is 0.12, enough to pull the canonical D_diff p = 0 control
-from about 2.3 to 1.93. The graded threshold leaves the strongest-looking statistic, the redshift shape, without a word
+The forecast assumed sigma_obs 0.10. The real median error is 0.12, and the canonical D_diff p = 0 control landed at
+1.93, just under its threshold. The graded threshold leaves the strongest-looking statistic, the redshift shape, without a word
 on canonical and NOT SEPARATED on alt.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
