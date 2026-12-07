@@ -1,0 +1,75 @@
+MWS2 grade (criteria MWS2_CRITERIA.md, local 2d20be43f1 / origin 8bf7e3b0ef). Adopts nothing.
+=== controls (every census through the same hooked code path)
+  [PASS] C0 tab_mcm = sealed CFG553 predictions (max rel 0.0e+00) and = MWS1 tab_mcm.json (max rel 0.0e+00)
+  [PASS] C1 N1 = MWS1 N1: tab (max rel 0.0e+00), rows.json (max rel 0.0e+00), KZD1 predictions sha de6ccae2c32b and labels, MWR1 words and medians
+  [PASS] K1 G12 at mcm: LFL1 7.72 / 7.24 / -0.48 and 7.01 / 7.24 / +0.23; MWB1 all NOT DIAGNOSTIC; PASSES / PASSES
+  [PASS] K2 KDR4 at mcm: 0.5800 / 0.4825, envelopes 0.4675-0.7350 / 0.3875-0.6075
+  [PASS] K3 FTG1 (iii) at mcm equals ftg1.json
+  [PASS] K4 KZD1 at mcm: predictions sha 11ff66f712c1 = committed; labels and headline equal
+  [PASS] K5 MWR1 at mcm: words and a0 medians equal mwr1_run.json
+  [PASS] K6 (MWS1's) census s list and B1_s1 stellar grid mass in every tab
+  K7 L1: tab Sigma11_baryon(R0) 43.2706; Lian shape expects 43.2706; McMillan shape would give 33.1345
+  K7 L2: tab Sigma11_baryon(R0) 54.6737; Lian shape expects 54.6737; McMillan shape would give 40.7947
+  K7 L1_MUTATE: tab Sigma11_baryon(R0) 33.1345; Lian shape expects 43.2706; McMillan shape would give 33.1345
+  [PASS] K7 shape used in L1 and L2 (Sigma11 at R0 equals the Lian density, differs from McMillan's shape; CFG532 line patched, Lian norm set)
+  [PASS] MUTATE (L1_MUTATE, shape hook skipped) caught by K7: DETECTED
+controls 10/10
+
+=== HOLDS / FLIPS against the committed word (full-string); L1 = MWS2 word; L2 beside; shape effect = L1 vs MWS1 N1
+  G12|canonical        L1 FLIPS  (L2 FLIPS; N1 FLIPS; shape effect SAME AS N1)
+      L1: FAILS
+      L2: FAILS
+  KDR4|canonical       L1 FLIPS  (L2 FLIPS; N1 FLIPS; shape effect SAME AS N1)
+      L1: OUTSIDE
+      L2: OUTSIDE
+  FTG1(iii)|canonical  L1 FLIPS  (L2 HOLDS; N1 FLIPS; shape effect SAME AS N1)
+      L1: OUTSIDE 2 SIGMA
+  KZD1|canonical       L1 FLIPS  (L2 FLIPS; N1 FLIPS; shape effect SAME AS N1)
+      L1: {'MW12_vector': ('NOT DIAGNOSTIC (tracer dependent)', 'NOT DIAGNOSTIC (tracer dependent)', 'NOT DIAGNOSTIC (tracer dependent)')}
+      L2: {'MW12_vector': ('NOT DIAGNOSTIC (tracer dependent)', 'LEVEL', 'LEVEL')}
+  G12|alt              L1 FLIPS  (L2 HOLDS; N1 FLIPS; shape effect SAME AS N1)
+      L1: FAILS
+  KDR4|alt             L1 FLIPS  (L2 FLIPS; N1 FLIPS; shape effect SAME AS N1)
+      L1: OUTSIDE
+      L2: OUTSIDE
+  FTG1(iii)|alt        L1 HOLDS  (L2 HOLDS; N1 HOLDS; shape effect SAME AS N1)
+  KZD1|alt             L1 FLIPS  (L2 FLIPS; N1 FLIPS; shape effect SAME AS N1)
+      L1: {'MW12_vector': ('NOT DIAGNOSTIC (tracer dependent)', 'NOT DIAGNOSTIC (tracer dependent)', 'NOT DIAGNOSTIC (tracer dependent)')}
+      L2: {'MW12_vector': ('NOT DIAGNOSTIC (tracer dependent)', 'LEVEL', 'LEVEL')}
+  MWR1 a0_A            L1 FLIPS  (L2 FLIPS; N1 FLIPS; shape effect SAME AS N1)
+      L1: DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+      L2: DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+  MWR1 a0_B            L1 FLIPS  (L2 FLIPS; N1 FLIPS; shape effect SAME AS N1)
+      L1: DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+      L2: DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+  MWR1 kernel_alt      L1 HOLDS  (L2 HOLDS; N1 HOLDS; shape effect SAME AS N1)
+
+=== numbers
+  N1 [canonical] G12 FAILS: form B chi2 47.44 vs predicted halo 27.63 (M200 1.01e12), Delta -19.81, PREDICTED HALO PREFERRED; MWB1 excluded ['P2_slope_15_27.5', 'P2_Vc_R0']
+  N1 [canonical] KDR4 kappa_best 1.0450, envelope 0.7900-1.3875 -> OUTSIDE; FTG1 kappa 0.694, z +2.17 -> OUTSIDE 2 SIGMA
+  N1 [canonical] KZD1 vector bracket Delta -3.79; K_z(R0,1.1) 72.00
+  N1 [alt] G12 FAILS: form B chi2 41.61 vs predicted halo 27.63 (M200 1.01e12), Delta -13.98, PREDICTED HALO PREFERRED; MWB1 excluded ['P2_slope_15_27.5', 'P2_Vc_R0']
+  N1 [alt] KDR4 kappa_best 0.8650, envelope 0.6550-1.1500 -> OUTSIDE; FTG1 kappa 0.576, z +0.94 -> WITHIN 2 SIGMA
+  N1 [alt] KZD1 vector bracket Delta -4.98; K_z(R0,1.1) 72.00
+  N1 MWR1 a0 A: median 2.932e-10, 3 sigma 2.518e-10-3.000e-10, z can -33.28 alt -27.79 EDGE -> DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+  N1 MWR1 a0 B: median 2.874e-10, 3 sigma 2.308e-10-3.000e-10, z can -19.91 alt -16.56 EDGE -> DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+  L1 [canonical] G12 FAILS: form B chi2 45.51 vs predicted halo 25.71 (M200 1.01e12), Delta -19.80, PREDICTED HALO PREFERRED; MWB1 excluded ['P2_Vc_R0']
+  L1 [canonical] KDR4 kappa_best 1.0300, envelope 0.7850-1.3650 -> OUTSIDE; FTG1 kappa 0.694, z +2.19 -> OUTSIDE 2 SIGMA
+  L1 [canonical] KZD1 vector bracket Delta -5.67; K_z(R0,1.1) 72.00
+  L1 [alt] G12 FAILS: form B chi2 39.58 vs predicted halo 25.71 (M200 1.01e12), Delta -13.87, PREDICTED HALO PREFERRED; MWB1 excluded ['P2_Vc_R0']
+  L1 [alt] KDR4 kappa_best 0.8550, envelope 0.6500-1.1300 -> OUTSIDE; FTG1 kappa 0.577, z +0.95 -> WITHIN 2 SIGMA
+  L1 [alt] KZD1 vector bracket Delta -4.95; K_z(R0,1.1) 72.00
+  L1 MWR1 a0 A: median 2.906e-10, 3 sigma 2.413e-10-3.000e-10, z can -25.17 alt -20.98 EDGE -> DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+  L1 MWR1 a0 B: median 2.774e-10, 3 sigma 2.105e-10-2.999e-10, z can -13.47 alt -11.14 EDGE -> DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+  L2 [canonical] G12 FAILS: form B chi2 22.09 vs predicted halo 10.03 (M200 1.17e12), Delta -12.06, PREDICTED HALO PREFERRED; MWB1 excluded []
+  L2 [canonical] KDR4 kappa_best 0.8050, envelope 0.6175-1.0675 -> OUTSIDE; FTG1 kappa 0.607, z +1.30 -> WITHIN 2 SIGMA
+  L2 [canonical] KZD1 vector bracket Delta -2.49; K_z(R0,1.1) 72.00
+  L2 [alt] G12 PASSES: form B chi2 18.49 vs predicted halo 10.03 (M200 1.17e12), Delta -8.46, LEVEL (R0 dependent); MWB1 excluded []
+  L2 [alt] KDR4 kappa_best 0.6675, envelope 0.5125-0.8850 -> OUTSIDE; FTG1 kappa 0.503, z +0.05 -> WITHIN 2 SIGMA
+  L2 [alt] KZD1 vector bracket Delta -2.24; K_z(R0,1.1) 72.00
+  L2 MWR1 a0 A: median 2.229e-10, 3 sigma 1.602e-10-2.984e-10, z can -7.85 alt -6.14 EDGE -> DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+  L2 MWR1 a0 B: median 1.782e-10, 3 sigma 1.205e-10-2.865e-10, z can -4.86 alt -3.44 EDGE -> DOES NOT SEPARATE THE FOOTINGS (both footings outside 3 sigma)
+  L1 MWR1 wide grid (information) a0 A: median 3.490e-10, z can -13.36 alt -11.45
+  L1 MWR1 wide grid (information) a0 B: median 2.972e-10, z can -10.61 alt -8.88
+  L2 MWR1 wide grid (information) a0 A: median 2.234e-10, z can -7.79 alt -6.10
+  L2 MWR1 wide grid (information) a0 B: median 1.782e-10, z can -4.86 alt -3.44
