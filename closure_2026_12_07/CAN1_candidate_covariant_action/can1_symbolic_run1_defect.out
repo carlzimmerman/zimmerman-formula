@@ -1,0 +1,12 @@
+CAN1 symbolic. kappa = 1/2 FITTED; adopts nothing.
+
+ITEMS 1 / 3: static spherical weak-field reduction (eps-scaling: Phi, Psi, a0, rho -> eps x; x = O(1))
+  x0 = Derivative(Phi(r), r)/a0;  z_A0 = Lambda*sqrt(r**2*Derivative(Phi(r), (r, 2))**2 + 2*Derivative(Phi(r), r)**2)/r;  z_B0 = L_s*sqrt(r**2*Derivative(Phi(r), (r, 2))**2 + 2*Derivative(Phi(r), r)**2)/(r*Derivative(Phi(r), r));  (D.a)/eps -> Derivative(Phi(r), (r, 2)) + 2*Derivative(Phi(r), r)/r
+  O(eps) GR Lagrangian Euler-Lagrange identically zero (Minkowski background): True
+  1a Psi equation: r*(r*Derivative(Phi(r), (r, 2)) - r*Derivative(Psi(r), (r, 2)) + 2*Derivative(Phi(r), r) - 2*Derivative(Psi(r), r))/(4*pi*G)
+  1a Phi equation at Psi = Phi: r*(-4*pi*G*a0**2*r*rho(r) - 8*pi*G*a0*r*rho(r)*Derivative(Phi(r), r) - 4*pi*G*r*rho(r)*Derivative(Phi(r), r)**2 + 2*a0*r*Derivative(Phi(r), r)*Derivative(Phi(r), (r, 2)) + 2*a0*Derivative(Phi(r), r)**2 + r*Derivative(Phi(r), r)**2*Derivative(Phi(r), (r, 2)) + 2*Derivative(Phi(r), r)**3)/(4*pi*G*(a0**2 + 2*a0*Derivative(Phi(r), r) + Derivative(Phi(r), r)**2))
+     equals -(1/4piG) d_r[r^2 mu(x) Phi'] - rho r^2 with mu = x/(1+x): False
+  [FAIL] K1: Psi eq lap(Psi - Phi) = 0: True; AQUAL with mu = x/(1+x): False; Gauss inversion g = [gN + sqrt(gN^2 + 4 a0 gN)]/2: True; J coefficient (M_Pl^2/2) 4 a0^2 = a0^2/K: True
+  1a word: DOES NOT REPRODUCE THE LAW
+  [FAIL] K6: Phi = -(GM/r)(1 - e^(-r/l)) solves lap Phi - alpha lap^2 Phi = 0 (r > 0) at alpha = l^2: False
+  1b alpha term in the Phi equation: alpha*r*(-r*Derivative(Phi(r), (r, 4)) - 4*Derivative(Phi(r), (r, 3)))/(4*pi*G)  (ratio to +(alpha/4piG) r^2 lap^2 Phi: -1) -> NOT C2 (s = -1)
