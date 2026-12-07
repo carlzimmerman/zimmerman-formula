@@ -1,0 +1,361 @@
+{
+ "mutate": true,
+ "checks": {
+  "KA1": {
+   "ok": true,
+   "detail": "X3 B1-S omega^2 - rho0[k^2/chi - K] = 0 (Theta 0, 1)",
+   "required": true
+  },
+  "KA2": {
+   "ok": true,
+   "detail": "X14 C1 row reproduced",
+   "required": true
+  },
+  "KA3": {
+   "ok": true,
+   "detail": "X14 C2 omega^2 (s = +1, -1) equal to X14's JSON: [True, True]",
+   "required": true
+  },
+  "KA4": {
+   "ok": true,
+   "detail": "GDS1 product form reproduced",
+   "required": true
+  },
+  "A-DOF": {
+   "ok": true,
+   "detail": "omega^2 roots 1 (det degree in omega 2) + 2 tensor = 3; the term is (lap phi)^2 in the Poisson row: no time derivative",
+   "required": false
+  },
+  "A-GHOST": {
+   "ok": false,
+   "detail": "POLE: real positive zeros of 1 + s alpha k^2: [1/sqrt(alpha)]",
+   "required": true
+  },
+  "A-CLAIM": {
+   "ok": false,
+   "detail": "CLAIM WRONG",
+   "required": false
+  },
+  "A-UV": {
+   "ok": false,
+   "detail": "FAILS on 17 rows: ['(ii) FRW-like rho0 = rho_c, M 1, P9', '(iii) MOND rho0 +rho_c, M-1 1e-06, mu_K 0', '(iii) MOND rho0 +rho_c, M-1 1e-06, P9', '(iii) MOND rho0 +rho_c, M-1 1e-03, mu_K 0', '(iii) MOND rho0 +rho_c, M-1 1e-03, P9', '(iii) MOND rho0 +rho_c, M-1 1e+00, mu_K 0', '(iii) MOND rho0 +rho_c, M-1 1e+00, P9', '(iii) MOND rho0 +rho_c, M-1 1e+01, mu_K 0', '(iii) MOND rho0 +rho_c, M-1 1e+01, P9', '(iii) MOND rho0 -rho_c, M-1 1e-06, mu_K 0', '(iii) MOND rho0 -rho_c, M-1 1e-06, P9', '(iii) MOND rho0 -rho_c, M-1 1e-03, mu_K 0', '(iii) MOND rho0 -rho_c, M-1 1e-03, P9', '(iii) MOND rho0 -rho_c, M-1 1e+00, mu_K 0', '(iii) MOND rho0 -rho_c, M-1 1e+00, P9', '(iii) MOND rho0 -rho_c, M-1 1e+01, mu_K 0', '(iii) MOND rho0 -rho_c, M-1 1e+01, P9']",
+   "required": false
+  },
+  "A-STATIC": {
+   "ok": false,
+   "detail": "LAW MOVED",
+   "required": false
+  }
+ },
+ "omega2_C2_Theta0": "K*rho0*(M_theta*alpha*k**4 - M_theta*k**2 + M_theta*mu_K**2 + k**2)/((M_theta*mu_K**2 + k**2)*(alpha*k**2 - 1))",
+ "omega2_C2_Theta1": "K*rho0*(K*M_theta*alpha*k**4 - K*M_theta*k**2 + K*M_theta*mu_K**2 + K*k**2 + alpha*gamma_L*k**6 - gamma_L*k**4 + gamma_L*k**2*mu_K**2)/((alpha*k**2 - 1)*(K*M_theta*mu_K**2 + K*k**2 + gamma_L*k**2*mu_K**2))",
+ "A_DOF": {
+  "word": "3 DOF",
+  "roots": 1,
+  "det_deg": "2"
+ },
+ "A_GHOST": {
+  "word": "POLE",
+  "zeros": [
+   "1/sqrt(alpha)"
+  ]
+ },
+ "A_CLAIM": {
+  "word": "CLAIM WRONG",
+  "residual": "2*K*alpha*k**2/(alpha**2*k**4 - 1)",
+  "large_k": "K*rho0"
+ },
+ "A_UV_rows": [
+  {
+   "background": "(i) Minkowski rho0 0, M 1, mu_K 0",
+   "uv_C2": "MARGINAL",
+   "large_k_C2": "0",
+   "uv_base": "MARGINAL",
+   "large_k_base": "0",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 0.0,
+   "k_at_max_C2": null,
+   "max_rate_base_over_H0": 0.0,
+   "A_UV": "PASS"
+  },
+  {
+   "background": "(i) Minkowski rho0 0, M 1, P9",
+   "uv_C2": "MARGINAL",
+   "large_k_C2": "0",
+   "uv_base": "MARGINAL",
+   "large_k_base": "0",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 0.0,
+   "k_at_max_C2": null,
+   "max_rate_base_over_H0": 0.0,
+   "A_UV": "PASS"
+  },
+  {
+   "background": "(ii) FRW-like rho0 = rho_c, M 1, P9",
+   "uv_C2": "POSITIVE UV",
+   "large_k_C2": "110269772696349*K/50000000000000000000000000000000000000000",
+   "uv_base": "POSITIVE UV",
+   "large_k_base": "0",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.358603928208346,
+   "k_at_max_C2": 25644.840365177173,
+   "max_rate_base_over_H0": 0.6244997998398398,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 +rho_c, M-1 1e-06, mu_K 0",
+   "uv_C2": "POSITIVE UV",
+   "large_k_C2": "110269882966121696349*K/50000000000000000000000000000000000000000000000",
+   "uv_base": "POSITIVE UV",
+   "large_k_base": "2.20539545374555e-33*K",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.35860388346925,
+   "k_at_max_C2": 25644.840365177173,
+   "max_rate_base_over_H0": 0.0,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 +rho_c, M-1 1e-06, P9",
+   "uv_C2": "POSITIVE UV",
+   "large_k_C2": "110269882966121696349*K/50000000000000000000000000000000000000000000000",
+   "uv_base": "POSITIVE UV",
+   "large_k_base": "110269772687277436609589456817*K/50000000000000000000000000000000000000000000000000000000000000",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.35860388346925,
+   "k_at_max_C2": 25644.840365177173,
+   "max_rate_base_over_H0": 0.6244997998398398,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 +rho_c, M-1 1e-03, mu_K 0",
+   "uv_C2": "POSITIVE UV",
+   "large_k_C2": "110380042469045349*K/50000000000000000000000000000000000000000000",
+   "uv_base": "POSITIVE UV",
+   "large_k_base": "2.20539545392674e-30*K",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.358559188882632,
+   "k_at_max_C2": 25644.840365177173,
+   "max_rate_base_over_H0": 0.0,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 +rho_c, M-1 1e-03, P9",
+   "uv_C2": "POSITIVE UV",
+   "large_k_C2": "110380042469045349*K/50000000000000000000000000000000000000000000",
+   "uv_base": "POSITIVE UV",
+   "large_k_base": "11026977269633687032500340161*K/5000000000000000000000000000000000000000000000000000000000",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.358559188882632,
+   "k_at_max_C2": 25644.840365177173,
+   "max_rate_base_over_H0": 0.6244997998398398,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 +rho_c, M-1 1e+00, mu_K 0",
+   "uv_C2": "POSITIVE UV",
+   "large_k_C2": "110269772696349*K/25000000000000000000000000000000000000000",
+   "uv_base": "POSITIVE UV",
+   "large_k_base": "2.20539545392698e-27*K",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.313632831268006,
+   "k_at_max_C2": 25644.840365177173,
+   "max_rate_base_over_H0": 0.0,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 +rho_c, M-1 1e+00, P9",
+   "uv_C2": "POSITIVE UV",
+   "large_k_C2": "110269772696349*K/25000000000000000000000000000000000000000",
+   "uv_base": "POSITIVE UV",
+   "large_k_base": "110269772696349*K/50000000000000000000000000000000000000000",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.313632831268006,
+   "k_at_max_C2": 25644.840365177173,
+   "max_rate_base_over_H0": 0.6244997998398398,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 +rho_c, M-1 1e+01, mu_K 0",
+   "uv_C2": "POSITIVE UV",
+   "large_k_C2": "1212967499659839*K/50000000000000000000000000000000000000000",
+   "uv_base": "POSITIVE UV",
+   "large_k_base": "2.20539545392698e-26*K",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 3.8855409151099165,
+   "k_at_max_C2": 25644.840365177173,
+   "max_rate_base_over_H0": 0.0,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 +rho_c, M-1 1e+01, P9",
+   "uv_C2": "POSITIVE UV",
+   "large_k_C2": "1212967499659839*K/50000000000000000000000000000000000000000",
+   "uv_base": "POSITIVE UV",
+   "large_k_base": "110269772696349*K/5000000000000000000000000000000000000000",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 3.8855409151099165,
+   "k_at_max_C2": 25644.840365177173,
+   "max_rate_base_over_H0": 0.6244997998398398,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 -rho_c, M-1 1e-06, mu_K 0",
+   "uv_C2": "NEGATIVE UV",
+   "large_k_C2": "-110269882966121696349*K/50000000000000000000000000000000000000000000000",
+   "uv_base": "NEGATIVE UV",
+   "large_k_base": "-2.20539545374555e-33*K",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.103970958190832,
+   "k_at_max_C2": 26211.99038635243,
+   "max_rate_base_over_H0": 0.000624499799814152,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 -rho_c, M-1 1e-06, P9",
+   "uv_C2": "NEGATIVE UV",
+   "large_k_C2": "-110269882966121696349*K/50000000000000000000000000000000000000000000000",
+   "uv_base": "NEGATIVE UV",
+   "large_k_base": "-110269772687277436609589456817*K/50000000000000000000000000000000000000000000000000000000000000",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.103970958190832,
+   "k_at_max_C2": 26211.99038635243,
+   "max_rate_base_over_H0": 0.000624499799814152,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 -rho_c, M-1 1e-03, mu_K 0",
+   "uv_C2": "NEGATIVE UV",
+   "large_k_C2": "-110380042469045349*K/50000000000000000000000000000000000000000000",
+   "uv_base": "NEGATIVE UV",
+   "large_k_base": "-2.20539545392674e-30*K",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.104018425357491,
+   "k_at_max_C2": 26211.99038635243,
+   "max_rate_base_over_H0": 0.019748417658130412,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 -rho_c, M-1 1e-03, P9",
+   "uv_C2": "NEGATIVE UV",
+   "large_k_C2": "-110380042469045349*K/50000000000000000000000000000000000000000000",
+   "uv_base": "NEGATIVE UV",
+   "large_k_base": "-11026977269633687032500340161*K/5000000000000000000000000000000000000000000000000000000000",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.104018425357491,
+   "k_at_max_C2": 26211.99038635243,
+   "max_rate_base_over_H0": 0.019748417658130412,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 -rho_c, M-1 1e+00, mu_K 0",
+   "uv_C2": "NEGATIVE UV",
+   "large_k_C2": "-110269772696349*K/25000000000000000000000000000000000000000",
+   "uv_base": "NEGATIVE UV",
+   "large_k_base": "-2.20539545392698e-27*K",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.151213947229627,
+   "k_at_max_C2": 26211.99038635243,
+   "max_rate_base_over_H0": 0.6244997998398398,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 -rho_c, M-1 1e+00, P9",
+   "uv_C2": "NEGATIVE UV",
+   "large_k_C2": "-110269772696349*K/25000000000000000000000000000000000000000",
+   "uv_base": "NEGATIVE UV",
+   "large_k_base": "-110269772696349*K/50000000000000000000000000000000000000000",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.151213947229627,
+   "k_at_max_C2": 26211.99038635243,
+   "max_rate_base_over_H0": 0.6244997998398398,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 -rho_c, M-1 1e+01, mu_K 0",
+   "uv_C2": "NEGATIVE UV",
+   "large_k_C2": "-1212967499659839*K/50000000000000000000000000000000000000000",
+   "uv_base": "NEGATIVE UV",
+   "large_k_base": "-2.20539545392698e-26*K",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.554401962461566,
+   "k_at_max_C2": 26211.99038635243,
+   "max_rate_base_over_H0": 1.97484176581315,
+   "A_UV": "FAILS"
+  },
+  {
+   "background": "(iii) MOND rho0 -rho_c, M-1 1e+01, P9",
+   "uv_C2": "NEGATIVE UV",
+   "large_k_C2": "-1212967499659839*K/50000000000000000000000000000000000000000",
+   "uv_base": "NEGATIVE UV",
+   "large_k_base": "-110269772696349*K/5000000000000000000000000000000000000000",
+   "C2_unbounded": false,
+   "base_unbounded": false,
+   "max_rate_C2_over_H0": 4.554401962461566,
+   "k_at_max_C2": 26211.99038635243,
+   "max_rate_base_over_H0": 1.97484176581315,
+   "A_UV": "FAILS"
+  }
+ ],
+ "dispersion_on_minkowski": "NONE",
+ "A_STATIC": {
+  "word": "LAW MOVED",
+  "g_ratio": "(2*r*Integral(cos(q*r)/((l*q - 1)*(l*q + 1)), (q, 0, oo)) - 2*Integral(sin(q*r)/(q*(l*q - 1)*(l*q + 1)), (q, 0, oo)))/pi",
+  "residual": "2*r*Integral(cos(q*r)/((l*q - 1)*(l*q + 1)), (q, 0, oo))/pi - 2*Integral(sin(q*r)/(q*(l*q - 1)*(l*q + 1)), (q, 0, oo))/pi - 1 + exp(-r/l) + r*exp(-r/l)/l",
+  "dev_30l": 2.900863120340454e-12,
+  "r_over_l_0.1kpc": 7.993983371739293e+22,
+  "yukawa": "alpha_Y = -1, lambda = l"
+ },
+ "A_ISL": {
+  "l_max_m": 3.86e-05,
+  "alpha_max_m2": 1.4899600000000003e-09,
+  "kapner_l_m": 5.6e-05,
+  "source": "Lee et al. PRL 124 101101 (2020)"
+ },
+ "info_C2_plus_GDS": {
+  "product_residual": "0",
+  "minkowski_P9": "D*k**4*(alpha*k**4 + mu_K**2)/((k**2 + mu_K**2)*(alpha*k**2 - 1))",
+  "large_k_over_k4": "D",
+  "band_edge_per_m": 2.8975509086106807e-05,
+  "D_max_for_H0": 2.9824735082429323,
+  "l_xi_max_m": 5.760598333615121e-09
+ },
+ "word_a": "C2 FAILS (A-GHOST, A-UV, A-STATIC)",
+ "auv_fail_rows": [
+  "(ii) FRW-like rho0 = rho_c, M 1, P9",
+  "(iii) MOND rho0 +rho_c, M-1 1e-06, mu_K 0",
+  "(iii) MOND rho0 +rho_c, M-1 1e-06, P9",
+  "(iii) MOND rho0 +rho_c, M-1 1e-03, mu_K 0",
+  "(iii) MOND rho0 +rho_c, M-1 1e-03, P9",
+  "(iii) MOND rho0 +rho_c, M-1 1e+00, mu_K 0",
+  "(iii) MOND rho0 +rho_c, M-1 1e+00, P9",
+  "(iii) MOND rho0 +rho_c, M-1 1e+01, mu_K 0",
+  "(iii) MOND rho0 +rho_c, M-1 1e+01, P9",
+  "(iii) MOND rho0 -rho_c, M-1 1e-06, mu_K 0",
+  "(iii) MOND rho0 -rho_c, M-1 1e-06, P9",
+  "(iii) MOND rho0 -rho_c, M-1 1e-03, mu_K 0",
+  "(iii) MOND rho0 -rho_c, M-1 1e-03, P9",
+  "(iii) MOND rho0 -rho_c, M-1 1e+00, mu_K 0",
+  "(iii) MOND rho0 -rho_c, M-1 1e+00, P9",
+  "(iii) MOND rho0 -rho_c, M-1 1e+01, mu_K 0",
+  "(iii) MOND rho0 -rho_c, M-1 1e+01, P9"
+ ],
+ "runtime_s": 22.6
+}

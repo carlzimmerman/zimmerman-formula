@@ -31,3 +31,7 @@ was stopped by SIGTERM at 2017 s; its handler wrote every finished row to `rgr1_
 (c) word). R3 now runs in `rgr1_r3.py`: the same block and the same S', the identity checked EXACTLY at 200 random
 rational points (sympy Rational arithmetic, residual must be 0 at every point) instead of one symbolic simplify,
 then the frozen 20,000-point sweep for e2 = +1 and -1. (c)'s word is then formed exactly as frozen.
+
+D2 note (POST RESULT, changes no word): D2's sentence that the early C1 information-rung saturation "is that defect" was
+half right. After the fix B = 1e-2 saturates at t = 0.56 (was 0.32), but B = 1 still saturates at t = 0.0046: the C1
+flux (B/K) v_zz is driven at the slab's edges, where v_zz ~ 1/h (README, information rungs). Graded words unchanged.

@@ -1,0 +1,51 @@
+RGR1 (a): C2 / +(alpha/2)(div a)^2 on form B's PN system (X3 / X14 disp, as GDS1)
+====================================================================================================
+KNOWN ANSWERS
+  [PASS] KA1: X3 B1-S omega^2 - rho0[k^2/chi - K] = 0 (Theta 0, 1)
+  [PASS] KA2: X14 C1 row reproduced
+  [PASS] KA3: X14 C2 omega^2 (s = +1, -1) equal to X14's JSON: [True, True]
+  [PASS] KA4: GDS1 product form reproduced
+
+C2 (s = +1) omega^2, Theta 0: K*rho0*(M_theta*alpha*k**4 + M_theta*k**2 - M_theta*mu_K**2 - k**2)/((M_theta*mu_K**2 + k**2)*(alpha*k**2 + 1))
+C2 (s = +1) omega^2, Theta 1: K*rho0*(K*M_theta*alpha*k**4 + K*M_theta*k**2 - K*M_theta*mu_K**2 - K*k**2 + alpha*gamma_L*k**6 + gamma_L*k**4 - gamma_L*k**2*mu_K**2)/((alpha*k**2 + 1)*(K*M_theta*mu_K**2 + K*k**2 + gamma_L*k**2*mu_K**2))
+  [PASS] A-DOF: omega^2 roots 1 (det degree in omega 2) + 2 tensor = 3; the term is (lap phi)^2 in the Poisson row: no time derivative
+  [PASS] A-GHOST: NO GHOST: real positive zeros of 1 + s alpha k^2: []
+  A-CLAIM: omega^2/rho0 - K(alpha k^4 - mu^2)/[(k^2+mu^2)(1+alpha k^2)] = 0; lim omega^2 = K*rho0
+  [PASS] A-CLAIM: CLAIM HOLDS
+
+  numbers: H0 2.1778e-18 /s, mu_P9 3.2408e-14 /m (1/mu = 206.3 AU), rho_c = 0.26 rho_crit 2.205e-27 kg/m^3, sqrt(K rho_c) = 0.624 H0; l = 3.860e-05 m, alpha = 1.490e-09 m^2
+
+A-UV (Theta 0), alpha = l^2 at the ISL bound for the rates
+  (i) Minkowski rho0 0, M 1, mu_K 0                    C2 MARGINAL     (k->oo 0                           ) base MARGINAL    ; max rate C2 0 H0, base 0 H0 -> PASS
+  (i) Minkowski rho0 0, M 1, P9                        C2 MARGINAL     (k->oo 0                           ) base MARGINAL    ; max rate C2 0 H0, base 0 H0 -> PASS
+  (ii) FRW-like rho0 = rho_c, M 1, P9                  C2 POSITIVE UV  (k->oo 110269772696349*K/50000000000000000000000000000000000000000) base POSITIVE UV ; max rate C2 0.6245 H0, base 0.6245 H0 -> PASS
+  (iii) MOND rho0 +rho_c, M-1 1e-06, mu_K 0            C2 POSITIVE UV  (k->oo 110269882966121696349*K/50000000000000000000000000000000000000000000000) base POSITIVE UV ; max rate C2 0 H0, base 0 H0 -> PASS
+  (iii) MOND rho0 +rho_c, M-1 1e-06, P9                C2 POSITIVE UV  (k->oo 110269882966121696349*K/50000000000000000000000000000000000000000000000) base POSITIVE UV ; max rate C2 0.6245 H0, base 0.6245 H0 -> PASS
+  (iii) MOND rho0 +rho_c, M-1 1e-03, mu_K 0            C2 POSITIVE UV  (k->oo 110380042469045349*K/50000000000000000000000000000000000000000000) base POSITIVE UV ; max rate C2 0 H0, base 0 H0 -> PASS
+  (iii) MOND rho0 +rho_c, M-1 1e-03, P9                C2 POSITIVE UV  (k->oo 110380042469045349*K/50000000000000000000000000000000000000000000) base POSITIVE UV ; max rate C2 0.6245 H0, base 0.6245 H0 -> PASS
+  (iii) MOND rho0 +rho_c, M-1 1e+00, mu_K 0            C2 POSITIVE UV  (k->oo 110269772696349*K/25000000000000000000000000000000000000000) base POSITIVE UV ; max rate C2 0 H0, base 0 H0 -> PASS
+  (iii) MOND rho0 +rho_c, M-1 1e+00, P9                C2 POSITIVE UV  (k->oo 110269772696349*K/25000000000000000000000000000000000000000) base POSITIVE UV ; max rate C2 0.6245 H0, base 0.6245 H0 -> PASS
+  (iii) MOND rho0 +rho_c, M-1 1e+01, mu_K 0            C2 POSITIVE UV  (k->oo 1212967499659839*K/50000000000000000000000000000000000000000) base POSITIVE UV ; max rate C2 0 H0, base 0 H0 -> PASS
+  (iii) MOND rho0 +rho_c, M-1 1e+01, P9                C2 POSITIVE UV  (k->oo 1212967499659839*K/50000000000000000000000000000000000000000) base POSITIVE UV ; max rate C2 0.6245 H0, base 0.6245 H0 -> PASS
+  (iii) MOND rho0 -rho_c, M-1 1e-06, mu_K 0            C2 NEGATIVE UV  (k->oo -110269882966121696349*K/50000000000000000000000000000000000000000000000) base NEGATIVE UV ; max rate C2 0.6245 H0, base 0.0006245 H0 -> PASS
+  (iii) MOND rho0 -rho_c, M-1 1e-06, P9                C2 NEGATIVE UV  (k->oo -110269882966121696349*K/50000000000000000000000000000000000000000000000) base NEGATIVE UV ; max rate C2 0.6245 H0, base 0.0006245 H0 -> PASS
+  (iii) MOND rho0 -rho_c, M-1 1e-03, mu_K 0            C2 NEGATIVE UV  (k->oo -110380042469045349*K/50000000000000000000000000000000000000000000) base NEGATIVE UV ; max rate C2 0.6248 H0, base 0.01975 H0 -> PASS
+  (iii) MOND rho0 -rho_c, M-1 1e-03, P9                C2 NEGATIVE UV  (k->oo -110380042469045349*K/50000000000000000000000000000000000000000000) base NEGATIVE UV ; max rate C2 0.6248 H0, base 0.01975 H0 -> PASS
+  (iii) MOND rho0 -rho_c, M-1 1e+00, mu_K 0            C2 NEGATIVE UV  (k->oo -110269772696349*K/25000000000000000000000000000000000000000) base NEGATIVE UV ; max rate C2 0.8832 H0, base 0.6245 H0 -> PASS
+  (iii) MOND rho0 -rho_c, M-1 1e+00, P9                C2 NEGATIVE UV  (k->oo -110269772696349*K/25000000000000000000000000000000000000000) base NEGATIVE UV ; max rate C2 0.8832 H0, base 0.6245 H0 -> PASS
+  (iii) MOND rho0 -rho_c, M-1 1e+01, mu_K 0            C2 NEGATIVE UV  (k->oo -1212967499659839*K/50000000000000000000000000000000000000000) base NEGATIVE UV ; max rate C2 2.071 H0, base 1.975 H0 -> FAILS
+  (iii) MOND rho0 -rho_c, M-1 1e+01, P9                C2 NEGATIVE UV  (k->oo -1212967499659839*K/50000000000000000000000000000000000000000) base NEGATIVE UV ; max rate C2 2.071 H0, base 1.975 H0 -> FAILS
+  [FAIL] A-UV: FAILS on 2 rows: ['(iii) MOND rho0 -rho_c, M-1 1e+01, mu_K 0', '(iii) MOND rho0 -rho_c, M-1 1e+01, P9']
+  DISPERSION ON MINKOWSKI: NONE
+
+A-STATIC: g/g_N = (-l*(1 - exp(r/l)) - r)*exp(-r/l)/l; residual vs 1 - (1 + r/l) e^(-r/l): 0; deviation at r = 30 l: 2.901e-12; r/l at 0.1 kpc = 7.994e+22 (SPARC shift 0 dex to e^-8.0e+22); C2 does not enter the clock's static EL (sigma = -C t untouched)
+  [FAIL] A-STATIC: LAW MOVED
+A-ISL: l <= 38.6 um (Lee 2020, 95 %), alpha <= 1.490e-09 m^2; Kapner 2007: 56 um; outside model's 50 um is 1.30 x looser
+
+INFORMATION: C2 + GDS (D) together
+  omega^2 = (rho0 + D k^4/K) x [C2 factor]: residual 0; Minkowski P9: D*k**4*(alpha*k**4 - mu_K**2)/((k**2 + mu_K**2)*(alpha*k**2 + 1))
+  large-k omega^2 / k^4 -> D; band edge (mu^2/alpha)^(1/4) = 2.898e-05 /m (3.451e+04 m); band rate <= H0 needs D <= 1.400e+01 m^4/s^2, l_xi = sqrt(D)/c <= 1.248e-08 m
+
+(a) WORD: C2 FAILS (A-UV, A-STATIC); DISPERSION ON MINKOWSKI: NONE; claim: CLAIM HOLDS
+    every A-UV FAILS row has rho0 < 0 (excluded by I0 >= 0 per DOF1; printed beside, word unchanged)
+required-check fails: []; runtime 15.9 s
