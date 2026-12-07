@@ -74,3 +74,11 @@ must fail.
 No new distance catalogue is fetched (CF4 / EDD); Tully-Fisher distances would reuse the rotation speeds (circular)
 and are not used. The a0 footing itself stays Planck-built in H1 and H2. Inclinations, the U window and the bulge
 1.4 x U are unchanged (audit row 8, not this lane).
+
+## RESULT (appended after the run; the text above is unchanged)
+K1-K3 PASS; K4 FAILS (0.0060 vs 0.005), so the frozen H2 word is GRADER FAILED. Mutation bites everywhere.
+H1 (catalogue distances, no H0): canonical P +0.160 / PU +0.235 TILT FAILS, NOT RESOLVED; alt P +0.090 / PU +0.140
+TILT PASSES, NOT RESOLVED. H2 readings (footing-consistent D): canonical +0.180 FAILS, alt +0.110 PASSES (both HOLD).
+D1 (post result, ladder for all 97 rescaled): canonical +0.200 FAILS, alt +0.110 PASSES, GRID-STABLE (canonical |dt|
+0.020, at its line). H3 at a0 9.64e-11: +0.170 FAILS (information). By-hand expectation (t falls, G10b flips) WRONG.
+See README.md.
