@@ -1,0 +1,43 @@
+GDS1: Neon's L_disp = -xi^2 h^ab grad Theta grad Theta on form B's clock (stages 1-2)
+====================================================================================================
+STAGE 1: record quotes, verbatim at 79a559306e
+  [PASS] Q: 13 / 13 quotes verbatim at 79a559306e
+  premise P-b grep 'R_Phi^2' outside FPP1 / neon_push: 0 files
+  premise P-c grep '|P| < 4 a0': 0 files
+
+STAGE 2: X3 / X14 linear PN system with the GDS term
+  [PASS] KA1: X3 B1-S: omega^2 - rho0[k^2/chi - K] = 0 (Theta 0 and 1)
+  [PASS] KA2: X14 C1-R and X14B C1-DOF reproduced (EL, record form, zero-charge IR band)
+  S2a: EL contribution of -(D/2K) sigma_zzz^2 = D*Derivative(sigma(t, z), (z, 6))/K  (residual vs (D/K) sigma_zzzzzz: 0)
+  [PASS] S2a: EL = (D/K) sigma^(6); by X14's C1 map the continuity extra is D*k**4/K (rho_tau -> rho_tau + D k^4/K)
+  [PASS] S2b-form: omega^2 = (rho0 + D k^4/K)(k^2/chi - K) (Theta 0), residual 0
+  [PASS] KA3: D = 0 returns the adopted action's omega^2 exactly
+  S2b Minkowski (rho0 0, M_theta 1), mu_K = 0 : omega^2 = 0
+  S2b Minkowski, mu_K > 0 (P9)               : omega^2 = -D*k**4*mu_K**2/(k**2 + mu_K**2)
+  S2b zero charge, M_theta > 1, mu_K = 0     : omega^2 = D*k**4*(M_theta - 1)
+  S2b general (Theta 0)                      : omega^2 = (D*k**4 + K*rho0)*(M_theta*k**2 - M_theta*mu_K**2 - k**2)/(M_theta*mu_K**2 + k**2)
+  S2b word: DISPERSION FAILS  (Minkowski: mu_K = 0 gives 0; P9 large-k omega^2/k^2 -> -D*mu_K**2, /k^4 -> 0)
+  S2b info, large-k exponents at M_theta = 1 + dM, mu_K = 0: {'rho+': {'n': 4, 'coef': 'D*dM'}, 'rho-': {'n': 4, 'coef': 'D*dM'}}
+  [PASS] S2c: NO GHOST HOLDS: no time derivative in the term True; omega^2 roots 1 + 2 tensor = 3 (det degree in omega 2); added energy +(D/2K) sigma_zzz^2 >= 0: True
+  S2d (i) Minkowski P9: Gamma^2 = D*k**4*mu_K**2/(k**2 + mu_K**2); Gamma/k -> sqrt(D)*mu_K as k -> oo: unbounded True
+  S2d (ii) FRW-like P9: Gamma^2 = mu_K**2*(D*k**4 + K*rho0)/(k**2 + mu_K**2); unbounded True
+     D_min (D k_cut^4/K = rho_c at k_cut = 1/AU) = 9.264e+08 m^4/s^2 (l = sqrt(D)/c = 1.015e-04 m); rate at k_cut 9.325e-21 /s vs H0 2.178e-18 /s (D = 0 Jeans-like rate 6.594e-21 /s)
+     Minkowski: rate <= H0 at k_cut needs l <= 3.353e-02 m; for any l > 0 the rate exceeds H0 above k = H0/(c l mu_K)
+  S2d (iii) M_theta = 1 + dM: Gamma^2 = -(D*k**4 + K*rho0)*(dM*k**2 - dM*mu_K**2 - mu_K**2)/(dM*mu_K**2 + k**2 + mu_K**2)
+     sign of (k^2/chi - K) flips at k = [mu_K*sqrt(dM + 1)/sqrt(dM)]; large-k omega^2/k^4: {'rho+': D*dM, 'rho-': D*dM}
+     (iii) rho0 0, M_theta-1 1e-06, l 1.000e+00 m: max band rate 1.574e-16 /s = 7.229e+01 H0
+     (iii) rho0 0, M_theta-1 1e-06, l 1.496e+11 m: max band rate 2.355e-05 /s = 1.081e+13 H0
+     (iii) rho0 0, M_theta-1 1e-06, l 3.086e+19 m: max band rate 4.858e+03 /s = 2.231e+21 H0
+     (iii) rho0 0, M_theta-1 1e-03, l 1.000e+00 m: max band rate 4.978e-18 /s = 2.286e+00 H0
+     (iii) rho0 0, M_theta-1 1e-03, l 1.496e+11 m: max band rate 7.448e-07 /s = 3.420e+11 H0
+     (iii) rho0 0, M_theta-1 1e-03, l 3.086e+19 m: max band rate 1.536e+02 /s = 7.054e+19 H0
+     (iii) rho0 0, M_theta-1 1e+00, l 1.000e+00 m: max band rate 1.890e-19 /s = 8.679e-02 H0
+     (iii) rho0 0, M_theta-1 1e+00, l 1.496e+11 m: max band rate 2.828e-08 /s = 1.298e+10 H0
+     (iii) rho0 0, M_theta-1 1e+00, l 3.086e+19 m: max band rate 5.833e+00 /s = 2.678e+18 H0
+  [FAIL] S2d: GRADIENT UNSTABLE (FATAL): (i) unbounded rate True, (ii) unbounded rate True at P9
+  S2d info, mu_K = 0: Minkowski omega^2 = 0 (marginal, the Jordan pair stays omega = 0)
+  [PASS] S2e: LAW EXACT: GDS EL on sigma = -C t + const = 0; SPARC shift 0 dex exactly, xi unbounded by SPARC
+
+STAGE 2 WORD: FAILS  (S2b DISPERSION FAILS; S2c NO GHOST HOLDS; S2d GRADIENT UNSTABLE (FATAL); S2e LAW EXACT)
+Stop at the first fatal fail: stage 3 (1+1D fold re-run) NOT RUN; FOLD and SATURATION words NOT EVALUATED.
+required-check fails: []; runtime 7.7 s
