@@ -1,0 +1,34 @@
+linear static: R = -2*Derivative(Phi(x, y, z), (x, 2)) - 2*Derivative(Phi(x, y, z), (y, 2)) - 2*Derivative(Phi(x, y, z), (z, 2)) + 4*Derivative(Psi(x, y, z), (x, 2)) + 4*Derivative(Psi(x, y, z), (y, 2)) + 4*Derivative(Psi(x, y, z), (z, 2)) | G00 = 2*Derivative(Psi(x, y, z), (x, 2)) + 2*Derivative(Psi(x, y, z), (y, 2)) + 2*Derivative(Psi(x, y, z), (z, 2))
+
+=== O3: Ricci-scalar (R-channel) nonlocal class
+general U: Phi_h = -4*pi*G*rho_h/k**2 - U_h/2 ; Psi_h = -4*pi*G*rho_h/k**2 + U_h/2 ; Phi+Psi-2PhiN = 0
+controls: GR True | f(R) Yukawa True
+O3a: gamma = (4*a - 1)/(8*a - 1) ; Phi/Phi_N = (8*a - 1)/(6*a - 1) ; k-dependence: True
+O3b explicit-metric / U-term ratio (scaling estimate): {'canonical_8kpc': '1.06e-06', 'canonical_50kpc': '6.68e-07', 'alt_8kpc': '1.12e-06', 'alt_50kpc': '7.28e-07'}
+MUTATE O3 (pure 00 source): Phi+Psi-2PhiN = U_h bites: True
+
+=== O4: Finsler, null-cone-sharing class F^2 ~ A(x, xdot) a(xdot, xdot)
+EL(A S) = A EL(S) + 2 Adot (a.xdot) + [..] S + A_xdot Sdot exactly: True -> on a's null cone (S = 0 = Sdot) light obeys a's null geodesic up to reparametrisation
+MUTATE O4 (+ B (u.xdot)^2): residual nonzero: True
+O4 spherical M_lens/M_dyn = 1/nu: {'0.01': 0.09512492197250393, '0.1': 0.27015621187164246, '1.0': 0.6180339887498948}
+O4 Kuzmin canonical: {'6kpc': {'Mlens/Mdyn_face': 0.5284, 'Mlens/Mdyn_edge': 0.6737}, '15kpc': {'Mlens/Mdyn_face': 0.3615, 'Mlens/Mdyn_edge': 0.3931}, '30kpc': {'Mlens/Mdyn_face': 0.2263, 'Mlens/Mdyn_edge': 0.2354}, '60kpc': {'Mlens/Mdyn_face': 0.1274, 'Mlens/Mdyn_edge': 0.1298}}
+O4b Randers canonical: {'b0': 7.188965721446606e-07, 'null_cone_shift_b0sq_over_2': 2.584061407206716e-13, 'lens_b_over_law': 3.594482860723303e-07} {'b0': 1.8496762309046219e-06, 'null_cone_shift_b0sq_over_2': 1.710651079586764e-12, 'lens_b_over_law': 9.248381154523109e-07}
+O4 Kuzmin alt: {'6kpc': {'Mlens/Mdyn_face': 0.504, 'Mlens/Mdyn_edge': 0.6426}, '15kpc': {'Mlens/Mdyn_face': 0.3369, 'Mlens/Mdyn_edge': 0.3664}, '30kpc': {'Mlens/Mdyn_face': 0.2085, 'Mlens/Mdyn_edge': 0.2169}, '60kpc': {'Mlens/Mdyn_face': 0.1167, 'Mlens/Mdyn_edge': 0.1189}}
+O4b Randers alt: {'b0': 8.231610111015674e-07, 'null_cone_shift_b0sq_over_2': 3.387970250988774e-13, 'lens_b_over_law': 4.115805055507837e-07} {'b0': 2.0704916466955156e-06, 'null_cone_shift_b0sq_over_2': 2.1434678295179538e-12, 'lens_b_over_law': 1.0352458233477578e-06}
+
+=== O5a: Palatini f(R)
+example f = R + alpha R^2 + beta/R: vacuum trace roots R0 = [-sqrt(3)*sqrt(-beta), sqrt(3)*sqrt(-beta)] (constants)
+metric f(R) twin: R = e^{-mr}/r solves its vacuum trace (R not constant): True
+O5a at 50 kpc, 1e11 Msun: {'canonical': {'law_excess': 2.0226083751651515e-11, 'Lambda_term': 5.084325961508686e-15, 'ratio': 3978.1249087440046}, 'alt': {'law_excess': 2.247980265765494e-11, 'Lambda_term': 5.084325961508686e-15, 'ratio': 4421.3928901962945}}
+
+=== O5b: f(Q), coincident gauge, Cartesian, static, quadratic order
+GR control (f = Q) per sign: {1: True, -1: False}
+MUTATE O5b (drop Q.Qtilde): GR control fails: True
+
+=== O6: GRT vacuum tensor from the law's phantom density; two unequal Plummer spheres
+O6b canonical: {'R6': 0.65978119631536, 'Fnet_x': 4.2700217032500286e+29, 'FA_x': 6.4718754142988e+29, 'point_mass_Fnet': 4.332875242818907e+29, 'point_R6': 0.6596373781708705}
+MUTATE O6b equal masses canonical: {'R6': 2.5585228911964842e-16, 'Fnet_x': 562949953421312.0, 'FA_x': 2.2003532930720166e+30, 'point_mass_Fnet': 0.0, 'point_R6': 0.0}
+O6b alt: {'R6': 0.6620335251096372, 'Fnet_x': 4.695614480731097e+29, 'FA_x': 7.092714043376386e+29, 'point_mass_Fnet': 4.7647270346065274e+29, 'point_R6': 0.6618809503530272}
+MUTATE O6b equal masses alt: {'R6': 2.350069554595378e-16, 'Fnet_x': 562949953421312.0, 'FA_x': 2.3954618025811577e+30, 'point_mass_Fnet': 0.0, 'point_R6': 0.0}
+
+MUTATE summary: {'MUT_O3_bites': True, 'MUT_O4_bites': True, 'MUT_O5a_metric_fR_nonconstant_vacuum_R': True, 'MUT_O5b_bites': True, 'MUT_O6_bites': True} -> all bite

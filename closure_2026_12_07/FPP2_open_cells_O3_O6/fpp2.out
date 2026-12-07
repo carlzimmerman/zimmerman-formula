@@ -1,0 +1,43 @@
+linear static: R = -2*Derivative(Phi(x, y, z), (x, 2)) - 2*Derivative(Phi(x, y, z), (y, 2)) - 2*Derivative(Phi(x, y, z), (z, 2)) + 4*Derivative(Psi(x, y, z), (x, 2)) + 4*Derivative(Psi(x, y, z), (y, 2)) + 4*Derivative(Psi(x, y, z), (z, 2)) | G00 = 2*Derivative(Psi(x, y, z), (x, 2)) + 2*Derivative(Psi(x, y, z), (y, 2)) + 2*Derivative(Psi(x, y, z), (z, 2))
+
+=== O3: Ricci-scalar (R-channel) nonlocal class
+general U: Phi_h = -4*pi*G*rho_h/k**2 - U_h/2 ; Psi_h = -4*pi*G*rho_h/k**2 + U_h/2 ; Phi+Psi-2PhiN = 0
+controls: GR True | f(R) Yukawa True
+O3a: gamma = (4*a - 1)/(8*a - 1) ; Phi/Phi_N = (8*a - 1)/(6*a - 1) ; k-dependence: True
+O3a: Cassini |gamma-1|<2.3e-5 -> |a| <= 5.750e-06; dynamical boost there |Phi/Phi_N - 1| = 1.150e-05 (r-independent)
+O3b explicit-metric / U-term ratio (scaling estimate): {'canonical_8kpc': '1.06e-06', 'canonical_50kpc': '6.68e-07', 'alt_8kpc': '1.12e-06', 'alt_50kpc': '7.28e-07'}
+
+=== O4: Finsler, null-cone-sharing class F^2 ~ A(x, xdot) a(xdot, xdot)
+EL(A S) = A EL(S) + 2 Adot (a.xdot) + [..] S + A_xdot Sdot exactly: True -> on a's null cone (S = 0 = Sdot) light obeys a's null geodesic up to reparametrisation
+O4 spherical M_lens/M_dyn = 1/nu: {'0.01': 0.09512492197250393, '0.1': 0.27015621187164246, '1.0': 0.6180339887498948}
+O4 Kuzmin canonical: {'6kpc': {'Mlens/Mdyn_face': 0.5284, 'Mlens/Mdyn_edge': 0.6737}, '15kpc': {'Mlens/Mdyn_face': 0.3615, 'Mlens/Mdyn_edge': 0.3931}, '30kpc': {'Mlens/Mdyn_face': 0.2263, 'Mlens/Mdyn_edge': 0.2354}, '60kpc': {'Mlens/Mdyn_face': 0.1274, 'Mlens/Mdyn_edge': 0.1298}}
+O4b Randers canonical: {'b0': 7.188965721446606e-07, 'null_cone_shift_b0sq_over_2': 2.584061407206716e-13, 'lens_b_over_law': 3.594482860723303e-07} {'b0': 1.8496762309046219e-06, 'null_cone_shift_b0sq_over_2': 1.710651079586764e-12, 'lens_b_over_law': 9.248381154523109e-07}
+O4 Kuzmin alt: {'6kpc': {'Mlens/Mdyn_face': 0.504, 'Mlens/Mdyn_edge': 0.6426}, '15kpc': {'Mlens/Mdyn_face': 0.3369, 'Mlens/Mdyn_edge': 0.3664}, '30kpc': {'Mlens/Mdyn_face': 0.2085, 'Mlens/Mdyn_edge': 0.2169}, '60kpc': {'Mlens/Mdyn_face': 0.1167, 'Mlens/Mdyn_edge': 0.1189}}
+O4b Randers alt: {'b0': 8.231610111015674e-07, 'null_cone_shift_b0sq_over_2': 3.387970250988774e-13, 'lens_b_over_law': 4.115805055507837e-07} {'b0': 2.0704916466955156e-06, 'null_cone_shift_b0sq_over_2': 2.1434678295179538e-12, 'lens_b_over_law': 1.0352458233477578e-06}
+
+=== O5a: Palatini f(R)
+example f = R + alpha R^2 + beta/R: vacuum trace roots R0 = [-sqrt(3)*sqrt(-beta), sqrt(3)*sqrt(-beta)] (constants)
+metric f(R) twin: R = e^{-mr}/r solves its vacuum trace (R not constant): True
+O5a at 50 kpc, 1e11 Msun: {'canonical': {'law_excess': 2.0226083751651515e-11, 'Lambda_term': 5.084325961508686e-15, 'ratio': 3978.1249087440046}, 'alt': {'law_excess': 2.247980265765494e-11, 'Lambda_term': 5.084325961508686e-15, 'ratio': 4421.3928901962945}}
+
+=== O5b: f(Q), coincident gauge, Cartesian, static, quadratic order
+GR control (f = Q) per sign: {1: True, -1: False}
+--- O5b isotropic (vacuum point; matter adds rho/2 to E00): split check 5*(F0*(p1 - q1) + r0*(-F0*p2 + F0*q2 + 4*F1*p1**2*q2 + 4*F1*p1*p2*q1 - 8*F1*p1*q1*q2 - 4*F1*p2*q1**2 + 4*F1*q1**2*q2))/(784*pi*G*r0)
+  Q0 = -2*q1*(2*p1 - q1)
+  S_nn = -(F0*p1 - F0*p2*r0 - F0*q1 + F0*q2*r0 + 4*F1*p1**2*q2*r0 + 4*F1*p1*p2*q1*r0 - 8*F1*p1*q1*q2*r0 - 4*F1*p2*q1**2*r0 + 4*F1*q1**2*q2*r0)/(8*pi*G*r0)
+  P_delta = (-45*F0*p1 - 53*F0*p2*r0 + 45*F0*q1 + 53*F0*q2*r0 + 212*F1*p1**2*q2*r0 + 212*F1*p1*p2*q1*r0 - 424*F1*p1*q1*q2*r0 - 212*F1*p2*q1**2*r0 + 212*F1*q1**2*q2*r0)/(784*pi*G*r0)
+  E00_vac = (-2*F0*q1 - F0*q2*r0 + 4*F1*p1*q1*q2*r0 + 4*F1*p2*q1**2*r0 - 4*F1*q1**2*q2*r0)/(8*pi*G*r0)
+--- O5b spherical_B (vacuum point; matter adds rho/2 to E00): split check 5*(-2*F0*b0*r0 + F0*b1*r0**2 + 2*F0*p1*r0**2 - 2*F0*p2*r0**3 - 2*F0*q1*r0**2 + 2*F0*q2*r0**3 - 2*F1*b0**2*b1 + 2*F1*b0**2*b2*r0 - 4*F1*b0**2*p1 + 4*F1*b0**2*p2*r0 + 4*F1*b0**2*q1 - 4*F1*b0**2*q2*r0 + 2*F1*b0*b1**2*r0 + 2*F1*b0*b1*p1*r0 - 2*F1*b0*b1*q1*r0 + 2*F1*b0*b2*p1*r0**2 - 2*F1*b0*b2*q1*r0**2 - 4*F1*b0*p1**2*r0 + 4*F1*b0*p1*p2*r0**2 + 8*F1*b0*p1*q1*r0 + 4*F1*b0*p1*q2*r0**2 + 4*F1*b0*p2*q1*r0**2 - 4*F1*b0*q1**2*r0 - 4*F1*b0*q1*q2*r0**2 + 2*F1*b1**2*p1*r0**2 - 2*F1*b1**2*q1*r0**2 + 4*F1*b1*p1**2*r0**2 - 8*F1*b1*p1*q1*r0**2 + 4*F1*b1*q1**2*r0**2 + 8*F1*p1**2*q2*r0**3 + 8*F1*p1*p2*q1*r0**3 - 16*F1*p1*q1*q2*r0**3 - 8*F1*p2*q1**2*r0**3 + 8*F1*q1**2*q2*r0**3)/(1568*pi*G*r0**3)
+  Q0 = -(b0*b1 + 2*b0*p1 - 2*b0*q1 + 4*p1*q1*r0 - 2*q1**2*r0)/r0
+  S_nn = -(-2*F0*b0*r0 + F0*b1*r0**2 + 2*F0*p1*r0**2 - 2*F0*p2*r0**3 - 2*F0*q1*r0**2 + 2*F0*q2*r0**3 - 2*F1*b0**2*b1 + 2*F1*b0**2*b2*r0 - 4*F1*b0**2*p1 + 4*F1*b0**2*p2*r0 + 4*F1*b0**2*q1 - 4*F1*b0**2*q2*r0 + 2*F1*b0*b1**2*r0 + 2*F1*b0*b1*p1*r0 - 2*F1*b0*b1*q1*r0 + 2*F1*b0*b2*p1*r0**2 - 2*F1*b0*b2*q1*r0**2 - 4*F1*b0*p1**2*r0 + 4*F1*b0*p1*p2*r0**2 + 8*F1*b0*p1*q1*r0 + 4*F1*b0*p1*q2*r0**2 + 4*F1*b0*p2*q1*r0**2 - 4*F1*b0*q1**2*r0 - 4*F1*b0*q1*q2*r0**2 + 2*F1*b1**2*p1*r0**2 - 2*F1*b1**2*q1*r0**2 + 4*F1*b1*p1**2*r0**2 - 8*F1*b1*p1*q1*r0**2 + 4*F1*b1*q1**2*r0**2 + 8*F1*p1**2*q2*r0**3 + 8*F1*p1*p2*q1*r0**3 - 16*F1*p1*q1*q2*r0**3 - 8*F1*p2*q1**2*r0**3 + 8*F1*q1**2*q2*r0**3)/(16*pi*G*r0**3)
+  P_delta = (-8*F0*b0*r0 + 53*F0*b1*r0**2 - 90*F0*p1*r0**2 - 106*F0*p2*r0**3 + 90*F0*q1*r0**2 + 106*F0*q2*r0**3 - 8*F1*b0**2*b1 + 8*F1*b0**2*b2*r0 - 16*F1*b0**2*p1 + 16*F1*b0**2*p2*r0 + 16*F1*b0**2*q1 - 16*F1*b0**2*q2*r0 + 8*F1*b0*b1**2*r0 - 90*F1*b0*b1*p1*r0 + 90*F1*b0*b1*q1*r0 + 106*F1*b0*b2*p1*r0**2 - 106*F1*b0*b2*q1*r0**2 - 212*F1*b0*p1**2*r0 + 212*F1*b0*p1*p2*r0**2 + 424*F1*b0*p1*q1*r0 - 180*F1*b0*p1*q2*r0**2 - 180*F1*b0*p2*q1*r0**2 - 212*F1*b0*q1**2*r0 + 180*F1*b0*q1*q2*r0**2 + 106*F1*b1**2*p1*r0**2 - 106*F1*b1**2*q1*r0**2 + 212*F1*b1*p1**2*r0**2 - 424*F1*b1*p1*q1*r0**2 + 212*F1*b1*q1**2*r0**2 + 424*F1*p1**2*q2*r0**3 + 424*F1*p1*p2*q1*r0**3 - 848*F1*p1*q1*q2*r0**3 - 424*F1*p2*q1**2*r0**3 + 424*F1*q1**2*q2*r0**3)/(1568*pi*G*r0**3)
+  E00_vac = (-F0*b0*r0 - F0*b1*r0**2 - 4*F0*q1*r0**2 - 2*F0*q2*r0**3 - F1*b0**2*b1 + F1*b0**2*b2*r0 - 2*F1*b0**2*p1 + 2*F1*b0**2*p2*r0 + 2*F1*b0**2*q1 - 2*F1*b0**2*q2*r0 + F1*b0*b1**2*r0 + 2*F1*b0*b1*p1*r0 - 4*F1*b0*b1*q1*r0 + 2*F1*b0*b2*q1*r0**2 - 4*F1*b0*p1*q1*r0 + 4*F1*b0*p1*q2*r0**2 + 8*F1*b0*p2*q1*r0**2 + 4*F1*b0*q1**2*r0 - 8*F1*b0*q1*q2*r0**2 + 2*F1*b1**2*q1*r0**2 + 4*F1*b1*p1*q1*r0**2 - 4*F1*b1*q1**2*r0**2 + 8*F1*p1*q1*q2*r0**3 + 8*F1*p2*q1**2*r0**3 - 8*F1*q1**2*q2*r0**3)/(16*pi*G*r0**3)
+isotropic, Phi = Psi: S = 0 ; P = 0
+isotropic Phi = Psi: E00_vac = -div(f'(Q) grad Phi)/(8 pi G) exactly: True -> static field eq div(f'(Q) grad Phi) = 4 pi G rho, Q = -2 |grad Phi|^2/c^4, gamma = 1
+Minkowski spectrum: f(Q2) = f(0) + f'(0) Q2 + O(Q2^2) -> quadratic action = f'(0) x STEGR (no new linear mode). The law in AQUAL form needs f'(Q) = mu(x) = x/(1+x), x = c^2 sqrt(-Q/2)/a0, so f'(0) = mu(0) = 0: the quadratic action around Minkowski VANISHES (strongly coupled vacuum; information, not graded).
+
+=== O6: GRT vacuum tensor from the law's phantom density; two unequal Plummer spheres
+O6a canonical: {'R6': 0.020788796478926327, 'R6_Newton': 8.995861908883695e-14, 'KN1_FNA_over_direct': 0.9840149820295774, 'FA_x': 1.8845915480050607e+29, 'Fnet_x': 3.9178390137381923e+27, 'phantom_mass_in_box_over_MA': 14.273811393038706, 'Phi_over_c2_scale': 1.6992138971374402e-05}
+O6b canonical: {'R6': 0.65978119631536, 'Fnet_x': 4.2700217032500286e+29, 'FA_x': 6.4718754142988e+29, 'point_mass_Fnet': 4.332875242818907e+29, 'point_R6': 0.6596373781708705}
+O6a alt: {'R6': 0.022005250630034473, 'R6_Newton': 8.995861908883695e-14, 'KN1_FNA_over_direct': 0.9840149820295774, 'FA_x': 2.0497148448648973e+29, 'Fnet_x': 4.510448888135429e+27, 'phantom_mass_in_box_over_MA': 15.74395787397916, 'Phi_over_c2_scale': 1.6992138971374402e-05}
+O6b alt: {'R6': 0.6620335251096372, 'Fnet_x': 4.695614480731097e+29, 'FA_x': 7.092714043376386e+29, 'point_mass_Fnet': 4.7647270346065274e+29, 'point_R6': 0.6618809503530272}
