@@ -247,3 +247,37 @@ This departure, like D6, D7 and D8, postdates the Zenodo copy of the pre-registr
 and is disclosed with them wherever the result is reported.
 
 No frozen threshold changes.
+
+## D10 (2026-12-07, after `--counts`, before any pair velocity of a quiet subset is read; the score is not run; no threshold changes)
+
+Seen, with no pair velocity read by anyone (`--counts` reads epoch RVs and non-velocity columns only):
+- The fetch read DONE at 01:13:36 UTC. Sources: DataLink 4,450 stars, bulk files 6,085 (the fetch session's
+  `ea1rv_star_source.csv`, origin a77f537608). Row-selection checks, identifiers only: 310 of 310 stars identical
+  (origin 935019f8c3) and, under D9, 632 of 632 in eight regions (origin 34551eeda8); together 942 of the 4,450
+  DataLink-fetched stars (21.2 %), none differing. D9 item 4: 0 of 6,085 bulk-source stars without a SINGLE row.
+- The converter's report (origin 813e7fccb3): 397,175 transits kept, 304,931 valid, 91,243 invalid for scatter
+  (validity bit 9).
+- `calibration.json` (origin 3d86dc2ad4): f between 0.90 and 1.29 for G_RVS 4 to 13, and 4.54 for G_RVS 13 to 14
+  (844 stars).
+- `counts.out` (origin c0d8a9eb59): QUIET 1,735 pairs, ACTIVE 2,979, not evaluable 2,702. C2: the fail rate among
+  clean stars is 0.291 (n 3,259) against the 0.25 line, FAILS. C3: PASSES (z 2.04, 155 stars). Power: S = 1.06
+  canonical, 1.40 alt.
+
+The lane's word, by section 6, at the counts stage: **NO WORD on both footings (C2 fails).** S is under 2 on both
+footings as well, so NO POWER would have applied had the controls passed. This is the registered outcome and is
+reported as such.
+
+What changes (procedure only; decided by the coordinating session):
+1. `--score` is not run. Section 6 fixes the word without it, and the score would add only the pair-velocity read on a
+   quiet list that C2 says is driven by noise. gamma-hat on an RV-quiet subset stays unread by everyone.
+2. A revised veto, if one is written, is a separate registration (DR4RVV2), committed alone before any pair velocity of
+   a quiet subset is read, and it lists everything above as seen. Its design may use epoch RVs, validity bits,
+   magnitudes and the controls, never a pair velocity. This lane's criteria, thresholds, statistic and scorer are not
+   edited.
+3. If no revised veto is registered, or it reads NO WORD or NO POWER at its own counts stage, this lane's `--score` may
+   still be run once for the record, under a further departure committed alone first.
+
+This departure, like D6 to D9, postdates the Zenodo copy of the pre-registration (DOI 10.5281/zenodo.24878866) and is
+disclosed with them wherever the result is reported.
+
+No frozen threshold changes.
