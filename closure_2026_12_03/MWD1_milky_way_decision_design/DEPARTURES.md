@@ -233,3 +233,11 @@ frozen, then G2') and the twins keep running on positions, since they read no ve
   <word>; G2' (Amendment A1): <word>".
 - The G2 run that is under way started from the pre-A2 file (mwd1_run.py sha256 c3f30e938b0adc4b). Its G2 and G2'
   code path is unchanged by this edit.
+
+## D8 (2026-12-07, about 23:00 UTC, after the run; information only): D7's time corrected; the outer distance check is ODS1
+
+- **Time.** D7's heading says "about 12:30 UTC". Its commit (cf85bc501c) was made at 12:20 UTC on 2026-12-04, so D7 was
+  written at about 12:20 UTC. Nothing else in D7 changes.
+- **The open question of D7** (is the 4-23 % excess of Zhang's distances over DR4's corrected parallaxes beyond 13 kpc a
+  scale offset or selection?) was taken up as a separate lane, `closure_2026_12_07/ODS1_outer_distance_scale/`, with
+  its own frozen criteria. See its RESULT.md. MWD1's word is not changed by it.
