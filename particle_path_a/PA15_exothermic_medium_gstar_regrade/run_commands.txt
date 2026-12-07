@@ -1,0 +1,6 @@
+PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). Nothing here is the framework's theory.
+# PA15 run commands (from this folder)
+nice -n 15 python3 -I -B pa15_diag.py                       # synthetic only -> pa15_diag.out / .json
+nice -n 15 python3 -I -B pa15.py > run_ALL.log 2>&1         # 444 s -> pa15.out / pa15.json (exit 0)
+nice -n 15 python3 -I -B pa15.py MUTATE > run_MUTATE.log 2>&1  # 33 s -> pa15_MUTATE.out / .json (exit 1, as required)
+# Lean: cd ../../fable_independent_2026/lean_2026 && lake env lean ../../particle_path_a/PA15_exothermic_medium_gstar_regrade/PA15.lean (exit 0); PA15_MUTATE.lean (exit 1)
