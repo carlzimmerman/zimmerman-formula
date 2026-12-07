@@ -1,0 +1,8 @@
+PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). Nothing here is the framework's theory.
+# from particle_path_a/PA14_medium_halo_formation/ (criteria 61a8684695 committed alone first; D1 d037c37218 alone before use)
+OMP_NUM_THREADS=1 nice -n 15 python3 -I -B pa14.py MUTATE   # -> pa14_MUTATE.out / .json, run_MUTATE.log; exit 1 (caught)
+OMP_NUM_THREADS=1 nice -n 15 python3 -I -B pa14.py ALL      # -> pa14.out / .json, run_ALL.log, cache/ (about 25 min, one process)
+OMP_NUM_THREADS=1 nice -n 15 python3 -I -B pa14.py D1       # -> pa14_D1.out / .json, run_D1.log (POST-RESULT, reads the cache)
+# After the frozen run, a "banner" key was added at the top of each cache/*.json (no number changed) and stage() now writes it.
+# Lean (from fable_independent_2026/lean_2026): lake env lean ../../particle_path_a/PA14_medium_halo_formation/PA14.lean (exit 0);
+#   PA14_MUTATE.lean (exit 1). Outputs compile.txt / compile_MUTATE.txt.
