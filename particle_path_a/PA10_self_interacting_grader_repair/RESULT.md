@@ -77,4 +77,12 @@ Before DS can carry a SPARC word it needs:
 - a solver that separates "no matching exists" from "missed";
 - a gate check of halo mass that does not depend on the free Upsilon, for example a fixed Upsilon of 0.5 beside it.
 
+## Note by the coordinating session (post result; no number or word changed)
+
+A re-run from the cached stages wrote a `pa10_A.out` without the 16 row lines and a `pa10_A.json` with one more
+banner line, because the rows were printed only when the Z stage was computed. Fixed forward in `pa10.py`: the rows
+are printed from the stage's stored values and the cache's banner key is dropped on load. `pa10_A.out` is
+byte-identical to the result commit; `pa10_A.json` loses one nested banner line (the top-level banner stays).
+Two cached re-runs give identical files.
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.

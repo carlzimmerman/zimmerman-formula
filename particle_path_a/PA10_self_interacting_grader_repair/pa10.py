@@ -122,7 +122,7 @@ def J(nm, s, sh="M", cw="Du", resp="none", dls=((0.0, 0.0),), Ul=None, src=None,
 
 def stage(name, fn):
     p = os.path.join(CACHE, f"{name}.json")
-    if os.path.exists(p): return json.load(open(p))
+    if os.path.exists(p): r = json.load(open(p)); r.pop("banner", None); return r
     st = os.statvfs(HERE); assert st.f_bavail * st.f_frsize / 1e9 > 158, "disk"
     t = time.time(); r = fn(); r["_sec"] = round(time.time() - t, 1); json.dump({"banner": BAN, **r}, open(p, "w"), indent=1); return r
 
@@ -201,7 +201,7 @@ if __name__ == "__main__":
         r = {}
         for s, sh, cw, resp in ROWS:
             res = rowjob(s, sh, cw, resp, [(0.0, 0.0)]); g = P7.grade(NM, gd(res)); k = f"{s}|{sh}-{cw}|{resp}"
-            r[k] = dict(Z=g, conv=conv(res), Zsub={f: P7.grade(NM, gd(res), MASK[f]) for f in FEET}); P(f"{k} {g['rms']:.4f} {g['U']} {r[k]['conv']}")
+            r[k] = dict(Z=g, conv=conv(res), Zsub={f: P7.grade(NM, gd(res), MASK[f]) for f in FEET})
         base = r["DS2|M-Du|none"]["Z"]["rms"]
         for lab, kw in (("sigma_x10", dict(s=(30.0, 200.0))), ("c_plus_0.3", dict(s="DS2", dlc=0.3)), ("abundance_plus_0.3", dict(s="DS2", dlm=0.3))):
             sx = kw.pop("s"); res = [J(nm, sx, "M", "Du", "none", **kw) for nm in NM]; t = P7.grade(NM, gd(res))
@@ -210,6 +210,8 @@ if __name__ == "__main__":
         r["T6"] = all(r[f"T6_{l}"]["bites"] for l in ("sigma_x10", "c_plus_0.3", "abundance_plus_0.3"))
         return r
     Z = stage("Z", s_Z)
+    for s, sh, cw, resp in ROWS:   # printed from the stage's values, so a cached re-run writes the same pa10_A.out
+        k = f"{s}|{sh}-{cw}|{resp}"; P(f"{k} {Z[k]['Z']['rms']:.4f} {Z[k]['Z']['U']} {Z[k]['conv']}")
     trusted = TR["T1"] and TR["T3_all"] and TR["T4"] and TR["T5"] and Z["T6"]
     P(f"trust: T1 {TR['T1']} T3 {TR['T3_all']} T4 {TR['T4']} T5 {TR['T5']} T6 {Z['T6']} -> {trusted}")
     if trusted and ARG in ("MC", "ALL"):
