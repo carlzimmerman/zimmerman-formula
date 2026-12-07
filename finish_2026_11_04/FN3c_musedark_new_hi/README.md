@@ -53,3 +53,6 @@ A third redesign is not made here. It would be iterating until something passes.
 
 ## Files
 `FROZEN_CRITERIA.md`, `fn3c_k2.py`, `fn3c_k2_{O,OS,O60}.{out,json,jsonl,progress,time}`, `FN3c.lean`, `FN3c_MUTATE.lean`, `FN3c_lean.out`, `FN3c_MUTATE_lean.out`. Compute: 941 / 653 / 659 s, niced, single thread.
+
+## Later note (2026-12-07, MDS1)
+`closure_2026_12_07/MDS1_musedark_dispersion_lane/` refines "not HI" above: with realistic gas (Sigma_HI fixed at 6.0), even a per-galaxy sigma_0 known to 5 km/s fails K2. The degeneracy is joint; the cubes decide only with both gas and dispersion pinned per galaxy (as Arm OS). FN3c's numbers are unchanged.

@@ -1,0 +1,33 @@
+MDS1 arm D1 [GATE CANDIDATE], sample all (N 71; per third [23, 24, 24]), prior pop, truth drift x 1.0
+  (a) third 0: median bias +0.1824 (line 0.07) -> FAIL
+  (a) third 1: median bias -0.0060 (line 0.07) -> PASS
+  (a) third 2: median bias -0.0389 (line 0.07) -> PASS
+  (b) flat slope -0.3181 (line 0 +- 0.10) -> FAIL
+  (c) rising slope +0.1453 (line 0.60 +- 0.10) -> FAIL
+  (d) third 0: MUTATE a0 x 2 median shift -0.3306 (bites <= -0.15; lever -0.302 info) -> PASS
+  (d) third 1: MUTATE a0 x 2 median shift -0.5257 (bites <= -0.15; lever -0.359 info) -> PASS
+  (d) third 2: MUTATE a0 x 2 median shift -0.3782 (bites <= -0.15; lever -0.429 info) -> PASS
+  grader on flat, canonical budget: TENSION
+    third 0: N 23, median Delta +0.182, sigma_boot 0.050, sigma_cm 0.215, Z +0.83
+    third 1: N 24, median Delta -0.006, sigma_boot 0.048, sigma_cm 0.238, Z -0.02
+    third 2: N 24, median Delta -0.039, sigma_boot 0.052, sigma_cm 0.262, Z -0.15
+    slope -0.318 per unit z, sigma_s 0.156 (boot 0.107, sys 0.113), s/sigma_s -2.04
+  grader on flat, alt budget: TENSION
+    third 0: N 23, median Delta +0.182, sigma_boot 0.050, sigma_cm 0.215, Z +0.82
+    third 1: N 24, median Delta -0.006, sigma_boot 0.048, sigma_cm 0.239, Z -0.02
+    third 2: N 24, median Delta -0.039, sigma_boot 0.052, sigma_cm 0.271, Z -0.14
+    slope -0.318 per unit z, sigma_s 0.156 (boot 0.107, sys 0.113), s/sigma_s -2.04
+  grader on rising, canonical budget: BAND CONSISTENT
+    third 0: N 23, median Delta +0.048, sigma_boot 0.088, sigma_cm 0.215, Z +0.21
+    third 1: N 24, median Delta -0.019, sigma_boot 0.049, sigma_cm 0.238, Z -0.08
+    third 2: N 24, median Delta +0.093, sigma_boot 0.040, sigma_cm 0.262, Z +0.35
+    slope +0.145 per unit z, sigma_s 0.170 (boot 0.127, sys 0.113), s/sigma_s +0.86
+  grader on rising, alt budget: BAND CONSISTENT
+    third 0: N 23, median Delta +0.048, sigma_boot 0.088, sigma_cm 0.215, Z +0.21
+    third 1: N 24, median Delta -0.019, sigma_boot 0.049, sigma_cm 0.239, Z -0.08
+    third 2: N 24, median Delta +0.093, sigma_boot 0.040, sigma_cm 0.271, Z +0.34
+    slope +0.145 per unit z, sigma_s 0.170 (boot 0.127, sys 0.113), s/sigma_s +0.86
+  (e) calibration + power (flat BAND CONSISTENT, rising TENSION / RISE REQUIRED, both footings) -> FAIL
+  per-galaxy error (flat) 16-84 % [-0.221, +0.242]; sigma_0 error 16-84 % [-6.2, +5.3] km/s
+arm D1: FAILS
+kappa = 1/2 FITTED; not theory closed.
