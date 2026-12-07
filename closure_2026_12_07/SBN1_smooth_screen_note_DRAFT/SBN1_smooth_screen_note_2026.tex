@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\input{SBN1_facts_macros.tex}
+\setlength{\parskip}{0.4em}\setlength{\parindent}{0pt}
+\newcommand{\Lst}{L_\ast}
+
+\title{A Smooth, Convex Screen for the Relativistic $a_0$ Law\\[2pt]
+Fails at Well-Posedness: a Graded Negative Result}
+\author{\authorName\\ \small \affil}
+\date{7 December 2026 \quad (version 1.0)}
+
+\begin{document}
+\maketitle
+\begin{center}\textbf{A candidate route to closure, graded under criteria frozen before any number. It is not a new route.}\end{center}
+
+\noindent\small AI-assisted research programme; not peer reviewed. The candidate stiffness was proposed by an outside AI
+model; this note grades it and does not present that model's claims as results. Footings (canonical: $\rho_\Lambda$; alt:
+$\rho_\mathrm{crit}$) are never pooled. Cold dark energy, where mentioned, is a gravitating field component, never a
+particle. $\kappa = 1/2$ and 5.41 are FITTED; rule~6 and P9 stay ADOPTED. This note adopts nothing.
+
+\noindent\textbf{Terms.} \emph{The record}: the author's public research repository; every source below is a file in
+it, read at one fixed commit. \emph{Form B}: the author's relativistic completion of the $a_0$ law (a khronon time field
+plus a polarization field $P$), whose screen is a stiffness $\gamma_L F(\Pi)$ in $\Pi = \nabla_m P^m - P^m A_m$, with
+$\gamma_L = K\Lst^2/2$ and $\Lst = 25$\,pc. \emph{Lane}: a named work folder (SBC1 here). \emph{Word}: the verdict a
+frozen rule assigns.
+
+\section{The question}
+Form B's adopted screen is a piecewise blend, $F \propto \Pi^6$ near zero and quadratic at large $\Pi$, and it is
+\emph{one-sided}: ``\qAConeSided''. A smooth (C$^\infty$), globally convex replacement would remove the piecewise joint.
+The candidate graded here is
+\[
+G(\Pi) \;=\; c_G\, K \Lst^2\, \frac{\Pi^6}{b^4 + \Pi^4},
+\]
+with \qCg{} (fixed by hand before any number, so that $G$ matches form B's large-$\Pi$ stiffness; the proposer's $1/2$
+doubles it), at two scales never pooled: $b_1 = \rho_\mathrm{DE}$ (form B's own) and $b_2 = a_0/(K\Lst)$, which is
+\bRatioCan{} (canonical) and \bRatioAlt{} (alt) times $b_1$. The criteria (commit \critHash) list six items: 1 convexity
+and the soft-side test, 2 the tensor speed $c_T$, 3 the Minkowski and FRW background, 4 the count of degrees of
+freedom, 5 the Solar System, 6 SPARC rotation curves. Every item was predicted by hand in the criteria before the run;
+for item 1 the prediction was ``\qByHand''.
+
+\section{The result}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+item & $b_1 = \rho_\mathrm{DE}$ & $b_2 = a_0/(K\Lst)$ & deciding numbers \\
+\midrule
+1a convexity & \wOneA & \wOneA & $G'' > 0$ for all $\Pi \neq 0$; $G(0)=G'(0)=G''(0)=0$ \\
+1b soft side & \wOneB & \wOneB & $c^2/(\gamma_L b)$ is \cTwoHalf, \cTwoOne, \cTwoTwo{} at $\Pi_0/b = -1/2, -1, -2$ ($\rho_d = 0$) \\
+2 $c_T$ & \multicolumn{2}{p{5.8cm}}{\wTwo} & principal coefficients identically zero; $|\delta v| \le \dvAlt$ \\
+3 background & \wThree & \wThree & $G''(0)=0$: form B's dispersion and its $\rho_0<0$ class kept \\
+4 DOF & \multicolumn{2}{p{5.8cm}}{\wFour} & slice identity holds exactly \\
+5 Solar System & \wFiveBone & \wFiveBtwo & Cassini $Q_2$ \qtwoBoneCan{} ($b_1$), at most \qtwoHiCan{} ($b_2$); pass line \passLine \\
+6 SPARC & \wSixFrozen{} (control K5) & \wSixFrozen{} (control K5) & reading beside: \wSixBone, from \nSixBone{} ($b_1$) and \nSixBtwo{} ($b_2$) points beyond the estimator's range \\
+\midrule
+\textbf{final} & \multicolumn{3}{p{13cm}}{\textbf{\finalBone}, on both scales and both footings} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Why it fails at item 1}
+The frozen-coefficient sound speed of the polarization mode on a background $\Pi_0$ is
+$c^2 = (\Pi_0 + \rho_d)\,\gamma_L F''(\Pi_0)$, with $\rho_d$ the local dust density. The record's earlier lane X3
+(23 October 2026) wrote: ``\qXthreeSmooth{} \qXthreeAny{}'', which is a Hadamard instability. An even $G$ is convex on both
+sides, so it has $G'' > 0$ at $\Pi_0 < 0$, and where $\rho_d < |\Pi_0|$ the squared speed is negative: perturbations
+grow at a rate proportional to the wavenumber, without bound. In the units above $c^2/(\gamma_L b)$ is \cTwoOne{} at
+$\Pi_0 = -b$ and $\rho_d = 0$ (exact, sympy). The growth coefficient $\sqrt{|c^2|}$ there is \rateBoneCan{} and
+\rateBoneAlt{}\,m/s on $b_1$ and \rateBtwoCan{} and \rateBtwoAlt{}\,m/s on $b_2$ (canonical, alt). Regions with
+$\Pi < 0$ exist on the record, for example the external-field lobes around outer globular clusters, which X3 places at \qXthreeLobes{} from
+the cluster.
+
+Global convexity of the static energy functional is true for $G$ and is not the same property as hyperbolicity of the
+dynamics; the proposal treated the first as if it gave the second. Form B's blend avoids the instability by being zero
+for $\Pi \le 0$, at the price of the joint the candidate was meant to remove.
+
+\textbf{The one-sided variant} $G_+ = G\,\Theta(\Pi)$ (information only, item 1c) passes 1b, but its sixth derivative
+jumps at zero, so it is C$^5$, not C$^\infty$. The record's three-dimensional well-posedness theorem (AC21 T1) needs the
+response $c(w)$ to be C$^3$ in $w$; for $G_+$ the first nonlinear term goes as $w^{\oneCexp}$, so its hypothesis (i)
+is \wOneC. $G_+$ is a member of the blend family the record already has, not a new route.
+
+\section{What passes}
+\textbf{Item 2.} In the exact second-order tensor action, for both polarizations, on a generic lapse and polarization
+background, the principal coefficients added by $G$ are identically zero and no derivative of the metric perturbation
+couples to $P$. The largest speed shift at 10\,Hz is \dvCan{} (canonical) and \dvAlt{} (alt), far inside the GW170817
+bound. Form B's own specification reads ``\qRtsGfour'' and the candidate keeps it.
+
+\textbf{Item 5.} The spherical relation $G'(\Pi) = GM/r$ inside the screen holds (radial boundary-value solve). The
+planetary anomalies at Mars and Saturn are \marsFrac{} and \saturnFrac{} of their bounds. For $b_2$ the screen enters
+its $\Pi^6$ regime outside about 25\,AU ($q = \Pi/b$ is \qTenBtwo{} at 10\,AU and \qRmBtwo{} at the MOND radius) and the
+relation falls to one half only at \rhalfCan\,AU. Cassini's quadrupole: on $b_1$ the minimum $q$ along the Sun's
+external-field line is \qminCan{} (canonical) and \qminAlt{} (alt), so $G$ equals form B's quadratic stiffness to
+\epsCan{} and form B's own value carries exactly, $Q_2 = \qtwoBoneCan$ and \qtwoBoneAlt. On $b_2$ a local-stiffness
+bracket (not a solve) gives $Q_2$ between \qtwoLoCan{} and \qtwoHiCan{} (canonical) and between \qtwoLoAlt{} and
+\qtwoHiAlt{} (alt); the effective screen length stays at least \rstarCan\,pc (\rstarRmCan{} MOND radii) out to where
+the bracket is taken. Both stay below the frozen pass line \passLine.
+
+\textbf{Items 3 and 4.} Since $G''(0) = 0$, the Minkowski and FRW perturbation theory is form B's: unchanged, including
+form B's open class of backgrounds with $\rho_0 < 0$. The degrees of freedom stay at three.
+
+\section{Item 6, and two faults found after the first run}
+On SPARC (175 galaxies, the record's first-order estimator), $G$ shifts the rotation curves by tiny amounts: the median
+on $b_2$ is \medSixBtwo\,dex; at the innermost radius of the galaxy CamB, where $q = \cambBtwoQ$, the shift is
+\cambBtwo\,dex. The script's own item-6 word is \wSixBone{} on both scales: \nSixBone{} points ($b_1$) and \nSixBtwo{}
+($b_2$) at the innermost radii of one or two dwarf galaxies fall outside the estimator's range. Form B's own adopted
+blend gives the same \nSixRts{} points, so this is the 25\,pc screen on this estimator, not something $G$ adds. As
+frozen, though, item 6 reads \wSixFrozen, because its control K5 fails (below). The final word does not depend on
+item 6.
+
+The first run's control K5 read ``nan'' because it subtracted minus infinity from minus infinity at exactly those
+points. A post-result departure (D2), committed alone before the rerun, compares the finite points and requires the
+infinite ones to coincide. No number or word moved between the runs. The rerun then showed a second fault, in the
+criteria themselves: ``\qDthreeCause''. K5 asked $G$ and form B's blend to agree within $10^{-6}$\,dex wherever $q \ge 1$,
+but $G$ approaches form B's quadratic stiffness only as $1 - q^{-4}$ (at $q = 1$ it is half of it). A third
+departure (D3) records this and leaves the control as it was frozen: re-specifying it after seeing its value would be
+tuning a control to pass. Item 6 therefore stays \wSixFrozen.
+
+\section{Context: the other candidate routes graded this week}
+Each of these lanes was graded under its own frozen criteria; none is a route to closure as graded:
+the candidate covariant action (CAN1): \qCanOne;
+the $\Pi$-ratio screen (CAN2): \qCanTwo;
+the nonlocal Deffayet--Woodard route (NLW1): \qNlwOne;
+the $f(Q)$ route (FQ1): \qFqOne.
+What the smooth screen adds is one more
+closed door, and a sharper statement of why form B's screen must stay one-sided: any convex stiffness that is smooth
+through $\Pi = 0$ and nonzero on $\Pi < 0$ is Hadamard-unstable where the dust density is below $|\Pi|$.
+
+\section{Checks}
+Controls K1--K4 and KC (the $c_G$ limit, X3's symbol, form B's hedgehog at Mars to five digits, the law with the
+stiffness nearly off, and the Cassini table's $\Lst^{-3}$ scaling) pass in the graded run; K5 fails as described in
+section~5, which makes item 6 \wSixFrozen{} and leaves items 1--5 and the final word unaffected. The graded run reproduces every item number of the
+first run.
+A mutated copy of the lane script (the proposer's $c_G = 1/2$, the one-sided $G_+$ in 1b, and a tidal term that does
+change the tensor principal part) is caught by its controls and flips the words it should. A Lean~4 file checks the
+word logic on the printed numbers and the exact instance $c^2/(\gamma_L b) = -2$ (\leanOk); a mutated Lean file that
+plants ``soft side hyperbolic'' and ``item 1 passes'' is refused (\leanMut).
+
+\section{Sources and related records}
+All files are in the record at the commit named in the archive. Related records: \araTitle{}
+(doi:\araDOI); \clsTitle{} (doi:\clsDOI); \eqnTitle{}
+(doi:\eqnDOI).
+
+\vspace{0.6em}\noindent\small $\kappa = 1/2$ and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts
+nothing.
+\end{document}
