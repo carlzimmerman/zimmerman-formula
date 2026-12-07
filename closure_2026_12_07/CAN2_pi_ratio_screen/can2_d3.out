@@ -1,0 +1,26 @@
+D3a: C5 v4 check -- large-k limit of omega^2 / k^2 (CAN1's copy of X14's disp)
+  general background (M_L, M_T, theta_P, Theta, mu_K): lim omega^2/k^2 = K*Theta*gamma_L*rho0/(K + Theta*gamma_L*mu_K**2)
+  (i) Minkowski rho0 = 0: 0;  (ii) P0 = 0 (M = 1): K*Theta*gamma_L*rho0/(K + Theta*gamma_L*mu_K**2)
+  (iii) static radial (WKB): Theta = f''(u), sup_u f'' = 4.5225 at u = 0.852 (finite; -> 2 at large u)
+  scan rho0 = 1, K = 1, L* = 1 (gamma_L 1/2): all finite True, max omega^2/k^2 = 2.2613 (K rho0 L*^2 units)
+    cosmic Omega_c rho_crit, mu_K 0, Theta 2.000: c_s = 1.050e+00 m/s
+    cosmic Omega_c rho_crit, mu_K 0, Theta 4.523: c_s = 1.579e+00 m/s
+    cosmic Omega_c rho_crit, P9, Theta 2.000: c_s = 4.201e-05 m/s
+    cosmic Omega_c rho_crit, P9, Theta 4.523: c_s = 4.201e-05 m/s
+    galactic 0.01 Msun/pc^3, mu_K 0, Theta 2.000: c_s = 5.813e+02 m/s
+    galactic 0.01 Msun/pc^3, mu_K 0, Theta 4.523: c_s = 8.741e+02 m/s
+    galactic 0.01 Msun/pc^3, P9, Theta 2.000: c_s = 2.325e-02 m/s
+    galactic 0.01 Msun/pc^3, P9, Theta 4.523: c_s = 2.325e-02 m/s
+  -> D3a: NO UNBOUNDED SCALAR SPEED (omega^2 grows as k^2, not k^4: Pi enters disp only through the P_L Poisson factor)
+
+D3b (information): Neon's void UV rate
+  4b at M = 1, Theta -> 2, gamma_L = K L*^2/2: omega^2/k^2 -> K*L**2*rho0/(L**2*mu_K**2 + 1); Neon: -K|rho0|/(mu_K^2 + L*^-2) -> MATCHES
+
+D3c (information): convexity in (D, p) of e = K W(p) + (p^2/2) f(L* D/p), a0 = 1, L* = 1
+  U_p = -2*D**6*p**3/(D**4 + p**4)**2  (= -2 u^6 p/(1+u^4)^2)
+  U_p / p at u^4 = 3: -0.6495; K W'(p)/p = 1/(1 - p) >= 1, so h(p) + U_p > 0: min over u of 1 - 2u^6/(1+u^4)^2 = 0.3505
+  U alone: det Hessian = 6*D**10*p**2*(-D + p)*(D + p)*(D**2 + p**2)/(D**4 + p**4)**4 (degree-2 homogeneous U is convex iff det >= 0 and U_DD >= 0)
+  total e: min eigenvalue -3.072e-01; negative at 765 of 43380 grid points; u range 1.5-2.24, p/a0 range 0.0001-0.138
+  -> D3c: NON-CONVEX
+
+Scope: CAN2 addresses form B's rules 1-4 only; it claims nothing about rule 6 (or rule 5).

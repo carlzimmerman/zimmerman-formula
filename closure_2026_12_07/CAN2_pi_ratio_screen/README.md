@@ -112,6 +112,32 @@ Checks:
 coefficient. The MUTATE run (z built from |D_i P_j|, with Christoffels) gives a nonzero principal coefficient, and 7
 flips to FAILS LOCALLY.
 
+## Scope
+
+CAN2 addresses form B's rules 1-4 (the action) only. **It claims nothing about rule 6** (or rule 5): CAN1 items 5 and 6
+are carried as NOT PRODUCED. A change of screen does not touch the cold component's placement.
+
+## D3 rows (post-result, `DEPARTURES.md` D3 committed alone before `can2_d3.py`; printed beside the frozen words, none moves)
+
+- **D3a, C5_health's v4 defect (unbounded scalar speed): NO UNBOUNDED SCALAR SPEED.**
+  - Large-k limit on every background: omega^2/k^2 -> K Theta gamma_L rho0 / (K + Theta gamma_L mu_K^2). That is
+    omega^2 ~ k^2, not C5's L*^2 k^4.
+  - Minkowski (rho0 = 0): 0.
+  - Static radial background (WKB, Theta = f''(u)): sup f'' = 4.52 at u = 0.85, finite.
+  - c_s for the cosmic Omega_c rho_crit: 1.05-1.58 m/s at mu_K = 0, 4.2e-5 m/s at P9.
+  - c_s for a galactic 0.01 Msun/pc^3: 581-874 m/s at mu_K = 0, 0.023 m/s at P9.
+  - The same expression with rho0 < 0 is item 4's failure.
+- **D3b (information), Neon's void UV rate: MATCHES.** 4b's limit at M = 1, Theta -> 2 is
+  omega^2/k^2 -> K L*^2 rho0 / (1 + L*^2 mu_K^2) = -K |rho0| / (mu_K^2 + L*^-2) for rho0 < 0. That is Neon's formula,
+  and it is the instability item 4 already failed on.
+- **D3c (information), Neon's non-convexity: NON-CONVEX (confirmed).**
+  - The static integrand is K W(p) + (p^2/2) f(L* D/p).
+  - U alone has det Hessian proportional to (p - D)(p + D): it is non-convex wherever u = L* D/p > 1.
+  - With W added, the minimum eigenvalue is -0.31, at u = 1.5-2.2 and p/a0 <= 0.14 (deep MOND).
+  - U_p/p = -0.65 at u^4 = 3, as Neon says. Still, h(p) + U_p >= 0.35 p > 0, so the p equation keeps its sign; what
+    is lost is joint convexity in (div p, |p|).
+  - This is a second defect of the |P| form, beside item 4.
+
 ## What it means
 
 - Neon's screen does what it was built for: c_T = 1 exactly, Cassini under the line, and the law kept in bulk.
@@ -128,6 +154,7 @@ flips to FAILS LOCALLY.
   `can2_symbolic_MUTATE_run1_defect.out`.
 - Numerics: `can2_numeric.py` → `.out` / `.json`, plus `parts/` (cached Cassini solves). MUTATE: `can2_numeric_MUTATE.*`.
 - Information, written after the words: `can2_info_1c_tail.py` → `.out` / `.json`.
+- D3 rows: `can2_d3.py` → `.out` / `.json`.
 - Lean: `CAN2.lean` (exit 0) and `CAN2_MUTATE.lean` (exit 1).
 
 Run from the repo root:
