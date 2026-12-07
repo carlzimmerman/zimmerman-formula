@@ -1,0 +1,40 @@
+MWH1 grade. kappa = 1/2 and 5.41 FITTED; footings never pooled; adopts nothing.
+== controls
+  [PASS] every tag graded (22 tags; missing [])
+  [PASS] C0 tab_mcm.json byte-identical to MWC1's
+  C1 mcm  canonical: Delta -9.1319 at 4.15, -8.6845 at 4.20 -> flip 4.1647e10 (MWC1 4.1647e10)
+  C1 mcm  alt      : Delta -9.2830 at 3.65, -8.9472 at 3.70 -> flip 3.6921e10 (MWC1 3.6921e10)
+  C1 lian canonical: Delta -9.0272 at 4.60, -8.7121 at 4.65 -> flip 4.6043e10 (MWC1 4.6043e10)
+  C1 lian alt      : Delta -9.1637 at 4.00, -8.9127 at 4.05 -> flip 4.0326e10 (MWC1 4.0326e10)
+  [PASS] C1 MWC1's four flips reproduced (Delta to 1e-9, crossings to 1e6 Msun)
+  C2 R_McK_L_Val: Delta -10.1225 / -6.0310 (MWC1 -10.1225 / -6.0310)
+  C2 R_Lian_L_Lia: Delta -21.1306 / -14.8121 (MWC1 -21.1306 / -14.8121)
+  [PASS] C2 MWC1 rows R_McK_L_Val, R_Lian_L_Lia reproduced (Delta 1e-9, words equal)
+  [PASS] C3 N3 FTG1(iii) lines byte-identical to MWS1 N3 (FTG2's N3 direct-a0 line): FTG1(iii) [canonical] KDR4 log a0 -9.8483 +- 0.0779; with CFG493 -9.9480 +- 0.0611 -> kapp
+  [PASS] K3 every composite tab's Sigma11(R0) equals its own density (11 tags); within 1 % of McMillan's shape (named): ['H2', 'QH2']
+  K3 M_H2: tab 43.8115, composite expects 43.5507, McMillan shape 43.8115
+  [PASS] MUTATE (M_H2, hook skipped) caught by K3: DETECTED
+  [PASS] KE E-shape numeric disc mass = analytic (1e-5)
+  [PASS] K6 (MWS1's census check) in every run
+controls: ALL PASS (9/9)
+== corners (G12 band headline; point word beside; direct a0 FTG1(iii) canonical scan, alt scan beside)
+  H1 (L, Lian) M 2.686 +- 0.195e10 [canonical] G12 Delta -20.96 MWB1 EXCLUDED ['P2_V20', 'P2_Vc_R0'] (s_F 0.531) -> FAILS; point -22.46 -> FAILS
+  H1 (L, Lian) M 2.686 +- 0.195e10 [alt      ] G12 Delta -14.69 MWB1 EXCLUDED ['P2_Vc_R0'] (s_F 0.531) -> FAILS; point -15.76 -> FAILS
+  H1 direct a0 [canonical scan] KDR4 -9.7191 +- 0.0749; with CFG493 -9.8613 +- 0.0596 (a0 1.376e-10); z vs canonical +2.81, vs alt +1.43 -> alt nearer; kappa_canonical 0.735 +- 0.101
+  H1 direct a0 [alt       scan] KDR4 -9.7186 +- 0.0750; with CFG493 -9.8612 +- 0.0597 (a0 1.377e-10); z vs canonical +2.81, vs alt +1.43 -> alt nearer; kappa_alt 0.609 +- 0.084
+  H2 (L, Valenti) M 3.999 +- 0.363e10 [canonical] G12 Delta -8.97 (s_F 0.803) -> ON THE KNIFE EDGE; point -12.52 -> FAILS
+  H2 (L, Valenti) M 3.999 +- 0.363e10 [alt      ] G12 Delta -5.04 (s_F 0.803) -> PASSES; point -7.91 -> PASSES
+  H2 direct a0 [canonical scan] KDR4 -9.8301 +- 0.0760; with CFG493 -9.9335 +- 0.0602 (a0 1.165e-10); z vs canonical +1.58, vs alt +0.22 -> alt nearer; kappa_canonical 0.622 +- 0.086
+  H2 direct a0 [alt       scan] KDR4 -9.8292 +- 0.0755; with CFG493 -9.9321 +- 0.0599 (a0 1.169e-10); z vs canonical +1.61, vs alt +0.24 -> alt nearer; kappa_alt 0.517 +- 0.071
+  H3 (E, Valenti) M 4.701 +- 0.468e10 [canonical] G12 Delta -1.38 (s_F 0.952) -> PASSES; point -4.22 -> PASSES
+  H3 (E, Valenti) M 4.701 +- 0.468e10 [alt      ] G12 Delta +0.44 (s_F 0.952) -> PASSES; point -1.54 -> PASSES
+  H3 direct a0 [canonical scan] KDR4 -9.9016 +- 0.0763; with CFG493 -9.9787 +- 0.0603 (a0 1.050e-10); z vs canonical +0.83, vs alt -0.54 -> alt nearer; kappa_canonical 0.561 +- 0.078
+  H3 direct a0 [alt       scan] KDR4 -9.9011 +- 0.0760; with CFG493 -9.9780 +- 0.0602 (a0 1.052e-10); z vs canonical +0.84, vs alt -0.52 -> alt nearer; kappa_alt 0.465 +- 0.064
+CENSUS G12 [canonical]: BRACKETS THE FLIP (H1 FAILS, H2 ON THE KNIFE EDGE, H3 PASSES)
+CENSUS G12 [alt]: BRACKETS THE FLIP (H1 FAILS, H2 PASSES, H3 PASSES)
+CENSUS DIRECT a0 (canonical scan, FTG2 convention): ALT NEARER AT EVERY CORNER
+FOOTING WORD: BRACKETS THE FLIP
+== sensitivities (G12 only, no word)
+  S1 (L, Valenti, Sigma 44.83) M 4.555 +- 0.535: canonical -5.04 PASSES; alt -2.70 PASSES
+  S2 (L, Valenti, Sigma 35.50) M 4.114 +- 0.392: canonical -7.62 PASSES; alt -4.03 PASSES
+  S3 (F, Valenti, Sigma 33.06) M 3.624 +- 0.383: canonical -32.00 FAILS; alt -31.19 FAILS
