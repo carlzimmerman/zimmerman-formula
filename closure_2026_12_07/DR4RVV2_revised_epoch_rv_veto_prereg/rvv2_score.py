@@ -11,7 +11,7 @@ stars whose data status is PASS or FAIL.
 
     python3 -I -B rvv2_score.py EPOCH_DIR --calibrate     -> calibration.json (commit it)
     python3 -I -B rvv2_score.py EPOCH_DIR --counts        -> counts.json / counts.out (commit; the coordinating session checks)
-    python3 -I -B rvv2_score.py EPOCH_DIR --score         (built separately, after the counts check; runs once)
+    python3 -I -B rvv2_score.py EPOCH_DIR --score         once, after the counts commit is checked (refuses a second run)
     --test OUTDIR   skips the git guards and K0's exact match, writes only under this folder's work/ (mock epochs only)
 Information only. The registered Gaia DR4 wide-binary label stays UNDECIDED on both footings whatever this lane reads.
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 and P9 stay ADOPTED. Adopts nothing.
@@ -51,7 +51,12 @@ def guard(stage, outdir, test):
         assert git_ok(["ls-files", "--error-unmatch", cal]) and git_ok(["diff", "--quiet", "HEAD", "--", cal]), \
             "calibration.json not committed (or changed since): refusing"
     if stage == "score":
-        raise SystemExit("--score is built after the counts check (registration section 7): refusing")
+        cnt = os.path.relpath(os.path.join(outdir, "counts.json"), R.ROOT)
+        assert git_ok(["ls-files", "--error-unmatch", cnt]) and git_ok(["diff", "--quiet", "HEAD", "--", cnt]), \
+            "counts.json not committed: refusing"
+        done = os.path.join(outdir, "score_done.json")
+        assert not os.path.exists(done), "--score has already run once: refusing"
+        json.dump({"started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, open(done, "w"))
 
 
 # ---------------------------------------------------------------- section 2: the per-star rule
@@ -348,6 +353,132 @@ def stage_counts(S, ep, outdir, nsky, test):
     print("\n".join(txt), flush=True)
 
 
+KNOWN_FULL = dict(canonical=(1.1375, 0.0629), alt=(1.1575, 0.0572))   # the registered DR4 full-sample read (section 0)
+
+
+def stage_score(S, ep, outdir, catalog):
+    """DR4RVV1's score stage, run on both lists (Q2 primary, Q1 "one-star screen"), with section 6's words."""
+    n = S["n"]
+    C = json.load(open(os.path.join(outdir, "counts.json")))
+    res = dict(note="the only scoring run. " + R.HDR, words={})
+    out = []
+    if C["C2"]["status"] != "PASS":                         # section 6: nothing is scored; no velocity is read
+        for li in ("Q2", "Q1"):
+            res["words"][li] = {f: "NO WORD (C2 fails after C2b)" for f in ("canonical", "alt")}
+        out.append(f"C2 fails after C2b ({C['C2']}): NO WORD on both lists and footings; nothing scored; DR4RVV1 D10 stands.")
+        out.append(R.HDR)
+        L.jdump(res, os.path.join(outdir, "score.json")); open(os.path.join(outdir, "score.out"), "w").write("\n".join(out) + "\n")
+        print("\n".join(out), flush=True); return
+    lab = np.array(C["labels"], dtype=object)
+    q1 = np.array(C["q1"], bool)
+    mods = L.models()
+    rows = list(csv.reader(open(catalog))); header, rows = rows[0], rows[1:]
+    i1, i2 = header.index("source_id1"), header.index("source_id2")
+    key = {(int(r[i1]), int(r[i2])): r for r in rows}
+    key.update({(int(r[i2]), int(r[i1])): r for r in rows})
+    c = S["c"]
+    rows = [key.get((int(a), int(b))) for a, b in zip(c["sid1"], c["sid2"])]
+    have = np.array([r is not None for r in rows])
+    lab = np.where(have, lab, "MISSING"); q1 = q1 & have
+    rows = [r if r is not None else rows[0] if rows[0] is not None else None for r in rows]
+    tmp = os.path.join(R.WORK, f"cat_aligned_v2_{os.getpid()}.csv")
+    os.makedirs(R.WORK, exist_ok=True)
+    with open(tmp, "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(header)
+        for r in rows:
+            w.writerow(r)
+    import rvv1_forecast as FC
+    lists = {"Q2": lab == "QUIET", "Q1": q1}
+    sels = dict(lists, ACTIVE=lab == "ACTIVE", NE=lab == "NE")
+    fits = {x: FC.fit_rows(header, rows, m, mods, np.random.default_rng([HYP_SEED, 7, i])) for i, (x, m) in enumerate(sels.items())}
+    gN, vt, _ = L.W.ingest_csv(tmp)
+    os.remove(tmp)
+    vt = np.where(have, vt, np.nan)
+    st = S["st"]
+    rmax = np.maximum(st["ruwe"][:n], st["ruwe"][n:])
+    Mt = c["M1_msun"] + c["M2_msun"]
+    m_ok = vt < L.W.VTCAP
+
+    def med(sel):
+        return float(np.median(vt[sel & m_ok])) if (sel & m_ok).sum() >= 20 else float("nan")
+    res["fits"] = fits
+    out.append(f"fits: {fits}")
+    stt = np.array(C["star_status"], dtype=object)
+    ev = stt != "NE"
+    b = np.floor(st["grvs"] * 2).astype(int)
+    for li, msk in lists.items():
+        P0 = [x["grp"] for x in C["pred"].get(li, {}).get("P0", []) if x["grp"]]
+        gq = L.group_medians(c["sep_kAU"][msk], Mt[msk], rmax[msk], vt[msk], S["edges"]) if msk.sum() >= 200 else None
+        ex = {}
+        if gq and P0:
+            for g in ("S", "M", "R"):
+                ref = np.nanmean(np.array([p[g] for p in P0], float), 0)
+                ex[g] = (np.array(gq[g]) / ref - 1).tolist()
+        d = med(msk) - med(~msk & have)
+        sh = []
+        for k in range(50):                                   # T3 on the data (section 4)
+            srng = np.random.default_rng([HYP_SEED, 61, k])
+            s2 = stt.copy()
+            for bb in np.unique(b[ev]):
+                idx = np.flatnonzero(ev & (b == bb)); s2[idx] = s2[srng.permutation(idx)]
+            m2 = (R.pair_labels(s2[:n], s2[n:]) == "QUIET") if li == "Q2" else q1_mask(s2[:n], s2[n:])
+            m2 &= have
+            sh.append(med(m2) - med(~m2 & have))
+        sh = np.array(sh)
+        res.setdefault("lists", {})[li] = dict(n=int(msk.sum()), excess_vs_P0=ex, list_minus_complement_median_vt=d,
+                                               T3_data=dict(shuffled_mean=float(np.nanmean(sh)), shuffled_sd=float(np.nanstd(sh, ddof=1)),
+                                                            perm_share_at_or_beyond=float(np.mean(np.abs(sh) >= abs(d))) if np.isfinite(d) else float("nan")))
+        tag = "" if li == "Q2" else " [one-star screen; one of two tries]"
+        out.append(f"{li}{tag}: n {int(msk.sum())}; list minus complement median vtilde {d:+.4f}; T3 shuffled mean "
+                   f"{np.nanmean(sh):+.4f} sd {np.nanstd(sh, ddof=1):.4f}")
+        for f in ("canonical", "alt"):
+            pw = C["power"][li][f]
+            fq = fits[li]
+            if not fq or f not in fq:
+                res["words"].setdefault(li, {})[f] = "NO POWER (list under 200 pairs)"; continue
+            g, kap = fq[f]["g"], fq[f]["kap"]
+            hb = "TRc" if f == "canonical" else "TRa"
+            match, c4d = [], {}
+            for h in ("P0", "PDR4", hb):
+                pr = C["pred"].get(li, {}).get(h, [])
+                ks = [x["fit"][f]["kap"] for x in pr if f in x["fit"]]
+                an = [x["fit"]["med_vt_anchor_can"] for x in pr if "med_vt_anchor_can" in x["fit"]]
+                if len(ks) < 3 or len(an) < 3:
+                    continue
+                zk = (kap - np.mean(ks)) / np.std(ks, ddof=1); za = (fq["med_vt_anchor_can"] - np.mean(an)) / np.std(an, ddof=1)
+                c4d[h] = dict(z_kappa=float(zk), z_anchor=float(za))
+                if abs(zk) <= 2 and abs(za) <= 2:
+                    match.append(h)
+            c4 = len(match) > 0
+            fails = [k for k, ok in (("C2", C["C2"]["status"] == "PASS"), ("C3", C["C3"]["status"] != "FAIL"), ("C4", c4),
+                                     ("M1", C["M1"]["status"] == "PASS"), ("T-list", pw.get("T_list") == "PASS")) if not ok]
+            zN = (g - pw["mu_N"]) / pw["sd_N"] if pw.get("sd_N") else float("nan")
+            zB = (pw["mu_B"] - g) / pw["sd_B"] if pw.get("sd_B") else float("nan")
+            kf, ke = KNOWN_FULL[f]
+            info = f"g {g:.4f}; (g - mu_N)/sd_N {zN:+.2f}; (mu_B - g)/sd_B {zB:+.2f}; known full-sample {kf} +- {ke}"
+            if fails:
+                w = "NO WORD (" + ", ".join(fails) + " fail)"
+            elif not (pw["S"] >= 2):
+                w = f"NO POWER (S = {pw['S']:.2f})"
+            elif zN >= 2 and zB < 2:
+                w = "EXCESS PERSISTS ON RV-QUIET PAIRS"
+            elif zB >= 2 and abs(zN) < 2:
+                w = "EXCESS FALLS TO THE COMPANION PREDICTION"
+            else:
+                w = "BETWEEN"
+            w = w + f" ({info})" + tag
+            res["words"].setdefault(li, {})[f] = w
+            res.setdefault("C4", {}).setdefault(li, {})[f] = dict(kappa=kap, anchor=fq["med_vt_anchor_can"], z=c4d, matches=match,
+                                                                  status="PASS" if c4 else "FAIL")
+            out.append(f"[{li} {f}] kappa {kap:.4f}; C4 matches {match or 'none'}; WORD: {w}")
+    res["lane_word"] = res["words"].get("Q2")
+    out.append(f"lane word (Q2): {res['lane_word']}")
+    out.append(R.HDR)
+    L.jdump(res, os.path.join(outdir, "score.json"))
+    open(os.path.join(outdir, "score.out"), "w").write("\n".join(out) + "\n")
+    print("\n".join(out), flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("epoch_dir")
@@ -356,11 +487,13 @@ def main():
     gp.add_argument("--score", action="store_true")
     ap.add_argument("--test", default=None, help="mock test: skip git guards and K0's exact match; write under work/")
     ap.add_argument("--nsky", type=int, default=NSKY)
+    ap.add_argument("--catalog", default=L.CSV_REG)
     a = ap.parse_args()
     outdir = a.test or HERE
     stage = "calibrate" if a.calibrate else ("counts" if a.counts else "score")
     if a.test:
         assert os.path.abspath(outdir).startswith(WORK), "test outputs must stay under work/"
+        assert a.catalog != L.CSV_REG or stage != "score", "test mode scores a mock catalogue only"
     os.makedirs(outdir, exist_ok=True)
     guard(stage, outdir, bool(a.test))
     S = R.load_sample_rv()
@@ -369,6 +502,8 @@ def main():
         stage_calibrate(S, ep, outdir, bool(a.test))
     elif stage == "counts":
         stage_counts(S, ep, outdir, a.nsky, bool(a.test))
+    else:
+        stage_score(S, ep, outdir, a.catalog)
 
 
 if __name__ == "__main__":
