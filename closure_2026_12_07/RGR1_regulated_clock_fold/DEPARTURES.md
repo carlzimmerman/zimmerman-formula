@@ -12,3 +12,13 @@ Not blind: while copying KA3's target I read X14's printed C2 omega^2 (`classes.
 is K rho0 M_theta (baseline K rho0 (M_theta - 1)); so for rho0 < 0 C2 raises the bounded band rate by
 sqrt(M / (M - 1)). The rate is bounded in k either way. Expectation stated: (iii) rho0 < 0 may read FAILS under the
 frozen line for small M - 1 or large M; rho0 > 0 POSITIVE UV.
+
+## D2 (code defect, after the first (b) run and before any (b) word is read or written up)
+
+First run of `rgr1_fold.py` (kept verbatim as `rgr1_fold_run1_defect.out`; stopped by SIGTERM during the info C2 rungs)
+had `acc = U(y) - y` (the law's term WITH the clock's Newton part, X14 F1c's U(K P) - K P) followed by a second
+`acc = acc - K P`: the clock's Newtonian self-force was counted twice (U(KP) - 2 K P). The zero-charge controls and the
+graded Z rows are unaffected while P = 0, but every charged (Ch) row and every C1 row that generates charge is wrong;
+the early SATURATION of the C1 information rungs (t ~ 0.001-0.3) is that defect (with -2KP the C1 coupling is
+S_tt = -B K S_zz, an anti-wave). Fix: the second subtraction is removed; nothing else changes (criteria, rungs,
+tolerances and words as frozen). The re-run is the graded run.
