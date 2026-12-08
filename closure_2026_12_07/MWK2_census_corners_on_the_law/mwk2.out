@@ -1,0 +1,47 @@
+MWK2: G12 on MWH1's halo-free census corners with form B's own law nu = 1/2 + sqrt(1/4 + 1/y) in place of CFG553's nu_mono
+criteria FROZEN_CRITERIA.md sha256 bc3425a5f637a5d2 (matches); mwk2.py sha256 7a621e592081956a
+kappa = 1/2 and 5.41 FITTED; footings never pooled; rule 6 and P9 stay ADOPTED. Self-built curve. Adopts nothing; GTL1's G12 word and MWH1's census word change only by the owner's dated decision.
+curve SB1 sha256 d0a4780b5c06ea0a; MWD1 curve sha256 dea509dc7010449c (beside, information)
+mono tables: H1 9816bd49e8, H2 87590d3ce7, H3 58a41b7b8b, QH1 a963ee5f70, QH2 f91fede8cd, QH3 399ce387bd, mcm b3de70ba25, P_mcm_3.65 bdc297d71b, P_mcm_3.70 343482533f, P_mcm_4.15 dc209b7ddb, P_mcm_4.20 ae9d0d70f5, P_lian_4.00 967f4af71f, P_lian_4.05 6dda8c2de4, P_lian_4.60 49ef5db41a, P_lian_4.65 0ede086053
+law tables: H1 40047de2d7, H2 a265c4d430, H3 599e763f7b, QH1 cc5571cdf0, QH2 51c98e4daf, QH3 3b2912f83d, mcm 4be31c4a87, P_mcm_3.65 2272047f17, P_mcm_3.70 8826151fbd, P_mcm_4.15 b818ce0281, P_mcm_4.20 6da17439fe, P_lian_4.00 b3ec87fea7, P_lian_4.05 e96e840193, P_lian_4.60 ab79621a8e, P_lian_4.65 c42ca9417d
+K0 law as substituted: |nu(1) - golden| 0.0e+00; nu_law >= nu_mono at all 300 y: True (min nu_law - nu_mono 9.999e-05); vs MWK1 nu_simple max |dev| 0.0e+00 -> PASS
+K1 mono builds = MWH1's committed tab_<tag>.json (predictions + bands): max rel dev 0.0e+00 over 15 tags -> PASS
+K2 mono Deltas vs MWH1 rows.json (H1-H3, QH1-QH3): max |dev| 0.0e+00; corner and point words equal MWH1's grade: True -> PASS
+K3 NFW predictions, baryon_variants and LFL1's predicted-halo table: law vs mono max rel dev 0.0e+00 (NFW present: True) -> PASS
+K4 law RM-v P2 Vc_R0 minus mono, every variant and footing of every tag: min +1.277 km/s (line > 0.5) -> PASS
+K5 mcm law build on SB1 vs MWK1 nu_simple (chi2_F, s_F, Delta per footing): max rel dev 0.0e+00 -> PASS  [canonical -1.1923 vs -1.1923; alt +0.1551 vs +0.1551]
+controls: K0 PASS, K1 PASS, K2 PASS, K3 PASS, K4 PASS, K5 PASS -> ALL PASS
+twin T-F (H2 law, truth = form B RM-v at s1): [canonical] Delta +1.23, excluded []; [alt] Delta +0.89, excluded [] -> PASS
+twin T-L (H2 law, truth = predicted halo M200 1.01e12 at s1): [canonical] Delta -1.61, excluded []; [alt] Delta -1.27, excluded [] -> PASS
+
+== G12 per corner (SB1, band convention = headline; point convention beside). Delta = chi2_halo_best - chi2_formB
+  [canonical] H1: law Delta -18.05 (chi2 F 47.55 s 0.5307; halo best 29.50 at 1.01e12; excluded ['P2_Vc_R0']) -> FAILS   | nu_mono -20.96 ['P2_V20', 'P2_Vc_R0'] -> FAILS   => HOLDS   [point: law -19.39 FAILS; mono -22.46 FAILS]
+  [canonical] H2: law Delta -8.01 (chi2 F 16.80 s 0.8033; halo best 8.79 at 1.38e12; excluded []) -> ON THE KNIFE EDGE   | nu_mono -8.97 [] -> ON THE KNIFE EDGE   => HOLDS   [point: law -10.92 FAILS; mono -12.52 FAILS]
+  [canonical] H3: law Delta -1.66 (chi2 F 10.35 s 0.9520; halo best 8.68 at 1.17e12; excluded []) -> PASSES   | nu_mono -1.38 [] -> PASSES   => HOLDS   [point: law -3.57 PASSES; mono -4.22 PASSES]
+[canonical] LANE WORD: G12 ON THE HALO-FREE CENSUS WITH FORM B'S LAW: BRACKETS THE FLIP (H1 FAILS, H2 ON THE KNIFE EDGE, H3 PASSES)
+[canonical]   beside, MWH1 on nu_mono (rebuilt here): BRACKETS THE FLIP (H1 FAILS, H2 ON THE KNIFE EDGE, H3 PASSES); corners H1 HOLDS, H2 HOLDS, H3 HOLDS
+  [alt] H1: law Delta -11.95 (chi2 F 41.45 s 0.5307; halo best 29.50 at 1.01e12; excluded ['P2_Vc_R0']) -> FAILS   | nu_mono -14.69 ['P2_Vc_R0'] -> FAILS   => HOLDS   [point: law -12.88 FAILS; mono -15.76 FAILS]
+  [alt] H2: law Delta -3.95 (chi2 F 12.75 s 0.8033; halo best 8.79 at 1.38e12; excluded []) -> PASSES   | nu_mono -5.04 [] -> PASSES   => HOLDS   [point: law -6.26 PASSES; mono -7.91 PASSES]
+  [alt] H3: law Delta +0.41 (chi2 F 8.27 s 0.9520; halo best 8.68 at 1.17e12; excluded []) -> PASSES   | nu_mono +0.44 [] -> PASSES   => HOLDS   [point: law -0.74 PASSES; mono -1.54 PASSES]
+[alt] LANE WORD: G12 ON THE HALO-FREE CENSUS WITH FORM B'S LAW: BRACKETS THE FLIP (H1 FAILS, H2 PASSES, H3 PASSES)
+[alt]   beside, MWH1 on nu_mono (rebuilt here): BRACKETS THE FLIP (H1 FAILS, H2 PASSES, H3 PASSES); corners H1 HOLDS, H2 HOLDS, H3 HOLDS
+
+== information: kernel size, RM-v at B1_s1, law minus nu_mono (km/s)
+  [canonical] H1: Vc(R0) 184.28 -> 185.80 (+1.52); V20 168.77 -> 169.18 (+0.42)
+  [alt] H1: Vc(R0) 189.34 -> 190.71 (+1.37); V20 175.18 -> 175.55 (+0.37)
+  [canonical] H2: Vc(R0) 205.57 -> 207.75 (+2.18); V20 182.91 -> 183.49 (+0.58)
+  [alt] H2: Vc(R0) 210.84 -> 212.82 (+1.98); V20 189.69 -> 190.21 (+0.51)
+  [canonical] H3: Vc(R0) 213.73 -> 216.17 (+2.44); V20 191.37 -> 192.05 (+0.68)
+  [alt] H3: Vc(R0) 219.04 -> 221.27 (+2.23); V20 198.32 -> 198.92 (+0.60)
+
+== information: G12 flip masses on the point census (Delta = -9 crossing, MWC1's definition)
+  mcm shape [canonical]: Delta at 4.15 / 4.20e10: mono -9.13 / -8.68 -> M_flip 4.165e10 (MWC1 4.165); law -7.41 / -7.04 -> M_flip 3.933e10 EXTRAPOLATED; shift -0.232e10
+  mcm shape [alt]: Delta at 3.65 / 3.70e10: mono -9.28 / -8.95 -> M_flip 3.692e10 (MWC1 3.692); law -6.91 / -6.63 -> M_flip 3.275e10 EXTRAPOLATED; shift -0.417e10
+  lian shape [canonical]: Delta at 4.60 / 4.65e10: mono -9.03 / -8.71 -> M_flip 4.604e10 (MWC1 4.604); law -8.81 / -8.60 -> M_flip 4.556e10 EXTRAPOLATED; shift -0.048e10
+  lian shape [alt]: Delta at 4.00 / 4.05e10: mono -9.16 / -8.91 -> M_flip 4.033e10 (MWC1 4.033); law -7.74 / -7.57 -> M_flip 3.640e10 EXTRAPOLATED; shift -0.393e10
+
+== information: MWD1's design-B curve on the corners (MWD1's distance gates failed: no word)
+  [canonical] H1: law -64.89 FAILS (mono -74.70 FAILS); H2: law -25.64 FAILS (mono -29.28 FAILS); H3: law -5.01 PASSES (mono -4.94 PASSES)
+  [alt] H1: law -40.65 FAILS (mono -49.50 FAILS); H2: law -11.45 FAILS (mono -14.83 FAILS); H3: law +1.54 PASSES (mono +1.60 PASSES)
+
+Stated: the census lanes' (MWS1, MWS2, MWC1, MWH1) G12 numbers were built on CFG553's nu_mono; this lane rebuilds them on the law only. GTL1's G12 word and MWH1's census word are not changed here. Adopts nothing.
