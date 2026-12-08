@@ -1,0 +1,117 @@
+GQS1 main  (W sign +1)
+== Controls ==
+  KT40 Nrad: 0.01535241001369 (KT40 0.0153524100137)
+  KT40 Ntan: -0.0161826587081 (KT40 -0.0161826587081)
+  KT40 Krad: 1.343543147579 (KT40 1.34354314758)
+  KT40 Ktan: 1.414647451514 (KT40 1.41464745151)
+  [PASS] KT40: max relative error 2.60e-12 (line 1e-9)
+  sympy N(n) for E = |g|^2 + W/(1+T/T*): 3*Tstar*W*(-sqrt(6)*(3*Th + 3*Tstar + sqrt(6)*sqrt(h11**2 + 2*h12**2 + 2*h13**2 + h22**2 + 2*h23**2 + h33**2))*(h11**2 + 2*h12**2 + 2*h13**2 + h22**2 + 2*h23**2 + h33**2)**(5/2)*(n1**4 + 2*n1**2*n2**2 + 2*n1**2*n3**2 + n2**4 + 2*n2**2*n3**2 + n3**4) + sqrt(6)*(3*Th + 3*Tstar + sqrt(6)*sqrt(h11**2 + 2*h12**2 + 2*h13**2 + h22**2 + 2*h23**2 + h33**2))*(h11**2 + 2*h12**2 + 2*h13**2 + h22**2 + 2*h23**2 + h33**2)**(3/2)*(h11*n1**2 + 2*h12*n1*n2 + 2*h13*n1*n3 + h22*n2**2 + 2*h23*n2*n3 + h33*n3**2)**2 + 12*(h11**2 + 2*h12**2 + 2*h13**2 + h22**2 + 2*h23**2 + h33**2)**2*(h11*n1**2 + 2*h12*n1*n2 + 2*h13*n1*n3 + h22*n2**2 + 2*h23*n2*n3 + h33*n3**2)**2)/(2*(3*Th + 3*Tstar + sqrt(6)*sqrt(h11**2 + 2*h12**2 + 2*h13**2 + h22**2 + 2*h23**2 + h33**2))**3*(h11**2 + 2*h12**2 + 2*h13**2 + h22**2 + 2*h23**2 + h33**2)**3)
+  [PASS] KX: closed form vs sympy max rel 1.11e-14 (1e-10); Richardson FD vs sympy 6.64e-08 (1e-6)
+  closed form: N = (W/2)(2/3)[2q/(T*^2(1+tau)^3) - (1-q)/(T_F T*(1+tau)^2)], tau = (T_F+T_host)/T*; increasing in q; at q = 1 N > 0 for every T
+  [PASS] KQ: closed Q vs quadrature max rel 2.53e-13; W_Q > 0 at all 8 points: True
+  [PASS] KK: no root at 0.999 sigma; root 1.595e-03 at 1.001 sigma; cold limit gamma/(k c*) = 0.999999
+
+== canonical  T* 3.65e-26  (a0 9.3603e-11) ==
+  (a) c*^2_max(g0, T) [m^2/s^2] (rho = total, max over n and admissible H); c*_max [km/s]:
+    g0  0.1 a0: +0.00838  +0.0242  +0.0334  +0.0327  +0.0202  +0.00812  +0.000924   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0  0.3 a0: +0.0183  +0.0529  +0.0731  +0.0714  +0.0441  +0.0177  +0.00202   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0    1 a0: +0.0417  +0.121  +0.166  +0.163  +0.101  +0.0404  +0.0046   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0    3 a0: +0.0846  +0.244  +0.338  +0.33  +0.204  +0.082  +0.00933   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0   10 a0: +0.173  +0.501  +0.692  +0.676  +0.418  +0.168  +0.0191   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+  (b) media:
+   M1 sphere  : tau 0.472 qmax 0.333 c* -0.3270 km/s vs c_s 0.1882 | Xi -3.02 | t_g(kL=10) inf yr vs t_ff 3.191e+05, t_sc 5.196e+05, line 3.191e+05 -> stable
+   M1 filament: tau 0.578 qmax 0.500 c* -0.1499 km/s vs c_s 0.1882 | Xi -0.6347 | t_g(kL=10) inf yr vs t_ff 3.191e+05, t_sc 5.196e+05, line 3.191e+05 -> stable
+   M1 sheet   : tau 0.817 qmax 1.000 c* +0.2835 km/s vs c_s 0.1882 | Xi 2.27 | t_g(kL=10) 4.612e+04 yr vs t_ff 3.191e+05, t_sc 5.196e+05, line 3.191e+05 -> UNSTABLE
+   M2 r 15.000 kAU: tau 0.966 qmax 0.667 g0 2.715e-10 N 6.924e+29 m^2 | Xi 8.237e-05 -> stable  (c* if rho = T*/4piG: 0.1590 km/s)
+       field stars       : c* +1.254 m/s vs kinetic 20 km/s (ratio^2 3.93e-09)
+       warm ISM          : c* +0.5216 m/s vs fluid 6.665 km/s (ratio^2 6.13e-09)
+       cold neutral ISM  : c* +6.389 m/s vs fluid 0.7125 km/s (ratio^2 8.04e-05)
+       comets            : c* +0.241 m/s vs kinetic 0.172 km/s (ratio^2 1.96e-06)
+   M3 r 12.953 kAU: tau 1.000 qmax 0.667 g0 2.674e-10 N 6.565e+29 m^2 | Xi 2.421e-06 -> stable  (c* if rho = T*/4piG: 0.1548 km/s)
+       Oort comets       : c* +0.2347 m/s vs kinetic 0.1511 km/s (ratio^2 2.41e-06)
+       local warm cloud  : c* +0.508 m/s vs fluid 6.665 km/s (ratio^2 5.81e-09)
+       field stars       : c* +1.221 m/s vs kinetic 20 km/s (ratio^2 3.73e-09)
+   M4 P-loose: worst r/a 20.00 tau 0.000363 c* -0.0103 km/s vs sigma 1.092 (Xi -8.973e-05); at tau~1 (r/a 0.00, tau 0.649): c* -0.1601 vs 4.889 -> stable
+   M4 P-dense: worst r/a 4.45 tau 2.49 c* +0.1892 km/s vs sigma 12.538 (Xi 0.0002277); at tau~1 (r/a 6.15, tau 0.998): c* +0.1299 vs 10.727 -> stable
+  (c) MW R12 z0.3: |B_GQS/B_KT40| <= 0.00168; scaled B term <= 2.43 (km/s)^2/kpc vs Newton + A 601.3; toward plane: True; negligible (<1 %): True; direct B/A estimate 0.000494; tau there ~ 0.00028
+      dwarf (Draco-like Plummer): central tau 0.000262; screen virial bound 3 tau |A| = 0.00436 (km/s)^2 vs KT40's A 5.549, B -25.97
+  KP planted convex: max c*^2 on grid 0 (must be <= 0); unstable media []
+
+== canonical  T* 4.22e-26  (a0 9.3603e-11) ==
+  (a) c*^2_max(g0, T) [m^2/s^2] (rho = total, max over n and admissible H); c*_max [km/s]:
+    g0  0.1 a0: +0.0078  +0.0225  +0.0311  +0.0304  +0.0188  +0.00755  +0.000859   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0  0.3 a0: +0.0171  +0.0492  +0.0679  +0.0664  +0.041  +0.0165  +0.00188   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0    1 a0: +0.0389  +0.112  +0.155  +0.151  +0.0935  +0.0376  +0.00428   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0    3 a0: +0.0788  +0.227  +0.314  +0.307  +0.19  +0.0762  +0.00868   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0   10 a0: +0.161  +0.466  +0.643  +0.628  +0.388  +0.156  +0.0178   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+  (b) media:
+   M1 sphere  : tau 0.472 qmax 0.333 c* -0.3041 km/s vs c_s 0.1882 | Xi -2.612 | t_g(kL=10) inf yr vs t_ff 2.968e+05, t_sc 5.196e+05, line 2.968e+05 -> stable
+   M1 filament: tau 0.578 qmax 0.500 c* -0.1394 km/s vs c_s 0.1882 | Xi -0.549 | t_g(kL=10) inf yr vs t_ff 2.968e+05, t_sc 5.196e+05, line 2.968e+05 -> stable
+   M1 sheet   : tau 0.817 qmax 1.000 c* +0.2636 km/s vs c_s 0.1882 | Xi 1.963 | t_g(kL=10) 5.295e+04 yr vs t_ff 2.968e+05, t_sc 5.196e+05, line 2.968e+05 -> UNSTABLE
+   M2 r 15.000 kAU: tau 0.835 qmax 0.667 g0 2.715e-10 N 5.84e+29 m^2 | Xi 6.948e-05 -> stable  (c* if rho = T*/4piG: 0.1570 km/s)
+       field stars       : c* +1.152 m/s vs kinetic 20 km/s (ratio^2 3.32e-09)
+       warm ISM          : c* +0.4791 m/s vs fluid 6.665 km/s (ratio^2 5.17e-09)
+       cold neutral ISM  : c* +5.868 m/s vs fluid 0.7125 km/s (ratio^2 6.78e-05)
+       comets            : c* +0.2213 m/s vs kinetic 0.172 km/s (ratio^2 1.66e-06)
+   M3 r 12.341 kAU: tau 1.000 qmax 0.667 g0 2.709e-10 N 4.994e+29 m^2 | Xi 1.755e-06 -> stable  (c* if rho = T*/4piG: 0.1452 km/s)
+       Oort comets       : c* +0.2047 m/s vs kinetic 0.1548 km/s (ratio^2 1.75e-06)
+       local warm cloud  : c* +0.443 m/s vs fluid 6.665 km/s (ratio^2 4.42e-09)
+       field stars       : c* +1.065 m/s vs kinetic 20 km/s (ratio^2 2.84e-09)
+   M4 P-loose: worst r/a 20.00 tau 0.000314 c* -0.0096 km/s vs sigma 1.092 (Xi -7.762e-05); at tau~1 (r/a 0.00, tau 0.561): c* -0.1616 vs 4.889 -> stable
+   M4 P-dense: worst r/a 4.20 tau 2.52 c* +0.1938 km/s vs sigma 12.887 (Xi 0.0002261); at tau~1 (r/a 5.85, tau 0.996): c* +0.1326 vs 10.991 -> stable
+  (c) MW R12 z0.3: |B_GQS/B_KT40| <= 0.00146; scaled B term <= 2.1 (km/s)^2/kpc vs Newton + A 601.3; toward plane: True; negligible (<1 %): True; direct B/A estimate 0.000427; tau there ~ 0.00024
+      dwarf (Draco-like Plummer): central tau 0.000226; screen virial bound 3 tau |A| = 0.00377 (km/s)^2 vs KT40's A 5.549, B -25.97
+  KP planted convex: max c*^2 on grid 0 (must be <= 0); unstable media []
+
+== alt  T* 2.98e-26  (a0 1.1312e-10) ==
+  (a) c*^2_max(g0, T) [m^2/s^2] (rho = total, max over n and admissible H); c*_max [km/s]:
+    g0  0.1 a0: +0.0112  +0.0324  +0.0447  +0.0437  +0.027  +0.0109  +0.00124   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0  0.3 a0: +0.0244  +0.0707  +0.0977  +0.0955  +0.059  +0.0237  +0.0027   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0    1 a0: +0.0556  +0.161  +0.223  +0.218  +0.134  +0.0541  +0.00615   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0    3 a0: +0.113  +0.327  +0.452  +0.441  +0.273  +0.11  +0.0125   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0   10 a0: +0.231  +0.669  +0.925  +0.904  +0.559  +0.225  +0.0256   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+  (b) media:
+   M1 sphere  : tau 0.472 qmax 0.333 c* -0.3879 km/s vs c_s 0.1882 | Xi -4.25 | t_g(kL=10) inf yr vs t_ff 3.531e+05, t_sc 5.196e+05, line 3.531e+05 -> stable
+   M1 filament: tau 0.578 qmax 0.500 c* -0.1778 km/s vs c_s 0.1882 | Xi -0.8933 | t_g(kL=10) inf yr vs t_ff 3.531e+05, t_sc 5.196e+05, line 3.531e+05 -> stable
+   M1 sheet   : tau 0.817 qmax 1.000 c* +0.3363 km/s vs c_s 0.1882 | Xi 3.194 | t_g(kL=10) 3.508e+04 yr vs t_ff 3.531e+05, t_sc 5.196e+05, line 3.531e+05 -> UNSTABLE
+   M2 r 15.000 kAU: tau 1.183 qmax 0.667 g0 2.715e-10 N 9.585e+29 m^2 | Xi 0.000114 -> stable  (c* if rho = T*/4piG: 0.1690 km/s)
+       field stars       : c* +1.475 m/s vs kinetic 20 km/s (ratio^2 5.44e-09)
+       warm ISM          : c* +0.6138 m/s vs fluid 6.665 km/s (ratio^2 8.48e-09)
+       cold neutral ISM  : c* +7.517 m/s vs fluid 0.7125 km/s (ratio^2 0.000111)
+       comets            : c* +0.2835 m/s vs kinetic 0.172 km/s (ratio^2 2.72e-06)
+   M3 r 13.859 kAU: tau 1.000 qmax 0.667 g0 2.629e-10 N 1.11e+30 m^2 | Xi 4.379e-06 -> stable  (c* if rho = T*/4piG: 0.1819 km/s)
+       Oort comets       : c* +0.3052 m/s vs kinetic 0.1461 km/s (ratio^2 4.36e-06)
+       local warm cloud  : c* +0.6606 m/s vs fluid 6.665 km/s (ratio^2 9.82e-09)
+       field stars       : c* +1.588 m/s vs kinetic 20 km/s (ratio^2 6.3e-09)
+   M4 P-loose: worst r/a 20.00 tau 0.000444 c* -0.0122 km/s vs sigma 1.092 (Xi -0.0001248); at tau~1 (r/a 0.00, tau 0.794): c* -0.1662 vs 4.889 -> stable
+   M4 P-dense: worst r/a 4.75 tau 2.54 c* +0.2015 km/s vs sigma 12.154 (Xi 0.0002748); at tau~1 (r/a 6.60, tau 0.997): c* +0.1373 vs 10.364 -> stable
+  (c) MW R12 z0.3: |B_GQS/B_KT40| <= 0.00237; scaled B term <= 3.73 (km/s)^2/kpc vs Newton + A 640.6; toward plane: True; negligible (<1 %): True; direct B/A estimate 0.000599; tau there ~ 0.00034
+      dwarf (Draco-like Plummer): central tau 0.000321; screen virial bound 3 tau |A| = 0.00534 (km/s)^2 vs KT40's A 5.549, B -25.97
+  KP planted convex: max c*^2 on grid 0 (must be <= 0); unstable media []
+
+== alt  T* 3.16e-26  (a0 1.1312e-10) ==
+  (a) c*^2_max(g0, T) [m^2/s^2] (rho = total, max over n and admissible H); c*_max [km/s]:
+    g0  0.1 a0: +0.0109  +0.0314  +0.0434  +0.0424  +0.0262  +0.0105  +0.0012   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0  0.3 a0: +0.0237  +0.0687  +0.0949  +0.0927  +0.0573  +0.023  +0.00262   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0    1 a0: +0.0541  +0.156  +0.216  +0.211  +0.131  +0.0525  +0.00598   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0    3 a0: +0.11  +0.317  +0.439  +0.428  +0.265  +0.106  +0.0121   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+    g0   10 a0: +0.225  +0.65  +0.898  +0.878  +0.543  +0.218  +0.0248   (T/T* = 0.01 0.1 0.3 1 3 10 100)
+  (b) media:
+   M1 sphere  : tau 0.472 qmax 0.333 c* -0.3767 km/s vs c_s 0.1882 | Xi -4.008 | t_g(kL=10) inf yr vs t_ff 3.429e+05, t_sc 5.196e+05, line 3.429e+05 -> stable
+   M1 filament: tau 0.578 qmax 0.500 c* -0.1727 km/s vs c_s 0.1882 | Xi -0.8424 | t_g(kL=10) inf yr vs t_ff 3.429e+05, t_sc 5.196e+05, line 3.429e+05 -> stable
+   M1 sheet   : tau 0.817 qmax 1.000 c* +0.3266 km/s vs c_s 0.1882 | Xi 3.012 | t_g(kL=10) 3.663e+04 yr vs t_ff 3.429e+05, t_sc 5.196e+05, line 3.429e+05 -> UNSTABLE
+   M2 r 15.000 kAU: tau 1.116 qmax 0.667 g0 2.715e-10 N 9.142e+29 m^2 | Xi 0.0001088 -> stable  (c* if rho = T*/4piG: 0.1700 km/s)
+       field stars       : c* +1.441 m/s vs kinetic 20 km/s (ratio^2 5.19e-09)
+       warm ISM          : c* +0.5994 m/s vs fluid 6.665 km/s (ratio^2 8.09e-09)
+       cold neutral ISM  : c* +7.341 m/s vs fluid 0.7125 km/s (ratio^2 0.000106)
+       comets            : c* +0.2769 m/s vs kinetic 0.172 km/s (ratio^2 2.59e-06)
+   M3 r 13.591 kAU: tau 1.000 qmax 0.667 g0 2.641e-10 N 9.933e+29 m^2 | Xi 3.842e-06 -> stable  (c* if rho = T*/4piG: 0.1772 km/s)
+       Oort comets       : c* +0.2886 m/s vs kinetic 0.1475 km/s (ratio^2 3.83e-06)
+       local warm cloud  : c* +0.6248 m/s vs fluid 6.665 km/s (ratio^2 8.79e-09)
+       field stars       : c* +1.502 m/s vs kinetic 20 km/s (ratio^2 5.64e-09)
+   M4 P-loose: worst r/a 20.00 tau 0.000419 c* -0.0118 km/s vs sigma 1.092 (Xi -0.0001177); at tau~1 (r/a 0.00, tau 0.749): c* -0.1677 vs 4.889 -> stable
+   M4 P-dense: worst r/a 4.65 tau 2.54 c* +0.2034 km/s vs sigma 12.278 (Xi 0.0002743); at tau~1 (r/a 6.45, tau 1): c* +0.1394 vs 10.481 -> stable
+  (c) MW R12 z0.3: |B_GQS/B_KT40| <= 0.00223; scaled B term <= 3.52 (km/s)^2/kpc vs Newton + A 640.6; toward plane: True; negligible (<1 %): True; direct B/A estimate 0.000565; tau there ~ 0.00032
+      dwarf (Draco-like Plummer): central tau 0.000302; screen virial bound 3 tau |A| = 0.00504 (km/s)^2 vs KT40's A 5.549, B -25.97
+  KP planted convex: max c*^2 on grid 0 (must be <= 0); unstable media []
+  [PASS] KP: planted convex screen: no growth anywhere
