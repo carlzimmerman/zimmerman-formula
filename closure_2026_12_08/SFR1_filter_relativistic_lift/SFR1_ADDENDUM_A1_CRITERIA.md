@@ -13,3 +13,9 @@ G9 is re-read at this ell. The A1 word is printed beside the frozen words, per f
 By-hand expectation: as the frozen section 6 (no ghost; B2 rho~ < 0 in the equatorial band, so UNSTABLE).
 
 kappa = 1/2, 5.41 and ell FITTED. Adopts nothing. Changes no gate word.
+
+## A1 extension (stated before any A1 number)
+
+At the coordinating session's request, GA is also run at each footing's own interior length: canonical 6.732 kAU,
+alt 7.105 kAU (`sfr1_modes.py --a1b`, outputs `sfr1_A1b.json`, `sfr1_modes_A1b.out`), same rows, controls and word
+logic, printed beside. Same by-hand expectation.
