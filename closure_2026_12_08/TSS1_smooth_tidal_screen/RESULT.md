@@ -129,6 +129,34 @@ All pass; MUTATE bites.
   - The bins' errors are ARA6's.
   - Pooled gamma uses four populations; the extended set is read at the best points only.
 
+## Added after the result, at the coordinating session's request (information only, no word)
+
+**Flat-offset comparison (TWS1's after-result arithmetic, 6 degrees of freedom).** Each template plus one free flat
+offset, fitted by weighted mean:
+
+| template | offset | chi2 with offset | chi2 without |
+|---|---|---|---|
+| NEWTON | +0.044 | **5.14** | 27.67 |
+| canonical n 1, T* 2.02e-25 (best passing) | -0.001 | 11.34 | 11.34 |
+| canonical n 1.5, T* 1e-25 | +0.013 | 11.39 | 13.41 |
+| canonical n 0.5, T* 7.5e-26 (fails SPARC primary) | +0.006 | 4.74 | 5.21 |
+| alt n 1.5, T* 1.29e-25 (best inside lines) | +0.002 | 19.83 | 19.89 |
+| alt n 0.5, T* 3.16e-26 (fails SPARC primary) | +0.009 | 5.46 | 6.34 |
+
+The passing screens beat Newton without an offset (11.3 against 27.7), but not Newton plus a flat +0.044 (5.14).
+With the offset allowed, the canonical fitting points are worse by 6.2. Only the n = 0.5 screens, which fail SPARC's
+primary line, reach Newton + offset (4.74 / 5.46). On this arithmetic the seven bins show no preference for the
+passing screen over a flat excess. That is the same fork as TWS1 and G15: contamination, or a boost already on at
+2 kAU.
+
+**Shell term.** The Q2 solver multiplies F by S at every node and solves for the field from the multipoles of S F.
+The single-divergence term from S's gradient, div(S F) = S div F + F . grad S, is therefore included.
+
+TWA1's double-divergence shell term is not included. That term comes from varying the tide T = (second derivatives
+of Phi_N) inside an action. A static prescription has no such term, so every Q2 here omits it. TWA1 puts it at 0.17
+of Cassini's line at the in-band points and up to 0.92-1.01 at the window tops. Canonical's best point reads Q2 0.68
+x Hees; with a term of that size added it would sit at roughly 0.85-1.7 of the line, which is not graded here.
+
 ## Files
 
 | file | what it is |
