@@ -1,0 +1,17 @@
+D1a filter in W only: chi = rho/k**2 ; Phi = rho*(F**2*m + 1)/k**2 ; equals phi_N + F m F phi_N: True
+D1b filter in mixing and W: Phi = rho*(m + 1)/k**2 ; equals the UNFILTERED phi_N (1 + m): True
+D2 kinetic coefficient, mu = 0: F**2*k**2*w ; general mu: -k**2*(F**2*k**2*w + F**2*mu**2*w + mu**2)/(F**2*mu**2*w - k**2 + mu**2)
+D2 general mu, F ~ 1/k^2 (Y1 tail), k -> oo: kinetic -> mu**2
+D2 operator identity rel. err (n 6, 11, 17): ['2.4e-16', '5.0e-15', '4.3e-16'] ; inertia (neg H0, neg F H0 F): [(4, 4), (5, 5), (9, 9)] (F indefinite: the sign of F^ does not matter)
+D3 leaf Laplace-Beltrami contains a time derivative: False
+D3 P2 local form: velocity Hessian is zero: True
+D3 F^ > 0 (analytic for GA: exp of a real number; numeric for Y1, P2, P4): {'GA': True, 'Y1': True, 'P2': True, 'P4': True}
+D4 GA: omega^2 for rho~ = -R (mu = 0, ell = 1): -R*exp(k**2)/w ; k -> oo: -oo
+D4 Y1: omega^2 for rho~ = -R (mu = 0, ell = 1): -R*(k**2 + 1)**2/w ; k -> oo: -oo
+D4 P4: omega^2 for rho~ = -R (mu = 0, ell = 1): -R*(k**2 + 4)**8/(65536*w) ; k -> oo: -oo
+D4 none: omega^2 for rho~ = -R (mu = 0, ell = 1): -R/w ; k -> oo: -R
+D5 GA: omega^2(k) = rho*exp(k2)/w; poles of omega^2 at real k^2 >= 0: []; poles of F^ in k^2: [] (omega-independent: True)
+D5 Y1: omega^2(k) = rho*(k2 + 1)**2/w; poles of omega^2 at real k^2 >= 0: []; poles of F^ in k^2: [-1] (omega-independent: True)
+D5 P2: omega^2(k) = rho*(k2 + 2)**4/(16*w); poles of omega^2 at real k^2 >= 0: []; poles of F^ in k^2: [-2] (omega-independent: True)
+D5 P4: omega^2(k) = rho*(k2 + 4)**8/(65536*w); poles of omega^2 at real k^2 >= 0: []; poles of F^ in k^2: [-4] (omega-independent: True)
+D5 reading: no member adds a pole in omega or at real k. Pp's F^ poles sit at k^2 = -p/ell^2 (Yukawa decay of the static auxiliaries, ell/sqrt(p)); GA's F^ is entire without zeros. Both make 1/F^2 entire, so omega^2 has no pole; for GA 1/F^2 = exp(k^2 ell^2) grows faster than any polynomial, Pp as k^(4p). The pointer's 'pole' is not a mode.
