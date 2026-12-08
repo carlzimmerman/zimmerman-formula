@@ -1,6 +1,6 @@
 # EBM1 result: both wide-binary estimators on one planted mock with unresolved companions
 
-Written 2026-12-08 18:25 UTC. Criteria: `EBM1_CRITERIA.md` (sha256 b48732ba4663..., committed alone before any
+Written 2026-12-08 18:21 UTC (the first committed copy said 18:25, an estimate; corrected from the clock). Criteria: `EBM1_CRITERIA.md` (sha256 b48732ba4663..., committed alone before any
 script or mock). Not blind. No new fetch. One graded run, 25 fits. Information only: adopts nothing, changes no gate
 word, G2 stays FAILS for form B as adopted and G15 stays NOT DECIDED. kappa = 1/2 and 5.41 FITTED. Footings never
 pooled. Mocks are not a measurement of gravity.
