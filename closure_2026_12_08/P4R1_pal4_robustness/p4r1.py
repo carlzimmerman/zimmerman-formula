@@ -82,7 +82,7 @@ nsolve = 0; worst = 0.0
 for f, a0 in A0.items():
     for ek in EBR[f]:
         for n in ("Pal 4", "NGC 2419"):
-            for s in ((1.0, 1.3) if ek == "E_mid" else (1.0,)):
+            for s in (1.0, 1.3):                            # D1: s 1.3 at every MW level (the corner may combine them)
                 k = tkey(f, ek, n, s)
                 if k in TABS: continue
                 g = GC[n]; xe = g_of(f, ek, g["RGC"] * kpc) / a0
