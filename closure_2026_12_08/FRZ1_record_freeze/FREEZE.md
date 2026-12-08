@@ -36,6 +36,9 @@ step from the copied words to the counts only; it does not check a number, the p
      and read NOT DECIDED** (supersedes 12-07l).
    - `closure_2026_12_08/OWNER_DECISION_2026-12-08a_KEEP_PUSHING_G10B_G10D_FREEZE_KIT.md` (origin 5a82cde42d):
      **G10b canonical and G10d FAILS -> NOT DECIDED (RED TEAM)**; G10 still FAILS through G10c.
+     Its G10d information bullet is corrected forward by
+     `closure_2026_12_08/CORRECTION_2026-12-08_TO_DECISION_12-08a_G10D_GAS_ROWS.md` (origin 48d33a41ce, after the pin;
+     see section 8b).
    - `closure_2026_12_08/OWNER_DECISION_2026-12-08b_CORE_AND_NO_PARTICLE_RULE_REMOVED.md` (origin ca07a5f3ac, last
      95b17cca44): changes no gate word (section 4).
    - No other owner decision file of `closure_2026_11_*` or `closure_2026_12_*` sets a G0-G16 word after the frozen
@@ -84,11 +87,14 @@ Origins are the commit that first added the cited file on origin/main. "Set by" 
 | **G16** | MW vertical field, pulsar accelerations | **NOT DECIDED** | **NOT DECIDED** | exact-field (disc-hugging) reading alone FAILS, printed beside: 2.0 errors from the local K_z row (RKZ2); 1.9-4.8 sigma from the pulsars (both footings together, as 12-07n quotes it) | same reading 3.9 errors from the K_z row (RKZ2); alone excluded on alt at 4.1 (RKZ3) | PSR1 RESULT (61b3371eaf); RKZ2 (18eaa5ab53); RKZ3 (3157ab0999) | decision 2026-12-07n (a65f045012) |
 
 Notes:
-- (a) G10d information: decision 12-08b's dated correction (origin bc0868f2a5) withdraws EIM1's "gas as read" rows
-  (+0.04 to +0.11; EIM2 found those gas masses 7 to 28 times too large). The rows that stand are EIM1's stars-only rows:
-  +0.084 / +0.065 (measured central IMF) and +0.142 / +0.122 (measured gradient), canonical / alt; at 8 R_e +0.18 to
-  +0.29, above the line in every row (EIM2 8268189dd2: the 8 R_e points are measured; EIM3 053176a2ac: REPRODUCED). KIT1's row file still
-  quotes EIM1's "gas" numbers as information; it is a frozen file and is not edited here.
+- (a) G10d information: EIM1's "gas as read" rows are void and are not quoted here (EIM2 found those gas masses 7 to
+  28 times too large); see the forward correction `closure_2026_12_08/CORRECTION_2026-12-08_TO_DECISION_12-08a_G10D_GAS_ROWS.md`
+  (origin 48d33a41ce) and decision 12-08b's own correction (bc0868f2a5, time note 95b17cca44). The rows that stand are
+  EIM1's stars-only rows, canonical / alt against the 0.15 line: G +0.084 / +0.065 (measured central IMF), C +0.142 /
+  +0.122 (measured gradient); with Humphrey's own gas, C +0.140 / +0.120; at 8 R_e +0.23 to +0.29, above the line in
+  every row (EIM2 8268189dd2: the 8 R_e points are measured; EIM3 053176a2ac: REPRODUCED). G10d's word is unchanged:
+  NOT DECIDED (RED TEAM). KIT1's row file and decision 12-08a still print the void rows as information; both are
+  frozen files and are not edited here.
 - (b) G16 is always shown with the four lines of decision 12-07n (the exact-field FAILS; the round reading read on the
   pulsars only after the result; NOT DECIDED is not PASSES; the row was made a gate after it had been graded). PSR1's
   raw D is never quoted as a size.
@@ -178,6 +184,23 @@ same RESULT_STAGE3.md was added by **f4bd35f7a8**. Local main and origin/main ha
 convention: about 2,676 local commits are not ancestors of origin, and origin has 2,680 not in local. This snapshot
 quotes origin hashes throughout. Similarly RTG10's RESULT is 8823a9be04 locally and c5e13cc266 on origin (the decision
 files quote the origin hash correctly).
+
+## 8b. Dated addendum, 2026-12-08 about 03:01 UTC (after the pin; the snapshot above is otherwise unchanged)
+
+Added at the coordinating session's request. Both files below are on origin/main after the pin 15b1412480; their hashes
+are in `FREEZE_HASHES.txt` section D, read at origin/main 8e4671fe4e.
+- `closure_2026_12_08/CORRECTION_2026-12-08_TO_DECISION_12-08a_G10D_GAS_ROWS.md` (origin 48d33a41ce): a forward
+  correction to decision 12-08a's G10d bullet. The "gas as read" EIM1 rows are void; the stars-only rows stand (note
+  (a) in section 2). It changes no word: G10d stays NOT DECIDED (RED TEAM).
+- Decision 12-08b's forward fixes: the correction section (bc0868f2a5) and the time note (95b17cca44), both already
+  inside the pin.
+- `closure_2026_12_08/CARLS_DECISION_2026-12-08c_NAME_AND_CLOSURE_FOCUS.md` (origin 9a27f020af): Carl's decision on
+  naming ("Carl's" in place of "owner" in new files and commit messages, going forward only) and the focus on
+  closing every row under one stated theory. It adopts nothing and changes no gate word. Decision files are now read
+  under both prefixes, `OWNER_DECISION_*` and `CARLS_DECISION_*`; no other `CARLS_DECISION_*` file exists on origin at
+  this addendum. **The tally is unchanged: 10 / 5 / 2 on each footing.**
+- Correction to my own text above: section 2's note (a) quoted the void rows' range when first pushed (8e4671fe4e). It
+  is rewritten here so that no void number is quoted. The other words and numbers of the snapshot are not changed.
 
 ## 9. Every lane result since 2026-12-02
 

@@ -3,7 +3,7 @@
 (2) write FREEZE_HASHES.txt: the sha256 at the pin of every repository path cited in backticks in FREEZE.md, of
 every RESULT file in the inventory, and (as working-tree files) of FRZ1's own files.
 
-Usage: python3 frz1_hashes.py <pin-commit>   (run from the lane folder)
+Usage: python3 frz1_hashes.py <pin-commit> [<post-pin commit for section D>]   (run from the lane folder)
 """
 import hashlib
 import os
@@ -86,6 +86,16 @@ def main():
             continue
         b = open(os.path.join(ROOT, LANE, f), "rb").read()
         lines.append(f"{hashlib.sha256(b).hexdigest()}  {LANE}/{f}")
+    post = sys.argv[2] if len(sys.argv) > 2 else None
+    if post:
+        lines += ["", f"## D: cited files added after the pin, read at origin/main {post} (dated addendum, section 8b)"]
+        tree2 = set(git("ls-tree", "-r", "--name-only", post).decode().splitlines())
+        for c in list(missing):
+            if c in tree2:
+                blob = git("show", f"{post}:{c}")
+                o = git("log", "--diff-filter=A", "--format=%h", post, "--", c).decode().split()
+                lines.append(f"{hashlib.sha256(blob).hexdigest()}  {c}  [{o[-1] if o else '?'}]")
+                missing.remove(c)
     if missing:
         lines += ["", "## cited by bare file name or not in the pin (FRZ1's own files are in C; REVIEW.md and m1_RESULT.md are named in FREEZE.md section 5 by lane, not hashed)"] + missing
     open(os.path.join(ROOT, LANE, "FREEZE_HASHES.txt"), "w").write("\n".join(lines) + "\n")
