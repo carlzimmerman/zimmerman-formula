@@ -1,0 +1,46 @@
+SFA1 stage1; kappa = 1/2 and 5.41 FITTED; footings never pooled; changes no gate word; adopts nothing
+  [PASS] K0: 7 pinned record files equal TSS1's hashes
+
+== Loading ARA6's bins and TWR1's pipeline block from their pinned sources
+  [PASS] K0_ara6read: DR4 r_b read from wb_score_dr4.out equal the brief's: [0.031, 0.0291, 0.081, 0.0627, 0.0726, 0.0494, 0.1035]
+DR4 r_b [0.031, 0.0291, 0.081, 0.0627, 0.0726, 0.0494, 0.1035] +- [0.0164, 0.0155, 0.0254, 0.028, 0.0401, 0.0643, 0.0839]; r_b = 0 chi2 27.67
+  [PASS] K1p_ara6: population mirror bit-identical to the frozen make_population (XR22 S3)
+
+== Frozen DR4 pipeline, imported read only
+  [PASS] pipe_KP: patched make_population: 10 original keys bit-identical, rng state identical, adds Mt / M1 / r3d
+replaying CW1's pipeline block in its own random-number order (master 1e6) ...
+  [canonical] N 1.0019 (1.0050 0.9700 1.0250 1.0075); PQ 1.1494 (1.1775 1.1225 1.1750 1.1225); LOC3 0.9856 (1.0075 0.9800 0.9925 0.9625); LOC1 0.9887 (0.9750 1.0100 0.9875 0.9825); E55 1.2137 (1.1925 1.2225 1.2100 1.2300); HALF 1.2187 (1.2075 1.2300 1.2375 1.2000)
+  [alt] N 1.0100 (1.0200 1.0050 1.0125 1.0025); PQ 1.2081 (1.1975 1.2150 1.2125 1.2075); LOC3 0.9812 (0.9800 0.9700 1.0125 0.9625); LOC1 0.9794 (0.9475 0.9800 0.9925 0.9975); E55 1.2762 (1.2750 1.2875 1.2850 1.2575); HALF 1.2656 (1.2950 1.2475 1.2575 1.2625)
+  [PASS] pipe_K0b: PQ through TWR1's screen at r_s = 0 reproduces every CW1 realisation, max |d| 0.0e+00; means 1.1494 / 1.2081 (S4 1.149 / 1.208)
+  [PASS] pipe_K2: planted all-Newtonian screen reproduces CW1's N, max |d| 0.0e+00; means 1.0019 / 1.0100 (S4 1.002 / 1.010)
+  (all six forms replayed: max |d| 0.0e+00; injection arrays identical to CW1's: True)
+ARA6 population 716117 pairs; S4 4 x 30000; EXT 16; peak RSS 2.786 GB
+tables built: 41 xi nodes x 301 x nodes per member and footing; wall 44 s
+
+== K1: no filter
+  [canonical] S = 1 bins chi2 48.8308; pooled 1.146875 (TWR1 1.146875)
+  [alt] S = 1 bins chi2 84.5357; pooled 1.206875 (TWR1 1.206875)
+  [PASS] K1: xi = 1e-4 table equals unfiltered gamma_PQ,avg, max |d| 1.6e-08 (line 1e-4); bare bins max |d| 0.004 (0.05); zero template 27.6716 (27.67, 0.01); pooled K = 1 max |d| 0.0e+00 (1e-4)
+
+== K2: linear asymptote
+  [canonical] eta 1.3599: solver gamma_avg - 1 at x = 1e3 0.369181; nu_e - 1 + lambda/3 = 0.369181
+  [alt] eta 1.0528: solver gamma_avg - 1 at x = 1e3 0.450846; nu_e - 1 + lambda/3 = 0.450846
+  [PASS] K2: unfiltered solver's asymptote equals the linear value, max rel 4.5e-12 (line 1e-3)
+
+== K3: the outer filter
+  [PASS] K3: (a) point phantom mass gives m_K, max |d| 1.9e-12 (1e-9); (b) Phi_2 = C x^2 returns C, max rel 1.1e-14 (1e-6); (c) phantom mass conserved at x = 1e4 on every table node, max rel 9.6e-12 (1e-6)
+  [PASS] K3d_added: smoothed-shell closed forms against a direct Fourier integral, max |d| 2.1e-07 (line 2e-4; added beyond the frozen list)
+
+== K4: end to end in the linear regime (eta = 50, xi = 1)
+  [Y1] n_c 5.252265e-04 (linear 5.252208e-04); Q2 1.283160e-03 (linear 1.283001e-03)
+  [GA] n_c 2.963253e-04 (linear 2.963241e-04); Q2 7.239374e-04 (linear 7.238556e-04)
+  [PASS] K4: pipeline centre density and Q2 equal the linear formulas, max rel 1.24e-04 (line 2 %)
+
+== K5: convergence (nodes per decade and L halved)
+  [PASS] K5: gamma - 1 on x 0.3-30 max rel change 3.1e-05 (line 1e-3); Q2 and n_c max rel change 5.0e-04 (line 1 %)
+
+== K6: table against direct
+  [PASS] K6: interpolated table against the direct solve at xi 0.37, 1.9, 4.3: max |d| in gamma - 1 3.9e-05 (line 1e-3)
+  [PASS] KR: one thread, niceness 15 (>= 15), peak RSS 2.903 GB (line 3.0 GB)
+
+failed checks: 0 []; wall 46 s; peak RSS 2.903 GB
