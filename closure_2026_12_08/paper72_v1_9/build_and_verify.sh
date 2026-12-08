@@ -15,4 +15,7 @@ verify() {
   nice -n 15 python3 -I -B PAPER72_audit.py --mutate | tail -2
   nice -n 15 python3 -I -B PAPER72_zenodo_publish.py --check | tail -3
 }
-{ build && verify && echo "BUILD && VERIFY: PASS (NOT DEPOSITED)"; } 2>&1 | sed "s#$HOME#~#g" | tee "$KIT/BUILD_VERIFY.out"
+# the log is written beside the kit only at the end: the kit folder is in the supplement, whose builder refuses dirty tracked files
+LOG="$(mktemp)"
+{ build && verify && echo "BUILD && VERIFY: PASS (NOT DEPOSITED)"; } 2>&1 | sed "s#$HOME#~#g" | tee "$LOG"
+mv "$LOG" "$KIT/BUILD_VERIFY.out"
