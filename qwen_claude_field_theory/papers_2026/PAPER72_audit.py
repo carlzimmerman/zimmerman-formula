@@ -2304,7 +2304,7 @@ V8S14 = "Everything in this section is of 2026-11-29, after version 1.7 was depo
 V8LEAN = "The four files compile against the repository's Mathlib build with no error, and their four twins of false variants fail to compile in every theorem."
 L += [
  # the version line and the deposit of version 1.7
- ("version 1.8, 2026-11-29 (v1.7: DOI 10.5281/zenodo.24249046", P72z, '"version": "1.7", "doi": "10.5281/zenodo.24249046"'),
+ ("v1.7: DOI 10.5281/zenodo.24249046", P72z, '"version": "1.7", "doi": "10.5281/zenodo.24249046"'),
  (V8S14, P72z, '"deposition_id": 24249046'),
  ("The script that wrote this version's edits is kept there too.", V8N, "version 1.8"),
  ("The scorecard as it stood before the placement is kept beside this version's script", CJS17, "The audit reads 189 of 189."),
@@ -2464,6 +2464,174 @@ L += [
  (V8LEAN, V8GEL + "compile.txt", "exit 0"), (V8LEAN, V8GEL + "compile_MUTATE.txt", "exit 1"),
  (V8LEAN, V8GKL + "compile.txt", "exit 0"), (V8LEAN, V8GKL + "compile_MUTATE.txt", "exit 1"),
 ]
+# ---------------- version 1.9: the seventeen gates, the decisions and lanes of 2026-12-02 to 2026-12-08, the standing state ----------------
+V9DEC = "closure_2026_12_08/OWNER_DECISION_2026-12-08a_KEEP_PUSHING_G10B_G10D_FREEZE_KIT.md"
+V9P9 = "closure_2026_12_03/OWNER_DECISION_2026-12-03d_ADOPT_P9_STIFFNESS.md"
+V9G8 = "closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md"
+V9G16L = "closure_2026_12_07/OWNER_DECISION_2026-12-07l_PULSAR_VERTICAL_FIELD_ROW.md"
+V9G16N = "closure_2026_12_07/OWNER_DECISION_2026-12-07n_G16_NOT_DECIDED_FOR_FORM_B.md"
+V9TAB = "closure_2026_12_03/ARA3_action_search_all_gates/formB_full_gates/TABLE.md"
+V9STF = "closure_2026_12_03/STF2_stiffness_head_to_head/RESULT.md"
+V9RT10 = "closure_2026_12_03/RTG10_red_team_g10_rows/RESULT.md"; V9RT10R = "closure_2026_12_03/RTG10_red_team_g10_rows/G10BD_ROW_2026-12-08a.md"
+V9RT13 = "closure_2026_12_03/RTG13_red_team_cluster_shear/RESULT.md"
+V9RTS = "closure_2026_12_05/RTS1_relativistic_theory_specification/FORM_B_RELATIVISTIC_THEORY.md"
+V9CLX2 = "closure_2026_12_08/CLX2_closure_decision_batch/DECISION_BATCH.md"
+V9E1 = "closure_2026_12_07/EIM1_elliptical_imf_and_hot_gas_regrade/RESULT.md"
+V9E2 = "closure_2026_12_07/EIM2_elliptical_outer_radii_data_reach/RESULT.md"
+V9E3 = "closure_2026_12_07/EIM3_elliptical_other_xray_masses/RESULT.md"
+V9PSR = "closure_2026_12_07/PSR1_pulsar_line_of_sight_accelerations/RESULT.md"
+V9K4 = "closure_2026_12_08/RKZ4_vertical_force_radial_profile/RESULT.md"
+V9K5 = "closure_2026_12_08/RKZ5_disc_scale_length_from_kz_rows/RESULT.md"
+V9MWH = "closure_2026_12_07/MWH1_halo_free_mw_census/RESULT.md"
+V9MWK = "closure_2026_12_07/MWK2_census_corners_on_the_law/RESULT.md"
+V9PAL = "closure_2026_12_07/PAL1_outer_halo_globulars/RESULT.md"
+V9P4R = "closure_2026_12_08/P4R1_pal4_robustness/RESULT.md"
+V9TTA = "closure_2026_12_07/TTA1_tidal_tail_asymmetry/RESULT.md"
+V9INV = "closure_2026_12_07/INV1_residual_source_tomography/RESULT.md"
+V9RGE = "closure_2026_12_07/RGE2_g7_bound_on_the_band/RESULT.md"
+V9CAN1 = "closure_2026_12_07/CAN1_candidate_covariant_action/RESULT.md"
+V9CAN2 = "closure_2026_12_07/CAN2_pi_ratio_screen/RESULT.md"
+V9FQ = "closure_2026_12_07/FQ1_fq_route/RESULT.md"
+V9NLW = "closure_2026_12_07/NLW1_nonlocal_woodard/RESULT.md"
+V9FPP = "closure_2026_12_07/FPP2_open_cells_O3_O6/RESULT.md"
+V9O6 = "closure_2026_12_07/O6C1_o6a_selfforce_convergence/RESULT.md"
+V9SBC = "closure_2026_12_07/SBC1_smooth_convex_screen/RESULT.md"
+V9SBN = "closure_2026_12_07/SBN1_smooth_screen_note_DRAFT/SBN1_record.json"
+V9RGR = "closure_2026_12_07/RGR1_regulated_clock_fold/RESULT.md"
+V9WBN = "closure_2026_12_05/WBN1_dr4_wide_binary_day_three_note_DRAFT/WBN1_record.json"
+V9WBR = "closure_2026_12_05/WBN1_dr4_wide_binary_day_three_note_DRAFT/README_FOR_READERS.md"
+V9S15 = "Everything in this section is of 2026-12-02 to 2026-12-08, after version 1.8 was deposited (DOI 10.5281/zenodo.24667539)."
+V9TALLY = r"\textbf{The tally by decision: 10 PASSES / 5 FAILS / 2 NOT DECIDED over seventeen rows}"
+L += [
+ # the version line and the deposit of version 1.8
+ ("version 1.9, 2026-12-08 (v1.8: DOI 10.5281/zenodo.24667539", P72z, '"version": "1.8", "doi": "10.5281/zenodo.24667539"'),
+ (V9S15, P72z, '"deposition_id": 24667539'),
+ ("Version 1.8 (DOI 10.5281/zenodo.24667539) is unchanged in every sentence that is still true", P72z, '"new_version_of": 24249046'),
+ # 15.1 the standing state
+ ("and answered ``No, keep pushing''.", V9DEC, '**"No, keep pushing"**'),
+ ("``It stays open and the push continues toward COMPLETE SURVIVAL.''", V9DEC, "It stays open and the push continues toward COMPLETE SURVIVAL."),
+ ("``remains the standing state, not a closing word.''", V9DEC, "remains the standing state, not a closing word."),
+ ("COMPLETE SURVIVAL would need one covariant action, rules 5 and 6 derived, every gate graded and no standing fail unexplained", V9CLX2, "one covariant action, rules 5 and 6 derived, every gate graded, no standing fail unexplained"),
+ ("A record-wide freeze, a dated snapshot of every word and hash", V9DEC, "the freeze is a dated snapshot of every word and hash, not a stop."),
+ # 15.2 the gates (the frozen table's deciding numbers)
+ ("the clock's own flow delivers 1--7\\,\\% (2--12\\,\\% when seeded) of the charge the law's halo needs", V9TAB, "the clock's own flow delivers 1-7 % (2-12 % when seeded) of the charge the law's halo needs"),
+ ("max $Q_2$ $1.9\\times10^{-34}$\\,s$^{-2}$, 3.6e-8 of Park's line at $L_\\star=24$\\,pc", V9TAB, "max Q2 1.9e-34 s^-2, 3.6e-8 of Park's line at L* = 24 pc"),
+ ("form B predicts $\\gamma_v-1=8.1\\times10^{-6}$ at 20\\,kAU: Newtonian", V9TAB, "form B predicts gamma_v - 1 = 8.1e-6 at 20 kAU (L* 24 pc): Newtonian, on both footings"),
+ ("$\\gamma-1$ remainder at most 9.8e-14 / 1.3e-13 to 10\\,AU", V9TAB, "gamma - 1 remainder <= 9.8e-14 (canonical) / 1.3e-13 (alt) to 10 AU"),
+ ("$c_T=c$ in the principal part", V9TAB, "c_T = c in the principal part"),
+ ("$\\Psi_1=\\Phi_1$ exactly at $O(GM)$", V9TAB, "Psi_1 = Phi_1 exactly at O(GM), derived"),
+ ("by construction: $L_\\star\\ge21.7$ / 22.9\\,pc is the floor of the lane that set it", V9TAB, "the adopted L* >= 21.7 / 22.9 pc is D10's own 95 % floor, 21.68 / 22.85 pc: the row passes by construction"),
+ ("cold dark energy is a gravitating field component\\\\", V9TAB, "cold dark energy is a gravitating field component"),
+ ("$\\alpha_1=\\alpha_2=0$ at PPN order", V9TAB, "alpha1 = alpha2 = 0 at PPN order at beta = 0"),
+ ("G10c: AGC\\,114905 $-0.73$\\,dex and 105 HI-rich ultra-diffuse galaxies $-0.65$\\,dex below form B", V9TAB, "AGC 114905 sits -0.73 dex below form B and the HUDs -0.65"),
+ ("G11a: the truncated halo re-read at 0.5--1\\,Mpc is short by 0.68--0.77\\,dex", V9TAB, "the truncated halo re-read at 0.5-1 Mpc is short by 0.68-0.77 dex"),
+ ("$\\chi^2$ form B 7.72 against the best predicted halo 7.24 (canonical), 7.01 against 7.24 (alt)", V9TAB, "chi2 form B 7.72 against the best predicted halo 7.24 (canonical), 7.01 against 7.24 (alt)"),
+ ("G13a: ZN4 +4.41 with statistics only, about +3.0 to +3.5 with systematics", V9TAB, "ZN4 +4.41 with statistics only, about +3.0 to +3.5 with systematics"),
+ ("by construction: the share 5.41 is fitted to the CMB", V9TAB, "by construction: the share 5.41 is fitted to the CMB"),
+ ("$+2.19$\\,$\\sigma$ from Newton (canonical), $+2.75$\\,$\\sigma$ (alt); the label UNDECIDED on both", V9TAB, "+2.19 sigma from Newton; alt 1.1575, 0.0487, 0.0572, +2.75 sigma; label UNDECIDED on both"),
+ ("form B does not fix the vertical field; the exact-field reading alone FAILS, printed beside", V9G16N, "Reason: form B does not fix the shape of the cold component around a disc"),
+ ("form B does not fix the vertical field; the exact-field reading alone FAILS, printed beside", V9G16N, "**The exact-field (disc-hugging) reading alone FAILS on both footings.**"),
+ (V9TALLY, V9G16N, "**10 PASSES / 5 FAILS / 2 NOT DECIDED over seventeen rows**"),
+ (V9TALLY, V9DEC, "The tally by decision is unchanged: 10 PASSES / 5 FAILS / 2 NOT DECIDED."),
+ ("FAILS: G0, G2, G10, G11, G13. NOT DECIDED: G15, G16.", V9RTS, "FAILS: G0, G2, G10, G11, G13. NOT DECIDED: G15, G16."),
+ ("9 PASSES, 6 FAILS and 1 NOT DECIDED over sixteen gates", V9TAB, "**Counts, both footings.** PASSES: G1, G3, G4, G5, G6, G7, G9, G12, G14 (9). FAILS: G0, G2, G8, G10, G11, G13 (6)."),
+ # 15.3 the decisions
+ ("mu\\_K = 1e9 per Mpc.", V9P9, "**mu_K = 1e9 per Mpc (P9)**"),
+ ("in the decision's words, ``Rule 6 alone keeps the cold dark energy out of them.''", V9P9, "**Rule 6 alone keeps the cold dark energy out of them.**"),
+ ("A head-to-head lane found that P9 passes 7 of the 8 data rows it graded.", V9STF, "P9 passes 7 of the 8 data rows"),
+ ("``PASSES, with limits'', graded by one global time", V9G8, "**PASSES, with limits.**"),
+ ("``Criterion A, the light cone, reads FAILS for form B and for every theory of its family''", V9G8, "Criterion A, the light cone, reads **FAILS** for form B and for every theory of its family"),
+ ("The criterion was chosen after the row had been graded.", V9G8, "The choice of criterion was made **after the row had been graded** under criterion A"),
+ ("It was added as FAILS on both footings, then read as NOT DECIDED for form B", V9G16L, "**G16, the Milky Way's off-plane (vertical) field from pulsar line-of-sight accelerations: FAILS on both footings.**"),
+ ("It was added as FAILS on both footings, then read as NOT DECIDED for form B", V9G16N, "**G16, the Milky Way's off-plane (vertical) field from pulsar line-of-sight accelerations: NOT DECIDED for form B on both footings.**"),
+ ("the exact-field reading alone FAILS, at about 2 to 4 sigma", V9PSR, "about 2 to 4 sigma against the law's vertical pull, is the honest size"),
+ ("the owner answered ``Yes, move both''", V9DEC, '**"Yes, move both"**'),
+ ("the graded +0.170 against the 0.15 line (bootstrap sd 0.127); alt PASSES at +0.090", V9DEC, "Printed beside G10b, permanently: the graded +0.170 against the 0.15 line (bootstrap sd 0.127). Alt PASSES (+0.090), unchanged."),
+ ("the graded +0.210 / +0.189\\,dex with a Kroupa IMF against the 0.15 line", V9DEC, "Printed beside G10d, permanently: the graded +0.210 / +0.189 dex (Kroupa) against the 0.15 line."),
+ ("cross the line at +0.25 / +0.75 of their sigma", V9RT10, "it goes inside the line at +0.25 sigma (inclination) or +0.75 sigma (distance)"),
+ ("AGC\\,114905 needs its inclination 7.5 to 9.4 sigma below the measured value", V9RT10, "AGC 114905 needs its inclination 7.5-9.4 sigma"),
+ ("So G10 as a whole still FAILS, through G10c, and the tally is unchanged.", V9DEC, "**G10 as a whole still FAILS, through G10c**"),
+ ("So G10 as a whole still FAILS, through G10c, and the tally is unchanged.", V9RT10R, "| **seventeen rows by decision 12-08a** | **10** | **5** | **2** |"),
+ # 15.4 the relativistic statement
+ ("whose range at P9 is about 200\\,AU, ``so no static solution of the action yields the law in galaxies''", V9RTS, "At P9 the dust term's range is 1/mu_K, about 200 AU, so no static solution of the action yields the law in galaxies."),
+ ("It states, as this note does: ``No registered prediction has come true.''", V9RTS, "No registered prediction has come true."),
+ # 15.5 the lanes
+ ("G10b canonical and G10d NOT DECIDED (RED TEAM); G10c FAILS", V9RT10, "**G10b canonical: NOT DECIDED (RED TEAM). G10c: FAILS on both footings"),
+ ("as information, with measured IMFs and hot gas: +0.055 / +0.037 (G + gas), +0.111 / +0.091 (C + gas)", V9E1, "both graded rows read below the 0.15 line on both footings (G + gas +0.055 / +0.037, C + gas +0.111 / +0.091)"),
+ ("EIM1 & G10d & NOT EVALUABLE (frozen)", V9E1, "# EIM1 RESULT: NOT EVALUABLE on both footings"),
+ ("8\\,R$_e$ MEASURED (6 of 7); REPRODUCED", V9E2, "**8 Re MEASURED (6 of 7, readings A and B alike)**"),
+ ("8\\,R$_e$ MEASURED (6 of 7); REPRODUCED", V9E3, "**LANE WORD: REPRODUCED**"),
+ ("RTG13 & G13 & canonical: FAILS. alt: FAILS.", V9RT13, "**canonical: FAILS. alt: FAILS.**"),
+ ("PSR1 & G16 & HALO PREFERRED (exact field)", V9PSR, "**Every row also carries the frozen flag NEITHER DESCRIBES THE DATA.**"),
+ ("every row carries the flag NEITHER DESCRIBES THE DATA", V9PSR, "**Every row also carries the frozen flag NEITHER DESCRIBES THE DATA.**"),
+ ("RKZ4 & G16 & NO VERDICT for form B (canonical); DEPENDS ON THE ERROR ADOPTED (alt)", V9K4, "| canonical | **NO VERDICT for form B** (E1 and E2) |"),
+ ("RKZ4 & G16 & NO VERDICT for form B (canonical); DEPENDS ON THE ERROR ADOPTED (alt)", V9K4, "**EXCLUDED (vertical)** at E1; **NO VERDICT** at E2: **DEPENDS ON THE ERROR ADOPTED**"),
+ ("RKZ5 & G16, G12 & ROUND SEPARATED", V9K5, "| canonical, bulge V | **ROUND SEPARATED** |"),
+ ("the round readings fit only with a disc scale length of about 1.9 to 2.2\\,kpc", V9K5, "FITS, **INCONSISTENT** (1.91 +- 0.04)"),
+ ("the round readings fit only with a disc scale length of about 1.9 to 2.2\\,kpc", V9K5, "FITS, **INCONSISTENT** (2.16 +- 0.05)"),
+ ("against the star counts' 2.64 +- 0.13 kpc", V9K5, "Star counts: 2.64 +- 0.13 kpc."),
+ ("MWH1 & G12 & BRACKETS THE FLIP", V9MWH, "**FOOTING WORD: BRACKETS THE FLIP.** The published halo-free record does not settle the footing."),
+ ("the published halo-free census does not settle the footing", V9MWH, "The published halo-free record does not settle the footing."),
+ ("MWK2 & G12 & every corner word HOLDS", V9MWK, "G12 corner word on MWH1's halo-free census HOLDS, on both footings"),
+ ("H2 moves from $-8.97$ to $-8.01$", V9MWK, "H2 moves from −8.97 to −8.01"),
+ ("Pal\\,4 FORM B CONSISTENT, FRAGILE; Pal\\,14 NOT EVALUABLE (TIDES)", V9PAL, "| **Pal 4** | R-S (static, L* 25 pc) | **FORM B CONSISTENT**; FRAGILE (f_b 0.5, h 0.2) |"),
+ ("Pal\\,4 FORM B CONSISTENT, FRAGILE; Pal\\,14 NOT EVALUABLE (TIDES)", V9PAL, "| **Pal 14** | R-S | **NOT EVALUABLE (TIDES)** |"),
+ ("Pal\\,4: $\\Delta\\chi^2$ (form B $-$ Newton) +1.78 / +1.82 against the 3.84 line", V9PAL, "Delta chi2 (form B − Newton) = **+1.78 / +1.82**, against the 3.84 line."),
+ ("P4R1 & G2 & NOT ROBUST", V9P4R, "# P4R1 RESULT: Pal 4's rejection of the unscreened law is NOT ROBUST (both footings)"),
+ ("central +15.09 / +17.08 NEWTON PREFERRED", V9P4R, "| central (D-B, P1 1.6, f_b 0.3, E_mid, s 1, DM91) | J | +15.09 / +17.08 | 0.000 / 0.000 | NEWTON PREFERRED |"),
+ ("the frozen justified corner $-0.92$ / $-0.62$ FORM B CONSISTENT", V9P4R, "| canonical | **NOT ROBUST** | justified corner: Delta **-0.92**, p_R 0.325, FORM B CONSISTENT |"),
+ ("the frozen justified corner $-0.92$ / $-0.62$ FORM B CONSISTENT", V9P4R, "| alt | **NOT ROBUST** | justified corner: Delta **-0.62**, p_R 0.253, FORM B CONSISTENT |"),
+ ("TTA1 & G2 & NO POWER; NO SWITCH", V9TTA, "| word | **NO POWER** | **NO POWER** |"),
+ ("TTA1 & G2 & NO POWER; NO SWITCH", V9TTA, "| word | **NO SWITCH** (s < 0 from 5 to 100 pc) | **NO SWITCH** |"),
+ ("the tidal-tail asymmetry does not switch on across $L_\\star$", V9TTA, "the tidal-tail asymmetry does not switch on across L*"),
+ ("INV1 & G13 & (c) NEITHER on both footings", V9INV, "# INV1 RESULT: (c) NEITHER on both footings."),
+ ("the hot systems' residual has no common phase-space ceiling and is not proportional to the gas", V9INV, "The residual has no common phase-space ceiling, and it is not proportional to the gas across ellipticals and clusters."),
+ ("RGE2 & row 40 & BOUND: CANNOT CHANGE THE READING", V9RGE, "**BOUND: CANNOT CHANGE THE READING** (max \\|move\\| 0.0028 against 0.02)"),
+ ("the Euclid wide lenses' row reads unchanged under the adopted rule, FRAGILE", V9RGE, "**ROW READING UNCHANGED UNDER THE ADOPTED RULE, FRAGILE**"),
+ ("no screen key on the record passes the wide binaries, Pal\\,4 and Mars together, and the open door is empirical", V9CLX2, "no screen key on the record passes the wide binaries, Pal 4 and Mars together."),
+ ("no screen key on the record passes the wide binaries, Pal\\,4 and Mars together, and the open door is empirical", V9CLX2, "The open door is empirical: P4R1 (Pal 4)"),
+ ("Pal\\,4 rejects the unscreened law in every justified cell taken one factor at a time and does not reject it when the justified choices are combined", V9P4R, "every justified cell taken one factor at a time. Every such cell reads NEWTON PREFERRED."),
+ ("Pal\\,4 rejects the unscreened law in every justified cell taken one factor at a time and does not reject it when the justified choices are combined", V9P4R, "It does not reject the law when the justified choices are combined."),
+ ("the load-bearing input is the cluster's mass-to-light ratio", V9P4R, "These are Pal 4's M/L and whether its one detected"),
+ # 15.6 the completions
+ ("FAILS AT 4 (family A first fails at 2, family B at 4; family B also FAILS LOCALLY at 7)", V9CAN1, "## FINAL WORD: FAILS AT 4 (family A first fails at 2, family B at 4; family B also FAILS LOCALLY at 7)"),
+ ("FAILS AT 4 (items 1, 2, 3 and 7 pass)", V9CAN2, "## FINAL WORD: FAILS AT 4 (items 1, 2, 3 and 7 pass)"),
+ ("FAILS AT 2 (Cassini), on both footings; items 3 and 5b also fail", V9FQ, "## FINAL WORD: FAILS AT 2 (both footings; items 3 and 5b also FAIL)"),
+ ("FAILS AT 2 (Cassini), on both footings; items 3 and 5b also fail", V9FQ, "| 2 Solar System + lensing | **FAILS (CASSINI)**; lensing HOLDS |"),
+ ("FAILS AT (ii); (iii) also FAILS (Cassini)", V9NLW, "## FINAL WORD: FAILS AT (ii) (both footings; (iii) also FAILS)"),
+ ("FAILS AT (ii); (iii) also FAILS (Cassini)", V9NLW, "| (iii) Cassini (the law's static limit) | **FAILS (CASSINI)** |"),
+ ("O3, O4a, O4b, O5a and O6b CLOSED; O5b went on to FQ1; O6a CLOSED as frozen, its grader not converged", V9FPP, "| O5a | Palatini f(R), matter on g | **CLOSED** |"),
+ ("O3, O4a, O4b, O5a and O6b CLOSED; O5b went on to FQ1; O6a CLOSED as frozen, its grader not converged", V9FPP, "| O6b | GRT, per-body phantom halos | **CLOSED** |"),
+ ("O3, O4a, O4b, O5a and O6b CLOSED; O5b went on to FQ1; O6a CLOSED as frozen, its grader not converged", V9FPP, "**CLOSED (frozen grader); D1 UNDECIDED; grader not converged**"),
+ ("O3, O4a, O4b, O5a and O6b CLOSED; O5b went on to FQ1; O6a CLOSED as frozen, its grader not converged", V9FQ, "# FQ1 RESULT: the f(Q) route (FPP2's surviving cell O5b) graded at items 1-5"),
+ ("NOT CONVERGED as frozen; at Newtonian order O6a is QUMOND", V9O6, "| canonical | **NOT CONVERGED**: R_inf = +2.2e-4 +- 1.05e-2 |"),
+ ("NOT CONVERGED as frozen; at Newtonian order O6a is QUMOND", V9O6, "At Newtonian order O6a is QUMOND"),
+ ("FAILS AT 1 on both scale choices; deposited as a note (DOI 10.5281/zenodo.24958265)", V9SBC, "## FINAL WORD: FAILS AT 1 on both scale choices (soft-side Hadamard)"),
+ ("FAILS AT 1 on both scale choices; deposited as a note (DOI 10.5281/zenodo.24958265)", V9SBN, '"doi": "10.5281/zenodo.24958265"'),
+ ("RGR1 & a regulated clock fold & C2 FAILS as frozen", V9RGR, "**C2 FAILS (A-UV, A-STATIC)** as frozen."),
+ ("So G0 stands: no completion on the record derives rules 5 and 6.", V9CLX2, "This push graded and closed the candidate"),
+ # 15.7 the deposits
+ ("the Gaia DR4 first measurements (DOI 10.5281/zenodo.24808043)", "closure_2026_12_03/DR4FIRST1_first_measurements_kit/DR4FIRST1_record.json", '"doi": "10.5281/zenodo.24808043"'),
+ ("the hidden-triple veto variant (DOI 10.5281/zenodo.24807968)", "closure_2026_12_02/TWV1_hidden_triple_veto_variant/deposit/TWV1_record.json", '"doi": "10.5281/zenodo.24807968"'),
+ ("the KiDS isolation note (DOI 10.5281/zenodo.24848133)", "closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_record.json", '"doi": "10.5281/zenodo.24848133"'),
+ ("the explainer on the wide-binary question (DOI 10.5281/zenodo.24863666)", "closure_2026_12_05/GEX1_the_question_is_gamma_explainer/GEX1_record.json", '"doi": "10.5281/zenodo.24863666"'),
+ ("whose registered label is UNDECIDED on both footings (DOI 10.5281/zenodo.24878866)", V9WBN, '"doi": "10.5281/zenodo.24878866"'),
+ ("whose registered label is UNDECIDED on both footings (DOI 10.5281/zenodo.24878866)", V9WBR, "The registered Gaia DR4 wide-binary label is **UNDECIDED on both footings**"),
+ ("the postulate note (DOI 10.5281/zenodo.24900125)", "closure_2026_12_06/EQN1_one_postulate_and_the_32pi_DRAFT/EQN1_record.json", '"doi": "10.5281/zenodo.24900125"'),
+ # 15.8 where this leaves the form (the same numbers, repeated)
+ ("G2, because it predicts Newtonian wide binaries ($\\gamma_v-1=8.1\\times10^{-6}$ at 20\\,kAU)", V9TAB, "form B predicts gamma_v - 1 = 8.1e-6 at 20 kAU"),
+ ("the HI-rich ultra-diffuse galaxies ($-0.73$ and $-0.65$\\,dex)", V9TAB, "AGC 114905 sits -0.73 dex below form B and the HUDs -0.65"),
+ ("G11, KiDS lensing at 0.5 to 1\\,Mpc (short by 0.68--0.77\\,dex)", V9TAB, "short by 0.68-0.77 dex"),
+ ("G13, the outer cluster shear (+4.41 with statistics only)", V9TAB, "ZN4 +4.41 with statistics only"),
+ ("and the stiffness P9 was chosen after the data", V9RTS, "one stiffness chosen after the data"),
+ # the abstract (the same numbers)
+ ("which sit 0.65 to 0.73 dex below it", V9TAB, "AGC 114905 sits -0.73 dex below form B and the HUDs -0.65"),
+ ("KiDS lensing at 0.5 to 1 Mpc, short by 0.68 to 0.77 dex", V9TAB, "short by 0.68-0.77 dex"),
+ ("and the outer cluster shear, 4.41 sigma with statistics only", V9TAB, "ZN4 +4.41 with statistics only"),
+ # the method paragraph: the Lean certificate
+ ("It compiles against the repository's Mathlib build with no error, and its twin of a false count fails to compile.", "closure_2026_12_08/paper72_v1_9/PAPER72_v1_9_lean.out", "exit 0"),
+ ("It compiles against the repository's Mathlib build with no error, and its twin of a false count fails to compile.", "closure_2026_12_08/paper72_v1_9/PAPER72_v1_9_MUTATE_lean.out", "exit 1"),
+]
 J = [
  ("0.597$ [0.556, 0.637]", RB1j, ["gate1", "canonical", "classes", "G-H", "median"], ".3f", "0.597"),
  ("0.597$ [0.556, 0.637]", RB1j, ["gate1", "canonical", "classes", "G-H", "lo"], ".3f", "0.556"),
@@ -2573,6 +2741,9 @@ A += [
  ("RGE1, 16 theorems;", _v7_theorems("closure_2026_11_29/RGE1_euclid_lens_rows_adopted_rule/RGE1.lean"), "16"),
  ("RGK1, 15 theorems)", _v7_theorems("closure_2026_11_29/RGK1_kids_stack_rows_adopted_rule/RGK1.lean"), "15"),
 ]
+A += [
+ ("This version's Lean file (14 theorems)", _v7_theorems("closure_2026_12_08/paper72_v1_9/PAPER72_v1_9.lean"), "14"),
+]
 NOTES = [
  "Section 9.1's paragraph on prior work rests on the lead session's provisional web search (2026-11-13), read through a summarising tool; no committed file holds it, so this audit does not check it.",
 ]
@@ -2660,7 +2831,7 @@ rules = [
  ("own wrong estimates are listed", "\\section{Our own estimates}" in TEX),
  ("the failed known answer and the twin that did not bite are disclosed", "One of 13 known answers failed" in TEX and "One mutation twin did not bite" in TEX),
  ("footings never pooled", "never pooled" in TEX),
- ("version line", "Working note (PAPER72), version 1.8" in TEX),
+ ("version line", "Working note (PAPER72), version 1.9" in TEX),
 ]
 if not MUT:
     for name, good in rules:

@@ -36,6 +36,11 @@ the Lean certificate added for this version, the draft SWA1 of the scorecard's w
 version's edits with the scorecard as it stood before the placement, the joint closure statement JCL1 of 2026-11-28 and the deposit
 record of the no-go note that carries it (DOI 10.5281/zenodo.24651726; the note itself is in that record). The scorecard and the
 closure statement, updated on 2026-11-29, were already listed.
+Version 1.9 adds the items of its Section 15: the owner's decisions of 2026-12-03d (P9), 2026-12-04 (G8), 2026-12-07l and
+2026-12-07n (G16) and 2026-12-08a; the frozen gate table ARA3 and the red teams RTG10 and RTG13; the relativistic statement RTS1;
+the lanes EIM1-3, PSR1, RKZ4, RKZ5, MWH1, MWK2, PAL1, P4R1, TTA1, INV1 and RGE2; the completions CAN1, CAN2, FQ1, NLW1, FPP2, O6C1,
+SBC1 (with its note's deposit record SBN1) and RGR1; the closure ledgers CLX1 and CLX2; and the script that wrote this version's
+edits with its Lean certificate.
 The shared checkout has diverged from origin (PD1 and PD2 are committed on origin only), so each lane path is taken from whichever
 of HEAD and origin/main last committed to it; the manifest records the ref and commit for each. Untracked files are not included
 and are listed (unless the same path is committed on the chosen ref); a tracked file modified in the working tree stops the build. Deterministic for given commits (fixed entry dates).
@@ -316,6 +321,42 @@ PATHS = [
  "closure_2026_11_29/paper72_v1_8",
  "closure_2026_11_28/JCL1_joint_closure_statement",
  "closure_2026_11_28/deposit_nogo1_v1_2/DEPOSIT_RECORD.md",
+ # version 1.9
+ "closure_2026_12_03/OWNER_DECISION_2026-12-03d_ADOPT_P9_STIFFNESS.md",
+ "closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md",
+ "closure_2026_12_07/OWNER_DECISION_2026-12-07l_PULSAR_VERTICAL_FIELD_ROW.md",
+ "closure_2026_12_07/OWNER_DECISION_2026-12-07n_G16_NOT_DECIDED_FOR_FORM_B.md",
+ "closure_2026_12_08/OWNER_DECISION_2026-12-08a_KEEP_PUSHING_G10B_G10D_FREEZE_KIT.md",
+ "closure_2026_12_03/ARA3_action_search_all_gates/formB_full_gates",
+ "closure_2026_12_03/STF2_stiffness_head_to_head/RESULT.md",
+ "closure_2026_12_03/RTG10_red_team_g10_rows",
+ "closure_2026_12_03/RTG13_red_team_cluster_shear/RESULT.md",
+ "closure_2026_12_05/RTS1_relativistic_theory_specification",
+ "closure_2026_12_07/EIM1_elliptical_imf_and_hot_gas_regrade",
+ "closure_2026_12_07/EIM2_elliptical_outer_radii_data_reach",
+ "closure_2026_12_07/EIM3_elliptical_other_xray_masses",
+ "closure_2026_12_07/PSR1_pulsar_line_of_sight_accelerations",
+ "closure_2026_12_08/RKZ4_vertical_force_radial_profile",
+ "closure_2026_12_08/RKZ5_disc_scale_length_from_kz_rows",
+ "closure_2026_12_07/MWH1_halo_free_mw_census/RESULT.md",
+ "closure_2026_12_07/MWK2_census_corners_on_the_law",
+ "closure_2026_12_07/PAL1_outer_halo_globulars",
+ "closure_2026_12_08/P4R1_pal4_robustness",
+ "closure_2026_12_07/TTA1_tidal_tail_asymmetry",
+ "closure_2026_12_07/INV1_residual_source_tomography",
+ "closure_2026_12_07/RGE2_g7_bound_on_the_band",
+ "closure_2026_12_07/CAN1_candidate_covariant_action/RESULT.md",
+ "closure_2026_12_07/CAN2_pi_ratio_screen/RESULT.md",
+ "closure_2026_12_07/FQ1_fq_route",
+ "closure_2026_12_07/NLW1_nonlocal_woodard",
+ "closure_2026_12_07/FPP2_open_cells_O3_O6",
+ "closure_2026_12_07/O6C1_o6a_selfforce_convergence",
+ "closure_2026_12_07/SBC1_smooth_convex_screen",
+ "closure_2026_12_07/SBN1_smooth_screen_note_DRAFT/SBN1_record.json",
+ "closure_2026_12_07/RGR1_regulated_clock_fold/RESULT.md",
+ "closure_2026_12_07/CLX1_closure_ledger",
+ "closure_2026_12_08/CLX2_closure_decision_batch",
+ "closure_2026_12_08/paper72_v1_9",
 ]
 # version 1.3: committed files left out of the zip, each with the public record that holds them
 EXCLUDE = {"closure_2026_11_13/FRZ6_forest_flux_candidate_graded/parts/": "DOI 10.5281/zenodo.24210556 (FRZ6_parts.zip)",
