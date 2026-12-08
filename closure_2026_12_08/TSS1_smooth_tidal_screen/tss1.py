@@ -29,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.pat
 MODE = sys.argv[1] if len(sys.argv) > 1 else ""; MUTF = "--mutate" in sys.argv
 if MODE not in ("sun", "bins", "g2", "grade", "ext") or (MUTF and MODE != "bins"): sys.exit(__doc__)
 SFX = f"{MODE}_MUTATE" if MUTF else MODE
+ADD1 = "--add1" in sys.argv; ADD = "_add1" if ADD1 else ""; SFX += ADD   # addendum 1 (after the result): n 0.6-0.9, T* 1e-26 to 1e-24
 OUT, FAILS = [], []; RES = dict(lane="TSS1", mode=MODE, mutate=MUTF, checks={})
 def P(s=""): print(s, flush=True); OUT.append(str(s))
 def peak_gb(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 ** 3 if sys.platform == "darwin" else 1024 ** 2)
@@ -64,6 +65,7 @@ FOOT = ("canonical", "alt")
 INF = math.inf
 N_GRADED = [0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0]; N_EXT = [0.25, 0.35]; N_CTRL = [64.0, INF]
 TGRID = [10 ** (k / 8) for k in range(-216, -183)]
+if ADD1: N_GRADED, N_EXT, N_CTRL, TGRID = [0.6, 0.7, 0.8, 0.9], [], [], [10 ** (k / 8) for k in range(-208, -191)]
 TSTAR = {"canonical": 3.651741272548382e-26, "alt": 2.981698996229883e-26}       # TWS1's frozen points
 T_LINE = {f: CQ1["G6"]["smallest"][f]["T_line"] for f in FOOT}                  # UGC 4483, 0.1 r_M
 def sparc_primary(n, f): return T_LINE[f] * (9.0 ** (1.0 / n) if n != INF else 1.0)
@@ -114,7 +116,7 @@ def kr(line=3.5):
 # ================================================================================================ SUN
 if MODE == "sun":
     P("\n== The Sun in CW1 / CQ1's solver (eta from 2.32e-10), F x S at every node: Cassini Q2 and the planets")
-    CK = os.path.join(HERE, "tss1_sun_ckpt.json"); R = json.load(open(CK)) if os.path.exists(CK) else {}
+    CK = os.path.join(HERE, f"tss1_sun{ADD}_ckpt.json"); R = json.load(open(CK)) if os.path.exists(CK) else {}
     def sun_tide(a0, Th=T_HOST):
         rM = math.sqrt(G * MS / a0); return lambda X: 2 * G * MS / (X * rM) ** 3 + Th
     def solve(f, n, T, Th=T_HOST):
@@ -184,7 +186,7 @@ if MODE == "sun":
 
 # ================================================================================================ BINS
 if MODE == "bins":
-    SUN = json.load(open(os.path.join(HERE, "tss1_sun.json")))
+    SUN = json.load(open(os.path.join(HERE, f"tss1_sun{ADD}.json")))
     SRC_DATA = sl(ARA6_SRC, "FOOT = (\"canonical\", \"alt\")\nSEPBINS", "CI = C.chain_inputs()")
     SRC_POP = sl(ARA6_SRC, "PL = C.load_pipeline()", "\n\n\ndef key(M, s, th):")
     SRC_SB = sl(ARA6_SRC, "def sepbins(B, foot, boot=100, seed=5):", "\n\n\ndef chi2(T):")
@@ -258,14 +260,14 @@ if MODE == "bins":
 
 # ================================================================================================ G2 (pooled gamma)
 if MODE in ("g2", "ext"):
-    SUN = json.load(open(os.path.join(HERE, "tss1_sun.json")))
+    SUN = json.load(open(os.path.join(HERE, f"tss1_sun{ADD}.json")))
     CW1J = json.load(open(os.path.join(REPO, "cw_lanes_2026_11_04/CW1_wide_binary_seal_dr4/cw1.json")))
     SRC_PIPE = sl(TWR1_SRC, "# ---------------- the pipeline (read only)", "# ---------------- grid ----------------")
     NS_T.update(CW1J=CW1J, inspect=inspect, contextlib=contextlib, io=io, Screened=NS_T["Screened"], FAILS=FAILS, RES=RES)
     P("\n== TWR1's pipeline block exec'd from its source (its KP, K0b, K2 replay CW1 exactly)")
     exec(compile(SRC_PIPE, "twr1.py:pipeline", "exec"), NS_T)
     SAVED, fit, vt_custom, draw, GP, MSP = (NS_T[k] for k in ("SAVED", "fit", "vt_custom", "draw", "GP", "MSP"))
-    CK = os.path.join(HERE, f"tss1_{MODE}_ckpt.json"); R = json.load(open(CK)) if os.path.exists(CK) else {}
+    CK = os.path.join(HERE, f"tss1_{MODE}{ADD}_ckpt.json"); R = json.load(open(CK)) if os.path.exists(CK) else {}
     rngE = np.random.default_rng(20261209); EXT = [draw(rngE) for _ in range(16)]
     def gpool(f, n, T, set_="S4"):
         pops = SAVED[f] if set_ == "S4" else EXT; out = []
@@ -310,6 +312,7 @@ if MODE in ("g2", "ext"):
         pts = [(n, T) for n in N_GRADED + N_EXT + N_CTRL for T in tlist(n, f)] + [(float(n_) if n_ != "inf" else INF, e["T"]) for n_, e in SUN["edge"][f].items() if e is not None]
         for n, T in pts:
             m, each = gpool(f, n, T); MAP[key(f, n, T)] = dict(mean=m, each=each)
+            if ADD1: me, ee = gpool(f, n, T, "EXT"); MAP[key(f, n, T)].update(ext=me, ext_each=ee)
             if len(MAP) % 20 == 0: dump(CK, R)
         dump(CK, R); P(f"  [{f}] {sum(1 for k in MAP if k.startswith(f + '|'))} points; peak RSS {peak_gb():.3f} GB")
     RES.update(points=MAP, raw=R)
@@ -319,7 +322,7 @@ if MODE in ("g2", "ext"):
 
 # ================================================================================================ GRADE
 if MODE == "grade":
-    SUN = json.load(open(os.path.join(HERE, "tss1_sun.json"))); BIN = json.load(open(os.path.join(HERE, "tss1_bins.json")))
+    SUN = json.load(open(os.path.join(HERE, f"tss1_sun{ADD}.json"))); BIN = json.load(open(os.path.join(HERE, "tss1_bins.json")))
     G2J = json.load(open(os.path.join(HERE, "tss1_g2.json"))); MUTJ = json.load(open(os.path.join(HERE, "tss1_bins_MUTATE.json")))
     CRIT = float(CHI2DIST.isf(0.05, 7))
     up = [k for J in (SUN, BIN, G2J) for k, v in J["checks"].items() if not v["ok"]]

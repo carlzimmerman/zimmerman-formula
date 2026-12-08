@@ -157,6 +157,50 @@ of Phi_N) inside an action. A static prescription has no such term, so every Q2 
 of Cassini's line at the in-band points and up to 0.92-1.01 at the window tops. Canonical's best point reads Q2 0.68
 x Hees; with a term of that size added it would sit at roughly 0.85-1.7 of the line, which is not graded here.
 
+## Addendum 1, 2026-12-08 (after the result; information, no word; frozen criteria untouched)
+
+Asked by the coordinating session after SGS1 (origin ba2b457fa8) found that SPARC's own grader does not bind these T*.
+It runs n = 0.6, 0.7, 0.8 and 0.9 over T* 1e-26 to 1e-24 (TWR1's grid, k = -208 ... -192, plus the proxy floors and
+the Cassini edges) on both footings. The code is the same: `tss1.py <mode> --add1`, three processes one after
+another; outputs are `*_add1.*` and `tss1_add1_grade.py|out|json`. Every control passes again.
+
+**A point meets all** when four things hold at once:
+- the bins give p >= 0.05;
+- Q2 is within both Hees's line and Park's line;
+- the planets are inside their lines;
+- pooled gamma is in Arm A's band on both the 4 and the 16 populations.
+
+SPARC is not a condition here, following SGS1. The proxy SPARC line this lane froze fails at every such point
+(T* / floor 0.06-0.16).
+
+**Points meeting all on both footings, at the same (n, T*):**
+
+| n | T* (s^-2) | canonical: chi2 (p), Park, gamma 4 / 16 | alt: chi2 (p), Park, gamma 4 / 16 |
+|---|---|---|---|
+| 0.7 | 4.22e-26 | 8.19 (0.32), 0.66, 1.1625 / 1.1628 | 9.12 (0.24), 0.75, 1.2181 / 1.1983 |
+| 0.7 | 5.62e-26 | 7.66 (0.36), 0.78, 1.1719 / 1.1722 | 9.39 (0.23), 0.88, 1.2256 / 1.2084 |
+| 0.8 | 4.22e-26 | 9.41 (0.23), 0.52, 1.1681 / 1.1697 | 10.40 (0.17), 0.60, 1.2219 / 1.2042 |
+
+The planets are at most 0.005 of their lines at these points.
+
+**Each footing at its own T*:**
+- canonical also meets all at:
+  - n = 0.6 at 5.6e-26;
+  - n = 0.7 at 7.5e-26;
+  - n = 0.8 at 3.65e-26 and 5.6e-26;
+  - n = 0.9 at 3.65e-26 and 4.2e-26.
+- alt also meets all at n = 0.9 at 3.16e-26.
+- n = 0.6 alt never meets all. Where its bins and Park pass, the 16-population gamma is below the band (1.17-1.19).
+
+The window is narrow in T*, about a factor of 1.3-1.8. Above it Park's line fails first, or gamma leaves the band on
+alt's four populations. Below it the 16-population gamma falls under the band.
+
+**Beside it.** With one free flat offset (TWS1's arithmetic) these screens read 4.94-5.53 on canonical and 7.65-8.75
+on alt, against Newton + 0.044 at 5.14. So canonical shows no preference either way and alt is worse by 2.5-3.6.
+
+**Not included.** TWA1's double-divergence shell term is not in Q2. Its Hees ratios here are 0.34-0.53, so a term
+of 0.17 of the line would keep these points inside Hees, but it would need checking against Park.
+
 ## Files
 
 | file | what it is |
