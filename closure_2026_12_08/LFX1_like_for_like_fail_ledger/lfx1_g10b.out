@@ -1,0 +1,33 @@
+LFX1 G10b: LCDM's predicted-halo value of FG1's Upsilon tilt on QX11's chain. n galaxies 175. kappa = 1/2 FITTED.
+M*(U) = U L36 ((1 - fb) + 1.4 fb), fb = Vbul^2/(Vbul^2+Vdisk^2) at the last point (LNG1's split, ud = U, ub = 1.4 U as QX8's GB).
+K0(d) [canonical] law tilt +0.020 vs QX11 +0.020; S rms 0.0540874741 vs 0.0540874741, U 0.52 vs 0.52 -> PASS
+K0(d) [alt] law tilt -0.020 vs QX11 -0.020; S rms 0.0537179723 vs 0.0537179723, U 0.44 vs 0.44 -> PASS
+K(f) nu = 0.5 + sqrt(0.25 + 1/y) vs udp1.py nu at y [0.001, 0.1, 1.0, 10.0, 1000.0]: max |d| 0.0e+00 -> PASS
+
+  primary M+c-DM+NFW: tilt -0.080 (boot sd 0.041; 0.1% of draws |t|>0.15); median U lo 0.320 (n 47), hi 0.400 (n 53) -> PASSES
+    bins (median U): 20-60 0.300, 60-100 0.390, 100-150 0.590, 150-200 0.410, 200-250 0.385, 250-400 0.405
+    pooled S (information): rms 0.1044 @ median U 0.37
+    log10 M200c at U 0.50: median 11.13, range 10.05 to 14.11
+
+  DC14 (M+c-DM): tilt +0.650 (boot sd 0.064; 100.0% of draws |t|>0.15); median U lo 1.200 (n 47), hi 0.550 (n 53) -> FAILS
+    bins (median U): 20-60 1.200, 60-100 1.180, 100-150 0.660, 150-200 0.390, 200-250 0.805, 250-400 0.950
+    pooled S (information): rms 0.0964 @ median U 0.83
+    log10 M200c at U 0.50: median 11.13, range 10.05 to 14.11
+
+  SHMR-B (+c-DM+NFW): tilt -0.070 (boot sd 0.029; 0.0% of draws |t|>0.15); median U lo 0.300 (n 47), hi 0.370 (n 53) -> PASSES
+    bins (median U): 20-60 0.305, 60-100 0.300, 100-150 0.470, 150-200 0.380, 200-250 0.375, 250-400 0.365
+    pooled S (information): rms 0.1213 @ median U 0.31
+    log10 M200c at U 0.50: median 11.30, range 9.66 to 15.15
+
+  c-D (M+NFW): tilt +0.220 (boot sd 0.126; 80.7% of draws |t|>0.15); median U lo 0.690 (n 47), hi 0.470 (n 53) -> FAILS
+    bins (median U): 20-60 0.580, 60-100 0.820, 100-150 0.770, 150-200 0.490, 200-250 0.445, 250-400 0.455
+    pooled S (information): rms 0.0903 @ median U 0.53
+    log10 M200c at U 0.50: median 11.13, range 10.05 to 14.11
+
+Planted mock (data = LCDM primary at U = 0.50, an exact UPS node): 175 of 175 return U = 0.50; tilt +0.000 -> PASS
+
+MUTATE halo mass x 0: max rel |lg - log10 GB| on QX8's mask 0.0e+00 (line 1e-9) -> PASS; tilt +0.220 vs primary -0.080 -> BITES; Newton word FAILS
+
+G10b LCDM (no footing): tilt -0.080 (boot sd 0.041) line |t| <= 0.15 -> PASSES (FRAGILE: DC14 (M+c-DM), c-D (M+NFW) read differently)
+Form B on the record: +0.170 canonical (graded FAILS; decision 12-08a NOT DECIDED (RED TEAM)), +0.090 alt PASSES.
+kappa = 1/2 FITTED. Adopts nothing.
