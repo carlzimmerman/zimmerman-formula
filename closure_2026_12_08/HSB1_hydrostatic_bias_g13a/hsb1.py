@@ -40,6 +40,9 @@ J = {
     "PLT": dict(L.BASE, hse=hse(BPL, "RC")),                 # planted b (its pred becomes the planted A)
     "CAT": dict(L.BASE, cat=True),                           # WLCAT, information
     "MUTC": dict(L.BASE, hse=1 / hse(B0, "RC")),             # MUTATE: bias applied the wrong way
+    # addendum A1: record-only central and the grid 1.0 (K0PRI), 0.9, 0.85 (RCL), 0.8, 0.7, all RC
+    "RRC": dict(L.BASE, hse=hse(CR["record_only_A1"]["central"], "RC")),
+    "G90": dict(L.BASE, hse=hse(0.9, "RC")), "G80": dict(L.BASE, hse=hse(0.8, "RC")), "G70": dict(L.BASE, hse=hse(0.7, "RC")),
 }
 L.JOBS.update(J); L.JOBS["OFF"] = dict(L.BASE, mode="off")
 FSS, HH, FEET = L.FSS, L.HH, L.FEET2
@@ -85,6 +88,17 @@ if __name__ == "__main__":
         l = W["RCC"][ft]
         return {("FAIL", "FAILS"): "SHARED FAIL", ("FAIL", "PASSES"): "FORM B ONLY", ("PASS", "PASSES"): "BOTH PASS", ("PASS", "FAILS"): "LCDM ONLY"}[(fb, l)]
     LFL = {ft: lfl(ft) for ft in FEET}
+    # ---- addendum A1: record-only set and the grid
+    say(""); say("ADDENDUM A1 (record-only (1-b) set, central %s range %s-%s; grid RC):" % (CR["record_only_A1"]["central"], CR["record_only_A1"]["low"], CR["record_only_A1"]["high"]))
+    for n, lab in (("K0PRI", "1.0"), ("G90", "0.9"), ("RCL", "0.85"), ("G80", "0.8"), ("G70", "0.7"), ("RRC", "0.925 record-only central")):
+        W[n] = {ft: word(n, ft) for ft in FEET}
+        say(f"  LCDM (1-b) {lab:28s} RC: " + "; ".join(f"{ft} " + " | ".join("/".join(f"{zc(n, fs, ft, h)['Z']:+.3f}" for h in HH) for fs in FSS) + f" -> {W[n][ft]}" for ft in FEET))
+    say("  form B at every grid point: " + "; ".join(f"{ft} {W['OFF'][ft]}" for ft in FEET) + " (no hydrostatic input)")
+    def lfl_rec(ft):
+        if len({W[n][ft] for n in ("RRC", "RCL", "RCH")}) > 1: return "CANNOT BE DECIDED WITH DATA IN HAND"
+        return {("FAILS", "FAILS"): "SHARED FAIL", ("FAILS", "PASSES"): "FORM B ONLY", ("PASSES", "PASSES"): "BOTH PASS", ("PASSES", "FAILS"): "LCDM ONLY"}[(W["OFF"][ft], W["RRC"][ft])]
+    LFLR = {ft: lfl_rec(ft) for ft in FEET}
+    say("  G13a like for like, record-only set (graded if no GO from Carl): " + "; ".join(f"{ft}: {LFLR[ft]}" for ft in FEET))
     # ---- planted b: A := LCDM pred at planted (1-b); the scan must read Z = 0 there and the word PASSES there
     Zp = lambda n: max(abs((zc(n, fs, ft, h)["pred"] - zc("PLT", fs, ft, h)["pred"]) / zc("PLT", fs, ft, h)["s"]) for fs in FSS for ft in FEET for h in HH)
     scan = {n: Zp(n) for n in ("K0PRI", "RCH", "RCC", "RCL", "K0HSE", "PLT")}
@@ -92,10 +106,12 @@ if __name__ == "__main__":
     say(""); say(f"PLANTED (1-b) {BPL} (A := its LCDM pred): max |Z| against the planted A per job " + ", ".join(f"{n} {v:.2f}" for n, v in scan.items()) + f"; recovered {best}: {'PASS' if PLOK else 'FAIL'}")
     say(f"MUTATE (bias applied the wrong way, hse 1/(1-b)): opposite shift in every cell: {'PASS (bites)' if MUOK else 'FAIL'}; MUTC canonical f* 0.034 Z " + "/".join(f"{zc('MUTC', '0.034', 'canonical', h)['Z']:+.3f}" for h in HH))
     ok = K0 and PLOK and MUOK
-    if MUTATE: LFL = {ft: ("BOTH PASS" if v != "BOTH PASS" else "SHARED FAIL") for ft, v in LFL.items()}
+    if MUTATE:
+        LFL = {ft: ("BOTH PASS" if v != "BOTH PASS" else "SHARED FAIL") for ft, v in LFL.items()}; LFLR = {ft: ("BOTH PASS" if v != "BOTH PASS" else "SHARED FAIL") for ft, v in LFLR.items()}
     say(""); say("ROW G13a like for like at the measured (1-b): " + "; ".join(f"{ft}: {LFL[ft]}" for ft in FEET) + ("" if ok else " [CONTROL FAIL: NOT COMPUTED]"))
+    say("ROW G13a like for like, record-only set (A1): " + "; ".join(f"{ft}: {LFLR[ft]}" for ft in FEET) + ("" if ok else " [CONTROL FAIL: NOT COMPUTED]"))
     say("form B's own G13a word at the measured b: " + "; ".join(f"{ft}: {W['OFF'][ft]}" for ft in FEET) + " (no hydrostatic input; unchanged)")
-    RJ = dict(bias=CR, p_rc=P_RC, words=W, like_for_like=LFL, controls=dict(K0=dev, planted=scan, mutate=MUOK, ok=ok), mutate_env=MUTATE,
+    RJ = dict(like_for_like_record_only=LFLR, bias=CR, p_rc=P_RC, words=W, like_for_like=LFL, controls=dict(K0=dev, planted=scan, mutate=MUOK, ok=ok), mutate_env=MUTATE,
               cells={f"{n}|{fs}": R[(n, fs)]["cells"] for n in ["OFF"] + list(J) for fs in FSS}, cfg={n: L.JOBS[n] for n in ["OFF"] + list(J)})
     tag = "_MUTATE" if MUTATE else ""
     open(os.path.join(HERE, f"hsb1{tag}.out"), "w").write("\n".join(OUT) + "\n"); json.dump(RJ, open(os.path.join(HERE, f"hsb1{tag}.json"), "w"), indent=1, default=float)
