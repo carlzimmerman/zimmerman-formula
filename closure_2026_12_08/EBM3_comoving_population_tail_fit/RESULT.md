@@ -97,7 +97,7 @@ At the nearest point (0.20 km/s, a fifth of the bin):
 
 **Law reading.** The population that the tail counts actually prefer (wide velocity spread, following area) gives
 no step and carries under a third of our excess, like every tail-constrained population in EBM2. Getting further
-takes a population tuned to one bin, placed there by hand, and even that leaves our reading 1.8 sigma short and his
+takes a population tuned to one bin, placed there by hand, and even that leaves our reading 1.8 (canonical) / 1.6 (alt) sigma short and his
 step a third short.
 
 **Data reading.** The excess is in one bin. A single, physically ordinary population there, a fifth of the pairs
