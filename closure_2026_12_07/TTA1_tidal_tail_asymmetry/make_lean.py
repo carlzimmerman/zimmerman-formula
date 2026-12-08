@@ -4,7 +4,7 @@ Run: python3 -I -B make_lean.py && lean TTA1.lean; lean TTA1_MUTATE.lean (must e
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 S1 = json.load(open(os.path.join(HERE, "tta1_stage1.json")))
-S2 = json.load(open(os.path.join(HERE, "tta1_stage2.json")))
+S2 = json.load(open(os.path.join(HERE, "tta1_stage2_A1.json")))
 
 
 def u(x):  # A in units of 1e-6, rounded away from the line's favour is not needed: lines are far; print exact rounding

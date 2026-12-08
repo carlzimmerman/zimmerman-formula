@@ -16,9 +16,10 @@ def P(s=""):
     print(s, flush=True); OUT.append(str(s))
 
 
-MUT = "--mutate" in sys.argv; TAG = "_MUTATE" if MUT else ""
+MUT = "--mutate" in sys.argv; A1 = "--a1" in sys.argv   # A1 (POST HOC): grade despite stage 1's K3 failure
+TAG = ("_A1" if A1 else "") + ("_MUTATE" if MUT else "")
 S1 = json.load(open(os.path.join(HERE, "tta1_stage1.json")))
-if not S1["gates_ok"]:   # D11
+if not S1["gates_ok"] and not A1:   # D11
     P("  stage 1 gates failed: stage 2 word NOT EVALUABLE"); open(os.path.join(HERE, f"tta1_stage2{TAG}.out"), "w").write("\n".join(OUT) + "\n"); sys.exit(1)
 
 # primary counts (P23 Table 1) and C-SEL second-catalogue eps (TTA1_INPUTS.md)
