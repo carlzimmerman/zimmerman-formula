@@ -1,0 +1,8 @@
+controls {'K0': True, 'K1': True, 'KN': True}
+C1: G0a FAILS (HOLDS/FAILS) | G4 FAILS LOCALLY | G5 SLIP IN THE SHELL | G8 FAILS {'a': 'OSTROGRADSKY GHOST', 'b': 'GHOST', 'c': 'UNBOUNDED', 'd': 'NOT ELLIPTIC'} | G9 PASSES (CARRIED) | G14 UNCHANGED -> ROWS FAIL ['G0a', 'G4', 'G5', 'G8']
+C2: G0a FAILS (HOLDS/FAILS) | G4 FAILS LOCALLY | G5 SLIP IN THE SHELL | G8 FAILS {'a': 'OSTROGRADSKY GHOST', 'b': 'GHOST', 'c': 'UNBOUNDED', 'd': 'NOT ELLIPTIC'} | G9 PASSES (CARRIED) | G14 UNCHANGED -> ROWS FAIL ['G0a', 'G4', 'G5', 'G8']
+C3: G0a PASSES (HOLDS/PASSES) | G4 PASSES | G5 PHI = PSI HOLDS | G8 FAILS {'a': 'NO EXTRA DOF', 'b': 'NO GHOST', 'c': 'UNBOUNDED', 'd': 'NOT ELLIPTIC'} | G9 PASSES (CARRIED) | G14 UNCHANGED -> ROWS FAIL ['G8']
+C4: G0a FAILS (HOLDS/FAILS) | G4 NOT GRADED | G5 NOT GRADED | G8 FAILS {'a': 'OSTROGRADSKY GHOST', 'b': 'GHOST', 'c': 'UNBOUNDED', 'd': 'ELLIPTIC'} | G9 NOT GRADED | G14 NOT GRADED -> ROWS FAIL ['G0a', 'G8']
+C5: G0a PASSES (HOLDS/PASSES) | G4 PASSES | G5 PHI = PSI HOLDS | G8 FAILS {'a': 'NO EXTRA DOF', 'b': 'GHOST', 'c': 'UNBOUNDED', 'd': 'ELLIPTIC'} | G9 PASSES (CARRIED) | G14 CARRIED -> ROWS FAIL ['G8']
+LANE: ACTION FOUND, ROWS FAIL | best: ['C3', 'C5'] {'C3': ['G8'], 'C5': ['G8']}
+shared G8 reason: every candidate reads G8c UNBOUNDED from the S'' lemma: a screen that multiplies the law's source through a second-derivative key leaves S'' terms of both signs in every shell
