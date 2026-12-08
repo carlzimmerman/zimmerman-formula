@@ -31,8 +31,9 @@ def subrows : List Int := [1, 0, 1, -1, 0, 0]   -- G10a, G10b can, G10b alt, G10
 def parent (s : List Int) : Int := if s.any (fun x => decide (x = -1)) then -1 else if s.all (fun x => decide (x = 1)) then 1 else 0
 theorem g10_fails_through_g10c : parent subrows = -1 ∧ parent (subrows.set 3 0) = 0 := by decide
 
--- G11a: the truncated halo re-read at 0.5-1 Mpc is short by 0.68-0.77 dex (x 100)
-theorem g11a_short : (-68 : Int) < 0 ∧ (-77 : Int) < 0 := by decide
+-- G11a with rule 6's layout at P9 (FBR1, central corner, each region counted once; x 1000): 0.5-1.1 Mpc short by
+-- +0.142 / +0.139 dex (model below the data), 1.3-2.7 Mpc over by -0.316 / -0.317 dex; either group fails
+theorem g11a_short : (142 : Int) > 0 ∧ (139 : Int) > 0 ∧ (-316 : Int) < 0 ∧ (-317 : Int) < 0 := by decide
 -- G13a: ZN4 +4.41 with statistics only against the line Z <= 2 (x 100)
 def zLine : Int := 200
 theorem g13a_over_line : (441 : Int) > zLine := by decide

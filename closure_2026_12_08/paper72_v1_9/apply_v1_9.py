@@ -70,7 +70,7 @@ lines[i17[0]] = CHANGED
 lines[i16[0]:i16[0]] = [old17, ""]
 tex = "\n".join(lines)
 
-ABSTRACT = r"""Version 1.9 states where the record stands after the week of 2026-12-02 (Section~15). Form B is graded on seventeen gates, and by the owner's decisions it passes 10, fails 5 and is not decided on 2, on both footings. It fails the action gate, because rules 5 and 6 are put in by hand; the wide binaries, because it predicts Newtonian binaries; rotation curves, through the low-surface-brightness discs and the HI-rich ultra-diffuse galaxies, which sit 0.65 to 0.73 dex below it; KiDS lensing at 0.5 to 1 Mpc, short by 0.68 to 0.77 dex; and the outer cluster shear, 4.41 sigma with statistics only. The Gaia DR4 wide-binary label and the pulsars' vertical field are not decided. Every candidate covariant completion graded that week fails at a named item. The owner did not close the record: BOUNDED SURVIVAL is the standing state, and the push continues.
+ABSTRACT = r"""Version 1.9 states where the record stands after the week of 2026-12-02 (Section~15). Form B is graded on seventeen gates, and by the owner's decisions it passes 10, fails 5 and is not decided on 2, on both footings. It fails the action gate, because rules 5 and 6 are put in by hand; the wide binaries, because it predicts Newtonian binaries; rotation curves, through the low-surface-brightness discs and the HI-rich ultra-diffuse galaxies, which sit 0.65 to 0.73 dex below it; KiDS lensing at 0.5 to 1.1 Mpc, short by 0.14 dex with rule 6's layout; and the outer cluster shear, 4.41 sigma with statistics only. The Gaia DR4 wide-binary label and the pulsars' vertical field are not decided. Every candidate covariant completion graded that week fails at a named item. The owner did not close the record: BOUNDED SURVIVAL is the standing state, and the push continues.
 """
 tex = once(tex, "and the layout that conserves charge fails the forest.\nWe list what is open,",
            "and the layout that conserves charge fails the forest.\n" + ABSTRACT + "We list what is open,", "abstract")
@@ -100,14 +100,14 @@ G7 & no particle & PASSES & cold dark energy is a gravitating field component\\
 G8 & health & PASSES, with limits & by the owner's package; the light-cone criterion FAILS, printed beside\\
 G9 & preferred-frame PPN & PASSES & $\alpha_1=\alpha_2=0$ at PPN order\\
 G10 & rotation curves & FAILS, through G10c & G10c: AGC\,114905 $-0.73$\,dex and 105 HI-rich ultra-diffuse galaxies $-0.65$\,dex below form B\\
-G11 & KiDS lensing & FAILS & G11a: the truncated halo re-read at 0.5--1\,Mpc is short by 0.68--0.77\,dex\\
+G11 & KiDS lensing & FAILS & G11a, graded with rule 6's layout at P9 (central corner, each region counted once): 0.5--1.1\,Mpc short by +0.142 / +0.139\,dex (+6.2 / +6.0\,$\sigma$); 1.3--2.7\,Mpc over by about 0.32\,dex\\
 G12 & the Gaia DR4 Milky Way curve & PASSES & $\chi^2$ form B 7.72 against the best predicted halo 7.24 (canonical), 7.01 against 7.24 (alt)\\
 G13 & clusters & FAILS & G13a: ZN4 +4.41 with statistics only, about +3.0 to +3.5 with systematics\\
 G14 & the CMB & PASSES & by construction: the share 5.41 is fitted to the CMB\\
 G15 & the Gaia DR4 wide-binary label & NOT DECIDED & $+2.19$\,$\sigma$ from Newton (canonical), $+2.75$\,$\sigma$ (alt); the label UNDECIDED on both\\
 G16 & the pulsars' vertical field & NOT DECIDED & form B does not fix the vertical field; the exact-field reading alone FAILS, printed beside\\\bottomrule
 \end{longtable}}
-\textbf{The tally by decision: 10 PASSES / 5 FAILS / 2 NOT DECIDED over seventeen rows}, on both footings. FAILS: G0, G2, G10, G11, G13. NOT DECIDED: G15, G16. The frozen table itself still prints its own words, 9 PASSES, 6 FAILS and 1 NOT DECIDED over sixteen gates; it is left as committed.
+\textbf{The tally by decision: 10 PASSES / 5 FAILS / 2 NOT DECIDED over seventeen rows}, on both footings. FAILS: G0, G2, G10, G11, G13. NOT DECIDED: G15, G16. The frozen table itself still prints its own words, 9 PASSES, 6 FAILS and 1 NOT DECIDED over sixteen gates; it is left as committed. Its G11a number, short by 0.68--0.77\,dex at 0.5--1\,Mpc, is the truncated halo read before rule 6; the row above carries the grade made with rule 6's layout at P9.
 
 \subsection{The owner's decisions of the week}
 \begin{itemize}
@@ -128,6 +128,10 @@ Lane & Gate & Word & Note\\\midrule\endhead
 RTG10 & G10 & G10b canonical and G10d NOT DECIDED (RED TEAM); G10c FAILS & the red team the owner's decision of 2026-12-08 adopts\\
 EIM1 & G10d & NOT EVALUABLE (frozen) & as information, with measured IMFs and hot gas: +0.055 / +0.037 (G + gas), +0.111 / +0.091 (C + gas)\\
 EIM2, EIM3 & G10d & 8\,R$_e$ MEASURED (6 of 7); REPRODUCED & the ellipticals' outward growth is in the data and another team's X-ray masses give the same\\
+FBR1 & G11 & G11a FAILS / FAILS with rule 6 at P9 & central corner at 0.5--1.1\,Mpc: +0.077 / +0.074\,dex (+3.3 / +3.2\,$\sigma$) before the lane's double-count fix, +0.142 / +0.139 after; 1.3--2.7\,Mpc over by 0.671 / 0.673\,dex before and about 0.32 after, a group that depends on the neighbour term (with the two-halo term instead it reads +0.140); the inner three groups within about 2\,$\sigma$\\
+ISO1 & G11 & FAILS / FAILS & the model's inputs conditioned on the survey's isolation selection\\
+OSK1 & G11 & FIT INADEQUATE & one multiplier on the cold dark energy outside $R_3$: $\hat m$ 1.454 / 1.435, $\chi^2$ 131.2 / 135.2 over 48\\
+CRL1 & G11 & FAILS EVEN AT THE UPPER BOUND & form B's own correlated matter does not close the gap beyond 0.5\,Mpc\\
 RTG13 & G13 & canonical: FAILS. alt: FAILS. & the outer cluster shear survives its red team\\
 PSR1 & G16 & HALO PREFERRED (exact field) & every row carries the flag NEITHER DESCRIBES THE DATA\\
 RKZ4 & G16 & NO VERDICT for form B (canonical); DEPENDS ON THE ERROR ADOPTED (alt) & the vertical force's radial profile, 43 rows\\
@@ -165,7 +169,7 @@ Each was made on the owner's own go and is a record of its own: the Gaia DR4 fir
 Lanes of the week that change or inform no gate are not folded in: the comet and Oort-cloud lanes, the Gaia DR4 epoch fetches, the two-phase medium's lanes (Path A) and the second form's lanes (form C, closed in the member sense). Lanes of 2026-11-30 and 2026-12-01 are not folded in. Two lanes were still running when this version was written, the KiDS early-type re-grade and the third stage of the HI-flaring lane; neither has a word here.
 
 \subsection{Where this leaves the form}
-The standing state is BOUNDED SURVIVAL and the record is open. Form B passes 10 of the seventeen rows on both footings. It fails five: G0, because rules 5 and 6 are rules and not solutions of the action; G2, because it predicts Newtonian wide binaries ($\gamma_v-1=8.1\times10^{-6}$ at 20\,kAU); G10, through the low-surface-brightness discs and the HI-rich ultra-diffuse galaxies ($-0.73$ and $-0.65$\,dex); G11, KiDS lensing at 0.5 to 1\,Mpc (short by 0.68--0.77\,dex); and G13, the outer cluster shear (+4.41 with statistics only). G15 and G16 are not decided, and NOT DECIDED is not PASSES. Two constants are fitted, one integer is chosen by looking, and the stiffness P9 was chosen after the data. No registered prediction has come true. The theory is not closed.
+The standing state is BOUNDED SURVIVAL and the record is open. Form B passes 10 of the seventeen rows on both footings. It fails five: G0, because rules 5 and 6 are rules and not solutions of the action; G2, because it predicts Newtonian wide binaries ($\gamma_v-1=8.1\times10^{-6}$ at 20\,kAU); G10, through the low-surface-brightness discs and the HI-rich ultra-diffuse galaxies ($-0.73$ and $-0.65$\,dex); G11, KiDS lensing at 0.5 to 1.1\,Mpc (short by +0.142 / +0.139\,dex with rule 6's layout at P9); and G13, the outer cluster shear (+4.41 with statistics only). G15 and G16 are not decided, and NOT DECIDED is not PASSES. Two constants are fitted, one integer is chosen by looking, and the stiffness P9 was chosen after the data. No registered prediction has come true. The theory is not closed.
 
 """
 tex = before(tex, "\\section{Our own estimates}", SEC15, "Section 15")
@@ -191,7 +195,7 @@ aud = before(aud, "NOTES = [\n", ARITH, "audit arithmetic")
 # ------------------------------------------------------------------ supplement builder
 sup = once(sup, "The shared checkout has diverged from origin",
            "Version 1.9 adds the items of its Section 15: the owner's decisions of 2026-12-03d (P9), 2026-12-04 (G8), 2026-12-07l and\n"
-           "2026-12-07n (G16) and 2026-12-08a; the frozen gate table ARA3 and the red teams RTG10 and RTG13; the relativistic statement RTS1;\n"
+           "2026-12-07n (G16) and 2026-12-08a; the frozen gate table ARA3, the G11a grades at P9 (FBR1, ISO1, OSK1, CRL1) and the red teams RTG10 and RTG13; the relativistic statement RTS1;\n"
            "the lanes EIM1-3, PSR1, RKZ4, RKZ5, MWH1, MWK2, PAL1, P4R1, TTA1, INV1 and RGE2; the completions CAN1, CAN2, FQ1, NLW1, FPP2, O6C1,\n"
            "SBC1 (with its note's deposit record SBN1) and RGR1; the closure ledgers CLX1 and CLX2; and the script that wrote this version's\n"
            "edits with its Lean certificate.\n"
@@ -207,6 +211,10 @@ V9P = '''
  "closure_2026_12_03/STF2_stiffness_head_to_head/RESULT.md",
  "closure_2026_12_03/RTG10_red_team_g10_rows",
  "closure_2026_12_03/RTG13_red_team_cluster_shear/RESULT.md",
+ "closure_2026_12_03/FBR1_form_b_rows_at_p9",
+ "closure_2026_12_03/ISO1_g11a_isolation_selection/RESULT.md",
+ "closure_2026_12_03/OSK1_outskirts_one_parameter/RESULT.md",
+ "closure_2026_12_03/CRL1_correlated_component_g11a/RESULT.md",
  "closure_2026_12_05/RTS1_relativistic_theory_specification",
  "closure_2026_12_07/EIM1_elliptical_imf_and_hot_gas_regrade",
  "closure_2026_12_07/EIM2_elliptical_outer_radii_data_reach",

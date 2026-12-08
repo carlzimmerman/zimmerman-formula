@@ -26,7 +26,7 @@
   FAILS printed beside); G16 added (12-07l) and read NOT DECIDED for form B (12-07n); 12-08a (record not closed; G10b
   canonical and G10d NOT DECIDED (RED TEAM), G10 still FAILS through G10c; the freeze lane and this kit).
 - **The relativistic statement** RTS1, with its audit (61 / 61 after decision 12-08a).
-- **Lanes that change or inform a gate:** RTG10, EIM1-3 (G10); RTG13, INV1 (G13); PSR1, RKZ4, RKZ5 (G16); MWH1, MWK2
+- **Lanes that change or inform a gate:** RTG10, EIM1-3 (G10); FBR1, ISO1, OSK1, CRL1 (G11, graded with rule 6 at P9); RTG13, INV1 (G13); PSR1, RKZ4, RKZ5 (G16); MWH1, MWK2
   (G12); PAL1, P4R1, TTA1 (G2 / G6); RGE2 (scorecard row 40).
 - **The candidate completions graded and closed (G0):** CAN1, CAN2, FQ1, NLW1, FPP2, O6C1, SBC1 (published as SBN1,
   DOI 10.5281/zenodo.24958265), RGR1.
@@ -41,7 +41,7 @@
 | G0 | rules 5 and 6 put in by hand; the clock's own flow delivers 1-7 % (2-12 % when seeded) of rule 6's charge |
 | G2 | form B predicts gamma_v - 1 = 8.1e-6 at 20 kAU: Newtonian |
 | G10 (through G10c) | AGC 114905 -0.73 dex, 105 HUDs -0.65 dex below form B (G10b canonical, G10d NOT DECIDED (RED TEAM) by 12-08a) |
-| G11 | G11a: the truncated halo at 0.5-1 Mpc short by 0.68-0.77 dex |
+| G11 | G11a with rule 6's layout at P9 (FBR1, central corner, after its double-count fix): 0.5-1.1 Mpc short by +0.142 / +0.139 dex (+6.2 / +6.0 sigma); 1.3-2.7 Mpc over by about 0.32 dex. (ARA3's 0.68-0.77 dex is KRR1's truncated halo, read before rule 6; corrected 2026-12-08 on a sibling session's note.) ISO1 FAILS / FAILS, OSK1 FIT INADEQUATE, CRL1 FAILS EVEN AT THE UPPER BOUND |
 | G13 | G13a: ZN4 +4.41 with statistics only, about +3.0 to +3.5 with systematics (RTG13: FAILS / FAILS) |
 
 NOT DECIDED: G15 (DR4 wide-binary label UNDECIDED, +2.19 / +2.75 sigma) and G16 (pulsars). NOT DECIDED is not PASSES.
