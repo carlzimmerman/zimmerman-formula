@@ -158,3 +158,39 @@ Paths are relative to the repo root.
 - K5's f = 0.001 twin: x0 is not given, and the expected PASS is not reachable at the 0.99519 line in this model at
   x0 = 1 or 0.5.
 - K3: whether w_c = 0 applies to the reference as well. Section 3 says the reference starts the same way, so it does.
+
+## Departure D1 (DEPARTURES.md), added 2026-12-08
+
+`--d1` puts D1 into effect exactly as written, and nothing more. The frozen stage-1 outputs (`pa21_stage1.*`) are left
+untouched.
+
+- `stage1 --d1 [--mutate]` writes `pa21_stage1_D1.out`, `pa21_stage1_D1.json` and `pa21_stage1_D1_MUTATE.out`.
+  - **K3:** only the a_i sub-tests (1.5 and 4 a_H) carry the 0.10 line. The w_c = 0 sub-test is still printed but is no
+    longer a READY line.
+  - **K5:** three twins, all at x0 = 1. f = 2e-4 must read PASS, f = 0.001 must read UNDECIDED, f = 0.5 must read FAIL.
+  - **MUTATE:** as before (fermion pressure off).
+- `stage2 --d1` needs `pa21_stage1_D1.json` READY and writes `pa21_stage2.out` and `pa21_stage2.json`.
+  - Every word it prints carries "under D1". Each footing's first line reads "frozen word NOT EVALUABLE (stage 1 as
+    frozen NOT READY: K3, K5); reading under D1: ...".
+  - **Start row (new):** grader A's word is recomputed with w_c = 0 at the start, for the mix and the reference alike,
+    for every graded A case: central, x_max, x0 = 0.1 and SMOOTH. A-lenient is left out because it has its own start
+    at a = 1e-3. A word that changes reads FRAGILE (START), and that is also appended to the A robustness word.
+  - **`lean_ints`:** keeps the earlier entries and adds `A_word_code` (FAIL 0, UNDECIDED 1, PASS 2) and a `start_row`
+    entry: the central case's bins and T^2(k5) times 1e6 (dn / up), plus word codes per case for both starts.
+- `stage2` without `--d1` still refuses, because the frozen `pa21_stage1.json` is NOT READY.
+- `stage2 --d1 --dry` (planted f = 0.5, x0 = 1) writes only `pa21_dry_D1.out`. It was run once to exercise the new code.
+
+Stage 1 under D1 reads **READY** on both footings: K0 to K5 pass. The a_i sub-tests change T^2 by 0.000, and the w_c = 0
+sub-test, printed only, by 0.130. The K5 twins:
+
+| twin (x0 = 1) | canonical | alt | must read |
+|---|---|---|---|
+| f = 2e-4 | PASS: bins 0.99849 to 0.99893, T^2(k5) 0.99843 / 0.99841 | PASS: T^2(k5) 0.99842 / 0.99841 | PASS |
+| f = 0.001 | UNDECIDED: T^2(k5) 0.99215 / 0.99207 | UNDECIDED: T^2(k5) 0.99214 / 0.99206 | UNDECIDED |
+| f = 0.5 | FAIL | FAIL | FAIL |
+
+MUTATE under D1: all twins read PASS, K5 fails and the stage reads NOT READY, so the mutation **BITES**.
+
+Stage 1 under D1: 43 s wall, peak RSS 0.66 GB (MUTATE 36 s, 0.64 GB).
+
+Stage 2 has not been run in any graded form.

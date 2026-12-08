@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """PA21: the forest row for a mixed cold amount (PA20's hot fermion daughters as need / 5.41 of the cold amount, the cold
 field as the rest), read through the record's two forest graders (CRITERIA.md, committed alone before this file).
-Usage: OMP_NUM_THREADS=1 nice python3 -I -B pa21.py stage1 [--mutate] | stage2 [--dry]
+Usage: OMP_NUM_THREADS=1 nice python3 -I -B pa21.py stage1 [--d1] [--mutate] | stage2 [--d1] [--dry]
+--d1 applies DEPARTURES.md D1 (K3's w_c = 0 sub-test moved to a stage-2 robustness row; K5's PASS twin at f = 2e-4), with
+its own outputs (pa21_stage1_D1.*); stage 2 under D1 needs pa21_stage1_D1.json READY and labels every word "under D1".
 Stage 1 = controls K0 to K5 only (no number at PA20's share). Stage 2 runs once and refuses to run again.
 --dry substitutes the planted case f = 0.5, x0 = 1 for PA20's share and the central x0 and writes only pa21_dry.out.
 Other lanes' code is loaded from its source at pinned sha256, never re-typed; no lane is re-run; nothing is fetched.
@@ -321,11 +323,12 @@ def gradeB(B, T):
                 r_min=e["r_min"], r_max=e["r_max"])
 
 # ================================================================== stage 1
-def stage1(mutate):
+def stage1(mutate, d1=False):
     global MUT_CH0
     MUT_CH0 = mutate
     P(BANNER)
-    P(f"PA21 stage 1 (controls K0 to K5){' MUTATE: the fermions pressure switched off (c_h = 0)' if mutate else ''}. {KAPPA}")
+    P(f"PA21 stage 1 (controls K0 to K5){' UNDER DEPARTURE D1 (DEPARTURES.md)' if d1 else ''}{' MUTATE: the fermions pressure switched off (c_h = 0)' if mutate else ''}. {KAPPA}")
+    if d1: P("D1: K3's a_i sub-tests keep the 0.10 line, its w_c = 0 sub-test is printed only (a stage-2 robustness row); K5: f = 2e-4 -> PASS, f = 0.001 -> UNDECIDED, f = 0.5 -> FAIL (all x0 = 1).")
     P("No number at PA20's share is computed or printed here; planted cases only (f = 0.5, x0 = 1; f = 0.001); grader B only with T = 1 and FRZ1's 3 keV cut-off.")
     ck = {}; info = {}
     # ---------------- K0
@@ -450,8 +453,14 @@ def stage1(mutate):
         k3rows[foot] = rows
         P(f"K3 [{foot}] planted f = 0.5, x0 = 1 (not a graded case): base T^2 bins z3 {np.round(base[0]['3'], 4).tolist()}, z2 {np.round(base[0]['2'], 4).tolist()}, "
           f"k5 z3/z2 {base[1]['3']:.4f}/{base[1]['2']:.4f}; largest relative change: " + "; ".join(f"{k} {v:.3f}" for k, v in rows.items()) + f"  {el()}")
-    ck["K3"] = dict(pass_=bool(k3 < 0.10), max_rel=k3, line=0.10, rows=k3rows)
-    P(f"K3 start: largest relative change of T^2 at the bins {k3:.3f} (line 0.10) -> {'PASS' if ck['K3']['pass_'] else 'FAIL'}")
+    k3ai = max(v for f in FOOTS for l, v in k3rows[f].items() if l.startswith("a_i"))
+    k3wc = max(k3rows[f]["w_c = 0 at start"] for f in FOOTS)
+    if d1:
+        ck["K3"] = dict(pass_=bool(k3ai < 0.10), max_rel_a_i=k3ai, line=0.10, w_c0_printed_not_a_line=k3wc, rows=k3rows, departure="D1")
+        P(f"K3 start under D1: a_i sub-tests largest relative change {k3ai:.3f} (line 0.10); w_c = 0 sub-test {k3wc:.3f} (printed, not a READY line) -> {'PASS' if ck['K3']['pass_'] else 'FAIL'}")
+    else:
+        ck["K3"] = dict(pass_=bool(k3 < 0.10), max_rel=k3, line=0.10, rows=k3rows)
+        P(f"K3 start: largest relative change of T^2 at the bins {k3:.3f} (line 0.10) -> {'PASS' if ck['K3']['pass_'] else 'FAIL'}")
 
     # ---------------- K5: twins on A
     k5r = {}
@@ -460,9 +469,19 @@ def stage1(mutate):
         t2 = runA(X, model(oA, 0.001, x0=1.0, zF1=zF[foot], b2=pa20.b2_f), RA)
         k5r[foot] = dict(f05_x0_1=t1[2], f0001_x0_1=t2[2], f0001_worst_bin=min(v for z in t2[0] for v in t2[0][z]),
                          f0001_T2k5=[t2[1]["3"], t2[1]["2"]], f05_T2k5=[t1[1]["3"], t1[1]["2"]])
-        P(f"K5 [{foot}] planted f = 0.5, x0 = 1 reads {t1[2]} (must FAIL); planted f = 0.001, x0 = 1 reads {t2[2]} (must PASS; "
+        P(f"K5 [{foot}] planted f = 0.5, x0 = 1 reads {t1[2]} (must FAIL); planted f = 0.001, x0 = 1 reads {t2[2]} (must {'UNDECIDED under D1' if d1 else 'PASS'}; "
           f"bins {min(v for z in t2[0] for v in t2[0][z]):.5f}-{max(v for z in t2[0] for v in t2[0][z]):.5f}, T^2(k5) z3/z2 {t2[1]['3']:.5f}/{t2[1]['2']:.5f} vs 0.99519)  {el()}")
-    ck["K5"] = dict(pass_=bool(all(k5r[f]["f05_x0_1"] == "FAIL" and k5r[f]["f0001_x0_1"] == "PASS" for f in FOOTS)), rows=k5r)
+    if d1:
+        for foot in FOOTS:
+            t4 = runA(X, model(oA, 2e-4, x0=1.0, zF1=zF[foot], b2=pa20.b2_f), RA)
+            k5r[foot].update(f2e4_x0_1=t4[2], f2e4_worst_bin=min(v for z in t4[0] for v in t4[0][z]), f2e4_largest_bin=max(v for z in t4[0] for v in t4[0][z]),
+                             f2e4_T2k5=[t4[1]["3"], t4[1]["2"]])
+            P(f"K5 under D1 [{foot}] planted f = 2e-4, x0 = 1 reads {t4[2]} (must PASS; bins {k5r[foot]['f2e4_worst_bin']:.5f}-{k5r[foot]['f2e4_largest_bin']:.5f}, "
+              f"T^2(k5) z3/z2 {t4[1]['3']:.5f}/{t4[1]['2']:.5f} vs 0.99519); f = 0.001 reads {k5r[foot]['f0001_x0_1']} (must UNDECIDED); f = 0.5 reads {k5r[foot]['f05_x0_1']} (must FAIL)")
+        ck["K5"] = dict(pass_=bool(all(k5r[f]["f05_x0_1"] == "FAIL" and k5r[f]["f0001_x0_1"] == "UNDECIDED" and k5r[f]["f2e4_x0_1"] == "PASS" for f in FOOTS)),
+                        rows=k5r, departure="D1")
+    else:
+        ck["K5"] = dict(pass_=bool(all(k5r[f]["f05_x0_1"] == "FAIL" and k5r[f]["f0001_x0_1"] == "PASS" for f in FOOTS)), rows=k5r)
     for foot in FOOTS:                                                     # information: the f = 0.001 twin at the central x0 = 0.5 (not the control)
         t3 = runA(X, model(oA, 0.001, x0=0.5, zF1=zF[foot], b2=pa20.b2_f), RA)
         info[f"K5_f0001_x0_0.5_{foot}"] = dict(word=t3[2], worst_bin=min(v for z in t3[0] for v in t3[0][z]), T2k5=[t3[1]["3"], t3[1]["2"]])
@@ -515,12 +534,14 @@ def stage1(mutate):
     if mutate: P("MUTATE: with the fermions' pressure off the planted f = 0.5 twin must read PASS and the stage NOT READY: "
                  + ("BITES" if (not ready and all(k5r[f]["f05_x0_1"] == "PASS" for f in FOOTS)) else "DOES NOT BITE"))
     P(f"wall {time.time() - T0:.0f} s, peak RSS {rss_gb():.2f} GB. {KAPPA}")
+    sfx = "_D1" if d1 else ""
     if mutate:
-        open(os.path.join(HERE, "pa21_stage1_MUTATE.out"), "w").write("\n".join(OUT) + "\n")
+        open(os.path.join(HERE, f"pa21_stage1{sfx}_MUTATE.out"), "w").write("\n".join(OUT) + "\n")
     else:
-        J = dict(banner=BANNER, lane="PA21", stage=1, ready=ready, checks=ck, info=info, omega_r=OMR, wall_s=time.time() - T0, peak_rss_GB=rss_gb(), kappa=KAPPA)
-        json.dump(J, open(os.path.join(HERE, "pa21_stage1.json"), "w"), indent=1, default=float)
-        open(os.path.join(HERE, "pa21_stage1.out"), "w").write("\n".join(OUT) + "\n")
+        J = dict(banner=BANNER, lane="PA21", stage=1, departure="D1" if d1 else None, ready=ready, checks=ck, info=info, omega_r=OMR,
+                 wall_s=time.time() - T0, peak_rss_GB=rss_gb(), kappa=KAPPA)
+        json.dump(J, open(os.path.join(HERE, f"pa21_stage1{sfx}.json"), "w"), indent=1, default=float)
+        open(os.path.join(HERE, f"pa21_stage1{sfx}.out"), "w").write("\n".join(OUT) + "\n")
 
 # ================================================================== stage 2
 LIMITS = ["Not blind: the expected word is stated in CRITERIA.md section 7.",
@@ -533,10 +554,13 @@ LIMITS = ["Not blind: the expected word is stated in CRITERIA.md section 7.",
 def ints(v, scale):
     return dict(dn=int(math.floor(v * scale)), up=int(math.ceil(v * scale)))
 
-def stage2(dry):
+WCODE = {"FAIL": 0, "UNDECIDED": 1, "PASS": 2}
+def stage2(dry, d1=False):
+    U = (lambda w: f"{w} under D1") if d1 else (lambda w: w)
     P(BANNER)
-    P(f"PA21 stage 2{' DRY (planted f = 0.5, x0 = 1 substituted; NOT the graded run)' if dry else ' (graded run, once)'}. {KAPPA}")
-    s1p = os.path.join(HERE, "pa21_stage1.json"); s2p = os.path.join(HERE, "pa21_stage2.json")
+    P(f"PA21 stage 2{' DRY (planted f = 0.5, x0 = 1 substituted; NOT the graded run)' if dry else ' (graded run, once)'}{' UNDER DEPARTURE D1' if d1 else ''}. {KAPPA}")
+    s1p = os.path.join(HERE, "pa21_stage1_D1.json" if d1 else "pa21_stage1.json"); s2p = os.path.join(HERE, "pa21_stage2.json")
+    if d1: P("Frozen word NOT EVALUABLE (stage 1 as frozen NOT READY: K3, K5); every word below is the reading under D1 (DEPARTURES.md).")
     s1ready = os.path.exists(s1p) and bool(json.load(open(s1p)).get("ready"))
     if not s1ready and not dry: sys.exit("stage 1 is not READY: no stage 2.")
     if dry: P(f"(dry run of the stage-2 code on planted inputs; stage 1 reads {'READY' if s1ready else 'NOT READY'}; nothing here is graded)")
@@ -545,12 +569,13 @@ def stage2(dry):
     if bad or badp: sys.exit("a pin does not match: no word.")
     X, _ = load_x22(); pa20, J20 = load_pa20(); pf = J20["per_foot"]; b2 = pa20.b2_f
     oA = omA(X); RA = refA(X); RAlen = refA(X, start="lenient")
-    R = dict(banner=BANNER, lane="PA21", stage=2, dry=dry, kappa=KAPPA, per_foot={}, lean_ints={}, limits=LIMITS)
+    R = dict(banner=BANNER, lane="PA21", stage=2, dry=dry, departure="D1" if d1 else None, kappa=KAPPA, per_foot={}, lean_ints={}, limits=LIMITS,
+             frozen_word="NOT EVALUABLE (stage 1 as frozen NOT READY: K3, K5)" if d1 else None)
     for foot in FOOTS:
         share = 0.5 if dry else float(pf[foot]["share"]); zF1 = float(pf[foot]["one_plus_zF"]); xmax = float(pf[foot]["x_max"])
         xc = 1.0 if dry else 0.5
         D = dict(share=share, x0_central=xc, one_plus_zF=zF1, x_max=xmax)
-        mk = lambda f, x0, birth="INHERIT", start="rad": model(oA, f, x0=x0, zF1=zF1, b2=b2, birth=birth, start=start)
+        mk = lambda f, x0, birth="INHERIT", start="rad", wc0=1.0: model(oA, f, x0=x0, zF1=zF1, b2=b2, birth=birth, start=start, wc0=wc0)
         # ---- A
         A = {}
         for lab, (x0, birth) in (("central", (xc, "INHERIT")), ("x_max", (xmax, "INHERIT")), ("x0_0.1", (0.1, "INHERIT")), ("SMOOTH", (xc, "SMOOTH"))):
@@ -560,13 +585,25 @@ def stage2(dry):
         tb, tk, w = runA(X, mk(share, xc, "INHERIT", "lenient"), RAlen)
         A["lenient"] = dict(word=w, bins_z3=tb["3"], bins_z2=tb["2"], T2k5={"3": tk["3"], "2": tk["2"]}, worst_bin=min(tb["3"] + tb["2"]))
         wa = A["central"]["word"]; diff = [l for l in ("x_max", "x0_0.1", "SMOOTH") if A[l]["word"] != wa]
-        D["A"] = A; D["A_word"] = f"FOREST (LINEAR PROXY): {wa}"; D["A_robust"] = "ROBUST" if not diff else "FRAGILE (" + ", ".join(diff) + ")"
+        D["A"] = A; D["A_word"] = U(f"FOREST (LINEAR PROXY): {wa}"); D["A_robust"] = U("ROBUST" if not diff else "FRAGILE (" + ", ".join(diff) + ")")
+        if d1:                                                          # D1's start row: w_c = 0 at the start, mix and reference alike, every graded A case
+            RA0 = refA(X); RA0["wc0"] = 0.0; ST = {}
+            for lab in ("central", "x_max", "x0_0.1", "SMOOTH"):
+                tb0, tk0, w0 = runA(X, mk(share, A[lab]["x0"], A[lab]["birth"], wc0=0.0), RA0)
+                ST[lab] = dict(word=w0, changed=w0 != A[lab]["word"], bins_z3=tb0["3"], bins_z2=tb0["2"], T2k5={"3": tk0["3"], "2": tk0["2"]}, worst_bin=min(tb0["3"] + tb0["2"]))
+            chg = [l for l in ST if ST[l]["changed"]]
+            D["A_start_row"] = ST; D["A_start"] = U("FRAGILE (START: " + ", ".join(chg) + ")" if chg else "NOT MOVED BY THE START (w_c = 0)")
+            if chg: D["A_robust"] = U(("ROBUST" if not diff else "FRAGILE (" + ", ".join(diff) + ")") + "; FRAGILE (START)")
         P(f"\n[{foot}] f = {share:.4f}, x0 = {xc}, 1 + z_F = {zF1:.1f}, x_max = {xmax:.4f}")
-        P(f"[{foot}] A {D['A_word']}, {D['A_robust']}: worst bin {A['central']['worst_bin']:.6f}, T^2(k5) z3/z2 {A['central']['T2k5']['3']:.6f}/{A['central']['T2k5']['2']:.6f}")
+        P(f"[{foot}] A {D['A_word']}; {D['A_robust']}: worst bin {A['central']['worst_bin']:.6f}, T^2(k5) z3/z2 {A['central']['T2k5']['3']:.6f}/{A['central']['T2k5']['2']:.6f}")
         P(f"[{foot}]   bins z3 {np.round(A['central']['bins_z3'], 6).tolist()}; z2 {np.round(A['central']['bins_z2'], 6).tolist()}")
         for l in ("x_max", "x0_0.1", "SMOOTH"):
-            P(f"[{foot}]   {l}: {A[l]['word']} (worst bin {A[l]['worst_bin']:.6f}, T^2(k5) z3/z2 {A[l]['T2k5']['3']:.6f}/{A[l]['T2k5']['2']:.6f})")
-        P(f"[{foot}] A-lenient (start a = 1e-3, fermions smooth then): {A['lenient']['word']} (worst bin {A['lenient']['worst_bin']:.6f}, T^2(k5) z3/z2 "
+            P(f"[{foot}]   {l}: {U(A[l]['word'])} (worst bin {A[l]['worst_bin']:.6f}, T^2(k5) z3/z2 {A[l]['T2k5']['3']:.6f}/{A[l]['T2k5']['2']:.6f})")
+        if d1:
+            for l, v in D["A_start_row"].items():
+                P(f"[{foot}]   start row (w_c = 0) {l}: {U(v['word'])}{' (CHANGED)' if v['changed'] else ''} (worst bin {v['worst_bin']:.6f}, T^2(k5) z3/z2 {v['T2k5']['3']:.6f}/{v['T2k5']['2']:.6f})")
+            P(f"[{foot}] A start row: {D['A_start']}")
+        P(f"[{foot}] A-lenient (start a = 1e-3, fermions smooth then): {U(A['lenient']['word'])} (worst bin {A['lenient']['worst_bin']:.6f}, T^2(k5) z3/z2 "
           f"{A['lenient']['T2k5']['3']:.6f}/{A['lenient']['T2k5']['2']:.6f})  {el()}")
         # ---- B
         B = load_B(foot); oBf = omB(B)
@@ -574,11 +611,13 @@ def stage2(dry):
         RR = ref_rows(B, model(oBf, 0.0, cs=lambda a: 0.0, af=None))
         T, _ = T_grid(B, mkB(share, xc), RR); gB = gradeB(B, T)
         D["B"] = gB
-        P(f"[{foot}] B1 {gB['B1_word']} (1D ratio {gB['r_min']:.4f}-{gB['r_max']:.4f}); B2 {gB['B2_word']} (refit {gB['B2']:.3f}; max |A-1| {gB['B2_max_absA_minus1']:.3f}, "
+        if d1: gB["B1_word"] = U(gB["B1_word"]); gB["B2_word_D1"] = U(gB["B2_word"])
+        P(f"[{foot}] B1 {gB['B1_word']} (1D ratio {gB['r_min']:.4f}-{gB['r_max']:.4f}); B2 {U(gB['B2_word'])} (refit {gB['B2']:.3f}; max |A-1| {gB['B2_max_absA_minus1']:.3f}, "
           f"|alpha| {gB['B2_max_abs_alpha']:.3f}, |dR| {gB['B2_max_abs_dR']:.3f}; honesty {'OK' if gB['B2_honest'] else gB['B2_violations']})  {el()}")
         if wa == "FAIL" and gB["B2_word"].startswith("FAILS AFTER REFIT"): fl = "THE MIXED COLD AMOUNT FAILS THE FOREST ROW ON BOTH GRADERS"
         elif wa == "PASS" and gB["B2_word"] == "PASSES AFTER REFIT": fl = "THE MIXED COLD AMOUNT PASSES THE FOREST ROW ON BOTH GRADERS (not a candidate word: PA20's other rows stand)"
         else: fl = "NOT DECIDED (the two graders, as read)"
+        if d1: fl = f"frozen word NOT EVALUABLE (stage 1 as frozen NOT READY: K3, K5); reading under D1: {fl}"
         D["first_line"] = fl
         P(f"[{foot}] FIRST LINE: {fl}")
         # ---- I1
@@ -588,7 +627,7 @@ def stage2(dry):
             if abs(f - share) < 1e-15: I1[f"{f:.6g}"] = dict(A=wa, B1=gB["B1"], B2=gB["B2"], B2_word=gB["B2_word"]); continue
             tb, tk, w = runA(X, mk(f, xc), RA); Tf, _ = T_grid(B, mkB(f, xc), RR); g_ = gradeB(B, Tf)
             I1[f"{f:.6g}"] = dict(A=w, worst_bin=min(tb["3"] + tb["2"]), T2k5=tk, B1=g_["B1"], B2=g_["B2"], B2_word=g_["B2_word"])
-            P(f"[{foot}] I1 f = {f:.4g}: A {w}; B1 {g_['B1']:.3f}; B2 {g_['B2_word']}  {el()}")
+            P(f"[{foot}] I1 f = {f:.4g}: A {U(w)}; B1 {g_['B1']:.3f}; B2 {U(g_['B2_word'])}  {el()}")
         fs = sorted(float(k) for k in I1)
         def largest(pred): ok = [f for f in fs if pred(I1[f"{f:.6g}"])]; return max(ok) if ok else None
         I1s = dict(grid=I1, A_PASS=largest(lambda r: r["A"] == "PASS"), A_notFAIL=largest(lambda r: r["A"] != "FAIL"),
@@ -618,8 +657,8 @@ def stage2(dry):
                 tb, tk, w = runA(X, mk(share, x0, birth), RA); row[f"A_{birth}"] = dict(word=w, worst_bin=min(tb["3"] + tb["2"]), T2k5=tk)
             g_ = gradeB(B, T_grid(B, mkB(share, x0), RR)[0]); row["B_INHERIT"] = g_
             I2[f"{x0:g}"] = row
-            P(f"[{foot}] I2 x0 = {x0:g} (decay ends at 1 + z = {x0 * zF1:.1f}): A INHERIT {row['A_INHERIT']['word']} (T^2(k5) z3 {row['A_INHERIT']['T2k5']['3']:.5f}), "
-              f"SMOOTH {row['A_SMOOTH']['word']}; B1 {g_['B1']:.3f}; B2 {g_['B2_word']}  {el()}")
+            P(f"[{foot}] I2 x0 = {x0:g} (decay ends at 1 + z = {x0 * zF1:.1f}): A INHERIT {U(row['A_INHERIT']['word'])} (T^2(k5) z3 {row['A_INHERIT']['T2k5']['3']:.5f}), "
+              f"SMOOTH {U(row['A_SMOOTH']['word'])}; B1 {g_['B1']:.3f}; B2 {U(g_['B2_word'])}  {el()}")
         D["I2"] = I2
         # ---- I3 (grader B's per-footing constants; central x0)
         af = 1.0 / (xc * zF1); hB = B["pr"]["h"]
@@ -654,9 +693,16 @@ def stage2(dry):
         cA = A["central"]
         R["lean_ints"][foot] = dict(**{f"bin{i}_z3": ints(v, 1e6) for i, v in enumerate(cA["bins_z3"])}, **{f"bin{i}_z2": ints(v, 1e6) for i, v in enumerate(cA["bins_z2"])},
                                     k5_z3=ints(cA["T2k5"]["3"], 1e6), k5_z2=ints(cA["T2k5"]["2"], 1e6), B1=ints(gB["B1"], 1e3), B2=ints(gB["B2"], 1e3),
-                                    B2_honest=bool(gB["B2_honest"]))
+                                    B2_honest=bool(gB["B2_honest"]), A_word_code=WCODE[wa])
+        if d1:
+            s0 = D["A_start_row"]["central"]
+            R["lean_ints"][foot]["start_row"] = dict(**{f"bin{i}_z3": ints(v, 1e6) for i, v in enumerate(s0["bins_z3"])},
+                                                     **{f"bin{i}_z2": ints(v, 1e6) for i, v in enumerate(s0["bins_z2"])},
+                                                     k5_z3=ints(s0["T2k5"]["3"], 1e6), k5_z2=ints(s0["T2k5"]["2"], 1e6),
+                                                     word_codes={l: dict(frozen_start=WCODE[A[l]["word"]], w_c0=WCODE[v["word"]]) for l, v in D["A_start_row"].items()})
         R["per_foot"][foot] = D
         del B; gc.collect()
+    R["lean_ints"]["word_codes"] = WCODE
     R["lean_ints"]["lines"] = dict(bin_low=500000, k5_low=900000, pass_low=800000, pass_high=1200000, k5_pass=995190, bin_high=2000000, dchi2=4000,
                                    note="dn = floor(value x scale), up = ceil(value x scale): use dn for 'above a line' claims, up for 'below a line' claims")
     P("\nFIRST LINES: " + " | ".join(f"{f}: {R['per_foot'][f]['first_line']}" for f in FOOTS))
@@ -664,13 +710,13 @@ def stage2(dry):
     P(f"wall {time.time() - T0:.0f} s, peak RSS {rss_gb():.2f} GB. {KAPPA}")
     R["wall_s"] = time.time() - T0; R["peak_rss_GB"] = rss_gb()
     if dry:
-        open(os.path.join(HERE, "pa21_dry.out"), "w").write("\n".join(OUT) + "\n")
+        open(os.path.join(HERE, "pa21_dry_D1.out" if d1 else "pa21_dry.out"), "w").write("\n".join(OUT) + "\n")
     else:
         json.dump(R, open(s2p, "w"), indent=1, default=float)
         open(os.path.join(HERE, "pa21_stage2.out"), "w").write("\n".join(OUT) + "\n")
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a[:1] == ["stage1"]: stage1("--mutate" in a)
-    elif a[:1] == ["stage2"]: stage2("--dry" in a)
+    if a[:1] == ["stage1"]: stage1("--mutate" in a, "--d1" in a)
+    elif a[:1] == ["stage2"]: stage2("--dry" in a, "--d1" in a)
     else: sys.exit(__doc__)
