@@ -6,6 +6,24 @@ asap"). It refreshes CLX1 (`closure_2026_12_07/CLX1_closure_ledger/`, origin 2ff
 Every answer is the owner's. A word changes only by a dated owner decision file, committed alone. kappa = 1/2 and
 5.41 are FITTED. The footings are never pooled. Adopts nothing.
 
+## CORRECTION (2026-12-08, after commit 504e7a0968; the text below is kept as written)
+
+Section 2's G11a row is wrong in two places:
+- its deciding number ("short by 0.68-0.77 dex at 0.5-1 Mpc");
+- "rule 6's layout has never been graded on KiDS" (copied from ARA3 TABLE item 6, written before these lanes landed).
+
+Both describe KRR1's truncated halo, before rule 6. **G11a WITH rule 6 at P9 is graded and FAILS on both footings**:
+- FBR1 (`closure_2026_12_03/FBR1_form_b_rows_at_p9/RESULT.md`, `fbr1_g11a_audit.out`); ISO1 (isolation-conditioned
+  inputs); OSK1 (one outskirts multiplier: FIT INADEQUATE, m-hat 1.45, chi2 131 / 48); CRL1 (fails even at its upper
+  bound).
+- 0.5-1.1 Mpc is short by +0.077 / +0.074 dex (+3.3 / +3.2 sigma) at the central corner, +0.139 to +0.145 (+6 sigma)
+  after FBR1's A2 double-count fix, and +0.139 / +0.135 at the favourable corner.
+- 1.3-2.7 Mpc is over-predicted (-0.67 central, about -0.32 after the fix). That group depends on the neighbour term;
+  with a two-halo term it reads +0.14. The inner three groups sit within about 2 sigma.
+
+So G11a is a radial-SHAPE fail: too little lensing mass at 0.5-1.1 Mpc in every corner. It is not an ungraded row.
+KO3 (landed: instrument NOT REPAIRED, row 12 NO POWER) does not change it. No word changes.
+
 ## 1. What "closure" can mean today
 
 CLX1's charter draft (`CLOSURE_CHARTER_DRAFT.md`, section 2) names three end states:
