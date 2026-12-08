@@ -1,0 +1,24 @@
+== Stage A ==
+  KS1: PASS  q = 0: Phi = (1 + m F^2) phi_N and K_kin = w F^2 k^2 (SFR1)
+  KS2: PASS  P^2 member: K = -(F2*delta*w + F2*w + delta)/(F2*delta*w + delta - 1); Phi/phi_N = -(F2*m + 1)/(F2*delta*m + delta - 1) (JPK1 A1, A3)
+  KS3: PASS  E^2 member: Phi/phi_N = F2*m + 1 (exact); its K = F2*w, at F = 0: 0
+  (P - c chi)^2 member: Phi/phi_N = (F2*m + c**2*delta + 1)/(-F2*delta*m + 2*c*delta - delta + 1); d/dm = 0: False
+  KS4 symbolic K built (Schur complement of the general quadratic form)
+  KS4: PASS  200 random draws, max rel. err 1.8e-13
+  [progress] controls done
+
+(S) on the F = 0 slice, n = 0: Phi/phi_N = s0 (1 + M) identically in M
+  branch {s0: 0, u_CC: 0, u_CE: 1/2, u_EE: 0}
+    full (S) with v = 0: True; K/k^2 = -1
+    K0 = -1; reduces to K0 + (1+K0) w F^2 with s0 = 1 + K0: True
+  branch {s0: -u_PE*(u_PE + 2*u_PP)/((2*u_PC - 1)*(u_PE + u_PP)**2), u_CC: 0, u_CE: (u_PC*u_PE + u_PP)/(u_PE + 2*u_PP), u_EE: u_PE**2/u_PP}
+    full (S) with v = 0: True; K/k^2 = -(F2*u_PE**2*w + 2*F2*u_PE*u_PP*w + 2*u_PC*u_PE**2 + 4*u_PC*u_PE*u_PP + 2*u_PC*u_PP**2 - u_PP**2)/((2*u_PC - 1)*(u_PE + u_PP)**2)
+    K0 = -(2*u_PC*u_PE**2 + 4*u_PC*u_PE*u_PP + 2*u_PC*u_PP**2 - u_PP**2)/((2*u_PC - 1)*(u_PE + u_PP)**2); reduces to K0 + (1+K0) w F^2 with s0 = 1 + K0: True
+  concrete member {'PP': 1e-12, 'PC': 1e-06, 'CC': 0.0, 'PE': 9.99e-10, 'CE': 0.5, 'EE': 0.0}: Phi/(phi_N(1+FmF)) = 0; K0 = -1.000e+00; K > 0 on F in [0,1] at both w: False
+
+(S) on the F = 0 slice, n >= 1: identically in M and in s (D2)
+  branch {s0: 1, u_CC: 0, u_CE: 0, u_PC: 0, u_PE: 0, u_PP: 0}: K0(s) = 0
+  a nonzero unfiltered floor in some branch: False  (same algebra for n = 1 and n = 2: s = (k ell_*)^(2n))
+
+Stage A word: NO STATIC-EXACT FLOOR IN THIS FAMILY; passing by n: {'0': 0, '1': 0, '2': 0}
+exit 0
