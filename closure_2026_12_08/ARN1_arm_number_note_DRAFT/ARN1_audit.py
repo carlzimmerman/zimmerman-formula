@@ -56,7 +56,7 @@ def main():
     for n in os.listdir(HERE):
         if n.endswith((".py", ".tex", ".json", ".md", ".txt", ".out")):
             s = open(os.path.join(HERE, n), errors="ignore").read()
-            if "/" + "Users/" in s or re.search(r"[\w.]+@[\w-]+\.[a-z]{2,}", s.replace("noreply@anthropic.com", "")): hits.append(n)
+            if "/" + "Users/" in s or re.search("carl" + "z", s, re.I) or re.search(r"[\w.]+@[\w-]+\.[a-z]{2,}", s.replace("noreply@anthropic.com", "")): hits.append(n)
     P(f"A5 hygiene: {hits or 'clean'} -> {'PASS' if not hits else 'FAIL'}"); ok &= not hits
     txt = ""
     if shutil.which("pdftotext"):
