@@ -1,0 +1,26 @@
+HSK1 sym; kappa = 1/2 and 5.41 FITTED; footings never pooled; changes no gate word; adopts nothing
+
+== KW: W_Q closed form against quadrature; W_Q' = 2 g (nu - 1)
+KW PASS: closed form vs quadrature max rel 5.6e-13 (line 1e-10); W_Q' vs 2 g (nu-1) by central difference 2.3e-08 (line 1e-6)
+
+== The NR Euler-Lagrange equations of HSK-A (sympy, 3D)
+   chi's equation has S' terms (via grad S): True
+   chi's equation: terms with S' (through grad S = S' grad sigma / sigma*) carry d^2 chi: False
+   sigma's equation contains S' W (the back-reaction): True
+
+== a1: principal symbols (high k) of the static Hessian in (chi, sigma)
+   value key: k^2-normalised top-order symbol [[A*S, 0], [0, 1]] (S, A >= 0): non-negative in every direction
+   exact w0 against a central difference (y 1e-3 to 1e3): max rel 1.4e-04
+a1_value_key PASS: value key: top symbol diag(S A, 1), cross term O(k); min over y of the law's A components 1.000e-16 > 0
+K2 PASS: TWA1's step: s''(1/4) = -9.2169 (TWA1 -9.217, line 1e-3); C5 tide key k^4 symbol on the cone sin^2 theta = 2/3, max over u in (0,1): -4.1314e-39 (< 0 at every u)
+
+== MUTATE: the key made a second-derivative one, sigma's own tide K_sigma = sqrt(2/3 X^TF.X^TF), X = D D sigma
+   tide-of-sigma key: k^4 symbol / W on its own cone (dK = 0), max over n: -1.1103e-01; value key: no k^4 term (0)
+MUTATE PASS: a1 turns negative for the second-derivative key (max on the cone -1.110e-01 < 0); the value key's top symbol stays diag(S A, 1)
+
+== a2: degrees of freedom
+   sigma carries only D (no time derivative in the khronon frame) and the key is sigma's value: sigma is a constraint, like chi.
+   Count: graviton 2 + khronon 1 (as C5); sigma and chi constrained. No extra DOF.
+chi_eq_no_double_divergence PASS: the value key puts no S' x d^2 chi term in chi's equation (TWA1's double-divergence shell term absent)
+
+failed checks: 0 []; wall 1 s; peak RSS 0.121 GB
