@@ -53,7 +53,7 @@ the one he published, on a sky that is Newtonian.
 |---|---|
 | K0: the mock tail matches his published tail in all ten bins | PASS (largest miss 1.0e-4) |
 | K1: ours at A = 0 recovers Newton | PASS (0.9950 / 0.9933, se 0.008) |
-| K2: his C at A = 0 within 0.02 of 1 above 850 AU | **FAIL**: widest bin 0.979 (seed mean 0.9862, 0.979 in the last two bins) |
+| K2: his C at A = 0 within 0.02 of 1 above 850 AU | **FAIL**: widest bin 0.979 (three-seed mean; the next bin in is 0.986) |
 | K4: the import reproduces EBM2's S2 cell exactly | PASS (C_wide 0.99291729..., n_U 713) |
 | MUTATE: added pairs take bound pairs' v~ | reads as required: D_o -0.0008 / -0.0017, D_h -0.0007. The shift is the tail's doing |
 | Lean | `EBM4.lean` exit 0; `EBM4_MUTATE.lean` exit 1 (certifies the as-computed codes) |
