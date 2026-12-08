@@ -1,0 +1,17 @@
+{
+ "go": "Carl's GO, 2026-12-08, verbatim: \"GO, fetch it\" (eRASS1 weak-lensing mass calibration only; text and tables, arxiv.org abs/html pages, nothing saved)",
+ "sources": {"Bulbul+24 catalogue": "2402.08452", "Grandis+24 DES Y3": "2402.08455", "Kleinebreil+24 KiDS-1000 / HSC": "2402.08456", "Ghirardini+24 cosmology": "2402.08458"},
+ "Q1": {"wl_calibrated": true,
+        "how": "Bulbul+24 sec 5.3: M500 from the count-rate - mass relation calibrated with the measured weak-lensing shear; per cluster the median over 1000 MCMC steps of Ghirardini+24's LCDM cosmology run (final posterior, not a preliminary relation); R500 from M500 at 500 rho_c (sec 5.2)",
+        "cosmology_text": "rho_c from the best-fit eROSITA count cosmology (text); Ghirardini+24 H0 prior N(67.77, 0.6), Omega_m 0.29 (+0.01 -0.02) eROSITA-only",
+        "cosmology_columns": "the catalogue's own M500, R500, z satisfy h 0.7000, Omega_m 0.3000 (scatter 0.0013, GS3 on 10,430 clusters); the route uses the columns as they are (frozen), the text/columns mismatch is stated"},
+ "Q2": {"rule": "largest combined stat+sys among the WL papers; KiDS preferred as G13a's shear is KiDS; parameter errors mapped to mass at fixed count rate, d ln M = - d ln A_X / B_X (the paper's own relation form, Ghirardini+24 eq 74-75; the mapping is ours)",
+        "KiDS_combined": {"A_X": [1.77, 0.42], "B_X": [1.68, 0.27], "sigma_M": 0.141, "source": "2402.08456 Table 2"},
+        "KiDS_systematic_only": "about 0.046-0.057 in ln M (Table 4 delta_b1, delta_b2 at z 0.24, 0.42)",
+        "HSC_combined": {"A_X": [0.77, 0.32], "B_X": [1.65, 0.34], "sigma_M": 0.25, "source": "2402.08456 Table 2", "note": "largest"},
+        "DES_combined": {"A_X": [0.88, 0.20], "B_X": [1.62, 0.14], "sigma_M": 0.14, "source": "2402.08455 sec 5.1.4"},
+        "joint_WL_plus_counts": {"A_X": [0.64, 0.06, 0.04], "B_X": [1.38, 0.04, 0.03], "sigma_M": "+0.045 / -0.068", "source": "2402.08458 Table 2"},
+        "KiDS_DES_tension_sigma": 2.7},
+ "sigma_M": 0.14,
+ "sigma_M_note": "graded: KiDS combined (preferred by the frozen rule); every alternative stated (joint 0.045-0.068, DES 0.14, HSC 0.25) is above the ~1 % that SHARED FAIL would need"
+}

@@ -10,6 +10,68 @@ decision.
 - Addendum `ADDENDUM_A1_CRITERIA.md` (origin aaf4e2f1af, committed alone) holds the record-only set and the grid.
 - kappa = 1/2 and 5.41 are FITTED. Footings are never pooled. The cold component of form B is cold dark energy.
 
+## Addendum A2 (graded, Carl's GO): the hydrostatic-free LCDM route on eRASS1's weak-lensing mass calibration
+Criteria `ADDENDUM_A2_CRITERIA.md` (origin fdb50646df) were committed alone, before the fetch. Carl's GO, verbatim:
+"GO, fetch it" (2026-12-08). Its scope was eRASS1's weak-lensing mass calibration only: arxiv.org text and tables,
+nothing saved.
+
+**G13a LIKE FOR LIKE, hydrostatic-free route: CANNOT BE DECIDED WITH DATA IN HAND, both footings.** It does not move to
+SHARED FAIL or to FORM B ONLY. It leans SHARED FAIL: LCDM FAILS at the central calibration, and passes only if eRASS1's
+weak-lensing masses are about 5 % too high (q below about 0.95, about 0.4 sigma_M).
+
+**Q1, provenance.**
+- The catalogue's M500 are weak-lensing-calibrated (Bulbul+24, 2402.08452, section 5.3). They come from the
+  count-rate - mass relation, taken as the median over Ghirardini+24's final LCDM cosmology run (2402.08458).
+- The text says R500 uses the best-fit count cosmology (H0 prior 67.77, Omega_m 0.29). The catalogue's own columns
+  satisfy h 0.70, Omega_m 0.30 (GS3, 10,430 clusters). The route uses the columns, as frozen. This mismatch is stated,
+  not resolved.
+
+**Q2, sigma_M.**
+- No paper states a single mass-scale percentage. Our mapping, d ln M = -d ln A_X / B_X at fixed count rate, uses the
+  papers' own relation form.
+- KiDS-1000, Kleinebreil+24 (2402.08456, Table 2): A_X 1.77 +- 0.42, B_X 1.68 +- 0.27, giving **sigma_M 0.14
+  (graded; KiDS preferred by the frozen rule)**.
+- Others:
+  - DES (2402.08455): 0.14;
+  - HSC: 0.25, the largest;
+  - joint weak lensing plus counts (Ghirardini+24 Table 2): +0.045 / -0.068;
+  - KiDS systematic only: 0.05-0.06.
+- KiDS and DES are in 2.7 sigma tension.
+
+| LCDM M500 = eRASS1 WL catalogue x q | Z (h0672 / h0686, canonical, f* 0.034) | word |
+|---|---|---|
+| q 0.86 (low end) | -0.656 / -1.035 | PASSES |
+| **q 1 (central)** | **-2.236 / -2.569** | **FAILS** |
+| q 1.14 (high end) | -3.751 / -4.039 | FAILS |
+| A1's WLCAT (ZN1 rho_c convention; MUTATE base) | -2.342 / -2.233 | FAILS |
+| form B | +4.408 / +4.074 | FAILS |
+
+- **Alt footing and f* 0.0615:** agree to within 0.005.
+- **The line:** at q of about 0.946 (interpolated in log q). The joint posterior's low end (q 0.932) would also pass
+  by that interpolation, which was not run, so the word holds at sigma_M 0.068 too.
+- **By hand vs result:**
+  - expected central -2.18 / -2.76, got -2.24 / -2.57;
+  - expected CANNOT BE DECIDED, got CANNOT BE DECIDED.
+- **Controls:**
+  - K0: LFX1's PRI and OFF and A1's CAT reproduced under A2's substitution, max |dZ| 0.0e+00;
+  - planted q 0.93 recovered (others at 0.78 or more);
+  - MUTATE (catalogue convention dropped) bites: |dZ| 0.335 at h0686, and the env flip prints BOTH PASS;
+  - Lean: `HSB1_A2.lean` exits 0, `HSB1_A2_MUTATE.lean` exits 1.
+- **What would decide it:** the eRASS1 weak-lensing mass scale to about +-2 % at M500 ~ 3e14, z ~ 0.3. Today KiDS
+  gives 14 % and the joint posterior 5-7 %.
+- **Files:**
+  - `hsb1_a2.py`, `hsb1_a2.out` and `.json`, `hsb1_a2_MUTATE.*`;
+  - `hsb1_a2_calib.json` (the fetched quantities, with sources);
+  - `cache_a2/`, `run_hsb1_a2.txt`, `HSB1_A2*.lean` and `*_lean.out`.
+
+**Words now, side by side (both footings):**
+- record-only (A1, graded): CANNOT BE DECIDED WITH DATA IN HAND;
+- hydrostatic-free (A2, graded): CANNOT BE DECIDED WITH DATA IN HAND;
+- set D (information, fetched before Carl's GO): CANNOT BE DECIDED;
+- form B's own G13a word: FAILS.
+
+All three lean SHARED FAIL. None reads FORM B ONLY.
+
 ## Where hydrostatic masses enter G-OUT-M3
 - **LCDM: one place only.** That place is the Lovisari+2015 gas-fraction fit (log M500 = 2.562 + 0.887 log Mgas500,
   20 groups). Its M500 are hydrostatic, and its Mgas500 were measured inside the hydrostatic R500.
