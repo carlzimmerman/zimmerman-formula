@@ -26,9 +26,12 @@ Under the unscreened law, nested hierarchies keep growing per level, but no moti
   2.0205, 0.0011); N 6 +0.5937 (1.7273 -> 2.3210, 0.0012); **N 8 +0.5533 (1.7374 -> 2.2906, K2 0.1759 FAIL)**.
 - So the frozen word is NOT EVALUABLE. Beside-rows of the frozen N 8 motif (`mas3_finish.py`; run_mas3_finish.txt and
   run_mas3_finish_resume.txt; mas3_finish.json): lambda 0.1 depth 3 **A 2.8575** (Q4 0.0007, Q7 0.0005; A_out
-  2.5265; step from depth 2 +0.567); lambda 0.03 depth 2 **A 2.3745** (Q4 0.0000, Q7 0.0001; A_out 2.0572). The lambda
-  0.03 depth 3 row was still running when this note was written; it is a beside-row of a NOT EVALUABLE word and is
-  added when it lands.
+  2.5265; step from depth 2 +0.567); lambda 0.03 depth 2 **A 2.3745** (Q4 0.0000, Q7 0.0001; A_out 2.0572). Lambda 0.03
+  depth 3 (added after the first push): **A 3.0241** (Q4 0.0002, Q7 0.0000; A_out 2.7382). So at lambda 0.03 this
+  motif steps +0.6372 then **+0.6496**, both near or above the 0.64 line; at lambda 0.1, +0.5533 then +0.5669. These are
+  beside-rows of a NOT EVALUABLE word: they grade nothing. The word line was frozen at lambda 0.1 only, and D1 ran no
+  lambda 0.03 rows, so whether a guarded motif clears 0.64 twice at lambda 0.03 is OPEN (MAS2's lambda 0.03 steps were
+  already +0.59 / +0.61).
 - Mutant (`--proxy-mutant`, mas3_MUTATE.*): the difference proxy reads 2.0366 against 2.3691 -> K2 FAIL, caught, exit 1.
 
 ## Diagnosis (`mas3_diag.py`, run_mas3_diag.txt)
