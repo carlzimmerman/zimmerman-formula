@@ -14,7 +14,7 @@ UNBOUNDED. SFR1's filtered members remain unbounded; that comes from the filter 
 
 Status:
 - Information only. No word of form B changes; this is a pointer for G8.
-- Criteria: local dc08843c35, committed alone. Extension (KI2, E1): local 1d073b820a, committed after the uniform-field
+- Criteria: local d8319e760c, committed alone. Extension (KI2, E1): local 1d073b820a, committed after the uniform-field
   run and before any extension number.
 - kappa = 1/2, 5.41, L* and ell FITTED. Footings never pooled.
 
