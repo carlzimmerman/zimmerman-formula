@@ -98,3 +98,10 @@ precision, cannot settle the row.
 `rtg10_g10c.py` / `.out` / `.json`; `rtg10_g10d.py` / `.out` / `.json`; this `RESULT.md`. Nothing committed.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
+
+## Note added 2026-12-08 after decision 12-08a (the red-team words above are not changed)
+
+The owner's decision 2026-12-08a ("Yes, move both") made RTG10's two red-team words the record's words: G10b canonical
+and G10d read NOT DECIDED (RED TEAM), with the graded numbers printed beside them; G10 as a whole still FAILS through
+G10c; the tally stays 10 / 5 / 2. The rows as they now read are in `G10BD_ROW_2026-12-08a.md`, beside this file.
+ARA3's frozen `TABLE.md` is left as committed.
