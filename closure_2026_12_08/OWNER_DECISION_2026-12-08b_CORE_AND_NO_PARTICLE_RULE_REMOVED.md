@@ -77,3 +77,11 @@ medium. It must come with a stated reason why it has not been detected, and that
   are not moved by adding a dark component.
 
 So at the time of this file **no candidate in the record passes every row**, with or without a particle.
+
+## Correction by the recording session, 2026-12-08 about 02:58 UTC (the text above is kept as written)
+
+The bullet on the elliptical row quotes "+0.04 to +0.11 dex with measured IMFs and hot gas". Those are EIM1's
+"gas as read" rows, and EIM2 (origin 8268189dd2) settled that the gas masses read there are 7 to 28 times too large;
+they are not to be quoted. EIM1's stars-only rows stand: +0.084 / +0.065 (measured central IMF, galaxy-wide) and
++0.142 / +0.122 (measured gradient), canonical / alt, against the 0.15 line; at 8 R_e the offset is +0.18 to +0.29 and
+above the line in every row. The owner's words and the decision are not touched by this.
