@@ -1,0 +1,169 @@
+TWR1; kappa = 1/2 and 5.41 FITTED; footings never pooled; adopts nothing
+pin cw_lanes_2026_11_04/CW1_wide_binary_seal_dr4/cw1.py: b3be0ab95404fef2... OK
+pin prep_2026/gaia_dr4_prep/wide_binary_pipeline.py: 7c884e0e0a4cb9cb... OK
+pin cq_lanes_2026_11_04/CQ1_screening_window/cq1.json: 66b8da504aaed4e5... OK
+pin closure_2026_12_08/P4R1_pal4_robustness/p4r1.json: 93e73682a4d87df7... OK
+info pin cw_lanes_2026_11_04/CW1_wide_binary_seal_dr4/cw1.json: 161d6bc949b6eb3d...
+info pin dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out: 0d93ee959c40e445...
+
+== KG: patched solver's l = 0 coefficient vs the step
+KG PASS: screened a_0 = unscreened a_0 outside, 0 inside; g_r,0 = a_0 at nodes; max rel 0.0e+00 (line 1e-12)
+
+== G1 Cassini (eta from 2.32e-10 inverted; CQ1's x_s,min rule)
+  [canonical] r_M 7961 AU; plain 6.063 x Park; x_s,min Park 0.732825 (cq1 0.732825), Hees 0.660693 (5259 AU; direct q there 0.968 x Hees)
+      T* upper: Hees 5.451e-25, Park 3.994e-25 s^-2;  beside, g_ext 1.778e-10 as Newtonian: x_s Hees 0.6457 -> 5.841e-25, Park 0.7161 -> 4.28e-25
+  [alt] r_M 7241 AU; plain 6.60095 x Park; x_s,min Park 0.841395 (cq1 0.841395), Hees 0.758578 (5493 AU; direct q there 0.969 x Hees)
+      T* upper: Hees 4.784e-25, Park 3.506e-25 s^-2;  beside, g_ext 1.778e-10 as Newtonian: x_s Hees 0.7244 -> 5.493e-25, Park 0.8035 -> 4.026e-25
+K0a PASS: rscr = 0 plain Cassini equals cq1.json (6.063 / 6.601 x Park), max rel 0.0e+00 (line 1e-9)
+K1 PASS: x_s,min at Park's line equals cq1.json 0.732825 / 0.841395, max rel 0.0e+00 (line 1e-9)
+
+== Windows (lows from cq1.json; Cassini from this run; planets from cq1.json)
+  [canonical] (i) Hees: [2.244e-26, 5.451e-25] s^-2 OPEN (G6 SPARC r_screen <= 0.1 r_M / G1 Cassini (hees));  Park: [2.244e-26, 3.994e-25]
+  [canonical] (ii) Hees: [2.244e-26, 5.451e-25] s^-2 OPEN (G6 SPARC r_screen <= 0.1 r_M / G1 Cassini (hees)); ell 13.16-64.85 kpc;  Park: [2.244e-26, 3.994e-25]
+  [alt] (i) Hees: [2.982e-26, 4.784e-25] s^-2 OPEN (G6 SPARC r_screen <= 0.1 r_M / G1 Cassini (hees));  Park: [2.982e-26, 3.506e-25]
+  [alt] (ii) Hees: [2.982e-26, 4.784e-25] s^-2 OPEN (G6 SPARC r_screen <= 0.1 r_M / G1 Cassini (hees)); ell 14.05-56.26 kpc;  Park: [2.982e-26, 3.506e-25]
+
+== G3 planets (monopole anomaly; CZ3 Z and Q2 r beside)
+
+== Frozen DR4 pipeline, imported read only
+KP PASS: patched make_population: 10 original keys bit-identical, rng state identical, adds Mt / M1 / r3d
+replaying CW1's pipeline block in its own random-number order (master 1e6) ...
+  [canonical] N 1.0019 (1.0050 0.9700 1.0250 1.0075); PQ 1.1494 (1.1775 1.1225 1.1750 1.1225); LOC3 0.9856 (1.0075 0.9800 0.9925 0.9625); LOC1 0.9887 (0.9750 1.0100 0.9875 0.9825); E55 1.2137 (1.1925 1.2225 1.2100 1.2300); HALF 1.2187 (1.2075 1.2300 1.2375 1.2000)
+  [alt] N 1.0100 (1.0200 1.0050 1.0125 1.0025); PQ 1.2081 (1.1975 1.2150 1.2125 1.2075); LOC3 0.9812 (0.9800 0.9700 1.0125 0.9625); LOC1 0.9794 (0.9475 0.9800 0.9925 0.9975); E55 1.2762 (1.2750 1.2875 1.2850 1.2575); HALF 1.2656 (1.2950 1.2475 1.2575 1.2625)
+K0b PASS: PQ through TWR1's screen at r_s = 0 reproduces every CW1 realisation, max |d| 0.0e+00; means 1.1494 / 1.2081 (S4 1.149 / 1.208)
+K2 PASS: planted all-Newtonian screen reproduces CW1's N, max |d| 0.0e+00; means 1.0019 / 1.0100 (S4 1.002 / 1.010)
+  (all six forms replayed: max |d| 0.0e+00; injection arrays identical to CW1's: True)
+
+== G2: pooled gamma_inf through the pipeline (mean over CW1's 4 PQ populations; common random numbers)
+[canonical] band 1.1614-1.1814; PQ (T* 0) 1.1469; all screened 0.9925
+   T* 1e-27: gamma 0.9975 +- 0.0163 (ext 1.0017 +- 0.0137), screened 99.3 %
+   T* 1.334e-27: gamma 1.0019 +- 0.0144 (ext 1.0047 +- 0.0134), screened 99.0 %
+   T* 1.778e-27: gamma 1.0044 +- 0.0169 (ext 1.0094 +- 0.0141), screened 98.6 %
+   T* 2.371e-27: gamma 1.0131 +- 0.0181 (ext 1.0136 +- 0.0151), screened 98.0 %
+   T* 3.162e-27: gamma 1.0194 +- 0.0196 (ext 1.0220 +- 0.0152), screened 97.2 %
+   T* 4.217e-27: gamma 1.0337 +- 0.0250 (ext 1.0323 +- 0.0170), screened 96.1 %
+   T* 5.623e-27: gamma 1.0375 +- 0.0226 (ext 1.0452 +- 0.0199), screened 94.6 %
+   T* 7.499e-27: gamma 1.0512 +- 0.0191 (ext 1.0587 +- 0.0202), screened 92.9 %
+   T* 1e-26: gamma 1.0712 +- 0.0198 (ext 1.0767 +- 0.0205), screened 90.9 %
+   T* 1.334e-26: gamma 1.0925 +- 0.0119 (ext 1.1003 +- 0.0228), screened 88.9 %
+   T* 1.778e-26: gamma 1.1106 +- 0.0082 (ext 1.1208 +- 0.0207), screened 86.7 %
+   T* 2.244e-26: gamma 1.1344 +- 0.0107 (ext 1.1409 +- 0.0223), screened 84.9 % <window>
+   T* 2.371e-26: gamma 1.1375 +- 0.0075 (ext 1.1450 +- 0.0207), screened 84.5 % <window>
+   T* 3.162e-26: gamma 1.1612 +- 0.0112 (ext 1.1698 +- 0.0198), screened 82.1 % <window>
+   T* 4.217e-26: gamma 1.1887 +- 0.0202 (ext 1.1912 +- 0.0198), screened 79.6 % <window>
+   T* 5.623e-26: gamma 1.2075 +- 0.0175 (ext 1.2095 +- 0.0203), screened 76.8 % <window>
+   T* 7.499e-26: gamma 1.2250 +- 0.0210 (ext 1.2269 +- 0.0181), screened 74.0 % <window>
+   T* 1e-25: gamma 1.2387 +- 0.0258 (ext 1.2445 +- 0.0176), screened 71.1 % <window>
+   T* 1.106e-25: gamma 1.2425 +- 0.0254 (ext 1.2505 +- 0.0173), screened 70.0 % <window>
+   T* 1.334e-25: gamma 1.2487 +- 0.0211 (ext 1.2597 +- 0.0194), screened 68.0 % <window>
+   T* 1.778e-25: gamma 1.2606 +- 0.0251 (ext 1.2687 +- 0.0188), screened 64.7 % <window>
+   T* 2.371e-25: gamma 1.2637 +- 0.0276 (ext 1.2720 +- 0.0187), screened 61.2 % <window>
+   T* 3.162e-25: gamma 1.2687 +- 0.0265 (ext 1.2741 +- 0.0183), screened 57.6 % <window>
+   T* 3.994e-25: gamma 1.2675 +- 0.0265 (ext 1.2733 +- 0.0177), screened 54.5 % <window>
+   T* 4.217e-25: gamma 1.2675 +- 0.0300 (ext 1.2717 +- 0.0175), screened 53.7 % <window>
+   T* 5.451e-25: gamma 1.2612 +- 0.0283 (ext 1.2655 +- 0.0177), screened 50.1 % <window>
+   T* 5.623e-25: gamma 1.2587 +- 0.0265 (ext 1.2652 +- 0.0178), screened 49.7 %
+   T* 7.499e-25: gamma 1.2450 +- 0.0264 (ext 1.2533 +- 0.0195), screened 45.5 %
+   T* 1e-24: gamma 1.2300 +- 0.0284 (ext 1.2362 +- 0.0195), screened 41.0 %
+   T* 1.334e-24: gamma 1.2131 +- 0.0264 (ext 1.2181 +- 0.0193), screened 36.2 %
+   T* 1.778e-24: gamma 1.2006 +- 0.0235 (ext 1.2045 +- 0.0218), screened 31.4 %
+   T* 2.371e-24: gamma 1.1900 +- 0.0226 (ext 1.1909 +- 0.0191), screened 26.5 %
+   T* 3.162e-24: gamma 1.1781 +- 0.0236 (ext 1.1814 +- 0.0187), screened 21.5 %
+   T* 4.217e-24: gamma 1.1687 +- 0.0231 (ext 1.1727 +- 0.0190), screened 16.6 %
+   T* 5.623e-24: gamma 1.1587 +- 0.0225 (ext 1.1670 +- 0.0183), screened 11.8 %
+   T* 7.499e-24: gamma 1.1544 +- 0.0254 (ext 1.1616 +- 0.0175), screened 7.3 %
+   T* 1e-23: gamma 1.1500 +- 0.0226 (ext 1.1584 +- 0.0175), screened 3.7 %
+[alt] band 1.1917-1.2267; PQ (T* 0) 1.2069; all screened 1.0131
+   T* 1e-27: gamma 1.0194 +- 0.0072 (ext 1.0050 +- 0.0145), screened 99.3 %
+   T* 1.334e-27: gamma 1.0219 +- 0.0057 (ext 1.0078 +- 0.0148), screened 99.0 %
+   T* 1.778e-27: gamma 1.0300 +- 0.0068 (ext 1.0141 +- 0.0141), screened 98.6 %
+   T* 2.371e-27: gamma 1.0387 +- 0.0098 (ext 1.0208 +- 0.0154), screened 98.0 %
+   T* 3.162e-27: gamma 1.0487 +- 0.0062 (ext 1.0303 +- 0.0163), screened 97.2 %
+   T* 4.217e-27: gamma 1.0644 +- 0.0134 (ext 1.0431 +- 0.0179), screened 96.0 %
+   T* 5.623e-27: gamma 1.0762 +- 0.0175 (ext 1.0584 +- 0.0205), screened 94.5 %
+   T* 7.499e-27: gamma 1.1075 +- 0.0208 (ext 1.0742 +- 0.0188), screened 92.7 %
+   T* 1e-26: gamma 1.1362 +- 0.0159 (ext 1.0959 +- 0.0221), screened 90.8 %
+   T* 1.334e-26: gamma 1.1550 +- 0.0178 (ext 1.1230 +- 0.0257), screened 88.8 %
+   T* 1.778e-26: gamma 1.1844 +- 0.0221 (ext 1.1522 +- 0.0262), screened 86.7 %
+   T* 2.371e-26: gamma 1.2094 +- 0.0146 (ext 1.1770 +- 0.0290), screened 84.4 %
+   T* 2.982e-26: gamma 1.2262 +- 0.0129 (ext 1.1939 +- 0.0258), screened 82.5 % <window>
+   T* 3.162e-26: gamma 1.2287 +- 0.0143 (ext 1.1994 +- 0.0223), screened 82.0 % <window>
+   T* 4.217e-26: gamma 1.2525 +- 0.0098 (ext 1.2233 +- 0.0200), screened 79.4 % <window>
+   T* 5.623e-26: gamma 1.2712 +- 0.0041 (ext 1.2494 +- 0.0196), screened 76.6 % <window>
+   T* 7.499e-26: gamma 1.2919 +- 0.0112 (ext 1.2712 +- 0.0218), screened 73.8 % <window>
+   T* 1e-25: gamma 1.3031 +- 0.0057 (ext 1.2866 +- 0.0212), screened 70.9 % <window>
+   T* 1.194e-25: gamma 1.3137 +- 0.0107 (ext 1.2973 +- 0.0185), screened 68.9 % <window>
+   T* 1.334e-25: gamma 1.3237 +- 0.0112 (ext 1.3033 +- 0.0208), screened 67.7 % <window>
+   T* 1.778e-25: gamma 1.3319 +- 0.0082 (ext 1.3162 +- 0.0205), screened 64.4 % <window>
+   T* 2.371e-25: gamma 1.3381 +- 0.0051 (ext 1.3248 +- 0.0190), screened 60.9 % <window>
+   T* 3.162e-25: gamma 1.3394 +- 0.0054 (ext 1.3242 +- 0.0182), screened 57.3 % <window>
+   T* 3.506e-25: gamma 1.3369 +- 0.0041 (ext 1.3242 +- 0.0173), screened 55.9 % <window>
+   T* 4.217e-25: gamma 1.3356 +- 0.0037 (ext 1.3220 +- 0.0176), screened 53.4 % <window>
+   T* 4.784e-25: gamma 1.3319 +- 0.0045 (ext 1.3205 +- 0.0175), screened 51.7 % <window>
+   T* 5.623e-25: gamma 1.3275 +- 0.0047 (ext 1.3169 +- 0.0185), screened 49.5 %
+   T* 7.499e-25: gamma 1.3187 +- 0.0022 (ext 1.3095 +- 0.0202), screened 45.1 %
+   T* 1e-24: gamma 1.3100 +- 0.0000 (ext 1.2928 +- 0.0197), screened 40.7 %
+   T* 1.334e-24: gamma 1.2856 +- 0.0045 (ext 1.2755 +- 0.0199), screened 36.0 %
+   T* 1.778e-24: gamma 1.2731 +- 0.0074 (ext 1.2583 +- 0.0198), screened 31.3 %
+   T* 2.371e-24: gamma 1.2575 +- 0.0083 (ext 1.2425 +- 0.0220), screened 26.4 %
+   T* 3.162e-24: gamma 1.2437 +- 0.0104 (ext 1.2294 +- 0.0223), screened 21.4 %
+   T* 4.217e-24: gamma 1.2350 +- 0.0083 (ext 1.2180 +- 0.0211), screened 16.5 %
+   T* 5.623e-24: gamma 1.2256 +- 0.0074 (ext 1.2098 +- 0.0213), screened 11.9 %
+   T* 7.499e-24: gamma 1.2200 +- 0.0053 (ext 1.2011 +- 0.0192), screened 7.4 %
+   T* 1e-23: gamma 1.2106 +- 0.0027 (ext 1.1950 +- 0.0185), screened 3.7 %
+
+== Variants (information): V1 heavier star's mass, V2 phantom density zeroed
+  [canonical] T* 2.244e-26: V1 1.1794 (screened 80.6 %), V2 0.9925
+  [canonical] T* 2.371e-26: V1 1.1812 (screened 80.1 %), V2 0.9925
+  [canonical] T* 3.162e-26: V1 1.2044 (screened 77.4 %), V2 0.9925
+  [canonical] T* 4.217e-26: V1 1.2187 (screened 74.6 %), V2 0.9925
+  [canonical] T* 5.623e-26: V1 1.2375 (screened 71.7 %), V2 0.9925
+  [canonical] T* 7.499e-26: V1 1.2450 (screened 68.6 %), V2 0.9937
+  [canonical] T* 1e-25: V1 1.2575 (screened 65.4 %), V2 0.9956
+  [canonical] T* 1.106e-25: V1 1.2606 (screened 64.2 %), V2 0.9962
+  [canonical] T* 1.334e-25: V1 1.2612 (screened 61.9 %), V2 0.9969
+  [canonical] T* 1.778e-25: V1 1.2675 (screened 58.3 %), V2 0.9994
+  [canonical] T* 2.371e-25: V1 1.2675 (screened 54.6 %), V2 1.0056
+  [canonical] T* 3.162e-25: V1 1.2625 (screened 50.5 %), V2 1.0206
+  [canonical] T* 3.994e-25: V1 1.2494 (screened 47.2 %), V2 1.0362
+  [canonical] T* 4.217e-25: V1 1.2487 (screened 46.4 %), V2 1.0412
+  [canonical] T* 5.451e-25: V1 1.2350 (screened 42.4 %), V2 1.0631
+  [alt] T* 2.982e-26: V1 1.2637 (screened 77.8 %), V2 1.0131
+  [alt] T* 3.162e-26: V1 1.2662 (screened 77.3 %), V2 1.0131
+  [alt] T* 4.217e-26: V1 1.2894 (screened 74.4 %), V2 1.0150
+  [alt] T* 5.623e-26: V1 1.3006 (screened 71.5 %), V2 1.0150
+  [alt] T* 7.499e-26: V1 1.3162 (screened 68.3 %), V2 1.0150
+  [alt] T* 1e-25: V1 1.3306 (screened 65.1 %), V2 1.0156
+  [alt] T* 1.194e-25: V1 1.3362 (screened 63.0 %), V2 1.0169
+  [alt] T* 1.334e-25: V1 1.3375 (screened 61.7 %), V2 1.0175
+  [alt] T* 1.778e-25: V1 1.3381 (screened 58.1 %), V2 1.0219
+  [alt] T* 2.371e-25: V1 1.3369 (screened 54.2 %), V2 1.0356
+  [alt] T* 3.162e-25: V1 1.3275 (screened 50.3 %), V2 1.0537
+  [alt] T* 3.506e-25: V1 1.3256 (screened 48.8 %), V2 1.0644
+  [alt] T* 4.217e-25: V1 1.3206 (screened 46.0 %), V2 1.0831
+  [alt] T* 4.784e-25: V1 1.3137 (screened 44.1 %), V2 1.0944
+
+== Words
+  [canonical] (i) hees: WINDOW, G2 IN BAND; best T* 3.162e-25: gamma 1.2687 +- 0.0265 (ext 1.2741), gap to floor -0.1073
+  [canonical] (i) park: WINDOW, G2 IN BAND; best T* 3.162e-25: gamma 1.2687 +- 0.0265 (ext 1.2741), gap to floor -0.1073
+  [canonical] (ii) hees: WINDOW, G2 IN BAND; best T* 3.162e-25: gamma 1.2687 +- 0.0265 (ext 1.2741), gap to floor -0.1073
+  [canonical] (ii) park: WINDOW, G2 IN BAND; best T* 3.162e-25: gamma 1.2687 +- 0.0265 (ext 1.2741), gap to floor -0.1073
+  [alt] (i) hees: WINDOW, G2 IN BAND; best T* 3.162e-25: gamma 1.3394 +- 0.0054 (ext 1.3242), gap to floor -0.1477
+  [alt] (i) park: WINDOW, G2 IN BAND; best T* 3.162e-25: gamma 1.3394 +- 0.0054 (ext 1.3242), gap to floor -0.1477
+  [alt] (ii) hees: WINDOW, G2 IN BAND; best T* 3.162e-25: gamma 1.3394 +- 0.0054 (ext 1.3242), gap to floor -0.1477
+  [alt] (ii) park: WINDOW, G2 IN BAND; best T* 3.162e-25: gamma 1.3394 +- 0.0054 (ext 1.3242), gap to floor -0.1477
+  G3 [canonical] T* 2.244e-26 (Sun's r_s 15233 AU): anomaly / line Earth 0.00e+00, Mars 0.00e+00, Saturn 0.00e+00 -> PASSES; CZ3 worst Z 0.00e+00; Q2 6.44e-30 s^-2, Q2 r: Earth 9.63e-19, Mars 1.47e-18, Saturn 9.23e-18
+  G3 [canonical] T* 1.106e-25 (Sun's r_s 8950 AU): anomaly / line Earth 0.00e+00, Mars 0.00e+00, Saturn 0.00e+00 -> PASSES; CZ3 worst Z 0.00e+00; Q2 2.59e-28 s^-2, Q2 r: Earth 3.88e-17, Mars 5.91e-17, Saturn 3.72e-16
+  G3 [canonical] T* 5.451e-25 (Sun's r_s 5259 AU): anomaly / line Earth 0.00e+00, Mars 0.00e+00, Saturn 0.00e+00 -> PASSES; CZ3 worst Z 1.11e-302; Q2 8.27e-27 s^-2, Q2 r: Earth 1.24e-15, Mars 1.89e-15, Saturn 1.19e-14
+  G3 [alt] T* 2.982e-26 (Sun's r_s 13856 AU): anomaly / line Earth 0.00e+00, Mars 0.00e+00, Saturn 0.00e+00 -> PASSES; CZ3 worst Z 0.00e+00; Q2 1.64e-29 s^-2, Q2 r: Earth 2.46e-18, Mars 3.74e-18, Saturn 2.35e-17
+  G3 [alt] T* 1.194e-25 (Sun's r_s 8724 AU): anomaly / line Earth 0.00e+00, Mars 0.00e+00, Saturn 0.00e+00 -> PASSES; CZ3 worst Z 0.00e+00; Q2 4.07e-28 s^-2, Q2 r: Earth 6.08e-17, Mars 9.27e-17, Saturn 5.83e-16
+  G3 [alt] T* 4.784e-25 (Sun's r_s 5493 AU): anomaly / line Earth 0.00e+00, Mars 0.00e+00, Saturn 0.00e+00 -> PASSES; CZ3 worst Z 0.00e+00; Q2 8.26e-27 s^-2, Q2 r: Earth 1.24e-15, Mars 1.88e-15, Saturn 1.18e-14
+
+== G6 (Pal 4 unscreened: P4R1's cells) and G15's data reading
+  [canonical] central Delta +15.09 -> NEWTON PREFERRED; corner Delta -0.92 (p_R 0.325) -> FORM B CONSISTENT
+  [canonical] G15 gamma-hat 1.1375 (sigma_tot 0.0629); best window point 1.2687: z +2.09
+  [alt] central Delta +17.08 -> NEWTON PREFERRED; corner Delta -0.62 (p_R 0.253) -> FORM B CONSISTENT
+  [alt] G15 gamma-hat 1.1575 (sigma_tot 0.0572); best window point 1.3394: z +3.18
+KR PASS: peak RSS 1.83 GB (line 2 GB)
+
+failed checks: 0 []; wall 372 s

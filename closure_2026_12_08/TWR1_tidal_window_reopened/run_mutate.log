@@ -1,0 +1,137 @@
+TWR1  [MUTATE: screen inequality reversed]; kappa = 1/2 and 5.41 FITTED; footings never pooled; adopts nothing
+pin cw_lanes_2026_11_04/CW1_wide_binary_seal_dr4/cw1.py: b3be0ab95404fef2... OK
+pin prep_2026/gaia_dr4_prep/wide_binary_pipeline.py: 7c884e0e0a4cb9cb... OK
+pin cq_lanes_2026_11_04/CQ1_screening_window/cq1.json: 66b8da504aaed4e5... OK
+pin closure_2026_12_08/P4R1_pal4_robustness/p4r1.json: 93e73682a4d87df7... OK
+info pin cw_lanes_2026_11_04/CW1_wide_binary_seal_dr4/cw1.json: 161d6bc949b6eb3d...
+info pin dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out: 0d93ee959c40e445...
+
+== KG: patched solver's l = 0 coefficient vs the step
+KG PASS: screened a_0 = unscreened a_0 outside, 0 inside; g_r,0 = a_0 at nodes; max rel 0.0e+00 (line 1e-12)
+
+== G1 Cassini (eta from 2.32e-10 inverted; CQ1's x_s,min rule)
+  [canonical] r_M 7961 AU; plain 6.063 x Park; x_s,min Park 100000.000000 (cq1 0.732825), Hees 100000.000000 (796051607 AU; direct q there 3.503 x Hees)
+      T* upper: Hees 1.572e-40, Park 1.572e-40 s^-2;  beside, g_ext 1.778e-10 as Newtonian: x_s Hees 100000.0000 -> 1.572e-40, Park 100000.0000 -> 1.572e-40
+  [alt] r_M 7241 AU; plain 6.60095 x Park; x_s,min Park 100000.000000 (cq1 0.841395), Hees 100000.000000 (724129781 AU; direct q there 3.814 x Hees)
+      T* upper: Hees 2.088e-40, Park 2.088e-40 s^-2;  beside, g_ext 1.778e-10 as Newtonian: x_s Hees 100000.0000 -> 2.088e-40, Park 100000.0000 -> 2.088e-40
+K0a PASS: rscr = 0 plain Cassini equals cq1.json (6.063 / 6.601 x Park), max rel 0.0e+00 (line 1e-9)
+K1 FAIL: x_s,min at Park's line equals cq1.json 0.732825 / 0.841395, max rel 1.4e+05 (line 1e-9)
+
+== Windows (lows from cq1.json; Cassini from this run; planets from cq1.json)
+  [canonical] (i) Hees: [2.244e-26, 1.572e-40] s^-2 CLOSED (G6 SPARC r_screen <= 0.1 r_M / G1 Cassini (hees));  Park: [2.244e-26, 1.572e-40]
+  [canonical] (ii) Hees: [2.244e-26, 1.572e-40] s^-2 CLOSED (G6 SPARC r_screen <= 0.1 r_M / G1 Cassini (hees)); ell 774890681.12-64.85 kpc;  Park: [2.244e-26, 1.572e-40]
+  [alt] (i) Hees: [2.982e-26, 2.088e-40] s^-2 CLOSED (G6 SPARC r_screen <= 0.1 r_M / G1 Cassini (hees));  Park: [2.982e-26, 2.088e-40]
+  [alt] (ii) Hees: [2.982e-26, 2.088e-40] s^-2 CLOSED (G6 SPARC r_screen <= 0.1 r_M / G1 Cassini (hees)); ell 672284683.42-56.26 kpc;  Park: [2.982e-26, 2.088e-40]
+
+== G3 planets (monopole anomaly; CZ3 Z and Q2 r beside)
+
+== Frozen DR4 pipeline, imported read only
+KP PASS: patched make_population: 10 original keys bit-identical, rng state identical, adds Mt / M1 / r3d
+replaying CW1's pipeline block in its own random-number order (master 1e6) ...
+  [canonical] N 1.1631 (1.1700 1.1375 1.1875 1.1575); PQ 0.9925 (1.0100 0.9750 1.0075 0.9775); LOC3 0.9856 (1.0075 0.9800 0.9925 0.9625); LOC1 0.9887 (0.9750 1.0100 0.9875 0.9825); E55 1.2137 (1.1925 1.2225 1.2100 1.2300); HALF 1.2187 (1.2075 1.2300 1.2375 1.2000)
+  [alt] N 1.2025 (1.2025 1.2100 1.2150 1.1825); PQ 1.0144 (1.0025 1.0200 1.0175 1.0175); LOC3 0.9812 (0.9800 0.9700 1.0125 0.9625); LOC1 0.9794 (0.9475 0.9800 0.9925 0.9975); E55 1.2762 (1.2750 1.2875 1.2850 1.2575); HALF 1.2656 (1.2950 1.2475 1.2575 1.2625)
+K0b FAIL: PQ through TWR1's screen at r_s = 0 reproduces every CW1 realisation, max |d| 1.9e-01; means 0.9925 / 1.0144 (S4 1.149 / 1.208)
+K2 FAIL: planted all-Newtonian screen reproduces CW1's N, max |d| 2.0e-01; means 1.1631 / 1.2025 (S4 1.002 / 1.010)
+  (all six forms replayed: max |d| 2.0e-01; injection arrays identical to CW1's: True)
+
+== G2: pooled gamma_inf through the pipeline (mean over CW1's 4 PQ populations; common random numbers)
+<repo>/closure_2026_12_08/TWR1_tidal_window_reopened/twr1.py:139: RuntimeWarning: invalid value encountered in power
+  else: rs = (2 * GP * (pop["M1"] if variant == "V1" else pop["Mt"]) * MSP / (T - T_HOST)) ** (1 / 3)
+[canonical] band 1.1614-1.1814; PQ (T* 0) 0.9925; all screened 1.1469
+   T* 1.572e-40: gamma 1.1469 +- 0.0239 (ext 1.1561 +- 0.0186), screened 0.0 %
+   T* 1.878e-33: gamma 1.1469 +- 0.0239 (ext 1.1561 +- 0.0186), screened 0.0 %
+   T* 1e-27: gamma 1.1437 +- 0.0270 (ext 1.1525 +- 0.0194), screened 0.7 %
+   T* 1.334e-27: gamma 1.1400 +- 0.0262 (ext 1.1491 +- 0.0193), screened 1.0 %
+   T* 1.778e-27: gamma 1.1325 +- 0.0223 (ext 1.1433 +- 0.0189), screened 1.4 %
+   T* 2.371e-27: gamma 1.1262 +- 0.0220 (ext 1.1372 +- 0.0186), screened 2.0 %
+   T* 3.162e-27: gamma 1.1137 +- 0.0172 (ext 1.1273 +- 0.0188), screened 2.8 %
+   T* 4.217e-27: gamma 1.0987 +- 0.0187 (ext 1.1141 +- 0.0202), screened 3.9 %
+   T* 5.623e-27: gamma 1.0844 +- 0.0233 (ext 1.0945 +- 0.0200), screened 5.4 %
+   T* 7.499e-27: gamma 1.0644 +- 0.0206 (ext 1.0750 +- 0.0209), screened 7.1 %
+   T* 1e-26: gamma 1.0356 +- 0.0171 (ext 1.0537 +- 0.0231), screened 9.1 %
+   T* 1.334e-26: gamma 1.0212 +- 0.0163 (ext 1.0317 +- 0.0220), screened 11.2 %
+   T* 1.778e-26: gamma 0.9950 +- 0.0239 (ext 1.0105 +- 0.0191), screened 13.3 %
+   T* 2.244e-26: gamma 0.9794 +- 0.0226 (ext 0.9959 +- 0.0189), screened 15.1 %
+   T* 2.371e-26: gamma 0.9769 +- 0.0248 (ext 0.9912 +- 0.0207), screened 15.5 %
+   T* 3.162e-26: gamma 0.9544 +- 0.0215 (ext 0.9745 +- 0.0208), screened 17.9 %
+   T* 4.217e-26: gamma 0.9394 +- 0.0206 (ext 0.9556 +- 0.0189), screened 20.4 %
+   T* 5.623e-26: gamma 0.9269 +- 0.0181 (ext 0.9420 +- 0.0152), screened 23.2 %
+   T* 7.499e-26: gamma 0.9225 +- 0.0159 (ext 0.9291 +- 0.0140), screened 26.0 %
+   T* 1e-25: gamma 0.9125 +- 0.0130 (ext 0.9192 +- 0.0126), screened 28.9 %
+   T* 1.334e-25: gamma 0.9094 +- 0.0104 (ext 0.9131 +- 0.0114), screened 32.0 %
+   T* 1.778e-25: gamma 0.9069 +- 0.0082 (ext 0.9094 +- 0.0099), screened 35.3 %
+   T* 2.371e-25: gamma 0.9062 +- 0.0072 (ext 0.9084 +- 0.0092), screened 38.8 %
+   T* 3.162e-25: gamma 0.9062 +- 0.0072 (ext 0.9084 +- 0.0097), screened 42.4 %
+   T* 4.217e-25: gamma 0.9075 +- 0.0083 (ext 0.9098 +- 0.0107), screened 46.3 %
+   T* 5.623e-25: gamma 0.9119 +- 0.0127 (ext 0.9137 +- 0.0127), screened 50.3 %
+   T* 7.499e-25: gamma 0.9187 +- 0.0153 (ext 0.9206 +- 0.0145), screened 54.5 %
+   T* 1e-24: gamma 0.9269 +- 0.0162 (ext 0.9339 +- 0.0131), screened 59.0 %
+   T* 1.334e-24: gamma 0.9425 +- 0.0165 (ext 0.9462 +- 0.0127), screened 63.8 %
+   T* 1.778e-24: gamma 0.9525 +- 0.0165 (ext 0.9566 +- 0.0133), screened 68.6 %
+   T* 2.371e-24: gamma 0.9606 +- 0.0157 (ext 0.9667 +- 0.0134), screened 73.5 %
+   T* 3.162e-24: gamma 0.9681 +- 0.0157 (ext 0.9753 +- 0.0144), screened 78.5 %
+   T* 4.217e-24: gamma 0.9775 +- 0.0176 (ext 0.9823 +- 0.0141), screened 83.4 %
+   T* 5.623e-24: gamma 0.9812 +- 0.0163 (ext 0.9883 +- 0.0143), screened 88.2 %
+   T* 7.499e-24: gamma 0.9875 +- 0.0163 (ext 0.9914 +- 0.0141), screened 92.7 %
+   T* 1e-23: gamma 0.9906 +- 0.0169 (ext 0.9947 +- 0.0142), screened 96.3 %
+[alt] band 1.1917-1.2267; PQ (T* 0) 1.0131; all screened 1.2069
+   T* 2.088e-40: gamma 1.2069 +- 0.0060 (ext 1.1919 +- 0.0183), screened 0.0 %
+   T* 2.495e-33: gamma 1.2069 +- 0.0060 (ext 1.1919 +- 0.0183), screened 0.0 %
+   T* 1e-27: gamma 1.1994 +- 0.0021 (ext 1.1869 +- 0.0187), screened 0.7 %
+   T* 1.334e-27: gamma 1.1969 +- 0.0041 (ext 1.1833 +- 0.0178), screened 1.0 %
+   T* 1.778e-27: gamma 1.1894 +- 0.0062 (ext 1.1762 +- 0.0158), screened 1.4 %
+   T* 2.371e-27: gamma 1.1806 +- 0.0062 (ext 1.1689 +- 0.0157), screened 2.0 %
+   T* 3.162e-27: gamma 1.1700 +- 0.0100 (ext 1.1562 +- 0.0178), screened 2.8 %
+   T* 4.217e-27: gamma 1.1487 +- 0.0101 (ext 1.1366 +- 0.0217), screened 4.0 %
+   T* 5.623e-27: gamma 1.1231 +- 0.0155 (ext 1.1147 +- 0.0200), screened 5.5 %
+   T* 7.499e-27: gamma 1.0937 +- 0.0054 (ext 1.0930 +- 0.0209), screened 7.3 %
+   T* 1e-26: gamma 1.0644 +- 0.0133 (ext 1.0667 +- 0.0208), screened 9.2 %
+   T* 1.334e-26: gamma 1.0356 +- 0.0057 (ext 1.0439 +- 0.0237), screened 11.2 %
+   T* 1.778e-26: gamma 1.0175 +- 0.0103 (ext 1.0200 +- 0.0248), screened 13.3 %
+   T* 2.371e-26: gamma 0.9881 +- 0.0183 (ext 0.9972 +- 0.0221), screened 15.6 %
+   T* 2.982e-26: gamma 0.9787 +- 0.0102 (ext 0.9770 +- 0.0195), screened 17.5 %
+   T* 3.162e-26: gamma 0.9700 +- 0.0031 (ext 0.9744 +- 0.0209), screened 18.0 %
+   T* 4.217e-26: gamma 0.9600 +- 0.0102 (ext 0.9550 +- 0.0172), screened 20.6 %
+   T* 5.623e-26: gamma 0.9456 +- 0.0057 (ext 0.9386 +- 0.0165), screened 23.4 %
+   T* 7.499e-26: gamma 0.9381 +- 0.0048 (ext 0.9242 +- 0.0119), screened 26.2 %
+   T* 1e-25: gamma 0.9300 +- 0.0050 (ext 0.9150 +- 0.0125), screened 29.1 %
+   T* 1.334e-25: gamma 0.9225 +- 0.0043 (ext 0.9095 +- 0.0101), screened 32.3 %
+   T* 1.778e-25: gamma 0.9162 +- 0.0094 (ext 0.9053 +- 0.0077), screened 35.6 %
+   T* 2.371e-25: gamma 0.9119 +- 0.0069 (ext 0.9042 +- 0.0072), screened 39.1 %
+   T* 3.162e-25: gamma 0.9131 +- 0.0032 (ext 0.9050 +- 0.0074), screened 42.7 %
+   T* 4.217e-25: gamma 0.9169 +- 0.0027 (ext 0.9067 +- 0.0081), screened 46.6 %
+   T* 5.623e-25: gamma 0.9212 +- 0.0041 (ext 0.9087 +- 0.0087), screened 50.5 %
+   T* 7.499e-25: gamma 0.9281 +- 0.0051 (ext 0.9139 +- 0.0117), screened 54.9 %
+   T* 1e-24: gamma 0.9394 +- 0.0041 (ext 0.9225 +- 0.0127), screened 59.3 %
+   T* 1.334e-24: gamma 0.9531 +- 0.0062 (ext 0.9359 +- 0.0134), screened 64.0 %
+   T* 1.778e-24: gamma 0.9631 +- 0.0048 (ext 0.9487 +- 0.0129), screened 68.7 %
+   T* 2.371e-24: gamma 0.9762 +- 0.0072 (ext 0.9606 +- 0.0140), screened 73.6 %
+   T* 3.162e-24: gamma 0.9869 +- 0.0069 (ext 0.9700 +- 0.0142), screened 78.6 %
+   T* 4.217e-24: gamma 0.9975 +- 0.0088 (ext 0.9803 +- 0.0139), screened 83.5 %
+   T* 5.623e-24: gamma 1.0006 +- 0.0048 (ext 0.9872 +- 0.0150), screened 88.1 %
+   T* 7.499e-24: gamma 1.0062 +- 0.0054 (ext 0.9916 +- 0.0148), screened 92.6 %
+   T* 1e-23: gamma 1.0087 +- 0.0052 (ext 0.9956 +- 0.0140), screened 96.3 %
+
+== Variants (information): V1 heavier star's mass, V2 phantom density zeroed
+
+== Words
+  [canonical] (i) hees: NOT EVALUABLE
+  [canonical] (i) park: NOT EVALUABLE
+  [canonical] (ii) hees: NOT EVALUABLE
+  [canonical] (ii) park: NOT EVALUABLE
+  [alt] (i) hees: NOT EVALUABLE
+  [alt] (i) park: NOT EVALUABLE
+  [alt] (ii) hees: NOT EVALUABLE
+  [alt] (ii) park: NOT EVALUABLE
+Traceback (most recent call last):
+  File "<repo>/closure_2026_12_08/TWR1_tidal_window_reopened/twr1.py", line 272, in <module>
+    w = WIN[f"{foot}|i|hees"]; G3[foot] = [g3row(foot, a0, T) for T in (w["lo"][1], math.sqrt(w["lo"][1] * w["hi"][1]), w["hi"][1])]
+                                           ~~~~~^^^^^^^^^^^^^
+  File "<repo>/closure_2026_12_08/TWR1_tidal_window_reopened/twr1.py", line 117, in g3row
+    rM = math.sqrt(G * MS / a0); eta = eta_newton(GCAS, a0); rs = (2 * G * MS / (T - T_HOST)) ** (1 / 3); sv = Screened(eta, "PQ", rscr=rs / rM)
+                                                                                                               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/closure_2026_12_08/TWR1_tidal_window_reopened/twr1.py", line 57, in __init__
+    def __init__(s, eta, form="PQ", rscr=0.0, **k): s.rscr = rscr; super().__init__(eta, form, **k)
+                                                                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "cw1.py:Solver", line 17, in __init__
+TypeError: '>' not supported between instances of 'complex' and 'int'
