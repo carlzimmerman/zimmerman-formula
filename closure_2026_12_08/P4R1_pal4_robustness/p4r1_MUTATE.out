@@ -1,0 +1,64 @@
+==============================================================================================================
+P4R1  Pal 4 robustness of the unscreened-law rejection   *** MUTATE: L* 25 in the unscreened column ***
+==============================================================================================================
+pal1.py slice checks (information): K0 PASS, K3 PASS, K2 PASS, K1 PASS, K5 PASS
+K3 PASS 0.0e+00 < 1e-9 :: CFG332 route at Baumgardt's slope returns the stored P2/P3 Ups and width
+  Pal 4 priors: P0 (1.621160516674891, 0.14136431122354168), P1 (1.6, 0.15), P2(K) [0.6035111924839195, 0.1554411278144595], P3(S) [0.6687036531067593, 0.15829907040362923], P4K (0.9358594212561693, 0.1594011961867491), P4S (1.191231134105286, 0.16748840126798076)
+
+--- K0: PAL1's central cell reproduced ---
+   [canonical] L*=0 Delta +15.092 (PAL1 +15.09); L*=25 Delta +1.776 (PAL1 +1.78)
+   [alt] L*=0 Delta +17.080 (PAL1 +17.08); L*=25 Delta +1.819 (PAL1 +1.82)
+K0 PASS max|diff| 0.004; tables 0.0e+00; nu 0.0e+00 <= 0.05 / < 1e-6 / < 1e-12 :: PAL1 central Deltas (L* 0, 25), its sigma tables and the law nu reproduced
+
+--- K1 (law plant) / K2 (Newton plant), central cell ---
+   [canonical] plant at law sigma-hat 2.340: Delta -2.72, p_R 0.987
+   [canonical] plant at Newton sigma-hat 1.306: Delta +4.44, p_R 0.022
+   [alt] plant at law sigma-hat 2.425: Delta -2.87, p_R 0.987
+   [alt] plant at Newton sigma-hat 1.306: Delta +5.20, p_R 0.015
+K1 PASS [True, True] Delta < 3.84 and p_R >= 0.05 :: law planted at its own sigma-hat reads consistent
+K2 PASS [True, True] Delta >= 3.84 :: Newton planted at its own sigma-hat reads NEWTON PREFERRED vs the unscreened column
+
+--- [canonical] Pal 4 at L* = 0 (MUTATE: L* 25 column): justified cells one at a time ---
+   J central        Delta   +1.78  p_R 0.072  sigma(Ups 1.60) law 1.233 N 0.951 obs 0.88  -> FORM B CONSISTENT
+   J pk=P0          Delta   +1.88  p_R 0.067  sigma(Ups 1.62) law 1.241 N 0.957 obs 0.88  -> FORM B CONSISTENT
+   J pk=P2          Delta   -0.18  p_R 0.518  sigma(Ups 0.60) law 0.758 N 0.584 obs 0.88  -> FORM B CONSISTENT
+   J pk=P3          Delta   -0.07  p_R 0.461  sigma(Ups 0.67) law 0.798 N 0.615 obs 0.88  -> FORM B CONSISTENT
+   J pk=P4K         Delta   +0.45  p_R 0.276  sigma(Ups 0.94) law 0.944 N 0.727 obs 0.88  -> FORM B CONSISTENT
+   J pk=P4S         Delta   +0.95  p_R 0.170  sigma(Ups 1.19) law 1.064 N 0.820 obs 0.88  -> FORM B CONSISTENT
+   J fb=0.5         Delta   +1.95  p_R 0.028  sigma(Ups 1.60) law 1.233 N 0.951 obs 0.88  -> NOT EVALUABLE (NEITHER DESCRIBES THE DATA)
+   J bp=R10         Delta   +1.79  p_R 0.079  sigma(Ups 1.60) law 1.233 N 0.951 obs 0.88  -> FORM B CONSISTENT
+   J ek=E_lo        Delta   +1.86  p_R 0.069  sigma(Ups 1.60) law 1.244 N 0.951 obs 0.88  -> FORM B CONSISTENT
+   J ek=E_hi        Delta   +1.61  p_R 0.081  sigma(Ups 1.60) law 1.212 N 0.951 obs 0.88  -> FORM B CONSISTENT
+   J s=1.3          Delta   +1.10  p_R 0.154  sigma(Ups 1.60) law 1.078 N 0.805 obs 0.88  -> FORM B CONSISTENT
+   J ds=D-P         Delta   +1.85  p_R 0.066  sigma(Ups 1.60) law 1.233 N 0.951 obs 0.87  -> FORM B CONSISTENT
+   J ds=D-24        Delta   +0.36  p_R 0.314  sigma(Ups 1.60) law 1.233 N 0.951 obs 1.15  -> FORM B CONSISTENT
+   S fb=0.0         Delta   +1.32  p_R 0.268  sigma(Ups 1.60) law 1.233 N 0.951 obs 0.88  -> FORM B CONSISTENT
+   S h=0.2          Delta   +2.42  p_R 0.030  sigma(Ups 1.60) law 1.233 N 0.951 obs 0.88  -> NOT EVALUABLE (NEITHER DESCRIBES THE DATA)
+   J corner [ds=D-24,pk=P2,ek=E_hi,s=1.3] Delta   -0.37  p_R 0.964  sigma(Ups 0.60) law 0.649 N 0.494 obs 1.15 -> FORM B CONSISTENT
+
+--- [alt] Pal 4 at L* = 0 (MUTATE: L* 25 column): justified cells one at a time ---
+   J central        Delta   +1.82  p_R 0.071  sigma(Ups 1.60) law 1.239 N 0.951 obs 0.88  -> FORM B CONSISTENT
+   J pk=P0          Delta   +1.92  p_R 0.065  sigma(Ups 1.62) law 1.247 N 0.957 obs 0.88  -> FORM B CONSISTENT
+   J pk=P2          Delta   -0.18  p_R 0.514  sigma(Ups 0.60) law 0.761 N 0.584 obs 0.88  -> FORM B CONSISTENT
+   J pk=P3          Delta   -0.07  p_R 0.456  sigma(Ups 0.67) law 0.801 N 0.615 obs 0.88  -> FORM B CONSISTENT
+   J pk=P4K         Delta   +0.47  p_R 0.272  sigma(Ups 0.94) law 0.948 N 0.727 obs 0.88  -> FORM B CONSISTENT
+   J pk=P4S         Delta   +0.98  p_R 0.168  sigma(Ups 1.19) law 1.069 N 0.820 obs 0.88  -> FORM B CONSISTENT
+   J fb=0.5         Delta   +2.00  p_R 0.027  sigma(Ups 1.60) law 1.239 N 0.951 obs 0.88  -> NOT EVALUABLE (NEITHER DESCRIBES THE DATA)
+   J bp=R10         Delta   +1.83  p_R 0.077  sigma(Ups 1.60) law 1.239 N 0.951 obs 0.88  -> FORM B CONSISTENT
+   J ek=E_lo        Delta   +1.90  p_R 0.067  sigma(Ups 1.60) law 1.249 N 0.951 obs 0.88  -> FORM B CONSISTENT
+   J ek=E_hi        Delta   +1.67  p_R 0.078  sigma(Ups 1.60) law 1.220 N 0.951 obs 0.88  -> FORM B CONSISTENT
+   J s=1.3          Delta   +1.14  p_R 0.150  sigma(Ups 1.60) law 1.084 N 0.805 obs 0.88  -> FORM B CONSISTENT
+   J ds=D-P         Delta   +1.90  p_R 0.063  sigma(Ups 1.60) law 1.239 N 0.951 obs 0.87  -> FORM B CONSISTENT
+   J ds=D-24        Delta   +0.38  p_R 0.309  sigma(Ups 1.60) law 1.239 N 0.951 obs 1.15  -> FORM B CONSISTENT
+   S fb=0.0         Delta   +1.36  p_R 0.260  sigma(Ups 1.60) law 1.239 N 0.951 obs 0.88  -> FORM B CONSISTENT
+   S h=0.2          Delta   +2.47  p_R 0.029  sigma(Ups 1.60) law 1.239 N 0.951 obs 0.88  -> NOT EVALUABLE (NEITHER DESCRIBES THE DATA)
+   J corner [ds=D-24,pk=P2,ek=E_hi,s=1.3] Delta   -0.39  p_R 0.967  sigma(Ups 0.60) law 0.654 N 0.494 obs 1.15 -> FORM B CONSISTENT
+
+LANE WORD [canonical]: NOT ROBUST  (justified cells not NEWTON PREFERRED: ['central', 'pk=P0', 'pk=P2', 'pk=P3', 'pk=P4K', 'pk=P4S', 'fb=0.5', 'bp=R10', 'ek=E_lo', 'ek=E_hi', 's=1.3', 'ds=D-P', 'ds=D-24', 'corner'])
+
+LANE WORD [alt]: NOT ROBUST  (justified cells not NEWTON PREFERRED: ['central', 'pk=P0', 'pk=P2', 'pk=P3', 'pk=P4K', 'pk=P4S', 'fb=0.5', 'bp=R10', 'ek=E_lo', 'ek=E_hi', 's=1.3', 'ds=D-P', 'ds=D-24', 'corner'])
+
+MUTATE: central word changed on ['canonical', 'alt']; lane words {'canonical': 'NOT ROBUST', 'alt': 'NOT ROBUST'} -> BITES
+K4 PASS 0.604 GB < 1 GB :: peak RSS
+
+P4R1 COMPLETE_MUTATE: 5/5 checks PASS. 259 s
