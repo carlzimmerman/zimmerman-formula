@@ -1,0 +1,21 @@
+TSS1 ext; kappa = 1/2 and 5.41 FITTED; footings never pooled; changes no gate word; adopts nothing
+pins: 7 OK; info pins tws1_stage2.json 2d72b73b2742, cw1.json 161d6bc949b6, XR22_common.py dc07169d6c51
+
+== TWR1's pipeline block exec'd from its source (its KP, K0b, K2 replay CW1 exactly)
+
+== Frozen DR4 pipeline, imported read only
+KP PASS: patched make_population: 10 original keys bit-identical, rng state identical, adds Mt / M1 / r3d
+replaying CW1's pipeline block in its own random-number order (master 1e6) ...
+  [canonical] N 1.0019 (1.0050 0.9700 1.0250 1.0075); PQ 1.1494 (1.1775 1.1225 1.1750 1.1225); LOC3 0.9856 (1.0075 0.9800 0.9925 0.9625); LOC1 0.9887 (0.9750 1.0100 0.9875 0.9825); E55 1.2137 (1.1925 1.2225 1.2100 1.2300); HALF 1.2187 (1.2075 1.2300 1.2375 1.2000)
+  [alt] N 1.0100 (1.0200 1.0050 1.0125 1.0025); PQ 1.2081 (1.1975 1.2150 1.2125 1.2075); LOC3 0.9812 (0.9800 0.9700 1.0125 0.9625); LOC1 0.9794 (0.9475 0.9800 0.9925 0.9975); E55 1.2762 (1.2750 1.2875 1.2850 1.2575); HALF 1.2656 (1.2950 1.2475 1.2575 1.2625)
+K0b PASS: PQ through TWR1's screen at r_s = 0 reproduces every CW1 realisation, max |d| 0.0e+00; means 1.1494 / 1.2081 (S4 1.149 / 1.208)
+K2 PASS: planted all-Newtonian screen reproduces CW1's N, max |d| 0.0e+00; means 1.0019 / 1.0100 (S4 1.002 / 1.010)
+  (all six forms replayed: max |d| 0.0e+00; injection arrays identical to CW1's: True)
+  [canonical] best: n 1.0 T* 2.02e-25: S4 1.2187, EXT 1.2228 +- 0.0176 (band (1.1614, 1.1814))
+  [canonical] best_within_lines: n 1.0 T* 2.02e-25: S4 1.2187, EXT 1.2228 +- 0.0176 (band (1.1614, 1.1814))
+  [canonical] least_chi2_overall: n 0.5 T* 7.499e-26: S4 1.1594, EXT 1.1595 +- 0.0167 (band (1.1614, 1.1814))
+  [alt] best_within_lines: n 1.5 T* 1.29e-25: S4 1.2975, EXT 1.2805 +- 0.0179 (band (1.1917, 1.2267))
+  [alt] least_chi2_overall: n 0.5 T* 3.162e-26: S4 1.1925, EXT 1.1723 +- 0.0185 (band (1.1917, 1.2267))  FRAGILE
+KR PASS: one thread, niceness 15 (>= 15), peak RSS 1.669 GB (line 3.5 GB)
+
+failed checks: 0 []; wall 29 s; peak RSS 1.669 GB
