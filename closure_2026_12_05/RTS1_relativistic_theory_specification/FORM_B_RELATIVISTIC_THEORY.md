@@ -203,7 +203,7 @@ Cosmology rows are STF2's at P9.
 | **Light bending** | one potential: Psi = Phi at O(GM) | lensing mass = dynamical mass | G5 PASSES |
 | **Wide binaries** (2-30 kAU) | screened, inside L* of the system's stars | Newton: gamma_v - 1 about 8e-6 | G2 FAILS (Arm A's band); G15 NOT DECIDED (the DR4 label is UNDECIDED) |
 | **Outer globular clusters** | the law, with L* at D10's floor | passes by construction of L* | G6 PASSES |
-| **Isolated galaxies, inside R_3** | **at P9: rule 4's law, with the cold component placed by rule 6.** The action's static weak limit is "Static, weak, $\gamma_L=0$: $\nabla\!\cdot[\mu(\|\nabla\Phi\|/a_0)\nabla\Phi]+\mu_K^2\Phi=4\pi G\rho_b$, $\phi=\psi$." [R28]. It reduces to the law only at mu_K = 0: "Spherical, $\mu_K=0$: the law $g_N=g^2/(g+a_0)$" [R29]. At P9 the dust term's range is 1/mu_K, about 200 AU, so no static solution of the action yields the law in galaxies. The regime rests on rules 4 and 6 | the radial acceleration relation; SPARC rms 0.056 dex | G10 FAILS overall: SPARC passes; low-surface-brightness discs and HI-rich UDGs fail; X-ray ellipticals fail at the line; FG1 tilt fails on canonical only |
+| **Isolated galaxies, inside R_3** | **at P9: rule 4's law, with the cold component placed by rule 6.** The action's static weak limit is "Static, weak, $\gamma_L=0$: $\nabla\!\cdot[\mu(\|\nabla\Phi\|/a_0)\nabla\Phi]+\mu_K^2\Phi=4\pi G\rho_b$, $\phi=\psi$." [R28]. It reduces to the law only at mu_K = 0: "Spherical, $\mu_K=0$: the law $g_N=g^2/(g+a_0)$" [R29]. At P9 the dust term's range is 1/mu_K, about 200 AU, so no static solution of the action yields the law in galaxies. The regime rests on rules 4 and 6 | the radial acceleration relation; SPARC rms 0.056 dex | G10 FAILS overall, through G10c: SPARC passes; low-surface-brightness discs and HI-rich UDGs fail. By decision 12-08a the X-ray ellipticals (G10d, graded +0.210 / +0.189 against 0.15) and the FG1 tilt on canonical (G10b, graded +0.170 against 0.15; alt PASSES) read NOT DECIDED (RED TEAM) |
 | **Milky Way** (to 82 kpc, inside R_3) | the law | Gaia DR4 curve: every sealed row NOT DIAGNOSTIC; like for like with LCDM's predicted halo LEVEL / LEVEL | G12 PASSES |
 | **Galaxy outskirts beyond R_3, galaxy-galaxy lensing** | rule 6: the reference layout beyond R_3 | KiDS 0.5-3 Mpc profile | G11 FAILS: G11a FAILS; G11b (rows 12 and 13 with rule 6) NOT DECIDED; G11c (lensing = dynamics) PASSES. On the data side, KSY1, KSI1, KSI2 and HFG1 are consistent with the 0.5-1.1 Mpc gap living in the lens sample's isolation and environment. Three readings stand: leaked satellites, a shortfall of the harness, and emptier sight lines. Around host-free lenses the outer groups pass, and G11a still FAILS: canonical on chi^2 and at 0.08-0.13 Mpc; alt on chi^2, FRAGILE |
 | **Hot systems: clusters, groups** | rule 5, the hot branch, with the reference layout at every radius | X-COP amount; Bullet offsets; outer shear | G13 FAILS (outer shear, ZN4 +4.41 with statistics only); other cluster rows NOT DECIDED |
@@ -252,6 +252,19 @@ G6, G7, G9, G12, G14 (9). FAILS: G0, G2, G8, G10, G11, G13 (6)." [R32]
   - FAILS: G0, G2, G10, G11, G13. NOT DECIDED: G15, G16.
   - Decision 12-07l's "**10 PASSES / 6 FAILS / 1 NOT DECIDED over seventeen rows**" [R50] is superseded.
   - The sixteen frozen gates' counts above are unchanged.
+
+**Note 2026-12-08: G10b canonical and G10d read NOT DECIDED (RED TEAM).**
+- **How.** By decision 12-08a
+  (`closure_2026_12_08/OWNER_DECISION_2026-12-08a_KEEP_PUSHING_G10B_G10D_FREEZE_KIT.md`, the owner's "Yes, move both"):
+  "**G10b canonical (FG1's Upsilon tilt on the exact field) and G10d (X-ray ellipticals) move from FAILS to NOT
+  DECIDED (RED TEAM)**" [R53], as RTG10 reads them. The rows now read as in
+  `closure_2026_12_03/RTG10_red_team_g10_rows/G10BD_ROW_2026-12-08a.md`.
+- **Always printed beside them:** G10b canonical's graded +0.170 against the 0.15 line (bootstrap sd 0.127; alt PASSES
+  at +0.090); G10d's graded +0.210 / +0.189 dex (Kroupa) against the 0.15 line. EIM1 reads, as information only (its
+  frozen word is NOT EVALUABLE), +0.055 / +0.037 (G + gas) and +0.111 / +0.091 (C + gas). The ellipticals' outward
+  growth to 8 R_e is measured (EIM2) and reproduced by another team (EIM3). NOT DECIDED (RED TEAM) is not PASSES.
+- **G10 as a whole:** "**G10 as a whole still FAILS, through G10c**" [R54] (AGC 114905 -0.73 dex, 105 HUDs -0.65 dex
+  below form B on canonical). The tally by decision stays 10 / 5 / 2 over seventeen rows; FAILS G0, G2, G10, G11, G13.
 
 ## 8. Limits stated with the theory
 
@@ -365,7 +378,8 @@ with the light-cone FAILS printed beside it (criterion chosen after grading). Th
 - G0, because rules 5 and 6 are rules, not solutions of the action, and rule 6 is not constructible in its family
   (member sense);
 - G2, Arm A's wide-binary band;
-- G10, low-surface-brightness discs;
+- G10, low-surface-brightness discs (through G10c; G10b canonical and G10d read NOT DECIDED (RED TEAM) by
+  decision 12-08a);
 - G11, KiDS lensing beyond 0.5 Mpc;
 - G13, the outer cluster shear.
 
