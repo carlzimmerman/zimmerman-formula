@@ -14,3 +14,4 @@ Fix, bookkeeping only (no row, layout, grid or word map changes):
 - the same "n/a" print in the WORD lines.
 The script resumes from `ehs1_partial.json`; no scan row is recomputed. The rerun's log is `run_ehs1_rerun.txt`; the
 first log is kept.
+- `run_ehs1.txt`: the traceback's absolute paths are shortened to `<repo>/` (privacy); no other change.
