@@ -1,0 +1,30 @@
+== Controls ==
+  KT5: PASS  w_t = m^2/(2m+1) vs d(y nu)/dy - 1 at y [0.0001, 0.01, 1.0, 100.0]: max rel. err 2.3e-12
+  KT1: PASS  SEF1 tuned branch with theta = m: ratio -uPE*(uPE + 2*uPP)/((2*uPC - 1)*(uPE + uPP)**2)
+  KT2: PASS  2u chi (P + E) at c = 1: ratio -(3*F2*m**2*u - 2*F2*m**2 + F2*m*u - F2*m + 4*m*u - 2*m + 2*u - 1)/((2*m + 1)*(2*u - 1)**2*(F2*m + 1))
+  KT3: PASS  E^2 member, every c: ratio 1
+  KT4: PASS  P^2 member, every c: Phi/phi_N = -(F2*m + 1)/(F2*delta*m + delta - 1) (JPK1 A3)
+
+== Stage A: (S2) identically in (F^2, m) at c = 0 (MUTATE)
+  12 coefficient equations in 12 coefficients and s0
+  solver failed on {}: no valid subset found
+  branches (including degenerate sub-cases): 13
+  member q coeffs ['F2*v0 + u0', 'F2*v1 + u1', '0', 'F2*v3 + u3', '1/2', '0']
+    ratio 0 (S2 identity: True); K/k^2 = -1; K0 = -1; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+  member q coeffs ['F2*v5*(u1 - u4)**2/(2*u4 - 1)**2', 'u1', '0', 'F2*v5*(u1 - u4)/(2*u4 - 1)', 'u4', 'F2*v5']
+    ratio (1 - 2*u4)/(u1**2 + 2*u1*u4 - 2*u1 + u4**2 - 2*u4 + 1) (S2 identity: True); K/k^2 = -(2*F2*u4*w - F2*w + u1**2 + 2*u1*u4 - 2*u1 + u4**2)/(u1 + u4 - 1)**2; K0 = (-u1**2 - 2*u1*u4 + 2*u1 - u4**2)/(u1 + u4 - 1)**2; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+  member q coeffs ['0', 'u1', '0', '0', 'u4', '0']
+    ratio (1 - 2*u4)/(u1**2 + 2*u1*u4 - 2*u1 + u4**2 - 2*u4 + 1) (S2 identity: True); K/k^2 = -(2*F2*u4*w - F2*w + u1**2 + 2*u1*u4 - 2*u1 + u4**2)/(u1 + u4 - 1)**2; K0 = (-u1**2 - 2*u1*u4 + 2*u1 - u4**2)/(u1 + u4 - 1)**2; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+  member q coeffs ['F2*v0 + u0', 'F2*v1', '0', 'F2*v3 + u3', '1/2', '0']
+    ratio 0 (S2 identity: True); K/k^2 = -1; K0 = -1; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+  member q coeffs ['F2*u4**2*v5/(2*u4 - 1)**2', '0', '0', '-F2*u4*v5/(2*u4 - 1)', 'u4', 'F2*v5']
+    ratio (1 - 2*u4)/(u4**2 - 2*u4 + 1) (S2 identity: True); K/k^2 = -(2*F2*u4*w - F2*w + u4**2)/(u4 - 1)**2; K0 = -u4**2/(u4 - 1)**2; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+  member q coeffs ['0', '0', '0', '0', 'u4', '0']
+    ratio (1 - 2*u4)/(u4**2 - 2*u4 + 1) (S2 identity: True); K/k^2 = -(2*F2*u4*w - F2*w + u4**2)/(u4 - 1)**2; K0 = -u4**2/(u4 - 1)**2; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+  member q coeffs ['F2*v0 + u0', 'F2*v1 + u1', '0', 'F2*v3', '1/2', '0']
+    ratio 0 (S2 identity: True); K/k^2 = -1; K0 = -1; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+
+  concrete member q = 2u A.Dchi: ratio 1/(u**2 - 2*u + 1), K/k^2 = -(-F2*w + u**2 - 2*u)/(u - 1)**2; at u = 1e-6: K0 = 2.0000e-06; (S2) True, (K) True, (H) True
+  n >= 1: none, inferred from SEF1's c = 0 case (criteria section 3; not recomputed)
+
+Stage A word (MUTATE): A STATIC-EXACT FLOOR EXISTS

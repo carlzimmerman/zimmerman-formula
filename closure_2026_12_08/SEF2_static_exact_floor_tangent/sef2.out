@@ -1,0 +1,38 @@
+== Controls ==
+  KT5: PASS  w_t = m^2/(2m+1) vs d(y nu)/dy - 1 at y [0.0001, 0.01, 1.0, 100.0]: max rel. err 2.3e-12
+  KT1: PASS  SEF1 tuned branch with theta = m: ratio -uPE*(uPE + 2*uPP)/((2*uPC - 1)*(uPE + uPP)**2)
+  KT2: PASS  2u chi (P + E) at c = 1: ratio -(3*F2*m**2*u - 2*F2*m**2 + F2*m*u - F2*m + 4*m*u - 2*m + 2*u - 1)/((2*m + 1)*(2*u - 1)**2*(F2*m + 1))
+  KT3: PASS  E^2 member, every c: ratio 1
+  KT4: PASS  P^2 member, every c: Phi/phi_N = -(F2*m + 1)/(F2*delta*m + delta - 1) (JPK1 A3)
+
+== Stage A: (S2) identically in (F^2, m, c)
+  32 coefficient equations in 12 coefficients and s0
+  branches (including degenerate sub-cases): 13
+  member q coeffs ['F2*u3**2*v5/u5**2 + u3**2/u5', '-u3/u5', '0', 'F2*u3*v5/u5 + u3', '0', 'F2*v5 + u5']
+    ratio u5**2/(u3**2 + 2*u3*u5 + u5**2) (S2 identity: True); K/k^2 = -(-F2*u5**2*w + u3**2 + 2*u3*u5)/(u3 + u5)**2; K0 = u3*(-u3 - 2*u5)/(u3 + u5)**2; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+  member q coeffs ['u3**2/u5', '-u3/u5', '0', 'u3', '0', 'u5']
+    ratio u5**2/(u3**2 + 2*u3*u5 + u5**2) (S2 identity: True); K/k^2 = -(-F2*u5**2*w + u3**2 + 2*u3*u5)/(u3 + u5)**2; K0 = u3*(-u3 - 2*u5)/(u3 + u5)**2; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+  member q coeffs ['F2*u3**2*v5 - u3**2', 'u3', '0', '-F2*u3*v5 + u3', '0', 'F2*v5 - 1']
+    ratio 1/(u3**2 - 2*u3 + 1) (S2 identity: True); K/k^2 = -(-F2*w + u3**2 - 2*u3)/(u3 - 1)**2; K0 = u3*(2 - u3)/(u3 - 1)**2; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+  member q coeffs ['-u3**2', 'u3', '0', 'u3', '0', '-1']
+    ratio 1/(u3**2 - 2*u3 + 1) (S2 identity: True); K/k^2 = -(-F2*w + u3**2 - 2*u3)/(u3 - 1)**2; K0 = u3*(2 - u3)/(u3 - 1)**2; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+  member q coeffs ['F2*u1**2*v5', 'u1', '0', '-F2*u1*v5', '0', 'F2*v5']
+    ratio 1/(u1**2 - 2*u1 + 1) (S2 identity: True); K/k^2 = -(-F2*w + u1**2 - 2*u1)/(u1 - 1)**2; K0 = u1*(2 - u1)/(u1 - 1)**2; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+  member q coeffs ['0', 'u1', '0', '0', '0', '0']
+    ratio 1/(u1**2 - 2*u1 + 1) (S2 identity: True); K/k^2 = -(-F2*w + u1**2 - 2*u1)/(u1 - 1)**2; K0 = u1*(2 - u1)/(u1 - 1)**2; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+  member q coeffs ['0', '0', '0', '0', '0', 'F2*v5']
+    ratio 1 (S2 identity: True); K/k^2 = F2*w; K0 = 0; reduces to K0 + (1+K0) w F^2, s0 = 1 + K0: True
+
+  concrete member q = 2u A.Dchi: ratio 1/(u**2 - 2*u + 1), K/k^2 = -(-F2*w + u**2 - 2*u)/(u - 1)**2; at u = 1e-6: K0 = 2.0000e-06; (S2) True, (K) True, (H) True
+  n >= 1: none, inferred from SEF1's c = 0 case (criteria section 3; not recomputed)
+
+Stage A word: A STATIC-EXACT FLOOR EXISTS
+  map: kappa = 2u - u^2, K0 = kappa/(1 - kappa), s0 = 1/(1 - u)^2 = 1/(1 - kappa): True
+
+== Stage B and C on K/k^2 = K0 + (1 + K0) w F^2 (kappa grid, JPK1's rows) ==
+[canonical] A JOINT WINDOW EXISTS: stage B 1530, all rows 660 of 2300; window {'kappa': [1e-12, 1e-05], 'lambda_s': [1e-12, 0.00017782794100389227]}; pulsar 424; Cherenkov 508
+[alt] A JOINT WINDOW EXISTS: stage B 1530, all rows 660 of 2300; window {'kappa': [1e-12, 1e-05], 'lambda_s': [1e-12, 0.00017782794100389227]}; pulsar 424; Cherenkov 508
+
+== Information: SEF1's tuned branch under the tangent (not graded) ==
+  kappa 1e-09: smallest bend (max-min spread of the ratio over y 1e-4..1e2, c, F^2) 9.949e-08 at r 1e-14, u_PP 1e-12; JPK1's P^2 member at y 1e-4: 9.950e-08
+  kappa 1e-05: smallest bend (max-min spread of the ratio over y 1e-4..1e2, c, F^2) 5.049e-06 at r 1e-14, u_PP 1e-12; JPK1's P^2 member at y 1e-4: 9.960e-04
