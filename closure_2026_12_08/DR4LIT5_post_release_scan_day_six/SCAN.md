@@ -43,7 +43,7 @@ Independent DR4 wide-binary analyses have appeared, all on Zenodo. None is on ar
 - G2 FAILS because form B is Newtonian at 20 kAU while Arm A's band asks for a boost. The independent DR4 analyses lean Newtonian once companions are purged. If that holds, it is the band, not form B, that is in tension with DR4.
 - It does not change G2's word: the band is frozen, and changing it would be Carl's decision on a graded lane.
 - It does bear on G15's deciding data. Devine's Tier 1 error, 0.055 in alpha_grav, is about the sigma_b the record says is needed.
-- A lane that re-runs the registered estimator with the DR4 NSS / multiplicity tables as the veto is the obvious follow-up. It needs Carl's GO for the table fetch.
+- ~~A lane that re-runs the registered estimator with the DR4 NSS / multiplicity tables as the veto is the obvious follow-up.~~ **CORRECTION, same day:** that lane is already on record. TWV1 (`closure_2026_12_02/TWV1_hidden_triple_veto_variant/RESULT.md`) applied the union of 19 DR4 multiple-star tables to the registered 7,416 pairs. It removed 222 pairs (3.0 %) and moved gamma-hat by -0.00 / -0.10 sigma_fit. The registered cut 12 already counts every table of solutions (decisions 2026-12-02 and 12-02b). DR4PZ1 already propagated the parallax zero point. TWV1's closest copy of a public stack, the IPD cut plus RUWE < 1.15 plus the 19 tables, gives 1.0850 / 1.1150 on 4,136 pairs. So the open difference from Devine and Kupferberg lies in base selection and estimator, not in the table veto. The like-for-like follow-up would be to run the frozen estimator on Devine's published pair catalogue (Zenodo 24903799, a 28 MB zip). That is a download, which needs Carl's GO.
 
 ## 2. DR4 systematics that feed every wide-binary lane
 
