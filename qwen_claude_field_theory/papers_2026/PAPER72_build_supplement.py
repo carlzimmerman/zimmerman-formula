@@ -37,7 +37,7 @@ version's edits with the scorecard as it stood before the placement, the joint c
 record of the no-go note that carries it (DOI 10.5281/zenodo.24651726; the note itself is in that record). The scorecard and the
 closure statement, updated on 2026-11-29, were already listed.
 Version 1.9 adds the items of its Section 15: the owner's decisions of 2026-12-03d (P9), 2026-12-04 (G8), 2026-12-07l and
-2026-12-07n (G16) and 2026-12-08a; the frozen gate table ARA3 and the red teams RTG10 and RTG13; the relativistic statement RTS1;
+2026-12-07n (G16) and 2026-12-08a; the frozen gate table ARA3, the G11a grades at P9 (FBR1, ISO1, OSK1, CRL1) and the red teams RTG10 and RTG13; the relativistic statement RTS1;
 the lanes EIM1-3, PSR1, RKZ4, RKZ5, MWH1, MWK2, PAL1, P4R1, TTA1, INV1 and RGE2; the completions CAN1, CAN2, FQ1, NLW1, FPP2, O6C1,
 SBC1 (with its note's deposit record SBN1) and RGR1; the closure ledgers CLX1 and CLX2; and the script that wrote this version's
 edits with its Lean certificate.
@@ -331,6 +331,10 @@ PATHS = [
  "closure_2026_12_03/STF2_stiffness_head_to_head/RESULT.md",
  "closure_2026_12_03/RTG10_red_team_g10_rows",
  "closure_2026_12_03/RTG13_red_team_cluster_shear/RESULT.md",
+ "closure_2026_12_03/FBR1_form_b_rows_at_p9",
+ "closure_2026_12_03/ISO1_g11a_isolation_selection/RESULT.md",
+ "closure_2026_12_03/OSK1_outskirts_one_parameter/RESULT.md",
+ "closure_2026_12_03/CRL1_correlated_component_g11a/RESULT.md",
  "closure_2026_12_05/RTS1_relativistic_theory_specification",
  "closure_2026_12_07/EIM1_elliptical_imf_and_hot_gas_regrade",
  "closure_2026_12_07/EIM2_elliptical_outer_radii_data_reach",
