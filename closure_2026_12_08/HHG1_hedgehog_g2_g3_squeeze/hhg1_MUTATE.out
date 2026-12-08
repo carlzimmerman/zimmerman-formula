@@ -1,0 +1,92 @@
+== K0 known answers
+K0a PASS: nu equals udp1.py's nu, max |d| 0.0e+00 on y 1e-4..1e4; g^2/(1+g) = g_N at g = g_N nu(g_N): residual 0
+K0b PASS: C6: G M_sun/(24 pc)^2 = 2.4198e-16 m/s^2 = 0.1728 of Mars's line (C6 README: 0.173)
+K0c PASS: ARA6 Mars at L*-hat canonical: mine 12650, ARA6 12661 (alt mine 12120, ARA6 12131)
+
+== A1 the hedgehog (sympy)
+  inside L*: gamma_L Pi' = -g_N  =>  Pi = 2 m/(L*^2 r) + const, P = m/L*^2 r-hat (+ C r/3): residuals 0, 0
+  spherical EL of the reduced functional: sigma' = W'(p) - p - g_N with sigma = gamma Pi: residual 0
+A1 PASS: hedgehog and EL derived, residuals 0
+  Mechanism: the grad-div stiffness gamma_L F(Pi) (RTS1 line 57-59). Inside L*, where |P| << a0, W'(p) - p = p^2/(a0-p) is
+  second order, so nothing but the stiffness gradient can balance the Sun's Newtonian pull: gamma_L grad F'(Pi) = -grad Phi_N.
+  So F'(Pi) tracks the Newtonian POTENTIAL (not the density): Pi = (2/L*^2)(-Phi_N) + c. A 1/r potential gives a charge growing
+  as r^2 inside r, so the field Q_enc/r^2 is constant: P = G M/L*^2 r-hat, out to where it meets the law, r ~ L*^2/r_M.
+  a0 cancels (it enters only through W), so the anomaly is the same on both footings.
+
+== A2 REST (Sun at rest in its clock; the record's static reading)
+  L* 0.0900 pc (0.09 pc): G M/L*^2 = 1.721e-11 m/s^2; Mars 1.229e+04, Saturn 2494, Earth 2001 x line
+  L* 0.0887 pc (L*-hat canonical): G M/L*^2 = 1.771e-11 m/s^2; Mars 1.265e+04, Saturn 2567, Earth 2059 x line
+  L* 0.0906 pc (L*-hat alt): G M/L*^2 = 1.697e-11 m/s^2; Mars 1.212e+04, Saturn 2459, Earth 1973 x line
+  L* 0.1296 pc (band top canonical): G M/L*^2 = 8.295e-12 m/s^2; Mars 5925, Saturn 1202, Earth 964.5 x line
+  L* 0.1327 pc (band top alt): G M/L*^2 = 7.914e-12 m/s^2; Mars 5653, Saturn 1147, Earth 920.2 x line
+  L* 24.0000 pc (24 pc): G M/L*^2 = 2.420e-16 m/s^2; Mars 0.1728, Saturn 0.03507, Earth 0.02814 x line
+  L* 25.0000 pc (25 pc): G M/L*^2 = 2.230e-16 m/s^2; Mars 0.1593, Saturn 0.03232, Earth 0.02593 x line
+  [canonical] r_M = 7959 AU; at L* 0.09 pc the hedgehog holds to about L*^2/r_M = 43.3 kAU (isolated); P/a0 = 0.184
+  [alt] r_M = 7240 AU; at L* 0.09 pc the hedgehog holds to about L*^2/r_M = 47.6 kAU (isolated); P/a0 = 0.152
+
+== A3 MOVING (read from the record, pinned files)
+A3 PASS: record strings found (X15, KFR1 L2, KFR1 R_A, MVS1 core / wide binary, MS3 bracket, KFR2 q margin): True
+  linear, beta = 0, any mu_K (X15; KFR1 L2): a source moving through its clock carries P = 0 and Newton's Phi outside
+    R_A = 0.0336 AU (229.8 km/s); Mars at 1.524 AU = 45 R_A: anomaly 0 at linear order, on both footings, at every L*.
+  P9, mu_K in the operator (MVS1 'F-R3 x op'): the moving Sun's supply-limited core, monopole at Mars 7.3e+03 / 8.4e+03 x line
+    (L*-independent: it is the charge collected over 4.57 Gyr, not the hedgehog). NOT bounded under the line.
+  mu_K = 0 nonlinear bracket (MS3, 21.7-24.6 pc only): Mars <= 0.617 x line (q reading: margin 805.0). No cell at 0.09 pc.
+  The same moving reading for a DR4 wide binary (CoM through its clock at 229.8 km/s; MVS1 / CQ2 V3S-MOVE): gamma_v - 1 =
+    4.9e-08 / 5.7e-08, against Arm A's band low edge 0.1614 / 0.1917: the boost is gone.
+  DR4 binaries' barycentres orbit with the disc like the Sun (both move through the Galaxy's clock at ~v_c, KFR1 'F-gal'),
+  so a speed-keyed reading cannot treat them differently.
+  A-word (both footings): CHEAPEST FLIP CLOSED
+
+== B  form-B class (C-B), reduction R1: static, isolated, spherical Sun-mass star, mu_K = 0
+  T1 (exact): monopole anomaly at R = Q(R)/R^2 with Q(R) = int_0^R Pi r^2 dr (K = 1, the 4 pi absorbed): Poisson + Gauss.
+  T2 (C-B): sigma in dF(Pi) >= 0, sigma' = p^2/(1-p) - g_N. Before the first r_t >= 1 AU with sigma' >= 0: sigma > 0 and
+     strictly decreasing => Pi >= 0 and nonincreasing (monotone graph). Exit through p_neg excluded by Pi >= 0 (checked).
+  T3: rows |Q(r_X)| <= eps_X r_X^2 (X = Earth, Mars, Saturn), Pi >= 0, Pi nonincreasing on [1 AU, r_t], Q(r_t) >= f r_t^2 p_law(r_t).
+
+  [canonical]  a0 9.3603e-11; m = 6.335356e+07 a0 AU^2; f_A = 0.94166
+    Earth: r 1.0 AU, eps 9.1877e-05 a0, e = eps r^2 = 9.1877e-05
+    Mars: r 1.524 AU, eps 1.4957e-05 a0, e = eps r^2 = 3.4738e-05
+    Saturn: r 9.58 AU, eps 7.3716e-05 a0, e = eps r^2 = 6.7654e-03
+K1[canonical] PASS: LP max Q(r_t) = best two-planet bound, max rel 4.4e-16 (HiGHS, every 10th r_t); attained by the step profile (feasible on all rows): True
+T2[canonical] PASS: no crossing on [1, 9.58] AU (Q <= e_S < r^2 p_law); exit through p_neg excluded (Q >= -e_E): True, True
+    f=1: certified p < 1.0000 p_law on [1 AU, 28.59 kAU] (204 intervals); exact Farkas certificates 0/41 (pair Mars-Saturn)
+CERT[canonical,f=1] FAIL: MUTATE (G3 rows stripped): Farkas certificates 0/41 verify
+    f=f_A: certified p < 0.9417 p_law on [1 AU, 27.49 kAU] (203 intervals); exact Farkas certificates 0/41 (pair Mars-Saturn)
+CERT[canonical,f=f_A] FAIL: MUTATE (G3 rows stripped): Farkas certificates 0/41 verify
+    envelope E(r) (max monopole anomaly, a0) vs the isolated law: 2 kAU 0.0155/0.9438 = 0.016; 3 kAU 0.0233/0.8880 = 0.026; 5 kAU 0.0388/0.7675 = 0.051; 7 kAU 0.0544/0.6615 = 0.082; 10 kAU 0.0777/0.5399 = 0.144; 15 kAU 0.1165/0.4082 = 0.285; 20 kAU 0.1553/0.3266 = 0.476; 30 kAU 0.2330/0.2324 = 1.002
+    MUTATE: LP without the G3 rows at r_t = 60 kAU: status 3 (3 = unbounded: the crossing is always reachable)
+
+  [alt]  a0 1.1312e-10; m = 5.242294e+07 a0 AU^2; f_A = 0.91635
+    Earth: r 1.0 AU, eps 7.6025e-05 a0, e = eps r^2 = 7.6025e-05
+    Mars: r 1.524 AU, eps 1.2376e-05 a0, e = eps r^2 = 2.8745e-05
+    Saturn: r 9.58 AU, eps 6.0997e-05 a0, e = eps r^2 = 5.5981e-03
+K1[alt] PASS: LP max Q(r_t) = best two-planet bound, max rel 6.7e-16 (HiGHS, every 10th r_t); attained by the step profile (feasible on all rows): True
+T2[alt] PASS: no crossing on [1, 9.58] AU (Q <= e_S < r^2 p_law); exit through p_neg excluded (Q >= -e_E): True, True
+    f=1: certified p < 1.0000 p_law on [1 AU, 30.92 kAU] (206 intervals); exact Farkas certificates 0/42 (pair Mars-Saturn)
+CERT[alt,f=1] FAIL: MUTATE (G3 rows stripped): Farkas certificates 0/42 verify
+    f=f_A: certified p < 0.9163 p_law on [1 AU, 28.59 kAU] (204 intervals); exact Farkas certificates 0/41 (pair Mars-Saturn)
+CERT[alt,f=f_A] FAIL: MUTATE (G3 rows stripped): Farkas certificates 0/41 verify
+    envelope E(r) (max monopole anomaly, a0) vs the isolated law: 2 kAU 0.0129/0.9335 = 0.014; 3 kAU 0.0193/0.8700 = 0.022; 5 kAU 0.0321/0.7393 = 0.043; 7 kAU 0.0450/0.6295 = 0.071; 10 kAU 0.0643/0.5079 = 0.127; 15 kAU 0.0964/0.3801 = 0.254; 20 kAU 0.1285/0.3024 = 0.425; 30 kAU 0.1928/0.2140 = 0.901
+    MUTATE: LP without the G3 rows at r_t = 60 kAU: status 3 (3 = unbounded: the crossing is always reachable)
+
+== K2 direct static solves (R1), two explicit form-B-class members
+    [canonical,quad] shot (undershoot side) ends at 998612.1 kAU with p/p_law 0.370; C = -0.1855
+K2[canonical,quad] PASS: quadratic F, L* 12 pc: planets Earth 0.113, Mars 0.691, Saturn 0.140 x line; max p/E on [9.58 AU, R*] 0.140281; Mars p / (G M/L*^2) 1.000000; reaches 0.99 p_law at nan kAU; p/p_law 2 kAU 0.000, 5 kAU 0.000, 10 kAU 0.000, 20 kAU 0.000, 30 kAU 0.000
+    [canonical,cap] shot (undershoot side) ends at 1090.6 kAU with p/p_law 0.891; C = -941.3
+K2[canonical,cap] PASS: capped F' = gamma Pi/(1 - Pi/Pi_k): planets Earth 0.071, Mars 0.666, Saturn 0.850 x line; max p/E on [9.58 AU, R*] 0.849674; Pi_k 1.962e-05 a0/AU; reaches 0.99 p_law at nan kAU; p/p_law 2 kAU 0.013, 5 kAU 0.035, 10 kAU 0.084, 20 kAU 0.202, 30 kAU 0.318
+    [alt,quad] shot (undershoot side) ends at 999499.1 kAU with p/p_law 0.345; C = -0.1481
+K2[alt,quad] PASS: quadratic F, L* 12 pc: planets Earth 0.113, Mars 0.691, Saturn 0.140 x line; max p/E on [9.58 AU, R*] 0.140281; Mars p / (G M/L*^2) 1.000000; reaches 0.99 p_law at nan kAU; p/p_law 2 kAU 0.000, 5 kAU 0.000, 10 kAU 0.000, 20 kAU 0.000, 30 kAU 0.000
+    [alt,cap] shot (undershoot side) ends at 1044.3 kAU with p/p_law 0.882; C = -721.6
+K2[alt,cap] PASS: capped F' = gamma Pi/(1 - Pi/Pi_k): planets Earth 0.071, Mars 0.666, Saturn 0.850 x line; max p/E on [9.58 AU, R*] 0.849674; Pi_k 1.624e-05 a0/AU; reaches 0.99 p_law at nan kAU; p/p_law 2 kAU 0.011, 5 kAU 0.030, 10 kAU 0.074, 20 kAU 0.182, 30 kAU 0.291
+
+== controls
+C1 PASS: drop G2: FEASIBLE; witness form B's own F at 25 pc: Mars 0.159, Saturn 0.032, Earth 0.026 x line (R1 hedgehog)
+C2 PASS: drop G3: FEASIBLE (LP without planet rows unbounded, status [3, 3]); witness F = 0 (the law). Beside: v3s at 0.09 pc in R1, p/p_law canonical: 2 0.19, 5 0.24, 10 0.34, 20 0.56, 30 0.79; alt: 2 0.16, 5 0.21, 10 0.30, 20 0.50, 30 0.71 (isolated; ARA6 gamma-hat 1.1575 / 1.1775 < Arm A's low edge)
+
+== words
+  R1 [canonical]: SCREENED IN PART (R*_A 27.49 kAU; R* 28.59 kAU)
+  R1 [alt]: SCREENED IN PART (R*_A 28.59 kAU; R* 30.92 kAU)
+  Lane words, C-N and C-B, both footings, both G6 cells: NOT EVALUABLE (no certificate in the gate's own embedded state;
+  no explicit U verified by an embedded direct solve). R1's word printed beside; G6 is not used by R1, so both cells agree.
+
+checks failed: ['CERT[canonical,f=1]', 'CERT[canonical,f=f_A]', 'CERT[alt,f=1]', 'CERT[alt,f=f_A]']; runtime 11.1 s

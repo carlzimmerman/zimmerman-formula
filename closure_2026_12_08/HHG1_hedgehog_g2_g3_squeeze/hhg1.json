@@ -1,0 +1,454 @@
+{
+ "checks": {
+  "K0a": {
+   "ok": true,
+   "msg": "nu equals udp1.py's nu, max |d| 0.0e+00 on y 1e-4..1e4; g^2/(1+g) = g_N at g = g_N nu(g_N): residual 0"
+  },
+  "K0b": {
+   "ok": true,
+   "msg": "C6: G M_sun/(24 pc)^2 = 2.4198e-16 m/s^2 = 0.1728 of Mars's line (C6 README: 0.173)"
+  },
+  "K0c": {
+   "ok": true,
+   "msg": "ARA6 Mars at L*-hat canonical: mine 12650, ARA6 12661 (alt mine 12120, ARA6 12131)"
+  },
+  "A1": {
+   "ok": true,
+   "msg": "hedgehog and EL derived, residuals 0"
+  },
+  "A3": {
+   "ok": true,
+   "msg": "record strings found (X15, KFR1 L2, KFR1 R_A, MVS1 core / wide binary, MS3 bracket, KFR2 q margin): True"
+  },
+  "K1[canonical]": {
+   "ok": true,
+   "msg": "LP max Q(r_t) = best two-planet bound, max rel 4.4e-16 (HiGHS, every 10th r_t); attained by the step profile (feasible on all rows): True"
+  },
+  "T2[canonical]": {
+   "ok": true,
+   "msg": "no crossing on [1, 9.58] AU (Q <= e_S < r^2 p_law); exit through p_neg excluded (Q >= -e_E): True, True"
+  },
+  "CERT[canonical,f=1]": {
+   "ok": true,
+   "msg": "every Farkas certificate verified in exact rationals (y^T A = 0, y^T b < 0)"
+  },
+  "CERT[canonical,f=f_A]": {
+   "ok": true,
+   "msg": "every Farkas certificate verified in exact rationals (y^T A = 0, y^T b < 0)"
+  },
+  "K1[alt]": {
+   "ok": true,
+   "msg": "LP max Q(r_t) = best two-planet bound, max rel 6.7e-16 (HiGHS, every 10th r_t); attained by the step profile (feasible on all rows): True"
+  },
+  "T2[alt]": {
+   "ok": true,
+   "msg": "no crossing on [1, 9.58] AU (Q <= e_S < r^2 p_law); exit through p_neg excluded (Q >= -e_E): True, True"
+  },
+  "CERT[alt,f=1]": {
+   "ok": true,
+   "msg": "every Farkas certificate verified in exact rationals (y^T A = 0, y^T b < 0)"
+  },
+  "CERT[alt,f=f_A]": {
+   "ok": true,
+   "msg": "every Farkas certificate verified in exact rationals (y^T A = 0, y^T b < 0)"
+  },
+  "K2[canonical,quad]": {
+   "ok": true,
+   "msg": "quadratic F, L* 12 pc: planets Earth 0.113, Mars 0.691, Saturn 0.140 x line; max p/E on [9.58 AU, R*] 0.140281; Mars p / (G M/L*^2) 1.000000; reaches 0.99 p_law at nan kAU; p/p_law 2 kAU 0.000, 5 kAU 0.000, 10 kAU 0.000, 20 kAU 0.000, 30 kAU 0.000"
+  },
+  "K2[canonical,cap]": {
+   "ok": true,
+   "msg": "capped F' = gamma Pi/(1 - Pi/Pi_k): planets Earth 0.071, Mars 0.666, Saturn 0.850 x line; max p/E on [9.58 AU, R*] 0.849674; Pi_k 1.962e-05 a0/AU; reaches 0.99 p_law at nan kAU; p/p_law 2 kAU 0.013, 5 kAU 0.035, 10 kAU 0.084, 20 kAU 0.202, 30 kAU 0.318"
+  },
+  "K2[alt,quad]": {
+   "ok": true,
+   "msg": "quadratic F, L* 12 pc: planets Earth 0.113, Mars 0.691, Saturn 0.140 x line; max p/E on [9.58 AU, R*] 0.140281; Mars p / (G M/L*^2) 1.000000; reaches 0.99 p_law at nan kAU; p/p_law 2 kAU 0.000, 5 kAU 0.000, 10 kAU 0.000, 20 kAU 0.000, 30 kAU 0.000"
+  },
+  "K2[alt,cap]": {
+   "ok": true,
+   "msg": "capped F' = gamma Pi/(1 - Pi/Pi_k): planets Earth 0.071, Mars 0.666, Saturn 0.850 x line; max p/E on [9.58 AU, R*] 0.849674; Pi_k 1.624e-05 a0/AU; reaches 0.99 p_law at nan kAU; p/p_law 2 kAU 0.011, 5 kAU 0.030, 10 kAU 0.074, 20 kAU 0.182, 30 kAU 0.291"
+  },
+  "C1": {
+   "ok": true,
+   "msg": "drop G2: FEASIBLE; witness form B's own F at 25 pc: Mars 0.159, Saturn 0.032, Earth 0.026 x line (R1 hedgehog)"
+  },
+  "C2": {
+   "ok": true,
+   "msg": "drop G3: FEASIBLE (LP without planet rows unbounded, status [3, 3]); witness F = 0 (the law). Beside: v3s at 0.09 pc in R1, p/p_law canonical: 2 0.19, 5 0.24, 10 0.34, 20 0.56, 30 0.79; alt: 2 0.16, 5 0.21, 10 0.30, 20 0.50, 30 0.71 (isolated; ARA6 gamma-hat 1.1575 / 1.1775 < Arm A's low edge)"
+  }
+ },
+ "mutate": false,
+ "REST": {
+  "0.09 pc": {
+   "L_pc": 0.09,
+   "a": 1.72078069336428e-11,
+   "Earth": 2000.907782981721,
+   "Mars": 12291.290666887715,
+   "Saturn": 2493.8850628467826
+  },
+  "L*-hat canonical": {
+   "L_pc": 0.08871500370477756,
+   "a": 1.7709911608309004e-11,
+   "Earth": 2059.292047477791,
+   "Mars": 12649.936863077859,
+   "Saturn": 2566.6538562766673
+  },
+  "L*-hat alt": {
+   "L_pc": 0.09063377685411736,
+   "a": 1.6967989525134694e-11,
+   "Earth": 1973.02203780636,
+   "Mars": 12119.992517953353,
+   "Saturn": 2459.1289166861875
+  },
+  "band top canonical": {
+   "L_pc": 0.12962649641828983,
+   "a": 8.29512581921255e-12,
+   "Earth": 964.5495138619244,
+   "Mars": 5925.089870866107,
+   "Saturn": 1202.1921477119638
+  },
+  "band top alt": {
+   "L_pc": 0.1327138005607637,
+   "a": 7.913677920795129e-12,
+   "Earth": 920.1951070692011,
+   "Mars": 5652.627086282235,
+   "Saturn": 1146.9098435934968
+  },
+  "24 pc": {
+   "L_pc": 24.0,
+   "a": 2.419847850043519e-16,
+   "Earth": 0.028137765698180457,
+   "Mars": 0.1728462750031085,
+   "Saturn": 0.035070258696282886
+  },
+  "25 pc": {
+   "L_pc": 25.0,
+   "a": 2.230131778600107e-16,
+   "Earth": 0.025931764867443106,
+   "Mars": 0.15929512704286478,
+   "Saturn": 0.0323207504144943
+  }
+ },
+ "MOVING": {
+  "linear_mars": 0.0,
+  "R_A_AU": 0.0336,
+  "P9_op_core_mars": [
+   7300.0,
+   8400.0
+  ],
+  "MS3_mars_bracket": 0.617,
+  "MS3_mars_q_margin": 805.0,
+  "wb_gamma_v_minus_1": [
+   4.9e-08,
+   5.7e-08
+  ]
+ },
+ "A_word": {
+  "canonical": "CHEAPEST FLIP CLOSED",
+  "alt": "CHEAPEST FLIP CLOSED"
+ },
+ "K2": {
+  "canonical|quad": {
+   "planets": {
+    "Earth": 0.11255106267531055,
+    "Mars": 0.6913850988857159,
+    "Saturn": 0.14028103329151478
+   },
+   "max_p_over_E": 0.14028103329151478,
+   "hedgehog_ratio": 0.9999999983703466,
+   "C": -0.18550061752413513,
+   "r_law99_AU": null,
+   "p_over_plaw": {
+    "2": 1.0957058380951019e-05,
+    "5": 1.3472839313124739e-05,
+    "10": 1.91531919352377e-05,
+    "20": 3.16629794047621e-05,
+    "30": 4.448611986347568e-05
+   },
+   "r_end_AU": 998612084.5497931,
+   "p_over_plaw_at_end": 0.3704523716133703
+  },
+  "canonical|cap": {
+   "planets": {
+    "Earth": 0.07118470240868056,
+    "Mars": 0.6663968693469935,
+    "Saturn": 0.8496741740286442
+   },
+   "max_p_over_E": 0.8496741740286442,
+   "hedgehog_ratio": null,
+   "C": -941.2664742469788,
+   "r_law99_AU": null,
+   "p_over_plaw": {
+    "2": 0.012815236026166677,
+    "5": 0.035213537641275376,
+    "10": 0.08400430708011074,
+    "20": 0.20168318651071482,
+    "30": 0.31819932808540535
+   },
+   "r_end_AU": 1090591.9289049432,
+   "p_over_plaw_at_end": 0.8911174427718528
+  },
+  "alt|quad": {
+   "planets": {
+    "Earth": 0.11255106268300509,
+    "Mars": 0.6913850989577496,
+    "Saturn": 0.14028103338338524
+   },
+   "max_p_over_E": 0.14028103338338524,
+   "hedgehog_ratio": 0.9999999984745341,
+   "C": -0.14811754226684573,
+   "r_law99_AU": null,
+   "p_over_plaw": {
+    "2": 9.166214729409767e-06,
+    "5": 1.1573611850414586e-05,
+    "10": 1.6846893335486363e-05,
+    "20": 2.829808586732596e-05,
+    "30": 3.9988644797255415e-05
+   },
+   "r_end_AU": 999499105.1143537,
+   "p_over_plaw_at_end": 0.3449667393520244
+  },
+  "alt|cap": {
+   "planets": {
+    "Earth": 0.07118470241116888,
+    "Mars": 0.6663968694010961,
+    "Saturn": 0.8496741767538635
+   },
+   "max_p_over_E": 0.8496741767538634,
+   "hedgehog_ratio": null,
+   "C": -721.6362948417664,
+   "r_law99_AU": null,
+   "p_over_plaw": {
+    "2": 0.010722116016293018,
+    "5": 0.030273222736486253,
+    "10": 0.07409905864405376,
+    "20": 0.18196669636437593,
+    "30": 0.2911698675454965
+   },
+   "r_end_AU": 1044307.9600659611,
+   "p_over_plaw_at_end": 0.8823694815003776
+  }
+ },
+ "C2_v3s_0p09": {
+  "canonical": {
+   "2": 0.19479258496348803,
+   "5": 0.23951848354494784,
+   "10": 0.340505000491268,
+   "20": 0.5629100104427418,
+   "30": 0.7908909050116912
+  },
+  "alt": {
+   "2": 0.1629552709562391,
+   "5": 0.20575418051093533,
+   "10": 0.29950347291319596,
+   "20": 0.5030876541605452,
+   "30": 0.7109316503978074
+  }
+ },
+ "SUMMARY": {
+  "canonical": {
+   "f=1": {
+    "Rstar_kAU": 28.5869,
+    "n_intervals": 204,
+    "farkas_checked": 41,
+    "farkas_ok": 41,
+    "example": {
+     "pair": "Mars-Saturn",
+     "rho": 0.12536871655914142,
+     "B": 99.26456520110206,
+     "zero": true,
+     "l_ok": true,
+     "rows": [
+      "Q_Saturn <= e",
+      "-Q_Mars <= e"
+     ]
+    }
+   },
+   "f=f_A": {
+    "Rstar_kAU": 27.4874,
+    "n_intervals": 203,
+    "farkas_checked": 41,
+    "farkas_ok": 41,
+    "example": {
+     "pair": "Mars-Saturn",
+     "rho": 0.12536871655914142,
+     "B": 93.47316699800393,
+     "zero": true,
+     "l_ok": true,
+     "rows": [
+      "Q_Saturn <= e",
+      "-Q_Mars <= e"
+     ]
+    }
+   },
+   "envelope": [
+    {
+     "r_kAU": 2,
+     "E": 0.015531021670811397,
+     "p_law": 0.9437638447885,
+     "ratio": 0.016456470288170384,
+     "gN": 15.838390647086918
+    },
+    {
+     "r_kAU": 3,
+     "E": 0.023296532522637615,
+     "p_law": 0.8879836522264111,
+     "ratio": 0.026235316905020734,
+     "gN": 7.03928473203863
+    },
+    {
+     "r_kAU": 5,
+     "E": 0.038827554213430183,
+     "p_law": 0.7675324100276923,
+     "ratio": 0.050587510971724696,
+     "gN": 2.534142503533907
+    },
+    {
+     "r_kAU": 7,
+     "E": 0.05435857590101696,
+     "p_law": 0.6615284804991971,
+     "ratio": 0.08217118008282477,
+     "gN": 1.2929298487417893
+    },
+    {
+     "r_kAU": 10,
+     "E": 0.07765510843121615,
+     "p_law": 0.5398986759554105,
+     "ratio": 0.1438327447160281,
+     "gN": 0.6335356258834768
+    },
+    {
+     "r_kAU": 15,
+     "E": 0.11648266264748101,
+     "p_law": 0.40820610957585696,
+     "ratio": 0.2853525704662072,
+     "gN": 0.28157138928154524
+    },
+    {
+     "r_kAU": 20,
+     "E": 0.1553102168635212,
+     "p_law": 0.32658541420650694,
+     "ratio": 0.47555772581232064,
+     "gN": 0.1583839064708692
+    },
+    {
+     "r_kAU": 30,
+     "E": 0.232965325295446,
+     "p_law": 0.23244444683393398,
+     "ratio": 1.002240872899339,
+     "gN": 0.07039284732038631
+    }
+   ]
+  },
+  "alt": {
+   "f=1": {
+    "Rstar_kAU": 30.9196,
+    "n_intervals": 206,
+    "farkas_checked": 42,
+    "farkas_ok": 42,
+    "example": {
+     "pair": "Mars-Saturn",
+     "rho": 0.12536871655914142,
+     "B": 99.26464201979717,
+     "zero": true,
+     "l_ok": true,
+     "rows": [
+      "Q_Saturn <= e",
+      "-Q_Mars <= e"
+     ]
+    }
+   },
+   "f=f_A": {
+    "Rstar_kAU": 28.5869,
+    "n_intervals": 204,
+    "farkas_checked": 41,
+    "farkas_ok": 41,
+    "example": {
+     "pair": "Mars-Saturn",
+     "rho": 0.12536871655914142,
+     "B": 90.96095542636289,
+     "zero": true,
+     "l_ok": true,
+     "rows": [
+      "Q_Saturn <= e",
+      "-Q_Mars <= e"
+     ]
+    }
+   },
+   "envelope": [
+    {
+     "r_kAU": 2,
+     "E": 0.012851398704499285,
+     "p_law": 0.9335072937713453,
+     "ratio": 0.013766789815406763,
+     "gN": 13.105736207030382
+    },
+    {
+     "r_kAU": 3,
+     "E": 0.019277098070336354,
+     "p_law": 0.8700423426384828,
+     "ratio": 0.022156505638423064,
+     "gN": 5.824771647569059
+    },
+    {
+     "r_kAU": 5,
+     "E": 0.03212849679136939,
+     "p_law": 0.7393285211429775,
+     "ratio": 0.043456319988440045,
+     "gN": 2.0969177931248613
+    },
+    {
+     "r_kAU": 7,
+     "E": 0.04497989550974975,
+     "p_law": 0.6295478354920057,
+     "ratio": 0.07144793925722413,
+     "gN": 1.0698560169004394
+    },
+    {
+     "r_kAU": 10,
+     "E": 0.06425699358634304,
+     "p_law": 0.5079070787276763,
+     "ratio": 0.12651328614538884,
+     "gN": 0.5242294482812153
+    },
+    {
+     "r_kAU": 15,
+     "E": 0.09638549038005803,
+     "p_law": 0.38005471738722474,
+     "ratio": 0.2536095092903535,
+     "gN": 0.23299086590276236
+    },
+    {
+     "r_kAU": 20,
+     "E": 0.12851398717358714,
+     "p_law": 0.3023726238123717,
+     "ratio": 0.4250185931294252,
+     "gN": 0.13105736207030383
+    },
+    {
+     "r_kAU": 30,
+     "E": 0.19277098076051657,
+     "p_law": 0.21397265673994845,
+     "ratio": 0.9009140873303297,
+     "gN": 0.05824771647569059
+    }
+   ]
+  }
+ },
+ "R1_word": {
+  "canonical": "SCREENED IN PART",
+  "alt": "SCREENED IN PART"
+ },
+ "lane_words": {
+  "C-N|canonical|central": "NOT EVALUABLE",
+  "C-N|canonical|corner": "NOT EVALUABLE",
+  "C-N|alt|central": "NOT EVALUABLE",
+  "C-N|alt|corner": "NOT EVALUABLE",
+  "C-B|canonical|central": "NOT EVALUABLE",
+  "C-B|canonical|corner": "NOT EVALUABLE",
+  "C-B|alt|central": "NOT EVALUABLE",
+  "C-B|alt|corner": "NOT EVALUABLE"
+ },
+ "fails": [],
+ "runtime_s": 9.66870403289795
+}
