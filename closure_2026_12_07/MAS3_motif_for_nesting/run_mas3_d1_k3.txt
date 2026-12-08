@@ -1,0 +1,34 @@
+MAS3 D1 run; 3 workers; guard k = (3,)
+K3: frozen N 8 best min separation 1.53 eps -> rejected at both k: PASS
+
+== k = 3: search (proxy g = P(2) - P(1), lambda 0.1) ==
+    extra start frozen N 3 best: min separation 7.87 eps -> admitted
+  k 3 N 3: best start g +0.4787; after climbing +0.5058 (P1 1.4933, P2 1.9991); min sep 3.90 eps; draws 24 for 24; climb steps rejected by the guard 2  [25 s]
+    extra start frozen N 4 best: min separation 12.78 eps -> admitted
+  k 3 N 4: best start g +0.5443; after climbing +0.5783 (P1 1.5395, P2 2.1178); min sep 5.07 eps; draws 24 for 24; climb steps rejected by the guard 4  [77 s]
+    extra start frozen N 6 best: min separation 4.89 eps -> admitted
+    extra start MAS1 motif: min separation 13.30 eps -> admitted
+  k 3 N 6: best start g +0.5860; after climbing +0.6001 (P1 1.7400, P2 2.3401); min sep 4.04 eps; draws 27 for 24; climb steps rejected by the guard 2  [333 s]
+    extra start frozen N 8 best: min separation 1.53 eps -> rejected
+  k 3 N 8: best start g +0.6135; after climbing +0.6652 (P1 1.7341, P2 2.3993); min sep 7.50 eps; draws 24 for 24; climb steps rejected by the guard 6  [878 s]
+
+== k = 3: graded (MAS2 D3 peak search, lambda 0.1) ==
+  k 3 N 3 lambda 0.1 D 1     N    3: A = 1.4964  Q4 0.0001 Q7 0.0000 PASS  | peak 0.00109 eps from member 1; 1+|C| 1.4959 (spread 0.056); A_out 1.3281  [13 s]
+  k 3 N 3 lambda 0.1 D 2     N    9: A = 2.0094  Q4 0.0000 Q7 0.0000 PASS  | peak 0.0583 eps from member 4; 1+|C| 2.0119 (spread 0.261); A_out 1.6345  [35 s]
+  k 3 N 3: graded step +0.5130; K2 |A - P| 0.0103 PASS; row EVALUABLE
+  k 3 N 4 lambda 0.1 D 1     N    4: A = 1.5375  Q4 0.0002 Q7 0.0001 PASS  | peak 0.00471 eps from member 3; 1+|C| 1.5363 (spread 0.046); A_out 1.3618  [17 s]
+  k 3 N 4 lambda 0.1 D 2     N   16: A = 2.1089  Q4 0.0005 Q7 0.0001 PASS  | peak 0.0395 eps from member 15; 1+|C| 2.0992 (spread 0.159); A_out 1.7308  [72 s]
+  k 3 N 4: graded step +0.5714; K2 |A - P| 0.0089 PASS; row EVALUABLE
+  k 3 N 6 lambda 0.1 D 1     N    6: A = 1.7403  Q4 0.0001 Q7 0.0000 PASS  | peak 0.0634 eps from member 1; 1+|C| 1.7343 (spread 0.218); A_out 1.3494  [25 s]
+  k 3 N 6 lambda 0.1 D 2     N   36: A = 2.3441  Q4 0.0001 Q7 0.0000 PASS  | peak 0.0695 eps from member 7; 1+|C| 2.3346 (spread 0.233); A_out 1.8218  [221 s]
+  k 3 N 6: graded step +0.6039; K2 |A - P| 0.0040 PASS; row EVALUABLE
+  k 3 N 8 lambda 0.1 D 1     N    8: A = 1.7410  Q4 0.0001 Q7 0.0001 PASS  | peak 0.0113 eps from member 3; 1+|C| 1.7378 (spread 0.061); A_out 1.4229  [31 s]
+  k 3 N 8 lambda 0.1 D 2     N   64: A = 2.4159  Q4 0.0002 Q7 0.0000 PASS  | peak 0.0138 eps from member 27; 1+|C| 2.4084 (spread 0.101); A_out 1.9764  [496 s]
+  k 3 N 8: graded step +0.6749; K2 |A - P| 0.0166 PASS; row EVALUABLE
+  k 3 best N 8 lambda 0.1 D 3 N  512: A = 3.0345  Q4 0.0004 Q7 0.0002 PASS  | peak 0.0218 eps from member 219; 1+|C| 3.0257 (spread 0.105); A_out 2.5784  [21785 s]
+
+  k 3: overall best N 8 (proxy g +0.6652); graded step 1->2 +0.6749, 2->3 +0.6187 (A3 3.0345) -> NO FASTER MOTIF FOUND
+
+k 3 word: NO FASTER MOTIF FOUND (the D1 word combines both k: mas3_d1_word.py)
+Per-N graded steps: k 3: N 3 +0.5130, N 4 +0.5714, N 6 +0.6039, N 8 +0.6749
+exit 0

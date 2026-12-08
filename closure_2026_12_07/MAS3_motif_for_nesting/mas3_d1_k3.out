@@ -1,0 +1,25 @@
+MAS3 D1 run; 3 workers; guard k = (3,)
+K3: frozen N 8 best min separation 1.53 eps -> rejected at both k: PASS
+
+== k = 3: search (proxy g = P(2) - P(1), lambda 0.1) ==
+    extra start frozen N 3 best: min separation 7.87 eps -> admitted
+  k 3 N 3: best start g +0.4787; after climbing +0.5058 (P1 1.4933, P2 1.9991); min sep 3.90 eps; draws 24 for 24; climb steps rejected by the guard 2  [25 s]
+    extra start frozen N 4 best: min separation 12.78 eps -> admitted
+  k 3 N 4: best start g +0.5443; after climbing +0.5783 (P1 1.5395, P2 2.1178); min sep 5.07 eps; draws 24 for 24; climb steps rejected by the guard 4  [77 s]
+    extra start frozen N 6 best: min separation 4.89 eps -> admitted
+    extra start MAS1 motif: min separation 13.30 eps -> admitted
+  k 3 N 6: best start g +0.5860; after climbing +0.6001 (P1 1.7400, P2 2.3401); min sep 4.04 eps; draws 27 for 24; climb steps rejected by the guard 2  [333 s]
+    extra start frozen N 8 best: min separation 1.53 eps -> rejected
+  k 3 N 8: best start g +0.6135; after climbing +0.6652 (P1 1.7341, P2 2.3993); min sep 7.50 eps; draws 24 for 24; climb steps rejected by the guard 6  [878 s]
+
+== k = 3: graded (MAS2 D3 peak search, lambda 0.1) ==
+  k 3 N 3: graded step +0.5130; K2 |A - P| 0.0103 PASS; row EVALUABLE
+  k 3 N 4: graded step +0.5714; K2 |A - P| 0.0089 PASS; row EVALUABLE
+  k 3 N 6: graded step +0.6039; K2 |A - P| 0.0040 PASS; row EVALUABLE
+  k 3 N 8: graded step +0.6749; K2 |A - P| 0.0166 PASS; row EVALUABLE
+
+
+  k 3: overall best N 8 (proxy g +0.6652); graded step 1->2 +0.6749, 2->3 +0.6187 (A3 3.0345) -> NO FASTER MOTIF FOUND
+
+k 3 word: NO FASTER MOTIF FOUND (the D1 word combines both k: mas3_d1_word.py)
+Per-N graded steps: k 3: N 3 +0.5130, N 4 +0.5714, N 6 +0.6039, N 8 +0.6749

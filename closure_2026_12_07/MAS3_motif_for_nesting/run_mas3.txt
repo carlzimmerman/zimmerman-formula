@@ -1,0 +1,29 @@
+MAS3 run; 10 workers
+
+== K1 ==
+  MAS1 motif lambda 0.1 D 2  N   36: A = 2.3691  Q4 0.0003 Q7 0.0002 PASS  | peak 0.00286 eps from member 0; 1+|C| 2.3657 (spread 0.061); A_out 2.0666  [97 s]
+K1: 2.3691 vs 2.3691: |d| 0.0000 (line 0.005) -> PASS
+MAS1 motif proxy: P(1) 1.8710, P(2) 2.3679, g +0.4969
+
+== Search (proxy g = P(2) - P(1), lambda 0.1) ==
+  N 3: best random g +0.4545; after climbing +0.4787  [12 s]
+  N 4: best random g +0.4712; after climbing +0.5208  [34 s]
+  N 6: best random g +0.5686; after climbing +0.5860  [125 s]
+  N 8: best random g +0.6313; after climbing +0.6777  [326 s]
+
+== Graded (MAS2 D3 peak search) ==
+  N 3 lambda 0.1 D 1         N    3: A = 1.4180  Q4 0.0003 Q7 0.0000 PASS  | peak 0.00376 eps from member 1; 1+|C| 1.4175 (spread 0.047); A_out 1.2579  [7 s]
+  N 3 lambda 0.1 D 2         N    9: A = 1.8992  Q4 0.0001 Q7 0.0000 PASS  | peak 0.00903 eps from member 4; 1+|C| 1.8953 (spread 0.098); A_out 1.6084  [18 s]
+  N 3: graded step +0.4812; K2 |A - P| 0.0047 PASS
+  N 4 lambda 0.1 D 1         N    4: A = 1.4986  Q4 0.0000 Q7 0.0000 PASS  | peak 0.00297 eps from member 3; 1+|C| 1.4976 (spread 0.032); A_out 1.3508  [7 s]
+  N 4 lambda 0.1 D 2         N   16: A = 2.0205  Q4 0.0001 Q7 0.0002 PASS  | peak 0.00345 eps from member 15; 1+|C| 2.0178 (spread 0.055); A_out 1.7889  [37 s]
+  N 4: graded step +0.5219; K2 |A - P| 0.0011 PASS
+  N 6 lambda 0.1 D 1         N    6: A = 1.7273  Q4 0.0001 Q7 0.0001 PASS  | peak 0.043 eps from member 1; 1+|C| 1.7183 (spread 0.178); A_out 1.3505  [14 s]
+  N 6 lambda 0.1 D 2         N   36: A = 2.3210  Q4 0.0000 Q7 0.0000 PASS  | peak 0.0484 eps from member 7; 1+|C| 2.3091 (spread 0.187); A_out 1.8339  [95 s]
+  N 6: graded step +0.5937; K2 |A - P| 0.0012 PASS
+  N 8 lambda 0.1 D 1         N    8: A = 1.7374  Q4 0.0000 Q7 0.0000 PASS  | peak 0.0107 eps from member 7; 1+|C| 1.7312 (spread 0.080); A_out 1.4297  [17 s]
+  N 8 lambda 0.1 D 2         N   64: A = 2.2906  Q4 0.0005 Q7 0.0003 PASS  | peak 0.000446 eps from member 63; 1+|C| 2.2864 (spread 0.067); A_out 1.9539  [284 s]
+  N 8: graded step +0.5533; K2 |A - P| 0.1759 FAIL -> NOT EVALUABLE
+
+== Overall best motif: N 8 (proxy g +0.6777); depth 1-3, lambda 0.1 and 0.03 ==
+exit 143

@@ -1,0 +1,21 @@
+MAS3 D1 run; 2 workers; guard k = (5,)
+K3: frozen N 8 best min separation 1.53 eps -> rejected at both k: PASS
+
+== k = 5: search (proxy g = P(2) - P(1), lambda 0.1) ==
+  k 5 N 3: resumed (g +0.4881); its rng draws are not replayed: later stages of this k use a fresh stream
+  k 5 N 4: resumed (g +0.5792); its rng draws are not replayed: later stages of this k use a fresh stream
+  k 5 N 6: resumed (g +0.6451); its rng draws are not replayed: later stages of this k use a fresh stream
+  k 5 N 8: resumed (g +0.6802); its rng draws are not replayed: later stages of this k use a fresh stream
+
+== k = 5: graded (MAS2 D3 peak search, lambda 0.1) ==
+  k 5 N 3: resumed, step +0.4926, K2 0.0077
+  k 5 N 4: resumed, step +0.5832, K2 0.0035
+  k 5 N 6: resumed, step +0.6440, K2 0.0096
+  k 5 N 8: resumed, step +0.6849, K2 0.0081
+  k 5 best N 8 lambda 0.1 D 3 N  512: A = 3.0377  Q4 0.0012 Q7 0.0002 PASS  | peak 0.0476 eps from member 365; 1+|C| 3.0263 (spread 0.183); A_out 2.5070  [37227 s]
+
+  k 5: overall best N 8 (proxy g +0.6802); graded step 1->2 +0.6849, 2->3 +0.6095 (A3 3.0377) -> NO FASTER MOTIF FOUND
+
+k 5 word: NO FASTER MOTIF FOUND (the D1 word combines both k: mas3_d1_word.py)
+Per-N graded steps: k 5: N 3 +0.4926, N 4 +0.5832, N 6 +0.6440, N 8 +0.6849
+exit 0
