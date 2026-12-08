@@ -85,3 +85,5 @@ The bullet on the elliptical row quotes "+0.04 to +0.11 dex with measured IMFs a
 they are not to be quoted. EIM1's stars-only rows stand: +0.084 / +0.065 (measured central IMF, galaxy-wide) and
 +0.142 / +0.122 (measured gradient), canonical / alt, against the 0.15 line; at 8 R_e the offset is +0.18 to +0.29 and
 above the line in every row. The owner's words and the decision are not touched by this.
+
+Note, 02:49 UTC (clock read first): the correction above states "about 02:58 UTC"; the clock read 02:48 when it was committed. The commit time is the record.
