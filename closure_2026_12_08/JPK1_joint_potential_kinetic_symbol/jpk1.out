@@ -1,0 +1,31 @@
+== Stage A (sympy) ==
+A1 kinetic coefficient of xi-dot^2: K_kin = -k**2*(F**2*delta_alpha*w + F**2*w + delta_alpha)/(F**2*delta_alpha*w + delta_alpha - 1)
+A2 potential symbol of xi: V = c**2*k**4*lambda_s + k**2*rho_t
+A4 dispersion omega^2 = V / K_kin = -(c**2*k**2*lambda_s + rho_t)*(F**2*delta_alpha*w + delta_alpha - 1)/(F**2*delta_alpha*w + F**2*w + delta_alpha)
+A3 static Phi = -rho*(F**2*m + 1)/(k**2*(F**2*delta_alpha*m + delta_alpha - 1));  Phi / (phi_N (1 + F m F)) = -1/(F**2*delta_alpha*m + delta_alpha - 1)
+A3 the ratio is a constant (independent of m and F): False
+A3 non-constant part, ratio x (1 - delta_alpha) - 1 = -F**2*delta_alpha*m/(F**2*delta_alpha*m + delta_alpha - 1)
+Stage A controls
+  KA1: PASS  delta_alpha = lambda_s = 0, F = 1: K_kin = k^2 w (GMA1, mu_K = 0)
+  KA2: PASS  GA filter, no added terms: K_kin = k^2 w F^2, omega^2 = rho~ / (w F^2) (SFR1)
+  KA3: PASS  rho~ = 0, F = 1, w -> 0: c_chi^2 = lambda_s*(1 - delta_alpha)/delta_alpha; under alpha = 2 delta_alpha, lambda' = 2 lambda_s, ratio to the record's c_s^2 = 3*lambda_p/2 + 1 -> 1 at small alpha, lambda'
+  KA4: PASS  m = 0: Phi / phi_N = -1/(delta_alpha - 1) = 1/(1 - alpha/2) with alpha = 2 delta_alpha (ROUTE3)
+  KC: PASS  alpha_2: Blas-Sanctuary eq. 46 == Jacobson eq. 25 exactly: True; == BPS 5.34 at first order: True
+
+== Stage B and C grid ==
+[canonical] w 0.3084, rho~_min -2.592e-28 s^-2, r_band 29.71 kAU; 2300 cells, H1 passes in 2286
+   frozen word: NO JOINT WINDOW IN THIS FAMILY  (stage B strict cells 0; S1 holds in 50 cells, with H3 in 0)
+   delta_alpha_H (lambda_s = 0): 1.7782794100389228e-09
+   POST HOC (S1 dropped): A JOINT WINDOW EXISTS; stage B cells 1530, all rows 660; window delta_alpha [1e-12, 1e-05], lambda_s [1e-12, 0.00017782794100389227]
+      with the pulsar alpha_2 line 1.6e-9: {'delta_alpha': [1e-12, 1e-05], 'lambda_s': [1e-12, 0.00017782794100389227], 'n': 424}
+      with Cherenkov c_chi >= c: {'delta_alpha': [1e-12, 5.62341325190349e-07], 'lambda_s': [1.7782794100389228e-12, 0.00017782794100389227], 'n': 508}
+      max A3 non-constant part (m at y = 1e-4) in that window: 0.0009960135059454422
+      strong-coupling Lambda_p over the window: [29820434246.76854, 1.0889651050423978e+16] GeV
+[alt] w 0.3588, rho~_min -2.921e-28 s^-2, r_band 29.71 kAU; 2300 cells, H1 passes in 2286
+   frozen word: NO JOINT WINDOW IN THIS FAMILY  (stage B strict cells 0; S1 holds in 50 cells, with H3 in 0)
+   delta_alpha_H (lambda_s = 0): 1.7782794100389228e-09
+   POST HOC (S1 dropped): A JOINT WINDOW EXISTS; stage B cells 1530, all rows 660; window delta_alpha [1e-12, 1e-05], lambda_s [1e-12, 0.00017782794100389227]
+      with the pulsar alpha_2 line 1.6e-9: {'delta_alpha': [1e-12, 1e-05], 'lambda_s': [1e-12, 0.00017782794100389227], 'n': 424}
+      with Cherenkov c_chi >= c: {'delta_alpha': [1e-12, 5.62341325190349e-07], 'lambda_s': [1.7782794100389228e-12, 0.00017782794100389227], 'n': 508}
+      max A3 non-constant part (m at y = 1e-4) in that window: 0.0009960135059454422
+      strong-coupling Lambda_p over the window: [29820434246.76854, 1.0889651050423978e+16] GeV

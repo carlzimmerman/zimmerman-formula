@@ -1,0 +1,28 @@
+== Stage A (sympy) ==
+A1 kinetic coefficient of xi-dot^2: K_kin = -F**2*k**2*(F**2*delta_alpha*w + delta_alpha + w)/(F**4*delta_alpha*w + F**2*delta_alpha - 1)
+A2 potential symbol of xi: V = F**2*c**2*k**4*lambda_s + k**2*rho_t
+A4 dispersion omega^2 = V / K_kin = -(F**2*c**2*k**2*lambda_s + rho_t)*(F**4*delta_alpha*w + F**2*delta_alpha - 1)/(F**2*(F**2*delta_alpha*w + delta_alpha + w))
+A3 static Phi = -rho*(F**2*m + 1)/(k**2*(F**4*delta_alpha*m + F**2*delta_alpha - 1));  Phi / (phi_N (1 + F m F)) = -1/(F**4*delta_alpha*m + F**2*delta_alpha - 1)
+A3 the ratio is a constant (independent of m and F): False
+A3 non-constant part, ratio x (1 - delta_alpha) - 1 = -F**4*delta_alpha*m/(F**4*delta_alpha*m + F**2*delta_alpha - 1)
+Stage A controls
+  (MUTATE run: controls not re-run; they belong to the main run)
+
+== Stage B and C grid ==
+[canonical] w 0.3084, rho~_min -2.592e-28 s^-2, r_band 29.71 kAU; 2300 cells, H1 passes in 0
+   frozen word: NO JOINT WINDOW IN THIS FAMILY  (stage B strict cells 0; S1 holds in 50 cells, with H3 in 0)
+   delta_alpha_H (lambda_s = 0): None
+   POST HOC (S1 dropped): NO JOINT WINDOW IN THIS FAMILY; stage B cells 0, all rows 0; window delta_alpha None, lambda_s None
+      with the pulsar alpha_2 line 1.6e-9: {'delta_alpha': None, 'lambda_s': None, 'n': 0}
+      with Cherenkov c_chi >= c: {'delta_alpha': None, 'lambda_s': None, 'n': 0}
+      max A3 non-constant part (m at y = 1e-4) in that window: None
+      strong-coupling Lambda_p over the window: None GeV
+[alt] w 0.3588, rho~_min -2.921e-28 s^-2, r_band 29.71 kAU; 2300 cells, H1 passes in 0
+   frozen word: NO JOINT WINDOW IN THIS FAMILY  (stage B strict cells 0; S1 holds in 50 cells, with H3 in 0)
+   delta_alpha_H (lambda_s = 0): None
+   POST HOC (S1 dropped): NO JOINT WINDOW IN THIS FAMILY; stage B cells 0, all rows 0; window delta_alpha None, lambda_s None
+      with the pulsar alpha_2 line 1.6e-9: {'delta_alpha': None, 'lambda_s': None, 'n': 0}
+      with Cherenkov c_chi >= c: {'delta_alpha': None, 'lambda_s': None, 'n': 0}
+      max A3 non-constant part (m at y = 1e-4) in that window: None
+      strong-coupling Lambda_p over the window: None GeV
+MUTATE: H1 fails in every cell with delta_alpha, lambda_s > 0: True; bites: True
