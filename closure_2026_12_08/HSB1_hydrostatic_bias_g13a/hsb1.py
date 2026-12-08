@@ -104,6 +104,8 @@ if __name__ == "__main__":
     scan = {n: Zp(n) for n in ("K0PRI", "RCH", "RCC", "RCL", "K0HSE", "PLT")}
     best = min(scan, key=scan.get); PLOK = best == "PLT" and scan["PLT"] == 0 and min(v for n, v in scan.items() if n != "PLT") > 0.2
     say(""); say(f"PLANTED (1-b) {BPL} (A := its LCDM pred): max |Z| against the planted A per job " + ", ".join(f"{n} {v:.2f}" for n, v in scan.items()) + f"; recovered {best}: {'PASS' if PLOK else 'FAIL'}")
+    mz = [(zc("MUTC", fs, ft, h)["Z"] - zc("K0PRI", fs, ft, h)["Z"]) * (zc("RCC", fs, ft, h)["Z"] - zc("K0PRI", fs, ft, h)["Z"]) for fs in FSS for ft in FEET for h in HH]
+    MUOK = all(x < 0 for x in mz)  # restored (lost in a pre-freeze edit; the run of the frozen text stopped here, D1)
     say(f"MUTATE (bias applied the wrong way, hse 1/(1-b)): opposite shift in every cell: {'PASS (bites)' if MUOK else 'FAIL'}; MUTC canonical f* 0.034 Z " + "/".join(f"{zc('MUTC', '0.034', 'canonical', h)['Z']:+.3f}" for h in HH))
     ok = K0 and PLOK and MUOK
     if MUTATE:

@@ -1,0 +1,39 @@
+HSB1: G13a (G-OUT-M3, 109 eRASS1 clusters, KiDS-1000 shear) at the measured hydrostatic bias; LFX1's harness, read-only
+kappa = 1/2 and 5.41 FITTED; footings never pooled; adopts nothing; changes no gate word. (1-b): central 0.915, range 0.85-0.95; RC exponent 0.6483 (slope 0.88652, s 1.19)
+K0 reproduce LFX1 (PRI (1-b) 1, HSE (1-b) 0.8, OFF), every key/cell/foot: max |dZ|,|dpred| 0.0e+00 (line 1e-9): PASS
+  LFX1's G-OUT-M3 Z reproduced: K0PRI canonical -1.092/-1.302; K0PRI alt -1.092/-1.301; K0HSE canonical -5.079/-5.117; K0HSE alt -5.078/-5.111
+
+G-OUT-M3 Z, both h cells (h0672/h0686), f* 0.034 | f* 0.0615:
+  form B (no hydrostatic input; same at every b)       canonical: +4.408/+4.074 | +4.130/+3.809 -> FAILS
+  form B (no hydrostatic input; same at every b)       alt      : +4.407/+4.070 | +4.129/+3.805 -> FAILS
+  LCDM (1-b) 1                                         canonical: -1.092/-1.302 | -1.092/-1.301 -> PASSES
+  LCDM (1-b) 1                                         alt      : -1.092/-1.301 | -1.092/-1.300 -> PASSES
+  LCDM (1-b) 0.8 MO (LFX1)                             canonical: -5.079/-5.117 | -5.079/-5.116 -> FAILS
+  LCDM (1-b) 0.8 MO (LFX1)                             alt      : -5.078/-5.111 | -5.078/-5.111 -> FAILS
+  LCDM (1-b) 0.915 RC central (PRIMARY)                canonical: -2.046/-2.214 | -2.045/-2.214 -> FAILS
+  LCDM (1-b) 0.915 RC central (PRIMARY)                alt      : -2.045/-2.212 | -2.045/-2.211 -> FAILS
+  LCDM (1-b) 0.85 RC low end                           canonical: -2.877/-3.009 | -2.877/-3.009 -> FAILS
+  LCDM (1-b) 0.85 RC low end                           alt      : -2.877/-3.006 | -2.876/-3.006 -> FAILS
+  LCDM (1-b) 0.95 RC high end                          canonical: -1.637/-1.822 | -1.636/-1.821 -> PASSES
+  LCDM (1-b) 0.95 RC high end                          alt      : -1.636/-1.820 | -1.636/-1.820 -> PASSES
+  LCDM (1-b) 0.915 MO (information)                    canonical: -2.585/-2.730 | -2.585/-2.729 -> FAILS
+  LCDM (1-b) 0.915 MO (information)                    alt      : -2.585/-2.727 | -2.584/-2.727 -> FAILS
+  LCDM M500 from eRASS1's WL-calibrated R500 (information) canonical: -2.342/-2.233 | -2.341/-2.233 -> FAILS
+  LCDM M500 from eRASS1's WL-calibrated R500 (information) alt      : -2.341/-2.231 | -2.341/-2.231 -> FAILS
+
+ADDENDUM A1 (record-only (1-b) set, central 0.925 range 0.85-0.95; grid RC):
+  LCDM (1-b) 1.0                          RC: canonical -1.092/-1.302 | -1.092/-1.301 -> PASSES; alt -1.092/-1.301 | -1.092/-1.300 -> PASSES
+  LCDM (1-b) 0.9                          RC: canonical -2.229/-2.390 | -2.229/-2.389 -> FAILS; alt -2.229/-2.387 | -2.228/-2.387 -> FAILS
+  LCDM (1-b) 0.85                         RC: canonical -2.877/-3.009 | -2.877/-3.009 -> FAILS; alt -2.877/-3.006 | -2.876/-3.006 -> FAILS
+  LCDM (1-b) 0.8                          RC: canonical -3.588/-3.689 | -3.588/-3.689 -> FAILS; alt -3.587/-3.686 | -3.587/-3.685 -> FAILS
+  LCDM (1-b) 0.7                          RC: canonical -5.238/-5.269 | -5.238/-5.269 -> FAILS; alt -5.237/-5.264 | -5.237/-5.264 -> FAILS
+  LCDM (1-b) 0.925 record-only central    RC: canonical -1.926/-2.100 | -1.926/-2.099 -> FAILS; alt -1.926/-2.097 | -1.926/-2.097 -> FAILS
+  form B at every grid point: canonical FAILS; alt FAILS (no hydrostatic input)
+  G13a like for like, record-only set (graded if no GO from Carl): canonical: CANNOT BE DECIDED WITH DATA IN HAND; alt: CANNOT BE DECIDED WITH DATA IN HAND
+
+PLANTED (1-b) 0.88 (A := its LCDM pred): max |Z| against the planted A per job K0PRI 1.39, RCH 0.84, RCC 0.44, RCL 0.40, K0HSE 2.60, PLT 0.00; recovered PLT: PASS
+MUTATE (bias applied the wrong way, hse 1/(1-b)): opposite shift in every cell: PASS (bites); MUTC canonical f* 0.034 Z -0.193/-0.440
+
+ROW G13a like for like at the measured (1-b): canonical: CANNOT BE DECIDED WITH DATA IN HAND; alt: CANNOT BE DECIDED WITH DATA IN HAND
+ROW G13a like for like, record-only set (A1): canonical: CANNOT BE DECIDED WITH DATA IN HAND; alt: CANNOT BE DECIDED WITH DATA IN HAND
+form B's own G13a word at the measured b: canonical: FAILS; alt: FAILS (no hydrostatic input; unchanged)
