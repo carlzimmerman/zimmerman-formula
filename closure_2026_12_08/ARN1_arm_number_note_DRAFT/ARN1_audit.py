@@ -65,6 +65,16 @@ def main():
     words = [F[k]["value"] for k in ("a1_word", "a2_word", "a3_wA", "a3_wB")]
     a6 = all(w in txt for w in words)
     P(f"A6 words {words} present in the {src}: {'PASS' if a6 else 'FAIL'}"); ok &= a6
+    # A7: every number typed in the Zenodo description equals its fact, rounded as written
+    desc = json.load(open(os.path.join(HERE, "ARN1_zenodo_metadata.json")))["metadata"]["description"]
+    V = lambda k: F[k]["value"]
+    want = {"17.6 %": f"{100 * V('a1_P_canonical'):.1f} %", "23.5 %": f"{100 * V('a1_P_alt'):.1f} %", "30 %": f"{100 * V('c_p1'):.0f} %",
+            "34 SPARC": f"{V('a1_n')} SPARC", "155 SDSS": f"{V('a2_n1')} SDSS", "+0.96": f"{V('a2_corr_canonical'):+.2f}",
+            "-0.27": f"{V('a3_corr_B_canonical'):+.2f}", "1.06 to 1.36": f"{V('a3_bmin_B_canonical'):.2f} to {V('a3_bmax_B_canonical'):.2f}",
+            "is 0.80": f"is {V('a3_ss_B_canonical'):.2f}", "against 0.35": f"against {V('c_ss'):.2f}",
+            "about 150": "about 150" if 140 <= V("a3_need_B_canonical") <= 160 else "MISMATCH"}
+    a7 = [k for k, v in want.items() if k != v or k not in desc]
+    P(f"A7 description numbers vs facts: {'PASS' if not a7 else 'FAIL ' + str(a7)}"); ok &= not a7
     P(f"\nAUDIT: {'PASS' if ok else 'FAIL'}")
     open(os.path.join(HERE, "ARN1_audit.out"), "w").write("\n".join(out) + "\n"); sys.exit(0 if ok else 1)
 

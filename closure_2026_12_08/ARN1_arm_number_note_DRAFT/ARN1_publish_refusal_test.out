@@ -1,0 +1,37 @@
+ARN1 publish refusal test (DRAFT, NOT PUBLISHED; sockets off, audit hook on helper / token opens, helper spec blocked)
+  [PASS] guard self-test: helper via io.open_code is blocked and recorded
+  [PASS] guard self-test: helper via importlib spec + exec is blocked and recorded
+  [PASS] no mode: REFUSED: say exactly one of --check / --publish -- Zenodo not contacted, token not read
+  [PASS] both modes: REFUSED: say exactly one of --check / --publish -- Zenodo not contacted, token not read
+  [PASS] no decision file (no permission flag): REFUSED: no --owner-permission-recorded <committed decision file> -- Zenodo not contacted, token not read
+  [PASS] permission flag without a path: REFUSED: --owner-permission-recorded needs a path -- Zenodo not contacted, token not read
+  [PASS] no decision file (the path does not exist): REFUSED: the decision file 'closure_2026_12_08/OWNER_DECISION_2026-12-08_ARN1_ZENODO.md' is not committed at HEAD -- Zenodo not contacted, token not read
+  [PASS] not a dated owner decision (this kit's README, which quotes the line): REFUSED: the decision file is not a dated owner decision (OWNER_DECISION_YYYY-MM-DD...md) -- Zenodo not contacted, token not read
+  [PASS] a dated owner decision outside closure_2026_12_08/ (GLN1's): REFUSED: the decision file's name does not end _ARN1_ZENODO.md -- Zenodo not contacted, token not read
+  [PASS] --check mode with that decision: REFUSED: the decision file's name does not end _ARN1_ZENODO.md -- Zenodo not contacted, token not read
+  [PASS] --resume without a deposition id: REFUSED: --resume needs a deposition id (digits) -- Zenodo not contacted, token not read
+  [PASS] fixture: names the note without the decision line: REFUSED: the decision file does not carry the line 'DECISION: publish the note ARN1 on Zenodo' -- Zenodo not contacted, token not read
+  [PASS] fixture: 'do not publish' file, properly named and alone: REFUSED: the decision file negates publishing -- Zenodo not contacted, token not read
+  [PASS] fixture: decision line plus 'not yet publish' elsewhere: REFUSED: the decision file negates publishing -- Zenodo not contacted, token not read
+  [PASS] fixture: decision line twice: REFUSED: the decision line appears more than once -- Zenodo not contacted, token not read
+  [PASS] fixture: decision line plus a bare 'Not yet.': REFUSED: the decision file negates publishing -- Zenodo not contacted, token not read
+  [PASS] fixture: decision line plus 'cancel': REFUSED: the decision file negates publishing -- Zenodo not contacted, token not read
+  [PASS] fixture: decision line plus 'revoke': REFUSED: the decision file negates publishing -- Zenodo not contacted, token not read
+  [PASS] fixture: the decision line indented (a quoted instruction, not a decision): REFUSED: the decision file does not carry the line 'DECISION: publish the note ARN1 on Zenodo' -- Zenodo not contacted, token not read
+  [PASS] fixture: another note's line (WBN1): REFUSED: the decision file does not carry the line 'DECISION: publish the note ARN1 on Zenodo' -- Zenodo not contacted, token not read
+  [PASS] fixture: the line with a different note id (ARN10): REFUSED: the decision file does not carry the line 'DECISION: publish the note ARN1 on Zenodo' -- Zenodo not contacted, token not read
+  [PASS] fixture: a dated owner decision on another question in the right folder (no decision line): REFUSED: the decision file's name does not end _ARN1_ZENODO.md -- Zenodo not contacted, token not read
+  [PASS] fixture: the decision line in a file whose name lacks _ARN1_ZENODO: REFUSED: the decision file's name does not end _ARN1_ZENODO.md -- Zenodo not contacted, token not read
+  [PASS] fixture: decision line, but dated before the kit: REFUSED: the decision is dated 2026-12-07, before the kit (2026-12-08) -- Zenodo not contacted, token not read
+  [PASS] fixture: decision line, but committed with another file: REFUSED: the decision file was not committed by itself -- Zenodo not contacted, token not read
+  [PASS] fixture: decision line, but the file is outside closure_2026_12_08/: REFUSED: the decision file is not in closure_2026_12_08/ -- Zenodo not contacted, token not read
+  [PASS] fixture: positive control (decision gate only; nothing else runs): decision gate passed (standalone)
+  [PASS] fixture: committed alone first, later edited in a mixed commit: REFUSED: a commit that touched the decision file also touched other files -- Zenodo not contacted, token not read
+  [PASS] fixture: dated after the kit by name, but committed before the kit's last commit in history: REFUSED: the decision was not committed after the kit's last commit (history order) -- Zenodo not contacted, token not read
+  [PASS] resume: resume of a published deposition: REFUSED (resume): the deposition to resume is already published -- nothing uploaded
+  [PASS] resume: resume of a draft holding a foreign file: REFUSED (resume): the deposition to resume holds other files: ['other.pdf'] -- nothing uploaded
+  [PASS] resume: positive control: an unpublished draft holding this record's PDF: accepted
+  [PASS] post-decision gates, decision forced to pass, --check: no token, helper or network (REFUSED: ARN1_archive_2026.zip is not committed at HEAD as it is on disk -- Zenodo not contacted, token not read)
+  [PASS] a failing audit (stand-in), decision forced to pass, --publish: REFUSED: the audit does not pass ('AUDIT: FAIL (stand-in)') -- Zenodo not contacted, token not read
+network calls 0, token / helper opens or specs 0
+REFUSAL TEST: PASS (2 guard self-tests, 9 end-to-end cases, 18 decision fixtures, 3 resume fixtures, 2 post-decision gate runs)

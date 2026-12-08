@@ -15,11 +15,20 @@ Order (from the repository root):
     nice -n 17 python3 -I -B closure_2026_12_08/ARN1_arm_number_note_DRAFT/ARN1_audit.py
     nice -n 17 python3 -I -B closure_2026_12_08/ARN1_arm_number_note_DRAFT/ARN1_audit.py --twin
 
-State: BUILD FINAL (tectonic, SOURCE_DATE_EPOCH 2026-12-08, 0 warnings, two builds identical), AUDIT PASS (A1 facts
-re-read, A2 macros, A3 no typed decimals, A4 build, A5 hygiene, A6 words in the PDF), twin caught. 3 pages.
+State: BUILD FINAL (tectonic, SOURCE_DATE_EPOCH 2026-12-08, 0 warnings, PDF and archive each built twice identical), AUDIT
+PASS (A1 facts re-read, A2 macros, A3 no typed decimals, A4 build, A5 hygiene, A6 words in the PDF, A7 description
+numbers), twin caught. 3 pages.
 
-Not yet built (needed before any publication, as in SBN1's kit): a publish script with the owner-decision gate and a
-refusal test, Zenodo metadata, the archive zip and manifest. Publishing needs the owner's explicit go, recorded as a
-committed decision file. Nothing here publishes.
+Publish kit (copied from SBN1's, gates unchanged in logic): ARN1_zenodo_metadata.json (NEW standalone record, related to
+CLS1 10.5281/zenodo.24764103 and EQN1 10.5281/zenodo.24900125; creators, type and licence as EQN1's), ARN1_archive_2026.zip
+and ARN1_archive_manifest.json (46 members: the kit, the three lanes, the five data tables; sha256 of each), ARN1_publish.py,
+ARN1_publish_refusal_test.py (PASS: 0 network calls, 0 token or helper opens). Audit A7 checks every number typed in the
+Zenodo description against the facts.
+
+Publishing needs the owner's go, recorded as a committed decision file closure_2026_12_08/OWNER_DECISION_2026-12-08*_ARN1_ZENODO.md
+carrying the line `DECISION: publish the note ARN1 on Zenodo`, committed alone after this kit, then:
+
+    python3 -B closure_2026_12_08/ARN1_arm_number_note_DRAFT/ARN1_publish.py --owner-permission-recorded <that file> --check
+    python3 -B closure_2026_12_08/ARN1_arm_number_note_DRAFT/ARN1_publish.py --owner-permission-recorded <that file> --publish
 
 kappa = 1/2 FITTED. Footings never pooled. Adopts nothing.
