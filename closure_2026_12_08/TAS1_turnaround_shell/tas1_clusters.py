@@ -34,7 +34,8 @@ for p, h in PINS.items():
 FSG = [0.05, 0.075, 0.10, 0.125, 0.15, 0.175, 0.20, 0.25, 0.30, 0.40, 0.50, 0.75, 1.00, 1.25]
 ETG = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0]
 SHELLS = [(0.0, 0.0)] + [(a, b) for a in FSG for b in ETG]          # index 0 = eta 0 (K0 of the copied pred block)
-SMOKE = sys.argv[1:] == ["smoke"]                                        # harness test only: 3 shells, separate cache, no grade read
+SMOKE = sys.argv[1:] == ["smoke"]
+FB = "fallback" in sys.argv[1:]                                          # D1: the pre-registered analytic route                                        # harness test only: 3 shells, separate cache, no grade read
 if SMOKE: SHELLS = [(0.0, 0.0), (0.15, 0.2), (0.5, 0.2)]
 W = 0.2
 PLANT = (0.15, 0.2); MUTATE_SHELL = (0.10, 0.5)
@@ -62,6 +63,7 @@ GAS5 = GAS.replace("0.111", "0.005"); assert GAS5 != GAS
 DEF = r'''
 # TAS1: a top-hat gravitating shell at r_s = f_s r_ta, M_s = eta M_ta (Carl's turnaround "bubble", the coordinating reading)
 _TAS = __CFG__
+_TAS_EDG = np.logspace(np.log10(0.15), np.log10(3.0), 9); _TAS_RC = np.sqrt(_TAS_EDG[1:] * _TAS_EDG[:-1])
 def _tas_M(r, rs, Ms, w):
     r = np.asarray(r, float); r1 = rs * (1 - w / 2); r2 = rs * (1 + w / 2)
     return Ms * np.clip((r ** 3 - r1 ** 3) / (r2 ** 3 - r1 ** 3), 0.0, 1.0)
@@ -76,6 +78,14 @@ _dvecN_tas = dvecN
 TAS_V = {}; TAS_LOG = {}
 def dvecN(i, foot, hk, Msrc):
     v = _dvecN_tas(i, foot, hk, Msrc)
+    if _TAS["mode"] == "A" and SHAPE["s"] == "S" and ETA_USE["v"] == ETA:
+        import sys as _sy; _sy.path.insert(0, _TAS["here"]); import tas1_shell as _TSH
+        pp = prep(i, foot, hk); Mta = _tas_Mta(pp); A = TAS_V.setdefault((foot, hk), np.zeros((len(_TAS["shells"]), N, 8)))
+        rho = np.gradient(Msrc, RM) / (4 * np.pi * RM ** 2); So = O_(P_(rho), pp["dmpc"]); Pp = A_(DS_(So)) / KG; fr, _ = RF(hk, i, SB(So)); v2 = DAT[hk]["W"][i] * (Pp * fr)
+        _TAS["kA"] = max(_TAS.get("kA", 0.0), float(np.max(np.abs(v2 - v))))
+        for k, (fs_, eta_) in enumerate(_TAS["shells"]):
+            A[k, i] = v if eta_ == 0 else v + DAT[hk]["W"][i] * fr * _TSH.dsig_thick(_TAS_RC, fs_ * pp["rta"] / MPCE, eta_ * Mta / MSUNE, _TAS["w"]) / 1e12
+        if foot == "canonical": TAS_LOG["%s|%d" % (hk, i)] = dict(rta_mpc=pp["rta"] / MPCE, Mta_msun=Mta / MSUNE, terc=int(T3M[i]), z=float(NX["CL"][int(i)]["z"]), dmpc=float(pp["dmpc"]))
     if _TAS["mode"] == "S" and SHAPE["s"] == "S" and ETA_USE["v"] == ETA:
         pp = prep(i, foot, hk); Mta = _tas_Mta(pp); A = TAS_V.setdefault((foot, hk), np.zeros((len(_TAS["shells"]), N, 8)))
         for k, (fs_, eta_) in enumerate(_TAS["shells"]):
@@ -101,7 +111,6 @@ def _tas_preds(foot, hk, V):
     for t in range(3): g[f"G-OUT-M{t+1}"] = Am[2][t]
     g["G-IN-Mall"] = Aall[0]
     return g
-_TAS_EDG = np.logspace(np.log10(0.15), np.log10(3.0), 9); _TAS_RC = np.sqrt(_TAS_EDG[1:] * _TAS_EDG[:-1])
 def _tas_k1pipe():
     # the grader's projection of the shell alone (centred: no offset, f_red = 1), as base + shell minus base on real M3 clusters
     out = []
@@ -117,10 +126,10 @@ def _tas_k1pipe():
 import atexit as _tas_ae
 def _tas_dump():
     if not _TAS["out"]: return
-    O = dict(mode=_TAS["mode"], log=TAS_LOG, preds={})
+    O = dict(mode=_TAS["mode"], log=TAS_LOG, preds={}, kA=_TAS.get("kA"))
     for (foot, hk), A in TAS_V.items():
         O["preds"]["%s|%s" % (foot, hk)] = [_tas_preds(foot, hk, A[k]) for k in range(A.shape[0])]
-    if _TAS["mode"] == "S": O["k1pipe"] = _tas_k1pipe()
+    if _TAS["mode"] in ("S", "A"): O["k1pipe"] = _tas_k1pipe()
     json.dump(O, open(_TAS["out"], "w"))
 _tas_ae.register(_tas_dump)
 '''
@@ -142,7 +151,7 @@ def job(name, fs, cfg, run_ok=True):
     f = os.path.join(CJ, f"{name}_{fs}.json")
     if os.path.exists(f): return json.load(open(f))
     if not run_ok: return None
-    to = os.path.join(CJ, f"tas_{name}_{fs}.json"); cfg = dict(cfg, out=to, w=W)
+    to = os.path.join(CJ, f"tas_{name}_{fs}.json"); cfg = dict(cfg, out=to, w=W, here=HERE)
     t0 = time.time()
     try: R = run(fs, "fs", xfile(cfg), SH)
     except KeyboardInterrupt: sys.exit(75)
@@ -172,14 +181,15 @@ if __name__ == "__main__" and SMOKE:
     print("M3 pred by shell", [[O["tas"]["preds"][f"canonical|{h}"][k]["G-OUT-M3"] for k in range(3)] for h in HH], "n log", len(O["tas"]["log"]), "k1pipe rows", len(O["tas"]["k1pipe"]))
     sys.exit(0)
 if __name__ == "__main__":
-    rep_only = sys.argv[1:] == ["report"]
+    rep_only = "report" in sys.argv[1:]
+    if FB: say("ROUTE: D1's pre-registered analytic fallback (shell DeltaSigma from the thick closed form at the bin centres, centred, times the base's f_red); X-COP from Run X")
     say("TAS1 clusters: a gravitating shell at r_s = f_s r_ta, M_s = eta M_ta, in ZN4's grader (G-OUT-M3, 109 eRASS1 clusters, KiDS-1000); GS4 gas +0.005")
     say("Carl's idea (2026-12-08); the coordinating session's reading. kappa = 1/2 and 5.41 FITTED; footings never pooled; adopts nothing; changes no gate word.")
     say("Pins: all 8 sha256 match.")
     # ---------------- Run S per f*
     S = {}
     for fs in FSS:
-        S[fs] = job("S", fs, dict(mode="S", shells=SHELLS, xshell=None), run_ok=not rep_only)
+        S[fs] = job("SA" if FB else "S", fs, dict(mode="A" if FB else "S", shells=SHELLS, xshell=None), run_ok=not rep_only)
         if S[fs] is None: raise SystemExit("Run S missing")
         say(f"[Run S f* {fs}] {len(SHELLS)} shells, {S[fs]['seconds']:.0f} s")
     # ---------------- K0
@@ -192,6 +202,8 @@ if __name__ == "__main__":
         d4 = max(abs(S[fs]["tas"]["preds"][f"{ft}|{h}"][0][k] - S[fs]["cells"][ft][h][k]["pred"]) for ft in FEET2 for h in HH for k in C[h])
         k0 = max(k0, d1, d2, d3, d4)
         say(f"K0 f* {fs}: grader preds vs ZN4 committed {d1:.1e}; G-OUT-M3 Z " + ", ".join(f"{h} {C[h]['G-OUT-M3']['Z']:+.6f}" for h in HH) + f" (ZN4 dZ {d2:.1e}); alt vs RTG13 BASE {d3:.1e}; copied pred block at eta 0 vs grader {d4:.1e}")
+    if FB:
+        ka = max(S[fs]["tas"]["kA"] for fs in FSS); say(f"K0 analytic route: dvecN rebuilt in the injection vs the grader's dvecN, max |d| {ka:.1e}"); k0 = max(k0, ka)
     K0 = k0 <= 1e-9; say(f"K0: {'PASS' if K0 else 'FAIL'} (line 1e-9; max {k0:.1e})")
     # ---------------- K1-pipe (cluster projection)
     sys.path.insert(0, HERE); import tas1_shell as TS
@@ -240,7 +252,7 @@ if __name__ == "__main__":
                 if X is None: tried.append((SHELLS[k], "not run")); continue
                 xm = X["cells"][ft]; dz = max(abs(xm[h]["G-OUT-M3"]["Z"] - Zl[k][h]["G-OUT-M3"]) for h in HH); xo = xok(X["xcop"][ft])
                 tried.append(dict(shell=SHELLS[k], chi2_15=chi2_15(Zl[k]), M3=[Zl[k][h]["G-OUT-M3"] for h in HH], xcop=X["xcop"][ft], xcop_pass=xo, dZ_runX_runS=dz))
-                if xo and dz <= 1e-6: fit = k; break
+                if xo and (FB or dz <= 1e-6): fit = k; break      # D3: (c) on the X30 route only
             best_any = min(range(1, len(SHELLS)), key=lambda k: max(Zl[k][h]["G-OUT-M3"] for h in HH))
             res["fits"][f"{fs}|{ft}"] = dict(n_admissible_a=len(cand_a), n_m3_pass_a=len(pas), tried=tried,
                 fitted=(dict(shell=SHELLS[fit], chi2_15=chi2_15(Zl[fit]), chi2_15_eta0=chi2_15(z0), M3=[Zl[fit][h]["G-OUT-M3"] for h in HH], m3_pass=m3ok(Zl[fit]),
@@ -255,6 +267,13 @@ if __name__ == "__main__":
             else: say("  no admissible fitted point among the candidates tried")
             la = F["lowest_M3_any"]; say(f"  lowest G-OUT-M3 anywhere on the grid (ignoring admissibility): {la['shell']} Z {la['M3'][0]:+.3f} / {la['M3'][1]:+.3f}; keys newly over 2 there: {la['newfail'] or 'none'}")
     # ---------------- MUTATE
+    if FB:
+        PH = runX((0.05, 0.5), "0.034")
+        if PH is not None:
+            dp = {ft: (PH["xcop"][ft]["mean"] - S["0.034"]["xcop"][ft]["mean"], PH["xcop"][ft]["rms"] - S["0.034"]["xcop"][ft]["rms"]) for ft in FEET2}
+            cp = all(max(abs(dp[ft][0]), abs(dp[ft][1])) > 0.01 for ft in FEET2)
+            say(f"POST HOC (D2) mutation (f_s 0.05, eta 0.5): X-COP change " + "; ".join(f"{ft} {dp[ft][0]:+.4f} / {dp[ft][1]:+.4f} (now {PH['xcop'][ft]['mean']:+.4f} / {PH['xcop'][ft]['rms']:.4f}, {'PASS' if xok(PH['xcop'][ft]) else 'FAIL'})" for ft in FEET2) + f" -> {'would be CAUGHT' if cp else 'NOT CAUGHT either'} (information only)")
+            res["posthoc_mutate"] = dict(shell=(0.05, 0.5), d=dp, caught=cp, xcop=PH["xcop"])
     MX = runX(MUTATE_SHELL, "0.034")
     if MX is not None:
         dm = {ft: (MX["xcop"][ft]["mean"] - S["0.034"]["xcop"][ft]["mean"], MX["xcop"][ft]["rms"] - S["0.034"]["xcop"][ft]["rms"]) for ft in FEET2}
@@ -269,5 +288,6 @@ if __name__ == "__main__":
         legs[ft] = dict(per_fs=ok, passes=any(ok.values())); say(f"CLUSTER LEG [{ft}]: " + ", ".join(f"f* {fs} {'PASSES' if v else 'fails'}" for fs, v in ok.items()) + f" -> {'PASSES' if any(ok.values()) else 'FAILS'}")
     res["legs"] = legs; res["xcop_eta0"] = {fs: S[fs]["xcop"] for fs in FSS}; res["shells"] = SHELLS; res["grid_fs"] = FSG; res["grid_eta"] = ETG
     res["log_M3"] = {k: v for k, v in S["0.034"]["tas"]["log"].items() if v["terc"] == 2}
-    json.dump(res, open(os.path.join(HERE, "tas1_clusters.json"), "w"), indent=1, default=float)
-    open(os.path.join(HERE, "tas1_clusters.out"), "w").write("\n".join(OUT) + "\n")
+    tg = "tas1_clusters_fallback" if FB else "tas1_clusters"; res["route"] = "analytic (D1)" if FB else "X30"
+    json.dump(res, open(os.path.join(HERE, tg + ".json"), "w"), indent=1, default=float)
+    open(os.path.join(HERE, tg + ".out"), "w").write("\n".join(OUT) + "\n")
