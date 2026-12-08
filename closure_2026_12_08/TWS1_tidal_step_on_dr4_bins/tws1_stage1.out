@@ -1,0 +1,114 @@
+TWS1 stage1; kappa = 1/2 and 5.41 FITTED; footings never pooled; changes no gate word; adopts nothing
+pin closure_2026_12_03/ARA6_form_b_screen_moved/ara6.py: 7227fcd889223b20... OK
+pin closure_2026_12_03/ARA6_form_b_screen_moved/ara6_results.json: b6add8d3437f8be4... OK
+pin closure_2026_12_08/TWR1_tidal_window_reopened/twr1.py: 3004660c6302fca2... OK
+pin closure_2026_12_08/TWR1_tidal_window_reopened/twr1.json: 2b2a0709dd346c4b... OK
+pin closure_2026_12_02/DR4HIS1_every_prediction_tested/wb_score_dr4.out: e1cb17e7ffddf958... OK
+pin cw_lanes_2026_11_04/CW1_wide_binary_seal_dr4/cw1.py: b3be0ab95404fef2... OK
+pin prep_2026/gaia_dr4_prep/wide_binary_pipeline.py: 7c884e0e0a4cb9cb... OK
+info pin real_research/cross_thread_review_2026_09_26/XR22_common.py: dc07169d6c51c5ba...
+info pin cw_lanes_2026_11_04/CW1_wide_binary_seal_dr4/cw1.json: 161d6bc949b6eb3d...
+niceness 15; threads env OMP/OPENBLAS/VECLIB = 1/1/1
+K0_ara6read PASS: DR4 r_b read from wb_score_dr4.out equal the brief's: [0.031, 0.0291, 0.081, 0.0627, 0.0726, 0.0494, 0.1035]
+DR4 r_b [0.031, 0.0291, 0.081, 0.0627, 0.0726, 0.0494, 0.1035] +- [0.0164, 0.0155, 0.0254, 0.028, 0.0401, 0.0643, 0.0839]; r_b = 0 chi2 27.67
+
+== K0: pins, DR4 bins, Newton's chi2, ARA6's stored smooth fits
+  [canonical] SMOOTH (ARA6 S1 v3s at L-hat 0.08872 pc): stored chi2_min 5.383497, recomputed 5.383497; template [0.0124, 0.0252, 0.0456, 0.0685, 0.0976, 0.1246, 0.1483]
+  [alt] SMOOTH (ARA6 S1 v3s at L-hat 0.09063 pc): stored chi2_min 6.462146, recomputed 6.462146; template [0.0124, 0.0256, 0.0473, 0.0726, 0.1054, 0.1393, 0.1694]
+K0 PASS: pins match; DR4 r_b / errors by ARA6's pattern equal its printed values; chi2(0) 27.6716 (27.67); smooth chi2 5.3835 / 6.4621 vs stored, max |d| 0.0e+00 (line 1e-9); frozen T* equal twr1.json's bisection point / alt window floor: True
+
+== ARA6's population (exec'd from its source; 1,500,000 drawn, seed 20261216, orientation seed +22)
+  [peak RSS before the population block 0.089 GB]
+K1p_ara6 PASS: population mirror bit-identical to the frozen make_population (XR22 S3)
+  [peak RSS after the population block 2.444 GB]
+K1 PASS: population equals ARA6's: its K1p identity (canonical estimator) and the same on both footings' estimators {'canonical': True, 'alt': True}; 716117 pairs kept
+  [peak RSS after the TWR1 solver 2.490 GB]
+TWR1 slices exec'd: A0 {'canonical': 9.3603e-11, 'alt': 1.1312e-10}; T_host 9.07863e-30; GP 6.674e-11, MSP 1.989e+30; per-pair x = (g_true / a0)^-1/2 = r_3D / sqrt(G M_tot / a0)
+
+== K2: gamma_PQ,avg against CW1's printed curves; r_s = 0 boost equals the unscreened one
+  [canonical] CW1 printed (cw1.out, g_obs 1.9e-10, M 1.0 Msun, PQ avg, s 1-30 kAU): [1.016, 1.059, 1.125, 1.276, 1.358, 1.367, 1.369, 1.369, 1.369]; this lane [1.016, 1.059, 1.125, 1.276, 1.358, 1.367, 1.369, 1.369, 1.369]; equal at 3 decimals: True
+  [alt] CW1 printed (cw1.out, g_obs 1.9e-10, M 1.0 Msun, PQ avg, s 1-30 kAU): [1.019, 1.071, 1.148, 1.325, 1.434, 1.448, 1.45, 1.451, 1.451]; this lane [1.019, 1.071, 1.148, 1.325, 1.434, 1.448, 1.45, 1.451, 1.451]; equal at 3 decimals: True
+K2 PASS: gamma_PQ,avg at CW1's stored x reproduces cw1.json curves '<foot>|1.9e-10|M<m>|PQ' avg (M 0.5/1/1.5/2.5, both footings), max rel 0.0e+00 (line 1e-12), and CW1's printed PQ avg row at M 1.0 (cw1.out) to its 3 decimals on 2/2 footings; with r_s = 0 (T* = 0) the per-pair boost equals the unscreened gamma_PQ,avg(r_3D / r_M) exactly, max |d| 0.0e+00
+
+== Templates (per footing; ARA6's sepbins, boot 4, seed 5); bins 2-3, 3-5, 5-7, 7-10, 10-15, 15-20, 20-30 kAU
+  [canonical] K3 parts: r_s infinite (screened fraction 1.0000) max |T| 0.0e+00; r_s = 0 vs BARE max |d| 0.0e+00
+  [canonical] T* 3.65174e-26: screened fraction 0.8082 (gam_pair) / 0.8082 (r_s recomputed for the shares)
+      STEP   [0.0001, 0.0017, 0.007, 0.0203, 0.0735, 0.1614, 0.1673]
+      BARE   [0.0514, 0.0954, 0.1441, 0.1643, 0.1682, 0.1676, 0.1673]
+      NEWTON [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      SMOOTH [0.0124, 0.0252, 0.0456, 0.0685, 0.0976, 0.1246, 0.1483]
+      V2     [0.0, 0.0, 0.0, 0.0001, 0.0001, 0.0003, 0.0004]
+      V1     [0.0005, 0.0034, 0.012, 0.0357, 0.1222, 0.1676, 0.1673]
+      share of pairs outside r_s per bin: STEP/V2 [0.0046, 0.0153, 0.0461, 0.1247, 0.4497, 0.9717, 1.0]; V1 [0.0073, 0.0244, 0.0745, 0.2117, 0.7384, 1.0, 1.0]
+  [canonical] T* scan: 15 grid points in TWR1's window [2.244e-26, 5.451e-25] (family i, Hees); TWR1 pooled gamma at the frozen point 1.1787
+      T* 2.244e-26: [0.0001, 0.0007, 0.0038, 0.0125, 0.04, 0.1266, 0.1673] (TWR1 gamma 1.1344)
+      T* 2.371e-26: [0.0001, 0.0009, 0.0041, 0.0132, 0.0431, 0.1319, 0.1673] (TWR1 gamma 1.1375)
+      T* 3.162e-26: [0.0001, 0.0013, 0.0058, 0.0176, 0.0617, 0.1556, 0.1673] (TWR1 gamma 1.1612)
+      T* 4.217e-26: [0.0002, 0.0019, 0.0082, 0.0239, 0.0869, 0.1655, 0.1673] (TWR1 gamma 1.1887)
+      T* 5.623e-26: [0.0004, 0.003, 0.0111, 0.0328, 0.1148, 0.1676, 0.1673] (TWR1 gamma 1.2075)
+      T* 7.499e-26: [0.0006, 0.0043, 0.015, 0.0454, 0.1391, 0.1676, 0.1673] (TWR1 gamma 1.2250)
+      T* 1e-25: [0.0008, 0.0057, 0.0194, 0.063, 0.1573, 0.1676, 0.1673] (TWR1 gamma 1.2387)
+      T* 1.106e-25: [0.0009, 0.0063, 0.022, 0.0711, 0.1612, 0.1676, 0.1673] (TWR1 gamma 1.2425)
+      T* 1.334e-25: [0.0013, 0.0075, 0.0268, 0.0875, 0.1665, 0.1676, 0.1673] (TWR1 gamma 1.2487)
+      T* 1.778e-25: [0.0019, 0.0101, 0.0358, 0.1155, 0.1681, 0.1676, 0.1673] (TWR1 gamma 1.2606)
+      T* 2.371e-25: [0.0028, 0.0134, 0.0499, 0.1404, 0.1682, 0.1676, 0.1673] (TWR1 gamma 1.2637)
+      T* 3.162e-25: [0.0037, 0.0179, 0.069, 0.1567, 0.1682, 0.1676, 0.1673] (TWR1 gamma 1.2687)
+      T* 3.994e-25: [0.0048, 0.0221, 0.0873, 0.1628, 0.1682, 0.1676, 0.1673] (TWR1 gamma 1.2675)
+      T* 4.217e-25: [0.0052, 0.0233, 0.0923, 0.1637, 0.1682, 0.1676, 0.1673] (TWR1 gamma 1.2675)
+      T* 5.451e-25: [0.0068, 0.0299, 0.1137, 0.1643, 0.1682, 0.1676, 0.1673] (TWR1 gamma 1.2612)
+  [alt] K3 parts: r_s infinite (screened fraction 1.0000) max |T| 0.0e+00; r_s = 0 vs BARE max |d| 0.0e+00
+  [alt] T* 2.9817e-26: screened fraction 0.8257 (gam_pair) / 0.8257 (r_s recomputed for the shares)
+      STEP   [0.0001, 0.0016, 0.0067, 0.0197, 0.0676, 0.1828, 0.2016]
+      BARE   [0.0606, 0.1122, 0.17, 0.1966, 0.2021, 0.2009, 0.2016]
+      NEWTON [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      SMOOTH [0.0124, 0.0256, 0.0473, 0.0726, 0.1054, 0.1393, 0.1694]
+      V2     [0.0, 0.0, 0.0, 0.0, 0.0001, 0.0002, 0.0005]
+      V1     [0.0004, 0.003, 0.0118, 0.0341, 0.1234, 0.2009, 0.2016]
+      share of pairs outside r_s per bin: STEP/V2 [0.0038, 0.0127, 0.0387, 0.1017, 0.3536, 0.9154, 1.0]; V1 [0.0061, 0.0204, 0.0615, 0.1706, 0.6232, 1.0, 1.0]
+  [alt] T* scan: 14 grid points in TWR1's window [2.982e-26, 4.784e-25] (family i, Hees); TWR1 pooled gamma at the frozen point 1.2262
+      T* 2.982e-26: [0.0001, 0.0016, 0.0067, 0.0197, 0.0676, 0.1828, 0.2016] (TWR1 gamma 1.2262)
+      T* 3.162e-26: [0.0001, 0.0016, 0.0071, 0.021, 0.0728, 0.1868, 0.2016] (TWR1 gamma 1.2287)
+      T* 4.217e-26: [0.0003, 0.0024, 0.0097, 0.0288, 0.1028, 0.1988, 0.2016] (TWR1 gamma 1.2525)
+      T* 5.623e-26: [0.0005, 0.0036, 0.0132, 0.0382, 0.1376, 0.2009, 0.2016] (TWR1 gamma 1.2712)
+      T* 7.499e-26: [0.0008, 0.005, 0.0176, 0.0532, 0.1662, 0.2009, 0.2016] (TWR1 gamma 1.2919)
+      T* 1e-25: [0.0011, 0.0066, 0.0234, 0.074, 0.1885, 0.2009, 0.2016] (TWR1 gamma 1.3031)
+      T* 1.194e-25: [0.0014, 0.0079, 0.0282, 0.0919, 0.197, 0.2009, 0.2016] (TWR1 gamma 1.3137)
+      T* 1.334e-25: [0.0016, 0.0088, 0.0311, 0.1043, 0.1998, 0.2009, 0.2016] (TWR1 gamma 1.3237)
+      T* 1.778e-25: [0.0024, 0.012, 0.042, 0.1369, 0.2021, 0.2009, 0.2016] (TWR1 gamma 1.3319)
+      T* 2.371e-25: [0.0033, 0.0159, 0.0587, 0.1678, 0.2021, 0.2009, 0.2016] (TWR1 gamma 1.3381)
+      T* 3.162e-25: [0.0044, 0.0211, 0.0799, 0.1874, 0.2021, 0.2009, 0.2016] (TWR1 gamma 1.3394)
+      T* 3.506e-25: [0.0048, 0.0231, 0.09, 0.1912, 0.2021, 0.2009, 0.2016] (TWR1 gamma 1.3369)
+      T* 4.217e-25: [0.0061, 0.0278, 0.1088, 0.1958, 0.2021, 0.2009, 0.2016] (TWR1 gamma 1.3356)
+      T* 4.784e-25: [0.007, 0.0312, 0.1218, 0.1964, 0.2021, 0.2009, 0.2016] (TWR1 gamma 1.3319)
+  [peak RSS after the templates 2.914 GB]
+K3 PASS: every pair screened -> template 0 in every bin; r_s = 0 -> template equals BARE; max |d| 0.0e+00 (line 1e-12)
+KS PASS: the shares' r_s reproduces gam_pair's screened fraction (to 1e-12) at both frozen points (information rows' consistency)
+
+== K4: STEP from a second population (seed 20261217, orientation seed 20261239)
+  [peak RSS after the second population 2.920 GB]
+  [canonical] second-seed STEP [0.0001, 0.0014, 0.0067, 0.0188, 0.0719, 0.1626, 0.1674]; |d| / SB per bin [0.004, 0.015, 0.012, 0.055, 0.041, 0.018, 0.002]
+  [canonical] second-seed BARE [0.0505, 0.0943, 0.1437, 0.1657, 0.1679, 0.1691, 0.1674]; |d| / SB per bin [0.057, 0.075, 0.015, 0.048, 0.007, 0.023, 0.002]
+  [alt] second-seed STEP [0.0001, 0.0012, 0.0062, 0.0187, 0.0664, 0.183, 0.2015]; |d| / SB per bin [0.002, 0.023, 0.02, 0.034, 0.028, 0.003, 0.001]
+  [alt] second-seed BARE [0.06, 0.1107, 0.1697, 0.1978, 0.2019, 0.2032, 0.2015]; |d| / SB per bin [0.04, 0.101, 0.011, 0.045, 0.005, 0.036, 0.001]
+K4 PASS: STEP from the second seed differs from the first by at most 0.055 of DR4's error in any bin (line 0.2)
+
+== Power: 20,000 Gaussian mocks (default_rng(8), one draw matrix shared by every alternative and footing) with DR4's errors
+  [canonical] NEWTON: power 0.7933 -> NO POWER; BARE: power 1.0000 -> POWERED; SMOOTH: power 0.5567 -> NO POWER; true-model (STEP) pass rate 0.9502 (nominal 0.95); critical chi2 14.0671
+  [alt] NEWTON: power 0.8774 -> POWERED; BARE: power 1.0000 -> POWERED; SMOOTH: power 0.6491 -> NO POWER; true-model (STEP) pass rate 0.9502 (nominal 0.95); critical chi2 14.0671
+KC PASS: vectorised mock chi2 equals ARA6's exec'd chi2 on the first 25 mocks of every set, max |d| 0.0e+00
+
+== Twins (planted data through grade_all, the function stage 2 runs on DR4)
+  [canonical] planted STEP_clean: chi2_STEP 0.005, p 1 -> STEP FITS THE BINS; F2 BARE STEP PREFERRED, NEWTON STEP PREFERRED, SMOOTH STEP PREFERRED  [as required]
+  [canonical] planted STEP_noisy: chi2_STEP 5.438, p 0.6066 -> STEP FITS THE BINS; F2 BARE STEP PREFERRED, NEWTON STEP PREFERRED, SMOOTH STEP PREFERRED  [as required]
+  [canonical] planted BARE_clean: chi2_STEP 106.543, p 4.781e-20 -> STEP DOES NOT FIT THE BINS; F2 BARE BARE PREFERRED, NEWTON STEP PREFERRED, SMOOTH SMOOTH PREFERRED  [as required]
+  [canonical] planted BARE_noisy: chi2_STEP 104.354, p 1.358e-19 -> STEP DOES NOT FIT THE BINS; F2 BARE BARE PREFERRED, NEWTON STEP PREFERRED, SMOOTH SMOOTH PREFERRED  (information)
+  [alt] planted STEP_clean: chi2_STEP 0.003, p 1 -> STEP FITS THE BINS; F2 BARE STEP PREFERRED, NEWTON STEP PREFERRED, SMOOTH STEP PREFERRED  [as required]
+  [alt] planted STEP_noisy: chi2_STEP 13.557, p 0.05965 -> STEP FITS THE BINS; F2 BARE STEP PREFERRED, NEWTON STEP PREFERRED, SMOOTH STEP PREFERRED  [as required]
+  [alt] planted BARE_clean: chi2_STEP 155.901, p 2.336e-30 -> STEP DOES NOT FIT THE BINS; F2 BARE BARE PREFERRED, NEWTON STEP PREFERRED, SMOOTH SMOOTH PREFERRED  [as required]
+  [alt] planted BARE_noisy: chi2_STEP 138.111, p 1.264e-26 -> STEP DOES NOT FIT THE BINS; F2 BARE BARE PREFERRED, NEWTON STEP PREFERRED, SMOOTH SMOOTH PREFERRED  (information)
+TWINS PASS: planted STEP (second seed, clean and one noise draw rng 9) reads STEP FITS on both footings; planted clean BARE reads DOES NOT FIT where POWERED against BARE
+KR PASS: one thread (thread env 1), niceness 15 (>= 15), peak RSS 2.950 GB (line 3.5 GB by departure 1; the criteria's line was 2 GB)
+
+failed checks: 0 []; wall 61 s; peak RSS 2.950 GB
+No chi2 of STEP, V1, V2 or the T* scan against DR4's r_b was computed in this stage.
+STAGE 1: READY
