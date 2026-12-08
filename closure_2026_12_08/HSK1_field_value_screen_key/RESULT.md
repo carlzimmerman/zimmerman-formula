@@ -154,7 +154,7 @@ instead of draining it, so screens sustain themselves out to galaxy scale. That 
 | `hsk1_core.py` | W_Q, profile, grid, PTC solver, layer, budget bound |
 | `hsk1.py` | modes sym / bvp / sun / bins / g2 / grade |
 | `hsk1_d4_grid.py`, `hsk1_d4_grid.out/.json` | D4 grid check |
-| `hsk1_{sym,bvp,sun,bins,g2,grade}.out/.json`, `run_*.log` | outputs |
+| `hsk1_{sym,bvp,sun,bins,g2,grade}.out/.json` | outputs (the run_*.log files are git-ignored) |
 | `hsk1_make_lean.py`, `HSK1.lean`, `HSK1_MUTATE.lean`, `HSK1_lean.out`, `HSK1_MUTATE_lean.out` | certificate |
 
 `parts/*.npz` (R1 profiles) are not committed; `hsk1.py bvp` regenerates them (about 27 min, one thread).
