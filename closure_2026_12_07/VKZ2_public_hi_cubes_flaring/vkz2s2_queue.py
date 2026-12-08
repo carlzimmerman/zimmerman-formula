@@ -21,7 +21,7 @@ def ps_state():
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--only", default="all")
+    ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--only", default="all"); ap.add_argument("--maxcap", type=int, default=4)
     a = ap.parse_args(); C = a.cache
     tasks = [(g, ["pass1"], f"{g}_pass1.npz") for g in ORDER]
     if a.only in ("all", "mocks"):
@@ -29,6 +29,12 @@ def main():
             for j in range(6):
                 for P in ("A", "H"):
                     tasks.append((g, ["mock", "--planted", P, "--real", str(j)], f"{g}_mock{P}{j}.npz"))
+    if a.only == "wide":                                                     # stage 3 S4
+        tasks = [(g, ["pass1"], f"{g}_pass1.npz") for g in ORDER]
+        for g in ORDER:
+            for j in range(6):
+                for P in ("A", "H"):
+                    tasks.append((g, ["wide", "--planted", P, "--real", str(j)], f"{g}_wide{P}{j}.npz"))
     if a.only in ("all", "real"):
         for g in ORDER:
             tasks.append((g, ["pass2"], f"{g}_pass2.npz"))
@@ -37,7 +43,7 @@ def main():
     while tasks or running:
         running = [(p, t) for (p, t) in running if p.poll() is None]
         others, mine = ps_state()
-        cap = 2 if others else 4
+        cap = min(2 if others else 4, a.maxcap)
         free_gb = shutil.disk_usage(C).free / 1e9
         launched = False
         if free_gb >= 20 and mine < cap:

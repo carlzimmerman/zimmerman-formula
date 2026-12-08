@@ -406,6 +406,25 @@ def run_mock(cache, g, planted, real):
     return r
 
 
+def run_mock_wide(cache, g, planted, real, dinc):
+    """Stage 3 (S4): planted at a physical inclination lower by dinc deg; fit started at the real pass-1 parameters."""
+    P = prep(cache, g); r1 = run_pass1(cache, g)
+    pl = json.load(open(os.path.join(cache, "kz", f"{g}_planted_{planted}.json")))
+    sgn = float(r1["sgn"]); prm = np.array(r1["prm"], float).copy()
+    for k in range(NRING):
+        prm[4 + 5 * k + 2] = pl["sigma"][k]; prm[4 + 5 * k + 3] = pl["h"][k]; prm[4 + 5 * k + 4] = 0.0
+    if P["thick"]:
+        prm[-3:] = [0.25, 1.5, 30.0]
+    raw = prm[3]
+    prm[3] = raw + dinc if raw > 90.0 else raw - dinc                       # physical i = 90 - |90 - raw| lowered by dinc
+    free = np.zeros(len(prm), bool)
+    prob = Problem(P, P["data"], sgn, free, bool(P["thick"]))
+    data = sum(prob.rings(prm)) + np.asarray(P["noise"][real], float)
+    out = os.path.join(cache, "fits", f"{g}_wide{planted}{real}.npz")
+    r = pass2_fit(P, data, sgn, r1["prm"], out)
+    return r
+
+
 if __name__ == "__main__":
     signal.signal(signal.SIGTERM, _sigterm)
     ap = argparse.ArgumentParser()
@@ -420,5 +439,8 @@ if __name__ == "__main__":
         r = run_pass1(a.cache, a.gal); print(a.gal, "pass1 chi2 %.1f nit %d sgn %+d dt %.0fs" % (r["chi"], r["nit"], r["sgn"], r["dt"]))
     elif a.task == "pass2":
         r = run_pass2(a.cache, a.gal); print(a.gal, "pass2 chi2 %.1f nit %d" % (r["chi"], r["nit"]))
+    elif a.task == "wide":
+        r = run_mock_wide(a.cache, a.gal, a.planted, a.real, 2.0 if a.real < 3 else 4.0)
+        print(a.gal, a.planted, a.real, "wide chi2 %.1f nit %d" % (r["chi"], r["nit"]))
     elif a.task == "mock":
         r = run_mock(a.cache, a.gal, a.planted, a.real); print(a.gal, a.planted, a.real, "chi2 %.1f nit %d" % (r["chi"], r["nit"]))

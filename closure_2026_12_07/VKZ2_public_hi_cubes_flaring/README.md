@@ -1,6 +1,19 @@
-# VKZ2: public edge-on HI cubes for a self-fitted HI flaring test (follow-up to VKZ1's NOT EVALUABLE). Stage 2 word: AQUAL PREFERRED on both footings (sample of 5, gate reached 5/5, C4 6/6), every row flagged NEITHER DESCRIBES THE DATA
+# VKZ2: public edge-on HI cubes for a self-fitted HI flaring test. Stage 3 word: DEPENDS ON THE DISPERSION CORRECTION (both footings); stage 2's AQUAL PREFERRED holds only at the uncorrected line width
 
-## Stage 2 (`RESULT_STAGE2.md`)
+## Stage 3 (`RESULT_STAGE3.md`)
+
+- **Set-up.** Criteria `VKZ2_STAGE3_CRITERIA.md` were pushed alone before any stage-3 number.
+- **Recovery.** The gate holds at 5 of 5 with inclination-widened mocks. The fits recover the planted inclination from a
+  start 2-4 deg off.
+- **Errors.** Data-fitted error scales (f_h 4.6-57) replace the noise-only scatter.
+- **Sample words.**
+  - S_int (each galaxy's 25th-percentile sigma as cap): DEGENERATE (WITH OBLATE HALOS), Dmin_A -0.2 / -3.5.
+  - S_ext (cap 8 km/s): DEGENERATE (NON-THERMAL PRESSURE), reading A -23.9 / -31.1 toward halos, reading B -1.3 / -2.8.
+  - Caps of 7 and 9 km/s (sensitivity only): HALO PREFERRED.
+- **Checks.** C4' is 12 of 12 in every reading and MUTATE passes. Lean: `VKZ2S3.lean` exits 0 and `VKZ2S3_MUTATE.lean`
+  exits 1.
+
+## Stage 2 (superseded on the sigma question by stage 3)
 
 - **Set-up.** Criteria `VKZ2_STAGE2_CRITERIA.md` and departures D1-D4 were committed before any fit. The data manifest
   is `VKZ2_STAGE2_DATA_MANIFEST.md`.
