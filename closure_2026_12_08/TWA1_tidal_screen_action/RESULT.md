@@ -171,3 +171,46 @@ Any one of these:
 | `twa1_grade_MUTATE.out`, `twa1_MUTATE.json` | the MUTATE run: NOT EVALUABLE, exit 1 |
 | `TWA1.lean`, `TWA1_lean.out` | exit 0 |
 | `TWA1_MUTATE.lean`, `TWA1_MUTATE_lean.out` | exit 1 |
+
+## Addendum A1 (2026-12-08; information, no word): the key-variation quadrupole for TSS1's smooth screen
+
+Asked by the coordinating session after SGS1 A1 (origin ba2b457fa8). File: `twa1_a1_smooth_shell.py` / `.out` / `.json`.
+
+**What is computed.** The same S' (key-variation) integral as d3 (D), with TSS1's screen in place of the eps step:
+- S = 1/(1 + (K/T*)^n), with K = 2GM/r^3 + T_host.
+- Q2 = 1.5 |T_zz|, in CW1's convention (Q2 = 3 C2).
+- Control: the eps step at canonical 3.65e-26 reproduces d3's T_zz (-1.566e-27 against -1.567e-27).
+- The range is checked against a wider one (rel 2e-6).
+
+**Correction.** d3 (D) and the "Consistency" table above compared |T_zz| with Hees's Q2 line. That omits the factor
+1.5. Corrected values for the step:
+
+| footing | T* | Q2 / Hees | Q2 / Park |
+|---|---|---|---|
+| canonical | 2.244e-26 | 0.16 | 0.28 |
+| canonical | 3.65e-26 | 0.26 | 0.45 |
+| canonical | 5.451e-25 | 1.38 | 2.39 |
+| alt | 2.982e-26 | 0.25 | 0.43 |
+| alt | 4.784e-25 | 1.51 | 2.62 |
+
+None of the words changes.
+
+**The smooth screen, at SGS1 A1's joined-line points (n = 1) and at canonical 1e-25 (n = 1/2).** Park's line is 5.2e-27
+and Hees's is 9.0e-27. The template Q2 is SGS1's / TSS1's own.
+
+| footing | n | T* | key-variation Q2 (x Park) | template (x Park) | total aligned (x Park / x Hees) | total opposed (x Park) |
+|---|---|---|---|---|---|---|
+| canonical | 1 | 3.65e-26 | 0.726 | 0.293 | **1.019 / 0.589** | 0.433 |
+| canonical | 1 | 4.22e-26 | 0.781 | 0.333 | **1.114 / 0.644** | 0.448 |
+| alt | 1 | 2.98e-26 | 0.736 | 0.283 | **1.019 / 0.589** | 0.453 |
+| alt | 1 | 3.16e-26 | 0.759 | 0.299 | **1.058 / 0.611** | 0.460 |
+| canonical | 1/2 | 1.0e-25 | 0.807 | 1.450 | **2.257 / 1.304** | 0.643 |
+
+**Reading.**
+- With the term added in the same direction as the template (the upper bound), every n = 1 point sits at or just
+  over Park's line (1.02 to 1.11) and well inside Hees's (0.59 to 0.64).
+- With the opposite sign it is 0.43 to 0.46 x Park.
+- SGS1 and TSS1 store only |Q2|, so the relative sign is not decided here.
+- The n = 1/2 point exceeds Hees when aligned (1.30).
+- The term exists only if the screen comes from an action whose key is varied, as in C3 and C5. A field-value key
+  (HSK1) has its own term, not this one.
