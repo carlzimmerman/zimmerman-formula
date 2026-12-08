@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\input{DLN1_facts_macros.tex}
+\title{Gaia DR4 Wide Binaries: Two Readings, One Pair List\\[2pt]
+\large A frozen, pre-registered estimator run on an independent published DR4 pair catalogue}
+\author{\fact{creator}\\ \small \fact{affil}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two readings of Gaia DR4 wide binaries disagree. Our pre-registered estimator, frozen in July 2026, gives a velocity
+boost $\hat\gamma = \fact{K1_ours_all_canonical_g} \pm \fact{K1_ours_all_canonical_s}$ (canonical $a_0$, statistical only) on
+\fact{K1_ours_all_canonical_n} pairs, with a registered label of UNDECIDED. An independent analysis by Devine (2026)
+reports Newtonian dynamics after applying the DR4 multiplicity tables, $\alpha_{\rm grav} = \fact{dev_alpha}$ on his
+Tier 1 of \fact{dev_n1} pairs. To find which step carries the difference, we ran our frozen estimator, unchanged, on his
+published pair catalogue, with the outcome words committed before the catalogue was downloaded. Inside our
+pre-registered domain his Tier 1 keeps \fact{D1_canonical_n} pairs (\fact{pct_overlap}\,\% of them already in our
+sample) and gives $\hat\gamma = \fact{D1_canonical_g} \pm \fact{D1_canonical_s}$ (canonical $a_0$) and
+$\fact{D1_alt_g} \pm \fact{D1_alt_s}$ (alternative $a_0$): \fact{zref_canonical} and \fact{zref_alt} standard errors
+from our registered values, and \fact{znewt_canonical} and \fact{znewt_alt} from Newton. The frozen word is
+\fact{word_canonical} on both footings. His multiplicity cleaning does not move our estimator in our domain.
+His Newtonian reading therefore comes from his estimator or from the \fact{pct_out_sep}\,\% of his pairs outside
+2--30\,kAU, which this test cannot reach. Neither analysis is peer reviewed.
+\end{abstract}
+
+\section{The two readings}
+Wide binaries wider than a few thousand AU orbit at accelerations below $a_0 \sim 10^{-10}$\,m\,s$^{-2}$, where MOND-type
+laws predict a velocity boost over Newton. Gaia DR4 (December 2026) added 66 months of astrometry and tables of
+non-single-star solutions, which can flag hidden companions directly.
+
+Our analysis was pre-registered in July 2026, with the estimator's code fixed by its sha256 (\texttt{\fact{pipe_sha}}).
+It bins the normalised projected velocity $\tilde v = v_\perp/\sqrt{GM/s}$ in Newtonian acceleration and fits a boost
+$\gamma$ against a Monte Carlo population, with a nuisance velocity scale $\kappa$ anchored on the high-acceleration
+bins. On release day it gave $\hat\gamma = \fact{K1_ours_all_canonical_g} \pm \fact{K1_ours_all_canonical_s}$ and
+$\fact{K1_ours_all_alt_g} \pm \fact{K1_ours_all_alt_s}$ on \fact{K1_ours_all_canonical_n} pairs for our two $a_0$
+values (``footings'', never pooled). Our sample already rejects pairs with any DR4 non-single-star solution. A later
+check applying the union of 19 DR4 multiple-star tables removed about 3\,\% of the pairs and did not move $\hat\gamma$
+(TWV1). In the same check, a cut on Gaia's image-parameter (IPD) statistics moved it about halfway towards Newton.
+
+Devine (2026) assembled \fact{dev_n_all} pairs within 200\,pc and cross-matched both stars against 19 DR4 multiplicity
+tables. In the description of his record, his Tier 1, after those vetoes, gives $\alpha_{\rm grav} = \fact{dev_alpha}$
+and is stated to favour Newton strongly over QUMOND. His $\alpha_{\rm grav}$ and our $\hat\gamma$ are different statistics,
+and we do not convert one into the other. The question here is narrower: with everything else held fixed, does his
+selection of pairs change what our estimator finds?
+
+\section{Method}
+The criteria, rows, words and controls were committed before his data were downloaded (lane DLC1). We read his
+wide-binary catalogue (\fact{n_file} pairs; archive sha256 \texttt{\fact{zip_sha}}). The
+mapping to our estimator's inputs was written from his data dictionary before any value was read. Distance comes from
+the mean parallax, separation from his angular separation, and masses from our pipeline's own mass--luminosity relation
+applied to each star's $G$ and parallax. His file has no per-star proper motions, so $v_\perp$ is his \texttt{v\_2d\_kms}.
+
+On the \fact{K3_shared_pairs_any_tier} pairs both catalogues hold, his values and ours differ by a median of
+\fact{K3_median_abs_frac_diff_sep} in separation, \fact{K3_median_abs_frac_diff_vperp} in $v_\perp$ and
+\fact{K3_median_abs_frac_diff_mtot} in total mass (``\fact{K3_word}'').
+
+We applied our frozen domain where his columns allow. Of his \fact{n_file} pairs, \fact{n_sep} lie at 2--30\,kAU,
+\fact{n_b} of those at $|b| > 15^\circ$, and \fact{n_g} have both stars at $G<17$. The distance, mass and parallax
+signal-to-noise cuts remove none. Our cuts follow Banik et al.\ (2024), with chance alignment as in El-Badry, Rix \& Heintz (2021). His tier flags supply the multiplicity, RUWE and chance-alignment cleaning.
+
+The frozen words compare his Tier 1 row (D1) with Newton and with our registered value, at two standard errors of the fit. The word means the difference lies in the analysis method, not in the list of pairs.
+
+\section{Result}
+\begin{center}
+\begin{tabular}{lrcc}
+\toprule
+row & pairs & $\hat\gamma$ canonical & $\hat\gamma$ alternative \\
+\midrule
+our registered sample (K1) & \fact{K1_ours_all_canonical_n} & \fact{K1_ours_all_canonical_g} $\pm$ \fact{K1_ours_all_canonical_s} & \fact{K1_ours_all_alt_g} $\pm$ \fact{K1_ours_all_alt_s} \\
+\textbf{his Tier 1 in our domain (D1)} & \fact{D1_canonical_n} & \textbf{\fact{D1_canonical_g} $\pm$ \fact{D1_canonical_s}} & \textbf{\fact{D1_alt_g} $\pm$ \fact{D1_alt_s}} \\
+his Tier 3 (D3) & \fact{D3_canonical_n} & \fact{D3_canonical_g} $\pm$ \fact{D3_canonical_s} & \fact{D3_alt_g} $\pm$ \fact{D3_alt_s} \\
+D1 pairs also in ours (O) & \fact{O_canonical_n} & \fact{O_canonical_g} $\pm$ \fact{O_canonical_s} & \fact{O_alt_g} $\pm$ \fact{O_alt_s} \\
+ours not in D1 (U) & \fact{U_canonical_n} & \fact{U_canonical_g} $\pm$ \fact{U_canonical_s} & \fact{U_alt_g} $\pm$ \fact{U_alt_s} \\
+ours with his $\tilde v$ cap (U30) & \fact{U30_ours_vt_lt_3_canonical_n} & \fact{U30_ours_vt_lt_3_canonical_g} $\pm$ \fact{U30_ours_vt_lt_3_canonical_s} & \fact{U30_ours_vt_lt_3_alt_g} $\pm$ \fact{U30_ours_vt_lt_3_alt_s} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+His Tier 4 and the D1 pairs not in our sample fall below the pre-registered 1000-pair line (\fact{D4_ne}; \fact{H_ne}).
+Only \fact{our_vt_ge3} of our pairs lies above his catalogue's velocity cap, so the cap does not move our value.
+
+\textbf{Word (both footings): \fact{word_canonical}.} The Lean 4 certificate re-derives each footing's word
+from integer copies of the numbers and compiles; a mutant that claims a different word fails to compile.
+
+\section{Controls}
+\textbf{K1} reproduces our registered values through the same code path (\fact{K1_canonical}, \fact{K1_alt}).
+
+\textbf{K2}, as frozen, multiplied every $v_\perp$ by $1{+}1/10$ and expected $\hat\gamma$ to rise. It reads
+\fact{K2_canonical}: $\hat\gamma$ stayed at \fact{K2_D1_v_x1p10_canonical_g}. A uniform velocity scale is absorbed by
+the estimator's anchored $\kappa$, so K2 tested the scale nuisance rather than the boost. It was a badly designed
+control, and we report it as it failed.
+
+The added control \textbf{K2b} (post hoc) boosts only the \fact{K2b_deep} pairs below $a_0$ by the same factor.
+$\hat\gamma$ rises to \fact{K2b_canonical_g} and \fact{K2b_alt_g} (\fact{K2b_canonical}), and its mutant with no boost
+does not move (\fact{K2bM_canonical}). The estimator responds to a low-acceleration boost on his pairs.
+
+\section{What this shows and what it does not}
+It shows that his multiplicity-cleaned pairs, inside our pre-registered domain, carry the same excess our estimator
+finds in our own sample; \fact{pct_overlap}\,\% of them are our pairs. The two readings differ in method, not in which
+hidden triples were removed. This agrees with our earlier table-veto check, now made on his own list.
+
+It does not show which method is right. \fact{n_out_sep} of his \fact{n_file} pairs (\fact{pct_out_sep}\,\%) lie outside
+2--30\,kAU, and a further \fact{n_low_b} at low Galactic latitude. Our frozen Monte Carlo population does not model those
+pairs, so this test cannot say whether they, or his estimator, produce his Newtonian $\alpha_{\rm grav}$.
+
+Our own estimator carries open questions on record: its systematic error budget, and a reading in which the binned
+excess is consistent with a flat few-per-cent offset rather than a shaped boost. Neither analysis has been peer
+reviewed. This note judges neither and adopts nothing.
+
+\section*{Data and code}
+The archive deposited with this note holds the lane (criteria, departures, scripts, fit outputs, Lean certificate and
+mutant), the literature scan that prompted it, and the scripts that read every number in this note from the lane's
+committed files at one git commit (\texttt{\factpin}). His catalogue is not redistributed; it is public at the DOI below.
+
+\section*{References}
+\small
+Banik, I., Pittordis, C., Sutherland, W., et al.\ 2024, MNRAS, 527, 4573.\\
+Devine, P.\,P.\ 2026, ``Newtonian Gravity Confirmed at Low Accelerations with Gaia DR4 66-Month Wide Binaries'', Zenodo, \url{https://doi.org/10.5281/zenodo.24904470}; data, \url{https://doi.org/10.5281/zenodo.24903799}.\\
+El-Badry, K., Rix, H.-W., \& Heintz, T.\,M.\ 2021, MNRAS, 506, 2269.\\
+Zimmerman, C.\,P.\ 2026a, ``Gaia DR4 Scored as Registered: Wide Binaries and the Milky Way Against Rows Fixed Before the Data'', Zenodo, \url{https://doi.org/10.5281/zenodo.24763220}.\\
+Zimmerman, C.\,P.\ 2026b, ``Checking a Public Hidden-Triple Veto on the Gaia DR4 Wide Binaries: the Multiple-Star Tables and RUWE Barely Move the Velocity Ratio; the IPD Cut Moves It About Halfway to Newton'', Zenodo, \url{https://doi.org/10.5281/zenodo.24807968}.
+
+\vspace{6pt}\noindent\emph{AI-assisted research programme. Footings never pooled. This note adopts nothing.}
+\end{document}
