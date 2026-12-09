@@ -225,7 +225,7 @@ for row in NG["T2_M1_rows"]:
     Ts = row["Tstar"]; Sf = Sshape("smooth", Ts, 1.0); H = np.diag([Ts, 0, 0])
     N1 = Nq("full", Sf, H, np.array([1.0, 0, 0]), Ts)
     # cylinder reading of NOGO2 (sheet tau, q = 1/2): the closed form through the same S
-    K = Kfun("full", H); h = 1e-6 * K
+    K = Kfun("full", H); h = 1e-4 * K
     S1 = (Sf(K + h) - Sf(K - h)) / (2 * h); S2 = (Sf(K + h) - 2 * Sf(K) + Sf(K - h)) / h ** 2; TF = K - T_HOST
     Nc = 0.5 * (S2 * (2 / 3) * 0.5 + S1 * (2 / 3) * 0.5 / TF)
     emax = max(emax, abs(N1 / row["N_sheet"] - 1), abs(Nc / row["N_cyl"] - 1))
@@ -240,7 +240,7 @@ def gw_dev(C, W):
     if C == "N": return None
     if C == "D":
         if PHI_S is None:
-            Mmw = 1e11 * MSUN; PHI_S = math.sqrt(G * Mmw * A0["canonical"]) * math.log(10) / C ** 2   # 10 -> 100 kpc
+            Mmw = 1e11 * MSUN; PHI_S = math.sqrt(G * Mmw * A0["canonical"]) * math.log(10) / 299792458.0 ** 2   # 10 -> 100 kpc
         return 2 * PHI_S
     raise ValueError(C)
 
