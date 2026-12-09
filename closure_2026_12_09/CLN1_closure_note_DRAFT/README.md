@@ -1,10 +1,16 @@
-# CLN1 kit: a closing note on form B's gate table (state of 2026-12-09)
+# CLN1 kit: a closing note on form B's gate table (state of 2026-12-09, version 2)
 
 Title: "A Closed Gate Table for a Dark-Energy-Scaled Acceleration Law: Ten Passes, Five Named Fails, Two Undecided, and
 the Data That Decide Them". Carl, 2026-12-09: "okay commit this work and write a paper on it".
 
+- **Version 2 (BUILD ONLY, NOT PUBLISHED):** re-pinned to origin `d14af4bc81` (the commit that put DeepSeek waves 4-8 on
+  origin). Adds a section on the later lanes of 9 December (RAW2, PRX1 addendum A2 DRAFT, EFE_MATCH / TIDAL_REGRADE,
+  VSG1, TSK1, BPL1, SMR1 + part S, RAW10, VFR1 / SRF2 / HLD1, RAW11, RAW13, CLUSTER_AUDIT, G0B_FIRST / CHARGE_TOP,
+  ASG1 + erratum, the SR wave), the HISTKEY result, the TVS1 erratum, A2 in the deciders table and new limits. Every
+  gate word and the tally (10 / 5 / 2) are unchanged. Version 1 (pin `c990f88f26`, kit commit `4dc4dcbca2`) stays
+  recoverable from git.
 - **Pin:** every number and word in the note is a macro read by `CLN1_sources.py` from committed record files at origin
-  `c990f88f26` (`CLN1_pin.txt`): by key from JSON files, by one regular-expression group from Markdown files (each
+  `d14af4bc81` (`CLN1_pin.txt`): by key from JSON files, by one regular-expression group from Markdown files (each
   pattern must match exactly as often as stated). Commit hashes typed in the note are checked to be ancestors of the pin.
 - **Sources:** FRZ1 closure sheet, LFX1, Carl's decisions 2026-12-08c, 2026-12-09 (survivor rule and addendum),
   2026-12-09b (PRX1 adopted), PRX1 and addendum A1, DPS1, KLG1, KLC1, EHS1 and correction C1, FRD1, and the DeepSeek
@@ -19,12 +25,12 @@ Order (from the repository root):
     nice -n 17 python3 -I -B closure_2026_12_09/CLN1_closure_note_DRAFT/CLN1_audit.py --twin
 
 **State:**
-- BUILD FINAL: tectonic, SOURCE_DATE_EPOCH 2026-12-09, 0 warnings, PDF and archive each built twice identical. 6 pages.
+- BUILD FINAL: tectonic, SOURCE_DATE_EPOCH 2026-12-09, 0 warnings, PDF and archive each built twice identical. 9 pages.
 - AUDIT PASS: A1-A9 (facts re-read at the pin; macros; no typed decimals; every other typed number on a stated
   allow-list or equal to a fact; the equation equals the record's law; build; hygiene of kit and archive; words in the
   PDF; commit hashes are ancestors of the pin and the title's counts equal the tally; the Zenodo description's numbers).
 - Twin caught (the FAILS count changed to 4).
-- Archive: 59 members, record files read from git at the pin.
+- Archive: 81 members, record files read from git at the pin.
 
 **Not sourced from committed files, stated as such in the note:**
 - Expected dates of external releases. The windows quoted come from `CLOSURE_ROUTE.md`, which takes them from an

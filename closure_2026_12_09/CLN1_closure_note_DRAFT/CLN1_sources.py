@@ -36,6 +36,26 @@ FRDP = "closure_2026_11_19/FRD1_frida_udg_sealed_prediction/PREDICTION.md"
 FRDS = "closure_2026_11_19/FRD1_frida_udg_sealed_prediction/SEAL.md"
 FRZ = "closure_2026_12_08/FRZ1_record_freeze/FREEZE.md"
 META = "closure_2026_12_08/DLN1_devine_like_for_like_note_DRAFT/DLN1_zenodo_metadata.json"
+# v2 (lanes landed after the v1 pin c990f88f26)
+RAW2 = "closure_2026_12_09/RAW2_g2_raw_gaia/RESULT.md"
+A2 = "closure_2026_12_08/PRX1_open_row_preregistration/PRX1_ADDENDUM_A2_DRAFT.md"
+RAW10 = "closure_2026_12_09/RAW10_g10c_raw_hi/RESULT.md"
+RAW11 = "closure_2026_12_09/RAW11_g11a_raw_kids/RESULT.md"
+RAW13 = "closure_2026_12_09/RAW13_g13a_raw_cluster_shear/RESULT.md"
+BPL = "closure_2026_12_09/BPL1_bandpass_like_for_like/RESULT.md"
+SMR = "closure_2026_12_09/SMR1_hi_size_mass_radius_g10c/RESULT.md"
+SMRS = "closure_2026_12_09/SMR1_hi_size_mass_radius_g10c/RESULT_S.md"
+ASG = "closure_2026_12_09/ASG1_action_grammar_search/RESULT.md"
+ASGE = "closure_2026_12_09/ASG1_action_grammar_search/ERRATUM_2026-12-09.md"
+VSG = "closure_2026_12_09/VSG1_vector_sector_grammar/RESULT.md"
+TSK = "closure_2026_12_09/TSK1_tidal_scale_kernel/RESULT.md"
+VFR = "closure_2026_12_09/VFR1_speed_free_regrade/RESULT.md"
+SRF = "closure_2026_12_09/SRF2_speed_free_symbolic_regression/RESULT.md"
+HLD = "closure_2026_12_09/HLD1_holdout_survivor_test/RESULT.md"
+CAP = "deepseek_push/AGENTS_2026_12_09_WAVE7/FINAL_CAPSTONE_2026_12_09.md"
+W8C = "deepseek_push/AGENTS_2026_12_09_WAVE8/CLOSURE_AND_EXPLANATIONS_2026_12_09.md"
+W4V = "deepseek_push/AGENTS_2026_12_09_WAVE4/WAVE4_VERDICT_2026_12_09.md"
+TVSE = "deepseek_push/DR4_CLOSURE_2026_12_09/TVS1_ERRATUM_2026-12-09.md"
 
 ROWS = ("G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G10c", "G11", "G11a", "G12", "G13", "G13a", "G14",
         "G15", "G16")
@@ -225,6 +245,101 @@ RX = [
     ("cr_local", CR, r"They already have dates in\s+(the coordinator's path document \(local\))", 1),
 ]
 
+# v2 facts (lanes landed after the v1 pin). Each space in these patterns matches any run of whitespace (line wraps).
+RXW = [
+    # G2 / G15 from raw DR4 astrometry (RAW2) and PRX1 addendum A2 (DRAFT, not adopted)
+    ("raw2_gam_can", RAW2, r"^\| RAW2 gamma-hat \(sigma_stat / sigma_sys / sigma_b\) \| \*\*(\d\.\d+)\*\*", 1),
+    ("raw2_gam_alt", RAW2, r"^\| RAW2 gamma-hat \(sigma_stat / sigma_sys / sigma_b\) \| \*\*\d\.\d+\*\* \([^)]*\) \| \*\*(\d\.\d+)\*\*", 1),
+    ("raw2_nsig", RAW2, r"^\| \(gamma-hat - 1\) / sigma_b ; \(anchor - gamma-hat\) / sigma_b \| (\+\d\.\d+) ;", 1),
+    ("raw2_nsig_alt", RAW2, r"\(anchor 1\.1614\) \| (\+\d\.\d+) ;", 1),
+    ("raw2_asig", RAW2, r"^\| \(gamma-hat - 1\) / sigma_b ; \(anchor - gamma-hat\) / sigma_b \| \+\d\.\d+ ; (\+\d\.\d+) \(anchor", 1),
+    ("raw2_asig_alt", RAW2, r"\(anchor 1\.1614\) \| \+\d\.\d+ ; \*\*(\+\d\.\d+)\*\* \(anchor", 1),
+    ("raw2_label_can", RAW2, r"^\| \*\*RAW2 label, as frozen\*\* \| \*\*([A-Z_]+)\*\* \|", 1),
+    ("raw2_label_alt", RAW2, r"^\| \*\*RAW2 label, as frozen\*\* \| \*\*[A-Z_]+\*\* \| \*\*([A-Z_]+)\*\* \|", 1),
+    ("raw2_alt_robust", RAW2, r"^\| robustness of that label \(section 3\) \| holds \| \*\*(NOT ROBUST)\*\*", 1),
+    ("raw2_npairs", RAW2, r"\*\*F14\*\*: the registered (\d,\d+) pairs through RAW2's estimator", 1),
+    ("raw2_f14_can", RAW2, r"pairs through RAW2's estimator \| \*\*(\d\.\d+)\*\* \|", 1),
+    ("raw2_f14_alt", RAW2, r"pairs through RAW2's estimator \| \*\*\d\.\d+\*\* \| \*\*(\d\.\d+)\*\* \|", 1),
+    ("raw2_g2", RAW2, r"^\| \*\*G2 \(form B as adopted\)\*\* \| \*\*(FAILS, unchanged)\*\* \|", 1),
+    ("raw2_ctrl", RAW2, r"Corrected by the mean offset \(information, not\s+a frozen step\): .*?\*\*(both\s+UNDECIDED)\.\*\*", 1),
+    ("a2_status", A2, r"^\*\*Status: (DRAFT\. Not adopted\.)", 1),
+    ("a2_er", A2, r"\*\*ER \(registered decides; in force\):\*\* (the registered estimator's label sets G15 and G2; RAW2 is printed beside with\s+the flag\. RAW2 can change no word\.)", 1),
+    ("a2_ec", A2, r"\*\*EC \(concordance; (drafted as the recommended rule)\):\*\*", 1),
+    ("a2_repro", A2, r"^\*\*(REPRODUCES EXACTLY)\.\*\* Re-run", 1),
+    # wide binaries and the tidal screen: EFE_MATCH, TIDAL_REGRADE (DeepSeek waves 7-8), VSG1 part G, TSK1, TVS1 erratum
+    ("efe_sneed", CAP, r"read \*\*Delta = -?\d\.\d+, S_need = (\d\.\d+)\*\*", 1),
+    ("efe_105", CAP, r"\*\*The one separation that survives is 105 minus SPARC at the SAME environment: (-\d\.\d+ \[-\d\.\d+,\s+-\d\.\d+\]) over", 1),
+    ("efe_word", CAP, r"\*\*(The screening explanation dies)\.\*\*", 1),
+    ("tr_word", CAP, r"\*\*TIDAL_REGRADE: (the 11/4/2 does not obtain)\.\*\*", 1),
+    ("tr_disjoint", CAP, r"the intervals are disjoint by \*\*(\d\.\d+x / \d\.\d+x)\*\*", 1),
+    ("tr_bin", CAP, r"the named\s+failure is \*\*(bin 3 \(5-7 kAU\))\*\*", 1),
+    ("vsg_g_can", VSG, r"^\| Part G, G2R jointly with G1 and G6 \(D3 \+ D4, information\) \| (\*\*\d+\*\* of \d+) G2R-passing keys", 1),
+    ("vsg_g_alt", VSG, r"^\| Part G, G2R jointly with G1 and G6 \(D3 \+ D4, information\) \| \*\*\d+\*\* of \d+ G2R-passing keys \| (\*\*\d+\*\* of \d+) G2R", 1),
+    ("vsg_g2r", VSG, r"^\| \*\*Part G\*\*: separation-independent velocity key \(f, E, L\), G2R alone \| \*\*(G2R PASSES FOR SOME KEY)\*\*", 1),
+    ("tsk_word", TSK, r"^\| \*\*T0\*\* \(log10[^|]*\| (NO KERNEL IN THIS GRAMMAR) \|", 1),
+    ("tsk_ratio", TSK, r"^\| \*\*T0/T2\*\* [^|]*\| (NUMEROLOGY-LEVEL), ", 1),
+    ("tvse_word", TVSE, r"\*\*(TVS1's word holds on the actual objects at degrees 1-6)\.\*\*", 1),
+    # G10c: RHI_MEASURE (wave 8) and its correction, BPL1, SMR1 and part S, RAW10, the speed-free lanes, HISTKEY
+    ("rhi_feas", CAP, r"\*\*(\d,\d+) feasible\s+\(q1,q2,n\) points, AUC 1\.000\*\*", 1),
+    ("rhi_claim", CAP, r"\*\*(The anomaly is a\s+radius-convention artefact)\.\*\*", 1),
+    ("w8_withdrawn", W8C, r"\*\*G10c stays FAILS/FAILS; (there is no 11/4/2)\.\*\*", 1),
+    ("w8_state", W8C, r"\*\*(The corrected state is 10/5/2, with no live positive)\.\*\*", 1),
+    ("bpl_word", BPL, r"^\*\*Word \(frozen\): (CONSTRUCTION ARTEFACT)\.\*\*", 1),
+    ("bpl_sparc", BPL, r"sits at a median \*\*(\d\.\d+) RHI\*\*", 1),
+    ("bpl_best", BPL, r"The best HUD median with the SPARC words held is\s+(-\d\.\d+ to -\d\.\d+), against", 1),
+    ("smr_p_can", SMR, r"Canonical: (\d,\d+) feasible band-pass points", 1),
+    ("smr_p_alt", SMR, r"Alt: (\d,\d+) feasible, 300/300", 1),
+    ("smrs_word", SMRS, r"^\*\*G10c FAILS under the symmetric convention on both footings:\*\* (0 feasible settings)", 1),
+    ("smrs_sparc", SMRS, r"at (\d,\d+) \(canonical\) / \d,\d+ \(alt\) band-pass settings", 1),
+    ("smrs_sparc_alt", SMRS, r"at \d,\d+ \(canonical\) / (\d,\d+) \(alt\) band-pass settings", 1),
+    ("smrs_miss", SMRS, r"The -0\.10 line for the 105 median is missed by (about \d\.\d dex) in every symmetric row", 1),
+    ("raw10_word", RAW10, r"^\*\*HUD row: (STANDS / STANDS)\*\*", 1),
+    ("raw10_can", RAW10, r"from -0\.647 to \*\*(-\d\.\d+ \[-\d\.\d+, -\d\.\d+\])\*\* \(canonical\)", 1),
+    ("raw10_alt", RAW10, r"from -0\.686 to \*\*(-\d\.\d+ \[-\d\.\d+, -\d\.\d+\])\*\* \(alt\)", 1),
+    ("raw10_n", RAW10, r"\*\*HUDs: (\d+ of \d+)\*\*", 1),
+    ("raw10_best", RAW10, r"the best is K x1\.10 at (-\d\.\d+ / -\d\.\d+)", 1),
+    ("raw10_sym", RAW10, r"The symmetry gate reads \*\*(PIPELINE-BIASED)\*\*", 1),
+    ("vfr_word", VFR, r"1\. \*\*Word, canonical: (NO SURVIVOR WITHOUT MEASURED SPEED)\.\*\*", 1),
+    ("srf_n_can", SRF, r"graded with the faithful PD1 refit, (\d+) \(canonical\) and \d+ \(alt\)", 1),
+    ("srf_n_alt", SRF, r"graded with the faithful PD1 refit, \d+ \(canonical\) and (\d+) \(alt\)", 1),
+    ("srf_red", SRF, r"\*\*None of them is a law\. The red team leaves (0 / 0)\.\*\*", 1),
+    ("hld_word", HLD, r"^1\. \*\*Frozen word: (HOLD-OUT SURVIVOR FOUND / HOLD-OUT SURVIVOR FOUND)\.\*\*", 1),
+    ("hld_n_can", HLD, r"Of SRF2's \d+ canonical and \d+ alt frozen\s+survivors, (\d+) and \d+ pass", 1),
+    ("hld_n_alt", HLD, r"Of SRF2's \d+ canonical and \d+ alt frozen\s+survivors, \d+ and (\d+) pass", 1),
+    ("hist_word", W4V, r"^# Wave 4 verdict \(2026-12-09\): (the A4 history door closes on the register's data)", 1),
+    ("hist_ceil", W4V, r"family on it: (\d\.\d+ dex canonical / \d\.\d+ alt)", 1),
+    # G11a from raw KiDS shear (RAW11); G13a with raw eRASS1 gas (RAW13), cluster audit (wave 8)
+    ("raw11_word", RAW11, r"\*\*Frozen word, both footings: (NO VERDICT)\.\*\*", 1),
+    ("raw11_kplant", RAW11, r"K-plant-exact \((\d\.\d+ / \d\.\d+) against a 0\.03 line\)", 1),
+    ("raw11_dr41", RAW11, r"to (\+\d\.\d+ / \+\d\.\d+)\s+on DR4\.1", 1),
+    ("raw11_leg", RAW11, r"and (\+\d\.\d+ / \+\d\.\d+) on Legacy", 1),
+    ("raw11_bind", RAW11, r"The binding miss is now (\d\.\d-\d\.\d Mpc)", 1),
+    ("raw11_bind_dex", RAW11, r"data below the gate's model by (\d\.\d+-\d\.\d+ dex)", 1),
+    ("raw13_word", RAW13, r"The frozen word is (NOT EVALUABLE) on both footings \(the X-ray plant", 1),
+    ("raw13_v1", RAW13, r"puts G-OUT-M3 at (\+\d\.\d+ / \+\d\.\d+) on both footings, under the line", 1),
+    ("raw13_d", RAW13, r"^\| \*\*M3 \(G13a\)\*\* \| \*\*(\+\d\.\d+ \+- \d\.\d+)\*\*", 1),
+    ("ca_word", CAP, r"\*\*CLUSTER_AUDIT: (G13a and G11a stay FAILS)\.\*\*", 1),
+    ("ca_debt", CAP, r"The (\d+ %) debt is a \*\*bookkeeping artefact\*\*", 1),
+    # G0b: G0B_FIRST and CHARGE_TOP (waves 7-8)
+    ("g0bf_word", CAP, r"\*\*G0B_FIRST: (NO DERIVATION, G0b stays FAILS)\.\*\*", 1),
+    ("ct_word", CAP, r"\*\*CHARGE_TOP: (NO SELECTION, G0b stays FAILS)\.\*\*", 1),
+    # searches over actions, sectors and formulas
+    ("asg_n", ASG, r"^\| members enumerated \| (\d+,\d+,\d+) \|", 1),
+    ("asg_word", ASG, r"The grammar's verdict is \*\*(NO MEMBER BEATS FORM B IN THIS GRAMMAR)\*\*", 1),
+    ("asg_tie", ASG, r"^\| \*\*word\*\* \| \*\*(TIES)\*\* \|", 1),
+    ("asg_tie_can", ASG, r"^\| members tying form B \(form B itself is 1 of them\) \| (\d+,\d+) \|", 1),
+    ("asg_tie_alt", ASG, r"^\| members tying form B \(form B itself is 1 of them\) \| \d+,\d+ \| (\d+,\d+) \|", 1),
+    ("asge_word", ASGE, r"\*\*The word stays (TIES on both footings), with the same tying members", 1),
+    ("vsg_word", VSG, r"^\| \*\*lane word\*\* \| \*\*(NO MEMBER BEATS FORM B IN THIS GRAMMAR)\*\* \|", 1),
+    ("vsg_a", VSG, r"^\| best tally \(P / F / ND / NG\) \| \*\*(\d / \d / \d / \d)\*\* \|", 1),
+    ("vsg_d", VSG, r"^\| best tally \| \*\*(\d / \d / \d / \d)\*\* \|", 1),
+    ("sr_law", CAP, r"\*\*SR_LAW \S (NO-GO over the grammar)\.\*\*", 1),
+    ("sr_kappa", CAP, r"\*\*SR_KAPPA \S (NO-GO, no new clue)\.\*\*", 1),
+    ("sr_coinc", CAP, r"perturbed identity \(368\);\s+\*\*(0 coincidences)\*\*", 1),
+    ("sr_nval", CAP, r"Exhaustive to complexity 7: (\d+,\d+,\d+) distinct values", 1),
+    ("sr_screen", CAP, r"\*\*SR_SCREEN \S (no <=3-parameter screen)\.\*\*", 1),
+]
+
 JS = [  # (key, path, json path, format)
     ("klc_z_can_1", KLCJ, ["primary", "canonical", "Z", "h0672"], "+.3f"),
     ("klc_z_can_2", KLCJ, ["primary", "canonical", "Z", "h0686"], "+.3f"),
@@ -261,7 +376,7 @@ def main():
         if k in F: sys.exit(f"duplicate fact {k}")
         F[k] = {"value": v, "source": src, "read": how}
         if spec: F[k]["fmt"] = spec
-    for k, path, rx, n in RX:
+    for k, path, rx, n in RX + [(k, p, rx.replace(" ", r"\s+"), n) for k, p, rx, n in RXW]:
         ms = list(re.finditer(rx, text(path), re.M))
         if len(ms) != n: sys.exit(f"fact {k}: {len(ms)} matches of {rx!r} in {path} at {pin} (want {n})")
         if n: put(k, clean(ms[0].group(1)), path, ["regex", rx])

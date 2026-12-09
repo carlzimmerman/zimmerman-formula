@@ -35,7 +35,20 @@ LANES = {
     "deepseek_swarm/": ("deepseek_push/", ["AGENTS_2026_12_09/KAPPA_VERDICT_2026_12_09.md", "AGENTS_2026_12_09/THEORY_SWARM_VERDICT_2026_12_09.md",
                                          "AGENTS_2026_12_09/G10C_BIAS/REPORT.md", "AGENTS_2026_12_09_WAVE2/WAVE2_VERDICT_2026_12_09.md",
                                          "AGENTS_2026_12_09_WAVE2/G10C_KEY/REPORT.md", "AGENTS_2026_12_09_WAVE3/WAVE3_VERDICT_2026_12_09.md",
-                                         "AGENTS_2026_12_09_WAVE3/G10C_DISP/REPORT.md"]),
+                                         "AGENTS_2026_12_09_WAVE3/G10C_DISP/REPORT.md", "AGENTS_2026_12_09_WAVE4/WAVE4_VERDICT_2026_12_09.md",
+                                         "AGENTS_2026_12_09_WAVE7/FINAL_CAPSTONE_2026_12_09.md",
+                                         "AGENTS_2026_12_09_WAVE8/CLOSURE_AND_EXPLANATIONS_2026_12_09.md",
+                                         "DR4_CLOSURE_2026_12_09/TVS1_ERRATUM_2026-12-09.md"]),
+    # v2: lanes landed after the v1 pin
+    "PRX1_addendum_A2_DRAFT/": ("closure_2026_12_08/PRX1_open_row_preregistration/", ["PRX1_ADDENDUM_A2_DRAFT.md", "PRX1_ADDENDUM_A2.lean",
+                                                                                     "PRX1_ADDENDUM_A2_MUTATE.lean", "PRX1_ADDENDUM_A2_REPRO.out"]),
+    "lanes_v2/": ("closure_2026_12_09/", ["RAW2_g2_raw_gaia/RESULT.md", "RAW10_g10c_raw_hi/RESULT.md", "RAW11_g11a_raw_kids/RESULT.md",
+                                         "RAW13_g13a_raw_cluster_shear/RESULT.md", "BPL1_bandpass_like_for_like/RESULT.md",
+                                         "SMR1_hi_size_mass_radius_g10c/RESULT.md", "SMR1_hi_size_mass_radius_g10c/RESULT_S.md",
+                                         "ASG1_action_grammar_search/RESULT.md", "ASG1_action_grammar_search/ERRATUM_2026-12-09.md",
+                                         "VSG1_vector_sector_grammar/RESULT.md", "TSK1_tidal_scale_kernel/RESULT.md",
+                                         "VFR1_speed_free_regrade/RESULT.md", "SRF2_speed_free_symbolic_regression/RESULT.md",
+                                         "HLD1_holdout_survivor_test/RESULT.md"]),
 }
 KIT = ["README_FOR_READERS.md", "CLN1_sources.py", "CLN1_pin.txt", "CLN1_facts.json", MAC, TEX, "CLN1_build.py", "CLN1_audit.py"]
 ARCHIVED = KIT + [pre + n for pre, (_, ns) in LANES.items() for n in ns]

@@ -5,11 +5,12 @@
 \usepackage{tabularx}
 \usepackage[hidelinks]{hyperref}
 \input{CLN1_facts_macros.tex}
+\setlength{\emergencystretch}{2em}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \title{A Closed Gate Table for a Dark-Energy-Scaled Acceleration Law:\\[2pt]
 Ten Passes, Five Named Fails, Two Undecided, and the Data That Decide Them}
 \author{\fact{creator}\\ \small \fact{affil}}
-\date{December 2026}
+\date{December 2026 (version 2)}
 \begin{document}
 \maketitle
 
@@ -21,8 +22,10 @@ values of $a_0$ (``footings'', never pooled) the table reads \fact{tally_pass} P
 $\Lambda$CDM on the same analysis chain. One is a theory debt with no rival analogue. One fails for form B where a
 fragile $\Lambda$CDM variant passes. We grade the new data of 8--9 December 2026: binary-pulsar accelerations, the
 KiDS-Legacy shear around host-free galaxies and around clusters, and three robustness lanes on the gas-rich ultra-diffuse
-discs. None moves a word. We list, row by row, the pre-registered data that would move each open or failing row. Those
-outcomes were adopted as binding by Carl's dated decision before the data exist. The constant $\kappa$ is not derived.
+discs. None moves a word. Version 2 adds the later lanes of 9 December: rebuilds of the open or failing rows from raw
+data, and brute-force searches over actions, vector sectors and formulas. None of those moves a word either. We list, row by row, the pre-registered data that would move each open or failing row. Those
+outcomes were adopted as binding by Carl's dated decision before the data exist. A drafted addendum, not adopted, would
+print a raw-astrometry estimator beside the registered one on the deciding Gaia sample. The constant $\kappa$ is not derived.
 The only coefficient-free value on record is \fact{ts_kappa}, not \fact{kappa}. This note adopts nothing and changes no
 gate word.
 \end{abstract}
@@ -175,15 +178,92 @@ HUDs' own edge-on fifth reads \fact{gb_edge}, while SPARC discs at high inclinat
 at the same depth in the law; the classifier AUC is \fact{gk_auc} (G10C\_KEY: \fact{gk_word}). The largest justified
 correction to the velocity estimator is \fact{gd_smax}, or \fact{gd_frac} of the deficit (G10C\_DISP:
 \fact{gd_word}). The lanes conclude that, on the record's data, the law as a function of $g_N$ and the tested keys does
-not describe the HUDs. A key based on formation history is the one door the lanes leave open. They name its test
-(HISTKEY); no result for it is at the pin.
+not describe the HUDs. A key based on formation history was the one door those lanes left open. Its test, HISTKEY
+(wave 4 of the swarm, commit d14af4bc81), reads ``\fact{hist_word}''. The best key of up to two parameters on the only
+history proxy measured for both samples reaches \fact{hist_ceil} of the deficit's size in dex.
 
 \paragraph{G2 and G6, a two-variable screen (TVS1, commit c990f88f26).} A screen depending on
 both size and tide could in principle let wide binaries feel the law while screening Pal 4. In the basis the record's
 data support, the answer is \fact{tvs_word}. Polynomials of total degree \fact{tvs_deg} are infeasible. The obstruction
 is a gap of \fact{tvs_gap} in tide between Pal 4 and the dwarfs, which would need a notch narrower than
-\fact{tvs_notch}. The criteria reject a notch that narrow as theatre. On origin the criteria and the result arrived in one commit, so their order cannot be checked there. The record's ceiling on the current words is
-therefore \fact{ceiling}; \fact{ceiling_p4r1} is reachable only under a fragile reading of Pal 4.
+\fact{tvs_notch}. The criteria reject a notch that narrow as theatre. On origin the criteria and the result arrived in one commit, so their order cannot be checked there. An outside audit (errata, commit e44eb692b3) found that TVS1's stated reason runs the wrong way: failing on ALT1's rectangles does not imply failing on the objects inside them. Re-run on the objects themselves, the erratum reads ``\fact{tvse_word}''. The record's ceiling on the current words is
+therefore \fact{ceiling}; \fact{ceiling_p4r1} is reachable only under a fragile reading of Pal 4. The route document's
+ceiling counts a derivation of G0b's charge; the later lanes of Section~\ref{sec:v2} looked for one and did not find it.
+
+\section{Later lanes of 9 December (new in version 2)}\label{sec:v2}
+These lanes landed after version 1 was built. Each froze its criteria in a commit before its numbers, except the
+DeepSeek agent lanes, which pre-registered a brief and were verified by re-running their scripts. None was blind. Each is
+information for Carl's decision and changes no word; every row of Table~\ref{tab:sheet} reads as before.
+
+\paragraph{G2 and G15 from raw Gaia DR4 astrometry (RAW2, commit a89594dfb7).} The wide-binary sample was rebuilt from
+the raw DR4 rows with an analytic estimator, a model for chance pairs and hidden companions, and every external
+assumption listed. It reads $\hat\gamma$ = \fact{raw2_gam_can} (canonical) and \fact{raw2_gam_alt} (alternative),
+against the registered \fact{g15_gam}. That is \fact{raw2_nsig} and \fact{raw2_nsig_alt} standard errors above Newton,
+and \fact{raw2_asig} and \fact{raw2_asig_alt} below the law's anchors. Most of the change is the estimator, not the
+sample: the registered \fact{raw2_npairs} pairs, passed through the new estimator, read \fact{raw2_f14_can} and
+\fact{raw2_f14_alt}. The frozen labels are \fact{raw2_label_can} (canonical) and \fact{raw2_label_alt} (alternative),
+and the alternative one is \fact{raw2_alt_robust}. The planted controls read low on both footings; corrected by their
+mean offset, the labels are \fact{raw2_ctrl}. A sample built from DR4 is post hoc under PRX1, so G2 reads
+\fact{raw2_g2}, and G15 is unchanged.
+
+\paragraph{The deciding sample: addendum A2 (commit d708127e9a), a draft.} Its status line reads ``\fact{a2_status}''
+It would freeze RAW2's code by hash as a second estimator for the deciding Gaia DR5 sample, printed beside the registered
+one and never replacing it. It reproduces RAW2's DR4 numbers (\fact{a2_repro}). Which estimator decides when the two
+disagree is Carl's choice. Until he picks, rule ER holds: ``\fact{a2_er}'' The concordance rule EC is
+\fact{a2_ec}; it could withhold a word, never give one.
+
+\paragraph{G2 and G6, the tidal screen (DeepSeek waves 7--8, commit d14af4bc81; VSG1, commit 431209960a; TSK1, commit
+c1e0888f43).} EFE\_MATCH finds that the DR4 excess, read with the full law and its projection dilution, needs a screen
+factor of only \fact{efe_sneed}. The one separation that survives matched environments is the HUDs against SPARC at the
+same external field, \fact{efe_105} dex; its words are ``\fact{efe_word}''. TIDAL\_REGRADE then asked for one tidal edge
+that keeps the Sun under the Cassini bound and the seven DR4 bins inside their intervals: \fact{tr_word}. The two
+allowed ranges are disjoint by \fact{tr_disjoint}, and the failing bin is \fact{tr_bin}. VSG1's key independent of
+separation gives \fact{vsg_g2r} for G2-R alone, but joint passes with G1 and G6 number \fact{vsg_g_can} (canonical) and
+\fact{vsg_g_alt} (alternative). TSK1 finds that the scales of the best tidal screen are not forced constants:
+\fact{tsk_word}; their ratio is \fact{tsk_ratio}.
+
+\paragraph{G10c, the radius convention and the raw HI (waves 7--8; BPL1, commit 624a76fb98; SMR1, commits 47c8342756
+and 7db98db8a3; RAW10, commit 4a41dd0c40).} In wave 8 the swarm's RHI\_MEASURE keyed the HUDs at three HI radii and found \fact{rhi_feas}
+passing settings, concluding ``\fact{rhi_claim}''. BPL1 found that SPARC is keyed at \fact{bpl_sparc} HI radii in the
+same grader. Keyed alike, the word is \fact{bpl_word}: no setting passes, and the best HUD median is \fact{bpl_best} dex.
+The swarm's own correction then reads ``\fact{w8_state}'': \fact{w8_withdrawn}. SMR1 reached the same place with each
+galaxy's HI size--mass radius. With the HUDs alone moved, \fact{smr_p_can} / \fact{smr_p_alt} settings pass. With SPARC
+moved to the same multiple, SPARC still passes (\fact{smrs_sparc} / \fact{smrs_sparc_alt} settings) and G10c has
+\fact{smrs_word}, missing the line by \fact{smrs_miss}. RAW10 rebuilt the HUD row from raw ALFALFA spectra and raw
+Legacy Survey images (\fact{raw10_n} HUDs pass the frozen quality rules). The row reads \fact{raw10_word}: the median rises
+to \fact{raw10_can} (canonical) and \fact{raw10_alt} (alternative), and the best frozen sweep end, \fact{raw10_best}, is still below the line.
+Its symmetry check on SPARC is \fact{raw10_sym}. Three speed-free formula lanes found nothing physical: SR\_LAW's
+formulas need the measured speed (VFR1, commit 75a013b6ed: \fact{vfr_word}); SRF2 (commit fdf30bcbc7) found
+\fact{srf_n_can} / \fact{srf_n_alt} formulas that pass every frozen line, but its red team leaves \fact{srf_red} once a
+unit or the input noise moves; HLD1 (commit 7a66936a47) passed \fact{hld_n_can} / \fact{hld_n_alt} of them on a hold-out
+(\fact{hld_word}), only because of where the mass unit sits.
+
+\paragraph{G11a from the raw KiDS shear (RAW11, commit afbdbffcb1).} With its own stack, level and errors, the frozen
+word is \fact{raw11_word}: one planted control missed (\fact{raw11_kplant}). The gap at \fact{grp_outer} that carries
+G11a's fail shrinks to \fact{raw11_dr41} dex on KiDS DR4.1 and \fact{raw11_leg} on KiDS-Legacy. The binding miss moves
+to \fact{raw11_bind}, where the data sit \fact{raw11_bind_dex} below the gate's model, unless the measured neighbour
+term is switched off.
+
+\paragraph{G13a with the gas rebuilt from raw eRASS1 photons (RAW13, commit 26a13acf4b).} The raw gas of the deciding
+cluster tercile sits \fact{raw13_d} dex above the catalogue's. The frozen word is \fact{raw13_word} on both footings,
+because the planted X-ray signal recovers the gas level but not the outer slope. The reading the controls support puts
+the outer shear at $Z$ = \fact{raw13_v1}, under the line. That reading is not the frozen word, and it is not adopted.
+The swarm's CLUSTER\_AUDIT found the \fact{ca_debt} normalisation debt named in wave 7 to be a bookkeeping artefact:
+\fact{ca_word}.
+
+\paragraph{G0b, the charge (waves 7--8).} G0B\_FIRST: \fact{g0bf_word}. The modulus sector is exactly scale-invariant,
+so any positive charge share solves it and none is selected. CHARGE\_TOP closed the topological and quantized routes:
+\fact{ct_word}.
+
+\paragraph{Searches over theories (ASG1, commit 5de84941b8; VSG1; the symbolic-regression wave, commit d14af4bc81).}
+ASG1 enumerated \fact{asg_n} actions per footing from a fixed grammar of carriers, kinetic terms, screens, aether
+couplings and cold sectors. Its word is \fact{asg_tie}: \fact{asg_word}, and the \fact{asg_tie_can} / \fact{asg_tie_alt}
+tying members all sit in form B's own carrier. The outside audit's erratum (commit e44eb692b3) re-ran one branch that had
+been stopped on a rule that may not apply; the word stays \fact{asge_word}. VSG1 covered the vector sectors ASG1 left
+open: \fact{vsg_word}; the best AeST-type member reads \fact{vsg_a} and the best TeVeS-type member \fact{vsg_d}
+(passes / fails / not decided / not graded). The swarm's symbolic-regression wave read SR\_LAW as \fact{sr_law} (with an
+audit erratum on its checks), SR\_KAPPA as \fact{sr_kappa} over \fact{sr_nval} distinct values (\fact{sr_coinc}), and
+SR\_SCREEN as \fact{sr_screen}. A null in a grammar covers that grammar only.
 
 \section{The registration: what decides each open row}
 PRX1 (commit fb44915e6e) and its addendum A1 (commit 4dc4ae0514) fix, before the data exist, the deciding data, the
@@ -205,7 +285,7 @@ is the \fact{frd_graded_n} galaxies with HI inclination at least \fact{frd_grade
 \toprule
 row & deciding data & line (each footing) & expected \\
 \midrule
-G2, G15 & D15: frozen builder and cuts on Gaia DR5 & outcome map unchanged, anchors \fact{prx_g15_k}, $k$ = \fact{prx_k}; closing the UNDECIDED band needs $\sigma_b\le$ \fact{prx_sb_can} / \fact{prx_sb_alt} & DR5: date not on record (PRX1: \fact{prx_d15})$^\dagger$ \\
+G2, G15 & D15: frozen builder and cuts on Gaia DR5 & outcome map unchanged, anchors \fact{prx_g15_k}, $k$ = \fact{prx_k}; closing the UNDECIDED band needs $\sigma_b\le$ \fact{prx_sb_can} / \fact{prx_sb_alt} & DR5: date not on record (PRX1: \fact{prx_d15})$^\dagger$; addendum A2 (\fact{a2_status}) would print RAW2 beside; rule ER in force \\
 G10c & D10c: resolved 2D HI kinematics; FRIDA II's graded set counts & HCR1's chain; median and AGC 114905 must reach \fact{prx_g10c_line} & FRIDA II \fact{prxa_frida_date}$^\ddagger$ \\
 G11a & D11a: survey-team raw ESD for isolated lenses, after KiDS-1000 & every radius group within \fact{prx_g11a_line}, every variant & \fact{cr_d11a}$^\dagger$ \\
 G13a & D13-B (form B): outer shear from a deeper or other survey & \fact{prx_g13_line} in both $h$ cells & landed: KLC1, FAILS (KiDS-Legacy) \\
@@ -241,6 +321,9 @@ was graded, and the survivor rule that keeps it NOT DECIDED was set after DPS1's
 to the measured baryons, not the law. Without that tie, $\Lambda$CDM's heavier halo passes.
 \item KLG1 is FRAGILE and was run on a sample chosen after the fail. KLC1's planted control failed as coded and was
 corrected after the grade was seen. Neither KiDS-Legacy result is independent of KiDS-1000.
+\item Version 2's lanes were not blind. RAW2 is post hoc on DR4 and its alternative label is not robust; RAW11 and
+RAW13 have no frozen word (a control failed); the speed-free survivors and the swarm's radius pass were artefacts found
+by our own checks. The grammar searches are nulls over their grammars only. Addendum A2 is a draft and binds nothing.
 \item The DeepSeek lanes are AI-agent lanes, verified by re-running their scripts, not by independent re-derivation.
 They were not blind.
 \item The whole programme is AI-assisted and has not been peer reviewed. The expected dates in Table~\ref{tab:prx} are
