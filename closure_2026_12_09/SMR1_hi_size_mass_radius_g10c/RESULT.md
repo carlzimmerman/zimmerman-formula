@@ -116,3 +116,7 @@ FAILS; fails to compile, exit 1), `run_lean.sh`, `SMR1_lean.out`, `SMR1_MUTATE_l
 
 Departures: none from the frozen rules. One note: the first launch was started twice by accident and both copies were
 killed before either finished. The logs here come from one clean run.
+
+## 7. Part S (added after Carl's GO)
+
+The symmetric re-grade (both samples at 3 R_HI) was frozen and run: SPARC still passes at 3 RHI, and **G10c FAILS on both footings** (0 feasible, 0/300). See `RESULT_S.md`. The route P pass above comes from grading the two samples at different multiples of R_HI.
