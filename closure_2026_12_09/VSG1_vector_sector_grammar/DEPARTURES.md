@@ -50,3 +50,18 @@ are. The alt footing's three k12 points with fE >= 0.8 are run beside, for symme
 **Also disclosed:** criteria section 1 gives carrier A's count as 3,542,940 per footing. The product of the frozen axes
 is 9 x 5 x 9 x 3 x 2 x 2 x 81 x 3 = 1,180,980, which is what the code enumerates (an arithmetic slip in the criteria
 text; no axis value is missing).
+
+## D3 (written AFTER D2's numbers; disclosed)
+
+**What was seen (`vsg1_d2.out`).** On canonical, 0.55|1.5|k12 (f 0.55, E 1.5, L = k12 = 5.62 kAU) reads chi2 9.822, S4
+1.1625 and EXT 1.1808, both inside the band, so G2R PASSES. The other 11 canonical points and the 3 alt points FAIL.
+S4 is not a function of f E alone: at one f E it moves by up to about 0.04 between (f, E) settings, with the random
+pair mask. So D1's monotone reading is not a safe stand-in. S4 / EXT also cost about 2.6 s a point, not the 40 s D1
+assumed (that estimate was wrong).
+
+**The change:** S4 / EXT are computed at EVERY chi2-passing Part G point on both footings, 457 canonical and 411 alt,
+which is criteria section 1's own wording. This is done in `vsg1_d3.py` (D2's gpool, the same seeds). Part G's word
+per footing is then read straight from criteria section 3, with no reading rule.
+
+**Post hoc, information only (does not change any word):** each passing point is rerun with mask seeds 1-5 in place of
+20261209, to show how much of the pass is the mask's realisation. It reports the fraction of seeds that still pass.
