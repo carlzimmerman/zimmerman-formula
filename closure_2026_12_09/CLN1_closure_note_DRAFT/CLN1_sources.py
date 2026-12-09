@@ -63,6 +63,7 @@ R13B = "closure_2026_12_09/RAW13b_g13a_slope_and_emissivity/RESULT.md"
 FT = "deepseek_push/AGENTS_2026_12_10/FINAL_THEORY_2026_12_09.md"
 HIPR = "closure_2026_12_09/HIP1_hi_test_preregistration_DRAFT/HIP1_record.json"
 HIPM = "closure_2026_12_09/HIP1_hi_test_preregistration_DRAFT/HIP1_zenodo_metadata.json"
+DA2 = "closure_2026_12_08/CARLS_DECISION_2026-12-09d_PRX1_A2_ADOPTED_RULE_EC.md"
 
 ROWS = ("G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G10c", "G11", "G11a", "G12", "G13", "G13a", "G14",
         "G15", "G16")
@@ -371,6 +372,11 @@ RXW = [
     ("ft_excl", FT, r"\*\*(G2, G6 and G8 are never all three PASSES)\.\*\* This is", 1),
     ("ft_audit", FT, r"The audit's verdict: \*\*(no MECH_SYNTH genome beats form B; no record gate word changes)\.\*\*", 1),
     ("ft_g10c", FT, r"The largest 105 median compatible with the four SPARC words is \*\*(-\d\.\d+)\*\*", 1),
+    ("a2d_words", DA2, r"He answered verbatim: \"([^\"]+)\"", 1),
+    ("a2d_adopted", DA2, r"^DECISION: PRX1 addendum A2 is (ADOPTED as drafted) at", 1),
+    ("a2d_rule", DA2, r"Disagreement rule \*\*(EC \(concordance\))\*\*:", 1),
+    ("a2d_ec", DA2, r"Disagreement rule \*\*EC \(concordance\)\*\*: (G15 and G2 take a data word only where both estimators reach the same side; otherwise G15 reads CANNOT BE DECIDED \(ESTIMATORS DISAGREE\) and G2 stays FAILS\.)", 1),
+    ("a2d_never", DA2, r"(EC can only withhold a word the registered estimator would give, never give one it would not)\.", 1),
     ("sr_screen", CAP, r"\*\*SR_SCREEN \S (no <=3-parameter screen)\.\*\*", 1),
 ]
 

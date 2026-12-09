@@ -10,7 +10,7 @@ This archive holds everything behind the note:
 - **deepseek_closure/, deepseek_swarm/**: the closure-route document, TVS1 and its erratum, and the swarm verdicts cited in the note
   (waves 2-4, the wave-7 capstone, the wave-8 closure file with its correction, the final-theory file, and the
   raw VLA cube lane RAW_CUBE with Carl's flux decision D7).
-- **PRX1_addendum_A2_DRAFT/** (new in version 2): the drafted, NOT adopted addendum that would co-register the raw-astrometry
+- **PRX1_addendum_A2_DRAFT/** (new in version 2): the addendum (drafted, then adopted with rule EC by Carl's decision 2026-12-09d in decisions/) that co-registers the raw-astrometry
   estimator for Gaia DR5, with its Lean files and reproduction log.
 - **lanes_v2/** (new in version 2): results of the later lanes of 9 December (raw rebuilds RAW2, RAW10, RAW11, RAW13; BPL1;
   SMR1 and part S; searches ASG1 with its erratum, VSG1, TSK1; speed-free lanes VFR1, SRF2, HLD1; RAW13b, new in version 3).

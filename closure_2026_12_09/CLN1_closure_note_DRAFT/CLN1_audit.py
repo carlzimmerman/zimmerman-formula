@@ -115,7 +115,7 @@ def main():
     flat = " ".join(txt.split())
     words = [F[f"row_G{i}_word"]["value"] for i in range(17)] + [F[k]["value"] for k in
              ("klg_word", "klc_word_can", "surv_adopted", "tvs_word", "lfx_g13a", "prx_g13a_lfl", "ehs_can", "ehs_alt",
-              "raw2_label_can", "raw2_label_alt", "raw2_g2", "a2_status", "tr_word", "bpl_word", "w8_withdrawn", "raw10_word",
+              "raw2_label_can", "raw2_label_alt", "raw2_g2", "a2d_adopted", "a2d_rule", "tr_word", "bpl_word", "w8_withdrawn", "raw10_word",
               "raw11_word", "raw13_word", "asg_word", "asg_tie", "vsg_word", "g0bf_word", "ct_word",
               "cube_word", "r13b_word", "ft_excl")]
     words += [f"{F['tally_pass']['value']} PASSES", f"{F['tally_fail']['value']} FAILS", f"{F['tally_nd']['value']} NOT DECIDED"]

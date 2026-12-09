@@ -4,7 +4,7 @@ Title: "A Closed Gate Table for a Dark-Energy-Scaled Acceleration Law: Ten Passe
 the Data That Decide Them". Carl, 2026-12-09: "okay commit this work and write a paper on it".
 
 - **Version 3 (BUILD ONLY, NOT PUBLISHED; Carl: "we need the final closure in a zenodo paper to get a doi"):** re-pinned to
-  origin `5654d1db28`. Adds RAW_CUBE (AGC 114905 from the raw VLA cube, with Carl's D7 flux decision), RAW13b, the
+  origin `54228385eb` (includes Carl's decision 2026-12-09d adopting PRX1 addendum A2 with rule EC, read from its file). Adds RAW_CUBE (AGC 114905 from the raw VLA cube, with Carl's D7 flux decision), RAW13b, the
   MECH_SYNTH / MECH_AUDIT mutation search and the verdict of FINAL_THEORY_2026_12_09.md, the cube in the deciders table,
   and HIP1's DOI as a reference. Words and tally unchanged. v2 (pin `d14af4bc81`, kit `88804b9367`) recoverable from git.
 - **Version 2:** re-pinned to origin `d14af4bc81` (the commit that put DeepSeek waves 4-8 on
@@ -14,7 +14,7 @@ the Data That Decide Them". Carl, 2026-12-09: "okay commit this work and write a
   gate word and the tally (10 / 5 / 2) are unchanged. Version 1 (pin `c990f88f26`, kit commit `4dc4dcbca2`) stays
   recoverable from git.
 - **Pin:** every number and word in the note is a macro read by `CLN1_sources.py` from committed record files at origin
-  `5654d1db28` (`CLN1_pin.txt`): by key from JSON files, by one regular-expression group from Markdown files (each
+  `54228385eb` (`CLN1_pin.txt`): by key from JSON files, by one regular-expression group from Markdown files (each
   pattern must match exactly as often as stated). Commit hashes typed in the note are checked to be ancestors of the pin.
 - **Sources:** FRZ1 closure sheet, LFX1, Carl's decisions 2026-12-08c, 2026-12-09 (survivor rule and addendum),
   2026-12-09b (PRX1 adopted), PRX1 and addendum A1, DPS1, KLG1, KLC1, EHS1 and correction C1, FRD1, and the DeepSeek
@@ -29,12 +29,12 @@ Order (from the repository root):
     nice -n 17 python3 -I -B closure_2026_12_09/CLN1_closure_note_DRAFT/CLN1_audit.py --twin
 
 **State:**
-- BUILD FINAL: tectonic, SOURCE_DATE_EPOCH 2026-12-09, 0 warnings, PDF and archive each built twice identical. 9 pages.
+- BUILD FINAL: tectonic, SOURCE_DATE_EPOCH 2026-12-09, 0 warnings, PDF and archive each built twice identical. 10 pages.
 - AUDIT PASS: A1-A9 (facts re-read at the pin; macros; no typed decimals; every other typed number on a stated
   allow-list or equal to a fact; the equation equals the record's law; build; hygiene of kit and archive; words in the
   PDF; commit hashes are ancestors of the pin and the title's counts equal the tally; the Zenodo description's numbers).
 - Twin caught (the FAILS count changed to 4).
-- Archive: 81 members, record files read from git at the pin.
+- Archive: 88 members, record files read from git at the pin.
 
 **Not sourced from committed files, stated as such in the note:**
 - Expected dates of external releases. The windows quoted come from `CLOSURE_ROUTE.md`, which takes them from an

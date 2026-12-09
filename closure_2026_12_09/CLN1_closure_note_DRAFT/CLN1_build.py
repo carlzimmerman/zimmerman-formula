@@ -23,7 +23,7 @@ LANES = {
                                                                                    "PREREG_OPEN_ROWS.lean", "PREREG_OPEN_ROWS_MUTATE.lean",
                                                                                    "PREREG_OPEN_ROWS_lean.out", "PREREG_OPEN_ROWS_MUTATE_lean.out"]),
     "decisions/": ("closure_2026_12_08/", ["CARLS_DECISION_2026-12-08c_NAME_AND_CLOSURE_FOCUS.md", "CARLS_DECISION_2026-12-09_G16_KILL_NEEDS_A_SURVIVOR.md",
-                                          "CARLS_DECISION_2026-12-09b_PRX1_ADOPTED.md"]),
+                                          "CARLS_DECISION_2026-12-09b_PRX1_ADOPTED.md", "CARLS_DECISION_2026-12-09d_PRX1_A2_ADOPTED_RULE_EC.md"]),
     "DPS1_pulsars/": ("closure_2026_12_08/DPS1_donlon2025_new_pulsars_g16/", ["DPS1_CRITERIA.md", "RESULT.md", "DPS1.lean", "DPS1_MUTATE.lean"]),
     "KLG1_kids_legacy_g11a/": ("closure_2026_12_08/KLG1_kids_legacy_hostfree_g11a/", ["KLG1_CRITERIA.md", "ARRIVAL.md", "DEPARTURES.md", "RESULT.md",
                                                                                     "KLG1.lean", "KLG1_MUTATE.lean", "klg1_grade_LEGACY.out"]),
