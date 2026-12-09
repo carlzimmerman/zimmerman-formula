@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\input{HIP1_facts_macros.tex}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\TABCAPTION}{The frozen targets and reserves, as committed at origin \factpin. Ranked by feasibility only
+(rank among the \fact{n_unres} unresolved HUDs). Positions from the parent list. $D$: distance; $\theta_{\rm HI}$: angular
+HI radius from the raw size-mass relation; beams: beams per HI radius at the facility's kinematic beam; $S_{\rm HI}$,
+$W_{50}$: single-dish flux and line width; $i_{\rm opt}$: optical inclination (pre-selection only). $D_B$ (canonical,
+alt) and $D_\Lambda$: the record's current single-dish residuals at the joint justified corner, shown so the
+stratification can be checked; $\sigma_D$: expected per-object error after resolved data (nominal).}
+\title{A Decisive HI Test for Gas-Rich Ultra-Diffuse Galaxies:\\[2pt]
+Sixteen Targets, the Power to Test an Acceleration Law\\[2pt] and $\Lambda$CDM Separately, and What Each Result Would Mean}
+\author{\fact{creator}\\ \small \fact{affil}}
+\date{December 2026 (design note and pre-registration; no new data)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The \fact{n_rows} gas-rich ultra-diffuse galaxies (HUDs) behind gate G10c of a dark-energy-scaled acceleration law
+(``form B'') sit well below the law on single-dish HI data: the median residual in acceleration is \fact{g10c_hud}\,dex
+on the two footings, and every computational escape tried so far has been closed. $\Lambda$CDM with abundance-matched
+halos fails on the same chain. What single-dish data cannot measure is each galaxy's inclination, rotation-curve shape
+and HI radius. Resolved HI imaging measures all three. This note fixes, before any such data exist, a minimal subset of
+\fact{sub_n} HUDs stratified across the quartiles of the current residual, with \fact{n_reserve} reserves, the statistic,
+the per-object error model and the outcome table. With \fact{exp_graded} galaxies expected to survive an inclination
+cut, the subset tests each model against its own line at several sigma if the current offset is real. It cannot rank
+the two models by amplitude: their predictions for these galaxies differ by less than the per-object error. Rough
+observing times (about \fact{tot_h}\,h on MeerKAT and the VLA) are estimates from nominal facility numbers, to be
+confirmed in the official calculators. The subset is frozen by a public commit. This note adopts nothing and changes no
+gate word.
+\end{abstract}
+
+\section{The law, its fitted constants, and the record}
+The law is
+\begin{equation}
+\frac{g^2}{a_0+g}=g_N,\qquad \nu(y)=\frac{1}{2}+\sqrt{\frac{1}{4}+\frac{1}{y}},\quad y=\frac{g_N}{a_0},\qquad a_0=\kappa\,c\,\sqrt{G\rho_{\rm DE}} .
+\end{equation}
+Two footings, $a_0$ = \fact{a0_can} (canonical) and \fact{a0_alt}\,m\,s$^{-2}$ (alternative), are computed separately
+and never pooled. Two constants are fitted to other data and held fixed here: $\kappa$ = \fact{kappa} and the share
+\fact{share} of a cold component called cold dark energy (a gravitating field component, not a particle). Neither is
+refitted on these galaxies. On the record's gate table the law reads \fact{tally_pass} PASSES, \fact{tally_fail} FAILS
+and \fact{tally_nd} NOT DECIDED on each footing; G10c is one of the fails (\fact{g10c_word}).
+
+\section{The anomaly as it stands on the record}
+For the \fact{n_rows} HUDs, a per-object chain forward-models each ALFALFA HI profile and compares the observed
+acceleration with the law's prediction from the galaxy's own baryons. The residual is
+$D=\log_{10}(g_{\rm obs}/g_{\rm pred})$, in dex. The record's line is \fact{prx_line} on the upper end of the 95\,\%
+interval of the median.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}L>{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+reading (lane) & what it tests & median $D$, canonical / alt \\
+\midrule
+closure sheet (G10c row) & central chain & \fact{g10c_hud} \\
+HCR1 (commit bb04c521d0) & every justified correction combined, jointly & \fact{J_can} / \fact{J_alt}; word \fact{hcr_word} \\
+HCR1, generous corner & every red-team bracket end at once (information) & \fact{JP_can} / \fact{JP_alt} \\
+SMR1 route L & graded at the same multiple of the HI radius as the comparison spirals & \fact{L_can} / \fact{L_alt}; \fact{smr_word_L} \\
+SMR1 part S (commit 7db98db8a3) & both samples at the same larger multiple of the HI radius & \fact{S_can} / \fact{S_alt}; \fact{smrs_word} \\
+RAW10 & rebuilt from raw spectra and images & \fact{raw10_can} / \fact{raw10_alt}; \fact{raw10_word} \\
+\bottomrule
+\end{tabularx}
+\caption{The HUD offset on the record. Bracketed values are 95\,\% bootstrap intervals of the median.}
+\end{table}
+
+The joint corner's 95\,\% intervals are [\fact{J_can_lo}, \fact{J_can_hi}] (canonical) and [\fact{J_alt_lo},
+\fact{J_alt_hi}] (alt); both upper ends sit below the line. The escapes that have been closed:
+\begin{itemize}\itemsep2pt
+\item \emph{Inclination.} A face-on or ellipticity bias calibrated on the HUDs' own axis ratios is worth at most
+\fact{bias_max}\,dex (G10C\_BIAS, word \fact{bias_word}); the edge-on fifth of the sample alone reads \fact{bias_edge}.
+\item \emph{Velocity dispersion.} The largest justified line-width-to-rotation correction is \fact{disp_max_can} /
+\fact{disp_max_alt}\,dex, \fact{disp_share} of what the row needs (G10C\_DISP, word \fact{disp_word}).
+\item \emph{Radius convention.} Grading the HUDs and the comparison spirals at the same multiple of their HI radius
+fails on both footings, with \fact{smrs_feas} feasible settings (SMR1 part S); a pass found earlier came from grading
+the two samples at different multiples.
+\item \emph{Raw data.} Rebuilding the row from raw spectra and images lifts the median but leaves it below the line
+(RAW10).
+\end{itemize}
+
+$\Lambda$CDM fares no better on the same chain: abundance-matched NFW halos (R1 + NFW) give \fact{hcr_lcdm}, and the
+eight combinations tried span \fact{hcr_lcdm_range}, every one \fact{hcr_lcdm_word}. The offset is therefore a shared
+problem, not evidence for either model. Nothing in this note claims that the data favour the law.
+
+\paragraph{What remains is what single-dish data cannot measure.}
+(i) Each galaxy's inclination, inferred from the axis ratio of a faint stellar body (rotation speed scales as
+$1/\sin i$). (ii) The rotation-curve shape: if the curve still rises at the HI edge, the line width understates the
+flat speed; the chain's shape parameter rests on \fact{hcr_rt_one} resolved HUD curve. (iii) The HI radius: no per-object
+size exists for the \fact{n_unres} unresolved HUDs, whose HI radii subtend \fact{th_min}--\fact{th_max}\,arcsec (median
+\fact{th_med}), well inside the ALFALFA beam. Resolved HI cubes measure all three directly: the kinematic inclination
+and position angle from 3D tilted-ring modelling, the rotation curve and gas dispersion to the HI edge, the HI radius
+from the same data, and the gas surface density that makes up most of the baryons.
+
+\section{Two separate tests on the same data}
+\emph{The law.} Given the measured gas and stellar profiles and the distance, form B predicts $g_{\rm obs}(R)$ with no
+free parameter. Gas dominance removes the stellar mass-to-light lever, and there is no halo to adjust.
+\emph{$\Lambda$CDM.} The galaxy's mass sets the halo mass by abundance matching and the halo mass sets the
+concentration; scatter in both and cored profiles give it some room, but it cannot place a whole stratified sample
+below its predicted halos.
+
+On the current chain the per-object difference between the two models' residuals (form B minus $\Lambda$CDM) has
+median \fact{bl_sub_med}\,dex on the subset (spread \fact{bl_sub_sd}; median \fact{bl_all_med}, spread \fact{bl_all_sd}
+on all \fact{n_rows}). That is smaller than the error on the
+subset median (Section~\ref{sec:power}), so the data cannot rank the models by amplitude. Each is graded against its
+own line, and each can fail.
+
+\section{Target selection (frozen)}
+The rule, the subset and its reserves were committed at origin \factpin\ (\path{plan/hip1_plan.py} and its outputs),
+before any resolved HI data exist for these objects. Of the \fact{n_rows} HUDs, \fact{n_resolved} already have resolved
+HI on record and are not targets; \fact{n_unres} remain.
+
+\emph{Feasibility.} The binding constraint is angular size. In a \fact{beam15}\,arcsec beam, \fact{n_b15_ge3} unresolved
+HUDs reach three beams per HI radius and \fact{n_b15_ge2} reach two; at the kinematic beams used here (\fact{mk_bk}\,arcsec
+MeerKAT, \fact{vla_bk}\,arcsec VLA C configuration) \fact{n_bk_ge2} reach two beams per radius and \fact{n_bk_ge2p5}
+reach two and a half. The galaxies are bright (\fact{shi_lo}--\fact{shi_hi}\,Jy\,km\,s$^{-1}$); detection is never the
+issue, and each observation is limited by surface brightness. A feasibility score (beams per radius, flux, optical
+inclination window \fact{i_lo}--\fact{i_hi}\,deg from the axis ratio with $q_0$ = \fact{q0}, declination) orders the
+targets. The current residual is never used to order them. Declinations run \fact{dec_lo} to \fact{dec_hi}\,deg;
+MeerKAT is used up to +\fact{mk_decmax}\,deg (\fact{n_mk_ok} candidates) and the VLA above.
+
+\emph{Stratification.} A pick on feasibility alone is biased: the \fact{sub_n} most feasible HUDs have a median
+canonical residual of \fact{feas_top_med}, against \fact{all_med_can} for all \fact{n_rows}, because the most extended
+HUDs carry milder residuals. The rule therefore splits the \fact{n_rows} at the quartiles of HCR1's canonical
+joint-corner residual (edges \fact{q_edge_1}, \fact{q_edge_2}, \fact{q_edge_3}) and takes, in each quartile, the
+\fact{per_q} best-feasibility unresolved HUDs in the inclination window. The subset's median residual is
+\fact{sub_med_can} (parent \fact{all_med_can}) on the canonical footing and \fact{sub_med_alt} (parent
+\fact{all_med_alt}) on the alt footing. Stratifying on the existing residual is not selecting on the outcome: the
+outcome is the residual re-measured with resolved inclinations and curves, and every quartile is sampled equally. The
+reserves are the next \fact{res_per_q} per quartile; a substitute comes from the quartile of the target it replaces, and
+no target is dropped after its resolved residual is seen.
+
+Table~\ref{tab:targets} lists the \fact{sub_n} targets (\fact{mk_n} for MeerKAT, \fact{vla_n} for the VLA) and the
+\fact{n_reserve} reserves. One target, AGC 219247, has a line width unusually wide for its HI mass; its residual may come
+from a blended profile. It stays in the subset, and the resolved cube is the first check.
+
+\input{HIP1_targets_table.tex}
+
+\section{Power}\label{sec:power}
+The per-object error on the resolved residual, all nominal, combines: the kinematic inclination
+($\sigma_i$ = \fact{si_4}, \fact{si_3}, \fact{si_2}\,deg at four or more, three to four, and two to three beams per HI
+radius), the rotation amplitude (\fact{s_v}\,dex in $V$), distance (\fact{s_dist}\,dex), baryonic mass
+(\fact{s_mb}\,dex, entering at half weight), intrinsic and modelling scatter (\fact{s_int}\,dex), and a common floor of
+\fact{sig_sys}\,dex that does not average down. Over the subset $\sigma_D$ = \fact{sig_lo}--\fact{sig_hi}\,dex
+(median \fact{sig_med}). The error on the subset median is \fact{sig_m16}\,dex for all \fact{sub_n} and
+\fact{sig_m13}\,dex for \fact{n13} graded galaxies. With random orientations a fraction \fact{p35} survives the kinematic
+cut $i\ge$\,\fact{i_cut}\,deg, so \fact{exp_graded} are expected to be graded.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+true offset (record) & $\Delta$ & $\sigma_D$ = \fact{sig_med} & $\sigma_D$ = \fact{sigcol_015} & \fact{sigcol_025} & \fact{sigcol_030} & $z$ at \fact{n13} graded \\
+\midrule
+like-for-like radius, canonical & \fact{pw_L_can_delta} & \fact{pw_L_can_014} & \fact{pw_L_can_015} & \fact{pw_L_can_025} & \fact{pw_L_can_030} & \fact{z13_L_can} \\
+like-for-like radius, alt & \fact{pw_L_alt_delta} & \fact{pw_L_alt_014} & \fact{pw_L_alt_015} & \fact{pw_L_alt_025} & \fact{pw_L_alt_030} & \fact{z13_L_alt} \\
+joint corner, canonical & \fact{pw_J_can_delta} & \fact{pw_J_can_014} & \fact{pw_J_can_015} & \fact{pw_J_can_025} & \fact{pw_J_can_030} & \fact{z13_J_can} \\
+joint corner, alt & \fact{pw_J_alt_delta} & \fact{pw_J_alt_014} & \fact{pw_J_alt_015} & \fact{pw_J_alt_025} & \fact{pw_J_alt_030} & \fact{z13_J_alt} \\
+generous corner, canonical & \fact{pw_JP_can_delta} & \fact{pw_JP_can_014} & \fact{pw_JP_can_015} & \fact{pw_JP_can_025} & \fact{pw_JP_can_030} & \fact{z13_JP_can} \\
+generous corner, alt & \fact{pw_JP_alt_delta} & \fact{pw_JP_alt_014} & \fact{pw_JP_alt_015} & \fact{pw_JP_alt_025} & \fact{pw_JP_alt_030} & \fact{z13_JP_alt} \\
+\bottomrule
+\end{tabular}
+\caption{Graded galaxies needed for a \fact{nsig}\,$\sigma$ distinction between $D=0$ and a true offset $\Delta$, by per-object
+error; last column: the significance with \fact{n13} graded galaxies at the median $\sigma_D$. Below
+$|\Delta|$ = \fact{floor_lim}\,dex no sample size reaches \fact{nsig}\,$\sigma$, because of the common floor.}
+\end{table}
+
+If the true offset is near the joint corner, a handful of graded galaxies would suffice statistically. The binding count
+is the record's: PRX1's deciding-data line D10c asks for at least \fact{prx_count} resolved HUDs of the \fact{n_rows},
+plus margin for the inclination cut. Hence \fact{sub_n} observed and about \fact{exp_graded} graded. If resolved data
+move the median to the generous corner, the subset still reads a clear miss of the line on both footings but with less
+than \fact{nsig}\,$\sigma$ against $D=0$ on the canonical footing. If the true median is above about \fact{floor_lim} in absolute
+value, no feasible sample reaches \fact{nsig}\,$\sigma$; the result would then read as ``the single-dish offset was largely a
+measurement artefact'', which is the passing outcome for both models.
+
+\section{Observing requirement and rough time (estimates, to confirm)}\label{sec:time}
+One observation per target, imaged twice: a kinematic cube at the facility's kinematic beam reaching a 3\,$\sigma$
+column density of \fact{nhi_k}\,cm$^{-2}$ per \fact{dv}\,km\,s$^{-1}$ (for 3D tilted-ring fitting of the inner disc),
+and a cube tapered to \fact{b_r}\,arcsec reaching \fact{nhi_r}\,cm$^{-2}$ (for the HI radius). Native channels must be
+fine enough for 3D fitting at rotation speeds of a few tens of km\,s$^{-1}$.
+
+\textbf{Every facility number below is a nominal value, not taken from an official source, and must be confirmed in the
+VLA Exposure Calculator and the MeerKAT sensitivity calculator or call documentation.} No fetch was made. Times follow
+from the radiometer equation; time scales as the square of the weighting penalty, which is the softest number here.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+nominal input (TO CONFIRM) & MeerKAT & VLA, C configuration \\
+\midrule
+SEFD (Jy) & \fact{mk_sefd} & \fact{vla_sefd} \\
+antennas & \fact{mk_N} & \fact{vla_N} \\
+correlator efficiency & \fact{mk_eta} & \fact{vla_eta} \\
+kinematic beam (arcsec) & \fact{mk_bk} & \fact{vla_bk} \\
+weighting penalty, kinematic / tapered cube & \fact{mk_wpen} / \fact{mk_tpen} & \fact{vla_wpen} / \fact{vla_tpen} \\
+overhead factor & \fact{mk_ovh} & \fact{vla_ovh} \\
+\midrule
+noise in 1\,h, natural, per channel (mJy/beam) & \fact{mk_s1h} & \fact{vla_s1h} \\
+required noise, kinematic cube (mJy/beam) & \fact{mk_sreq} & \fact{vla_sreq} \\
+required noise, tapered cube (mJy/beam) & \fact{r_sreq} & \fact{r_sreq} \\
+on source, kinematic / tapered cube (h) & \fact{mk_k} / \fact{mk_r} & \fact{vla_k} / \fact{vla_r} \\
+per target, on source / charged (h) & \fact{mk_on} / \fact{mk_ch} & \fact{vla_on} / \fact{vla_ch} \\
+\midrule
+subset total, charged (h) & \fact{mk_h} (\fact{mk_n} targets) & \fact{vla_h} (\fact{vla_n} targets) \\
+\bottomrule
+\end{tabular}
+\caption{Rough time estimate. Because each observation is surface-brightness limited, time per target does not depend
+on the target's flux.}
+\end{table}
+
+The split plan totals about \fact{tot_h}\,h charged; the same subset on the VLA alone needs about \fact{allvla_h}\,h.
+Weighting penalties \fact{pen_pct}\,per cent worse than assumed would multiply every time by \fact{pen_fac} (about
+\fact{tot_worse}\,h split, \fact{allvla_worse}\,h on the VLA alone). Not included: radio
+frequency interference near the redshifted line, low-elevation and shadowing losses for MeerKAT at the northern end of
+its range, and any archival data that may already cover a target, which must be checked before any request.
+
+\section{Pre-registered statistic and outcomes}
+\emph{Statistic.} PRX1's D10c statistic, as registered and adopted (Carl's decision 2026-12-09b, ``\fact{adopt_words}'';
+commits fb44915e6e and a070413518): the record's joint-corner chain unchanged, except that each resolved object's
+measured inclination and rotation-curve shape replace the population values for that object; the line is
+\fact{prx_line} on the upper end of the 95\,\% interval of the median, and the same line on AGC 114905's own interval.
+$\Lambda$CDM is graded on the same run (R1 + NFW) at the same line. The resolved subset's own median, on each footing,
+is printed beside as information. Only galaxies with a measured kinematic inclination of at least \fact{i_cut}\,deg are
+graded.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{lLL}
+\toprule
+result on the resolved data & acceleration law (form B) & $\Lambda$CDM (R1 + NFW) \\
+\midrule
+median residual still below the line (upper 95\,\% end under \fact{prx_line}) & \textbf{fails} on these galaxies, now on measured kinematics & \textbf{fails} on these galaxies under the same rule \\
+median residual reaches the line & survives this test & survives this test \\
+galaxies below their baryons-only Newtonian curve (\fact{n_below_newton} of \fact{n_rows} today) & in trouble & in trouble; points to non-equilibrium gas or wrong distances, reported as such \\
+\bottomrule
+\end{tabularx}
+\caption{What each result means. The two models are graded separately; each row can be read for each model on each
+footing.}
+\end{table}
+
+In words: \emph{the law is falsified on these galaxies} if galaxies with measured kinematic inclinations and measured flat
+rotation speeds still sit well below its prediction from their own measured baryons. \emph{Abundance-matched $\Lambda$CDM
+is strained in the same way} if the measured curves sit below its predicted halos by the same margin; halo-mass scatter
+does not rescue a sample stratified across the whole residual distribution. \emph{Either model survives} if the
+resolved inclinations and curves move the median up to the line; the single-dish offset would then be a measurement
+artefact, which is a result the field needs before these galaxies can be used in this argument at all.
+
+\emph{What this does not decide by itself.} Under PRX1, \fact{prx_pass_rule}. AGC 114905 is not in this subset. Whether
+resolved data for this subset count as D10c, and so whether they may touch G10c's word, is Carl's separate decision;
+until then any result here is information. The subset is frozen as of origin \factpin; it does not change if a
+target turns out to be face-on, confused or unobservable, except by substitution from the same quartile.
+
+\section{Relation to the sealed FRIDA prediction}
+A separate rotation-curve prediction for the \fact{frd_n} FRIDA gas-rich ultra-diffuse galaxies was sealed on
+\fact{frd_date} (FRD1, commit 9a210c4ef8), before any FRIDA rotation curve was public; \fact{frd_graded} of them form
+its graded set. That seal is cited here only as existing and sealed. The present subset is drawn from the \fact{n_rows}
+and is disjoint from FRIDA's objects.
+
+\section{Limits}
+\begin{itemize}\itemsep2pt
+\item Every facility number and every time is a nominal estimate (Section~\ref{sec:time}).
+\item The per-object error model is nominal. The inclination errors for the targets with the fewest beams per radius
+(\fact{beam_lo} at the low end, \fact{beam_hi} at the high end) are the least certain.
+\item With few beams per radius each galaxy gives only a few independent rotation-curve points, so the radial shape of
+$g_{\rm obs}$ against $g_{\rm bar}$ is reported as information, not as a gate.
+\item No per-galaxy prediction curves are sealed here: the law's prediction needs the measured gas profile, which does
+not exist yet. What is fixed is the subset, the statistic, the code path and the line.
+\end{itemize}
+
+\section{Reproducibility}
+Every number and word in this note is a macro read by script from committed files at origin \factpin; the target table
+is typeset from the committed target list. The archive holds the plan script and its outputs, the parent list, the
+record files cited and the build and audit scripts. The ALFALFA and ALFALFA-SDSS catalogue tables the plan script reads
+are third-party data and are not redistributed in the archive; they sit at the pinned commit of the project's public
+repository.
+
+\section*{References}
+\small
+Durbala, A., et al.\ 2020, AJ, 160, 271 (ALFALFA-SDSS catalogue).\\
+FRIDA I, HI surface densities of gas-rich ultra-diffuse galaxies, arXiv:2611.14635.\\
+Leisman, L., et al.\ 2017, ApJ, 842, 133 (HI-bearing ultra-diffuse sources in ALFALFA).\\
+Mancera Pi\~na, P.\,E., et al.\ 2019, ApJL, 883, L33 (resolved HI in ultra-diffuse galaxies).\\
+Wang, J., et al.\ 2016, MNRAS, 460, 2143 (the HI size-mass relation).
+
+\vspace{6pt}\noindent\emph{AI-assisted research programme; not peer reviewed. $\kappa$ = 1/2 and the cold share are
+fitted. Footings never pooled. This note adopts nothing and changes no gate word.}
+\end{document}
