@@ -1,0 +1,27 @@
+/-- LAW1 ghost lemma core: a real function on [0, inf) that is bounded above, non-decreasing and has
+non-decreasing chord slopes (convex) is constant there.  NOGO2 theorem 1 makes a tide-keyed factor in the Q carrier
+ghost-free only where s' >= 0 and s'' >= 0; this lemma says no bounded non-constant profile has both everywhere. -/
+theorem law1_bounded_convex_mono_const (f : ℝ → ℝ) (B : ℝ)
+    (hB : ∀ x, 0 ≤ x → f x ≤ B)
+    (hmono : ∀ a b, 0 ≤ a → a ≤ b → f a ≤ f b)
+    (hslope : ∀ a b x, 0 ≤ a → a < b → b < x → (f b - f a) / (b - a) ≤ (f x - f b) / (x - b)) :
+    ∀ a b, 0 ≤ a → a < b → f a = f b := by
+  intro a b ha hab
+  have h1 : f a ≤ f b := hmono a b ha hab.le
+  by_contra hne
+  have hlt : f a < f b := lt_of_le_of_ne h1 hne
+  have hba : 0 < b - a := by linarith
+  have hmpos : 0 < (f b - f a) / (b - a) := div_pos (by linarith) hba
+  have hfb : f b ≤ B := hB b (by linarith)
+  have hq : 0 ≤ (B - f b) / ((f b - f a) / (b - a)) := div_nonneg (by linarith) hmpos.le
+  have hbx : b < b + (B - f b) / ((f b - f a) / (b - a)) + 1 := by linarith
+  have hs := hslope a b (b + (B - f b) / ((f b - f a) / (b - a)) + 1) ha hab hbx
+  have hxb : 0 < b + (B - f b) / ((f b - f a) / (b - a)) + 1 - b := by linarith
+  rw [le_div_iff₀ hxb] at hs
+  have hxB := hB (b + (B - f b) / ((f b - f a) / (b - a)) + 1) (by linarith)
+  have hm0 : (f b - f a) / (b - a) ≠ 0 := hmpos.ne'
+  have heq : (f b - f a) / (b - a) * (b + (B - f b) / ((f b - f a) / (b - a)) + 1 - b)
+      = (B - f b) + (f b - f a) / (b - a) := by
+    field_simp
+    ring
+  linarith
