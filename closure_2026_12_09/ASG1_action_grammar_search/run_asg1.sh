@@ -18,9 +18,7 @@ while kill -0 $JOB 2>/dev/null; do
   if [ "${mem:-100}" -lt 20 ] || [ "${disk:-999}" -lt "$DISK_LINE_GB" ] || [ $(( ${swap:-0} - ${swap0:-0} )) -gt 2048 ]; then
     [ $paused = 0 ] && { pkill -STOP -P $JOB 2>/dev/null; kill -STOP $JOB; paused=1; echo "PAUSE $(date -u +%T) mem ${mem}% disk ${disk} GB" >> watchdog_${TAG}.log; }
   elif [ $paused = 1 ]; then
-    kill -CONT $JOB; pkill -CONT -P $JOB 2>/dev/null; swap0=$(sysctl -n vm.swapusage | awk '{gsub("M","",$6); print int($6)}')
-echo "swap used at start ${swap0} MB; pause if it grows by more than 2048 MB" >> watchdog_${TAG}.log
-paused=0; echo "RESUME $(date -u +%T) mem ${mem}% disk ${disk} GB" >> watchdog_${TAG}.log
+    kill -CONT $JOB; pkill -CONT -P $JOB 2>/dev/null; paused=0; echo "RESUME $(date -u +%T) mem ${mem}% disk ${disk} GB" >> watchdog_${TAG}.log
   fi
   sleep 20
 done
