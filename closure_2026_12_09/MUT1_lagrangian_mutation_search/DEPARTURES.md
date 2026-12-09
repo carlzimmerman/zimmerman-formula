@@ -38,3 +38,12 @@ Points the criteria left open, fixed as the code does them (none moves a line or
 11. **Verify a win.** Any beating member is re-graded from a fresh process (`mut1_regrade.py`), which re-runs every
     grader control, and its G1 is cross-checked against RGT1's kernel (MASTER_SCREEN's G1 kernel, template term) for
     gamma = 0 members, where S(r) maps exactly onto S(T) for the Sun. A disagreement is reported, never averaged.
+
+## D2 (written while the main run was paused by its watchdog; only the main run's control lines had been printed, all ok)
+
+The main run started 20:22 UTC with free disk 89 GB (disk line 84 GB). By 20:24 free disk had fallen to 83 GB and by
+about 20:55 to **37 GB**, where it has stayed. The drop is not this lane's: MUT1 writes a few MB (its folder and its
+charge cache), and a concurrent lane's working folder (MECH_SYNTH) is under 10 MB; the consumer was not identified.
+The frozen line (free at start minus 5 GB) cannot recover, so it is reset the same way: **free disk now 37 GB, line
+32 GB**, read with `df -g /`. The memory and swap lines are unchanged. The paused process is resumed with SIGCONT and
+a new watchdog (`watch_pid.sh`) attached to the same process id; nothing in the run is restarted or changed.
