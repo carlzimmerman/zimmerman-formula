@@ -1,9 +1,11 @@
 """Writes VSG1.lean (bookkeeping certificate from vsg1_main.json) and VSG1_MUTATE.lean (one group planted at 11/4/2/0, which
-must make the no-beat theorem fail).  Lean checks the bookkeeping and the verdict word's condition, not the physics."""
+must make the no-beat theorem fail; plus one planted Part G key passing G2R, G1 and G6, which must make the joint theorem fail).  Lean checks the bookkeeping and the verdict word's condition, not the physics."""
 import json, os, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = json.load(open(os.path.join(HERE, "vsg1_main.json")))
 CRIT = 14.067140449340169
+D3 = json.load(open(os.path.join(HERE, "vsg1_d3.json"))); D4 = json.load(open(os.path.join(HERE, "vsg1_D4.json")))
+CWJ = json.load(open(os.path.join(HERE, "..", "..", "closure_2026_12_08/JGS1_joint_gate_search/jgs1_grade.json")))["class_words"]
 def write(path, plant):
     L = ["-- VSG1 bookkeeping, written by vsg1_lean.py from vsg1_main.json. Tallies are (PASSES, FAILS, NOT DECIDED, NOT GRADED).",
          "-- Lean checks the funnel arithmetic, the stored tallies, Part G's chi2 minimum against the line and the words' conditions.",
@@ -28,6 +30,20 @@ def write(path, plant):
         L += [f"def minChi2E4{F} : Nat := {mn}   -- Part G minimum chi2 {Gb['min_chi2']:.6f} at {Gb['at']}, x 1e4 rounded down",
               f"theorem partG_no_chi2_pass_{f} : minChi2E4{F} > critE4 := by decide" if Gb["n_pass_chi2"] == 0 else
               f"theorem partG_some_chi2_pass_{f} : minChi2E4{F} ≤ critE4 := by decide"]
+    # D3 / D4 (departures, information): every G2R-passing key, with JGS1's G1 and G6 words at its step length
+    for f in ("canonical", "alt"):
+        F = f.capitalize(); keys = []
+        for k, r in D3["points"][f].items():
+            if r["G2R"] == "PASSES":
+                Lk = k.split("|")[2]; w = CWJ[f][Lk]; keys.append((k, w["G1"] == "PASSES", w["G6"] == "PASSES"))
+        for k, r in D4["points"][f].items():
+            if r["G2R"] == "PASSES": keys.append((k, r["G1"] == "PASSES", r["G6"] == "PASSES"))
+        if plant: keys = [("planted", True, True)] + keys
+        b = lambda x: "true" if x else "false"
+        L += [f"-- Part G keys passing G2R (D3 at L <= k12, D4 at k13-k15): " + ", ".join(k for k, _, _ in keys),
+              f"def partGPass{F} : List (Bool × Bool) := [" + ", ".join(f"({b(g1)}, {b(g6)})" for _, g1, g6 in keys) + "]   -- (G1 PASSES, G6 PASSES)",
+              f"theorem partG_pass_count_{f} : partGPass{F}.length = {len(keys)} := by decide",
+              f"theorem partG_no_joint_G2R_G1_G6_{f} : (partGPass{F}.all (fun t => !(t.1 && t.2))) = true := by decide"]
     open(path, "w").write("\n".join(L) + "\n")
 write(os.path.join(HERE, "VSG1.lean"), False)
 write(os.path.join(HERE, "VSG1_MUTATE.lean"), True)
