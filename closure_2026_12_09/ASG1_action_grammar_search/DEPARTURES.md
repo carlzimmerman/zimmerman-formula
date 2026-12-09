@@ -24,3 +24,11 @@ Points the criteria left open, fixed here as the code does them:
 8. **Gate card for Ts members** (only if any passes (ii)): SGS1 / TSS1 template words G1, G2, G3 PASSES, G6 FAILS
    (CLOSURE_SHEET section 3(a); JGS1: tidal members never pass G6), G10a PASSES; G12 and G16 carried as for lengths
    <= 272.6 pc.
+
+## D2 (written before any run; no number of this lane seen): the watchdog's disk line
+
+On the answer of the session that opened this lane (2026-12-09: "take (a)... Set the disk pause to free disk at start
+minus 5 GB"): the 157 GB line came from AFS1's six-worker setup and does not fit one process under 1 GB writing a few
+MB. Free disk measured at start: **143 GB** (`df -g /`), so the disk pause line is **138 GB**. The memory pause (< 20 %
+free) is unchanged, and a swap pause is added as asked: pause if swap used grows by more than 2 GB over its start value
+(5,715 MB at the measurement). One process only; if heavy workers were ever needed, the lane stops and reports first.
