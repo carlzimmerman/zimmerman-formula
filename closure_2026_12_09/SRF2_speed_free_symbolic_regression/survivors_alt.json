@@ -1,0 +1,6827 @@
+{
+ "footing": "alt",
+ "a0": 1.1312035414413022e-10,
+ "feature_order": [
+  "lmb",
+  "lms",
+  "lrh",
+  "lsig",
+  "lgk",
+  "lq"
+ ],
+ "feature_recipe": {
+  "lmb": "log10(M_b / 1e8 Msun), M_b = M_star + 1.33 M_HI",
+  "lms": "log10(M_star / 1e8 Msun)",
+  "lrh": "log10(r_h / kpc), r_h the half-light radius",
+  "lsig": "log10(M_b / (2 pi r_h^2) / 1e7 Msun kpc^-2)",
+  "lgk": "log10(G M_b / (3 r_h)^2 / 1e-10 m s^-2)",
+  "lq": "log10(r_h / R_HI,W), R_HI,W = 0.5 * 10**(0.506 log10(M_HI / Msun) - 3.293) kpc (Wang+2016)"
+ },
+ "how_to_apply": "F = clip(template(C=constants, vars=features), -3, 0) per galaxy; entry 1: nu' = clip(nu 10^F, 1, nu); 2: nu' = nu_law(y 10^-F); 3: nu' = 1 + (nu - 1)(1 + 1/y)^F; nu_law(y) = 1/2 + sqrt(1/4 + 1/y); D' = D + log10(nu / nu')",
+ "survivors": [
+  {
+   "expr": "x4*0.45530495*exp((0.0413005585194559*x1**4/x2**4)/(-0.054405194))   [x_i = lmb,lms,lrh,lsig,lgk,lq]",
+   "template": "x4*C[0]*exp((C[1]*x1**4/x2**4)/(-C[2]))",
+   "constants": [
+    0.45530495,
+    0.0413005585194559,
+    0.054405194
+   ],
+   "entry": 1,
+   "variables": [
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5"
+   ],
+   "namespace": "numpy: exp, log (natural), sqrt",
+   "hud_after": -0.08569808480151553,
+   "rms": 0.06397115726459354,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.6667 - (lrh / lms))",
+   "template": "(C[0] - (lrh / lms))",
+   "constants": [
+    0.6667
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.06251532278302163,
+   "rms": 0.05680322503942544,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lrh - ((lrh * lmb) / lms)) + lsig)",
+   "template": "((lrh - ((lrh * lmb) / lms)) + lsig)",
+   "constants": [],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.021100000000000008,
+   "rms": 0.05657154739901424,
+   "R1": true,
+   "R2_of5": 3,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lrh / lms) * lgk) + 1.52264)",
+   "template": "(((lrh / lms) * lgk) + C[0])",
+   "constants": [
+    1.52264
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08409999999999995,
+   "rms": 0.05672762211258418,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lrh * lmb) / lms) * -1.688) + 2.0416)",
+   "template": "((((lrh * lmb) / lms) * -C[0]) + C[1])",
+   "constants": [
+    1.688,
+    2.0416
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07676743130308739,
+   "rms": 0.05609984026467006,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lsig + (lms - lmb)) / 0.7898) * lmb)",
+   "template": "(((lsig + (lms - lmb)) / C[0]) * lmb)",
+   "constants": [
+    0.7898
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07027294342289458,
+   "rms": 0.05991108285943361,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lgk / lms) * lmb) + (lsig - -1.83831)) - -1.829)",
+   "template": "((((lgk / lms) * lmb) + (lsig - -C[0])) - -C[1])",
+   "constants": [
+    1.83831,
+    1.829
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08409999999999995,
+   "rms": 0.05918021275214669,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lgk / lms) * (lmb * lmb)) + 1.111) - (-2.2725 / 0.6121))",
+   "template": "((((lgk / lms) * (lmb * lmb)) + C[0]) - (-C[1] / C[2]))",
+   "constants": [
+    1.111,
+    2.2725,
+    0.6121
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.017410584131943296,
+   "rms": 0.0606402970904302,
+   "R1": false,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((2.43647 + ((lrh / -0.371) / lms)) * lmb)",
+   "template": "((C[0] + ((lrh / -C[1]) / lms)) * lmb)",
+   "constants": [
+    2.43647,
+    0.371
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.05179999999999996,
+   "rms": 0.05885339071771433,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((0.8163 - (lrh / lms)) * lmb)",
+   "template": "((C[0] - (lrh / lms)) * lmb)",
+   "constants": [
+    0.8163
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08409999999999995,
+   "rms": 0.0560156901585457,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lms - lrh) + lq) * lmb) + (((lms - lmb) * lrh) + lsig))",
+   "template": "((((lms - lrh) + lq) * lmb) + (((lms - lmb) * lrh) + lsig))",
+   "constants": [],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.007031659280333558,
+   "rms": 0.05736110539602965,
+   "R1": true,
+   "R2_of5": 5,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lms - lrh) * lmb) + lq) * lmb) + (((lms - lmb) * (lrh + -0.127147)) + lsig))",
+   "template": "(((((lms - lrh) * lmb) + lq) * lmb) + (((lms - lmb) * (lrh + -C[0])) + lsig))",
+   "constants": [
+    0.127147
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09978213100049071,
+   "rms": 0.05674206945034532,
+   "R1": true,
+   "R2_of5": 3,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lms - lrh) * lmb) + lq) * lmb) + (((lms - (lmb * 1.056)) * (lrh + -0.126993)) + lsig))",
+   "template": "(((((lms - lrh) * lmb) + lq) * lmb) + (((lms - (lmb * C[0])) * (lrh + -C[1])) + lsig))",
+   "constants": [
+    1.056,
+    0.126993
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08418038417028562,
+   "rms": 0.05693178992368,
+   "R1": true,
+   "R2_of5": 3,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lms - lrh) * lmb) + lq) * lmb) + (((((lms - lmb) - lmb) + lmb) * (lrh + -0.126993)) + lsig))",
+   "template": "(((((lms - lrh) * lmb) + lq) * lmb) + (((((lms - lmb) - lmb) + lmb) * (lrh + -C[0])) + lsig))",
+   "constants": [
+    0.126993
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09965941000285661,
+   "rms": 0.05674322614316573,
+   "R1": true,
+   "R2_of5": 3,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lms - lrh) * lmb) + lq) * lmb) + (((lms - (lmb + (-0.135893 * lms))) * (lrh + (-0.121013 * lms))) + lsig))",
+   "template": "(((((lms - lrh) * lmb) + lq) * lmb) + (((lms - (lmb + (-C[0] * lms))) * (lrh + (-C[1] * lms))) + lsig))",
+   "constants": [
+    0.135893,
+    0.121013
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.05306867743354393,
+   "rms": 0.05701680086957492,
+   "R1": true,
+   "R2_of5": 5,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(1.60232 + ((((lgk / lms) + lrh) * lrh) * lmb))",
+   "template": "(C[0] + ((((lgk / lms) + lrh) * lrh) * lmb))",
+   "constants": [
+    1.60232
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08345166998852893,
+   "rms": 0.055924308700593464,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((1.69857 + ((((lgk / lms) + (0.272 * 0.0158534)) * lrh) * lmb)) + 0.334)",
+   "template": "((C[0] + ((((lgk / lms) + (C[1] * C[2])) * lrh) * lmb)) + C[3])",
+   "constants": [
+    1.69857,
+    0.272,
+    0.0158534,
+    0.334
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09381028891310028,
+   "rms": 0.05618739045903389,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((1.83092 + ((((lgk / lms) + ((lmb / lrh) * 0.0158816)) * lrh) * lmb)) + 0.139155)",
+   "template": "((C[0] + ((((lgk / lms) + ((lmb / lrh) * C[1])) * lrh) * lmb)) + C[2])",
+   "constants": [
+    1.83092,
+    0.0158816,
+    0.139155
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08409999999999995,
+   "rms": 0.05604916167497149,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(1.54662 + (((((lgk / lms) + ((0.0158816 / (lrh + lmb)) * 0.00205026)) * lrh) - -0.325) * lmb))",
+   "template": "(C[0] + (((((lgk / lms) + ((C[1] / (lrh + lmb)) * C[2])) * lrh) - -C[3]) * lmb))",
+   "constants": [
+    1.54662,
+    0.0158816,
+    0.00205026,
+    0.325
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0613999999999999,
+   "rms": 0.055974248652813946,
+   "R1": false,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(1.54662 + (((((lgk / lms) + (((-0.032 - lmb) / (lrh + lmb)) * 0.00205026)) * lrh) - -0.325) * lmb))",
+   "template": "(C[0] + (((((lgk / lms) + (((-C[1] - lmb) / (lrh + lmb)) * C[2])) * lrh) - -C[3]) * lmb))",
+   "constants": [
+    1.54662,
+    0.032,
+    0.00205026,
+    0.325
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0613999999999999,
+   "rms": 0.05597477499506073,
+   "R1": false,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(1.54662 + (((((lgk / lms) + ((((0.086 / lmb) - lmb) / (lrh + lmb)) * 0.00205026)) * lrh) - -0.325) * lmb))",
+   "template": "(C[0] + (((((lgk / lms) + ((((C[1] / lmb) - lmb) / (lrh + lmb)) * C[2])) * lrh) - -C[3]) * lmb))",
+   "constants": [
+    1.54662,
+    0.086,
+    0.00205026,
+    0.325
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0613999999999999,
+   "rms": 0.05597474201665803,
+   "R1": false,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(1.54662 + (((lgk / lms) + ((((lq - (lms - lgk)) - lmb) / (lrh + 0.661)) * (0.00205026 * (lms / lgk)))) * lrh))",
+   "template": "(C[0] + (((lgk / lms) + ((((lq - (lms - lgk)) - lmb) / (lrh + C[1])) * (C[2] * (lms / lgk)))) * lrh))",
+   "constants": [
+    1.54662,
+    0.661,
+    0.00205026
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09870235250365367,
+   "rms": 0.05660755946854159,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.713093 - (lrh / lms))",
+   "template": "(C[0] - (lrh / lms))",
+   "constants": [
+    0.713093
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0998839722706153,
+   "rms": 0.056961139172742106,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig - ((0.709 / lms) * lrh))",
+   "template": "(lsig - ((C[0] / lms) * lrh))",
+   "constants": [
+    0.709
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08199656827423152,
+   "rms": 0.0572206912904661,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lmb - (((lrh / lms) * lmb) * 1.15166))",
+   "template": "(lmb - (((lrh / lms) * lmb) * C[0]))",
+   "constants": [
+    1.15166
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09910077900671294,
+   "rms": 0.05595742005596454,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(exp(0.096) - (((lrh / lms) * lmb) * 1.15195))",
+   "template": "(exp(C[0]) - (((lrh / lms) * lmb) * C[1]))",
+   "constants": [
+    0.096,
+    1.15195
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.021100000000000008,
+   "rms": 0.06377155020284192,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lgk * lmb) + sq(lms)) + 1.0305)",
+   "template": "(((lgk * lmb) + sq(lms)) + C[0])",
+   "constants": [
+    1.0305
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.030298293150934463,
+   "rms": 0.060561934330582136,
+   "R1": true,
+   "R2_of5": 3,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lgk * lmb) + ((lms + lsig) * lms)) + 1.06617) * lmb)",
+   "template": "((((lgk * lmb) + ((lms + lsig) * lms)) + C[0]) * lmb)",
+   "constants": [
+    1.06617
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09170000000000011,
+   "rms": 0.05712497274883301,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lgk * lmb) + (sq((lsig + lms)) * lms)) + 1.05277) * lmb)",
+   "template": "((((lgk * lmb) + (sq((lsig + lms)) * lms)) + C[0]) * lmb)",
+   "constants": [
+    1.05277
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.00931958040613362,
+   "rms": 0.05786504462114304,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lgk * lmb) + (((lmb * lms) + 0.273779) * lms)) + 1.0666) * lmb)",
+   "template": "((((lgk * lmb) + (((lmb * lms) + C[0]) * lms)) + C[1]) * lmb)",
+   "constants": [
+    0.273779,
+    1.0666
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09937095264157325,
+   "rms": 0.056533081171856285,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.713 - (lrh / lms))",
+   "template": "(C[0] - (lrh / lms))",
+   "constants": [
+    0.713
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09979097227061529,
+   "rms": 0.05696205255593849,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((0.647 - (lrh / lms)) * lmb)",
+   "template": "((C[0] - (lrh / lms)) * lmb)",
+   "constants": [
+    0.647
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.0474,
+   "rms": 0.05673186276810304,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((log(1.886) - (lrh / lms)) * lmb)",
+   "template": "((log(C[0]) - (lrh / lms)) * lmb)",
+   "constants": [
+    1.886
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.0474,
+   "rms": 0.056829370731116095,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((1.41119 - lrh) - (lrh / lms)) * lmb)",
+   "template": "(((C[0] - lrh) - (lrh / lms)) * lmb)",
+   "constants": [
+    1.41119
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09813231013626433,
+   "rms": 0.06081155300390029,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((1.39671 - lrh) - (lrh / lms)) * sq((log(lms) - lrh)))",
+   "template": "(((C[0] - lrh) - (lrh / lms)) * sq((log(lms) - lrh)))",
+   "constants": [
+    1.39671
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.018900000000000028,
+   "rms": 0.0562812001591658,
+   "R1": true,
+   "R2_of5": 3,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((1.39967 - lrh) - (lrh / lms)) * ((lq + lq) * (lgk + lq)))",
+   "template": "(((C[0] - lrh) - (lrh / lms)) * ((lq + lq) * (lgk + lq)))",
+   "constants": [
+    1.39967
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.04336195769851875,
+   "rms": 0.058399195117293544,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((0.334 - (lrh / lms)) + lsig)",
+   "template": "((C[0] - (lrh / lms)) + lsig)",
+   "constants": [
+    0.334
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.043089695504690106,
+   "rms": 0.0572463213099467,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((log(-1.47937) - (lrh / lms)) + lsig)",
+   "template": "((log(-C[0]) - (lrh / lms)) + lsig)",
+   "constants": [
+    1.47937
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09892892184409441,
+   "rms": 0.05675929122540563,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((0.416782 - (lrh / lms)) * lmb) + 0.416782)",
+   "template": "(((C[0] - (lrh / lms)) * lmb) + C[1])",
+   "constants": [
+    0.416782,
+    0.416782
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.036900000000000044,
+   "rms": 0.056403167780787744,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((log(0.826457) - (lrh / lms)) * lmb) + lmb)",
+   "template": "(((log(C[0]) - (lrh / lms)) * lmb) + lmb)",
+   "constants": [
+    0.826457
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08367067819660301,
+   "rms": 0.056054965913418464,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((log(log(-0.344)) - (lrh / lms)) * lmb) + 0.890808)",
+   "template": "(((log(log(-C[0])) - (lrh / lms)) * lmb) + C[1])",
+   "constants": [
+    0.344,
+    0.890808
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.06370941117922946,
+   "rms": 0.05678211505848459,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((log(-1.0925) * lrh) - (lrh / lms)) * lmb) + 0.905318)",
+   "template": "((((log(-C[0]) * lrh) - (lrh / lms)) * lmb) + C[1])",
+   "constants": [
+    1.0925,
+    0.905318
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.06514591734023722,
+   "rms": 0.05558654229569013,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((log((-1.63468 + -0.2226)) - (lrh / lms)) * sq(lmb)) + lsig)",
+   "template": "(((log((-C[0] + -C[1])) - (lrh / lms)) * sq(lmb)) + lsig)",
+   "constants": [
+    1.63468,
+    0.2226
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08409999999999995,
+   "rms": 0.05577817407123856,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((log(-1.12482) - (lrh / lms)) * (lmb / (lmb / lmb))) + 0.877798)",
+   "template": "(((log(-C[0]) - (lrh / lms)) * (lmb / (lmb / lmb))) + C[1])",
+   "constants": [
+    1.12482,
+    0.877798
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0998220718736087,
+   "rms": 0.05527752605161518,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((log(-1.0925) * exp((-0.308 / 2.785))) - (lrh / lms)) * lmb) + 0.905318)",
+   "template": "((((log(-C[0]) * exp((-C[1] / C[2]))) - (lrh / lms)) * lmb) + C[3])",
+   "constants": [
+    1.0925,
+    0.308,
+    2.785,
+    0.905318
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08637779294502912,
+   "rms": 0.05556821348949618,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((log(((lms - -1.723) * (log(-2.2792) / lmb))) - (lrh / lms)) * lmb) + lsig)",
+   "template": "(((log(((lms - -C[0]) * (log(-C[1]) / lmb))) - (lrh / lms)) * lmb) + lsig)",
+   "constants": [
+    1.723,
+    2.2792
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.022800000000000042,
+   "rms": 0.05697239782150186,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((log(-1.95562) - ((lrh / 1.042) / lms)) * lmb) + ((lms * lms) * (-1.473 + 1.44)))",
+   "template": "(((log(-C[0]) - ((lrh / C[1]) / lms)) * lmb) + ((lms * lms) * (-C[2] + C[3])))",
+   "constants": [
+    1.95562,
+    1.042,
+    1.473,
+    1.44
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.012782807211804914,
+   "rms": 0.056566054999205875,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((log(-0.9974) - (lrh / lms)) * lmb) + (((sq(-1.12482) - (lrh / lms)) * lmb) + 0.840191))",
+   "template": "(((log(-C[0]) - (lrh / lms)) * lmb) + (((sq(-C[1]) - (lrh / lms)) * lmb) + C[2]))",
+   "constants": [
+    0.9974,
+    1.12482,
+    0.840191
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.036900000000000044,
+   "rms": 0.0560059055299971,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((log((((lms + (lsig + lmb)) - (lrh / lms)) + 0.268)) - (lrh / lms)) * lmb) + 0.877798)",
+   "template": "(((log((((lms + (lsig + lmb)) - (lrh / lms)) + C[0])) - (lrh / lms)) * lmb) + C[1])",
+   "constants": [
+    0.268,
+    0.877798
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08409999999999995,
+   "rms": 0.05682023231521166,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.652 - (lrh / lms))",
+   "template": "(C[0] - (lrh / lms))",
+   "constants": [
+    0.652
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.047815322783021696,
+   "rms": 0.05681574514203227,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq(0.918726) + -0.198) - (lrh / lms))",
+   "template": "((sq(C[0]) + -C[1]) - (lrh / lms))",
+   "constants": [
+    0.918726,
+    0.198
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.041872785859021766,
+   "rms": 0.056833350775063726,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((0.927738 + (lsig + lq))) - (lrh / lms))",
+   "template": "(sq((C[0] + (lsig + lq))) - (lrh / lms))",
+   "constants": [
+    0.927738
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07974449707673104,
+   "rms": 0.05667433123937927,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((log(lsig) + sq(lms))) + ((((lms + lsig) - lmb) * lmb) / lsig))",
+   "template": "(sq((log(lsig) + sq(lms))) + ((((lms + lsig) - lmb) * lmb) / lsig))",
+   "constants": [],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0613999999999999,
+   "rms": 0.05778957400762088,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((log(lsig) + (log(-4.841) + -1.363))) + ((((lms + lsig) - lmb) * lmb) / lsig))",
+   "template": "(sq((log(lsig) + (log(-C[0]) + -C[1]))) + ((((lms + lsig) - lmb) * lmb) / lsig))",
+   "constants": [
+    4.841,
+    1.363
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.05196839216864413,
+   "rms": 0.05759716913429398,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(((log(lsig) + lsig) + (0.129095 * lq))) + ((((lms + lsig) - lmb) * lmb) / lsig))",
+   "template": "(sq(((log(lsig) + lsig) + (C[0] * lq))) + ((((lms + lsig) - lmb) * lmb) / lsig))",
+   "constants": [
+    0.129095
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09170000000000011,
+   "rms": 0.05984065879105065,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((log(lsig) * ((0.938 * 1.421) - (1.007 + lq)))) + ((((lms + lsig) - lmb) * lmb) / lsig))",
+   "template": "(sq((log(lsig) * ((C[0] * C[1]) - (C[2] + lq)))) + ((((lms + lsig) - lmb) * lmb) / lsig))",
+   "constants": [
+    0.938,
+    1.421,
+    1.007
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.022800000000000042,
+   "rms": 0.057361783003906895,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lms + ((log(lsig) / (lms / sq(lmb))) - (lrh * lsig))) - -3.51878) + lgk)",
+   "template": "(((lms + ((log(lsig) / (lms / sq(lmb))) - (lrh * lsig))) - -C[0]) + lgk)",
+   "constants": [
+    3.51878
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.041000000000000036,
+   "rms": 0.06054045725429333,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.712683 - (lrh / lms))",
+   "template": "(C[0] - (lrh / lms))",
+   "constants": [
+    0.712683
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09947397227061533,
+   "rms": 0.05696516800737193,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lsig - lmb) + lms) * (lmb * 1.42493))",
+   "template": "(((lsig - lmb) + lms) * (lmb * C[0]))",
+   "constants": [
+    1.42493
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.005164077857353178,
+   "rms": 0.061271110728331954,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "tanh((((lsig - lmb) + lms) * (lmb * 1.42633)))",
+   "template": "tanh((((lsig - lmb) + lms) * (lmb * C[0])))",
+   "constants": [
+    1.42633
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09987655242535964,
+   "rms": 0.06054035506531639,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.589 - (lrh / lms))",
+   "template": "(C[0] - (lrh / lms))",
+   "constants": [
+    0.589
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0014285687506765399,
+   "rms": 0.057244654008712294,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig - -0.37782) - (lrh / lms))",
+   "template": "((lsig - -C[0]) - (lrh / lms))",
+   "constants": [
+    0.37782
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08513260036935588,
+   "rms": 0.05686795395887923,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig - -0.297315) - (tanh(lrh) / lms))",
+   "template": "((lsig - -C[0]) - (tanh(lrh) / lms))",
+   "constants": [
+    0.297315
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09989302902753261,
+   "rms": 0.05692369676677249,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.705011 - (lrh / lms))",
+   "template": "(C[0] - (lrh / lms))",
+   "constants": [
+    0.705011
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09180197227061543,
+   "rms": 0.05698360689893282,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(tanh(0.877976) - (lrh / lms))",
+   "template": "(tanh(C[0]) - (lrh / lms))",
+   "constants": [
+    0.877976
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09219487540884974,
+   "rms": 0.05698716770843836,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.705011 - (lrh / min(lms, 1.824)))",
+   "template": "(C[0] - (lrh / min(lms, C[1])))",
+   "constants": [
+    0.705011,
+    1.824
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09180197227061543,
+   "rms": 0.05698360689893282,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(tanh(0.859688) - (lrh / max(lms, -3.33)))",
+   "template": "(tanh(C[0]) - (lrh / max(lms, -C[1])))",
+   "constants": [
+    0.859688,
+    3.33
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08409999999999995,
+   "rms": 0.056913700232870464,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig - ((lrh / 1.43565) / lms))",
+   "template": "(lsig - ((lrh / C[0]) / lms))",
+   "constants": [
+    1.43565
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0962534331777356,
+   "rms": 0.05707577541663932,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(tanh(lsig) + (lrh * ((lms + (lms - lsig)) + -2.27938)))",
+   "template": "(tanh(lsig) + (lrh * ((lms + (lms - lsig)) + -C[0])))",
+   "constants": [
+    2.27938
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09618239801586326,
+   "rms": 0.05822376046770312,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(tanh(lsig) + (lrh * (max((lms + (lms - 0.350135)), -2.705) + -2.27938)))",
+   "template": "(tanh(lsig) + (lrh * (max((lms + (lms - C[0])), -C[1]) + -C[2])))",
+   "constants": [
+    0.350135,
+    2.705,
+    2.27938
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0987746824380199,
+   "rms": 0.05812035681525836,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (lrh * ((max((lms - tanh(lsig)), lms) + (lms - 0.350135)) + -2.27938)))",
+   "template": "(lsig + (lrh * ((max((lms - tanh(lsig)), lms) + (lms - C[0])) + -C[1])))",
+   "constants": [
+    0.350135,
+    2.27938
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09881842131374441,
+   "rms": 0.05782200572750833,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (lrh * ((max(-0.951, max(tanh(tanh(lq)), lms)) + (lms - 0.350135)) + -2.27938)))",
+   "template": "(lsig + (lrh * ((max(-C[0], max(tanh(tanh(lq)), lms)) + (lms - C[1])) + -C[2])))",
+   "constants": [
+    0.951,
+    0.350135,
+    2.27938
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09881842131374441,
+   "rms": 0.05783701267217812,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(max((lsig / -1.174), tanh(lq)), lsig) + (lrh * ((lms + (lms - 0.250641)) + -2.40801)))",
+   "template": "(max(max((lsig / -C[0]), tanh(lq)), lsig) + (lrh * ((lms + (lms - C[1])) + -C[2])))",
+   "constants": [
+    1.174,
+    0.250641,
+    2.40801
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08712743904170706,
+   "rms": 0.058163602226196896,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(lsig, lgk) + (lrh * ((min(tanh((1.764 / tanh(1.018))), lms) + (lms - 0.350135)) + -2.27938)))",
+   "template": "(max(lsig, lgk) + (lrh * ((min(tanh((C[0] / tanh(C[1]))), lms) + (lms - C[2])) + -C[3])))",
+   "constants": [
+    1.764,
+    1.018,
+    0.350135,
+    2.27938
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09881842131374441,
+   "rms": 0.05787128958656747,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.7114 - (lrh / lms))",
+   "template": "(C[0] - (lrh / lms))",
+   "constants": [
+    0.7114
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09819097227061535,
+   "rms": 0.05697658388141982,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.5418 - (tanh(lrh) / lms))",
+   "template": "(C[0] - (tanh(lrh) / lms))",
+   "constants": [
+    0.5418
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07714501315799094,
+   "rms": 0.056853319494225625,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(1.02779 - ((lrh * lmb) / lms))",
+   "template": "(C[0] - ((lrh * lmb) / lms))",
+   "constants": [
+    1.02779
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09567840258127347,
+   "rms": 0.05687212479746607,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(tanh(lmb) - ((lrh * lmb) / lms))",
+   "template": "(tanh(lmb) - ((lrh * lmb) / lms))",
+   "constants": [],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.018900000000000028,
+   "rms": 0.05898049787110604,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(lsig, 1.02779) - ((lrh * lmb) / lms))",
+   "template": "(max(lsig, C[0]) - ((lrh * lmb) / lms))",
+   "constants": [
+    1.02779
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09567840258127347,
+   "rms": 0.056844571663519666,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(min(0.72, lmb) - (tanh((lrh * lmb)) / lms))",
+   "template": "(min(C[0], lmb) - (tanh((lrh * lmb)) / lms))",
+   "constants": [
+    0.72
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07527441154001502,
+   "rms": 0.055081394238825895,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(min(lrh, lmb), (tanh(0.0839802) + min(tanh(0.872741), lmb))) - (tanh((lrh * lmb)) / lms))",
+   "template": "(max(min(lrh, lmb), (tanh(C[0]) + min(tanh(C[1]), lmb))) - (tanh((lrh * lmb)) / lms))",
+   "constants": [
+    0.0839802,
+    0.872741
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09987323382256869,
+   "rms": 0.055007344255465336,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(min(lrh, (lmb - lq)), (tanh(0.0839802) + min(tanh(0.872741), lmb))) - (tanh((lrh * lmb)) / lms))",
+   "template": "(max(min(lrh, (lmb - lq)), (tanh(C[0]) + min(tanh(C[1]), lmb))) - (tanh((lrh * lmb)) / lms))",
+   "constants": [
+    0.0839802,
+    0.872741
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09987323382256869,
+   "rms": 0.055010568357206115,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(min(lrh, (lmb - lq)), (tanh(tanh(0.0839802)) + min(tanh(0.872741), lmb))) - (tanh((lrh * lmb)) / lms))",
+   "template": "(max(min(lrh, (lmb - lq)), (tanh(tanh(C[0])) + min(tanh(C[1]), lmb))) - (tanh((lrh * lmb)) / lms))",
+   "constants": [
+    0.0839802,
+    0.872741
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09967773962839965,
+   "rms": 0.05500951477020362,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(max(lrh, 1.02779), (max(min(tanh(1.0629), lmb), lrh) - (tanh((lrh * lmb)) / lms))) - ((lrh * lmb) / lms))",
+   "template": "(max(max(lrh, C[0]), (max(min(tanh(C[1]), lmb), lrh) - (tanh((lrh * lmb)) / lms))) - ((lrh * lmb) / lms))",
+   "constants": [
+    1.02779,
+    1.0629
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09567840258127347,
+   "rms": 0.056809865509318117,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((0.387133 + lsig) - (lrh / lms))",
+   "template": "((C[0] + lsig) - (lrh / lms))",
+   "constants": [
+    0.387133
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09444560036935579,
+   "rms": 0.056793817020893624,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((0.472632 + lsig) - (lrh / tanh(lms)))",
+   "template": "((C[0] + lsig) - (lrh / tanh(lms)))",
+   "constants": [
+    0.472632
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09813036704085026,
+   "rms": 0.05595275978507024,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((0.4977 + tanh(lsig)) - (lrh / tanh(lms)))",
+   "template": "((C[0] + tanh(lsig)) - (lrh / tanh(lms)))",
+   "constants": [
+    0.4977
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08460418165744987,
+   "rms": 0.05592078927465322,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((0.539076 + lsig) - (lrh / tanh(lms))) * lmb)",
+   "template": "(((C[0] + lsig) - (lrh / tanh(lms))) * lmb)",
+   "constants": [
+    0.539076
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09911673290250134,
+   "rms": 0.05568973441510782,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "tanh(((max(0.7743, lms) - (lrh / tanh(lms))) * lmb))",
+   "template": "tanh(((max(C[0], lms) - (lrh / tanh(lms))) * lmb))",
+   "constants": [
+    0.7743
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07006705704917315,
+   "rms": 0.056679641818712816,
+   "R1": true,
+   "R2_of5": 4,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((max((0.549932 + 0.37929), lrh) - (lrh / tanh(lms))) * lmb)",
+   "template": "((max((C[0] + C[1]), lrh) - (lrh / tanh(lms))) * lmb)",
+   "constants": [
+    0.549932,
+    0.37929
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08932296094620773,
+   "rms": 0.0550705323325573,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((max((0.549932 + 0.473546), lms) - (lrh / tanh(tanh(lms)))) * lmb)",
+   "template": "((max((C[0] + C[1]), lms) - (lrh / tanh(tanh(lms)))) * lmb)",
+   "constants": [
+    0.549932,
+    0.473546
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09629108060040692,
+   "rms": 0.05577136305906888,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((max((0.549932 + 0.37929), (lms / 1.196)) - (lrh / tanh(lms))) * lmb)",
+   "template": "((max((C[0] + C[1]), (lms / C[2])) - (lrh / tanh(lms))) * lmb)",
+   "constants": [
+    0.549932,
+    0.37929,
+    1.196
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08932296094620773,
+   "rms": 0.0558447369367601,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((max((0.549932 + min(0.4408, 0.516)), lms) - (lrh / tanh(tanh(lms)))) * lmb)",
+   "template": "((max((C[0] + min(C[1], C[2])), lms) - (lrh / tanh(tanh(lms)))) * lmb)",
+   "constants": [
+    0.549932,
+    0.4408,
+    0.516
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.06186933184372079,
+   "rms": 0.05589215646314078,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((max(max((0.481299 + (lms * lsig)), 0.722), lms) - (lrh / tanh(lms))) * lmb)",
+   "template": "((max(max((C[0] + (lms * lsig)), C[1]), lms) - (lrh / tanh(lms))) * lmb)",
+   "constants": [
+    0.481299,
+    0.722
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.05179999999999996,
+   "rms": 0.05743976116155052,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((max((0.549932 + 0.37929), min(tanh((lsig - 1.159)), tanh(tanh(lrh)))) - (lrh / tanh(lms))) * lmb)",
+   "template": "((max((C[0] + C[1]), min(tanh((lsig - C[2])), tanh(tanh(lrh)))) - (lrh / tanh(lms))) * lmb)",
+   "constants": [
+    0.549932,
+    0.37929,
+    1.159
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08932296094620773,
+   "rms": 0.06471759243567904,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((max((0.63239 + (max((0.549932 + 0.37929), tanh(tanh((0.563 - lgk)))) - (lrh / tanh(lms)))), lsig) - (lrh / lms)) * lmb)",
+   "template": "((max((C[0] + (max((C[1] + C[2]), tanh(tanh((C[3] - lgk)))) - (lrh / tanh(lms)))), lsig) - (lrh / lms)) * lmb)",
+   "constants": [
+    0.63239,
+    0.549932,
+    0.37929,
+    0.563
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.07869999999999999,
+   "rms": 0.06037677880609329,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.713077 - (lrh / lms))",
+   "template": "(C[0] - (lrh / lms))",
+   "constants": [
+    0.713077
+   ],
+   "entry": 1,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09986797227061533,
+   "rms": 0.056961296263723066,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lgk * lrh) / lms) - -0.842376)",
+   "template": "(((lgk * lrh) / lms) - -C[0])",
+   "constants": [
+    0.842376
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09980488688451716,
+   "rms": 0.056643715929547686,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((-1.39405 * lrh) / lms) - -0.674051) * lmb)",
+   "template": "((((-C[0] * lrh) / lms) - -C[1]) * lmb)",
+   "constants": [
+    1.39405,
+    0.674051
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09881023267316857,
+   "rms": 0.05388011103050104,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig / (lms * (lms - lrh)))",
+   "template": "(lsig / (lms * (lms - lrh)))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.05406425554612371,
+   "rms": 0.060877354987879,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lsig - -1.60635) - ((lrh / lms) - lgk)) / 0.753473)",
+   "template": "(((lsig - -C[0]) - ((lrh / lms) - lgk)) / C[1])",
+   "constants": [
+    1.60635,
+    0.753473
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0982430649966588,
+   "rms": 0.056362136771892356,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lmb + ((lgk / lms) * (lrh * lmb)))",
+   "template": "(lmb + ((lgk / lms) * (lrh * lmb)))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09100079710693632,
+   "rms": 0.05614942951676095,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.893228 + (((lgk / lms) + lms) * (lrh * lmb)))",
+   "template": "(C[0] + (((lgk / lms) + lms) * (lrh * lmb)))",
+   "constants": [
+    0.893228
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09979144815071961,
+   "rms": 0.056231271426470546,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((-0.173174 + (lgk * lrh)) / lms) + 1.31617)",
+   "template": "(((-C[0] + (lgk * lrh)) / lms) + C[1])",
+   "constants": [
+    0.173174,
+    1.31617
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0998490239494706,
+   "rms": 0.0575523617262551,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((-0.131921 + (lgk * lrh)) / lms) + 1.42345) * lmb)",
+   "template": "((((-C[0] + (lgk * lrh)) / lms) + C[1]) * lmb)",
+   "constants": [
+    0.131921,
+    1.42345
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09898769942853358,
+   "rms": 0.056036869257283926,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((-0.131921 * lmb) + (lgk * lrh)) / lms) + 1.42345) * lmb)",
+   "template": "(((((-C[0] * lmb) + (lgk * lrh)) / lms) + C[1]) * lmb)",
+   "constants": [
+    0.131921,
+    1.42345
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08115628282850484,
+   "rms": 0.05607603493700749,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((-0.131921 + (lgk * lrh)) / lms) + (-0.944 - (-0.342 - (lsig - lgk)))) * lmb)",
+   "template": "((((-C[0] + (lgk * lrh)) / lms) + (-C[1] - (-C[2] - (lsig - lgk)))) * lmb)",
+   "constants": [
+    0.131921,
+    0.944,
+    0.342
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09594287740789442,
+   "rms": 0.05607573981516191,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((((lq / 3.264) - 0.026) + (lgk * (lrh / 0.988))) / lms) + 1.42345) * (lmb + lsig))",
+   "template": "((((((lq / C[0]) - C[1]) + (lgk * (lrh / C[2]))) / lms) + C[3]) * (lmb + lsig))",
+   "constants": [
+    3.264,
+    0.026,
+    0.988,
+    1.42345
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.003513805858018859,
+   "rms": 0.0608522985717048,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lms - lrh) - ((lmb / lms) * lrh)) + lsig) * 1.401)",
+   "template": "((((lms - lrh) - ((lmb / lms) * lrh)) + lsig) * C[0])",
+   "constants": [
+    1.401
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.01693510809980181,
+   "rms": 0.057461922918779614,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lrh / (lms / -3.41)) + 2.41118) * lmb)",
+   "template": "(((lrh / (lms / -C[0])) + C[1]) * lmb)",
+   "constants": [
+    3.41,
+    2.41118
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.044404848704654554,
+   "rms": 0.05831443353144289,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lrh / (lms / (-1.84106 - lmb))) + 2.81575) * lmb)",
+   "template": "(((lrh / (lms / (-C[0] - lmb))) + C[1]) * lmb)",
+   "constants": [
+    1.84106,
+    2.81575
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09466899413551466,
+   "rms": 0.055647549870074545,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lrh / (lms / (-1.52909 - lmb))) + 2.41118) * lmb) - 0.033)",
+   "template": "((((lrh / (lms / (-C[0] - lmb))) + C[1]) * lmb) - C[2])",
+   "constants": [
+    1.52909,
+    2.41118,
+    0.033
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08678114890255872,
+   "rms": 0.05570416951703392,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lrh / (lms / ((-1.5607 + lq) - lmb))) + 2.506) - lq) * lmb)",
+   "template": "((((lrh / (lms / ((-C[0] + lq) - lmb))) + C[1]) - lq) * lmb)",
+   "constants": [
+    1.5607,
+    2.506
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08934538504074707,
+   "rms": 0.05568315381667626,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lrh / (lms / (-1.00729 + lgk))) + ((2.33577 + (-0.276 - lsig)) - -0.468)) * lmb)",
+   "template": "(((lrh / (lms / (-C[0] + lgk))) + ((C[1] + (-C[2] - lsig)) - -C[3])) * lmb)",
+   "constants": [
+    1.00729,
+    2.33577,
+    0.276,
+    0.468
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.05406425554612371,
+   "rms": 0.05610680860778108,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lmb / ((-0.120277 * (lmb / (lms / lmb))) + lsig))",
+   "template": "(lmb / ((-C[0] * (lmb / (lms / lmb))) + lsig))",
+   "constants": [
+    0.120277
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.02194864886636272,
+   "rms": 0.0575838497305287,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lmb / (((-0.120893 * (lmb / (lms / lmb))) + lsig) / lmb))",
+   "template": "(lmb / (((-C[0] * (lmb / (lms / lmb))) + lsig) / lmb))",
+   "constants": [
+    0.120893
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0064032827970267325,
+   "rms": 0.05746893397104098,
+   "R1": false,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lmb - lms) / (((-0.120603 * (lmb / (lms / lmb))) + lsig) / lmb))",
+   "template": "((lmb - lms) / (((-C[0] * (lmb / (lms / lmb))) + lsig) / lmb))",
+   "constants": [
+    0.120603
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0559500635639143,
+   "rms": 0.05734076543095046,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lmb / (((-0.120603 * (lmb / (lms / lmb))) + lsig) / ((lrh - lrh) + lmb)))",
+   "template": "(lmb / (((-C[0] * (lmb / (lms / lmb))) + lsig) / ((lrh - lrh) + lmb)))",
+   "constants": [
+    0.120603
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0064032827970267325,
+   "rms": 0.057479336296430775,
+   "R1": false,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(log(lrh)) + ((lms - lmb) / lms))",
+   "template": "(sq(log(lrh)) + ((lms - lmb) / lms))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08934538504074707,
+   "rms": 0.056787446004257794,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(exp(lsig) - ((sq(lmb) / lms) - 0.721653))",
+   "template": "(exp(lsig) - ((sq(lmb) / lms) - C[0]))",
+   "constants": [
+    0.721653
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09818611773493857,
+   "rms": 0.059586879989659225,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig - ((sq(lmb) / lms) - (lsig + lmb)))",
+   "template": "(lsig - ((sq(lmb) / lms) - (lsig + lmb)))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.045993142690398336,
+   "rms": 0.06019113128012641,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig - ((sq(lmb) / lms) - (exp(sq(lsig)) + lrh)))",
+   "template": "(lsig - ((sq(lmb) / lms) - (exp(sq(lsig)) + lrh)))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08934538504074707,
+   "rms": 0.058600426090045676,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lq * lq) - ((sq(lmb) / lms) - (exp(lsig) + lms)))",
+   "template": "((lq * lq) - ((sq(lmb) / lms) - (exp(lsig) + lms)))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08934538504074707,
+   "rms": 0.05909857618044067,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig - ((sq(lmb) / lms) - (exp(sq(lsig)) + lrh))) * lmb)",
+   "template": "((lsig - ((sq(lmb) / lms) - (exp(sq(lsig)) + lrh))) * lmb)",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.04095521698702631,
+   "rms": 0.05873642570686974,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(exp((-2.043 + -1.006))) - ((sq(lmb) / lms) - (exp(lsig) + lms)))",
+   "template": "(sq(exp((-C[0] + -C[1]))) - ((sq(lmb) / lms) - (exp(lsig) + lms)))",
+   "constants": [
+    2.043,
+    1.006
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08405186296770961,
+   "rms": 0.061195850416531895,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((exp(lsig) + lsig) - (sq(lmb) / lms))",
+   "template": "((exp(lsig) + lsig) - (sq(lmb) / lms))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.01001072750851184,
+   "rms": 0.06562103276191199,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((2.288 * lsig) + lmb) - (sq(lmb) / lms))",
+   "template": "(((C[0] * lsig) + lmb) - (sq(lmb) / lms))",
+   "constants": [
+    2.288
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.05406425554612371,
+   "rms": 0.05937572084793457,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq((lsig + lsig)) + lmb) - (sq(lmb) / lms))",
+   "template": "((sq((lsig + lsig)) + lmb) - (sq(lmb) / lms))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.029801417410828535,
+   "rms": 0.06012804867742665,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lsig + (lsig + lsig)) + lmb) - (sq(lmb) / lms))",
+   "template": "(((lsig + (lsig + lsig)) + lmb) - (sq(lmb) / lms))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08934538504074707,
+   "rms": 0.06016498293731978,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lsig + sq((lsig + lsig))) + lmb) - (sq(lmb) / lms))",
+   "template": "(((lsig + sq((lsig + lsig))) + lmb) - (sq(lmb) / lms))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08758627813611974,
+   "rms": 0.05770937719630603,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lsig + (lsig + lsig)) + lmb) - (sq(lmb) / lms)) + 0.032)",
+   "template": "((((lsig + (lsig + lsig)) + lmb) - (sq(lmb) / lms)) + C[0])",
+   "constants": [
+    0.032
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08934538504074707,
+   "rms": 0.06013215397446522,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lsig + (sq((lsig + lsig)) * lsig)) + lmb) - (sq(lmb) / lms))",
+   "template": "(((lsig + (sq((lsig + lsig)) * lsig)) + lmb) - (sq(lmb) / lms))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.04535341631553835,
+   "rms": 0.05857231241487663,
+   "R1": true,
+   "R2_of5": 3,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq(log(lrh)) + (exp(lms) - lmb)) + (((1.748 - lmb) - lsig) - (0.3681 / (lsig * lms))))",
+   "template": "((sq(log(lrh)) + (exp(lms) - lmb)) + (((C[0] - lmb) - lsig) - (C[1] / (lsig * lms))))",
+   "constants": [
+    1.748,
+    0.3681
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.001651929052635781,
+   "rms": 0.05743491920923548,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(1.0478 + ((-0.855202 + (lsig - lrh)) / lms))",
+   "template": "(C[0] + ((-C[1] + (lsig - lrh)) / lms))",
+   "constants": [
+    1.0478,
+    0.855202
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09370137221301389,
+   "rms": 0.05832964298082381,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(1.02658) + ((-0.855202 + (lsig - lrh)) / lms))",
+   "template": "(sq(C[0]) + ((-C[1] + (lsig - lrh)) / lms))",
+   "constants": [
+    1.02658,
+    0.855202
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09623781967092149,
+   "rms": 0.058289423650942945,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(exp(lsig)) - (sq(lmb) / lms))",
+   "template": "(sq(exp(lsig)) - (sq(lmb) / lms))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.065809981949282,
+   "rms": 0.05697185771292762,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(exp(lsig)) - ((lmb * lmb) / lms))",
+   "template": "(sq(exp(lsig)) - ((lmb * lmb) / lms))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.065809981949282,
+   "rms": 0.05697185771292762,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(((lms - lms) + exp(lsig))) - (sq(lmb) / lms))",
+   "template": "(sq(((lms - lms) + exp(lsig))) - (sq(lmb) / lms))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.065809981949282,
+   "rms": 0.05697185771292762,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(exp(lsig)) - ((lmb * (lmb - (lq * 0.105))) / lms))",
+   "template": "(sq(exp(lsig)) - ((lmb * (lmb - (lq * C[0]))) / lms))",
+   "constants": [
+    0.105
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.04409582912805976,
+   "rms": 0.05761834755518108,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq(((-0.116 * 0.457) + (1.13156 + lsig))) + ((lsig - (lmb + sq(lmb))) / lms)) - lgk)",
+   "template": "((sq(((-C[0] * C[1]) + (C[2] + lsig))) + ((lsig - (lmb + sq(lmb))) / lms)) - lgk)",
+   "constants": [
+    0.116,
+    0.457,
+    1.13156
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.000771192004755672,
+   "rms": 0.06073484144058941,
+   "R1": false,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((((lms + (sq(-0.1819) * (lq / lsig))) * 0.457) + (1.13156 + lsig))) + ((lsig - (lmb + lmb)) / lms))",
+   "template": "(sq((((lms + (sq(-C[0]) * (lq / lsig))) * C[1]) + (C[2] + lsig))) + ((lsig - (lmb + lmb)) / lms))",
+   "constants": [
+    0.1819,
+    0.457,
+    1.13156
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.022912149011310112,
+   "rms": 0.06126289271491292,
+   "R1": false,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lsig + 0.7233) + lsig) - (lmb / lms))",
+   "template": "(((lsig + C[0]) + lsig) - (lmb / lms))",
+   "constants": [
+    0.7233
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.05406425554612371,
+   "rms": 0.06245522511172852,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq((lsig + lsig)) - (sq(lmb) / lms)) - -1.466)",
+   "template": "((sq((lsig + lsig)) - (sq(lmb) / lms)) - -C[0])",
+   "constants": [
+    1.466
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08363143396438621,
+   "rms": 0.06019243965681768,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq(((lsig + 0.135456) + lsig)) - (sq(lmb) / lms)) - -1.42875)",
+   "template": "((sq(((lsig + C[0]) + lsig)) - (sq(lmb) / lms)) - -C[1])",
+   "constants": [
+    0.135456,
+    1.42875
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09981694340368485,
+   "rms": 0.05685741173519119,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq(((lsig + sq(0.2934)) + lsig)) - (sq(lmb) / lms)) - -1.35415)",
+   "template": "((sq(((lsig + sq(C[0])) + lsig)) - (sq(lmb) / lms)) - -C[1])",
+   "constants": [
+    0.2934,
+    1.35415
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07705392172774328,
+   "rms": 0.05894440022654161,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((sq(((lsig + 0.180736) + lsig)) - (sq(lmb) / lms)) + -0.105) - -1.327)",
+   "template": "(((sq(((lsig + C[0]) + lsig)) - (sq(lmb) / lms)) + -C[1]) - -C[2])",
+   "constants": [
+    0.180736,
+    0.105,
+    1.327
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07628276146454793,
+   "rms": 0.057722772799300014,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq(((lsig + 0.128206) + lsig)) - (sq(lmb) / lms)) - (-0.84 - log(lmb)))",
+   "template": "((sq(((lsig + C[0]) + lsig)) - (sq(lmb) / lms)) - (-C[1] - log(lmb)))",
+   "constants": [
+    0.128206,
+    0.84
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.018522450784702493,
+   "rms": 0.05867001721702089,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lsig + lms) + (lmb - lrh)) + lsig) - (((lmb / lms) * lmb) + lq))",
+   "template": "((((lsig + lms) + (lmb - lrh)) + lsig) - (((lmb / lms) * lmb) + lq))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09520420372409555,
+   "rms": 0.060001988365964425,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq(((lsig + sq((lsig / (1.5 * -1.083)))) + lsig)) - (sq(lmb) / lms)) - -1.35415)",
+   "template": "((sq(((lsig + sq((lsig / (C[0] * -C[1])))) + lsig)) - (sq(lmb) / lms)) - -C[2])",
+   "constants": [
+    1.5,
+    1.083,
+    1.35415
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08934538504074707,
+   "rms": 0.058674261444591744,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq(((lsig + sq(((1.141 * lsig) / (1.5 * -1.083)))) + lsig)) - (sq(lmb) / lms)) - -1.35415)",
+   "template": "((sq(((lsig + sq(((C[0] * lsig) / (C[1] * -C[2])))) + lsig)) - (sq(lmb) / lms)) - -C[3])",
+   "constants": [
+    1.141,
+    1.5,
+    1.083,
+    1.35415
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08934538504074707,
+   "rms": 0.05805769941768213,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq(((-0.875079 + -0.114) - (((lsig - lq) * 2.1058) * sq(sq(lsig))))) + lms) - (sq(lmb) / lms))",
+   "template": "((sq(((-C[0] + -C[1]) - (((lsig - lq) * C[2]) * sq(sq(lsig))))) + lms) - (sq(lmb) / lms))",
+   "constants": [
+    0.875079,
+    0.114,
+    2.1058
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.047851540000265036,
+   "rms": 0.05867256772538223,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq(((((-0.641 + lms) * -2.305) + ((lsig * lgk) - sq(lms))) + (lsig * -1.112))) - (sq(lmb) / lms)) - -1.25337)",
+   "template": "((sq(((((-C[0] + lms) * -C[1]) + ((lsig * lgk) - sq(lms))) + (lsig * -C[2]))) - (sq(lmb) / lms)) - -C[3])",
+   "constants": [
+    0.641,
+    2.305,
+    1.112,
+    1.25337
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09793065281947488,
+   "rms": 0.06271885280488934,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lgk / lms) + 2.29584)",
+   "template": "((lgk / lms) + C[0])",
+   "constants": [
+    2.29584
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09334336228894391,
+   "rms": 0.06541199369835721,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lgk / tanh(lms)) + 2.29584)",
+   "template": "((lgk / tanh(lms)) + C[0])",
+   "constants": [
+    2.29584
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.006864237073974877,
+   "rms": 0.06575605325597589,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig + (min(tanh(-0.911476), lrh) / (tanh(lms) / (lmb - lms)))) * lmb)",
+   "template": "((lsig + (min(tanh(-C[0]), lrh) / (tanh(lms) / (lmb - lms)))) * lmb)",
+   "constants": [
+    0.911476
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09956608473489548,
+   "rms": 0.06120637709034394,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lgk + tanh(0.5895)) * lmb) / lms) + 1.845)",
+   "template": "((((lgk + tanh(C[0])) * lmb) / lms) + C[1])",
+   "constants": [
+    0.5895,
+    1.845
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09498225176286867,
+   "rms": 0.05957646921840368,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lgk + 0.774254) * lmb) / lms) + lsig) + 0.873024)",
+   "template": "(((((lgk + C[0]) * lmb) / lms) + lsig) + C[1])",
+   "constants": [
+    0.774254,
+    0.873024
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09818112067364793,
+   "rms": 0.05705538786130664,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((((lgk + 0.92749) * lmb) * lmb) / lms) + lms) + 0.76165)",
+   "template": "((((((lgk + C[0]) * lmb) * lmb) / lms) + lms) + C[1])",
+   "constants": [
+    0.92749,
+    0.76165
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09628770099535688,
+   "rms": 0.05631337371263771,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((((lgk + 0.814) * lmb) * lmb) / lms) + min(lms, 1.077)) + 1.06584)",
+   "template": "((((((lgk + C[0]) * lmb) * lmb) / lms) + min(lms, C[1])) + C[2])",
+   "constants": [
+    0.814,
+    1.077,
+    1.06584
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.06152542338082845,
+   "rms": 0.05635632252356223,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((((lgk + 0.76466) * lmb) * lmb) / lms) + lmb) + tanh(max(lsig, lrh)))",
+   "template": "((((((lgk + C[0]) * lmb) * lmb) / lms) + lmb) + tanh(max(lsig, lrh)))",
+   "constants": [
+    0.76466
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0809404269335412,
+   "rms": 0.05654343248041505,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((((lgk + 0.76466) * lmb) * min(lmb, 3.261)) / lms) + lmb) + max(lsig, lrh))",
+   "template": "((((((lgk + C[0]) * lmb) * min(lmb, C[1])) / lms) + lmb) + max(lsig, lrh))",
+   "constants": [
+    0.76466,
+    3.261
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09596310493445837,
+   "rms": 0.05646893444271619,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lgk + max(0.814, tanh(((-2.844 * lmb) + min(lrh, 0.572))))) * lmb) / lms) + lsig) + 0.674743)",
+   "template": "(((((lgk + max(C[0], tanh(((-C[1] * lmb) + min(lrh, C[2]))))) * lmb) / lms) + lsig) + C[3])",
+   "constants": [
+    0.814,
+    2.844,
+    0.572,
+    0.674743
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0928162343926967,
+   "rms": 0.057438524026579965,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + min(lrh, ((lms + ((tanh(tanh(lsig)) + lgk) / lms)) * tanh((lq + lmb)))))",
+   "template": "(lsig + min(lrh, ((lms + ((tanh(tanh(lsig)) + lgk) / lms)) * tanh((lq + lmb)))))",
+   "constants": [],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0717055032327853,
+   "rms": 0.05726887657076627,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig + ((-0.7226 / tanh(lms)) + lsig)) * lmb)",
+   "template": "((lsig + ((-C[0] / tanh(lms)) + lsig)) * lmb)",
+   "constants": [
+    0.7226
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08934538504074707,
+   "rms": 0.06329996173203543,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lsig + ((-0.678107 / lms) + lsig)) * lmb) * lmb)",
+   "template": "(((lsig + ((-C[0] / lms) + lsig)) * lmb) * lmb)",
+   "constants": [
+    0.678107
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09370513579463535,
+   "rms": 0.061402808333363625,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((max(lsig, lq) + ((-0.7226 / tanh(lms)) + lsig)) * lmb)",
+   "template": "((max(lsig, lq) + ((-C[0] / tanh(lms)) + lsig)) * lmb)",
+   "constants": [
+    0.7226
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08934538504074707,
+   "rms": 0.06327660911890257,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig + ((max(min(-0.765746, 0.334), -1.815) / lms) + lsig)) * lmb)",
+   "template": "((lsig + ((max(min(-C[0], C[1]), -C[2]) / lms) + lsig)) * lmb)",
+   "constants": [
+    0.765746,
+    0.334,
+    1.815
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09720839919856894,
+   "rms": 0.0637652978146715,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig + ((-0.7226 / tanh(lms)) + min(lsig, max(lsig, lms)))) * lmb)",
+   "template": "((lsig + ((-C[0] / tanh(lms)) + min(lsig, max(lsig, lms)))) * lmb)",
+   "constants": [
+    0.7226
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08934538504074707,
+   "rms": 0.06329996173203543,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig + ((min((-1.852 * -1.974), (lsig - lmb)) / lms) + lms)) * lmb)",
+   "template": "((lsig + ((min((-C[0] * -C[1]), (lsig - lmb)) / lms) + lms)) * lmb)",
+   "constants": [
+    1.852,
+    1.974
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07641232320503177,
+   "rms": 0.05803847269569349,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig + ((min(((-1.852 * 1.875) * -1.974), (lsig - lmb)) / lms) + lms)) * lmb)",
+   "template": "((lsig + ((min(((-C[0] * C[1]) * -C[2]), (lsig - lmb)) / lms) + lms)) * lmb)",
+   "constants": [
+    1.852,
+    1.875,
+    1.974
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07641232320503177,
+   "rms": 0.05803847269569349,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig + ((max(-0.765746, min(-1.0269, ((tanh(-2.296) / (lrh / lq)) - lgk))) / lms) + lsig)) * lmb)",
+   "template": "((lsig + ((max(-C[0], min(-C[1], ((tanh(-C[2]) / (lrh / lq)) - lgk))) / lms) + lsig)) * lmb)",
+   "constants": [
+    0.765746,
+    1.0269,
+    2.296
+   ],
+   "entry": 2,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09720839919856894,
+   "rms": 0.0637652978146715,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.773 - (lrh / lms))",
+   "template": "(C[0] - (lrh / lms))",
+   "constants": [
+    0.773
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0759582715993864,
+   "rms": 0.056267606699880034,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((0.750948 - (lrh / lms)) * lmb)",
+   "template": "((C[0] - (lrh / lms)) * lmb)",
+   "constants": [
+    0.750948
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.015581924571258066,
+   "rms": 0.056302967431188254,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((0.915293 - (lrh / lms)) * (1.04949 * lmb))",
+   "template": "((C[0] - (lrh / lms)) * (C[1] * lmb))",
+   "constants": [
+    0.915293,
+    1.04949
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09852268923889251,
+   "rms": 0.05563200348464494,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig + (lms - lmb)) * lmb)",
+   "template": "((lsig + (lms - lmb)) * lmb)",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.06989965365687978,
+   "rms": 0.05762110260900116,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lsig / 1.31988) + lq) / (lms / lmb))",
+   "template": "(((lsig / C[0]) + lq) / (lms / lmb))",
+   "constants": [
+    1.31988
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09886840187238344,
+   "rms": 0.053381834291314385,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig + (-0.589905 * lmb)) - ((lrh - lms) * lmb))",
+   "template": "((lsig + (-C[0] * lmb)) - ((lrh - lms) * lmb))",
+   "constants": [
+    0.589905
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09668792665186332,
+   "rms": 0.0563085875358668,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lrh * -1.71932) / 0.850463) - (-0.331142 - ((lms * lms) * 1.056)))",
+   "template": "(((lrh * -C[0]) / C[1]) - (-C[2] - ((lms * lms) * C[3])))",
+   "constants": [
+    1.71932,
+    0.850463,
+    0.331142,
+    1.056
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09825815749097022,
+   "rms": 0.055027258085320156,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lrh * -1.7327) / 0.843) * lmb) - (-0.331142 - (lms * (lms + lms))))",
+   "template": "((((lrh * -C[0]) / C[1]) * lmb) - (-C[2] - (lms * (lms + lms))))",
+   "constants": [
+    1.7327,
+    0.843,
+    0.331142
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09931344196559483,
+   "rms": 0.05453062084847219,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + ((((lrh / -1.12001) * lmb) / lms) + lrh))",
+   "template": "(lsig + ((((lrh / -C[0]) * lmb) / lms) + lrh))",
+   "constants": [
+    1.12001
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.059432762922820015,
+   "rms": 0.055710682438715894,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + ((((lrh / -1.12001) * lmb) / lms) + (lsig * 1.363)))",
+   "template": "(lsig + ((((lrh / -C[0]) * lmb) / lms) + (lsig * C[1])))",
+   "constants": [
+    1.12001,
+    1.363
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.06858729457943824,
+   "rms": 0.05483822167732309,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + ((lms + (lsig - lmb)) + (((lrh * -0.873133) / lms) + lsig)))",
+   "template": "(lsig + ((lms + (lsig - lmb)) + (((lrh * -C[0]) / lms) + lsig)))",
+   "constants": [
+    0.873133
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.035644088734552604,
+   "rms": 0.05764175862169223,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lrh / lms) / lmb) - lsig) * (lgk * lmb)) + 1.031)",
+   "template": "(((((lrh / lms) / lmb) - lsig) * (lgk * lmb)) + C[0])",
+   "constants": [
+    1.031
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0967070984162513,
+   "rms": 0.056895831860519344,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lms + ((0.657793 * (lmb * -3.02238)) + lms)) - (lrh - 1.83942)) + (-0.538981 + lsig))",
+   "template": "(((lms + ((C[0] * (lmb * -C[1])) + lms)) - (lrh - C[2])) + (-C[3] + lsig))",
+   "constants": [
+    0.657793,
+    3.02238,
+    1.83942,
+    0.538981
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09371672478645854,
+   "rms": 0.054781831947201765,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lms + ((0.5899 * (lmb * -3.02238)) + (lq + (lms * lms)))) - (lrh - 1.58602)) + lsig)",
+   "template": "(((lms + ((C[0] * (lmb * -C[1])) + (lq + (lms * lms)))) - (lrh - C[2])) + lsig)",
+   "constants": [
+    0.5899,
+    3.02238,
+    1.58602
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09906724429510883,
+   "rms": 0.055591555437926564,
+   "R1": true,
+   "R2_of5": 4,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((-0.289657 / (lms / lmb)) - lq)",
+   "template": "((-C[0] / (lms / lmb)) - lq)",
+   "constants": [
+    0.289657
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09831350670939332,
+   "rms": 0.05964225722797619,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((-0.86518 + lsig) / (lms / (lmb - 0.2049))) * 1.279) - -0.967673) * lmb)",
+   "template": "(((((-C[0] + lsig) / (lms / (lmb - C[1]))) * C[2]) - -C[3]) * lmb)",
+   "constants": [
+    0.86518,
+    0.2049,
+    1.279,
+    0.967673
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.009346098663186475,
+   "rms": 0.05661904175439098,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (-0.249573 * (lmb / lms)))",
+   "template": "(lsig + (-C[0] * (lmb / lms)))",
+   "constants": [
+    0.249573
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09877428413921757,
+   "rms": 0.05829971465790682,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + ((-0.2249 * (lmb / lms)) * 1.126))",
+   "template": "(lsig + ((-C[0] * (lmb / lms)) * C[1]))",
+   "constants": [
+    0.2249,
+    1.126
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09456553367525078,
+   "rms": 0.05846623205240627,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (-0.2803 * ((lmb / lms) + (lsig * (lgk * lsig)))))",
+   "template": "(lsig + (-C[0] * ((lmb / lms) + (lsig * (lgk * lsig)))))",
+   "constants": [
+    0.2803
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08970466125041876,
+   "rms": 0.057899413911463124,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (-0.241006 * ((lmb / lms) + ((-0.048 / lmb) / (lgk * lsig)))))",
+   "template": "(lsig + (-C[0] * ((lmb / lms) + ((-C[1] / lmb) / (lgk * lsig)))))",
+   "constants": [
+    0.241006,
+    0.048
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09861781810899539,
+   "rms": 0.05808272882222202,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (-0.241006 * ((lmb / lms) + ((lsig * (lq * lmb)) * (lgk * lrh)))))",
+   "template": "(lsig + (-C[0] * ((lmb / lms) + ((lsig * (lq * lmb)) * (lgk * lrh)))))",
+   "constants": [
+    0.241006
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09679621571289243,
+   "rms": 0.05794281876393346,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (-0.241006 * ((lmb / lms) + ((lq / (lsig / (-0.315 + lrh))) * (lgk * lsig)))))",
+   "template": "(lsig + (-C[0] * ((lmb / lms) + ((lq / (lsig / (-C[1] + lrh))) * (lgk * lsig)))))",
+   "constants": [
+    0.241006,
+    0.315
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09779493510384207,
+   "rms": 0.05791746454759785,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (-0.241006 * ((lmb / lms) + (((-0.249573 + lq) * (((-0.14 / 0.495) * (lrh + lgk)) * lmb)) * (lgk * lsig)))))",
+   "template": "(lsig + (-C[0] * ((lmb / lms) + (((-C[1] + lq) * (((-C[2] / C[3]) * (lrh + lgk)) * lmb)) * (lgk * lsig)))))",
+   "constants": [
+    0.241006,
+    0.249573,
+    0.14,
+    0.495
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09650955584610499,
+   "rms": 0.058371844147425814,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lq / lms) + -0.107393) * lrh) + lsig) * 1.63462)",
+   "template": "(((((lq / lms) + -C[0]) * lrh) + lsig) * C[1])",
+   "constants": [
+    0.107393,
+    1.63462
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09866214865000755,
+   "rms": 0.05569908314231486,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lq / lms) + (-0.142907 * 1.13)) * lrh) + lsig) * 1.52178)",
+   "template": "(((((lq / lms) + (-C[0] * C[1])) * lrh) + lsig) * C[2])",
+   "constants": [
+    0.142907,
+    1.13,
+    1.52178
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08227220065366203,
+   "rms": 0.0557397462443871,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((((lq / lms) + -0.146111) / 1.138) + -0.128469) * lrh) + lsig) * 1.56977)",
+   "template": "(((((((lq / lms) + -C[0]) / C[1]) + -C[2]) * lrh) + lsig) * C[3])",
+   "constants": [
+    0.146111,
+    1.138,
+    0.128469,
+    1.56977
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09102890754665405,
+   "rms": 0.0551121387670403,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lq / lms) + ((((lq / lms) + -0.142907) * lrh) * lsig)) * lrh) + lsig) * 1.52178)",
+   "template": "(((((lq / lms) + ((((lq / lms) + -C[0]) * lrh) * lsig)) * lrh) + lsig) * C[1])",
+   "constants": [
+    0.142907,
+    1.52178
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07469969329788956,
+   "rms": 0.055839718365002185,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lq / lms) + -0.142907) * lrh) + ((((lq / lms) + (-0.128469 / -1.547)) * lrh) + lsig)) / 1.52178)",
+   "template": "(((((lq / lms) + -C[0]) * lrh) + ((((lq / lms) + (-C[1] / -C[2])) * lrh) + lsig)) / C[3])",
+   "constants": [
+    0.142907,
+    0.128469,
+    1.547,
+    1.52178
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.06800032897921726,
+   "rms": 0.05425180465591194,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(sq((lrh + -1.71985))) + (-1.161 / lms))",
+   "template": "(sq(sq((lrh + -C[0]))) + (-C[1] / lms))",
+   "constants": [
+    1.71985,
+    1.161
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.018875677266505964,
+   "rms": 0.06481089183318421,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(log((lms + lsig)) * sq(sq(sq(lmb))))",
+   "template": "(log((lms + lsig)) * sq(sq(sq(lmb))))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0911957275001879,
+   "rms": 0.05720424134964286,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(log((lms + (lsig / lmb))) * sq(sq(lmb)))",
+   "template": "(log((lms + (lsig / lmb))) * sq(sq(lmb)))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0008425148726749487,
+   "rms": 0.05680161269583305,
+   "R1": true,
+   "R2_of5": 5,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lq / lms) * lrh) + lsig) * 2.545)",
+   "template": "((((lq / lms) * lrh) + lsig) * C[0])",
+   "constants": [
+    2.545
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.034959102587555524,
+   "rms": 0.05591597312189136,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lq / lms) * lrh) + lsig) * sq(1.47314))",
+   "template": "((((lq / lms) * lrh) + lsig) * sq(C[0]))",
+   "constants": [
+    1.47314
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08138504658536816,
+   "rms": 0.05573547624105551,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((lq / lms) * (-0.000529103 + lrh)) * 1.44474) + lsig)",
+   "template": "((((lq / lms) * (-C[0] + lrh)) * C[1]) + lsig)",
+   "constants": [
+    0.000529103,
+    1.44474
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07445559660221834,
+   "rms": 0.055874735660723235,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lq / lms) * (0.0131325 + lrh)) * lmb) + lsig) * 1.42909)",
+   "template": "(((((lq / lms) * (C[0] + lrh)) * lmb) + lsig) * C[1])",
+   "constants": [
+    0.0131325,
+    1.42909
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09715754503602869,
+   "rms": 0.05434675258176103,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lq / lms) * (-0.0698379 + lrh)) * 1.78715) + lsig) * sq(0.953137))",
+   "template": "(((((lq / lms) * (-C[0] + lrh)) * C[1]) + lsig) * sq(C[2]))",
+   "constants": [
+    0.0698379,
+    1.78715,
+    0.953137
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09677969630264449,
+   "rms": 0.055741933081691085,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((lq / lms) * (0.0117 + lrh)) * lmb) + lsig) * (1.72267 - 0.07))",
+   "template": "(((((lq / lms) * (C[0] + lrh)) * lmb) + lsig) * (C[1] - C[2]))",
+   "constants": [
+    0.0117,
+    1.72267,
+    0.07
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.052990211199782866,
+   "rms": 0.05456079977774146,
+   "R1": true,
+   "R2_of5": 3,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lms * sq((lms + lsig))) - (lq + lmb))",
+   "template": "((lms * sq((lms + lsig))) - (lq + lmb))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09407123907222825,
+   "rms": 0.0572900435177055,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lms * (lms - lq)) - (lq + lmb)) * sq(lmb))",
+   "template": "(((lms * (lms - lq)) - (lq + lmb)) * sq(lmb))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07796763679126806,
+   "rms": 0.05590957100914823,
+   "R1": true,
+   "R2_of5": 4,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lms * sq((lms - lq))) - (lq + lmb)) * sq(lmb))",
+   "template": "(((lms * sq((lms - lq))) - (lq + lmb)) * sq(lmb))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.06551380450052069,
+   "rms": 0.057063108985665155,
+   "R1": true,
+   "R2_of5": 3,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lms * ((lms * 1.068) - lq)) - (lq + lmb)) * sq(lmb))",
+   "template": "(((lms * ((lms * C[0]) - lq)) - (lq + lmb)) * sq(lmb))",
+   "constants": [
+    1.068
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09982132240261476,
+   "rms": 0.0557770776227494,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(((lsig * 3.21002) * sq(lms))) - (lrh * lmb))",
+   "template": "(sq(((lsig * C[0]) * sq(lms))) - (lrh * lmb))",
+   "constants": [
+    3.21002
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0997829036536404,
+   "rms": 0.05574944114791521,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(sq(((lsig * 3.8672) * sq(lms)))) - (lrh * lmb))",
+   "template": "(sq(sq(((lsig * C[0]) * sq(lms)))) - (lrh * lmb))",
+   "constants": [
+    3.8672
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08378701751861739,
+   "rms": 0.056135806900328426,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(((sq(((lsig * 3.21002) * sq(lms))) * 3.3212) * sq(lms))) - (lrh * lmb))",
+   "template": "(sq(((sq(((lsig * C[0]) * sq(lms))) * C[1]) * sq(lms))) - (lrh * lmb))",
+   "constants": [
+    3.21002,
+    3.3212
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07726598971838516,
+   "rms": 0.057894673928660476,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(((lsig * 3.21002) * (2.3763 * sq(sq(((lsig * 3.21962) * sq(lms))))))) - (lrh * lmb))",
+   "template": "(sq(((lsig * C[0]) * (C[1] * sq(sq(((lsig * C[2]) * sq(lms))))))) - (lrh * lmb))",
+   "constants": [
+    3.21002,
+    2.3763,
+    3.21962
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08372683715955664,
+   "rms": 0.05773723047385733,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq(sq(((lsig * 3.21002) * (2.3763 * sq(sq(((lsig * 3.21962) * sq(lms)))))))) - (lrh * lmb))",
+   "template": "(sq(sq(((lsig * C[0]) * (C[1] * sq(sq(((lsig * C[2]) * sq(lms)))))))) - (lrh * lmb))",
+   "constants": [
+    3.21002,
+    2.3763,
+    3.21962
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08372683486001231,
+   "rms": 0.056153492792674356,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lms + (lgk + lms)) * (sq(lmb) * lrh))",
+   "template": "((lms + (lgk + lms)) * (sq(lmb) * lrh))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.06061309258961023,
+   "rms": 0.05602139851434953,
+   "R1": true,
+   "R2_of5": 3,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lms + (lgk + lms)) * ((sq((sq(lmb) - lsig)) + lrh) * lrh))",
+   "template": "((lms + (lgk + lms)) * ((sq((sq(lmb) - lsig)) + lrh) * lrh))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.02432608069877229,
+   "rms": 0.05546895371799463,
+   "R1": true,
+   "R2_of5": 5,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((lrh * lmb)) / (log((lms * exp(lsig))) * exp(lq)))",
+   "template": "(sq((lrh * lmb)) / (log((lms * exp(lsig))) * exp(lq)))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0820114338929876,
+   "rms": 0.059978675993758813,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((lrh * lmb)) / (log((lms * exp(lsig))) * (sq(lsig) - -0.621238)))",
+   "template": "(sq((lrh * lmb)) / (log((lms * exp(lsig))) * (sq(lsig) - -C[0])))",
+   "constants": [
+    0.621238
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09974758548401186,
+   "rms": 0.058422131833199456,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((lrh * lmb)) / (log((lms * exp(lsig))) * (sq(sq(lsig)) - -0.703264)))",
+   "template": "(sq((lrh * lmb)) / (log((lms * exp(lsig))) * (sq(sq(lsig)) - -C[0])))",
+   "constants": [
+    0.703264
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09827816106118004,
+   "rms": 0.05851874177820437,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq((lrh * lmb)) * 1.018) / (log((lms * exp(lsig))) * (sq(lsig) - -0.622179)))",
+   "template": "((sq((lrh * lmb)) * C[0]) / (log((lms * exp(lsig))) * (sq(lsig) - -C[1])))",
+   "constants": [
+    1.018,
+    0.622179
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09509644891553343,
+   "rms": 0.05849424865424015,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((lrh * lmb)) / (log(((lms + sq(0.057)) * exp(lsig))) * (sq(lsig) - -0.622179)))",
+   "template": "(sq((lrh * lmb)) / (log(((lms + sq(C[0])) * exp(lsig))) * (sq(lsig) - -C[1])))",
+   "constants": [
+    0.057,
+    0.622179
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09612351169543532,
+   "rms": 0.05842108912492459,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((lrh * lmb)) / (log((lms * exp(lsig))) * (sq(sq((lms * exp(lsig)))) - -0.628413)))",
+   "template": "(sq((lrh * lmb)) / (log((lms * exp(lsig))) * (sq(sq((lms * exp(lsig)))) - -C[0])))",
+   "constants": [
+    0.628413
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09190020658656983,
+   "rms": 0.058380051464201235,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((lrh * lmb)) / (log((lms * exp(lsig))) * (sq(sq((lq / (lmb / 1.69129)))) - -0.557074)))",
+   "template": "(sq((lrh * lmb)) / (log((lms * exp(lsig))) * (sq(sq((lq / (lmb / C[0])))) - -C[1])))",
+   "constants": [
+    1.69129,
+    0.557074
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09170672635124288,
+   "rms": 0.05836134003828084,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig / 0.260512) + ((lms - lmb) / lms))",
+   "template": "((lsig / C[0]) + ((lms - lmb) / lms))",
+   "constants": [
+    0.260512
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.03693288743854306,
+   "rms": 0.05937019386174218,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((lsig / 0.260512) + ((lms - sq(lmb)) / lms))",
+   "template": "((lsig / C[0]) + ((lms - sq(lmb)) / lms))",
+   "constants": [
+    0.260512
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.0979060585464967,
+   "rms": 0.06063334872705681,
+   "R1": false,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((lsig / 0.260652)) + ((lms - sq(lmb)) / lms))",
+   "template": "(sq((lsig / C[0])) + ((lms - sq(lmb)) / lms))",
+   "constants": [
+    0.260652
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09305681885894501,
+   "rms": 0.055885062072250184,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((lq / 0.260512)) + ((sq(lms) - sq(lmb)) / lms))",
+   "template": "(sq((lq / C[0])) + ((sq(lms) - sq(lmb)) / lms))",
+   "constants": [
+    0.260512
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08466141537743288,
+   "rms": 0.05783722047549063,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((lsig / 0.3001)) + ((lms - (sq(lmb) - 0.143)) / lms))",
+   "template": "(sq((lsig / C[0])) + ((lms - (sq(lmb) - C[1])) / lms))",
+   "constants": [
+    0.3001,
+    0.143
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09402749873866045,
+   "rms": 0.055871741970872496,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((2.256 - lq)) + (((lsig - lmb) - sq((lmb + 0.379))) / lms))",
+   "template": "(sq((C[0] - lq)) + (((lsig - lmb) - sq((lmb + C[1]))) / lms))",
+   "constants": [
+    2.256,
+    0.379
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.04949653072526139,
+   "rms": 0.0606726075065778,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq((lsig / 0.260512)) * -0.017) + (sq((lsig / 0.260512)) + ((lms - sq(lmb)) / lms)))",
+   "template": "((sq((lsig / C[0])) * -C[1]) + (sq((lsig / C[2])) + ((lms - sq(lmb)) / lms)))",
+   "constants": [
+    0.260512,
+    0.017,
+    0.260512
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09302682898522241,
+   "rms": 0.05586300987775246,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((sq((lq / 0.299)) + ((lms - sq(lmb)) / lms)) + ((lms / (lgk * lms)) / exp(lms)))",
+   "template": "((sq((lq / C[0])) + ((lms - sq(lmb)) / lms)) + ((lms / (lgk * lms)) / exp(lms)))",
+   "constants": [
+    0.299
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.02029301390494964,
+   "rms": 0.05750807562683934,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((lsig + 0.260512)) + (((sq((lsig / 0.260652)) + ((lms - sq(lmb)) / lms)) / 0.260512) + ((lms - lmb) / lms)))",
+   "template": "(sq((lsig + C[0])) + (((sq((lsig / C[1])) + ((lms - sq(lmb)) / lms)) / C[2]) + ((lms - lmb) / lms)))",
+   "constants": [
+    0.260512,
+    0.260652,
+    0.260512
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.022791751286951656,
+   "rms": 0.060231624960601846,
+   "R1": false,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(sq((((lms / -0.8513) * lms) / 0.327072)) + ((lsig - sq(lmb)) / (log(((0.986 - log(lgk)) / (0.366 * lmb))) + lms)))",
+   "template": "(sq((((lms / -C[0]) * lms) / C[1])) + ((lsig - sq(lmb)) / (log(((C[2] - log(lgk)) / (C[3] * lmb))) + lms)))",
+   "constants": [
+    0.8513,
+    0.327072,
+    0.986,
+    0.366
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.03674187371448756,
+   "rms": 0.059942518197681524,
+   "R1": true,
+   "R2_of5": 4,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((-0.783417 * lrh) / lms) + lsig)",
+   "template": "(((-C[0] * lrh) / lms) + lsig)",
+   "constants": [
+    0.783417
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.01488380873768258,
+   "rms": 0.05736947139532984,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((-0.819219 * lrh) / lms) + exp(lq)) * lmb)",
+   "template": "((((-C[0] * lrh) / lms) + exp(lq)) * lmb)",
+   "constants": [
+    0.819219
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09872635087029336,
+   "rms": 0.05462704317740339,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((-0.893187 * lrh) / lms) + sq(exp(-0.248762))) * lmb)",
+   "template": "((((-C[0] * lrh) / lms) + sq(exp(-C[1]))) * lmb)",
+   "constants": [
+    0.893187,
+    0.248762
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.020947319764236583,
+   "rms": 0.055804351449480205,
+   "R1": true,
+   "R2_of5": 3,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((((-0.893187 + 0.053) * lrh) / lms) + exp(lq)) * lmb)",
+   "template": "(((((-C[0] + C[1]) * lrh) / lms) + exp(lq)) * lmb)",
+   "constants": [
+    0.893187,
+    0.053
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08094118912468717,
+   "rms": 0.05467040224964434,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lmb * ((((-0.903416 * lrh) / lms) + exp(-0.242344)) * sq(lmb)))",
+   "template": "(lmb * ((((-C[0] * lrh) / lms) + exp(-C[1])) * sq(lmb)))",
+   "constants": [
+    0.903416,
+    0.242344
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.05085956976063166,
+   "rms": 0.05586304523741649,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lmb * ((((-0.903416 * (lrh / 0.861)) / lms) + 0.974) * sq(lmb)))",
+   "template": "(lmb * ((((-C[0] * (lrh / C[1])) / lms) + C[2]) * sq(lmb)))",
+   "constants": [
+    0.903416,
+    0.861,
+    0.974
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.03670500195024262,
+   "rms": 0.05580253888960269,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((-0.9517 * lrh) / lms) + exp((lq / (0.431 + exp(-0.330072))))) * lmb)",
+   "template": "((((-C[0] * lrh) / lms) + exp((lq / (C[1] + exp(-C[2]))))) * lmb)",
+   "constants": [
+    0.9517,
+    0.431,
+    0.330072
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.02397974657971247,
+   "rms": 0.05522822895048896,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lmb * (((((-0.903416 * lrh) / lms) - 0.044) + exp((-0.242344 / 1.617))) * lmb))",
+   "template": "(lmb * (((((-C[0] * lrh) / lms) - C[1]) + exp((-C[2] / C[3]))) * lmb))",
+   "constants": [
+    0.903416,
+    0.044,
+    0.242344,
+    1.617
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07546626479876861,
+   "rms": 0.055781330355338596,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((log((0.618 + -1.586)) + ((((-0.825375 * lrh) / lms) + exp(-0.40332)) * lmb)) * lmb)",
+   "template": "((log((C[0] + -C[1])) + ((((-C[2] * lrh) / lms) + exp(-C[3])) * lmb)) * lmb)",
+   "constants": [
+    0.618,
+    1.586,
+    0.825375,
+    0.40332
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.027498367478192343,
+   "rms": 0.056095722754214615,
+   "R1": true,
+   "R2_of5": 3,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((((-0.9517 * lrh) / lms) + exp((sq((lq * lgk)) / (log(0.431) + -1.077)))) * lmb)",
+   "template": "((((-C[0] * lrh) / lms) + exp((sq((lq * lgk)) / (log(C[1]) + -C[2])))) * lmb)",
+   "constants": [
+    0.9517,
+    0.431,
+    1.077
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.05651263061138634,
+   "rms": 0.05585217121145757,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(0.812312 - (lrh / lms))",
+   "template": "(C[0] - (lrh / lms))",
+   "constants": [
+    0.812312
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09990842816794376,
+   "rms": 0.05608332089412242,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lrh / (lms + lms)) * lgk) + 0.61924)",
+   "template": "(((lrh / (lms + lms)) * lgk) + C[0])",
+   "constants": [
+    0.61924
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09999154991959569,
+   "rms": 0.05600413445215981,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lrh / (lms + lms)) * lgk) + tanh(0.7178))",
+   "template": "(((lrh / (lms + lms)) * lgk) + tanh(C[0]))",
+   "constants": [
+    0.7178
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09650395728818106,
+   "rms": 0.0560190807658909,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((lsig * lms) - (lrh * 0.749)) / tanh(lms))",
+   "template": "(((lsig * lms) - (lrh * C[0])) / tanh(lms))",
+   "constants": [
+    0.749
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.013014681323723298,
+   "rms": 0.0573057623910597,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "tanh((((lsig * lms) - (lrh * 0.736919)) / tanh(lms)))",
+   "template": "tanh((((lsig * lms) - (lrh * C[0])) / tanh(lms)))",
+   "constants": [
+    0.736919
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.06281058540722162,
+   "rms": 0.05679084871749662,
+   "R1": true,
+   "R2_of5": 3,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "tanh(max(-0.6624, (((lsig * lms) - (lrh * 0.736919)) / tanh(lms))))",
+   "template": "tanh(max(-C[0], (((lsig * lms) - (lrh * C[1])) / tanh(lms))))",
+   "constants": [
+    0.6624,
+    0.736919
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09838795476805706,
+   "rms": 0.0566613661765411,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(lsig, lms) - (lrh + lrh))",
+   "template": "(max(lsig, lms) - (lrh + lrh))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0979048739752234,
+   "rms": 0.057225123287313114,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(tanh(lsig), lms) - (lrh + lrh))",
+   "template": "(max(tanh(lsig), lms) - (lrh + lrh))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07461449842217183,
+   "rms": 0.05717061910877212,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(lsig, lms) - (min(lrh, 0.655678) + lrh))",
+   "template": "(max(lsig, lms) - (min(lrh, C[0]) + lrh))",
+   "constants": [
+    0.655678
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0979048739752234,
+   "rms": 0.0573528776792035,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(tanh(tanh(lsig)), lms) - (lrh + tanh(lrh)))",
+   "template": "(max(tanh(tanh(lsig)), lms) - (lrh + tanh(lrh)))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0796287739799979,
+   "rms": 0.056985718951471954,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(tanh(lsig), lms) - (lrh + tanh(tanh(tanh((lrh * lmb))))))",
+   "template": "(max(tanh(lsig), lms) - (lrh + tanh(tanh(tanh((lrh * lmb))))))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09548044385173038,
+   "rms": 0.05663943553132277,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(tanh(tanh(lsig)), lms) - (lrh + tanh(tanh(tanh((lrh * lmb))))))",
+   "template": "(max(tanh(tanh(lsig)), lms) - (lrh + tanh(tanh(tanh((lrh * lmb))))))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09548044385173038,
+   "rms": 0.05579309382623674,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(tanh(lsig), lms) - (lrh + max(tanh(tanh(tanh((lrh * lmb)))), 0.218)))",
+   "template": "(max(tanh(lsig), lms) - (lrh + max(tanh(tanh(tanh((lrh * lmb)))), C[0])))",
+   "constants": [
+    0.218
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09548044385173038,
+   "rms": 0.0566282436451896,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "max((((lms * ((lms + lms) * lsig)) - lrh) / 0.791), tanh(lgk))",
+   "template": "max((((lms * ((lms + lms) * lsig)) - lrh) / C[0]), tanh(lgk))",
+   "constants": [
+    0.791
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.04882108568607679,
+   "rms": 0.05751849299465858,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "max((((lms * ((lms + lms) * lsig)) - lrh) / 0.78626), (lms - lmb))",
+   "template": "max((((lms * ((lms + lms) * lsig)) - lrh) / C[0]), (lms - lmb))",
+   "constants": [
+    0.78626
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09952333332266416,
+   "rms": 0.0575441876285016,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "max((((lms * ((tanh(lms) + lms) * lsig)) - lrh) / 0.787873), (lms - lmb))",
+   "template": "max((((lms * ((tanh(lms) + lms) * lsig)) - lrh) / C[0]), (lms - lmb))",
+   "constants": [
+    0.787873
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09772169975186673,
+   "rms": 0.05765909418556136,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "max((((lms * ((lms + lms) * lsig)) - lrh) / 0.791), ((lms - min(lmb, lmb)) + -0.45))",
+   "template": "max((((lms * ((lms + lms) * lsig)) - lrh) / C[0]), ((lms - min(lmb, lmb)) + -C[1]))",
+   "constants": [
+    0.791,
+    0.45
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.04882108568607679,
+   "rms": 0.057502111256799444,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lrh * (lms + (lmb - (lmb / lms))))",
+   "template": "(lrh * (lms + (lmb - (lmb / lms))))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07296838533423355,
+   "rms": 0.06113008497960061,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lrh * (lms + ((lsig / lrh) - (lmb / lms))))",
+   "template": "(lrh * (lms + ((lsig / lrh) - (lmb / lms))))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": 0.060338673495752504,
+   "rms": 0.058028141112886046,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lrh * (lrh + ((tanh(0.997723) / lrh) - (lmb / lms))))",
+   "template": "(lrh * (lrh + ((tanh(C[0]) / lrh) - (lmb / lms))))",
+   "constants": [
+    0.997723
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0995228798008112,
+   "rms": 0.05488057114090192,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lrh * (lrh + ((tanh(tanh(lmb)) / lrh) - (lmb / lms))))",
+   "template": "(lrh * (lrh + ((tanh(tanh(lmb)) / lrh) - (lmb / lms))))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.04713042902063491,
+   "rms": 0.05463416003201467,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(tanh(lrh) * (lrh + ((tanh(tanh(lmb)) / lrh) - (lmb / lms))))",
+   "template": "(tanh(lrh) * (lrh + ((tanh(tanh(lmb)) / lrh) - (lmb / lms))))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08227556677273462,
+   "rms": 0.05454114923483657,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lrh * (tanh(tanh(lmb)) + ((tanh(tanh(lmb)) / lrh) - (lmb / lms))))",
+   "template": "(lrh * (tanh(tanh(lmb)) + ((tanh(tanh(lmb)) / lrh) - (lmb / lms))))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.06442540839018684,
+   "rms": 0.055596183340385325,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(tanh(lrh) * (tanh(tanh(lmb)) + ((tanh(tanh(lmb)) / lrh) - (lmb / lms))))",
+   "template": "(tanh(lrh) * (tanh(tanh(lmb)) + ((tanh(tanh(lmb)) / lrh) - (lmb / lms))))",
+   "constants": [],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09647872106880007,
+   "rms": 0.05556754225840808,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(tanh(lrh) * (lrh + ((tanh(tanh(lmb)) / max(lrh, tanh(-0.242164))) - (lmb / lms))))",
+   "template": "(tanh(lrh) * (lrh + ((tanh(tanh(lmb)) / max(lrh, tanh(-C[0]))) - (lmb / lms))))",
+   "constants": [
+    0.242164
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08227556677273462,
+   "rms": 0.054513261596268986,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(tanh(lrh) * (tanh(tanh(lmb)) + ((tanh(tanh(lmb)) / max(lrh, -0.283501)) - (lmb / lms))))",
+   "template": "(tanh(lrh) * (tanh(tanh(lmb)) + ((tanh(tanh(lmb)) / max(lrh, -C[0])) - (lmb / lms))))",
+   "constants": [
+    0.283501
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09647872106880007,
+   "rms": 0.055478085031307314,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(tanh(lrh) * (tanh(tanh(tanh(lmb))) + ((tanh(tanh(lmb)) / max(lrh, -0.283501)) - (lmb / lms))))",
+   "template": "(tanh(lrh) * (tanh(tanh(tanh(lmb))) + ((tanh(tanh(lmb)) / max(lrh, -C[0])) - (lmb / lms))))",
+   "constants": [
+    0.283501
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.07418421003946285,
+   "rms": 0.05511938503904111,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (-0.310384 / lms))",
+   "template": "(lsig + (-C[0] / lms))",
+   "constants": [
+    0.310384
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09866721589721472,
+   "rms": 0.061123468140327965,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (-0.296256 / tanh(lms)))",
+   "template": "(lsig + (-C[0] / tanh(lms)))",
+   "constants": [
+    0.296256
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.0875688295043392,
+   "rms": 0.06092348747319854,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (lmb * (-0.249503 / lms)))",
+   "template": "(lsig + (lmb * (-C[0] / lms)))",
+   "constants": [
+    0.249503
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09901897742562071,
+   "rms": 0.058296598374635515,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (lmb * (tanh(-0.256951) / lms)))",
+   "template": "(lsig + (lmb * (tanh(-C[0]) / lms)))",
+   "constants": [
+    0.256951
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09511851474685662,
+   "rms": 0.058383811462952975,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (lmb * (min(-0.249773, lms) / lms)))",
+   "template": "(lsig + (lmb * (min(-C[0], lms) / lms)))",
+   "constants": [
+    0.249773
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09807551645159696,
+   "rms": 0.058293098575696985,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + ((lmb * (-0.249773 / lms)) * (lms / lms)))",
+   "template": "(lsig + ((lmb * (-C[0] / lms)) * (lms / lms)))",
+   "constants": [
+    0.249773
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09807551645159696,
+   "rms": 0.05830863230624605,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(lsig, tanh((tanh(-0.165) - lq))) + (lmb * (-0.249503 / lms)))",
+   "template": "(max(lsig, tanh((tanh(-C[0]) - lq))) + (lmb * (-C[1] / lms)))",
+   "constants": [
+    0.165,
+    0.249503
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09901897742562071,
+   "rms": 0.05829369010246732,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (lmb * (-0.249773 / min(lms, tanh(((-1.203 + -1.615) / -1.228))))))",
+   "template": "(lsig + (lmb * (-C[0] / min(lms, tanh(((-C[1] + -C[2]) / -C[3]))))))",
+   "constants": [
+    0.249773,
+    1.203,
+    1.615,
+    1.228
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09807551645159696,
+   "rms": 0.05709162290568552,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(max(lsig, lsig) + (lmb * (-0.249773 / min(lms, max(1.723, max(lq, lms))))))",
+   "template": "(max(lsig, lsig) + (lmb * (-C[0] / min(lms, max(C[1], max(lq, lms))))))",
+   "constants": [
+    0.249773,
+    1.723
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09807551645159696,
+   "rms": 0.05830863230624605,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (lmb * (min(-0.249503, (lsig * (0.3157 - min((lmb / lrh), -1.594)))) / lms)))",
+   "template": "(lsig + (lmb * (min(-C[0], (lsig * (C[1] - min((lmb / lrh), -C[2])))) / lms)))",
+   "constants": [
+    0.249503,
+    0.3157,
+    1.594
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09901897742562071,
+   "rms": 0.05830206338709984,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "max((lsig + min((tanh(lsig) - tanh(lgk)), min(-0.326151, min(-0.484248, ((tanh((lrh / lgk)) / lms) * lmb))))), -2.859)",
+   "template": "max((lsig + min((tanh(lsig) - tanh(lgk)), min(-C[0], min(-C[1], ((tanh((lrh / lgk)) / lms) * lmb))))), -C[2])",
+   "constants": [
+    0.326151,
+    0.484248,
+    2.859
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.04554183843823334,
+   "rms": 0.05825265168561168,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(lsig + (-0.310364 / lms))",
+   "template": "(lsig + (-C[0] / lms))",
+   "constants": [
+    0.310364
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09867369295574147,
+   "rms": 0.061122555051805326,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "((tanh((lsig + (-0.3077 / lms))) * lmb) * lmb)",
+   "template": "((tanh((lsig + (-C[0] / lms))) * lmb) * lmb)",
+   "constants": [
+    0.3077
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08206216917265186,
+   "rms": 0.058893651637250584,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(tanh((max(lsig, tanh(0.042)) + (tanh(-0.3119) / tanh(lms)))) * lmb)",
+   "template": "(tanh((max(lsig, tanh(C[0])) + (tanh(-C[1]) / tanh(lms)))) * lmb)",
+   "constants": [
+    0.042,
+    0.3119
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08738078621256773,
+   "rms": 0.05911590758330102,
+   "R1": true,
+   "R2_of5": 0,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(tanh(((tanh(((lsig / lmb) + (-0.3119 / lms))) * lmb) - tanh(-0.024))) * lmb)",
+   "template": "(tanh(((tanh(((lsig / lmb) + (-C[0] / lms))) * lmb) - tanh(-C[1]))) * lmb)",
+   "constants": [
+    0.3119,
+    0.024
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09450489256733263,
+   "rms": 0.05906632900672303,
+   "R1": true,
+   "R2_of5": 1,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(((tanh(((tanh((lsig + (-0.3119 / lms))) * lmb) - tanh(-0.024))) * lmb) * lmb) * lmb)",
+   "template": "(((tanh(((tanh((lsig + (-C[0] / lms))) * lmb) - tanh(-C[1]))) * lmb) * lmb) * lmb)",
+   "constants": [
+    0.3119,
+    0.024
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.08088406365705847,
+   "rms": 0.05886814532054861,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  },
+  {
+   "expr": "(tanh((tanh(((tanh(((lsig / lmb) + (-0.3119 / lms))) * lmb) - tanh(-0.024))) * lmb)) * lmb)",
+   "template": "(tanh((tanh(((tanh(((lsig / lmb) + (-C[0] / lms))) * lmb) - tanh(-C[1]))) * lmb)) * lmb)",
+   "constants": [
+    0.3119,
+    0.024
+   ],
+   "entry": 3,
+   "variables": [
+    "lmb",
+    "lms",
+    "lrh",
+    "lsig",
+    "lgk",
+    "lq"
+   ],
+   "namespace": "exp(a) = np.exp(clip(a, -50, 50)); log(a) = ln|a|; sq = square; tanh; min/max = elementwise",
+   "hud_after": -0.09661470800252936,
+   "rms": 0.05890489177667463,
+   "R1": true,
+   "R2_of5": 2,
+   "R3": false,
+   "RED_TEAM_SURVIVOR": false
+  }
+ ]
+}

@@ -60,3 +60,13 @@ leads with the frozen word and gives the R1-R3 count beside it. Neither changes 
 
 **Stage 3** (G10b tilt, G10d ellipticals, and the G1 / G3 / G6 statement) is run on RED-TEAM SURVIVORS. If there are
 none, it is run on the five frozen survivors closest to the lines, and that is stated.
+
+## D3 (written after the full grade and red team had been seen; information only)
+
+- The fg-diagnostic survivors (D1) are put through the same R1-R3 checks (`srf2_redteam_dfg.py`). In R3, lsigs is
+  re-referenced along with the other mass-type features; fg is dimensionless and does not move. The shift table
+  gained `lsigs`, which no main-search expression uses, so the main red-team numbers are unchanged.
+- Stage 3 also prints the G10b proxy for every frozen survivor, not only the five chosen ones.
+- `survivors_<footing>.json` is written for the hold-out lane HLD1, at its request. This lane read no hold-out data.
+
+None of these changes a word.

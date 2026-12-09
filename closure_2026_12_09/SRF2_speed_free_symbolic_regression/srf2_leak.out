@@ -1,0 +1,37 @@
+SRF2; information only; adopts nothing; changes no gate word (G10c stays FAILS / FAILS); kappa = 1/2 and 5.41 FITTED; footings never pooled; no network
+
+== L1/L2 leak test on the 8 like-for-like features (105 HUD vs 175 SPARC galaxies)
+  feature  HUD 5/50/95            SPARC 5/50/95          AUC(HUD > SPARC)
+  lmb      0.70   1.17   1.56      0.32   1.67   3.20    0.265
+  lms     -0.07   0.35   0.73     -0.37   1.29   3.12    0.184
+  fg       0.71   0.84   0.93      0.07   0.47   0.85    0.908
+  lrh      0.26   0.48   0.76     -0.16   0.49   0.98    0.502
+  lsig     0.01   0.40   0.84      0.26   0.97   2.10    0.150
+  lsigs   -0.74  -0.42  -0.19     -0.32   0.59   1.99    0.032
+  lgk     -2.00  -1.61  -1.17     -1.75  -1.04   0.09    0.150
+  lq      -0.70  -0.46  -0.21     -0.98  -0.59  -0.32    0.718
+  L1 logistic 5-fold AUC on all 8: 0.981
+  shared identities (tight in BOTH samples: one recipe, so no sample label; listed, not removed):
+    -1.000 lsig +1.000 lgk: SD HUD 2.4e-16, SPARC 6.2e-16
+    +0.500 lmb -1.000 lrh -0.500 lsig: SD HUD 8.2e-17, SPARC 2.1e-16
+    +0.500 lmb -1.000 lrh -0.500 lgk: SD HUD 1.9e-16, SPARC 3.3e-16
+    -0.000 lmb -1.000 lsig +1.000 lgk: SD HUD 3.2e-16, SPARC 2.6e-16
+    +0.500 lms -1.000 lrh -0.500 lsigs: SD HUD 1.2e-16, SPARC 5.5e-16
+    +0.000 lms -1.000 lsig +1.000 lgk: SD HUD 5.7e-16, SPARC 3.6e-16
+    -0.000 fg -1.000 lsig +1.000 lgk: SD HUD 4.7e-16, SPARC 1.3e-15
+    +0.000 lrh -1.000 lsig +1.000 lgk: SD HUD 5.3e-16, SPARC 2.5e-16
+    -1.000 lsig -0.000 lsigs +1.000 lgk: SD HUD 6.3e-16, SPARC 1.9e-15
+    -1.000 lsig +1.000 lgk -0.000 lq: SD HUD 5.5e-16, SPARC 7.5e-15
+  round 1: 4 construction identities:
+    +0.290 fg +0.498 lsig +1.000 lq tight in HUD (SD 1.7e-03) vs 0.116; AUC 0.763
+    +0.290 fg +0.498 lgk +1.000 lq tight in HUD (SD 1.7e-03) vs 0.116; AUC 0.763
+    -0.598 lsig +0.096 lsigs -1.000 lq tight in HUD (SD 6.9e-03) vs 0.164; AUC 0.899
+    -0.096 lsigs +0.598 lgk +1.000 lq tight in HUD (SD 6.9e-03) vs 0.164; AUC 0.899
+  drop lsigs
+  round 2: 2 construction identities:
+    +0.290 fg +0.498 lsig +1.000 lq tight in HUD (SD 1.7e-03) vs 0.116; AUC 0.763
+    +0.290 fg +0.498 lgk +1.000 lq tight in HUD (SD 1.7e-03) vs 0.116; AUC 0.763
+  drop fg
+  construction identities found: 6; cleaned set ['lmb', 'lms', 'lrh', 'lsig', 'lgk', 'lq']; L1 AUC on it 0.977
+  (a high AUC from physics is not a leak and stays: A1 itself asks the correction to separate the samples)
+  LEAK-LIMITED by L2: False
