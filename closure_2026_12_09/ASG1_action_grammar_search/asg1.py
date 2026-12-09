@@ -32,7 +32,7 @@ P(f"ASG1 {SFX}; kappa = 1/2 and 5.41 FITTED; footings never pooled; adopts nothi
 G, MSUN, AU, PC, KPC, C = 6.6743e-11, 1.98892e30, 1.495978707e11, 3.0856775814913673e16, 3.0856775814913673e19, 299792458.0
 A0 = {"canonical": 9.3603e-11, "alt": 1.1312e-10}; FOOT = ("canonical", "alt")
 T_HOST = 9.078628914060305e-30           # GQS1 / NOGO2
-LMAX_PC = 272.6                           # JGS1's longest length
+LMAX_PC = 10 ** (76 / 16) * 1e3 * 1.495978707e11 / 3.0856775814913673e16   # JGS1's longest length k76 = 272.63 pc (D3)
 LINE_LAW, LINE_CT, LINE_A1 = 1e-3, 1e-15, 1e-4
 M_CLASS = dict(Sun=1.0, WB=1.5, P4=3e4, SP=1e10)   # Msun, stated in the criteria
 SHARE = 5.41
@@ -359,6 +359,7 @@ for f in FOOT:
     cnt = dict(total=0, stop_i=0, stop_ii=0, stop_iii=0, prov_ii=0, graded=0)
     per_carrier = {c: dict(total=0, stop_i=0, stop_ii=0, stop_iii=0, graded=0, best=None) for c in CARR}
     kill_i, kill_ii = {}, {}; groups = {}; ever_pass = set(); n_fb = 0
+    tie_parts = {}; opt_best = {}; together = {}
     for C in CARR:
         for F, E, W in itertools.product(FS, EXT[C], WS[C]):
             if STOP["flag"]: dump(CK, STATE); P("SIGTERM: checkpoint written"); sys.exit(143)
@@ -381,6 +382,14 @@ for f in FOOT:
                         if w == "PASSES": ever_pass.add(g)
                     if pc["best"] is None or (t[0], -t[1], -t[3]) > (pc["best"][0], -pc["best"][1], -pc["best"][3]): pc["best"] = list(t)
                     if (C, F, W, X, s, key, sc) == ("Q", "simple", (0.0, 0.0), "rules", 1, "Lstep", "25pc"): n_fb += 1
+                    rw = dict(zip(ROWS, row))
+                    if t == (10, 5, 2, 0):
+                        tk = f"{C}|{key}|W{W}|X {X}|s{s}" + (f"|hi==lo {sc[0] == sc[1]}" if key == "LG" else "")
+                        tie_parts[tk] = tie_parts.get(tk, 0) + 1
+                    ot = (t[0] + t[3], t[1], t[2], 0)          # information: every NOT GRADED read as PASSES
+                    if C not in opt_best or ot > tuple(opt_best[C]["tally"]): opt_best[C] = dict(tally=list(ot), example=f"{F} {E} W{W} X {X} s{s} {key} {sc}")
+                    for a_, b_ in (("G2", "G6"), ("G2", "G1"), ("G2", "G8"), ("G2", "G5"), ("G2", "G9")):
+                        if rw[a_] == "PASSES" and rw[b_] == "PASSES": together[f"{a_}&{b_}|{C}"] = together.get(f"{a_}&{b_}|{C}", 0) + 1
                     gk = "|".join(row)
                     if gk not in groups: groups[gk] = dict(row=dict(zip(ROWS, row)), tally=list(t), n=0, examples=[])
                     gr = groups[gk]; gr["n"] += 1
@@ -407,7 +416,17 @@ for f in FOOT:
           + " ".join(f"{k}:{v[0]}" for k, v in g["row"].items() if v != FRZ_ROW[k]))
     P(f"  rows that pass for no graded member: {never}")
     P(f"  WORD [{f}]: {word}  (beating groups {len(beats)}, tying groups {len(ties)}, tying members {sum(g['n'] for g in ties):,})")
-    STATE[f] = dict(n_formb_exact=n_fb, total=tot, funnel=cnt, per_carrier=per_carrier, kill_i=kill_i, kill_ii=kill_ii,
+    P(f"  tie composition: {tie_parts}")
+    P(f"  (information, post hoc) optimistic ceiling per carrier, NOT GRADED read as PASSES: {opt_best}")
+    P(f"  (information, post hoc) G2 passing together with: {together}")
+    # Pal 4 class-mass sensitivity (frozen: x/÷ 3) for the V and Gk mappings
+    sens = {}
+    for fac in (1 / 3, 1, 3):
+        M_CLASS["P4"] = 3e4 * fac
+        sens[f"{fac:.3g}"] = dict(V=[class_labels("V", al, f)["P4"] for al in (1e-7, 1e-6, 1e-5)], Gk=[class_labels("Gk", g, f)["P4"] for g in GSTAR])
+    M_CLASS["P4"] = 3e4
+    P(f"  Pal 4 mass x/÷3: effective P4 labels {sens}")
+    STATE[f] = dict(n_formb_exact=n_fb, tie_parts=tie_parts, optimistic=opt_best, together=together, p4_sensitivity=sens, total=tot, funnel=cnt, per_carrier=per_carrier, kill_i=kill_i, kill_ii=kill_ii,
                     groups=gl[:60], n_groups=len(gl), word=word, never=never, formb_tally=list(formb_t),
                     ties=[dict(tally=g["tally"], n=g["n"], examples=g["examples"]) for g in ties],
                     beats=[dict(tally=g["tally"], n=g["n"], row=g["row"], examples=g["examples"]) for g in beats])

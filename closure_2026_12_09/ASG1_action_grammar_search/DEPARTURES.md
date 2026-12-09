@@ -32,3 +32,13 @@ minus 5 GB"): the 157 GB line came from AFS1's six-worker setup and does not fit
 MB. Free disk measured at start: **143 GB** (`df -g /`), so the disk pause line is **138 GB**. The memory pause (< 20 %
 free) is unchanged, and a swap pause is added as asked: pause if swap used grows by more than 2 GB over its start value
 (5,715 MB at the measurement). One process only; if heavy workers were ever needed, the lane stops and reports first.
+
+## D3 (written AFTER the first full run's numbers were seen; disclosed)
+
+The first full run (main, 2 min, all controls passed, word TIES on both footings, 10,320 / 9,728 tying members) read
+G12 and G16 NOT GRADED for members at JGS1's longest length k76, because the code wrote the size bound as 272.6 pc
+while k76 itself is 272.63 pc. The criteria's bound is JGS1's own longest length, so the code now uses k76's value.
+This can only add k76 members to the groups they would otherwise join (it moved them from 9/5/1/2). Added at the same
+time, labelled information and post hoc: the tie composition by axis, an optimistic ceiling per carrier (every NOT
+GRADED read as PASSES), the rows passing together with G2, and the Pal 4 class-mass sensitivity x/÷3 that the criteria
+asked to be printed. No filter, line or grader changed. The first run's log is kept as `run_main_first.log`.
