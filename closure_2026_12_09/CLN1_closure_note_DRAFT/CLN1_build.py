@@ -53,7 +53,7 @@ LANES = {
                                          "HLD1_holdout_survivor_test/RESULT.md", "RAW13b_g13a_slope_and_emissivity/RESULT.md",
                                          "RAW13b_g13a_slope_and_emissivity/DEPARTURES.md"]),
 }
-KIT = ["README_FOR_READERS.md", "CLN1_sources.py", "CLN1_pin.txt", "CLN1_facts.json", MAC, TEX, "CLN1_build.py", "CLN1_audit.py"]
+KIT = ["README_FOR_READERS.md", "KIDS_ACKNOWLEDGEMENTS.md", "CLN1_sources.py", "CLN1_pin.txt", "CLN1_facts.json", MAC, TEX, "CLN1_build.py", "CLN1_audit.py"]
 ARCHIVED = KIT + [pre + n for pre, (_, ns) in LANES.items() for n in ns]
 
 
@@ -91,11 +91,18 @@ def build_zip():
 
 TOK = [("->", r"\ensuremath{\to}"), ("<=", r"\ensuremath{\le}"), (">=", r"\ensuremath{\ge}"), ("+-", r"\ensuremath{\pm}"), ("±", r"\ensuremath{\pm}"),
        ("–", "--"), ("−", "-"), ("<", r"\ensuremath{<}"), (">", r"\ensuremath{>}"), ("|", r"\ensuremath{|}"), ("&", r"\&"), ("%", r"\%"),
-       ("$", r"\$"), ("#", r"\#"), ("_", r"\_"), ("{", r"\{"), ("}", r"\}"), ("~", r"\ensuremath{\sim}"), ("^", r"\^{}"), ("\\", r"\textbackslash{}")]
+       ("$", r"\$"), ("#", r"\#"), ("_", r"\_"), ("{", r"\{"), ("}", r"\}"), ("~", r"\ensuremath{\sim}"), ("^", r"\^{}"), ("\\", r"\textbackslash{}"),
+       ("\u00f6", r"\"{o}"), ("\u039b", r"\ensuremath{\Lambda}")]
 TOKRX = re.compile("|".join(re.escape(a) for a, _ in TOK)); TOKMAP = dict(TOK)
 
 
+URLRX = re.compile(r"(?:https?://|\b10\.\d{4,9}/)\S+?(?=[,;)]?(?:\s|$))")   # URLs and bare DOIs, kept verbatim
+
+
 def esc(s):
+    if URLRX.search(s):                                                              # URLs typeset with \url (line breaks)
+        parts = URLRX.split(s); urls = URLRX.findall(s)
+        return "".join(esc(p) + (r"\url{" + u + "}" if i < len(urls) else "") for i, (p, u) in enumerate(zip(parts, urls + [""])))
     s = re.sub(r"\b(\d{4})-(\d\d)-(\d\d)", "\\1\x04\\2\x04\\3", s)                         # dates keep their hyphens
     s = s.replace("+-", "\x05")                                                      # plus-minus before the minus rules
     s = re.sub(r"\^(-?\d+)", lambda m: "\x06" + m.group(1) + "\x07", s)                 # s^-2 -> s^{-2}

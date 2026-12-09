@@ -1,8 +1,12 @@
-# CLN1 kit: a closing note on form B's gate table (state of 2026-12-09, version 3)
+# CLN1 kit: a closing note on form B's gate table (state of 2026-12-09, version 3.1)
 
 Title: "A Closed Gate Table for a Dark-Energy-Scaled Acceleration Law: Ten Passes, Five Named Fails, Two Undecided, and
 the Data That Decide Them". Carl, 2026-12-09: "okay commit this work and write a paper on it".
 
+- **Version 3.1 (BUILD ONLY, NOT PUBLISHED; Carl: "Add it first"):** adds an Acknowledgements section with the KiDS
+  statements and the citation paragraphs the survey requires, read as facts from `KIDS_ACKNOWLEDGEMENTS.md` (copied
+  verbatim from the KiDS web pages on 2026-12-09; no data fetched), and the release papers in the references; the
+  "not on the record" caveat is gone. Pin origin `752dfe1add`. Words and tally unchanged.
 - **Version 3 (BUILD ONLY, NOT PUBLISHED; Carl: "we need the final closure in a zenodo paper to get a doi"):** re-pinned to
   origin `54228385eb` (includes Carl's decision 2026-12-09d adopting PRX1 addendum A2 with rule EC, read from its file). Adds RAW_CUBE (AGC 114905 from the raw VLA cube, with Carl's D7 flux decision), RAW13b, the
   MECH_SYNTH / MECH_AUDIT mutation search and the verdict of FINAL_THEORY_2026_12_09.md, the cube in the deciders table,
@@ -14,7 +18,7 @@ the Data That Decide Them". Carl, 2026-12-09: "okay commit this work and write a
   gate word and the tally (10 / 5 / 2) are unchanged. Version 1 (pin `c990f88f26`, kit commit `4dc4dcbca2`) stays
   recoverable from git.
 - **Pin:** every number and word in the note is a macro read by `CLN1_sources.py` from committed record files at origin
-  `54228385eb` (`CLN1_pin.txt`): by key from JSON files, by one regular-expression group from Markdown files (each
+  `752dfe1add` (`CLN1_pin.txt`): by key from JSON files, by one regular-expression group from Markdown files (each
   pattern must match exactly as often as stated). Commit hashes typed in the note are checked to be ancestors of the pin.
 - **Sources:** FRZ1 closure sheet, LFX1, Carl's decisions 2026-12-08c, 2026-12-09 (survivor rule and addendum),
   2026-12-09b (PRX1 adopted), PRX1 and addendum A1, DPS1, KLG1, KLC1, EHS1 and correction C1, FRD1, and the DeepSeek
@@ -40,8 +44,6 @@ Order (from the repository root):
 - Expected dates of external releases. The windows quoted come from `CLOSURE_ROUTE.md`, which takes them from an
   uncommitted planning note; FRIDA II's "about 2027 (inferred)" comes from PRX1 addendum A1, which takes it from a report
   not on the record. Gaia DR5 and the Pal 4 data have no date on record.
-- The KiDS-Legacy acknowledgement statement and release citations (the survey asks for them; KLG1 and KLC1 say so).
-  They are not on the record and no fetch was made. **They must be added before publication.**
 
 **Publish kit (NOT RUN):**
 - `CLN1_zenodo_metadata.json`: a NEW standalone record, related to DLN1 (10.5281/zenodo.24982789) and the registered
