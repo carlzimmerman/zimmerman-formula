@@ -1,0 +1,197 @@
+EFE solve (X2's) canonical noclu: y_e 7.814e-04 iters 371 last change 9.9e-10 [13 s]
+EFE solve (X2's) alt noclu: y_e 6.466e-04 iters 402 last change 9.8e-10 [13 s]
+
+=== STEP 0: reproduction of X2 (C0, C*, terciles) and F1 PRIMARY with the record's code ===
+  C0 can h0672: MID 1.9628 s_jk 0.1313 s_tot 0.1788 (Z +7.33)  OUT 1.0183  | X2 JSON MID 1.6758 s_tot 0.2423
+  C* can h0672: MID 1.9220 s_jk 0.1284 s_tot 0.1749 (Z +5.27)  OUT 0.9999  | X2 JSON MID 1.6403 s_tot 0.2371
+  C0 can h0686: MID 2.0166 s_jk 0.1274 s_tot 0.1760 (Z +7.98)  OUT 1.0273  | X2 JSON MID 1.7198 s_tot 0.2711
+  C* can h0686: MID 1.9755 s_jk 0.1247 s_tot 0.1723 (Z +5.66)  OUT 1.0092  | X2 JSON MID 1.6840 s_tot 0.2654
+  C0 alt h0672: MID 1.8030 s_jk 0.1207 s_tot 0.1643 (Z +6.65)  OUT 0.9329  | X2 JSON MID 1.5396 s_tot 0.2226
+  C* alt h0672: MID 1.7628 s_jk 0.1178 s_tot 0.1605 (Z +4.75)  OUT 0.9155  | X2 JSON MID 1.5046 s_tot 0.2176
+  C0 alt h0686: MID 1.8523 s_jk 0.1171 s_tot 0.1618 (Z +7.28)  OUT 0.9411  | X2 JSON MID 1.5798 s_tot 0.2491
+  C* alt h0686: MID 1.8118 s_jk 0.1144 s_tot 0.1581 (Z +5.13)  OUT 0.9239  | X2 JSON MID 1.5446 s_tot 0.2435
+K0 FAIL max|X2 code on X2 npz - X2 JSON / F1 JSON| over C0, C*, terciles, F1 PRIMARY: 3.1e+00 (236 numbers) <= 1e-4
+K1 PASS my replay vs X2 npz: max|diff| D/Dx/DRR/E 0.0e+00; names equal True <= 1e-9 x max|D|
+model predictions C0 and C* built for 4 cells [53 s]
+K2 PASS sigma_boot(D = 2P) 0.0e+00; synthetic sigma_boot/(sample sigma/sqrt n) 0.966 (vs population sigma 0.882; the draw's sample sigma is 0.2741 for population 0.3) <= 1e-12; within 10 %
+K4 PASS finite-difference vs gradient (group 3, alpha1) rel 8.7e-15; stored leakP = templates x coefficients 0.0e+00 (scale 3.22e+00) <= 1e-6; <= 1e-9 rel
+
+=== STEP 1: calibration (all 326 clusters; C* model; boost convention unless stated) ===
+global leakage: alpha1 -0.0062+-0.0036  alpha2 +0.0086+-0.0038  c1 +2.2e-05  c2 +1.8e-05
+  can h0672 MID  : leak LK-P t +0.0004+-0.0003 x +0.0008 | LK-T t +0.0204 x -0.0048 | PSF pattern (alpha=1) t -0.022 x +0.038
+       cross A_x +0.0250 (jk 0.1231, rotated noise 0.1111, p 0.830) -> excess s_x 0.0000;  R-R -0.1162 (noise 0.1044) -> s_RR 0.0510;  random-point raw t -0.0045 (Z -0.09) x -0.0319 (Z -0.69)
+       sigma: jk 0.1284 boot 0.1208 rotated-noise(t) 0.1105 (mean +0.0074)
+  can h0672 OUTER: leak LK-P t +0.0005+-0.0005 x -0.0000 | LK-T t +0.0779 x +0.0088 | PSF pattern (alpha=1) t +0.042 x +0.068
+       cross A_x -0.0501 (jk 0.0763, rotated noise 0.0709, p 0.435) -> excess s_x 0.0000;  R-R +0.1361 (noise 0.0541) -> s_RR 0.1249;  random-point raw t +0.0278 (Z +0.86) x +0.0217 (Z +0.74)
+       sigma: jk 0.0858 boot 0.0881 rotated-noise(t) 0.0754 (mean -0.0036)
+  can h0686 MID  : leak LK-P t +0.0004+-0.0003 x +0.0008 | LK-T t +0.0225 x -0.0046 | PSF pattern (alpha=1) t -0.020 x +0.042
+       cross A_x +0.0304 (jk 0.1273, rotated noise 0.1112, p 0.790) -> excess s_x 0.0000;  R-R -0.1150 (noise 0.1082) -> s_RR 0.0389;  random-point raw t -0.0126 (Z -0.25) x -0.0255 (Z -0.54)
+       sigma: jk 0.1247 boot 0.1228 rotated-noise(t) 0.1129 (mean +0.0062)
+  can h0686 OUTER: leak LK-P t +0.0005+-0.0005 x -0.0001 | LK-T t +0.0815 x +0.0094 | PSF pattern (alpha=1) t +0.038 x +0.069
+       cross A_x -0.0419 (jk 0.0712, rotated noise 0.0692, p 0.535) -> excess s_x 0.0000;  R-R +0.1210 (noise 0.0549) -> s_RR 0.1078;  random-point raw t +0.0382 (Z +1.17) x +0.0146 (Z +0.49)
+       sigma: jk 0.0815 boot 0.0890 rotated-noise(t) 0.0750 (mean -0.0031)
+  alt h0672 MID  : leak LK-P t +0.0003+-0.0003 x +0.0007 | LK-T t +0.0187 x -0.0044 | PSF pattern (alpha=1) t -0.020 x +0.035
+       cross A_x +0.0229 (jk 0.1129, rotated noise 0.1019, p 0.830) -> excess s_x 0.0000;  R-R -0.1065 (noise 0.0957) -> s_RR 0.0468;  random-point raw t -0.0042 (Z -0.09) x -0.0293 (Z -0.69)
+       sigma: jk 0.1178 boot 0.1109 rotated-noise(t) 0.1013 (mean +0.0067)
+  alt h0672 OUTER: leak LK-P t +0.0004+-0.0005 x -0.0000 | LK-T t +0.0713 x +0.0081 | PSF pattern (alpha=1) t +0.038 x +0.062
+       cross A_x -0.0458 (jk 0.0699, rotated noise 0.0649, p 0.435) -> excess s_x 0.0000;  R-R +0.1246 (noise 0.0495) -> s_RR 0.1144;  random-point raw t +0.0254 (Z +0.86) x +0.0198 (Z +0.74)
+       sigma: jk 0.0785 boot 0.0807 rotated-noise(t) 0.0691 (mean -0.0033)
+  alt h0686 MID  : leak LK-P t +0.0003+-0.0003 x +0.0007 | LK-T t +0.0206 x -0.0042 | PSF pattern (alpha=1) t -0.018 x +0.039
+       cross A_x +0.0279 (jk 0.1167, rotated noise 0.1020, p 0.790) -> excess s_x 0.0000;  R-R -0.1055 (noise 0.0993) -> s_RR 0.0357;  random-point raw t -0.0116 (Z -0.25) x -0.0234 (Z -0.54)
+       sigma: jk 0.1144 boot 0.1127 rotated-noise(t) 0.1035 (mean +0.0057)
+  alt h0686 OUTER: leak LK-P t +0.0004+-0.0005 x -0.0000 | LK-T t +0.0747 x +0.0086 | PSF pattern (alpha=1) t +0.034 x +0.064
+       cross A_x -0.0383 (jk 0.0652, rotated noise 0.0634, p 0.535) -> excess s_x 0.0000;  R-R +0.1107 (noise 0.0503) -> s_RR 0.0987;  random-point raw t +0.0349 (Z +1.17) x +0.0134 (Z +0.49)
+       sigma: jk 0.0746 boot 0.0815 rotated-noise(t) 0.0686 (mean -0.0028)
+  analytic shape noise can h0672: MID nan (rotations t 0.1105 x 0.1111; jackknife t 0.1284 x 0.1231)  OUTER nan (rotations t 0.0754 x 0.0709; jackknife t 0.0858 x 0.0763)
+  analytic shape noise can h0686: MID nan (rotations t 0.1129 x 0.1112; jackknife t 0.1247 x 0.1273)  OUTER nan (rotations t 0.0750 x 0.0692; jackknife t 0.0815 x 0.0712)
+  analytic shape noise alt h0672: MID nan (rotations t 0.1013 x 0.1019; jackknife t 0.1178 x 0.1129)  OUTER nan (rotations t 0.0691 x 0.0649; jackknife t 0.0785 x 0.0699)
+  analytic shape noise alt h0686: MID nan (rotations t 0.1035 x 0.1020; jackknife t 0.1144 x 0.1167)  OUTER nan (rotations t 0.0686 x 0.0634; jackknife t 0.0746 x 0.0652)
+  cross-shear profile h0672: chi2 6.70 / 8 vs rotation covariance (Hartlap 0.955), p 0.570; stack/sigma -1.59 +0.27 -1.29 +0.02 +1.56 -0.81 -0.16 -0.75
+  cross-shear profile h0686: chi2 6.29 / 8 vs rotation covariance (Hartlap 0.955), p 0.615; stack/sigma -1.59 -0.50 -1.14 +0.67 +1.13 -0.81 +0.05 -0.76
+
+=== STEP 2: Z_MID and Z_OUT under the three treatments (STAT = max(boot, jk); CAL = calibrated; CONS = X2's (e)) ===
+-- C* model, boost convention  [GRADED]
+  can h0672 MID  : A 1.922 | STAT +-0.128 Z +7.18 | CAL A 1.922 +-0.138 Z +6.67 | CONS +-0.175 Z +5.27
+  can h0672 OUTER: A 1.000 | STAT +-0.088 Z -0.00 | CAL A 0.999 +-0.153 Z -0.00 | CONS +-0.168 Z -0.00
+  can h0686 MID  : A 1.976 | STAT +-0.125 Z +7.82 | CAL A 1.975 +-0.131 Z +7.47 | CONS +-0.172 Z +5.66
+  can h0686 OUTER: A 1.009 | STAT +-0.089 Z +0.10 | CAL A 1.009 +-0.140 Z +0.06 | CONS +-0.152 Z +0.06
+  alt h0672 MID  : A 1.763 | STAT +-0.118 Z +6.47 | CAL A 1.763 +-0.127 Z +6.02 | CONS +-0.160 Z +4.75
+  alt h0672 OUTER: A 0.916 | STAT +-0.081 Z -1.05 | CAL A 0.915 +-0.140 Z -0.61 | CONS +-0.154 Z -0.55
+  alt h0686 MID  : A 1.812 | STAT +-0.114 Z +7.09 | CAL A 1.811 +-0.120 Z +6.77 | CONS +-0.158 Z +5.13
+  alt h0686 OUTER: A 0.924 | STAT +-0.082 Z -0.93 | CAL A 0.923 +-0.128 Z -0.60 | CONS +-0.139 Z -0.55
+-- C* model, clip convention
+  can h0672 MID  : A 1.880 | STAT +-0.126 Z +7.01 | CAL A 1.880 +-0.135 Z +6.50 | CONS +-0.171 Z +5.14
+  can h0672 OUTER: A 0.980 | STAT +-0.086 Z -0.23 | CAL A 0.980 +-0.150 Z -0.13 | CONS +-0.165 Z -0.12
+  can h0686 MID  : A 1.932 | STAT +-0.122 Z +7.64 | CAL A 1.932 +-0.128 Z +7.29 | CONS +-0.169 Z +5.53
+  can h0686 OUTER: A 0.989 | STAT +-0.087 Z -0.13 | CAL A 0.989 +-0.137 Z -0.08 | CONS +-0.149 Z -0.07
+  alt h0672 MID  : A 1.725 | STAT +-0.115 Z +6.28 | CAL A 1.724 +-0.124 Z +5.83 | CONS +-0.157 Z +4.61
+  alt h0672 OUTER: A 0.898 | STAT +-0.079 Z -1.29 | CAL A 0.897 +-0.137 Z -0.75 | CONS +-0.151 Z -0.68
+  alt h0686 MID  : A 1.772 | STAT +-0.112 Z +6.90 | CAL A 1.772 +-0.117 Z +6.58 | CONS +-0.155 Z +4.99
+  alt h0686 OUTER: A 0.905 | STAT +-0.080 Z -1.18 | CAL A 0.905 +-0.125 Z -0.76 | CONS +-0.136 Z -0.69
+-- C0 model, boost convention
+  can h0672 MID  : A 1.963 | STAT +-0.131 Z +7.33 | CAL A 1.962 +-0.141 Z +6.82 | CONS +-0.179 Z +5.39
+  can h0672 OUTER: A 1.018 | STAT +-0.090 Z +0.20 | CAL A 1.018 +-0.156 Z +0.11 | CONS +-0.171 Z +0.11
+  can h0686 MID  : A 2.017 | STAT +-0.127 Z +7.98 | CAL A 2.016 +-0.133 Z +7.61 | CONS +-0.176 Z +5.78
+  can h0686 OUTER: A 1.027 | STAT +-0.091 Z +0.30 | CAL A 1.027 +-0.142 Z +0.19 | CONS +-0.154 Z +0.18
+  alt h0672 MID  : A 1.803 | STAT +-0.121 Z +6.65 | CAL A 1.803 +-0.130 Z +6.18 | CONS +-0.164 Z +4.89
+  alt h0672 OUTER: A 0.933 | STAT +-0.082 Z -0.82 | CAL A 0.932 +-0.143 Z -0.47 | CONS +-0.157 Z -0.43
+  alt h0686 MID  : A 1.852 | STAT +-0.117 Z +7.28 | CAL A 1.852 +-0.123 Z +6.94 | CONS +-0.162 Z +5.27
+  alt h0686 OUTER: A 0.941 | STAT +-0.083 Z -0.71 | CAL A 0.941 +-0.130 Z -0.46 | CONS +-0.141 Z -0.42
+-- C0 model, clip convention
+  can h0672 MID  : A 1.920 | STAT +-0.128 Z +7.16 | CAL A 1.920 +-0.138 Z +6.64 | CONS +-0.175 Z +5.26
+  can h0672 OUTER: A 0.998 | STAT +-0.088 Z -0.02 | CAL A 0.998 +-0.153 Z -0.01 | CONS +-0.168 Z -0.01
+  can h0686 MID  : A 1.973 | STAT +-0.125 Z +7.80 | CAL A 1.972 +-0.131 Z +7.44 | CONS +-0.172 Z +5.65
+  can h0686 OUTER: A 1.007 | STAT +-0.089 Z +0.08 | CAL A 1.006 +-0.139 Z +0.04 | CONS +-0.151 Z +0.04
+  alt h0672 MID  : A 1.764 | STAT +-0.118 Z +6.47 | CAL A 1.764 +-0.127 Z +6.00 | CONS +-0.161 Z +4.75
+  alt h0672 OUTER: A 0.915 | STAT +-0.081 Z -1.06 | CAL A 0.914 +-0.140 Z -0.61 | CONS +-0.154 Z -0.55
+  alt h0686 MID  : A 1.812 | STAT +-0.115 Z +7.08 | CAL A 1.812 +-0.120 Z +6.76 | CONS +-0.158 Z +5.13
+  alt h0686 OUTER: A 0.922 | STAT +-0.081 Z -0.95 | CAL A 0.922 +-0.128 Z -0.61 | CONS +-0.139 Z -0.56
+
+=== STEP 3: mass trend (catalogue MGAS500, the record's proxy) ===
+quintile edges [4.37, 8.83, 14.58, 26.3] e12 Msun; tercile edges [7.37, 17.31] e12 (step at M_T 7.370e+12); pivot 1.167e+13
+K3 PASS synthetic S1/S2 with the statistic's weights: max chi2 7.8e-30, max|param - true| 2.2e-16 chi2 <= 1e-10, params <= 1e-8
+noise rule: max quintile sigma_STAT,MID over 4 cells = 0.530 (line 0.40) -> graded binning: terciles
+-- quintiles can h0672
+   bin 1 n  65 median Mgas500 1.51e+12: MID 2.231 (CAL 2.231) STAT +-0.530 CAL Z +1.00 CONS Z +0.90 | OUT 0.798 (CAL 0.793) STAT +-0.350 CAL Z -0.59 | A_x MID -0.661 (noise 0.475)
+   bin 2 n  65 median Mgas500 6.59e+12: MID 1.596 (CAL 1.595) STAT +-0.270 CAL Z +1.30 CONS Z +1.13 | OUT 0.388 (CAL 0.387) STAT +-0.205 CAL Z -2.98 | A_x MID +0.436 (noise 0.231)
+   bin 3 n  65 median Mgas500 1.16e+13: MID 1.701 (CAL 1.700) STAT +-0.270 CAL Z +1.97 CONS Z +1.66 | OUT 1.091 (CAL 1.090) STAT +-0.201 CAL Z +0.28 | A_x MID +0.326 (noise 0.229)
+   bin 4 n  65 median Mgas500 1.87e+13: MID 1.678 (CAL 1.678) STAT +-0.249 CAL Z +2.72 CONS Z +2.45 | OUT 1.208 (CAL 1.211) STAT +-0.131 CAL Z +1.14 | A_x MID -0.117 (noise 0.199)
+   bin 5 n  66 median Mgas500 3.87e+13: MID 2.490 (CAL 2.490) STAT +-0.193 CAL Z +6.05 CONS Z +4.64 | OUT 1.401 (CAL 1.401) STAT +-0.136 CAL Z +2.69 | A_x MID -0.136 (noise 0.158)
+   MID   CAL : chi2 S0 11.78 S1 7.09 (b +0.671) S2 10.74 (lo 1.693 hi 2.057) | dchi2 S1 4.69 S2 1.04 | preferred S1 | Z_lightest +2.28
+   MID   STAT: chi2 S0 11.81 S1 7.09 (b +0.665) S2 10.74 (lo 1.687 hi 2.054) | dchi2 S1 4.72 S2 1.08 | preferred S1 | Z_lightest +2.32
+   MID   CONS: chi2 S0 4.62 S1 2.39 (b +0.891) S2 4.40 (lo 1.626 hi 1.955) | dchi2 S1 2.23 S2 0.22 | preferred S1 | Z_lightest +0.90
+   OUTER CAL : chi2 S0 16.02 S1 5.76 (b +0.789) S2 5.04 (lo 0.297 hi 1.239) | dchi2 S1 10.26 S2 10.98 | preferred S2 | Z_lightest -0.46
+   OUTER STAT: chi2 S0 18.30 S1 5.82 (b +0.757) S2 5.09 (lo 0.329 hi 1.250) | dchi2 S1 12.48 S2 13.20 | preferred S2 | Z_lightest -0.58
+   OUTER CONS: chi2 S0 11.25 S1 3.45 (b +0.803) S2 2.75 (lo 0.285 hi 1.267) | dchi2 S1 7.80 S2 8.51 | preferred S2 | Z_lightest -0.43
+-- quintiles can h0686
+   bin 1 n  65 median Mgas500 1.51e+12: MID 2.373 (CAL 2.374) STAT +-0.522 CAL Z +1.03 CONS Z +0.94 | OUT 0.720 (CAL 0.716) STAT +-0.382 CAL Z -0.74 | A_x MID -0.678 (noise 0.483)
+   bin 2 n  65 median Mgas500 6.59e+12: MID 1.644 (CAL 1.643) STAT +-0.269 CAL Z +1.45 CONS Z +1.29 | OUT 0.423 (CAL 0.422) STAT +-0.206 CAL Z -2.80 | A_x MID +0.421 (noise 0.229)
+   bin 3 n  65 median Mgas500 1.16e+13: MID 1.671 (CAL 1.670) STAT +-0.275 CAL Z +2.23 CONS Z +1.75 | OUT 1.065 (CAL 1.064) STAT +-0.212 CAL Z +0.20 | A_x MID +0.263 (noise 0.233)
+   bin 4 n  65 median Mgas500 1.87e+13: MID 1.782 (CAL 1.783) STAT +-0.254 CAL Z +3.08 CONS Z +2.83 | OUT 1.244 (CAL 1.247) STAT +-0.136 CAL Z +1.05 | A_x MID -0.085 (noise 0.205)
+   bin 5 n  66 median Mgas500 3.87e+13: MID 2.529 (CAL 2.529) STAT +-0.206 CAL Z +5.93 CONS Z +4.94 | OUT 1.433 (CAL 1.432) STAT +-0.133 CAL Z +2.84 | A_x MID -0.062 (noise 0.167)
+   MID   CAL : chi2 S0 11.03 S1 7.31 (b +0.607) S2 10.36 (lo 1.783 hi 2.075) | dchi2 S1 3.72 S2 0.67 | preferred S1 | Z_lightest +2.60
+   MID   STAT: chi2 S0 11.03 S1 7.31 (b +0.603) S2 10.35 (lo 1.781 hi 2.074) | dchi2 S1 3.72 S2 0.68 | preferred S1 | Z_lightest +2.63
+   MID   CONS: chi2 S0 4.84 S1 2.13 (b +0.955) S2 4.57 (lo 1.658 hi 2.010) | dchi2 S1 2.71 S2 0.26 | preferred S1 | Z_lightest +0.94
+   OUTER CAL : chi2 S0 16.82 S1 4.47 (b +0.853) S2 4.46 (lo 0.281 hi 1.284) | dchi2 S1 12.34 S2 12.36 | preferred S2 | Z_lightest -0.63
+   OUTER STAT: chi2 S0 18.86 S1 4.49 (b +0.834) S2 4.49 (lo 0.288 hi 1.284) | dchi2 S1 14.36 S2 14.37 | preferred S2 | Z_lightest -0.73
+   OUTER CONS: chi2 S0 10.98 S1 2.99 (b +0.793) S2 2.59 (lo 0.329 hi 1.290) | dchi2 S1 7.99 S2 8.39 | preferred S2 | Z_lightest -0.68
+-- quintiles alt h0672
+   bin 1 n  65 median Mgas500 1.51e+12: MID 2.038 (CAL 2.038) STAT +-0.484 CAL Z +0.92 CONS Z +0.83 | OUT 0.728 (CAL 0.724) STAT +-0.320 CAL Z -0.86 | A_x MID -0.604 (noise 0.434)
+   bin 2 n  65 median Mgas500 6.59e+12: MID 1.461 (CAL 1.460) STAT +-0.247 CAL Z +1.10 CONS Z +0.96 | OUT 0.355 (CAL 0.354) STAT +-0.188 CAL Z -3.44 | A_x MID +0.399 (noise 0.211)
+   bin 3 n  65 median Mgas500 1.16e+13: MID 1.559 (CAL 1.558) STAT +-0.247 CAL Z +1.72 CONS Z +1.44 | OUT 0.998 (CAL 0.998) STAT +-0.184 CAL Z -0.01 | A_x MID +0.299 (noise 0.210)
+   bin 4 n  65 median Mgas500 1.87e+13: MID 1.540 (CAL 1.540) STAT +-0.229 CAL Z +2.36 CONS Z +2.13 | OUT 1.107 (CAL 1.109) STAT +-0.120 CAL Z +0.65 | A_x MID -0.107 (noise 0.183)
+   bin 5 n  66 median Mgas500 3.87e+13: MID 2.292 (CAL 2.292) STAT +-0.177 CAL Z +5.69 CONS Z +4.37 | OUT 1.287 (CAL 1.286) STAT +-0.125 CAL Z +2.09 | A_x MID -0.125 (noise 0.146)
+   MID   CAL : chi2 S0 11.97 S1 7.14 (b +0.624) S2 10.88 (lo 1.547 hi 1.889) | dchi2 S1 4.83 S2 1.09 | preferred S1 | Z_lightest +2.10
+   MID   STAT: chi2 S0 12.00 S1 7.15 (b +0.618) S2 10.87 (lo 1.542 hi 1.887) | dchi2 S1 4.85 S2 1.13 | preferred S1 | Z_lightest +2.14
+   MID   CONS: chi2 S0 4.68 S1 2.41 (b +0.826) S2 4.45 (lo 1.487 hi 1.795) | dchi2 S1 2.28 S2 0.23 | preferred S1 | Z_lightest +0.83
+   OUTER CAL : chi2 S0 16.19 S1 5.77 (b +0.727) S2 5.10 (lo 0.271 hi 1.136) | dchi2 S1 10.42 S2 11.09 | preferred S2 | Z_lightest -0.67
+   OUTER STAT: chi2 S0 18.48 S1 5.84 (b +0.698) S2 5.15 (lo 0.300 hi 1.146) | dchi2 S1 12.65 S2 13.33 | preferred S2 | Z_lightest -0.85
+   OUTER CONS: chi2 S0 11.37 S1 3.46 (b +0.739) S2 2.78 (lo 0.260 hi 1.161) | dchi2 S1 7.90 S2 8.59 | preferred S2 | Z_lightest -0.63
+-- quintiles alt h0686
+   bin 1 n  65 median Mgas500 1.51e+12: MID 2.168 (CAL 2.168) STAT +-0.476 CAL Z +0.95 CONS Z +0.88 | OUT 0.657 (CAL 0.653) STAT +-0.349 CAL Z -0.99 | A_x MID -0.619 (noise 0.441)
+   bin 2 n  65 median Mgas500 6.59e+12: MID 1.505 (CAL 1.504) STAT +-0.246 CAL Z +1.24 CONS Z +1.10 | OUT 0.387 (CAL 0.386) STAT +-0.189 CAL Z -3.26 | A_x MID +0.386 (noise 0.209)
+   bin 3 n  65 median Mgas500 1.16e+13: MID 1.532 (CAL 1.531) STAT +-0.252 CAL Z +1.93 CONS Z +1.52 | OUT 0.975 (CAL 0.974) STAT +-0.194 CAL Z -0.09 | A_x MID +0.241 (noise 0.213)
+   bin 4 n  65 median Mgas500 1.87e+13: MID 1.636 (CAL 1.637) STAT +-0.234 CAL Z +2.72 CONS Z +2.51 | OUT 1.140 (CAL 1.142) STAT +-0.125 CAL Z +0.66 | A_x MID -0.078 (noise 0.188)
+   bin 5 n  66 median Mgas500 3.87e+13: MID 2.327 (CAL 2.327) STAT +-0.189 CAL Z +5.60 CONS Z +4.66 | OUT 1.316 (CAL 1.315) STAT +-0.122 CAL Z +2.25 | A_x MID -0.057 (noise 0.154)
+   MID   CAL : chi2 S0 11.20 S1 7.37 (b +0.565) S2 10.49 (lo 1.630 hi 1.906) | dchi2 S1 3.83 S2 0.71 | preferred S1 | Z_lightest +2.42
+   MID   STAT: chi2 S0 11.20 S1 7.36 (b +0.562) S2 10.48 (lo 1.628 hi 1.905) | dchi2 S1 3.84 S2 0.72 | preferred S1 | Z_lightest +2.45
+   MID   CONS: chi2 S0 4.91 S1 2.15 (b +0.885) S2 4.64 (lo 1.516 hi 1.845) | dchi2 S1 2.76 S2 0.28 | preferred S1 | Z_lightest +0.88
+   OUTER CAL : chi2 S0 17.00 S1 4.48 (b +0.786) S2 4.53 (lo 0.257 hi 1.177) | dchi2 S1 12.52 S2 12.48 | preferred S1 | Z_lightest -0.84
+   OUTER STAT: chi2 S0 19.05 S1 4.50 (b +0.768) S2 4.56 (lo 0.263 hi 1.177) | dchi2 S1 14.55 S2 14.50 | preferred S1 | Z_lightest -0.98
+   OUTER CONS: chi2 S0 11.09 S1 3.00 (b +0.730) S2 2.62 (lo 0.300 hi 1.183) | dchi2 S1 8.09 S2 8.47 | preferred S2 | Z_lightest -0.91
+-- terciles can h0672  [GRADED]
+   bin 1 n 109 median Mgas500 3.30e+12: MID 1.790 (CAL 1.790) STAT +-0.306 CAL Z +1.37 CONS Z +1.33 | OUT 0.575 (CAL 0.572) STAT +-0.219 CAL Z -1.91 | A_x MID +0.011 (noise 0.272)
+   bin 2 n 108 median Mgas500 1.17e+13: MID 1.736 (CAL 1.735) STAT +-0.198 CAL Z +2.30 CONS Z +1.95 | OUT 0.991 (CAL 0.992) STAT +-0.157 CAL Z -0.03 | A_x MID +0.306 (noise 0.176)
+   bin 3 n 109 median Mgas500 2.92e+13: MID 2.181 (CAL 2.181) STAT +-0.195 CAL Z +4.21 CONS Z +3.53 | OUT 1.301 (CAL 1.301) STAT +-0.098 CAL Z +2.46 | A_x MID -0.211 (noise 0.132)
+   MID   CAL : chi2 S0 2.82 S1 1.06 (b +0.482) S2 2.58 (lo 1.797 hi 1.965) | dchi2 S1 1.77 S2 0.24 | preferred S1 | Z_lightest +2.49
+   MID   STAT: chi2 S0 2.83 S1 1.05 (b +0.481) S2 2.57 (lo 1.790 hi 1.962) | dchi2 S1 1.79 S2 0.26 | preferred S1 | Z_lightest +2.58
+   MID   CONS: chi2 S0 0.87 S1 0.29 (b +0.503) S2 0.78 (lo 1.790 hi 1.986) | dchi2 S1 0.58 S2 0.09 | preferred S0 | Z_lightest +1.33
+   OUTER CAL : chi2 S0 7.93 S1 0.02 (b +0.727) S2 2.68 (lo 0.641 hi 1.244) | dchi2 S1 7.91 S2 5.25 | preferred S1 | Z_lightest -1.41
+   OUTER STAT: chi2 S0 10.23 S1 0.02 (b +0.726) S2 2.78 (lo 0.575 hi 1.215) | dchi2 S1 10.21 S2 7.44 | preferred S1 | Z_lightest -1.94
+   OUTER CONS: chi2 S0 4.43 S1 0.00 (b +0.731) S2 0.72 (lo 0.575 hi 1.249) | dchi2 S1 4.42 S2 3.71 | preferred S1 | Z_lightest -1.32
+-- terciles can h0686  [GRADED]
+   bin 1 n 109 median Mgas500 3.30e+12: MID 1.871 (CAL 1.871) STAT +-0.305 CAL Z +1.52 CONS Z +1.51 | OUT 0.558 (CAL 0.555) STAT +-0.217 CAL Z -2.04 | A_x MID +0.024 (noise 0.271)
+   bin 2 n 108 median Mgas500 1.17e+13: MID 1.765 (CAL 1.763) STAT +-0.198 CAL Z +2.86 CONS Z +2.31 | OUT 0.984 (CAL 0.984) STAT +-0.160 CAL Z -0.05 | A_x MID +0.253 (noise 0.179)
+   bin 3 n 109 median Mgas500 2.92e+13: MID 2.235 (CAL 2.235) STAT +-0.198 CAL Z +5.42 CONS Z +4.16 | OUT 1.340 (CAL 1.341) STAT +-0.099 CAL Z +2.27 | A_x MID -0.160 (noise 0.139)
+   MID   CAL : chi2 S0 2.97 S1 1.37 (b +0.460) S2 2.83 (lo 1.875 hi 2.000) | dchi2 S1 1.60 S2 0.14 | preferred S1 | Z_lightest +2.80
+   MID   STAT: chi2 S0 2.97 S1 1.36 (b +0.459) S2 2.82 (lo 1.871 hi 1.999) | dchi2 S1 1.61 S2 0.15 | preferred S1 | Z_lightest +2.85
+   MID   CONS: chi2 S0 1.18 S1 0.47 (b +0.523) S2 1.12 (lo 1.871 hi 2.025) | dchi2 S1 0.72 S2 0.06 | preferred S0 | Z_lightest +1.51
+   OUTER CAL : chi2 S0 10.05 S1 0.00 (b +0.796) S2 3.51 (lo 0.614 hi 1.266) | dchi2 S1 10.04 S2 6.54 | preferred S1 | Z_lightest -1.57
+   OUTER STAT: chi2 S0 12.19 S1 0.00 (b +0.793) S2 3.61 (lo 0.558 hi 1.242) | dchi2 S1 12.19 S2 8.59 | preferred S1 | Z_lightest -2.03
+   OUTER CONS: chi2 S0 5.48 S1 0.00 (b +0.794) S2 0.98 (lo 0.558 hi 1.256) | dchi2 S1 5.48 S2 4.50 | preferred S1 | Z_lightest -1.52
+-- terciles alt h0672  [GRADED]
+   bin 1 n 109 median Mgas500 3.30e+12: MID 1.637 (CAL 1.637) STAT +-0.280 CAL Z +1.21 CONS Z +1.18 | OUT 0.525 (CAL 0.523) STAT +-0.200 CAL Z -2.33 | A_x MID +0.010 (noise 0.249)
+   bin 2 n 108 median Mgas500 1.17e+13: MID 1.591 (CAL 1.590) STAT +-0.181 CAL Z +2.02 CONS Z +1.71 | OUT 0.907 (CAL 0.907) STAT +-0.144 CAL Z -0.34 | A_x MID +0.280 (noise 0.161)
+   bin 3 n 109 median Mgas500 2.92e+13: MID 2.005 (CAL 2.005) STAT +-0.179 CAL Z +3.90 CONS Z +3.27 | OUT 1.193 (CAL 1.194) STAT +-0.090 CAL Z +1.73 | A_x MID -0.194 (noise 0.122)
+   MID   CAL : chi2 S0 2.91 S1 1.07 (b +0.451) S2 2.64 (lo 1.643 hi 1.803) | dchi2 S1 1.84 S2 0.27 | preferred S1 | Z_lightest +2.20
+   MID   STAT: chi2 S0 2.92 S1 1.06 (b +0.449) S2 2.64 (lo 1.637 hi 1.801) | dchi2 S1 1.86 S2 0.28 | preferred S1 | Z_lightest +2.27
+   MID   CONS: chi2 S0 0.90 S1 0.30 (b +0.471) S2 0.80 (lo 1.637 hi 1.823) | dchi2 S1 0.60 S2 0.10 | preferred S0 | Z_lightest +1.18
+   OUTER CAL : chi2 S0 8.07 S1 0.02 (b +0.670) S2 2.74 (lo 0.585 hi 1.140) | dchi2 S1 8.05 S2 5.33 | preferred S1 | Z_lightest -1.73
+   OUTER STAT: chi2 S0 10.38 S1 0.02 (b +0.669) S2 2.84 (lo 0.525 hi 1.114) | dchi2 S1 10.37 S2 7.54 | preferred S1 | Z_lightest -2.37
+   OUTER CONS: chi2 S0 4.49 S1 0.00 (b +0.674) S2 0.73 (lo 0.525 hi 1.145) | dchi2 S1 4.49 S2 3.76 | preferred S1 | Z_lightest -1.61
+-- terciles alt h0686  [GRADED]
+   bin 1 n 109 median Mgas500 3.30e+12: MID 1.711 (CAL 1.711) STAT +-0.279 CAL Z +1.36 CONS Z +1.35 | OUT 0.510 (CAL 0.507) STAT +-0.199 CAL Z -2.48 | A_x MID +0.022 (noise 0.248)
+   bin 2 n 108 median Mgas500 1.17e+13: MID 1.618 (CAL 1.617) STAT +-0.181 CAL Z +2.52 CONS Z +2.04 | OUT 0.901 (CAL 0.901) STAT +-0.146 CAL Z -0.37 | A_x MID +0.232 (noise 0.164)
+   bin 3 n 109 median Mgas500 2.92e+13: MID 2.055 (CAL 2.055) STAT +-0.183 CAL Z +5.04 CONS Z +3.86 | OUT 1.230 (CAL 1.230) STAT +-0.091 CAL Z +1.67 | A_x MID -0.147 (noise 0.127)
+   MID   CAL : chi2 S0 3.05 S1 1.38 (b +0.431) S2 2.90 (lo 1.715 hi 1.836) | dchi2 S1 1.67 S2 0.15 | preferred S1 | Z_lightest +2.50
+   MID   STAT: chi2 S0 3.05 S1 1.37 (b +0.430) S2 2.89 (lo 1.711 hi 1.835) | dchi2 S1 1.68 S2 0.16 | preferred S1 | Z_lightest +2.55
+   MID   CONS: chi2 S0 1.22 S1 0.47 (b +0.489) S2 1.15 (lo 1.711 hi 1.859) | dchi2 S1 0.75 S2 0.07 | preferred S0 | Z_lightest +1.35
+   OUTER CAL : chi2 S0 10.20 S1 0.00 (b +0.733) S2 3.57 (lo 0.561 hi 1.161) | dchi2 S1 10.20 S2 6.63 | preferred S1 | Z_lightest -1.91
+   OUTER STAT: chi2 S0 12.36 S1 0.00 (b +0.731) S2 3.67 (lo 0.510 hi 1.138) | dchi2 S1 12.36 S2 8.69 | preferred S1 | Z_lightest -2.47
+   OUTER CONS: chi2 S0 5.56 S1 0.00 (b +0.731) S2 1.00 (lo 0.510 hi 1.151) | dchi2 S1 5.56 S2 4.56 | preferred S1 | Z_lightest -1.84
+clipped boost, graded binning, CAL: can h0672 MID: dchi2 S1 1.76 S2 0.25 Z1 +2.47  can h0672 OUTER: dchi2 S1 7.88 S2 5.25 Z1 -1.48  can h0686 MID: dchi2 S1 1.59 S2 0.14 Z1 +2.80  can h0686 OUTER: dchi2 S1 10.01 S2 6.52 Z1 -1.65  alt h0672 MID: dchi2 S1 1.83 S2 0.28 Z1 +2.17  alt h0672 OUTER: dchi2 S1 8.02 S2 5.34 Z1 -1.80  alt h0686 MID: dchi2 S1 1.66 S2 0.16 Z1 +2.49  alt h0686 OUTER: dchi2 S1 10.16 S2 6.61 Z1 -1.99
+M500 terciles can h0672 (reported): CAL A_MID 1.84 1.62 2.24 | A_OUT 0.64 0.84 1.41
+M500 terciles can h0686 (reported): CAL A_MID 1.91 1.65 2.30 | A_OUT 0.62 0.85 1.44
+M500 terciles alt h0672 (reported): CAL A_MID 1.68 1.49 2.06 | A_OUT 0.58 0.77 1.29
+M500 terciles alt h0686 (reported): CAL A_MID 1.75 1.51 2.12 | A_OUT 0.57 0.78 1.32
+C0 terciles can h0672 (reported): A_MID 1.82 1.77 2.24 | A_OUT 0.58 1.02 1.33
+C0 terciles can h0686 (reported): A_MID 1.91 1.80 2.29 | A_OUT 0.56 1.01 1.37
+C0 terciles alt h0672 (reported): A_MID 1.67 1.62 2.06 | A_OUT 0.53 0.93 1.22
+C0 terciles alt h0686 (reported): A_MID 1.74 1.65 2.11 | A_OUT 0.51 0.92 1.26
+
+V1 core excess (C*, CAL, boost): REAL   Z_MID,CAL [6.67, 7.47, 6.02, 6.77] (cells ['can|h0672', 'can|h0686', 'alt|h0672', 'alt|h0686'])
+   same rule under STAT: REAL; CONS (X2): REAL; clipped boost: REAL; C0: REAL; LK-T bracket: REAL
+V2 mass trend of A_MID (terciles, CAL): ABSENT; max dchi2 per cell [1.77, 1.6, 1.84, 1.67]; preferred ['S1']; lightest bin INCONSISTENT (Z [2.49, 2.8, 2.2, 2.5])
+V3 mass trend of A_OUTER (terciles, CAL): UNDECIDED; max dchi2 per cell [7.91, 10.04, 8.05, 10.2]; preferred ['S1']; lightest bin CONSISTENT WITH A = 1 (Z [-1.41, -1.57, -1.73, -1.91])
+K5 PASS peak RSS 0.624 GB < 1 GB
+X7_ANALYSIS COMPLETE: 5/6 checks PASS. [54 s]

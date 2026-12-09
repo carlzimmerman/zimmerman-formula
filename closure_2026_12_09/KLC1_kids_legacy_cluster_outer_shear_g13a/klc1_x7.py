@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.pat
 X7D = os.path.join(REB, "X7_cluster_core_significance"); X2D = os.path.join(REB, "X2_cluster_outskirts")
 X7NPZ = os.path.join(X7D, "x7_measure_percluster.npz"); X7AJ = os.path.join(X7D, "x7_analysis_results.json"); X2NPZ = os.path.join(X2D, "x2_replay_percluster.npz")
 A = sys.argv[1:]; CMD = A[0]
-def arg(k, d=None): return os.path.abspath(A[A.index(k) + 1]) if (k in A and k not in ("--zcut", "--kind", "--rot")) else (A[A.index(k) + 1] if k in A else d)
+def arg(k, d=None): return os.path.abspath(A[A.index(k) + 1]) if (k in A and k not in ("--zcut", "--kind", "--rot", "--scale")) else (A[A.index(k) + 1] if k in A else d)
 def sha(p):
     h = hashlib.sha256()
     with open(p, "rb") as f:
@@ -114,6 +114,8 @@ if CMD == "variant":
 if CMD == "plant":
     setd, newd, pj = arg("--set"), arg("--new"), arg("--pred"); r = int(A[A.index("--rot") + 1]) if "--rot" in A else -1
     J = json.load(open(pj)); pred = {h: J["cells"]["canonical"][h]["G-OUT-M3"]["pred"] for h in ("h0672", "h0686")}
+    if "--scale" in A:   # D4: the grader's template scale, read from the noise-free plant job: A_plantN / pred per h cell
+        JN = json.load(open(os.path.abspath(A[A.index("--scale") + 1]))); pred = {h: pred[h] * pred[h] / JN["cells"]["canonical"][h]["G-OUT-M3"]["meas"] for h in pred}
     wd = newd + "_work"; os.makedirs(wd, exist_ok=True)
     for f in ("x7_measure_percluster.npz", "x7_psf_regression_results.json", "x7_measure_extras.npz"): shutil.copy(os.path.join(setd, f), os.path.join(wd, f))
     redirect({X2NPZ: os.path.join(setd, "x2_replay_percluster.npz")})

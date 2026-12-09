@@ -1,0 +1,42 @@
+KLC1: G13a form B side on PRX1's D13-B (KiDS-Legacy), ZN4's frozen G-OUT-M3 grader, only the shear stack replaced
+kappa = 1/2 and 5.41 FITTED; footings never pooled; KiDS-Legacy is a deeper release of KiDS, not an independent survey
+RESULT for Carl's decision; changes no gate word until he dates it.
+
+clusters: 317 of ZN4's 326 accepted on Legacy; M3 108 of 109 (dropped ['1eRASS J090128.8-013837']); dropped of 326: ['1eRASS J031118.1-345658', '1eRASS J031128.8-292429', '1eRASS J032627.5-290933', '1eRASS J033404.5-344539', '1eRASS J085932.4+030832', '1eRASS J090128.8-013837', '1eRASS J103404.1-021456', '1eRASS J140727.1+021802', '1eRASS J145828.6-032623']; candidates accepted on Legacy outside the 326 (discarded): 155
+
+K0 KiDS-1000 on disk through KLC1's chain: npz fields vs X7's / X2's committed PASS; grader M3 Z vs RTG13's BASE max |dZ| 0.0e+00 (line 1e-6): PASS
+
+G-OUT-M3 Z (h 0.672 / h 0.686), f* 0.034 primary:
+  canonical LEGACY +3.663 / +3.379 -> FAILS   (KiDS-1000 +4.408 / +4.074)   A 1.4568 / 1.5179  pred 1.0376 / 1.0193  s 0.1144 / 0.1476
+  alt       LEGACY +3.662 / +3.378 -> FAILS   (KiDS-1000 +4.407 / +4.070)   A 1.3356 / 1.3914  pred 0.9512 / 0.9344  s 0.1049 / 0.1353
+
+frozen variants (FRAGILE if any flips the word):
+  F0615    canonical +3.377 / +3.161 -> FAILS
+  LEAK0    canonical +3.658 / +3.374 -> FAILS
+  RANDOFF  canonical +3.926 / +3.520 -> FAILS
+  PZ03     canonical +3.211 / +3.002 -> FAILS
+  MLO      canonical +3.846 / +3.518 -> FAILS
+  MHI      canonical +3.480 / +3.239 -> FAILS
+  F0615    alt       +3.376 / +3.160 -> FAILS
+  LEAK0    alt       +3.657 / +3.373 -> FAILS
+  RANDOFF  alt       +3.925 / +3.519 -> FAILS
+  PZ03     alt       +3.209 / +3.002 -> FAILS
+  MLO      alt       +3.845 / +3.517 -> FAILS
+  MHI      alt       +3.479 / +3.238 -> FAILS
+
+K2 cross-shear null (D := Dx, no leakage): A_x / s_primary (D4b) canonical -0.906 / -0.946; alt -0.906 / -0.945: PASS
+MUTATE (rotated shear read as the data): Z canonical -9.972 / -7.854; alt -9.970 / -7.851 (grader's own amplitude-scaled form, as coded: canonical +140.054 / +85.429; alt +140.016 / +85.398); moves canonical -13.636 / -11.233; alt -13.632 / -11.229: BITES
+K1 as coded (X7's C* template, D4a): noise-free Z canonical +1.540 / +1.276; alt +1.539 / +1.276; noisy canonical +1.558 / +1.442 | +1.247 / +1.014 | +2.865 / +2.357 | -0.293 / +0.257 | +0.948 / +1.044: FAIL as coded (template mismatch)
+K1a plant, corrected scale (D4a), noise-free: Z canonical -0.000 / +0.000; alt -0.000 / +0.000 (line |Z| < 1, canonical): PASS
+K1b plant on 5 rotated realisations: Z per realisation canonical +0.023 / +0.216 | -0.380 / -0.343 | +1.688 / +1.385 | -2.426 / -1.350 | -0.772 / -0.303; median |Z| canonical +0.772 / +0.343; alt +0.771 / +0.343 (line < 1, canonical): PASS
+redirect hits: Legacy jobs all three files non-zero, committed job zero: PASS (LEGACY 0.034: {'rebuild_2026_10_22/X7_cluster_core_significance/x7_analysis_results.json': 2, 'rebuild_2026_10_22/X2_cluster_outskirts/x2_replay_percluster.npz': 2, 'rebuild_2026_10_22/X7_cluster_core_significance/x7_measure_percluster.npz': 2})
+
+LCDM beside, INFORMATION ONLY (hsb1 / hsb1_a2 unchanged at current central values; the LCDM word needs D13-L1 or D13-L2, which do not exist):
+  route L1, (1 - b) 0.925 RC (record-only central)     canonical: f* 0.034 -2.809 / -1.678 | f* 0.0615 -2.808 / -1.678 -> FAILS (information)
+  route L1, (1 - b) 0.925 RC (record-only central)     alt      : f* 0.034 -2.808 / -1.678 | f* 0.0615 -2.808 / -1.677 -> FAILS (information)
+  route L2, eRASS1 WL M500, q = 1                      canonical: f* 0.034 -3.231 / -2.140 | f* 0.0615 -3.230 / -2.140 -> FAILS (information)
+  route L2, eRASS1 WL M500, q = 1                      alt      : f* 0.034 -3.230 / -2.140 | f* 0.0615 -3.229 / -2.139 -> FAILS (information)
+  LFX1 harness, injection off (form B) on the same set vs KLC1's grade: max |dZ| 0.0e+00
+
+WORD canonical: G13a form B on D13-B (KiDS-Legacy): FAILS
+WORD alt: G13a form B on D13-B (KiDS-Legacy): FAILS

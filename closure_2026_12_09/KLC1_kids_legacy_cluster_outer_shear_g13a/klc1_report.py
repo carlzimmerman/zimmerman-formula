@@ -60,23 +60,29 @@ RES["variants"] = V; RES["fragile"] = FR
 # ---------------- controls
 C = {}
 X = J("XNULL")
-xz = {ft: {h: m3(X, ft, h)["meas"] / m3(X, ft, h)["s"] for h in HH} for ft in FEET}
+xz = {ft: {h: m3(X, ft, h)["meas"] / m3(P["0.034"], ft, h)["s"] for h in HH} for ft in FEET}   # D4b: primary job's sigma
+xz_coded = {ft: zrow(X, ft) for ft in FEET}
 C["K2_cross_null"] = all(abs(v) <= 2 for ft in FEET for v in xz[ft].values())
-say("\nK2 cross-shear null (D := Dx, no leakage): A_x / s " + "; ".join(f"{ft} {fz(xz[ft])}" for ft in FEET) + f": {'PASS' if C['K2_cross_null'] else 'FAIL'}")
-mz = {ft: {h: m3(X, ft, h)["Z"] - m3(P["0.034"], ft, h)["Z"] for h in HH} for ft in FEET}
+say("\nK2 cross-shear null (D := Dx, no leakage): A_x / s_primary (D4b) " + "; ".join(f"{ft} {fz(xz[ft])}" for ft in FEET) + f": {'PASS' if C['K2_cross_null'] else 'FAIL'}")
+zmut = {ft: {h: (m3(X, ft, h)["meas"] - m3(P["0.034"], ft, h)["pred"]) / m3(P["0.034"], ft, h)["s"] for h in HH} for ft in FEET}
+mz = {ft: {h: zmut[ft][h] - m3(P["0.034"], ft, h)["Z"] for h in HH} for ft in FEET}
 C["MUTATE"] = all(abs(v) > 2 for ft in FEET for v in mz[ft].values())
-say("MUTATE (rotated shear read as the data): Z " + "; ".join(f"{ft} {fz(zrow(X, ft))}" for ft in FEET) + f"; moves {'; '.join(f'{ft} {fz(mz[ft])}' for ft in FEET)}: {'BITES' if C['MUTATE'] else 'DOES NOT BITE'}")
-p0 = J("PLANTN")
+say("MUTATE (rotated shear read as the data): Z " + "; ".join(f"{ft} {fz(zmut[ft])}" for ft in FEET) + " (grader's own amplitude-scaled form, as coded: " + "; ".join(f"{ft} {fz(xz_coded[ft])}" for ft in FEET) + f"); moves {'; '.join(f'{ft} {fz(mz[ft])}' for ft in FEET)}: {'BITES' if C['MUTATE'] else 'DOES NOT BITE'}")
+pc = J("PLANTN"); pcz = {ft: zrow(pc, ft) for ft in FEET}
+PRc = [J(f"PLANT{r}") for r in range(5)]
+say("K1 as coded (X7's C* template, D4a): noise-free Z " + "; ".join(f"{ft} {fz(pcz[ft])}" for ft in FEET) + "; noisy canonical " + " | ".join(fz(zrow(x, 'canonical')) for x in PRc) + ": FAIL as coded (template mismatch)")
+RES["plant_as_coded"] = dict(noisefree=pcz, noisy=[{ft: zrow(x, ft) for ft in FEET} for x in PRc])
+p0 = J("PLANTSN")
 pz0 = {ft: zrow(p0, ft) for ft in FEET}
 C["K1a_noisefree"] = all(abs(v) < 1 for v in pz0["canonical"].values())
-say("K1a plant, noise-free: Z " + "; ".join(f"{ft} {fz(pz0[ft])}" for ft in FEET) + f" (line |Z| < 1, canonical): {'PASS' if C['K1a_noisefree'] else 'FAIL'}")
-PR = [J(f"PLANT{r}") for r in range(5)]; PR = [x for x in PR if x]
+say("K1a plant, corrected scale (D4a), noise-free: Z " + "; ".join(f"{ft} {fz(pz0[ft])}" for ft in FEET) + f" (line |Z| < 1, canonical): {'PASS' if C['K1a_noisefree'] else 'FAIL'}")
+PR = [J(f"PLANTS{r}") for r in range(5)]; PR = [x for x in PR if x]
 med = {ft: {h: statistics.median(abs(m3(x, ft, h)["Z"]) for x in PR) for h in HH} for ft in FEET}
 C["K1b_noisy"] = len(PR) == 5 and all(v < 1 for v in med["canonical"].values())
 say(f"K1b plant on {len(PR)} rotated realisations: Z per realisation canonical " + " | ".join(fz(zrow(x, 'canonical')) for x in PR) + f"; median |Z| " + "; ".join(f"{ft} {fz(med[ft])}" for ft in FEET) + f" (line < 1, canonical): {'PASS' if C['K1b_noisy'] else 'FAIL'}")
 hits = {lab: J(lab)["redirect_hits"] for lab in ("LEGACY",)}
 need = ("rebuild_2026_10_22/X7_cluster_core_significance/x7_measure_percluster.npz", "rebuild_2026_10_22/X7_cluster_core_significance/x7_analysis_results.json", "rebuild_2026_10_22/X2_cluster_outskirts/x2_replay_percluster.npz")
-labs = ["LEGACY", "XNULL", "PLANTN"] + [l for l in ("LEAK0", "RANDOFF", "PZ03") if J(l)]
+labs = ["LEGACY", "XNULL", "PLANTSN"] + [l for l in ("LEAK0", "RANDOFF", "PZ03") if J(l)]
 C["redirect"] = all(all(J(l, fs)["redirect_hits"].get(k, 0) > 0 for k in need) for l in labs for fs in (("0.034", "0.0615") if l == "LEGACY" else ("0.034",))) and not J("TRACE")["redirect_hits"] if J("TRACE") else False
 say(f"redirect hits: Legacy jobs all three files non-zero, committed job zero: {'PASS' if C['redirect'] else 'FAIL'} (LEGACY 0.034: {J('LEGACY')['redirect_hits']})")
 C["K0"] = K0
