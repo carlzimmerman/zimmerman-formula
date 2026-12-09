@@ -3,9 +3,9 @@
 -> combined C+D cube for AGC 114905.
 
 Run with the lane's conda env:
-  ./casa/bin/python raw_cube_reduce.py listobs
-  ./casa/bin/python raw_cube_reduce.py split
-  ./casa/bin/python raw_cube_reduce.py image
+  ./casa68/bin/python raw_cube_reduce.py listobs
+  ./casa68/bin/python raw_cube_reduce.py split
+  ./casa68/bin/python raw_cube_reduce.py image
 
 Nothing here fabricates data: every step prints what CASA returns, and a failed step stops.
 """
@@ -38,6 +38,16 @@ def ms_of(eb):
     return hits[0] if hits else None
 
 
+def complete(eb):
+    """True iff both big table files have been downloaded and marked done."""
+    root = os.path.join(RAW, eb)
+    n = 0
+    for dirpath, _, files in os.walk(root):
+        if "table.f23_TSM1.done" in files and "table.f17_TSM1.done" in files:
+            n += 1
+    return n > 0
+
+
 def find_spw_with_line(vis):
     from casatools import ms as mstool
     ms = mstool()
@@ -61,6 +71,9 @@ def find_spw_with_line(vis):
 def listobs():
     from casatasks import listobs as lo
     for eb in EBS:
+        if not complete(eb):
+            print(f"[{eb}] incomplete; skipping")
+            continue
         vis = ms_of(eb)
         if not vis:
             print(f"[{eb}] NO MS FOUND under {os.path.join(RAW, eb)}")
@@ -71,54 +84,100 @@ def listobs():
         print(f"[{eb}] line spw = {spw}")
 
 
-def split():
+# Line-free continuum windows, in TOPO MHz. The line sits at ~1395.12 MHz (v_opt 5433 km/s);
+# Doppler tracking and the barycentric shift move it by < 0.2 MHz between EBs. The window
+# 1394.5-1395.8 MHz (about +-140 km/s) is excluded from the fit. FIX 2026-12-09: the first
+# run used fitspec="0:446~606", i.e. the LINE channels, which subtracted the HI itself
+# (integrated flux -0.04 Jy km/s); that cube is void.
+FITSPEC = "0:1391.5~1394.5MHz;1395.8~1398.8MHz"
+KEEPSPW = "0:1394.2~1396.1MHz"     # channels kept after continuum subtraction (disk)
+
+
+def split(only=None, drop_raw=False):
     from casatasks import split as casasplit, uvcontsub
     for eb in EBS:
+        if only and eb not in only:
+            continue
+        line = os.path.join(WORK, f"line_{eb}.ms")
+        if os.path.exists(line):
+            print(f"[{eb}] {line} exists; skipping")
+            continue
+        if not complete(eb):
+            print(f"[{eb}] incomplete; skipping")
+            continue
         vis = ms_of(eb)
         if not vis:
             print(f"[{eb}] NO MS FOUND")
             continue
-        out = os.path.join(WORK, f"target_{eb}.ms")
-        if os.path.exists(out):
-            print(f"[{eb}] {out} exists; skipping split")
-        else:
-            print(f"[{eb}] split target field from {vis}")
-            casasplit(vis=vis, field=FIELD_HINT, spw="", datacolumn="corrected",
-                      outputvis=out, keepmms=False)
-        # continuum subtraction: exclude a generous window around the line
-        sub = os.path.join(WORK, f"target_{eb}_sub.ms")
-        if os.path.exists(sub):
-            print(f"[{eb}] {sub} exists; skipping uvcontsub")
-            continue
-        print(f"[{eb}] uvcontsub")
-        uvcontsub(vis=out, outputvis=sub, fitspec="0:446~606", fitorder=1,
-                  want_cont=False, datacolumn="corrected")
+        tgt = os.path.join(WORK, f"tmp_target_{eb}.ms")
+        sub = os.path.join(WORK, f"tmp_sub_{eb}.ms")
+        for d in (tgt, sub):
+            if os.path.exists(d):
+                shutil.rmtree(d)
+        print(f"[{eb}] split target field (corrected column)", flush=True)
+        casasplit(vis=vis, field=FIELD_HINT, spw="0", datacolumn="corrected",
+                  outputvis=tgt, keepmms=False)
+        print(f"[{eb}] uvcontsub fitspec={FITSPEC}", flush=True)
+        uvcontsub(vis=tgt, outputvis=sub, fitspec=FITSPEC, fitorder=1, datacolumn="data")
+        print(f"[{eb}] keep {KEEPSPW}", flush=True)
+        casasplit(vis=sub, spw=KEEPSPW, datacolumn="data", outputvis=line, keepmms=False)
+        shutil.rmtree(tgt)
+        shutil.rmtree(sub)
+        if drop_raw:
+            shutil.rmtree(os.path.join(RAW, eb))
+            print(f"[{eb}] raw MS removed (re-fetchable from the NRAO stage)", flush=True)
+        print(f"[{eb}] wrote {line}", flush=True)
 
 
-def image():
-    from casatasks import tclean, exportfits
-    subs = [os.path.join(WORK, f"target_{eb}_sub.ms") for eb in EBS]
-    subs = [s for s in subs if os.path.exists(s)]
-    if not subs:
-        sys.exit("no continuum-subtracted MSes; run split first")
-    print(f"tclean on {len(subs)} MSes")
-    cube = os.path.join(WORK, "agc114905_CD.cube")
-    tclean(vis=subs, field=FIELD_HINT, spw="0", specmode="cube",
+def image(only=None, threshold="1.5mJy", tag="CD"):
+    from casatasks import tclean, exportfits, imhead
+    lines = [os.path.join(WORK, f"line_{eb}.ms") for eb in EBS if not only or eb in only]
+    lines = [s for s in lines if os.path.exists(s)]
+    if not lines:
+        sys.exit("no line MSes; run split first")
+    print(f"tclean on {len(lines)} MSes: {[os.path.basename(x) for x in lines]}", flush=True)
+    cube = os.path.join(WORK, f"agc114905_{tag}.cube")
+    for ext in (".image", ".mask", ".model", ".pb", ".psf", ".residual", ".sumwt", ".weight"):
+        if os.path.exists(cube + ext):
+            shutil.rmtree(cube + ext)
+    # 1394.45-1395.80 MHz BARY = v_opt ~5340-5630 km/s around 5433, 15.625 kHz (3.3 km/s)
+    tclean(vis=lines, field=FIELD_HINT, specmode="cube", outframe="BARY",
            restfreq=f"{RESTFREQ_HZ}Hz",
-           start="1394.3MHz", width="7.8125kHz", nchan=205,
-           imsize=[512, 512], cell="2arcsec",
-           weighting="briggs", robust=0.5,
+           start="1394.45MHz", width="15.625kHz", nchan=86,
+           imsize=[256, 256], cell="2arcsec",
+           weighting="natural",
            deconvolver="multiscale", scales=[0, 3, 10],
-           niter=30000, threshold="0.8mJy", interactive=False,
+           niter=30000, threshold=threshold, interactive=False,
            savemodel="none", imagename=cube)
-    fits = os.path.join(WORK, "agc114905_CD.cube.fits")
-    exportfits(imagename=cube + ".image", fitsimage=fits, velocity=True, dropstokes=True)
-    print(f"wrote {fits}")
+    fits = os.path.join(WORK, f"agc114905_{tag}.cube.fits")
+    exportfits(imagename=cube + ".image", fitsimage=fits, velocity=False, dropstokes=True,
+               overwrite=True)
+    summ = imhead(cube + ".image", mode="summary")
+    if "restoringbeam" in summ:
+        rb = summ["restoringbeam"]
+    else:   # per-plane beams: take the median plane
+        beams = summ["perplanebeams"]["beams"]
+        keys = sorted(beams, key=lambda k: int(k.strip("*")))
+        rb = beams[keys[len(keys) // 2]]["*0"]
+    import json
+    json.dump({"bmaj_arcsec": rb["major"]["value"], "bmin_arcsec": rb["minor"]["value"],
+               "bpa_deg": rb["positionangle"]["value"], "cube": os.path.basename(fits)},
+              open(os.path.join(WORK, "beam.json"), "w"), indent=1)
+    print(f"wrote {fits}", flush=True)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["listobs", "split", "image"])
+    ap.add_argument("--ebs", nargs="*", default=None)
+    ap.add_argument("--drop-raw", action="store_true")
+    ap.add_argument("--threshold", default="1.5mJy")
+    ap.add_argument("--tag", default="CD")
     a = ap.parse_args()
     os.makedirs(WORK, exist_ok=True)
-    {"listobs": listobs, "split": split, "image": image}[a.stage]()
+    if a.stage == "listobs":
+        listobs()
+    elif a.stage == "split":
+        split(a.ebs, a.drop_raw)
+    else:
+        image(a.ebs, a.threshold, a.tag)
