@@ -19,3 +19,16 @@ A star moved 0.5 deg can still lie within 50 kAU of its own real companion when 
 is 0.56 deg at 25 pc), and that companion shares its motion, so it would be counted as a chance alignment. Shifted
 searches therefore skip any partner that lies within the 50 kAU search radius of the star's UNshifted position.
 Nothing else changes. Committed before any script reads R0.
+
+## D3 (after the first build's pair COUNTS, before any fetch or fit): R2 was the wrong file
+
+Criteria section 1 named `G5_superset_ids.npz` as "ids present in ESA's DR4 NSS tables". It is not: it is the list of
+45,944 candidate-component ids that the release-day session SENT to the NSS tables (`G5_fetch_nss_parallel.out`:
+"45,944 ids"). Used as a screen it removed about 90 % of the 2-30 kAU pairs (1,187 left against 10,716 without it).
+Only pair counts per configuration had been printed (`work/build.log`); no velocity, gamma or fit was looked at.
+
+**Change:** R2 becomes ESA's own flag `gaiadr4.all_source_flags.non_single_star` (> 0 = flagged), fetched anonymously
+from ESA's TAP for every star in any exact candidate edge (real and shifted skies), saved under `raw/esa_tap_nss/`.
+It is ESA's summary flag, not the registered table placement of decision 2026-12-02 (16 counted tables); that
+difference is disclosed, and flip F9 (no NSS screen) brackets it. R1 (correlations) is fetched for the same star list.
+The build is re-run with the fetched flag. `G5_superset_ids.npz` is no longer read.
