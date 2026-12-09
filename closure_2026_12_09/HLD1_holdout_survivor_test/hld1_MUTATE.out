@@ -1,0 +1,59 @@
+HLD1 controls MUTATE (a0 x 10)
+
+== footing canonical
+  K0 FRIDA     median D -0.8181 (frozen -0.346) F=0 shift 0.0e+00  FAIL
+  K0 COMA      median D -0.1718 (frozen +0.315) F=0 shift 0.0e+00  FAIL
+  K0 TDG       median D -1.1033 (frozen -0.629) F=0 shift 0.0e+00  FAIL
+  K0 MCQ       median D -0.6984 (frozen -0.238) F=0 shift 0.0e+00  FAIL
+  K0 FRIDA_REC median D -0.3947 (frozen -0.395) F=0 shift 0.0e+00  PASS
+  K1 plant fg sigmoid: true F -> HOLD-OUT SURVIVOR, F=0 -> FAILS HOLD-OUT  PASS
+      true: FRIDA: PASS n 9 medD -0.556 -> +0.011 [-0.131,+0.188] med|D| 0.556->0.095 wrong 2 H1YH2YH3Y need
+      true: COMA: PASS n 11 medD -0.037 -> -0.036 [-0.181,+0.236] med|D| 0.121->0.121 wrong 0 H1YH2YH3Y
+      true: TDG: PASS n 6 medD -0.736 -> -0.223 [-0.514,+0.052] med|D| 0.736->0.223 wrong 0 H1YH2YH3Y need
+      true: MCQ: PASS n 18 medD -0.460 -> -0.010 [-0.120,+0.098] med|D| 0.460->0.105 wrong 2 H1YH2YH3Y need
+  K1 plant lsig sigmoid: true F -> HOLD-OUT SURVIVOR, F=0 -> FAILS HOLD-OUT  PASS
+      true: FRIDA: PASS n 9 medD -0.055 -> +0.024 [-0.204,+0.174] med|D| 0.151->0.109 wrong 1 H1YH2YH3Y
+      true: COMA: PASS n 11 medD -0.396 -> +0.055 [-0.213,+0.207] med|D| 0.396->0.138 wrong 0 H1YH2YH3Y need
+      true: TDG: NOT TESTABLE (features not buildable (n 0 of 6))
+      true: MCQ: NOT TESTABLE (features not buildable (n 0 of 18))
+  K2 HUD indicator 'fg > 0.7 -> F = -0.6 (E1)': FAILS HOLD-OUT  PASS (test has teeth)
+      FRIDA: PASS n 9 medD -0.818 -> -0.218 [-0.495,-0.065] med|D| 0.818->0.218 wrong 0 H1YH2YH3Y need
+      COMA: PASS n 11 medD -0.172 -> -0.172 [-0.383,+0.081] med|D| 0.182->0.182 wrong 0 H1YH2YH3Y
+      TDG: FAIL n 6 medD -1.103 -> -0.574 [-0.989,-0.262] med|D| 1.103->0.574 wrong 0 H1YH2YH3n need
+      MCQ: FAIL n 18 medD -0.698 -> -0.528 [-0.717,-0.249] med|D| 0.698->0.528 wrong 0 H1YH2YH3n need
+  (beside) constant F = -0.6 (E1): FAILS HOLD-OUT
+      FRIDA: PASS n 9 medD -0.818 -> -0.218 [-0.495,-0.065] med|D| 0.818->0.218 wrong 0 H1YH2YH3Y need
+      COMA: FAIL n 11 medD -0.172 -> +0.428 [+0.217,+0.681] med|D| 0.182->0.428 wrong 8 H1nH2nH3Y
+      TDG: PASS n 6 medD -1.103 -> -0.503 [-0.824,-0.236] med|D| 1.103->0.503 wrong 0 H1YH2YH3Y need
+      MCQ: PASS n 18 medD -0.698 -> -0.098 [-0.288,-0.019] med|D| 0.698->0.128 wrong 1 H1YH2YH3Y need
+  controls K0 K1 K2 on canonical: FAILED -> NO VERDICT
+
+== footing alt
+  K0 FRIDA     median D -0.8580 (frozen -0.384) F=0 shift 0.0e+00  FAIL
+  K0 COMA      median D -0.2124 (frozen +0.275) F=0 shift 0.0e+00  FAIL
+  K0 TDG       median D -1.1433 (frozen -0.666) F=0 shift 0.0e+00  FAIL
+  K0 MCQ       median D -0.7382 (frozen -0.273) F=0 shift 0.0e+00  FAIL
+  K0 FRIDA_REC median D -0.4331 (frozen -0.433) F=0 shift 0.0e+00  PASS
+  K1 plant fg sigmoid: true F -> HOLD-OUT SURVIVOR, F=0 -> FAILS HOLD-OUT  PASS
+      true: FRIDA: PASS n 9 medD -0.556 -> +0.011 [-0.131,+0.188] med|D| 0.556->0.095 wrong 2 H1YH2YH3Y need
+      true: COMA: PASS n 11 medD -0.037 -> -0.036 [-0.181,+0.236] med|D| 0.121->0.121 wrong 0 H1YH2YH3Y
+      true: TDG: PASS n 6 medD -0.736 -> -0.223 [-0.514,+0.052] med|D| 0.736->0.223 wrong 0 H1YH2YH3Y need
+      true: MCQ: PASS n 18 medD -0.460 -> -0.010 [-0.120,+0.098] med|D| 0.460->0.105 wrong 2 H1YH2YH3Y need
+  K1 plant lsig sigmoid: true F -> HOLD-OUT SURVIVOR, F=0 -> FAILS HOLD-OUT  PASS
+      true: FRIDA: PASS n 9 medD -0.055 -> +0.024 [-0.204,+0.174] med|D| 0.151->0.109 wrong 1 H1YH2YH3Y
+      true: COMA: PASS n 11 medD -0.396 -> +0.055 [-0.213,+0.207] med|D| 0.396->0.138 wrong 0 H1YH2YH3Y need
+      true: TDG: NOT TESTABLE (features not buildable (n 0 of 6))
+      true: MCQ: NOT TESTABLE (features not buildable (n 0 of 18))
+  K2 HUD indicator 'fg > 0.7 -> F = -0.6 (E1)': FAILS HOLD-OUT  PASS (test has teeth)
+      FRIDA: PASS n 9 medD -0.858 -> -0.258 [-0.536,-0.105] med|D| 0.858->0.258 wrong 0 H1YH2YH3Y need
+      COMA: PASS n 11 medD -0.212 -> -0.212 [-0.424,+0.040] med|D| 0.222->0.222 wrong 0 H1YH2YH3Y
+      TDG: FAIL n 6 medD -1.143 -> -0.614 [-1.029,-0.302] med|D| 1.143->0.614 wrong 0 H1YH2YH3n need
+      MCQ: FAIL n 18 medD -0.738 -> -0.568 [-0.756,-0.289] med|D| 0.738->0.568 wrong 0 H1YH2YH3n need
+  (beside) constant F = -0.6 (E1): FAILS HOLD-OUT
+      FRIDA: PASS n 9 medD -0.858 -> -0.258 [-0.536,-0.105] med|D| 0.858->0.258 wrong 0 H1YH2YH3Y need
+      COMA: FAIL n 11 medD -0.212 -> +0.388 [+0.176,+0.640] med|D| 0.222->0.388 wrong 7 H1nH2nH3Y
+      TDG: PASS n 6 medD -1.143 -> -0.543 [-0.864,-0.275] med|D| 1.143->0.543 wrong 0 H1YH2YH3Y need
+      MCQ: PASS n 18 medD -0.738 -> -0.138 [-0.327,-0.058] med|D| 0.738->0.147 wrong 0 H1YH2YH3Y need
+  controls K0 K1 K2 on alt: FAILED -> NO VERDICT
+
+MUTATE: NO VERDICT (K0 failed as it must)
