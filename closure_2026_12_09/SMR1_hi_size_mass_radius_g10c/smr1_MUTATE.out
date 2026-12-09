@@ -1,0 +1,50 @@
+====================================================================================================
+SMR1 -- G10c at each HUD's own Wang+2016 HI size-mass radius; 0.06 dex scatter per row; both footings
+====================================================================================================
+   n105 105  SPARC 153  faint 17  gas-rich 31  W3 0.0344  line -0.10  MUTANT
+
+K5  W16 on SPARC (same 1 Msun/pc^2 isophote): n 149, median log10(R_W16/RHI) +0.000 dex, rms 0.070, MAD-sigma 0.049
+K6  SPARC grading radius / RHI: c_S median 0.923 (16-84 0.723-1.314)
+
+-- footing canonical  CIs all (-0.034, 0.031) faint (-0.235, 0.032) gas (-0.078, 0.084)
+   K1 record 3 rh               R_out med   9.00 kpc  k   3.00  q_med  1.7289  AUC 0.714  feasible     0  best105 -0.566  bestloss 105 +0.011 faint -0.013 gas +0.097 all +0.017 rms 0.2808
+   P  raw W16, 3 R_HI           R_out med   9.00 kpc  k   3.00  q_med  1.7289  AUC 0.714  feasible     0  best105 -0.566  bestloss 105 +0.011 faint -0.013 gas +0.097 all +0.017 rms 0.2808
+   S1 calibrated, 3 R_HI        R_out med  30.06 kpc  k  10.02  q_med  0.1584  AUC 1.000  feasible  3915  best105 +0.190  bestloss 105 +0.015 faint -0.016 gas +0.041 all +0.008 rms 0.0266
+   L  like-for-like, c_S R_HI   R_out med   8.03 kpc  k   2.68  q_med  2.2194  AUC 0.699  feasible     0  best105 -0.601  bestloss 105 -0.170 faint +0.035 gas +0.112 all +0.023 rms 0.3101
+
+-- footing alt  CIs all (-0.0713, -0.0063) faint (-0.2723, -0.0053) gas (-0.1143, 0.0477)
+   K1 record 3 rh               R_out med   9.00 kpc  k   3.00  q_med  1.7289  AUC 0.714  feasible     0  best105 -0.609  bestloss 105 -0.003 faint -0.050 gas +0.060 all -0.002 rms 0.3055
+   P  raw W16, 3 R_HI           R_out med   9.00 kpc  k   3.00  q_med  1.7289  AUC 0.714  feasible     0  best105 -0.609  bestloss 105 -0.003 faint -0.050 gas +0.060 all -0.002 rms 0.3055
+   S1 calibrated, 3 R_HI        R_out med  30.06 kpc  k  10.02  q_med  0.1584  AUC 1.000  feasible  3794  best105 +0.190  bestloss 105 +0.034 faint -0.030 gas +0.013 all +0.013 rms 0.0786
+   L  like-for-like, c_S R_HI   R_out med   8.03 kpc  k   2.68  q_med  2.2194  AUC 0.699  feasible     0  best105 -0.643  bestloss 105 -0.178 faint +0.014 gas +0.075 all +0.001 rms 0.3296
+
+CONTROLS  K1 True (feasible 0, best105 -0.5661, AUC 0.7137)  K2 True (feasible 3915, AUC 1.0000, rms 0.02657)  K3 True (feasible 0)  K4 True (ratio 0.8687, scatter 0.0237)
+MC canonical P  raw W16, 3 R_HI           feasible     0  f_R 0.000 (0/300)  f_Q 0.000 (0/300)  f_F 0.000  -> FAILS, FRAGILE   [108s]
+MC canonical S1 calibrated, 3 R_HI        feasible  3915  f_R 1.000 (300/300)  f_Q 0.813 (244/300)  f_F 0.261  -> PASSES, ROBUST   [174s]
+MC canonical L  like-for-like, c_S R_HI   feasible     0  f_R 0.000 (0/300)  f_Q 0.000 (0/300)  f_F 0.000  -> FAILS, FRAGILE   [274s]
+MC alt       P  raw W16, 3 R_HI           feasible     0  f_R 0.000 (0/300)  f_Q 0.000 (0/300)  f_F 0.000  -> FAILS, FRAGILE   [374s]
+MC alt       S1 calibrated, 3 R_HI        feasible  3794  f_R 1.000 (300/300)  f_Q 0.807 (242/300)  f_F 0.256  -> PASSES, ROBUST   [439s]
+MC alt       L  like-for-like, c_S R_HI   feasible     0  f_R 0.000 (0/300)  f_Q 0.000 (0/300)  f_F 0.000  -> FAILS, FRAGILE   [539s]
+
+THE 8 RESOLVED HUDs (MP2019 VLA/WSRT; no per-object R_HI on disk -> range check)
+   AGC 122966  rh  7.4  logMHI  9.00  R_HI,W16  9.12  R_HI,cal 10.50 kpc  kinematic  in [8,18]
+   AGC 219533  rh  3.7  logMHI  9.22  R_HI,W16 11.78  R_HI,cal 13.57 kpc  kinematic  in [8,18]
+   AGC 248945  rh  2.9  logMHI  9.01  R_HI,W16  9.23  R_HI,cal 10.62 kpc  kinematic  in [8,18]
+   AGC 334315  rh  4.2  logMHI  9.15  R_HI,W16 10.86  R_HI,cal 12.50 kpc  kinematic  in [8,18]
+   AGC 749290  rh  3.3  logMHI  8.95  R_HI,W16  8.60  R_HI,cal  9.90 kpc  kinematic  in [8,18]
+   AGC 238764  rh  4.3  logMHI  9.07  R_HI,W16  9.89  R_HI,cal 11.39 kpc  excluded   in [8,18]
+   AGC 749251  rh  3.3  logMHI  9.04  R_HI,W16  9.55  R_HI,cal 11.00 kpc  excluded   in [8,18]
+   AGC 748738  rh  1.9  logMHI  8.61  R_HI,W16  5.79  R_HI,cal  6.66 kpc  excluded   outside [8,18]
+   agreement (5 kinematic, range check): 5/5 inside 8-18 kpc -> AGREE
+   canonical R8-a 8 rows, W16 3R_HI       n 8  q_med  0.2043  feasible  2578  best105 +0.035
+   canonical R8-b 5 kin, R_out 3x8 kpc    n 5  q_med  0.2873  feasible  1791  best105 +0.255
+   canonical R8-b 5 kin, R_out 3x18 kpc   n 5  q_med  0.0568  feasible  7048  best105 +0.255
+   alt       R8-a 8 rows, W16 3R_HI       n 8  q_med  0.2043  feasible  2475  best105 +0.035
+   alt       R8-b 5 kin, R_out 3x8 kpc    n 5  q_med  0.2873  feasible  1774  best105 +0.255
+   alt       R8-b 5 kin, R_out 3x18 kpc   n 5  q_med  0.0568  feasible  6851  best105 +0.255
+
+WORD canonical (route P, raw W16 at 3 R_HI): G10c FAILS, FRAGILE  [feasible 0, f_R 0.000, f_Q 0.000, f_F 0.000]
+     canonical (route L, like-for-like c_S R_HI): FAILS, FRAGILE  [feasible 0, f_R 0.000]
+WORD alt       (route P, raw W16 at 3 R_HI): G10c FAILS, FRAGILE  [feasible 0, f_R 0.000, f_Q 0.000, f_F 0.000]
+     alt       (route L, like-for-like c_S R_HI): FAILS, FRAGILE  [feasible 0, f_R 0.000]
+Information only. The record's G10c word is unchanged (Carl's decision). kappa = 1/2, 5.41 FITTED.
