@@ -32,3 +32,12 @@ from ESA's TAP for every star in any exact candidate edge (real and shifted skie
 It is ESA's summary flag, not the registered table placement of decision 2026-12-02 (16 counted tables); that
 difference is disclosed, and flip F9 (no NSS screen) brackets it. R1 (correlations) is fetched for the same star list.
 The build is re-run with the fetched flag. `G5_superset_ids.npz` is no longer read.
+
+## D4 (before any fit): R1 scope
+
+R1's correlations are fetched for the 36,505 stars of the real pairs of every configuration only (`work/r1_ids.npy`),
+not for shifted-sky stars: chance pairs enter as counts and need no noise model. A first attempt over all 105,560 edge
+stars was stopped after 11 of 106 queries (about one minute each on `gaia_source`); its files stay unused under
+`raw/esa_tap_cov/`. The NSS flag (D3) was fetched for all 105,560 edge stars: 46,753 carry non_single_star > 0
+(ESA's flag is far broader than the registered table placement); after isolation it removes 10 % of the 2-30 kAU pairs
+(9,625 kept against 10,716 with flip F9).
