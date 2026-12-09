@@ -20,3 +20,15 @@ regression's three checks passed, and the column cache feeds the measurement unc
 a resource note and goes on. On KiDS-1000, E3 passed (0.899 GB in X7; this lane's re-run is in `x7_K1000/`). E1
 (byte equality with F1's own cache, which no longer exists on disk) fails on both catalogues for want of that cache;
 the K0 control replaces it end to end (the rebuilt KiDS-1000 npz equals X7's committed npz in every field).
+
+## D3 (written 2026-12-09, after the Legacy measurement and set build, before any grade or Z number on Legacy)
+
+**Inherited checks that fail on another catalogue by construction, and one more resource line.** On Legacy,
+`x7_measure.py` M1 (equality with X2's KiDS-1000 npz) and `x7_analysis.py` K0 (reproduction of X2's KiDS-1000 JSON)
+fail, as they must on different data; both pass on this lane's KiDS-1000 re-run (`x7_K1000/`, `set_K1000/`), which is
+KLC1's K0. `x7_measure.py` M6 (peak RSS < 1 GB) read 1.228 GB on Legacy (more sources per aperture); like E3 (D2) it is
+a resource line, not a data check. Every other inherited check passes on Legacy: measure M2, M3, M4, M5; analysis K1
+(the Legacy X7 and X2 npz agree to 0), K2, K3, K4, K5.
+**Coverage, as the frozen rule reads it:** 317 of the 326 accepted on Legacy (9 dropped by zero weight); M3 108 of 109
+(1 dropped: 1eRASS J090128.8-013837), well inside the 11-cluster line. 155 candidates accepted on Legacy outside the 326
+are discarded, as frozen.
