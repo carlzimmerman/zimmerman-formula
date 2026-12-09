@@ -1,0 +1,53 @@
+RAW10. G10c from raw ALFALFA spectra + raw DR10 images, our own steps. kappa = 1/2 and 5.41 FITTED; footings never pooled.
+Departures: D1: fill_masked keeps a cusp's own pixels when an annulus has < 6 unmasked pixels (planted smoke test, before any real read)
+
+Usable: HUD 91 of 105 (dropped 14: {'AGC_114943': 'img:snr/q', 'AGC_122966': 'img:cog', 'AGC_174593': 'img:no DR10 PSF (no CCDs overlapping)', 'AGC_205072': 'spec:snr', 'AGC_219487': 'img:moments', 'AGC_219493': 'spec:snr', 'AGC_229376': 'spec:snr', 'AGC_233836': 'spec:snr', 'AGC_239062': 'spec:snr', 'AGC_258471': 'spec:snr', 'AGC_310858': 'img:cog', 'AGC_333214': 'spec:snr', 'AGC_333366': 'spec:snr', 'AGC_749401': 'spec:snr'}); SPARC symmetry 14 of 40 (dropped {'D512-2': 'spec:snr', 'D564-8': 'spec:snr', 'DDO170': 'spec:snr', 'F568-V1': 'spec:touch', 'IC4202': 'spec:touch', 'NGC0100': 'spec:snr', 'NGC2903': 'spec:no spectrum', 'NGC2955': 'spec:no spectrum', 'NGC3521': 'spec:snr', 'NGC7331': 'spec:touch', 'NGC7814': 'spec:snr', 'UGC00128': 'spec:no spectrum', 'UGC00191': 'spec:snr', 'UGC00634': 'spec:no spectrum', 'UGC00891': 'spec:snr', 'UGC01281': 'spec:touch', 'UGC02487': 'img:no cutout', 'UGC05721': 'spec:no spectrum', 'UGC05764': 'spec:no spectrum', 'UGC06786': 'spec:no spectrum', 'UGC09037': 'spec:no spectrum', 'UGC09133': 'spec:touch', 'UGC11820': 'spec:snr', 'UGC11914': 'spec:snr', 'UGC12506': 'spec:snr', 'UGC12732': 'spec:snr'})
+HUD frames where 4 a_h exceeds 0.85 of the half-frame (reported, not dropped): 1
+
+K0 twin (Leisman values, i 60): median -0.6983 vs UDP1 -0.6982 -> PASS
+
+K1 planted (22 law / 30 Newton of 30): calibrated K = 0.926 -> central K = 0.926 (rule: replaces 1.00 only if |K - 1| > 0.03); q recovery median |dq| = 0.014 (pass <= 0.07)
+[canonical] planted law -0.007 [-0.069, +0.030] -> REACHES THE LINE; planted Newton -0.682 [-0.749, -0.640] -> STANDS
+[alt] planted law -0.044 [-0.107, -0.007] -> REACHES THE LINE; planted Newton -0.720 [-0.787, -0.678] -> STANDS
+K1 PASS; K2 mutant (Newton must STAND, law must REACH) PASS
+
+K3 SI by hand (AGC_322019): -0.88026 vs module -0.88026 -> PASS
+
+[canonical] symmetry: SPARC through our pipeline S_pipe -0.237 [-0.352, -0.129] vs SPARC's own last point S_ref -0.038 (n 14): |diff| 0.199 -> PIPELINE-BIASED
+
+[alt] symmetry: SPARC through our pipeline S_pipe -0.274 [-0.390, -0.167] vs SPARC's own last point S_ref -0.076 (n 14): |diff| 0.198 -> PIPELINE-BIASED
+
+[canonical] HUD (n 91) central: median -0.507 [-0.569, -0.379]; line -0.10
+    q0 0.20   -0.483 [-0.548, -0.355]
+    q0 0.40   -0.541 [-0.601, -0.413]
+    q0 0.50   -0.574 [-0.635, -0.445]
+    H0 67     -0.526 [-0.590, -0.398]
+    H0 74     -0.482 [-0.547, -0.354]
+    M/L x0.5  -0.488 [-0.557, -0.363]
+    M/L x2    -0.532 [-0.595, -0.402]
+    K x0.95   -0.551 [-0.616, -0.423]
+    K x1.10   -0.424 [-0.489, -0.296]
+    information: Newton (nu = 1) +0.294 [+0.240, +0.402]; differential HUD - SPARC(pipe) -0.270
+[canonical] HUD WORD: STANDS
+
+[alt] HUD (n 91) central: median -0.545 [-0.606, -0.416]; line -0.10
+    q0 0.20   -0.522 [-0.586, -0.392]
+    q0 0.40   -0.580 [-0.639, -0.450]
+    q0 0.50   -0.612 [-0.673, -0.483]
+    H0 67     -0.564 [-0.628, -0.434]
+    H0 74     -0.521 [-0.585, -0.391]
+    M/L x0.5  -0.527 [-0.595, -0.401]
+    M/L x2    -0.569 [-0.633, -0.439]
+    K x0.95   -0.589 [-0.654, -0.460]
+    K x1.10   -0.462 [-0.526, -0.333]
+    information: Newton (nu = 1) +0.294 [+0.240, +0.402]; differential HUD - SPARC(pipe) -0.271
+[alt] HUD WORD: STANDS
+
+Ours / Leisman (HUD medians): W50 1.047, flux 1.001, a_h(semi-major, our D) / r_h 0.903; our q median 0.685, fraction q > 0.7 0.495
+
+[canonical] AGC 114905 optical q = 0.847 +- 0.148; i_opt (q0 0.2 / 0.3 / 0.4 / 0.5) = 32.8 / 33.8 / 35.4 / 37.8 deg (HI morphology 31 +- 2)
+[canonical] outer-ring Delta at i_opt(q0 0.3) [-1, 0, +1 sigma_q]: +0.218, -0.794, -1.051 -> REACHES THE LINE
+
+[alt] AGC 114905 optical q = 0.847 +- 0.148; i_opt (q0 0.2 / 0.3 / 0.4 / 0.5) = 32.8 / 33.8 / 35.4 / 37.8 deg (HI morphology 31 +- 2)
+[alt] outer-ring Delta at i_opt(q0 0.3) [-1, 0, +1 sigma_q]: +0.179, -0.832, -1.090 -> REACHES THE LINE
+AGC 114905 our W50 29.3 km/s vs Leisman 27; flux 0.942 vs 0.96

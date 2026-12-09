@@ -72,7 +72,19 @@ def mock_profile(v, vsys, Vrot_sini, sigma_turb=6.0, fwhm_inst=11.0, S=1.0):
 # ---------------------------------------------------------------- S2 image
 def read_cutout(path):
     with fits.open(path) as h:
-        img = np.array(h[0].data, float); iv = np.array(h[1].data, float); mb = np.array(h[2].data, np.int64)
+        img = np.array(h[0].data, float)
+        if len(h) >= 3:
+            iv = np.array(h[1].data, float); mb = np.array(h[2].data, np.int64)
+        else:
+            # DEPARTURE D4: at a non-native pixscale the service returns no invvar / maskbits; use a uniform variance
+            # from the robust std of the outer 15 % border, per band, and no survey mask bits (our own masks still run)
+            N = img.shape[1]; y, x = np.mgrid[:N, :N]
+            edge = np.minimum(np.minimum(x, y), np.minimum(N - 1 - x, N - 1 - y)) < 0.15 * N
+            iv = np.zeros_like(img)
+            for b in range(img.shape[0]):
+                sd = robust_std(img[b][edge & (img[b] != 0)]) if (img[b] != 0).sum() > 100 else 0.0
+                iv[b] = np.where(img[b] != 0, 1.0 / sd ** 2, 0.0) if sd > 0 else 0.0
+            mb = np.zeros(img.shape[1:], np.int64)
     return img, iv, mb
 
 

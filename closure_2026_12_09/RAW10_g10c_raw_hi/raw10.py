@@ -40,8 +40,14 @@ for o in S:
     if os.path.exists(sp):
         v, f = M.read_spec(sp); m["spec"] = M.measure_spec(v, f, o["cz"])
     else: m["spec"] = dict(ok=False, why="no spectrum")
-    if os.path.exists(cu) and os.path.exists(ps):
-        img, iv, mb = M.read_cutout(cu); pix = o.get("pixscale", 0.262)
+    if os.path.exists(ps) and open(ps, "rb").read(6) != b"SIMPLE":
+        m["img"] = dict(ok=False, why="no DR10 PSF (no CCDs overlapping)")
+    elif os.path.exists(cu) and os.path.exists(ps):
+        try:
+            img, iv, mb = M.read_cutout(cu)
+        except IndexError:                                   # D3: cutout without invvar / maskbits HDUs = no coverage
+            img = np.full((3, 2, 2), np.nan); iv = np.zeros((3, 2, 2)); mb = np.zeros((2, 2), np.int64)
+        pix = o.get("pixscale", 0.262)
         rg = o["r_guess_arcsec"] / pix; s2 = M.psf_sigma2(ps, pix)
         if not np.isfinite(img).all() or (iv > 0).mean() < 0.5:
             m["img"] = dict(ok=False, why="no DR10 coverage")

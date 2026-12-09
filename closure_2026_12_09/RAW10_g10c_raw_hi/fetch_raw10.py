@@ -95,7 +95,7 @@ for i, o in enumerate(S):
         page = os.path.join(RAW, "ned_alfalfa", "search", f"{tag}.html")
         if get("https://ned.ipac.caltech.edu/cgi-bin/NEDspectra?" + q, page):
             h = open(page, errors="replace").read()
-            m = re.search(r"/spc1/2018/2018ApJ\.\.\.861\.\.\.49H/([^/\"']+)/AGC_0*%s:S:HI:hgk2018\.fits\.gz" % agc, h)
+            m = re.search(r"/spc1/2018/2018ApJ\.\.\.861\.\.\.49H/([^/\"']+)/[A-Za-z0-9]+_[^:/\"']+:S:HI:hgk2018\.fits\.gz", h)   # AGC_, UGC_, NGC_ ... prefixes
             if m: get("https://ned.ipac.caltech.edu" + m.group(0), sp)
             else: print("  no a100 spectrum on NED page:", o["name"], flush=True)
     # DR10 cutout (framing only from the catalogue radius): 8 r each side, 200-800 px
