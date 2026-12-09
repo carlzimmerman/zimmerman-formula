@@ -1,0 +1,48 @@
+# CLN1 kit: a closing note on form B's gate table (state of 2026-12-09)
+
+Title: "A Closed Gate Table for a Dark-Energy-Scaled Acceleration Law: Ten Passes, Five Named Fails, Two Undecided, and
+the Data That Decide Them". Carl, 2026-12-09: "okay commit this work and write a paper on it".
+
+- **Pin:** every number and word in the note is a macro read by `CLN1_sources.py` from committed record files at origin
+  `c990f88f26` (`CLN1_pin.txt`): by key from JSON files, by one regular-expression group from Markdown files (each
+  pattern must match exactly as often as stated). Commit hashes typed in the note are checked to be ancestors of the pin.
+- **Sources:** FRZ1 closure sheet, LFX1, Carl's decisions 2026-12-08c, 2026-12-09 (survivor rule and addendum),
+  2026-12-09b (PRX1 adopted), PRX1 and addendum A1, DPS1, KLG1, KLC1, EHS1 and correction C1, FRD1, and the DeepSeek
+  swarm files (KAPPA_VERDICT, THEORY_SWARM_VERDICT, G10C_BIAS, WAVE2 / G10C_KEY, G10C_DISP / WAVE3, TVS1,
+  CLOSURE_ROUTE).
+
+Order (from the repository root):
+
+    nice -n 17 python3 -I -B closure_2026_12_09/CLN1_closure_note_DRAFT/CLN1_sources.py
+    nice -n 17 python3 -I -B closure_2026_12_09/CLN1_closure_note_DRAFT/CLN1_build.py
+    nice -n 17 python3 -I -B closure_2026_12_09/CLN1_closure_note_DRAFT/CLN1_audit.py
+    nice -n 17 python3 -I -B closure_2026_12_09/CLN1_closure_note_DRAFT/CLN1_audit.py --twin
+
+**State:**
+- BUILD FINAL: tectonic, SOURCE_DATE_EPOCH 2026-12-09, 0 warnings, PDF and archive each built twice identical. 6 pages.
+- AUDIT PASS: A1-A9 (facts re-read at the pin; macros; no typed decimals; every other typed number on a stated
+  allow-list or equal to a fact; the equation equals the record's law; build; hygiene of kit and archive; words in the
+  PDF; commit hashes are ancestors of the pin and the title's counts equal the tally; the Zenodo description's numbers).
+- Twin caught (the FAILS count changed to 4).
+- Archive: 59 members, record files read from git at the pin.
+
+**Not sourced from committed files, stated as such in the note:**
+- Expected dates of external releases. The windows quoted come from `CLOSURE_ROUTE.md`, which takes them from an
+  uncommitted planning note; FRIDA II's "about 2027 (inferred)" comes from PRX1 addendum A1, which takes it from a report
+  not on the record. Gaia DR5 and the Pal 4 data have no date on record.
+- The KiDS-Legacy acknowledgement statement and release citations (the survey asks for them; KLG1 and KLC1 say so).
+  They are not on the record and no fetch was made. **They must be added before publication.**
+
+**Publish kit (NOT RUN):**
+- `CLN1_zenodo_metadata.json`: a NEW standalone record, related to DLN1 (10.5281/zenodo.24982789) and the registered
+  DR4 results (10.5281/zenodo.24763220). Unpublished.
+- `CLN1_publish.py`: copied from DLN1's, gates unchanged.
+
+Publishing needs Carl's typed "publish", recorded as a committed decision file
+`closure_2026_12_09/CARLS_DECISION_2026-12-*_CLN1_ZENODO.md` carrying the line `DECISION: publish the note CLN1 on
+Zenodo`, committed alone after this kit. Then:
+
+    python3 -B closure_2026_12_09/CLN1_closure_note_DRAFT/CLN1_publish.py --owner-permission-recorded <that file> --check
+    python3 -B closure_2026_12_09/CLN1_closure_note_DRAFT/CLN1_publish.py --owner-permission-recorded <that file> --publish
+
+kappa = 1/2 FITTED, 5.41 FITTED. Footings never pooled. Adopts nothing; changes no gate word.

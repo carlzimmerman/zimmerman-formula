@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\input{CLN1_facts_macros.tex}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\title{A Closed Gate Table for a Dark-Energy-Scaled Acceleration Law:\\[2pt]
+Ten Passes, Five Named Fails, Two Undecided, and the Data That Decide Them}
+\author{\fact{creator}\\ \small \fact{affil}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report the state of a modified-gravity record (``form B'') whose acceleration law has two constants fitted to data.
+Its gate table has \fact{n_rows} rows, and each row now carries a final word with its certificate. On each of the two
+values of $a_0$ (``footings'', never pooled) the table reads \fact{tally_pass} PASSES, \fact{tally_fail} FAILS and
+\fact{tally_nd} NOT DECIDED. The five fails are named and each carries its number. Three of them are shared with
+$\Lambda$CDM on the same analysis chain. One is a theory debt with no rival analogue. One fails for form B where a
+fragile $\Lambda$CDM variant passes. We grade the new data of 8--9 December 2026: binary-pulsar accelerations, the
+KiDS-Legacy shear around host-free galaxies and around clusters, and three robustness lanes on the gas-rich ultra-diffuse
+discs. None moves a word. We list, row by row, the pre-registered data that would move each open or failing row. Those
+outcomes were adopted as binding by Carl's dated decision before the data exist. The constant $\kappa$ is not derived.
+The only coefficient-free value on record is \fact{ts_kappa}, not \fact{kappa}. This note adopts nothing and changes no
+gate word.
+\end{abstract}
+
+\section{The law and its two fitted constants}
+The law is the record's core (Carl's decision 2026-12-08b, ``\fact{core_words}''):
+\begin{equation}
+\frac{g^2}{a_0+g}=g_N,\qquad \nu(y)=\frac{1}{2}+\sqrt{\frac{1}{4}+\frac{1}{y}},\quad y=\frac{g_N}{a_0},\qquad a_0=\kappa\,c\,\sqrt{G\rho_{\rm DE}} .
+\end{equation}
+The two footings are $a_0$ = \fact{a0_can} (canonical) and \fact{a0_alt}\,m\,s$^{-2}$ (alternative). Every statistic is
+computed per footing and never pooled. Form B completes the law with an action, a screen of length
+$L_*$ = \fact{Lstar}\,pc and a cold component at \fact{share} times the baryons. That component is called cold dark
+energy here: a gravitating field component, not a particle.
+
+Two constants are fitted, and we say so plainly. $\kappa$ = \fact{kappa} is FITTED. The share \fact{share} is FITTED; it
+is set by the cosmic microwave background, so the CMB row passes by construction. Derivation lanes run on 9 December (DeepSeek agents, verified by re-running their scripts; commit c990f88f26) closed
+every route to $\kappa$ they tried. The lensing-channel count fails because the slip identity gives \fact{kv_slip}, so $\kappa$ = \fact{kappa}
+would need a lensing deficit the record excludes. The action-level structures fail too. Status: \fact{kv_status}.
+The only coefficient-free structure, a de Sitter horizon reading, gives \fact{ts_kappa_full}, which is \fact{ts_kappa_pct}
+from \fact{kappa}.
+
+\section{What ``closed'' means here}
+We use Carl's decision 2026-12-08c (commit 9a27f020af), as the recording session wrote it down:
+``\fact{closure_def}'' Writing cannot turn a failing measurement into a pass, and a gate's word changes only by Carl's
+dated decision. The record's closure-route document quotes this as Carl's definition (\fact{closure_def_cr}). His own
+words at that time were ``\fact{carl_close_words}''. The sentence above is the recording session's reading of them.
+Closure in this sense means every row is worded. It does not mean every row passes.
+
+\section{The table}
+Table~\ref{tab:sheet} is the closure sheet (the second stage of FRZ1, commit 93242c00e9) under form B as adopted. Every word is read
+by script from that file. The seventeen words and the tally are certified together in a Lean 4 file, FRZ1.lean; a
+mutant that flips a word fails to compile.
+
+\begin{table}[!t]\centering\footnotesize
+\caption{The gate table under form B, each footing (canonical / alternative). A parent row fails if any sub-row fails.}\label{tab:sheet}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.0cm}L@{}}
+\toprule
+row & what & word & deciding number \\
+\midrule
+G0 & \fact{row_G0_what} (via G0b) & \textbf{\fact{row_G0_word}} & the clock's own flow gives \fact{g0b_frac} of rule 6's charge \\
+G1 & \fact{row_G1_what} & \fact{row_G1_word} & max quadrupole \fact{g1_q2}\,s$^{-2}$ \\
+G2 & \fact{row_G2_what} & \textbf{\fact{row_G2_word}} & $\gamma_v-1$ = \fact{g2_gam} at \fact{kau20}\,kAU: Newtonian \\
+G3 & \fact{row_G3_what} & \fact{row_G3_word} & $\gamma-1\le$ \fact{g3_gam}; Mars \fact{g3_mars} of its bound \\
+G4 & \fact{row_G4_what} & \fact{row_G4_word} & $|\delta v/c|\le$ \fact{g4_dv} \\
+G5 & \fact{row_G5_what} & \fact{row_G5_word} & slip $\le$ \fact{g5_slip} \\
+G6 & \fact{row_G6_what} & \fact{row_G6_word} & $L_*$ floor \fact{g6_L}\,pc \\
+G7 & \fact{row_G7_what} & \fact{row_G7_word} & cold dark energy is a field component \\
+G8 & \fact{row_G8_what} & \fact{row_G8_word}$^a$ & by criterion B \\
+G9 & \fact{row_G9_what} & \fact{row_G9_word} & leaf tilt \fact{g9_tilt} of the bound \\
+G10 & \fact{row_G10_what} (via G10c) & \textbf{\fact{row_G10_word}} & HUD median \fact{g10c_hud} dex \\
+G11 & \fact{row_G11_what} (via G11a) & \textbf{\fact{row_G11_word}} & \fact{grp_outer} short by \fact{g11a_short} \\
+G12 & \fact{row_G12_what} & \fact{row_G12_word} & $\chi^2$ \fact{g12_chi} \\
+G13 & \fact{row_G13_what} (via G13a) & \textbf{\fact{row_G13_word}} & outer-shear $Z$ \fact{g13a_zn4} (stat.), RTG13 \fact{g13a_rtg}; line \fact{prx_g13_line} \\
+G14 & \fact{row_G14_what} & \fact{row_G14_word}$^b$ & likelihood \fact{g14_like} \\
+G15 & \fact{row_G15_what} & \fact{row_G15_word} & $\hat\gamma$ \fact{g15_gam}; label UNDECIDED \\
+G16 & \fact{row_G16_what} & \fact{row_G16_word}$^c$ & \fact{g16_kz} errors from the local $K_z$ row \\
+\bottomrule
+\end{tabularx}\\[2pt]
+\raggedright\footnotesize $^a$ Light-cone criterion A FAILS, printed beside; criterion B was chosen after the row was
+graded under A. $^b$ By construction: the share \fact{share} is fitted to the CMB. $^c$ By Carl's decision 2026-12-07n;
+the exact-field reading alone FAILS, printed beside, and the row was made a gate after it was graded.
+\end{table}
+
+\paragraph{The five fails.} \textbf{G0b}: rules 5 and 6 are put in by hand; the clock's own flow supplies
+\fact{g0b_frac} (\fact{g0b_seed} seeded) of rule 6's charge. \textbf{G2}: form B is Newtonian at wide binaries, but
+the gate's line is the law's own boost band. \textbf{G10c}: the gas-rich ultra-diffuse discs (HUDs) sit below the law;
+AGC 114905 reads \fact{g10c_agc} dex, and with every justified correction combined (HCR1) the median is still
+\fact{hcr1_J}. \textbf{G11a} and \textbf{G13a} are lensing shapes, read from KiDS-1000 around isolated galaxies and
+around clusters.
+
+\paragraph{Like for like.} LFX1 (commit e28939e218) graded $\Lambda$CDM's unfitted prediction on the same chains and
+lines (Table~\ref{tab:lfx}). Three fails are SHARED: G2, because both predict Newton at \fact{kau20}\,kAU; G10c, where
+$\Lambda$CDM's eight combinations read \fact{lfx_g10c_lcdm} dex; and G11a, where $\Lambda$CDM's central $\chi^2$ is
+\fact{lfx_g11a_lcdm} against form B's \fact{lfx_g11a_b}. G0b has no rival analogue. G13a is the one fail that is
+FORM B ONLY by decision (count \fact{lfx_only_dec}). There $\Lambda$CDM passes with $Z$ = \fact{lfx_g13a_lcdm} because
+its halo carries \fact{lfx_g13a_gas} times form B's fair-share mass. That pass is FRAGILE: with a standard hydrostatic
+bias of \fact{lfx_hse_b}, $\Lambda$CDM reads \fact{lfx_g13a_hse} and fails. HSB1 (quoted in PRX1) then read G13a's
+like-for-like word as \fact{prx_g13a_lfl}: a hydrostatic bias in the record's range \fact{hsb1_b} straddles
+$\Lambda$CDM's line. On the graded numbers before decisions, form B fails alone on
+\fact{lfx_only_graded} rows canonical and \fact{lfx_only_graded_alt} alternative (G10b, G10d and G13a; G10b passes on
+the alternative footing). Every such row has a frozen $\Lambda$CDM variant that fails the same line.
+
+\begin{table}[htb]\centering\small
+\caption{Like-for-like words on the failing rows (LFX1, by decision; G13a updated per PRX1).}\label{tab:lfx}
+\begin{tabular}{@{}lll@{}}
+\toprule
+row & form B & like for like \\
+\midrule
+G0b & FAILS & \fact{lfx_g0b} \\
+G2 & FAILS & \fact{lfx_g2} \\
+G10c & FAILS & \fact{lfx_g10c} \\
+G11a & FAILS & \fact{lfx_g11a} \\
+G13a & FAILS & \fact{lfx_g13a} (LFX1) \\
+ & & \fact{prx_g13a_lfl} (HSB1, as PRX1 records) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{New grades of 8--9 December}
+DPS1, KLG1, KLC1 and EHS1 froze their criteria in a commit before their numbers. The DeepSeek lanes were test lanes,
+not blind. Each lane is information for Carl's decision and changes no word by itself.
+
+\paragraph{G16, pulsar accelerations (DPS1, commit d365ca902d).} On the \fact{dps_n} new binary pulsars of Donlon et
+al.\ (2025) not among the rows already used, every reading of form B's vertical field, the predicted halo, and Newton on
+the baryons alone are excluded on both footings. Every $p$ is below \fact{dps_p}, and Newton itself gives
+$\chi^2/N$ \fact{dps_newton}. With the paper's own noise term, $\chi^2/N$ is still \fact{dps_noise}. The one
+calibration-independent pulsar, J1518+4904, excludes nothing ($p$ \fact{dps_ci_p}). The set is
+\fact{dps_indep}: the spin-down calibration was fitted to the earlier pulsars. The registration as written turns this
+into \fact{dps_asw}. Carl was asked whether a kill should count when no model survives it. His answer, typed
+verbatim, was ``\fact{surv_words}'' (decision 2026-12-09, commit dc35f595d0). Under that survivor rule the set reads
+\fact{surv_adopted}, and G16 stays NOT DECIDED. At his request (``\fact{surv_both}'', commit 24d36c814b) both readings
+are printed: the survivor rule gives \fact{surv_adopted}; the table as written gives \fact{surv_asw}. The tally carries
+the adopted reading. We note against interest that this rule was set after DPS1's result was known.
+
+\paragraph{G11a, KiDS-Legacy around host-free lenses (KLG1, commit 4024183d07).} Form B's predicted shear profile was
+graded around \fact{klg_lenses} host-free lenses with shear from the public KiDS-Legacy file (\fact{klg_sources}
+sources), exactly as on KiDS-1000. The word on both footings is \fact{klg_word}, FRAGILE. The overall misfit that failed
+KiDS-1000 is gone: $\chi^2$ over \fact{klg_npts} points fell from \fact{klg_chi_k1000} to \fact{klg_chi} (canonical) and from
+\fact{klg_chi_k1000_alt} to \fact{klg_chi_alt} (alternative), with $p$ \fact{klg_p}. The word is set by one group, at
+\fact{grp_outer}, now \fact{klg_outer_dex} dex (\fact{klg_outer_dex_alt} alternative) above the model, or \fact{klg_outer_sig}
+standard errors against a line of \fact{klg_line}. That is the same group and sign as G11a's fail on the gate sample
+(\fact{klg_b21} dex). The additive form of the same data passes (\fact{klg_f1} standard errors, $p$ \fact{klg_f1_p}),
+hence FRAGILE. $\Lambda$CDM on the same harness fails with $\chi^2$ = \fact{klg_lcdm}. The host-free sample was chosen
+after G11a failed, and KiDS-Legacy re-measures most of the KiDS-1000 area, so this is not an independent draw.
+
+\paragraph{G13a, KiDS-Legacy around clusters (KLC1, commit e20e231356).} This is the form B side of PRX1's deciding
+data D13-B. With ZN4's frozen grader and only the shear stack replaced, \fact{klc_clusters} clusters give
+$Z$ = \fact{klc_z_can_1} / \fact{klc_z_can_2} canonical and \fact{klc_z_alt_1} / \fact{klc_z_alt_2} alternative (two
+values of $h$). KiDS-1000 gave \fact{klc_k_can_1} / \fact{klc_k_can_2} and \fact{klc_k_alt_1} / \fact{klc_k_alt_2}. The
+word is \fact{klc_word_can} on both footings. It is not fragile: the smallest miss in any frozen variant is
+\fact{klc_min}. The data still sit \fact{klc_amp} above form B's predicted outer shear. Two caveats. First, KiDS-Legacy
+is a deeper re-processing of the same survey and is \fact{klc_indep} of KiDS-1000. A DES, HSC or Euclid profile would
+be the independent test. Second, the planted-signal control K1 FAILED as coded. It was built on a template that differs
+from the grader's by a factor \fact{klc_tmpl}, and its noise-free plant read $Z$ \fact{klc_plant_nf}. Departure D4a,
+written after the first grades were seen, corrects the scale; the corrected plants pass (median $|Z|$
+\fact{klc_plant_med}). Carl may instead read the as-coded fail as NOT EVALUABLE. $\Lambda$CDM's central routes also
+fail on Legacy, in the other direction ($Z$ \fact{klc_lcdm_l1} and \fact{klc_lcdm_l2}), so the like-for-like word stays
+CANNOT BE DECIDED.
+
+\paragraph{G11a, one edge on the law's halo (EHS1, commit ecd74643b3; correction C1, commit c6f74438a6).} This lane
+asked whether one outer edge on every halo fits all five lensing groups. On the gate sample it reads
+\fact{ehs_can} (canonical) and \fact{ehs_alt} (alternative). On the host-free sample the alternative footing reads
+\fact{ehs_hf_alt} at edge fractions \fact{ehs_hf_f}, but its supply word is \fact{ehs_supply}. Correction C1 reads the forest
+check under both turnaround ratios on record (\fact{ehc_r1}, \fact{ehc_r2}): ``\fact{ehc_concl}''
+
+\paragraph{G10c, three robustness lanes (DeepSeek agents, commit c990f88f26).} A one-sided inclination bias, calibrated
+to the HUDs' own axis ratios, predicts a median shift of \fact{gb_pred}, not the \fact{g10c_hud} dex observed. The
+HUDs' own edge-on fifth reads \fact{gb_edge}, while SPARC discs at high inclination on the same chain read
+\fact{gb_sparc} (G10C\_BIAS). No key of up to two parameters separates the HUDs from SPARC's faint quartile, which sits
+at the same depth in the law; the classifier AUC is \fact{gk_auc} (G10C\_KEY: \fact{gk_word}). The largest justified
+correction to the velocity estimator is \fact{gd_smax}, or \fact{gd_frac} of the deficit (G10C\_DISP:
+\fact{gd_word}). The lanes conclude that, on the record's data, the law as a function of $g_N$ and the tested keys does
+not describe the HUDs. A key based on formation history is the one door the lanes leave open. They name its test
+(HISTKEY); no result for it is at the pin.
+
+\paragraph{G2 and G6, a two-variable screen (TVS1, commit c990f88f26).} A screen depending on
+both size and tide could in principle let wide binaries feel the law while screening Pal 4. In the basis the record's
+data support, the answer is \fact{tvs_word}. Polynomials of total degree \fact{tvs_deg} are infeasible. The obstruction
+is a gap of \fact{tvs_gap} in tide between Pal 4 and the dwarfs, which would need a notch narrower than
+\fact{tvs_notch}. The criteria reject a notch that narrow as theatre. On origin the criteria and the result arrived in one commit, so their order cannot be checked there. The record's ceiling on the current words is
+therefore \fact{ceiling}; \fact{ceiling_p4r1} is reachable only under a fragile reading of Pal 4.
+
+\section{The registration: what decides each open row}
+PRX1 (commit fb44915e6e) and its addendum A1 (commit 4dc4ae0514) fix, before the data exist, the deciding data, the
+statistic, the line, and the outcome-to-word table for every open or failing row. Carl adopted them on 9 December with
+the words ``\fact{adopt_words}'' (decision 2026-12-09b, commit a070413518), with these answers. If the deciding
+wide-binary sample lands on the Newton side, G2 is retired as data-contradicted (\fact{adopt_g2}). A blind pass on G16
+may give PASSES only once an equation of the record fixes the round reading's shape (\fact{adopt_g16}). FRIDA's graded
+galaxies count for G10c even though there are fewer than twelve.
+
+FRD1 sealed form B's rotation-curve prediction for the \fact{frd_n} FRIDA HI-rich ultra-diffuse galaxies
+(\fact{frd_seal}, commit 9a210c4ef8), before any FRIDA rotation curve was public. The predicted flat speeds are
+\fact{frd_vrange} on the canonical footing, \fact{frd_ratio} the Newtonian twin (\fact{frd_newton}). The graded set
+is the \fact{frd_graded_n} galaxies with HI inclination at least \fact{frd_graded}\,deg. FRD1's own rule
+(``\fact{prxa_frd_rule}'') is printed beside PRX1's G10c statistic, which sets the word.
+
+\begin{table}[htb]\centering\footnotesize
+\caption{Pre-registered deciders (PRX1 as adopted). ``Expected'' is quoted only from committed files.}\label{tab:prx}
+\begin{tabularx}{\textwidth}{@{}lLLL@{}}
+\toprule
+row & deciding data & line (each footing) & expected \\
+\midrule
+G2, G15 & D15: frozen builder and cuts on Gaia DR5 & outcome map unchanged, anchors \fact{prx_g15_k}, $k$ = \fact{prx_k}; closing the UNDECIDED band needs $\sigma_b\le$ \fact{prx_sb_can} / \fact{prx_sb_alt} & DR5: date not on record (PRX1: \fact{prx_d15})$^\dagger$ \\
+G10c & D10c: resolved 2D HI kinematics; FRIDA II's graded set counts & HCR1's chain; median and AGC 114905 must reach \fact{prx_g10c_line} & FRIDA II \fact{prxa_frida_date}$^\ddagger$ \\
+G11a & D11a: survey-team raw ESD for isolated lenses, after KiDS-1000 & every radius group within \fact{prx_g11a_line}, every variant & \fact{cr_d11a}$^\dagger$ \\
+G13a & D13-B (form B): outer shear from a deeper or other survey & \fact{prx_g13_line} in both $h$ cells & landed: KLC1, FAILS (KiDS-Legacy) \\
+G13a & D13-L: $\Lambda$CDM mass scale to $\pm$\fact{prx_g13_q}, or $(1-b)$ to \fact{prx_g13_b} & $\Lambda$CDM read by HSB1's scripts & \fact{cr_d13a}$^\dagger$ \\
+G16 & D16: pulsar accelerations not yet used, or a new $K_z$ profile & kill-only, \fact{prx_g16_d} or \fact{prx_g16_p}, counted only if a model survives & \fact{cr_d16}$^\dagger$; DPS1 landed, NOT DECIDED \\
+G6 & D6: Pal 4 multi-epoch velocities or low-mass star count & D10's floor procedure & date not on record (PRX1: \fact{prx_d6}) \\
+\bottomrule
+\end{tabularx}\\[2pt]
+\raggedright\footnotesize $^\dagger$ The windows marked so are quoted from the closure-route document
+(CLOSURE\_ROUTE.md, commit c990f88f26). That document takes them from \fact{cr_local}, which is not committed, so they
+are indicative only. For G15 it gives \fact{cr_d15} for a sample with smaller $\sigma_b$; PRX1 names Gaia DR5, whose date
+is not on record. $^\ddagger$ Stated in addendum A1, which takes it from a report that is not on the record.
+\end{table}
+
+\section{What data cannot close}
+\textbf{G0b} has no data decider. Rule 6's joint is ``\fact{cr_g0b}''. On 9 December the conversion member delivered
+\fact{ts_g0b} of the charge, \fact{ts_g0b_orders} short, and the external field did not raise delivery. G0b stays
+FAILS until a lane derives rule 6's charge from the action's own clock flow. \textbf{The cold component's identity} is
+not graded by any row. Form B treats it as a gravitating field component, and the particle route on record has no
+candidate (closure sheet, section 4). \textbf{$\kappa$ and \fact{share}} are fitted. No dataset in Table~\ref{tab:prx}
+derives them. A derivation would have to move when the law's $\kappa$ is changed, and none on record does.
+
+\section{Limits and statements against interest}
+{\small\begin{itemize}\itemsep0pt\parskip0pt
+\item Closure here is a worded table, not a passing one. Five rows fail, and the best the record reaches on the current
+words is \fact{ceiling}.
+\item Two constants are fitted. G14 passes by construction. A record note in wave 2 of the swarm (commit c990f88f26)
+says the sheet's CMB likelihood \fact{w2_like} is shorthand: the fit that carries it has share \fact{w2_x}; with the
+share tied at \fact{w2_tied_x} the likelihood reads \fact{w2_tied}.
+\item G8's light-cone criterion A FAILS. Criterion B was chosen after the row was graded. G16 was made a gate after it
+was graded, and the survivor rule that keeps it NOT DECIDED was set after DPS1's result was known.
+\item G13a is the one row that fails for form B alone by decision. What fails there is form B's rule tying the cold share
+to the measured baryons, not the law. Without that tie, $\Lambda$CDM's heavier halo passes.
+\item KLG1 is FRAGILE and was run on a sample chosen after the fail. KLC1's planted control failed as coded and was
+corrected after the grade was seen. Neither KiDS-Legacy result is independent of KiDS-1000.
+\item The DeepSeek lanes are AI-agent lanes, verified by re-running their scripts, not by independent re-derivation.
+They were not blind.
+\item The whole programme is AI-assisted and has not been peer reviewed. The expected dates in Table~\ref{tab:prx} are
+not from committed primary sources.
+\item The KiDS-Legacy data are from the Kilo-Degree Survey (ESO programmes). The survey asks for its acknowledgement
+statement and release citations. Those texts are not on the record, and no fetch was made for this draft.
+\end{itemize}}
+
+\section*{Data and code}
+Every number and word here is a macro read by script from committed record files at git commit \texttt{\factpin}. The
+archive holds those files, the Lean certificates named here, and the scripts that build and audit the note.
+
+\section*{References}
+\small
+Donlon, T., et al.\ 2025, catalogue of binary-pulsar accelerations, arXiv:2501.03409.\\
+FRIDA I, HI surface densities of gas-rich ultra-diffuse galaxies, arXiv:2611.14635.\\
+Zimmerman, C.\,P.\ 2026a, ``Gaia DR4 Scored as Registered: Wide Binaries and the Milky Way Against Rows Fixed Before the Data'', Zenodo, \url{https://doi.org/10.5281/zenodo.24763220}.\\
+Zimmerman, C.\,P.\ 2026b, ``Gaia DR4 Wide Binaries: Two Readings, One Pair List'', Zenodo, \url{https://doi.org/10.5281/zenodo.24982789}.
+
+\vspace{6pt}\noindent\emph{AI-assisted research programme. $\kappa$ and the cold share are fitted. Footings never pooled. This note adopts nothing and changes no gate word.}
+\end{document}

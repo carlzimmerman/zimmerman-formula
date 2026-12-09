@@ -1,0 +1,18 @@
+# CLN1: a closed gate table for a dark-energy-scaled acceleration law
+
+This archive holds everything behind the note:
+- **FRZ1_closure_sheet/**: the closure sheet (seventeen rows, one word each) and its Lean certificate.
+- **LFX1_ledger/**: the like-for-like ledger against LCDM on the failing rows, with its Lean certificate and mutant.
+- **PRX1_preregistration/**: the registration of what decides each open row, its addendum and Lean files.
+- **decisions/**: Carl's dated decisions cited in the note (closure focus, the G16 survivor rule, PRX1's adoption).
+- **DPS1_pulsars/, KLG1_kids_legacy_g11a/, KLC1_kids_legacy_g13a/, EHS1_edge_scan/**: criteria and results of the new grades.
+- **FRD1_frida_seal/**: the sealed FRIDA rotation-curve prediction.
+- **deepseek_closure/, deepseek_swarm/**: the closure-route document, TVS1, and the swarm verdicts cited in the note.
+- **The kit**: `CLN1_sources.py` reads every number and word from these files at one git commit, `CLN1_build.py` builds
+  the note and this archive reproducibly, and `CLN1_audit.py` checks facts, macros, typed numbers, commit hashes, build
+  and hygiene.
+
+Third-party data (KiDS-Legacy shear, Donlon et al. 2025 pulsar catalogue, FRIDA HI profiles) are not redistributed.
+
+AI-assisted research programme; not peer reviewed. kappa = 1/2 and the cold share 5.41 are FITTED. Footings (two a0
+values) are never pooled. This note adopts nothing and changes no gate word.
