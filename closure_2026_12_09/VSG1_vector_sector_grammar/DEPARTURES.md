@@ -30,3 +30,23 @@ PASSES FOR SOME KEY.
 
 **Also:** the S4 loop now checks for SIGTERM and checkpoints each value. The 22 values already seen are not reused;
 they are recomputed (the same seeds give the same numbers).
+
+## D2 (written AFTER the full main run: Part G words, Part V tallies and all controls seen; disclosed)
+
+**What was seen.** Main run (exit 0, every control passes) word on both footings: NO MEMBER BEATS FORM B IN THIS
+GRAMMAR. Part G alt: NO SEPARATION-INDEPENDENT KEY PASSES G2R. Part G canonical: the same word marked READING
+INCOMPLETE. D1's reading rule fails there, because the largest-fE chi2-passing point at L = k12 (0.35|3|k12, fE 1.05,
+chi2 10.39) reads S4 1.1631, inside the band (1.1614-1.1814), with EXT 1.1819, 0.0005 above it.
+
+**The change (sampling only, canonical, L = k12):** S4 / EXT are computed at every chi2-passing grid point at k12 with
+fE >= 0.8 (12 points, listed in `vsg1_d2.out`). They run in a separate script, `vsg1_d2.py`, which reuses vsg1.py's
+gpool construction (JGS1 / TSS1 g2 setup exec'd from pinned source, same seeds), so the main run's outputs stay as they
+are. The alt footing's three k12 points with fE >= 0.8 are run beside, for symmetry.
+- Canonical Part G's word becomes G2R PASSES FOR SOME KEY if any of these points has chi2 <= 14.067 and S4 and EXT
+  both in the band.
+- Otherwise the word is NO SEPARATION-INDEPENDENT KEY PASSES G2R ON THE FROZEN GRID, with the window noted. A finer f E
+  grid near 1.0-1.05 at k12 is not run here; it stays open.
+
+**Also disclosed:** criteria section 1 gives carrier A's count as 3,542,940 per footing. The product of the frozen axes
+is 9 x 5 x 9 x 3 x 2 x 2 x 81 x 3 = 1,180,980, which is what the code enumerates (an arithmetic slip in the criteria
+text; no axis value is missing).
