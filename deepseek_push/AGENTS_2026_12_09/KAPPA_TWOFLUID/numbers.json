@@ -1,0 +1,482 @@
+{
+ "lane": "KAPPA_TWOFLUID",
+ "word": "FAILS: kappa = 1 - O(v^2/c^2), not 1/2",
+ "summary": "A two-fluid cold sector does raise the source rank to 2 (two dust streams with a relative velocity) but its anisotropic stress is bounded by eps <= (v/c)^2, so the second channel's per-channel engagement is 2 eps <= 2(v/c)^2 and kappa = 1/(1+2 eps) = 1 - O(1e-5), not 1/2. The charge rules out the alternative: one complex field carries one current but rank 1 (one amplitude), and two independent fluids carry two currents (rule 2). Reaching kappa = 1/2 needs eps = 1/2, an O(1) stress that is not cold dust (w = 1/6) and has no static radial equilibrium with positive density; it gives an O(1) lensing slip: 7692x the framework's own 6.5e-5 bound and Delta chi^2 ~ 3.6e3 on the KiDS lensing-RAR rail. GW170817 and alpha_1 pass; they are not the killers.",
+ "kappa_value_twofluid": 1.0,
+ "kappa_value_measured": {
+  "value": 0.5,
+  "sigma": 0.0015,
+  "source": "deepseek_push/PD10_zero_mode_measured.py (SPARC deep slope)"
+ },
+ "entries": [
+  {
+   "name": "eps_bound_coefficient",
+   "value": 1.0,
+   "unit": "dimensionless",
+   "script": "tf_stress.py",
+   "note": "eps = Pi_s/(rho c^2) <= (v_max/c)^2; attained by two equal counter-streams"
+  },
+  {
+   "name": "eps_two_stream_w",
+   "value": 0.3333333333333333,
+   "unit": "dimensionless",
+   "script": "tf_stress.py",
+   "note": "w_eos = p/(rho c^2) = eps/3 for two dust streams (p = Pi_s/3)"
+  },
+  {
+   "name": "two_stream_rank",
+   "value": 2,
+   "unit": "rank",
+   "script": "tf_stress.py",
+   "note": "rank of (rho1,rho2,w) -> (rho, Pi_s); 1 when w = 0"
+  },
+  {
+   "name": "complex_field_rank_charged",
+   "value": 1,
+   "unit": "rank",
+   "script": "tf_stress.py",
+   "note": "one amplitude f(r) in a static spherical charged condensate"
+  },
+  {
+   "name": "complex_field_currents",
+   "value": 1,
+   "unit": "count",
+   "script": "tf_charge.py",
+   "note": "one global U(1) Noether current"
+  },
+  {
+   "name": "static_complex_charge",
+   "value": 0.0,
+   "unit": "units of 2 mu f^2",
+   "script": "tf_charge.py",
+   "note": "a static complex field has d_t chi = 0 -> J^0 = 0"
+  },
+  {
+   "name": "two_fluid_currents",
+   "value": 2,
+   "unit": "count",
+   "script": "tf_charge.py",
+   "note": "two independent continuity equations -> two conserved currents (rule 2 fails)"
+  },
+  {
+   "name": "kappa_formula",
+   "value": "1/(2*epsilon + 1)",
+   "unit": "dimensionless",
+   "script": "tf_channel.py",
+   "note": "kappa = 1/(1+2 eps) in the framework's own best case cp_A = cp_B = 1"
+  },
+  {
+   "name": "eps_for_kappa_half",
+   "value": 0.5,
+   "unit": "dimensionless",
+   "script": "tf_channel.py",
+   "note": "kappa = 1/2 requires eps = 1/2 (an O(1) anisotropic stress)"
+  },
+  {
+   "name": "required_cpB_at_v_150_kms",
+   "value": 1997233.7305262613,
+   "unit": "dimensionless",
+   "script": "tf_channel.py",
+   "note": "channel-B coefficient needed to reach kappa = 1/2 while staying cold"
+  },
+  {
+   "name": "required_cpB_at_v_300_kms",
+   "value": 499308.4326315653,
+   "unit": "dimensionless",
+   "script": "tf_channel.py",
+   "note": "channel-B coefficient needed to reach kappa = 1/2 while staying cold"
+  },
+  {
+   "name": "required_cpB_at_v_1000_kms",
+   "value": 44937.75893684088,
+   "unit": "dimensionless",
+   "script": "tf_channel.py",
+   "note": "channel-B coefficient needed to reach kappa = 1/2 while staying cold"
+  },
+  {
+   "name": "kappa_pred_dwarf",
+   "value": 0.9999999799722994,
+   "unit": "dimensionless",
+   "script": "tf_channel.py",
+   "note": "eps = 1.001e-08 at v = 30 km/s"
+  },
+  {
+   "name": "kappa_pred_SPARC",
+   "value": 0.9999994993077255,
+   "unit": "dimensionless",
+   "script": "tf_channel.py",
+   "note": "eps = 2.503e-07 at v = 150 km/s"
+  },
+  {
+   "name": "kappa_pred_massive",
+   "value": 0.9999979972339103,
+   "unit": "dimensionless",
+   "script": "tf_channel.py",
+   "note": "eps = 1.001e-06 at v = 300 km/s"
+  },
+  {
+   "name": "kappa_pred_cluster",
+   "value": 0.9999777474940639,
+   "unit": "dimensionless",
+   "script": "tf_channel.py",
+   "note": "eps = 1.113e-05 at v = 1000 km/s"
+  },
+  {
+   "name": "sigma_twofluid_vs_measured_kappa",
+   "value": 333.3184983293759,
+   "unit": "sigma",
+   "script": "tf_channel.py",
+   "note": "cluster value 1-2.2e-5 against kappa = 0.5000 +- 0.0015 (PD10 B2)"
+  },
+  {
+   "name": "sef2_u_for_kappa_half",
+   "value": 0.2928932188134525,
+   "unit": "dimensionless",
+   "script": "tf_channel.py",
+   "note": "SEF2's member: kappa = 2u - u^2; kappa = 1/2 requires u = 1 - 1/sqrt(2) = 0.292893 (a fitted input)"
+  },
+  {
+   "name": "slip_over_phi_coefficient",
+   "value": 2.0,
+   "unit": "dimensionless",
+   "script": "tf_lensing.py",
+   "note": "(Phi-Psi)/Phi = 2 eps for a static Fourier mode"
+  },
+  {
+   "name": "Mlens_shift_coefficient",
+   "value": 1.0,
+   "unit": "dimensionless",
+   "script": "tf_lensing.py",
+   "note": "M_lens/M_dyn - 1 = +- eps"
+  },
+  {
+   "name": "static_consistency",
+   "value": "p = -(2/3) Pi_s for a static mode; a RADIAL two-stream (p=+Pi_s/3) is not static",
+   "unit": "relation",
+   "script": "tf_lensing.py",
+   "note": "a positive two-stream anisotropic stress has no static spherical equilibrium"
+  },
+  {
+   "name": "framework_lensing_bound_310kpc",
+   "value": 6.5e-05,
+   "unit": "dimensionless",
+   "script": "tf_common.py (committed)",
+   "note": "V3W W3, PREDICTIONS_2026_11_07.md: |M_lens/M_dyn-1| <= 6.5e-5 at 310 kpc, canonical"
+  },
+  {
+   "name": "framework_bound_violation_eps_half",
+   "value": 7692.307692307693,
+   "unit": "factor",
+   "script": "derived",
+   "note": "0.5 / 6.5e-5 = 7692; 6410 on alt (x1.2)"
+  },
+  {
+   "name": "framework_bound_status_cold",
+   "value": true,
+   "unit": "bool",
+   "script": "tf_lensing.py",
+   "note": "eps = 1e-6 is 65x inside the 310 kpc line"
+  },
+  {
+   "name": "framework_bound_status_eps_half",
+   "value": false,
+   "unit": "bool",
+   "script": "tf_lensing.py",
+   "note": "eps = 0.5 is outside every radius line"
+  },
+  {
+   "name": "D1_sigma_eps_half_canonical_excess",
+   "value": 1.8009805825242722,
+   "unit": "sigma",
+   "script": "tf_lensing.py",
+   "note": "A_pred = 1.5, A_obs = 1.128998"
+  },
+  {
+   "name": "D1_sigma_eps_half_canonical_deficit",
+   "value": 3.053388349514563,
+   "unit": "sigma",
+   "script": "tf_lensing.py",
+   "note": "A_pred = 0.5, A_obs = 1.128998"
+  },
+  {
+   "name": "D1_sigma_eps_half_alt_excess",
+   "value": 2.488491978609626,
+   "unit": "sigma",
+   "script": "tf_lensing.py",
+   "note": "A_pred = 1.5, A_obs = 1.034652"
+  },
+  {
+   "name": "D1_sigma_eps_half_alt_deficit",
+   "value": 2.8591016042780746,
+   "unit": "sigma",
+   "script": "tf_lensing.py",
+   "note": "A_pred = 0.5, A_obs = 1.034652"
+  },
+  {
+   "name": "D1_line",
+   "value": 2.0,
+   "unit": "sigma",
+   "script": "tf_common.py (committed)",
+   "note": "FAIL iff D1 is more than 2 sigma_tot from 1 (PREDICTIONS_2026_11_07.md)"
+  },
+  {
+   "name": "kids_rail_dchi2_eps_half_estimate",
+   "value": 3560.322112350205,
+   "unit": "chi^2",
+   "script": "tf_lensing.py",
+   "note": "scaling estimate from MGMI1's 0.015 dex/point -> +8.84; line is 4"
+  },
+  {
+   "name": "kids_rail_dex_eps_half",
+   "value": 0.3010299956639812,
+   "unit": "dex",
+   "script": "tf_lensing.py",
+   "note": "log10(1-0.5) = 0.301 dex"
+  },
+  {
+   "name": "kids_rail_line",
+   "value": 4.0,
+   "unit": "chi^2",
+   "script": "tf_common.py (committed)",
+   "note": "Delta chi^2 <= 4 (MGMI1 L3)"
+  },
+  {
+   "name": "gw170817_predicted",
+   "value": 0.0,
+   "unit": "(c_GW-c)/c",
+   "script": "tf_lensing.py",
+   "note": "c_T = c exactly for a metric-coupled dust sector"
+  },
+  {
+   "name": "gw170817_bound_lower",
+   "value": -3e-15,
+   "unit": "(c_GW-c)/c",
+   "script": "tf_common.py (committed)",
+   "note": "LVC+Fermi+INTEGRAL 2017, ApJL 848 L13; DOOR11_LITERATURE_2026-09-29.md"
+  },
+  {
+   "name": "gw170817_bound_upper",
+   "value": 7e-16,
+   "unit": "(c_GW-c)/c",
+   "script": "tf_common.py (committed)",
+   "note": "same"
+  },
+  {
+   "name": "alpha1_predicted_new",
+   "value": 0.0,
+   "unit": "dimensionless",
+   "script": "tf_lensing.py",
+   "note": "no vector condensate, no new preferred-frame coupling"
+  },
+  {
+   "name": "alpha1_bound",
+   "value": 0.0001,
+   "unit": "dimensionless",
+   "script": "tf_common.py (committed)",
+   "note": "|alpha_1| < 1e-4 (L14_PARAMETER_SPACE.md)"
+  },
+  {
+   "name": "X_share",
+   "value": 5.41,
+   "unit": "charge per baryon",
+   "script": "tf_common.py (committed)",
+   "note": "FITTED to the CMB; FORM_B_SIX_RULES.md"
+  },
+  {
+   "name": "split_is_new_parameter",
+   "value": true,
+   "unit": "bool",
+   "script": "tf_charge.py",
+   "note": "a two-component split of the one charge is not fixed by any rule"
+  }
+ ],
+ "committed_inputs": [
+  {
+   "name": "kappa_fitted",
+   "value": 0.5,
+   "unit": "as stated",
+   "source": "closure_2026_11_29/FORM6_form_b_six_rules_adopted/FORM_B_SIX_RULES.md",
+   "note": "kappa = 1/2 FITTED"
+  },
+  {
+   "name": "X_share",
+   "value": 5.41,
+   "unit": "as stated",
+   "source": "closure_2026_11_29/FORM6_form_b_six_rules_adopted/FORM_B_SIX_RULES.md",
+   "note": "cold charge per baryon, FITTED to the CMB"
+  },
+  {
+   "name": "cp_measured",
+   "value": 1.0,
+   "unit": "as stated",
+   "source": "deepseek_push/PD10_zero_mode_measured.py",
+   "note": "SPARC deep slope n = 2.000 on both density conventions -> cp = 1"
+  },
+  {
+   "name": "cp_sigma",
+   "value": 0.0029,
+   "unit": "as stated",
+   "source": "deepseek_push/PD10_zero_mode_measured.py",
+   "note": "cp = 1.0000 +- 0.0029 (0.29%; the brief rounds to 0.33%)"
+  },
+  {
+   "name": "kappa_slope",
+   "value": 0.5,
+   "unit": "as stated",
+   "source": "deepseek_push/PD10_zero_mode_measured.py",
+   "note": "kappa = 1/(2 cp) = 0.5000 +- 0.0015 from the slope alone"
+  },
+  {
+   "name": "btfr_kappa",
+   "value": 0.465,
+   "unit": "as stated",
+   "source": "deepseek_push/PD01_polarization_count.py",
+   "note": "BTFR zero point 0.465 +- 0.076"
+  },
+  {
+   "name": "btfr_sigma",
+   "value": 0.076,
+   "unit": "as stated",
+   "source": "deepseek_push/PD01_polarization_count.py",
+   "note": "BTFR 1-sigma"
+  },
+  {
+   "name": "dfree_kappa",
+   "value": 0.551,
+   "unit": "as stated",
+   "source": "deepseek_push/PD01_polarization_count.py",
+   "note": "distance-free zero point 0.551 +- 0.043"
+  },
+  {
+   "name": "dfree_sigma",
+   "value": 0.043,
+   "unit": "as stated",
+   "source": "deepseek_push/PD01_polarization_count.py",
+   "note": "distance-free 1-sigma"
+  },
+  {
+   "name": "D1_A_canonical",
+   "value": 1.128998,
+   "unit": "as stated",
+   "source": "closure_2026_12_07/MGMI1_mixed_gravity_inertia/RESULT.md",
+   "note": "KiDS-1000 isolated lenses, A = dSigma_obs/dSigma_law (KL0 reproduction of V3W)"
+  },
+  {
+   "name": "D1_err_canonical",
+   "value": 0.206,
+   "unit": "as stated",
+   "source": "closure_2026_11_07/PREDICTIONS_2026_11_07.md",
+   "note": "D1 A = 1.129 +- 0.206, canonical"
+  },
+  {
+   "name": "D1_A_alt",
+   "value": 1.034652,
+   "unit": "as stated",
+   "source": "closure_2026_12_07/MGMI1_mixed_gravity_inertia/RESULT.md",
+   "note": "KiDS-1000 isolated lenses, alt"
+  },
+  {
+   "name": "D1_err_alt",
+   "value": 0.187,
+   "unit": "as stated",
+   "source": "closure_2026_11_07/PREDICTIONS_2026_11_07.md",
+   "note": "D1 A = 1.035 +- 0.187, alt"
+  },
+  {
+   "name": "D1_fail_sigma",
+   "value": 2.0,
+   "unit": "as stated",
+   "source": "closure_2026_11_07/PREDICTIONS_2026_11_07.md",
+   "note": "FAIL iff D1 is more than 2 sigma_tot from 1"
+  },
+  {
+   "name": "lensing_bound_canonical",
+   "value": [
+    1.1e-05,
+    2.8e-05,
+    6.5e-05,
+    0.00019
+   ],
+   "unit": "as stated",
+   "source": "closure_2026_11_07/PREDICTIONS_2026_11_07.md",
+   "note": "|M_lens/M_dyn - 1| <= ... at 30/100/310/2600 kpc (canonical)"
+  },
+  {
+   "name": "lensing_bound_alt_factor",
+   "value": 1.2,
+   "unit": "as stated",
+   "source": "closure_2026_11_07/PREDICTIONS_2026_11_07.md",
+   "note": "alt = canonical x 1.2"
+  },
+  {
+   "name": "kids_rail_dchi2_canonical",
+   "value": 8.84,
+   "unit": "as stated",
+   "source": "closure_2026_12_07/MGMI1_mixed_gravity_inertia/RESULT.md",
+   "note": "Delta chi2 at eta = 0.01, canonical"
+  },
+  {
+   "name": "kids_rail_dchi2_alt",
+   "value": 7.44,
+   "unit": "as stated",
+   "source": "closure_2026_12_07/MGMI1_mixed_gravity_inertia/RESULT.md",
+   "note": "Delta chi2 at eta = 0.01, alt"
+  },
+  {
+   "name": "kids_rail_line",
+   "value": 4.0,
+   "unit": "as stated",
+   "source": "closure_2026_12_07/MGMI1_mixed_gravity_inertia/RESULT.md",
+   "note": "Delta chi2 <= 4 line"
+  },
+  {
+   "name": "kids_rail_dex_per_point",
+   "value": 0.015,
+   "unit": "as stated",
+   "source": "closure_2026_12_07/MGMI1_mixed_gravity_inertia/RESULT.md",
+   "note": "eta = 0.01 moves the prediction by 0.015 dex per point at nu ~ 30"
+  },
+  {
+   "name": "L68_median_slip",
+   "value": 4e-08,
+   "unit": "as stated",
+   "source": "fable_independent_2026/L68_DIPOLAR_DM.md",
+   "note": "median |Phi-Psi|/Phi for a v^2/c^2 anisotropic stress on SPARC"
+  },
+  {
+   "name": "L68_Mdyn_Mlens",
+   "value": 1.02,
+   "unit": "as stated",
+   "source": "fable_independent_2026/L68_DIPOLAR_DM.md",
+   "note": "measured M_dyn/M_lens at the SPARC-KiDS overlap"
+  },
+  {
+   "name": "gw170817_lower",
+   "value": -3e-15,
+   "unit": "as stated",
+   "source": "data_assembly/DOOR11_LITERATURE_2026-09-29.md",
+   "note": "LVC+Fermi+INTEGRAL 2017, ApJL 848 L13: (c_GW - c)/c"
+  },
+  {
+   "name": "gw170817_upper",
+   "value": 7e-16,
+   "unit": "as stated",
+   "source": "data_assembly/DOOR11_LITERATURE_2026-09-29.md",
+   "note": "same, upper edge"
+  },
+  {
+   "name": "alpha1_bound",
+   "value": 0.0001,
+   "unit": "as stated",
+   "source": "fable_independent_2026/L14_PARAMETER_SPACE.md",
+   "note": "|alpha_1| < 1e-4 (Solar System)"
+  },
+  {
+   "name": "sef2_relation",
+   "value": "kappa = 2u - u^2, K0 = kappa/(1-kappa)",
+   "unit": "as stated",
+   "source": "closure_2026_12_08/SEF2_static_exact_floor_tangent/RESULT.md",
+   "note": "the member's kinetic symbol"
+  }
+ ]
+}

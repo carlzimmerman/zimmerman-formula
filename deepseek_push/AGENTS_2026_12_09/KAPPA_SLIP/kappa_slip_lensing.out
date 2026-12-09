@@ -1,0 +1,71 @@
+============================================================================================
+KAPPA_SLIP 3 -- GW170817, alpha_1, and the lensing RAR
+============================================================================================
+  KiDS-1000 isolated-lensing RAR: 15 points, g_bar 1.382e-15..3.917e-12 m/s^2
+  rail (g_bar >= 1e-13): 7 points;  full: 15 points
+
+CONTROL KL (reproduce MGMI1's committed eta=0.01 rail number)
+  canonical : rail chi2(F=1)   74.155   eta=0.01   82.995   dchi2  +8.840
+  alt       : rail chi2(F=1)   49.326   eta=0.01   56.769   dchi2  +7.443
+  committed MGMI1: +8.840 (canonical) / +7.443 (alt)
+  KL PASS
+
+THE LENSING AMPLITUDE F = M_lens/M_dyn  (constant, as the slip predicts)
+
+  canonical (a0 = 9.3603e-11):
+    nominal best-fit F* = 1.4027 +- 0.0337   chi2_min = 51.07 / 14 = 3.65
+    F = 1.00 (gamma=1, framework)     chi2 =   194.21   dchi2(vs F*) =   143.15
+    F = 0.75 (gamma=1/2, kappa=1/2)   chi2 =   427.14   dchi2(vs F*) =   376.08
+    cost of the kappa=1/2 slip relative to the framework's gamma=1: dchi2 =   232.93
+    (F*-0.75)/sF = 19.4 sigma ; with errors scaled by sqrt(chi2_red) = 1.91: 10.2 sigma
+    chi2(F=1) - chi2(F*) = 143.15  (the framework's OWN lensing-amplitude anomaly, row 25)
+    F* -> eps = -0.4461 -> kappa = 2F*-1 = +1.8053  (unphysical side: the data push eps < 0)
+    F lower bound: Delta chi2=4 -> F = 1.3354 (kappa = 1.6707); Delta chi2=9 -> F = 1.3017 (kappa = 1.6034)
+
+  alt (a0 = 1.1312e-10):
+    nominal best-fit F* = 1.2803 +- 0.0307   chi2_min = 49.70 / 14 = 3.55
+    F = 1.00 (gamma=1, framework)     chi2 =   133.01   dchi2(vs F*) =    83.31
+    F = 0.75 (gamma=1/2, kappa=1/2)   chi2 =   347.93   dchi2(vs F*) =   298.22
+    cost of the kappa=1/2 slip relative to the framework's gamma=1: dchi2 =   214.91
+    (F*-0.75)/sF = 17.3 sigma ; with errors scaled by sqrt(chi2_red) = 1.88: 9.2 sigma
+    chi2(F=1) - chi2(F*) = 83.31  (the framework's OWN lensing-amplitude anomaly, row 25)
+    F* -> eps = -0.3592 -> kappa = 2F*-1 = +1.5605  (unphysical side: the data push eps < 0)
+    F lower bound: Delta chi2=4 -> F = 1.2189 (kappa = 1.4377); Delta chi2=9 -> F = 1.1882 (kappa = 1.3763)
+
+THE SLIP -> KAPPA MAP, and what the lensing RAR does to it
+   eps     kappa=gamma    F        a0_lens/a0_dyn   dchi2 vs F* (canonical / alt)
+    0.00       1.0000   1.0000           1.0000       143.15        83.31
+    0.02       0.9804   0.9902           0.9805       150.20        89.24
+    0.05       0.9524   0.9762           0.9529       160.58        98.07
+    0.10       0.9091   0.9545           0.9112       177.29       112.52
+    0.20       0.8333   0.9167           0.8403       208.53       140.22
+    0.30       0.7692   0.8846           0.7825       236.94       166.03
+    0.50       0.6667   0.8333           0.6944       286.17       211.85
+    1.00       0.5000   0.7500           0.5625       376.08       298.22
+
+GW170817
+  v3s: the tensor speed is exactly c (V3_FULL_PICTURE.md 'tensor speed c';
+  X15 'The tensor speed is exactly c'); the bound from the 1.7 s arrival over
+  ~40 Mpc is |c_T/c - 1| <~ 1e-15.  A cold-sector stress in ONE metric does
+  not change the graviton's null cone -> GW170817 PASSES.
+  The route it kills is the DISFORMAL/second-metric one (a distinct null cone),
+  which the crack does not need.
+
+alpha_1
+  perturbation-only polarization: alpha_1 = 0 at the background level;
+    the framework's screened residual is <= 3.6e-10 (X15), inside |alpha_1|<1e-4
+  background-valued spatial vector: alpha_1 = -2(K_B+2) = O(1), i.e. >= 1e4 x
+    the bound -> the O(1)-stress vector route DIES on alpha_1.
+
+VERDICT OF THE THREE CHECKS
+  GW170817 : passes.  A cold-sector stress in one metric is GW-safe by construction.
+  alpha_1  : passes for the framework's perturbation-only polarization; kills the
+             background-vector realisation of an O(1) first-order stress.
+  lensing  : kills the O(1)-engagement route.  The exact chain
+                 kappa = gamma = 2F - 1
+             ties the channel-count kappa to the lensing amplitude F.  The equal
+             channel case kappa = 1/2 -> F = 3/4, excluded at the numbers above;
+             the data also sit on the OPPOSITE side (F* > 1), so the kappa=1/2
+             slip moves the prediction away from the data twice over.
+
+KAPPA_SLIP 3 COMPLETE.

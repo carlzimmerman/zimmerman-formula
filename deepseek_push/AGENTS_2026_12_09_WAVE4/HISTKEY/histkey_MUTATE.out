@@ -1,0 +1,163 @@
+============================================================================================================
+HISTKEY: can a formation/history key separate the 105 HUDs from SPARC's faint quartile?
+============================================================================================================
+
+0. BASELINES (reproduced before any history proxy is touched)
+   105 HUDs (n=105)                          canonical -0.6466   alt -0.6862   [record -0.647 / -0.686]
+   SPARC all       (n=153)                  canonical -0.0031   alt -0.0404   [record -0.003]
+   SPARC i60       (n= 87)                  canonical +0.0171   alt -0.0183   [record +0.017]
+   SPARC faint     (n= 17)                  canonical -0.0685   alt -0.1057   [record -0.068]
+   SPARC gasrich   (n= 31)                  canonical +0.0171   alt -0.0192   [record +0.017]
+   faint quartile rule: i>=60 and SBd <= P25(SBd) = 115.0 Lsun/pc2 (n=17)
+   target (record 105 low): 0.547 dex canonical / 0.586 dex alt; -0.10 line
+   W3: injected rms over SPARC <= 0.0344 dex = sqrt(0.0660^2 - 0.0563^2)
+
+1. THE BRIEF'S PROXY INVENTORY ON THE REGISTER'S DATA (what exists, what does not)
+
+   specific SFR                               ABSENT both                                   
+      no SFR column in Leisman+2017 Table 1 (27 columns), SPARC Lelli+2016 Table 1 (19 columns), or any committed ALFALFA/SPARC table; RDU1 LIMITS: 'NUV-r was not fetched'
+   stellar age / colour                       105 ONLY (g-r); SPARC has no same-band colour 
+      Leisman g-r + Ag + Ar (105/105). SPARC Table 1 has no optical colour; RC3 B-VT matches 87/153 and 7/17 faint but is a different band (no common axis)
+   t_dep = M_gas/SFR                          ABSENT both                                   
+      needs SFR; not on the record for either sample
+   HI morphology: asymmetry / concentration   ABSENT both                                   
+      no resolved-HI morphology table; RDU1 LIMITS: 'HI line asymmetry is not public for a100'; HRC1 carries 15 resolved curves, no morphology
+   HI morphology: extent                      SPARC ONLY (RHI, RHI/Reff)                    
+      Leisman Table 1 has no HI radius; A100 Haynes+2018 also has none
+   environment / local density                BOTH (2M++ 1+delta)                           
+      real_research/data/twompp_density.npy + sparc_cosmicweb_match.csv (same interpolator)
+   companion / merger indicator               ABSENT both                                   
+      no close-pair, tidal-feature or HI-asymmetry catalogue on record
+
+2. ENVIRONMENT / LOCAL DENSITY (the only brief proxy the record carries for both samples)
+
+   2M++ (Carrick+2015), 257^3, 4 Mpc/h Gaussian, real space; 1+delta at the galaxy position.
+   HUD distances are ALFALFA flow-model distances (29-120 Mpc); SPARC uses its tabulated D.
+   coverage: HUD 105/105; SPARC faint 15/17; SPARC all 148/153   (faint missing: F571-8, F583-1)
+   SPARC committed table reproduced from the cube: max|diff| = 5.0e-05 (probe P4)
+
+   log10(1+delta), 5/25/50/75/95 pct:
+      HUD 105          -0.42 -0.16 +0.11 +0.36 +0.64   (n=105)
+      SPARC all        -0.20 +0.09 +0.35 +0.60 +0.77   (n=148)
+      SPARC faint q.   -0.04 +0.15 +0.34 +0.42 +0.83   (n=15)
+
+   AUC of 'is a 105':  vs SPARC faint  0.323 (folded 0.677)   vs SPARC all 0.330 (folded 0.670)
+   KS p (105 vs faint) = 0.107
+   median contrast: -0.225 dex (HUD minus faint) = ratio 0.60 in 1+delta
+   DIRECTION: the 105 sit in LOWER-density regions than SPARC's faint quartile; a key that
+   suppresses low-density systems can suppress the 105.  The highest AUC against the faint
+   quartile in that orientation is 0.677.
+   Missing-row bound: putting BOTH unmeasured faint rows at the extreme gives at most
+   AUC = 0.715, still below 0.8.
+   Distance-matched control: SPARC rows with D>=28 Mpc (n=30) give folded AUC 0.602
+
+   DISTANCE CONFOUND.  The 2M++ field is a flux-limited reconstruction, and the samples sit at
+   different distances: HUD median 80 Mpc (29-120), SPARC faint median 7.5 Mpc (1.0-53.3);
+   only 3/17 faint rows lie beyond 28 Mpc.  A key on distance alone separates the samples at
+   AUC 0.989 -- i.e. ANY proxy correlated with distance inherits a spurious AUC.  Distance is not
+   a formation variable (it is a selection coordinate; the lookback gap 7 -> 80 Mpc is ~0.24 Gyr),
+   and RDU1 already showed the raw HUD residual-distance correlation is +0.005 (the partial -0.32
+   is a suppressor artefact).  The environment contrast below is therefore at best a distant-vs-near
+   comparison, not a formation-history measurement.
+
+   2a. Necessary condition, no functional form: for monotone S the set {S<=0.10} is a tail of the
+       key; the 105 median must rise 0.547 dex, so >=53/105 must lie in it.  Minimum collateral
+       over BOTH tails of the environment key (exhaustive):
+       >= 53/105 suppressed -> minimum 4/17 faint rows and 7/31 gas-rich rows
+       >= 84/105 suppressed -> minimum 11/17 faint rows and 21/31 gas-rich rows
+       >=105/105 suppressed -> minimum 13/17 faint rows and 28/31 gas-rich rows
+
+3. CAN THE ENVIRONMENT KEY SUPPLY THE 0.647 / 0.686 DEX?
+
+   S(u) = 1/(1+exp(+-p(u-u0))), u = log10(1+delta_2M++); both orientations tried;
+   rows without a proxy keep S=1 (the key is given the benefit of the doubt).
+
+   W2+W3 can        max supply +0.000 dex (0.0% of 0.647) at p=nan (width nan dex) u0=+nan
+           105 -0.647 | faint -0.068 | all -0.003 | i60 +0.017 | gas-rich +0.017 | rms 0.000
+   W2    can        max supply +0.000 dex (0.0% of 0.647) at p=nan (width nan dex) u0=+nan
+           105 -0.647 | faint -0.068 | all -0.003 | i60 +0.017 | gas-rich +0.017 | rms 0.000
+   W2+W3 alt        max supply +0.000 dex (0.0% of 0.686) at p=nan (width nan dex) u0=+nan
+           105 -0.686 | faint -0.106 | all -0.040 | i60 -0.018 | gas-rich -0.019 | rms 0.000
+   W2    alt        max supply +0.000 dex (0.0% of 0.686) at p=nan (width nan dex) u0=+nan
+           105 -0.686 | faint -0.106 | all -0.040 | i60 -0.018 | gas-rich -0.019 | rms 0.000
+
+4. THE PROXIES THAT EXIST ON ONE SIDE ONLY (no cross-sample AUC is possible)
+
+   4a. stellar colour.  HUD dereddened g-r (5/16/50/84/95): -0.07 0.09 0.31 0.44 0.59 (n=105).
+       SPARC faint quartile with an RC3 B-VT entry: 7/17 -> IC2574 0.44, NGC5005 0.80, UGC00891 0.61, UGC05764 0.53, UGC07559 0.34, UGC07577 0.50, UGC08837 0.43
+       B-V is NOT g-r; no common axis exists on the record, so no AUC can be computed without
+       a colour-colour conversion the register does not carry.
+       Context: inside the 105, g-r does not track the residual (RDU1 P6 partial rho +0.01, p>0.49).
+
+   4b. HI extent.  SPARC RHI/Reff (5/25/50/75/95): all 2.09 2.91 3.93 5.82 11.01; faint 0.80 2.62 3.33 4.18 9.61
+       The 105 have no HI radius (Leisman Table 1: W50, SdV, rh g-band, logMHI; Haynes+2018 A100
+       also has none).  One-sided -> no AUC.
+
+5. WHAT ANY FUTURE HISTORY KEY MUST DELIVER (binormal reference, best-case ordering)
+
+   A monotone key is a latent score.  Model the two samples as equal-variance Gaussians with
+   separation d = sqrt(2) Phi^-1(AUC); assign the within-sample latent ranks in the order most
+   favourable to the key (largest HUD gain suppressed first; largest faint displacement spared);
+   apply a hard step and maximise the 105 median subject to the same W2+W3.  This is an UPPER
+   BOUND: no 2-parameter monotone key with that AUC can do better on these samples.
+
+   can   AUC    max dex   frac     
+   can   0.50      +0.000       0.0% 
+   can   0.60      +0.000       0.0% 
+   can   0.70      +0.012       2.3% 
+   can   0.75      +0.012       2.3% 
+   can   0.80      +0.026       4.7% 
+   can   0.85      +0.837     153.1% PASSES 0.5
+   can   0.88      +0.837     153.1% PASSES 0.5
+   can   0.90      +0.837     153.1% PASSES 0.5
+   can   0.92      +0.837     153.1% PASSES 0.5
+   can   0.94      +0.837     153.1% PASSES 0.5
+   can   0.95      +0.837     153.1% PASSES 0.5
+   can   0.96      +0.837     153.1% PASSES 0.5
+   can   0.97      +0.837     153.1% PASSES 0.5
+   can   0.98      +0.837     153.1% PASSES 0.5
+   can   0.99      +0.837     153.1% PASSES 0.5
+   can   minimum AUC for 0.5 dex with W2+W3: 0.8304  (best case at AUC 0.80: +0.026 dex)
+   can   without the one nearly-Newtonian faint row (NGC5005, log10 nu = 0.17): 0.8304
+   alt   AUC    max dex   frac     
+   alt   0.50      +0.000       0.0% 
+   alt   0.60      +0.000       0.0% 
+   alt   0.70      +0.014       2.4% 
+   alt   0.75      +0.014       2.4% 
+   alt   0.80      +0.028       4.7% 
+   alt   0.85      +0.876     149.5% PASSES 0.5
+   alt   0.88      +0.876     149.5% PASSES 0.5
+   alt   0.90      +0.876     149.5% PASSES 0.5
+   alt   0.92      +0.876     149.5% PASSES 0.5
+   alt   0.94      +0.876     149.5% PASSES 0.5
+   alt   0.95      +0.876     149.5% PASSES 0.5
+   alt   0.96      +0.876     149.5% PASSES 0.5
+   alt   0.97      +0.876     149.5% PASSES 0.5
+   alt   0.98      +0.876     149.5% PASSES 0.5
+   alt   0.99      +0.876     149.5% PASSES 0.5
+   alt   minimum AUC for 0.5 dex with W2+W3: 0.8304  (best case at AUC 0.80: +0.028 dex)
+   alt   without the one nearly-Newtonian faint row (NGC5005, log10 nu = 0.17): 0.8304
+
+6. VERDICT
+
+   Of the seven history proxies in the brief, exactly ONE is carried for both samples by the
+   register's data: the 2M++ local density.  Its folded AUC against SPARC's faint quartile is
+   0.677 (0.715 even with both unmeasured rows at the extreme), its median contrast is -0.225 dex,
+   and the ceiling of the whole 2-parameter family on it is printed in section 3 (0.000 dex
+   canonical, 0.000 dex alt).  It fails the AUC>=0.8 bar and supplies 0.0% of the 0.647 target.
+
+   The other six proxies are absent or one-sided: sSFR, t_dep, HI asymmetry/concentration and
+   companion indicators are not on the record for either sample; colour exists for the 105 only;
+   HI extent exists for SPARC only.  No cross-sample AUC, contrast or key ceiling can be
+   computed for them without new measurement.  This is not a null result about nature: it is
+   an empty column in the register.
+
+7. CHECKS
+
+   K1  S=1 identity: 105 median -0.6466 (baseline -0.6466), SPARC all -0.0031 (baseline -0.0031), rms 0.0e+00
+   K2  S=0 on the 105: median +0.1902  [committed Newton +0.1902]
+   K3  planted S_need on the 105: median -0.6466  [must be 0.0000]
+   K4  f_gas ceiling canonical: med105 -0.647  [G10C_KEY: -0.189 can / -0.216 alt]
+   K4  f_gas ceiling alt      : med105 -0.686  [G10C_KEY: -0.189 can / -0.216 alt]
+
+wrote numbers_MUTATE.json

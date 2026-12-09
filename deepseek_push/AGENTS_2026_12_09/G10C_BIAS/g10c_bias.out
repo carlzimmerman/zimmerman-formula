@@ -1,0 +1,116 @@
+G10C_BIAS canonical/alt, never pooled. kappa = 1/2 and 5.41 FITTED.
+105 HUD rows; Durbala b/a on 105.  Committed HIW1 central chain regenerated: -0.6466 canonical / -0.6862 alt (record -0.647 / -0.686)
+K1 geometry: random-orientation median i 60.09 deg (60); mean cos i 0.4999 (0.5); thick-disc closed form max err 3.0e-10; inversion round-trip 1.4e-07
+K2 MUTATE (--mutate): circular disc + correct q0 -> inversion exact, predicted shift 0
+K3 anchor: fraction b/a>0.7 = 0.343 (n 105); isotropic thin disc q0 0.3 predicts 0.336
+K4 per-row regression: median -0.6466 / -0.6862; Newton +0.1902
+
+== 1. mu0 (surface-brightness) selection; depth calibrated to the observed b/a distribution
+   mu0 tail slope 1.022 mag^-1 (INC2, measured on the HUDs' own colours); sba 0.15; q0_assumed 0.30
+  eps    q0  f70 plain      dmu  med i_t  f70 pred  med d(105)                95%          corr median  P(d<-0.1)
+ 0.10  0.25      0.320  unreach   -> no mu0 depth reproduces the observed b/a distribution
+ 0.10  0.30      0.336  unreach   -> no mu0 depth reproduces the observed b/a distribution
+ 0.10  0.35      0.360     1.48     61.5     0.343      +0.009 [-0.004, +0.030]   -0.667 [-0.731,-0.614]      0.161
+ 0.15  0.30      0.326  unreach   -> no mu0 depth reproduces the observed b/a distribution
+ 0.20  0.25      0.291  unreach   -> no mu0 depth reproduces the observed b/a distribution
+ 0.20  0.30      0.308  unreach   -> no mu0 depth reproduces the observed b/a distribution
+ 0.20  0.35      0.333  unreach   -> no mu0 depth reproduces the observed b/a distribution
+
+== 2. face-on selection w ~ (cos i)^beta; beta calibrated to the same b/a distribution
+  eps    q0  f70 plain  beta_cal  med i_t  f70 pred  med d(105)                95%          corr median  P(d<-0.1)
+ 0.10  0.25      0.320      0.10     57.9     0.343      -0.006 [-0.019, +0.000]   -0.635 [-0.690,-0.576]      0.206
+ 0.10  0.30      0.336      0.03     59.4     0.343      -0.001 [-0.011, +0.014]   -0.644 [-0.702,-0.580]      0.189
+ 0.10  0.35      0.360     -0.07     61.7     0.343      +0.007 [-0.003, +0.025]   -0.665 [-0.725,-0.611]      0.160
+ 0.15  0.30      0.326      0.08     58.3     0.343      -0.002 [-0.014, +0.014]   -0.641 [-0.708,-0.579]      0.221
+ 0.20  0.25      0.291      0.28     54.6     0.343      -0.012 [-0.033, -0.002]   -0.609 [-0.671,-0.550]      0.281
+ 0.20  0.30      0.308      0.17     56.4     0.343      -0.006 [-0.022, +0.009]   -0.625 [-0.690,-0.568]      0.242
+ 0.20  0.35      0.333      0.05     59.0     0.343      +0.003 [-0.010, +0.025]   -0.646 [-0.711,-0.581]      0.225
+
+== 2b. the measured selection margins (INC2's beta) at fixed shapes, and what they imply for b/a
+    beta = 0.70 (r_e tail) / 1.04 (FRIDA) / 1.11 (SB) / 1.12 (own colour); q0 0.30; q0_assumed 0.30
+  eps   beta  f70 pred  obs f70  med i_t  med d(105)                95%     p16/p50/p84 of d
+ 0.10   0.70     0.475    0.343     48.3      -0.009 [-0.033, +0.006]   -0.21/-0.01/+0.16
+ 0.10   1.04     0.526    0.343     44.5      -0.020 [-0.054, +0.010]   -0.27/-0.02/+0.17
+ 0.10   1.11     0.535    0.343     43.9      -0.019 [-0.050, +0.000]   -0.28/-0.02/+0.18
+ 0.10   1.12     0.537    0.343     43.8      -0.022 [-0.054, +0.006]   -0.29/-0.02/+0.16
+ 0.20   0.70     0.427    0.343     48.3      -0.019 [-0.049, +0.000]   -0.32/-0.02/+0.15
+ 0.20   1.04     0.469    0.343     44.5      -0.036 [-0.076, -0.008]   -0.36/-0.03/+0.15
+ 0.20   1.11     0.477    0.343     43.9      -0.036 [-0.085, -0.007]   -0.37/-0.04/+0.15
+ 0.20   1.12     0.478    0.343     43.8      -0.036 [-0.076, -0.008]   -0.36/-0.04/+0.16
+
+== 2c. nuisance brackets: assumed q0 (0.2 / 0.4) and b/a noise (0 / 0.25), eps 0.20 true q0 0.30
+  q0a   sba  kind   param  med d(105)                95%   mean d    f70
+ 0.20  0.00   fac    0.16      +0.012 [-0.003, +0.021]   -0.062  0.343
+ 0.20  0.00   mu0 unreach
+ 0.30  0.00   fac    0.16      -0.005 [-0.022, +0.002]   -0.081  0.343
+ 0.30  0.00   mu0 unreach
+ 0.40  0.00   fac    0.16      -0.026 [-0.047, -0.012]   -0.106  0.343
+ 0.40  0.00   mu0 unreach
+ 0.20  0.15   fac    0.17      +0.005 [-0.012, +0.026]   -0.018  0.343
+ 0.20  0.15   mu0 unreach
+ 0.30  0.15   fac    0.17      -0.006 [-0.022, +0.009]   -0.036  0.343
+ 0.30  0.15   mu0 unreach
+ 0.40  0.15   fac    0.17      -0.019 [-0.041, -0.005]   -0.060  0.343
+ 0.40  0.15   mu0 unreach
+ 0.20  0.25   fac    0.05      +0.001 [-0.013, +0.030]   +0.004  0.343
+ 0.20  0.25   mu0 unreach
+ 0.30  0.25   fac    0.05      -0.004 [-0.024, +0.011]   -0.012  0.343
+ 0.30  0.25   mu0 unreach
+ 0.40  0.25   fac    0.05      -0.012 [-0.034, -0.001]   -0.034  0.343
+ 0.40  0.25   mu0 unreach
+
+== 3. what the bias would have to be to matter (line -0.10; the observed low -0.647)
+  eps    q0  beta for -0.10  beta for -0.647  med i_t at b(-0.10)  f70 at b(-0.10)
+ 0.10  0.30             3.7             31.0                 30.3            0.739
+ 0.20  0.25             2.3             19.3                 36.0            0.557
+ 0.20  0.30             2.4             19.1                 35.4            0.579
+ 0.30  0.30             1.5             12.6                 40.9            0.394
+   eps needed at the largest measured beta (1.12), q0 0.30:
+     eps 0.35 for the line; f70 there 0.227  (observed 0.343)
+
+== 4. AGC 114905 (separate row; not one of the 105)
+   in the 105-HUD list: False   (it is one of FRIDA's rows and HIW1 excludes it from the 105)
+   105-HUD median recomputed from the 105 rows: -0.6466 / -0.6862  -> excluding AGC 114905 cannot move it: it is already out
+    i  form B can  form B alt   Newton  note
+ 31.0      -0.727      -0.765   +0.199  Mancera Pina+2024 optical (record)
+ 32.0      -0.751      -0.790   +0.174  Mancera Pina+2022 HI
+ 15.0      -0.129      -0.167   +0.796  Lelli 2024 fit (not a measurement)
+ 10.8      +0.152      +0.113   +1.077  MOND-required
+   io = 31-32 deg is a measurement; 15 deg is a fit.  At the measured tilt the row reads -0.73 / -0.77.
+
+== 5. edge-on grading: does the offset disappear at i >= 60 deg?
+ 5a. the 105's own axis-ratio split, per-galaxy Durbala inclination (q0 0.35, i floored at 20):
+        b/a bin    n  median i  median Delta             boot 95%
+   [0.0,0.5)   23      78.1        -0.664 [-0.833, -0.435]
+   [0.5,0.7)   43      59.5        -0.731 [-0.889, -0.574]
+   [0.7,1.0)   39      39.8        -0.425 [-0.599, -0.260]
+
+ 5b. resolved / resolved-HI rows on record with i >= 60 deg (dex in g)
+   AGC 248945     i  66.0  MP2020                  form B -0.792 / -0.825
+   AGC 242019     i  70.2  Shi+2021                form B -0.458 / -0.491
+   AGC 191707     i  73.2  Mirashi+2026 (width)    form B -0.645 / -0.684
+   mean over the 3 rows: -0.632 canonical / -0.667 alt (HRC1's own tilt-safe n=2 weighted mean: -0.550 +- 0.231 / -0.583 +- 0.254)
+
+ 5c. SPARC, the same UDP1 chain, resolved outer curves with measured inclinations
+   control: all Q<3 i>=30 (n 153) median -0.003 [-0.034, +0.031]  (UDP1 control: -0.003)
+   SPARC medians: SBdisk 392 Lsun/pc2, log10 MHI/(0.5 L36) -0.22
+   i>=60                      n  87  median +0.017 [-0.029, +0.056]
+   i>=70                      n  50  median +0.023 [-0.030, +0.080]
+   i>=60 & gas-rich           n  31  median +0.017 [-0.078, +0.084]
+   i>=60 & faint quartile     n  17  median -0.068 [-0.235, +0.032]
+   i>=60 & gas-rich & faint   n  23  median -0.013 [-0.140, +0.048]
+   i>=60 & Vmax<80            n   0  -- too few
+
+ 5d. VERDICT ON THE EDGE-ON TEST
+   the 105's most edge-on fifth (b/a<0.5, median i 78 deg) reads -0.664; the face-on third (b/a>0.7) reads -0.425
+   resolved/HI rows at i>=60: -0.632 / -0.667 (n 3)
+   SPARC i>=60 gas-rich: +0.017
+   -> the offset survives where the inclination lever arm is shortest: G10c is NOT an inclination systematic.
+
+== 6. the ceiling, and what it does to G10c
+   most favourable justified corner: nuis_q0a0.20_s0.25_fac  median shift +0.001 dex, 95 % upper end +0.030
+   least favourable: meas_eps0.20_b1.11  -0.036 [-0.085, -0.007]
+   maximum justified upward shift S_max = +0.030 dex (2 sigma of the best corner)
+   canonical: -0.647 -> -0.617 dex; the line is -0.10; the channel supplies 5.5 % of the 0.547 dex needed
+   alt      : -0.686 -> -0.656 dex; the line is -0.10; the channel supplies 5.1 % of the 0.586 dex needed
+   observed robust scatter 0.390 dex (INC2 E2) vs predicted 16-84 range -0.20 to +0.22: the channel buys scatter, not shift

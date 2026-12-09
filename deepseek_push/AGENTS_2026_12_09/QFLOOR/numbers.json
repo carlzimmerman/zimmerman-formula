@@ -1,0 +1,379 @@
+{
+ "lane": "QFLOOR",
+ "word": "NO FLOOR KEEPS THE LAW EXACT",
+ "units_convention": "4 pi G = 1, c = 1; charges in s^-2 (i.e. 4 pi G x density); lengths in kAU unless stated",
+ "footings": {
+  "canonical": {
+   "a0_m_s2": 9.3603e-11,
+   "ell_kAU": 6.49
+  },
+  "alt": {
+   "a0_m_s2": 1.1312e-10,
+   "ell_kAU": 7.5
+  }
+ },
+ "provenance": {
+  "static_law_charge_identity_theorem": "qfloor_derive.py (sympy, exact)",
+  "growth_rates": "qfloor_numbers.py; SFR1 D3/A1/A1b minima read from closure_2026_12_08/SFR1_filter_relativistic_lift/*.json",
+  "offset_and_accelerations": "qfloor_numbers.py from the same committed minima; rho_crit from H0 = 70 km/s/Mpc",
+  "multipoles": "qfloor_derive.py (analytic) and qfloor_numbers.py (quadrature)",
+  "solar_quadrupole": "qfloor_numbers.py, re-implementing RGT1's rgt1_local.py tzz_template with a switchable screen; control reproduces RGT1's committed 0.6567 / 0.7448 exactly",
+  "binary_force": "response from the law at g_e = 1.9e-10 m/s^2 (qfloor_numbers.py); template gamma/chi2 quoted from RGT1 rgt1_tss1_g2_add1.json; clipped-lobe back-reaction computed in qfloor_numbers.py",
+  "A4_rows": "closure_2026_12_08/SFR1_filter_relativistic_lift/sfr1_a4_ext.json (read only)",
+  "RGT1_lines": "closure_2026_12_08/RGT1_form_bt_regrade/rgt1_local.json, rgt1_tss1_g2_add1.json (read only)"
+ },
+ "theorem": {
+  "law": "Phi/phi_N = (1 + m F^2)/(1-u)^2",
+  "charge": "Pi = -k^2(Phi-chi) = -(m F^2 + u) rho/(1-u)^2  [u=0: minus the filtered phantom density]",
+  "residual_identity": "Phi_floored/phi_N - law = -(G(Pi) - Pi)/rho   (exact, sympy)",
+  "exact_members_of_the_family": [
+   {
+    "a": "0",
+    "b": "0",
+    "c": "0"
+   }
+  ],
+  "exact_members_that_floor": 0,
+  "clipping_law_value_Pi_neg": "1/(1-u)  (the boost mF^2 is absent)",
+  "offset_extra_field": "-c/k^2 -> -c r^2/6   (a uniform density c, units s^-2)",
+  "fQ_identity": {
+   "uniform_source": "f1p (coefficient of -Phi in the background)",
+   "mass_term": "f1pp (coefficient of Phi^2/2)",
+   "stiffness_coef": "f1p/2 - f1pp Phi/2",
+   "statement": "one f1prime fixes both: floor Delta <-> uniform source Delta"
+  }
+ },
+ "controls": {
+  "K1_SEF2_law": {
+   "chi_resid": "0",
+   "Phi_resid": "0",
+   "ok": true
+  },
+  "K2_QUMOND": {
+   "ok": true
+  },
+  "K3a_charge_linear": {
+   "Pi_over_rho": "(-F2*m - u)/(u**2 - 2*u + 1)",
+   "ok": true
+  },
+  "K3b_charge_spherical_residual": "0",
+  "K4_multipoles": {
+   "I0": 0.0,
+   "I2": -0.8,
+   "J0": -0.769800358919501,
+   "J2": -0.4920798564321996,
+   "l2_ratio": 0.6150998205402495,
+   "monopole_over_l2": 0.9622504486493763,
+   "band_fraction": 0.5773502691896257,
+   "ok": true
+  },
+  "K5_SFR1_reproduction": {
+   "unfilt_Myr": 0.9815924629802739,
+   "q1_yr": 595365.9241403743,
+   "q10_yr": 1.8932463137357325e-16,
+   "q100_yr": 0.0
+  },
+  "quadrupole_control_vs_RGT1": {
+   "canonical": {
+    "recomputed_Park": 0.6567043901993345,
+    "committed_Park": 0.6567043901993334
+   },
+   "alt": {
+    "recomputed_Park": 0.7447814107412141,
+    "committed_Park": 0.744781410741211
+   }
+  }
+ },
+ "growth": {
+  "formula": "Gamma = sqrt(|rho~|/w), w = max(secant, tangent) = nu-1; filtered Gamma = Gamma/F(k)",
+  "unfiltered_Myr": {
+   "canonical|GA": 0.9815924629802739,
+   "canonical|Y1": 1.6949243387807087,
+   "canonical|P2": 1.7058556551071575,
+   "canonical|P4": 1.6896991507148151,
+   "alt|GA": 1.2400449868180072,
+   "alt|Y1": 2.153338300622258,
+   "alt|P2": 2.159476359049169,
+   "alt|P4": 2.138139236098236,
+   "canonical|GA@A1": 1.0944142782264976,
+   "alt|GA@A1": 1.1126796189139623,
+   "canonical|GA@A1b": 1.037009995571175,
+   "alt|GA@A1b": 1.143230804361836
+  },
+  "filtered_yr": {
+   "canonical|GA|k ell=1.0": 595365.9241403743,
+   "canonical|GA|k ell=10.0": 1.8932463137357325e-16,
+   "canonical|GA|k ell=100.0": 0.0,
+   "canonical|Y1|k ell=1.0": 847462.1693903544,
+   "canonical|Y1|k ell=10.0": 16781.4290968387,
+   "canonical|Y1|k ell=100.0": 169.47548632943798,
+   "canonical|P2|k ell=1.0": 758158.0689365146,
+   "canonical|P2|k ell=10.0": 655.846080394909,
+   "canonical|P2|k ell=100.0": 0.06820694069972875,
+   "canonical|P4|k ell=1.0": 692100.7721327882,
+   "canonical|P4|k ell=10.0": 3.697566503962604,
+   "canonical|P4|k ell=100.0": 4.318715733583384e-08,
+   "alt|GA|k ell=1.0": 752125.3039280698,
+   "alt|GA|k ell=10.0": 2.3917365797936517e-16,
+   "alt|GA|k ell=100.0": 0.0,
+   "alt|Y1|k ell=1.0": 1076669.150311129,
+   "alt|Y1|k ell=10.0": 21320.181194279776,
+   "alt|Y1|k ell=100.0": 215.3122988323426,
+   "alt|P2|k ell=1.0": 959767.2706885196,
+   "alt|P2|k ell=10.0": 830.2485040558131,
+   "alt|P2|k ell=100.0": 0.08634451310294501,
+   "alt|P4|k ell=1.0": 875781.8311058374,
+   "alt|P4|k ell=10.0": 4.678887372855983,
+   "alt|P4|k ell=100.0": 5.4648873769173796e-08
+  },
+  "note": "SFR1's GA canonical row (1.0 Myr, 0.6 Myr at k ell 1, 2e-16 yr at 10, 0 at 100) is reproduced"
+ },
+ "offset_horn": {
+  "canonical": {
+   "c_s2": 3.2136680570503074e-28,
+   "which": "GA",
+   "rho_kg_m3": 3.8316464403464303e-19,
+   "rho_over_rho_crit": 41630801.034581594,
+   "g_at_1kpc_m_s2": 3.305447825998351e-09,
+   "g_at_8kpc_m_s2": 2.6443582607986807e-08,
+   "g_at_8kpc_over_a0": 282.5078534660941,
+   "g_at_100kpc_over_a0": 3531.3481683261766,
+   "Lambda_equiv_m-2": 3.575687943814748e-45,
+   "Lambda_over_Lambda_obs": 32506254.034679525
+  },
+  "alt": {
+   "c_s2": 2.910305623983768e-28,
+   "which": "GA@A1",
+   "rho_kg_m3": 3.4699483538735115e-19,
+   "rho_over_rho_crit": 37700954.868717305,
+   "g_at_1kpc_m_s2": 2.993421606404986e-09,
+   "g_at_8kpc_m_s2": 2.3947372851239887e-08,
+   "g_at_8kpc_over_a0": 211.69884062270054,
+   "g_at_100kpc_over_a0": 2646.235507783757,
+   "Lambda_equiv_m-2": 3.2381517156587004e-45,
+   "Lambda_over_Lambda_obs": 29437742.869624548
+  }
+ },
+ "multipoles_clipping": {
+  "units": "angular integrals over mu = cos theta, pattern rho~ = A(1-3mu^2), A<0",
+  "I0_exact": -1.000307042059445e-12,
+  "I2_exact": -0.8000000000020002,
+  "J0_clipped": -0.7698003589206054,
+  "J2_clipped": -0.49207985643419977,
+  "l2_survives": 0.6150998205412118,
+  "spurious_monopole_over_l2": 0.9622504486483509,
+  "band_solid_angle_fraction": 0.5773502691896258
+ },
+ "solar_quadrupole_Q2_Park": {
+  "canonical": {
+   "control_screen_recomputed": 0.6567043901993345,
+   "control_committed_RGT1": 0.6567043901993334,
+   "bare_QUMOND_no_filter_no_screen": 6.05247675248342,
+   "carrier_formBG_RGT2_committed": 0.2624,
+   "crude_filter_mode_here_lower_bound": 0.03897745923391455,
+   "crude_filter_mode_box_lo30": 0.038854252745203086,
+   "clipped_upper_bound": 0.16140219291001398,
+   "constant_offset": 0.2624
+  },
+  "alt": {
+   "control_screen_recomputed": 0.7447814107412141,
+   "control_committed_RGT1": 0.744781410741211,
+   "bare_QUMOND_no_filter_no_screen": 6.5879090972193275,
+   "carrier_formBG_RGT2_committed": 0.3072,
+   "crude_filter_mode_here_lower_bound": 0.01864005914884112,
+   "crude_filter_mode_box_lo30": 0.0185987197131899,
+   "clipped_upper_bound": 0.18895866487026025,
+   "constant_offset": 0.3072
+  }
+ },
+ "binary_force": {
+  "response_range": {
+   "canonical": [
+    1.0759352717924062,
+    1.3617699045691098
+   ],
+   "alt": [
+    1.0956720329878493,
+    1.419439188338539
+   ]
+  },
+  "response_isotropic": {
+   "canonical": 1.266491693643542,
+   "alt": 1.3115168032216424
+  },
+  "template_gamma4_gamma16": {
+   "canonical": {
+    "g4": 1.1624999999999943,
+    "g16": 1.1628124999999943
+   },
+   "alt": {
+    "g4": 1.218124999999993,
+    "g16": 1.1982812499999935
+   }
+  },
+  "template_chi2": {
+   "canonical": 8.19,
+   "alt": 9.12
+  },
+  "line_chi2": 14.067,
+  "separation_ladder": [
+   {
+    "s_kAU": 5.0,
+    "gN": 3.5589629335677875e-10,
+    "period_yr": 288643.5631506336
+   },
+   {
+    "s_kAU": 12.0,
+    "gN": 6.178755092999631e-11,
+    "period_yr": 1073195.244549478
+   },
+   {
+    "s_kAU": 20.0,
+    "gN": 2.2243518334798672e-11,
+    "period_yr": 2309148.5052050687
+   },
+   {
+    "s_kAU": 30.0,
+    "gN": 9.886008148799409e-12,
+    "period_yr": 4242176.683547194
+   }
+  ],
+  "clipped_lobe_backreaction": [
+   {
+    "foot": "canonical",
+    "s_kAU": 5.0,
+    "Msp_Msun": 0.07227561913908707,
+    "Menc_Msun": 0.0,
+    "g_mono": 0.0,
+    "g_tidal": 3.120263831939299e-23,
+    "dphi": -1235.2497180226392,
+    "over_ge_mono": 0.0,
+    "over_ge_tidal": 1.6422441220733152e-13
+   },
+   {
+    "foot": "canonical",
+    "s_kAU": 20.0,
+    "Msp_Msun": 0.07227561913908707,
+    "Menc_Msun": 0.0,
+    "g_mono": 0.0,
+    "g_tidal": 1.2481055327757196e-22,
+    "dphi": -1235.2497180226392,
+    "over_ge_mono": 0.0,
+    "over_ge_tidal": 6.568976488293261e-13
+   },
+   {
+    "foot": "canonical",
+    "s_kAU": 30.0,
+    "Msp_Msun": 0.07227561913908707,
+    "Menc_Msun": 0.00951562353944537,
+    "g_mono": 6.27143545679096e-14,
+    "g_tidal": 1.8721582991635791e-22,
+    "dphi": -1235.2497180226392,
+    "over_ge_mono": 0.00033007555035741897,
+    "over_ge_tidal": 9.85346473243989e-13
+   },
+   {
+    "foot": "alt",
+    "s_kAU": 5.0,
+    "Msp_Msun": 0.08132882301615227,
+    "Menc_Msun": 0.0,
+    "g_mono": 0.0,
+    "g_tidal": 2.2750674864891637e-23,
+    "dphi": -1202.792921033991,
+    "over_ge_mono": 0.0,
+    "over_ge_tidal": 1.1974039402574546e-13
+   },
+   {
+    "foot": "alt",
+    "s_kAU": 20.0,
+    "Msp_Msun": 0.08132882301615227,
+    "Menc_Msun": 0.0,
+    "g_mono": 0.0,
+    "g_tidal": 9.100269945956655e-23,
+    "dphi": -1202.792921033991,
+    "over_ge_mono": 0.0,
+    "over_ge_tidal": 4.789615761029818e-13
+   },
+   {
+    "foot": "alt",
+    "s_kAU": 30.0,
+    "Msp_Msun": 0.08132882301615227,
+    "Menc_Msun": 0.0,
+    "g_mono": 0.0,
+    "g_tidal": 1.3650404918934982e-22,
+    "dphi": -1202.792921033991,
+    "over_ge_mono": 0.0,
+    "over_ge_tidal": 7.184423641544728e-13
+   }
+  ]
+ },
+ "pencil_level_completion": {
+  "coefficient": "|rho~_bg| theta(-rho~_bg)",
+  "growth": 0.0,
+  "Q2": {
+   "canonical": 0.2624,
+   "alt": 0.3072
+  },
+  "gamma": {
+   "canonical": [
+    1.1624999999999943,
+    1.1628124999999943
+   ],
+   "alt": [
+    1.218124999999993,
+    1.1982812499999935
+   ]
+  },
+  "price": "nonlocal, non-analytic coefficient; no local realisation without a uniform source"
+ },
+ "rows_quoted_not_changed": {
+  "G1": {
+   "carrier": {
+    "canonical": 0.2624,
+    "alt": 0.3072
+   },
+   "clipped": {
+    "canonical": 0.16140219291001398,
+    "alt": 0.18895866487026025
+   },
+   "bare": {
+    "canonical": 6.05247675248342,
+    "alt": 6.5879090972193275
+   },
+   "formBT": {
+    "canonical": 1.4283743307041328,
+    "alt": 1.602096514308745
+   },
+   "line_park_s2": 5.2e-27
+  },
+  "G2": {
+   "chi2": {
+    "canonical": 8.19,
+    "alt": 9.12
+   },
+   "line_chi2": 14.067,
+   "gamma4": {
+    "canonical": 1.1624999999999943,
+    "alt": 1.218124999999993
+   },
+   "gamma16": {
+    "canonical": 1.1628124999999943,
+    "alt": 1.1982812499999935
+   }
+  },
+  "G8": "unchanged: SFR1 UNSTABLE; A4 bounded where the dust wins"
+ },
+ "prediction_vs_result": {
+  "by_hand": "NO FLOOR KEEPS THE LAW EXACT; both horns quantified",
+  "result": "NO FLOOR KEEPS THE LAW EXACT; the by-hand expectation held"
+ },
+ "scripts": [
+  "qfloor_derive.py",
+  "qfloor_numbers.py",
+  "qfloor_make_numbers.py"
+ ],
+ "lean": {
+  "main": "QFLOOR.lean exit 0; axioms [propext, Classical.choice, Quot.sound]",
+  "mutant": "QFLOOR_MUTATE.lean exit 1"
+ }
+}

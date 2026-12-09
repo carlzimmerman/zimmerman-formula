@@ -1,0 +1,25 @@
+G10C_DISP derivation check (sympy 1.13.1)
+
+radial Jeans solved for V_c^2:
+  V_c^2 = -R*Derivative(sigmaR2(R), R) - R*sigmaR2(R)*Derivative(Sigma(R), R)/Sigma(R) + V_phi^2 + sigma_phi2 - sigmaR2(R)
+  V_c^2 = V_phi^2 - sigma_R^2 [D + dlnsigma_R^2/dlnR + 1 - q],
+    D = dlnSigma/dlnR, q = sigma_phi^2/sigma_R^2.
+  [PASS] gas isotropic in the plane (q = 1) removes the anisotropy term
+    => V_c^2 = V_phi^2 - sigma^2 [dlnSigma/dlnR + dlnsigma^2/dlnR]
+  [PASS] constant sigma: V_c^2 = V_phi^2 - sigma^2 dlnSigma/dlnR (coefficient 1)
+  [PASS] sigma^2 proportional to Sigma: V_c^2 = V_phi^2 - 2 sigma^2 dlnSigma/dlnR (the brief's line)
+
+  d(V_c^2 - V_phi^2)/dD = -sigmaR2(R) = -sigma_R^2 < 0
+  [PASS] sign: a declining profile (D < 0) gives V_c > V_phi
+  [PASS] stellar asymmetric drift exceeds the gas term at the same slope and sigma
+
+  numerical checks (V_phi = 30 km/s, sigma = 8 km/s):
+    dlnSigma/dlnR -1: V_c 31.05 km/s, 2log10(V_c/V_phi) +0.030 dex
+  [PASS] upward shift for D = -1
+    dlnSigma/dlnR -2: V_c 32.06 km/s, 2log10(V_c/V_phi) +0.058 dex
+  [PASS] upward shift for D = -2
+    dlnSigma/dlnR -4: V_c 34.00 km/s, 2log10(V_c/V_phi) +0.109 dex
+  [PASS] upward shift for D = -4
+
+  pressure-support route to 0.647 dex at X = 4.64: sigma/V = sqrt((10^0.647-1)/X) = 0.861
+  [PASS] the target needs sigma comparable to V (sigma/V > 0.8)  (0.861)

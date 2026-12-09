@@ -1,0 +1,113 @@
+== Theorem 1: the tide key's principal symbol is negative in every direction ==
+  sig(theta) = s''(u)*(sin(theta)**4 - 4*sin(theta)**2/3 + 4/9)/eps^2 + s'(u)*(-sin(theta)**4 + 4*sin(theta)**2/3)/(eps*(1+eps*u))
+  Kxi^2 = (t-2/3)^2 >= 0, equality iff t = 2/3
+  Hxi   = t(4/3-t) >= 0 on 0<=t<=1, equality iff t = 0
+  at t = 2/3:  Hxi = 4/9  (strictly positive)
+  simultaneous zeros of Kxi and Hxi on t in [0,1]: []  -> none
+  hence: s'<0, s''<0, eps>0, u>=0  =>  sig < 0 for every theta  (Thm 1)
+  on the cone Kxi = 0 (sin^2 th = 2/3): sig = s'(u)*(4/9)/(eps(1+eps u)) < 0  [the record's cone]
+  numerical (exact derivatives): s'<0 and s''<0 on u in [0.02,0.48]: True;
+  max theta-symbol over that 8 x 4 x 181 grid = -1.937721e-19  (must be < 0)
+  note: s'' changes sign at u = 1/2 for this step, so the outer half in GMA1's parametrisation
+  (u < 1/2) is the interval where both hypotheses hold; there Thm 1 applies direction by direction.
+
+== Theorem 2: the trace/density key's second variation is affine in q with one threshold ==
+  N(q) = T_star*W*(3*T_F*q - T_F + T_host*q - T_host + T_star*q - T_star)/(3*T_F*(T_F + T_host + T_star)**3)
+  = (W/3) [ (A+B) q - B ],   A = 2/(T*^2 (1+tau)^3) > 0,   B = 1/(T_F T* (1+tau)^2) > 0
+  strictly increasing in q (slope (W/3)(A+B) > 0); one zero at q_c = B/(A+B)
+  q_c = (T_F + T_host + T_star)/(3*T_F + T_host + T_star)
+  q_c = (T_F + T_host + T_star)/(3*T_F + T_host + T_star)   [= 1/(1 + 2T_F/(T*+T_F+T_host))]
+  closed form check q_c - 1/(1+2T_F/(T*+T_F+T_host)) = 0
+  limits: T_F->0: q_c -> 1;   T_F->oo: q_c -> 1/3   =>  q_c in (1/3, 1)
+  rank-one jet (infinite sheet, n normal):  q = 1
+  cylindrical jet (n along the axis):       q = 1/2
+  isotropic jet (sphere):                   q = 1/3
+  N(1) = 2*T_star*W/(3*(T_F + T_host + T_star)**3)  > 0 for every W,T_F,T*,T_host > 0  =>  a cold sheet is ALWAYS unstable
+  N(1/2) = T_star*W*(T_F - T_host - T_star)/(6*T_F*(T_F + T_host + T_star)**3)
+  N(1/2) < 0  <=>  T_F - T_host - T* < 0  <=>  T_F < T* + T_host
+
+  numeric instance: M1's own jets (rho = T*/(4 pi G), lambda_i = 4 pi G rho * (1,0,0) etc.)
+  footing    T*       T_F/T*       q_c        N(1)       N(1/2)     word    
+  canonical  3.65e-26 0.816497     0.526633   8.345e+49  -4.695e+48 cyl STABLE
+  canonical  4.22e-26 0.816497     0.526628   6.243e+49  -3.512e+48 cyl STABLE
+  alt        2.98e-26 0.816497     0.526640   1.252e+50  -7.045e+48 cyl STABLE
+  alt        3.16e-26 0.816497     0.526638   1.113e+50  -6.265e+48 cyl STABLE
+  -> q_cyl = 1/2 < q_c and q_sheet = 1 > q_c at every T*: the recorded M1 word (sheet unstable,
+     sphere/filament stabilised) follows from the threshold, not from a fit.
+
+== Theorem 3: a baryon-sourced value key cannot reach kAU ==
+  HSK1's frozen lemma (closure_2026_12_08/HSK1_.../RESULT.md):
+     int r^4 W_Q(g_N) dS <= alpha (G M)^2,   alpha = g_s^2
+     =>  1 - S(r) <= alpha (G M)^2 / (r^4 W_Q(g_N(r)))
+  Reduce it. For g_N >> a0:  nu-1 -> a0/g_N, so dW_Q/dg = 2g(nu-1) -> 2 a0
+     => W_Q(g_N) -> 2 a0 g_N = 2 a0 G M / r^2   (up to an additive constant)
+     => 1 - S(r) <= alpha (G M)^2 / (r^4 * 2 a0 G M / r^2) = (alpha/2) (G M / (a0 r^2))
+                  = (alpha/2) (r_M / r)^2,      r_M = sqrt(G M / a0)
+  So the half point (1-S = 1) is at  r_edge = r_M sqrt(alpha/2), independent of M, sigma*, n, 1/m.
+  canonical : a0 = 9.3603e-11 m/s^2,  r_M = 1.190876e+15 m =    7960.5 AU = 0.03859 pc
+  alt       : a0 = 1.1312e-10 m/s^2,  r_M = 1.083283e+15 m =    7241.3 AU = 0.03511 pc
+
+  footing    alpha        r_edge/AU  r_edge/r_M r_M/r_edge
+  canonical  1.0000e-05   17.800     0.00224    447.2     
+  canonical  4.2170e-06   11.559     0.00145    688.7     
+  alt        1.0000e-05   16.192     0.00224    447.2     
+  alt        4.2170e-06   10.515     0.00145    688.7     
+  committed cross-check (HSK1 table): solver 17.78 AU at alpha 1e-5 (canonical), 5.417 AU at 1e-6,
+  1.774 AU at 1e-7; the asymptotic form gives 17.799 / 5.628 / 1.780 AU.  ratios: 1.0011 / 1.0390 / 1.0034
+
+== The reach requirement R ==
+  Cassini's Q2 is made at 0.3-3 r_M (LOCK_ESCAPES section 3, P2; ARA2). To screen it, the
+  half point must sit at r_s >= r_M/3.
+  canonical : r_M/3 =   2653.5 AU = 0.0129 pc;  1 kAU = 1000 AU
+  alt       : r_M/3 =   2413.8 AU = 0.0117 pc;  1 kAU = 1000 AU
+  canonical : HSK-A edge  17.80 AU vs r_M/3 =  2653.5 AU  -> short by  149.1 x
+  alt       : HSK-A edge  16.19 AU vs r_M/3 =  2413.8 AU  -> short by  149.1 x
+  the passing screen's own half point (GQS1 M3, TSS1 soft screen):
+    12.95 / 12.34 kAU canonical, 13.86 / 13.59 kAU alt  [committed]
+  HSK-A's 17.80 AU is 728x below that half point.
+
+== The three-switch counting lemma ==
+  ALT1's T-ordering of the five anchor classes and TVS1's frozen required S values:
+  class          log10 T    S required
+  SPARC(153)     -32.90..-29.83 1       
+  dwarfs(24)     -31.81..-29.03 1       
+  Pal4           -28.60..-27.78 0       
+  WB(2-30kAU)    -26.83..-22.61 1       
+  SS             -16.05..-11.86 0       
+  transitions in the required pattern (1,1,0,1,0): 3
+  gaps from the committed band table: Pal4 lower (-28.60) - dwarfs upper (-29.03) = 0.43 dex
+     Pal4 upper (-27.78) - WB lower (-26.83)             = 0.95 dex
+  a monotone (one-switch) screen has <= 1 transition; <=2 parameters (one notch) gives <= 2;
+  the pattern needs 3.  =>  any screen with <= 2 shape parameters in one key is infeasible.
+  of the 32 five-class patterns, 22 have <= 2 transitions; the required pattern has 3.
+  => the required pattern is NOT in the <=2 class: a <=2-parameter screen cannot pass the anchors.
+
+== The trinity ledger over the six recorded families ==
+  T = tide-keyed (key built from D D chi); M = matter-stable (no ghost, no growth in any recorded
+  medium); R = reaching kAU (half point >= 1 kAU for 1 Msun).
+  family                           T   M   R   n  source
+  C5 soft screen, tide key         Y   -   Y   2  GMA1 (ghost, R_T -4.9e7); GQS1 M3 half point 12.95 kAU
+  generalised QUMOND, trace key    -   -   Y   1  GQS1 (M1 sheet t_g 4.6e4 yr vs t_ff 3.19e5 yr)
+  SFA1 filter, SFR1 lift           -   -   Y   1  SFR1 (no ghost, UNSTABLE exp(k^2 ell^2/2))
+  nonlocal Deffayet-Woodard        -   -   -   0  NLW1 (LAW LOST TODAY, a0 drifts, Cassini fails)
+  mixed MG-MI (eta)                -   -   -   0  MGMI1 (lensing window empty beyond eta=0)
+  HSK-A value key                  -   Y   -   1  HSK1 (HEALTHY, ROWS FAIL; reach 17.8 AU)
+  max over the six families = 2   (the headline: at most two of three)
+  realised pairs: {T,R} = C5 tide (not M); {M} alone = HSK-A (not T, not R);  {T,M} empty, {M,R} empty.
+
+== The suppression factor a screen must buy at r ~ r_M (Cassini) ==
+  canonical : ARA2 |Q2| = 3.190e-26 s^-2 = 0.406 a0/r_M; Park 5.2e-27 s^-2 = 0.066 a0/r_M;  ratio 6.13
+  alt       : ARA2 |Q2| = 3.580e-26 s^-2 = 0.343 a0/r_M; Park 5.2e-27 s^-2 = 0.050 a0/r_M;  ratio 6.88
+  the anisotropy route: L0 = 0.3674 vs L0_eff <= 0.06  -> factor 6.12
+  a0/r_M unit (canonical): 7.8600e-26 s^-2
+
+== The formation-key contrast requirement (the minimal drop) ==
+  For S = 1/(1+exp(-(x-x0)/w)) with w the transition width in dex:
+  S = 0.98 needs (x-x0)/w = 3.892;  S = 0.02 needs -3.892
+  => the required separation in the key is 7.784 w
+     w = 0.10 dex  ->  required contrast = 0.778 dex  (age ratio 6.0)
+     w = 0.15 dex  ->  required contrast = 1.168 dex  (age ratio 14.7)
+     w = 0.20 dex  ->  required contrast = 1.557 dex  (age ratio 36.0)
+     w = 0.43 dex  ->  required contrast = 3.347 dex  (age ratio 2223.1)
+  TVS1's theatre line is a feature narrower than 0.2 dex.  At w = 0.2 dex the formation
+  variable must separate Pal 4 from the wide binaries by 1.56 dex = a factor 36 in the key.

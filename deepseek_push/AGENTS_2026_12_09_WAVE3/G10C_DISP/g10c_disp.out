@@ -1,0 +1,142 @@
+G10C_DISP  velocity-estimator correction for the 105 HUDs
+kappa = 1/2 and 5.41 FITTED; footings canonical / alt, never pooled.
+
+== 1. Gas pressure support / asymmetric drift: derivation and sign ==
+Steady-state axisymmetric thin disc, radial Jeans equation:
+  (1/Sigma) d(Sigma sigma_R^2)/dR + (sigma_R^2 - sigma_phi^2)/R = V_phi^2/R - V_c^2/R
+  => V_c^2 = V_phi^2 - sigma_R^2 [dlnSigma/dlnR + dlnsigma_R^2/dlnR + 1 - sigma_phi^2/sigma_R^2]
+Gas (isotropic in the plane, sigma_R = sigma_phi = sigma):
+  V_c^2 = V_phi^2 - sigma^2 [dlnSigma/dlnR + dlnsigma^2/dlnR]
+Constant sigma:  V_c^2 = V_phi^2 - sigma^2 dlnSigma/dlnR
+sigma^2 proportional to Sigma:  V_c^2 = V_phi^2 - 2 sigma^2 dlnSigma/dlnR  (the brief's line)
+Stellar: the same with sigma_R, plus the anisotropy term 1 - sigma_phi^2/sigma_R^2;
+  for an exponential disc and the epicyclic ratio 1/2 the classical stellar term is
+  V_c^2 = V_rot^2 + sigma_R^2 (R/h_R - 1/2) -- larger than the gas term at the same slope.
+SIGN: d(V_c^2 - V_phi^2)/d(dlnSigma/dlnR) = -sigma^2 < 0, so a declining profile
+  (dlnSigma/dlnR < 0) gives V_c > V_phi.  Pressure support makes the gas rotate
+  SLOWER than circular; the correction to V_c is UPWARD.  The sign is right; the
+  coefficient in the brief's line is the sigma^2 ~ Sigma case, not the general gas form.
+  check: V_phi 30, sigma 8, dlnSigma/dlnR -1 -> V_c 31.05, 2log10(V_c/V_phi) +0.030 dex
+  check: V_phi 30, sigma 8, dlnSigma/dlnR -2 -> V_c 32.06, 2log10(V_c/V_phi) +0.058 dex
+  check: V_phi 30, sigma 8, dlnSigma/dlnR -4 -> V_c 34.00, 2log10(V_c/V_phi) +0.109 dex
+
+  median FRIDA Sigma_HI profile: x_last = 2.32 R50; R50/R_HI = 0.665; 3 r_h x (5/25/50/75/95 pct): 0.90 1.26 1.56 2.11 2.78
+  -dlnSigma/dlnR = X at 3 r_h (5/25/50/75/95 pct): 0.70 2.90 4.64 6.35 25.41
+  (the outer HI radius is R_HI = R50/0.665 = 1.50 R50, almost exactly the median
+   3 r_h = 1.56 R50; the profile's last measured point is 2.32 R50.)
+
+  pressure-support correction ALREADY EMBEDDED in HIW1's central chain
+  (V_c -> V_rot = sqrt(V_c^2 - sigma^2 X); the factor-1 gas form):
+   sigma  median dPS              16-84 sat. frac
+     4.0      +0.032  [+0.007, +0.104]     0.038
+     6.0      +0.058  [+0.012, +0.208]     0.133
+     8.0      +0.086  [+0.021, +0.416]     0.181
+    10.0      +0.098  [+0.029, +0.428]     0.305
+  This correction is in the record's ADC-on chain: ADC off moves the 105 median
+  from -0.6466 to -0.7073 (net +0.0606 dex).
+  It cannot be ADDED to the record: the same turbulence that supports the gas also
+  broadens W50.  HIW1's forward model already carries both; the fixed-i=60 variant
+  reproduces the raw conversion: -0.6982 against the raw UDP1 -0.698.  The turbulent floor is the control, not the answer.
+
+  sigma the pressure-support route alone would need for 0.647 dex in g
+  (V_c^2/V_rot^2 = 10^0.647 = 4.436):  sigma_need/V = sqrt((10^0.647-1)/X)
+    median sigma_need/V 0.860; 16-84 [0.37, 1.50]; fraction > V 0.34
+    measured sigma on record: 4-7.7 km/s (HIW1: MP2019 ~4; AGC 242019 4.5-7.7); sigma/V at the median V 33.2: 0.12-0.23
+
+== 2. Beam smearing and channel resolution ==
+ALFALFA single-dish beam at 21 cm: 3.3' x 3.8' FWHM (survey literature constant, not on
+the on-disk record; the answer is insensitive to it -- see the 2.0' and R_HI x2/x3 rows).
+Leisman+2017 W50 is already corrected for channel broadening (the catalog column says so;
+HIW1's frozen criteria state it), so the channel term is zero by construction.
+    R_t   beam   median             16-84     max
+    0.5   2.0'  +0.0050  [+0.0014, +0.0066] +0.0166
+    0.5   3.3'  +0.0018  [+0.0005, +0.0024] +0.0062
+    0.5   3.8'  +0.0014  [+0.0004, +0.0018] +0.0046
+    1.0   3.3'  +0.0038  [+0.0015, +0.0057] +0.0105
+    1.0   3.8'  +0.0029  [+0.0011, +0.0043] +0.0079
+  sensitivity R_HI x2, R_t 0.5, 3.3': median +0.0068, max +0.0249
+  sensitivity R_HI x3, R_t 0.5, 3.3': median +0.0158, max +0.0517
+  sensitivity R_HI x3, R_t 0.5, 2.0': median +0.0447, max +0.1368
+  The 105's HI discs are unresolved-to-marginal in the ALFALFA beam
+  (R_HI/sigma_beam median 0.27, max 0.45); the beam attenuation is a few per cent.
+  The correction stays <=0.02 dex at the size-mass HI radii and <=0.05 dex even if
+  the HI discs are three times larger (median 0.016, max 0.052).
+  Channel: zero.  The catalog W50 is already corrected; even an uncorrected 10 km/s
+  channel would broaden W50 and require a DOWNWARD V correction (~-0.15 dex at W50 52),
+  the wrong sign for the 105's deficit.  No positive channel correction is available.
+
+== 3. The turbulent floor: HIW1's forward model as control ==
+  HIW1's model solves W50 = V_f T(cos i, sigma/V) with T from the measured FRIDA
+  Sigma_HI profile, V_c(x) = V_f(1-exp(-x/R_t)), Gaussian sigma, ADC on.
+  Record baseline (sigma 8, R_t 0.5, ADC on): HUD median -0.6466 can / -0.6862 alt  (record -0.647 / -0.686)
+  sigma 6 / 10 at R_t 0.5: -0.6436 / -0.6311  (shift +0.0030 / +0.0155)
+  Turbulence broadening and pressure support nearly cancel: the sigma bracket buys
+  at most +0.02 dex, and the resolved-curve control (HIW1's committed hiw1_resolved.out)
+  gives width-based V / resolved V = 1.19 (n 8) -- the widths OVERSTATE rotation, the
+  wrong sign for the 105's deficit.
+
+== 4. The maximum justified correction for the 105 ==
+                       variant  canonical        alt    shift
+    central (sigma 8, R_t 0.5)    -0.6466    -0.6862  +0.0000
+                       sigma 6    -0.6436    -0.6831  +0.0030
+                      sigma 10    -0.6311    -0.6700  +0.0155
+                      R_t 0.25    -0.7013    -0.7385  -0.0546
+                       R_t 1.0    -0.5557    -0.5927  +0.0910
+            sigma 10 + R_t 1.0    -0.5495    -0.5873  +0.0971
+                       ADC off    -0.7073    -0.7468  -0.0606
+          Durbala per-galaxy i    -0.6299    -0.6677  +0.0167
+              R_t 1.0, sigma 6    -0.5634    -0.6005  +0.0833
+
+  most favourable justified estimator corner (sigma 10, R_t 1.0): +0.0971 can / +0.0989 alt
+  + beam (median, R_t 1.0, 3.3'): +0.0038  ->  S_max = +0.1009 can / +0.1027 alt
+  canonical: S_max / target = 15.6 %;  S_max / need-to-line 0.547 = 18.4 %;  projected 105 median -0.546
+  alt      : S_max / target = 15.0 %;  S_max / need-to-line 0.586 = 17.5 %;  projected 105 median -0.583
+  the whole raw->record shift is only +0.0516 dex (raw UDP1 -0.6982); the record already banks it.
+
+  4b. If the brief's -2 sigma^2 dlnSigma/dlnR form is granted (sigma^2 proportional to
+  Sigma, not the constant-sigma gas form), the same model is rerun with ADC factor 2:
+    R_t 0.5: -0.5807 can / -0.6185 alt  (shift +0.0659)
+    R_t 1.0: -0.4974 can / -0.5353 alt  (shift +0.1492)
+    factor-2 S_max = +0.1530 can / +0.1547 alt = 23.6 % / 22.5 % of the target
+
+  zero-turbulence ceiling (diagnostic, not justified): at the record's stat prior
+    V_cold = W / 1.4478 = W/(2 sin i_eff), median shift +0.0679 dex
+  at the measured Durbala inclinations: median shift -0.0365 dex
+    (negative: the record's V is already above the cold-disc value at the measured tilts.)
+
+== 5. SPARC's faint quartile (i >= 60, n = 17): the binding check at -0.068 ==
+  n = 17; baseline median -0.0685 can / -0.1057 alt  (record -0.0685 / -0.1057)
+  sigma_gas  4.0: per-row dPS median +0.0020, 84th +0.0212, max +0.0587; faint median -> -0.0666 can / -0.1039 alt
+  sigma_gas  8.0: per-row dPS median +0.0081, 84th +0.0790, max +0.1984; faint median -> -0.0610 can / -0.0983 alt
+  sigma_gas 10.0: per-row dPS median +0.0125, 84th +0.1178, max +0.2799; faint median -> -0.0568 can / -0.0941 alt
+  (gas Sigma slope from d(Vgas^2 R)/dR of the same rotmod file; 16 of the 17 rows have a
+   usable Vgas slope; UGCA444 has none and gets zero, the conservative choice.)
+  record CI canonical [-0.235, +0.032]; alt carried by the offset [-0.272, -0.005]
+  sigma 8: new faint -0.0610 inside the canonical band; -0.0983 inside the alt band
+  sigma 10: new faint -0.0568 inside the canonical band; -0.0941 inside the alt band
+  control i>=60           n  87: median dPS8 +0.0034, mean +0.0181
+  control all Q<3 i>=30   n 153: median dPS8 +0.0043, mean +0.0170
+  differential (105 S_max - faint shift) +0.0934 dex; baseline 105 - faint gap +0.5782; after +0.4847
+
+== 6. Checks ==
+  [1] C1 committed chain reproduced: -0.6466 / -0.6862  (threshold -0.647 / -0.686)  PASS
+  [2] C2 SPARC faint reproduced: -0.0685 can / -0.1057 alt  (threshold -0.0685 / -0.1057)  PASS
+  [3] C3 cold flat limit W50/(2 V sin i): 1.0038  (threshold 1 +- 0.02)  PASS
+  [4] C4 pressure-support sign (sigma=0 -> no correction; declining Sigma -> Vc>Vrot): Vc(30,8,-2) = 32.06  (threshold Vc > Vrot)  PASS
+  [5] C5 brief's factor-2 line is the sigma^2 ~ Sigma case: dlnsigma^2/dlnR = dlnSigma/dlnR  (threshold algebra)  PASS  constant sigma gives factor 1
+  [6] C6 beam no-op limit (beam -> infinity == intrinsic W50): 0.00e+00  (threshold < 1e-9)  PASS
+  [7] C7 beam correction below 0.02 dex: 0.0050  (threshold < 0.02)  PASS
+  [8] C8 zero-turbulence ceiling below 0.1 dex: +0.0679  (threshold < 0.10)  PASS
+  [9] C9 maximum justified correction below the 0.647 target: 0.1009  (threshold < 0.647)  PASS
+  [10] C10 fraction of the target below 0.25: 0.156  (threshold < 0.25)  PASS
+  [11] C11 pressure-support route needs sigma ~ V: median sigma_need/V 0.86; >V frac 0.34  (threshold > 0.8)  PASS
+  [12] C12 resolved-curve control: widths overstate V: 1.19  (threshold > 1)  PASS  HIW1 hiw1_resolved.out, n 8
+  [13] C13 both footings carried, alt offset consistent: alt-canonical -0.0396  (threshold -0.0396 +- 1e-3)  PASS  S_max 0.1009 / 0.1027
+
+== 7. The word ==
+  The maximum justified velocity-estimator correction is S_max = +0.101 dex (canonical)
+  / +0.103 dex (alt), 15.6 % / 15.0 % of the 0.647 / 0.686 dex target.
+  The pressure-support route to the target needs sigma ~ V (median sigma_need/V 0.86, > V for 34% of the 105); the measured
+  dispersions are 4-7.7 km/s.  NO-GO: the velocity estimator cannot supply the 0.647 dex.
+  Even granting the brief's factor-2 asymmetric-drift form, S_max rises only to
+  +0.153 can / +0.155 alt (script section 4b), still 24 % / 23 % of the target.

@@ -1,0 +1,66 @@
+====================================================================================================
+1. THE FACTOR 2: kappa = 1/N, the cold order parameter's channel count
+====================================================================================================
+  the horizon route: kappa = sqrt(8 pi/3)/(2 pi) = 0.460659
+  the same scale with a discrete channel count N: a0 = c sqrt(G rho_Lambda)/N  ->  kappa = 1/N
+    N = 1: kappa = 1.0000   pulls BTFR +7.04 sigma, distance-free +10.44 sigma   chi2 = 158.59
+    N = 2: kappa = 0.5000   pulls BTFR +0.46 sigma, distance-free -1.19 sigma   chi2 = 1.62
+    N = 3: kappa = 0.3333   pulls BTFR -1.73 sigma, distance-free -5.06 sigma   chi2 = 28.63
+    N = 4: kappa = 0.2500   pulls BTFR -2.83 sigma, distance-free -7.00 sigma   chi2 = 57.00
+    N = 5: kappa = 0.2000   pulls BTFR -3.49 sigma, distance-free -8.16 sigma   chi2 = 78.79
+    N = 6: kappa = 0.1667   pulls BTFR -3.93 sigma, distance-free -8.94 sigma   chi2 = 95.30
+  best integer: N = 2 (kappa = 0.5), chi2 = 1.62 for 2 measurements
+  horizon 2pi           : kappa = 0.4607  ->  N = 1/kappa = 2.1708 (NOT an integer)
+  alt footing           : kappa = 0.6020  ->  N = 1/kappa = 1.6611 (NOT an integer)
+  zero-trace nuRAR K_B=0: kappa = 6.9813  ->  N = 1/kappa = 0.1432 (NOT an integer)
+  audit independence test (change the law's kappa; the derivation must fail or move):
+    kappa = 0.500 -> N = 2.000  INTEGER, derivation lives
+    kappa = 0.461 -> N = 2.169  not an integer, derivation FAILS
+    kappa = 0.400 -> N = 2.500  not an integer, derivation FAILS
+    kappa = 0.602 -> N = 1.661  not an integer, derivation FAILS
+    kappa = 0.326 -> N = 3.067  not an integer, derivation FAILS
+    kappa = 0.564 -> N = 1.773  not an integer, derivation FAILS
+====================================================================================================
+2. G10c: the one-sided face-on inclination arithmetic
+====================================================================================================
+    i_true 15 deg, i_used 31 deg: dlog g = -0.598 dex  (-2.21 sigma of the 0.27 dex row)
+    i_true 15 deg, i_used 33 deg: dlog g = -0.646 dex  (-2.39 sigma of the 0.27 dex row)
+    i_true 15 deg, i_used 32 deg: dlog g = -0.622 dex  (-2.31 sigma of the 0.27 dex row)
+    i_true 31 deg, i_used 15 deg: dlog g = +0.598 dex  (+2.21 sigma of the 0.27 dex row)
+    i_true 20 deg, i_used 31 deg: dlog g = -0.356 dex  (-1.32 sigma of the 0.27 dex row)
+  the HUD median needs +0.647 dex = +2.40 sigma (row states 2.39 sigma)
+  that is a velocity factor 2.106: from i_stat = 15 deg the required i_true = 33.03 deg
+  AGC 114905's measured inclination is 31 +- 2 deg (Mancera Pina+2024, RTG10) -> the required bias is 1.02 sigma of the calibrator
+  with i_true = 31 deg the HUD median reads -0.049 dex; with i_true = 33 deg it reads -0.001 dex
+  AGC 114905's own leg is measured at i = 31 +- 2 and reads Delta = -0.727 dex -> that leg is NOT moved by this argument
+====================================================================================================
+3. The healing length as the screen scale L*
+====================================================================================================
+    L* canonical_min_pc = 21.7 pc
+    L* alt_min_pc = 22.9 pc
+    L* adopted_pc = 25.0 pc
+    xi = 21.7 pc with c_s = 30 km/s -> m = 2.945e-21 eV
+    xi = 21.7 pc with c_s = 100 km/s -> m = 8.835e-22 eV
+    xi = 21.7 pc with c_s = 300 km/s -> m = 2.945e-22 eV
+    xi = 22.9 pc with c_s = 30 km/s -> m = 2.791e-21 eV
+    xi = 22.9 pc with c_s = 100 km/s -> m = 8.372e-22 eV
+    xi = 22.9 pc with c_s = 300 km/s -> m = 2.791e-22 eV
+    xi = 25.0 pc with c_s = 30 km/s -> m = 2.556e-21 eV
+    xi = 25.0 pc with c_s = 100 km/s -> m = 7.669e-22 eV
+    xi = 25.0 pc with c_s = 300 km/s -> m = 2.556e-22 eV
+    (the range 1e-22 to 1e-21 eV at c_s = 30-100 km/s; L* is one number, so m*c_s is fixed)
+====================================================================================================
+4. The G2 phase-key target
+====================================================================================================
+  cold-cancel targets: {'canonical': 0.343, 'alt': 0.255} x Park (Park line 5.2e-27 s^-2)
+  the recorded S' part is 0.772 / 0.857 x Park; the template alone is 0.657 / 0.745 x Park
+    canonical: a shift-symmetric (total-divergence) key must leave <= 0.343 x Park; that is a suppression of 2.25x against the recorded S'
+    alt: a shift-symmetric (total-divergence) key must leave <= 0.255 x Park; that is a suppression of 3.36x against the recorded S'
+====================================================================================================
+5. The tally arithmetic
+====================================================================================================
+  form B (record)                        : 10 PASSES / 5 FAILS / 2 NOT DECIDED
+  form M, phase key fails                : 11 PASSES / 2 FAILS / 4 NOT DECIDED
+  form M, phase key holds (K2 passes)    : 11 PASSES / 2 FAILS / 4 NOT DECIDED
+
+wrote synth2_channel.json

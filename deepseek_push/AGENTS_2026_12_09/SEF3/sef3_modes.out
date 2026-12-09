@@ -1,0 +1,85 @@
+== A. The kinetic symbol of each mode (sef3_derive.out, section A) ==
+  L/k^2 = -Phi^2 + (Phi - a - chi)^2 + w F^2 chi^2 + 2 u (Phi - a) chi,   a = xidot
+  M (Phi, a, chi) = [[0, -1, u-1], [-1, 1, 1-u], [u-1, 1-u, 1 + w F^2]]
+  det M = -(w F^2 + kappa),  kappa = 2u - u^2
+  mode table:
+    Phi (lapse)      : M_PhiPhi = 0, a constraint. No kinetic term, no ghost, no new DOF.
+    a = xidot (clock): K_kin/k^2 = K0 + (1+K0) w F^2,  K0 = kappa/(1-kappa).
+    chi (C5 field)   : no d/dt in the khronon frame; its spatial symbol is lambda_s k^2 + rho~/k^2 ...
+                       (JPK1: V = rho~ k^2 + lambda_s c^2 k^4). It inherits the clock's K_kin.
+    T (screen key)   : auxiliary. Kinetic term zero; its potential is (1/2) S''(T) (delta T)^2.
+    tensor           : GR, unchanged by the cross term.
+
+== B. Ghost test ==
+  K_kin > 0 on F^2 in [0,1] and w > 0  <=>  kappa > 0  <=>  0 < u < 2, u != 1 (with K0 > 0 for kappa < 1).
+  the physical (fitted) branch is 0 < u << 1: kappa = 2u - u^2 ~ 2u, K0 ~ 2u.
+  u = -0.1: kappa -0.21, K0 -0.173554, K_kin(F=0) -1.736e-01, K_kin(F=1) +8.130e-02 -> GHOST
+  u = -1e-06: kappa -2e-06, K0 -2e-06, K_kin(F=0) -2.000e-06, K_kin(F=1) +3.084e-01 -> GHOST
+  u = +0: kappa +0, K0 +0, K_kin(F=0) +0.000e+00, K_kin(F=1) +3.084e-01 -> no ghost
+  u = +1e-06: kappa +2e-06, K0 +2e-06, K_kin(F=0) +2.000e-06, K_kin(F=1) +3.084e-01 -> no ghost
+  u = +5e-06: kappa +9.99998e-06, K0 +1.00001e-05, K_kin(F=0) +1.000e-05, K_kin(F=1) +3.084e-01 -> no ghost
+  u = +1.25e-05: kappa +2.49998e-05, K0 +2.50005e-05, K_kin(F=0) +2.500e-05, K_kin(F=1) +3.084e-01 -> no ghost
+  u = +0.1: kappa +0.19, K0 +0.234568, K_kin(F=0) +2.346e-01, K_kin(F=1) +6.153e-01 -> no ghost
+  u = +0.5: kappa +0.75, K0 +3, K_kin(F=0) +3.000e+00, K_kin(F=1) +4.233e+00 -> no ghost
+  u = +0.9: kappa +0.99, K0 +99, K_kin(F=0) +9.900e+01, K_kin(F=1) +1.298e+02 -> no ghost
+  u = +1.2: kappa +0.96, K0 +24, K_kin(F=0) +2.400e+01, K_kin(F=1) +3.171e+01 -> no ghost
+  the full 3x3 inertia (sef3_derive.out): 1 negative eigenvalue for every 0 < u < 2, 2 for u < 0.
+  u = 0 gives det M = -w F^2 (one negative), the record's own QUMOND structure: the cross term adds no ghost.
+
+== C. Dispersion and negative-charge growth ==
+  omega^2(k) = (rho~ + lambda_s c^2 k^2) / (K0 + (1+K0) w F^2(k)),   F^2 = exp(-k^2 ell^2)  (GA)
+  rho~ < 0 at SFR1's band minima. Without the floor (K0 = 0) omega^2 -> rho~/(w F^2) -> -inf: SFR1.
+  With the floor every k gives a finite rate: Gamma(k) = sqrt((|rho~| - lambda_s c^2 k^2)/(K0 + (1+K0)wF^2)).
+  [canonical] kappa 1e-05: max growth time (Myr) for lambda_s = 0, 1e-14, 1e-12, 1e-9, 1e-6: 0.00558, 0.981, 0.981, 0.981, 0.981
+  [canonical] kappa 1e-06: max growth time (Myr) for lambda_s = 0, 1e-14, 1e-12, 1e-9, 1e-6: 0.00177, 0.981, 0.981, 0.981, 0.981
+  [canonical] kappa 1e-07: max growth time (Myr) for lambda_s = 0, 1e-14, 1e-12, 1e-9, 1e-6: 0.000558, 0.981, 0.981, 0.981, 0.981
+  [canonical] kappa 1e-09: max growth time (Myr) for lambda_s = 0, 1e-14, 1e-12, 1e-9, 1e-6: 5.58e-05, 0.981, 0.981, 0.981, 0.981
+  [canonical] kappa 1e-12: max growth time (Myr) for lambda_s = 0, 1e-14, 1e-12, 1e-9, 1e-6: 1.77e-06, 0.981, 0.981, 0.981, 0.981
+  [canonical] no floor (K0 = 0, lambda_s = 0): Gamma_max inf s^-1 at k ell = 27.4 -> t 0.000e+00 Myr  (SFR1's unbounded exp(k^2 ell^2/2); grid-limited here)
+  [alt] kappa 1e-05: max growth time (Myr) for lambda_s = 0, 1e-14, 1e-12, 1e-9, 1e-6: 0.00654, 1.24, 1.24, 1.24, 1.24
+  [alt] kappa 1e-06: max growth time (Myr) for lambda_s = 0, 1e-14, 1e-12, 1e-9, 1e-6: 0.00207, 1.24, 1.24, 1.24, 1.24
+  [alt] kappa 1e-07: max growth time (Myr) for lambda_s = 0, 1e-14, 1e-12, 1e-9, 1e-6: 0.000654, 1.24, 1.24, 1.24, 1.24
+  [alt] kappa 1e-09: max growth time (Myr) for lambda_s = 0, 1e-14, 1e-12, 1e-9, 1e-6: 6.54e-05, 1.24, 1.24, 1.24, 1.24
+  [alt] kappa 1e-12: max growth time (Myr) for lambda_s = 0, 1e-14, 1e-12, 1e-9, 1e-6: 2.07e-06, 1.24, 1.24, 1.24, 1.24
+  [alt] no floor (K0 = 0, lambda_s = 0): Gamma_max inf s^-1 at k ell = 27.4 -> t 0.000e+00 Myr  (SFR1's unbounded exp(k^2 ell^2/2); grid-limited here)
+
+  reading: with lambda_s > 0 the numerator dies at k ell = sqrt(|rho~|/(lambda_s c^2))/ell, before F^2 falls,
+  so the maximum rate sits at k = 0 and equals the UNFILTERED C5 rate. The floor restores SFR1's bounded
+  rate and removes the exp(k^2 ell^2/2). With lambda_s = 0 the bound is |rho~|/K0, finite but k-independent.
+  [canonical] lambda_s = 1e-12: numerator dies at k ell = 0.0000; F^2 there = 1.000000
+  [alt] lambda_s = 1e-12: numerator dies at k ell = 0.0000; F^2 there = 1.000000
+
+== D. Propagation speed at large k (JPK1's H3) ==
+  omega^2 -> lambda_s c^2 k^2 / K0  =>  c_chi^2 = lambda_s c^2 / K0, independent of k (the floor makes it finite)
+  without the floor c_chi^2 = lambda_s c^2/(w F^2) -> infinity.
+  kappa 1e-05, lambda_s 1e-12: c_chi/c = 3.162e-04
+  kappa 1e-05, lambda_s 1e-06: c_chi/c = 3.162e-01
+  kappa 1e-05, lambda_s 2e-04: c_chi/c = 4.243e+00
+  kappa 1e-07, lambda_s 1e-12: c_chi/c = 3.162e-03
+  kappa 1e-07, lambda_s 1e-06: c_chi/c = 3.162e+00
+  kappa 1e-07, lambda_s 2e-04: c_chi/c = 4.243e+01
+  kappa 1e-09, lambda_s 1e-12: c_chi/c = 3.162e-02
+  kappa 1e-09, lambda_s 1e-06: c_chi/c = 3.162e+01
+  kappa 1e-09, lambda_s 2e-04: c_chi/c = 4.243e+02
+  kappa 1e-12, lambda_s 1e-12: c_chi/c = 1.000e+00
+  kappa 1e-12, lambda_s 1e-06: c_chi/c = 1.000e+03
+  kappa 1e-12, lambda_s 2e-04: c_chi/c = 1.342e+04
+
+== E. The screen's own fourth-order sector: S''(T) ==
+  S(T) as a field: L_T = S(T) W_Q + lambda (T - K(chi)).  Hessian in (dT, dlambda) = [[S'',1],[1,0]], det -1:
+  both auxiliary, no ghost and no new DOF. The effective spatial operator carries S''(T)(X^TF_ij d_i d_j)^2.
+  S = 1/(1+x^n), x = T/T*:   S'' = Ts^-2 [ -n(n-1) x^(n-2)/(1+x^n)^2 + 2 n^2 x^(2n-2)/(1+x^n)^3 ]
+  and, multiplied by (1+x^n)^3 / (n x^(n-2)), the sign of S'' is the sign of
+      (n+1) x^n - (n-1).
+  -> n <= 1: positive for every x, S'' > 0, the fourth-order term is positive semidefinite, elliptic.
+  -> n > 1 : changes sign at x = ((n-1)/(n+1))^(1/n).
+  n = 0.5: S''/max|S''| in [+0.0000, +1.0000]; sign changes at T/T* = none
+  n = 0.7: S''/max|S''| in [+0.0000, +1.0000]; sign changes at T/T* = none
+  n = 1.0: S''/max|S''| in [+0.0000, +1.0000]; sign changes at T/T* = none
+  n = 1.5: S''/max|S''| in [-1.0000, +0.0058]; sign changes at T/T* = ['0.3420']; formula 0.3420
+  n = 2.0: S''/max|S''| in [-1.0000, +0.2500]; sign changes at T/T* = ['0.5768']; formula 0.5774
+  n = 3.0: S''/max|S''| in [-1.0000, +0.5062]; sign changes at T/T* = ['0.7925']; formula 0.7937
+  TSS1's frozen screen is n = 0.7 -> S'' > 0 everywhere.  TWA1's both-signs lemma (s''(1/4) = -9.217,
+  s''(3/4) = +9.217) was proved for a C^2 step and does NOT apply to the record's power-law screen: the
+  screen's own fourth-order sector is elliptic for n <= 1.  This is information; G8's word is not changed here.
+  the cross term is a two-derivative mixing term and cannot change S''(T) at all.

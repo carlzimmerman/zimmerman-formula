@@ -1,0 +1,268 @@
+========================================================================================
+A. CONSTANTS AND FOOTINGS  (KFP1 FORMULAS.md section 7; both footings, never pooled)
+========================================================================================
+  canonical rho = 5.842471e-27 kg/m^3   l = c/sqrt(G rho) = 4.800866e+26 m   a0(kappa=1/2) = 9.360345e-11 m/s^2
+  alt       rho = 8.532892e-27 kg/m^3   l = c/sqrt(G rho) = 3.972553e+26 m   a0(kappa=1/2) = 1.131206e-10 m/s^2
+  [PASS] A1 canonical a0 matches KFP1 9.3603e-11   9.360345e-11 vs 9.3603e-11
+  [PASS] A2 alt a0 matches KFP1 1.1312e-10   1.131206e-10 vs 1.1312e-10
+
+========================================================================================
+B. THE LAW'S ALGEBRA  (sympy; y = g_N/a0, nu = g/g_N)
+========================================================================================
+  [PASS] B1 nu^2 - nu = 1/y identically   residual 0
+  [PASS] B2 g^2 = g_N(a0+g)  =>  g = (g_N + sqrt(g_N^2+4 a0 g_N))/2
+  [PASS] B3 the law is the geometric progression (g_N, g, g+a0): g^2 = g_N (g+a0)
+  [PASS] B4 the law is AQUAL with the 'simple' mu: y = mu^2/(1-mu) with mu=x/(1+x)
+  [PASS] B5 hyperbola form g_N = sqrt(g^2+a_L^2) - a_L, a_L = a0/2
+  [PASS] B6 the 1/2 in nu = 1/2 + sqrt(1/4+1/y) is the root of t^2-t-1/y (not kappa)
+
+========================================================================================
+C. THE IDENTITY WEB  (sympy, exact; kappa > 0)
+========================================================================================
+  [PASS] C1 xi = 1/(2 kappa)  =>  kappa=1/2 <=> xi=1   xi(kappa) = 1/(2*kappa)
+  [PASS] C2 Lambda l0^2 = 8 pi/kappa^2 with l0 = c^2/a0   8*pi/kappa**2
+  [PASS] C3 G rho_DE = a0^2/(kappa^2 c^2)  (= 4 a0^2/c^2 at kappa=1/2)
+  [PASS] C4 Z := c H_Lambda/a0 = sqrt(8 pi/3)/kappa   2*sqrt(6)*sqrt(pi)/(3*c*kappa)
+  [PASS] C5 Omega_L = 8 pi kappa^2 a0^2/(3 H0^2 c^2) * 1/kappa^2... : Omega_L = 32 pi a0^2/(3 H0^2 c^2) at kappa=1/2
+  kappa     1/kappa^2   Z=sqrt(8pi/3)/kappa   Lambda l0^2   a0/(cH_L)
+  0.500000      4.0000          5.78881       100.5310   0.172747
+  0.400000      6.2500          7.23601       157.0796   0.138198
+  0.461000      4.7054          6.27854       118.2600   0.159273
+  0.250000     16.0000         11.57762       402.1239   0.086374
+  0.417000      5.7508          6.94102       144.5332   0.144071
+  0.345000      8.4016          8.38958       211.1551   0.119195
+  0.600000      2.7778          4.82401        69.8132   0.207296
+  0.428571      5.4444          6.75361       136.8338   0.148069
+  1.000000      1.0000          2.89441        25.1327   0.345494
+  1.447000      0.4776          2.00028        12.0034   0.499930
+  2.894000      0.1194          1.00014         3.0008   0.999860
+
+========================================================================================
+D. THE TWO STATIC POISSON SECTORS OF THE LINEARISED METRIC  (sympy, from the metric)
+========================================================================================
+  mixed G^0_0 = -2*Derivative(Phi(x, y, z), (x, 2)) - 2*Derivative(Phi(x, y, z), (y, 2)) - 2*Derivative(Phi(x, y, z), (z, 2))
+  mixed G^k_k = -2*Derivative(Phi(x, y, z), (x, 2)) - 2*Derivative(Phi(x, y, z), (y, 2)) - 2*Derivative(Phi(x, y, z), (z, 2)) + 2*Derivative(Psi(x, y, z), (x, 2)) + 2*Derivative(Psi(x, y, z), (y, 2)) + 2*Derivative(Psi(x, y, z), (z, 2))
+  mixed G^1_2 = Derivative(Phi(x, y, z), x, y) - Derivative(Psi(x, y, z), x, y)
+  [PASS] D1 G^0_0 = -2 lap(Phi)  [so: lap(Phi) = 4 pi G rho]
+  [PASS] D2 G^k_k = 2 lap(Psi-Phi)
+  [PASS] D3 G^1_2 = (Phi-Psi),xy  => the off-diagonal slot is the slip sector
+  control: lap(-GM/r) = 0  (0 away from r=0, +4 pi G M delta at the origin)
+
+========================================================================================
+E. WHAT SOURCES THE SLIP SECTOR?  (perfect fluid vs anisotropic stress)
+========================================================================================
+  naive ij-trace reading:  lap(Psi-Phi) = 12 pi G p   -> 'eps = 3w'
+  but for a perfect fluid p is not an independent source: hydrostatic equilibrium
+  (nabla_i T^i_j = 0) makes the ij-trace equation a consequence of the others,
+  and the exact dS static patch's Phi != Psi is a coordinate artefact (dS is
+  conformally flat: the gauge-invariant Weyl potential vanishes).
+  Correct statement (standard): k^2 (Phi-Psi) = 8 pi G Pi  with Pi the traceless
+  anisotropic stress;  Pi = 0 for EVERY perfect fluid (dust, radiation, Lambda).
+  [PASS] E1 the algebraic identity G^k_k = 2 lap(Psi-Phi) holds (that slot is the naive ij-trace combination; the physical slip source is Pi only) [declared]   the 'eps = 3w' reading built on it is WITHDRAWN below
+
+========================================================================================
+F. kappa = 1/(1+eps):  THE SOURCE MENU  (eps = c_B |Pi|/(rho c^2), c_B an O(1) convention)
+========================================================================================
+  derivation of c_B:  lap(Phi)=4 pi G rho and (Phi-Psi),ij = 8 pi G Pi_ij
+  => |Phi-Psi|/|Phi| = 2 Pi/(rho c^2):  c_B = 2 (the conservative c_B = 1 is also tabulated)
+  perfect fluid (dust, radiation, Lambda)    Pi/(rho c^2) = 0.000e+00   kappa(cB=1) = 1.000000   kappa(cB=2) = 1.000000
+  cold medium, sigma = 100 km/s              Pi/(rho c^2) = 1.113e-07   kappa(cB=1) = 1.000000   kappa(cB=2) = 1.000000
+  cold medium, sigma = 1 km/s                Pi/(rho c^2) = 1.113e-11   kappa(cB=1) = 1.000000   kappa(cB=2) = 1.000000
+  two streams 5.41:1, du = 100 km/s          Pi/(rho c^2) = 1.465e-08   kappa(cB=1) = 1.000000   kappa(cB=2) = 1.000000
+  two streams 5.41:1, du = 300 km/s          Pi/(rho c^2) = 1.319e-07   kappa(cB=1) = 1.000000   kappa(cB=2) = 1.000000
+  null fluid (maximal anisotropy)            Pi/(rho c^2) = 6.667e-01   kappa(cB=1) = 0.600000   kappa(cB=2) = 0.428571
+  DEC-saturating mixed stress                Pi/(rho c^2) = 1.333e+00   kappa(cB=1) = 0.428571   kappa(cB=2) = 0.272727
+  measured kappa_canonical = 0.417 +- 0.095  ->  eps = 1/kappa - 1 = 1.398 +- 0.546
+  measured kappa_alt = 0.345 +- 0.078  ->  eps = 1/kappa - 1 = 1.899 +- 0.655
+  the law's kappa = 1/2  <=>  eps = 1  <=>  |Pi| = rho c^2/(2 c_B): rho c^2/2
+  c_B = 1: eps=1 needs  du = 2.7559 c (two-fluid 5.41:1),  sigma = 0.7071 c (single cold medium)
+  c_B = 2: eps=1 needs  du = 1.9487 c (two-fluid 5.41:1),  sigma = 0.5000 c (single cold medium)
+
+========================================================================================
+G. THE EXACT MISSING PREMISE
+========================================================================================
+  kappa = 1/(1+eps), eps = c_B |Pi|/(rho c^2) = the fractional drive of the slip sector.
+  kappa = 1/2  <=>  eps = 1  <=>  c_B |Pi| = rho c^2  (with c_B = 2 derived: |Pi| = rho c^2/2).
+  Every perfect fluid -- dust, radiation and Lambda alike -- has Pi = 0, hence
+  eps = 0 and kappa = 1.  The framework's cold components are non-relativistic, so
+  eps(c_B=2) = 2 sigma^2/c^2 <= 2e-7, and eps(c_B=2) = 0.263 (du/c)^2 for the two-fluid
+  relative flow.  kappa = 1/2 is 6 to 8 sigma from the predicted 1.
+
+========================================================================================
+H. HORIZON SIDE:  0.461, N = a0/(cH_L), and the hand-off arithmetic
+========================================================================================
+  sqrt(8 pi/3) = 2.894405;  sqrt(32 pi/3) = 5.788810 = 2 sqrt(8 pi/3)
+  kappa(Gibbons-Hawking-as-Unruh, a0 = cH_L/(2 pi)) = sqrt(8 pi/3)/(2 pi) = 0.460659
+  a0/(cH_L) at kappa = 1/2:  kappa/sqrt(8 pi/3) = 1/sqrt(32 pi/3) = 0.172747075
+  1/(2 sqrt(8 pi/3)) = 0.172747075   [same number]
+  1/(2 sqrt(32 pi/3)) = 0.086373537   <- '1/(2Z)' with Z = 5.7888 gives HALF the value
+  [PASS] H1 sqrt(8 pi/3)/(2 pi) = 0.460659 (k03's 0.461)   0.460659
+  [PASS] H2 a0/(cH_L) = kappa/sqrt(8 pi/3) = 1/sqrt(32 pi/3) = 0.172747   0.172747075
+  [PASS] H3 the hand-off's '1/(2Z)' with Z = 5.7888 = 0.086373 is HALF of 0.172747 -> the identity is N = kappa/Z_0 = 1/Z (Z = 5.7888), not 1/(2Z)   1/(2Z) = 0.086373537
+
+========================================================================================
+I. SUPER-HORIZON THEOREM: r*/L_dS = sqrt(8 pi/3)/(2 kappa) > 1 for every data-consistent kappa
+========================================================================================
+  kappa = 0.5000   r*/L_dS = 2.8944   super-horizon
+  kappa = 0.4000   r*/L_dS = 3.6180   super-horizon
+  kappa = 0.4610   r*/L_dS = 3.1393   super-horizon
+  kappa = 0.2500   r*/L_dS = 5.7888   super-horizon
+  kappa = 1.0000   r*/L_dS = 1.4472   super-horizon
+  kappa = 2.8940   r*/L_dS = 0.5001   inside
+  [PASS] I1 r*/L_dS > 1 for every kappa < sqrt(8 pi/3)/2 = 1.4472 (all data-consistent values)
+
+========================================================================================
+J. THE STANDARD-LENGTH MENU (KFP1 FORMULAS.md section 6): kappa = f sqrt(lambda)
+========================================================================================
+  R1 Poisson, L=c/sqrt(4 pi G rho)             lambda =  12.5664  f = 0.500  kappa = 1.772454   kappa^2 = pi
+  R2 Friedmann, L=c/H                          lambda =   8.3776  f = 0.500  kappa = 1.447203   kappa^2 = 2*pi/3
+  R3 dS horizon surface gravity c^2/r          lambda =   8.3776  f = 1.000  kappa = 2.894405   kappa^2 = 8*pi/3
+  R4 free-fall length c t_ff                   lambda =   3.3953  f = 0.500  kappa = 0.921318   kappa^2 = 8/(3*pi)
+  R5 Jeans with sound speed c                  lambda =   0.3183  f = 0.500  kappa = 0.282095   kappa^2 = 1/(4*pi)
+  R6 uniform sphere at its Schwarzschild r     lambda =   8.3776  f = 0.500  kappa = 1.447203   kappa^2 = 2*pi/3
+  R7 Gauss-ball tidal                          lambda =   4.1888  f = 0.500  kappa = 1.023327   kappa^2 = pi/3
+  P2 per-steradian count (premise A)           lambda =   1.0000  f = 0.500  kappa = 0.500000   kappa^2 = 1/4
+  [PASS] J1 no standard length gives kappa = 1/2; the per-steradian row is the only one (lambda=1)
+
+========================================================================================
+K. MEASUREMENT PULLS  (CFG493 via KAPPA_CAMPAIGN_RULES.md section 0; footings separate)
+========================================================================================
+  1/2 (the law, FITTED)                  kappa = 0.5000   pull canonical +0.87 s, alt +1.99 s
+  0.461 (Z=2pi horizon)                  kappa = 0.4607   pull canonical +0.46 s, alt +1.48 s
+  3/5 (null fluid, c_B=1)                kappa = 0.6000   pull canonical +1.93 s, alt +3.27 s
+  3/7 (null fluid, c_B=2)                kappa = 0.4286   pull canonical +0.12 s, alt +1.07 s
+  3/11 (DEC-saturating, c_B=2)           kappa = 0.2727   pull canonical -1.52 s, alt -0.93 s
+  1 (perfect fluid -> channel count)     kappa = 1.0000   pull canonical +6.14 s, alt +8.40 s
+  1.447 (Friedmann-length value, KFP1 R2) kappa = 1.4472   pull canonical +10.84 s, alt +14.13 s
+  0.4 (rename test)                      kappa = 0.4000   pull canonical -0.18 s, alt +0.71 s
+  canonical kappa=1 predicts a0 = 1.872069e-10 m/s^2;  kappa_meas=0.417 implies a0 = 7.806528e-11 m/s^2
+  alt       kappa=1 predicts a0 = 2.262412e-10 m/s^2;  kappa_meas=0.345 implies a0 = 7.805321e-11 m/s^2
+
+========================================================================================
+M. THE sigma^2 / v^2 CHAIN  (GF2, and the audit's rename control)
+========================================================================================
+  [PASS] M1 stationarity + barotropy on Phi = C ln r gives sigma^2 = C/2   sig2*dlnrho+dPhi = (C - 2*sigma^2)/r
+  [PASS] M2 SIS ratio sigma^2/v_flat^2 = (C/2)/C = 1/2
+  GF2's kappa_SIS = sigma^2/v_flat^2 = 1/2.  The law needs eps = sigma^2/c^2 = 1.
+  Using the SIS ratio as if v_flat = c would give eps = 1/2 -> kappa = 0.6667, not 1/2.
+  The SIS ratio equals the law's kappa only if v_flat = c; for v_flat = 200 km/s,
+    sigma^2/c^2 = (100/299792.458)^2 = 1.113e-07
+    kappa = 1/(1+sigma^2/c^2) = 0.999999889
+  [PASS] M3 GF2's output 1/2 is independent of the law's kappa (the audit's test): sigma^2/v^2 contains no a0, no c and no rho_DE, so it cannot move   analysis+plot: the expression (C/2)/C has no a0
+
+========================================================================================
+N. THE FACTOR-1/2 TAXONOMY  (six distinct 1/2's in the record)
+========================================================================================
+  T1 law's kappa: a0 = kappa c sqrt(G rho_DE)
+      deepseek_push/AGENTS_2026_12_09/CONTEXT_BRIEF.md; kappa_closure/README.md
+      class: FITTED;  the target; contains c, G, rho_DE
+  T2 nu = 1/2 + sqrt(1/4 + 1/y): the root of t^2-t-1/y
+      kappa_closure/README.md l.9; FORMULAS.md
+      class: IDENTITY;  algebraic; kappa-free (check B6)
+  T3 SIS: sigma^2/v_flat^2 = 1/2
+      deepseek_push/GF2_closure_half/README.md; AUDIT_GF2_kappa_claim_2026-10-09.md
+      class: DERIVED (halo state);  a0-free, c-free, rho_DE-free (AUDIT_GF2)
+  T4 surface gravity kappa_sg = (1/2) f'(r_h)
+      kappa_closure/README.md k05 S2; puzzle_32pi section 17
+      class: DEFINITION;  Killing normalisation; no object at r* = l (k05 H1)
+  T5 kinematics a = c^2/(2L)
+      closure_2026_12_03/KFP1.../FORMULAS.md K2, P1
+      class: LAW + PREMISE;  the 1/2 of v^2 = 2 a x
+  T6 hyperbola rest acceleration a_L = a0/2
+      sonnet55_push/puzzle_32pi p61 (README section 70)
+      class: IDENTITY;  consequence of the law; equals c sqrt(G rho)/4 at kappa=1/2
+
+========================================================================================
+O. CLUE LEDGER (machine-classified): every relation used, with kappa and pi-weight
+========================================================================================
+  L1  DEF          rho  kappa = kappa (free)   a0 = kappa c sqrt(G rho)
+  L2  DEF          rho     Lambda = 8 pi G rho/c^2
+  L3  DEF          rho     l = c/sqrt(G rho)
+  L4  DEF          rho  kappa = free (xi)   a0 = c^2/(2 xi l)
+  L5  ID           rho  kappa = 0.500000   kappa^2 = 1/4 pi^0   kappa = 1/2 <=> xi = 1
+  L6  ID           rho  kappa = kappa (free)   Lambda c^4/a0^2 = 8 pi/kappa^2 (32 pi at 1/2)
+  L7  ID           rho  kappa = kappa (free)   G rho = a0^2/(kappa^2 c^2) (= 4 a0^2/c^2 at 1/2)
+  L8  DEF          H    kappa = kappa (free)   Z := c H_L/a0 = sqrt(8 pi/3)/kappa
+  L9  ID (Friedmann) H    kappa = 0.500000   kappa^2 = 1/4 pi^0   Omega_L = 32 pi a0^2/(3 H0^2 c^2) at 1/2
+  L10 ID           rho     a0(z)/a0(0) = sqrt(rho_DE(z)/rho_DE(0)) (flat/tracking)
+  L11 TRADE        H       rival a0 ~ H(z), normalisation k_H fitted
+  H1  POSIT        H    kappa = 2.894405   kappa^2 = 8/3 pi^1   dS horizon surface gravity c^2/L
+  H2  POSIT        H    kappa = 1.447203   kappa^2 = 2/3 pi^1   Hubble sphere as its own Schwarzschild radius
+  H3  POSIT        H    kappa = 0.460659   kappa^2 = 2/3 pi^-1   a0 = c H_L/(2 pi) (Gibbons-Hawking as Unruh)
+  H4  POSIT        rho  kappa = 4.188790   kappa^2 = 16/9 pi^2   Newtonian ball of vacuum at R*
+  H5  POSIT        rho  kappa = 8.377580   kappa^2 = 64/9 pi^2   Newtonian ball, active mass |rho+3p| = 2 rho
+  H6  LAW          rho  kappa = 1.772454   kappa^2 = 1 pi^1   Poisson L = c/sqrt(4 pi G rho)
+  H7  LAW          rho  kappa = 0.282095   kappa^2 = 1/4 pi^-1   Jeans L = c sqrt(pi/(G rho))
+  H8  LAW          rho  kappa = 0.921318   kappa^2 = 8/3 pi^-1   free-fall L = c t_ff
+  H9  LAW          rho  kappa = 1.023327   kappa^2 = 1/3 pi^1   Gauss-ball tidal 4 pi G rho/3
+  H10 PREMISE      rho  kappa = 0.500000   kappa^2 = 1/4 pi^0   per-steradian count (premise A)
+  S1  DERIVED      v       sigma^2 = C/2, C = sqrt(G M_b a0)
+  S2  DERIVED      v       v_flat^2 = C
+  S3  DERIVED (halo) v    kappa = 0.500000   kappa^2 = 1/4 pi^0   sigma^2/v_flat^2 = 1/2
+  S4  ID           v    kappa = 0.500000   kappa^2 = 1/4 pi^0   v_flat^4 = G M_b a0 (BTFR normalisation)
+  S5  LAW          v       v_c^2 = 2 sigma^2 (textbook SIS)
+  S6  DERIVED      v       kappa = 1/(1+sigma^2/c^2) (this lane)
+  S7  DERIVED      rho  kappa = 0.500000   kappa^2 = 1/4 pi^0   kappa = 1/2 <=> |Pi| = rho c^2 (this lane)
+  K1  CONDITION    rho     BIMOND vacuum: Lambda c^4/a0^2 = I_nu/(1+alpha)
+  K2  TRADE        rho  kappa = kappa (free)   exchange symmetry: I_nu = 16 pi/kappa^2 (64 pi at 1/2)
+  K3  TRADE        rho     turn-off y_t = 128.9 for kappa = 1/2 (k=2 shape)
+  K4  TRADE        rho  kappa = kappa (free)   four-form kappa^2 = 2 beta^2/(Zq + 2 b beta^2)
+  K5  CLOSURE      rho     k01: needed coefficient 7.7 vs (2-K_B) in [1.75,2]
+  K6  CLOSURE      rho     k02: <L_phi>/rho_L = 0.6-2.3e-5
+  K7  BOUND        rho     Cassini: kappa < 0.11 (1 sigma) in the QUMOND class
+  A1  MENU         rho     ELM1 survivors without premise A: 0.326, 0.418, 0.461, 0.564
+  D1  OBS          -       CFG493: kappa_L = 0.417 +- 0.095; kappa_crit = 0.345 +- 0.078
+  D2  OBS          -       BTFR combined: 0.450 +- 0.073 (the only allowed quote)
+  D3  OBS          -       sigma(a0)/a0 <= 2.8% needed to separate 1/2 from 0.461
+  determinate rows: 15; with odd pi-weight: 7; pi-free: 6
+  pi-free rows: ['L5', 'L9', 'H10', 'S3', 'S4', 'S7']
+  [PASS] O1 every pi-free determinate row is an identity at 1/2, the target written in, or a Friedmann tautology -- none produces 1/2 from a source normalisation
+
+========================================================================================
+P. SEPARABILITY: what sigma(a0)/a0 is needed to separate 1/2 from each rival (footings separate)
+========================================================================================
+  0.461 (GH-as-Unruh)        |Delta kappa| = 0.0393   3 sigma needs sigma(kappa) <= 0.0131   i.e. sigma(a0)/a0 <= 2.62%
+  3/7 = 0.4286               |Delta kappa| = 0.0714   3 sigma needs sigma(kappa) <= 0.0238   i.e. sigma(a0)/a0 <= 4.76%
+  3/11 = 0.2727              |Delta kappa| = 0.2273   3 sigma needs sigma(kappa) <= 0.0758   i.e. sigma(a0)/a0 <= 15.15%
+  0.4 (rename test)          |Delta kappa| = 0.1000   3 sigma needs sigma(kappa) <= 0.0333   i.e. sigma(a0)/a0 <= 6.67%
+  1 (channel count)          |Delta kappa| = 0.5000   3 sigma needs sigma(kappa) <= 0.1667   i.e. sigma(a0)/a0 <= 33.33%
+  [PASS] P1 the 1/2 vs 0.461 row reproduces k03's 2.8% requirement   2.62%
+  the record's shared floor on a0 is 9.3-9.5% (CFG493/k03).  With that floor only the
+  3/11 row (15.2%) is separable at 3 sigma; 1/2 vs 0.461 (2.6%), vs 3/7 (4.8%) and vs
+  0.4 (6.7%) are all below it.  So the data cannot choose, and the independence test
+  (I4) is the only discriminator available today.
+
+========================================================================================
+Q. BOUNDARY TERM: a pure-tension vacuum wall at the dS horizon (the third structure)
+========================================================================================
+  a_wall = 2 pi G sigma = 2 pi G rho L   =>   kappa = a_wall/(c sqrt(G rho)) = 2*pi*sqrt(G)*L_w*sqrt(rho)/c
+  [PASS] Q1 kappa_wall = 2 pi L/l  (a pure-tension wall's acceleration normalised by the law)
+  kappa = 0.500 requires L/l = kappa/(2 pi) = 0.079577
+  kappa = 0.400 requires L/l = kappa/(2 pi) = 0.063662
+  wall radius: 1/R^2 = H^2 + (a0/c)^2 -> R/L_dS = 0.985405 at kappa=1/2  (= sqrt((8pi/3)/(8pi/3 + kappa^2)))
+  => the wall sits at the dS horizon (R ~ L_dS) and its acceleration is a0 for every H;
+     but its thickness L is free, so kappa = 2 pi L/l is a TRADE, not a derivation.
+     kappa = 1/2 needs L = l/(4 pi) = c/(4 pi sqrt(G rho)): a pi-carrying thickness.
+
+========================================================================================
+L. RENAME TEST (I4): kappa_law = 2/5 (0.4)
+========================================================================================
+  the law's implied length: l_law = c^2/(2 a0) = l/(2 kappa) = 1.250000 * l
+  channel-count prediction kappa_pred = 1/(1+eps) = 1.000000 (eps=0)
+  -> kappa_pred is independent of kappa_law.  Under kappa_law = 0.4 the prediction stays 1,
+     so it FAILS the law by |1-0.4|/0.4 = 150% and is KILLED.  The route is not a rename.
+  eps required to match kappa_law = 0.400: eps = 1.500000
+  -> required |Pi|/(rho c^2) = 1.500000 at kappa_law = 0.400
+  four-form: kappa^2 = 2 beta^2/(Zq + 2 b beta^2) => Zq/beta^2 = 2/kappa^2 - 2b = 12.500 - 2b  (k04's 7.96 = 8 - 2b at b = 0.02)
+  BIMOND exchange: I_nu = 16 pi/kappa^2 = 314.1593 (64 pi = 201.0619 at 1/2)
+  free-fall surface gravity: R*/l = 1/(2 kappa) = 1.250000 (1 at kappa=1/2)
+
+========================================================================================
+RESULT: 28/28 checks PASS
+VERDICT: the channel-count / two-fluid structure does NOT supply kappa = 1/2.
+         It supplies kappa = 1/(1+eps) with eps = |Pi|/(rho c^2); every perfect fluid
+         (dust, radiation, Lambda) gives kappa = 1; kappa = 1/2 needs eps = 1,
+         i.e. |Pi| = rho c^2.  The two-fluid (5.41:1) and cold-dispersion cracks give
+         eps ~ 1e-8 and ~1e-7.  kappa = 1/2 stays FITTED.
+========================================================================================
+wrote numbers_MUTATE.json

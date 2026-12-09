@@ -1,0 +1,349 @@
+{
+ "_meta": {
+  "lane": "KAPPA_SLIP",
+  "date": "2026-12-09",
+  "adopts": "nothing; no gate word changed",
+  "footings": {
+   "canonical_a0": 9.3603e-11,
+   "alt_a0": 1.1312e-10,
+   "unit": "m/s^2",
+   "note": "never pooled"
+  },
+  "kappa_status": "1/2 FITTED",
+  "data": "committed only; no network"
+ },
+ "structure": {
+  "identity": "G^i_j = (delta^i_j lap - d^i d_j)(Phi-Psi); G^0_0 = -2 lap(Psi); G^i_i = 2 lap(Phi-Psi)",
+  "identity_verified": true,
+  "slip_source": "lap(Sigma) = 12 pi G Pbar, Pbar = T^i_i/3",
+  "consistency_relation": "pi_s = -(3/2) Pbar (Bianchi; a pure traceless stress cannot be static)",
+  "rank_map": "M = 4 pi G lap^-1 diag(1, eps); rank 2 iff eps != 0, else 1",
+  "kappa_equals_gamma": true,
+  "relations": {
+   "Sigma": "eps * Psi",
+   "gamma": "1/(1+eps)",
+   "kappa": "1/(1+eps) = gamma",
+   "F_Mlens_Mdyn": "(2+eps)/(2(1+eps)) = (1+gamma)/2",
+   "kappa_from_F": "2F - 1",
+   "a0_lens_over_a0_dyn": "F^2"
+  },
+  "equal_channel_case": {
+   "eps": 1.0,
+   "kappa": 0.5,
+   "gamma": 0.5,
+   "F": 0.75,
+   "a0_ratio": 0.5625,
+   "unit": "dimensionless",
+   "note": "the only case that gives PD01's n=2 equal channels"
+  },
+  "table": [
+   {
+    "eps": 0.0,
+    "kappa": 1.0,
+    "gamma": 1.0,
+    "F": 1.0,
+    "a0_lens_over_a0_dyn": 1.0,
+    "unit": "dimensionless",
+    "script": "kappa_slip_structure.py"
+   },
+   {
+    "eps": 0.05,
+    "kappa": 0.9523809523809523,
+    "gamma": 0.9523809523809523,
+    "F": 0.976190476190476,
+    "a0_lens_over_a0_dyn": 0.9529478458049884,
+    "unit": "dimensionless",
+    "script": "kappa_slip_structure.py"
+   },
+   {
+    "eps": 0.1,
+    "kappa": 0.9090909090909091,
+    "gamma": 0.9090909090909091,
+    "F": 0.9545454545454545,
+    "a0_lens_over_a0_dyn": 0.9111570247933883,
+    "unit": "dimensionless",
+    "script": "kappa_slip_structure.py"
+   },
+   {
+    "eps": 0.2,
+    "kappa": 0.8333333333333334,
+    "gamma": 0.8333333333333334,
+    "F": 0.9166666666666667,
+    "a0_lens_over_a0_dyn": 0.8402777777777779,
+    "unit": "dimensionless",
+    "script": "kappa_slip_structure.py"
+   },
+   {
+    "eps": 0.279,
+    "kappa": 0.7818608287724785,
+    "gamma": 0.7818608287724785,
+    "F": 0.8909304143862393,
+    "a0_lens_over_a0_dyn": 0.7937570032784361,
+    "unit": "dimensionless",
+    "script": "kappa_slip_structure.py"
+   },
+   {
+    "eps": 0.5,
+    "kappa": 0.6666666666666666,
+    "gamma": 0.6666666666666666,
+    "F": 0.8333333333333334,
+    "a0_lens_over_a0_dyn": 0.6944444444444445,
+    "unit": "dimensionless",
+    "script": "kappa_slip_structure.py"
+   },
+   {
+    "eps": 1.0,
+    "kappa": 0.5,
+    "gamma": 0.5,
+    "F": 0.75,
+    "a0_lens_over_a0_dyn": 0.5625,
+    "unit": "dimensionless",
+    "script": "kappa_slip_structure.py"
+   }
+  ],
+  "phi_depth": {
+   "canonical": {
+    "value": 3.9220669021487347e-07,
+    "unit": "dimensionless (Phi/c^2)",
+    "script": "kappa_slip_structure.py",
+    "note": "M=1e11 Msun MOND point mass: sqrt(a0 G M)/c^2, v_flat=266 km/s"
+   },
+   "alt": {
+    "value": 4.3116133867756536e-07,
+    "unit": "dimensionless (Phi/c^2)",
+    "script": "kappa_slip_structure.py"
+   }
+  },
+  "framework_own_eps": {
+   "polarization_cross_term": {
+    "value": 1.201662060537908e-11,
+    "unit": "dimensionless",
+    "script": "kappa_slip_structure.py",
+    "note": "3 Pbar/rho_tot = 3 c_s^2/c^2 from the Theta_0*dTheta cross term"
+   },
+   "polarization_quadratic": {
+    "value": 4.005540201793026e-12,
+    "unit": "dimensionless",
+    "script": "kappa_slip_structure.py",
+    "note": "c_s^2/c^2, c_s = 0.6 km/s"
+   },
+   "khronon_second_order": {
+    "canonical": {
+     "lo": 1.9610334510743673e-07,
+     "hi": 9.805167255371836e-07
+    },
+    "alt": {
+     "lo": 2.1558066933878268e-07,
+     "hi": 1.0779033466939135e-06
+    },
+    "unit": "dimensionless",
+    "script": "kappa_slip_structure.py",
+    "note": "|3Pbar/rho_tot| = O(g r/c^2) = O(v_flat^2/c^2); the O(1) coefficient and sign need the constraint reaction and are not pinned by this lane"
+   },
+   "resulting_kappa": "1 - O(1e-11) (polarization); 1 - O(1e-7..1e-6) (khronon second order)"
+  }
+ },
+ "polarization": {
+  "theta": "D_iP^i = P' + 2P/r - 3 Psi' P  (the charge density)",
+  "trace": "T^i_i = (3/2) gamma_L Theta^2 + 3 gamma_L Theta' P + 9 gamma_L Theta Psi' P",
+  "leading_order": {
+   "rho_P": "gamma_L Theta^2/2",
+   "P_P": "gamma_L Theta^2/2",
+   "w": 1.0,
+   "unit": "dimensionless (w)"
+  },
+  "note": "divergence-only polarization: stress is O(Theta^2), no first-order anisotropic stress; it is a stiff w=1 fluid at leading order",
+  "carriers": {
+   "elastic_solid": {
+    "sigma_over_rhopc2": 3.9220669021487347e-07,
+    "unit": "dimensionless",
+    "note": "sigma ~ rho Phi independent of mu; strain = Phi/c_shear^2; pure shear (w=0) forbidden",
+    "script": "kappa_slip_polarization.py"
+   },
+   "spatial_vector": {
+    "alpha1_bound": 0.0001,
+    "alpha1_vector_route_over_bound": 10000.0,
+    "alpha1_khronon_residual": 3.6e-10,
+    "unit": "dimensionless",
+    "script": "kappa_slip_polarization.py"
+   },
+   "two_component": {
+    "first_order_stress": false,
+    "unit": "",
+    "note": "gradients quadratic; first order needs a light scalar (Brans-Dicke wall) or a background gradient (alpha1/CMB); a second charge violates rule 2"
+   }
+  }
+ },
+ "lensing": {
+  "data": "KiDS-1000 isolated-lensing RAR, Brouwer et al. 2021, 15 points + full covariance, real_research/data/lensing_rar/brouwer2021_rar/",
+  "loader": "same as closure_2026_12_07/MGMI1_mixed_gravity_inertia/mgmi1.py",
+  "control_KL": {
+   "canonical": {
+    "dchi2": 8.840209047193326,
+    "unit": "chi2 units",
+    "committed": 8.84,
+    "script": "kappa_slip_lensing.py"
+   },
+   "alt": {
+    "dchi2": 7.443332161654958,
+    "unit": "chi2 units",
+    "committed": 7.443,
+    "script": "kappa_slip_lensing.py"
+   },
+   "note": "eta=0.01 rail check reproduces MGMI1's committed numbers"
+  },
+  "F_scan": {
+   "canonical": {
+    "Fstar": 1.4026652503183865,
+    "sF": 0.033655124990311126,
+    "chi2red": 3.647551170716635,
+    "sscale": 1.9098563220087095,
+    "chi2_F1": 194.2139153742139,
+    "chi2_F075": 427.14426746292986,
+    "cmin": 51.06571639003289,
+    "dchi2_F075_vs_Fstar": 376.07855107289697,
+    "dchi2_F075_vs_F1": 232.93035208871595,
+    "sigma_nominal": 19.392744805026883,
+    "sigma_scaled": 10.1540333592374,
+    "F_bnd4": 1.335355000337764,
+    "F_bnd9": 1.3016998753474531,
+    "kappa_bnd4": 1.6707100006755282,
+    "kappa_bnd9": 1.6033997506949063,
+    "eps_best": -0.44608480295032865,
+    "kappa_best": 1.805330500636773,
+    "unit": "dimensionless except chi2 entries",
+    "script": "kappa_slip_lensing.py"
+   },
+   "alt": {
+    "Fstar": 1.2802714395766959,
+    "sF": 0.030706415285032474,
+    "chi2red": 3.550317146252009,
+    "sscale": 1.8842285281387736,
+    "chi2_F1": 133.01488424809355,
+    "chi2_F075": 347.9254488103544,
+    "cmin": 49.704440047528124,
+    "dchi2_F075_vs_Fstar": 298.2210087628263,
+    "dchi2_F075_vs_F1": 214.91056456226084,
+    "sigma_nominal": 17.269076662138783,
+    "sigma_scaled": 9.165064855056112,
+    "F_bnd4": 1.218858609006631,
+    "F_bnd9": 1.1881521937215984,
+    "kappa_bnd4": 1.4377172180132618,
+    "kappa_bnd9": 1.3763043874431968,
+    "eps_best": -0.3591973579460317,
+    "kappa_best": 1.5605428791533917,
+    "unit": "dimensionless except chi2 entries",
+    "script": "kappa_slip_lensing.py"
+   }
+  },
+  "eps_table": [
+   {
+    "eps": 0.0,
+    "kappa": 1.0,
+    "F": 1.0,
+    "a0_ratio": 1.0,
+    "dchi2_canonical": 143.14819898418102,
+    "dchi2_alt": 83.31044420056543,
+    "unit": "dimensionless except dchi2 entries",
+    "script": "kappa_slip_lensing.py"
+   },
+   {
+    "eps": 0.02,
+    "kappa": 0.9803921568627451,
+    "F": 0.9901960784313726,
+    "a0_ratio": 0.980488273740869,
+    "dchi2_canonical": 150.20368029694885,
+    "dchi2_alt": 89.24079794402942,
+    "unit": "dimensionless except dchi2 entries",
+    "script": "kappa_slip_lensing.py"
+   },
+   {
+    "eps": 0.05,
+    "kappa": 0.9523809523809523,
+    "F": 0.976190476190476,
+    "a0_ratio": 0.9529478458049884,
+    "dchi2_canonical": 160.57734763734973,
+    "dchi2_alt": 98.06639863601924,
+    "unit": "dimensionless except dchi2 entries",
+    "script": "kappa_slip_lensing.py"
+   },
+   {
+    "eps": 0.1,
+    "kappa": 0.9090909090909091,
+    "F": 0.9545454545454545,
+    "a0_ratio": 0.9111570247933883,
+    "dchi2_canonical": 177.2906544378457,
+    "dchi2_alt": 112.52436579117284,
+    "unit": "dimensionless except dchi2 entries",
+    "script": "kappa_slip_lensing.py"
+   },
+   {
+    "eps": 0.2,
+    "kappa": 0.8333333333333334,
+    "F": 0.9166666666666667,
+    "a0_ratio": 0.8402777777777779,
+    "dchi2_canonical": 208.52954306241548,
+    "dchi2_alt": 140.21707796939,
+    "unit": "dimensionless except dchi2 entries",
+    "script": "kappa_slip_lensing.py"
+   },
+   {
+    "eps": 0.3,
+    "kappa": 0.7692307692307692,
+    "F": 0.8846153846153845,
+    "a0_ratio": 0.7825443786982246,
+    "dchi2_canonical": 236.9412718369448,
+    "dchi2_alt": 166.02649302152275,
+    "unit": "dimensionless except dchi2 entries",
+    "script": "kappa_slip_lensing.py"
+   },
+   {
+    "eps": 0.5,
+    "kappa": 0.6666666666666666,
+    "F": 0.8333333333333334,
+    "a0_ratio": 0.6944444444444445,
+    "dchi2_canonical": 286.1729937586541,
+    "dchi2_alt": 211.85393282347695,
+    "unit": "dimensionless except dchi2 entries",
+    "script": "kappa_slip_lensing.py"
+   },
+   {
+    "eps": 1.0,
+    "kappa": 0.5,
+    "F": 0.75,
+    "a0_ratio": 0.5625,
+    "dchi2_canonical": 376.07855107289697,
+    "dchi2_alt": 298.2210087628263,
+    "unit": "dimensionless except dchi2 entries",
+    "script": "kappa_slip_lensing.py"
+   }
+  ],
+  "reading": "kappa=1/2 (F=3/4) excluded against the measured amplitude at dchi2 = 376.08/298.22 (19.4/17.3 sigma nominal, 10.2/9.2 sigma with chi2_red-scaled errors) and costs dchi2 = 232.93/214.91 relative to the framework's own gamma=1 (F=1). A constant slip is degenerate with the lensing amplitude; the amplitude is the framework's own failing row 25 (F* = 1.40/1.28 vs 1), and the kappa=1/2 slip moves the wrong way."
+ },
+ "constraints": {
+  "GW170817": {
+   "bound": 1e-15,
+   "unit": "|c_T/c - 1|",
+   "v3s_cT_over_c": 1.0,
+   "verdict": "PASSES: single metric; kills only the disformal/second-metric variant"
+  },
+  "alpha1": {
+   "bound": 0.0001,
+   "unit": "dimensionless",
+   "khronon_residual": 3.6e-10,
+   "vector_route": "O(1) = -2(K_B+2), >= 1e4 x the bound",
+   "verdict": "perturbation-only PASSES; background vector FAILS"
+  },
+  "lensing_RAR": {
+   "verdict": "kills the O(1)-engagement route at dchi2 = 233/215 vs gamma=1; structural closure is the trace-sourcing (section 2 of REPORT.md)"
+  }
+ },
+ "provenance": {
+  "scripts": {
+   "kappa_slip_structure_py": "identity, rank, kappa=gamma, table, order counting",
+   "kappa_slip_polarization_py": "polarization stress, three carriers",
+   "kappa_slip_lensing_py": "KiDS loader control, F scan, eps table"
+  },
+  "no_lean": "no sorry-free theorem worth a file was attempted; the content is linear algebra and a sympy-verified identity"
+ }
+}

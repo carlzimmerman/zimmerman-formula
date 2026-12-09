@@ -1,0 +1,1051 @@
+{
+ "lane": "SYNTH2",
+ "candidate": "the two-channel cold sector: energy density = modulus of the charge; kappa = 1/N, N = 2",
+ "status": "candidate; adopts nothing; changes no gate word; kappa = 1/2 remains FITTED on the record",
+ "footings": {
+  "canonical_a0_m_s2": 9.3603e-11,
+  "alt_a0_m_s2": 1.1312e-10,
+  "note": "never pooled"
+ },
+ "scripts": {
+  "synth2_numbers.py": "kappa ledger, screen geometry, charge ledger",
+  "synth2_channel.py": "channel count, G10c arithmetic, healing length, tally"
+ },
+ "outputs": [
+  "synth2_numbers.out",
+  "synth2_channel.out",
+  "synth2_results.json",
+  "synth2_channel.json"
+ ],
+ "numbers": [
+  {
+   "name": "law_kernel_Delta_s",
+   "value": "sqrt(s)*sqrt(s + 4)/2 - s/2",
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "kappa_closure/k01 convention Delta(s)=s(nu-1), nu=1/2+sqrt(1/4+1/s)",
+   "note": "Delta(0+)=0, Delta(inf)=1; series 1-1/s+2/s^2-5/s^3"
+  },
+  {
+   "name": "law_kernel_I_of_S",
+   "value": "2*log(s) + 8/s - 15/s**2",
+   "unit": "a0^2",
+   "script": "synth2_numbers.py",
+   "source": "I = 2 int_0^S s dDelta",
+   "note": "logarithmically divergent primitive span"
+  },
+  {
+   "name": "law_kernel_I_minus_2lnS",
+   "value": -2.9999920000149984,
+   "unit": "a0^2",
+   "script": "synth2_numbers.py",
+   "source": "exact 60-digit evaluation at S=1e8,1e10,1e12",
+   "note": "constant -3.0000 at every point"
+  },
+  {
+   "name": "law_kernel_I_at_S_1e+02",
+   "value": 6.288876686020144,
+   "unit": "a0^2",
+   "script": "synth2_numbers.py",
+   "source": "I(S) exact, 60-digit",
+   "note": ""
+  },
+  {
+   "name": "law_kernel_I_at_S_1e+04",
+   "value": 15.421480593989688,
+   "unit": "a0^2",
+   "script": "synth2_numbers.py",
+   "source": "I(S) exact, 60-digit",
+   "note": ""
+  },
+  {
+   "name": "law_kernel_I_at_S_1e+06",
+   "value": 24.63102911591355,
+   "unit": "a0^2",
+   "script": "synth2_numbers.py",
+   "source": "I(S) exact, 60-digit",
+   "note": ""
+  },
+  {
+   "name": "law_kernel_I_at_S_1e+08",
+   "value": 33.84136156790473,
+   "unit": "a0^2",
+   "script": "synth2_numbers.py",
+   "source": "I(S) exact, 60-digit",
+   "note": ""
+  },
+  {
+   "name": "law_kernel_I_at_S_1e+10",
+   "value": 43.051701860680915,
+   "unit": "a0^2",
+   "script": "synth2_numbers.py",
+   "source": "I(S) exact, 60-digit",
+   "note": ""
+  },
+  {
+   "name": "law_kernel_I_at_S_1e+12",
+   "value": 52.262042231865095,
+   "unit": "a0^2",
+   "script": "synth2_numbers.py",
+   "source": "I(S) exact, 60-digit",
+   "note": ""
+  },
+  {
+   "name": "law_kernel_span_verdict",
+   "value": "the law's own kernel has a LOGARITHMICALLY DIVERGENT primitive span; k01's I = 0.45 a0^2 is the nu_RAR kernel's, not the law's",
+   "unit": "text",
+   "script": "synth2_numbers.py",
+   "source": "",
+   "note": "closes k01's primitive-zero route"
+  },
+  {
+   "name": "nuRAR_s_sat",
+   "value": 2.5396382178771906,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "kappa_closure/k01 K5; committed 2.540",
+   "note": ""
+  },
+  {
+   "name": "nuRAR_Delta_sat",
+   "value": 0.6476102378919147,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "committed 0.6476",
+   "note": ""
+  },
+  {
+   "name": "nuRAR_I",
+   "value": 0.45252489667513096,
+   "unit": "a0^2",
+   "script": "synth2_numbers.py",
+   "source": "reproduces k01's I = 0.45; NOT the law's kernel",
+   "note": ""
+  },
+  {
+   "name": "zero_trace_kappa_KB0",
+   "value": 7.45244347847287,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "kappa^2 = 16 pi/((2-K_B) I)",
+   "note": "nu_RAR kernel"
+  },
+  {
+   "name": "zero_trace_required_2mKB_times_I",
+   "value": 12.566370614359172,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "setting |rho_vac|/rho_L = 1",
+   "note": "4 pi"
+  },
+  {
+   "name": "zero_trace_short_factor",
+   "value": 13.884728449958201,
+   "unit": "factor",
+   "script": "synth2_numbers.py",
+   "source": "",
+   "note": "action is 13.9x short"
+  },
+  {
+   "name": "four_form_Z_over_beta2_for_half",
+   "value": 8.0,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "kappa^2 = 2 beta^2/(Z+2b beta^2), b=0",
+   "note": "8 exactly, pi-free"
+  },
+  {
+   "name": "horizon_kappa_2pi",
+   "value": 0.46065886596178063,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "a0 = c H_Lambda/(2 pi)",
+   "note": "Gibbons-Hawking 0.4607"
+  },
+  {
+   "name": "horizon_kappa_half",
+   "value": 0.5,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "a0 = c H_Lambda/(2 sqrt(8 pi/3))",
+   "note": "exactly 1/2"
+  },
+  {
+   "name": "horizon_ratio_2pi_over_2sqrt",
+   "value": 1.0854018818374016,
+   "unit": "ratio",
+   "script": "synth2_numbers.py",
+   "source": "",
+   "note": "8.5% apart, k03"
+  },
+  {
+   "name": "32pi_canonical_rho_DE_kg_m3",
+   "value": 5.842414940514416e-27,
+   "unit": "kg/m^3",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing canonical"
+  },
+  {
+   "name": "32pi_canonical_Lambda_m-2",
+   "value": 1.0904269478303832e-52,
+   "unit": "m^-2",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing canonical"
+  },
+  {
+   "name": "32pi_canonical_Lambda_l0^2",
+   "value": 100.53096491487337,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing canonical"
+  },
+  {
+   "name": "32pi_canonical_8pi_over_kappa^2",
+   "value": 100.53096491487338,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing canonical"
+  },
+  {
+   "name": "32pi_canonical_cHL_over_a0",
+   "value": 5.788810036466141,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing canonical"
+  },
+  {
+   "name": "32pi_canonical_rho_c2_over_a0^2_over_G",
+   "value": 4.000000000000001,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing canonical"
+  },
+  {
+   "name": "32pi_canonical_1_over_kappa^2",
+   "value": 4.0,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing canonical"
+  },
+  {
+   "name": "32pi_alt_rho_DE_kg_m3",
+   "value": 5.886249694035886e-27,
+   "unit": "kg/m^3",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing alt"
+  },
+  {
+   "name": "32pi_alt_Lambda_m-2",
+   "value": 1.098608255898705e-52,
+   "unit": "m^-2",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing alt"
+  },
+  {
+   "name": "32pi_alt_Lambda_l0^2",
+   "value": 69.35006575180833,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing alt"
+  },
+  {
+   "name": "32pi_alt_8pi_over_kappa^2",
+   "value": 69.35006575180833,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing alt"
+  },
+  {
+   "name": "32pi_alt_cHL_over_a0",
+   "value": 4.807981757862243,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing alt"
+  },
+  {
+   "name": "32pi_alt_rho_c2_over_a0^2_over_G",
+   "value": 2.759351442037064,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing alt"
+  },
+  {
+   "name": "32pi_alt_1_over_kappa^2",
+   "value": 2.759351442037064,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "k05 S1 identity recomputed with CLOSURE_SHEET a0",
+   "note": "footing alt"
+  },
+  {
+   "name": "kappa_1_over_N_N1",
+   "value": 1.0,
+   "unit": "dimensionless",
+   "script": "synth2_channel.py",
+   "source": "a0 = c sqrt(G rho_Lambda)/N",
+   "note": "chi2 158.59 for 2 measurements"
+  },
+  {
+   "name": "kappa_1_over_N_N2",
+   "value": 0.5,
+   "unit": "dimensionless",
+   "script": "synth2_channel.py",
+   "source": "a0 = c sqrt(G rho_Lambda)/N",
+   "note": "chi2 1.62 for 2 measurements"
+  },
+  {
+   "name": "kappa_1_over_N_N3",
+   "value": 0.3333333333333333,
+   "unit": "dimensionless",
+   "script": "synth2_channel.py",
+   "source": "a0 = c sqrt(G rho_Lambda)/N",
+   "note": "chi2 28.63 for 2 measurements"
+  },
+  {
+   "name": "kappa_1_over_N_N4",
+   "value": 0.25,
+   "unit": "dimensionless",
+   "script": "synth2_channel.py",
+   "source": "a0 = c sqrt(G rho_Lambda)/N",
+   "note": "chi2 57.00 for 2 measurements"
+  },
+  {
+   "name": "kappa_1_over_N_N5",
+   "value": 0.2,
+   "unit": "dimensionless",
+   "script": "synth2_channel.py",
+   "source": "a0 = c sqrt(G rho_Lambda)/N",
+   "note": "chi2 78.79 for 2 measurements"
+  },
+  {
+   "name": "kappa_1_over_N_N6",
+   "value": 0.16666666666666666,
+   "unit": "dimensionless",
+   "script": "synth2_channel.py",
+   "source": "a0 = c sqrt(G rho_Lambda)/N",
+   "note": "chi2 95.30 for 2 measurements"
+  },
+  {
+   "name": "best_integer_N",
+   "value": 2,
+   "unit": "count",
+   "script": "synth2_channel.py",
+   "source": "measured kappa BTFR 0.465+-0.076, distance-free 0.551+-0.043",
+   "note": "chi2 1.62"
+  },
+  {
+   "name": "horizon_required_N",
+   "value": 2.170803763674803,
+   "unit": "count",
+   "script": "synth2_channel.py",
+   "source": "",
+   "note": "not an integer"
+  },
+  {
+   "name": "alt_footing_required_N",
+   "value": 1.6611295681063123,
+   "unit": "count",
+   "script": "synth2_channel.py",
+   "source": "",
+   "note": "not an integer"
+  },
+  {
+   "name": "audit_N_for_kappa_0.5",
+   "value": 2.0,
+   "unit": "count",
+   "script": "synth2_channel.py",
+   "source": "audit independence test (AUDIT_GF2 bar)",
+   "note": "integer"
+  },
+  {
+   "name": "audit_N_for_kappa_0.461",
+   "value": 2.1691973969631237,
+   "unit": "count",
+   "script": "synth2_channel.py",
+   "source": "audit independence test (AUDIT_GF2 bar)",
+   "note": "FAILS as required"
+  },
+  {
+   "name": "audit_N_for_kappa_0.4",
+   "value": 2.5,
+   "unit": "count",
+   "script": "synth2_channel.py",
+   "source": "audit independence test (AUDIT_GF2 bar)",
+   "note": "FAILS as required"
+  },
+  {
+   "name": "audit_N_for_kappa_0.602",
+   "value": 1.6611295681063123,
+   "unit": "count",
+   "script": "synth2_channel.py",
+   "source": "audit independence test (AUDIT_GF2 bar)",
+   "note": "FAILS as required"
+  },
+  {
+   "name": "audit_N_for_kappa_0.326",
+   "value": 3.067484662576687,
+   "unit": "count",
+   "script": "synth2_channel.py",
+   "source": "audit independence test (AUDIT_GF2 bar)",
+   "note": "FAILS as required"
+  },
+  {
+   "name": "audit_N_for_kappa_0.564",
+   "value": 1.773049645390071,
+   "unit": "count",
+   "script": "synth2_channel.py",
+   "source": "audit independence test (AUDIT_GF2 bar)",
+   "note": "FAILS as required"
+  },
+  {
+   "name": "anchor_SS_T_lo",
+   "value": 8.912509381337441e-17,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "ALT1 RESULT bands",
+   "note": "state N"
+  },
+  {
+   "name": "anchor_SS_T_hi",
+   "value": 1.3803842646028866e-12,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "ALT1 RESULT bands",
+   "note": ""
+  },
+  {
+   "name": "anchor_SS_S_template_lo",
+   "value": 2.969741081042433e-07,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "template n=0.7, T*=4.22e-26",
+   "note": "required 0.02"
+  },
+  {
+   "name": "anchor_SS_S_template_hi",
+   "value": 3.4651234813925716e-10,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "template n=0.7, T*=4.22e-26",
+   "note": "required 0.02"
+  },
+  {
+   "name": "anchor_WB_T_lo",
+   "value": 1.4791083881682133e-27,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "ALT1 RESULT bands",
+   "note": "state L"
+  },
+  {
+   "name": "anchor_WB_T_hi",
+   "value": 2.4547089156850336e-23,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "ALT1 RESULT bands",
+   "note": ""
+  },
+  {
+   "name": "anchor_WB_S_template_lo",
+   "value": 0.9125907586468082,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "template n=0.7, T*=4.22e-26",
+   "note": "required 0.98"
+  },
+  {
+   "name": "anchor_WB_S_template_hi",
+   "value": 0.011473790197078792,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "template n=0.7, T*=4.22e-26",
+   "note": "required 0.98"
+  },
+  {
+   "name": "anchor_Pal4_T_lo",
+   "value": 2.511886431509572e-29,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "ALT1 RESULT bands",
+   "note": "state N"
+  },
+  {
+   "name": "anchor_Pal4_T_hi",
+   "value": 1.6595869074375563e-28,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "ALT1 RESULT bands",
+   "note": ""
+  },
+  {
+   "name": "anchor_Pal4_S_template_lo",
+   "value": 0.9945059995361082,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "template n=0.7, T*=4.22e-26",
+   "note": "required 0.02"
+  },
+  {
+   "name": "anchor_Pal4_S_template_hi",
+   "value": 0.979705569839286,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "template n=0.7, T*=4.22e-26",
+   "note": "required 0.02"
+  },
+  {
+   "name": "anchor_dwarfs_T_lo",
+   "value": 1.548816618912486e-32,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "ALT1 RESULT bands",
+   "note": "state L"
+  },
+  {
+   "name": "anchor_dwarfs_T_hi",
+   "value": 9.332543007969886e-30,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "ALT1 RESULT bands",
+   "note": ""
+  },
+  {
+   "name": "anchor_dwarfs_S_template_lo",
+   "value": 0.9999687199312186,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "template n=0.7, T*=4.22e-26",
+   "note": "required 0.98"
+  },
+  {
+   "name": "anchor_dwarfs_S_template_hi",
+   "value": 0.9972452432380848,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "template n=0.7, T*=4.22e-26",
+   "note": "required 0.98"
+  },
+  {
+   "name": "anchor_SPARC_T_lo",
+   "value": 1.2589254117941713e-33,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "ALT1 RESULT bands",
+   "note": "state L"
+  },
+  {
+   "name": "anchor_SPARC_T_hi",
+   "value": 1.4791083881682131e-30,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "ALT1 RESULT bands",
+   "note": ""
+  },
+  {
+   "name": "anchor_SPARC_S_template_lo",
+   "value": 0.9999946014274795,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "template n=0.7, T*=4.22e-26",
+   "note": "required 0.98"
+  },
+  {
+   "name": "anchor_SPARC_S_template_hi",
+   "value": 0.9992397595199074,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "template n=0.7, T*=4.22e-26",
+   "note": "required 0.98"
+  },
+  {
+   "name": "TVS1_WB_2kau_template_S",
+   "value": 0.011473790197078792,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "TVS1 anchor set vs the adopted template",
+   "note": "the template itself fails TVS1's boost anchor there"
+  },
+  {
+   "name": "TVS1_WB_2kau_N_needed",
+   "value": 85.41205505478969,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "N = S_req/S_template",
+   "note": "impossible for a notch with N<=1"
+  },
+  {
+   "name": "Pal4_low_edge_room",
+   "value": 0.4299999999999997,
+   "unit": "dex",
+   "script": "synth2_numbers.py",
+   "source": "ALT1 bands",
+   "note": ""
+  },
+  {
+   "name": "Pal4_high_edge_room",
+   "value": 0.9500000000000028,
+   "unit": "dex",
+   "script": "synth2_numbers.py",
+   "source": "ALT1 bands",
+   "note": ""
+  },
+  {
+   "name": "smooth_Pal4_edge_w_max",
+   "value": 0.12720417621390578,
+   "unit": "dex",
+   "script": "synth2_numbers.py",
+   "source": "Fermi edge 0.02->0.98 inside the 0.43 dex room",
+   "note": "below the 0.2 dex theatre line: theatre"
+  },
+  {
+   "name": "smooth_Pal4_edge_span",
+   "value": 0.4299999999999997,
+   "unit": "dex",
+   "script": "synth2_numbers.py",
+   "source": "2 log10(49) w",
+   "note": ""
+  },
+  {
+   "name": "theatre_line",
+   "value": 0.2,
+   "unit": "dex",
+   "script": "synth2_numbers.py",
+   "source": "TVS1_RESULT.md / NEXT_TVS1_CRITERIA.md",
+   "note": ""
+  },
+  {
+   "name": "two_param_notch_lorentzian_w_min",
+   "value": null,
+   "unit": "dex",
+   "script": "synth2_numbers.py",
+   "source": "scan over (x0,w) with the template",
+   "note": "no solution under the full anchor set"
+  },
+  {
+   "name": "two_param_notch_sech2_w_min",
+   "value": null,
+   "unit": "dex",
+   "script": "synth2_numbers.py",
+   "source": "scan over (x0,w) with the template",
+   "note": "no solution under the full anchor set"
+  },
+  {
+   "name": "two_param_notch_gaussian_w_min",
+   "value": null,
+   "unit": "dex",
+   "script": "synth2_numbers.py",
+   "source": "scan over (x0,w) with the template",
+   "note": "no solution under the full anchor set"
+  },
+  {
+   "name": "Sun_T_1AU",
+   "value": 7.930384901182214e-14,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "2GM/r^3 at 1 AU",
+   "note": ""
+  },
+  {
+   "name": "Sun_T_over_Tstar",
+   "value": 1879238128242.2307,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "",
+   "note": "T* = 4.22e-26"
+  },
+  {
+   "name": "Sun_S_powerlaw",
+   "value": 2.5598394523452233e-09,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "1/(1+x^n)",
+   "note": ""
+  },
+  {
+   "name": "Sun_S_exp",
+   "value": 0.0,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "exp(-x^n)",
+   "note": ""
+  },
+  {
+   "name": "Sun_Sprime_amplitude_powerlaw",
+   "value": 0.9999999974401607,
+   "unit": "dimensionless",
+   "script": "synth2_numbers.py",
+   "source": "S*x^n",
+   "note": "~1: the power-law S' term is at full strength at the Sun"
+  },
+  {
+   "name": "Spush_corrected_5kau",
+   "value": -0.07017859349205112,
+   "unit": "g_N",
+   "script": "synth2_numbers.py",
+   "source": "RGT1 push x (g_bin/g_gal)^2",
+   "note": "raw -0.02, factor 3.5089"
+  },
+  {
+   "name": "Spush_corrected_12kau",
+   "value": -0.06345720621026034,
+   "unit": "g_N",
+   "script": "synth2_numbers.py",
+   "source": "RGT1 push x (g_bin/g_gal)^2",
+   "note": "raw -0.6, factor 0.1058"
+  },
+  {
+   "name": "Spush_corrected_20kau",
+   "value": -0.04523229658667357,
+   "unit": "g_N",
+   "script": "synth2_numbers.py",
+   "source": "RGT1 push x (g_bin/g_gal)^2",
+   "note": "raw -3.3, factor 0.0137"
+  },
+  {
+   "name": "Spush_corrected_30kau",
+   "value": -0.025721320917225513,
+   "unit": "g_N",
+   "script": "synth2_numbers.py",
+   "source": "RGT1 push x (g_bin/g_gal)^2",
+   "note": "raw -9.5, factor 0.0027"
+  },
+  {
+   "name": "delivered_fraction_clock_flow_lo",
+   "value": 0.01,
+   "unit": "fraction",
+   "script": "synth2_numbers.py",
+   "source": "FORM6 / CLOSURE_SHEET",
+   "note": "deficit max 14.3x"
+  },
+  {
+   "name": "delivered_fraction_clock_flow_hi",
+   "value": 0.07,
+   "unit": "fraction",
+   "script": "synth2_numbers.py",
+   "source": "FORM6 / CLOSURE_SHEET",
+   "note": "deficit min 100.0x"
+  },
+  {
+   "name": "delivered_fraction_seeded_lo",
+   "value": 0.02,
+   "unit": "fraction",
+   "script": "synth2_numbers.py",
+   "source": "FORM6 / CLOSURE_SHEET",
+   "note": "deficit max 8.3x"
+  },
+  {
+   "name": "delivered_fraction_seeded_hi",
+   "value": 0.12,
+   "unit": "fraction",
+   "script": "synth2_numbers.py",
+   "source": "FORM6 / CLOSURE_SHEET",
+   "note": "deficit min 50.0x"
+  },
+  {
+   "name": "delivered_fraction_TFD3_lo",
+   "value": 0.15,
+   "unit": "fraction",
+   "script": "synth2_numbers.py",
+   "source": "FORM6 / CLOSURE_SHEET",
+   "note": "deficit max 6.2x"
+  },
+  {
+   "name": "delivered_fraction_TFD3_hi",
+   "value": 0.16,
+   "unit": "fraction",
+   "script": "synth2_numbers.py",
+   "source": "FORM6 / CLOSURE_SHEET",
+   "note": "deficit min 6.7x"
+  },
+  {
+   "name": "rho_X_cosmic",
+   "value": 2.2532650000000003e-27,
+   "unit": "kg/m^3",
+   "script": "synth2_numbers.py",
+   "source": "5.41 x 0.049 rho_crit",
+   "note": "cold component, cosmic"
+  },
+  {
+   "name": "fourpiG_rho_X_cosmic",
+   "value": 1.889852278206222e-36,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "",
+   "note": "8 orders below the SFR1 minima"
+  },
+  {
+   "name": "SFR1_negative_min_0",
+   "value": -3.22e-28,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "SFR1 RESULT B2 canonical",
+   "note": "the band the modulus flips"
+  },
+  {
+   "name": "SFR1_negative_min_1",
+   "value": -1.08e-28,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "SFR1 RESULT B2 canonical",
+   "note": "the band the modulus flips"
+  },
+  {
+   "name": "SFR1_negative_min_2",
+   "value": -1.07e-28,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "SFR1 RESULT B2 canonical",
+   "note": "the band the modulus flips"
+  },
+  {
+   "name": "SFR1_negative_min_3",
+   "value": -1.09e-28,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "SFR1 RESULT B2 canonical",
+   "note": "the band the modulus flips"
+  },
+  {
+   "name": "fourpiG_rho_ph_local",
+   "value": 2.2420805117199748e-26,
+   "unit": "s^-2",
+   "script": "synth2_numbers.py",
+   "source": "law's own halo at 4.3 ell",
+   "note": "same order as the SFR1 minima"
+  },
+  {
+   "name": "modulus_l2_ratio_to_Sprime",
+   "value": 0.0805,
+   "unit": "ratio",
+   "script": "synth2_numbers.py",
+   "source": "|rho~|max / S' quadrupole 4e-27",
+   "note": "l=2, zero monopole: G2's data side unmoved"
+  },
+  {
+   "name": "G10c_HUD_median",
+   "value": -0.647,
+   "unit": "dex",
+   "script": "synth2_channel.py",
+   "source": "RTG10 RESULT.md",
+   "note": "line 0, needs 2.39 sigma"
+  },
+  {
+   "name": "G10c_HUD_sigma_per_row",
+   "value": 0.27,
+   "unit": "dex",
+   "script": "synth2_channel.py",
+   "source": "RTG10 / UDP1",
+   "note": "inclination sigma in g"
+  },
+  {
+   "name": "G10c_dlog_g_15_to_31",
+   "value": -0.5976862109713046,
+   "unit": "dex",
+   "script": "synth2_channel.py",
+   "source": "2 log10(sin i_true/sin i_used)",
+   "note": "0.598 dex = 2.21 sigma"
+  },
+  {
+   "name": "G10c_dlog_g_15_to_33",
+   "value": -0.6462250680440265,
+   "unit": "dex",
+   "script": "synth2_channel.py",
+   "source": "",
+   "note": "0.646 dex = 2.39 sigma"
+  },
+  {
+   "name": "G10c_needed_dex",
+   "value": 0.647,
+   "unit": "dex",
+   "script": "synth2_channel.py",
+   "source": "-HUD median",
+   "note": "= the row's 2.39 sigma"
+  },
+  {
+   "name": "G10c_required_i_true",
+   "value": 33.03321733545782,
+   "unit": "deg",
+   "script": "synth2_channel.py",
+   "source": "from i_stat = 15 deg",
+   "note": "33.03 deg"
+  },
+  {
+   "name": "G10c_AGC_i_measured",
+   "value": 31.0,
+   "unit": "deg",
+   "script": "synth2_channel.py",
+   "source": "Mancera Pina+2024 via RTG10",
+   "note": "31 +- 2"
+  },
+  {
+   "name": "G10c_calibrator_sigmas",
+   "value": 1.0166086677289101,
+   "unit": "sigma",
+   "script": "synth2_channel.py",
+   "source": "",
+   "note": "1.02 sigma from the required bias"
+  },
+  {
+   "name": "G10c_HUD_median_at_i31",
+   "value": -0.04931378902869543,
+   "unit": "dex",
+   "script": "synth2_channel.py",
+   "source": "",
+   "note": "-0.049"
+  },
+  {
+   "name": "G10c_HUD_median_at_i33",
+   "value": -0.0007749319559735568,
+   "unit": "dex",
+   "script": "synth2_channel.py",
+   "source": "",
+   "note": "-0.001"
+  },
+  {
+   "name": "G2_cold_cancel_target_canonical",
+   "value": 0.343,
+   "unit": "x Park",
+   "script": "synth2_channel.py",
+   "source": "CLOSURE_ROUTE section 3",
+   "note": "the line K2 must beat"
+  },
+  {
+   "name": "G2_cold_cancel_target_alt",
+   "value": 0.255,
+   "unit": "x Park",
+   "script": "synth2_channel.py",
+   "source": "CLOSURE_ROUTE section 3",
+   "note": "the line K2 must beat"
+  },
+  {
+   "name": "G2_suppression_needed_canonical",
+   "value": 2.250728862973761,
+   "unit": "factor",
+   "script": "synth2_channel.py",
+   "source": "0.772 or 0.857 / target",
+   "note": ""
+  },
+  {
+   "name": "G2_suppression_needed_alt",
+   "value": 3.3607843137254902,
+   "unit": "factor",
+   "script": "synth2_channel.py",
+   "source": "0.772 or 0.857 / target",
+   "note": ""
+  },
+  {
+   "name": "healing_length_m_canonical_min_pc_cs30",
+   "value": 2.9449344979720286e-21,
+   "unit": "eV",
+   "script": "synth2_channel.py",
+   "source": "xi = hbar/(m c_s)",
+   "note": "candidate derivation of L*"
+  },
+  {
+   "name": "healing_length_m_canonical_min_pc_cs100",
+   "value": 8.834803493916085e-22,
+   "unit": "eV",
+   "script": "synth2_channel.py",
+   "source": "xi = hbar/(m c_s)",
+   "note": "candidate derivation of L*"
+  },
+  {
+   "name": "healing_length_m_canonical_min_pc_cs300",
+   "value": 2.9449344979720285e-22,
+   "unit": "eV",
+   "script": "synth2_channel.py",
+   "source": "xi = hbar/(m c_s)",
+   "note": "candidate derivation of L*"
+  },
+  {
+   "name": "healing_length_m_alt_min_pc_cs30",
+   "value": 2.7906147862879044e-21,
+   "unit": "eV",
+   "script": "synth2_channel.py",
+   "source": "xi = hbar/(m c_s)",
+   "note": "candidate derivation of L*"
+  },
+  {
+   "name": "healing_length_m_alt_min_pc_cs100",
+   "value": 8.371844358863713e-22,
+   "unit": "eV",
+   "script": "synth2_channel.py",
+   "source": "xi = hbar/(m c_s)",
+   "note": "candidate derivation of L*"
+  },
+  {
+   "name": "healing_length_m_alt_min_pc_cs300",
+   "value": 2.790614786287904e-22,
+   "unit": "eV",
+   "script": "synth2_channel.py",
+   "source": "xi = hbar/(m c_s)",
+   "note": "candidate derivation of L*"
+  },
+  {
+   "name": "healing_length_m_adopted_pc_cs30",
+   "value": 2.5562031442397202e-21,
+   "unit": "eV",
+   "script": "synth2_channel.py",
+   "source": "xi = hbar/(m c_s)",
+   "note": "candidate derivation of L*"
+  },
+  {
+   "name": "healing_length_m_adopted_pc_cs100",
+   "value": 7.668609432719162e-22,
+   "unit": "eV",
+   "script": "synth2_channel.py",
+   "source": "xi = hbar/(m c_s)",
+   "note": "candidate derivation of L*"
+  },
+  {
+   "name": "healing_length_m_adopted_pc_cs300",
+   "value": 2.5562031442397204e-22,
+   "unit": "eV",
+   "script": "synth2_channel.py",
+   "source": "xi = hbar/(m c_s)",
+   "note": "candidate derivation of L*"
+  },
+  {
+   "name": "tally_form_B",
+   "value": {
+    "passes": 10,
+    "fails": 5,
+    "nd": 2
+   },
+   "unit": "text",
+   "script": "synth2_numbers.py",
+   "source": "FRZ1 record",
+   "note": ""
+  },
+  {
+   "name": "tally_candidate_no_K2",
+   "value": "11 PASSES / 2 FAILS / 4 NOT DECIDED",
+   "unit": "text",
+   "script": "synth2_channel.py",
+   "source": "this lane",
+   "note": ""
+  },
+  {
+   "name": "tally_candidate_K2",
+   "value": "11 PASSES / 2 FAILS / 4 NOT DECIDED",
+   "unit": "text",
+   "script": "synth2_channel.py",
+   "source": "this lane",
+   "note": "G6 is the price of G2"
+  }
+ ],
+ "count": 128
+}

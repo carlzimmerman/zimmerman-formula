@@ -1,0 +1,102 @@
+====================================================================================================
+1. THE BACKGROUND OF THE TWO-CHANNEL CONDENSATE
+====================================================================================================
+  rho = phi^2 mu^2/2 + V      p = phi^2 mu^2/2 - V      n = phi^2 mu
+  w   = p/rho = (-2*V + mu**2*phi_0**2)/(2*V + mu**2*phi_0**2)
+  A2 (rho = n mu, i.e. rho_E = |q| c^2 with |q| = n) forces  V(phi0) = mu**2*phi_0**2/2
+  => V(phi) = mu^2 phi^2 / 2 exactly: a free (unbroken) quadratic modulus.
+     V'' = mu^2, so the radial (modulus) mass parameter is
+     m_r^2 := V'' - mu^2 = 0  EXACTLY.   (This is the whole story; see section 5.)
+  p(phi0) = 0  for every phi0  ->  zero compressibility: the A2 barotrope is p = 0 identically,
+  not merely p = 0 at one point.  (SYNTH2's 'wherever q != 0' read literally.)
+  FLRW note: charge conservation forces phi^2 ~ a^-3 for the free condensate, hence
+  w = (9/4)(H/m)^2, not 0 exactly.  Evaluated at z=1100 in part 2.  It is <= 3e-13 for
+  m >= 1e-22 eV, so the A2 premise holds numerically; 'exactly' needs the constrained-dust
+  structure of the record's cold sector (the charge as an integration constant).
+
+====================================================================================================
+2. LINEAR PERTURBATION EQUATIONS FOR THE MODULUS AND THE PHASE (synchronous gauge)
+====================================================================================================
+
+  Metric (synchronous gauge, scalar part):
+      ds^2 = a^2 [ dtau^2 - (delta_ij + h_ij) dx^i dx^j ],   h_ij = h delta_ij/3 + (d_i d_j - delta_ij d^2/3) mu_T
+
+  FIELD EQUATIONS.  Varying S = int sqrt(-g)[ g^{uv} d_u Psi* d_v Psi - V(|Psi|^2) ]:
+
+    modulus (phi):   Box phi - phi (d theta)^2 + V'(phi) = 0
+    phase   (theta): nabla_u ( phi^2 d^u theta ) = 0                      (the conserved current)
+
+  Linearising about phi = phi_0(tau), theta = theta_bar(tau), theta_bar' = mu:
+
+    delta_phi'' + 2 H delta_phi' + k^2 delta_phi + a^2 (V'' - mu^2) delta_phi
+        - 2 a^2 phi_0 mu delta_theta'  - (1/2) h' phi_0'  = 0                    ... (M)
+
+    delta_theta'' + 2 H delta_theta' + k^2 delta_theta + 2 (mu/phi_0) delta_phi'
+        + 2 (mu/phi_0)' delta_phi - (1/2) h' mu  = 0                             ... (P)
+
+  where ' = d/dtau, H = a'/a, k is comoving.  The (1/2)h' terms are the synchronous-gauge
+  metric sources.  Two facts make them irrelevant to the sound speed:
+    (i)  delta p and delta rho at first order are built from the field perturbations only
+         (the metric enters the kinetic term multiplying *background* gradients, and
+         g^{00} = 1 in synchronous gauge; the h^{ij} d_i delta_theta d_j delta_theta term is second order);
+    (ii) at z = 1100 and k = 0.02-0.3 Mpc^-1, k/(aH) = 3.3e3-5.0e4, so h, h' are O((aH/k)^2)
+         against the gradient terms.
+  Hence the ratio delta p / delta rho is gauge-independent at the accuracy of this lane.
+
+  delta rho = 2 phi_0 mu^2 delta_phi + phi_0^2 mu delta_theta'
+  delta p   =                          phi_0^2 mu delta_theta'      (the V' terms cancel exactly)
+  -> the phase perturbation alone is a *luminal* pressure response; the modulus alone is pressureless.
+
+====================================================================================================
+3. THE 2x2 DISPERSION RELATION AND THE SOUND SPEED
+====================================================================================================
+  Deep sub-horizon limit (a=1, H=0, modes e^{i(kx - omega t)}); the FLRW corrections are O((aH/k)^2):
+      (k^2 + m_r^2 - omega^2) delta_phi - 2 i omega phi_0 mu delta_theta = 0
+      2 i omega (mu/phi_0) delta_phi + (k^2 - omega^2) delta_theta      = 0
+      m_r^2 := V''(phi_0) - mu^2
+  determinant:  (k^2 + m_r^2 - omega^2)(k^2 - omega^2) - 4 omega^2 mu^2 = 0
+  gapless (phonon) branch, omega^2 = c_s^2 k^2 + O(k^4):
+      c_s^2 = m_r^2 / (m_r^2 + 4 mu^2)      [solution set: [m_r2/(m_r2 + 4*mu**2)] ]
+  gapped branch: omega^2 -> m_r^2 + 4 mu^2 at k -> 0 (a massive mode; it has no sound speed).
+  exact roots: omega^2 = [k**2 + m_r2/2 + 2*mu**2 - sqrt(16*k**2*mu**2 + m_r2**2 + 8*m_r2*mu**2 + 16*mu**4)/2, k**2 + m_r2/2 + 2*mu**2 + sqrt(16*k**2*mu**2 + m_r2**2 + 8*m_r2*mu**2 + 16*mu**4)/2]
+
+====================================================================================================
+4. THE EXACT IDENTITY  delta p / delta rho = omega^2 / k^2
+====================================================================================================
+  delta p / delta rho = omega**2/k**2
+  -> for every mode,  c_s^2 := delta p/delta rho = omega^2/k^2.  In particular the gapless branch has
+     c_s^2 = m_r^2/(m_r^2+4 mu^2); a branch with omega ~ k^2 (dust) has c_s^2 -> 0.
+
+====================================================================================================
+5. THE COMPLETIONS OF A1 + A2 AND THE c_s^2 EACH ONE GIVES
+====================================================================================================
+  (a) A2 read literally (rho = |q| c^2 for every q):  V'' = mu^2  =>  m_r^2 = 0.
+      The gapless branch is then quadratic at small k: solve (k^2-w^2)^2 = 4 w^2 mu^2.
+      omega = [-mu + sqrt(k**2 + mu**2), mu - sqrt(k**2 + mu**2), mu + sqrt(k**2 + mu**2)]
+      branch -mu + sqrt(k**2 + mu**2)  ->  k**2/(2*mu)
+      branch mu - sqrt(k**2 + mu**2)  ->  -k**2/(2*mu)
+      branch mu + sqrt(k**2 + mu**2)  ->  k**2/(2*mu) + 2*mu
+      the gapless branch: omega = -mu + sqrt(k**2 + mu**2)
+      c_s^2 = lim omega^2/k^2 = 0   (quantum pressure: omega = k^2/(2 mu) + ...)
+      finite k:  c_s^2(k) = omega^2/k^2 = (sqrt(mu^2+k^2)-mu)^2/k^2  ->  k^2/(4 mu^2) as k -> 0.
+  (b) |q| = the field amplitude (A3's kink at q=0): a linear potential, V'' = 0, m_r^2 = -mu^2.
+      V = mu |phi|              :  c_s^2 = -mu^2/(3 mu^2) = -1/3   -> a GRADIENT INSTABILITY (omega^2 = -k^2/3).
+      V = mu phi - mu^2 phi^2/2 :  V'' = -mu^2, m_r^2 = -2 mu^2, c_s^2 = -1   -> also a gradient instability.
+  (c) a modulus with generic stiffness m_r^2 ~ mu^2 (a genuine pressure channel, i.e. A2 relaxed):
+      m_r/mu =  1:  c_s^2 = 0.2000
+      m_r/mu =  3:  c_s^2 = 0.6923
+      m_r/mu = 10:  c_s^2 = 0.9615
+  (d) stiff modulus, m_r >> mu (equivalently a fixed modulus with a canonical phase kinetic term):
+      c_s^2 -> 1 (luminal).
+
+====================================================================================================
+6. THE KAPPA CONSEQUENCE
+====================================================================================================
+  A2 gives p = 0 identically, so the cold sector's trace parameter is
+      eps := 3 p / rho = 0
+  and the verified KAPPA_CLOSURE / KAPPA_SLIP identity is kappa = gamma = 1/(1+eps), hence
+      kappa = 1/(1+eps) = 1     (NOT 1/2).
+  kappa = 1/2 needs eps = 1, i.e. a pressure p = rho/3 -- which is exactly the pressure
+  whose perturbations the CJ1 cold-sector line bounds.  Part 2 evaluates that clash.
+
+wrote k1_derivation.json

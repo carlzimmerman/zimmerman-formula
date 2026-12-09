@@ -1,0 +1,429 @@
+{
+ "_meta": {
+  "lane": "NOGO2",
+  "kappa": "1/2 FITTED; 5.41 FITTED. footings never pooled. adopts nothing. changes no gate word.",
+  "scripts": [
+   "nogo2_core.py",
+   "NOGO2.lean",
+   "NOGO2_MUTATE.lean"
+  ],
+  "constants": {
+   "G_m3_kg_s2": 6.6743e-11,
+   "MSUN_kg": 1.98892e+30,
+   "AU_m": 149597870700.0,
+   "PC_m": 3.0857e+16
+  },
+  "a0_m_s2": {
+   "canonical": 9.3603e-11,
+   "alt": 1.1312e-10
+  },
+  "T_star_s2": {
+   "canonical": [
+    3.65e-26,
+    4.22e-26
+   ],
+   "alt": [
+    2.98e-26,
+    3.16e-26
+   ]
+  },
+  "T_host_s2": 9.078628914060305e-30,
+  "sources": {
+   "a0": "CONTEXT_BRIEF.md, footings never pooled",
+   "GQS1_constants": "closure_2026_12_08/GQS1_gqumond_screen_matter_stability/gqs1.py",
+   "GQS1_result": "closure_2026_12_08/GQS1_gqumond_screen_matter_stability/RESULT.md",
+   "GMA1_result": "closure_2026_12_08/GMA1_c5_shell_global_modes/RESULT.md",
+   "GMA1_derive": "closure_2026_12_08/GMA1_c5_shell_global_modes/gma1_d1_derive.py",
+   "HSK1_result": "closure_2026_12_08/HSK1_field_value_screen_key/RESULT.md",
+   "SFR1_result": "closure_2026_12_08/SFR1_filter_relativistic_lift/RESULT.md",
+   "ALT1_result": "closure_2026_12_08/ALT1_screen_alternation_g2_g6/RESULT.md",
+   "TVS1_result": "deepseek_push/DR4_CLOSURE_2026_12_09/TVS1_RESULT.md",
+   "NLW1_result": "closure_2026_12_07/NLW1_nonlocal_woodard/RESULT.md",
+   "MGMI1_result": "closure_2026_12_07/MGMI1_mixed_gravity_inertia/RESULT.md",
+   "LOCK_ESCAPES": "closure_2026_12_03/ARA3_action_search_all_gates/redteam/LOCK_ESCAPES.md",
+   "FRZ1": "closure_2026_12_08/FRZ1_record_freeze/CLOSURE_SHEET.md"
+  }
+ },
+ "theorem1_ghost": {
+  "statement": "sig(theta) = s''(u)(t-2/3)^2/eps^2 + s'(u) t(4/3-t)/(eps(1+eps u)) < 0 for every theta, when s'<0, s''<0, eps>0, u>=0, t=sin^2(theta) in [0,1]",
+  "Kxi2_zero_at": "t = 2/3",
+  "Hxi_zero_at": "t = 0",
+  "simultaneous_zero": "none",
+  "cone_value_coefficient": {
+   "value": 0.4444444444444444,
+   "unit": "dimensionless, Hxi at t=2/3",
+   "source": "nogo2_core.py (this script), from the committed constants G=6.6743e-11, MSUN=1.98892e30, AU=1.495978707e11, PC=3.0857e16 as in closure_2026_12_08/GQS1_gqumond_screen_matter_stability/gqs1.py"
+  },
+  "symbol_max_over_grid": {
+   "value": -1.937721340720688e-19,
+   "unit": "dimensionless (sign only)",
+   "grid": "8 u-values x 4 eps {0.1,0.3,1,3} x 181 theta",
+   "source": "nogo2_core.py (this script), from the committed constants G=6.6743e-11, MSUN=1.98892e30, AU=1.495978707e11, PC=3.0857e16 as in closure_2026_12_08/GQS1_gqumond_screen_matter_stability/gqs1.py"
+  },
+  "s2_sign_change_u": {
+   "value": 0.5,
+   "unit": "dimensionless",
+   "source": "nogo2_core.py (this script), from the committed constants G=6.6743e-11, MSUN=1.98892e30, AU=1.495978707e11, PC=3.0857e16 as in closure_2026_12_08/GQS1_gqumond_screen_matter_stability/gqs1.py; GMA1 scanned u in [0.02,0.48]"
+  },
+  "record_R_T_eps0p1": {
+   "canonical": -48900000.0,
+   "alt": -59500000.0,
+   "unit": "dimensionless Rayleigh quotient",
+   "source": "GMA1 RESULT.md"
+  },
+  "record_R_T_eps3": {
+   "canonical": -662.0,
+   "alt": -809.0,
+   "unit": "dimensionless",
+   "source": "GMA1 RESULT.md"
+  },
+  "record_negative_eigenvalue_count": {
+   "value": 100,
+   "unit": "count at N_w 200",
+   "note": "doubles with N_w",
+   "source": "GMA1 RESULT.md"
+  },
+  "lean": "NOGO2.ghost_symbol_neg, NOGO2.ghost_symbol_cone"
+ },
+ "theorem2_sheet": {
+  "N_of_q": "N(q) = (W/3)[(A+B)q - B], A = 2/(T*^2 (1+tau)^3), B = 1/(T_F T* (1+tau)^2), tau = (T_F+T_host)/T*",
+  "q_c_closed_form": "1/(1 + 2 T_F/(T* + T_F + T_host))",
+  "q_c_limits": {
+   "T_F->0": 1.0,
+   "T_F->oo": 0.3333333333333333
+  },
+  "q_sheet": {
+   "value": 1.0,
+   "unit": "dimensionless",
+   "source": "nogo2_core.py (this script), from the committed constants G=6.6743e-11, MSUN=1.98892e30, AU=1.495978707e11, PC=3.0857e16 as in closure_2026_12_08/GQS1_gqumond_screen_matter_stability/gqs1.py (rank-one jet diag(h,0,0))"
+  },
+  "q_cylinder": {
+   "value": 0.5,
+   "unit": "dimensionless",
+   "source": "nogo2_core.py (this script), from the committed constants G=6.6743e-11, MSUN=1.98892e30, AU=1.495978707e11, PC=3.0857e16 as in closure_2026_12_08/GQS1_gqumond_screen_matter_stability/gqs1.py"
+  },
+  "q_sphere": {
+   "value": 0.3333333333333333,
+   "unit": "dimensionless",
+   "source": "nogo2_core.py (this script), from the committed constants G=6.6743e-11, MSUN=1.98892e30, AU=1.495978707e11, PC=3.0857e16 as in closure_2026_12_08/GQS1_gqumond_screen_matter_stability/gqs1.py"
+  },
+  "N_of_1": "2 T* W / (3 (T_F+T_host+T*)^3) > 0 always",
+  "N_of_half": "T* W (T_F - T_host - T*)/(6 T_F (T_F+T_host+T*)^3), negative iff T_F < T*+T_host",
+  "M1_rows": [
+   {
+    "footing": "canonical",
+    "T_star_s2": 3.65e-26,
+    "T_F_over_T_star": 0.8164965809277259,
+    "q_c": 0.5266327650783903,
+    "N_sheet": 8.34527915186367e+49,
+    "N_cyl": -4.6952522855110404e+48,
+    "cyl_stable": true
+   },
+   {
+    "footing": "canonical",
+    "T_star_s2": 4.22e-26,
+    "T_F_over_T_star": 0.8164965809277259,
+    "q_c": 0.5266281550239229,
+    "N_sheet": 6.243466550509987e+49,
+    "N_cyl": -3.512080343562872e+48,
+    "cyl_stable": true
+   },
+   {
+    "footing": "alt",
+    "T_star_s2": 2.98e-26,
+    "T_F_over_T_star": 0.816496580927726,
+    "q_c": 0.5266404385328644,
+    "N_sheet": 1.251854817609708e+50,
+    "N_cyl": -7.045376080972433e+48,
+    "cyl_stable": true
+   },
+   {
+    "footing": "alt",
+    "T_star_s2": 3.16e-26,
+    "T_F_over_T_star": 0.816496580927726,
+    "q_c": 0.5266380573675395,
+    "N_sheet": 1.1133322071078171e+50,
+    "N_cyl": -6.265186220324118e+48,
+    "cyl_stable": true
+   }
+  ],
+  "M1_filament_margin": {
+   "T_F_over_T_star": 0.816497,
+   "threshold": 1.0,
+   "margin_in_TF_over_Tstar": 0.18350299999999997,
+   "unit": "dimensionless",
+   "source": "nogo2_core.py (this script), from the committed constants G=6.6743e-11, MSUN=1.98892e30, AU=1.495978707e11, PC=3.0857e16 as in closure_2026_12_08/GQS1_gqumond_screen_matter_stability/gqs1.py"
+  },
+  "T_host_over_T_star": {
+   "canonical_3.65e-26": 0.0002487295592893234,
+   "canonical_4.22e-26": 0.00021513338658910673,
+   "alt_2.98e-26": 0.0003046519769818894,
+   "alt_3.16e-26": 0.0002872983833563387
+  },
+  "record": {
+   "word": "UNSTABLE IN M1 (sheet), everything else stabilised",
+   "t_g_sheet_yr": 46000.0,
+   "t_ff_yr": 319000.0,
+   "ratio": 0.14420062695924765,
+   "source": "GQS1 RESULT.md, canonical T* 3.65e-26"
+  },
+  "lean": "NOGO2.Nq_eq_Nj, NOGO2.sheet_unstable, NOGO2.sphere_stable, NOGO2.cyl_stable, NOGO2.qc_range, NOGO2.N_pos_iff"
+ },
+ "theorem3_reach": {
+  "lemma": "int r^4 W_Q(g_N) dS <= alpha (G M)^2  =>  1-S(r) <= alpha (G M)^2/(r^4 W_Q(g_N(r)))",
+  "asymptotic": "for g_N >> a0: 1-S(r) <= (alpha/2)(r_M/r)^2, r_M = sqrt(G M/a0)",
+  "r_edge": "r_M sqrt(alpha/2)",
+  "r_M": {
+   "canonical": {
+    "m": 1190876253022686.8,
+    "AU": 7960.516065170751,
+    "pc": 0.038593390576617516
+   },
+   "alt": {
+    "m": 1083282733758292.6,
+    "AU": 7241.29781185644,
+    "pc": 0.035106547420627174
+   },
+   "source": "nogo2_core.py (this script), from the committed constants G=6.6743e-11, MSUN=1.98892e30, AU=1.495978707e11, PC=3.0857e16 as in closure_2026_12_08/GQS1_gqumond_screen_matter_stability/gqs1.py"
+  },
+  "r_edge_table": [
+   {
+    "footing": "canonical",
+    "alpha": 1e-05,
+    "line": "PPN gamma 1e-5",
+    "r_edge_AU": 17.800255057700948,
+    "r_edge_over_r_M": 0.00223606797749979,
+    "r_M_over_r_edge": 447.2135954999579
+   },
+   {
+    "footing": "canonical",
+    "alpha": 4.217e-06,
+    "line": "Mars 4.217e-6",
+    "r_edge_AU": 11.559206594151263,
+    "r_edge_over_r_M": 0.001452067491544384,
+    "r_M_over_r_edge": 688.6732234026009
+   },
+   {
+    "footing": "alt",
+    "alpha": 1e-05,
+    "line": "PPN gamma 1e-5",
+    "r_edge_AU": 16.192034152631482,
+    "r_edge_over_r_M": 0.00223606797749979,
+    "r_M_over_r_edge": 447.21359549995793
+   },
+   {
+    "footing": "alt",
+    "alpha": 4.217e-06,
+    "line": "Mars 4.217e-6",
+    "r_edge_AU": 10.514853149188218,
+    "r_edge_over_r_M": 0.001452067491544384,
+    "r_M_over_r_edge": 688.673223402601
+   }
+  ],
+  "cross_check_HSK1_solver": {
+   "alpha_1e-5": 1.001068616422947,
+   "alpha_1e-6": 1.0389514491415914,
+   "alpha_1e-7": 1.003382187147689
+  },
+  "HSK1_solver_AU": {
+   "alpha_1e-5": 17.78,
+   "alpha_1e-6": 5.417,
+   "alpha_1e-7": 1.774,
+   "source": "HSK1 RESULT.md, canonical, 1/m 10 kAU, n 2, R 5623 AU"
+  },
+  "R_threshold_r_M_over_3_AU": {
+   "canonical": 2653.505355056917,
+   "alt": 2413.76593728548
+  },
+  "deficit_vs_R": {
+   "canonical": 149.07119849998597,
+   "alt": 149.071198499986,
+   "unit": "factor in radius"
+  },
+  "passing_screen_half_point_kAU": {
+   "canonical": [
+    12.95,
+    12.34
+   ],
+   "alt": [
+    13.86,
+    13.59
+   ]
+  },
+  "deficit_vs_passing_half_point": {
+   "value": 727.5689645485702,
+   "unit": "factor in radius",
+   "source": "nogo2_core.py (this script), from the committed constants G=6.6743e-11, MSUN=1.98892e30, AU=1.495978707e11, PC=3.0857e16 as in closure_2026_12_08/GQS1_gqumond_screen_matter_stability/gqs1.py"
+  },
+  "alpha_lines": {
+   "PPN_gamma": 1e-05,
+   "Mars_3kAU": 4.217e-06,
+   "source": "HSK1 RESULT.md table"
+  },
+  "HSK1_best_healthy_point": {
+   "1_over_m_kAU": 10,
+   "n": 6,
+   "R_AU": 100,
+   "layer_AU": 17.5,
+   "chi2_7bins": 48.83,
+   "p": 1.3e-05,
+   "Q2_over_Hees": 3.5,
+   "Saturn_row": 0.4,
+   "source": "HSK1 RESULT.md"
+  },
+  "no_converged_solution_reaches_AU": 25.0,
+  "lean": "NOGO2.reach_below_third, NOGO2.reach_deficit_gt"
+ },
+ "cassini_factor_needed": {
+  "ARA2_Q2_s2": {
+   "canonical": 3.19e-26,
+   "alt": 3.58e-26
+  },
+  "Park_bound_s2": 5.2e-27,
+  "ratio": {
+   "canonical": 6.134615384615384,
+   "alt": 6.884615384615384
+  },
+  "unit": "factor of suppression the screen must buy",
+  "in_a0_over_rM": {
+   "canonical": {
+    "ARA2": 0.406,
+    "Park": 0.06615767139640794
+   },
+   "alt": {
+    "ARA2": 0.343,
+    "Park": 0.049797296813500015
+   },
+   "source": "LOCK_ESCAPES.md section 3; ARA2 q2_aqual_new.out"
+  },
+  "L0_route": {
+   "L0": 0.3674,
+   "L0_eff_allowed": 0.06,
+   "factor": 6.123333333333334,
+   "source": "LOCK_ESCAPES.md section 3, ARA3 Amendment 10"
+  },
+  "unit_a0_over_rM_canonical_s2": 7.860010623472968e-26
+ },
+ "counting_lemma": {
+  "order": [
+   "SPARC(153)",
+   "dwarfs(24)",
+   "Pal4",
+   "WB(2-30kAU)",
+   "SS"
+  ],
+  "required_S": [
+   1,
+   1,
+   0,
+   1,
+   0
+  ],
+  "transitions": 3,
+  "patterns_total": 32,
+  "patterns_with_at_most_2_transitions": 22,
+  "gap_Pal4_lower_to_dwarfs_upper_dex": 0.4299999999999997,
+  "gap_Pal4_upper_to_WB_lower_dex": 0.9500000000000028,
+  "source": "ALT1 RESULT.md band table; TVS1_RESULT.md (0.43 dex notch, 0.2 dex theatre line)",
+  "lean": "NOGO2.required_three, NOGO2.two_transition_cannot, NOGO2.one_transition_cannot"
+ },
+ "ledger": {
+  "rows": [
+   {
+    "family": "C5 soft screen, tide key",
+    "T": true,
+    "M": false,
+    "R": true,
+    "count": 2,
+    "source": "GMA1 (ghost, R_T -4.9e7); GQS1 M3 half point 12.95 kAU"
+   },
+   {
+    "family": "generalised QUMOND, trace key",
+    "T": false,
+    "M": false,
+    "R": true,
+    "count": 1,
+    "source": "GQS1 (M1 sheet t_g 4.6e4 yr vs t_ff 3.19e5 yr)"
+   },
+   {
+    "family": "SFA1 filter, SFR1 lift",
+    "T": false,
+    "M": false,
+    "R": true,
+    "count": 1,
+    "source": "SFR1 (no ghost, UNSTABLE exp(k^2 ell^2/2))"
+   },
+   {
+    "family": "nonlocal Deffayet-Woodard",
+    "T": false,
+    "M": false,
+    "R": false,
+    "count": 0,
+    "source": "NLW1 (LAW LOST TODAY, a0 drifts, Cassini fails)"
+   },
+   {
+    "family": "mixed MG-MI (eta)",
+    "T": false,
+    "M": false,
+    "R": false,
+    "count": 0,
+    "source": "MGMI1 (lensing window empty beyond eta=0)"
+   },
+   {
+    "family": "HSK-A value key",
+    "T": false,
+    "M": true,
+    "R": false,
+    "count": 1,
+    "source": "HSK1 (HEALTHY, ROWS FAIL; reach 17.8 AU)"
+   }
+  ],
+  "max": 2,
+  "empty_pairs": [
+   "{T,M}",
+   "{M,R}"
+  ],
+  "realised_pairs": [
+   "{T,R} (C5 tide, not M)",
+   "{M} only (HSK-A)"
+  ],
+  "lean": "NOGO2.ledger_max_two, NOGO2.ledger_attains_two, NOGO2.ledger_one_matter_stable"
+ },
+ "minimal_drop": {
+  "assumption_dropped": "A4: the key is a local, instantaneous function of the fields",
+  "class": "formation-keyed screening: tau_r * dsigma/dt = -(sigma - sigma_eq(rho,Phi)), S = S(sigma)",
+  "limits": {
+   "tau_r -> 0": "HSK-A, excluded by Theorem 3",
+   "tau_r -> oo": "frozen formation label, the TVS1 open item"
+  },
+  "secondary_drop": {
+   "assumption": "A5 (one field sector)",
+   "class": "E1b isotropic split field, two response functions",
+   "price": {
+    "length_ell_pc": [
+     0.3,
+     100.0
+    ],
+    "source": "LOCK_ESCAPES.md section 5, ranked 1"
+   },
+   "length_ell_AU": [
+    61879.89144955123,
+    20626630.48318374
+   ]
+  }
+ },
+ "first_calculation": {
+  "name": "the formation-variable contrast between Pal 4 and the DR4 wide-binary population",
+  "requirement": "Delta = 7.784 * w dex, from logit(0.98)-logit(0.02) = 7.784",
+  "table": {
+   "w_w_0.10": 0.7783640596221253,
+   "w_w_0.15": 1.1675460894331877,
+   "w_w_0.20": 1.5567281192442506,
+   "w_w_0.43": 3.3469654563751385
+  },
+  "logit_span": 7.783640596221252,
+  "kill_condition": "contrast < 1.557 dex (factor 36) at w = 0.2 dex",
+  "confirm_condition": "contrast >= 1.557 dex at w <= 0.2 dex in a variable that is not the local density",
+  "source": "nogo2_core.py (this script), from the committed constants G=6.6743e-11, MSUN=1.98892e30, AU=1.495978707e11, PC=3.0857e16 as in closure_2026_12_08/GQS1_gqumond_screen_matter_stability/gqs1.py"
+ }
+}

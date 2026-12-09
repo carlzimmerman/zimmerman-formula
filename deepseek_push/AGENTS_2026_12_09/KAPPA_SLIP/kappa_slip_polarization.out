@@ -1,0 +1,81 @@
+============================================================================================
+KAPPA_SLIP 2 -- the stress of the polarized cold component
+============================================================================================
+
+(a) The divergence-only polarization:  L = -(gamma/2)(D_i P^i)^2
+  Theta = D_iP^i = -3*P(r)*Derivative(Psi(r), r) + Derivative(P(r), r) + 2*P(r)/r   (the charge density)
+  conformal variation -> T^i_i - [(3/2)g Th^2 + 3g Th'P + 9g Th Psi'P] = 0
+      T^i_i = (3/2) gamma Theta^2 + 3 gamma Theta' P + 9 gamma Theta Psi' P
+      leading order (flat slice, Psi'=0, Theta'P small): T^i_i = (3/2) gamma Theta^2
+  3 Pbar / (gamma Theta^2) -> 3/2 ; rho_P = gamma Theta^2/2 ; w = Pbar/rho_P -> 1
+  So the polarization is a STIFF (w=1) fluid at leading order, with a
+  configuration-dependent traceless part.  The traceless part is NOT an
+  independent source: the trace equation fixes Sigma = 12 pi G lap^-1(Pbar), and
+  the traceless equation then DETERMINES pi_ij.  A 'pure anisotropic stress with
+  zero trace' is inconsistent in a static sphere (Sigma=0 forces pi=0).
+
+(b) Magnitudes of the two framework sectors
+  reference galaxy M = 1e11 Msun, a0 = 9.3603e-11 (canonical):
+    v_flat^2/c^2 = g r/c^2 = 3.9221e-07   (v_flat = 188 km/s)
+  polarization (stiff):  P_P/rho_tot ~ c_s^2/c^2 = (0.60 km/s)^2/c^2 = 4.006e-12
+  polarization cross term with the cosmological charge: 3 P_P/rho_tot = 1.202e-11
+  khronon J_x (second order): |3Pbar/rho_tot| = O(g r/c^2) = O(v_flat^2/c^2)
+    -> |eps_J| ~ 2.0e-07 to 9.8e-07 (canonical), 2.2e-07 to 1.1e-06 (alt);
+       the O(1) coefficient and sign need the constraint reaction and are not pinned here
+  => eps_total <= ~1e-6;  kappa = 1/(1+eps) = 1 - O(1e-6)
+  The polarization's contribution is ~1e-11 and the khronon's residual slip is
+  second order, O(1e-7).  At the LINEAR order where the channel count is defined
+  every sector's spatial stress is quadratic in the first-order fields, so it
+  vanishes identically and the engaged rank is exactly 1.
+
+(c) The elastic solid
+  static equilibrium: sigma ~ rho g R = rho Phi  (independent of mu)
+  strain needed: eps = sigma/mu = rho Phi/mu = Phi/c_shear^2
+  shear-wave speed bound c_shear <= c  ->  sigma/(rho c^2) = Phi = 3.9e-07
+  So the elastic stress a galaxy's own gravity induces is post-Newtonian for
+  EVERY causal solid: sigma/(rho c^2) = Phi ~ 1e-6.  sigma ~ rho c^2 needs a
+  PRE-STRESS (strain ~ 1 at mu ~ rho c^2), i.e. a new dimensionful input.
+  Pure shear (w = 0) is worse than small: with Pbar = 0 the trace equation gives
+  lap(Sigma) = 0 -> Sigma = 0, and the traceless equation then forces pi_ij = 0.
+  A static w=0 medium cannot carry a shear at all.
+  lap(Sigma)=0 with Sigma -> 0 at infinity: Eq(s(rr), C1 + C2/rr)  -> Sigma = 0, then pi_ij = 0.
+
+(d) The spatial vector polarization
+  A Proca-type spatial vector A_i contributes a first-order stress only with a
+  BACKGROUND value <A_i> != 0:  T^i_j = m^2 A_i A^j + ...  A perturbation alone
+  gives T^i_j = O(A^2) = second order.
+  A background spatial vector breaks isotropy and meets the capstone's
+  preferred-frame pincer: alpha_1 = -2(K_B + 2) = O(1) for the AeST vector tuned
+  to carry the response, against the Solar-System bound |alpha_1| < 1e-4.  The
+  framework's own khronon alpha_1 is screened to <= 3.6e-10 (X15) on the screened
+  branch; that screening does not protect a NEW background vector.
+  |alpha_1| bound                     = 1.0e-04
+  vector route alpha_1 (capstone)     = O(1)  -> 1e+04x the bound
+  framework khronon residual (X15)    = 3.6e-10 -> 3.6e-06 of the bound
+
+(e) The two-component field
+  Two gradients chi, psi give T_ij ~ d_i chi d_j psi + ...; both gradients are
+  O(first order) in a static galactic field, so the anisotropic stress is
+  quadratic (second order) -> rank 1.  The routes that make it first order:
+    - a light scalar potential (V' delta phi ~ rho): a Brans-Dicke/f(R)-type
+      scalar-tensor theory.  Its slip is first order, and the capstone's
+      loophole 1 applies (a conformal coupling cannot cancel a source-dependent
+      slip universally); it also needs a second field, outside rule 1's one
+      clock + polarization.
+    - a background gradient ("wind"): breaks isotropy -> alpha_1 / CMB dipole.
+  A second conserved charge is forbidden by rule 2 ([Q02]: one conserved
+  current).  A complex scalar keeps one charge, but its stress is still
+  quadratic in the gradients -> second order.
+
+  SUMMARY OF THE COLD-SECTOR CARRIERS
+  carrier                     first-order spatial trace?       engaged rank   eps
+  -----------------------------------------------------------------------------------
+  v3s divergence-only P       no  (T^i_j = O(Theta^2))             1           ~1e-11
+  khronon J_x (adopted)       no  (T^i_j = O(A^2), second order)   1           O(1e-7) 2nd order
+  elastic solid, w=0          no  (Pbar=0 -> shear forced to 0)    1           0
+  elastic solid, pre-stress   only with a new scale                 2           1 (if tuned)
+  spatial vector              only with a background A_i           2 (alpha_1 dead)
+  two-component               no  (gradients are quadratic)        1           <=1e-6
+  light scalar (2nd field)    yes (Brans-Dicke)                    2           1 (conformal wall)
+
+KAPPA_SLIP 2 COMPLETE.

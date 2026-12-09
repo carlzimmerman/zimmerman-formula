@@ -1,0 +1,87 @@
+========================================================================================
+PART A -- the linearized static Einstein equations (exact, symbolic)
+========================================================================================
+  G^t_t + 2 lap(Psi)             = 0
+  G^k_k - 2 lap(Phi-Psi)         = 0
+  G^r_r - G^th_th - (f'/r - f'') = 0
+  control: the same exact G formula returns G^mu_nu = 0 for the Schwarzschild exterior
+           (isotropic coordinates; max |G| over 9 numeric points = 6.18e-17)
+           -- the identities are not an artefact of the linearisation
+
+  With T^t_t = -rho, T^i_j = p delta^i_j + pi^i_j, pi^r_r - pi^th_th = Pi_s:
+     (00)        lap(Psi) = 4 pi G rho
+     (trace)     lap(f)   = 12 pi G p          [3p is the spatial trace]
+     (traceless) f'/r - f'' = 8 pi G Pi_s      [pi is traceless; p does not enter]
+  For a PERFECT fluid (Pi_s = 0) the traceless line gives f = 0: Phi = Psi, gamma = 1.
+  The slip is sourced only by the anisotropic stress.
+
+========================================================================================
+PART B -- a static Fourier mode: the exact O(1) factors and the static-consistency line
+========================================================================================
+  G^t_t = 2*Psi0*k**2   (k along z)
+  G^z_z - G^y_y = k**2*(Phi0 - Psi0)
+  G^i_i = 2*k**2*(-Phi0 + Psi0)
+
+  k^2 Psi = 4 pi G rho
+  k^2 (Phi-Psi) = 8 pi G Pi_s                (traceless: pi^z_z - pi^y_y = Pi_s)
+  k^2 (Phi-Psi) = -12 pi G p                 (trace)
+  => STATIC CONSISTENCY:  p = -(2/3) Pi_s.
+  A POSITIVE anisotropic stress (a two-stream: p = +Pi_s/3) cannot be a static source;
+  the equilibrium (anisotropic TOV) equation for a positive density forces Pi_s < 0.
+  So the rank-2 two-fluid configuration is either non-static (the relative flow decays)
+  or not dust.  This does not change the SIZE: the slip is 2 eps Phi in every case.
+
+  The slip fraction and the lensing mass shift follow algebraically:
+     (Phi-Psi)/Phi = 2 Pi_s/(rho c^2) = 2 eps
+     M_lens/M_dyn   = 1 -+ eps          (the sign follows the sign of Pi_s)
+  i.e. the SAME eps that sets the channel coefficient sets the lensing shift.
+
+========================================================================================
+PART C -- the lensing constraints
+========================================================================================
+  (1) the framework's OWN lensing=dynamics prediction, |M_lens/M_dyn - 1|:
+      30 kpc: <= 1.1e-05  100 kpc: <= 2.8e-05  310 kpc: <= 6.5e-05  2600 kpc: <= 1.9e-04
+      eps = 1e-06: shift = 1.000e-06  -> within: True
+      eps = 1e-05: shift = 1.000e-05  -> within: True
+      eps = 5e-01: shift = 5.000e-01  -> within: False
+  (2) the frozen D1 line (KiDS isolated lenses): A_pred = M_lens/M_dyn
+      the static-consistency sign is a tension (Pi_s < 0) -> a lensing EXCESS, A_pred = 1 + eps;
+      the deficit sign is carried beside it so the reading does not depend on the sign.
+      eps = 1e-06 canonical excess : A_pred = 1.000001 vs 1.129 +- 0.206  -> 0.63 sigma  (FAIL line 2.0)
+      eps = 1e-06 canonical deficit: A_pred = 0.999999 vs 1.129 +- 0.206  -> 0.63 sigma  (FAIL line 2.0)
+      eps = 1e-06 alt       excess : A_pred = 1.000001 vs 1.035 +- 0.187  -> 0.19 sigma  (FAIL line 2.0)
+      eps = 1e-06 alt       deficit: A_pred = 0.999999 vs 1.035 +- 0.187  -> 0.19 sigma  (FAIL line 2.0)
+      eps = 1e-05 canonical excess : A_pred = 1.000010 vs 1.129 +- 0.206  -> 0.63 sigma  (FAIL line 2.0)
+      eps = 1e-05 canonical deficit: A_pred = 0.999990 vs 1.129 +- 0.206  -> 0.63 sigma  (FAIL line 2.0)
+      eps = 1e-05 alt       excess : A_pred = 1.000010 vs 1.035 +- 0.187  -> 0.19 sigma  (FAIL line 2.0)
+      eps = 1e-05 alt       deficit: A_pred = 0.999990 vs 1.035 +- 0.187  -> 0.19 sigma  (FAIL line 2.0)
+      eps = 5e-01 canonical excess : A_pred = 1.500000 vs 1.129 +- 0.206  -> 1.80 sigma  (FAIL line 2.0)
+      eps = 5e-01 canonical deficit: A_pred = 0.500000 vs 1.129 +- 0.206  -> 3.05 sigma  (FAIL line 2.0)
+      eps = 5e-01 alt       excess : A_pred = 1.500000 vs 1.035 +- 0.187  -> 2.49 sigma  (FAIL line 2.0)
+      eps = 5e-01 alt       deficit: A_pred = 0.500000 vs 1.035 +- 0.187  -> 2.86 sigma  (FAIL line 2.0)
+      (the 50% case is 1.8 sigma / 2.5 sigma on canonical / alt: the frozen D1 line fails on alt
+       and sits below the line on canonical.  The DECISIVE lines at eps = 0.5 are (1) the
+       framework's own 6.5e-5 prediction and (3) the KiDS rail, not D1.)
+  (3) KiDS-1000 lensing RAR rail (MGMI1 L3): 0.015 dex/point -> Delta chi^2 = +8.84 (canonical)
+      against the line Delta chi^2 <= 4.  A fractional shift eps is log10(1-eps) dex;
+      scaling the rail's own response:
+      eps = 1e-06: shift = 4.343e-07 dex -> Delta chi^2 ~ 7.410e-09  (line 4)
+      eps = 5e-01: shift = 3.010e-01 dex -> Delta chi^2 ~ 3.560e+03  (line 4)
+      (the 1e-6 case is far inside; the 0.5 case is excluded by orders of magnitude)
+      NOTE: the scaling is an estimate; the frozen lines are (1) and (2).
+
+  committed precedent: a v^2/c^2 anisotropic stress gives median |Phi-Psi|/Phi = 4.0e-08 and passes lensing at M_dyn/M_lens = 1.00 vs 1.02 (L68 E1a/E1b).  This is exactly the cold two-fluid regime:
+  a small slip, a good gamma = 1, and NO second-channel count (the slip is 1e-8 of Phi).
+
+========================================================================================
+PART D -- GW170817 and the PPN preferred-frame parameter
+========================================================================================
+  GW170817: a two-fluid sector couples to the metric only (rule 1) through its stress-energy;
+  it adds no derivative coupling of the metric to a new field and no second null cone.
+  The graviton sector is the Einstein-Hilbert metric: c_T = c exactly.
+      |c_GW/c - 1| predicted = 0 ; bound (-3e-15, +7e-16) -> PASS
+  alpha_1: the sector carries no vector condensate and no preferred-frame coupling in the
+  gravitational action; it adds nothing to alpha_1.  The framework's clock-sector alpha_1 is
+  unchanged by the addition.  Bound |alpha_1| < 1e-04 (L14) -> PASS (no new term).
+  => GW170817 and alpha_1 are NOT the killers of the two-fluid route.  The killers are the
+     channel coefficient (kappa stays 1) and, for the O(1) variant, the lensing=dynamics row.

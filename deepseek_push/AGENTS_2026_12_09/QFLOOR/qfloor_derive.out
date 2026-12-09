@@ -1,0 +1,40 @@
+K1  chi - phi_N/(1-u) = 0 ; Phi - (1+mF^2) phi_N/(1-u)^2 = 0 -> PASS
+K3a  Pi = -k^2(mF^2 chi + u Phi) on the solution = rho*(-F2*m - u)/(u**2 - 2*u + 1) ; equals -k^2(Phi-chi): True
+K3a  Pi/rho = (-F2*m - u)/(u**2 - 2*u + 1)   (u=0: minus the filtered phantom density)
+K3b  spherical: Pi = (1/r^2) d/dr[r^2 (Phi'-chi')] with chi'=phi_N'/(1-u), Phi'=chi'(1+m)/(1-u):
+     Pi = (m + u)*(r*Derivative(phi_N(r), (r, 2)) + 2*Derivative(phi_N(r), r))/(r*(u - 1)**2)
+     +(m+u) Delta(phi_N)/(1-u)^2 = (m + u)*(r*Derivative(phi_N(r), (r, 2)) + 2*Derivative(phi_N(r), r))/(r*(u - 1)**2)
+     residual = 0 (identically zero?  True )
+K3b  in the lobe (no baryons: Delta phi_N = 0) both vanish; with a source they agree term by term to O(u).
+T1   Phi with a floored charge = chi - G(Pi)/k^2; law residual Phi/phi_N - (1+mF^2)/(1-u)^2 = -(rho*(F2*m + 1) + (rho + (u - 1)*G(-rho*(F2*m + u)/(u**2 - 2*u + 1)))*(u - 1))/(rho*(u - 1)**2)
+T1   = -(G(Pi) - Pi)/rho  ? True
+T2   family G=(1+a)Pi+b|Pi|+c: (1-u)^2 x residual = -(-F2*a*m*rho - F2*b*m*rho*sigma - a*rho*u - b*rho*sigma*u + c*u**2 - 2*c*u + c)/rho
+T2   d/d(m) of (1-u)^2 x residual = F2*(a + b*sigma)
+T2   exact for every m, F^2, sigma  <=>  a=0, b=0, c=0  (the m-coefficient is 1+a+b sigma, the constant is -c/rho*k^2)
+T2   solve: a=0,b=0,c=0 : [(0, 0, 0)]
+T3   no floor      (a=b=c=0): Phi/phi_N = (F2*m + 1)/(u**2 - 2*u + 1)  (the law)
+T3   clipping      (a=-1/2,b=1/2,c=0), Pi>0: (F2*m + 1)/(u**2 - 2*u + 1)   Pi<0: -1/(u - 1)
+T3   alpha-rescale (a=lam,b=0,c=0): (F2*lam*m + F2*m + lam*u + 1)/(u**2 - 2*u + 1)
+T3   offset only   (a=0,b=0,c=C): (-C*u**2 + 2*C*u - C + F2*m*rho + rho)/(rho*(u**2 - 2*u + 1)) ; extra field = -C/k^2 -> -C r^2/6 (a uniform density C)
+R1   a floor has G'(Pi)=1+a+b sigma; linearising about a background charge Pi_bg:
+     the perturbed law's boost coefficient is (1+a+b sigma) x mF^2 instead of mF^2.
+     clipping (a=-1/2,b=1/2): G' = 1 for Pi>0 and 0 for Pi<0 -> NO BOOST in the lobe.
+R2   smooth completion G_eps=(Pi+sqrt(Pi^2+eps^2))/2: G' = (1/2)(1+Pi/sqrt(Pi^2+eps^2)) in [0,1],
+     -> at Pi = 0 the boost is halved; the deviation from 1 is O(1) on |Pi| <~ eps.
+FQ1  f(Q), Q-1 = -Phi + p, p = xidot + (1/2)|grad xi|^2:
+     background:  -f1' Phi + (f1''/2) Phi^2  -> uniform source f1' = f1p , mass f1'' = f1pp
+     quadratic:   f1' p - f1'' Phi p          -> coefficient of |grad xi|^2 = -(Phi*f1pp - f1p)/2
+     a stiffness that lifts the charge by Delta needs f1'/2 = -Delta/2 (f1' = -Delta, f1'' negligible);
+     the same f1' is a uniform source -f1' = +Delta.  Stiffness and offset are the same coefficient:
+     no choice inside the Q class buys the floor without the uniform density.
+FQ2  any term quadratic in xi vanishes at xi=0 and so does not enter the Phi/chi static equations at all:
+     a coefficient that is a functional of the background (e.g. |Pi| theta(-Pi)) is law-exact,
+     but it is not the expansion of any local f(Q): no local term carries that coefficient.
+K4   EFE pattern rho~ = A (1-3mu^2), A<0:  int g dmu = 0 ; int g P2 dmu = -4/5
+K4   clipped (kept rho~>0, i.e. g<0):  J0 = int g+ dmu = -4*sqrt(3)/9 ; J2 = int g+ P2 dmu = -4/5 + 8*sqrt(3)/45
+K4   l=2 survives J2/I2 = 1 - 2*sqrt(3)/9 = 0.6150998205402495 ; spurious l=0  J0/I2 = 0.9622504486493763 ; band solid angle fraction = 0.5773502691896257
+K2   u=0, F=1: chi = phi_N, Phi = (1+m) phi_N (= phi_N nu at linear order): PASS
+
+exact members of the family: 1 (identity a=b=c=0 only) ; exact members that floor: 0
+MUTATE check (exactness dropped): clipping bounds the lobe; clipped Q2/carrier = 0.6151 ; clipped Q2 alt = 0.1890 x Park (< 1: True)
+WORD: NO FLOOR KEEPS THE LAW EXACT

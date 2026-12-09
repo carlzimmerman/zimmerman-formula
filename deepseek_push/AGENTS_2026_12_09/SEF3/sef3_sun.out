@@ -1,0 +1,46 @@
+== Control: reproduce RGT1's G1 at u = 0 ==
+  [canonical] T_zz template -2.2765e-27, S' -2.6761e-27 s^-2; template 0.6567 x Park, S' 0.7719 x Park, total 1.4286 x Park = 0.8254 x Hees
+  [alt] T_zz template -2.5818e-27, S' -2.9730e-27 s^-2; template 0.7447 x Park, S' 0.8576 x Park, total 1.6023 x Park = 0.9258 x Hees
+  C_RGT1: max relative deviation from RGT1's stored (0.657/0.745, 0.772/0.857, 1.428/1.602) = 7.12e-04 (line 2 %) -> PASS
+
+== The cross term at the window's u values (arguments shifted by 1/(1-u)) ==
+  [canonical] u = 0: template 0.656669, S' 0.771943, total 1.428613 x Park
+  [canonical] u = 1e-06: template 0.656669, S' 0.771944, total 1.428613 x Park
+  [canonical] u = 5e-06: template 0.656668, S' 0.771944, total 1.428612 x Park
+  [canonical] u = 1.25e-05: template 0.656667, S' 0.771944, total 1.428611 x Park
+  [canonical] u = 0.0001: template 0.656651, S' 0.771950, total 1.428601 x Park
+  [canonical] u = 0.01: template 0.654851, S' 0.772657, total 1.427508 x Park
+  [canonical] change 0 -> 1.25e-5 (the window's top): total -1.45e-06 x Park (-1.02e-04 %)
+  [alt] u = 0: template 0.744739, S' 0.857610, total 1.602349 x Park
+  [alt] u = 1e-06: template 0.744738, S' 0.857610, total 1.602349 x Park
+  [alt] u = 5e-06: template 0.744738, S' 0.857611, total 1.602349 x Park
+  [alt] u = 1.25e-05: template 0.744736, S' 0.857612, total 1.602348 x Park
+  [alt] u = 0.0001: template 0.744721, S' 0.857624, total 1.602345 x Park
+  [alt] u = 0.01: template 0.742959, S' 0.858894, total 1.601853 x Park
+  [alt] change 0 -> 1.25e-5 (the window's top): total -4.91e-07 x Park (-3.06e-05 %)
+
+== Control C_SIGN: the S' sign flipped (RGT1's MUTATE) ==
+  [canonical] S' opposed: total 0.1153 x Park (RGT1 MUTATE stores 0.115 / 0.113) -> PASS
+  [alt] S' opposed: total 0.1129 x Park (RGT1 MUTATE stores 0.115 / 0.113) -> PASS
+
+== What u would be needed for total <= 1 x Park (arguments shifted by 1/(1-u)) ==
+  [canonical] roots of total = 1: ['0.7412'];  min total 0.6350 at u +0.900
+        total at u = -0.5, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.5, 0.8: 1.4302, 1.4401, 1.4367, 1.4286, 1.4146, 1.3931, 1.3621, 1.2587, 0.8945
+  [alt] roots of total = 1: ['0.8237'];  min total 0.7584 at u +0.900
+        total at u = -0.5, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.5, 0.8: 1.5711, 1.6008, 1.6040, 1.6023, 1.5944, 1.5784, 1.5520, 1.4525, 1.0574
+
+== The u(x) that would cancel the S' term exactly (Sun) ==
+  [canonical] u_req(r) over 1e3-1e5 AU: min +5.3523e-05, median +4.5077e-01, max +1.2750e+02; spread 6.38 dex; u_req(2e3 AU) +7.6543e-04, u_req(1e4 AU) +4.4713e-01
+  [alt] u_req(r) over 1e3-1e5 AU: min +6.3947e-05, median +4.7924e-01, max +1.3509e+02; spread 6.32 dex; u_req(2e3 AU) +9.0021e-04, u_req(1e4 AU) +4.7538e-01
+
+== Wide binary: the S' l=0 push and the u it would need ==
+  [canonical] RGT1 stored S' push / g_N at 5, 12, 20, 30 kAU: -0.0200, -0.6000, -3.3000, -9.5000; u needed: +0.0100, +0.3000, +1.6500, +4.7500
+        this lane, M1: -0.0452, -1.8019, -8.9149, -23.8085; u needed: +0.0226, +0.9010, +4.4574, +11.9042
+        with the cross term at u = 1.25e-5: -0.045151, -1.801919, -8.914871, -23.808532
+        this lane, pair_1.5Msun_r3d: -0.0090, -0.2807, -2.0549, -6.9504; u needed: +0.0045, +0.1403, +1.0275, +3.4752
+        with the cross term at u = 1.25e-5: -0.009013, -0.280685, -2.054900, -6.950414
+  [alt] RGT1 stored S' push / g_N at 5, 12, 20, 30 kAU: -0.0200, -0.6000, -3.3000, -9.5000; u needed: +0.0100, +0.3000, +1.6500, +4.7500
+        this lane, M1: -0.0503, -1.9120, -9.4462, -25.2248; u needed: +0.0251, +0.9560, +4.7231, +12.6124
+        with the cross term at u = 1.25e-5: -0.050258, -1.912001, -9.446214, -25.224857
+        this lane, pair_1.5Msun_r3d: -0.0104, -0.3008, -2.1797, -7.3649; u needed: +0.0052, +0.1504, +1.0898, +3.6824
+        with the cross term at u = 1.25e-5: -0.010409, -0.300752, -2.179658, -7.364897

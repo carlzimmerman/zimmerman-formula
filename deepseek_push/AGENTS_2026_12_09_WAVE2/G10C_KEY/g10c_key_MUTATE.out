@@ -1,0 +1,283 @@
+========================================================================================================
+G10C_KEY: does any <= 2-parameter key suppress the law's boost in the 105 HUDs and spare SPARC?
+========================================================================================================
+
+0. BASELINE ON THE COMMITTED CHAINS (reproduced before any key is fitted)
+
+   HUD 105, HIW1 central (row by row)        canonical -0.6466    alt -0.6862    record -0.647 / -0.686
+   HUD 105, Durbala chain (cross-check)      canonical -0.6299                   (chain median, not the row)
+   HUD b/a < 0.5 fifth, Durbala chain         canonical -0.6640  n 23  median i 78.1   record -0.664, n 23
+   SPARC all            n 153            canonical -0.0031    alt -0.0404    record -0.003
+   SPARC i60            n  87            canonical +0.0171    alt -0.0183    record +0.017
+   SPARC faint          n  17            canonical -0.0685    alt -0.1057    record -0.068
+   SPARC gasrich        n  31            canonical +0.0171    alt -0.0192    record +0.017
+   SPARC gasrich_faint  n  23            canonical -0.0131    alt -0.0504    record -0.013
+
+   The law's own lever arm, nu = gl(y)/y (5/25/50/75/95 pct):
+      HUD 105                 4.24  5.62  6.73  8.75 10.19
+      SPARC all               1.95  3.30  4.30  5.30  6.99
+      SPARC faint quartile    3.69  4.87  5.60  5.93  8.26
+      SPARC gas-rich i60      4.06  4.92  5.54  6.40  8.85
+   At the 105's own demanded S = 0.092, the same suppression moves the 105 median by 0.644 dex
+   and the SPARC faint quartile by 0.595 dex: transmission ratio 0.92.
+
+1. WHERE THE 105 SIT AND WHERE SPARC SITS, IN EACH KEY
+
+   key             sample             5 / 25 / 50 / 75 / 95 pct of log10(key)
+   f_gas           HUD 105              0.71   0.79   0.84   0.89   0.93
+   f_gas           SPARC all            0.07   0.19   0.44   0.68   0.85
+   f_gas           SPARC faint q.       0.24   0.70   0.77   0.84   0.93
+   f_gas           SPARC gas-rich i60   0.60   0.67   0.74   0.83   0.93
+      (gas mass fraction Mgas/(Mgas+Mstar))
+   Sigma_b         HUD 105              7.01   7.15   7.40   7.57   7.84
+   Sigma_b         SPARC all            7.33   7.64   8.06   8.59   9.10
+   Sigma_b         SPARC faint q.       7.10   7.34   7.58   7.89   8.82
+   Sigma_b         SPARC gas-rich i60   7.28   7.41   7.67   7.92   8.49
+      (baryonic surface density at r_half [Msun/kpc2])
+   j_b             HUD 105              1.50   1.74   1.98   2.17   2.41
+   j_b             SPARC all            1.41   2.13   2.48   2.89   3.34
+   j_b             SPARC faint q.       1.16   1.46   1.98   2.32   2.60
+   j_b             SPARC gas-rich i60   1.19   1.73   2.04   2.37   2.52
+      (specific angular momentum V*r_half [kpc km/s])
+   f_gas*Sigma_b   HUD 105              6.83   7.06   7.33   7.52   7.81
+   f_gas*Sigma_b   SPARC all            7.08   7.34   7.61   7.91   8.41
+   f_gas*Sigma_b   SPARC faint q.       6.90   7.20   7.38   7.72   8.17
+   f_gas*Sigma_b   SPARC gas-rich i60   7.10   7.31   7.57   7.79   8.37
+      (gas surface density [Msun/kpc2])
+   f_gas/Sigma_b   HUD 105             -0.88  -0.64  -0.48  -0.28  -0.09
+   f_gas/Sigma_b   SPARC all           -3.06  -2.30  -1.38  -0.86  -0.44
+   f_gas/Sigma_b   SPARC faint q.      -2.56  -0.98  -0.65  -0.48  -0.29
+   f_gas/Sigma_b   SPARC gas-rich i60  -1.58  -1.07  -0.79  -0.56  -0.41
+      (gas fraction per unit Sigma_b (dimensionless))
+   j_b*Sigma_b     HUD 105              1.73   2.05   2.33   2.60   2.90
+   j_b*Sigma_b     SPARC all            2.05   2.94   3.37   4.51   4.99
+   j_b*Sigma_b     SPARC faint q.       1.30   2.14   2.59   2.79   4.24
+   j_b*Sigma_b     SPARC gas-rich i60   1.78   2.37   2.68   3.08   3.43
+      (j_b x Sigma_b (dimensionless combination))
+   V_rot           HUD 105              1.18   1.32   1.48   1.62   1.80
+   V_rot           SPARC all            1.50   1.86   2.02   2.25   2.42
+   V_rot           SPARC faint q.       1.16   1.58   1.74   1.82   2.19
+   V_rot           SPARC gas-rich i60   1.41   1.72   1.79   1.91   2.02
+      (rotation speed [km/s]; beyond the brief, kept as a diagnostic)
+
+2. CAN THE KEY TELL THEM APART AT ALL?  AUC of 'this object is a 105 HUD' from the key alone
+   0.5 = no information, 1.0 = perfect separation (folded: either tail counts)
+
+   key             vs SPARC all   vs faint q.    vs gas-rich    KS p (all)    
+   f_gas           0.908          0.713          0.735          3.3e-33       
+   Sigma_b         0.870          0.672          0.764          1.7e-21       
+   j_b             0.796          0.519          0.549          1.0e-18       
+   f_gas*Sigma_b   0.738          0.601          0.712          1.5e-07       
+   f_gas/Sigma_b   0.915          0.715          0.806          2.8e-31       
+   j_b*Sigma_b     0.879          0.593          0.733          3.3e-31       
+   V_rot           0.930          0.738          0.856          1.3e-35       
+
+3. THE NECESSARY CONDITION (no functional form assumed)
+
+   For any S monotone in the key, A = {S <= 0.10} is an interval of the key.  The 105 median
+   must rise 0.547 dex (canonical) to reach the -0.10 line, so at least 53 of the 105 must be in A
+   with S <= 0.10.  Minimum collateral over EVERY interval of every key (exhaustive search):
+
+   key             >=53/105 suppressed      >=84/105                 all 105/105             
+   f_gas           3/17 faint, 6/31 gas     7/17, 11/31              14/17, 26/31            
+   Sigma_b         5/17 faint, 8/31 gas     9/17, 15/31              14/17, 25/31            
+   j_b             2/17 faint, 7/31 gas     5/17, 14/31              12/17, 26/31            
+   f_gas*Sigma_b   5/17 faint, 12/31 gas    11/17, 17/31             14/17, 27/31            
+   f_gas/Sigma_b   5/17 faint, 5/31 gas     9/17, 11/31              14/17, 22/31            
+   j_b*Sigma_b     4/17 faint, 6/31 gas     9/17, 14/31              14/17, 26/31            
+   V_rot           2/17 faint, 2/31 gas     4/17, 5/31               15/17, 31/31            
+
+   Read: any key sharp enough to turn off half the 105 also turns off a large slice of SPARC's
+   faint quartile and of its gas-rich rows.  That is a property of the samples, not of S.
+
+4. THE SHARPNESS THE KEY WOULD NEED
+
+   A key is a function of a MEASURED quantity, so its transition cannot be sharper than the
+   measurement error in that quantity.  sigma(log key), median over the 105 + 153 rows
+   (Mstar factor 2; r_h 25 %; W50 error):
+
+      f_gas      sigma = 0.047 dex (105)  /  0.167 dex (SPARC)
+      Sigma_b    sigma = 0.361 dex (105)  /  0.361 dex (SPARC)
+      j_b        sigma = 0.162 dex (105)  /  0.180 dex (SPARC)
+      (the composite keys inherit the larger of their parts)
+
+   Lane criteria for 'a key works' (declared here, before the numbers):
+     W1  the 105 median reaches the -0.10 line;
+     W2  SPARC all / i60 / faint quartile / gas-rich medians stay inside their record CIs;
+     W3  the induced displacement's rms over SPARC is <= 0.034 dex = sqrt(0.0660^2 - 0.0563^2),
+         i.e. the key can be added in quadrature to the record's G10a rms and stay inside the
+         G10a line.  (Estimate, not a re-grade of G10a: this chain's own outer-three-radius rms
+         is 0.1399, a different statistic.)
+
+   key             foot  sigma    p_floor   w_floor   med105   faint     gas      rms add  W2      W3      W1    
+   f_gas           can   0.167    26.3      0.167       -0.096   +0.186   +0.186    0.000 FAIL:all,faint,gasrich pass     pass  
+   f_gas           alt   0.167    26.3      0.167       -0.096   +0.173   +0.158    0.000 FAIL:all,faint,gasrich pass     pass  
+   Sigma_b         can   0.361    12.2      0.361       -0.097   +0.502   +0.682    0.000 FAIL:all,i60,faint,gasrich pass     pass  
+   Sigma_b         alt   0.361    12.2      0.361       -0.101   +0.498   +0.682    0.000 FAIL:all,i60,faint,gasrich pass     FAIL  
+   j_b             can   0.180    24.4      0.180       -0.104   +0.203   +0.610    0.000 FAIL:all,i60,faint,gasrich pass     FAIL  
+   j_b             alt   0.180    24.4      0.180       -0.101   +0.203   +0.610    0.000 FAIL:all,i60,faint,gasrich pass     FAIL  
+   f_gas*Sigma_b   can   0.361    12.2      0.361       -0.103   +0.482   +0.678    0.000 FAIL:all,i60,faint,gasrich pass     FAIL  
+   f_gas*Sigma_b   alt   0.361    12.2      0.361       -0.097   +0.494   +0.678    0.000 FAIL:all,i60,faint,gasrich pass     pass  
+   f_gas/Sigma_b   can   0.361    12.2      0.361       -0.100   +0.032   +0.056    0.000 FAIL:faint pass     pass  
+   f_gas/Sigma_b   alt   0.361    12.2      0.361       -0.099   +0.002   +0.027    0.000 FAIL:all,faint pass     pass  
+   j_b*Sigma_b     can   0.361    12.2      0.361       -0.102   +0.524   +0.686    0.000 FAIL:all,i60,faint,gasrich pass     FAIL  
+   j_b*Sigma_b     alt   0.361    12.2      0.361       -0.094   +0.531   +0.686    0.000 FAIL:all,i60,faint,gasrich pass     pass  
+   V_rot           can   0.050    87.9      0.050       -0.084   +0.643   +0.748    0.000 FAIL:all,i60,faint,gasrich pass     pass  
+   V_rot           alt   0.050    87.9      0.050       -0.102   +0.643   +0.748    0.000 FAIL:all,i60,faint,gasrich pass     FAIL  
+
+   med105 / faint / gas are the medians at the sharpest transition the measurement allows, with
+   u0 chosen to bring the 105 as close to the line as that sharpness permits.
+
+   The ceiling of the whole family under the record's OWN median constraints (W1+W2):
+   for every (p, u0) on the grid, the largest 105 median that keeps SPARC's four medians
+   inside their record CIs.  That is the most repair ANY member can deliver without moving a
+   graded SPARC word; the rms column then says whether W3 survives it.
+
+   key             foot  p         w         med105    faint    gas       rms add   W1+W3   
+   f_gas           can   1024      0.004       -0.189    -0.013    +0.083    0.000 neither
+   f_gas           alt   1024      0.004       -0.216    -0.050    +0.045    0.000 neither
+   Sigma_b         can   2         2.197       -0.638    -0.059    +0.033    0.000 neither
+   Sigma_b         alt   2         2.197       -0.675    -0.098    -0.005    0.000 neither
+   j_b             can   2         2.197       -0.629    -0.043    +0.030    0.000 neither
+   j_b             alt   2         2.197       -0.667    -0.085    -0.009    0.000 neither
+   f_gas*Sigma_b   can   2         2.197       -0.624    -0.048    +0.046    0.000 neither
+   f_gas*Sigma_b   alt   2         2.197       -0.663    -0.087    +0.006    0.000 neither
+   f_gas/Sigma_b   can   192       0.023       +0.012    +0.000    +0.057    0.000 W1+W3
+   f_gas/Sigma_b   alt   192       0.023       +0.012    -0.038    +0.023    0.000 W1+W3
+   j_b*Sigma_b     can   6         0.732       -0.647    -0.068    +0.017    0.000 neither
+   j_b*Sigma_b     alt   8         0.549       -0.686    -0.106    -0.019    0.000 neither
+   V_rot           can   2         2.197       -0.634    -0.044    +0.038    0.000 neither
+   V_rot           alt   2         2.197       -0.674    -0.080    +0.002    0.000 neither
+
+   This is the answer to 'what is the ceiling'.  Where the med105 column is still ~-0.6, the
+   family cannot buy any repair at all without moving a graded SPARC median.  Where it is
+   near -0.10, the repair is bought with an rms the W3 bound rejects: the SPARC MEDIAN is
+   robust to a minority being displaced, the SPARC DISTRIBUTION is not.
+
+4b. SYSTEMATICS ON THE KEY DEFINITIONS (does the no-go survive the conventions?)
+
+   The three conventions a critic can move: the stellar mass scale (g-band M/L 0.77 for the HUDs
+   against 3.6 um M/L 0.5 for SPARC), the radius at which the key is evaluated, and the velocity
+   (W50-derived at 3 r_h for the HUDs).  Each variant is applied to BOTH samples and the whole
+   ceiling search is re-run on the canonical footing.
+
+   variant                          key        AUC faint ceiling   rms add  
+   base (r_half, Mstar as committed) f_gas      0.713     -0.189    0.213    
+   base (r_half, Mstar as committed) Sigma_b    0.672     -0.638    0.052    
+   base (r_half, Mstar as committed) j_b        0.519     -0.629    0.043    
+   Mstar x 0.5 both sides           f_gas      0.713     -0.228    0.195    
+   Mstar x 0.5 both sides           Sigma_b    0.653     -0.632    0.049    
+   Mstar x 0.5 both sides           j_b        0.519     -0.629    0.043    
+   Mstar x 2 both sides             f_gas      0.713     -0.189    0.219    
+   Mstar x 2 both sides             Sigma_b    0.691     -0.646    0.078    
+   Mstar x 2 both sides             j_b        0.519     -0.629    0.043    
+   radius convention x3 (const shift) f_gas      0.713     -0.189    0.213    
+   radius convention x3 (const shift) Sigma_b    0.672     -0.638    0.052    
+   radius convention x3 (const shift) j_b        0.519     -0.629    0.043    
+   j_b at R_out both sides          f_gas      0.713     -0.189    0.213    
+   j_b at R_out both sides          Sigma_b    0.672     -0.638    0.052    
+   j_b at R_out both sides          j_b        0.531     -0.631    0.054    
+   Sigma_b from stars only          f_gas      0.713     -0.189    0.213    
+   Sigma_b from stars only          Sigma_b    0.877     no repair 0.000    
+   Sigma_b from stars only          j_b        0.519     -0.629    0.043    
+   Mgas = MHI (no helium)           f_gas      0.713     -0.189    0.211    
+   Mgas = MHI (no helium)           Sigma_b    0.678     -0.639    0.055    
+   Mgas = MHI (no helium)           j_b        0.519     -0.629    0.043    
+
+   'no repair' means no member of the family suppresses the 105 at all without moving one of
+   SPARC's four medians out of its band: the ceiling is the baseline itself.
+   A uniform rescaling of a key (the radius convention) is absorbed by u0, so only the
+   ORDERING of the two samples matters; that is why those rows are exactly invariant.
+
+   No variant moves the conclusion: every key keeps an AUC of 0.5-0.75 against the binding
+   subsample, and every ceiling that stays inside SPARC's medians is either no repair at all
+   or a repair paid for with a scatter far above the W3 bound.
+
+5. THE CANDIDATE AT THE RESOLUTION FLOOR, IN DETAIL (the sharpest key the data resolve)
+
+   The least damaging key at the floor is f_gas (smallest induced SPARC rms).
+
+   f_gas, canonical:  p = 26.3 (width 0.167 dex), u0 = 0.759 -> key threshold 5.747
+   sample                   n    before     after    record  n>0.10 dex    S med
+   105 HUDs               105    -0.647    -0.647    -0.100           -    0.096
+   all                    153    -0.003    -0.003    -0.003           0    1.000
+   i60                     87    +0.017    +0.017    +0.017           0    1.000
+   faint                   17    -0.068    -0.068    -0.068           0    0.438
+   gasrich                 31    +0.017    +0.017    +0.017           0    0.638
+   gasrich_faint           23    -0.013    -0.013    -0.013           0    0.352
+   displacement over the 153 SPARC rows: median |d| 0.000, 90th pct 0.000, max 0.000 dex;
+   rows moved >0.25 dex: 0 of 153;  >0.50: 0;  rms 0.000
+   HUD b/a<0.5 (Durb.)     23    -0.664    -0.664    -0.664           0    0.063
+
+   f_gas, alt:  p = 26.3 (width 0.167 dex), u0 = 0.756 -> key threshold 5.696
+   sample                   n    before     after    record  n>0.10 dex    S med
+   105 HUDs               105    -0.686    -0.686    -0.100           -    0.087
+   all                    153    -0.040    -0.040    -0.003           0    1.000
+   i60                     87    -0.018    -0.018    +0.017           0    1.000
+   faint                   17    -0.106    -0.106    -0.068           0    0.413
+   gasrich                 31    -0.019    -0.019    +0.017           0    0.614
+   gasrich_faint           23    -0.050    -0.050    -0.013           0    0.329
+   displacement over the 153 SPARC rows: median |d| 0.000, 90th pct 0.000, max 0.000 dex;
+   rows moved >0.25 dex: 0 of 153;  >0.50: 0;  rms 0.000
+   HUD b/a<0.5 (Durb.)     23    -0.703    -0.703    -0.664           0    0.057
+
+6. THE SIGN OF THE KEY IN THE 105 vs IN SPARC
+
+   Spearman rho of the residual D against the key.  To reconcile the samples the residual must
+   fall steeply with the key inside the 105 while staying flat inside SPARC.
+
+   key             105 HUDs                 SPARC all                SPARC faint             
+   f_gas            +0.236 (p 1.5e-02)     -0.196 (p 1.5e-02)     +0.159 (p 5.4e-01)
+   Sigma_b          +0.233 (p 1.7e-02)     +0.253 (p 1.6e-03)     +0.414 (p 9.8e-02)
+   j_b              +0.675 (p 2.9e-15)     +0.114 (p 1.6e-01)     +0.350 (p 1.7e-01)
+   f_gas*Sigma_b    +0.235 (p 1.6e-02)     +0.156 (p 5.4e-02)     +0.346 (p 1.7e-01)
+   f_gas/Sigma_b    -0.221 (p 2.3e-02)     -0.263 (p 1.0e-03)     -0.422 (p 9.2e-02)
+   j_b*Sigma_b      +0.648 (p 7.7e-14)     +0.223 (p 5.6e-03)     +0.478 (p 5.2e-02)
+   V_rot            +0.903 (p 1.1e-39)     +0.312 (p 8.6e-05)     +0.581 (p 1.4e-02)
+
+   The suppression each object needs, S_need = (10^D nu - 1)/(nu - 1):
+      105   -0.086 +0.007 +0.092 +0.279 +0.731   (5 rows need S>1: unreachable by any key)
+      SPARC +0.498 +0.766 +0.989 +1.223 +1.853
+      -> the 105 wants S = 0.09, SPARC wants S = 0.99: a factor 11 in S between two samples
+         that overlap almost completely in every candidate key (section 2).
+
+7. THE SOLAR-SYSTEM AND LOCAL GATES (G1, G2, G3, G5)
+
+   All four pass because form B's deviation is far inside its line.  The key multiplies the
+   boost by S <= 1 and can only SHRINK a deviation, so none of them can be pushed toward FAILS:
+
+   G1 Cassini quadrupole: max Q2 1.9e-34 s^-2 against a 5.2e-27 line (7 orders).  At the Sun
+      g_law/g_bar = 2.46 (the boost adds 146% of g_bar); a TOTAL suppression S=0 changes the
+      galactic field at the Sun by <=146%, hence Q2 by <=146%: still >=5 orders under the
+      line.  G1 stays PASSES on any S in [0,1], on both footings.
+
+   G3 PPN gamma/beta and the planets: the graded quantity IS the MOND deviation
+      (gamma-1 <= 9.8e-14 / 1.3e-13; Mars at 0.173 of its bound).  Suppression scales it DOWN
+      by S and cannot raise it.  G3 stays PASSES on any S in [0,1].
+
+   G5 lensing slip <= 5.9e-15: the key as posed acts on the non-relativistic boost and adds no
+      slip term; under that minimal reading G5 is untouched.  An action-level implementation is
+      NOT specified here and is NOT graded.  Promoting the key to a theory would require G5 and
+      G8 to be re-graded on its action; this lane cannot supply that.
+
+   G2 wide binaries: the row already reads gamma_v - 1 = 8.1e-6 at 20 kAU (EFE-suppressed,
+      Newtonian) and is already FAILS.  A key that turns the boost off drives 8.1e-6 further
+      toward 0: no word moves.  G2's cost is zero and its gain is zero -- the key suppresses
+      exactly where G2 needs the boost.
+
+   G10a is where a key costs: SPARC rms 0.0563 against a 0.0660 line.  Section 4's rms-add
+      column is the displacement the key injects into the same sample; W3 bounds it at 0.034.
+
+8. CHECKS
+
+   K1  S=1 is the identity: max |D_new - D| = 0.00e+00 dex over 153 SPARC rows            PASS
+   K2  S=0 on the 105 gives -0.6466 dex against the committed Newton +0.1902            FAIL
+   K3  planted key (S=0.05 above median f_gas) moves the 105 median -0.6466 -> -0.2622  PASS (bites)
+   K4  a key equal to S_need recovers the 105 median to -6.5e-01 dex                    FAIL
+   K5  SPARC control under S=1: -0.0031 against the record -0.003                      PASS
+   K6  Durbala-chain b/a<0.5 fifth reproduces the record: -0.6640 (n 23) against -0.664   PASS
+
+9. MUTATE: apply_key is overridden to S=1, so the key cannot act.  K2 must bite.
+   K2 False  -> mutant BITES
+
+   EXIT 0 (mutate run)

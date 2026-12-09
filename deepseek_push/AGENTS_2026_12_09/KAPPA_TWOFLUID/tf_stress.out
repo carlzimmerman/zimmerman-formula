@@ -1,0 +1,86 @@
+========================================================================================
+PART A -- two pressureless fluids (dust streams): the exact total stress
+========================================================================================
+  energy frame  rho1 v1 + rho2 v2 = [0, 0, 0]
+  T^ij = rho1 v1^i v1^j + rho2 v2^i v2^j = mu w^i w^j :  True
+  mu = rho1 rho2 / (rho1 + rho2)   (reduced density)
+  isotropic pressure p = T^i_i/3 = mu w^2/3   (check: 0 == 0)
+  radial w:  pi^i_j = mu w^2 (rhat^i rhat_j - delta^i_j/3)
+             T^r_r = p + (2/3) Pi_s ,  T^th_th = p - (1/3) Pi_s ,  Pi_s := pi^r_r - pi^th_th = mu w^2
+             =>  p = Pi_s/3  and  w_eos = p/(rho c^2) = (1/3) eps ,  eps := Pi_s/(rho c^2)
+  (the two-stream total is NOT pressureless: the relative motion carries kinetic pressure;
+   'cold dust' survives only at O(eps).)
+
+  BOUND.  In the energy frame sum_i rho_i v_i = 0 with |v_i| <= v_max:
+     u^T T u = sum_i rho_i (v_i.u)^2  <=  rho v_max^2   for every unit u,
+     attained by two equal streams at +v_max u and -v_max u (there w = 2 v_max, mu = rho/4,
+     so T = mu w^2 = rho v_max^2).
+     mu/rho at rho1 = rho2 = 1/4  (the maximum over splits); with w = 2 v_max
+     =>  eps = Pi_s/(rho c^2) = (mu/rho)(w/c)^2 <= (v_max/c)^2.
+  random search over 20000 two-to-four-stream configurations: max eigenvalue/(rho v_max^2) = 0.999915
+     (<= 1 as the bound says; equality at two equal counter-streams)
+
+========================================================================================
+PART B -- one complex field: the charged branch
+========================================================================================
+  chi = f(r) exp(-i mu t);   |d_t chi|^2 = mu^2 f^2,  |d_r chi|^2 = f'^2,  X = -mu^2 f^2 + f'^2 + V
+  rho = T_tt = mu_c**2*f(r)*conjugate(f(r)) + V(f(r)**2) + conjugate(Derivative(f(r), r))*Derivative(f(r), r)
+  T_rr        = mu_c**2*f(r)*conjugate(f(r)) - V(f(r)**2) + conjugate(Derivative(f(r), r))*Derivative(f(r), r)
+  T_thth/r^2  = mu_c**2*f(r)*conjugate(f(r)) - V(f(r)**2) - conjugate(Derivative(f(r), r))*Derivative(f(r), r)
+  p  = (T_rr + 2 T_thth/r^2)/3 = mu_c**2*f(r)*conjugate(f(r)) - V(f(r)**2) - conjugate(Derivative(f(r), r))*Derivative(f(r), r)/3
+  Pi_s = T_rr - T_thth/r^2     = 2*conjugate(Derivative(f(r), r))*Derivative(f(r), r)
+
+  w = 0  <=>  V(f^2) = mu_c**2*f(r)*conjugate(f(r)) - conjugate(Derivative(f(r), r))*Derivative(f(r), r)/3   (positive when mu^2 f^2 > f'^2/3)
+  then rho = 2*mu_c**2*f(r)*conjugate(f(r)) + 2*conjugate(Derivative(f(r), r))*Derivative(f(r), r)/3 ,  Pi_s = 2*conjugate(Derivative(f(r), r))*Derivative(f(r), r)
+  Pi_s / rho = 3*conjugate(Derivative(f(r), r))*Derivative(f(r), r)/(3*mu_c**2*f(r)*conjugate(f(r)) + conjugate(Derivative(f(r), r))*Derivative(f(r), r))  -- a FUNCTION of f'/f (the local gradient fraction),
+  hence of the one amplitude; not a free function.
+
+  Noether current:  J^0 = i(chi* d_t chi - chi d_t chi*) = 2*mu_c*f(r)*conjugate(f(r))
+  one global U(1) -> ONE conserved current.  A STATIC complex field has d_t chi = 0 -> J^0 = 0;
+  charge forces the rotating phase, i.e. a time-dependent field with a static stress.
+
+  For comparison, ONE real static scalar (no charge at all):
+     w = 0  <=>  V = -Derivative(F(r), r)**2/6   (a NEGATIVE potential at every radius)
+     rho = Derivative(F(r), r)**2/3,  Pi_s = Derivative(F(r), r)**2
+     Pi_s/rho = 3  -- a FIXED number
+
+========================================================================================
+PART C -- the rank of the source -> response map
+========================================================================================
+  The capstone's invariant: the rank of the map from the source's independent stress
+  functions to the two static metric potentials (Psi from T_00; Phi-Psi from the
+  traceless T^i_j).  At a point, for two dust streams the map is
+     (rho1, rho2, w) -> (rho = rho1+rho2, Pi_s = mu w^2),  mu = rho1 rho2/(rho1+rho2).
+  Jacobian d(rho, Pi_s)/d(rho1, rho2, wx) =
+     [1, 1, 0]
+     [rho2**2*(wx**2 + wy**2 + wz**2)/(rho1 + rho2)**2, rho1**2*(wx**2 + wy**2 + wz**2)/(rho1 + rho2)**2, 2*rho1*rho2*wx/(rho1 + rho2)]
+  the two rows are independent whenever w != 0 and rho1, rho2 > 0 -> rank 2.
+  as w -> 0 the second row -> 0: the rank drops to 1 (the single pressureless stream).
+
+  One complex field: the free data of a static spherical halo is ONE amplitude f(r)
+  (mu is a constant of the solution; a phase gradient theta'(r) is fixed by charge
+  conservation, div J = 0).  rho and Pi_s are both functionals of that one function:
+  the realized (rho, Pi_s) pairs form a 1-dimensional set -> rank 1.
+  A static UNCHARGED complex field has two real amplitudes -> rank 2, but J^0 = 0.
+  CHARGE AND RANK 2 ARE MUTUALLY EXCLUSIVE for one complex field.
+
+  Numerical demonstration (two streams): same total rho(r), two different Pi_s(r):
+     max |Pi_a - Pi_b| / max|Pi_a| = 0.3167  with identical rho(r): the pair is free
+
+========================================================================================
+PART D -- eps, w, the slip and the channel coefficient at astrophysical speeds
+========================================================================================
+  eps = Pi_s/(rho c^2) <= (v/c)^2 ;  w_eos = eps/3 ;  |Phi-Psi|/Phi ~ 2 eps ;  kappa = 1/(1+2 eps)
+  (the slip coefficient 2 and the channel coefficient 2 are derived in tf_lensing.py /
+   tf_channel.py; here only the eps table.)
+
+  system                   v [km/s]      eps_max        w_eos        2 eps          kappa
+  wide binary                   1.0    1.113e-11    3.709e-12    2.225e-11   1.0000000000
+  dwarf galaxy                 30.0    1.001e-08    3.338e-09    2.003e-08   0.9999999800
+  SPARC galaxy                150.0    2.503e-07    8.345e-08    5.007e-07   0.9999994993
+  massive galaxy              300.0    1.001e-06    3.338e-07    2.003e-06   0.9999979972
+  galaxy cluster             1000.0    1.113e-05    3.709e-06    2.225e-05   0.9999777475
+  v = 0.7c (reference)     209854.7    4.900e-01    1.633e-01    9.800e-01   0.5050505051
+
+  =>  for every cold, non-relativistic source, kappa = 1 - O(1e-5): the two-fluid route delivers
+      kappa = 1, not 1/2.  It reaches 1/2 only at eps = 1/2, i.e. v ~ 0.7c (not dust).

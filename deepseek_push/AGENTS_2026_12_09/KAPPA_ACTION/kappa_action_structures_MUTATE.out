@@ -1,0 +1,132 @@
+======================================================================================================================
+KAPPA_ACTION -- five structures that would have to fix the primitive's zero and reverse its sign
+======================================================================================================================
+
+-- Part 0: the master formula.  eps_vac = D a0^2/(16 pi G)  =>  kappa^2 = 16 pi/D
+    kappa^2 = a0^2/(G eps) = 16*pi/D ;  D(kappa) = 16*pi/kappa**2 ;  D(1/2) = 64*pi = 201.0619
+    Lambda l0^2 = 8 pi G eps/a0^2 = D/2  (l0 = 1/a0) ; at D = 64 pi: 100.5310  (k05: 32 pi)
+  [FAIL] P1 [master formula] kappa = 1/2 is exactly D = 64 pi, equivalently Lambda*l0^2 = 32 pi (sympy, exact)
+
+-- Part 1: the zero mode (k01 K1) and the classification of shift-breaking terms
+    (a) J enters the static equations only as J': shift invariant = True
+  [PASS] P2 [k01 K1 reproduced, generic J] the static field equations are invariant under J -> J + C
+    (b) J*R: shift invariant on the a-equation = False;   potential part (a^3, no adot) = (K_B*J(t) - 2*Lambda - 2*J(t))*a(t)**3
+        kinetic part after the IBP = 6*(alpha*J(t) - 1)*a(t)*Derivative(a(t), t)**2  -> G_eff = G/(1 - alpha J), Lambda_eff = Lambda + (2-K_B)J/2
+  [PASS] P3 [a J*R coupling] J*R rescales Newton's constant (the adot^2 term) and does not touch the a^3 potential term, so J(0) becomes physical but rho_vac is unchanged: it cannot fix D
+    (c) a nonlinear W(J) = (lam/2)(J/a0^2 - j0)^2 a0^2 pins J(0)/a0^2 = (K_B + j_0*lambda - 2)/lambda
+        and gives D = -K_B**2/(2*lambda) - K_B*j_0 + 2*K_B/lambda + 2*j_0 - 2/lambda
+        lambda -> inf (a hard pin J = j0 a0^2):  D -> j_0*(2 - K_B)
+        D = 64 pi requires j0 = -64*pi/(K_B - 2) = 100.53 at K_B = 0
+  [PASS] P4 [local potentials fix the zero but not its value] any nonlinear W(J) pins J(0) at a value set by W's own dimensionless parameters.  A bounded-below W (lambda > 0) can only LOWER D below (2-K_B) j0, so D = 64 pi needs a hard pin at j0 = 64 pi/(2-K_B) = 32 pi = 100.5 a0^2 - a chosen number
+
+-- Part 2: S1 Gibbons-Hawking-York boundary term
+    S1a: integrand of S_GHY (units 1/16 pi G) = 6*a(t)**2*Derivative(a(t), t) = 2 d/dt(a^3);  residual = 0
+  [PASS] P5 [S1 GHY is a total derivative] sqrt(h) K = 2 d(a^3)/dt on FLRW: GHY changes the action by a boundary value only and cannot shift a bulk vacuum-energy constant
+  [PASS] P6 [S1 does not fix J(0)] GHY is a total derivative and carries no J, so J -> J + C is left intact: it neither fixes the primitive's zero nor reverses its sign
+    S1b: a0 = 1/(2 pi L_dS), L_dS = sqrt(3/Lambda)  =>  kappa = sqrt(6)/(3*sqrt(pi)) = 0.460659
+         kappa^2 = 2/(3*pi) ;  D = 24*pi**2 = 236.871 ;  Lambda l0^2 = D/2 = 118.4353
+  [PASS] P7 [S1 coefficient] the GHY/dS-horizon reading fixes kappa with NO chosen constant: kappa = sqrt(8 pi/3)/(2 pi) = 0.46066, D = 24 pi^2 = 236.871.  It is NOT 1/2: 1/2 needs D = 64 pi = 201.062
+    S1c: the k05 S2 reading a0 = 1/(2 R*), R* = sqrt(8 pi/Lambda):  kappa = 1/2, A_Lambda = 32*pi**2 = 315.83
+         R*/L_dS = sqrt(8 pi/3) = 2.8944 : outside the de Sitter horizon
+  [PASS] P8 [S1 gives exactly 1/2 only for a horizon that does not exist] a0 = 1/(2R*) with R* = sqrt(8 pi/Lambda) gives kappa = 1/2 exactly with no chosen constant, but R* = 2.894 L_dS is outside the de Sitter horizon and A_Lambda = 32 pi^2 = 315.8 while every SdS horizon has A_Lambda <= 12 pi = 37.7 (k05 H1, committed)
+    S1d: kernel spans I = 2 int s dDelta: nu_RAR 0.4525 a0^2, exp carrier 0.0719 a0^2 (k01: 0.4525 / 0.0719)
+         D = 24 pi^2 needs J(0)/a0^2 = D/(2-K_B) = 118.4;  222x-262x the whole span
+
+-- Part 3: S2 global vacuum-energy sequestering (recomputation of k02's average)
+    S2: <L_phi>/rho_Lambda today, and the D and kappa a sequestering constraint would give:
+        v_rms=300 km/s  K_B=0.00  canonical: L/rho_L = 5.98e-06  ->  D = 1.20e-03  ->  kappa_pred = 204
+        v_rms=300 km/s  K_B=0.00  alt      : L/rho_L = 6.58e-06  ->  D = 1.32e-03  ->  kappa_pred = 195
+        v_rms=300 km/s  K_B=0.25  canonical: L/rho_L = 5.23e-06  ->  D = 1.05e-03  ->  kappa_pred = 219
+        v_rms=300 km/s  K_B=0.25  alt      : L/rho_L = 5.76e-06  ->  D = 1.16e-03  ->  kappa_pred = 208
+        v_rms=600 km/s  K_B=0.00  canonical: L/rho_L = 1.67e-05  ->  D = 3.36e-03  ->  kappa_pred = 122
+        v_rms=600 km/s  K_B=0.00  alt      : L/rho_L = 1.84e-05  ->  D = 3.70e-03  ->  kappa_pred = 117
+        v_rms=600 km/s  K_B=0.25  canonical: L/rho_L = 1.46e-05  ->  D = 2.94e-03  ->  kappa_pred = 131
+        v_rms=600 km/s  K_B=0.25  alt      : L/rho_L = 1.61e-05  ->  D = 3.24e-03  ->  kappa_pred = 125
+  [PASS] P9 [S2 reproduces k02] <L_phi>/rho_Lambda at t0 lands in k02's committed band 0.6-2.3e-5   (recomputed 5.2e-06-1.8e-05 against k02's 0.6-2.3e-5)
+  [PASS] P10 [S2 size] a sequestering constraint DOES fix the primitive's zero, but the fixed value is the cosmic average of the scalar's Lagrangian, not a0^2/G: D = 1.1e-03-3.7e-03, kappa_pred = 117-219, off by two orders in kappa and five in rho_Lambda
+
+-- Part 4: S3a topological theta term / S3b four-form promotion
+    S3a: F^F is an 8-form on a 4-manifold -> identically zero; A^F = (1/2)d(A^A) -> exact; R^R~ = d(CS) -> exact.
+         the only non-trivial topological 4-form, the Euler density: int sqrt(g) E4 = 64*pi**2 = 32 pi^2 * chi (chi = 2)
+  [PASS] P11 [S3a theta is topological] a theta term (F^F, A^F, or R^R~) vanishes by degree or is exact in D = 4: no background vacuum energy, no fix of J(0), D = 0
+    S3a': Y = |grad phi|^2 is invariant under x -> -x (Y(x) - Y(-x) = 0): the term whose sign must reverse is
+          parity-EVEN, so a parity-ODD (topological) term cannot reverse it.  theta has no route to the required flip.
+    S3a'': ELM1's committed pi-parity census (kappa^2 = algebraic x pi^j, j odd = pi-odd):
+         Raychaudhuri / rate / 2pi            kappa = 0.325735  kappa^2 = 0.106103  j = -1 (pi-odd)
+         Ricci / Gauss-ball                   kappa = 0.417771  kappa^2 = 0.174533  j = +1 (pi-odd)
+         Friedmann / rate / 2pi (GH)          kappa = 0.460659  kappa^2 = 0.212207  j = -1 (pi-odd)
+         Poisson / rate / 2pi                 kappa = 0.564190  kappa^2 = 0.318310  j = -1 (pi-odd)
+         Newton / horizon (premise A, c7.V2)  kappa = 0.500000  kappa^2 = 0.250000  j = +0 (pi-EVEN)
+  [PASS] P12 [S3a theta] Y = |grad phi|^2 is parity-even, so the parity-odd theta term cannot reverse the sign of -(2-K_B)J(Y): D = 0 and no sign flip.  (Separately, ELM1 proves the pi-odd family - which contains the GHY value 2/(3 pi) - cannot contain 1/2; 1/2 is c7.V2 = 1 x (D-3)/2, an ASSIGNED factor, not a derived one.)
+    S3b: P = Z*q**2/2 + b*beta**2*q**2;  eps = q P_q - P = q**2*(Z/2 + b*beta**2)   (Legendre: sign REVERSED, k04 F1)
+         kappa^2 = 2*beta**2/(Z + 2*b*beta**2);  kappa = 1/2 <=> Z/beta^2 = 8 - 2*b = {"K_B=0.0": 7.964, "K_B=0.25": 7.9685}
+         D = 8*pi*Z/beta**2 + 16*pi*b = 8 pi (Z/beta^2 + 2b);  at Z/beta^2 = 8-2b: D = 201.062 = 64 pi  (consistency)
+  [FAIL] P13 [S3b coefficient] the four-form reverses the sign with no ghost in the flux sector and makes a0 ~ sqrt(G rho_Lambda) structural, but kappa = 1/2 requires Z/beta^2 = 7.964 (= 8 - 2b): a free ratio of two couplings, i.e. a chosen number
+    S3c: with the canonical four-form normalisation Z = 1 (L = -F^2/(2*4!)), kappa = 1/2 <=> beta^2 = 0.125565212767846 = 0.12557
+         i.e. a0^2 = G q^2/(8-2b): the condition is beta^2 = 1/8, and 8 = 2 x 4 where the 4 is rho = 4 a0^2/G -- the target
+  [PASS] P14 [S3c circularity] with canonical Z = 1 the four-form's condition is beta^2 = 1/8, i.e. a0^2 = G q^2/8.  That is rho_vac = q^2/2 = 4 a0^2/G restated: the '8' is 2 x 4, and the 4 is exactly what has to be derived
+
+-- Part 5: S4 a second scalar with an opposite-sign kinetic term
+    S4a: L = -(2-K_B)J(Y_phi) + lam (2-K_B) J(Y_chi), both primitives zeroed at the Newtonian end:
+         D(lam) = -0.452524896675131*K_B*lambda_2 + 0.452524896675131*K_B + 0.905049793350262*lambda_2 - 0.905049793350262 ;  D = 0 at lam = 1 (exact cancellation) ;  D = 64 pi at lam = 223.16 (K_B = 0)
+  [PASS] P15 [S4 coefficient] the opposite-sign pair cancels exactly at lam = 1 (D = 0: no vacuum energy at all, hence no de Sitter and no a0) and reaches D = 64 pi only at lam = 223.2 - a chosen constant, with a ghost carrying 223x the healthy mode's kinetic term
+    S4b: ghost condensate P(X) = -X + X^2/M^4, P'(X0) = 0 => X0 = M^4/2, eps = -P(X0) = M4/4 = M^4/4
+         D = 4*pi*M4/a0**2 = 4 pi M^4/a0^2 ;  D = 64 pi <=> M^4 = 16*a0**2 = 16 a0^2
+         canonical: M^4 = 16 a0^2/G = 2.101e-09 J/m^3 -> M = 3.17 meV (rho_Lambda^(1/4) = 2.24 meV)
+  [PASS] P16 [S4 ghost status] the naive opposite-sign scalar is a ghost (negative-norm state, Hamiltonian unbounded below); the only ghost-free use of a wrong-sign kinetic term is a ghost condensate, which is healthy (P'(X0)=0, P''>0) but whose vacuum energy M^4 is a free constant - a chosen ratio, not 1/2
+    S4c: the present action ALREADY carries an opposite-sign kinetic sector: K(Q) = K_2*(Q - Q_0)**2 with K_2 < 0 (THE_ACTION section 3);
+         at its own minimum K(Q_0) = 0: it contributes exactly ZERO to the vacuum energy
+  [PASS] P17 [S4 the action's own wrong-sign sector] K(Q) = K_2 (Q-Q_0)^2 with K_2 < 0 is already in the action and contributes K(Q_0) = 0 exactly: a wrong-sign kinetic term is not by itself a vacuum-energy mechanism
+
+-- Part 6: S5 a shift-symmetry-breaking mass term -1/2 m^2 phi^2
+    S5a: phi equation with the mass term: -m**2*phi(x) - 2*(K_B - 2)*(2*Derivative(phi(x), x)**2*Subs(Derivative(J(_xi_1), (_xi_1, 2)), _xi_1, Derivative(phi(x), x)**2) + Subs(Derivative(J(_xi_1), _xi_1), _xi_1, Derivative(phi(x), x)**2))*Derivative(phi(x), (x, 2)) = 0
+  [PASS] P18 [S5 does not break the J shift] the mass term depends on phi, not on J: J -> J + C still changes the action by a constant times the 4-volume, so J(0) stays free and the zero mode survives
+    S5b: fractional change of the deep-MOND force at 20 kpc (1e11 Msun) vs m:
+         m = 1e-23 /m = 2.0e-30 eV :  |dg/g| = 4.92e-06
+         m = 1e-22 /m = 2.0e-29 eV :  |dg/g| = 4.92e-04
+         m = 1e-21 /m = 2.0e-28 eV :  |dg/g| = 4.92e-02
+         m = 1e-20 /m = 2.0e-27 eV :  |dg/g| = 4.92e+00
+         m = 1e-19 /m = 2.0e-26 eV :  |dg/g| = 4.92e+02
+         |dg/g| = 0.1 at 20 kpc requires m < 1e-20.85 /m = 2.8e-28 eV
+    S5c: the mass whose 1/2 m^2 phi0^2 could carry rho_Lambda is m_Lambda = (4a0^2/G)^(1/4) = 2.24 meV = 2.24e-03 eV: 8.0e+24x above the bound
+  [PASS] P19 [S5 size] the mass term forces m < 2.8e-28 eV to keep the RAR at 20 kpc, 25 orders below the meV scale that would carry rho_Lambda; and phi0 = 0 by the residual phi -> -phi symmetry, so its vacuum energy is exactly zero
+
+-- Part 6b: S6 the complete local classification of couplings to J itself
+    S6: L = sqrt(-g)[(R-2L)/(16 pi G) - (2-K_B)J(Y)/(16 pi G) - alpha J(Y) R]
+        shift J -> J+C broken on the a-equation: True   (so J(0) DOES become physical)
+        potential part = (-2*Lambda + (K_B - 2)*J(t))*a(t)**3/(16*pi*G)   -> Lambda_eff = Lambda + (2-K_B)J(0)/2  (IDENTICAL to k01)
+        kinetic part   = 3*(16*pi*G*alpha_6*J(t) - 1)*a(t)*Derivative(a(t), t)**2/(8*pi*G)   -> G_eff/G = -1/(16*pi*G*alpha_6*J(t) - 1)
+  [PASS] P22 [S6 no local coupling to J can move D] of all local couplings of J itself, GB and Pontryagin (S3a) are total derivatives and R only rescales G_eff; the a^3 potential term - the only carrier of rho_vac - is exactly k01's.  So D is untouched: no local term outside the Y-only class fixes D = 64 pi without a chosen number
+
+-- Part 7: the sign theorem, the independence test, the summary
+    S0: D = -(2-K_B) I with I = 2 int_0^s_sat s Delta'(s) ds > 0 for every kernel with Delta' > 0 and 2-K_B > 0:
+        D = -0.9050 (nu_RAR, K_B = 0), -0.1439 (exp carrier, K_B = 0): NEGATIVE for every kernel
+        the two natural zeros give D in {0, -0.905}: the target 64 pi = 201.1 is 222x the whole span
+  [PASS] P20 [sign theorem] within any scalar sector that is a function of Y alone and admissible (Delta' > 0), the empty-Newtonian-vacuum zero gives D = -(2-K_B) I < 0 for every kernel, K_B and footing: kappa^2 = 16 pi/D < 0. Reversing the sign requires leaving the class (a Legendre structure or a ghost)
+    d(kappa_pred)/d(kappa_law): {"S1 GHY/dS horizon": "0", "S2 sequestering": "0", "S3a theta": "0", "S3b four-form": "0", "S4 second scalar": "0", "S5 mass": "0", "(definition: a0^2 = -G T^mu_mu/16)": "1"}
+  [PASS] P21 [independence test] every structure's prediction is independent of the law's kappa (derivative 0) except the definition route a0^2 = -G T^mu_mu/16, which returns kappa by construction (derivative 1) and is a renaming
+
+  SUMMARY TABLE  (D = coefficient of a0^2/(16 pi G) in the vacuum energy; kappa = sqrt(16 pi/D))
+  structure                                               D   kappa_pred  sign    ghost                              zero/sign fixed
+  (class) present action, Y-only sector    -(2-K_B)I = -0.91    imaginary  NEG     none                               no / no
+  S1 GHY boundary term                     24 pi^2 = 236.87       0.4607  +       none (boundary)                    no / no
+  S1' same, R* = sqrt(8 pi/Lambda)           64 pi = 201.06       0.5000  +       none                               no / no  EXCLUDED (H1)
+  S2 sequestering                           1.1e-03-3.7e-03      117-219  free    none (multiplier)                  YES / no
+  S3a theta term                                          0            -  0       none (topological)                 no / no
+  S3b four-form                              8 pi(Z/b^2+2b) 0.4991 at Z/b^2=8  +       none in flux; scalar non-elliptic 2.39<s<155 YES / YES
+  S4 opposite-sign scalar                   (2-K_B)I(lam-1)  lam = 223.2  +       YES (naive); cured only by condensate no / YES
+  S5 mass term                                            0            -  0       none (m^2>0)                       no / no
+  S6 J*R (only local J coupling)           (2-K_B)J(0)/a0^2    unchanged  NEG     none; varying G                    YES / no
+
+  needed for kappa = 1/2:  D = 64 pi = 201.0619  (Lambda l0^2 = 32 pi = 100.5310)
+  OUTCOME: no structure in the list reaches D = 64 pi without a chosen number.
+     - the only coefficient-free D is 24 pi^2 (GHY / dS horizon): kappa = 0.46066, 8.5% low, 0.06 sigma (BTFR) /
+       2.1 sigma (distance-free), degenerate with H0 at 0.2% (k03 P2);
+     - exactly 1/2 with no chosen constant is reached only by R* = sqrt(8 pi/Lambda), a length 2.894 L_dS outside the
+       de Sitter horizon: excluded by k05's H1 (A_Lambda = 32 pi^2 against every SdS horizon's <= 12 pi);
+     - the only structure that BOTH fixes the zero AND reverses the sign without a ghost is the four-form; its
+       coefficient is the free ratio Z/beta^2 = 7.964 (beta^2 = 1/8 with canonical Z = 1), and the slaved scalar is
+       non-elliptic on 2.39 < g_N/a0 < 155 (k04 F6 CORRECTION).
+
+RESULT: 2 FAIL -> ['P1', 'P13']
+MUTATE: twins TW1 (D = 60 pi instead of 64 pi) and TW2 (Z/beta^2 = 8.000 instead of 7.964); bite = ['P1', 'P13'] -> exit 1

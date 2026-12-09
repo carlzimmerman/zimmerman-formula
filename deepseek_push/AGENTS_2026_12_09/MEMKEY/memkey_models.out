@@ -1,0 +1,157 @@
+MEMKEY model arithmetic. kappa = 1/2, 5.41, n and T* FITTED. No fetch.
+T* = 4.2200e-26 s^-2, n_template = 0.7
+
+== 0. The template S = 1/(1+(T/T*)^n) at the band edges
+class    state    T/T* lo    T/T* hi    S lo    S hi
+SPARC    L      2.983e-08  3.505e-05  1.0000  0.9992
+dwarfs   L      3.670e-07  2.212e-04  1.0000  0.9972
+Pal4     N      5.952e-04  3.933e-03  0.9945  0.9797
+WB       L      3.505e-02  5.817e+02  0.9126  0.0115
+SS       N      2.112e+09  3.271e+13  0.0000  0.0000
+
+  Pal 4 sits at S = 0.995..0.980: the template leaves it BOOSTED, 2.4 dex below T*.
+  The notch needs S(Pal4) <= 0.02, i.e. a key >= 67473 T* (n=0.7) or 2401 T* (n=1).
+
+== 1. The sigmoid's required screen/boost key ratio and 0.02..0.98 width
+  n= 0.70  ratio  4.829 dex (   6.747e+04 x)  width  4.829 dex
+  n= 1.00  ratio  3.380 dex (   2.401e+03 x)  width  3.380 dex
+  n= 1.50  ratio  2.254 dex (   1.793e+02 x)  width  2.254 dex
+  n= 2.00  ratio  1.690 dex (   4.900e+01 x)  width  1.690 dex
+  n= 3.00  ratio  1.127 dex (   1.339e+01 x)  width  1.127 dex
+  n= 4.00  ratio  0.845 dex (   7.000e+00 x)  width  0.845 dex
+  n= 6.00  ratio  0.563 dex (   3.659e+00 x)  width  0.563 dex
+  n= 8.00  ratio  0.423 dex (   2.646e+00 x)  width  0.423 dex
+  n=10.00  ratio  0.338 dex (   2.178e+00 x)  width  0.338 dex
+  n=12.00  ratio  0.282 dex (   1.913e+00 x)  width  0.282 dex
+  n=16.00  ratio  0.211 dex (   1.627e+00 x)  width  0.211 dex
+  n=20.00  ratio  0.169 dex (   1.476e+00 x)  width  0.169 dex
+
+== 2. The tidal memory of a Kepler orbit (WB): <T>/T_circ and T_peri/T_circ
+  e=0.00  mean    1.000  pericentre          1.0
+  e=0.10  mean    1.015  pericentre          1.4
+  e=0.20  mean    1.063  pericentre          2.0
+  e=0.30  mean    1.152  pericentre          2.9
+  e=0.50  mean    1.540  pericentre          8.0
+  e=0.70  mean    2.746  pericentre         37.0
+  e=0.90  mean   12.075  pericentre       1000.0
+  e=0.95  mean   32.847  pericentre       8000.0
+  truncated at e<=0.90: uniform mean 2.294, thermal mean 2.588
+  truncated at e<=0.95: uniform mean 3.203, thermal mean 4.405
+  truncated at e<=0.99: uniform mean 7.089, thermal mean 12.178
+
+== 3. G2's edge: the wide-binary key may not move
+  DR4 bins: bare excess, screened excess, implied S per bin
+    bin 1: bare 0.0514  screened 0.0164  S 0.3190
+    bin 2: bare 0.0954  screened 0.0155  S 0.1624
+    bin 3: bare 0.1441  screened 0.0254  S 0.1763
+    bin 4: bare 0.1643  screened 0.0280  S 0.1704
+    bin 5: bare 0.1682  screened 0.0401  S 0.2385
+    bin 6: bare 0.1676  screened 0.0643  S 0.3836
+    bin 7: bare 0.1673  screened 0.0839  S 0.5015
+  mean S over the 7 bins: 0.2788
+  gamma4 floor 1.1614, template 1.1625: allowed dS/S = 0.00677 (0.677 %)
+  at n=0.7, <S>=0.279: allowed key increase dY/Y = 0.01341 (1.341 %)
+  implied T/T* per bin: 2.95, 10.42, 9.04, 9.59, 5.25, 1.97, 0.99
+  key x1.03: <S> 0.2750 (x0.986), gamma4 1.1603 (BELOW BAND)
+  key x1.15: <S> 0.2609 (x0.936), gamma4 1.1521 (BELOW BAND)
+  key x1.54: <S> 0.2258 (x0.810), gamma4 1.1316 (BELOW BAND)
+  key x2.30: <S> 0.1830 (x0.656), gamma4 1.1066 (BELOW BAND)
+  key x2.60: <S> 0.1711 (x0.614), gamma4 1.0997 (BELOW BAND)
+
+== 4. Plummer ceiling: max over r of 2G M(<r)/r^3 = 2G M/a^3 (a = r_h)
+  Pal4    ceiling logT -28.605..-27.785  = 5.890e-04..3.892e-03 T*
+  dwarfs  ceiling logT -33.535..-26.975  = 6.920e-09..2.513e-02 T*
+  SPARC   ceiling logT -36.435..-26.575  = 8.712e-12..6.311e-02 T*
+  WB      ceiling logT -26.825..-22.615  = 3.549e-02..5.756e+02 T*
+  (the Plummer ceiling 2GM/a^3 equals the band's own T = 2GM/r_h^3 at each corner)
+  numeric check: max T over r/a in [1e-4,100] = 1.485475e-29 s^-2; 2GM/a^3 = 1.485475e-29; ratio 0.999999985000
+  Pal 4 at r_h=23 pc, M=2e4 Msun: ceiling 1.4855e-29 s^-2 = 3.5201e-04 T*
+
+== 5. Coarse-grained phase-space density f_max = rho0/(2 pi sigma_3d^2)^(3/2)
+  SPARC   log10 f_max -34.38..-39.31  (kg m^-3 (m/s)^-3)
+  dwarfs  log10 f_max -31.84..-35.12  (kg m^-3 (m/s)^-3)
+  Pal4    log10 f_max -29.69..-30.10  (kg m^-3 (m/s)^-3)
+  WB      log10 f_max -22.82..-24.93  (kg m^-3 (m/s)^-3)
+  SS      log10 f_max -17.39..-19.49  (kg m^-3 (m/s)^-3)
+  Pal 4 vs WB: Delta log10 f_max = -6.86 .. -5.17  (WB is ABOVE Pal 4 if negative)
+
+== 6. The power-law cone: y = a logM + b logr. Maximise the Pal4 margin.
+  LP status 0: max margin = -0.0000 dex at a=-0.0000, b=-0.0000 (a,b bounded to [-1,1]; >0 means a separating power law exists)
+    feasibility at a 0.00 dex margin: FEASIBLE
+    feasibility at a 0.50 dex margin: INFEASIBLE
+    feasibility at a 1.00 dex margin: INFEASIBLE
+    feasibility at a 3.38 dex margin: INFEASIBLE
+    feasibility at a 4.83 dex margin: INFEASIBLE
+  required for n=1: 3.380 dex; for n=0.7: 4.829 dex
+  density M r^-3                 Pal4 margin -5.990 dex, SS-Pal4 +11.730 dex
+  T = M r^-3                     Pal4 margin -5.990 dex, SS-Pal4 +11.730 dex
+  f_max M^-1/2 r^-3/2            Pal4 margin -7.275 dex, SS-Pal4 +10.195 dex
+  formation tide M r^-3          Pal4 margin -5.990 dex, SS-Pal4 +11.730 dex
+  relaxation time M^1/2 r^3/2    Pal4 margin -9.625 dex, SS-Pal4 -12.705 dex
+
+== 7. Formation tide T_form = 2 G M / r_form^3, r_form scanned (ASSUMED, not data)
+  Pal4: T_form/T* by r_form(pc)
+      r_form   0.1 pc:  2.355e+03 ..  8.955e+03
+      r_form   0.2 pc:  2.944e+02 ..  1.119e+03
+      r_form   0.3 pc:  8.724e+01 ..  3.317e+02
+      r_form   0.5 pc:  1.884e+01 ..  7.164e+01
+      r_form   1.0 pc:  2.355e+00 ..  8.955e+00
+      r_form   3.0 pc:  8.724e-02 ..  3.317e-01
+      r_form  10.0 pc:  2.355e-03 ..  8.955e-03
+      r_form  30.0 pc:  8.724e-05 ..  3.317e-04
+      r_form 100.0 pc:  2.355e-06 ..  8.955e-06
+  dwarfs: T_form/T* by r_form(pc)
+      r_form   0.1 pc:  6.340e+04 ..  4.386e+07
+      r_form   0.2 pc:  7.925e+03 ..  5.483e+06
+      r_form   0.3 pc:  2.348e+03 ..  1.624e+06
+      r_form   0.5 pc:  5.072e+02 ..  3.509e+05
+      r_form   1.0 pc:  6.340e+01 ..  4.386e+04
+      r_form   3.0 pc:  2.348e+00 ..  1.624e+03
+      r_form  10.0 pc:  6.340e-02 ..  4.386e+01
+      r_form  30.0 pc:  2.348e-03 ..  1.624e+00
+      r_form 100.0 pc:  6.340e-05 ..  4.386e-02
+  SPARC: T_form/T* by r_form(pc)
+      r_form   0.1 pc:  1.077e+07 ..  7.800e+10
+      r_form   0.2 pc:  1.346e+06 ..  9.749e+09
+      r_form   0.3 pc:  3.988e+05 ..  2.889e+09
+      r_form   0.5 pc:  8.613e+04 ..  6.240e+08
+      r_form   1.0 pc:  1.077e+04 ..  7.800e+07
+      r_form   3.0 pc:  3.988e+02 ..  2.889e+06
+      r_form  10.0 pc:  1.077e+01 ..  7.800e+04
+      r_form  30.0 pc:  3.988e-01 ..  2.889e+03
+      r_form 100.0 pc:  1.077e-02 ..  7.800e+01
+  WB: T_form/T* by r_form(pc)
+      r_form   0.1 pc:  1.077e-01 ..  5.396e-01
+      r_form   0.2 pc:  1.346e-02 ..  6.745e-02
+      r_form   0.3 pc:  3.988e-03 ..  1.999e-02
+      r_form   0.5 pc:  8.613e-04 ..  4.317e-03
+      r_form   1.0 pc:  1.077e-04 ..  5.396e-04
+      r_form   3.0 pc:  3.988e-06 ..  1.999e-05
+      r_form  10.0 pc:  1.077e-07 ..  5.396e-07
+      r_form  30.0 pc:  3.988e-09 ..  1.999e-08
+      r_form 100.0 pc:  1.077e-10 ..  5.396e-10
+  SS: T_form/T* by r_form(pc)
+      r_form   0.1 pc:  2.148e-01 ..  2.148e-01
+      r_form   0.2 pc:  2.685e-02 ..  2.685e-02
+      r_form   0.3 pc:  7.956e-03 ..  7.956e-03
+      r_form   0.5 pc:  1.719e-03 ..  1.719e-03
+      r_form   1.0 pc:  2.148e-04 ..  2.148e-04
+      r_form   3.0 pc:  7.956e-06 ..  7.956e-06
+      r_form  10.0 pc:  2.148e-07 ..  2.148e-07
+      r_form  30.0 pc:  7.956e-09 ..  7.956e-09
+      r_form 100.0 pc:  2.148e-10 ..  2.148e-10
+  Pal 4 reaches  67473.3 T* (n=0.7) if r_form <= 0.089..0.048 pc (present r_h 23 pc)
+  Pal 4 reaches   2401.0 T* (n=1.0) if r_form <= 0.271..0.144 pc (present r_h 23 pc)
+  Pal 4 reaches    179.3 T* (n=1.5) if r_form <= 0.644..0.343 pc (present r_h 23 pc)
+  Pal 4 reaches     49.0 T* (n=2.0) if r_form <= 0.992..0.529 pc (present r_h 23 pc)
+
+== 8. Collisional record: t_cross = sqrt(2/T), t_relax ~ (N/lnN) t_cross, N_rel = t_age/t_relax
+  SPARC   N 5.0e+07..3.6e+11  t_cross 3.68e+07..1.26e+09 yr  N_rel 6.94e-10..1.15e-04
+  dwarfs  N 3.0e+05..2.0e+08  t_cross 1.47e+07..3.60e+08 yr  N_rel 3.11e-06..3.48e-02
+  Pal4    N 1.1e+04..4.2e+04  t_cross 3.48e+06..8.94e+06 yr  N_rel 3.42e-01..2.92e+00
+  WB      N 5.0e-01..2.5e+00  t_cross 9.04e+03..1.17e+06 yr  N_rel 0.00e+00..0.00e+00
+  SS      N 1.0e+00..1.0e+00  t_cross 3.81e-02..4.75e+00 yr  N_rel 0.00e+00..0.00e+00
+  (N_rel ~ sqrt(T) lnN/N: a monotone function of T at fixed N; the WB wins on t_cross)
+  (N<10 set to 0: a two-body system has no two-body relaxation. That step is the key.)
+  SS birth cluster (assumption, N=1e3, t_cross=1e5 yr, age 4.6 Gyr): N_rel = 317.73
+

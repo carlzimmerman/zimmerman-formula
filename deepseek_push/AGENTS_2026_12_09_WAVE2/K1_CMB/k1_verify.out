@@ -1,0 +1,36 @@
+====================================================================================================
+K1_CMB verification
+====================================================================================================
+
+V1  background
+  [PASS] R = 5.410 (F1A B2)   R = 5.4070
+  [PASS] cH(1100)/a0 = 1.65e+05 [canonical]   1.657e+05
+  [PASS] cH(1100)/a0 = 1.37e+05 [alt]   1.371e+05
+      rho_d(z=1100) = 3.0308e-18 kg/m^3
+
+V2  exact dispersion and delta p/delta rho
+  [PASS] c_s^2 exact = k^2/(4mu^2)[1 - x^2/2] at k=0.02   exact 4.957315e-13  closed 4.957315e-13  rel 4.4e-16
+  [PASS] c_s^2 exact = k^2/(4mu^2)[1 - x^2/2] at k=0.05   exact 3.098322e-12  closed 3.098322e-12  rel 2.2e-16
+  [PASS] c_s^2 exact = k^2/(4mu^2)[1 - x^2/2] at k=0.1   exact 1.239329e-11  closed 1.239329e-11  rel 2.2e-16
+  [PASS] c_s^2 exact = k^2/(4mu^2)[1 - x^2/2] at k=0.2   exact 4.957315e-11  closed 4.957315e-11  rel 2.2e-16
+  [PASS] c_s^2 exact = k^2/(4mu^2)[1 - x^2/2] at k=0.3   exact 1.115396e-10  closed 1.115396e-10  rel 2.2e-16
+  [PASS] brentq root = sqrt(1+x^2)-1   6.196643344464396e-12 vs 6.196643344464395e-12
+
+V3  k-dependence
+  [PASS] d ln c_s^2 / d ln k = 2 (atol 1e-2)   max deviation 3.06e-10
+
+V4  CJ1 line, dense k grid, and the mu threshold
+  [PASS] max c_s^2 over k in [0.01,0.5] < CJ1 line 1e-6   max = 3.098e-10  (MUTATE factor 1e6 applied: False)
+  [PASS] mu threshold reproduces c_s^2 = 1e-6 at k=0.3   mu_thr = 1.0561e-24 eV, c_s^2 = 9.999980e-07
+  [PASS] the model's mu is above the threshold (~1e2 x at 1e-22 eV)   94.69 x
+
+V5  pressure/gravity crossing
+  [PASS] P/G = 1 at c_s^2 = 8.9e-3 (L185's 1e-2 edge to 11%)   c_s^2(P/G=1) = 8.8864e-03
+  [PASS] model P/G at k=0.05 is < 1e-3   P/G = 3.487e-10
+
+V6  kappa identity
+  [PASS] eps = 0 -> kappa = 1
+  [PASS] perturbative route: kappa >= 0.999997 at the CJ1 line   0.999997000
+
+====================================================================================================
+VERIFICATION: all checks pass

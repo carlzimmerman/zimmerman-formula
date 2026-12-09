@@ -1,0 +1,89 @@
+====================================================================================================
+A. THE KAPPA LEDGER
+====================================================================================================
+  law's kernel: Delta(s) = s(nu-1) = sqrt(s)*sqrt(s + 4)/2 - s/2
+    Delta(0+) = 0   Delta(inf) = 1   (deep MOND sqrt(s), Newtonian saturates at 1)
+    series at infinity: Delta = 1 - 1/s + 2/s**2 - 5/s**3
+    s*Delta'(s) = sqrt(s)*(-sqrt(s)*sqrt(s + 4) + s + 2)/(2*sqrt(s + 4))
+    I(S) = 2 int_0^S s dDelta = S**(3/2)*sqrt(S + 4)/2 - sqrt(S)*sqrt(S + 4) - S**2/2 + 4*acosh(sqrt(S + 4)/2)
+    integrand s*Delta'(s) at large s: 1/s - 4/s**2 + 15/s**3
+    I(S) at large S: 2*log(s) + 8/s - 15/s**2 + const   <-- logarithmic divergence
+      S = 1e+02:  I = 6.2889
+      S = 1e+04:  I = 15.4215
+      S = 1e+06:  I = 24.6310
+      S = 1e+08:  I = 33.8414
+      S = 1e+10:  I = 43.0517
+      S = 1e+12:  I = 52.2620
+    I(S) - 2 ln S at the last four S: -3.0000, -3.0000, -3.0000, -3.0000
+  nu_RAR kernel: s_sat = 2.540 (k01: 2.54), Delta_sat = 0.6476 (k01: 0.6476), I = 0.4525 (k01 span: 0.45)
+  (i) zero-trace cancellation with the nu_RAR kernel: kappa = {'K_B=0.0': 7.45244347847287, 'K_B=0.25': 7.966997197355228}
+      -> kappa = 1/2 requires (2-K_B) I = 4 pi = 12.5664; with I = 0.4525 the action gives 0.9050 (factor 13.9 short)
+      with the law's kernel I diverges -> no finite kappa from this route at all
+  (ii) four-form, b=0: kappa = 0.5 needs Z/beta^2 = 2/kappa^2 = 8.0000
+  (ii) four-form, b=0: kappa = 0.461 needs Z/beta^2 = 2/kappa^2 = 9.4108
+  (ii) four-form, b=0: kappa = 0.602 needs Z/beta^2 = 2/kappa^2 = 5.5187
+      kappa = 1/2  <=>  Z/beta^2 = 8 EXACTLY (an integer, pi-free)
+  (iii) horizon Z_h = 6.283185 (Gibbons-Hawking 2*pi): kappa = sqrt(8 pi/3)/Z_h = 0.460659
+  (iii) horizon Z_h = 5.788810 (half of cH_Lambda): kappa = sqrt(8 pi/3)/Z_h = 0.500000
+  (iii) horizon Z_h = 5.788810 (Z = sqrt(32 pi/3)): kappa = sqrt(8 pi/3)/Z_h = 0.500000
+      ratio 2*pi / (2 sqrt(8 pi/3)) = 1.085402 (8.5% apart, k03)
+  (iv) the 32pi identity, both footings (k05 S1, recomputed with CLOSURE_SHEET a0):
+    canonical: rho_DE 5.8424e-27 kg/m^3, Lambda*l0^2 = 100.531 (8pi/kappa^2 = 100.531), cH_Lambda/a0 = 5.7888 (half: 2sqrt(8pi/3) = 5.7888), rho c^2 G/a0^2 = 4.0000 (1/kappa^2 = 4.0000)
+    alt: rho_DE 5.8862e-27 kg/m^3, Lambda*l0^2 = 69.350 (8pi/kappa^2 = 69.350), cH_Lambda/a0 = 4.8080 (half: 2sqrt(8pi/3) = 5.7888), rho c^2 G/a0^2 = 2.7594 (1/kappa^2 = 2.7594)
+====================================================================================================
+B. THE SCREEN GEOMETRY
+====================================================================================================
+  SS      state N  T in [8.913e-17, 1.380e-12] s^-2  template S = [0.0000, 0.0000]  required 0.02
+  WB      state L  T in [1.479e-27, 2.455e-23] s^-2  template S = [0.0115, 0.9126]  required 0.98
+  Pal4    state N  T in [2.512e-29, 1.660e-28] s^-2  template S = [0.9797, 0.9945]  required 0.02
+  dwarfs  state L  T in [1.549e-32, 9.333e-30] s^-2  template S = [0.9972, 1.0000]  required 0.98
+  SPARC   state L  T in [1.259e-33, 1.479e-30] s^-2  template S = [0.9992, 1.0000]  required 0.98
+  the multiplier N (0 < N <= 1) that a notch must supply at each class's strict end:
+    SS     : at T_lo N in [0, 1]; at T_hi N in [0, 1]
+    WB     : at T_lo N in [1.074, 1]; at T_hi N in [85.41, 1]
+    Pal4   : at T_lo N in [0, 0.02011]; at T_hi N in [0, 0.02041]
+    dwarfs : at T_lo N in [0, 1]; at T_hi N in [0, 1]
+    SPARC  : at T_lo N in [0, 1]; at T_hi N in [0, 1]
+  -> the wide binary's 2 kAU end (T = 2.455e-23) has the template's S = 0.0115: the anchor demands N >= 85.2, impossible for N <= 1
+  -> so TVS1's boost anchor is STRICTER than the data: the adopted template gives S = 0.0115 there and still passes G2 (chi2 8.19)
+  edge rooms: Pal 4 low edge 0.43 dex, high edge 0.95 dex, Solar-System edge -6.56 dex
+  2-param notch 'lorentzian' (Pal 4 + dwarfs + 30 kAU): w_min = NONE dex; theatre line 0.2 dex; none/theatre
+  2-param notch 'sech2' (Pal 4 + dwarfs + 30 kAU): w_min = NONE dex; theatre line 0.2 dex; none/theatre
+  2-param notch 'gaussian' (Pal 4 + dwarfs + 30 kAU): w_min = NONE dex; theatre line 0.2 dex; none/theatre
+  -> the notch's job needs w ~ 0.25 dex, ABOVE TVS1's 0.2 dex theatre line: the observed
+     0.43 dex Pal 4 room is wide enough for a physical notch. TVS1's '<0.2 dex' estimate
+     arises only if the notch alone must also hold 0.98 at the wide binaries' 2 kAU end,
+     where the adopted template itself gives 0.0115.
+  the Sun's S' term: power law vs compact support (T/T* = 8e-14/4.22e-26)
+    T_sun (2GM/r^3 at 1 AU) = 7.930e-14 s^-2;  T/T* = 1.879e+12
+    power law S = 1/(1+x^n) = 2.560e-09;  its S' term scales as S*x^n = 1.000e+00
+    compact support S = exp(-x^n) = 0.000e+00;  its S' term scales as exp(-2x^n) = 0 to double
+  the S' push in binaries: the background-subtraction factor (g_bin/g_gal)^2
+     5 kAU: g_bin 3.559e-10, factor 3.5089, push -0.02 -> -0.070 x g_N
+    12 kAU: g_bin 6.179e-11, factor 0.1058, push -0.60 -> -0.063 x g_N
+    20 kAU: g_bin 2.224e-11, factor 0.0137, push -3.30 -> -0.045 x g_N
+    30 kAU: g_bin 9.886e-12, factor 0.0027, push -9.50 -> -0.026 x g_N
+  the sharpest smooth (Fermi) Pal 4 edge: w_max = 0.1272 dex (analytic), x1 = -28.815
+    check at the limits: S(xr) = 0.9800 (need >= 0.98), S(xl) = 0.0200 (need <= 0.02)
+    transition span 0.02->0.98 = 2 log10(49) w = 0.4300 dex in a 0.43 dex room
+  TVS1 theatre line 0.2 dex: width parameter 0.1272 < 0.2 (theatre on the width reading); transition span 0.4300 > 0.2 (not theatre on the span reading). The room is exactly saturated either way.
+====================================================================================================
+C. THE CHARGE LEDGER (G0b)
+====================================================================================================
+  delivered fraction of rule 6's charge (FORM6 / CLOSURE_SHEET):
+    clock_flow  : 1-7%  -> deficit factor 14.3 to 100
+    seeded      : 2-12%  -> deficit factor 8.3 to 50
+    TFD3        : 15-16%  -> deficit factor 6.2 to 7
+  the modulus's floor: 4 pi G rho_X against SFR1's negative minima
+    cosmic rho_X = 5.41 rho_b = 2.253e-27 kg/m^3 -> 4 pi G rho_X = 1.890e-36 s^-2
+    SFR1 |rho~| minima (canonical) = ['3.22e-28', '1.08e-28', '1.07e-28', '1.09e-28']
+    ratio 4 pi G rho_X / |rho~| = 5.869e-09 .. 1.766e-08
+    -> a cosmic floor is 1.7e+08x too small; the floor must be local
+    local (law's own halo) value at 4.3 ell = 27.9 kAU: 4 pi G rho_ph = 2.242e-26 s^-2 (same order as |rho~|)
+  modulus vs the S' quadrupole at the Sun: |rho~|max 3.22e-28 vs 4.0e-27 = 0.081 of it (an l=2 effect; no monopole, so G2's data side is unmoved)
+  form B (record)                 : 10 PASSES / 5 FAILS / 2 NOT DECIDED
+  form B-G+SFR1 (record)          : 9 PASSES / 5 FAILS / 2 NOT DECIDED / 1 NOT EVALUABLE
+  form M on form B's screen       : 11 PASSES / 4 FAILS / 2 NOT DECIDED
+  form M on SFA1's filter         : 11 PASSES / 4 FAILS / 2 NOT DECIDED
+
+wrote synth2_results.json

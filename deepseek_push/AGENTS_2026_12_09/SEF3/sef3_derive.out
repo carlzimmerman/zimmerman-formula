@@ -1,0 +1,61 @@
+== A. Kinetic matrix in (Phi, a, chi), k = 1 ==
+  L/k^2 = F2*chi**2*w - 2*Phi*a + 2*Phi*chi*u - 2*Phi*chi + a**2 - 2*a*chi*u + 2*a*chi + chi**2
+  M (basis Phi, a, chi) = [[0, -1, u - 1], [-1, 1, 1 - u], [u - 1, 1 - u, F2*w + 1]]
+  det M = -F2*w + u**2 - 2*u   (-(w F^2 + kappa), kappa = 2u - u^2)
+  Phi equation (a constraint, M_PhiPhi = 0): -2*a + 2*chi*u - 2*chi = 0
+  chi equation: 2*F2*chi*w + 2*Phi*u - 2*Phi - 2*a*u + 2*a + 2*chi = 0
+  ->  chi = a/(u - 1),  Phi = a*(-F2*w + u**2 - 2*u)/(u - 1)**2
+  after chi: L/k^2 = a^2 * (-(-F2*w + u**2 - 2*u)/(u - 1)**2)
+  K_kin/k^2 = K0 + (1+K0) w F^2 ?  residual 0   (K0 = kappa/(1-kappa) = u*(2 - u)/(u**2 - 2*u + 1))
+  ghost test: the only reduced kinetic entry is K_kin; K_kin > 0 on F^2 in [0,1]
+    iff kappa > 0 and F^2 >= 0 and w > 0  ->  0 < u < 1.
+    at F^2 = 0: K_kin = u*(2 - u)/(u**2 - 2*u + 1);  at F^2 = 1: K_kin = (-u**2 + 2*u + w)/(u**2 - 2*u + 1)
+    u = -0.1: kappa = -0.21, K0 = -0.173554, GHOST
+    u = +0: kappa = +0, K0 = +0, no ghost
+    u = +1e-06: kappa = +2e-06, K0 = +2e-06, no ghost
+    u = +0.5: kappa = +0.75, K0 = +3, no ghost
+    u = +0.999: kappa = +0.999999, K0 = +999999, no ghost
+    u = +1: kappa = +1, K0 = +inf, no ghost
+    u = +1.2: kappa = +0.96, K0 = +24, no ghost
+  full 3x3 inertia: negative eigenvalue count of M over (F^2, w, u)
+    u = -0.1: negative-eigenvalue counts [1, 2] on the (F^2, w) grid
+    u = +0: negative-eigenvalue counts [1] on the (F^2, w) grid
+    u = +1e-06: negative-eigenvalue counts [1] on the (F^2, w) grid
+    u = +5e-06: negative-eigenvalue counts [1] on the (F^2, w) grid
+    u = +1.25e-05: negative-eigenvalue counts [1] on the (F^2, w) grid
+    u = +0.5: negative-eigenvalue counts [1] on the (F^2, w) grid
+    u = +0.999: negative-eigenvalue counts [1] on the (F^2, w) grid
+
+== B. Static equations (k = 1, 4 pi G = 1) ==
+  d/dPhi (value, secant):  -2*a + 2*chi*u - 2*chi + 2*rho = 0
+  d/dchi (variation, tangent):  2*F2*chi*w + 2*Phi*u - 2*Phi - 2*a*u + 2*a + 2*chi = 0
+  chi = (a - rho)/(u - 1)
+  Phi = (-F2*a*w + F2*rho*w + a*u**2 - 2*a*u + rho)/(u - 1)**2
+  static (a = 0): Phi = rho*(F2*w + 1)/(u - 1)**2
+  Phi / [rho (1 + m F^2)/(1-u)^2] - 1 = F2*(-m + w)/(F2*m + 1)   (secant value; SEF2's exact law)
+  with the secant in the value: Phi = rho*(F2*m + 1)/(u - 1)**2;  residual 0
+  with the screen S0 (secant value): Phi = rho*(F2*S0*m + 1)/(u - 1)**2
+  ratio to the u = 0 carrier: (u - 1)**(-2)   (chi -> chi/(1-u), Phi -> Phi/(1-u)^2, same S0)
+
+  position space (standard 4 pi G = 1, laplacian -> k^2, chi = phi_N):
+    laplacian chi = rho/(1-u)
+    (1-u) laplacian Phi = div[ S(T) nu(|grad chi|/a0) grad chi ] + S' term
+  so grad chi = grad phi_N/(1-u) and the S' term's coefficient carries no u.
+
+== C. Screen expansion: the S' operator and what the cross term can touch ==
+  delta[S W_Q] = S * 2m G_i d_i(dchi)  +  S' W_Q * (2/3)(c^2/K) X^TF_ij d_i d_j(dchi)
+  delta S / delta(dchi) = -2 d_i[S m G_i]  +  (2/3) d_i d_j[ S' W_Q c^2 X^TF_ij / K ]
+  rank: the first is a vector divergence (one derivative, rank 1 in the background field), the second
+  a double divergence of a traceless tensor (two derivatives, l = 0 + l = 2).  Different operators.
+  the cross term q = 2u A.Dchi contributes 2u d_i(Phi - xidot) d_i(dchi): a vector contraction only,
+  and with the background A = grad Phi_b it is 2u G_i d_i(dchi), i.e. the SAME vector rank as the
+  template's first term - not as the S' term.
+  -> the S' operator's coefficient has NO u in it. The cross term cannot change it except by rescaling chi.
+
+  cancellation would require  2 u(x) G_i = -(2/3) d_j[ S'(K) W_Q c^2 X^TF_ij / K ]  for every i,
+  i.e. u(x) = -d_j[ S'(K) W_Q X^TF_ij / K ] / (3 G_i).  Section D computes that ratio at the Sun and in a binary.
+
+== D. Dispersion relation with the SEF2 floor ==
+  omega^2 = (rho~ k^2 + lambda_s c^2 k^4) / (k^2 [K0 + (1+K0) w F^2]) = (c^2*k^2*lambda_s + rho_tilde)*(u**2 - 2*u + 1)/(F2*w*(-u**2 + u*(u - 2) + 2*u - 1) + u*(u - 2))
+  F^2 -> 0 (outside the filter): omega^2 -> rho~/K0 + lambda_s c^2 k^2/K0  (both bounded)
+  without the floor (K0 = 0): omega^2 -> rho~/(w F^2) -> -infinity, SFR1's unbounded growth
