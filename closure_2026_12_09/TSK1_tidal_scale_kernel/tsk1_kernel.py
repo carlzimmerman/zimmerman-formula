@@ -288,4 +288,7 @@ def real():
 
 
 if __name__ == '__main__':
+    np.seterr(all='ignore')     # macOS Accelerate matmul raises spurious FP warnings (paths would leak into logs)
+    _l = library(EXT, 'canonical', DIM_T)
+    assert np.all(np.isfinite(_l['logv'])) and np.all(np.isfinite(deco_table()[1])), 'non-finite library value'
     {'controls': controls, 'real': real}[sys.argv[1]]()
