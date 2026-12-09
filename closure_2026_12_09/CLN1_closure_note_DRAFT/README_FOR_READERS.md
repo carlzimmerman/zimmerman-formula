@@ -1,4 +1,4 @@
-# CLN1: a closed gate table for a dark-energy-scaled acceleration law (version 2)
+# CLN1: a closed gate table for a dark-energy-scaled acceleration law (version 3)
 
 This archive holds everything behind the note:
 - **FRZ1_closure_sheet/**: the closure sheet (seventeen rows, one word each) and its Lean certificate.
@@ -8,11 +8,12 @@ This archive holds everything behind the note:
 - **DPS1_pulsars/, KLG1_kids_legacy_g11a/, KLC1_kids_legacy_g13a/, EHS1_edge_scan/**: criteria and results of the new grades.
 - **FRD1_frida_seal/**: the sealed FRIDA rotation-curve prediction.
 - **deepseek_closure/, deepseek_swarm/**: the closure-route document, TVS1 and its erratum, and the swarm verdicts cited in the note
-  (waves 2-4, the wave-7 capstone and the wave-8 closure file with its correction).
+  (waves 2-4, the wave-7 capstone, the wave-8 closure file with its correction, the final-theory file, and the
+  raw VLA cube lane RAW_CUBE with Carl's flux decision D7).
 - **PRX1_addendum_A2_DRAFT/** (new in version 2): the drafted, NOT adopted addendum that would co-register the raw-astrometry
   estimator for Gaia DR5, with its Lean files and reproduction log.
 - **lanes_v2/** (new in version 2): results of the later lanes of 9 December (raw rebuilds RAW2, RAW10, RAW11, RAW13; BPL1;
-  SMR1 and part S; searches ASG1 with its erratum, VSG1, TSK1; speed-free lanes VFR1, SRF2, HLD1).
+  SMR1 and part S; searches ASG1 with its erratum, VSG1, TSK1; speed-free lanes VFR1, SRF2, HLD1; RAW13b, new in version 3).
 - **The kit**: `CLN1_sources.py` reads every number and word from these files at one git commit, `CLN1_build.py` builds
   the note and this archive reproducibly, and `CLN1_audit.py` checks facts, macros, typed numbers, commit hashes, build
   and hygiene.

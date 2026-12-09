@@ -1,16 +1,20 @@
-# CLN1 kit: a closing note on form B's gate table (state of 2026-12-09, version 2)
+# CLN1 kit: a closing note on form B's gate table (state of 2026-12-09, version 3)
 
 Title: "A Closed Gate Table for a Dark-Energy-Scaled Acceleration Law: Ten Passes, Five Named Fails, Two Undecided, and
 the Data That Decide Them". Carl, 2026-12-09: "okay commit this work and write a paper on it".
 
-- **Version 2 (BUILD ONLY, NOT PUBLISHED):** re-pinned to origin `d14af4bc81` (the commit that put DeepSeek waves 4-8 on
+- **Version 3 (BUILD ONLY, NOT PUBLISHED; Carl: "we need the final closure in a zenodo paper to get a doi"):** re-pinned to
+  origin `5654d1db28`. Adds RAW_CUBE (AGC 114905 from the raw VLA cube, with Carl's D7 flux decision), RAW13b, the
+  MECH_SYNTH / MECH_AUDIT mutation search and the verdict of FINAL_THEORY_2026_12_09.md, the cube in the deciders table,
+  and HIP1's DOI as a reference. Words and tally unchanged. v2 (pin `d14af4bc81`, kit `88804b9367`) recoverable from git.
+- **Version 2:** re-pinned to origin `d14af4bc81` (the commit that put DeepSeek waves 4-8 on
   origin). Adds a section on the later lanes of 9 December (RAW2, PRX1 addendum A2 DRAFT, EFE_MATCH / TIDAL_REGRADE,
   VSG1, TSK1, BPL1, SMR1 + part S, RAW10, VFR1 / SRF2 / HLD1, RAW11, RAW13, CLUSTER_AUDIT, G0B_FIRST / CHARGE_TOP,
   ASG1 + erratum, the SR wave), the HISTKEY result, the TVS1 erratum, A2 in the deciders table and new limits. Every
   gate word and the tally (10 / 5 / 2) are unchanged. Version 1 (pin `c990f88f26`, kit commit `4dc4dcbca2`) stays
   recoverable from git.
 - **Pin:** every number and word in the note is a macro read by `CLN1_sources.py` from committed record files at origin
-  `d14af4bc81` (`CLN1_pin.txt`): by key from JSON files, by one regular-expression group from Markdown files (each
+  `5654d1db28` (`CLN1_pin.txt`): by key from JSON files, by one regular-expression group from Markdown files (each
   pattern must match exactly as often as stated). Commit hashes typed in the note are checked to be ancestors of the pin.
 - **Sources:** FRZ1 closure sheet, LFX1, Carl's decisions 2026-12-08c, 2026-12-09 (survivor rule and addendum),
   2026-12-09b (PRX1 adopted), PRX1 and addendum A1, DPS1, KLG1, KLC1, EHS1 and correction C1, FRD1, and the DeepSeek

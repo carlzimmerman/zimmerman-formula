@@ -54,7 +54,7 @@ ALLOW = [
     (r"\[\d+pt\]|\\itemsep\d+pt|\\parskip\d+pt|\{\d+pt\}|p\{\d+\.\d+cm\}", "layout lengths"),
     (r"\b[Rr]ules? 5 and 6\b|\b[Rr]ule 6\b|\bsections? \d\b|\bwave \d\b", "names of rules, sections and swarm waves in cited record files"),
     (r"\$\^[a-c\\dagger\\ddagger]+\$", "table notes"),
-    (r"\b[Vv]ersions? [12]\b", "version label of this note"),
+    (r"\b[Vv]ersions? [123]\b", "version label of this note"),
     (r"\b(?:waves? \d(?:--\d)?)\b", "names of swarm waves"),
 ]
 
@@ -116,7 +116,8 @@ def main():
     words = [F[f"row_G{i}_word"]["value"] for i in range(17)] + [F[k]["value"] for k in
              ("klg_word", "klc_word_can", "surv_adopted", "tvs_word", "lfx_g13a", "prx_g13a_lfl", "ehs_can", "ehs_alt",
               "raw2_label_can", "raw2_label_alt", "raw2_g2", "a2_status", "tr_word", "bpl_word", "w8_withdrawn", "raw10_word",
-              "raw11_word", "raw13_word", "asg_word", "asg_tie", "vsg_word", "g0bf_word", "ct_word")]
+              "raw11_word", "raw13_word", "asg_word", "asg_tie", "vsg_word", "g0bf_word", "ct_word",
+              "cube_word", "r13b_word", "ft_excl")]
     words += [f"{F['tally_pass']['value']} PASSES", f"{F['tally_fail']['value']} FAILS", f"{F['tally_nd']['value']} NOT DECIDED"]
     miss = [w for w in words if w not in flat]
     P(f"A7 {len(words)} words present in the PDF text: {'PASS' if not miss else 'FAIL ' + str(miss)}"); ok &= not miss

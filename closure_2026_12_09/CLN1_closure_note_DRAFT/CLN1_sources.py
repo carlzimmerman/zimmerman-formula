@@ -56,6 +56,13 @@ CAP = "deepseek_push/AGENTS_2026_12_09_WAVE7/FINAL_CAPSTONE_2026_12_09.md"
 W8C = "deepseek_push/AGENTS_2026_12_09_WAVE8/CLOSURE_AND_EXPLANATIONS_2026_12_09.md"
 W4V = "deepseek_push/AGENTS_2026_12_09_WAVE4/WAVE4_VERDICT_2026_12_09.md"
 TVSE = "deepseek_push/DR4_CLOSURE_2026_12_09/TVS1_ERRATUM_2026-12-09.md"
+# v3
+RAWC = "deepseek_push/AGENTS_2026_12_10/RAW_CUBE/RESULT.md"
+D7 = "deepseek_push/AGENTS_2026_12_10/RAW_CUBE/CARLS_DECISION_2026-12-09_D7.md"
+R13B = "closure_2026_12_09/RAW13b_g13a_slope_and_emissivity/RESULT.md"
+FT = "deepseek_push/AGENTS_2026_12_10/FINAL_THEORY_2026_12_09.md"
+HIPR = "closure_2026_12_09/HIP1_hi_test_preregistration_DRAFT/HIP1_record.json"
+HIPM = "closure_2026_12_09/HIP1_hi_test_preregistration_DRAFT/HIP1_zenodo_metadata.json"
 
 ROWS = ("G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G10c", "G11", "G11a", "G12", "G13", "G13a", "G14",
         "G15", "G16")
@@ -337,6 +344,33 @@ RXW = [
     ("sr_kappa", CAP, r"\*\*SR_KAPPA \S (NO-GO, no new clue)\.\*\*", 1),
     ("sr_coinc", CAP, r"perturbed identity \(368\);\s+\*\*(0 coincidences)\*\*", 1),
     ("sr_nval", CAP, r"Exhaustive to complexity 7: (\d+,\d+,\d+) distinct values", 1),
+    # ---- v3 ----
+    ("cube_word", RAWC, r"^\*\*FROZEN WORD: (CONFIRMS THE CENTRAL TILT)\. G10c stays FAILS / FAILS\.\*\*", 1),
+    ("cube_i", RAWC, r"^\| S1 beam-corrected i \| [^|]* \| \*\*(\d+ \+- \d+ deg)\*\* \|", 1),
+    ("cube_v", RAWC, r"^\| V = Vproj / sin i \| [^|]* \| \*\*(\d+\.\d km/s)\*\* \|", 1),
+    ("cube_r", RAWC, r"^## The G10c row \(R = (\d\.\d kpc),", 1),
+    ("cube_can", RAWC, r"^\| canonical \| \*\*(-\d\.\d+)\*\* \|", 1),
+    ("cube_alt", RAWC, r"^\| alt \| \*\*(-\d\.\d+)\*\* \|", 1),
+    ("cube_fav", RAWC, r"^\| canonical \| \*\*-\d\.\d+\*\* \| (-\d\.\d+) \|", 1),
+    ("cube_fav_alt", RAWC, r"^\| alt \| \*\*-\d\.\d+\*\* \| (-\d\.\d+) \|", 1),
+    ("cube_need", RAWC, r"Reaching -0\.10 needs V = (\d+\.\d / \d+\.\d km/s) at", 1),
+    ("cube_x", RAWC, r"(\d\.\d-\d\.\dx) the measured curve", 1),
+    ("cube_lit", RAWC, r"face-on than the literature (\d+ \+- \d)", 1),
+    ("cube_flux", RAWC, r"^\| flux \(Jy km/s\) \| [^|]* \| \*\*(\d\.\d+)\*\* \(ALFALFA", 1),
+    ("cube_beam", RAWC, r"Beam (\d+\.\d x \d+\.\d arcsec)", 1),
+    ("d7_words", D7, r"^Carl's words: \"([^\"]+)\"", 1),
+    ("d7_ref", D7, r"the ALFALFA single-dish flux of AGC 114905, (\d\.\d+ Jy km/s)", 1),
+    ("r13b_word", R13B, r"Still \*\*(NOT EVALUABLE on both footings)\*\*", 1),
+    ("r13b_z", R13B, r"PRIMARY reads Z (\+\d\.\d+ / \+\d\.\d+) \|", 1),
+    ("r13b_plant", R13B, r"comes back at a median of (\d\.\d+), sigma", 1),
+    ("r13b_fragile", R13B, r"\*\*So even with every control passing, the word would be (FRAGILE)\.\*\*", 1),
+    ("ft_verdict", FT, r"\*\*The verdict is stated up front: (there is no theory in the explored space that passes all gates)\.\*\*", 1),
+    ("ft_genomes", FT, r"(\d,\d+) unique genomes", 1),
+    ("ft_best1", FT, r"The best 1-sigma card is \*\*(\d+ PASSES / \d FAILS / \d ND / \d NE)\*\*", 1),
+    ("ft_best3", FT, r"The best 3-sigma card is \*\*(\d+ PASSES / \d FAILS / \d ND / \d NE)\*\*", 1),
+    ("ft_excl", FT, r"\*\*(G2, G6 and G8 are never all three PASSES)\.\*\* This is", 1),
+    ("ft_audit", FT, r"The audit's verdict: \*\*(no MECH_SYNTH genome beats form B; no record gate word changes)\.\*\*", 1),
+    ("ft_g10c", FT, r"The largest 105 median compatible with the four SPARC words is \*\*(-\d\.\d+)\*\*", 1),
     ("sr_screen", CAP, r"\*\*SR_SCREEN \S (no <=3-parameter screen)\.\*\*", 1),
 ]
 
@@ -352,6 +386,8 @@ JS = [  # (key, path, json path, format)
     ("klc_word_can", KLCJ, ["primary", "canonical", "word"], None),
     ("klc_word_alt", KLCJ, ["primary", "alt", "word"], None),
     ("klc_fragile_can", KLCJ, ["fragile", "canonical"], "len"),
+    ("hip_doi", HIPR, ["doi"], None),
+    ("hip_title", HIPM, ["metadata", "title"], None),
 ]
 
 
