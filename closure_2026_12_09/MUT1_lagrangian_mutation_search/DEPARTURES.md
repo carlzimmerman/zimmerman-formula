@@ -47,3 +47,11 @@ charge cache), and a concurrent lane's working folder (MECH_SYNTH) is under 10 M
 The frozen line (free at start minus 5 GB) cannot recover, so it is reset the same way: **free disk now 37 GB, line
 32 GB**, read with `df -g /`. The memory and swap lines are unchanged. The paused process is resumed with SIGCONT and
 a new watchdog (`watch_pid.sh`) attached to the same process id; nothing in the run is restarted or changed.
+
+## D3 (written while the main run was paused again; only control lines printed, all ok)
+
+Free disk kept falling below the D2 line (31 GB at 21:25 UTC, 30 GB after). The consumer is a separate, bounded lane
+(a CASA reduction of radio visibilities whose work folder swings by several GB as it writes temporary files). On the
+parent session's instruction the free-disk line is lowered to **15 GB**. This is the free-disk line only: memory and
+swap lines, the search, every grader and every word are unchanged. The D2 watchdog is stopped and `watch_pid.sh` is
+re-attached to the same process id with line 15 GB.
