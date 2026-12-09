@@ -34,7 +34,7 @@ R = 9.9 kpc from the cube spectra on the major axis (line channels only).
 D6 (velocity scale). Channel velocity offsets are put in the galaxy rest frame,
 dv_rest = dv_opt / (1 + z), z = vsys / c = 0.0181 (a 1.8 % effect on V, ~0.016 dex on Delta).
 
-D7 (flux check — FLAGGED FOR CARL, NOT RESOLVED HERE). The frozen check compares with a
+D7 (flux check — RESOLVED by Carl's decision 2026-12-09, `CARLS_DECISION_2026-12-09_D7.md`: reference = ALFALFA 0.96, tolerance 20 % unchanged; the check PASSES). The frozen check compares with a
 "published 0.73 +- 0.07 Jy km/s" that has no source in the record. The record's own value for
 AGC 114905 is the ALFALFA single-dish flux 0.96 Jy km/s (Leisman 2017; RAW10 re-read 0.942,
 `closure_2026_12_09/RAW10_g10c_raw_hi/raw10.out` line 53). Our cube gives 0.961 (mask) and a

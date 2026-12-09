@@ -1,5 +1,8 @@
 # RAW_CUBE — RESULT: AGC 114905 from the raw VLA cube
 
+**FROZEN WORD: CONFIRMS THE CENTRAL TILT. G10c stays FAILS / FAILS.** Flux reference per Carl's
+decision 2026-12-09 (ALFALFA 0.96, `CARLS_DECISION_2026-12-09_D7.md`).
+
 **2026-12-09. Adopts nothing, changes no gate word, pools no footing. kappa = 1/2 and 5.41 FITTED.**
 Supersedes the headline numbers of b3717dac20 (DEPARTURES D10); the reading is the same.
 
@@ -41,11 +44,9 @@ dispersion and the beam) at the favourable tilt.
   face-on than the literature 31 +- 2, and that helps the row (V = Vproj / sin i rises: -0.84 here
   vs -1.01 at 31), but even the -1 sigma end (i 21) gives -0.58 / -0.61. There is no face-on escape
   at a measured inclination; the RAW10 escape needed i ~ 10 deg with W50 held fixed.
-- **The flux check, as frozen, fails:** 0.933 vs "0.73 +- 0.07" (+28 %), and the frozen text would call
-  the cube unusable. That reference has no source in the record; the record's own reference
-  (ALFALFA single-dish 0.96, RAW10) agrees to 3 %. **Carl's ruling (D7) decides which applies;**
-  under the frozen text the word is UNUSABLE CUBE, under the ALFALFA reference it is CONFIRMS THE
-  CENTRAL TILT. Either way no gate word moves.
+- **Flux check:** by Carl's decision (D7) the reference is ALFALFA's single-dish 0.96 Jy km/s
+  (the frozen "0.73 +- 0.07" had no source in the record); the cube's 0.933 is 0.97 x that,
+  inside the frozen 20 %: PASS. The word above therefore stands as the frozen word.
 - Caveats: 19 arcsec beam (26 arcsec = 9.9 kpc, so ~1.4 beams); the kinematic inclination is not
   constrained at this resolution (frozen cross-check not possible; reported, not forced); D data
   nearly all flagged by NRAO's pipeline (a re-calibration from the raw SDM would be a new lane).
