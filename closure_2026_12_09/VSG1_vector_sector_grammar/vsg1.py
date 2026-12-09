@@ -93,7 +93,18 @@ for fo in FOOT:
         row = [min(GRID[fo][f'{f}|{E}|{L}']['chi2'] for f in FG) for E in EG]
         P(f"     L {L:>5}: min over f of chi2 per E {dict(zip(EG, [round(x, 2) for x in row]))}")
 # S4 / EXT only where chi2 passes (criteria section 1, Part G)
-NEED = {fo: [k for k, _ in GBEST[fo]["pass_points"]] for fo in FOOT}
+def fE(k): f_, E_, _ = k.split("|"); return float(f_) * float(E_)
+NEED = {}                                                      # D1: sampling of the S4 / EXT points
+for fo in FOOT:
+    assert all(GRID[fo][f"{f}|{E}|{L}"]["chi2"] == GRID[fo][f"{f}|{E}|0"]["chi2"] for f in FG for E in EG for L in ("k0", "k4")), "k0/k4 differ from L = 0"
+    pts = []
+    for L in ("0", "k8", "k12"):
+        ps = [(fE(k), -v["chi2"], k) for k, v in GRID[fo].items() if k.endswith("|" + L) and v["chi2"] <= CRIT]
+        if ps: pts.append(max(ps)[2])
+    if GBEST[fo]["n_pass_chi2"]: pts.append(GBEST[fo]["at"])
+    pts += [f"{f}|{E}|0" for f, E in ((0.5, 0.5), (0.5, 1), (1.0, 1), (1.0, 1.5))]
+    NEED[fo] = list(dict.fromkeys(pts))
+    P(f"  [{fo}] D1 S4 / EXT points: {NEED[fo]}")
 if any(NEED[fo] for fo in FOOT):
     P("  chi2 passes somewhere: computing JGS1's pooled S4 / EXT at those points")
     g2, tsrc2 = GJ["tss_ns"]("g2")
@@ -111,12 +122,26 @@ if any(NEED[fo] for fo in FOOT):
         return float(np.mean(out))
     for fo in FOOT:
         for k in NEED[fo]:
-            f, E, L = k.split("|"); f, E = float(f), float(E)
-            s4, ex = gpool(fo, f, E, L, "S4"), gpool(fo, f, E, L, "EXT"); lo, hi = BAND[fo]
-            GRID[fo][k].update(S4=s4, EXT=ex, G2R="PASSES" if (lo <= s4 <= hi and lo <= ex <= hi) else "FAILS")
+            f, E, L = k.split("|"); f, E = float(f), float(E); sk = f"S4|{fo}|{k}"
+            if sk not in STATE:
+                if STOP["flag"]: dump(CK, STATE); P("SIGTERM: checkpoint written"); sys.exit(143)
+                STATE[sk] = [gpool(fo, f, E, L, "S4"), gpool(fo, f, E, L, "EXT")]; dump(CK, STATE)
+            s4, ex = STATE[sk]; lo, hi = BAND[fo]
+            GRID[fo][k].update(S4=s4, EXT=ex, G2R="PASSES" if (GRID[fo][k]["chi2"] <= CRIT and lo <= s4 <= hi and lo <= ex <= hi) else "FAILS")
             P(f"   [{fo}] {k}: chi2 {GRID[fo][k]['chi2']:.3f} S4 {s4:.4f} EXT {ex:.4f} -> G2R {GRID[fo][k]['G2R']}")
 G2PASS = {fo: [k for k in NEED[fo] if GRID[fo][k].get("G2R") == "PASSES"] for fo in FOOT}
-GWORD = {fo: ("G2R PASSES FOR SOME KEY" if G2PASS[fo] else "NO SEPARATION-INDEPENDENT KEY PASSES G2R") for fo in FOOT}
+MONO = {}
+for fo in FOOT:
+    row = [GRID[fo][f"{f}|{E}|0"] for f, E in ((0.5, 0.5), (0.5, 1), (1.0, 1), (1.0, 1.5))]
+    s4s = [r["S4"] for r in row]; exs = [r["EXT"] for r in row]
+    MONO[fo] = bool(all(np.diff(s4s) > 0) and all(np.diff(exs) > 0))
+    top = [k for k in NEED[fo][:3]]
+    below = all(GRID[fo][k]["S4"] < BAND[fo][0] and GRID[fo][k]["EXT"] < BAND[fo][0] for k in top)
+    P(f"  [{fo}] D1 monotonicity row fE 0.25/0.5/1/1.5: S4 {[round(x, 4) for x in s4s]}, EXT {[round(x, 4) for x in exs]}; monotone {MONO[fo]}; "
+      f"largest-fE passing points below the band: {below}")
+    MONO[fo] = dict(monotone=MONO[fo], largest_fE_below_band=below, S4=s4s, EXT=exs)
+RES["partG_D1"] = dict(points=NEED, mono=MONO)
+GWORD = {fo: ("G2R PASSES FOR SOME KEY" if G2PASS[fo] else ("NO SEPARATION-INDEPENDENT KEY PASSES G2R" + ("" if (MONO[fo]["monotone"] and MONO[fo]["largest_fE_below_band"]) else " (READING INCOMPLETE: D1's monotone reading does not hold)"))) for fo in FOOT}
 for fo in FOOT: P(f"  PART G WORD [{fo}]: {GWORD[fo]} {G2PASS[fo][:10]}")
 RES["partG"] = dict(best=GBEST, word=GWORD, pass_points=G2PASS, grid={fo: GRID[fo] for fo in FOOT})
 del g, popF, template                                         # free the bins population before Part V
