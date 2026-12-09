@@ -32,3 +32,27 @@ a resource line, not a data check. Every other inherited check passes on Legacy:
 **Coverage, as the frozen rule reads it:** 317 of the 326 accepted on Legacy (9 dropped by zero weight); M3 108 of 109
 (1 dropped: 1eRASS J090128.8-013837), well inside the 11-cluster line. 155 candidates accepted on Legacy outside the 326
 are discarded, as frozen.
+
+## D4 (written 2026-12-09, AFTER the Legacy grade, the variant grades and the first plant grades were seen; disclosed as such)
+
+Two control constructions were wrong as coded. Both are code errors in the controls, not in the measurement or the
+grade; the primary grade and the variants are not re-run or changed.
+
+**D4a. K1 plant template.** The plant put form B's predicted amplitude on X7's C* template (from `x7_analysis.py`).
+ZN4's grader measures M3's amplitude against a different reference template: on KiDS-1000 its A is 1.5596 where X7's
+A_CAL on the same stack is 1.3695 (ratio 1.139, h 0.672 canonical; `x7_analysis_results.json`, RTG13 cache). The
+noise-free plant therefore came back high by the same factor: A 1.1803 / 1.1636 against pred 1.0376 / 1.0193,
+Z +1.540 / +1.276 (canonical, h 0.672 / 0.686), so the frozen K1a line (|Z| < 1) read FAIL as coded, and the noisy
+plants read +1.558 / +1.442, +1.247 / +1.014, +2.865 / +2.357, -0.293 / +0.257, +0.948 / +1.044 (median |Z| 1.247 /
+1.044, also over 1). **Correction:** the planted amplitude is rescaled per h cell by pred / A_noise-free (the grader's
+own template ratio, read from the noise-free plant job; `klc1_x7.py plant --scale`), and the plant is re-run (labels
+PLANTSN, PLANTS0-4). The rescaled noise-free plant recovers pred by construction (it is a linearity check); the noisy
+plants then test recovery through the noise. Both the as-coded and the corrected plant results are printed in RESULT.
+Carl may read the as-coded FAIL as NOT EVALUABLE under PRX1 section 0 item 2; this lane reads it as a control-coding
+error and says so.
+
+**D4b. Cross-shear null and MUTATE sigma.** The grader carries s = s_CAL x A / A_CAL, so with the cross shear as data
+(A_x near 0, negative) s became tiny and negative (-0.0081 / -0.0136) and the grader's "Z" read +140 / +85: that number
+is not a null statistic. **Correction:** K2 reads A_x / s with s from the primary Legacy job (the tangential stack's own
+calibrated sigma, same clusters and weights), and MUTATE reads (A_x - pred) / s with the same s. The as-coded numbers
+are printed beside.
