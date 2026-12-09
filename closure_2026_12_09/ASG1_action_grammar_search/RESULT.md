@@ -153,7 +153,7 @@ The three walls the by-hand guess named, written before any code, are the ones t
 ## Compute
 
 One process, nice 17, caffeinate, OMP 1, under the watchdog (D2): about 2 min 20 s per run (main 14:43-14:45 UTC,
-MUTATE 14:45-14:48 UTC). Peak RSS 0.42 GB, no pause; the first run is kept as `run_main_first.log`. The lane folder is
+MUTATE 14:45-14:48 UTC). Peak RSS 0.42 GB, no pause; the first run is kept locally as `run_main_first.log` (logs are git-ignored; the `.out` files carry the runs). The lane folder is
 about 1.2 MB, with no fetch and no network.
 
 Files: `asg1.py`, `run_asg1.sh`, `asg1_lean.py`, `asg1_{main,MUTATE}.{json,out}`, `run_*.log`, `watchdog_*.log`,
