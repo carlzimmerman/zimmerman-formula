@@ -1,0 +1,26 @@
+# ASG1 departures (append-only; each entry committed alone before it is used)
+
+## D1 (written after the code and before any run of it; no number of this lane seen)
+
+Points the criteria left open, fixed here as the code does them:
+
+1. **Q carrier with X = none.** In form B's carrier the law's halo IS the clock's charge (FORM6 section 3; JCL1). With
+   no cold share there is no charge, so the phantom fraction is f_c = 0 at the galaxy test points and the member stops
+   at (i). (The criteria fixed f_c <= 0.12 for action-only and said nothing about X = none.)
+2. **Steps in the health filter.** A step key is graded as the limit of a logistic in ln(key / scale) of width 0.01,
+   with the same sign required at width 0.003. Jet media: M1 at n_H2 = 5e2-3e4 cm^-3 (9 log points, mu = 2.8 m_p) as
+   sheet diag(h,0,0), filament diag(h/2,h/2,0), sphere h I/3, plus the sheet at h = T*; M2 the vacuum tidal Hessian of
+   1.5 Msun at 15 kAU; M4 Plummer cores at 1e2 and 1e4 Msun pc^-3 (sphere); M3 the Sun's vacuum Hessian at the radius
+   where 2GM/r^3 + T_host = T*. Ten fixed jet directions n. Growth if N T*^2 > 1e-9 anywhere.
+3. **Ls in filter (i).** The Gaussian filter's kept phantom fraction at radius r is taken as 1 - exp(-r^2 / 2 l^2)
+   (l = 6.978 kAU); at the test radii (>= 0.3 kpc) this is 1 to machine precision.
+4. **N carrier kinetic health** is QUMOND well-posedness, d(nu_F y)/dy > 0 on y in [1e-6, 1e8], and F != flipped.
+5. **Q carrier with F other than the law's**: no record grades its health; such members already stop at (i), so the
+   code marks them unhealthy without computation (they never reach (ii)).
+6. **exp F in the k-essence health code** uses the simple F's kinetic expression as a stand-in for the sign only; exp
+   members stop at (i), so this never decides a member.
+7. **D carrier GW number** uses the law's deep-MOND potential difference of a 1e11 Msun galaxy between 10 and 100 kpc,
+   sqrt(G M a0) ln 10 / c^2, as phi_s, and |dv/c| = 2 phi_s (PA6's KA0c construction, which used 4.45e-7).
+8. **Gate card for Ts members** (only if any passes (ii)): SGS1 / TSS1 template words G1, G2, G3 PASSES, G6 FAILS
+   (CLOSURE_SHEET section 3(a); JGS1: tidal members never pass G6), G10a PASSES; G12 and G16 carried as for lengths
+   <= 272.6 pc.
