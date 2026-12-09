@@ -1,0 +1,67 @@
+==================================================================================================
+CHARGE_TOP / part 1: the algebra of charge selection
+MUTATE = True    kappa = 1/2 FITTED; 5.41 FITTED; footings never pooled
+==================================================================================================
+
+S1. THE FLAT DIRECTION: the charge density n = sigma^2 mu is homogeneous of degree 2 in sigma.
+--------------------------------------------------------------------------------------------------
+  [PASS] S1.1  n(lambda sigma) = lambda^2 n(sigma)   n(lam s) = lam**2*mu*s**2, lam^2 n(s) = lam**2*mu*s**2
+  [PASS] S1.2  the theta equation scales: s^2 D = 0  =>  (lam s)^2 D = 0
+
+S2. TOPOLOGICAL BLINDNESS.  T is any functional of theta alone (winding number, Maslov
+    index, Chern number, a boundary integral of the theta-sector): T = T(theta).
+--------------------------------------------------------------------------------------------------
+  [PASS] S2.1  two configurations with the same theta have the same T (T is sigma-blind)   T(sigma1, theta) = T(sigma2, theta) identically
+  [PASS] S2.2  Q(s1)/Q(s2) = (s1/s2)^2 != 1 for s1 != s2 --- so no F(T) can equal both   Q ratio = s1**2/s2**2
+  [FAIL] S2.3  MUTANT: 'T fixes Q, so Q(s1) = Q(s2)'  (this must FAIL)   the mutant asserts the false statement; a FAIL here is the intended exit-1
+
+S3. NO DISCRETE SYMMETRY SELECTS AN AMPLITUDE.  A symmetry of the homogeneous (degree-one)
+    modulus equation acts multiplicatively: f(lambda s) = lambda f(s).  Such an f is
+    f(s) = c s with c = f(1).  If it has a nonzero fixed point it is the identity.
+--------------------------------------------------------------------------------------------------
+  [PASS] S3.1  f(lambda s) = lambda f(s) holds for f(x) = c x and only for scalings
+  [PASS] S3.2  a nonzero fixed point forces c = 1, i.e. f = identity   solve(c v = v, c) = [1]
+  [PASS] S3.3  a genuine scaling (c != 1) has no fixed point on s > 0 (the ray is the orbit)   solve(c s = s, s) with s > 0 = []; the only fixed point of any scaling is s = 0, the vacuum
+  [PASS] S3.4  a pointwise symmetry of V = mu^2 s^2/2 must satisfy f^2 = s^2: f = +-s only   solve = [-s, s]
+  [PASS] S3.5  that Z_2 leaves |sigma| --- hence the charge --- unchanged: it selects nothing   |f(s)| = |s| for both branches
+  [FAIL] S3.6  MUTANT: 'a Z_2 with a nonzero fixed point is a symmetry of the quadratic action'   must FAIL
+
+S4. THE WINDING/NULL IDENTITY.  theta = mu t + w phi in flat space:
+    X = -mu^2 + (w/r)^2.  X = 0 at r = R  =>  mu = w/R.
+--------------------------------------------------------------------------------------------------
+  [PASS] S4.1  the null condition gives mu = w/r (positive root)   solve = [w/r]
+  [PASS] S4.2  at the caustic r = R: mu = w/R exactly
+  [PASS] S4.3  a fixed (mu, w) selects one radius: mu = w/R1 and mu = w/R2  =>  R1 = R2   so a winding number is not invariant across the record's 214x radius range
+
+S5. THE WINDING ENERGY IDENTITY.  E_grad = 2 pi sigma^2 w^2 R, M = (4 pi/3) sigma^2 mu^2 R^3.
+--------------------------------------------------------------------------------------------------
+  [PASS] S5.1  E_grad/M = (3/2) w^2/(mu R)^2   E/M = 3*w**2/(2*R**2*mu**2)
+
+S6. THE TWO-FACTOR IDENTITY.  R = rho_d/rho_b = (n_d/n_b)(m_d/m_p), and quantization acts
+    only on n_d/n_b.
+--------------------------------------------------------------------------------------------------
+  [PASS] S6.1  R = (n_d/n_b)(m_d/m_p) identically
+  [PASS] S6.2  for every quantized q there is a mass reproducing any R: m_d = R m_p/q   m_d = R*m_p/q
+  [PASS] S6.3  the exact mirror (q = 1, m_d = m_p) gives R = 1, not 5.4070   R_mirror = 1
+  [FAIL] S6.4  MUTANT: 'R = 1 is the measured share'   must FAIL
+
+S7. A BOUNDARY TERM RE-LABELS, IT DOES NOT FIX.
+--------------------------------------------------------------------------------------------------
+  [PASS] S7.1  S_bdy = alpha * d_mu(sigma^2 d^mu theta) contributes alpha Q
+  [PASS] S7.2  under sigma -> lambda sigma the boundary term scales by lambda^2   so a boundary term cannot break the flat direction
+
+S8. THE HORIZON IDENTITY: N_q/N_b = R m_p/mu.
+--------------------------------------------------------------------------------------------------
+  [PASS] S8.1  N_q/N_b = (rho_q/rho_b)(m_p/mu)
+  [PASS] S8.2  with rho_q/rho_b = R: N_q/N_b = R m_p/mu  (the share in quanta)
+
+==================================================================================================
+SUMMARY: 23 checks, 20 PASS, 3 FAIL
+   FAILED: S2.3  MUTANT: 'T fixes Q, so Q(s1) = Q(s2)'  (this must FAIL)   the mutant asserts the false statement; a FAIL here is the intended exit-1
+   FAILED: S3.6  MUTANT: 'a Z_2 with a nonzero fixed point is a symmetry of the quadratic action'   must FAIL
+   FAILED: S6.4  MUTANT: 'R = 1 is the measured share'   must FAIL
+==================================================================================================
+The algebra says: the charge is a function of the amplitude; every topological label is a
+function of the phase; the scaling moves the first and not the second.  No topology fixes it.
+kappa = 1/2 FITTED.  5.41 FITTED.  Adopts nothing.  No gate word.
+wrote charge_top_action.json

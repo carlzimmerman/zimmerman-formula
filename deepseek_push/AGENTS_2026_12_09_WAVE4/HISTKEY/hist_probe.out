@@ -1,0 +1,32 @@
+====================================================================================================
+HISTKEY probe: baselines, coverage, and which history proxies exist on the record
+====================================================================================================
+
+P1  HUD 105 (n=105): canonical -0.6466  alt -0.6862   [record -0.6466 / -0.6862]
+P2  SPARC all (n=153) can -0.0031 alt -0.0404 | i60 +0.0171 | faint(quartile) -0.0685 | gas-rich +0.0171
+P3  SBd quartile threshold 115.040 mag/arcsec2 (median 391.590); faint quartile n=17
+    faint names: CamB, D564-8, DDO154, DDO168, DDO170, F565-V2, F571-8, F583-1, IC2574, NGC5005, UGC00891, UGC05764, UGC07125, UGC07559, UGC07577, UGC08837, UGCA444
+
+P4  committed SPARC 2M++ match: 165 rows
+    recomputed 1+delta vs committed: n=148  max|diff|=4.97e-05  (lg 2M++ grid is 4 Mpc/h smooth)
+    faint quartile with committed environment: 15/17
+
+P5  HUD 2M++ coverage: 105/105 (RA/Dec/Dist from Leisman Table 1; D 28-120 Mpc)
+    HUD dereddened g-r (5/25/50/75/95): -0.07 0.18 0.31 0.41 0.59  (n=105)
+    RC3 entries: 6216
+    SPARC RC3 B-VT coverage: 87/153 all, 7/17 faint
+
+P6  brief proxy inventory on the register's data
+    specific SFR                 absent both                                             no SFR column in Leisman Table 1, SPARC Table 1, or any committed ALFALFA/SPARC table
+    stellar age/colour           one side only (g-r, 105); SPARC has RC3 B-VT (different band) Leisman g-r + Ag/Ar; SPARC Table 1 has no optical colour
+    t_dep = M_gas/SFR            absent both                                             needs SFR; not on record for either sample
+    HI asymmetry / concentration absent both                                             no resolved-HI morphology table; HRC1 has 15 resolved curves only
+    HI extent                    SPARC only (RHI, RHI/Reff)                              Leisman Table 1 has no HI radius; A100 Haynes also none
+    environment / local density  both (2M++)                                             twompp_density.npy + sparc_cosmicweb_match.csv
+    companion / merger indicator absent both                                             no HI-asymmetry or close-pair catalogue on record
+    gas fraction at accretion    absent both                                             no measured proxy; requires an accretion-history model
+
+P7  environment preview: HUD n=105 median log10(1+d)=+0.114 | faint n=15 median +0.339
+    AUC 105>faint = 0.323  (folded 0.677)  contrast -0.225 dex
+
+DONE (probe only; no verdict computed here)

@@ -1,0 +1,53 @@
+========================================================================================================
+CHARGE_TOP / part 3: the independent audit (numpy)
+MUTATE = False
+========================================================================================================
+
+V1. mu(w=1) by the SI route: mu = hbar c / R_3, then J -> eV.
+--------------------------------------------------------------------------------------------------------
+  R_3 =   11.2330 kpc   mu(SI) = 5.692987e-28 eV   mu(1/eV route) = 5.692987e-28 eV
+  R_3 =    0.7824 kpc   mu(SI) = 8.173847e-27 eV   mu(1/eV route) = 8.173847e-27 eV
+  R_3 =   38.6888 kpc   mu(SI) = 1.652916e-28 eV   mu(1/eV route) = 1.652916e-28 eV
+  [PASS] V1  the two unit paths agree to machine precision   max rel dev 2.22e-16
+
+V2. the gradient-energy identity.  The shell integrand of E = int (sigma^2/2)(w/r)^2 dV is
+    4 pi r^2 (sigma^2/2)(w/r)^2 = 2 pi sigma^2 w^2 --- r-independent.  Checked numerically on
+    a grid, then E/M against the closed form (3/2) w^2/(mu R)^2.
+--------------------------------------------------------------------------------------------------------
+  w = 1.0, R =   11.2330 kpc:  integrand spread over 4 decades = 6.66e-16   E/M = 4.861515e-11  closed = 4.861515e-11
+  [PASS] V2  w=1, R=11.233 kpc: constant integrand, and E/M matches the closed form
+  w = 1.0, R =   52.7385 kpc:  integrand spread over 4 decades = 6.66e-16   E/M = 2.205503e-12  closed = 2.205503e-12
+  [PASS] V2  w=1, R=52.739 kpc: constant integrand, and E/M matches the closed form
+  w = 3.0, R =   11.2330 kpc:  integrand spread over 4 decades = 8.88e-16   E/M = 4.375363e-10  closed = 4.375363e-10
+  [PASS] V2  w=3, R=11.233 kpc: constant integrand, and E/M matches the closed form
+  w = 3.0, R =   52.7385 kpc:  integrand spread over 4 decades = 8.88e-16   E/M = 1.984952e-11  closed = 1.984952e-11
+  [PASS] V2  w=3, R=52.739 kpc: constant integrand, and E/M matches the closed form
+
+V3. the null condition on a grid: X = -mu^2 + (w/r)^2 has the unique positive root r = w/mu.
+--------------------------------------------------------------------------------------------------------
+  [PASS] V3.1  X = 0 exactly at r = w/mu, at every grid point   max |X|/mu^2 = 3.18e-16
+  [PASS] V3.2  the null set is one radius: at r = 2R, X = -3/4 mu^2 != 0   X/mu^2 = -0.750000
+
+V4. the two-factor identity on a grid: R = q m_d/m_p for m_d = R m_p/q.
+--------------------------------------------------------------------------------------------------------
+  [PASS] V4  every integer q reproduces the share with m_d = R m_p/q   max residual 0.00e+00
+
+V5. the horizon ratio by two routes.
+--------------------------------------------------------------------------------------------------------
+  N_q = 1.379604e+110   N_b = 2.719389e+78   N_q/N_b = 5.073215e+31
+  R m_p/mu = 5.073215e+31
+  [PASS] V5  the two routes agree   rel dev 2.22e-16
+
+V6. the flat direction on a grid of lambda: Q(lambda sigma) = lambda^2 Q(sigma).
+--------------------------------------------------------------------------------------------------------
+  [PASS] V6  every lambda scales the charge by lambda^2   max rel dev 1.73e-16
+
+V7. the CJ1 threshold by bisection on c_s^2(mu) = 1e-6 at k = 0.3 /Mpc, z = 1100.
+--------------------------------------------------------------------------------------------------------
+  bisection: mu = 1.056123005e-24 eV   closed form: 1.056123005e-24 eV
+  [PASS] V7  the bisection reproduces G0B's CJ1 threshold   rel dev 0.00e+00
+
+========================================================================================================
+SUMMARY: 11 checks, 11 PASS, 0 FAIL
+========================================================================================================
+wrote charge_top_verify.json

@@ -1,0 +1,193 @@
+SR_LAW checks  [MUTATE]
+
+K1 S=1 identity (canonical): max |D_new - D| = 0.00e+00   PASS
+   alt: max |D_new - D| = 0.00e+00   PASS
+K2 S=0 is Newtonian: max |D_new - log10(g_obs/g_N)| = 1.17e+00 over all rows; max |D + log10(nu) - HIW1 D_N| = 1.11e-16 over the 105   FAIL
+K3 planted F=Delta: 105 median after = -0.646600   FAIL   (156/258 rows have 0<S_need<=1 and recover to 9.5e-01; 102 have S_need>1 or <0 and cannot)
+K4 constant F=-3 (clipped to S=0): 105 median -0.6466 -> -0.6466 (the Newtonian floor)
+K5 best expression (run r5, test AUC 0.973): x5 * (log(x7) * square(x3))
+   canonical S in [0.000, 1.000]; 95/258 rows clipped; S median 105 0.202, faint 0.679
+   MUTATE: corrected() does not apply S -> 105 median -0.6466 (unchanged); K2/K3 must fail
+   alt       S in [0.000, 1.000]; 95/258 rows clipped; S median 105 0.216, faint 0.686
+   MUTATE: corrected() does not apply S -> 105 median -0.6862 (unchanged); K2/K3 must fail
+
+K6 hold-out integrity
+   r1  foot canonical split 0: HUD 52/53  SPARC 76/77  faint 8/9  PASS
+   r2  foot alt       split 0: HUD 52/53  SPARC 76/77  faint 8/9  PASS
+   r3  foot canonical split 1: HUD 52/53  SPARC 76/77  faint 8/9  PASS
+   r4  foot canonical split 2: HUD 52/53  SPARC 76/77  faint 8/9  PASS
+   r5  foot canonical split 0: HUD 52/53  SPARC 76/77  faint 8/9  PASS
+   r6  foot canonical split 0: HUD 52/53  SPARC 76/77  faint 8/9  PASS
+   r7  foot canonical split 0: HUD 52/53  SPARC 76/77  faint 8/9  PASS
+   K6 overall PASS
+
+K9 zero-constant expressions: AUC under the declared unit and under a x10 change of each
+   log-feature's unit (x_j -> x_j +- 1).  A zero-constant expression has no constant to
+   absorb a unit choice, so it must survive.
+   x0 / exp(exp(x1))  (lgb lsig lj fg lmb lr)
+      base: AUC 0.703
+      lgb   x10+: AUC 0.729
+      lgb   x10-: AUC 0.686
+      lsig  x10+: AUC 0.683
+      lsig  x10-: AUC 0.724
+      lj    x10+: AUC 0.703
+      lj    x10-: AUC 0.703
+      lmb   x10+: AUC 0.703
+      lmb   x10-: AUC 0.703
+      lr    x10+: AUC 0.703
+      lr    x10-: AUC 0.703
+   (x3 * (x0 + x1)) / x2  (lgb lsig lj fg lmb lr)
+      base: AUC 0.718
+      lgb   x10+: AUC 0.684
+      lgb   x10-: AUC 0.703
+      lsig  x10+: AUC 0.684
+      lsig  x10-: AUC 0.703
+      lj    x10+: AUC 0.752
+      lj    x10-: AUC 0.619
+      lmb   x10+: AUC 0.718
+      lmb   x10-: AUC 0.718
+      lr    x10+: AUC 0.718
+      lr    x10-: AUC 0.718
+   x0 / exp(exp(x1))  (lgb lsig lj fg lmb lr)
+      base: AUC 0.703
+      lgb   x10+: AUC 0.729
+      lgb   x10-: AUC 0.686
+      lsig  x10+: AUC 0.683
+      lsig  x10-: AUC 0.724
+      lj    x10+: AUC 0.703
+      lj    x10-: AUC 0.703
+      lmb   x10+: AUC 0.703
+      lmb   x10-: AUC 0.703
+      lr    x10+: AUC 0.703
+      lr    x10-: AUC 0.703
+   (x1 + x0) * (x3 / x2)  (lgb lsig lj fg lmb lr)
+      base: AUC 0.718
+      lgb   x10+: AUC 0.684
+      lgb   x10-: AUC 0.703
+      lsig  x10+: AUC 0.684
+      lsig  x10-: AUC 0.703
+      lj    x10+: AUC 0.752
+      lj    x10-: AUC 0.619
+      lmb   x10+: AUC 0.718
+      lmb   x10-: AUC 0.718
+      lr    x10+: AUC 0.718
+      lr    x10-: AUC 0.718
+   log(x7)  (lgb lsig lj fg lmb lr lreff lv)
+      base: AUC 0.738
+      lgb   x10+: AUC 0.738
+      lgb   x10-: AUC 0.738
+      lsig  x10+: AUC 0.738
+      lsig  x10-: AUC 0.738
+      lj    x10+: AUC 0.738
+      lj    x10-: AUC 0.738
+      lmb   x10+: AUC 0.738
+      lmb   x10-: AUC 0.738
+      lr    x10+: AUC 0.738
+      lr    x10-: AUC 0.738
+      lreff x10+: AUC 0.738
+      lreff x10-: AUC 0.738
+      lv    x10+: AUC 0.738
+      lv    x10-: AUC undefined (log of a non-positive value)
+   log(x7) * x3  (lgb lsig lj fg lmb lr lreff lv)
+      base: AUC 0.780
+      lgb   x10+: AUC 0.780
+      lgb   x10-: AUC 0.780
+      lsig  x10+: AUC 0.780
+      lsig  x10-: AUC 0.780
+      lj    x10+: AUC 0.780
+      lj    x10-: AUC 0.780
+      lmb   x10+: AUC 0.780
+      lmb   x10-: AUC 0.780
+      lr    x10+: AUC 0.780
+      lr    x10-: AUC 0.780
+      lreff x10+: AUC 0.780
+      lreff x10-: AUC 0.780
+      lv    x10+: AUC 0.588
+      lv    x10-: AUC undefined (log of a non-positive value)
+   log(x7) * square(x3)  (lgb lsig lj fg lmb lr lreff lv)
+      base: AUC 0.809
+      lgb   x10+: AUC 0.809
+      lgb   x10-: AUC 0.809
+      lsig  x10+: AUC 0.809
+      lsig  x10-: AUC 0.809
+      lj    x10+: AUC 0.809
+      lj    x10-: AUC 0.809
+      lmb   x10+: AUC 0.809
+      lmb   x10-: AUC 0.809
+      lr    x10+: AUC 0.809
+      lr    x10-: AUC 0.809
+      lreff x10+: AUC 0.809
+      lreff x10-: AUC 0.809
+      lv    x10+: AUC 0.522
+      lv    x10-: AUC undefined (log of a non-positive value)
+   log(x7) * (x3 * x5)  (lgb lsig lj fg lmb lr lreff lv)
+      base: AUC 0.934
+      lgb   x10+: AUC 0.934
+      lgb   x10-: AUC 0.934
+      lsig  x10+: AUC 0.934
+      lsig  x10-: AUC 0.934
+      lj    x10+: AUC 0.934
+      lj    x10-: AUC 0.934
+      lmb   x10+: AUC 0.934
+      lmb   x10-: AUC 0.934
+      lr    x10+: AUC 0.860
+      lr    x10-: AUC 0.662
+      lreff x10+: AUC 0.934
+      lreff x10-: AUC 0.934
+      lv    x10+: AUC 0.417
+      lv    x10-: AUC undefined (log of a non-positive value)
+   x5 * (log(x7) * square(x3))  (lgb lsig lj fg lmb lr lreff lv)
+      base: AUC 0.946
+      lgb   x10+: AUC 0.946
+      lgb   x10-: AUC 0.946
+      lsig  x10+: AUC 0.946
+      lsig  x10-: AUC 0.946
+      lj    x10+: AUC 0.946
+      lj    x10-: AUC 0.946
+      lmb   x10+: AUC 0.946
+      lmb   x10-: AUC 0.946
+      lr    x10+: AUC 0.881
+      lr    x10-: AUC 0.651
+      lreff x10+: AUC 0.946
+      lreff x10-: AUC 0.946
+      lv    x10+: AUC 0.380
+      lv    x10-: AUC undefined (log of a non-positive value)
+   x0 / exp(exp(x1))  (lgb lsig lj fg lmb lr)
+      base: AUC 0.703
+      lgb   x10+: AUC 0.729
+      lgb   x10-: AUC 0.686
+      lsig  x10+: AUC 0.683
+      lsig  x10-: AUC 0.724
+      lj    x10+: AUC 0.703
+      lj    x10-: AUC 0.703
+      lmb   x10+: AUC 0.703
+      lmb   x10-: AUC 0.703
+      lr    x10+: AUC 0.703
+      lr    x10-: AUC 0.703
+   log(sigmoid(square(x1 * x2)))  (lgb lsig lj fg lmb lr)
+      base: AUC 0.650
+      lgb   x10+: AUC 0.650
+      lgb   x10-: AUC 0.650
+      lsig  x10+: AUC 0.595
+      lsig  x10-: AUC 0.421
+      lj    x10+: AUC 0.666
+      lj    x10-: AUC 0.589
+      lmb   x10+: AUC 0.650
+      lmb   x10-: AUC 0.650
+      lr    x10+: AUC 0.650
+      lr    x10-: AUC 0.650
+   log((x2 - x5) * sigmoid(x1))  (lgb lsig lj fg lmb lr)
+      base: AUC 0.738
+      lgb   x10+: AUC 0.738
+      lgb   x10-: AUC 0.738
+      lsig  x10+: AUC 0.733
+      lsig  x10-: AUC 0.736
+      lj    x10+: AUC 0.737
+      lj    x10-: AUC undefined (log of a non-positive value)
+      lmb   x10+: AUC 0.738
+      lmb   x10-: AUC 0.738
+      lr    x10+: AUC undefined (log of a non-positive value)
+      lr    x10-: AUC 0.737
+
+K7 the printed equation reproduces PySR's own sympy_format to 5.8e-15 relative over 107 expressions on 50 random points   PASS
+

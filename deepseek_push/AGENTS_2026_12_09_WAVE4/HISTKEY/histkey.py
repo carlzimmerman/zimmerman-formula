@@ -126,6 +126,8 @@ INV = [
      "real_research/data/twompp_density.npy + sparc_cosmicweb_match.csv (same interpolator)"),
     ("companion / merger indicator", "ABSENT both",
      "no close-pair, tidal-feature or HI-asymmetry catalogue on record"),
+    ("gas fraction at accretion", "ABSENT both",
+     "no measured proxy; would require an accretion-history model, not a column on the record"),
 ]
 for a, b, c in INV:
     P("   %-42s %-46s" % (a, b))
@@ -154,6 +156,7 @@ ua = np.array([logenv(x["env"]) for x in SP if x["env"] is not None])
 AUC_f = auc(uh, uf)
 AUC_all = auc(uh, ua)
 KS_f = stats.ks_2samp(uh, uf)
+MW_f = stats.mannwhitneyu(uh, uf, alternative='two-sided')
 AUC_BEST = max(AUC_f, 1 - AUC_f)
 
 P("2. ENVIRONMENT / LOCAL DENSITY (the only brief proxy the record carries for both samples)")
@@ -172,7 +175,7 @@ for lab, v in (("HUD 105", uh), ("SPARC all", ua), ("SPARC faint q.", uf)):
 P()
 P("   AUC of 'is a 105':  vs SPARC faint  %.3f (folded %.3f)   vs SPARC all %.3f (folded %.3f)"
   % (AUC_f, AUC_BEST, AUC_all, max(AUC_all, 1 - AUC_all)))
-P("   KS p (105 vs faint) = %.3g" % KS_f.pvalue)
+P("   KS p (105 vs faint) = %.3g;  Mann-Whitney p = %.3g (the rank difference is real, the discrimination is weak)" % (KS_f.pvalue, MW_f.pvalue))
 P("   median contrast: %+.3f dex (HUD minus faint) = ratio %.2f in 1+delta"
   % (float(np.median(uh) - np.median(uf)), 10 ** float(np.median(uh) - np.median(uf))))
 P("   DIRECTION: the 105 sit in LOWER-density regions than SPARC's faint quartile; a key that")
@@ -265,7 +268,7 @@ def key_ceiling(rows_hud, rows_sp, ukey_h, ukey_s, foot, nps=21, nu0=401):
     if MUT:                      # mutation: the key is the identity, S=1 everywhere
         Dk = "D" if foot == "canonical" else "Dalt"
         meds = {s: float(np.median([x[Dk] for x in rows_sp if x in SUB[s]])) for s in SUB}
-        ident = dict(mov=0.0, p=float("nan"), u0=float("nan"), rising=True, width=float("nan"),
+        ident = dict(mov=0.0, p=float("nan"), u0=float("nan"), suppress_low=True, width=float("nan"),
                      med105=float(np.median([x[Dk] for x in rows_hud])), rms=0.0,
                      faint=meds["faint"], all=meds["all"], i60=meds["i60"], gasrich=meds["gasrich"])
         return {True: dict(ident), False: dict(ident)}
@@ -300,7 +303,7 @@ def key_ceiling(rows_hud, rows_sp, ukey_h, ukey_s, foot, nps=21, nu0=401):
                 if not w2:
                     continue
                 cand = dict(mov=float(medH[j]) - base, p=float(p), u0=float(u0s[j]),
-                            rising=bool(rising), width=float(4.394 / p),
+                            suppress_low=bool(rising), width=float(4.394 / p),
                             med105=float(medH[j]), rms=float(rms[j]),
                             faint=float(submed["faint"][j]), all=float(submed["all"][j]),
                             i60=float(submed["i60"][j]), gasrich=float(submed["gasrich"][j]))
@@ -484,6 +487,7 @@ P("   K2  S=0 on the 105: median %+0.4f  [committed Newton +0.1902]" % st0["med1
 Sneed = np.array([(10 ** x["D"] * x["nu"] - 1) / (x["nu"] - 1) for x in HUD])
 stn = stats_after(HUD, SP, (np.ones(len(HUD)) if MUT else Sneed), np.ones(len(SP)), "canonical")
 P("   K3  planted S_need on the 105: median %+0.4f  [must be 0.0000]" % stn["med105"])
+MUT_BAD = bool(MUT and abs(stn["med105"]) > 1e-6)
 # K4 f_gas ceiling must reproduce G10C_KEY (-0.189 can / -0.216 alt).  f_gas in log10.
 fg_h = np.array([x["Mgas"] / (x["Mstar"] + x["Mgas"]) for x in HUD])
 MS = {}
@@ -502,6 +506,7 @@ P()
 NUMS = dict(
     lane="HISTKEY",
     date="2026-12-09",
+    mutated=bool(MUT),
     word="NO HISTORY PROXY PASSES ON THE REGISTER'S DATA (canonical and alt); the A4 door closes on the record",
     baselines=dict(hud105_canonical=HUD_C, hud105_alt=HUD_A,
                    sparc={s: dict(n=SUBN[s], canonical=BASEC[s], alt=BASEA[s],
@@ -516,7 +521,7 @@ NUMS = dict(
         auc_105_vs_faint=AUC_f, auc_105_vs_faint_folded=AUC_BEST,
         auc_105_vs_all=AUC_all, auc_folded_all=max(AUC_all, 1 - AUC_all),
         auc_missing_extreme_bound=MISS_BOUND,
-        ks_p_faint=float(KS_f.pvalue),
+        ks_p_faint=float(KS_f.pvalue), mw_p_faint=float(MW_f.pvalue),
         median_contrast_dex=float(np.median(uh) - np.median(uf)),
         ratio_1pdelta=float(10 ** (np.median(uh) - np.median(uf))),
         auc_matched_distance=float(AUC_M28), n_matched_distance=int(len(ua28)),
@@ -540,3 +545,5 @@ NUMS = dict(
 )
 json.dump(NUMS, open(os.path.join(HERE, "numbers_MUTATE.json" if MUT else "numbers.json"), "w"), indent=1, default=str)
 P("wrote %s" % ("numbers_MUTATE.json" if MUT else "numbers.json"))
+if MUT_BAD:
+    raise SystemExit(1)

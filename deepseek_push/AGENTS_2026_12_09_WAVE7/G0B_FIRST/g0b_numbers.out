@@ -1,0 +1,133 @@
+====================================================================================================
+G0B_FIRST / part 2: the numbers
+MUTATE = False
+kappa = 1/2 FITTED; 5.41 FITTED; footings never pooled
+====================================================================================================
+
+1. WHAT THE SHARE 5.41 IS (F1A B2; the number the record fits to the CMB)
+----------------------------------------------------------------------------------------------------
+  Omega_b = 0.049221   Omega_d = 0.266138   Omega_r = 9.547e-05
+  R = Omega_d/Omega_b = 5.4070   (record's fitted share 5.410; F1A row 22)
+  rho_crit = 8.5329e-27 kg/m3   H0 = 2.1843e-18 1/s
+  rho_b0 = 4.2000e-28 kg/m3   rho_q0 = R rho_b0 = 2.2709e-27 kg/m3
+  the share is a MASS ratio (rule 3: w = 0 dust measured in gravitational mass;
+  rule 5: 'a hot system holds 5.41 times the baryons that fell into it').
+  n_b0 = rho_b0/m_p = 2.5110e-01 /m3
+
+2. THE AMPLITUDE THE SHARE REQUIRES (rho = |q| = sigma^2 mu^2, theta-dot = mu; K1's A2)
+----------------------------------------------------------------------------------------------------
+  In quanta the share is R m_p/mu, not 5.41: the charge is not counted in units that make
+  5.41 the count.  Both readings are shown; the mass ratio is the record's.
+  rho_q0 = 9.7879e-12 eV^4   rho_b0 = 1.8102e-12 eV^4
+  mu = 1.000e-22 eV:  sigma0 = 3.1286e+16 eV = 3.129e+38 mu = 2.562e-12 M_Pl ;  n_q/n_b = 5.073e+31
+  mu = 3.340e-23 eV:  sigma0 = 9.3670e+16 eV = 2.804e+39 mu = 7.672e-12 M_Pl ;  n_q/n_b = 1.519e+32
+  mu = 1.056e-24 eV:  sigma0 = 2.9627e+18 eV = 2.806e+42 mu = 2.427e-10 M_Pl ;  n_q/n_b = 4.804e+33
+  The field amplitudes are 38 to 42 orders above the condensate mass.  That is the 'hand'
+  in the layout, in field language: sigma0 is chosen to give 5.41; no equation fixes it.
+
+  the flat direction, in numbers (mu = 1e-22 eV; sigma_ref = 1 eV):
+    sigma = 1 eV  ->  X = rho_q/rho_b = 5.5241e-33
+    the lambda that gives exactly 5.41: 3.1294e+16  (sigma = 3.1294e+16 eV)
+    lambda = 1.000e-30  ->  X = 5.5241e-93
+    lambda = 1.000e-15  ->  X = 5.5241e-63
+    lambda = 1.000e+00  ->  X = 5.5241e-33
+    lambda = 1.000e+15  ->  X = 5.5241e-03
+    lambda = 1.000e+30  ->  X = 5.5241e+27
+    lambda = 3.129e+16  ->  X = 5.4100e+00
+    every lambda is an exact solution of the same equations (g0b_action.py, E).
+
+3. THE CMB CONSTRAINT (K1_CMB's c_s^2 and its mass premise)
+----------------------------------------------------------------------------------------------------
+  z = 1100: a = 9.082652e-04  H = 5.1744e-14 1/s  rho_d = 3.0308e-18 kg/m3  rho_d/rho_tot = 0.6330
+  cH/a0 [canonical] = 1.657e+05   (CMB3 A1 records 1.65e5 / 1.37e5)
+  cH/a0 [alt      ] = 1.371e+05   (CMB3 A1 records 1.65e5 / 1.37e5)
+
+  c_s^2 = (k/a)^2/(4 mu^2), mu = 1e-22 eV (K1's central case):
+    k = 0.02 /Mpc : c_s^2 = 4.957e-13  c_s =    0.211 km/s  P/G = 8.926e-12
+    k = 0.05 /Mpc : c_s^2 = 3.098e-12  c_s =    0.528 km/s  P/G = 3.487e-10
+    k = 0.10 /Mpc : c_s^2 = 1.239e-11  c_s =    1.055 km/s  P/G = 5.579e-09
+    k = 0.20 /Mpc : c_s^2 = 4.957e-11  c_s =    2.111 km/s  P/G = 8.926e-08
+    k = 0.30 /Mpc : c_s^2 = 1.115e-10  c_s =    3.166 km/s  P/G = 4.519e-07
+  reproduce K1: c_s^2(0.05) = 3.0983e-12 vs K1's 3.098e-12
+  4 pi G rho_d a^2/c^2 = 2.2216e-05 /Mpc^2
+  P/G = 1 at k = 0.05 /Mpc  <=>  c_s^2 = 8.8864e-03   (L185's third-peak edge is 1e-2: ratio 0.889)
+  Jeans length at mu = 1e-22 eV: 2.131 pc physical (2.346 kpc comoving; K1 records 2.13 pc / 2.346 kpc)
+
+  the mass premise: c_s^2 at the largest CMB k = 0.3 /Mpc must not exceed a line
+    CJ1 cold-sector line     c_s^2 <= 1e-06  ->  mu >= 1.0561e-24 eV
+    third-peak edge          c_s^2 <= 1e-02  ->  mu >= 1.0561e-26 eV
+    forest                   c_s^2 <= 1e-09  ->  mu >= 3.3398e-23 eV
+  CJ1 threshold reproduced: 1.0561e-24 eV  (K1: 1.056e-24 eV)
+  forest threshold reproduced: 3.3398e-23 eV  (K1: 3.340e-23 eV)
+
+  the pass at the threshold, and the test that it is a pass for the right reason:
+    mu = 1.0561e-24 eV (at the CJ1 threshold): c_s^2(0.3) = 1.0000e-06  ratio to the line = 1.0000
+    mu = 1.0000e-22 eV (at 1e-22 eV): c_s^2(0.3) = 1.1154e-10  ratio to the line = 0.0001
+
+4. THE QUARTIC BOUND: WHAT AN AMPLITUDE-FIXING POTENTIAL COSTS AT THE CMB
+----------------------------------------------------------------------------------------------------
+  V = mu^2 s^2/2 + beta s^4/4:  m_r^2 = 3 beta s^2,  c_s^2 = 3 beta s^2/(3 beta s^2 + 4 mu^2)
+    beta s^2/mu^2 = 0.000000e+00  ->  c_s^2 = 0.0000e+00   x the CJ1 line = 0.000e+00
+    beta s^2/mu^2 = 1.000000e-08  ->  c_s^2 = 7.5000e-09   x the CJ1 line = 7.500e-03
+    beta s^2/mu^2 = 1.000000e-06  ->  c_s^2 = 7.5000e-07   x the CJ1 line = 7.500e-01
+    beta s^2/mu^2 = 1.333335e-06  ->  c_s^2 = 1.0000e-06   x the CJ1 line = 1.000e+00
+    beta s^2/mu^2 = 1.000000e-04  ->  c_s^2 = 7.4994e-05   x the CJ1 line = 7.499e+01
+    beta s^2/mu^2 = 1.000000e-02  ->  c_s^2 = 7.4442e-03   x the CJ1 line = 7.444e+03
+    beta s^2/mu^2 = 1.000000e-01  ->  c_s^2 = 6.9767e-02   x the CJ1 line = 6.977e+04
+    beta s^2/mu^2 = 1.000000e+00  ->  c_s^2 = 4.2857e-01   x the CJ1 line = 4.286e+05
+  the largest amplitude-fixing quartic that passes: beta s^2/mu^2 <= 1.3333e-06
+  an O(1) quartic (beta s^2 = mu^2) gives c_s^2 = 3/7 = 0.4286, 4.286e+05 x the line
+
+5. THE CONFRONTATION WITH RULE 6's MEASURED DELIVERY (CSD1 / R6CONV, committed)
+----------------------------------------------------------------------------------------------------
+  read ../../../closure_2026_11_14/CSD1_charge_delivery_at_the_caustic/csd1_grade.json
+  read ../../AGENTS_2026_12_09/R6CONV/r6conv_budget.json
+
+  [canonical] z = 0, 9 masses (CSD1 D_3 and R6CONV's columns)
+     log M_b   R_3 kpc   C_law/M_b    D_3      1/D_3   1/sqrt(D_3)  DeltaM/M_b  DM/5.41
+         8     11.233     28.448    0.01709    58.52       7.65      27.962     5.169
+         9     24.398     19.476    0.02509    39.85       6.31      18.987     3.510
+       9.4     33.226     16.676    0.02933    34.09       5.84      16.187     2.992
+        10     52.738     13.173    0.03714    26.93       5.19      12.683     2.344
+     10.45     74.551     11.017    0.04440    22.52       4.75      10.528     1.946
+      10.7     90.358      9.970    0.04906    20.38       4.51       9.481     1.753
+      10.9    105.411      9.205    0.05314    18.82       4.34       8.715     1.611
+      11.2    132.826      8.160    0.06029    16.59       4.07       7.668     1.417
+      11.5    167.380      7.229    0.06805    14.69       3.83       6.737     1.245
+     -> D_3 = 0.0171 to 0.0681; the charge must be boosted by 14.7 to 58.5 in mass, 3.83 to 7.65 in amplitude (Q ~ sigma^2)
+
+  [alt] z = 0, 9 masses (CSD1 D_3 and R6CONV's columns)
+     log M_b   R_3 kpc   C_law/M_b    D_3      1/D_3   1/sqrt(D_3)  DeltaM/M_b  DM/5.41
+         8     11.234     31.325    0.01552    64.44       8.03      30.839     5.700
+         9     24.398     21.459    0.02264    44.16       6.65      20.973     3.877
+       9.4     33.221     18.378    0.02662    37.57       6.13      17.888     3.307
+        10     52.726     14.525    0.03368    29.69       5.45      14.036     2.594
+     10.45     74.531     12.156    0.04024    24.85       4.98      11.667     2.156
+      10.7     90.329     11.005    0.04445    22.50       4.74      10.515     1.944
+      10.9    105.352     10.160    0.04815    20.77       4.56       9.671     1.788
+      11.2    132.742      9.012    0.05428    18.42       4.29       8.523     1.575
+      11.5    167.262      7.988    0.06159    16.24       4.03       7.496     1.386
+     -> D_3 = 0.0155 to 0.0616; the charge must be boosted by 16.2 to 64.4 in mass, 4.03 to 8.03 in amplitude (Q ~ sigma^2)
+  [canonical] all 36 cells: D_3 = 0.0095 to 0.0681; DeltaM/M_b = 0.353 to 27.962
+  [alt] all 36 cells: D_3 = 0.0086 to 0.0616; DeltaM/M_b = 0.407 to 30.839
+
+  the rule-6 demand is 100 % of C_law(R_3); the clock's own flow gives D_3.  The ratio
+  is the amplitude factor the one-object reading must supply by hand: 1/sqrt(D_3).
+
+6. THE KILL TEST, COUNTED
+----------------------------------------------------------------------------------------------------
+  G0b's line: rule 6's charge derived from the action's own clock flow.
+  What this lane's derivation gives:
+    (a) the current J^mu = sigma^2 d^mu theta and its conservation: exact (action, Noether);
+    (b) the charge per baryon X = |q|/n_b: conserved, and FREE --- the equations are
+        invariant under sigma -> lambda sigma (g0b_action.py E), so X = lambda^2 X_ref;
+    (c) the caustic boundary condition: J^2 = sigma^4 X = 0 and J^mu d_mu theta = 0 there;
+        the caustic is a characteristic, so the interior charge is the swept charge, i.e.
+        D_3 = 0.0171 to 0.0681 (canonical), not 1;
+    (d) the CMB line forces any amplitude-fixing term to be <= 1.33e-6 of the mass term,
+        so the CMB-compatible branch is the free one.
+  -> 5.41 is not derived.  G0b stays FAILS.
+
+====================================================================================================
+RESULT: PASS
+====================================================================================================

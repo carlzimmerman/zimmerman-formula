@@ -1,0 +1,92 @@
+====================================================================================================
+G0B_FIRST / part 1: the one-object U(1) modulus, exactly
+MUTATE = False
+====================================================================================================
+
+A. THE CURRENT IS THE theta EQUATION (general diagonal metric, 1+1; no gauge chosen)
+----------------------------------------------------------------------------------------------------
+  [A1 EL(theta) - sqrt|g| div J                ] simplified = 0   PASS
+
+B. THE FLUID DECOMPOSITION (local orthonormal frame: g = diag(-1, +1))
+----------------------------------------------------------------------------------------------------
+  [B1 J^2 - sigma^4 X                          ] simplified = 0   PASS
+  [B2 J^t - |q| u^t                            ] simplified = 0   PASS
+  [B3 J^r - |q| u^r                            ] simplified = 0   PASS
+  [B4 u^2 + 1                                  ] simplified = 0   PASS
+  [B5 |q|^2 + J^2                              ] simplified = 0   PASS
+
+C. THE NULL-CAUSTIC IDENTITIES (the boundary condition's algebraic core)
+----------------------------------------------------------------------------------------------------
+     J^2 = 0 solved for u_r: [-ut, ut]
+  [C1 (J^2 = 0) - sigma^4 X                    ] simplified = 0   PASS
+  [C2 X at X = 0                               ] simplified = 0   PASS
+  [C3 J^mu d_mu theta - sigma^2 X              ] simplified = 0   PASS
+  [C4 flux at X = 0                            ] simplified = 0   PASS
+  [C5 J^2 at X = 0                             ] simplified = 0   PASS
+
+D. A2 FORCES THE QUADRATIC POTENTIAL (K1's completion (a)), AND THEN p = 0 IDENTICALLY
+----------------------------------------------------------------------------------------------------
+     A2 (rho = n mu) gives V(sigma) = mu**2*phi0**2/2
+  [D1 V - mu^2 sigma^2/2                       ] simplified = 0   PASS
+  [D2 p at the A2 potential                    ] simplified = 0   PASS
+  [D3 m_r^2 = V'' - mu^2                       ] simplified = 0   PASS
+
+E. THE SCALING SYMMETRY (the flat direction that leaves the charge unfixed)
+----------------------------------------------------------------------------------------------------
+  [E1 sigma EOM is homogeneous of degree 1     ] simplified = 0   PASS
+  [E2 charge density scales as lambda^2        ] simplified = 0   PASS
+  [E3 zero stays zero                          ] simplified = 0   PASS
+     V'(lambda sigma) - lambda V'(sigma) coefficients: [c5, c3, -c5, -c3]
+     homogeneity forces: [{c3: 0, c5: 0}]
+  [E4 homogeneity <=> V quadratic                ] [{c3: 0, c5: 0}]   PASS
+
+F. K1's SOUND SPEED AND THE QUARTIC DICHOTOMY
+----------------------------------------------------------------------------------------------------
+     c_s^2 = m_r2/(m_r2 + 4*mu**2)
+  [F1 c_s^2 - m_r^2/(m_r^2+4mu^2)              ] simplified = 0   PASS
+     quartic V'  = phi0*(beta*phi0**2 + mu**2)
+     quartic V'' = 3*beta*phi0**2 + mu**2
+     m_r^2 = 3*beta*phi0**2
+     stationary sigma^2 (nonzero branch): [-mu**2/beta]
+     c_s^2 in the fixed-amplitude branch: -3
+  [F2 fixed-amplitude branch: c_s^2 = -3       ] simplified = 0   PASS
+  [F3 free branch: m_r^2 = 0                   ] simplified = 0   PASS
+  [F4 free branch: c_s^2 = 0                   ] simplified = 0   PASS
+
+G. THE CJ1 LINE ON ANY AMPLITUDE-FIXING QUARTIC
+----------------------------------------------------------------------------------------------------
+     c_s^2 <= 1e-6  <=>  beta sigma^2 <=  4*mu**2/2999997
+     beta sigma^2 / mu^2 <= 4/2999997 = 1.333334666668e-06
+
+H. THE EIKONAL: ON X = 0 THE PHASE IS FORCED (polynomial case, exact)
+----------------------------------------------------------------------------------------------------
+     X = 0 as a polynomial identity gives the solution set:
+        {'a2': 'c2', 'b2': '-2*c2', 'd2': '-e2'}
+        {'a2': 'c2', 'b2': '2*c2', 'd2': 'e2'}
+        {'a2': '0', 'b2': '0', 'c2': '0', 'd2': '-e2'}
+        {'a2': '0', 'b2': '0', 'c2': '0', 'd2': '-e2'}
+        {'a2': '0', 'b2': '0', 'c2': '0', 'd2': '-e2'}
+        {'a2': '0', 'b2': '0', 'c2': '0', 'd2': 'e2'}
+        {'a2': '0', 'b2': '0', 'c2': '0', 'd2': 'e2'}
+        {'a2': '0', 'b2': '0', 'c2': '0', 'd2': 'e2'}
+        {'a2': 'c2', 'b2': '-2*c2', 'd2': '0', 'e2': '0'}
+        {'a2': 'c2', 'b2': '2*c2', 'd2': '0', 'e2': '0'}
+     theta = f(t + r):  X = 0
+  [H1 theta = f(t + r) is null                 ] simplified = 0   PASS
+     theta = f(t - r):  X = 0
+  [H1 theta = f(t - r) is null                 ] simplified = 0   PASS
+     theta = F(t-r) + G(t+r):  X = -4*Subs(Derivative(F(_xi_1), _xi_1), _xi_1, -r + t)*Subs(Derivative(G(_xi_1), _xi_1), _xi_1, r + t)
+  [H2 sum is null only for F'G' = 0            ] simplified = 0   PASS
+
+I. THE CONSERVATION IDENTITY (discrete) AND THE RATIO
+----------------------------------------------------------------------------------------------------
+     sum_i (q_i - (j_i - j_{i+1})) - sum_i q_i = -j0 + j5
+     = j_N - j_0 = -j0 + j5
+  [I1 discrete conservation: total change = boundary flux] simplified = 0   PASS
+  [I2 closed chain (j_0 = j_N = 0): total is conserved] simplified = 0   PASS
+  [I3 ratio of two a^-3 currents is a-independent] simplified = 0   PASS
+  [I4 the ratio is blind to a common rescaling ] simplified = 0   PASS
+
+====================================================================================================
+RESULT: PASS --- all symbolic identities hold exactly
+====================================================================================================

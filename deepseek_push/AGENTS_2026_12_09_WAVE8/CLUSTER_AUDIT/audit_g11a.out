@@ -1,0 +1,51 @@
+CLUSTER_AUDIT / G11a   2026-12-09 11:23
+kappa = 1/2 and 5.41 FITTED.  Footings never pooled.  No network.  Adopts nothing; changes no gate word.
+inputs: G11A_FIRST/numbers.json sha256 968fab0c3c1852dc, K1_CMB/numbers.json sha256 eff49c88db4ed2a3, CSA1/RESULT.md sha256 624cec19ba9fa81a
+
+=== the B21 Fig-3 stack (4 bins x 15 radii, bias-corrected) ===
+  bin 1 ESD at 0.561 / 0.762 / 1.036 Mpc: 1.9202 / 2.0608 / 1.2810
+A1  the committed Fig-3 file reproduces G11A_FIRST's bin-1 data (bias-corrected) PASS   max rel dev 0.00e+00    [< 1e-3]
+
+=== 1. the bin-1 budget (charge = 5.41 per baryon; region = X/5.41 baryon masses) ===
+   R (Mpc)  ESD data  M_req (Msun)  X Mb (Msun) M_req/XMb per-baryon
+  canonical   0.5609     1.920    1.8979e+12   9.2994e+11     1.907      10.32
+  canonical   0.7625     2.061    3.7637e+12   1.0118e+12     3.782      20.46
+  canonical   1.0365     1.281    4.3236e+12   1.0118e+12     4.345      23.51
+  alt         0.5609     1.920    1.8979e+12   9.3184e+11     1.907      10.32
+  alt         0.7625     2.061    3.7637e+12   1.0121e+12     3.781      20.46
+  alt         1.0365     1.281    4.3236e+12   1.0121e+12     4.344      23.50
+  region r_ta (bin 1): 0.6911 Mpc (canonical) / 0.6912 (alt)
+  the 0.762 and 1.036 Mpc demands sit OUTSIDE the region (r_ta 0.691 < 0.762)
+A2  bin 1 at 0.762 Mpc needs 3.4-3.8x the region's charge budget PASS   M_req/(X Mb) = 3.782    [3.4-3.8]
+A3  the bin-1 demand at 0.762 Mpc is outside the turnaround sphere (r_ta < 0.762 Mpc) PASS   r_ta 0.6911 Mpc    [< 0.762]
+  charge per region baryon: 10.32 / 20.46 / 23.51 at 0.561 / 0.762 / 1.036 Mpc, against the cosmic 5.41
+
+=== 2. the homogeneous CMB cost (the record's own z = 1100 background, K1_CMB) ===
+  rho_b 5.6054e-19, rho_d 3.0308e-18, rho_d/rho_b 5.4070, rho_d/rho_tot 0.6330, rho_r 1.1970e-18 kg/m^3
+  H(1100) 5.1744e-14 s^-1; rho_tot 4.7884e-18 kg/m^3
+  q =  20.46: rho_d 1.147e-17, rho_tot 1.323e-17, H(1100) x1.662, z_eq x3.35, r_s x0.546 (shift 45.4%), rho_d/rho_tot 0.867
+  q =  23.51: rho_d 1.318e-17, rho_tot 1.493e-17, H(1100) x1.766, z_eq x3.82, r_s x0.511 (shift 48.9%), rho_d/rho_tot 0.882
+  q =  10.82: rho_d 6.065e-18, rho_tot 7.823e-18, H(1100) x1.278, z_eq x1.84, r_s x0.736 (shift 26.4%), rho_d/rho_tot 0.775
+  q =  20.45: rho_d 1.146e-17, rho_tot 1.322e-17, H(1100) x1.662, z_eq x3.35, r_s x0.547 (shift 45.3%), rho_d/rho_tot 0.867
+  the record's own CMB fit: B6P (H0 free) chi2 3732.7558, X 5.2137; B5c (tied) chi2 3740.1571, X 5.4096 (dchi2 +7.40)
+  the record's acoustic scale: 100 theta* = 1.04101 +- 0.00025 (0.02%)
+  the bin-1 share (20.46/baryon) shifts r_s by 45.4%; the record's theta* is measured to 0.02%: 1889x its 1-sigma
+  the share itself: the record's two fits differ by 0.1959 in X (3.6%); the bin-1 need 20.46 is 77x that spread above the tied fit
+B1  a homogeneous raise to the bin-1 share shifts r_s far beyond the measured theta* error PASS   r_s shift 45.4% = 1889 sigma_theta    [> 100 sigma]
+B2  the record's own two CMB fits pin X to a few per cent (5.2137 / 5.4096) PASS   spread 0.1959 (3.6%)    [< 5 %]
+
+=== 3. the local (1-halo) branch ===
+  region charge X Mb = 9.9509e+11 Msun; the 0.762 Mpc data require 3.7637e+12 Msun; excess dQ = 2.7686e+12 Msun
+  that excess is 5.118e+11 Msun of baryons at 5.41 = 2.78x the region's baryon content (1.839e+11 Msun)
+  a total deficit at the cosmic mean baryon density (6.205e+09 Msun/Mpc^3, Omega_b 0.0492, h 0.674) needs 82.5 Mpc^3, i.e. a sphere of R 2.70 Mpc (r_ta 0.69)
+  the profile the data ask for (charge per region baryon): 10.32 at 0.56 / 20.46 at 0.76 / 23.51 at 1.04
+  OWNER_DECISION 2026-11-09 line 28: 'the 1-halo redistribution is NOT EVALUATED' -- found True
+  CLOSURE_SHEET G14: 'by construction (5.41 fitted to the CMB); likelihood 3732.7558 vs LCDM 3732.7550'
+C1  the record's CMB pass does not cover the 1-halo redistribution (explicit NOT EVALUATED) PASS   OWNER_DECISION line 28    [present]
+  the point-charge ceiling (all of X Mb at r = 0): G1M -0.023 (-1.16 sigma) but G100 -0.928 (-118.9 sigma), chi2 17832/48
+C2  the profile that would close 0.5-1.1 (the point ceiling) is excluded by the inner groups PASS   G100 -0.928 (-118.9 sigma)    [< -10 sigma]
+
+=== 4. the row's other failures (the lane's own committed numbers) ===
+  B1 [canonical] P1+2h: chi2 214.60/48, G1M +0.052 (+2.49), G3M -0.213 (-7.28)
+  B1 [alt] P1+2h: chi2 198.59/48, G1M +0.030 (+1.48), G3M -0.215 (-7.33)
+D1  the row still fails independently of 0.5-1.1 (chi2 and the 1.3-2.7 band) PASS   chi2 214.6 vs pass 73.68; G3M -7.28 sigma    [both]

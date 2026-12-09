@@ -1,0 +1,52 @@
+====================================================================================================
+G0B_FIRST / part 3: independent verification (numpy/scipy)
+MUTATE = True
+====================================================================================================
+
+V1. THE CONSERVATION IDENTITY, DYNAMICALLY (no conservation imposed)
+----------------------------------------------------------------------------------------------------
+  integrated the coupled sigma/theta system (fixed de Sitter background) on t in [0, 6], H = 0.3, mu = 1.0; nsteps = 8, status = 0
+  Q = a^3 sigma^2 theta-dot: first = 1.000000000000e+00, last = 2.214064162042e+02
+  relative drift max-min / mean = 5.395e+00
+  [V1 Q is conserved by the coupled system             ] FAIL   drift 5.40e+00
+
+V2. THE FLAT DIRECTION, DYNAMICALLY (sigma -> lambda sigma at fixed theta)
+----------------------------------------------------------------------------------------------------
+  lambda = 7.0: scaled sigma-equation residual / |sigma| = 0.000e+00
+                 scaled theta-equation residual / |theta-dot| = 9.000e-01
+  the unscaled solution's own numerical residual floor = 9.000e-01
+  [V2 the scaled solution solves the same equations    ] PASS   
+  charge ratio (scaled/unscaled) = 49.000000   lambda^2 = 49.000000
+  [V2b the charge scales as lambda^2                   ] PASS   
+
+V3. THE NULL IDENTITIES AND THE CHARACTERISTIC (machine precision)
+----------------------------------------------------------------------------------------------------
+  theta = f(t - r): max|X| = 0.000e+00, max|J^2| = 0.000e+00, max|J.dtheta| = 0.000e+00
+  [V3a a null phase gives a null current and zero flux ] PASS   
+  [V3b a two-way phase is null only where F'G' = 0     ] PASS   max|X| = 1.016e+04
+  [V3c theta is constant along the characteristic (1,-1)] PASS   spread = 0.000e+00
+
+V4. THE DISPERSION AGAINST K1's CLOSED FORM
+----------------------------------------------------------------------------------------------------
+  m_r^2 =  0.000: w^2/k^2 = 2.4999999938e-09   exact closed form = 2.4999999937e-09
+  m_r^2 =  0.300: w^2/k^2 = 6.9767444105e-02   k->0 closed form = 6.9767441860e-02
+  m_r^2 =  1.000: w^2/k^2 = 2.0000000180e-01   k->0 closed form = 2.0000000000e-01
+  m_r^2 =  3.000: w^2/k^2 = 4.2857142969e-01   k->0 closed form = 4.2857142857e-01
+  m_r^2 = 10.000: w^2/k^2 = 7.1428571474e-01   k->0 closed form = 7.1428571429e-01
+  [V4a the gapless branch is m_r^2/(m_r^2+4mu^2)       ] PASS   
+      (the m_r = 0 row is checked against the exact root k^2/(k^2+4mu^2); the others at
+       k = 1e-4, where the k^2 correction is O(k^2/m_r^2) <= 3e-8)
+  [V4b the quartic hat gives c_s^2 = -3                ] PASS   -3.000000000000
+
+V5. THE CMB NUMBER, INDEPENDENT UNIT PATH
+----------------------------------------------------------------------------------------------------
+  mu = 1e-22 eV = 5.067731e-16 1/m
+  k = 0.05 /Mpc = 1.620390e-24 1/m;  k/a = 1.784049e-21 1/m
+  c_s^2 = (k/a)^2/(4 mu^2) = 3.098322e-12   (K1's 3.098e-12)
+  [V5 c_s^2 reproduces K1                              ] PASS   3.0983e-12
+  CJ1 threshold: mu >= 1.056123e-24 eV   (K1's 1.056e-24 eV)
+  [V5b the CJ1 mass threshold reproduces K1            ] PASS   1.0561e-24
+
+====================================================================================================
+FAILED CHECKS: ['V1 Q is conserved by the coupled system']
+====================================================================================================

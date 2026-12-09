@@ -1,0 +1,2924 @@
+{
+ "lane": "SR_SCREEN",
+ "date": "2026-12-09",
+ "question": "Is there a screen S(log10 T, log10 g_ext) with <= 3 fitted parameters that passes all five frozen ALT1 anchors on both footings with no feature narrower than 0.2 dex?",
+ "anchors": {
+  "canonical": [
+   {
+    "name": "SS",
+    "state": "SCREEN",
+    "log10T": [
+     -16.0448,
+     -11.8639
+    ],
+    "log10g": [
+     -9.7212,
+     -9.7212
+    ]
+   },
+   {
+    "name": "WB",
+    "state": "BOOST",
+    "log10T": [
+     -26.8331,
+     -22.6059
+    ],
+    "log10g": [
+     -9.7212,
+     -9.7212
+    ]
+   },
+   {
+    "name": "P4",
+    "state": "SCREEN",
+    "log10T": [
+     -28.6015,
+     -27.7803
+    ],
+    "log10g": [
+     -11.1554,
+     -10.8997
+    ]
+   },
+   {
+    "name": "DW",
+    "state": "BOOST",
+    "log10T": [
+     -31.6248,
+     -29.0339
+    ],
+    "log10g": [
+     -11.4772,
+     -10.4417
+    ]
+   },
+   {
+    "name": "SP",
+    "state": "BOOST",
+    "log10T": [
+     -32.9027,
+     -29.833
+    ],
+    "log10g": [
+     -11.4815,
+     -9.7212
+    ]
+   }
+  ],
+  "alt": [
+   {
+    "name": "SS",
+    "state": "SCREEN",
+    "log10T": [
+     -16.0448,
+     -11.8639
+    ],
+    "log10g": [
+     -9.7212,
+     -9.7212
+    ]
+   },
+   {
+    "name": "WB",
+    "state": "BOOST",
+    "log10T": [
+     -26.8331,
+     -22.6059
+    ],
+    "log10g": [
+     -9.7212,
+     -9.7212
+    ]
+   },
+   {
+    "name": "P4",
+    "state": "SCREEN",
+    "log10T": [
+     -28.6015,
+     -27.7803
+    ],
+    "log10g": [
+     -11.1152,
+     -10.8753
+    ]
+   },
+   {
+    "name": "DW",
+    "state": "BOOST",
+    "log10T": [
+     -31.6248,
+     -29.0339
+    ],
+    "log10g": [
+     -11.4772,
+     -10.4417
+    ]
+   },
+   {
+    "name": "SP",
+    "state": "BOOST",
+    "log10T": [
+     -32.9027,
+     -29.833
+    ],
+    "log10g": [
+     -11.4815,
+     -9.7212
+    ]
+   }
+  ]
+ },
+ "definitions": {
+  "u": "log10(T / s^-2)",
+  "g": "log10(g_ext / (m s^-2))",
+  "U": "u + 25 (numerical centring only)",
+  "G": "g + 10.5 (numerical centring only)",
+  "state": "SCREEN = S >= 0.98; BOOST = S <= 0.02",
+  "npar": "numeric literals in the expression; exponents -1,2,3 (inv/square/cube) are operators; any other exponent counts; the sigmoid normalisation 1/(1+e^-x) is an operator",
+  "width": "narrowest transition along the normal of the S=0.5 surface: 7.784/|grad logit S|, minimum over the surface"
+ },
+ "state": {
+  "G2": "FAILS",
+  "gate_words_changed": false,
+  "adopts": "nothing",
+  "kappa": "1/2 FITTED",
+  "omega": "5.41 FITTED"
+ },
+ "lp": {
+  "n_bases_per_k": {
+   "1": 15,
+   "2": 105,
+   "3": 455,
+   "4": 1365
+  },
+  "n_infeasible_le3": 575,
+  "n_feasible_4": 237,
+  "n_5of5_4term": 36,
+  "sample_points": 782,
+  "statement": "infeasibility on a point subset of the rectangles is a proof for the whole rectangles; all 575 bases with k<=3 are infeasible"
+ },
+ "lp_widths": {
+  "n": 36,
+  "min_width_hull": 0.00131,
+  "max_width_hull": 0.12068,
+  "n_meeting_0p2": 0,
+  "measure": "narrowest transition along the normal of S=0.5; 7.784/|grad logit S| minimum over the surface",
+  "note": "the narrowest-transition measure; all 36 5/5 four-term bases fail the 0.2-dex bar"
+ },
+ "bandpass_m_scan": {
+  "family": "(1-exp(-|(U-U0)/w|^m))/(1+10^(m(U2-U)))",
+  "ms": [
+   8,
+   10,
+   11,
+   12,
+   13,
+   14,
+   14.3,
+   14.6,
+   15,
+   15.3,
+   15.6,
+   16,
+   16.3,
+   16.6,
+   16.9,
+   17,
+   18,
+   20,
+   22,
+   24
+  ],
+  "rows": [
+   {
+    "m": 8,
+    "npar_fitted": 3,
+    "boxiness_pinned": 8,
+    "obj": 0.10618225303584494,
+    "params": [
+     0.2805028758987155,
+     2.770249211331188,
+     -3.8226355145566195
+    ],
+    "canonical": {
+     "n_ok": 3,
+     "violation": 0.17697042147292819,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.10848521
+      ],
+      "P4": [
+       0.89151479,
+       0.99966823
+      ],
+      "DW": [
+       0.0,
+       0.02
+      ],
+      "SP": [
+       0.0,
+       1e-08
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 3,
+     "violation": 0.17697042147292819,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.10848521
+      ],
+      "P4": [
+       0.89151479,
+       0.99966823
+      ],
+      "DW": [
+       0.0,
+       0.02
+      ],
+      "SP": [
+       0.0,
+       1e-08
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.42255,
+    "width_global": 0.42255,
+    "width_where": [
+     -28.856,
+     -11.48
+    ],
+    "meets_anchors": false,
+    "meets_width": true,
+    "acceptable": false
+   },
+   {
+    "m": 10,
+    "npar_fitted": 3,
+    "boxiness_pinned": 10,
+    "obj": 0.054145907933850004,
+    "params": [
+     0.2805028758987298,
+     2.7682210095912256,
+     -3.835831851210086
+    ],
+    "canonical": {
+     "n_ok": 3,
+     "violation": 0.09024317988974963,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.06512159
+      ],
+      "P4": [
+       0.93487841,
+       0.99999365
+      ],
+      "DW": [
+       0.0,
+       0.01034433
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 3,
+     "violation": 0.09024317988974963,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.06512159
+      ],
+      "P4": [
+       0.93487841,
+       0.99999365
+      ],
+      "DW": [
+       0.0,
+       0.01034433
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.33804,
+    "width_global": 0.33804,
+    "width_where": [
+     -28.828,
+     -11.48
+    ],
+    "meets_anchors": false,
+    "meets_width": true,
+    "acceptable": false
+   },
+   {
+    "m": 11,
+    "npar_fitted": 3,
+    "boxiness_pinned": 11,
+    "obj": 0.03574580813313559,
+    "params": [
+     0.2805028758990692,
+     2.7699153682050226,
+     -3.832284918455503
+    ],
+    "canonical": {
+     "n_ok": 3,
+     "violation": 0.05957634688841719,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.04978817
+      ],
+      "P4": [
+       0.95021183,
+       0.99999915
+      ],
+      "DW": [
+       0.0,
+       0.00601869
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 3,
+     "violation": 0.05957634688841719,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.04978817
+      ],
+      "P4": [
+       0.95021183,
+       0.99999915
+      ],
+      "DW": [
+       0.0,
+       0.00601869
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.30731,
+    "width_global": 0.30731,
+    "width_where": [
+     -28.84,
+     -11.48
+    ],
+    "meets_anchors": false,
+    "meets_width": true,
+    "acceptable": false
+   },
+   {
+    "m": 12,
+    "npar_fitted": 3,
+    "boxiness_pinned": 12,
+    "obj": 0.021334414673699106,
+    "params": [
+     0.28050287589875345,
+     2.77265240933203,
+     -3.888733556729863
+    ],
+    "canonical": {
+     "n_ok": 3,
+     "violation": 0.035557357789493774,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.03777868
+      ],
+      "P4": [
+       0.96222132,
+       0.99999997
+      ],
+      "DW": [
+       0.0,
+       0.01778641
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 3,
+     "violation": 0.035557357789493774,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.03777868
+      ],
+      "P4": [
+       0.96222132,
+       0.99999997
+      ],
+      "DW": [
+       0.0,
+       0.01778641
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.2817,
+    "width_global": 0.2817,
+    "width_where": [
+     -28.904,
+     -11.48
+    ],
+    "meets_anchors": false,
+    "meets_width": true,
+    "acceptable": false
+   },
+   {
+    "m": 13,
+    "npar_fitted": 3,
+    "boxiness_pinned": 13,
+    "obj": 0.010169808771553598,
+    "params": [
+     0.28050287589871575,
+     2.7760898329024886,
+     -3.8838301009475273
+    ],
+    "canonical": {
+     "n_ok": 3,
+     "violation": 0.016949681285922464,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.02847484
+      ],
+      "P4": [
+       0.97152516,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.01106947
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 3,
+     "violation": 0.016949681285922464,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.02847484
+      ],
+      "P4": [
+       0.97152516,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.01106947
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.26003,
+    "width_global": 0.26003,
+    "width_where": [
+     -28.864,
+     -11.48
+    ],
+    "meets_anchors": false,
+    "meets_width": true,
+    "acceptable": false
+   },
+   {
+    "m": 14,
+    "npar_fitted": 3,
+    "boxiness_pinned": 14,
+    "obj": 0.0016025051903066213,
+    "params": [
+     0.2805028758987167,
+     2.779990474860415,
+     -3.866428293013353
+    ],
+    "canonical": {
+     "n_ok": 3,
+     "violation": 0.0026708419838441695,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.02133542
+      ],
+      "P4": [
+       0.97866458,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00450087
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 3,
+     "violation": 0.0026708419838441695,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.02133542
+      ],
+      "P4": [
+       0.97866458,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00450087
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.24146,
+    "width_global": 0.24146,
+    "width_where": [
+     -28.852,
+     -11.48
+    ],
+    "meets_anchors": false,
+    "meets_width": true,
+    "acceptable": false
+   },
+   {
+    "m": 14.3,
+    "npar_fitted": 3,
+    "boxiness_pinned": 14.3,
+    "obj": 0.0,
+    "params": [
+     0.2835893079837073,
+     2.781878741860498,
+     -3.913871524833059
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01988666
+      ],
+      "P4": [
+       0.98129111,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.01884461
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01988666
+      ],
+      "P4": [
+       0.98129111,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.01884461
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.23639,
+    "width_global": 0.23639,
+    "width_where": [
+     -28.916,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": true,
+    "acceptable": true
+   },
+   {
+    "m": 14.6,
+    "npar_fitted": 3,
+    "boxiness_pinned": 14.6,
+    "obj": 0.0,
+    "params": [
+     0.33479730192738955,
+     2.836074528212269,
+     -3.8789112518046465
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01959981
+      ],
+      "P4": [
+       0.98047949,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00542818
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01959981
+      ],
+      "P4": [
+       0.98047949,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00542818
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.23153,
+    "width_global": 0.23153,
+    "width_where": [
+     -28.864,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": true,
+    "acceptable": true
+   },
+   {
+    "m": 15,
+    "npar_fitted": 3,
+    "boxiness_pinned": 15,
+    "obj": 0.0,
+    "params": [
+     0.3405416666666668,
+     2.8326249999999993,
+     -3.78625
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01866189
+      ],
+      "P4": [
+       0.98614055,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00019276
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01866189
+      ],
+      "P4": [
+       0.98614055,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00019276
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.22536,
+    "width_global": 0.22536,
+    "width_where": [
+     -28.788,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": true,
+    "acceptable": true
+   },
+   {
+    "m": 15.3,
+    "npar_fitted": 3,
+    "boxiness_pinned": 15.3,
+    "obj": 0.0,
+    "params": [
+     0.3405416666666668,
+     2.8326249999999993,
+     -3.78625
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01724916
+      ],
+      "P4": [
+       0.98778405,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00016245
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01724916
+      ],
+      "P4": [
+       0.98778405,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00016245
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.22094,
+    "width_global": 0.22094,
+    "width_where": [
+     -28.788,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": true,
+    "acceptable": true
+   },
+   {
+    "m": 15.6,
+    "npar_fitted": 3,
+    "boxiness_pinned": 15.6,
+    "obj": 0.0,
+    "params": [
+     0.33,
+     2.79,
+     -3.9
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01869551
+      ],
+      "P4": [
+       0.99570251,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00808127
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01869551
+      ],
+      "P4": [
+       0.99570251,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00808127
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.21669,
+    "width_global": 0.21669,
+    "width_where": [
+     -28.892,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": true,
+    "acceptable": true
+   },
+   {
+    "m": 16,
+    "npar_fitted": 3,
+    "boxiness_pinned": 16,
+    "obj": 0.0,
+    "params": [
+     0.33,
+     2.79,
+     -3.9
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01690142
+      ],
+      "P4": [
+       0.99662676,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00715028
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01690142
+      ],
+      "P4": [
+       0.99662676,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00715028
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.21127,
+    "width_global": 0.21127,
+    "width_where": [
+     -28.916,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": true,
+    "acceptable": true
+   },
+   {
+    "m": 16.3,
+    "npar_fitted": 3,
+    "boxiness_pinned": 16.3,
+    "obj": 0.0,
+    "params": [
+     0.33,
+     2.79,
+     -3.9
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01566886
+      ],
+      "P4": [
+       0.99720672,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00652266
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01566886
+      ],
+      "P4": [
+       0.99720672,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00652266
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.20739,
+    "width_global": 0.20739,
+    "width_where": [
+     -28.904,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": true,
+    "acceptable": true
+   },
+   {
+    "m": 16.6,
+    "npar_fitted": 3,
+    "boxiness_pinned": 16.6,
+    "obj": 0.0,
+    "params": [
+     0.33,
+     2.79,
+     -3.9
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01452552
+      ],
+      "P4": [
+       0.99770137,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00594979
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01452552
+      ],
+      "P4": [
+       0.99770137,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00594979
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.20364,
+    "width_global": 0.20364,
+    "width_where": [
+     -28.892,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": true,
+    "acceptable": true
+   },
+   {
+    "m": 16.9,
+    "npar_fitted": 3,
+    "boxiness_pinned": 16.9,
+    "obj": 0.0,
+    "params": [
+     0.33,
+     2.79,
+     -3.9
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01346504
+      ],
+      "P4": [
+       0.99812062,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00542697
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01346504
+      ],
+      "P4": [
+       0.99812062,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00542697
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.20002,
+    "width_global": 0.20002,
+    "width_where": [
+     -28.904,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": true,
+    "acceptable": true
+   },
+   {
+    "m": 17,
+    "npar_fitted": 3,
+    "boxiness_pinned": 17,
+    "obj": 0.0,
+    "params": [
+     0.33,
+     2.79,
+     -3.9
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01312892
+      ],
+      "P4": [
+       0.99824521,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00526305
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01312892
+      ],
+      "P4": [
+       0.99824521,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00526305
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.19885,
+    "width_global": 0.19885,
+    "width_where": [
+     -28.904,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": false,
+    "acceptable": false
+   },
+   {
+    "m": 18,
+    "npar_fitted": 3,
+    "boxiness_pinned": 18,
+    "obj": 0.0,
+    "params": [
+     0.33,
+     2.79,
+     -3.9
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.0101941
+      ],
+      "P4": [
+       0.99915313,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00387199
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.0101941
+      ],
+      "P4": [
+       0.99915313,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00387199
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.1878,
+    "width_global": 0.1878,
+    "width_where": [
+     -28.892,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": false,
+    "acceptable": false
+   },
+   {
+    "m": 20,
+    "npar_fitted": 3,
+    "boxiness_pinned": 20,
+    "obj": 0.0,
+    "params": [
+     0.33,
+     2.79,
+     -3.9
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.00614027
+      ],
+      "P4": [
+       0.999848,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00209358
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.00614027
+      ],
+      "P4": [
+       0.999848,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00209358
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.16902,
+    "width_global": 0.16902,
+    "width_where": [
+     -28.892,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": false,
+    "acceptable": false
+   },
+   {
+    "m": 22,
+    "npar_fitted": 3,
+    "boxiness_pinned": 22,
+    "obj": 0.0,
+    "params": [
+     0.33,
+     2.79,
+     -3.9
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.0036955
+      ],
+      "P4": [
+       0.99998202,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00113107
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.0036955
+      ],
+      "P4": [
+       0.99998202,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00113107
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.15365,
+    "width_global": 0.15365,
+    "width_where": [
+     -28.892,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": false,
+    "acceptable": false
+   },
+   {
+    "m": 24,
+    "npar_fitted": 3,
+    "boxiness_pinned": 24,
+    "obj": 0.0,
+    "params": [
+     0.33,
+     2.79,
+     -3.9
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.00222303
+      ],
+      "P4": [
+       0.99999873,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00061079
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.00222303
+      ],
+      "P4": [
+       0.99999873,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00061079
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "width_hull": 0.14085,
+    "width_global": 0.14085,
+    "width_where": [
+     -28.904,
+     -11.48
+    ],
+    "meets_anchors": true,
+    "meets_width": false,
+    "acceptable": false
+   }
+  ],
+  "n_fitted": 3,
+  "boxiness_note": "m pinned per row; feasible window is the set of m rows with meets_anchors and meets_width",
+  "wall_s": 28.8
+ },
+ "cubic": {
+  "3term_1+u+u3": {
+   "lp_feasible": false
+  },
+  "3term_1+u+u2": {
+   "lp_feasible": false
+  },
+  "3term_u+u2+u3": {
+   "lp_feasible": false
+  },
+  "cubic4_lp": {
+   "canonical": {
+    "n_ok": 5,
+    "violation": 2.36952818477576e-13,
+    "bands": {
+     "SS": [
+      0.98,
+      1.0
+     ],
+     "WB": [
+      0.0,
+      0.02
+     ],
+     "P4": [
+      0.98,
+      0.99959055
+     ],
+     "DW": [
+      0.0,
+      0.02
+     ],
+     "SP": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "alt": {
+    "n_ok": 5,
+    "violation": 2.36952818477576e-13,
+    "bands": {
+     "SS": [
+      0.98,
+      1.0
+     ],
+     "WB": [
+      0.0,
+      0.02
+     ],
+     "P4": [
+      0.98,
+      0.99959055
+     ],
+     "DW": [
+      0.0,
+      0.02
+     ],
+     "SP": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "in_unit": true,
+   "width_hull": 0.06808,
+   "width_global": 0.06817,
+   "width_where": [
+    -16.076,
+    -11.48
+   ],
+   "width_grad": 114.33410592787332,
+   "theta": [
+    10228.429728474197,
+    52014.20530912684,
+    84722.9384517304,
+    44727.31149572502
+   ]
+  },
+  "cubic_shifted_s25": {
+   "canonical": {
+    "n_ok": 5,
+    "violation": 0.0,
+    "bands": {
+     "SS": [
+      1.0,
+      1.0
+     ],
+     "WB": [
+      0.0,
+      0.00191365
+     ],
+     "P4": [
+      0.98403868,
+      0.99955124
+     ],
+     "DW": [
+      0.0,
+      0.0157082
+     ],
+     "SP": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "alt": {
+    "n_ok": 5,
+    "violation": 0.0,
+    "bands": {
+     "SS": [
+      1.0,
+      1.0
+     ],
+     "WB": [
+      0.0,
+      0.00191365
+     ],
+     "P4": [
+      0.98403868,
+      0.99955124
+     ],
+     "DW": [
+      0.0,
+      0.0157082
+     ],
+     "SP": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "in_unit": true,
+   "width_hull": 0.08044,
+   "width_global": 0.08044,
+   "width_where": [
+    -18.984,
+    -11.48
+   ],
+   "width_grad": 96.7577602672488,
+   "params": [
+    -33.3498,
+    1.1983,
+    -60.0096
+   ],
+   "shift": 25.0,
+   "n_literals": 4,
+   "note": "A, B, C optimised; the shift s is a fourth literal"
+  },
+  "shift_scan_fixed_shape": [
+   {
+    "shift": 12,
+    "n_ok": 3,
+    "violation": 1.96,
+    "width_hull": 0.37477
+   },
+   {
+    "shift": 15,
+    "n_ok": 3,
+    "violation": 1.96,
+    "width_hull": 0.37477
+   },
+   {
+    "shift": 18,
+    "n_ok": 3,
+    "violation": 1.96,
+    "width_hull": 0.08044
+   },
+   {
+    "shift": 20,
+    "n_ok": 2,
+    "violation": 2.939551160805946,
+    "width_hull": 0.08044
+   },
+   {
+    "shift": 22,
+    "n_ok": 2,
+    "violation": 2.935632826528334,
+    "width_hull": 0.08044
+   },
+   {
+    "shift": 24,
+    "n_ok": 3,
+    "violation": 1.9592722025137776,
+    "width_hull": 0.08044
+   },
+   {
+    "shift": 25,
+    "n_ok": 5,
+    "violation": 0.0,
+    "width_hull": 0.08044
+   },
+   {
+    "shift": 26,
+    "n_ok": 2,
+    "violation": 2.5231296986675287,
+    "width_hull": 0.08044
+   },
+   {
+    "shift": 28,
+    "n_ok": 2,
+    "violation": 2.9391023958477804,
+    "width_hull": 0.08044
+   },
+   {
+    "shift": 30,
+    "n_ok": 2,
+    "violation": 2.939440508439496,
+    "width_hull": 0.08044
+   },
+   {
+    "shift": 33,
+    "n_ok": 3,
+    "violation": 1.96,
+    "width_hull": 0.08044
+   },
+   {
+    "shift": 36,
+    "n_ok": 2,
+    "violation": 2.939999790682498,
+    "width_hull": 0.08044
+   },
+   {
+    "shift": 40,
+    "n_ok": 2,
+    "violation": 2.94,
+    "width_hull": null
+   }
+  ]
+ },
+ "gp": {
+  "n_evaluations": 864000,
+  "best_obj": 11.928750029020149,
+  "best_rows": [
+   {
+    "expr": "sq(cube(sig(((U - c0) * cube(sig((U - c0)))))))",
+    "consts": [
+     2.7840138148501867,
+     -0.42515264533845576,
+     -13.559815879883386
+    ],
+    "obj": 11.928750029020149,
+    "nodes": 12,
+    "nconst": 2
+   },
+   {
+    "expr": "sq(cube(sig(((U - c0) * cube(sig((U - c1)))))))",
+    "consts": [
+     2.088595708180604,
+     2.5390305513486267,
+     1.9939190381504819
+    ],
+    "obj": 11.928750052786574,
+    "nodes": 12,
+    "nconst": 2
+   },
+   {
+    "expr": "sq(cube(sig((((U - c0) * sig(U)) * sig(U)))))",
+    "consts": [
+     2.7840138148501867,
+     -19.926015360848183,
+     5.421993352588048
+    ],
+    "obj": 11.930487183750403,
+    "nodes": 12,
+    "nconst": 1
+   },
+   {
+    "expr": "sq(cube(sig(((U - c0) * sig((U - c0))))))",
+    "consts": [
+     2.7840138148501867,
+     -15.168914584784975,
+     -13.559815879883386
+    ],
+    "obj": 11.930689190620496,
+    "nodes": 11,
+    "nconst": 2
+   },
+   {
+    "expr": "((sq(cube((sig(G) + sig(U)))) * G) * (U - c2))",
+    "consts": [
+     2.244117035686636,
+     8.699679178363063,
+     3.354706683036756
+    ],
+    "obj": 11.936244702152887,
+    "nodes": 13,
+    "nconst": 1
+   },
+   {
+    "expr": "sq(cube(sig(((U - c0) * sig((U - sig(c0)))))))",
+    "consts": [
+     2.5583339146513406,
+     2.5390305513486267,
+     -6.1646560629277944
+    ],
+    "obj": 11.93895735987321,
+    "nodes": 12,
+    "nconst": 2
+   },
+   {
+    "expr": "sig((exp((U - c0)) + c1))",
+    "consts": [
+     2.932838327739267,
+     -4.638430736441764,
+     7.357268516696688
+    ],
+    "obj": 11.940812019654754,
+    "nodes": 7,
+    "nconst": 2
+   },
+   {
+    "expr": "sig(((sq(U) * sig(((U + U) - c2))) - c0))",
+    "consts": [
+     4.637813282158181,
+     23.367655988254786,
+     19.39174316454843
+    ],
+    "obj": 11.940827885032192,
+    "nodes": 12,
+    "nconst": 2
+   },
+   {
+    "expr": "(U * (sig((U - c2)) * (U - c2)))",
+    "consts": [
+     4.081102722944494,
+     -29.386787436863607,
+     4.660019608972475
+    ],
+    "obj": 11.944635416526967,
+    "nodes": 10,
+    "nconst": 2
+   },
+   {
+    "expr": "sig((exp((sig(U) * (U + c2))) + c1))",
+    "consts": [
+     2.528407226068487,
+     -5.588867742331283,
+     -3.422255003707647
+    ],
+    "obj": 11.94510983988743,
+    "nodes": 10,
+    "nconst": 2
+   }
+  ],
+  "grammar": {
+   "binary": [
+    "+",
+    "-",
+    "*",
+    "/"
+   ],
+   "unary": [
+    "sq",
+    "cube",
+    "exp",
+    "log",
+    "abs",
+    "sqrt",
+    "inv",
+    "tanh",
+    "sig"
+   ],
+   "max_nodes": 14,
+   "max_consts": 3
+  },
+  "statement": "objective = (10 - n_satisfied_band_instances)*5 + violation; 10/10 would be 0"
+ },
+ "pysr": {
+  "n_points": 374,
+  "n_equations": 10,
+  "wall_s": 143.8,
+  "best": [
+   {
+    "sympy": "(1 + exp(-U**2/(U - 1*(-4.03364))))**(-3)",
+    "loss": 0.008098033,
+    "complexity": 8.0
+   },
+   {
+    "sympy": "(1 + exp(-U**2/(U - 1*(-4.033167))))**(-9)",
+    "loss": 0.00039779674,
+    "complexity": 9.0
+   },
+   {
+    "sympy": "(1 + exp(-U**2/(U - 1*(-3.9419708))))**(-18)",
+    "loss": 8.647836e-06,
+    "complexity": 10.0
+   },
+   {
+    "sympy": "(1 + exp(-(G + U)**2/(U - 1*(-4.02846))))**(-27)",
+    "loss": 0.0,
+    "complexity": 12.0
+   }
+  ]
+ },
+ "templates": {
+  "n_random_starts": 20000,
+  "n_rows": 255,
+  "n_5of5_canonical_rows": 18,
+  "five_of_five_canonical_templates": [
+   "bp_pin_m15",
+   "bp_pin_m16",
+   "bp_pin_m20",
+   "cub_uuu"
+  ],
+  "note": "the only templates that are 5/5 on BOTH footings are the pinned band-passes (bp_pin_m15/16/20); cub_uuu is 5/5 canonical and 4/5 alt"
+ },
+ "verify": {
+  "n_candidates": 362,
+  "n_distinct": 353,
+  "n_5of5_both": 53,
+  "n_le3": 4,
+  "n_le3_5of5": 1,
+  "n_acceptable": 0,
+  "n_width_measured": 53,
+  "best": [
+   {
+    "source": "pysr",
+    "name": "pysr",
+    "expr": "(1 + exp(-(G + U)**2/(U - 1*(-4.02846))))**(-27)",
+    "npar": 2,
+    "effective_npar": 2,
+    "pinned": null,
+    "params": [],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       0.98188887,
+       0.99965939
+      ],
+      "WB": [
+       1e-08,
+       0.00600653
+      ],
+      "P4": [
+       0.99185636,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.0
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       0.98188887,
+       0.99965939
+      ],
+      "WB": [
+       1e-08,
+       0.00600653
+      ],
+      "P4": [
+       0.99079006,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.0
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "global_min": 0.0,
+    "global_max": 1.0,
+    "width": {
+     "normal_hull": 0.74099,
+     "normal_global": 0.07233,
+     "where_hull": [
+      -27.784,
+      -9.724
+     ],
+     "where_global": [
+      -28.968,
+      -7.0
+     ]
+    },
+    "min_width_dex": 0.07233,
+    "passes_width": false,
+    "acceptable": false
+   },
+   {
+    "source": "template",
+    "name": "bp_pin_m15",
+    "expr": "S=(1-exp(-|(U-U0)/w|^15))/(1+10^(15(U2-U)))",
+    "npar": 3,
+    "effective_npar": 4,
+    "pinned": {
+     "m": 15
+    },
+    "params": [
+     0.40138941752161905,
+     2.905038000400517,
+     -3.917684368522342
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01932952
+      ],
+      "P4": [
+       0.98004816,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.0177355
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01932952
+      ],
+      "P4": [
+       0.98004816,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.0177355
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "global_min": 0.0,
+    "global_max": 1.0,
+    "width": {
+     "normal_hull": 0.22536,
+     "normal_global": 0.22536,
+     "where_hull": [
+      -28.904,
+      -11.48
+     ],
+     "where_global": [
+      -28.912,
+      -14.0
+     ]
+    },
+    "min_width_dex": 0.22536,
+    "passes_width": true,
+    "acceptable": false
+   },
+   {
+    "source": "template",
+    "name": "bp_pin_m15",
+    "expr": "S=(1-exp(-|(U-U0)/w|^15))/(1+10^(15(U2-U)))",
+    "npar": 3,
+    "effective_npar": 4,
+    "pinned": {
+     "m": 15
+    },
+    "params": [
+     0.27604587330216057,
+     2.781091918282521,
+     -3.7775955449484693
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01668222
+      ],
+      "P4": [
+       0.98375438,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00014296
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01668222
+      ],
+      "P4": [
+       0.98375438,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00014296
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "global_min": 0.0,
+    "global_max": 1.0,
+    "width": {
+     "normal_hull": 0.22536,
+     "normal_global": 0.22536,
+     "where_hull": [
+      -28.776,
+      -11.48
+     ],
+     "where_global": [
+      -28.768,
+      -14.0
+     ]
+    },
+    "min_width_dex": 0.22536,
+    "passes_width": true,
+    "acceptable": false
+   },
+   {
+    "source": "template",
+    "name": "bp_pin_m15",
+    "expr": "S=(1-exp(-|(U-U0)/w|^15))/(1+10^(15(U2-U)))",
+    "npar": 3,
+    "effective_npar": 4,
+    "pinned": {
+     "m": 15
+    },
+    "params": [
+     0.328469114006392,
+     2.8186874301122344,
+     -3.917732573198329
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01848609
+      ],
+      "P4": [
+       0.98705634,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.01776453
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01848609
+      ],
+      "P4": [
+       0.98705634,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.01776453
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "global_min": 0.0,
+    "global_max": 1.0,
+    "width": {
+     "normal_hull": 0.22536,
+     "normal_global": 0.22536,
+     "where_hull": [
+      -28.904,
+      -11.48
+     ],
+     "where_global": [
+      -28.912,
+      -14.0
+     ]
+    },
+    "min_width_dex": 0.22536,
+    "passes_width": true,
+    "acceptable": false
+   },
+   {
+    "source": "template",
+    "name": "bp_pin_m15",
+    "expr": "S=(1-exp(-|(U-U0)/w|^15))/(1+10^(15(U2-U)))",
+    "npar": 3,
+    "effective_npar": 4,
+    "pinned": {
+     "m": 15
+    },
+    "params": [
+     0.40175080640200855,
+     2.9013438968711363,
+     -3.9028354160244163
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01974567
+      ],
+      "P4": [
+       0.98162321,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.01069574
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01974567
+      ],
+      "P4": [
+       0.98162321,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.01069574
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "global_min": 0.0,
+    "global_max": 1.0,
+    "width": {
+     "normal_hull": 0.22536,
+     "normal_global": 0.22536,
+     "where_hull": [
+      -28.916,
+      -11.48
+     ],
+     "where_global": [
+      -28.912,
+      -14.0
+     ]
+    },
+    "min_width_dex": 0.22536,
+    "passes_width": true,
+    "acceptable": false
+   },
+   {
+    "source": "template",
+    "name": "bp_pin_m15",
+    "expr": "S=(1-exp(-|(U-U0)/w|^15))/(1+10^(15(U2-U)))",
+    "npar": 3,
+    "effective_npar": 4,
+    "pinned": {
+     "m": 15
+    },
+    "params": [
+     0.28538443389882984,
+     2.769728421849077,
+     -3.7370428735712125
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01778236
+      ],
+      "P4": [
+       0.9898067,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       3.524e-05
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01778236
+      ],
+      "P4": [
+       0.9898067,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       3.524e-05
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "global_min": 0.0,
+    "global_max": 1.0,
+    "width": {
+     "normal_hull": 0.22536,
+     "normal_global": 0.22536,
+     "where_hull": [
+      -28.736,
+      -11.48
+     ],
+     "where_global": [
+      -28.728,
+      -14.0
+     ]
+    },
+    "min_width_dex": 0.22536,
+    "passes_width": true,
+    "acceptable": false
+   },
+   {
+    "source": "template",
+    "name": "bp_pin_m16",
+    "expr": "S=(1-exp(-|(U-U0)/w|^16))/(1+10^(16(U2-U)))",
+    "npar": 3,
+    "effective_npar": 4,
+    "pinned": {
+     "m": 16
+    },
+    "params": [
+     0.2707812804584081,
+     2.7302323163570925,
+     -3.8432957178677585
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01775198
+      ],
+      "P4": [
+       0.9973087,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00089081
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01775198
+      ],
+      "P4": [
+       0.9973087,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00089081
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "global_min": 0.0,
+    "global_max": 1.0,
+    "width": {
+     "normal_hull": 0.21127,
+     "normal_global": 0.21127,
+     "where_hull": [
+      -28.852,
+      -11.48
+     ],
+     "where_global": [
+      -28.832,
+      -14.0
+     ]
+    },
+    "min_width_dex": 0.21127,
+    "passes_width": true,
+    "acceptable": false
+   },
+   {
+    "source": "template",
+    "name": "bp_pin_m16",
+    "expr": "S=(1-exp(-|(U-U0)/w|^16))/(1+10^(16(U2-U)))",
+    "npar": 3,
+    "effective_npar": 4,
+    "pinned": {
+     "m": 16
+    },
+    "params": [
+     0.3144515539566395,
+     2.8089674398395594,
+     -3.902352339977269
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01353493
+      ],
+      "P4": [
+       0.99102756,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00779255
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01353493
+      ],
+      "P4": [
+       0.99102756,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00779255
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "global_min": 0.0,
+    "global_max": 1.0,
+    "width": {
+     "normal_hull": 0.21127,
+     "normal_global": 0.21127,
+     "where_hull": [
+      -28.916,
+      -11.48
+     ],
+     "where_global": [
+      -28.912,
+      -14.0
+     ]
+    },
+    "min_width_dex": 0.21127,
+    "passes_width": true,
+    "acceptable": false
+   },
+   {
+    "source": "template",
+    "name": "bp_pin_m16",
+    "expr": "S=(1-exp(-|(U-U0)/w|^16))/(1+10^(16(U2-U)))",
+    "npar": 3,
+    "effective_npar": 4,
+    "pinned": {
+     "m": 16
+    },
+    "params": [
+     0.313272086164146,
+     2.7712242514819723,
+     -3.8680382962400386
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01663252
+      ],
+      "P4": [
+       0.99702369,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00221355
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01663252
+      ],
+      "P4": [
+       0.99702369,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       0.00221355
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "global_min": 0.0,
+    "global_max": 1.0,
+    "width": {
+     "normal_hull": 0.21127,
+     "normal_global": 0.21127,
+     "where_hull": [
+      -28.864,
+      -11.48
+     ],
+     "where_global": [
+      -28.872,
+      -14.0
+     ]
+    },
+    "min_width_dex": 0.21127,
+    "passes_width": true,
+    "acceptable": false
+   },
+   {
+    "source": "template",
+    "name": "bp_pin_m16",
+    "expr": "S=(1-exp(-|(U-U0)/w|^16))/(1+10^(16(U2-U)))",
+    "npar": 3,
+    "effective_npar": 4,
+    "pinned": {
+     "m": 16
+    },
+    "params": [
+     0.48908118066827544,
+     2.9815125200512727,
+     -3.7294678939188435
+    ],
+    "canonical": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01817322
+      ],
+      "P4": [
+       0.98735688,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       1.346e-05
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "alt": {
+     "n_ok": 5,
+     "violation": 0.0,
+     "bands": {
+      "SS": [
+       1.0,
+       1.0
+      ],
+      "WB": [
+       0.0,
+       0.01817322
+      ],
+      "P4": [
+       0.98735688,
+       1.0
+      ],
+      "DW": [
+       0.0,
+       1.346e-05
+      ],
+      "SP": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "in_unit": true,
+    "global_min": 0.0,
+    "global_max": 1.0,
+    "width": {
+     "normal_hull": 0.21127,
+     "normal_global": 0.21127,
+     "where_hull": [
+      -28.736,
+      -11.48
+     ],
+     "where_global": [
+      -28.728,
+      -14.0
+     ]
+    },
+    "min_width_dex": 0.21127,
+    "passes_width": true,
+    "acceptable": false
+   }
+  ],
+  "note": "stage 1 grid 201x41, stage 2 grid 1201x121; npar = numeric literals in the expression (exponents -1,2,3 and the sigmoid normalisation are operators; any other exponent counts); width = minimum over the S=0.5 surface of 7.784/|grad logit S|, measured over the anchor hull and over the padded domain"
+ },
+ "verdict": {
+  "headline": "NO 3-PARAMETER SCREEN. The minimum is 4 parameters, and at 4 parameters the only structure that also clears the 0.2-dex width bar is the HALI2 band-pass with boxiness pinned to m = 15 (or 16). Every polynomial/cubic/rational 5/5 object found has a 0.07-0.12 dex neck and is rejected as theatre.",
+  "carrier_caveat": "A screen hit is not a carrier hit. The SEF3 no-go holds: the S-prime key-variation term is present with the same operator and coefficient, the solar quadrupole stays 1.4286/1.6023 x Park (G1 FAILS), and nothing in this lane changes a gate word."
+ }
+}

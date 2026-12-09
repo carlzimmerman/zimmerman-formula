@@ -1,0 +1,100 @@
+CLUSTER_AUDIT / G13a   2026-12-09 11:22
+F1 kernels exec'd read-only from rebuild_2026_10_22/F1_cluster_cores/f1_cluster_cores.py  sha256 4837ade939d4dc83
+X2 projectors exec'd read-only from rebuild_2026_10_22/X2_cluster_outskirts/x2_cluster_outskirts.py  sha256 52ed15f74e716ad4
+kappa = 1/2 and 5.41 FITTED.  Footings never pooled.  No network.  Adopts nothing; changes no gate word.
+clusters 326;  M3 n 109;  median M3 Mgas500 2.9232e+13 Msun, R500 0.9660 Mpc, r_ta 7.849 Mpc
+inputs: KLC1 sha256 c25db823cd276c8c, zn4_results sha256 b2e35807019d25e2, zn1_results sha256 924395db003cb530, rtg13_carry sha256 625b410215382b1b, dr6_amp sha256 5c26e3a32136dbcf
+
+=== A. the committed side calculation ===
+  DR6 dr6_post.out values at 1.42 / 2 / 3 Mpc: 41.5 / 25.77 / 14.57 Msun/pc^2
+  log-log interpolation to 1.7107 / 2.4878: 32.0267 / 18.9592
+  RTG13 rtg13_carry.json SI model   : 32.046948 / 18.990407
+A1  RTG13's 32.05 / 18.99 is the log-log interpolation of DR6's 41.5 / 25.77 / 14.57 PASS   max rel dev 1.64e-03    [< 2e-3]
+A2  DR6's algorithm reproduces 41.5 / 25.77 / 14.57 at 1.42 / 2 / 3 Mpc PASS   41.54 / 25.78 / 14.57, max rel dev 9.81e-04    [< 2e-3]
+  DR6 shape evaluated directly at 1.7107 / 2.4878: 31.621 / 18.879 (interpolation error +1.3 / -0.4 %)
+
+=== C. the record's own ZN1 vs ZN4 preds (same cell, same gas scale) ===
+  h0672: ZN4 pred 1.040287 | ZN1 f*0.034 pred 1.032940 (ratio 0.9929) | ZN1 f*0.0615 pred 1.050420 (ratio 1.0097)
+  h0686: ZN4 pred 1.021575 | ZN1 f*0.034 pred 1.013672 (ratio 0.9923) | ZN1 f*0.0615 pred 1.031395 (ratio 1.0096)
+C1  the record's own ZN1 and ZN4 preds agree at the same cell (no 17 % model gap) PASS   max |ratio-1| 0.0097 over both h and both f*    [< 0.05]
+
+=== D. the median cluster (i = 13) and the 0.826 factor ===
+  median: Mgas500 2.9232e+13 Msun, R500 0.9880 Mpc, z 0.4131, r_ta 7.072 Mpc, DR6 lgM200 14.439 (M200 2.749e+14), R200 1.249
+  lane f*=0.20 slope3.0 (committed)     : ZN1  47.91 /  30.83 /  18.09 at 1.42/2/3 |  37.78 /  23.61 at 1.711/2.488 | factor to RTG13 0.8260 | M2 3.158e+14 R2 1.233 rta 7.072 shape
+  record f*=0.034 slope2.7774           : ZN1  39.26 /  25.45 /  14.12 at 1.42/2/3 |  31.34 /  18.78 at 1.711/2.488 | factor to RTG13 1.0167 | M2 2.449e+14 R2 1.133 rta 7.028 shape
+  record f*=0.0615 slope2.7774          : ZN1  40.57 /  26.23 /  14.64 at 1.42/2/3 |  32.35 /  19.43 at 1.711/2.488 | factor to RTG13 0.9839 | M2 2.556e+14 R2 1.149 rta 7.102 shape
+  f*=0.034 slope3.0 lane shape          : ZN1  39.10 /  25.67 /  14.83 at 1.42/2/3 |  31.37 /  19.35 at 1.711/2.488 | factor to RTG13 1.0014 | M2 2.458e+14 R2 1.134 rta 7.072 shape
+  f*=0.20 slope2.7774 record tail       : ZN1  47.70 /  30.39 /  17.08 at 1.42/2/3 |  37.45 /  22.74 at 1.711/2.488 | factor to RTG13 0.8453 | M2 3.107e+14 R2 1.226 rta 7.456 shape
+D1  the lane's median ZN1 re-implementation is reproduced (47.91 / 30.83 / 18.09 and 37.78 / 23.61) PASS   max rel dev 0.00e+00    [< 2e-4]
+D2  the 0.826 factor is reproduced from the committed side values PASS   factor 0.826040 (lane 0.826040)    [< 2e-3]
+  record-inputs variant vs the lane: ZN1 moves by +20.5% / +25.7% at 1.711/2.488; the factor to RTG13 falls from 0.8260 to 1.0167
+D3  with the record's own baryon inputs the lane's ZN1 reproduces DR6's ZN4 side value (1 % level) PASS   31.34 / 18.78 vs DR6 direct 31.62 / 18.88 (max rel dev 0.88%)    [< 2 %]
+
+=== D2. the stacked S1/ZN1 ratio (OUTER / MID) across f* and anchor inputs ===
+  lane: S1 f*=0.20 anchor f*=0.20 slope3.0      : OUTER 1.1128 / 1.1210   MID 0.7408 / 0.7468
+  hybrid: S1 f*=0.20 anchor f*=0.034 record     : OUTER 1.3872 / 1.4009   MID 0.8886 / 0.8962
+  graded: S1 f*=0.034 anchor f*=0.034 record    : OUTER 1.1953 / 1.2071   MID 0.7657 / 0.7722
+  graded: S1 f*=0.0615 anchor f*=0.0615 record  : OUTER 1.1885 / 1.2006   MID 0.7642 / 0.7714
+  f*=0.034, lane shape (slope3.0, 2.2R500)      : OUTER 1.1588 / 1.1680   MID 0.7545 / 0.7609
+  fully consistent: S1 from the record baryons f*=0.034: OUTER 1.0899 / 1.0938   MID 0.7813 / 0.7887
+  anchor-only f* change (S1 fixed at f*=0.20): OUTER ratio moves +20.0 %
+
+=== E. OUTER and MID, model by model ===
+  model/cell                                                     OUTER pred       Z | MID pred       Z
+  lane: S1 f*=0.20 anchor f*=0.20 slope3.0|KLC|canonical|h0672       1.1546   +2.64 |   1.2437   +3.78
+  lane: S1 f*=0.20 anchor f*=0.20 slope3.0|KLC|canonical|h0686       1.1427   +2.54 |   1.2321   +4.03
+  lane: S1 f*=0.20 anchor f*=0.20 slope3.0|KLC|alt|h0672             1.0585   +2.64 |   1.2437   +3.78
+  lane: S1 f*=0.20 anchor f*=0.20 slope3.0|KLC|alt|h0686             1.0475   +2.54 |   1.2321   +4.03
+  lane: S1 f*=0.20 anchor f*=0.20 slope3.0|ZN4|canonical|h0672       1.1576   +3.41 |   1.2437   +3.78
+  lane: S1 f*=0.20 anchor f*=0.20 slope3.0|ZN4|canonical|h0686       1.1452   +3.06 |   1.2321   +4.03
+  hybrid: S1 f*=0.20 anchor f*=0.034 record|KLC|canonical|h0672      1.4393   +0.15 |   1.4919   +2.86
+  hybrid: S1 f*=0.20 anchor f*=0.034 record|KLC|canonical|h0686      1.4280   +0.61 |   1.4785   +3.15
+  hybrid: S1 f*=0.20 anchor f*=0.034 record|KLC|alt|h0672            1.3195   +0.15 |   1.4919   +2.86
+  hybrid: S1 f*=0.20 anchor f*=0.034 record|KLC|alt|h0686            1.3090   +0.61 |   1.4785   +3.15
+  hybrid: S1 f*=0.20 anchor f*=0.034 record|ZN4|canonical|h0672      1.4431   +0.99 |   1.4919   +2.86
+  hybrid: S1 f*=0.20 anchor f*=0.034 record|ZN4|canonical|h0686      1.4311   +0.71 |   1.4785   +3.15
+  graded: S1 f*=0.034 anchor f*=0.034 record|KLC|canonical|h0672     1.2402   +1.89 |   1.2855   +3.62
+  graded: S1 f*=0.034 anchor f*=0.034 record|KLC|canonical|h0686     1.2304   +1.95 |   1.2740   +3.88
+  graded: S1 f*=0.034 anchor f*=0.034 record|KLC|alt|h0672           1.1370   +1.89 |   1.2855   +3.62
+  graded: S1 f*=0.034 anchor f*=0.034 record|KLC|alt|h0686           1.1279   +1.95 |   1.2740   +3.88
+  graded: S1 f*=0.034 anchor f*=0.034 record|ZN4|canonical|h0672     1.2434   +2.68 |   1.2855   +3.62
+  graded: S1 f*=0.034 anchor f*=0.034 record|ZN4|canonical|h0686     1.2332   +2.34 |   1.2740   +3.88
+  graded: S1 f*=0.0615 anchor f*=0.0615 record|KLC|canonical|h0672     1.2332   +1.95 |   1.2831   +3.63
+  graded: S1 f*=0.0615 anchor f*=0.0615 record|KLC|canonical|h0686     1.2237   +1.99 |   1.2727   +3.88
+  graded: S1 f*=0.0615 anchor f*=0.0615 record|KLC|alt|h0672         1.1306   +1.95 |   1.2831   +3.63
+  graded: S1 f*=0.0615 anchor f*=0.0615 record|KLC|alt|h0686         1.1218   +1.99 |   1.2727   +3.88
+  graded: S1 f*=0.0615 anchor f*=0.0615 record|ZN4|canonical|h0672     1.2364   +2.74 |   1.2831   +3.63
+  graded: S1 f*=0.0615 anchor f*=0.0615 record|ZN4|canonical|h0686     1.2265   +2.39 |   1.2727   +3.88
+  fully consistent: S1 from the record baryons f*=0.034|KLC|canonical|h0672     1.1308   +2.85 |   1.3117   +3.52
+  fully consistent: S1 from the record baryons f*=0.034|KLC|canonical|h0686     1.1149   +2.73 |   1.3013   +3.78
+  fully consistent: S1 from the record baryons f*=0.034|KLC|alt|h0672     1.0367   +2.85 |   1.3117   +3.52
+  fully consistent: S1 from the record baryons f*=0.034|KLC|alt|h0686     1.0220   +2.73 |   1.3013   +3.78
+  fully consistent: S1 from the record baryons f*=0.034|ZN4|canonical|h0672     1.1338   +3.61 |   1.3117   +3.52
+  fully consistent: S1 from the record baryons f*=0.034|ZN4|canonical|h0686     1.1174   +3.29 |   1.3013   +3.78
+
+  the lane's debt applied (r / 0.826): OUTER KLC|canonical|h0672 Z +0.52 KLC|canonical|h0686 Z +0.91 KLC|alt|h0672 Z +0.52 KLC|alt|h0686 Z +0.91 ZN4|canonical|h0672 Z +1.34 ZN4|canonical|h0686 Z +1.08
+  the lane's debt applied: MID h0672 Z +2.81 h0686 Z +3.10
+E1  even with the lane's debt granted, G-MID-T3 stays over the frozen line |Z| <= 2 PASS   MID Z +2.81 / +3.10 (line 2)    [both > 2]
+  graded: S1 f*=0.034 anchor f*=0.034 record: OUTER |Z|<=2 both h True; MID |Z|<=2 both h False
+  graded: S1 f*=0.0615 anchor f*=0.0615 record: OUTER |Z|<=2 both h True; MID |Z|<=2 both h False
+E2  with the graded f* applied consistently, G-OUT-M3 on the deciding ZN4/KiDS-1000 cell still exceeds 2 PASS   ZN4 OUTER Z +2.68 / +2.34 (line 2)    [both > 2]
+E3  G-MID-T3 stays over 2 in every variant (the profile route does not fit both bands) PASS   lane +3.78/+4.03; hybrid +2.86/+3.15; graded +3.62/+3.88; graded +3.63/+3.88; lane debt (r/0.826) +2.81/+3.10    [all > 2]
+E4  the lane's debt (r/0.826) overshoots the consistent f* correction by more than 10 % PASS   r_debt 1.3471 vs r_consistent 1.1953 (+12.7%)    [> +10 %]
+E5  the lane's debt lies outside the whole consistent-baryon range of the OUTER ratio PASS   debt 1.3471 vs consistent range 1.0899-1.2071    [above the top]
+
+=== the size a real ZN1->ZN4 debt would have ===
+  pred_needed / (pred_record x S1/ZN1): 1.064 / 1.070  (i.e. the model would need to be 21.1 % higher still, as the lane says)
+  the record's own ZN1/ZN4 pred ratio is 0.993 / 0.992 — no 17 % gap exists in the record's chain
+
+=== checks ===
+  A1  RTG13's 32.05 / 18.99 is the log-log interpolation of DR6's 41.5 / 25.77 / 14.57: PASS
+  A2  DR6's algorithm reproduces 41.5 / 25.77 / 14.57 at 1.42 / 2 / 3 Mpc: PASS
+  C1  the record's own ZN1 and ZN4 preds agree at the same cell (no 17 % model gap): PASS
+  D1  the lane's median ZN1 re-implementation is reproduced (47.91 / 30.83 / 18.09 and 37.78 / 23.61): PASS
+  D2  the 0.826 factor is reproduced from the committed side values: PASS
+  D3  with the record's own baryon inputs the lane's ZN1 reproduces DR6's ZN4 side value (1 % level): PASS
+  E1  even with the lane's debt granted, G-MID-T3 stays over the frozen line |Z| <= 2: PASS
+  E2  with the graded f* applied consistently, G-OUT-M3 on the deciding ZN4/KiDS-1000 cell still exceeds 2: PASS
+  E3  G-MID-T3 stays over 2 in every variant (the profile route does not fit both bands): PASS
+  E4  the lane's debt (r/0.826) overshoots the consistent f* correction by more than 10 %: PASS
+  E5  the lane's debt lies outside the whole consistent-baryon range of the OUTER ratio: PASS

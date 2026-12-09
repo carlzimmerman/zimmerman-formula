@@ -1,0 +1,41 @@
+SR_LAW rms budget
+  G10a rms 0.0563 against a 0.0660 line -> allowed quadrature add 0.0344 dex
+  over the 153 SPARC rows that is a total squared displacement of 0.1815
+
+  rows that may move by delta and still fit the budget (k = nS*BUD^2/delta^2):
+     delta 0.10 dex -> k = 18.15 rows
+     delta 0.15 dex -> k =  8.07 rows
+     delta 0.20 dex -> k =  4.54 rows
+     delta 0.25 dex -> k =  2.90 rows
+     delta 0.30 dex -> k =  2.02 rows
+     delta 0.40 dex -> k =  1.13 rows
+     delta 0.55 dex -> k =  0.60 rows
+     delta 0.65 dex -> k =  0.43 rows
+
+  the demand: the 105 median is -0.6466 and the line is -0.100, so 53 of 105 rows must
+  move by at least 0.547 dex (canonical) / 0.586 (alt).  At 0.55 dex the budget allows
+  0.60 SPARC rows in total -- not one.  At 0.30 dex it allows 2.0.
+  The correction therefore has to be a step that misses SPARC almost completely.
+
+  What a step of that shape costs, without assuming any functional form (the same
+  exhaustive interval search over every monotone single key that G10C_KEY §4 reports):
+
+     f_gas    53/105 suppressed costs 3/17 faint, 6/31 gas-rich
+     Sigma_b  53/105 suppressed costs 5/17 faint, 8/31 gas-rich
+     j_b      53/105 suppressed costs 2/17 faint, 7/31 gas-rich
+     R_meas   53/105 suppressed costs 1/17 faint, 10/31 gas-rich
+     R_eff    53/105 suppressed costs 2/17 faint, 11/31 gas-rich
+     M_b      53/105 suppressed costs 1/17 faint, 6/31 gas-rich
+     g_bar    53/105 suppressed costs 2/17 faint, 5/31 gas-rich
+     V_rot    53/105 suppressed costs 2/17 faint, 2/31 gas-rich
+
+  Read: every single key that reaches half the 105 displaces at least 2 of the 17 faint
+  rows.  Two rows at 0.30 dex is exactly the quadrature budget (2.02 allowed).  So the
+  rms budget and the necessary condition cannot both be met by a monotone function of one
+  key.  A multi-feature expression has to beat the interval frontier, and section 3 of the
+  report grades whether any of the searched expressions does.
+
+  S_need = (10^D nu - 1)/(nu - 1), the transmission that would put each row on the law:
+     105 HUDs      -0.086  +0.092  +0.731
+     SPARC faint   +0.138  +0.822  +1.604
+     SPARC all     +0.498  +0.989  +1.853

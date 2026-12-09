@@ -1,0 +1,174 @@
+================================================================================================
+run r1 (canonical footing, split 0, l1 loss) -- best admissible expression
+  F = x3 * ((x1 + -1.515588) / ((x5 + (0.9735543 - x4)) / square(((x2 * 1.0821756) - x5) + -1.8466405)))
+  nodes 20, fitted constants 4, features used 5, test AUC 0.948 (train 0.774)
+  transition widths (dex): lgb 0.00  lsig 1.91  lj 2.27  fg 0.64  lmb 3.52  lr 1.73
+
+  sample                     n    before     after     F med     S med
+  105 HUDs                 105    -0.647    -0.059    -0.556     0.143
+  SPARC all                153    -0.003    +0.044    -0.023     0.931
+  SPARC i60                 87    +0.017    +0.057    -0.005     0.982
+  SPARC faint               17    -0.068    +0.061    -0.164     0.612
+  SPARC gas-rich            31    +0.017    +0.136    -0.115     0.700
+  SPARC gas-rich faint      23    -0.013    +0.106    -0.145     0.638
+
+  record CIs: all [-0.034,+0.031]  i60 [-0.029,+0.056]  faint [-0.235,+0.032]  gasrich [-0.078,+0.084]  gasrich_faint [-0.140,+0.048]
+
+  train / test residual medians (dex):
+     105 HUDs     before  train -0.640  test -0.656   |   after  train -0.050  test -0.074
+     SPARC faint  before  train -0.173  test -0.014   |   after  train +0.102  test +0.041
+     SPARC faint  F med  train -0.276  test -0.128
+
+  displacement over the 153 SPARC rows: median |d| 0.023, 75th 0.107, 90th 0.198, max 0.818
+  rows moved > 0.10 dex: 40;  > 0.25: 11;  > 0.50: 3;  rms_add 0.1358 (budget 0.0344)
+
+
+================================================================================================
+run r2 (alt footing, split 0, l1 loss) -- best admissible expression
+  F = (square(square((x4 + 1.3678603) / x2) / 1.5667602) - x1) * -0.8393651
+  nodes 13, fitted constants 3, features used 3, test AUC 0.962 (train 0.875)
+  transition widths (dex): lgb 0.00  lsig 1.91  lj 0.81  fg 0.00  lmb 1.90  lr 0.00
+
+  sample                     n    before     after     F med     S med
+  105 HUDs                 105    -0.686    -0.037    -0.634     0.118
+  SPARC all                153    -0.040    +0.026    -0.046     0.873
+  SPARC i60                 87    -0.018    +0.020    -0.024     0.927
+  SPARC faint               17    -0.106    -0.008    -0.125     0.702
+  SPARC gas-rich            31    -0.019    +0.023    -0.064     0.844
+  SPARC gas-rich faint      23    -0.050    +0.014    -0.100     0.754
+
+  record CIs: all [-0.071,-0.006]  i60 [-0.064,+0.021]  faint [-0.272,-0.005]  gasrich [-0.114,+0.048]  gasrich_faint [-0.177,+0.011]
+
+  train / test residual medians (dex):
+     105 HUDs     before  train -0.679  test -0.691   |   after  train -0.033  test -0.053
+     SPARC faint  before  train -0.211  test -0.051   |   after  train -0.016  test +0.014
+     SPARC faint  F med  train -0.209  test -0.073
+
+  displacement over the 153 SPARC rows: median |d| 0.046, 75th 0.129, 90th 0.239, max 0.529
+  rows moved > 0.10 dex: 50;  > 0.25: 13;  > 0.50: 2;  rms_add 0.1408 (budget 0.0344)
+
+
+================================================================================================
+run r3 (canonical footing, split 1, l1 loss) -- best admissible expression
+  F = ((x2 + x1) - x4) - 1.761123
+  nodes 7, fitted constants 1, features used 3, test AUC 0.910 (train 0.947)
+  transition widths (dex): lgb 0.00  lsig 1.91  lj 1.87  fg 0.00  lmb 2.81  lr 0.00
+
+  sample                     n    before     after     F med     S med
+  105 HUDs                 105    -0.647    -0.050    -0.589     0.125
+  SPARC all                153    -0.003    +0.085    -0.035     0.888
+  SPARC i60                 87    +0.017    +0.088    -0.033     0.906
+  SPARC faint               17    -0.068    +0.035    -0.078     0.794
+  SPARC gas-rich            31    +0.017    +0.088    -0.041     0.893
+  SPARC gas-rich faint      23    -0.013    +0.057    -0.071     0.821
+
+  record CIs: all [-0.034,+0.031]  i60 [-0.029,+0.056]  faint [-0.235,+0.032]  gasrich [-0.078,+0.084]  gasrich_faint [-0.140,+0.048]
+
+  train / test residual medians (dex):
+     105 HUDs     before  train -0.642  test -0.651   |   after  train -0.050  test -0.047
+     SPARC faint  before  train -0.143  test -0.013   |   after  train +0.062  test +0.000
+     SPARC faint  F med  train -0.225  test +0.069
+
+  displacement over the 153 SPARC rows: median |d| 0.035, 75th 0.171, 90th 0.278, max 0.638
+  rows moved > 0.10 dex: 61;  > 0.25: 21;  > 0.50: 1;  rms_add 0.1565 (budget 0.0344)
+
+
+================================================================================================
+run r4 (canonical footing, split 2, l1 loss) -- best admissible expression
+  F = (x1 - -3.2886841) + (((x4 * -3.6257102) + -4.3299174) / x2)
+  nodes 11, fitted constants 3, features used 3, test AUC 0.939 (train 0.988)
+  transition widths (dex): lgb 0.00  lsig 1.91  lj 1.66  fg 0.00  lmb 2.81  lr 0.00
+
+  sample                     n    before     after     F med     S med
+  105 HUDs                 105    -0.647    +0.018    -0.662     0.072
+  SPARC all                153    -0.003    +0.038    +0.026     1.000
+  SPARC i60                 87    +0.017    +0.044    +0.042     1.000
+  SPARC faint               17    -0.068    -0.013    +0.081     1.000
+  SPARC gas-rich            31    +0.017    +0.051    +0.070     1.000
+  SPARC gas-rich faint      23    -0.013    +0.000    +0.070     1.000
+
+  record CIs: all [-0.034,+0.031]  i60 [-0.029,+0.056]  faint [-0.235,+0.032]  gasrich [-0.078,+0.084]  gasrich_faint [-0.140,+0.048]
+
+  train / test residual medians (dex):
+     105 HUDs     before  train -0.659  test -0.637   |   after  train +0.004  test +0.025
+     SPARC faint  before  train -0.014  test -0.119   |   after  train -0.014  test +0.000
+     SPARC faint  F med  train +0.103  test -0.064
+
+  displacement over the 153 SPARC rows: median |d| 0.000, 75th 0.082, 90th 0.125, max 0.440
+  rows moved > 0.10 dex: 34;  > 0.25: 5;  > 0.50: 0;  rms_add 0.0901 (budget 0.0344)
+
+
+================================================================================================
+run r5 (canonical footing, split 0, l1 loss) -- best admissible expression
+  F = x5 * (log(x7) * square(x3))
+  nodes 7, fitted constants 0, features used 3, test AUC 0.973 (train 0.899)
+  transition widths (dex): lgb 0.00  lsig 0.00  lj 0.00  fg 0.52  lmb 0.00  lr 1.38  lreff 0.00  lv 0.99
+
+  sample                     n    before     after     F med     S med
+  105 HUDs                 105    -0.647    -0.111    -0.490     0.202
+  SPARC all                153    -0.003    +0.019    +0.000     1.000
+  SPARC i60                 87    +0.017    +0.035    +0.002     1.000
+  SPARC faint               17    -0.068    +0.035    -0.125     0.679
+  SPARC gas-rich            31    +0.017    +0.117    -0.102     0.725
+  SPARC gas-rich faint      23    -0.013    +0.069    -0.125     0.679
+
+  record CIs: all [-0.034,+0.031]  i60 [-0.029,+0.056]  faint [-0.235,+0.032]  gasrich [-0.078,+0.084]  gasrich_faint [-0.140,+0.048]
+
+  train / test residual medians (dex):
+     105 HUDs     before  train -0.640  test -0.656   |   after  train -0.089  test -0.116
+     SPARC faint  before  train -0.173  test -0.014   |   after  train +0.018  test +0.035
+     SPARC faint  F med  train -0.167  test -0.109
+
+  displacement over the 153 SPARC rows: median |d| 0.000, 75th 0.050, 90th 0.132, max 0.259
+  rows moved > 0.10 dex: 25;  > 0.25: 1;  > 0.50: 0;  rms_add 0.0695 (budget 0.0344)
+
+
+================================================================================================
+run r6 (canonical footing, split 0, l2 loss) -- best admissible expression
+  F = (((x2 + -1.8378667) - x4) + x1) * x3
+  nodes 9, fitted constants 1, features used 4, test AUC 0.971 (train 0.933)
+  transition widths (dex): lgb 0.00  lsig 1.91  lj 1.87  fg 0.64  lmb 2.81  lr 0.00
+
+  sample                     n    before     after     F med     S med
+  105 HUDs                 105    -0.647    -0.100    -0.553     0.164
+  SPARC all                153    -0.003    +0.064    -0.028     0.899
+  SPARC i60                 87    +0.017    +0.064    -0.026     0.908
+  SPARC faint               17    -0.068    +0.034    -0.124     0.687
+  SPARC gas-rich            31    +0.017    +0.098    -0.084     0.781
+  SPARC gas-rich faint      23    -0.013    +0.088    -0.107     0.748
+
+  record CIs: all [-0.034,+0.031]  i60 [-0.029,+0.056]  faint [-0.235,+0.032]  gasrich [-0.078,+0.084]  gasrich_faint [-0.140,+0.048]
+
+  train / test residual medians (dex):
+     105 HUDs     before  train -0.640  test -0.656   |   after  train -0.110  test -0.094
+     SPARC faint  before  train -0.173  test -0.014   |   after  train -0.028  test +0.035
+     SPARC faint  F med  train -0.186  test -0.111
+
+  displacement over the 153 SPARC rows: median |d| 0.028, 75th 0.124, 90th 0.226, max 0.341
+  rows moved > 0.10 dex: 49;  > 0.25: 8;  > 0.50: 0;  rms_add 0.1148 (budget 0.0344)
+
+
+================================================================================================
+run r7 (canonical footing, split 0, l1 loss) -- best admissible expression
+  F = ((x3 * (3.703581 - x2)) + ((x4 - x1) + -1.0636022)) * log((x2 - x5) * 0.6208981)
+  nodes 18, fitted constants 3, features used 5, test AUC 0.971 (train 0.894)
+  transition widths (dex): lgb 0.00  lsig 1.91  lj 2.29  fg 0.64  lmb 2.81  lr 1.35
+
+  sample                     n    before     after     F med     S med
+  105 HUDs                 105    -0.647    -0.056    -0.541     0.163
+  SPARC all                153    -0.003    +0.039    -0.023     0.927
+  SPARC i60                 87    +0.017    +0.054    -0.006     0.981
+  SPARC faint               17    -0.068    +0.054    -0.151     0.648
+  SPARC gas-rich            31    +0.017    +0.138    -0.123     0.684
+  SPARC gas-rich faint      23    -0.013    +0.088    -0.151     0.648
+
+  record CIs: all [-0.034,+0.031]  i60 [-0.029,+0.056]  faint [-0.235,+0.032]  gasrich [-0.078,+0.084]  gasrich_faint [-0.140,+0.048]
+
+  train / test residual medians (dex):
+     105 HUDs     before  train -0.640  test -0.656   |   after  train -0.048  test -0.070
+     SPARC faint  before  train -0.173  test -0.014   |   after  train +0.017  test +0.088
+     SPARC faint  F med  train -0.209  test -0.123
+
+  displacement over the 153 SPARC rows: median |d| 0.023, 75th 0.073, 90th 0.163, max 0.326
+  rows moved > 0.10 dex: 29;  > 0.25: 5;  > 0.50: 0;  rms_add 0.0930 (budget 0.0344)
+

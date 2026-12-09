@@ -1,0 +1,210 @@
+{
+ "targets": {
+  "kappa_law": 0.5,
+  "kappa_2pi": 0.46065886596178063
+ },
+ "features": {
+  "2": 2.0,
+  "pi": 3.141592653589793,
+  "e": 2.718281828459045,
+  "Z": 5.788810036466141,
+  "8pi/3": 8.377580409572781,
+  "32pi/3": 33.510321638291124,
+  "4pi": 12.566370614359172,
+  "Omega_L": 0.685,
+  "1": 1.0,
+  "b1": 0.08172668410801488
+ },
+ "b1": 0.08172668410801488,
+ "Z": 5.788810036466141,
+ "note": "SR_KAPPA PySR runs: dummy-target copy (RUN A) and constant-feature grammar search (RUN B)",
+ "legend": {
+  "x0": "2",
+  "x1": "pi",
+  "x2": "e",
+  "x3": "Z",
+  "x4": "8pi/3",
+  "x5": "32pi/3",
+  "x6": "4pi",
+  "x7": "Omega_L",
+  "x8": "1",
+  "x9": "b1"
+ },
+ "runs": [
+  {
+   "tag": "A_dummy_0.5",
+   "target": 0.5,
+   "n_rows": 8,
+   "n_features": 1,
+   "variable_names": [
+    "x0"
+   ],
+   "rows": [
+    {
+     "complexity": 1,
+     "loss": 0.25,
+     "equation": "x0",
+     "sympy": "x0",
+     "validation": {
+      "ok": true,
+      "error": null,
+      "value": 2.0,
+      "abs_err": 1.5,
+      "rel_err": 3.0
+     }
+    },
+    {
+     "complexity": 5,
+     "loss": 0.01745584,
+     "equation": "exp(x0 - exp(x0))",
+     "sympy": "exp(x0 - exp(x0))",
+     "validation": {
+      "ok": true,
+      "error": null,
+      "value": 0.004566281420127915,
+      "abs_err": 0.49543371857987206,
+      "rel_err": 0.9908674371597441
+     }
+    },
+    {
+     "complexity": 6,
+     "loss": 4.2917515e-07,
+     "equation": "0.5006551",
+     "sympy": "0.500655100000000",
+     "validation": {
+      "ok": true,
+      "error": null,
+      "value": 0.5006551,
+      "abs_err": 0.0006551000000000196,
+      "rel_err": 0.0013102000000000391
+     }
+    },
+    {
+     "complexity": 8,
+     "loss": 3.3987565e-08,
+     "equation": "x0 - -0.50018436",
+     "sympy": "x0 - 1*(-0.50018436)",
+     "validation": {
+      "ok": true,
+      "error": null,
+      "value": 2.50018436,
+      "abs_err": 2.00018436,
+      "rel_err": 4.00036872
+     }
+    }
+   ]
+  },
+  {
+   "tag": "B_constants_kappa_law",
+   "target": 0.5,
+   "n_rows": 8,
+   "n_features": 10,
+   "variable_names": [
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8",
+    "x9"
+   ],
+   "rows": [
+    {
+     "complexity": 2,
+     "loss": 0.037305836,
+     "equation": "log(x0)",
+     "sympy": "log(x0)",
+     "validation": {
+      "ok": true,
+      "error": null,
+      "value": 0.6931471805599453,
+      "abs_err": 0.1931471805599453,
+      "rel_err": 0.3862943611198906
+     }
+    },
+    {
+     "complexity": 3,
+     "loss": 0.0,
+     "equation": "x8 / x0",
+     "sympy": "x8/x0",
+     "validation": {
+      "ok": true,
+      "error": null,
+      "value": 0.5,
+      "abs_err": 0.0,
+      "rel_err": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "tag": "B_constants_kappa_2pi",
+   "target": 0.46065886596178063,
+   "n_rows": 8,
+   "n_features": 10,
+   "variable_names": [
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8",
+    "x9"
+   ],
+   "rows": [
+    {
+     "complexity": 2,
+     "loss": 0.03054807,
+     "equation": "sqrt(x9)",
+     "sympy": "sqrt(x9)",
+     "validation": {
+      "ok": true,
+      "error": null,
+      "value": 0.28587879268671695,
+      "abs_err": 0.17478007327506367,
+      "rel_err": 0.37941324088086603
+     }
+    },
+    {
+     "complexity": 3,
+     "loss": 0.0,
+     "equation": "x3 / x6",
+     "sympy": "x3/x6",
+     "validation": {
+      "ok": true,
+      "error": null,
+      "value": 0.46065886596178063,
+      "abs_err": 0.0,
+      "rel_err": 0.0
+     }
+    }
+   ]
+  }
+ ],
+ "hits": [
+  {
+   "target": 0.5,
+   "run": "B_constants_kappa_law",
+   "complexity": 3,
+   "equation": "x8 / x0",
+   "value": 0.5,
+   "abs_err": 0.0,
+   "rel_err": 0.0
+  },
+  {
+   "target": 0.46065886596178063,
+   "run": "B_constants_kappa_2pi",
+   "complexity": 3,
+   "equation": "x3 / x6",
+   "value": 0.46065886596178063,
+   "abs_err": 0.0,
+   "rel_err": 0.0
+  }
+ ]
+}

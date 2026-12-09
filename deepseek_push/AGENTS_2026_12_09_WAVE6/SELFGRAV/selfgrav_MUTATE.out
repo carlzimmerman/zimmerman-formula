@@ -1,0 +1,274 @@
+==============================================================================
+SELFGRAV -- the self-gravity screen test
+==============================================================================
+
+Read-only inputs: alfalfa_huds_leisman2017.tsv, SPARC_Lelli2016c.mrt, sparc_data/*,
+HIW1's hiw1_table.csv.  No network.  Footings canonical / alt, never pooled.
+
+------------------------------------------------------------------------------
+1. BASELINES (the committed chain, before any screen)
+------------------------------------------------------------------------------
+  SPARC all            n=153   canonical -0.0031   alt -0.0404   record -0.003
+  SPARC i60            n= 87   canonical +0.0171   alt -0.0183   record +0.017
+  SPARC faint          n= 17   canonical -0.0685   alt -0.1057   record -0.068
+  SPARC gasrich        n= 31   canonical +0.0171   alt -0.0192   record +0.017
+  SPARC gasrich_faint  n= 23   canonical -0.0131   alt -0.0504   record -0.013
+  105 HUDs           n=105   canonical -0.6466   alt -0.6862   record -0.647 / -0.686
+  105 HUDs Newton     canonical +0.1902   (record +0.1902)
+
+------------------------------------------------------------------------------
+2. THE q MEASUREMENT
+------------------------------------------------------------------------------
+  q = g_self(R)/g_ext(R);  g_self = G M_b/R^2;  g_ext = f a0, f = 0.01-0.02 (nominal 0.015),
+  the record's field-galaxy assignment (EFR1 via EXTFIELD).  For the 105: R_out = 12 r_h
+  (a CONVENTION: keydata.py's `Rout = 3*rh`), M_b = M_star + 1.33 M_HI, M_star = 0.77 L_g.
+  For SPARC: the outer-3 measurement radii, g_self = the chain's own g_Nbar; R_disk separately.
+
+  105 HUDs (canonical): q 5/25/50/75/95 = 0.04 / 0.06 / 0.11 / 0.16 / 0.30
+  SPARC faint (canonical n=17): q = 1.13 / 2.28 / 2.55 / 3.54 / 22.82
+  SPARC all       (canonical n=153): q median 4.69  (5-95: 1.59 - 35.82)
+  SPARC i60       (canonical n= 87): q median 4.73  (5-95: 1.54 - 39.01)
+  SPARC gasrich   (canonical n= 31): q median 2.65  (5-95: 0.99 - 5.35)
+
+  105 HUDs (alt): q 5/25/50/75/95 = 0.04 / 0.05 / 0.09 / 0.13 / 0.25
+  SPARC faint (alt n=17): q = 0.93 / 1.89 / 2.11 / 2.93 / 18.88
+  SPARC all       (alt n=153): q median 3.88  (5-95: 1.31 - 29.64)
+  SPARC i60       (alt n= 87): q median 3.92  (5-95: 1.28 - 32.28)
+  SPARC gasrich   (alt n= 31): q median 2.19  (5-95: 0.82 - 4.43)
+
+  f-bracket (the g_ext systematic, common to every field galaxy):
+    f=0.010 a0: 105 q median 0.16 (can) 0.13 (alt);  SPARC faint 3.88 (can) 3.21 (alt)
+    f=0.015 a0: 105 q median 0.11 (can) 0.09 (alt);  SPARC faint 2.59 (can) 2.14 (alt)
+    f=0.020 a0: 105 q median 0.08 (can) 0.07 (alt);  SPARC faint 1.94 (can) 1.61 (alt)
+
+  20 kAU wide binary (1.5 Msun): g_self = 2.2243e-11 m/s^2
+    g_ext (MW at the Sun) 1.78-2.2e-10  ->  q = 0.101 - 0.125
+  dwarf inner (M_b = 1e8 Msun, R = 1 kpc): g_self = 1.3942e-11 m/s^2
+    field g_ext 0.01-0.02 a0  ->  q = 7.45 - 14.89 (canonical), 6.16 - 12.32 (alt)
+  Pal 4 (M_b 2.940e+04 Msun, r_h = 23 pc): g_self = 7.7483e-12 m/s^2
+    g_ext 0.075-0.135 a0 (canonical) -> q(r_h) = 0.61 - 1.11  ; q(r_h/3) = 5.53 - 9.97
+    g_ext 0.068-0.118 a0 (alt) -> q(r_h) = 0.58 - 1.01  ; q(r_h/3) = 5.23 - 9.09
+
+------------------------------------------------------------------------------
+3. DOES q SEPARATE THE SAMPLES?  (AUC of 'is a 105 HUD')
+------------------------------------------------------------------------------
+  canonical vs faint 0.000 (folded 1.000) | vs all 0.000 | vs gas-rich 0.000 | KS p 3.84e-14
+  alt       vs faint 0.000 (folded 1.000) | vs all 0.000 | vs gas-rich 0.000 | KS p 3.84e-14
+  identity: AUC(q; 105 vs faint) - AUC(y; 105 vs faint) = 0.00e+00 / 0.00e+00
+  (q = y/f with one common f: the q ordering IS the g_bar ordering.  G10C_KEY's bar is 0.95.)
+
+------------------------------------------------------------------------------
+4. WHAT S THE RECORDED WORDS REQUIRE
+------------------------------------------------------------------------------
+  canonical: S(105) <= 0.169  puts the 105 median on the -0.10 line (S=0 gives Newton +0.1902)
+            S(faint) >= 0.749  keeps the faint median inside [-0.235, +0.032]
+  alt      : S(105) <= 0.152  puts the 105 median on the -0.10 line (S=0 gives Newton +0.1902)
+            S(faint) >= 0.753  keeps the faint median inside [-0.272, -0.005]
+
+  G2's line is a BAND in gamma_v, i.e. a target S(WB) = gamma_v - 1:
+    canonical 1.1614-1.1814 -> S = 0.1614-0.1814 ;  alt 1.1917-1.2267 -> S = 0.1917-0.2267
+  (the brief's alternative reading, 'WB Newtonian', is S(WB) <= 0.02; both are carried.)
+  S(dwarf inner) >= 0.90 (boosted).  S(Pal 4 core) <= 0.05 (the parent's band-pass target).
+
+  ORIENTATION, stated before any fit.  q = g_self/g_ext.  The screen the brief DESCRIBES
+  ('a system feels the boost only where its own field dominates') is INCREASING in q:
+      S_up(q) = (q/q*)^n / (1 + (q/q*)^n) = 1/(1+(q*/q)^n),   S_up(0)=0, S_up(inf)=1.
+  The brief's PRINTED formula 1/(1+(q/q*)^n) is S_up's complement: it is DECREASING, boosts
+  where q -> 0 and suppresses where q -> inf - the opposite of the text.  It is carried as
+  the control (M2); the intended, increasing form is the primary.
+
+------------------------------------------------------------------------------
+5. MONOTONE SCREEN  S_up(q) = 1/(1+(q*/q)^n)   [the text's orientation]
+------------------------------------------------------------------------------
+  the four required points as (q, S), with the logit slope each adjacent pair demands:
+    system              q   required S      logit range
+    WB               0.12   [0.161, 0.181]   [-1.65, -1.51]
+    105              0.11   [0.000, 0.169]   [-9.00, -1.59]
+    SPARC faint      2.55   [0.749, 1.000]   [+1.09, +9.00]
+    dwarf inner      9.93   [0.900, 1.000]   [+2.20, +9.00]
+    Pal4 core        8.07   [0.000, 0.050]   [-9.00, -2.94]
+
+  the slope a single sigmoid would need between each adjacent pair (n = dlogit/dlnq):
+    WB -> 105    : n = +0.1279   (the level is nearly flat over -0.06 dex)
+    105 -> faint : n = +0.85    (a rise of 2.69 in logit over 1.372 dex)
+  The two demands differ by a factor 7 and, on the WB->105 leg, by sign.  A single (q*, n)
+  cannot satisfy both.  This is the squeeze, stated exactly.
+
+  (median of the per-row S_need over the 105: 0.092; the uniform S that moves the sample
+   median to the -0.10 line is 0.169.  Both are on record; the latter is used above.)
+
+  fit WB+faint  -> q* =  0.7418, n =   0.885 ; it gives S(105 at q=0.11) = 0.1539
+  fit 105+faint -> q* =  0.7051, n =   0.850 ; it gives S(WB at q=0.12) = 0.1869
+  fit WB+105    -> q* = 2.808e+04, n =   0.128 ; it gives S(faint at q=2.55) = 0.2332
+    the first two-point fit leaves the 105 at S = 0.15 (D = -0.09; it needs <= 0.17)
+    the second gives the wide binary S = 0.19 (gamma_v-1; G2's band is 0.1614-0.1814)
+    the third gives the faint quartile S = 0.23 (D = +0.36; it needs >= 0.75)
+
+  canonical  n     q*      S(WB)   S(105)  D(105)   S(faint) D(faint)  S(dwarf)  worst/allow
+              1.00   0.5656  0.1810  0.1604  -0.0651   0.8182   +0.0285   0.9461     0.00
+              1.50   0.3428  0.1804  0.1503  -0.0403   0.9529   -0.0517   0.9936     0.00
+              2.00   0.2668  0.1799  0.1408  -0.0363   0.9891   -0.0647   0.9993     0.00
+              3.00   0.2077  0.1788  0.1233  -0.0515   0.9995   -0.0683   1.0000     0.00
+              3.67   0.1889  0.1800  0.1140  -0.0400   0.9999   -0.0684   1.0000     0.00
+              4.00   0.1825  0.1802  0.1094  -0.0303   1.0000   -0.0684   1.0000     0.00
+              6.00   0.1617  0.1755  0.0816  -0.0005   1.0000   -0.0685   1.0000     0.00
+              8.00   0.1509  0.1810  0.0645  +0.0112   1.0000   -0.0685   1.0000     0.00
+             12.00   0.1421  0.1766  0.0360  +0.0088   1.0000   -0.0685   1.0000     0.00
+             16.00   0.1384  0.1627  0.0186  +0.0125   1.0000   -0.0685   1.0000     0.00
+             32.00   0.1314  0.1654  0.0019  +0.0228   1.0000   -0.0685   1.0000     0.00
+             64.00   0.1281  0.1709  0.0000  +0.0228   1.0000   -0.0685   1.0000     0.00
+            128.00    0.127  0.1137  0.0000  +0.0228   1.0000   -0.0685   1.0000     0.48
+            400.00   0.1259  0.0491  0.0000  +0.0140   1.0000   -0.0685   1.0000     1.12
+    best under G2's band: n=1.00 q*=0.5656 worst=0.00 x allowance
+    best under 'WB Newtonian': n=2.00 q*=0.8785 worst=0.00; D(105) +0.1593, D(faint) +0.0005
+    CONTROL, the brief's printed decreasing form: best n=1.00 q*=1.738 worst=7.52;
+      S(WB)=0.9329 S(105)=0.9415 D(105)=-0.610 S(faint)=0.406
+
+  alt        n     q*      S(WB)   S(105)  D(105)   S(faint) D(faint)  S(dwarf)  worst/allow
+              1.00   0.4403  0.2211  0.1688  -0.0994   0.8271   -0.0092   0.9491     0.00
+              1.50   0.2835  0.2264  0.1504  -0.0542   0.9530   -0.0887   0.9936     0.00
+              2.00   0.2324  0.2243  0.1289  -0.0371   0.9880   -0.1015   0.9992     0.00
+              3.00   0.1889  0.2245  0.0958  -0.0270   0.9993   -0.1055   1.0000     0.00
+              3.67   0.1748  0.2259  0.0787  -0.0123   0.9999   -0.1057   1.0000     0.00
+              4.00   0.1703  0.2247  0.0705  -0.0087   1.0000   -0.1057   1.0000     0.00
+              6.00   0.1536  0.2251  0.0375  +0.0244   1.0000   -0.1057   1.0000     0.00
+              8.00   0.1458  0.2256  0.0196  +0.0404   1.0000   -0.1057   1.0000     0.00
+             12.00   0.1384  0.2264  0.0052  +0.0468   1.0000   -0.1057   1.0000     0.00
+             16.00   0.1361  0.2039  0.0012  +0.0510   1.0000   -0.1057   1.0000     0.00
+             32.00   0.1303  0.2071  0.0000  +0.0474   1.0000   -0.1057   1.0000     0.00
+             64.00   0.1281  0.1709  0.0000  +0.0474   1.0000   -0.1057   1.0000     0.21
+            128.00   0.1259  0.2792  0.0000  +0.0474   1.0000   -0.1057   1.0000     0.52
+            400.00   0.1259  0.0491  0.0000  +0.0474   1.0000   -0.1057   1.0000     1.43
+    best under G2's band: n=1.00 q*=0.4403 worst=0.00 x allowance
+    best under 'WB Newtonian': n=2.00 q*=0.8785 worst=0.00; D(105) +0.1621, D(faint) -0.0286
+    CONTROL, the brief's printed decreasing form: best n=1.00 q*=1.911 worst=7.12;
+      S(WB)=0.9386 S(105)=0.9553 D(105)=-0.654 S(faint)=0.476
+
+  Note the 105's q (0.11) is 1x the binary's (0.125), not below it: the sigmoid that gives
+  the binary its 16% needs q* = 0.154 (n = 8), and the 105 then sits -0.4 e-folds up the same
+  curve, S = 0.0561.  That is why the WB->105 slope comes out ~0.
+
+------------------------------------------------------------------------------
+6. BAND-PASS  S(q) = [q^n/(q1^n+q^n)] [q2^n/(q2^n+q^n)]
+------------------------------------------------------------------------------
+  q(Pal 4 core) = 8.07 / 7.37 (can/alt)   q(Pal 4 r_h) = 0.90 / 0.82   q(dwarf inner) = 9.93 / 8.22
+
+  canonical  n    q1      q2       S(WB)  S(105)  D(105)   S(faint) D(faint)  S(dwarf) S(Pal4c) worst
+             2.0       3   9.487  0.0017 0.0000  +0.1902   0.0281   +0.6193   0.4373   0.5097   4.63
+             4.0 0.09985   8.595  0.7104 0.0000  +0.1902   0.0076   +0.6439   0.3596   0.5626   5.40
+             6.0  0.1067   8.595  0.7203 0.0000  +0.1902   0.0007   +0.6535   0.2961   0.5932   6.04
+             8.0       3    9.03  0.0000 0.0000  +0.1902   0.0000   +0.6543   0.3187   0.7102   6.60
+            12.0       3    9.03  0.0000 0.0000  +0.1902   0.0000   +0.6543   0.2424   0.7936   7.44
+            16.0       3    9.03  0.0000 0.0000  +0.1902   0.0000   +0.6543   0.1796   0.8576   8.08
+            24.0   0.001   8.595  1.0000 0.0000  +0.1902   0.0000   +0.6543   0.0304   0.8189   8.70
+            32.0   0.001   8.595  1.0000 0.0000  +0.1902   0.0000   +0.6543   0.0098   0.8821   8.90
+            48.0   0.001   8.182  1.0000 0.0000  +0.1902   0.0000   +0.6543   0.0001   0.6570   9.00
+    best: n=2.0 q1=3 q2=9.487 worst=4.63; terms ['0.00', '3.92', '1.38', '4.63', '4.60']
+
+  alt        n    q1      q2       S(WB)  S(105)  D(105)   S(faint) D(faint)  S(dwarf) S(Pal4c) worst
+             2.0       3   8.595  0.0017 0.0000  +0.1902   0.0187   +0.6256   0.4611   0.4942   4.44
+             4.0       3   7.788  0.0000 0.0000  +0.1902   0.0010   +0.6532   0.4388   0.5396   4.90
+             6.0       3   7.788  0.0000 0.0000  +0.1902   0.0000   +0.6543   0.4193   0.5785   5.29
+             8.0       3   7.788  0.0000 0.0000  +0.1902   0.0000   +0.6543   0.3943   0.6070   5.57
+            12.0       3   7.788  0.0000 0.0000  +0.1902   0.0000   +0.6543   0.3445   0.6581   6.08
+            16.0       3   7.788  0.0000 0.0000  +0.1902   0.0000   +0.6543   0.2979   0.7054   6.55
+            24.0       3   7.788  0.0000 0.0000  +0.1902   0.0000   +0.6543   0.2165   0.7875   7.38
+            32.0       3   7.788  0.0000 0.0000  +0.1902   0.0000   +0.6543   0.1525   0.8515   8.02
+            48.0   0.001   7.788  1.0000 0.0000  +0.1902   0.0000   +0.6543   0.0709   0.9321   8.82
+    best: n=2.0 q1=3 q2=8.595 worst=4.44; terms ['0.00', '4.21', '1.38', '4.39', '4.44']
+
+  KILL 1 (the parent's ordering test).  q(105) = 0.11 is NOT below q(WB) = 0.125: it is
+  1x ABOVE it.  The rising edge that gives the binary S = 0.16 at q = 0.125 must sit at
+  q1 = 0.1537 (n = 8): the binary is then 0.2 e-folds up the edge and the 105 is -0.4 e-folds up
+  the SAME edge, S(105) = 0.0561.  To suppress the 105 its own rising edge would have to sit at
+  q1 > 0.11, which gives the binary S = 7.6e-01.
+  Suppressing the 105 on the FALLING edge instead needs q2 < 0.11, and then the dwarf inner
+  (q = 9.93), which sits ABOVE the 105, is deeper into the same falling tail and is
+  suppressed harder - while it must read S >= 0.90.  Both edges fail, in both directions.
+
+  KILL 2 (independent, and exact for any function of q alone).  The dwarf inner at
+  q = 9.93 needs S >= 0.90; Pal 4's core at q = 8.07 needs S <= 0.05.  The two q's differ by
+  0.09 dex - they are the same point of any q-screen.  No S(q), band-pass or not, can give
+  one 0.90 and the other 0.05.  (At Pal 4's recorded radius r_h = 23 pc, q = 0.90, and the
+  collision disappears - but then Pal 4 sits in the low-q suppressed tail, which is not G6's
+  word either: form B's G6 passes because Pal 4 stays on the law (S ~ 1).)
+
+  the parent's start (q1=0.16, q2=4, n=8): S(WB)=0.1216 S(105)=0.0414 S(faint)=0.9738 S(dwarf)=0.0007 S(Pal4c)=0.0036
+    the binary is close (0.121 against 0.14-0.18); the 105 is INSIDE the pass band and gets the
+    full boost (0.999, not 0); and the dwarf at q = 9.9 is already past q2 = 4 and reads 0.001.
+    Moving q2 up to pass the dwarf (q2 >= 13.2) lets the 105 through completely.
+
+------------------------------------------------------------------------------
+7. RESIDUALS AT THE BEST MONOTONE POINT (per row, not per median)
+------------------------------------------------------------------------------
+  canonical 105    n=105  median -0.6466 -> +0.1593 (move +0.806); S_med 0.015; frac|move|>0.1 1.00; rms 0.810
+  canonical faint  n= 17  median -0.0685 -> +0.0005 (move +0.069); S_med 0.894; frac|move|>0.1 0.12; rms 0.093
+  canonical all    n=153  median -0.0031 -> +0.0192 (move +0.022); S_med 0.966; frac|move|>0.1 0.05; rms 0.058
+  alt       105    n=105  median -0.6862 -> +0.1621 (move +0.848); S_med 0.010; frac|move|>0.1 1.00; rms 0.855
+  alt       faint  n= 17  median -0.1057 -> -0.0286 (move +0.077); S_med 0.852; frac|move|>0.1 0.18; rms 0.122
+  alt       all    n=153  median -0.0404 -> -0.0083 (move +0.032); S_med 0.951; frac|move|>0.1 0.10; rms 0.077
+
+  FRAGILITY of the passing fit (canonical, n fixed at the best_brief n):
+    q* x 0.90 (0.7907): D(105) = +0.151   S_med = 0.018
+    q* x 0.95 (0.8346): D(105) = +0.155   S_med = 0.016
+    q* x 0.98 (0.8609): D(105) = +0.158   S_med = 0.016
+    q* x 0.99 (0.8697): D(105) = +0.159   S_med = 0.015
+    q* x 1.00 (0.8785): D(105) = +0.159   S_med = 0.015
+    q* x 1.01 (0.8873): D(105) = +0.160   S_med = 0.015
+    q* x 1.02 (0.8961): D(105) = +0.160   S_med = 0.014
+    q* x 1.05 (0.9224): D(105) = +0.161   S_med = 0.014
+    q* x 1.10 (0.9664): D(105) = +0.161   S_med = 0.012
+    a 1% DECREASE in q* takes the 105 median from -0.096 to -0.115, outside the line: the
+    passing fit has 0.004 dex of margin, i.e. it is fixed to ~0.5%% in q* against a 0.52-dex
+    q error.  The median sits on the cliff between the suppressed and the unsuppressed half
+    of the sample, not on a smooth part of it.
+
+------------------------------------------------------------------------------
+8. THE FIRST KILL: THE q MEASUREMENT ERROR
+------------------------------------------------------------------------------
+  R_out = 12 r_h; r_h's own error 9-45% (median 17%) -> 0.13 dex in q.
+  the R_out CONVENTION: 3 -> 6 r_h is a factor 4 (0.60 dex), 3 -> 12 r_h a factor 16 (1.20 dex);
+  and R_HI is not r_half: taking 3 R_HI with R_HI = 2 r_h moves q by another factor 4.
+  M_b: M_star = 0.77 L_g with M/L uncertain by a factor 2 (0.30 dex); M_gas = 1.33 M_HI with
+  the distance-based M_HI error 0.05-0.2 dex -> 0.30-0.35 dex in q.
+  g_ext: 0.01-0.02 a0 is a factor 2 (0.30 dex); no per-object field is on record for any HUD
+  or any SPARC galaxy, so this is a class assignment, not a measurement.
+  total, quadrature: 0.52 dex (measurement only); 0.80 dex with the R_out convention.
+
+  the separation the screen NEEDS, q(faint)/q(105) = 23.57 -> 1.372 dex
+  the separation that sets the WB/105 squeeze, q(105)/q(WB) = 0.9 -> -0.063 dex
+  The needed separation is 264% of the total measured error: q cannot establish it.
+  The WB/105 separation is -0.1x the error: it survives (and it is the one that hurts).
+
+  convention/measurement sensitivity of the 105 median q (canonical, f = 0.015):
+    R_out = 3.0 r_h: q = 0.11
+    R_out = 4.5 r_h: q = 0.05
+    R_out = 6.0 r_h: q = 0.03
+    R_out = 9.0 r_h: q = 0.01
+    R_out = 12.0 r_h: q = 0.01
+  M_b x0.5 -> q = 0.05; x2 -> q = 0.22.  f 0.01 -> 2.59; f 0.02 -> 1.30.
+  The 105 fall below the binary only at R_out >= 2.8 r_h alone, or with M_b x0.5 at
+  R_out >= 2.0 r_h.  Both are outside the stated convention and the measured M_b.
+
+------------------------------------------------------------------------------
+9. CHECKS
+------------------------------------------------------------------------------
+  K1         PASS  per radius q = (g_N/a0)/f exactly: max |dlog10 q| = 9.6e-17
+  K2         PASS  105 -0.6466/-0.6862, faint -0.0685/-0.1057 against record -0.6466/-0.6862, -0.0685/-0.1057
+  K3         PASS  S=1 is the identity: max |D_new - D| = 0.0e+00
+  K4         PASS  S=0 on the 105 gives 0.1902, the committed Newton +0.1902
+  K5         PASS  AUC(q_row) = AUC(y_row) to 0.0e+00: the q ordering is the g_bar ordering
+  K6         PASS  WB g_self 2.224e-11, q 0.101-0.125 against the brief's 2.22e-11 and 0.10-0.125
+  K7         FAIL  q(WB) 0.101-0.125 < q(105) 0.11 < q(faint) 2.55 (canonical): the 105 is 1x ABOVE the binary
+  K8         FAIL  the sigmoid slope demanded WB->105 is n=0.1279, 105->faint n=0.85: ratio 7
+  K9         FAIL  fitting (WB, faint) gives S(105)=0.15 -> D(105)=-0.09 (line -0.10)
+  K10        FAIL  at the sharpest measurable n=3.7 (width 0.52 dex): D(105)=-0.030
+  K11        PASS  band-pass best worst-violation 4.63 / 4.44 x its allowance (>1 = fail)
+  K12        FAIL  at (0.16, 4, 8) S(WB)=0.122 (target 0.14-0.18) but S(105)=0.041: the 105 is inside the pass band
+  K13        PASS  dwarf inner q=9.93 vs Pal 4 core q=8.07: 0.09 dex apart, S required 0.90 vs 0.05
+  K14        PASS  the printed decreasing form: best n=1.0 q*=1.74, S(WB)=0.933 (G2 wants 0.16-0.18), worst 7.52
+
+==============================================================================
+MUTATE RUN: R_out = 12 r_h.  The narrative verdict is not printed; the checks above
+are the result (K7/K8/K9/K10/K12 fail by construction).  See the main run for the verdict.
+==============================================================================

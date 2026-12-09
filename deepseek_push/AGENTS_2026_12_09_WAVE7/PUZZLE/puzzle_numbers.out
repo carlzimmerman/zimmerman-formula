@@ -1,0 +1,66 @@
+==============================================================================
+PUZZLE numbers -- the unified candidate, read from committed files
+==============================================================================
+
+[0] the five-fail record (CLN1_facts.json at the pin)
+    G0b {'clock_flow': '1-7 %', 'seeded': '2-12 %', 'conversion': '3.4e-8..8.2e-6', 'orders_short': '5.1-7.5 orders'}
+    G2 {'gamma_minus_1': '8.1e-6', 'separation_kAU': 20}
+    G10c {'agc_dex': '-0.727 / -0.765', 'hud_dex': '-0.647 / -0.686', 'hcr1_J': '-0.422'}
+    G11a {'short': '+0.142 dex (+6.2 sigma) / +0.139 (+6.0 sigma)'}
+    G13a {'zn4': '+4.41', 'rtg13': '+2.69 / +2.65', 'systematics': '+3.0 to +3.5'}
+
+[1] q = g_self/g_ext, the committed radii
+   canonical 105 n=105  D median -0.6982 (record -0.647 / -0.686)  nu 6.73
+      f=0.010 a0: q median 2.59 (5-95 1.07-7.27)
+      f=0.015 a0: q median 1.73 (5-95 0.71-4.85)
+      f=0.020 a0: q median 1.30 (5-95 0.53-3.64)
+   alt       105 n=105  D median -0.7355 (record -0.647 / -0.686)  nu 7.35
+      f=0.010 a0: q median 2.15 (5-95 0.88-6.02)
+      f=0.015 a0: q median 1.43 (5-95 0.59-4.01)
+      f=0.020 a0: q median 1.07 (5-95 0.44-3.01)
+
+[2] q for SPARC (outer-3 radii, the chain's own g_Nbar)
+   canonical all n=153 D -0.0031 q 4.70 | i60 n=87 D +0.0171 q 4.75 | faint n=17 D -0.0685 q 2.59
+   alt       all n=153 D -0.0404 q 3.89 | i60 n=87 D -0.0183 q 3.93 | faint n=17 D -0.1057 q 2.14
+
+[3] the wide binary, Pal 4 and a representative cluster
+   canonical g_self 2.2243e-11  y 0.2376  nu 2.611  q 0.1011-0.1250  S(WB) 0.103-0.214
+   alt       g_self 2.2243e-11  y 0.1966  nu 2.810  q 0.1011-0.1250  S(WB) 0.092-0.191
+   canonical Pal4 q(41/45/49 pc) over the field bracket: 0.288-0.160 at 45 pc; S needed -0.019
+   alt       Pal4 q(41/45/49 pc) over the field bracket: 0.264-0.152 at 45 pc; S needed 0.131
+   cluster (median Mgas500 1.167e+13 Msun, R500 0.78 Mpc): q(1 Mpc) ~ 10.9 canonical, 9.1 alt (f_gas 0.125)
+
+[4] the screen value each recorded word allows
+   canonical S(105) 0.036-0.159 | S(SPARC faint) 0.609-1.000 | S(Pal4) 0.000-0.017 | S(WB) 0.103-0.214
+   alt       S(105) 0.032-0.143 | S(SPARC faint) 0.549-0.984 | S(Pal4) 0.075-0.202 | S(WB) 0.092-0.191
+
+[5] the band-pass fit: best point with and without G10c
+   q(WB) 0.1130  q(Pal4,45pc) 0.234  q(105) 1.728  q(SPARC faint) 2.588
+   WITH G10c:    best (q1,q2,n)=(2.343,6.764,5.60)  violation 0.103
+                 S: WB 0.000  Pal4 0.000  105 0.154  SPARC 0.633
+   WITHOUT G10c: best (q1,q2,n)=(1.968,100.000,1.94)  violation 0.099
+                 S: WB 0.004  Pal4 0.016  105 n/a (dropped)  SPARC 0.629
+   none               violation 0.103  best {'q1': 2.342868423732233, 'q2': 6.763767634659994, 'n': 5.604081632653061, 'S': {'WB': 4.18817032239812e-08, 'Pal4': 2.4882345755359558e-06, '105': 0.1538200584224081, 'SPARC': 0.6331756089028499}}
+   drop G105          violation 0.099  best {'q1': 1.9684194472866112, 'q2': 100.0, 'n': 1.9396551724137931, 'S': {'WB': 0.003902756878363836, 'Pal4': 0.015852190772125827, 'SPARC': 0.629203577096443}}
+   drop Pal4          violation 0.103  best {'q1': 2.342868423732233, 'q2': 6.763767634659994, 'n': 5.604081632653061, 'S': {'WB': 4.18817032239812e-08, '105': 0.1538200584224081, 'SPARC': 0.6331756089028499}}
+   drop WB            violation 0.000  best {'q1': 1.8574090746385719, 'q2': 2.716203247675568, 'n': 23.19183673469388, 'S': {'Pal4': 1.4019367846696992e-21, '105': 0.1586331375107975, 'SPARC': 0.7533147256091527}}
+   drop SPARC         violation 0.036  best {'q1': 0.12860080806105664, 'q2': 0.12977993346475664, 'n': 7.306122448979592, 'S': {'WB': 0.20547945825511013, 'Pal4': 0.013018557502843506, '105': 6.089443513838887e-09}}
+   drop G105+Pal4     violation 0.000  best {'q1': 0.12134827677491437, 'q2': 2.716203247675568, 'n': 18.653061224489797, 'S': {'WB': 0.210186109372284, 'SPARC': 0.7108206284537784}}
+   drop WB+Pal4       violation 0.000  best {'q1': 1.8574090746385719, 'q2': 2.716203247675568, 'n': 23.19183673469388, 'S': {'105': 0.1586331375107975, 'SPARC': 0.7533147256091527}}
+   drop G105+SPARC    violation 0.000  best {'q1': 0.01, 'q2': 0.1, 'n': 10.710204081632654, 'S': {'WB': 0.21210806343485225, 'Pal4': 0.0001096292762114957}}
+   drop WB+G105       violation 0.000  best {'q1': 0.27351099530412093, 'q2': 2.716203247675568, 'n': 26.59591836734694, 'S': {'Pal4': 0.01602870055145417, 'SPARC': 0.7828485917899313}}
+   parent's start (0.16,4,8): S WB 0.0584  Pal4 0.9548  105 0.9988  SPARC 0.9702
+
+[6] could the modulus mass set the band-pass?  resonance vs K1_CMB
+   m_res(WB)      6.315e-46 eV
+   m_res(105)     6.808e-49 eV
+   m_res(1 Mpc)   1.318e-49 eV
+   K1_CMB premise mu >= 1.06e-24 eV  (c_s^2 <= 1e-6 at z=1100)
+   ratio m_CMB/m_res(WB) = 1.68e+21
+
+[7] the profile increments G13a and G11a would need (targets)
+   G13a: pred 1.0376, meas 1.4568, s 0.1144; add +0.4192 to Z=0 (+40.4%), +0.1903 to Z=2 (+18.3%)
+   G11a: +0.142 dex (+6.2 sigma); to 2 sigma add +0.096 dex, to zero +0.142 dex
+
+wrote numbers.json
+kappa = 1/2 and 5.41 FITTED.  Footings never pooled.  Adopts nothing; changes no gate word.

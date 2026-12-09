@@ -1,0 +1,243 @@
+======================================================================================================================
+EFE_MATCH -- the three-way matched comparison
+======================================================================================================================
+kappa = 1/2 and 5.41 FITTED; not theory closed.  Footings never pooled.  No new fit.
+
+rows: 105 HUDs 105 x 2 footings; SPARC 153 x 2; hosted dwarfs 89 systems x 2 (13 LG field = the field control); WB 1 sample-level row x 2.
+
+ENVIRONMENT FROM THE COMMITTED CLASSIFICATION (not from any density field):
+  field      : the 105 HUDs (no host on record), SPARC (no host on record), the 13 LG field dwarfs (LVD host='field')
+  satellite  : MW (39) and M31 (33) hosted dwarfs + 4 named individuals (LVD host='mw'/'m31', X1's classes)
+  host       : the MW / M31 field enters only through X1's committed x_e column
+  WB         : the Milky Way's field at 20 kAU (1.78-2.2e-10 m/s^2)
+
+======================================================================================================================
+2. KNOWN ANSWERS (a failure stops the grade)
+======================================================================================================================
+  [PASS] KA1 105 baseline: median Delta -0.6466 / -0.6862 against the record -0.6466 / -0.6862
+  [PASS] KA2 SPARC baseline: median Delta -0.0031 / -0.0404 against the record -0.0031 / -0.0404
+  [PASS] KA3 algebraic law = X1's exact solve: |Delta_alg - Delta[iso AQUAL L*0]| max 0.0531, median 0.0060 dex over 152 rows (line 0.10 / 0.03)
+  [PASS] KA4 105 y recovery: max |D_N - (D_B + log10 nu(y))| = 1.5e-16 over the 105 canonical rows (line 1e-9)
+  [PASS] KA5 census closed: class counts identical on both footings and sum to 105 + 153 + 76 + 13
+  [PASS] KA6 X1 class medians reproduced: plain medians: MW ultra-faint +0.592 vs +0.596, bright M31 +0.213 vs +0.220, MW classical +0.237 vs +0.243, LG field +0.031 vs +0.036  (worst 0.0069 dex)
+
+======================================================================================================================
+3. THE CLASS TABLE  (Delta = log10 g_obs - log10[g_bar nu]; depth = log10 g_bar r; q = g_bar/g_ext)
+======================================================================================================================
+  class       foot   n log y  [min,max]  Delta  [boot 95 %]     depth med      log x_e log q   S_need med
+  FIELD-105   can  105  -1.59 [-2.30,-1.01]   -0.647 [-0.736,-0.570]  +8.82    -2.00   +0.41      0.092
+  FIELD-SPARC can  153  -1.15 [-1.99,+0.23]   -0.003 [-0.017,+0.017]  +9.36    -2.47   +1.37      0.989
+  FIELD-LG    can   13  -1.92 [-2.33,-1.20]   +0.031 [-0.008,+0.180]  +7.48    -1.97   +0.18      1.080
+  SAT-MW-CL   can    8  -1.92 [-3.03,-1.14]   +0.237 [+0.048,+0.561]  +6.95    -1.01   -0.85      1.849
+  SAT-M31-BR  can   25  -2.47 [-3.79,-1.81]   +0.213 [+0.095,+0.331]  +6.43    -1.10   -1.45      1.693
+  SAT-MW-UF   can   31  -3.09 [-4.15,-2.48]   +0.592 [+0.457,+0.783]  +5.19    -0.82   -2.33      4.050
+  SAT-M31-OTH can    5  -2.66 [-3.18,-2.33]   +0.734 [-0.096,+0.952]  +5.96    -0.95   -1.75      5.738
+  SAT-M31-DE  can    3  -0.29 [-0.56,+0.15]   -0.060 [-0.563,-0.007]  +9.05    -0.93   +0.81      0.738
+  WB          can    1  -0.62                 -0.013 [-0.068,-0.006]  +4.82    +0.33   -0.95       0.89   (3D reading -0.30, not used)
+
+  FIELD-105   alt  105  -1.67 [-2.39,-1.09]   -0.686 [-0.774,-0.609]  +8.82    -2.00   +0.33      0.083
+  FIELD-SPARC alt  153  -1.23 [-2.07,+0.15]   -0.040 [-0.050,-0.015]  +9.36    -2.47   +1.29      0.883
+  FIELD-LG    alt   13  -2.00 [-2.41,-1.29]   -0.001 [-0.058,+0.136]  +7.48    -2.01   +0.14      0.998
+  SAT-MW-CL   alt    8  -2.00 [-3.11,-1.22]   +0.194 [+0.006,+0.524]  +6.95    -1.05   -0.89      1.658
+  SAT-M31-BR  alt   25  -2.55 [-3.88,-1.89]   +0.179 [+0.056,+0.302]  +6.43    -1.15   -1.49      1.527
+  SAT-MW-UF   alt   31  -3.18 [-4.23,-2.56]   +0.529 [+0.434,+0.758]  +5.19    -0.86   -2.37      3.477
+  SAT-M31-OTH alt    5  -2.74 [-3.26,-2.41]   +0.672 [-0.153,+0.928]  +5.96    -0.99   -1.79      4.932
+  SAT-M31-DE  alt    3  -0.37 [-0.64,+0.07]   -0.083 [-0.594,-0.040]  +9.05    -0.97   +0.77      0.669
+  WB          alt    1  -0.71                 -0.013 [-0.068,-0.006]  +4.82    +0.24   -0.95       0.89   (3D reading -0.33, not used)
+
+======================================================================================================================
+4. THE MATCHED-BIN TABLE
+======================================================================================================================
+
+  [canonical footing]  0.5 dex (primary) bins in log10(g_bar/a0); cell = median Delta (n); '.' = no rows
+    bin              FIELD-105  FIELD-SPARC     FIELD-LG    SAT-MW-CL   SAT-M31-BR    SAT-MW-UF
+    [-4.5,-4.0)        .           .           .           .           .     +0.16( 2)
+    [-4.0,-3.5)        .           .           .           .     +0.23( 1) +0.62( 4)
+    [-3.5,-3.0)        .           .           .     +0.50( 1) +0.19( 4) +0.63(13)
+    [-3.0,-2.5)        .           .           .           .     +0.32( 7) +0.57(11)
+    [-2.5,-2.0)  -0.67( 5)       .     +0.22( 2) +0.56( 3) +0.19(11) +0.59( 1)
+    [-2.0,-1.5)  -0.71(62) -0.01(19) +0.15( 6) +0.24( 2) +0.25( 2)       .    
+    [-1.5,-1.0)  -0.56(38) +0.00(81) -0.01( 5) -0.07( 2)       .           .    
+    [-1.0,-0.5)        .     -0.00(39)       .           .           .           .    
+    [-0.5,+0.0)        .     -0.04(12)       .           .           .           .    
+    [+0.0,+0.5)        .     +0.10( 2)       .           .           .           .    
+
+  [canonical footing]  1.0 dex (robustness) bins in log10(g_bar/a0); cell = median Delta (n); '.' = no rows
+    bin              FIELD-105  FIELD-SPARC     FIELD-LG    SAT-MW-CL   SAT-M31-BR    SAT-MW-UF
+    [-5.0,-4.0)        .           .           .           .           .     +0.16( 2)
+    [-4.0,-3.0)        .           .           .     +0.50( 1) +0.23( 5) +0.63(17)
+    [-3.0,-2.0)  -0.67( 5)       .     +0.22( 2) +0.56( 3) +0.20(18) +0.58(12)
+    [-2.0,-1.0)  -0.64(100) -0.00(100) +0.01(11) +0.08( 4) +0.25( 2)       .    
+    [-1.0,+0.0)        .     -0.01(51)       .           .           .           .    
+
+  [canonical] matched contrasts (median difference, bootstrap 95 %):
+    contrast (bin)                                 difference [95 %] reading
+    satellite(P-S) - field(P-S)  [-2.0,-1.5)       +0.082 [-0.141,+0.285]  n 4 vs 6
+    105 - SPARC (same environment) [-2.0,-1.5)     -0.704 [-0.817,-0.551]  n 62 vs 19
+    105 - SPARC (same environment) [-1.5,-1.0)     -0.560 [-0.677,-0.405]  n 38 vs 81
+    WB - SPARC (matched y, x_e 2.1 vs 0.003) [-1.0,-0.5) -0.010 [-0.065,-0.003]  n 1 vs 39  (WB observable; 3D reading -0.292, not used)
+    satellite(P-S) - field(P-S)  [-2.0,-1.0)       +0.135 [-0.161,+0.332]  n 6 vs 11
+    105 - SPARC (same environment) [-2.0,-1.0)     -0.634 [-0.735,-0.552]  n 100 vs 100
+    WB - SPARC (matched y, x_e 2.1 vs 0.003) [-1.0,+0.0) -0.004 [-0.059,+0.003]  n 1 vs 51  (WB observable; 3D reading -0.287, not used)
+
+  [alt footing]  0.5 dex (primary) bins in log10(g_bar/a0); cell = median Delta (n); '.' = no rows
+    bin              FIELD-105  FIELD-SPARC     FIELD-LG    SAT-MW-CL   SAT-M31-BR    SAT-MW-UF
+    [-4.5,-4.0)        .           .           .           .           .     +0.68( 3)
+    [-4.0,-3.5)        .           .           .           .     +0.18( 1) +0.60( 6)
+    [-3.5,-3.0)        .           .           .     +0.46( 1) +0.15( 4) +0.50(12)
+    [-3.0,-2.5)        .           .           .           .     +0.11( 9) +0.53(10)
+    [-2.5,-2.0)  -0.87(13) -0.07( 2) +0.17( 6) +0.52( 3) +0.18( 9)       .    
+    [-2.0,-1.5)  -0.75(62) -0.09(25) +0.00( 2) +0.15( 3) +0.21( 2)       .    
+    [-1.5,-1.0)  -0.55(30) -0.03(82) -0.06( 5) -0.07( 1)       .           .    
+    [-1.0,-0.5)        .     -0.04(35)       .           .           .           .    
+    [-0.5,+0.0)        .     -0.05( 7)       .           .           .           .    
+    [+0.0,+0.5)        .     +0.08( 2)       .           .           .           .    
+
+  [alt footing]  1.0 dex (robustness) bins in log10(g_bar/a0); cell = median Delta (n); '.' = no rows
+    bin              FIELD-105  FIELD-SPARC     FIELD-LG    SAT-MW-CL   SAT-M31-BR    SAT-MW-UF
+    [-5.0,-4.0)        .           .           .           .           .     +0.68( 3)
+    [-4.0,-3.0)        .           .           .     +0.46( 1) +0.18( 5) +0.50(18)
+    [-3.0,-2.0)  -0.87(13) -0.07( 2) +0.17( 6) +0.52( 3) +0.17(18) +0.53(10)
+    [-2.0,-1.0)  -0.67(92) -0.04(107) -0.06( 7) +0.04( 4) +0.21( 2)       .    
+    [-1.0,+0.0)        .     -0.04(42)       .           .           .           .    
+
+  [alt] matched contrasts (median difference, bootstrap 95 %):
+    contrast (bin)                                 difference [95 %] reading
+    satellite(P-S) - field(P-S)  [-2.5,-2.0)       +0.136 [-0.197,+0.470]  n 13 vs 6
+    105 - SPARC (same environment) [-2.0,-1.5)     -0.665 [-0.787,-0.522]  n 62 vs 25
+    105 - SPARC (same environment) [-1.5,-1.0)     -0.520 [-0.661,-0.346]  n 30 vs 82
+    WB - SPARC (matched y, x_e 2.1 vs 0.003) [-1.0,-0.5) +0.022 [-0.032,+0.030]  n 1 vs 35  (WB observable; 3D reading -0.292, not used)
+    satellite(P-S) - field(P-S)  [-3.0,-2.0)       +0.272 [-0.055,+0.441]  n 35 vs 6
+    satellite(P-S) - field(P-S)  [-2.0,-1.0)       +0.161 [-0.045,+0.424]  n 6 vs 7
+    105 - SPARC (same environment) [-2.0,-1.0)     -0.627 [-0.722,-0.540]  n 92 vs 107
+    WB - SPARC (matched y, x_e 2.1 vs 0.003) [-1.0,+0.0) +0.028 [-0.026,+0.036]  n 1 vs 42  (WB observable; 3D reading -0.286, not used)
+
+======================================================================================================================
+5. PARTIAL CORRELATIONS  (Spearman on ranks; bootstrap 95 %)
+======================================================================================================================
+
+  [canonical footing]
+    Delta vs log x_e | log y  [satellites]               n= 76  r_part=+0.145 [-0.068,+0.369]  raw=+0.217 r(D,C)=-0.308 r(X,C)=-0.275 VIF=1.1
+    Delta vs log x_e | log y  [satellites + LG field]    n= 89  r_part=+0.153 [-0.042,+0.353]  raw=+0.327 r(D,C)=-0.424 r(X,C)=-0.486 VIF=1.3
+    Delta vs depth   | log x_e [satellites]              n= 76  r_part=-0.498 [-0.656,-0.314]  raw=-0.532 r(D,C)=+0.217 r(X,C)=-0.360 VIF=1.1
+    Delta vs depth   | log x_e [satellites + LG field]   n= 89  r_part=-0.532 [-0.675,-0.358]  raw=-0.599 r(D,C)=+0.327 r(X,C)=-0.522 VIF=1.4
+    Delta vs depth   | log y   [satellites]              n= 76  r_part=-0.536 [-0.677,-0.351]  raw=-0.532 r(D,C)=-0.308 r(X,C)=+0.847 VIF=3.5
+    Delta vs depth   | log y   [satellites + LG field]   n= 89  r_part=-0.547 [-0.677,-0.382]  raw=-0.599 r(D,C)=-0.424 r(X,C)=+0.898 VIF=5.2
+    Delta vs log r   | log y   [satellites]              n= 76  r_part=-0.559 [-0.700,-0.360]  raw=-0.601 r(D,C)=-0.308 r(X,C)=+0.305 VIF=1.1
+    Delta vs log x_e | log y  [all classes]              n=347  r_part=+0.008 [-0.076,+0.089]  raw=+0.095 r(D,C)=-0.132 r(X,C)=-0.678 VIF=1.9
+    Delta vs depth   | log x_e [all classes]             n=347  r_part=-0.167 [-0.254,-0.082]  raw=-0.185 r(D,C)=+0.095 r(X,C)=-0.712 VIF=2.0
+    Delta vs depth   | log y   [all classes]             n=347  r_part=-0.144 [-0.225,-0.063]  raw=-0.185 r(D,C)=-0.132 r(X,C)=+0.870 VIF=4.1
+    Delta vs depth   | log y   [field only]              n=271  r_part=+0.075 [-0.027,+0.185]  raw=+0.384 r(D,C)=+0.444 r(X,C)=+0.767 VIF=2.4
+    Delta vs log x_e | log y   [field only]              n=271  r_part=-0.437 [-0.554,-0.319]  raw=-0.551 r(D,C)=+0.444 r(X,C)=-0.457 VIF=1.3
+    Delta vs log x_e | log g_obs [satellites + LG]       n= 89  r_part=+0.387 [+0.196,+0.558]  raw=+0.327 r(D,C)=+0.600 r(X,C)=+0.029 VIF=1.0
+    Delta vs log y   | log g_obs [satellites + LG]       n= 89  r_part=-0.823 [-0.886,-0.756]  raw=-0.424 r(D,C)=+0.600 r(X,C)=+0.329 VIF=1.1
+    Delta vs depth   | log g_obs [satellites + LG]       n= 89  r_part=-0.809 [-0.869,-0.733]  raw=-0.599 r(D,C)=+0.600 r(X,C)=+0.077 VIF=1.0
+    SPARC: Delta vs log e_N | log y  (2M++)              n=153  r_part=-0.175 [-0.324,-0.019]  raw=-0.164 r(D,C)=+0.061 r(X,C)=+0.135 VIF=1.0
+    SPARC: Delta vs depth | log e_N  (2M++)              n=153  r_part=+0.107 [-0.065,+0.280]  raw=+0.105 r(D,C)=-0.164 r(X,C)=+0.002 VIF=1.0
+
+  [alt footing]
+    Delta vs log x_e | log y  [satellites]               n= 76  r_part=+0.142 [-0.073,+0.365]  raw=+0.216 r(D,C)=-0.315 r(X,C)=-0.275 VIF=1.1
+    Delta vs log x_e | log y  [satellites + LG field]    n= 89  r_part=+0.150 [-0.048,+0.354]  raw=+0.326 r(D,C)=-0.428 r(X,C)=-0.486 VIF=1.3
+    Delta vs depth   | log x_e [satellites]              n= 76  r_part=-0.501 [-0.658,-0.319]  raw=-0.534 r(D,C)=+0.216 r(X,C)=-0.360 VIF=1.1
+    Delta vs depth   | log x_e [satellites + LG field]   n= 89  r_part=-0.532 [-0.674,-0.359]  raw=-0.599 r(D,C)=+0.326 r(X,C)=-0.522 VIF=1.4
+    Delta vs depth   | log y   [satellites]              n= 76  r_part=-0.530 [-0.672,-0.348]  raw=-0.534 r(D,C)=-0.315 r(X,C)=+0.847 VIF=3.5
+    Delta vs depth   | log y   [satellites + LG field]   n= 89  r_part=-0.541 [-0.670,-0.377]  raw=-0.599 r(D,C)=-0.428 r(X,C)=+0.898 VIF=5.2
+    Delta vs log r   | log y   [satellites]              n= 76  r_part=-0.554 [-0.699,-0.357]  raw=-0.596 r(D,C)=-0.315 r(X,C)=+0.305 VIF=1.1
+    Delta vs log x_e | log y  [all classes]              n=347  r_part=-0.005 [-0.088,+0.077]  raw=+0.081 r(D,C)=-0.126 r(X,C)=-0.674 VIF=1.8
+    Delta vs depth   | log x_e [all classes]             n=347  r_part=-0.174 [-0.260,-0.090]  raw=-0.180 r(D,C)=+0.081 r(X,C)=-0.705 VIF=2.0
+    Delta vs depth   | log y   [all classes]             n=347  r_part=-0.143 [-0.226,-0.063]  raw=-0.180 r(D,C)=-0.126 r(X,C)=+0.870 VIF=4.1
+    Delta vs depth   | log y   [field only]              n=271  r_part=+0.078 [-0.024,+0.186]  raw=+0.391 r(D,C)=+0.451 r(X,C)=+0.767 VIF=2.4
+    Delta vs log x_e | log y   [field only]              n=271  r_part=-0.468 [-0.573,-0.358]  raw=-0.575 r(D,C)=+0.451 r(X,C)=-0.448 VIF=1.3
+    Delta vs log x_e | log g_obs [satellites + LG]       n= 89  r_part=+0.386 [+0.198,+0.559]  raw=+0.326 r(D,C)=+0.599 r(X,C)=+0.029 VIF=1.0
+    Delta vs log y   | log g_obs [satellites + LG]       n= 89  r_part=-0.826 [-0.887,-0.758]  raw=-0.428 r(D,C)=+0.599 r(X,C)=+0.329 VIF=1.1
+    Delta vs depth   | log g_obs [satellites + LG]       n= 89  r_part=-0.808 [-0.868,-0.733]  raw=-0.599 r(D,C)=+0.599 r(X,C)=+0.077 VIF=1.0
+    SPARC: Delta vs log e_N | log y  (2M++)              n=153  r_part=-0.172 [-0.321,-0.015]  raw=-0.159 r(D,C)=+0.084 r(X,C)=+0.135 VIF=1.0
+    SPARC: Delta vs depth | log e_N  (2M++)              n=153  r_part=+0.123 [-0.049,+0.294]  raw=+0.121 r(D,C)=-0.159 r(X,C)=+0.002 VIF=1.0
+
+======================================================================================================================
+6. THE 2M++ AXIS: RANGE AND THE DISTANCE CONFOUND
+======================================================================================================================
+  SPARC rows with an e_N on record: 153 of 153; log10 e_N range [-3.09, -1.41] (0.0008-0.0388 a0)
+  the record's own amplitude caveat (G232): the EFE-shift scale at the top e_N is ~0.2 % of a0,
+  against a per-galaxy residual MAD of 0.22 dex -- a starving test, independent of any fit.
+  distance-confound check on THIS join: r(log e_N, log D_Mpc) = -0.040 ; r(Delta, log D_Mpc) = +0.008 ;
+  r(Delta, log e_N | log D_Mpc) = -0.164  -> the e_N axis is not confounded with distance here.
+
+  NOTE: no per-object g_ext is on record for the 105 HUDs, and none for the 60 % of SPARC
+  without an e_N entry.  Those rows use the committed EFR1 assignment 0.01-0.02 a0.  The
+  2M++ axis covers 0.0008-0.039 a0 -- two decades BELOW the hosted dwarfs' 0.02-0.87.
+
+======================================================================================================================
+7. THE q DIAGNOSTIC: the wave-7 band-pass against the three classes
+======================================================================================================================
+  S(q) = [q^n/(q1^n+q^n)] [q2^n/(q2^n+q^n)] with the wave-7 brief's q1 = 0.16, q2 = 4.0, n = 8
+  S_need = (10^Delta nu - 1)/(nu - 1): the boost fraction the data demand (0 Newton, 1 the law).
+  (S_need > 1 is off the law's own map: the row needs more than the full boost.)
+
+  class       foot   n log q med    S(q) med     S_need med S_need IQR band-pass verdict
+  FIELD-105   can  105  +0.41        0.9697     0.092      [0.01,0.28]  MISSES
+  FIELD-SPARC can  153  +1.37        0.0000     0.989      [0.77,1.22]  MISSES
+  FIELD-LG    can   13  +0.18        0.9712     1.080      [0.98,1.57]  MISSES
+  SAT-MW-CL   can    8  -0.85        0.4895     1.849      [1.44,3.37]  MISSES
+  SAT-M31-BR  can   25  -1.45        0.0000     1.693      [0.94,2.89]  MISSES
+  SAT-MW-UF   can   31  -2.33        0.0000     4.050      [2.24,9.97]  MISSES
+  SAT-M31-OTH can    5  -1.75        0.0000     5.738      [2.88,6.25]  MISSES
+  SAT-M31-DE  can    3  +0.81        0.0222     0.738      [0.26,0.84]  MISSES
+  WB          can    1  -0.95        0.0560     0.888      [0.89,0.89]  MISSES
+
+  The two anchors the hypothesis must hold simultaneously:
+    105 outer gas   : S_need 0.092 (Newtonian)   band-pass S(q) 0.9697 at log q 0.41
+    MW ultra-faint  : S_need 4.050 (> full law)  band-pass S(q) 0.0000 at log q -2.33
+  The band-pass must put the 105 at S<0.1 and the dwarfs at S~1; the committed q values put
+  them the other way round.  This is the wave-7 hypothesis's own first kill, computed.
+
+  THE DECISIVE ONE: the 105 and the ISOLATED field dwarfs occupy the SAME q while needing
+  opposite S.  Bins in log10 q, cell = median S_need (n):
+    bin log10 q   FIELD-105      FIELD-LG       FIELD-SPARC   
+    [-1.0,-0.5)        .         +2.64(  1)           .        
+    [-0.5,+0.0)   +0.15(  5)      +1.85(  2)           .        
+    [+0.0,+0.5)   +0.08( 62)      +1.30(  7)      +0.97(  3)     
+    [+0.5,+1.0)   +0.10( 38)      +0.98(  3)      +0.95( 26)     
+    [+1.0,+2.0)        .              .         +0.99(107)     
+    The two classes overlap across q = 0.3-6 with the 105 at S_need ~ 0.09 and the isolated
+    dwarfs at S_need ~ 1.1: a factor 12 at the same q.  A screen that is a function of q alone
+    cannot separate them.  (With the high end of EFR1's assignment, x_e = 0.02, the median
+    log10 q becomes 0.11 for the 105 and -0.22 for the LG dwarfs -- the overlap remains.)
+
+======================================================================================================================
+8. THE FIRST KILL AND THE WORD
+======================================================================================================================
+  [canonical] pressure-supported satellite vs field contrast bins: 2
+    bin [-2.0,-1.5): +0.082 [-0.141,+0.285] (n 4 vs 6)  -> does not survive
+    bin [-2.0,-1.0): +0.135 [-0.161,+0.332] (n 6 vs 11)  -> does not survive
+    K2 (r(Delta, log x_e | y) >= +0.30, CI > 0): NOT MET
+    K3 (r(Delta, depth | y) <= -0.30, CI < 0):   MET
+    -> NO ENVIRONMENTAL CLASS SEPARATION SURVIVES THE MATCHED BINS -- THE SCREENING EXPLANATION DIES
+
+  [alt] pressure-supported satellite vs field contrast bins: 3
+    bin [-2.5,-2.0): +0.136 [-0.197,+0.470] (n 13 vs 6)  -> does not survive
+    bin [-3.0,-2.0): +0.272 [-0.055,+0.441] (n 35 vs 6)  -> does not survive
+    bin [-2.0,-1.0): +0.161 [-0.045,+0.424] (n 6 vs 7)  -> does not survive
+    K2 (r(Delta, log x_e | y) >= +0.30, CI > 0): NOT MET
+    K3 (r(Delta, depth | y) <= -0.30, CI < 0):   MET
+    -> NO ENVIRONMENTAL CLASS SEPARATION SURVIVES THE MATCHED BINS -- THE SCREENING EXPLANATION DIES
+
+  READ WITH THE WORD (the separations that DO survive, for the record):
+    [canonical] 105 - SPARC, same environment, bin [-2.0,-1.5): -0.704 [-0.817,-0.551] (n 62 vs 19)
+    [canonical] 105 - SPARC, same environment, bin [-1.5,-1.0): -0.560 [-0.677,-0.405] (n 38 vs 81)
+    [canonical] 105 - SPARC, same environment, bin [-2.0,-1.0): -0.634 [-0.735,-0.552] (n 100 vs 100)
+    [canonical] WB - SPARC, matched y, x_e 2.1 vs 0.003, bin [-1.0,-0.5): -0.010 [-0.065,-0.003] (n 1 vs 39)
+    [canonical] WB - SPARC, matched y, x_e 2.1 vs 0.003, bin [-1.0,+0.0): -0.004 [-0.059,+0.003] (n 1 vs 51)
+
+  THE TWO ENVIRONMENTAL CONTRASTS:
+    [canonical] mean satellite - field (higher x_e - lower x_e): +0.109 ; WB - SPARC (higher x_e - lower x_e): -0.010
+    [alt] mean satellite - field (higher x_e - lower x_e): +0.190 ; WB - SPARC (higher x_e - lower x_e): +0.022
+    The two contrasts do not have a consistent sign across footings; neither establishes a
+    separation, and the satellite - field intervals contain zero in every bin.
+    Amplitude check: the record's own EFE gives +0.74 dex for the MW ultra-faints (x_e 0.15) and
+    +0.34 dex for bright M31 (x_e 0.08) [DWF1], against the measured satellite - field offset of
+    0.08-0.16 dex -- 2-9x too strong.  At the binary's x_e ~ 2 a saturated EFE would give
+    2 log10(1/1.1676) = -0.135 against the measured -0.013, 10x too strong.
+
+files: efe_match.out, numbers.json, class_rows.csv
+kappa = 1/2 and 5.41 FITTED.  No gate word changed.  Footings never pooled.  Adopts nothing.

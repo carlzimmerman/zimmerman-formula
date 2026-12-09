@@ -1,0 +1,114 @@
+====================================================================================================
+G10C_FIRST / derive -- the band-pass arithmetic and the free-parameter audit
+====================================================================================================
+
+D1. THE BAND-PASS ALGEBRA (sympy, exact)
+
+   T(u;a,b) = u/(a+u) * b/(b+u),  u=q^n, a=q1^n, b=q2^n.
+   T(a) = b/(2*(a + b))   (= 1/2 * b/(a+b))
+   T(b) = b/(2*(a + b))   (= 1/2 * b/(a+b), the same value: T(a) = T(b))
+   T(a)/T(b) = 1
+
+   dT/du = b*(-u*(a + u) - u*(b + u) + (a + u)*(b + u))/((a + u)**2*(b + u)**2)
+          = b*(a*b - u^2) / ((a+u)^2 (b+u)^2)   [sympy check below]
+   dT/du - b(ab-u^2)/((a+u)^2(b+u)^2) = 0
+
+   T(v) - T(u) = b (v-u)(ab-uv) / [(a+u)(a+v)(b+u)(b+v)] ;  residual = 0
+   -> T is strictly increasing in u on (0, sqrt(ab)) and strictly decreasing on (sqrt(ab), inf);
+      the peak is at u = sqrt(ab), i.e. q = sqrt(q1 q2), and
+      T_max = sqrt(a)*b**(3/2)/((sqrt(a)*sqrt(b) + a)*(sqrt(a)*sqrt(b) + b)) = 1/(1+sqrt(a/b))^2
+      T_max - 1/(1+sqrt(a/b))^2 = 0
+
+   Exact endpoints and peak for the brief's (q1,q2,n) = (0.16, 4, 8):
+      a = 0.16^8 = 65536/152587890625 ; b = 4^8 = 65536
+      S(q1) = 152587890625/305175781252 = 0.500000000
+      S(q2) = 1/305175781252 = 3.277e-12
+      S(sqrt(q1 q2)) = 152587890625/152588671876 = 0.999994880
+
+D2. THE SUPPRESSION THRESHOLDS IN CLOSED FORM
+
+   S = f*g with f = u/(a+u), g = b/(b+u), both in (0,1).  Therefore
+      S < 1/10  is implied by  f < 1/10  (9u < a)  or  g < 1/10  (9b < u);
+      S > 9/10  requires both  f > 9/10 (u > 9a)  and  g > 9/10 (u < b/9).
+   In q:  S < 1/10 outside [q1/9^(1/n), q2*9^(1/n)] ;  S > 9/10 inside [q1*9^(1/n), q2/9^(1/n)].
+
+   n    9^(1/n)      4^(1/n)      S<0.1 below q1 *         S>0.9 window [q1*, q2*] 
+   1    9.0000       4.0000       0.1111                   [9.0000 q1, 0.1111 q2]
+   2    3.0000       2.0000       0.3333                   [3.0000 q1, 0.3333 q2]
+   3    2.0801       1.5874       0.4807                   [2.0801 q1, 0.4807 q2]
+   4    1.7321       1.4142       0.5774                   [1.7321 q1, 0.5774 q2]
+   6    1.4422       1.2599       0.6934                   [1.4422 q1, 0.6934 q2]
+   8    1.3161       1.1892       0.7598                   [1.3161 q1, 0.7598 q2]
+   12   1.2009       1.1225       0.8327                   [1.2009 q1, 0.8327 q2]
+   16   1.1472       1.0905       0.8717                   [1.1472 q1, 0.8717 q2]
+   24   1.0959       1.0595       0.9125                   [1.0959 q1, 0.9125 q2]
+   32   1.0711       1.0443       0.9336                   [1.0711 q1, 0.9336 q2]
+   For n=8 the suppressed low tail is q < 0.760 q1 and the full-boost window is [1.316 q1, 0.760 q2].
+
+   sympy check at n=8, q1=0.16, q2=4: S(0.16/9^(1/8)) and S(0.16*9^(1/8)) are the 0.1/0.9 crossings:
+      f(u=a/9) = 1/10 ; g at the same u = 1.000000 -> S = 0.100000
+      f(u=9a) = 9/10 ; g = 1.000000 -> S = 0.900000
+
+D3. THE BRIEF'S TRIAL VALUES AGAINST THE MEASURED MEDIANS (exact rationals)
+
+   q1=4/25, q2=4, n=8 ; q_105 = 173/100, q_faint = 259/100
+   S(q_105) = 525834111206091444060160000000000000000/526477894275572146341786500612510070337 = 0.998777189  > 99/100 : True
+   S(q_faint) = 13270217568054958306754560000000000000000/13680229247803479990080951643833046632257 = 0.970029  > 9/10   : True
+   So the brief's own trial band-pass gives the 105 essentially the FULL boost: the
+   hypothesis's illustrative (q1,q2,n) is inconsistent with the record's own q_105.
+
+
+D4. THREE PARAMETERS AGAINST TWO WORDS: THE EXACT-FIT FAMILY
+
+   Target the two sample medians exactly: S(q_105) = s105 and S(q_faint) = sfaint, with
+   s105 = S_need(105 median) and sfaint = S_need(faint median) from the committed chain.
+   The committed chain's S_need medians: 105 0.0917 ; faint 0.8224
+   (S_need is the exact S that puts a row's model on its measurement.)
+
+   Fix q2 above the largest measured q (no upper edge -- where it is unconstrained) and solve
+   q1 to put the 105 median exactly on zero at every n.  Then the faint word is whatever it is:
+
+   n    q1         med105     medfaint   medgas     medall     rms_SPARC  faint CI  
+   1    13.4658    0.0000     0.4203     0.5141     0.3556     0.4028     no        
+   2    4.8826     0.0000     0.3795     0.4495     0.2098     0.3396     no        
+   3    3.7359     0.0000     0.3476     0.4005     0.1560     0.3230     no        
+   4    3.2574     0.0000     0.3159     0.3632     0.1208     0.3139     no        
+   6    2.6053     -0.0000    0.1671     0.2138     0.0469     0.2813     no        
+   8    2.3808     0.0000     0.0731     0.1513     0.0363     0.2728     no        
+   12   2.1762     -0.0000    0.0349     0.1014     0.0226     0.2667     no        
+   16   2.1148     0.0000     -0.0039    0.0980     0.0178     0.2700     yes       
+   24   2.0502     -0.0000    -0.0124    0.0974     0.0171     0.2741     yes       
+   32   2.0352     -0.0000    -0.0130    0.0974     0.0171     0.2798     yes       
+
+   At every n a q1 exists that puts the 105 median exactly on zero -- three parameters, one
+   word, is always solvable.  q2 is unconstrained above the largest q (any q2 > max q gives the
+   same rows), so the 3-parameter family is not even identifiable.  The faint word is met only
+   for n >= 16, and there the gas-rich median is +0.097 (outside its +0.084 CI) and the SPARC
+   rms is 0.27 dex, 7.8x W3.  The two headline words can be fitted; the record's errors cannot.
+
+D5. THE FREE-PARAMETER AUDIT: CAN q1, q2, n COME FROM THE ACTION?
+
+   The action's committed scales (WAVE7 brief; K1_CMB; SYNTH2):
+     modulus mass m = 1e-22 eV (SYNTH2's xi = 25 pc, c_s = 30-100 km/s), with the CMB
+     cold-sector premise m >= 1.06e-24 eV (K1_CMB) and the forest rung 3.34e-23 eV;
+     charge share 5.41 per baryon (FITTED); a0 canonical 9.3603e-11 m/s^2;
+     hbar c = 1.97327e-7 eV m ; c = 2.99792458e8 m/s ; 1 eV = 1.782662e-36 kg.
+
+   m [eV]         lambda_m       a0*lambda/c^2    5.41*a0*lambda/c^2 sqrt(a0*lambda)/c 
+   1e-22          1.973e+15      2.055e-12        1.112e-11          1.434e-06         
+   1.06e-24       1.862e+17      1.939e-10        1.049e-09          1.392e-05         
+   3.34e-23       5.908e+15      6.153e-12        3.329e-11          2.481e-06         
+   1e-21          1.973e+14      2.055e-13        1.112e-12          4.533e-07         
+
+   The dimensionless combinations the committed scales can form are 1e-12 to 1e-6, three to
+   eleven orders below q1 ~ 0.16 and q2 ~ 4.  Reproducing 0.16 or 4 would need a coefficient
+   of 1e9-1e11 multiplying the natural ratio -- i.e. a new coupling, not the modulus mass.
+   A single mass scale also gives ONE edge; a band-pass needs two.  q2 would have to come from
+   the charge share or the nonlinear self-stress, and no committed map exists for either.
+   n: a steepness with no committed origin at all.  Under the brief's own allowance
+   (5.41, the modulus mass, q1, q2) n is not even among the four; the fit has THREE
+   band-pass parameters, one more than allowed.
+
+   VERDICT OF THE AUDIT: q1, q2, n are PHENOMENOLOGICAL.  The band-pass is a diagnostic,
+   not a derivation and not a resolution.  This lane's word is a no-go on the diagnostic.
+

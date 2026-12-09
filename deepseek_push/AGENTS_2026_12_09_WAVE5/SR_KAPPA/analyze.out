@@ -1,0 +1,73 @@
+
+  smallest relative displacement to a simple constant, per hit:
+    <= 1e-09 : 366 of 368 hits
+    <= 1e-08 : 366 of 368 hits
+    <= 1e-07 : 366 of 368 hits
+    <= 1e-06 : 366 of 368 hits
+    <= 1e-05 : 368 of 368 hits
+    <= 1e-04 : 368 of 368 hits
+    median 3.25e-12   max 1.91e-06
+====================================================================================================
+SR_KAPPA hit classification (exhaustive, complexity <= 7)
+====================================================================================================
+  ('kappa_2pi', 'CORRIDOR')                12
+  ('kappa_2pi', 'EXACT-IDENTITY')          75
+  ('kappa_2pi', 'PERTURBED')               77
+  ('kappa_law', 'CORRIDOR')                75
+  ('kappa_law', 'EXACT-IDENTITY')          80
+  ('kappa_law', 'PERTURBED')               291
+
+  exact identities (value to 1e-40), grouped by value:
+    kappa_2pi    0.46065886596178102   75 expression(s); simplest C=3: (Z / 4pi)
+    kappa_law    0.5   80 expression(s); simplest C=2: (1/2)
+
+  corridor hits (target appears verbatim as a subexpression): 87
+  numerology hits (no exact identity, no verbatim target):      0
+
+  smallest corridor perturbation: 1.125e-07  (((Z / 4pi) - ((1/e^4)^4)), C=7)
+  smallest |delta| by complexity: {"5": 7.930226923269568e-07, "6": 1.1253517471925912e-07, "7": 1.1253517471925912e-07}
+
+  grammar size T(c) and Monte-Carlo expected hits within 1e-6:
+    c= 1  T=10   P=0.00e+00   E[hits]=0.000e+00
+    c= 2  T=100   P=0.00e+00   E[hits]=0.000e+00
+    c= 3  T=1,400   P=0.00e+00   E[hits]=0.000e+00
+    c= 4  T=22,000   P=0.00e+00   E[hits]=0.000e+00
+    c= 5  T=372,000   P=0.00e+00   E[hits]=0.000e+00
+    c= 6  T=6,600,000   P=1.84e-07   E[hits]=1.217e+00
+    c= 7  T=121,200,000   P=1.61e-07   E[hits]=1.952e+01
+    c= 8  T=2,284,000,000   P=1.57e-07   E[hits]=3.580e+02
+    c= 9  T=43,918,400,000   P=1.50e-07   E[hits]=6.608e+03
+    c=10  T=858,256,000,000   P=1.33e-07   E[hits]=1.138e+05
+    c=11  T=16,995,808,000,000   P=1.33e-07   E[hits]=2.254e+06
+    c=12  T=340,306,880,000,000   P=1.29e-07   E[hits]=4.380e+07
+
+  PySR validated hits within 1e-6: 2
+    C=3 0.5          x8 / x0                                  err 0.00e+00
+    C=3 0.46065886596178063 x3 / x6                                  err 0.00e+00
+
+  alt-footing b1 run: b1=0.1193630917, C<=6, hits=76
+
+  BEST 20 (markdown):
+  | # | expression | target | value | err | C | class |
+  | 1 | `(1/2)` | kappa_law | 0.5 | 0.0e+00 | 2 | EXCLUDED |
+  | 2 | `(Z / 4pi)` | kappa_2pi | 0.460658866 | 3.8e-11 | 3 | EXCLUDED |
+  | 3 | `(Z * (1/4pi))` | kappa_2pi | 0.4606588657 | 2.6e-10 | 4 | TAUTOLOGY |
+  | 4 | `(1/sqrt((4pi / Z))^2)` | kappa_2pi | 0.4606588659 | 6.2e-11 | 5 | TAUTOLOGY |
+  | 5 | `((1/2) + (1/32pi/3^4))` | kappa_law | 0.500000793 | 7.9e-07 | 5 | NUMEROLOGY |
+  | 6 | `(1/(2 + (1/32pi/3^4)))` | kappa_law | 0.4999998018 | 2.0e-07 | 5 | NUMEROLOGY |
+  | 7 | `(Z / (4pi - (1/32pi/3^4)))` | kappa_2pi | 0.460658895 | 2.9e-08 | 6 | NUMEROLOGY |
+  | 8 | `(exp((1/32pi/3^4)) / 2)` | kappa_law | 0.5000003965 | 4.0e-07 | 5 | NUMEROLOGY |
+  | 9 | `log((sqrt(e) - (1/32pi/3^4)))` | kappa_law | 0.499999519 | 4.8e-07 | 6 | NUMEROLOGY |
+  | 10 | `(1/(sqrt(2) - (1/32pi/3^4))^2)` | kappa_law | 0.5000005607 | 5.6e-07 | 6 | NUMEROLOGY |
+  | 11 | `(Z / log((exp(4pi) - b1)))` | kappa_2pi | 0.4606588764 | 1.0e-08 | 7 | NUMEROLOGY |
+  | 12 | `(Z / (b1 / (b1 / 4pi)))` | kappa_2pi | 0.4606588675 | 1.5e-09 | 7 | TAUTOLOGY |
+  | 13 | `(1/(2 * sqrt(Omega_L)))` | CENSUS:kappa_alt | 0.6041220933 | 3.0e-11 | 5 | NUMEROLOGY |
+  | 14 | `(8pi/3 / Z)` | CENSUS:tangherlini_L | 1.447202509 | 1.7e-11 | 3 | NUMEROLOGY |
+  | 15 | `(8pi/3 / 2)` | CENSUS:newton | 4.188790205 | 1.4e-11 | 3 | NUMEROLOGY |
+  | 16 | `(Z / log((1/(1/e^4)^3)))` | CENSUS:verlinde | 0.4824008364 | 2.8e-11 | 6 | NUMEROLOGY |
+  | 17 | `(pi / (8pi/3 - pi))` | CENSUS:3_5 | 0.6 | 0.0e+00 | 5 | NUMEROLOGY |
+  | 18 | `(pi / (pi + 8pi/3))` | CENSUS:3_11 | 0.2727272727 | 2.7e-11 | 5 | NUMEROLOGY |
+  | 19 | `(1/(2 - (1/log((1/e^3)))))` | CENSUS:3_7 | 0.4285714286 | 2.9e-11 | 7 | NUMEROLOGY |
+  | 20 | `(sqrt(8pi/3) / 4pi)` | CENSUS:z_slip | 0.230329433 | 1.9e-11 | 4 | NUMEROLOGY |
+
+  wrote deepseek_push/AGENTS_2026_12_09_WAVE5/SR_KAPPA/numbers.json

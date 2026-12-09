@@ -1,0 +1,216 @@
+==============================================================================================================
+CHARGE_TOP / part 2: the numbers of the five candidate selections
+MUTATE = True    kappa = 1/2 FITTED; 5.41 FITTED; footings never pooled
+inputs: G0B_FIRST/numbers.json, R6CONV/numbers.json  (both committed)
+==============================================================================================================
+
+1. THE SHARE, AND WHAT IT IS A RATIO OF (F1A B2, recomputed; cross-checked against G0B)
+--------------------------------------------------------------------------------------------------------------
+  R = Omega_d/Omega_b = 0.266138/0.049221 = 5.4069767442   (record's fitted 5.41)
+  H0 = 2.18429e-18 1/s   rho_crit = 8.53286e-27 kg/m3
+  rho_b0 = 4.19997e-28   rho_q0 = 2.27092e-27 kg/m3   n_b0 = 2.51101e-01 /m3
+  sigma0(mu=1e-22 eV) = 3.128568e+16 eV   (G0B: 3.128568e16 eV)
+  [PASS] 1.1  the share recomputes to G0B's committed value
+  [PASS] 1.2  the required amplitude reproduces G0B's table
+  the flat direction, recomputed: X_ref = 5.524121e-33 at lambda = 1,
+  times lambda^2 = 9.787940e+32 at lambda = 3.128568e+16, gives 5.406977
+  [PASS] 1.3  one lambda reproduces the share from G0B's reference amplitude (this is FITTED)   lambda = 3.128568e+16 is G0B's number
+  The share is a MASS ratio: rho_q/rho_b.  In quanta it is R*m_p/mu, which is what section 5
+  computes.  Nothing in this section is new; it is the arithmetic every route below inherits.
+
+2. THE TWO CMB LINES THIS LANE MUST CHECK
+--------------------------------------------------------------------------------------------------------------
+  CJ1 cold-sector line: c_s^2 <= 1e-6 (K1_CMB, from CMB1's 0.13-1.8% TT at 1e-6)
+  mu threshold at k = 0.3 /Mpc: 1.056123e-24 eV   (G0B committed 1.056123e-24)
+  c_s^2(k=0.05, mu=1e-22) = 3.098322e-12     (G0B committed 3.0983217e-12)
+  [PASS] 2.1  the CJ1 threshold reproduces G0B's committed value
+  [PASS] 2.2  the ladder reproduces G0B's committed c_s^2 at k = 0.05
+  quartic bound (G0B, c_s^2 = 3 b/(3 b + 4 mu^2) <= 1e-6): b/mu^2 <= 4/2999997 = 1.333334666668e-06
+  and at the bound c_s^2 = 1.000000000e-06  (must equal 1e-6)
+  [PASS] 2.3  the quartic bound is the one G0B committed
+  [PASS] 2.4  at the bound the sound speed is exactly the line
+  an O(1) quartic (beta s^2/mu^2 = 1): c_s^2 = 3/7 = 0.428571429 = 4.2857e+05 x the line
+  [PASS] 2.5  the O(1) quartic misses the CJ1 line by 4.2857e5   4.2857e+05
+
+3. ROUTE A --- A WINDING NUMBER AT THE THIRD CAUSTIC
+--------------------------------------------------------------------------------------------------------------
+  theta = mu t + w phi  =>  X = -mu^2 + (w/r)^2  =>  the null caustic at r = R_3 forces
+  mu = w/R_3.  The topological label fixes the FREQUENCY, not the amplitude; and mu is one
+  number for the field while the record's own R_3 spans a factor 214 across its cells.
+
+  canonical cells (log M_b, z, R_3 kpc, C_law/M_b, mu(w=1) eV, w needed for CJ1)
+     8.00  0.00    11.2330   28.4478  5.6930e-28  1.8551e+03
+     8.00  2.20     3.0633    6.9408  2.0876e-27  5.0590e+02
+     8.00  3.00     1.9941    4.0248  3.2069e-27  3.2932e+02
+     8.00  4.40     0.7824    0.8708  8.1738e-27  1.2921e+02
+     9.00  0.00    24.3980   19.4761  2.6211e-28  4.0293e+03
+     9.00  2.20     6.9542    5.1481  9.1958e-28  1.1485e+03
+     9.00  3.00     4.6610    3.2550  1.3720e-27  7.6977e+02
+     9.00  4.40     2.1162    1.1665  3.0219e-27  3.4950e+02
+     9.40  0.00    33.2265   16.6764  1.9246e-28  5.4874e+03
+     9.40  2.20     9.5447    4.4277  6.7000e-28  1.5763e+03
+     9.40  3.00     6.4047    2.8057  9.9847e-28  1.0577e+03
+     9.40  4.40     2.9232    1.0306  2.1877e-27  4.8276e+02
+    10.00  0.00    52.7385   13.1726  1.2126e-28  8.7098e+03
+    10.00  2.20    15.2581    3.4758  4.1912e-28  2.5199e+03
+    10.00  3.00    10.2946    2.2015  6.2119e-28  1.7002e+03
+    10.00  4.40     4.6817    0.7955  1.3659e-27  7.7319e+02
+    10.45  0.00    74.5511   11.0173  8.5779e-29  1.2312e+04
+    10.45  2.20    21.6455    2.8745  2.9544e-28  3.5748e+03
+    10.45  3.00    14.6387    1.8094  4.3685e-28  2.4176e+03
+    10.45  4.40     6.6939    0.6419  9.5533e-28  1.1055e+03
+    10.70  0.00    90.3578    9.9705  7.0773e-29  1.4923e+04
+    10.70  2.20    26.2602    2.5783  2.4352e-28  4.3369e+03
+    10.70  3.00    17.7918    1.6164  3.5943e-28  2.9383e+03
+    10.70  4.40     8.1647    0.5658  7.8324e-28  1.3484e+03
+    10.90  0.00   105.4110    9.2046  6.0667e-29  1.7409e+04
+    10.90  2.20    30.6648    2.3620  2.0854e-28  5.0643e+03
+    10.90  3.00    20.8002    1.4749  3.0745e-28  3.4352e+03
+    10.90  4.40     9.5665    0.5097  6.6847e-28  1.5799e+03
+    11.20  0.00   132.8260    8.1603  4.8145e-29  2.1936e+04
+    11.20  2.20    38.6888    2.0667  1.6529e-28  6.3895e+03
+    11.20  3.00    26.2923    1.2820  2.4322e-28  4.3422e+03
+    11.20  4.40    12.1452    0.4344  5.2654e-28  2.0058e+03
+    11.50  0.00   167.3800    7.2294  3.8206e-29  2.7643e+04
+    11.50  2.20    48.8151    1.8040  1.3100e-28  8.0618e+03
+    11.50  3.00    33.2307    1.1104  1.9244e-28  5.4881e+03
+    11.50  4.40    15.4310    0.3688  4.1442e-28  2.5484e+03
+  alt: R_3 differs from canonical by at most 6.99e-03 (footings never pooled; the
+       full alt table is in the JSON and both footings give the same verdict).
+
+  mu(w=1) spans 3.8206e-29 to 8.1738e-27 eV over the 72 cells (both footings)
+  the CJ1 line needs mu >= 1.0561e-24 eV, so the required w spans 1.2921e+02 to 2.7643e+04
+  span = 213.9411  (the record's R_3 spans 213.941)
+  [PASS] 3.1  a single winding cannot satisfy mu = w/R_3 at the record's own radii   w must vary by 213.9 across cells
+  equivalently: mu >= 1.056e-24 eV requires R_3 <= w/(mu_CJ1) = 6.0551 pc for w = 1
+  the record's smallest cell is 0.782 kpc = 782 pc, 129.1x too large
+  worst case at the record's largest cell: mu(w=1) = 3.8206e-29 eV, 2.7643e+04x below the CJ1 line
+  if instead the winding were the CHARGE (Q = w), the log M_b = 8, z = 0 halo needs w = 3.1739e+97
+  and its gradient energy would be E_grad/M = 4.8974e+184 --- unbound
+  [PASS] 3.2  winding-as-charge is excluded by the gradient energy   4.90e+184
+  variant: a time-circle winding gives mu = 2 pi N/T_0 = 9.0335e-33 eV at N = 1; the CJ1 line needs N = 1.1691e+08
+
+  the most generous reading: the winding fixes mu = w/R_3 AND the total charge Q = w.
+  Then n_d = w/V, m_d = w/R_3, so R = 3 w^2/(4 pi R_3^4 rho_b), and mu R_3 = w makes
+  E_grad/M = (3/2) w^2/(mu R_3)^2 = 3/2 exactly: the field is RELATIVISTIC, not dust.
+    log M_b = 8.00, z = 0.0: R(w=1) = 1.385e-98   w needed = 1.976e+49   E_grad/M = 1.5
+    log M_b = 8.00, z = 2.2: R(w=1) = 2.505e-96   w needed = 1.469e+48   E_grad/M = 1.5
+    log M_b = 8.00, z = 3.0: R(w=1) = 1.395e-95   w needed = 6.226e+47   E_grad/M = 1.5
+    log M_b = 8.00, z = 4.4: R(w=1) = 5.887e-94   w needed = 9.584e+46   E_grad/M = 1.5
+  [PASS] 3.4  the combined winding route needs w ~ 1e49 and is relativistic (E_grad/M = 3/2)   w = 1.98e+49, R(w=1) = 1.39e-98
+  [FAIL] 3.3  MUTANT: 'the winding route passes CJ1 at the record's own radius'   must FAIL: mu(w=1) is 1.9e3x below the line
+
+4. ROUTE B --- A DISCRETE SYMMETRY
+--------------------------------------------------------------------------------------------------------------
+  The sigma-sector's equation is homogeneous of degree one, so any symmetry of it acts
+  multiplicatively, f(lambda s) = lambda f(s) => f(s) = c s (part 1, S3).  A nonzero fixed
+  point forces c = 1, i.e. the identity.  The only fixed point of a genuine scaling is s = 0:
+  the vacuum, no charge.  So no discrete symmetry of the quadratic action selects |sigma|.
+  A symmetry that instead LOCKS the dark charge to the baryon number fixes n_d/n_b = q, and
+  then R = q m_d/m_p: the share becomes a mass ratio.
+
+  q = n_d/n_b     m_d = R m_p/q (GeV)     m_d/m_p
+     1                5.073215                5.406977
+     2                2.536608                2.703488
+     3                1.691072                1.802326
+     4                1.268304                1.351744
+     5                1.014643                1.081395
+     6                0.845536                0.901163
+     7                0.724745                0.772425
+     8                0.634152                0.675872
+     9                0.563691                0.600775
+    10                0.507322                0.540698
+    11                0.461201                0.491543
+    12                0.422768                0.450581
+  [PASS] 4.1  every q reproduces the share exactly with m_d = R m_p/q   max residual 8.88e-16
+  The exact mirror (q = 1, m_d = m_p) gives R = 1: 5.41 units are not a mirror sector.
+  [PASS] 4.2  the mirror share is 1, and 1 != 5.4070   |1 - R| = 4.4070
+  the q = 1 mass is 5.0732 GeV; no 5 GeV scale appears anywhere in the record's
+  inputs (they are 1e-22 eV, 1e-3 eV and kpc), so this mass is a NEW fitted number, not a
+  derived one.  What would make it a derivation: a UV relation m_d/m_p = 5.4070 from a
+  group-theoretic ratio (a mirror sector, an anomaly coefficient).  None is on record.
+  [FAIL] 4.3  MUTANT: 'the exact mirror reproduces 5.41'   must FAIL
+
+5. ROUTE C --- THE RATIO OF THE HORIZON'S CHARGE TO THE BARYON NUMBER
+--------------------------------------------------------------------------------------------------------------
+  R_H = c/H0 = 1.37250e+26 m    V_H = 1.08299e+79 m3
+  N_q = rho_q V_H/mu = 1.37960e+110 quanta at mu = 1e-22 eV
+  N_b = n_b V_H = 2.71939e+78 baryons
+  N_q/N_b = 5.073215e+31 = R m_p/mu  (the same number G0B's quantum column prints)
+  [PASS] 5.1  the horizon ratio is R m_p/mu, not a topological integer
+  to make rho_q = R rho_b at mu = 1e-22 eV the horizon must hold N_H = 1.37960e+110
+  at the CJ1 threshold mu = 1.056e-24 eV it must hold N_H = 1.30629e+112
+
+  natural horizon integers, and the mu each would imply through rho_q V_H = N mu:
+    de Sitter entropy S_dS = pi R_H^2/l_P^2        N = 2.2654e+122   => mu = 6.0898e-35 eV   CJ1: 5.766e-11 x the line
+    CMB photons in the horizon                     N = 4.4481e+87   => mu = 3.1016e+00 eV   CJ1: 2.937e+24 x the line
+    baryons in the horizon                         N = 2.7194e+78   => mu = 5.0732e+09 eV   CJ1: 4.804e+33 x the line
+    horizon mass / Planck mass                     N = 4.2459e+60   => mu = 3.2492e+27 eV   CJ1: 3.077e+51 x the line
+  none is 1.380e+110.  The required integer moves by a factor
+  94.7 between mu = 1e-22 eV and the CJ1 threshold: it is not an
+  integer of any structure, it is R m_p/mu in disguise.  And the equation rho_q V_H = N_H mu
+  has TWO unknowns and one target, so for every integer N_H there is a mu that reproduces 5.41
+  --- the integer selects nothing.  Only one natural integer even touches the CMB (S_dS sits
+  5.8e-11 of the line); the others pass it only by carrying a mu chosen to make the share right.
+  [FAIL] 5.2  MUTANT: 'the horizon ratio N_q/N_b is the share 5.41 itself'   must FAIL: the ratio is 5.07e31, not 5.41
+
+6. ROUTE D --- A BOUNDARY TERM
+--------------------------------------------------------------------------------------------------------------
+  S_bdy = alpha * d_mu(sigma^2 d^mu theta) = alpha Q scales as alpha lambda^2 Q.
+  At the amplitude that gives 5.41 (lambda = 3.128568e+16), a boundary term moves Q by
+  lambda^2 = 9.7879e+32: it re-labels the charge by 32 decades, it does not select it.
+  [PASS] 6.1  lambda^2 at the 5.41 amplitude is the whole flat direction
+
+7. ROUTE E --- A SECOND SCALAR WITH A QUANTIZED CHARGE (the only CMB-clean route)
+--------------------------------------------------------------------------------------------------------------
+  Lock n_chi = n_b (one quantum per baryon, a discrete identification).  Then R = m_chi/m_p
+  exactly, so m_chi = R m_p = 5.073215 GeV.  This is the ADM coincidence, computed.
+  CMB: c_s^2(k=0.3, m_chi = 5.0732 GeV) = 4.3337e-74
+  margin against the CJ1 line 1e-6: 4.3337e-68  (67.4 orders below)
+  [PASS] 7.1  the second scalar passes the CJ1 line by more than 60 orders   4.33e-68
+  the quartic bound is not engaged: the mass term m_chi^2|chi|^2/2 is quadratic (beta = 0),
+  and the share is fixed by the NUMBER ratio, not by an amplitude.
+  the price: mu moves from the record's 1e-22 eV to 5.073e+09 eV = 1e31.7 eV
+  --- 31.7 decades, and the number is FITTED: 5.41 is renamed m_chi/m_p.
+  G7 ('no dark-matter particle') is the gate this touches: the charge is now carried in
+  5.073 GeV quanta.  A field, but with particle-like quanta --- a cost, flagged, not scored.
+  the SAME number works in the one-field reading: take the modulus's own mu = 5.0732e+09 eV
+  and n_q = n_b.  There is no second field, the potential is still V = mu^2 sigma^2/2 (so K1
+  still passes, c_s^2 = 4.334e-74), and the share is 5.41 by construction --- but mu = 5.07 GeV is
+  fitted, and the ultralight identification (1e-22 eV, the 25 pc healing length) is gone.
+  [FAIL] 7.2  MUTANT: 'the second scalar fails the CJ1 line'   must FAIL
+
+8. WHAT NO CHARGE SELECTION CAN TOUCH: THE DELIVERY (G0B section 6 / R6CONV)
+--------------------------------------------------------------------------------------------------------------
+  the third-caustic boundary condition is null and impermeable, so the interior charge is the
+  SWEPT charge: D_3 = Q_flow/C_law(R_3) = 0.00952-0.06805 canonical, 0.00856-0.06159 alt
+  holding rule 6 needs an amplitude boost 1/sqrt(D_3) = 3.833-7.650 canonical, 4.029-8.027 alt
+  D_3 is evaluated with the field at the cosmic amplitude that carries the 5.41 share ---
+  which is exactly the amplitude any charge selection would fix.  At that amplitude the
+  clock's own infall sweeps 1-7 % of rule 6's charge.  Changing D_3 needs a spatially varying
+  amplitude INSIDE R_3 (the 3.8-7.6x boost), i.e. a drawn profile --- not a quantum number.
+  G0b's line has two halves --- 'derived' AND 'from the action's own clock flow' --- and a
+  charge selection addresses only the first.  Even a successful 5.41 derivation leaves the
+  second half at 1-7 %.
+  [PASS] 8.1  the delivery deficit is 1-7 % at the cosmic amplitude   D_3 <= 0.0681, boost >= 3.83
+
+9. THE VERDICT TABLE
+--------------------------------------------------------------------------------------------------------------
+  route                  fixes the share?     CMB / quartic             verdict
+  A winding at R_3       no (mu, not sigma)   fails CJ1 at 72/72 cells  EXCLUDED (sigma-blind)
+  B discrete symmetry    no (only sigma=0)    untouched (beta = 0)      EXCLUDED (vacuous)
+  C horizon ratio        no (N_H and mu free) S_dS 5.8e-11 of the line  EXCLUDED (2 unknowns)
+  D boundary term        no (alpha lambda^2)  untouched                 EXCLUDED (re-label)
+  E second scalar        yes, IF n_chi = n_b  passes by 67.4 orders      SURVIVES, as a RENAME
+  The kinetic route (an amplitude-fixing potential) is not listed: G0B closed it at
+  beta s^2/mu^2 <= 1.3333e-6, and the O(1) quartic misses the line by 4.29e5.
+  And the delivery half of G0b (1-7 %) is untouched by all five.
+
+==============================================================================================================
+SUMMARY: 21 checks, 17 PASS, 4 FAIL
+   FAILED: 3.3  MUTANT: 'the winding route passes CJ1 at the record's own radius'   must FAIL: mu(w=1) is 1.9e3x below the line
+   FAILED: 4.3  MUTANT: 'the exact mirror reproduces 5.41'   must FAIL
+   FAILED: 5.2  MUTANT: 'the horizon ratio N_q/N_b is the share 5.41 itself'   must FAIL: the ratio is 5.07e31, not 5.41
+   FAILED: 7.2  MUTANT: 'the second scalar fails the CJ1 line'   must FAIL
+==============================================================================================================
+wrote charge_top_numbers.json

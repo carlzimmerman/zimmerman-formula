@@ -111,6 +111,7 @@ inv = [
     ("HI extent", "SPARC only (RHI, RHI/Reff)", "Leisman Table 1 has no HI radius; A100 Haynes also none"),
     ("environment / local density", "both (2M++)", "twompp_density.npy + sparc_cosmicweb_match.csv"),
     ("companion / merger indicator", "absent both", "no HI-asymmetry or close-pair catalogue on record"),
+    ("gas fraction at accretion", "absent both", "no measured proxy; requires an accretion-history model"),
 ]
 for a, b, c in inv:
     P("    %-28s %-55s %s" % (a, b, c))
