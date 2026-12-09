@@ -1,5 +1,72 @@
 # RAW13b RESULT: G13a on raw eRASS1 gas, with a PSF forward model and own source detection
 
+## Addendum (D7, on Carl's typed GO): the AtomDB 3.1.3 APEC table replaces the f_nf bracket
+
+**Verdict, in plain words.** Still **NOT EVALUABLE on both footings**. The slope control still fails: the s 2.777 plant
+comes back at a median of 3.78, sigma 0.69, so it misses by 1.45 sigma; the other plants pass.
+
+- **With the real line emission**, PRIMARY reads Z +2.07 / +1.85 | +1.73 / +1.53 on canonical, the same to 0.002 on
+  alt. It is still under the line at f* 0.0615, but by less than with the bracket's 0.20.
+- **The emission-line item no longer crosses as such**, because the table replaces it. APEC at 0.3 solar and 4 keV is
+  an effective f_nf of +0.25.
+- **Its neighbours cross instead.** Abundance 0.5 solar crosses (+2.44 / +2.12), as does the X-COP-calibrated reading
+  V3 (+2.53 / +2.20).
+- **So even with every control passing, the word would be FRAGILE.** Five items flip it: s + 1 sigma, abundance 0.5,
+  ARF x1.1, N_H 1e20 (+2.001, over by 0.001) and clumping 1.5.
+
+G13a stays FAILS until Carl dates a decision. Adopts nothing. kappa = 1/2 and 5.41 FITTED.
+
+**How the table entered** (frozen as D7, committed alone before use, origin 21303fa790):
+- Files: `apec_v3.1.3_line.fits` and `apec_v3.1.3_coco.fits`. The md5 matches the server's; sha256s are in D7 and in
+  the git-ignored `raw/atomdb/SHA256_MANIFEST.txt`. No package was installed; astropy reads the tables.
+- Composition: H and He at AG89, the table's own abundances; metals at 0.3 x AG89.
+- T per the frozen rules: 4 keV for every tercile (2 and 8 keV in the T items), and X-COP at its own kT. Between table
+  temperatures, interpolation is log-log.
+- Fold: the same ARF, absorption and redshift fold over 0.6-2.3 keV, with lines summed exactly.
+
+**Effective f_nf, diagnostic only** (APEC / RAW13's Born bremsstrahlung - 1):
+
+| kT | z 0.1 | z 0.3 |
+|---|---|---|
+| 2 keV | +0.55 | +0.59 |
+| 4 keV | +0.25 | +0.26 |
+| 8 keV | +0.15 | +0.16 |
+
+APEC's H + He continuum alone is 1.13 x our Born bremsstrahlung at 4 keV. That is the exact Gaunt factor against the
+Born one, so the units agree.
+
+| quantity | APEC | f_nf 0.20 (above) |
+|---|---|---|
+| M3 d | +0.094 +- 0.006 | +0.104 |
+| M3 s | 2.83 +- 0.65 | 2.85 |
+| X-COP d_X | +0.016 | +0.014 |
+| **PRIMARY Z** (f* 0.034: h 0.672 / 0.686 \| f* 0.0615: h 0.672 / 0.686) | **+2.069 / +1.852 \| +1.733 / +1.534** | +1.791 / +1.589 \| +1.449 / +1.265 |
+| V1 (s 2.777) | +2.040 / +1.824 \| +1.701 / +1.503 | +1.743 / +1.543 \| +1.399 / +1.214 |
+| V3 (X-COP-calibrated) | **+2.526 / +2.287 \| +2.202 / +1.979** | +2.200 / +1.977 \| +1.868 / +1.662 |
+| abundance 0.2 / 0.5 | +1.850 / +1.645 \| +1.509 / +1.322 and **+2.441 / +2.207 \| +2.116 / +1.898** | (bracket instead) |
+| ARF x1.1 | **+2.651 / +2.405 \| +2.331 / +2.102** | over |
+| N_H 1e20 | **+2.328 / +2.099 \| +2.001 / +1.788** | under |
+| clumping 1.5 | **+2.476 / +2.252 \| +2.172 / +1.965** | under |
+| s + 1 sigma | **+2.415 / +2.193 \| +2.107 / +1.901** | under |
+| mask DR1 | +2.257 / +2.029 \| +1.923 / +1.712 | under |
+
+- **Every other item** is under the line: T 2 and 8 keV, ARF x0.9, N_H 8e20, every mask, background, inner radius,
+  clumping 1.2, own centroid, and d +- 1 sigma. All of them are in `raw13b_apec.out`.
+- **X-COP line** passes at the central, minimum and maximum factors.
+- **Controls:** K0 PASS (|dZ| 0); K1 s 2.777 FAIL (fits 4.10, 4.20, 3.58, 3.55, 3.78); K1 s 2.0 PASS (2.475 +- 0.541);
+  level PASS (+0.098); K2 PASS; MUTATE bites (+0.176). `RAW13b_APEC.lean` exits 0 and `RAW13b_APEC_MUTATE.lean` exits 1.
+
+**What is left between this reading and a certified word:**
+1. **The slope control, which is a depth limit.** About 1 % background wander against 0.26 % planted gas at 2-3 Mpc.
+   - Deeper X-ray outskirts would lift it: eRASS:4/5 stacks, or pointed XMM / Chandra.
+   - So would a criteria change that Carl would have to date, for example certifying V1 (s fixed at 2.777, which reads
+     +2.04 / +1.70). This lane does not make that change.
+2. **Five items, even then.** s + 1 sigma, abundance 0.5, ARF x1.1, N_H 1e20 and clumping 1.5 each cross. The
+   X-COP-calibrated reading crosses too. Each sits within about 0.65 in Z of the line, and the margin at f* 0.0615 is
+   0.27. So the reading is a near-line pass at best, not a robust one.
+
+---
+
 **Verdict, in plain words.** The frozen word is again **NOT EVALUABLE on both footings**.
 
 - **The gas reading is under the line.** On raw gas, PRIMARY reads Z +1.79 / +1.59 (f* 0.034) and +1.45 / +1.27

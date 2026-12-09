@@ -34,8 +34,45 @@ def arf_on(norm=1.0):
     A = np.interp(EO, ARFE, ARFA); w = EO ** -1.7; return A * (1237.0 * norm / (np.trapz(A * w, EO) / np.trapz(w, EO)))
 # ------------------------------------------------------------------ emissivity (section 2 step 4)
 def gaunt(u): return math.sqrt(3) / math.pi * k0e(u / 2)  # e^(u/2) K0(u/2) = k0e(u/2)
-def lam_c(kT, z, NH=3e20, fnf=0.20, arfn=1.0, mut=False):
+# ------------------------------------------------------------------ RAW13b D7: AtomDB 3.1.3 APEC emissivity (RAW13B_EMIS=apec)
+EMIS = os.environ.get("RAW13B_EMIS", "born"); SFX = "_apec" if EMIS == "apec" else ""
+ADB = os.path.join(HERE, "raw", "atomdb", "atomdb_v3.1.3"); EG = np.round(np.arange(0.5, 3.6 + 1e-9, 0.001), 4)
+_AT = {}
+def _apec_T():
+    if "kT" not in _AT:
+        with fits.open(os.path.join(ADB, "apec_v3.1.3_line.fits")) as h: _AT["kT"] = np.array(h[1].data["kT"], float)
+    return _AT["kT"]
+def _apec_spec(i, ab):
+    """table temperature index i, metal abundance ab (rel. AG89): continuum + pseudo density on EG, and the line arrays"""
+    k = (i, round(ab, 4))
+    if k in _AT: return _AT[k]
+    w = lambda Z: np.where(np.asarray(Z) <= 2, 1.0, ab)
+    with fits.open(os.path.join(ADB, "apec_v3.1.3_coco.fits")) as h:
+        d = h[i + 2].data; c = np.zeros_like(EG)
+        for r in d:
+            a = float(w(r["Z"])); nc, npd = int(r["N_Cont"]), int(r["N_Pseudo"])
+            c += a * np.interp(EG, np.asarray(r["E_Cont"][:nc], float), np.asarray(r["Continuum"][:nc], float), left=0, right=0)
+            if npd > 1: c += a * np.interp(EG, np.asarray(r["E_Pseudo"][:npd], float), np.asarray(r["Pseudo"][:npd], float), left=0, right=0)
+    with fits.open(os.path.join(ADB, "apec_v3.1.3_line.fits")) as h:
+        d = h[i + 2].data; El = 12.398420 / np.asarray(d["Lambda"], float); kk = (El >= 0.5) & (El <= 3.6)
+        El, ep = El[kk], np.asarray(d["Epsilon"], float)[kk] * w(np.asarray(d["Element"])[kk])
+    _AT[k] = (c, El, ep); return _AT[k]
+def _fold_apec(i, z, NH, arfn, ab):
+    c, El, ep = _apec_spec(i, ab); A = arf_on(arfn)
+    cont = np.trapz(A * np.exp(-NH * 2.0e-22 * EO ** (-8 / 3)) * np.interp(EO * (1 + z), EG, c), EO)
+    Eo = El / (1 + z); k = (Eo >= EO[0]) & (Eo <= EO[-1])
+    lines = np.sum(ep[k] * np.interp(Eo[k], EO, A) * np.exp(-NH * 2.0e-22 * Eo[k] ** (-8 / 3))) / (1 + z)
+    return float(cont + lines)
+_LC = {}
+def lam_apec(kT, z, NH=3e20, arfn=1.0, ab=0.3):
+    key = (round(kT, 6), round(z, 6), NH, arfn, round(ab, 4))
+    if key in _LC: return _LC[key]
+    T = _apec_T(); j = int(np.clip(np.searchsorted(T, kT) - 1, 0, len(T) - 2)); t = (math.log(kT) - math.log(T[j])) / (math.log(T[j + 1]) - math.log(T[j]))
+    a, b = _fold_apec(j, z, NH, arfn, ab), _fold_apec(j + 1, z, NH, arfn, ab)
+    _LC[key] = float(math.exp((1 - t) * math.log(a) + t * math.log(b))); return _LC[key]
+def lam_c(kT, z, NH=3e20, fnf=0.20, arfn=1.0, mut=False, ab=0.3):
     """counts s^-1 per unit n_e n_H per cm^3 ... times (1+z)^-2/(4 pi) applied by the caller via zfac()"""
+    if EMIS == "apec": return lam_apec(kT, z, NH, arfn, ab)
     Er = EO * (1 + z); u = Er / kT; TK = kT * KEV_K
     lam = 6.8e-38 * 1.34 * TK ** -0.5 * np.exp(-u) * gaunt(u) / (6.62607015e-27 * Er)  # photons cm^3 s^-1 keV^-1 (rest)
     return float(np.trapz(arf_on(arfn) * np.exp(-NH * 2.0e-22 * EO ** (-8 / 3)) * lam * (1 + fnf), EO))
@@ -82,10 +119,10 @@ def psf_matrix(a):
     np.add.at(M, (ii[ok], jj[ok]), 1.0 / PSF_N); _PM[k] = M; return M
 def psf_apply(emis, a):
     with np.errstate(all="ignore"): return ((emis * AREA) @ psf_matrix(a).astype(np.float64)) / AREA  # (Accelerate matmul warns spuriously; checked against an explicit sum)
-def model_K(p, kT, s_list=None, C=1.0, mut=False, NH=3e20, fnf=0.20, arfn=1.0, gas=None, psf=True):
+def model_K(p, kT, s_list=None, C=1.0, mut=False, NH=3e20, fnf=0.20, arfn=1.0, gas=None, psf=True, ab=0.3):
     """counts per fine bin for f = 1: X [s arcmin^2] x S(R) for the catalogue (or X-COP) gas; shape (nS, 375)"""
     z = float(p["z"]); R5 = float(p["R500"]); DA = COS.angular_diameter_distance(z).value
-    lc = lam_c(kT, z, NH, fnf, arfn) * zfac(z, mut); sr = (math.pi / 180 / 60) ** 2
+    lc = lam_c(kT, z, NH, fnf, arfn, ab=ab) * zfac(z, mut); sr = (math.pi / 180 / 60) ** 2
     if gas is None:
         rho0 = float(p["Mgas500"]) * MSUN / (4 * math.pi * (R5 * MPC_CM) ** 3 * I1)
         T = ptab(min(6.0 / R5, 20.0), C); Pk = np.array([np.interp(RC / R5, XP, t) for t in T])
@@ -126,11 +163,11 @@ def fit_set(items, nboot=1000, seed=13):
                 s_p16=float(np.percentile(sb, 16)), s_p84=float(np.percentile(sb, 84)), d_lr=[float(okd.min()), float(okd.max())], n=n, at_edge=bool(i in (0, len(SG) - 1) or j in (0, len(LG) - 1)))
 def fixed_s(items, s=SREF):
     i = int(np.argmin(abs(SG - s))); tot = np.array([it["L"][i] for it in items]).sum(0); return float(LG[np.argmax(tot)])
-def prep_items(PR, names, kT=4.0, mask=1.0, edges=EDGES, bkg=(4.0, 6.0), rin=None, C=1.0, mut=False, NH=3e20, fnf=0.20, arfn=1.0, plant=None, rng=None, s_true=SREF, psf=True):
+def prep_items(PR, names, kT=4.0, mask=1.0, edges=EDGES, bkg=(4.0, 6.0), rin=None, C=1.0, mut=False, NH=3e20, fnf=0.20, arfn=1.0, plant=None, rng=None, s_true=SREF, psf=True, ab=0.3):
     out = []
     for n in names:
         p = dict(PR[n]); p["X_sel"] = p[f"X_m{mask}"]; Cf = np.array(p[f"C_m{mask}"], float)
-        K = model_K(p, kT, C=C, mut=mut, NH=NH, fnf=fnf, arfn=arfn, psf=psf)
+        K = model_K(p, kT, C=C, mut=mut, NH=NH, fnf=fnf, arfn=arfn, psf=psf, ab=ab)
         if plant is not None:  # generator: frozen central forward model with the PSF, s = s_true (never the mutant)
             Kg = model_K(p, 4.0)[int(np.argmin(abs(SG - s_true)))] * plant; Cf = Cf + rng.poisson(Kg)
         idx, nb = annuli(p, edges, bkg, rin if rin is not None else edges[0]); Cb = bins(Cf, idx, nb); Xb = bins(np.asarray(p["X_sel"]), idx, nb); Kb = bins(K, idx, nb)
@@ -160,13 +197,13 @@ def xcop_T(c, z, R5):
     with fits.open(os.path.join(REPO, "_external_data", "xcop_thermo_2026_11_02", c, f"spectral_results_{c}.fits")) as h: s = h[1].data
     a = 1.0 / COS.angular_diameter_distance(z).value * 180 / math.pi * 60 * R5  # R500 in arcmin
     k = (s["RADIUS"] >= 0.2 * a) & (s["RADIUS"] <= a); return float(np.mean(s["KT"][k])) if k.any() else float(np.mean(s["KT"]))
-def xcop_d(PR, mask=1.0, bkg=(4.0, 6.0), NH=3e20, fnf=0.20, arfn=1.0, hostile=False, kTover=None, mut=False, psf=True):
+def xcop_d(PR, mask=1.0, bkg=(4.0, 6.0), NH=3e20, fnf=0.20, arfn=1.0, hostile=False, kTover=None, mut=False, psf=True, ab=0.3):
     res = {}
     for n in [k for k in PR if k.startswith("XCOP_")]:
         p = dict(PR[n]); c = n[5:]; R5 = float(p["R500"]); z = float(p["z"]); kT = xcop_T(c, z, R5) if kTover is None else kTover
         f = (0.10 + 0.30 * min(max((6.0 - kT) / 4.0, 0), 1)) if hostile else fnf
         p["X_sel"] = p[f"X_m{mask}"]; Cf = np.array(p[f"C_m{mask}"], float)
-        K = model_K(p, kT, NH=NH, fnf=f, arfn=arfn, mut=mut, gas=xcop_gas(c, R5), psf=psf)[0]
+        K = model_K(p, kT, NH=NH, fnf=f, arfn=arfn, mut=mut, gas=xcop_gas(c, R5), psf=psf, ab=ab)[0]
         idx, nb = annuli(p, edges=(0.2 * R5, 0.4 * R5, 0.6 * R5, 0.8 * R5, 1.0 * R5), bkg=bkg)
         Cb, Xb, Kb = bins(Cf, idx, nb), bins(np.asarray(p["X_sel"]), idx, nb), bins(K, idx, nb)
         if Xb[-1] <= 0: continue
@@ -178,7 +215,7 @@ def terc(m): return 1 if m < TE[0] else (2 if m < TE[1] else 3)
 def run_all():
     PR = load(PROF); E = [n for n in PR if not n.startswith(("XCOP_", "RAND_"))]; RN = [n for n in PR if n.startswith("RAND_")]
     T = {t: [n for n in E if terc(float(PR[n]["Mgas500"])) == t] for t in (1, 2, 3)}
-    P(f"RAW13b fit (King PSF r_c 8.66 arcsec, own-detection masks, 3 R500 neighbour masks): {len(E)} eRASS1 lensing clusters with a profile (terciles {[len(T[t]) for t in (1, 2, 3)]}), {len(RN)} random positions, X-COP {[n for n in PR if n.startswith('XCOP_')]}; ARF shape {ARFN}")
+    P(f"RAW13b fit [{EMIS} emissivity] (King PSF r_c 8.66 arcsec, own-detection masks, 3 R500 neighbour masks): {len(E)} eRASS1 lensing clusters with a profile (terciles {[len(T[t]) for t in (1, 2, 3)]}), {len(RN)} random positions, X-COP {[n for n in PR if n.startswith('XCOP_')]}; ARF shape {ARFN}")
     J = dict(arf=ARFN, n=len(E), terc_n={t: len(T[t]) for t in T})
     def one(lab, hostileT=None, **kw):
         r = {}
@@ -192,13 +229,19 @@ def run_all():
     S = {}
     S["central"] = one("central")
     P(f"  d_cyl (model-light, s 2.777): " + ", ".join(f"M{t} {S['central'][t]['d_cyl']:+.3f}" for t in (1, 2, 3)))
-    for lab, kw in [("T 2 keV", dict(kT=2.0)), ("T 8 keV", dict(kT=8.0)), ("f_nf 0.05", dict(fnf=0.05)), ("f_nf 0.45", dict(fnf=0.45)),
+    FN = [("f_nf 0.05", dict(fnf=0.05)), ("f_nf 0.45", dict(fnf=0.45))] if EMIS != "apec" else [("abund 0.2", dict(ab=0.2)), ("abund 0.5", dict(ab=0.5))]
+    if EMIS == "apec":
+        for kT_ in (2.0, 4.0, 8.0):
+            for z_ in (0.1, 0.3):
+                EMIS_ = lam_apec(kT_, z_); globals()["EMIS"] = "born"; b_ = lam_c(kT_, z_, fnf=0.0); globals()["EMIS"] = "apec"
+                P(f"  DIAG effective f_nf (APEC 0.3 solar / RAW13 Born bremsstrahlung) at kT {kT_:.0f} keV, z {z_}: {EMIS_ / b_ - 1:+.3f}")
+    for lab, kw in [("T 2 keV", dict(kT=2.0)), ("T 8 keV", dict(kT=8.0))] + FN + [
                     ("ARF x0.9", dict(arfn=0.9)), ("ARF x1.1", dict(arfn=1.1)), ("N_H 1e20", dict(NH=1e20)), ("N_H 8e20", dict(NH=8e20)),
                     ("mask 0", dict(mask=0.0)), ("mask 0.5", dict(mask=0.5)), ("mask 1.5", dict(mask=1.5)), ("mask DR1", dict(mask="dr1")),
                     ("bkg 3.5-5", dict(bkg=(3.5, 5.0))), ("bkg 5-7", dict(bkg=(5.0, 7.0))), ("rin 0.10", dict(rin=0.10)), ("rin 0.40", dict(rin=0.40)),
                     ("clump 1.2", dict(C=1.2)), ("clump 1.5", dict(C=1.5))]:
         S[lab] = one(lab, **kw)
-    for lab, kT in (("hostile f_nf(T) T 4", 4.0), ("hostile f_nf(T) T 2", 2.0)):
+    for lab, kT in ((("hostile f_nf(T) T 4", 4.0), ("hostile f_nf(T) T 2", 2.0)) if EMIS != "apec" else ()):
         S[lab] = one(lab, hostileT=True, kT=kT)
     if os.path.isdir(PROFC) and glob.glob(os.path.join(PROFC, "*.npz")):
         PC = load(PROFC); TC = {t: [n for n in T[t] if n in PC] for t in T}; r = {}
@@ -208,12 +251,12 @@ def run_all():
         J["centroid_offsets_kpc"] = dict(all_median=float(np.median(off)), all_p84=float(np.percentile(off, 84)), M3_median=float(np.median(M3o)), M3_p84=float(np.percentile(M3o, 84)))
         P(f"  own-centroid offsets: all median {np.median(off):.0f} kpc (84 % {np.percentile(off, 84):.0f}); M3 median {np.median(M3o):.0f} kpc (84 % {np.percentile(M3o, 84):.0f})")
     J["sweep"] = S
-    D = one("DIAG no PSF (not graded)", psf=False); J["diag_no_psf"] = D
+    if EMIS != "apec": D = one("DIAG no PSF (not graded)", psf=False); J["diag_no_psf"] = D
     # X-COP symmetry row, same sweep where it applies
     X = {}
-    for lab, kw in [("central", {}), ("f_nf 0.05", dict(fnf=0.05)), ("f_nf 0.45", dict(fnf=0.45)), ("ARF x0.9", dict(arfn=0.9)), ("ARF x1.1", dict(arfn=1.1)),
+    for lab, kw in [("central", {})] + FN + [("ARF x0.9", dict(arfn=0.9)), ("ARF x1.1", dict(arfn=1.1)),
                     ("N_H 1e20", dict(NH=1e20)), ("N_H 8e20", dict(NH=8e20)), ("mask 0", dict(mask=0.0)), ("mask 0.5", dict(mask=0.5)), ("mask 1.5", dict(mask=1.5)), ("mask DR1", dict(mask="dr1")),
-                    ("bkg 3.5-5", dict(bkg=(3.5, 5.0))), ("bkg 5-7", dict(bkg=(5.0, 7.0))), ("hostile f_nf(T)", dict(hostile=True)), ("T 4 keV (all)", dict(kTover=4.0))]:
+                    ("bkg 3.5-5", dict(bkg=(3.5, 5.0))), ("bkg 5-7", dict(bkg=(5.0, 7.0)))] + ([("hostile f_nf(T)", dict(hostile=True))] if EMIS != "apec" else []) + [("T 4 keV (all)", dict(kTover=4.0))]:
         per, med = xcop_d(PR, **kw); X[lab] = dict(per=per, d_X=med)
         P(f"  X-COP {lab:18s} d_X {med:+.3f}  " + ", ".join(f"{c} {v['d']:+.3f} (kT {v['kT']:.1f}, {v['counts']:.0f} cts)" for c, v in per.items()))
     J["xcop"] = X
@@ -241,7 +284,7 @@ def run_all():
         P(f"K1 {lab}: d {r['d']:+.3f} +- {r['d_sig']:.3f} (true +0.100), s {r['s']:.3f} +- {r['s_sig']:.3f}: {'PASS' if ok else 'FAIL'}")
     J["K1"] = K1; J["K1_PASS"] = bool(all(K1[k]["PASS"] for k in K1 if not k.startswith("MUTATE")))
     J["MUTATE_bites"] = bool(not K1["MUTATE level plant f 10^0.10"]["PASS"]); P(f"K1 overall: {'PASS' if J['K1_PASS'] else 'FAIL'}; MUTATE: {'BITES' if J['MUTATE_bites'] else 'DOES NOT BITE'}")
-    json.dump(J, open(os.path.join(HERE, "raw13b_fit.json"), "w"), indent=1, default=float)
-    open(os.path.join(HERE, "raw13b_fit.out"), "w").write("\n".join(OUT) + "\n")
+    json.dump(J, open(os.path.join(HERE, f"raw13b{SFX}_fit.json"), "w"), indent=1, default=float)
+    open(os.path.join(HERE, f"raw13b{SFX}_fit.out"), "w").write("\n".join(OUT) + "\n")
 if __name__ == "__main__":
     run_all()
