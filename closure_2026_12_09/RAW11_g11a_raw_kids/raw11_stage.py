@@ -143,7 +143,10 @@ with np.errstate(divide="ignore", invalid="ignore"):
     gi = start; stop_at = (start + a.limit) if a.limit else NP_
     while gi < stop_at:
         if STOP["flag"]: save_ckpt(gi); say("SIGTERM: stopped; rerun to resume"); sys.exit(3)
-        if gi % PN != PI: gi += 1; continue
+        if gi % PN != PI:
+            gi += 1
+            if gi % 60000 == 0 and not a.limit: save_ckpt(gi)          # review R2: every worker checkpoints
+            continue
         rl, dl = np.radians(PRA[gi]), np.radians(PDEC[gi])
         th = {zs: 3.0 * (1 + PZ[zs][gi]) / PCHI[zs][gi] for zs in ("A", "P", "M")}
         tq = max(th.values()) * 1.0001

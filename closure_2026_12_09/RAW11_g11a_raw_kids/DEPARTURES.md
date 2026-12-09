@@ -34,3 +34,46 @@ catalogue. Independent lens photo-z (own SED fits) is not computed: stated as a 
 
 **D6. Workers.** Each catalogue is staged by two worker processes (positions split by index modulo 2) and summed
 by `raw11_merge.py`, which runs K-repro and the counts. Sums are additive, so the split changes no number.
+
+**D7. The neighbour counts behind the gate's a1 term (found in the record while writing the information rows,
+before any ESD).** The gate's model (FBR1 A2) maps SLS1's `sls1_nb.npz` excess counts onto W10's mass bins. HFG1's
+KA-recount shows those counts are the host-free (HF230) lenses' counts, not W10's; ISO1 recounted around W10
+(`iso1_nb_iso.npz`) and found the gate's 0.5-1.1 Mpc gap larger (+0.185 / +0.181 dex on B21's data). The ledger's
+C5 is therefore partly EXTERNAL to the sample. RAW11's frozen sweep keeps the gate's model (SLS1's counts); the
+W10-recount model is graded on our CENTRAL-D data as an information row in `raw11_info.py`, beside the isolation
+rows f20, f30 and HF230 (each with its own counts and model). It sets no word.
+
+## From the independent Opus review (before any ESD, grade or word)
+
+The review read the scripts against these criteria while the stage and the model stage ran. Its findings and what
+was done:
+
+**R1 (model bug, fixed; D-model).** The gas / hot-gas sweep rebuilt log M_gal before KRR1's bin loop, so the weights
+`wgM` that pick SLS1's count groups for each bin were recomputed from the swept masses: every gas != 1 or f_hot = 1
+cell got different neighbour COUNTS, not only remapped neighbour masses. Fixed: `wgM` stays keyed to the record's
+masses (`lmG0`); the histograms, medians, host and r_ta follow the swept masses. The model stage was killed and
+rerun from the start (CENTRAL cells and K-model were unaffected).
+
+**R2 (fixed).** Worker 0 of each stage never wrote a checkpoint (its index skip jumped over the multiples of
+60,000). Fixed in the code; the DR4.1 workers and Legacy worker 0 were already running with the old code and are
+not restarted (a checkpoint changes no sum).
+
+**R3 (operational).** Legacy worker 1 starts only after the DR4.1 workers finish (memory).
+
+**D8 (R4).** The randoms' north / south split follows the footprint fill (about 46 / 54), not the lenses' (50 /
+50). The grade reweights the randoms per (mass bin, hemisphere) to the lenses' split before the boost and the random
+term. It changes a near-constant factor per bin (absorbed in GRADE-S; it enters GRADE-A and G11c).
+
+**D9 (R7).** A single injected realisation passes the five 2-sigma group tests and the chi^2 line only about 80 %
+of the time, so K-plant as frozen could print NO VERDICT by chance. K-plant now reads as HFG1 / KLG1's calibration
+twin: 400 draws of the noise-free injected profile plus Gaussian noise from the plant's own jackknife covariance
+(seed 20261209 + footing) pass GRADE-S in >= 70 %; K-mutant: the same draws with the gap planted fail in >= 90 %.
+The single injected realisation is printed beside each.
+
+**D10 (R5).** Added: B21 / our level on the inner points per bin (kappa_b, information); Legacy GRADE-A and G11c
+printed; the table's change in sigma. The isolation rows are in `raw11_info.py` (D7).
+
+**Limit (R6).** The true-geometry query uses a 1.0001 radius margin while the flat-sky offset can exceed the true
+angle by up to about 0.3 % at Dec -35, z 0.1: a sliver of sources in the 2.2-3 Mpc bin of the lowest-z southern
+lenses is missed. Kept as is so that every worker uses the same code; stated as a limit (the randoms carry the same
+geometry).

@@ -38,7 +38,9 @@ LN_NEW = I3["LN_NEW"]; assert SRC_P0.count(LN_NEW) == 1
 def build_cell(g, fhot):
     s = SRC_P0.replace(C_OLD, C_NEW)
     if not (g == 1.0 and fhot == 0.0):     # gas / hot sweep: lens M_gal rebuilt from log M*
-        s = s.replace(LN_NEW, LN_NEW + f"; lmG = np.log10(10 ** lmS * (1 + {g!r} * 10 ** (-0.69 * lmS + 6.63)) + {fhot!r} * 10 ** lmS)")
+        s = s.replace(LN_NEW, LN_NEW + f"; lmG0 = lmG.copy(); lmG = np.log10(10 ** lmS * (1 + {g!r} * 10 ** (-0.69 * lmS + 6.63)) + {fhot!r} * 10 ** lmS)")
+        WG_OLD = 'wgM=np.bincount(np.clip(np.floor((lmG[m] - 9.6) / 0.1)'           # review R1: the SLS1 count groups stay keyed to the record's masses
+        assert s.count(WG_OLD) == 1; s = s.replace(WG_OLD, 'wgM=np.bincount(np.clip(np.floor((lmG0[m] - 9.6) / 0.1)')
     I3["SRC_P"] = s
     NS = I3["build"](OLD_NB, None)
     I3["SRC_P"] = SRC_P0

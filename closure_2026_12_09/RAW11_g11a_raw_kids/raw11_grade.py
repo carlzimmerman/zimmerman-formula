@@ -113,7 +113,12 @@ def load_stage(label):
     SL = {v: grp(S["L"][i], lb, lp) for i, v in enumerate(V)}; SR = {v: grp(S["Rn"][i], rb, rp) for i, v in enumerate(V)}
     NLp = np.bincount((lb[lb >= 0] * NPATCH + lp[lb >= 0]), minlength=4 * NPATCH).reshape(4, NPATCH).astype(float)
     NRp = np.bincount((rb * NPATCH + rp), minlength=4 * NPATCH).reshape(4, NPATCH).astype(float)
+    hl = np.stack([NLp[:, :NPATCH // 2].sum(1), NLp[:, NPATCH // 2:].sum(1)], 1); hr = np.stack([NRp[:, :NPATCH // 2].sum(1), NRp[:, NPATCH // 2:].sum(1)], 1)
+    fac = (hl / hl.sum(1, keepdims=True)) / (hr / hr.sum(1, keepdims=True))          # D8 (review R4): random weight per (bin, hemisphere)
+    fp = np.concatenate([np.repeat(fac[:, :1], NPATCH // 2, 1), np.repeat(fac[:, 1:], NPATCH // 2, 1)], 1)   # (4, NPATCH)
+    SR = {v: x * fp[None, :, :, None] for v, x in SR.items()}; NRp = NRp * fp
     CONg = grp(S["CON"], lb, lp); WWc = SL["A|0.2|pt|none"][2]
+    P(f"  [{label}] randoms N/S fractions per bin {np.round(hr[:, 0] / hr.sum(1), 3).tolist()} vs lenses {np.round(hl[:, 0] / hl.sum(1), 3).tolist()}; reweighted (D8)")
     return dict(V=V, SL=SL, SR=SR, NLp=NLp, NRp=NRp, KG=KG, CON=CONg, WWc=WWc, S=S)
 def reps_of(Sx, w4):                                   # Sx (..., 4, NPATCH, 15) -> (NPATCH + 1, ..., 4, 15): full first, then leave-one-out
     tot = Sx.sum(-2); loo = tot[..., None, :] - Sx
@@ -176,15 +181,22 @@ RES["checks"]["K-rot"] = dict(chi2=c2r, p=pr_, pass_=bool(pr_ >= 0.01)); P(f"K-r
 okp = True; RES["checks"]["K-plant"] = {}; MUTREACH = {}
 for j, f in enumerate(FOOTS):
     fi = FOOTS.index(f); m0 = MD[f"{f}__c__CENTRAL"]
-    pr = con_reps(1 + j); gp = grade_S(m0, pr[0], jk_cov(pr)); ex = con_reps(5 + j)[0]
+    pr = con_reps(1 + j); Cp = jk_cov(pr); gp1 = grade_S(m0, pr[0], Cp); ex = con_reps(5 + j)[0]
+    # D9 (review R7): calibration twin. 400 draws = the noise-free injected profile + Gaussian noise from the plant's jackknife covariance
+    rngp = np.random.default_rng(20261209 + j); Lc = np.linalg.cholesky(Cp + 1e-12 * np.eye(60) * np.mean(np.diag(Cp)))
+    draws = ex[None, :] + rngp.standard_normal((400, 60)) @ Lc.T
+    mutd = ex * np.where((RR >= 0.5) & (RR <= 1.1), 10 ** 0.142, 1.0)[None, :].repeat(4, 0).reshape(60)
+    fr_p = float(np.mean([grade_S(m0, x, Cp)["pass_"] for x in draws])); fr_m = float(np.mean([not grade_S(m0, mutd + (x - ex), Cp)["pass_"] for x in draws]))
+    gp = dict(gp1, pass_=bool(fr_p >= 0.70), twin_pass_rate=fr_p, single_realisation_pass=gp1["pass_"])
     dev = float(np.max(np.abs(ex[ALLIDX] - m0[ALLIDX]) / np.maximum(np.abs(m0[ALLIDX]), 0.05 / 0.03)))   # D4: 3 % or 0.05 Msun/pc^2
     mr = con_reps(3 + j); Cm_ = jk_cov(mr); gm = grade_S(m0, mr[0], Cm_)
-    ok3 = gp["pass_"] and dev <= 0.03 and not gm["pass_"]; okp &= ok3
+    ok3 = gp["pass_"] and dev <= 0.03 and fr_m >= 0.90; okp &= ok3
     reach = [mlabel(mc) for mc in MCELLS if grade_S(mvec(fi, mc), mr[0], Cm_)["pass_"]]; MUTREACH[f] = reach
-    RES["checks"]["K-plant"][f] = dict(plant=gp, exact_max_dev=dev, mutant=gm, mutant_reach_cells=reach, pass_=bool(ok3))
+    RES["checks"]["K-plant"][f] = dict(plant=gp, exact_max_dev=dev, mutant=gm, mutant_twin_fail_rate=fr_m, mutant_reach_cells=reach, pass_=bool(ok3))
     show(f"K-plant [{f}] planted CENTRAL-M", gp); P(f"  K-plant-exact [{f}] noise-free injected vs model at R >= 0.08: max dev {dev:.4f} (<= 0.03)")
     show(f"K-mutant [{f}] planted gap x10^0.142 at 0.5-1.1 Mpc", gm)
-    P(f"  -> K-plant {'PASS' if gp['pass_'] else 'FAIL'}, K-plant-exact {'PASS' if dev <= 0.03 else 'FAIL'}, K-mutant {'PASS (fails as required)' if not gm['pass_'] else 'FAIL (mutant passes)'}; "
+    P(f"  -> K-plant twin pass rate {fr_p:.3f} (>= 0.70) {'PASS' if gp['pass_'] else 'FAIL'} [single injected realisation: {'passes' if gp1['pass_'] else 'fails'}], K-plant-exact {'PASS' if dev <= 0.03 else 'FAIL'}, "
+      f"K-mutant twin fail rate {fr_m:.3f} (>= 0.90) {'PASS' if fr_m >= 0.90 else 'FAIL'} [single injected realisation: {'fails' if not gm['pass_'] else 'passes'}]; "
       f"information: model cells that rescue the mutant: {len(reach)} of {len(MCELLS)}" + (f" (e.g. {reach[0]})" if reach else ""))
 for lab in ("K1000", "LEGACY"):
     js = json.load(open(os.path.join(HERE, f"raw11_stage_{lab}.json"))); RES["checks"][f"K-repro-{lab}"] = js["checks"]["K-repro"]
@@ -234,7 +246,7 @@ def table(lab, f):
     reps = cell_reps(ST, vname(CENT_D), True, True); C0 = jk_cov(reps); d0 = reps[0]; g0 = grade_S(m0, d0, C0); c0 = g11c(f, d0 / 0.98, C0 / 0.98 ** 2)
     def row(name, g, gc=None):
         dg = g["G1M"]["logA"] - g0["G1M"]["logA"]; dg3 = g["G3M"]["logA"] - g0["G3M"]["logA"]
-        rows.append(dict(name=name, G1M=g["G1M"]["logA"], G1M_nsig=g["G1M"]["nsig"], dG1M=dg, G3M=g["G3M"]["logA"], dG3M=dg3, chi2=g["chi2"], p=g["p"], passes=g["pass_"],
+        rows.append(dict(name=name, G1M=g["G1M"]["logA"], G1M_nsig=g["G1M"]["nsig"], dG1M=dg, dG1M_sig=dg / (g0["G1M"]["sigma"] / math.log(10) / max(g0["G1M"]["A"], 1e-9)), G3M=g["G3M"]["logA"], dG3M=dg3, chi2=g["chi2"], p=g["p"], passes=g["pass_"],
                          moves=bool(abs(dg) >= 0.02), closes=bool(g["G1M"]["pass_"]), g11c_A=(gc["A"] if gc else None), g11c_pass=(gc["pass_"] if gc else None)))
     row("CENTRAL", g0, c0)
     for k, vals in (("zs", ("P", "M")), ("dz", (0.1, 0.3)), ("sc", ("pdf",)), ("ad", ("tile",)), ("rand", (False,)), ("boost", (False,))):
@@ -258,7 +270,7 @@ for lab in ("K1000", "LEGACY"):
         rows = table(lab, f); RES["table"][f"{lab}|{f}"] = rows
         P(f"\nPER-ASSUMPTION TABLE [{lab}|{f}] (GRADE-S; G1M = 0.5-1.1 Mpc, G3M = 1.3-2.7 Mpc, log A data / model; G11c A at m -0.02 for data rows)")
         for r in rows:
-            P(f"  {r['name'][:70]:70s} G1M {r['G1M']:+.3f} ({r['G1M_nsig']:+.1f}s) d {r['dG1M']:+.3f}{' MOVES' if r['moves'] else ''}{' CLOSES' if r['closes'] else ''} | G3M {r['G3M']:+.3f} d {r['dG3M']:+.3f} | chi2 {r['chi2']:.1f} p {r['p']:.2g} {'PASS' if r['passes'] else 'fail'}"
+            P(f"  {r['name'][:70]:70s} G1M {r['G1M']:+.3f} ({r['G1M_nsig']:+.1f}s) d {r['dG1M']:+.3f} ({r['dG1M_sig']:+.1f}s){' MOVES' if r['moves'] else ''}{' CLOSES' if r['closes'] else ''} | G3M {r['G3M']:+.3f} d {r['dG3M']:+.3f} | chi2 {r['chi2']:.1f} p {r['p']:.2g} {'PASS' if r['passes'] else 'fail'}"
               + (f" | G11c A {r['g11c_A']:.3f} {'pass' if r['g11c_pass'] else 'FAIL'}" if r['g11c_A'] is not None else ""))
 
 # ---------------- words
@@ -271,6 +283,14 @@ for f in FOOTS:
     for m in MS_: show(f"GRADE-A (absolute, m {m})", o["central_A"][m])
     P("  G11c from raw at CENTRAL-D: " + "; ".join(f"m {m}: A {v['A']:.3f} +- {v['s_tot']:.3f} ({v['z']:+.2f} s) {'pass' if v['pass_'] else 'FAIL'}" for m, v in o["central_g11c"].items()))
     P(f"CENTRAL [LEGACY|{f}] GRADE-S:"); show("CENTRAL-D x CENTRAL-M", ol["central"])
+    for m in MS_: show(f"LEGACY GRADE-A (absolute, m {m})", ol["central_A"][m])
+    P("  LEGACY G11c from raw at CENTRAL-D: " + "; ".join(f"m {m}: A {v['A']:.3f} +- {v['s_tot']:.3f} {'pass' if v['pass_'] else 'FAIL'}" for m, v in ol["central_g11c"].items()))
+    for lab_ in ("K1000", "LEGACY"):                  # information: our level against B21's on the inner points (the kappa_b of earlier lanes)
+        STx = CATS[lab_]; rx = cell_reps(STx, vname(CENT_D), True, True); kb = []
+        for b in range(4):
+            ixb = INNER[b]; Ci = np.linalg.inv(COVB[np.ix_(ixb, ixb)]); kb.append(float(rx[0][ixb] @ Ci @ dB21[ixb]) / float(rx[0][ixb] @ Ci @ rx[0][ixb]))
+        RES["info"][f"kappa_b_{lab_}"] = kb
+        if f == FOOTS[0]: P(f"  information [{lab_}]: B21 / our CENTRAL-D on 0.08-0.45 Mpc per bin (kappa_b): {', '.join(f'{x:.3f}' for x in kb)}")
     frag = []
     if wl != w: frag.append(f"KiDS-Legacy reads {wl}")
     def cw(g): return "PASSES" if g["pass_"] else w
@@ -291,6 +311,6 @@ for f in FOOTS:
     for r in why[:12]: P(f"    {'credible rescue' if w == 'NOT DECIDED' else 'non-credible pass'}: {r}")
     if len(why) > 12: P(f"    ... {len(why) - 12} more (json)")
     P(f"WORD G11a FROM RAW [{f}]: {word}")
-RES["sweep_summary"] = {f"{k[0]}|{k[1]}": dict(central=v["central"], cells=v["cells"]) for k, v in SW.items()}
+RES["sweep_summary"] = {f"{k[0]}|{k[1]}": dict(central=v["central"], central_A=v["central_A"], central_g11c=v["central_g11c"], central_corr=v["central_corr"], central_D3=v["central_D3"], central_mp=v["central_mp"], cells=v["cells"]) for k, v in SW.items()}
 P(f"done [{time.time() - T0:.0f} s]. Adopts nothing; changes no gate word. kappa = 1/2 and 5.41 FITTED.")
 finish(0)
