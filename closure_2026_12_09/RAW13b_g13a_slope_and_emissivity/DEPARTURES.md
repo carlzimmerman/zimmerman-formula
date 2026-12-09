@@ -44,3 +44,44 @@ that variant. The 0 / 0.5 / 1.5 arcmin items use the own detections.
 **D6, X-COP A1644 has no counts in its fit annuli** (the cluster lies off its nearest tile's exposure). It still enters
 the 5-cluster median as RAW13's code had it, at d -0.586 on zero counts. Dropping A1644 moves the median d_X by +0.004,
 from +0.014 to +0.018 (the median of the other four). Noted, not changed.
+
+**D7, the APEC table replaces the f_nf bracket. Frozen on Carl's typed GO (relayed 2026-12-09), committed alone before
+the table entered any fit or grade.**
+
+- **Source.** AtomDB 3.1.3 from the official release directory, `atomdb_v3.1.3.tar.bz2`. Its md5 matches the server's
+  `.md5` (c6f13b893358cc17e35f22cb81a8490b). Two files were extracted: `apec_v3.1.3_line.fits` and
+  `apec_v3.1.3_coco.fits`.
+  - sha256 of the tar: a8c9301b7d6a21cf4ab23314730b55c9088541ee55c15f41c3daa05e52369e30.
+  - sha256 of the line file: 6d47d93b539142b3bd5c6e425f80f031f14dabdd2ab60c129bf650ac6ef06650.
+  - sha256 of the coco file: ab4305ac323443c58a128f66dc6e33a63168136e7cdf38a181a3c2229d078eb7.
+  - They sit in the git-ignored `raw/atomdb/` with `SHA256_MANIFEST.txt`, and are not committed.
+  - No package was installed: astropy reads the FITS tables.
+- **Emissivity per unit n_e n_H**, the photon emissivity per rest keV:
+  - eps(E; T) = sum over elements of a_Z [Continuum_Z + Pseudo_Z](E) + sum over lines of a_Z Epsilon_l delta(E - E_l).
+  - E_l = 12.398420 / Lambda keV.
+  - a_Z = 1 for H and He, and 0.3 for Z >= 3. That is relative to AG89, the abundances the table is built with (header
+    SABUND_SOURCE AG89).
+  - Continua are linearly interpolated onto a 1 eV rest grid, 0.5-3.6 keV.
+- **Fold.** The same as `lam_c`: integral over E_obs 0.6-2.3 keV of ARF(E_obs) exp(-N_H sigma(E_obs)) eps(E_obs (1+z)).
+  - The continuum uses the same 341-point grid.
+  - Lines are summed exactly, each as a_Z Epsilon_l ARF(E_l/(1+z)) exp(-N_H sigma) / (1+z).
+  - Redshift, N_H, ARF normalisation and the overall (1+z)^-2 / (4 pi) factor are unchanged.
+  - This replaces lam x (1 + f_nf) entirely. The Born Gaunt factor and the 1.34 factor are not used in APEC runs.
+- **Temperature, per the same frozen rules.**
+  - Every eRASS1 tercile is at kT 4 keV centrally, at 2 and 8 keV in the T items.
+  - X-COP clusters use their own spectroscopic kT.
+  - Between the two bracketing table temperatures (a 0.025 dex grid), the log of the folded rate is interpolated
+    linearly in log kT.
+- **Abundance.** 0.3 solar centrally for every tercile and for X-COP.
+- **Items.**
+  - The f_nf items (0.05, 0.45, and the hostile f_nf(T) at T 4 and 2 keV) are removed, because the table is what they
+    bracketed.
+  - Two abundance items are added and count toward FRAGILE like every other item: Z 0.2 and 0.5 solar.
+  - Every other RAW13 / RAW13b item is unchanged: T 2 / 8 keV, ARF x0.9 / x1.1, N_H, masks incl. DR1, background
+    annuli, inner radius, clumping, own centroid, d and s +- 1 sigma, V1-V3 and the X-COP symmetry row.
+- **Controls.** K1, K2 and MUTATE rerun with the APEC emissivity. The word rule is unchanged: if any control fails,
+  the word is NOT EVALUABLE.
+- **Outputs.** These go to separate files: `raw13b_apec_fit.*`, `raw13b_apec.*`, and the cache tags prefixed `APEC_`.
+  The f_nf-bracket outputs stay as they are.
+- **Diagnostic, not graded.** The effective f_nf = (APEC fold / RAW13 Born-bremsstrahlung fold) - 1 at kT 2, 4 and
+  8 keV and z 0.1 and 0.3.
