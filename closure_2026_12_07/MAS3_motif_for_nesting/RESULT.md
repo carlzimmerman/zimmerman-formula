@@ -78,3 +78,28 @@ called both words before the graded rows; the words come only from the graded ro
 ## Not covered (as frozen)
 Motifs with more than 8 members; lambda other than 0.1 / 0.03; depth beyond 3; non-self-similar hierarchies; the
 screened theory (zero in the Solar System); external fields. D1 ran no lambda 0.03 rows (stated in D1).
+
+## D2: the guarded motifs at lambda 0.03 (POST RESULT; `MAS3_D2.md`, 81e348ad13, committed alone first)
+Carl's go, 2026-12-08: "Yes, run it". `mas3_d2.py`; run_mas3_d2_k5.txt, run_mas3_d2_k3.txt; mas3_d2_k5.json,
+mas3_d2_k3.json. The two D1 best motifs as saved, no new search.
+
+| motif | K4 min sep (eps) | A(1) / A(2) / A(3) | steps | K2 | A_out(3) | word |
+|---|---|---|---|---|---|---|
+| guard 5, N 8 | 5.08 (PASS) | 1.7432 / 2.4988 / 3.2330 | **+0.7555, +0.7343** | 0.0071 | 2.7440 | **FASTER AT LAMBDA 0.03** |
+| guard 3, N 8 | 7.50 (PASS) | 1.7410 / 2.4744 / 3.1859 | **+0.7334, +0.7115** | 0.0178 | 2.7689 | **FASTER AT LAMBDA 0.03** |
+
+- K5 (depth 1 independent of lambda): 1.7432 / 1.7410 equal D1's to 0.0000: PASS. Q4 / Q7 PASS on every row.
+- **D2 word: FASTER AT LAMBDA 0.03** (the two motifs agree). Levels for 10 a0 at the second step: 12.2 / 12.6 in all.
+- By-hand expectation (before numbers): about +0.72 / +0.66, FASTER at ~60 %. Both steps came out higher.
+- Mutant (`--mutant`, run_mas3_d2_MUTATE.txt): with the K2 gate dropped, the frozen N 8 motif reads NOT FASTER (its
+  first lambda 0.03 step is +0.6372) against the true NOT EVALUABLE: the words differ, CAUGHT, exit 1. **Disclosed:**
+  MAS3_D2.md said the mutant would read FASTER; it reads NOT FASTER (0.6372 < 0.64). The exit rule (the two words must
+  differ) was frozen and holds; only the stated mutant word was wrong.
+- Lean: `MAS3_D2.lean` exit 0 (both motifs' steps against 640, K2, K4, second steps above their lambda 0.1 values);
+  `MAS3_D2_MUTATE.lean` (k 3 second step claimed short) exit 1.
+
+**Plain statement (D2).** The D1 word (NO FASTER MOTIF FOUND at lambda 0.1) stands. With the levels packed tighter
+(lambda 0.03) the same guarded motifs DO hold a faster gain two levels deep: +0.73 to +0.76 then +0.71 to +0.73 a0 per
+level, against MAS2's untuned +0.59 / +0.61 at lambda 0.03. So the faster hierarchy is a tuned motif AND tight
+packing together; at lambda 0.1 the gain fades. Unscreened, isolated, depth <= 3; the motifs were tuned at lambda 0.1,
+so a lambda 0.03 search could do better still (not run).
