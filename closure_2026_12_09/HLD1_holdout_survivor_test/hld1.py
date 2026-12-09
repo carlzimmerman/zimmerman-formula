@@ -47,7 +47,12 @@ NS = {"_exp": _exp, "_log": _log, "np": np}
 
 
 def compile_expr(expr):
-    s = expr
+    s = expr.strip()
+    m = re.search(r"\s*\[x_i = ([^\]]+)\]\s*$", s)          # PySR form: x0..x5 with the column names listed
+    if m:
+        names = [t.strip() for t in m.group(1).split(",")]
+        s = s[:m.start()]
+        s = re.sub(r"\bx(\d+)\b", lambda q: names[int(q.group(1))], s)
     for fn, rep in (("exp", "_exp"), ("log", "_log"), ("sq", "np.square"), ("tanh", "np.tanh"), ("min", "np.minimum"),
                     ("max", "np.maximum")):
         s = re.sub(r"\b%s\(" % fn, rep + "(", s)
@@ -216,6 +221,18 @@ def run():
     if os.path.exists(fn_red):
         for r in csv.DictReader(open(fn_red)):
             red[(r["foot"], r["entry"], r["expr"])] = r["RED_TEAM_SURVIVOR"]
+    # D1 diagnostic survivors (with fg): front_graded.csv does not carry them; srf2_main.out prints the first ten per
+    # footing as "survivor (with fg): E<e> HUD <h> ... :: <expr>".  Those are the ones on disk; they never set the word.
+    foot_now = "canonical"
+    for ln in open(os.path.join(SRF, "srf2_main.out")):
+        if "WORD [canonical]" in ln:
+            foot_now = "alt"
+        m = re.search(r"survivor \(with fg\): E(\d) HUD ([+-][0-9.]+) .* nC (\d+) .*:: (.+)$", ln)
+        if m:
+            ex = m.group(4).strip()
+            sz = len(re.findall(r"\b(?:lmb|lms|fg|lrh|lsig|lsigs|lgk|lq)\b|(?<![\w.])\d+\.?\d*|[+*/]|(?<=\s)-(?=\s)|\b(?:exp|log|sq|tanh|min|max)\(", ex))
+            surv.append(dict(foot=foot_now, entry=m.group(1), hud_after=m.group(2), expr=ex, size=str(sz),
+                             nconst=m.group(3), tag="DFG_printed", SURVIVES="True", hud_tol="1.5e-3"))
     import srdata as Sd  # noqa: F401  (path set by srf2_core)
     P(f"HLD1 run: SRF2 front_graded.csv rows {len(rows)}, frozen survivors {len(surv)} "
       f"(canonical {sum(r['foot'] == 'canonical' for r in surv)}, alt {sum(r['foot'] == 'alt' for r in surv)})")
@@ -233,7 +250,7 @@ def run():
                 fn, used = compile_expr(r["expr"])
                 F = fn(XH)
                 hud = float(np.median(DH + C.dshift(nuH, yH, F, e)))
-                k3 = abs(hud - float(r["hud_after"])) < 1e-3
+                k3 = abs(hud - float(r["hud_after"])) < float(r.get("hud_tol", "1e-3"))
             except Exception as ex:   # noqa: BLE001
                 k3, hud, fn, used = False, float("nan"), None, []
             if not k3:
