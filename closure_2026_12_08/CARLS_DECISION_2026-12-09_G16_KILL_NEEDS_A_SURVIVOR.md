@@ -19,3 +19,14 @@ On Donlon+2025's 24 new pulsars, every reading, the predicted halo and Newton ar
 - The form B tally: 10 PASSES / 5 FAILS / 2 NOT DECIDED.
 
 Adopts no theory and changes no other gate word. kappa = 1/2, 5.41 FITTED.
+
+## Addendum: both readings printed (Carl, typed: "try it both tho")
+
+The adopted rule is the survivor rule above. Carl asked to see both readings. G16 on DPS1's 24-pulsar word set, both footings:
+
+| kill rule | G16-H | G16-P |
+|---|---|---|
+| **survivor rule (adopted)** | NOT DECIDED (no model survives) | NOT DECIDED |
+| PRX1 table as written | FAILS, SHARED FAIL | FAILS, SHARED FAIL |
+
+On the calibration-independent pulsar J1518+4904 alone, both rules read NOT DECIDED (SHARED NOT DECIDED); RM-v alone is CONSISTENT. The gate word carried in the tally is the adopted row, NOT DECIDED. The as-written row is printed beside it as information.
