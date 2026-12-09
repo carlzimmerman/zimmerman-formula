@@ -1,0 +1,62 @@
+VFR1 main; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled; no network
+inputs: deepseek_push/AGENTS_2026_12_09_WAVE5/SR_LAW (srdata, sr_law_eval, front_*.csv, mask_*.npy), closure_2026_11_09/PD1_phantom_is_dust/pd1.py, closure_2026_12_09/VFR1_speed_free_regrade/audit_2026_12_09/srlaw/actual_pd1_A3b.log
+PD1 baseline rms canonical 0.05627, alt 0.05583; galaxies 175
+valid expressions 111; the audit's joint set (global S) 13
+
+== K3 substitution sanity
+  [canonical] HUD |V_law / V_obs 10^(-D_loader/2) - 1| max 1.23e-04 (<= 1e-3); SPARC |V_law^2/R / gB - 1| max 3.33e-16 (<= 1e-10) -> PASS
+  [alt] HUD |V_law / V_obs 10^(-D_loader/2) - 1| max 1.22e-04 (<= 1e-3); SPARC |V_law^2/R / gB - 1| max 4.44e-16 (<= 1e-10) -> PASS
+
+== K0 reproduction (S0)
+  front_all.csv values reproduced: max |dev| 1.11e-16 (<= 1e-9)
+  of the 13, failing A6 once erratum E2 is fixed (under S0): 0
+  S0 joint (A6 as written): global S 13, local 13; equal to the audit's 13: True; alt joint {'global S': 0, 'local multiplier': 0}
+  -> PASS
+
+== K1 invariance (expressions using neither x2 nor x7)
+  24 expressions; max |dF| 0.0e+00 -> PASS
+
+== K2 planted circular: F = 2 lv - lr - lgb - log10 nu(lgb) + c
+  [canonical] S0: A7 True (HUD median after +0.052); S1: A7 False (after -0.647), max |F| on HUDs 4.4e-16 -> PASS
+  [alt] S0: A7 True (HUD median after +0.052); S1: A7 False (after -0.686), max |F| on HUDs 4.4e-16 -> PASS
+
+controls: ALL PASS
+
+== K-ID: the kinematic identity D_kin = 2 lv - lr - lgb - log10 nu + c
+  HUD: max |D_kin - D_loader| 1.1e-04; vs HIW1's D r = 0.973, median offset -0.088
+  SPARC (canonical): r(D_kin, D) = 0.977, rms(D_kin - D) 0.037
+
+== the 13 (canonical): words per substitution and mode; r(F, D) on HUDs / SPARC
+   run  S0 (gS / loc)        S1 LAW (gS / loc)               S2 NEWTON (gS / loc)            r_HUD S0->S1   r_SP S0->S1   HUD med after S0 / S1 / S2
+   r3   S / S              F:A1,A2,A7 / F:A1,A2,A7         F:A1,A2,A3,A3b,A4 / F:A1,A2,A3,A3b,A4 +0.96->-0.01   +0.91->+0.10   +0.019 / -0.634 / +0.159
+        (x1 + 2.6058204) - ((x4 + ((2.941484 - x2) * 1.2675484)) / 0.6554734)
+   r4   S / S              F:A1,A2,A7 / F:A1,A2,A7         F:A2,A3,A3b,A4 / F:A2,A3,A3b,A4 +0.96->+0.01   +0.91->+0.11   +0.024 / -0.634 / +0.159
+        x2 * (((x1 + (-3.0272515 + (x4 * -1.5066246))) / x2) - -1.8937849)
+   r4   S / S              F:A1,A2,A7 / F:A1,A2,A7         F:A2,A3,A3b,A4 / F:A2,A3,A3b,A4 +0.98->+0.08   +0.90->+0.13   -0.010 / -0.622 / +0.091
+        (x2 + (x3 + x4)) * ((((x1 + ((x4 * -1.5166065) + -3.2414453)) / x2) - -1.9778498) * 0.42286235)
+   r4   S / S              F:A1,A2,A7 / F:A1,A2,A7         F:A2,A3,A3b,A4 / F:A2,A3,A3b,A4 +0.98->+0.09   +0.90->+0.14   -0.014 / -0.617 / +0.088
+        ((((((x4 * -1.5131321) + -3.2433999) + x1) / x2) - -1.9747485) * ((x4 + (x2 + x3)) + exp(x0))) * 0.40002263
+   r5   S / S              F:A1,A2,A7 / F:A1,A2,A7         F:A2,A3,A3b,A4 / F:A2,A3,A3b,A4 +0.97->+0.01   +0.92->+0.11   -0.008 / -0.634 / +0.078
+        (x7 / 0.59047866) + ((x4 * -0.45721924) + -0.8884181)
+   r5   S / S              F:A1,A2,A7 / F:A1,A2,A7         F:A1,A2,A3,A3b,A4 / F:A1,A2,A3,A3b,A4 +0.98->-0.27   +0.97->+0.10   -0.006 / -0.647 / +0.091
+        (((x7 / 0.5210377) + (x0 * -0.6042704)) + -1.5567219) - x5
+   r5   S / S              F:A1,A2,A7 / F:A1,A2,A7         F:A1,A2,A3,A3b,A4 / F:A1,A2,A3,A3b,A4 +0.98->-0.25   +0.98->+0.19   -0.007 / -0.647 / +0.078
+        ((x0 * -0.586658) + ((-1.5920043 - x5) + (x7 * 1.9684514))) / 1.0743185
+   r5   S / S              F:A1,A2,A7 / F:A1,A2,A7         F:A2,A3,A3b,A4 / F:A2,A3,A3b,A4 +0.98->-0.28   +0.97->+0.16   +0.002 / -0.637 / +0.105
+        (x7 / 0.5405662) + (((x0 * -0.6174619) + ((x3 * -0.12386766) - x5)) + -1.4501952)
+   r5   S / S              F:A1,A2,A7 / F:A1,A2,A7         F:A1,A2,A3,A3b,A4 / F:A1,A2,A3,A3b,A4 +0.98->-0.28   +0.97->+0.05   -0.005 / -0.637 / +0.102
+        ((x1 * x3) * -0.078370795) + (((x0 * -0.5842606) + (-1.4955646 - x5)) + (x7 / 0.52450556))
+   r5   S / S              F:A1,A2,A7 / F:A1,A2,A7         F:A1,A2,A3,A3b,A4 / F:A1,A2,A3,A3b,A4 +0.98->-0.28   +0.97->+0.09   -0.004 / -0.637 / +0.103
+        ((((x1 * -0.09604148) * square(x3)) + -1.498166) + ((x0 * -0.58821243) - x5)) + (x7 / 0.52711695)
+   r5   S / S              F:A1,A2,A7 / F:A1,A2,A7         F:A1,A2,A3,A3b,A4 / F:A1,A2,A3,A3b,A4 +0.98->-0.28   +0.97->+0.09   -0.002 / -0.637 / +0.104
+        (x7 / 0.52549756) + (exp(square(x3) * (x1 * -0.115236364)) + ((-2.5069666 - x5) + (x0 * -0.5930404)))
+   r5   S / S              F:A1,A2,A7 / F:A1,A2,A7         F:A2,A3,A3b,A4 / F:A2,A3,A3b,A4 +0.98->-0.29   +0.97->+0.11   -0.006 / -0.637 / +0.103
+        (x0 * -0.6128233) + (((x7 / 0.5163006) + (-2.5646741 - x5)) + exp((-0.083726205 * square(x3 * x1)) * exp(x6)))
+   r6   S / S              F:A1,A2,A7 / F:A1,A2,A7         F:A2,A3,A3b,A4 / F:A2,A3,A3b,A4 +0.97->-0.13   +0.90->+0.02   +0.017 / -0.647 / +0.165
+        (((x2 + x2) + x1) - (x4 * 1.5761441)) + -3.155026
+
+  survivors: S0 {'global S': 13, 'local multiplier': 13}; S1 {'global S': 0, 'local multiplier': 0}; S2 {'global S': 0, 'local multiplier': 0}
+
+WORD [canonical]: NO SURVIVOR WITHOUT MEASURED SPEED
+WORD [alt]: NOTHING TO REGRADE (0 of SR_LAW's alt expressions pass every criterion even with the measured speed)
+G10c stays FAILS / FAILS; no gate word changes.
