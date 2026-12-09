@@ -1,0 +1,51 @@
+DPS1 field build: RM-phi (first build on pulsars) and RM-v cold masses on PSR1's four halo-free rows. kappa = 1/2 FITTED. Adopts nothing.
+Blind: reads no pulsar measurement; no pulsar position is used here.
+RS: 0.550 .. 17.450 kpc, 341 points (RKZ2's grid: the PSR1 tables' own radial range)
+
+--- K0 (d): this lane's RM-phi code on RKZ3's committed mcm tables vs RKZ3's printed K(1.1) on mcm
+    canonical K(1.1) RM-phi on mcm 70.857 | RKZ3 70.86 | -0.0044%
+    alt       K(1.1) RM-phi on mcm 72.166 | RKZ3 72.17 | -0.0055%
+[PASS] K0 (d) RM-phi code reproduces RKZ3's mcm K(1.1) within 0.1 % (+ print rounding): max 0.0055%
+
+grid level f = 2.0: 380 x 332 cells; dR = 0.100 kpc to 20 kpc then x1.040; dz first 0.0050 kpc x1.030 (dz at z 0.1 / 1 / 5 kpc: 0.0078 / 0.0341 / 0.1542); box R, z to 3044 / 3046 kpc; dR at R0 0.100
+  R_Lian_F_Lia [canonical] AQUAL Picard it 15, last change 8.6e-10
+  R_Lian_F_Lia [alt] AQUAL Picard it 15, last change 9.2e-10
+[PASS] K0 (c) R_Lian_F_Lia: extended N, L_canonical, L_alt vs PSR1 committed tables at R0, z 0.2/0.5/1.0: max |rel diff| 0.00e+00
+    low           canonical at r = 8.11: M_b flux 1.650 | density 1.650 | M_c RM-v 2.498 | RM-phi 1.882 (1e10 Msun)
+    low           alt       at r = 8.11: M_b flux 1.650 | density 1.650 | M_c RM-v 2.780 | RM-phi 2.127 (1e10 Msun)
+[PASS] R_Lian_F_Lia: M_b by flux of N vs by density integration, r >= 2 kpc: max |rel diff| 0.18% (line 2 %)
+  R_Lian_F_Val [canonical] AQUAL Picard it 14, last change 7.4e-10
+  R_Lian_F_Val [alt] AQUAL Picard it 14, last change 7.8e-10
+[PASS] K0 (c) R_Lian_F_Val: extended N, L_canonical, L_alt vs PSR1 committed tables at R0, z 0.2/0.5/1.0: max |rel diff| 0.00e+00
+    middle lower  canonical at r = 8.11: M_b flux 2.984 | density 2.983 | M_c RM-v 2.907 | RM-phi 2.377 (1e10 Msun)
+    middle lower  alt       at r = 8.11: M_b flux 2.984 | density 2.983 | M_c RM-v 3.260 | RM-phi 2.706 (1e10 Msun)
+[PASS] R_Lian_F_Val: M_b by flux of N vs by density integration, r >= 2 kpc: max |rel diff| 0.09% (line 2 %)
+  R_APO_L_Lia [canonical] AQUAL Picard it 15, last change 3.9e-10
+  R_APO_L_Lia [alt] AQUAL Picard it 15, last change 5.0e-10
+[PASS] K0 (c) R_APO_L_Lia: extended N, L_canonical, L_alt vs PSR1 committed tables at R0, z 0.2/0.5/1.0: max |rel diff| 0.00e+00
+    middle upper  canonical at r = 8.11: M_b flux 3.060 | density 3.060 | M_c RM-v 3.558 | RM-phi 2.361 (1e10 Msun)
+    middle upper  alt       at r = 8.11: M_b flux 3.060 | density 3.060 | M_c RM-v 3.936 | RM-phi 2.690 (1e10 Msun)
+[PASS] R_APO_L_Lia: M_b by flux of N vs by density integration, r >= 2 kpc: max |rel diff| 0.03% (line 2 %)
+  R_APO_L_Val [canonical] AQUAL Picard it 14, last change 5.1e-10
+  R_APO_L_Val [alt] AQUAL Picard it 14, last change 5.6e-10
+[PASS] K0 (c) R_APO_L_Val: extended N, L_canonical, L_alt vs PSR1 committed tables at R0, z 0.2/0.5/1.0: max |rel diff| 0.00e+00
+    high          canonical at r = 8.11: M_b flux 4.247 | density 4.246 | M_c RM-v 3.779 | RM-phi 2.641 (1e10 Msun)
+    high          alt       at r = 8.11: M_b flux 4.247 | density 4.246 | M_c RM-v 4.201 | RM-phi 3.024 (1e10 Msun)
+[PASS] R_APO_L_Val: M_b by flux of N vs by density integration, r >= 2 kpc: max |rel diff| 0.03% (line 2 %)
+
+sha256:
+  66839a326e9d75ad973ab61b21cf059cda836c4cd98d134f8742c7b6bf780057  N__R_Lian_F_Lia_ext.npz
+  a1fe8e637c21a67fedaff6d53db4e9e9aec1af58bd6b790992aca8e8efcae868  L_canonical__R_Lian_F_Lia_ext.npz
+  8a16173648a57d8d53f7389225d707d93d7f95ba19a65450f43b70f9fc074284  L_alt__R_Lian_F_Lia_ext.npz
+  0914b9d18099420f30c6ace04d13d46bed703a72c1e024da60206dd94c5aecef  N__R_Lian_F_Val_ext.npz
+  c8ebdb75693db5516fdb4400e5efa07a96412c891bd1a8148efb9df0056eeebe  L_canonical__R_Lian_F_Val_ext.npz
+  a9b18da807e8346a1a9cc43bc8577553f9f3b6240d187d9d7860c501c38d0391  L_alt__R_Lian_F_Val_ext.npz
+  ea851f879f5d8b7f10104e58fec86b7f11b677c5eb058b3d251e7849e6440db4  N__R_APO_L_Lia_ext.npz
+  f9c75f78f177d7681ee848d3029894446856afa30f18a89b8466214bef9f359b  L_canonical__R_APO_L_Lia_ext.npz
+  4e3c2de9ca35c429f8cd95997682ce7d62d74a161bf9ce6393eb31f9f0c39f15  L_alt__R_APO_L_Lia_ext.npz
+  cade9e3bb2714d98ae9728b87d4c269e72d3ef0a53e57fcaa5ab0a5fd22bcbc6  N__R_APO_L_Val_ext.npz
+  d7e438cd3eb3b60e193f95c552a0ecca16b0efa10bca8f5131ea0f51eb8d1b62  L_canonical__R_APO_L_Val_ext.npz
+  0cec56b13157b014477c761e1f657c723dd1b9bb79ed01e272d92899abf92c54  L_alt__R_APO_L_Val_ext.npz
+  e29c223ff90f4c03473343925140abfe0768b569dcd364e33cfb010381bce192  dps1_cold_mass.json
+
+9 / 9 checks pass; 38 s
