@@ -65,3 +65,18 @@ per footing is then read straight from criteria section 3, with no reading rule.
 
 **Post hoc, information only (does not change any word):** each passing point is rerun with mask seeds 1-5 in place of
 20261209, to show how much of the pass is the mask's realisation. It reports the fraction of seeds that still pass.
+
+## D4 (written AFTER D3's first passes were seen; post hoc, INFORMATION ONLY, changes no word)
+
+**What was seen.** D3 finds canonical G2R passes at L = k12 (e.g. 0.6|1.3|k12, which passes under all five mask seeds).
+JGS1's class words put G1 (Cassini, Park) PASSES only from k13 (6.49 kAU; Q2 0.457 / 0.604 x Park) upward; at k12 it
+reads 1.19 / 1.42 x Park. The frozen L grid skipped k13-k15, so whether G1 and G2R can pass jointly is decided off the
+grid.
+
+**Information run (`vsg1_d4.py`, post hoc):**
+- Part G's f x E grid at L in {k13, k14, k15}, both footings, with JGS1's bins chi2.
+- S4 / EXT at every chi2-passing point, with the five-seed mask check on any pass.
+- JGS1's G1, G3 and G6 class words at the same lengths, printed beside. G6 (Pal 4) FAILS at every length below 21.68 /
+  22.85 pc, so a joint G1 + G2R point there trades G6, as RGT2 found for the Gaussian filter.
+
+This changes no frozen word; it is reported as information.
