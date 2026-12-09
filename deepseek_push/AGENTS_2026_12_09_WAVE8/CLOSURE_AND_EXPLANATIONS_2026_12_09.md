@@ -146,5 +146,8 @@ the raw data stand at -0.507 and the radius pass was our own construction artefa
 are now: the screen shape (G2, confirmed in a second grammar), the free charge (G0b), the cluster
 charge deficit (G11a/G13a), and the raw 105 anomaly (G10c). The closure explanation's taxonomy
 holds; its G10c section is corrected. **Claude's audits are not sabotage — they caught a false
-positive in our own RHI lane.** The next data that would decide G10c are the raw resolved cubes
-(AGC 114905's VLA visibilities or Gault+2021's C-band cube), not another radius convention.
+positive in our own RHI lane.** The raw VLA cube of AGC 114905 has now been imaged (RAW_CUBE; C-dominated, NRAO's pipeline
+flagged nearly all the D-config target data); at the measured tilt i = 25 +/- 4 deg and V = 23.7 km/s
+the offset is -0.837/-0.876, and the face-on escape would need V = 55-58 km/s (2.3-2.4x the measured
+curve). Frozen word: CONFIRMS THE CENTRAL TILT. The next data are the 105's measured inclinations,
+not another radius convention.
