@@ -1,0 +1,37 @@
+K0: LCU1_R1_NFW_HUD -0.6616 -> PASS; LAW2_HUD_canonical -0.5066 -> PASS; LAW2_HUD_alt -0.5449 -> PASS; predict_gen_equals_LCU1 +0 -> PASS
+
+G10c on LAW2's measured rows (LCU1's grade; words FITS / FAILS LOW / FAILS HIGH / NO VERDICT):
+  SFDM             HUD -0.519 FAILS LOW; FRIDA -0.367 FAILS LOW; SPARC R5 -0.040 NO VERDICT; AGC 114905 Delta -1.014 (2s 0.40) -> G10c FAILS
+  EG               HUD -0.570 FAILS LOW; FRIDA -0.416 FAILS LOW; SPARC R5 -0.083 NO VERDICT; AGC 114905 Delta -1.064 (2s 0.40) -> G10c FAILS
+  MOG              HUD +0.126 NO VERDICT; FRIDA +0.296 FAILS HIGH; SPARC R5 +0.331 FAILS HIGH; AGC 114905 Delta -0.407 (2s 0.40) -> G10c FAILS
+  formB_canonical  HUD -0.507 FAILS LOW; FRIDA -0.346 FAILS LOW; SPARC R5 -0.003 FITS; AGC 114905 Delta -0.996 (2s 0.40) -> G10c FAILS
+  formB_alt        HUD -0.545 FAILS LOW; FRIDA -0.384 FAILS LOW; SPARC R5 -0.040 NO VERDICT; AGC 114905 Delta -1.033 (2s 0.40) -> G10c FAILS
+  SIDM R1: HUD -0.554 FAILS LOW; FRIDA -0.378 FAILS LOW; SPARC R5 -0.024 FITS; AGC 114905 V_c 2.5/50/97.5 % 65.0/75.3/87.6 km/s (23.7 inside: False); no-core-solution draws 37
+  SIDM R2: HUD -0.524 FAILS LOW; FRIDA -0.356 FAILS LOW; SPARC R5 -0.034 NO VERDICT; AGC 114905 V_c 2.5/50/97.5 % 61.7/75.3/92.3 km/s (23.7 inside: False); no-core-solution draws 38
+  SIDM R3: HUD -0.534 FAILS LOW; FRIDA -0.374 FAILS LOW; SPARC R5 -0.061 NO VERDICT; AGC 114905 V_c 2.5/50/97.5 % 62.0/76.8/96.6 km/s (23.7 inside: False); no-core-solution draws 32
+  SIDM R4: HUD -0.546 FAILS LOW; FRIDA -0.356 FAILS LOW; SPARC R5 +0.011 FITS; AGC 114905 V_c 2.5/50/97.5 % 59.0/78.1/112.9 km/s (23.7 inside: False); no-core-solution draws 45
+  SIDM -> G10c FAILS
+  FDM R1: HUD -0.554 FAILS LOW; FRIDA -0.378 FAILS LOW; SPARC R5 -0.054 NO VERDICT; AGC 114905 V_c 2.5/50/97.5 % 65.0/75.3/87.6 km/s (23.7 inside: False); no-core-solution draws 0
+  FDM R2: HUD -0.524 FAILS LOW; FRIDA -0.356 FAILS LOW; SPARC R5 -0.049 NO VERDICT; AGC 114905 V_c 2.5/50/97.5 % 61.7/75.3/92.3 km/s (23.7 inside: False); no-core-solution draws 0
+  FDM R3: HUD -0.534 FAILS LOW; FRIDA -0.374 FAILS LOW; SPARC R5 -0.089 NO VERDICT; AGC 114905 V_c 2.5/50/97.5 % 62.0/76.8/96.9 km/s (23.7 inside: False); no-core-solution draws 0
+  FDM R4: HUD -0.558 FAILS LOW; FRIDA -0.357 FAILS LOW; SPARC R5 -0.006 FITS; AGC 114905 V_c 2.5/50/97.5 % 59.0/78.1/118.9 km/s (23.7 inside: False); no-core-solution draws 0
+  FDM -> G10c FAILS
+  SIDM (R1 median halo) at the HUDs: median r1 7.50 kpc, core r0 1.22 kpc, measured R 8.22 kpc; R < r1 for 40%
+  FDM soliton r_c at the HUDs: median 0.429 kpc; R > 3 r_c for 100% (NFW mass there, as frozen)
+
+MUTATE (a) SFDM a0 x 0: HUD median +0.2944 vs Newton +0.2944; moves > 0.3 dex: True
+MUTATE (b) SIDM sigma/m -> 0 vs NFW, same draws: max |d log g| 1.8e-15
+MUTATE (c) MOG alpha 0: HUD median +0.2944 vs Newton +0.2944
+
+G10a: PD1 / QX8's SPARC grader (175 galaxies, Upsilon refit, pooled weighted rms; line 0.0660):
+  K0 form B canonical with QX8's exact-field table: rms 0.05605 vs PD1 L0 0.05605 -> PASS; form B algebraic (like for like) rms 0.05409 mean +0.0005
+  K0 form B alt with QX8's exact-field table: rms 0.05583 vs PD1 L0 0.05583 -> PASS; form B algebraic (like for like) rms 0.05372 mean -0.0026
+  SFDM           rms 0.0553 mean -0.0029 -> PASSES
+  EG             rms 0.0960 mean -0.0345 -> FAILS
+  MOG            rms 0.1328 mean +0.0257 -> FAILS
+  SIDM           rms 0.1275 mean -0.0291 -> FAILS
+  LCDM_NFW_twin  rms 0.1535 mean -0.0594 -> FAILS
+
+K1: MOG_shell_point_limit_maxrel 0.0006479286091909398; SFDM_a0 {"value": 8.6600529214719e-11, "paper": 8.7e-11, "pass_": true}; EG_aM {"value": 1.1334880538543564e-10, "quoted": 1.13e-10, "pass_": true}; MOG_Ginf_over_G {"value": 9.89, "paper": 9.89, "range_kpc": 23.809523809523807, "pass_": 1.0}; FDM_rc_1e9 {"value": 1.6, "paper": 1.6, "pass_": true}; SIDM_continuity {"mass_rel": 4.069695388464467e-07, "rho_rel": 6.661338147750939e-16, "r1_kpc": [6.003496730482594, 10.010510114186818], "r0_kpc": [0.976491; EG_point_closed_form {"max_rel": 8.881784197001252e-16, "pass_": true}
+
+Analytic rows: G1_MOG {"tidal_newton": 9.830686383550689e-31, "tidal_mog": 1.0291292673221286e-30, "anomalous": 4.6060628967059695e-32, "line": 5.2e-27, "sun_yukawa_acc": 1.092885286; G3_MOG {"max_frac_anomaly": 1.7763568394002505e-15, "band": 2.5e-05, "word": "PASSES"}; G2_MOG {"gamma_v_minus_1": 3.68594044175552e-11, "word": "FAILS (Newtonian)"}; G2_EG_as_isolated {"gN": 2.223781319608915e-11, "gamma_v": 1.8049045002756898, "note": "beside only: EG's stated validity excludes non-isolated systems"}; G6_MOG {"frac_anomaly": 3.834502354926883e-05, "word": "PASSES"}; G6_EG_as_isolated {"gN": 8.533667520145499e-13, "boost": 12.52499151986276, "note": "beside only"}
