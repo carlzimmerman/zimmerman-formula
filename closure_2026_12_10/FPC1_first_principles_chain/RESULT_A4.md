@@ -71,3 +71,20 @@ Closes: SPINE3's family F1 (OPEN) — the local conservation of the khronon char
 dilution a^-3 of the charge (CHAIN link 8, P9) and the clock sector's zero stress on the expanding background stay
 cited steps (QX17B, A1). The step from stationarity of the action to EL = 0 is ELV1's (S2b), not redone. kappa, 5.41
 and L* are untouched; nothing here fixes any of them.
+
+
+## ERRATUM 2026-12-10 (forward, append-only): the tilt sign of the C5 clock composite
+
+Carl's decision (2026-12-10): `closure_2026_12_10/CARLS_DECISION_2026-12-10_ZBS2_TILT_SIGN_ERRATUM.md`. Nothing above is edited.
+
+Addendum A4 took its composite from ZBS2; the C5 composite is psi = -ln Q = Phi - xi_t + |grad xi|^2/2 (QX17's Q with tau = t + xi; FPC1 A6 Part A),
+not Phi - xi_t - |grad xi|^2/2. The tilt term of ZBS2's own criteria, -(1/2) Pi |grad xi|^2, was folded into psi with
+the wrong sign in `zbs2_q1.py` (line 67 and the 3+1 `psi3`). With the corrected composite the khronon charge moves with
+v = -grad xi (the leaf normal), its conservation law reads d_t N + div(-grad xi N) = 0, and a positive charge falls into
+wells (Jeans scale mu_K). With the slipped composite a positive charge would repel itself. Form B's own reductions
+(FLH1, JSS1, SMF1: theta_t + theta_x^2/2 + Phi) already carry the correct sign, and every dust dispersion on the
+record is the attractive one. Source: `closure_2026_12_10/FPC1_first_principles_chain/RESULT_A6.md`, `FPC1_A6.lean`
+(`dust_euler`, `xi_conservation_covariant`, `jeans_iff_sq_plus`). No graded number found depends on the sign. Changes
+no gate word; kappa = 1/2, 5.41 and L* stay FITTED.
+
+What stands here: every theorem of `FPC1_A4.lean` is a true identity of the Lagrangian as ZBS2 wrote it (C1 is the (s_t, s_q) = (-1, -1) case of A6's `xi_EL_general`). What changes: C1 and C3 are identities of the slipped Lagrangian and must not be read as the physical conservation law; the covariant statement is A6's `xi_conservation_covariant`. A4's twin A4-M1 (flux -xi_x N) fails for the slipped Lagrangian, as recorded, and is the correct flux for the covariant one. C4 (why SPINE3's jet proof left a residual) is unaffected.

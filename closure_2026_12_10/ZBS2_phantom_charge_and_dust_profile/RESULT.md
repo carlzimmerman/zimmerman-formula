@@ -73,3 +73,20 @@ gives +1 and v3s gives -1. The MUTATE fails for both signs, so this choice canno
 - No FLD1 / CSD1 profile was needed and none was computed.
 
 Information only. Adopts nothing. Changes no gate word: G0b FAILS / FAILS stays until Carl's dated decision.
+
+
+## ERRATUM 2026-12-10 (forward, append-only): the tilt sign of the C5 clock composite
+
+Carl's decision (2026-12-10): `closure_2026_12_10/CARLS_DECISION_2026-12-10_ZBS2_TILT_SIGN_ERRATUM.md`. Nothing above is edited.
+
+In this lane's section 1 and in `zbs2_q1.py`, the C5 composite is psi = -ln Q = Phi - xi_t + |grad xi|^2/2 (QX17's Q with tau = t + xi; FPC1 A6 Part A),
+not Phi - xi_t - |grad xi|^2/2. The tilt term of ZBS2's own criteria, -(1/2) Pi |grad xi|^2, was folded into psi with
+the wrong sign in `zbs2_q1.py` (line 67 and the 3+1 `psi3`). With the corrected composite the khronon charge moves with
+v = -grad xi (the leaf normal), its conservation law reads d_t N + div(-grad xi N) = 0, and a positive charge falls into
+wells (Jeans scale mu_K). With the slipped composite a positive charge would repel itself. Form B's own reductions
+(FLH1, JSS1, SMF1: theta_t + theta_x^2/2 + Phi) already carry the correct sign, and every dust dispersion on the
+record is the attractive one. Source: `closure_2026_12_10/FPC1_first_principles_chain/RESULT_A6.md`, `FPC1_A6.lean`
+(`dust_euler`, `xi_conservation_covariant`, `jeans_iff_sq_plus`). No graded number found depends on the sign. Changes
+no gate word; kappa = 1/2, 5.41 and L* stay FITTED.
+
+What stands here: the Q1 identities (Lap Phi = K (rho_b + N); law part of N = the phantom on the chi equation) hold for either sign, so the Q1 word is unchanged. What changes: the composite and the flux as written (psi, and J = +grad xi N) are the slipped ones; the covariant ones are psi = Phi - xi_t + |grad xi|^2/2 and J = -grad xi N. The script is left as run.
