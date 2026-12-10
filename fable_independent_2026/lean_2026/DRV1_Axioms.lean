@@ -1,6 +1,6 @@
 import DRV1
 
-/-! DRV1 axiom audit (with addenda A1, A2, A3 and A4): one `#print axioms` line per theorem of the DRV1 library (list generated from the environment). -/
+/-! DRV1 axiom audit (with addenda A1, A2, A3, A4 and A5): one `#print axioms` line per theorem of the DRV1 library (list generated from the environment). -/
 
 #print axioms DRV1.Background.a_pos
 #print axioms DRV1.Background.a_zero
@@ -281,3 +281,15 @@ import DRV1
 #print axioms DRV1.gN_multipole
 #print axioms DRV1.phantom_remainder_decay
 #print axioms DRV1.growth_class_unique
+#print axioms DRV1.null_no_go
+#print axioms DRV1.gN_ne_zero_far
+#print axioms DRV1.newtonPot_zero_monopole
+#print axioms DRV1.k2loc_integrable
+#print axioms DRV1.phiW_pointwise
+#print axioms DRV1.phiW_integrable
+#print axioms DRV1.kEps_fderiv
+#print axioms DRV1.lap3_C1
+#print axioms DRV1.convK_lap
+#print axioms DRV1.grad_kernel_identity
+#print axioms DRV1.k2loc_neg
+#print axioms DRV1.phiW_weak

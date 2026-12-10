@@ -131,3 +131,17 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
   (harness code unchanged); it was removed and the script re-run; both runs MATCH.
 - **A4-D4. Regression R5** uses two point masses, outside Q3's continuity hypothesis; it illustrates the orders only.
 
+## A5
+
+- **A5-D1. The requested routes were not taken.** Correction C1, recorded in the criteria before any proof, shows
+  that neither the sharpened r^-4 bound (route 1) nor the conditional limit over balls (route 2) is needed for
+  existence. A5 instead proves the absolute convergence (Z3) and the weak equation (Z4) of the vector-form
+  potential directly.
+- **A5-D2. The criteria's Z1 line.** The first draft of Z1's sentence carried a garbled fragment, which was removed
+  by a one-line edit before the criteria commit; the committed text is the scored one.
+- **A5-D3. Test functions.** Z4 uses psi C^3 with compact support (C^3 so that lap psi is C^1 for the
+  differentiation step); this is weaker than the C-infinity test functions of distribution theory, so it is a
+  stronger statement.
+- **A5-D4. Script docstring.** As A3-D4 and A4-D3: a leftover copy of A4's docstring was removed and the script
+  re-run; both runs MATCH.
+

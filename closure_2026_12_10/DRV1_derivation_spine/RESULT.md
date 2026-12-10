@@ -1,5 +1,35 @@
 # DRV1 result: SPINE PARTIAL. kappa, X and L* are POSTULATE-FITTED
 
+**Addendum A5 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A5.md`, origin 3960557cbb): SPINE PARTIAL.
+The second solve is CLOSED in the weak sense for every continuous W = O(abs(x)^-3) (Z3, Z4), and a classical C^2
+second solve is shown NOT to exist (Z1). S10c-disc stays PROVED (PARTIAL): the QUMOND assembly needs a smooth
+monopole, because A4's W is singular at x = 0. Counts unchanged: 26 PROVED, 5 PROVED (PARTIAL), 2 POSTULATE,
+1 POSTULATE-FITTED.**
+- Corrections recorded before any proof: (C1) decay was not the obstruction. W = O(abs(x)^-3) gives an absolutely
+  convergent vector-form potential, and even a scalar source O(r^-3) has a convergent Newton potential; the log
+  divergence at r^-3 is the total charge, which sets the potential's decay rate, not its existence. Neither the
+  sharpened r^-4 bound nor the conditional (zero-monopole) limit is needed for existence. (C2) The point-mass split
+  is singular at x = 0. (C3) For rho >= 0 with M > 0, g_N always has a null (the minimum of u), where V grows like
+  sqrt(a0 abs(x - x0)).
+- Z1 (`null_no_go`): at the isotropic null g_N = -c x, no potential that is C^2 at the null has gradient -V(g_N)
+  at every other point. So the second solve is read weakly.
+- Z2 (`newtonPot_zero_monopole`): zero total mass gives abs(x) u(x) -> 0 (with mass M the limit is -G M).
+- Z3 (`phiW_integrable`): Phi_W(x) = (1/4 pi) integral W(y).(x - y)/abs(x - y)^3 dy converges absolutely at every
+  x for W continuous with abs(W(y)) <= C/(1 + abs(y))^3.
+- Z4 (`grad_kernel_identity`, `phiW_weak`): integral Phi_W lap psi = -integral W . grad psi for every psi C^3 with
+  compact support. The route: K * lap psi = -4 pi psi (A3), differentiated along v; integration by parts against
+  the regularized kernel; eps -> 0 by dominated convergence with the dominator abs(v) abs(t)^-2 abs(lap psi);
+  then Fubini, with the product integrability from the convolution-integrand lemma.
+- Z5 (`gN_ne_zero_far`): g_N != 0 for abs(x) >= 2R and abs(x)^2 > 603 abs(G) (int abs(rho)) R^2/(G M).
+- Residual: the QUMOND assembly (A4's W = V(g_N) - V(g_pm) is singular at x = 0; a smooth monopole V(g_s) =
+  -grad Phi_s and the continuity of g_N are not formalized), AQUAL existence, densities without compact support.
+- Hygiene: module DRV1/Solve2.lean (12 theorems); `lake build DRV1` passes (LEAN_NUM_THREADS=2, peak RSS 3.14 GB);
+  291 of 291 theorems show only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`. MUTATE
+  (`drv1_a5_mutate.out`): control + M1 (nonzero monopole in Z2) + M2 (the linear field in Z1), each fails exactly
+  its predicted theorem. Regressions (`drv1_a5_regress.out`): f(t)/t ~ t^(-1/2) at the null; zero- versus
+  nonzero-mass decay; Phi_W from its integral equals the known potential for a radial W to 1e-8: ALL PASS.
+- Constants unchanged: kappa = 1/2, X = 5.41, L* POSTULATE-FITTED. Adopts nothing; changes no gate word.
+
 **Addendum A4 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A4.md`, origin d68da9d1c2): SPINE PARTIAL.
 QUMOND's second solve is split without Riesz transforms into an exact monopole and a remainder that decays like
 abs(x)^-3 (Q1-Q5 PROVED); the remainder's potential is not yet constructed (residuals R1, R2, R3, R4 open), so
