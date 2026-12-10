@@ -31,3 +31,29 @@ Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate 
   the planted claims. In DJN1.lean, `#check` with full names shows only FPC1A6.dt / dx are taken from FPC1A6.
 - J11 (cross-check). BHS1's Ecal is minus our N (r^2 factor aside) at its clock-rate normalisation; with a clock rate c,
   N + Ecal = c mu^2/K (planar). Reported in RESULT.md; no sign difference in the four EL equations.
+
+## Addendum A1 (2026-12-10)
+
+- J12 (convention). A1 uses the criteria's single symbol K in both the cold term and Phi_x^2/(2K) (K = 4 pi G folded);
+  DJN1 kept G separate. Bridge: `Lm_const_eq` (hypothesis K = 4 pi G) shows `Lm K (fun _ => mu^2) W = Lrec K mu G W`,
+  and `bridge_EL` the four EL expressions coincide. T3's H and F are proved exactly as frozen (Phi_x^2/(2K),
+  Phi_x Phi_t/K); no further bridge is needed.
+- J13 (stiffness hypotheses). m is assumed nowhere zero and differentiable everywhere (`hm`, `hm1`), not only "where
+  one divides": the theta-slot partial and every EL expression are taken at all points, so the Lagrangian must be
+  differentiable along every slot everywhere. Physically m = mu^2 > 0. W differentiable everywhere (`hW`).
+- J14 (shell locations). T1 uses EL_rho, EL_theta at the event; T2's gradient and T4 use EL_rho / EL_P on a
+  neighbourhood of the event along x (derivatives), EL_Phi at the event. `held_lock_m` and `eom_held` are stated on
+  any open set (the criteria's box is a case); `held_theta_const` on an open box (it needs a connected x-slice).
+- J15 (T3). Needs SmF f, rho_b smooth (`Sm f.rhob`; only its t-derivative enters), hm, hm1, hW. K != 0 is not a
+  hypothesis: Lean reads 1/K with 1/0 = 0 on both sides, so the identity holds formally for every K; it is meaningful
+  for K != 0.
+- J16 (T4). `eom` needs W1 differentiable (W2 = W''), K != 0. `helmholtz` is stated for m = mu^2 constant with
+  mu != 0, uses EL_P near the event and EL_rho at the event, and does not need EL_Phi or K != 0.
+- J17 (T5). F is assumed to have a derivative at every point of [a, b] (endpoints included) with F' continuous on
+  [a, b]; g continuous on [a, b]. Free fall at x_e is S_x(t, x_e) = 0 at that one point. The weighted form is stated
+  for functions of r with the positivity condition written out: r^2 rho + 2 r P + r^2 P' >= 0.
+- J18 (sympy T4). In `djn1_a1_check.py` the T4 kinematic part (d_x(v_t + v v_x) = S_xx - Phi_xx) and the Helmholtz
+  form are symbolic; the on-shell step substitutes S_xx = W'' P_x and Phi_xx = K (rho_b + N) by hand (bookkeeping).
+- J19 (numbers). The mu values are the criteria's (17 and 198 are rounded; the OSP2 table reads 17.02 and 198.25).
+  The KiDS (1.00 / 0.765) and SPARC (7.08 / 5.62) pairs are printed as pairs at OSP2 RESULT.md:25-26; which footing
+  each entry belongs to was not verified here, so they are labelled first / second of the pair.

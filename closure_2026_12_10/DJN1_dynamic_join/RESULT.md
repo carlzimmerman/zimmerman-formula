@@ -91,3 +91,13 @@ the covariant action to it is cited (JSS1), not proved; they say that no time de
 cold term's gradient, that a falling zone is empty and a held zone's charge is frozen, so the law can switch on in a
 region only by charge flowing in with a clock that moves and is not falling; they do not say what a forming galaxy
 does; rule 6 stays an input; kappa = 1/2, 5.41 and L* stay FITTED.
+
+## Addendum A1 (2026-12-10)
+
+Criteria `FROZEN_CRITERIA_A1.md` (18059a0b7e). Words: **JOIN EQUATIONS PROVED**; **CLOCK-TIME STIFFNESS = TIME-ONLY
+SWITCH (PROVED on held zones; the record's closure of time-only switches CITED)**. Full result in `RESULT_A1.md`:
+`DJN1_A1.lean` (38 declarations, standard axioms only, 0 sorryAx) gives, with the stiffness written as m(theta), the
+charge source -m'(theta) S^2/(2K) (T1), the held-zone switch (T2), the energy identity H_t + F_x = Phi d_t rho_b on
+shell (T3), the join's equation of motion d_x(v_t + v v_x) = -K (rho_b + rho) + (W'' - K) P_x (T4) and the supply
+bound (T5); the four twins fail. `Lm_const_eq` bridges to this file's `Lrec`. Departures J12-J19 below.
+Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED.
