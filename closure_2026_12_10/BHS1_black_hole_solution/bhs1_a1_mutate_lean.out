@@ -1,0 +1,50 @@
+BHS1_A1_MUTATE.lean:8:73: error: linarith failed to find a contradiction
+a0 s : ℝ
+ha : 0 < a0
+hs : 0 ≤ s
+a✝ : a0 ≤ s
+⊢ False
+failed
+BHS1_A1_MUTATE.lean:13:24: error: linarith failed to find a contradiction
+case h1
+a0 g r GM : ℝ
+ha : 0 < a0
+hg : 0 < g
+hr : r ≠ 0
+hlaw : g ^ 2 * r ^ 2 = (a0 + g) * GM
+a✝ : g * a0 * r ^ 2 < (a0 + g) * 0
+⊢ False
+failed
+BHS1_A1_MUTATE.lean:17:22: error: linarith failed to find a contradiction
+case h1
+GM r w : ℝ
+hr : r ≠ 0
+hE : -(GM * 2) + r * w ^ 2 = r * 2 * 0
+a✝ : r * w ^ 2 < GM
+⊢ False
+failed
+BHS1_A1_MUTATE.lean:21:2: error: linarith failed to find a contradiction
+case h1
+D rt : ℝ
+hrt : 0 < rt
+a✝ : D < 0
+⊢ False
+failed
+BHS1_A1_MUTATE.lean:34:2: error: linarith failed to find a contradiction
+c s1 : ℝ
+mf : ℝ → ℝ
+hc : 0 < c
+hs1 : 0 < s1
+hs1c : s1 < 2 * c
+hdrain : ∀ (s : ℝ), 0 < s → s ≤ s1 → mf s1 - mf s ≥ c * (s1 ^ 3 - s ^ 3)
+hbound : ∀ (s : ℝ), 0 < s → s ≤ s1 → |mf s| ≤ s ^ 4
+h1 : mf s1 - mf (s1 / 2) ≥ c * (s1 ^ 3 - (s1 / 2) ^ 3)
+h2 : |mf s1| ≤ s1 ^ 4
+h3 : |mf (s1 / 2)| ≤ (s1 / 2) ^ 4
+a1 : mf s1 ≤ |mf s1|
+a2 : -|mf (s1 / 2)| ≤ mf (s1 / 2)
+key : c * (7 / 8 * s1 ^ 3) ≤ 17 / 16 * s1 ^ 4
+hpos : 0 < s1 ^ 3
+⊢ False
+failed
+exit 1

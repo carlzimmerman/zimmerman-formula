@@ -31,3 +31,32 @@
   by dsolve.
 - **D12 (C != 0 universal horizon).** The statement that u_t = 0 needs r -> 0 in the accreting branch is hand algebra in
   the test-field limit (fixed Schwarzschild), not a solved branch.
+
+## Addendum A1 (criteria origin b645a62a47)
+
+- **D13 (scan versions).** Three earlier versions of `bhs1_a1_scan.py` were killed before finishing. (i) State (m, w)
+  with p = m/r^2: cancellation (1 - p ~ r^2), and the "saturation" seen was the 1e-9 tolerance. (ii) and (iii) State
+  tau = 1 - p, but with the inverse sigma = (1 - tau)/tau, which is right only for p > 0 (fixed: sigma = p/(1 - |p|),
+  the odd law), and with an exact-zero saturation event that p -> -1 approaches only asymptotically, so the solver
+  stalled. No number from (i)-(iii) is used. The frozen method said rtol 1e-10; the run used Radau rtol 1e-9, atol 1e-30.
+- **D14 (F range).** The frozen plan scanned "over decades". The run used F = 1e-2 to 10 (13 values, 5 launch speeds).
+  Below 1e-2 the system is stiff by 1/r_C^2 (> 1e5) and the law branch is a centre (oscillatory), not an attractor.
+  Small F is covered only by the theorem.
+- **D15 (event threshold).** Saturation is declared at |p| within 1e-7 of 1. The 4 'solver step' outcomes have
+  w^2 r = 1e-13 to 5e-8 at the stop; they are classed as the clock halting (w -> 0).
+- **D16 (extension).** The two runs regular at r_C/1e3 were continued to 1e-8 r_M in `bhs1_a1_extend.py` (not frozen).
+  Both saturate at 0.366 r_M.
+- **D17 (stiffness).** gamma_L F(Pi) is not in the A1 reduction. The NO-GO's two inputs (Pi = 0 in a free zone at
+  mu_K = 0; |P| < a0/K as W's domain) are argued, not computed.
+- **D18 (C != 0 proof).** Lean proves the algebraic core (`drain_saturates`). The inputs are argued by hand:
+  - w^2 <= C1/r on a region with sigma > 0 (from (w^2/2)' = sigma - Phi' with Phi' = (1 + m)/r^2);
+  - m >= (8 pi F/3) r^{3/2}/sqrt(C1);
+  - for a regular centre, m(0) = 0 and m' > 0 give m > 0, hence sigma > 0.
+
+  The branch with m' < 0 (C/w > 0) has m < 0 everywhere, i.e. no law zone; it is not a join.
+- **D19 (hole).** The horizon flux bound uses the weak-field P-flux law at r_h, where the field is strong. It is an
+  order-of-magnitude statement.
+- **D20 (scope).** Point mass only. An extended regular baryon distribution makes it worse (w is bounded at a regular
+  centre); argued, not run. mu_K > 0 not run (FPC1 A5).
+- **D21 (item 2).** No forced radius exists, so the Sun / binary / galaxy / satellite comparison gives r_M for
+  reference only.

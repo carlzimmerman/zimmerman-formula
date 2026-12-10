@@ -19,3 +19,12 @@ import BHS1
 #print axioms BHS1.rM_unit
 #print axioms BHS1.strong_field_bounds
 #print axioms BHS1.weak_aqual
+#print axioms BHS1.flux_vanishes
+#print axioms BHS1.Jp_bound
+#print axioms BHS1.Jp_pos
+#print axioms BHS1.no_join
+#print axioms BHS1.junction_flux
+#print axioms BHS1.k0_painleve
+#print axioms BHS1.k0_speed
+#print axioms BHS1.sigma_of_p
+#print axioms BHS1.drain_saturates
