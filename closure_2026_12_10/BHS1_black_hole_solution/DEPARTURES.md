@@ -60,3 +60,27 @@
   centre); argued, not run. mu_K > 0 not run (FPC1 A5).
 - **D21 (item 2).** No forced radius exists, so the Sun / binary / galaxy / satellite comparison gives r_M for
   reference only.
+
+## Addendum A2 (moving and cosmological junctions)
+
+- **D22 (A1's interface condition).** A1 imposed continuity of r^2 P and Phi' at a falling/held interface
+  (FROZEN_CRITERIA_A1 section 2). The weak form of (A) does not force this where the clock stops (u = 0): there P may
+  jump, i.e. a phantom shell is allowed. A2 therefore reports two classes, declared in its criteria. A1's NO holds in
+  the Lipschitz class (L). In the weak class (W) the static join exists with a free R. A1's files are not edited; this
+  is an erratum candidate for A1's word.
+- **D23 (E_inf cancellation).** The first `bhs1_a2.py` run summed Phi(r_j) and the integral of sigma_f, whose +-m/r
+  parts cancel. At h = 6e-6 this gave E_inf > 0 for r_j > 1.15 r_0, from cancellation error. A direct check showed
+  E_inf < 0 there. The script now uses the exact rearrangement E_inf = -1/r_j - h^2 r_j^2/2 + Int (sigma_f - p), and
+  only the fixed run is reported.
+- **D24 (Lambda scan range).** The first run scanned r_j to 1.6 r_0 and the window reached the edge. It was extended to
+  20 r_0, and the window again reaches the edge. The upper limit is physical (weak field fails as r -> c/H); it is not
+  computed.
+- **D25 (guess).** The by-hand guess put GM/v^2 for the Sun at 6.5 AU; it is 0.0065 AU.
+- **D26 (moving body, class W).** The flowing exterior is computed as a spherical proxy (radial clock flow with
+  E_inf = v^2/2). The 3-D uniform-drift exterior with shells is not solved: OPEN.
+- **D27 (Lean).** `shell_K2_density`: a redundant `ring` was removed after the first compile. Unused-hypothesis
+  warnings (`held_law_gauss`, `junction_sign`) are left.
+- **D28 (drift launch).** The drift ODE is launched on the local regular power law; s comes from the measured local
+  tail exponent k at r = 1e-5 r_M. M-b reuses the same code with c = 1.
+- **D29 (code).** The O section of `bhs1_a2.py` sets its lower bound twice. The second line, m^2 + m >= R2^2, is the
+  one used; the first is dead code.

@@ -28,3 +28,16 @@ import BHS1
 #print axioms BHS1.k0_speed
 #print axioms BHS1.sigma_of_p
 #print axioms BHS1.drain_saturates
+#print axioms BHS1.drift_uniform_needs_flat
+#print axioms BHS1.drift_deep
+#print axioms BHS1.drift_core
+#print axioms BHS1.coulomb_eikonal
+#print axioms BHS1.Hf_strictMono_nonneg
+#print axioms BHS1.shell_K2_density
+#print axioms BHS1.held_law_gauss
+#print axioms BHS1.lambda_zero_accel
+#print axioms BHS1.Hf_zero
+#print axioms BHS1.deep_peak
+#print axioms BHS1.junction_sign
+#print axioms BHS1.sigmaP_ge_one
+#print axioms BHS1.Einf_neg_of_m_nonpos
