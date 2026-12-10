@@ -1,0 +1,15 @@
+# FPC1 A9 (EX) MUTATE twins: each must FAIL to compile (nonzero exit, error lines).
+# Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+# command: LEAN_PATH=<tmp>:$(lake env printenv LEAN_PATH) lean <lane>/mutate/FPC1_A9_MUTATE_M<i>.lean
+## E-M1
+mutate/FPC1_A9_MUTATE_M1.lean:12:69: error: unsolved goals
+⊢ phiOf 1 1 0 (fun x => 1) 2 = 0
+exit 1 -> FAILS AS REQUIRED
+## E-M2
+mutate/FPC1_A9_MUTATE_M2.lean:18:4: error: linarith failed to find a contradiction
+⊢ False
+exit 1 -> FAILS AS REQUIRED
+## E-M3
+mutate/FPC1_A9_MUTATE_M3.lean:14:31: error: `fun_prop` was unable to prove `Continuous ρ`
+mutate/FPC1_A9_MUTATE_M3.lean:19:74: error: `fun_prop` was unable to prove `Continuous ((Ici 1).indicator fun x => 1)`
+exit 1 -> FAILS AS REQUIRED
