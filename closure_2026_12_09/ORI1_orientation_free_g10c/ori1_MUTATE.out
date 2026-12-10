@@ -1,0 +1,141 @@
+ORI1 MUTATE (a0 x10). kappa = 1/2 and 5.41 FITTED; footings never pooled. Spec FROZEN_CRITERIA.md (origin fd167565a6).
+Rows: HUD 91, FRIDA 9, S14 14, SPARC mrt 175
+
+K0 RAW10 rows recomputed: canonical -0.9791 / alt -1.0190 (RAW10 -0.507 / -0.545) -> PASS
+K0b HIW1 random-orientation central from its own table (not re-run; its run takes ~25 min): -0.6466 vs -0.647 -> PASS
+
+K2 disc solver vs Freeman (thin, z 0.005 h) at 1-6 h: V^2 ratio - 1 = -0.0066, -0.0035, -0.0021, -0.0012, -0.0007, -0.0004 -> PASS
+
+K1 planted law-obeying catalogue (91 HUD rows, V = V_law, aligned, selection on, sigma_t 6 + instrument, 5 % W50 noise):
+  [canonical] planted Delta_T1 -0.051 [-0.140, +0.077], KS p at law 0.83 -> FAIL
+  [alt] planted Delta_T1 -0.050 [-0.139, +0.071], KS p at law 0.84 -> FAIL
+
+T1 orientation-free population test (Delta_T1 = 2 log s, s scales V_law until median PIT z = 0.5):
+  [canonical] HUD central: aligned, mu0 sel, r_e major, our W50+inst, sig 6, flat Delta_T1 -0.667 [-0.785, -0.566]  med z at law 0.12  KS p law 9.0e-24  KS/AD p at fit 0.12/0.012
+  [canonical] HUD sig_t 5                                          Delta_T1 -0.655 [-0.766, -0.554]  med z at law 0.13  KS p law 2.7e-23  KS/AD p at fit 0.09/0.008
+  [canonical] HUD sig_t 8                                          Delta_T1 -0.690 [-0.822, -0.591]  med z at law 0.11  KS p law 9.2e-25  KS/AD p at fit 0.18/0.007
+  [canonical] HUD sig_t 10                                         Delta_T1 -0.726 [-0.840, -0.618]  med z at law 0.09  KS p law 1.1e-25  KS/AD p at fit 0.20/0.011
+  [canonical] HUD r_e circularised                                 Delta_T1 -0.667 [-0.785, -0.566]  med z at law 0.12  KS p law 2.4e-23  KS/AD p at fit 0.08/0.01
+  [canonical] HUD HI independent of optical (flux weight only)     Delta_T1 -1.127 [-1.194, -1.051]  med z at law 0.05  KS p law 9.5e-62  KS/AD p at fit 0.01/0.001
+  [canonical] HUD no selection at all                              Delta_T1 -1.185 [-1.250, -1.106]  med z at law 0.02  KS p law 4.5e-80  KS/AD p at fit 0.00/0.001
+  [canonical] HUD Leisman W50, no instrument                       Delta_T1 -0.707 [-0.828, -0.573]  med z at law 0.10  KS p law 4.7e-23  KS/AD p at fit 0.10/0.007
+  [canonical] HUD rising curve rt 0.5 R50                          Delta_T1 -0.582 [-0.669, -0.480]  med z at law 0.17  KS p law 9.1e-21  KS/AD p at fit 0.09/0.009
+  [canonical] HUD q0 0.2 in selection                              Delta_T1 -0.639 [-0.763, -0.541]  med z at law 0.13  KS p law 9.7e-23  KS/AD p at fit 0.07/0.009
+  [canonical] HUD q0 0.5 in selection                              Delta_T1 -0.791 [-0.872, -0.657]  med z at law 0.10  KS p law 4.0e-27  KS/AD p at fit 0.11/0.002
+  [canonical] HUD Durbala b/a for mu0_face                         Delta_T1 -0.767 [-0.836, -0.609]  med z at law 0.11  KS p law 2.4e-24  KS/AD p at fit 0.02/0.001
+  [alt] HUD central: aligned, mu0 sel, r_e major, our W50+inst, sig 6, flat Delta_T1 -0.707 [-0.825, -0.605]  med z at law 0.10  KS p law 2.4e-25  KS/AD p at fit 0.12/0.012
+  [alt] HUD sig_t 5                                          Delta_T1 -0.695 [-0.806, -0.593]  med z at law 0.11  KS p law 8.1e-25  KS/AD p at fit 0.09/0.008
+  [alt] HUD sig_t 8                                          Delta_T1 -0.730 [-0.862, -0.631]  med z at law 0.09  KS p law 2.1e-26  KS/AD p at fit 0.18/0.007
+  [alt] HUD sig_t 10                                         Delta_T1 -0.766 [-0.880, -0.658]  med z at law 0.08  KS p law 5.3e-28  KS/AD p at fit 0.19/0.01
+  [alt] HUD r_e circularised                                 Delta_T1 -0.707 [-0.825, -0.605]  med z at law 0.10  KS p law 3.4e-25  KS/AD p at fit 0.08/0.01
+  [alt] HUD HI independent of optical (flux weight only)     Delta_T1 -1.168 [-1.234, -1.091]  med z at law 0.05  KS p law 5.1e-64  KS/AD p at fit 0.01/0.001
+  [alt] HUD no selection at all                              Delta_T1 -1.225 [-1.290, -1.146]  med z at law 0.02  KS p law 9.4e-82  KS/AD p at fit 0.00/0.001
+  [alt] HUD Leisman W50, no instrument                       Delta_T1 -0.748 [-0.868, -0.613]  med z at law 0.09  KS p law 3.9e-26  KS/AD p at fit 0.10/0.007
+  [alt] HUD rising curve rt 0.5 R50                          Delta_T1 -0.622 [-0.710, -0.521]  med z at law 0.14  KS p law 1.8e-22  KS/AD p at fit 0.09/0.009
+  [alt] HUD q0 0.2 in selection                              Delta_T1 -0.679 [-0.803, -0.580]  med z at law 0.11  KS p law 4.4e-24  KS/AD p at fit 0.07/0.009
+  [alt] HUD q0 0.5 in selection                              Delta_T1 -0.831 [-0.912, -0.697]  med z at law 0.09  KS p law 6.6e-30  KS/AD p at fit 0.11/0.002
+  [alt] HUD Durbala b/a for mu0_face                         Delta_T1 -0.807 [-0.877, -0.650]  med z at law 0.10  KS p law 6.1e-27  KS/AD p at fit 0.02/0.001
+  [canonical] FRIDA central (Leisman W50, sig 6)                   Delta_T1 -0.469 [-0.961, +0.112]  med z at law 0.15  KS p law 8.1e-02  KS/AD p at fit 0.57/0.25
+  [canonical] FRIDA HI independent                                 Delta_T1 -1.001 [-1.489, -0.790]  med z at law 0.07  KS p law 1.3e-07  KS/AD p at fit 0.81/0.25
+  [canonical] S14 central (SPARC D, i >= 30, flux weight)          Delta_T1 -0.659 [-0.788, -0.572]  med z at law 0.00  KS p law 3.9e-12  KS/AD p at fit 0.75/0.092
+  [canonical] S14 our D                                            Delta_T1 -0.743 [-0.972, -0.651]  med z at law 0.00  KS p law 3.7e-30  KS/AD p at fit 0.65/0.213
+  [alt] FRIDA central (Leisman W50, sig 6)                   Delta_T1 -0.509 [-1.001, +0.071]  med z at law 0.14  KS p law 6.5e-02  KS/AD p at fit 0.57/0.25
+  [alt] FRIDA HI independent                                 Delta_T1 -1.041 [-1.529, -0.831]  med z at law 0.07  KS p law 6.8e-08  KS/AD p at fit 0.81/0.25
+  [alt] S14 central (SPARC D, i >= 30, flux weight)          Delta_T1 -0.699 [-0.821, -0.611]  med z at law 0.00  KS p law 3.1e-12  KS/AD p at fit 0.75/0.092
+  [alt] S14 our D                                            Delta_T1 -0.783 [-1.011, -0.691]  med z at law 0.00  KS p law 1.1e-38  KS/AD p at fit 0.65/0.212
+
+S175 method control (Q <= 2, i >= 30: n 153):
+  [canonical] S175 Delta_T1 -0.486 [-0.544, -0.450] -> FAIL (|Delta_T1| <= 0.10)
+  [alt] S175 Delta_T1 -0.524 [-0.583, -0.490] -> FAIL (|Delta_T1| <= 0.10)
+
+T2 enclosed mass: thin gas disc (FRIDA median profile, Wang R50) + thick stellar exponential (z 0.30 h), at R_meas:
+  HUD central                              g_bar(disc)/g_bar(point) median 1.206; Delta median can -1.009 / alt -1.050
+  HUD gas exponential Sigma(R_HI)=1        g_bar(disc)/g_bar(point) median 1.102; Delta median can -0.991 / alt -1.031
+  HUD stars z 0.15 h                       g_bar(disc)/g_bar(point) median 1.209; Delta median can -1.010 / alt -1.050
+  HUD stars z 0.5 h                        g_bar(disc)/g_bar(point) median 1.202; Delta median can -1.008 / alt -1.049
+  FRIDA central (Wang)                     g_bar(disc)/g_bar(point) median 1.269; Delta median can -0.841 / alt -0.881  (point mass -0.346 / -0.384)
+  FRIDA own Sigma_HI profile               g_bar(disc)/g_bar(point) median 1.120; Delta median can -0.826 / alt -0.866  (point mass -0.346 / -0.384)
+  S14 central (SPARC D)                    g_bar(disc)/g_bar(point) median 1.150; Delta median can -0.632 (point -0.606) / alt -0.672 (point -0.647)
+  S14 our D                                g_bar(disc)/g_bar(point) median 1.145; Delta median can -0.762 (point -0.708) / alt -0.802 (point -0.748)
+  AGC 114905: g_bar(disc)/g_bar(point) 1.175; Delta can -1.469 -> -1.505; alt -1.509 -> -1.545
+
+T2 SPARC like for like (S175, all points; recipe from M_star = 0.5 L36, 1.33 M_HI, Rdisk, Wang R_HI):
+  [canonical] rotmod                       n  3168  rms 0.1994  median -0.378  (line 0.2337, rotmod median -0.378) -> WITHIN
+  [canonical] recipe                       n  3168  rms 0.3769  median -0.326  (line 0.2337, rotmod median -0.378) -> OUTSIDE
+  [canonical] recipe measured R_HI exp     n  3123  rms 0.3854  median -0.352  (line 0.2337, rotmod median -0.378) -> OUTSIDE
+  [canonical] point mass at R              n  3168  rms 0.4531  median -0.485  (line 0.2337, rotmod median -0.378) -> OUTSIDE
+  [alt] rotmod                       n  3168  rms 0.2016  median -0.414  (line 0.2364, rotmod median -0.414) -> WITHIN
+  [alt] recipe                       n  3168  rms 0.3776  median -0.364  (line 0.2364, rotmod median -0.414) -> OUTSIDE
+  [alt] recipe measured R_HI exp     n  3123  rms 0.3861  median -0.390  (line 0.2364, rotmod median -0.414) -> OUTSIDE
+  [alt] point mass at R              n  3168  rms 0.4481  median -0.521  (line 0.2364, rotmod median -0.414) -> OUTSIDE
+
+T1 + T2 (orientation-free with the disc g_bar):
+  [canonical] HUD T1+T2 central                                    Delta_T1 -0.669 [-0.838, -0.583]  med z at law 0.13  KS p law 8.7e-21  KS/AD p at fit 0.15/0.004
+  [canonical] FRIDA T1+T2                                          Delta_T1 -0.395 [-0.995, +0.057]  med z at law 0.13  KS p law 5.8e-02  KS/AD p at fit 0.88/0.25
+  [canonical] S14 T1+T2 (SPARC D)                                  Delta_T1 -0.596 [-0.840, -0.404]  med z at law 0.00  KS p law 2.2e-08  KS/AD p at fit 0.06/0.001
+  [alt] HUD T1+T2 central                                    Delta_T1 -0.709 [-0.878, -0.623]  med z at law 0.12  KS p law 2.8e-23  KS/AD p at fit 0.15/0.004
+  [alt] FRIDA T1+T2                                          Delta_T1 -0.435 [-1.035, +0.017]  med z at law 0.12  KS p law 4.3e-02  KS/AD p at fit 0.88/0.25
+  [alt] S14 T1+T2 (SPARC D)                                  Delta_T1 -0.636 [-0.880, -0.440]  med z at law 0.00  KS p law 6.0e-09  KS/AD p at fit 0.06/0.001
+
+T3 axis-ratio trend (Spearman rho(Delta, q); binned medians q <0.45 / 0.45-0.60 / 0.60-0.75 / 0.75-0.90 / >=0.90):
+  [canonical] point   q0 0.30: rho +0.425 (p 2.7e-05) -> TREND STAYS; median -0.979; bins -0.92 (n 9) / -1.12 (n 18) / -1.17 (n 30) / -0.90 (n 23) / -0.49 (n 11)
+  [canonical] point   q0 0.40: rho +0.419 (p 3.5e-05) -> TREND STAYS; median -1.014; bins -0.92 (n 9) / -1.16 (n 18) / -1.20 (n 30) / -0.93 (n 23) / -0.52 (n 11)
+  [canonical] point   q0 0.50: rho +0.396 (p 1.0e-04) -> TREND STAYS; median -1.047; bins -0.92 (n 9) / -1.21 (n 18) / -1.25 (n 30) / -0.98 (n 23) / -0.57 (n 11)
+  [canonical] point   q0 0.60: rho +0.338 (p 1.1e-03) -> TREND STAYS; median -1.105; bins -0.92 (n 9) / -1.22 (n 18) / -1.32 (n 30) / -1.05 (n 23) / -0.64 (n 11)
+  [canonical] T2 disc q0 0.30: rho +0.433 (p 1.8e-05) -> TREND STAYS; median -1.009; bins -0.89 (n 9) / -1.13 (n 18) / -1.22 (n 30) / -0.89 (n 23) / -0.35 (n 11)
+  [canonical] T2 disc q0 0.40: rho +0.425 (p 2.7e-05) -> TREND STAYS; median -1.044; bins -0.91 (n 9) / -1.17 (n 18) / -1.26 (n 30) / -0.93 (n 23) / -0.39 (n 11)
+  [canonical] T2 disc q0 0.50: rho +0.406 (p 6.6e-05) -> TREND STAYS; median -1.072; bins -0.92 (n 9) / -1.22 (n 18) / -1.30 (n 30) / -0.98 (n 23) / -0.44 (n 11)
+  [canonical] T2 disc q0 0.60: rho +0.371 (p 2.9e-04) -> TREND STAYS; median -1.133; bins -0.92 (n 9) / -1.25 (n 18) / -1.37 (n 30) / -1.05 (n 23) / -0.50 (n 11)
+  [alt] point   q0 0.30: rho +0.425 (p 2.7e-05) -> TREND STAYS; median -1.019; bins -0.96 (n 9) / -1.16 (n 18) / -1.21 (n 30) / -0.94 (n 23) / -0.53 (n 11)
+  [alt] point   q0 0.40: rho +0.420 (p 3.4e-05) -> TREND STAYS; median -1.054; bins -0.96 (n 9) / -1.20 (n 18) / -1.24 (n 30) / -0.97 (n 23) / -0.56 (n 11)
+  [alt] point   q0 0.50: rho +0.396 (p 1.0e-04) -> TREND STAYS; median -1.087; bins -0.96 (n 9) / -1.25 (n 18) / -1.29 (n 30) / -1.02 (n 23) / -0.61 (n 11)
+  [alt] point   q0 0.60: rho +0.338 (p 1.1e-03) -> TREND STAYS; median -1.146; bins -0.96 (n 9) / -1.26 (n 18) / -1.36 (n 30) / -1.09 (n 23) / -0.68 (n 11)
+  [alt] T2 disc q0 0.30: rho +0.433 (p 1.8e-05) -> TREND STAYS; median -1.050; bins -0.93 (n 9) / -1.17 (n 18) / -1.26 (n 30) / -0.93 (n 23) / -0.39 (n 11)
+  [alt] T2 disc q0 0.40: rho +0.425 (p 2.7e-05) -> TREND STAYS; median -1.084; bins -0.95 (n 9) / -1.21 (n 18) / -1.30 (n 30) / -0.97 (n 23) / -0.43 (n 11)
+  [alt] T2 disc q0 0.50: rho +0.406 (p 6.6e-05) -> TREND STAYS; median -1.112; bins -0.96 (n 9) / -1.26 (n 18) / -1.34 (n 30) / -1.02 (n 23) / -0.48 (n 11)
+  [alt] T2 disc q0 0.60: rho +0.371 (p 2.9e-04) -> TREND STAYS; median -1.172; bins -0.96 (n 9) / -1.29 (n 18) / -1.41 (n 30) / -1.09 (n 23) / -0.54 (n 11)
+
+T3 extension: rho(u, q), u = W50 / 2 V_law (no inclination used); aligned vs independent HI-optical simulations (200 each):
+  [canonical] observed rho(u, q) -0.315; aligned 95 % [-0.788, -0.564] (median -0.683); independent [-0.216, +0.218] (median +0.006) -> inside aligned: False, inside independent: False
+  [canonical] observed rho(Delta, q) +0.425; aligned sims [+0.517, +0.725]; independent sims [+0.735, +0.883]
+  [alt] observed rho(u, q) -0.315; aligned 95 % [-0.788, -0.563] (median -0.683); independent [-0.217, +0.218] (median +0.006) -> inside aligned: False, inside independent: False
+  [alt] observed rho(Delta, q) +0.425; aligned sims [+0.517, +0.725]; independent sims [+0.735, +0.883]
+
+FRIDA (n 9 with Durbala b/a): rho(Delta(i_HI), b/a) +0.03 (p 0.93); rho(i_opt(b/a, q0 0.3), i_HI) +0.69 (p 0.04); median i_opt - i_HI +7.0 deg
+  per galaxy (b/a, i_opt, i_HI): AGC 103435 0.68 50 30; AGC 121790 0.98 12 37; AGC 189096 0.99 10 43; AGC 198540 0.95 19 27; AGC 226721 0.60 57 50; AGC 238961 0.59 58 43; AGC 238984 0.71 48 45; AGC 242019 0.35 79 64; AGC 258576 0.46 69 55
+FRIDA i_HI median 43 deg (isotropic median 60; n 9)
+
+LCDM on the same rows (LCU1 machinery, read-only): point mass (LAW2) -> T2 disc g_bar; T1 orientation-free with V_LCDM:
+  R1+NFW: HUD point -0.518 -> disc -0.516; orientation-free Delta_T1 -0.170 [-0.307, -0.103]
+  R1+DC14: HUD point -0.456 -> disc -0.457; orientation-free Delta_T1 -0.142 [-0.278, -0.067]
+  R2+NFW: HUD point -0.470 -> disc -0.475; orientation-free Delta_T1 -0.158 [-0.277, -0.068]
+  R2+DC14: HUD point -0.417 -> disc -0.428; orientation-free Delta_T1 -0.105 [-0.224, +0.008]
+  R3+NFW: HUD point -0.476 -> disc -0.485; orientation-free Delta_T1 -0.168 [-0.284, -0.081]
+  R3+DC14: HUD point -0.437 -> disc -0.454; orientation-free Delta_T1 -0.125 [-0.247, -0.017]
+  R4+NFW: HUD point -0.553 -> disc -0.545; orientation-free Delta_T1 -0.223 [-0.340, -0.134]
+  R4+DC14: HUD point -0.464 -> disc -0.467; orientation-free Delta_T1 -0.164 [-0.278, -0.052]
+
+Recipes (HUD central, canonical / alt; move from K0 on the weaker footing):
+  T1 central: aligned, mu0 sel, r_e major, our W50+inst, sig 6, flat -0.667 / -0.707  move +0.312
+  T1 sig_t 5                                                     -0.655 / -0.695  move +0.324
+  T1 sig_t 8                                                     -0.690 / -0.730  move +0.289
+  T1 sig_t 10                                                    -0.726 / -0.766  move +0.253
+  T1 r_e circularised                                            -0.667 / -0.707  move +0.312
+  T1 HI independent of optical (flux weight only)                -1.127 / -1.168  move -0.149
+  T1 no selection at all                                         -1.185 / -1.225  move -0.206
+  T1 Leisman W50, no instrument                                  -0.707 / -0.748  move +0.271
+  T1 rising curve rt 0.5 R50                                     -0.582 / -0.622  move +0.397
+  T1 q0 0.2 in selection                                         -0.639 / -0.679  move +0.340
+  T1 q0 0.5 in selection                                         -0.791 / -0.831  move +0.188
+  T1 Durbala b/a for mu0_face                                    -0.767 / -0.807  move +0.212
+  T1 T1+T2 central                                               -0.669 / -0.709  move +0.310
+  T2 central                                                     -1.009 / -1.050  move -0.031
+  T2 gas exponential Sigma(R_HI)=1                               -0.991 / -1.031  move -0.012
+  T2 stars z 0.15 h                                              -1.010 / -1.050  move -0.031
+  T2 stars z 0.5 h                                               -1.008 / -1.049  move -0.030
+  T3 q0 0.4                                                      -1.014 / -1.054  move -0.035
+  T3 q0 0.5                                                      -1.047 / -1.087  move -0.068
+  T3 q0 0.6                                                      -1.105 / -1.146  move -0.127
+S14 T1 within 0.10: {'canonical': False, 'alt': False}; S175 T2 recipe within G10a line: {'canonical': False, 'alt': False}
+
+WORD (HUD, both footings): PARTIAL; largest move: T1 rising curve rt 0.5 R50 (+0.397)
