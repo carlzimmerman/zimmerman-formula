@@ -71,3 +71,10 @@ on resume the canonical footing ends after its current generation (run 2 at gene
 full run + 1 partial run of the 4 planned**. The alt footing and the null populations start fresh with their own
 clocks. The record states runs completed per footing; the shortfall weakens a NO MEMBER BEATS reading, not a beating
 member's grade.
+
+## D5 (second swap stall; watchdog only, nothing graded changes)
+
+The D4 watchdog paused the run again at 02:26:42 UTC on swap growth (12,889 MB); swap used never shrinks, so it could
+not resume. On the parent session's instruction the memory and swap conditions are dropped: `watch_disk.sh` pauses
+the job and its children while free disk < 15 GB and resumes when free disk > 20 GB, nothing else. The stall again
+counts against the wall guard of whichever footing was running (the record states runs completed per footing).
