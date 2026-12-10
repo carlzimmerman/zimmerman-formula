@@ -116,3 +116,19 @@ Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate 
   `dust_euler_theta`, `vel_record`, `vel_covariant`, `disp_law_absent`, `polytrope_sign`, `f0_covariant`; A4's
   section 1 helpers are copied (namespace FPC1A6), not imported.
 - DA6-5: twins import the main file's olean built into a scratch directory (as A4); `lakefile.toml` untouched.
+
+## Closing addendum A7 (2026-12-10)
+
+- DC-1: the static sphere is not a separate premise field: `ClosedPremises.capSphere` builds T6 / T8's `CapSphere`
+  from A5's `SphData` with `ColdTermAbsent`, the ties a0 = a0 and K = 4 pi G, and two positivity fields (`cap_EL`).
+  The "same solution" tie is a construction, not a premise. No target weakened.
+- DC-2: a sixth P-independent block `ScopeHolds` carries links 9 and 10, A1-T5, A5's L4 sizes and M5 inside the master.
+- DC-3: `lake env` resets LEAN_PATH; with it, a byte-identical copy of `FPC1.olean` left in the shared build directory
+  by another session was used silently. `build_closed.sh` calls the lean binary with LEAN_PATH = scratch + lake's path.
+  The shared build directory is not touched.
+- DC-4: the P14 step, rule 5, rule 6's joint, the clock map and the Foster-Jacobson formulas enter as DRV1 definitions
+  or as hypotheses inside the conclusion (as in T8), not as fields; named in CLOSED_CHAIN.md's ledger.
+- DC-5: the slope m is typed RULE (screen key, Yukawa form); a0 is typed with the vacuum postulate.
+- DC-6: the joint witness is placeholder data (de Sitter with n = 0, unit-gradient sphere, A6's polynomial clock
+  fields); `A.Λ`, `A.C` and the clock fields are not tied to the background or the sphere.
+- DC-7: M5 (stretch) done in Lean (`theta_EL`), jet slots copied in A6's pattern, A6's `dt`, `dx`, `Sm` reused.

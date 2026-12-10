@@ -231,3 +231,23 @@ Full text: `RESULT_A6.md`; criteria `FROZEN_CRITERIA_A6.md`.
   (FLH1 / JSS1 / SMF1: Y = theta_t + theta_x^2/2 + Phi, s_q = +1). The record's dust dispersions are all s_q = +1.
 - A4's C1 stays a correct identity of the slipped Lagrangian. No graded number found depends on the sign. The forward
   text is in RESULT_A6.md under "ERRATUM CANDIDATE, awaits Carl's decision".
+
+## Closing addendum A7 (2026-12-10): the chain closed as one implication
+
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Criteria `FROZEN_CRITERIA_CLOSED.md`; page `CLOSED_CHAIN.md`; result `RESULT_CLOSED.md`; Lean `FPC1_CLOSED.lean`.
+
+- Word: **CHAIN CLOSED (CONDITIONAL)**. One structure `FPC1Closed.ClosedPremises` (82 fields: PRINCIPLE 15, RULE 2,
+  MEASURED 8, CITED STEP 2, EXISTENCE / REGULARITY 55; `fpc1_closed_premises.out`) and one master
+  `closed_chain : T8Holds ∧ ScreenHolds ∧ ActionLawHolds ∧ ClockHolds ∧ KappaHolds ∧ ScopeHolds`, built from
+  `T8_full_chain`, `chain_screen_yukawa`, `L5_link`, `L5_converse`, A6's covariant conservation and Jeans sign,
+  `T4_kappa_half`, `T4_iff`; standard axioms only, 0 sorryAx; joint witness `closed_consistent` on each footing; twins
+  C-M1/M2/M3 fail.
+- Link 7 changes in kind: the static sphere is BUILT from the action's spherical solution with `ColdTermAbsent`
+  (`ClosedPremises.capSphere`), so P2 is a theorem of (A)'s static sector here; P3 / P4 stay EXISTENCE / REGULARITY.
+- M5: JSS1's first-order reduction has theta EL = d_t(rho + P_x) + d_x(theta_x (rho + P_x)) (`theta_EL`).
+- This is a closed implication chain, not a derivation of its premises. The vacuum postulate is equivalent to
+  kappa = 1/2. 5.41 and L* are measured. Rules 5 and 6 are inputs, and action (A) cannot produce rule 6's condition
+  (A5). kappa = 1/2, 5.41 and L* stay FITTED on the gate card. The gate card itself (data comparison) is outside the
+  Lean. DRV1's five OPEN rows are untouched; the master uses none of their residuals beyond the EXISTENCE premise
+  (S2b, spherical only) and the cited PN formulas (S12d's cited part).
