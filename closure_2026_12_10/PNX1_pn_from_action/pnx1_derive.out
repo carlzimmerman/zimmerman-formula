@@ -1,0 +1,57 @@
+====================================================================================================
+D1  T^Q from the action's K(Q) term, varied on a general metric
+====================================================================================================
+    T^Q_mn = g_mn L_K + (mu_K^2/K) Q (Q - 1) n_m n_n  (QX17 E4) from the variation: PASS
+    at Q = 1: L_K = 0, Q L_K'(Q) = 0  -> T^Q = 0 identically: True
+    khronon equation of L_K alone (QX17 E3 at P = 0): nabla_m[n^m mu_K^2 (Q - 1)/K] = 0, solved by Q = 1 (charge 0)
+====================================================================================================
+D2  linear moving-source PPN with the khronon (D0PN1 machinery)
+====================================================================================================
+    C-GR: {'GN_over_G': '1', 'gamma': '1', 'alpha1': '0', 'alpha2': '0'}  PASS
+    C-FJ: Einstein-aether at D0PN1's three rational points = Foster-Jacobson (3), (10), (11): PASS
+    khronon c = ['1/7', '2/9', '0', '1/13']: alpha1 = 4/13 (BPS 4/13, eq True), alpha2 = 133/2691; FJ alpha2 = -9449/34983
+    khronon c = ['1/20', '3/7', '0', '-1/9']: alpha1 = 116/171 (BPS 116/171, eq True), alpha2 = 185600/1416849; FJ alpha2 = 172174/8724807
+    khronon c = ['1/7', '2/9', '1/11', '1/13']: alpha1 = 992/767 (BPS 992/767, eq True), alpha2 = 5484892/17996121; FJ alpha2 = -154212508/247370409
+    khronon at c13 = 0 (record's KM3 / L280 parametrisation, alpha_c = c14, lambda = c2): G_N/G = -2/(c14 - 2), gamma = 1, alpha1 = -4*c14, alpha2 = -c14*(2*c14*c2s + c14 - c2s)/(c2s*(c14 - 2))
+    derived alpha2 - L280's BPS(beta = 0) form = -c14**2*(c14 + 3*c2s)/(2*c2s*(c14 - 2))
+    S-fall: status UNIQUE free [] | G_N/G = 1, gamma = 1, alpha1 = 0, alpha2 = 0; free amplitude in h00/h0x/hyy: False/False/False
+    S-hold: INCONSISTENT
+    U: status UNIQUE free [] | G_N/G = 1, gamma = 1, alpha1 = 0, alpha2 = 0; free amplitude in h00/h0x/hyy: False/False/False
+    U-noKQ: status UNIQUE free [] | G_N/G = 1, gamma = 1, alpha1 = 0, alpha2 = 0; free amplitude in h00/h0x/hyy: False/False/False
+    U: alpha2 at m_K2 -> 0: 0
+    khronon (c13 = 0): lim_(lambda -> 0) lambda * alpha2 = -c14**2/(c14 - 2)  (nonzero: alpha2 ~ 1/lambda)
+    khronon under L280's map (c1 = K_B, c3 = -K_B, c4 = c14 - K_B): equal to the c1 = c3 = 0 form (K_B drops out): True
+    derived khronon alpha2 = DRV1 Solar.alpha2closed (the FJ closed form under the map): True
+    U-hold: INCONSISTENT
+    S-fall: chi amplitude = I*rho*(v_x**2 + 2*v_z**4 - 3*v_z**2 + 1)/(4*k**3*v_z*(v_z - 1)*(v_z + 1))  (u^z = -d_z chi = -i k chi: the clock's tilt ~ U / v_z, it falls)
+====================================================================================================
+D3  1PN static nonlinear: the PPN ansatz in the metric equation (S-fall: Einstein's; S-hold: + T^Q)
+====================================================================================================
+    00, O(eps^2): -LapU - 4*pi*rho(x, y, z) = 0   -> Poisson: LapU = -4 pi rho (G = 1)
+    xy, O(eps^2): -(gamma - 1)*Derivative(U(x, y, z), x, y) = 0   -> gamma = 1 (d_x d_y U != 0 for a generic source)
+    xx, O(eps^2) at gamma = 1, Poisson substituted: 0
+    00, O(eps^4), Poisson substituted: LapPhiW*xi - 8*pi*beta*U(x, y, z)*rho(x, y, z) - 8*pi*gamma*U(x, y, z)*rho(x, y, z) + gradU2*(2*beta - gamma - 1) + 2*pi*k2*U(x, y, z)*rho(x, y, z) + 2*pi*k3*Pi(x, y, z)*rho(x, y, z) + (2*pi*k4 - 12*pi)*p(x, y, z) - 4*pi*Pi(x, y, z)*rho(x, y, z) + 8*pi*U(x, y, z)*rho(x, y, z)
+    coefficient equations: {'gradU2': '2*beta - gamma - 1', 'WhiteheadLap': 'xi', 'p': '2*pi*k4 - 12*pi', 'rhoU': '-8*pi*beta - 8*pi*gamma + 2*pi*k2 + 8*pi', 'rhoPi': '2*pi*k3 - 4*pi'}; remainder 0
+    solution: [{beta: 1, gamma: 1, k2: 4, k3: 2, k4: 6, xi: 0}]
+    PPN map (Will): Phi2 coefficient 2(3 gamma - 2 beta + 1 + zeta2 + xi), Phi3 2(1 + zeta3), Phi4 2(3 gamma + 3 zeta4 - 2 xi) -> {zeta2: 0, zeta3: 0, zeta4: 0}
+    S-hold static, 00 O(eps^2): -LapU - mu2*U(x, y, z) - 4*pi*rho(x, y, z) = 0 ; xy O(eps^2): -(gamma - 1)*Derivative(U(x, y, z), x, y)
+    -> LapU + (const) mu^2 U = -4 pi rho: a Helmholtz (non-1/r) potential, not of PPN form; gamma = 1 still from xy
+====================================================================================================
+D5  extraction, sizes and words
+====================================================================================================
+    S-hold static beside (not graded): mu_K=198/Mpc, r=1 AU: (mu_K r)^2 = 9.21e-19, constant anomalous acceleration G M mu_K^2 / 2 = 2.73e-21 m/s^2
+    S-hold static beside (not graded): mu_K=198/Mpc, r=9.58 AU (Saturn): (mu_K r)^2 = 8.46e-17, constant anomalous acceleration G M mu_K^2 / 2 = 2.73e-21 m/s^2
+    S-hold static beside (not graded): mu_K=8.9e+06/Mpc, r=1 AU: (mu_K r)^2 = 1.86e-09, constant anomalous acceleration G M mu_K^2 / 2 = 5.52e-12 m/s^2
+    S-hold static beside (not graded): mu_K=8.9e+06/Mpc, r=9.58 AU (Saturn): (mu_K r)^2 = 1.71e-07, constant anomalous acceleration G M mu_K^2 / 2 = 5.52e-12 m/s^2
+    S-fall derived: {'gamma': 1, 'beta': 1, 'xi': 0, 'zeta2': 0, 'zeta3': 0, 'zeta4': 0, 'alpha1': 0, 'alpha2': 0, 'zeta1': "0 (field equations = Einstein's in S-fall; not separately computed)", 'alpha3': '0 (same)'}
+    KM3's stored rows at the window edge (alpha_c 3.2e-9, c2 7.3e-3): alpha1 = -1.28e-08, alpha2 = -1.60e-09; derived 0 differs by these amounts; bounds LLR 1e-4, pulsars 1.6e-9
+    gamma: MATCH (1 = KM3's 1)
+    beta: MATCH (1 = KM3's 1)
+    xi, zeta2-4: MATCH (0 = KM3's documentary 0; derived here)
+    zeta1, alpha3: MATCH (0; from 'the S-fall field equations are Einstein's', not a separate PNX1 computation)
+    alpha1: MATCH (0 = KM3's -4 alpha_c and the derived khronon -4 c14 at the action's c14 = 0; P13's raw FJ form is 0/0 at K_B = 0, but K_B drops out for the khronon (derived), so the reduced -4 c14 is the right formula; KM3's nonzero window is not the action's: differs by <= 1.3e-8, inside LLR 1e-4)
+    alpha2: MISMATCH (derived 0; KM3's BPS transcription and P13's FJ / alpha2closed are 0/0 at the action's c2 = lambda = 0; for the record's (alpha_c, c2) parametrisation the derived khronon alpha2 is alpha2closed, not KM3's BPS form; KM3's rows differ from the derived 0 by <= 1.6e-9, at the pulsar bound's edge; derived 0 passes)
+    U (unscreened, free clock): GR values: the clock falls (chi ~ 1/v), its acceleration vanishes and the law is not seen
+    S-hold / U-hold (moving source, held clock): NOT DERIVABLE: INCONSISTENT without a holding force on the clock (the P-sector's khronon current / rule 6's standing clock is not in the equations solved)
+    S-hold static: gamma = 1; Helmholtz mu_K^2 term, not PPN form (beside)
+PNX1 derivation done
