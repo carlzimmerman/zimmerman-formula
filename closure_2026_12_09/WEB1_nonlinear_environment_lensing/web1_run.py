@@ -15,8 +15,18 @@ PARTS = os.path.join(HERE, "parts"); os.makedirs(PARTS, exist_ok=True)
 T0 = time.time()
 def P(*a):
     s = " ".join(str(x) for x in a); print(f"[{time.time() - T0:7.0f} s] " + s, flush=True)
+CUR_LOCK = [None]
 def _term(sig, frm):
+    if CUR_LOCK[0] and os.path.exists(CUR_LOCK[0]): os.remove(CUR_LOCK[0])
     P("SIGTERM: exiting; every finished unit is already saved."); sys.exit(3)
+def lock(name):
+    """per-unit lock so two processes can share the work (execution only)."""
+    lp = os.path.join(PARTS, name + ".lock")
+    try: os.close(os.open(lp, os.O_CREAT | os.O_EXCL)); CUR_LOCK[0] = lp; return True
+    except FileExistsError: return False
+def unlock():
+    if CUR_LOCK[0] and os.path.exists(CUR_LOCK[0]): os.remove(CUR_LOCK[0])
+    CUR_LOCK[0] = None
 signal.signal(signal.SIGTERM, _term)
 def watchdog():
     while shutil.disk_usage(HERE).free < 15e9:
@@ -65,7 +75,7 @@ class Templates:
 def r2_unit(tag, box, tpl, f, e, ib, k, r, mut=1.0, lensc=None):
     """one mock: joint QUMOND vs the linear sum of lone fields, lens-centred flux masses."""
     name = f"R2_{tag}_{f}_e{e:g}_b{ib + 1}_k{k}"
-    if done(name): return
+    if done(name) or not lock(name): return
     watchdog(); t = time.time()
     rng = np.random.default_rng(1000 * (ib + 1) + k)                 # the same seeds on every grid / footing / e
     lgL = lens_draw(ib, rng); dM, pmf, _ = r2_shells(ib)
@@ -83,7 +93,7 @@ def r2_unit(tag, box, tpl, f, e, ib, k, r, mut=1.0, lensc=None):
         Mn += C.flux_M(box, C.qumond(box, [p_], [s * MCN[j]], ev), r)
     save(name, dict(f=f, e=e, bin=ib + 1, k=k, lgL=lgL, nbody=len(pos), npos=int(sum(1 for s in sg if s > 0)),
                     mbody=float(sum(s * MCN[j] for j, s in zip(mb, sg))), r=r, M_joint=Mj, M_lens=Ml, M_nb=Mn,
-                    L=box.L, N=box.N, sigma=box.sigma, mut=mut, sec=time.time() - t))
+                    L=box.L, N=box.N, sigma=box.sigma, mut=mut, sec=time.time() - t)); unlock()
     P(f"  {name}: lens 10^{lgL:.2f}, {len(pos)} bodies (net {sum(s * MCN[j] for j, s in zip(mb, sg)):+.2e}), "
       f"joint/lin at 0.8 / 2 Mpc {np.interp(0.8, r, Mj) / np.interp(0.8, r, Ml + Mn):.4f} / {np.interp(2.0, r, Mj) / np.interp(2.0, r, Ml + Mn):.4f} [{time.time() - t:.0f} s]")
 
@@ -186,7 +196,7 @@ if __name__ == "__main__":
             run_r1("main", 1.5, 256, (f,), (EN[f],), range(4), 12)
             run_r1("main", 1.5, 256, (f,), (0.0,), range(4), 4)
     if st in ("r2", "all"):
-        for f in FOOTS:
+        for f in (FOOTS[::-1] if os.environ.get("WEB1_REV") else FOOTS):
             run_r2("main", 24.0, 512, (f,), (EN[f], 0.0), range(4), KM)
     if st in ("conv", "all"):
         run_r2("n384", 24.0, 384, ("canonical",), (EN["canonical"],), (1, 3), KM)
