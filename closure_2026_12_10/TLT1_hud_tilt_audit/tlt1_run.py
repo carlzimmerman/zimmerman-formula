@@ -91,7 +91,7 @@ def run_mocks():
             except Exception: pass                                                   # noqa: BLE001 - torn last line
     todo = [j for j in jobs() if j["key"] not in done]
     print(f"mocks: {len(done)} done, {len(todo)} to run", flush=True)
-    pool = Pool(2, maxtasksperchild=8)
+    pool = Pool(int(os.environ.get('TLT1_WORKERS', '1')), maxtasksperchild=8)   # D2: one worker (peak RSS 2.2 GB each)
     def stop(*_):
         print("SIGTERM: checkpointed, exiting", flush=True); pool.terminate(); sys.exit(0)
     signal.signal(signal.SIGTERM, stop)
