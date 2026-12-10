@@ -466,12 +466,12 @@ RES["T3_ext"] = EXT
 # FRIDA: Delta(i_HI) vs Durbala b/a; i_opt(b/a) vs i_HI
 fb = [(r["ba"], r["iHI"], r["Dc"]["canonical"]) for r in FR if r["ba"]]
 if len(fb) >= 4:
-    ba, ih, dc = map(np.array, zip(*fb)); io = incl(ba)
+    ba, ih, dc = map(np.array, zip(*fb)); iop = incl(ba)
     P(f"\nFRIDA (n {len(fb)} with Durbala b/a): rho(Delta(i_HI), b/a) {stats.spearmanr(dc, ba)[0]:+.2f} (p {stats.spearmanr(dc, ba)[1]:.2f});"
-      f" rho(i_opt(b/a, q0 0.3), i_HI) {stats.spearmanr(io, ih)[0]:+.2f} (p {stats.spearmanr(io, ih)[1]:.2f}); median i_opt - i_HI {np.median(io - ih):+.1f} deg")
+      f" rho(i_opt(b/a, q0 0.3), i_HI) {stats.spearmanr(iop, ih)[0]:+.2f} (p {stats.spearmanr(iop, ih)[1]:.2f}); median i_opt - i_HI {np.median(iop - ih):+.1f} deg")
     P("  per galaxy (b/a, i_opt, i_HI): " + "; ".join(f"{r['name']} {r['ba']:.2f} {float(incl(r['ba'])):.0f} {r['iHI']:.0f}" for r in FR if r["ba"]))
-    RES["T3_frida"] = dict(n=len(fb), rho_delta_ba=float(stats.spearmanr(dc, ba)[0]), rho_iopt_ihi=float(stats.spearmanr(io, ih)[0]),
-                           med_iopt_minus_ihi=float(np.median(io - ih)))
+    RES["T3_frida"] = dict(n=len(fb), rho_delta_ba=float(stats.spearmanr(dc, ba)[0]), rho_iopt_ihi=float(stats.spearmanr(iop, ih)[0]),
+                           med_iopt_minus_ihi=float(np.median(iop - ih)))
 iso_med = 60.0
 P(f"FRIDA i_HI median {np.median([r['iHI'] for r in FR]):.0f} deg (isotropic median 60; n {len(FR)})")
 
