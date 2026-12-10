@@ -4,10 +4,10 @@
 pooled. Every number is from the committed record (FRZ1 closure sheet and the lanes named inline);
 nothing here is invented.** This is the final theory as the record supports it, stated in full, with
 its exact gate table and its exact failures. **The verdict is stated up front: there is no theory in
-the explored space that passes all gates.** The closest is form B as adopted: **10 PASSES / 5 FAILS
-(G0b, G2, G10c, G11a, G13a) / 2 NOT DECIDED (G15, G16)** on each footing. The five fails are not
-scattered; they are the places where the theory is fitted rather than derived — and they are the
-target.
+the explored space that passes all gates.** The closest is now **MUT2's action: 12 PASSES / 3 FAILS
+(G0b, G10c, G11a) / 2 NOT DECIDED (G15, G16)** on both footings — two gates better than form B's
+10/5/2, with **G2 and G13a flipped**. No theory yet passes all gates; the three remaining fails are
+the target.
 
 ---
 
@@ -243,29 +243,34 @@ a parameter accident.
 
 ## 5. The verdict, stated plainly
 
-**There is no final theory that passes all gates in the record.** The final theory on record is
-form B as adopted: **10 PASSES / 5 FAILS / 2 NOT DECIDED** on each footing, certified by
-FRZ1.lean and FINAL_CLOSURE.lean (79 theorems, zero sorry, mutant fails). The ten passes are real
-(the a0-line, the RAR, the 5.41 share, the MW curve, the CMB, Cassini, the PPN, the lensing slip,
-c_T = c, the outer globulars). The five fails are the theory's fitted places:
+**There is no final theory that passes all gates in the record; the closest is now MUT2's action,
+not form B.** The MUT2 action cards **12 PASSES / 3 FAILS (G0b, G10c, G11a) / 2 NOT DECIDED** on
+both footings — a two-gate beat of form B's 10/5/2: **G2 and G13a flip.** The action (4 fitted
+constants): the khronon-QUMOND carrier plus a **body-keyed smooth screen** S = 1 - exp(-x^2/2),
+x = r/(0.0614 pc) (12.6 kAU), plus a chameleon chi with V = mu^2/2 (chi-chi0)^2 + lambda/4 chi^4,
+beta = 1.2247, m = 0.4/Mpc, rho_c = 1e-24 kg/m^3, p_s = 2; the cluster ESD is **derived** from the
+static Yukawa solution. G13a: Z +0.52/+0.38 OUTER, -0.71/-0.20 MID (line 2).
 
+The three remaining fails:
 1. **G0b — the charge is free.** The clock flow gives 1-7 % of it; the topological route needs
    w = 1.98e49 against a 1.9e35 lattice; the scalar is G7-excluded as the cold sector.
-2. **G2 — the screen.** No single-valued S(T) in the six families passes the DR4 bins and G10c and
-   G1 and both Pal 4 readings; the best is 7/10; a second grammar (VSG1) confirms the G2R/G6
-   squeeze; the tidal template meets the data at n ~ 0.7 but is not an action; the healthy carriers
-   are ghosts or unstable.
-3. **G10c — the 105 anomaly.** The raw row is -0.507; the DR10 axis ratios lift it but every sweep
-   end stays below -0.10; the RHI pass was a construction artefact; the anomaly is real.
-4. **G11a — the cluster charge deficit, lensing side.** 0.142 dex (6.2 sigma); the homogeneous
-   raise is 1889 sigma; the profile budget needs an 8.6-16.8 Mpc deficit sphere against 1.7-4.1 %
-   available.
-5. **G13a — the outer cluster shear.** Z +4.41/+2.69 against a line of 2; the 17 % debt is
-   bookkeeping; the same 20.46 charge/baryon.
+2. **G10c — the 105 anomaly.** The raw row is -0.507; the DR10 axis ratios lift it but every sweep
+   end stays below -0.10; the RHI pass was a construction artefact; the anomaly is real; MUT2's
+   search closes it (0 of 2,950/2,828 members pass L1/L2; the 105 q_cos 10-90 range [0.0229,0.0285]
+   abuts SPARC's [0.0289,0.251], so no cut separates them).
+3. **G11a — the cluster charge, lensing side.** The chameleon route's lens galaxies are screened;
+   **no member passes G11a and G13a together (0)**; CHARGE_SYM's dust realization comes closest
+   (+6.16 sigma -> -0.28 sigma on B1, +7.47 -> +1.29 on B2) but G3M -10.24 sigma and chi2 279/48
+   (B1), G300 +2.53 and 101/48 (B2) — the row still FAILS.
 
-The five are one story: the theory's screen and its charge are the two structures it did not
-derive, and the data at the screen's own key and at the cluster's own scale are where the fitting
-shows. The failures are not scattered; they are the theory's anatomy.
+**MUT2's caveats, stated:** G2 is MUT1's committed reading (RGT1's carrier row is not computable
+for a body-keyed screen, printed beside); G13a's ESD applies epsilon_cl uniformly (MID is an upper
+bound, statistics-only); the raw `env` run's G13a used a non-conserving lobe (G8 NOT GRADED,
+11/3/2/1, not a beat) — the valid route is the steep chameleon, screened in galaxies
+(2 beta^2 eps_gal = 3e-6) and at the Sun, unscreened in cluster outskirts. TWOKEY's L2 5/5 is an
+artefact: with T_L = 2g/R_L it reads 5/5, with the correct 2gR^2/R_L^3 it reads 4/5 (105 -0.647).
+The three remaining fails are the theory's anatomy; the screen and the cluster charge are the
+structures it did not derive.
 
 **What would change it** (the exact, data-level asks):
 - **G2:** a screen key that is a *two-variable* function (the user's second variable, e.g. the
