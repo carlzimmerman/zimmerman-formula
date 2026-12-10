@@ -19,6 +19,16 @@ PNX1 patch (lane PNX1, `../PNX1_pn_from_action/PNX1_SPINE_PATCH.md`), applied he
 the G3 / G9 link columns and P13. Words and counts are unchanged; residuals narrow. The PNX1 theorems are in the separate
 Lean library `PNX1` (`../PNX1_pn_from_action/pnx1_axioms.out`: 12/12 standard).
 
+Addendum A8 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A8.md`, origin 2d47089dd5) attacked AQUAL
+existence by the direct method, discrete first (`DRV1/Lattice.lean`). **DISCRETE AQUAL PROVED**: form B's lattice
+functional sum_k w_k F(|G_k u + g_k|^2) + <c, u> has exactly one minimiser under the discrete Dirichlet Poincare
+condition (`LAT.formB_lattice_existsUnique`), and it satisfies the two-point-flux EL equations
+(`LAT.formB_lattice_EL`). The continuum residual is named exactly: H^1 spaces with Dirichlet traces, the Poincare
+inequality, weak lower semicontinuity, Rellich compactness, and lattice-to-continuum convergence (none in Mathlib).
+S10c-disc stays PROVED (PARTIAL); counts unchanged; **SPINE PARTIAL**. Solvers: HLZ1's no_transverse mode solves
+exactly this lattice's EL; the record's production AQUAL solvers (QX4 / QX8, PSR1, HLZ1 default) put an interpolated
+transverse gradient into mu and are not the critical point of a lattice energy.
+
 Addendum A7 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A7.md`, origin 3ae5a8e435) asked which static
 functional form B has. **The record's adopted action is AQUAL**: rule 1 names QX17's action (A) (v3s), whose static
 weak limit is div[mu(|grad Phi|/a0) grad Phi] + mu_K^2 Phi = 4 pi G rho_b (QX17; RTS1 [R28]); SFR1 calls form B's
@@ -61,7 +71,7 @@ by name (`ELV1.x`, `ELV1.FRW.x`), not copied; `drv1_elv1_axioms.out` (from `DRV1
 both libraries) shows every cited constant clean.
 
 Naming: `Module.name` (Law, Field, Scale, Phantom, Lensing, Solar, Cosmo, Health, PPN, Disc, Perturb, PNDerive,
-Scalar, Hierarchy, Newton, Split, Solve2, Assemble; `BP.x` is `DRV1.BP.x`) is the Lean constant `DRV1.name`; `G8b.x` is `DRV1.G8b.x`; `P14Screen.x`, `P16Joint.x` are
+Scalar, Hierarchy, Newton, Split, Solve2, Assemble; `BP.x` is `DRV1.BP.x`; `LAT.x` is `DRV1.LAT.x`) is the Lean constant `DRV1.name`; `G8b.x` is `DRV1.G8b.x`; `P14Screen.x`, `P16Joint.x` are
 `DRV1.P14Screen.x`, `DRV1.P16Joint.x`;
 `FormB.x`, `StaticSphere.x` and `Background.x` are `DRV1.FormB.x` and so on.
 
@@ -171,6 +181,9 @@ omega_d/omega_b against X is information only.
   compact support.
   (A7) The record's carrier is AQUAL (QX17 action (A)), so the residual stands. QUMOND's own action (bi-potential)
   is derived (`BP.bipotential_EL`, `BP.qumond_EL`); it would close this row only if the carrier were changed to C5.
+  (A8) Discrete AQUAL PROVED: existence, uniqueness and EL of the lattice minimiser (`LAT.formB_lattice_existsUnique`,
+  `LAT.formB_lattice_EL`). Residual narrowed to the continuum limit: H^1 / Dirichlet traces, Poincare, weak lower
+  semicontinuity, Rellich, lattice-to-continuum convergence.
 - (iii) S9: CLOSED in its scope. a0 enters only on FRW, so the FRW Bianchi identity (ELV1) is all the step uses; the
   general-spacetime identity is not claimed (no Levi-Civita / Riemann tensor of a general metric in Mathlib).
 - (iv) S12d: the PN field equations are now DERIVED from the static density in Lean (A2 `PNDerive`); residual = the

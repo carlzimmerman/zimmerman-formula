@@ -1,5 +1,42 @@
 # DRV1 result: SPINE PARTIAL. kappa, X and L* are POSTULATE-FITTED
 
+**Addendum A8 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A8.md`, origin 2d47089dd5): DISCRETE AQUAL
+PROVED; SPINE PARTIAL. Form B's lattice AQUAL functional has exactly one minimiser, and it satisfies the lattice
+EL equations. The continuum step is not closed, so S10c-disc stays PROVED (PARTIAL). Counts unchanged: 26 PROVED,
+5 PROVED (PARTIAL), 2 POSTULATE, 1 POSTULATE-FITTED.**
+- Functional (`DRV1/Lattice.lean`): E(u) = sum_k w_k f(|G_k u + g_k|) + <c, u> on R^N, f(t) = F(t^2) =
+  t^2 - 2 t + 2 log(1 + t); G_k linear lattice gradients (any d: face differences, d = 1, or cell gradients), w_k > 0,
+  Dirichlet data in g_k, c the cell masses. `Poinc`: no nonzero u has all lattice gradients zero.
+- L1: f strictly convex and strictly increasing on [0, inf) (f'(t) = 2 t^2/(1 + t)); f(t) >= M t - (M + 2)^2/4 for
+  every M; f(|v|) = Fabs(|v|^2). Growth: f ~ 2 t^3/3 in the deep regime, ~ t^2 in the Newtonian one, so the continuum
+  space is H^1.
+- L2 (`mid_le`, `mid_lt`): v -> h(|v|) midpoint convex, strictly at v != w (Euclidean norm strictly convex).
+- L3 (`poinc_bound`, `latE_coercive`, `latE_exists`): E(u) >= |u| - D; a global minimiser exists, for any profile
+  continuous on [0, inf) with superlinear growth.
+- L4 (`latE_unique`, `formB_lattice_existsUnique`): at most one minimiser for any strictly convex, strictly
+  increasing profile; exactly one for form B's.
+- L5 (`formB_lattice_EL`): sum_k 2 w_k mu(|v_k|) <v_k, G_k z> + <c, z> = 0 for every z, v_k = G_k u + g_k: with d = 1
+  the two-point-flux equations sum_f T_f mu(|grad|_f/a0)(u_nb - u_c) = 4 pi G M_c. Nulls are covered (ELV1's Fabs/FdB).
+- Continuum residual (named, not in Mathlib): H^1 with Dirichlet traces; the Poincare inequality; weak lower
+  semicontinuity of the convex integrand; Rellich compactness; lattice-to-continuum convergence of the minimisers
+  (a mesh-uniform discrete Poincare constant).
+- Solvers (`drv1_a8_regress.out`). QX4's aqual.py (QX8), PSR1's psr1_field.py and HLZ1's hlz1_core.py all run Picard on
+  two-point face fluxes, with mu evaluated on |grad| built from the face-normal difference plus an interpolated
+  transverse component that is not differentiated.
+  - R1, HLZ1 no_transverse: scaled lattice-energy gradient 1.05e-12 at its fixed point: **FAILS the frozen 1e-12 line by
+    5 %.** Post-hoc (`drv1_a8_regress_posthoc.out`, not pre-registered): the residual does not fall with 200, 1000 or 5000
+    Picard steps or with two Newton steps on the lattice EL (0.9e-12 to 2.0e-12); the rows' float64 round-off floor is
+    2.9e-13. Reading: a round-off floor, not a mismatch; the solver's equations are L5's.
+  - R2: E(u* + delta) > E(u*) for 20 random delta: PASS (a minimiser).
+  - R3, HLZ1 default: scaled gradient 0.316, so its fixed point is NOT the lattice energy's critical point; |g| differs
+    from the variational lattice's by up to 16 % on this coarse test grid (16 x 12 cells), reported, not graded.
+  - QX17C is a 1-D spherical v3s solver with the stiffness term; not tested.
+- Hygiene: DRV1/Lattice.lean (22 theorems); `lake build DRV1` passes (LEAN_NUM_THREADS=2, peak RSS 2.95 GB); 347 of
+  347 theorems show only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`. MUTATE (`drv1_a8_mutate.out`):
+  control + M1 (no strict convexity: a non-convex profile) + M2 (no strict monotonicity): uniqueness and its user
+  fail, existence and EL survive, as predicted.
+- Constants unchanged: kappa = 1/2, X = 5.41, L* POSTULATE-FITTED. Adopts nothing; changes no gate word.
+
 **Addendum A7 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A7.md`, origin 3ae5a8e435): RECORD AQUAL;
 SPINE PARTIAL. Form B's adopted action has an AQUAL static limit, so P1 stands and S10c-disc stays PROVED (PARTIAL)
 with residual AQUAL 3-D existence. QUMOND's own (bi-potential) action is derived in 3-D (B1-B5 PROVED) as a

@@ -171,3 +171,16 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
 - **A7-D4. Nulls.** The record's Q' is singular at z = 0, so B4 is stated on regions with no null of grad psi
   (through Q_eps); the null case is not formalized.
 
+## A8
+
+- **A8-D1. R1 misses its frozen line.** The pre-registered regression R1 reads 1.05e-12 against 1e-12: FAIL as frozen.
+  A post-hoc diagnostic (`drv1_a8_regress_posthoc.py`, written after the run) shows the residual does not fall with
+  more Picard steps or with Newton steps on the lattice EL (0.9e-12 to 2.0e-12) and estimates the rows' float64
+  round-off floor at 2.9e-13. The 1e-12 line was set below what float64 can reach on this grid. The word is not
+  changed: R1 FAILS as frozen; its reading is a round-off floor.
+- **A8-D2. Convergence of the lattice minimisers to the continuum was not attempted in Lean.** The request asked for it
+  "as far as possible"; the a-priori bound E(u) >= |u| - D is proved for each lattice, but its constant depends on the
+  lattice's Poincare constant, which is not proved mesh-uniform.
+- **A8-D3. Coarse test grid.** R3's 16 % difference between HLZ1's default and the variational lattice is on a 16 x 12
+  stretched grid chosen for the complex-step gradient's cost, not on a production grid. It is reported, not graded.
+

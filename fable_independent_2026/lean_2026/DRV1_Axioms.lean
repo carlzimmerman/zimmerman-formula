@@ -1,6 +1,6 @@
 import DRV1
 
-/-! DRV1 axiom audit (with addenda A1, A2, A3, A4, A5, A6 and A7): one `#print axioms` line per theorem of the DRV1 library (list generated from the environment). -/
+/-! DRV1 axiom audit (with addenda A1, A2, A3, A4, A5, A6, A7 and A8): one `#print axioms` line per theorem of the DRV1 library (list generated from the environment). -/
 
 #print axioms DRV1.Background.a_pos
 #print axioms DRV1.Background.a_zero
@@ -327,3 +327,25 @@ import DRV1
 #print axioms DRV1.BP.qumond_EL
 #print axioms DRV1.BP.spherical_qumond
 #print axioms DRV1.BP.spherical_qumond_law
+#print axioms DRV1.LAT.fB_hasDeriv
+#print axioms DRV1.LAT.fB_continuousOn
+#print axioms DRV1.LAT.fB_deriv_pos
+#print axioms DRV1.LAT.fB_strictMonoOn
+#print axioms DRV1.LAT.fB_strictConvexOn
+#print axioms DRV1.LAT.fB_zero
+#print axioms DRV1.LAT.fB_nonneg
+#print axioms DRV1.LAT.fB_linear
+#print axioms DRV1.LAT.fB_eq_Fabs
+#print axioms DRV1.LAT.norm_mid_le
+#print axioms DRV1.LAT.mid_le
+#print axioms DRV1.LAT.mid_lt
+#print axioms DRV1.LAT.latE_unique
+#print axioms DRV1.LAT.poinc_bound
+#print axioms DRV1.LAT.latE_continuous
+#print axioms DRV1.LAT.latE_coercive
+#print axioms DRV1.LAT.latE_exists
+#print axioms DRV1.LAT.fB_grow
+#print axioms DRV1.LAT.formB_lattice_existsUnique
+#print axioms DRV1.LAT.FdB_sq_eq_muB
+#print axioms DRV1.LAT.normsq_line_hasDeriv
+#print axioms DRV1.LAT.formB_lattice_EL
