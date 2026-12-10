@@ -140,3 +140,25 @@ record is the attractive one. Source: `closure_2026_12_10/FPC1_first_principles_
 no gate word; kappa = 1/2, 5.41 and L* stay FITTED.
 
 What stands here: the lead (prove the charge's conservation at function level) was run as FPC1 A4 and corrected by FPC1 A6. What changes: read the composite in this file's Lead 2 as the corrected one.
+
+
+## ADDENDUM 2026-12-10b (append-only): the other stream's lanes after the first sweep
+
+Carl's decision (2026-12-10). Read-only pass over `deepseek_push/` commits and files dated after this sweep's first
+pass (HORIZON_JOIN, DIAL1, MUK_CENSUS, ONESHOT, G10C_ENV, BH_CHAIN, and STIFF1 as it stood on disk, not yet committed).
+Numbers are quoted from those files; none is recomputed here. Information only; adopts nothing; changes no gate word;
+kappa = 1/2, 5.41 and L* stay FITTED. Nothing above is edited.
+
+| # | lane | what it says | status against the record | use for the chain |
+|---|---|---|---|---|
+| 25 | HORIZON_JOIN | NO JOIN: the vacuum postulate's length c/sqrt(G rho) equals the horizon lane's R* by shared Friedmann algebra; the horizon's own coefficient-free count gives kappa = 0.460659, not 1/2 | agrees with the record (0.4607; BST1, MCM1) | none: the vacuum postulate stays a premise, equivalent to kappa = 1/2 (FPC1 `T4_iff`) |
+| 26 | DIAL1 | PASSES: the share locked at 16/3 fits the CMB at Delta chi2 +0.409 if a0 moves +1.217 % (its two dials compose into one factor on a0); at the record's a0 the same lock costs +21.145 | consistent with XKP1 (the tie is INCONSISTENT at the record's a0); the pass is bought by refitting a0, which the lane says itself | none as a derivation: with the a0-H0 tie the pair (kappa, X) lies on one curve; (1/2, 5.41) and (about 0.506, 16/3) are both on it; neither value is forced |
+| 27 | MUK_CENSUS | 43 mass-scale rows; "1.72" traced to a chameleon mass over a stale H; proposes mu_K = 1.72 H0/c = 3.8669e-4 per Mpc as "the clock's mass" and says FPC1 A5's size claim is false there | A5's Lean pair and its three size rows are recomputed by that lane and STAND; the proposed value is the small-stiffness horn: the lane's own row reads "not cold by z 3400", and the record's floors are 8.89e6 per Mpc (BBN) and 17 per Mpc (forest). A5 itself gives the small ratio at 0.063 per Mpc (`L4_KiDS_ratio`) | none: choosing a small mu_K restates the one-stiffness problem from the galaxy side; it does not make rule 6 a limit of the adopted point |
+| 28 | STIFF1 (on disk, uncommitted) | OPEN; names a "missing term" mu_0^2 (rho_b/rho_*)^p psi^2 with p >= 1.5311, from a band "mu_eff >= 198 per Mpc at rho_b = 1e-21 kg/m^3 and <= 1.00 per Mpc at 1e-24" | ERRATUM CANDIDATE for that lane (not applied; it is another stream's file): the record's floors are cosmological (forest, lensing web, BBN: FLH1 FROZEN_CRITERIA.md lines 52-53 and RPS1's gates) and its ceiling is for galaxy hosts (FLH1 line 54, 0.063 per Mpc); the band puts the floor on galaxies. A term anchored at 198 per Mpc at galaxy density leaves the cold term on inside galaxies, where FPC1 A5 proves the law needs it absent. Not audited line by line | none as stated. A density key in the record's direction is graded by OSP1 (function of the cold density) and is not on record for the baryon density |
+| 29 | ONESHOT | the other stream's version with a cold sector and a threshold speed v* marked DATUM: NOT ALL-PASS, no row gained | the threshold is not derived (the lane says so) | none |
+| 30 | BH_CHAIN | integrates BHS1 / BHR1: stealth Schwarzschild-de Sitter hole; no mark on the relations; one tension row (King balance) | agrees with BHS1 / BHR1 | done in Lean as FPC1 A8 (`closed_chain_bh`), with the falling / held branch theorems |
+| 31 | G10C_ENV | NO: the faint gas-rich galaxies' deficit is not environmental at fixed mass | data row, outside the chain | none |
+
+Net: no new lane makes kappa, the share or L* an output, and none supplies rule 6's condition. Two points carry
+forward: the pair (kappa, X) is one curve under the a0-H0 tie (row 26), and the held / falling branch structure of
+the clock (row 30, FPC1 A8).
