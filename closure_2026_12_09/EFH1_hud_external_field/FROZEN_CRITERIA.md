@@ -5,7 +5,7 @@ author has read LAW2, RAW10, RHC1, EFR1, EFR1R and EFC1). Adopts nothing; change
 decision). kappa = 1/2 and 5.41 FITTED. Footings canonical (a0 = 9.3603e-11) / alt (1.1312e-10), never pooled. Cold
 dark energy is a gravitating field component, never a particle.
 
-Prompt: Carl's "okay swing it then.." (2026-12-09), after RHC1.
+Carl's decision, 2026-12-09: lane opened, after RHC1. (Label edited 2026-12-09 under the standing no-quote rule; no criterion changed.)
 
 ## 0. A correction to the lane's premise, stated before any number
 

@@ -22,7 +22,7 @@ What this lane is:
   and both runs give NO in every cell.
 - Adopts nothing and changes no gate word (that is Carl's decision). kappa = 1/2 and 5.41 FITTED. Footings and readings
   are never pooled. Cold dark energy is a gravitating field component, never a particle.
-- Prompt: Carl's "okay swing it then.." (2026-12-09).
+- Carl's decision, 2026-12-09: lane opened.
 
 ## A correction to the premise
 
