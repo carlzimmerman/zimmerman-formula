@@ -1,5 +1,19 @@
 # DRV1 result: SPINE PARTIAL. kappa, X and L* are POSTULATE-FITTED
 
+**ELV2 patch (lane ELV2; `../ELV2_3d_uniqueness/ELV2_SPINE_PATCH.md`), applied: uniqueness of the 3-D field equation
+on boxes is PROVED. The spine stays PARTIAL; the counts do not change.**
+- Form B's flux v -> mu(abs(v)/a0) v is strictly monotone (`ELV2.JB_strictMono`). By the monotone-operator argument,
+  the AQUAL / form B equation div(mu(abs(grad phi)/a0) grad phi) = 4 pi G rho with Dirichlet data has at most one C^1
+  solution on a box, weak or strong (`ELV2.formB_weak_unique`, `ELV2.formB_strong_unique`); so does the linear
+  Poisson problem, i.e. the Newtonian potential and QUMOND's second step (`ELV2.poisson_unique`). Two stationary points
+  of the action (ELV1 A1) with equal boundary values coincide (`ELV2.stationary_unique`).
+- Row S10c-disc stays PROVED (PARTIAL); its residual narrows to existence (no Sobolev spaces in Mathlib),
+  uniqueness on all of R^3 with a condition at infinity and on non-box regions, and the Helmholtz identification.
+- Counts unchanged: 34 rows; **28 PROVED, 5 PROVED (PARTIAL), 0 POSTULATE, 1 POSTULATE-FITTED (L*), 0 NOT
+  FORMALIZED.** `lake build ELV2` passes; 38 of 38 ELV2 theorems show only `propext`, `Classical.choice`,
+  `Quot.sound`; MUTATE all as predicted. Constants unchanged: kappa = 1/2, X = 5.41, L* POSTULATE-FITTED. Adopts
+  nothing; changes no gate word.
+
 **ELV1 patch 2 (ELV1 addendum A1, origin 8b769849bc; `ELV1_SPINE_PATCH_2.md`), applied: S2b now covers the 3-D field
 equation and is PROVED (PARTIAL). The spine stays PARTIAL.**
 - On any box in R^3, form B's static functional is stationary iff div(mu(abs(grad phi)/a0) grad phi) = 4 pi G rho at
