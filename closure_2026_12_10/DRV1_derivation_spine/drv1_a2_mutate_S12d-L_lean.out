@@ -1,0 +1,125 @@
+DRV1_A2_MUTATE_S12d_L.lean:40:49: warning: Variable name `hN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+DRV1_A2_MUTATE_S12d_L.lean:68:10: warning: This simp argument is unused:
+  Fin.sum_univ_three
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [kd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+DRV1_A2_MUTATE_S12d_L.lean:142:84: error: unsolved goals
+alpha r : ℝ
+n zeta Z : ℝ → ℝ
+N1 Z1 Z2 : ℝ
+hr : r ≠ 0
+hn : HasDerivAt n N1 r
+hz : HasDerivAt zeta Z1 r
+hZ : HasDerivAt Z Z2 r
+hZr : Z r = Z1
+he : HasDerivAt (fun s => Real.exp (n s + zeta s)) (Real.exp (n r + zeta r) * (N1 + Z1)) r
+h :
+  HasDerivAt (((fun y => -4 * y ^ 2) * fun s => Real.exp (n s + zeta s)) * Z)
+    ((-4 * (↑2 * r ^ (2 - 1)) * Real.exp (n r + zeta r) + -4 * r ^ 2 * (Real.exp (n r + zeta r) * (N1 + Z1))) * Z r +
+      ((fun y => -4 * y ^ 2) * fun s => Real.exp (n s + zeta s)) r * Z2)
+    r
+⊢ -(Z1 * 8) - Z1 * r * N1 * 4 - Z1 ^ 2 * r * 4 - r * Z2 * 4 = -(Z1 * 8) - Z1 * r * N1 * 3 - Z1 ^ 2 * r * 4 - r * Z2 * 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+DRV1_A2_MUTATE_S12d_L.lean:165:97: error: unsolved goals
+alpha r : ℝ
+n zeta Nf Zf : ℝ → ℝ
+N1 N2 Z1 Z2 : ℝ
+hn : HasDerivAt n N1 r
+hz : HasDerivAt zeta Z1 r
+hN : HasDerivAt Nf N2 r
+hZ : HasDerivAt Zf Z2 r
+hNr : Nf r = N1
+hZr : Zf r = Z1
+he : HasDerivAt (fun s => Real.exp (n s + zeta s)) (Real.exp (n r + zeta r) * (N1 + Z1)) r
+h :
+  HasDerivAt (((fun x => x ^ 2) * fun s => Real.exp (n s + zeta s)) * ((fun y => 4 * Zf y) + fun y => 2 * alpha * Nf y))
+    ((↑2 * r ^ (2 - 1) * Real.exp (n r + zeta r) + r ^ 2 * (Real.exp (n r + zeta r) * (N1 + Z1))) *
+        ((fun y => 4 * Zf y) + fun y => 2 * alpha * Nf y) r +
+      ((fun x => x ^ 2) * fun s => Real.exp (n s + zeta s)) r * (4 * Z2 + 2 * alpha * N2))
+    r
+⊢ -(r * Real.exp (n r + zeta r) * N1 * alpha * 4) - r * Real.exp (n r + zeta r) * Z1 * 8 -
+                r ^ 2 * Real.exp (n r + zeta r) * N1 * Z1 -
+              r ^ 2 * Real.exp (n r + zeta r) * N1 * Z1 * alpha * 2 -
+            r ^ 2 * Real.exp (n r + zeta r) * N1 ^ 2 * alpha -
+          r ^ 2 * Real.exp (n r + zeta r) * Z1 ^ 2 * 2 -
+        r ^ 2 * Real.exp (n r + zeta r) * alpha * N2 * 2 -
+      r ^ 2 * Real.exp (n r + zeta r) * Z2 * 4 =
+    -(r * Real.exp (n r + zeta r) * N1 * alpha * 4) - r * Real.exp (n r + zeta r) * Z1 * 8 -
+              r ^ 2 * Real.exp (n r + zeta r) * N1 * Z1 * alpha * 2 -
+            r ^ 2 * Real.exp (n r + zeta r) * N1 ^ 2 * alpha -
+          r ^ 2 * Real.exp (n r + zeta r) * Z1 ^ 2 * 2 -
+        r ^ 2 * Real.exp (n r + zeta r) * alpha * N2 * 2 -
+      r ^ 2 * Real.exp (n r + zeta r) * Z2 * 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+DRV1_A2_MUTATE_S12d_L.lean:177:97: error: unsolved goals
+alpha r : ℝ
+n zeta Nf Zf : ℝ → ℝ
+N1 N2 Z1 Z2 : ℝ
+hn : HasDerivAt n N1 r
+hz : HasDerivAt zeta Z1 r
+hN : HasDerivAt Nf N2 r
+hZ : HasDerivAt Zf Z2 r
+hNr : Nf r = N1
+hZr : Zf r = Z1
+he : HasDerivAt (fun s => Real.exp (n s + zeta s)) (Real.exp (n r + zeta r) * (N1 + Z1)) r
+h :
+  HasDerivAt (((fun x => x ^ 2) * fun s => Real.exp (n s + zeta s)) * ((fun y => 4 * Nf y) + fun y => 4 * Zf y))
+    ((↑2 * r ^ (2 - 1) * Real.exp (n r + zeta r) + r ^ 2 * (Real.exp (n r + zeta r) * (N1 + Z1))) *
+        ((fun y => 4 * Nf y) + fun y => 4 * Zf y) r +
+      ((fun x => x ^ 2) * fun s => Real.exp (n s + zeta s)) r * (4 * N2 + 4 * Z2))
+    r
+⊢ -(r * Real.exp (n r + zeta r) * N1 * 8) - r * Real.exp (n r + zeta r) * Z1 * 8 -
+                r ^ 2 * Real.exp (n r + zeta r) * N1 * Z1 * 5 -
+              r ^ 2 * Real.exp (n r + zeta r) * N1 ^ 2 * 4 +
+            r ^ 2 * Real.exp (n r + zeta r) * N1 ^ 2 * alpha -
+          r ^ 2 * Real.exp (n r + zeta r) * Z1 ^ 2 * 2 -
+        r ^ 2 * Real.exp (n r + zeta r) * N2 * 4 -
+      r ^ 2 * Real.exp (n r + zeta r) * Z2 * 4 =
+    -(r * Real.exp (n r + zeta r) * N1 * 8) - r * Real.exp (n r + zeta r) * Z1 * 8 -
+                r ^ 2 * Real.exp (n r + zeta r) * N1 * Z1 * 4 -
+              r ^ 2 * Real.exp (n r + zeta r) * N1 ^ 2 * 4 +
+            r ^ 2 * Real.exp (n r + zeta r) * N1 ^ 2 * alpha -
+          r ^ 2 * Real.exp (n r + zeta r) * Z1 ^ 2 * 2 -
+        r ^ 2 * Real.exp (n r + zeta r) * N2 * 4 -
+      r ^ 2 * Real.exp (n r + zeta r) * Z2 * 4
+'DRV1M.extrinsic_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.christoffel_conformal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.ricci_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.R3_conformal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.accel_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.density_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.radial_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.ibp_radial' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.EL_n_formula' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.EL_z_formula' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.ansatz_derivs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.series_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.series_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.coeff2_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.coeff2_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.beta_from_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.linear_symbols' depends on axioms: [propext, Classical.choice, Quot.sound]

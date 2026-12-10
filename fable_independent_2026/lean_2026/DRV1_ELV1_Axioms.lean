@@ -35,3 +35,9 @@ import ELV1
 #print axioms ELV1.D3.formB_stationary3_iff
 #print axioms ELV1.D3.spherical_consistency
 #print axioms ELV1.D3.flux_eq
+#print axioms ELV1.D3.stationaryU_iff
+#print axioms ELV1.D3.formB_stationaryU_iff
+#print axioms ELV1.D3.formB_stationary3_iff_all
+#print axioms ELV1.D3.formB_weakU_iff
+#print axioms ELV1.D3.Jv_contDiff
+#print axioms ELV1.D3.null_forces_vacuumU

@@ -22,14 +22,16 @@ So the postulate set is not vacuous.
 
 ## The irreducible list (16 postulates, 4 data inputs)
 
-After the ELV1 patches (origins 1bdff3083a, 8b769849bc): P2 is a theorem in spherical symmetry and in 3-D on boxes
-where grad phi != 0, and stays a postulate only at field nulls or on general domains; P8 is a theorem on flat FRW from the weaker P8' (no energy exchange of the Lambda sector). In
-the spherical / FRW scope the list is therefore 15 postulates (P1, P3-P7, P8', P9-P16) and 4 data inputs.
+After the ELV1 patches (origins 1bdff3083a, 8b769849bc, 0ba55c950a): P2 is a theorem in spherical symmetry and in
+3-D on any bounded open region, field nulls included, and would be a postulate only for the whole space with a
+condition at infinity; P8 is a theorem on flat FRW from the weaker P8' (no energy exchange of the Lambda sector). In
+the spherical / FRW / bounded-region scope the list is therefore 15 postulates (P1, P3-P7, P8', P9-P16) and 4 data
+inputs. P14 and P16 are physics not derived by the action (A2: exact Lean structures).
 
 | # | name | plain words | in Lean | status |
 |---|---|---|---|---|
 | P1 | P-action | The static sector's Lagrangian is AQUAL with F(s) = s - 2 sqrt s + 2 log(1 + sqrt s). It is the same law as QX17B's W in Legendre form. | `DRV1.F` (definition); everything downstream is proved from it | POSTULATE (chosen so that the law comes out; the form of the law is a choice, not derived) |
-| P2 | P-EL | The radial field equation is the action's Euler-Lagrange equation in divergence form: d/dr [r^2 mu(g/a0) g] = 4 pi G r^2 rho. | `StaticSphere.EL`; hypothesis `hEL` of `Field.gauss_form` | THEOREM in spherical symmetry (ELV1 `radial_stationary_iff`, `EL_of_stationary`; origin 1bdff3083a) and in 3-D on boxes where grad phi != 0 (ELV1 A1 `D3.formB_stationary3_iff`; origin 8b769849bc). The dynamics is stationarity of the action built from P1. As a postulate, P2 is needed only where grad phi = 0 or outside a box. Proved: the bracket is the g-derivative of P1's density (`Law.flux_from_F`). |
+| P2 | P-EL | The radial field equation is the action's Euler-Lagrange equation in divergence form: d/dr [r^2 mu(g/a0) g] = 4 pi G r^2 rho. | `StaticSphere.EL`; hypothesis `hEL` of `Field.gauss_form` | THEOREM in spherical symmetry (ELV1 `radial_stationary_iff`, `EL_of_stationary`) and in 3-D on any bounded open region, field nulls included (ELV1 A2 `D3.formB_stationaryU_iff`; weak form `D3.formB_weakU_iff` for C^1 potentials; ELV1 patch 3). Not needed as a postulate on any bounded region; it would be needed only for the whole space with a condition at infinity. Proved: the bracket is the g-derivative of P1's density (`Law.flux_from_F`). |
 | P3 | P-matter | Matter couples to the metric only. The baryons' Newtonian field obeys Gauss: g_N = G M / r^2 with M' = 4 pi r^2 rho. | `StaticSphere.newton`, `StaticSphere.mass` | POSTULATE (rule 1) |
 | P4 | P-regularity | r^2 (mu(g/a0) g - g_N) -> 0 at the centre. | `StaticSphere.reg` | POSTULATE (boundary condition) |
 | P5 | P-tie | a0 is kappa times a monomial in (c, G, rho). | `Scale.a0tie`, `FormB.a0` | POSTULATE for the monomial restriction. The exponents (1, 1/2, 1/2) are then PROVED by units (`Scale.dim_unique`). |
@@ -41,9 +43,9 @@ the spherical / FRW scope the list is therefore 15 postulates (P1, P3-P7, P8', P
 | P11 | P-share | X = 5.41 units of charge per unit of baryons | `FormB.X_fitted` | **POSTULATE-FITTED** (to the CMB) |
 | P12 | P-noslip, P-lensing | Phi = Psi (the traceless equation carries no scalar term). Light bends by grad(Phi + Psi) in the weak field. | hypothesis `hT` of `Lensing.*`, `StaticSphere.lensing` | POSTULATE (P-lensing is literature geometric optics, NOT FORMALIZED) |
 | P13 | P-aether | The Foster-Jacobson alpha1, alpha2 and Jacobson's c_T^2 = 1/(1 - c13) for Einstein-aether, under the clock's map c1 = K_B, c3 = -K_B, c4 = c14 - K_B. | definitions `Solar.alpha1FJ`, `alpha2FJ`; `Solar.cT_clock` | POSTULATE (literature formulas, NOT FORMALIZED). Their reduction under the map is PROVED. |
-| P14 | P-screen | Newton inside a length L*, the law outside. The covariant key is not defined in the action (MUT2 erratum E2). | `FormB.Lstar`, `Solar.gScreened` | **POSTULATE-FITTED**: L* about 25 pc (G1/G6 reading, >= 21.7 / 22.9 pc); 0.06 pc for MUT1's member |
+| P14 | P-screen | Newton inside a length L*, the law outside. The covariant key is not defined in the action (MUT2 erratum E2). | `FormB.Lstar`, `Solar.gScreened`; (A2) the structure `P14Screen` (L* > 0; key r < L*, radius form) | **POSTULATE-FITTED, physics not derived by the action** (A2): L* about 25 pc (G1/G6 reading, >= 21.7 / 22.9 pc); 0.06 pc for MUT1's member. Consequences PROVED from the structure: `P14Screen.newton_inside`, `law_outside`, `excess_outside`, `jump` |
 | P15 | rule 5 | Counted once: a hot system holds X times the baryons that fell into it. | `Cosmo.counted_once`, `FormB.hot_baryon_fraction` | POSTULATE (a rule, not a solution of the action; FORM6) |
-| P16 | rule 6 | The joint: in systems slower than v*(z), the law's halo inside R_3 and the reference layout outside. | `Cosmo.vstar_scaling` (v*(z) algebra only) | POSTULATE (a rule; R_3 is a lane's construction; NOT FORMALIZED; FORM6 [Q19]: "it is NOT CONSTRUCTIBLE in form B's action family") |
+| P16 | rule 6 | The joint: in systems slower than v*(z), the law's halo inside R_3 and the reference layout outside. | `Cosmo.vstar_scaling`; (A2) the structure `P16Joint`: v*(z) = v*(0) H0/H(z); R_3 > 0; a reference shape S (monotone, continuous, S 0 = 0, S R_3 < 1, S -> 1); slow systems (v < v*): M_ph inside R_3, M_ph(R_3) + (X M_b - M_ph(R_3))(S r - S R_3)/(1 - S R_3) outside; fast systems: X M_b S r | **POSTULATE, physics not derived by the action** (A2; FORM6 [Q19]: not constructible in form B's action family); v*(0) and the R_3 fraction FITTED. Consequences PROVED: `P16Joint.join`, `continuous_at_R3`, `monotone_slow`, `total_slow`, `total_fast`, `lensing_inside`, `vstar_falls` |
 | data | G, c, H0, Omega_L | measured inputs | `FormB.G`, `.c`, `.H0`, `.ΩΛ` | data, not postulates. PD1's committed footings imply H0 = 67.40 km/s/Mpc and Omega_L = 0.6847 (`drv1_regress.out`). |
 
 The integer k = 3 of rule 6 sits inside P16.
@@ -87,3 +89,15 @@ These enter A1's theorems as hypotheses and are named as each step's residual in
 | S10c-disc | 1-D (slab) and axisymmetric (cylinder) reductions of QUMOND; a subspace K of gradient fields with nu g_N - g orthogonal to it | the QUMOND equations; the Helmholtz split (no Lean) |
 | S13d | the linear fluid equations in conformal Newtonian gauge | literature (standard cosmological perturbation theory) |
 | S14b | the khronon sector's quadratic action lines (GTL3 / C5); G8b's multi-cell chain | C5's Lagrangian; H2N5's Lean file (cited) |
+
+## Addendum A2: what changed (not new postulates of form B)
+
+- P2: a theorem on any bounded open region, field nulls included (ELV1 patch 3).
+- P14 and P16: stated as exact Lean structures (`DRV1.P14Screen`, `DRV1.P16Joint`) and labelled physics not derived
+  by the action; every formula-level scorecard consequence is proved from them. The spine is complete relative to
+  them in rows S12b and S16.
+- Hypotheses of A2's PROVED (PARTIAL) theorems: (S12d) the static, shift-free ADM form N sqrt(gamma)[R3 + alpha_c a^2]
+  with dust coupling -rho* N; the Euler-Lagrange expression as the stationarity condition of a radial Lagrangian
+  nonlinear in the fields; (S14b) KM1's quadratic matrix as the khronon's quadratic action; (S13d) the
+  Ma-Bertschinger hierarchy's form. None adds a physics premise beyond P12, P13.
+

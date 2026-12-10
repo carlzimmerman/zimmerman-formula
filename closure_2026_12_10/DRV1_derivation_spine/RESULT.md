@@ -1,5 +1,44 @@
 # DRV1 result: SPINE PARTIAL. kappa, X and L* are POSTULATE-FITTED
 
+**Addendum A2 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A2.md`, origin fedeb9a3b6): SPINE PARTIAL.
+Rows S12b and S16 close as exact postulates; the five PROVED (PARTIAL) rows S2b, S10c-disc, S12d, S13d, S14b block
+SPINE COMPLETE, each on a named Mathlib gap or compiled numerics.**
+- **Counts: 34 rows; 26 PROVED, 5 PROVED (PARTIAL), 2 POSTULATE (physics not derived by the action: S12b = P14,
+  S16 = P16), 1 POSTULATE-FITTED (S17, L*), 0 COMPLETE-WITH-NUMERICS, 0 NOT FORMALIZED.** (Before A2: 28 / 5 / 0 / 1 /
+  0. S12b and S16 were counted PROVED for their algebra while their physics content was NOT FORMALIZED; they now carry
+  the word the criteria give them.)
+- (iv) S12d: the PN field equations are derived from the static density in Lean (`PNDerive`): K_ij = 0 on static
+  slices; the Christoffel symbols of e^(2 zeta) delta from the metric; R3 = -e^(-2 zeta)(4 lap zeta + 2 abs(grad
+  zeta)^2) as the trace of the Ricci tensor built from them; N sqrt(gamma)(R3 + alpha_c a^2) = KM3's density; radial
+  jets; integration by parts to L1 = r^2 e^(n+zeta)[4 n' zeta' + 2 zeta'^2 + alpha_c n'^2]; its Euler-Lagrange
+  expressions with the flux derivatives computed in Lean; on KM3's ansatz no O(1), O(e) term and O(e^2) =
+  (m^2/r^2) eqN, eqZ, so beta = 1 (`beta_from_action`) rests on derived equations. Still PARTIAL: the ADM split and
+  dust coupling are taken as the action's form; ELV1's proved first variation covers k L(psi') + j psi only, so the
+  Euler-Lagrange expression of this nonlinear radial Lagrangian is used as the stationarity condition.
+- (vi) S14b: KM1's system is the Euler-Lagrange system of a symmetric quadratic form; eliminating the constraints
+  gives A omega^2 - B k^2 with A = (8 + 12 eps)/eps, B = 4 (2 - alpha)/alpha: no ghost and no gradient instability
+  for eps > 0, 0 < alpha < 2, c_s^2 = eps (2 - alpha)/(alpha (2 + 3 eps)), the zero of KM1's determinant; a ghost
+  for -2/3 < eps < 0. H2N5's G8b chain (multi-cell C1/C2 and the bounded-operator continuum chain) now compiles on
+  the spine with targeted imports (`DRV1.G8b`). Still PARTIAL: continuum hypotheses H-W, H-R, H-T.
+- (ii) S10c-disc: not advanced. Mathlib has no Newtonian potential on R^n and no mean-value property or Liouville
+  theorem for harmonic functions on R^n (complex plane only); a self-contained proof did not fit the lane.
+- (vii), (viii): P14 and P16 are exact Lean structures (`P14Screen`, `P16Joint`); proved from them: Newton inside L*,
+  the law outside, 0 <= g - g_N <= a0 outside, the step at L*; the join at R_3, continuity and monotonicity of the
+  slow profile, total X M_b on both branches, lensing mass M + M_ph = nu M inside R_3, v* falling with H.
+- (v) S13d: the truncated cold hierarchy (any l_max) at v = 0 freezes every l >= 2 moment and reduces l = 0, 1 to
+  CDM exactly (`Hierarchy`). COMPLETE-WITH-NUMERICS not awarded: the CO1 run used compiled CLASS.
+- (iii) S9: PROVED in the FRW scope, which is the whole of its use (a0 enters only on FRW). General-spacetime Bianchi
+  not claimed (no Riemann tensor of a general metric in Mathlib).
+- ELV1 patch 3 (origin 0ba55c950a) applied: S2b now covers any bounded open region, field nulls included; still
+  PROVED (PARTIAL) (phi C^2 on R^3, bounded U, existence).
+- Hygiene: 5 new modules (PNDerive, Scalar, G8bChain, Rules, Hierarchy); `lake build DRV1` passes with
+  LEAN_NUM_THREADS=2, peak RSS 3.03 GB; `#print axioms` 217 of 217 DRV1 theorems and 38 of 38 cross-library (ELV1)
+  constants show only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`, `native_decide` or `axiom`. MUTATE
+  (`drv1_a2_mutate.out`): 5 controls and 7 twins, every twin fails exactly its predicted set. Regressions
+  (`drv1_a2_regress.out`): 20 symbolic checks, ALL PASS (exact zeros), incl. an independent sympy Ricci scalar of
+  the conformal 3-metric and KM1's determinant.
+- Constants unchanged: kappa = 1/2, X = 5.41, L* POSTULATE-FITTED. Adopts nothing; changes no gate word.
+
 **ELV2 patch (lane ELV2; `../ELV2_3d_uniqueness/ELV2_SPINE_PATCH.md`), applied: uniqueness of the 3-D field equation
 on boxes is PROVED. The spine stays PARTIAL; the counts do not change.**
 - Form B's flux v -> mu(abs(v)/a0) v is strictly monotone (`ELV2.JB_strictMono`). By the monotone-operator argument,

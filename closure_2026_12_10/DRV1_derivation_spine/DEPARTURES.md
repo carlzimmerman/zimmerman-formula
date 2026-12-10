@@ -83,3 +83,28 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
   digits; the largest error is 6.5e-18.
 - **A1-D10. Build time.** The clean rebuild of all 12 modules took 62.1 s (DRV1's 8 alone: 37.6 s); the
   per-module times are in `drv1_build.out`. Peak RSS was 2.63 GB, under the 6 GB cap.
+
+## A2
+
+- **A2-D1. S14b MUTATE.** The criteria's twin (eps > 0 -> eps < 0 in the health hypothesis, predicted:
+  `scalar_healthy` fails) was added after the first run of `drv1_a2_mutate.py`, which had a different S14b twin
+  (matrix entry M11 sign; predicted `km1_rows`, `reduced_scalar`). Both predictions were written before each twin's
+  own run; both MATCH.
+- **A2-D2. Predicted sets wider than the criteria's sentence.** For S12d, S16 and S13d the criteria name one theorem
+  ("the curvature theorem", "the continuity theorem", "the reduction theorem"); the script lists the full predicted
+  set (every theorem that uses the mutated definition) before the run. The named theorem is in each set.
+- **A2-D3. A second S12d twin.** S12d-L (L1's cross term 4 -> 3) was added beside the criteria's R3 twin, to test the
+  integration by parts and Euler-Lagrange chain.
+- **A2-D4. G8b chain: control only.** `G8bChain.lean` is H2N5.lean lines 33-328 copied verbatim into
+  `DRV1.G8b` with targeted imports; its MUTATE twins are H2N5's own. Here only a control twin is run.
+- **A2-D5. S10c-disc not attempted in Lean.** After checking Mathlib (no Newtonian potential, no harmonic
+  mean-value / Liouville on R^n), a self-contained Newtonian-potential proof was judged beyond the lane; the row is
+  unchanged.
+- **A2-D6. ELV1 patch 3 applied in this push.** `ELV1_SPINE_PATCH_3.md` (origin 0ba55c950a) was on disk, not yet
+  applied; A2 applied it to S2b, gap (i) and P2 because the recount needs it. S2b's word does not change.
+- **A2-D7. S12b, S16 recounted.** A1's counts listed them as PROVED although their physics content was NOT
+  FORMALIZED; A2 gives them the criteria's word POSTULATE (physics not derived by the action). PROVED falls 28 -> 26.
+- **A2-D8. S12d linear system.** `linear_symbols` checks KM1's static rows against the plane-wave Euler-Lagrange
+  expressions of the quadratic density whose fluxes are written in the docstring; the flux derivation itself is not
+  a Lean variation (named in the residual).
+

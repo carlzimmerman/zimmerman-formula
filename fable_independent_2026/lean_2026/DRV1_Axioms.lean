@@ -1,6 +1,6 @@
 import DRV1
 
-/-! DRV1 axiom audit (with addendum A1): one `#print axioms` line per theorem of the DRV1 library (list generated from the environment). -/
+/-! DRV1 axiom audit (with addenda A1 and A2): one `#print axioms` line per theorem of the DRV1 library (list generated from the environment). -/
 
 #print axioms DRV1.Background.a_pos
 #print axioms DRV1.Background.a_zero
@@ -164,3 +164,58 @@ import DRV1
 #print axioms DRV1.ynu_deriv_gt_one
 #print axioms DRV1.ynu_eq
 #print axioms DRV1.ynu_hasDeriv
+#print axioms DRV1.extrinsic_static
+#print axioms DRV1.christoffel_conformal
+#print axioms DRV1.ricci_trace
+#print axioms DRV1.R3_conformal
+#print axioms DRV1.accel_sq
+#print axioms DRV1.density_static
+#print axioms DRV1.radial_jets
+#print axioms DRV1.ibp_radial
+#print axioms DRV1.EL_n_formula
+#print axioms DRV1.EL_z_formula
+#print axioms DRV1.ansatz_derivs
+#print axioms DRV1.series_n
+#print axioms DRV1.series_z
+#print axioms DRV1.coeff2_limit
+#print axioms DRV1.coeff2_zero
+#print axioms DRV1.beta_from_action
+#print axioms DRV1.linear_symbols
+#print axioms DRV1.km1_rows
+#print axioms DRV1.km1_symmetric
+#print axioms DRV1.quad_EL
+#print axioms DRV1.reduced_scalar
+#print axioms DRV1.scalar_healthy
+#print axioms DRV1.dispersion_is_det
+#print axioms DRV1.ghost_if_eps_neg
+#print axioms DRV1.G8b.H2N4.Ta_MT
+#print axioms DRV1.G8b.H2N4.Ta_ML
+#print axioms DRV1.G8b.H2N4.Tb_congr
+#print axioms DRV1.G8b.H2N4.inv_smul_mat
+#print axioms DRV1.G8b.H2N4.Tc_inv_antitone
+#print axioms DRV1.G8b.H2N4.Td_assembly
+#print axioms DRV1.G8b.H2N4.Td_floor
+#print axioms DRV1.G8b.H2N4.Td_diag_instance
+#print axioms DRV1.G8b.H2N2.T1_plain
+#print axioms DRV1.G8b.H2N2.T2_weighted
+#print axioms DRV1.G8b.H2N5.C1_chain
+#print axioms DRV1.G8b.H2N5.C2_chain_from_Y
+#print axioms DRV1.G8b.H2N5.code_weight_L
+#print axioms DRV1.G8b.H2N5.code_weight_T
+#print axioms DRV1.G8b.H2N5.Cont_weak
+#print axioms DRV1.G8b.H2N5.Cont_inverse_step
+#print axioms DRV1.G8b.H2N5.Cont_chain
+#print axioms DRV1.P14Screen.newton_inside
+#print axioms DRV1.P14Screen.law_outside
+#print axioms DRV1.P14Screen.excess_outside
+#print axioms DRV1.P14Screen.jump
+#print axioms DRV1.P16Joint.join
+#print axioms DRV1.P16Joint.continuous_at_R3
+#print axioms DRV1.P16Joint.monotone_slow
+#print axioms DRV1.P16Joint.total_slow
+#print axioms DRV1.P16Joint.total_fast
+#print axioms DRV1.P16Joint.lensing_inside
+#print axioms DRV1.P16Joint.vstar_falls
+#print axioms DRV1.cold_moments_frozen
+#print axioms DRV1.cold_moments_stay_zero
+#print axioms DRV1.cold_reduction

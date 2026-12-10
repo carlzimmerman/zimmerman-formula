@@ -1,0 +1,70 @@
+DRV1_A2_MUTATE_S16.lean:87:89: error: unsolved goals
+J : P16Joint
+XMb : ℝ
+Mph : ℝ → ℝ
+⊢ 0 = Mph J.R3
+DRV1_A2_MUTATE_S16.lean:94:18: error: Type mismatch
+  ContinuousAt.add continuousAt_const
+    (ContinuousAt.div_const
+      (ContinuousAt.mul continuousAt_const (ContinuousAt.sub (Continuous.continuousAt J.S_cont) continuousAt_const))
+      ?m.84)
+has type
+  ContinuousAt ((fun x => ?m.30) + fun x => ((fun x => ?m.45) * (J.S - fun x => ?m.75)) x / ?m.84) ?m.83
+but is expected to have type
+  ContinuousAt (fun r => (XMb - Mph J.R3) * (J.S r - J.S J.R3) / (1 - J.S J.R3)) J.R3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+DRV1_A2_MUTATE_S16.lean:119:106: error: unsolved goals
+J : P16Joint
+XMb : ℝ
+Mph : ℝ → ℝ
+hM : Monotone Mph
+hX : Mph J.R3 ≤ XMb
+hd : 0 < 1 - J.S J.R3
+hc : 0 ≤ (XMb - Mph J.R3) / (1 - J.S J.R3)
+r : ℝ
+⊢ XMb * J.S r * (1 - J.S J.R3)⁻¹ - XMb * J.S J.R3 * (1 - J.S J.R3)⁻¹ - Mph J.R3 * J.S r * (1 - J.S J.R3)⁻¹ +
+      Mph J.R3 * J.S J.R3 * (1 - J.S J.R3)⁻¹ =
+    XMb * J.S r * (1 - J.S J.R3)⁻¹ - XMb * J.S J.R3 * (1 - J.S J.R3)⁻¹ + Mph J.R3 -
+        Mph J.R3 * J.S r * (1 - J.S J.R3)⁻¹ +
+      Mph J.R3 * J.S J.R3 * (1 - J.S J.R3)⁻¹
+DRV1_A2_MUTATE_S16.lean:127:25: warning: `if_true` has been deprecated: Use `ite_true` instead
+DRV1_A2_MUTATE_S16.lean:127:34: warning: `if_false` has been deprecated: Use `ite_false` instead
+DRV1_A2_MUTATE_S16.lean:132:25: warning: `if_false` has been deprecated: Use `ite_false` instead
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+DRV1_A2_MUTATE_S16.lean:139:64: error: unsolved goals
+J : P16Joint
+XMb : ℝ
+Mph : ℝ → ℝ
+hd : 1 - J.S J.R3 ≠ 0
+h :
+  Filter.Tendsto (fun a => (XMb - Mph J.R3) * (J.S a - J.S J.R3) / (1 - J.S J.R3)) Filter.atTop
+    (nhds ((XMb - Mph J.R3) * (1 - J.S J.R3) / (1 - J.S J.R3)))
+h2 : Filter.Tendsto (fun x => Mph J.R3 + (XMb - Mph J.R3) * (J.S x - J.S J.R3) / (1 - J.S J.R3)) Filter.atTop (nhds XMb)
+e : Mph J.R3 + (XMb - Mph J.R3) * (1 - J.S J.R3) / (1 - J.S J.R3) = XMb
+r : ℝ
+⊢ Mph J.R3 - Mph J.R3 * J.S r * (1 - J.S J.R3)⁻¹ + Mph J.R3 * J.S J.R3 * (1 - J.S J.R3)⁻¹ +
+        XMb * J.S r * (1 - J.S J.R3)⁻¹ -
+      XMb * J.S J.R3 * (1 - J.S J.R3)⁻¹ =
+    -(Mph J.R3 * J.S r * (1 - J.S J.R3)⁻¹) + Mph J.R3 * J.S J.R3 * (1 - J.S J.R3)⁻¹ + XMb * J.S r * (1 - J.S J.R3)⁻¹ -
+      XMb * J.S J.R3 * (1 - J.S J.R3)⁻¹
+'DRV1M.P14Screen.newton_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.P14Screen.law_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.P14Screen.excess_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.P14Screen.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.P16Joint.join' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.P16Joint.continuous_at_R3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.P16Joint.monotone_slow' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.P16Joint.total_slow' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.P16Joint.total_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.P16Joint.lensing_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.P16Joint.vstar_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
