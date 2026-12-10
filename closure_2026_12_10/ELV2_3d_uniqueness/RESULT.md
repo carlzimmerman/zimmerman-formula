@@ -77,3 +77,18 @@ changes the same way. The counts do not change.
 `FROZEN_CRITERIA.md`, `RESULT.md`, `DEPARTURES.md`, `ELV2_SPINE_PATCH.md`, `elv2_build.out`, `elv2_axioms.lean`,
 `elv2_axioms.out`, `elv2_mutate.py`, `elv2_mutate.out`, `elv2_m{1,2,3}_{control,mutant}.lean`. Lean:
 `fable_independent_2026/lean_2026/ELV2.lean`, `ELV2/Monotone.lean`, `ELV2/Unique.lean`, `ELV2/Wire.lean`.
+
+## Addendum (post hoc, after the words): the parent session's statement-design check
+
+The parent session sent a hand derivation after the words were set. It was checked here with sympy, not taken on
+trust. Writing F(s) = s^2 - 2s + 2 ln(1 + s) with s = |grad phi|/a0 gives the same function as DRV1's
+F(|grad phi|^2/a0^2). Its derivative is dF/ds = 2 s mu(s), and the flux magnitude h(s) = s^2/(1 + s) has
+h'(s) = s(s + 2)/(1 + s)^2 > 0. This is the monotonicity that `JB_strictMono` proves.
+
+Near zero F(s) = (2/3) s^3 + O(s^4). Around an isolated mass in the deep regime (g = K/r), the radial action density
+r^2 F(K/r) therefore falls as (2/3) K^3 / r. Its integral diverges logarithmically, so on all of R^3 the physical
+solution is not a minimiser of a finite functional. This agrees with the lane's design. ELV1 A1's variation uses
+compactly supported variations on a bounded box, and ELV2's uniqueness is stated on a bounded box with Dirichlet
+data. The exterior / whole-space case stays residual R-B1. When it is attempted, it should be stated for
+differences of solutions, with an explicit decay or integrability hypothesis on grad(phi1 - phi2), and not as
+minimisation. Nothing graded changes.
