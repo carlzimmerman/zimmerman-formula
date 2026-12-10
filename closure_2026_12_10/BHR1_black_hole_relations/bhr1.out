@@ -1,0 +1,51 @@
+DATA vdB rows 245; own upper limits 52; audit UL matched 16; clean 177; Gaspari optical clean 73; Davis 48; galaxies.json clean 93
+
+R1 M_BH-sigma (King momentum balance in form B's law)
+  predicted log M at 200 km/s: rule5 (f_g 0.156) 8.492; law (f_g 1.0) 9.299
+  vdB slope: N 177 slope 4.677 [95% 4.13, 5.31] bisector 5.51 scatter 0.557 | pred 4.0 -> TENSION
+  vdB normalisation (slope 4): fit 8.268 +- 0.571 (pop) | rule5 pred 8.492 -> CONSISTENT
+  vdB normalisation (slope 4): fit 8.268 +- 0.571 (pop) | law pred 9.299 -> CONSISTENT
+  Gaspari slope: N 73 slope 4.325 [95% 3.70, 5.15] bisector 5.21 scatter 0.392 | pred 4.0 -> CONSISTENT
+  Gaspari normalisation (slope 4): fit 8.525 +- 0.394 (pop) | rule5 pred 8.492 -> CONSISTENT
+  Gaspari normalisation (slope 4): fit 8.525 +- 0.394 (pop) | law pred 9.299 -> TENSION
+  vdB incl. 16 audit UL (variant): N 193 slope 4.622 [95% 4.12, 5.24] bisector 5.46 scatter 0.542 | pred 4.0 -> TENSION
+
+R1-low-sigma: log M = a + b log(sig/200) + c log10(1 + a0 R_e/(2 sig^2)); form B pred c = -1, LCDM c = 0
+  canonical: N 177 x min/med/max 0.010/0.209/1.411 (lever 0.378 dex); c 1.04 [95% -0.34, 2.56] -> vs -1 TENSION; c = 0 excluded: False
+  alt: N 177 x min/med/max 0.012/0.252/1.706 (lever 0.427 dex); c 0.88 [95% -0.31, 2.22] -> vs -1 INCONSISTENT; c = 0 excluded: False
+
+R2 fixed baryon fraction (deep regime): slopes 4 (V_f), 1 (M_b); a0 cross-check
+  Davis M_BH-v_max: N 42 slope 6.684 [95% 4.75, 8.61] bisector 8.67 scatter 0.496 | pred 4.0 -> TENSION
+  M_BH-M_sph (galaxies.json): N 93 slope 1.141 [95% 1.02, 1.26] bisector 1.29 scatter 0.468 | pred 1.0 -> TENSION
+  M_BH-M_gal (variant): N 93 slope 1.515 [95% 1.32, 1.74] bisector 1.88 scatter 0.601 | pred 1.0 -> INCONSISTENT
+  a0 cross-check canonical: N 73 median a0_est/a0 24.1 (16-84 13.7-64.8) -> deep reading applies to bulges: False
+  a0 cross-check alt: N 73 median a0_est/a0 19.9 (16-84 11.4-53.7) -> deep reading applies to bulges: False
+
+R3 sphere of influence vs r_M: Q = sig^4/(G M a0) = (r_M/r_infl)^2
+  canonical: N 177 Q min 9.7 (NGC5055) median 685; Q<1: 0; r_infl > L*: 70; on M_sigma(rule5) Q = 415 -> CONSISTENT
+  alt: N 177 Q min 8.0 (NGC5055) median 567; Q<1: 0; r_infl > L*: 70; on M_sigma(rule5) Q = 343 -> CONSISTENT
+
+R4 early SMBHs: Eddington budget on form B's background (Omega_m = (1+X) Omega_b)
+  Omega_m 0.3156; t0 13.789 Gyr; t_Edd 450.5 Myr, t_Sal 50.1 Myr
+  A2744-QSO1 z 7.0451 M 5.01e+07: seed z20 11.49 e-folds -> M_seed >= 5.14e+02; z25 12.47 -> 1.93e+02 -> CONSISTENT
+  GN-z11 z 10.6 M 1.00e+06: seed z20 5.13 e-folds -> M_seed >= 5.92e+03; z25 6.11 -> 2.22e+03 -> CONSISTENT
+  LCDM (Omega_m 0.3153) vs form B age at z 7.05 differ by 0.39 Myr
+  law boost on seed halos (if read as slow systems): max e-fold gain 1.933 (both footings, 1e6-1e8 at z 20-25)
+  UHZ1: DERIVED ONLY (no numbers on disk); M_seed,min = M_obs exp(-(t(10.07) - t(z_seed))/t_Sal), z_seed 25 factor exp(-6.74)
+
+R5 GW speed, dipole, PTA band
+  c_T - 1 = 0.0e+00 -> CONSISTENT; mu_K 1.21e-26 /m; c14_eff LIGO 6.7e-41, PTA 6.7e-21
+  PTA band (BH-only field, 0.01-10 pc, 1e8-1e10 Msun): max nu - 1 = 8.11e-04 (pred < 1e-3: True)
+
+R6 charge budget (brackets)
+  1e9 Msun hole, sigma 200: collisionless capture over 13.8 Gyr at share-X density 5.1e-01 of M_BH; BHL upper X_BH 6.8e-04 (vs X 5.41); BCG core charge/baryon shift ~ 1e-03
+
+R7 T_H at a0 vs de Sitter
+  canonical: a0 9.3603e-11; M_a0 1.625e+23 Msun; T_H 3.796e-31 K = T_U 3.796e-31; T_dS(H_ref)/T_U 5.7888; cH0/a0 6.996
+  alt: a0 1.1312e-10; M_a0 1.345e+23 Msun; T_H 4.587e-31 K = T_U 4.587e-31; T_dS(H_ref)/T_U 5.7888; cH0/a0 5.789
+  rewriting: T_dS/T_U = 1/(kappa sqrt(3/8pi)) = 5.7888; LEE set 640 constants cover 100.0 % of log[1,20] at +-5 % -> NUMEROLOGY; 2 pi off by 8.5 %
+
+Controls
+  K0 W(a0=0)=W_King True; textbook M_sigma(Ob/Om) log 8.492; t0 within 1 % True
+  K1 planted 4 -> 3.97 rec True; planted 5 -> 4.93 rec True
+  M3 planted c = -1 -> -1.20 [95% -2.37, -0.12] recovered True
