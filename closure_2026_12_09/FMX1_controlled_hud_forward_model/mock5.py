@@ -22,7 +22,7 @@ def planted_vc(R_kpc, Mst, Rd, Mgas, Rg, Rt, a0, dlt=0.0):
     g = gN * fm.nu_B(gN / a0) * 10 ** dlt
     return np.sqrt(g * R_kpc * fm.KPC) / 1e3, gN
 
-def make_mock(rng, template, D_Mpc, Mst, Rd, MHI, Rg, Rt, inc, pa, sigma, z0_kpc, vsys, rms, dlt=0.0, ncloud=2_000_000):
+def make_mock(rng, template, D_Mpc, Mst, Rd, MHI, Rg, Rt, inc, pa, sigma, z0_kpc, vsys, rms, dlt=0.0, ncloud=2_000_000, snr=None):
     nv, ny, nx = template["data"].shape; pix = template["pix"]; v = template["v"]; dv = template["dv"]
     kpp = pix / 206265.0 * D_Mpc * 1e3
     R = rng.gamma(2.0, Rg, ncloud); R = R[R < Rt]; n = R.size
@@ -47,6 +47,8 @@ def make_mock(rng, template, D_Mpc, Mst, Rd, MHI, Rg, Rt, inc, pa, sigma, z0_kpc
     sm = np.fft.irfft2(np.fft.rfft2(cube, axes=(-2, -1)) * K, s=(ny, nx), axes=(-2, -1)) * bap
     noise = rng.normal(0, 1, (nv, ny, nx))
     noise = np.fft.irfft2(np.fft.rfft2(noise, axes=(-2, -1)) * K, s=(ny, nx), axes=(-2, -1))
+    if snr is not None:                     # D3: S/N-matched mock: noise lowered (never raised) so peak/rms = data's peak/rms - 1
+        rms = min(rms, float(sm.max()) / max(snr - 1.0, 1.0))
     noise *= rms / noise.std()
-    out = dict(template); out["data"] = sm + noise
+    out = dict(template); out["rms_used"] = rms; out["data"] = sm + noise
     return out

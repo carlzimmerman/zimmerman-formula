@@ -94,7 +94,7 @@ def _k2_one(job):
     a = np.loadtxt(os.path.join(DATA, "sparc_data", nm + "_rotmod.dat"), comments="#")
     c = prep(fm.load_cube(path), D, float(a[-1, 0]), frac)
     Ms = 0.5 * s["L36"] * 1e9; Rd = max(s["Reff"], 0.05) / 1.678
-    t0 = time.time(); F = fm5.fit_cube5(c, D); an = fm5.analyse(F, Ms, Rd); q = fm5.quality(F)
+    t0 = time.time(); F = fm5.fit(c, D); an = fm5.analyse(F, Ms, Rd); q = fm5.quality(F)
     R = F["vnodes_kpc"]; inside = a[:, 0] <= R[-1]
     lr = np.log10(np.interp(a[inside, 0], R, an["Vc_med"]) / a[inside, 1])
     # information: V at SPARC's own inclination (grid point nearest)
@@ -143,28 +143,43 @@ def setups():
                         MHI=S["mask_flux"] * 2.356e5 * D * D, rms=S["rms"], vsys=float(np.median(c["v"])), r98_kpc=r98 * kpp))
     json.dump(out, open(p, "w"), indent=1); return out
 
+def snr_table():
+    """D3: per Gault cube, peak / rms inside the v5b detection mask (rms = std of 80 line-free channels, central box)."""
+    p = os.path.join(HERE, "fmx1_snr.json")
+    if os.path.exists(p): return json.load(open(p))
+    out = {}
+    for s in setups():
+        c = fm.load_cube(os.path.join(RHC1, s["cube"])); d = c["data"]; nv = d.shape[0]
+        sd = float(d[list(range(40)) + list(range(nv - 40, nv)), 32:96, 32:96].std()); m = fm5.make_mask_b(c, fm.robust_rms(d))
+        out[s["name"]] = float(np.where(m, d, 0).max() / sd)
+    json.dump(out, open(p, "w"), indent=1); return out
+
 def _mock_one(job):
-    key, s, j, dlt = job
+    key, s, j, dlt = job[:4]; snr = job[4] if len(job) > 4 else None
     fm.WORKERS = 1
     tpl = fm.load_cube(os.path.join(RHC1, s["cube"])); rng = np.random.default_rng(20261210 + j)
     ci = rng.uniform(math.cos(math.radians(80)), math.cos(math.radians(20))); inc = math.degrees(math.acos(ci))
     pa = rng.uniform(0, 360); z0 = rng.uniform(0.1, 0.5); Rt = s["R_HI"]; Rg = Rt / 3.0
-    c = mock5.make_mock(rng, tpl, s["D"], s["Mst"], s["Rd"], s["MHI"], Rg, Rt, inc, pa, 8.0, z0, s["vsys"], s["rms"], dlt=dlt)
-    t0 = time.time(); F = fm5.fit_cube5(c, s["D"]); an = fm5.analyse(F, s["Mst"], s["Rd"]); q = fm5.quality(F)
+    c = mock5.make_mock(rng, tpl, s["D"], s["Mst"], s["Rd"], s["MHI"], Rg, Rt, inc, pa, 8.0, z0, s["vsys"], s["rms"], dlt=dlt, snr=snr)
+    t0 = time.time(); F = fm5.fit(c, s["D"]); an = fm5.analyse(F, s["Mst"], s["Rd"]); q = fm5.quality(F)
     anM = fm5.analyse(F, s["Mst"], s["Rd"], {f: 10 * a for f, a in fm.A0.items()})
     sm = summarize(F, an, q)
-    return dict(key=key, j=j, template=s["name"], dlt=dlt, inc_true=inc, z0=z0, Rt=Rt, in68=bool(sm["i_lo"] <= inc <= sm["i_hi"]),
+    return dict(key=key, j=j, template=s["name"], dlt=dlt, snr_matched=snr is not None, rms_used=c["rms_used"], rms_tpl=s["rms"], inc_true=inc, z0=z0, Rt=Rt, in68=bool(sm["i_lo"] <= inc <= sm["i_hi"]),
                 Delta_true=dlt, Delta_rec=an["canonical"]["med"], Delta_rec_alt=an["alt"]["med"], Delta_rec_MUT=anM["canonical"]["med"],
                 secs=time.time() - t0, **{k: v for k, v in sm.items() if k in ("i_med", "i_lo", "i_hi", "i_mode", "sigma", "R_last", "flux_ratio", "quality", "beam_kpc", "Vc_med", "vnodes_kpc")})
 
 def k1():
     S = setups()
     for s in S: P(f"set-up {s['name']:11s} D {s['D']:.1f} R_HI {s['R_HI']:.1f} kpc (mask r98 {s['r98_kpc']:.1f}) M_HI {s['MHI']:.2e} M* {s['Mst']:.2e} R_d {s['Rd']:.2f}")
-    jobs = [(f"L{j}", S[j % len(S)], j, 0.0) for j in range(44)] + [(f"V{j}", S[j % len(S)], 100 + j, -0.60) for j in range(22)]
-    res = run_pool("k1", jobs, _mock_one, 10)
+    SN = snr_table()
+    for s in S: P(f"data peak S/N {s['name']:11s} {SN[s['name']]:.1f}")
+    jobs = ([(f"L{j}", S[j % len(S)], j, 0.0, SN[S[j % len(S)]["name"]]) for j in range(44)] +          # K1L graded (D3, S/N matched)
+            [(f"V{j}", S[j % len(S)], 100 + j, -0.60) for j in range(22)] +                              # K1V as frozen
+            [(f"F{j}", S[j % len(S)], j, 0.0) for j in range(44)])                                       # K1L as frozen (information, D3)
+    res = run_pool("k1", jobs, _mock_one, 11)
     out = {}
-    for tag, dl in (("K1L", 0.0), ("K1V", -0.60)):
-        rs = [r for r in res if r["dlt"] == dl]; good = [r for r in rs if not r["quality"]]
+    for tag, dl, pre in (("K1L", 0.0, "L"), ("K1V", -0.60, "V"), ("K1L_frozen_noise", 0.0, "F")):
+        rs = [r for r in res if r["key"].startswith(pre)]; good = [r for r in rs if not r["quality"]]
         d = np.array([r["Delta_rec"] for r in good]); fr = len(good) / len(rs)
         out[tag] = dict(n=len(rs), n_ok=len(good), frac_ok=fr, mean=float(d.mean()) if d.size else float("nan"),
                         se=float(d.std(ddof=1) / math.sqrt(d.size)) if d.size > 1 else float("nan"), sd=float(d.std(ddof=1)) if d.size > 1 else float("nan"),
@@ -179,7 +194,9 @@ def k1():
             tab.append(dict(lo=lo, hi=hi, n=len(b), mean=float(np.mean(b)) if b else None, sd=float(np.std(b)) if len(b) > 1 else None))
             P(f"  {tag} true i {lo}-{hi}: n {len(b)}, recovered - true {np.mean(b) if b else float('nan'):+.3f} (sd {np.std(b) if len(b) > 1 else float('nan'):.3f})")
         out[tag]["by_i"] = tab
-    L = out["K1L"]; V = out["K1V"]
+    L = out["K1L"]; V = out["K1V"]; Fz = out["K1L_frozen_noise"]
+    Fz["pass_"] = bool(Fz["frac_ok"] >= 0.75 and abs(Fz["mean"]) <= 0.10 and 0.45 <= Fz["cover68"] <= 0.95)
+    P(f"K1L with frozen noise (information, D3): {Fz['n_ok']}/{Fz['n']} pass quality, mean {Fz['mean']:+.3f}, coverage {Fz['cover68']:.2f} -> would {'PASS' if Fz['pass_'] else 'FAIL'}")
     L["pass_"] = bool(L["frac_ok"] >= 0.75 and abs(L["mean"]) <= 0.10 and 0.45 <= L["cover68"] <= 0.95)
     V["pass_"] = bool(V["frac_ok"] >= 0.75 and abs(V["mean"] - L["mean"] - (-0.60)) <= 0.15)
     L["MUT_fails"] = bool(abs(L["mean_MUT"]) > 0.10)
@@ -195,7 +212,7 @@ def _hud_one(job):
     fm.WORKERS = 1
     path = t["cube"] if os.path.isabs(t["cube"]) else os.path.join(RHC1, t["cube"])
     D = float(t["D"]); b = t["b"]; c = fm.load_cube(path)
-    t0 = time.time(); F = fm5.fit_cube5(c, D); an = fm5.analyse(F, b["Mst"], b["Rd"]); q = fm5.quality(F)
+    t0 = time.time(); F = fm5.fit(c, D); an = fm5.analyse(F, b["Mst"], b["Rd"]); q = fm5.quality(F)
     anM = fm5.analyse(F, b["Mst"], b["Rd"], {f: 10 * a for f, a in fm.A0.items()})
     return dict(key=key, name=t["name"], src=t["src"], D=D, baryons=b, Delta_MUT={f: anM[f]["med"] for f in fm.A0}, secs=time.time() - t0,
                 **summarize(F, an, q))
