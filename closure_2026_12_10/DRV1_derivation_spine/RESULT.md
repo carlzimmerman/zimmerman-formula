@@ -1,6 +1,31 @@
 # DRV1 result: SPINE PARTIAL. kappa, X and L* are POSTULATE-FITTED
 
-**The verdict:**
+**Addendum A1 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A1.md`, origin eb88293e48): the four steps the
+record did numerically are now PROVED (PARTIAL). The spine stays PARTIAL.**
+- **S14b khronon / light-cone health: PROVED (PARTIAL).** G8a's kinetic matrix, sigma elimination and Minkowski tensor
+  (omega^2 = k^2); criterion B's ordering; criterion A's FAILS content; G8b's chain in its one-cell case. Residual:
+  G8b's multi-cell chain (H2N5, cited) and its continuum hypotheses H-W, H-R, H-T; C5's Minkowski scalar and non-FRW
+  numerics.
+- **S12d PPN: PROVED (PARTIAL).** The static linear solution is unique: gamma = 1, G_N = G/(1 - alpha_c/2). KM3's
+  O(m^2/r^2) equations give beta = 1 (control gamma = 2 gives 3/2). BPS alpha_2 differs from the FJ form at
+  O(alpha_c^2). Nordtvedt, Mercury, and the screen adds 0. Residual: the PN field equations' derivation from the
+  action (KM3 sympy; Mathlib has no Lorentzian curvature calculus).
+- **S10c-disc non-spherical field: PROVED (PARTIAL).** Slab and infinite cylinder: QUMOND's solution is the algebraic
+  law exactly (the slab is G16's vertical field). The 3-D phantom identity and the exact sign condition for a
+  negative disc phantom. QUMOND as an L^2 projection: norm(g) <= norm(nu g_N). Residual: 3-D existence / uniqueness for
+  a general disc and the Helmholtz identification (no Poisson theory or Helmholtz-Hodge on R^3 in Mathlib).
+- **S13d CMB perturbations: PROVED (PARTIAL).** The fluid equations reduce exactly to CDM's at w = c_s^2 = eps = 0;
+  pressure term <= 1e-9 k^2 abs(delta); Y-gating kills the linear coupling; Poisson source rho_b (delta_b + X delta_c);
+  EdS modes t^(2/3), t^(-1). Residual: the Boltzmann hierarchy, recombination and line of sight (CLASS numerics) and
+  X's fit.
+- Counts now: 34 rows; 28 PROVED, 4 PROVED (PARTIAL), 1 POSTULATE, 1 POSTULATE-FITTED, 0 NOT FORMALIZED. 125 written
+  theorems; `#print axioms` 162 of 162 clean.
+- Hygiene: clean rebuild 62.1 s, peak RSS 2.63 GB; regressions ALL PASS. **MUTATE: 3 of the 4 step twins match their
+  frozen prediction; S14b's twin is a MISMATCH by one extra theorem** (`KQ_taylor`, A1-D1), and the 4 controls fail
+  none.
+- Constants unchanged: kappa = 1/2, X = 5.41, L* POSTULATE-FITTED. A1 adopts nothing and changes no gate word.
+
+**The verdict (DRV1, before A1):**
 - Form B's formula chain now rests on one machine-checked spine. It runs from 16 named postulates and 4 data inputs
   to every quantitative formula the scorecard uses.
 - Of the spine's 33 steps, Lean proves 28, with 91 theorems over Mathlib's reals. One step is a postulate, one is a
@@ -18,17 +43,18 @@ Criteria: `FROZEN_CRITERIA.md`, committed alone first (origin ad4a23c102). Depar
 Carl's decision (2026-12-10) opened the lane. Information only: adopts nothing, changes no gate word. kappa = 1/2 and
 5.41 FITTED. Footings never pooled. Cold dark energy is a gravitating field component.
 
-## 1. The counts
+## 1. The counts (after addendum A1; DRV1's own counts in brackets)
 
 | | number |
 |---|---|
-| spine steps (rows of `SPINE.md` section 1) | 33 |
-| PROVED | 28. Four of them carry a named NOT FORMALIZED part: S9 (the Bianchi step), S10c (discs), S12b (the screen's key), S16 (R_3) |
+| spine steps (rows of `SPINE.md` section 1) | 34 [33]: A1 added row S10c-disc |
+| PROVED | 28 [28]. Three carry a named NOT FORMALIZED part: S9 (the Bianchi step), S12b (the screen's key), S16 (R_3); S10c's disc part is now row S10c-disc |
+| PROVED (PARTIAL) | 4 [0]: S10c-disc, S12d, S13d, S14b, each with its residual in `SPINE.md` |
 | POSTULATE | 1 (S2b, the Euler-Lagrange equation P2) |
 | POSTULATE-FITTED | 1 (S17, L*) |
-| NOT FORMALIZED | 3 (S12d PPN gamma and beta at post-Newtonian order; S13d CMB perturbations; S14b khronon / light-cone health) |
-| Lean theorems written | 91, in 8 modules plus the root, plus 34 postulate fields |
-| `#print axioms` | 127 of 127 lines show only `propext`, `Classical.choice`, `Quot.sound` (2 `sizeOf_spec` lines show none) |
+| NOT FORMALIZED | 0 [3] |
+| Lean theorems written | 125 [91] in 12 [8] modules plus the root, plus 34 postulate fields |
+| `#print axioms` | 162 of 162 [127] lines clean: 160 show only `propext`, `Classical.choice`, `Quot.sound`; 2 `sizeOf_spec` lines show none |
 | `sorry` / `native_decide` / float `#eval` / physics `axiom` | 0 / 0 / 0 / 0 |
 
 Which postulates the proved steps rest on (the full table is in `SPINE.md`):
@@ -81,6 +107,23 @@ Which postulates the proved steps rest on (the full table is in `SPINE.md`):
 
 ## 3. Hygiene
 
+After A1:
+- `lake build DRV1`: clean rebuild of all 12 modules 62.1 s, peak RSS 2.63 GB (`drv1_build.out`). The axiom audit
+  peaks at 2.54 GB.
+- **A1 MUTATE** (`drv1_a1_mutate.py` -> `drv1_a1_mutate.out`, Lean outputs `drv1_a1_mutate_*_lean.out`). A theorem
+  fails if Lean reports an error inside it or if it compiles only through a failed theorem (`sorryAx`; A1-D2).
+  - Controls (each A1 module renamed only): none fail. MATCH x 4.
+  - S12d gamma = 2: fails exactly `beta_one`, `beta_value`. MATCH.
+  - S10c slab boundary condition dropped: fails exactly `slab_exact`. MATCH.
+  - S13d c_s^2 = 1/3: fails exactly `cdm_reduction`. MATCH.
+  - S14b K(Q) sign flipped: fails `KQ2_nonneg`, `kin_entries`, `sigma_eliminated` as predicted, **and also
+    `KQ_taylor`**. MISMATCH. The twin flips K(Q) and K'' but `KQ_taylor` writes K'(Q) = 2 mu^2 (Q - 1) as a literal,
+    which the flip makes wrong (A1-D1). The script exits 1 and the mismatch stands as the result.
+- **A1 regression** (`drv1_a1_regress.py` -> `drv1_a1_regress.out`): ALL PASS at 1e-12 (GTL3, KM3, FJ-BPS, slab,
+  cylinder, EdS). CO1's omega_d/omega_b is 5.407 (canonical) and 5.412 (alt) against X = 5.41: information only.
+
+DRV1 before A1:
+
 - `lake build DRV1` passes. Clean rebuild 37.6 s, peak RSS 2.50 GB (`drv1_build.out`).
 - Axiom audit: `drv1_axioms.out`, generated from the environment by `DRV1_Axioms.lean`.
 - **MUTATE** (`drv1_mutate.py` -> `drv1_mutate.out`, Lean outputs `drv1_mutate_{K0,K,X}_lean.out`):
@@ -130,8 +173,9 @@ Which postulates the proved steps rest on (the full table is in `SPINE.md`):
 ## 6. Files
 
 - Lean: `fable_independent_2026/lean_2026/DRV1.lean`, `DRV1/{Law,Field,Scale,Phantom,Lensing,Solar,Cosmo,Spine}.lean`,
-  `DRV1_Axioms.lean`.
+  A1: `DRV1/{Health,PPN,Disc,Perturb}.lean`; `DRV1_Axioms.lean`.
 - `lakefile.toml`: one added `[[lean_lib]] name = "DRV1"` block. No other line changed; `defaultTargets` unchanged.
 - Lane: `FROZEN_CRITERIA.md`, `SPINE.md`, `POSTULATES.md`, `DEPARTURES.md`, `RESULT.md`, `drv1_build.out`,
   `drv1_axioms.out`, `drv1_mutate.py`/`.out` (+ three Lean outputs), `drv1_regress.py`/`.out`,
   `drv1_cert_inventory.py`/`.tsv`/`.out`.
+- A1: `FROZEN_CRITERIA_A1.md`, `drv1_a1_mutate.py`/`.out` (+ eight Lean outputs), `drv1_a1_regress.py`/`.out`.

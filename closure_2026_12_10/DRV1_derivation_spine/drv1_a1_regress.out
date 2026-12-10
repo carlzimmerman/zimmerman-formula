@@ -1,0 +1,45 @@
+R1 S14b: GTL3 G8a sympy strings vs DRV1.Health closed forms
+  symbolic: sigma_eliminated identity (Kin_zz + 4 Gy^2/Vss - kinEff) simplifies to 0
+  symbolic: tensor omega^2/k^2 = 1 (record 1)
+  symbolic: Kin_eta0_zz: record - Lean = 0
+  Kin_eta0_zz on 200 random points                                 max rel err 0.000e+00  PASS
+  symbolic: Gy_eta0: record - Lean = 0
+  Gy_eta0 on 200 random points                                     max rel err 0.000e+00  PASS
+  symbolic: Vss_eta0: record - Lean = 0
+  Vss_eta0 on 200 random points                                    max rel err 0.000e+00  PASS
+  symbolic: effective_kinetic_x2_after_sigma: record - Lean = 0
+  effective_kinetic_x2_after_sigma on 200 random points            max rel err 0.000e+00  PASS
+  symbolic: tensor_kin: record - Lean = 0
+  tensor_kin on 200 random points                                  max rel err 0.000e+00  PASS
+  symbolic: tensor_grad: record - Lean = 0
+  tensor_grad on 200 random points                                 max rel err 0.000e+00  PASS
+R2 S12d: KM3 stored rows vs -4 alpha_c, alpha2BPS, nordtvedt
+  alpha_1 = -4 alpha_c (6 rows)                                    max rel err 0.000e+00  PASS
+  alpha_2 = alpha2BPS (6 rows)                                     max rel err 0.000e+00  PASS
+  eta_N = 4 alpha_c + alpha_c (alpha_c - c2)/(3 c2) (6 rows)       max rel err 0.000e+00  PASS
+  Mercury factor (2 + 2 gamma - beta)/3 = 1                        max rel err 0.000e+00  PASS
+R3 S12d: KM3 printed O(e^2) equations and P1/P2 strings vs DRV1.PPN
+  symbolic: E_n: record - m^2/r^2 * Lean = 0
+  E_n on 200 random points                                         max rel err 0.000e+00  PASS
+  symbolic: E_z: record - m^2/r^2 * Lean = 0
+  E_z on 200 random points                                         max rel err 0.000e+00  PASS
+  symbolic: P1 GN_over_G - 1/(1 - alpha_c/2) = 0; gamma 1 (static_linear: psi = phi)
+  symbolic: P2 d - (alpha_c - 2)/8 = 0; b 0, beta 1, gamma used 1 (beta_one)
+  sympy solve, gamma = 1: [{b: 0, d: alpha_c/8 - 1/4}]; gamma = 2 control: [{b: 1/2, d: alpha_c/8 - 1}] (beta = 1 + b = 3/2)
+R4 S12d: alpha2_bps_vs_fj with Solar's FJ formula at the clock map
+  FJ(clock map) - BPS = ac^2 (ac + 3 c2)/(2 c2 (2 - ac)), 200 points max rel err 1.423e-28  PASS
+R5 S10c: slab and cylinder: integrated QUMOND equation vs the algebraic law (30 digits)
+  slab, footing canonical: g(z) from g(0)=0 and g' = (nu gN)'      max rel err 6.485e-18  PASS
+  cylinder, footing canonical: g(R) from (R g)' = (R nu gN)'       max rel err 9.088e-27  PASS
+  slab, footing alt: g(z) from g(0)=0 and g' = (nu gN)'            max rel err 6.485e-18  PASS
+  cylinder, footing alt: g(R) from (R g)' = (R nu gN)'             max rel err 9.088e-27  PASS
+  lawField == pd1.py:glaw (gN > 0), footing canonical              max rel err 2.153e-16  PASS
+  lawField == pd1.py:glaw (gN > 0), footing alt                    max rel err 2.165e-16  PASS
+R6 S13d: Einstein-de Sitter modes
+  edsOp(t^(2/3)) / |delta''|                                       max rel err 9.789e-31  PASS
+  edsOp(t^(-1)) / |delta''|                                        max rel err 2.029e-31  PASS
+R7 S13d (INFORMATION ONLY, not graded): CO1 B2 best fit omega_d / omega_b vs X = 5.41
+  canonical: omega_b 0.02236, omega_d 0.1209: ratio 5.4070; X = 5.41; ratio - X = -0.0030 (stored to 4 significant digits; the fit, not a closed form)
+  alt: omega_b 0.02234, omega_d 0.1209: ratio 5.4118; X = 5.41; ratio - X = +0.0018 (stored to 4 significant digits; the fit, not a closed form)
+
+A1 REGRESSION VERDICT: ALL PASS

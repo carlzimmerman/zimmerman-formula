@@ -45,3 +45,41 @@ Each entry says what had been built or seen when it was made.
   - 91 are written theorems.
   - 34 are the Prop-valued fields of `FormB`, `StaticSphere` and `Background` (the postulates themselves).
   - 2 are auto-generated `sizeOf_spec` lemmas, which use no axioms.
+
+## A1
+
+Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
+
+- **A1-D1. S14b MUTATE is a MISMATCH by one theorem.**
+  - The frozen prediction: the twin fails exactly the theorems that use the sign of K''. Before the run the script
+    listed `KQ2_nonneg`, `kin_entries`, `sigma_eliminated`.
+  - The twin flipped the K(Q) sign, as the criteria say: K = -mu^2 (Q - 1)^2 and K'' = -2 mu^2.
+  - It also fails `KQ_taylor`. That theorem writes K'(Q) = 2 mu^2 (Q - 1) as a literal, so flipping K(Q) makes its
+    first-order term wrong. The failure comes from K', not from the sign of K''.
+  - The predicted three fail as predicted: `KQ2_nonneg` by an error, and the other two through it.
+  - The Lean file and the prediction were not changed after the run. The mismatch stands.
+- **A1-D2. What "fails" means in the A1 twins.** Lean admits a theorem whose proof fails, with `sorryAx`, so its
+  dependents still compile.
+  - DRV1's own twins counted only errors inside a theorem.
+  - The A1 script counts errors and also every theorem whose `#print axioms` lists `sorryAx`. It prints the two
+    lists separately.
+  - The rule was written into the script before its first run.
+- **A1-D3. Controls added.** One control twin per A1 module (renamed only). They are not in the criteria; all four
+  fail none.
+- **A1-D4. S14b: G8b re-proved only in its one-cell (diagonal) case** (`g8b_one_cell`). H2N5's multi-cell chain
+  (matrix congruence, inverse antitonicity) is cited, not re-proved on this spine. The word says so.
+- **A1-D5. S10c-disc (c): slices.** The 3-D identity is proved as the one-variable product rule along each axis
+  slice through the point, summed. The divergence as the sum of the slice derivatives is how the statement is
+  posed, not a theorem about `fderiv` on R^3.
+- **A1-D6. S10c-disc (d): an abstract Hilbert space.** K is any subspace with an orthogonal projection. Identifying
+  K with the L^2 gradient fields of R^3 is the residual.
+- **A1-D7. Row naming.** The criteria's "S10c" (the disc field equation) is row **S10c-disc** in `SPINE.md`. The
+  spine's S10c row was already the spherical phantom sign.
+- **A1-D8. S12d regressions are formula-on-formula.**
+  - KM3's stored alpha_1, alpha_2, eta_N rows were computed by KM3 from the same closed forms, so they agree to 0.
+  - The independent content is the symbolic match of KM3's printed O(e^2) equations and of its P1/P2 strings.
+- **A1-D9. R5 profiles.** The slab check uses g_N = -3 a0 tanh z and the cylinder check g_N = -2 a0 R/(1 + R^2).
+  These are smooth test profiles that satisfy the hypotheses, not a fitted disc. The integrals are mpmath at 30
+  digits; the largest error is 6.5e-18.
+- **A1-D10. Build time.** The clean rebuild of all 12 modules took 62.1 s (DRV1's 8 alone: 37.6 s); the
+  per-module times are in `drv1_build.out`. Peak RSS was 2.63 GB, under the 6 GB cap.

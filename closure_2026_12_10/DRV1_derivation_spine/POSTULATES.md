@@ -68,3 +68,16 @@ The integer k = 3 of rule 6 sits inside P16.
 | kappa | 1/2 | **POSTULATE-FITTED** | DRV1 proves only that kappa = a0 / (c sqrt(G rho)) (`Scale.kappa_of_a0`). Nothing in the chain fixes its value. ChainCert's C5 shows the four-form closure leaves it free. HFX1, ATT1, CHQ1, TSK1, the horizon routes and the walled SM bridge found no derivation. DRV1 attempted none and ran no null. |
 | X | 5.41 | **POSTULATE-FITTED** | It enters only through P10/P15. It is fitted to the CMB (G14 "by construction"). No derivation on record. DRV1 attempted none. |
 | L* | about 25 pc (G1/G6); 0.06 pc (MUT1 member) | **POSTULATE-FITTED** | It enters only through P14. HFX1 found the length numerology-level, not forced. MUT1: 0 of 100 regraded members keep their card under a +-10 % change. |
+
+## Addendum A1: hypotheses of the PROVED (PARTIAL) steps (not new postulates of form B)
+
+These enter A1's theorems as hypotheses and are named as each step's residual in `SPINE.md`. None is a field of
+`FormB`.
+
+| step | hypothesis | source |
+|---|---|---|
+| S12d | KM1's static Hamiltonian and trace equations, and KM3's O(m^2/r^2) equations, in their polynomial forms | KM / KM3 sympy expansion of the action (not Lean) |
+| S12d | the PPN combinations for Nordtvedt and Mercury | literature (P13-type) |
+| S10c-disc | 1-D (slab) and axisymmetric (cylinder) reductions of QUMOND; a subspace K of gradient fields with nu g_N - g orthogonal to it | the QUMOND equations; the Helmholtz split (no Lean) |
+| S13d | the linear fluid equations in conformal Newtonian gauge | literature (standard cosmological perturbation theory) |
+| S14b | the khronon sector's quadratic action lines (GTL3 / C5); G8b's multi-cell chain | C5's Lagrangian; H2N5's Lean file (cited) |

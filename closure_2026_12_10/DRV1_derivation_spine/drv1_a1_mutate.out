@@ -1,0 +1,57 @@
+[C-Health] module DRV1/Health.lean; mutation: none (control)
+[C-Health] lean exit 0; theorems 9; failed 0; still checked 9
+[C-Health] error inside : []
+[C-Health] via sorryAx  : []
+[C-Health] predicted    : []
+[C-Health] MATCH
+
+[C-PPN] module DRV1/PPN.lean; mutation: none (control)
+[C-PPN] lean exit 0; theorems 10; failed 0; still checked 10
+[C-PPN] error inside : []
+[C-PPN] via sorryAx  : []
+[C-PPN] predicted    : []
+[C-PPN] MATCH
+
+[C-Disc] module DRV1/Disc.lean; mutation: none (control)
+[C-Disc] lean exit 0; theorems 7; failed 0; still checked 7
+[C-Disc] error inside : []
+[C-Disc] via sorryAx  : []
+[C-Disc] predicted    : []
+[C-Disc] MATCH
+
+[C-Perturb] module DRV1/Perturb.lean; mutation: none (control)
+[C-Perturb] lean exit 0; theorems 8; failed 0; still checked 8
+[C-Perturb] error inside : []
+[C-Perturb] via sorryAx  : []
+[C-Perturb] predicted    : []
+[C-Perturb] MATCH
+
+[S14b] module DRV1/Health.lean; mutation: [('def KQ (mu Q : ℝ) : ℝ := mu ^ 2 * (Q - 1) ^ 2', 'def KQ (mu Q : ℝ) : ℝ := -(mu ^ 2 * (Q - 1) ^ 2)'), ('def KQ2 (mu : ℝ) : ℝ := 2 * mu ^ 2', 'def KQ2 (mu : ℝ) : ℝ := -(2 * mu ^ 2)')]
+[S14b] lean exit 1; theorems 9; failed 4; still checked 5
+[S14b] error inside : ['KQ2_nonneg', 'KQ_taylor']
+[S14b] via sorryAx  : ['kin_entries', 'sigma_eliminated']
+[S14b] predicted    : ['KQ2_nonneg', 'kin_entries', 'sigma_eliminated']
+[S14b] MISMATCH
+
+[S12d] module DRV1/PPN.lean; mutation: [('def gammaExt : ℝ := 1', 'def gammaExt : ℝ := 2')]
+[S12d] lean exit 1; theorems 10; failed 2; still checked 8
+[S12d] error inside : ['beta_one']
+[S12d] via sorryAx  : ['beta_value']
+[S12d] predicted    : ['beta_one', 'beta_value']
+[S12d] MATCH
+
+[S10c] module DRV1/Disc.lean; mutation: [(' (hbc : g 0 = 0 ∧ gN 0 = 0)', '')]
+[S10c] lean exit 1; theorems 7; failed 1; still checked 6
+[S10c] error inside : ['slab_exact']
+[S10c] via sorryAx  : []
+[S10c] predicted    : ['slab_exact']
+[S10c] MATCH
+
+[S13d] module DRV1/Perturb.lean; mutation: [('def csClock : ℝ := 0', 'def csClock : ℝ := 1 / 3')]
+[S13d] lean exit 1; theorems 8; failed 1; still checked 7
+[S13d] error inside : ['cdm_reduction']
+[S13d] via sorryAx  : []
+[S13d] predicted    : ['cdm_reduction']
+[S13d] MATCH
+
+A1 MUTATE VERDICT: MISMATCH (see above)
