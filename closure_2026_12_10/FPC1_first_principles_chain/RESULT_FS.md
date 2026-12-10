@@ -5,30 +5,27 @@ kappa = 1/2, 5.41 and L* stay FITTED. Footings never pooled. The cold component 
 Criteria: `FROZEN_CRITERIA_FS.md` (committed alone first). Lean: `FPC1_FS.lean` (namespace `FPC1FS`). Build: `build_fs.sh`.
 
 ## The word
-
 **STATIC SECTOR REASSEMBLED (CONDITIONAL).** S1 to S7 hold. 41 declarations, axioms propext / Classical.choice /
 Quot.sound only, 0 sorryAx, no `sorry` / `axiom` / `native_decide`, 0 errors / warnings (`fpc1_fs_axioms.out`). The three
 twins fail on their planted claims (`fpc1_fs_mutate.out`). CONDITIONAL: true given the premises in the ledger below.
 
 ## What is proved (exact hypotheses)
-
 - S1 `StaticPremises extends FirstPrinciples`: rho, `ρ_cont : Continuous ρ`, `ρ_nonneg : ∀ s, 0 ≤ s → 0 ≤ ρ s`,
   `ρ_supp : SuppAtZero ρ`, C, Lambda, dPhi, `noSlip : P12NoSlip (deriv (phiOf a0 (4πG) 0 ρ)) dΦ`, m, m_pos, m_lt_one,
-  clock, clock_smooth. No background, SphData, ActionStatic, ColdTermAbsent or M_pos field.
+  clock, clock_smooth. No background, SphData, ActionStatic, ColdTermAbsent or M_pos field. `static_sector`: S2-S5.
 - S2 `carrier SP E0 := closedPremises_of_density_fp SP.toFirstPrinciples E0 SP.C SP.Λ SP.ρ ...` (A9).
   `StaticHolds P := T8Static P ∧ ScreenHolds P ∧ ActionLawHolds P ∧ ClockHolds P ∧ KappaHolds P ∧ ScopeHolds`.
   `T8_split P : T8Holds P ↔ T8Static P ∧ T8Background P` (both directions, nothing dropped);
   `closed_iff_static_background`; `static_of_closed` (projection from `closed_chain`, nothing re-proved);
-  `static_chain SP : ∀ E0, StaticHolds (carrier SP E0)`; `static_indep SP E1 E2 : ... ↔ ...` is `Iff.rfl` (the static
-  conclusion is definitionally the same proposition for any two backgrounds); `carrier_exists` (A1
-  `EinsteinFRW.consistent`) and `static_chain_nonempty`.
+  `static_chain SP : ∀ E0, StaticHolds (carrier SP E0)`; `static_indep SP E1 E2` is `Iff.rfl` (definitionally the
+  same proposition for any two backgrounds); `carrier_exists` (A1 `EinsteinFRW.consistent`), `static_chain_nonempty`.
   Moved OUT of `StaticHolds` because they read the background (`T8Background`): T6 item (8) dust dilution n = n0/a^3,
   item (9) the expansion H^2/H0^2; (E) Friedmann and rho_L constant; (A0) a0 tie constant in time, the canonical a0
   equal to the tie at every t, rho_crit(H(t)) = total density. These stay with A13 and the final assembly.
 - S3 `sphere_holds SP E0`: S.ρ = ρ on r > 0; S.φ = `phiOf a0 (4πG) 0 ρ`; S.M = `Menc 0 ρ` = int_0^r 4 pi s^2 rho;
   phi' = `root a0 (gNof (4πG) 0 ρ r)`; M > 0 on r > 0 (A9 `M_pos_of_sph`); cold term absent; uniqueness: every
-  `S2 : SphData (carrier SP E0).A` with the cold term absent, S2.ρ = ρ on r > 0 and S2.M - S.M -> 0 at 0+ has the same
-  phi' on r > 0 (A9 `E4_unique`, same hypotheses).
+  `S2 : SphData (carrier SP E0).A` with cold term absent, S2.ρ = ρ on r > 0, S2.M - S.M -> 0 at 0+ has the same phi'
+  on r > 0 (A9 `E4_unique`, same hypotheses).
 - S4 `pot_strictMono`: the constructed potential is strictly increasing on (0, inf) (`strictMonoOn_of_deriv_pos`, the
   mean value theorem, with phi' = A9's g > 0). `held_class_holds`: for 0 < r1 < r2: (i) for every mu, K != 0, C > 0,
   the record's quadratic term `fq μ K` has zero held-clock density on [r1, r2] iff mu = 0 (A11 L5); (ii) for every f
@@ -39,17 +36,13 @@ twins fail on their planted claims (`fpc1_fs_mutate.out`). CONDITIONAL: true giv
   G > 0 (`K_ne_zero`) and the carrier's K = 4πG; (b) for every 0 < r1 < r2 and C > 0 there is r in [r1, r2] with
   `dens (fq μc (4πG)) C pot r ≠ 0`; at the carrier's stiffness the density is 0 at every r and C; (c) A8
   `no_third_static_option` with K the carrier's, A5 `L5_cold_iff_muK_zero` for every SphData of the carrier's action,
-  and the carrier's cold term absent. The static sector holds at stiffness 0, a cold sector that exists on a held
-  clock needs a positive stiffness, and on a held clock these cannot be one constant. A limit, not a derivation of
-  rule 6.
+  and the carrier's cold term absent. Stiffness 0 for the static sector, a positive one for a cold sector on a held
+  clock: not one constant. A limit, not a derivation of rule 6.
 - S6 `static_chain_bh SP E0 B : StaticHolds (carrier SP E0) ∧ FPC1BH.BHHolds (carrier SP E0) B`.
-- `static_sector SP E0`: S2, S3, S4 and S5 for every μc > 0 in one statement.
-- S7 `static_consistent f : ∃ SP, SP.footing = f` (FPC1 `T6_consistent`'s principles, placeholder numbers, rho = 1,
-  C = Lambda = 0, m = 1/2, A6's `f0`); `static_full f`: such SP, a background slot E0, and StaticHolds, SphereHolds,
-  HeldClassHolds, SeamHolds at μc = 1, and S6 with A8's `bhWitness`.
+- S7 `static_consistent f : ∃ SP, SP.footing = f` (`T6_consistent`'s placeholder principles, rho = 1, C = Lambda = 0,
+  m = 1/2, A6's `f0`); `static_full f`: such SP, a slot E0, S2-S5 (μc = 1) and S6 with A8's `bhWitness`.
 
 ## Premise ledger (machine-derived: `fpc1_fs_premises.out`; 36 top-level + 9 nested = 45 fields)
-
 | type | fields | n |
 |---|---|---|
 | PRINCIPLE | cap, μq, Fq, Fq_deriv, vac, a0 (inherited); C, Λ (A9's free constants of L_static) | 8 |
@@ -93,8 +86,7 @@ The gate card is outside the Lean. The background is the business of A13 and the
   no matter. `static_indep` shows the static conclusion does not depend on which one; the background conjuncts are in
   `T8Background`, untouched here.
 - S4 / S5 are on A11's uniform-rate held clock with a cold term that is a function of Q alone; no second variable,
-  non-static clock or phase change; the falling / held join stays OPEN (A8).
-- The 3-D field, solver numerics and DRV1's five OPEN rows are not used, as in A7.
+  non-static clock or phase change; the falling / held join stays OPEN (A8). 3-D field and DRV1's OPEN rows unused.
 
 ## Departures
 
@@ -102,5 +94,5 @@ The gate card is outside the Lean. The background is the business of A13 and the
   and is not amended (no history rewrite).
 - Additions beyond the targets: `T8_split` and `closed_iff_static_background` (show the split drops nothing), the
   one-sided item (iv) in S4, and in S5 the zero density at the carrier's stiffness and the carrier's absent cold term.
-- rho is typed EXISTENCE / REGULARITY, as A7 typed `SphData.ρ`; it is the system's input density.
-- The witness background is A1's de Sitter (n = 0); allowed because the static conclusion does not read it.
+- rho is typed EXISTENCE / REGULARITY, as A7 typed `SphData.ρ` (it is the input density). Witness background: A1's
+  de Sitter (n = 0), allowed because the static conclusion does not read it. A third commit trimmed this file.
