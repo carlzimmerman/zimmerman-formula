@@ -1,0 +1,44 @@
+=== A2-M1 ===
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+mutate/FPC1_A2_MUTATE_M1.lean:15:46: error: unsolved goals
+A lam : ℝ
+hA : 0 < A
+hl : 0 < lam
+h : Tendsto (gx A lam) (𝓝[>] 0) (𝓝 (A / (2 * lam ^ 2)))
+this : lam ≠ 0
+⊢ 2 = 1
+exit 1
+=== A2-M2 ===
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+mutate/FPC1_A2_MUTATE_M2.lean:50:98: error: unsolved goals
+lam r : ℝ
+hl : 0 < lam
+hr : 0 < r
+hr0 : r ≠ 0
+hl0 : lam ≠ 0
+hev : deriv (uP lam) =ᶠ[𝓝 r] uPp lam
+⊢ -(r ^ 2 * rexp (r * lam⁻¹)) = -(r ^ 2 * rexp (-(r * lam⁻¹)))
+exit 1
+=== A2-M3 ===
+mutate/FPC1_A2_MUTATE_M3.lean:18:4: error: linarith failed to find a contradiction
+A lam : ℝ
+hA : 0 < A
+hl : 0 < lam
+r : ℝ
+hr : 0 < r
+x✝ : r < lam
+this : 1 - (1 + r / lam) * rexp (-(r / lam)) ≤ (r / lam) ^ 2 / 2
+a✝ : (r / lam) ^ 2 / 2 < (1 + r / lam) * rexp (-(r / lam))
+⊢ False
+failed
+exit 1

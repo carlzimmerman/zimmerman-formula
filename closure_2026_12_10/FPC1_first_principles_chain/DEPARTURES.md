@@ -42,3 +42,29 @@ changes no gate word.
   the conjunct (a datum identification). On alt nothing time-dependent is proved beyond rho_crit(H(t)) = total density.
 - DA1-7 (T5): C = 20; the metric is written ds^2 = -(1 + 2 Phi) dt^2 + (1 - 2 Psi) dx^2 (DRV1.Lensing swaps the
   names; Phi + Psi is the same). The scratch-olean route worked (`--root=<lane>`); no self-contained fallback needed.
+
+## Addendum A2
+
+Addendum A2, 2026-12-10 (FROZEN_CRITERIA_A2.md). Carl's decision (2026-12-10). Information only; adopts nothing;
+changes no gate word. Scope: the isotropic 3-D statements are a model for one fixed m (m depends on direction relative
+to the host field); the per-direction factorisation and the planar kernel are exact for SKY1's kernel; linear regime.
+
+- DA2-1 (the reading): no error found. chi0/(2 lam^2) = 1/L*^2, the sign of the Yukawa (subtracted), and SKY1's m
+  values (1/(1+x)^2 along, 1/(1+x) across, read from SKY1.lean) all hold as stated; re-proved here, not imported
+  (SKY1.lean imports bare Mathlib).
+- DA2-2 (imports): besides DRV1.Rules and Mathlib analysis modules, `FPC1_A2.lean` imports `FPC1` (scratch olean
+  outside the repo, as A1) for the wiring theorem `chain_screen_yukawa`; the MUTATE twins import `FPC1_A2` the same way
+  (not self-contained).
+- DA2-3 (Y2): the unit integral was proved, so the alternative (jump of s' at 0) was not separately stated.
+- DA2-4 (Y3): u, u', u'' are written for every r != 0 with explicit HasDerivAt; Y3(b) is stated with
+  deriv (deriv u) at r > 0. The value of u at r = 0 (Lean's division by zero) plays no role.
+- DA2-5 (Y4(b)): the limit is a squeeze with an added lower bound gx >= A/(2 lam^2) - A r/(3 lam^3) (`gx_ge_inner`,
+  from 1 - (1+t)e^{-t} >= t^2/2 - t^3/3). Y4(a)'s "gx r" is read as gx(r).
+- DA2-6 (Y5): the inside bound is proved at every r > 0, not only r < L*; the outside statement is the one-sided
+  0 <= A/r^2 - gx <= (1+N)e^{-N} A/r^2 (gx < A/r^2 always). Added `lam_eq_Lstar_iff` (range = step radius only at
+  m = 2/3). The step's outside value is the nonlinear law nu g_N, the Yukawa comparison is with the linear excess
+  chi0 g_N; they are compared only in the linear regime.
+- DA2-7 (extras): helper theorems beyond the frozen list (`lam_sq`, `lam_pos`, `chi0_pos`, `f_bounds`, `f_le_half_sq`,
+  `f_ge`, `tail_antitone`, `yk_hasDerivAt`, `ykp_hasDerivAt`, `up_hasDerivAt`, `deriv_u`, `gx_inner_value`) and the
+  wiring `chainYukawa`, `chain_screen_yukawa`. Record mismatch flagged, not resolved: SSG1's hedgehog G M/(nu L*^2)
+  against G M/L*^2 here and in SKY1/C6.

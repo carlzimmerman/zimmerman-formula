@@ -121,3 +121,34 @@ sector (covariant P9, `matter_conserved`); the clock sector's zero FRW stress (Q
 (and the Foster-Jacobson formulas, literature); P15 counted once; P16 the joint; the screen P14; the cap principle;
 the AQUAL class; the vacuum principle (equivalent to kappa = 1/2); the footing (P7) and, on canonical, the
 identification rho_Lambda(0) = Omega_L rho_crit(H0); Fermat's principle (literature).
+
+## Addendum A2 — the screen link as a Yukawa-subtracted response
+
+Addendum A2, 2026-12-10 (FROZEN_CRITERIA_A2.md, RESULT_A2.md). Carl's decision (2026-12-10). Information only; adopts
+nothing; changes no gate word. kappa = 1/2, 5.41 and L* stay FITTED. Lean file `FPC1_A2.lean` (imports `FPC1`,
+`DRV1.Rules`, targeted Mathlib analysis); 37 theorems + 2 definitions, axioms propext / Classical.choice / Quot.sound
+only, 0 sorryAx.
+
+Scope: m depends on direction relative to the host field, so the isotropic 3-D statements are a model for one fixed
+m, not the full anisotropic kernel; the per-direction factorisation and the planar kernel exp(-|x|/lam)/(2 lam) are
+exact for SKY1's kernel; linear regime only.
+
+Link 8 (10), the screen, now reads:
+- **Stiffness term gamma_L F(Pi) (in the action; SKY1)** -> linear kernel m/(1 - m + q^2 m/2) ->
+  `kernel_lorentzian`: chi0/(1 + lam^2 k^2), lam = L* sqrt(m/(2(1 - m))) (`lam_par_sq`, `lam_perp_sq`: SKY1's along /
+  across lengths). The FORM is derived in the linear regime.
+- Planar kernel exact: `planar_pos`, `planar_ode`, `planar_integral`. Radial (one fixed m): `u_radial_laplacian`
+  (the phantom is a Yukawa-smeared point source), `yk_radial`.
+- Point-mass excess gx = (G M chi0/r^2)(1 - (1 + r/lam) e^{-r/lam}): at most and tending to G M/L*^2 inside
+  (`gx_le_inner`, `gx_inner_limit`, `gx_inner_value`), the unscreened G M chi0/r^2 recovered outside within
+  (1 + N) e^{-N} for r >= N lam (`gx_deficit_le`, `gx_deficit_tendsto`).
+- The P14 step is this curve's idealisation within those two bounds (`YukawaScreen.vs_step`), not exact; its edge
+  L* is not the range lam (`lam_eq_Lstar_iff`: equal only at m = 2/3). `chain_screen_yukawa`: for every
+  FirstPrinciples FP the Yukawa screen at FP's L* has `toP14 = FP.screen`, the step T6 uses, and the bounds hold with
+  FP's G.
+- **L* stays a measured coupling**: `Lstar_free` (every L' > 0), `mass_bij` and `mass_renames_Lstar` (a Yukawa mass
+  hbar/(lam c) renames L*, it does not fix it). The khronon-mass reading L* = 1/mu_K is excluded by LSM1 M1, and a mass
+  term has the opposite sign (MUTATE A2-M3).
+
+The P14 row in the inputs table is unchanged in kind (POSTULATE for the key / radius form, FITTED for L*); its form
+column now points to `FPC1_A2.lean` besides SKY1.
