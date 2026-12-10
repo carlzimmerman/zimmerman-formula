@@ -13,5 +13,12 @@ Criteria: FROZEN_CRITERIA.md (local 43a1b8bf17; committed alone before any TLT1 
   mock, so no number depends on the worker count. Section 7's "two worker processes" is replaced by one.
 - **D3 (information, from the data run):** the record's two AGC 114905 C+D cubes (CUBE_CD 1.2 mJy and RAW_CUBE) have
   different sha256 but give identical (a) and (b) readings to the printed digit; both are shown, neither enters a median.
+- **D4 (machine rule breached, reported openly):** the K2 process (one process, three LITTLE THINGS cubes loaded and
+  convolved one after another) reached a peak RSS of 4.32 GB on the third cube (DDO 87), above the 4 GB cap; the mock
+  worker peaked at 2.55 GB. No swap or disk event occurred; no number depends on it. A rerun would free each cube
+  before loading the next.
+- **D5 (reading, no change of number or word):** the frozen inversion of method (a) maps observed q above the
+  calibration curve's first point to 10 deg. On five cubes the curve is flat from 10 to 60 deg, so these 10.5-deg
+  values are the lower edge of an unconstrained range, not measurements. RESULT says so wherever they appear.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
