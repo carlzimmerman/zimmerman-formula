@@ -35,3 +35,23 @@
 - **D10 (mutant generation).** The mutant twins copy the library theorem block verbatim and change only the
   statement. Each mutant fails with type mismatch or no-progress errors where the unchanged proof script meets the
   false statement. The matching control copies compile.
+
+## Addendum A1 (3-D variation)
+
+- **D11 (region).** The region is a box. Mathlib's divergence theorem is stated on boxes, and general domains were
+  not attempted. This is residual R1 in RESULT_A1.md.
+- **D12 (test class and fundamental lemma).** The test functions are C^1 with compact support inside the open box.
+  The fundamental lemma is Mathlib's `IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`, which tests against
+  smooth compactly supported functions, all of which are in this class. ELV1 upgrades its a.e. conclusion to every
+  point using continuity and positivity of the measure of open sets. The equation is proved at interior points;
+  the converse direction does not need the boundary.
+- **D13 (extension of F).** DRV1's F is not differentiable at 0 as a function on R. A1 uses F(|s|), which agrees
+  with F wherever the functional evaluates it (s = |grad psi|^2 >= 0) and is C^1 on R. The literal functional and
+  the extended one are proved equal (`action_lit_eq`, `stationary_lit_iff`), so the theorem is stated for the
+  literal one.
+- **D14 (regularity).**
+  - phi is C^2 on all of R^(n+1) and rho is continuous on the closed box.
+  - Form B's instance assumes grad phi != 0 on the closed box (R2). Its flux is then C^1 on the open set where
+    grad phi != 0, which contains the box.
+  - The spherical consistency check needs Phi' = g > 0 on (0, inf) and q = mu(g/a0) g differentiable at r.
+  - Factor convention: mu = F', not the brief's 2F' (RESULT_A1.md).

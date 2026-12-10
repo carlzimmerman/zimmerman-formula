@@ -11,6 +11,7 @@ For each twin, the theorem block is copied verbatim from the library, renamed, a
        (`ELV1.dropped_r2_not_EL`).
   M-b: lambda_rho_const with p = -rho/2 in place of p = -rho.  The library also proves the mutant claim false
        (`ELV1.FRW.half_w_not_const`).
+  M-c (addendum A1): stationary3_iff with the flux's F' dropped, div(grad phi) = rho in place of div J = rho.
 """
 import os
 import re
@@ -49,6 +50,15 @@ TWINS = [
         footer="\nend ELV1.FRW\n",
         old="(hcons : ∀ x ν, divT a ρ (fun t => -ρ t) x ν = 0)",
         new="(hcons : ∀ x ν, divT a ρ (fun t => (-1 / 2) * ρ t) x ν = 0)",
+    ),
+    dict(
+        tag="M-c",
+        path="ELV1/Variation3.lean",
+        name="stationary3_iff",
+        header="import ELV1.Variation3\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\nvariable {n : ℕ}\n\n",
+        footer="\nend ELV1.D3\n",
+        old="Stationary3 L ρ a b φ ↔ ∀ x ∈ openBox a b, divV (flux L' φ) x = ρ x",
+        new="Stationary3 L ρ a b φ ↔ ∀ x ∈ openBox a b, divV (fun i => pdi φ i) x = ρ x",
     ),
 ]
 
