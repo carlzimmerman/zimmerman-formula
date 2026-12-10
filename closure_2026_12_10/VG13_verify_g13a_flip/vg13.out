@@ -1,0 +1,231 @@
+VG13: verify the claimed G13a flip (floor + signed regrade + feasibility + side keys + fit count).
+kappa = 1/2 and 5.41 FITTED.  Footings never pooled.  Adopts nothing; changes no gate word.  No network.
+F1 kernels sha256 4837ade939d4dc83; X2 kernels sha256 52ed15f74e716ad4; RC = [0.1809, 0.263, 0.3825, 0.5563, 0.8089, 1.1764, 1.7107, 2.4878] Mpc
+clusters 326; M3 109; ZN4 sha256 b2e35807019d25e2
+  [canonical] ZN4 G-OUT-M3 meas 1.559642 pred 1.040287 s 0.117817 Z +4.408134
+  [alt] ZN4 G-OUT-M3 meas 1.517748 pred 1.021575 s 0.121800 Z +4.073681
+
+===== per-cluster setup (own S1 baseline through the record kernels, own r_ta / M_b)
+  [h0672] M3 r_ta median 7.802 Mpc (range 5.78-14.32); M_b median 1.508e+14 Msun; offset median 0.036 Mpc  [2 s]
+  [h0686] M3 r_ta median 7.674 Mpc (range 5.69-14.08); M_b median 1.435e+14 Msun; offset median 0.035 Mpc  [5 s]
+
+===== K2: planted signed DeltaSigma (uniform shell 1-3 Mpc, 1e14 Msun; SIS sanity)
+  truth   -0.0102 -0.0219 -0.0482 -0.1120 -0.3085 -0.6610 +0.0895 +1.1319
+  own     -0.0102 -0.0219 -0.0482 -0.1120 -0.3085 -0.6610 +0.0895 +1.1319
+  signed  -0.0093 -0.0221 -0.0485 -0.1120 -0.3108 -0.6657 +0.0872 +1.1298
+  floored +0.0000 +0.0000 +0.0000 +0.0000 +0.0000 +0.0000 +0.0345 +1.1260
+CHECK K2_own_matches_analytic: PASS {"rel": 1.5590863199901445e-05, "note": "relative to max |truth|"}
+CHECK K2_signed_matches_analytic: PASS {"rel": 0.0041372796687826905}
+CHECK K2_truth_has_negative_band: PASS {"n_neg": 6}
+CHECK K2_floor_bites_on_negative_band: PASS {"floored_at_neg": [4.7871013021619025e-28, 4.7871013021619025e-28, 4.7871013021619025e-28, 4.7871013021619025e-28, 4.7871013021619025e-28, 4.7871013021619025e-28]}
+CHECK K2_own_mis_converged: PASS {"rel": 0.00014587152269141912}
+CHECK K2_SIS_routes_agree: PASS {"floor": 0.003595889159082488, "signed": 0.0033487087207051403}
+
+===== K0: ZN4 at A = 0; JLS1's e2 key L (0.2, 0.75, 2.75) on the floored route
+CHECK K0_Z0|canonical: PASS {"Z0": 4.408133798720584}
+CHECK K0_Z0|alt: PASS {"Z0": 4.073680705868256}
+CHECK K0_JLS1_e2L|canonical: PASS {"Z_direct": 2.2251594307450344, "Z_linear": 2.225157751212549, "ref": 2.225}
+CHECK K0_JLS1_e2L|alt: PASS {"Z_direct": 1.9955969753920648, "Z_linear": 1.9956822783121817, "ref": 1.995}
+
+===== (a)+(b): claimed shape key T (0.1, 0.3, 1.0) on G-OUT-M3, four routes
+  [canonical] unit responses built  [12 s]
+  [alt] unit responses built  [16 s]
+  [canonical|floor    ] outer rel +0.687687  mid rel +0.003441  Z_out(A=0.390) +2.040040  A at |Z|=2 0.3966
+  [canonical|signed   ] outer rel +0.704322  mid rel -0.080423  Z_out(A=0.390) +1.982757  A at |Z|=2 0.3872
+  [canonical|own_mis  ] outer rel +0.696783  mid rel -0.081354  Z_out(A=0.390) +2.008716  A at |Z|=2 0.3914
+  [canonical|own_exact] outer rel +0.697958  mid rel -0.083702  Z_out(A=0.390) +2.004670  A at |Z|=2 0.3908
+  [alt      |floor    ] outer rel +0.707160  mid rel +0.004497  Z_out(A=0.350) +1.997760  A at |Z|=2 0.3496
+  [alt      |signed   ] outer rel +0.725027  mid rel -0.077925  Z_out(A=0.350) +1.945312  A at |Z|=2 0.3410
+  [alt      |own_mis  ] outer rel +0.719179  mid rel -0.079295  Z_out(A=0.350) +1.962479  A at |Z|=2 0.3438
+  [alt      |own_exact] outer rel +0.723459  mid rel -0.080691  Z_out(A=0.350) +1.949916  A at |Z|=2 0.3417
+  [canonical|floor at A directly] Z_out +2.040029
+  [alt      |floor at A directly] Z_out +1.997824
+
+===== K1: reproduce G13A_CONV's table
+CHECK K1|floor|canonical: PASS {"mine": 2.0400395954100716, "ref": 2.0400546, "diff": -1.500458992831355e-05}
+CHECK K1|floor|alt: PASS {"mine": 1.9977602009327664, "ref": 1.9977503, "diff": 9.900932766315762e-06}
+CHECK K1|signed|canonical: PASS {"mine": 1.9827566295287407, "ref": 1.9827724, "diff": -1.5770471259335395e-05}
+CHECK K1|signed|alt: PASS {"mine": 1.9453119852699192, "ref": 1.9453013, "diff": 1.0685269919319396e-05}
+CHECK K1|own_exact|canonical: FAIL {"mine": 2.0046697814009447, "ref": 1.8123603, "diff": 0.19230948140094473}
+CHECK K1|own_exact|alt: FAIL {"mine": 1.9499155274711577, "ref": 1.8016455, "diff": 0.1482700274711577}
+CHECK K1b_bug_replica|canonical: PASS {"mine": 1.8123978384257957, "ref": 1.8123603, "diff": 3.753842579579114e-05, "note": "G13A_CONV shell_dsig omits -r1^3 in cum for r1 < R <= r2 (D2)"}
+CHECK K1b_correct_exact_vs_own_numeric|canonical: PASS {"dZ_exact_vs_own_mis": 0.0040462505067506704, "note": "own_mis carries the small miscentring; at d = 0 K2 checks the numerics to 1e-4"}
+CHECK K1b_bug_replica|alt: PASS {"mine": 1.8016783362278572, "ref": 1.8016455, "diff": 3.283622785721363e-05, "note": "G13A_CONV shell_dsig omits -r1^3 in cum for r1 < R <= r2 (D2)"}
+CHECK K1b_correct_exact_vs_own_numeric|alt: FAIL {"dZ_exact_vs_own_mis": 0.012563351849819604, "note": "own_mis carries the small miscentring; at d = 0 K2 checks the numerics to 1e-4"}
+
+===== (a) the floor: negative samples and their effect
+  [canonical] M3 clusters with negative DS at the bins: lobe 109, deficit 109 (per bin [109, 109, 109, 109, 109, 109, 109, 109]), U 109
+        D5 INNER band sum floored/signed - 1: M3 +2.00e-04, all clusters +7.12e-05
+        S1 (A = 0): 17/109 clusters have DS < 0 somewhere on RF (min -2.422e+00); negative samples only at R <= 0.260 Mpc (offsets up to 0.346 Mpc: miscentring makes Sigma_off rise inside d)
+        S1 floored vs signed at the bins, max rel per bin [1.0e+00 1.0e+00 2.4e-02 4.1e-04 3.6e-04 9.7e-06 5.0e-04 1.5e-04]; OUTER band sum -2.30e-04, MID -9.00e-05
+        NFW c 4: min DS (R > 0.1 Mpc) -5.3592e+01, negative samples only at R <= 0.363 Mpc (miscentring); floored vs signed max rel at bins 3-7 1.21e-03
+        floor bias at A_dec: Z_floor - Z_signed = +0.057283; outer response signed/floor - 1 = +2.4189%
+  [alt] M3 clusters with negative DS at the bins: lobe 109, deficit 109 (per bin [109, 109, 109, 109, 109, 109, 109, 109]), U 109
+        D5 INNER band sum floored/signed - 1: M3 +9.93e-05, all clusters +2.16e-05
+        S1 (A = 0): 14/109 clusters have DS < 0 somewhere on RF (min -2.387e+00); negative samples only at R <= 0.260 Mpc (offsets up to 0.339 Mpc: miscentring makes Sigma_off rise inside d)
+        S1 floored vs signed at the bins, max rel per bin [1.0e+00 1.0e+00 2.1e-02 3.4e-04 3.6e-04 9.8e-06 5.0e-04 1.6e-04]; OUTER band sum -2.34e-04, MID -9.27e-05
+        NFW c 4: min DS (R > 0.1 Mpc) -5.7222e+01, negative samples only at R <= 0.334 Mpc (miscentring); floored vs signed max rel at bins 3-7 1.23e-03
+        floor bias at A_dec: Z_floor - Z_signed = +0.052448; outer response signed/floor - 1 = +2.5265%
+  data [h0672]: negative measured outer-band per-cluster bins 207 of 643; the band amplitude sum(W D)/sum(W P) is linear in D (F1 `A_band`), no floor on data
+  data [h0686]: negative measured outer-band per-cluster bins 202 of 644; the band amplitude sum(W D)/sum(W P) is linear in D (F1 `A_band`), no floor on data
+
+===== MUTATE
+CHECK MUTATE_M1_floor_into_own|canonical: PASS {"Z_mutant": 2.0795743008043175, "Z_own": 2.0087160319076953, "Z_record_floor": 2.0400395954100716}
+CHECK MUTATE_M2_signflip|floor|canonical: PASS {"Z": 6.776228002031097}
+CHECK MUTATE_M2_signflip|signed|canonical: PASS {"Z": 6.833510967912428}
+CHECK MUTATE_M2_signflip|own_mis|canonical: PASS {"Z": 6.8075515655334735}
+CHECK MUTATE_M2_signflip|own_exact|canonical: PASS {"Z": 6.811597816040224}
+CHECK MUTATE_M3_A0|canonical: PASS {"Z": 4.408133798720584}
+CHECK MUTATE_M1_floor_into_own|alt: PASS {"Z_mutant": 2.026262503108433, "Z_own": 1.9624788793209773, "Z_record_floor": 1.9977602009327664}
+CHECK MUTATE_M2_signflip|floor|alt: PASS {"Z": 6.149601210803744}
+CHECK MUTATE_M2_signflip|signed|alt: PASS {"Z": 6.202049426466593}
+CHECK MUTATE_M2_signflip|own_mis|alt: PASS {"Z": 6.184882532415534}
+CHECK MUTATE_M2_signflip|own_exact|alt: PASS {"Z": 6.197445884265354}
+CHECK MUTATE_M3_A0|alt: PASS {"Z": 4.073680705868256}
+
+===== (c) feasibility of A in the deficit shell [0.3, 1.0] r_ta, 109 M3 clusters
+  [canonical] C0|nomean      A_max 0.0000 (median 0.000); clusters with A_max < A_dec 109/109
+  [canonical] C0|mean_z0     A_max 0.0522 (median 0.080); clusters with A_max < A_dec 109/109
+  [canonical] C0|mean_z      A_max 0.1753 (median 0.175); clusters with A_max < A_dec 109/109
+  [canonical] C1|nomean      A_max 0.1992 (median 0.214); clusters with A_max < A_dec 109/109
+  [canonical] C1|mean_z0     A_max 0.2660 (median 0.296); clusters with A_max < A_dec 109/109
+  [canonical] C1|mean_z      A_max 0.3745 (median 0.390); clusters with A_max < A_dec 57/109
+  [canonical] C2|nomean      A_max 0.1452 (median 0.151); clusters with A_max < A_dec 109/109
+  [canonical] C2|mean_z0     A_max 0.2033 (median 0.233); clusters with A_max < A_dec 109/109
+  [canonical] C2|mean_z      A_max 0.3205 (median 0.326); clusters with A_max < A_dec 109/109
+  [canonical] C3|nomean      A_max 0.4650 (median 0.571); clusters with A_max < A_dec 0/109
+  [canonical] C3|mean_z0     A_max 0.5172 (median 0.666); clusters with A_max < A_dec 0/109
+  [canonical] C3|mean_z      A_max 0.6403 (median 0.746); clusters with A_max < A_dec 0/109
+  [alt] C0|nomean      A_max 0.0000 (median 0.000); clusters with A_max < A_dec 109/109
+  [alt] C0|mean_z0     A_max 0.0522 (median 0.080); clusters with A_max < A_dec 109/109
+  [alt] C0|mean_z      A_max 0.1753 (median 0.175); clusters with A_max < A_dec 109/109
+  [alt] C1|nomean      A_max 0.1989 (median 0.214); clusters with A_max < A_dec 109/109
+  [alt] C1|mean_z0     A_max 0.2656 (median 0.296); clusters with A_max < A_dec 106/109
+  [alt] C1|mean_z      A_max 0.3742 (median 0.389); clusters with A_max < A_dec 0/109
+  [alt] C2|nomean      A_max 0.1451 (median 0.151); clusters with A_max < A_dec 109/109
+  [alt] C2|mean_z0     A_max 0.2031 (median 0.232); clusters with A_max < A_dec 109/109
+  [alt] C2|mean_z      A_max 0.3204 (median 0.326); clusters with A_max < A_dec 109/109
+  [alt] C3|nomean      A_max 0.4564 (median 0.561); clusters with A_max < A_dec 0/109
+  [alt] C3|mean_z0     A_max 0.5087 (median 0.656); clusters with A_max < A_dec 0/109
+  [alt] C3|mean_z      A_max 0.6318 (median 0.736); clusters with A_max < A_dec 0/109
+
+===== (d) side keys at A_dec (own_mis and floor routes)
+  [canonical] G-OUT-Mall|own_mis                     rel +0.91035  Z +3.357 -> +1.178  PASS
+  [canonical] G-OUT-M1|own_mis                       rel +1.13638  Z +0.788 -> +0.406  PASS
+  [canonical] G-OUT-M2|own_mis                       rel +1.14461  Z +1.902 -> +0.225  PASS
+  [canonical] G-MID-T3(PROXY M3 mid)|own_mis         rel -0.08135  Z +2.170 -> +2.367  FAIL
+  [canonical] G-OUT-all(PROXY Mall outer)|own_mis    rel +0.91035  Z +0.825 -> -0.701  PASS
+  [canonical] G-OUT-Mall|signed                      rel +0.90957  Z +3.357 -> +1.180  PASS
+  [canonical] G-OUT-M1|signed                        rel +1.09795  Z +0.788 -> +0.418  PASS
+  [canonical] G-OUT-M2|signed                        rel +1.14895  Z +1.902 -> +0.218  PASS
+  [canonical] G-MID-T3(PROXY M3 mid)|signed          rel -0.08042  Z +2.170 -> +2.365  FAIL
+  [canonical] G-OUT-all(PROXY Mall outer)|signed     rel +0.90957  Z +0.825 -> -0.699  PASS
+  [canonical] G-OUT-Mall|floor                       rel +0.88912  Z +3.357 -> +1.229  PASS
+  [canonical] G-OUT-M1|floor                         rel +1.08380  Z +0.788 -> +0.423  PASS
+  [canonical] G-OUT-M2|floor                         rel +1.11919  Z +1.902 -> +0.262  PASS
+  [canonical] G-MID-T3(PROXY M3 mid)|floor           rel +0.00344  Z +2.170 -> +2.162  FAIL
+  [canonical] G-OUT-all(PROXY Mall outer)|floor      rel +0.88912  Z +0.825 -> -0.665  PASS
+  [canonical] A at |Z| = 2 for G-OUT-Mall (own_mis): 0.243
+  [alt] G-OUT-Mall|own_mis                     rel +0.92124  Z +3.643 -> +1.613  PASS
+  [alt] G-OUT-M1|own_mis                       rel +1.11542  Z +0.982 -> +0.630  PASS
+  [alt] G-OUT-M2|own_mis                       rel +1.15457  Z +1.990 -> +0.592  PASS
+  [alt] G-MID-T3(PROXY M3 mid)|own_mis         rel -0.07929  Z +2.536 -> +2.700  FAIL
+  [alt] G-OUT-all(PROXY Mall outer)|own_mis    rel +0.92124  Z +0.808 -> -0.558  PASS
+  [alt] G-OUT-Mall|signed                      rel +0.92073  Z +3.643 -> +1.614  PASS
+  [alt] G-OUT-M1|signed                        rel +1.08098  Z +0.982 -> +0.641  PASS
+  [alt] G-OUT-M2|signed                        rel +1.16042  Z +1.990 -> +0.585  PASS
+  [alt] G-MID-T3(PROXY M3 mid)|signed          rel -0.07792  Z +2.536 -> +2.697  FAIL
+  [alt] G-OUT-all(PROXY Mall outer)|signed     rel +0.92073  Z +0.808 -> -0.557  PASS
+  [alt] G-OUT-Mall|floor                       rel +0.90013  Z +3.643 -> +1.660  PASS
+  [alt] G-OUT-M1|floor                         rel +1.06753  Z +0.982 -> +0.645  PASS
+  [alt] G-OUT-M2|floor                         rel +1.13184  Z +1.990 -> +0.619  PASS
+  [alt] G-MID-T3(PROXY M3 mid)|floor           rel +0.00450  Z +2.536 -> +2.527  FAIL
+  [alt] G-OUT-all(PROXY Mall outer)|floor      rel +0.90013  Z +0.808 -> -0.526  PASS
+  [alt] A at |Z| = 2 for G-OUT-Mall (own_mis): 0.283
+  G11a READ [canonical] KRR G1M {'logA': 0.16237496311721167, 'sigma': 0.06755677057502134, 'nsig': 6.710887535775503, 'inside': False} G3M {'logA': 0.270628114815595, 'sigma': 0.136525858934165, 'nsig': 6.334200757212963, 'inside': False} chi2 188.83712432905972; RAW7 G1M {'logA': 0.09739769294328035, 'sigma': 0.09780209002470719, 'nsig': 2.570542654226786, 'inside': False}
+  G11a READ [alt] KRR G1M {'logA': 0.16138674143186701, 'sigma': 0.06742032753127825, 'nsig': 6.675472862459546, 'inside': False} G3M {'logA': 0.2704321665063538, 'sigma': 0.1364838471827173, 'nsig': 6.329987320425298, 'inside': False} chi2 186.79993719111218; RAW7 G1M {'logA': 0.11701671213048076, 'sigma': 0.10233428833773038, 'nsig': 3.0217858330335803, 'inside': False}
+  G14 own order [canonical]: per-cluster Fourier mass shift at k = 0.05/Mpc median +4.64e-03, max +1.54e-02 (an upper envelope; the halo-model eps_lin is mass-weighted over all haloes)
+  G14 own order [alt]: per-cluster Fourier mass shift at k = 0.05/Mpc median +4.03e-03, max +1.34e-02 (an upper envelope; the halo-model eps_lin is mass-weighted over all haloes)
+  G10a rule: log M_b 8.0: r_ta 0.088 Mpc, lobe inner edge 9 kpc (inside 100 kpc)
+  G10a rule: log M_b 9.0: r_ta 0.191 Mpc, lobe inner edge 19 kpc (inside 100 kpc)
+  G10a rule: log M_b 10.0: r_ta 0.411 Mpc, lobe inner edge 41 kpc (inside 100 kpc)
+  G10a rule: log M_b 11.0: r_ta 0.885 Mpc, lobe inner edge 88 kpc (inside 100 kpc)
+
+===== (e) look-elsewhere: JLS1's frozen key-T grid on own_mis (reduced resolution), C0 and C3 feasibility
+CHECK LEE_lowres_vs_full|canonical: PASS {"lowres": 2.0089564063366043, "full": 2.0087160319076953}
+CHECK LEE_lowres_vs_full|alt: PASS {"lowres": 1.9626823907103077, "full": 1.9624788793209773}
+  T 0.05-0.30-0.450: [canonical] A|Z|=2     0.310 Amax C0 0.0116 C3 0.169 -  [alt] A|Z|=2     0.275 Amax C0 0.0116 C3 0.168 -
+  T 0.05-0.30-0.600: [canonical] A|Z|=2     0.342 Amax C0 0.0341 C3 0.285 -  [alt] A|Z|=2     0.302 Amax C0 0.0341 C3 0.280 -
+  T 0.05-0.30-0.900: [canonical] A|Z|=2     0.363 Amax C0 0.1265 C3 0.541 closes(C3 only)  [alt] A|Z|=2     0.321 Amax C0 0.1265 C3 0.533 closes(C3 only)
+  T 0.05-0.50-0.750: [canonical] A|Z|=2     3.461 Amax C0 0.0535 C3 0.306 -  [alt] A|Z|=2     2.975 Amax C0 0.0535 C3 0.301 -
+  T 0.05-0.50-1.000: [canonical] A|Z|=2     3.744 Amax C0 0.1577 C3 0.576 -  [alt] A|Z|=2     3.220 Amax C0 0.1577 C3 0.568 -
+  T 0.05-0.50-1.500: [canonical] A|Z|=2     3.940 Amax C0 0.5856 C3 1.276 -  [alt] A|Z|=2     3.390 Amax C0 0.5856 C3 1.263 -
+  T 0.05-0.75-1.125: [canonical] A|Z|=2    19.883 Amax C0 0.1805 C3 0.559 -  [alt] A|Z|=2    17.163 Amax C0 0.1805 C3 0.552 -
+  T 0.05-0.75-1.500: [canonical] A|Z|=2    21.343 Amax C0 0.5321 C3 1.159 -  [alt] A|Z|=2    18.423 Amax C0 0.5321 C3 1.148 -
+  T 0.05-0.75-2.250: [canonical] A|Z|=2    22.400 Amax C0 1.9764 C3 3.012 -  [alt] A|Z|=2    19.334 Amax C0 1.9764 C3 2.993 -
+  T 0.05-1.00-1.500: [canonical] A|Z|=2    65.988 Amax C0 0.4279 C3 0.932 -  [alt] A|Z|=2    56.963 Amax C0 0.4279 C3 0.923 -
+  T 0.05-1.00-2.000: [canonical] A|Z|=2    70.743 Amax C0 1.2613 C3 2.098 -  [alt] A|Z|=2    61.055 Amax C0 1.2613 C3 2.082 -
+  T 0.05-1.00-3.000: [canonical] A|Z|=2    74.232 Amax C0 4.6847 C3 6.065 -  [alt] A|Z|=2    64.055 Amax C0 4.6847 C3 6.040 -
+  T 0.05-1.50-2.250: [canonical] A|Z|=2   353.374 Amax C0 1.4443 C3 2.201 -  [alt] A|Z|=2   304.529 Amax C0 1.4443 C3 2.187 -
+  T 0.05-1.50-3.000: [canonical] A|Z|=2   379.147 Amax C0 4.2568 C3 5.511 -  [alt] A|Z|=2   326.596 Amax C0 4.2568 C3 5.488 -
+  T 0.05-1.50-4.500: [canonical] A|Z|=2   398.294 Amax C0 15.8108 C3 17.882 -  [alt] A|Z|=2   342.973 Amax C0 15.8108 C3 17.844 -
+  T 0.10-0.30-0.450: [canonical] A|Z|=2     0.328 Amax C0 0.0116 C3 0.169 -  [alt] A|Z|=2     0.290 Amax C0 0.0116 C3 0.168 -
+  T 0.10-0.30-0.600: [canonical] A|Z|=2     0.364 Amax C0 0.0341 C3 0.285 -  [alt] A|Z|=2     0.320 Amax C0 0.0341 C3 0.280 -
+  T 0.10-0.30-0.900: [canonical] A|Z|=2     0.388 Amax C0 0.1265 C3 0.541 closes(C3 only)  [alt] A|Z|=2     0.341 Amax C0 0.1265 C3 0.533 closes(C3 only)
+  T 0.10-0.50-0.750: [canonical] A|Z|=2     4.261 Amax C0 0.0535 C3 0.306 -  [alt] A|Z|=2     3.601 Amax C0 0.0535 C3 0.301 -
+  T 0.10-0.50-1.000: [canonical] A|Z|=2     4.699 Amax C0 0.1577 C3 0.576 -  [alt] A|Z|=2     3.966 Amax C0 0.1577 C3 0.568 -
+  T 0.10-0.50-1.500: [canonical] A|Z|=2     5.013 Amax C0 0.5856 C3 1.276 -  [alt] A|Z|=2     4.226 Amax C0 0.5856 C3 1.263 -
+  T 0.10-0.75-1.125: [canonical] A|Z|=2    29.520 Amax C0 0.1805 C3 0.559 -  [alt] A|Z|=2    24.649 Amax C0 0.1805 C3 0.552 -
+  T 0.10-0.75-1.500: [canonical] A|Z|=2    32.858 Amax C0 0.5321 C3 1.159 -  [alt] A|Z|=2    27.335 Amax C0 0.5321 C3 1.148 -
+  T 0.10-0.75-2.250: [canonical] A|Z|=2    35.432 Amax C0 1.9764 C3 3.012 -  [alt] A|Z|=2    29.389 Amax C0 1.9764 C3 2.993 -
+  T 0.10-1.00-1.500: [canonical] A|Z|=2   121.795 Amax C0 0.4279 C3 0.932 -  [alt] A|Z|=2    99.310 Amax C0 0.4279 C3 0.923 -
+  T 0.10-1.00-2.000: [canonical] A|Z|=2   139.045 Amax C0 1.2613 C3 2.098 -  [alt] A|Z|=2   112.450 Amax C0 1.2613 C3 2.082 -
+  T 0.10-1.00-3.000: [canonical] A|Z|=2   153.200 Amax C0 4.6847 C3 6.065 -  [alt] A|Z|=2   123.067 Amax C0 4.6847 C3 6.040 -
+  T 0.10-1.50-2.250: [canonical] A|Z|=2  1296.819 Amax C0 1.4443 C3 2.201 -  [alt] A|Z|=2   939.786 Amax C0 1.4443 C3 2.187 -
+  T 0.10-1.50-3.000: [canonical] A|Z|=2  1727.846 Amax C0 4.2568 C3 5.511 -  [alt] A|Z|=2  1187.360 Amax C0 4.2568 C3 5.488 -
+  T 0.10-1.50-4.500: [canonical] A|Z|=2  2212.580 Amax C0 15.8108 C3 17.882 -  [alt] A|Z|=2  1436.779 Amax C0 15.8108 C3 17.844 -
+  T 0.20-0.30-0.450: [canonical] A|Z|=2     0.582 Amax C0 0.0116 C3 0.169 -  [alt] A|Z|=2     0.494 Amax C0 0.0116 C3 0.168 -
+  T 0.20-0.30-0.600: [canonical] A|Z|=2     0.706 Amax C0 0.0341 C3 0.285 -  [alt] A|Z|=2     0.589 Amax C0 0.0341 C3 0.280 -
+  T 0.20-0.30-0.900: [canonical] A|Z|=2     0.803 Amax C0 0.1265 C3 0.541 -  [alt] A|Z|=2     0.664 Amax C0 0.1265 C3 0.533 -
+  T 0.20-0.50-0.750: [canonical] A|Z|=2    -8.408 Amax C0 0.0535 C3 0.306 -  [alt] A|Z|=2    -9.090 Amax C0 0.0535 C3 0.301 -
+  T 0.20-0.50-1.000: [canonical] A|Z|=2    -7.102 Amax C0 0.1577 C3 0.576 -  [alt] A|Z|=2    -7.374 Amax C0 0.1577 C3 0.568 -
+  T 0.20-0.50-1.500: [canonical] A|Z|=2    -6.489 Amax C0 0.5856 C3 1.276 -  [alt] A|Z|=2    -6.617 Amax C0 0.5856 C3 1.263 -
+  T 0.20-0.75-1.125: [canonical] A|Z|=2   -14.517 Amax C0 0.1805 C3 0.559 -  [alt] A|Z|=2   -13.821 Amax C0 0.1805 C3 0.552 -
+  T 0.20-0.75-1.500: [canonical] A|Z|=2   -13.827 Amax C0 0.5321 C3 1.159 -  [alt] A|Z|=2   -13.099 Amax C0 0.5321 C3 1.148 -
+  T 0.20-0.75-2.250: [canonical] A|Z|=2   -13.416 Amax C0 1.9764 C3 3.012 -  [alt] A|Z|=2   -12.674 Amax C0 1.9764 C3 2.993 -
+  T 0.20-1.00-1.500: [canonical] A|Z|=2   -28.728 Amax C0 0.4279 C3 0.932 -  [alt] A|Z|=2   -26.867 Amax C0 0.4279 C3 0.923 -
+  T 0.20-1.00-2.000: [canonical] A|Z|=2   -27.912 Amax C0 1.2613 C3 2.098 -  [alt] A|Z|=2   -26.044 Amax C0 1.2613 C3 2.082 -
+  T 0.20-1.00-3.000: [canonical] A|Z|=2   -27.403 Amax C0 4.6847 C3 6.065 -  [alt] A|Z|=2   -25.534 Amax C0 4.6847 C3 6.040 -
+  T 0.20-1.50-2.250: [canonical] A|Z|=2   -83.925 Amax C0 1.4443 C3 2.201 -  [alt] A|Z|=2   -77.620 Amax C0 1.4443 C3 2.187 -
+  T 0.20-1.50-3.000: [canonical] A|Z|=2   -82.592 Amax C0 4.2568 C3 5.511 -  [alt] A|Z|=2   -76.306 Amax C0 4.2568 C3 5.488 -
+  T 0.20-1.50-4.500: [canonical] A|Z|=2   -81.736 Amax C0 15.8108 C3 17.882 -  [alt] A|Z|=2   -75.464 Amax C0 15.8108 C3 17.844 -
+  T 0.30-0.50-0.750: [canonical] A|Z|=2    -2.660 Amax C0 0.0535 C3 0.306 -  [alt] A|Z|=2    -2.408 Amax C0 0.0535 C3 0.301 -
+  T 0.30-0.50-1.000: [canonical] A|Z|=2    -2.513 Amax C0 0.1577 C3 0.576 -  [alt] A|Z|=2    -2.268 Amax C0 0.1577 C3 0.568 -
+  T 0.30-0.50-1.500: [canonical] A|Z|=2    -2.432 Amax C0 0.5856 C3 1.276 -  [alt] A|Z|=2    -2.191 Amax C0 0.5856 C3 1.263 -
+  T 0.30-0.75-1.125: [canonical] A|Z|=2    -7.778 Amax C0 0.1805 C3 0.559 -  [alt] A|Z|=2    -6.929 Amax C0 0.1805 C3 0.552 -
+  T 0.30-0.75-1.500: [canonical] A|Z|=2    -7.575 Amax C0 0.5321 C3 1.159 -  [alt] A|Z|=2    -6.743 Amax C0 0.5321 C3 1.148 -
+  T 0.30-0.75-2.250: [canonical] A|Z|=2    -7.450 Amax C0 1.9764 C3 3.012 -  [alt] A|Z|=2    -6.629 Amax C0 1.9764 C3 2.993 -
+  T 0.30-1.00-1.500: [canonical] A|Z|=2   -17.160 Amax C0 0.4279 C3 0.932 -  [alt] A|Z|=2   -15.237 Amax C0 0.4279 C3 0.923 -
+  T 0.30-1.00-2.000: [canonical] A|Z|=2   -16.865 Amax C0 1.2613 C3 2.098 -  [alt] A|Z|=2   -14.969 Amax C0 1.2613 C3 2.082 -
+  T 0.30-1.00-3.000: [canonical] A|Z|=2   -16.678 Amax C0 4.6847 C3 6.065 -  [alt] A|Z|=2   -14.799 Amax C0 4.6847 C3 6.040 -
+  T 0.30-1.50-2.250: [canonical] A|Z|=2   -53.776 Amax C0 1.4443 C3 2.201 -  [alt] A|Z|=2   -47.641 Amax C0 1.4443 C3 2.187 -
+  T 0.30-1.50-3.000: [canonical] A|Z|=2   -53.225 Amax C0 4.2568 C3 5.511 -  [alt] A|Z|=2   -47.142 Amax C0 4.2568 C3 5.488 -
+  T 0.30-1.50-4.500: [canonical] A|Z|=2   -52.868 Amax C0 15.8108 C3 17.882 -  [alt] A|Z|=2   -46.820 Amax C0 15.8108 C3 17.844 -
+  T 0.50-0.75-1.125: [canonical] A|Z|=2   -28.360 Amax C0 0.1805 C3 0.559 -  [alt] A|Z|=2   -24.240 Amax C0 0.1805 C3 0.552 -
+  T 0.50-0.75-1.500: [canonical] A|Z|=2   -25.838 Amax C0 0.5321 C3 1.159 -  [alt] A|Z|=2   -22.104 Amax C0 0.5321 C3 1.148 -
+  T 0.50-0.75-2.250: [canonical] A|Z|=2   -24.442 Amax C0 1.9764 C3 3.012 -  [alt] A|Z|=2   -20.921 Amax C0 1.9764 C3 2.993 -
+  T 0.50-1.00-1.500: [canonical] A|Z|=2   -54.938 Amax C0 0.4279 C3 0.932 -  [alt] A|Z|=2   -47.113 Amax C0 0.4279 C3 0.923 -
+  T 0.50-1.00-2.000: [canonical] A|Z|=2   -52.027 Amax C0 1.2613 C3 2.098 -  [alt] A|Z|=2   -44.639 Amax C0 1.2613 C3 2.082 -
+  T 0.50-1.00-3.000: [canonical] A|Z|=2   -50.288 Amax C0 4.6847 C3 6.065 -  [alt] A|Z|=2   -43.161 Amax C0 4.6847 C3 6.040 -
+  T 0.50-1.50-2.250: [canonical] A|Z|=2  -152.426 Amax C0 1.4443 C3 2.201 -  [alt] A|Z|=2  -131.029 Amax C0 1.4443 C3 2.187 -
+  T 0.50-1.50-3.000: [canonical] A|Z|=2  -148.084 Amax C0 4.2568 C3 5.511 -  [alt] A|Z|=2  -127.327 Amax C0 4.2568 C3 5.488 -
+  T 0.50-1.50-4.500: [canonical] A|Z|=2  -145.355 Amax C0 15.8108 C3 17.882 -  [alt] A|Z|=2  -125.000 Amax C0 15.8108 C3 17.844 -
+  T 0.10-0.30-1.000 (off grid): [canonical] A|Z|=2     0.391 Amax C0 0.1753 C3 0.640 closes(C3 only)  [alt] A|Z|=2     0.344 Amax C0 0.1753 C3 0.632 closes(C3 only)
+  JLS1 frozen key-T grid: 66 shapes; close inside C0: {'canonical': 0, 'alt': 0}; inside C3: {'canonical': 2, 'alt': 2}
+
+===== words
+  [canonical] G-OUT-M3 own_mis Z_out +2.0087 (signed +1.9828, exact +2.0047, floor +2.0400); feasible C0 False; word DOES NOT PASS; reasons []
+  [alt] G-OUT-M3 own_mis Z_out +1.9625 (signed +1.9453, exact +1.9499, floor +1.9978); feasible C0 False; word FRAGILE; reasons ['margin 0.038 < 0.1', "infeasible under JLS1's frozen C0", "shape off JLS1's frozen grid (xc/x2 = 3.33)"]
+  floor: FLOOR ARTIFACT CONFIRMED (e2 path); A = 0 effect on the S1 OUTER band sum -2.3e-04 / -2.3e-04
+
+done [73 s]; peak RSS 0.58 GB
