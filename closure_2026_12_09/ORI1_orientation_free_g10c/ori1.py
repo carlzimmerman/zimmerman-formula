@@ -251,7 +251,10 @@ def plant(rows, foot, aligned=True, seed=SEED + 1, sig=6.0, raw=True, s_true=1.0
             ug2, w2 = model_u(r, V, sg, None, 1.0, dict(optical=False)); j2 = rng.choice(len(CIG), p=w2)
             Wt = 2 * V * ug2[j2] * (1 + 0.05 * rng.standard_normal())
         qn = float(np.clip(qof(ci_opt) + r["sq"] * rng.standard_normal(), 0.05, 1.0))
-        x = dict(r); x.update(W=Wt, q=qn, eW=0.05); out.append(x)
+        x = dict(r); x.update(W=Wt, q=qn, eW=0.05)
+        if r.get("mu0") is not None and r.get("q"):          # D5: the planted SB follows the planted tilt
+            x["mu0"] = r["mu0"] - 2.5 * math.log10(max(r["q"], 0.05)) + 2.5 * math.log10(float(qof(ci_opt)))
+        out.append(x)
     return out
 
 P("\nK1 planted law-obeying catalogue (91 HUD rows, V = V_law, aligned, selection on, sigma_t 6 + instrument, 5 % W50 noise):")
