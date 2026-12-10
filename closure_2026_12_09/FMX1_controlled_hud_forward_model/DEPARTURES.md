@@ -57,4 +57,18 @@ Criteria: FROZEN_CRITERIA.md (local f99538c93b, origin 0d215a3f19; committed alo
   are unchanged; the null uses the graded K1L's mocks. Physical note, information only: at Gault depth a law-obeying HUD
   with its measured HI mass would be a wide, faint line unless it is close to face on.
 
+- **v5b control result:** K2 FAIL by its letter: median 0.028 (passes the 0.05 line) but DDO 87 0.105 > 0.10 (DDO 154
+  0.018, DDO 168 0.032). K1L (graded, D3) PASS: 43 / 44 pass quality, B = +0.072 +- 0.020 (sd 0.130), coverage 0.70.
+  K1V PASS: 22 / 22, mean -0.540, minus B = -0.611 against -0.60. MUTATE (a): K1L graded with a0 x 10 reads -0.408 and
+  FAILS, as it must. Frozen-noise K1L (information): 38 / 44, mean -0.268, sd 0.93: would FAIL.
+
+- **D4 (no v5c; v5b frozen as the last version).** Diagnosis of DDO 87 with v5b: chi2(i) at its HUD-like resolution has
+  its minimum at i = 33 with delta-chi2 175 at 42 and 378 at 45 (temperature 1.4), the same for disc thickness z0 = 0.1,
+  0.3, 0.6 and 1.0 kpc (development runs, information). Morphology and kinematics agree on ~33 at four beams per radius
+  (RHC1 D4 found the same with other methods), against 43-46 at full resolution. No defect of the model is left to
+  diagnose: a v5c that passes DDO 87 would be tuned to one control galaxy, which section 1 does not allow. So v5c is not
+  defined, v5b is frozen (FREEZE.md), and by section 6 the word is NOT EVALUABLE on both footings; the HUD numbers are
+  information. Direction of DDO 87's error, for the reader: tilt read LOW -> V read HIGH -> Delta read toward or above the
+  law (+0.105), the opposite of a deficit.
+
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
