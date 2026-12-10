@@ -182,3 +182,34 @@ residual is exactly d_x[(psi_x - chi_x)(xi_xxx - xi_xx)]/K (`spine3_residual`, n
 Effect on the chain: the local (weak-field, flat) conservation of the charge is now a theorem of the action, not a
 symbolic check. Link 8's FRW dilution a^-3 (P9) and the clock sector's zero FRW stress stay cited steps; the inputs
 table is unchanged in kind; kappa, 5.41 and L* untouched.
+
+## Addendum A5 — the action's static equation and the law (the link P7 -> P1)
+
+Addendum A5, 2026-12-10 (FROZEN_CRITERIA_A5.md, RESULT_A5.md, DEPARTURES_A5.md). Carl's decision (2026-12-10).
+Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* stay FITTED. The link uses no
+footing. Lean file `FPC1_A5.lean` (imports `FPC1`, `ELV1.Radial`); 34 theorems + 2 definitions, axioms propext /
+Classical.choice / Quot.sound only, 0 sorryAx; three MUTATE twins fail.
+
+- **Start.** The Lean starts at the static weak functional of action (A),
+  L_static = -(a0^2/K) Fj(|grad Phi|^2/a0^2) + mu_K^2 (Phi + C)^2/(2K) - rho Phi, Fj = F/2 (`Fj_eq_half_F`). The
+  reduction from the covariant action (A) to L_static (QX17; JOINTS J3's sympy check) is CITED, not formalised.
+- **The equation (derived, not defined).** `ELplanar_iff`, `ELsph_iff`: the Euler-Lagrange expression of L_static
+  vanishes iff div[muB(|grad Phi|/a0) grad Phi] + mu_K^2 (Phi + C) = K rho (planar; spherical with the r^2 measure).
+  The mass term has the + (Helmholtz) sign; the Yukawa-sign twin fails.
+- **The law, given the condition.** `L3_law`, `L5_link`: with the cold term absent and spherical symmetry (stated
+  hypotheses: the spherical equation at every r > 0, g > 0 differentiable, the enclosed-mass relation, the centre
+  condition), g_N = muB(g/a0) g = g^2/(a0 + g) and the cap identity holds. The cap is then a theorem of the action's
+  static sector. Spherical symmetry is a hypothesis: in three dimensions without symmetry the law holds only up to a
+  curl field (HLZ1's numerical bounds), which this addendum does not treat.
+- **The condition is necessary.** `L5_aqual_iff_cold`, `L5_cold_iff_muK_zero`: given the equation, the AQUAL form
+  holds on a region iff the cold term is absent there, and for a field with g > 0 that means mu_K = 0 on the region;
+  no constant C can do it (`L4_half_gap`). `L5_P16_not_enough`: DRV1's `P16Joint` fields do not contain the
+  condition. `ColdTermAbsent` is rule 6 written at the level of the static equation, and action (A), which has one
+  constant mu_K, cannot produce it.
+- **Size when the term is kept** (dimensionless potential Phi/c^2 on both sides; `fpc1_a5_si.py`): the bound
+  mu_K^2 (v/c)^2/2 against 4 pi G rho_b/c^2 is above 4e12 at mu_K = 1e9 per Mpc (`L4_P9_ratio`), above 3e8 at the BBN
+  floor 8.89e6 per Mpc (`L4_BBN_ratio`), and below 2e-8 at 0.063 per Mpc (`L4_KiDS_ratio`, control).
+- **Premises are equivalent.** `L5_converse`: within the AQUAL class the cap principle holds iff the function is
+  action (A)'s F. "The cap" and "action (A)'s F" are the same premise in two forms.
+
+The link P7 -> P1 is therefore closed GIVEN rule 6's condition, and cannot be closed without it.
