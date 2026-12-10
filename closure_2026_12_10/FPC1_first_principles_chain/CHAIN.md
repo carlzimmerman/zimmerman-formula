@@ -213,3 +213,21 @@ Classical.choice / Quot.sound only, 0 sorryAx; three MUTATE twins fail.
   action (A)'s F. "The cap" and "action (A)'s F" are the same premise in two forms.
 
 The link P7 -> P1 is therefore closed GIVEN rule 6's condition, and cannot be closed without it.
+
+## Addendum A6 (2026-12-10): the clock composite's sign
+
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Full text: `RESULT_A6.md`; criteria `FROZEN_CRITERIA_A6.md`.
+
+- The covariant clock scalar (QX17's Q, tau = t + xi) gives psi = -ln Q = Phi - xi_t + |grad xi|^2/2 (sympy,
+  1+1 and 3+1). ZBS2's script, and A4 after it, used Phi - xi_t - |grad xi|^2/2.
+- With psi = Phi + s_t xi_t + s_q |grad xi|^2/2: EL_xi = d_t(s_t N) + d_x(s_q xi_x N) (`xi_EL_general`, every real
+  s_t, s_q). The Poisson source is +N for every sign pair (`phi_source_general`). The charge moves with
+  v = s_t s_q xi_x and obeys v_t + v v_x = s_q (psi_x - Phi_x) (`dust_euler`). A plane wave about a uniform N0 has
+  omega^2 (k^2 + mu^2) = -s_q sigma K N0 mu^2 (`disp_law_kept`). For sigma N0 > 0 it grows iff s_q = +1
+  (`jeans_iff_sq_plus`).
+- Words: **C5: TILT SIGN SLIP IN ZBS2**. With the corrected composite, the charge falls into wells and moves with the
+  leaf normal, v = -xi_x (`xi_conservation_covariant`). **Action (A) / v3s: RECORD COMPOSITE ATTRACTIVE AS USED**
+  (FLH1 / JSS1 / SMF1: Y = theta_t + theta_x^2/2 + Phi, s_q = +1). The record's dust dispersions are all s_q = +1.
+- A4's C1 stays a correct identity of the slipped Lagrangian. No graded number found depends on the sign. The forward
+  text is in RESULT_A6.md under "ERRATUM CANDIDATE, awaits Carl's decision".

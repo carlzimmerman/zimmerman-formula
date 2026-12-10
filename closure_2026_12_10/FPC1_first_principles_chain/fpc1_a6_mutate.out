@@ -1,0 +1,29 @@
+# FPC1 A6 MUTATE twins. Main olean built with: LEAN_NUM_THREADS=2 lake env lean -R <lane dir> -o <scratch>/FPC1_A6.olean FPC1_A6.lean
+# each twin: LEAN_NUM_THREADS=2 lake env bash -c 'LEAN_PATH=<scratch>:$LEAN_PATH lean mutate/<twin>.lean' (from fable_independent_2026/lean_2026); each must exit 1
+=== A6-M1 (attractive Euler claimed for the record composite (-1,-1) with source +N) ===
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+mutate/FPC1_A6_MUTATE_M1.lean:17:55: error: unsolved goals
+Phi xi : ℝ → ℝ → ℝ
+hP : Sm Phi
+hx : Sm xi
+t x : ℝ
+⊢ -dx (psiG (-1) (-1) Phi xi) t x + dx Phi t x = dx (psiG (-1) (-1) Phi xi) t x - dx Phi t x
+exit 1
+=== A6-M2 (covariant composite (-1,+1) with the uncorrected flux +xi_x N) ===
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+mutate/FPC1_A6_MUTATE_M2.lean:16:47: error: unsolved goals
+f : Fld
+h : SmF f
+K mu t x : ℝ
+⊢ dx (fun t x => dx f.xi t x * Nch (-1) 1 K mu f t x) t x * 2 = 0
+exit 1

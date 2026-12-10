@@ -1,0 +1,57 @@
+== Part A: the clock scalar Q, tau = t + xi, ds^2 = -(1+2Phi)dt^2 + (1-2Psi)dx_i^2 ==
+  [1+1] Q to O(e^2)       = -Phi + xi_t - xi_x**2/2 + 1
+  [1+1] -ln Q to O(e^2)   = Phi - xi_t + xi_x**2/2
+  [1+1] -ln Q - (Phi - xi_t + |grad xi|^2/2) = 0  (0 => s_t = -1, s_q = +1)
+  [1+1] -ln Q - (Phi - xi_t - |grad xi|^2/2) = xi_x**2  (ZBS2 line 67's composite)
+  [3+1] Q to O(e^2)       = -Phi + xi_t - xi_x**2/2 - xi_y**2/2 - xi_z**2/2 + 1
+  [3+1] -ln Q to O(e^2)   = Phi - xi_t + xi_x**2/2 + xi_y**2/2 + xi_z**2/2
+  [3+1] -ln Q - (Phi - xi_t + |grad xi|^2/2) = 0  (0 => s_t = -1, s_q = +1)
+  [3+1] -ln Q - (Phi - xi_t - |grad xi|^2/2) = xi_x**2 + xi_y**2 + xi_z**2  (ZBS2 line 67's composite)
+  leaf normal (1+1): n_m = -d_m tau / Q; n^t, n^x and the normal's velocity n^x/n^t
+    n^t = -Phi + xi_x**2/2 + 1  (> 0: future-pointing)
+    n^x / n^t to O(e^2) = -xi_x  => the normal (clock dust) moves with v = -xi_x
+    A_x to O(e^2) = Phi_x - xi_tx + xi_x*xi_xx
+    A_x - d_x(Phi - xi_t + xi_x^2/2) = 0  (xi_tx = xi_xt)
+
+== Part B: L = (1/2K)(-Phi_x^2 + (psi_x - chi_x)^2 + S W_Q + mu^2 psi^2) - rho_b Phi, psi = Phi + s_t xi_t + s_q xi_x^2/2 ==
+  EL_xi - [ s_t d_t N + s_q d_x(xi_x N) ] = 0   (general real s_t, s_q)
+  record (-1,-1): d_t N + d_x(xi_x N) + EL_xi = 0   (A4's C1)
+  covariant (-1,+1): d_t N - d_x(xi_x N) + EL_xi = 0   (charge velocity -xi_x)
+  covariant (-1,+1) with the record's flux sign: d_t N + d_x(xi_x N) + EL_xi = nonzero (twin A6-M2's claim)
+  Noether charge dL/dxi_t - d_x dL/dxi_tx + s_t N = 0   => Noether charge = -s_t N, so ZBS2 D1's sigma = -s_t
+  EL_Phi - (Phi_xx/K - rho_b - N) = 0   (Poisson source +N for every s_t, s_q)
+  (law part of N) - (screened phantom) - EL_chi = 0   (ZBS2's Q1 identity, every s_t, s_q)
+  v = s_t s_q xi_x:  v_t + v v_x - s_q(psi_x - Phi_x) = s_q**2*(s_t - 1)*(s_t + 1)*Derivative(xi(t, x), x)*Derivative(xi(t, x), (x, 2))   => 0 when s_t^2 = 1
+    (s_t, s_q) = (-1,-1): residual = 0 ; v = +1 xi_x; Euler: v_t + v v_x = -(psi_x - Phi_x)
+    (s_t, s_q) = (-1,+1): residual = 0 ; v = -1 xi_x; Euler: v_t + v v_x = +(psi_x - Phi_x)
+    (s_t, s_q) = (+1,+1): residual = 0 ; v = +1 xi_x; Euler: v_t + v v_x = +(psi_x - Phi_x)
+    (s_t, s_q) = (+1,-1): residual = 0 ; v = -1 xi_x; Euler: v_t + v v_x = -(psi_x - Phi_x)
+
+== Part C: linear dispersion about a uniform charge N0 (rho_b = -N0: Jeans swindle), from the Lagrangian ==
+  (i) law term kept, chi frozen (A^2/2K):
+    (s_t, s_q) = (-1,-1): omega^2 = [K*N0*mu**2/(k**2 + mu**2)]
+        omega^2 - target = 0 ; target = K*N0*mu**2/(k**2 + mu**2)
+    (s_t, s_q) = (-1,+1): omega^2 = [-K*N0*mu**2/(k**2 + mu**2)]
+        omega^2 - target = 0 ; target = -K*N0*mu**2/(k**2 + mu**2)
+    (s_t, s_q) = (+1,+1): omega^2 = [-K*N0*mu**2/(k**2 + mu**2)]
+        omega^2 - target = 0 ; target = -K*N0*mu**2/(k**2 + mu**2)
+    (s_t, s_q) = (+1,-1): omega^2 = [K*N0*mu**2/(k**2 + mu**2)]
+        omega^2 - target = 0 ; target = K*N0*mu**2/(k**2 + mu**2)
+  (ii) law term absent (polytrope):
+    (s_t, s_q) = (-1,-1): omega^2 = [-K*N0*(k - mu)*(k + mu)/mu**2]
+        omega^2 - target = 0 ; target = -K*N0*(k**2 - mu**2)/mu**2
+    (s_t, s_q) = (-1,+1): omega^2 = [K*N0*(k - mu)*(k + mu)/mu**2]
+        omega^2 - target = 0 ; target = K*N0*(k**2 - mu**2)/mu**2
+    (s_t, s_q) = (+1,+1): omega^2 = [K*N0*(k - mu)*(k + mu)/mu**2]
+        omega^2 - target = 0 ; target = K*N0*(k**2 - mu**2)/mu**2
+    (s_t, s_q) = (+1,-1): omega^2 = [-K*N0*(k - mu)*(k + mu)/mu**2]
+        omega^2 - target = 0 ; target = -K*N0*(k**2 - mu**2)/mu**2
+  physical density = N (Poisson source +N, Part B). For N0 > 0:
+    (i):  s_q = +1 => omega^2 = -K N0 mu^2/(k^2+mu^2) < 0 at every k (growth; Jeans scale mu);
+          s_q = -1 => omega^2 = +K N0 mu^2/(k^2+mu^2) > 0 (oscillation, the charge repels itself).
+    (ii): s_q = +1 => omega^2 = K N0 (k^2 - mu^2)/mu^2: unstable for k < mu (record's n = 1 polytrope, KD1 / KA4);
+          s_q = -1 => omega^2 = -K N0 (k^2 - mu^2)/mu^2: unstable for every k > mu, rate unbounded in k.
+
+== Part D: the record's v3s reduction (FLH1 L2, JSS1, SMF1): Y = theta_t + theta_x^2/2 + Phi ==
+  Y with theta = -xi: Phi(t, x) - Derivative(xi(t, x), t) + Derivative(xi(t, x), x)**2/2
+  Y - (Phi - xi_t + xi_x^2/2) = 0   => v3s's record reduction is (s_t, s_q) = (-1, +1) in xi, (+1, +1) in theta: s_q = +1

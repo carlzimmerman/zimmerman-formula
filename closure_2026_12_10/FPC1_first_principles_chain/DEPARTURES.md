@@ -100,3 +100,19 @@ Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate 
 - DA4-6: the twins import the main file's olean built into a scratch directory with `lean -R <lane dir> -o ...`
   (lean requires the root flag for a file outside the lake root); `lakefile.toml` untouched.
 - DA4-7: the 3+1 SPINE3 partials `dL3_dxix/y/z` are read to carry the same extra derivative by inspection only.
+
+## Addendum A6 (2026-12-10)
+
+- DA6-1: G2 as briefed (d_t(s_t N) + d_x(s_q xi_x N) + EL_xi = 0) has the opposite sign on EL_xi to A4's
+  normalisation. The theorem proved is EL_xi = s_t d_t N + s_q d_x(xi_x N) for all real s_t, s_q (`xi_EL_general`).
+  It agrees with the brief on shell and contains A4's C1 as the case (-1, -1) (`xi_conservation_record`). This is
+  not a weakening: the briefed form is false off shell (it would force EL_xi = 0 identically).
+- DA6-2: G3 is stated over C for general M (`disp_iff`); M = k^2 + mu^2 (law term kept, chi frozen) and M = mu^2 (law
+  term absent) are corollaries. sigma multiplies both the Poisson source and the constitutive relation, as a
+  normalisation of N does. The link from the Lagrangian to `LinSys` is sympy (Part C, eight cases agree), not Lean.
+- DA6-3: the covariant expansion of Q and the leaf-normal velocity are sympy only (Part A), to O(e^2) in the NR
+  counting. The 3+1 general-sign G2 is not formalised.
+- DA6-4: extras beyond the frozen list: `phi_source_general`, `charge_velocity`, `xi_conservation_record`,
+  `dust_euler_theta`, `vel_record`, `vel_covariant`, `disp_law_absent`, `polytrope_sign`, `f0_covariant`; A4's
+  section 1 helpers are copied (namespace FPC1A6), not imported.
+- DA6-5: twins import the main file's olean built into a scratch directory (as A4); `lakefile.toml` untouched.
