@@ -1,0 +1,66 @@
+# EFH1 step 0: AQUAL + EFE bound on the HUD deficit  [MUTATE: reference fields x 1000]
+table: 13 y x 25 x_e exact AQUAL + EFE solves; max scaled residual 1.0e-10
+K0(ii) PASS  isolated solve vs algebraic law at r*: max 0.00013 dex over 13 y
+K0(iii) PASS  |log S(y >= 0.01, x_e = 1e-3)| max 0.00001 dex
+K0(i) PASS  RAW10 HUD medians -0.5066 / -0.5449 (record -0.507 / -0.545), n 91, max per-row recompute diff (reported, not gated; D1) 1.0e-02
+[canonical] reference (n 237): reading A actual-field median 4.1695, p95 44.7512, max 119.2800 a0; reading B baryons-only source median 5.0029, p95 45.7298, max 120.2718 a0; EFR1 LG field dwarfs ~0.013 a0 (quoted)
+[alt] reference (n 237): reading A actual-field median 3.4537, p95 37.0678, max 98.8020 a0; reading B baryons-only source median 4.2637, p95 38.0422, max 99.7921 a0; EFR1 LG field dwarfs ~0.013 a0 (quoted)
+
+[canonical] step 0 per sample (Delta in g dex; x_need = total actual external field in a0 for the row to reach the line)
+| sample | n | median Delta_law | median Delta_N | median y | reachable at -0.10 | median removable frac | median x_need(-0.10) | median x_need(0) | frac x_need <= Ref_max(B) |
+|---|---|---|---|---|---|---|---|---|---|
+| S_HUD | 91 | -0.507 | +0.294 | 0.0291 | 0.90 | 1.00 | 0.507 | 0.773 | 0.89 |
+| S_FRIDA | 9 | -0.346 | +0.471 | 0.0269 | 1.00 | 1.00 | 0.249 | 0.373 | 1.00 |
+| S_114905 | 2 | -0.929 | -0.125 | 0.0293 | 0.50 | 0.87 | inf | inf | 0.50 |
+| S_RHC1 | 9 | -0.788 | +0.140 | 0.0125 | 0.89 | 1.00 | 1.01 | 1.93 | 0.89 |
+| S_SPARC | 153 | -0.003 | +0.614 | 0.0704 | 1.00 | 1.00 | 0 | 0.0484 | 1.00 |
+
+[canonical] AGC 114905 and RHC1 rows
+  AGC 114905 (LAW2 row)              Delta_law -0.996  Delta_N -0.207  y 0.0316  x_need(-0.10) inf  x_need(0) inf  removable 0.79
+  AGC 114905 (RHC1 Gault cube)       Delta_law -0.863  Delta_N -0.042  y 0.0269  x_need(-0.10) 4.96  x_need(0) inf  removable 0.95
+  AGC 114905 (RHC1)                  Delta_law -0.863  Delta_N -0.042  y 0.0269  x_need(-0.10) 4.96  x_need(0) inf  removable 0.95
+  AGC 122966 (RHC1)                  Delta_law -0.846  Delta_N +0.009  y 0.0227  x_need(-0.10) 2.53  x_need(0) inf  removable 1.00
+  AGC 219533 (RHC1)                  Delta_law -0.776  Delta_N +0.201  y 0.0124  x_need(-0.10) 0.755  x_need(0) 1.26  removable 1.00
+  AGC 229110 (RHC1)                  Delta_law -0.574  Delta_N +0.401  y 0.0125  x_need(-0.10) 0.352  x_need(0) 0.502  removable 1.00
+  AGC 238764 (RHC1)                  Delta_law -0.769  Delta_N +0.647  y 0.0015  x_need(-0.10) 0.168  x_need(0) 0.224  removable 1.00
+  AGC 248937 (RHC1)                  Delta_law -1.442  Delta_N -0.595  y 0.0235  x_need(-0.10) inf  x_need(0) inf  removable 0.59
+  AGC 248945 (RHC1)                  Delta_law -0.788  Delta_N +0.253  y 0.0091  x_need(-0.10) 0.6  x_need(0) 0.937  removable 1.00
+  AGC 334315 (RHC1)                  Delta_law -0.683  Delta_N +0.140  y 0.0266  x_need(-0.10) 1.01  x_need(0) 1.93  removable 1.00
+  AGC 749290 (RHC1)                  Delta_law -0.955  Delta_N +0.076  y 0.0095  x_need(-0.10) 1.45  x_need(0) 3.66  removable 1.00
+[canonical] cross-check at x_need(-0.10) on S_HUD (n 72): algebraic QUMOND log S minus exact AQUAL log S, median +0.015, range [+0.001, +0.046] dex
+
+[alt] step 0 per sample (Delta in g dex; x_need = total actual external field in a0 for the row to reach the line)
+| sample | n | median Delta_law | median Delta_N | median y | reachable at -0.10 | median removable frac | median x_need(-0.10) | median x_need(0) | frac x_need <= Ref_max(B) |
+|---|---|---|---|---|---|---|---|---|---|
+| S_HUD | 91 | -0.545 | +0.294 | 0.0241 | 0.90 | 1.00 | 0.509 | 0.775 | 0.89 |
+| S_FRIDA | 9 | -0.384 | +0.471 | 0.0223 | 1.00 | 1.00 | 0.259 | 0.376 | 1.00 |
+| S_114905 | 2 | -0.967 | -0.125 | 0.0242 | 0.50 | 0.88 | inf | inf | 0.50 |
+| S_RHC1 | 9 | -0.827 | +0.140 | 0.0104 | 0.89 | 1.00 | 1 | 1.92 | 0.89 |
+| S_SPARC | 153 | -0.040 | +0.614 | 0.0583 | 1.00 | 1.00 | 0 | 0.136 | 1.00 |
+
+[alt] AGC 114905 and RHC1 rows
+  AGC 114905 (LAW2 row)              Delta_law -1.033  Delta_N -0.207  y 0.0261  x_need(-0.10) inf  x_need(0) inf  removable 0.80
+  AGC 114905 (RHC1 Gault cube)       Delta_law -0.901  Delta_N -0.042  y 0.0223  x_need(-0.10) 4.93  x_need(0) inf  removable 0.95
+  AGC 114905 (RHC1)                  Delta_law -0.901  Delta_N -0.042  y 0.0223  x_need(-0.10) 4.93  x_need(0) inf  removable 0.95
+  AGC 122966 (RHC1)                  Delta_law -0.884  Delta_N +0.009  y 0.0188  x_need(-0.10) 2.53  x_need(0) inf  removable 1.00
+  AGC 219533 (RHC1)                  Delta_law -0.815  Delta_N +0.201  y 0.0103  x_need(-0.10) 0.755  x_need(0) 1.26  removable 1.00
+  AGC 229110 (RHC1)                  Delta_law -0.613  Delta_N +0.401  y 0.0104  x_need(-0.10) 0.352  x_need(0) 0.502  removable 1.00
+  AGC 238764 (RHC1)                  Delta_law -0.809  Delta_N +0.647  y 0.0013  x_need(-0.10) 0.168  x_need(0) 0.224  removable 1.00
+  AGC 248937 (RHC1)                  Delta_law -1.480  Delta_N -0.595  y 0.0195  x_need(-0.10) inf  x_need(0) inf  removable 0.60
+  AGC 248945 (RHC1)                  Delta_law -0.827  Delta_N +0.253  y 0.0075  x_need(-0.10) 0.601  x_need(0) 0.938  removable 1.00
+  AGC 334315 (RHC1)                  Delta_law -0.721  Delta_N +0.140  y 0.0220  x_need(-0.10) 1  x_need(0) 1.92  removable 1.00
+  AGC 749290 (RHC1)                  Delta_law -0.995  Delta_N +0.076  y 0.0079  x_need(-0.10) 1.46  x_need(0) 3.67  removable 1.00
+[alt] cross-check at x_need(-0.10) on S_HUD (n 72): algebraic QUMOND log S minus exact AQUAL log S, median +0.016, range [+0.000, +0.049] dex
+
+[canonical] K-a median x_need(-0.10) 0.507 vs 3 x Ref_p95(B) 137.1894: fails (ratio to p95: 0.0111 reading B, 0.0113 reading A)
+[canonical] K-b fraction of S_HUD with x_need(-0.10) <= Ref_max(B) 120.2718: 0.890: fails
+[canonical] WORD: ROOM
+
+[alt] K-a median x_need(-0.10) 0.509 vs 3 x Ref_p95(B) 114.1265: fails (ratio to p95: 0.0134 reading B, 0.0137 reading A)
+[alt] K-b fraction of S_HUD with x_need(-0.10) <= Ref_max(B) 99.7921: 0.890: fails
+[alt] WORD: ROOM
+[canonical] like for like at x_e = 0.507 a0 on every row: SPARC R5 median -0.003 -> +0.228; S_HUD median -> -0.100
+[alt] like for like at x_e = 0.509 a0 on every row: SPARC R5 median -0.040 -> +0.224; S_HUD median -> -0.100
+K1 PASS  planted x_e recovered: max |dlog x| 0.0273 over 6 rows
+
+peak RSS 0.40 GB
