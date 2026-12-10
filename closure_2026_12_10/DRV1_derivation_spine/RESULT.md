@@ -1,5 +1,31 @@
 # DRV1 result: SPINE PARTIAL. kappa, X and L* are POSTULATE-FITTED
 
+**Addendum A4 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A4.md`, origin d68da9d1c2): SPINE PARTIAL.
+QUMOND's second solve is split without Riesz transforms into an exact monopole and a remainder that decays like
+abs(x)^-3 (Q1-Q5 PROVED); the remainder's potential is not yet constructed (residuals R1, R2, R3, R4 open), so
+S10c-disc stays PROVED (PARTIAL). Counts unchanged: 26 PROVED, 5 PROVED (PARTIAL), 2 POSTULATE, 1 POSTULATE-FITTED.**
+- Q1 (`monopole_gradient`, `Phi0_log_growth`): V(g_pm) = -grad Phi0(abs(x)) exactly for x != 0, with
+  Phi0(r) = -sqrt(A)/r - sqrt(A + B r^2)/r + sqrt(B) arsinh(r sqrt(B/A)), A = (GM)^2/4, B = a0 G M; its slope is
+  nu(GM/(a0 r^2)) GM/r^2, and Phi0(r) - sqrt(a0 G M) log r tends to -sqrt(B) + sqrt(B) log(2 sqrt(B/A)).
+- Q2 (`phantomV_lip`): abs(V(g) - V(h)) <= (1 + 2 sqrt(a0/abs(g))) abs(g - h) for g != 0, any h (the frozen
+  constant).
+- Q3 (`kernel_bound`, `gN_multipole`): rho continuous, supported in the R-ball, centre of mass 0:
+  abs(g_N(x) - g_pm(x)) <= 603 abs(G) (integral abs(rho)) R^2/abs(x)^4 for abs(x) >= 2R (second-order kernel
+  remainder, explicit constant; the dipole term integrates to zero).
+- Q4 (`phantom_remainder_decay`): abs(W(x)) <= E/abs(x)^4 + 2 sqrt(a0/(GM)) E/abs(x)^3, E = 603 abs(G)
+  (integral abs(rho)) R^2: W = O(abs(x)^-3).
+- Q5 (`growth_class_unique`): two C^2 potentials with equal lap3 and a decaying difference are equal.
+- Residual (named in the criteria before any proof): R1 div W = O(abs(x)^-4); R2 a Newton-potential theorem for
+  the C^1, non-compactly-supported source div W (A3's needs C^2 compact support), so Phi_W's existence is open;
+  R3 interior field nulls (V Holder-1/2 there); R4 g_N = -grad u (A3's potential) outside the support.
+- Hygiene: module DRV1/Split.lean (16 theorems); `lake build DRV1` passes (LEAN_NUM_THREADS=2, peak RSS 3.18 GB);
+  279 of 279 theorems show only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`. MUTATE
+  (`drv1_a4_mutate.out`): control + M1 (drop the monopole split: bound V(g_N) alone) + M2 (drop the centre of
+  mass), each fails exactly its predicted theorems. Regressions (`drv1_a4_regress.out`): Phi0's slope, the log
+  limit, the Lipschitz bound (max ratio 0.98), the kernel constant (observed max 7.6 vs 603), and the r^-4 / r^-3
+  orders for two point masses: ALL PASS.
+- Constants unchanged: kappa = 1/2, X = 5.41, L* POSTULATE-FITTED. Adopts nothing; changes no gate word.
+
 **Addendum A3 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A3.md`, origin 562d0d9347): SPINE PARTIAL.
 QUMOND's first solve is PROVED on all of R^3; S10c-disc stays PROVED (PARTIAL) with its residual narrowed to the
 second solve. Counts unchanged: 26 PROVED, 5 PROVED (PARTIAL), 2 POSTULATE, 1 POSTULATE-FITTED.**

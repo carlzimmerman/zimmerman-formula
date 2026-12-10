@@ -120,3 +120,14 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
 - **A3-D4. Script docstring.** The first run of `drv1_a3_mutate.py` carried a leftover copy of A2's docstring
   (harness code unchanged); it was removed and the script re-run; both runs MATCH.
 
+## A4
+
+- **A4-D1. Q3's constant.** The criteria asked for an explicit C; the proof gives 603 (the regression's observed
+  maximum is 7.6). The bound needs R > 0 and is stated for rho continuous with `tsupport` in the closed R-ball.
+- **A4-D2. Q1's form.** Q1(a) is `radial_grad` (HasFDerivAt of F(abs(x))); Q1(b) is `Phi0_hasDeriv` with
+  `Phi0_slope` and `monopole_gradient` (fderiv against -inner V(g_pm)); Q1(c) is `Phi0_log_growth` with its limit
+  stated.
+- **A4-D3. Script docstring.** The first run of `drv1_a4_mutate.py` carried a leftover copy of A3's docstring
+  (harness code unchanged); it was removed and the script re-run; both runs MATCH.
+- **A4-D4. Regression R5** uses two point masses, outside Q3's continuity hypothesis; it illustrates the orders only.
+
