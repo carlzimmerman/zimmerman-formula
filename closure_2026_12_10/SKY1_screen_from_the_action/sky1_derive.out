@@ -1,0 +1,96 @@
+SKY1 sky1_derive.py main run; kappa = 1/2, 5.41, L* FITTED; adopts nothing
+
+== K0: K(Q) at Q = 1 (PNX1 reproduced)
+  [PASS] K0_LK_prime_1: L_K'(1) = 0 (charge of the cold-dust term vanishes)
+  [PASS] K0_TQ_trace_part: T^Q = g L_K + Q L_K' n n vanishes at Q = 1
+  [PASS] K0_rhoQ: n n T^Q = (mu^2/2K)(Q^2 - 1) (QX17 K5)
+
+== M1: linear dynamics of (tau, P) about a static clock (1+1 D; metric -N^2 dt^2 + dx^2, N = exp(g x))
+   background: tau = t, P_x = P0 constant, Q0 = 1/N, A_x = g; on-shell iff K W'(K P0) = g (E2 leaves, Pi0 = 0).
+   g = 0, P0 = 0 is the fallen clock at Q = 1 (case i); g > 0 is the held clock (case ii). Test field: metric fixed.
+  case i_fallen_Q1_P0zero: linear EL (chi, p) at x = 0: 0, 0  (0, 0 = background on-shell)
+  case i_fallen_Q1_P0zero: Fourier matrix M = [[mu_K**2*omega**2/K, -k*omega], [-k*omega, -K**2*W2 - f2*gamma_L*k**2]]
+  case i_fallen_Q1_P0zero: det M(omega, k) = -omega**2*(K**2*W2*mu_K**2 + K*k**2 + f2*gamma_L*k**2*mu_K**2)/K
+  case i_fallen_Q1_P0zero: roots omega(k) = [0]; M Hermitian for real (omega, k): True
+  case i_fallen_Q1_P0zero: det has real coefficients in omega: True; sample Im(omega): [0.0]
+  [PASS] M1_i_fallen_Q1_P0zero_as_coded_run1_no_root_below_axis: run-1 coding (stricter than the frozen definition; D1)
+  [PASS] M1_i_fallen_Q1_P0zero_no_attractor: Hermitian M: roots closed under conjugation, so no damping of every mode: Q = 1 is not an attractor
+  case ii_held_uniform_field: linear EL (chi, p) at x = 0: 0, 0  (0, 0 = background on-shell)
+  case ii_held_uniform_field: Fourier matrix M = [[3*P0*g*k**2 + mu_K**2*omega**2/K, -k*omega], [-k*omega, -K**2*W2 - f2*gamma_L*k**2]]
+  case ii_held_uniform_field: det M(omega, k) = -(3*K**3*P0*W2*g*k**2 + K**2*W2*mu_K**2*omega**2 + 3*K*P0*f2*g*gamma_L*k**4 + K*k**2*omega**2 + f2*gamma_L*k**2*mu_K**2*omega**2)/K
+  case ii_held_uniform_field: roots omega(k) = [-sqrt(3)*sqrt(K)*sqrt(P0)*sqrt(g)*k*sqrt(-1/(K**2*W2*mu_K**2 + K*k**2 + f2*gamma_L*k**2*mu_K**2))*sqrt(K**2*W2 + f2*gamma_L*k**2), sqrt(3)*sqrt(K)*sqrt(P0)*sqrt(g)*k*sqrt(-1/(K**2*W2*mu_K**2 + K*k**2 + f2*gamma_L*k**2*mu_K**2))*sqrt(K**2*W2 + f2*gamma_L*k**2)]; M Hermitian for real (omega, k): True
+  case ii_held_uniform_field: det has real coefficients in omega: True; sample Im(omega): [-4.372941966, -1.356135321, -0.457664423, 0.457664423, 1.356135321, 4.372941966]
+  [FAIL] M1_ii_held_uniform_field_as_coded_run1_no_root_below_axis: run-1 coding (stricter than the frozen definition; D1)
+  [PASS] M1_ii_held_uniform_field_no_attractor: Hermitian M: roots closed under conjugation, so no damping of every mode: Q = 1 is not an attractor
+  case ii_held_uniform_field: NOTE conjugate pair (growth rate = decay rate): in this TEST-FIELD, frozen-coefficient reading the held
+  clock is gradient-unstable; with gravity coupled the record's H2 analysis (FBR1 / H2N1-H2N5) finds omega^2 > 0 with the
+  screen on and omega^2 < 0 in its no-screen twin. Not a health statement here (D1).
+
+== M3: kinetic-term signs
+  K''(Q) = 2*mu_K**2 (constant: no sign change anywhere)
+  W''(p) = a0**2/(K*(a0 - p)**2) > 0 for 0 <= p < a0 (record's W): convex, no sign change
+  [PASS] M3_W_convex: W'' = a0^2/(K (a0 - p)^2) > 0 (D2: expected form corrected after run 1)
+  F''(Pi) = 1 for Pi > 0, 0 for Pi < 0 (adopted blend: -> 0 as Pi -> 0+): the only on/off coefficient in (A).
+  It is the stiffness switch (question B), a function of Pi = D.P, not of Q.
+
+== M4: is Q -> 2 - Q a symmetry of (A)?
+  d ln(2-Q) / d ln Q = Q/(Q - 2); |A| is preserved iff |ratio| = 1 iff Q = 1 (solve: [1])
+  [PASS] M4_not_symmetry: A_m = -h d ln Q changes under Q -> 2 - Q except at Q = 1
+  A reparametrisation tau -> f(tau) scales Q -> f'(tau) Q (multiplicative); K(Q) breaks it. No order parameter.
+
+== M2: held (Q = 1/N, law on, P Legendre) vs fallen (Q = 1, P = 0) static point mass, weak field
+  [PASS] M2_W_nonneg: K W = a0^2 [ln(1+x) - x/(1+x)] >= 0 (Lean SKY1.W_legendre_nonneg)
+  r^2 K P = a0*r**2*(sqrt(GM)*sqrt(GM + 4*a0*r**2) + GM)/(sqrt(GM)*sqrt(GM + 4*a0*r**2) + GM + 2*a0*r**2)
+  canonical mu_K =       198/Mpc: K Delta E in [1.302e-57, 1.392e-38] 1/m^2; sign changes 0
+  [PASS] M2_canonical_mu198_no_boundary: held branch costs more at every r: no phase boundary
+  canonical mu_K =   8.9e+06/Mpc: K Delta E in [1.302e-57, 1.474e-38] 1/m^2; sign changes 0
+  [PASS] M2_canonical_mu8.9e+06_no_boundary: held branch costs more at every r: no phase boundary
+  alt       mu_K =       198/Mpc: K Delta E in [1.432e-57, 1.683e-38] 1/m^2; sign changes 0
+  [PASS] M2_alt_mu198_no_boundary: held branch costs more at every r: no phase boundary
+  alt       mu_K =   8.9e+06/Mpc: K Delta E in [1.432e-57, 1.765e-38] 1/m^2; sign changes 0
+  [PASS] M2_alt_mu8.9e+06_no_boundary: held branch costs more at every r: no phase boundary
+  Orientation: Delta E > 0 everywhere means the fallen clock (Q = 1, law off) is the lower-energy state at every r,
+  around every mass. Even if energy decided (no dissipation channel exists, M1), it would switch the law off
+  everywhere, not inside a region. The held branch's extra gravitating mass is >= 0 (DRV1 phantom >= 0; dust >= 0).
+
+== M5: a local trigger in the khronon charge?
+  E3: rho_Q = J_P/Q + mu_K^2 (Q - 1)/K, J_P = nabla.[(1 + gamma_L Pi_+) P].
+  Held branch: Q = 1/N is fixed by the lapse; Q = 1 iff Phi = 0 -> never inside a well (any density, depth, accel).
+  canonical: K Pi (~ K J_P at gamma_L Pi << 1) at 1 AU, 1e3 AU, 1 pc, 25 pc = 1.392e-38, 1.350e-41, 1.302e-45, 2.084e-48 1/m^2 (> 0)
+  [PASS] M5_canonical_JP_nonzero: zero-charge free clock: Q - 1 = -K J_P/mu^2 != 0 inside and outside
+  alt: K Pi (~ K J_P at gamma_L Pi << 1) at 1 AU, 1e3 AU, 1 pc, 25 pc = 1.683e-38, 1.622e-41, 1.432e-45, 2.291e-48 1/m^2 (> 0)
+  [PASS] M5_alt_JP_nonzero: zero-charge free clock: Q - 1 = -K J_P/mu^2 != 0 inside and outside
+  Fallen branch: Q = 1 is K's vacuum and solves E3 everywhere (K0): it is available at every r, so it selects no region.
+  Which branch a region is on is the clock's data and holding (rule 6 / P16; PNX1: the holding force is not in E1-E4).
+
+== B1: linear kernel of the stiffened equation about a host field x0 = g_e/a0 (C6 / CQ2 / SSG1)
+  [PASS] B1_q0_law: q -> 0: chi/rho = m/(1-m), the law's response
+  pole: q^2 = 2 - 2/m  -> screening length lambda = L* sqrt(m / (2 (1 - m)))
+  [PASS] K1_lam_par: lambda_par / L* = sqrt(2)/(2*sqrt((x0 + 1)**2 - 1)) (SSG1)
+  [PASS] K1_lam_perp: lambda_perp / L* = sqrt(2)/(2*sqrt(x0)) (SSG1)
+  Large q (scales << lambda): chi/rho -> 2/q^2 = 2/(k L*)^2: the isotropic hedgehog G M / L*^2 (C6), no quadrupole.
+  [PASS] B1_large_q: q^2 chi/rho -> 2
+  per-body screening lengths at L* = 25 pc and at D10's floor (record host fields: MUT1 GE_SUN, GE_WB, GE[P4]):
+   canonical Sun       g_e 2.320e-10  x0  2.479  lambda_par  0.212 L* (  5.31 pc)  lambda_perp  0.449 L* ( 11.23 pc)  [floor 21.68 pc:   4.60 /   9.74 pc]
+   canonical WB        g_e 1.900e-10  x0  2.030  lambda_par  0.247 L* (  6.18 pc)  lambda_perp  0.496 L* ( 12.41 pc)  [floor 21.68 pc:   5.36 /  10.76 pc]
+   canonical Pal4_ge0  g_e 1.277e-12  x0  0.014  lambda_par  4.266 L* (106.64 pc)  lambda_perp  6.053 L* (151.33 pc)  [floor 21.68 pc:  92.48 / 131.23 pc]
+   canonical Pal4_ge1  g_e 6.902e-11  x0  0.737  lambda_par  0.498 L* ( 12.44 pc)  lambda_perp  0.823 L* ( 20.59 pc)  [floor 21.68 pc:  10.79 /  17.85 pc]
+   alt       Sun       g_e 2.320e-10  x0  2.051  lambda_par  0.245 L* (  6.13 pc)  lambda_perp  0.494 L* ( 12.34 pc)  [floor 22.85 pc:   5.61 /  11.28 pc]
+   alt       WB        g_e 1.900e-10  x0  1.680  lambda_par  0.284 L* (  7.11 pc)  lambda_perp  0.546 L* ( 13.64 pc)  [floor 22.85 pc:   6.50 /  12.47 pc]
+   alt       Pal4_ge0  g_e 1.400e-12  x0  0.012  lambda_par  4.481 L* (112.03 pc)  lambda_perp  6.357 L* (158.93 pc)  [floor 22.85 pc: 102.40 / 145.26 pc]
+   alt       Pal4_ge1  g_e 7.297e-11  x0  0.645  lambda_par  0.541 L* ( 13.53 pc)  lambda_perp  0.880 L* ( 22.01 pc)  [floor 22.85 pc:  12.37 /  20.12 pc]
+
+== B3: is L* forced by the action?
+  gamma_L = K L*^2/2 is an independent coupling of (A): QX17's E1-E4 and their Bianchi identity are symbolic in
+  gamma_L (certified for every gamma_L >= 0); no equation of (A) relates it to a0, c, G, rho_DE or mu_K.
+  canonical: 1/mu_K in [0.112, 5051] pc (bracket, 4.65 dex wide, contains the L* window); r_M(Sun) 0.0386 pc; r_M(Pal 4) 6.68 pc; c^2/a0 3.112e+10 pc
+  alt: 1/mu_K in [0.112, 5051] pc (bracket, 4.65 dex wide, contains the L* window); r_M(Sun) 0.0351 pc; r_M(Pal 4) 6.08 pc; c^2/a0 2.575e+10 pc
+  None is tied to L* by an equation of (A). The window [21.8, 270.5] / [22.9, 270.5] pc sits inside 1/mu_K's
+  bracket, so mu_K L* = 1 is ALLOWED but would be a new postulate (HFX1 graded the numerology: NUMEROLOGY-LEVEL).
+
+== K2: MUT1 evaluate(FORM_B) (record grader, step at 25 pc)
+  [PASS] K2_formB_canonical: tally (10, 5, 2, 0); G1 PASSES, G2 FAILS, G6 PASSES, G15 NOT DECIDED; pal4 max S 0.0; 46 s
+  [PASS] K2_formB_alt: tally (10, 5, 2, 0); G1 PASSES, G2 FAILS, G6 PASSES, G15 NOT DECIDED; pal4 max S 0.0; 0 s
+
+FAILS: ['M1_ii_held_uniform_field_as_coded_run1_no_root_below_axis']
+run time 49.2 s
