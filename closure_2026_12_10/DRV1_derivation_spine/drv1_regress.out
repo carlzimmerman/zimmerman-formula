@@ -1,0 +1,37 @@
+DRV1 regression tests: grader functions vs Lean closed forms, rel tol 1e-12
+
+T0 nu(y) as written in each grader == DRV1.nuB (the definition the theorems are about)
+  qx8.py:nu                                                  max rel err 0.000e+00  PASS
+  law2_core.py:nu_B                                          max rel err 0.000e+00  PASS
+  asg1.py:nu_law                                             max rel err 0.000e+00  PASS
+T1 law_iff_nu: g = nu(gN/a0) gN solves g^2/(a0+g) = gN
+  Lean nuB, footing canonical                                max rel err 5.267e-16  PASS
+  pd1.py:glaw, footing canonical                             max rel err 5.340e-16  PASS
+  rtg10_g10c.py inline law, footing canonical                max rel err 4.352e-16  PASS
+  Lean nuB, footing alt                                      max rel err 6.048e-16  PASS
+  pd1.py:glaw, footing alt                                   max rel err 6.390e-16  PASS
+  rtg10_g10c.py inline law, footing alt                      max rel err 4.184e-16  PASS
+T2 ynu_eq: y nu(y) = y/2 + sqrt(y^2/4 + y)
+  lcu1.py:gl                                                 max rel err 3.783e-16  PASS
+  pd1.py:glaw == nuB(gN/a0) gN, footing canonical            max rel err 4.433e-16  PASS
+  pd1.py:glaw == nuB(gN/a0) gN, footing alt                  max rel err 4.428e-16  PASS
+T3 nuB_mul_sqrt: nu(y) sqrt(y) = sqrt(y)/2 + sqrt(y/4 + 1)  (=> v^4/(G M a0) at finite r, -> 1)
+  Lean nuB                                                   max rel err 4.441e-16  PASS
+  qx8.py:nu                                                  max rel err 4.441e-16  PASS
+  info: at y = 1e-8 the ratio v^4/(G M a0) = 1.0001000050 (-> 1, btfr)
+T4 phantom_point: (nu(y) - 1) M = M (sqrt(1/4 + 1/y) - 1/2) [stable form (1/y)/(sqrt(1/4+1/y) + 1/2)]
+  pd1.py:Mph, y in [1e-8, 1e3]                               max rel err 6.097e-14  PASS
+  info: pd1.py:Mph for y in [1e3, 1e8] max rel err 4.789e-09 (float cancellation in sqrt(1/4+1/y) - 1/2; the formula is the theorem's, the precision loss is the code's)
+T5 a0_alt_footing: a0_alt = c H0 / sqrt(32 pi/3)
+  a0kit.a0_from_hubble(alt)                                  max rel err 4.124e-16  PASS
+T6 a0_canonical_footing: a0_can = sqrt(Omega_L) c H0 / sqrt(32 pi/3)
+  a0kit.a0_from_hubble(canonical)                            max rel err 4.407e-16  PASS
+  footings_ratio: canonical/alt = sqrt(Omega_L)              max rel err 2.752e-16  PASS
+T7 a0_lambda_form: (1/2) c sqrt(G Lambda c^2/(8 pi G)) = c^2 sqrt(Lambda/(32 pi))
+  a0kit.a0_from_lambda vs kappa c sqrt(G rho_L)              max rel err 3.083e-16  PASS
+T8 Z_bounds: 5.7888 < sqrt(32 pi/3) < 5.7889
+  sqrt(32 pi/3) = 5.7888100365; a0kit.Z = 5.7888100365  PASS
+
+info: PD1's committed footings imply Omega_L = (a0_can/a0_alt)^2 = 0.684700 and H0 = a0_alt sqrt(32 pi/3)/c = 67.4000 km/s/Mpc
+
+REGRESSION VERDICT: ALL PASS
