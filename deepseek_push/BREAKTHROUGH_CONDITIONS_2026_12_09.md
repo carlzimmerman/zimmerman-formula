@@ -34,9 +34,14 @@ Footings never pooled.
 
 ### G2: wide binaries. PASSES in the best member; what is missing is a reason.
 - **What works:** a body-keyed smooth edge at **~0.06 pc** (11.7-14.5 kAU) where the external field is
-  >= ~1e-10 m/s^2, and a step at tens of pc below it. Three independent searches converge on that length:
-  MUT1 11.74 kAU, MUT2 12.6 kAU, HFX1 14.5 kAU (= 2 r_M(Sun)). Astra's outside replay confirms the G2 pass on both
-  footings (`AGENTS_2026_12_10/MUT2/audit_astra_2026_12_09/g2_replay/`).
+  >= ~1e-10 m/s^2, and a step at tens of pc below it. MUT1 11.74 kAU, MUT2 12.6 kAU, HFX1 14.5 kAU (= 2 r_M(Sun)).
+  **Correction (2026-12-10):** these are NOT three independent searches. DeepSeek's FLIP_AUDIT2
+  (`AGENTS_2026_12_10/FLIP_AUDIT2/REPORT.md` section 5) shows that MUT2's variant screen is byte-identical to
+  MUT1's run-1 screen, and its edge is MUT1's bit for bit. HFX1's 14.5 kAU is an alt-only numerology length. So
+  there is one search edge, not three. Astra's outside replay confirms the G2 bins on both footings
+  (`AGENTS_2026_12_10/MUT2/audit_astra_2026_12_09/g2_replay/`). FLIP_AUDIT2 also finds that the carrier row is
+  not computable for this member (RGT1's carrier for the same bins reads 987.9 / 990.1, 70x the line), so G2 is a
+  carried pass, not a verified one.
 - **Open:**
   - (a) A covariant definition of the radius the screen uses: G0a is carried, not computed.
   - (b) A physical origin for a 0.06 pc length. HFX1: every window is numerology-level, and each body's own MOND
