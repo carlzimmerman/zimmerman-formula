@@ -1,0 +1,42 @@
+XKP1 core_MUTATE: kappa = 1/3; Planck X = 5.3643 +- 0.05; CSA1 B6P X = 5.2137 +- 0.058
+PASS  S1a (cH/a0)^2/(2 pi) == (4/3)/kappa^2 when a0 and H use the same rho   4/(3*kappa**2)
+PASS  S1b kappa_crit(canonical) == kappa sqrt(Omega_L)   sqrt(Omega_L)*kappa
+  step 1 H-crit alt      : X = 12.0000  vs Planck +132.71 sigma (FAILS); vs CSA1 B6P +117.01 sigma
+  step 1 H-crit canonical: X = 17.5182  vs Planck +243.08 sigma (FAILS); vs CSA1 B6P +212.15 sigma
+  step 1 H-own  alt      : X = 12.0000  vs Planck +132.71 sigma (FAILS); vs CSA1 B6P +117.01 sigma
+  step 1 H-own  canonical: X = 12.0000  vs Planck +132.71 sigma (FAILS); vs CSA1 B6P +117.01 sigma
+  footing a0 through the formula, alt|H0: (cH/a0)^2/(2 pi) = 5.3334
+  footing a0 through the formula, canonical|H0: (cH/a0)^2/(2 pi) = 7.7893
+  footing a0 through the formula, canonical|H_L: (cH/a0)^2/(2 pi) = 5.3357
+PASS  S1c (MUTATE) H fails Planck on every footing and reading
+PASS  S2a SPARC table read: 175 galaxies   175
+  step 2 BTFR deep-limit: N = 123, log a0 = -9.7941 +- 0.0209 (stat), intrinsic 0.148 dex -> a0 = 1.6065e-10
+    sys ups0.4   : d log a0 = +0.0577 dex
+    sys ups0.6   : d log a0 = -0.0499 dex
+    sys gas1.4   : d log a0 = -0.0087 dex
+    sys D+5%     : d log a0 = -0.0424 dex
+    sys D-5%     : d log a0 = +0.0446 dex
+    sys deep_half: d log a0 = +0.0006 dex
+    deep subset (g_bar(R_HI) < a0): N = 121, log a0 = -9.7936
+    systematic total 0.0697 dex (16.1 %); statistical 0.0209 dex (4.80 %)
+  step 2 Planck H0 67.4: X_pred = 2.644 +- 0.887 (33.5 %); vs Planck -3.06 sigma -> INCONSISTENT; stat-only -10.39 sigma; vs CSA1 -2.89; deep subset X_pred 2.638; H-own canonical (/Omega_L) 3.860 (-1.16 sigma)
+  step 2 SH0ES  H0 73.04: X_pred = 3.105 +- 1.044 (33.6 %); vs Planck -2.16 sigma -> INCONSISTENT; stat-only -7.17 sigma; vs CSA1 -2.02; deep subset X_pred 3.097; H-own canonical (/Omega_L) 4.533 (-0.54 sigma)
+  step 2 sharpness: Planck's X is 0.93 %; a test as sharp needs sigma(a0)/a0 <= 0.47 % and sigma(H0)/H0 <= 0.47 % (Planck H0 now 0.74 %, SH0ES 1.42 %); the SPARC a0 now carries 16.8 %, 36x too coarse
+  a0 that H needs for Planck's X: 1.1279e-10 (Planck H0), 1.2223e-10 (SH0ES H0); SPARC 1.6065e-10
+  POST HOC D2: y = g_N(R_HI)/a0 median 0.03, 0 % of galaxies have y > 1 at R_HI (not deep)
+    lowest-y half: log a0 -9.8625 +- 0.0307 (N 61); highest-y half -9.7405 +- 0.0284; X_pred(low half) Planck 3.623, SH0ES 4.255
+    nu-corrected BTFR (form B, point mass at R_HI): log a0 -9.9184 +- 0.0238 -> a0 1.2066e-10; X_pred Planck 4.687, SH0ES 5.505
+  K1 planted world (X_true 12.000, a0_true 7.5414e-11): 0/100 within 2 sigma of Planck's X; median X_rec 11.586
+PASS  K1m (MUTATE) the kappa = 1/3 planted world reads INCONSISTENT with Planck in >= 95/100   0/100 consistent
+  step 3 canonical: M1 2.409 (-59.1 s)  M2 5.806 (+8.8 s)  M3 48.942 (+871.6 s)  M4 7.789 (+48.5 s)  M5 5.333 (-0.6 s)
+  step 3 alt      : M1 2.649 (-54.3 s)  M2 7.016 (+33.0 s)  M3 33.511 (+562.9 s)  M4 5.333 (-0.6 s)  M5 5.333 (-0.6 s)
+    M4 is H itself (its 1/(2 pi) is not output by the T_GH/T_U ratio: the 2 pi's cancel); M5 = 16/3 identically (sphere geometry of LEAN2's kappa path, (4/3)(cH/g_H)^2 with g_H = cH/2), so M5 restates kappa = 1/2 and ties nothing to the charge.
+  step 4 G1 c <= 4, inside 1 sigma of Planck: 3 values: 5.3834 [(6/11) k^0 pi^2], 5.3856 [(12/7) k^0 pi^1], 5.4000 [(9/5) k^-1 pi^0]
+  step 4 G1 c <= 4, inside 2 sigma of Planck: 3 values: 5.3834 [(6/11) k^0 pi^2], 5.3856 [(12/7) k^0 pi^1], 5.4000 [(9/5) k^-1 pi^0]
+  step 4 G1 c <= 6, inside 1 sigma of Planck: 5 values: 5.3715 [(5/8) k^-3 pi^-1], 5.3834 [(6/11) k^0 pi^2], 5.3856 [(12/7) k^0 pi^1], 5.4000 [(9/5) k^-1 pi^0], 5.4138 [(11/7) k^2 pi^3]
+  step 4 G1 c <= 6, inside 2 sigma of Planck: 5 values: 5.3715 [(5/8) k^-3 pi^-1], 5.3834 [(6/11) k^0 pi^2], 5.3856 [(12/7) k^0 pi^1], 5.4000 [(9/5) k^-1 pi^0], 5.4138 [(11/7) k^2 pi^3]
+  step 4 p(at least one value at c <= 2 within 132.71 sigma of a random target) = 1.000
+  step 4 p(at least one value at c <= 4 within 132.71 sigma of a random target) = 1.000
+  step 4 p(at least one value at c <= 6 within 132.71 sigma of a random target) = 1.000
+  step 4 p_H = 1.000 (H's own complexity 4). Numerically H is the rational 12: kappa = 1/3 folds into p/q.
+5/5 checks pass; exit 0. kappa = 1/2 and 5.41 FITTED; adopts nothing.
