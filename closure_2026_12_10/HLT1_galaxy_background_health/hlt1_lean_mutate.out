@@ -1,0 +1,49 @@
+HLT1_MUTATE.lean:17:2: error: linarith failed to find a contradiction
+q G m K : ℝ
+hq : 0 < q
+hG : 0 ≤ G
+hm : 0 ≤ m
+hK : 0 < K
+h1 : 0 < q / (1 + G * q)
+h2 : 0 ≤ m / K
+a✝ : q / (1 + G * q) - m / K ≤ 0
+⊢ False
+failed
+HLT1_MUTATE.lean:22:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+HLT1_MUTATE.lean:23:2: error: linarith failed to find a contradiction
+kap Pi rhod rho : ℝ
+hk : 0 < kap
+hrho : rho = kap * Pi + rhod
+hneg : rho < 0
+h : 0 ≤ Pi
+⊢ False
+failed
+HLT1_MUTATE.lean:35:4: error: linarith failed to find a contradiction
+rho K h k2 m G : ℝ
+hK : 0 < K
+hKh : K ≤ h
+hk : 0 < k2
+hm : 0 ≤ m
+hG : 0 < G
+hr : rho < 0
+hh : 0 < h
+hq : 0 < k2 / h
+hpos : 0 < k2 / h / (1 + G * (k2 / h)) + m
+a✝ : h * (k2 / h / (1 + G * (k2 / h)) + m) < k2
+⊢ False
+failed
+HLT1_MUTATE.lean:41:43: error: Application type mismatch: The argument
+  LT.lt.le hr
+has type
+  rho ≤ 0
+but is expected to have type
+  0 ≤ rho
+in the application
+  mul_nonneg (LT.lt.le hr)
+exit 1

@@ -1,0 +1,139 @@
+HLT1 hlt1_derive.py main run; kappa = 1/2, 5.41, L* FITTED; adopts nothing
+
+== B0: SKY1's test field, 1+1 D, metric -N^2 dt^2 + dx^2 fixed; tau = t + eps chi, P_x = P0(x) + eps p
+  B0_uniform_held: background Pi0 = 0; linear EL (chi, p) = [0, 0]  (0, 0 = on-shell)
+  [PASS] B0_uniform_held_on_shell: background solves the test-field equations
+  B0_uniform_held: Hessian-at-a-point symbol M_H = [[3*P0*g*k**2 + mu_K**2*omega**2/K, -k*omega], [-k*omega, -K**2*W2 - f2*gamma_L*k**2]]
+  B0_uniform_held: Euler-Lagrange symbol at x = 0, M_EL = [[-I*g*k*mu_K**2/K + mu_K**2*omega**2/K, I*g*omega - k*omega], [-k*omega, -K**2*W2 + I*f2*g*gamma_L*k - f2*gamma_L*k**2]]
+  B0_uniform_held: effective khronon gradient density, Hessian symbol: -3*P0*g;  EL symbol: 0;  covariant rho_tau(0) = 0
+  B0_uniform_held: imaginary parts of M_EL at omega = 0: [-g*k*mu_K**2/K, 0, 0, f2*g*gamma_L*k] (max degree in k 1)
+  B0_uniform_held: det M_H = -(3*K**3*P0*W2*g*k**2 + K**2*W2*mu_K**2*omega**2 + 3*K*P0*f2*g*gamma_L*k**4 + K*k**2*omega**2 + f2*gamma_L*k**2*mu_K**2*omega**2)/K
+  B0_uniform_held: det Re M_EL = -omega**2*(K**2*W2*mu_K**2 + K*k**2 + f2*gamma_L*k**2*mu_K**2)/K; odd omega powers: []
+  B0_uniform_held: lim omega^2/k^2, Hessian symbol: [-3*K*P0*f2*g*gamma_L/(K + f2*gamma_L*mu_K**2)]; EL symbol: [0]
+  [PASS] K0_SKY1_frozen_symbol: SKY1's M_cc = 3 P0 g k^2 + mu^2 omega^2/K reproduced: 3*P0*g*k**2 + mu_K**2*omega**2/K
+  [PASS] B0_uniform_held_EL_gradient_equals_rho_tau: EL-symbol gradient density 0 vs covariant rho_tau = D.P + rho_d at x = 0: 0
+  [PASS] B0_uniform_held_imag_lower_order: imaginary symbol terms are O(k) (amplitude transport), below the O(k^2) gradient term
+  [B0_uniform_held 2s]
+  B0prime_Pi0_eq_s: background Pi0 = s; linear EL (chi, p) = [0, (K**2*P0**2*W2 + K**2*P0*W2*s*x - K**2*P0*W2*Abs(P0 + s*x) - P0*g - g*s*x + g*Abs(P0 + s*x))*exp(x*(K**2*W2*s*x/2 + g)/(f2*gamma_L*s + 1))/Abs(P0 + s*x)]  (0, 0 = on-shell)
+  [FAIL] B0prime_Pi0_eq_s_on_shell: background solves the test-field equations
+  B0prime_Pi0_eq_s: Hessian-at-a-point symbol M_H = [[2*P0*f2*g*gamma_L*k**2*s/(f2*gamma_L*s + 1) + P0*g*k**2 + 2*P0*g*k**2/(f2*gamma_L*s + 1) + mu_K**2*omega**2/K, -f2*gamma_L*k*omega*s - k*omega], [-f2*gamma_L*k*omega*s - k*omega, -K**2*W2 - f2*gamma_L*k**2]]
+  B0prime_Pi0_eq_s: Euler-Lagrange symbol at x = 0, M_EL = [[3*I*K**2*P0**3*W2*g*k/(P0*f2*gamma_L*s + P0) - 3*I*K**2*P0**2*W2*g*k/(f2*gamma_L*s + 1) + I*K**2*P0*W2*f2*gamma_L*k*s**2/(f2*gamma_L*s + 1) - I*K**2*P0*W2*k*s + I*K**2*P0*W2*k*s/(f2*gamma_L*s + 1) - 3*I*P0**2*g**2*k/(P0*f2*gamma_L*s + P0) + 3*I*P0*f2*g**2*gamma_L*k*s/(f2**2*gamma_L**2*s**2 + 2*f2*gamma_L*s + 1) - P0*f2*g*gamma_L*k**2*s/(f2*gamma_L*s + 1) + 3*I*P0*g**2*k/(f2**2*gamma_L**2*s**2 + 2*f2*gamma_L*s + 1) + P0*g*k**2 - P0*g*k**2/(f2*gamma_L*s + 1) + 4*I*f2*g*gamma_L*k*s**2/(f2*gamma_L*s + 1) - f2*gamma_L*k**2*s**2 - I*g*k*mu_K**2/(K*f2*gamma_L*s + K) - I*g*k*s + 4*I*g*k*s/(f2*gamma_L*s + 1) - k**2*s + mu_K**2*omega**2/K, I*f2*g*gamma_L*omega*s/(f2*gamma_L*s + 1) - f2*gamma_L*k*omega*s + I*g*omega/(f2*gamma_L*s + 1) - k*omega], [-f2*gamma_L*k*omega*s - k*omega, -K**2*W2 + I*f2*g*gamma_L*k/(f2*gamma_L*s + 1) - f2*gamma_L*k**2]]
+  B0prime_Pi0_eq_s: effective khronon gradient density, Hessian symbol: -3*P0*g;  EL symbol: s*(f2*gamma_L*s + 1);  covariant rho_tau(0) = s
+  B0prime_Pi0_eq_s: imaginary parts of M_EL at omega = 0: [g*k*(3*K*f2*gamma_L*s**2 + 3*K*s - mu_K**2)/(K*(f2*gamma_L*s + 1)), 0, 0, f2*g*gamma_L*k/(f2*gamma_L*s + 1)] (max degree in k 1)
+  B0prime_Pi0_eq_s: det M_H = -(3*K**3*P0*W2*g*k**2 + K**2*W2*mu_K**2*omega**2 + 3*K*P0*f2*g*gamma_L*k**4 + K*f2**2*gamma_L**2*k**2*omega**2*s**2 + 2*K*f2*gamma_L*k**2*omega**2*s + K*k**2*omega**2 + f2*gamma_L*k**2*mu_K**2*omega**2)/K
+  B0prime_Pi0_eq_s: det Re M_EL = (K**3*W2*f2*gamma_L*k**2*s**2 + K**3*W2*k**2*s - K**2*W2*mu_K**2*omega**2 + K*f2**2*gamma_L**2*k**4*s**2 - K*f2**2*gamma_L**2*k**2*omega**2*s**2 + K*f2*gamma_L*k**4*s - 2*K*f2*gamma_L*k**2*omega**2*s - K*k**2*omega**2 - f2*gamma_L*k**2*mu_K**2*omega**2)/K; odd omega powers: []
+  B0prime_Pi0_eq_s: lim omega^2/k^2, Hessian symbol: [-3*K*P0*f2*g*gamma_L/(K*f2**2*gamma_L**2*s**2 + 2*K*f2*gamma_L*s + K + f2*gamma_L*mu_K**2)]; EL symbol: [K*f2*gamma_L*s*(f2*gamma_L*s + 1)/(K*f2**2*gamma_L**2*s**2 + 2*K*f2*gamma_L*s + K + f2*gamma_L*mu_K**2)]
+  [FAIL] B0prime_Pi0_eq_s_EL_gradient_equals_rho_tau: EL-symbol gradient density s*(f2*gamma_L*s + 1) vs covariant rho_tau = D.P + rho_d at x = 0: s
+  [PASS] B0prime_Pi0_eq_s_imag_lower_order: imaginary symbol terms are O(k) (amplitude transport), below the O(k^2) gradient term
+  [B0prime_Pi0_eq_s 4s]
+  K1 Minkowski (g = 0, P0 = 0): det M_EL = 0
+  [PASS] K1_minkowski_omega0_double: omega = 0 is a double root (DOF1 section 4, SKY1 case i)
+
+== B1: PN clock + law + Newtonian metric (dphi dynamical: Poisson = the Hamiltonian constraint at PN order), 3+1 D
+  exact L2 vs L2* (khronon gradient density rho_tau = div P-bar - mu_K^2 (phi-bar + C)/K): EL residuals [0, 0, 0, 0, 0]
+  [PASS] B1_L2_exact: the quadratic PN action about ANY static background (P-bar(x), phi-bar(x) general) is L2* exactly: the only first-order background-gradient term in the khronon sector is rho_tau's div P-bar
+  [L2 0s]
+  det (uniaxial H, angle theta to the host field) = -h_T*kk**2*(4*G_stiff**2*K*kk**6*rho_tau*sin(theta)**2*cos(theta)**2 - G_stiff**2*K*kk**6*rho_tau*sin(2*theta)**2 - 4*G_stiff**2*K*kk**4*m_mu*rho_tau*sin(theta)**2*cos(theta)**2 + G_stiff**2*K*kk**4*m_mu*rho_tau*sin(2*theta)**2 - 4*G_stiff**2*kk**4*m_mu*omega**2*sin(theta)**2*cos(theta)**2 + G_stiff**2*kk**4*m_mu*omega**2*sin(2*theta)**2 - 8*G_stiff*K**2*kk**4*rho_tau*sin(theta)**2*cos(theta)**2 + 4*G_stiff*K**2*kk**4*rho_tau*sin(theta)*sin(2*theta)*cos(theta) + 4*G_stiff*K*h_L*kk**4*rho_tau*sin(theta)**2 - 4*G_stiff*K*h_L*kk**2*m_mu*rho_tau*sin(theta)**2 + 4*G_stiff*K*h_T*kk**4*rho_tau*cos(theta)**2 - 4*G_stiff*K*h_T*kk**2*m_mu*rho_tau*cos(theta)**2 - 8*G_stiff*K*kk**4*omega**2*sin(theta)**2*cos(theta)**2 + 4*G_stiff*K*kk**4*omega**2*sin(theta)*sin(2*theta)*cos(theta) - 4*G_stiff*h_L*kk**2*m_mu*omega**2*sin(theta)**2 - 4*G_stiff*h_T*kk**2*m_mu*omega**2*cos(theta)**2 - 4*K**2*h_L*kk**2*rho_tau*sin(theta)**2 - 4*K**2*h_T*kk**2*rho_tau*cos(theta)**2 + 4*K*h_L*h_T*kk**2*rho_tau - 4*K*h_L*h_T*m_mu*rho_tau - 4*K*h_L*kk**2*omega**2*sin(theta)**2 - 4*K*h_T*kk**2*omega**2*cos(theta)**2 - 4*h_L*h_T*m_mu*omega**2)/(4*K**2)
+  non-zero Omega^2 roots: [K*rho_tau*(G_stiff*h_L*kk**4*sin(theta)**2 - G_stiff*h_L*kk**2*m_mu*sin(theta)**2 - G_stiff*h_T*kk**4*sin(theta)**2 + G_stiff*h_T*kk**4 + G_stiff*h_T*kk**2*m_mu*sin(theta)**2 - G_stiff*h_T*kk**2*m_mu - K*h_L*kk**2*sin(theta)**2 + K*h_T*kk**2*sin(theta)**2 - K*h_T*kk**2 + h_L*h_T*kk**2 - h_L*h_T*m_mu)/(G_stiff*h_L*kk**2*m_mu*sin(theta)**2 - G_stiff*h_T*kk**2*m_mu*sin(theta)**2 + G_stiff*h_T*kk**2*m_mu + K*h_L*kk**2*sin(theta)**2 - K*h_T*kk**2*sin(theta)**2 + K*h_T*kk**2 + h_L*h_T*m_mu)]
+  [PASS] K2_record_dispersion: Omega^2 = rho_tau (k^2/chi - K), chi = qH/(1 + G qH) + mu_K^2/K (H2N1 S2, H4): residual [0]
+  principal coefficient lim Omega^2/k^2 (h_T, h_L generic positive): G_stiff*K*rho_tau/(G_stiff*m_mu + K)  (= rho_tau G K/(K + G mu_K^2), direction-free)
+  [PASS] B1_principal_coefficient: gradient coefficient rho_tau G K/(K + G mu^2): >= 0 iff rho_tau G >= 0
+  soft side (G = 0): lim_{k->oo} Omega^2 = rho_tau*(-K*h_L*sin(theta)**2 - K*h_T*cos(theta)**2 + h_L*h_T)/(h_L*sin(theta)**2 + h_T*cos(theta)**2)
+  with M_T = K(1+x0), M_L = K(1+x0)^2: lim Omega^2 = K*rho_tau*x0*(x0 - sin(theta)**2 + 2)/(x0*sin(theta)**2 + 1); across (theta = pi/2): K*rho_tau*x0; along (theta = 0): K*rho_tau*x0*(x0 + 2)
+  [PASS] K3_H4_bounded_rate: Gamma_max^2 = K |rho_tau| (M_theta - 1): K|rho| x0 across, K|rho| x0 (x0+2) along (H4's bounded branch)
+  soft side, mu_K > 0, across: unstable band starts at k = [-sqrt(m_mu)*sqrt(x0 + 1)/sqrt(x0), sqrt(m_mu)*sqrt(x0 + 1)/sqrt(x0)] (rho_tau < 0); below it Omega^2 -> -K rho_tau > 0 (anti-Jeans)
+  [B1 symbolic 6s]
+
+  regime table (K = 1; G = gamma_L F'' > 0 screen on / 0 off; m = mu_K^2; rho_tau = +1, 0, -1; k = 1e3 and 1e6 in units of sqrt(m)):
+   deep       x0=0.01  screen on  mu^2=0.0 rho_tau=+1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0.01', '1.01', '1e+06', '1e+12']  grad-inst:False
+   deep       x0=0.01  screen on  mu^2=0.0 rho_tau=+1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0.0201', '1.02', '1e+06', '1e+12']  grad-inst:False
+   deep       x0=0.01  screen on  mu^2=0.0 rho_tau=+0 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   deep       x0=0.01  screen on  mu^2=0.0 rho_tau=+0 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   deep       x0=0.01  screen on  mu^2=1.0 rho_tau=+1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-1', '-0.3322', '5e+05', '5e+11']  grad-inst:False
+   deep       x0=0.01  screen on  mu^2=1.0 rho_tau=+1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-1', '-0.3311', '5e+05', '5e+11']  grad-inst:False
+   deep       x0=0.01  screen on  mu^2=1.0 rho_tau=+0 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   deep       x0=0.01  screen on  mu^2=1.0 rho_tau=+0 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   deep       x0=0.01  screen off mu^2=0.0 rho_tau=+1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0.01', '0.01', '0.01', '0.01']  grad-inst:False
+   deep       x0=0.01  screen off mu^2=0.0 rho_tau=+1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0.0201', '0.0201', '0.0201', '0.0201']  grad-inst:False
+   deep       x0=0.01  screen off mu^2=0.0 rho_tau=+0 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   deep       x0=0.01  screen off mu^2=0.0 rho_tau=+0 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   deep       x0=0.01  screen off mu^2=0.0 rho_tau=-1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-0.01', '-0.01', '-0.01', '-0.01']  grad-inst:False
+   deep       x0=0.01  screen off mu^2=0.0 rho_tau=-1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-0.0201', '-0.0201', '-0.0201', '-0.0201']  grad-inst:False
+   deep       x0=0.01  screen off mu^2=1.0 rho_tau=+1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-1', '-0.4975', '0.009999', '0.01']  grad-inst:False
+   deep       x0=0.01  screen off mu^2=1.0 rho_tau=+1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-1', '-0.495', '0.0201', '0.0201']  grad-inst:False
+   deep       x0=0.01  screen off mu^2=1.0 rho_tau=+0 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   deep       x0=0.01  screen off mu^2=1.0 rho_tau=+0 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   deep       x0=0.01  screen off mu^2=1.0 rho_tau=-1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['1', '0.4975', '-0.009999', '-0.01']  grad-inst:False
+   deep       x0=0.01  screen off mu^2=1.0 rho_tau=-1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['1', '0.495', '-0.0201', '-0.0201']  grad-inst:False
+   transition x0=1.0   screen on  mu^2=0.0 rho_tau=+1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['1', '2', '1e+06', '1e+12']  grad-inst:False
+   transition x0=1.0   screen on  mu^2=0.0 rho_tau=+1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['3', '4', '1e+06', '1e+12']  grad-inst:False
+   transition x0=1.0   screen on  mu^2=0.0 rho_tau=+0 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   transition x0=1.0   screen on  mu^2=0.0 rho_tau=+0 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   transition x0=1.0   screen on  mu^2=1.0 rho_tau=+1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-1', '-0.25', '5e+05', '5e+11']  grad-inst:False
+   transition x0=1.0   screen on  mu^2=1.0 rho_tau=+1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-1', '-0.1667', '5e+05', '5e+11']  grad-inst:False
+   transition x0=1.0   screen on  mu^2=1.0 rho_tau=+0 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   transition x0=1.0   screen on  mu^2=1.0 rho_tau=+0 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   transition x0=1.0   screen off mu^2=0.0 rho_tau=+1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['1', '1', '1', '1']  grad-inst:False
+   transition x0=1.0   screen off mu^2=0.0 rho_tau=+1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['3', '3', '3', '3']  grad-inst:False
+   transition x0=1.0   screen off mu^2=0.0 rho_tau=+0 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   transition x0=1.0   screen off mu^2=0.0 rho_tau=+0 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   transition x0=1.0   screen off mu^2=0.0 rho_tau=-1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-1', '-1', '-1', '-1']  grad-inst:False
+   transition x0=1.0   screen off mu^2=0.0 rho_tau=-1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-3', '-3', '-3', '-3']  grad-inst:False
+   transition x0=1.0   screen off mu^2=1.0 rho_tau=+1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-1', '-0.3333', '1', '1']  grad-inst:False
+   transition x0=1.0   screen off mu^2=1.0 rho_tau=+1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-1', '-0.2', '3', '3']  grad-inst:False
+   transition x0=1.0   screen off mu^2=1.0 rho_tau=+0 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   transition x0=1.0   screen off mu^2=1.0 rho_tau=+0 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   transition x0=1.0   screen off mu^2=1.0 rho_tau=-1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['1', '0.3333', '-1', '-1']  grad-inst:False
+   transition x0=1.0   screen off mu^2=1.0 rho_tau=-1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['1', '0.2', '-3', '-3']  grad-inst:False
+   Newtonian  x0=10.0  screen on  mu^2=0.0 rho_tau=+1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['10', '11', '1e+06', '1e+12']  grad-inst:False
+   Newtonian  x0=10.0  screen on  mu^2=0.0 rho_tau=+1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['120', '121', '1e+06', '1e+12']  grad-inst:False
+   Newtonian  x0=10.0  screen on  mu^2=0.0 rho_tau=+0 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   Newtonian  x0=10.0  screen on  mu^2=0.0 rho_tau=+0 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   Newtonian  x0=10.0  screen on  mu^2=1.0 rho_tau=+1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-1', '-0.07692', '5e+05', '5e+11']  grad-inst:False
+   Newtonian  x0=10.0  screen on  mu^2=1.0 rho_tau=+1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-1', '-0.00813', '5e+05', '5e+11']  grad-inst:False
+   Newtonian  x0=10.0  screen on  mu^2=1.0 rho_tau=+0 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   Newtonian  x0=10.0  screen on  mu^2=1.0 rho_tau=+0 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   Newtonian  x0=10.0  screen off mu^2=0.0 rho_tau=+1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['10', '10', '10', '10']  grad-inst:False
+   Newtonian  x0=10.0  screen off mu^2=0.0 rho_tau=+1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['120', '120', '120', '120']  grad-inst:False
+   Newtonian  x0=10.0  screen off mu^2=0.0 rho_tau=+0 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   Newtonian  x0=10.0  screen off mu^2=0.0 rho_tau=+0 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   Newtonian  x0=10.0  screen off mu^2=0.0 rho_tau=-1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-10', '-10', '-10', '-10']  grad-inst:False
+   Newtonian  x0=10.0  screen off mu^2=0.0 rho_tau=-1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-120', '-120', '-120', '-120']  grad-inst:False
+   Newtonian  x0=10.0  screen off mu^2=1.0 rho_tau=+1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-1', '-0.08333', '10', '10']  grad-inst:False
+   Newtonian  x0=10.0  screen off mu^2=1.0 rho_tau=+1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['-1', '-0.008197', '120', '120']  grad-inst:False
+   Newtonian  x0=10.0  screen off mu^2=1.0 rho_tau=+0 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   Newtonian  x0=10.0  screen off mu^2=1.0 rho_tau=+0 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['0', '0', '0', '0']  grad-inst:False
+   Newtonian  x0=10.0  screen off mu^2=1.0 rho_tau=-1 across chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['1', '0.08333', '-10', '-10']  grad-inst:False
+   Newtonian  x0=10.0  screen off mu^2=1.0 rho_tau=-1 along  chi>0:True  Omega^2(k=1e-3,1,1e3,1e6) = ['1', '0.008197', '-120', '-120']  grad-inst:False
+  [PASS] B1_no_ghost: 0 regime rows with chi <= 0
+  [PASS] B1_no_gradient_instability: 0 regime rows with Omega^2 ~ -c k^2 at large k
+  rho_tau < 0 rows (soft side): max |Omega^2| / (K |rho_tau|) over k = deep/across/mu2=0.0: 0.01, deep/along/mu2=0.0: 0.0201, deep/across/mu2=1.0: 0.01, deep/along/mu2=1.0: 0.0201, transition/across/mu2=0.0: 1, transition/along/mu2=0.0: 3, transition/across/mu2=1.0: 1, transition/along/mu2=1.0: 3, Newtonian/across/mu2=0.0: 10, Newtonian/along/mu2=0.0: 120, Newtonian/across/mu2=1.0: 10, Newtonian/along/mu2=1.0: 120
+
+== B2: realistic backgrounds (law's static limit: AQUAL, mu(y) = y/(1+y); K D.P = div(g - g_N), the phantom density)
+  isolated spherical: K r^2 D.P = d/dr[G M(r) f(y)], f = nu - 1, y = G M/(r^2 a0); s = dln f/dln y in [-1.000000, -0.500025] on y in [1e-8, 1e8], limits (-1/2, -1)
+  d ln(M f)/d ln r = m + s (m - 2) = m (1 + s) - 2 s with m = dln M/dln r in [0, 3]: > 0 when s in [-1, -1/2]
+  [PASS] B2a_spherical_phantom_positive: s in [-1, -1/2] at every y, so D.P > 0 at every radius of every spherical mass profile: rho_tau > 0, healthy (H2N1's spherical rows)
+  linear external-field response outside the body: AQUAL operator on dphi = 0 (0 = solves it)
+  K D.P along the host field (theta = 0): 2*GM/(r**3*x_e);  across (theta = pi/2): -GM*(x_e + 1)**(3/2)/(r**3*x_e*(x_e + 2)**(3/2))
+  [PASS] B2b_lobes_negative_across: every body in a host field has D.P < 0 across the field (equatorial lobes, P2(cos theta)/r^3; H4's lobes)
+  across-field depth: K D.P / (G M/r^3) = -(x_e + 1)**(3/2)/(x_e*(x_e + 2)**(3/2))  (x_e = 0.01: -35.6195, 1: -0.5443, 3: -0.2385)
+  lobe rates, rho_d = 0 (worst case), across the field at r = 2 and 5 r_e (r_e: body field = host field):
+   canonical dwarf satellite in the MW (2e7 Msun, x_e = 0 r = 2 r_e = 1092 pc  |D.P| = 0.00464 Msun/pc^3  1/Gamma = 0.195 Gyr  Gamma/H0 = 73.8  Gamma/dyn = 1.26  N_res = 0.0364  N_H(static) = 70.7
+   canonical dwarf satellite in the MW (2e7 Msun, x_e = 0 r = 5 r_e = 2729 pc  |D.P| = 0.000297 Msun/pc^3  1/Gamma = 0.772 Gyr  Gamma/H0 = 18.7  Gamma/dyn = 1.26  N_res = 0.023  N_H(static) = 17.9
+   canonical LMC-mass satellite (1e10 Msun, x_e = 0.3, V  r = 2 r_e = 1.409e+04 pc  |D.P| = 0.000403 Msun/pc^3  1/Gamma = 0.383 Gyr  Gamma/H0 = 37.6  Gamma/dyn = 1.33  N_res = 0.113  N_H(static) = 36.1
+   canonical LMC-mass satellite (1e10 Msun, x_e = 0.3, V  r = 5 r_e = 3.523e+04 pc  |D.P| = 2.58e-05 Msun/pc^3  1/Gamma = 1.51 Gyr  Gamma/H0 = 9.52  Gamma/dyn = 1.33  N_res = 0.0712  N_H(static) = 9.13
+   canonical MW-mass galaxy in a group field (6e10 Msun,  r = 2 r_e = 1.891e+05 pc  |D.P| = 2.52e-05 Msun/pc^3  1/Gamma = 8.38 Gyr  Gamma/H0 = 1.72  Gamma/dyn = 1.22  N_res = 0.221  N_H(static) = 1.65
+   canonical MW-mass galaxy in a group field (6e10 Msun,  r = 5 r_e = 4.727e+05 pc  |D.P| = 1.61e-06 Msun/pc^3  1/Gamma = 33.1 Gyr  Gamma/H0 = 0.435  Gamma/dyn = 1.22  N_res = 0.139  N_H(static) = 0.416
+   canonical outer globular (1e5 Msun, x_e = 0.05, V = 10 r = 2 r_e = 109.2 pc  |D.P| = 0.0449 Msun/pc^3  1/Gamma = 0.0888 Gyr  Gamma/H0 = 162  Gamma/dyn = 1.24  N_res = 0.012  N_H(static) = 155
+   canonical outer globular (1e5 Msun, x_e = 0.05, V = 10 r = 5 r_e = 272.9 pc  |D.P| = 0.00287 Msun/pc^3  1/Gamma = 0.351 Gyr  Gamma/H0 = 41  Gamma/dyn = 1.24  N_res = 0.0076  N_H(static) = 39.3
+   alt       dwarf satellite in the MW (2e7 Msun, x_e = 0 r = 2 r_e = 993.5 pc  |D.P| = 0.00615 Msun/pc^3  1/Gamma = 0.17 Gyr  Gamma/H0 = 84.9  Gamma/dyn = 1.26  N_res = 0.0382  N_H(static) = 81.4
+   alt       dwarf satellite in the MW (2e7 Msun, x_e = 0 r = 5 r_e = 2484 pc  |D.P| = 0.000394 Msun/pc^3  1/Gamma = 0.67 Gyr  Gamma/H0 = 21.5  Gamma/dyn = 1.26  N_res = 0.0242  N_H(static) = 20.6
+   alt       LMC-mass satellite (1e10 Msun, x_e = 0.3, V  r = 2 r_e = 1.283e+04 pc  |D.P| = 0.000534 Msun/pc^3  1/Gamma = 0.332 Gyr  Gamma/H0 = 43.4  Gamma/dyn = 1.33  N_res = 0.118  N_H(static) = 41.5
+   alt       LMC-mass satellite (1e10 Msun, x_e = 0.3, V  r = 5 r_e = 3.206e+04 pc  |D.P| = 3.42e-05 Msun/pc^3  1/Gamma = 1.31 Gyr  Gamma/H0 = 11  Gamma/dyn = 1.33  N_res = 0.0746  N_H(static) = 10.5
+   alt       MW-mass galaxy in a group field (6e10 Msun,  r = 2 r_e = 1.721e+05 pc  |D.P| = 3.34e-05 Msun/pc^3  1/Gamma = 7.28 Gyr  Gamma/H0 = 1.98  Gamma/dyn = 1.22  N_res = 0.231  N_H(static) = 1.9
+   alt       MW-mass galaxy in a group field (6e10 Msun,  r = 5 r_e = 4.302e+05 pc  |D.P| = 2.14e-06 Msun/pc^3  1/Gamma = 28.8 Gyr  Gamma/H0 = 0.501  Gamma/dyn = 1.22  N_res = 0.146  N_H(static) = 0.48
+   alt       outer globular (1e5 Msun, x_e = 0.05, V = 10 r = 2 r_e = 99.35 pc  |D.P| = 0.0595 Msun/pc^3  1/Gamma = 0.0771 Gyr  Gamma/H0 = 187  Gamma/dyn = 1.24  N_res = 0.0126  N_H(static) = 179
+   alt       outer globular (1e5 Msun, x_e = 0.05, V = 10 r = 5 r_e = 248.4 pc  |D.P| = 0.00381 Msun/pc^3  1/Gamma = 0.305 Gyr  Gamma/H0 = 47.3  Gamma/dyn = 1.24  N_res = 0.00797  N_H(static) = 45.3
+  (rho_d >= 0, the cold component, lowers |rho_tau| or removes the lobe; H5: the khronon streams through the lobe and carries positive charge, so in the flow state there is no negative lobe; these rows are the static worst case)
+
+HLT1 main: 2 FAIL(s): ['B0prime_Pi0_eq_s_on_shell', 'B0prime_Pi0_eq_s_EL_gradient_equals_rho_tau']; 13s

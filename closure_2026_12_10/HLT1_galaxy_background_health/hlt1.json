@@ -1,0 +1,1704 @@
+{
+ "checks": {
+  "B0_uniform_held_on_shell": {
+   "ok": true,
+   "msg": "background solves the test-field equations"
+  },
+  "K0_SKY1_frozen_symbol": {
+   "ok": true,
+   "msg": "SKY1's M_cc = 3 P0 g k^2 + mu^2 omega^2/K reproduced: 3*P0*g*k**2 + mu_K**2*omega**2/K"
+  },
+  "B0_uniform_held_EL_gradient_equals_rho_tau": {
+   "ok": true,
+   "msg": "EL-symbol gradient density 0 vs covariant rho_tau = D.P + rho_d at x = 0: 0"
+  },
+  "B0_uniform_held_imag_lower_order": {
+   "ok": true,
+   "msg": "imaginary symbol terms are O(k) (amplitude transport), below the O(k^2) gradient term"
+  },
+  "B0prime_Pi0_eq_s_on_shell": {
+   "ok": true,
+   "msg": "background solves the test-field equations"
+  },
+  "B0prime_Pi0_eq_s_EL_gradient_equals_kappa_rho": {
+   "ok": true,
+   "msg": "EL-symbol gradient density s*(f2*gamma_L*s + 1) = kappa D.P + rho_d with kappa = 1 + gamma_L F'(Pi0) = f2*gamma_L*s + 1 (D1: the PN Lagrangian of H4 / H2N1 has no leaf-tilt dependence in Pi, so kappa is absent there)"
+  },
+  "B0prime_Pi0_eq_s_imag_lower_order": {
+   "ok": true,
+   "msg": "imaginary symbol terms are O(k) (amplitude transport), below the O(k^2) gradient term"
+  },
+  "K1_minkowski_omega0_double": {
+   "ok": true,
+   "msg": "omega = 0 is a double root (DOF1 section 4, SKY1 case i)"
+  },
+  "B1_L2_exact": {
+   "ok": true,
+   "msg": "the quadratic PN action about ANY static background (P-bar(x), phi-bar(x) general) is L2* exactly: the only first-order background-gradient term in the khronon sector is rho_tau's div P-bar"
+  },
+  "K2_record_dispersion": {
+   "ok": true,
+   "msg": "Omega^2 = rho_tau (k^2/chi - K), chi = qH/(1 + G qH) + mu_K^2/K (H2N1 S2, H4): residual [0]"
+  },
+  "B1_principal_coefficient": {
+   "ok": true,
+   "msg": "gradient coefficient rho_tau G K/(K + G mu^2): >= 0 iff rho_tau G >= 0"
+  },
+  "K3_H4_bounded_rate": {
+   "ok": true,
+   "msg": "Gamma_max^2 = K |rho_tau| (M_theta - 1): K|rho| x0 across, K|rho| x0 (x0+2) along (H4's bounded branch)"
+  },
+  "B1_no_ghost": {
+   "ok": true,
+   "msg": "0 regime rows with chi <= 0"
+  },
+  "B1_no_gradient_instability": {
+   "ok": true,
+   "msg": "0 regime rows with Omega^2 ~ -c k^2 at large k"
+  },
+  "B2a_spherical_phantom_positive": {
+   "ok": true,
+   "msg": "s in [-1, -1/2] at every y, so D.P > 0 at every radius of every spherical mass profile: rho_tau > 0, healthy (H2N1's spherical rows)"
+  },
+  "B2b_lobes_negative_across": {
+   "ok": true,
+   "msg": "every body in a host field has D.P < 0 across the field (equatorial lobes, P2(cos theta)/r^3; H4's lobes)"
+  }
+ },
+ "SKY1_pair_coefficient_hessian": "-3*P0*g",
+ "B0": {
+  "B0_uniform_held": {
+   "Pi0": "0",
+   "M_H": "[[3*P0*g*k**2 + mu_K**2*omega**2/K, -k*omega], [-k*omega, -K**2*W2 - f2*gamma_L*k**2]]",
+   "M_EL": "[[-I*g*k*mu_K**2/K + mu_K**2*omega**2/K, I*g*omega - k*omega], [-k*omega, -K**2*W2 + I*f2*g*gamma_L*k - f2*gamma_L*k**2]]",
+   "rho_eff_hessian": "-3*P0*g",
+   "rho_eff_EL": "0",
+   "rho_tau_covariant": "0",
+   "im_EL": [
+    "-g*k*mu_K**2/K",
+    "0",
+    "0",
+    "f2*g*gamma_L*k"
+   ],
+   "det_H": "-(3*K**3*P0*W2*g*k**2 + K**2*W2*mu_K**2*omega**2 + 3*K*P0*f2*g*gamma_L*k**4 + K*k**2*omega**2 + f2*gamma_L*k**2*mu_K**2*omega**2)/K",
+   "det_EL": "-omega**2*(K**2*W2*mu_K**2 + K*k**2 + f2*gamma_L*k**2*mu_K**2)/K",
+   "c2_H": "[-3*K*P0*f2*g*gamma_L/(K + f2*gamma_L*mu_K**2)]",
+   "c2_EL": "[0]",
+   "sec": 1.7
+  },
+  "B0prime_Pi0_eq_s": {
+   "Pi0": "s",
+   "M_H": "[[2*P0*f2*g*gamma_L*k**2*s/(f2*gamma_L*s + 1) + P0*g*k**2 + 2*P0*g*k**2/(f2*gamma_L*s + 1) + mu_K**2*omega**2/K, -f2*gamma_L*k*omega*s - k*omega], [-f2*gamma_L*k*omega*s - k*omega, -K**2*W2 - f2*gamma_L*k**2]]",
+   "M_EL": "[[3*I*K**2*P0**3*W2*g*k/(P0*f2*gamma_L*s + P0) - 3*I*K**2*P0**2*W2*g*k/(f2*gamma_L*s + 1) + I*K**2*P0*W2*f2*gamma_L*k*s**2/(f2*gamma_L*s + 1) - I*K**2*P0*W2*k*s + I*K**2*P0*W2*k*s/(f2*gamma_L*s + 1) - 3*I*P0**2*g**2*k/(P0*f2*gamma_L*s + P0) + 3*I*P0*f2*g**2*gamma_L*k*s/(f2**2*gamma_L**2*s**2 + 2*f2*gamma_L*s + 1) - P0*f2*g*gamma_L*k**2*s/(f2*gamma_L*s + 1) + 3*I*P0*g**2*k/(f2**2*gamma_L**2*s**2 + 2*f2*gamma_L*s + 1) + P0*g*k**2 - P0*g*k**2/(f2*gamma_L*s + 1) + 4*I*f2*g*gamma_L*k*s**2/(f2*gamma_L*s + 1) - f2*gamma_L*k**2*s**2 - I*g*k*mu_K**2/(K*f2*gamma_L*s + K) - I*g*k*s + 4*I*g*k*s/(f2*gamma_L*s + 1) - k**2*s + mu_K**2*omega**2/K, I*f2*g*gamma_L*omega*s/(f2*gamma_L*s + 1) - f2*gamma_L*k*omega*s + I*g*omega/(f2*gamma_L*s + 1) - k*omega], [-f2*gamma_L*k*omega*s - k*omega, -K**2*W2 + I*f2*g*gamma_L*k/(f2*gamma_L*s + 1) - f2*gamma_L*k**2]]",
+   "rho_eff_hessian": "-3*P0*g",
+   "rho_eff_EL": "s*(f2*gamma_L*s + 1)",
+   "rho_tau_covariant": "s",
+   "im_EL": [
+    "g*k*(3*K*f2*gamma_L*s**2 + 3*K*s - mu_K**2)/(K*(f2*gamma_L*s + 1))",
+    "0",
+    "0",
+    "f2*g*gamma_L*k/(f2*gamma_L*s + 1)"
+   ],
+   "det_H": "-(3*K**3*P0*W2*g*k**2 + K**2*W2*mu_K**2*omega**2 + 3*K*P0*f2*g*gamma_L*k**4 + K*f2**2*gamma_L**2*k**2*omega**2*s**2 + 2*K*f2*gamma_L*k**2*omega**2*s + K*k**2*omega**2 + f2*gamma_L*k**2*mu_K**2*omega**2)/K",
+   "det_EL": "(K**3*W2*f2*gamma_L*k**2*s**2 + K**3*W2*k**2*s - K**2*W2*mu_K**2*omega**2 + K*f2**2*gamma_L**2*k**4*s**2 - K*f2**2*gamma_L**2*k**2*omega**2*s**2 + K*f2*gamma_L*k**4*s - 2*K*f2*gamma_L*k**2*omega**2*s - K*k**2*omega**2 - f2*gamma_L*k**2*mu_K**2*omega**2)/K",
+   "c2_H": "[-3*K*P0*f2*g*gamma_L/(K*f2**2*gamma_L**2*s**2 + 2*K*f2*gamma_L*s + K + f2*gamma_L*mu_K**2)]",
+   "c2_EL": "[K*f2*gamma_L*s*(f2*gamma_L*s + 1)/(K*f2**2*gamma_L**2*s**2 + 2*K*f2*gamma_L*s + K + f2*gamma_L*mu_K**2)]",
+   "sec": 3.9
+  }
+ },
+ "B1_det": "-h_T*kk**2*(4*G_stiff**2*K*kk**6*rho_tau*sin(theta)**2*cos(theta)**2 - G_stiff**2*K*kk**6*rho_tau*sin(2*theta)**2 - 4*G_stiff**2*K*kk**4*m_mu*rho_tau*sin(theta)**2*cos(theta)**2 + G_stiff**2*K*kk**4*m_mu*rho_tau*sin(2*theta)**2 - 4*G_stiff**2*kk**4*m_mu*omega**2*sin(theta)**2*cos(theta)**2 + G_stiff**2*kk**4*m_mu*omega**2*sin(2*theta)**2 - 8*G_stiff*K**2*kk**4*rho_tau*sin(theta)**2*cos(theta)**2 + 4*G_stiff*K**2*kk**4*rho_tau*sin(theta)*sin(2*theta)*cos(theta) + 4*G_stiff*K*h_L*kk**4*rho_tau*sin(theta)**2 - 4*G_stiff*K*h_L*kk**2*m_mu*rho_tau*sin(theta)**2 + 4*G_stiff*K*h_T*kk**4*rho_tau*cos(theta)**2 - 4*G_stiff*K*h_T*kk**2*m_mu*rho_tau*cos(theta)**2 - 8*G_stiff*K*kk**4*omega**2*sin(theta)**2*cos(theta)**2 + 4*G_stiff*K*kk**4*omega**2*sin(theta)*sin(2*theta)*cos(theta) - 4*G_stiff*h_L*kk**2*m_mu*omega**2*sin(theta)**2 - 4*G_stiff*h_T*kk**2*m_mu*omega**2*cos(theta)**2 - 4*K**2*h_L*kk**2*rho_tau*sin(theta)**2 - 4*K**2*h_T*kk**2*rho_tau*cos(theta)**2 + 4*K*h_L*h_T*kk**2*rho_tau - 4*K*h_L*h_T*m_mu*rho_tau - 4*K*h_L*kk**2*omega**2*sin(theta)**2 - 4*K*h_T*kk**2*omega**2*cos(theta)**2 - 4*h_L*h_T*m_mu*omega**2)/(4*K**2)",
+ "B1_roots": [
+  "K*rho_tau*(G_stiff*h_L*kk**4*sin(theta)**2 - G_stiff*h_L*kk**2*m_mu*sin(theta)**2 - G_stiff*h_T*kk**4*sin(theta)**2 + G_stiff*h_T*kk**4 + G_stiff*h_T*kk**2*m_mu*sin(theta)**2 - G_stiff*h_T*kk**2*m_mu - K*h_L*kk**2*sin(theta)**2 + K*h_T*kk**2*sin(theta)**2 - K*h_T*kk**2 + h_L*h_T*kk**2 - h_L*h_T*m_mu)/(G_stiff*h_L*kk**2*m_mu*sin(theta)**2 - G_stiff*h_T*kk**2*m_mu*sin(theta)**2 + G_stiff*h_T*kk**2*m_mu + K*h_L*kk**2*sin(theta)**2 - K*h_T*kk**2*sin(theta)**2 + K*h_T*kk**2 + h_L*h_T*m_mu)"
+ ],
+ "B1_soft_band_edge_across": [
+  "-sqrt(m_mu)*sqrt(x0 + 1)/sqrt(x0)",
+  "sqrt(m_mu)*sqrt(x0 + 1)/sqrt(x0)"
+ ],
+ "B1_regimes": [
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "on",
+   "mu2": 0.0,
+   "rho_tau": 1.0,
+   "dir": "across",
+   "chi": [
+    9.900980296059113e-07,
+    0.49751243781094534,
+    0.9999989900010201,
+    0.99999999999899
+   ],
+   "omega2": [
+    0.010001000000000008,
+    1.01,
+    1000000.01,
+    1000000000000.01
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "on",
+   "mu2": 0.0,
+   "rho_tau": 1.0,
+   "dir": "along",
+   "chi": [
+    9.802950884275182e-07,
+    0.49502499876243755,
+    0.9999989799010407,
+    0.9999999999989798
+   ],
+   "omega2": [
+    0.020101000000000008,
+    1.0201,
+    1000000.0201,
+    1000000000000.0201
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "on",
+   "mu2": 0.0,
+   "rho_tau": 0.0,
+   "dir": "across",
+   "chi": [
+    9.900980296059113e-07,
+    0.49751243781094534,
+    0.9999989900010201,
+    0.99999999999899
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "on",
+   "mu2": 0.0,
+   "rho_tau": 0.0,
+   "dir": "along",
+   "chi": [
+    9.802950884275182e-07,
+    0.49502499876243755,
+    0.9999989799010407,
+    0.9999999999989798
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "on",
+   "mu2": 1.0,
+   "rho_tau": 1.0,
+   "dir": "across",
+   "chi": [
+    1.0000009900980296,
+    1.4975124378109452,
+    1.99999899000102,
+    1.9999999999989901
+   ],
+   "omega2": [
+    -0.9999990000009901,
+    -0.3322259136212624,
+    499999.2524998726,
+    499999999999.25244
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.9999995000003701
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "on",
+   "mu2": 1.0,
+   "rho_tau": 1.0,
+   "dir": "along",
+   "chi": [
+    1.0000009802950884,
+    1.4950249987624376,
+    1.9999989799010407,
+    1.99999999999898
+   ],
+   "omega2": [
+    -0.9999990000009803,
+    -0.33111486374623356,
+    499999.25502486987,
+    499999999999.255
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.9999995000003652
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "on",
+   "mu2": 1.0,
+   "rho_tau": 0.0,
+   "dir": "across",
+   "chi": [
+    1.0000009900980296,
+    1.4975124378109452,
+    1.99999899000102,
+    1.9999999999989901
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "on",
+   "mu2": 1.0,
+   "rho_tau": 0.0,
+   "dir": "along",
+   "chi": [
+    1.0000009802950884,
+    1.4950249987624376,
+    1.9999989799010407,
+    1.99999999999898
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": 1.0,
+   "dir": "across",
+   "chi": [
+    9.9009900990099e-07,
+    0.9900990099009901,
+    990099.0099009901,
+    990099009900.9901
+   ],
+   "omega2": [
+    0.010000000000000009,
+    0.010000000000000009,
+    0.010000000000000009,
+    0.010000000000000009
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": 1.0,
+   "dir": "along",
+   "chi": [
+    9.802960494069207e-07,
+    0.9802960494069208,
+    980296.0494069208,
+    980296049406.9208
+   ],
+   "omega2": [
+    0.020100000000000007,
+    0.020100000000000007,
+    0.020100000000000007,
+    0.020100000000000007
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": 0.0,
+   "dir": "across",
+   "chi": [
+    9.9009900990099e-07,
+    0.9900990099009901,
+    990099.0099009901,
+    990099009900.9901
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": 0.0,
+   "dir": "along",
+   "chi": [
+    9.802960494069207e-07,
+    0.9802960494069208,
+    980296.0494069208,
+    980296049406.9208
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": -1.0,
+   "dir": "across",
+   "chi": [
+    9.9009900990099e-07,
+    0.9900990099009901,
+    990099.0099009901,
+    990099009900.9901
+   ],
+   "omega2": [
+    -0.010000000000000009,
+    -0.010000000000000009,
+    -0.010000000000000009,
+    -0.010000000000000009
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.10000000000000005
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": -1.0,
+   "dir": "along",
+   "chi": [
+    9.802960494069207e-07,
+    0.9802960494069208,
+    980296.0494069208,
+    980296049406.9208
+   ],
+   "omega2": [
+    -0.020100000000000007,
+    -0.020100000000000007,
+    -0.020100000000000007,
+    -0.020100000000000007
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.14177446878757827
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": 1.0,
+   "dir": "across",
+   "chi": [
+    1.00000099009901,
+    1.99009900990099,
+    990100.0099009901,
+    990099009901.9901
+   ],
+   "omega2": [
+    -0.9999990000009901,
+    -0.49751243781094523,
+    0.00999897990103027,
+    0.009999999998979936
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.9999995000003701
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": 1.0,
+   "dir": "along",
+   "chi": [
+    1.0000009802960494,
+    1.9802960494069208,
+    980297.0494069208,
+    980296049407.9208
+   ],
+   "omega2": [
+    -0.9999990000009803,
+    -0.49502499876243744,
+    0.020098959397051752,
+    0.020099999998959506
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.9999995000003652
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": 0.0,
+   "dir": "across",
+   "chi": [
+    1.00000099009901,
+    1.99009900990099,
+    990100.0099009901,
+    990099009901.9901
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": 0.0,
+   "dir": "along",
+   "chi": [
+    1.0000009802960494,
+    1.9802960494069208,
+    980297.0494069208,
+    980296049407.9208
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": -1.0,
+   "dir": "across",
+   "chi": [
+    1.00000099009901,
+    1.99009900990099,
+    990100.0099009901,
+    990099009901.9901
+   ],
+   "omega2": [
+    0.9999990000009901,
+    0.49751243781094523,
+    -0.00999897990103027,
+    -0.009999999998979936
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.09999999999489968
+  },
+  {
+   "x0": 0.01,
+   "regime": "deep",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": -1.0,
+   "dir": "along",
+   "chi": [
+    1.0000009802960494,
+    1.9802960494069208,
+    980297.0494069208,
+    980296049407.9208
+   ],
+   "omega2": [
+    0.9999990000009803,
+    0.49502499876243744,
+    -0.020098959397051752,
+    -0.020099999998959506
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.1417744687839087
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "on",
+   "mu2": 0.0,
+   "rho_tau": 1.0,
+   "dir": "across",
+   "chi": [
+    4.99999750000125e-07,
+    0.3333333333333333,
+    0.999998000004,
+    0.999999999998
+   ],
+   "omega2": [
+    1.000001,
+    2.0,
+    1000001.0,
+    1000000000001.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "on",
+   "mu2": 0.0,
+   "rho_tau": 1.0,
+   "dir": "along",
+   "chi": [
+    2.499999375000156e-07,
+    0.2,
+    0.9999960000159999,
+    0.999999999996
+   ],
+   "omega2": [
+    3.000001,
+    4.0,
+    1000003.0,
+    1000000000003.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "on",
+   "mu2": 0.0,
+   "rho_tau": 0.0,
+   "dir": "across",
+   "chi": [
+    4.99999750000125e-07,
+    0.3333333333333333,
+    0.999998000004,
+    0.999999999998
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "on",
+   "mu2": 0.0,
+   "rho_tau": 0.0,
+   "dir": "along",
+   "chi": [
+    2.499999375000156e-07,
+    0.2,
+    0.9999960000159999,
+    0.999999999996
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "on",
+   "mu2": 1.0,
+   "rho_tau": 1.0,
+   "dir": "across",
+   "chi": [
+    1.00000049999975,
+    1.3333333333333333,
+    1.999998000004,
+    1.999999999998
+   ],
+   "omega2": [
+    -0.9999990000005,
+    -0.25,
+    499999.49999950005,
+    499999999999.50006
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.999999500000125
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "on",
+   "mu2": 1.0,
+   "rho_tau": 1.0,
+   "dir": "along",
+   "chi": [
+    1.0000002499999374,
+    1.2,
+    1.999996000016,
+    1.999999999996
+   ],
+   "omega2": [
+    -0.99999900000025,
+    -0.16666666666666663,
+    499999.999998,
+    500000000000.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.9999995
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "on",
+   "mu2": 1.0,
+   "rho_tau": 0.0,
+   "dir": "across",
+   "chi": [
+    1.00000049999975,
+    1.3333333333333333,
+    1.999998000004,
+    1.999999999998
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "on",
+   "mu2": 1.0,
+   "rho_tau": 0.0,
+   "dir": "along",
+   "chi": [
+    1.0000002499999374,
+    1.2,
+    1.999996000016,
+    1.999999999996
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": 1.0,
+   "dir": "across",
+   "chi": [
+    5e-07,
+    0.5,
+    500000.0,
+    500000000000.0
+   ],
+   "omega2": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": 1.0,
+   "dir": "along",
+   "chi": [
+    2.5e-07,
+    0.25,
+    250000.0,
+    250000000000.0
+   ],
+   "omega2": [
+    3.0,
+    3.0,
+    3.0,
+    3.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": 0.0,
+   "dir": "across",
+   "chi": [
+    5e-07,
+    0.5,
+    500000.0,
+    500000000000.0
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": 0.0,
+   "dir": "along",
+   "chi": [
+    2.5e-07,
+    0.25,
+    250000.0,
+    250000000000.0
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": -1.0,
+   "dir": "across",
+   "chi": [
+    5e-07,
+    0.5,
+    500000.0,
+    500000000000.0
+   ],
+   "omega2": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 1.0
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": -1.0,
+   "dir": "along",
+   "chi": [
+    2.5e-07,
+    0.25,
+    250000.0,
+    250000000000.0
+   ],
+   "omega2": [
+    -3.0,
+    -3.0,
+    -3.0,
+    -3.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 1.7320508075688772
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": 1.0,
+   "dir": "across",
+   "chi": [
+    1.0000005,
+    1.5,
+    500001.0,
+    500000000001.0
+   ],
+   "omega2": [
+    -0.9999990000005,
+    -0.33333333333333337,
+    0.9999960000079999,
+    0.9999999999960001
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.999999500000125
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": 1.0,
+   "dir": "along",
+   "chi": [
+    1.00000025,
+    1.25,
+    250001.0,
+    250000000001.0
+   ],
+   "omega2": [
+    -0.99999900000025,
+    -0.19999999999999996,
+    2.9999840000639995,
+    2.999999999984
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.9999995
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": 0.0,
+   "dir": "across",
+   "chi": [
+    1.0000005,
+    1.5,
+    500001.0,
+    500000000001.0
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": 0.0,
+   "dir": "along",
+   "chi": [
+    1.00000025,
+    1.25,
+    250001.0,
+    250000000001.0
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": -1.0,
+   "dir": "across",
+   "chi": [
+    1.0000005,
+    1.5,
+    500001.0,
+    500000000001.0
+   ],
+   "omega2": [
+    0.9999990000005,
+    0.33333333333333337,
+    -0.9999960000079999,
+    -0.9999999999960001
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.999999999998
+  },
+  {
+   "x0": 1.0,
+   "regime": "transition",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": -1.0,
+   "dir": "along",
+   "chi": [
+    1.00000025,
+    1.25,
+    250001.0,
+    250000000001.0
+   ],
+   "omega2": [
+    0.99999900000025,
+    0.19999999999999996,
+    -2.9999840000639995,
+    -2.999999999984
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 1.7320508075642584
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "on",
+   "mu2": 0.0,
+   "rho_tau": 1.0,
+   "dir": "across",
+   "chi": [
+    9.090908264462884e-08,
+    0.08333333333333334,
+    0.9999890001209987,
+    0.999999999989
+   ],
+   "omega2": [
+    10.000001,
+    11.0,
+    1000010.0,
+    1000000000010.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "on",
+   "mu2": 0.0,
+   "rho_tau": 1.0,
+   "dir": "along",
+   "chi": [
+    8.26446274161601e-09,
+    0.00819672131147541,
+    0.9998790146392287,
+    0.999999999879
+   ],
+   "omega2": [
+    120.000001,
+    121.0,
+    1000120.0,
+    1000000000120.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "on",
+   "mu2": 0.0,
+   "rho_tau": 0.0,
+   "dir": "across",
+   "chi": [
+    9.090908264462884e-08,
+    0.08333333333333334,
+    0.9999890001209987,
+    0.999999999989
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "on",
+   "mu2": 0.0,
+   "rho_tau": 0.0,
+   "dir": "along",
+   "chi": [
+    8.26446274161601e-09,
+    0.00819672131147541,
+    0.9998790146392287,
+    0.999999999879
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "on",
+   "mu2": 1.0,
+   "rho_tau": 1.0,
+   "dir": "across",
+   "chi": [
+    1.0000000909090827,
+    1.0833333333333333,
+    1.9999890001209986,
+    1.999999999989
+   ],
+   "omega2": [
+    -0.9999990000000909,
+    -0.07692307692307687,
+    500001.74998487515,
+    500000000001.75
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.9999994999999204
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "on",
+   "mu2": 1.0,
+   "rho_tau": 1.0,
+   "dir": "along",
+   "chi": [
+    1.0000000082644627,
+    1.0081967213114753,
+    1.9998790146392287,
+    1.999999999879
+   ],
+   "omega2": [
+    -0.9999990000000083,
+    -0.008130081300812941,
+    500029.2481699858,
+    500000000029.25
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.9999994999998791
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "on",
+   "mu2": 1.0,
+   "rho_tau": 0.0,
+   "dir": "across",
+   "chi": [
+    1.0000000909090827,
+    1.0833333333333333,
+    1.9999890001209986,
+    1.999999999989
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "on",
+   "mu2": 1.0,
+   "rho_tau": 0.0,
+   "dir": "along",
+   "chi": [
+    1.0000000082644627,
+    1.0081967213114753,
+    1.9998790146392287,
+    1.999999999879
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": 1.0,
+   "dir": "across",
+   "chi": [
+    9.09090909090909e-08,
+    0.09090909090909091,
+    90909.09090909091,
+    90909090909.09091
+   ],
+   "omega2": [
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": 1.0,
+   "dir": "along",
+   "chi": [
+    8.264462809917355e-09,
+    0.008264462809917356,
+    8264.462809917355,
+    8264462809.917356
+   ],
+   "omega2": [
+    120.0,
+    120.0,
+    120.0,
+    120.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": 0.0,
+   "dir": "across",
+   "chi": [
+    9.09090909090909e-08,
+    0.09090909090909091,
+    90909.09090909091,
+    90909090909.09091
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": 0.0,
+   "dir": "along",
+   "chi": [
+    8.264462809917355e-09,
+    0.008264462809917356,
+    8264.462809917355,
+    8264462809.917356
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": -1.0,
+   "dir": "across",
+   "chi": [
+    9.09090909090909e-08,
+    0.09090909090909091,
+    90909.09090909091,
+    90909090909.09091
+   ],
+   "omega2": [
+    -10.0,
+    -10.0,
+    -10.0,
+    -10.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 3.1622776601683795
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "off",
+   "mu2": 0.0,
+   "rho_tau": -1.0,
+   "dir": "along",
+   "chi": [
+    8.264462809917355e-09,
+    0.008264462809917356,
+    8264.462809917355,
+    8264462809.917356
+   ],
+   "omega2": [
+    -120.0,
+    -120.0,
+    -120.0,
+    -120.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 10.954451150103322
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": 1.0,
+   "dir": "across",
+   "chi": [
+    1.000000090909091,
+    1.0909090909090908,
+    90910.09090909091,
+    90909090910.09091
+   ],
+   "omega2": [
+    -0.9999990000000909,
+    -0.08333333333333326,
+    9.999879001330985,
+    9.999999999879
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.9999994999999204
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": 1.0,
+   "dir": "along",
+   "chi": [
+    1.000000008264463,
+    1.0082644628099173,
+    8265.462809917355,
+    8264462810.917356
+   ],
+   "omega2": [
+    -0.9999990000000083,
+    -0.008196721311475419,
+    119.98536077134666,
+    119.999999985359
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.9999994999998791
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": 0.0,
+   "dir": "across",
+   "chi": [
+    1.000000090909091,
+    1.0909090909090908,
+    90910.09090909091,
+    90909090910.09091
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": 0.0,
+   "dir": "along",
+   "chi": [
+    1.000000008264463,
+    1.0082644628099173,
+    8265.462809917355,
+    8264462810.917356
+   ],
+   "omega2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 0.0
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": -1.0,
+   "dir": "across",
+   "chi": [
+    1.000000090909091,
+    1.0909090909090908,
+    90910.09090909091,
+    90909090910.09091
+   ],
+   "omega2": [
+    0.9999990000000909,
+    0.08333333333333326,
+    -9.999879001330985,
+    -9.999999999879
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 3.1622776601492477
+  },
+  {
+   "x0": 10.0,
+   "regime": "Newtonian",
+   "screen": "off",
+   "mu2": 1.0,
+   "rho_tau": -1.0,
+   "dir": "along",
+   "chi": [
+    1.000000008264463,
+    1.0082644628099173,
+    8265.462809917355,
+    8264462810.917356
+   ],
+   "omega2": [
+    0.9999990000000083,
+    0.008196721311475419,
+    -119.98536077134666,
+    -119.999999985359
+   ],
+   "ghost": false,
+   "gradient_instability": false,
+   "gamma_max_sqrtK_rho": 10.954451149435055
+  }
+ ],
+ "B2": {
+  "slope_range": [
+   -1.0,
+   -0.5000249999999687
+  ],
+  "KDP_axis": "2*GM/(r**3*x_e)",
+  "KDP_equator": "-GM*(x_e + 1)**(3/2)/(r**3*x_e*(x_e + 2)**(3/2))",
+  "equator_ratio": "-(x_e + 1)**(3/2)/(x_e*(x_e + 2)**(3/2))"
+ },
+ "B2_rates": [
+  {
+   "footing": "canonical",
+   "system": "dwarf satellite in the MW (2e7 Msun, x_e = 0.1, V = 150 km/s)",
+   "r_over_re": 2.0,
+   "r_pc": 1091.6008403676778,
+   "depth_Msun_pc3": 0.004638618259955211,
+   "Gamma_inv_Gyr": 0.19524675060595859,
+   "Gamma_over_H0": 73.75282792317331,
+   "Gamma_over_dyn": 1.2601561041309435,
+   "N_res": 0.03644227603440256,
+   "N_H": 70.67979342637443
+  },
+  {
+   "footing": "canonical",
+   "system": "dwarf satellite in the MW (2e7 Msun, x_e = 0.1, V = 150 km/s)",
+   "r_over_re": 5.0,
+   "r_pc": 2729.002100919194,
+   "depth_Msun_pc3": 0.0002968715686371335,
+   "Gamma_inv_Gyr": 0.7717805470771123,
+   "Gamma_over_H0": 18.65815360925549,
+   "Gamma_over_dyn": 1.2601561041309435,
+   "N_res": 0.02304811907785615,
+   "N_H": 17.880730542203178
+  },
+  {
+   "footing": "canonical",
+   "system": "LMC-mass satellite (1e10 Msun, x_e = 0.3, V = 320 km/s)",
+   "r_over_re": 2.0,
+   "r_pc": 14092.506251500123,
+   "depth_Msun_pc3": 0.0004027424866970165,
+   "Gamma_inv_Gyr": 0.3825637188492824,
+   "Gamma_over_H0": 37.64078842424973,
+   "Gamma_over_dyn": 1.3341539362148132,
+   "N_res": 0.11255147304008374,
+   "N_H": 36.07242223990599
+  },
+  {
+   "footing": "canonical",
+   "system": "LMC-mass satellite (1e10 Msun, x_e = 0.3, V = 320 km/s)",
+   "r_over_re": 5.0,
+   "r_pc": 35231.265628750305,
+   "depth_Msun_pc3": 2.5775519148609067e-05,
+   "Gamma_inv_Gyr": 1.5122158771350285,
+   "Gamma_over_H0": 9.522449947610356,
+   "Gamma_over_dyn": 1.3341539362148132,
+   "N_res": 0.07118380176274008,
+   "N_H": 9.125681199793258
+  },
+  {
+   "footing": "canonical",
+   "system": "MW-mass galaxy in a group field (6e10 Msun, x_e = 0.01, V = 100 km/s)",
+   "r_over_re": 2.0,
+   "r_pc": 189070.81171017015,
+   "depth_Msun_pc3": 2.5162622072200565e-05,
+   "Gamma_inv_Gyr": 8.383013857932998,
+   "Gamma_over_H0": 1.7177592980325354,
+   "Gamma_over_dyn": 1.221485432504214,
+   "N_res": 0.2205164592607152,
+   "N_H": 1.6461859939478463
+  },
+  {
+   "footing": "canonical",
+   "system": "MW-mass galaxy in a group field (6e10 Msun, x_e = 0.01, V = 100 km/s)",
+   "r_over_re": 5.0,
+   "r_pc": 472677.0292754254,
+   "depth_Msun_pc3": 1.610407812620836e-06,
+   "Gamma_inv_Gyr": 33.136771809779326,
+   "Gamma_over_H0": 0.4345625482971842,
+   "Gamma_over_dyn": 1.221485432504214,
+   "N_res": 0.139466854563918,
+   "N_H": 0.4164557754514682
+  },
+  {
+   "footing": "canonical",
+   "system": "outer globular (1e5 Msun, x_e = 0.05, V = 100 km/s)",
+   "r_over_re": 2.0,
+   "r_pc": 109.16008403676777,
+   "depth_Msun_pc3": 0.04485198876005345,
+   "Gamma_inv_Gyr": 0.08879781449772345,
+   "Gamma_over_H0": 162.16615331641052,
+   "Gamma_over_dyn": 1.239141445830659,
+   "N_res": 0.01201927550917075,
+   "N_H": 155.40923026156008
+  },
+  {
+   "footing": "canonical",
+   "system": "outer globular (1e5 Msun, x_e = 0.05, V = 100 km/s)",
+   "r_over_re": 5.0,
+   "r_pc": 272.90021009191946,
+   "depth_Msun_pc3": 0.0028705272806434207,
+   "Gamma_inv_Gyr": 0.35100418132240835,
+   "Gamma_over_H0": 41.02515230943403,
+   "Gamma_over_dyn": 1.2391414458306593,
+   "N_res": 0.007601657286811918,
+   "N_H": 39.315770963207605
+  },
+  {
+   "footing": "alt",
+   "system": "dwarf satellite in the MW (2e7 Msun, x_e = 0.1, V = 150 km/s)",
+   "r_over_re": 2.0,
+   "r_pc": 993.4878585872739,
+   "depth_Msun_pc3": 0.006153079486027909,
+   "Gamma_inv_Gyr": 0.16952426449480354,
+   "Gamma_over_H0": 84.94359225160599,
+   "Gamma_over_dyn": 1.2601561041309437,
+   "N_res": 0.03819936486978756,
+   "N_H": 81.40427590778908
+  },
+  {
+   "footing": "alt",
+   "system": "dwarf satellite in the MW (2e7 Msun, x_e = 0.1, V = 150 km/s)",
+   "r_over_re": 5.0,
+   "r_pc": 2483.7196464681847,
+   "depth_Msun_pc3": 0.0003937970871057862,
+   "Gamma_inv_Gyr": 0.670103493085491,
+   "Gamma_over_H0": 21.48921793213644,
+   "Gamma_over_dyn": 1.2601561041309433,
+   "N_res": 0.024159399632069995,
+   "N_H": 20.593833851630755
+  },
+  {
+   "footing": "alt",
+   "system": "LMC-mass satellite (1e10 Msun, x_e = 0.3, V = 320 km/s)",
+   "r_over_re": 2.0,
+   "r_pc": 12825.873103225935,
+   "depth_Msun_pc3": 0.0005342337726819557,
+   "Gamma_inv_Gyr": 0.33216344374000667,
+   "Gamma_over_H0": 43.35215169334309,
+   "Gamma_over_dyn": 1.3341539362148132,
+   "N_res": 0.11797821796946661,
+   "N_H": 41.54581203945379
+  },
+  {
+   "footing": "alt",
+   "system": "LMC-mass satellite (1e10 Msun, x_e = 0.3, V = 320 km/s)",
+   "r_over_re": 5.0,
+   "r_pc": 32064.68275806484,
+   "depth_Msun_pc3": 3.419096145164517e-05,
+   "Gamma_inv_Gyr": 1.312991297079524,
+   "Gamma_over_H0": 10.967323265607172,
+   "Gamma_over_dyn": 1.334153936214813,
+   "N_res": 0.074615976614264,
+   "N_H": 10.51035146287354
+  },
+  {
+   "footing": "alt",
+   "system": "MW-mass galaxy in a group field (6e10 Msun, x_e = 0.01, V = 100 km/s)",
+   "r_over_re": 2.0,
+   "r_pc": 172077.1447775962,
+   "depth_Msun_pc3": 3.337795977387142e-05,
+   "Gamma_inv_Gyr": 7.278606451094845,
+   "Gamma_over_H0": 1.978400686553668,
+   "Gamma_over_dyn": 1.221485432504214,
+   "N_res": 0.2311488085744587,
+   "N_H": 1.895967324613932
+  },
+  {
+   "footing": "alt",
+   "system": "MW-mass galaxy in a group field (6e10 Msun, x_e = 0.01, V = 100 km/s)",
+   "r_over_re": 5.0,
+   "r_pc": 430192.8619439906,
+   "depth_Msun_pc3": 2.13618942552777e-06,
+   "Gamma_inv_Gyr": 28.77121822181835,
+   "Gamma_over_H0": 0.5005001835160359,
+   "Gamma_over_dyn": 1.221485432504214,
+   "N_res": 0.14619134270590955,
+   "N_H": 0.4796460092028677
+  },
+  {
+   "footing": "alt",
+   "system": "outer globular (1e5 Msun, x_e = 0.05, V = 100 km/s)",
+   "r_over_re": 2.0,
+   "r_pc": 99.34878585872737,
+   "depth_Msun_pc3": 0.05949570248742652,
+   "Gamma_inv_Gyr": 0.0770992815232704,
+   "Gamma_over_H0": 186.77216850138527,
+   "Gamma_over_dyn": 1.239141445830659,
+   "N_res": 0.012598792957165582,
+   "N_H": 178.98999481382756
+  },
+  {
+   "footing": "alt",
+   "system": "outer globular (1e5 Msun, x_e = 0.05, V = 100 km/s)",
+   "r_over_re": 5.0,
+   "r_pc": 248.37196464681844,
+   "depth_Msun_pc3": 0.003807724959195298,
+   "Gamma_inv_Gyr": 0.3047616694700883,
+   "Gamma_over_H0": 47.25003647945079,
+   "Gamma_over_dyn": 1.2391414458306593,
+   "N_res": 0.007968176302706288,
+   "N_H": 45.28128495947368
+  }
+ ],
+ "fails": [],
+ "sec": 13.5
+}
