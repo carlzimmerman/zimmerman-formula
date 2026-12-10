@@ -295,7 +295,9 @@ for name, key, fh, dol in CELLS:
                 for sv in ("R6mX", "R6pX"):
                     g = grade(formB(NS, f, sv), dB21, COVS[cn]); r[f"B|{cn}|{sv}"] = gsum(g); P(f"    R_3 {sv}: {gline(g)}")
         RES["cells"][f"{name}|{f}"] = r
-    if NS is not NS0: del NS
+    if NS is not NS0:
+        NS["_cache"].clear(); NS.clear(); del NS
+    import gc; gc.collect()                                    # D1: memory only, no number changes
     save(); guard(name)
 for f in FOOTS:
     c0 = RES["cells"][f"base|{f}"]; ck = RES["cells"][f"K2_sigma0|{f}"]
