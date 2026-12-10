@@ -1,0 +1,21 @@
+import BHS1
+#print axioms BHS1.f_hasDeriv
+#print axioms BHS1.hamiltonian
+#print axioms BHS1.one_sub_f_nonneg
+#print axioms BHS1.pg_norm
+#print axioms BHS1.ut_ne_zero
+#print axioms BHS1.lawJ_deriv
+#print axioms BHS1.lawJ_deriv_zero
+#print axioms BHS1.k1_identity
+#print axioms BHS1.k1_universal_horizon
+#print axioms BHS1.killing_horizon
+#print axioms BHS1.sound_horizon
+#print axioms BHS1.sound_horizon_unique
+#print axioms BHS1.photon_sphere_numerator
+#print axioms BHS1.photon_sphere
+#print axioms BHS1.shadow_b2
+#print axioms BHS1.shadow_b
+#print axioms BHS1.rM_sq
+#print axioms BHS1.rM_unit
+#print axioms BHS1.strong_field_bounds
+#print axioms BHS1.weak_aqual
