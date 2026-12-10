@@ -11,3 +11,6 @@ import SOB1.Forms
 import SOB1.Complete
 import SOB1.Bases
 import SOB1.TestMem
+import SOB1.Poisson
+import SOB1.PoissonC2
+import SOB1.Lattice

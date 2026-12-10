@@ -73,3 +73,30 @@ Replace the residual with:
 `closure_2026_12_10/SOB1_sobolev_box/sob1_a1_axioms.out`: 25/25 cited declarations use [propext, Classical.choice,
 Quot.sound]. Import graph is as before: SOB1 imports DRV1.Lattice and ELV1.Domain3, and no DRV1 module imports SOB1.
 
+
+## Addendum A2, stage R1 (criteria 143194cf2b; for DRV1 to apply; not applied by SOB1)
+
+R1 PROVED and R1-T5 PROVED: the linear (Newtonian, mu = 1) Dirichlet problem on boxes. Counts unchanged: 26 PROVED,
+2 POSTULATE, 1 FITTED, 5 OPEN.
+
+### Main table, row S2b
+
+- Add to modules: `SOB1/Poisson, PoissonC2, Lattice`.
+- Add to theorems: `SOB1.Box.poisson_existsUnique`, `SOB1.Box.poisson_H2`, `SOB1.Box.sine_shift`,
+  `SOB1.Box.poisson_C2`, `SOB1.Box.abs_summable_of_sobolev`, `SOB1.Box.poisson_C2_of_sobolev`.
+- Word unchanged: PROVED (PARTIAL: regularity of the minimiser; domains other than boxes).
+- Append:
+> (SOB1 A2 R1) Newtonian regime regularity on boxes: for the linear flux the weak solution is in H^2(Q) with
+> ||D^2 u|| = ||Lap u|| (Miranda-Talenti), and for sine-scale H^s data with s > d/2 it is C^2 and solves
+> Lap u = f at every point (`poisson_C2_of_sobolev`). R-C1 is closed for the linear flux. It stays open for the AQUAL
+> flux (stages R2-R4).
+
+### A9 final table, row S2b (stays OPEN)
+
+- Residual text unchanged.
+- Add: "R-C1 closed for the linear (Newtonian) flux on boxes (SOB1 A2 R1)".
+
+### Axioms
+
+`closure_2026_12_10/SOB1_sobolev_box/sob1_a2_r1_axioms.out`: 13/13 cited declarations use [propext, Classical.choice,
+Quot.sound]. The import graph is unchanged: no DRV1 module imports SOB1.

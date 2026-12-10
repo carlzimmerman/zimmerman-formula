@@ -28,3 +28,13 @@
   AddCircle(2L) with a tensor or Fubini step. The frozen criteria (R1-R5) chose real Stone-Weierstrass instead, before
   any Lean. That is what was run. Nothing departs from the criteria.
 
+
+## Addendum A2
+
+- D9 (R1-T4 route). The C^2 proof does not form the second Frechet derivative of the series (a map into
+  (R^d ->L R^d ->L R)). On the sup-norm domain, Mathlib's instance search for IsBoundedSMul / NormSMulClass on that
+  nested operator space times out. Each first partial G_i = sum_k w_k d_i phi_k is shown C^1 instead, and
+  dS = sum_i G_i proj_i. The statement is as frozen.
+- D10 (R1-T2/T3 statements). T2's test-function clause carries the continuity of psi and of d_i d_j psi as explicit
+  arguments, because the L^2 classes in the statement need them. Both follow from C^2. T3 holds for every real s, with
+  no s >= 0 hypothesis. Both are within the frozen statements.
