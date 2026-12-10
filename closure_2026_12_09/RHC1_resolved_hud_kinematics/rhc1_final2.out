@@ -1,0 +1,54 @@
+== frozen FM v1 on the Gault+2021 cubes ==
+  AGC 114905  i  35.7 +-  5.7  R_last  13.8 kpc  Delta -0.863 / -0.901  Newton -0.042  i_10  14.0  RAW10   none  ok
+  AGC 122966  i  24.4 +-  8.0  R_last  14.6 kpc  Delta -0.846 / -0.884  Newton +0.009  i_10  10.1  RAW10   none  ok
+  AGC 219533  i  39.5 +-  6.5  R_last  24.3 kpc  Delta -0.776 / -0.815  Newton +0.201  i_10  17.0  RAW10 -0.482  ok
+  AGC 229110  i  39.9 +-  4.2  R_last  17.1 kpc  Delta -0.574 / -0.613  Newton +0.401  i_10  21.8  RAW10 -0.549  ok
+  AGC 238764  i  85.0 +-  3.4  R_last  40.8 kpc  Delta -0.769 / -0.809  Newton +0.647  i_10  27.5  RAW10 -0.490  ok
+  AGC 248937  i  31.8 +-  8.7  R_last  18.2 kpc  Delta -1.442 / -1.480  Newton -0.595  i_10   6.5  RAW10 -0.802  ok
+  AGC 248945  i  56.2 +-  3.9  R_last  18.5 kpc  Delta -0.788 / -0.827  Newton +0.253  i_10  22.1  RAW10 -0.158  ok
+  AGC 334315  i  31.4 +-  4.2  R_last  18.2 kpc  Delta -0.683 / -0.721  Newton +0.140  i_10  15.4  RAW10 -0.586  ok
+  AGC 748738  i  44.2 +-  1.4  R_last  18.8 kpc  Delta +nan / +nan  Newton +nan  i_10   nan  RAW10 -0.882  QUALITY FAIL: model/mask flux 3.36
+  AGC 749251  i  36.5 +-  7.2  R_last  16.9 kpc  Delta -0.020 / -0.058  Newton +0.838  i_10  40.7  RAW10 -0.183  QUALITY FAIL: model/mask flux 2.03
+  AGC 749290  i  48.3 +-  8.2  R_last  20.7 kpc  Delta -0.955 / -0.995  Newton +0.076  i_10  16.2  RAW10 -0.754  ok
+v1 HUDs canonical: n 9 median -0.788 mean -0.855; paired with RAW10 (n 7): FM -0.776 vs single-dish -0.549, shift -0.278
+v1 HUDs alt: n 9 median -0.827 mean -0.894; paired with RAW10 (n 7): FM -0.815 vs single-dish -0.587, shift -0.281
+AGC 114905 two cubes (v1): Gault -0.863; record C+D -0.700
+v1 median with the C+D cube in place of Gault's for AGC 114905: -0.776 / -0.815
+== FM v4 (D4) on the same cubes, information ==
+  AGC 114905  i  38.0  Delta -0.643  flags none
+  AGC 122966  i  10.0  Delta +0.757  flags ['i at 10 deg bound']
+  AGC 219533  i  21.0  Delta +0.179  flags none
+  AGC 229110  i  10.0  Delta +0.314  flags ['i at 10 deg bound']
+  AGC 238764  i  62.0  Delta -0.451  flags none
+  AGC 248937  i  10.0  Delta -9.903  flags ['i at 10 deg bound', 'V node at 0 or > 300 km/s']
+  AGC 248945  i  55.0  Delta -0.404  flags none
+  AGC 334315  i  34.0  Delta -0.851  flags none
+  AGC 748738  i  10.0  Delta +0.830  flags ['i at 10 deg bound', 'V node at 0 or > 300 km/s']
+  AGC 749251  i  10.0  Delta -0.420  flags ['i at 10 deg bound']
+  AGC 749290  i  22.0  Delta -4.799  flags ['V node at 0 or > 300 km/s']
+v4: 6 of 11 fits hit the tilt bound or a velocity node at 0 / > 300 km/s; v4 HUD numbers not usable
+K0 v1 PASS (-0.701); K0 v4 FAIL (-0.488)
+K1 v1 AGC 114905 template (first run): -0.037 +- 0.041 PASS; K1 v1 Gault templates (frozen set-up): FAIL (NaN mocks in the frozen mean; 17 of 30 fail quality); quality-passing mocks -0.109 +- 0.043 (n 13)
+K2 v1 FAIL (median 0.059); K2 v4 FAIL (median 0.046, DDO 87 0.109 > 0.10)
+MUTATE a0 x 10 (v1 HUDs): median moves -0.486 / -0.487 -> not void
+== LCDM like for like (LCU1 as LAW2, v1 rows) ==
+  LCDM R1+NFW: median -0.755 FAILS LOW (n 9)
+  LCDM R1+DC14: median -0.719 FAILS LOW (n 9)
+  LCDM R2+NFW: median -0.677 FAILS LOW (n 9)
+  LCDM R2+DC14: median -0.631 FAILS LOW (n 9)
+  LCDM R3+NFW: median -0.686 FAILS LOW (n 9)
+  LCDM R3+DC14: median -0.653 FAILS LOW (n 9)
+  LCDM R4+NFW: median -0.828 FAILS LOW (n 9)
+  LCDM R4+DC14: median -0.777 FAILS LOW (n 9)
+== correlates (v1 HUDs passing quality; n < 8 would be descriptive) ==
+  correlate Sigma_star at fixed M_b (canonical): rho -0.30, p 0.422, n 9
+  correlate gas fraction (canonical): rho +0.38, p 0.308, n 9
+  correlate g - r (canonical): rho -0.48, p 0.244, n 8
+  correlate sigma (FM) (canonical): rho +0.30, p 0.443, n 9
+  correlate Sigma_star at fixed M_b (alt): rho -0.30, p 0.422, n 9
+  correlate gas fraction (alt): rho +0.38, p 0.308, n 9
+  correlate g - r (alt): rho -0.48, p 0.244, n 8
+  correlate sigma (FM) (alt): rho +0.30, p 0.443, n 9
+WORD canonical: NOT EVALUABLE (controls fail); n_C 9, median -0.788, paired shift -0.278; the lines would read STANDS
+WORD alt: NOT EVALUABLE (controls fail); n_C 9, median -0.827, paired shift -0.281; the lines would read STANDS
+lean exit 0 
