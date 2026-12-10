@@ -1,0 +1,107 @@
+== Controls
+  [PASS] K0_canonical: kappa=1/2 x c sqrt(G rho_DE) = 9.36026e-11 vs record a0 9.36030e-11
+  [PASS] K0_alt: kappa=1/2 x c sqrt(G rho_DE) = 1.13120e-10 vs record a0 1.13120e-10
+  [PASS] K1_Lambda_canonical: Lambda_s = 2.2401 meV (PA4 2.2401)
+  [PASS] K1_Lambda_alt: Lambda_s = 2.4626 meV (PA4 2.4626)
+  [PASS] K1_alpha3: kappa/sqrt(8 pi) = 0.099736
+  [PASS] K2_M4: 25 pc / (c^2/a0) canonical = 8.034e-10 (LSM1 8.0e-10)
+
+== C0 sympy: lengths from {G, c, rho} (no hbar) and the one dimensionless group once hbar enters
+  length = G^a c^b rho^d: {a: -1/2, b: 1, d: -1/2}  -> unique: L_H = c / sqrt(G rho)
+  [PASS] C0_unique_length: no free exponent without hbar
+  dimensionless groups with hbar: [[2, -5, 1, 1]]  (exponents of G, c, rho, hbar)
+  [PASS] C0_one_group_with_hbar: exactly one: N = rho / rho_Planck = hbar G^2 rho / c^5
+  [PASS] C0_c2_over_a0: c^2/a0 = L_H / kappa
+  [PASS] C0_a0_over_Grho: a0/(G rho) = kappa L_H
+  [canonical] C0a c^2/a0: 3.112e+10 pc = 1.24e+09 x 25 pc -> above ~5 kpc: the screen swallows the law (LSM1 M1c)
+  [canonical] C0b c/sqrt(G rho_DE): 1.556e+10 pc = 6.22e+08 x 25 pc -> above ~5 kpc: the screen swallows the law (LSM1 M1c)
+  [canonical] C0c a0/(G rho_DE): 7.779e+09 pc = 3.11e+08 x 25 pc -> above ~5 kpc: the screen swallows the law (LSM1 M1c)
+  [canonical] C2b-lock b = kappa L_H/(2 pi): 1.238e+09 pc = 4.95e+07 x 25 pc -> above ~5 kpc: the screen swallows the law (LSM1 M1c)
+  [canonical] C2b-lock x 1e-9 (MUTATE b, planted as frozen): 1.238e+00 pc = 4.95e-02 x 25 pc -> below window: G6 FAILS (LSM1 M1a/b, 9/6/2/0)
+  [canonical] C2b-lock x 2e-8 (MUTATE b, departure D2): 2.476e+01 pc = 9.90e-01 x 25 pc -> IN WINDOW (grade with MUT1 evaluate)
+  [canonical] L_H = 4.8009e+26 m = 1.5559e+10 pc; 25 pc needs L*/L_H = 1.607e-09; the frozen reach (kappa^4/(4 pi)^2) bottoms at 5.13e-05; a pure power would need n = 16.8 (kappa 0.30) to 56.8 (0.70)
+  [PASS] C0_cannot_reach_canonical: hbar-free media cannot reach L* with kappa in its window
+  [alt] C0a c^2/a0: 2.575e+10 pc = 1.03e+09 x 25 pc -> above ~5 kpc: the screen swallows the law (LSM1 M1c)
+  [alt] C0b c/sqrt(G rho_DE): 1.287e+10 pc = 5.15e+08 x 25 pc -> above ~5 kpc: the screen swallows the law (LSM1 M1c)
+  [alt] C0c a0/(G rho_DE): 6.437e+09 pc = 2.57e+08 x 25 pc -> above ~5 kpc: the screen swallows the law (LSM1 M1c)
+  [alt] C2b-lock b = kappa L_H/(2 pi): 1.024e+09 pc = 4.10e+07 x 25 pc -> above ~5 kpc: the screen swallows the law (LSM1 M1c)
+  [alt] C2b-lock x 1e-9 (MUTATE b, planted as frozen): 1.024e+00 pc = 4.10e-02 x 25 pc -> below window: G6 FAILS (LSM1 M1a/b, 9/6/2/0)
+  [alt] C2b-lock x 2e-8 (MUTATE b, departure D2): 2.049e+01 pc = 8.20e-01 x 25 pc -> IN WINDOW (grade with MUT1 evaluate)
+  [alt] L_H = 3.9726e+26 m = 1.2874e+10 pc; 25 pc needs L*/L_H = 1.942e-09; the frozen reach (kappa^4/(4 pi)^2) bottoms at 5.13e-05; a pure power would need n = 16.7 (kappa 0.30) to 56.2 (0.70)
+  [PASS] C0_cannot_reach_alt: hbar-free media cannot reach L* with kappa in its window
+
+== C1 sympy: Bogoliubov dispersion and static response of a GP condensate vs action (A)'s k^2 + k^4 clock kernel
+  (hbar omega)^2 = hbar**2*k**2*(4*g*m*n0 + hbar**2*k**2)/(4*m**2)
+  [PASS] C1_bogoliubov: omega^2 = c_s^2 k^2 (1 + k^2 hbar^2/(4 m^2 c_s^2))
+  static: (g n0 + eps_k)/(g n0) = 1 + k^2 x hbar**2/(2*g*m*n0)
+  match k^4/k^2 coefficient to L*^2/2: dynamic L* = sqrt(2)*hbar/(2*sqrt(g)*sqrt(m)*sqrt(n0)), static L* = hbar/(sqrt(g)*sqrt(m)*sqrt(n0))
+  [PASS] C1_match: L* = hbar/(m c_s) (static) or hbar/(sqrt2 m c_s) (dynamic): inside the [1/2, 2] band; one combination m c_s
+  P(X) = X^p gives |grad theta| ~ r^(-2/(2p-1)); the 1/r (law) branch needs p = [3/2]; GP has P = X^2/(2g): |grad theta| ~ r^-2/3
+  [PASS] C1_no_law: GP (p = 2) does not produce the law: kappa stays beside (NO LAW)
+  [canonical] C1a cosmic cold mean (universal reading): quantum Jeans length 25 pc needs m = 1.437e-15 eV (window 1.23e-17 - 1.89e-15 eV); then hbar/(m L*) = 5.338e-02 m/s. m is not fixed by any record bound: TRADES
+  [canonical] C1b rho_DE/c^2: quantum Jeans length 25 pc needs m = 8.864e-16 eV (window 7.57e-18 - 1.17e-15 eV); then hbar/(m L*) = 8.651e-02 m/s. m is not fixed by any record bound: TRADES
+  [canonical] environment reading (l_J ~ rho^-1/4, 25 pc at the Sun): cosmic_cold 999.6 pc, sun_baryons 25.0 pc, MW_point 42.6 pc, Pal4_env 313.4 pc  (Pal 4 above LMAX -> G12/G16 NOT GRADED as LSM1 M3env; low density gets the longer screen: wrong sign)
+  [alt] C1a cosmic cold mean (universal reading): quantum Jeans length 25 pc needs m = 1.437e-15 eV (window 1.23e-17 - 1.71e-15 eV); then hbar/(m L*) = 5.338e-02 m/s. m is not fixed by any record bound: TRADES
+  [alt] C1b rho_DE/c^2: quantum Jeans length 25 pc needs m = 7.335e-16 eV (window 6.27e-18 - 8.74e-16 eV); then hbar/(m L*) = 1.045e-01 m/s. m is not fixed by any record bound: TRADES
+  [alt] environment reading (l_J ~ rho^-1/4, 25 pc at the Sun): cosmic_cold 999.6 pc, sun_baryons 25.0 pc, MW_point 42.6 pc, Pal4_env 313.4 pc  (Pal 4 above LMAX -> G12/G16 NOT GRADED as LSM1 M3env; low density gets the longer screen: wrong sign)
+
+== C2 sympy: does an acceleration-stiffness (div a)^2 term enter the tensor sector? (c_T)
+  TT wave: aether acceleration a^i = Gamma^i_00 = [0, 0, 0]
+  [PASS] C2_cT_untouched: a = 0 at linear order in a TT wave: (div a)^2 and c4 a^2 do not enter c_T; c_T^2 = 1/(1 - c13) needs c13 = 0 (a separate choice)
+  [canonical] C2a: L*^2 = 2 d / c4 with d a micro length^2; in units of c^2/a0 the coupling needed is (L*/(c^2/a0))^2 = 6.45e-19 (unforced): TRADES. C2b: L* = b (lattice spacing): TRADES. C2b-lock (a0 = 2 pi G sigma/c^2, sigma = rho_DE c^2 b): b = 1.238e+09 pc -> above ~5 kpc: the screen swallows the law (LSM1 M1c)
+  [alt] C2a: L*^2 = 2 d / c4 with d a micro length^2; in units of c^2/a0 the coupling needed is (L*/(c^2/a0))^2 = 9.43e-19 (unforced): TRADES. C2b: L* = b (lattice spacing): TRADES. C2b-lock (a0 = 2 pi G sigma/c^2, sigma = rho_DE c^2 b): b = 1.024e+09 pc -> above ~5 kpc: the screen swallows the law (LSM1 M1c)
+
+== C3 sympy: Mexican hat, amplitude mass, coherence length at fixed condensation energy rho_DE
+  m_r^2 = V''(0) = 4*lambda*v**2
+  [PASS] C3_mr: m_r = 2 sqrt(lambda) v
+  condensation energy lambda v^4 = Lambda^4 -> L* = 1/m_r = v/(2*Lambda**2)  (natural units)
+  [PASS] C3_L: L* = v/(2 Lambda^2): one free number (v) left
+  [PASS] C3a_vs_LH: v = M_Pl: L* = L_H/(2 sqrt(8 pi))
+  grammar v = Lambda^(1-s) M_Pl^s: L* = Lambda**(-s - 1)*M_Pl**s/2
+    grammar hits' L*: s = 3/4: 48.1 pc, s = 7/9: 328.2 pc
+    same landing, lengths form l_DE^(1-w) L_H^w: 25 pc needs w = 0.7139, window [0.7022, 0.7573], hits ['5/7', '8/11', '3/4'], expected 2.48
+  [canonical] Lambda = 2.2401 meV, M_Pl = 2.4354e+27 eV
+    C3a v = M_Pl: L* = 1.552e+09 pc -> above ~5 kpc: the screen swallows the law (LSM1 M1c)
+    C3b v = Lambda (lambda = 1): L* = 4.404e-05 m -> below ~1000 AU: Solar System outside the screen (G1 by citation) and G6 FAILS
+    C3c: 25 pc needs s = 0.7406 (lambda = 1.06e-89); window (band carried) s in [0.7285, 0.7850] (width 0.0565); dSph top: [0.7285, 0.7715]
+    fractions p/q, q <= 12, in (0,1): 45; hits ['3/4', '7/9', 's25 (MUTATE a, planted forced vev)'] (dSph-narrowed: ['3/4']); expected by chance 2.54, P(>= 1) = 0.92 -> NUMEROLOGY
+    grammar hits' L*: s = 3/4: 40.7 pc, s = 7/9: 277.3 pc
+    same landing, lengths form l_DE^(1-w) L_H^w: 25 pc needs w = 0.7162, window [0.7051, 0.7597], hits ['5/7', '8/11', '3/4'], expected 2.45
+  [alt] Lambda = 2.4626 meV, M_Pl = 2.4354e+27 eV
+    C3a v = M_Pl: L* = 1.284e+09 pc -> above ~5 kpc: the screen swallows the law (LSM1 M1c)
+    C3b v = Lambda (lambda = 1): L* = 4.006e-05 m -> below ~1000 AU: Solar System outside the screen (G1 by citation) and G6 FAILS
+    C3c: 25 pc needs s = 0.7429 (lambda = 7.28e-90); window (band carried) s in [0.7316, 0.7875] (width 0.0558); dSph top: [0.7316, 0.7732]
+    fractions p/q, q <= 12, in (0,1): 45; hits ['3/4', '7/9', 's25 (MUTATE a, planted forced vev)'] (dSph-narrowed: ['3/4']); expected by chance 2.51, P(>= 1) = 0.92 -> NUMEROLOGY
+
+== C4 (PATH A, QUARANTINED; the 'dark medium' reading): P(X) superfluid, healing length and kappa
+  n = dP/dX = 2*sqrt(2)*Lambda*sqrt(X)*m**(3/2); X(rho) = rho**2/(8*Lambda**2*m**5); c_s^2 = (n/m) dX/dn = rho**2/(4*Lambda**2*m**6)
+  [PASS] C4_cs2: c_s^2 = rho^2/(4 Lambda^2 m^6) (PA4 step 1)
+  [PASS] C4_xi: xi = 1/(m c_s) = 2 Lambda m^2 / rho (natural units)
+  [PASS] C4_kappa: kappa = sqrt(8 pi) alpha^3 (a0 = alpha^3 Lambda^2/M_Pl, Lambda^4 = rho_DE)
+  [PASS] C4_decoupled: d kappa/dm = 0 and d xi/d alpha = 0: the pair is not locked by (alpha, m)
+  [canonical] PA4 m = 0.2076 eV, Lambda = 2.2401 meV: healing length xi = 2 Lambda m^2/rho:
+    cosmic_cold: xi = 3.974e+00 m (-17.3 dex vs 25 pc)
+    sun_baryons: xi = 1.555e-06 m (-23.7 dex vs 25 pc)
+    MW_point: xi = 1.306e-05 m (-22.8 dex vs 25 pc)
+    Pal4_env: xi = 3.842e-02 m (-19.3 dex vs 25 pc)
+    C4b alpha = 1 (gravitational strength): kappa = sqrt(8 pi) = 5.0133 -> outside [0.30, 0.70]; kappa = 1/2 needs alpha = 0.4637 (a TRADE, PA4)
+  [alt] PA4 m = 0.2172 eV, Lambda = 2.4626 meV: healing length xi = 2 Lambda m^2/rho:
+    cosmic_cold: xi = 4.782e+00 m (-17.2 dex vs 25 pc)
+    sun_baryons: xi = 1.871e-06 m (-23.6 dex vs 25 pc)
+    MW_point: xi = 1.572e-05 m (-22.7 dex vs 25 pc)
+    Pal4_env: xi = 4.623e-02 m (-19.2 dex vs 25 pc)
+    C4b alpha = 1 (gravitational strength): kappa = sqrt(8 pi) = 5.0133 -> outside [0.30, 0.70]; kappa = 1/2 needs alpha = 0.4637 (a TRADE, PA4)
+
+== Counting (free micro inputs vs outputs fixed in-window), per class; forced members' landings
+  [PASS] MUTATE_b_frozen_1e-9_reads_below: the frozen planted 1e-9 lands at ~1.2 pc: below the window (a frozen-number slip, D2)
+  [PASS] MUTATE_b_2e-8_lands: planted 2e-8 lands in the window: the member would read LOCKS-PASSES
+  C0: inputs 0 []; fixed in window 0; compresses: False; word LOCKS-BREAKS (forced lengths are Hubble-scale; kappa not produced)
+  C1: inputs 1 ['m c_s (one combination; m or c_s)']; fixed in window 0; compresses: False; word TRADES / NO LAW (L* traded for m c_s; no law (P ~ X^2))
+  C2: inputs 1 ['stiffness length d (C2a) or lattice spacing b (C2b)']; fixed in window 1; compresses: False; word LOCKS-PASSES (member C2b-lock x 2e-8, planted) (L* traded; lock forces Gpc)
+  C3: inputs 0 []; fixed in window 2; compresses: True; word LOCKS-PASSES (MUTATE (a) planted lock)
+  C4: inputs 2 ['alpha', 'm']; fixed in window 0; compresses: False; word TRADES (kappa) / LOCKS-BREAKS (xi) (alpha <-> kappa one for one; m fixed by QX28's K_min gives xi ~ micro to km lengths)
+
+  LANE WORD: LOCKED PAIR  (both footings)
+  [PASS] MUTATE_sees_lock: planted forced vev + kappa reads LOCKED PAIR
+
+  checks failed: []
