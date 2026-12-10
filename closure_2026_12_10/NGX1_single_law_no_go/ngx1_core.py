@@ -291,7 +291,9 @@ def sigmas(foot):
 # ------------------------------------------------------------------ grade one member
 ROWS_P = ("R1", "R2", "R3", "R4", "R5", "R6", "R7")
 
-def grade(m, foot, var="E0", hud_dx=0.0, ghat=None, plant=None, rows=ROWS_P, armA=False):
+SCREENED_GAMMA = 1.0 + 8.1e-6                          # D7 Set B: the record screened gamma_v (LAW_REGRADE G2)
+
+def grade(m, foot, var="E0", hud_dx=0.0, ghat=None, plant=None, rows=ROWS_P, armA=False, screenB=False):
     """Every row's number, pass flag and excess e_c.  plant: dict of planted R5/R6 Delta arrays and gamma-hat."""
     s = sigmas(foot); o = {}
     if "R1" in rows:
@@ -305,7 +307,7 @@ def grade(m, foot, var="E0", hud_dx=0.0, ghat=None, plant=None, rows=ROWS_P, arm
         o["R3"] = dict(v={k: v[0] for k, v in p.items()}, ok=all(v[0] <= v[1] for v in p.values()),
                        e=max(0.0, max((v[0] - v[1]) / (v[1] / 2) for v in p.values())))
     if "R4" in rows:
-        gm = gamma_m(m, foot)
+        gm = SCREENED_GAMMA if screenB else gamma_m(m, foot)
         gh, sb, _ = RAW2[foot]
         if ghat is not None: gh = ghat
         if plant is not None: gh = plant["ghat"]

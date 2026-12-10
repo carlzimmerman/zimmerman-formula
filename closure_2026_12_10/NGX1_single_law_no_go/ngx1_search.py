@@ -46,7 +46,7 @@ def unpack(x, fam):
     import ngx1_core as C
     lo = 0.05 if fam == "S" else 0.5
     sk = lo + (1.0 - lo) / (1.0 + np.exp(-np.asarray(x[:13])))
-    f = math.exp(math.log(0.5) + math.log(4.0) / (1.0 + math.exp(-x[13])))
+    f = math.exp(math.log(0.5) + math.log(4.0) / (1.0 + math.exp(-min(max(x[13], -50.0), 50.0))))
     return sk, f
 
 def pack(sk, f, fam):

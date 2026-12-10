@@ -52,3 +52,9 @@ question (binaries vs HUDs vs SPARC). So the HEADLINE word is moved to:
 Same word rules, T_min, words per footing and variant. Spline searches for A (E0, E-A, E-B), A' (E0) and B (E0, E-A,
 E-B), S and S+, both footings, 8 starts each; the grid covers all. The Cassini-included set P keeps its word, printed
 beside. The control certification (K1 as frozen FAILED, K2 alt FAILED) applies unchanged to every set.
+
+**D8 (crash; numerical guard only).** Both search processes stopped on `OverflowError: math range error` in
+unpack(): Powell's bracketing step sent the log-f coordinate to |x| ~ 1e3 and math.exp overflowed. The argument is now
+clipped to [-50, 50] (the sigmoid is already 0 or 1 to machine precision there), so no graded definition changes. The
+main search resumed from its checkpoints and finished; in D7 only start 7 of (S+, alt, B, E-A) was unfinished and is
+re-run alone. A start in progress at a crash is lost and re-run from its own seed (deterministic).
