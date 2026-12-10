@@ -157,3 +157,17 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
 - **A6-D3. Centre of mass.** As in A4, the decay needs the centre of mass at 0; a translation covers any other
   centre (not formalized).
 
+## A7
+
+- **A7-D1. Step 2 done though step 1 read AQUAL.** The request made the S10c-disc closure conditional on the record
+  being QUMOND. The record reads AQUAL, so P1 is unchanged and the bi-potential derivation is recorded as a
+  carrier-alternative result, not as a spine row.
+- **A7-D2. MUTATE M2 MISMATCH.** M2 flipped the source sign in `biL` and in varPsi's constant part. varPsi still
+  failed: its continuity proof for that part is a `ContinuousOn.sub` term the twin did not edit (a proof-script
+  artifact, not the identity). The pre-registered verdict stays MISMATCH. A post-hoc twin M2b (`.sub` -> `.add` there
+  as well) matches: varPsi survives, as the physics says (the psi-variation does not see the source).
+- **A7-D3. Predictions sharper than the criteria.** Criteria section 5 named B1 and B3 for M1; the script, written
+  before the run, predicted B2 (the cross term is in the psi-variation too) and B4 as well.
+- **A7-D4. Nulls.** The record's Q' is singular at z = 0, so B4 is stated on regions with no null of grad psi
+  (through Q_eps); the null case is not formalized.
+

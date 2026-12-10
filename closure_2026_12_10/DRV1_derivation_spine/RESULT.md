@@ -1,5 +1,36 @@
 # DRV1 result: SPINE PARTIAL. kappa, X and L* are POSTULATE-FITTED
 
+**Addendum A7 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A7.md`, origin 3ae5a8e435): RECORD AQUAL;
+SPINE PARTIAL. Form B's adopted action has an AQUAL static limit, so P1 stands and S10c-disc stays PROVED (PARTIAL)
+with residual AQUAL 3-D existence. QUMOND's own (bi-potential) action is derived in 3-D (B1-B5 PROVED) as a
+carrier-alternative result. Counts unchanged: 26 PROVED, 5 PROVED (PARTIAL), 2 POSTULATE, 1 POSTULATE-FITTED. The
+spine is NOT COMPLETE apart from P14 / P16 and the CMB numerics boundary.**
+- Record: rule 1 (CJ1 `COMPLETED_FORM.md`) names QX17's action (A); its static weak gamma_L = 0 limit is
+  div[mu(|grad Phi|/a0) grad Phi] + mu_K^2 Phi = 4 pi G rho_b (QX17 RESULT; RTS1 [R28], mu from the Legendre map).
+  SFR1 A3: form B's carrier is "v3s, not C5". TWA1's C5 (khronon-QUMOND) is a candidate whose NR limit is QUMOND;
+  ASG1's label "C5, form B's carrier v3s + ..." conflates them. L297, PAPER72 and A83 state no static functional.
+- What the scorecard's QUMOND is, then: an approximation to the action's AQUAL field. HLZ1 already bounds it where
+  graded: disc grid max 0.012 dex (deepest discs); G16 K_z band edge +0.0003 / +0.0004 dex; G10a is graded on the
+  exact AQUAL field (QX8). No G10 / G16 word moves on that bound.
+- Convention: with + rho Phi as often printed, varying Phi gives lap psi = -4 pi G rho (psi = -Phi_N). Milgrom's
+  sign - rho Phi gives psi = Phi_N; A7 uses it.
+- B1 (`BP.varPhi`), B2 (`BP.varPsi`): the first variations in Phi and in psi on any bounded open U in R^(n+1),
+  integrated by parts (ELV1's `first_variationK`, `ibpU`).
+- B3 (`BP.statPhi_iff`, `BP.statPsi_iff`, `BP.bipotential_EL`): stationary in both <=> lap psi = 4 pi G rho and
+  div(grad Phi - Q'(|grad psi|^2/a0^2) grad psi) = 0 at every point of U (Q C^1).
+- B4 (`BP.qumond_EL`): with Q_eps (Q'_eps = nu(sqrt z), the record's Q', for z >= eps) on a region where
+  |grad psi| >= a0 sqrt(eps): lap psi = 4 pi G rho and lap Phi = div(nu(|grad psi|/a0) grad psi): QUMOND.
+- B5 (`BP.spherical_qumond`, `BP.spherical_qumond_law`): the radial Gauss form with regularity gives
+  g = nu(g_N/a0) g_N and the law g^2/(a0 + g) = g_N.
+- Not covered: nulls of grad psi for the record's Q (Q'(z) ~ z^(-1/4) is not continuous at 0; only Q' grad psi is).
+- Hygiene: DRV1/BiPotential.lean (16 theorems); `lake build DRV1` passes (LEAN_NUM_THREADS=2, peak RSS 2.95 GB);
+  325 of 325 theorems show only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`. MUTATE
+  (`drv1_a7_mutate.out`): control MATCH, M1 (cross term without its 2) MATCH, **M2 (source sign) MISMATCH**:
+  varPsi also failed, on a proof term the twin did not edit (see DEPARTURES A7-D2); the POST-HOC twin M2b
+  (`drv1_a7_mutate_posthoc.out`) fixes that one term and matches (varPsi survives). Regressions
+  (`drv1_a7_regress.out`): both first variations, Q_eps' = nu(sqrt z), the law: ALL PASS.
+- Constants unchanged: kappa = 1/2, X = 5.41, L* POSTULATE-FITTED. Adopts nothing; changes no gate word.
+
 **Addendum A6 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A6.md`, origin 1b9d8744f6): SPINE PARTIAL.
 QUMOND's second solve is CLOSED in the weak sense for QUMOND's own field (Y1-Y5 PROVED). S10c-disc stays PROVED
 (PARTIAL), because the action's own 3-D field equation is AQUAL's, not QUMOND's (correction C3). The spine is NOT

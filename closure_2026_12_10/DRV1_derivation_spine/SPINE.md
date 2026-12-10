@@ -19,6 +19,17 @@ PNX1 patch (lane PNX1, `../PNX1_pn_from_action/PNX1_SPINE_PATCH.md`), applied he
 the G3 / G9 link columns and P13. Words and counts are unchanged; residuals narrow. The PNX1 theorems are in the separate
 Lean library `PNX1` (`../PNX1_pn_from_action/pnx1_axioms.out`: 12/12 standard).
 
+Addendum A7 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A7.md`, origin 3ae5a8e435) asked which static
+functional form B has. **The record's adopted action is AQUAL**: rule 1 names QX17's action (A) (v3s), whose static
+weak limit is div[mu(|grad Phi|/a0) grad Phi] + mu_K^2 Phi = 4 pi G rho_b (QX17; RTS1 [R28]); SFR1 calls form B's
+carrier "v3s, not C5". QUMOND is TWA1's candidate C5, never adopted; only ASG1's carrier label conflates the two. P1
+was not mis-transcribed and is unchanged. Module `DRV1/BiPotential.lean` (namespace `DRV1.BP`) derives Milgrom's
+bi-potential action's EL system in 3-D with ELV1's machinery: exactly QUMOND's two Poisson equations
+(`BP.bipotential_EL`; with the record's Q' = nu(sqrt z), `BP.qumond_EL` on regions where grad psi has no null), and
+the law in spherical symmetry (`BP.spherical_qumond_law`). That is a CARRIER-ALTERNATIVE result (C5's static limit
+derived; with A3 + A6 its solution exists weakly), not a spine row. S10c-disc stays PROVED (PARTIAL): its residual
+is AQUAL 3-D existence (monotone operator / direct method). Counts unchanged; **SPINE PARTIAL**.
+
 Addendum A6 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A6.md`, origin 1b9d8744f6) closed QUMOND's
 second solve in the weak sense for QUMOND's own field (`Assemble.qumond_weak_solve`). S10c-disc stays PROVED
 (PARTIAL): the action's own 3-D equation is AQUAL's (S2b), whose existence is open; counts unchanged;
@@ -50,7 +61,7 @@ by name (`ELV1.x`, `ELV1.FRW.x`), not copied; `drv1_elv1_axioms.out` (from `DRV1
 both libraries) shows every cited constant clean.
 
 Naming: `Module.name` (Law, Field, Scale, Phantom, Lensing, Solar, Cosmo, Health, PPN, Disc, Perturb, PNDerive,
-Scalar, Hierarchy, Newton, Split, Solve2, Assemble) is the Lean constant `DRV1.name`; `G8b.x` is `DRV1.G8b.x`; `P14Screen.x`, `P16Joint.x` are
+Scalar, Hierarchy, Newton, Split, Solve2, Assemble; `BP.x` is `DRV1.BP.x`) is the Lean constant `DRV1.name`; `G8b.x` is `DRV1.G8b.x`; `P14Screen.x`, `P16Joint.x` are
 `DRV1.P14Screen.x`, `DRV1.P16Joint.x`;
 `FormB.x`, `StaticSphere.x` and `Background.x` are `DRV1.FormB.x` and so on.
 
@@ -158,6 +169,8 @@ omega_d/omega_b against X is information only.
   (A6) QUMOND's second solve CLOSED weakly for QUMOND's own field (`Assemble.qumond_weak_solve`; regular monopole,
   continuity of g_N). Residual (S10c-disc): 3-D existence for the action's own (AQUAL) equation, densities without
   compact support.
+  (A7) The record's carrier is AQUAL (QX17 action (A)), so the residual stands. QUMOND's own action (bi-potential)
+  is derived (`BP.bipotential_EL`, `BP.qumond_EL`); it would close this row only if the carrier were changed to C5.
 - (iii) S9: CLOSED in its scope. a0 enters only on FRW, so the FRW Bianchi identity (ELV1) is all the step uses; the
   general-spacetime identity is not claimed (no Levi-Civita / Riemann tensor of a general metric in Mathlib).
 - (iv) S12d: the PN field equations are now DERIVED from the static density in Lean (A2 `PNDerive`); residual = the

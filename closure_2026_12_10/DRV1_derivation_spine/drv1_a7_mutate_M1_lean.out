@@ -1,0 +1,146 @@
+DRV1_A7_MUTATE_M1.lean:52:20: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+DRV1_A7_MUTATE_M1.lean:73:55: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+DRV1_A7_MUTATE_M1.lean:73:31: error: Application type mismatch: The argument
+  Continuous.sub
+    (Continuous.mul continuous_const (continuous_finset_sum ?m.361 fun i x => Continuous.mul (hgΦ i) (hgψ i)))
+    (Continuous.mul continuous_const (Continuous.comp hQ (Continuous.div_const (continuous_gsq hψ) ?m.412)))
+has type
+  Continuous
+    (((fun x => ?m.344) * fun a => ∑ i ∈ ?m.361, (pdi Φ i * pdi ψ i) a) -
+      (fun x => ?m.386) * Q ∘ fun x => gsq ψ x / ?m.412)
+but is expected to have type
+  Continuous fun x => ∑ i, pdi Φ i x * pdi ψ i x - a0 ^ 2 * Q (gsq ψ x / a0 ^ 2)
+in the application
+  Continuous.mul continuous_const
+    (Continuous.sub
+      (Continuous.mul continuous_const (continuous_finset_sum ?m.361 fun i x => Continuous.mul (hgΦ i) (hgψ i)))
+      (Continuous.mul continuous_const (Continuous.comp hQ (Continuous.div_const (continuous_gsq hψ) ?m.412))))
+DRV1_A7_MUTATE_M1.lean:76:14: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+DRV1_A7_MUTATE_M1.lean:80:69: error: unsolved goals
+case e_f
+n : ℕ
+G a0 : ℝ
+Q : ℝ → ℝ
+ρ Φ ψ η : (Fin (n + 1) → ℝ) → ℝ
+U V : Set (Fin (n + 1) → ℝ)
+hUb : Bornology.IsBounded U
+hQ : Continuous Q
+hρ : ContinuousOn ρ (closure U)
+hΦ : ContDiff ℝ 1 Φ
+hψ : ContDiff ℝ 1 ψ
+hV : IsOpen V
+hUV : U ⊆ V
+hJ : ∀ (i : Fin (n + 1)), ContDiffOn ℝ 1 (pdi ψ i) V
+hη : IsTestU U η
+hΦd : Differentiable ℝ Φ
+hηd : Differentiable ℝ η
+hgΦ : ∀ (i : Fin (n + 1)), Continuous (pdi Φ i)
+hgψ : ∀ (i : Fin (n + 1)), Continuous (pdi ψ i)
+hgη : ∀ (i : Fin (n + 1)), Continuous (pdi η i)
+hηc : Continuous η
+B : (Fin (n + 1) → ℝ) → ℝ := fun x => -(1 / (4 * Real.pi * G)) * ∑ i, pdi ψ i x * pdi η i x - ρ x * η x
+hB : B = fun x => -(1 / (4 * Real.pi * G)) * ∑ i, pdi ψ i x * pdi η i x - ρ x * η x
+iA : IntegrableOn (biL G a0 Q ρ Φ ψ) U volume
+iS : IntegrableOn (fun x => ∑ i, pdi ψ i x * pdi η i x) U volume
+iR : IntegrableOn (fun x => ρ x * η x) U volume
+iB : IntegrableOn B U volume
+t : ℝ
+x : Fin (n + 1) → ℝ
+hc : ∑ i, pdi η i x * pdi ψ i x = ∑ i, pdi ψ i x * pdi η i x
+⊢ -((∑ x_1, pdi Φ x_1 x * pdi ψ x_1 x) * G⁻¹ * 4) - (t * ∑ x_1, pdi ψ x_1 x * pdi η x_1 x) * G⁻¹ * 4 -
+          t * Real.pi * ρ x * η x * 32 +
+        a0 ^ 2 * Q (gsq ψ x * a0⁻¹ ^ 2) * G⁻¹ * 4 -
+      Real.pi * ρ x * Φ x * 32 =
+    -((∑ x_1, pdi Φ x_1 x * pdi ψ x_1 x) * G⁻¹ * 4) - (t * ∑ x_1, pdi ψ x_1 x * pdi η x_1 x) * G⁻¹ * 8 -
+          t * Real.pi * ρ x * η x * 32 +
+        a0 ^ 2 * Q (gsq ψ x * a0⁻¹ ^ 2) * G⁻¹ * 4 -
+      Real.pi * ρ x * Φ x * 32
+DRV1_A7_MUTATE_M1.lean:150:29: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+DRV1_A7_MUTATE_M1.lean:153:27: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+DRV1_A7_MUTATE_M1.lean:161:106: error: unsolved goals
+case e_f
+n : ℕ
+G a0 : ℝ
+ha : a0 ≠ 0
+Q Q' : ℝ → ℝ
+hQ : ∀ (s : ℝ), HasDerivAt Q (Q' s) s
+hQ' : Continuous Q'
+ρ Φ ψ η : (Fin (n + 1) → ℝ) → ℝ
+U V : Set (Fin (n + 1) → ℝ)
+hUo : IsOpen U
+hUb : Bornology.IsBounded U
+hρ : ContinuousOn ρ (closure U)
+hΦ : ContDiff ℝ 1 Φ
+hψ : ContDiff ℝ 1 ψ
+hV : IsOpen V
+hUV : U ⊆ V
+hJ : ∀ (i : Fin (n + 1)), ContDiffOn ℝ 1 (psiFlux G a0 Q' Φ ψ i) V
+hη : IsTestU U η
+hψd : Differentiable ℝ ψ
+hηd : Differentiable ℝ η
+hgΦ : ∀ (i : Fin (n + 1)), Continuous (pdi Φ i)
+hgψ : ∀ (i : Fin (n + 1)), Continuous (pdi ψ i)
+hgη : ∀ (i : Fin (n + 1)), Continuous (pdi η i)
+hQc : Continuous Q
+Lq : ℝ → ℝ := fun s => a0 ^ 2 / (8 * Real.pi * G) * Q (s / a0 ^ 2)
+hLqdef : Lq = fun s => a0 ^ 2 / (8 * Real.pi * G) * Q (s / a0 ^ 2)
+Lq' : ℝ → ℝ := fun s => Q' (s / a0 ^ 2) / (8 * Real.pi * G)
+hLq'def : Lq' = fun s => Q' (s / a0 ^ 2) / (8 * Real.pi * G)
+hLq : ∀ (s : ℝ), HasDerivAt Lq (Lq' s) s
+hLq' : Continuous Lq'
+hK : IsCompact (closure U)
+hfv :
+  HasDerivAt (fun t => actionU Lq (fun x => 0) U fun x => ψ x + t * η x)
+    (∫ (x : Fin (n + 1) → ℝ) in U, ∑ i, flux Lq' ψ i x * pdi η i x + 0 * η x) 0
+Aint : (Fin (n + 1) → ℝ) → ℝ := fun x => -(1 / (4 * Real.pi * G)) * ∑ i, pdi Φ i x * pdi ψ i x - ρ x * Φ x
+hA : Aint = fun x => -(1 / (4 * Real.pi * G)) * ∑ i, pdi Φ i x * pdi ψ i x - ρ x * Φ x
+Bint : (Fin (n + 1) → ℝ) → ℝ := fun x => -(1 / (4 * Real.pi * G)) * ∑ i, pdi Φ i x * pdi η i x
+hB : Bint = fun x => -(1 / (4 * Real.pi * G)) * ∑ i, pdi Φ i x * pdi η i x
+iA : IntegrableOn Aint U volume
+iB : IntegrableOn Bint U volume
+iL : ∀ (t : ℝ), IntegrableOn (fun x => Lq (gsq (fun x => ψ x + t * η x) x) + 0 * (ψ x + t * η x)) U volume
+t : ℝ
+iAB : IntegrableOn (fun x => Aint x + t * Bint x) U volume
+x : Fin (n + 1) → ℝ
+hc : ∑ i, pdi Φ i x * (t * pdi η i x) = t * ∑ i, pdi Φ i x * pdi η i x
+⊢ -((∑ x_1, pdi Φ x_1 x * pdi ψ x_1 x) * G⁻¹ * 4) - (t * ∑ x_1, pdi Φ x_1 x * pdi η x_1 x) * G⁻¹ * 4 +
+        a0 ^ 2 * Q (gsq (fun x => t * η x + ψ x) x * a0⁻¹ ^ 2) * G⁻¹ * 4 -
+      Real.pi * ρ x * Φ x * 32 =
+    -((∑ x_1, pdi Φ x_1 x * pdi ψ x_1 x) * G⁻¹ * 8) - (t * ∑ x_1, pdi Φ x_1 x * pdi η x_1 x) * G⁻¹ * 8 +
+        a0 ^ 2 * Q (gsq (fun x => t * η x + ψ x) x * a0⁻¹ ^ 2) * G⁻¹ * 4 -
+      Real.pi * ρ x * Φ x * 32
+DRV1_A7_MUTATE_M1.lean:183:15: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+DRV1_A7_MUTATE_M1.lean:294:24: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'DRV1M.BP.ionU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.continuous_gsq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.varPhi' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.BP.varPsi' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.BP.divV_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.statPhi_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.BP.statPsi_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.BP.bipotential_EL' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.BP.Qd_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.Qe_hasDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.Qd_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.gsq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.psiFlux_eq_qumond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.qumond_EL' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.BP.spherical_qumond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.spherical_qumond_law' depends on axioms: [propext, Classical.choice, Quot.sound]

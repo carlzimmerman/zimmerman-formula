@@ -1,0 +1,81 @@
+DRV1_A7_MUTATE_POSTHOC_M2b.lean:52:20: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+DRV1_A7_MUTATE_POSTHOC_M2b.lean:72:4: error: Type mismatch
+  ContinuousOn.sub (Continuous.continuousOn ?m.301)
+    (ContinuousOn.mul hρ (Continuous.continuousOn (ContDiff.continuous hΦ)))
+has type
+  ContinuousOn (?m.299 - ρ * Φ) (closure U)
+but is expected to have type
+  ContinuousOn
+    (fun x => -(1 / (8 * Real.pi * G)) * (2 * ∑ i, pdi Φ i x * pdi ψ i x - a0 ^ 2 * Q (gsq ψ x / a0 ^ 2)) + ρ x * Φ x)
+    (closure U)
+DRV1_A7_MUTATE_POSTHOC_M2b.lean:76:14: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+DRV1_A7_MUTATE_POSTHOC_M2b.lean:80:69: error: unsolved goals
+case e_f
+n : ℕ
+G a0 : ℝ
+Q : ℝ → ℝ
+ρ Φ ψ η : (Fin (n + 1) → ℝ) → ℝ
+U V : Set (Fin (n + 1) → ℝ)
+hUb : Bornology.IsBounded U
+hQ : Continuous Q
+hρ : ContinuousOn ρ (closure U)
+hΦ : ContDiff ℝ 1 Φ
+hψ : ContDiff ℝ 1 ψ
+hV : IsOpen V
+hUV : U ⊆ V
+hJ : ∀ (i : Fin (n + 1)), ContDiffOn ℝ 1 (pdi ψ i) V
+hη : IsTestU U η
+hΦd : Differentiable ℝ Φ
+hηd : Differentiable ℝ η
+hgΦ : ∀ (i : Fin (n + 1)), Continuous (pdi Φ i)
+hgψ : ∀ (i : Fin (n + 1)), Continuous (pdi ψ i)
+hgη : ∀ (i : Fin (n + 1)), Continuous (pdi η i)
+hηc : Continuous η
+B : (Fin (n + 1) → ℝ) → ℝ := fun x => -(1 / (4 * Real.pi * G)) * ∑ i, pdi ψ i x * pdi η i x - ρ x * η x
+hB : B = fun x => -(1 / (4 * Real.pi * G)) * ∑ i, pdi ψ i x * pdi η i x - ρ x * η x
+iA : IntegrableOn (biL G a0 Q ρ Φ ψ) U volume
+iS : IntegrableOn (fun x => ∑ i, pdi ψ i x * pdi η i x) U volume
+iR : IntegrableOn (fun x => ρ x * η x) U volume
+iB : IntegrableOn B U volume
+t : ℝ
+x : Fin (n + 1) → ℝ
+hc : ∑ i, pdi η i x * pdi ψ i x = ∑ i, pdi ψ i x * pdi η i x
+⊢ -((∑ x_1, pdi Φ x_1 x * pdi ψ x_1 x) * G⁻¹ * 8) - (t * ∑ x_1, pdi ψ x_1 x * pdi η x_1 x) * G⁻¹ * 8 +
+          t * Real.pi * ρ x * η x * 32 +
+        a0 ^ 2 * Q (gsq ψ x * a0⁻¹ ^ 2) * G⁻¹ * 4 +
+      Real.pi * ρ x * Φ x * 32 =
+    -((∑ x_1, pdi Φ x_1 x * pdi ψ x_1 x) * G⁻¹ * 8) - (t * ∑ x_1, pdi ψ x_1 x * pdi η x_1 x) * G⁻¹ * 8 -
+          t * Real.pi * ρ x * η x * 32 +
+        a0 ^ 2 * Q (gsq ψ x * a0⁻¹ ^ 2) * G⁻¹ * 4 +
+      Real.pi * ρ x * Φ x * 32
+DRV1_A7_MUTATE_POSTHOC_M2b.lean:150:29: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+DRV1_A7_MUTATE_POSTHOC_M2b.lean:153:27: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+DRV1_A7_MUTATE_POSTHOC_M2b.lean:183:15: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+DRV1_A7_MUTATE_POSTHOC_M2b.lean:294:24: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'DRV1M.BP.ionU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.continuous_gsq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.varPhi' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.BP.varPsi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.divV_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.statPhi_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.BP.statPsi_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.bipotential_EL' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.BP.Qd_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.Qe_hasDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.Qd_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.gsq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.psiFlux_eq_qumond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.qumond_EL' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DRV1M.BP.spherical_qumond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.BP.spherical_qumond_law' depends on axioms: [propext, Classical.choice, Quot.sound]
