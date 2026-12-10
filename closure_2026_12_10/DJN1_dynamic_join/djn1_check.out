@@ -1,0 +1,22 @@
+# DJN1 sympy cross-check. sympy 1.13.1
+# Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+# convention: sympy euler_equations lhs = dL/df - D_i dL/df_i + D_ij dL/df_ij (same as DJN1.lean ELth / ELP / ELPhi)
+EL_rho (second-order form) = -K*rho(t, x)/mu**2 - Phi(t, x) - Derivative(theta(t, x), t) - Derivative(theta(t, x), x)**2/2
+  minus the DJN1 form: 0
+  first-order form minus second-order form: 0
+EL_P (second-order form) = Derivative(Phi(t, x), x) - Derivative(W(P(t, x)), P(t, x)) + Derivative(theta(t, x), x)*Derivative(theta(t, x), (x, 2)) + Derivative(theta(t, x), t, x)
+  minus the DJN1 form: 0
+  first-order form minus second-order form: 0
+EL_Phi (second-order form) = -rho(t, x) - rho_b(t, x) - Derivative(P(t, x), x) + Derivative(Phi(t, x), (x, 2))/(4*pi*G)
+  minus the DJN1 form: 0
+  first-order form minus second-order form: 0
+EL_theta (second-order form) = rho(t, x)*Derivative(theta(t, x), (x, 2)) + Derivative(P(t, x), x)*Derivative(theta(t, x), (x, 2)) + Derivative(P(t, x), (x, 2))*Derivative(theta(t, x), x) + Derivative(rho(t, x), t) + Derivative(rho(t, x), x)*Derivative(theta(t, x), x) + Derivative(P(t, x), t, x)
+  minus the DJN1 form: 0
+  first-order form minus second-order form: 0
+L2 - L1 - d_x(P S) = 0
+D2: v_t + v v_x + Phi_x - S_x = 0
+D3: d_x(rho_shell) + (mu^2/K)(v_t + v v_x + Phi_x) = 0
+static: S = -c + phi(x) + Derivative(psi(x), x)**2/2  ; S - (E - c) = 0
+static: N + Ecal_planar = c*mu**2/K   (zero at the clock-rate normalisation c = 0)
+static EL_theta = (r_s(x) + Derivative(p(x), x))*Derivative(psi(x), (x, 2)) + (Derivative(p(x), (x, 2)) + Derivative(r_s(x), x))*Derivative(psi(x), x)   -> N psi' = const, i.e. psi' Ecal = -const: BHS1 w Ecal = C with Ecal = -N (c = 0)
+done
