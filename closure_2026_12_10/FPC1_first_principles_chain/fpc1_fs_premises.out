@@ -1,0 +1,50 @@
+# FPC1 A15 (FS): #print FPC1FS.StaticPremises (build_fs.sh)
+# Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+structure FPC1FS.StaticPremises : Type
+number of parameters: 0
+parents:
+  FPC1FS.StaticPremises.toFirstPrinciples : FPC1.FirstPrinciples
+fields:
+  FPC1.Core.G : ℝ
+  FPC1.Core.c : ℝ
+  FPC1.Core.H0 : ℝ
+  FPC1.Core.ΩΛ : ℝ
+  FPC1.Core.hG : 0 < self.G
+  FPC1.Core.hc : 0 < self.c
+  FPC1.Core.hH0 : 0 < self.H0
+  FPC1.Core.hΩΛ : 0 < self.ΩΛ
+  FPC1.Core.X : ℝ
+  FPC1.Core.X_nonneg : 0 ≤ self.X
+  FPC1.Core.Lstar : ℝ
+  FPC1.Core.Lstar_pos : 0 < self.Lstar
+  FPC1.Core.footing : DRV1.Footing
+  FPC1.Core.a0 : ℝ
+  FPC1.Core.a0_pos : 0 < self.a0
+  FPC1.Core.μq : ℝ → ℝ
+  FPC1.Core.Fq : ℝ → ℝ
+  FPC1.Core.Fq_cont : ContinuousOn self.Fq (Ici 0)
+  FPC1.Core.Fq_zero : self.Fq 0 = 0
+  FPC1.Core.Fq_deriv : ∀ (s : ℝ), 0 < s → HasDerivAt self.Fq (self.μq √s) s
+  FPC1.Core.cap : FPC1.CapPrinciple self.μq self.a0
+  FPC1.FirstPrinciples.X_measured : self.X = 541 / 100
+  FPC1.FirstPrinciples.vac : FPC1.VacuumSourced self.a0 self.G (FPC1.rhoFoot self.G self.H0 self.ΩΛ self.footing) self.c
+  FPC1FS.StaticPremises.ρ : ℝ → ℝ
+  FPC1FS.StaticPremises.ρ_cont : Continuous self.ρ
+  FPC1FS.StaticPremises.ρ_nonneg : ∀ (s : ℝ), 0 ≤ s → 0 ≤ self.ρ s
+  FPC1FS.StaticPremises.ρ_supp : FPC1A9.SuppAtZero self.ρ
+  FPC1FS.StaticPremises.C : ℝ
+  FPC1FS.StaticPremises.Λ : ℝ
+  FPC1FS.StaticPremises.dΦ : ℝ → ℝ
+  FPC1FS.StaticPremises.noSlip : FPC1.P12NoSlip (deriv (FPC1A9.phiOf self.a0 (4 * π * self.G) 0 self.ρ)) self.dΦ
+  FPC1FS.StaticPremises.m : ℝ
+  FPC1FS.StaticPremises.m_pos : 0 < self.m
+  FPC1FS.StaticPremises.m_lt_one : self.m < 1
+  FPC1FS.StaticPremises.clock : FPC1A6.Fld
+  FPC1FS.StaticPremises.clock_smooth : FPC1A6.SmF self.clock
+constructor:
+  FPC1FS.StaticPremises.mk (toFirstPrinciples : FPC1.FirstPrinciples) (ρ : ℝ → ℝ) (ρ_cont : Continuous ρ)
+    (ρ_nonneg : ∀ (s : ℝ), 0 ≤ s → 0 ≤ ρ s) (ρ_supp : FPC1A9.SuppAtZero ρ) (C Λ : ℝ) (dΦ : ℝ → ℝ)
+    (noSlip : FPC1.P12NoSlip (deriv (FPC1A9.phiOf toFirstPrinciples.a0 (4 * π * toFirstPrinciples.G) 0 ρ)) dΦ) (m : ℝ)
+    (m_pos : 0 < m) (m_lt_one : m < 1) (clock : FPC1A6.Fld) (clock_smooth : FPC1A6.SmF clock) : FPC1FS.StaticPremises
+field notation resolution order:
+  FPC1FS.StaticPremises, FPC1.FirstPrinciples, FPC1.Core
