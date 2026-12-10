@@ -109,7 +109,7 @@ def k0a(mut=None):
 def k0b(mut=None):
     a0 = C.A0["canonical"]; h = 0.3; Sig = 3e7                     # Msun/kpc^2 (30 Msun/pc^2): y spans ~0.3 -> deep
     bc0 = "dir0" if (mut or {}).get("dir0") else "sym"
-    g = C.Grid(dR=1.0, R_u=3.0, dz0=h / 40, fmax=3.0, fmax_z=400 * h, z_u=4 * h, growth=1.03, geom="cart", bcR="neu",
+    g = C.Grid(dR=1.0, R_u=3.0, dz0=h / 80, fmax=3.0, fmax_z=400 * h, z_u=4 * h, growth=1.03, geom="cart", bcR="neu",
                bcz="dir", bc0=bc0)
     rho = lambda R, z: Sig / (2 * h) * np.exp(-np.abs(z) / h)
     Mc = g.cell_mass(rho); zero = lambda R, z: np.zeros_like(np.asarray(R, float))
