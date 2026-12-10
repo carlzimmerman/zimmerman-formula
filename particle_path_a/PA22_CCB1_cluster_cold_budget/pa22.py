@@ -138,9 +138,11 @@ if MUT: profiles_stage()
 # =============================================================== the shell basis (VG13's projection, vectorised over shells)
 LAM = np.unique(np.r_[np.geomspace(1e-3, 60.0, 161), [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 1.0, 30.0]])
 NL = len(LAM); IDX_RC = np.searchsorted(GRID, RC); assert np.allclose(GRID[IDX_RC], RC)
-def ds_shells(r1, r2, d, chunk=6):
-    """signed miscentred DS at RC [Msun/pc^2 per kg] of uniform shells [r1_k, r2_k] (Mpc) of unit mass: VG13's
-    shell_ds_own, vectorised (same grid, same phi nodes, same trapezoid)."""
+def ds_shells(r1, r2, d, chunk=6, kind="uniform"):
+    """signed miscentred DS at RC [Msun/pc^2 per kg] of shells [r1_k, r2_k] (Mpc) of unit mass: VG13's
+    shell_ds_own, vectorised (same grid, same phi nodes, same trapezoid).  kind "uniform": constant density (VG13's
+    shell); kind "r2" (D4): density ~ r^-2 inside the shell, Sigma(R) = 2A/R [atan(l2/R) - atan(l1/R)],
+    l_i = sqrt(max(r_i^2 - R^2, 0)), A = M / (4 pi (r2 - r1))."""
     r1 = np.asarray(r1, float); r2 = np.asarray(r2, float); out = np.empty((len(r1), 8))
     if d > 1e-6:
         Rp = np.sqrt(GRID[:, None] ** 2 + d ** 2 + 2 * GRID[:, None] * d * np.cos(PHI[None, :])); Rp2 = Rp ** 2
@@ -150,8 +152,13 @@ def ds_shells(r1, r2, d, chunk=6):
         b1 = r1[a:a + chunk]; b2 = r2[a:a + chunk]
         C = 3.0 / (2 * math.pi * ((b2 * MPC) ** 3 - (b1 * MPC) ** 3))
         S = np.empty((len(b1), len(GRID)))
+        if kind == "r2": Rp = np.sqrt(Rp2)
         for j in range(len(b1)):
-            sg = (np.sqrt(np.maximum(b2[j] ** 2 - Rp2, 0.0)) - np.sqrt(np.maximum(b1[j] ** 2 - Rp2, 0.0))) * MPC * C[j]
+            if kind == "r2":
+                Aj = 1.0 / (4 * math.pi * (b2[j] - b1[j]) * MPC)
+                sg = 2 * Aj / (Rp * MPC) * (np.arctan(np.sqrt(np.maximum(b2[j] ** 2 - Rp2, 0.0)) / Rp) - np.arctan(np.sqrt(np.maximum(b1[j] ** 2 - Rp2, 0.0)) / Rp))
+            else:
+                sg = (np.sqrt(np.maximum(b2[j] ** 2 - Rp2, 0.0)) - np.sqrt(np.maximum(b1[j] ** 2 - Rp2, 0.0))) * MPC * C[j]
             S[j] = (sg * WPHI[None, :]).sum(1) / math.pi if d > 1e-6 else sg[:, 0]
         y = S * GRID[None, :]
         c0 = 0.5 * S[:, :1] * GRID[0] ** 2
@@ -165,6 +172,10 @@ tru = shell_ds_exact(RC, 1.0, 3.0, 1.0) / KG_PC2; mine0 = ds_shells([1.0], [3.0]
 own3 = shell_ds_own(1.0, 3.0, 1.0, 0.3) / KG_PC2; mine3 = ds_shells([1.0], [3.0], 0.3)[0]
 e0 = float(np.max(np.abs(mine0 - tru)) / np.max(np.abs(tru))); e3 = float(np.max(np.abs(mine3 - own3)) / np.max(np.abs(own3)))
 chk("K1i_planted_shell_d0_vs_analytic", e0 <= 1e-4, rel=e0); chk("K1i_planted_shell_d0.3_vs_VG13_own", e3 <= 1e-4, rel=e3)
+# D4: the r^-2 shells on an exact SIS (rho ~ r^-2 to 1000 Mpc, M1 = 1e14 Msun inside 1 Mpc): DS = pi A / R = M1 / (4 R x 1 Mpc)
+rn_ = np.geomspace(1e-4, 1000.0, 200); Ms_ = 1e14 * MSUN * rn_; dms_ = np.diff(np.r_[0.0, Ms_])
+sis = dms_ @ ds_shells(np.r_[0.0, rn_[:-1]], rn_, 0.0, kind="r2"); sis_t = 1e14 * MSUN / (4 * RC * MPC * MPC) / KG_PC2
+es = float(np.max(np.abs(sis / sis_t - 1))); chk("K1i_r2_shells_exact_SIS", es <= 1e-3, max_rel=es)
 save()
 
 def s1_nodes(rw):
@@ -179,11 +190,11 @@ def basis(hk):
     t = time.time()
     for i in range(NCL):
         rw = CL[hk][i]; rta, d = rw["rta"], rw["d"]
-        r = LAM * rta; BL[i] = ds_shells(np.r_[0.0, r[:-1]], r, d).T
-        for nn, tgt in ((121, S1), (241, S1f)):
-            if nn == 241 and i not in SETS["M3"][:6]: continue
+        r = LAM * rta; BL[i] = ds_shells(np.r_[0.0, r[:-1]], r, d, kind="r2").T
+        for nn, tgt in ((241, S1), (481, S1f)):
+            if nn == 481 and i not in SETS["M3"][:6]: continue
             rn = s1_nodes(rw)(nn); Mn = np.interp(rn, RG, rw["Ms1"]); dm = np.diff(np.r_[0.0, Mn])
-            tgt[i] = dm @ ds_shells(np.r_[0.0, rn[:-1]], rn, d)
+            tgt[i] = dm @ ds_shells(np.r_[0.0, rn[:-1]], rn, d, kind="r2")
         if i % 25 == 0:
             P(f"  basis [{hk}] cluster {i}/{NCL}  [{time.time() - t:.0f} s]"); watchdog("basis")
     np.savez(p, LAM=LAM, BL=BL, S1=S1, S1fine=S1f)
@@ -193,7 +204,7 @@ for f, hk in FOOT.items():
     BAS[hk] = basis(hk)
     BL, S1o, S1f = BAS[hk]; ok = ~np.isnan(S1f[:, 0])
     rel = float(np.max(np.abs(S1f[ok][:, OUTJ + MIDJ] / S1o[ok][:, OUTJ + MIDJ] - 1)))
-    chk(f"K_S1_shell_resolution|{f}", rel <= 1e-3, max_rel_121_vs_241_bins3to7=rel, clusters=int(ok.sum()))
+    chk(f"K_S1_shell_resolution|{f}", rel <= 1e-3, max_rel_241_vs_481_bins3to7=rel, clusters=int(ok.sum()))
     P(f"  [{f}] basis ready  [{time.time() - T0:.0f} s]")
 save()
 
@@ -246,12 +257,10 @@ REFV = {"canonical": (0.390, 2.008716), "alt": (0.350, 1.962479)}
 i1, i2, i3 = (int(np.argmin(np.abs(LAM - x))) for x in (0.1, 0.3, 1.0))
 assert np.allclose(LAM[[i1, i2, i3]], [0.1, 0.3, 1.0])
 for f, hk in FOOT.items():
-    A_, zr = REFV[f]; BL = BAS[hk][0]; v = np.zeros(NL)
-    vol = LAM ** 3 - np.r_[0.0, LAM[:-1]] ** 3
-    lob = (np.arange(NL) > i1) & (np.arange(NL) <= i2); dfc = (np.arange(NL) > i2) & (np.arange(NL) <= i3)
-    v[lob] = vol[lob] / vol[lob].sum(); v[dfc] = -vol[dfc] / vol[dfc].sum()
-    Mb = np.array([CL[hk][i]["Mb"] for i in range(NCL)])
-    U = CHG * Mb[:, None] * np.einsum("ijk,k->ij", BL, v)
+    A_, zr = REFV[f]; U = np.zeros((NCL, 8))
+    for i in SETS["M3"]:                                          # uniform shells (VG13's), not the r^-2 basis
+        rw = CL[hk][i]; t = rw["rta"]; q = ds_shells([0.1 * t, 0.3 * t], [0.3 * t, 1.0 * t], rw["d"], kind="uniform")
+        U[i] = CHG * rw["Mb"] * (q[0] - q[1])
     z = Zcell(hk, "G-OUT-M3", rel_band(hk, U, SETS["M3"], OUTJ), A_)
     chk(f"K0b_VG13_own_mis_e2|{f}", abs(z - zr) <= 2e-3, Z=z, ref=zr, d=z - zr)
 save()
@@ -272,6 +281,16 @@ P("  " + zline(G13P))
 for f in G13P:
     P(f"  [{f}] per-bin rel (M3, bins 0-7): " + " ".join(f"{x:+.3f}" for x in G13P[f]["M3_per_bin_rel"]))
     P(f"  [{f}] " + "  ".join(f"{k} {v['Z0']:+.2f}->{v['Z']:+.2f}{' (PROXY)' if v['proxy'] else ''}" for k, v in G13P[f].items() if k.startswith("G-")))
+# D4: the medium basis resolution (doubled lambda nodes, r^-2 shells, 6 M3 clusters, primary profile)
+LAM2 = np.unique(np.r_[np.geomspace(1e-3, 60.0, 321), [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 1.0, 30.0]])
+Ep = E_of(PROF["primary"]["m"])
+for f, hk in FOOT.items():
+    mx = 0.0
+    for i in SETS["M3"][:6]:
+        rw = CL[hk][i]; a = rw["rta"] * LAM2; ev = Ep(LAM2); dmm = np.diff(np.r_[0.0, ev]); dmm[LAM2 > LAMMAX + 1e-12] = 0.0
+        fine = dmm @ ds_shells(np.r_[0.0, a[:-1]], a, rw["d"], kind="r2"); coarse = BAS[hk][0][i] @ dm_p
+        mx = max(mx, float(np.max(np.abs(fine[3:] / coarse[3:] - 1))))
+    chk(f"K_medium_basis_resolution|{f}", mx <= 1e-3, max_rel_161_vs_321_bins3to7=mx)
 # K1 (iv) mean-subtraction convergence
 g60 = grade13(shell_masses(E_of(PROF["primary"]["m"]), lam_max=60.0), full=False)
 for f in FOOT:

@@ -44,3 +44,24 @@ limit is checked (K1 iii). The difference is 0.03 % of the mean term.
 E7 does not state how far the galaxy medium runs. The harness evaluates M(r) at radii far beyond x_ta (neighbour
 terms), so the excess E(lambda) is held at its lambda = 30 value beyond 30 r_ta, the same truncation as the clusters'
 lambda_max.
+
+## D4 (PRE-RESULT, 2026-12-10, before any graded number): r^-2 shells in the bases
+
+The first graded run built the S1 basis with VG13's constant-density shells on 121 nodes. Its own resolution check
+(121 against 241 nodes, 6 M3 clusters; a check I added, not one of the frozen controls) read 0.49 % at bins 3-7
+against my 1e-3 line. Constant-density shells approximate an r^-2 to r^-3 profile poorly where a shell is tangent to
+the line of sight at R. The run was stopped during the basis, before any profile was loaded or any band, Z or budget
+was printed; its partial basis was deleted.
+
+Fix: both bases (the medium's lambda shells and S1's shells) use shells whose density goes as r^-2 inside each shell,
+with the shell's mass fixed. Their Sigma is closed-form, Sigma(R) = 2A/R [atan(l2/R) - atan(l1/R)],
+l_i = sqrt(max(r_i^2 - R^2, 0)), A = M / (4 pi (r2 - r1)). The rest of VG13's route is unchanged (same grid, same phi
+nodes, same trapezoid, read at RC). Added checks:
+- the r^-2 shells reproduce an exact SIS (DS = pi A / R) to 1e-3;
+- S1 on 241 nodes against 481 nodes, 1e-3 at bins 3-7;
+- the medium basis on 161 against 321 lambda nodes, 1e-3.
+
+The frozen K1 (i) (the planted uniform shell against VG13's analytic and own shells) and K0 (b) (VG13's uniform (e2)
+shells) still run with uniform shells. A timing trial on three M3 clusters, before the relaunch:
+- uniform shells, 121 / 241 nodes against r^-2 at 481: 0.2-0.3 % / 0.03-0.08 %;
+- r^-2 shells, 121 / 241 nodes against r^-2 at 481: 0.03-0.08 % / 0.006-0.011 %.
