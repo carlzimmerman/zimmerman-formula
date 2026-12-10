@@ -1,0 +1,96 @@
+# FPC1 — form B end to end, from labelled principles plus measured data
+
+Lane FPC1, 2026-12-10. Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word.
+kappa = 1/2, 5.41 and L* stay FITTED on the gate card. Footings (canonical / alt) are never pooled. The cold
+component is cold dark energy.
+
+Lean file: `FPC1.lean` (namespace FPC1; imports `DRV1.Spine`, `DRV1.Rules` only). 22 theorems and 3 definitions with
+proof content; `#print axioms` on all 25 lists propext, Classical.choice, Quot.sound only (`fpc1_axioms.out`). No
+`sorry`, no `axiom`, no `native_decide`.
+
+## The chain
+
+Each link: what it starts from, the theorem that proves the step, and what it gives.
+
+1. **Cap principle (POSTULATE)**: the field's excess over Newton, g_d = g - g_N, adds in inverse with the scale,
+   1/g_d = 1/g + 1/a0 (RSM1's rigid-span reading). `FPC1.T1_cap_iff_law`: this is equivalent to rule 4's law
+   g_N = g^2/(a0 + g). `T1_cap_below`: g_d < a0. `T1_cap_product`: g g_d = a0 g_N. `T1_cap_nu`: g = nu(g_N/a0) g_N
+   with DRV1's nu(y) = 1/2 + sqrt(1/4 + 1/y) (through `DRV1.law_iff_nu`).
+2. **AQUAL class (POSTULATE) + cap**: any response mu_q with flux mu_q(g/a0) g that obeys the cap for every g > 0.
+   `FPC1.T2_mu_forced`: mu_q(x) = x/(1 + x) = `DRV1.muB` for all x > 0. `muB_cap`: muB obeys the cap (not vacuous).
+3. **AQUAL Lagrangian**: any F_q continuous on [0, inf) with F_q(0) = 0 and F_q'(s) = mu_q(sqrt s) on (0, inf).
+   `FPC1.T3_F_forced` (equal derivatives, the mean value theorem on [0, s]) and `T3_F_forced_by_cap` (with link 2):
+   F_q = `DRV1.F` = s - 2 sqrt s + 2 log(1 + sqrt s) on [0, inf). So DRV1's P1 ("the form of F is a choice") is
+   replaced by: AQUAL class + cap principle, and then F is unique. `F_zero`, `F_continuous` supply F's own value and
+   continuity at 0.
+4. **Vacuum principle (POSTULATE; KFP1's premise A, same definition)**: a length L > 0 with G rho L = c^2 / L (the
+   vacuum's field over one steradian) and c^2 = 2 a0 L. `FPC1.T4_kappa_half`: a0 = (1/2) c sqrt(G rho), i.e.
+   kappa = 1/2 from the vacuum postulate. `T4_converse` and `T4_iff`: the principle holds at
+   a0 = kappa c sqrt(G rho) iff kappa = 1/2. It is exactly as strong as the number (KFP1 `T6_premise_iff_half`, KME1).
+5. **Footing (POSTULATE P7) + data**: rho = Omega_L rho_crit (canonical) or rho_crit (alt), with DRV1's
+   `rhoCrit G H0` (`FPC1.rhoFoot`). One footing per instance.
+6. **The structure** `FPC1.FirstPrinciples` (= `Core` + `X_measured` + `vac`). `FirstPrinciples.toFormB` builds
+   `DRV1.FormB` with kappa := 1/2; `FirstPrinciples.a0_eq`: the principles' a0 IS DRV1's a0 on the same footing.
+   `mu_forced`, `F_forced`: links 2 and 3 for the theory's own response and Lagrangian.
+7. **One static spherical system (P2-P4)** with the response left open (`FPC1.CapSphere`: DRV1's `StaticSphere`
+   with mu_q in place of muB). `CapSphere.toStatic`: once link 2 holds it is a `DRV1.StaticSphere`. P2 itself is a
+   theorem of the action in spherical symmetry and on bounded open regions (ELV1 `radial_stationary_iff`,
+   `EL_of_stationary`, `D3.formB_stationaryU_iff`).
+8. **The chain** `FPC1.T6_chain` (from FirstPrinciples + CapSphere + `DRV1.Background`), by DRV1's own theorems,
+   unweakened:
+   - (0) mu and F forced (links 2, 3);
+   - (1) the law, nu form (`StaticSphere.law`) and (2) rule-4 form (`StaticSphere.law_rule4`);
+   - (3) Newtonian limit 0 <= g - g_N <= a0 (`StaticSphere.newton_limit`);
+   - (4) deep form g = [nu(y) sqrt y] sqrt(g_N a0) (`StaticSphere.deep`);
+   - (5) BTFR limit v^4 -> G M a0 (`FormB.btfr_limit`, carried to the principles' a0 by `a0_eq`);
+   - (6) phantom mass derivative and rho_ph >= 0 (`StaticSphere.phantom`);
+   - (7) a0's closed value on the chosen footing: alt a0 = c H0 / Z, canonical a0 = sqrt(Omega_L) c H0 / Z, with
+     Z = 2 sqrt(8 pi/3) in (5.7888, 5.7889) (`FormB.a0_alt_value`, `a0_canonical_value`, `Z_bounds`);
+   - (8) the conserved charge dilutes as a^-3 (`Background.dust`, P9);
+   - (9) H^2/H0^2 = (1 + X) Omega_b a^-3 + Omega_L, the Omega_m share (`Background.expansion`, P10);
+   - (10) the screen with the measured L*: Newton inside, the law outside (`P14Screen.newton_inside`, `law_outside`).
+9. **Consistency** `FPC1.T6_consistent`: on each footing there is a FirstPrinciples (placeholder numbers, not data)
+   with a CapSphere (DRV1's point mass) and a Background (de Sitter). The premises are not vacuous.
+10. **Independence** `FPC1.T7a_kappa_free`: for every kappa' > 0 and either footing there is a model of everything
+    except the vacuum principle (X = 5.41 kept, cap, AQUAL, sphere, background) with a0 = kappa' c sqrt(G rho); in it
+    the vacuum principle holds iff kappa' = 1/2. `T7b_X_Lstar_free`: with `X_measured` dropped, every X' >= 0 and
+    every L' > 0 satisfy all the principles, the vacuum principle included. Nothing else in the chain fixes kappa,
+    X or L*.
+
+Not in T6: lensing (P12's no-slip hypothesis is a per-call premise of `StaticSphere.lensing`, not a structure field;
+it instantiates trivially but adds a postulate the frozen list did not name), rule 5's hot baryon fraction (P15),
+rule 6's joint (P16), the solar-system PN rows (P13). They stand in DRV1 as before.
+
+## Inputs
+
+| input | kind | where |
+|---|---|---|
+| cap principle, 1/g_d = 1/g + 1/a0 | POSTULATE | `Core.cap` (`CapPrinciple`) |
+| AQUAL class: flux mu_q(g/a0) g, F_q'(s) = mu_q(sqrt s), F_q continuous on [0, inf), F_q(0) = 0 | POSTULATE | `Core.μq`, `Fq`, `Fq_cont`, `Fq_zero`, `Fq_deriv` |
+| vacuum principle (one steradian; c^2 = 2 a0 L) | POSTULATE (equivalent to kappa = 1/2) | `FirstPrinciples.vac` |
+| footing (canonical / alt), never pooled | POSTULATE (P7) | `Core.footing` |
+| P2 Euler-Lagrange (theorem of the action on spheres and bounded regions), P3 matter, P4 regularity | POSTULATE (P3, P4) | `CapSphere` fields |
+| P9 conserved charge, P10 Friedmann | POSTULATE | `DRV1.Background` fields |
+| P14 screen (radius key) | POSTULATE (form from the action's stiffness term, SKY1; key not in the action) | `FirstPrinciples.screen` |
+| G | measured data | `Core.G` |
+| c | measured data | `Core.c` |
+| H0 | measured data | `Core.H0` |
+| Omega_L | measured data | `Core.ΩΛ` |
+| X = 5.41 | measured initial condition | `FirstPrinciples.X_measured` |
+| L* | measured coupling | `Core.Lstar` |
+
+## What is not derived
+
+- (i) The vacuum principle is a postulate, and it is exactly equivalent to kappa = 1/2 (`T4_iff`, `T7a_kappa_free`;
+  KFP1 T6; KME1). kappa = 1/2 is a consequence of a labelled postulate, not of the action. It stays FITTED on the
+  gate card.
+- (ii) X = 5.41 is a measured initial condition. Carl's decision (2026-12-10) reads 5.41 as free; G0b is recorded
+  NO-GO (PROVEN). `T7b_X_Lstar_free` shows nothing in the chain fixes it.
+- (iii) L* is a measured coupling. SKY1: the screen's form comes from the action's stiffness term; LSM1 and MCM1: no
+  mechanism fixes its value. `T7b_X_Lstar_free` shows nothing in the chain fixes it.
+- (iv) Rules 5 and 6 (P15, P16) are not consequences of the action and are not in this chain.
+- (v) The cap principle and the AQUAL class are postulates too: FPC1 moves the choice from "this F" to "this cap",
+  which is one line of algebra away from the law itself (`T1_cap_iff_law` is an iff). The law's form is a theorem of
+  the cap principle, not of anything deeper.
+- (vi) DRV1's five OPEN rows (S2b, S10c-disc, S12d, S13d, S14b) are worked by other lanes (SOB1, DRV1 A10) and are
+  not touched here.

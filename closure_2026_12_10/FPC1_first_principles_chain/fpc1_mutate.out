@@ -1,0 +1,64 @@
+=== M1 ===
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+mutate/FPC1_MUTATE_M1.lean:8:51: error: unsolved goals
+g a0 gN : ℝ
+hg : 0 < g
+ha : 0 < a0
+hd : 0 < g - gN
+h : 1 / (g - gN) = 1 / g + 2 / a0
+hag : 0 < a0 + g
+⊢ a0 * a0⁻¹ * g⁻¹ + g * a0⁻¹ * g⁻¹ * 2 = a0 * a0⁻¹ * g⁻¹ + g * a0⁻¹ * g⁻¹
+exit 1
+=== M2 ===
+mutate/FPC1_MUTATE_M2.lean:13:53: error: linarith failed to find a contradiction
+case h1
+a G ρ c : ℝ
+hc : 0 < c
+hG : 0 < G
+hρ : 0 < ρ
+L : ℝ
+hF : c ^ 2 = 2 * a * L
+hL : 0 < L
+hP : 4 * Real.pi * (G * ρ * L) * L = c ^ 2
+q : ℝ := √(G * ρ)
+hq : q = √(G * ρ)
+hq0 : 0 < q
+hq2 : q ^ 2 = G * ρ
+a✝ : G * ρ * L ^ 2 < c ^ 2
+⊢ False
+failed
+exit 1
+=== M3 ===
+mutate/FPC1_MUTATE_M3.lean:29:32: error: linarith failed to find a contradiction
+case h2
+Fq : ℝ → ℝ
+hc : ContinuousOn Fq (Ici 0)
+h0 : Fq 0 = 1
+hd : ∀ (s : ℝ), 0 < s → HasDerivAt Fq (muB √s) s
+s : ℝ
+hs✝ : 0 ≤ s
+hs : 0 < s
+hcont : ContinuousOn (fun t => Fq t - F t) (Icc 0 s)
+hder : ∀ t ∈ Ioo 0 s, HasDerivAt (fun t => Fq t - F t) 0 t
+c : ℝ
+left✝ : c ∈ Ioo 0 s
+hc' : 0 = (Fq s - F s - (Fq 0 - F 0)) / (s - 0)
+hsne : s - 0 ≠ 0
+this : Fq s - F s - (1 - 0) = 0
+a✝ : F s < Fq s
+⊢ False
+failed
+mutate/FPC1_MUTATE_M3.lean:30:2: error: unsolved goals
+case inr
+Fq : ℝ → ℝ
+hc : ContinuousOn Fq (Ici 0)
+h0 : Fq 0 = 1
+hd : ∀ (s : ℝ), 0 < s → HasDerivAt Fq (muB √s) s
+hs : 0 ≤ 0
+⊢ 1 = 0
+exit 1
