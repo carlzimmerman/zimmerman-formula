@@ -55,3 +55,19 @@ Free disk kept falling below the D2 line (31 GB at 21:25 UTC, 30 GB after). The 
 parent session's instruction the free-disk line is lowered to **15 GB**. This is the free-disk line only: memory and
 swap lines, the search, every grader and every word are unchanged. The D2 watchdog is stopped and `watch_pid.sh` is
 re-attached to the same process id with line 15 GB.
+
+## D4 (watchdog stall; written before any word was read; the run had printed only generation lines)
+
+At 00:04 UTC the D3 watchdog paused the run because swap used had grown by more than 2 GB over its value at attach
+(4613 MB -> 6577 MB, pressure from outside the lane while free memory fell to 17 %). Swap used does not shrink when
+pressure ends (10.3 GB at 01:34 UTC, with free memory back at 80 %), so that line could never clear and the run sat
+stopped for about 1.5 h. Fix: the watchdog is restarted with its swap baseline taken anew (the same +2 GB growth rule
+from the new baseline; memory line 20 % and disk line 15 GB unchanged), and it now stops and resumes the child
+`caffeinate` together with the search process. Nothing graded changes.
+
+**Wall guard:** the per-footing wall line (3.5 h) is read from the clock, so stopped time counts against it. The
+canonical footing's line falls at about 17,500 s after the job start; the stall ran from about 13,300 s to 18,500 s, so
+on resume the canonical footing ends after its current generation (run 2 at generation 40+ of 60): **canonical = 1
+full run + 1 partial run of the 4 planned**. The alt footing and the null populations start fresh with their own
+clocks. The record states runs completed per footing; the shortfall weakens a NO MEMBER BEATS reading, not a beating
+member's grade.
