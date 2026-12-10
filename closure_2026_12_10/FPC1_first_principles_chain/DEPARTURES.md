@@ -68,3 +68,17 @@ to the host field); the per-direction factorisation and the planar kernel are ex
   `f_ge`, `tail_antitone`, `yk_hasDerivAt`, `ykp_hasDerivAt`, `up_hasDerivAt`, `deriv_u`, `gx_inner_value`) and the
   wiring `chainYukawa`, `chain_screen_yukawa`. Record mismatch flagged, not resolved: SSG1's hedgehog G M/(nu L*^2)
   against G M/L*^2 here and in SKY1/C6.
+
+## Addendum A3 (2026-12-10)
+
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word.
+- DA3-1: `FPC1_A3.lean` is standalone (targeted Mathlib imports, no lane imports); FPC1 A2's lam^2 and chi0 are
+  restated as defs (`lamSq`, `chi0`) rather than imported, so `A2_inner_is_Y` re-proves A2's chi0/(2 lam^2) = 1/L^2
+  in its own variables.
+- DA3-2: the 1/k^4 <-> -r/(8 pi) Fourier step (a large-q kernel c/q^2 gives a constant hedgehog G M c/(2 L*^2)) is
+  not certified; `hedgehogOf` encodes it as a definition and `quartic_green_radial` checks only its radial form.
+- DA3-3: `psi_q0` carries the extra hypothesis m < 1 (needed for 1 - m != 0); extras beyond the frozen list:
+  `chi_q0`, `psi_q0`, `psi_perp_le_par`, `boost_reading_lt_Y`, `boost_reading_lt_printed`, helper `den_pos`,
+  `q2_kernel`.
+- DA3-4: the numerical check read SSG1's committed json (`scales_0.5`) with a few lines of arithmetic; no script was
+  committed and no solver was run. The A2 flag ("SSG1's hedgehog G M/(nu L*^2) ... not resolved") is resolved by A3.

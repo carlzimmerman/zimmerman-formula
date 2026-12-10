@@ -152,3 +152,16 @@ Link 8 (10), the screen, now reads:
 
 The P14 row in the inputs table is unchanged in kind (POSTULATE for the key / radius form, FITTED for L*); its form
 column now points to `FPC1_A2.lean` besides SKY1.
+
+## Addendum A3 (2026-12-10): SSG1's star hedgehog reconciled
+
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. Criteria `FROZEN_CRITERIA_A3.md`;
+full text `RESOLUTION_SSG1_A3.md`; Lean `FPC1_A3.lean` (standalone, 17 theorems, axioms propext / Classical.choice /
+Quot.sound only, 0 sorryAx; MUTATE A3-M1 fails, exit 1).
+
+**SAME QUANTITY, DIFFERENT VARIABLES.** SSG1's G M/(nu L*^2) is the hedgehog of the auxiliary field grad psi, with
+SSG1's "nu" = the kernel slope m (m_par = 1/(1+x0)^2 for its bound), not the law's boost. The G M/L*^2 of SKY1, A2's
+Y4 and QX17C / C6P is the phantom's own field Y. Since Y = m grad phi in the linear regime, hedgehog_Y = m x
+hedgehog_psi (`map_Y_eq_m_psi`); SSG1's printed `hedgehog_over_x0` is G M/(m_par L*^2)/x0 in all 16 rows
+(`ssg1_printed_is_psi_par`). Link 8's inner value G M/L*^2 (A2 `gx_inner_limit`) stands for the observable excess; no
+graded number on the record used the wrong one; no erratum candidate.
