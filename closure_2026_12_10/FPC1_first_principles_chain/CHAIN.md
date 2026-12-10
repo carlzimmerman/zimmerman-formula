@@ -94,3 +94,30 @@ rule 6's joint (P16), the solar-system PN rows (P13). They stand in DRV1 as befo
   the cap principle, not of anything deeper.
 - (vi) DRV1's five OPEN rows (S2b, S10c-disc, S12d, S13d, S14b) are worked by other lanes (SOB1, DRV1 A10) and are
   not touched here.
+
+## Addendum A1 — the cosmology postulates from Einstein's equation, and the whole card
+
+Addendum A1, 2026-12-10 (FROZEN_CRITERIA_A1.md, RESULT_A1.md). Carl's decision (2026-12-10). Information only; adopts
+nothing; changes no gate word. kappa = 1/2, 5.41 and L* stay FITTED. Lean file `FPC1_A1.lean` (imports `FPC1`,
+`ELV1.Bianchi`); 13 theorems + 1 definition, axioms propext / Classical.choice / Quot.sound only, 0 sorryAx.
+
+Postulates that became theorems, and from what:
+- **P10 Friedmann**: from Einstein's equation on flat FRW in ELV1's form (`Gup = 8 pi G * TT`, G^00 = 3 (a'/a)^2 from
+  ELV1's computed Einstein tensor): `friedmann_of_einstein`, `EinsteinFRW.friedmann`.
+- **P8 rho_Lambda constant**: from Einstein's equation + ELV1's flat-FRW contracted Bianchi identity + the separate
+  conservation of the non-Lambda sector (`lambda_const_of_einstein`): `EinsteinFRW.rhoL_const`, `rhoL_deriv_zero`.
+- **a0 constant in time** (canonical tie on rho_Lambda): `EinsteinFRW.a0_const` (ELV1 `a0_const_of_einstein`).
+- **P9's ODE** n' = -3 (a'/a) n: from the covariant conservation of the non-Lambda sector (ELV1 `conservation_iff`):
+  `EinsteinFRW.conserved`.
+- `EinsteinFRW.toBackground` builds DRV1's `Background` with every field proved; `EinsteinFRW.consistent` (de Sitter).
+- `T8_full_chain`: T6's whole conclusion through `toBackground`, plus lensing (under P12), rule 5 (P15, 100/641),
+  rule 6 (P16: join, continuity, monotonicity, counted once, v* falls), a0 in time (canonical; alt: rho_crit(H(t)) is
+  the total density), and the solar rows (P13: alpha1, alpha2, c_T). `T8_consistent`: the premises are satisfiable.
+- `null_slowness`: the weak-field null slowness is 1 - (Phi + Psi) within 20 (Phi^2 + Psi^2) for |Phi|, |Psi| <= 1/4.
+
+What stays a postulate: Einstein's equation with this content (`efe`); the separate conservation of the non-Lambda
+sector (covariant P9, `matter_conserved`); the clock sector's zero FRW stress (QX17B's identity
+`ac2q_frw_stress_zero`, cited; the clock's covariant stress tensor is NOT in Lean); P12 no slip; P13 the clock's map
+(and the Foster-Jacobson formulas, literature); P15 counted once; P16 the joint; the screen P14; the cap principle;
+the AQUAL class; the vacuum principle (equivalent to kappa = 1/2); the footing (P7) and, on canonical, the
+identification rho_Lambda(0) = Omega_L rho_crit(H0); Fermat's principle (literature).

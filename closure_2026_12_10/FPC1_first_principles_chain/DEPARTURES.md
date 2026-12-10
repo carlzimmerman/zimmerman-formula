@@ -17,3 +17,28 @@ Lane FPC1, 2026-12-10. Carl's decision (2026-12-10). Information only; adopts no
 - D5 (files): the MUTATE twins are three files under `mutate/` (`FPC1_MUTATE_M1/M2/M3.lean`) rather than one
   `FPC1_MUTATE.lean`, so one failure cannot mask another. M3's first draft failed also at a twin-construction
   artefact (a rewrite on a non-normalised derivative); fixed so each twin fails only at its false step.
+
+## Addendum A1
+
+Addendum A1, 2026-12-10 (FROZEN_CRITERIA_A1.md). Carl's decision (2026-12-10). Information only; adopts nothing;
+changes no gate word.
+
+- DA1-1 (EinsteinFRW fields): besides the frozen list, `G_pos` (k = 8 pi G must be nonzero for ELV1's
+  `conservation_of_einstein`), `X_nonneg` (to cancel 1 + X when the conserved charge's ODE is read off the non-Lambda
+  sector) and `a_zero` (normalisation, as in Background). rho_L is a function of time with derivative rho_L'; its
+  constancy is a theorem and `toBackground` sets Background's constant rho_L to rho_L(0).
+- DA1-2 (P9): Background's `conserved` follows from the named POSTULATE `matter_conserved` (covariant conservation of
+  the non-Lambda sector), not from Einstein's equation alone: Einstein + Bianchi give only total conservation. P9 is
+  restated covariantly, and its ODE form is then a theorem (ELV1's computed connection). That the clock sector adds
+  only the pressureless X n is part of the content written into `efe` (QX17B's identity cited, the clock's covariant
+  stress tensor not in Lean).
+- DA1-3 (T8 form): T6's conclusion is restated verbatim as the Prop `T6Holds FP S B` and proved by `T6_chain`.
+- DA1-4 (rule 6): joints are tied to the theory by J.H0 = FP.H0 and the cold total X M_b; `monotone_slow` added;
+  `lensing_inside` left out (a fixed-form identity, not tied to a system; it stands in DRV1).
+- DA1-5 (P13): the postulate is named as `P13ClockMap` (c1 = K_B, c3 = -K_B, c4 = c14 - K_B) and DRV1's statements
+  are applied after substitution; `alpha2_zero_locus` left out (it is about the closed form, not a row). P-aether
+  stays literature.
+- DA1-6 (a0 in time): on canonical, the identification rho_L(0) = Omega_L rho_crit(H0) is a named hypothesis inside
+  the conjunct (a datum identification). On alt nothing time-dependent is proved beyond rho_crit(H(t)) = total density.
+- DA1-7 (T5): C = 20; the metric is written ds^2 = -(1 + 2 Phi) dt^2 + (1 - 2 Psi) dx^2 (DRV1.Lensing swaps the
+  names; Phi + Psi is the same). The scratch-olean route worked (`--root=<lane>`); no self-contained fallback needed.

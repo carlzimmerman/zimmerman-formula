@@ -1,0 +1,53 @@
+=== A1-M1 ===
+mutate/FPC1_A1_MUTATE_M1.lean:18:2: error: linarith failed to find a contradiction
+case h1
+a a' a'' ρ p : ℝ → ℝ
+ha : ∀ (t : ℝ), 0 < a t
+hda : ∀ (t : ℝ), HasDerivAt a (a' t) t
+hda' : ∀ (t : ℝ), HasDerivAt a' (a'' t) t
+G : ℝ
+hE : ∀ (y : Pt) (μ ν : Fin 4), Gup a y μ ν = 8 * π * G * TT a ρ p (y 0) μ ν
+t : ℝ
+h00 : TT a ρ p t 0 0 = ρ t
+hx : a t ≠ 0
+h : 3 * a' t ^ 2 = a t ^ 2 * 8 * π * G * ρ t
+a✝ : a' t ^ 2 * 3 < a t ^ 2 * 4 * π * G * ρ t
+⊢ False
+failed
+exit 1
+=== A1-M2 ===
+mutate/FPC1_A1_MUTATE_M2.lean:19:6: error: ring failed, ring expressions not equal
+a a' a'' ρL ρL' ρm ρm' pm : ℝ → ℝ
+ha : ∀ (t : ℝ), 0 < a t
+hda : ∀ (t : ℝ), HasDerivAt a (a' t) t
+hda' : ∀ (t : ℝ), HasDerivAt a' (a'' t) t
+hρL : ∀ (t : ℝ), HasDerivAt ρL (ρL' t) t
+hρm : ∀ (t : ℝ), HasDerivAt ρm (ρm' t) t
+k : ℝ
+hk : k ≠ 0
+hE : ∀ (y : Pt) (μ ν : Fin 4), Gup a y μ ν = k * TT a (fun t => ρL t + ρm t) (fun t => 0 + pm t) (y 0) μ ν
+hm : ∀ (x : Pt) (ν : Fin 4), divT a ρm pm x ν = 0
+htot : ∀ (t : ℝ), ρL' t + ρm' t + 3 * (a' t / a t) * ((ρL + ρm) t + (0 + pm t)) = 0
+hmat : ∀ (t : ℝ), ρm' t + 3 * (a' t / a t) * (ρm t + pm t) = 0
+t : ℝ
+h1 : ρL' t + ρm' t + 3 * (a' t / a t) * (ρL t + ρm t + (0 + pm t)) = 0
+h2 : ρm' t + 3 * (a' t / a t) * (ρm t + pm t) = 0
+⊢ -(a' t * (a t)⁻¹ * ρL t * 3) = 0
+exit 1
+=== A1-M3 ===
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+mutate/FPC1_A1_MUTATE_M3.lean:7:64: error: unsolved goals
+G a0 : ℝ
+S : StaticSphere G a0
+hG : 0 < G
+ha : 0 < a0
+r : ℝ
+hr : 0 < r
+dΦ : ℝ
+⊢ dΦ * (1 / 2) + S.gN r * nuB (S.gN r * a0⁻¹) * (1 / 2) = S.gN r * nuB (S.gN r * a0⁻¹)
+exit 1
