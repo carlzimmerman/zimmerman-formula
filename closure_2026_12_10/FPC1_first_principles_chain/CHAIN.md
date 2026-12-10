@@ -165,3 +165,20 @@ Y4 and QX17C / C6P is the phantom's own field Y. Since Y = m grad phi in the lin
 hedgehog_psi (`map_Y_eq_m_psi`); SSG1's printed `hedgehog_over_x0` is G M/(m_par L*^2)/x0 in all 16 rows
 (`ssg1_printed_is_psi_par`). Link 8's inner value G M/L*^2 (A2 `gx_inner_limit`) stands for the observable excess; no
 graded number on the record used the wrong one; no erratum candidate.
+
+## Addendum A4 (2026-12-10): the khronon charge's conservation at function level
+
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. Criteria
+`FROZEN_CRITERIA_A4.md`; full text `RESULT_A4.md`; Lean `FPC1_A4.lean` (standalone, 95 theorems, axioms propext /
+Classical.choice / Quot.sound only, no sorry-axiom line; twins A4-M1/M2/M3 each exit 1); sympy cross-check
+`fpc1_a4_check.py` (C1-C4 residual 0, twins non-zero).
+
+**C1 PROVED, C2 PROVED, C3 PROVED** (hypotheses: Phi, xi, chi C^∞; no mixed-partial assumption, symmetry derived
+where used). With ELxi derived from ZBS2's Lagrangian (jet partials by `HasDerivAt`, standard second-order formula),
+d_t N + div(xi_i N) + EL_xi = 0 holds identically in 1+1 and 3+1 (`xi_conservation_1p1`, `xi_conservation_3p1`;
+doubled `2 (...) + EL_xi[2L] = 0`), and EL_Phi = Lap Phi/K - rho_b - N (`phi_source_1p1`, `phi_source_3p1`).
+**C4**: SPINE3's F1 stayed OPEN because its jet `dL/dxi_x` carries xi_xxx where the derived partial has xi_xx; the
+residual is exactly d_x[(psi_x - chi_x)(xi_xxx - xi_xx)]/K (`spine3_residual`, non-zero on an explicit field).
+Effect on the chain: the local (weak-field, flat) conservation of the charge is now a theorem of the action, not a
+symbolic check. Link 8's FRW dilution a^-3 (P9) and the clock sector's zero FRW stress stay cited steps; the inputs
+table is unchanged in kind; kappa, 5.41 and L* untouched.

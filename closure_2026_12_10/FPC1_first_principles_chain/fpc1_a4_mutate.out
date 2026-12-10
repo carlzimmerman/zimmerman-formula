@@ -1,0 +1,91 @@
+# FPC1 A4 MUTATE twins. Main olean built with: LEAN_NUM_THREADS=2 lake env lean -R <lane dir> -o <scratch>/FPC1_A4.olean FPC1_A4.lean
+# each twin: LEAN_NUM_THREADS=2 lake env bash -c 'LEAN_PATH=<scratch>:$LEAN_PATH lean mutate/<twin>.lean' (from fable_independent_2026/lean_2026); each must exit 1
+=== A4-M1 (flux with the wrong sign, J = -xi_x N) ===
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+mutate/FPC1_A4_MUTATE_M1.lean:15:112: error: unsolved goals
+f : Fld
+h : SmF f
+K mu t x : ℝ
+sxx : Sm (dx f.xi)
+sxxx : Sm (dx (dx f.xi))
+sp : Sm (psiF f)
+sU : Sm (UF f)
+sdU : Sm (dx (UF f))
+eN :
+  dt (fun t x => dx (UF f) t x / K - mu ^ 2 * psiF f t x / K) t x =
+    dt (dx (UF f)) t x / K - mu ^ 2 * dt (psiF f) t x / K
+eJ :
+  dx (fun t x => -dx f.xi t x * (dx (UF f) t x / K - mu ^ 2 * psiF f t x / K)) t x =
+    -dx (dx f.xi) t x * (dx (UF f) t x / K - mu ^ 2 * psiF f t x / K) +
+      -dx f.xi t x * (dx (dx (UF f)) t x / K - mu ^ 2 * dx (psiF f) t x / K)
+ea : dt (fun t x => -(mu ^ 2 / K) * psiF f t x) t x = -(mu ^ 2 / K) * dt (psiF f) t x
+eb :
+  dx (fun t x => -(UF f t x * dx (dx f.xi) t x) / K - mu ^ 2 / K * (psiF f t x * dx f.xi t x)) t x =
+    -(dx (UF f) t x * dx (dx f.xi) t x + UF f t x * dx (dx (dx f.xi)) t x) / K -
+      mu ^ 2 / K * (dx (psiF f) t x * dx f.xi t x + psiF f t x * dx (dx f.xi) t x)
+ec1 : (dx fun t x => -UF f t x / K) = fun t x => -dx (UF f) t x / K
+ec2 : dt (fun t x => -dx (UF f) t x / K) t x = -dt (dx (UF f)) t x / K
+ed1 :
+  (dx fun t x => -(UF f t x * dx f.xi t x) / K) = fun t x =>
+    -(dx (UF f) t x * dx f.xi t x + UF f t x * dx (dx f.xi) t x) / K
+ed2 :
+  dx (fun t x => -(dx (UF f) t x * dx f.xi t x + UF f t x * dx (dx f.xi) t x) / K) t x =
+    -(dx (dx (UF f)) t x * dx f.xi t x + dx (UF f) t x * dx (dx f.xi) t x +
+          (dx (UF f) t x * dx (dx f.xi) t x + UF f t x * dx (dx (dx f.xi)) t x)) /
+      K
+⊢ K⁻¹ * mu ^ 2 * dx (dx f.xi) t x * psiF f t x * 2 + K⁻¹ * mu ^ 2 * dx f.xi t x * dx (psiF f) t x * 2 -
+        K⁻¹ * dx (dx f.xi) t x * dx (UF f) t x * 2 -
+      K⁻¹ * dx f.xi t x * dx (dx (UF f)) t x * 2 =
+    0
+exit 1
+=== A4-M2 (factor 2 replaced by 1 (doubled Lagrangian)) ===
+mutate/FPC1_A4_MUTATE_M2.lean:17:19: error: ring failed, ring expressions not equal
+f : Fld
+h : SmF f
+K mu t x : ℝ
+⊢ -dt (Nch K mu f) t x - dx (Jfl K mu f) t x = 0
+exit 1
+=== A4-M3 (psi without its quadratic term, psi = Phi - xi_t) ===
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+mutate/FPC1_A4_MUTATE_M3.lean:76:107: error: unsolved goals
+f : Fld
+h : SmF f
+K mu t x : ℝ
+sxx : Sm (dx f.xi)
+sp : Sm (psiFM f)
+sU : Sm (UM f)
+sdU : Sm (dx (UM f))
+eN :
+  dt (fun t x => dx (UM f) t x / K - mu ^ 2 * psiFM f t x / K) t x =
+    dt (dx (UM f)) t x / K - mu ^ 2 * dt (psiFM f) t x / K
+eJ :
+  dx (fun t x => dx f.xi t x * (dx (UM f) t x / K - mu ^ 2 * psiFM f t x / K)) t x =
+    dx (dx f.xi) t x * (dx (UM f) t x / K - mu ^ 2 * psiFM f t x / K) +
+      dx f.xi t x * (dx (dx (UM f)) t x / K - mu ^ 2 * dx (psiFM f) t x / K)
+ea : dt (fun t x => -(mu ^ 2 / K) * psiFM f t x) t x = -(mu ^ 2 / K) * dt (psiFM f) t x
+e0 : (dx fun x x_1 => 0) = fun x x_1 => 0
+ec1 : (dx fun t x => -UM f t x / K) = fun t x => -dx (UM f) t x / K
+ec2 : dt (fun t x => -dx (UM f) t x / K) t x = -dt (dx (UM f)) t x / K
+hJ : (fun t x => dx f.xi t x * NM K mu f t x) = fun t x => dx f.xi t x * (dx (UM f) t x / K - mu ^ 2 * psiFM f t x / K)
+⊢ -(K⁻¹ * mu ^ 2 * dx (dx f.xi) t x * psiFM f t x) - K⁻¹ * mu ^ 2 * dx f.xi t x * dx (psiFM f) t x +
+        K⁻¹ * dx (dx f.xi) t x * dx (UM f) t x +
+      K⁻¹ * dx f.xi t x * dx (dx (UM f)) t x =
+    0
+mutate/FPC1_A4_MUTATE_M3.lean:100:32: warning: This simp argument is unused:
+  hJ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ELgen1, NM_form h, PfM_xi, PfM_xit, PfM_xix, PfM_xixt h, PfM_xixx, ec1, e0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+exit 1

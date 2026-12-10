@@ -82,3 +82,21 @@ Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate 
   `q2_kernel`.
 - DA3-4: the numerical check read SSG1's committed json (`scales_0.5`) with a few lines of arithmetic; no script was
   committed and no solver was run. The A2 flag ("SSG1's hedgehog G M/(nu L*^2) ... not resolved") is resolved by A3.
+
+## Addendum A4 (2026-12-10)
+
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word.
+- DA4-1: smoothness is `ContDiff ℝ ∞` of the uncurried fields (C^4 would suffice); stated, not weakened further.
+- DA4-2: the main statement is in ZBS2's normalisation (factor 1); the frozen "2 (d_t N + d_x J) + ELxi = 0" is the
+  doubled-Lagrangian corollary `xi_conservation_1p1_doubled`, and twin A4-M2 plants factor 1 there.
+- DA4-3: second jets are ordered partials (xi_xt = d_x d_t xi; nine d_i d_j xi in 3+1) rather than SPINE3's six
+  symmetric slots with both halves; the EL carries the integration-by-parts order; `EL_order_free` (1+1) shows the
+  other order gives the same expression via the derived `mixed_symm`. The 3+1 order-free statement is not proved
+  separately.
+- DA4-4: S W_Q and the chameleon density are single spectator slots (no xi or Phi jet); their own Euler-Lagrange
+  equations are not formalised. ELxi is the pointwise EL expression; stationarity of the action => EL = 0 is ELV1's.
+- DA4-5: extras beyond the frozen list: `zbs2_flux_eq`, `mixed_symm`, `EL_order_free`, `xi_conservation_1p1'`,
+  `phi_source_3p1`, `g0_*`; the sympy script also prints C1-doubled, C2, C3 and the C4 residual identity rows.
+- DA4-6: the twins import the main file's olean built into a scratch directory with `lean -R <lane dir> -o ...`
+  (lean requires the root flag for a file outside the lake root); `lakefile.toml` untouched.
+- DA4-7: the 3+1 SPINE3 partials `dL3_dxix/y/z` are read to carry the same extra derivative by inspection only.
