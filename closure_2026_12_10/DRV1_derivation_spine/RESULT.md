@@ -1,5 +1,22 @@
 # DRV1 result: SPINE PARTIAL. kappa, X and L* are POSTULATE-FITTED
 
+**ELV1 patch 2 (ELV1 addendum A1, origin 8b769849bc; `ELV1_SPINE_PATCH_2.md`), applied: S2b now covers the 3-D field
+equation and is PROVED (PARTIAL). The spine stays PARTIAL.**
+- On any box in R^3, form B's static functional is stationary iff div(mu(abs(grad phi)/a0) grad phi) = 4 pi G rho at
+  every interior point, wherever grad phi != 0 (`ELV1.D3.formB_stationary3_iff`). The spherical equation is its
+  radial case (`ELV1.D3.spherical_consistency`).
+- S2b's word is PROVED (PARTIAL: boxes only, from Mathlib's divergence theorem; field nulls grad phi = 0 not
+  covered). Gap (ii)'s variational part is closed: the disc field equation is the action's. Solving it for a general
+  disc stays the residual (S10c-disc; numerics).
+- Counts now: 34 rows; **28 PROVED, 5 PROVED (PARTIAL), 0 POSTULATE, 1 POSTULATE-FITTED (L*), 0 NOT FORMALIZED.**
+  S2b moves from PROVED (spherical scope) to PROVED (PARTIAL) because its row now carries the 3-D claim and its
+  residual. P2 is needed as a postulate only at field nulls or on general domains.
+- `#print axioms` on all cited ELV1 constants (now 28, with the 7 `ELV1.D3` theorems) and 4 DRV1 companions: 32 of
+  32 clean (`drv1_elv1_axioms.out`).
+- Constants unchanged: kappa = 1/2, X = 5.41, L* POSTULATE-FITTED. Adopts nothing; changes no gate word.
+
+**ELV1 patch 1 (before patch 2):**
+
 **ELV1 patch (lane ELV1, origin 1bdff3083a; `ELV1_SPINE_PATCH.md`), applied: S2b and S9's Bianchi step are PROVED in
 their scope. The spine stays PARTIAL.**
 - **S2b: POSTULATE -> PROVED (spherical).** Form B's radial action is stationary iff DRV1's P-EL holds
@@ -70,8 +87,8 @@ Carl's decision (2026-12-10) opened the lane. Information only: adopts nothing, 
 | | number |
 |---|---|
 | spine steps (rows of `SPINE.md` section 1) | 34 [33]: A1 added row S10c-disc |
-| PROVED | 29 after the ELV1 patch (S2b, spherical) [28]. Three carry a named NOT FORMALIZED part: S9 (the Bianchi step), S12b (the screen's key), S16 (R_3); S10c's disc part is now row S10c-disc |
-| PROVED (PARTIAL) | 4 [0]: S10c-disc, S12d, S13d, S14b, each with its residual in `SPINE.md` |
+| PROVED | 28 after ELV1 patch 2 [29 after patch 1 (S2b, spherical); 28 in DRV1]. Three carry a named NOT FORMALIZED part: S9 (the Bianchi identity on a general spacetime; on flat FRW it is proved by ELV1), S12b (the screen's key), S16 (R_3); S10c's disc part is now row S10c-disc |
+| PROVED (PARTIAL) | 5 after ELV1 patch 2 [4 after A1; 0 in DRV1]: S2b (boxes, grad phi != 0), S10c-disc, S12d, S13d, S14b, each with its residual in `SPINE.md` |
 | POSTULATE | 0 after the ELV1 patch [1: S2b, the Euler-Lagrange equation P2, now PROVED in spherical symmetry] |
 | POSTULATE-FITTED | 1 (S17, L*) |
 | NOT FORMALIZED | 0 [3] |

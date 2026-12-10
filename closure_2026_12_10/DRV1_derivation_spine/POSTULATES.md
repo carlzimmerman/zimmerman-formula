@@ -22,14 +22,14 @@ So the postulate set is not vacuous.
 
 ## The irreducible list (16 postulates, 4 data inputs)
 
-After the ELV1 patch (origin 1bdff3083a): P2 is a theorem in spherical symmetry and stays a postulate only for
-non-spherical systems; P8 is a theorem on flat FRW from the weaker P8' (no energy exchange of the Lambda sector). In
+After the ELV1 patches (origins 1bdff3083a, 8b769849bc): P2 is a theorem in spherical symmetry and in 3-D on boxes
+where grad phi != 0, and stays a postulate only at field nulls or on general domains; P8 is a theorem on flat FRW from the weaker P8' (no energy exchange of the Lambda sector). In
 the spherical / FRW scope the list is therefore 15 postulates (P1, P3-P7, P8', P9-P16) and 4 data inputs.
 
 | # | name | plain words | in Lean | status |
 |---|---|---|---|---|
 | P1 | P-action | The static sector's Lagrangian is AQUAL with F(s) = s - 2 sqrt s + 2 log(1 + sqrt s). It is the same law as QX17B's W in Legendre form. | `DRV1.F` (definition); everything downstream is proved from it | POSTULATE (chosen so that the law comes out; the form of the law is a choice, not derived) |
-| P2 | P-EL | The radial field equation is the action's Euler-Lagrange equation in divergence form: d/dr [r^2 mu(g/a0) g] = 4 pi G r^2 rho. | `StaticSphere.EL`; hypothesis `hEL` of `Field.gauss_form` | THEOREM in spherical symmetry (ELV1 `radial_stationary_iff`, `EL_of_stationary`; origin 1bdff3083a). The dynamics is stationarity of the radial action built from P1. As a postulate, P2 is needed only for non-spherical systems (the 3-D variation is NOT FORMALIZED). Proved: the bracket is the g-derivative of P1's density (`Law.flux_from_F`). |
+| P2 | P-EL | The radial field equation is the action's Euler-Lagrange equation in divergence form: d/dr [r^2 mu(g/a0) g] = 4 pi G r^2 rho. | `StaticSphere.EL`; hypothesis `hEL` of `Field.gauss_form` | THEOREM in spherical symmetry (ELV1 `radial_stationary_iff`, `EL_of_stationary`; origin 1bdff3083a) and in 3-D on boxes where grad phi != 0 (ELV1 A1 `D3.formB_stationary3_iff`; origin 8b769849bc). The dynamics is stationarity of the action built from P1. As a postulate, P2 is needed only where grad phi = 0 or outside a box. Proved: the bracket is the g-derivative of P1's density (`Law.flux_from_F`). |
 | P3 | P-matter | Matter couples to the metric only. The baryons' Newtonian field obeys Gauss: g_N = G M / r^2 with M' = 4 pi r^2 rho. | `StaticSphere.newton`, `StaticSphere.mass` | POSTULATE (rule 1) |
 | P4 | P-regularity | r^2 (mu(g/a0) g - g_N) -> 0 at the centre. | `StaticSphere.reg` | POSTULATE (boundary condition) |
 | P5 | P-tie | a0 is kappa times a monomial in (c, G, rho). | `Scale.a0tie`, `FormB.a0` | POSTULATE for the monomial restriction. The exponents (1, 1/2, 1/2) are then PROVED by units (`Scale.dim_unique`). |
@@ -58,7 +58,7 @@ The integer k = 3 of rule 6 sits inside P16.
 | the deep-MOND limit nu(y) sqrt y -> 1 | `Law.nuB_deep` | P1 |
 | the BTFR v^4 -> G M a0 | `Scale.btfr`, `FormB.btfr_limit` | P1-P4, P5 |
 | the exponents of the tie | `Scale.dim_unique` | P5 (monomial) + units |
-| P2, the radial Euler-Lagrange equation (spherical) | `ELV1.radial_stationary_iff`, `ELV1.EL_of_stationary`, `ELV1.law_of_stationary` (ELV1 library) | P1, P3, P4 |
+| P2, the Euler-Lagrange equation (spherical; 3-D on boxes, grad phi != 0) | `ELV1.radial_stationary_iff`, `ELV1.EL_of_stationary`, `ELV1.law_of_stationary`, `ELV1.D3.formB_stationary3_iff` (ELV1 library) | P1, P3, P4 |
 | P8, rho_Lambda constant (flat FRW) | `ELV1.FRW.lambda_rho_const`, `ELV1.FRW.lambda_const_of_einstein`, `ELV1.FRW.bianchi_frw` (ELV1 library) | P8' |
 | a0 constant in time | `Scale.rho_const_of_bianchi`, `Scale.a0_const` | P8 |
 | the charge dilutes as cold dust (rule 3) | `Cosmo.conserved_comoving`, `Background.dust` | P9 |

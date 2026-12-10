@@ -8,7 +8,8 @@ Addendum A1 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A1.md`, origi
 steps the record did numerically: S10c-disc, S12d, S13d, S14b. Each is now **PROVED (PARTIAL)** with its exact
 residual named in its row.
 
-ELV1 patch (lane ELV1, origin 1bdff3083a; `ELV1_SPINE_PATCH.md`), applied here: S2b and S9 now cite theorems of
+ELV1 patches (lane ELV1; patch 1 origin 1bdff3083a, `ELV1_SPINE_PATCH.md`; patch 2 origin 8b769849bc,
+`ELV1_SPINE_PATCH_2.md`, the 3-D variation on boxes), applied here: S2b and S9 now cite theorems of
 the separate Lean library `ELV1` (which imports DRV1's Law, Field, Scale and Spine unchanged). They are referenced
 by name (`ELV1.x`, `ELV1.FRW.x`), not copied; `drv1_elv1_axioms.out` (from `DRV1_ELV1_Axioms.lean`, which imports
 both libraries) shows every cited constant clean.
@@ -32,7 +33,7 @@ Every theorem below depends only on `propext`, `Classical.choice`, `Quot.sound` 
 |---|---|---|---|---|
 | S1 | the postulate set is consistent | `FormB.consistent`, `StaticSphere.pointMass`, `Background.exists_bg` | PROVED | - |
 | S2a | the radial density (a0^2/8 pi G) F(g^2/a0^2) has g-derivative mu(g/a0) g / (4 pi G) | `Law.flux_from_F` | PROVED | P1 |
-| S2b | the field equation d/dr[r^2 mu g] = 4 pi G r^2 rho is the action's Euler-Lagrange equation | `ELV1.first_variation`, `ELV1.first_variation_EL`, `ELV1.fundamental_lemma`, `ELV1.stationary_iff_EL`, `ELV1.Lrad_hasDeriv`, `ELV1.radial_stationary_iff`, `ELV1.EL_of_stationary` (was the field `StaticSphere.EL`) | **PROVED (spherical; ELV1)**: form B's radial action is stationary on [a, b] iff DRV1's P-EL holds on [a, b] (phi C^2, phi' > 0, rho continuous). The non-spherical 3-D variation is NOT FORMALIZED and stays open under gap (ii). | P1 |
+| S2b | the field equation is the action's Euler-Lagrange equation (spherical: d/dr[r^2 mu g] = 4 pi G r^2 rho; 3-D: div(mu(abs(grad phi)/a0) grad phi) = 4 pi G rho) | spherical: `ELV1.first_variation`, `ELV1.first_variation_EL`, `ELV1.fundamental_lemma`, `ELV1.stationary_iff_EL`, `ELV1.Lrad_hasDeriv`, `ELV1.radial_stationary_iff`, `ELV1.EL_of_stationary`; 3-D: `ELV1.D3.first_variation3`, `ELV1.D3.div_step`, `ELV1.D3.fundamental_lemma3`, `ELV1.D3.stationary3_iff`, `ELV1.D3.formB_stationary3_iff`, `ELV1.D3.flux_eq`; link: `ELV1.D3.spherical_consistency` (was the field `StaticSphere.EL`) | **PROVED (PARTIAL: boxes only, from Mathlib's divergence theorem; points with grad phi = 0 not covered)** (ELV1 patches 1 and 2). Spherical: the radial action is stationary on [a, b] iff DRV1's P-EL holds (phi C^2, phi' > 0, rho continuous). 3-D: on any box in R^3, form B's static functional is stationary iff div(mu(abs(grad phi)/a0) grad phi) = 4 pi G rho at every interior point (phi C^2, grad phi != 0 on the box, rho continuous); the spherical equation is its radial case. mu = F'(x^2) = x/(1 + x); the 2 from d abs(grad phi)^2 turns 8 pi G into 4 pi G (`ELV1.D3.flux_eq`). | P1 |
 | S2c | spherical Gauss step: mu(g/a0) g = g_N at every r > 0 | `Field.gauss_flux_deriv`, `Field.gauss_form` | PROVED | P2, P3, P4 |
 | S3 | F'(x^2) = mu(x) = x/(1 + x) | `Law.F_hasDeriv`, `Law.muB_eq_Fprime` | PROVED | P1 |
 | S4 | mu(g/a0) g = g_N iff g = nu(g_N/a0) g_N, nu(y) = 1/2 + sqrt(1/4 + 1/y), iff g^2/(a0+g) = g_N | `Law.muB_inv_iff`, `Law.nuB_root`, `Law.law_iff_nu`, `Law.gauss_iff_law`, `Field.spherical_law`, `Field.spherical_law_rule4`, `StaticSphere.law`, `StaticSphere.law_rule4`, `ELV1.law_of_stationary` | PROVED: **nu is DERIVED from the action in spherical symmetry**; the action's F is postulated. P2 is not needed in spherical symmetry (`ELV1.staticSphereOfStationary` builds a `StaticSphere` whose `EL` field is proved) | P1, P3, P4 (P2 now a theorem here) |
@@ -82,7 +83,7 @@ omega_d/omega_b against X is information only.
 
 | gate | final word (can / alt) | theorems the prediction rests on | not Lean (numerics, data, grader) |
 |---|---|---|---|
-| G0 (G0b) one covariant action | FAILS / FAILS | S2-S4 (`flux_from_F`, `spherical_law`, `ELV1.radial_stationary_iff`): the static spherical law comes from one action by a proved variation | Rule 6's charge from the clock's flow is NOT FORMALIZED (P16). JCL1/FLD1 numerics give 1-7 %. Spine gap. |
+| G0 (G0b) one covariant action | FAILS / FAILS | S2-S4 (`flux_from_F`, `spherical_law`, `ELV1.radial_stationary_iff`, `ELV1.D3.formB_stationary3_iff`): the static law (spherical, and the 3-D field equation on boxes) comes from one action by a proved variation | Rule 6's charge from the clock's flow is NOT FORMALIZED (P16). JCL1/FLD1 numerics give 1-7 %. Spine gap. |
 | G1 Cassini quadrupole | PASSES / PASSES | S12b `screened_inside` (Newton inside L*), S12a | AX1's Q2 number; L* fitted (P14) |
 | G2 wide binaries | FAILS / FAILS | S12a `newton_relative`, S12b `screened_*`, S5 | CQ2/C6 solvers; Gaia data |
 | G3 PPN gamma, beta; planets | PASSES / PASSES | S11a `lensing_equals_dynamics` (P12), S12a, S12c; (A1) S12d `static_linear` (gamma = 1), `beta_one` / `beta_value` (beta = 1), `screen_ppn`, `nordtvedt`, `mercury` | the PN field equations' derivation from the action (KM3 sympy; S12d residual); V3W numerics |
@@ -92,7 +93,7 @@ omega_d/omega_b against X is information only.
 | G7 no dark-matter particle | PASSES / PASSES | structural: `FormB`, `Background` contain no particle field; the cold component enters only as X rho_b in P10 | - (definitional) |
 | G8 health H1-H3 | PASSES / PASSES (criterion A FAILS beside) | S14a (static law); (A1) S14b `kin_entries`, `sigma_eliminated`, `tensor_minkowski` (G8a), `g8b_one_cell` (G8b), `tau_advances`, `no_closed_chain`, `critA_outside_cone` (G8c) | G8b's multi-cell chain (H2N5) and its continuum hypotheses; C5's Minkowski scalar / non-FRW numerics |
 | G9 alpha1 = alpha2 = 0 | PASSES / PASSES | S12c `alpha1_clock`, `alpha2_zero_locus` | AX1 leaf tilt number; FJ formulas are P13 |
-| G10 (G10a-d) rotation curves, RAR | FAILS / FAILS (G10c) | S4 `spherical_law`, S5, S6, S7 `btfr_limit`, S8 footings; (A1) S10c-disc `cylinder_exact`, `qumond_projection`, `phantom_negative_iff` | 3-D disc existence / uniqueness (S10c-disc residual). Graders QX8, RTG10, LAW2 (regression T0, T1 pass). SPARC, HUD, AGC 114905 data. |
+| G10 (G10a-d) rotation curves, RAR | FAILS / FAILS (G10c) | S4 `spherical_law`, S5, S6, S7 `btfr_limit`, S8 footings; S2b `ELV1.D3.formB_stationary3_iff` (the 3-D field equation behind the disc numerics is the action's); (A1) S10c-disc `cylinder_exact`, `qumond_projection`, `phantom_negative_iff` | 3-D disc existence / uniqueness (S10c-disc residual). Graders QX8, RTG10, LAW2 (regression T0, T1 pass). SPARC, HUD, AGC 114905 data. |
 | G11 (G11a) galaxy-galaxy lensing | FAILS / FAILS | S11a `lensing_mass`, S10a `phantom_point` (PD1 regression T4), S15; (A1) S10c-disc `phantom_density3` | Rule 6 layout (P16) NOT FORMALIZED; KiDS data; FBR1 grader |
 | G12 DR4 Milky Way curve | PASSES / PASSES | S4-S8; (A1) S10c-disc `qumond_projection` | Non-spherical MW model (S10c-disc residual); DR4 data; LFL1 |
 | G13 (G13a) outer cluster shear | FAILS / FAILS | S11a `lensing_mass`, S11b `conformal_cancel` (MUT2 erratum), S15 `counted_once` | ZN4/RTG13 shear model; cluster data |
@@ -101,10 +102,12 @@ omega_d/omega_b against X is information only.
 | G16 MW vertical field, pulsar accelerations | NOT DECIDED (by Carl's decision 12-07n) | S4-S8 (law, footings); (A1) S10c-disc `slab_exact` (the vertical field near a disc is the law exactly, under the slab's symmetry) | Finite-disc corrections to the slab (S10c-disc residual); RKZ/PSR1 numerics; pulsar data |
 
 **Gaps that keep the spine PARTIAL:**
-- (i) S2b: the Euler-Lagrange variation. CLOSED in spherical symmetry (ELV1). The 3-D variation belongs with (ii).
-- (ii) The non-spherical field equation: G10, G11, G12, G16 use it. After A1: PROVED (PARTIAL); residual = 3-D
-  existence / uniqueness for a general disc and the Helmholtz identification (S10c-disc). The 3-D (non-spherical)
-  Euler-Lagrange variation of the action is also OPEN here (ELV1 closed only the spherical one).
+- (i) S2b: the Euler-Lagrange variation. CLOSED in spherical symmetry (ELV1) and in 3-D on boxes away from field
+  nulls (ELV1 A1). Residual: general domains; points where grad phi = 0.
+- (ii) The non-spherical field equation: G10, G11, G12, G16 use it. DERIVED from the action (ELV1 A1: boxes,
+  grad phi != 0), so its variational part is closed. Its solution for discs: after DRV1 A1, PROVED (PARTIAL) for the
+  slab, the cylinder and the projection form; the residual is 3-D existence / uniqueness for a general disc, the
+  QUMOND Poisson solve and the Helmholtz identification (S10c-disc), which the record does numerically.
 - (iii) S9: the Bianchi tensor step. CLOSED on flat FRW (ELV1): the Christoffel symbols, the covariant divergence and
   the contracted Bianchi identity are all computed from the metric. The general-spacetime identity is not claimed.
 - (iv) S12d: PPN gamma and beta at post-Newtonian order. After A1: PROVED (PARTIAL); residual = deriving the PN
