@@ -21,12 +21,19 @@ limit is checked (K1 iii). The difference is 0.03 % of the mean term.
 
 ## D2 (PRE-RESULT, 2026-12-10): solver settings for the eps family, and how the family is run
 
-- The criteria fix the primary (PA14's cache, tau_max 1e4, n 600,000) but no settings for my own solves. The eps
-  family runs at tau_max 3000, n 150,000 (`run_profiles.sh`, one solve at a time, each one thread). A timing trial
-  at tau_max 1000, n 50,000 (eps = 1, 103 s, first caustic 0.3638) was run and deleted before any graded number.
-  K1 (iii) still compares my eps = 1 solve with PA14's cache at 2 %.
-- The family solves ran in their own background process while `pa22.py` was written and timed on planted shells
-  (no record data graded). The graded run starts after the family is complete. "One thread" holds per process.
+- The criteria fix the primary (PA14's cache, tau_max 1e4, n 600,000) but no settings for my own solves. A timing trial
+  at tau_max 1000, n 50,000 (eps = 1, 103 s, first caustic 0.3638) was run and deleted before any graded number. A first
+  family run at tau_max 3000, n 150,000 needed several minutes per iteration (about two hours for the family); it was
+  stopped during its first solve, before any profile was written. The family runs at **tau_max 1000, n 50,000**
+  (`run_profiles.sh`, one solve at a time, each one thread). The last resolved radius is then lambda_a about 0.0125; below
+  it the FG84 inner slope is used. With VG13's M3 r_ta range 5.7-14.3 Mpc, the outer band sits at lambda >= 0.12 and the
+  mid band at lambda >= 0.027 on every M3 cluster; the inner band reaches lambda 0.0126, at the edge of that range. K1 (iii) still
+  compares my eps = 1 solve with PA14's cache at 2 % on [0.01, 1].
+- The family solves run in their own background process. `pa22.py` was written and timed on planted shells meanwhile
+  (no record data graded). The small-eps solves are slow (eps = 1/2 needed about 15 iterations at about 100 s each).
+  So `pa22.py` builds the record-only shell basis (no profile, no grade) while the family finishes. It then waits for
+  the family's ALLDONE line and only after that loads every profile and runs K1 (iii), the budget and every grade. That
+  makes two single-thread processes at once for part of the run; "one thread" holds per process.
 - For eps < 1 the single-stream branch keeps an excess over the mean that grows outward (delta ~ M^-eps), so Sigma has
   no finite limit there, while DeltaSigma does (a shell at r adds about M R^2 / r^5). The family is graded at the frozen
   lambda_max 30 like the primary; lambda_max 60 is printed beside each row as information. K1 (iv) stays frozen for the

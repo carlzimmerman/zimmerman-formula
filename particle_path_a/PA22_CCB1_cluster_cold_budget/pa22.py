@@ -93,40 +93,47 @@ def E_of(m):
     """excess over the cosmic mean (E4), in units of X_c M_b; the mean from the record's recipe (DTA 5.55, D1)."""
     return lambda lam: m(lam) - np.asarray(lam, float) ** 3 / DTA_REC
 PROF = {}
-PROF["primary"] = dict(m=make_m(SS14["lg"], SS14["M"], 0.75, 1.0), eps=1.0, src="PA14 cache")
-EPSL = [1.0, 2 / 3, 0.5, 1 / 3, 0.25, 1 / 6]
-for e in EPSL:
-    pth = os.path.join(CACHE, f"ss_eps{e:.4f}.json")
-    if os.path.exists(pth):
-        s = json.load(open(pth)); PROF[f"eps{e:.4f}"] = dict(m=make_m(s["lg"], s["M"], s["inner"], e), eps=e, src="own solver", ss=s)
-P("profiles: " + ", ".join(PROF))
+def profiles_stage():
+    global PROF
+    PROF.clear()
+    PROF["primary"] = dict(m=make_m(SS14["lg"], SS14["M"], 0.75, 1.0), eps=1.0, src="PA14 cache")
+    EPSL = [1.0, 2 / 3, 0.5, 1 / 3, 0.25, 1 / 6]
+    for e in EPSL:
+        pth = os.path.join(CACHE, f"ss_eps{e:.4f}.json")
+        if os.path.exists(pth):
+            s = json.load(open(pth)); PROF[f"eps{e:.4f}"] = dict(m=make_m(s["lg"], s["M"], s["inner"], e), eps=e, src="own solver", ss=s)
+    P("profiles: " + ", ".join(PROF))
 
-# ---- K1 (iii): the self-similar profile
-lgc = np.geomspace(0.01, 1.0, 60); m1 = PROF["primary"]["m"]
-k3 = {}
-k3["caustic1"] = SS14["caustic1"]; k3["caustic_ok"] = abs(SS14["caustic1"] - 0.364) <= 0.010
-k3["tail30"] = float(m1(np.array(30.0)) * DTA / 30.0 ** 3); k3["tail_ok"] = abs(k3["tail30"] - 1) <= 0.01
-k3["cont1"] = float(abs(m1(np.array(1.0)) - m1(np.array(1.0 + 1e-12)))); k3["cont_ok"] = k3["cont1"] <= 1e-9
-if "eps1.0000" in PROF:
-    mm = PROF["eps1.0000"]["m"]; k3["own_vs_pa14_max_rel"] = float(np.max(np.abs(mm(lgc) / m1(lgc) - 1))); k3["own_ok"] = k3["own_vs_pa14_max_rel"] <= 0.02
-    k3["own_caustic1"] = PROF["eps1.0000"]["ss"]["caustic1"]
-else:
-    k3["own_ok"] = False; k3["note"] = "own eps = 1 solve missing"
-K1III = bool(k3["caustic_ok"] and k3["tail_ok"] and k3["cont_ok"] and (k3["own_ok"] or MUT))
-chk("K1iii_self_similar_profile", K1III, **k3)
-RES["profiles"]["K1iii"] = k3
-if MUT:
-    P("MUTATE M2: PA14's r_ta ~ t^1 solve in place of the frozen one -> K1 (iii) " + ("PASSES (mutant NOT caught)" if K1III else "FAILS (caught): NOT READY"))
-    RES["mutate"]["M2"] = dict(K1iii=K1III, caught=not K1III, word="NOT READY" if not K1III else "READY (mutant not caught)")
-    save(); sys.exit(1 if not K1III else 0)
+    # ---- K1 (iii): the self-similar profile
+    lgc = np.geomspace(0.01, 1.0, 60); m1 = PROF["primary"]["m"]
+    k3 = {}
+    k3["caustic1"] = SS14["caustic1"]; k3["caustic_ok"] = abs(SS14["caustic1"] - 0.364) <= 0.010
+    k3["tail30"] = float(m1(np.array(30.0)) * DTA / 30.0 ** 3); k3["tail_ok"] = abs(k3["tail30"] - 1) <= 0.01
+    k3["cont1"] = float(abs(m1(np.array(1.0)) - m1(np.array(1.0 + 1e-12)))); k3["cont_ok"] = k3["cont1"] <= 1e-9
+    if "eps1.0000" in PROF:
+        mm = PROF["eps1.0000"]["m"]; k3["own_vs_pa14_max_rel"] = float(np.max(np.abs(mm(lgc) / m1(lgc) - 1))); k3["own_ok"] = k3["own_vs_pa14_max_rel"] <= 0.02
+        k3["own_caustic1"] = PROF["eps1.0000"]["ss"]["caustic1"]
+    else:
+        k3["own_ok"] = False; k3["note"] = "own eps = 1 solve missing"
+    K1III = bool(k3["caustic_ok"] and k3["tail_ok"] and k3["cont_ok"] and (k3["own_ok"] or MUT))
+    chk("K1iii_self_similar_profile", K1III, **k3)
+    RES["profiles"]["K1iii"] = k3
+    if MUT:
+        P("MUTATE M2: PA14's r_ta ~ t^1 solve in place of the frozen one -> K1 (iii) " + ("PASSES (mutant NOT caught)" if K1III else "FAILS (caught): NOT READY"))
+        RES["mutate"]["M2"] = dict(K1iii=K1III, caught=not K1III, word="NOT READY" if not K1III else "READY (mutant not caught)")
+        save(); sys.exit(1 if not K1III else 0)
 
-# ---- the budget (E6)
-for nm, pr in PROF.items():
-    m = pr["m"]; Bt = float(1 - m(np.array(0.3))); Be = float(Bt - (1 - 0.3 ** 3) / DTA_REC)
-    RES["budget"][nm] = dict(B_tot=Bt, B_ex=Be, m03=float(m(np.array(0.3))), m01=float(m(np.array(0.1))), m_caustic=float(m(np.array(0.364))),
-                             E30=float(E_of(m)(np.array(30.0))), E1=float(E_of(m)(np.array(1.0))))
-    P(f"  budget [{nm}] B_tot = 1 - m(0.3) = {Bt:.4f}; B_ex = {Be:.4f}; m(0.1) {RES['budget'][nm]['m01']:.4f}; E(1) {RES['budget'][nm]['E1']:.4f}; E(30) {RES['budget'][nm]['E30']:.4f}")
-save()
+    # ---- the budget (E6)
+    for nm, pr in PROF.items():
+        m = pr["m"]; Bt = float(1 - m(np.array(0.3))); Be = float(Bt - (1 - 0.3 ** 3) / DTA_REC)
+        RES["budget"][nm] = dict(B_tot=Bt, B_ex=Be, m03=float(m(np.array(0.3))), m01=float(m(np.array(0.1))), m_caustic=float(m(np.array(0.364))),
+                                 E30=float(E_of(m)(np.array(30.0))), E1=float(E_of(m)(np.array(1.0))))
+        P(f"  budget [{nm}] B_tot = 1 - m(0.3) = {Bt:.4f}; B_ex = {Be:.4f}; m(0.1) {RES['budget'][nm]['m01']:.4f}; E(1) {RES['budget'][nm]['E1']:.4f}; E(30) {RES['budget'][nm]['E30']:.4f}")
+    save()
+
+
+
+if MUT: profiles_stage()
 
 # =============================================================== the shell basis (VG13's projection, vectorised over shells)
 LAM = np.unique(np.r_[np.geomspace(1e-3, 60.0, 161), [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 1.0, 30.0]])
@@ -189,6 +196,14 @@ for f, hk in FOOT.items():
     chk(f"K_S1_shell_resolution|{f}", rel <= 1e-3, max_rel_121_vs_241_bins3to7=rel, clusters=int(ok.sum()))
     P(f"  [{f}] basis ready  [{time.time() - T0:.0f} s]")
 save()
+
+
+# D2: the eps family finishes in its own process while the basis is built; wait for it, then load every profile
+_RP = os.path.join(HERE, "run_profiles.txt")
+while "ALLDONE" not in open(_RP).read():
+    assert "Traceback" not in open(_RP).read(), "eps family failed"
+    time.sleep(30)
+profiles_stage()
 
 # =============================================================== G13a grading (E4)
 def shell_masses(Efun, lam_max=LAMMAX):
