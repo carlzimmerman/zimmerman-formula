@@ -1,5 +1,27 @@
 # DRV1 result: SPINE PARTIAL. kappa, X and L* are POSTULATE-FITTED
 
+**ELV1 patch (lane ELV1, origin 1bdff3083a; `ELV1_SPINE_PATCH.md`), applied: S2b and S9's Bianchi step are PROVED in
+their scope. The spine stays PARTIAL.**
+- **S2b: POSTULATE -> PROVED (spherical).** Form B's radial action is stationary iff DRV1's P-EL holds
+  (`ELV1.radial_stationary_iff`, `ELV1.EL_of_stationary`); the law follows from stationarity with no P-EL premise
+  (`ELV1.law_of_stationary`). P2 drops out of the postulate list in spherical symmetry. The **3-D variation stays
+  OPEN** (gap (ii)).
+- **S9: Bianchi step PROVED (flat FRW).** Christoffel symbols, covariant divergence and the contracted Bianchi
+  identity are computed from the FRW metric (`ELV1.FRW.bianchi_frw`); p = -rho gives rho_Lambda and a0 constant, and
+  w != -1 gives both varying. P8 is replaced by the weaker P8' (no energy exchange of the Lambda sector). The
+  general-spacetime identity is not claimed.
+- Counts now: 34 rows; **29 PROVED, 4 PROVED (PARTIAL), 0 POSTULATE, 1 POSTULATE-FITTED (L*), 0 NOT FORMALIZED.**
+  Postulates in the spherical / FRW scope: 15 (P1, P3-P7, P8', P9-P16) plus 4 data inputs; P2 remains a postulate
+  only for non-spherical systems.
+- The ELV1 theorems are referenced by name from the `ELV1` library, not copied. `#print axioms` on the 21 cited ELV1
+  constants and 4 DRV1 companions: 25 of 25 show only `propext`, `Classical.choice`, `Quot.sound`
+  (`drv1_elv1_axioms.out`). `lake build ELV1` passes (peak RSS 0.75 GB).
+- Still open: the 3-D variation and disc existence (ii), the residuals of S12d, S13d, S14b, rule 6 (vii) and the
+  screen's covariant key (viii). Constants unchanged: kappa = 1/2, X = 5.41, L* POSTULATE-FITTED. Adopts nothing;
+  changes no gate word.
+
+**Addendum A1 (before the ELV1 patch):**
+
 **Addendum A1 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A1.md`, origin eb88293e48): the four steps the
 record did numerically are now PROVED (PARTIAL). The spine stays PARTIAL.**
 - **S14b khronon / light-cone health: PROVED (PARTIAL).** G8a's kinetic matrix, sigma elimination and Minkowski tensor
@@ -48,9 +70,9 @@ Carl's decision (2026-12-10) opened the lane. Information only: adopts nothing, 
 | | number |
 |---|---|
 | spine steps (rows of `SPINE.md` section 1) | 34 [33]: A1 added row S10c-disc |
-| PROVED | 28 [28]. Three carry a named NOT FORMALIZED part: S9 (the Bianchi step), S12b (the screen's key), S16 (R_3); S10c's disc part is now row S10c-disc |
+| PROVED | 29 after the ELV1 patch (S2b, spherical) [28]. Three carry a named NOT FORMALIZED part: S9 (the Bianchi step), S12b (the screen's key), S16 (R_3); S10c's disc part is now row S10c-disc |
 | PROVED (PARTIAL) | 4 [0]: S10c-disc, S12d, S13d, S14b, each with its residual in `SPINE.md` |
-| POSTULATE | 1 (S2b, the Euler-Lagrange equation P2) |
+| POSTULATE | 0 after the ELV1 patch [1: S2b, the Euler-Lagrange equation P2, now PROVED in spherical symmetry] |
 | POSTULATE-FITTED | 1 (S17, L*) |
 | NOT FORMALIZED | 0 [3] |
 | Lean theorems written | 125 [91] in 12 [8] modules plus the root, plus 34 postulate fields |
@@ -62,10 +84,10 @@ Which postulates the proved steps rest on (the full table is in `SPINE.md`):
 | postulate | proved steps that use it |
 |---|---|
 | P1 action F | S2a, S3-S7, S10, S11a, S12a, S14a |
-| P2 Euler-Lagrange, P3 matter, P4 regularity | S2c, S4 (law), and through S4: S5-S7, S10, S11a, S12a |
+| P2 Euler-Lagrange, P3 matter, P4 regularity | S2c, S4 (law), and through S4: S5-S7, S10, S11a, S12a. P2 is a theorem in spherical symmetry (ELV1); it is needed as a postulate only for non-spherical systems |
 | P5 tie, P7 footing | S7 (zero point), S8 |
 | **P6 kappa (FITTED)** | **only** S8b, S8c, S8d (the values a0 = c H0/5.789 and sqrt(Omega_L) times it, and c^2 sqrt(Lambda/32 pi)). The law, BTFR, phantom, lensing, Solar-System and FRW theorems hold for any kappa. The MUTATE twin confirms this. |
-| P8 Lambda | S9 |
+| P8 Lambda | S9; on flat FRW P8 is a theorem from P8' (ELV1) |
 | P9 charge, P10 Friedmann | S13a, S13c |
 | **P11 X (FITTED)** | S13c (Omega_m = (1 + X) Omega_b), S15 (baryon fraction 100/641) |
 | P12 no slip, lensing | S11a, G3, G5 |
@@ -179,3 +201,4 @@ DRV1 before A1:
   `drv1_axioms.out`, `drv1_mutate.py`/`.out` (+ three Lean outputs), `drv1_regress.py`/`.out`,
   `drv1_cert_inventory.py`/`.tsv`/`.out`.
 - A1: `FROZEN_CRITERIA_A1.md`, `drv1_a1_mutate.py`/`.out` (+ eight Lean outputs), `drv1_a1_regress.py`/`.out`.
+- ELV1 patch: `fable_independent_2026/lean_2026/DRV1_ELV1_Axioms.lean` (imports DRV1 and ELV1) -> `drv1_elv1_axioms.out`.

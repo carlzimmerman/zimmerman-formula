@@ -22,16 +22,20 @@ So the postulate set is not vacuous.
 
 ## The irreducible list (16 postulates, 4 data inputs)
 
+After the ELV1 patch (origin 1bdff3083a): P2 is a theorem in spherical symmetry and stays a postulate only for
+non-spherical systems; P8 is a theorem on flat FRW from the weaker P8' (no energy exchange of the Lambda sector). In
+the spherical / FRW scope the list is therefore 15 postulates (P1, P3-P7, P8', P9-P16) and 4 data inputs.
+
 | # | name | plain words | in Lean | status |
 |---|---|---|---|---|
 | P1 | P-action | The static sector's Lagrangian is AQUAL with F(s) = s - 2 sqrt s + 2 log(1 + sqrt s). It is the same law as QX17B's W in Legendre form. | `DRV1.F` (definition); everything downstream is proved from it | POSTULATE (chosen so that the law comes out; the form of the law is a choice, not derived) |
-| P2 | P-EL | The radial field equation is the action's Euler-Lagrange equation in divergence form: d/dr [r^2 mu(g/a0) g] = 4 pi G r^2 rho. | `StaticSphere.EL`; hypothesis `hEL` of `Field.gauss_form` | POSTULATE. In principle it follows from P1 by the Euler-Lagrange theorem, but the variation is NOT FORMALIZED (Mathlib has no field-theory variational calculus). Proved: the bracket is the g-derivative of P1's density (`Law.flux_from_F`). |
+| P2 | P-EL | The radial field equation is the action's Euler-Lagrange equation in divergence form: d/dr [r^2 mu(g/a0) g] = 4 pi G r^2 rho. | `StaticSphere.EL`; hypothesis `hEL` of `Field.gauss_form` | THEOREM in spherical symmetry (ELV1 `radial_stationary_iff`, `EL_of_stationary`; origin 1bdff3083a). The dynamics is stationarity of the radial action built from P1. As a postulate, P2 is needed only for non-spherical systems (the 3-D variation is NOT FORMALIZED). Proved: the bracket is the g-derivative of P1's density (`Law.flux_from_F`). |
 | P3 | P-matter | Matter couples to the metric only. The baryons' Newtonian field obeys Gauss: g_N = G M / r^2 with M' = 4 pi r^2 rho. | `StaticSphere.newton`, `StaticSphere.mass` | POSTULATE (rule 1) |
 | P4 | P-regularity | r^2 (mu(g/a0) g - g_N) -> 0 at the centre. | `StaticSphere.reg` | POSTULATE (boundary condition) |
 | P5 | P-tie | a0 is kappa times a monomial in (c, G, rho). | `Scale.a0tie`, `FormB.a0` | POSTULATE for the monomial restriction. The exponents (1, 1/2, 1/2) are then PROVED by units (`Scale.dim_unique`). |
 | P6 | P-kappa | kappa = 1/2 | `FormB.κ_fitted` | **POSTULATE-FITTED** |
 | P7 | P-footing | rho is rho_DE = Omega_L rho_crit (canonical) or rho_crit (alt). | `Footing.canonical` / `.alt` in `FormB.a0` | POSTULATE, one per footing. Never pooled. |
-| P8 | P-Lambda | rho_Lambda has zero time derivative. This is the Bianchi identity's content when Lambda couples to no field (AZT1 P2). | hypothesis `hd` of `Scale.rho_const_of_bianchi`, `Scale.a0_const` | POSTULATE. The covariant-divergence identity is tensor calculus, NOT FORMALIZED. In `FormB`, a0 is a coefficient (a real number), which is AZT1 P1. |
+| P8 | P-Lambda | rho_Lambda has zero time derivative. This is the Bianchi identity's content when Lambda couples to no field (AZT1 P2). | hypothesis `hd` of `Scale.rho_const_of_bianchi`, `Scale.a0_const` | THEOREM on flat FRW from P8'. P8' says the Lambda component exchanges no energy with the other sectors: either it is conserved on its own (`ELV1.FRW.lambda_rho_const`), or Einstein's equation holds for the total fluid and the non-Lambda sector is conserved on its own (`ELV1.FRW.lambda_const_of_einstein`). The covariant-divergence calculus is now formalized on FRW (ELV1). In `FormB`, a0 is a coefficient (a real number), which is AZT1 P1. |
 | P9 | P-charge | One conserved current (rules 2, 3): n' = -3 (a'/a) n on FRW. | `Background.conserved` | POSTULATE |
 | P10 | P-Friedmann | H^2 = (8 pi G / 3)(rho_b + X rho_b + rho_L), with H = a'/a. The clock sector adds no stress on FRW. | `Background.friedmann`, `Background.hubble` | POSTULATE. Supported, not derived: QX17B's FRW stress-zero identity is re-proved as `Cosmo.ac2q_frw_stress_zero`, and L297's Y-gating as `Cosmo.Y_gating`. |
 | P11 | P-share | X = 5.41 units of charge per unit of baryons | `FormB.X_fitted` | **POSTULATE-FITTED** (to the CMB) |
@@ -54,6 +58,8 @@ The integer k = 3 of rule 6 sits inside P16.
 | the deep-MOND limit nu(y) sqrt y -> 1 | `Law.nuB_deep` | P1 |
 | the BTFR v^4 -> G M a0 | `Scale.btfr`, `FormB.btfr_limit` | P1-P4, P5 |
 | the exponents of the tie | `Scale.dim_unique` | P5 (monomial) + units |
+| P2, the radial Euler-Lagrange equation (spherical) | `ELV1.radial_stationary_iff`, `ELV1.EL_of_stationary`, `ELV1.law_of_stationary` (ELV1 library) | P1, P3, P4 |
+| P8, rho_Lambda constant (flat FRW) | `ELV1.FRW.lambda_rho_const`, `ELV1.FRW.lambda_const_of_einstein`, `ELV1.FRW.bianchi_frw` (ELV1 library) | P8' |
 | a0 constant in time | `Scale.rho_const_of_bianchi`, `Scale.a0_const` | P8 |
 | the charge dilutes as cold dust (rule 3) | `Cosmo.conserved_comoving`, `Background.dust` | P9 |
 | Omega_m = (1 + X) Omega_b and the expansion rate | `Cosmo.friedmann_share`, `Background.expansion` | P9-P11 |

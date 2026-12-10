@@ -8,6 +8,11 @@ Addendum A1 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A1.md`, origi
 steps the record did numerically: S10c-disc, S12d, S13d, S14b. Each is now **PROVED (PARTIAL)** with its exact
 residual named in its row.
 
+ELV1 patch (lane ELV1, origin 1bdff3083a; `ELV1_SPINE_PATCH.md`), applied here: S2b and S9 now cite theorems of
+the separate Lean library `ELV1` (which imports DRV1's Law, Field, Scale and Spine unchanged). They are referenced
+by name (`ELV1.x`, `ELV1.FRW.x`), not copied; `drv1_elv1_axioms.out` (from `DRV1_ELV1_Axioms.lean`, which imports
+both libraries) shows every cited constant clean.
+
 Naming: `Module.name` (Law, Field, Scale, Phantom, Lensing, Solar, Cosmo, Health, PPN, Disc, Perturb) is the Lean
 constant `DRV1.name`;
 `FormB.x`, `StaticSphere.x` and `Background.x` are `DRV1.FormB.x` and so on.
@@ -27,10 +32,10 @@ Every theorem below depends only on `propext`, `Classical.choice`, `Quot.sound` 
 |---|---|---|---|---|
 | S1 | the postulate set is consistent | `FormB.consistent`, `StaticSphere.pointMass`, `Background.exists_bg` | PROVED | - |
 | S2a | the radial density (a0^2/8 pi G) F(g^2/a0^2) has g-derivative mu(g/a0) g / (4 pi G) | `Law.flux_from_F` | PROVED | P1 |
-| S2b | the field equation d/dr[r^2 mu g] = 4 pi G r^2 rho is the action's Euler-Lagrange equation | `StaticSphere.EL` (field) | POSTULATE (P2); NOT FORMALIZED (why: Mathlib has no variational calculus for fields) | P1 |
+| S2b | the field equation d/dr[r^2 mu g] = 4 pi G r^2 rho is the action's Euler-Lagrange equation | `ELV1.first_variation`, `ELV1.first_variation_EL`, `ELV1.fundamental_lemma`, `ELV1.stationary_iff_EL`, `ELV1.Lrad_hasDeriv`, `ELV1.radial_stationary_iff`, `ELV1.EL_of_stationary` (was the field `StaticSphere.EL`) | **PROVED (spherical; ELV1)**: form B's radial action is stationary on [a, b] iff DRV1's P-EL holds on [a, b] (phi C^2, phi' > 0, rho continuous). The non-spherical 3-D variation is NOT FORMALIZED and stays open under gap (ii). | P1 |
 | S2c | spherical Gauss step: mu(g/a0) g = g_N at every r > 0 | `Field.gauss_flux_deriv`, `Field.gauss_form` | PROVED | P2, P3, P4 |
 | S3 | F'(x^2) = mu(x) = x/(1 + x) | `Law.F_hasDeriv`, `Law.muB_eq_Fprime` | PROVED | P1 |
-| S4 | mu(g/a0) g = g_N iff g = nu(g_N/a0) g_N, nu(y) = 1/2 + sqrt(1/4 + 1/y), iff g^2/(a0+g) = g_N | `Law.muB_inv_iff`, `Law.nuB_root`, `Law.law_iff_nu`, `Law.gauss_iff_law`, `Field.spherical_law`, `Field.spherical_law_rule4`, `StaticSphere.law`, `StaticSphere.law_rule4` | PROVED: **nu is DERIVED from the action in spherical symmetry**; the action's F is postulated | P1-P4 |
+| S4 | mu(g/a0) g = g_N iff g = nu(g_N/a0) g_N, nu(y) = 1/2 + sqrt(1/4 + 1/y), iff g^2/(a0+g) = g_N | `Law.muB_inv_iff`, `Law.nuB_root`, `Law.law_iff_nu`, `Law.gauss_iff_law`, `Field.spherical_law`, `Field.spherical_law_rule4`, `StaticSphere.law`, `StaticSphere.law_rule4`, `ELV1.law_of_stationary` | PROVED: **nu is DERIVED from the action in spherical symmetry**; the action's F is postulated. P2 is not needed in spherical symmetry (`ELV1.staticSphereOfStationary` builds a `StaticSphere` whose `EL` field is proved) | P1, P3, P4 (P2 now a theorem here) |
 | S5 | Newtonian limit: 1 <= nu(y) <= 1 + 1/y, nu -> 1; 0 <= g - g_N <= a0 | `Law.nuB_ge_one`, `Law.nuB_newton_bound`, `Law.nuB_newton`, `Law.newton_excess`, `StaticSphere.newton_limit` | PROVED | S4 |
 | S6 | deep limit: nu(y) sqrt y = sqrt y/2 + sqrt(y/4 + 1) -> 1; g = [nu sqrt y] sqrt(g_N a0) | `Law.nuB_mul_sqrt`, `Law.nuB_deep`, `Law.deep_form`, `StaticSphere.deep` | PROVED | S4 |
 | S7 | BTFR: (r g)^2 -> G M a0 for a point mass, on either footing | `Scale.btfr`, `Scale.btfr_tied`, `FormB.btfr_limit` | PROVED | S6, P5-P7 |
@@ -39,7 +44,7 @@ Every theorem below depends only on `propext`, `Classical.choice`, `Quot.sound` 
 | S8c | CANONICAL: a0 = sqrt(Omega_L) c H0 / (2 sqrt(8 pi/3)); ratio to alt = sqrt(Omega_L) for any kappa > 0 | `Scale.a0_canonical_general`, `Scale.a0_canonical_footing`, `Scale.footing_ratio`, `FormB.a0_canonical_value`, `FormB.footings_ratio` | PROVED | P5, **P6 (FITTED)**, P7 canonical |
 | S8d | Lambda form: a0 = c^2 sqrt(Lambda / 32 pi) | `Scale.a0_lambda_form`, `FormB.a0_lambda_value` | PROVED | P5, P6 |
 | S8e | kappa is a0 / (c sqrt(G rho)): nothing fixes its value | `Scale.kappa_of_a0` | PROVED (a statement that kappa is free) | P5 |
-| S9 | a0 constant (AZT1) | `Scale.rho_const_of_bianchi`, `Scale.a0_const`; in `FormB` a0 is a coefficient | PROVED from P8; the Bianchi tensor step is NOT FORMALIZED (why: no covariant-divergence calculus) | P8 |
+| S9 | a0 constant (AZT1) | `Scale.rho_const_of_bianchi`, `Scale.a0_const`; in `FormB` a0 is a coefficient; on flat FRW: `ELV1.FRW.christoffel`, `ELV1.FRW.conservation_iff`, `ELV1.FRW.lambda_rho_const`, `ELV1.FRW.lambda_a0_const`; Bianchi: `ELV1.FRW.ricci`, `ELV1.FRW.einstein`, `ELV1.FRW.bianchi_frw`, `ELV1.FRW.conservation_of_einstein`, `ELV1.FRW.lambda_const_of_einstein`, `ELV1.FRW.a0_const_of_einstein`; converse: `ELV1.FRW.rho_varies`, `ELV1.FRW.a0_varies` | **PROVED (flat FRW; ELV1)**: Christoffel symbols from the metric; nabla_mu T^{mu nu} = 0 iff rho' + 3H(rho + p) = 0; nabla_mu G^{mu nu} = 0 (contracted Bianchi on FRW); p = -rho gives rho_Lambda and a0 constant; w != -1 gives both varying. The Bianchi identity on a general spacetime is NOT CLAIMED. | P8' (`POSTULATES.md`) |
 | S10a | phantom mass (nu - 1) M = M (sqrt(1/4 + 1/y) - 1/2) >= 0 | `Phantom.phantom_point`, `Phantom.phantom_point_nonneg` | PROVED | S4 |
 | S10b | spherical phantom density: d/dr[(nu - 1) M] = 4 pi r^2 rho_ph, rho_ph = rho((y nu)' - 1) + a0 y (nu - (y nu)')/(2 pi G r) | `Phantom.phantom_density`, `StaticSphere.phantom` | PROVED | S4, P3 |
 | S10c | rho >= 0 implies rho_ph >= 0 (spherical) | `Phantom.nuB_gt_ynuDeriv`, `Law.ynu_deriv_gt_one`, `Phantom.phantom_density_nonneg` | PROVED; the non-spherical (disc) case is row S10c-disc | S10b |
@@ -77,7 +82,7 @@ omega_d/omega_b against X is information only.
 
 | gate | final word (can / alt) | theorems the prediction rests on | not Lean (numerics, data, grader) |
 |---|---|---|---|
-| G0 (G0b) one covariant action | FAILS / FAILS | S2-S4 (`flux_from_F`, `spherical_law`): the static law comes from one action | Rule 6's charge from the clock's flow is NOT FORMALIZED (P16). JCL1/FLD1 numerics give 1-7 %. Spine gap. |
+| G0 (G0b) one covariant action | FAILS / FAILS | S2-S4 (`flux_from_F`, `spherical_law`, `ELV1.radial_stationary_iff`): the static spherical law comes from one action by a proved variation | Rule 6's charge from the clock's flow is NOT FORMALIZED (P16). JCL1/FLD1 numerics give 1-7 %. Spine gap. |
 | G1 Cassini quadrupole | PASSES / PASSES | S12b `screened_inside` (Newton inside L*), S12a | AX1's Q2 number; L* fitted (P14) |
 | G2 wide binaries | FAILS / FAILS | S12a `newton_relative`, S12b `screened_*`, S5 | CQ2/C6 solvers; Gaia data |
 | G3 PPN gamma, beta; planets | PASSES / PASSES | S11a `lensing_equals_dynamics` (P12), S12a, S12c; (A1) S12d `static_linear` (gamma = 1), `beta_one` / `beta_value` (beta = 1), `screen_ppn`, `nordtvedt`, `mercury` | the PN field equations' derivation from the action (KM3 sympy; S12d residual); V3W numerics |
@@ -96,10 +101,12 @@ omega_d/omega_b against X is information only.
 | G16 MW vertical field, pulsar accelerations | NOT DECIDED (by Carl's decision 12-07n) | S4-S8 (law, footings); (A1) S10c-disc `slab_exact` (the vertical field near a disc is the law exactly, under the slab's symmetry) | Finite-disc corrections to the slab (S10c-disc residual); RKZ/PSR1 numerics; pulsar data |
 
 **Gaps that keep the spine PARTIAL:**
-- (i) S2b: the Euler-Lagrange variation.
+- (i) S2b: the Euler-Lagrange variation. CLOSED in spherical symmetry (ELV1). The 3-D variation belongs with (ii).
 - (ii) The non-spherical field equation: G10, G11, G12, G16 use it. After A1: PROVED (PARTIAL); residual = 3-D
-  existence / uniqueness for a general disc and the Helmholtz identification (S10c-disc).
-- (iii) S9: the Bianchi tensor step.
+  existence / uniqueness for a general disc and the Helmholtz identification (S10c-disc). The 3-D (non-spherical)
+  Euler-Lagrange variation of the action is also OPEN here (ELV1 closed only the spherical one).
+- (iii) S9: the Bianchi tensor step. CLOSED on flat FRW (ELV1): the Christoffel symbols, the covariant divergence and
+  the contracted Bianchi identity are all computed from the metric. The general-spacetime identity is not claimed.
 - (iv) S12d: PPN gamma and beta at post-Newtonian order. After A1: PROVED (PARTIAL); residual = deriving the PN
   field equations from the action.
 - (v) S13d: the CMB perturbations. After A1: PROVED (PARTIAL); residual = the Boltzmann hierarchy, recombination,
@@ -109,7 +116,7 @@ omega_d/omega_b against X is information only.
 - (vii) S16: rule 6, R_3 and the joint.
 - (viii) S12b: the screen's covariant key.
 
-(i), (iii) and the literature formulas in P12 and P13 are standard results that Mathlib cannot yet state. (ii), (iv),
+(i) and (iii) are proved in their spherical / FRW scope (ELV1). The literature formulas in P12 and P13 remain. (ii), (iv),
 (v) and (vi) were real analysis the record did numerically; A1 proved their algebraic and one-dimensional content and
 named each residual, which is again a Mathlib gap (PDE on R^3, Lorentzian curvature, infinite ODE hierarchies,
 unbounded operators) or the record's numerics. (vii) and (viii) are not derivable on the record.
