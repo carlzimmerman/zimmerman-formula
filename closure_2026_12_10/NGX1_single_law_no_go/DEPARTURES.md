@@ -23,3 +23,32 @@ X_flip = the minimum over those members (parametric grid and every spline-search
 
 **D4 (sub-set searches).** The spline sub-set searches ({R1..R4} and "R1 removed") run on variant E0 only (R2-R4 do
 not depend on the galaxy EFE variant); the full-set searches run on E0, E-A and E-B.
+
+**D5 (MUTATE power; written before K1 or any MUTATE run).** The frozen MUTATE flips the sign of the transfer term.
+On planted rows D = log10(nu_M*/nu_B) it grades a member m at D + log10(nu_m/nu_B) instead of log10(nu_M*/nu_m).
+Any M* passing G1/G3 is a fast-transition member, and at the HUDs' y (0.01-0.07) fast transitions sit within
+~0.04 dex of form B (by hand: nu_beta=3(0.03) = 5.77 vs nu_B 6.29), so the flipped rows still clear the -0.10 line
+and the sign flip has almost no power here. It is still run and printed (information). The GATING mutation is
+MUTATE-U: an a0 units slip in the galaxy rows (the member read at y_B / (10 f) instead of y_B / f, env
+NGX1_MUTATE=U); K1 under MUTATE-U must FAIL.
+
+**D6 (POST HOC, after K1 ran: K1 has no M*).** K1 as frozen picks M* among members passing {R1, R2, R3} and R7's
+four SPARC words. On the parametric grid NONE exists on either footing (R1-passing members have Q2 >= 1.68e-26;
+Q2-passing members have R1 rms >= 0.0765). So K1 FAILS as frozen and, by section 6, the word is printed NOT
+CERTIFIED. As information only, K1' re-runs the machinery check with M* chosen among members passing R1 and R7's
+four SPARC words (lowest R1 rms), the search graded on {R1, R4, R5, R6, R7}; MUTATE-U and the sign flip are re-run
+on K1'. K1' cannot change the certification; it shows whether the search recovers a planted member at all.
+
+**D7 (POST HOC, requested by the parent session on Carl's lane after D6; written before any reading of the sets it
+defines).** Seen before writing: the Cassini-included spline starts (T 4.2-13.5) and the grid's SPARC-vs-Cassini split
+(D6). A NO-GO carried by the Solar System rows is D7c's known unscreened result and says nothing new about the lane's
+question (binaries vs HUDs vs SPARC). So the HEADLINE word is moved to:
+- **Set A** = {R1, R4, R5, R6, R7} (G1/G3 dropped; any member must still be screened in the Solar System, as form B
+  is; D7c's scope note), with R4 = RAW2 raw; **Set A'** the same with R4' (Arm A band).
+- **Set B (form B's own screen on every row):** the record's screen (L* 24 pc) acts below ~24 pc; the wide binaries
+  (2-30 kAU = 0.01-0.15 pc) sit 160-2,400x inside it, so every member reads Newtonian there (the record's screened
+  gamma_v - 1 = 8.1e-6, LAW_REGRADE G2 row), G1/G3 pass for every member as they do for form B, and the galaxy rows
+  (kpc) are untouched. Set B = {R1, R5, R6, R7} with R4 fixed at gamma = 1 + 8.1e-6 against RAW2 raw (and Arm A).
+Same word rules, T_min, words per footing and variant. Spline searches for A (E0, E-A, E-B), A' (E0) and B (E0, E-A,
+E-B), S and S+, both footings, 8 starts each; the grid covers all. The Cassini-included set P keeps its word, printed
+beside. The control certification (K1 as frozen FAILED, K2 alt FAILED) applies unchanged to every set.

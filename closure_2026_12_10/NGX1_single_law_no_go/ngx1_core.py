@@ -15,8 +15,9 @@ from scipy.optimize import brentq
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-MUT = os.environ.get("NGX1_MUTATE", "") == "1"          # MUTATE: sign of the law-transfer term in R5/R6/R7 flipped
-SGN = -1.0 if MUT else 1.0
+MUT = os.environ.get("NGX1_MUTATE", "")                # "1": sign of the transfer term flipped (information, D5)
+SGN = -1.0 if MUT == "1" else 1.0                       # "U": a0 units slip x10 in the galaxy rows (gating, D5)
+USLIP = 10.0 if MUT == "U" else 1.0
 FOOT = ("canonical", "alt")
 A0F = {"canonical": 9.3603e-11, "alt": 1.1312e-10}
 FGRID = np.exp(np.linspace(math.log(0.5), math.log(2.0), 31))
@@ -125,7 +126,7 @@ def galaxy_nu(m, foot, var, cls):
     """nu as a function of y in FOOTING a0 units, for class 'hud' or 'sp' under variant var."""
     e_foot = EXT[var][foot][0 if cls == "hud" else 1]
     nf = m.nu_eff(e_foot / m.f) if e_foot > 0 else m.nu
-    return lambda yfoot: nf(np.asarray(yfoot, float) / m.f)
+    return lambda yfoot: nf(np.asarray(yfoot, float) / (m.f * USLIP))
 
 # ------------------------------------------------------------------ R1: G10a
 _LR = os.path.join(REPO, "deepseek_push/AGENTS_2026_12_10/LAW_REGRADE")
