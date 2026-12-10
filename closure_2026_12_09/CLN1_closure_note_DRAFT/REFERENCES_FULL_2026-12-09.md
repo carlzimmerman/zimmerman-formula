@@ -1,0 +1,6 @@
+# CLN1: full citations for the two minimal references (read 2026-12-09, on Carl's typed GO "Yes, fetch them")
+
+The published CLN1 v3.3 (DOI 10.5281/zenodo.25030690) cites these two works by arXiv id only. Below are the full entries, read from their arXiv abstract pages (https://arxiv.org/abs/2501.03409 and https://arxiv.org/abs/2611.14635, HTTP 200). They are for the next CLN1 version. A new Zenodo version still needs Carl's typed publish.
+
+- Donlon, T., II, Chakrabarti, S., Vanderwaal, S., Widrow, L. M., Ransom, S., & Ramirez-Ruiz, E. 2025, "Empirical Modeling of Magnetic Braking in Millisecond Pulsars to Measure the Local Dark Matter Density and Effects of Orbiting Satellite Galaxies", arXiv:2501.03409v2 (v1 6 Jan 2025; v2 22 May 2025). The abstract page shows no journal reference line.
+- Mancera Piña, P. E., Oosterloo, T., Fraternali, F., Adams, E. A. K., Afruni, A., Bacchini, C., Di Teodoro, E. M., Gault, L., Ponomareva, A. A., Read, J. I., & Šiljeg, B. 2026, "FRIDA: Finding Rotation In ultra-Diffuse gAlaxies. I. Programme overview, resolved gas density profiles, and HI mass-size relation", arXiv:2611.14635v2 (v1 10 Nov 2026; v2 18 Nov 2026). The page's comments say it is accepted for publication in A&A; there is no journal reference line yet.
