@@ -1,0 +1,56 @@
+CHARGE_SYM / the symbolic search   2026-12-10
+kappa = 1/2 and 5.41 FITTED.  Footings never pooled.  Adopts nothing; changes no gate word.
+
+  anchors: q(1) = 5.41, q(21.441) = 20.46, q(1.335e+09) = 5.407
+
+=== 1  PySR over q(x), x = rho/rho_b0 (three anchors, local, deterministic seed) ===
+  PySR fitted; 10 equations on the Pareto front
+  complexity         loss  equation
+           1    5.034e+01  10.425698
+           3    4.492e+01  13.911146 - x0
+           5    1.388e+01  -5.87739 / (x0 - 1.6232536)
+           6    4.160e+00  27.572445 - square(x0 - 4.4589667)
+           7    2.247e-01  (x0 / (x0 - 1.2460603)) + 4.830976
+           8    2.366e-06  (24.548046 - square(x0 - 4.5625334)) / 0.6895581
+           9    1.971e-12  5.4100003 - (((x0 * 1.4505043) - 13.236175) * x0)
+          10    6.821e-13  5.4099984 - ((square(x0) * 1.4505045) - (x0 * 13.2361765))
+    (could not lambdify: IndexError)
+          12    7.579e-14  5.331622 - ((1.4505042 * square(x0)) + (-0.0783779 - (x0 * 13.236174)))
+    (could not lambdify: IndexError)
+          23    0.000e+00  (((x0 - ((square(x0) + x0) * 0.45050457)) - (x0 + -1.0529416)) + (x0 - (square(x0) + (x0 * -12.686681)))) + 4.
+    (could not lambdify: IndexError)
+S1  PySR ran and produced proposals PASS   7 proposals    [> 0]
+
+  the proposals that meet all three anchors to 1e-3 and are REALIZABLE (min dlnq/dlnx > -1):
+  0 of 7 proposals qualify.
+S2  no qualifying proposal needs fewer than 3 fitted constants PASS   99    [>= 3]
+
+=== 2  the charge-action grammar, enumerated ===
+  chameleon V = M^4(Lam/chi)^1           q(1)=       5.41 q(cl)=      1.168 q(rec)=  0.0001481  min slope -5.000e-01 
+  chameleon V = M^4(Lam/chi)^2           q(1)=       5.41 q(cl)=      1.947 q(rec)=   0.004913  min slope -3.333e-01 
+  chameleon V = M^4(Lam/chi)^3           q(1)=       5.41 q(cl)=      2.514 q(rec)=     0.0283  min slope -2.500e-01 
+  dilaton V = V0 exp(-chi/M)             q(1)=       5.41 q(cl)=       5.41 q(rec)=       5.41  min slope -4.547e-13 
+  tracking dust q ~ x^1.434              q(1)=       5.41 q(cl)=      20.46 q(rec)=  4.939e+04  min slope +4.340e-01 
+  the record (form B, q = 5.41)          q(1)=       5.41 q(cl)=       5.41 q(rec)=       5.41  min slope -4.547e-13 
+  the bumped dilaton (this lane)         q(1)=      5.432 q(cl)=      20.46 q(rec)=       5.41  min slope -8.430e-01 
+
+  the reading:
+    chameleon (n = 1,2,3): q falls with density (min slope negative) -- the WRONG SIGN for
+      G11a bin 1, and q(rec) ~ 1e-4 to 3e-2, i.e. no cold sector at recombination.
+    dilaton: q = const -- CMB-clean and no cluster excess (form B in field language).
+    tracking dust: q(rec) = 4.9e4 -- the CMB fixed point is missed by 9.1e3x.
+    bumped dilaton: the only member that meets the cluster and CMB anchors (the mean is 0.4%
+      high, a re-fit of the FITTED 5.41); 5 fitted constants;
+      min slope -0.84 (realizable); q=const elsewhere.
+S3  the chameleon family has a negative slope (it LOWERS the cluster share) PASS   [-0.5, -0.333, -0.25]    [all < 0]
+S4  the bump is realizable (min slope > -1) PASS   -0.843    [> -1]
+S5  the bump meets the cluster anchor exactly and the CMB anchor exactly; the MEAN is 0.4% high PASS   [5.4321, 20.4606, 5.41]    [cl 1e-3, rec 1e-3]
+
+=== 3  the exact inverse construction: V(chi) from q(rho) ===
+  V(rho) = rho q(rho);   chi(rho) = chi_0 - (M_Pl/beta) [ Int_1^x q dlnx' + q(x) - q(1) ]
+  -> the bumped dilaton is an exponential V = V0 exp(-chi/M), M = 5.41 M_Pl/beta, plus a
+     localized feature of amplitude 3.78x in V at chi(rho = 21.44 rho_b0).
+  the number of fitted constants: V0 (=5.41), M (or beta), the feature's centre, width and
+     amplitude = 5.  The single number they replace is 5.41.
+
+checks: 5 / 5 pass

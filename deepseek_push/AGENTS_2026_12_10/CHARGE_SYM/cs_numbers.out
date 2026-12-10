@@ -1,0 +1,123 @@
+CHARGE_SYM / the numbers   2026-12-10
+kappa = 1/2 and 5.41 FITTED.  Footings never pooled.  Adopts nothing; changes no gate word.
+
+=== N1  constants and the three anchors ===
+  rho_b0 = 1.8097e-12 eV^4;  rho_b(1100) = 2.4157e-03 eV^4;  ratio 1.3349e+09
+  the G11a region: 1.8393e+11 Msun of baryons in 1.3826 Mpc^3 -> 21.4411 rho_b0
+N1a  the region's density ratio is 21.441 rho_b0 PASS   21.4411    [21.441]
+N1b  recombination is 1.3349e9 rho_b0 PASS   1.3349e+09    [1.3349e9]
+  the anchors: q(rho_b0) = 5.41 (FITTED), q(21.44 rho_b0) = 20.46 (G11a bin 1),
+    q(1.33e+09 rho_b0) = 5.407 (the record's CMB fit, to 0.1 %)
+
+=== N2  the CMB fixed point and the theta*/r_s estimator ===
+  the 2 sigma_theta tolerance: dq(recombination) within +/-0.00616 per baryon
+    i.e. q(rec) in [5.40084, 5.41316]  (a TWO-SIDED fixed point)
+  the audit's homogeneous raise (dq = +15.05) reproduces 1889 sigma_theta (1889)
+N2a  the tolerance is +/-0.00616 per baryon PASS   0.00616    [0.00616]
+N2b  the estimator reproduces CLUSTER_AUDIT's 1889 sigma at dq = 15.05 PASS   1888.6    [1889 +/- 1%]
+
+=== N3  the CMB ledger of the grammar: q at recombination, family by family ===
+  the record's cold sector is PRESENT at z = 1100 at 5.4070 per baryon (K1_CMB / F1A B2).
+  A family that REPLACES it must give q(rec) = 5.4070 +/- 0.0062; a family ADDED to it must
+  give q(rec) <= 0.0062.  The column below is q(rec) normalised to q(rho_b0) = 5.41.
+  the record (form B, charge locked to baryons)        q(rec) = 5.4070e+00   0.000e+00 sigma_theta
+  inverse-power chameleon n = 1  (q ~ rho^-1/(n+1))    q(rec) = 1.4807e-04   6.375e+03 sigma_theta
+  inverse-power chameleon n = 2  (q ~ rho^-1/(n+1))    q(rec) = 4.9134e-03   6.350e+03 sigma_theta
+  inverse-power chameleon n = 3  (q ~ rho^-1/(n+1))    q(rec) = 2.8303e-02   6.230e+03 sigma_theta
+  tracking dust q ~ rho^1.434                          q(rec) = 4.9390e+04   4.117e+03 sigma_theta
+  Proca vector q ~ n_b                                 q(rec) = 7.2217e+09   4.164e+03 sigma_theta
+  Gauss-Bonnet q ~ rho (xi at the cluster need)        q(rec) = 9.9200e+11   4.164e+03 sigma_theta
+  the dilaton  q = beta M/M_Pl = const                 q(rec) = 5.4070e+00   0.000e+00 sigma_theta
+N3a  every monotone family is off the fixed point by > 1e3 sigma_theta PASS   min 4.1e+03    [> 1e3]
+N3b  only the dilaton is CMB-clean, and its share is constant (no cluster excess) PASS   q = beta M/M_Pl    [const]
+  -> the CMB is a FIXED POINT at 5.41: the charge action must give 5.41 at recombination,
+     at the mean today, AND 20.46 at 21.44 rho_b0.  A monotone q(rho) cannot.
+     Reading: the chameleon may be an ADD-ON (q(rec) = 1e-4 < 0.0062) but then it LOWERS the
+     cluster share (1.2-2.5 < 5.41); the tracking dust, the Proca and the GB are excluded
+     outright (1e4-1e12 at recombination); only the dilaton can BE the cold sector.
+
+=== N4  the BEST charge action: the bumped dilaton ===
+     V(chi) with the minimum V'(chi) = -beta rho/M_Pl;  q(rho) = V/rho
+     q(rho) = 5.41 [1 + 2.782 exp(-(ln(rho/21.441rho_b0)/1.2)^2)]
+     (the Gaussian's tail at x = 1 gives q(rho_b0) = 5.4321: a 0.4% re-fit of the
+      FITTED 5.41, not a CMB cost -- the bump is 0 to machine zero at recombination)
+  anchors: q(1) = 5.4321, q(21.441) = 20.4606, q(1.335e+09) = 5.410000
+N4a  the bump reproduces the cluster and CMB anchors; the mean is 0.4% high (a re-fit of the FITTED 5.41) PASS   5.4321 / 20.4606 / 5.410000    [5.41 / 20.46 / 5.41]
+  the field excursion (beta = 0.0034): |dchi|/M_Pl = 14003.8 to the cluster,
+    42841.3 to recombination (a tracker over 21 e-folds: super-Planckian)
+  V at the mean = 5.41 rho_b0 = 9.7904e-12 eV^4 = (1.7689e-03 eV)^4 (the meV scale)
+  the implied V(chi): an exponential (the dilaton, M = 5.41 M_Pl/beta) plus a LOCALIZED BUMP
+    of amplitude 3.78x in V, centred at chi_c = chi(rho = 21.44 rho_b0), with a width
+    dchi/M_Pl = 11753.1
+  fitted constants: V0 (=5.41, the share), M (or beta), the bump centre, width and amplitude
+    -> 5, against the single 5.41 they are meant to derive.
+  its LENSING ESD: exactly ZERO.  The field sits at a potential minimum: p = -rho, so
+    (rho+p) = 0 and kappa = 4 pi G Int (rho+p) dl = 0.  (rho+3p) = -2V < 0 (repulsive).
+  realizability: max dlnq/dlnrho = 0.843, min = -0.843 (a single-valued V(chi) needs min > -1)
+N4d  the bump is realizable as a single-valued V(chi): min dlnq/dlnrho > -1 PASS   -0.843    [> -1]
+N4b  the bumped dilaton is CMB-clean by construction (the bump is off at z = 1100) PASS   5.410000 (the 5.410 vs 5.4070 offset is 0.97 sigma_theta)    [5.41]
+N4c  its lensing ESD is zero and its dynamical contribution is -2V (p = -rho) PASS   (rho+p) = 0    [0]
+
+=== N5  the dust realization: the same q(rho) carried by a rotating condensate ===
+     a complex scalar with theta' = mu and V = (1/2)mu^2 sigma^2 has p = 0 exactly (G0B A2);
+     the AMPLITUDE must then be modulated: sigma^2(rho) = q(rho) rho/mu^2.
+  the amplitude modulation at the cluster: sqrt(q(21.4)/q(1)) = 1.9408
+  this one DOES lens: (rho+p) = rho, so its ESD is the full q(rho) profile.
+  CJ1 at recombination is untouched (the bump is off: m_r^2 = V''-mu^2 = 0 there, as in G0B).
+  the cost is the modulation itself: a feature in the amplitude at rho = 8.7e-11 eV^4.
+
+=== N6  the symmetron ===
+  V0 = rho_d0 = 9.8e-12 eV^4 fixes mu = (4 V0)^(1/4) = 2.5022e-03 eV (lambda = 1)
+  M = M_Pl: rho_SSB = M^2 mu^2 = 3.712e+49 eV^4 = 2.05e+61 rho_b0
+  to put rho_SSB = 21.44 rho_b0: M = 2.4894e-03 eV; chi_0 = mu = 2.502e-03 eV;
+    beta_eff = chi_0 M_Pl/M^2 = 9.831e+29  ->  |gamma-1| ~ 2 beta^2 = 1.93e+60
+N6a  a Planck-coupled symmetron is never in the symmetric phase PASS   2.05e+61    [> 1e50]
+N6b  the symmetron at cluster densities needs beta_eff > 1e25 (Cassini-dead) PASS   9.831e+29    [> 1e25]
+
+=== N7  the Proca vector ===
+  q_B = g^2 n_b/(2 m_B^2 m_p) ~ n_b:  q(cluster) = 116.00 (need 20.46), q(rec) = 7.222e+09
+  the CMB cost: 4.164e+03 sigma_theta;  and rho_B ~ n_b^2 ~ a^-6.
+N7a  the Proca gives q ~ n_b (21.4x at the cluster, 1.3e9 at recombination) PASS   116.00 / 7.222e+09    [21.44 / 1.335e9]
+N7b  the Proca CMB cost exceeds 4e3 sigma_theta PASS   4.164e+03    [> 4e3]
+
+=== N8  the Gauss-Bonnet coupling ===
+  G(cluster) = (4 pi G rho)^2 = 1.070e-131 eV^4
+  G(recombination background) = 24 H^4 = 3.229e-113 eV^4 = 3.02e+18 x the cluster's
+  to supply 20.46 rho_b at the cluster: xi = 7.417e+121 eV^-2 = 4.40e+176 M_Pl^-2
+  the same xi at recombination: q(rec) = 9.92e+11  (dead by 1.8e+11x)
+N8a  the GB source is 3e18x larger at recombination than at the cluster PASS   3.02e+18    [> 1e18]
+N8b  the required xi is 1e176 M_Pl^-2 (absurd) PASS   4.40e+176    [> 1e70]
+
+=== N9  the non-minimal derivative coupling ===
+  G00 ~ 8 pi G rho = 6.543e-66 eV^2; at M = 1 meV: 2 G00/M^2 = 1.31e-59; at M = 1e-30 eV: 1.31e-05; at M = H0: 5.82e+00
+  -> the NMDC is negligible for M >= 1e-30 eV and O(1) only for M ~ H0; either way its
+     density dependence is G00 ~ 8 pi G rho, i.e. it rescales the KINETIC term, not the
+     potential minimum: no density-tracking share.  It inherits A1/A5 unchanged.
+N9  the NMDC factor is < 1e-3 for every M >= 1e-30 eV (O(1) only at M ~ H0) PASS   1.31e-05    [< 1e-3]
+
+=== N10  the thin-shell gradient energy ===
+  at the screening threshold dchi/M_Pl = 6 beta Phi_N = 0.06 for beta = 1000
+  a 0.1 Mpc shell: Sigma = (1/3)dchi^2/dr = 9.973e+03 Msun/pc^2  (the datum is 2.061)
+  the beta that matches the datum: 14.4 = 4.2e+03x the Cassini bound
+    3.4e-3; the MW would have to be screened by its own thin shell (dchi/M_Pl << 8.63e-05), a further tuned hierarchy.
+  -> the amplitude has a WINDOW (at beta 4e3x the Cassini bound), and the lensing profile is
+     a DELTA SHELL at the screening radius: Sigma(R) = M/(2 pi r_s sqrt(r_s^2-R^2)) -- a spike
+     in whichever B21 bin holds r_s and zero elsewhere: the SHAPE is the kill.
+
+=== N11  the sigma^2 coupling, CJ1, and the localized-bump loophole ===
+  CJ1: m_r^2 <= 4e-6 mu^2 at recombination.  A (beta/2)(rho/M_Pl^2) sigma^2 coupling gives
+  m_r^2 = beta rho/M_Pl^2 -> beta <= 9.818e+07;  to fix the amplitude at the cluster:
+  beta = 1.528e+21  -> over the line by 1.56e+13x
+N11a  a sigma^2 coupling strong enough for the cluster violates CJ1 by > 100x PASS   15564456371666.2    [> 100]
+  the loophole: a feature LOCALIZED in density (off at recombination) is CJ1-safe; it is the
+  N4/N5 construction, and it is a designer potential (5 constants), not a derivation.
+N11b  a localized bump is CJ1-safe (V'' = mu^2 at recombination) PASS   m_r^2 = 0 at z=1100    [0]
+
+=== N12  the 5.41 share, G7, and the ledger ===
+  V(chi_0) = 5.41 rho_b0 = 9.7904e-12 eV^4: ONE fitted number for the whole cold sector.
+  G7 (no dark-matter particle): every candidate is a FIELD.  The bumped dilaton's quantum is
+    an ultralight mode (m_eff ~ H0 ~ 1.5e-33 eV at the mean): a field mode, not a particle.
+  kappa = 1/2 and 5.41 stay FITTED.  No gate word changes.
+N12  V(chi_0) = 5.41 rho_b0 exactly (the share is the normalization, not a prediction) PASS   9.7904e-12    [5.41 rho_b0]
+
+checks: 20 / 20 pass

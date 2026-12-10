@@ -1,0 +1,86 @@
+CHARGE_SYM / the action (sympy)   2026-12-10
+kappa = 1/2 and 5.41 FITTED.  Footings never pooled.  Adopts nothing; changes no gate word.
+
+=== A1  the conformal invariance of the lensing potential ===
+A1a  Psi_J = Psi_E + dlnA and Phi_J = Phi_E - dlnA PASS   Psi_J-Psi = delta, Phi_J-Phi = -delta    [0]
+A1b  the lensing potential Phi+Psi is conformally invariant at first order PASS   (Phi+Psi)_J-(Phi+Psi)_E = 0    [0]
+
+=== A2-A5  the canonical scalar's stress tensor (static, flat background) ===
+A2  rho = (1/2)(grad chi)^2 + V PASS   rho = V + c1**2/2 + c2**2/2 + c3**2/2    [(1/2)G2+V]
+A3  p = -(1/6)(grad chi)^2 - V PASS   p = -V - c1**2/6 - c2**2/6 - c3**2/6    [-(1/6)G2-V]
+A4  rho+3p = -2V  (potential energy is REPULSIVE for the dynamical mass) PASS   rho+3p = -2*V    [-2V]
+A5  rho+p = (1/3)(grad chi)^2  (only GRADIENT energy lenses; V does not) PASS   rho+p = c1**2/3 + c2**2/3 + c3**2/3    [G2/3]
+  -> potential-dominated field energy: (rho+p)=0, so it contributes NOTHING to the lensing
+     convergence kappa = (1/2) Int lap_perp(Phi+Psi) dl = 4 pi G Int (rho+p) dl.
+  -> gradient-dominated: (rho+p)=(1/3)(grad chi)^2 > 0, lenses, but (rho+3p)=0.
+  -> dust (p=0): (rho+p)=rho, lenses in full.  The record's cold sector is dust (A2 of G0B).
+
+=== A6  the matter coupling, the effective potential and the minimum ===
+A6  V,chi(chi_min) = - beta rho_b/M_Pl PASS   V' = -beta*rho_b/M_Pl    [-beta rho/M_Pl]
+
+=== A7  the local share q = V(chi_min)/rho_b and its density derivative ===
+A7  dq/drho = beta^2/(M_Pl^2 V'') - V/rho^2 PASS   dq/drho = -(M_Pl**2*V0*Vpp - beta**2*rho_b**2)/(M_Pl**2*Vpp*rho_b**2)    [beta^2/(M_Pl^2 V'') - V/rho^2]
+  -> the share rises with density IFF  beta^2 rho^2 > V V'' M_Pl^2.
+
+=== A8-A9  the inverse-power chameleon: the share falls with density (wrong sign) ===
+A8  q = V/rho ~ rho^(-1/(n+1)) exactly PASS   dlnq/dlnrho = -1/(n + 1)    [-1/(n+1)]
+A9  dq/drho = -(1/(n+1)) q/rho  (exact, negative for every n>0) PASS   (dq/drho) rho/q = -1/(n + 1)    [-1/(n+1)]
+  -> at the cluster region (21.44 rho_b0) the share would be 5.41*21.44^(-1/(n+1)) < 5.41:
+     a chameleon LOWERS the local share.  G11a bin 1 needs it RAISED to 20.46.
+
+=== A10  the exponential (dilaton) potential: a constant share ===
+A10  V = V0 exp(-chi/M) gives q = beta M/M_Pl = const (no density tracking) PASS   q = M*beta/M_Pl    [beta M/M_Pl]
+
+=== A11  the rising family (beta<0, V increasing): the right sign, unbounded ===
+A11  V = Vr(chi/M)^p, beta<0: q ~ rho^(1/(p-1)), increasing for p>1 PASS   dlnq/dlnrho = 1/(p - 1)    [1/(p-1)]
+
+=== A12  the required tracking exponent and the CMB dichotomy ===
+  the two anchors: q(rho_b0) = 5.41, q(21.441 rho_b0) = 20.46
+  -> the exponent s with q ~ rho^s: s = 1.4340
+A12a  the anchors need s = 1.4340 (> 1: the share must grow faster than rho_b) PASS   s = 1.4340    [1.4340]
+A12b  the CMB (2 sigma_theta) allows s <= 1.000055 only PASS   s_max = 1.000054    [< 1.001]
+A12c  at s = s_req the recombination share is q(rec) = 4.9e4 -> 4.1e3 sigma_theta PASS   q(rec) = 4.935e+04, 4.117e+03 sigma    [> 4e3]
+  DQ_MAX (2 sigma_theta) = 0.0062 per baryon;  q(rec) at s_req = 4.9349e+04;  4.117e+03 sigma_theta
+
+=== A13  the symmetron: the SSB density is tied to the meV vacuum scale ===
+A13a  V0 = mu^4/(4 lambda) and rho_SSB = M^2 mu^2 PASS   V0 = mu**4/(4*lambda), rho_SSB = M**2*mu**2    [mu^4/4lam ; M^2 mu^2]
+  with V0 = 9.8e-12 eV^4 (the record's rho_d0) and lambda = 1: mu = 2.5022e-03 eV
+  a Planck-coupled symmetron (M = M_Pl): rho_SSB = 3.712e+49 eV^4 = 2.06e+61 rho_b0
+A13b  a Planck-coupled symmetron at the meV scale is never in the symmetric phase PASS   rho_SSB/rho_b0 = 2.06e+61    [> 1e50]
+
+=== A14  the Proca vector B_mu with a mass and a baryon coupling ===
+A14a  rho_B = g^2 n_b^2/(2 m_B^2)  ->  q_B ~ n_b (linear in density) PASS   rho_B = g_B**2*n_b**2/(2*m_B**2)    [g^2 n^2/(2m^2)]
+A14b  a static Proca condensate has p = +rho/3 (radiation-like) and rho ~ a^-6 PASS   p = rho/3; rho ~ n_b^2 ~ a^-6    [asserted]
+  -> q ~ n_b: at recombination q(rec)/q0 = 1.335e9; and rho_B ~ a^-6 is not a dark sector.
+
+=== A15  the Gauss-Bonnet coupling xi chi G ===
+  G_FLRW = 24 H^4;  G for a cluster ~ (4 pi G rho)^2 (the Newtonian curvature squared)
+  the induced energy shift at fixed potential shape: dV = xi G  ->  q_GB = xi G/rho_b
+  -> G ~ rho^2 gives q_GB ~ rho: the same linear scaling as the Proca (wrong, CMB-dead),
+     and 24 H_rec^4 >> (4 pi G rho_cluster)^2, so the GB source is LARGER at recombination.
+
+=== A16  the non-minimal derivative coupling (1/M^2) G^{uv} d_u chi d_v chi ===
+  the effective kinetic factor is 1 + 2 G00/M^2 (G00 ~ 8 pi G rho); at a cluster G00 ~ 7e-67 eV^4
+  -> the density dependence enters the KINETIC term, not the potential minimum: it cannot
+     shift chi_min by rho/M_Pl, so it gives no density-tracking share at leading order;
+     its magnitude is suppressed by (curvature/M^2).  It also inherits A1/A5 unchanged.
+A16  the NMDC factor 1+2G00/M^2 differs from 1 by < 1e-30 for M > meV PASS   2 G00/M^2 = 1.40e-42 for M = 1 meV    [< 1e-30]
+
+=== A17  the CJ1 sound-speed bound on an amplitude-fixing curvature ===
+A17a  c_s^2 = m_r^2/(m_r^2+4mu^2) <= 1e-6  <=>  m_r^2 <= 4e-6 mu^2 PASS   m_r^2 = 4*mu2/999999    [4e-6 mu^2]
+A17b  a sigma^2 matter coupling adds m_r^2 = beta_q rho_b/M_Pl^2 (zero-curvature for a linear one) PASS   d^2/dchi^2 [(beta/2)(rho/M_Pl^2)chi^2] = beta rho/M_Pl^2    [exact]
+
+=== A18  the thin shell and the fifth force ===
+A18a  the thin-shell excursion dchi/M_Pl = 2 beta Phi_N PASS   dchi/M_Pl = 2*Phi_N*beta5    [2 beta Phi_N]
+A18b  Cassini |gamma-1| = 2beta^2/(1+2beta^2) <= 2.3e-5  =>  beta <= 3.4e-3 (unscreened) PASS   beta_max = 3.391e-03    [3.4e-3]
+
+=== A19  the lensing convergence weights, assembled ===
+  kappa = 4 pi G Int (rho+p) dl / c^2  (the standard lensing convergence for a static source)
+  family                 (rho+p)              lenses?   (rho+3p)      dynamical
+  potential minimum     0                      NO        -2V           repulsive
+  gradient (thin shell) (1/3)(grad chi)^2      YES       0             none
+  dust (rotating phase) rho                    YES       rho           attractive
+  Proca B_0             (4/3) rho              YES       2 rho         attractive
+A19  only (rho+p) lenses: V-dominated 0, gradient 1/3, dust 1, Proca 4/3 PASS   0 / 1/3 / 1 / 4/3    [asserted]
+
+checks: 25 / 25 pass

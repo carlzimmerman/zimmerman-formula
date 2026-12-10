@@ -1,0 +1,49 @@
+CHARGE_SYM / the profile   2026-12-10
+kappa = 1/2 and 5.41 FITTED.  Footings never pooled.  Adopts nothing; changes no gate word.
+
+  rho_b0 = 1.8097e-12 eV^4;  Mpc = 1.5638e+29 eV^-1;  beta = 1e+06
+=== 1  the median-M3 cluster's baryon profile (committed X2 catalogue, the record's gas_shape) ===
+  cluster index 155 of the M3 tercile: Mgas500 4.762e+13 Msun, R500 1.0950 Mpc
+  M_b(3 Mpc) = 1.7111e+14 Msun;  rho_b(0.02 Mpc) = 2.628e+04 rho_b0;  rho_b(0.7 Mpc) = 1557.19 rho_b0
+1a  the profile spans > 1.5 decades in density PASS   2.04e+02    [> 30]
+
+=== 2  the minimum relation inverted: chi_min(rho) and V(chi) ===
+  chi spans +6.2307e-05 .. -1.4410e-04 M_Pl over rho 1e-5 .. 1e9 rho_b0
+  V spans 9.790e-17 .. 9.790e-03 eV^4  (DEcreasing in chi: V' < 0)
+2a  V(chi) is single-valued and monotone DECREASING in chi PASS   dV/dlnrho > 0 True    [both]
+  max relative residual of V'(chi) = -beta rho/M_Pl: 5.99e-06
+2b  the reconstructed V(chi) satisfies the minimum relation to < 1e-3 PASS   5.99e-06    [< 1e-3]
+
+=== 3  the static Klein-Gordon equation  chi'' + (2/r) chi' = V'(chi) + beta rho_b(r)/M_Pl ===
+  m_eff(r): 3.826e-26 eV at 0.02 Mpc, 9.373e-27 at 0.7 Mpc, 2.174e-27 at 3 Mpc
+  m_eff R: 1.2e+02 at 0.02 Mpc, 1.0e+03 at 0.7 Mpc, 1.0e+03 at 3 Mpc
+3a  the field tracks everywhere in the cluster: min m_eff R > 10 PASS   1.2e+02    [> 10]
+  the local minimum is an exact solution of the algebraic equation; the ODE residual is
+    Res = chi_min'' + 2 chi_min'/r: max 1.887e-33 eV^3
+  the boundary-layer correction delta = Res/m_eff^2: max 3.724e+20 eV = 1.759e-03 of the excursion
+    (next order is O(1/(m R)^2) of delta: (m R)^-2 = 6.98e-05)
+3b  the correction to the local minimum is < 1e-2 of the excursion PASS   1.76e-03    [< 1e-2]
+3c  the excursion is sub-Planckian PASS   8.697e-05 M_Pl    [< 1]
+  q(r) from the profile: 5.41 at 0.02 Mpc, 5.41 at 0.7 Mpc, 13.95 at 3 Mpc; max 13.95 at r = 3.00 Mpc
+3d  q(r) matches the local-minimum curve to < 5 % PASS   max dev 1.06e-02    [< 0.05]
+
+=== 4  the projected ESD of the EXCESS (rho_excess = (q - 5.41) rho_b; the 5.41 is already in the record's model) ===
+  the bump's shell sits where rho_b = 21.44 rho_b0: r = 3.00 Mpc for THIS cluster
+  -> in a real cluster the fixed-density bump lands in the OUTSKIRTS (1.5-2.5 Mpc), not at 0.76.
+  Sigma at 0.1 / 0.5 / 0.7 / 1.0 / 2.0 Mpc: 3.104e+00 / 3.174e+00 / 3.250e+00 / 3.440e+00 / 5.017e+00 Msun/pc^2
+  DeltaSigma at 0.3 / 0.762 / 1.5 / 2.0 Mpc: -3.128 / -3.281 / -3.981 / -4.429 Msun/pc^2
+  the EXCESS mass inside 1 Mpc = 9.315e+09 Msun, inside 3 Mpc = 9.990e+13 Msun
+  (the B21 bin-1 datum at 0.762 Mpc is 2.061 Msun/pc^2)
+4a  the derived ESD is finite and positive PASS   max Sigma 7.706e+00    [finite > 0]
+  the excess mass fraction inside 1 Mpc = 9.325e-05 of the 3 Mpc total
+4b  the excess sits in the OUTSKIRTS: < 1% of it is inside 1 Mpc PASS   9.32e-05    [< 0.01]
+4c  the excess makes DeltaSigma NEGATIVE at 0.762 Mpc (a shell, not a lump) PASS   -3.281    [< 0]
+
+=== 5  the energy ledger of the solved profile ===
+  <V> inside 3 Mpc = 2.7054e-09 eV^4;  <(1/2)(grad chi)^2> = 2.5049e-14 eV^4
+  the lensing weight (1/3)(grad chi)^2 = 1.6699e-14 eV^4 -> 6.17e-06 of V
+  -> the potential energy carries the share but contributes (rho+p) = 0: it does NOT lens.
+     the gradient energy lenses but is negligible here because the field tracks the minimum.
+5a  the gradient energy is < 1e-4 of the potential energy (the field tracks) PASS   6.17e-06    [< 1e-4]
+
+checks: 11 / 11 pass
