@@ -1,0 +1,16 @@
+C5 (MUT2's carrier) MUTATE: law off the clock
+  N  = dL/dxi_t - d_x dL/dxi_tx = -mu_K**2*Phi(t, x)/K + mu_K**2*Derivative(xi(t, x), t)/K + mu_K**2*Derivative(xi(t, x), x)**2/(2*K)
+  X  (Lap Phi = K(rho_b + X))   = -mu_K**2*Phi(t, x)/K + mu_K**2*Derivative(xi(t, x), t)/K + mu_K**2*Derivative(xi(t, x), x)**2/(2*K) + Derivative(Phi(t, x), (x, 2))/K - Derivative(chi(t, x), (x, 2))/K
+  chi equation                  = -S(t, x)*Derivative(chi(t, x), (x, 2))*Subs(Derivative(Q(_xi_1), _xi_1), _xi_1, Derivative(chi(t, x), x)**2/a0**2)/K + S(t, x)*Derivative(chi(t, x), (x, 2))/K + Derivative(Phi(t, x), (x, 2))/K - Derivative(S(t, x), x)*Derivative(chi(t, x), x)*Subs(Derivative(Q(_xi_1), _xi_1), _xi_1, Derivative(chi(t, x), x)**2/a0**2)/K + Derivative(S(t, x), x)*Derivative(chi(t, x), x)/K - Derivative(chi(t, x), (x, 2))/K - 2*S(t, x)*Derivative(chi(t, x), x)**2*Derivative(chi(t, x), (x, 2))*Subs(Derivative(Q(_xi_1), (_xi_1, 2)), _xi_1, Derivative(chi(t, x), x)**2/a0**2)/(K*a0**2)
+  [C5] X - sigma N == 0 for sigma in []
+  xi equation = -(d_t N + d_x J), residual: 0
+  (law part of N) - (screened phantom) - (chi equation) = (-Derivative(Phi(t, x), (x, 2)) + Derivative(chi(t, x), (x, 2)))/K   [0 => equal on the chi equation]
+3D C5 check: X - sigma N == 0 for sigma in []
+KJ v3s (FLH1 L2): N = -Derivative(P(t, x), x) + mu**2*Phi(t, x)/K + mu**2*Derivative(theta(t, x), t)/K + mu**2*Derivative(theta(t, x), x)**2/(2*K) | X = Derivative(P(t, x), x) - mu**2*Phi(t, x)/K - mu**2*Derivative(theta(t, x), t)/K - mu**2*Derivative(theta(t, x), x)**2/(2*K)
+  [v3s] X - sigma N == 0 for sigma in [-1]
+KJ: phantom (-P_x) sits in the conserved charge N_tot = rho + (-P_x) up to orientation: PASS
+K0 [canonical] R1(a) rms 0.0488 (ZBS1 0.0488), R1(b) 0.0124 (0.0124), D_3 range (0.0095, 0.0681), word G0b-R INTERIOR DEPENDS ON THE DUST PROFILE
+K0 [alt] R1(a) rms 0.0454 (ZBS1 0.0454), R1(b) 0.0114 (0.0114), D_3 range (0.0086, 0.0616), word G0b-R INTERIOR DEPENDS ON THE DUST PROFILE
+K0: PASS
+[canonical] Q1 PHANTOM IS NOT THE CHARGE | Q2 to be run (FLD1/CSD1 profile)
+[alt] Q1 PHANTOM IS NOT THE CHARGE | Q2 to be run (FLD1/CSD1 profile)
