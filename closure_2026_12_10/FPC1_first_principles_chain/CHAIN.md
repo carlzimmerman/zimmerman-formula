@@ -251,3 +251,24 @@ Criteria `FROZEN_CRITERIA_CLOSED.md`; page `CLOSED_CHAIN.md`; result `RESULT_CLO
   (A5). kappa = 1/2, 5.41 and L* stay FITTED on the gate card. The gate card itself (data comparison) is outside the
   Lean. DRV1's five OPEN rows are untouched; the master uses none of their residuals beyond the EXISTENCE premise
   (S2b, spherical only) and the cited PN formulas (S12d's cited part).
+
+## Black-hole addendum A8 (2026-12-10)
+
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Criteria `FROZEN_CRITERIA_BH.md`; result `RESULT_BH.md`; Lean `FPC1_BH.lean` (namespace `FPC1BH`).
+
+- Word: **BLACK-HOLE SECTOR ADDED (CONDITIONAL)**. One premise structure `BHPremises P` (18 fields + 2 nested), one
+  master `closed_chain_bh P B : (closed_chain's conclusion, unaltered) ∧ BHHolds P B`; 61 declarations, standard
+  axioms only, 0 sorryAx; joint witness per footing `bh_consistent`; twins B-M1/M2/M3 fail.
+- New link: the reduced field equations of action (A) on the falling clock (BHS1, sympy) are a CITED STEP field;
+  from them and the hole's mass the Lean derives Schwarzschild-de Sitter (`sds_of_fe`), then the Killing and sound
+  horizons, u_t = -1, photon sphere 3m and b_c = 3 sqrt 3 m (shift 0), r_M at the chain's a0 on its footing, and
+  BHR1's relations as algebra (BHS1 and BHR1 theorems imported unedited).
+- New link in the weak field (A6's covariant composite): the falling clock (psi = 0, Hamilton-Jacobi) has no
+  stiffness charge for every mu_K, psi_x = 0 and free-fall dust; the held clock has psi = Phi + C and stiffness charge
+  -mu_K^2 (Phi + C)/K; no static clock has the law on and the cold term absent unless mu_K = 0.
+- The hole is SdS on the falling clock by a cited (sympy) reduction, not by a Lean derivation of the field equations;
+  on that clock the law is off; the join of the falling clock near the hole with the held clock where the law acts is
+  OPEN (BHS1; the same missing piece as the post-Newtonian lane's held clock); the black-hole data rows are consistency
+  rows with no form-B-only signal, and BHR1's low-sigma row stays in tension as that lane graded it; the data
+  comparison is outside the Lean.

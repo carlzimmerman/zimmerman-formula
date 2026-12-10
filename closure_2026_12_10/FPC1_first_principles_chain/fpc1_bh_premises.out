@@ -1,0 +1,43 @@
+# FPC1 A8 (BH): #print BHPremises and its nested structure StealthEqs (build_bh.sh)
+# Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+structure FPC1BH.BHPremises (P : FPC1Closed.ClosedPremises) : Type
+number of parameters: 1
+fields:
+  FPC1BH.BHPremises.Mbh : ℝ
+  FPC1BH.BHPremises.Mbh_pos : 0 < self.Mbh
+  FPC1BH.BHPremises.G : ℝ
+  FPC1BH.BHPremises.G_tie : self.G = P.G
+  FPC1BH.BHPremises.a0 : ℝ
+  FPC1BH.BHPremises.a0_tie : self.a0 = P.a0
+  FPC1BH.BHPremises.Λ : ℝ
+  FPC1BH.BHPremises.Λ_nonneg : 0 ≤ self.Λ
+  FPC1BH.BHPremises.Frad : ℝ → ℝ
+  FPC1BH.BHPremises.Nlap : ℝ → ℝ
+  FPC1BH.BHPremises.q : ℝ
+  FPC1BH.BHPremises.hp : ℝ → ℝ
+  FPC1BH.BHPremises.j1 : ℝ
+  FPC1BH.BHPremises.j1_law : self.j1 = self.a0 / P.A.K * deriv (fun x => x - log (1 + x)) 0
+  FPC1BH.BHPremises.fe : FPC1BH.StealthEqs self.Λ self.j1 self.Frad self.Nlap
+  FPC1BH.BHPremises.mass_at : ∃ r0,
+      0 < r0 ∧ r0 * (1 - self.Frad r0) - self.Λ * r0 ^ 3 / 3 = 2 * FPC1BH.mGeo self.G self.Mbh P.c
+  FPC1BH.BHPremises.q_one : self.q = 1
+  FPC1BH.BHPremises.falling : ∀ (r : ℝ),
+      FPC1BH.Ext (FPC1BH.mGeo self.G self.Mbh P.c) self.Λ r → self.q ^ 2 / self.Nlap r - self.Frad r * self.hp r ^ 2 = 1
+constructor:
+  FPC1BH.BHPremises.mk {P : FPC1Closed.ClosedPremises} (Mbh : ℝ) (Mbh_pos : 0 < Mbh) (G : ℝ) (G_tie : G = P.G) (a0 : ℝ)
+    (a0_tie : a0 = P.a0) (Λ : ℝ) (Λ_nonneg : 0 ≤ Λ) (Frad Nlap : ℝ → ℝ) (q : ℝ) (hp : ℝ → ℝ) (j1 : ℝ)
+    (j1_law : j1 = a0 / P.A.K * deriv (fun x => x - log (1 + x)) 0) (fe : FPC1BH.StealthEqs Λ j1 Frad Nlap)
+    (mass_at : ∃ r0, 0 < r0 ∧ r0 * (1 - Frad r0) - Λ * r0 ^ 3 / 3 = 2 * FPC1BH.mGeo G Mbh P.c) (q_one : q = 1)
+    (falling : ∀ (r : ℝ), FPC1BH.Ext (FPC1BH.mGeo G Mbh P.c) Λ r → q ^ 2 / Nlap r - Frad r * hp r ^ 2 = 1) :
+    FPC1BH.BHPremises P
+structure FPC1BH.StealthEqs (Λ j1 : ℝ) (Frad Nlap : ℝ → ℝ) : Prop
+number of parameters: 4
+fields:
+  FPC1BH.StealthEqs.hamiltonian : j1 = 0 →
+      ∀ (r : ℝ), 0 < r → DifferentiableAt ℝ Frad r ∧ r * deriv Frad r + Frad r - 1 + Λ * r ^ 2 = 0
+  FPC1BH.StealthEqs.lapse : j1 = 0 → ∀ (r : ℝ), 0 < r → Nlap r = Frad r
+constructor:
+  FPC1BH.StealthEqs.mk {Λ j1 : ℝ} {Frad Nlap : ℝ → ℝ}
+    (hamiltonian :
+      j1 = 0 → ∀ (r : ℝ), 0 < r → DifferentiableAt ℝ Frad r ∧ r * deriv Frad r + Frad r - 1 + Λ * r ^ 2 = 0)
+    (lapse : j1 = 0 → ∀ (r : ℝ), 0 < r → Nlap r = Frad r) : FPC1BH.StealthEqs Λ j1 Frad Nlap

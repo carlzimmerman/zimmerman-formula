@@ -132,3 +132,27 @@ Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate 
 - DC-6: the joint witness is placeholder data (de Sitter with n = 0, unit-gradient sphere, A6's polynomial clock
   fields); `A.Λ`, `A.C` and the clock fields are not tied to the background or the sphere.
 - DC-7: M5 (stretch) done in Lean (`theta_EL`), jet slots copied in A6's pattern, A6's `dt`, `dx`, `Sm` reused.
+
+## Black-hole addendum A8 (2026-12-10)
+
+- DBH-1: during this addendum another session's uncommitted work changed the umbrella `BHS1.lean` (it now imports a
+  new `BHS1.Join` not in the commit). A8 imports the three committed modules `BHS1.Stealth`, `BHS1.Horizons`,
+  `BHS1.FarZone` directly, compiled unedited into the scratch directory; BHR1.lean is compiled unedited as module
+  `BHR1`. Nothing of BHS1 / BHR1 is restated; every reused statement is an imported theorem.
+- DBH-2: the CITED STEP is the reduction, not its solution: `StealthEqs` states that on the falling clock at j1 = 0 the
+  reduced EL of (A) are r F' + F - 1 + Lambda r^2 = 0 and N = F. Schwarzschild-de Sitter is then DERIVED in Lean
+  (`sds_of_fe`) with the hole's mass read at one radius (`mass_at`, MEASURED). The stealth residual formulas
+  (`bhs1_derive.out` line 9) are quoted in the docstring, not fields. That the clock equation is "charge flux
+  constant" (BHS1 4e) is cited; the Lean proves the flux is 0.
+- DBH-3: the falling branch near the hole (Q = 1 on the exterior) and q = 1 are RULE fields (a choice of solution,
+  BHS1 D7); no uniqueness is claimed; the held branch is the alternative (B3) and the join stays OPEN.
+- DBH-4: Lambda is a free non-negative field, not tied to A7's background; horizon, sound-horizon and photon-sphere
+  locations are proved at Lambda = 0 (BHS1's own scope); for every Lambda only N = 0 iff f = 0.
+- DBH-5: B3 is global on (t, x) (A6's 1+1 carrier); the spherical-region form is A5's re-export. "Law on" is read as
+  psi_x != 0 somewhere. On the falling branch the clock contributes nothing to the law's source (psi_x = psi_xx = 0);
+  A6's N then equals -chi_xx/K, the auxiliary chi's own part (zero if chi is frozen at 0). The weak-field carrier and
+  the hole's clock are linked by psi = -ln Q (A6 Part A, sympy), not by a Lean map.
+- DBH-6: statement differences found, none of substance: BHS1 `killing_horizon` is f(2M) = 0 at Lambda = 0 only
+  (uniqueness here via `sound_horizon_unique` at c_s = 1); `photon_sphere` is the numerator at 3M (the derivative and
+  its unique zero on r > 2m are proved here, `photon_crit`); `ut_ne_zero` is generic algebra in q, Q; BHR1 `Q_eq` is
+  (G M/a0)/(G M/sigma^2)^2 = sigma^4/(G M a0), combined here with BHS1 `rM_sq`. No BHS1 / BHR1 file edited.

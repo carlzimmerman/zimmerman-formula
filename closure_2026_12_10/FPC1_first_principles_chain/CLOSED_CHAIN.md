@@ -138,3 +138,30 @@ kappa = 1/2. 5.41 and L* are measured. Rules 5 and 6 are inputs, and action (A) 
 oleans into the temp dir with LEAN_NUM_THREADS=2 (lean binary called directly, LEAN_PATH = temp dir + lake's path),
 writes `fpc1_closed_axioms.out`, `fpc1_closed_premises.out`, and runs the twins into `fpc1_closed_mutate.out`.
 No ChainCert, no bare Mathlib import, `lakefile.toml` untouched.
+
+## Black-hole addendum A8 (2026-12-10)
+
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Full text `RESULT_BH.md`; Lean `FPC1_BH.lean`; build `build_bh.sh`.
+
+Master: `FPC1BH.closed_chain_bh P B : (T8Holds P ∧ ScreenHolds P ∧ ActionLawHolds P ∧ ClockHolds P ∧ KappaHolds P ∧
+ScopeHolds) ∧ BHHolds P B`, with `BHHolds = FieldHolds ∧ HorizonHolds ∧ ClockBHHolds ∧ OpticsHolds ∧ FarHolds ∧
+BHR1Holds ∧ BranchHolds`. `closed_chain` is reused unaltered for the first conjunct. Word: **BLACK-HOLE SECTOR ADDED
+(CONDITIONAL)**.
+
+Ledger of `FPC1BH.BHPremises P` (machine-derived: `fpc1_bh_premises.out`; 18 top-level + 2 nested = 20 fields):
+
+| type | fields | n |
+|---|---|---|
+| PRINCIPLE | a0, Λ | 2 |
+| RULE | q_one, falling | 2 |
+| MEASURED | Mbh, G, mass_at | 3 |
+| CITED STEP | j1, j1_law, fe; nested `StealthEqs`: hamiltonian, lapse | 5 |
+| EXISTENCE / REGULARITY | Mbh_pos, Λ_nonneg, G_tie, a0_tie, Frad, Nlap, q, hp | 8 |
+
+Totals of `ClosedPremises` + `BHPremises`: PRINCIPLE 17, RULE 4, MEASURED 11, CITED STEP 7, EXISTENCE / REGULARITY 63
+(102 fields). Content in definitions, named so nothing is hidden: the clock norm `Qc` (BHS1's Q^2 = q^2 e^{-2A} -
+h'^2 e^{-2B}), the charge flux `flux` (BHS1's dL/dh'), b^2 = r^2/e^{2A} (`bsq`), m = G M/c^2 (`mGeo`), the exterior
+`Ext`; in B3 the stiffness and gradient parts of A6's N (`stiffN`, `lawN`, proved to sum to N), `Falling`, `Held`,
+`LawOn`, `ColdAbsent`. Outside: the variation of (A) itself (sympy), uniqueness of the hole, the falling/held join
+(OPEN), C != 0, strong-field perturbations, Lambda's tie to the background, all data rows and the gate card.

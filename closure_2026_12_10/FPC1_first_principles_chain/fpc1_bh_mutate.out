@@ -1,0 +1,19 @@
+# FPC1 A8 (BH) MUTATE twins: each must FAIL to compile (nonzero exit, error lines).
+# Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+# command: LEAN_PATH=<tmp>:$(lake env printenv LEAN_PATH) lean <lane>/mutate/FPC1_BH_MUTATE_M<i>.lean
+## B-M1
+mutate/FPC1_BH_MUTATE_M1.lean:23:8: error: linarith failed to find a contradiction
+⊢ False
+mutate/FPC1_BH_MUTATE_M1.lean:25:2: error: unsolved goals
+⊢ -(B.m ^ 3 * 8) = 0
+exit 1 -> FAILS AS REQUIRED
+## B-M2
+mutate/FPC1_BH_MUTATE_M2.lean:16:15: error: linarith failed to find a contradiction
+⊢ False
+exit 1 -> FAILS AS REQUIRED
+## B-M3
+mutate/FPC1_BH_MUTATE_M3.lean:37:65: error: `simp` made no progress
+mutate/FPC1_BH_MUTATE_M3.lean:37:71: error: unsolved goals
+⊢ -1 + r * deriv N.Frad r + r ^ 2 * N.Λ + N.Frad r = 0
+mutate/FPC1_BH_MUTATE_M3.lean:38:53: error: `simp` made no progress
+exit 1 -> FAILS AS REQUIRED
