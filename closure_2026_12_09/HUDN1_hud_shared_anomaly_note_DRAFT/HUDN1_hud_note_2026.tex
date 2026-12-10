@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\input{HUDN1_facts_macros.tex}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\title{Gas-Rich Ultra-Diffuse Galaxies Miss Both an Acceleration Law\\[2pt] and $\Lambda$CDM: A Raw-Data Rebuild Graded Like for Like}
+\author{\fact{creator}\\ \small \fact{affil}}
+\date{December 2026 (research note; no new observations)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The \fact{n105} gas-rich ultra-diffuse galaxies (HUDs) of the ALFALFA survey are a sample on which a
+dark-energy-scaled acceleration law (``form B'') and $\Lambda$CDM fail in the same way and by about the same amount. On
+the record's chain both models put these galaxies too high in acceleration: form B by \fact{g10c_hud}\,dex on its two
+footings, and $\Lambda$CDM with published halo relations by \fact{lfx_lcdm}\,dex in all \fact{n_comb} graded
+combinations. \fact{lfx_below} of the galaxies sit below what their baryons alone give under Newtonian gravity. We
+rebuilt the measurement from raw ALFALFA spectra and raw DESI Legacy Surveys DR10 images with our own steps. For the
+\fact{raw10_n} galaxies that pass the quality rules the median offset is \fact{raw10_can} (canonical) and
+\fact{raw10_alt} (alternative footing) against a line of \fact{prx_line}; $\Lambda$CDM on the same rows reads
+\fact{l2_raw_lcdm}. For AGC~114905, imaged by us from the archived VLA visibilities, the measured inclination
+(\fact{rc_i}\,deg) and rotation speed (\fact{rc_v}\,km\,s$^{-1}$ at \fact{rc_r}\,kpc) give \fact{rc_can} /
+\fact{rc_alt}\,dex, and the speed lies outside every $\Lambda$CDM band. None of the escapes tested (inclination bias,
+velocity dispersion, a galaxy-property key, the radius convention, the external field, speed-free formulas, a varying
+law) brings the sample to the line on either footing while surviving its own checks. An orientation-free population
+test lifts the offset to between \fact{ori_t1} and about \fact{ori_mix}\,dex, and lifts $\Lambda$CDM by the same amount.
+The anomaly is shared, it survives a raw-data rebuild, and it does not separate the two pictures. Resolved HI imaging
+can decide it; a pre-registered test of \fact{hip_sub} of these galaxies is public. This note adopts nothing and changes
+no gate word.
+\end{abstract}
+
+\section{The law, its fitted constants, and the record}
+The law is
+\begin{equation}
+\frac{g^2}{a_0+g}=g_N,\qquad \nu(y)=\frac{1}{2}+\sqrt{\frac{1}{4}+\frac{1}{y}},\quad y=\frac{g_N}{a_0},\qquad a_0=\kappa\,c\,\sqrt{G\rho_{\rm DE}} .
+\end{equation}
+Two footings, $a_0$ = \fact{a0_can} (canonical) and \fact{a0_alt}\,m\,s$^{-2}$ (alternative), are computed separately
+and never pooled. Two constants are fitted to other data and held fixed here: $\kappa$ = \fact{kappa} and the share
+\fact{share} of a cold component called cold dark energy (a gravitating field component, not a particle). Neither is
+refitted on these galaxies. On the record's gate table the law reads \fact{tally_pass} PASSES, \fact{tally_fail} FAILS
+and \fact{tally_nd} NOT DECIDED on each footing. Gate G10c (low-surface-brightness discs: AGC~114905 and the
+\fact{n105} HUDs) is one of the fails: \fact{g10c_word}.
+
+For each galaxy a per-object chain forward-models the ALFALFA HI profile and compares the observed acceleration at an
+outer radius with the prediction from the galaxy's own baryons. The residual is $D=\log_{10}(g_{\rm obs}/g_{\rm pred})$
+in dex. The record's line for the sample is \fact{prx_line} on the upper end of the 95\,\% interval of the median; zero
+means the model fits.
+
+\section{A shared fail on the record}
+On the record's central chain the HUD median is \fact{g10c_hud}\,dex (canonical / alternative) and AGC~114905 reads
+\fact{g10c_agc}. The like-for-like ledger (LFX1, commit e28939e218) grades each of form B's failing gates against
+$\Lambda$CDM at the same frozen line on the same chain. It finds \fact{lfx_shared_n} shared fails, G10c among them
+(\fact{lfx_word}), and \fact{lfx_lcdm_only} rows where $\Lambda$CDM alone fails.
+
+The $\Lambda$CDM numbers come from LCU1 (commit 9a210c4ef8), whose criteria were frozen before any $\Lambda$CDM number
+was compared with data. It uses published ingredients with no per-object freedom: \fact{lcu_ingred}. With these,
+$\Lambda$CDM predicts the HUDs \fact{lcu_range}\,dex too high in $g$; the primary combination (Moster et al.\ abundance
+matching with NFW halos) reads \fact{lcu_primary}. On the \fact{lcu_sparc_n} SPARC dwarfs matched in baryonic mass and
+radius, \fact{lcu_sparc_fit} $\Lambda$CDM combinations fit, and so does form B. The gap between the HUDs and their matched
+dwarfs is the same for both models: \fact{lcu_gap_b} for form B and \fact{lcu_gap_l} for $\Lambda$CDM. In plain words:
+the HUDs need less gravitating mass inside the measured radius than their visible baryons imply, in either picture.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm}L>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.3cm}}
+\toprule
+reading (lane) & what it changes & form B, canonical / alt & $\Lambda$CDM \\
+\midrule
+closure sheet; LCU1 & the record's central chain & \fact{g10c_hud} & \fact{lfx_lcdm} \\
+HCR1 (commit bb04c521d0) & every justified correction combined & \fact{hcr_J_can} / \fact{hcr_J_alt} & \fact{hcr_lcdm_range} \\
+RAW10 (commit 4a41dd0c40); LAW2 & rebuilt from raw spectra and images & \fact{raw10_can} / \fact{raw10_alt} & \fact{l2_raw_lcdm} \\
+ORI1 (commit 42b32c3010), aligned & no per-object inclination; every HI disc tilted like its optical body & \fact{ori_t1} & \fact{ori_lcdm} \\
+ORI1, calibrated mixture (post hoc) & about half the HI discs aligned, as the data suggest & about \fact{ori_mix} & near \fact{ori_lcdm_mix} \\
+SMR1 part S (commit 7db98db8a3) & both samples graded at the same multiple of the HI radius & \fact{S_can} / \fact{S_alt} & not graded \\
+\bottomrule
+\end{tabularx}
+\caption{Median residual $D$ of the HUD sample (dex) under each reading. The line is \fact{prx_line}. Bracketed values
+are 95\,\% bootstrap intervals of the median. Ranges for $\Lambda$CDM span its graded combinations.}
+\end{table}
+
+\section{The raw-data rebuild}
+\subsection*{The HUD sample from raw spectra and images (RAW10)}
+RAW10 froze its criteria before any download and committed its code before the first run. It took the survey-reduced
+ALFALFA HI spectra served by NED (\fact{raw10_nspec}), DESI Legacy Surveys DR10 $g$, $r$, $z$ cutouts with their masks
+and PSFs (\fact{raw10_nimg}) and IRSA dust maps, and measured widths, fluxes, axis ratios and photometry with its own
+steps. \fact{raw10_n} of the \fact{n105} HUDs pass the frozen quality rules. The HUD row reads \fact{raw10_word}: the
+median is \fact{raw10_can} (canonical) and \fact{raw10_alt} (alternative). The rebuild lifts the offset by about
+\fact{raw10_lift}\,dex, almost all from per-galaxy axis ratios on the deeper images, which find rounder galaxies than
+SDSS did. The data teams' processing is not what makes the low: our raw widths and fluxes agree with Leisman et al.'s to
+within \fact{raw10_w50} and \fact{raw10_flux}. Every favourable sweep end at once (thinner discs, a higher Hubble
+constant, half the stellar mass-to-light ratio, a larger width-to-speed factor; post hoc) gives \fact{raw10_fav}, still
+below the line.
+
+The same chain was run on \fact{raw10_nsym} SPARC galaxies as a symmetry check. They read \fact{raw10_spipe} through
+our chain against \fact{raw10_sref} on their own rotation curves, an offset of \fact{raw10_off}\,dex, so the check reads
+\fact{raw10_sym_word}. The offset comes almost entirely from Hubble-flow distances for these nearby dwarfs (our
+distances are \fact{raw10_dist} times SPARC's in the median); the HUDs, much further away, do not share it. With SPARC's
+own distances the offset is \fact{raw10_off_sd}\,dex and the HUD-minus-SPARC differential is \fact{raw10_diff} (post
+hoc).
+
+\subsection*{AGC 114905 from the raw VLA cube (RAW\_CUBE)}
+RAW\_CUBE froze its criteria before any download or imaging (commit 3b9ac5c93a holds the result). It imaged the public
+VLA project \fact{nrao_proj} from the NRAO archive's pipeline-calibrated data (C and D configurations), with a beam of
+\fact{rc_beam}\,arcsec, about \fact{rc_nbeam} beams across the measured radius. It measured a beam-corrected inclination
+of \fact{rc_i}\,deg (the literature value is \fact{rc_lit}) and a projected speed of \fact{rc_vproj}\,km\,s$^{-1}$ at
+\fact{rc_r}\,kpc, so $V$ = \fact{rc_v}\,km\,s$^{-1}$, with baryons giving \fact{rc_vb}\,km\,s$^{-1}$. Form B then reads
+\fact{rc_can} (canonical) and \fact{rc_alt} (alternative); at the favourable face (one sigma more face-on) it reads
+\fact{rc_can_fav} / \fact{rc_alt_fav}, and even the position-velocity edge, an upper bound that includes dispersion and
+the beam, reads \fact{rc_can_pv} (canonical, at the favourable and the central tilt). Reaching the line needs
+\fact{rc_need}\,km\,s$^{-1}$. The frozen word is \fact{rc_word}; G10c stays \fact{rc_g10c}.
+
+The frozen flux check named a reference with no source in the record. By Carl's decision D7 (commit fe3dc5ce33, his
+words ``\fact{d7_words}''), the reference is ALFALFA's single-dish flux, \fact{d7_ref}\,Jy\,km\,s$^{-1}$, with the
+frozen \fact{d7_tol} tolerance; the cube's \fact{rc_flux} is \fact{rc_ratio} of it and passes. RAW10's optical axis
+ratio for this galaxy could not constrain the tilt (it reached the line only at its near-face-on end,
+``\fact{raw10_agc_opt}'' by the frozen rule); the cube measures the tilt directly.
+
+$\Lambda$CDM does not rescue this galaxy either. LAW2 (commit 43e6f513d1) finds that its circular-speed band at
+\fact{rc_r}\,kpc spans \fact{l2_agc_band}\,km\,s$^{-1}$ across the \fact{n_comb} combinations; the measured speed lies
+outside every band (\fact{l2_agc_word}). With the Leisman-recipe baryons, the baryons alone give \fact{l2_vbar}\,km\,s$^{-1}$,
+above the measured speed (\fact{l2_newt}\,dex below baryons-only Newton); with RAW\_CUBE's own baryons they do not.
+
+\section{Escapes tested and closed}
+Each line below is a separate lane with frozen criteria; the words are the lanes' own. None changes G10c's word.
+\begin{itemize}\itemsep2pt
+\item \emph{Inclination bias} (G10C\_BIAS, word \fact{bias_word}). A face-on or ellipticity bias calibrated on the
+HUDs' own axis ratios is worth at most \fact{bias_max}\,dex. The edge-on fifth of the sample alone reads
+\fact{bias_edge}, while SPARC at high inclination on the same chain reads \fact{bias_sparc}.
+\item \emph{Velocity dispersion and beam} (G10C\_DISP, word \fact{disp_word}). The largest justified width-to-rotation
+correction is \fact{disp_max_can} / \fact{disp_max_alt}\,dex, \fact{disp_share} of what the row needs.
+\item \emph{A galaxy-property key} (G10C\_KEY, word \fact{key_word}). Switching the law's boost by gas fraction,
+angular momentum or surface density cannot lower the HUDs without SPARC. The one member that reaches the line does so
+as a step of width \fact{key_step}\,dex and displaces \fact{key_rows} SPARC rows by more than \fact{key_disp}\,dex.
+\item \emph{Radius convention} (BPL1, commit 624a76fb98; SMR1 part S). An earlier pass keyed the HUDs at three HI
+radii and SPARC at a median \fact{bpl_sparc}\,$R_{\rm HI}$. Keyed alike, the word is \fact{bpl_word}: the best HUD
+median with SPARC's words held is \fact{bpl_best}. With both samples at the same larger multiple, SMR1 part S finds
+\fact{smrs_feas} feasible settings; G10c \fact{smrs_word}.
+\item \emph{External field} (EFE\_MATCH). Matched at the same environment, the HUDs minus SPARC read \fact{efe_can}
+(canonical) and \fact{efe_alt} (alternative). \fact{efe_why}.
+\item \emph{Speed-free formulas} (SRF2, commit fdf30bcbc7; HLD1, commit 7a66936a47). A symbolic search without the
+measured speed found \fact{srf_can} (canonical) and \fact{srf_alt} (alternative) formulas that pass every frozen line;
+the red team (unit changes and small input noise) leaves \fact{srf_red}. Of them, \fact{hld_can} / \fact{hld_alt} pass a
+frozen hold-out, but only through where a log feature's unit sits, and the hold-out shares ALFALFA's catalogue with the
+HUDs. As found, these are not laws.
+\item \emph{A varying law} (LAW1, commit 85631bd1e8; word \fact{l1_word}). The record's table places each HUD where
+its own field is $y\sim$\,\fact{l1_ytab}, and a law that switches off there passes G10c on the table. At the radius
+where RAW10 measured the deficit the HUDs sit at $y\sim$\,\fact{l1_yraw}, inside SPARC's range (down to
+\fact{l1_ysparc}), and no such switch acts.
+\item \emph{First principles} (LAW2, word \fact{l2_word}). At the measured radius only stellar surface density at fixed
+baryonic mass separates the HUDs from SPARC (AUC \fact{l2_auc}). With the total baryonic surface density, which a
+gravitating field can see, the separation fails (AUC \fact{l2_auc_tot}, \fact{l2_leak_tot} of SPARC leaking). The
+separation is in the data but is not a variable an action can use.
+\item \emph{Geometry and mass model} (ORI1, word \fact{ori_word} in substance, \fact{ori_letter} by the letter). Fitting
+the sample as randomly oriented, selected discs, with no per-object inclination, lifts form B to \fact{ori_t1} if every
+HI disc is tilted like its optical body, and to about \fact{ori_mix} (range \fact{ori_range}) with the alignment the
+data suggest; with the HI tilt independent of the optical it reads \fact{ori_indep} (canonical). A disc mass model in
+place of the point mass deepens the offset (\fact{ori_disc}). The closest recipe is a rising-curve bracket,
+\fact{ori_rise}. $\Lambda$CDM gains the same lift. Geometry is the largest open lever, and resolved HI measures it.
+\end{itemize}
+
+\section{What the \texorpdfstring{$\Lambda$CDM}{LCDM} grading assumes, and where it is fragile}
+The $\Lambda$CDM side is graded on form B's chain: the same baryons, distances, inclinations and width-to-speed
+conversion, with only the law replaced by a halo. Any error in the shared chain therefore moves both models together.
+The halos come from four published stellar-to-halo or HI-to-halo relations (Moster et al.\ 2013; Behroozi et al.\ 2013;
+a fit to the dwarfs of Read et al.\ 2017; Padmanabhan, Refregier \& Amara 2017), with the Dutton \& Macci\`o (2014)
+concentrations and either NFW profiles or the DC14 feedback cores (Di Cintio et al.\ 2014). These relations are frozen
+choices from the literature, not derived in the record, and the record grades no $\Lambda$CDM model built for these
+galaxies in particular.
+
+What $\Lambda$CDM would need: for the HUDs that are not already below baryons-only Newton, halos a median
+\fact{lcu_halo_dex}\,dex lighter than abundance matching gives; \fact{lcu_tail} HUDs fall in $\Lambda$CDM's own
+lower 5\,\% tail (form B puts \fact{lcu_tail_b} in its own). On the raw rows \fact{l2_raw_below} of \fact{raw10_n} sit
+below baryons-only Newton, where any halo at all overshoots.
+
+Where the $\Lambda$CDM fail is softer than form B's: under HCR1's combined corrections $\Lambda$CDM gains
+\fact{hcr_gain_l}\,dex against form B's \fact{hcr_gain_b}, and its best upper end, \fact{hcr_lcdm_best} (Behroozi with
+DC14 cores), is the closest any reading comes to the line. HCR1 notes: \fact{hcr_h}. On the SPARC side the primary
+combination's fit is \fact{lcu_sparc_fragile}. The HUD word itself is not fragile in LCU1: every combination fails low,
+and no single frozen variant changes that.
+
+\section{What would decide it}
+\begin{itemize}\itemsep2pt
+\item \emph{The adopted deciding data.} PRX1's D10c, adopted by Carl's decision (``\fact{adopt_words}''): resolved
+two-dimensional HI for at least \fact{prx_count} HUDs of the \fact{n105}, plus AGC~114905's measured inclination and
+distance from such data; line \fact{prx_line} on the upper end of the 95\,\% interval. \fact{prx_pass_rule}.
+\item \emph{The pre-registered test.} HIP1 (doi:\fact{hip_doi}) froze, at origin \fact{hip_frz} and before any
+resolved data exist for them, a subset of \fact{hip_sub} HUDs stratified by their current residual, with
+\fact{hip_res} reserves. It tests each model against its own line; it cannot rank the two by amplitude. Whether such
+data count as D10c is Carl's separate decision.
+\item \emph{A sealed prediction.} Form B's rotation-curve prediction for the \fact{frd_n} FRIDA HI-rich ultra-diffuse
+galaxies was sealed on \fact{frd_date}, before any FRIDA rotation curve was public. It is cited here as sealed only.
+\end{itemize}
+If resolved HI lifts the sample to the line, the anomaly was geometry; on the record's chains geometry moves both
+models by about the same amount (ORI1). If it does not, the HUDs need less gravitating mass than their baryons imply
+under both form B and the $\Lambda$CDM relations graded here.
+
+\section{Limits}
+\begin{itemize}\itemsep2pt
+\item AI-assisted research programme; not peer reviewed. Several lanes cited here (G10C\_BIAS, G10C\_DISP, G10C\_KEY,
+EFE\_MATCH, RAW\_CUBE) were run by an AI agent swarm and checked by scripted controls, not by an independent person.
+\item The lanes were test lanes, not blind: their criteria were frozen before code or data, but their authors knew the
+record. Items marked post hoc set no word.
+\item $\kappa$ and the cold share are fitted on other data. The two footings are computed separately and never pooled.
+\item ORI1's word is \fact{ori_letter} by the letter, because its planted-catalogue control missed its frozen
+tolerance on a single draw; its calibrated mixture is post hoc. Geometry remains the largest uncertainty.
+\item RAW10's symmetry check reads \fact{raw10_sym_word}: our chain reads nearby SPARC dwarfs low by \fact{raw10_off}\,dex,
+mostly through distances. The HUD word stands, but the differential with SPARC distances is post hoc.
+\item RAW\_CUBE resolves AGC~114905 with only about \fact{rc_nbeam} beams across the measured radius; the kinematic
+inclination is not constrained at this resolution, and most of the D-configuration data were flagged by NRAO's
+pipeline. Its flux reference was set by Carl's decision after the freeze.
+\item HCR1's rising-curve correction rests on \fact{hcr_rt_one} tabulated resolved HUD curve.
+\item The $\Lambda$CDM side is published relations only, as stated in the previous section.
+\item This note adopts nothing and changes no gate word. It does not say the data favour either model.
+\end{itemize}
+
+\section*{Acknowledgements}
+Each statement below is copied from its provider's pages. The source pages and the access date are listed in the
+archive's acknowledgements file.
+
+\begin{sloppypar}
+The HI data are those of the ALFALFA survey (Haynes et al.\ 2018, ``\fact{alf_title}''),
+with spectra served by NED: \emph{\fact{ned_ack}} The images are from the DESI Legacy Imaging Surveys DR10:
+\emph{\fact{leg_ack}} AGC~114905 was imaged from VLA project \fact{nrao_proj} in the NRAO archive:
+\emph{\fact{nrao_ack}} SPARC (the comparison sample and RAW10's symmetry set): ``\fact{sparc_ask}'' (Lelli, McGaugh \&
+Schombert 2016). Extinction came from the IRSA DUST service: ``\fact{dust_src}''
+\end{sloppypar}
+
+\section*{Data and code}
+Every number and word here is a macro read by script from committed record files at git commit \texttt{\factpin}. The
+archive holds those files and the scripts that build and audit the note. The raw survey data are not redistributed.
+
+\section*{References}
+\small
+Behroozi, P.\,S., Wechsler, R.\,H., \& Conroy, C.\ 2013, ApJ, 770, 57.\\
+Di Cintio, A., et al.\ 2014, MNRAS, 441, 2986.\\
+Dutton, A.\,A., \& Macci\`o, A.\,V.\ 2014, MNRAS, 441, 3359.\\
+Haynes, M.\,P., et al.\ 2018, ApJ, 861, 49.\\
+Leisman, L., et al.\ 2017, ApJ, 842, 133.\\
+Lelli, F., McGaugh, S.\,S., \& Schombert, J.\,M.\ 2016, AJ, 152, 157.\\
+Moster, B.\,P., Naab, T., \& White, S.\,D.\,M.\ 2013, MNRAS, 428, 3121.\\
+Navarro, J.\,F., Frenk, C.\,S., \& White, S.\,D.\,M.\ 1997, ApJ, 490, 493.\\
+Padmanabhan, H., Refregier, A., \& Amara, A.\ 2017, MNRAS, 469, 2323.\\
+Read, J.\,I., et al.\ 2017, MNRAS, 467, 2019.\\
+Schlafly, E.\,F., \& Finkbeiner, D.\,P.\ 2011 (dust reddening, as named by IRSA DUST).\\
+Schlegel, D.\,J., Finkbeiner, D.\,P., \& Davis, M.\ 1998 (dust reddening, as named by IRSA DUST).\\
+Zimmerman, C.\,P.\ 2026, ``\fact{hip_title}'', Zenodo, doi:\fact{hip_doi}.
+
+\vspace{6pt}\noindent\emph{AI-assisted research programme; not peer reviewed. $\kappa$ and the cold share are fitted.
+Footings never pooled. This note adopts nothing and changes no gate word.}
+\end{document}
