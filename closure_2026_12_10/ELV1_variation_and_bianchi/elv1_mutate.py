@@ -12,6 +12,9 @@ For each twin, the theorem block is copied verbatim from the library, renamed, a
   M-b: lambda_rho_const with p = -rho/2 in place of p = -rho.  The library also proves the mutant claim false
        (`ELV1.FRW.half_w_not_const`).
   M-c (addendum A1): stationary3_iff with the flux's F' dropped, div(grad phi) = rho in place of div J = rho.
+  M-d (addendum A2): Jv_hasFDerivAt_zero (form B's flux has derivative 0 at v = 0) with the Newtonian flux
+       v -> v (mu = 1) in place of form B's.
+  M-e (addendum A2): ibpU with the hypothesis tsupport eta inside U dropped from the test class.
 """
 import os
 import re
@@ -59,6 +62,24 @@ TWINS = [
         footer="\nend ELV1.D3\n",
         old="Stationary3 L ρ a b φ ↔ ∀ x ∈ openBox a b, divV (flux L' φ) x = ρ x",
         new="Stationary3 L ρ a b φ ↔ ∀ x ∈ openBox a b, divV (fun i => pdi φ i) x = ρ x",
+    ),
+    dict(
+        tag="M-d",
+        path="ELV1/Nulls3.lean",
+        name="Jv_hasFDerivAt_zero",
+        header="import ELV1.Nulls3\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\nopen DRV1\n\nvariable {n : ℕ}\n\n",
+        footer="\nend ELV1.D3\n",
+        old="HasFDerivAt (Jv (n := n) a0) (0 : Eu n →L[ℝ] Eu n) 0",
+        new="HasFDerivAt (fun v : Eu n => v) (0 : Eu n →L[ℝ] Eu n) 0",
+    ),
+    dict(
+        tag="M-e",
+        path="ELV1/Domain3.lean",
+        name="ibpU",
+        header="import ELV1.Domain3\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\nopen DRV1\n\nvariable {n : ℕ}\n\n",
+        footer="\nend ELV1.D3\n",
+        old="(hη : IsTestU U η)",
+        new="(hη : ContDiff ℝ 1 η ∧ HasCompactSupport η)",
     ),
 ]
 

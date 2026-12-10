@@ -55,3 +55,18 @@
     grad phi != 0, which contains the box.
   - The spherical consistency check needs Phi' = g > 0 on (0, inf) and q = mu(g/a0) g differentiable at r.
   - Factor convention: mu = F', not the brief's 2F' (RESULT_A1.md).
+
+## Addendum A2 (field nulls, general domains)
+
+- **D15 (route for nulls).** The criteria listed three fallback routes (weak form only; regularised F_eps; nulls of
+  measure zero). The strong pointwise route N3 was proved, so F_eps and the measure-zero route were not attempted.
+  The weak form N1 was proved as well, because it is the strongest statement for potentials that are only C^1. N4
+  shows that such potentials are forced at any field null inside matter.
+- **D16 (Euclidean space for the flux).** The flux is shown C^1 as a map on `EuclideanSpace ℝ (Fin (n+1))`, where
+  the norm is the Euclidean |v| and is smooth away from 0. The gradient is carried there by `gradE` (a C^1 map for
+  phi C^2). Partial derivatives and the divergence are still A1's coordinate ones on `Fin (n+1) → ℝ`, and
+  `norm_gradE` links the two (|gradE phi x| = sqrt(gsq phi x)).
+- **D17 (domains: no partition of unity).** For D2 the brief named two routes, and the second one is used: Mathlib's
+  whole-space integration by parts, one coordinate at a time. It needs J differentiable only on tsupport eta, so the
+  generic theorem asks for J to be C^1 on an open V containing U. The first variation (`first_variationK`) is stated
+  for U measurable inside a compact K. It is used with K = closure U, which is where rho must be continuous.

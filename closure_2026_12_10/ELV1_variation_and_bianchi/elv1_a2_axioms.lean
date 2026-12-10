@@ -1,0 +1,33 @@
+import ELV1
+
+#print axioms ELV1.D3.Jv_zero
+#print axioms ELV1.D3.Jv_norm_le
+#print axioms ELV1.D3.Jv_hasFDerivAt_zero
+#print axioms ELV1.D3.Jv_hasFDerivAt
+#print axioms ELV1.D3.Jv_contDiffAt
+#print axioms ELV1.D3.Jv_differentiable
+#print axioms ELV1.D3.fderiv_Jv_norm_le
+#print axioms ELV1.D3.Jv_contDiff
+#print axioms ELV1.D3.gradE_apply
+#print axioms ELV1.D3.contDiff_gradE
+#print axioms ELV1.D3.norm_gradE
+#print axioms ELV1.D3.muB_flux_eq
+#print axioms ELV1.D3.flux_eq_Jv
+#print axioms ELV1.D3.flux_contDiff
+#print axioms ELV1.D3.divV_formB
+#print axioms ELV1.D3.formB_stationary3_iff_all
+#print axioms ELV1.D3.formB_weak3_iff
+#print axioms ELV1.D3.fderiv_flux_null
+#print axioms ELV1.D3.null_forces_vacuum
+#print axioms ELV1.D3.testU_zero_off
+#print axioms ELV1.D3.pdi_zero_off
+#print axioms ELV1.D3.integrable_of_zero_off
+#print axioms ELV1.D3.first_variationK
+#print axioms ELV1.D3.ibpU
+#print axioms ELV1.D3.fundamental_lemmaU
+#print axioms ELV1.D3.first_variationU_EL
+#print axioms ELV1.D3.stationaryU_iff
+#print axioms ELV1.D3.stationaryU_lit_iff
+#print axioms ELV1.D3.formB_stationaryU_iff
+#print axioms ELV1.D3.formB_weakU_iff
+#print axioms ELV1.D3.null_forces_vacuumU
