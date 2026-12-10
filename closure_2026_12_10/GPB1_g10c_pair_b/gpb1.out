@@ -1,0 +1,36 @@
+GPB1 - forward model SEL on RAW10's 91 HUD rows. K = 0.926. kappa = 1/2 and 5.41 FITTED; footings never pooled.
+peak snr percentiles 0/25/50/75/100: [4.01, 4.65, 5.55, 7.05, 17.06]; ALFALFA SN: [7.0, 9.39, 10.78, 14.12, 31.6]; Eddington gas factor median 0.978 (min 0.949)
+K0 [canonical] RAW10 estimator on RAW10 table: median -0.5063 (stored -0.5066); max |row - table| 1.0e-02 (table rounding; information, D1) -> PASS
+K0 [alt] RAW10 estimator on RAW10 table: median -0.5446 (stored -0.5449); max |row - table| 1.0e-02 (table rounding; information, D1) -> PASS
+K0 LCDM: LCU1 table R1+NFW -0.6616 (record -0.6616); raw HUD R1+NFW -0.5542 (LAW2 -0.5542) -> PASS
+K-ident [canonical]: observed -0.5066 -> delta* -0.5069 -> PASS
+K-ident [alt]: observed -0.5449 -> delta* -0.5448 -> PASS
+K-plant canonical, most selective corner, delta_true +0.00: mean (delta* - true) +0.0143 (sd 0.042, 20 samples) -> PASS
+K-plant canonical, most selective corner, delta_true -0.50: mean (delta* - true) +0.0051 (sd 0.043, 20 samples) -> PASS
+
+[canonical] observed -0.5066 [-0.569, -0.379] (648/648 corners usable; 706 s)
+  central  s0.05 eps0.05 sm0.02 sWsnr det=peak beta0.0 edd=on: delta* -0.4187 [-0.491, -0.267]
+  best     s0.1 eps0.1 smsq sWsnr det=peak beta1.12 edd=on: delta* -0.2065 [-0.304, +0.030]  lift +0.3001
+  worst    s0.025 eps0.0 sm0.02 sW0 det=none beta0.0 edd=off: delta* -0.5049
+  one-factor shifts from central: s=0.025 -0.017, s=0.05 +0.000, s=0.1 +0.056, epsd=0.0 -0.012, epsd=0.05 +0.000, epsd=0.1 +0.033, sm=0.02 +0.000, sm=sq +0.064, sW=0 -0.047, sW=snr +0.000, det=none -0.064, det=peak +0.000, det=alfalfa -0.049, beta=0.0 +0.000, beta=0.7 -0.001, beta=1.12 +0.002, edd=False -0.008, edd=True +0.000
+  information: best lift on RAW10's post hoc all-favourable corner -> -0.058
+  WORD G10c-DATA [canonical]: PARTIAL
+
+[alt] observed -0.5449 [-0.606, -0.416] (648/648 corners usable; 439 s)
+  central  s0.05 eps0.05 sm0.02 sWsnr det=peak beta0.0 edd=on: delta* -0.4567 [-0.528, -0.304]
+  best     s0.1 eps0.1 smsq sWsnr det=peak beta1.12 edd=on: delta* -0.2434 [-0.340, -0.011]  lift +0.3015
+  worst    s0.025 eps0.0 sm0.02 sW0 det=none beta0.0 edd=off: delta* -0.5428
+  one-factor shifts from central: s=0.025 -0.017, s=0.05 +0.000, s=0.1 +0.056, epsd=0.0 -0.013, epsd=0.05 +0.000, epsd=0.1 +0.031, sm=0.02 +0.000, sm=sq +0.060, sW=0 -0.047, sW=snr +0.000, det=none -0.064, det=peak +0.000, det=alfalfa -0.049, beta=0.0 +0.000, beta=0.7 -0.002, beta=1.12 +0.002, edd=False -0.008, edd=True +0.000
+  information: best lift on RAW10's post hoc all-favourable corner -> -0.094
+  WORD G10c-DATA [alt]: PARTIAL
+
+LCDM like for like (same forward model, LCDM reference; same corners):
+  [canonical central] R1+NFW -0.552->-0.476 FAILS LOW; R1+DC14 -0.498->-0.422 FAILS LOW; R2+NFW -0.524->-0.446 FAILS LOW; R2+DC14 -0.460->-0.382 FAILS LOW; R3+NFW -0.533->-0.456 FAILS LOW; R3+DC14 -0.485->-0.407 FAILS LOW; R4+NFW -0.555->-0.476 FAILS LOW; R4+DC14 -0.470->-0.389 FAILS LOW
+  [canonical best   ] R1+NFW -0.552->-0.276 FAILS LOW; R1+DC14 -0.498->-0.221 FAILS LOW; R2+NFW -0.524->-0.244 FAILS LOW; R2+DC14 -0.460->-0.179 FAILS LOW; R3+NFW -0.533->-0.254 FAILS LOW; R3+DC14 -0.485->-0.204 FAILS LOW; R4+NFW -0.555->-0.272 FAILS LOW; R4+DC14 -0.470->-0.178 FAILS LOW
+  [canonical worst  ] R1+NFW -0.554->-0.552 FAILS LOW; R1+DC14 -0.499->-0.497 FAILS LOW; R2+NFW -0.524->-0.522 FAILS LOW; R2+DC14 -0.461->-0.459 FAILS LOW; R3+NFW -0.534->-0.532 FAILS LOW; R3+DC14 -0.486->-0.484 FAILS LOW; R4+NFW -0.558->-0.556 FAILS LOW; R4+DC14 -0.470->-0.468 FAILS LOW
+  [alt central] R1+NFW -0.552->-0.476 FAILS LOW; R1+DC14 -0.498->-0.422 FAILS LOW; R2+NFW -0.524->-0.446 FAILS LOW; R2+DC14 -0.460->-0.382 FAILS LOW; R3+NFW -0.533->-0.456 FAILS LOW; R3+DC14 -0.485->-0.407 FAILS LOW; R4+NFW -0.555->-0.476 FAILS LOW; R4+DC14 -0.470->-0.389 FAILS LOW
+  [alt best   ] R1+NFW -0.552->-0.276 FAILS LOW; R1+DC14 -0.498->-0.221 FAILS LOW; R2+NFW -0.524->-0.244 FAILS LOW; R2+DC14 -0.460->-0.179 FAILS LOW; R3+NFW -0.533->-0.254 FAILS LOW; R3+DC14 -0.485->-0.204 FAILS LOW; R4+NFW -0.555->-0.272 FAILS LOW; R4+DC14 -0.470->-0.178 FAILS LOW
+  [alt worst  ] R1+NFW -0.554->-0.552 FAILS LOW; R1+DC14 -0.499->-0.497 FAILS LOW; R2+NFW -0.524->-0.522 FAILS LOW; R2+DC14 -0.461->-0.459 FAILS LOW; R3+NFW -0.534->-0.532 FAILS LOW; R3+DC14 -0.486->-0.484 FAILS LOW; R4+NFW -0.558->-0.556 FAILS LOW; R4+DC14 -0.470->-0.468 FAILS LOW
+
+Controls (K0, K-ident, K-plant): ALL PASS. MUTATE run separately (MUTATE=1).
+Information only; adopts nothing; changes no gate word. kappa = 1/2 and 5.41 FITTED; footings never pooled.

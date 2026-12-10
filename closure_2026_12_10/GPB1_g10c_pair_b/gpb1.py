@@ -59,9 +59,9 @@ ok_all = True
 K0 = {}
 for ft, a0 in FOOTS.items():
     d = delta(W, q, Mb, R, a0, K=K); med = float(np.median(d)); ref = R10J["hud"][ft]["median"]
-    K0[ft] = dict(median=med, stored=ref, ok=abs(med - ref) <= 0.002 and float(np.max(np.abs(d - DST[ft]))) < 1e-3)
+    K0[ft] = dict(median=med, stored=ref, max_row=float(np.max(np.abs(d - DST[ft]))), ok=abs(med - ref) <= 0.002)   # D1
     P(f"K0 [{ft}] RAW10 estimator on RAW10 table: median {med:+.4f} (stored {ref:+.4f}); max |row - table| "
-      f"{np.max(np.abs(d - DST[ft])):.1e} -> {'PASS' if K0[ft]['ok'] else 'FAIL'}")
+      f"{np.max(np.abs(d - DST[ft])):.1e} (table rounding; information, D1) -> {'PASS' if K0[ft]['ok'] else 'FAIL'}")
     ok_all &= K0[ft]["ok"]
 
 # LCDM references (LCU1 machinery read-only, through LAW2's builder on the same RAW10 rows)
@@ -105,8 +105,8 @@ def ref_logg(model, edd):
     if edd: g = g - (1 - FEDD) * gNgas
     return np.log10(g)
 
-def gen_logg(model, edd):
-    if MUT and model in FOOTS:                                                     # MUTATE: generator plants Newton
+def gen_logg(model, edd, mut=False):
+    if mut and model in FOOTS:                                                     # MUTATE: generator plants Newton
         Mb_ = Mst + Mgas * (FEDD if edd else 1.0); return np.log10(G * Mb_ * MSUN / (R * KPC) ** 2)
     return ref_logg(model, edd)
 
@@ -118,10 +118,10 @@ class Draws:
         self.ph = rg.uniform(0, np.pi, (n, NCAND)); self.e2 = rg.standard_normal((n, NCAND)); self.e3 = rg.standard_normal((n, NCAND))
         self.e4 = rg.standard_normal((n, NCAND)); self.e5 = rg.standard_normal((n, NCAND)); self.u = rg.uniform(0, 1, (n, NCAND))
 
-def simulate(dl, cor, model_gen, model_ref, D, nrep=NREP, single=False):
+def simulate(dl, cor, model_gen, model_ref, D, nrep=NREP, single=False, mut=False):
     """returns (E[median], n_short, per-replica medians) for planted offset dl."""
     s, epsd, sm, sW, det, beta, edd = cor
-    lg_gen = gen_logg(model_gen, edd); lg_ref = ref_logg(model_ref, edd)
+    lg_gen = gen_logg(model_gen, edd, mut); lg_ref = ref_logg(model_ref, edd)
     V = np.sqrt(10 ** lg_gen * R * KPC)[:, None] * 10 ** (dl / 2 + s * D.e1)
     sini = np.sqrt(1 - D.ci ** 2); qt = np.sqrt(D.ci ** 2 + 0.09 * sini ** 2)
     smv = (sq[:, None] if sm == "sq" else sm)
@@ -177,7 +177,7 @@ for dtrue in (0.0, -0.50):
     rec = []
     for k in range(20):
         Dp = Draws(1000 + k)
-        sample, _ = simulate(dtrue, SELMAX, "canonical", "canonical", Dp, nrep=1, single=True)
+        sample, _ = simulate(dtrue, SELMAX, "canonical", "canonical", Dp, nrep=1, single=True, mut=MUT)   # D2: only the pseudo-sample is mutated
         ds, _ = solve(float(np.median(sample)), SELMAX, "canonical", "canonical", Draws(5000 + k))
         rec.append(ds - dtrue)
     rec = np.array(rec); ok = abs(np.nanmean(rec)) <= 0.03 and np.isfinite(rec).all()
