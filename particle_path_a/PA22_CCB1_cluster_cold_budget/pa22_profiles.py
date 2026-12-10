@@ -52,7 +52,8 @@ def orbit(Mof, tau_max, q, p, rtol=1e-10, reflect=1e-5):
 def sample(segs, n):
     umax = segs[-1].t[-1]; uu = np.linspace(0, umax, n); s = np.empty(n)
     for sg in segs:
-        m = (uu >= sg.t[0]) & (uu <= sg.t[-1]); s[m] = sg.sol(uu[m])[0]
+        m = (uu >= sg.t[0]) & (uu <= sg.t[-1])
+        if m.any(): s[m] = sg.sol(uu[m])[0]          # D5: a segment can hold no sample point
     return uu, s
 
 def mass_profile(uu, s, lg, q, p, inner):
@@ -97,7 +98,8 @@ def outer_branch(eps, lam_max=1000.0, n=4000):
 
 if __name__ == "__main__":
     eps = float(sys.argv[1]); tau_max = float(sys.argv[2]) if len(sys.argv) > 2 else 1e4; n = int(sys.argv[3]) if len(sys.argv) > 3 else 300000
-    t0 = time.time(); r = solve_ss(eps, tau_max, n); r["_sec"] = round(time.time() - t0, 1); r = {"banner": BAN, **r}
+    maxit = int(sys.argv[4]) if len(sys.argv) > 4 else 40
+    t0 = time.time(); r = solve_ss(eps, tau_max, n, maxit=maxit); r["_sec"] = round(time.time() - t0, 1); r = {"banner": BAN, **r}
     tag = f"{eps:.4f}"
     json.dump(r, open(os.path.join(CACHE, f"ss_eps{tag}.json"), "w"), indent=1)
     print(f"eps {eps} done in {r['_sec']} s; caustic1 {r['caustic1']:.4f}; iters {r['iters']}", flush=True)
