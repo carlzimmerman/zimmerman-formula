@@ -1,8 +1,10 @@
 # G11R1 RESULT: the three G11a graders reconciled; one light-reading profile tested on G11a and G13a (2026-12-09)
 
 Carl's decision (2026-12-09): keep researching.
-Spec: `FROZEN_CRITERIA.md` (committed alone first, local 96019b0b95). Code `g11r1.py` (local 1dcddb170b, committed before
-its first run). Departures D1-D3 in `DEPARTURES.md`. **Information only: adopts nothing, changes no gate word.**
+Spec: `FROZEN_CRITERIA.md` (committed alone first: origin aece40733d, local 28a9da6bf1). Code `g11r1.py` (origin
+4d8635da9d, local 1dcddb170b, committed before its first run). D1 script and DEPARTURES origin 5192fc8a38; RESULT origin
+d1c1efb5c7. Correction: the code commit's message names the criteria as local 96019b0b95; that hash is another
+lane's commit (the shared index). The criteria commit is 28a9da6bf1. Departures D1-D3 in `DEPARTURES.md`. **Information only: adopts nothing, changes no gate word.**
 kappa = 1/2 and 5.41 FITTED. Cold dark energy is a gravitating field component. Footings never pooled. No network.
 
 ## Verdict
