@@ -17,8 +17,9 @@ Criteria: FROZEN_CRITERIA.md (committed alone, local 5dd075dfbd, before any down
   apart, trade velocity), so FM v2 = nodes every one beam FWHM was run for K0 and K2 (`rhc1_k0_v2.*`, `rhc1_k2_v2.*`).
   It does not rescue K2 (median 0.123, FAIL) and drops AGC 114905 to 2 nodes (quality FAIL). Reported only; the frozen
   v1 numbers stand.
-- **D2 (post hoc):** K2 refit with Iorio+2017's mean i and PA held fixed (`k2_posthoc_geometry.*`), to separate geometry
-  recovery from velocity recovery. Information only. Iorio's rotation-curve zip (finalrot.zip, 28.6 kB, public, read by
+- **D2 (post hoc):** K2 refit with Iorio+2017's mean i and PA held fixed, to separate geometry recovery from
+  velocity recovery. The first script stalled (zero-width bounds) and was replaced by `k2_diag.py` (fixed parameters
+  removed from the fit vector; FM v1 numbers unchanged: K0 re-run identical); its results are D4 (a)-(e). Information only. Iorio's rotation-curve zip (finalrot.zip, 28.6 kB, public, read by
   the availability look-up) was copied into raw/iorio/ and hashed.
 
 - **D3 (mid-lane, from the parent session, 2026-12-09):** free disk ~67 GB, so the download cap rises to 25 GB; reduced
@@ -49,4 +50,13 @@ Criteria: FROZEN_CRITERIA.md (committed alone, local 5dd075dfbd, before any down
   and the HUD median with each galaxy's V rescaled to SPARC-calibrated tilts is NOT computed (no calibration exists).
   No further method change in this lane.
 
-None of D0-D4 changes a frozen number or word. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
+- **D5 (after the FM v4 HUD run, stated openly as a choice made after seeing numbers):** FM v4 failed on the HUDs
+  themselves (6 of 11 fits at the 10-degree tilt bound or with a velocity node at 0 / > 300 km/s) and failed K0
+  (-0.488 against -0.837). The frozen file's own method, FM v1, under which Carl's download made the Gault cubes class C
+  "unchanged", was then run on the same 11 cubes (`rhc1_huds.*`), and the frozen K1 was run as section 5 says (templates
+  cycled over the Gault cubes passing quality, `rhc1_k1g.*`). RESULT reports both; v1 leads because it is the
+  pre-registered method, not because of its numbers; v4's numbers are shown in full. K1 with the Gault templates FAILS by
+  its letter (NaN mocks in the frozen mean; 17 of 30 mocks fail quality); the 13 passing mocks read -0.109 +- 0.043.
+  The word is NOT EVALUABLE under every version.
+
+None of D0-D5 changes a frozen number or word. kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
