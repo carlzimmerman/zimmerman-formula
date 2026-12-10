@@ -1,5 +1,33 @@
 # DRV1 result: SPINE PARTIAL. kappa, X and L* are POSTULATE-FITTED
 
+**Addendum A6 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A6.md`, origin 1b9d8744f6): SPINE PARTIAL.
+QUMOND's second solve is CLOSED in the weak sense for QUMOND's own field (Y1-Y5 PROVED). S10c-disc stays PROVED
+(PARTIAL), because the action's own 3-D field equation is AQUAL's, not QUMOND's (correction C3). The spine is NOT
+COMPLETE apart from P14 / P16 and the CMB numerics boundary: AQUAL 3-D existence remains. Counts unchanged:
+26 PROVED, 5 PROVED (PARTIAL), 2 POSTULATE, 1 POSTULATE-FITTED.**
+- Corrections recorded before any proof: (C1) V(g_N) is continuous at nulls; the |x - x0|^(-1/2) there is its
+  divergence, which the weak form never evaluates, so no null hypothesis is needed. (C2) A4's W is singular only at
+  x = 0, through the point-mass monopole; the uniform-ball monopole removes it, so A5's lemma applies unchanged and no
+  L^1_loc generalization is needed. (C3) S2b: the action's 3-D equation is div(mu(abs(grad phi)/a0) grad phi) =
+  4 pi G rho (AQUAL); QUMOND agrees with it only under symmetry.
+- Y1 (`gN_continuous`, `qumond_field_continuous`): g_N = Kv * rho is continuous (Kv locally integrable), so the
+  QUMOND source field V(g_N) is continuous on R^3: the regularity the scorecard uses.
+- Y2 (`Wr_continuous`, `Wr_decay`): W' = V(g_N) - V(g_s), g_s = -G M x/max(R, abs(x))^3, is continuous with
+  abs(W'(y)) <= C/(1 + abs(y))^3.
+- Y3 (`PhiS_hasFDeriv`, `PhiS_contDiff`): Phi_s(x) = integral_0^abs(x) abs(V(g_s)) is C^1 with gradient -V(g_s),
+  the centre included (it is not C^2 there, as A5's NO-GO requires).
+- Y4 (`PhiS_weak`): integral Phi_s lap psi = integral grad psi . V(g_s).
+- Y5 (`qumond_weak_solve`): P = Phi_W' - Phi_s satisfies integral P lap psi = -integral grad psi . V(g_N) for every
+  psi C^3 with compact support: lap P = div V(g_N) weakly; QUMOND's potential is -P.
+- Residual: 3-D existence for the action's AQUAL equation (direct method; Sobolev spaces not in Mathlib);
+  densities without compact support.
+- Hygiene: module DRV1/Assemble.lean (18 theorems); `lake build DRV1` passes (LEAN_NUM_THREADS=2, peak RSS
+  3.09 GB); 309 of 309 theorems show only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`. MUTATE
+  (`drv1_a6_mutate.out`): control + M1 (point-mass monopole) + M2 (drop the centre of mass), each fails exactly its
+  predicted theorems. Regressions (`drv1_a6_regress.out`): g_N = g_s for a uniform ball, Phi_s' = abs(V(g_s)),
+  Phi_s - Phi0 constant outside R, abs(V(g_s)) ~ r^(1/2) at the centre: ALL PASS.
+- Constants unchanged: kappa = 1/2, X = 5.41, L* POSTULATE-FITTED. Adopts nothing; changes no gate word.
+
 **Addendum A5 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A5.md`, origin 3960557cbb): SPINE PARTIAL.
 The second solve is CLOSED in the weak sense for every continuous W = O(abs(x)^-3) (Z3, Z4), and a classical C^2
 second solve is shown NOT to exist (Z1). S10c-disc stays PROVED (PARTIAL): the QUMOND assembly needs a smooth

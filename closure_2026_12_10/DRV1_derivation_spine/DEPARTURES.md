@@ -145,3 +145,15 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
 - **A5-D4. Script docstring.** As A3-D4 and A4-D3: a leftover copy of A4's docstring was removed and the script
   re-run; both runs MATCH.
 
+## A6
+
+- **A6-D1. The requested route was not taken.** Corrections C1 and C2, recorded in the criteria before any proof,
+  show that the L^1_loc generalization of A5's lemma and the isolated, non-degenerate null hypothesis are not
+  needed. The regular monopole makes the remainder continuous. The requested MUTATE (a W with an |x|^-3 local
+  singularity) belonged to that route; A6 uses M1 (the point-mass monopole, an |x|^-2 singularity at 0) instead.
+- **A6-D2. Script assembly.** The first build of `drv1_a6_mutate.py` from the A5 script raised a Python syntax error
+  (a spliced docstring) before any Lean run. The script was rebuilt from A5's harness body with A6's docstring and
+  twins unchanged; that single run is the one recorded.
+- **A6-D3. Centre of mass.** As in A4, the decay needs the centre of mass at 0; a translation covers any other
+  centre (not formalized).
+

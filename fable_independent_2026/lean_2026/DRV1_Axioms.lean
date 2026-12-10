@@ -1,6 +1,6 @@
 import DRV1
 
-/-! DRV1 axiom audit (with addenda A1, A2, A3, A4 and A5): one `#print axioms` line per theorem of the DRV1 library (list generated from the environment). -/
+/-! DRV1 axiom audit (with addenda A1, A2, A3, A4, A5 and A6): one `#print axioms` line per theorem of the DRV1 library (list generated from the environment). -/
 
 #print axioms DRV1.Background.a_pos
 #print axioms DRV1.Background.a_zero
@@ -293,3 +293,21 @@ import DRV1
 #print axioms DRV1.grad_kernel_identity
 #print axioms DRV1.k2loc_neg
 #print axioms DRV1.phiW_weak
+#print axioms DRV1.Kv_locInt
+#print axioms DRV1.gN_continuous
+#print axioms DRV1.qumond_field_continuous
+#print axioms DRV1.gs_continuous
+#print axioms DRV1.gs_eq_gpm
+#print axioms DRV1.Wr_continuous
+#print axioms DRV1.Wr_decay
+#print axioms DRV1.fs_continuous
+#print axioms DRV1.gs_norm
+#print axioms DRV1.Vgs_radial
+#print axioms DRV1.fs_norm_eq
+#print axioms DRV1.PhiS_hasFDeriv
+#print axioms DRV1.PhiS_contDiff
+#print axioms DRV1.ax_basis
+#print axioms DRV1.fderiv_basis_sum
+#print axioms DRV1.PhiS_weak
+#print axioms DRV1.phiW_prod_integrable
+#print axioms DRV1.qumond_weak_solve

@@ -1,0 +1,111 @@
+DRV1_A6_MUTATE_M1.lean:78:27: warning: Variable name `R` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _R
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+DRV1_A6_MUTATE_M1.lean:81:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+DRV1_A6_MUTATE_M1.lean:114:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  gs ?m.665 ?m.666 R y
+in the target expression
+  phantomV a0 (gN G rho y) - phantomV a0 (gpm G (∫ (y : E3), rho y) y) =
+    phantomV a0 (gN G rho y) - phantomV a0 (gpm G (∫ (y : E3), rho y) y)
+
+G a0 R : ℝ
+ha : 0 < a0
+hR : 0 < R
+rho : E3 → ℝ
+hr : Continuous rho
+hsupp : tsupport rho ⊆ closedBall 0 R
+hcom : ∫ (y : E3), rho y • y = 0
+hGM : 0 < G * ∫ (y : E3), rho y
+hc : HasCompactSupport rho
+R1 : ℝ := max (2 * R) 1
+hR1 : 1 ≤ R1
+B : ℝ
+hB : ∀ x ∈ closedBall 0 R1, ‖Wr G a0 R rho x‖ ≤ B
+E : ℝ := (603 * |G| * ∫ (y : E3), |rho y|) * R ^ 2
+E2 : ℝ := 2 * √(a0 / (G * ∫ (y : E3), rho y)) * E
+hE : 0 ≤ E
+hE2 : 0 ≤ E2
+hB0 : 0 ≤ B
+y : E3
+hy1 : 0 < 1 + ‖y‖
+hy : R1 < ‖y‖
+hy2R : 2 * R ≤ ‖y‖
+hyp : 1 ≤ ‖y‖
+hyR : R ≤ ‖y‖
+⊢ phantomV a0 (gN G rho y) - phantomV a0 (gpm G (∫ (y : E3), rho y) y) =
+    phantomV a0 (gN G rho y) - phantomV a0 (gpm G (∫ (y : E3), rho y) y)
+DRV1_A6_MUTATE_M1.lean:86:8: error: (kernel) unknown constant 'DRV1M.Wr_continuous'
+DRV1_A6_MUTATE_M1.lean:161:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+DRV1_A6_MUTATE_M1.lean:186:25: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+DRV1_A6_MUTATE_M1.lean:193:15: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+DRV1_A6_MUTATE_M1.lean:193:81: warning: `ContinuousLinearMap.neg_apply` has been deprecated: Use `neg_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.neg_apply` to `neg_apply x`).
+DRV1_A6_MUTATE_M1.lean:332:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a - ?b + ?b
+in the target expression
+  (fderiv ℝ psi y) (phantomV a0 (gN G rho y)) =
+    (fderiv ℝ psi y) (phantomV a0 (gN G rho y) - phantomV a0 (gpm G (∫ (y : E3), rho y) y) + phantomV a0 (gs G M R y))
+
+G a0 R : ℝ
+ha : 0 < a0
+hR : 0 < R
+rho : E3 → ℝ
+hr : Continuous rho
+hsupp : tsupport rho ⊆ closedBall 0 R
+hcom : ∫ (y : E3), rho y • y = 0
+psi : E3 → ℝ
+hp : ContDiff ℝ 3 psi
+hc : HasCompactSupport psi
+hcr : HasCompactSupport rho
+C : ℝ
+hC : 0 ≤ C
+hdec : ∀ (y : E3), ‖Wr G a0 R rho y‖ ≤ C / (1 + ‖y‖) ^ 3
+hW : Continuous (Wr G a0 R rho)
+hphi : ContDiff ℝ 1 (lap3 psi)
+hphic : HasCompactSupport (lap3 psi)
+M : ℝ := ∫ (y : E3), rho y
+hGM : 0 < G * M
+hInt :
+  Integrable (Function.uncurry fun x y => inner ℝ (Wr G a0 R rho y) (x - y) / ‖x - y‖ ^ 3 * lap3 psi x)
+    (volume.prod volume)
+hA : Integrable (fun x => PhiW (Wr G a0 R rho) x * lap3 psi x) volume
+hB : Integrable (fun x => PhiS G M R a0 x * lap3 psi x) volume
+hfc : ∀ (U : E3 → E3), Continuous U → Integrable (fun y => (fderiv ℝ psi y) (U y)) volume
+hVs : Continuous fun y => phantomV a0 (gs G M R y)
+e1 :
+  (fun x => (PhiW (Wr G a0 R rho) x - PhiS G M R a0 x) * lap3 psi x) = fun x =>
+    PhiW (Wr G a0 R rho) x * lap3 psi x - PhiS G M R a0 x * lap3 psi x
+y : E3
+⊢ (fderiv ℝ psi y) (phantomV a0 (gN G rho y)) =
+    (fderiv ℝ psi y) (phantomV a0 (gN G rho y) - phantomV a0 (gpm G (∫ (y : E3), rho y) y) + phantomV a0 (gs G M R y))
+DRV1_A6_MUTATE_M1.lean:304:8: error: (kernel) unknown constant 'DRV1M.Wr_continuous'
+'DRV1M.Kv_locInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.gN_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.qumond_field_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.gs_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.gs_eq_gpm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.Wr_continuous' does not depend on any axioms
+'DRV1M.Wr_decay' depends on axioms: [propext, Classical.choice, DRV1M.Wr_decay, Quot.sound]
+'DRV1M.fs_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.gs_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.Vgs_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.fs_norm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.PhiS_hasFDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.PhiS_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.ax_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.fderiv_basis_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.PhiS_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.phiW_prod_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DRV1M.qumond_weak_solve' depends on axioms: [propext, Classical.choice, DRV1M.qumond_weak_solve, Quot.sound]
