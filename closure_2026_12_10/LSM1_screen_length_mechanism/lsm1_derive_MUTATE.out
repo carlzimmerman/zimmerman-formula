@@ -1,0 +1,79 @@
+== M2 sympy: SKY1 kernel lengths and the stiffness term's nonlinear size
+  lambda_par = sqrt(2)*L_star/(2*sqrt(x)*sqrt(x + 2)); lambda_perp = sqrt(2)*L_star/(2*sqrt(x))
+  d lambda_par / dx = sqrt(2)*L_star*(-x - 1)/(2*x**(3/2)*(x + 2)**(3/2))  (< 0: the cloud shrinks as the local field grows)
+  K Pi = a0*(r*Derivative(p(r), r) + 2*p(r))/(c**2*r);  gamma_L Pi = (L*^2/2) K Pi = L_star**2*a0*(r*Derivative(p(r), r) + 2*p(r))/(2*c**2*r)
+  at the cap (p = 1, strong field near a mass): gamma_L Pi = L_star**2*a0/(c**2*r)
+  gamma_L Pi = epsilon at r = L_star**2*a0/(c**2*epsilon)  (independent of the mass M)
+  [canonical] L* = 25 pc: r_nl = L*^2 a0/c^2 = 6.198e+08 m = 4.143e-03 AU = 0.89 R_sun; gamma_L Pi at Mercury 1.07e-02, 1 AU 4.14e-03, r = L* 8.03e-10 (= L* a0/c^2); window top 270.5 pc: r_nl = 0.485 AU
+  [alt] L* = 25 pc: r_nl = L*^2 a0/c^2 = 7.490e+08 m = 5.007e-03 AU = 1.08 R_sun; gamma_L Pi at Mercury 1.29e-02, 1 AU 5.01e-03, r = L* 9.71e-10 (= L* a0/c^2); window top 270.5 pc: r_nl = 0.586 AU
+
+== K1: SKY1's cloud lengths at the Sun (x0 = 2.48 / 2.05)
+  [PASS] K1_canonical: lambda_par/L* = 0.2121 (SKY1 0.212)
+  [PASS] K1_alt: lambda_par/L* = 0.2454 (SKY1 0.245)
+
+== M2: the action's own screen radius r_s(M, g_ext) (self-consistent r = lambda(x(r)); local linearisation)
+  [canonical] Sun              x0  2.479: r_s along/across (pc) at L* = 21.8: 4.63/9.79, 25.0: 5.31/11.2, 100.0: 21.2/44.9, 270.5: 57.4/121
+  [canonical] WB 1.5 Msun      x0  2.030: r_s along/across (pc) at L* = 21.8: 5.39/10.8, 25.0: 6.18/12.4, 100.0: 24.7/49.6, 270.5: 66.9/134
+  [canonical] Pal 4 high host  x0  0.740: r_s along/across (pc) at L* = 21.8: 9.68/17.8, 25.0: 11.7/20.4, 100.0: 49.6/82.2, 270.5: 134/222
+  [canonical] Pal 4 low host   x0  0.014: r_s along/across (pc) at L* = 21.8: 88.3/129, 25.0: 103/149, 100.0: 421/598, 270.5: 1.14e+03/1.62e+03
+  [alt] Sun              x0  2.051: r_s along/across (pc) at L* = 21.8: 5.35/10.8, 25.0: 6.13/12.3, 100.0: 24.5/49.4, 270.5: 66.4/134
+  [alt] WB 1.5 Msun      x0  1.680: r_s along/across (pc) at L* = 21.8: 6.2/11.9, 25.0: 7.11/13.6, 100.0: 28.4/54.6, 270.5: 76.9/148
+  [alt] Pal 4 high host  x0  0.650: r_s along/across (pc) at L* = 21.8: 11/19, 25.0: 13/21.8, 100.0: 53.9/87.7, 270.5: 146/237
+  [alt] Pal 4 low host   x0  0.012: r_s along/across (pc) at L* = 21.8: 96.7/140, 25.0: 112/161, 100.0: 455/645, 270.5: 1.23e+03/1.75e+03
+
+== M2 dwarfs: the action's cloud against r_1/2 (MW dSphs; host g_e = sqrt(G M_MW,b a0)/D; x = local total field)
+  [canonical] Fornax     x0 0.064 x_self 0.118: lambda_perp/r_1/2 = 0.068 at 25 pc, 0.734 at 270.5 pc; unscreened needs L* < 368 pc (across) / 538 (along)
+  [canonical] Sculptor   x0 0.110 x_self 0.057: lambda_perp/r_1/2 = 0.179 at 25 pc, 1.941 at 270.5 pc; unscreened needs L* < 139 pc (across) / 203 (along)
+  [canonical] Draco      x0 0.124 x_self 0.015: lambda_perp/r_1/2 = 0.227 at 25 pc, 2.456 at 270.5 pc; unscreened needs L* < 110 pc (across) / 161 (along)
+  [canonical] Carina     x0 0.089 x_self 0.012: lambda_perp/r_1/2 = 0.236 at 25 pc, 2.551 at 270.5 pc; unscreened needs L* < 106 pc (across) / 153 (along)
+  [canonical] Leo I      x0 0.037 x_self 0.143: lambda_perp/r_1/2 = 0.184 at 25 pc, 1.990 at 270.5 pc; unscreened needs L* < 136 pc (across) / 199 (along)
+  [canonical] Crater II  x0 0.081 x_self 0.001: lambda_perp/r_1/2 = 0.058 at 25 pc, 0.629 at 270.5 pc; unscreened needs L* < 430 pc (across) / 620 (along)
+  [canonical] tightest dwarf: Carina: L* < 106 pc across (153 along) against the window top 270.5 pc
+  [alt] Fornax     x0 0.058 x_self 0.098: lambda_perp/r_1/2 = 0.074 at 25 pc, 0.798 at 270.5 pc; unscreened needs L* < 339 pc (across) / 493 (along)
+  [alt] Sculptor   x0 0.100 x_self 0.047: lambda_perp/r_1/2 = 0.190 at 25 pc, 2.055 at 270.5 pc; unscreened needs L* < 132 pc (across) / 191 (along)
+  [alt] Draco      x0 0.113 x_self 0.013: lambda_perp/r_1/2 = 0.238 at 25 pc, 2.577 at 270.5 pc; unscreened needs L* < 105 pc (across) / 153 (along)
+  [alt] Carina     x0 0.081 x_self 0.010: lambda_perp/r_1/2 = 0.247 at 25 pc, 2.676 at 270.5 pc; unscreened needs L* < 101 pc (across) / 146 (along)
+  [alt] Leo I      x0 0.034 x_self 0.118: lambda_perp/r_1/2 = 0.202 at 25 pc, 2.181 at 270.5 pc; unscreened needs L* < 124 pc (across) / 181 (along)
+  [alt] Crater II  x0 0.073 x_self 0.000: lambda_perp/r_1/2 = 0.061 at 25 pc, 0.659 at 270.5 pc; unscreened needs L* < 410 pc (across) / 591 (along)
+  [alt] tightest dwarf: Carina: L* < 101 pc across (146 along) against the window top 270.5 pc
+
+== M1: khronon mass tie L* = c_mu / mu_K against the record's mu_K bounds (SLR1 W1)
+  [PASS] K2_198: 1/(198 /Mpc) = 5050.5 pc (SKY1 5051)
+  [PASS] K2_BBN: 1/(8.89e6 /Mpc) = 0.1125 pc (SKY1 0.112)
+  [canonical] record: mu_K >= 4e+04 /Mpc (L* <= 25 pc), mu_K <= 4e+04 /Mpc (L* >= 25 pc); record bounds mutually consistent: True
+  [canonical] window (21.8, 270.5) pc needs mu_K in [3697, 4.587e+04] /Mpc; inside the record's bounds: True
+  [canonical] a tie mu_K L* = c_mu would need c_mu >= 0.872 (cosmology side) and c_mu <= 10.82 (galaxy side) -> word FORCED-PASSES
+  [alt] record: mu_K >= 4e+04 /Mpc (L* <= 25 pc), mu_K <= 4e+04 /Mpc (L* >= 25 pc); record bounds mutually consistent: True
+  [alt] window (22.9, 270.5) pc needs mu_K in [3697, 4.367e+04] /Mpc; inside the record's bounds: True
+  [alt] a tie mu_K L* = c_mu would need c_mu >= 0.916 (cosmology side) and c_mu <= 10.82 (galaxy side) -> word FORCED-PASSES
+
+== M3: Jeans length of a medium, L_J = c_s sqrt(pi / (G rho))
+  L_J = sqrt(pi)*c_s/(sqrt(G)*sqrt(rho));  dL_J/drho = -sqrt(pi)*c_s/(2*sqrt(G)*rho**(3/2))  (< 0: lower density -> longer screen)
+  enclosed mean density at fixed acceleration g: rho_bar = 3*g/(4*pi*G*r); d/dr = -3*g/(4*pi*G*r**2) (< 0)
+  c_s needed for L_J = 21.8 / 25 / 270.5 pc at rho = 0.084 Msun/pc^3 (local baryons (Sun, WB)): 234 m/s / 268 m/s / 2.9e+03 m/s
+  c_s needed for L_J = 21.8 / 25 / 270.5 pc at rho = 3.34e-08 Msun/pc^3 (cold component, cosmic mean): 0.147 m/s / 0.169 m/s / 1.83 m/s
+  c_s needed for L_J = 21.8 / 25 / 270.5 pc at rho = 3.4e-06 Msun/pc^3 (Pal 4 hot halo at 109 kpc): 1.49 m/s / 1.71 m/s / 18.5 m/s
+  record on c_s of the cold component: dust (c_s = 0 -> L_J = 0, no screen); upper bounds only (forest <= 6-13 km/s, H6 today <= 270-330 km/s). No record equation fixes c_s -> a new fitted constant.
+  calibrated (c_s fitted so L_J(0.084) = 25 pc): Pal 4 environment L = 0.1591 pc (LMAX 270.5); G12 needs rho >= 0.000718 Msun/pc^3 everywhere a graded length is read
+  dwarf Fornax     own rho_bar(<r_1/2) 0.0133: L_J = 9.963 pc, L_J/r_1/2 = 0.014
+  dwarf Sculptor   own rho_bar(<r_1/2) 0.0163: L_J = 11.02 pc, L_J/r_1/2 = 0.039
+  dwarf Draco      own rho_bar(<r_1/2) 0.00561: L_J = 6.458 pc, L_J/r_1/2 = 0.029
+  dwarf Carina     own rho_bar(<r_1/2) 0.00382: L_J = 5.331 pc, L_J/r_1/2 = 0.021
+  dwarf Leo I      own rho_bar(<r_1/2) 0.0458: L_J = 18.47 pc, L_J/r_1/2 = 0.074
+  dwarf Crater II  own rho_bar(<r_1/2) 3.9e-05: L_J = 0.5385 pc, L_J/r_1/2 = 0.001
+  dwarf side: smaller screen for lower density; max L_J/r_1/2 over the six = 0.074
+  [canonical] at g = a0: rho_bar(0.1 pc) = 1603, rho_bar(25 pc) = 6.412, rho_bar(300 pc) = 0.5343 Msun/pc^3
+  [alt] at g = a0: rho_bar(0.1 pc) = 1937, rho_bar(25 pc) = 7.748, rho_bar(300 pc) = 0.6457 Msun/pc^3
+
+== M4: the lengths the cosmological constants make, and the pure number each needs for 25 pc
+  [canonical] c^2/a0 = 3.112e+10 pc (needs x 8.034e-10); c/H0 = 4.448e+09 pc (needs x 5.621e-09); c/sqrt(G rho_DE) = 1.556e+10 pc (needs x 1.607e-09)
+  [alt] c^2/a0 = 2.575e+10 pc (needs x 9.709e-10); c/H0 = 4.448e+09 pc (needs x 5.621e-09); c/sqrt(G rho_DE) = 1.556e+10 pc (needs x 1.607e-09)
+  the record's pure numbers: kappa = 1/2, Z = 5.7888, 5.41, 2 pi; reaching ~1e-9 needs a high power (Z^-12 = 7.062e-10; (1/2)^30 = 9.313e-10) -> NUMEROLOGY (HFX1 alphabet already graded L* NUMEROLOGY-LEVEL)
+
+== M5
+  (b) clock accretion radius R_A = 2 G M / w^2 at w = 230 km/s: Sun 0.0335 AU (Saturn at 9.58 AU outside it), Pal 4 0.0049 pc
+  (a) KMS1's motion screen needs a relaxation of the charge; SKY1 M1: action (A) has no dissipation channel -> NOT IN THE ACTION; KSD1: it makes the MW dSphs Newtonian (1.2 dex low)
+  (c) PA4 superfluid breakdown radius: low by 2.0e4 / 1.7e4 and the opposite sense (record)
+  (d) rule 6's R_3 = 99.5 kpc (MW): the law holds INSIDE R_3 (the opposite role), and 4000x the window top
+
+checks failed: []
