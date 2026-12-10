@@ -117,9 +117,12 @@ stabilised only at sigma_NT >= 0.5 km/s); HSK's value key is healthy but its scr
 under the PPN bound, so it cannot reach kAU. **SGS1/TSS1** find a static template at n ~ 0.7,
 T* 4.22-5.62e-26 that meets every data line, and TWA1's S' term leaves Park undecided at n = 1;
 a template is not an action, and no carrier on record is both healthy and in band. MECH_SYNTH's richer genome adds the structural exclusion: **G2, G6 and G8 are never all three
-PASSES** — at 3 sigma 29 genomes pass G2, 28 keep G6, 1 keeps G8, **0 keep both G2 and G6**; the
+PASSES** — at 3 sigma G2&G6 survives at 12, but **G2&G8 = 0 and the three-way G2&G6&G8 = 0** (the
+earlier "0 keep both G2 and G6" was a misreading of the pool); the
 tidal key buys G2+G6 at health's price (G8 NOT EVALUABLE), the value key q_cos buys G2+G8 at
-Pal 4's price. The screen is
+Pal 4's price. **TWOKEY's 2-D screen cracks the wall without opening it:** 6 of 11,443 screens
+pass the seven DR4 bins inside the 95 % CI **and** G1 <= 1 Park (0 of MASTER_SCREEN's 41,664 did);
+the closest misses the Arm A floor by **0.00015 in gamma**. The screen is
 the one place the theory was fitted and the one place no fitting has worked at the gates' own
 tolerances.
 
@@ -149,8 +152,16 @@ keyed alike (same multiple, both at 3 R_HI, both at 1 R_HI) **0 feasible points*
 median -0.49 to -0.61, and K0 reproduces the 0/3,915 at the mismatched key. G10C_DISP showed the
 velocity-estimator escape is +0.10 dex at most (needs 0.86 sigma_v/V, > V for 34 %); G10C_KEY found
 no <=2-parameter key (f_gas ceiling -0.189/-0.216); G10C_BIAS found the predicted bias -0.012 to
-+0.009 dex and the edge-on fifth reading -0.664. **The 105 anomaly is real in the raw data, and the
-theory has no screen that reaches it.**
++0.009 dex and the edge-on fifth reading -0.664. **The 105 anomaly is real in the raw data.** The
+2-D screen is the first to reach it on one key and one footing: TWOKEY's 4-constant q-conditioned
+T top-hat (1.00 x 0.42 dex) captures **89 of 105 with zero SPARC** at L1 and at L2 separately,
+**5/5 words** on canonical (105 0.146, rms 0.0084-0.0118); alt is 4/5, no single window serves both
+keys, and the pass is a razor (boundary 0.012-0.08 dex from NGC 0289), so **the committed cell does
+not move**. SMR1's route P (the HUD's own HI size-mass radius, 3 R_HI, q(105) 0.210) passes 5/5 on
+both footings, but TWOKEY's check shows the observed-radius q is a **radius convention, not a
+second dynamical variable** (T and q are functions of the same measured (g_self, R)); it moves G10c
+at route P and does not break G2/G6/G8. **The theory still has no screen that reaches the 105 on
+both footings and both keys.**
 
 ### G11a — KiDS outer lensing (the cluster charge deficit, lensing side)
 
@@ -162,8 +173,12 @@ theory has no screen that reaches it.**
 only core-concentrated BS reaches A~1, invisible at 1.42-3 Mpc. EXTFIELD: the Milky Way field moves
 delivery only 0.90-6.80 %; 100 % needs 0.697-1.913 a0. R6CONV delivers 3.4e-8 to 8.2e-6, 5.1-7.5
 orders short; creation needs 6.7-28 units per baryon vs 5.41 in 9/9 cells. SEF3 no-go; HALI2 null at
-<=2 parameters (the only 5/5 object needs 4 parameters and a 0.225-dex feature). The cluster charge
-is short, and the profile route is closed on the budget.
+<=2 parameters (the only 5/5 object needs 4 parameters and a 0.225-dex feature). **VORTEX** closes
+the spatial-winding route: the vortex is a charge *deficit*, |q|^2 - s^4 mu^2 = -s^4 w^2/r^2 <= 0;
+its maximum is 0.011/baryon against 1.48-15.05 needed (137-1,391x short at X-COP, 84-110x at raw
+Z=0, 3.7x at raw Z=2 with the mass 270x short and the CMB 13.7x/0.86x); the raw eRASS1 under-line
+is a calibration result, not a charge result. The cluster charge is short, and the profile and
+vortex routes are closed on the budget.
 
 ### G13a — outer cluster shear (the oldest MOND-family problem)
 
@@ -195,10 +210,15 @@ G11, G13. **No genome is a PASS or a CANDIDATE at any tolerance.**
 
 The structural results the search measured:
 
-1. **The G2/G6/G8 exclusion.** At 3 sigma, 29 genomes pass G2, 28 keep G6, 1 keeps G8, and **0
-   keep both G2 and G6**. The tidal key buys G2+G6 at health's price (G8 NOT EVALUABLE, the ghost
-   and S'' theorems); the value key q_cos = g_self/a0 buys G2+G8 at Pal 4's price; **G2, G6 and G8
-   are never all three PASSES.** This is the richer genome's no-go.
+1. **The G2/G6/G8 exclusion.** At 3 sigma, G2&G6 survives at 12; **G2&G8 = 0 and the three-way
+   G2&G6&G8 = 0** (the earlier "0 keep both G2 and G6" was a misreading of the pool). The tidal
+   key buys G2+G6 at health's price (G8 NOT EVALUABLE, the ghost and S'' theorems); the value key
+   q_cos = g_self/a0 buys G2+G8 at Pal 4's price; **G2, G6 and G8 are never all three PASSES.**
+   This is the richer genome's no-go. **TWOKEY's 2-D screen** then found 6 of 11,443 screens that
+   pass the seven DR4 bins *and* G1 together (0 of 41,664 in the single-valued grammar); the Arm A
+   misses by 0.00015. It also found the 5/5 G10c at one key (canonical, 89/105 with zero SPARC; alt
+   4/5; the razor) and showed the observed-HI-radius q is a radius convention, not a second
+   dynamical variable. No 2-D screen beats form B (best 9/6/2).
 2. **G10c is unreachable at BPL1's like-for-like key, quantitatively.** The largest 105 median
    compatible with the four SPARC words is **-0.262** (z -8.2) on T_L1 and **-0.646** on q_cos,L1;
    **0 of 5 words pass**. The -0.10 line alone is reachable (-0.099), but it turns 2 % of SPARC
