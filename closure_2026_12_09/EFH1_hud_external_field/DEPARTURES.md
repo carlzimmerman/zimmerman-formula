@@ -23,3 +23,13 @@ move a word toward the brief's hoped-for direction; it is reported either way.
 **D4 (K-S tolerance; found at the ks115 run).** gext_vectors.csv prints log e to 5 decimals, so the closest any
 re-computation can match it is half a unit in the last place, 5e-6 dex. The frozen 1e-6 cannot be met from that file.
 The ks115 run matches all 175 galaxies to 5.0e-6 (that rounding), and the tolerance is now 5.01e-6. No number moved.
+
+**D5 (provenance on origin; found 2026-12-09 at about 23:35, after the result was pushed).** The frozen criteria were
+committed locally at 23:17:34 as e664a0496f, before any EFH1 code (first code commit 23:19:15). My first replay push
+took its source hash from `git log -1`, and another session's commit (GLX1 RESULT, local 46870ab7f8) had landed on the
+shared branch in the six seconds between. So origin 8d0075caf6 is a second copy of GLX1's RESULT, not EFH1's criteria,
+and the EFH1 criteria reached origin only after the EFH1 result. A1, RESULT and efh1.py cite "origin 8d0075caf6" for the
+criteria; that citation is wrong. The criteria's real record is local e664a0496f (author date 23:17:34), replayed
+unchanged now. On origin the commit order therefore does not show freeze-first; the author dates and the local commit
+do. No criterion, number or word changed. History is not rewritten. GLX1's lane is affected too: on origin its RESULT
+copy 8d0075caf6 sits before its own criteria 75bf5063c6. That is reported to the session that started EFH1.

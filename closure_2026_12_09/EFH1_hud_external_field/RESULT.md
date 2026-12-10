@@ -15,7 +15,7 @@ reading) to reach the -0.10 line. Applying the EFE to every galaxy moves the HUD
 
 What this lane is:
 - TEST lane, not blind.
-- Criteria `FROZEN_CRITERIA.md` were committed alone before any code (origin 8d0075caf6). `AMENDMENT_A1.md` was
+- Criteria `FROZEN_CRITERIA.md` were committed alone before any code (local e664a0496f, 23:17:34; it reached origin only later, see D5). `AMENDMENT_A1.md` was
   committed alone after step 0 and before any per-galaxy field (origin 72910fbb1a). Code was committed before each
   first run.
 - Four departures, in `DEPARTURES.md`. D3 was found after the first step-2 numbers were seen; it is said openly there,
