@@ -20,3 +20,17 @@
    frozen rule gives INCONSISTENT. A different bootstrap seed could give TENSION. Not re-run, so as not to shop seeds.
 9. **R5 PTA.** The BH-only field at 10 pc for 1e8 Msun gives nu - 1 = 8.1e-4, just under the frozen 1e-3. The host's
    stars only raise g there, which makes nu - 1 smaller.
+
+## Addendum A1 (dormant black holes)
+
+- D-A1-1. Gaia BH1-3 masses come from the DR4 photocentre orbit and parallax, with the visible star at 1.0 Msun
+  (0.7-1.3 bracket). They are not on disk otherwise.
+- D-A1-2. Q1 as frozen (one three-table join) returned 408 on sync and was ABORTED server-side on async. The same
+  columns were fetched in two steps: Q1a (nss_masses, m2_lower > 3) and Q1b (gaia_source + nss_two_body_orbit by id,
+  6 batches), then merged locally on solution_id.
+- D-A1-3. Most nss_masses rows have m2 empty and only m2_lower (SB1 mass-function bound). The frozen "largest m2
+  first" therefore ranks by m2_lower where m2 is empty. The top-ranked candidates (lower bounds of 10^2-10^3 Msun)
+  are unphysical. They are kept as frozen and flagged.
+- D-A1-4. For spectroscopic-only candidates (no semi_major_axis), 7a takes a_rel from Kepler with m1 + m2.
+- D-A1-5. The second MUTATE (velocity window x 0) was not run as a query; it holds by construction.
+- D-A1-6. Wide-binary safeguard counts: 1 of 2,686 merged candidate rows dropped, 0 in the cones.
