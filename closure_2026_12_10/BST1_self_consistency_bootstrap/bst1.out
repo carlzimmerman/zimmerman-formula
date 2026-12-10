@@ -1,0 +1,83 @@
+====================================================================================================
+BST1 main run
+====================================================================================================
+K0: DRV1 S8 footings
+  a0_alt closed form 1.1312035414e-10  PD1 1.1312035414e-10  rel err 2.22e-16  PASS
+     kappa c sqrt(G rho) route        1.1312035414e-10  rel err 0.00e+00
+  a0_canonical closed form 9.3603248250e-11  PD1 9.3603248250e-11  rel err 0.00e+00  PASS
+     kappa c sqrt(G rho) route        9.3603248250e-11  rel err 1.11e-16
+  Z = sqrt(32 pi/3) = 5.7888100365  (DRV1 5.7888100365)  PASS
+  Omega_b = 0.049243; Planck share omega_c/omega_b = 5.3643; S = sqrt(2 pi/3) = 1.447203
+
+(a) COSMIC PHANTOM BUDGET
+  census: Sheth-Tormen z=0, EH98 no-wiggle, sigma8 0.811; mass fraction in halos 1e6-1e16 Msun: 0.636
+  (a1) R200x1_fret1.0   canonical: X(k=1/2)    22.680  kappa(X=5.364)  3.034e-02  alt: X(k=1/2)    24.963  kappa(X=5.364)  2.511e-02
+  (a1) R200x1_fret0.5   canonical: X(k=1/2)    16.101  kappa(X=5.364)  5.761e-02  alt: X(k=1/2)    17.716  kappa(X=5.364)  4.767e-02
+  (a1) R200x2_fret1.0   canonical: X(k=1/2)    45.671  kappa(X=5.364)  7.585e-03  alt: X(k=1/2)    50.238  kappa(X=5.364)  6.277e-03
+  (a1) R200x2_fret0.5   canonical: X(k=1/2)    32.359  kappa(X=5.364)  1.440e-02  alt: X(k=1/2)    35.589  kappa(X=5.364)  1.192e-02
+  (a1) R200x5_fret1.0   canonical: X(k=1/2)   114.649  kappa(X=5.364)  1.214e-03  alt: X(k=1/2)   126.068  kappa(X=5.364)  1.004e-03
+  (a1) R200x5_fret0.5   canonical: X(k=1/2)    81.135  kappa(X=5.364)  2.304e-03  alt: X(k=1/2)    89.209  kappa(X=5.364)  1.907e-03
+  (a1) R200x10_fret1.0  canonical: X(k=1/2)   229.615  kappa(X=5.364)  3.034e-04  alt: X(k=1/2)   252.452  kappa(X=5.364)  2.511e-04
+  (a1) R200x10_fret0.5  canonical: X(k=1/2)   162.428  kappa(X=5.364)  5.761e-04  alt: X(k=1/2)   178.576  kappa(X=5.364)  4.767e-04
+  (a1) spacing_fret1.0  canonical: X(k=1/2)   768.553  kappa(X=5.364)  2.711e-05  alt: X(k=1/2)   844.919  kappa(X=5.364)  2.243e-05
+  (a1) spacing_fret0.5  canonical: X(k=1/2)   543.515  kappa(X=5.364)  5.150e-05  alt: X(k=1/2)   597.514  kappa(X=5.364)  4.262e-05
+  (a1) EFE_fret1.0      canonical: X(k=1/2)     8.361  kappa(X=5.364)  2.139e-01  alt: X(k=1/2)     9.222  kappa(X=5.364)  1.770e-01
+  (a1) EFE_fret0.5      canonical: X(k=1/2)     4.181  kappa(X=5.364)  8.104e-01  alt: X(k=1/2)     4.611  kappa(X=5.364)  6.706e-01
+  census spread of X at kappa=1/2: 4.18 .. 845  (2.31 dex)
+  (a3) Hubble cell canonical: y_H 0.1722  X(k=1/2) 1.9608  kappa(X=5.364) 2.9403098364968248
+  (a3) Hubble cell alt      : y_H 0.1425  X(k=1/2) 2.1956  kappa(X=5.364) 2.433006452646727
+  sympy: nu(1/(X(X+1))) - 1 - X = -X + sqrt(4*X*(X + 1) + 1)/2 - 1/2
+  (a4) onset y_H=1: X = nu(1)-1 = 0.618034  (golden 0.618034); sympy -1/2 + sqrt(5)/2
+  (a5) bootstrap canonical: X* 1.199759591254042  roots in [0,200] 1  map slope -0.35292037692258305  kappa(X=5.364) 18.713093939296062
+  (a5) bootstrap alt      : X* 1.3122618155032932  roots in [0,200] 1  map slope -0.3620508373103348  kappa(X=5.364) 15.484449202651518
+
+(b) BACKGROUND FIXED POINT
+  (b1) dOm/dN = -3 Om (1-Om): fixed points [0, 1], slopes [-3, 3]; today's Omega_m 0.3153 is not one; X absent from the flow
+  (b2) dln y_H/dN = -3 + (3/2) Omega_m = 0 at Omega_m = [2] (outside [0,1]); max over [0,1] = -3/2 < 0
+  (b3) self-consistent background canonical: X 1.8501774610970074  h 0.6122101330464402
+  (b3) self-consistent background alt      : X 1.9654525325377203  h 0.6143125835866207
+
+(c) SCREEN SELF-CONSISTENCY (L = c_i r_M)
+  (c3) {'y': None, 'min_diff': 6.666166547579679e-13, 'note': 'F((y nu)^2) - y^2 ranges 6.666e-13..37; sign changes 0'}
+  coefficients c_i = L / r_M: c1 1.414213562373095, c3 None, c4 1.986212152408976, c5 1.0, c6 1.414213562373095
+  canonical Sun   r_M 0.038589 pc  window 0.04998-0.06385 pc  c1 0.05457*  c3 none  c4 0.07665  c5 0.03859  c6 0.05457*  c2 log10 L/pc 445993.489
+  canonical Pal4  r_M 6.6839 pc  window 21.8-270.5 pc  c1 9.452  c3 none  c4 13.28  c5 6.684  c6 9.452  c2 log10 L/pc -0.427
+  canonical: coefficient needed Sun 1.295-1.655; Pal 4 3.262-40.471; overlap False
+     Pal 4 at 1.84e+04 Msun: r_M 5.235 pc -> c needed 4.165-51.676
+     Pal 4 at 6e+04 Msun: r_M 9.452 pc -> c needed 2.306-28.617
+  alt       Sun   r_M 0.035103 pc  window 0.05604-0.06715 pc  c1 0.04964  c3 none  c4 0.06972  c5 0.0351  c6 0.04964  c2 log10 L/pc 405698.463
+  alt       Pal4  r_M 6.08 pc  window 22.9-270.5 pc  c1 8.598  c3 none  c4 12.08  c5 6.08  c6 8.598  c2 log10 L/pc -0.509
+  alt: coefficient needed Sun 1.597-1.913; Pal 4 3.766-44.490; overlap False
+     Pal 4 at 1.84e+04 Msun: r_M 4.762 pc -> c needed 4.809-56.809
+     Pal 4 at 6e+04 Msun: r_M 8.598 pc -> c needed 2.663-31.459
+
+(d) OTHER CLOSURES
+  (d1) Hubble-cell field energy over kappa_eff 1e-3..1e3: {'monotone_increasing': True, 'monotone_decreasing': False, 'n_stationary': 0}
+  (d1) census (R200x2) field energy over kappa_eff: {'monotone_increasing': True, 'monotone_decreasing': False, 'n_stationary': 0}
+  (d2) d(x mu)/dx = x*(x + 2)/(x**2 + 2*x + 1); positive roots []
+  (d3) phantom-density zero locus at finite y: {'point_sign_changes': 0, 'point_nonzero': True, 'sphere_sign_changes': 0, 'sphere_min': 2.0000000017675864e-08, 'sphere_max': 24998.500043750002}
+  (d4) canonical: kappa = S Omega_m (footing) 0.5514  lands True;  X link at kappa 1/2: 4.8056  lands False (2-sigma False)
+  (d5) canonical: kappa = S Omega_b (footing) 0.0861  lands False
+  (d4) alt      : kappa = S Omega_m (footing) 0.4563  lands True;  X link at kappa 1/2: 6.0161  lands False (2-sigma False)
+  (d5) alt      : kappa = S Omega_b (footing) 0.0713  lands False
+
+TALLY OF CONDITIONS (per footing)
+  canonical: kappa 1/18 land; X 0/19 (2-sigma 0); L* form-B window: Pal 4 0/6, Sun 0/6; Sun MUT1 window 2/6
+  alt      : kappa 2/18 land; X 0/19 (2-sigma 0); L* form-B window: Pal 4 0/6, Sun 0/6; Sun MUT1 window 0/6
+
+NULL: randomised closure conditions of the same complexity (seed 20261210, 1e5 draws per class)
+  canonical kappa        p_single 0.1635  p_glob 0.9598  N2_real 1  p_N2 0.7568  N2_any 0.7568
+  canonical X            p_single 0.00097  p_glob 0.01827  N2_real 0  p_N2 1  N2_any 0.0434
+  canonical Lstar_formB  p_single 0.1464  p_glob 0.8503  N2_real 0  p_N2 1
+  canonical Lsun_MUT1    p_single 0.09669  p_glob 0.7049  N2_real 2  p_N2 0.0346
+  alt       kappa        p_single 0.1808  p_glob 0.9724  N2_real 2  p_N2 0.1232  N2_any 0.7103
+  alt       X            p_single 0.00206  p_glob 0.03842  N2_real 0  p_N2 1  N2_any 0.0422
+  alt       Lstar_formB  p_single 0.1454  p_glob 0.8482  N2_real 0  p_N2 1
+  alt       Lsun_MUT1    p_single 0.02562  p_glob 0.2676  N2_real 0  p_N2 1
+
+WORDS
+  canonical: {'kappa': 'NUMEROLOGY-LEVEL', 'X': 'NO CLOSURE', 'Lstar_formB': 'NO CLOSURE', 'Lsun_MUT1_beside': 'NUMEROLOGY-LEVEL', 'universal_body_keyed_Lstar': False}
+  alt      : {'kappa': 'NUMEROLOGY-LEVEL', 'X': 'NO CLOSURE', 'Lstar_formB': 'NO CLOSURE', 'Lsun_MUT1_beside': 'NO CLOSURE', 'universal_body_keyed_Lstar': False}
+
+K1: planted toy (X_toy from (a3) at kappa_toy, alt footing, 1 % window)
+  {'kappa_toy': 0.5, 'X_toy': 2.1955666531949714, 'kappa_recovered': 0.5, 'recovered': True, 'p_single': 0.00234, 'p_glob': 0.043535972704353054, 'N2_real': 1, 'p_N2': 0.0253, 'word': 'NUMEROLOGY-LEVEL'}
