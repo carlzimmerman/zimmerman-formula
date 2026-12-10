@@ -16,3 +16,15 @@
   form bound, but is assumed here to keep the construction short.
 - D6 (build flag). The brief's `-j 2` does not exist in lake 4.34. The build used LEAN_NUM_THREADS=2, as the criteria
   already said.
+
+## Addendum A1
+
+- D7 (M-W is a route control). The M-W mutant's statement (int a f = 0 for every continuous a, given f orthogonal to
+  the sigma-modes) is true: `sigma_complete` gives f = 0. The twin fails, as frozen, because the proof needs the
+  weight to lie in S_sigma and 1 does not (the mutant stops at `B.modeC sigma ?k = 1`). M-W shows that the weight
+  carries the proof, not that the statement is false. M-K is the substantive pair: `mk_witness` proves its statement
+  false.
+- D8 (route versus the brief, not versus the criteria). The brief suggested the odd extension plus `fourierBasis` on
+  AddCircle(2L) with a tensor or Fubini step. The frozen criteria (R1-R5) chose real Stone-Weierstrass instead, before
+  any Lean. That is what was run. Nothing departs from the criteria.
+

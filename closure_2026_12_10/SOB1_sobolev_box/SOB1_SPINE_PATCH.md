@@ -42,3 +42,34 @@ The other residuals in this row (KM1 sympy, C5 WKB) are unchanged.
 All cited SOB1 theorems: [propext, Classical.choice, Quot.sound] (`closure_2026_12_10/SOB1_sobolev_box/sob1_axioms.out`,
 48/48). Adding them to `drv1_cert_inventory` needs `import SOB1` in DRV1's axiom file. SOB1 imports DRV1.Lattice and
 ELV1.Domain3; DRV1 does not import SOB1, so there is no cycle unless DRV1.Spine imports SOB1.
+
+## Addendum A1 (SOB1 A1, criteria 10646a198e; for DRV1 to apply; not applied by SOB1)
+
+`test_mem_H10` is PROVED (`SOB1.Box.test_mem_H10 : B.TestMemH10`, unconditional), via `SOB1.Box.sigma_complete`,
+`SOB1.Box.phiB`, `SOB1.Box.chiB`. A9 final-table counts are unchanged: 26 PROVED, 2 POSTULATE, 1 FITTED, 5 OPEN.
+
+### Main table, row S2b
+
+Add to modules `SOB1/Complete, Bases, TestMem`. Add to theorems `SOB1.Box.sigma_complete`, `SOB1.Box.phiB`,
+`SOB1.Box.chiB`, `SOB1.Box.test_mem_H10`, `SOB1.Box.aqual_stationary_ELV1'`, `SOB1.Box.aqual_strong_ELV1'`.
+Word: **PROVED (PARTIAL: regularity of the minimiser; domains other than boxes, R^3 included)**. Append:
+> (SOB1 + A1) Continuum existence on boxes: for every box Q, form B's AQUAL functional has exactly one minimiser in
+> H^1_0(Q) (`aqual_existsUnique`) satisfying the weak EL (`aqual_weak_EL`). ELV1's test functions lie in H^1_0(Q)
+> (`test_mem_H10`, by completeness of the Dirichlet sine system), so a minimiser with a C^1 representative is
+> ELV1-stationary on Q (`aqual_stationary_ELV1'`), and one with a C^2 representative solves
+> div(mu(|grad phi|/a0) grad phi) = 4 pi G rho at every point of Q (`aqual_strong_ELV1'`). Regularity is not proved.
+> Named hypothesis (R-C1): a C^1 representative. Expected statement: interior C^{1,alpha} for rho bounded (the flux
+> obeys 1 <= t g'/g <= 2 with g(t) = t^2/(1+t)). It is not in Mathlib. C^2 cannot be general (ELV1 N4).
+
+### A9 final table, row S2b (stays OPEN)
+
+Replace the residual with:
+> regularity of the AQUAL minimiser (R-C1: C^1 representative; expected interior C^{1,alpha} for bounded rho, not in
+> Mathlib), and domains other than boxes (R^3 included). Continuum existence, uniqueness, weak EL, Poincare,
+> Rellich and the H^1_0 membership of ELV1's test functions are PROVED on boxes (SOB1 + A1).
+
+### Axioms
+
+`closure_2026_12_10/SOB1_sobolev_box/sob1_a1_axioms.out`: 25/25 cited declarations use [propext, Classical.choice,
+Quot.sound]. Import graph is as before: SOB1 imports DRV1.Lattice and ELV1.Domain3, and no DRV1 module imports SOB1.
+

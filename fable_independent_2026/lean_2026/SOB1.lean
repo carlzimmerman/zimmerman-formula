@@ -8,3 +8,6 @@ import SOB1.Functional
 import SOB1.Link
 import SOB1.Witness
 import SOB1.Forms
+import SOB1.Complete
+import SOB1.Bases
+import SOB1.TestMem

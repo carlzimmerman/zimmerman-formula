@@ -1,0 +1,26 @@
+import SOB1
+#print axioms SOB1.Box.cos_mul_T
+#print axioms SOB1.Box.gen_mul_mode
+#print axioms SOB1.Box.M_separates
+#print axioms SOB1.Box.M_dense
+#print axioms SOB1.Box.ell_weight_zero
+#print axioms SOB1.Box.wgt_pos
+#print axioms SOB1.Box.sigma_complete
+#print axioms SOB1.Box.c0f_c0f
+#print axioms SOB1.Box.phi_complete
+#print axioms SOB1.Box.phiB
+#print axioms SOB1.Box.phiB_coe
+#print axioms SOB1.Box.chi_orthonormal
+#print axioms SOB1.Box.chi_complete
+#print axioms SOB1.Box.chiB
+#print axioms SOB1.Box.chiB_coe
+#print axioms SOB1.Box.pdi_prod
+#print axioms SOB1.Box.pdi_chi_emb
+#print axioms SOB1.Box.pdi_chi_zero
+#print axioms SOB1.Box.dphi_eq
+#print axioms SOB1.Box.chi_ibp
+#print axioms SOB1.Box.Grad_coeff
+#print axioms SOB1.Box.test_mem_H10
+#print axioms SOB1.Box.aqual_stationary_ELV1'
+#print axioms SOB1.Box.aqual_strong_ELV1'
+#print axioms SOB1.Box.mk_witness
