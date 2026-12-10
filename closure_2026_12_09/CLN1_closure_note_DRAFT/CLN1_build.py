@@ -38,6 +38,8 @@ LANES = {
                                          "AGENTS_2026_12_09_WAVE3/G10C_DISP/REPORT.md", "AGENTS_2026_12_09_WAVE4/WAVE4_VERDICT_2026_12_09.md",
                                          "AGENTS_2026_12_09_WAVE7/FINAL_CAPSTONE_2026_12_09.md",
                                          "AGENTS_2026_12_09_WAVE8/CLOSURE_AND_EXPLANATIONS_2026_12_09.md",
+                                         "AGENTS_2026_12_10/MUT2/REPORT.md", "AGENTS_2026_12_10/MUT2/ERRATUM_2026-12-09.md",
+                                         "AGENTS_2026_12_10/CHARGE_SYM/REPORT.md",
                                          "DR4_CLOSURE_2026_12_09/TVS1_ERRATUM_2026-12-09.md",
                                          "AGENTS_2026_12_10/FINAL_THEORY_2026_12_09.md", "AGENTS_2026_12_10/RAW_CUBE/RESULT.md",
                                          "AGENTS_2026_12_10/RAW_CUBE/DEPARTURES.md", "AGENTS_2026_12_10/RAW_CUBE/CARLS_DECISION_2026-12-09_D7.md"]),
@@ -50,7 +52,7 @@ LANES = {
                                          "ASG1_action_grammar_search/RESULT.md", "ASG1_action_grammar_search/ERRATUM_2026-12-09.md",
                                          "VSG1_vector_sector_grammar/RESULT.md", "TSK1_tidal_scale_kernel/RESULT.md",
                                          "VFR1_speed_free_regrade/RESULT.md", "SRF2_speed_free_symbolic_regression/RESULT.md",
-                                         "HLD1_holdout_survivor_test/RESULT.md", "RAW13b_g13a_slope_and_emissivity/RESULT.md",
+                                         "HLD1_holdout_survivor_test/RESULT.md", "RAW13b_g13a_slope_and_emissivity/RESULT.md", "LAW2_first_principles_search/RESULT.md",
                                          "RAW13b_g13a_slope_and_emissivity/DEPARTURES.md"]),
 }
 KIT = ["README_FOR_READERS.md", "KIDS_ACKNOWLEDGEMENTS.md", "DATA_ACKNOWLEDGEMENTS.md", "CLN1_sources.py", "CLN1_pin.txt", "CLN1_facts.json", MAC, TEX, "CLN1_build.py", "CLN1_audit.py"]

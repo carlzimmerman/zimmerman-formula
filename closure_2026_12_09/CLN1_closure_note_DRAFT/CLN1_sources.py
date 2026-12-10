@@ -66,6 +66,10 @@ HIPM = "closure_2026_12_09/HIP1_hi_test_preregistration_DRAFT/HIP1_zenodo_metada
 DA2 = "closure_2026_12_08/CARLS_DECISION_2026-12-09d_PRX1_A2_ADOPTED_RULE_EC.md"
 KIDS = "closure_2026_12_09/CLN1_closure_note_DRAFT/KIDS_ACKNOWLEDGEMENTS.md"
 DACK = "closure_2026_12_09/CLN1_closure_note_DRAFT/DATA_ACKNOWLEDGEMENTS.md"
+M2ER = "deepseek_push/AGENTS_2026_12_10/MUT2/ERRATUM_2026-12-09.md"
+M2R = "deepseek_push/AGENTS_2026_12_10/MUT2/REPORT.md"
+CSR = "deepseek_push/AGENTS_2026_12_10/CHARGE_SYM/REPORT.md"
+LAW2R = "closure_2026_12_09/LAW2_first_principles_search/RESULT.md"
 
 ROWS = ("G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G10c", "G11", "G11a", "G12", "G13", "G13a", "G14",
         "G15", "G16")
@@ -384,6 +388,25 @@ RXW = [
     ("kids_leg_ack", KIDS, r"^LEGACY STATEMENT: (.+)$", 1),
     ("kids_leg_cite", KIDS, r"^LEGACY CITATION: (.+)$", 1),
     ("kids_bright", KIDS, r"^BRIGHT INSTRUCTION: (.+)$", 1),
+    # v3.3: MUT1 / MUT2, CHARGE_SYM, the MUT2 erratum (outside audit), LAW2's fitted-constant count
+    ("ft_mut2", FT, r"The closest is now \*\*MUT2's action: (12 PASSES / 3 FAILS) (?:\S+ ){0,4}", 1),
+    ("m2_claim", M2R, r"\*\*Best valid action \(NOT GRADED = 0\): \((12, 3, 2, 0)\) on canonical", 1),
+    ("er_card", M2ER, r"\*\*Corrected card for the best valid member: (11 / 4 / 2 / 0) on both footings\.\*\*", 1),
+    ("er_fails", M2ER, r"^- Fails: (G0b, G10c, G11a, G13a)\.$", 1),
+    ("er_nd", M2ER, r"^- Not decided: (G15, G16)\.$", 1),
+    ("er_words", M2ER, r'typed in chat: "([^"]+)"', 1),
+    ("er_z", M2ER, r"G-OUT-M3 reads Z \*\*(\+\d\.\d+ / \+\d\.\d+)\*\*", 1),
+    ("er_stress", M2ER, r"shifts the outer band by at most (\de-\d) relative", 1),
+    ("er_beat", M2ER, r"it (beats form B by one gate \(G2\))", 1),
+    ("er_g2", M2ER, r"bins chi2 (\d+\.\d+) \(canonical\) / \d+\.\d+ \(alt\) against", 1),
+    ("er_g2_alt", M2ER, r"bins chi2 \d+\.\d+ \(canonical\) / (\d+\.\d+) \(alt\) against", 1),
+    ("er_g2_line", M2ER, r"\(alt\) against (\d+\.\d+)", 1),
+    ("er_edge", M2ER, r"The screen is a body-keyed edge at (\d+\.\d kAU)\.", 1),
+    ("er_mut1_edge", M2ER, r"MUT1 (\d+\.\d+ kAU)", 1),
+    ("er_g0a", M2ER, r"The action still lacks (a covariant definition of the radius the screen uses)", 1),
+    ("law2_mut1_fit", LAW2R, r"\| \*\*11 / 4 / 2 / 0\*\* \| (\d) \(MUT1 n_fit", 1),
+    ("law2_fb_fit", LAW2R, r"^\| form B \(the record\) \| 10 / 5 / 2 / 0 \| (\d) \(kappa", 1),
+    ("cs_word", CSR, r"\*\*Word: (NO-GO over the field-level charge grammar)\.", 1),
     # v3.2: the other data providers' statements, copied verbatim into DATA_ACKNOWLEDGEMENTS.md (read 2026-12-09)
     ("gaia_ack", DACK, r"^GAIA STATEMENT: (.+)$", 1),
     ("gaia_cite", DACK, r"^GAIA CITE INSTRUCTION: (.+)$", 1),

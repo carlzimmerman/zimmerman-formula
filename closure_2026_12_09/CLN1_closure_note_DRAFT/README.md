@@ -1,8 +1,16 @@
-# CLN1 kit: a closing note on form B's gate table (state of 2026-12-09, version 3.2)
+# CLN1 kit: a closing note on form B's gate table (state of 2026-12-09, version 3.3)
 
 Title: "A Closed Gate Table for a Dark-Energy-Scaled Acceleration Law: Ten Passes, Five Named Fails, Two Undecided, and
 the Data That Decide Them". Carl, 2026-12-09: "okay commit this work and write a paper on it".
 
+- **Version 3.3 (BUILD ONLY, NOT PUBLISHED; requested after the v3.2 publish gate refused a stale FINAL_THEORY copy):**
+  re-pinned to origin `ea2195c894`, after pushing the finished FINAL_THEORY revisions and the MUT2 + CHARGE_SYM lane
+  (MUT1 and RVL1 are still running and stay local). New paragraph on the action mutation search: MUT2 claimed
+  (12, 3, 2, 0); the outside audit's erratum (Carl: "Yes, do both") withdrew the G13a flip; the best valid member is
+  11 / 4 / 2 / 0 (= MUT1's), beating form B by one gate (G2) with 8 fitted constants against form B's 3 (LAW2), no
+  covariant definition of its screen radius. The final statement and the limits line no longer call the mutation
+  searches nulls. A10 now strips each page's own number (pdftotext glued one into a statement). Words and tally of
+  form B unchanged (10 / 5 / 2).
 - **Version 3.2 (BUILD ONLY, NOT PUBLISHED; Carl: "GO fetch the remaining data acknowledgements for CLN1"):** the
   Acknowledgements section now covers every other public dataset the note's lanes used. Each provider's statement or
   citation request was copied verbatim from its official page on 2026-12-09 into `DATA_ACKNOWLEDGEMENTS.md` (source URL

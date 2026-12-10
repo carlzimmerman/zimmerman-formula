@@ -1,4 +1,4 @@
-# CLN1: a closed gate table for a dark-energy-scaled acceleration law (version 3.2)
+# CLN1: a closed gate table for a dark-energy-scaled acceleration law (version 3.3)
 
 This archive holds everything behind the note:
 - **FRZ1_closure_sheet/**: the closure sheet (seventeen rows, one word each) and its Lean certificate.

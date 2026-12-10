@@ -120,7 +120,7 @@ def main():
              ("klg_word", "klc_word_can", "surv_adopted", "tvs_word", "lfx_g13a", "prx_g13a_lfl", "ehs_can", "ehs_alt",
               "raw2_label_can", "raw2_label_alt", "raw2_g2", "a2d_adopted", "a2d_rule", "tr_word", "bpl_word", "w8_withdrawn", "raw10_word",
               "raw11_word", "raw13_word", "asg_word", "asg_tie", "vsg_word", "g0bf_word", "ct_word",
-              "cube_word", "r13b_word", "ft_excl")]
+              "cube_word", "r13b_word", "ft_excl", "er_card", "er_beat", "cs_word")]
     words += [f"{F['tally_pass']['value']} PASSES", f"{F['tally_fail']['value']} FAILS", f"{F['tally_nd']['value']} NOT DECIDED"]
     miss = [w for w in words if w not in flat]
     P(f"A7 {len(words)} words present in the PDF text: {'PASS' if not miss else 'FAIL ' + str(miss)}"); ok &= not miss
@@ -158,12 +158,12 @@ def main():
                ["GAIA STATEMENT", "GAIA CITE INSTRUCTION", "EROSITA STATEMENT", "NRAO STATEMENT", "LEGACY SURVEYS STATEMENT",
                 "NED STATEMENT", "ALFALFA CATALOGUE TITLE", "SPARC INSTRUCTION", "IRSA DUST SOURCES"]}
     def canon(t):   # layout only: page numbers, line breaks, hyphenation, ligatures, typographic quotes and dashes
-        t = re.sub(r"(?m)^\s*\d+\s*$", "", t.replace("\f", "\n"))
         t = unicodedata.normalize("NFKD", t)
         t = "".join(c for c in t if not unicodedata.combining(c) and c != "\u00a8")
         t = re.sub("[\u2018\u2019\u201c\u201d\"`]", "'", t)
         return re.sub(r"[\s\-\u2010-\u2015\u2212]", "", t)
-    pdfc = canon(txt); a10 = []; nack = 0
+    pages = "\n".join(re.sub(rf"{k + 1}\s*$", "", pg.rstrip()) for k, pg in enumerate(txt.split("\f")))   # each page's own number, at its end
+    pdfc = canon(pages); a10 = []; nack = 0
     for path, labels in ACK.items():
         src = subprocess.run(["git", "-C", ROOT, "show", f"{pin}:{path}"], capture_output=True, text=True, check=True).stdout
         for lab in labels:
