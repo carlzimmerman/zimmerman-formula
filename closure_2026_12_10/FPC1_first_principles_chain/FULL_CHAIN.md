@@ -104,3 +104,21 @@ committed modules, BHR1, A8 (BH), A15 (FS), A10, A14, A13, A12 and FPC1_FULL fro
 (LEAN_NUM_THREADS=2, lean binary called directly, LEAN_PATH = temp dir + lake's path), writes
 `fpc1_full_axioms.out`, `fpc1_full_premises.out`, and runs the twins into `fpc1_full_mutate.out`. No ChainCert, no
 bare Mathlib import, `lakefile.toml` and every existing Lean file untouched.
+
+## Addendum (2026-12-10, later): the time-dependent sector, lane DJN1
+
+Append-only; nothing above is changed. The chain above is the static sector plus the homogeneous background. Lane
+`closure_2026_12_10/DJN1_dynamic_join/` certifies the time-dependent 1+1 weak-field sector of the same action for any
+smooth clock, in its own Lean files (`DJN1.lean`, `DJN1_A1.lean`; they import this lane's `FPC1_A6` only). They are
+not part of `full_chain` and add no premise to it.
+
+- The seam (Block 4) is a static statement. Its form for any motion is `DJN1.lock`, `DJN1.law_on_forces_gradient` and
+  `DJN1.no_third_option_any_motion`: the law is on at an event only where the cold density has a gradient there, and
+  a region with no cold density has no law, with no falling-or-held hypothesis (A8's disjunction is not needed).
+- Also there: the continuity equation for the clock charge N = rho + P_x and its balance on a rectangle, the energy
+  law H_t + F_x = Phi d_t rho_b (no outlet), the clock's equation of motion at the join, a supply bound, and the
+  statement that a stiffness depending on the clock's own time is a time-only switch on a held zone.
+- Reading: a time-dependent join of a falling and a held clock does not supply rule 6's condition either
+  (`JOIN_VERDICT.md` in that lane). Rule 6 stays an input; Block 3 is unchanged.
+
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED.
