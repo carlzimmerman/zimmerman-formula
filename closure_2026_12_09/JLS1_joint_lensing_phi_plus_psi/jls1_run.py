@@ -52,6 +52,14 @@ if __name__ == "__main__":
     nw = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else 6
     T0 = time.time(); print(f"JLS1 run: loading the G11a harness ...", flush=True)
     G = C.load_g11(); print(f"  harness loaded [{time.time() - T0:.0f} s]", flush=True)
+    if C.LEAN:   # D1: the lean path must reproduce the full harness's stored vectors before any job runs
+        for tag, cand, f in [j for j in jobs() if (j[0], j[2]) in (("zero", "canonical"), ("d2_rs0.1", "alt"))]:
+            fn = os.path.join(PARTS, f"G11_{tag}_{f}.json")
+            if not os.path.exists(fn): continue
+            ref = json.load(open(fn)); v, b = C.g11_vec(G, f, cand)
+            rel = float(np.max(np.abs(v - np.array(ref["v"])) / np.abs(np.array(ref["v"]))))
+            print(f"  D1 check lean vs full harness [{tag} {f}]: max rel {rel:.1e}", flush=True)
+            if rel > 1e-12: raise SystemExit("lean path differs from the full harness")
     todo = [j for j in jobs() if not os.path.exists(os.path.join(PARTS, f"G11_{j[0]}_{j[2]}.json"))]
     print(f"  jobs {len(jobs())}, to do {len(todo)}, workers {nw}", flush=True)
     import multiprocessing as mp

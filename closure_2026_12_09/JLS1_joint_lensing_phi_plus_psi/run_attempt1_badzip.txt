@@ -1,0 +1,67 @@
+JLS1 run: loading the G11a harness ...
+  harness loaded [415 s]
+  jobs 214, to do 214, workers 6
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "<python>/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "<repo>/closure_2026_12_09/JLS1_joint_lensing_phi_plus_psi/jls1_run.py", line 46, in work
+    t0 = time.time(); v, b = C.g11_vec(G, f, cand)
+                             ~~~~~~~~~^^^^^^^^^^^^
+  File "<repo>/closure_2026_12_09/JLS1_joint_lensing_phi_plus_psi/jls1_core.py", line 115, in g11_vec
+    comp = NS["components"]("B", f, 3, "central", "R6cX", 1.0)
+  File "<repo>/closure_2026_11_24/KRR1_kids_large_radius_reread/krr1.py", line 280, in components
+    base = lens_stack(lens_fun(model, f, b["z"], k, sup, mult), b, dall, dimf)
+  File "<repo>/closure_2026_11_24/KRR1_kids_large_radius_reread/krr1.py", line 248, in lens_stack
+    lg = HC[j] + sh; tot += wg[j] * fun(lg)
+                                    ~~~^^^^
+  File "<repo>/closure_2026_11_24/KRR1_kids_large_radius_reread/krr1.py", line 257, in fun
+    if model == "B": key = ("B", f, k, sup, mult, t1, round(lg, 4)); return cached(key, lambda: esd_at(M3_formB(f, Mg, 0.3, k, sup, mult, t1)))
+                                                                            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/closure_2026_11_24/KRR1_kids_large_radius_reread/krr1.py", line 252, in cached
+    if key not in _cache: _cache[key] = fn()
+                                        ~~^^
+  File "<repo>/closure_2026_11_24/KRR1_kids_large_radius_reread/krr1.py", line 257, in <lambda>
+    if model == "B": key = ("B", f, k, sup, mult, t1, round(lg, 4)); return cached(key, lambda: esd_at(M3_formB(f, Mg, 0.3, k, sup, mult, t1)))
+                                                                                                       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/closure_2026_12_09/JLS1_joint_lensing_phi_plus_psi/jls1_core.py", line 108, in patched
+    M0 = base(f_, Mb, z, k, sup, mult, t1)
+  File "<repo>/closure_2026_12_09/JLS1_joint_lensing_phi_plus_psi/jls1_core.py", line 77, in M3_rule6
+    p = node(f, sup[2], math.log10(Mb)); rM = NS["rM_Mpc"](Mb, NS["A0"][f])
+  File "<repo>/closure_2026_12_08/EFG1_external_field_on_g11a/efg1.py", line 55, in node
+    return {k: float(Lz[k][fi, vi, i, ZI]) for k in E.KEYS}
+                     ~~^^^
+  File "<python>/lib/python3.13/site-packages/numpy/lib/npyio.py", line 256, in __getitem__
+    return format.read_array(bytes,
+           ~~~~~~~~~~~~~~~~~^^^^^^^
+                             allow_pickle=self.allow_pickle,
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             pickle_kwargs=self.pickle_kwargs,
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             max_header_size=self.max_header_size)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/numpy/lib/format.py", line 831, in read_array
+    data = _read_bytes(fp, read_size, "array data")
+  File "<python>/lib/python3.13/site-packages/numpy/lib/format.py", line 966, in _read_bytes
+    r = fp.read(size - len(data))
+  File "<python>/lib/python3.13/zipfile/__init__.py", line 1015, in read
+    data = self._read1(n)
+  File "<python>/lib/python3.13/zipfile/__init__.py", line 1105, in _read1
+    self._update_crc(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "<python>/lib/python3.13/zipfile/__init__.py", line 1033, in _update_crc
+    raise BadZipFile("Bad CRC-32 for file %r" % self.name)
+zipfile.BadZipFile: Bad CRC-32 for file 'xta.npy'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>/closure_2026_12_09/JLS1_joint_lensing_phi_plus_psi/jls1_run.py", line 64, in <module>
+    for tag, f, s in pool.imap_unordered(work, todo):
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "<python>/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+zipfile.BadZipFile: Bad CRC-32 for file 'xta.npy'

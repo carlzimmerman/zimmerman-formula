@@ -97,11 +97,12 @@ RES["controls"].update(K1=bool(okK1), MUTATE=bool(okMU), K1_detail=dict(Z_confor
 
 # ======================================================== 4. G13a unit responses
 SH = R.shapes_e2(); TAGS_E2 = [R.tag_e2(s) for s in SH]
+import jls1_run13 as R13
 CO = {}
-for rs in R.RS: CO[f"d2_rs{rs:g}"] = C.g13_resp(dict(type="slip", eps=1.0, rs=rs))
-for s, t in zip(SH, TAGS_E2): CO[t] = C.g13_resp(dict(type="redis", A=1.0, shape=s))
-CO["lin_d2_rs0.5_x2"] = C.g13_resp(dict(type="slip", eps=2.0, rs=0.5))
-CO["lin_e2T_0.1_0.5_1.5_x2"] = C.g13_resp(dict(type="redis", A=2.0, shape=dict(key="T", x1=0.1, x2=0.5, xc=1.5)))
+for t, cnd in R13.jobs13():
+    fn = os.path.join(PARTS, f"G13_{t}.json")
+    if not os.path.exists(fn): raise SystemExit(f"missing {fn}: run jls1_run13.py first")
+    CO[t] = {hk: {b: tuple(v) for b, v in d.items()} for hk, d in json.load(open(fn))["co"].items()}
 P(f"G13a unit responses: {len(CO)} [{time.time() - T0:.0f} s]")
 def u13(tag, hk, band="outer"): b, du = CO[tag][hk][band]; return du / b
 def Zlin(hk, terms):

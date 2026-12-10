@@ -70,6 +70,11 @@ def load_g11():
     sys.path.insert(0, os.path.join(REPO, "closure_2026_12_09", "WEB1_nonlinear_environment_lensing"))
     import web1_harness
     H = web1_harness.load(); NS = H["NS"]; E = H["E"]; node = H["node"]
+    # forked workers must not share a lazy zip handle (MASTER_CHARGE's note): make every npz table eager
+    for ns in (H, NS, getattr(E, "__dict__", {})):
+        for name, val in list(ns.items()):
+            if isinstance(val, np.lib.npyio.NpzFile):
+                ns[name] = {k: np.array(val[k]) for k in val.files}; val.close()
     M3_orig = NS["M3_formB"]
 
     def M3_rule6(f, Mb, z, k, sup="S1", mult=1.0, t1=False):          # WEB1 / ISO1 / FBR1 verbatim
@@ -100,6 +105,23 @@ def g11_dM(G, cand, f, Mb, sup):
     raise ValueError(t)
 
 
+LEAN = True
+def lean_components(NS, f):
+    """The harness's `components` (KRR1 with EFG1's A2 a1 line) for model B, k 3, CENTRAL, R6cX, mult 1, returning only the
+    terms `assemble(a="a1")` reads (base, a1, host); a2 and t1 are not computed. Checked against the full call (D1)."""
+    model, k, sup, mult = "B", 3, "R6cX", 1.0
+    dall = 0.095; dimf = NS["FIMF"]["central"]; res = []
+    for b in NS["BINS"]:
+        base = NS["lens_stack"](NS["lens_fun"](model, f, b["z"], k, sup, mult), b, dall, dimf)
+        dnb = dall + 0.5 * dimf
+        a1 = NS["nb_esd_ex"](NS["NCNT"][NS["BINS"].index(b)], model, f, k, b, dall, dimf, dnb, sup, mult)
+        lgm = b["lmG_med"] + dall + b["fe"] * dimf; Mg = 10 ** lgm
+        Rh = min(3.0, math.sqrt(NS["G"] * Mg * NS["MS"] / 1e-15) / NS["MPC"])
+        host = NS["offset_esd"](NS["host_M3"](model, f, k, b["z"], 3 * Mg, sup, mult), 0.68 * Rh)
+        res.append(dict(base=base, a1=a1, host=host))
+    return res
+
+
 def g11_vec(G, f, cand=None):
     """The record's G11a CENTRAL model vector with the candidate's M_L patched into every body."""
     NS = G["NS"]; base = G["M3_rule6"]
@@ -112,7 +134,7 @@ def g11_vec(G, f, cand=None):
         return lambda r, M0=M0, d=d: M0(r) + d(r)
     NS["M3_formB"] = patched; NS["_cache"].clear()
     try:
-        comp = NS["components"]("B", f, 3, "central", "R6cX", 1.0)
+        comp = lean_components(NS, f) if LEAN else NS["components"]("B", f, 3, "central", "R6cX", 1.0)
         v = NS["assemble"](comp, a="a1", cF=0.013)
         base_only = np.concatenate([c["base"] for c in comp])
     finally:
