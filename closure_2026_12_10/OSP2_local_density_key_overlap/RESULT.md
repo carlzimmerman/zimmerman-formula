@@ -56,13 +56,10 @@ The cosmic mean baryon density equals 1e-24 / 1e-21 / 1e-19 kg/m^3 at z = 12.35 
 
 ## T5: sensitivity (out:205-213)
 
-- The smallest forest bracket that still overlaps is x = 1 (the mean only), on both footings.
-- The budget can shrink below b = 1e-6 (the grid floor) and the pair still overlaps.
-- Margins at x = 1, b = 1:
-  - upper end: 7.15 / 8.15 / 9.15 dex for 1e10 / 1e11 / 1e12;
-  - lower end: 1.68 dex, set by mean(z 2) against mean(z 0.1);
-  - budget taken at r_out instead of 1 kpc: +0.12 / -0.39 / +0.15 dex canonical, +0.24 / -0.26 / +0.15 alt.
-- So the pair overlaps somewhere inside every well. For 1e11 at b = 1, the overlap is not at the outermost radius.
+- Smallest forest bracket that still overlaps: x = 1 (the mean only); the budget can shrink below b = 1e-6 (grid floor).
+- Margins at x = 1, b = 1: upper end 7.15 / 8.15 / 9.15 dex (1e10 / 1e11 / 1e12); lower end 1.68 dex (mean z 2 vs
+  z 0.1); budget at r_out instead of 1 kpc: +0.12 / -0.39 / +0.15 dex canonical, +0.24 / -0.26 / +0.15 alt. So for 1e11
+  at b = 1 the overlap is inside the well, not at its outermost radius.
 
 ## Profile lemma
 
@@ -75,11 +72,9 @@ therefore exact for the radial profile reading.
 - **K0a.** mu_F = 17.0243 / 17.0235 per Mpc against 17.0 (out:3, 5).
 - **K0b.** rho_b0 = 6.2052e-9 / 6.2029e-9 Msun/pc^3 against SLR2b's 6.2085e-9; relative difference 5.3e-4 / 9.0e-4 (out:4, 6).
 - **K1.** The planted pair reads NOT CLOSED, gap 6.000000 dex (out:7).
-- **MUTATE** (`osp2_MUTATE.out`, exit 1).
-  - M-a, the forest at z = 0 (the brief's mutant): 0 cells change. As disclosed before freezing, the z 0 forest still
-    lies inside the wells' interval.
-  - M-b, the forest at z = 3e4: 36 cells change. Every forest/KiDS and forest/SPARC cell flips to NOT CLOSED, with gaps
-    of 0.85-4.85 dex. **It BITES.**
+- **MUTATE** (`osp2_MUTATE.out`, exit 1): M-a, forest at z = 0 (the brief's mutant), 0 cells change (disclosed before
+  freezing: the z 0 forest still lies inside the wells' interval). M-b, forest at z = 3e4: 36 cells, every forest/KiDS
+  and forest/SPARC cell flips to NOT CLOSED, gaps 0.85-4.85 dex. **It BITES.**
 - **SI check** (`osp2_si_check.out`). The four interval edges of canonical forest/KiDS 1e12 b1, and the gap and slope
   of alt z3400/KiDS 1e12 b1, are recomputed with no shared code: relative difference 0.
 
@@ -87,14 +82,13 @@ therefore exact for the radial profile reading.
 
 This is a statement about stiffness keys that are functions of local densities alone. It rests on the record's forest
 and host-well bounds, on ASSUMPTION D and on the budget bracket. It does not cover keys on any of the following, several
-of which have their own failed lanes on record:
-- gradients or accelerations: AKD1, BREAKS AT A1 (closure_2026_11_10/AKD1_acceleration_keyed_dust/RESULT.md:3);
-- tides: TDK1, FAILS COSMOLOGY (closure_2026_11_24/TDK1_tidal_keyed_stiffness/RESULT.md:15);
-- expansion: TK1, BREAKS AT TURNAROUND (closure_2026_11_10/TK1_expansion_keyed_dust/RESULT.md:3);
-- virial state: SS2, FAIL / FAIL (closure_2026_11_09/SS2_virial_gated_conversion/RESULT.md:1);
-- history: SLR2b K2-T PARTIAL, K2-N FAILS (closure_2026_11_20/SLR2b_key_level_keys/RESULT.md:14-15); TM2, no candidate
-  (rebuild_2026_10_22/TM2_time_lag_memory/README.md:1);
-- a clock that is not static.
+of which have their own failed lanes on record: gradients or accelerations (AKD1, BREAKS AT A1,
+closure_2026_11_10/AKD1_acceleration_keyed_dust/RESULT.md:3); tides (TDK1, FAILS COSMOLOGY,
+closure_2026_11_24/TDK1_tidal_keyed_stiffness/RESULT.md:15); expansion (TK1, BREAKS AT TURNAROUND,
+closure_2026_11_10/TK1_expansion_keyed_dust/RESULT.md:3); virial state (SS2, FAIL / FAIL,
+closure_2026_11_09/SS2_virial_gated_conversion/RESULT.md:1); history (SLR2b K2-T PARTIAL, K2-N FAILS,
+closure_2026_11_20/SLR2b_key_level_keys/RESULT.md:14-15; TM2, no candidate, rebuild_2026_10_22/TM2_time_lag_memory/README.md:1);
+and a clock that is not static.
 
 It derives nothing about rule 6, which stays an input. kappa = 1/2, 5.41 and L* stay FITTED.
 
@@ -104,16 +98,12 @@ Already on record:
 - SLR2b graded a baryon-density key K4, mu_K -> F(rho_b): FAILS AT H6 by the background track, because the KiDS soft
   densities equal the cosmic mean at z 3.1-29.9 (RESULT.md:17, :35-37; FROZEN_CRITERIA.md:38, :68).
 - SLR2b also graded a delta_b key K3: FAILS AT H7 / H9, KiDS against the forest (RESULT.md:16).
-- So the brief's premise that this class was "never graded" holds only for the two-variable key and for the direct
-  overlap form.
-- The cold term's own density is a closed key (FLH1 RESULT.md M3; census_A C15-C16).
+- So "never graded" holds only for the two-variable key and the direct overlap form. The cold term's own density is a
+  closed key (FLH1 RESULT.md M3; census_A C15-C16).
 - STIFF1 (deepseek_push, not graded here) places the band with the stiffness rising with rho_b (>= 198 at 1e-21,
   <= 1.00 at 1e-24). This lane asks instead whether the record's large-mu and small-mu sites can be separated by density
   at all.
 
-New here:
-- The direct overlap: the forest and the KiDS / SPARC wells share both rho_b and (rho_b, n), with no growth model needed.
-- The two-variable key closed.
-- The profile lemma.
-- Robustness to D (x = 1) and to the bracket (b < 1e-6).
-- z 3400 sits 0.010 dex from the b = 1 budget at 1 kpc for 1e12 hosts, and overlaps at b >= 3.
+New here: the direct overlap (forest and KiDS / SPARC wells share rho_b and (rho_b, n), no growth model needed); the
+two-variable key closed; the profile lemma; robustness to D (x = 1) and to the bracket (b < 1e-6); z 3400 sits 0.010 dex
+from the b = 1 budget at 1 kpc for 1e12 hosts and overlaps at b >= 3.
