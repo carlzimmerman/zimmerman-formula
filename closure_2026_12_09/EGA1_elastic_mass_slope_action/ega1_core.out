@@ -1,0 +1,54 @@
+1. Reciprocity: K_ij = dPhi_i / dm_j on 9 smooth shells (0.3-12 units, G = a0 = 1), Phi -> 0 at r = 1e4.
+  B  : max |K - K^T| / max |K| = 1.01e-07 -> SYMMETRIC  (worst pair r 0.30, 0.48: -4.58621 vs -4.58621)
+  V  : max |K - K^T| / max |K| = 1.21e-01 -> ASYMMETRIC  (worst pair r 0.30, 0.48: -4.70376 vs -4.05545)
+  EG : max |K - K^T| / max |K| = 1.06e-01 -> ASYMMETRIC  (worst pair r 0.30, 0.48: -5.56649 vs -4.87838)
+  VA : max |K - K^T| / max |K| = 5.39e-08 -> SYMMETRIC  (worst pair r 0.30, 0.75: -3.67772 vs -3.67772)
+  grid x2: B 2.54e-08, V 1.21e-01
+2. K0 point mass on y 1e-8..1e8: |V/B - 1| 0.0e+00, |VA/B - 1| 2.2e-16, |B / (g_N nu_B) - 1| 3.3e-16 -> PASS
+   K2 planted M ∝ r at y = 1e-8: phantom / form B's: V 1.41423, VA 1.41423, EG 1.41421; sqrt 2 = 1.41421 -> PASS
+   deep phantom ratio by p (M ∝ r^p):  p  0.00  0.25  0.50  1.00  1.50  2.00  3.00
+      V = EG sqrt(1+p): 1.000 1.118 1.225 1.414 1.581 1.732 2.000
+      VA:              1.000 1.031 1.115 1.414 1.855 2.414 3.829
+
+3. G10a: PD1 / QX8's SPARC grader (175 galaxies, Upsilon refit, pooled weighted rms; line 0.0660):
+  [canonical] K0 form B exact-field 0.05605 vs PD1 0.05605 -> PASS
+  [canonical] B_alg        rms 0.05409 mean +0.0005 -> PASSES
+  [canonical] V_alg        rms 0.07871 mean -0.0099 -> FAILS
+  [canonical] VA_alg       rms 62.50227 mean +13.4164 -> FAILS
+  [canonical] VA_reg       rms 62.31836 mean +13.3365 -> FAILS
+  [canonical] V_exact_tab  rms 0.07448 mean -0.0074 -> FAILS
+  [canonical] V_s0         rms 0.05409 mean +0.0005 -> PASSES
+  [canonical] V_a0x2       rms 0.11638 mean -0.0529 -> FAILS
+  [canonical] EG_K1        rms 0.09603 mean -0.0345 -> FAILS
+  [alt] K0 form B exact-field 0.05583 vs PD1 0.05583 -> PASS
+  [alt] B_alg        rms 0.05372 mean -0.0026 -> PASSES
+  [alt] V_alg        rms 0.08426 mean -0.0180 -> FAILS
+  [alt] VA_alg       rms 62.87028 mean +13.5717 -> FAILS
+  [alt] VA_reg       rms 62.49571 mean +13.4102 -> FAILS
+  [alt] V_exact_tab  rms 0.07892 mean -0.0144 -> FAILS
+  [alt] V_s0         rms 0.05372 mean -0.0026 -> PASSES
+  [alt] V_a0x2       rms 0.13474 mean -0.0714 -> FAILS
+  K1 EG G10a 0.09603 vs RVL1 0.0960 -> PASS
+  SPARC's last three points: median s = dlnM_b/dlnr 0.553 (Upsilon 0.5)
+
+4. G10c on LAW2's measured rows (LCU1's grade; FITS / FAILS LOW / FAILS HIGH / NO VERDICT); slope s at the measured radius from the frozen profile:
+   HUD: s median 0.233 [0.003, 0.841] over 91
+   FRIDA: s median 0.172 [0.172, 0.173] over 9
+   AGC114905: s median 0.489 [0.489, 0.489] over 1
+   SPARC: s median 0.076 [0.000, 1.072] over 153
+  [canonical] B         HUD -0.507 FAILS LOW; FRIDA -0.346 FAILS LOW; SPARC R5 -0.003 FITS; AGC 114905 -0.996 (2s 0.40) -> G10c FAILS
+  [canonical] V         HUD -0.559 FAILS LOW; FRIDA -0.378 FAILS LOW; SPARC R5 -0.026 NO VERDICT; AGC 114905 -1.075 (2s 0.40) -> G10c FAILS
+  [canonical] VA        HUD -0.322 FAILS LOW; FRIDA -0.183 NO VERDICT; SPARC R5 +0.070 NO VERDICT; AGC 114905 -0.808 (2s 0.40) -> G10c FAILS
+  [canonical] V_s0      HUD -0.507 FAILS LOW; FRIDA -0.346 FAILS LOW; SPARC R5 -0.003 FITS; AGC 114905 -0.996 (2s 0.40) -> G10c FAILS
+  [canonical] EG_point  HUD -0.570 FAILS LOW; FRIDA -0.416 FAILS LOW; SPARC R5 -0.083 NO VERDICT; AGC 114905 -1.064 (2s 0.40) -> G10c FAILS
+  [canonical] EG_slope  HUD -0.626 FAILS LOW; FRIDA -0.446 FAILS LOW; SPARC R5 -0.103 FAILS LOW; AGC 114905 -1.139 (2s 0.40) -> G10c FAILS
+  [alt] B         HUD -0.545 FAILS LOW; FRIDA -0.384 FAILS LOW; SPARC R5 -0.040 NO VERDICT; AGC 114905 -1.033 (2s 0.40) -> G10c FAILS
+  [alt] V         HUD -0.598 FAILS LOW; FRIDA -0.415 FAILS LOW; SPARC R5 -0.060 NO VERDICT; AGC 114905 -1.113 (2s 0.40) -> G10c FAILS
+  [alt] VA        HUD -0.359 FAILS LOW; FRIDA -0.219 NO VERDICT; SPARC R5 +0.037 NO VERDICT; AGC 114905 -0.844 (2s 0.40) -> G10c FAILS
+  [alt] V_s0      HUD -0.545 FAILS LOW; FRIDA -0.384 FAILS LOW; SPARC R5 -0.040 NO VERDICT; AGC 114905 -1.033 (2s 0.40) -> G10c FAILS
+  K0 form B HUD -0.5066 / -0.5449 vs -0.507 / -0.545; K1 EG (point, as RVL1) -0.5704 vs -0.570 -> PASS
+
+5. Pal 4 (isolated spherical, beside; the record's G6 is set by the external field): s 0.179, g_N 7.78e-13; V/B total g canonical 1.0818, alt 1.0822
+   Milky Way (spherical model, beside): R   6.0   8.0  12.0  16.0  20.0  25.0 kpc; s 0.717 0.524 0.275 0.155 0.100 0.065; v_c V/B canonical 1.069 1.060 1.040 1.026 1.018 1.013
+
+Controls (K0, K1 G10a/G10c, K2, MUTATE, reciprocity on B): ALL PASS
