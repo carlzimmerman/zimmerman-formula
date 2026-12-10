@@ -153,13 +153,12 @@ The \fact{n_partial} partial rows and their residuals, as the spine names them:
 \item \emph{S2b, the variation.} The potential is assumed twice continuously differentiable on all of space (once, for
 the weak form); the region is bounded; existence of solutions is not addressed.
 \item \emph{S10c-disc, the disc field.} QUMOND's first Poisson solve is now proved on all of space, and its second
-solve is closed in the weak sense for a decaying remainder (Section~\ref{sec:3d}). What remains is the QUMOND assembly
-(the point-mass monopole used in the split is singular at the origin; a smooth monopole and the continuity of the
-Newtonian field are not formalized); existence for the AQUAL form (the direct method needs Sobolev spaces); densities
+solve is closed in the weak sense for a decaying remainder (Section~\ref{sec:3d}). The sixth addendum assembles QUMOND's
+weak solve on all of space for QUMOND's own field. The row stays partial because \fact{a6_why}: what remains is existence
+for the AQUAL form (the direct method needs Sobolev spaces); densities
 without compact support, such as an exponential disc; and uniqueness of the AQUAL form on all of space with a
 condition at infinity and on regions other than boxes. The record does these numerically, and HLZ1 bounds the
-difference where graded (Section~\ref{sec:curl}). A further addendum on the assembly has frozen criteria (1b9d8744f6)
-and no result at the pin.
+difference where graded (Section~\ref{sec:curl}).
 \item \emph{S12d, post-Newtonian order.} The variation of the covariant action is computer algebra, not Lean, because
 Mathlib has no Lorentzian curvature of a general metric; a radial Euler--Lagrange expression nonlinear in the field is
 used as the stationarity condition; two parameters ($\zeta_1$, $\alpha_3$) and the Nordtvedt and Mercury combinations
@@ -204,7 +203,9 @@ phantom source of the second solve, \texttt{\fact{a3_V}}, is proved continuous w
 followed in two more addenda. The fourth splits it without Riesz transforms into \fact{a4_word}. The fifth shows that a
 classical twice-differentiable second solve does \fact{a5_nogo}: at a null of the Newtonian field the phantom source
 grows like the square root of the distance. Read weakly, the second solve is \fact{a5_weak} for every continuous
-remainder of that decay. The residual is \fact{a5_resid} and the other items listed in Section~\ref{sec:spine}.
+remainder of that decay. The sixth addendum replaces the point-mass monopole by a uniform ball's and assembles the weak potential: QUMOND's
+second solve is \fact{a6_word} (criteria committed alone at 1b9d8744f6). The residual is existence for the action's
+own AQUAL equation, and densities without compact support.
 
 \section{Post-Newtonian parameters from the action}\label{sec:pn}
 The covariant action of form B, as the record writes it (its ``form (A)''), is
@@ -252,7 +253,7 @@ decision.
 \end{itemize}
 AQUAL and QUMOND (the curl-free projection) differ by \fact{hl_aq}\,dex for these galaxies and AGC~114905. One frozen
 mutation of HLZ1, $a_0$ multiplied by ten on these galaxies, \fact{hl_m4}, because deep-regime ratios depend on shape only;
-the lane records it as badly designed, and the $a_0$ wiring bites in its other twins. The curl term therefore does not
+the lane records the mutation as badly designed (its departure D3), and the $a_0$ wiring bites in its other twins. The curl term therefore does not
 account for the G10c fail; it is a numerical bound, not a Lean theorem.
 
 \section{What stays fitted}
@@ -276,8 +277,7 @@ $L_*$ \fact{bst_lw}, in the lane's words: ``\fact{bst_lwhy}''.
 
 \section{Open gaps}
 \emph{Library gaps} (Mathlib, at the commit above): Sobolev spaces and the direct method, so existence of
-solutions of the AQUAL form of the three-dimensional field equation; the pieces
-of the QUMOND assembly named in Section~\ref{sec:spine}; the Helmholtz--Hodge decomposition on all of space, so the general
+solutions of the AQUAL form of the three-dimensional field equation; the Helmholtz--Hodge decomposition on all of space, so the general
 identification of the curl term (bounded numerically in Section~\ref{sec:curl});
 the Levi-Civita connection and curvature of a general Lorentzian metric, so the covariant variation and the general
 Bianchi identity; the Boltzmann hierarchy of photons and neutrinos (compiled numerics); and, for the multi-cell clock
