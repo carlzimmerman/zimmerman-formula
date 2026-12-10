@@ -78,3 +78,10 @@ The D4 watchdog paused the run again at 02:26:42 UTC on swap growth (12,889 MB);
 not resume. On the parent session's instruction the memory and swap conditions are dropped: `watch_disk.sh` pauses
 the job and its children while free disk < 15 GB and resumes when free disk > 20 GB, nothing else. The stall again
 counts against the wall guard of whichever footing was running (the record states runs completed per footing).
+
+## D6 (after the main run's words and the fresh-process regrade were seen)
+
+K-MUTATE on the lane's best member is run by `mut1_mutate_best.py` on the stored best member of each footing (a0 x 10
+for the member, graders at the record's a0), the same check the `--mutate` branch of `mut1_search.py` makes at its
+end. The `--mutate` branch would re-run the whole search (about 9 h) only to reach that one evaluation; it is not run.
+K-MUTATE on form B already ran inside the main run (BITES, both footings).
