@@ -1,0 +1,271 @@
+{
+ "frames": {
+  "F1": {
+   "frame": "F1 clock",
+   "X": "-Derivative(P(t, x), x) - mu**2*Phi(t, x)/K + mu**2*Derivative(xi(t, x), t)/K + mu**2*Derivative(xi(t, x), x)**2/(2*K)",
+   "charges": {
+    "xi": "-Derivative(P(t, x), x) - mu**2*Phi(t, x)/K + mu**2*Derivative(xi(t, x), t)/K + mu**2*Derivative(xi(t, x), x)**2/(2*K)"
+   },
+   "noether_identity_ok": true,
+   "polarisation_in_X": true,
+   "class": "IN CLASS",
+   "empty": false,
+   "X_minus_N": "0",
+   "empty_note": "carried (form B / MUT2 switch the law on; FLH1 \"the shared current feeds P\")"
+  },
+  "F2": {
+   "frame": "F2 share potential flow",
+   "X": "sigma(t, x) - Derivative(P(t, x), x)",
+   "charges": {
+    "phi": "-sigma(t, x) + Derivative(P(t, x), x)"
+   },
+   "noether_identity_ok": true,
+   "polarisation_in_X": true,
+   "class": "IN CLASS",
+   "multiplier_EL": "-Phi(t, x) - Derivative(phi(t, x), t) - Derivative(phi(t, x), x)**2/2",
+   "empty": true
+  },
+  "F2b": {
+   "frame": "F2' share carries P = sigma xi",
+   "sigma_EL_after_xi_EL": "-Phi(t, x) - Derivative(phi(t, x), t) - Derivative(phi(t, x), x)**2/2",
+   "empty": true,
+   "class": "IN CLASS",
+   "phi_charge": "sigma(t, x)*Derivative(xin(t, x), x) - sigma(t, x) + xin(t, x)*Derivative(sigma(t, x), x)"
+  },
+  "F3": {
+   "frame": "F3 independent frame",
+   "X": "sigma(t, x) - Derivative(P(t, x), x)",
+   "charges": {
+    "phi": "-sigma(t, x)"
+   },
+   "noether_identity_ok": true,
+   "polarisation_in_X": true,
+   "class": "OUTSIDE",
+   "frame_EL": "v(t, x)*Derivative(P(t, x), x) + Derivative(P(t, x), t)",
+   "frame_EL_at_P0": "0",
+   "empty": true
+  },
+  "F4": {
+   "frame": "F4 fixed frame",
+   "X": "sigma(t, x) - Derivative(P(t, x), x)",
+   "charges": {
+    "phi": "-sigma(t, x)"
+   },
+   "noether_identity_ok": true,
+   "polarisation_in_X": true,
+   "class": "OUTSIDE",
+   "empty": "BIANCHI-BREAK",
+   "empty_note": "P couples to Phi_x in a non-dynamical frame: not a scalar; stress non-conservation (DEC1 S3, cited)"
+  }
+ },
+ "kplant_b": {
+  "frame": "K-plant F3 + source",
+  "X": "sigma(t, x) - Derivative(P(t, x), x)",
+  "charges": {
+   "phi": "-sigma(t, x)"
+  },
+  "noether_identity_ok": true,
+  "polarisation_in_X": true,
+  "class": "OUTSIDE",
+  "frame_EL": "lambda*s(x) + v(t, x)*Derivative(P(t, x), x) + Derivative(P(t, x), t)",
+  "frame_EL_at_P0": "lambda*s(x)",
+  "empty": false
+ },
+ "health": {
+  "Fprime": "g**2/(K*(a0 + g))",
+  "Fsecond": "-a0**2/(K*(a0 + g)**2) + 1/K",
+  "Fprime_pos": true,
+  "Fsecond_pos": true,
+  "W_consistent": true
+ },
+ "rows": {
+  "canonical": {
+   "G10a_share_present": {
+    "readings": {
+     "snapshot|ramp": [
+      0.5055098798711649,
+      0.9720865565753469,
+      12
+     ],
+     "phase_mixed|ramp": [
+      0.6737190080028977,
+      0.8653832207929453,
+      12
+     ],
+     "snapshot|once": [
+      0.5170844434752514,
+      1.350247979000246,
+      12
+     ],
+     "phase_mixed|once": [
+      0.8784804014298837,
+      1.1117575145271452,
+      12
+     ]
+    },
+    "most_favourable": "phase_mixed|ramp",
+    "max_in_best": 0.8653832207929453,
+    "line": 0.345,
+    "word": "FAILS"
+   },
+   "Jeans_window": {
+    "mu_cap_min": 2.798321538913601,
+    "mu_cap_max": 21.456885010378507,
+    "forest": 17.02429565075759,
+    "BBN": 8890000.0,
+    "word": "EMPTY",
+    "gap_dex_forest_vs_mincap": 0.7841715375274079
+   },
+   "G10c": {
+    "HUD": -0.507,
+    "AGC114905": -0.727,
+    "line": -0.1,
+    "word": "FAILS"
+   },
+   "G11a": {
+    "bare_law_chi2": 113.7,
+    "best_additive_layout_chi2": 98.7,
+    "line": 73.7,
+    "word": "FAILS"
+   },
+   "G13a": {
+    "Z_outer": 0.52,
+    "word": "PASSES (carried, MUT2 chameleon)"
+   },
+   "G14": {
+    "mean_rho_pol": "0",
+    "word": "PASSES by construction (5.41 FITTED)"
+   },
+   "health": {
+    "static_elliptic": true,
+    "c_T": "PASSES (GR tensor sector)",
+    "dynamic": "law never switches on (F2, F3 EMPTY)"
+   },
+   "carried_MUT2": {
+    "G1": "PASSES",
+    "G2": "PASSES",
+    "G3": "PASSES",
+    "G4": "PASSES",
+    "G5": "PASSES",
+    "G9": "PASSES",
+    "G7": "PASSES"
+   },
+   "not_graded": [
+    "G10b",
+    "G10d",
+    "G12",
+    "G6"
+   ],
+   "G0b_OUT": "FAILS",
+   "pairs": {
+    "A (C1 no-go x C3+C4 counted once with a cold share)": true,
+    "B (G10c x C7 WEP)": "carried: LAW2 rule 0 + SOC1 TDG hold-out FAILS",
+    "C (G11a x C8)": true
+   },
+   "lane_word": "CLUES CONTRADICT"
+  },
+  "alt": {
+   "G10a_share_present": {
+    "readings": {
+     "snapshot|ramp": [
+      0.4023177074437741,
+      0.9944590233621579,
+      12
+     ],
+     "phase_mixed|ramp": [
+      0.6622053509352729,
+      0.8500042532466173,
+      12
+     ],
+     "snapshot|once": [
+      0.597630767444747,
+      1.3598552111500761,
+      12
+     ],
+     "phase_mixed|once": [
+      0.8629467518934942,
+      1.106778611734515,
+      12
+     ]
+    },
+    "most_favourable": "phase_mixed|ramp",
+    "max_in_best": 0.8500042532466173,
+    "line": 0.215,
+    "word": "FAILS"
+   },
+   "Jeans_window": {
+    "mu_cap_min": 2.2177095025531437,
+    "mu_cap_max": 16.98244268769158,
+    "forest": 17.023491250406316,
+    "BBN": 8890000.0,
+    "word": "EMPTY",
+    "gap_dex_forest_vs_mincap": 0.8851439744856912
+   },
+   "G10c": {
+    "HUD": -0.545,
+    "AGC114905": -0.765,
+    "line": -0.1,
+    "word": "FAILS"
+   },
+   "G11a": {
+    "bare_law_chi2": 126.8,
+    "best_additive_layout_chi2": 95.1,
+    "line": 73.7,
+    "word": "FAILS"
+   },
+   "G13a": {
+    "Z_outer": 0.38,
+    "word": "PASSES (carried, MUT2 chameleon)"
+   },
+   "G14": {
+    "mean_rho_pol": "0",
+    "word": "PASSES by construction (5.41 FITTED)"
+   },
+   "health": {
+    "static_elliptic": true,
+    "c_T": "PASSES (GR tensor sector)",
+    "dynamic": "law never switches on (F2, F3 EMPTY)"
+   },
+   "carried_MUT2": {
+    "G1": "PASSES",
+    "G2": "PASSES",
+    "G3": "PASSES",
+    "G4": "PASSES",
+    "G5": "PASSES",
+    "G9": "PASSES",
+    "G7": "PASSES"
+   },
+   "not_graded": [
+    "G10b",
+    "G10d",
+    "G12",
+    "G6"
+   ],
+   "G0b_OUT": "FAILS",
+   "pairs": {
+    "A (C1 no-go x C3+C4 counted once with a cold share)": true,
+    "B (G10c x C7 WEP)": "carried: LAW2 rule 0 + SOC1 TDG hold-out FAILS",
+    "C (G11a x C8)": true
+   },
+   "lane_word": "CLUES CONTRADICT"
+  }
+ },
+ "LCDM_beside": {
+  "G0b": "no law (halo from a particle; share FITTED)",
+  "G10a": "mean -0.05 vs form B -0.003 (LAW2)",
+  "G10c": "FAILS LOW; AGC 114905 not allowed (LAW2)",
+  "G11a": "chi2 8954 (LAW2)",
+  "G13a": "PASSES FRAGILE, Z -1.09 / -1.30 (LAW2)",
+  "G14": "PASSES",
+  "health / Cassini": "PASS"
+ },
+ "controls": {
+  "K0_F1_in_class": true,
+  "K0_X_minus_N_zero": true,
+  "K_plant_a": true,
+  "K_plant_b": true,
+  "noether_identities": true,
+  "K_num": true
+ },
+ "mutate": false
+}
