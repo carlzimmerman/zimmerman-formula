@@ -1,0 +1,37 @@
+K-twin PASS  vectorised log S reproduces step 0's x_need rows: max |Delta - line| 1.4e-16 over 36 rows
+estimator mode ks115: 2M++ sources 27630, MCXC clusters 234
+K-S PASS  (D4 tolerance: the CSV prints 5 decimals) SPARC maxclu log e vs gext_vectors.csv: max |diff| 5.0e-06 over 175 galaxies
+
+field distributions (actual field x_e in footing a0; maxclu; median / p05 / p95)
+[canonical A] HUD n 92: 0.2977 / 0.1366 / 0.9092;  SPARC n 175: 0.4192 / 0.1585 / 0.9754
+[canonical B] HUD n 92: 0.7145 / 0.4438 / 1.5106;  SPARC n 175: 0.8901 / 0.4851 / 1.5892
+[alt A] HUD n 92: 0.2464 / 0.1131 / 0.7523;  SPARC n 175: 0.3469 / 0.1311 / 0.8071
+[alt B] HUD n 92: 0.6346 / 0.3971 / 1.3213;  SPARC n 175: 0.7874 / 0.4336 / 1.3884
+K0 canonical PASS  x_e = 0: HUD median -0.5066 (record -0.507); PD1 rms 0.05627 (record 0.05627), median U 0.58
+K0 alt PASS  x_e = 0: HUD median -0.5449 (record -0.545); PD1 rms 0.05583 (record 0.05583), median U 0.52
+
+| footing | reading | HUD median [95 %] | shift | RHC1 median | AGC 114905 rows | G10a rms / median U | G10a | G10b t | G10b | G10d dU dex | word |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| canonical | A | -0.194 [-0.293, -0.122] | +0.313 | -0.407 | -0.609, -0.446 | 0.0885 / 0.80 | FAILS | +0.620 | FAILS (worse than form B) | +0.140 | **NO** |
+| canonical | B | +0.017 [-0.089, +0.096] | +0.524 | -0.173 | -0.449, -0.284 | 0.1360 / 1.14 | FAILS | +0.510 | FAILS (worse than form B) | +0.293 | **NO** |
+| alt | A | -0.235 [-0.349, -0.169] | +0.310 | -0.465 | -0.660, -0.496 | 0.0786 / 0.68 | FAILS | +0.630 | FAILS (worse than form B) | +0.117 | **NO** |
+| alt | B | -0.012 [-0.115, +0.068] | +0.533 | -0.199 | -0.475, -0.310 | 0.1294 / 1.07 | FAILS | +0.540 | FAILS (worse than form B) | +0.313 | **NO** |
+(FRIDA: no positions on disk -> NOT GRADED here.)
+
+sweeps (information; HUD median, shift, G10a)
+[canonical A maxclu +0.1 dex] HUD -0.137 (shift +0.370); G10a FAILS rms 0.1014 U 0.88; G10b t +0.580
+[canonical A noclu] HUD -0.486 (shift +0.021); G10a PASSES rms 0.0556 U 0.58; G10b t +0.280
+[canonical B maxclu +0.1 dex] HUD +0.053 (shift +0.560); G10a FAILS rms 0.1462 U 1.20; G10b t +0.510
+[canonical B noclu] HUD -0.316 (shift +0.191); G10a PASSES rms 0.0613 U 0.68; G10b t +0.440
+[alt A maxclu +0.1 dex] HUD -0.185 (shift +0.360); G10a FAILS rms 0.0909 U 0.77; G10b t +0.620
+[alt A noclu] HUD -0.526 (shift +0.019); G10a PASSES rms 0.0548 U 0.52; G10b t +0.090
+[alt B maxclu +0.1 dex] HUD +0.023 (shift +0.568); G10a FAILS rms 0.1401 U 1.15; G10b t +0.530
+[alt B noclu] HUD -0.353 (shift +0.192); G10a PASSES rms 0.0559 U 0.60; G10b t +0.360
+MUTATE canonical PASS  fields x 100, reading A: HUD median -0.507 -> -0.194
+MUTATE alt PASS  fields x 100, reading A: HUD median -0.545 -> -0.235
+[canonical A] per HUD x_need(-0.10) / own field: median 1.46; HUDs whose own field reaches: 34 of 91
+[canonical B] per HUD x_need(-0.10) / own field: median 0.589; HUDs whose own field reaches: 57 of 91
+[alt A] per HUD x_need(-0.10) / own field: median 1.76; HUDs whose own field reaches: 29 of 91
+[alt B] per HUD x_need(-0.10) / own field: median 0.696; HUDs whose own field reaches: 52 of 91
+
+peak RSS 0.29 GB

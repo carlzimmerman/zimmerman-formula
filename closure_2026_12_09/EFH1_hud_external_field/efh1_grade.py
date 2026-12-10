@@ -5,7 +5,8 @@ Read only: step 0's efh1.json (table and rows), the sibling gext_vectors_2026 es
 and table, RHC1 table, SRF2's PD1 capture (srf2_core.Data).  No network.  Adopts nothing; changes no gate word;
 kappa = 1/2 and 5.41 FITTED; footings never pooled; readings A and B never pooled.
 
-Usage: OMP_NUM_THREADS=1 nice -n 15 python3 -I -B efh1_grade.py [MUTATE]  ->  efh1_grade[_MUTATE].out / .json
+Usage: OMP_NUM_THREADS=1 nice -n 15 python3 -I -B efh1_grade.py [MUTATE] [full]  ->  efh1_grade[_fullmode][_MUTATE].out / .json
+(D3: default estimator mode ks115, the gated primary that wrote gext_vectors.csv; "full" = the first run)
 """
 import os, sys, csv, json, math, io, contextlib, resource
 import numpy as np
@@ -13,8 +14,9 @@ from scipy.interpolate import RegularGridInterpolator
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 GXV = os.path.abspath(os.path.join(REPO, "..", "gext_vectors_2026"))
-MUT = len(sys.argv) > 1 and sys.argv[1] == "MUTATE"
-TAG = "efh1_grade_MUTATE" if MUT else "efh1_grade"
+MUT = "MUTATE" in sys.argv[1:]
+MODE = "full" if "full" in sys.argv[1:] else "ks115"      # D3: ks115 = the gated mode that wrote gext_vectors.csv
+TAG = "efh1_grade" + ("_fullmode" if MODE == "full" else "") + ("_MUTATE" if MUT else "")
 OUT = []
 def P(s=""):
     print(s, flush=True); OUT.append(s)
@@ -45,7 +47,7 @@ for f in FOOTS:
     for r in S0["rows"][f]["S_HUD"][:20]:
         xn = r["xn10"]
         if isinstance(xn, (int, float)) and 0 < xn < XG[-1]:
-            tw.append(abs((r["dl"] - float(logS(r["y"], xn))) - (-0.10)))
+            tw.append(abs((r["dl"] - float(logS(r["y"], xn).item())) - (-0.10)))
 check("K-twin", max(tw) <= 2e-3, f"vectorised log S reproduces step 0's x_need rows: max |Delta - line| {max(tw):.1e} over {len(tw)} rows")
 
 # ------------------------------------------------------------------ estimator (read only)
@@ -55,8 +57,8 @@ with contextlib.redirect_stdout(io.StringIO()):
 RAWD = os.path.join(GXV, "data", "raw")
 with contextlib.redirect_stdout(io.StringIO()):
     EST = GextEstimator(os.path.join(RAWD, "2mpp_vizier.tsv"), os.path.join(RAWD, "mcxc.tsv"), gas=True,
-                        ez_sqrt=False, c115_weight=False, catalog_mode="full")
-P(f"estimator: 2M++ sources {EST.n_gal}, MCXC clusters {EST.n_clu}")
+                        ez_sqrt=False, c115_weight=False, catalog_mode=MODE)
+P(f"estimator mode {MODE}: 2M++ sources {EST.n_gal}, MCXC clusters {EST.n_clu}")
 def efield(ra, dec, D):
     mx = EST.eN_at(ra, dec, D, completeness=True, missing_baryons_x8=True)["eN"]
     no = EST.eN_at(ra, dec, D, completeness=False, missing_baryons_x8=False)["eN"]
@@ -80,7 +82,7 @@ for nm, s in SPOS.items():
 ks = []
 for x in csv.DictReader(open(os.path.join(GXV, "data", "gext_vectors.csv"))):
     if x["name"] in FIELD: ks.append(abs(math.log10(FIELD[x["name"]]["e"][0]) - float(x["log_eN_maxclu"])))
-check("K-S", len(ks) >= 150 and max(ks) <= 1e-6, f"SPARC maxclu log e vs gext_vectors.csv: max |diff| {max(ks):.1e} over {len(ks)} galaxies")
+check("K-S", len(ks) >= 150 and max(ks) <= 5.01e-6, f"(D4 tolerance: the CSV prints 5 decimals) SPARC maxclu log e vs gext_vectors.csv: max |diff| {max(ks):.1e} over {len(ks)} galaxies")
 
 SAMP = {x["name"]: x for x in json.load(open(os.path.join(REPO, "closure_2026_12_09", "RAW10_g10c_raw_hi", "samples.json")))}
 R10D = {x["name"]: float(x["D"]) for x in csv.DictReader(open(os.path.join(REPO, "closure_2026_12_09", "RAW10_g10c_raw_hi", "raw10_table.csv")))}
