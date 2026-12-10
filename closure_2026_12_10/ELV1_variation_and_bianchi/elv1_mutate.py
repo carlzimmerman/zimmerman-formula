@@ -1,0 +1,77 @@
+"""ELV1 MUTATE twins (FROZEN_CRITERIA.md H4).
+
+Run from fable_independent_2026/lean_2026:  python3 ../../closure_2026_12_10/ELV1_variation_and_bianchi/elv1_mutate.py
+
+For each twin, the theorem block is copied verbatim from the library, renamed, and written twice: a CONTROL copy
+(unchanged statement) and a MUTANT copy (statement mutated, proof script unchanged). Each copy is compiled with
+`lake env lean`. Prediction (written in the criteria before any Lean): every control exits 0, every mutant exits != 0.
+
+  M-a: radial_stationary_iff with the r^2 dropped from DRV1's flux on the right-hand side of the iff
+       (d/dr [mu(g/a0) g] = 4 pi G r^2 rho).  The library also proves the mutant claim false
+       (`ELV1.dropped_r2_not_EL`).
+  M-b: lambda_rho_const with p = -rho/2 in place of p = -rho.  The library also proves the mutant claim false
+       (`ELV1.FRW.half_w_not_const`).
+"""
+import os
+import re
+import subprocess
+
+HERE = os.path.relpath(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(HERE, "elv1_mutate.out")
+
+
+def block(path, name):
+    src = open(path).read()
+    i = src.index(f"theorem {name} ")
+    j = len(src)
+    for pat in ("\n/--", "\ntheorem ", "\nend ELV1", "\n/-!"):
+        k = src.find(pat, i + 1)
+        if k != -1:
+            j = min(j, k)
+    return src[i:j].rstrip() + "\n"
+
+
+TWINS = [
+    dict(
+        tag="M-a",
+        path="ELV1/Radial.lean",
+        name="radial_stationary_iff",
+        header="import ELV1.Radial\n\nopen Set Filter Topology MeasureTheory intervalIntegral\n\nnamespace ELV1\nopen DRV1\n\n",
+        footer="\nend ELV1\n",
+        old="∀ r ∈ Icc a b, HasDerivAt (fun s => s ^ 2 * (muB (φ1 s / a0) * φ1 s))",
+        new="∀ r ∈ Icc a b, HasDerivAt (fun s => (muB (φ1 s / a0) * φ1 s))",
+    ),
+    dict(
+        tag="M-b",
+        path="ELV1/FRW.lean",
+        name="lambda_rho_const",
+        header="import ELV1.FRW\n\nnamespace ELV1.FRW\nopen DRV1\n\n",
+        footer="\nend ELV1.FRW\n",
+        old="(hcons : ∀ x ν, divT a ρ (fun t => -ρ t) x ν = 0)",
+        new="(hcons : ∀ x ν, divT a ρ (fun t => (-1 / 2) * ρ t) x ν = 0)",
+    ),
+]
+
+lines = ["ELV1 MUTATE twins. Prediction: controls exit 0, mutants exit != 0.", ""]
+allok = True
+for tw in TWINS:
+    body = block(tw["path"], tw["name"])
+    assert body.count(tw["old"]) >= 1, tw["tag"]
+    for kind in ("control", "mutant"):
+        b = body.replace(f"theorem {tw['name']} ", f"theorem {tw['name']}_{kind} ", 1)
+        if kind == "mutant":
+            b = b.replace(tw["old"], tw["new"], 1)
+        fn = os.path.join(HERE, f"elv1_{tw['tag'].replace('-', '').lower()}_{kind}.lean")
+        open(fn, "w").write(tw["header"] + b + tw["footer"])
+        r = subprocess.run(["lake", "env", "lean", fn], capture_output=True, text=True,
+                           env=dict(os.environ, LEAN_NUM_THREADS="2"))
+        errs = [l for l in (r.stdout + r.stderr).splitlines() if ": error" in l]
+        want = (r.returncode == 0) if kind == "control" else (r.returncode != 0)
+        allok &= want
+        lines.append(f"{tw['tag']} {kind:8s} {os.path.basename(fn)}: exit {r.returncode}, "
+                     f"{len(errs)} error line(s) -> {'AS PREDICTED' if want else 'NOT AS PREDICTED'}")
+        for e in errs[:3]:
+            lines.append("    " + re.sub(r"^.*?(elv1_\w+\.lean)", r"\1", e))
+lines += ["", "ALL AS PREDICTED" if allok else "SOME NOT AS PREDICTED"]
+open(OUT, "w").write("\n".join(lines) + "\n")
+print("\n".join(lines))
