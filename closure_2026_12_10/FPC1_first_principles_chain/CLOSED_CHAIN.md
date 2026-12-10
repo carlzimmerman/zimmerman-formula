@@ -165,3 +165,34 @@ h'^2 e^{-2B}), the charge flux `flux` (BHS1's dL/dh'), b^2 = r^2/e^{2A} (`bsq`),
 `Ext`; in B3 the stiffness and gradient parts of A6's N (`stiffN`, `lawN`, proved to sum to N), `Falling`, `Held`,
 `LawOn`, `ColdAbsent`. Outside: the variation of (A) itself (sympy), uniqueness of the hole, the falling/held join
 (OPEN), C != 0, strong-field perturbations, Lambda's tie to the background, all data rows and the gate card.
+
+## Addenda A9 to A16 (2026-12-10)
+
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+
+- A9 (`FPC1_A9.lean`, `RESULT_A9.md`): **SPHERICAL EXISTENCE PROVED (for the stated class).** The static spherical
+  solution of the action's EL is constructed from a continuous density with SuppAtZero (cold term absent only);
+  uniqueness with equal central mass; `closedPremises_of_density_fp` builds A7's premises with mu_K := 0 (rule 6).
+- A10 (`FPC1_A10.lean`, `RESULT_A10.md`): **CLOCK ON FRW DERIVED (minisuperspace).** From L = N a^3 f(tau'/N): charge
+  a^3 n conserved, continuity, the record's f gives dust plus a stiff a^-6 part; the share is constant, its value is
+  an initial condition.
+- A11 (`FPC1_A11.lean`, `RESULT_A11.md`): **HELD-CLOCK CLASS STATEMENT PROVED. L1 PROVED (C1 = 13). L6 PROVED.** On a
+  held clock the cold term is absent iff f' is flat on the spanned rate interval (quadratic: iff mu = 0).
+- A12 (`FPC1_A12.lean`, `RESULT_A12.md`): **JEANS RELATION DERIVED (in A6's regime: chi not perturbed, its own
+  equation not solved).** Growth iff s_q = +1; the rate halves at k = mu for every N0.
+- A13 (`FPC1_A13.lean`, `RESULT_A13.md`): **BACKGROUND ON AN INTERVAL PROVED (with a matter witness); I1 PROVED.**
+  A global `EinsteinFRW` has no positive matter density (`no_global_matter`); `EinsteinFRWOn I` and a dust + Lambda
+  solution on (tb, inf).
+- A14 (`FPC1_A14.lean`, `RESULT_A14.md`): **CLOCK ON FRW LOCALISED.** A10's results on an open preconnected time set.
+- A15 (FS) (`FPC1_FS.lean`, `RESULT_FS.md`): **STATIC SECTOR REASSEMBLED (CONDITIONAL).** `StaticPremises` (45
+  fields), the static conclusion for every background slot, the one-stiffness seam stated.
+- A16 (FULL) (`FPC1_FULL.lean`, `RESULT_FULL.md`, `FULL_CHAIN.md`): **FULL CHAIN CLOSED (CONDITIONAL, with a matter
+  witness).** One `FullPremises` (73 fields), one master `full_chain` (background on I built, the clock on it, the
+  static sector, the seam at the background's stiffness, the Jeans relation, A7's scope block), a witness with matter
+  and an explicit clock per footing; twins U-M1/M2/M3 fail.
+
+The limit found in A7's background premise: `ClosedPremises.E : EinsteinFRW` asks for Einstein's equation at every
+real time, and A13 (`no_global_matter`) proves every such solution has n(0) <= 0. Nothing proved in this document is
+false, but for a universe with matter its premises cannot all be met. `FULL_CHAIN.md` (A16) supersedes this document
+for a universe with matter: the background is on an open time interval, built from the premises, with a witness that
+has positive matter density. A7's static conclusion is kept (`FPC1Full.full_extends_closed`).

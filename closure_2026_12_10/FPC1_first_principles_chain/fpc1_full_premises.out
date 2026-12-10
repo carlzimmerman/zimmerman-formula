@@ -1,0 +1,210 @@
+# FPC1 A16 (FULL): #print FPC1Full.FullPremises, FPC1FS.StaticPremises, FPC1.FirstPrinciples, FPC1.Core (build_full.sh)
+# Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+structure FPC1Full.FullPremises : Type
+number of parameters: 0
+parents:
+  FPC1Full.FullPremises.toStaticPremises : FPC1FS.StaticPremises
+fields:
+  FPC1.Core.G : ℝ
+  FPC1.Core.c : ℝ
+  FPC1.Core.H0 : ℝ
+  FPC1.Core.ΩΛ : ℝ
+  FPC1.Core.hG : 0 < self.G
+  FPC1.Core.hc : 0 < self.c
+  FPC1.Core.hH0 : 0 < self.H0
+  FPC1.Core.hΩΛ : 0 < self.ΩΛ
+  FPC1.Core.X : ℝ
+  FPC1.Core.X_nonneg : 0 ≤ self.X
+  FPC1.Core.Lstar : ℝ
+  FPC1.Core.Lstar_pos : 0 < self.Lstar
+  FPC1.Core.footing : DRV1.Footing
+  FPC1.Core.a0 : ℝ
+  FPC1.Core.a0_pos : 0 < self.a0
+  FPC1.Core.μq : ℝ → ℝ
+  FPC1.Core.Fq : ℝ → ℝ
+  FPC1.Core.Fq_cont : ContinuousOn self.Fq (Ici 0)
+  FPC1.Core.Fq_zero : self.Fq 0 = 0
+  FPC1.Core.Fq_deriv : ∀ (s : ℝ), 0 < s → HasDerivAt self.Fq (self.μq √s) s
+  FPC1.Core.cap : FPC1.CapPrinciple self.μq self.a0
+  FPC1.FirstPrinciples.X_measured : self.X = 541 / 100
+  FPC1.FirstPrinciples.vac : FPC1.VacuumSourced self.a0 self.G (FPC1.rhoFoot self.G self.H0 self.ΩΛ self.footing) self.c
+  FPC1FS.StaticPremises.ρ : ℝ → ℝ
+  FPC1FS.StaticPremises.ρ_cont : Continuous self.ρ
+  FPC1FS.StaticPremises.ρ_nonneg : ∀ (s : ℝ), 0 ≤ s → 0 ≤ self.ρ s
+  FPC1FS.StaticPremises.ρ_supp : FPC1A9.SuppAtZero self.ρ
+  FPC1FS.StaticPremises.C : ℝ
+  FPC1FS.StaticPremises.Λ : ℝ
+  FPC1FS.StaticPremises.dΦ : ℝ → ℝ
+  FPC1FS.StaticPremises.noSlip : FPC1.P12NoSlip (deriv (FPC1A9.phiOf self.a0 (4 * π * self.G) 0 self.ρ)) self.dΦ
+  FPC1FS.StaticPremises.m : ℝ
+  FPC1FS.StaticPremises.m_pos : 0 < self.m
+  FPC1FS.StaticPremises.m_lt_one : self.m < 1
+  FPC1FS.StaticPremises.clock : FPC1A6.Fld
+  FPC1FS.StaticPremises.clock_smooth : FPC1A6.SmF self.clock
+  FPC1Full.FullPremises.I : Set ℝ
+  FPC1Full.FullPremises.I_open : IsOpen self.I
+  FPC1Full.FullPremises.I_conn : IsPreconnected self.I
+  FPC1Full.FullPremises.zero_mem : 0 ∈ self.I
+  FPC1Full.FullPremises.a : ℝ → ℝ
+  FPC1Full.FullPremises.a' : ℝ → ℝ
+  FPC1Full.FullPremises.a'' : ℝ → ℝ
+  FPC1Full.FullPremises.ρL : ℝ → ℝ
+  FPC1Full.FullPremises.ρL' : ℝ → ℝ
+  FPC1Full.FullPremises.a_pos : ∀ t ∈ self.I, 0 < self.a t
+  FPC1Full.FullPremises.da : ∀ t ∈ self.I, HasDerivAt self.a (self.a' t) t
+  FPC1Full.FullPremises.da' : ∀ t ∈ self.I, HasDerivAt self.a' (self.a'' t) t
+  FPC1Full.FullPremises.dρL : ∀ t ∈ self.I, HasDerivAt self.ρL (self.ρL' t) t
+  FPC1Full.FullPremises.a_zero : self.a 0 = 1
+  FPC1Full.FullPremises.B0 : ℝ
+  FPC1Full.FullPremises.B0_pos : 0 < self.B0
+  FPC1Full.FullPremises.nb : ℝ → ℝ
+  FPC1Full.FullPremises.baryons : ∀ t ∈ self.I, self.nb t * self.a t ^ 3 = self.B0
+  FPC1Full.FullPremises.tau : ℝ → ℝ
+  FPC1Full.FullPremises.v : ℝ → ℝ
+  FPC1Full.FullPremises.v' : ℝ → ℝ
+  FPC1Full.FullPremises.dtau : ∀ t ∈ self.I, HasDerivAt self.tau (self.v t) t
+  FPC1Full.FullPremises.dv : ∀ t ∈ self.I, HasDerivAt self.v (self.v' t) t
+  FPC1Full.FullPremises.μc : ℝ
+  FPC1Full.FullPremises.μc_pos : 0 < self.μc
+  FPC1Full.FullPremises.clock_eq : ∀ t ∈ self.I,
+      FPC1A10.ELtau (FPC1A10.Lred (FPC1A10.fq self.μc (4 * π * self.G))) self.a self.tau t = 0
+  FPC1Full.FullPremises.share0 : self.a 0 ^ 3 * FPC1A10.nF (FPC1A10.fq self.μc (4 * π * self.G)) self.a self.tau 0 =
+      self.X * self.B0
+  FPC1Full.FullPremises.efe : ∀ (y : ELV1.FRW.Pt),
+      y 0 ∈ self.I →
+        ∀ (μ ν : Fin 4),
+          ELV1.FRW.Gup self.a y μ ν =
+            8 * π * self.G *
+              ELV1.FRW.TT self.a (fun t => self.ρL t + (self.B0 / self.a t ^ 3 + self.X * (self.B0 / self.a t ^ 3)))
+                (fun t => -self.ρL t + 0) (y 0) μ ν
+constructor:
+  FPC1Full.FullPremises.mk (toStaticPremises : FPC1FS.StaticPremises) (I : Set ℝ) (I_open : IsOpen I)
+    (I_conn : IsPreconnected I) (zero_mem : 0 ∈ I) (a a' a'' ρL ρL' : ℝ → ℝ) (a_pos : ∀ t ∈ I, 0 < a t)
+    (da : ∀ t ∈ I, HasDerivAt a (a' t) t) (da' : ∀ t ∈ I, HasDerivAt a' (a'' t) t)
+    (dρL : ∀ t ∈ I, HasDerivAt ρL (ρL' t) t) (a_zero : a 0 = 1) (B0 : ℝ) (B0_pos : 0 < B0) (nb : ℝ → ℝ)
+    (baryons : ∀ t ∈ I, nb t * a t ^ 3 = B0) (tau v v' : ℝ → ℝ) (dtau : ∀ t ∈ I, HasDerivAt tau (v t) t)
+    (dv : ∀ t ∈ I, HasDerivAt v (v' t) t) (μc : ℝ) (μc_pos : 0 < μc)
+    (clock_eq : ∀ t ∈ I, FPC1A10.ELtau (FPC1A10.Lred (FPC1A10.fq μc (4 * π * toStaticPremises.G))) a tau t = 0)
+    (share0 : a 0 ^ 3 * FPC1A10.nF (FPC1A10.fq μc (4 * π * toStaticPremises.G)) a tau 0 = toStaticPremises.X * B0)
+    (efe :
+      ∀ (y : ELV1.FRW.Pt),
+        y 0 ∈ I →
+          ∀ (μ ν : Fin 4),
+            ELV1.FRW.Gup a y μ ν =
+              8 * π * toStaticPremises.G *
+                ELV1.FRW.TT a (fun t => ρL t + (B0 / a t ^ 3 + toStaticPremises.X * (B0 / a t ^ 3)))
+                  (fun t => -ρL t + 0) (y 0) μ ν) :
+    FPC1Full.FullPremises
+field notation resolution order:
+  FPC1Full.FullPremises, FPC1FS.StaticPremises, FPC1.FirstPrinciples, FPC1.Core
+structure FPC1FS.StaticPremises : Type
+number of parameters: 0
+parents:
+  FPC1FS.StaticPremises.toFirstPrinciples : FPC1.FirstPrinciples
+fields:
+  FPC1.Core.G : ℝ
+  FPC1.Core.c : ℝ
+  FPC1.Core.H0 : ℝ
+  FPC1.Core.ΩΛ : ℝ
+  FPC1.Core.hG : 0 < self.G
+  FPC1.Core.hc : 0 < self.c
+  FPC1.Core.hH0 : 0 < self.H0
+  FPC1.Core.hΩΛ : 0 < self.ΩΛ
+  FPC1.Core.X : ℝ
+  FPC1.Core.X_nonneg : 0 ≤ self.X
+  FPC1.Core.Lstar : ℝ
+  FPC1.Core.Lstar_pos : 0 < self.Lstar
+  FPC1.Core.footing : DRV1.Footing
+  FPC1.Core.a0 : ℝ
+  FPC1.Core.a0_pos : 0 < self.a0
+  FPC1.Core.μq : ℝ → ℝ
+  FPC1.Core.Fq : ℝ → ℝ
+  FPC1.Core.Fq_cont : ContinuousOn self.Fq (Ici 0)
+  FPC1.Core.Fq_zero : self.Fq 0 = 0
+  FPC1.Core.Fq_deriv : ∀ (s : ℝ), 0 < s → HasDerivAt self.Fq (self.μq √s) s
+  FPC1.Core.cap : FPC1.CapPrinciple self.μq self.a0
+  FPC1.FirstPrinciples.X_measured : self.X = 541 / 100
+  FPC1.FirstPrinciples.vac : FPC1.VacuumSourced self.a0 self.G (FPC1.rhoFoot self.G self.H0 self.ΩΛ self.footing) self.c
+  FPC1FS.StaticPremises.ρ : ℝ → ℝ
+  FPC1FS.StaticPremises.ρ_cont : Continuous self.ρ
+  FPC1FS.StaticPremises.ρ_nonneg : ∀ (s : ℝ), 0 ≤ s → 0 ≤ self.ρ s
+  FPC1FS.StaticPremises.ρ_supp : FPC1A9.SuppAtZero self.ρ
+  FPC1FS.StaticPremises.C : ℝ
+  FPC1FS.StaticPremises.Λ : ℝ
+  FPC1FS.StaticPremises.dΦ : ℝ → ℝ
+  FPC1FS.StaticPremises.noSlip : FPC1.P12NoSlip (deriv (FPC1A9.phiOf self.a0 (4 * π * self.G) 0 self.ρ)) self.dΦ
+  FPC1FS.StaticPremises.m : ℝ
+  FPC1FS.StaticPremises.m_pos : 0 < self.m
+  FPC1FS.StaticPremises.m_lt_one : self.m < 1
+  FPC1FS.StaticPremises.clock : FPC1A6.Fld
+  FPC1FS.StaticPremises.clock_smooth : FPC1A6.SmF self.clock
+constructor:
+  FPC1FS.StaticPremises.mk (toFirstPrinciples : FPC1.FirstPrinciples) (ρ : ℝ → ℝ) (ρ_cont : Continuous ρ)
+    (ρ_nonneg : ∀ (s : ℝ), 0 ≤ s → 0 ≤ ρ s) (ρ_supp : FPC1A9.SuppAtZero ρ) (C Λ : ℝ) (dΦ : ℝ → ℝ)
+    (noSlip : FPC1.P12NoSlip (deriv (FPC1A9.phiOf toFirstPrinciples.a0 (4 * π * toFirstPrinciples.G) 0 ρ)) dΦ) (m : ℝ)
+    (m_pos : 0 < m) (m_lt_one : m < 1) (clock : FPC1A6.Fld) (clock_smooth : FPC1A6.SmF clock) : FPC1FS.StaticPremises
+field notation resolution order:
+  FPC1FS.StaticPremises, FPC1.FirstPrinciples, FPC1.Core
+structure FPC1.FirstPrinciples : Type
+number of parameters: 0
+parents:
+  FPC1.FirstPrinciples.toCore : FPC1.Core
+fields:
+  FPC1.Core.G : ℝ
+  FPC1.Core.c : ℝ
+  FPC1.Core.H0 : ℝ
+  FPC1.Core.ΩΛ : ℝ
+  FPC1.Core.hG : 0 < self.G
+  FPC1.Core.hc : 0 < self.c
+  FPC1.Core.hH0 : 0 < self.H0
+  FPC1.Core.hΩΛ : 0 < self.ΩΛ
+  FPC1.Core.X : ℝ
+  FPC1.Core.X_nonneg : 0 ≤ self.X
+  FPC1.Core.Lstar : ℝ
+  FPC1.Core.Lstar_pos : 0 < self.Lstar
+  FPC1.Core.footing : DRV1.Footing
+  FPC1.Core.a0 : ℝ
+  FPC1.Core.a0_pos : 0 < self.a0
+  FPC1.Core.μq : ℝ → ℝ
+  FPC1.Core.Fq : ℝ → ℝ
+  FPC1.Core.Fq_cont : ContinuousOn self.Fq (Ici 0)
+  FPC1.Core.Fq_zero : self.Fq 0 = 0
+  FPC1.Core.Fq_deriv : ∀ (s : ℝ), 0 < s → HasDerivAt self.Fq (self.μq √s) s
+  FPC1.Core.cap : FPC1.CapPrinciple self.μq self.a0
+  FPC1.FirstPrinciples.X_measured : self.X = 541 / 100
+  FPC1.FirstPrinciples.vac : FPC1.VacuumSourced self.a0 self.G (FPC1.rhoFoot self.G self.H0 self.ΩΛ self.footing) self.c
+constructor:
+  FPC1.FirstPrinciples.mk (toCore : FPC1.Core) (X_measured : toCore.X = 541 / 100)
+    (vac : FPC1.VacuumSourced toCore.a0 toCore.G (FPC1.rhoFoot toCore.G toCore.H0 toCore.ΩΛ toCore.footing) toCore.c) :
+    FPC1.FirstPrinciples
+field notation resolution order:
+  FPC1.FirstPrinciples, FPC1.Core
+structure FPC1.Core : Type
+number of parameters: 0
+fields:
+  FPC1.Core.G : ℝ
+  FPC1.Core.c : ℝ
+  FPC1.Core.H0 : ℝ
+  FPC1.Core.ΩΛ : ℝ
+  FPC1.Core.hG : 0 < self.G
+  FPC1.Core.hc : 0 < self.c
+  FPC1.Core.hH0 : 0 < self.H0
+  FPC1.Core.hΩΛ : 0 < self.ΩΛ
+  FPC1.Core.X : ℝ
+  FPC1.Core.X_nonneg : 0 ≤ self.X
+  FPC1.Core.Lstar : ℝ
+  FPC1.Core.Lstar_pos : 0 < self.Lstar
+  FPC1.Core.footing : DRV1.Footing
+  FPC1.Core.a0 : ℝ
+  FPC1.Core.a0_pos : 0 < self.a0
+  FPC1.Core.μq : ℝ → ℝ
+  FPC1.Core.Fq : ℝ → ℝ
+  FPC1.Core.Fq_cont : ContinuousOn self.Fq (Ici 0)
+  FPC1.Core.Fq_zero : self.Fq 0 = 0
+  FPC1.Core.Fq_deriv : ∀ (s : ℝ), 0 < s → HasDerivAt self.Fq (self.μq √s) s
+  FPC1.Core.cap : FPC1.CapPrinciple self.μq self.a0
+constructor:
+  FPC1.Core.mk (G c H0 ΩΛ : ℝ) (hG : 0 < G) (hc : 0 < c) (hH0 : 0 < H0) (hΩΛ : 0 < ΩΛ) (X : ℝ) (X_nonneg : 0 ≤ X)
+    (Lstar : ℝ) (Lstar_pos : 0 < Lstar) (footing : DRV1.Footing) (a0 : ℝ) (a0_pos : 0 < a0) (μq Fq : ℝ → ℝ)
+    (Fq_cont : ContinuousOn Fq (Ici 0)) (Fq_zero : Fq 0 = 0) (Fq_deriv : ∀ (s : ℝ), 0 < s → HasDerivAt Fq (μq √s) s)
+    (cap : FPC1.CapPrinciple μq a0) : FPC1.Core

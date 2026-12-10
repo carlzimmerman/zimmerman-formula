@@ -156,3 +156,18 @@ Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate 
   (uniqueness here via `sound_horizon_unique` at c_s = 1); `photon_sphere` is the numerator at 3M (the derivative and
   its unique zero on r > 2m are proved here, `photon_crit`); `ut_ne_zero` is generic algebra in q, Q; BHR1 `Q_eq` is
   (G M/a0)/(G M/sigma^2)^2 = sigma^4/(G M a0), combined here with BHS1 `rM_sq`. No BHS1 / BHR1 file edited.
+
+## Addenda A9 to A16 (2026-12-10)
+
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+
+- Departures of each addendum are in its RESULT file's "Departures" section: `RESULT_A9.md`, `RESULT_A10.md`,
+  `RESULT_A11.md`, `RESULT_A12.md`, `RESULT_A13.md`, `RESULT_A14.md`, `RESULT_FS.md`, `RESULT_FULL.md`.
+- A16's own (DU-1 to DU-6 in `RESULT_FULL.md`): extra lemmas and conjuncts (`K_pos`, `fq_same`, `charge_eq`,
+  `full_static_of_closed`, `fullWitness_fields`; nb = the background's n, full conservation, eps / p in
+  `ClockFRWHolds`; `jeans_locked` in `JeansHolds`; `ScopeHolds` in `full_chain`; 0 < X in `full_consistent`);
+  BHHolds as the separate `full_chain_bh`; the background's matter density is read off Einstein's content and equals
+  nb only through `baryons`; the seam uses A11's `fq`, equal to A10's by rfl; the witness's rate is written with
+  sinh^2 and matched to the charge by `charge_w`; the static and background witnesses share only G, H0, X, a0;
+  rho_L is a free function whose constancy is a theorem. A15's carrier still carries A7's global background slot,
+  which its static conclusion does not read.
