@@ -1,6 +1,6 @@
 import DRV1
 
-/-! DRV1 axiom audit (with addenda A1 and A2): one `#print axioms` line per theorem of the DRV1 library (list generated from the environment). -/
+/-! DRV1 axiom audit (with addenda A1, A2 and A3): one `#print axioms` line per theorem of the DRV1 library (list generated from the environment). -/
 
 #print axioms DRV1.Background.a_pos
 #print axioms DRV1.Background.a_zero
@@ -219,3 +219,49 @@ import DRV1
 #print axioms DRV1.cold_moments_frozen
 #print axioms DRV1.cold_moments_stay_zero
 #print axioms DRV1.cold_reduction
+#print axioms DRV1.kernel_locInt
+#print axioms DRV1.newtonPot_contDiff
+#print axioms DRV1.second_deriv_nonpos
+#print axioms DRV1.c2_parts
+#print axioms DRV1.deriv2_add
+#print axioms DRV1.deriv2_quad
+#print axioms DRV1.ax_norm
+#print axioms DRV1.quad_line
+#print axioms DRV1.harmonic_decay_nonpos
+#print axioms DRV1.harmonic_decay_zero
+#print axioms DRV1.line_rpow_deriv2
+#print axioms DRV1.sum_inner_ax_sq
+#print axioms DRV1.lap_kEps
+#print axioms DRV1.massF_deriv
+#print axioms DRV1.massF_tendsto
+#print axioms DRV1.mass_radial
+#print axioms DRV1.mass_source
+#print axioms DRV1.Dv_contDiff
+#print axioms DRV1.Dv_compact
+#print axioms DRV1.line_deriv
+#print axioms DRV1.lap3_eq
+#print axioms DRV1.kEps_contDiff
+#print axioms DRV1.ibp_twice
+#print axioms DRV1.ibp_lap
+#print axioms DRV1.ibp_kEps
+#print axioms DRV1.ae_ne_zero
+#print axioms DRV1.source_scale
+#print axioms DRV1.approx_identity
+#print axioms DRV1.kEps_le
+#print axioms DRV1.kEps_tendsto
+#print axioms DRV1.remove_reg
+#print axioms DRV1.convK_apply
+#print axioms DRV1.convK_line_deriv
+#print axioms DRV1.lap_convK
+#print axioms DRV1.newtonPot_eq
+#print axioms DRV1.lap3_const_mul
+#print axioms DRV1.lap3_reflect
+#print axioms DRV1.kernel_lap_identity
+#print axioms DRV1.newton_poisson
+#print axioms DRV1.newtonPot_decay
+#print axioms DRV1.lap3_sub
+#print axioms DRV1.poisson_unique_decaying
+#print axioms DRV1.phantomV_norm
+#print axioms DRV1.phantomV_bound
+#print axioms DRV1.phantomV_continuous
+#print axioms DRV1.phantomV_far

@@ -1,5 +1,29 @@
 # DRV1 result: SPINE PARTIAL. kappa, X and L* are POSTULATE-FITTED
 
+**Addendum A3 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A3.md`, origin 562d0d9347): SPINE PARTIAL.
+QUMOND's first solve is PROVED on all of R^3; S10c-disc stays PROVED (PARTIAL) with its residual narrowed to the
+second solve. Counts unchanged: 26 PROVED, 5 PROVED (PARTIAL), 2 POSTULATE, 1 POSTULATE-FITTED.**
+- N1-N9: for rho C^2 with compact support, u = -G (1/abs(x)) * rho is C^2 and lap u = 4 pi G rho at every point of
+  R^3 (`Newton.newton_poisson`). Route: 1/abs(x) locally integrable; Mathlib's convolution calculus moves both
+  derivatives onto rho; the regularized kernel (abs(x)^2 + eps^2)^(-1/2) has Laplacian -3 eps^2 (abs(x)^2 +
+  eps^2)^(-5/2), whose mass is 4 pi (polar integration, ball volume 4 pi/3); integration by parts twice per axis; the
+  approximate identity (scaling + dominated convergence); and eps -> 0 (dominated convergence) give
+  integral (1/abs(t)) lap psi = -4 pi psi(0).
+- N10: a C^2 function with lap = 0 that tends to 0 at infinity vanishes (weak maximum principle with
+  h + delta abs(x - x0)^2 and the one-variable second-derivative test); the potential decays
+  (`newtonPot_decay`), so it is the unique decaying C^2 solution (`poisson_unique_decaying`).
+- N11: the phantom source V = nu(abs(g_N)/a0) g_N (0 at g_N = 0) is continuous on R^3, abs(V) = abs(g_N)/2 +
+  sqrt(abs(g_N)^2/4 + a0 abs(g_N)) <= abs(g_N) + sqrt(a0 abs(g_N)), and abs(V) <= C/r^2 + sqrt(a0 C)/r when
+  abs(g_N) <= C/r^2. What the second solve needs, and Mathlib lacks: V is not compactly supported (only O(1/r)) and is
+  Holder-1/2 at field nulls, so Lap phi = div V on R^3 needs the Helmholtz projection (Riesz transforms on L^p,
+  p > 3) or a weighted-space solve.
+- Hygiene: module DRV1/Newton.lean (46 theorems); `lake build DRV1` passes (LEAN_NUM_THREADS=2, peak RSS 3.14 GB);
+  263 of 263 theorems show only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`. MUTATE
+  (`drv1_a3_mutate.out`): control + 2 twins (N4 coefficient 3 -> 2; N5 mass 4 pi -> 3 pi), each fails exactly its
+  predicted 5 theorems. Regressions (`drv1_a3_regress.out`): sympy Laplacian, mpmath mass, Poisson for a radial bump
+  inside and outside, far-field r u -> -G M: ALL PASS.
+- Constants unchanged: kappa = 1/2, X = 5.41, L* POSTULATE-FITTED. Adopts nothing; changes no gate word.
+
 **Addendum A2 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A2.md`, origin fedeb9a3b6): SPINE PARTIAL.
 Rows S12b and S16 close as exact postulates; the five PROVED (PARTIAL) rows S2b, S10c-disc, S12d, S13d, S14b block
 SPINE COMPLETE, each on a named Mathlib gap or compiled numerics.**

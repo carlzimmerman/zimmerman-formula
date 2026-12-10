@@ -19,6 +19,11 @@ PNX1 patch (lane PNX1, `../PNX1_pn_from_action/PNX1_SPINE_PATCH.md`), applied he
 the G3 / G9 link columns and P13. Words and counts are unchanged; residuals narrow. The PNX1 theorems are in the separate
 Lean library `PNX1` (`../PNX1_pn_from_action/pnx1_axioms.out`: 12/12 standard).
 
+Addendum A3 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A3.md`, origin 562d0d9347) proved QUMOND's
+first solve on R^3 (the Newtonian potential: C^2, Poisson's equation everywhere, decay, uniqueness among decaying
+solutions) and the phantom source's continuity and bounds. S10c-disc stays PROVED (PARTIAL) with its residual
+narrowed to the second solve; counts unchanged; **SPINE PARTIAL**.
+
 ELV2 patch (lane ELV2, `../ELV2_3d_uniqueness/ELV2_SPINE_PATCH.md`), applied here: row S10c-disc cites the separate
 Lean library `ELV2` for uniqueness on boxes (Dirichlet data); its word and the counts are unchanged, its residual
 narrows. `../ELV2_3d_uniqueness/elv2_axioms.out` shows every ELV2 theorem clean.
@@ -30,7 +35,7 @@ by name (`ELV1.x`, `ELV1.FRW.x`), not copied; `drv1_elv1_axioms.out` (from `DRV1
 both libraries) shows every cited constant clean.
 
 Naming: `Module.name` (Law, Field, Scale, Phantom, Lensing, Solar, Cosmo, Health, PPN, Disc, Perturb, PNDerive,
-Scalar, Hierarchy) is the Lean constant `DRV1.name`; `G8b.x` is `DRV1.G8b.x`; `P14Screen.x`, `P16Joint.x` are
+Scalar, Hierarchy, Newton) is the Lean constant `DRV1.name`; `G8b.x` is `DRV1.G8b.x`; `P14Screen.x`, `P16Joint.x` are
 `DRV1.P14Screen.x`, `DRV1.P16Joint.x`;
 `FormB.x`, `StaticSphere.x` and `Background.x` are `DRV1.FormB.x` and so on.
 
@@ -68,7 +73,7 @@ Every theorem below depends only on `propext`, `Classical.choice`, `Quot.sound` 
 | S10a | phantom mass (nu - 1) M = M (sqrt(1/4 + 1/y) - 1/2) >= 0 | `Phantom.phantom_point`, `Phantom.phantom_point_nonneg` | PROVED | S4 |
 | S10b | spherical phantom density: d/dr[(nu - 1) M] = 4 pi r^2 rho_ph, rho_ph = rho((y nu)' - 1) + a0 y (nu - (y nu)')/(2 pi G r) | `Phantom.phantom_density`, `StaticSphere.phantom` | PROVED | S4, P3 |
 | S10c | rho >= 0 implies rho_ph >= 0 (spherical) | `Phantom.nuB_gt_ynuDeriv`, `Law.ynu_deriv_gt_one`, `Phantom.phantom_density_nonneg` | PROVED; the non-spherical (disc) case is row S10c-disc | S10b |
-| S10c-disc | (A1) the non-spherical field equation: (a) slab: g' = (nu g_N)' with g(0) = g_N(0) = 0 gives the law exactly at every height (G16's vertical field); (b) infinite cylinder: (R g)' = (R nu g_N)', regular on the axis, gives the law at every R != 0; (c) div[(nu - 1) g_N] = (nu - 1) div g_N + grad nu . g_N, rho_ph = (nu - 1) rho - grad nu . g_N/(4 pi G), and in vacuum rho_ph < 0 iff grad y . g_N < 0 (the disc phantom's sign condition); (d) QUMOND as an L^2 projection: g = P_K(nu g_N), <g, nu g_N> = norm(g)^2, norm(g) <= norm(nu g_N), Pythagoras with the curl part | `Disc.const_of_same_deriv`, `Disc.slab_exact`, `Disc.cylinder_exact`, `Disc.phantom_identity3`, `Disc.phantom_density3`, `Disc.phantom_negative_iff`, `Disc.qumond_projection`; uniqueness (ELV2): `ELV2.JB_strictMono`, `ELV2.weak_unique`, `ELV2.strong_is_weak_on`, `ELV2.formB_weak_unique`, `ELV2.formB_strong_unique`, `ELV2.poisson_unique`, `ELV2.stationary_unique` | **PROVED (PARTIAL: uniqueness PROVED on boxes with Dirichlet data (ELV2): form B's flux v -> mu(abs(v)/a0) v is strictly monotone, so the AQUAL / form B equation, each linear Poisson step of QUMOND, and the action's stationary points (ELV1 A1) have at most one C^1 solution with given rho and boundary values. Remaining: existence (direct method; Mathlib has no Sobolev spaces), uniqueness on all of R^3 with a condition at infinity and on non-box regions, and the identification of K with the L^2 gradient fields of R^3 (Mathlib has no Newtonian potential and no Helmholtz-Hodge decomposition of L^2(R^3)))** | S4, S14a (nu' < 0) |
+| S10c-disc | (A1) the non-spherical field equation: (a) slab: g' = (nu g_N)' with g(0) = g_N(0) = 0 gives the law exactly at every height (G16's vertical field); (b) infinite cylinder: (R g)' = (R nu g_N)', regular on the axis, gives the law at every R != 0; (c) div[(nu - 1) g_N] = (nu - 1) div g_N + grad nu . g_N, rho_ph = (nu - 1) rho - grad nu . g_N/(4 pi G), and in vacuum rho_ph < 0 iff grad y . g_N < 0 (the disc phantom's sign condition); (d) QUMOND as an L^2 projection: g = P_K(nu g_N), <g, nu g_N> = norm(g)^2, norm(g) <= norm(nu g_N), Pythagoras with the curl part | `Disc.const_of_same_deriv`, `Disc.slab_exact`, `Disc.cylinder_exact`, `Disc.phantom_identity3`, `Disc.phantom_density3`, `Disc.phantom_negative_iff`, `Disc.qumond_projection`; uniqueness (ELV2): `ELV2.JB_strictMono`, `ELV2.weak_unique`, `ELV2.strong_is_weak_on`, `ELV2.formB_weak_unique`, `ELV2.formB_strong_unique`, `ELV2.poisson_unique`, `ELV2.stationary_unique`; (A3) Newtonian potential on R^3: `Newton.kernel_locInt`, `Newton.newtonPot_contDiff`, `Newton.lap_convK`, `Newton.lap_kEps`, `Newton.mass_source`, `Newton.approx_identity`, `Newton.ibp_kEps`, `Newton.remove_reg`, `Newton.kernel_lap_identity`, `Newton.newton_poisson`, `Newton.harmonic_decay_zero`, `Newton.newtonPot_decay`, `Newton.poisson_unique_decaying`, `Newton.phantomV_continuous`, `Newton.phantomV_bound`, `Newton.phantomV_far` | **PROVED (PARTIAL: (A3) QUMOND's first solve is PROVED on all of R^3: for rho C^2 with compact support the Newtonian potential u = -G (1/abs(x)) * rho is C^2, satisfies Lap u = 4 pi G rho at every point, tends to 0 at infinity, and is the unique C^2 decaying solution (weak maximum principle). Uniqueness on boxes with Dirichlet data PROVED (ELV2). The phantom source field V = nu(abs(g_N)/a0) g_N is continuous on R^3 with abs(V) <= abs(g_N) + sqrt(a0 abs(g_N)) and abs(V) = O(1/r) far out (A3). Remaining: QUMOND's second solve, Lap phi = div V on R^3, because V is not compactly supported (decays only like 1/r) and is only Holder-1/2 at field nulls, so it needs the Helmholtz projection (Riesz transforms on L^p, p > 3) or a weighted-space solve, not in Mathlib; AQUAL existence (direct method; no Sobolev spaces); densities without compact support (an exponential disc))** | S4, S14a (nu' < 0) |
 | S11a | lensing = dynamics when Phi = Psi; the lensing mass is M + M_ph | `Lensing.lensing_equals_dynamics`, `Lensing.lensing_accel_is_law`, `Lensing.lensing_mass`, `StaticSphere.lensing` | PROVED | P12, S4 |
 | S11b | conformal factor cancels from Phi + Psi (MUT2 erratum E1); conformal rescaling keeps the null cone | `Lensing.conformal_linear`, `Lensing.conformal_cancel`, `Lensing.null_cone_conformal` | PROVED | algebra |
 | S12a | Solar System: (g - g_N)/g_N <= a0/g_N | `Solar.newton_relative` | PROVED | S5 |
@@ -112,7 +117,7 @@ omega_d/omega_b against X is information only.
 | G7 no dark-matter particle | PASSES / PASSES | structural: `FormB`, `Background` contain no particle field; the cold component enters only as X rho_b in P10 | - (definitional) |
 | G8 health H1-H3 | PASSES / PASSES (criterion A FAILS beside) | S14a (static law); (A1) S14b `kin_entries`, `sigma_eliminated`, `tensor_minkowski` (G8a), `g8b_one_cell` (G8b), `tau_advances`, `no_closed_chain`, `critA_outside_cone` (G8c) | (A2) the Minkowski scalar sector (`Scalar.scalar_healthy`) and G8b's chain (`G8b.H2N5.C1_chain`, `Cont_chain`) are on the spine; residual = G8b's continuum hypotheses; C5's non-FRW numerics |
 | G9 alpha1 = alpha2 = 0 | PASSES / PASSES | S12c `alpha1_clock`, `alpha2_zero_locus`; (PNX1) `PNX1.derived_zero_at_c14_zero` | AX1 leaf tilt number; FJ formulas no longer needed for alpha1, alpha2 (PNX1 derives them) |
-| G10 (G10a-d) rotation curves, RAR | FAILS / FAILS (G10c) | S4 `spherical_law`, S5, S6, S7 `btfr_limit`, S8 footings; S2b `ELV1.D3.formB_stationary3_iff` (the 3-D field equation behind the disc numerics is the action's); (A1) S10c-disc `cylinder_exact`, `qumond_projection`, `phantom_negative_iff` | 3-D disc existence; whole-space uniqueness (S10c-disc residual; box uniqueness ELV2). Graders QX8, RTG10, LAW2 (regression T0, T1 pass). SPARC, HUD, AGC 114905 data. |
+| G10 (G10a-d) rotation curves, RAR | FAILS / FAILS (G10c) | S4 `spherical_law`, S5, S6, S7 `btfr_limit`, S8 footings; S2b `ELV1.D3.formB_stationary3_iff` (the 3-D field equation behind the disc numerics is the action's); (A1) S10c-disc `cylinder_exact`, `qumond_projection`, `phantom_negative_iff` | (A3) the first QUMOND solve and decaying uniqueness PROVED (`Newton.newton_poisson`); remaining: the second solve (S10c-disc residual). Graders QX8, RTG10, LAW2 (regression T0, T1 pass). SPARC, HUD, AGC 114905 data. |
 | G11 (G11a) galaxy-galaxy lensing | FAILS / FAILS | S11a `lensing_mass`, S10a `phantom_point` (PD1 regression T4), S15; (A1) S10c-disc `phantom_density3` | Rule 6 layout is the postulate P16 (A2: `P16Joint.lensing_inside`, `total_slow`); KiDS data; FBR1 grader |
 | G12 DR4 Milky Way curve | PASSES / PASSES | S4-S8; (A1) S10c-disc `qumond_projection` | Non-spherical MW model (S10c-disc residual); DR4 data; LFL1 |
 | G13 (G13a) outer cluster shear | FAILS / FAILS | S11a `lensing_mass`, S11b `conformal_cancel` (MUT2 erratum), S15 `counted_once` | ZN4/RTG13 shear model; cluster data |
@@ -125,11 +130,12 @@ omega_d/omega_b against X is information only.
   R^3 (C^1 for the weak form); unbounded domains; existence.
 - (ii) the non-spherical field equation: DERIVED from the action (ELV1 A1/A2, any bounded open region, nulls
   included). Its solution for discs: slab, cylinder, projection form PROVED (A1); uniqueness on boxes PROVED (ELV2).
-  A2 did not prove 3-D existence: Mathlib has no Newtonian potential on R^n, no mean-value property or Liouville
-  theorem for harmonic functions on R^n (only on the complex plane) and no Green's identities on R^3, and a
-  self-contained proof (convolution with 1/abs(x), differentiation under a singular integral) did not fit the lane.
-  Residual (S10c-disc): existence, whole-space uniqueness with a condition at infinity, non-box regions, the
-  Helmholtz identification; the record does these numerically.
+  (A3) QUMOND's first solve PROVED on R^3: the Newtonian potential of a C^2 compactly supported density is C^2,
+  solves Lap u = 4 pi G rho everywhere, decays, and is the unique decaying C^2 solution (`Newton.newton_poisson`,
+  `Newton.poisson_unique_decaying`; Mathlib's convolution calculus, polar integration and integration by parts, a
+  regularized kernel and a weak maximum principle). Residual (S10c-disc): the second solve Lap phi = div V
+  (V = nu(abs(g_N)/a0) g_N continuous, O(1/r), Holder-1/2 at nulls: needs the Helmholtz projection / Riesz transforms,
+  not in Mathlib), AQUAL existence, densities without compact support.
 - (iii) S9: CLOSED in its scope. a0 enters only on FRW, so the FRW Bianchi identity (ELV1) is all the step uses; the
   general-spacetime identity is not claimed (no Levi-Civita / Riemann tensor of a general metric in Mathlib).
 - (iv) S12d: the PN field equations are now DERIVED from the static density in Lean (A2 `PNDerive`); residual = the

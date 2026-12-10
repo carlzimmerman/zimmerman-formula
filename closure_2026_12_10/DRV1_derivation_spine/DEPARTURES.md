@@ -108,3 +108,15 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
   expressions of the quadratic density whose fluxes are written in the docstring; the flux derivation itself is not
   a Lean variation (named in the residual).
 
+## A3
+
+- **A3-D1. ELV1 patch 3.** The request to apply it arrived after A2 had already applied it (origin d2fc0220ee, A2-D6);
+  A3 re-checked the cited ELV1 constants (38 of 38 clean in `drv1_elv1_axioms.out`) and made no separate commit.
+- **A3-D2. The Laplacian.** `lap3` is the sum of second derivatives along the three axis lines (equal to the sum of
+  D_v D_v with Frechet derivatives, `lap3_eq`), not Mathlib's `InnerProductSpace.laplacian`; the two are not linked
+  in Lean.
+- **A3-D3. A second MUTATE twin (N5).** Added in the script with its prediction before the first run, as section 4
+  allows.
+- **A3-D4. Script docstring.** The first run of `drv1_a3_mutate.py` carried a leftover copy of A2's docstring
+  (harness code unchanged); it was removed and the script re-run; both runs MATCH.
+
