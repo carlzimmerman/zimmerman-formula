@@ -1,7 +1,29 @@
-# CLN1 kit: a closing note on form B's gate table (state of 2026-12-09, version 3.1)
+# CLN1 kit: a closing note on form B's gate table (state of 2026-12-09, version 3.2)
 
 Title: "A Closed Gate Table for a Dark-Energy-Scaled Acceleration Law: Ten Passes, Five Named Fails, Two Undecided, and
 the Data That Decide Them". Carl, 2026-12-09: "okay commit this work and write a paper on it".
+
+- **Version 3.2 (BUILD ONLY, NOT PUBLISHED; Carl: "GO fetch the remaining data acknowledgements for CLN1"):** the
+  Acknowledgements section now covers every other public dataset the note's lanes used. Each provider's statement or
+  citation request was copied verbatim from its official page on 2026-12-09 into `DATA_ACKNOWLEDGEMENTS.md` (source URL
+  per section; no data fetched) and enters the note as a fact. New audit check A10: every quoted statement, read afresh
+  from the two acknowledgement files at the pin, is in the PDF text (layout differences only). Pin origin `b307d142fc`.
+  Words and tally unchanged (10 / 5 / 2).
+
+  | Dataset | Lanes in the note | Statement in the note |
+  |---|---|---|
+  | KiDS-1000 gold, KiDS-Legacy shear, KiDS DR4 bright sample | KLG1, KLC1, RAW11, earlier G11a / G13a lanes | KiDS DR4 and Legacy statements, citation paragraphs (`KIDS_ACKNOWLEDGEMENTS.md`) |
+  | Gaia DR4 | RAW2, registered G2 / G15 rows | ESA/DPAC statement and the DR4 citation request |
+  | eROSITA-DE DR1 (eRASS1 events, cluster catalogue) | RAW13, RAW13b, ZN4 | eROSITA statement (live page 503; the record's 2026-11-10 verbatim copy); Merloni 2024, Bulbul 2024 |
+  | NRAO VLA archive, project 17A-210 | RAW_CUBE (AGC 114905) | NRAO statement and the project code |
+  | DESI Legacy Imaging Surveys DR10 | RAW10 images | Legacy Surveys scientific acknowledgement |
+  | NED | RAW10 (ALFALFA spectra served by NED) | NED statement |
+  | ALFALFA alpha.100 | RAW10, RAW_CUBE flux, HUD rows | Haynes et al. 2018, catalogue title |
+  | SPARC | G10a / G10b, RAW10 symmetry set, SMR1, BPL1 | SPARC citation request; Lelli, McGaugh & Schombert 2016 |
+  | IRSA DUST (SFD 1998, Schlafly & Finkbeiner 2011) | RAW10 extinction | IRSA's source sentence; no IRSA statement found (ack pages 404) |
+  | AtomDB 3.1.3 / APEC | RAW13b (D7) | none quoted: atomdb.org unreachable on 2026-12-09 |
+  | X-COP gas profiles | RAW13 symmetry row | none: published profiles, no acknowledgement page |
+  | FRIDA HI profiles; Donlon et al. 2025 pulsar catalogue | FRD1, DPS1 | cited in the references (unchanged) |
 
 - **Version 3.1 (BUILD ONLY, NOT PUBLISHED; Carl: "Add it first"):** adds an Acknowledgements section with the KiDS
   statements and the citation paragraphs the survey requires, read as facts from `KIDS_ACKNOWLEDGEMENTS.md` (copied

@@ -65,6 +65,7 @@ HIPR = "closure_2026_12_09/HIP1_hi_test_preregistration_DRAFT/HIP1_record.json"
 HIPM = "closure_2026_12_09/HIP1_hi_test_preregistration_DRAFT/HIP1_zenodo_metadata.json"
 DA2 = "closure_2026_12_08/CARLS_DECISION_2026-12-09d_PRX1_A2_ADOPTED_RULE_EC.md"
 KIDS = "closure_2026_12_09/CLN1_closure_note_DRAFT/KIDS_ACKNOWLEDGEMENTS.md"
+DACK = "closure_2026_12_09/CLN1_closure_note_DRAFT/DATA_ACKNOWLEDGEMENTS.md"
 
 ROWS = ("G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G10c", "G11", "G11a", "G12", "G13", "G13a", "G14",
         "G15", "G16")
@@ -383,6 +384,17 @@ RXW = [
     ("kids_leg_ack", KIDS, r"^LEGACY STATEMENT: (.+)$", 1),
     ("kids_leg_cite", KIDS, r"^LEGACY CITATION: (.+)$", 1),
     ("kids_bright", KIDS, r"^BRIGHT INSTRUCTION: (.+)$", 1),
+    # v3.2: the other data providers' statements, copied verbatim into DATA_ACKNOWLEDGEMENTS.md (read 2026-12-09)
+    ("gaia_ack", DACK, r"^GAIA STATEMENT: (.+)$", 1),
+    ("gaia_cite", DACK, r"^GAIA CITE INSTRUCTION: (.+)$", 1),
+    ("ero_ack", DACK, r"^EROSITA STATEMENT: (.+)$", 1),
+    ("nrao_ack", DACK, r"^NRAO STATEMENT: (.+)$", 1),
+    ("nrao_proj", DACK, r"public VLA project (\d\dA-\d{3});", 1),
+    ("leg_ack", DACK, r"^LEGACY SURVEYS STATEMENT: (.+)$", 1),
+    ("ned_ack", DACK, r"^NED STATEMENT: (.+)$", 1),
+    ("alf_title", DACK, r"^ALFALFA CATALOGUE TITLE: (.+)$", 1),
+    ("sparc_ask", DACK, r"^SPARC INSTRUCTION: (.+)$", 1),
+    ("dust_src", DACK, r"^IRSA DUST SOURCES: (.+)$", 1),
     ("sr_screen", CAP, r"\*\*SR_SCREEN \S (no <=3-parameter screen)\.\*\*", 1),
 ]
 

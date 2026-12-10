@@ -53,7 +53,7 @@ LANES = {
                                          "HLD1_holdout_survivor_test/RESULT.md", "RAW13b_g13a_slope_and_emissivity/RESULT.md",
                                          "RAW13b_g13a_slope_and_emissivity/DEPARTURES.md"]),
 }
-KIT = ["README_FOR_READERS.md", "KIDS_ACKNOWLEDGEMENTS.md", "CLN1_sources.py", "CLN1_pin.txt", "CLN1_facts.json", MAC, TEX, "CLN1_build.py", "CLN1_audit.py"]
+KIT = ["README_FOR_READERS.md", "KIDS_ACKNOWLEDGEMENTS.md", "DATA_ACKNOWLEDGEMENTS.md", "CLN1_sources.py", "CLN1_pin.txt", "CLN1_facts.json", MAC, TEX, "CLN1_build.py", "CLN1_audit.py"]
 ARCHIVED = KIT + [pre + n for pre, (_, ns) in LANES.items() for n in ns]
 
 
@@ -92,7 +92,8 @@ def build_zip():
 TOK = [("->", r"\ensuremath{\to}"), ("<=", r"\ensuremath{\le}"), (">=", r"\ensuremath{\ge}"), ("+-", r"\ensuremath{\pm}"), ("±", r"\ensuremath{\pm}"),
        ("–", "--"), ("−", "-"), ("<", r"\ensuremath{<}"), (">", r"\ensuremath{>}"), ("|", r"\ensuremath{|}"), ("&", r"\&"), ("%", r"\%"),
        ("$", r"\$"), ("#", r"\#"), ("_", r"\_"), ("{", r"\{"), ("}", r"\}"), ("~", r"\ensuremath{\sim}"), ("^", r"\^{}"), ("\\", r"\textbackslash{}"),
-       ("\u00f6", r"\"{o}"), ("\u039b", r"\ensuremath{\Lambda}")]
+       ("\u00f6", r"\"{o}"), ("\u039b", r"\ensuremath{\Lambda}"),
+       ("\u00fc", r"\"{u}"), ("\u00e4", r"\"{a}"), ("\u2014", "---"), ("\u2019", "'"), ("\u201c", "``"), ("\u201d", "''")]
 TOKRX = re.compile("|".join(re.escape(a) for a, _ in TOK)); TOKMAP = dict(TOK)
 
 
@@ -107,6 +108,7 @@ def esc(s):
     s = s.replace("+-", "\x05")                                                      # plus-minus before the minus rules
     s = re.sub(r"\^(-?\d+)", lambda m: "\x06" + m.group(1) + "\x07", s)                 # s^-2 -> s^{-2}
     s = re.sub(r"(\d)e-(\d+)", lambda m: m.group(1) + "\x00" + m.group(2) + "\x01", s)   # 1.9e-34 -> 1.9 x 10^-34
+    s = re.sub(r"\b([A-Z]+\d+)-(?=\d+[A-Z])", "\\1\x04", s)                      # grant ids (DE-AC02-05CH11231) keep their hyphens
     s = re.sub(r"(?<=\d)-(?=\d)", "\x02", s)                                         # ranges 1-7 -> en dash
     s = re.sub(r"(?<![\w.])-(?=\d)", "\x03", s)                                       # leading minus
     out = TOKRX.sub(lambda m: TOKMAP[m.group(0)], s)

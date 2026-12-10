@@ -10,9 +10,11 @@
  A7 the words of the table (the seventeen row words, the tally, the new lanes' words) are in the PDF text;
  A8 every commit hash typed in the .tex exists and is an ancestor of the pin; the title's counts equal the tally;
  A9 every number typed in the Zenodo description equals its fact, written as the note writes it.
+ A10 every acknowledgement statement quoted in the note (KIDS_ACKNOWLEDGEMENTS.md, DATA_ACKNOWLEDGEMENTS.md, read at the pin) is in
+     the PDF text, compared after removing layout only (line breaks, hyphenation, page numbers, ligatures, quote and dash glyphs).
   --twin: copies the facts, changes one value, and checks A1 catches it (exit 0 if caught).
 Writes CLN1_audit.out (or CLN1_audit_twin.out). Reads no network. Adopts nothing."""
-import json, os, re, shutil, subprocess, sys, tempfile, zipfile
+import unicodedata, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 TEX = os.path.join(HERE, "CLN1_closure_note_2026.tex"); PDF = TEX[:-4] + ".pdf"
@@ -56,6 +58,7 @@ ALLOW = [
     (r"\$\^[a-c\\dagger\\ddagger]+\$", "table notes"),
     (r"\b[Vv]ersions? [123]\b", "version label of this note"),
     (r"\b(?:waves? \d(?:--\d)?)\b", "names of swarm waves"),
+    (r"(?:et al\.\\ \(?|Vallenari |Schombert )(?:19|20)\d\d\b", "author-year citations of the data papers (Acknowledgements)"),
 ]
 
 
@@ -148,6 +151,27 @@ def main():
     strayd = [n for n in nums if n not in known and n.lstrip("+") not in known]
     P(f"A9 description: phrases vs facts {'PASS' if not a9 else 'FAIL ' + str(a9)}; numbers not in any fact: {strayd or 'none'}")
     ok &= not a9 and not strayd
+    # A10: every acknowledgement statement quoted in the note, read afresh from the record files at the pin, is in the PDF text
+    ACK = {"closure_2026_12_09/CLN1_closure_note_DRAFT/KIDS_ACKNOWLEDGEMENTS.md":
+               ["DR4 STATEMENT", "KIDS-1000 CITATION", "LEGACY STATEMENT", "LEGACY CITATION", "BRIGHT INSTRUCTION"],
+           "closure_2026_12_09/CLN1_closure_note_DRAFT/DATA_ACKNOWLEDGEMENTS.md":
+               ["GAIA STATEMENT", "GAIA CITE INSTRUCTION", "EROSITA STATEMENT", "NRAO STATEMENT", "LEGACY SURVEYS STATEMENT",
+                "NED STATEMENT", "ALFALFA CATALOGUE TITLE", "SPARC INSTRUCTION", "IRSA DUST SOURCES"]}
+    def canon(t):   # layout only: page numbers, line breaks, hyphenation, ligatures, typographic quotes and dashes
+        t = re.sub(r"(?m)^\s*\d+\s*$", "", t.replace("\f", "\n"))
+        t = unicodedata.normalize("NFKD", t)
+        t = "".join(c for c in t if not unicodedata.combining(c) and c != "\u00a8")
+        t = re.sub("[\u2018\u2019\u201c\u201d\"`]", "'", t)
+        return re.sub(r"[\s\-\u2010-\u2015\u2212]", "", t)
+    pdfc = canon(txt); a10 = []; nack = 0
+    for path, labels in ACK.items():
+        src = subprocess.run(["git", "-C", ROOT, "show", f"{pin}:{path}"], capture_output=True, text=True, check=True).stdout
+        for lab in labels:
+            m = re.findall(rf"^{re.escape(lab)}: (.+)$", src, re.M)
+            nack += 1
+            if len(m) != 1 or canon(m[0]) not in pdfc: a10.append(lab)
+    P(f"A10 {nack} acknowledgement statements from the record files at the pin found verbatim in the PDF text: {'PASS' if not a10 else 'FAIL ' + str(a10)}")
+    ok &= not a10
     P(f"\nAUDIT: {'PASS' if ok else 'FAIL'}")
     open(os.path.join(HERE, "CLN1_audit.out"), "w").write("\n".join(out) + "\n"); sys.exit(0 if ok else 1)
 

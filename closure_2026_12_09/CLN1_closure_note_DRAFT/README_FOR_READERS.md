@@ -1,4 +1,4 @@
-# CLN1: a closed gate table for a dark-energy-scaled acceleration law (version 3.1)
+# CLN1: a closed gate table for a dark-energy-scaled acceleration law (version 3.2)
 
 This archive holds everything behind the note:
 - **FRZ1_closure_sheet/**: the closure sheet (seventeen rows, one word each) and its Lean certificate.
@@ -18,7 +18,9 @@ This archive holds everything behind the note:
   the note and this archive reproducibly, and `CLN1_audit.py` checks facts, macros, typed numbers, commit hashes, build
   and hygiene.
 
-Third-party data (KiDS-Legacy shear, Donlon et al. 2025 pulsar catalogue, FRIDA HI profiles) are not redistributed.
+Third-party data (KiDS, Gaia DR4, eROSITA DR1, the VLA cube, Legacy Surveys DR10, ALFALFA and NED spectra, SPARC, IRSA DUST,
+AtomDB, Donlon et al. 2025 pulsar catalogue, FRIDA HI profiles) are not redistributed. KIDS_ACKNOWLEDGEMENTS.md and
+DATA_ACKNOWLEDGEMENTS.md hold the providers' statements, copied verbatim from their pages with source and date.
 
 AI-assisted research programme; not peer reviewed. kappa = 1/2 and the cold share 5.41 are FITTED. Footings (two a0
 values) are never pooled. This note adopts nothing and changes no gate word.
