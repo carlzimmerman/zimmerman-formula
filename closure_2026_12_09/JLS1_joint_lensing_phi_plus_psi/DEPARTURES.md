@@ -43,3 +43,51 @@ Written with the code, before any candidate number was seen. None of these moves
 4. **Seen before the grade.** While testing the G13a path (K0, K1 and MUTATE, all passing exactly), one candidate
    number was printed: the (d2) unit response at r_s 0.3 Mpc, dU/base about 0.92 on G-OUT-M3. That puts the (d2)
    amplitude closing G13a near eps 0.3, as the by-hand guess said. Nothing was chosen from it.
+
+## D2: two control findings in the first grade attempt (written before any candidate word was read)
+
+The first grade run stopped on a code error (a scalar Z on zero-perturbation candidates, fixed by broadcasting) after
+printing the controls and the e2 feasibility summary only. Two controls flagged problems:
+
+1. **G13a linearity failed for (e2): 1.2e-6 / 2.4e-8 against 1e-9.** The cause is X2's `project_floor`, which G13a's
+   `dsig_M` uses. It interpolates log rho and floors rho <= 0 to 1e-300, so e2's deficit shell (a negative density)
+   was dropped, leaving the lobe alone. The slip and disformal kernels are not affected: their lensing density is a
+   Yukawa smoothing of a positive density, positive everywhere, and their linearity reads 0.0.
+   - **Fix:** the lobe and the deficit are projected separately as positive densities and subtracted. That is
+     MASTER_CHARGE's own route for its compensated shells.
+   - The 93 superseded G13a parts are kept, git-ignored, in `parts/superseded_floor/`. All e2 shapes were recomputed.
+   - The G11a harness interpolates rho linearly (`cyl_from_M3`), so it handles negative densities, and its linearity
+     reads <= 2.2e-13.
+2. **K3 failed by far: |Delta ESD| / model about 62 at the graded radii, against 1e-6.** A uniform density out to the
+   harness's 100 Mpc grid (and the neighbour term's shorter projected grids) is not a uniform sheet on those grids. The
+   frozen line ignored the finite projection boxes. That makes it a mis-specified control, not a physical signal.
+   **Per section 5, (e1)'s word is NOT EVALUABLE.** The analytic statement (a static w < 0 component is uniform to
+   1e-5, so Delta Sigma = 0; the scalar's stress is <= 6e-6 per the audit) is printed as information only. K3 bears on
+   no other candidate: every other Delta M has compact support or tends to a constant enclosed mass.
+
+## D3: evaluability per candidate, information-only prints, and the residual e2 nonlinearity (written before RESULT)
+
+1. **Evaluability is decided per candidate, from the controls that bear on its rows.** Section 5 says a failed control
+   makes "the affected row" NOT EVALUABLE. The first grade script read that globally, so one control failure (e2's G13a
+   linearity, or K3) would have blanked every candidate, including form B, whose K0 reproduction is exact.
+   - The rule now applied: K0, K1, MUTATE and K2 bear on every candidate. Linearity is taken per family (d2 kernel, e2
+     shells) and per row (G11a, G13a). K3 bears on (e1) only.
+   - Result: (e2) and (f) are NOT EVALUABLE by the letter, because e2's G13a linearity fails. (e1) is NOT EVALUABLE
+     because K3 fails. (a), (b), (c), (d1) and (d2) are evaluable.
+   - The Lean certificate takes each point's own control flag (`pt["evaluable"]`), so NOT EVALUABLE certifies as word 0.
+2. **e2's G13a linearity after the D2 fix still reads 1.2e-6 / 1.6e-8 against 1e-9.** The rest comes from log
+   interpolation at the sharp shell edges inside `project_floor`, applied now to two positive shells. This is a fraction
+   of a percent of the response. The word follows the letter: NOT EVALUABLE. What the number says is printed beside as
+   "substance", never as the word.
+3. **Information-only prints added after the frozen text, none of which changes a word:**
+   - the (c) table: the D needed to close G13a against D_max, with the photon-GW Shapiro delay;
+   - for (d2), the smallest eps closing G13a and its CMB-lensing sigma;
+   - for (e2), the shapes with the smallest |Z_out| inside feasibility, with G13a computed directly and unscaled, as a
+     check on the unit-response sum;
+   - rule 6 accounting: the region charge moved inside r_ta per 5.41 M_b;
+   - the auditor's pair-weighted regrade at each best point.
+4. **The best-point rule (the maximum of the two distances to the line) can pick A = 0 or eps = 0.** That happens when
+   G11a's distance dominates and nothing moves it. Both the word and the card are read at that best point. The
+   smallest-|Z_out| point is information only.
+5. **(f) cards: G4, G8 and G9 are NOT GRADED only when eps > 0.** Those rows have no covariant action for the slip
+   envelope. At eps = 0, (f) is (e2), and the rows carry over from the base.

@@ -196,6 +196,17 @@ def g13_resp(cand):
         Gg = m13.GLOB[hk]; Wm, Pz, S1 = Gg["Wm"], Gg["Pz"], Gg["S1"]
         U = np.empty((len(m13.IDS), 8))
         for a, i in enumerate(m13.IDS):
+            if cand["type"] == "redis":
+                # D2: X2's project_floor interpolates log rho and floors rho <= 0, so a deficit cannot be projected as a
+                # negative density. Lobe and deficit are projected separately as positive densities and subtracted
+                # (MASTER_CHARGE's route for its compensated shells).
+                rw = info[hk][a]; r1, r2, rc = shape_radii(cand["shape"], rw["rta"]); amp = cand["A"] * CHG * rw["Mb"] * m13.MSUN
+                rg = m13.RG
+                lob = amp * np.clip((rg ** 3 - r1 ** 3) / (r2 ** 3 - r1 ** 3), 0.0, 1.0)
+                dfc = amp * np.clip((rg ** 3 - r2 ** 3) / (rc ** 3 - r2 ** 3), 0.0, 1.0)
+                z_, o_ = float(m13.zc[i]), float(m13.off[i])
+                U[a] = m13.dsig_M(lob, o_, z_, hk) - m13.dsig_M(dfc, o_, z_, hk)
+                continue
             dM = g13_dM_L(m13, info, hk, a, cand)
             U[a] = m13.dsig_M(dM, float(m13.off[i]), float(m13.zc[i]), hk) if np.any(dM) else 0.0
         co = {}

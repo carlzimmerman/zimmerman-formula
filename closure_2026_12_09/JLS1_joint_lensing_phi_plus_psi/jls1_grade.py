@@ -112,11 +112,12 @@ def Zlin(hk, terms):
     return (c["meas"] - c["pred"] * ro) / c["s"], (cm["meas"] - cm["pred"] * rm) / cm["s"]
 
 # ======================================================== 5. linearity, K2, K3
-okL = True
+okL = True; LIN = {}
 for f in FOOTS:
     for t2, t1, k in (("lin_d2_rs0.5_x2", "d2_rs0.5", 2.0), ("lin_e2T_0.1_0.5_1.5_x2", "e2T_0.1_0.5_1.5", 2.0)):
         r2, _ = resp(t2, f); r1, _ = resp(t1, f); rel = float(np.max(np.abs(r2 - k * r1)) / np.max(np.abs(r2))); okL &= rel <= 1e-9
         hk = HK[f]; rel13 = abs(u13(t2, hk) - k * u13(t1, hk)) / abs(u13(t2, hk)); okL &= rel13 <= 1e-9
+        fam = "d2" if t1.startswith("d2") else "e2"; LIN[(fam, "g11")] = LIN.get((fam, "g11"), True) and rel <= 1e-9; LIN[(fam, "g13")] = LIN.get((fam, "g13"), True) and rel13 <= 1e-9
         P(f"linearity [{f}] {t1}: G11a max rel {rel:.1e}, G13a rel {rel13:.1e}")
 RES["controls"]["linearity"] = bool(okL)
 okK2 = True
@@ -140,7 +141,14 @@ for f in FOOTS:
     an = 1e12 * RR ** 2 / (2 * 100.0) / 1e12
     P(f"K3 uniform sheet [{f}]: max |Delta ESD| / model at graded radii {rel:.2e} (line 1e-6); truncated-sphere rho R^2/(2L) at 1 Mpc {np.interp(1.0, RR, an):.3e}, got {np.interp(1.0, RR, r3[:NR]) / max(1e-300, sum(float(np.sum(NS['BINS'][0]['h'][t][0])) for t in (0, 1))):.3e} Msun/pc^2 per unit weight")
 RES["controls"]["K3"] = bool(okK3); RES["controls"]["K3_detail"] = k3
-CTRL = ok0 and okK1 and okMU and okL and okK2
+CTRL = ok0 and okK1 and okMU and okK2
+# section 5: a failed control makes the words of the AFFECTED row NOT EVALUABLE (per candidate family)
+def evaluable(name):
+    if not CTRL: return False
+    if name.startswith("e1"): return bool(okK3)
+    fams = [x for x in ("d2", "e2") if (x == "d2" and name.startswith(("c_", "d1", "d2", "f_"))) or (x == "e2" and name.startswith(("e2", "f_")))]
+    return all(LIN[(x, "g11")] and LIN[(x, "g13")] for x in fams)
+P("per-family linearity: " + ", ".join(f"{a} {b} {'PASS' if v else 'FAIL'}" for (a, b), v in LIN.items()))
 
 # ======================================================== 6. shared physics numbers
 MPC = 3.0856775814913673e22; MSUN = 1.98847e30; Gn = 6.67430e-11; cc = 299792458.0
@@ -185,6 +193,7 @@ def evaluate(f, terms_g11, terms_g13, amps):
     """amps (npts, k); terms lists of tags aligned with amps columns. Returns arrays."""
     Rs = [resp(t, f)[0] for t in terms_g11]; o = Fast(V0[f], Rs).grade(amps)
     zo, zm = Zlin(HK[f], [(amps[:, k], t) for k, t in enumerate(terms_g13)])
+    npt = len(amps); zo = np.broadcast_to(np.asarray(zo, float), (npt,)).copy(); zm = np.broadcast_to(np.asarray(zm, float), (npt,)).copy()
     o["Zout"] = zo; o["Zmid"] = zm; o["g13pass"] = np.abs(zo) <= 2; o["d13"] = np.abs(zo) / 2
     o["npass"] = o["pass"].astype(int) + o["g13pass"].astype(int); o["dist"] = np.maximum(o["d11"], o["d13"])
     return o
@@ -220,10 +229,10 @@ for f in FOOTS:
 
 CAND = {}
 def report(name, f, o, i, extra, rec):
-    w = word(o, i, rec, Z0[HK[f]]["out"]) if CTRL else "NOT EVALUABLE"
-    pt = card_point(o, i); pt.update(extra); pt["word"] = w
+    ws = word(o, i, rec, Z0[HK[f]]["out"]); ev = evaluable(name); w = ws if ev else "NOT EVALUABLE"
+    pt = card_point(o, i); pt.update(extra); pt["word"] = w; pt["word_substance"] = ws; pt["evaluable"] = ev
     CAND.setdefault(name, {})[f] = pt
-    P(f"  [{name} | {f}] {w} at {json.dumps(extra)}")
+    P(f"  [{name} | {f}] {w}{'' if ev else '   (in substance: ' + ws + ')'} at {json.dumps(extra)}")
     P(f"     G11a {gtxt(pt['g11'])}")
     P(f"     G13a Z_out {pt['Zout']:+.3f} (line |Z|<=2), Z_mid {pt['Zmid']:+.3f}")
     return pt
@@ -237,6 +246,11 @@ for f in FOOTS:
     rows = []
     for rs in R.RS:
         e = EPSC[f][rs]; o = evaluate(f, [f"d2_rs{rs:g}"], [f"d2_rs{rs:g}"], np.array([[e]])); rows.append((rs, e, o))
+    for rs_, e_, o_ in rows:
+        zz, _ = Zlin(HK[f], [(EPS, f"d2_rs{rs_:g}")]); ok_ = np.abs(zz) <= 2
+        nd = float(2 * EPS[np.argmax(ok_)]) if ok_.any() else None
+        P(f"     r_s {rs_:g}: D_max {2 * e_:.2e} (kbar {KBAR[f][rs_]:.3e}); D needed for G13a " + (f"{nd:.3f} = {nd / (2 * e_):.1e} x D_max, photon-GW Shapiro through the Milky Way {shapiro_extra(nd / 2, rs_) / 86400:.0f} days vs 1.74 s" if nd else "none with D <= 2"))
+        RES["info"].setdefault("c_table", {}).setdefault(f, {})[f"rs{rs_:g}"] = dict(D_max=2 * e_, D_needed=nd, shapiro_days=(shapiro_extra(nd / 2, rs_) / 86400 if nd else None))
     i_best = max(range(len(rows)), key=lambda k: abs(rows[k][2]["G1M"]["logA"][0] - REC[f]["groups"]["G1M"]["logA"]) + abs(rows[k][2]["Zout"][0] - Z0[HK[f]]["out"]))
     rs, e, o = rows[i_best]
     report("c_disformal", f, o, 0, dict(rs_Mpc=rs, D_max=2 * e, kbar=KBAR[f][rs]), REC[f])
@@ -262,6 +276,13 @@ for f in FOOTS:
         o = evaluate(f, [f"d2_rs{rs:g}"], [f"d2_rs{rs:g}"], EPS[:, None]); i = best_of(o); allr.append((o["npass"][i], -o["dist"][i], rs, i, o))
         P(f"     r_s {rs:g}: best eps {EPS[i]:.3f}, npass {o['npass'][i]}, G1M {o['G1M']['logA'][i]:+.3f}, G3M {o['G3M']['logA'][i]:+.3f}, Z_out {o['Zout'][i]:+.2f}; "
           f"first eps closing G13a {EPS[np.argmax(o['g13pass'])] if o['g13pass'].any() else None}")
+    mins = []
+    for rs_ in R.RS:
+        zz, _ = Zlin(HK[f], [(EPS, f"d2_rs{rs_:g}")]); ok_ = np.abs(zz) <= 2
+        if ok_.any():
+            e_ = float(EPS[np.argmax(ok_)]); el_ = e_ * (1 / rs_) ** 2 / (0.05 ** 2 + (1 / rs_) ** 2); mins.append((e_, rs_, el_))
+    e_, rs_, el_ = min(mins); P(f"     info: smallest eps closing G13a {e_:.3f} at r_s {rs_:g}; its CMB-lensing amplitude 1 + {el_:.3f} against 0.993 +- 0.024 = {(1 + el_ - 0.993) / 0.024:.1f} sigma (line 2)")
+    RES["info"].setdefault("d2_min_eps", {})[f] = dict(eps=e_, rs=rs_, eps_lin=el_, cmb_sigma=(1 + el_ - 0.993) / 0.024)
     allr.sort(key=lambda x: (x[0], x[1]), reverse=True); _, _, rs, i, o = allr[0]
     report("d2_slip_envelope", f, o, i, dict(rs_Mpc=rs, eps=float(EPS[i])), REC[f])
     # information: the auditor's regrade along the same family
@@ -274,9 +295,21 @@ for f in FOOTS:
 P("\n==== (e1) cold-sector pressure / stress: a uniform sheet (K3) and the audit's <= 6e-6")
 for f in FOOTS:
     o = evaluate(f, [], [], np.zeros((1, 0)))
-    report("e1_cold_stress", f, o, 0, dict(note="static w<0 component is uniform to 1e-5 -> Delta Sigma 0; scalar stress <= 6e-6 (audit)", K3_max_rel=k3[f]), REC[f])
+    pt = report("e1_cold_stress", f, o, 0, dict(note="static w<0 component is uniform to 1e-5 -> Delta Sigma 0; scalar stress <= 6e-6 (audit)", K3_max_rel=k3[f]), REC[f])
+    if not okK3: pt["word"] = "NOT EVALUABLE"; pt["word_note"] = "K3 failed (D2); in substance DOES NOT MOVE (information)"; P(f"     -> NOT EVALUABLE (K3 failed, D2); information: DOES NOT MOVE")
 
 P("\n==== (e2) cold redistribution: per shape A in [0, A_max]")
+ZMIN = {}
+def rule6_frac(sh, rta):
+    """Net cold charge moved INTO the region r < r_ta, per unit of 5.41 M_b (0 = rule 6's region budget kept)."""
+    r1, r2, rc = C.shape_radii(sh, rta); return float(C.redistribution(np.array([rta]), r1, r2, rc)[0])
+def g13_direct(terms):
+    """G13a without amplitude scaling: each term's response computed at its own amplitude, then summed."""
+    cos = [C.g13_resp(cd) for cd in terms]; out = {}
+    for hk in m13.HK:
+        c = m13.ZN4[hk]["G-OUT-M3"]; base = cos[0][hk]["outer"][0]; du = sum(co[hk]["outer"][1] for co in cos)
+        out[hk] = (c["meas"] - c["pred"] * (1 + du / base)) / c["s"]
+    return out
 def agrid(am):
     g = list(np.linspace(0, am, 201)) if np.isfinite(am) else []
     if (not np.isfinite(am)) or am > 3: g += list(np.linspace(0, 3.0, 201))
@@ -284,20 +317,30 @@ def agrid(am):
 for f in FOOTS:
     allr = []
     for s, t in zip(SH, TAGS_E2):
-        A = agrid(AMAX[f][t]); o = evaluate(f, [t], [t], A[:, None]); i = best_of(o); allr.append((o["npass"][i], -o["dist"][i], t, float(A[i]), i, o, s))
+        A = agrid(AMAX[f][t]); A = A[A <= AMAX[f][t] + 1e-12]; o = evaluate(f, [t], [t], A[:, None]); i = best_of(o); allr.append((o["npass"][i], -o["dist"][i], t, float(A[i]), i, o, s))
+        j = int(np.argmin(np.abs(o["Zout"]))); ZMIN.setdefault(f, []).append((abs(float(o["Zout"][j])), t, float(A[j]), pick(o, j), float(o["Zout"][j]), float(o["Zmid"][j]), s))
     allr.sort(key=lambda x: (x[0], x[1]), reverse=True)
     for k in range(5):
         npz, nd, t, a, i, o, s = allr[k]
         P(f"     #{k + 1} {t} A {a:.4f} (A_max {AMAX[f][t]:.3g}): npass {npz}, G1M {o['G1M']['logA'][i]:+.3f}, G3M {o['G3M']['logA'][i]:+.3f}, chi2 {o['chi2'][i]:.1f}, Z_out {o['Zout'][i]:+.2f}")
     _, _, t, a, i, o, s = allr[0]
-    rule6 = "consistent" if (s["key"] == "T" and s["xc"] <= 1.0) else "BROKEN (cold drawn from beyond r_ta into the region)" if s["key"] == "T" else "per-object budget not keyed to r_ta (key L)"
-    report("e2_cold_redistribution", f, o, i, dict(shape=s, A=a, A_max=AMAX[f][t], rule6=rule6), REC[f])
+    r6 = [rule6_frac(s, rta_of(f, lg)) * a for lg in (10.5, 11.0)]
+    rule6 = "consistent" if max(abs(x) for x in r6) < 1e-9 else f"BROKEN for galaxies: region charge raised by {r6[0]:+.3f} / {r6[1]:+.3f} x 5.41 M_b (log M_b 10.5 / 11.0)"
+    pt = report("e2_cold_redistribution", f, o, i, dict(shape=s, A=a, A_max=AMAX[f][t], rule6=rule6), REC[f])
+    pt["Zout_direct"] = g13_direct([dict(type="redis", A=a, shape=s)])[HK[f]] if a > 0 else pt["Zout"]; P(f"     G13a direct (unscaled): Z_out {pt['Zout_direct']:+.4f}; rule 6: {rule6}")
     # best rule-6-consistent shape (key T, xc <= 1)
     cons = [x for x in allr if x[6]["key"] == "T" and x[6]["xc"] <= 1.0]
     if cons:
         _, _, t, a, i, o, s = cons[0]
         report("e2_cold_redistribution_rule6_consistent", f, o, i, dict(shape=s, A=a, A_max=AMAX[f][t], rule6="consistent"), REC[f])
     n13 = sum(1 for x in allr if x[0] >= 1); P(f"     shapes reaching at least one pass: {n13} of {len(allr)}")
+    zm = sorted(ZMIN[f], key=lambda x: x[0])[:3]
+    for zz, t_, a_, g_, zo_, zmid_, s_ in zm:
+        dz = g13_direct([dict(type="redis", A=a_, shape=s_)])[HK[f]]
+        r6 = [rule6_frac(s_, rta_of(f, lg)) * a_ for lg in (10.5, 11.0)] + [rule6_frac(s_, float(np.median([r["rta"] for r in info13[HK[f]]]))) * a_]
+        P(f"     info (smallest |Z_out| inside feasibility): {t_} A {a_:.4f}: Z_out {zo_:+.3f} (direct, unscaled {dz:+.3f}), Z_mid {zmid_:+.3f}; G11a G1M {g_['groups']['G1M']['logA']:+.3f} G3M {g_['groups']['G3M']['logA']:+.3f}; "
+          f"region charge moved into r < r_ta per 5.41 M_b: log M_b 10.5 {r6[0]:+.3f}, 11.0 {r6[1]:+.3f}, median cluster {r6[2]:+.3f}")
+    RES["info"].setdefault("e2_min_Zout", {})[f] = [dict(tag=t_, A=a_, Zout=zo_, Zmid=zmid_, g11=g_) for zz, t_, a_, g_, zo_, zmid_, s_ in zm]
 
 P("\n==== (f) d2 + e2, one parameter set")
 EP2 = np.round(np.arange(0, 1.0001, 0.02), 4)
@@ -311,7 +354,11 @@ for f in FOOTS:
             k = (o["npass"][i], -o["dist"][i])
             if best is None or k > best[0]: best = (k, rs, s, t, float(amps[i, 0]), float(amps[i, 1]), i, o)
     _, rs, s, t, e, a, i, o = best
-    report("f_combined", f, o, i, dict(rs_Mpc=rs, eps=e, shape=s, A=a, A_max=AMAX[f][t]), REC[f])
+    r6 = [rule6_frac(s, rta_of(f, lg)) * a for lg in (10.5, 11.0)]
+    rule6 = "consistent" if max(abs(x) for x in r6) < 1e-9 else f"BROKEN for galaxies: region charge raised by {r6[0]:+.3f} / {r6[1]:+.3f} x 5.41 M_b (log M_b 10.5 / 11.0)"
+    pt = report("f_combined", f, o, i, dict(rs_Mpc=rs, eps=e, shape=s, A=a, A_max=AMAX[f][t], rule6=rule6), REC[f])
+    terms = [dict(type="redis", A=a, shape=s)] + ([dict(type="slip", eps=e, rs=rs)] if e > 0 else [])
+    pt["Zout_direct"] = g13_direct(terms)[HK[f]]; P(f"     G13a direct (unscaled): Z_out {pt['Zout_direct']:+.4f}; rule 6: {rule6}")
 P(f"search done [{time.time() - T0:.0f} s]")
 
 # ======================================================== 8. side rows at each best point
@@ -351,7 +398,7 @@ def side(name, f, pt):
     else:
         out["G10a"] = dict(word="PASSES (Delta M_phi = 0: unchanged identically)"); out["G2_Pal4"] = dict(word="unchanged (Delta M_phi = 0)")
     out["G7"] = "PASSES (no particle dark matter added)"
-    if name in ("d2_slip_envelope", "f_combined"): out["G0a_G4_G8_G9"] = "NOT GRADED (no covariant action for the slip envelope)"
+    if name == "d2_slip_envelope" or (name == "f_combined" and pt.get("eps", 0) > 0): out["G0a_G4_G8_G9"] = "NOT GRADED (no covariant action for the slip envelope)"
     elif name == "c_disformal": out["G0a_G4_G8_G9"] = "G4 PASSES at D_max (cosmological branch bounded at 1e-15); others carried"
     else: out["G0a_G4_G8_G9"] = "carried from the base"
     return out
@@ -383,7 +430,7 @@ def card(name, pt, base="formB"):
     if "G1_G3" in sd and sd["G1_G3"]["word"] == "FAILS": c["G1"] = c["G3"] = "FAILS"
     if "G10a" in sd and sd["G10a"]["word"].startswith("NOT GRADED"): c["G10"] = "FAILS"     # G10 already FAILS (G10c); stays FAILS
     if "G2_Pal4" in sd and "NOT GRADED" in sd["G2_Pal4"]["word"]: c["G6"] = "NOT GRADED"
-    if name in ("d2_slip_envelope", "f_combined"):
+    if name == "d2_slip_envelope" or (name == "f_combined" and pt.get("eps", 0) > 0):
         for r in ("G4", "G8", "G9"): c[r] = "NOT GRADED"
     t = [sum(1 for v in c.values() if v == w) for w in ("PASSES", "FAILS", "NOT DECIDED", "NOT GRADED")]
     return c, t
@@ -392,7 +439,7 @@ for name, per in CAND.items():
     for f, pt in per.items():
         c, t = card(name, pt); cM, tM = card(name, pt, "MUT1")
         pt["card_formB"] = dict(rows=c, tally=t); pt["card_MUT1"] = dict(rows=cM, tally=tM)
-        P(f"  {name:42s} [{f:9s}] {pt['word']:60s} on form B {t[0]}/{t[1]}/{t[2]}/{t[3]}; on MUT1's member {tM[0]}/{tM[1]}/{tM[2]}/{tM[3]}")
+        P(f"  {name:42s} [{f:9s}] {pt['word']:22s} | substance: {pt['word_substance']:40s} on form B {t[0]}/{t[1]}/{t[2]}/{t[3]}; on MUT1's member {tM[0]}/{tM[1]}/{tM[2]}/{tM[3]}")
 RES["candidates"] = CAND; RES["AMAX"] = AMAX; RES["EPS_c"] = EPSC; RES["KBAR"] = KBAR
 RES["controls"]["all_required"] = bool(CTRL)
 RES["log"] = LOG; RES["seconds"] = round(time.time() - T0, 1)

@@ -21,7 +21,6 @@ def lean(mutate):
          "  else if anyB (m.map bigD) || bigZ dz then 4 else 5",
          "def cnt (k : Nat) : List Nat → Nat | [] => 0 | x :: t => (if x = k then 1 else 0) + cnt k t",
          "def tally (c : List Nat) : List Nat := [cnt 0 c, cnt 1 c, cnt 2 c, cnt 3 c]"]
-    ctl = bool(R["controls"]["all_required"]); L.append(f"def ctl : Bool := {'true' if ctl else 'false'}")
     rec = R["record"]; thms = []; first = True
     for k, (name, per) in enumerate(R["candidates"].items()):
         for f in FOOTS:
@@ -29,7 +28,8 @@ def lean(mutate):
             m = [round(1e6 * (pt["g11"]["groups"][g]["logA"] - rec["g11"][f]["groups"][g]["logA"])) for g in GR]
             dz = round(1e6 * (pt["Zout"] - rec["g13"][hk]["out"])); nm = f"c{k}_{f}"
             L.append(f"def m_{nm} : List Int := {m}")
-            thms.append(f"word ctl {'true' if pt['g11']['row_pass'] else 'false'} {'true' if pt['g13_pass'] else 'false'} m_{nm} ({dz}) = {code(pt['word'])}")
+            ctl = 'true' if pt["evaluable"] else 'false'  # per point: the controls bearing on this candidate's rows (D3)
+            thms.append(f"word {ctl} {'true' if pt['g11']['row_pass'] else 'false'} {'true' if pt['g13_pass'] else 'false'} m_{nm} ({dz}) = {code(pt['word'])}")
             rows = [RW[v] for v in pt["card_formB"]["rows"].values()]; t = list(pt["card_formB"]["tally"])
             if mutate and first: t[0] += 1; first = False
             L.append(f"def card_{nm} : List Nat := {rows}")
