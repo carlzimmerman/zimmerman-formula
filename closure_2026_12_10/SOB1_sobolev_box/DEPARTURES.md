@@ -38,3 +38,21 @@
 - D10 (R1-T2/T3 statements). T2's test-function clause carries the continuity of psi and of d_i d_j psi as explicit
   arguments, because the L^2 classes in the statement need them. Both follow from C^2. T3 holds for every real s, with
   no s >= 0 hypothesis. Both are within the frozen statements.
+- D11 (R2-T1 hypotheses, weaker than frozen). The frozen T1 asked that every point within distance 2 h0 of supp eta
+  lie in an open W. The Lean statement (`Cut`) asks only that y + s e_l lie in W for y in supp eta and |s| <= 2|h|,
+  along the single direction l. It also allows W to be any subset of Q. Both hypotheses are implied by the frozen
+  ones, so the theorem proved is at least as strong.
+- D12 (R2-T2 form and route). "Grad a is in H^2_loc(W)" is stated per cut-off family `CutFam`:
+  - eta is C^1 with compact support, 0 <= eta <= 1, with a margin 2 h0 inside W in every coordinate direction.
+  - Each component and direction of Grad a has a weak derivative in L^2(R^d) against all C^1 tests supported in
+    {eta >= 1/2}, with an explicit bound.
+
+  Every point of the interior of W has such an eta, e.g. a ContDiffBump on a ball, but that existence step is not built
+  in Lean here. The route is duality (Hahn-Banach + Riesz in L^2(R^d), `riesz_weak`) rather than the weak-compactness
+  extraction the plan mentioned. The criteria do not fix the route.
+- D13 (R4-T1 form). The weak divergence identity is proved a.e. on the open set {eta > 1/2} of each cut-off family,
+  with rho zero-extended. The sign follows the weak form int <A, grad b> + <rho, b> = 0, giving
+  sum_l d_l A_l = rho. For form B this is div(mu grad u) = 4 pi G rho. The flux's weak derivatives come from its own
+  difference quotients (|D_h A(G)| <= Lambda |D_h G|), with no Lipschitz chain rule.
+- D14 (build record). `sob1_a2_r2r4_build.out` is a rebuild of SOB1 after the seven new modules' build traces were
+  removed. This forces their recompilation; the earlier modules are reused.

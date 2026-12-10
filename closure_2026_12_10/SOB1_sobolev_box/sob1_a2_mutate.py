@@ -31,7 +31,12 @@ def block(path, name):
 HDR = ("import SOB1\n\nopen MeasureTheory Real Set\n\nnamespace SOB1\n\nnamespace Box\n\n"
        "variable {n : ℕ} (B : Box n)\n\n")
 FTR = "\nend Box\n\nend SOB1\n"
+HDR_CUT = ("import SOB1\n\nopen MeasureTheory Real Set Filter Topology\n\nnamespace SOB1\n\nnamespace Box\n\n"
+           "variable {n : ℕ} {B : Box n}\n\nnamespace Cut\n\nvariable (C : Cut B)\n\n")
+FTR_CUT = "\nend Cut\n\nend Box\n\nend SOB1\n"
 TWINS = [
+    dict(tag="MLAM", path="SOB1/NirBound.lean", name="nirenberg_bound", count=1,
+         old="(hlam : 0 < lam)", new="(hlam : 0 ≤ lam)", hdr=HDR_CUT, ftr=FTR_CUT),
     dict(tag="MT", path="SOB1/Poisson.lean", name="miranda_talenti", count=1,
          old="‖B.D2 f i j‖ ^ 2 = ‖f‖ ^ 2 := by",
          new="‖B.D2 f i j‖ ^ 2 = ∑' k, B.lam k * (inner ℝ (B.phiL k) (B.U (B.poissonSol f))) ^ 2 := by"),
@@ -48,7 +53,7 @@ for t in TWINS:
     res = {}
     for kind, body in (("control", b), ("mutant", b.replace(t["old"], t["new"]))):
         fn = os.path.join(HERE, f"sob1_a2_{t['tag'].lower()}_{kind}.lean")
-        open(fn, "w").write(HDR + body + FTR)
+        open(fn, "w").write(t.get("hdr", HDR) + body + t.get("ftr", FTR))
         r = subprocess.run(["lake", "env", "lean", fn], capture_output=True, text=True,
                            env=dict(os.environ, LEAN_NUM_THREADS="2"))
         res[kind] = r.returncode

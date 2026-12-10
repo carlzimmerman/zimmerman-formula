@@ -100,3 +100,35 @@ R1 PROVED and R1-T5 PROVED: the linear (Newtonian, mu = 1) Dirichlet problem on 
 
 `closure_2026_12_10/SOB1_sobolev_box/sob1_a2_r1_axioms.out`: 13/13 cited declarations use [propext, Classical.choice,
 Quot.sound]. The import graph is unchanged: no DRV1 module imports SOB1.
+
+## Addendum A2, stages R2-R4 (criteria 143194cf2b; for DRV1 to apply; not applied by SOB1)
+
+Words: R2 PROVED; R3 PROVED (PARTIAL: R3-H); R4 PROVED (a.e. strong form; PARTIAL: R4-H). Counts unchanged:
+26 PROVED, 2 POSTULATE, 1 FITTED, 5 OPEN.
+
+### Main table, row S2b
+
+- Add to modules: `SOB1/H1c, Flux, DQ, NirBase, Nirenberg, NirBound, H2loc`.
+- Add to theorems:
+  - `SOB1.Box.H1c_mem`, `SOB1.Box.Cut.nirenberg_bound`, `SOB1.Box.H2_loc`, `SOB1.eps_flux`;
+  - `SOB1.formB_mon_delta`, `SOB1.formB_Df`, `SOB1.Box.formB_H2_loc_off_nulls`;
+  - `SOB1.Box.flux_H1_loc`, `SOB1.Box.strong_EL_ae`, `SOB1.Box.formB_strong_EL_ae`.
+- Word: PROVED (PARTIAL: regularity at field nulls (R3-H) and beyond a.e. (R4-H); domains other than boxes).
+- Append:
+> (SOB1 A2 R2-R4) Interior regularity of the AQUAL box minimiser off field nulls. Take an interior region with
+> |grad u| >= delta > 0 a.e. There u is in H^2_loc, with Nirenberg's bound and the explicit constant at
+> lambda = mu(delta/a0)/(4 pi G), Lambda = 2/(4 pi G). The flux mu(|grad u|/a0) grad u is in H^1_loc, and
+> div(mu(|grad u|/a0) grad u) = 4 pi G rho holds almost everywhere. Residuals:
+> - R3-H: a lower bound on |grad u| near the scorecard radii is assumed, not derived.
+> - R4-H: C^{1,alpha} / C^2 (De Giorgi-Nash-Moser; Uhlenbeck / DiBenedetto / Lieberman).
+
+### A9 final table, row S2b (stays OPEN)
+
+- Residual text unchanged in substance. R-C1 (a C^1 representative) is not proved; it is the content of R4-H.
+- Add: "off field nulls (|grad u| >= delta, R3-H assumed), the box minimiser is H^2_loc and satisfies the field
+  equation a.e. (SOB1 A2 R2-R4)".
+
+### Axioms
+
+`closure_2026_12_10/SOB1_sobolev_box/sob1_a2_axioms.out`: 18/18 cited declarations use [propext, Classical.choice,
+Quot.sound]. The import graph is unchanged: no DRV1 module imports SOB1.

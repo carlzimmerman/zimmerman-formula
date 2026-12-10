@@ -14,3 +14,10 @@ import SOB1.TestMem
 import SOB1.Poisson
 import SOB1.PoissonC2
 import SOB1.Lattice
+import SOB1.H1c
+import SOB1.Flux
+import SOB1.DQ
+import SOB1.NirBase
+import SOB1.Nirenberg
+import SOB1.NirBound
+import SOB1.H2loc
