@@ -184,3 +184,16 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
 - **A8-D3. Coarse test grid.** R3's 16 % difference between HLZ1's default and the variational lattice is on a 16 x 12
   stretched grid chosen for the complex-step gradient's cost, not on a production grid. It is reported, not graded.
 
+## A9
+
+- **A9-D1 (R1).** A8's R1 stays FAIL at its frozen 1e-12 line. Two new checks were added in A9's frozen criteria:
+  R1n-a with a float64 conditioning tolerance 2.9e-12 (10 x the stated floor 2.87e-13); A8's value 1.05e-12 was
+  known when it was set, so it is not blind. R1n-b (mpmath equation identity at 1e-12) was blind. Both pass.
+- **A9-D2 (R3n).** R3n FAILED as frozen: `camb.symbolic.newtonian_gauge` returned Delta_c and v_c unchanged (the
+  CDM / synchronous frame, v_c = 0). R3n2 was frozen after a diagnostic that printed raw variable values (not
+  residuals); it uses `make_frame_invariant(..., 'Newtonian')` and FAILED at 2.0e-2. The post-hoc localisation in
+  eta is labelled post-hoc and changes no word.
+- **A9-D3 (S12c, S9 re-read).** S12c cites PNX1's sympy for alpha1, alpha2 and the literature formula for c_T; it is
+  kept PROVED as graded before A9 (its Lean content is the PPN algebra; the sympy is a check). Flagged: under a strict
+  reading of A9 section 1 it would be OPEN; the count would then be 25 / 6.
+

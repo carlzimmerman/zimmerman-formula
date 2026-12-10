@@ -1,4 +1,26 @@
-# DRV1 result: SPINE PARTIAL. kappa, X and L* are POSTULATE-FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A9). kappa, X and L* are FITTED
+
+**Addendum A9 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A9.md`, origin caee3c3eb9; amendment
+`FROZEN_CRITERIA_A9_AMENDMENT_R3n2.md`, origin 9f5ddf2f0c): SPINE CLOSED: NO. SPINE COMPLETE: NO.** One word per
+row (final table in SPINE.md): 26 PROVED, 0 PROVED-DISCRETE, 0 COMPLETE-WITH-NUMERICS, 2 POSTULATE (P14, P16),
+1 FITTED (L*), 5 OPEN with named residuals (S2b, S10c-disc, S12d, S13d, S14b).
+- R1 (A8) stays FAIL as frozen (1.05e-12 vs 1e-12). R1n-a (float64 conditioning line 2.9e-12, not blind): PASS.
+  R1n-b (mpmath equation identity, blind): HLZ1's no_transverse residual map = -4 pi G dE/du to 6.3e-14: PASS;
+  twin (default transverse map) 2.1: FAILS as predicted (`drv1_a9_r1n.out`).
+- S10c-disc stays OPEN: the one variational solver mode is not used for any scorecard AQUAL row and is anisotropic
+  (HLZ1's M2: K0a 10 % off); the production solvers are non-variational. Radial case closed exactly: the radial
+  lattice equals the continuum law at its faces (Lean `DRV1.CL.radial_lattice_law`; R2n mpmath 2e-30; twin with
+  midpoint cell masses 6.9 %: FAILS as predicted; `drv1_a9_radial.out`).
+- S13d stays OPEN: R3n FAILED as frozen (the API returned synchronous variables); R3n2 FAILED (CAMB 1.6.6 Newtonian
+  cold-sector Euler residual 2.0e-2 vs 1e-3; continuity 1.5e-5; the Euler spike sits at k eta 15-80 and falls
+  below 1e-5 for eta >= 1000 Mpc: post-hoc `drv1_a9_camb_posthoc.out`, cause not confirmed). P17 not named.
+- S2b, S12d, S14b: residuals named (continuum existence/regularity; sympy covariant variation + held clock NOT
+  DERIVABLE; Sobolev / Friedrichs / KM1 sympy).
+- Lean: DRV1/Closure.lean, 2 theorems; 349/349 on standard axioms; MUTATE control + M1 MATCH (`drv1_a9_mutate.out`).
+  Build peak RSS 2.9 GB.
+- Next residual with the most reach: a consistent variational AQUAL solver (cell / element gradient; A8's Lean
+  covers it) and the regrade of the G10a / G16 AQUAL rows.
+
 
 **Addendum A8 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A8.md`, origin 2d47089dd5): DISCRETE AQUAL
 PROVED; SPINE PARTIAL. Form B's lattice AQUAL functional has exactly one minimiser, and it satisfies the lattice

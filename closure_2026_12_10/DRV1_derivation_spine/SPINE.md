@@ -19,6 +19,12 @@ PNX1 patch (lane PNX1, `../PNX1_pn_from_action/PNX1_SPINE_PATCH.md`), applied he
 the G3 / G9 link columns and P13. Words and counts are unchanged; residuals narrow. The PNX1 theorems are in the separate
 Lean library `PNX1` (`../PNX1_pn_from_action/pnx1_axioms.out`: 12/12 standard).
 
+Addendum A9 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A9.md`, origin caee3c3eb9; amendment R3n2,
+origin 9f5ddf2f0c) is the closure pass: one word per row (final table at the end of this file). **SPINE CLOSED: NO;
+SPINE COMPLETE: NO**: 26 PROVED, 2 POSTULATE, 1 FITTED, 5 OPEN (S2b, S10c-disc, S12d, S13d, S14b), each OPEN row
+with its residual named. Module `DRV1/Closure.lean` (namespace `DRV1.CL`): the radial lattice equals the continuum
+law exactly at its faces.
+
 Addendum A8 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A8.md`, origin 2d47089dd5) attacked AQUAL
 existence by the direct method, discrete first (`DRV1/Lattice.lean`). **DISCRETE AQUAL PROVED**: form B's lattice
 functional sum_k w_k F(|G_k u + g_k|^2) + <c, u> has exactly one minimiser under the discrete Dirichlet Poincare
@@ -71,7 +77,7 @@ by name (`ELV1.x`, `ELV1.FRW.x`), not copied; `drv1_elv1_axioms.out` (from `DRV1
 both libraries) shows every cited constant clean.
 
 Naming: `Module.name` (Law, Field, Scale, Phantom, Lensing, Solar, Cosmo, Health, PPN, Disc, Perturb, PNDerive,
-Scalar, Hierarchy, Newton, Split, Solve2, Assemble; `BP.x` is `DRV1.BP.x`; `LAT.x` is `DRV1.LAT.x`) is the Lean constant `DRV1.name`; `G8b.x` is `DRV1.G8b.x`; `P14Screen.x`, `P16Joint.x` are
+Scalar, Hierarchy, Newton, Split, Solve2, Assemble; `BP.x` is `DRV1.BP.x`; `LAT.x` is `DRV1.LAT.x`; `CL.x` is `DRV1.CL.x`) is the Lean constant `DRV1.name`; `G8b.x` is `DRV1.G8b.x`; `P14Screen.x`, `P16Joint.x` are
 `DRV1.P14Screen.x`, `DRV1.P16Joint.x`;
 `FormB.x`, `StaticSphere.x` and `Background.x` are `DRV1.FormB.x` and so on.
 
@@ -202,3 +208,68 @@ omega_d/omega_b against X is information only.
 
 (vii) and (viii) close as postulates. The five PARTIAL rows' residuals are all Mathlib gaps (PDE on R^3, Lorentzian
 curvature, Sobolev spaces and unbounded operators, infinite ODE hierarchies) or compiled numerics.
+
+## Final table (addendum A9, Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A9.md`, origin caee3c3eb9)
+
+Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
+
+| step | A9 word | Lean modules | residual (OPEN rows) |
+|---|---|---|---|
+| S1 | **PROVED** | DRV1/FormB, DRV1/Spine, DRV1/Background |  |
+| S2a | **PROVED** | DRV1/Law |  |
+| S2b | **OPEN** | ELV1, ELV1.D3, DRV1/Spine | continuum existence and regularity of the AQUAL field (H^1 with Dirichlet traces, Poincare, weak lower semicontinuity, Rellich); the stationarity <=> EL equivalence itself is proved for C^2 (weak form: C^1) fields |
+| S2c | **PROVED** | DRV1/Field |  |
+| S3 | **PROVED** | DRV1/Law |  |
+| S4 | **PROVED** | DRV1/Law, DRV1/Field, DRV1/Spine, ELV1 |  |
+| S5 | **PROVED** | DRV1/Law, DRV1/Spine |  |
+| S6 | **PROVED** | DRV1/Law, DRV1/Spine |  |
+| S7 | **PROVED** | DRV1/Scale, DRV1/FormB |  |
+| S8a | **PROVED** | DRV1/Scale |  |
+| S8b | **PROVED** | DRV1/Scale, DRV1/FormB |  |
+| S8c | **PROVED** | DRV1/Scale, DRV1/FormB |  |
+| S8d | **PROVED** | DRV1/Scale, DRV1/FormB |  |
+| S8e | **PROVED** | DRV1/Scale |  |
+| S9 | **PROVED** | DRV1/Scale, ELV1.FRW |  |
+| S10a | **PROVED** | DRV1/Phantom |  |
+| S10b | **PROVED** | DRV1/Phantom, DRV1/Spine |  |
+| S10c | **PROVED** | DRV1/Phantom, DRV1/Law |  |
+| S10c-disc | **OPEN** | DRV1/Disc, DRV1/ELV2, DRV1/Newton, DRV1/Split, DRV1/Solve2, DRV1/Assemble , DRV1/Closure | (i) no scorecard AQUAL row comes from a consistent variational lattice: QX4 / QX8, PSR1 and HLZ1's default mode are non-variational (A8 R3; A9 R1n-b-M), HLZ1's no_transverse mode is variational (A9 R1n-b: identity 6.3e-14) but anisotropic in 2-D / 3-D (HLZ1's own M2: K0a 10 % off); needs a consistent variational solver (A8's Lean covers any d) and the regrade of the AQUAL rows; (ii) the continuum limit (Gamma-convergence). Radial case: the lattice equals the continuum law exactly at its faces (`CL.radial_lattice_law`; R2n 2e-30) |
+| S11a | **PROVED** | DRV1/Lensing, DRV1/Spine |  |
+| S11b | **PROVED** | DRV1/Lensing |  |
+| S12a | **PROVED** | DRV1/Solar |  |
+| S12b | **POSTULATE (P14; its number L* FITTED)** | DRV1/Solar, DRV1/Rules |  |
+| S12c | **PROVED** | DRV1/Solar, PNX1 |  |
+| S12d | **OPEN** | DRV1/PPN, DRV1/PNDerive, PNX1 | the covariant variation is sympy (PNX1; Mathlib has no Lorentzian curvature of a general metric); the held clock against a moving source is NOT DERIVABLE (needs the P-sector khronon current, or a postulate named by Carl); items (b)-(d) and (f) of its row |
+| S13a | **PROVED** | DRV1/Cosmo, DRV1/Background |  |
+| S13b | **PROVED** | DRV1/Cosmo |  |
+| S13c | **PROVED** | DRV1/Cosmo, DRV1/Background |  |
+| S13d | **OPEN** | DRV1/Perturb, DRV1/Hierarchy | R3n FAILED as frozen (wrong API: synchronous variables); R3n2 FAILED (Euler residual 2.0e-2 against 1e-3, one spike per k at k eta 15-80, below 1e-5 for eta >= 1000 Mpc; consistent with CAMB's approximation switches, not confirmed); the photon / neutrino hierarchy and recombination would be P17 if a regression passed |
+| S14a | **PROVED** | DRV1/Law |  |
+| S14b | **OPEN** | DRV1/Health, DRV1/Scalar, DRV1/G8bChain | G8b's continuum hypotheses H-W, H-R, H-T (no Sobolev spaces with boundary conditions, closed forms or Friedrichs extension in Mathlib); the quadratic action's derivation is KM1's sympy; non-FRW backgrounds are C5's WKB numerics |
+| S15 | **PROVED** | DRV1/Cosmo, DRV1/FormB |  |
+| S16 | **POSTULATE (P16; v*(0), the R_3 fraction FITTED)** | DRV1/Cosmo, DRV1/Rules |  |
+| S17 | **FITTED (L*)** | DRV1/FormB |  |
+
+Counts (34 rows): PROVED 26, PROVED-DISCRETE 0, COMPLETE-WITH-NUMERICS 0, POSTULATE 2, FITTED 1, OPEN 5.
+
+**SPINE CLOSED: NO** (five OPEN rows: S2b, S10c-disc, S12d, S13d, S14b).
+**SPINE COMPLETE: NO.**
+
+All postulates in one place (POSTULATES.md; FITTED: P6 kappa = 1/2, P11 X = 5.41, P14's L*, P16's v*(0) and R_3
+fraction; P17 was not named because S13d's regression failed):
+- P1 | P-action: The static sector's Lagrangian is AQUAL with F(s) = s - 2 sqrt s + 2 log(1 + sqrt s). It is the same law as QX17B's W in Legendre form.
+- P2 | P-EL: The radial field equation is the action's Euler-Lagrange equation in divergence form: d/dr [r^2 mu(g/a0) g] = 4 pi G r^2 rho.
+- P3 | P-matter: Matter couples to the metric only. The baryons' Newtonian field obeys Gauss: g_N = G M / r^2 with M' = 4 pi r^2 rho.
+- P4 | P-regularity: r^2 (mu(g/a0) g - g_N) -> 0 at the centre.
+- P5 | P-tie: a0 is kappa times a monomial in (c, G, rho).
+- P6 | P-kappa: kappa = 1/2
+- P7 | P-footing: rho is rho_DE = Omega_L rho_crit (canonical) or rho_crit (alt).
+- P8 | P-Lambda: rho_Lambda has zero time derivative. This is the Bianchi identity's content when Lambda couples to no field (AZT1 P2).
+- P9 | P-charge: One conserved current (rules 2, 3): n' = -3 (a'/a) n on FRW.
+- P10 | P-Friedmann: H^2 = (8 pi G / 3)(rho_b + X rho_b + rho_L), with H = a'/a. The clock sector adds no stress on FRW.
+- P11 | P-share: X = 5.41 units of charge per unit of baryons
+- P12 | P-noslip, P-lensing: Phi = Psi (the traceless equation carries no scalar term). Light bends by grad(Phi + Psi) in the weak field.
+- P13 | P-aether: The Foster-Jacobson alpha1, alpha2 and Jacobson's c_T^2 = 1/(1 - c13) for Einstein-aether, under the clock's map c1 = K_B, c3 = -K_B, c4 = c14 - K_B.
+- P14 | P-screen: Newton inside a length L*, the law outside. The covariant key is not defined in the action (MUT2 erratum E2).
+- P15 | rule 5: Counted once: a hot system holds X times the baryons that fell into it.
+- P16 | rule 6: The joint: in systems slower than v*(z), the law's halo inside R_3 and the reference layout outside.
