@@ -1,4 +1,13 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A13). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A14). kappa, X and L* are FITTED
+
+**Addendum A14 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A14.md`, origin 88edf9acbc): SPINE CLOSED: NO.
+SPINE COMPLETE: NO.** No A9 count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN).
+- SOB1 A3 applied to S2b's residual. **Reading 1 (A9 words, the row word): S2b OPEN** (narrowed: R3-H discharged given
+  rho in H^1_0; on boxes C^1 modulo Lieberman 1991 Thm 1.7; non-box domains open). **Reading 2 (disclosed A14-only
+  word, outside the counts): S2b-box PROVED MODULO NAMED CLASSICAL THEOREM.** S14b unmoved (OPEN).
+- Form B's own flux with mu_K != 0 on boxes (`DRV1/FormBMass.lean`; 26 theorems, standard axioms, 0 sorry; MUTATE M1,
+  M2 fail): **PROVED (existence, mu_K^2 < lambda_1)**, with weak EL; above the window unbounded below (PROVED);
+  **UNIQUENESS FAILS (PROVED, witness rho = 0)**: for every mu_K > 0 the empty box's minimiser is a nonzero field +-u.
 
 **Addendum A13 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A13.md`, origin f848593438): SPINE CLOSED: NO.
 SPINE COMPLETE: NO.** No A9 count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). The mu_K != 0 static

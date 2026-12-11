@@ -223,7 +223,7 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 |---|---|---|---|
 | S1 | **PROVED** | DRV1/FormB, DRV1/Spine, DRV1/Background |  |
 | S2a | **PROVED** | DRV1/Law |  |
-| S2b | **OPEN** (A11, narrowed) | ELV1, ELV1.D3, DRV1/Spine, SOB1/Direct, Diag, Box, Space, Pointwise, Functional, Link, Complete, Bases, TestMem, Poisson, PoissonC2, Lattice, H1c, Flux, DQ, NirBase, Nirenberg, NirBound, H2loc | (SOB1 + A1 + A2) continuum AQUAL on boxes PROVED: exactly one minimiser in H^1_0(Q) for every box (`SOB1.Box.aqual_existsUnique`), weak EL (`aqual_weak_EL`), Poincare, Rellich, `test_mem_H10`; off field nulls (|grad u| >= delta, R3-H assumed) the minimiser is H^2_loc and solves the field equation a.e. (`formB_strong_EL_ae`); R-C1 closed for the linear (Newtonian) flux (`poisson_C2_of_sobolev`). Residual: R3-H (a lower bound on |grad u| near the scorecard radii, assumed not derived), R4-H (C^{1,alpha} / C^2 of the AQUAL minimiser; R-C1 is its content), domains other than boxes (R^3 included). These are mathematical residuals, not postulates, so the row stays OPEN under A9 |
+| S2b | **OPEN** (A11, narrowed) | ELV1, ELV1.D3, DRV1/Spine, SOB1/Direct, Diag, Box, Space, Pointwise, Functional, Link, Complete, Bases, TestMem, Poisson, PoissonC2, Lattice, H1c, Flux, DQ, NirBase, Nirenberg, NirBound, H2loc | (SOB1 + A1 + A2) continuum AQUAL on boxes PROVED: exactly one minimiser in H^1_0(Q) for every box (`SOB1.Box.aqual_existsUnique`), weak EL (`aqual_weak_EL`), Poincare, Rellich, `test_mem_H10`; off field nulls (|grad u| >= delta, R3-H assumed) the minimiser is H^2_loc and solves the field equation a.e. (`formB_strong_EL_ae`); R-C1 closed for the linear (Newtonian) flux (`poisson_C2_of_sobolev`). (A14, SOB1 A3 applied) R3-H DISCHARGED for the a.e. strong form given rho in H^1_0(Q) (`SOB1.Box.formB_strong_EL_ae_data`, co-coercive flux, nulls included); on boxes the minimiser has a C^1 representative on interior sets MODULO Lieberman 1991 Thm 1.7, carried as the Prop `SOB1.Box.LiebermanC1` (`formB_C1_of_lieberman`, `formB_classical_modulo_lieberman`; structure conditions proved, `formB_lieberman_structure`), data rho in H^1_0 and essentially bounded. Residual: domains other than boxes (R^3 included); on boxes, Lieberman's theorem itself. These are mathematical residuals, not postulates, so the row stays OPEN under A9 |
 | S2c | **PROVED** | DRV1/Field |  |
 | S3 | **PROVED** | DRV1/Law |  |
 | S4 | **PROVED** | DRV1/Law, DRV1/Field, DRV1/Spine, ELV1 |  |
@@ -440,3 +440,47 @@ Same words on both footings (canonical / alt mu_min differ by ~15 %). At the ado
 galaxy, group and cluster row lies outside even the linear window, by 5 to 9 dex; there the PROVED static rows hold
 only in the mu_K = 0 sector (A12's scope note), which FPC1 A5's premises force. Only at mu_K at or below RPS1's KiDS-host
 ceiling would every row sit inside, and there form B's own operator is still OPEN.
+
+## A14 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A14.md`, origin 88edf9acbc)
+
+Verdict: **no A9 count or word changes** (26 / 1 / 1 / 2 / 1 / 3 OPEN, S18 OPEN; SPINE CLOSED NO, COMPLETE NO).
+**Form B's own flux with mu_K != 0 on boxes: PROVED (existence, mu_K^2 < lambda_1); UNIQUENESS FAILS (PROVED, witness
+rho = 0).**
+
+**Item 1: SOB1 A3 (criteria 33bf06dd4d, result 9d1c299c03).**
+- Checked here (`drv1_a14_sob1a3_axioms.lean`, `.out`): the eight cited theorems use only `[propext, Classical.choice,
+  Quot.sound]`. `LiebermanC1` is a `def ... : Prop` and enters only as a hypothesis. `SOB1/Coco`, `NirFlux` and
+  `Lieberman` contain 0 sorry. The patch was applied to S2b's A9 final-table residual text (above).
+- **Reading 1 (A9's words; the row word): S2b OPEN.** An unproved classical theorem carried as a hypothesis is not
+  PROVED under A9. Non-box domains are not addressed. Residual narrowed: R3-H discharged (data rho in H^1_0); R4-H
+  reduced to Lieberman's theorem on boxes; non-box domains open.
+- **Reading 2 (new disclosed word, frozen in A14 only, not in the counts): S2b-box PROVED MODULO NAMED CLASSICAL
+  THEOREM** (Lieberman, Comm. PDE 16 (1991) 311-361, Thm 1.7). On a box, form B's AQUAL minimiser has a C^1
+  representative on every interior set and satisfies div(mu grad u) = 4 pi G rho a.e., for rho in H^1_0(Q) and
+  essentially bounded. S2b as a whole stays OPEN under both readings (non-box domains, R^3).
+- **S14b: unmoved (OPEN).** A3 proves regularity of the static minimiser. S14b's residual is G8b's H-W / H-R / H-T on
+  the graded spherical shell with a Neumann inner face over complex scalars. No A3 statement discharges any of them.
+
+**Item 2: form B with mu_K != 0 on SOB1's boxes (`DRV1/FormBMass.lean`, namespace `DRV1.FBM`).**
+26 theorems, each `[propext, Classical.choice, Quot.sound]` (`drv1_a14_axioms.out`), 0 sorry, peak RSS 3.2 GB, no
+lakefile edit. Energy E_m(a) = int c fB(|Grad a|/a0) - (m/2)||U a||^2 + <rho, U a> (`Em`; `Em_eq_Saq`: SOB1's AQUAL
+functional with g = 0, minus the mass term). Large-gradient modulus kappa_K = 2c/a0^2 (1/(4 pi G) for `formBCoef`).
+mu_K^2 = m/kappa_K.
+
+| item | Lean | A14 word |
+|---|---|---|
+| T1 direct method with a compact mass term (l^2, weights with finite sublevel sets) | `exists_min_mass`, `J_null` (W.J maps bounded, coordinatewise-null sequences to norm-null ones: finite head + tail <= R^2/M) | PROVED |
+| T2 existence, 0 <= m < kappa_K lambda_min (mu_K^2 < lambda_1) | `formB_mass_exists` (coercivity from fB(t) >= (1 - eps) t^2 - 1/eps, eps = (kappa_K - m/lambda_min)/(2 kappa_K)); `formB_mass_weak_EL`: int <K.Df(Grad u), Grad z> - m <U u, U z> + <rho, U z> = 0 | **PROVED (existence, mu_K^2 < lambda_1)** |
+| T3 above the window | `formB_mass_unbounded`: m > kappa_K lambda_min gives E_m unbounded below along the first sine mode (fB <= t^2); no minimiser | PROVED |
+| T4 uniqueness | `formB_mass_not_unique`: for every m > 0 and rho = 0, E_m never has exactly one minimiser. E_m is even (`Em_neg`), and fB(s) <= (2/3) s^3 (`fB_le_cube`) with dominated convergence (`Phi0_small`) gives E_m(t e1) < 0 = E_m(0) for small t, so every minimiser u is nonzero and -u is another | **UNIQUENESS FAILS (PROVED, witness rho = 0)** |
+| edge m = kappa_K lambda_min; non-box domains; uniqueness for rho != 0 | none | OPEN |
+
+MUTATE (predicted FAIL; both fail): M1 drops the window hypothesis from T2 (`assumption` fails); M2 claims exactly one
+minimiser at rho = 0 inside the window (`assumption` fails for the uniqueness clause).
+
+**What T4 means (information only).** With form B's own mu and any mu_K > 0, the empty box's static ground state is
+not phi = 0. mu -> 0 at a null makes the gradient energy cubic at small amplitude, so the -mu_K^2 phi^2 term wins and
+the minimiser is a nonzero field (two of them, +-u). The constant-mu (linear) problem of A13 has u = 0 as its unique
+empty-box minimiser inside the window. Form B's mu_K != 0 static sector is therefore not a small perturbation of the
+mu_K = 0 sector near nulls. This does not change any row: the PROVED static rows are the mu_K = 0 sector (A12 scope
+note), which FPC1 A5's premises force.

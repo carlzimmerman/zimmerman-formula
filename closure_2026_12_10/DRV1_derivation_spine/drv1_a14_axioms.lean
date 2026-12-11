@@ -1,0 +1,27 @@
+import DRV1.FormBMass
+#print axioms DRV1.FBM.Jsq_coord
+#print axioms DRV1.FBM.m_sq
+#print axioms DRV1.FBM.J_null
+#print axioms DRV1.FBM.exists_min_mass
+#print axioms DRV1.FBM.fB_ge_eps
+#print axioms DRV1.FBM.fB_le_cube
+#print axioms DRV1.FBM.Pf_ge_eps
+#print axioms DRV1.FBM.Pf_le_cube
+#print axioms DRV1.FBM.Pf_neg
+#print axioms DRV1.FBM.Pf_zero
+#print axioms DRV1.FBM.Phi0_lower_eps
+#print axioms DRV1.FBM.Phi0_upper
+#print axioms DRV1.FBM.Phi0_neg
+#print axioms DRV1.FBM.Phi0_zero
+#print axioms DRV1.FBM.Em_eq_Saq
+#print axioms DRV1.FBM.kap_pos
+#print axioms DRV1.FBM.Em_eq_Sm
+#print axioms DRV1.FBM.formB_mass_exists
+#print axioms DRV1.FBM.formB_mass_weak_EL
+#print axioms DRV1.FBM.Ue1_sq
+#print axioms DRV1.FBM.quad_unbounded
+#print axioms DRV1.FBM.formB_mass_unbounded
+#print axioms DRV1.FBM.Em_neg
+#print axioms DRV1.FBM.Em_zero
+#print axioms DRV1.FBM.Phi0_small
+#print axioms DRV1.FBM.formB_mass_not_unique

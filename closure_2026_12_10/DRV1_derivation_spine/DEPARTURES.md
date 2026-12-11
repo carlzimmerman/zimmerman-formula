@@ -258,3 +258,13 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
   No row is within a factor 10 of L_max at any mu_K on record, so another choice inside the graded ranges gives the
   same inside / outside words.
 
+## A14
+
+- **A14-D1 (T4 scope).** The frozen T4 named 0 < m < kappa_K lambda_min. The theorem `formB_mass_not_unique` holds for
+  every m > 0 (above the window there is no minimiser at all, so it holds vacuously there). The stronger statement is
+  reported as is.
+- **A14-D2 (M2 twin form).** M2 builds the existence part from T2 and leaves the uniqueness clause to `assumption`,
+  which fails. A twin cannot "prove the false statement", so the failing step is the uniqueness clause alone.
+- **A14-D3 (S2b text).** SOB1 A3's patch also proposed adding its modules and theorems to the main-table S2b row. Only
+  the A9 final-table residual text was replaced; the A3 theorems are cited there and in the A14 section.
+
