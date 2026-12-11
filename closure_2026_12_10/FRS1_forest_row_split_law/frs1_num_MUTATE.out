@@ -1,0 +1,33 @@
+FRS1 stage 1 numbers [MUTATE M1-M3: control output, not physics]. Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Inputs: L346 bins [1.1012, 1.3922, 1.7602, 2.2255, 2.8137, 3.5574] h/Mpc; k5 4.6199 h/Mpc; T2_53 0.9951884883; equal to X22's JSON: True
+X22 c_s,need (read from X22's results JSON): canonical 190.014170, alt 201.314528 km/s
+H1: X22's harness (flat LCDM Om 0.3137, no radiation, a_i 1e-3, both fluids delta = delta' = a_i, baryons free); k_h -> jeans with h = 0.674
+H2: CTS1's harness (SV5 load_growth: CLASS background h 0.6500, radiation, a_i 1/3401, baryons held until a = 1/1091); member k per Mpc = k_h x 0.674 (frozen member h); kJ(a) = k_c / a physical per Mpc; dust reference kJ = inf (jeans = 0)
+M1: baryon row of the split arm given the cold row's source (carrier share); KA3's 0.942 must move by > 0.01
+  KA3 port check (mu 0.3149 E-host, k 0.6500 per Mpc): |my J - QX7 solve_gen| 0.0e+00; |my S - CTS1 SOLVE_S_SRC| 0.0e+00
+  KA3 E-host mu 0.3149: T^2(1 h/Mpc, z 0) single 0.582 | split 0.932  (CTS1 0.582 | 0.942) -> DIFFERENT
+  KA3 E-host mu 1.0000: T^2(1 h/Mpc, z 0) single 0.951 | split 0.967  (CTS1 0.951 | 0.972) -> DIFFERENT
+  KA3 E-host mu 0.7650: T^2(1 h/Mpc, z 0) single 0.918 | split 0.957  (CTS1 0.918 | 0.963) -> DIFFERENT
+  M1: mutated split T^2(1 h/Mpc, z 0) at mu 0.3149 = 0.932267; unmutated 0.942435 (printed 0.942); moved 0.010169 against the unrounded value, 0.009733 against the printed 0.942; line > 0.01 on both (stricter reading) -> DOES NOT BITE
+M2: unit slip jeans = (k_h / k_c)^2 without h; KA4 must fail its tolerance
+  KA4 k_c = 100 h sqrt(1.5 Omega_c0)/190.0 = 0.223419 per Mpc, single-fluid via jeans (h used 1.0): R_sigma8 0.421265 (X22 p 0 canonical 0.5682); T^2(z 0) at k 0.1/1/10 0.3388 / 0.0000 / 0.0000 (0.612 / 0.000 / 0.000) -> FAIL
+  M2 -> BITES
+M3: split arm's 1/(1 + jeans) replaced by (1 - jeans); every member's class must equal the single-fluid arm's
+  M3 k_c 0.3: H1 A mutated-split FAIL / single FAIL; H1 B mutated-split FAIL / single FAIL; H2 A mutated-split FAIL / single FAIL; H2 B mutated-split FAIL / single FAIL
+  M3 k_c 0.5: H1 A mutated-split FAIL / single FAIL; H1 B mutated-split FAIL / single FAIL; H2 A mutated-split FAIL / single FAIL; H2 B mutated-split FAIL / single FAIL
+  M3 k_c 0.7: H1 A mutated-split FAIL / single FAIL; H1 B mutated-split FAIL / single FAIL; H2 A mutated-split FAIL / single FAIL; H2 B mutated-split FAIL / single FAIL
+  M3 k_c 1: H1 A mutated-split FAIL / single FAIL; H1 B mutated-split FAIL / single FAIL; H2 A mutated-split FAIL / single FAIL; H2 B mutated-split FAIL / single FAIL
+  M3 k_c 1.5: H1 A mutated-split FAIL / single FAIL; H1 B mutated-split FAIL / single FAIL; H2 A mutated-split FAIL / single FAIL; H2 B mutated-split FAIL / single FAIL
+  M3 k_c 2: H1 A mutated-split FAIL / single FAIL; H1 B mutated-split FAIL / single FAIL; H2 A mutated-split FAIL / single FAIL; H2 B mutated-split FAIL / single FAIL
+  M3 k_c 3: H1 A mutated-split FAIL / single FAIL; H1 B mutated-split FAIL / single FAIL; H2 A mutated-split FAIL / single FAIL; H2 B mutated-split FAIL / single FAIL
+  M3 k_c 4: H1 A mutated-split FAIL / single FAIL; H1 B mutated-split FAIL / single FAIL; H2 A mutated-split FAIL / single FAIL; H2 B mutated-split FAIL / single FAIL
+  M3 k_c 5.67: H1 A mutated-split FAIL / single FAIL; H1 B mutated-split FAIL / single FAIL; H2 A mutated-split FAIL / single FAIL; H2 B mutated-split FAIL / single FAIL
+  M3 k_c 8: H1 A mutated-split FAIL / single FAIL; H1 B mutated-split FAIL / single FAIL; H2 A mutated-split FAIL / single FAIL; H2 B mutated-split FAIL / single FAIL
+  M3 k_c 10: H1 A mutated-split FAIL / single FAIL; H1 B mutated-split FAIL / single FAIL; H2 A mutated-split FAIL / single FAIL; H2 B mutated-split FAIL / single FAIL
+  M3 k_c 14.2: H1 A mutated-split FAIL / single FAIL; H1 B mutated-split FAIL / single FAIL; H2 A mutated-split FAIL / single FAIL; H2 B mutated-split FAIL / single FAIL
+  M3 k_c 20: H1 A mutated-split FAIL / single FAIL; H1 B mutated-split UNDECIDED / single UNDECIDED; H2 A mutated-split FAIL / single FAIL; H2 B mutated-split FAIL / single FAIL
+  M3 k_c 30: H1 A mutated-split UNDECIDED / single UNDECIDED; H1 B mutated-split UNDECIDED / single UNDECIDED; H2 A mutated-split UNDECIDED / single UNDECIDED; H2 B mutated-split UNDECIDED / single UNDECIDED
+  M3 k_c 10000: H1 A mutated-split PASS / single PASS; H1 B mutated-split PASS / single PASS; H2 A mutated-split PASS / single PASS; H2 B mutated-split PASS / single PASS
+  M3 -> BITES (class differences 0)
+MUTATE: M1 DOES NOT BITE, M2 bites, M3 bites -> NOT ALL BITE
+LANE WORD (frs1.json stage-1 word 'FOREST ROW HOLDS AT MATTER LEVEL (split law)' combined with the mutations, frozen section 4): NOT EVALUABLE (a mutation does not bite)

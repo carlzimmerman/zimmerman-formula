@@ -1,0 +1,19 @@
+run_frs1: FRS1 stage-1 numbers, 2026-12-10. Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word.
+kappa = 1/2, 5.41 and L* FITTED. Commands run from this folder; python 3.13.9, numpy 1.26.4, scipy 1.14.1, classy (CTS1's harness).
+E = OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONHASHSEED=0 nice -n 15
+
+1. E python3 frs1.py                -> exit 0 (KA1-KA6 PASS; members graded; stage-1 word printed). 22 s wall.
+2. E python3 frs1.py                -> exit 0; frs1.out and frs1.json byte-identical to run 1 (cmp).
+3. E python3 frs1.py --mutate       -> exit 1 (M1 does not bite; M2, M3 bite). 7 s wall.
+   At this run M1 compared the mutated value only with the printed 0.942 (moved 0.009733 < 0.01).
+4. Edit (reading made explicit, disclosed under Departures in NUM_RESULT.md): M1 now prints the move against the unmutated
+   unrounded value (0.010169) and against the printed 0.942 (0.009733) and bites only if both exceed 0.01 (the stricter
+   reading). The M1 outcome (DOES NOT BITE) is the same as in run 3. Also: --mutate now reads frs1.json and prints the
+   lane word; the main run's word line now says that the lane word also needs M1-M3. No number, tolerance, member,
+   harness, gate or word was changed.
+5. E python3 frs1.py                -> exit 0 (rerun after the edit, numbers unchanged from run 1).
+6. E python3 frs1.py                -> exit 0; byte-identical to run 5 (cmp).
+7. E python3 frs1.py --mutate       -> exit 1 (M1 DOES NOT BITE; M2 BITES; M3 BITES, 0 class differences). 9 s wall.
+8. E python3 frs1.py --mutate       -> exit 1; frs1_num_MUTATE.out and .json byte-identical to run 7 (cmp).
+Bugs fixed: none in the numbers path (KA1-KA6 passed at the first run). Hygiene grep (home paths, names, banned words) on
+every file written: clean.
