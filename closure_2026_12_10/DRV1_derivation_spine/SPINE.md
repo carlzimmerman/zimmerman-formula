@@ -245,7 +245,7 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 | S12a | **PROVED** | DRV1/Solar |  |
 | S12b | **POSTULATE (P14, restated in A11; its number L* FITTED)**; flag RESOLVED by Carl's decision (2026-12-10): P14 stays POSTULATE as A9's words grade it; SKY1's PROVED (PARTIAL) relabel is not applied (`CARLS_DECISION_2026-12-10_P14_STAYS_POSTULATE.md`) | DRV1/Solar, DRV1/Rules, SKY1, BHS1 (Join, Motion) | graded by A9's rule in A11: (A) does not derive the step as the scorecard uses it. SKY1: the screen's linear kernel is Lean (`SKY1.lam_par`, `lam_perp`, `pole_iff`, `kernel_q0`), the nonlinear 3-D stiffened solve is numerics (QX17C, C6, D10, LSB1, SSG1), and inside L* the action gives g - g_N = G M / L*^2, not 0. BHS1 A1/A2: (A) admits P14's structure for every R as a weak solution, but the unique regular static clock is the held one (the law everywhere), and neither motion nor the cosmic clock forces R. The branch, the weak class and R = L* are selected, not derived. MUT2 erratum E2 dropped (SKY1). A12 (BHS1 A3, gamma_L kept): A2's weak free-radius shells exist only at gamma_L = 0; with gamma_L = K L*^2/2 > 0 they do not exist and (A)'s screen is the stiffened held clock (QX17C, LSB1; SKY1), not a join. So the A11 reason is corrected: P14 is not a selection among (A)'s solutions at the fitted L*; it is the scorecard's radius step standing in for the stiffened screen, which (A) gives only numerically (nonlinear 3-D) and with g - g_N = G M / L*^2 inside L*, not 0. Word unchanged (POSTULATE). The A11 cross-lane item (SKY1 vs BHS1 on gamma_L) is closed: BHS1 A3 keeps gamma_L and agrees with SKY1's placement |
 | S12c | **PROVED** | DRV1/Solar, PNX1 |  |
-| S12d | **OPEN** | DRV1/PPN, DRV1/PNDerive, PNX1, BHS1 | the covariant variation is sympy (PNX1; Mathlib has no Lorentzian curvature of a general metric); the held clock against a moving source is NOT DERIVABLE (needs the P-sector khronon current, or a postulate named by Carl; candidate P18 in this file, not adopted); items (b)-(d) and (f) of its row. BHS1 A1: the held clock is the unique regular static clock around a star (C = 0), so the held-clock premise is consistent with (A) in the static class, but the Newton-inside screen the solar-system numbers need is not (a held clock carries the a0 boost to the centre). BHS1 A2: the held clock is admitted wherever the clock stops relative to the body; where it stops is not set by (A). The 3-D moving case with shells is OPEN (BHS1) |
+| S12d | **OPEN** | DRV1/PPN, DRV1/PNDerive, PNX1, BHS1 | the covariant variation is sympy (PNX1; Mathlib has no Lorentzian curvature of a general metric); the held clock against a moving source is NOT DERIVABLE (A15, HCK1: P18 as written is INCONSISTENT for a source moving in the cosmic frame at every mu_K != 0; its unique consistent completion P18H, a holder with sigma = -rho_Q, gives linear GR; the static Helmholtz reading holds only for sources at rest, where Mars bounds mu_K <= 1.417e5 / Mpc in Lean) (needs the P-sector khronon current, or a postulate named by Carl; candidate P18 in this file, not adopted); items (b)-(d) and (f) of its row. BHS1 A1: the held clock is the unique regular static clock around a star (C = 0), so the held-clock premise is consistent with (A) in the static class, but the Newton-inside screen the solar-system numbers need is not (a held clock carries the a0 boost to the centre). BHS1 A2: the held clock is admitted wherever the clock stops relative to the body; where it stops is not set by (A). The 3-D moving case with shells is OPEN (BHS1) |
 | S13a | **PROVED** | DRV1/Cosmo, DRV1/Background |  |
 | S13b | **PROVED** | DRV1/Cosmo |  |
 | S13c | **PROVED** | DRV1/Cosmo, DRV1/Background |  |
@@ -255,7 +255,7 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 | S15 | **PROVED** | DRV1/Cosmo, DRV1/FormB |  |
 | S16 | **POSTULATE (P16; v*(0), the R_3 fraction FITTED)** | DRV1/Cosmo, DRV1/Rules | A11 note (BHS1 A2, information only): with q_c > 0, (A) joins a held law zone to the Hubble-flow clock at r_j >= 0.4^(1/3) r_0, r_0 = (GM/q_c)^(1/3), a free constant (Sun 111-122 pc, MW-like galaxy 0.44-0.48 Mpc); reverse orientation to P14; not forced, so P16 stays a postulate |
 | S17 | **FITTED (L*)** | DRV1/FormB |  |
-| S18 (A11, new) | **OPEN** | BHS1/Stealth, BHS1/Horizons, BHS1/FarZone | action (A)'s static spherical vacuum solution is Schwarzschild-de Sitter with the clock on Painleve-Gullstrand time (Q = 1, A = 0, P = 0, charge 0); no universal horizon; photon sphere 3M, shadow = Schwarzschild's (EHT CONSISTENT, PROVISIONAL bounds). Lean holds the algebra (`BHS1.hamiltonian`, `killing_horizon`, `shadow_b`); the reduced EL of (A) in A, B and the tilted clock is sympy (covariant re-check numeric), a CAS step with no named postulate: OPEN under A9. Open items: a static hole inside a law zone has no regular solution in (A) (junction forced to the horizon scale, held clock log-singular); non-static clocks untested A12 (BHS1 A3, origin c90c06371d): the reduction now keeps (A)'s stiffness term -gamma_L F(Pi) (Pi = D.P, gamma_L = K L*^2/2, P a field, F generic); on the stealth hole P = 0 so Pi = 0, and the only residual, -gamma_L F(0) r^2, a Lambda shift, vanishes for the raw and the blend F: Schwarzschild-de Sitter on the Painleve clock is exact for every gamma_L >= 0 (every L*); photon sphere, shadow (EHT CONSISTENT) and health (c_0 = 0) unchanged; Lean `BHS1.Stiff` (F'(0) = 0 for both forms, the Lambda shift, the interface steps), 50/50 standard axioms. Open items: A1's falling-core / held-law join still impossible with gamma_L > 0 (interface sign); A2's weak shells exist only at gamma_L = 0; with gamma_L > 0 the screen is the stiffened held clock (QX17C, LSB1), not a join; non-static clocks untested. Still a sympy reduction with no named postulate: OPEN, reason unchanged |
+| S18 (A11, new) | **OPEN** | BHS1/Stealth, BHS1/Horizons, BHS1/FarZone | action (A)'s static spherical vacuum solution is Schwarzschild-de Sitter with the clock on Painleve-Gullstrand time (Q = 1, A = 0, P = 0, charge 0); no universal horizon; photon sphere 3M, shadow = Schwarzschild's (EHT CONSISTENT, PROVISIONAL bounds). Lean holds the algebra (`BHS1.hamiltonian`, `killing_horizon`, `shadow_b`); the reduced EL of (A) in A, B and the tilted clock is sympy (covariant re-check numeric), a CAS step with no named postulate: OPEN under A9 (A15: superseded; the reduced EL is now Lean, BHS1 A4, and the OPEN reason is the named premise `PalaisStaticSpherical`). Open items: a static hole inside a law zone has no regular solution in (A) (junction forced to the horizon scale, held clock log-singular); non-static clocks untested A12 (BHS1 A3, origin c90c06371d): the reduction now keeps (A)'s stiffness term -gamma_L F(Pi) (Pi = D.P, gamma_L = K L*^2/2, P a field, F generic); on the stealth hole P = 0 so Pi = 0, and the only residual, -gamma_L F(0) r^2, a Lambda shift, vanishes for the raw and the blend F: Schwarzschild-de Sitter on the Painleve clock is exact for every gamma_L >= 0 (every L*); photon sphere, shadow (EHT CONSISTENT) and health (c_0 = 0) unchanged; Lean `BHS1.Stiff` (F'(0) = 0 for both forms, the Lambda shift, the interface steps), 50/50 standard axioms. Open items: A1's falling-core / held-law join still impossible with gamma_L > 0 (interface sign); A2's weak shells exist only at gamma_L = 0; with gamma_L > 0 the screen is the stiffened held clock (QX17C, LSB1), not a join; non-static clocks untested. Still a sympy reduction with no named postulate: OPEN, reason unchanged |
 
 Counts (34 rows) after A10: PROVED 26, PROVED-DISCRETE 1 (S10c-disc), COMPLETE-WITH-NUMERICS 1 (S13d), POSTULATE 2,
 FITTED 1, OPEN 3. (A9: PROVED 26, PROVED-DISCRETE 0, COMPLETE-WITH-NUMERICS 0, POSTULATE 2, FITTED 1, OPEN 5.)
@@ -484,3 +484,52 @@ the minimiser is a nonzero field (two of them, +-u). The constant-mu (linear) pr
 empty-box minimiser inside the window. Form B's mu_K != 0 static sector is therefore not a small perturbation of the
 mu_K = 0 sector near nulls. This does not change any row: the PROVED static rows are the mu_K = 0 sector (A12 scope
 note), which FPC1 A5's premises force.
+
+## A15 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A15.md`, origin 118e6c2398)
+
+Verdict: **no count or word changes** (26 / 1 / 1 / 2 / 1 / 3 OPEN, S18 OPEN; SPINE CLOSED NO, COMPLETE NO).
+
+**S18 and BHS1 A4 (criteria 94a7967df8, result 057e79fd86).**
+- Checks passed here (`drv1_a15_axioms_bhs1.lean`, `.out`). `stealth_reduced_EL`, `stealth_solves_A` and
+  `eh_total_derivative` use only `[propext, Classical.choice, Quot.sound]`. `PalaisStaticSpherical` is a `def ... :
+  Prop` entering only as a hypothesis. `BHS1/Reduced.lean` has 0 sorry. Peak RSS 5.7 GB.
+- **Reading 1 (A9's words; the row word): S18 OPEN, new reason.**
+  - The four reduced Euler-Lagrange expressions of (A) on the static spherical ansatz now vanish on
+    Schwarzschild-de Sitter with the Painleve clock, in Lean.
+  - This holds with gamma_L F(Pi) kept, for every L*, Lambda, M and mu_K, with K != 0, and for every W, F with
+    W(0) = W'(0) = F(0) = F'(0) = 0, at 0 < f < 1.
+  - The covariant-to-reduced step is the named premise `PalaisStaticSpherical`.
+- **Reading 2 (A14's disclosed word, one word for both rows): the word does NOT apply to S18.**
+  - The premise bundles Palais's symmetric criticality (Palais, Comm. Math. Phys. 69 (1979) 19-30, a literature
+    theorem) with the restriction of (A) to the ansatz and the total-derivative drop.
+  - Those two steps rest on BHS1's K0 check (sympy, with sigma, Pi and ell at 40 digits), not on a Lean or literature
+    theorem.
+  - Reading 2 is therefore: reduced EL PROVED; covariant step = named premise (a literature theorem plus a
+    CAS-checked restriction).
+  - The A14 word applies to S2b-box only. The patch's "PROVED MODULO NAMED POSTULATE" is not an A9 or A14 word, and is
+    not used.
+  - What would earn the word: a Lean proof that BHS1's `ell` is (A)'s restriction, up to a total derivative.
+- **Side note (words unchanged).** A2's Lambda-branch numbers are NOT COMPUTED for gamma_L > 0. The Sun's window start
+  (about 4 L*) lies inside LSB1's stiff zone, so the branch may shrink or vanish. E_inf < 0 holds on any surviving
+  junction.
+
+**S12d and P18 with HCK1 (criteria e8978a6eb2, result 588db0e449).**
+- Checks passed here. HCK1.lean was rebuilt from a scratch copy: 10/10 axiom lines standard, 0 sorry
+  (`drv1_a15_hck1_rebuild.out`). HCK1_MUTATE fails (exit 1, `drv1_a15_hck1_mutate.out`).
+- **S12d OPEN (unchanged).** P18 is not adopted, and the moving-source result is sympy (HCK1 D1). Lean holds the
+  obstruction's algebra (`HCK1.held_obstruction`, `holder_cancels`) and the Mars bounds. Residual text replaced as
+  the patch proposes:
+  - **(e)** Under P18 as written, the linear moving-source system is INCONSISTENT for every mu_K != 0 and every mode
+    with k.w != 0. The khronon equation is E_chi = 2 i k m_K2 v_z A_h00, and the diffeomorphism identity then forbids
+    all the metric equations. It is consistent only at mu_K = 0 (GR) or v_z = 0.
+  - The unique consistent completion P18H is a holder at rest in the cosmic frame with sigma = -rho_Q. It gives linear
+    GR (G_N = G, gamma = 1, alpha1 = alpha2 = 0) for every mu_K. It carries stress-energy that P18 excludes.
+  - **(f)** The static Helmholtz term holds only for a source at rest in the cosmic frame (the w -> 0 limit is
+    discontinuous). On that reading Mars bounds mu_K <= 1.417e5 / Mpc (Lean `HCK1.mars_excludes_constant_branch`,
+    `mars_passes_below_ceiling`).
+- **Note under candidate P18 (not adopted; data word NOT DECIDED).**
+  - P18 is inconsistent for moving sources at mu_K != 0.
+  - Its static reading is EXCLUDED on the constant-mu_K branch: at the BBN floor Mars is 3.9e3 times the bound, the
+    Saturn-orbit density 1.25e3 times, and DR4 gives r_b 0.52 against 0.2. It survives on CTS1's branch (about
+    1 / Mpc).
+  - P18H passes every bound on both branches but is a different postulate.

@@ -1,4 +1,12 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A14). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A15). kappa, X and L* are FITTED
+
+**Addendum A15 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A15.md`, origin 118e6c2398): SPINE CLOSED: NO.
+SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN).
+- S18 (BHS1 A4): **OPEN under A9**, with a new reason: the reduced EL is Lean (gamma_L kept, every L*), and the
+  covariant step is the named premise `PalaisStaticSpherical`. A14's disclosed word does **not** apply: the premise
+  bundles Palais 1979 with a CAS-checked restriction. Reading 2: reduced EL PROVED; covariant step = named premise.
+- S12d (HCK1): **OPEN, unchanged**; residuals (e) and (f) replaced. P18 is inconsistent for moving sources at
+  mu_K != 0; P18H gives linear GR; Mars bounds mu_K <= 1.417e5 / Mpc on the static reading; P18 data word NOT DECIDED.
 
 **Addendum A14 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A14.md`, origin 88edf9acbc): SPINE CLOSED: NO.
 SPINE COMPLETE: NO.** No A9 count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN).

@@ -268,3 +268,10 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
 - **A14-D3 (S2b text).** SOB1 A3's patch also proposed adding its modules and theorems to the main-table S2b row. Only
   the A9 final-table residual text was replaced; the A3 theorems are cited there and in the A14 section.
 
+## A15
+
+- **A15-D1 (HCK1 rebuild path).** HCK1.lean was compiled from a scratch copy, so nothing was written into HCK1's
+  folder. The scratch path in the outputs was replaced by the lane path.
+- **A15-D2 (residual text placement).** HCK1's (e) and (f) wording is recorded in the A15 section, and the A9
+  final-table S12d row cites it with a short parenthesis. The main-table S12d row was not rewritten.
+
