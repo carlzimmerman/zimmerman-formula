@@ -15,7 +15,7 @@ import tempfile
 SCR = os.path.join(tempfile.mkdtemp(prefix="fdp1_"), "fxg11_prefix_dump")   # the borrowed prefix's save() writes here, never in FXG11's folder
 SRC = open(os.path.join(FX, "fxg11_a2.py")).read()
 assert SRC.count("'OUTTAG = \"fxg11_a2\"'") == 1
-SRC = SRC.replace("'OUTTAG = \"fxg11_a2\"'", "'OUTTAG = \"' + SCR + '\"'", 1)
+SRC = SRC.replace("'OUTTAG = \"fxg11_a2\"'", "'OUTTAG = \"" + SCR + "\"'", 1)
 CUT = SRC.index("# ======================================================================== K0")
 # fxg11_a2's own prefix (it reads fxg11.py and execs fxg11.py's prefix); its save() would write fxg11_a2.json: redirected.
 A = {"__file__": os.path.join(FX, "fxg11_a2.py"), "__name__": "fdp1_a2_prefix"}
