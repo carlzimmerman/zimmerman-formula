@@ -1,0 +1,68 @@
+FXG13 A2: Model U on clusters (ZN4's chain, 15 keys, X-COP) and the G11a-G13a link.  Adopts nothing; changes no gate word.
+  fxg11_u.py sha256 8c3932c3953a9889 (imported read-only)
+CHECK K0_fxg11_fn|canonical: PASS {"mine": [2.3194, 1.8765, 1.7372, 1.6083], "ref": [2.3194, 1.8765, 1.7372, 1.6083]}
+CHECK K0_fxg11_fn|alt: PASS {"mine": [2.5502, 2.0633, 1.9103, 1.7685], "ref": [2.5502, 2.0633, 1.9103, 1.7685]}
+  OTA1 driver sha256 860abdab66075fcb (its job() and cache are not used)
+
+===== ZN4's own chain (OTA1's driver, wrapper modes off / U / ident / scale)
+  [BASE f* 0.034] done in 48 s
+    canonical: h0672 M3 +4.408 Mall +3.357 IN-Mall -0.50 MID-T3 +2.17 | h0686 M3 +4.074 Mall +3.643 IN-Mall -0.47 MID-T3 +2.54 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0129 rms 0.0750
+    alt: h0672 M3 +4.407 Mall +3.356 IN-Mall -0.50 MID-T3 +2.17 | h0686 M3 +4.070 Mall +3.642 IN-Mall -0.47 MID-T3 +2.53 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0129 rms 0.0750
+CHECK K0_chain_base|canonical|h0672: PASS {"Z": 4.408133798720584, "ref": 4.408134}
+CHECK K0_chain_base|canonical|h0686: PASS {"Z": 4.073680705868256, "ref": 4.073681}
+CHECK K0_chain_xcop|canonical: PASS {"mean": 0.012892785989206665, "rms": 0.07499191822919213}
+CHECK K0_chain_xcop|alt: PASS {"mean": 0.012892785989206665, "rms": 0.07499191822919213}
+  [BASE f* 0.0615] done in 48 s
+    canonical: h0672 M3 +4.130 Mall +3.151 IN-Mall -0.56 MID-T3 +2.00 | h0686 M3 +3.809 Mall +3.433 IN-Mall -0.52 MID-T3 +2.37 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0052 rms 0.0739
+    alt: h0672 M3 +4.129 Mall +3.150 IN-Mall -0.56 MID-T3 +2.00 | h0686 M3 +3.805 Mall +3.432 IN-Mall -0.52 MID-T3 +2.37 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0052 rms 0.0739
+  [U f* 0.034] done in 48 s
+    canonical: h0672 M3 +0.584 Mall -2.782 IN-Mall -0.46 MID-T3 +1.05 | h0686 M3 +0.274 Mall -2.829 IN-Mall -0.42 MID-T3 +1.38 | 9 of 15, over 2: ['G-MID-b', 'G-OUT-M2', 'G-OUT-Mall', 'G-OUT-T1', 'G-OUT-T2', 'G-OUT-all'] | X-COP mean +0.1918 rms 0.2090
+    alt: h0672 M3 -0.716 Mall -4.018 IN-Mall -0.88 MID-T3 +0.17 | h0686 M3 -0.974 Mall -4.113 IN-Mall -0.77 MID-T3 +0.54 | 7 of 15, over 2: ['G-MID-T1', 'G-MID-b', 'G-OUT-M1', 'G-OUT-M2', 'G-OUT-Mall', 'G-OUT-T1', 'G-OUT-T2', 'G-OUT-all'] | X-COP mean +0.1342 rms 0.1561
+CHECK K1_CU_at_rta|0.034: PASS {"max_rel": 0.0}
+    KiDS [canonical] n 652: lambda_U = C_U(r_ta)/Mc_rec(r_ta) median 5.078 (16-84 4.051-6.646); FXG11 fn Mph(x_ta)/5.41 median 3.681; chain share Mc(r_ta)/M_b,t 3.789; x_ta 20.41; r_ta 5.97 Mpc; log M_b,t 10.79-14.93; u_share_scaled (cross-check) 0.592
+    KiDS [alt] n 652: lambda_U = C_U(r_ta)/Mc_rec(r_ta) median 5.596 (16-84 4.466-7.317); FXG11 fn Mph(x_ta)/5.41 median 4.056; chain share Mc(r_ta)/M_b,t 3.789; x_ta 22.44; r_ta 5.97 Mpc; log M_b,t 10.79-14.93; u_share_scaled (cross-check) 0.652
+    X-COP [canonical] n 7: lambda_U = C_U(r_ta)/Mc_rec(r_ta) median 4.005 (16-84 3.515-4.242); FXG11 fn Mph(x_ta)/5.41 median 3.051; chain share Mc(r_ta)/M_b,t 4.068; x_ta 17.00; r_ta 13.70 Mpc; log M_b,t 14.51-14.89; u_share_scaled (cross-check) 0.419
+    X-COP [alt] n 7: lambda_U = C_U(r_ta)/Mc_rec(r_ta) median 4.414 (16-84 3.876-4.675); FXG11 fn Mph(x_ta)/5.41 median 3.363; chain share Mc(r_ta)/M_b,t 4.068; x_ta 18.69; r_ta 13.70 Mpc; log M_b,t 14.51-14.89; u_share_scaled (cross-check) 0.462
+  [U f* 0.0615] done in 48 s
+    canonical: h0672 M3 +0.395 Mall -2.969 IN-Mall -0.48 MID-T3 +0.95 | h0686 M3 +0.092 Mall -3.022 IN-Mall -0.44 MID-T3 +1.29 | 9 of 15, over 2: ['G-MID-b', 'G-OUT-M2', 'G-OUT-Mall', 'G-OUT-T1', 'G-OUT-T2', 'G-OUT-all'] | X-COP mean +0.1901 rms 0.2078
+    alt: h0672 M3 -0.925 Mall -4.224 IN-Mall -0.90 MID-T3 +0.06 | h0686 M3 -1.175 Mall -4.325 IN-Mall -0.79 MID-T3 +0.44 | 6 of 15, over 2: ['G-MID-T1', 'G-MID-b', 'G-OUT-M1', 'G-OUT-M2', 'G-OUT-Mall', 'G-OUT-T1', 'G-OUT-T2', 'G-OUT-T3', 'G-OUT-all'] | X-COP mean +0.1324 rms 0.1550
+CHECK K1_CU_at_rta|0.0615: PASS {"max_rel": 0.0}
+    KiDS [canonical] n 652: lambda_U = C_U(r_ta)/Mc_rec(r_ta) median 5.047 (16-84 4.008-6.589); FXG11 fn Mph(x_ta)/5.41 median 3.662; chain share Mc(r_ta)/M_b,t 3.794; x_ta 20.30; r_ta 6.03 Mpc; log M_b,t 10.81-14.94; u_share_scaled (cross-check) 0.589
+    KiDS [alt] n 652: lambda_U = C_U(r_ta)/Mc_rec(r_ta) median 5.560 (16-84 4.419-7.259); FXG11 fn Mph(x_ta)/5.41 median 4.035; chain share Mc(r_ta)/M_b,t 3.794; x_ta 22.32; r_ta 6.03 Mpc; log M_b,t 10.81-14.94; u_share_scaled (cross-check) 0.648
+    X-COP [canonical] n 7: lambda_U = C_U(r_ta)/Mc_rec(r_ta) median 3.964 (16-84 3.479-4.197); FXG11 fn Mph(x_ta)/5.41 median 3.035; chain share Mc(r_ta)/M_b,t 4.090; x_ta 16.91; r_ta 13.84 Mpc; log M_b,t 14.53-14.90; u_share_scaled (cross-check) 0.417
+    X-COP [alt] n 7: lambda_U = C_U(r_ta)/Mc_rec(r_ta) median 4.369 (16-84 3.836-4.626); FXG11 fn Mph(x_ta)/5.41 median 3.346; chain share Mc(r_ta)/M_b,t 4.090; x_ta 18.59; r_ta 13.84 Mpc; log M_b,t 14.53-14.90; u_share_scaled (cross-check) 0.459
+  [IDENT f* 0.034] done in 48 s
+    canonical: h0672 M3 +4.408 Mall +3.357 IN-Mall -0.50 MID-T3 +2.17 | h0686 M3 +4.074 Mall +3.643 IN-Mall -0.47 MID-T3 +2.54 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0129 rms 0.0750
+    alt: h0672 M3 +4.407 Mall +3.356 IN-Mall -0.50 MID-T3 +2.17 | h0686 M3 +4.070 Mall +3.642 IN-Mall -0.47 MID-T3 +2.53 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0129 rms 0.0750
+CHECK K1_ident_reproduces_base: PASS {"max_abs_dZ": 0.0}
+  [B f* 0.034] done in 49 s
+    canonical: h0672 M3 +11.753 Mall +8.367 IN-Mall +1.97 MID-T3 +7.58 | h0686 M3 +11.046 Mall +8.783 IN-Mall +1.63 MID-T3 +7.68 | 4 of 15, over 2: ['G-MID-T1', 'G-MID-T2', 'G-MID-T3', 'G-MID-b', 'G-OUT-M2', 'G-OUT-M3', 'G-OUT-Mall', 'G-OUT-T2', 'G-OUT-T3', 'G-OUT-all', 'G-OUT-b'] | X-COP mean +0.9374 rms 0.9400
+    alt: h0672 M3 +11.751 Mall +8.366 IN-Mall +1.97 MID-T3 +7.57 | h0686 M3 +11.035 Mall +8.780 IN-Mall +1.63 MID-T3 +7.67 | 4 of 15, over 2: ['G-MID-T1', 'G-MID-T2', 'G-MID-T3', 'G-MID-b', 'G-OUT-M2', 'G-OUT-M3', 'G-OUT-Mall', 'G-OUT-T2', 'G-OUT-T3', 'G-OUT-all', 'G-OUT-b'] | X-COP mean +0.9374 rms 0.9400
+  [S2 f* 0.034] done in 49 s
+    canonical: h0672 M3 -2.979 Mall -1.674 IN-Mall -3.33 MID-T3 -3.41 | h0686 M3 -2.936 Mall -1.514 IN-Mall -2.90 MID-T3 -2.75 | 9 of 15, over 2: ['G-IN-Mall', 'G-IN-all', 'G-MID-T3', 'G-OUT-M3', 'G-OUT-T3', 'G-OUT-all'] | X-COP mean -0.2611 rms 0.2720
+    alt: h0672 M3 -2.979 Mall -1.673 IN-Mall -3.33 MID-T3 -3.40 | h0686 M3 -2.933 Mall -1.513 IN-Mall -2.90 MID-T3 -2.75 | 9 of 15, over 2: ['G-IN-Mall', 'G-IN-all', 'G-MID-T3', 'G-OUT-M3', 'G-OUT-T3', 'G-OUT-all'] | X-COP mean -0.2611 rms 0.2720
+
+===== the link: outer-band lift against charge factor (G-OUT-M3)
+  [canonical f* 0.034 h0672] L_U 1.4331 vs L_req 1.2727 (ZN4; window to 1.7258) / 1.1710 (counted once); Z +4.408 -> +0.584; f_c 0.8319 (S2 linearity +4.8e-03); kappa_U 1.521; lambda_req 1.328 (ZN4) / 1.206 (counted once), window top 1.872
+  [canonical f* 0.034 h0686] L_U 1.4530 vs L_req 1.2472 (ZN4; window to 1.7241) / 1.1440 (counted once); Z +4.074 -> +0.274; f_c 0.8313 (S2 linearity +4.5e-03); kappa_U 1.545; lambda_req 1.297 (ZN4) / 1.173 (counted once), window top 1.871
+  [canonical f* 0.0615 h0672] L_U 1.4101 vs L_req 1.2339 (ZN4; window to 1.6731) / 1.1415 (counted once); Z +4.130 -> +0.395
+  [canonical f* 0.0615 h0686] L_U 1.4296 vs L_req 1.2091 (ZN4; window to 1.6714) / 1.1144 (counted once); Z +3.809 -> +0.092
+  [alt f* 0.034 h0672] L_U 1.5803 vs L_req 1.2727 (ZN4; window to 1.7258) / 1.1710 (counted once); Z +4.407 -> -0.716; f_c 0.8319 (S2 linearity +4.8e-03); kappa_U 1.698; lambda_req 1.328 (ZN4) / 1.206 (counted once), window top 1.872
+  [alt f* 0.034 h0686] L_U 1.6019 vs L_req 1.2470 (ZN4; window to 1.7244) / 1.1440 (counted once); Z +4.070 -> -0.974; f_c 0.8313 (S2 linearity +4.5e-03); kappa_U 1.724; lambda_req 1.297 (ZN4) / 1.173 (counted once), window top 1.871
+  [alt f* 0.0615 h0672] L_U 1.5550 vs L_req 1.2338 (ZN4; window to 1.6731) / 1.1415 (counted once); Z +4.129 -> -0.925
+  [alt f* 0.0615 h0686] L_U 1.5761 vs L_req 1.2089 (ZN4; window to 1.6716) / 1.1144 (counted once); Z +3.805 -> -1.175
+CHECK K1_band_linear_in_cold: FAIL {"max_abs": 0.004816367374359087}
+
+===== beside: counted-once harness (mc_g13a.dsig_M, the lines FXG11 A2 uses), f* 0.034 direct
+  [canonical h0672] outer lift +22.0 %, mid +30.8 %; Z_out +4.41 -> +2.47, Z_mid +2.17 -> +0.27; Mph(x_ta)/5.41 median 2.934 (min 2.219, max 3.913) over 109 clusters
+  [alt h0686] outer lift +34.9 %, mid +47.2 %; Z_out +4.07 -> +1.15, Z_mid +2.54 -> -0.24; Mph(x_ta)/5.41 median 3.261 (min 2.469, max 4.347) over 109 clusters
+
+===== the curve: charge factor (U's charge at r_ta over the record's) against log M_b
+  fxg13a2_curve.png written
+
+===== words
+  [canonical] G13a under U: PASSES (SUPPLIES); f* 0.034: Z(M3) +0.58, +0.27, 9 of 15 keys; f* 0.0615: Z(M3) +0.40, +0.09, 9 of 15 keys; X-COP FAILS (mean +0.1918, rms 0.2090)
+  [alt] G13a under U: PASSES (SUPPLIES); f* 0.034: Z(M3) -0.72, -0.97, 7 of 15 keys; f* 0.0615: Z(M3) -0.92, -1.17, 6 of 15 keys; X-COP FAILS (mean +0.1342, rms 0.1561)
+
+checks: 9 pass, 1 fail.  done [343 s], peak RSS 0.18 GB.
+Information only; adopts nothing; changes no gate word.  kappa = 1/2, 5.41 and L* FITTED.
