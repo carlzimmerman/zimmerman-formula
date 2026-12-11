@@ -3,3 +3,4 @@ import BHS1.Horizons
 import BHS1.FarZone
 import BHS1.Join
 import BHS1.Motion
+import BHS1.Stiff

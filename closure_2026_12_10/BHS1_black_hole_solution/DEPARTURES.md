@@ -84,3 +84,15 @@
   tail exponent k at r = 1e-5 r_M. M-b reuses the same code with c = 1.
 - **D29 (code).** The O section of `bhs1_a2.py` sets its lower bound twice. The second line, m^2 + m >= R2^2, is the
   one used; the first is dead code.
+
+## Addendum A3 (gamma_L F(Pi) kept)
+
+- **D30 (F generic).** The frozen method named a polynomial F = f2 Pi^2 + f3 Pi^3 + f6 Pi^6. The script uses a generic
+  sympy Function F and collapses F(0), F'(0), F''(0) to symbols after the substitution. This covers the polynomial
+  case and every F with F(0) = 0. The visibility check uses F = Pi^2/2.
+- **D31 (J1 core charge).** "A regular centre forces zero charge" is argued by hand (both signs of D lead to a
+  contradiction near r = 0). Lean holds only the interface steps.
+- **D32 (Lambda branch).** Not recomputed with gamma_L. The structure argument (gamma_L inactive where Pi <= 0) is
+  stated, not run.
+- **D33 (MUTATE run).** M-a re-runs the whole reduction with F(0) = 3/7. Its second printed line (F(0) = 0, F'(0)
+  free) is the same check as the main run.

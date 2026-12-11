@@ -41,3 +41,11 @@ import BHS1
 #print axioms BHS1.junction_sign
 #print axioms BHS1.sigmaP_ge_one
 #print axioms BHS1.Einf_neg_of_m_nonpos
+#print axioms BHS1.blend_deriv_zero
+#print axioms BHS1.raw_bound
+#print axioms BHS1.raw_deriv_zero
+#print axioms BHS1.lambda_shift
+#print axioms BHS1.linear_rescale
+#print axioms BHS1.held_rhs_neg
+#print axioms BHS1.interface_step
+#print axioms BHS1.shell_cost
