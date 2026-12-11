@@ -1,0 +1,38 @@
+FXG13: routes to fix G13a.  kappa = 1/2, 5.41 and L* FITTED.  Footings never pooled.  Adopts nothing; changes no gate word.
+VG13 setup executed (sha256 43317577c501a33f); its save() removed
+ZN4 sha256 b2e35807019d25e2; keys 15; cells f* ('0.034', '0.0615') x ('h0672', 'h0686')
+
+===== (a) the estimator question
+  vg13.json sha256 7e21ca684abaf716
+  GTL1 LEDGER G13a canonical: line 80: | G13a | canonical | FAILS | OTAC:27 a key passes when \|Z\| <= 2 in both h cells (ZN4's line); STILL FAILS iff \|Z\| > 2 in all four cells | OTA:14 Z 3.64 / 3.31 / 3.39 / 3.08 (counted-once share to turnaround); OD:34 b
+  OTA1 footing note: line 41: - Footings: in ZN1's "fs" mode the KiDS prediction does not take the footing. Canonical and alt agree in Z to 0.004, and A differs between them by the grader's per-footing reference. Graded side by side, not pooled.
+  OTA1 line rule: line 27: Gas +0.005 (GS4, measured), M3A1's driver text (ZN4's grader, ZN4's ng 80 shapes), all 15 keys, cells f* 0.034 / 0.0615 x h 0.672 / 0.686. A key passes when |Z| <= 2 in both h cells at that f* (ZN4's line); Z = (A - pred
+  [canonical] Z(A=0) +4.408134 on every route; Z(A_dec) own_exact +2.004670, own_mis +2.008716
+CHECK a2_Z0_equals_ZN4|canonical: PASS {"Z0": 4.408133798720584, "ZN4": 4.408133798720584}
+CHECK a2_exact_is_e2_at_Adec|canonical: PASS {"Z": 2.004669781400945}
+CHECK K0_vg13_own_mis_e2|canonical: PASS {"Z": 2.0087160319076944}
+  [alt] Z(A=0) +4.073681 on every route; Z(A_dec) own_exact +1.949916, own_mis +1.962479
+CHECK a2_Z0_equals_ZN4|alt: PASS {"Z0": 4.073680705868256, "ZN4": 4.073680705868256}
+CHECK a2_exact_is_e2_at_Adec|alt: PASS {"Z": 1.9499155274711577}
+CHECK K0_vg13_own_mis_e2|alt: PASS {"Z": 1.9624788793209782}
+  VG13 floor keys: ['canonical', 'S1_A0|canonical', 'alt', 'S1_A0|alt', 'data|h0672', 'data|h0686']
+  (a3) floor's reach on the A = 0 word: |dZ| <= {'canonical': 0.0020308197037542278, 'alt': 0.0019290902546384965}
+  ota1.out sha256 79cf5e3c779f9889; parsed 32 printed cells
+  (a4) L_req ZN4|0.034|h0672: 1.2727
+  (a4) L_req ZN4|0.034|h0686: 1.2472
+  (a4) L_req ZN4|0.0615|h0672: 1.2339
+  (a4) L_req ZN4|0.0615|h0686: 1.2091
+  (a4) L_req OTA1rule|0.034|h0672: 1.1710
+  (a4) L_req OTA1rule|0.034|h0686: 1.1440
+  (a4) L_req OTA1rule|0.0615|h0672: 1.1415
+  (a4) L_req OTA1rule|0.0615|h0686: 1.1144
+  WORD (a): NO GRADER ARTEFACT
+
+===== (b) the cold layout
+  basis_h0672.npz sha256 59a6dc474a602fdc; BL (326, 8, 169)
+  basis_h0686.npz sha256 dd394a4230e927d7; BL (326, 8, 169)
+  PA14 cache sha256 b00fce6b62ec3b3b; caustic1 0.3636
+  K0 CCB1 primary (eps = 1) through my grader: canonical: M3 +5.466, Mall +3.678, IN-Mall +12.38, MID-T3 +7.04 | alt: M3 +4.981, Mall +3.909, IN-Mall +10.60, MID-T3 +7.01
+CHECK K0_CCB1_primary|canonical: PASS {"Z": 5.466010766828331, "ref": 3.35}
+CHECK K0_CCB1_primary|alt: PASS {"Z": 4.981119898742319, "ref": 3.166}
+CHECK MUTATE_M1_sign_flip_rises: PASS {"Z": {"h0672": 5.466010766828331, "h0686": 4.981119898742319}}

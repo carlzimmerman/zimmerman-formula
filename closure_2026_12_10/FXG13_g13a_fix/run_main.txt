@@ -1,0 +1,115 @@
+FXG13: routes to fix G13a.  kappa = 1/2, 5.41 and L* FITTED.  Footings never pooled.  Adopts nothing; changes no gate word.
+VG13: verify the claimed G13a flip (floor + signed regrade + feasibility + side keys + fit count).
+kappa = 1/2 and 5.41 FITTED.  Footings never pooled.  Adopts nothing; changes no gate word.  No network.
+F1 kernels sha256 4837ade939d4dc83; X2 kernels sha256 52ed15f74e716ad4; RC = [0.1809, 0.263, 0.3825, 0.5563, 0.8089, 1.1764, 1.7107, 2.4878] Mpc
+clusters 326; M3 109; ZN4 sha256 b2e35807019d25e2
+  [canonical] ZN4 G-OUT-M3 meas 1.559642 pred 1.040287 s 0.117817 Z +4.408134
+  [alt] ZN4 G-OUT-M3 meas 1.517748 pred 1.021575 s 0.121800 Z +4.073681
+
+===== per-cluster setup (own S1 baseline through the record kernels, own r_ta / M_b)
+  [h0672] M3 r_ta median 7.802 Mpc (range 5.78-14.32); M_b median 1.508e+14 Msun; offset median 0.036 Mpc  [3 s]
+  [h0686] M3 r_ta median 7.674 Mpc (range 5.69-14.08); M_b median 1.435e+14 Msun; offset median 0.035 Mpc  [8 s]
+VG13 setup executed (sha256 43317577c501a33f); its save() removed
+ZN4 sha256 b2e35807019d25e2; keys 15; cells f* ('0.034', '0.0615') x ('h0672', 'h0686')
+
+===== (a) the estimator question
+  vg13.json sha256 7e21ca684abaf716
+  GTL1 LEDGER G13a canonical: line 80: | G13a | canonical | FAILS | OTAC:27 a key passes when \|Z\| <= 2 in both h cells (ZN4's line); STILL FAILS iff \|Z\| > 2 in all four cells | OTA:14 Z 3.64 / 3.31 / 3.39 / 3.08 (counted-once share to turnaround); OD:34 b
+  OTA1 footing note: line 41: - Footings: in ZN1's "fs" mode the KiDS prediction does not take the footing. Canonical and alt agree in Z to 0.004, and A differs between them by the grader's per-footing reference. Graded side by side, not pooled.
+  OTA1 line rule: line 27: Gas +0.005 (GS4, measured), M3A1's driver text (ZN4's grader, ZN4's ng 80 shapes), all 15 keys, cells f* 0.034 / 0.0615 x h 0.672 / 0.686. A key passes when |Z| <= 2 in both h cells at that f* (ZN4's line); Z = (A - pred
+  [canonical] Z(A=0) +4.408134 on every route; Z(A_dec) own_exact +2.004670, own_mis +2.008716
+CHECK a2_Z0_equals_ZN4|canonical: PASS {"Z0": 4.408133798720584, "ZN4": 4.408133798720584}
+CHECK a2_exact_is_e2_at_Adec|canonical: PASS {"Z": 2.004669781400945}
+CHECK K0_vg13_own_mis_e2|canonical: PASS {"Z": 2.0087160319076944}
+  [alt] Z(A=0) +4.073681 on every route; Z(A_dec) own_exact +1.949916, own_mis +1.962479
+CHECK a2_Z0_equals_ZN4|alt: PASS {"Z0": 4.073680705868256, "ZN4": 4.073680705868256}
+CHECK a2_exact_is_e2_at_Adec|alt: PASS {"Z": 1.9499155274711577}
+CHECK K0_vg13_own_mis_e2|alt: PASS {"Z": 1.9624788793209782}
+  VG13 floor keys: ['canonical', 'S1_A0|canonical', 'alt', 'S1_A0|alt', 'data|h0672', 'data|h0686']
+  (a3) floor's reach on the A = 0 word: |dZ| <= {'canonical': 0.0020308197037542278, 'alt': 0.0019290902546384965}
+  ota1.out sha256 79cf5e3c779f9889; parsed 32 printed cells
+  (a4) L_req ZN4|0.034|h0672: 1.2727
+  (a4) L_req ZN4|0.034|h0686: 1.2472
+  (a4) L_req ZN4|0.0615|h0672: 1.2339
+  (a4) L_req ZN4|0.0615|h0686: 1.2091
+  (a4) L_req OTA1rule|0.034|h0672: 1.1710
+  (a4) L_req OTA1rule|0.034|h0686: 1.1440
+  (a4) L_req OTA1rule|0.0615|h0672: 1.1415
+  (a4) L_req OTA1rule|0.0615|h0686: 1.1144
+  WORD (a): NO GRADER ARTEFACT
+
+===== (b) the cold layout
+  basis_h0672.npz sha256 59a6dc474a602fdc; BL (326, 8, 169)
+  basis_h0686.npz sha256 dd394a4230e927d7; BL (326, 8, 169)
+  PA14 cache sha256 b00fce6b62ec3b3b; caustic1 0.3636
+  K0 CCB1 primary (eps = 1) through my grader: canonical: M3 +3.350, Mall +3.035, IN-Mall -13.38, MID-T3 -2.70 | alt: M3 +3.166, Mall +3.377, IN-Mall -11.55, MID-T3 -1.94
+CHECK K0_CCB1_primary|canonical: PASS {"Z": 3.3502568306128366, "ref": 3.35}
+CHECK K0_CCB1_primary|alt: PASS {"Z": 3.166241512994192, "ref": 3.166}
+
+  (b1) unrelaxed power-law family: rho ~ lambda^-s between l_c 0.1 and the first caustic, m(caustic) kept, uniform core
+   s 0.00: m(0.1) 0.014 m(0.3) 0.379 | canonical: M3 +9.985, Mall +6.125, IN-Mall +1.75, MID-T3 +7.07 | alt: M3 +9.265, Mall +6.427, IN-Mall +1.44, MID-T3 +7.19 | failing keys f* 0.034 9, f* 0.0615 9
+   s 0.50: m(0.1) 0.022 m(0.3) 0.416 | canonical: M3 +9.292, Mall +5.770, IN-Mall +1.73, MID-T3 +6.76 | alt: M3 +8.616, Mall +6.072, IN-Mall +1.43, MID-T3 +6.89 | failing keys f* 0.034 9, f* 0.0615 9
+   s 1.00: m(0.1) 0.035 m(0.3) 0.454 | canonical: M3 +8.456, Mall +5.353, IN-Mall +1.71, MID-T3 +6.32 | alt: M3 +7.838, Mall +5.656, IN-Mall +1.41, MID-T3 +6.46 | failing keys f* 0.034 9, f* 0.0615 9
+   s 1.50: m(0.1) 0.052 m(0.3) 0.493 | canonical: M3 +7.483, Mall +4.879, IN-Mall +1.68, MID-T3 +5.71 | alt: M3 +6.934, Mall +5.185, IN-Mall +1.38, MID-T3 +5.88 | failing keys f* 0.034 6, f* 0.0615 6
+   s 2.00: m(0.1) 0.076 m(0.3) 0.531 | canonical: M3 +6.400, Mall +4.363, IN-Mall +1.63, MID-T3 +4.93 | alt: M3 +5.933, Mall +4.673, IN-Mall +1.34, MID-T3 +5.13 | failing keys f* 0.034 6, f* 0.0615 6
+   s 2.25: m(0.1) 0.090 m(0.3) 0.548 | canonical: M3 +5.833, Mall +4.096, IN-Mall +1.61, MID-T3 +4.48 | alt: M3 +5.409, Mall +4.409, IN-Mall +1.32, MID-T3 +4.70 | failing keys f* 0.034 5, f* 0.0615 5
+   s 2.50: m(0.1) 0.105 m(0.3) 0.565 | canonical: M3 +5.259, Mall +3.830, IN-Mall +1.58, MID-T3 +4.00 | alt: M3 +4.881, Mall +4.146, IN-Mall +1.29, MID-T3 +4.23 | failing keys f* 0.034 5, f* 0.0615 5
+   s 3.00: m(0.1) 0.139 m(0.3) 0.595 | canonical: M3 +4.131, Mall +3.313, IN-Mall +1.51, MID-T3 +2.95 | alt: M3 +3.846, Mall +3.636, IN-Mall +1.23, MID-T3 +3.23 | failing keys f* 0.034 4, f* 0.0615 4
+   CCB1's eps = 1 with a 0.1 core (comparison): canonical: M3 +3.350, Mall +3.035, IN-Mall +1.08, MID-T3 -0.17 | alt: M3 +3.166, Mall +3.377, IN-Mall +0.87, MID-T3 +0.30
+
+  (b2) linear programme: maximise the margin t, |Z| <= 2 - t on all 15 keys, both h cells, f* 0.034
+CHECK K_LP_regrade|P: PASS {"t": 1.0179949981236365, "two_minus_maxZ": 1.0179949981236294}
+   LP P: t* +1.0180 (FEASIBLE); m(0.05, 0.1, 0.2, 0.3, 0.5, 1) 0.003, 0.272, 0.637, 0.941, 1.000, 1.000; density monotone False; heaviest shells (lambda, mass) (0.186, 0.365), (0.058, 0.269), (0.245, 0.210), (0.262, 0.094), (0.301, 0.059), (0.002, 0.003)
+      canonical: M3 +0.982, Mall +0.777, IN-Mall +0.98, MID-T3 -0.98 | alt: M3 +0.649, Mall +0.982, IN-Mall +0.63, MID-T3 -0.52 | f* 0.0615 failing keys []
+CHECK K_LP_regrade|M: PASS {"t": 0.9213567000685271, "two_minus_maxZ": 0.9213567000685174}
+   LP M: t* +0.9214 (FEASIBLE); m(0.05, 0.1, 0.2, 0.3, 0.5, 1) 0.024, 0.166, 0.755, 0.760, 0.784, 1.000; density monotone True; heaviest shells (lambda, mass) (0.151, 0.105), (0.141, 0.085), (0.186, 0.076), (0.132, 0.069), (0.174, 0.062), (0.123, 0.057)
+      canonical: M3 -1.079, Mall +0.758, IN-Mall +1.08, MID-T3 +0.68 | alt: M3 -1.018, Mall +1.079, IN-Mall +0.86, MID-T3 +0.98 | f* 0.0615 failing keys []
+CHECK MUTATE_M3_LP_line_bites: PASS {"t_tight": 0.4999999999999983, "t": 1.0179949981236365}
+
+===== G11a: G11R1's harness (W1 CENTRAL KRR1; W0 reported), galaxy layout E7
+GLX1 core. ISO1 build: KRR1 KA1-KA5 pass True; lenses per bin [50822, 41748, 43721, 45140]  [34 s]
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
+N-QNL shifts (WEB1 reading 1, e_N, A added) [canonical]: G100 -0.0031 G200 -0.0023 G300 -0.0014 G1M -0.0007 G3M +0.0001
+N-QNL shifts (WEB1 reading 1, e_N, A added) [alt]: G100 -0.0033 G200 -0.0025 G300 -0.0015 G1M -0.0008 G3M +0.0001
+G11R1. Harness loaded (GLX1 prefix of ISO1's build), KRR1 KA pass True  [34 s]
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing; changes no gate word.
+counts W0: excess M_b per lens per bin -2.505e+11, -4.661e+11, -4.256e+11, -1.149e+11
+counts W1: excess M_b per lens per bin -3.249e+10, -2.750e+10, 5.189e+10, 1.237e+11
+G11R1 prefix executed (sha256 ce1a8735f37891c6)
+CHECK K0_G11a_base_W1|canonical: PASS {"chi2": 199.11175882823207, "ref": 199.11175882823207}
+CHECK K0_G11a_base_W1|alt: PASS {"chi2": 195.82665415200586, "ref": 195.82665415200586}
+  [primary_eps1|W1|canonical] G100 +0.033(+1.2s) G200 +0.063(+2.4s)* G300 +0.112(+4.0s)* G1M +0.242(+9.0s)* G3M +0.422(+8.6s)* | chi2 285.02/48 p 2e-35
+  [primary_eps1|W1|alt] G100 -0.006(-0.2s) G200 +0.039(+1.5s) G300 +0.097(+3.5s)* G1M +0.232(+8.7s)* G3M +0.415(+8.5s)* | chi2 272.78/48 p 3.4e-33
+  [b1_s3.0|W1|canonical] G100 +0.052(+1.9s) G200 -0.053(-2.3s)* G300 -0.057(-2.5s)* G1M +0.114(+4.8s)* G3M +0.318(+7.1s)* | chi2 206.90/48 p 1.3e-21
+  [b1_s3.0|W1|alt] G100 +0.013(+0.5s) G200 -0.071(-3.2s)* G300 -0.067(-2.9s)* G1M +0.107(+4.6s)* G3M +0.312(+7.0s)* | chi2 207.57/48 p 9.8e-22
+  [LP_P|W1|canonical] G100 +0.021(+0.8s) G200 +0.125(+3.2s)* G300 -0.109(-5.0s)* G1M +0.058(+2.6s)* G3M +0.410(+8.3s)* | chi2 440.45/48 p 7.5e-65
+  [LP_P|W0|canonical] G100 +0.022(+0.8s) G200 +0.126(+3.2s)* G300 -0.108(-4.9s)* G1M +0.050(+2.3s)* G3M -0.288(-6.9s)* | chi2 512.38/48 p 5.8e-79
+  [LP_P|W1|alt] G100 -0.017(-0.7s) G200 +0.122(+3.3s)* G300 -0.117(-5.4s)* G1M +0.052(+2.3s)* G3M +0.403(+8.2s)* | chi2 422.99/48 p 1.9e-61
+  [LP_P|W0|alt] G100 -0.016(-0.6s) G200 +0.123(+3.3s)* G300 -0.116(-5.3s)* G1M +0.043(+2.0s)* G3M -0.296(-7.2s)* | chi2 500.07/48 p 1.6e-76
+  [LP_M|W1|canonical] G100 +0.070(+2.5s)* G200 -0.229(-11.9s)* G300 -0.254(-13.4s)* G1M +0.080(+3.5s)* G3M +0.320(+7.1s)* | chi2 571.42/48 p 1.1e-90
+  [LP_M|W0|canonical] G100 +0.071(+2.5s)* G200 -0.229(-11.8s)* G300 -0.253(-13.4s)* G1M +0.054(+2.5s)* G3M -0.351(-9.3s)* | chi2 706.32/48 p 7e-118
+  [LP_M|W1|alt] G100 +0.032(+1.2s) G200 -0.239(-12.6s)* G300 -0.260(-13.9s)* G1M +0.073(+3.2s)* G3M +0.314(+7.0s)* | chi2 588.55/48 p 4e-94
+  [LP_M|W0|alt] G100 +0.033(+1.2s) G200 -0.239(-12.5s)* G300 -0.260(-13.9s)* G1M +0.047(+2.2s)* G3M -0.357(-9.5s)* | chi2 730.05/48 p 1e-122
+
+===== (c1) y-keyed variation of nu, against SPARC at the same y
+  SPARC file sha256 80ee7c82994ed848; points 3166
+  [canonical|outer] y median 0.0285 (16-84 0.0203-0.0431); nu_formB 6.442, nu_need 8.158, D +0.1026 dex; SPARC n 562, median resid -0.0031, allowed 0.0691 -> NO-GO
+  [canonical|inner] y median 0.0928 (16-84 0.0729-0.1348); nu_formB 3.821, nu_need 6.410, D +0.2247 dex; SPARC n 1049, median resid +0.0172, allowed 0.0832 -> NO-GO
+  [alt|outer] y median 0.0229 (16-84 0.0163-0.0347); nu_formB 7.121, nu_need 7.995, D +0.0503 dex; SPARC n 541, median resid -0.0433, allowed 0.1093 -> not excluded
+  [alt|inner] y median 0.0756 (16-84 0.0595-0.1108); nu_formB 4.172, nu_need 6.410, D +0.1865 dex; SPARC n 1047, median resid -0.0183, allowed 0.0843 -> NO-GO
+  WORD (c1): NO-GO (y-keyed)
+
+===== (c2) hot-branch amplitude lift L (pred -> L pred, every key, hot systems)
+  ZN4 f* 0.034: L window [1.2727, 1.5606] OPEN; binding {'lo': 'h0672|G-OUT-M3', 'hi': 'h0672|G-IN-Mall'}
+  OTA1 rule f* 0.034 (M3, Mall, M2, M1): L window [1.1710, 1.5813]
+  ZN4 f* 0.0615: L window [1.2339, 1.5265] OPEN; binding {'lo': 'h0672|G-OUT-M3', 'hi': 'h0672|G-IN-Mall'}
+  OTA1 rule f* 0.0615 (M3, Mall, M2, M1): L window [1.1415, 1.5405]
+CHECK MUTATE_M2_L1_returns_ZN4: PASS {}
+  WORD (c2): CLOSES ALL 15 KEYS WITH ONE FITTED L
+
+===== words
+  (b) [canonical] {'word': 'CLOSES G13a ONLY BY A LAYOUT NOT DERIVED', 'b1_closing': [], 'lp_P': True, 'lp_M': True, 'g11_chi2': {'primary_eps1': 285.01633807464464, 'b1_s3.0': 206.8988219902373, 'LP_P': 440.4533688498165, 'LP_M': 571.4163033197891}, 'g11_base': 199.11175882823207, 'g11_not_worse': {'primary_eps1': False, 'b1_s3.0': False, 'LP_P': False, 'LP_M': False}}
+  (b) [alt] {'word': 'CLOSES G13a ONLY BY A LAYOUT NOT DERIVED', 'b1_closing': [], 'lp_P': True, 'lp_M': True, 'g11_chi2': {'primary_eps1': 272.7791956580255, 'b1_s3.0': 207.57022527715935, 'LP_P': 422.9931825289412, 'LP_M': 588.5494082371356}, 'g11_base': 195.82665415200586, 'g11_not_worse': {'primary_eps1': False, 'b1_s3.0': False, 'LP_P': False, 'LP_M': False}}
+
+checks: 14 pass, 0 fail.  done [203 s], peak RSS 1.72 GB.
+Information only; adopts nothing; changes no gate word.  kappa = 1/2, 5.41 and L* FITTED.
