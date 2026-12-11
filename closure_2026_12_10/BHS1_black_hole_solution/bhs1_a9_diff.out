@@ -1,0 +1,17 @@
+   Covariant  -295   /-- radii with r > 0 and 0 < f < 1. -/
+   Covariant  -296   def US (M Lam : ℝ) : Set ℝ := {r | 0 < r ∧ 0 < fS M Lam r ∧ fS M Lam r < 1}
+   Covariant  +295   /-- BHS1 A9: radii with r > 0 and f < 1 (no lower bound on f: the black-hole horizon f = 0 and the interior f < 0
+   Covariant  +296   are inside; A5-A8 used 0 < f < 1). -/
+   Covariant  +297   def US (M Lam : ℝ) : Set ℝ := {r | 0 < r ∧ fS M Lam r < 1}
+   Covariant  -321     have := hc.isOpen_inter_preimage isOpen_Ioi (isOpen_Ioo (a := (0:ℝ)) (b := 1))
+   Covariant  +322     have := hc.isOpen_inter_preimage isOpen_Ioi (isOpen_Iio (a := (1:ℝ)))
+   Covariant  -324     simp only [US, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_Ioi, Set.mem_preimage, Set.mem_Ioo]
+   Covariant  +325     simp only [US, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_Ioi, Set.mem_preimage, Set.mem_Iio]
+   Covariant  -328     have := hr.2.2; rw [fS_eq] at this; linarith
+   Covariant  +329     have := hr.2; rw [fS_eq] at this; linarith
+   Stationary -420     have h := hr.2.2; unfold fS at h; unfold wS; linarith
+   Stationary +420     have h := hr.2; unfold fS at h; unfold wS; linarith
+files: {'Covariant': {'lines_orig': 444, 'lines_copy': 445, 'changed': 11}, 'Variations': {'lines_orig': 656, 'lines_copy': 656, 'changed': 0}, 'Stationary': {'lines_orig': 1103, 'lines_copy': 1103, 'changed': 2}}
+lines of A5-A7 mentioning 0 < f: [['Covariant', 295, '/-- radii with r > 0 and 0 < f < 1. -/'], ['Covariant', 296, 'def US (M Lam : ℝ) : Set ℝ := {r | 0 < r ∧ 0 < fS M Lam r ∧ fS M Lam r < 1}']]
+UNEXPECTED changes: 0
+exit 0
