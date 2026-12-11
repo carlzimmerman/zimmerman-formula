@@ -247,3 +247,14 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
   with `python3 -I` from a scratch copy with its one input (`AGENTS_2026_12_09/KAPPA_HORIZON/numbers.json`) copied
   beside it. Peak RSS 3.0 GB. Nothing in the DeepSeek folder was changed or committed.
 
+## A13
+
+- **A13-D1 (closure conjunct).** `chain_closure_muK` carries `chain_closure`'s whole conclusion as one conjunct written
+  `type_of% (chain_closure ...)` rather than restating its 20 groups; the first build restated only groups 1 and 2 and
+  was changed before any result was read.
+- **A13-D2 (name clash).** `DRV1.CC` already has a `Phi0`; the closure theorem names `DRV1.MS.Phi0` in full.
+- **A13-D3 (physics rows).** The frozen text named the rows but not their masses and radii; the script fixes one
+  representative per row (1 Msun to 50 AU; 1e11 Msun, 30 kpc; 1e9 Msun, 10 kpc; 1e13 Msun, 500 kpc; 1e15 Msun, 2 Mpc).
+  No row is within a factor 10 of L_max at any mu_K on record, so another choice inside the graded ranges gives the
+  same inside / outside words.
+

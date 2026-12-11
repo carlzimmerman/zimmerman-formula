@@ -406,3 +406,37 @@ No count or word changes: 26 PROVED, 1 PROVED-DISCRETE, 1 COMPLETE-WITH-NUMERICS
   is now stated as the scope of those rows, not a new postulate, and no word changes.
 - **Not taken:** DeepSeek's G13a flip and 11/4/2 card (VG13 0fd650223c: 10/4/2/1 stands); DIAL1's 16/3 CMB pass
   (a footing recalibration only Carl can decide; XKP1 stands).
+
+## A13: the mu_K != 0 static sector (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A13.md`, origin f848593438)
+
+Verdict: **the window is a theorem; form B's own flux is not inside it.** A9's counts and words are unchanged
+(26 / 1 / 1 / 2 / 1 / 3 OPEN, S18 OPEN; SPINE CLOSED NO, COMPLETE NO). New modules `DRV1/MassShift.lean` (namespace
+`DRV1.MS`) and `DRV1/ChainClosureMuK.lean`; 16 theorems, each `[propext, Classical.choice, Quot.sound]`
+(`drv1_a13_axioms.out`), 0 sorry, peak RSS 3.3 GB; no lakefile edit.
+
+| item | statement (Lean) | A13 word |
+|---|---|---|
+| (a) window, any real Hilbert space | `shifted_existsUnique`: Phi continuous, midpoint strongly convex (modulus mu), Phi >= (mu/2)\|a\|^2 - c0, Poincare \|T a\|^2 <= lambda_1^-1 \|a\|^2, 0 <= mu_K^2 < mu lambda_1 => exactly one minimiser of Phi - (mu_K^2/2)\|T.\|^2 + l; `shifted_weak_EL`: it solves D(u;z) - mu_K^2 <Tu,Tz> + l z = 0 | **PROVED (mu_K != 0, inside the well-posed window)** |
+| (b) sharp converse, constant mu | `unbounded_above_window`: mu_K^2 > mu lambda_1 => E unbounded below (no minimiser); `flat_at_window`, `not_unique_at_window`: mu_K^2 = mu lambda_1, l(e) = 0 => E constant along the mode, never a unique minimiser | **PROVED** |
+| (c) SOB1 boxes, constant mu | `box_existsUnique`, `box_weak_EL` (mu <grad u, grad z> - mu_K^2 <u,z> + <rho,z> = 0 on H^1_0), `box_unbounded`, `box_not_unique` with the first sine mode `e1` (`e1_eig`: lambda_min <U u, U e1> = <u, e1>), lambda_min = pi^2 sum 1/L_i^2: -mu Lap u - mu_K^2 u = 4 pi G rho is well posed iff mu_K^2 < mu lambda_min | **PROVED (mu_K != 0, inside the well-posed window)** |
+| (d) closure | `DRV1.CC.chain_closure_muK`: A11's `chain_closure` whole conclusion (`type_of%`) and (a), (c) inside, (c) above, (c) at the edge, the window as an explicit antecedent | **PROVED (mu_K != 0, inside the well-posed window)** |
+| (d) A8-type lattices | covered by (a) when the lattice energy is strongly convex (finite-dimensional spaces are complete) | PROVED for strongly convex f; **OPEN for A8's own f_B** |
+| form B's flux mu(x) = x/(1+x) with mu_K != 0 | mu_min = inf mu = 0 at a field null, so the window mu_K^2 < mu_min lambda_1 is empty on any region holding a null; no existence or uniqueness theorem | **OPEN** (route: Rellich compactness of U, SOB1 `rellich`, plus SOB1's direct method for existence at mu_K^2 < lambda_1 in the large-field normalisation; uniqueness has no monotonicity argument at nulls) |
+
+MUTATE (predicted FAIL, both fail): M1 drop the window hypothesis (`assumption` fails); M2 claim unboundedness inside
+the window (type mismatch, `m2 < mu lambda_min` vs `mu lambda_min < m2`).
+
+**Physics (`drv1_a13_window.py`, `.out`, `.json`).** Cube of side L: L_max = pi sqrt(3 mu_min) / mu_K; mu_K does not
+depend on the footing; mu_min = form B's mu at the row's outer radius (canonical / alt a0); box = 2 R_out. This applies
+the linear window at mu_min: a necessary reading, not a certificate for form B.
+
+| mu_K on record | L_max at mu = 1 | solar system (50 AU) | SPARC disc | HUD | group | cluster |
+|---|---|---|---|---|---|---|
+| P9, 1e9 / Mpc (adopted) | 1122 AU | inside | outside (L_max 423 / 390 AU) | outside (136 / 124 AU) | outside | outside |
+| RPS1 BBN floor, 8.89e6 / Mpc | 0.61 pc | inside | outside | outside | outside | outside |
+| RPS1 KiDS-host ceiling, 0.063 / Mpc | 86 Mpc | inside | inside | inside | inside | inside |
+
+Same words on both footings (canonical / alt mu_min differ by ~15 %). At the adopted and BBN-floor mu_K every graded
+galaxy, group and cluster row lies outside even the linear window, by 5 to 9 dex; there the PROVED static rows hold
+only in the mu_K = 0 sector (A12's scope note), which FPC1 A5's premises force. Only at mu_K at or below RPS1's KiDS-host
+ceiling would every row sit inside, and there form B's own operator is still OPEN.

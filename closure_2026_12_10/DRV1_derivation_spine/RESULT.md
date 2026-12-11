@@ -1,4 +1,15 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A12). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A13). kappa, X and L* are FITTED
+
+**Addendum A13 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A13.md`, origin f848593438): SPINE CLOSED: NO.
+SPINE COMPLETE: NO.** No A9 count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). The mu_K != 0 static
+sector in Lean (`DRV1/MassShift.lean`, `DRV1/ChainClosureMuK.lean`; 16 theorems, standard axioms, 0 sorry; MUTATE
+M1, M2 fail):
+- Window theorem (any real Hilbert space), SOB1 boxes with constant mu, weak EL, `chain_closure_muK`:
+  **PROVED (mu_K != 0, inside the well-posed window)**, window mu_K^2 < mu lambda_1, lambda_1 = pi^2 sum 1/L_i^2.
+- Sharp converse (constant mu): above the window no minimiser; at the edge never a unique one: **PROVED**.
+- Form B's own flux with mu_K != 0, and A8's f_B lattice: **OPEN** (mu_min = 0 at nulls; window empty).
+- Physical window: at the adopted mu_K (1e9 / Mpc), L_max = 1122 AU; the solar system is inside, SPARC discs, HUDs,
+  groups and clusters are outside on both footings (also at the BBN floor); all inside only at the KiDS-host ceiling.
 
 **Addendum A12 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A12.md`, origin 9891f9504e): SPINE CLOSED: NO.
 SPINE COMPLETE: NO.** No count or word changes: 26 PROVED, 1 PROVED-DISCRETE, 1 COMPLETE-WITH-NUMERICS,
