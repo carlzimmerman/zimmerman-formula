@@ -1,0 +1,75 @@
+FXG13 A3: U-shape (the law's own profile up to the record's counted-once charge, then flat).  Adopts nothing; changes no gate word.
+
+===== G11a: FXG11's harness (fxg11.py prefix + fxg11_a2.py's U patch), capX = True
+  fxg11_a2.py sha256 888fefcbaf2e618a, fxg11.py sha256 1e65f8717ef19ef0 (read-only; FXG11's save() disabled)
+CHECK K0_g11a_base_W1|canonical: PASS {"chi2": 199.11175882823207, "ref": 199.1117588282}
+CHECK K0_fxg11_plainU_W1|canonical: PASS {"chi2": 128.8982200333282, "ref_run_a2": 128.9}
+  [canonical] U-shape | KRR W1 (registered): G100 +0.033(+1.2s) G200 +0.083(+3.1s)* G300 +0.094(+3.4s)* G1M +0.131(+5.6s)* G3M +0.262(+6.2s)* | chi2 192.63/48 p 3.2e-19 -> FAILS
+  [canonical] U-shape | raw K1000 D7 W1: G100 -0.049(-1.2s) G200 +0.026(+0.6s) G300 +0.017(+0.5s) G1M +0.009(+0.3s) G3M +0.036(+0.6s) | chi2 53.75/44 p 0.15 | lambda 0.875, 1.361, 1.408, 1.376 -> PASSES
+  [canonical] U-shape | KRR W0: G100 +0.033(+1.2s) G200 +0.083(+3.1s)* G300 +0.090(+3.3s)* G1M +0.091(+4.2s)* G3M -0.339(-9.4s)* | chi2 332.31/48 p 3.7e-44 -> FAILS
+  [canonical] U-shape | raw K1000 D7 W0: G100 -0.048(-1.2s) G200 +0.027(+0.7s) G300 +0.015(+0.4s) G1M -0.019(-0.6s) G3M -0.433(-8.3s)* | chi2 152.16/44 p 7.8e-14 | lambda 0.853, 1.362, 1.409, 1.377 -> FAILS
+CHECK K0_g11a_base_W1|alt: PASS {"chi2": 195.82665415200586, "ref": 195.826654152}
+CHECK K0_fxg11_plainU_W1|alt: PASS {"chi2": 96.24535245167291, "ref_run_a2": 96.25}
+  [alt] U-shape | KRR W1 (registered): G100 -0.005(-0.2s) G200 +0.043(+1.7s) G300 +0.054(+2.1s)* G1M +0.099(+4.4s)* G3M +0.261(+6.1s)* | chi2 170.86/48 p 1.1e-15 -> FAILS
+  [alt] U-shape | raw K1000 D7 W1: G100 -0.047(-1.2s) G200 +0.026(+0.6s) G300 +0.016(+0.4s) G1M +0.023(+0.7s) G3M +0.075(+1.2s) | chi2 51.79/44 p 0.2 | lambda 0.809, 1.236, 1.285, 1.258 -> PASSES
+  [alt] U-shape | KRR W0: G100 -0.005(-0.2s) G200 +0.043(+1.7s) G300 +0.052(+2.0s) G1M +0.065(+3.1s)* G3M -0.349(-9.8s)* | chi2 317.78/48 p 1.9e-41 -> FAILS
+  [alt] U-shape | raw K1000 D7 W0: G100 -0.047(-1.1s) G200 +0.026(+0.7s) G300 +0.015(+0.4s) G1M +0.001(+0.0s) G3M -0.407(-7.4s)* | chi2 135.34/44 p 3.1e-11 | lambda 0.792, 1.237, 1.286, 1.259 -> FAILS
+
+===== ZN4's own chain (OTA1's driver sha256 860abdab66075fcb; wrapper modes off / ident / S)
+  [BASE f* 0.034] done in 48 s
+    canonical: h0672 M3 +4.408 Mall +3.357 IN-Mall -0.50 MID-T3 +2.17 | h0686 M3 +4.074 Mall +3.643 IN-Mall -0.47 MID-T3 +2.54 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0129 rms 0.0750
+      all keys h0672: G-IN-all -0.49; G-MID-T1 +0.39; G-MID-T2 +1.54; G-MID-T3 +2.17; G-MID-b +1.07; G-OUT-all +0.82; G-OUT-T1 -0.02; G-OUT-T2 +0.40; G-OUT-T3 +1.04; G-OUT-b +0.85; G-OUT-Mall +3.36; G-OUT-M1 +0.79; G-OUT-M2 +1.90; G-OUT-M3 +4.41; G-IN-Mall -0.50
+      all keys h0686: G-IN-all -0.49; G-MID-T1 +0.59; G-MID-T2 +1.93; G-MID-T3 +2.54; G-MID-b +1.24; G-OUT-all +0.81; G-OUT-T1 -0.06; G-OUT-T2 +0.55; G-OUT-T3 +0.88; G-OUT-b +0.65; G-OUT-Mall +3.64; G-OUT-M1 +0.98; G-OUT-M2 +1.99; G-OUT-M3 +4.07; G-IN-Mall -0.47
+    alt: h0672 M3 +4.407 Mall +3.356 IN-Mall -0.50 MID-T3 +2.17 | h0686 M3 +4.070 Mall +3.642 IN-Mall -0.47 MID-T3 +2.53 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0129 rms 0.0750
+      all keys h0672: G-IN-all -0.49; G-MID-T1 +0.39; G-MID-T2 +1.54; G-MID-T3 +2.17; G-MID-b +1.07; G-OUT-all +0.82; G-OUT-T1 -0.02; G-OUT-T2 +0.40; G-OUT-T3 +1.04; G-OUT-b +0.85; G-OUT-Mall +3.36; G-OUT-M1 +0.79; G-OUT-M2 +1.90; G-OUT-M3 +4.41; G-IN-Mall -0.50
+      all keys h0686: G-IN-all -0.49; G-MID-T1 +0.59; G-MID-T2 +1.93; G-MID-T3 +2.53; G-MID-b +1.24; G-OUT-all +0.81; G-OUT-T1 -0.06; G-OUT-T2 +0.55; G-OUT-T3 +0.88; G-OUT-b +0.65; G-OUT-Mall +3.64; G-OUT-M1 +0.98; G-OUT-M2 +1.99; G-OUT-M3 +4.07; G-IN-Mall -0.47
+CHECK K0_chain_base|canonical|h0672: PASS {"Z": 4.408133798720584, "ref": 4.408134}
+CHECK K0_chain_base|canonical|h0686: PASS {"Z": 4.073680705868256, "ref": 4.073681}
+CHECK K0_chain_xcop|canonical: PASS {"mean": 0.012892785989206665, "rms": 0.07499191822919213}
+CHECK K0_chain_xcop|alt: PASS {"mean": 0.012892785989206665, "rms": 0.07499191822919213}
+  [BASE f* 0.0615] done in 47 s
+    canonical: h0672 M3 +4.130 Mall +3.151 IN-Mall -0.56 MID-T3 +2.00 | h0686 M3 +3.809 Mall +3.433 IN-Mall -0.52 MID-T3 +2.37 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0052 rms 0.0739
+      all keys h0672: G-IN-all -0.53; G-MID-T1 +0.31; G-MID-T2 +1.43; G-MID-T3 +2.00; G-MID-b +1.03; G-OUT-all +0.68; G-OUT-T1 -0.07; G-OUT-T2 +0.32; G-OUT-T3 +0.92; G-OUT-b +0.81; G-OUT-Mall +3.15; G-OUT-M1 +0.75; G-OUT-M2 +1.77; G-OUT-M3 +4.13; G-IN-Mall -0.56
+      all keys h0686: G-IN-all -0.54; G-MID-T1 +0.52; G-MID-T2 +1.82; G-MID-T3 +2.37; G-MID-b +1.20; G-OUT-all +0.66; G-OUT-T1 -0.11; G-OUT-T2 +0.47; G-OUT-T3 +0.77; G-OUT-b +0.61; G-OUT-Mall +3.43; G-OUT-M1 +0.95; G-OUT-M2 +1.87; G-OUT-M3 +3.81; G-IN-Mall -0.52
+    alt: h0672 M3 +4.129 Mall +3.150 IN-Mall -0.56 MID-T3 +2.00 | h0686 M3 +3.805 Mall +3.432 IN-Mall -0.52 MID-T3 +2.37 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0052 rms 0.0739
+      all keys h0672: G-IN-all -0.53; G-MID-T1 +0.31; G-MID-T2 +1.43; G-MID-T3 +2.00; G-MID-b +1.03; G-OUT-all +0.68; G-OUT-T1 -0.07; G-OUT-T2 +0.32; G-OUT-T3 +0.92; G-OUT-b +0.81; G-OUT-Mall +3.15; G-OUT-M1 +0.75; G-OUT-M2 +1.77; G-OUT-M3 +4.13; G-IN-Mall -0.56
+      all keys h0686: G-IN-all -0.54; G-MID-T1 +0.52; G-MID-T2 +1.82; G-MID-T3 +2.37; G-MID-b +1.20; G-OUT-all +0.66; G-OUT-T1 -0.11; G-OUT-T2 +0.47; G-OUT-T3 +0.77; G-OUT-b +0.61; G-OUT-Mall +3.43; G-OUT-M1 +0.95; G-OUT-M2 +1.87; G-OUT-M3 +3.81; G-IN-Mall -0.52
+  [S f* 0.034] done in 48 s
+    canonical: h0672 M3 +0.551 Mall -0.454 IN-Mall -0.46 MID-T3 +0.96 | h0686 M3 +0.328 Mall -0.308 IN-Mall -0.42 MID-T3 +1.30 | 13 of 15, over 2: ['G-MID-b', 'G-OUT-all'] | X-COP mean +0.1918 rms 0.2090
+      all keys h0672: G-IN-all -0.52; G-MID-T1 -1.79; G-MID-T2 -0.68; G-MID-T3 +0.96; G-MID-b +2.64; G-OUT-all -2.04; G-OUT-T1 -1.19; G-OUT-T2 -1.44; G-OUT-T3 -0.85; G-OUT-b +0.95; G-OUT-Mall -0.45; G-OUT-M1 -0.34; G-OUT-M2 -0.87; G-OUT-M3 +0.55; G-IN-Mall -0.46
+      all keys h0686: G-IN-all -0.56; G-MID-T1 -1.52; G-MID-T2 -0.29; G-MID-T3 +1.30; G-MID-b +2.72; G-OUT-all -2.08; G-OUT-T1 -1.26; G-OUT-T2 -1.23; G-OUT-T3 -0.94; G-OUT-b +0.76; G-OUT-Mall -0.31; G-OUT-M1 -0.17; G-OUT-M2 -0.61; G-OUT-M3 +0.33; G-IN-Mall -0.42
+    alt: h0672 M3 -0.299 Mall -0.829 IN-Mall -0.87 MID-T3 +0.07 | h0686 M3 -0.447 Mall -0.677 IN-Mall -0.76 MID-T3 +0.44 | 12 of 15, over 2: ['G-MID-T1', 'G-MID-b', 'G-OUT-all'] | X-COP mean +0.1342 rms 0.1561
+      all keys h0672: G-IN-all -0.78; G-MID-T1 -2.22; G-MID-T2 -1.37; G-MID-T3 +0.07; G-MID-b +2.46; G-OUT-all -2.31; G-OUT-T1 -1.21; G-OUT-T2 -1.53; G-OUT-T3 -1.20; G-OUT-b +0.70; G-OUT-Mall -0.83; G-OUT-M1 -0.34; G-OUT-M2 -0.92; G-OUT-M3 -0.30; G-IN-Mall -0.87
+      all keys h0686: G-IN-all -0.84; G-MID-T1 -1.96; G-MID-T2 -0.97; G-MID-T3 +0.44; G-MID-b +2.56; G-OUT-all -2.34; G-OUT-T1 -1.28; G-OUT-T2 -1.32; G-OUT-T3 -1.25; G-OUT-b +0.55; G-OUT-Mall -0.68; G-OUT-M1 -0.17; G-OUT-M2 -0.65; G-OUT-M3 -0.45; G-IN-Mall -0.76
+CHECK K1_total_counted_once|0.034: PASS {"max_rel": 0.0, "n_reached": 1318, "n": 1318}
+    KiDS [canonical] n 652 (switch inside r_ta: 652): record share 3.789/baryon; switch x_s 4.26 (r_s 1.25 Mpc = 0.215 r_ta; x_ta 20.4); delta M / C_rec at 0.42 / 1.42 / 3.0 Mpc: +0.071 / +0.438 / +0.293
+    KiDS [alt] n 652 (switch inside r_ta: 652): record share 3.789/baryon; switch x_s 4.26 (r_s 1.14 Mpc = 0.195 r_ta; x_ta 22.4); delta M / C_rec at 0.42 / 1.42 / 3.0 Mpc: +0.109 / +0.456 / +0.296
+    X-COP [canonical] n 7 (switch inside r_ta: 7): record share 4.068/baryon; switch x_s 4.54 (r_s 3.70 Mpc = 0.270 r_ta; x_ta 17.0); delta M / C_rec at 0.42 / 1.42 / 3.0 Mpc: -0.026 / -0.008 / +0.246
+    X-COP [alt] n 7 (switch inside r_ta: 7): record share 4.068/baryon; switch x_s 4.54 (r_s 3.37 Mpc = 0.246 r_ta; x_ta 18.7); delta M / C_rec at 0.42 / 1.42 / 3.0 Mpc: -0.017 / +0.033 / +0.335
+  [S f* 0.0615] done in 47 s
+    canonical: h0672 M3 +0.278 Mall -0.669 IN-Mall -0.48 MID-T3 +0.88 | h0686 M3 +0.057 Mall -0.529 IN-Mall -0.43 MID-T3 +1.22 | 13 of 15, over 2: ['G-MID-b', 'G-OUT-all'] | X-COP mean +0.1901 rms 0.2078
+      all keys h0672: G-IN-all -0.54; G-MID-T1 -1.87; G-MID-T2 -0.76; G-MID-T3 +0.88; G-MID-b +2.67; G-OUT-all -2.22; G-OUT-T1 -1.28; G-OUT-T2 -1.55; G-OUT-T3 -0.96; G-OUT-b +0.96; G-OUT-Mall -0.67; G-OUT-M1 -0.38; G-OUT-M2 -1.01; G-OUT-M3 +0.28; G-IN-Mall -0.48
+      all keys h0686: G-IN-all -0.58; G-MID-T1 -1.59; G-MID-T2 -0.37; G-MID-T3 +1.22; G-MID-b +2.73; G-OUT-all -2.20; G-OUT-T1 -1.24; G-OUT-T2 -1.37; G-OUT-T3 -1.04; G-OUT-b +0.71; G-OUT-Mall -0.53; G-OUT-M1 -0.20; G-OUT-M2 -0.75; G-OUT-M3 +0.06; G-IN-Mall -0.43
+    alt: h0672 M3 -0.629 Mall -1.073 IN-Mall -0.89 MID-T3 -0.01 | h0686 M3 -0.775 Mall -0.924 IN-Mall -0.79 MID-T3 +0.36 | 12 of 15, over 2: ['G-MID-T1', 'G-MID-b', 'G-OUT-all'] | X-COP mean +0.1324 rms 0.1550
+      all keys h0672: G-IN-all -0.80; G-MID-T1 -2.30; G-MID-T2 -1.46; G-MID-T3 -0.01; G-MID-b +2.48; G-OUT-all -2.52; G-OUT-T1 -1.30; G-OUT-T2 -1.66; G-OUT-T3 -1.34; G-OUT-b +0.70; G-OUT-Mall -1.07; G-OUT-M1 -0.38; G-OUT-M2 -1.07; G-OUT-M3 -0.63; G-IN-Mall -0.89
+      all keys h0686: G-IN-all -0.86; G-MID-T1 -2.01; G-MID-T2 -1.07; G-MID-T3 +0.36; G-MID-b +2.56; G-OUT-all -2.48; G-OUT-T1 -1.26; G-OUT-T2 -1.45; G-OUT-T3 -1.39; G-OUT-b +0.46; G-OUT-Mall -0.92; G-OUT-M1 -0.20; G-OUT-M2 -0.79; G-OUT-M3 -0.77; G-IN-Mall -0.79
+CHECK K1_total_counted_once|0.0615: PASS {"max_rel": 0.0, "n_reached": 1318, "n": 1318}
+    KiDS [canonical] n 652 (switch inside r_ta: 652): record share 3.794/baryon; switch x_s 4.26 (r_s 1.28 Mpc = 0.214 r_ta; x_ta 20.3); delta M / C_rec at 0.42 / 1.42 / 3.0 Mpc: +0.066 / +0.432 / +0.291
+    KiDS [alt] n 652 (switch inside r_ta: 652): record share 3.794/baryon; switch x_s 4.26 (r_s 1.16 Mpc = 0.195 r_ta; x_ta 22.3); delta M / C_rec at 0.42 / 1.42 / 3.0 Mpc: +0.102 / +0.454 / +0.293
+    X-COP [canonical] n 7 (switch inside r_ta: 7): record share 4.090/baryon; switch x_s 4.56 (r_s 3.78 Mpc = 0.273 r_ta; x_ta 16.9); delta M / C_rec at 0.42 / 1.42 / 3.0 Mpc: -0.026 / -0.013 / +0.232
+    X-COP [alt] n 7 (switch inside r_ta: 7): record share 4.090/baryon; switch x_s 4.56 (r_s 3.44 Mpc = 0.248 r_ta; x_ta 18.6); delta M / C_rec at 0.42 / 1.42 / 3.0 Mpc: -0.017 / +0.027 / +0.319
+  [IDENT f* 0.034] done in 46 s
+    canonical: h0672 M3 +4.408 Mall +3.357 IN-Mall -0.50 MID-T3 +2.17 | h0686 M3 +4.074 Mall +3.643 IN-Mall -0.47 MID-T3 +2.54 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0129 rms 0.0750
+      all keys h0672: G-IN-all -0.49; G-MID-T1 +0.39; G-MID-T2 +1.54; G-MID-T3 +2.17; G-MID-b +1.07; G-OUT-all +0.82; G-OUT-T1 -0.02; G-OUT-T2 +0.40; G-OUT-T3 +1.04; G-OUT-b +0.85; G-OUT-Mall +3.36; G-OUT-M1 +0.79; G-OUT-M2 +1.90; G-OUT-M3 +4.41; G-IN-Mall -0.50
+      all keys h0686: G-IN-all -0.49; G-MID-T1 +0.59; G-MID-T2 +1.93; G-MID-T3 +2.54; G-MID-b +1.24; G-OUT-all +0.81; G-OUT-T1 -0.06; G-OUT-T2 +0.55; G-OUT-T3 +0.88; G-OUT-b +0.65; G-OUT-Mall +3.64; G-OUT-M1 +0.98; G-OUT-M2 +1.99; G-OUT-M3 +4.07; G-IN-Mall -0.47
+    alt: h0672 M3 +4.407 Mall +3.356 IN-Mall -0.50 MID-T3 +2.17 | h0686 M3 +4.070 Mall +3.642 IN-Mall -0.47 MID-T3 +2.53 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0129 rms 0.0750
+      all keys h0672: G-IN-all -0.49; G-MID-T1 +0.39; G-MID-T2 +1.54; G-MID-T3 +2.17; G-MID-b +1.07; G-OUT-all +0.82; G-OUT-T1 -0.02; G-OUT-T2 +0.40; G-OUT-T3 +1.04; G-OUT-b +0.85; G-OUT-Mall +3.36; G-OUT-M1 +0.79; G-OUT-M2 +1.90; G-OUT-M3 +4.41; G-IN-Mall -0.50
+      all keys h0686: G-IN-all -0.49; G-MID-T1 +0.59; G-MID-T2 +1.93; G-MID-T3 +2.53; G-MID-b +1.24; G-OUT-all +0.81; G-OUT-T1 -0.06; G-OUT-T2 +0.55; G-OUT-T3 +0.88; G-OUT-b +0.65; G-OUT-Mall +3.64; G-OUT-M1 +0.98; G-OUT-M2 +1.99; G-OUT-M3 +4.07; G-IN-Mall -0.47
+CHECK K1_ident_reproduces_base: PASS {"max_abs_dZ": 0.0}
+
+===== words
+  [canonical] U-SHAPE PASSES G13a (KEYS BROKEN: G-MID-b, G-OUT-all, X-COP); G11a W1 chi2 192.63 vs 199.11 (NOT WORSE); f* 0.034: M3 +0.55, +0.33, 13 of 15, broken ['G-MID-b', 'G-OUT-all', 'X-COP'], moved in ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'], X-COP FAIL (+0.1918, 0.2090); f* 0.0615: M3 +0.28, +0.06, 13 of 15, broken ['G-MID-b', 'G-OUT-all', 'X-COP'], moved in ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'], X-COP FAIL (+0.1901, 0.2078)
+  [alt] U-SHAPE PASSES G13a (KEYS BROKEN: G-MID-T1, G-MID-b, G-OUT-all, X-COP); G11a W1 chi2 170.86 vs 195.83 (NOT WORSE); f* 0.034: M3 -0.30, -0.45, 12 of 15, broken ['G-MID-T1', 'G-MID-b', 'G-OUT-all', 'X-COP'], moved in ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'], X-COP FAIL (+0.1342, 0.1561); f* 0.0615: M3 -0.63, -0.77, 12 of 15, broken ['G-MID-T1', 'G-MID-b', 'G-OUT-all', 'X-COP'], moved in ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'], X-COP FAIL (+0.1324, 0.1550)
+
+checks: 11 pass, 0 fail.  done [375 s], peak RSS (this process) 1.85 GB, children 0.69 GB.
+Information only; adopts nothing; changes no gate word.  kappa = 1/2, 5.41 and L* FITTED.
