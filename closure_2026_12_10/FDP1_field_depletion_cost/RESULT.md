@@ -174,3 +174,10 @@ All are checked in Lean `budget_unpayable` and `transfer_forbidden`.
 | Lean MUTATE | exit 1 |
 | Lean | exit 0; 25 theorems on [propext, Classical.choice, Quot.sound] or none; zero errors |
 | Machine | 21 s + 351 s; peak RSS 0.73 / 1.67 GB |
+
+## Correction (A1, 2026-12-10)
+
+FDP1 A1 (`A1/RESULT.md`) proves the exact Bernoulli identity a_c - g = S_x from S's definition. With the lock this gives
+a_c - g = -(K/m) rho_x for **any W**: the term (W'' - K) P_x integrates into S_x, and no symmetry constant is needed.
+So section (2)'s "beyond linear response NOT DECIDED" is superseded. TRANSFER FORBIDDEN holds for any W, with m uniform
+in space at each instant. The other words are unchanged. The Lean statements above remain true as stated.
