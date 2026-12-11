@@ -1,0 +1,75 @@
+== BHS1/Covariant.lean vs BHS1/H/Covariant.lean
+20c20
+< namespace BHS1.A5
+---
+> namespace BHS1H.A5
+295,296c295,297
+< /-- radii with r > 0 and 0 < f < 1. -/
+< def US (M Lam : ℝ) : Set ℝ := {r | 0 < r ∧ 0 < fS M Lam r ∧ fS M Lam r < 1}
+---
+> /-- BHS1 A9: radii with r > 0 and f < 1 (no lower bound on f: the black-hole horizon f = 0 and the interior f < 0
+> are inside; A5-A8 used 0 < f < 1). -/
+> def US (M Lam : ℝ) : Set ℝ := {r | 0 < r ∧ fS M Lam r < 1}
+321c322
+<   have := hc.isOpen_inter_preimage isOpen_Ioi (isOpen_Ioo (a := (0:ℝ)) (b := 1))
+---
+>   have := hc.isOpen_inter_preimage isOpen_Ioi (isOpen_Iio (a := (1:ℝ)))
+324c325
+<   simp only [US, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_Ioi, Set.mem_preimage, Set.mem_Ioo]
+---
+>   simp only [US, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_Ioi, Set.mem_preimage, Set.mem_Iio]
+328c329
+<   have := hr.2.2; rw [fS_eq] at this; linarith
+---
+>   have := hr.2; rw [fS_eq] at this; linarith
+444c445
+< end BHS1.A5
+---
+> end BHS1H.A5
+diff exit 1
+== BHS1/Variations.lean vs BHS1/H/Variations.lean
+1c1
+< import BHS1.Covariant
+---
+> import BHS1.H.Covariant
+28c28
+< namespace BHS1.A6
+---
+> namespace BHS1H.A6
+30c30
+< open Real BHS1.A5
+---
+> open Real BHS1H.A5
+630c630
+< form with the boundary term dropped is `BHS1.A7.HilbertIntegrated`. `ELgrav` is that expression on the
+---
+> form with the boundary term dropped is `BHS1H.A7.HilbertIntegrated`. `ELgrav` is that expression on the
+656c656
+< end BHS1.A6
+---
+> end BHS1H.A6
+diff exit 1
+== BHS1/Stationary.lean vs BHS1/H/Stationary.lean
+1c1
+< import BHS1.Variations
+---
+> import BHS1.H.Variations
+23,24c23,24
+< namespace BHS1.A7
+< open Real BHS1.A5 BHS1.A6
+---
+> namespace BHS1H.A7
+> open Real BHS1H.A5 BHS1H.A6
+420c420
+<   have h := hr.2.2; unfold fS at h; unfold wS; linarith
+---
+>   have h := hr.2; unfold fS at h; unfold wS; linarith
+1102c1102
+< end BHS1.A7
+---
+> end BHS1H.A7
+diff exit 1
+== sorry/axiom grep BHS1/H
+grep exit 1 (1 = none)
+== sorry/axiom grep SOB1/Unique
+grep exit 1 (1 = none)

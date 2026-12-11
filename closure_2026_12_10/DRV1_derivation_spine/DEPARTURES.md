@@ -301,3 +301,16 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
   criteria before any check.
 - **A19-D2 (hash of BHS1 A8's criteria).** The message cites 20a2845881; BHS1's result commit cites acc83bf6de. The
   criteria file is byte-identical in both.
+
+## A20
+
+- **A20-D1 (hashes).** The message's hashes are origin commits. BHS1's result text cites its local criteria twin
+  563c67ca05. The lane files are byte-identical to 28f9fdf9a3 / 20a41732c4 (git diff, 0 lines). The SOB1 working-tree
+  files equal b3f2aa58a2 byte for byte.
+- **A20-D2 (watchdog).** The first K1/K2 run was stopped by DRV1's memory watchdog. It summed the RSS of every
+  process named lean, reached 6.19 GB, and sent kill to every process named lean. The DRV1 lean process itself
+  peaked at 5.73 GB (`time -l`), so another lean process was probably running at the time and may have been stopped
+  by that kill. No lean process was running when this was checked afterwards. The re-run uses a watchdog limited to
+  DRV1's own process tree: 5.75 GB, exit 0. No result rests on the stopped run.
+- **A20-D3 (P2's phrase).** The criteria were frozen after finding that DRV1's P2 has no "decay at infinity" clause.
+  The P2 grading records SOB1's note as information on S2b's R^3 statement, not on P2.

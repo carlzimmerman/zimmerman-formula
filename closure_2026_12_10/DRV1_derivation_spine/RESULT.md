@@ -1,4 +1,21 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A19). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A20). kappa, X and L* are FITTED
+
+**Addendum A20 (Carl's decision 2026-12-11; criteria `FROZEN_CRITERIA_A20.md`, origin 5e59bf63e4): SPINE CLOSED: NO.
+SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). Checks: 21/21 + 9/9 standard
+axioms, 0 sorry, peak RSS 5.75 GB; copy audit clean; HCK1 MUTATE fails.
+- **S18 (BHS1 A9): OPEN under A9.**
+  - Reading 2: S18-chart PROVED MODULO NAMED CLASSICAL THEOREM (Carroll (4.66); Hilbert 1915), now on
+    {r > 0, f < 1} off the axis, per fixed s. This covers the black-hole horizon and interior and, for Lambda > 0,
+    the cosmological horizon and beyond.
+  - Not certified: r = 0, the axis, the f = 1 level, the bifurcation sphere and second exterior, the glued
+    extension.
+- **S2b (SOB1 A6): OPEN.** R^3 uniqueness PROVED as a sub-statement (C^1, decay class; SOB1 D25, D26).
+  - Existence is the Prop `ExistsR3`, so A14's word does not apply.
+  - P2 is unchanged: it has no clause at infinity.
+- **S12d (HCK1 A1): OPEN.** Residual (e) now reads NO-GO IN CLASS Z (Lean implication from Z1-Z4; Z3 and E_tau are
+  sympy).
+  - Class S completion: candidate P18M, not adopted; postulates stay 2.
+  - Health checks H1-H4 come before any test.
 
 **Addendum A19 (Carl's decision 2026-12-11; criteria `FROZEN_CRITERIA_A19.md`, origin b10f1ee23e): SPINE CLOSED: NO.
 SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). Check: 8/8 standard axioms,

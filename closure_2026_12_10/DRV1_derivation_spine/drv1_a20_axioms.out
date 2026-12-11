@@ -1,0 +1,53 @@
+'BHS1H.A5.sds_einstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A5.stealth_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A5.sds_free_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A6.Sg_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A6.ELP_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A6.stealth_solves_A_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A7.stealth_action_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A5.Q_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A9.normal_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A9.gTT_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A9.infall_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A9.outgoing_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A9.old_sub_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A9.nonpos_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A9.all_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A9.f_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BHS1H.A7.stealth_action_stationary : ∀ {s M Lam : ℝ} {δ : BHS1H.A7.Var} {K : Set BHS1H.A5.X} {gam dF0 : ℝ},
+  s ^ 2 = 1 →
+    ∀ (mu K' : ℝ) {W F : ℝ → ℝ},
+      Continuous W →
+        Continuous F →
+          HasDerivAt W 0 0 →
+            W 0 = 0 →
+              HasDerivAt F dF0 0 →
+                F 0 = 0 →
+                  ∀ (dSgrav : BHS1H.A7.Var → ℝ),
+                    BHS1H.A7.HilbertIntegrated s M Lam K' dSgrav →
+                      BHS1H.A7.VarOK M Lam δ K →
+                        (∀ (a b : Fin 4) (x : BHS1H.A5.X), δ.G a b x = δ.G b a x) →
+                          HasDerivAt
+                              (fun ε => ∫ (x : BHS1H.A5.X), BHS1H.A7.Phi mu gam K' W F (BHS1H.A5.vS s M Lam) δ (ε, x)) 0
+                              0 ∧
+                            dSgrav δ = 0 ∧
+                              dSgrav δ +
+                                  deriv
+                                    (fun ε =>
+                                      ∫ (x : BHS1H.A5.X), BHS1H.A7.Phi mu gam K' W F (BHS1H.A5.vS s M Lam) δ (ε, x))
+                                    0 =
+                                0
+def BHS1H.A5.US : ℝ → ℝ → Set ℝ :=
+fun M Lam => {r | 0 < r ∧ BHS1H.A5.fS M Lam r < 1}
+'SOB1.R3U.unique_R3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SOB1.R3U.formB_unique_R3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SOB1.R3U.existsUnique_modulo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SOB1.R3U.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SOB1.R3U.gB_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SOB1.R3U.existsUnique_modulo : ∀ {A : SOB1.R3U.D3 → SOB1.R3.E3},
+  Continuous A →
+    (∀ (p q : SOB1.R3U.D3), 0 ≤ (p - q) (A p - A q)) →
+      (∀ (p q : SOB1.R3U.D3), (p - q) (A p - A q) = 0 → p = q) →
+        ∀ {ρ uref : SOB1.R3.E3 → ℝ},
+          SOB1.R3U.ExistsR3 A ρ uref → ∃! u, SOB1.R3U.WeakSol A ρ u ∧ SOB1.R3U.InClass A uref u
+exit 0
