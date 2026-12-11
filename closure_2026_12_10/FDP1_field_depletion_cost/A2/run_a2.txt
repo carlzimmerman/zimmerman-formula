@@ -1,0 +1,25 @@
+FDP1 A2: held-state test of U-shape and the record's layout on ZN4's chain. Adopts nothing; changes no gate word.
+  chain run 35 s: 666 cluster profiles (KiDS at its footing's h cell, X-COP)
+  CHECK K0_chain_base_unchanged|canonical: PASS {'xcop_mean': 0.012892785989206665}
+  CHECK K0_chain_base_unchanged|alt: PASS {'xcop_mean': 0.012892785989206665}
+  planted held layout at mu = 1/Mpc: NO BOUNDED SOLUTION (runaway) after 253 iterations
+  CHECK K_planted_held_mu0.3: PASS {'iterations': 47, 'carrier_over_baryons_rta': 124.10777339820949, 'C1': True, 'rho_min_over_max': 0.09864141979344505, 'neg_frac': 0.0, 'C2': True, 'C2_rms': 0.00053865408662087, 'm': 9.452581497864846e-47, 'mu_per_Mpc': 0.3000031124563407}
+  phantom-only layout (M_rho = 0): rho max |.| 3.17e-38 kg/m^3 (zero to grid accuracy), fitted m 2.91e-62
+  [ushape | canonical | KiDS] n 326: C1 0, C2 0, both 0; rho_min/max median -0.079, negative fraction median 0.582; C2 rms median 0.141; fitted mu median 0.756/Mpc; switch inside r_ta 326 (r_s/r_ta 0.216), flat zone all negative 326
+  [ushape | canonical | X-COP] n 7: C1 0, C2 0, both 0; rho_min/max median -0.051, negative fraction median 0.549; C2 rms median 0.147; fitted mu median 0.314/Mpc; switch inside r_ta 7 (r_s/r_ta 0.270), flat zone all negative 7
+  [ushape | alt | KiDS] n 326: C1 0, C2 0, both 0; rho_min/max median -0.101, negative fraction median 0.606; C2 rms median 0.137; fitted mu median 0.751/Mpc; switch inside r_ta 326 (r_s/r_ta 0.195), flat zone all negative 326
+  [ushape | alt | X-COP] n 7: C1 0, C2 0, both 0; rho_min/max median -0.062, negative fraction median 0.565; C2 rms median 0.145; fitted mu median 0.311/Mpc; switch inside r_ta 7 (r_s/r_ta 0.246), flat zone all negative 7
+  [record | canonical | KiDS] n 326: C1 0, C2 0, both 0; rho_min/max median -0.738, negative fraction median 0.932; C2 rms median 0.172; fitted mu median 0.000/Mpc
+  [record | canonical | X-COP] n 7: C1 0, C2 0, both 0; rho_min/max median -0.135, negative fraction median 0.842; C2 rms median 0.161; fitted mu median 0.297/Mpc
+  [record | alt | KiDS] n 326: C1 0, C2 0, both 0; rho_min/max median -1.000, negative fraction median 0.978; C2 rms median 0.221; fitted mu median 0.000/Mpc
+  [record | alt | X-COP] n 7: C1 0, C2 0, both 0; rho_min/max median -0.174, negative fraction median 0.864; C2 rms median 0.162; fitted mu median 0.240/Mpc
+  [MUTATE_noswitch | canonical | KiDS] n 326: C1 0, C2 0, both 0; rho_min/max median -0.004, negative fraction median 0.582; C2 rms median 0.164; fitted mu median 0.628/Mpc
+  [MUTATE_noswitch | canonical | X-COP] n 7: C1 0, C2 0, both 0; rho_min/max median -0.003, negative fraction median 0.549; C2 rms median 0.164; fitted mu median 0.278/Mpc
+  [MUTATE_noswitch | alt | KiDS] n 326: C1 0, C2 0, both 0; rho_min/max median -0.004, negative fraction median 0.598; C2 rms median 0.163; fitted mu median 0.611/Mpc
+  [MUTATE_noswitch | alt | X-COP] n 7: C1 0, C2 0, both 0; rho_min/max median -0.003, negative fraction median 0.565; C2 rms median 0.163; fitted mu median 0.270/Mpc
+  CHECK MUTATE_noswitch_bites|canonical: FAIL {'mutate_C1': 0, 'ushape_C1': 0}
+WORD [canonical] U-SHAPE IS NOT A HELD STATE ['C1 carrier positivity (flat zone)', 'C2 held relation']; control: RECORD LAYOUT IS NOT A HELD STATE (n 333, C1 0, C2 0, both 0)
+  CHECK MUTATE_noswitch_bites|alt: FAIL {'mutate_C1': 0, 'ushape_C1': 0}
+WORD [alt] U-SHAPE IS NOT A HELD STATE ['C1 carrier positivity (flat zone)', 'C2 held relation']; control: RECORD LAYOUT IS NOT A HELD STATE (n 333, C1 0, C2 0, both 0)
+
+FDP1 A2 done (35 s, peak RSS 0.09 GB).
