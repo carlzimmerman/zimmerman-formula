@@ -1,0 +1,59 @@
+FXG13 A1: held-charge constraint and hot-system layouts.  Adopts nothing; changes no gate word.
+  [canonical] mu_L 0.912 / mu_E 17.02: no static root iff u in (0.001437, 1.998563)
+  [alt] mu_L 0.759 / mu_E 17.02: no static root iff u in (0.000995, 1.999005)
+CHECK K0_SHELL1_no_root_charge: PASS {"mine": 50.07197896469719, "shell1": 50.07197896469719, "shells_no_root": [3, 4, 5, 6, 7, 8, 9, 10, 11]}
+CHECK K1_SIS_u_closed_form|sigma300: PASS {"median_rel": 0.0006328482854954798, "note": "shell-averaged density vs point formula; T2 says sigma cancels"}
+CHECK K1_SIS_u_closed_form|sigma1000: PASS {"median_rel": 0.0006328482855901818, "note": "shell-averaged density vs point formula; T2 says sigma cancels"}
+
+===== G11a groups: G11R1's harness, hook on M3_formB
+CHECK K0_G11a_base_W1|canonical: PASS {"chi2": 199.11175882823207, "ref": 199.11175882823207}
+  [C|W1|canonical] G100 -0.871(-103.3s)* G200 -0.564(-46.0s)* G300 -0.290(-16.3s)* G1M +0.046(+2.1s)* G3M +0.247(+5.8s)* | chi2 13228.39/48 p 0
+  [C|W0|canonical] G100 -0.871(-103.3s)* G200 -0.564(-46.0s)* G300 -0.290(-16.3s)* G1M -0.003(-0.2s) G3M -0.403(-11.3s)* | chi2 13431.88/48 p 0
+  [C05 (r_c 0.05 r_ta)|W1|canonical] G100 -0.871(-103.3s)* G200 -0.564(-46.0s)* G300 -0.291(-16.3s)* G1M +0.046(+2.1s)* G3M +0.258(+6.0s)* | chi2 13238.64/48 p 0
+  [canonical] groups: 600 layout calls; unheld fraction median 0.786 (16-84 0.466-0.937); r_*/r_ta median 0.997; r_ta median 0.65 Mpc
+CHECK K0_G11a_base_W1|alt: PASS {"chi2": 195.82665415200586, "ref": 195.82665415200586}
+  [C|W1|alt] G100 -0.904(-112.3s)* G200 -0.597(-50.8s)* G300 -0.324(-18.9s)* G1M +0.010(+0.5s) G3M +0.242(+5.7s)* | chi2 15713.84/48 p 0
+  [C|W0|alt] G100 -0.904(-112.3s)* G200 -0.597(-50.8s)* G300 -0.324(-18.9s)* G1M -0.033(-1.7s) G3M -0.418(-11.9s)* | chi2 15932.93/48 p 0
+  [C05 (r_c 0.05 r_ta)|W1|alt] G100 -0.904(-112.3s)* G200 -0.597(-50.8s)* G300 -0.324(-18.9s)* G1M +0.010(+0.5s) G3M +0.255(+5.9s)* | chi2 15725.94/48 p 0
+  [alt] groups: 600 layout calls; unheld fraction median 0.799 (16-84 0.494-0.948); r_*/r_ta median 0.997; r_ta median 0.65 Mpc
+
+===== ZN4's own chain (OTA1's driver, wrapper mode 'shell')
+  OTA1 driver sha256 860abdab66075fcb (its job() and cache are not used)
+  [BASE f* 0.034] done in 48 s
+    canonical: h0672 M3 +4.408 Mall +3.357 IN-Mall -0.50 MID-T3 +2.17 | h0686 M3 +4.074 Mall +3.643 IN-Mall -0.47 MID-T3 +2.54 | over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0129 rms 0.0750
+    alt: h0672 M3 +4.407 Mall +3.356 IN-Mall -0.50 MID-T3 +2.17 | h0686 M3 +4.070 Mall +3.642 IN-Mall -0.47 MID-T3 +2.53 | over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.0129 rms 0.0750
+CHECK K0_chain_base|canonical|h0672: PASS {"Z": 4.408133798720584, "ref": 4.408134}
+CHECK K0_chain_base|canonical|h0686: PASS {"Z": 4.073680705868256, "ref": 4.073681}
+CHECK K0_chain_xcop|canonical: PASS {"mean": 0.012892785989206665, "rms": 0.07499191822919213}
+CHECK K0_chain_xcop|alt: PASS {"mean": 0.012892785989206665, "rms": 0.07499191822919213}
+  [C f* 0.034] done in 48 s
+    canonical: h0672 M3 +4.447 Mall +3.078 IN-Mall -12.31 MID-T3 -0.18 | h0686 M3 +4.116 Mall +3.387 IN-Mall -10.76 MID-T3 +0.35 | over 2: ['G-IN-Mall', 'G-IN-all', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean -0.5006 rms 0.6463
+    alt: h0672 M3 +4.454 Mall +2.932 IN-Mall -14.56 MID-T3 -1.29 | h0686 M3 +4.117 Mall +3.224 IN-Mall -12.65 MID-T3 -0.57 | over 2: ['G-IN-Mall', 'G-IN-all', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean -0.5676 rms 0.7012
+CHECK K1_counted_once|0.034: PASS {"max_rel": 2.220446049250313e-16}
+    hosts KiDS [canonical] n 652: unheld fraction median 0.410 (16-84 0.318-0.603); r_*/r_ta median 0.148; r_ta median 5.97 Mpc; baryons on RM True
+    hosts KiDS [alt] n 652: unheld fraction median 0.458 (16-84 0.381-0.666); r_*/r_ta median 0.178; r_ta median 5.97 Mpc; baryons on RM True
+    hosts X-COP [canonical] n 7: unheld fraction median 0.240 (16-84 0.203-0.253); r_*/r_ta median 0.073; r_ta median 13.70 Mpc; baryons on RM True
+    hosts X-COP [alt] n 7: unheld fraction median 0.274 (16-84 0.244-0.296); r_*/r_ta median 0.084; r_ta median 13.70 Mpc; baryons on RM True
+  [C f* 0.0615] done in 55 s
+    canonical: h0672 M3 +4.202 Mall +2.857 IN-Mall -12.83 MID-T3 -0.63 | h0686 M3 +3.886 Mall +3.161 IN-Mall -11.23 MID-T3 +0.14 | over 2: ['G-IN-Mall', 'G-IN-all', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean -0.5087 rms 0.6507
+    alt: h0672 M3 +4.177 Mall +2.708 IN-Mall -15.13 MID-T3 -1.79 | h0686 M3 +3.868 Mall +2.988 IN-Mall -13.24 MID-T3 -1.03 | over 2: ['G-IN-Mall', 'G-IN-all', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean -0.5780 rms 0.7079
+CHECK K1_counted_once|0.0615: PASS {"max_rel": 2.220446049250313e-16}
+    hosts KiDS [canonical] n 652: unheld fraction median 0.409 (16-84 0.316-0.615); r_*/r_ta median 0.147; r_ta median 6.03 Mpc; baryons on RM True
+    hosts KiDS [alt] n 652: unheld fraction median 0.460 (16-84 0.380-0.677); r_*/r_ta median 0.176; r_ta median 6.03 Mpc; baryons on RM True
+    hosts X-COP [canonical] n 7: unheld fraction median 0.236 (16-84 0.203-0.251); r_*/r_ta median 0.072; r_ta median 13.84 Mpc; baryons on RM True
+    hosts X-COP [alt] n 7: unheld fraction median 0.275 (16-84 0.244-0.292); r_*/r_ta median 0.084; r_ta median 13.84 Mpc; baryons on RM True
+  [C05 f* 0.034] done in 52 s
+    canonical: h0672 M3 +4.399 Mall +3.044 IN-Mall -1.88 MID-T3 +0.10 | h0686 M3 +4.069 Mall +3.350 IN-Mall -1.52 MID-T3 +0.59 | over 2: ['G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.2433 rms 0.3672
+    alt: h0672 M3 +4.402 Mall +2.895 IN-Mall -2.51 MID-T3 -0.94 | h0686 M3 +4.066 Mall +3.184 IN-Mall -2.05 MID-T3 -0.27 | over 2: ['G-IN-Mall', 'G-IN-all', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP mean +0.1889 rms 0.3415
+CHECK K1_counted_once|0.034: PASS {"max_rel": 2.220446049250313e-16}
+    hosts KiDS [canonical] n 652: unheld fraction median 0.410 (16-84 0.318-0.603); r_*/r_ta median 0.148; r_ta median 5.97 Mpc; baryons on RM True
+    hosts KiDS [alt] n 652: unheld fraction median 0.458 (16-84 0.381-0.666); r_*/r_ta median 0.178; r_ta median 5.97 Mpc; baryons on RM True
+    hosts X-COP [canonical] n 7: unheld fraction median 0.240 (16-84 0.203-0.253); r_*/r_ta median 0.073; r_ta median 13.70 Mpc; baryons on RM True
+    hosts X-COP [alt] n 7: unheld fraction median 0.274 (16-84 0.244-0.296); r_*/r_ta median 0.084; r_ta median 13.70 Mpc; baryons on RM True
+
+===== words
+  [canonical] NO DERIVED v*: {'word': 'NO DERIVED v*', 'G13a_pass': False, 'G13a_by_fs': {'0.034': False, '0.0615': False}, 'G11a_chi2': 13228.385153590974, 'G11a_not_worse': False, 'xcop_pass': False, 'xcop': {'mean': -0.5006273204073707, 'rms': 0.646334163106233}, 'clusters_unheld': 0.40956557955862966, 'groups_unheld': 0.7863818054204579, 'separates_in_needed_direction': False}
+  [alt] NO DERIVED v*: {'word': 'NO DERIVED v*', 'G13a_pass': False, 'G13a_by_fs': {'0.034': False, '0.0615': False}, 'G11a_chi2': 15713.838930908498, 'G11a_not_worse': False, 'xcop_pass': False, 'xcop': {'mean': -0.5676032489026384, 'rms': 0.7012174139837087}, 'clusters_unheld': 0.45795843499925354, 'groups_unheld': 0.7993104317636, 'separates_in_needed_direction': False}
+
+checks: 11 pass, 0 fail.  done [320 s], peak RSS 1.67 GB.
+Information only; adopts nothing; changes no gate word.  kappa = 1/2, 5.41 and L* FITTED.

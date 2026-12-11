@@ -1,0 +1,44 @@
+FXG13 A1: held-charge constraint and hot-system layouts.  Adopts nothing; changes no gate word.
+  [canonical] mu_L 0.912 / mu_E 17.02: no static root iff u in (0.001437, 1.998563)
+  [alt] mu_L 0.759 / mu_E 17.02: no static root iff u in (0.000995, 1.999005)
+CHECK K0_SHELL1_no_root_charge: PASS {"mine": 50.07197896469719, "shell1": 50.07197896469719, "shells_no_root": [3, 4, 5, 6, 7, 8, 9, 10, 11]}
+CHECK K1_SIS_u_closed_form|sigma300: PASS {"median_rel": 0.0006328482854954798, "note": "shell-averaged density vs point formula; T2 says sigma cancels"}
+CHECK K1_SIS_u_closed_form|sigma1000: PASS {"median_rel": 0.0006328482855901818, "note": "shell-averaged density vs point formula; T2 says sigma cancels"}
+
+===== G11a groups: G11R1's harness, hook on M3_formB
+GLX1 core. ISO1 build: KRR1 KA1-KA5 pass True; lenses per bin [50822, 41748, 43721, 45140]  [31 s]
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
+N-QNL shifts (WEB1 reading 1, e_N, A added) [canonical]: G100 -0.0031 G200 -0.0023 G300 -0.0014 G1M -0.0007 G3M +0.0001
+N-QNL shifts (WEB1 reading 1, e_N, A added) [alt]: G100 -0.0033 G200 -0.0025 G300 -0.0015 G1M -0.0008 G3M +0.0001
+G11R1. Harness loaded (GLX1 prefix of ISO1's build), KRR1 KA pass True  [31 s]
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing; changes no gate word.
+counts W0: excess M_b per lens per bin -2.505e+11, -4.661e+11, -4.256e+11, -1.149e+11
+counts W1: excess M_b per lens per bin -3.249e+10, -2.750e+10, 5.189e+10, 1.237e+11
+CHECK K0_G11a_base_W1|canonical: PASS {"chi2": 199.11175882823207, "ref": 199.11175882823207}
+  [C|W1|canonical] G100 -0.284(-14.6s)* G200 -0.149(-7.1s)* G300 -0.062(-2.6s)* G1M +0.103(+4.5s)* G3M +0.262(+6.1s)* | chi2 503.05/48 p 4e-77
+  [C|W0|canonical] G100 -0.283(-14.6s)* G200 -0.149(-7.1s)* G300 -0.062(-2.6s)* G1M +0.073(+3.4s)* G3M -0.342(-9.7s)* | chi2 643.13/48 p 4.3e-105
+  [C05 (r_c 0.05 r_ta)|W1|canonical] G100 -0.284(-14.6s)* G200 -0.149(-7.1s)* G300 -0.062(-2.6s)* G1M +0.103(+4.5s)* G3M +0.265(+6.2s)* | chi2 503.89/48 p 2.8e-77
+  [canonical] groups: 600 layout calls; unheld fraction median 0.213 (16-84 0.063-0.533); r_*/r_ta median 0.155; r_ta median 0.65 Mpc
+CHECK K0_G11a_base_W1|alt: PASS {"chi2": 195.82665415200586, "ref": 195.82665415200586}
+  [C|W1|alt] G100 -0.150(-6.7s)* G200 -0.069(-3.0s)* G300 -0.008(-0.3s) G1M +0.146(+6.1s)* G3M +0.264(+6.2s)* | chi2 268.46/48 p 2.1e-32
+  [C|W0|alt] G100 -0.150(-6.7s)* G200 -0.069(-3.0s)* G300 -0.008(-0.3s) G1M +0.110(+4.9s)* G3M -0.328(-9.1s)* | chi2 397.68/48 p 1.4e-56
+  [C05 (r_c 0.05 r_ta)|W1|alt] G100 -0.150(-6.7s)* G200 -0.069(-3.0s)* G300 -0.008(-0.3s) G1M +0.146(+6.1s)* G3M +0.266(+6.2s)* | chi2 268.88/48 p 1.7e-32
+  [alt] groups: 600 layout calls; unheld fraction median 0.200 (16-84 0.052-0.506); r_*/r_ta median 0.102; r_ta median 0.65 Mpc
+
+===== ZN4's own chain (OTA1's driver, wrapper mode 'shell')
+  OTA1 driver sha256 860abdab66075fcb (its job() and cache are not used)
+  [C f* 0.034] done in 47 s
+    canonical: h0672 M3 -3.487 Mall -1.523 IN-Mall -36.22 MID-T3 -14.46 | h0686 M3 -3.249 Mall -1.296 IN-Mall -30.13 MID-T3 -12.74 | over 2: ['G-IN-Mall', 'G-IN-all', 'G-MID-T1', 'G-MID-T2', 'G-MID-T3', 'G-MID-b', 'G-OUT-M3', 'G-OUT-T3', 'G-OUT-all'] | X-COP mean -1.0530 rms 1.1250
+    alt: h0672 M3 -3.491 Mall -1.375 IN-Mall -32.35 MID-T3 -13.37 | h0686 M3 -3.248 Mall -1.130 IN-Mall -27.43 MID-T3 -11.84 | over 2: ['G-IN-Mall', 'G-IN-all', 'G-MID-T1', 'G-MID-T2', 'G-MID-T3', 'G-MID-b', 'G-OUT-M3', 'G-OUT-T3', 'G-OUT-all'] | X-COP mean -1.0321 rms 1.1049
+CHECK K1_counted_once|0.034: PASS {"max_rel": 2.220446049250313e-16}
+    hosts KiDS [canonical] n 652: unheld fraction median 0.581 (16-84 0.305-0.673); r_*/r_ta median 0.998; r_ta median 5.97 Mpc; baryons on RM True
+    hosts KiDS [alt] n 652: unheld fraction median 0.529 (16-84 0.256-0.613); r_*/r_ta median 0.997; r_ta median 5.97 Mpc; baryons on RM True
+    hosts X-COP [canonical] n 7: unheld fraction median 0.759 (16-84 0.746-0.796); r_*/r_ta median 0.998; r_ta median 13.70 Mpc; baryons on RM True
+    hosts X-COP [alt] n 7: unheld fraction median 0.725 (16-84 0.703-0.755); r_*/r_ta median 0.998; r_ta median 13.70 Mpc; baryons on RM True
+
+===== words
+  [canonical] NO DERIVED v*: {'word': 'NO DERIVED v*', 'G13a_pass': False, 'G13a_by_fs': {'0.034': False}, 'G11a_chi2': 503.0538092296987, 'G11a_not_worse': False, 'xcop_pass': False, 'xcop': {'mean': -1.0530200901460547, 'rms': 1.1250279153797595}, 'clusters_unheld': 0.5814077368997684, 'groups_unheld': 0.21292171297220983, 'separates_in_needed_direction': True}
+  [alt] NO DERIVED v*: {'word': 'NO DERIVED v*', 'G13a_pass': False, 'G13a_by_fs': {'0.034': False}, 'G11a_chi2': 268.4595318242217, 'G11a_not_worse': False, 'xcop_pass': False, 'xcop': {'mean': -1.0321263914576648, 'rms': 1.1049379477252494}, 'clusters_unheld': 0.5286952431605, 'groups_unheld': 0.2003120084974891, 'separates_in_needed_direction': True}
+
+checks: 6 pass, 0 fail.  done [164 s], peak RSS 1.68 GB.
+Information only; adopts nothing; changes no gate word.  kappa = 1/2, 5.41 and L* FITTED.
