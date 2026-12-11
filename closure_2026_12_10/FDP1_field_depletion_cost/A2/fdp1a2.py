@@ -83,18 +83,26 @@ def layout(c, kind):
     return o
 
 # ---------------------------------------------------------------- K: a planted held layout on the first cluster's baryons
-c0 = ST[0]; r = np.array(c0["r"]); Mb = np.array(c0["Mb"]); a0 = A0[c0["foot"]]; m_pl = (1 / MPC) ** 2
-Mrho = np.zeros_like(r)
-for it in range(200):
-    u_ = GN * (Mb + Mrho) / (r ** 2 * a0); hh = u_ / 2 + np.sqrt(u_ ** 2 / 4 + u_); Mtot = r ** 2 * a0 * hh / GN
-    g = GN * Mtot / r ** 2; Phi = np.concatenate([[0.0], np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(r))])
-    rho = (m_pl / KK) * (1.1 * Phi[-1] - Phi)
-    shell = 4 * math.pi * np.concatenate([[r[0] ** 3 / 3 * rho[0]], np.cumsum(0.5 * (rho[1:] * r[1:] ** 2 + rho[:-1] * r[:-1] ** 2) * np.diff(r))])
-    if np.max(np.abs(shell - Mrho)) <= 1e-10 * np.max(np.abs(shell)): Mrho = shell; break
-    Mrho = shell
+c0 = ST[0]; r = np.array(c0["r"]); Mb = np.array(c0["Mb"]); a0 = A0[c0["foot"]]
+def planted(m_pl, nit=2000):
+    Mrho = np.zeros_like(r)
+    with np.errstate(all="ignore"):
+        for it in range(nit):
+            u_ = GN * (Mb + Mrho) / (r ** 2 * a0); hh = u_ / 2 + np.sqrt(u_ ** 2 / 4 + u_); Mtot = r ** 2 * a0 * hh / GN
+            g = GN * Mtot / r ** 2; Phi = np.concatenate([[0.0], np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(r))])
+            rho = (m_pl / KK) * (1.1 * Phi[-1] - Phi)
+            shell = 4 * math.pi * np.concatenate([[r[0] ** 3 / 3 * rho[0]], np.cumsum(0.5 * (rho[1:] * r[1:] ** 2 + rho[:-1] * r[:-1] ** 2) * np.diff(r))])
+            if not np.all(np.isfinite(shell)): return None, it + 1
+            if np.max(np.abs(shell - Mrho)) <= 1e-10 * np.max(np.abs(shell)): return shell, it + 1
+            Mrho = shell
+    return None, nit
+# D (departure): the frozen planted m = 1/Mpc^2 has no bounded self-consistent held carrier on this family; printed, then mu = 0.3/Mpc
+Mr1, it1 = planted((1 / MPC) ** 2); P(f"  planted held layout at mu = 1/Mpc: {'converged' if Mr1 is not None else 'NO BOUNDED SOLUTION (runaway)'} after {it1} iterations")
+RES["planted_mu1_bounded"] = Mr1 is not None
+m_pl = (0.3 / MPC) ** 2; Mrho, it = planted(m_pl)
 u_ = GN * (Mb + Mrho) / (r ** 2 * a0); hh = u_ / 2 + np.sqrt(u_ ** 2 / 4 + u_); Npl = r ** 2 * a0 * hh / GN - Mb
 _, rho_k, _, Phi_k = split(r, Mb, Npl, a0); ok = conds(r, c0["rta"], rho_k, Phi_k)
-chk("K_planted_held", ok["C1"] and ok["C2"] and abs(ok["mu_per_Mpc"] - 1.0) <= 0.05, iterations=it + 1, **ok)
+chk("K_planted_held_mu0.3", Mrho is not None and ok["C1"] and ok["C2"] and abs(ok["mu_per_Mpc"] / 0.3 - 1.0) <= 0.05, iterations=it, carrier_over_baryons_rta=float(Mrho[-1] / Mb[-1]), **ok)
 _, rho_z, _, Phi_z = split(r, Mb, r ** 2 * a0 * (lambda u: u / 2 + np.sqrt(u ** 2 / 4 + u))(GN * Mb / (r ** 2 * a0)) / GN - Mb, a0)
 oz = conds(r, c0["rta"], rho_z, Phi_z); P(f"  phantom-only layout (M_rho = 0): rho max |.| {np.abs(rho_z).max():.2e} kg/m^3 (zero to grid accuracy), fitted m {oz['m']:.2e}")
 save()
