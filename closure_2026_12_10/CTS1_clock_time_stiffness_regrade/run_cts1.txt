@@ -1,0 +1,133 @@
+run_cts1: main run, 2026-12-11T00:10Z
+CTS1 numbers . Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Harness: SV5 load_growth. Background CLASS h 0.6500; dchi2 line I2.DCHI2_LINE = 4.0; DUST = 1e+08 per Mpc; harness k grid 1e-04-10 per Mpc (70), z grid 0.02-20.0 (120)
+Diff of the two solvers (unified, 0 context):
+  --- solve_gen (QX7 iter_3, arm J)
+  +++ solve_gen (CTS1 copy, arm S)
+  @@ -11 +11 @@
+  -        A = np.zeros((nk, 4, 4)); A[:, 0, 1] = 1; A[:, 1, 0] = 1.5 * Od * (1 - jeans); A[:, 1, 1] = -(2 + dl)
+  +        A = np.zeros((nk, 4, 4)); A[:, 0, 1] = 1; A[:, 1, 0] = 1.5 * Od / (1 + jeans); A[:, 1, 1] = -(2 + dl)
+Changed lines: 2 (one line replaced, as frozen)
+K0 arm J vs SV5 T0.2 (48 cells): max relative difference 0.000e+00 -> PASS
+K1 mu = dust: dchi2 J 7.71e-08 S 7.71e-08; max |T^2 - 1| J 4.37e-10 S 4.37e-10 -> PASS
+(i) step grid: dust for z >= z_s, mu_L = 2 pi / lambda_L below. dchi2 arm J | arm S; T^2(k = 1 h/Mpc, z 0) J | S
+  lambda_L   1.000 Mpc (mu 6.283): z_s 0.1: 0.01|0.01 T2 1.000|1.000, z_s 0.25: 0.11|0.05 T2 1.000|1.000, z_s 0.5: 0.74|0.28 T2 0.999|0.999, z_s 0.75: 2.71|0.81 T2 0.997|0.997, z_s 1.0: 7.28|1.82 T2 0.994|0.995, z_s 1.5: 30.11|5.75 T2 0.987|0.988, z_s 2.0: 77.58|12.42 T2 0.977|0.978
+  lambda_L   3.000 Mpc (mu 2.094): z_s 0.1: 0.11|-0.00 T2 1.000|1.000, z_s 0.25: 1.80|-0.00 T2 0.997|0.998, z_s 0.5: 22.04|0.27 T2 0.989|0.990, z_s 0.75: 94.12|1.41 T2 0.973|0.978, z_s 1.0: 224.34|3.81 T2 0.951|0.961, z_s 1.5: 514.55|12.66 T2 0.887|0.918, z_s 2.0: 731.48|25.75 T2 0.804|0.868
+  lambda_L   6.283 Mpc (mu 1.000): z_s 0.1: 0.65|-0.01 T2 0.998|0.999, z_s 0.25: 19.11|-0.03 T2 0.989|0.993, z_s 0.5: 212.23|0.25 T2 0.951|0.972, z_s 0.75: 509.24|1.33 T2 0.886|0.940, z_s 1.0: 701.26|3.36 T2 0.797|0.902, z_s 1.5: 996.51|9.83 T2 0.574|0.819, z_s 2.0: 1045.92|18.16 T2 0.345|0.738
+  lambda_L   8.213 Mpc (mu 0.765): z_s 0.1: 1.35|-0.00 T2 0.997|0.998, z_s 0.25: 46.27|0.00 T2 0.981|0.990, z_s 0.5: 383.10|0.30 T2 0.918|0.963, z_s 0.75: 663.29|1.26 T2 0.811|0.924, z_s 1.0: 868.69|2.90 T2 0.672|0.879, z_s 1.5: 972.19|7.76 T2 0.365|0.786, z_s 2.0: 1037.01|13.62 T2 0.125|0.700
+  lambda_L  10.000 Mpc (mu 0.628): z_s 0.1: 2.40|-0.00 T2 0.996|0.998, z_s 0.25: 86.32|0.02 T2 0.972|0.988, z_s 0.5: 515.23|0.34 T2 0.880|0.957, z_s 0.75: 762.51|1.17 T2 0.729|0.914, z_s 1.0: 947.31|2.51 T2 0.545|0.865, z_s 1.5: 962.62|6.22 T2 0.197|0.766, z_s 2.0: 1022.75|10.46 T2 0.018|0.677
+  lambda_L  20.000 Mpc (mu 0.314): z_s 0.1: 22.55|0.01 T2 0.984|0.997, z_s 0.25: 455.39|0.06 T2 0.891|0.983, z_s 0.5: 840.61|0.28 T2 0.580|0.942, z_s 0.75: 788.36|0.65 T2 0.223|0.889, z_s 1.0: 842.52|1.11 T2 0.020|0.832, z_s 1.5: 385.67|2.12 T2 0.108|0.724, z_s 2.0: 444.86|3.05 T2 0.058|0.633
+  lambda_L  30.000 Mpc (mu 0.209): z_s 0.1: 83.92|0.01 T2 0.964|0.997, z_s 0.25: 648.38|0.05 T2 0.766|0.982, z_s 0.5: 736.15|0.18 T2 0.249|0.938, z_s 0.75: 818.89|0.37 T2 0.000|0.883, z_s 1.0: 620.65|0.57 T2 0.130|0.824, z_s 1.5: 287.13|0.96 T2 0.018|0.715, z_s 2.0: 417.26|1.28 T2 0.291|0.623
+M-mono (arm S, T^2(k, z 0) on k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0] + 1 h/Mpc): PASS; violations 0
+  beside: arm S dchi2 non-decreasing in lambda_L at fixed z_s: no, 30 cases, largest 7.59
+(ii) E-host: dust for z > 0.5 (z >= 0.5 as in the step rule), the host bound below
+  [canonical] SV5_T0.3 mu 0.3149 (lambda 19.95 Mpc): dchi2 J 839.87 | S 0.28; T^2(1 h/Mpc, z0) J 0.582 | S 0.942; sigma8 loss est J 1.21 % | S 0.71 %
+      arm S T^2 z0 k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0]: 0.997 0.990 0.973 0.955 0.947 0.941 0.938
+  [canonical] MK1_KiDS mu 1.0000 (lambda 6.28 Mpc): dchi2 J 212.23 | S 0.25; T^2(1 h/Mpc, z0) J 0.951 | S 0.972; sigma8 loss est J 0.13 % | S 0.11 %
+      arm S T^2 z0 k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0]: 1.000 0.999 0.996 0.988 0.980 0.970 0.958
+  [canonical] C56_KiDS(reported) mu 0.0630 (lambda 99.73 Mpc): dchi2 J 376.61 | S 0.02; T^2(1 h/Mpc, z0) J 0.098 | S 0.935; sigma8 loss est J 21.21 % | S 2.55 %
+      arm S T^2 z0 k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0]: 0.966 0.947 0.938 0.936 0.935 0.935 0.935
+  [alt] SV5_T0.3 mu 0.3149 (lambda 19.95 Mpc): dchi2 J 839.87 | S 0.28; T^2(1 h/Mpc, z0) J 0.582 | S 0.942; sigma8 loss est J 1.21 % | S 0.71 %
+      arm S T^2 z0 k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0]: 0.997 0.990 0.973 0.955 0.947 0.941 0.938
+  [alt] MK1_KiDS mu 0.7650 (lambda 8.21 Mpc): dchi2 J 383.10 | S 0.30; T^2(1 h/Mpc, z0) J 0.918 | S 0.963; sigma8 loss est J 0.21 % | S 0.18 %
+      arm S T^2 z0 k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0]: 1.000 0.998 0.993 0.982 0.972 0.961 0.951
+  [alt] C56_KiDS(reported) mu 0.0630 (lambda 99.73 Mpc): dchi2 J 376.61 | S 0.02; T^2(1 h/Mpc, z0) J 0.098 | S 0.935; sigma8 loss est J 21.21 % | S 2.55 %
+      arm S T^2 z0 k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0]: 0.966 0.947 0.938 0.936 0.935 0.935 0.935
+(iii) power laws in cosmic time: mu = mu_host (t(z 0.5) / t)^q; t from the harness H table; t(z 0.5)/t(z 2) = 2.6383
+  mu_host 0.3149 q 3: mu(z 2) 5.78 vs 17.02 -> BELOW; dchi2 J 1343.08 | S 35.74; T^2(1 h/Mpc, z0) J 0.058 | S 0.765; sigma8 loss est S 2.48 %
+  mu_host 0.3149 q 4: mu(z 2) 15.26 vs 17.02 -> BELOW; dchi2 J 1310.17 | S 14.91; T^2(1 h/Mpc, z0) J 0.011 | S 0.822; sigma8 loss est S 2.26 %
+  mu_host 0.3149 q 6: mu(z 2) 106.21 vs 17.02 -> ok; dchi2 J 869.24 | S 4.70; T^2(1 h/Mpc, z0) J 0.006 | S 0.869; sigma8 loss est S 2.28 %
+  mu_host 0.7650 q 3: mu(z 2) 14.05 vs 17.02 -> BELOW; dchi2 J 956.07 | S 21.48; T^2(1 h/Mpc, z0) J 0.678 | S 0.880; sigma8 loss est S 0.69 %
+  mu_host 0.7650 q 4: mu(z 2) 37.07 vs 17.02 -> ok; dchi2 J 1039.44 | S 9.49; T^2(1 h/Mpc, z0) J 0.597 | S 0.901; sigma8 loss est S 0.74 %
+  mu_host 0.7650 q 6: mu(z 2) 258.01 vs 17.02 -> ok; dchi2 J 1251.10 | S 3.31; T^2(1 h/Mpc, z0) J 0.215 | S 0.917; sigma8 loss est S 1.00 %
+  mu_host 1.0000 q 3: mu(z 2) 18.36 vs 17.02 -> ok; dchi2 J 727.55 | S 17.34; T^2(1 h/Mpc, z0) J 0.799 | S 0.908; sigma8 loss est S 0.44 %
+  mu_host 1.0000 q 4: mu(z 2) 48.45 vs 17.02 -> ok; dchi2 J 832.01 | S 7.91; T^2(1 h/Mpc, z0) J 0.744 | S 0.921; sigma8 loss est S 0.49 %
+  mu_host 1.0000 q 6: mu(z 2) 337.27 vs 17.02 -> ok; dchi2 J 1138.01 | S 2.90; T^2(1 h/Mpc, z0) J 0.432 | S 0.930; sigma8 loss est S 0.74 %
+(iv) forest floor (reported): mu = 17.02 at z >= 2, log-linear in ln a to mu_host at z 0.5, mu_host below; variant: dust above z 3
+  mu_host 0.3149 literal (17.02 at all z >= 2): dchi2 J 1014.74 | S 633.17; T^2(1 h/Mpc, z0) J 0.000 | S 0.006
+  mu_host 0.3149 dust above z 3: dchi2 J 1147.77 | S 20.22; T^2(1 h/Mpc, z0) J 0.349 | S 0.833
+  mu_host 0.7650 literal (17.02 at all z >= 2): dchi2 J 894.36 | S 637.84; T^2(1 h/Mpc, z0) J 0.000 | S 0.007
+  mu_host 0.7650 dust above z 3: dchi2 J 694.76 | S 23.81; T^2(1 h/Mpc, z0) J 0.822 | S 0.899
+  mu_host 1.0000 literal (17.02 at all z >= 2): dchi2 J 837.59 | S 633.39; T^2(1 h/Mpc, z0) J 0.001 | S 0.007
+  mu_host 1.0000 dust above z 3: dchi2 J 512.38 | S 23.90; T^2(1 h/Mpc, z0) J 0.883 | S 0.921
+WORD [canonical] ORIGINAL REASON: DOES NOT SURVIVE  (arm S, lambda_s 20 Mpc, z_s 0.5: dchi2 0.28 vs line 4.0; arm J 840.61)
+WORD [canonical] Lane: WINDOW OPEN (linear response)  (stricter SV5_T0.3 mu 0.3149: dchi2 S 0.28 G-H5 PASS, T^2 0.942 G-H6(T^2) PASS; weaker MK1_KiDS mu 1.0000: dchi2 S 0.25 G-H5 PASS, T^2 0.972 G-H6(T^2) PASS; sigma8 part NOT GRADED)
+WORD [alt] ORIGINAL REASON: DOES NOT SURVIVE  (arm S, lambda_s 20 Mpc, z_s 0.5: dchi2 0.28 vs line 4.0; arm J 840.61)
+WORD [alt] Lane: WINDOW OPEN (linear response)  (stricter SV5_T0.3 mu 0.3149: dchi2 S 0.28 G-H5 PASS, T^2 0.942 G-H6(T^2) PASS; weaker MK1_KiDS mu 0.7650: dchi2 S 0.30 G-H5 PASS, T^2 0.963 G-H6(T^2) PASS; sigma8 part NOT GRADED)
+done [106 s]
+exit 0
+
+run_cts1: main rerun with the refitted-amplitude column added (reported beside G-H5, not a gate), 2026-12-11T00:12Z
+CTS1 numbers . Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Harness: SV5 load_growth. Background CLASS h 0.6500; dchi2 line I2.DCHI2_LINE = 4.0; DUST = 1e+08 per Mpc; harness k grid 1e-04-10 per Mpc (70), z grid 0.02-20.0 (120)
+Diff of the two solvers (unified, 0 context):
+  --- solve_gen (QX7 iter_3, arm J)
+  +++ solve_gen (CTS1 copy, arm S)
+  @@ -11 +11 @@
+  -        A = np.zeros((nk, 4, 4)); A[:, 0, 1] = 1; A[:, 1, 0] = 1.5 * Od * (1 - jeans); A[:, 1, 1] = -(2 + dl)
+  +        A = np.zeros((nk, 4, 4)); A[:, 0, 1] = 1; A[:, 1, 0] = 1.5 * Od / (1 + jeans); A[:, 1, 1] = -(2 + dl)
+Changed lines: 2 (one line replaced, as frozen)
+K0 arm J vs SV5 T0.2 (48 cells): max relative difference 0.000e+00 -> PASS
+K1 mu = dust: dchi2 J 7.71e-08 S 7.71e-08; max |T^2 - 1| J 4.37e-10 S 4.37e-10 -> PASS
+(i) step grid: dust for z >= z_s, mu_L = 2 pi / lambda_L below. dchi2 arm J | arm S; T^2(k = 1 h/Mpc, z 0) J | S
+  lambda_L   1.000 Mpc (mu 6.283): z_s 0.1: 0.01|0.01 T2 1.000|1.000, z_s 0.25: 0.11|0.05 T2 1.000|1.000, z_s 0.5: 0.74|0.28 T2 0.999|0.999, z_s 0.75: 2.71|0.81 T2 0.997|0.997, z_s 1.0: 7.28|1.82 T2 0.994|0.995, z_s 1.5: 30.11|5.75 T2 0.987|0.988, z_s 2.0: 77.58|12.42 T2 0.977|0.978
+  lambda_L   3.000 Mpc (mu 2.094): z_s 0.1: 0.11|-0.00 T2 1.000|1.000, z_s 0.25: 1.80|-0.00 T2 0.997|0.998, z_s 0.5: 22.04|0.27 T2 0.989|0.990, z_s 0.75: 94.12|1.41 T2 0.973|0.978, z_s 1.0: 224.34|3.81 T2 0.951|0.961, z_s 1.5: 514.55|12.66 T2 0.887|0.918, z_s 2.0: 731.48|25.75 T2 0.804|0.868
+  lambda_L   6.283 Mpc (mu 1.000): z_s 0.1: 0.65|-0.01 T2 0.998|0.999, z_s 0.25: 19.11|-0.03 T2 0.989|0.993, z_s 0.5: 212.23|0.25 T2 0.951|0.972, z_s 0.75: 509.24|1.33 T2 0.886|0.940, z_s 1.0: 701.26|3.36 T2 0.797|0.902, z_s 1.5: 996.51|9.83 T2 0.574|0.819, z_s 2.0: 1045.92|18.16 T2 0.345|0.738
+  lambda_L   8.213 Mpc (mu 0.765): z_s 0.1: 1.35|-0.00 T2 0.997|0.998, z_s 0.25: 46.27|0.00 T2 0.981|0.990, z_s 0.5: 383.10|0.30 T2 0.918|0.963, z_s 0.75: 663.29|1.26 T2 0.811|0.924, z_s 1.0: 868.69|2.90 T2 0.672|0.879, z_s 1.5: 972.19|7.76 T2 0.365|0.786, z_s 2.0: 1037.01|13.62 T2 0.125|0.700
+  lambda_L  10.000 Mpc (mu 0.628): z_s 0.1: 2.40|-0.00 T2 0.996|0.998, z_s 0.25: 86.32|0.02 T2 0.972|0.988, z_s 0.5: 515.23|0.34 T2 0.880|0.957, z_s 0.75: 762.51|1.17 T2 0.729|0.914, z_s 1.0: 947.31|2.51 T2 0.545|0.865, z_s 1.5: 962.62|6.22 T2 0.197|0.766, z_s 2.0: 1022.75|10.46 T2 0.018|0.677
+  lambda_L  20.000 Mpc (mu 0.314): z_s 0.1: 22.55|0.01 T2 0.984|0.997, z_s 0.25: 455.39|0.06 T2 0.891|0.983, z_s 0.5: 840.61|0.28 T2 0.580|0.942, z_s 0.75: 788.36|0.65 T2 0.223|0.889, z_s 1.0: 842.52|1.11 T2 0.020|0.832, z_s 1.5: 385.67|2.12 T2 0.108|0.724, z_s 2.0: 444.86|3.05 T2 0.058|0.633
+  lambda_L  30.000 Mpc (mu 0.209): z_s 0.1: 83.92|0.01 T2 0.964|0.997, z_s 0.25: 648.38|0.05 T2 0.766|0.982, z_s 0.5: 736.15|0.18 T2 0.249|0.938, z_s 0.75: 818.89|0.37 T2 0.000|0.883, z_s 1.0: 620.65|0.57 T2 0.130|0.824, z_s 1.5: 287.13|0.96 T2 0.018|0.715, z_s 2.0: 417.26|1.28 T2 0.291|0.623
+M-mono (arm S, T^2(k, z 0) on k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0] + 1 h/Mpc): PASS; violations 0
+  beside: arm S dchi2 non-decreasing in lambda_L at fixed z_s: no, 30 cases, largest 7.59
+(ii) E-host: dust for z > 0.5 (z >= 0.5 as in the step rule), the host bound below
+  [canonical] SV5_T0.3 mu 0.3149 (lambda 19.95 Mpc): dchi2 J 839.87 | S 0.28; T^2(1 h/Mpc, z0) J 0.582 | S 0.942; sigma8 loss est J 1.21 % | S 0.71 %
+      arm S T^2 z0 k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0]: 0.997 0.990 0.973 0.955 0.947 0.941 0.938; refitted PR4 amplitude (beside, not a gate) J +86.92 % | S +5.88 % (S +2.44 sigma_A)
+  [canonical] MK1_KiDS mu 1.0000 (lambda 6.28 Mpc): dchi2 J 212.23 | S 0.25; T^2(1 h/Mpc, z0) J 0.951 | S 0.972; sigma8 loss est J 0.13 % | S 0.11 %
+      arm S T^2 z0 k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0]: 1.000 0.999 0.996 0.988 0.980 0.970 0.958; refitted PR4 amplitude (beside, not a gate) J +22.68 % | S +4.39 % (S +1.83 sigma_A)
+  [canonical] C56_KiDS(reported) mu 0.0630 (lambda 99.73 Mpc): dchi2 J 376.61 | S 0.02; T^2(1 h/Mpc, z0) J 0.098 | S 0.935; sigma8 loss est J 21.21 % | S 2.55 %
+      arm S T^2 z0 k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0]: 0.966 0.947 0.938 0.936 0.935 0.935 0.935; refitted PR4 amplitude (beside, not a gate) J +258.24 % | S +6.30 % (S +2.62 sigma_A)
+  [alt] SV5_T0.3 mu 0.3149 (lambda 19.95 Mpc): dchi2 J 839.87 | S 0.28; T^2(1 h/Mpc, z0) J 0.582 | S 0.942; sigma8 loss est J 1.21 % | S 0.71 %
+      arm S T^2 z0 k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0]: 0.997 0.990 0.973 0.955 0.947 0.941 0.938; refitted PR4 amplitude (beside, not a gate) J +86.92 % | S +5.88 % (S +2.44 sigma_A)
+  [alt] MK1_KiDS mu 0.7650 (lambda 8.21 Mpc): dchi2 J 383.10 | S 0.30; T^2(1 h/Mpc, z0) J 0.918 | S 0.963; sigma8 loss est J 0.21 % | S 0.18 %
+      arm S T^2 z0 k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0]: 1.000 0.998 0.993 0.982 0.972 0.961 0.951; refitted PR4 amplitude (beside, not a gate) J +29.57 % | S +4.88 % (S +2.03 sigma_A)
+  [alt] C56_KiDS(reported) mu 0.0630 (lambda 99.73 Mpc): dchi2 J 376.61 | S 0.02; T^2(1 h/Mpc, z0) J 0.098 | S 0.935; sigma8 loss est J 21.21 % | S 2.55 %
+      arm S T^2 z0 k [0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0]: 0.966 0.947 0.938 0.936 0.935 0.935 0.935; refitted PR4 amplitude (beside, not a gate) J +258.24 % | S +6.30 % (S +2.62 sigma_A)
+(iii) power laws in cosmic time: mu = mu_host (t(z 0.5) / t)^q; t from the harness H table; t(z 0.5)/t(z 2) = 2.6383
+  mu_host 0.3149 q 3: mu(z 2) 5.78 vs 17.02 -> BELOW; dchi2 J 1343.08 | S 35.74; T^2(1 h/Mpc, z0) J 0.058 | S 0.765; sigma8 loss est S 2.48 %; amp S +45.36 %
+  mu_host 0.3149 q 4: mu(z 2) 15.26 vs 17.02 -> BELOW; dchi2 J 1310.17 | S 14.91; T^2(1 h/Mpc, z0) J 0.011 | S 0.822; sigma8 loss est S 2.26 %; amp S +30.73 %
+  mu_host 0.3149 q 6: mu(z 2) 106.21 vs 17.02 -> ok; dchi2 J 869.24 | S 4.70; T^2(1 h/Mpc, z0) J 0.006 | S 0.869; sigma8 loss est S 2.28 %; amp S +19.67 %
+  mu_host 0.7650 q 3: mu(z 2) 14.05 vs 17.02 -> BELOW; dchi2 J 956.07 | S 21.48; T^2(1 h/Mpc, z0) J 0.678 | S 0.880; sigma8 loss est S 0.69 %; amp S +24.76 %
+  mu_host 0.7650 q 4: mu(z 2) 37.07 vs 17.02 -> ok; dchi2 J 1039.44 | S 9.49; T^2(1 h/Mpc, z0) J 0.597 | S 0.901; sigma8 loss est S 0.74 %; amp S +18.09 %
+  mu_host 0.7650 q 6: mu(z 2) 258.01 vs 17.02 -> ok; dchi2 J 1251.10 | S 3.31; T^2(1 h/Mpc, z0) J 0.215 | S 0.917; sigma8 loss est S 1.00 %; amp S +12.88 %
+  mu_host 1.0000 q 3: mu(z 2) 18.36 vs 17.02 -> ok; dchi2 J 727.55 | S 17.34; T^2(1 h/Mpc, z0) J 0.799 | S 0.908; sigma8 loss est S 0.44 %; amp S +20.06 %
+  mu_host 1.0000 q 4: mu(z 2) 48.45 vs 17.02 -> ok; dchi2 J 832.01 | S 7.91; T^2(1 h/Mpc, z0) J 0.744 | S 0.921; sigma8 loss est S 0.49 %; amp S +15.04 %
+  mu_host 1.0000 q 6: mu(z 2) 337.27 vs 17.02 -> ok; dchi2 J 1138.01 | S 2.90; T^2(1 h/Mpc, z0) J 0.432 | S 0.930; sigma8 loss est S 0.74 %; amp S +11.14 %
+(iv) forest floor (reported): mu = 17.02 at z >= 2, log-linear in ln a to mu_host at z 0.5, mu_host below; variant: dust above z 3
+  mu_host 0.3149 literal (17.02 at all z >= 2): dchi2 J 1014.74 | S 633.17; T^2(1 h/Mpc, z0) J 0.000 | S 0.006
+  mu_host 0.3149 dust above z 3: dchi2 J 1147.77 | S 20.22; T^2(1 h/Mpc, z0) J 0.349 | S 0.833
+  mu_host 0.7650 literal (17.02 at all z >= 2): dchi2 J 894.36 | S 637.84; T^2(1 h/Mpc, z0) J 0.000 | S 0.007
+  mu_host 0.7650 dust above z 3: dchi2 J 694.76 | S 23.81; T^2(1 h/Mpc, z0) J 0.822 | S 0.899
+  mu_host 1.0000 literal (17.02 at all z >= 2): dchi2 J 837.59 | S 633.39; T^2(1 h/Mpc, z0) J 0.001 | S 0.007
+  mu_host 1.0000 dust above z 3: dchi2 J 512.38 | S 23.90; T^2(1 h/Mpc, z0) J 0.883 | S 0.921
+WORD [canonical] ORIGINAL REASON: DOES NOT SURVIVE  (arm S, lambda_s 20 Mpc, z_s 0.5: dchi2 0.28 vs line 4.0; arm J 840.61; beside: refitted amplitude S +5.88 % = +2.44 sigma_A, sigma_A,rel 0.0241)
+WORD [canonical] Lane: WINDOW OPEN (linear response)  (stricter SV5_T0.3 mu 0.3149: dchi2 S 0.28 G-H5 PASS, T^2 0.942 G-H6(T^2) PASS; weaker MK1_KiDS mu 1.0000: dchi2 S 0.25 G-H5 PASS, T^2 0.972 G-H6(T^2) PASS; sigma8 part NOT GRADED)
+WORD [alt] ORIGINAL REASON: DOES NOT SURVIVE  (arm S, lambda_s 20 Mpc, z_s 0.5: dchi2 0.28 vs line 4.0; arm J 840.61; beside: refitted amplitude S +5.88 % = +2.44 sigma_A, sigma_A,rel 0.0241)
+WORD [alt] Lane: WINDOW OPEN (linear response)  (stricter SV5_T0.3 mu 0.3149: dchi2 S 0.28 G-H5 PASS, T^2 0.942 G-H6(T^2) PASS; weaker MK1_KiDS mu 0.7650: dchi2 S 0.30 G-H5 PASS, T^2 0.963 G-H6(T^2) PASS; sigma8 part NOT GRADED)
+done [142 s]
+exit 0
+
+run_cts1: --mutate, 2026-12-11T00:15Z
+CTS1 numbers (MUTATE: arm S carries the planted single-fluid factor). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Harness: SV5 load_growth. Background CLASS h 0.6500; dchi2 line I2.DCHI2_LINE = 4.0; DUST = 1e+08 per Mpc; harness k grid 1e-04-10 per Mpc (70), z grid 0.02-20.0 (120)
+Diff of the two solvers (unified, 0 context):
+Changed lines: 0 (none: arms identical (MUTATE))
+M1 [step lam20 zs0.5]: max |dm_J - dm_S(planted)| 0.000e+00; dchi2 J 840.610044 / S(planted) 840.610044
+M1 [step lam1 zs1.0]: max |dm_J - dm_S(planted)| 0.000e+00; dchi2 J 7.277971 / S(planted) 7.277971
+M1 [E-host SV5]: max |dm_J - dm_S(planted)| 0.000e+00; dchi2 J 839.869761 / S(planted) 839.869761
+M1 [E-host MK1 alt]: max |dm_J - dm_S(planted)| 0.000e+00; dchi2 J 383.101516 / S(planted) 383.101516
+M1 [pow q4 SV5]: max |dm_J - dm_S(planted)| 0.000e+00; dchi2 J 1310.172495 / S(planted) 1310.172495
+M1 planted single-fluid factor reproduces arm J exactly: PASS
+M2 E-host with mu_L -> dust: dchi2 J 7.705e-08, S 7.705e-08 -> PASS (|dchi2| < 1e-6)
+M3 (beside) true arm S vs arm J at lambda 20 Mpc, z_s 0.5: dchi2 J 840.61, S 0.28 -> differs
+MUTATE: PASS  [8 s]
+exit 0
