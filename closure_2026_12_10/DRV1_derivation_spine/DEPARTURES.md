@@ -235,3 +235,15 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
 - **A11-D7 (not imported).** SKY1 and HLT1 are cited by theorem name; they are single files outside the declared Lean
   libraries and are not imported by the closure theorem.
 
+## A12
+
+- **A12-D1 (A11 reason corrected).** A11's P14 restatement relied on BHS1 A2's free-radius weak shells; BHS1 A3 (after
+  A11) restricts them to gamma_L = 0. The reason is corrected in SPINE.md (S12b row, P14, a bracketed note in the A11
+  section); the word is unchanged.
+- **A12-D2 (erratum output).** The script writes `drv1_a1_regress.out` itself; that file was restored from git after the
+  rerun and the new output was renamed `drv1_a1_regress_erratum.out`, as frozen.
+- **A12-D3 (ENTROPY1 rebuild).** Rebuilt with `lean -R ... -o` into a scratch directory (FPC1 compiled from the committed
+  FPC1.lean), not with its `run_all.sh` (which writes oleans into the shared build directory and runs git). Python run
+  with `python3 -I` from a scratch copy with its one input (`AGENTS_2026_12_09/KAPPA_HORIZON/numbers.json`) copied
+  beside it. Peak RSS 3.0 GB. Nothing in the DeepSeek folder was changed or committed.
+

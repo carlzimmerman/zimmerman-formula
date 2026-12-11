@@ -149,7 +149,10 @@ check("FJ(clock map) - BPS = ac^2 (ac + 3 c2)/(2 c2 (2 - ac)), 200 points", err)
 
 # ---------------------------------------------------------------- R5 S10c
 P("R5 S10c: slab and cylinder: integrated QUMOND equation vs the algebraic law (30 digits)")
-A0 = {"canonical": mp.mpf("1.1312035414413022e-10"), "alt": mp.mpf("9.360324825027975e-11")}
+# ERRATUM (DRV1 A12, FROZEN_CRITERIA_A12.md section 2): the two values were swapped against the record
+# (canonical = Omega_L rho_crit footing 9.360324825027975e-11, alt = rho_crit footing 1.1312035414413022e-10;
+# drv1_regress.py line 63, PD1). Both footings were looped, so only the printed labels were wrong.
+A0 = {"canonical": mp.mpf("9.360324825027975e-11"), "alt": mp.mpf("1.1312035414413022e-10")}
 
 def nuB(y):
     return mp.mpf(1) / 2 + mp.sqrt(mp.mpf(1) / 4 + 1 / y)

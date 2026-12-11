@@ -1,4 +1,17 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A11). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A12). kappa, X and L* are FITTED
+
+**Addendum A12 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A12.md`, origin 9891f9504e): SPINE CLOSED: NO.
+SPINE COMPLETE: NO.** No count or word changes: 26 PROVED, 1 PROVED-DISCRETE, 1 COMPLETE-WITH-NUMERICS,
+2 POSTULATE (P14, P16), 1 FITTED, 3 OPEN (S2b, S12d, S14b); S18 OPEN (4 with S18).
+- S18: BHS1 A3 applied; Schwarzschild-de Sitter on the Painleve clock is exact for every gamma_L >= 0; still a sympy
+  reduction, OPEN.
+- P14's reason corrected: A2's weak free-radius shells exist only at gamma_L = 0 (BHS1 A3); at the fitted L* the
+  screen is (A)'s stiffened held clock, and P14 is the radius step standing in for it. Word POSTULATE.
+- Erratum: `drv1_a1_regress.py` footing labels were swapped; fixed forward, rerun (`drv1_a1_regress_erratum.out`):
+  all PASS, only two label-exchanged numbers move; no other `drv1_*.py` has the swap.
+- ENTROPY1 (rebuilt: 35/35 standard axioms, mutant fails, Python 66/66, twins fail): no-go note beside P6.
+- J3: sign agrees; scope gap recorded: the PROVED static-field rows are (A)'s mu_K = 0 sector.
+
 
 **Addendum A11 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A11.md`, origin 7e46b39304): SPINE CLOSED: NO.
 SPINE COMPLETE: NO.** A9's words, not moved; 34 rows: 26 PROVED, 1 PROVED-DISCRETE, 1 COMPLETE-WITH-NUMERICS,
