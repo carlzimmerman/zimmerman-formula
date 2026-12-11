@@ -1,0 +1,39 @@
+WB3D1 run log (numbers agent)
+Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+
+Environment for every run: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+PYTHONHASHSEED=0 nice -n 15, python3 -I (note: -I implies -E, so PYTHONHASHSEED is ignored by the interpreter; nothing
+in the code depends on string hashing). At most two processes at once. Commands run from the lane folder.
+
+Before the mock stage (no velocity value parsed by any of these):
+ 0a. config probe (scratch, outside the lane): parsed vp_err, vr_err, vc only, to size the template grids.  exit 0
+ 0b. python3 -I wb3d1.py --stage time            (timing of the library and two mock jobs)   exit 0, 17.6 s, peak 1.36 GB
+ 0c. scratch sanity probe of one mock job (rows 1 and 59, alt): no NaN; B(x, mu) vs B(x, -mu) differ (see NUM_RESULT
+     "anything that looks wrong").  exit 0
+
+1. mock stage, started 2026-12-11T21:12:12Z
+   python3 -I wb3d1.py --stage mock --worker 0 --nworkers 2   exit 0, 399 jobs, wall 509 s, user 346 s + sys 140 s, peak RSS 1.58 GB
+   python3 -I wb3d1.py --stage mock --worker 1 --nworkers 2   exit 0, 399 jobs, wall 510 s, user 347 s + sys 140 s, peak RSS 1.58 GB
+2. forecast stage
+   python3 -I wb3d1.py --stage forecast   first attempt exit 1 (bug 1 below); after the fix exit 0, wall 26 s, peak 1.04 GB
+   wb3d1_forecast.out / .json written 2026-12-11T21:21:41Z; all known answers K0-K7 PASS.
+3. real stage, started 2026-12-11T21:21:57Z  <-- TIME AT WHICH THE VELOCITY VALUES (vp, vr; RV_A, RV_B for the sign
+   check) WERE FIRST READ by this lane's code. The real stage refuses to run unless the forecast json says all known
+   answers pass.
+   python3 -I wb3d1.py --stage real --worker 0 --nworkers 2   exit 0, 363 jobs, wall 599 s, user 375 s + sys 204 s, peak RSS 1.22 GB
+   python3 -I wb3d1.py --stage real --worker 1 --nworkers 2   exit 0, 363 jobs, wall 598 s, user 374 s + sys 204 s, peak RSS 1.24 GB
+4. final stage
+   python3 -I wb3d1.py --stage final   exit 0, wall 2.7 s, peak 0.45 GB
+   (scratch read-only inspection of wb3d1.json and the real parts afterwards: fallback counts, template vs direct sums)
+
+Total CPU about 0.62 h (mock 0.27 h, forecast 0.01 h, real 0.32 h, final < 0.01 h) against the 3 CPU-hour cap; no
+bracket dropped. Part files: wb3d1_parts/ (798 mock + 726 real), written only by wb3d1.py, atomically (tmp + rename);
+SIGTERM sets a flag and the worker stops cleanly between jobs; existing parts are skipped on restart.
+
+Bugs fixed (all before any velocity value was read):
+ 1. K3 asserted B == 1 exactly with nu = 1; bilinear interpolation of an all-ones table returns 1 to 1.1e-16, not
+    exactly 1. The assert was replaced by recording max |B - 1| (1.1e-16); K3 is graded on T as frozen (T = 0.0 exactly).
+ 2. mock_tables(): the lib2 (K7) loop was nested inside the bracket loop (harmless repeat); un-nested.
+ 3. final(): the line-of-sight datum was not set on the configuration used for the exceed-count row; set after the
+    sign check (written before the final stage first ran).
+No code change after the real stage started.

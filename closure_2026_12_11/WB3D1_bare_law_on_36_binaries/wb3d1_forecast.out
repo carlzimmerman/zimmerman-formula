@@ -1,0 +1,58 @@
+WB3D1 forecast (mock stage; written before any velocity value is read)
+Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+
+Numerics: * Draw library: N_LIB = 3,000,000 draws per library (seed 1; K7's second library seed 2). A draw: e from (1+alpha) e^alpha on (0.001, 0.999) by inverse CDF; mean anomaly uniform; Kepler's equation by Newton's iteration started at E = pi (converged to |E - e sin E - M| < 1e-12, checked); orbit point (a = 1, GM = 1) rotated by a uniform random rotation (unit quaternion from 4 Gaussians); line of sight = +z (away from the observer). Per draw: u_p = |v_sky| sqrt(s_d), u_r = v_z sqrt(s_d) (units of v_c at the draw's own projected separation s_d), r/s_d, cos(theta) = z/r, sin(theta) = s_d/r, fM ~ N(0, sigma_M) dex; u_p, u_r multiplied by 10^(fM/2). * Per binary i, footing f: x = (r/s_d) (s_i / r_M,i,f) / 10^(fM/2), r_M nominal sqrt(G M_tot / a0_f); mu = sin(theta) (e_AB . g_hat) + cos(theta) (e_los . g_hat); B = interp2 on the solver's table (1601 x 201, x 1e-4..1e4, mu -1..1). Speeds scale by sqrt(max(0, 1 + lambda (B - 1))). * Likelihood template per (binary, footing, lambda): nearest-grid-point histogram of the library in (u_p, u_r) with bins h_p = sigma_p / 4 and h_r = sigma_r / 4 (finer than a third of that binary's errors, so the rule of section 2 holds for every binary by construction), convolved exactly at each datum with the two Gaussians over a window of +-32 bins (+-8 sigma). Outside the window Z_bound = 0 (real data: exact log-sum over the library used instead, flagged). Z_out: (3 u_p / 250) on the 5 v_c half-disc convolved with the same Gaussians, by 257-point trapezoid in u_p and the exact normal CDF in u_r. ln Z = log((1 - f_out) Z_bound + f_out Z_out). * The effective sample size of the library at each real datum is also computed (direct weights) and printed. * Mocks: fresh draws (independent seeds, never the likelihood library); outlier with probability f_out: speed 5 U^(1/3), isotropic direction; Gaussian noise with the binary's errors. 2,000 calibration mocks per binary per truth per footing; 2,000 held-out per truth (K6); distributions of T from 100,000 sums of independent per-binary draws (fixed seed 20261211). The first 300 calibration mocks per binary (S36) are evaluated on the whole lambda grid for K1/K2.
+
+sample ids match the data rows (both files): True; S36 36 rows, S34 34 rows
+
+Known answers (all before vp or vr is read):
+  K0 PASS: vis-viva max dev 4.974e-14, |L| max dev 1.221e-15 (lines 1e-10); RK4 integration rel. pos 3.24e-14, 9.72e-14, 7.05e-13, vel 4.59e-14, 1.19e-13, 7.05e-13 (line 1e-8);
+      library mean u_p^2 + u_r^2 = 0.590246 vs 0.590130, rel. dev +0.00020 (line 0.002)
+  K1 PASS: canonical mean lambda-hat -0.0283 (sd 0.383), coverage 0.7067, interval at grid edge 12, non-contiguous 2; alt mean lambda-hat -0.0155 (sd 0.326), coverage 0.6733, interval at grid edge 3, non-contiguous 0
+  K2 PASS: canonical mean lambda-hat +0.9598 (sd 0.536), coverage 0.6600, interval at grid edge 3, non-contiguous 0; alt mean lambda-hat +0.9578 (sd 0.452), coverage 0.6567, interval at grid edge 2, non-contiguous 1
+  K3 PASS: nu = 1 gives max |ln Z(1) - ln Z(0)| = 0.000e+00 over 36 x 50 mock data (line 1e-12); max |B - 1| from the table 1.1e-16
+  K4 canonical: eta_N 1.244397 (dev 2.58e-06); sqrt(B_avg) at x 0.1/0.5/1/2/3 = 1.00494 1.09577 1.17811 1.18133 1.18148 (max dev 3.85e-05, line 5e-4); table vs solver max rel 1.01e-02; table sphere avg vs gamma_avg max rel 1.95e-05
+  K4 alt: eta_N 0.960618 (dev 1.76e-05); sqrt(B_avg) at x 0.1/0.5/1/2/3 = 1.00494 1.09695 1.20972 1.21762 1.21792 (max dev 7.58e-05, line 5e-4); table vs solver max rel 9.34e-04; table sphere avg vs gamma_avg max rel 3.10e-06
+  K4 eta 1e-6: B_avg 3.70156 1.61803 1.09161 vs nu(1/x^2) 3.70156 1.61803 1.09161, max dev 6.48e-11 (line 1e-3); K4 PASS; solver block sha256 9d4a912cc3bddfd8
+  K5 PASS: v_c(SI) / vc(file) - 1 in [-0.00117, +0.00298] (line 0.005)
+  K6 canonical: held-out Newton S36 fraction p_N <= 0.02275: 0.0215; held-out bare-law fraction p_L <= 0.02275: 0.0270 (line 0.05)
+  K6 alt: held-out Newton S36 fraction p_N <= 0.02275: 0.0330; held-out bare-law fraction p_L <= 0.02275: 0.0250 (line 0.05)
+  K7 canonical: heldN T seed1 -1.26017 seed2 -1.21893 |diff| 0.04124 (line 0.43110); heldL T seed1 1.68419 seed2 1.52778 |diff| 0.15641 (line 0.43110)
+  K7 alt: heldN T seed1 -3.17658 seed2 -3.20246 |diff| 0.02588 (line 0.48760); heldL T seed1 2.87078 seed2 2.91495 |diff| 0.04417 (line 0.48760)
+  K6 PASS, K7 PASS
+ALL KNOWN ANSWERS PASS: True
+
+Forecast (distributions of T from 100000 sums of independent per-binary mock draws; 2000 mocks per binary per truth)
+  [canonical S36] T Newton -2.168 +- 1.724; T bare law +3.233 +- 3.143; separation 3.13 sigma (Newton sd) / 1.72 (law sd); P(law sample -> Newton EXCLUDED) 0.3532; P(Newton sample -> law EXCLUDED) 0.1253; (DISFAVOURED or worse: 0.6664 / 0.5282)
+  [canonical S34] T Newton -2.066 +- 1.676; T bare law +3.065 +- 3.075; separation 3.06 sigma (Newton sd) / 1.67 (law sd); P(law sample -> Newton EXCLUDED) 0.3230; P(Newton sample -> law EXCLUDED) 0.0988; (DISFAVOURED or worse: 0.6453 / 0.5034)
+  [canonical S75] T Newton -4.507 +- 2.517; T bare law +6.627 +- 4.510; separation 4.42 sigma (Newton sd) / 2.47 (law sd); P(law sample -> Newton EXCLUDED) 0.6948; P(Newton sample -> law EXCLUDED) 0.4777; (DISFAVOURED or worse: 0.9035 / 0.8795)
+  [alt S36] T Newton -2.922 +- 1.950; T bare law +4.486 +- 3.795; separation 3.80 sigma (Newton sd) / 1.95 (law sd); P(law sample -> Newton EXCLUDED) 0.4898; P(Newton sample -> law EXCLUDED) 0.1934; (DISFAVOURED or worse: 0.7842 / 0.6844)
+  [alt S34] T Newton -2.785 +- 1.896; T bare law +4.282 +- 3.728; separation 3.73 sigma (Newton sd) / 1.90 (law sd); P(law sample -> Newton EXCLUDED) 0.4785; P(Newton sample -> law EXCLUDED) 0.2002; (DISFAVOURED or worse: 0.7640 / 0.6496)
+  [alt S75] T Newton -6.101 +- 2.818; T bare law +9.476 +- 5.486; separation 5.53 sigma (Newton sd) / 2.84 (law sd); P(law sample -> Newton EXCLUDED) 0.8573; P(Newton sample -> law EXCLUDED) 0.7302; (DISFAVOURED or worse: 0.9710 / 0.9676)
+  canonical: UNDER-POWERED printed beside every word: True
+  alt: UNDER-POWERED printed beside every word: True
+
+Bracket calibrations (S36, information):
+  B2f0 canonical: T Newton -2.328 +- 1.748; bare law +inf +- nan
+  B2f0 alt: T Newton -3.101 +- 1.962; bare law +inf +- nan
+  B2f15 canonical: T Newton -1.830 +- 1.652; bare law +2.570 +- 2.674
+  B2f15 alt: T Newton -2.480 +- 1.871; bare law +3.411 +- 3.185
+  B1a0 canonical: T Newton -3.130 +- 2.176; bare law +4.300 +- 3.453
+  B1a0 alt: T Newton -4.274 +- 2.455; bare law +6.212 +- 4.206
+  B1a139 canonical: T Newton -2.060 +- 1.625; bare law +2.870 +- 3.057
+  B1a139 alt: T Newton -2.603 +- 1.878; bare law +4.333 +- 3.803
+  B3 canonical: T Newton -2.110 +- 1.730; bare law +2.821 +- 2.873
+  B3 alt: T Newton -2.746 +- 1.975; bare law +4.036 +- 3.490
+  B4 canonical: T Newton -2.027 +- 1.709; bare law +2.969 +- 2.950
+  B4 alt: T Newton -2.649 +- 1.960; bare law +4.042 +- 3.504
+  B5 canonical: T Newton -2.543 +- 1.770; bare law +3.914 +- 3.596
+  B5 alt: T Newton -3.242 +- 2.009; bare law +5.321 +- 4.311
+  B6pipe canonical: T Newton -1.914 +- 1.623; bare law +2.747 +- 2.848
+  B6pipe alt: T Newton -2.539 +- 1.829; bare law +3.858 +- 3.481
+  B6g2078 canonical: T Newton -1.772 +- 1.605; bare law +2.623 +- 2.783
+  B6g2078 alt: T Newton -2.428 +- 1.844; bare law +3.610 +- 3.375
+  B7 canonical: T Newton -2.164 +- 1.717; bare law +3.145 +- 3.140
+  B7 alt: T Newton -2.817 +- 1.986; bare law +4.386 +- 3.795
+  dropped brackets: none
+
+written 2026-12-11T21:21:41Z; forecast stage wall 26 s; peak 1044 MB
