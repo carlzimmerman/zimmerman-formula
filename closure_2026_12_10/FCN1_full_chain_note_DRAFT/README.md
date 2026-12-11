@@ -2,7 +2,7 @@
 
 Title: "A Machine-Checked Conditional Chain for a Dark-Energy-Scaled Acceleration Law, and the One-Stiffness Problem It
 Leaves Open". A companion to SPN1 (the derivation spine, published; its DOI is read from `SPN1_record.json`). Built on
-Carl's decision (2026-12-10). **BUILD ONLY, NOT PUBLISHED.**
+Carl's decision (2026-12-10). **PUBLISHED on Zenodo 2026-12-10: doi:10.5281/zenodo.25078451 (concept doi:10.5281/zenodo.25078450), a new standalone record; receipt `FCN1_record.json`; decision file `closure_2026_12_10/CARLS_DECISION_2026-12-10_FCN1_ZENODO.md`.**
 
 - **Pin:** `FCN1_pin.txt` (first word: an origin commit). Everything is driven by it; nothing in the TeX is edited by
   hand when the pin moves.
@@ -43,7 +43,7 @@ premise count).
     # commands above in order. A10 and the publish gate compare archived files with local HEAD, so local HEAD must
     # carry the pinned files unchanged.
 
-**Publish kit (NOT RUN):** `FCN1_publish.py`, copied from `SPN1_publish.py` with the gates unchanged in logic (names,
+**Publish kit (run once, 2026-12-10; it refuses a second run while the receipt exists):** `FCN1_publish.py`, copied from `SPN1_publish.py` with the gates unchanged in logic (names,
 the decision line, the decision file's name ending, the related identifier changed). Publishing needs Carl's typed
 "publish", recorded as a committed decision file `closure_2026_12_10/CARLS_DECISION_YYYY-MM-DD_FCN1_ZENODO.md` (dated
 on or after this kit's commit), carrying at column 0 the line `DECISION: publish the note FCN1 on Zenodo`, committed by
