@@ -149,3 +149,42 @@
   - Lean states the clock variation with (G_mn + G_nm)/2 T_n and does not assume G symmetric. For symmetric G this
     is the frozen G^mn T_n; K0 uses symmetric G.
   - The A6 chart domain is sin theta > 0 (frozen); A5's D was sin theta != 0.
+- **D45 (A7 Hilbert locator).**
+  - The locator is section-level: Hilbert 1915, Nachr. Ges. Wiss. Goettingen, Math.-Phys. Kl. 395-407; Wald 1984,
+    Appendix E.1; Carroll 2004, section 4.3; Landau and Lifshitz, section 95.
+  - Equation numbers were not checked against the books (no copy was read in this lane), so none is quoted, as the
+    frozen text requires.
+- **D46 (A7 form of the interchange (d)).**
+  - Lean proves d/d eps of int_X L_m(j0 + eps k) at 0 equals int_X D, with L_m(j0) = 0 pointwise when
+    W(0) = F(0) = 0 (`Phi_zero`). The integral is therefore the matter-action difference, and it is finite.
+  - For W(0) or F(0) nonzero the matter action over all of X diverges; (c) and (d) take W(0) = F(0) = 0, as A6's
+    stealth theorem already does.
+  - The frozen text allowed W, F of class C^1. Lean uses less: W and F continuous, differentiable at 0, W'(0) = 0.
+  - Proof route: Mathlib's `hasFDerivAt_integral_of_dominated_loc_of_lip'`. The base-point Lipschitz bound
+    |L_m(eps, x)| <= C |eps| on the compact support (`lip_bound`) comes from joint continuity of the varied jet in
+    (eps, x), a uniform eps-window over K with det G < 0 and Q > 0 (`window`, tube lemma), and |sqrt q - 1| <= |q - 1|.
+- **D47 (A7 gravity part).**
+  - `HilbertIntegrated` gives the gravity part only through its first variation `dSgrav`, an abstract function of the
+    variation. Lean defines no gravity action.
+  - The premise states that dSgrav equals int sqrt(-g)(G_mn + Lam g_mn) delta G^mn/(4K). That is Hilbert's theorem
+    in integrated form, with its boundary divergence already integrated away.
+  - Lean proves dSgrav = 0 on the hole from A5's `sds_einstein`.
+- **D48 (A7 MUTATE).**
+  - (M-a) copies the chart-identity proof with the flux sign flipped in J and in the flux step `hJ`. It fails at the
+    final `linear_combination`.
+  - (M-b) copies the combined-line proof with the dP (piK) term dropped from D. It fails at the final `ring`
+    (unsolved goals).
+- **D49 (A7 memory).** Maximum RSS 6.34 GB (above the frozen 6 GB, as D37 and D43); peak memory footprint 339 MB.
+- **D50 (A7 K0).**
+  - The first K0 run differentiated the whole density symbolically in eps with sympy. It was stopped after 11 CPU
+    minutes without output.
+  - The independent derivative is instead a complex-step derivative at 150 mpmath digits (h = 1e-70) of a separate
+    implementation of Ldens. Its error, O(h^2), is far below the 1e-40 tolerance.
+  - The bump variations in (ii) and (iii) are polynomial (1 - t^2)^4 per coordinate: C^3, not C^infinity. That is
+    enough for the identity and the quadrature.
+  - (iii) uses a float numpy port with complex step (h = 1e-30), tensor Gauss-Legendre with 8 x 16 x 16 x 8 nodes
+    (T, r, theta, phi), and the tolerance |int D| / int |D| < 1e-8.
+- **D51 (A7 build mode).**
+  - Scratch compiles used `lake env lean`, which does not apply the lakefile's `relaxedAutoImplicit = false`. One
+    theorem (`stealth_stationary`) had auto-bound `gam`, `dF0`, so the first `lake build` failed.
+  - The binders were made explicit; the second build passed. No statement changed.

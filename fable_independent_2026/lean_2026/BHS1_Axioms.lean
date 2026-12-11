@@ -111,3 +111,13 @@ import BHS1
 #print axioms BHS1.A6.ELP_zero
 #print axioms BHS1.A6.ELlam_zero
 #print axioms BHS1.A6.stealth_solves_A_hilbert
+#print axioms BHS1.A7.first_var_line
+#print axioms BHS1.A7.chart_identity
+#print axioms BHS1.A7.div_integral_zero
+#print axioms BHS1.A7.matter_first_variation_zero
+#print axioms BHS1.A7.stealth_stationary
+#print axioms BHS1.A7.window
+#print axioms BHS1.A7.lip_bound
+#print axioms BHS1.A7.Phi_cont
+#print axioms BHS1.A7.action_hasDeriv
+#print axioms BHS1.A7.stealth_action_stationary
