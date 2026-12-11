@@ -255,7 +255,7 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 | S15 | **PROVED** | DRV1/Cosmo, DRV1/FormB |  |
 | S16 | **POSTULATE (P16; v*(0), the R_3 fraction FITTED)** | DRV1/Cosmo, DRV1/Rules | A11 note (BHS1 A2, information only): with q_c > 0, (A) joins a held law zone to the Hubble-flow clock at r_j >= 0.4^(1/3) r_0, r_0 = (GM/q_c)^(1/3), a free constant (Sun 111-122 pc, MW-like galaxy 0.44-0.48 Mpc); reverse orientation to P14; not forced, so P16 stays a postulate |
 | S17 | **FITTED (L*)** | DRV1/FormB |  |
-| S18 (A11, new) | **OPEN** | BHS1/Stealth, BHS1/Horizons, BHS1/FarZone | action (A)'s static spherical vacuum solution is Schwarzschild-de Sitter with the clock on Painleve-Gullstrand time (Q = 1, A = 0, P = 0, charge 0); no universal horizon; photon sphere 3M, shadow = Schwarzschild's (EHT CONSISTENT, PROVISIONAL bounds). Lean holds the algebra (`BHS1.hamiltonian`, `killing_horizon`, `shadow_b`); the reduced EL of (A) in A, B and the tilted clock is sympy (covariant re-check numeric), a CAS step with no named postulate: OPEN under A9 (A15: superseded; the reduced EL is now Lean, BHS1 A4, and the OPEN reason is the named premise `PalaisStaticSpherical`; A16: superseded again; BHS1 A5 evaluates the full 4-D equations of (A) on the PG SdS chart in Lean, no Palais step, and the OPEN reason narrows to the named premise `CovariantELForm`: Hilbert's variation plus CAS-checked mu_K and P variations; A17: narrowed again; BHS1 A6 proves every matter variation in Lean, and the steps outside Lean are Hilbert's variation (`HilbertVariation`) and D41, the Euler-Lagrange integration-by-parts theorem behind `SolvesA`; A18: D41 now proved in Lean, BHS1 A7; the one statement outside Lean is the cited `HilbertIntegrated`; certified on the chart domain between the horizons, off the axis; A14's word blocked only by the section-level locator; A19: BHS1 A8 gives the equation-level locator, Carroll gr-qc/9712019 eq. (4.66), so A14's word applies to the sub-statement S18-chart outside the counts; S18 itself stays OPEN). Open items: a static hole inside a law zone has no regular solution in (A) (junction forced to the horizon scale, held clock log-singular); non-static clocks untested A12 (BHS1 A3, origin c90c06371d): the reduction now keeps (A)'s stiffness term -gamma_L F(Pi) (Pi = D.P, gamma_L = K L*^2/2, P a field, F generic); on the stealth hole P = 0 so Pi = 0, and the only residual, -gamma_L F(0) r^2, a Lambda shift, vanishes for the raw and the blend F: Schwarzschild-de Sitter on the Painleve clock is exact for every gamma_L >= 0 (every L*); photon sphere, shadow (EHT CONSISTENT) and health (c_0 = 0) unchanged; Lean `BHS1.Stiff` (F'(0) = 0 for both forms, the Lambda shift, the interface steps), 50/50 standard axioms. Open items: A1's falling-core / held-law join still impossible with gamma_L > 0 (interface sign); A2's weak shells exist only at gamma_L = 0; with gamma_L > 0 the screen is the stiffened held clock (QX17C, LSB1), not a join; non-static clocks untested. Still a sympy reduction with no named postulate: OPEN, reason unchanged (A20, BHS1 A9: reading 2 extends S18-chart to D6(UH) = {r > 0, f < 1}, off the axis, for each fixed s = +-1: the black-hole horizon and interior on the s = +1 chart, and for Lambda > 0 the cosmological horizon and beyond; not certified: r = 0, the axis, the level f = 1, the bifurcation sphere and second exterior, a glued maximal extension; branch labels are words, not Lean; S18 stays OPEN under A9) |
+| S18 (A11, new) | **OPEN** | BHS1/Stealth, BHS1/Horizons, BHS1/FarZone | action (A)'s static spherical vacuum solution is Schwarzschild-de Sitter with the clock on Painleve-Gullstrand time (Q = 1, A = 0, P = 0, charge 0); no universal horizon; photon sphere 3M, shadow = Schwarzschild's (EHT CONSISTENT, PROVISIONAL bounds). Lean holds the algebra (`BHS1.hamiltonian`, `killing_horizon`, `shadow_b`); the reduced EL of (A) in A, B and the tilted clock is sympy (covariant re-check numeric), a CAS step with no named postulate: OPEN under A9 (A15: superseded; the reduced EL is now Lean, BHS1 A4, and the OPEN reason is the named premise `PalaisStaticSpherical`; A16: superseded again; BHS1 A5 evaluates the full 4-D equations of (A) on the PG SdS chart in Lean, no Palais step, and the OPEN reason narrows to the named premise `CovariantELForm`: Hilbert's variation plus CAS-checked mu_K and P variations; A17: narrowed again; BHS1 A6 proves every matter variation in Lean, and the steps outside Lean are Hilbert's variation (`HilbertVariation`) and D41, the Euler-Lagrange integration-by-parts theorem behind `SolvesA`; A18: D41 now proved in Lean, BHS1 A7; the one statement outside Lean is the cited `HilbertIntegrated`; certified on the chart domain between the horizons, off the axis; A14's word blocked only by the section-level locator; A19: BHS1 A8 gives the equation-level locator, Carroll gr-qc/9712019 eq. (4.66), so A14's word applies to the sub-statement S18-chart outside the counts; S18 itself stays OPEN). Open items: a static hole inside a law zone has no regular solution in (A) (junction forced to the horizon scale, held clock log-singular); non-static clocks untested A12 (BHS1 A3, origin c90c06371d): the reduction now keeps (A)'s stiffness term -gamma_L F(Pi) (Pi = D.P, gamma_L = K L*^2/2, P a field, F generic); on the stealth hole P = 0 so Pi = 0, and the only residual, -gamma_L F(0) r^2, a Lambda shift, vanishes for the raw and the blend F: Schwarzschild-de Sitter on the Painleve clock is exact for every gamma_L >= 0 (every L*); photon sphere, shadow (EHT CONSISTENT) and health (c_0 = 0) unchanged; Lean `BHS1.Stiff` (F'(0) = 0 for both forms, the Lambda shift, the interface steps), 50/50 standard axioms. Open items: A1's falling-core / held-law join still impossible with gamma_L > 0 (interface sign); A2's weak shells exist only at gamma_L = 0; with gamma_L > 0 the screen is the stiffened held clock (QX17C, LSB1), not a join; non-static clocks untested. Still a sympy reduction with no named postulate: OPEN, reason unchanged (A20, BHS1 A9: reading 2 extends S18-chart to D6(UH) = {r > 0, f < 1}, off the axis, for each fixed s = +-1: the black-hole horizon and interior on the s = +1 chart, and for Lambda > 0 the cosmological horizon and beyond; not certified: r = 0, the axis, the level f = 1, the bifurcation sphere and second exterior, a glued maximal extension; branch labels are words, not Lean; S18 stays OPEN under A9) (A21, BHS1 A10, Lambda = 0: PROVED as a sub-statement, outside the counts, that neither PG clock has a finite limit at the bifurcation sphere and that the two PG branches differ by a non-constant function (`BHS1H.A10.no_limit_Tp`, `no_limit_Tm`, `branches_differ`); so S18-chart is the black-hole branch I + II (s = +1) and I + IV (s = -1) and cannot be continued as a PG configuration; the extension with another clock (Gaussian-normal / Novikov) is NOT DONE IN LEAN (K0 and textbook only); the Lambda > 0 bifurcation spheres are not attempted) |
 
 Counts (34 rows) after A10: PROVED 26, PROVED-DISCRETE 1 (S10c-disc), COMPLETE-WITH-NUMERICS 1 (S13d), POSTULATE 2,
 FITTED 1, OPEN 3. (A9: PROVED 26, PROVED-DISCRETE 0, COMPLETE-WITH-NUMERICS 0, POSTULATE 2, FITTED 1, OPEN 5.)
@@ -340,6 +340,16 @@ G M mu_K^2 / 2) would then need the planetary-ephemeris check PNX1 flagged.
   - **H3 (well-posed).** A well-posed Cauchy problem after gauge fixing, across the H1 boundary too.
   - **H4 (no boundary stress).** The boundary layer's stress-energy, bounded and re-graded on Mars, Cassini gamma,
     the pulsars and G1, on both footings.
+- Health status after A21 (HCK1 A2, criteria c95799a505, result 720f4fbfad):
+  - **H1: CONSISTENT IN CLASS W; NOT TIED TO P14's L* (OPEN).** The class is a step or smooth sigma(Psi), with Psi
+    algebraic in non-clock fields. Class C (built from the clock) is INCONSISTENT. Lean holds the layer algebra only.
+  - **H2: MET FOR P = 0 INSIDE THE SCREEN; R1 OPEN.**
+    - Lean holds the finite-dimensional reduction: first class at s = 1 (3 constraints, 0 modes); coefficient
+      (1 - s) a >= 0 iff s <= 1.
+    - The field level is sympy: P18M with a switch is (A) with mu_K^2 -> (1 - s) mu_K^2.
+    - R1, strong coupling of P-sector fluctuations at cubic order, is not graded.
+  - **H3, H4: NOT RUN.** HCK1's J4 layer sizes are kept per footing, for H4.
+  - Still needed before any data test: H1's tie to L*, R1, H3, H4. Candidate, not adopted; postulates stay 2.
 
 
 ## A11: lane patches, consequence rows and one closure theorem (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A11.md`, origin 7e46b39304)
@@ -810,3 +820,52 @@ Verdict: **no count or word changes** (26 / 1 / 1 / 2 / 1 / 3 OPEN, S18 OPEN; SP
 - **SPINE2 (DeepSeek):** HCK1 finds its identity holds only for a lower-index current (V1); it is
   convention-dependent (V3, V4), and its hypothesis fails on the held state (V5). DRV1 cites no SPINE2 theorem, so
   no row changes.
+
+## A21 (Carl's decision 2026-12-11; criteria `FROZEN_CRITERIA_A21.md`, origin ee1070d746)
+
+Verdict: **no count or word changes** (26 / 1 / 1 / 2 / 1 / 3 OPEN, S18 OPEN; SPINE CLOSED NO, COMPLETE NO).
+- BHS1 A10 narrows S18-chart's scope with a Lean no-go: the PG clock is black-hole-branch only.
+- HCK1 A2 moves P18M's health from "none run" to H1 partial and H2 met for P = 0. P18M stays a candidate.
+
+**Checks here.** All passed; the watchdog acted on DRV1's own PIDs only:
+- `drv1_a21_axioms.out`: 13/13 BHS1H.A10 theorems on the standard axioms; peak RSS 5.73 GB, exit 0 (re-run, A21-D2).
+- `drv1_a21_bhs1_mutate.out`: 2 errors, exit 1.
+- `drv1_a21_hck1.out`: `HCK1_A2.lean` 12/12 on the standard axioms, 5.81 GB, exit 0.
+- `drv1_a21_hck1_mutate.out`: 3 errors, exit 1.
+- No sorry, axiom or native_decide in `BHS1/H/Bifurcation.lean` or `HCK1_A2.lean`.
+
+**S18 and BHS1 A10 (criteria f73eb5d6ac, identical to 426bc1a8f8; result c341d77c4c).**
+- **Reading 1: S18 OPEN.**
+- **Reading 2:** S18-chart keeps A20's word (PROVED MODULO NAMED CLASSICAL THEOREM, Carroll (4.66)) on D6(UH) per
+  fixed s. A10 adds no premise and removes none.
+- **Sub-statement, PROVED, outside the counts** (Lambda = 0, M > 0; no cited premise):
+  - Neither PG clock has a finite limit at the bifurcation sphere.
+  - T_+ -> -infinity on the past horizon V = 0, and T_- -> +infinity on U = 0.
+  - T_+ - T_- = 2 g(r) is not constant on region I.
+
+  Recorded as BHS1's word: PG CLOCK: BLACK-HOLE BRANCH ONLY (no-go proved).
+- **Scope of S18-chart, restated:**
+  - Branch I ∪ II (s = +1) or I ∪ IV (s = -1). It cannot be continued to the bifurcation sphere or glued as a PG
+    configuration.
+  - The eternal extension with a different free-fall clock (Gaussian-normal / Novikov) is **NOT DONE IN LEAN**
+    (K0 sympy and numerics to 7.5e-12; Wald §3.3, MTW §31.4). Missing: a Kruskal curvature engine, A5's reduction
+    for a general chart, and the Gaussian-normal clock in Lean.
+  - Lambda > 0 bifurcation: not attempted.
+  - r = 0, the axis and f = 1: unchanged from A20.
+
+**S12d and P18M with HCK1 A2 (criteria c95799a505; result 720f4fbfad).**
+- **Reading 1: S12d OPEN.** Residual (a) is still sympy, and P18M is not adopted.
+- **Reading 2:** A14's word does not apply.
+- **P18M health, against A20's frozen H1-H4:**
+  - **H1: CONSISTENT IN CLASS W; NOT TIED TO P14's L* (OPEN).** Class C is INCONSISTENT. Lean holds the layer
+    algebra; J0-J3 are argument or sympy.
+  - **H2: MET FOR P = 0 INSIDE THE SCREEN; R1 OPEN.**
+    - Lean holds the Dirac chain of the finite-dimensional reduction.
+    - The all-orders field-level identities are sympy.
+    - GR's constraint algebra is cited.
+  - **H3, H4: NOT RUN.**
+- **P18M:** candidate, not adopted; the postulate count stays 2. Still needed before it can be tested against data:
+  - a Psi that reproduces P14's L*, or a reason why the switch sits at L*;
+  - R1;
+  - H3;
+  - H4.

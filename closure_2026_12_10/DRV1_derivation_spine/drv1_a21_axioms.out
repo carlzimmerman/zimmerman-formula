@@ -1,0 +1,18 @@
+'BHS1H.A10.pg_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A10.kruskal_UV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A10.Tp_kruskal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A10.Tm_kruskal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A10.hPG_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A10.Tp_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A10.Tm_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A10.bifurcation_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A10.no_limit_Tp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A10.no_limit_Tm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A10.gPG_hasDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A10.gPG_deriv_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BHS1H.A10.branches_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BHS1H.A10.no_limit_Tp : ∀ {M : ℝ},
+  0 < M → ¬∃ L, Filter.Tendsto (fun r => BHS1H.A10.Tp M 0 r) (nhdsWithin (2 * M) (Set.Ioi (2 * M))) (nhds L)
+@BHS1H.A10.branches_differ : ∀ {M : ℝ},
+  0 < M → ¬∃ c, ∀ (t r : ℝ), 2 * M < r → BHS1H.A10.Tp M t r - BHS1H.A10.Tm M t r = c
+exit 0

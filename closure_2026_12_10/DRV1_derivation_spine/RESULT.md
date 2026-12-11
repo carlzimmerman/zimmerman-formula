@@ -1,4 +1,18 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A20). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A21). kappa, X and L* are FITTED
+
+**Addendum A21 (Carl's decision 2026-12-11; criteria `FROZEN_CRITERIA_A21.md`, origin ee1070d746): SPINE CLOSED: NO.
+SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). Checks: 13/13 + 12/12
+standard axioms, 0 sorry, peak RSS 5.81 GB; both mutate twins fail.
+- **S18 (BHS1 A10): OPEN.** S18-chart keeps A20's reading-2 word.
+  - New sub-statement PROVED (Lambda = 0): the PG clocks have no limit at the bifurcation sphere and cannot be
+    glued, so S18-chart is black-hole-branch only.
+  - The extension with another clock is NOT DONE IN LEAN.
+- **S12d (HCK1 A2): OPEN.** P18M health:
+  - H1 CONSISTENT IN CLASS W, NOT TIED TO L*;
+  - H2 MET FOR P = 0 INSIDE (Lean on the finite-dimensional reduction, sympy field level), R1 OPEN;
+  - H3, H4 NOT RUN.
+
+  Candidate, not adopted.
 
 **Addendum A20 (Carl's decision 2026-12-11; criteria `FROZEN_CRITERIA_A20.md`, origin 5e59bf63e4): SPINE CLOSED: NO.
 SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). Checks: 21/21 + 9/9 standard

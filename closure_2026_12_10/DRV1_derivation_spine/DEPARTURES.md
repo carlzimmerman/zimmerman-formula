@@ -314,3 +314,12 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
   DRV1's own process tree: 5.75 GB, exit 0. No result rests on the stopped run.
 - **A20-D3 (P2's phrase).** The criteria were frozen after finding that DRV1's P2 has no "decay at infinity" clause.
   The P2 grading records SOB1's note as information on S2b's R^3 statement, not on P2.
+
+## A21
+
+- **A21-D1 (hash of BHS1 A10's criteria).** The message cites f73eb5d6ac; BHS1's result cites 426bc1a8f8. The
+  criteria file is identical in both (git diff, 0 lines).
+- **A21-D2 (first K1 run stopped by DRV1's own watchdog).** The watchdog summed RSS over DRV1's own process tree only
+  (lake, time, lean), reached 6.28 GB after every `#print axioms` and `#check` line had printed, and stopped its own
+  tree (exit 143). No other process was touched. Because the run had exited 143, nothing was upgraded on it. The
+  re-run gives the same 13/13 output at 5.73 GB (`time -l`), exit 0; it is the recorded check.
