@@ -1,0 +1,64 @@
+RB2 form B on the hosted rows MAIN. kappa = 1/2 FITTED; not theory closed; footings never pooled.
+RGD1 run ON: config {"a": true, "b": true, "hdex": 0.0, "ddex": 0.0, "cap": false, "twin": false}; layout third caustic
+edges: M31 distance from 32 LVD rows (consensus root) 776.2 kpc; MW orbits from LVD kinematics: 43 of 43 MW rows
+
+=== KNOWN ANSWERS ===
+KA1 FAIL  X1 per-system Delta and sdMC reproduced over 178 rows (copied loader/build, seed 20261031): max |d| Newton 0.0e+00, iso 1.9e-01, v3 floor 1.8e-01 (line 1e-9)
+KA2 PASS  XF1 C2 from X1's CSV: can MW classical static +0.356 moving +1.208; can bright M31 static +0.633 moving +1.555; alt MW classical static +0.321 moving +1.203; alt bright M31 static +0.600 moving +1.555; max |d| vs xf1.json 0.0e+00 (line 1e-9)
+KA3 FAIL  Coma (SE2 post_udg copied): can main +1.170 half +1.171 moving +1.459; alt main +1.126 half +1.126 moving +1.457; max |d| vs xf1.json 5.1e-02 (line 1e-9)
+KA4 FAIL  analytic isolated law vs X1's iso AQUAL L*0 per-system medians: max |d| 0.1915 dex (line 0.01); Coma mean: can +0.1413 vs S1 +0.3249, alt +0.1012 vs S1 +0.2855 (|d| 0.1842, line 0.005)
+KA5 PASS  estimator and cut: a_rJ_inf_is_iso 0.0e+00, b_rJ_0_is_newton 0.0e+00, c_newton_EW_ratio_vs_FW_N 2.2e-16, d_deep_virial_rel 7.1e-06, e_point_mass_rel 2.2e-16, f_iso1d_L0_rel 6.9e-06
+KA6 PASS  U1 DF2/DF4 Newtonian (B0) r and sigma_pred reproduced: max |d| 1.8e-15 (line 1e-6)
+
+=== RGD1 KNOWN ANSWERS (layout, junction, SI) ===
+RKA1 PASS  layout: MW log M_b 10.825 R_3 / R_fold / profile_E's R_set (kpc) can 99.48 / 185.81 / 99.48; alt 99.43 / 185.78 / 99.43 (lines 99.5 +- 1, 185.8 +- 1; surf_kpc vs profile_E's R_set max rel 7.3e-06); mass over the law at 150 / 200 / 273 kpc against RSC1's KA2 targets: max dev 0.0053 (line 0.01)
+RKA2 PASS  junction (test dwarf log M_b 7, a 0.3 kpc): can R_3 5.083 kpc, t 0.0000, continuity 0.0e+00, turnaround mass / X - 1 7.4e-02, R_3 -> inf vs RB2 gB: uncut 0.0e+00, cut rel 4.4e-16; alt R_3 5.084 kpc, t 0.0000, continuity 0.0e+00, turnaround mass / X - 1 1.8e-01, R_3 -> inf vs RB2 gB: uncut 0.0e+00, cut rel 0.0e+00
+RKA3 (SI, printed for the hand check): can MW: V_c^4/(G a0) = 5.3651e+10 Msun (layout 5.3651e+10), host R_3 92.4 kpc, R_3/R_fold 0.535; can M31: V_c^4/(G a0) = 9.3836e+10 Msun (layout 9.3836e+10), host R_3 111.5 kpc, R_3/R_fold 0.536; alt MW: V_c^4/(G a0) = 4.4394e+10 Msun (layout 4.4394e+10), host R_3 86.7 kpc, R_3/R_fold 0.535; alt M31: V_c^4/(G a0) = 7.7646e+10 Msun (layout 7.7646e+10), host R_3 104.6 kpc, R_3/R_fold 0.535; Leo I at 262.02 kpc: Q can 0.9092, alt 0.8139, M_host = V_c^2 d Q / G = can 2.2149e+12 Msun, alt 1.9829e+12 Msun
+
+================ [canonical] a0 2.2465e-10
+  MW classical    law alone (XF1 statistic): static +0.356 [+0.000, +0.935], moving +1.208
+  MW classical    N  8: B prim +0.101 [-0.187, +0.387] B CONSISTENT | iso +0.101 | weak +0.101 B CONSISTENT | strong +0.101 [-0.187, +0.387] B CONSISTENT | screened +0.117 B CONSISTENT
+  MW ultra-faint  law alone (XF1 statistic): static +1.566 [+1.258, +1.920], moving +2.149
+  MW ultra-faint  N 31: B prim +0.445 [+0.242, +0.677] B FAILS HIGH | iso +0.444 | weak +0.444 B FAILS HIGH | strong +0.489 [+0.276, +0.730] B FAILS HIGH | screened +0.894 B FAILS HIGH
+  bright M31      law alone (XF1 statistic): static +0.633 [+0.350, +0.887], moving +1.555
+  bright M31      N 25: B prim +0.087 [-0.099, +0.287] B CONSISTENT | iso +0.087 | weak +0.087 B CONSISTENT | strong +0.103 [-0.093, +0.320] B CONSISTENT | screened +0.100 B CONSISTENT
+  M31 others      law alone (XF1 statistic): static +1.193 [+0.505, +1.800], moving +1.949
+  M31 others      N  5: B prim +0.497 [-0.156, +0.953] B CONSISTENT | iso +0.497 | weak +0.497 B CONSISTENT | strong +0.497 [-0.156, +0.954] B CONSISTENT | screened +0.636 B CONSISTENT
+  LG field        law alone (XF1 statistic): static +0.058 [-0.064, +0.258], moving +0.976
+  LG field        N 13: B prim -0.122 [-0.242, +0.060] B CONSISTENT | iso -0.122 | weak -0.122 B CONSISTENT | strong -0.122 [-0.242, +0.060] B CONSISTENT | screened -0.119 B CONSISTENT
+  Coma UDGs       N  7: B prim main +0.208 [-0.211, +0.632] B CONSISTENT | half +0.206 [-0.102, +0.524] | record s_k +0.207 [-0.393, +0.822] B CONSISTENT | iso +0.208 | weak +0.208 B CONSISTENT | strong +0.208 B CONSISTENT | screened +0.209 B CONSISTENT
+     s_k under B (ln): s_M 0.2367, s_A 0.2795, s_D 0.0500, s_aniso 0.1084, s_mem 0.0198, s_pos 0.0000 | record: s_M 0.4605, s_A 0.2795, s_D 0.0725, s_aniso 0.2651, s_mem 0.0388, s_pos 0.2166
+  DF2: E_iso -0.922 dex (sigma_pred 24.56 km/s), E_B -0.922 (sigma_pred 24.56; r_J/r12 3.51, d_proj 79.3 kpc), Newton +0.128 (7.33); e 0.235 dex; LOW True; TIDES CANNOT REACH; need {'baryon_factor': 154.06304866028614, 'M_host_lt_d_needed': 22382970926243.38, 'M_host_lt_d_B': 1058018524943.5625, 'ratio': 21.155556730386497}
+  DF4: E_iso -1.121 dex (sigma_pred 22.90 km/s), E_B -1.121 (sigma_pred 22.90; r_J/r12 7.63, d_proj 165.3 kpc), Newton -0.104 (7.10); e 0.345 dex; LOW True; TIDES CANNOT REACH; need {'baryon_factor': 2172.1925905928874, 'M_host_lt_d_needed': 269917239140535.2, 'M_host_lt_d_B': 2277067001368.7827, 'ratio': 118.53724066014898}
+  LOW rows (10): Crater II (indiv:Crater II) TIDES CAN REACH; Fornax (MW classical) TIDES CANNOT REACH; Leo I (MW classical) TIDES CANNOT REACH; Sagittarius (indiv:Sagittarius) TIDES CAN REACH; Cassiopeia III (bright M31) TIDES CANNOT REACH; NGC 147 (M31 dE) TIDES CANNOT REACH; IC 1613 (LG field) TIDES CANNOT REACH; Leo A (LG field) TIDES CANNOT REACH; DF2 (NGC 1052) TIDES CANNOT REACH; DF4 (NGC 1052) TIDES CANNOT REACH
+  rows with primary r_J inside r_1/2: [('Sagittarius', 'indiv:Sagittarius', 0.903)]
+  peak RSS 1.567 GB, 45 s
+
+================ [alt] a0 2.7149e-10
+  MW classical    law alone (XF1 statistic): static +0.321 [-0.033, +0.904], moving +1.203
+  MW classical    N  8: B prim +0.060 [-0.225, +0.350] B CONSISTENT | iso +0.060 | weak +0.060 B CONSISTENT | strong +0.060 [-0.225, +0.350] B CONSISTENT | screened +0.080 B CONSISTENT
+  MW ultra-faint  law alone (XF1 statistic): static +1.561 [+1.247, +1.904], moving +2.152
+  MW ultra-faint  N 31: B prim +0.404 [+0.201, +0.634] B FAILS HIGH | iso +0.404 | weak +0.404 B FAILS HIGH | strong +0.447 [+0.235, +0.685] B FAILS HIGH | screened +0.904 B FAILS HIGH
+  bright M31      law alone (XF1 statistic): static +0.600 [+0.315, +0.846], moving +1.555
+  bright M31      N 25: B prim +0.048 [-0.139, +0.246] B CONSISTENT | iso +0.048 | weak +0.048 B CONSISTENT | strong +0.063 [-0.133, +0.275] B CONSISTENT | screened +0.064 B CONSISTENT
+  M31 others      law alone (XF1 statistic): static +1.163 [+0.460, +1.790], moving +1.937
+  M31 others      N  5: B prim +0.447 [-0.224, +0.923] B CONSISTENT | iso +0.447 | weak +0.447 B CONSISTENT | strong +0.447 [-0.224, +0.924] B CONSISTENT | screened +0.612 B CONSISTENT
+  LG field        law alone (XF1 statistic): static +0.023 [-0.100, +0.222], moving +0.976
+  LG field        N 13: B prim -0.160 [-0.281, +0.021] B CONSISTENT | iso -0.160 | weak -0.160 B CONSISTENT | strong -0.160 [-0.281, +0.021] B CONSISTENT | screened -0.156 B CONSISTENT
+  Coma UDGs       N  7: B prim main +0.166 [-0.258, +0.588] B CONSISTENT | half +0.166 [-0.147, +0.479] | record s_k +0.165 [-0.452, +0.783] B CONSISTENT | iso +0.166 | weak +0.166 B CONSISTENT | strong +0.166 B CONSISTENT | screened +0.166 B CONSISTENT
+     s_k under B (ln): s_M 0.2361, s_A 0.2795, s_D 0.0500, s_aniso 0.1084, s_mem 0.0199, s_pos 0.0000 | record: s_M 0.4605, s_A 0.2795, s_D 0.0746, s_aniso 0.2651, s_mem 0.0412, s_pos 0.2411
+  DF2: E_iso -0.961 dex (sigma_pred 25.70 km/s), E_B -0.961 (sigma_pred 25.70; r_J/r12 3.52, d_proj 79.3 kpc), Newton +0.128 (7.33); e 0.235 dex; LOW True; TIDES CANNOT REACH; need {'baryon_factor': 173.3553665433279, 'M_host_lt_d_needed': 25623036055147.5, 'M_host_lt_d_B': 1157901446091.12, 'ratio': 22.128857461614324}
+  DF4: E_iso -1.160 dex (sigma_pred 23.95 km/s), E_B -1.160 (sigma_pred 23.95; r_J/r12 7.71, d_proj 165.3 kpc), Newton -0.104 (7.10); e 0.345 dex; LOW True; TIDES CANNOT REACH; need {'baryon_factor': 2575.36054617848, 'M_host_lt_d_needed': 309220083042019.0, 'M_host_lt_d_B': 2407627324024.6265, 'ratio': 128.43353286301885}
+  LOW rows (14): Crater II (indiv:Crater II) TIDES CAN REACH; Fornax (MW classical) TIDES CANNOT REACH; Leo I (MW classical) TIDES CANNOT REACH; Sagittarius (indiv:Sagittarius) TIDES CAN REACH; Andromeda II (bright M31) TIDES CANNOT REACH; Cassiopeia III (bright M31) TIDES CANNOT REACH; NGC 147 (M31 dE) TIDES CANNOT REACH; NGC 185 (M31 dE) TIDES CANNOT REACH; IC 1613 (LG field) TIDES CANNOT REACH; Leo A (LG field) TIDES CANNOT REACH; NGC 6822 (LG field) TIDES CANNOT REACH; UGC 4879 (LG field) TIDES CANNOT REACH; DF2 (NGC 1052) TIDES CANNOT REACH; DF4 (NGC 1052) TIDES CANNOT REACH
+  rows with primary r_J inside r_1/2: [('Sagittarius', 'indiv:Sagittarius', 0.962)]
+  peak RSS 1.605 GB, 58 s
+
+=== LABELS ===
+  Coma UDGs       canonical: B CONSISTENT | alt: B CONSISTENT
+  MW classical    canonical: B CONSISTENT | alt: B CONSISTENT
+  MW ultra-faint  canonical: B FAILS HIGH | alt: B FAILS HIGH
+  bright M31      canonical: B CONSISTENT | alt: B CONSISTENT
+  LOW rows TIDES CANNOT REACH: canonical ['Fornax', 'Leo I', 'Cassiopeia III', 'NGC 147', 'IC 1613', 'Leo A', 'DF2', 'DF4'] | alt ['Fornax', 'Leo I', 'Andromeda II', 'Cassiopeia III', 'NGC 147', 'NGC 185', 'IC 1613', 'Leo A', 'NGC 6822', 'UGC 4879', 'DF2', 'DF4']
+LANE LABEL: B FAILS ON THE HOSTED ROWS
+
+runtime 58 s, peak RSS 1.605 GB. kappa = 1/2 FITTED; not theory closed. Relabels nothing.

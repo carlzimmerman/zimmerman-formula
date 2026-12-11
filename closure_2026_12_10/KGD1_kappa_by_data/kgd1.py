@@ -220,6 +220,12 @@ if MUT and len(have) < 2:
 else:
     KFINE = np.unique(np.concatenate([np.exp(np.linspace(math.log(0.30), math.log(2.0), 2001)), [HALF, KG]]))
     for rid, cls in CLS:
+        if rid == "D2":   # DEPARTURES.md D4: Coma's E values are X1 tables made at the record a0; a0 moves only the admission cut
+            for f in FEET:
+                RES["rows"].setdefault(rid, {})[f] = dict(f=f, word="NOT EVALUABLE", excludes_half=False, excludes_kG=False,
+                    note="Coma UDGs: per-object E taken from X1 tables at the record a0; a0 enters only the admission cut")
+            say("  D2    Coma UDGs: NOT EVALUABLE by a0 scaling (E tabulated at the record a0; DEPARTURES.md D4)")
+            continue
         for f in FEET:
             ks = np.array(have); r_ = np.array([stat(runs[k], f, cls)[0] for k in have]); u = stat(REC, f, cls)[1]
             rf = np.interp(np.log(KFINE), np.log(ks), r_)
@@ -257,8 +263,8 @@ say("\n== NO HANDLE: " + "; ".join(f"{g} ({v})" for g, v in NH.items()))
 say("== NOT RUN: " + "; ".join(f"{g} ({v})" for g, v in RES["not_run"].items()))
 
 # ====================================================================== overall
-say("\n== Overall per footing: sum of D over S1, L1, M1, D1, D2, W1 (independent likelihood rows)")
-SUM = ("S1", "L1", "M1", "D1", "D2", "W1"); RES["overall"] = {}
+say("\n== Overall per footing: sum of D over S1, L1, M1, D1, W1 (independent likelihood rows; D2 not evaluable, D4)")
+SUM = ("S1", "L1", "M1", "D1", "W1"); RES["overall"] = {}   # D2 out: DEPARTURES.md D4
 for f in FEET:
     rs = [RES["rows"][i][f] for i in SUM if i in RES["rows"]]
     Dt = sum(r["D"] for r in rs); ws = {r["word"] for r in rs if r["word"] != "NOT DECIDED"}
