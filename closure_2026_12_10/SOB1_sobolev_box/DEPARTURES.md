@@ -126,3 +126,18 @@
   draws plus a collinear scan.
 - D34 (gap back to A6). A Browder-Minty solution would be W-weak. A6's uniqueness needs C^1 solutions in
   `InClass`, and neither bridge is proved.
+
+## Addendum A8
+
+- D35 (step 1 data). `box_step` takes g in L^2(Q; R^d) and rho in L^2(Q). Building grad Phi_0 restricted to Q_n as
+  an element of B.Y is immediate (bounded and continuous) but is not written out.
+- D36 (renormalisation). On a box, the renormalised functional differs from SOB1's `Saq` by the constant
+  int_Q P(g) and an integration by parts of <Df(g), grad u> into rho_0. This step is by hand.
+- D37 (model scope). `uniform_bound_radial` is the l = 0 radial model with a quadratic modulus (the far-field
+  weight). The 3-D statement also needs the cubic / quadratic gradient term and the l >= 1 modes. Those are not
+  assembled (A7 D30, D31).
+- D38 (Minty). The hypotheses of `minty_trick` in the PDE application (strong L^2 convergence by Rellich, the
+  limsup from the equation, localisation by cutoffs) are not verified. They need step 3's glue.
+- D39 (no Prop). The criteria asked for ONE named compactness Prop. Compactness on H^1_0(Q) is already a theorem
+  (`rellich`), and what is missing is infrastructure (H^1(Q) without a trace condition, restriction and cutoff maps),
+  not a theorem. So no Prop is defined. Rellich-Kondrachov's locator is noted as UNREAD.

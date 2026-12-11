@@ -293,3 +293,32 @@ Words:
 ### Axioms
 
 `sob1_a7_axioms.out`: 14/14 cited declarations use [propext, Classical.choice, Quot.sound].
+
+## Addendum A8 (criteria 3c80328202; DRV1 row S2b; for DRV1 to apply; not applied by SOB1)
+
+Word: S2b existence on R^3 OPEN. Open steps:
+- the 3-D uniform bound;
+- the H^1_loc glue between boxes;
+- the A6 decay class.
+
+### Main table, row S2b
+
+- Add to modules: `SOB1/Exhaust`.
+- Add to theorems: `SOB1.EX.box_step`, `SOB1.EX.uniform_bound_radial`, `SOB1.EX.minty_trick`,
+  `SOB1.EX.shift_coco`.
+- Append:
+> (SOB1 A8) Renormalised box exhaustion. The box problems with background grad Phi_0 are solved (SOB1's functional
+> takes any background). The l = 0 model of the uniform bound holds with a constant independent of the box. Minty's
+> trick and the shifted flux's co-coercivity and strict monotonicity hold. Compactness on a box is already proved.
+> Open: the 3-D uniform bound (spherical decomposition), the H^1_loc glue (H^1(Q) without a trace condition;
+> restriction and cutoff maps), and the pointwise deep-MOND decay needed for A6's uniqueness class.
+
+### Final table, row S2b
+
+- Residual: "R^3: uniqueness PROVED (A6); existence OPEN; steps proved: box step, l = 0 uniform bound, Minty (A8);
+  open: 3-D bound, H^1_loc glue, decay class".
+- Word: stays OPEN.
+
+### Axioms
+
+`sob1_a8_axioms.out`: 8/8 cited declarations use [propext, Classical.choice, Quot.sound].
