@@ -89,3 +89,26 @@
   change of variables.
 - **D22 (twin file names).** On the case-insensitive disk, the twin tagged M-E wrote `elv1_me_*.lean` over A2's M-e
   files. It was renamed M-En (`elv1_men_*`), and all twins were re-run, so the M-e files on disk are A2's again.
+
+## Addendum A4 (Morawetz integration, galaxy weighted Hardy)
+
+- **D23 (smoothing and the support class).** M3 smooths Neon's multiplier with s = sqrt(r^2 + eps^2), as the
+  criteria named. The slice calculus (`Slice5`) uses the support class `SuppK Ks`: spatial support in one compact
+  Ks for every t, which is the hypothesis already in A3's Prop. The null set for Fatou is {x = 0} in R^3
+  (`ae_ne_zero3`).
+- **D24 (lower medium bound).** The request quoted SOB1 A7's form-B flux bound (1/2) min((|a|+|b|)/(8 a0), 1/2) |b|^2.
+  Lean proves the sharper linearised bound <DJ(v) xi, xi> >= (|v|/(a0+|v|)) |xi|^2 directly from A2's `Jv`
+  (`formB_DJ_lower`), together with the upper bound 2|v|/a0 (`formB_DJ_upper`). The galaxy weights w_gal and W_gal
+  come from these, not from A7's bound.
+- **D25 (H-core constant).** H-core controls int psi^2 with a constant (field F = lambda x), as frozen; it does not
+  give a 1/r^2 weight at the centre. c_core = 9 c'/(4 rho), c' = k/((R0^2 + rho^2)(a0 + k/(2 R0))).
+- **D26 (H-ext not attempted).** After H-NG compiled, the exterior log-Hardy H-ext was not attempted; its word is
+  OPEN (not attempted). H-NG does not refute it: H-ext asks psi supported in r > rho and a weight 1/(r^3 log^2).
+- **D27 (M-host not attempted).** Integrated Morawetz for the uniform host was not attempted; OPEN (step: the linear
+  change of variables y = G^(-1/2) x applied to `MorawetzIntegration`). The galaxy has no global Morawetz bound of
+  A3's form, since it would control the Hardy term that `galaxy_hardy_fails` excludes; this remark is not in Lean.
+- **D28 (twins).** The A4 twin header imports Integrate5, IdentityG5 and NoGo5 together and declares the section
+  variables {A B R eps psi Ks} the copied blocks use. As for the earlier twins, a mutant fails in its proof script
+  (M-I1 at a rewrite, M-I2 and M-Hf at the last step, M-Ng at an application, M-Id with unsolved goals); this shows
+  the proof does not carry the mutated statement, not that the mutated statement is false. M-Ng's mutant statement
+  is false (W = 1: the unit ball has positive Newtonian capacity), but that is not proved in Lean.

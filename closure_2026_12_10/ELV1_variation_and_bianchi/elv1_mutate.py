@@ -18,6 +18,11 @@ For each twin, the theorem block is copied verbatim from the library, renamed, a
   M-h (addendum A3): hardy_eps with the Hardy constant 1/4 replaced by 1/2 (4 -> 2).
   M-En (addendum A3): energy_conserved with the wave equation's sign flipped (K psi_tt = -div(G grad psi)).
   M-M (addendum A3): morawetz_neon_bulk with Neon's b = 1/(r+R) replaced by 2/(r+R).
+  M-I1 (addendum A4): bulkE_nonneg (smoothed bulk >= 0) with b_eps replaced by 2 b_eps.
+  M-I2 (addendum A4): F_bound with max(2, 5A/B) replaced by 0.
+  M-Hf (addendum A4): hardy_field with -Q dropped from the left side.
+  M-Ng (addendum A4): capacity_zero with W <= C0/|x| weakened to W <= C0 (false for W = 1).
+  M-Id (addendum A4): morawetz_identity_G with the factor 1/2 on the (d_k G) term replaced by 1.
 """
 import os
 import re
@@ -110,6 +115,51 @@ TWINS = [
         footer="\nend ELV1.D3\n",
         old="≤ bulk A B (aN R) (bN R) ψ x",
         new="≤ bulk A B (aN R) (fun y => 2 * bN R y) ψ x",
+    ),
+    dict(
+        tag="M-I1",
+        path="ELV1/Smooth5.lean",
+        name="bulkE_nonneg",
+        header="import ELV1.Integrate5\nimport ELV1.IdentityG5\nimport ELV1.NoGo5\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\nvariable {A B R ε : ℝ} {ψ : (Fin 4 → ℝ) → ℝ} {Ks : Set (Fin 3 → ℝ)}\n\n",
+        footer="\nend ELV1.D3\n",
+        old="0 ≤ bulk A B (aE R ε) (bE R ε) ψ x := by",
+        new="0 ≤ bulk A B (aE R ε) (fun y => 2 * bE R ε y) ψ x := by",
+    ),
+    dict(
+        tag="M-I2",
+        path="ELV1/Integrate5.lean",
+        name="F_bound",
+        header="import ELV1.Integrate5\nimport ELV1.IdentityG5\nimport ELV1.NoGo5\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\nvariable {A B R ε : ℝ} {ψ : (Fin 4 → ℝ) → ℝ} {Ks : Set (Fin 3 → ℝ)}\n\n",
+        footer="\nend ELV1.D3\n",
+        old="max 2 (5 * A / B) * energy (fun _ => A)",
+        new="0 * energy (fun _ => A)",
+    ),
+    dict(
+        tag="M-Hf",
+        path="ELV1/Galaxy5.lean",
+        name="hardy_field",
+        header="import ELV1.Integrate5\nimport ELV1.IdentityG5\nimport ELV1.NoGo5\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\nvariable {A B R ε : ℝ} {ψ : (Fin 4 → ℝ) → ℝ} {Ks : Set (Fin 3 → ℝ)}\n\n",
+        footer="\nend ELV1.D3\n",
+        old="∫ x, (divV F x - Q x) * ψ x ^ 2 ≤ ∫ x, w x * gsq ψ x := by",
+        new="∫ x, divV F x * ψ x ^ 2 ≤ ∫ x, w x * gsq ψ x := by",
+    ),
+    dict(
+        tag="M-Ng",
+        path="ELV1/NoGo5.lean",
+        name="capacity_zero",
+        header="import ELV1.Integrate5\nimport ELV1.IdentityG5\nimport ELV1.NoGo5\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\nvariable {A B R ε : ℝ} {ψ : (Fin 4 → ℝ) → ℝ} {Ks : Set (Fin 3 → ℝ)}\n\n",
+        footer="\nend ELV1.D3\n",
+        old="(hWb : ∀ x, 1 ≤ sq3 x → W x ≤ C0 / Real.sqrt (sq3 x))",
+        new="(hWb : ∀ x, 1 ≤ sq3 x → W x ≤ C0)",
+    ),
+    dict(
+        tag="M-Id",
+        path="ELV1/IdentityG5.lean",
+        name="morawetz_identity_G",
+        header="import ELV1.Integrate5\nimport ELV1.IdentityG5\nimport ELV1.NoGo5\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\nvariable {A B R ε : ℝ} {ψ : (Fin 4 → ℝ) → ℝ} {Ks : Set (Fin 3 → ℝ)}\n\n",
+        footer="\nend ELV1.D3\n",
+        old="+ bulkG A a b G ψ x := by",
+        new="+ bulkG A a b G ψ x - (1 / 2) * ∑ k : Fin 3, a k x * ∑ i : Fin 3, ∑ j : Fin 3,\n        pdi (G i j) k.succ x * pdi ψ i.succ x * pdi ψ j.succ x := by",
     ),
 ]
 
