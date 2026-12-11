@@ -1,0 +1,28 @@
+EGR1 numbers: commands run in order, exit codes, bug fixes (numbers agent; scratch outside the lane).
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Environment for every run: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1, nice -n 15,
+from the repository's closure_2026_12_10 folder or the lane folder (scripts locate files from their own location).
+
+1. nice -n 15 python3 EGR1_expansion_gradient_regulator/egr1_sympy.py        exit 1 (16/17; KA2 FAIL)
+   Before this first run two edits to the draft: the KA1b check written as one direct comparison (the draft had a redundant
+   second clause), an unused variable removed, and K kept out of the real-symbol map used for Re tau.
+   KA2 FAIL cause: the static uniform background kept the kinematic expansion thb_xx (= v_x, a velocity gradient) in the
+   determinant (P row ik(sigma + theta_e), theta row); the determinant then differs from factor x (sigma^2 A + N_eff J) by
+   -4 k^2 m^5 theta_e (2K k^2 sigma + K k^2 theta_e + W'' m sigma). Section 1's background is "v = 0, m' = 0, no gradients";
+   the lead's mode relations (E1: dS = sigma dth + dPhi) contain no theta_e term. Fix 1: the KA2 substitution sets the
+   kinematic thb_xx = 0 and keeps m, m'' as free values (so a constant theta_e enters only through m(theta_e), m''(theta_e));
+   the thb_xx != 0 remainder is printed after the check. This is a check-design choice made after seeing the FAIL: disclosed
+   in NUM_RESULT.md. Also added: the c(P) principal-symbol lines beside KA3 (information).
+2. nice -n 15 python3 EGR1_expansion_gradient_regulator/egr1_sympy.py        exit 0 (17/17)
+   Fix 2 (text only): the FLAG lines rewritten with the symbolic law-keyed expression (checked by sympy, True).
+3. nice -n 15 python3 EGR1_expansion_gradient_regulator/egr1_sympy.py        exit 0 (17/17)
+4. nice -n 15 python3 egr1.py                                               exit 0 (all known answers PASS)
+5. reproducibility: egr1_sympy.py, egr1.py re-run; egr1.out / egr1.json identical; egr1_sympy.out NOT identical:
+   (a) sympy's printed term order follows Python's string-hash seed; (b) two printed comparison lines ("Re tau minus the
+   lead's form") mixed a real and a non-real symbol of the same name, so they did not cancel (printing only; Re tau itself
+   and RETAU_STATIC were right). Fix 3: egr1_sympy.py re-executes itself with PYTHONHASHSEED=0; the lead's-form expression
+   is built from the same real symbols. No number, check or gate changed.
+6. nice -n 15 python3 egr1.py --mutate                                      exit 0 (M-a, M-b, M-c PASS) [first mutate run, before fix 3]
+7. final sequence: egr1_sympy.py exit 0; egr1.py exit 0; egr1.py --mutate exit 0; then all three again: exit 0, 0, 0;
+   egr1_sympy.out, egr1.out, egr1.json, egr1_num_MUTATE.out, egr1_num_MUTATE.json byte-identical between the two passes.
+No tolerance, gate, row, grid or word was changed after seeing numbers. Wall time (screen only): sympy about 4 s, numbers about 3 s.
