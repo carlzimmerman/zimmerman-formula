@@ -1,4 +1,15 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A18). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A19). kappa, X and L* are FITTED
+
+**Addendum A19 (Carl's decision 2026-12-11; criteria `FROZEN_CRITERIA_A19.md`, origin b10f1ee23e): SPINE CLOSED: NO.
+SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). Check: 8/8 standard axioms,
+0 sorry, peak RSS 5.73 GB.
+- **S18 (BHS1 A8): OPEN under A9** (cited theorem as hypothesis; no domain-restricted PROVED in A9).
+- **Reading 2: S18-chart PROVED MODULO NAMED CLASSICAL THEOREM** (Carroll gr-qc/9712019 eq. (4.66); Hilbert 1915),
+  outside the counts.
+  - Both of A18's conditions are met. The premise is `HilbertIntegrated` alone, at an equation-level locator from a
+    copy the coordinating session read (BHS1's D52), and it is no broader than (4.66).
+  - Scope: (A)'s action is stationary on the chart domain between the horizons, off the axis, for every gamma_L,
+    Lambda, M, mu_K. The horizon and the interior are not certified.
 
 **Addendum A18 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A18.md`, origin 5317dffd6c): SPINE CLOSED: NO.
 SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). Check: 7/7 standard axioms,

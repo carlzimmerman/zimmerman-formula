@@ -255,7 +255,7 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 | S15 | **PROVED** | DRV1/Cosmo, DRV1/FormB |  |
 | S16 | **POSTULATE (P16; v*(0), the R_3 fraction FITTED)** | DRV1/Cosmo, DRV1/Rules | A11 note (BHS1 A2, information only): with q_c > 0, (A) joins a held law zone to the Hubble-flow clock at r_j >= 0.4^(1/3) r_0, r_0 = (GM/q_c)^(1/3), a free constant (Sun 111-122 pc, MW-like galaxy 0.44-0.48 Mpc); reverse orientation to P14; not forced, so P16 stays a postulate |
 | S17 | **FITTED (L*)** | DRV1/FormB |  |
-| S18 (A11, new) | **OPEN** | BHS1/Stealth, BHS1/Horizons, BHS1/FarZone | action (A)'s static spherical vacuum solution is Schwarzschild-de Sitter with the clock on Painleve-Gullstrand time (Q = 1, A = 0, P = 0, charge 0); no universal horizon; photon sphere 3M, shadow = Schwarzschild's (EHT CONSISTENT, PROVISIONAL bounds). Lean holds the algebra (`BHS1.hamiltonian`, `killing_horizon`, `shadow_b`); the reduced EL of (A) in A, B and the tilted clock is sympy (covariant re-check numeric), a CAS step with no named postulate: OPEN under A9 (A15: superseded; the reduced EL is now Lean, BHS1 A4, and the OPEN reason is the named premise `PalaisStaticSpherical`; A16: superseded again; BHS1 A5 evaluates the full 4-D equations of (A) on the PG SdS chart in Lean, no Palais step, and the OPEN reason narrows to the named premise `CovariantELForm`: Hilbert's variation plus CAS-checked mu_K and P variations; A17: narrowed again; BHS1 A6 proves every matter variation in Lean, and the steps outside Lean are Hilbert's variation (`HilbertVariation`) and D41, the Euler-Lagrange integration-by-parts theorem behind `SolvesA`; A18: D41 now proved in Lean, BHS1 A7; the one statement outside Lean is the cited `HilbertIntegrated`; certified on the chart domain between the horizons, off the axis; A14's word blocked only by the section-level locator). Open items: a static hole inside a law zone has no regular solution in (A) (junction forced to the horizon scale, held clock log-singular); non-static clocks untested A12 (BHS1 A3, origin c90c06371d): the reduction now keeps (A)'s stiffness term -gamma_L F(Pi) (Pi = D.P, gamma_L = K L*^2/2, P a field, F generic); on the stealth hole P = 0 so Pi = 0, and the only residual, -gamma_L F(0) r^2, a Lambda shift, vanishes for the raw and the blend F: Schwarzschild-de Sitter on the Painleve clock is exact for every gamma_L >= 0 (every L*); photon sphere, shadow (EHT CONSISTENT) and health (c_0 = 0) unchanged; Lean `BHS1.Stiff` (F'(0) = 0 for both forms, the Lambda shift, the interface steps), 50/50 standard axioms. Open items: A1's falling-core / held-law join still impossible with gamma_L > 0 (interface sign); A2's weak shells exist only at gamma_L = 0; with gamma_L > 0 the screen is the stiffened held clock (QX17C, LSB1), not a join; non-static clocks untested. Still a sympy reduction with no named postulate: OPEN, reason unchanged |
+| S18 (A11, new) | **OPEN** | BHS1/Stealth, BHS1/Horizons, BHS1/FarZone | action (A)'s static spherical vacuum solution is Schwarzschild-de Sitter with the clock on Painleve-Gullstrand time (Q = 1, A = 0, P = 0, charge 0); no universal horizon; photon sphere 3M, shadow = Schwarzschild's (EHT CONSISTENT, PROVISIONAL bounds). Lean holds the algebra (`BHS1.hamiltonian`, `killing_horizon`, `shadow_b`); the reduced EL of (A) in A, B and the tilted clock is sympy (covariant re-check numeric), a CAS step with no named postulate: OPEN under A9 (A15: superseded; the reduced EL is now Lean, BHS1 A4, and the OPEN reason is the named premise `PalaisStaticSpherical`; A16: superseded again; BHS1 A5 evaluates the full 4-D equations of (A) on the PG SdS chart in Lean, no Palais step, and the OPEN reason narrows to the named premise `CovariantELForm`: Hilbert's variation plus CAS-checked mu_K and P variations; A17: narrowed again; BHS1 A6 proves every matter variation in Lean, and the steps outside Lean are Hilbert's variation (`HilbertVariation`) and D41, the Euler-Lagrange integration-by-parts theorem behind `SolvesA`; A18: D41 now proved in Lean, BHS1 A7; the one statement outside Lean is the cited `HilbertIntegrated`; certified on the chart domain between the horizons, off the axis; A14's word blocked only by the section-level locator; A19: BHS1 A8 gives the equation-level locator, Carroll gr-qc/9712019 eq. (4.66), so A14's word applies to the sub-statement S18-chart outside the counts; S18 itself stays OPEN). Open items: a static hole inside a law zone has no regular solution in (A) (junction forced to the horizon scale, held clock log-singular); non-static clocks untested A12 (BHS1 A3, origin c90c06371d): the reduction now keeps (A)'s stiffness term -gamma_L F(Pi) (Pi = D.P, gamma_L = K L*^2/2, P a field, F generic); on the stealth hole P = 0 so Pi = 0, and the only residual, -gamma_L F(0) r^2, a Lambda shift, vanishes for the raw and the blend F: Schwarzschild-de Sitter on the Painleve clock is exact for every gamma_L >= 0 (every L*); photon sphere, shadow (EHT CONSISTENT) and health (c_0 = 0) unchanged; Lean `BHS1.Stiff` (F'(0) = 0 for both forms, the Lambda shift, the interface steps), 50/50 standard axioms. Open items: A1's falling-core / held-law join still impossible with gamma_L > 0 (interface sign); A2's weak shells exist only at gamma_L = 0; with gamma_L > 0 the screen is the stiffened held clock (QX17C, LSB1), not a join; non-static clocks untested. Still a sympy reduction with no named postulate: OPEN, reason unchanged |
 
 Counts (34 rows) after A10: PROVED 26, PROVED-DISCRETE 1 (S10c-disc), COMPLETE-WITH-NUMERICS 1 (S13d), POSTULATE 2,
 FITTED 1, OPEN 3. (A9: PROVED 26, PROVED-DISCRETE 0, COMPLETE-WITH-NUMERICS 0, POSTULATE 2, FITTED 1, OPEN 5.)
@@ -682,4 +682,43 @@ Verdict: **no count or word changes** (26 / 1 / 1 / 2 / 1 / 3 OPEN, S18 OPEN; SP
   - The certified domain is D6(US): r > 0, 0 < f < 1, sin theta > 0. That is the static region between the hole's
     horizon and the cosmological horizon, off the polar axis. The horizon and the interior are not certified.
   - The matter action is finite and stationary for W(0) = F(0) = 0 (BHS1's D46).
+- Side note, words unchanged: A2's Lambda-branch numbers stay NOT COMPUTED for gamma_L > 0.
+
+## A19 (Carl's decision 2026-12-11; criteria `FROZEN_CRITERIA_A19.md`, origin b10f1ee23e)
+
+Verdict: **no count or word changes** (26 / 1 / 1 / 2 / 1 / 3 OPEN, S18 OPEN; SPINE CLOSED NO, COMPLETE NO). Both
+of A18's conditions are now met, so **A14's word applies to the sub-statement S18-chart**, outside the counts.
+
+**Check here.** All passed:
+- `drv1_a19_axioms.out`: 8/8 on the standard axioms (seven A7 theorems as rebuilt in A8, and `Sg_line`); peak RSS
+  5.73 GB. The statement of `stealth_action_stationary` is printed in full, with hypotheses `HilbertIntegrated`,
+  `VarOK` and `hsym`.
+- `BHS1/Stationary.lean` has 0 sorry; no BHS1 module declares an axiom.
+- `HilbertIntegrated` is a `def ... : Prop` entering only as a hypothesis.
+- The A8 Lean MUTATE fails (exit 1).
+
+**S18 and BHS1 A8 (criteria 20a2845881, byte-identical to acc83bf6de; result 431771179b).**
+- **Premise condition: still MET.** `HilbertIntegrated` is the only statement outside Lean. `hsym` (symmetric
+  delta G^mn) restricts the variation class to (A)'s own metric variations. It is admissibility, like `VarOK`.
+- **Locator condition: MET.** All three parts of the frozen rule hold:
+  - (a) Equation-level locator: S. M. Carroll, "Lecture Notes on General Relativity", arXiv:gr-qc/9712019v1, ch. 4,
+    pp. 114-116, eqs. (4.56), (4.61), (4.65)-(4.67), with (4.66) the cited statement; original Hilbert 1915.
+  - (b) An actual copy was read: BHS1's D52 records the coordinating session's reading of the PDF.
+  - (c) The premise is no broader than (4.66). The differences are:
+    - restrictions: compact support in the chart, smooth, symmetric;
+    - a Lean-proved step: the Lambda term through (4.65) = `Sg_line`;
+    - a constant factor: 1/(4K).
+
+    A7's non-symmetric extension is removed by `hsym`.
+- **Reading 1 (A9's words; the row word): S18 OPEN.** A cited theorem carried as a hypothesis is not PROVED under A9,
+  and A9 has no domain-restricted PROVED.
+- **Reading 2 (A14's word): S18-chart PROVED MODULO NAMED CLASSICAL THEOREM** (Carroll gr-qc/9712019 eq. (4.66);
+  Hilbert 1915).
+  - S18-chart: the Painleve-Gullstrand Schwarzschild-de Sitter stealth hole makes (A)'s action stationary under
+    every smooth, compactly supported variation of all fields, with symmetric delta g^mn. The variations lie in
+    D6(US): r > 0, 0 < f < 1, sin theta > 0, the static region between the horizons, off the polar axis.
+  - It holds for every s = +-1, M, Lambda, mu_K, gamma_L (every L*), K, and continuous W, F with
+    W(0) = W'(0) = F(0) = 0.
+  - Reported beside reading 1, never in the counts, as A14 did for S2b-box.
+  - Not applied to S18 as a whole: the horizon and the interior are not certified.
 - Side note, words unchanged: A2's Lambda-branch numbers stay NOT COMPUTED for gamma_L > 0.

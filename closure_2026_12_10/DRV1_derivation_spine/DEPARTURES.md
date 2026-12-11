@@ -293,3 +293,11 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
 
 - **A18-D1 (hash of BHS1 A7's criteria).** The message cites 56ccf09764; BHS1's result commit cites 3792fd83ae. The
   criteria file is byte-identical in both.
+
+## A19
+
+- **A19-D1 (source not re-read by DRV1).** This lane has no network and no copy of gr-qc/9712019 is on disk. So
+  DRV1's check of locator part (b) is a record check of BHS1's D52, not a reading of its own. Disclosed in the
+  criteria before any check.
+- **A19-D2 (hash of BHS1 A8's criteria).** The message cites 20a2845881; BHS1's result commit cites acc83bf6de. The
+  criteria file is byte-identical in both.
