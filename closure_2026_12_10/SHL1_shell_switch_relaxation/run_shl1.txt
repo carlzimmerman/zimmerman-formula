@@ -1,0 +1,48 @@
+# SHL1 run log (commands in order, exit codes, bug fixes)
+# Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+# All commands from the lane folder with OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 15.
+
+## Development (scratch scripts outside the repo importing shl1.py; no graded output written)
+- Field solve, static Newton, timings: warm field solve 0.1 ms (2 Newton its), start state at 17.02 in 0.4 s.
+- Fix 1 (before any graded number): the linear-phantom energy (MUTATE c) had a garbled expression; now W = s^2/(2K).
+- Fix 2: the independent static check (solve_ivp) produced NaN when a trial rho(r_min) drove the cold mass negative
+  enough to make g_N < 0; g_N is clipped at 0 inside the check's shooting, and a failed solve_ivp now raises.
+- Fix 3: static Newton line search could try a non-finite predicted S; guarded (falls back to the field's own guess).
+- Model gap found (not a tolerance change): the criteria fix the core charge inside r_min but say nothing when the
+  first shell reaches r_min. Implemented as a wall: no charge crosses r_min (the held core), elastic reflection of the
+  first shell; reflections are counted and printed for every run. Listed as a departure.
+- Finding during development (not a bug): a 5 % kick folds the charge by phase mixing long before 5 Gyr (6e10,
+  canonical: uniform kick of 0.05 v_c: first shell reaches the core wall after 9 Myr and meets shell 2 at 11 Myr;
+  kick tapered to zero at r_min: fold at 3.06 kpc after 0.42 Gyr). Fold times move by < 0.07 Gyr from 200 to 800
+  shells and dt T/50 to T/100 (scratch). KA4 is run as frozen; it is reported, not altered.
+- Fix 4: runs that fold have no D(t_0); summaries now report the fold time, D just before the fold and its largest
+  size before the fold; KA6 compares D(t_2) and, where both runs fold, the fold time (reported beside, not in the line).
+- Fix 5: H3's energy step at t_2 (H at mu_i and at mu_f on the start positions) was not recorded; added.
+
+## Graded runs
+1. `python3 shl1.py` (first full run): exit 1, crashed in the first primary run: a field solve stalled at 1.74e-12 of
+   q_tot (rounding floor: S differences near R_max = 30 Mpc carry ulp(S) times a0 R^2/(G d a0) ~ 1e-12 q_tot).
+   Printed before the crash: KA3 PASS 4.3e-8; KA2 PASS (+5.4e-4, +2.8e-4, +2.3e-4); all 12 static states PASS;
+   KA1 PASS 2.9e-9; KA4 kick part FAIL (folds at 0.011 Gyr uniform / 0.419 Gyr taper; energy to fold 6.6e-5 / 2.7e-4).
+   Fix 6: a field solve that cannot lower its residual further is accepted when the residual is <= 1e-10 q_tot; the
+   count and largest such residual are printed (departure from the brief's 1e-12, which sits at the rounding floor).
+2. `python3 shl1.py` (second full run, after fix 6): exit 1 (KA4 kick part FAIL; every other known answer PASS).
+   Finding: 2e11 H2/H3 fold 4-11 Myr after the step at ~50 kpc, under-resolved: the start state holds charge beyond the
+   phantom's capacity at mu_f (G q/(a0 r^2) up to 1.44 canonical / 1.28 alt near 90 kpc), so the step gives outward
+   accelerations of 278 / 433 g. With dt/20 (scratch) the fold moves to ~0.05 Gyr at the outer edge (~330-350 kpc).
+   Fix 7: crossing-time limiter: a step is split into equal substeps when neighbouring shells could close a tenth of
+   their gap within it (largest split printed per run). Scratch check: 2e11 H3 fold 3.3562 Gyr at 349 kpc (400 shells,
+   T/50) vs 3.3515 at 328 kpc (800 shells, T/100); 6e10 H3 unchanged (3.5097 at 8.13 kpc).
+3. `python3 shl1.py` (third full run, after fix 7): exit 1 (KA4 kick part FAIL; all else PASS); then
+   `python3 shl1.py --mutate`: exit 0 (all three mutations behave as frozen).
+   Fix 8 (reporting only): the post-step drift for H2 picked up the last pre-step ledger row because t ~ 2.7e17 s has
+   an ulp of ~32 s and the cut was tj + 1 s; cut now tj + 1e-6 Gyr. A RuntimeWarning in the limiter (0/0 on a folded
+   mutation state) is silenced with nanmin. No physics changed; both runs repeated below.
+4. `python3 shl1.py`: exit 1 (KA4 kick part FAIL; every other known answer PASS; 340 s wall).
+   `python3 shl1.py --mutate`: exit 0 (33 s wall).
+   COLLISION (my error): on this case-insensitive file system `shl1_MUTATE.out` is the same file as the Lean agent's
+   `shl1_mutate.out` (written by build_shl1.sh); my mutate runs 3 and 4 overwrote the Lean twins' output. Its
+   content is not recoverable here (never committed). My outputs are renamed `shl1_num_MUTATE.out` / `.json` (the
+   script now writes those names; the overwritten file was moved to the new name, content identical). The Lean
+   agent's `shl1_mutate.out` must be regenerated with build_shl1.sh; not run by this agent.
+5. `python3 shl1.py --mutate` (after the rename): exit 0; writes shl1_num_MUTATE.out / .json.

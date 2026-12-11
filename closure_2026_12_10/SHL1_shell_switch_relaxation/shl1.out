@@ -1,0 +1,178 @@
+SHL1 numbers. Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+t_2, t_s, t_0 = 3.3001, 8.7012, 14.0714 Gyr; shells 400, exterior cells 400, R_max 30 Mpc
+
+PERIOD TABLE (T4c, Hernquist baryons, g = law of g_N), Gyr at 5, 10, 20, 30, 50, 100, 200, 300 kpc
+  canonical 1e+09: 0.803 2.18 6.04 11 23.6 66.5 188 345 | T = t0-ts (5.37 Gyr) at 18.5 kpc, T = t0-t2 (10.77 Gyr) at 29.5 kpc
+  canonical 6e+10: 0.0873 0.246 0.717 1.34 2.93 8.41 24 44.2 | T = t0-ts (5.37 Gyr) at 74.4 kpc, T = t0-t2 (10.77 Gyr) at 117.7 kpc
+  canonical 2e+11: 0.048 0.129 0.373 0.703 1.56 4.53 13 24.1 | T = t0-ts (5.37 Gyr) at 111.8 kpc, T = t0-t2 (10.77 Gyr) at 176.5 kpc
+  alt       1e+09: 0.81 2.19 6.06 11 23.6 66.5 188 345 | T = t0-ts (5.37 Gyr) at 18.4 kpc, T = t0-t2 (10.77 Gyr) at 29.5 kpc
+  alt       6e+10: 0.0915 0.254 0.73 1.36 2.96 8.45 24 44.2 | T = t0-ts (5.37 Gyr) at 74.1 kpc, T = t0-t2 (10.77 Gyr) at 117.4 kpc
+  alt       2e+11: 0.0509 0.134 0.384 0.719 1.58 4.56 13.1 24.1 | T = t0-ts (5.37 Gyr) at 111.3 kpc, T = t0-t2 (10.77 Gyr) at 176.0 kpc
+
+KA3 stiff rest radius (point mass 6e10 Msun, mu 1e-4 per Mpc, canonical)
+  max |r/r_formula - 1| = 4.304e-08 (line 1e-6) -> PASS; static max|a/g| 2.10e-13; TFD1 C_0 at those radii vs labels: 4.340e-08
+
+KA2 stiff period (same setup, every shell displaced outward by 1 %)
+  shell at 9.96 kpc: measured 0.17003 Gyr, T4c 0.16994 Gyr, rel +5.37e-04 (line 1e-2) -> PASS
+  shell at 30.21 kpc: measured 1.21520 Gyr, T4c 1.21486 Gyr, rel +2.81e-04 (line 1e-2) -> PASS
+  shell at 100.76 kpc: measured 8.25536 Gyr, T4c 8.25350 Gyr, rel +2.26e-04 (line 1e-2) -> PASS
+
+STATIC STATES (start at mu_i = 17.02 and g_f at mu_f, same labels); independent solve_ivp check in q(<r)
+  canonical 1e+09 q 59.5: max|a/g| 2.8e-12 / 3.5e-12; ivp 1.6e-06 / 3.5e-08; core cold/M_b(<1 kpc) 1.7e-03 / 5.3e-06; edge 29.9 -> 69.9 kpc; log g_f/g_law +0.000 +0.000 +0.001 +0.004 +0.013 -0.130 -0.432 -0.608 PASS
+  canonical 6e+10 q 59.5: max|a/g| 1.2e-11 / 6.9e-11; ivp 1.1e-05 / 1.2e-06; core cold/M_b(<1 kpc) 1.7e-03 / 4.3e-06; edge 87.4 -> 318.8 kpc; log g_f/g_law +0.000 +0.000 +0.000 +0.001 +0.005 +0.026 +0.119 +0.232 PASS
+  canonical 2e+11 q 59.5: max|a/g| 2.3e-11 / 5.5e-13; ivp 1.8e-05 / 1.8e-06; core cold/M_b(<1 kpc) 2.5e-03 / 5.8e-06; edge 113.7 -> 455.8 kpc; log g_f/g_law +0.000 +0.000 +0.000 +0.001 +0.003 +0.019 +0.097 +0.205 PASS
+  alt       1e+09 q 59.5: max|a/g| 2.7e-12 / 2.8e-13; ivp 1.4e-06 / 1.6e-08; core cold/M_b(<1 kpc) 1.8e-03 / 3.4e-06; edge 28.3 -> 65.4 kpc; log g_f/g_law +0.000 +0.000 +0.001 +0.002 +0.008 -0.171 -0.473 -0.649 PASS
+  alt       6e+10 q 59.5: max|a/g| 9.7e-12 / 1.3e-11; ivp 1.0e-05 / 1.2e-06; core cold/M_b(<1 kpc) 1.7e-03 / 2.6e-06; edge 83.5 -> 331.6 kpc; log g_f/g_law +0.000 +0.000 +0.000 +0.001 +0.003 +0.016 +0.079 +0.167 PASS
+  alt       2e+11 q 59.5: max|a/g| 1.9e-11 / 4.9e-13; ivp 1.7e-05 / 2.0e-06; core cold/M_b(<1 kpc) 2.6e-03 / 3.5e-06; edge 109.4 -> 481.7 kpc; log g_f/g_law +0.000 +0.000 +0.000 +0.001 +0.002 +0.012 +0.063 +0.143 PASS
+  canonical 1e+09 q 20.0: max|a/g| 3.2e-12 / 9.2e-11; ivp 1.5e-07 / 8.3e-10; core cold/M_b(<1 kpc) 1.2e-03 / 4.2e-06; edge 19.1 -> 25.8 kpc; log g_f/g_law +0.000 +0.000 +0.001 -0.064 -0.288 -0.590 -0.892 -1.068 PASS
+  canonical 6e+10 q 20.0: max|a/g| 6.7e-12 / 3.3e-13; ivp 4.2e-06 / 2.5e-07; core cold/M_b(<1 kpc) 1.1e-03 / 3.5e-06; edge 65.0 -> 174.9 kpc; log g_f/g_law +0.000 +0.000 +0.000 +0.001 +0.003 +0.015 -0.008 -0.182 PASS
+  canonical 2e+11 q 20.0: max|a/g| 1.3e-11 / 2.9e-13; ivp 8.0e-06 / 8.3e-07; core cold/M_b(<1 kpc) 1.5e-03 / 4.7e-06; edge 88.0 -> 280.4 kpc; log g_f/g_law +0.000 +0.000 +0.000 +0.001 +0.002 +0.012 +0.057 +0.076 PASS
+  alt       1e+09 q 20.0: max|a/g| 3.1e-12 / 2.6e-11; ivp 1.2e-07 / 3.9e-10; core cold/M_b(<1 kpc) 1.3e-03 / 2.6e-06; edge 17.9 -> 23.6 kpc; log g_f/g_law +0.000 +0.000 +0.000 -0.104 -0.328 -0.631 -0.933 -1.109 PASS
+  alt       6e+10 q 20.0: max|a/g| 5.5e-12 / 1.9e-11; ivp 3.8e-06 / 1.4e-07; core cold/M_b(<1 kpc) 1.1e-03 / 2.2e-06; edge 61.9 -> 167.3 kpc; log g_f/g_law +0.000 +0.000 +0.000 +0.001 +0.002 +0.010 -0.048 -0.223 PASS
+  alt       2e+11 q 20.0: max|a/g| 1.0e-11 / 5.5e-13; ivp 7.4e-06 / 5.6e-07; core cold/M_b(<1 kpc) 1.6e-03 / 2.9e-06; edge 84.1 -> 277.9 kpc; log g_f/g_law +0.000 +0.000 +0.000 +0.000 +0.001 +0.008 +0.036 +0.036 PASS
+
+KA1 static stays static (6e10, canonical, mu_i for 5 Gyr)
+  max |r_i(t)/r_i(0) - 1| = 2.942e-09 (sampled shells, all times) / 2.942e-09 (all shells, end) (line 1e-5) -> PASS; dt 0.253 Myr, 19739 steps, mean Newton its 0.50
+
+KA4 energy (6e10, canonical, static g_f state at mu_f, kicked outward, constant mu_f, 5 Gyr; a run ends at its first fold)
+  uniform kick KE 3.3311e+50 J; max |H(t) - H(0)| up to the end of the run = 8.926e-05 of the kick KE (line 1e-3); run length 0.0203 Gyr of 5; fold 0.0212 Gyr after the kick at 1.01 kpc (pair 0); wall reflections 2 -> FAIL
+  taper   kick KE 3.2760e+50 J; max |H(t) - H(0)| up to the end of the run = 2.687e-04 of the kick KE (line 1e-3); run length 0.4175 Gyr of 5; fold 0.4193 Gyr after the kick at 3.06 kpc (pair 97); wall reflections 0 -> FAIL
+
+RUNS (D = log10 g/g_f at 5, 10, 20, 30, 50, 100, 200, 300 kpc)
+  canonical|1e+09|59.5|H1        D(t2) +0.014 +0.069 +0.245 +0.393 +0.160 +0.000 +0.000 +0.000
+                                 FOLD at 8.0026 Gyr (4.7024 Gyr after the switch began) at 14.69 kpc; D before fold +0.002 +0.012 -0.013 -0.110 -0.168 +0.000 +0.000 +0.000; max|D| before fold 0.014 0.069 0.245 0.393 0.168 0.000 0.000 0.000
+                                 ledger {"H_start": -2.19736e+50, "H_end": -3.23102e+49, "pumped": 1.87455e+50, "closure_rel": 0.000157}; beside (not a gate) radii [5, 10] max|D| none; dt 1.981 Myr, 2410 steps (largest split 43), wall reflections 0, 0 s
+  canonical|1e+09|59.5|H2        D(t2) +0.014 +0.069 +0.245 +0.393 +0.160 +0.000 +0.000 +0.000
+                                 FOLD at 10.5357 Gyr (1.8345 Gyr after the switch began) at 7.93 kpc; D before fold -0.013 +0.007 -0.135 -0.134 +0.028 +0.000 +0.000 +0.000; max|D| before fold 0.014 0.069 0.245 0.393 0.160 0.000 0.000 0.000
+                                 ledger {"H_start": -2.19736e+50, "H_end": -2.0866e+49, "pumped": 0.0, "step_H_before": -2.19736e+50, "step_H_after": -2.0841e+49, "drift_after": 2.4991e+46, "drift_after_rel_to_step": 0.000126, "kinetic_end": 1.07806e+49}; beside (not a gate) radii [5, 10] max|D| none; dt 1.981 Myr, 3692 steps (largest split 99), wall reflections 0, 1 s
+  canonical|1e+09|59.5|H3        D(t2) +0.014 +0.069 +0.245 +0.393 +0.160 +0.000 +0.000 +0.000
+                                 FOLD at 5.1347 Gyr (1.8345 Gyr after the switch began) at 7.93 kpc; D before fold -0.013 +0.007 -0.135 -0.134 +0.028 +0.000 +0.000 +0.000; max|D| before fold 0.014 0.069 0.245 0.393 0.160 0.000 0.000 0.000
+                                 ledger {"H_start": -2.0841e+49, "H_end": -2.08659e+49, "pumped": 0.0, "step_H_before": -2.19736e+50, "step_H_after": -2.0841e+49, "drift_after": 2.4978e+46, "drift_after_rel_to_step": 0.000126, "kinetic_end": 1.0781e+49}; beside (not a gate) radii [5, 10, 20] max|D| none; dt 1.981 Myr, 963 steps (largest split 59), wall reflections 0, 0 s
+  canonical|6e+10|59.5|H1        D(t2) +0.009 +0.039 +0.156 +0.303 +0.551 +0.724 +0.333 +0.046
+                                 D(t0) +0.000 -0.000 +0.001 -0.001 +0.001 +0.031 -0.152 -0.295
+                                 maxL2 0.000 0.001 0.002 0.001 0.005 0.031 0.161 0.295
+                                 ledger {"H_start": -5.00002e+53, "H_end": -5.33585e+52, "pumped": 4.4671e+53, "closure_rel": 0.00015}; beside (not a gate) radii [5, 10, 20, 30, 50] max|D| 0.005; dt 0.253 Myr, 42523 steps (largest split 1), wall reflections 0, 5 s
+  canonical|6e+10|59.5|H2        D(t2) +0.009 +0.039 +0.156 +0.303 +0.551 +0.724 +0.333 +0.046
+                                 FOLD at 8.9108 Gyr (0.2096 Gyr after the switch began) at 8.13 kpc; D before fold -0.007 +0.005 -0.096 -0.090 +0.032 +0.325 +0.333 +0.046; max|D| before fold 0.009 0.039 0.156 0.303 0.551 0.724 0.333 0.046
+                                 ledger {"H_start": -5.00002e+53, "H_end": 2.63204e+53, "pumped": 0.0, "step_H_before": -5.00002e+53, "step_H_after": 2.63311e+53, "drift_after": 1.07603e+50, "drift_after_rel_to_step": 0.000141, "kinetic_end": 2.93905e+53}; beside (not a gate) radii [5, 10, 20, 30, 50] max|D| none; dt 0.253 Myr, 22188 steps (largest split 21), wall reflections 0, 2 s
+  canonical|6e+10|59.5|H3        D(t2) +0.009 +0.039 +0.156 +0.303 +0.551 +0.724 +0.333 +0.046
+                                 FOLD at 3.5097 Gyr (0.2096 Gyr after the switch began) at 8.13 kpc; D before fold -0.007 +0.005 -0.096 -0.090 +0.032 +0.325 +0.333 +0.046; max|D| before fold 0.009 0.039 0.156 0.303 0.551 0.724 0.333 0.046
+                                 ledger {"H_start": 2.63311e+53, "H_end": 2.63206e+53, "pumped": 0.0, "step_H_before": -5.00002e+53, "step_H_after": 2.63311e+53, "drift_after": 1.05296e+50, "drift_after_rel_to_step": 0.000138, "kinetic_end": 2.88886e+53}; beside (not a gate) radii [5, 10, 20, 30, 50, 100] max|D| none; dt 0.253 Myr, 866 steps (largest split 23), wall reflections 0, 0 s
+  canonical|2e+11|59.5|H1        D(t2) +0.011 +0.041 +0.155 +0.300 +0.560 +0.893 +0.613 +0.331
+                                 D(t0) -0.000 +0.000 +0.000 -0.000 -0.001 -0.006 -0.023 -0.157
+                                 maxL2 0.000 0.000 0.001 0.000 0.001 0.009 0.079 0.182
+                                 ledger {"H_start": -4.78686e+54, "H_end": -5.28118e+53, "pumped": 4.25958e+54, "closure_rel": 0.000196}; beside (not a gate) radii [5, 10, 20, 30, 50, 100] max|D| 0.009; dt 0.178 Myr, 60546 steps (largest split 1), wall reflections 0, 7 s
+  canonical|2e+11|59.5|H2        D(t2) +0.011 +0.041 +0.155 +0.300 +0.560 +0.893 +0.613 +0.331
+                                 FOLD at 8.7573 Gyr (0.0561 Gyr after the switch began) at 349.18 kpc; D before fold +0.007 -0.039 -0.048 -0.002 +0.067 -0.035 +0.127 +0.161; max|D| before fold 0.011 0.041 0.155 0.300 0.560 0.893 0.613 0.331
+                                 ledger {"H_start": -4.78686e+54, "H_end": 1.24953e+56, "pumped": 0.0, "step_H_before": -4.78686e+54, "step_H_after": 1.26176e+56, "drift_after": 1.22311e+54, "drift_after_rel_to_step": 0.009339, "kinetic_end": 1.25485e+56}; beside (not a gate) radii [5, 10, 20, 30, 50, 100] max|D| none; dt 0.178 Myr, 30737 steps (largest split 73), wall reflections 0, 3 s
+  canonical|2e+11|59.5|H3        D(t2) +0.011 +0.041 +0.155 +0.300 +0.560 +0.893 +0.613 +0.331
+                                 FOLD at 3.3562 Gyr (0.0561 Gyr after the switch began) at 349.18 kpc; D before fold +0.007 -0.039 -0.048 -0.002 +0.067 -0.035 +0.127 +0.161; max|D| before fold 0.011 0.041 0.155 0.300 0.560 0.893 0.613 0.331
+                                 ledger {"H_start": 1.26176e+56, "H_end": 1.24953e+56, "pumped": 0.0, "step_H_before": -4.78686e+54, "step_H_after": 1.26176e+56, "drift_after": 1.2231e+54, "drift_after_rel_to_step": 0.009339, "kinetic_end": 1.25486e+56}; beside (not a gate) radii [5, 10, 20, 30, 50, 100] max|D| none; dt 0.178 Myr, 377 steps (largest split 72), wall reflections 0, 0 s
+  alt|1e+09|59.5|H1              D(t2) +0.015 +0.072 +0.251 +0.354 +0.124 +0.000 +0.000 +0.000
+                                 FOLD at 7.5950 Gyr (4.2948 Gyr after the switch began) at 13.69 kpc; D before fold -0.002 +0.013 -0.031 -0.123 -0.162 +0.000 +0.000 +0.000; max|D| before fold 0.015 0.072 0.251 0.354 0.162 0.000 0.000 0.000
+                                 ledger {"H_start": -2.23607e+50, "H_end": -3.23516e+49, "pumped": 1.91286e+50, "closure_rel": 0.00016}; beside (not a gate) radii [5, 10] max|D| none; dt 2.034 Myr, 2139 steps (largest split 11), wall reflections 0, 0 s
+  alt|1e+09|59.5|H2              D(t2) +0.015 +0.072 +0.251 +0.354 +0.124 +0.000 +0.000 +0.000
+                                 FOLD at 10.5029 Gyr (1.8017 Gyr after the switch began) at 7.80 kpc; D before fold -0.013 +0.003 -0.137 -0.132 +0.041 +0.000 +0.000 +0.000; max|D| before fold 0.015 0.072 0.251 0.354 0.124 0.000 0.000 0.000
+                                 ledger {"H_start": -2.23607e+50, "H_end": -1.95484e+49, "pumped": 0.0, "step_H_before": -2.23607e+50, "step_H_after": -1.9522e+49, "drift_after": 2.63758e+46, "drift_after_rel_to_step": 0.000129, "kinetic_end": 9.92153e+48}; beside (not a gate) radii [5, 10] max|D| none; dt 2.034 Myr, 3583 steps (largest split 272), wall reflections 0, 1 s
+  alt|1e+09|59.5|H3              D(t2) +0.015 +0.072 +0.251 +0.354 +0.124 +0.000 +0.000 +0.000
+                                 FOLD at 5.1018 Gyr (1.8017 Gyr after the switch began) at 7.80 kpc; D before fold -0.013 +0.003 -0.137 -0.132 +0.041 +0.000 +0.000 +0.000; max|D| before fold 0.015 0.072 0.251 0.354 0.124 0.000 0.000 0.000
+                                 ledger {"H_start": -1.9522e+49, "H_end": -1.95484e+49, "pumped": 0.0, "step_H_before": -2.23607e+50, "step_H_after": -1.9522e+49, "drift_after": 2.64055e+46, "drift_after_rel_to_step": 0.000129, "kinetic_end": 9.92018e+48}; beside (not a gate) radii [5, 10, 20] max|D| none; dt 2.034 Myr, 928 steps (largest split 1313), wall reflections 0, 0 s
+  alt|6e+10|59.5|H1              D(t2) +0.010 +0.040 +0.159 +0.308 +0.556 +0.695 +0.333 +0.071
+                                 D(t0) -0.000 +0.001 -0.001 -0.002 +0.003 +0.037 -0.163 -0.307
+                                 maxL2 0.000 0.001 0.002 0.002 0.004 0.037 0.169 0.307
+                                 ledger {"H_start": -5.11682e+53, "H_end": -4.40131e+52, "pumped": 4.67733e+53, "closure_rel": 0.000138}; beside (not a gate) radii [5, 10, 20, 30, 50] max|D| 0.004; dt 0.272 Myr, 39623 steps (largest split 1), wall reflections 0, 5 s
+  alt|6e+10|59.5|H2              D(t2) +0.010 +0.040 +0.159 +0.308 +0.556 +0.695 +0.333 +0.071
+                                 FOLD at 8.9259 Gyr (0.2247 Gyr after the switch began) at 8.34 kpc; D before fold -0.005 +0.010 -0.100 -0.101 +0.017 +0.328 +0.333 +0.071; max|D| before fold 0.010 0.040 0.159 0.308 0.556 0.695 0.333 0.071
+                                 ledger {"H_start": -5.11682e+53, "H_end": 2.26084e+53, "pumped": 0.0, "step_H_before": -5.11682e+53, "step_H_after": 2.26173e+53, "drift_after": 8.87596e+49, "drift_after_rel_to_step": 0.00012, "kinetic_end": 2.48904e+53}; beside (not a gate) radii [5, 10, 20, 30, 50] max|D| none; dt 0.272 Myr, 20732 steps (largest split 16), wall reflections 0, 2 s
+  alt|6e+10|59.5|H3              D(t2) +0.010 +0.040 +0.159 +0.308 +0.556 +0.695 +0.333 +0.071
+                                 FOLD at 3.5249 Gyr (0.2247 Gyr after the switch began) at 8.34 kpc; D before fold -0.005 +0.010 -0.100 -0.101 +0.017 +0.328 +0.333 +0.071; max|D| before fold 0.010 0.040 0.159 0.308 0.556 0.695 0.333 0.071
+                                 ledger {"H_start": 2.26173e+53, "H_end": 2.26084e+53, "pumped": 0.0, "step_H_before": -5.11682e+53, "step_H_after": 2.26173e+53, "drift_after": 8.9079e+49, "drift_after_rel_to_step": 0.000121, "kinetic_end": 2.49547e+53}; beside (not a gate) radii [5, 10, 20, 30, 50, 100] max|D| none; dt 0.272 Myr, 864 steps (largest split 16), wall reflections 0, 0 s
+  alt|2e+11|59.5|H1              D(t2) +0.011 +0.042 +0.157 +0.303 +0.561 +0.890 +0.608 +0.353
+                                 D(t0) +0.000 +0.000 -0.000 -0.001 +0.001 -0.003 -0.036 -0.163
+                                 maxL2 0.000 0.000 0.001 0.001 0.002 0.008 0.076 0.172
+                                 ledger {"H_start": -4.89549e+54, "H_end": -4.38869e+53, "pumped": 4.45743e+54, "closure_rel": 0.000182}; beside (not a gate) radii [5, 10, 20, 30, 50, 100] max|D| 0.008; dt 0.192 Myr, 56094 steps (largest split 1), wall reflections 0, 7 s
+  alt|2e+11|59.5|H2              D(t2) +0.011 +0.042 +0.157 +0.303 +0.561 +0.890 +0.608 +0.353
+                                 FOLD at 8.7188 Gyr (0.0176 Gyr after the switch began) at 179.64 kpc; D before fold -0.009 +0.014 +0.117 +0.238 +0.361 +0.475 +0.608 +0.353; max|D| before fold 0.011 0.042 0.157 0.303 0.561 0.890 0.608 0.353
+                                 ledger {"H_start": -4.89549e+54, "H_end": 1.2168e+56, "pumped": 0.0, "step_H_before": -4.89549e+54, "step_H_after": 1.23244e+56, "drift_after": 1.56435e+54, "drift_after_rel_to_step": 0.012208, "kinetic_end": 1.20817e+56}; beside (not a gate) radii [5, 10, 20, 30, 50, 100] max|D| none; dt 0.192 Myr, 28293 steps (largest split 13), wall reflections 0, 3 s
+  alt|2e+11|59.5|H3              D(t2) +0.011 +0.042 +0.157 +0.303 +0.561 +0.890 +0.608 +0.353
+                                 FOLD at 3.3178 Gyr (0.0176 Gyr after the switch began) at 179.64 kpc; D before fold -0.009 +0.014 +0.117 +0.238 +0.361 +0.475 +0.608 +0.353; max|D| before fold 0.011 0.042 0.157 0.303 0.561 0.890 0.608 0.353
+                                 ledger {"H_start": 1.23244e+56, "H_end": 1.23244e+56, "pumped": 0.0, "step_H_before": -4.89549e+54, "step_H_after": 1.23244e+56, "drift_after": 0.0, "drift_after_rel_to_step": 0.0, "kinetic_end": 0.0}; beside (not a gate) radii [5, 10, 20, 30, 50, 100] max|D| none; dt 0.192 Myr, 166 steps (largest split 13), wall reflections 0, 0 s
+  canonical|1e+09|20|H1          D(t2) +0.009 +0.041 +0.113 +0.000 +0.000 +0.000 +0.000 +0.000
+                                 FOLD at 8.4171 Gyr (5.1170 Gyr after the switch began) at 15.23 kpc; D before fold -0.001 -0.010 -0.005 -0.035 +0.000 +0.000 +0.000 +0.000; max|D| before fold 0.009 0.041 0.113 0.037 0.000 0.000 0.000 0.000
+                                 ledger {"H_start": -3.82903e+49, "H_end": -1.43162e+49, "pumped": 2.39769e+49, "closure_rel": 0.00012}; beside (not a gate) radii [5, 10] max|D| none; dt 1.979 Myr, 2618 steps (largest split 27), wall reflections 0, 0 s
+  canonical|6e+10|20|H1          D(t2) +0.006 +0.023 +0.093 +0.191 +0.373 +0.274 +0.000 +0.000
+                                 FOLD at 12.5427 Gyr (9.2425 Gyr after the switch began) at 81.59 kpc; D before fold -0.000 -0.000 +0.002 +0.001 +0.007 +0.007 -0.043 +0.000; max|D| before fold 0.006 0.023 0.093 0.191 0.373 0.274 0.043 0.000
+                                 ledger {"H_start": -7.51496e+52, "H_end": -1.36495e+52, "pumped": 6.15065e+52, "closure_rel": 0.000104}; beside (not a gate) radii [5, 10, 20, 30, 50] max|D| none; dt 0.253 Myr, 36545 steps (largest split 33), wall reflections 0, 5 s
+  canonical|2e+11|20|H1          D(t2) +0.007 +0.023 +0.089 +0.182 +0.372 +0.531 +0.193 +0.000
+                                 D(t0) -0.000 -0.000 -0.000 -0.001 +0.001 -0.001 -0.004 -0.093
+                                 maxL2 0.000 0.000 0.001 0.001 0.002 0.001 0.045 0.107
+                                 ledger {"H_start": -7.00773e+53, "H_end": -1.09735e+53, "pumped": 5.91118e+53, "closure_rel": 0.000134}; beside (not a gate) radii [5, 10, 20, 30, 50, 100] max|D| 0.002; dt 0.178 Myr, 60579 steps (largest split 1), wall reflections 0, 9 s
+  alt|1e+09|20|H1                D(t2) +0.009 +0.043 +0.074 +0.000 +0.000 +0.000 +0.000 +0.000
+                                 FOLD at 8.0914 Gyr (4.7913 Gyr after the switch began) at 14.49 kpc; D before fold +0.001 +0.013 -0.017 -0.004 +0.000 +0.000 +0.000 +0.000; max|D| before fold 0.009 0.043 0.074 0.005 0.000 0.000 0.000 0.000
+                                 ledger {"H_start": -3.92641e+49, "H_end": -1.48657e+49, "pumped": 2.44013e+49, "closure_rel": 0.00012}; beside (not a gate) radii [5, 10] max|D| none; dt 2.031 Myr, 2388 steps (largest split 16), wall reflections 0, 0 s
+  alt|6e+10|20|H1                D(t2) +0.006 +0.023 +0.095 +0.195 +0.377 +0.241 +0.000 +0.000
+                                 FOLD at 12.0630 Gyr (8.7628 Gyr after the switch began) at 76.70 kpc; D before fold +0.000 +0.000 +0.003 -0.004 -0.004 -0.007 -0.003 +0.000; max|D| before fold 0.006 0.023 0.095 0.195 0.377 0.241 0.003 0.000
+                                 ledger {"H_start": -7.71012e+52, "H_end": -1.30367e+52, "pumped": 6.40713e+52, "closure_rel": 0.000106}; beside (not a gate) radii [5, 10, 20, 30, 50] max|D| none; dt 0.272 Myr, 32292 steps (largest split 26), wall reflections 0, 5 s
+  alt|2e+11|20|H1                D(t2) +0.007 +0.024 +0.091 +0.185 +0.374 +0.497 +0.174 +0.000
+                                 D(t0) -0.000 -0.000 +0.000 +0.001 -0.002 +0.002 -0.017 -0.120
+                                 maxL2 0.000 0.000 0.001 0.001 0.002 0.005 0.049 0.128
+                                 ledger {"H_start": -7.18574e+53, "H_end": -9.99047e+52, "pumped": 6.18731e+53, "closure_rel": 0.000101}; beside (not a gate) radii [5, 10, 20, 30, 50, 100] max|D| 0.005; dt 0.192 Myr, 56125 steps (largest split 1), wall reflections 0, 7 s
+
+KA4 H1 identity (6e10 canonical H1): |dH - pumped| / |pumped| = 0.00015011816003891463 (line 0.02) -> PASS; KA4 overall FAIL
+
+KA5 slow switch (6e10, canonical, ln mu linear in time from 17.02 to 1.00 over 200 Gyr)
+  D(end) -0.0000 +0.0000 -0.0000 -0.0000 +0.0000 +0.0000 -0.0001 +0.0002; max |D| at r <= 30 kpc = 0.0000 (line 0.01) -> PASS; fold None
+
+KA6 convergence (6e10, canonical): half the time step and twice the shells
+  H1: largest change of a reported D (D_t2, D_t0, Dmax_last2) = 0.00026 dex (line 0.005); fold fine none / base none
+  H2: largest change of a reported D (D_t2) = 0.00003 dex (line 0.005); fold fine 8.9108 Gyr at 8.13 kpc / base 8.9108 Gyr at 8.13 kpc; fold time shift 0.0000 Gyr
+  H3: largest change of a reported D (D_t2) = 0.00003 dex (line 0.005); fold fine 3.5097 Gyr at 8.13 kpc / base 3.5097 Gyr at 8.13 kpc; fold time shift 0.0000 Gyr
+  KA6 -> PASS (worst 0.00026)
+
+GATES (per footing)  [information only: a known answer failed, so every numerical word is NOT EVALUABLE]
+  canonical G-RC H1 1e+09: FOLD at 8.003 Gyr (r 14.7 kpc)
+  canonical G-RC H1 6e+10: PASS (max |D| 0.0017)
+  canonical G-RC H1 2e+11: PASS (max |D| 0.0005)
+  canonical G-RC H2 1e+09: FOLD at 10.536 Gyr (r 7.9 kpc)
+  canonical G-RC H2 6e+10: FOLD at 8.911 Gyr (r 8.1 kpc)
+  canonical G-RC H2 2e+11: FOLD at 8.757 Gyr (r 349.2 kpc)
+  canonical G-RC H3 1e+09: FOLD at 5.135 Gyr (r 7.9 kpc)
+  canonical G-RC H3 6e+10: FOLD at 3.510 Gyr (r 8.1 kpc)
+  canonical G-RC H3 2e+11: FOLD at 3.356 Gyr (r 349.2 kpc)
+  canonical G-LENS H1 1e+09: FOLD at 8.003 Gyr (r 14.7 kpc)
+  canonical G-LENS H1 6e+10: LAGS (max |D| 0.295)
+  canonical G-LENS H1 2e+11: LAGS (max |D| 0.182)
+  canonical G-LENS H2 1e+09: FOLD at 10.536 Gyr (r 7.9 kpc)
+  canonical G-LENS H2 6e+10: FOLD at 8.911 Gyr (r 8.1 kpc)
+  canonical G-LENS H2 2e+11: FOLD at 8.757 Gyr (r 349.2 kpc)
+  canonical G-LENS H3 1e+09: FOLD at 5.135 Gyr (r 7.9 kpc)
+  canonical G-LENS H3 6e+10: FOLD at 3.510 Gyr (r 8.1 kpc)
+  canonical G-LENS H3 2e+11: FOLD at 3.356 Gyr (r 349.2 kpc)
+  alt G-RC H1 1e+09: FOLD at 7.595 Gyr (r 13.7 kpc)
+  alt G-RC H1 6e+10: PASS (max |D| 0.0021)
+  alt G-RC H1 2e+11: PASS (max |D| 0.0008)
+  alt G-RC H2 1e+09: FOLD at 10.503 Gyr (r 7.8 kpc)
+  alt G-RC H2 6e+10: FOLD at 8.926 Gyr (r 8.3 kpc)
+  alt G-RC H2 2e+11: FOLD at 8.719 Gyr (r 179.6 kpc)
+  alt G-RC H3 1e+09: FOLD at 5.102 Gyr (r 7.8 kpc)
+  alt G-RC H3 6e+10: FOLD at 3.525 Gyr (r 8.3 kpc)
+  alt G-RC H3 2e+11: FOLD at 3.318 Gyr (r 179.6 kpc)
+  alt G-LENS H1 1e+09: FOLD at 7.595 Gyr (r 13.7 kpc)
+  alt G-LENS H1 6e+10: LAGS (max |D| 0.307)
+  alt G-LENS H1 2e+11: LAGS (max |D| 0.172)
+  alt G-LENS H2 1e+09: FOLD at 10.503 Gyr (r 7.8 kpc)
+  alt G-LENS H2 6e+10: FOLD at 8.926 Gyr (r 8.3 kpc)
+  alt G-LENS H2 2e+11: FOLD at 8.719 Gyr (r 179.6 kpc)
+  alt G-LENS H3 1e+09: FOLD at 5.102 Gyr (r 7.8 kpc)
+  alt G-LENS H3 6e+10: FOLD at 3.525 Gyr (r 8.3 kpc)
+  alt G-LENS H3 2e+11: FOLD at 3.318 Gyr (r 179.6 kpc)
+
+WORD: canonical RC: RC BAND: NOT EVALUABLE
+WORD: canonical LENS: LENS BAND: NOT EVALUABLE
+WORD: canonical DAMP: NOT EVALUABLE
+WORD: alt RC: RC BAND: NOT EVALUABLE
+WORD: alt LENS: LENS BAND: NOT EVALUABLE
+WORD: alt DAMP: NOT EVALUABLE
+Known answers all pass: False
+Field solves stopped at the rounding floor above 1e-12 q_tot: 123, largest 1.72e-11 of q_tot (accepted up to 1e-10)
+wall time 349.4 s
