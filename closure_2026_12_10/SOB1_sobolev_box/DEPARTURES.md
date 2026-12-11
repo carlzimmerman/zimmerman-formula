@@ -110,3 +110,19 @@
   statement is not claimed.
 - D28 (imports). `SOB1/Unique.lean` imports SOB1.R3 and SOB1.Coco. The library root `SOB1.lean` gains
   `import SOB1.Unique`. The lakefile is not edited.
+
+## Addendum A7
+
+- D29 (named theorem). `BrowderMinty` includes separability. That is how Zeidler's Theorem 26.A is recalled; the
+  general reflexive case follows in the literature. The locator is UNREAD. The Prop is defined, not used, and not
+  assumed anywhere.
+- D30 (S^2 step). `sphere_gap` is the eigenvalue arithmetic only. The expansion of L^2(S^2) in spherical harmonics,
+  and the identity int |grad_S v|^2 = sum l(l+1)|c_lm|^2, are not formalised.
+- D31 (radial reduction). The map from the 3-D weighted norm to `hardy_1d`'s 1-D inequality (t = ln(r/R0),
+  int |grad v|^2 r^-1 dx -> int (d_t v)^2 dt dω) is by hand, not formalised. `hardy_1d` is stated on [0, T] with
+  weight (1 + t)^-2.
+- D32 (integrability). `coercive_integral` assumes both integrands are integrable.
+- D33 (numerics). Neon's intermediate integral claim is checked numerically only: minimum 0.1623 over 1e5 random
+  draws plus a collinear scan.
+- D34 (gap back to A6). A Browder-Minty solution would be W-weak. A6's uniqueness needs C^1 solutions in
+  `InClass`, and neither bridge is proved.

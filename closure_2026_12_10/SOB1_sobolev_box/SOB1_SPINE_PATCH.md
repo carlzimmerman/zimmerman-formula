@@ -263,3 +263,33 @@ Words:
 ### Axioms
 
 `sob1_a6_axioms.out`: 7/7 cited declarations use [propext, Classical.choice, Quot.sound].
+
+## Addendum A7 (criteria 871b9313dd; DRV1 row S2b; for DRV1 to apply; not applied by SOB1)
+
+Words:
+- S2b existence on R^3: OPEN (function-space step).
+- Neon N1: CONFIRMED (with 1/4). N2: REFUTED for form B. N3: REFUTED near the origin.
+- SPINE3 `strong_monotone`: true, not sharp (sharp modulus |q|^3).
+
+### Main table, row S2b
+
+- Add to modules: `SOB1/Renorm`.
+- Add to theorems: `SOB1.RN.radial_identity`, `SOB1.RN.formB_lower`, `SOB1.RN.hardy_1d`,
+  `SOB1.RN.coercive_integral`.
+- Append:
+> (SOB1 A7) Renormalised route: form B's renormalised operator is coercive pointwise with modulus
+> (1/2) min((|grad Phi_0| + |grad v|)/(8 a0), 1/2) |grad v|^2. That is cubic at small gradient and quadratic at
+> large, so the space is fB's Orlicz-Sobolev space, not Neon's |grad u|^3 space. Phi_0's weight vanishes at the
+> origin. The l = 0 Hardy inequality (constant 4) and the S^2 gap are proved. Existence needs W as a reflexive
+> Banach space carrying the operator and the source bound (absent from Mathlib), then Browder-Minty (Zeidler II/B
+> Thm 26.A, UNREAD).
+
+### Final table, row S2b
+
+- Residual: "R^3: uniqueness PROVED (A6); existence OPEN at the function-space step (A7); the coercivity and the
+  1-D / spherical inequalities PROVED; Browder-Minty named, unread".
+- Word: stays OPEN.
+
+### Axioms
+
+`sob1_a7_axioms.out`: 14/14 cited declarations use [propext, Classical.choice, Quot.sound].
