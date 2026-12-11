@@ -1,0 +1,82 @@
+FDP1 -- criteria d8fe4b59a8. Information only; adopts nothing; changes no gate word.
+CFG556: Tinker08 mass function (z 0 parameters), Tinker10 bias, NFW c(M) = 10.14 (M/2e12)^-0.081, M_ta at Delta_ta 11.81 (the mean inside r_ta), grid log M 8-16 (321), Om 0.31377, h 0.6736
+  CHECK K_mf_z0: PASS {'max_rel': 0.0}
+
+===== (1) the budget
+  CHECK K0_budget|canonical: PASS {'E': 0.21749999037149287, 'A': 0.3432376225199577, 'D': 0.6336717658590769, 'rel': 0.0}
+  [canonical] K0 cell: E 0.2175, A 0.3432, D 0.6337. Audit: region volume fraction 0.0556 (grid min 0.0878, F_ta there 1.037 > 1: turnaround regions overlap); f 0.42-2.31; E = +0.2474 (f > 1) -0.0299 (f < 1, regions above M_b 2.53e+12 Msun lose charge)
+  CHECK K0_budget|alt: PASS {'E': 0.30474346179291634, 'A': 0.3432376225199577, 'D': 0.8878498212275575, 'rel': 0.0}
+  [alt] K0 cell: E 0.3047, A 0.3432, D 0.8878. Audit: region volume fraction 0.0556 (grid min 0.0878, F_ta there 1.037 > 1: turnaround regions overlap); f 0.47-2.54; E = +0.3221 (f > 1) -0.0174 (f < 1, regions above M_b 4.46e+12 Msun lose charge)
+  [canonical] z scan (x_ta ~ 1.3/(1+z); Tinker at sigma D(z)): z: E / A / D
+     z 0.00: F_ta 0.6568  E +0.4814  A 0.3432  D +1.4026
+     z 0.30: F_ta 0.5618  E +0.2340  A 0.4382  D +0.5339
+     z 0.50: F_ta 0.4987  E +0.1377  A 0.5013  D +0.2746
+     z 0.75: F_ta 0.4232  E +0.0609  A 0.5768  D +0.1056
+     z 1.00: F_ta 0.3537  E +0.0148  A 0.6463  D +0.0229
+     z 1.50: F_ta 0.2363  E -0.0257  A 0.7637  D -0.0337
+     z 2.00: F_ta 0.1490  E -0.0325  A 0.8510  D -0.0382
+     z 3.00: F_ta 0.0495  E -0.0184  A 0.9505  D -0.0193
+     z 4.00: F_ta 0.0128  E -0.0061  A 0.9872  D -0.0062
+     z 6.00: F_ta 0.0004  E -0.0002  A 0.9996  D -0.0002
+  [canonical] z_x (E = 0) 1.121 (bracket Delta_ta 5.55: 2.032) -> LATE; INFEASIBLE AT z = [0.0]; Lyman-alpha z 2-4: D -0.038 / -0.019 / -0.006 (negative = field enriched)
+  [alt] z scan (x_ta ~ 1.3/(1+z); Tinker at sigma D(z)): z: E / A / D
+     z 0.00: F_ta 0.6568  E +0.5948  A 0.3432  D +1.7330
+     z 0.30: F_ta 0.5618  E +0.3133  A 0.4382  D +0.7150
+     z 0.50: F_ta 0.4987  E +0.2012  A 0.5013  D +0.4013
+     z 0.75: F_ta 0.4232  E +0.1093  A 0.5768  D +0.1895
+     z 1.00: F_ta 0.3537  E +0.0517  A 0.6463  D +0.0800
+     z 1.50: F_ta 0.2363  E -0.0047  A 0.7637  D -0.0061
+     z 2.00: F_ta 0.1490  E -0.0208  A 0.8510  D -0.0245
+     z 3.00: F_ta 0.0495  E -0.0152  A 0.9505  D -0.0160
+     z 4.00: F_ta 0.0128  E -0.0054  A 0.9872  D -0.0055
+     z 6.00: F_ta 0.0004  E -0.0002  A 0.9996  D -0.0002
+  [alt] z_x (E = 0) 1.430 (bracket Delta_ta 5.55: 2.449) -> LATE; INFEASIBLE AT z = [0.0]; Lyman-alpha z 2-4: D -0.024 / -0.016 / -0.005 (negative = field enriched)
+
+===== halo model: record region (NFW to r_ta) vs U + compensating shell
+  CHECK K_Urec_total: PASS {'max_rel': 9.757454242365071e-06}
+  CHECK K_HM_zero|canonical: PASS {'max_dev': 0.0}
+  CHECK K_compensation|canonical: PASS {'max_dI_k1em3': 3.435212791336184e-06}
+  [canonical] z 0: P_U/P_rec at k 0.05 / 0.1 / 0.3 / 1 / 3 h/Mpc: 1.001 / 1.001 / 1.014 / 1.386 / 1.373
+  [canonical] z 0.3: P_U/P_rec at k 0.05 / 0.1 / 0.3 / 1 / 3 h/Mpc: 0.997 / 0.985 / 0.904 / 1.065 / 1.149
+  [canonical] z 1: P_U/P_rec at k 0.05 / 0.1 / 0.3 / 1 / 3 h/Mpc: 0.983 / 0.940 / 0.803 / 0.780 / 0.908
+  [canonical] z 2: P_U/P_rec at k 0.05 / 0.1 / 0.3 / 1 / 3 h/Mpc: 0.996 / 0.984 / 0.889 / 0.677 / 0.738
+  CHECK K_HM_zero|alt: PASS {'max_dev': 0.0}
+  CHECK K_compensation|alt: PASS {'max_dI_k1em3': 3.678277036400779e-06}
+  [alt] z 0: P_U/P_rec at k 0.05 / 0.1 / 0.3 / 1 / 3 h/Mpc: 1.003 / 1.011 / 1.090 / 1.571 / 1.518
+  [alt] z 0.3: P_U/P_rec at k 0.05 / 0.1 / 0.3 / 1 / 3 h/Mpc: 0.999 / 0.996 / 0.965 / 1.213 / 1.260
+  [alt] z 1: P_U/P_rec at k 0.05 / 0.1 / 0.3 / 1 / 3 h/Mpc: 0.994 / 0.978 / 0.874 / 0.860 / 0.991
+  [alt] z 2: P_U/P_rec at k 0.05 / 0.1 / 0.3 / 1 / 3 h/Mpc: 0.996 / 0.983 / 0.895 / 0.731 / 0.800
+
+===== (3c) G-H6: T^2(1 h/Mpc, z 0) >= 0.835 and sigma8 loss <= 1 %
+  [canonical] primary: T^2 1.386, sigma8 x 1.0101 (loss -1.01 %) -> G-H6 PASSES; sigma8 rise +1.0 % (no upper line on record)
+  [canonical] tight: T^2 1.393, sigma8 x 1.0136 (loss -1.36 %) -> G-H6 PASSES; sigma8 rise +1.4 % (no upper line on record)
+  [canonical] wide: T^2 1.386, sigma8 x 1.0503 (loss -5.03 %) -> G-H6 PASSES; sigma8 rise +5.0 % (no upper line on record)
+  [alt] primary: T^2 1.571, sigma8 x 1.0347 (loss -3.47 %) -> G-H6 PASSES; sigma8 rise +3.5 % (no upper line on record)
+  [alt] tight: T^2 1.568, sigma8 x 1.0459 (loss -4.59 %) -> G-H6 PASSES; sigma8 rise +4.6 % (no upper line on record)
+  [alt] wide: T^2 1.572, sigma8 x 1.1001 (loss -10.01 %) -> G-H6 PASSES; sigma8 rise +10.0 % (no upper line on record)
+
+===== (3b) CMB lensing G-H5c / G-H5a: CTS1 A1 harness, limber_n n = 4
+  harness: k 1e-04-10 per Mpc (70), z 0.02-20.00 (120); line 4.0; sigma_A 0.0241; h 0.6500
+  CHECK K_lens_dust: PASS {'dchi2': 3.7060132740407425e-11, 'amp_shift': 0.0, 'amp_pull': 0.0}
+  [canonical] primary: dchi2 0.380 (line 4.0), amplitude +1.20 % (+0.50 sigma_A) -> G-H5c PASSES, G-H5a PASSES
+  [canonical] tight: dchi2 0.076 (line 4.0), amplitude +0.36 % (+0.15 sigma_A) -> G-H5c PASSES, G-H5a PASSES
+  [canonical] wide: dchi2 0.565 (line 4.0), amplitude +2.80 % (+1.16 sigma_A) -> G-H5c PASSES, G-H5a PASSES
+  [alt] primary: dchi2 0.269 (line 4.0), amplitude +0.70 % (+0.29 sigma_A) -> G-H5c PASSES, G-H5a PASSES
+  [alt] tight: dchi2 0.052 (line 4.0), amplitude +0.17 % (+0.07 sigma_A) -> G-H5c PASSES, G-H5a PASSES
+  [alt] wide: dchi2 0.438 (line 4.0), amplitude +1.67 % (+0.70 sigma_A) -> G-H5c PASSES, G-H5a PASSES
+
+===== (3d) late window ends (arm S, mu constant below z 0.5) with the depletion
+  CHECK K_window|W_canonical_lo: PASS {'dchi2': 0.00015076435678196276, 'ref': 0.00015076435678196276, 'amp': 3.673060390085858e-05, 'ref_amp': 3.673060390085858e-05}
+  [canonical] W_canonical_lo mu 0.912: dchi2 0.380, amp +1.21 % (+0.50 sigma_A), T^2 1.343, sigma8 loss -0.87 % -> PASS/PASS/PASS
+  CHECK K_window|W_canonical_hi: PASS {'dchi2': 0.0001723769390906682, 'ref': 0.0001723769390906682, 'amp': 3.178512953661006e-05, 'ref_amp': 3.178512953661006e-05}
+  [canonical] W_canonical_hi mu 1.0: dchi2 0.380, amp +1.21 % (+0.50 sigma_A), T^2 1.347, sigma8 loss -0.89 % -> PASS/PASS/PASS
+  [canonical] window: WINDOW KEPT
+  CHECK K_window|W_alt_lo: PASS {'dchi2': 4.479073118268673e-05, 'ref': 4.479073118268673e-05, 'amp': 4.875710729312921e-05, 'ref_amp': 4.875710729312921e-05}
+  [alt] W_alt_lo mu 0.759: dchi2 0.269, amp +0.70 % (+0.29 sigma_A), T^2 1.513, sigma8 loss -3.29 % -> PASS/PASS/PASS
+  CHECK K_window|W_alt_hi: PASS {'dchi2': 5.143168357335526e-05, 'ref': 5.143168357335526e-05, 'amp': 4.817601207163236e-05, 'ref_amp': 4.817601207163236e-05}
+  [alt] W_alt_hi mu 0.765: dchi2 0.269, amp +0.70 % (+0.29 sigma_A), T^2 1.513, sigma8 loss -3.29 % -> PASS/PASS/PASS
+  [alt] window: WINDOW KEPT
+WORDS [canonical] (lensing / late power): {'G-H5c': True, 'G-H5a': True, 'G-H6': True}; budget LATE, INFEASIBLE AT z = [0.0]; WINDOW KEPT
+WORDS [alt] (lensing / late power): {'G-H5c': True, 'G-H5a': True, 'G-H6': True}; budget LATE, INFEASIBLE AT z = [0.0]; WINDOW KEPT
+
+FDP1 done (19 s, peak RSS 0.71 GB). Information only; adopts nothing; changes no gate word.
