@@ -1,0 +1,29 @@
+====================================================================================================
+K1  PNX1 D2 controls in HCK1's copy
+====================================================================================================
+    C-GR PASS; C-FJ (3 points) PASS; PNX1 S-hold INCONSISTENT reproduced: PASS
+    S-fall (free clock, K(Q) kept): GR PASS
+====================================================================================================
+D1  literal P18: clock foliation = PPN time (chi = 0, PPN gauge), khronon eq. replaced by the holding force
+====================================================================================================
+    m_K2 = 0: status UNIQUE | G_N/G = 1, gamma = 1, alpha1 = 0, alpha2 = 0
+    m_K2 symbolic: INCONSISTENT
+    left null space of the held system: dim 3; obstruction y.b = [rho*(v_x**2 + 2*v_z**4 - 3*v_z**2 + 1)/(2*(2*v_z**2 - 1)), 0, 0]
+    khronon equation E_chi at chi = 0: 2*I*A_h00*k*m_K2*v_z  (holding force density f_H = -E_chi)
+    on the GR solution (A_h00 = -rho*(v_x**2 + 2*v_z**4 - 3*v_z**2 + 1)/(2*k**2*(v_z - 1)*(v_z + 1))): E_chi = -I*m_K2*rho*v_z*(v_x**2 + 2*v_z**4 - 3*v_z**2 + 1)/(k*(v_z - 1)*(v_z + 1))
+    symbols in the left null vectors: [['k', 'm_K2', 'v_z'], ['v_z'], ['v_z']]
+    literal held system at v_z=0 (mode static in the cosmic frame), m_K2 symbolic: CONSISTENT
+    literal held system at v_z=1/1000, v_x=0, m_K2=1/10^6: INCONSISTENT
+    literal held system at v_z=1/1000, v_x=0, m_K2=0: CONSISTENT
+====================================================================================================
+D2  completion H: holding agent at rest in the cosmic frame, T^H_00 = sigma (H); + T^H_0i (H2)
+====================================================================================================
+    None: INCONSISTENT
+====================================================================================================
+D3  static point mass, held clock: Helmholtz
+====================================================================================================
+    Lap U + mu^2 U for U = GM cos(mu r)/r (r > 0): 0
+    delta g = -dU/dr - GM/r^2 = (GM/r^2) * (x*sin(x) + cos(x) - 1) ; series: x**2/2 - x**4/8 + O(x**6)
+    rho_eff = mu^2 M/(4 pi r); M_eff(<R) = M*R**2*mu**2/2; mean density inside R = 3*M*mu**2/(8*pi*R)
+    MUTATE bites: {'S2_no_completion_inconsistent': True}
+HCK1 derivation done
