@@ -1,0 +1,145 @@
+**FXG11 verdict: no route found; G11a stays FAILS. Arm (a), the non-static cold halo: CLASS CLOSED / CLASS CLOSED (class minimum chi2 117.2 / 115.0, from 199.1 / 195.8; line 73.68). Arm (b1), hosted contamination: NO c_F / NO c_F (more contamination makes G3M worse). Arm (b2), miscentring: CANNOT RAISE. Arm (c1), nu-only law change: CANNOT MOVE. Arm (c2), lens-keyed lensing slip: DOES NOT PASS / DOES NOT PASS (best 95.3 / 91.0). Information (D1, post hoc): with a free profile per mass bin the infall budget passes G11a at beta = 1.0 (59.4 / 57.3) but not at the frozen beta = 0.296 (99.2 / 97.3). The binding number is the size of the excess beyond turnaround.**
+
+# FXG11 RESULT: routes to a G11a pass that keep the 10 passing gates (2026-12-10)
+
+Carl's decision (2026-12-10): fix the gates; frozen data tests decide; the answer is what is certified in Lean.
+- **Criteria:** `FROZEN_CRITERIA.md`, committed alone first (local baf0afb2e5).
+- **Code:** `fxg11.py`, committed before its first run (local edb0476ab0).
+- **Outputs:** `fxg11.out` / `fxg11.json`, log `run_main.txt`. MUTATE (c2): `fxg11_MUTATE_slip_unkeyed.*`. Information:
+  `fxg11_info_d1.*`.
+- **Lean:** `FXG11.lean` (built by `fxg11_make_lean.py` from `FXG11_core.lean` and `fxg11.json`), `FXG11_MUTATE.lean`.
+- **Departures:** D1-D5 in `DEPARTURES.md`.
+
+**Information only: adopts nothing, changes no gate word.** kappa = 1/2, 5.41 and L* FITTED. Footings never pooled.
+Cold dark energy is a gravitating field component. No network. Every input was already on disk.
+
+## The baseline
+
+The harness is G11R1's (W1 = ISO1: rule 6, CENTRAL, a1 with the W10 recount, c_F 0.013, B21 data and covariance).
+K0 reproduces chi2 **199.1117588282 / 195.8266541520** (rel 2e-13 / 3e-14). The model is low beyond 0.5 Mpc:
+- G1M +0.185 / +0.181;
+- G3M +0.273 / +0.272.
+
+## Arm (a): the non-static cold halo
+
+**The class.** SHELL1 reads the record's equations as allowing no static cold charge over most of a group's
+formed halo, with inward free fall as the only transport. So the time-averaged cold layout is the rule-6 layout
+moved inward, plus whatever external excess falls in. The frozen class A(beta) is every r_ta-scaled layout with
+three properties:
+- the enclosed change u(r) >= 0 everywhere (inward-only transport, positive infall excess);
+- the density stays non-negative in all four bins;
+- nothing changes inside 0.12 r_ta, which holds R_set for every bin (0.074 r_ta), so rule 6 and SPARC are untouched.
+
+The infall excess beyond r_ta is capped by the spherical-collapse value for a point seed in EdS:
+
+  beta = (9 pi^2/16) (3/5)(3 pi/4)^(2/3) / (9 pi^2/16 - 1) - 1 = **0.2958**.
+
+Lean `beta_bounds` proves 0.29 < beta < 0.30 from Mathlib's pi bounds. Light reads cold plus baryons, so the budget
+is (1 + 1/5.41) beta = 0.3505 X.
+
+**Grade.** The model is linear in u (rel 8e-13), so the class minimum is a convex quadratic programme.
+
+| class (canonical / alt) | class min chi2 | G300 | G1M | G3M | G11c proxy A | word |
+|---|---|---|---|---|---|---|
+| **A(0.2958), frozen primary** | **117.21 / 115.03** | +0.002 / -0.001 | +0.042 (2.0 s) / +0.041 (2.0 s) | +0.137 (3.7 s) / +0.137 (3.7 s) | 1.088 / 1.004 | **CLASS CLOSED / CLASS CLOSED** |
+| A(1.0), bracket | 82.56 / 80.25 | +0.002 / -0.002 | +0.019 / +0.018 | -0.019 / -0.019 | 1.088 / 1.004 | (in no word: every group inside 2 s, chi2 above the line) |
+| A(inf), bracket | 74.03 / **71.76** | +0.001 / -0.002 | +0.016 / +0.015 | -0.027 / -0.027 | 1.092 / 1.008 | (in no word: alt passes, but with u = 11.3 X beyond r_ta, about 11 times the region's cosmic charge, which breaks G14) |
+| MUTATE: any sign, no density, no budget | 72.43 / 70.17 | | | | | BITES (the minimum falls) |
+
+- **What the frozen minimiser does.** It spends the whole infall budget inside r_ta: +0.44 X at 0.12-0.6 r_ta, a small
+  dip at 0.6-0.8 r_ta, and nothing added beyond r_ta. It closes G300 and nearly closes G1M (2.0 s). G3M stays
+  3.7 s short.
+- **The class floor is not the budget alone.** With an unlimited budget (A(inf)) the canonical class still sits at
+  74.03, above the line, and needs about 11 X beyond r_ta to get there.
+- **G13a, beside** (it FAILS today, so it is not a keep-gate; D4). The frozen minimiser, carried to the clusters at
+  their own r_ta, moves the outer shear by +80 % / +75 % (+27 % / +25 % is needed).
+  - Z_out: +4.41 -> **-2.68** canonical, +4.07 -> **-2.20** alt, an overshoot.
+  - Z_mid: +2.16 / +2.53.
+  - So the r_ta-scaled infall family reaches G13a's outer band with room to spare. That differs from G11R1's
+    M_b-scaled shells, because this class is scaled to the region's charge X.
+
+**Information (D1, post hoc, in no word): a free profile per mass bin.** This allows mass-dependent accretion
+histories.
+
+| per-bin class | chi2 (canonical / alt) | G1M | G3M | passes? |
+|---|---|---|---|---|
+| beta 0.2958 | 99.17 / 97.27 | +0.044 (2.1 s) / +0.043 (2.0 s) | +0.133 (3.6 s) / +0.133 (3.6 s) | no |
+| beta 1.0 | **59.35 / 57.32** | +0.022 / +0.021 | +0.005 / +0.004 | **yes, every group, p 0.13 / 0.17** |
+
+The bin dependence (the anti-hierarchy) is absorbed once each bin's region keeps its own history. What then binds
+is the size of the excess beyond turnaround:
+- it must reach about the region's own mass (beta about 1);
+- the point-seed collapse value is 0.296;
+- the smallest passing beta between the two was not computed.
+
+## Arm (b): the grader and data side
+
+- **(b1) Hosted contamination: NO c_F / NO c_F.** c_F was scanned over [0, 0.5] in steps of 0.001; none passes.
+  - In the record's host model (3 x the lens mass at 0.68 R_h), more contamination lowers the model at 1.3-2.7 Mpc:
+    G3M +0.273 at 0.013 -> +0.312 at 0.2.
+  - The chi2 minimum is 198.43 / 195.14, at c_F = 0.
+  - KRR1's bracket 0.005-0.024 moves chi2 by under 1.
+- **(b2) Miscentring: CANNOT RAISE.** Lean `esd_offset_free`: once the lens mass lies inside the circle, the ESD at R
+  is M / (pi R^2), whatever the offset (the classical lensing identity enters as hypotheses, D2). Two consequences:
+  - for R >= r_ta + d the offset changes nothing;
+  - inside, it only lowers the model.
+
+  The deficit is positive (model low), so miscentring cannot supply it.
+- **(b3)** GPC1's ledger (covariance, Eddington, hot CGM, isolation, photo-z, Sigma_crit, boost, m, IA, M* level) is
+  not re-graded. None of those passes.
+
+## Arm (c): a law variation at group scale
+
+- **(c1) nu-only: CANNOT MOVE.** Lean `layout_law_local` and `layout_total`: rule 6's layout (mode 1, the record's
+  exact junction) depends on the law's phantom mass only on [0, x_set]. Two laws that agree there give the same layout
+  everywhere, and the total at x_ta is X whatever the law. So a change of nu(y) confined below the y the law sees
+  inside x_set leaves every G11a radius unchanged. That y is y = 1/x_set^2, about 0.0095 here; R_set is 51-105 kpc,
+  inside the first graded radius beyond G100's inner edge. Beyond r_ta the ESD fixes the total, and the total is the
+  cosmic share X, not nu. Only the budget (X, 5.41, kappa) or the layout rule can move G11a.
+- **(c2) Lens-keyed lensing slip: DOES NOT PASS / DOES NOT PASS.** M_L = M (1 + eps S(y/y_c)), S = 1/(1 + u^2), with
+  y the body's own Newtonian y. Dynamics is untouched, so G10a, G2 and G10c are unchanged exactly.
+
+  | y_c | eps (least squares) | chi2 canonical | chi2 alt | G1M canonical | G3M canonical | G11c proxy A |
+  |---|---|---|---|---|---|---|
+  | 1e-5 | 14.8 / 12.8 | 183.93 | 174.48 | +0.185 | +0.261 | 1.134 / 1.039 |
+  | 3e-5 | 4.07 / 3.39 | 159.33 | 151.53 | +0.185 | +0.070 | 1.134 / 1.039 |
+  | 1e-4 | 1.81 / 1.67 | 123.28 | 113.17 | +0.148 | -0.029 | 1.134 / 1.038 |
+  | 3e-4 | 1.16 / 1.08 | 95.88 | 90.98 | +0.049 (2.4 s) | -0.033 | 1.117 / 1.018 |
+  | 1e-3 | 0.73 / 0.67 | 95.34 | 96.84 | -0.007 | +0.039 | 1.052 / 0.953 |
+
+  - No eps in [0, 20] passes at any y_c.
+  - A slip keyed to y cannot follow the bin dependence. At fixed R, low-mass lenses sit at lower y and get more slip,
+    and G1M asks for exactly that. But G3M rises with bin.
+  - CMB lensing and G13a are NOT EVALUABLE for this family (the keyed variable is not defined for linear modes).
+
+## What this leaves (the one open number)
+
+The record's G11a deficit is a mass deficit beyond about 0.5 r_ta, and it differs by mass bin. Three ways to supply it
+are now ruled out:
+- the data side (b1, b2, GPC1);
+- the law's shape (c1, c2);
+- any static layout (record).
+
+The non-static cold halo closes G11a if each region's excess beyond turnaround is about its own mass and depends on
+the region's history (D1). The point-seed collapse value is 0.296. What sets that excess is the seed profile:
+- a shallower seed (Bertschinger eps < 1) gives an excess that grows with radius;
+- that growing excess is the two-halo term by another name.
+
+So the next lane is forced, not chosen. It must derive the excess beyond r_ta (the seed slope) from action (A)'s cold
+sector on the record's background, without double counting the a1 neighbours, and grade it on G11a, G13a (which this
+family overshoots at beta 0.296) and G14.
+
+## Controls
+
+| control | result |
+|---|---|
+| K0 (every arm) | 199.1117588282 / 195.8266541520, rel 2e-13 / 3e-14: PASS |
+| linearity, shells / slip | 7.9e-13 / 5.4e-13 (canonical), 6.5e-13 (alt slip): PASS |
+| K1 (a) planted u* = 0.15 beyond r_ta | chi2 1e-27, max dev 1e-14 / 1e-15: PASS |
+| K1 (c2) planted eps = 1 at y_c 1e-4 | recovered 1.0 (1e-6 line): PASS |
+| R_set inside the first edge | 0.074 r_ta in every bin, both footings: PASS |
+| MUTATE (a), constraints dropped | 117.2 -> 72.4 / 115.0 -> 70.2: BITES |
+| MUTATE (c2), unkeyed slip (S = 1) | eps_ls 0.213 / 0.158, chi2 155.08 / 169.37 at every y_c (keyed: 91.0-183.9, y_c-dependent); inner groups go 2-3 s low: BITES |
+| Lean `FXG11.lean` | exit 0; beta_bounds, esd_offset_free, layout_law_local, layout_total use [propext, Classical.choice, Quot.sound]; words by `decide`, no axioms; zero sorry; peak RSS 2.40 GB |
+| Lean `FXG11_MUTATE.lean` (arm (a) canonical pass flag flipped) | exit 1 (`a_word_canonical` fails): BITES |
+| Machine | main run 625 s, peak RSS about 1.7 GB; nice 15, one thread, no network |

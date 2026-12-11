@@ -1,0 +1,82 @@
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-! FXG11 core certificates (algebra only). Standard axioms, zero sorry.
+  (L1) the spherical-collapse infall budget beta = (1 + Delta) delta / Delta - 1, 1 + Delta = 9 pi^2 / 16,
+       delta = (3/5) (3 pi / 4)^(2/3), lies in (0.29, 0.30);
+  (L2) an offset (miscentring) cannot change the ESD at R once the whole mass lies inside the circle of radius R;
+  (L3) the record's rule-6 layout outside x_set and its total do not depend on the law's phantom mass there:
+       two laws that agree on [0, x_set] give the same layout everywhere. -/
+
+namespace FXG11
+
+open Real
+
+/-- the cube root used for (3 pi / 4)^(2/3) -/
+noncomputable def cta : ℝ := ((3 * π / 4) ^ 2) ^ ((3 : ℕ)⁻¹ : ℝ)
+
+lemma cta_pos : 0 < cta := by
+  unfold cta; apply Real.rpow_pos_of_pos; positivity
+
+lemma cta_cube : cta ^ 3 = (3 * π / 4) ^ 2 := by
+  unfold cta
+  exact Real.rpow_inv_natCast_pow (by positivity) (by norm_num)
+
+/-- beta as a function of pi and the cube root -/
+noncomputable def beta : ℝ := (9 * π ^ 2 / 16) * ((3 / 5) * cta) / (9 * π ^ 2 / 16 - 1) - 1
+
+lemma cta_bounds : 1.7706 < cta ∧ cta < 1.771 := by
+  have hp1 := Real.pi_gt_d4; have hp2 := Real.pi_lt_d4
+  have h3 := cta_cube; have hc := cta_pos
+  have hq1 : (5.5508 : ℝ) < (3 * π / 4) ^ 2 := by nlinarith
+  have hq2 : (3 * π / 4) ^ 2 < (5.5546 : ℝ) := by nlinarith
+  constructor
+  · by_contra h
+    have h' : cta ≤ 1.7706 := not_lt.mp h
+    have : cta ^ 3 ≤ (1.7706 : ℝ) ^ 3 := pow_le_pow_left₀ hc.le h' 3
+    nlinarith
+  · by_contra h
+    have h' : 1.771 ≤ cta := not_lt.mp h
+    have : (1.771 : ℝ) ^ 3 ≤ cta ^ 3 := pow_le_pow_left₀ (by norm_num) h' 3
+    nlinarith
+
+theorem beta_bounds : 0.29 < beta ∧ beta < 0.30 := by
+  have hp1 := Real.pi_gt_d4; have hp2 := Real.pi_lt_d4
+  obtain ⟨hc1, hc2⟩ := cta_bounds
+  have hD1 : (5.5507 : ℝ) < 9 * π ^ 2 / 16 := by nlinarith
+  have hD2 : 9 * π ^ 2 / 16 < (5.5521 : ℝ) := by nlinarith
+  have hden : 0 < 9 * π ^ 2 / 16 - 1 := by linarith
+  unfold beta
+  constructor
+  · rw [lt_sub_iff_add_lt, lt_div_iff₀ hden]; nlinarith
+  · rw [sub_lt_iff_lt_add, div_lt_iff₀ hden]; nlinarith
+
+/-- (L2) the azimuthal-mean ESD at R, Sigma_bar(<R) - Sigma_bar(R), with the mass inside the circle and no
+surface density on it: the value is M / (pi R^2) for any offset of the centre. -/
+theorem esd_offset_free (M R Mcyl1 Mcyl2 S1 S2 : ℝ)
+    (h1 : Mcyl1 = M) (h2 : Mcyl2 = M) (hs1 : S1 = 0) (hs2 : S2 = 0) :
+    Mcyl1 / (π * R ^ 2) - S1 = Mcyl2 / (π * R ^ 2) - S2 ∧ Mcyl1 / (π * R ^ 2) - S1 = M / (π * R ^ 2) := by
+  subst h1 h2 hs1 hs2; simp
+
+/-- (L3) the rule-6 layout (mode 1, the record's exact junction): min(Mph, X) inside x_set, C_in + t (C_R - C_R(x_set))
+outside, with C_in = min(Mph(x_set), X) and t fixed by the total X at x_ta. -/
+noncomputable def layout (Mph CR : ℝ → ℝ) (X xset xta : ℝ) (x : ℝ) : ℝ :=
+  if x ≤ xset then min (Mph x) X
+  else min (Mph xset) X + (X - min (Mph xset) X) / (CR xta - CR xset) * (CR x - CR xset)
+
+theorem layout_law_local (Mph1 Mph2 CR : ℝ → ℝ) (X xset xta : ℝ)
+    (hagree : ∀ y, y ≤ xset → Mph1 y = Mph2 y) (x : ℝ) :
+    layout Mph1 CR X xset xta x = layout Mph2 CR X xset xta x := by
+  unfold layout
+  split_ifs with h
+  · rw [hagree x h]
+  · rw [hagree xset le_rfl]
+
+theorem layout_total (Mph CR : ℝ → ℝ) (X xset xta : ℝ) (hlt : xset < xta) (hne : CR xta - CR xset ≠ 0) :
+    layout Mph CR X xset xta xta = X := by
+  unfold layout
+  rw [ite_cond_eq_false _ _ (eq_false (not_le.mpr hlt))]
+  field_simp
+  ring
+
+end FXG11
