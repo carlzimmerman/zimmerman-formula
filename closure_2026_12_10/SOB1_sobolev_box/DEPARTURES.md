@@ -56,3 +56,15 @@
   difference quotients (|D_h A(G)| <= Lambda |D_h G|), with no Lipschitz chain rule.
 - D14 (build record). `sob1_a2_r2r4_build.out` is a rebuild of SOB1 after the seven new modules' build traces were
   removed. This forces their recompilation; the earlier modules are reused.
+
+## Addendum A3
+
+- D15 (N1 data hypothesis). The discharge of R3-H assumes rho = U r for some r in V (rho in H^1_0(Q)). The frozen
+  criteria name this hypothesis in the word. It is used only to sum the rho term by parts.
+- D16 (M-rad is shallow). The M-rad mutant fails at its first use of the dropped hypothesis `hmono` (unknown
+  identifier). Its statement is false: a(t) = -1 gives A(w) = -w, for which ||p - q||^2 <= -||p - q||^2 fails. That
+  witness is not built in Lean. M-coco fails in the energy step, and M-g0 at the bound itself, whose statement is
+  false as t -> 0.
+- D17 (Lieberman's Prop). `LiebermanC1` asks for a C^1 representative only, which is weaker than Thm 1.7's
+  C^{1,alpha}_loc. It quantifies over weak solutions on the whole box, restricted to O with closure in Q. Lieberman's
+  theorem is local, so that restriction is within it.

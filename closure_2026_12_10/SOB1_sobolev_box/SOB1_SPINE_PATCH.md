@@ -132,3 +132,39 @@ Words: R2 PROVED; R3 PROVED (PARTIAL: R3-H); R4 PROVED (a.e. strong form; PARTIA
 
 `closure_2026_12_10/SOB1_sobolev_box/sob1_a2_axioms.out`: 18/18 cited declarations use [propext, Classical.choice,
 Quot.sound]. The import graph is unchanged: no DRV1 module imports SOB1.
+
+## Addendum A3 (criteria 33bf06dd4d; for DRV1 to apply; not applied by SOB1)
+
+Words:
+- R3-H DISCHARGED for the a.e. strong form (data hypothesis rho in H^1_0(Q)).
+- R4-H MODULO NAMED CLASSICAL THEOREM (Lieberman 1991, Thm 1.7).
+- Non-box domains STILL OPEN.
+
+### Main table, row S2b
+
+- Add to modules: `SOB1/Coco, NirFlux, Lieberman`.
+- Add to theorems: `SOB1.radial_coco`, `SOB1.formB_Df_coco`, `SOB1.Box.Cut.nirenberg_flux`,
+  `SOB1.Box.strong_EL_ae_coco`, `SOB1.Box.formB_strong_EL_ae_data`, `SOB1.formB_lieberman_structure`,
+  `SOB1.Box.formB_C1_of_lieberman`, `SOB1.Box.formB_classical_modulo_lieberman`.
+- Word (proposed): PROVED MODULO NAMED CLASSICAL THEOREM on boxes (Lieberman 1991, Thm 1.7, stated as the Prop
+  `SOB1.Box.LiebermanC1`; data: rho in H^1_0(Q), essentially bounded) (PARTIAL: domains other than boxes, R^3).
+- Append:
+> (SOB1 A3) On a box, form B's flux is co-coercive (L = 1/(4 pi G)). With rho in H^1_0(Q), the flux is H^1_loc and
+> div(mu(|grad u|/a0) grad u) = 4 pi G rho a.e. on every interior region, nulls included: R3-H is not needed. Form B's
+> profile meets Lieberman's structure conditions (delta = 1, g0 = 2). Given Lieberman's Thm 1.7 (the Prop
+> `LiebermanC1`), the minimiser has a C^1 representative on every O with closure in Q, for essentially bounded rho.
+
+### A9 final table, row S2b (stays OPEN)
+
+- Residual text: replace "regularity (R-C1)" by "domains other than boxes (R^3); on boxes, C^1 modulo Lieberman 1991
+  Thm 1.7 (Prop `LiebermanC1`), data rho in H^1_0 and essentially bounded".
+- Counts unchanged unless DRV1 grades a box-only S2b.
+
+### Row S14b
+
+Unchanged by A3.
+
+### Axioms
+
+`sob1_a3_axioms.out`: 12/12 cited declarations use [propext, Classical.choice, Quot.sound]. Lieberman enters only as
+a hypothesis of type `LiebermanC1`, never as an axiom. No DRV1 module imports SOB1.
