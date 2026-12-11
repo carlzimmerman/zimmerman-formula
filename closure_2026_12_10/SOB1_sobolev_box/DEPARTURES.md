@@ -95,3 +95,18 @@
   condition on rho is assumed.
 - D24 (tail radius). T2 uses R1 = max(R0, k/a0), where the field is in the deep regime (k/(a0 r) <= 1). The
   statement holds for every field bounded below by k/|x|, so no upper bound on the field is assumed.
+
+## Addendum A6
+
+- D25 (regularity class). U2 is stated for C^1 solutions with classical gradients, not for H^1_loc weak solutions.
+  On boxes, C^1 interior regularity of form B's minimiser holds modulo Lieberman 1991 (A3). On R^3 that regularity is
+  assumed, not derived.
+- D26 (decay class). The criteria fixed U4's class only as "w-type decay against a reference". The concrete orders
+  in `InClass` (K/|x| on the potential, K/|x|^3 on the flux difference) were chosen when the Lean was written. They
+  are the deep-MOND orders by heuristic; no theorem derives them.
+- D27 (twins). M-lim and M-strict remove a hypothesis, so their mutants fail on an unknown identifier. Beyond the
+  criteria, `mlim_witness` and `mstrict_witness` prove both mutated statements false (A = 0, rho = 0; u = 1;
+  u = a bump). M-eps fails at `tendsto_rpow_neg_atTop` (type mismatch, needs eps > 0). The truth of the eps = 0
+  statement is not claimed.
+- D28 (imports). `SOB1/Unique.lean` imports SOB1.R3 and SOB1.Coco. The library root `SOB1.lean` gains
+  `import SOB1.Unique`. The lakefile is not edited.

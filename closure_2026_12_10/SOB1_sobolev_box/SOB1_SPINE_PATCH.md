@@ -233,3 +233,33 @@ Words:
 ### Axioms
 
 `sob1_a5_axioms.out`: 6/6 cited declarations use [propext, Classical.choice, Quot.sound].
+
+## Addendum A6 (criteria 0dca52ba9e; DRV1 rows S2b / P2; for DRV1 to apply; not applied by SOB1)
+
+Words:
+- Uniqueness on R^3: PROVED.
+- S2b on R^3: OPEN (existence step; Prop `ExistsR3`).
+
+### Main table, row S2b
+
+- Add to modules: `SOB1/Unique`.
+- Add to theorems: `SOB1.R3U.unique_R3`, `SOB1.R3U.formB_unique_R3`, `SOB1.R3U.existsUnique_modulo`.
+- Append:
+> (SOB1 A6) On R^3, two C^1 weak solutions of form B's field equation with the same source coincide when their
+> difference tends to 0 at infinity and |w| |flux difference| = O(|x|^-(2+eps)) (`formB_unique_R3`). Given existence
+> in the deep-MOND decay class (|u - uref| = O(1/r), flux difference = O(1/r^3); Prop `ExistsR3`, not proved), the
+> solution in that class is unique (`existsUnique_modulo`).
+
+### Final table, row S2b
+
+- Residual: "R^3: uniqueness PROVED in the C^1 deep-MOND decay class (SOB1 A6); existence OPEN (variational route
+  NO-GO, A5; monopole-subtracted coercivity fails, SPINE2)".
+- Word: stays OPEN.
+
+### P2
+
+- Note: P2's "decay at infinity" is made precise by `InClass`. Uniqueness holds in that class.
+
+### Axioms
+
+`sob1_a6_axioms.out`: 7/7 cited declarations use [propext, Classical.choice, Quot.sound].
