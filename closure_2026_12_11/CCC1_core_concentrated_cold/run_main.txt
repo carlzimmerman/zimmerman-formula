@@ -1,0 +1,69 @@
+CCC1 main. SLACS: SLX1 loader, N = 70; SLX1 K0 a-d [True, True, True, True]
+CHECK K0_SLX1_internal: PASS {}
+CHECK K0_SLACS|canonical|Chabrier: PASS {"median_FB": 0.5367026134364286, "ref": 0.5367}
+CHECK K0_SLACS|canonical|Salpeter: PASS {"median_FB": 0.857064134072459, "ref": 0.8571}
+CHECK K0_SLACS|alt|Chabrier: PASS {"median_FB": 0.558817880840807, "ref": 0.5588}
+CHECK K0_SLACS|alt|Salpeter: PASS {"median_FB": 0.8836078301014842, "ref": 0.8836}
+SLACS v_Phi (km/s) Chabrier median 581 [331, 786]; Salpeter median 772; line log v = 1.0077 + 0.1545 log M*  rms 0.0595 dex
+CHECK K-Phi_hernquist: PASS {"value": 0.999999503180161}
+CHECK K-cyl_hernquist: PASS {"ratios": [0.9999998673387903, 1.0000002185436898, 0.9999999880017774, 0.9999999059603633, 0.9999999652177913]}
+SPARC: 175 galaxies; v_Phi median 77, max 559 km/s (UGC09133); M_b max 2.689e+11
+CHECK K0_SPARC_medianR|canonical: PASS {"median": 0.9824310486696477, "n": 153, "ref": 0.982}
+CHECK K0_SPARC_medianR|alt: PASS {"median": 0.9043108705012178, "n": 153, "ref": 0.904}
+KiDS bins v_Phi from the SLACS line at upper edges [10.3, 10.6, 10.8, 11.0]: [396.9, 441.6, 474.1, 509.1] (K2 +2 sigma: [522.1, 580.9, 623.7, 669.7]) km/s
+HUDs: n 105; v_Phi upper estimate median 45.8, max 59.9 km/s; M_b max 4.607e+09
+THRESHOLD v_th = 559.4 km/s (set by SPARC); K2 v_th = 669.7; GM bracket M_th = 2.6887e+11 Msun
+SLACS gate on (of 70): Chabrier primary 42, K2 13, GM 30; Salpeter primary 66, K2 59, GM 58
+CHECK K0_xcop_rows_K2: PASS {"cs2": {"CS2_K2": true}}
+X-COP: 7 clusters, 35 rows; v_Phi A1795 957, A2029 1214, A2142 1224, A2319 1107, A644 987, A85 963, ZW1215 904 km/s
+[canonical] X-COP law only: mean +0.4675 rms 0.4763 -> FAIL
+[alt] X-COP law only: mean +0.4345 rms 0.4441 -> FAIL
+[canonical] FIT X-COP (add, gate primary, 7/7 on): eta 10.7344 s 2.1719 (a median 785 kpc) -> X-COP mean +0.0005 rms 0.0586 PASS (fitted); budget EXCEEDED
+[canonical] FIT X-COP (add, gate K2, 7/7 on): eta 10.7344 s 2.1719 (a median 785 kpc) -> X-COP mean +0.0005 rms 0.0586 PASS (fitted); budget EXCEEDED
+[canonical] FIT X-COP (add, gate GM, 7/7 on): eta 10.7344 s 2.1719 (a median 785 kpc) -> X-COP mean +0.0005 rms 0.0586 PASS (fitted); budget EXCEEDED
+[canonical] FIT X-COP (law, gate primary, 7/7 on): eta 5.2892 s 1.5978 (a median 578 kpc) -> X-COP mean +0.0004 rms 0.0617 PASS (fitted); budget MET
+[alt] FIT X-COP (add, gate primary, 7/7 on): eta 9.7198 s 2.2906 (a median 753 kpc) -> X-COP mean +0.0005 rms 0.0584 PASS (fitted); budget EXCEEDED
+[alt] FIT X-COP (add, gate K2, 7/7 on): eta 9.7198 s 2.2906 (a median 753 kpc) -> X-COP mean +0.0005 rms 0.0584 PASS (fitted); budget EXCEEDED
+[alt] FIT X-COP (add, gate GM, 7/7 on): eta 9.7198 s 2.2906 (a median 753 kpc) -> X-COP mean +0.0005 rms 0.0584 PASS (fitted); budget EXCEEDED
+[alt] FIT X-COP (law, gate primary, 7/7 on): eta 4.3769 s 1.6333 (a median 537 kpc) -> X-COP mean +0.0004 rms 0.0618 PASS (fitted); budget MET
+[canonical] SLACS Chabrier law only: median z -4.32, M_pred/M_E 0.537 -> UNDER-PREDICTS
+[canonical] SLACS Chabrier predicted (add, primary; eta 10.734 s 2.172): 42 lenses gated on; median z -1.92 [-3.03, -1.32], M_pred/M_E 0.715 -> UNDER-PREDICTS
+[canonical] SLACS Chabrier predicted (add, K2; eta 10.734 s 2.172): 13 lenses gated on; median z -3.88 [-4.35, -3.00], M_pred/M_E 0.556 -> UNDER-PREDICTS
+[canonical] SLACS Chabrier predicted (add, GM; eta 10.734 s 2.172): 30 lenses gated on; median z -2.52 [-3.57, -1.96], M_pred/M_E 0.648 -> UNDER-PREDICTS
+[canonical] SLACS Chabrier predicted (law, primary; eta 5.289 s 1.598): 42 lenses gated on; median z -2.15 [-3.31, -1.49], M_pred/M_E 0.694 -> UNDER-PREDICTS
+[canonical] SLACS Salpeter law only: median z -0.95, M_pred/M_E 0.857 -> FORM B MATCHES SLACS M(<R_E)
+[canonical] SLACS Salpeter predicted (add, primary; eta 10.734 s 2.172): 66 lenses gated on; median z +0.68 [+0.55, +0.90], M_pred/M_E 1.174 -> FORM B MATCHES SLACS M(<R_E)
+[canonical] SLACS Salpeter predicted (add, K2; eta 10.734 s 2.172): 59 lenses gated on; median z +0.63 [+0.41, +0.84], M_pred/M_E 1.141 -> FORM B MATCHES SLACS M(<R_E)
+[canonical] SLACS Salpeter predicted (add, GM; eta 10.734 s 2.172): 58 lenses gated on; median z +0.62 [+0.34, +0.78], M_pred/M_E 1.133 -> FORM B MATCHES SLACS M(<R_E)
+[canonical] SLACS Salpeter predicted (law, primary; eta 5.289 s 1.598): 66 lenses gated on; median z +0.60 [+0.42, +0.80], M_pred/M_E 1.142 -> FORM B MATCHES SLACS M(<R_E)
+[alt] SLACS Chabrier law only: median z -3.96, M_pred/M_E 0.559 -> UNDER-PREDICTS
+[alt] SLACS Chabrier predicted (add, primary; eta 9.720 s 2.291): 42 lenses gated on; median z -1.81 [-2.88, -1.23], M_pred/M_E 0.725 -> UNDER-PREDICTS
+[alt] SLACS Chabrier predicted (add, K2; eta 9.720 s 2.291): 13 lenses gated on; median z -3.54 [-3.96, -2.74], M_pred/M_E 0.584 -> UNDER-PREDICTS
+[alt] SLACS Chabrier predicted (add, GM; eta 9.720 s 2.291): 30 lenses gated on; median z -2.29 [-3.25, -1.81], M_pred/M_E 0.670 -> UNDER-PREDICTS
+[alt] SLACS Chabrier predicted (law, primary; eta 4.377 s 1.633): 42 lenses gated on; median z -2.07 [-3.14, -1.43], M_pred/M_E 0.709 -> UNDER-PREDICTS
+[alt] SLACS Salpeter law only: median z -0.73, M_pred/M_E 0.884 -> FORM B MATCHES SLACS M(<R_E)
+[alt] SLACS Salpeter predicted (add, primary; eta 9.720 s 2.291): 66 lenses gated on; median z +0.71 [+0.60, +0.94], M_pred/M_E 1.190 -> FORM B MATCHES SLACS M(<R_E)
+[alt] SLACS Salpeter predicted (add, K2; eta 9.720 s 2.291): 59 lenses gated on; median z +0.69 [+0.46, +0.89], M_pred/M_E 1.155 -> FORM B MATCHES SLACS M(<R_E)
+[alt] SLACS Salpeter predicted (add, GM; eta 9.720 s 2.291): 58 lenses gated on; median z +0.68 [+0.44, +0.86], M_pred/M_E 1.148 -> FORM B MATCHES SLACS M(<R_E)
+[alt] SLACS Salpeter predicted (law, primary; eta 4.377 s 1.633): 66 lenses gated on; median z +0.63 [+0.47, +0.83], M_pred/M_E 1.152 -> FORM B MATCHES SLACS M(<R_E)
+CHECK K0_G10a_law|canonical: PASS {"rms": 0.0540874741364631, "ref": 0.0540874741364631}
+CHECK K0_KiDS_RAR_law|canonical: PASS {"chi2": 268.57564940011076, "ref": 268.57564940011076}
+[canonical] controls (add, primary): G10a rms 0.05409 (law 0.05409) not broken; KiDS RAR chi2 268.58 (law 268.58, line 94.98) not broken
+[canonical] MUTATE gate on in every galaxy (add): G10a rms 0.16184 mean -0.1038 -> BITES (G10a FAILS); KiDS RAR chi2 306.98 (dchi2 +38.40)
+[canonical] controls (add, K2): G10a rms 0.05409 (law 0.05409) not broken; KiDS RAR chi2 268.58 (law 268.58, line 94.98) not broken
+[canonical] controls (add, GM): G10a rms 0.05409 (law 0.05409) not broken; KiDS RAR chi2 268.58 (law 268.58, line 94.98) not broken
+[canonical] controls (law, primary): G10a rms 0.05409 (law 0.05409) not broken; KiDS RAR chi2 268.58 (law 268.58, line 94.98) not broken
+[canonical] MUTATE gate on in every galaxy (law): G10a rms 0.17304 mean -0.1081 -> BITES (G10a FAILS); KiDS RAR chi2 1007.81 (dchi2 +739.23)
+CHECK K-zero|canonical: PASS {}
+CHECK K0_G10a_law|alt: PASS {"rms": 0.053717972291490536, "ref": 0.053717972291490536}
+CHECK K0_KiDS_RAR_law|alt: PASS {"chi2": 207.78538118292659, "ref": 207.78538118292659}
+[alt] controls (add, primary): G10a rms 0.05372 (law 0.05372) not broken; KiDS RAR chi2 207.79 (law 207.79, line 94.98) not broken
+[alt] MUTATE gate on in every galaxy (add): G10a rms 0.16448 mean -0.1067 -> BITES (G10a FAILS); KiDS RAR chi2 292.98 (dchi2 +85.20)
+[alt] controls (add, K2): G10a rms 0.05372 (law 0.05372) not broken; KiDS RAR chi2 207.79 (law 207.79, line 94.98) not broken
+[alt] controls (add, GM): G10a rms 0.05372 (law 0.05372) not broken; KiDS RAR chi2 207.79 (law 207.79, line 94.98) not broken
+[alt] controls (law, primary): G10a rms 0.05372 (law 0.05372) not broken; KiDS RAR chi2 207.79 (law 207.79, line 94.98) not broken
+[alt] MUTATE gate on in every galaxy (law): G10a rms 0.17522 mean -0.1103 -> BITES (G10a FAILS); KiDS RAR chi2 1066.54 (dchi2 +858.75)
+CHECK K-zero|alt: PASS {}
+[canonical] P2 (eta 8.0, s 2.0, fitted on G13a canonical h0672 f* 0.034; information only): X-COP mean +0.0506 rms 0.0771 FAIL; SLACS Chabrier z -2.35 UNDER-PREDICTS; Salpeter z +0.54 FORM B MATCHES SLACS M(<R_E)
+[alt] P2 (eta 8.0, s 2.0, fitted on G13a canonical h0672 f* 0.034; information only): X-COP mean +0.0043 rms 0.0594 PASS; SLACS Chabrier z -1.79 UNDER-PREDICTS; Salpeter z +0.73 FORM B MATCHES SLACS M(<R_E)
+done [7 s], peak RSS 0.13 GB. Information only; adopts nothing.
