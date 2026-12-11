@@ -25,3 +25,15 @@
   mu rMars = 1/10 (about 1.35e10 per Mpc).
 - **D6 (Lean placement).** Lean files sit in the lane folder and compile with `lake env lean` (no lakefile block),
   as the criteria said; L4 states D1 / D2's read-off in polynomial form only (the equations are sympy's).
+
+## A2 (criteria FROZEN_CRITERIA_A2.md, origin c95799a505)
+
+- **A2-D1 (S1 as run).** The criteria named a generic Dirac loop; the script writes the chain out (phi1 = p_lam,
+  phi2 = tau - tau', phi3 = s p + p', phi4 = lam) and computes each time derivative and the full bracket matrix with
+  sympy. Same content, no number depends on the change.
+- **A2-D2 (J4 mu values).** J4 (information only) uses each footing's own branch values: constant 8.890e6 / 8.889e6
+  per Mpc, CTS1 upper ends 1.00 / 0.765 per Mpc (a first draft used 1/Mpc for both; replaced before any word).
+- **A2-D3 (S2 scope).** S2's identities are exact in N, N^i, h^ij and f, but the tau, tau' fields enter through
+  their ADM velocities and gradients only; the gravitational constraint algebra itself is GR's (cited, not rederived).
+- **A2-D4 (RSS).** Lean `maximum resident set size` 5.81 GB (memory-mapped Mathlib oleans; peak footprint 0.14 GB),
+  under the 6 GB cap.

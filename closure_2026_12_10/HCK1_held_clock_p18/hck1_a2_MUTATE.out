@@ -1,0 +1,12 @@
+== S1 mechanical reduction: L = a(td-1)^2 - s a(tpd-1)^2 + s lam (t - tp)
+H = -2*lam*tau + 2*lam*taup + p + pp + p**2/(4*a) - pp**2/(8*a)
+  phi1 = plam:  d/dt = 2*(tau - taup)
+  phi2 = tau - taup:  d/dt = (2*p + pp)/(4*a)
+  phi3 = 2*p + pp:  d/dt = 2*lam
+  phi4 = lam:  d/dt = u
+bracket matrix = [[0, 0, 0, -1], [0, 0, 1, 0], [0, -1, 0, 0], [1, 0, 0, 0]]  det = 1  rank = 4
+constraints 4: first class 0, second class 4, dof 1
+H on surface = -p*(4*a + p)/(4*a)
+reduced Lagrangian = -a*(taud - 1)**2  kinetic coefficient = -a
+Lean vector field = symplectic gradient of H: True
+MUTATE s = 2: GHOST (reduced clock kinetic coefficient negative)

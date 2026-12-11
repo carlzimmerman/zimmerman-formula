@@ -1,0 +1,39 @@
+== S1 mechanical reduction: L = a(td-1)^2 - s a(tpd-1)^2 + s lam (t - tp)
+H = -lam*s*tau + lam*s*taup + p + pp + p**2/(4*a) - pp**2/(4*a*s)
+  phi1 = plam:  d/dt = s*(tau - taup)
+  phi2 = tau - taup:  d/dt = (p*s + pp)/(2*a*s)
+  phi3 = p*s + pp:  d/dt = lam*s*(s - 1)
+  phi4 = lam:  d/dt = u
+bracket matrix = [[0, 0, 0, -1], [0, 0, s - 1, 0], [0, 1 - s, 0, 0], [1, 0, 0, 0]]  det = (s - 1)**2  rank = 4
+constraints 4: first class 0, second class 4, dof 1
+H on surface = -p*(4*a + p)*(s - 1)/(4*a)
+reduced Lagrangian = -a*(s - 1)*(taud - 1)**2  kinetic coefficient = -a*(s - 1)
+Lean vector field = symplectic gradient of H: True
+== K1: s = 1 literally
+H(s=1) = -lam*tau + lam*taup + p + pp + p**2/(4*a) - pp**2/(4*a) ; d/dt: tau - taup | (p + pp)/(2*a) | 0
+brackets(s=1) = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+H on surface (s=1) = 0 ; lambda appears in d/dt chain: False
+K1 (first class, lambda undetermined, H weakly 0): True
+H change under tau, tau' -> +eps: 0 ; under lam -> +eps: -eps*(tau - taup) (a multiple of phi2)
+== S2 field level ADM, general f, symbolic N, N^i, h^ij
+(i) s pi + pi' = 0 on the surface: True
+(ii) clock-pair Hamiltonian density = (1 - s) x f's: True
+(iii) momentum-constraint density = (1 - s) x f's: True
+(iv) spatial EL fluxes cancel at s = 1: True
+(v) Hessians: mirror = -s x f's on the surface: True
+== S3 full vs reduced Euler-Lagrange equations (flat 1+1, f = mu^2 (Q-1)^2/(2K))
+tau's full equation with lambda from tau''s, at tau' = tau, equals the reduced equation: True
+lambda's equation: tau(T, Z) - taup(T, Z) = 0
+== S4 energy along n of f(Q)
+rho_K = -L_K + Q L_K' = aa*(Q - 1)*(Q + 1) ; min over Q >= 0: -aa
+== S5 junction, step switch s = Theta(Psi - Psi_c), Psi class W
+(J1) outside condition f'(X) d_N tau = 0 with f'(X) = aa*(Q - 1)/Q -> Q = 1 or d_N tau = 0
+(J2) layer strength -L_K|_Sigma = -aa*(Q - 1)**2 ; zero iff Q = 1: [1]
+(J3) N_n coefficient aa*(Q - 1)**2 , n_n coefficient 2*Q*aa*(Q - 1) x (N.n); both zero iff Q = 1: [(1,)]
+(J4) canonical L* = 21.7 pc, constant mu = 8.89e+06/Mpc: Q-1 = 2.206e-15, L_K = 1.945e-18 J/m^3, layer mass scale 4 pi L*^3 L_K/c^2 = 8.163e+19 kg = 4.104e-11 Msun
+(J4) canonical L* = 21.7 pc, CTS1 upper mu = 1/Mpc: Q-1 = 2.206e-15, L_K = 2.461e-32 J/m^3, layer mass scale 4 pi L*^3 L_K/c^2 = 1.033e+06 kg = 5.193e-25 Msun
+(J4) alt L* = 22.9 pc, constant mu = 8.89e+06/Mpc: Q-1 = 2.090e-15, L_K = 1.746e-18 J/m^3, layer mass scale 4 pi L*^3 L_K/c^2 = 8.613e+19 kg = 4.330e-11 Msun
+(J4) alt L* = 22.9 pc, CTS1 upper mu = 0.765/Mpc: Q-1 = 2.090e-15, L_K = 1.293e-32 J/m^3, layer mass scale 4 pi L*^3 L_K/c^2 = 6.379e+05 kg = 3.207e-25 Msun
+== class C: Psi from the clock pair. At s = 1 the interior clock is pure gauge (K1 gauge shift);
+   Psi[tau] then changes under the gauge flow, so the set {Psi > Psi_c} is gauge-dependent: INCONSISTENT.
+done
