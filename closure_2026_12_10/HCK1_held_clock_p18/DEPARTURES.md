@@ -37,3 +37,13 @@
   their ADM velocities and gradients only; the gravitational constraint algebra itself is GR's (cited, not rederived).
 - **A2-D4 (RSS).** Lean `maximum resident set size` 5.81 GB (memory-mapped Mathlib oleans; peak footprint 0.14 GB),
   under the 6 GB cap.
+
+## A3 (criteria FROZEN_CRITERIA_A3.md, origin 771121156b)
+
+- **A3-D1 (series extraction).** The first R1 run read c2 long = 0 because coefficients were taken from an unexpanded
+  series; the script now expands first (c2 long = a0^2/(2K(A0 + a0)^2) = J''/2). Fixed before any word.
+- **A3-D2 (embedded geometry).** The first draft of the embedded (beside) reader had a sign slip in the summed field;
+  rewritten as a vector sum on the Sun-GC axis before the first full run. Beside only; moves no word.
+- **A3-D3 (H3 numbers dropped).** A draft printed void growth-rate numbers from a mixed-unit formula; removed before
+  any word. H3 keeps the symbolic bounded-growth result (Lean L4b) only.
+- **A3-D4 (RSS).** Lean `maximum resident set size` 5.78 GB (mapped oleans; footprint 0.14 GB), under the 6 GB cap.
