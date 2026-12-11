@@ -1,4 +1,16 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A17). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A18). kappa, X and L* are FITTED
+
+**Addendum A18 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A18.md`, origin 5317dffd6c): SPINE CLOSED: NO.
+SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). Check: 7/7 standard axioms,
+0 sorry, peak RSS 5.73 GB.
+- **S18 (BHS1 A7): OPEN under A9.**
+  - D41 is now proved in Lean: first variation, chart identity with explicit flux, divergence integral zero, and the
+    d/d eps-integral interchange.
+  - The one statement outside Lean is the cited `HilbertIntegrated`.
+  - Certified on the chart domain between the horizons, off the axis.
+- **A14's word does not apply, on the locator alone.** The premise condition is met, but the Hilbert citation is
+  page-range and section-level, with no theorem or equation number. This is consistent with A16 on Necas ch. 1.
+  - Route: quote one theorem or equation number from a copy actually read.
 
 **Addendum A17 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A17.md`, origin 561f0950d7): SPINE CLOSED: NO.
 SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). Check: 18/18 standard

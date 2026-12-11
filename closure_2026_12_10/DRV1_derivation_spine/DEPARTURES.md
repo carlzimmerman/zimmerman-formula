@@ -288,3 +288,8 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
 
 - **A17-D1 (hash of BHS1 A6's criteria).** The message cites 8520736bfc. BHS1's result commit cites a8a2100725, a
   same-subject criteria commit; the two differ only by unrelated replay content. Both are recorded.
+
+## A18
+
+- **A18-D1 (hash of BHS1 A7's criteria).** The message cites 56ccf09764; BHS1's result commit cites 3792fd83ae. The
+  criteria file is byte-identical in both.
