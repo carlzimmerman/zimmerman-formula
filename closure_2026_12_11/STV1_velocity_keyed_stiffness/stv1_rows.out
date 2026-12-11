@@ -1,0 +1,484 @@
+# STV1 row grader. Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word.
+# kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Criteria e09eac0d2b.
+K0 Delta(80 km/s) = 3.560480e-08; relative to v^2/2c^2: 5.556e-08 (expected ~ (3/4) beta^2 = 5.341e-08)
+K0 S(Delta_*) = 0.500 (closed form)
+K0 BTFR v_c(1e11 Msun) canonical = 187.74 km/s (hand 188 +- 1)
+   canonical: v_c(1e9, 1e10, 1e11, 1e12) = 59.37, 105.57, 187.74, 333.85 km/s
+   alt: v_c(1e9, 1e10, 1e11, 1e12) = 62.25, 110.69, 196.84, 350.04 km/s
+   Delta(20, 48, 80, 130, 200, 300, 370, 400, 1200) = 2.2253e-09, 1.2818e-08, 3.5605e-08, 9.4019e-08, 2.2253e-07, 5.0069e-07, 7.6161e-07, 8.9012e-07, 8.0112e-06
+   Delta(400)/Delta(300) = 1.77777882 (Lean L4 uses <= 1.78)
+
+## Reading H
+canonical p=2 Delta_*=Delta(130) (9.402e-08): mu0 in [198.2, 1] -> EMPTY
+      R1 forest                          mu0 >= 19.46  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 7.388   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1   pair with R1: FAILS
+      R4 groups                          mu0 >= 0.912  mu0 <= 1.514   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+canonical p=2 Delta_*=1e-7       (1.000e-07): mu0 in [198.2, 1] -> EMPTY
+      R1 forest                          mu0 >= 19.18  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 7.352   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1   pair with R1: FAILS
+      R4 groups                          mu0 >= 0.912  mu0 <= 1.514   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+canonical p=2 Delta_*=Delta(200) (2.225e-07): mu0 in [198.2, 1] -> EMPTY
+      R1 forest                          mu0 >= 17.46  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 7.135   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1   pair with R1: FAILS
+      R4 groups                          mu0 >= 0.912  mu0 <= 1.514   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+canonical p=3 Delta_*=Delta(130) (9.402e-08): mu0 in [198.2, 1] -> EMPTY
+      R1 forest                          mu0 >= 17.94  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 7.144   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1   pair with R1: FAILS
+      R4 groups                          mu0 >= 0.912  mu0 <= 1.514   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+canonical p=3 Delta_*=1e-7       (1.000e-07): mu0 in [198.2, 1] -> EMPTY
+      R1 forest                          mu0 >= 17.79  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 7.133   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1   pair with R1: FAILS
+      R4 groups                          mu0 >= 0.912  mu0 <= 1.514   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+canonical p=3 Delta_*=Delta(200) (2.225e-07): mu0 in [198.2, 1] -> EMPTY
+      R1 forest                          mu0 >= 17.09  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 7.085   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1   pair with R1: FAILS
+      R4 groups                          mu0 >= 0.912  mu0 <= 1.514   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+canonical: frozen cells non-empty 0 of 6; rows failing with R1 in every frozen cell: ['R2 SPARC', 'R3 KiDS hosts (G11a line)', 'R4 groups']
+canonical: scan (p in (2, 3, 4, 6, 10, 20), 181 Delta_* in 1e-12..1e-3) non-empty points: 0 of 1086; rows failing with R1 at every scan point: ['R2 SPARC', 'R3 KiDS hosts (G11a line)', 'R4 groups']
+alt       p=2 Delta_*=Delta(130) (9.402e-08): mu0 in [198.2, 0.765] -> EMPTY
+      R1 forest                          mu0 >= 19.46  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 5.915   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 0.765   pair with R1: FAILS
+      R4 groups                          mu0 >= 0.759  mu0 <= 1.38   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+alt       p=2 Delta_*=1e-7       (1.000e-07): mu0 in [198.2, 0.765] -> EMPTY
+      R1 forest                          mu0 >= 19.18  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 5.881   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 0.765   pair with R1: FAILS
+      R4 groups                          mu0 >= 0.759  mu0 <= 1.38   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+alt       p=2 Delta_*=Delta(200) (2.225e-07): mu0 in [198.2, 0.765] -> EMPTY
+      R1 forest                          mu0 >= 17.46  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 5.673   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 0.765   pair with R1: FAILS
+      R4 groups                          mu0 >= 0.759  mu0 <= 1.38   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+alt       p=3 Delta_*=Delta(130) (9.402e-08): mu0 in [198.2, 0.765] -> EMPTY
+      R1 forest                          mu0 >= 17.94  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 5.688   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 0.765   pair with R1: FAILS
+      R4 groups                          mu0 >= 0.759  mu0 <= 1.38   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+alt       p=3 Delta_*=1e-7       (1.000e-07): mu0 in [198.2, 0.765] -> EMPTY
+      R1 forest                          mu0 >= 17.79  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 5.676   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 0.765   pair with R1: FAILS
+      R4 groups                          mu0 >= 0.759  mu0 <= 1.38   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+alt       p=3 Delta_*=Delta(200) (2.225e-07): mu0 in [198.2, 0.765] -> EMPTY
+      R1 forest                          mu0 >= 17.09  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 5.625   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 0.765   pair with R1: FAILS
+      R4 groups                          mu0 >= 0.759  mu0 <= 1.38   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+alt: frozen cells non-empty 0 of 6; rows failing with R1 in every frozen cell: ['R2 SPARC', 'R3 KiDS hosts (G11a line)', 'R4 groups']
+alt: scan (p in (2, 3, 4, 6, 10, 20), 181 Delta_* in 1e-12..1e-3) non-empty points: 0 of 1086; rows failing with R1 at every scan point: ['R2 SPARC', 'R3 KiDS hosts (G11a line)', 'R4 groups']
+beside canonical: forest floor 30.0: frozen cells non-empty 0 of 6
+beside canonical: forest floor 100.0: frozen cells non-empty 0 of 6
+beside canonical: KiDS line kids_uncapped = 0.3149: frozen cells non-empty 0 of 6
+beside canonical: KiDS line kids_aest = 0.063: frozen cells non-empty 0 of 6
+beside alt: forest floor 30.0: frozen cells non-empty 0 of 6
+beside alt: forest floor 100.0: frozen cells non-empty 0 of 6
+beside alt: KiDS line kids_uncapped = 0.3149: frozen cells non-empty 0 of 6
+beside alt: KiDS line kids_aest = 0.063: frozen cells non-empty 0 of 6
+
+## Reading K
+canonical p=2 Delta_*=Delta(130) (9.402e-08): mu0 in [200.5, 1.979] -> EMPTY
+      R1 forest                          mu0 >= 19.46  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 7.388   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1.979   pair with R1: FAILS
+      R4 groups                          mu0 >= 200.5  mu0 <= 44.45   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+canonical p=2 Delta_*=1e-7       (1.000e-07): mu0 in [198.2, 1.865] -> EMPTY
+      R1 forest                          mu0 >= 19.18  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 7.352   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1.865   pair with R1: FAILS
+      R4 groups                          mu0 >= 177.3  mu0 <= 39.47   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+canonical p=2 Delta_*=Delta(200) (2.225e-07): mu0 in [198.2, 1.175] -> EMPTY
+      R1 forest                          mu0 >= 17.46  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 7.135   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1.175   pair with R1: FAILS
+      R4 groups                          mu0 >= 36.54  mu0 <= 9.179   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+canonical p=3 Delta_*=Delta(130) (9.402e-08): mu0 in [2953, 1.968] -> EMPTY
+      R1 forest                          mu0 >= 17.94  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 7.144   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1.968   pair with R1: FAILS
+      R4 groups                          mu0 >= 2953  mu0 <= 230.2   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+canonical p=3 Delta_*=1e-7       (1.000e-07): mu0 in [2455, 1.805] -> EMPTY
+      R1 forest                          mu0 >= 17.79  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 7.133   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1.805   pair with R1: FAILS
+      R4 groups                          mu0 >= 2455  mu0 <= 191.6   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+canonical p=3 Delta_*=Delta(200) (2.225e-07): mu0 in [223.6, 1.073] -> EMPTY
+      R1 forest                          mu0 >= 17.09  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 7.085   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1.073   pair with R1: FAILS
+      R4 groups                          mu0 >= 223.6  mu0 <= 18.76   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+canonical: frozen cells non-empty 0 of 6; rows failing with R1 in every frozen cell: ['R2 SPARC', 'R3 KiDS hosts (G11a line)', 'R4 groups']
+canonical: scan (p in (2, 3, 4, 6, 10, 20), 181 Delta_* in 1e-12..1e-3) non-empty points: 0 of 1086; rows failing with R1 at every scan point: ['R2 SPARC', 'R4 groups']
+alt       p=2 Delta_*=Delta(130) (9.402e-08): mu0 in [198.2, 1.67] -> EMPTY
+      R1 forest                          mu0 >= 19.46  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 5.915   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1.67   pair with R1: FAILS
+      R4 groups                          mu0 >= 166.9  mu0 <= 40.52   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+alt       p=2 Delta_*=1e-7       (1.000e-07): mu0 in [198.2, 1.565] -> EMPTY
+      R1 forest                          mu0 >= 19.18  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 5.881   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1.565   pair with R1: FAILS
+      R4 groups                          mu0 >= 147.6  mu0 <= 35.98   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+alt       p=2 Delta_*=Delta(200) (2.225e-07): mu0 in [198.2, 0.9265] -> EMPTY
+      R1 forest                          mu0 >= 17.46  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 5.673   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 0.9265   pair with R1: FAILS
+      R4 groups                          mu0 >= 30.41  mu0 <= 8.366   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+alt       p=3 Delta_*=Delta(130) (9.402e-08): mu0 in [2458, 1.749] -> EMPTY
+      R1 forest                          mu0 >= 17.94  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 5.688   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1.749   pair with R1: FAILS
+      R4 groups                          mu0 >= 2458  mu0 <= 209.8   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+alt       p=3 Delta_*=1e-7       (1.000e-07): mu0 in [2043, 1.583] -> EMPTY
+      R1 forest                          mu0 >= 17.79  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 5.676   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1.583   pair with R1: FAILS
+      R4 groups                          mu0 >= 2043  mu0 <= 174.6   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+alt       p=3 Delta_*=Delta(200) (2.225e-07): mu0 in [198.2, 0.8392] -> EMPTY
+      R1 forest                          mu0 >= 17.09  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 5.625   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 0.8392   pair with R1: FAILS
+      R4 groups                          mu0 >= 186.1  mu0 <= 17.1   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 6220   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.417e+05   pair with R1: PASSES
+alt: frozen cells non-empty 0 of 6; rows failing with R1 in every frozen cell: ['R2 SPARC', 'R3 KiDS hosts (G11a line)', 'R4 groups']
+alt: scan (p in (2, 3, 4, 6, 10, 20), 181 Delta_* in 1e-12..1e-3) non-empty points: 0 of 1086; rows failing with R1 at every scan point: ['R2 SPARC', 'R4 groups']
+
+## Reading C
+canonical p=2 Delta_*=Delta(130) (9.402e-08): mu0 in [7740, 6.602] -> EMPTY
+      R1 forest                          mu0 >= 7740  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 46.74   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 6.602   pair with R1: FAILS
+      R4 groups                          mu0 >= 414.7  mu0 <= 9.995   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 2.972e+05   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 6.772e+06   pair with R1: PASSES
+canonical p=2 Delta_*=1e-7       (1.000e-07): mu0 in [6844, 5.952] -> EMPTY
+      R1 forest                          mu0 >= 6844  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 42.14   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 5.952   pair with R1: FAILS
+      R4 groups                          mu0 >= 366.7  mu0 <= 9.011   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 2.635e+05   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 6.002e+06   pair with R1: PASSES
+canonical p=2 Delta_*=Delta(200) (2.225e-07): mu0 in [1396, 2] -> EMPTY
+      R1 forest                          mu0 >= 1396  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 14.16   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 2   pair with R1: FAILS
+      R4 groups                          mu0 >= 74.78  mu0 <= 3.028   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 5.817e+04   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.325e+06   pair with R1: PASSES
+canonical p=3 Delta_*=Delta(130) (9.402e-08): mu0 in [1.645e+05, 14.26] -> EMPTY
+      R1 forest                          mu0 >= 1.645e+05  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 101   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 14.26   pair with R1: FAILS
+      R4 groups                          mu0 >= 8816  mu0 <= 21.59   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 1.997e+06   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 4.549e+07   pair with R1: PASSES
+canonical p=3 Delta_*=1e-7       (1.000e-07): mu0 in [1.367e+05, 12.02] -> EMPTY
+      R1 forest                          mu0 >= 1.367e+05  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 85.1   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 12.02   pair with R1: FAILS
+      R4 groups                          mu0 >= 7327  mu0 <= 18.2   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 1.661e+06   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 3.783e+07   pair with R1: PASSES
+canonical p=3 Delta_*=Delta(200) (2.225e-07): mu0 in [1.242e+04, 2] -> EMPTY
+      R1 forest                          mu0 >= 1.242e+04  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 14.16   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 2   pair with R1: FAILS
+      R4 groups                          mu0 >= 665.8  mu0 <= 3.028   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 1.564e+05   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 3.562e+06   pair with R1: PASSES
+canonical: frozen cells non-empty 0 of 6; rows failing with R1 in every frozen cell: ['R2 SPARC', 'R3 KiDS hosts (G11a line)', 'R4 groups']
+canonical: scan (p in (2, 3, 4, 6, 10, 20), 181 Delta_* in 1e-12..1e-3) non-empty points: 0 of 1086; rows failing with R1 at every scan point: ['R2 SPARC', 'R3 KiDS hosts (G11a line)', 'R4 groups']
+alt       p=2 Delta_*=Delta(130) (9.402e-08): mu0 in [7740, 5.051] -> EMPTY
+      R1 forest                          mu0 >= 7740  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 37.1   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 5.051   pair with R1: FAILS
+      R4 groups                          mu0 >= 345.2  mu0 <= 9.111   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 2.972e+05   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 6.772e+06   pair with R1: PASSES
+alt       p=2 Delta_*=1e-7       (1.000e-07): mu0 in [6844, 4.553] -> EMPTY
+      R1 forest                          mu0 >= 6844  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 33.45   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 4.553   pair with R1: FAILS
+      R4 groups                          mu0 >= 305.2  mu0 <= 8.214   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 2.635e+05   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 6.002e+06   pair with R1: PASSES
+alt       p=2 Delta_*=Delta(200) (2.225e-07): mu0 in [1396, 1.53] -> EMPTY
+      R1 forest                          mu0 >= 1396  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 11.24   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1.53   pair with R1: FAILS
+      R4 groups                          mu0 >= 62.24  mu0 <= 2.76   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 5.817e+04   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 1.325e+06   pair with R1: PASSES
+alt       p=3 Delta_*=Delta(130) (9.402e-08): mu0 in [1.645e+05, 10.91] -> EMPTY
+      R1 forest                          mu0 >= 1.645e+05  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 80.14   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 10.91   pair with R1: FAILS
+      R4 groups                          mu0 >= 7337  mu0 <= 19.68   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 1.997e+06   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 4.549e+07   pair with R1: PASSES
+alt       p=3 Delta_*=1e-7       (1.000e-07): mu0 in [1.367e+05, 9.195] -> EMPTY
+      R1 forest                          mu0 >= 1.367e+05  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 67.55   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 9.195   pair with R1: FAILS
+      R4 groups                          mu0 >= 6098  mu0 <= 16.59   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 1.661e+06   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 3.783e+07   pair with R1: PASSES
+alt       p=3 Delta_*=Delta(200) (2.225e-07): mu0 in [1.242e+04, 1.53] -> EMPTY
+      R1 forest                          mu0 >= 1.242e+04  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2 SPARC                           mu0 >= 0  mu0 <= 11.24   pair with R1: FAILS
+      R3 KiDS hosts (G11a line)          mu0 >= 0  mu0 <= 1.53   pair with R1: FAILS
+      R4 groups                          mu0 >= 554.1  mu0 <= 2.76   pair with R1: FAILS
+      R6 Solar System                    mu0 >= 0  mu0 <= 1.564e+05   pair with R1: PASSES
+      R6 Mars                            mu0 >= 0  mu0 <= 3.562e+06   pair with R1: PASSES
+alt: frozen cells non-empty 0 of 6; rows failing with R1 in every frozen cell: ['R2 SPARC', 'R3 KiDS hosts (G11a line)', 'R4 groups']
+alt: scan (p in (2, 3, 4, 6, 10, 20), 181 Delta_* in 1e-12..1e-3) non-empty points: 0 of 1086; rows failing with R1 at every scan point: ['R2 SPARC', 'R3 KiDS hosts (G11a line)', 'R4 groups']
+
+## Reading B
+canonical p=2 Delta_*=Delta(130) (9.402e-08): mu0 in [5821, 90.63] -> EMPTY
+      R1 forest                          mu0 >= 19.46  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2' galaxies (brief: stiff >= 198) mu0 >= 5821  mu0 <= inf   pair with R1: PASSES
+      R3' KiDS wells (brief: 400-1200)   mu0 >= 0  mu0 <= 90.63   pair with R1: PASSES
+canonical p=2 Delta_*=1e-7       (1.000e-07): mu0 in [5168, 80.23] -> EMPTY
+      R1 forest                          mu0 >= 19.18  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2' galaxies (brief: stiff >= 198) mu0 >= 5168  mu0 <= inf   pair with R1: PASSES
+      R3' KiDS wells (brief: 400-1200)   mu0 >= 0  mu0 <= 80.23   pair with R1: PASSES
+canonical p=2 Delta_*=Delta(200) (2.225e-07): mu0 in [1202, 17] -> EMPTY
+      R1 forest                          mu0 >= 17.46  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2' galaxies (brief: stiff >= 198) mu0 >= 1202  mu0 <= inf   pair with R1: PASSES
+      R3' KiDS wells (brief: 400-1200)   mu0 >= 0  mu0 <= 17   pair with R1: FAILS
+canonical p=3 Delta_*=Delta(130) (9.402e-08): mu0 in [3.014e+04, 849.6] -> EMPTY
+      R1 forest                          mu0 >= 17.94  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2' galaxies (brief: stiff >= 198) mu0 >= 3.014e+04  mu0 <= inf   pair with R1: PASSES
+      R3' KiDS wells (brief: 400-1200)   mu0 >= 0  mu0 <= 849.6   pair with R1: PASSES
+canonical p=3 Delta_*=1e-7       (1.000e-07): mu0 in [2.508e+04, 706.3] -> EMPTY
+      R1 forest                          mu0 >= 17.79  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2' galaxies (brief: stiff >= 198) mu0 >= 2.508e+04  mu0 <= inf   pair with R1: PASSES
+      R3' KiDS wells (brief: 400-1200)   mu0 >= 0  mu0 <= 706.3   pair with R1: PASSES
+canonical p=3 Delta_*=Delta(200) (2.225e-07): mu0 in [2456, 65] -> EMPTY
+      R1 forest                          mu0 >= 17.09  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2' galaxies (brief: stiff >= 198) mu0 >= 2456  mu0 <= inf   pair with R1: PASSES
+      R3' KiDS wells (brief: 400-1200)   mu0 >= 0  mu0 <= 65   pair with R1: PASSES
+canonical: frozen cells non-empty 0 of 6; rows failing with R1 in every frozen cell: []
+canonical: scan (p in (2, 3, 4, 6, 10, 20), 181 Delta_* in 1e-12..1e-3) non-empty points: 231 of 1086; rows failing with R1 at every scan point: []
+      first non-empty scan points: [(10, '1.000e-12', '1.96e+59', '3.12e+59'), (10, '1.122e-12', '6.21e+58', '9.87e+58'), (10, '1.259e-12', '1.96e+58', '3.12e+58'), (10, '1.413e-12', '6.21e+57', '9.87e+57'), (10, '1.585e-12', '1.96e+57', '3.12e+57')]
+alt       p=2 Delta_*=Delta(130) (9.402e-08): mu0 in [5820, 69.33] -> EMPTY
+      R1 forest                          mu0 >= 19.46  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2' galaxies (brief: stiff >= 198) mu0 >= 5820  mu0 <= inf   pair with R1: PASSES
+      R3' KiDS wells (brief: 400-1200)   mu0 >= 0  mu0 <= 69.33   pair with R1: PASSES
+alt       p=2 Delta_*=1e-7       (1.000e-07): mu0 in [5168, 61.38] -> EMPTY
+      R1 forest                          mu0 >= 19.18  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2' galaxies (brief: stiff >= 198) mu0 >= 5168  mu0 <= inf   pair with R1: PASSES
+      R3' KiDS wells (brief: 400-1200)   mu0 >= 0  mu0 <= 61.38   pair with R1: PASSES
+alt       p=2 Delta_*=Delta(200) (2.225e-07): mu0 in [1202, 13.01] -> EMPTY
+      R1 forest                          mu0 >= 17.46  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2' galaxies (brief: stiff >= 198) mu0 >= 1202  mu0 <= inf   pair with R1: PASSES
+      R3' KiDS wells (brief: 400-1200)   mu0 >= 0  mu0 <= 13.01   pair with R1: FAILS
+alt       p=3 Delta_*=Delta(130) (9.402e-08): mu0 in [3.014e+04, 649.9] -> EMPTY
+      R1 forest                          mu0 >= 17.94  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2' galaxies (brief: stiff >= 198) mu0 >= 3.014e+04  mu0 <= inf   pair with R1: PASSES
+      R3' KiDS wells (brief: 400-1200)   mu0 >= 0  mu0 <= 649.9   pair with R1: PASSES
+alt       p=3 Delta_*=1e-7       (1.000e-07): mu0 in [2.508e+04, 540.3] -> EMPTY
+      R1 forest                          mu0 >= 17.79  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2' galaxies (brief: stiff >= 198) mu0 >= 2.508e+04  mu0 <= inf   pair with R1: PASSES
+      R3' KiDS wells (brief: 400-1200)   mu0 >= 0  mu0 <= 540.3   pair with R1: PASSES
+alt       p=3 Delta_*=Delta(200) (2.225e-07): mu0 in [2456, 49.73] -> EMPTY
+      R1 forest                          mu0 >= 17.09  mu0 <= inf
+      R0 z3400                           mu0 >= 198.2  mu0 <= inf   pair with R1: PASSES
+      R2' galaxies (brief: stiff >= 198) mu0 >= 2456  mu0 <= inf   pair with R1: PASSES
+      R3' KiDS wells (brief: 400-1200)   mu0 >= 0  mu0 <= 49.73   pair with R1: PASSES
+alt: frozen cells non-empty 0 of 6; rows failing with R1 in every frozen cell: []
+alt: scan (p in (2, 3, 4, 6, 10, 20), 181 Delta_* in 1e-12..1e-3) non-empty points: 230 of 1086; rows failing with R1 at every scan point: []
+      first non-empty scan points: [(10, '1.000e-12', '1.96e+59', '2.39e+59'), (10, '1.122e-12', '6.21e+58', '7.55e+58'), (10, '1.259e-12', '1.96e+58', '2.39e+58'), (10, '1.413e-12', '6.21e+57', '7.55e+57'), (10, '1.585e-12', '1.96e+57', '2.39e+57')]
+
+## Reading K1
+canonical p=2 Delta_*=Delta(130) (9.402e-08): mu0 in [19.46, 90.63] -> NON-EMPTY
+      R1 forest                          mu0 >= 19.46  mu0 <= inf
+      planted soft row 400-1200          mu0 >= 0  mu0 <= 90.63   pair with R1: PASSES
+canonical p=2 Delta_*=1e-7       (1.000e-07): mu0 in [19.18, 80.23] -> NON-EMPTY
+      R1 forest                          mu0 >= 19.18  mu0 <= inf
+      planted soft row 400-1200          mu0 >= 0  mu0 <= 80.23   pair with R1: PASSES
+canonical p=2 Delta_*=Delta(200) (2.225e-07): mu0 in [17.46, 17] -> EMPTY
+      R1 forest                          mu0 >= 17.46  mu0 <= inf
+      planted soft row 400-1200          mu0 >= 0  mu0 <= 17   pair with R1: FAILS
+canonical p=3 Delta_*=Delta(130) (9.402e-08): mu0 in [17.94, 849.6] -> NON-EMPTY
+      R1 forest                          mu0 >= 17.94  mu0 <= inf
+      planted soft row 400-1200          mu0 >= 0  mu0 <= 849.6   pair with R1: PASSES
+canonical p=3 Delta_*=1e-7       (1.000e-07): mu0 in [17.79, 706.3] -> NON-EMPTY
+      R1 forest                          mu0 >= 17.79  mu0 <= inf
+      planted soft row 400-1200          mu0 >= 0  mu0 <= 706.3   pair with R1: PASSES
+canonical p=3 Delta_*=Delta(200) (2.225e-07): mu0 in [17.09, 65] -> NON-EMPTY
+      R1 forest                          mu0 >= 17.09  mu0 <= inf
+      planted soft row 400-1200          mu0 >= 0  mu0 <= 65   pair with R1: PASSES
+canonical: frozen cells non-empty 5 of 6; rows failing with R1 in every frozen cell: []
+canonical: scan (p in (2, 3, 4, 6, 10, 20), 181 Delta_* in 1e-12..1e-3) non-empty points: 681 of 1086; rows failing with R1 at every scan point: []
+      first non-empty scan points: [(2, '1.000e-12', '2.16e+10', '7.92e+11'), (2, '1.122e-12', '1.71e+10', '6.29e+11'), (2, '1.259e-12', '1.36e+10', '5e+11'), (2, '1.413e-12', '1.08e+10', '3.97e+11'), (2, '1.585e-12', '8.59e+09', '3.15e+11')]
+alt       p=2 Delta_*=Delta(130) (9.402e-08): mu0 in [19.46, 90.63] -> NON-EMPTY
+      R1 forest                          mu0 >= 19.46  mu0 <= inf
+      planted soft row 400-1200          mu0 >= 0  mu0 <= 90.63   pair with R1: PASSES
+alt       p=2 Delta_*=1e-7       (1.000e-07): mu0 in [19.18, 80.23] -> NON-EMPTY
+      R1 forest                          mu0 >= 19.18  mu0 <= inf
+      planted soft row 400-1200          mu0 >= 0  mu0 <= 80.23   pair with R1: PASSES
+alt       p=2 Delta_*=Delta(200) (2.225e-07): mu0 in [17.46, 17] -> EMPTY
+      R1 forest                          mu0 >= 17.46  mu0 <= inf
+      planted soft row 400-1200          mu0 >= 0  mu0 <= 17   pair with R1: FAILS
+alt       p=3 Delta_*=Delta(130) (9.402e-08): mu0 in [17.94, 849.6] -> NON-EMPTY
+      R1 forest                          mu0 >= 17.94  mu0 <= inf
+      planted soft row 400-1200          mu0 >= 0  mu0 <= 849.6   pair with R1: PASSES
+alt       p=3 Delta_*=1e-7       (1.000e-07): mu0 in [17.79, 706.3] -> NON-EMPTY
+      R1 forest                          mu0 >= 17.79  mu0 <= inf
+      planted soft row 400-1200          mu0 >= 0  mu0 <= 706.3   pair with R1: PASSES
+alt       p=3 Delta_*=Delta(200) (2.225e-07): mu0 in [17.09, 65] -> NON-EMPTY
+      R1 forest                          mu0 >= 17.09  mu0 <= inf
+      planted soft row 400-1200          mu0 >= 0  mu0 <= 65   pair with R1: PASSES
+alt: frozen cells non-empty 5 of 6; rows failing with R1 in every frozen cell: []
+alt: scan (p in (2, 3, 4, 6, 10, 20), 181 Delta_* in 1e-12..1e-3) non-empty points: 681 of 1086; rows failing with R1 at every scan point: []
+      first non-empty scan points: [(2, '1.000e-12', '2.16e+10', '7.92e+11'), (2, '1.122e-12', '1.71e+10', '6.29e+11'), (2, '1.259e-12', '1.36e+10', '5e+11'), (2, '1.413e-12', '1.08e+10', '3.97e+11'), (2, '1.585e-12', '8.59e+09', '3.15e+11')]
+
+## L3 (any antitone S): pairs whose hypothesis holds, reading H
+canonical: R2 SPARC                       Delta_soft 1.961e-08 <= Delta_stiff(R1) 3.560e-08: True; bound 7.08 < 17.02: True -> L3 APPLIES (no mu0 for ANY antitone S)
+canonical: R3 KiDS hosts (G11a line)      Delta_soft 0.000e+00 <= Delta_stiff(R1) 3.560e-08: True; bound 1.0 < 17.02: True -> L3 APPLIES (no mu0 for ANY antitone S)
+canonical: R4 groups                      Delta_soft 0.000e+00 <= Delta_stiff(R1) 3.560e-08: True; bound 1.514 < 17.02: True -> L3 APPLIES (no mu0 for ANY antitone S)
+canonical: R6 Solar System                Delta_soft 0.000e+00 <= Delta_stiff(R1) 3.560e-08: True; bound 6220.0 < 17.02: False -> L3 does not apply
+canonical: R6 Mars                        Delta_soft 0.000e+00 <= Delta_stiff(R1) 3.560e-08: True; bound 141700.0 < 17.02: False -> L3 does not apply
+alt: R2 SPARC                       Delta_soft 2.156e-08 <= Delta_stiff(R1) 3.560e-08: True; bound 5.62 < 17.02: True -> L3 APPLIES (no mu0 for ANY antitone S)
+alt: R3 KiDS hosts (G11a line)      Delta_soft 0.000e+00 <= Delta_stiff(R1) 3.560e-08: True; bound 0.765 < 17.02: True -> L3 APPLIES (no mu0 for ANY antitone S)
+alt: R4 groups                      Delta_soft 0.000e+00 <= Delta_stiff(R1) 3.560e-08: True; bound 1.38 < 17.02: True -> L3 APPLIES (no mu0 for ANY antitone S)
+alt: R6 Solar System                Delta_soft 0.000e+00 <= Delta_stiff(R1) 3.560e-08: True; bound 6220.0 < 17.02: False -> L3 does not apply
+alt: R6 Mars                        Delta_soft 0.000e+00 <= Delta_stiff(R1) 3.560e-08: True; bound 141700.0 < 17.02: False -> L3 does not apply
+K canonical: R2 SPARC                       v_soft_min 59.4 vs 80 -> L3 APPLIES
+K canonical: R3 KiDS hosts (G11a line)      v_soft_min 129.3 vs 80 -> L3 does not apply
+K canonical: R4 groups                      v_soft_min 300.0 vs 80 -> L3 does not apply
+K canonical: R6 Solar System                v_soft_min 0.0 vs 80 -> L3 does not apply
+K canonical: R6 Mars                        v_soft_min 0.0 vs 80 -> L3 does not apply
+K alt: R2 SPARC                       v_soft_min 62.2 vs 80 -> L3 APPLIES
+K alt: R3 KiDS hosts (G11a line)      v_soft_min 135.6 vs 80 -> L3 does not apply
+K alt: R4 groups                      v_soft_min 300.0 vs 80 -> L3 does not apply
+K alt: R6 Solar System                v_soft_min 0.0 vs 80 -> L3 does not apply
+K alt: R6 Mars                        v_soft_min 0.0 vs 80 -> L3 does not apply
+
+## Health, decoupling limit (Hessian from stv1_sympy.json; geometric units G = c = 1, K = 4 pi)
+canonical p=2 Delta_*=Delta(130) SPARC 1e9 at v_c 59.4, rho_b 4.20e-28, q 3.922e-08, mu0 19.46/Mpc: eigs/rho_b = -9.528e+02 .. +9.725e+10; transverse inertia/rho_b = -3.169e+02 -> GHOST
+canonical p=2 Delta_*=1e-7       SPARC 1e9 at v_c 59.4, rho_b 4.20e-28, q 3.922e-08, mu0 19.18/Mpc: eigs/rho_b = -8.258e+02 .. +9.490e+10; transverse inertia/rho_b = -2.746e+02 -> GHOST
+canonical p=2 Delta_*=Delta(200) SPARC 1e9 at v_c 59.4, rho_b 4.20e-28, q 3.922e-08, mu0 17.46/Mpc: eigs/rho_b = -1.459e+02 .. +8.102e+10; transverse inertia/rho_b = -4.796e+01 -> GHOST
+canonical p=3 Delta_*=Delta(130) SPARC 1e9 at v_c 59.4, rho_b 4.20e-28, q 3.922e-08, mu0 17.94/Mpc: eigs/rho_b = -4.512e+02 .. +8.551e+10; transverse inertia/rho_b = -8.943e+01 -> GHOST
+canonical p=3 Delta_*=1e-7       SPARC 1e9 at v_c 59.4, rho_b 4.20e-28, q 3.922e-08, mu0 17.79/Mpc: eigs/rho_b = -3.694e+02 .. +8.415e+10; transverse inertia/rho_b = -7.308e+01 -> GHOST
+canonical p=3 Delta_*=Delta(200) SPARC 1e9 at v_c 59.4, rho_b 4.20e-28, q 3.922e-08, mu0 17.09/Mpc: eigs/rho_b = -3.045e+01 .. +7.821e+10; transverse inertia/rho_b = -5.290e+00 -> GHOST
+beside canonical p=2 Delta_*=1e-7 forest v 80, rho_b 1.134e-27, q 1.481e-09: min eig/rho_b +3.265e-01
+beside canonical p=3 Delta_*=1e-7 forest v 80, rho_b 1.134e-27, q 1.721e-09: min eig/rho_b +1.901e-01
+alt       p=2 Delta_*=Delta(130) SPARC 1e9 at v_c 62.2, rho_b 4.20e-28, q 4.311e-08, mu0 19.46/Mpc: eigs/rho_b = -1.244e+03 .. +9.642e+10; transverse inertia/rho_b = -4.142e+02 -> GHOST
+alt       p=2 Delta_*=1e-7       SPARC 1e9 at v_c 62.2, rho_b 4.20e-28, q 4.311e-08, mu0 19.18/Mpc: eigs/rho_b = -1.081e+03 .. +9.418e+10; transverse inertia/rho_b = -3.595e+02 -> GHOST
+alt       p=2 Delta_*=Delta(200) SPARC 1e9 at v_c 62.2, rho_b 4.20e-28, q 4.311e-08, mu0 17.46/Mpc: eigs/rho_b = -1.935e+02 .. +8.089e+10; transverse inertia/rho_b = -6.383e+01 -> GHOST
+alt       p=3 Delta_*=Delta(130) SPARC 1e9 at v_c 62.2, rho_b 4.20e-28, q 4.311e-08, mu0 17.94/Mpc: eigs/rho_b = -6.555e+02 .. +8.526e+10; transverse inertia/rho_b = -1.303e+02 -> GHOST
+alt       p=3 Delta_*=1e-7       SPARC 1e9 at v_c 62.2, rho_b 4.20e-28, q 4.311e-08, mu0 17.79/Mpc: eigs/rho_b = -5.373e+02 .. +8.395e+10; transverse inertia/rho_b = -1.067e+02 -> GHOST
+alt       p=3 Delta_*=Delta(200) SPARC 1e9 at v_c 62.2, rho_b 4.20e-28, q 4.311e-08, mu0 17.09/Mpc: eigs/rho_b = -4.491e+01 .. +7.819e+10; transverse inertia/rho_b = -8.183e+00 -> GHOST
+beside alt p=2 Delta_*=1e-7 forest v 80, rho_b 1.134e-27, q 1.481e-09: min eig/rho_b +3.265e-01
+beside alt p=3 Delta_*=1e-7 forest v 80, rho_b 1.134e-27, q 1.721e-09: min eig/rho_b +1.901e-01
+
+## PF1 alpha1_eff = mu0^2 r^2 max|dS/dDelta| over the span (r = 2e9 m pulsar binary; alpha2 at r = 6.957e8 m)
+reading H, mu0 2.512e+04/Mpc: alpha1_eff max 7.410e-12 (bound 3.3e-5: PASSES); alpha2_eff max 8.966e-13 (bound 1.6e-9: PASSES)
+reading H, mu0 1.417e+05/Mpc: alpha1_eff max 2.358e-10 (bound 3.3e-5: PASSES); alpha2_eff max 2.853e-11 (bound 1.6e-9: PASSES)
+reading C, mu0 2.512e+04/Mpc: alpha1_eff max 7.873e-13 (bound 3.3e-5: PASSES); alpha2_eff max 9.526e-14 (bound 1.6e-9: PASSES)
+reading C, mu0 1.417e+05/Mpc: alpha1_eff max 2.505e-11 (bound 3.3e-5: PASSES); alpha2_eff max 3.031e-12 (bound 1.6e-9: PASSES)
+
+K1 (known PASS, the proposal's own picture): non-empty frozen cells canonical 5, alt 5 -> PASS
+WORD (reading H): VELOCITY KEY FAILS (R2 SPARC, R3 KiDS hosts (G11a line), R4 groups) FOR EVERY Delta_*, p (scan)
