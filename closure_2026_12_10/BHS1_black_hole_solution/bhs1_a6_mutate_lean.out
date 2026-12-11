@@ -1,0 +1,60 @@
+BHS1_A6_MUTATE.lean:36:2: error: ring failed, ring expressions not equal
+G E : M4
+hd : det4 G < 0
+h0 : lineM G E 0 = G
+hpos : 0 < -det4 G
+hq : -det4 (lineM G E 0) ≠ 0
+hd' : det4 G ≠ 0
+sc : ℝ := ⋯
+hn : HasDerivAt (fun ε => -det4 (lineM G E ε)) (-sc) 0
+hs' : HasDerivAt (fun ε => √(-det4 (lineM G E ε))) (-sc / (2 * √(-det4 (lineM G E 0)))) 0
+h1 :
+  HasDerivAt (fun ε => (√(-det4 (lineM G E ε)))⁻¹) (-(-sc / (2 * √(-det4 (lineM G E 0)))) / √(-det4 (lineM G E 0)) ^ 2)
+    0
+key : ∑ m, ∑ n, gl G n m * E m n = sc / det4 G
+q : ℝ := ⋯
+hs : q ≠ 0
+hsq : q ^ 2 = -det4 G
+hdq : det4 G = -q ^ 2
+hq0 : q ≠ 0
+⊢ sc = -sc
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+BHS1_A6_MUTATE.lean:43:86: error: unsolved goals
+mu gam K : ℝ
+W F : ℝ → ℝ
+dF0 : ℝ
+hW : HasDerivAt W 0 0
+hF : HasDerivAt F dF0 0
+j : Jet
+hP : j.P = 0
+hdP : j.dP = 0
+c : Fin 4
+hfun :
+  ∀ (ε : ℝ),
+    Ldens mu gam K W F (jP j c ε) =
+      Sg j.G *
+        (mu ^ 2 * (Qf j.G j.T1 - 1) ^ 2 / (2 * K) + ε * ∑ b, j.G c b * j.A b - W (K * √(ε ^ 2 * j.G c c)) -
+            gam * F (ε * piC j c) +
+          j.lam * (ε * j.nu c))
+hFc : HasDerivAt (fun ε => F (ε * piC j c)) (dF0 * (1 * piC j c)) 0
+h :
+  HasDerivAt
+    (fun y =>
+      Sg j.G *
+        (((((fun x => mu ^ 2 * (Qf j.G j.T1 - 1) ^ 2 / (2 * K)) + fun y => y * ∑ b, j.G c b * j.A b) - fun ε =>
+                W (K * √(ε ^ 2 * j.G c c))) -
+              fun y => gam * F (y * piC j c)) +
+            fun y => j.lam * (y * j.nu c))
+          y)
+    (Sg j.G * (0 + 1 * ∑ b, j.G c b * j.A b - 0 - gam * (dF0 * (1 * piC j c)) + j.lam * (1 * j.nu c))) 0
+⊢ Sg j.G * ∑ x, j.G c x * j.A x + (Sg j.G * ∑ x, j.G c x * j.A x) * gam * dF0 +
+        Sg j.G * gam * dF0 * ∑ x, ∑ x_1, j.G x x_1 * j.Gm c x x_1 +
+      Sg j.G * j.lam * j.nu c =
+    Sg j.G * ∑ x, j.G c x * j.A x - (Sg j.G * ∑ x, j.G c x * j.A x) * gam * dF0 -
+        Sg j.G * gam * dF0 * ∑ x, ∑ x_1, j.G x x_1 * j.Gm c x x_1 +
+      Sg j.G * j.lam * j.nu c

@@ -134,3 +134,18 @@
   - The Lean domain is r in US (r > 0, 0 < f < 1) and sin theta != 0. That is the frozen domain; it includes
     sin theta < 0, a harmless superset of the usual chart.
   - sqrt(-g) is written r^2 |sin theta| in ET and Pi; both vanish identically there, so the factor does not matter.
+- **D41 (A6 integration by parts).**
+  - The frozen text asks for the dropped total derivatives to be written explicitly. They are written in the module
+    header of `BHS1/Variations.lean` and in RESULT_A6, not as Lean terms.
+  - Lean does not prove the integration-by-parts identity, i.e. that the variation of the integral equals the EL
+    operator plus those divergences. The EL operators `ELg`, `ELT`, `ELP`, `ELlam` are defined by the standard
+    formula E - d_c E_c + d_a d_b E_ab, with every E a Lean `deriv` of the explicit density.
+- **D42 (A6 W kink).**
+  - A5 carried W(K|P|) through a direction field e (D39). A6 instead proves `W_abs`: eps -> W(k|eps|) has derivative
+    0 at 0 when W'(0) = 0. The P variation is then a true derivative.
+  - K0 uses W = w0 + w2 x^2, written without the kink (|P|^2 is smooth).
+- **D43 (A6 memory).** Maximum RSS 6.51 GB (above the frozen 6 GB, as D37); peak memory footprint 326 MB.
+- **D44 (A6 clock variation form).**
+  - Lean states the clock variation with (G_mn + G_nm)/2 T_n and does not assume G symmetric. For symmetric G this
+    is the frozen G^mn T_n; K0 uses symmetric G.
+  - The A6 chart domain is sin theta > 0 (frozen); A5's D was sin theta != 0.
