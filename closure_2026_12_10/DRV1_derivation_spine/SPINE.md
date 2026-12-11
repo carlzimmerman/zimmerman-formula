@@ -223,7 +223,7 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 |---|---|---|---|
 | S1 | **PROVED** | DRV1/FormB, DRV1/Spine, DRV1/Background |  |
 | S2a | **PROVED** | DRV1/Law |  |
-| S2b | **OPEN** (A11, narrowed) | ELV1, ELV1.D3, DRV1/Spine, SOB1/Direct, Diag, Box, Space, Pointwise, Functional, Link, Complete, Bases, TestMem, Poisson, PoissonC2, Lattice, H1c, Flux, DQ, NirBase, Nirenberg, NirBound, H2loc | (SOB1 + A1 + A2) continuum AQUAL on boxes PROVED: exactly one minimiser in H^1_0(Q) for every box (`SOB1.Box.aqual_existsUnique`), weak EL (`aqual_weak_EL`), Poincare, Rellich, `test_mem_H10`; off field nulls (|grad u| >= delta, R3-H assumed) the minimiser is H^2_loc and solves the field equation a.e. (`formB_strong_EL_ae`); R-C1 closed for the linear (Newtonian) flux (`poisson_C2_of_sobolev`). (A14, SOB1 A3 applied) R3-H DISCHARGED for the a.e. strong form given rho in H^1_0(Q) (`SOB1.Box.formB_strong_EL_ae_data`, co-coercive flux, nulls included); on boxes the minimiser has a C^1 representative on interior sets MODULO Lieberman 1991 Thm 1.7, carried as the Prop `SOB1.Box.LiebermanC1` (`formB_C1_of_lieberman`, `formB_classical_modulo_lieberman`; structure conditions proved, `formB_lieberman_structure`), data rho in H^1_0 and essentially bounded. Residual: domains other than boxes (R^3 included); on boxes, Lieberman's theorem itself. These are mathematical residuals, not postulates, so the row stays OPEN under A9 (A20, SOB1 A6: on R^3, uniqueness PROVED as a sub-statement, outside the counts, for C^1 weak solutions whose difference -> 0 at infinity with abs(w) abs(flux difference) <= K abs(x)^-(2+eps) (`SOB1.R3U.unique_R3`, `formB_unique_R3`); existence is the Prop `ExistsR3` (not proved, not an axiom, not a named classical theorem), so `existsUnique_modulo` is an implication; C^1 on R^3 assumed (SOB1 D25) and the decay orders of `InClass` chosen by heuristic (SOB1 D26); A14's word does not apply to S2b on R^3) |
+| S2b | **OPEN** (A11, narrowed) | ELV1, ELV1.D3, DRV1/Spine, SOB1/Direct, Diag, Box, Space, Pointwise, Functional, Link, Complete, Bases, TestMem, Poisson, PoissonC2, Lattice, H1c, Flux, DQ, NirBase, Nirenberg, NirBound, H2loc, Renorm, Exhaust | (SOB1 + A1 + A2) continuum AQUAL on boxes PROVED: exactly one minimiser in H^1_0(Q) for every box (`SOB1.Box.aqual_existsUnique`), weak EL (`aqual_weak_EL`), Poincare, Rellich, `test_mem_H10`; off field nulls (|grad u| >= delta, R3-H assumed) the minimiser is H^2_loc and solves the field equation a.e. (`formB_strong_EL_ae`); R-C1 closed for the linear (Newtonian) flux (`poisson_C2_of_sobolev`). (A14, SOB1 A3 applied) R3-H DISCHARGED for the a.e. strong form given rho in H^1_0(Q) (`SOB1.Box.formB_strong_EL_ae_data`, co-coercive flux, nulls included); on boxes the minimiser has a C^1 representative on interior sets MODULO Lieberman 1991 Thm 1.7, carried as the Prop `SOB1.Box.LiebermanC1` (`formB_C1_of_lieberman`, `formB_classical_modulo_lieberman`; structure conditions proved, `formB_lieberman_structure`), data rho in H^1_0 and essentially bounded. Residual: domains other than boxes (R^3 included); on boxes, Lieberman's theorem itself. These are mathematical residuals, not postulates, so the row stays OPEN under A9 (A20, SOB1 A6: on R^3, uniqueness PROVED as a sub-statement, outside the counts, for C^1 weak solutions whose difference -> 0 at infinity with abs(w) abs(flux difference) <= K abs(x)^-(2+eps) (`SOB1.R3U.unique_R3`, `formB_unique_R3`); existence is the Prop `ExistsR3` (not proved, not an axiom, not a named classical theorem), so `existsUnique_modulo` is an implication; C^1 on R^3 assumed (SOB1 D25) and the decay orders of `InClass` chosen by heuristic (SOB1 D26); A14's word does not apply to S2b on R^3) (A22, SOB1 A7 / A8: existence on R^3 OPEN. Proved as sub-statements, outside the counts: form B's renormalised operator is coercive pointwise with modulus (1/2) min((|grad Phi_0| + |grad v|)/(8 a0), 1/2) |grad v|^2, cubic at small gradient and quadratic at large (`SOB1.RN.radial_identity`, `formB_lower`, `formB_quadratic`, `formB_no_cubic`); the l = 0 Hardy inequality and the S^2 gap (`hardy_1d`, `sphere_gap`, `coercive_integral`); the box problems with background grad Phi_0 (`SOB1.EX.box_step`), the l = 0 uniform bound independent of the box (`uniform_bound_radial`), Minty's trick and the shifted flux's co-coercivity and strict monotonicity (`minty_trick`, `shift_coco`, `shift_strict`). Neon N1 CONFIRMED (1/4), N2 REFUTED for form B (the space is form B's Orlicz-Sobolev space, not |grad u|^3), N3 REFUTED at the origin. Open: the function space W (reflexive, modulo constants) with the operator and the source bound, then Browder-Minty (Zeidler II/B Thm 26.A, UNREAD); or, on the exhaustion route, the 3-D uniform bound (spherical-harmonic decomposition), the H^1_loc glue (H^1(Q) without a boundary condition, restriction and cutoff maps), and the pointwise deep-MOND decay that puts the limit in A6's uniqueness class. A14's word does not apply: more than one named theorem is missing) |
 | S2c | **PROVED** | DRV1/Field |  |
 | S3 | **PROVED** | DRV1/Law |  |
 | S4 | **PROVED** | DRV1/Law, DRV1/Field, DRV1/Spine, ELV1 |  |
@@ -245,17 +245,17 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 | S12a | **PROVED** | DRV1/Solar |  |
 | S12b | **POSTULATE (P14, restated in A11; its number L* FITTED)**; flag RESOLVED by Carl's decision (2026-12-10): P14 stays POSTULATE as A9's words grade it; SKY1's PROVED (PARTIAL) relabel is not applied (`CARLS_DECISION_2026-12-10_P14_STAYS_POSTULATE.md`) | DRV1/Solar, DRV1/Rules, SKY1, BHS1 (Join, Motion) | graded by A9's rule in A11: (A) does not derive the step as the scorecard uses it. SKY1: the screen's linear kernel is Lean (`SKY1.lam_par`, `lam_perp`, `pole_iff`, `kernel_q0`), the nonlinear 3-D stiffened solve is numerics (QX17C, C6, D10, LSB1, SSG1), and inside L* the action gives g - g_N = G M / L*^2, not 0. BHS1 A1/A2: (A) admits P14's structure for every R as a weak solution, but the unique regular static clock is the held one (the law everywhere), and neither motion nor the cosmic clock forces R. The branch, the weak class and R = L* are selected, not derived. MUT2 erratum E2 dropped (SKY1). A12 (BHS1 A3, gamma_L kept): A2's weak free-radius shells exist only at gamma_L = 0; with gamma_L = K L*^2/2 > 0 they do not exist and (A)'s screen is the stiffened held clock (QX17C, LSB1; SKY1), not a join. So the A11 reason is corrected: P14 is not a selection among (A)'s solutions at the fitted L*; it is the scorecard's radius step standing in for the stiffened screen, which (A) gives only numerically (nonlinear 3-D) and with g - g_N = G M / L*^2 inside L*, not 0. Word unchanged (POSTULATE). The A11 cross-lane item (SKY1 vs BHS1 on gamma_L) is closed: BHS1 A3 keeps gamma_L and agrees with SKY1's placement |
 | S12c | **PROVED** | DRV1/Solar, PNX1 |  |
-| S12d | **OPEN** | DRV1/PPN, DRV1/PNDerive, PNX1, BHS1 | the covariant variation is sympy (PNX1; Mathlib has no Lorentzian curvature of a general metric); the held clock against a moving source: NOT DERIVABLE in A15, NO-GO IN CLASS Z in A20 (A15, HCK1: P18 as written is INCONSISTENT for a source moving in the cosmic frame at every mu_K != 0; its unique consistent completion P18H, a holder with sigma = -rho_Q, gives linear GR; the static Helmholtz reading holds only for sources at rest, where Mars bounds mu_K <= 1.417e5 / Mpc in Lean) (needs the P-sector khronon current, or a postulate named by Carl; candidate P18 in this file, not adopted); items (b)-(d) and (f) of its row. BHS1 A1: the held clock is the unique regular static clock around a star (C = 0), so the held-clock premise is consistent with (A) in the static class, but the Newton-inside screen the solar-system numbers need is not (a held clock carries the a0 boost to the centre). BHS1 A2: the held clock is admitted wherever the clock stops relative to the body; where it stops is not set by (A). The 3-D moving case with shells is OPEN (BHS1) (A20, HCK1 A1: residual (e) reads NO-GO IN CLASS Z, a Lean implication (`HCK1A1.N1_no_go`, `N2_no_go_D1`) from Z1 the contracted Bianchi identity (standard, not Lean), Z2 conserved matter, Z3 the K(Q) Noether identity and D1's E_tau = 2 k m_K2 v_z A_h00 (sympy), Z4 zero holder stress; class P(A) NO-GO (screened: class Z; unscreened: the record's Mars bound); class S: COMPLETION EXISTS (graded) for the mirror holder, candidate P18M, not adopted; P18's zero-stress clause is excluded given Z1-Z3) |
+| S12d | **OPEN** | DRV1/PPN, DRV1/PNDerive, PNX1, BHS1 | the covariant variation is sympy (PNX1; Mathlib has no Lorentzian curvature of a general metric); the held clock against a moving source: NOT DERIVABLE in A15, NO-GO IN CLASS Z in A20 (A15, HCK1: P18 as written is INCONSISTENT for a source moving in the cosmic frame at every mu_K != 0; its unique consistent completion P18H, a holder with sigma = -rho_Q, gives linear GR; the static Helmholtz reading holds only for sources at rest, where Mars bounds mu_K <= 1.417e5 / Mpc in Lean) (needs the P-sector khronon current, or a postulate named by Carl; candidate P18 in this file, not adopted); items (b)-(d) and (f) of its row. BHS1 A1: the held clock is the unique regular static clock around a star (C = 0), so the held-clock premise is consistent with (A) in the static class, but the Newton-inside screen the solar-system numbers need is not (a held clock carries the a0 boost to the centre). BHS1 A2: the held clock is admitted wherever the clock stops relative to the body; where it stops is not set by (A). The 3-D moving case with shells is OPEN (BHS1) (A20, HCK1 A1: residual (e) reads NO-GO IN CLASS Z, a Lean implication (`HCK1A1.N1_no_go`, `N2_no_go_D1`) from Z1 the contracted Bianchi identity (standard, not Lean), Z2 conserved matter, Z3 the K(Q) Noether identity and D1's E_tau = 2 k m_K2 v_z A_h00 (sympy), Z4 zero holder stress; class P(A) NO-GO (screened: class Z; unscreened: the record's Mars bound); class S: COMPLETION EXISTS (graded) for the mirror holder, candidate P18M, not adopted; P18's zero-stress clause is excluded given Z1-Z3) (A22, HCK1 A3: P18M health updated in the candidate block; P18M not adopted; S12d stays OPEN) |
 | S13a | **PROVED** | DRV1/Cosmo, DRV1/Background |  |
 | S13b | **PROVED** | DRV1/Cosmo |  |
 | S13c | **PROVED** | DRV1/Cosmo, DRV1/Background |  |
 | S13d | **COMPLETE-WITH-NUMERICS (P17)** (A10) | DRV1/Perturb, DRV1/Hierarchy | R3n and R3n2 FAILED as frozen (counted as failures); R3n3 (CAMB approximations off / late) PASSED 1.03e-6 vs 1e-3; P17 names the numerics |
 | S14a | **PROVED** | DRV1/Law |  |
-| S14b | **OPEN** | DRV1/Health, DRV1/Scalar, DRV1/G8bChain, SOB1/Forms, HLT1 | H-W, H-R, H-T DISCHARGED ON T^3 for constant media (complex scalars) (A16, SOB1 A4: `SOB1.Torus.g8b_chain_T3`); on G8b's shell, modulo the H^1_D form domain (Prop `FormDomain`, Poincare-Friedrichs) and the pointwise-to-operator bound of the medium; R^3 open (no gap). Box / Dirichlet / real analogues PROVED (SOB1): `SOB1.Box.bw_bounded`, `spectral_gap` (B-W); `bt_lower`, `bt_upper`, `bt_symm` (B-T); `br_existsUnique` (B-R, Lax-Milgram). G8b's statements need the graded spherical shell with a Neumann inner face, over complex scalars. The quadratic action's derivation is KM1's sympy. Non-FRW static backgrounds at PN order: HLT1 (quadratic action exact; Omega^2 = rho_tau (k^2/chi - K), chi > 0, no gradient instability where rho_tau >= 0, bounded soft-side rate in host-field lobes; Lean HLT1, 11 theorems); residual beyond-PN, the covariant full-metric quadratic action about P0 != 0, nonlinear stability. SKY1's flagged conjugate pair: closed as an ARTEFACT (HLT1 B0) |
+| S14b | **OPEN** | DRV1/Health, DRV1/Scalar, DRV1/G8bChain, SOB1/Forms, HLT1, ELV1/Wave4, Hardy3, Energy4, Morawetz4 | H-W, H-R, H-T DISCHARGED ON T^3 for constant media (complex scalars) (A16, SOB1 A4: `SOB1.Torus.g8b_chain_T3`); on G8b's shell, modulo the H^1_D form domain (Prop `FormDomain`, Poincare-Friedrichs) and the pointwise-to-operator bound of the medium; R^3 open (no gap). Box / Dirichlet / real analogues PROVED (SOB1): `SOB1.Box.bw_bounded`, `spectral_gap` (B-W); `bt_lower`, `bt_upper`, `bt_symm` (B-T); `br_existsUnique` (B-R, Lax-Milgram). G8b's statements need the graded spherical shell with a Neumann inner face, over complex scalars. The quadratic action's derivation is KM1's sympy. Non-FRW static backgrounds at PN order: HLT1 (quadratic action exact; Omega^2 = rho_tau (k^2/chi - K), chi > 0, no gradient instability where rho_tau >= 0, bounded soft-side rate in host-field lobes; Lean HLT1, 11 theorems); residual beyond-PN, the covariant full-metric quadratic action about P0 != 0, nonlinear stability. SKY1's flagged conjugate pair: closed as an ARTEFACT (HLT1 B0) (A22, ELV1 A3: on R^3 G8b's spectral chain does not lift (no gap); it is replaced by gapless health, PROVED as sub-statements outside the counts: the energy identity and conservation of E = (1/2) int (K psi_t^2 + G grad psi . grad psi) for K psi_tt = div(G grad psi), any time-independent C^1 symmetric medium, compactly supported C^2 solutions (`ELV1.D3.energy_identity`, `energy_conserved`, `km1_energy_conserved`); E >= 0 and coercivity (`energy_nonneg`, `energy_coercive`); flat and medium Hardy (`hardy3`, `hardy3_medium`); the Morawetz multiplier identity and, for Neon's f = r/(r+R) on Minkowski, a positive bulk at every x != 0 (`morawetz_identity`, `morawetz_neon_identity`, `morawetz_neon_bulk`). OPEN on R^3: the integrated local energy decay (stated as the Prop `ELV1.D3.MorawetzIntegration`, which is the decay bound itself, so DRV1 does not write PROVED MODULO for it, A22-D2); the weighted Hardy inequality of the degenerate galaxy medium; Morawetz for the uniaxial host and the galaxy; finite propagation speed (assumed via compact support); KM1's reduction off Minkowski (C5 numerics). A14's word does not apply) |
 | S15 | **PROVED** | DRV1/Cosmo, DRV1/FormB |  |
 | S16 | **POSTULATE (P16; v*(0), the R_3 fraction FITTED)** | DRV1/Cosmo, DRV1/Rules | A11 note (BHS1 A2, information only): with q_c > 0, (A) joins a held law zone to the Hubble-flow clock at r_j >= 0.4^(1/3) r_0, r_0 = (GM/q_c)^(1/3), a free constant (Sun 111-122 pc, MW-like galaxy 0.44-0.48 Mpc); reverse orientation to P14; not forced, so P16 stays a postulate |
 | S17 | **FITTED (L*)** | DRV1/FormB |  |
-| S18 (A11, new) | **OPEN** | BHS1/Stealth, BHS1/Horizons, BHS1/FarZone | action (A)'s static spherical vacuum solution is Schwarzschild-de Sitter with the clock on Painleve-Gullstrand time (Q = 1, A = 0, P = 0, charge 0); no universal horizon; photon sphere 3M, shadow = Schwarzschild's (EHT CONSISTENT, PROVISIONAL bounds). Lean holds the algebra (`BHS1.hamiltonian`, `killing_horizon`, `shadow_b`); the reduced EL of (A) in A, B and the tilted clock is sympy (covariant re-check numeric), a CAS step with no named postulate: OPEN under A9 (A15: superseded; the reduced EL is now Lean, BHS1 A4, and the OPEN reason is the named premise `PalaisStaticSpherical`; A16: superseded again; BHS1 A5 evaluates the full 4-D equations of (A) on the PG SdS chart in Lean, no Palais step, and the OPEN reason narrows to the named premise `CovariantELForm`: Hilbert's variation plus CAS-checked mu_K and P variations; A17: narrowed again; BHS1 A6 proves every matter variation in Lean, and the steps outside Lean are Hilbert's variation (`HilbertVariation`) and D41, the Euler-Lagrange integration-by-parts theorem behind `SolvesA`; A18: D41 now proved in Lean, BHS1 A7; the one statement outside Lean is the cited `HilbertIntegrated`; certified on the chart domain between the horizons, off the axis; A14's word blocked only by the section-level locator; A19: BHS1 A8 gives the equation-level locator, Carroll gr-qc/9712019 eq. (4.66), so A14's word applies to the sub-statement S18-chart outside the counts; S18 itself stays OPEN). Open items: a static hole inside a law zone has no regular solution in (A) (junction forced to the horizon scale, held clock log-singular); non-static clocks untested A12 (BHS1 A3, origin c90c06371d): the reduction now keeps (A)'s stiffness term -gamma_L F(Pi) (Pi = D.P, gamma_L = K L*^2/2, P a field, F generic); on the stealth hole P = 0 so Pi = 0, and the only residual, -gamma_L F(0) r^2, a Lambda shift, vanishes for the raw and the blend F: Schwarzschild-de Sitter on the Painleve clock is exact for every gamma_L >= 0 (every L*); photon sphere, shadow (EHT CONSISTENT) and health (c_0 = 0) unchanged; Lean `BHS1.Stiff` (F'(0) = 0 for both forms, the Lambda shift, the interface steps), 50/50 standard axioms. Open items: A1's falling-core / held-law join still impossible with gamma_L > 0 (interface sign); A2's weak shells exist only at gamma_L = 0; with gamma_L > 0 the screen is the stiffened held clock (QX17C, LSB1), not a join; non-static clocks untested. Still a sympy reduction with no named postulate: OPEN, reason unchanged (A20, BHS1 A9: reading 2 extends S18-chart to D6(UH) = {r > 0, f < 1}, off the axis, for each fixed s = +-1: the black-hole horizon and interior on the s = +1 chart, and for Lambda > 0 the cosmological horizon and beyond; not certified: r = 0, the axis, the level f = 1, the bifurcation sphere and second exterior, a glued maximal extension; branch labels are words, not Lean; S18 stays OPEN under A9) (A21, BHS1 A10, Lambda = 0: PROVED as a sub-statement, outside the counts, that neither PG clock has a finite limit at the bifurcation sphere and that the two PG branches differ by a non-constant function (`BHS1H.A10.no_limit_Tp`, `no_limit_Tm`, `branches_differ`); so S18-chart is the black-hole branch I + II (s = +1) and I + IV (s = -1) and cannot be continued as a PG configuration; the extension with another clock (Gaussian-normal / Novikov) is NOT DONE IN LEAN (K0 and textbook only); the Lambda > 0 bifurcation spheres are not attempted) |
+| S18 (A11, new) | **OPEN** | BHS1/Stealth, BHS1/Horizons, BHS1/FarZone | action (A)'s static spherical vacuum solution is Schwarzschild-de Sitter with the clock on Painleve-Gullstrand time (Q = 1, A = 0, P = 0, charge 0); no universal horizon; photon sphere 3M, shadow = Schwarzschild's (EHT CONSISTENT, PROVISIONAL bounds). Lean holds the algebra (`BHS1.hamiltonian`, `killing_horizon`, `shadow_b`); the reduced EL of (A) in A, B and the tilted clock is sympy (covariant re-check numeric), a CAS step with no named postulate: OPEN under A9 (A15: superseded; the reduced EL is now Lean, BHS1 A4, and the OPEN reason is the named premise `PalaisStaticSpherical`; A16: superseded again; BHS1 A5 evaluates the full 4-D equations of (A) on the PG SdS chart in Lean, no Palais step, and the OPEN reason narrows to the named premise `CovariantELForm`: Hilbert's variation plus CAS-checked mu_K and P variations; A17: narrowed again; BHS1 A6 proves every matter variation in Lean, and the steps outside Lean are Hilbert's variation (`HilbertVariation`) and D41, the Euler-Lagrange integration-by-parts theorem behind `SolvesA`; A18: D41 now proved in Lean, BHS1 A7; the one statement outside Lean is the cited `HilbertIntegrated`; certified on the chart domain between the horizons, off the axis; A14's word blocked only by the section-level locator; A19: BHS1 A8 gives the equation-level locator, Carroll gr-qc/9712019 eq. (4.66), so A14's word applies to the sub-statement S18-chart outside the counts; S18 itself stays OPEN). Open items: a static hole inside a law zone has no regular solution in (A) (junction forced to the horizon scale, held clock log-singular); non-static clocks untested A12 (BHS1 A3, origin c90c06371d): the reduction now keeps (A)'s stiffness term -gamma_L F(Pi) (Pi = D.P, gamma_L = K L*^2/2, P a field, F generic); on the stealth hole P = 0 so Pi = 0, and the only residual, -gamma_L F(0) r^2, a Lambda shift, vanishes for the raw and the blend F: Schwarzschild-de Sitter on the Painleve clock is exact for every gamma_L >= 0 (every L*); photon sphere, shadow (EHT CONSISTENT) and health (c_0 = 0) unchanged; Lean `BHS1.Stiff` (F'(0) = 0 for both forms, the Lambda shift, the interface steps), 50/50 standard axioms. Open items: A1's falling-core / held-law join still impossible with gamma_L > 0 (interface sign); A2's weak shells exist only at gamma_L = 0; with gamma_L > 0 the screen is the stiffened held clock (QX17C, LSB1), not a join; non-static clocks untested. Still a sympy reduction with no named postulate: OPEN, reason unchanged (A20, BHS1 A9: reading 2 extends S18-chart to D6(UH) = {r > 0, f < 1}, off the axis, for each fixed s = +-1: the black-hole horizon and interior on the s = +1 chart, and for Lambda > 0 the cosmological horizon and beyond; not certified: r = 0, the axis, the level f = 1, the bifurcation sphere and second exterior, a glued maximal extension; branch labels are words, not Lean; S18 stays OPEN under A9) (A21, BHS1 A10, Lambda = 0: PROVED as a sub-statement, outside the counts, that neither PG clock has a finite limit at the bifurcation sphere and that the two PG branches differ by a non-constant function (`BHS1H.A10.no_limit_Tp`, `no_limit_Tm`, `branches_differ`); so S18-chart is the black-hole branch I + II (s = +1) and I + IV (s = -1) and cannot be continued as a PG configuration; the extension with another clock (Gaussian-normal / Novikov) is NOT DONE IN LEAN (K0 and textbook only); the Lambda > 0 bifurcation spheres are not attempted) (A22, information only: GCW1 reproduced lane GRAVCERT's gravity certificate from zero and showed it non-vacuous; no row text changes. Flag, not graded: HIL1's frozen criteria (local commit 5f1ef9af0c, not on origin at A22, no result) disclose that BHS1 A7's `VarOK` asks `ContDiff ℝ ⊤` with compact support, which in the pinned Mathlib is the analytic level, so the class is the zero variation only (`varOK_trivial`, scratch); if confirmed, S18-chart's integrated statements hold for the zero variation only and the reading-2 word must be re-earned on the smooth class (HIL1 target S); not verified by DRV1) |
 
 Counts (34 rows) after A10: PROVED 26, PROVED-DISCRETE 1 (S10c-disc), COMPLETE-WITH-NUMERICS 1 (S13d), POSTULATE 2,
 FITTED 1, OPEN 3. (A9: PROVED 26, PROVED-DISCRETE 0, COMPLETE-WITH-NUMERICS 0, POSTULATE 2, FITTED 1, OPEN 5.)
@@ -350,6 +350,24 @@ G M mu_K^2 / 2) would then need the planetary-ephemeris check PNX1 flagged.
     - R1, strong coupling of P-sector fluctuations at cubic order, is not graded.
   - **H3, H4: NOT RUN.** HCK1's J4 layer sizes are kept per footing, for H4.
   - Still needed before any data test: H1's tie to L*, R1, H3, H4. Candidate, not adopted; postulates stay 2.
+- Health status after A22 (HCK1 A3, criteria 771121156b, result 3eea5d5dae):
+  - **H1, tied to L*:** FOUND in class W_g for an isolated point mass (a distance reader: the law reader r_P
+    outside, the Kretschmann reader r_g inside, exact; `HCK1A3.L2a_law_reader`, `L2b_kretschmann_reader`; unique
+    at L* for 0.1 to 1e6 Msun on both footings, sympy / mpmath scan). NO-GO in class W_P (P-sector and matter,
+    any derivatives; `L1_no_unique`, `L1_two_radii`), which contains A21's class W. P14 is not derived: P = 0 is
+    not a state of (A)'s P-sector where A != 0 (`L3_P_zero_needs_A_zero`). Embedded (Sun in the Milky Way) the
+    reader reads the Galaxy at L* (Psi/L* about 380): not tied there. The reader uses third metric derivatives.
+  - **R1: SAFE** with P14 imposed (no P mode inside, no interacting clock mode). Beside, with (A)'s P-sector kept
+    inside: Lambda_s = 7.1e-4 / 7.8e-4 eV (1/Lambda_s = 0.28 / 0.25 mm), not P18M's graded reading.
+  - **H3: NOT DECIDED.** The screen is GR (Choquet-Bruhat, cited); the K(Q) symbol has c_s^2 = 1 - 1/Q,
+    unchanged by the switch (`L4_symbol`, `L4_degenerate_and_sign`); with the J term growth is bounded at short
+    wavelength (`L4b_bounded_growth`). Not done: the junction Kreiss-Lopatinskii condition, (A)'s own nonlinear
+    estimate, the higher-derivative layer of the W_g reader.
+  - **H4: CTS1 branch PASSES** on both footings (`L5_tidal`, `L5b_cts1_mars`). **Constant branch NOT DECIDED**:
+    embedded, the bound fails Mars by 17.6x and G1 by 20.7x; the central estimate passes (2.5e-5).
+  - Still needed before any data test: H1 for embedded sources, H3's three items, the constant branch's
+    embedded layer stress (or the CTS1 branch chosen). Candidate, not adopted; postulates stay 2; P14 stays a
+    POSTULATE.
 
 
 ## A11: lane patches, consequence rows and one closure theorem (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A11.md`, origin 7e46b39304)
@@ -869,3 +887,130 @@ Verdict: **no count or word changes** (26 / 1 / 1 / 2 / 1 / 3 OPEN, S18 OPEN; SP
   - R1;
   - H3;
   - H4.
+
+## A22: consolidation and the closure checklist (Carl's decision 2026-12-11; criteria `FROZEN_CRITERIA_A22.md`, origin 057cb19f07)
+
+**Verdict.** All four unapplied 2026-12-11 patches verify and are applied: SOB1 A7 and A8 (S2b), ELV1 A3 (S14b on
+R^3), HCK1 A3 (P18M health). No count or word changes:
+
+| word (A9) | count | rows |
+|---|---|---|
+| PROVED | 26 | |
+| PROVED-DISCRETE | 1 | S10c-disc |
+| COMPLETE-WITH-NUMERICS | 1 | S13d (P17) |
+| POSTULATE | 2 | S12b (P14), S16 (P16) |
+| FITTED | 1 | S17 (L*) |
+| OPEN | 3 + 1 | S2b, S12d, S14b; S18 |
+
+**SPINE CLOSED: NO** (S2b, S12d, S14b, S18 OPEN). **SPINE COMPLETE: NO.** A14's disclosed word stays on two
+sub-statements only (S2b-box, Lieberman 1991; S18-chart, Carroll (4.66)), outside the counts; see the S18 flag below.
+
+**Checks (DRV1 ran them; own-tree watchdog; LEAN_NUM_THREADS=2; peak 5.78 GB).**
+- V0: each patch matches its lane's committed RESULT; lane files equal origin byte for byte.
+- V1: `lake build SOB1.Exhaust`, `lake build ELV1.Morawetz4` exit 0 (replayed: up to date); each of the six module
+  files recompiled from source with `lake env lean`: 0 errors, exit 0 (A22-D1). `HCK1_A3.lean` exit 0.
+- V2: `drv1_a22_axioms.lean` 86/86 declarations (SOB1 A7 14, A8 8, ELV1 A3 64, every patch-named one included) and
+  `HCK1_A3.lean` 10/10 depend only on [propext, Classical.choice, Quot.sound].
+- V3: no `sorry`, `admit`, `axiom`, `native_decide` in `SOB1/Renorm`, `SOB1/Exhaust`, `ELV1/Wave4`, `Hardy3`,
+  `Energy4`, `Morawetz4`, `HCK1_A3.lean`.
+- V4: mutants fail: SOB1 A7 MMONO (exit 1), SOB1 A8 MMINTY (exit 1), ELV1 MM (exit 1), HCK1 A3 MUTATE (exit 1,
+  4 errors). The SOB1 mutants are DRV1 copies with the import narrowed (A22-D3).
+- Files: `drv1_a22_axioms.lean` / `.out`, `drv1_a22_build.out`, `drv1_a22_checks.out`, `drv1_a22_mut_sob1a7.lean`,
+  `drv1_a22_mut_sob1a8.lean`.
+
+**Applied.** Row texts above (S2b, S14b, S12d, S18) and the P18M block. Both readings:
+- S2b: reading 1 OPEN; reading 2 does not apply on R^3 (Browder-Minty unread and three other open steps).
+- S14b: reading 1 OPEN; reading 2 does not apply (`MorawetzIntegration` is a lane Prop, and it is the decay bound
+  itself, A22-D2). ELV1's "stays PROVED (PARTIAL)" is the A1/A2 main-table word; A9's word is OPEN.
+- S12d: reading 1 OPEN; reading 2 does not apply. P18M: candidate, not adopted.
+- S18: unchanged; GCW1 recorded as information; HIL1's VarOK disclosure recorded as a flag, not graded (A22-D4).
+
+### The closure checklist (A22, frozen format)
+
+What stands between the spine and SPINE CLOSED: YES. Types: **(a)** missing proof; **(b)** missing Mathlib piece;
+**(c)** named classical theorem not read at equation level (a fetch needs Carl's go); **(d)** postulate only data can
+decide. P14 and P16 do not block CLOSED (A9 counts a postulate as closed as a postulate); their items say what would
+move them.
+
+**S2b (OPEN): existence of the AQUAL field on R^3, and C^1.**
+1. (b) Form B's Orlicz-Sobolev space W on R^3 modulo constants, gauged by the spherical mean, as a reflexive Banach
+   space; Orlicz-Sobolev spaces are not in Mathlib. [SOB1 A7]
+2. (b) Spherical-harmonic expansion on S^2 and the radial reduction, needed for the source bound on W and for the
+   3-D uniform bound. [SOB1 A7, A8]
+3. (c) Browder-Minty, Zeidler, Nonlinear Functional Analysis II/B (1990), Thm 26.A: named as the Prop
+   `BrowderMinty`, UNREAD. Only needed on the W route. [SOB1 A7]
+4. (a) The 3-D uniform bound of the box exhaustion (the l = 0 model is proved), given item 2. [SOB1 A8]
+5. (b) H^1(Q) without a boundary condition, the restriction map H^1_0(Q_n) -> H^1(Q_m), and multiplication by a
+   smooth cutoff (the H^1_loc glue). [SOB1 A8]
+6. (c) Rellich-Kondrachov on H^1(Q_m) (Evans, PDE 2nd ed., sec. 5.7 Thm 1, UNREAD), once item 5 exists; on H^1_0
+   it is proved. [SOB1 A8]
+7. (a) Pointwise deep-MOND decay (|u| <= K/r, flux difference <= K/r^3) of the limit, so that it lies in A6's
+   uniqueness class `InClass`; the decay orders were chosen by heuristic (SOB1 D26). [SOB1 A6, A8]
+8. (c) C^1 regularity: Lieberman 1991 Thm 1.7, carried as the Prop `LiebermanC1` (structure conditions proved);
+   the DRV1 record has no equation-level reading of it. Needed locally on R^3 and on boxes. [SOB1 A3]
+   Two routes: W route = 1, 2, 3, 7, 8; exhaustion route = 2, 4, 5, 6, 7, 8.
+
+**S12d (OPEN): post-Newtonian sector of the covariant action.**
+1. (b) The covariant variation of (A) is sympy (PNX1): Mathlib has no Lorentzian curvature of a general metric. BHS1
+   and HIL1 build chart-level curvature expressions locally; a general-metric engine would close residual (a).
+   [PNX1, BHS1, HIL1]
+2. (a) The first variation of a radial Lagrangian nonlinear in the field (ELV1 covers k(r) L(psi') + j(r) psi only)
+   (residual (b)). [ELV1]
+3. (a) The linear system's fluxes varied in Lean, not read off plane waves (residual (c)). [DRV1 A1]
+4. (c) zeta1, alpha3, the Nordtvedt and Mercury combinations taken from GR's literature PPN (cited, no
+   equation-level locator on record) (residual (d)). [DRV1 A1]
+5. (d) A clock held against a moving source (residual (e)): NO-GO for any zero-stress holder (HCK1 A1); closing it
+   needs a postulate, the candidate P18M, whose adoption is a data question. Before data, P18M still needs:
+   - (a) H1 for embedded sources (the W_g reader reads the Galaxy at the Sun's L*); [HCK1 A3]
+   - (a) H3: the junction Kreiss-Lopatinskii condition, (A)'s own nonlinear estimate, the higher-derivative layer;
+     [HCK1 A3]
+   - (a) H4, constant branch: the embedded layer stress between the bound (fails 17.6x Mars) and the central estimate
+     (passes); or the CTS1 branch, which passes; [HCK1 A3]
+   - (c) GR's constraint algebra and Choquet-Bruhat's well-posedness, cited (H2, H3). [HCK1 A2, A3]
+6. (a) The static held clock's Helmholtz mu_K^2 term in PPN form (residual (f)). [PNX1]
+
+**S14b (OPEN): G8b's health beyond T^3.**
+1. (c) The H^1_D form domain with the Poincare-Friedrichs inequality, carried as the Prop `FormDomain` (Necas 1967
+   ch. 1, not read at equation level), for G8b's graded shell. [SOB1 A4]
+2. (b) Kato's first representation theorem and the Friedrichs extension (closed semibounded forms, unbounded
+   operators), and the trace / boundary machinery for the Neumann inner face. [DRV1 A10 text]
+3. (a) The medium's pointwise-to-operator bound on the shell. [SOB1 A4]
+4. (b) The quadratic action itself is KM1's sympy (Lorentzian second variation, same Mathlib gap as S12d item 1); KM1's
+   reduction off Minkowski is C5 numerics. [KM1, ELV1 A3]
+5. (a) R^3: the integrated local energy decay, `MorawetzIntegration` (integrate the proved identity over
+   [0, T] x R^3 with b = 1/(r+R) not C^2 at 0, and bound the time-boundary terms by Hardy). [ELV1 A3]
+6. (a) R^3: the weighted Hardy inequality for the degenerate galaxy medium (G -> 0 where grad Phi_0 -> 0). [ELV1 A3]
+7. (a) R^3: Morawetz for the uniaxial host (linear change of variables) and the galaxy (variable-medium
+   multiplier). [ELV1 A3]
+8. (b) Finite propagation speed for K psi_tt = div(G grad psi) (now assumed through compact support). [ELV1 A3]
+9. (a) Beyond PN (HLT1): the covariant full-metric quadratic action about P0 != 0, and nonlinear stability. [HLT1]
+
+**S18 (OPEN): the black hole of (A).**
+1. (a) Hilbert's variation proved in Lean on the chart (Carroll (4.66) was read at equation level in BHS1 A8; the
+   remaining step is a proof, lane HIL1, criteria only). [BHS1 A7, A8; HIL1]
+2. (a) FLAG: `VarOK` (BHS1 A7) may be the zero class (HIL1 disclosure, not verified by DRV1). If so, re-state the
+   admissible variations as smooth (`ContDiff ℝ ∞`) with compact support and re-run the integrated stationarity
+   (HIL1 target S); until then S18-chart's reading-2 word rests on a possibly vacuous integrated statement. [HIL1]
+3. (a)+(b) The extension through the bifurcation sphere with another clock (Gaussian-normal / Novikov): a Kruskal
+   curvature engine (b), A5's reduction for a general chart and the clock (a). [BHS1 A10]
+4. (a) Lambda > 0 bifurcation spheres. [BHS1 A10]
+5. (b) r = 0 and the axis: an atlas / manifold-level Lorentzian geometry (the chart's axis is a coordinate boundary).
+   [BHS1 A9]
+6. (a) Non-static clocks around the hole; the static hole inside a law zone (no regular solution in (A)). [BHS1 A1-A3]
+
+**P14 (POSTULATE; L* FITTED).** Does not block CLOSED.
+1. (d) Newton inside L*, the law outside: (A) does not derive it; HCK1 A3 proves P = 0 is not a state of (A)'s
+   P-sector where A != 0, so P14 replaces the P-sector inside. L* is fitted (G1, G6). [BHS1 A1-A3, SKY1, HCK1 A3]
+2. (a) P14's own statement for embedded systems: the radius form is ambiguous in the Galaxy (thousands of stars inside
+   L* around the Sun). [HCK1 A3]
+
+**P16 (POSTULATE; v*(0), R_3 fraction FITTED).** Does not block CLOSED.
+1. (d) Rule 6's joint: (A) joins a held law zone to the Hubble-flow clock only at a free radius (BHS1 A2), not
+   forced; v*(0) and the R_3 fraction are fitted by data (G10, G11). [BHS1 A2]
+
+Beside CLOSED, for SPINE COMPLETE only: S10c-disc's continuum limit (Gamma-convergence of the lattice energy to
+`SOB1.Box.aqual_existsUnique`) (a), and S13d's Boltzmann numerics (P17) (b).
+
+Top-level items by type over the blocking rows (S2b, S12d, S14b, S18): (a) 2, 3, 5, 5; (b) 3, 1, 3, 2; (c) 3, 1,
+1, 0; (d) 0, 1, 0, 0 (S18 item 3 counted under (a) and (b)). Only S12d item 5 waits on data, and only through a
+postulate; every other blocking item is mathematics or Mathlib, or a reading of a named theorem that needs Carl's go.

@@ -1,4 +1,21 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A21). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A22). kappa, X and L* are FITTED
+
+**Addendum A22 (Carl's decision 2026-12-11; criteria `FROZEN_CRITERIA_A22.md`, origin 057cb19f07): SPINE CLOSED: NO.
+SPINE COMPLETE: NO.** Consolidation: SOB1 A7 and A8 (S2b), ELV1 A3 (S14b on R^3) and HCK1 A3 (P18M health) verify and
+are applied. No count or word changes: 26 PROVED / 1 PROVED-DISCRETE / 1 COMPLETE-WITH-NUMERICS / 2 POSTULATE (P14,
+P16) / 1 FITTED / 3 OPEN (S2b, S12d, S14b), plus S18 OPEN.
+- Checks: 86/86 + 10/10 declarations on the standard three axioms; six patch modules recompiled from source, 0
+  errors; 0 sorry; four mutants fail; peak RSS 5.78 GB (own-tree watchdog).
+- S2b: existence on R^3 OPEN; coercivity, the l = 0 Hardy and uniform bound, the box step and Minty PROVED as
+  sub-statements; open: the function space (Mathlib), Browder-Minty (UNREAD), the 3-D bound, the H^1_loc glue, decay.
+- S14b: on R^3 gapless health PROVED as sub-statements (energy identity / conservation / coercivity, Hardy, the
+  Morawetz identity and bulk); integrated decay OPEN (`MorawetzIntegration` is the decay bound itself, A22-D2).
+- S12d: P18M H1 FOUND in W_g for an isolated mass, not tied when embedded; R1 SAFE; H3 NOT DECIDED; H4 CTS1 PASSES,
+  constant branch NOT DECIDED. Candidate, not adopted.
+- S18: GCW1 recorded as information. Flag (not graded): HIL1's criteria disclose that BHS1 A7's `VarOK` may be the
+  zero class, which would make S18-chart's integrated statements vacuous (A22-D4).
+- The closure checklist (S2b, S12d, S14b, S18, P14, P16; each item typed missing proof / missing Mathlib piece /
+  named unread classical theorem / postulate for data) is in SPINE.md section A22.
 
 **Addendum A21 (Carl's decision 2026-12-11; criteria `FROZEN_CRITERIA_A21.md`, origin ee1070d746): SPINE CLOSED: NO.
 SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). Checks: 13/13 + 12/12

@@ -323,3 +323,21 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
   (lake, time, lean), reached 6.28 GB after every `#print axioms` and `#check` line had printed, and stopped its own
   tree (exit 143). No other process was touched. Because the run had exited 143, nothing was upgraded on it. The
   re-run gives the same 13/13 output at 5.73 GB (`time -l`), exit 0; it is the recorded check.
+
+## A22
+
+- **A22-D1 (V1 by source recompile).** `lake build SOB1.Exhaust` and `lake build ELV1.Morawetz4` replayed the
+  modules (traces up to date), so they compiled nothing. As the build check, DRV1 recompiled each of the six module
+  files from source with `lake env lean`: exit 0, 0 errors, peak 3.07 GB (`drv1_a22_build.out`).
+- **A22-D2 (MorawetzIntegration).** ELV1 writes the integrated decay as PROVED MODULO `MorawetzIntegration`. The Prop
+  states the decay bound itself (there is C with int_0^T int bulk <= C E(0)), and no theorem derives a further
+  statement from it. DRV1 therefore records the integrated decay as OPEN, stated as that Prop, with the proved
+  identity and bulk positivity as its ingredients. This wording was settled after the freeze, on reading
+  `Morawetz4.lean`; the frozen text expected PROVED MODULO.
+- **A22-D3 (mutant copies).** The SOB1 A7 / A8 mutants import all of SOB1; DRV1's copies import `SOB1.Renorm` /
+  `SOB1.Exhaust` instead (lower memory). The failing lines are the lane's (unknown identifier `hm` / `hmono`).
+- **A22-D4 (HIL1 flag).** The criteria put HIL1 outside the grading. While writing the checklist DRV1 read HIL1's
+  disclosure (local commit 5f1ef9af0c, not on origin at A22): BHS1 A7's `VarOK` asks `ContDiff ℝ ⊤`, the analytic
+  level in the pinned Mathlib, with compact support, so its class is the zero variation (`varOK_trivial`, a scratch
+  file). DRV1 has not verified it. It is recorded as a flag on S18 and as checklist item S18-2; no word is moved on
+  it.
