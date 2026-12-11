@@ -205,3 +205,66 @@ slope is -0.17 against -0.28.
 This points to one forced, ungraded layout: the law unscaled out to r_ta, then flat at Mph(x_ta), not capped at X. It
 raises the region's charge above the cosmic share by 1.6-2.3 times, so it must also face G14 (and G13a). It is not
 graded here. GLX1's bare law (uncapped beyond r_ta too) scored 113.7 / 126.8.
+
+## A2: Model U graded (criteria `AMENDMENT_A2_CRITERIA.md`, code `fxg11_a2.py`, output `fxg11_a2.json` / `run_a2.txt`)
+
+Model U is the forced pointer from A1 (V3 (i)). The law holds unscaled out to r_ta, and beyond that the charge stays
+flat at Mph(x_ta), with no cap at X: C_U(x) = Mph(min(x, x_ta)). No number was fitted. U + (a0) is a separate,
+disclosed arm: arm (a)'s inward-only redistribution of U's own charge (beta = 0).
+
+All controls pass:
+- K0: 199.1117588282 / 195.8266541520 exact, raw W1 58.826 / 63.368, and G13a Z_out +4.4081 / +4.0737;
+- linearity: 1e-13;
+- MUTATE U capped at X: 192.63 / 170.86, which bites;
+- MUTATE budget f = 1: E = 0.
+
+**(1) G11a.** Chi2 on 48 points, line 73.68. Starred groups lie outside 2 sigma.
+
+| cell | U canonical | U alt | U + (a0) canonical | U + (a0) alt |
+|---|---|---|---|---|
+| KRR W1 (registered) | **128.90** (G200*, G300*, G1M* +5.6 s) | **96.25** (G300*, G1M* +4.0 s) | **93.70** (G200* +2.8 s) | **79.77** (all groups inside) |
+| KRR W0 | 570.91 | 652.18 | 630.07 | 719.19 |
+| raw K1000 D7 W1 (44 dof) | 68.69, p 0.010 (G3M* -3.8 s) | 69.00, p 0.009 (G3M*) | 64.43, p 0.024 (G3M* -3.1 s) | 64.83, p 0.022 (G3M* -3.5 s) |
+| raw K1000 D7 W0 | 297.19 | 299.10 | 292.20 | 301.87 |
+| word | **FAILS** | **FAILS** | **FAILS** | **FAILS** |
+
+U removes most of the record's G1M / G3M deficit: G1M goes from +0.185 to +0.126 (canonical) and to +0.085 (alt).
+It overshoots G200 / G300, and on the raw cell it overshoots G3M (-0.18). With inward redistribution, the alt footing
+has every group inside 2 sigma, but chi2 79.77 is still above the line.
+
+**(2) Global budget** (CFG556 halo model). In the primary cell (M_ta >= bin 1's region), F_ta = 0.657, the extra
+cold in the regions is E = +0.217 / +0.305 of the cosmic cold, and what lies outside is A = 0.343. The word is
+**BUDGET FEASIBLE** on both footings. The field deficit is D = E/A = **0.63 / 0.89**: the field between regions
+must lose 63 % / 89 % of its share of the cold. The bracket cell (grid minimum, where turnaround regions overlap,
+F_ta 1.04) is INFEASIBLE; it carries no word. The rows that would see the deficit are NOT EVALUABLE here: G14's CMB
+share, the growth / S8 rows and the 0.912-1.00 late window. The x_ta scaling M^(-1/6) is proved in Lean and agrees
+with the RGK1 nodes to within 2 %.
+
+**(3) G13a** (2 keys only; the overlap with FXG13 is disclosed in D7). U's cluster cold is 2.93 / 3.26 times the
+record's (median).
+
+| footing | outer / mid lift | Z_out, Z_mid at f* 0.034 | Z_out, Z_mid at f* 0.0615 | word |
+|---|---|---|---|---|
+| canonical | +22.0 % / +30.8 % | +2.47, +0.27 | +2.13, +0.04 | FAILS (toward) |
+| alt | +34.9 % / +47.2 % | +1.15, -0.24 | +0.79, -0.49 | PASSES (2 keys) |
+
+X-COP is NOT EVALUABLE: U multiplies the cluster charge by about 3, and it is not graded here.
+
+**(4) G10.** For all 258 SPARC / HUD rows, x_out <= x_ta. The largest x_out / x_ta is 0.056 for SPARC and 0.064 for
+the HUDs. The word is **UNCHANGED**: G10a PASSES and G10c FAILS stand.
+
+**(5) Bin 1.** U gives 2.319 / 2.550 times X against the demanded 3.010. It is reported and not tuned.
+
+**Overall: U EXCLUDED [G11a] and U + (a0) EXCLUDED [G11a], on both footings.** No gate word changes.
+
+The quantity that links G11a and G13a is Mph(x_ta)/X, the law's own charge at turnaround. In one move it lifts the
+groups' charge beyond r_ta and the clusters' cold.
+- On the alt footing it brings G13a's two keys inside, and it brings G11a's groups inside once the inward arm is
+  added. The G11a chi2 still misses the line (79.77 against 73.68).
+- On the canonical footing it falls short on both gates.
+
+Lean (`FXG11.lean`):
+- the algebra behind U: `mph_bounds`, `xta_exponent` and `budget_identity`;
+- the A2 words by `decide`.
+
+`FXG11_A2_MUTATE.lean` puts U's canonical chi2 one below the line, and it must fail.

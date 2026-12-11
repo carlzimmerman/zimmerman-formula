@@ -1,0 +1,73 @@
+FXG11. Harness loaded (G11R1 prefix), KRR1 KA pass True; 48 graded points, line chi2 73.68  [36 s]
+kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Adopts nothing; changes no gate word.
+
+===== K0 (zero member = G11R1 W1 / ISO1)
+CHECK K0|canonical: PASS {"chi2": 199.11175882823207, "ref": 199.1117588282, "rel": 1.609823385706477e-13}
+  [canonical] base: G100 +0.036(+1.3s) G200 +0.028(+1.1s) G300 +0.053(+2.0s)* G1M +0.185(+7.5s)* G3M +0.273(+6.4s)* | chi2 199.11/48 p 2.6e-20
+CHECK K0|alt: PASS {"chi2": 195.82665415200586, "ref": 195.826654152, "rel": 2.9976021664879227e-14}
+  [alt] base: G100 -0.003(-0.1s) G200 +0.008(+0.3s) G300 +0.045(+1.7s) G1M +0.181(+7.4s)* G3M +0.272(+6.4s)* | chi2 195.83/48 p 9.3e-20
+
+===== K0
+CHECK K0_krr|W1|canonical: PASS {"chi2": 199.11175882823207, "rel": 1.609823385706477e-13}
+CHECK K0_krr|W0|canonical: PASS {"chi2": 319.0076962026908, "rel": 0.0}
+CHECK K0_raw|W1|canonical: PASS {"chi2": 58.826134045757875}
+CHECK K0_krr|W1|alt: PASS {"chi2": 195.82665415200586, "rel": 2.9976021664879227e-14}
+CHECK K0_krr|W0|alt: PASS {"chi2": 316.8995892534831, "rel": 5.3290705182007514e-14}
+CHECK K0_raw|W1|alt: PASS {"chi2": 63.36821741012205}
+
+===== (1) G11a, Model U
+  [canonical] U | KRR W1 (registered): G100 +0.033(+1.2s) G200 +0.084(+3.1s)* G300 +0.096(+3.5s)* G1M +0.126(+5.6s)* G3M +0.064(+1.9s) | chi2 128.90/48 p 2.5e-09 -> FAILS
+  [canonical] U | KRR W0: G100 +0.033(+1.2s) G200 +0.084(+3.1s)* G300 +0.089(+3.2s)* G1M +0.038(+1.8s) G3M -0.517(-18.0s)* | chi2 570.91/48 p 1.3e-90 -> FAILS
+  [canonical] U | raw K1000 D7 W1: G100 -0.050(-1.2s) G200 +0.026(+0.6s) G300 +0.018(+0.5s) G1M +0.002(+0.1s) G3M -0.177(-3.8s)* | chi2 68.69/44 p 0.01 | lambda 0.872, 1.372, 1.413, 1.379 -> FAILS
+  [canonical] U | raw K1000 D7 W0: G100 -0.049(-1.2s) G200 +0.028(+0.7s) G300 +0.015(+0.4s) G1M -0.077(-2.4s)* G3M -0.584(-14.1s)* | chi2 297.19/44 p 2.7e-39 | lambda 0.838, 1.361, 1.410, 1.379 -> FAILS
+  [canonical] base W1 for comparison: G100 +0.036(+1.3s) G200 +0.028(+1.1s) G300 +0.053(+2.0s)* G1M +0.185(+7.5s)* G3M +0.273(+6.4s)* | chi2 199.11/48 p 2.6e-20
+  [canonical] MUTATE U capped at X: chi2 192.63 -> BITES
+  [alt] U | KRR W1 (registered): G100 -0.005(-0.2s) G200 +0.045(+1.8s) G300 +0.056(+2.1s)* G1M +0.085(+4.0s)* G3M +0.023(+0.7s) | chi2 96.25/48 p 4.5e-05 -> FAILS
+  [alt] U | KRR W0: G100 -0.005(-0.2s) G200 +0.045(+1.7s) G300 +0.049(+1.9s) G1M -0.003(-0.1s) G3M -0.558(-20.6s)* | chi2 652.18/48 p 6.4e-107 -> FAILS
+  [alt] U | raw K1000 D7 W1: G100 -0.049(-1.2s) G200 +0.026(+0.6s) G300 +0.017(+0.5s) G1M +0.001(+0.0s) G3M -0.179(-3.8s)* | chi2 69.00/44 p 0.0094 | lambda 0.795, 1.253, 1.291, 1.261 -> FAILS
+  [alt] U | raw K1000 D7 W0: G100 -0.048(-1.2s) G200 +0.028(+0.7s) G300 +0.014(+0.4s) G1M -0.078(-2.4s)* G3M -0.585(-14.2s)* | chi2 299.10/44 p 1.2e-39 | lambda 0.764, 1.243, 1.288, 1.261 -> FAILS
+  [alt] base W1 for comparison: G100 -0.003(-0.1s) G200 +0.008(+0.3s) G300 +0.045(+1.7s) G1M +0.181(+7.4s)* G3M +0.272(+6.4s)* | chi2 195.83/48 p 9.3e-20
+  [alt] MUTATE U capped at X: chi2 170.86 -> BITES
+
+===== (1b) G11a, U + (a0): inward-only redistribution of U's own charge (beta = 0)
+CHECK A2_linearity|canonical: PASS {"rel": 1.4638233300724546e-13}
+  [canonical] U + (a0) class minimiser | KRR W1 (registered): G100 +0.039(+1.4s) G200 +0.074(+2.8s)* G300 +0.001(+0.0s) G1M +0.032(+1.6s) G3M +0.045(+1.4s) | chi2 93.70/48 p 8.8e-05 -> FAILS
+  [canonical] U + (a0) class minimiser | KRR W0: G100 +0.040(+1.5s) G200 +0.073(+2.7s)* G300 -0.006(-0.2s) G1M -0.043(-2.3s)* G3M -0.546(-19.9s)* | chi2 630.07/48 p 1.8e-102 -> FAILS
+  [canonical] U + (a0) class minimiser | raw K1000 D7 W1: G100 -0.005(-0.1s) G200 +0.055(+1.3s) G300 -0.039(-1.1s) G1M -0.053(-1.7s) G3M -0.152(-3.1s)* | chi2 64.43/44 p 0.024 | lambda 0.770, 1.236, 1.305, 1.266 -> FAILS
+  [canonical] U + (a0) class minimiser | raw K1000 D7 W0: G100 -0.003(-0.1s) G200 +0.057(+1.4s) G300 -0.041(-1.2s) G1M -0.115(-3.8s)* G3M -0.571(-13.8s)* | chi2 292.20/44 p 2.3e-38 | lambda 0.737, 1.226, 1.302, 1.266 -> FAILS
+  [canonical] U + (a0): class minimum chi2 93.70 (feasible True); u [0.086, 0.141, 0.212, 0.145, 0.323, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+CHECK A2_linearity|alt: PASS {"rel": 8.161586331439464e-14}
+  [alt] U + (a0) class minimiser | KRR W1 (registered): G100 -0.001(-0.0s) G200 +0.040(+1.6s) G300 -0.004(-0.2s) G1M +0.023(+1.1s) G3M +0.007(+0.2s) | chi2 79.77/48 p 0.0027 -> FAILS
+  [alt] U + (a0) class minimiser | KRR W0: G100 -0.001(-0.0s) G200 +0.039(+1.5s) G300 -0.011(-0.5s) G1M -0.059(-3.2s)* G3M -0.577(-22.1s)* | chi2 719.19/48 p 1.7e-120 -> FAILS
+  [alt] U + (a0) class minimiser | raw K1000 D7 W1: G100 -0.022(-0.5s) G200 +0.044(+1.1s) G300 -0.020(-0.6s) G1M -0.040(-1.2s) G3M -0.169(-3.5s)* | chi2 64.83/44 p 0.022 | lambda 0.737, 1.176, 1.232, 1.201 -> FAILS
+  [alt] U + (a0) class minimiser | raw K1000 D7 W0: G100 -0.020(-0.5s) G200 +0.046(+1.1s) G300 -0.023(-0.6s) G1M -0.110(-3.6s)* G3M -0.579(-14.2s)* | chi2 301.87/44 p 3.6e-40 | lambda 0.706, 1.165, 1.229, 1.201 -> FAILS
+  [alt] U + (a0): class minimum chi2 79.77 (feasible True); u [0.056, 0.097, 0.155, 0.061, 0.323, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+===== (2) global budget on CFG556's halo model
+  [canonical] x_ta: node vs M^(-1/6) scaling at the bins: 138.47/138.47, 112.12/113.98, 103.84/104.27, 96.17/96.64
+  [canonical] primary: M_ta >= bin 1's region: F_ta 0.657, extra cold in regions E +0.217 of the cosmic cold, outside A +0.343 -> BUDGET FEASIBLE; f range 0.42-2.31 over log M_b 10.23-14.62; MUTATE f=1: E 0.0e+00
+  [canonical] bracket: grid minimum: F_ta 1.037, extra cold in regions E +1.600 of the cosmic cold, outside A -0.037 -> BUDGET INFEASIBLE; f range 0.42-9.75 over log M_b 6.49-14.62; MUTATE f=1: E 0.0e+00
+  [alt] x_ta: node vs M^(-1/6) scaling at the bins: 152.24/152.24, 123.27/125.31, 114.17/114.64, 105.73/106.25
+  [alt] primary: M_ta >= bin 1's region: F_ta 0.657, extra cold in regions E +0.305 of the cosmic cold, outside A +0.343 -> BUDGET FEASIBLE; f range 0.47-2.54 over log M_b 10.23-14.62; MUTATE f=1: E 0.0e+00
+  [alt] bracket: grid minimum: F_ta 1.037, extra cold in regions E +1.863 of the cosmic cold, outside A -0.037 -> BUDGET INFEASIBLE; f range 0.47-10.72 over log M_b 6.49-14.62; MUTATE f=1: E 0.0e+00
+
+===== (3) G13a, ZN4 chain (G-OUT-M3, G-MID-T3), f* 0.034 direct, f* 0.0615 by the same relative lift
+  [canonical h0672] f* 0.034: Z_out +4.41 -> +2.47, Z_mid +2.17 -> +0.27
+  [canonical h0672] f* 0.0615: Z_out +4.13 -> +2.13, Z_mid +2.00 -> +0.04
+CHECK K0_G13a|h0672: PASS {"Z": 4.408133798720584}
+  [canonical h0672] outer lift +22.0 %, mid +30.8 %; U cold / record cold (min, median, max) [2.22, 2.93, 3.91] -> G13a FAILS (toward the needed lift); X-COP NOT EVALUABLE (cluster charge x 2.93)
+  [alt h0686] f* 0.034: Z_out +4.07 -> +1.15, Z_mid +2.54 -> -0.24
+  [alt h0686] f* 0.0615: Z_out +3.81 -> +0.79, Z_mid +2.37 -> -0.49
+CHECK K0_G13a|h0686: PASS {"Z": 4.073680705868256}
+  [alt h0686] outer lift +34.9 %, mid +47.2 %; U cold / record cold (min, median, max) [2.47, 3.26, 4.35] -> G13a PASSES (toward the needed lift); X-COP NOT EVALUABLE (cluster charge x 3.26)
+
+===== (4) SPARC G10a and HUD G10c rows: x_out against the node's x_ta
+  [canonical] rows 258: max x_out/x_ta HUD 0.0642, SPARC 0.0556; beyond x_ta 0 -> UNCHANGED
+  [alt] rows 258: max x_out/x_ta HUD 0.0642, SPARC 0.0556; beyond x_ta 0 -> UNCHANGED
+  [canonical] bin 1: U gives 2.319 X against the demanded 3.010 X (not tuned)
+  [canonical] OVERALL U: U EXCLUDED ['G11a']
+  [canonical] OVERALL U+a0: U EXCLUDED ['G11a']
+  [alt] bin 1: U gives 2.550 X against the demanded 3.010 X (not tuned)
+  [alt] OVERALL U: U EXCLUDED ['G11a']
+  [alt] OVERALL U+a0: U EXCLUDED ['G11a']
+A2 done. Information only; adopts nothing; changes no gate word.

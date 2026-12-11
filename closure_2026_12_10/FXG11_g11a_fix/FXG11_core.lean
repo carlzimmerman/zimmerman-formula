@@ -98,4 +98,31 @@ theorem esd_eq_point_iff (Mtot Mcyl S R : ℝ) (hR : 0 < R) (hM : Mcyl ≤ Mtot)
   field_simp at heq
   linarith
 
+/-- (A2) the law's phantom mass Mph(x) = sqrt(1/4 + x^2) - 1/2 lies between x - 1/2 and x for x >= 0. -/
+theorem mph_bounds (x : ℝ) (hx : 0 ≤ x) :
+    x - 1 / 2 ≤ Real.sqrt (1 / 4 + x ^ 2) - 1 / 2 ∧ Real.sqrt (1 / 4 + x ^ 2) - 1 / 2 ≤ x := by
+  constructor
+  · have h1 : |x| ≤ Real.sqrt (1 / 4 + x ^ 2) := Real.abs_le_sqrt (by nlinarith)
+    have h2 : x ≤ |x| := le_abs_self x
+    linarith
+  · have h : Real.sqrt (1 / 4 + x ^ 2) ≤ Real.sqrt ((x + 1 / 2) ^ 2) := Real.sqrt_le_sqrt (by nlinarith)
+    rw [Real.sqrt_sq (by linarith)] at h
+    linarith
+
+/-- (A2) r_ta grows as M^(1/3) and r_M as M^(1/2), so x_ta = r_ta / r_M scales as M^(-1/6). -/
+theorem xta_exponent (M : ℝ) (hM : 0 < M) : M ^ ((1 : ℝ) / 3) / M ^ ((1 : ℝ) / 2) = M ^ (-(1 : ℝ) / 6) := by
+  rw [← Real.rpow_sub hM]; norm_num
+
+/-- (A2) the budget identity: if a mass fraction F lies in regions holding f times the share and the mean share is
+kept, the rest holds g = (1 - f F) / (1 - F), which is negative exactly when f F > 1. -/
+theorem budget_identity (F f g : ℝ) (hF0 : 0 < F) (hF1 : F < 1) (h : F * f + (1 - F) * g = 1) :
+    g = (1 - f * F) / (1 - F) ∧ (g < 0 ↔ 1 < f * F) := by
+  have hd : 0 < 1 - F := by linarith
+  have hg : (1 - F) * g = 1 - f * F := by linarith
+  refine ⟨?_, ?_⟩
+  · rw [eq_div_iff hd.ne']; linarith
+  · constructor
+    · intro hn; nlinarith
+    · intro hp; by_contra hc; push Not at hc; nlinarith
+
 end FXG11

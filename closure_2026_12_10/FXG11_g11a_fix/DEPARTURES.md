@@ -23,3 +23,9 @@ None of these changes a word.
 - **D6 (A1 run).** The first A1 run was killed at 115 s by a timeout wrapper in my own shell command (exit 124), during
   V2. Its log is kept as `run_a1_first_attempt_killed.txt`. Its V1 lines are identical to the complete rerun's
   (`run_a1.txt`). The code was not changed between the two runs.
+- **D7 (A2 item (3), overlap with FXG13).** After the A2 criteria were frozen (with item (3), G13a / X-COP), a scope
+  change moved the cluster grade of Model U to FXG13, and `fxg11_u.py` was committed for it. Since the criteria were
+  already frozen, item (3) is kept as frozen, and the overlap is disclosed. This lane grades only the two keys
+  G-OUT-M3 and G-MID-T3, and at f* 0.0615 it applies the f* 0.034 relative lift rather than rerunning the chain. Where
+  FXG13 grades the same clusters, its fuller grade governs. Here, G13a carries no weight in the overall U word, by the
+  frozen rule.

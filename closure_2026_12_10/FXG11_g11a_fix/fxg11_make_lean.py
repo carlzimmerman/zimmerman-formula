@@ -39,10 +39,26 @@ def words(mut=False):
         q = A1[f"V2|{f}"]["q >= 0"]; sl = int(round(1000 * q["slope"])); v3 = A1[f"V3|{f}"]["(i) Mph(x_ta)/X"]; s3 = int(round(1e4 * v3["slope"]))
         s.append(f"-- A1 V2/V3 {f}: q per bin {[round(x, 3) for x in q['q']]}, demand slope {q['slope']:+.3f}; Mph(x_ta)/X slope {v3['slope']:+.4f}")
         s.append(f"theorem v3_same_sign_{f} : ({sl} : Int) < 0 ∧ ({s3} : Int) < 0 := by decide")
-    s += ["end FXG11W", "", "#print axioms FXG11.esd_le_point", "#print axioms FXG11.esd_eq_point_iff",
+    A2 = json.load(open(os.path.join(HERE, "fxg11_a2.json")))["A2"]
+    s += ["-- A2 Model U: G11a on the registered KRR W1 cell (chi2 x 1000 floor above the line -> FAILS), budget E <= A (x 1e4), G10 rows beyond x_ta",
+          "def wordU (g11aFails budgetOk g10Same : Bool) : Nat := if g11aFails || !budgetOk || !g10Same then 0 else 1"]
+    for f in ("canonical", "alt"):
+        for m in ("U", "U+a0"):
+            c = A2[f"{m}|{f}"]["KRR W1 (registered)"]["chi2"]; t = m.replace("+", "p")
+            cc = (LINE - 1) if (mut and f == "canonical" and m == "U") else mi(c)
+            s.append(f"-- A2 {m} {f}: KRR W1 chi2 {c:.3f}")
+            s.append(f"theorem a2_{t}_g11a_fails_{f} : LINE_ < {cc} := by decide")
+        b = A2[f"budget|{f}"]["primary: M_ta >= bin 1's region"]; E = int(math.ceil(1e4 * b["E"])); A = int(math.floor(1e4 * b["A"]))
+        s.append(f"theorem a2_budget_feasible_{f} : {E} ≤ {A} := by decide")
+        s.append(f"theorem a2_g10_unchanged_{f} : ({A2[f'G10|{f}']['n_beyond']} : Nat) = 0 := by decide")
+        cU = (LINE - 1) if (mut and f == "canonical") else mi(A2[f"U|{f}"]["KRR W1 (registered)"]["chi2"])
+        s.append(f"theorem a2_word_{f} : wordU (decide (LINE_ < {cU})) (decide ({E} ≤ {A})) (decide (({A2[f'G10|{f}']['n_beyond']} : Nat) = 0)) = 0 := by decide")
+    s += ["end FXG11W", "", "#print axioms FXG11.mph_bounds", "#print axioms FXG11.xta_exponent", "#print axioms FXG11.budget_identity",
+          "#print axioms FXG11.esd_le_point", "#print axioms FXG11.esd_eq_point_iff",
           "#print axioms FXG11.beta_bounds", "#print axioms FXG11.esd_offset_free", "#print axioms FXG11.layout_law_local",
           "#print axioms FXG11.layout_total", "#print axioms FXG11W.a_word_canonical", "#print axioms FXG11W.c_word_alt", ""]
     return "\n".join(s)
 open(os.path.join(HERE, "FXG11.lean"), "w").write(core + words(False))
 open(os.path.join(HERE, "FXG11_MUTATE.lean"), "w").write(core + words(True).replace("namespace FXG11W", "-- MUTATE: arm (a) canonical pass flag flipped to true; a_word_canonical must fail\nnamespace FXG11W"))
-print("wrote FXG11.lean, FXG11_MUTATE.lean")
+open(os.path.join(HERE, "FXG11_A2_MUTATE.lean"), "w").write(core + words(False).replace("namespace FXG11W", "-- MUTATE (A2): U canonical KRR W1 chi2 set one below the line; a2_U_g11a_fails_canonical must fail\nnamespace FXG11W", 1).replace(f"theorem a2_U_g11a_fails_canonical : LINE_ < {mi(json.load(open(os.path.join(HERE, 'fxg11_a2.json')))['A2']['U|canonical']['KRR W1 (registered)']['chi2'])}", f"theorem a2_U_g11a_fails_canonical : LINE_ < {LINE - 1}"))
+print("wrote FXG11.lean, FXG11_MUTATE.lean, FXG11_A2_MUTATE.lean")
