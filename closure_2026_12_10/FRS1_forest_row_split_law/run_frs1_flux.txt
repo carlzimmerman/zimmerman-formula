@@ -1,0 +1,26 @@
+run_frs1_flux: FRS1 stage-2 numbers (flux level), 2026-12-10. Carl's decision (2026-12-10). Information only; adopts nothing;
+changes no gate word. kappa = 1/2, 5.41 and L* FITTED. Commands run from this folder; python 3.13.9, numpy 1.26.4, scipy 1.14.1.
+E = OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4 PYTHONHASHSEED=0 nice -n 19
+
+1. E python3 frs1_flux.py transfer  -> exit 0; 19 s wall. Known answer (f) PASS (max |diff| 0 against frs1.json).
+   Check before the job (ps): no other large job running.
+PROJECTION (written by the job after its first part, prim_z2.2_s0_N384.json, before any other part): build 2.0 s, flux 5.1 s per field at N 384; stages 1-5: 1 0.47 h, 2 0.02 h, 3 0.47 h, 4 0.21 h, 5 0.04 h; total 1.21 h; 10-hour rule -> dropped stages: none
+2. E python3 frs1_flux.py run --only-anchor-primary  -> exit 0; 410 s wall; peak RSS 14.3 GB (time -l). Six primary
+   parts at the anchors (seeds 0, 1), 66-71 s each. The projection line above was written by the job after its first part.
+3. E python3 frs1_flux.py grade --ka-only  -> exit 0; on the anchor parts: (a) PASS (6/6 exact), (b) PASS 72/72 rows,
+   (c) PASS on the anchors present (max |R_F - 1| 1.85e-6), (d) PASS (2.0e-14), (f) PASS. Gate at r = 1: 0.
+   Check before the job (ps): another session's process (about 5.7 GB, 2 cores) had just started; waited about 2 min
+   until it ended, then started step 4.
+4. E python3 frs1_flux.py run  -> exit 0; 2926 s wall (69 further parts: 18 primary, 3 mutation, 27 thermal/velocity
+   bracket, 9 field bracket, 12 reading T, 6 resolution; the 6 anchor primary parts of step 2 were skipped as present);
+   peak RSS 48.3 GB (time -l; peak footprint 50.7 GB; 0 swaps). The peak is far above step 2's 14.3 GB; its cause was
+   not isolated (candidates: the velocity bracket's int64 index arrays and bincounts in tau_field, the cached N 256 and
+   N 384 grids, allocator retention). Flagged, not fixed: it did not change any number.
+5. E python3 frs1_flux.py grade  -> exit 0; about 1 s. Writes frs1_flux.out/.json and frs1_flux_MUTATE.out/.json.
+6. E python3 frs1_flux.py grade  -> exit 0; all four outputs byte-identical to step 5 (cmp). Only the grading was
+   repeated; no field part was regenerated, so the fields' run-to-run reproducibility (4-thread FFTs can differ in the
+   last bits) is not checked.
+Wall time: projected 1.21 h for the whole plan (stages 1-5); actual 19 + 410 + 2926 s = 56 min of compute, plus grading.
+Stages dropped: none (projection under 10 hours). Bugs fixed: none in the numbers path (two edits before any part was
+computed: the H1 dust reference cached per wavenumber; known answer (c) allowed to read only the bins present when run
+with --ka-only). Hygiene grep (home paths, names, banned words, emails) on every file written: clean.
