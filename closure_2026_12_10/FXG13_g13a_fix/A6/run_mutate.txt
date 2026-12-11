@@ -1,0 +1,37 @@
+FXG13 A6 MUTATE: G13a grader assumption audit. Adopts nothing; changes no gate word.
+  krr1.py sha256 a72076829adbd36f; F1 C5d F(z_l) {0.1: 1.0375923185666356, 0.2: 1.0889601163820604, 0.3: 1.1135748573427986, 0.4: 1.1494793393722644, 0.5: 1.13948185459037}; F1 boost OUTER [[0.95, 0.954], [0.949, 0.955]]
+  CHECK K1_krr1_sigma8: PASS {'sigma8': {'canonical': 0.8449512107887405, 'alt': 0.8448169362141356}, 'krr1_printed': {'canonical': 0.845, 'alt': 0.8448}}
+  [BASE f* 0.034] 37 s
+    canonical: h0672 M3 +4.408 MID-b +1.07 OUT-all +0.82 | h0686 M3 +4.074 MID-b +1.24 OUT-all +0.81 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP +0.0129 / 0.0750
+    alt: h0672 M3 +4.407 MID-b +1.07 OUT-all +0.82 | h0686 M3 +4.070 MID-b +1.24 OUT-all +0.81 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP +0.0129 / 0.0750
+  CHECK K0_chain_base|h0672: PASS {'Z': 4.408133798720584, 'ref': 4.408134}
+  CHECK K0_chain_base|h0686: PASS {'Z': 4.073680705868256, 'ref': 4.073681}
+  CHECK K0_xcop|canonical: PASS {'mean': 0.012892785989206665, 'rms': 0.07499191822919213}
+  CHECK K0_xcop|alt: PASS {'mean': 0.012892785989206665, 'rms': 0.07499191822919213}
+  [A1 f* 0.034] 65 s
+    canonical: h0672 M3 +4.416 MID-b +1.07 OUT-all +0.84 | h0686 M3 +4.081 MID-b +1.24 OUT-all +0.83 | 11 of 15, over 2: ['G-MID-T3', 'G-OUT-M2', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP +0.0129 / 0.0750
+    alt: h0672 M3 +4.415 MID-b +1.07 OUT-all +0.84 | h0686 M3 +4.077 MID-b +1.24 OUT-all +0.83 | 11 of 15, over 2: ['G-MID-T3', 'G-OUT-M2', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP +0.0129 / 0.0750
+    canonical 2-halo: n 1304, bias median 2.99, M_h median 3.03e+14, r_ex median 5.97 Mpc; DeltaSigma_2h at the OUTER bins (Msun/pc^2) median -0.021 / -0.047
+    alt 2-halo: n 652, bias median 2.83, M_h median 2.61e+14, r_ex median 5.97 Mpc; DeltaSigma_2h at the OUTER bins (Msun/pc^2) median -0.021 / -0.044
+  CHECK K2_xcop_unchanged|A1|0.034|canonical: PASS {'mean': 0.012892785989206665, 'rms': 0.07499191822919213}
+  CHECK K2_xcop_unchanged|A1|0.034|alt: PASS {'mean': 0.012892785989206665, 'rms': 0.07499191822919213}
+  [NOEX f* 0.034] 66 s
+    canonical: h0672 M3 +3.738 MID-b +1.06 OUT-all +0.39 | h0686 M3 +3.430 MID-b +1.23 OUT-all +0.37 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP +0.0129 / 0.0750
+    alt: h0672 M3 +3.738 MID-b +1.06 OUT-all +0.39 | h0686 M3 +3.427 MID-b +1.24 OUT-all +0.37 | 12 of 15, over 2: ['G-MID-T3', 'G-OUT-M3', 'G-OUT-Mall'] | X-COP +0.0129 / 0.0750
+    canonical 2-halo: n 1304, bias median 2.99, M_h median 3.03e+14, r_ex median 0.00 Mpc; DeltaSigma_2h at the OUTER bins (Msun/pc^2) median +1.142 / +1.274
+    alt 2-halo: n 652, bias median 2.83, M_h median 2.61e+14, r_ex median 0.00 Mpc; DeltaSigma_2h at the OUTER bins (Msun/pc^2) median +1.072 / +1.192
+  CHECK K2_xcop_unchanged|NOEX|0.034|canonical: PASS {'mean': 0.012892785989206665, 'rms': 0.07499191822919213}
+  CHECK K2_xcop_unchanged|NOEX|0.034|alt: PASS {'mean': 0.012892785989206665, 'rms': 0.07499191822919213}
+
+===== arms: G-OUT-M3 Z (h 0.672 / 0.686), G-MID-b, G-OUT-all, keys passing
+  [canonical f* 0.034] base                       M3 +4.408 / +4.074 | MID-b +1.07 / +1.24 | OUT-all +0.82 / +0.81 | 12 of 15 | line FAILS
+  [canonical f* 0.034] a1                         M3 +4.416 / +4.081 | MID-b +1.07 / +1.24 | OUT-all +0.84 / +0.83 | 11 of 15 | line FAILS
+  [canonical f* 0.034] MUTATE r_ex 0              M3 +3.738 / +3.430 | MID-b +1.06 / +1.23 | OUT-all +0.39 / +0.37 | 12 of 15 | line FAILS
+  [alt f* 0.034] base                       M3 +4.407 / +4.070 | MID-b +1.07 / +1.24 | OUT-all +0.82 / +0.81 | 12 of 15 | line FAILS
+  [alt f* 0.034] a1                         M3 +4.415 / +4.077 | MID-b +1.07 / +1.24 | OUT-all +0.84 / +0.83 | 11 of 15 | line FAILS
+  [alt f* 0.034] MUTATE r_ex 0              M3 +3.738 / +3.427 | MID-b +1.06 / +1.24 | OUT-all +0.39 / +0.37 | 12 of 15 | line FAILS
+  CHECK MUTATE_noexclusion_bites|canonical: PASS {'max_dZ_M3': 0.6772407268004401}
+  CHECK MUTATE_noexclusion_bites|alt: PASS {'max_dZ_M3': 0.6771191104179017}
+
+FXG13 A6 done (167 s, peak RSS 0.05 GB).
+exit 0
