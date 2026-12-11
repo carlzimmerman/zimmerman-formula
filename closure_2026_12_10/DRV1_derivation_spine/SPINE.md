@@ -223,7 +223,7 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 |---|---|---|---|
 | S1 | **PROVED** | DRV1/FormB, DRV1/Spine, DRV1/Background |  |
 | S2a | **PROVED** | DRV1/Law |  |
-| S2b | **OPEN** | ELV1, ELV1.D3, DRV1/Spine | continuum existence and regularity of the AQUAL field (H^1 with Dirichlet traces, Poincare, weak lower semicontinuity, Rellich); the stationarity <=> EL equivalence itself is proved for C^2 (weak form: C^1) fields |
+| S2b | **OPEN** (A11, narrowed) | ELV1, ELV1.D3, DRV1/Spine, SOB1/Direct, Diag, Box, Space, Pointwise, Functional, Link, Complete, Bases, TestMem, Poisson, PoissonC2, Lattice, H1c, Flux, DQ, NirBase, Nirenberg, NirBound, H2loc | (SOB1 + A1 + A2) continuum AQUAL on boxes PROVED: exactly one minimiser in H^1_0(Q) for every box (`SOB1.Box.aqual_existsUnique`), weak EL (`aqual_weak_EL`), Poincare, Rellich, `test_mem_H10`; off field nulls (|grad u| >= delta, R3-H assumed) the minimiser is H^2_loc and solves the field equation a.e. (`formB_strong_EL_ae`); R-C1 closed for the linear (Newtonian) flux (`poisson_C2_of_sobolev`). Residual: R3-H (a lower bound on |grad u| near the scorecard radii, assumed not derived), R4-H (C^{1,alpha} / C^2 of the AQUAL minimiser; R-C1 is its content), domains other than boxes (R^3 included). These are mathematical residuals, not postulates, so the row stays OPEN under A9 |
 | S2c | **PROVED** | DRV1/Field |  |
 | S3 | **PROVED** | DRV1/Law |  |
 | S4 | **PROVED** | DRV1/Law, DRV1/Field, DRV1/Spine, ELV1 |  |
@@ -239,28 +239,37 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 | S10a | **PROVED** | DRV1/Phantom |  |
 | S10b | **PROVED** | DRV1/Phantom, DRV1/Spine |  |
 | S10c | **PROVED** | DRV1/Phantom, DRV1/Law |  |
-| S10c-disc | **PROVED-DISCRETE** (A10) | DRV1/Disc, DRV1/ELV2, DRV1/Newton, DRV1/Split, DRV1/Solve2, DRV1/Assemble, DRV1/Closure, DRV1/Lattice, DRV1/Variational | residual for COMPLETE only: the continuum limit (Gamma-convergence of the lattice energy to AQUAL) |
+| S10c-disc | **PROVED-DISCRETE** (A10) | DRV1/Disc, DRV1/ELV2, DRV1/Newton, DRV1/Split, DRV1/Solve2, DRV1/Assemble, DRV1/Closure, DRV1/Lattice, DRV1/Variational | residual for COMPLETE only: the continuum limit (Gamma-convergence of the lattice energy to AQUAL). A11 (SOB1): the continuum target on boxes is `SOB1.Box.aqual_existsUnique`; Gamma-convergence of a variational lattice to it is not proved (SOB1 T11 not attempted), so the word stays PROVED-DISCRETE |
 | S11a | **PROVED** | DRV1/Lensing, DRV1/Spine |  |
 | S11b | **PROVED** | DRV1/Lensing |  |
 | S12a | **PROVED** | DRV1/Solar |  |
-| S12b | **POSTULATE (P14; its number L* FITTED)** | DRV1/Solar, DRV1/Rules |  |
+| S12b | **POSTULATE (P14, restated in A11; its number L* FITTED)**; Carl's decision (2026-12-10) on SKY1's patch labels it PROVED (PARTIAL), a label outside A9's words, recorded and flagged | DRV1/Solar, DRV1/Rules, SKY1, BHS1 (Join, Motion) | graded by A9's rule in A11: (A) does not derive the step as the scorecard uses it. SKY1: the screen's linear kernel is Lean (`SKY1.lam_par`, `lam_perp`, `pole_iff`, `kernel_q0`), the nonlinear 3-D stiffened solve is numerics (QX17C, C6, D10, LSB1, SSG1), and inside L* the action gives g - g_N = G M / L*^2, not 0. BHS1 A1/A2: (A) admits P14's structure for every R as a weak solution, but the unique regular static clock is the held one (the law everywhere), and neither motion nor the cosmic clock forces R. The branch, the weak class and R = L* are selected, not derived. MUT2 erratum E2 dropped (SKY1). Open cross-lane item: SKY1 places L* in (A)'s gamma_L F(Pi) term; BHS1 (D4, D17) drops gamma_L from its reductions and finds that any clock-gradient term removes the weak family |
 | S12c | **PROVED** | DRV1/Solar, PNX1 |  |
-| S12d | **OPEN** | DRV1/PPN, DRV1/PNDerive, PNX1 | the covariant variation is sympy (PNX1; Mathlib has no Lorentzian curvature of a general metric); the held clock against a moving source is NOT DERIVABLE (needs the P-sector khronon current, or a postulate named by Carl); items (b)-(d) and (f) of its row |
+| S12d | **OPEN** | DRV1/PPN, DRV1/PNDerive, PNX1, BHS1 | the covariant variation is sympy (PNX1; Mathlib has no Lorentzian curvature of a general metric); the held clock against a moving source is NOT DERIVABLE (needs the P-sector khronon current, or a postulate named by Carl; candidate P18 in this file, not adopted); items (b)-(d) and (f) of its row. BHS1 A1: the held clock is the unique regular static clock around a star (C = 0), so the held-clock premise is consistent with (A) in the static class, but the Newton-inside screen the solar-system numbers need is not (a held clock carries the a0 boost to the centre). BHS1 A2: the held clock is admitted wherever the clock stops relative to the body; where it stops is not set by (A). The 3-D moving case with shells is OPEN (BHS1) |
 | S13a | **PROVED** | DRV1/Cosmo, DRV1/Background |  |
 | S13b | **PROVED** | DRV1/Cosmo |  |
 | S13c | **PROVED** | DRV1/Cosmo, DRV1/Background |  |
 | S13d | **COMPLETE-WITH-NUMERICS (P17)** (A10) | DRV1/Perturb, DRV1/Hierarchy | R3n and R3n2 FAILED as frozen (counted as failures); R3n3 (CAMB approximations off / late) PASSED 1.03e-6 vs 1e-3; P17 names the numerics |
 | S14a | **PROVED** | DRV1/Law |  |
-| S14b | **OPEN** | DRV1/Health, DRV1/Scalar, DRV1/G8bChain | G8b's continuum hypotheses H-W, H-R, H-T (no Sobolev spaces with boundary conditions, closed forms or Friedrichs extension in Mathlib); the quadratic action's derivation is KM1's sympy; non-FRW backgrounds are C5's WKB numerics |
+| S14b | **OPEN** | DRV1/Health, DRV1/Scalar, DRV1/G8bChain, SOB1/Forms, HLT1 | H-W, H-R, H-T NOT DISCHARGED. Box / Dirichlet / real analogues PROVED (SOB1): `SOB1.Box.bw_bounded`, `spectral_gap` (B-W); `bt_lower`, `bt_upper`, `bt_symm` (B-T); `br_existsUnique` (B-R, Lax-Milgram). G8b's statements need the graded spherical shell with a Neumann inner face, over complex scalars. The quadratic action's derivation is KM1's sympy. Non-FRW static backgrounds at PN order: HLT1 (quadratic action exact; Omega^2 = rho_tau (k^2/chi - K), chi > 0, no gradient instability where rho_tau >= 0, bounded soft-side rate in host-field lobes; Lean HLT1, 11 theorems); residual beyond-PN, the covariant full-metric quadratic action about P0 != 0, nonlinear stability. SKY1's flagged conjugate pair: closed as an ARTEFACT (HLT1 B0) |
 | S15 | **PROVED** | DRV1/Cosmo, DRV1/FormB |  |
-| S16 | **POSTULATE (P16; v*(0), the R_3 fraction FITTED)** | DRV1/Cosmo, DRV1/Rules |  |
+| S16 | **POSTULATE (P16; v*(0), the R_3 fraction FITTED)** | DRV1/Cosmo, DRV1/Rules | A11 note (BHS1 A2, information only): with q_c > 0, (A) joins a held law zone to the Hubble-flow clock at r_j >= 0.4^(1/3) r_0, r_0 = (GM/q_c)^(1/3), a free constant (Sun 111-122 pc, MW-like galaxy 0.44-0.48 Mpc); reverse orientation to P14; not forced, so P16 stays a postulate |
 | S17 | **FITTED (L*)** | DRV1/FormB |  |
+| S18 (A11, new) | **OPEN** | BHS1/Stealth, BHS1/Horizons, BHS1/FarZone | action (A)'s static spherical vacuum solution is Schwarzschild-de Sitter with the clock on Painleve-Gullstrand time (Q = 1, A = 0, P = 0, charge 0); no universal horizon; photon sphere 3M, shadow = Schwarzschild's (EHT CONSISTENT, PROVISIONAL bounds). Lean holds the algebra (`BHS1.hamiltonian`, `killing_horizon`, `shadow_b`); the reduced EL of (A) in A, B and the tilted clock is sympy (covariant re-check numeric), a CAS step with no named postulate: OPEN under A9. Open items: a static hole inside a law zone has no regular solution in (A) (junction forced to the horizon scale, held clock log-singular); non-static clocks untested |
 
 Counts (34 rows) after A10: PROVED 26, PROVED-DISCRETE 1 (S10c-disc), COMPLETE-WITH-NUMERICS 1 (S13d), POSTULATE 2,
 FITTED 1, OPEN 3. (A9: PROVED 26, PROVED-DISCRETE 0, COMPLETE-WITH-NUMERICS 0, POSTULATE 2, FITTED 1, OPEN 5.)
 
 **SPINE CLOSED: NO** (three OPEN rows: S2b, S12d, S14b).
 **SPINE COMPLETE: NO** (also S10c-disc's continuum limit and S13d's P17).
+
+Counts after A11 (A9's words; 34 rows): PROVED 26, PROVED-DISCRETE 1, COMPLETE-WITH-NUMERICS 1, POSTULATE 2 (P14,
+P16), FITTED 1, OPEN 3 (S2b, S12d, S14b). With the new row S18 (35 rows): OPEN 4. Under the label of Carl's decision on
+SKY1's patch (S12b PROVED (PARTIAL)): POSTULATE 1 (P16), PROVED (PARTIAL) 1; that label is outside A9's word set and is
+flagged for Carl's decision, not counted here.
+
+**SPINE CLOSED: NO** (A11: S2b, S12d, S14b; S18 too).
+**SPINE COMPLETE: NO.**
 
 All postulates in one place (POSTULATES.md; FITTED: P6 kappa = 1/2, P11 X = 5.41, P14's L*, P16's v*(0) and R_3
 fraction; P17 named in A10 for S13d's numerics):
@@ -277,7 +286,7 @@ fraction; P17 named in A10 for S13d's numerics):
 - P11 | P-share: X = 5.41 units of charge per unit of baryons
 - P12 | P-noslip, P-lensing: Phi = Psi (the traceless equation carries no scalar term). Light bends by grad(Phi + Psi) in the weak field.
 - P13 | P-aether: The Foster-Jacobson alpha1, alpha2 and Jacobson's c_T^2 = 1/(1 - c13) for Einstein-aether, under the clock's map c1 = K_B, c3 = -K_B, c4 = c14 - K_B.
-- P14 | P-screen: Newton inside a length L*, the law outside. The covariant key is not defined in the action (MUT2 erratum E2).
+- P14 | P-screen (restated in A11): Around each bound system the khronon is in action (A)'s weak branch that falls from rest at R = L* (Newton inside, a phantom shell at L*, the law outside); (A) admits this branch for every R (BHS1 A2, datum E0 = Phi(R)) and does not select it; L* FITTED. (MUT2 erratum E2 dropped: it concerns MUT2's body-keyed member.)
 - P15 | rule 5: Counted once: a hot system holds X times the baryons that fell into it.
 - P16 | rule 6: The joint: in systems slower than v*(z), the law's halo inside R_3 and the reference layout outside.
 - P17 | numerics (A10, S13d only): standard photon-baryon-neutrino Boltzmann physics and recombination as integrated by CAMB 1.6.6; its approximation switches are bounded by the C_l check (production vs approximations off / late: TT 0.018, EE 0.026, TE 0.019 cosmic variance, line 0.1).
@@ -313,3 +322,58 @@ problem whose alpha1, alpha2 can be derived (the held clock's static case alread
 would stay OPEN under A9's rule until that variation is in Lean or Carl counts the CAS step. Accepting P18 is Carl's
 decision; it is a new physical input, and the PNX1 held-clock sizes (constant anomalous acceleration
 G M mu_K^2 / 2) would then need the planetary-ephemeris check PNX1 flagged.
+
+
+## A11: lane patches, consequence rows and one closure theorem (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A11.md`, origin 7e46b39304)
+
+Applied: SKY1 (S12b text, E2 dropped), HLT1 (S14b non-FRW text; SKY1's conjugate pair closed as ARTEFACT, HLT1 B0),
+SOB1 (S2b, S10c-disc, S14b through A2 R2-R4), BHS1 base / A1 / A2 (new row S18; notes on P14, S12d, P16), BHR1
+(consequence rows). No word moved: S2b stays OPEN (narrowed), S10c-disc stays PROVED-DISCRETE, S14b and S12d stay OPEN,
+P14 and P16 stay POSTULATE, S18 is OPEN.
+
+**Why P14 does not drop to "derived with FITTED L*".** The test frozen in A11 section 2: (A) must force the screened
+branch, the weak class and R = L* in every system with no input beyond the number L*. It does not. BHS1 A1: the unique
+regular static clock around a star is the held one, which gives the law everywhere, so the screened branch is a
+choice; BHS1 A2: the screened structure is a weak solution for every R, and neither motion nor the cosmic clock forces
+R; SKY1: only the linear screening kernel is Lean and, inside L*, (A)'s stiffened screen leaves g - g_N = G M / L*^2.
+What remains is a selection, now stated exactly (P14 above). Residual named for P14: the 3-D moving case with shells
+(BHS1 OPEN).
+
+**Consequence rows (not spine rows; not counted).**
+
+| row | word | Lean | postulates used |
+|---|---|---|---|
+| C1 r_M = sqrt(G M / a0) | PROVED | `BHS1.rM_sq`, `BHS1.rM_unit` | P5-P7 (a0 through the tie), with kappa FITTED |
+| C2 King-type M-sigma in form B | PROVED (relative to its two inputs) | `BHR1.weight_formB`, `weight_formB_R`, `M_sigma_of_balance`, `rinfl_over_rM_sq` | P1-P4 through the law's rule-4 form g_N = g^2/(a0 + g), P5-P7; plus two inputs outside the spine, named as antecedents: an isothermal King tracer and Eddington balance |
+| C3 T_H(a0) | PROVED (identity) | `BHR1.TH_at_a0` | P5-P7; the surface-gravity form kappa_s = c^4/(4 G M) is Schwarzschild's (S18) |
+| C4 7a Newtonian-limit shift bound (Gaia DR4 dormant holes) | PROVED (the bound); the per-system numbers are BHR1 A1 numerics | `DRV1.StaticSphere.newton_limit` (0 <= g - g_N <= a0); BHR1 has no Lean for 7a | P2-P4, P5-P7 |
+
+BHR1.lean is copied byte for byte to `fable_independent_2026/lean_2026/DRV1/BHR1.lean` so the DRV1 library can import
+it (BHR1's own file is untouched).
+
+**One closure theorem: `DRV1.CC.chain_closure` (`DRV1/ChainClosure.lean`).** `#print axioms`: [propext,
+Classical.choice, Quot.sound] (`drv1_a11_axioms.out`). MUTATE twins: dropping the `StaticSphere` hypothesis
+(`drv1_a11_mutate_M1.out`) or the `P14Screen` hypothesis (`drv1_a11_mutate_M2.out`) fails, as predicted. These
+twins fail at elaboration (the dropped name is unbound); they show that each postulate is named in the statement,
+not that it is logically indispensable to every conjunct. Build `lake build DRV1.ChainClosure`, peak RSS 3.4 GB.
+
+The theorem's hypotheses, which are the boundary of the theory as stated in Lean:
+1. `P : FormB` and `f : Footing`: P1 (F, through muB / nuB), P5 (the tie a0 = kappa c sqrt(G rho)), P6 kappa = 1/2
+   (FITTED), P7 (footing), P11 X = 5.41 (FITTED), L* (FITTED), and the data G, c, H0, Omega_L.
+2. `S : StaticSphere P.G (P.a0 f)`: P2 (radial EL), P3 (Gauss for the baryons), P4 (regularity at the centre).
+3. `Bg : Background P.G P.H0 P.X`: P9 (one conserved current), P10 (Friedmann with the share X).
+4. `ρΛ`, `hP8`: P8 (rho_Lambda constant in time).
+5. `scr : P14Screen`: P14 (the screen, L*).
+6. `J : P16Joint`: P16 (the joint; v*(0), the R_3 fraction FITTED).
+Explicit antecedents inside the conjuncts they limit (named residuals and outside inputs):
+7. R3-H: delta <= |grad u| a.e. on the cut-off region (strong EL a.e., S2b).
+8. R4-H: a C^2 representative of the box minimiser (pointwise EL, S2b).
+9. P12 / P13 as the KM3 O(e^2) field equations at gamma = 1 (beta = 1, S12c).
+10. Eddington balance (C2).
+Not in the theorem, because they are not Lean statements: S13d's P17 (Boltzmann numerics), the sympy steps of S12d,
+S14b (KM1) and S18, the lattice-to-continuum limit (S10c-disc), domains other than boxes (S2b), H-W / H-R / H-T (S14b).
+Conclusion: 20 conjuncts, the PROVED rows' Lean statements and C1-C4: the spherical law nu; the Newtonian-limit bound;
+a0 on both footings; a0 constant on FRW; the background expansion; the 3-D EL on every bounded open region (C^2
+fields); continuum AQUAL on every box (existence, uniqueness, weak EL; strong EL a.e. under R3-H; pointwise under
+R4-H); Newton's Poisson solve and the QUMOND second solve on R^3; PPN gamma = 1, beta = 1; the khronon health pieces
+(tensor sector, scalar kinetic term); P14's and P16's content; S18's Lean algebra; C1-C3.

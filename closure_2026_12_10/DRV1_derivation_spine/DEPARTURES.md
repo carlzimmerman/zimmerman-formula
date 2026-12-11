@@ -216,3 +216,22 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
   OMP 1); other stages 1.7-3.7 GB. No result depends on it; reported as a hygiene breach.
 - **A10-D6 (S13d).** R3n and R3n2 (A9) stay FAILS and are counted as such; S13d's word rests on R3n3 alone.
 
+## A11
+
+- **A11-D1 (build flag).** `lake build` in this toolchain has no `-j`; the build ran with LEAN_NUM_THREADS=2.
+- **A11-D2 (twin strength).** M1 and M2 fail at elaboration (the dropped name is unbound). This shows each postulate
+  is named in the statement; it does not show logical indispensability for every conjunct (many conjuncts are
+  universal mathematics that need no postulate).
+- **A11-D3 (root module).** `DRV1.lean` does not import `DRV1.ChainClosure`, so `lake build DRV1` does not pull in
+  SOB1 / BHS1; the closure theorem's axiom line is in `drv1_a11_axioms.out`, not in `drv1_axioms.out`.
+- **A11-D4 (BHR1 copy).** `DRV1/BHR1.lean` is a byte copy of BHR1's file (cmp identical when copied), placed so the DRV1
+  library can import it.
+- **A11-D5 (S12b).** Carl's decision on SKY1's patch labels S12b PROVED (PARTIAL); A9's frozen rules grade it
+  POSTULATE. Both are recorded; the counts use A9's words; flagged for Carl's decision. SKY1 and BHS1 disagree on
+  where L* sits (SKY1: (A)'s gamma_L term; BHS1 D4/D17: gamma_L outside its reductions); not resolved here.
+- **A11-D6 (consequence-row inputs).** C2 uses an isothermal King tracer and Eddington balance, C3 Schwarzschild's
+  surface gravity; these are named, outside the spine's postulates. C4's Lean content is the bound 0 <= g - g_N <= a0;
+  the 7a per-system numbers stay BHR1 A1 numerics.
+- **A11-D7 (not imported).** SKY1 and HLT1 are cited by theorem name; they are single files outside the declared Lean
+  libraries and are not imported by the closure theorem.
+

@@ -1,4 +1,26 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A10). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A11). kappa, X and L* are FITTED
+
+**Addendum A11 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A11.md`, origin 7e46b39304): SPINE CLOSED: NO.
+SPINE COMPLETE: NO.** A9's words, not moved; 34 rows: 26 PROVED, 1 PROVED-DISCRETE, 1 COMPLETE-WITH-NUMERICS,
+2 POSTULATE (P14, P16), 1 FITTED (L*), 3 OPEN (S2b, S12d, S14b); new row S18 (static hole) OPEN, so 4 OPEN over 35.
+- P14 does NOT drop to "derived with FITTED L*": (A) admits the screened structure as a weak solution for every R
+  (BHS1 A2), but the unique regular static clock is the held one (BHS1 A1) and nothing in (A) selects the branch,
+  the weak class or R = L*. P14 is restated as exactly that selection. Carl's decision on SKY1's patch labels S12b
+  PROVED (PARTIAL), which is outside A9's words: recorded in the row and flagged for Carl's decision (under that label
+  POSTULATE 1, PROVED (PARTIAL) 1). Cross-lane conflict flagged: SKY1 puts L* in (A)'s gamma_L F(Pi); BHS1 drops
+  gamma_L from its reductions.
+- S2b stays OPEN, narrowed by SOB1: continuum AQUAL on boxes PROVED (existence, uniqueness, weak EL, Poincare,
+  Rellich, H^1_0 membership, H^2_loc and the a.e. field equation off nulls); residual R3-H, R4-H, non-box domains.
+- S10c-disc stays PROVED-DISCRETE (no Gamma-convergence). S14b stays OPEN (HLT1 non-FRW text; SOB1 box analogues;
+  SKY1's conjugate pair closed as ARTEFACT). S12d stays OPEN (BHS1 notes; 3-D moving case with shells OPEN).
+- S18 (BHS1): Schwarzschild-de Sitter on a Painleve clock; Lean algebra only, the EL reduction is sympy: OPEN.
+- Consequence rows C1 r_M, C2 King M-sigma, C3 T_H(a0), C4 the 7a Newtonian-limit bound: PROVED in Lean relative to
+  the postulates they cite (C2 also needs a King tracer and Eddington balance, named as antecedents).
+- One closure theorem `DRV1.CC.chain_closure`: hypotheses = FormB (P1, P5-P7, P11; kappa, X, L* FITTED),
+  StaticSphere (P2-P4), Background (P9, P10), P8, P14Screen, P16Joint; explicit antecedents R3-H, R4-H, the KM3 PPN
+  equations, Eddington balance. 20 conjunct groups. Axioms [propext, Classical.choice, Quot.sound]; twins M1 (drop
+  StaticSphere) and M2 (drop P14Screen) fail as predicted. Build peak RSS 3.4 GB.
+
 
 **Addendum A10 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A10.md`, origin 4db953bd9c; amendment
 `FROZEN_CRITERIA_A10_AMENDMENT_V2F.md`, origin c065921872): SPINE CLOSED: NO. SPINE COMPLETE: NO.** 26 PROVED,
