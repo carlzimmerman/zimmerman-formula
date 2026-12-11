@@ -96,3 +96,20 @@
   stated, not run.
 - **D33 (MUTATE run).** M-a re-runs the whole reduction with F(0) = 3/7. Its second printed line (F(0) = 0, F'(0)
   free) is the same check as the main run.
+- **D34 (A4 domain and hypotheses).**
+  - The frozen text named the domain f(r) > 0. The Lean domain is 0 < f < 1, because the Painleve H = s sqrt(1 - f)/f
+    must be real there (s^2 = 1 covers both clock signs).
+  - The frozen W'(0) = F'(0) = 0 are stated as HasDerivAt W 0 0 and HasDerivAt F 0 0 (differentiability at 0 is
+    needed for the p slot).
+  - K != 0 is assumed.
+  - gamma_L and Lambda need no sign.
+- **D35 (A4 total derivative).**
+  - The frozen text allowed proving in Lean that the dropped total derivative has zero EL. That proof is not in Lean.
+  - Lean proves the jet identity (`eh_total_derivative`). The dropping step sits inside the named premise
+    `PalaisStaticSpherical`, beside the restriction and symmetric criticality.
+  - sympy K0 (b2) confirms that the EL of dX/dr vanish identically.
+- **D36 (A4 side item).**
+  - The Lambda branch with gamma_L is NOT COMPUTED.
+  - The by-hand premise (r_sw close to r_pk) fails for the Sun: r_pk is about 4 L*, inside LSB1's stiff zone, where
+    the field is at 0.018 / 0.015 of the law at 10 L*.
+  - The number needs a new boundary-value problem (LSB1's solver with the tidal term and an outer boundary below c/H).

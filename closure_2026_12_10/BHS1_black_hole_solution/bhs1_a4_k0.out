@@ -1,0 +1,25 @@
+(a) sympy R  : 2*(-a1**2*r**2 + a1*b1*r**2 - 2*a1*r - a2*r**2 + 2*b1*r + exp(2*b) - 1)*exp(-2*b)/r**2
+    Lean Rj  : (-2*a1**2*r**2 + 2*a1*b1*r**2 - 4*a1*r - 2*a2*r**2 + 4*b1*r + 2*exp(2*b) - 2)*exp(-2*b)/r**2
+    residual : 0
+(b) sympy r^2 e^{A+B} R - dX/dr : 2*(2*b1*r + exp(2*b) - 1)*exp(a - b)
+    Lean L1                      : (4*b1*r + 2*exp(2*b) - 2)*exp(a - b)
+    residual : 0
+(b2) EL of the dropped total derivative dX/dr in A, B, H, p (second-order EL): [0, 0]
+(c) max |sigma_cov - Lean sig|            : 0
+(d) max |Pi_cov - Lean Pij|               : 0
+(e) max |L_A3 - dX/dr/(4K) - Lean ell|    : 4.591774807899561e-41
+(f) ell0_da  (slot A )  sympy partial vs Lean formula, max diff: 0
+(f) ell0_db  (slot B )  sympy partial vs Lean formula, max diff: 0
+(f) ell0_db1 (slot B')  sympy partial vs Lean formula, max diff: 0
+(f) ell0_dh  (slot H )  sympy partial vs Lean formula, max diff: 0
+(f) slot A' / H'   sympy partial vs Lean formula, max diff: 0
+(f) ell_dp   (slot p )  sympy partial vs Lean formula, max diff: 0
+(f) ell_dp1  (slot p')  sympy partial vs Lean formula, max diff: 0
+    Lean formulas: dA = -Lambda*r**2*exp(a + b)/(2*K) + (4*b1*r + 2*exp(2*b) - 2)*exp(a - b)/(4*K)
+                   dB = -Lambda*r**2*exp(a + b)/(2*K) + (-(4*b1*r + 2*exp(2*b) - 2)*exp(a - b) + 4*exp(2*b)*exp(a - b))/(4*K)
+                   dB1 = r*exp(a - b)/K
+                   dp = r**2*(a1*exp(2*b) - b1*h**2*exp(2*a) + h*h1*exp(2*a))*exp(-a - b)*exp(2*a + 2*b)/(-h**2*exp(2*a) + exp(2*b))**(3/2)
+(g) honest  |EL_A|, |EL_B|, |EL_H|, |EL_p| on grid: [[0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0]]
+(g) M-a F0=3/7  |EL_A|, |EL_B|, |EL_H|, |EL_p| on grid: [[14.142857142857142, 14.142857142857142, 0.0, 0.0], [127.28571428571429, 127.28571428571429, 0.0, 0.0], [9.821428571428571, 9.821428571428571, 0.0, 0.0]]
+(g) M-b Lambda'=3Lambda/2  |EL_A|, |EL_B|, |EL_H|, |EL_p| on grid: [[0.01607142857142857, 0.01607142857142857, 0.0, 0.0], [0.014464285714285714, 0.014464285714285714, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0]]
+K0: PASS

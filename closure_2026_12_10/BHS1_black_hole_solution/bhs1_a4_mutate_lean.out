@@ -1,0 +1,81 @@
+BHS1_A4_MUTATE.lean:12:55: error: Application type mismatch: The argument
+  hF0
+has type
+  F 0 = 3 / 7
+but is expected to have type
+  F 0 = 0
+in the application
+  ell_p0 K Lam mu gam W F hW0 hF0
+BHS1_A4_MUTATE.lean:13:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (fun s_1 => ell0 K Lam mu r s_1 (B0 M Lam r) ?m.42 (H0 M Lam s r)) (A0 M Lam r)
+in the target expression
+  deriv
+        (fun s_1 =>
+          ell K Lam mu gam W F r s_1 (deriv (A0 M Lam) r) (B0 M Lam r) (deriv (B0 M Lam) r) (H0 M Lam s r)
+            (deriv (H0 M Lam s) r) 0 0)
+        (A0 M Lam r) -
+      deriv
+        (fun x =>
+          deriv
+            (fun s_1 =>
+              ell K Lam mu gam W F x (A0 M Lam x) s_1 (B0 M Lam x) (deriv (B0 M Lam) x) (H0 M Lam s x)
+                (deriv (H0 M Lam s) x) 0 0)
+            (deriv (A0 M Lam) x))
+        r =
+    0
+
+K Lam M mu gam s : ℝ
+W F : ℝ → ℝ
+hK : K ≠ 0
+hs : s ^ 2 = 1
+hW0 : W 0 = 0
+hF0 : F 0 = 3 / 7
+r : ℝ
+hr : Dom M Lam r
+⊢ deriv
+        (fun s_1 =>
+          ell K Lam mu gam W F r s_1 (deriv (A0 M Lam) r) (B0 M Lam r) (deriv (B0 M Lam) r) (H0 M Lam s r)
+            (deriv (H0 M Lam s) r) 0 0)
+        (A0 M Lam r) -
+      deriv
+        (fun x =>
+          deriv
+            (fun s_1 =>
+              ell K Lam mu gam W F x (A0 M Lam x) s_1 (B0 M Lam x) (deriv (B0 M Lam) x) (H0 M Lam s x)
+                (deriv (H0 M Lam s) x) 0 0)
+            (deriv (A0 M Lam) x))
+        r =
+    0
+BHS1_A4_MUTATE.lean:12:60: warning: This simp argument is unused:
+  deriv_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [deriv_P0, P0, ell_p0 K Lam mu gam W F hW0 hF0, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BHS1_A4_MUTATE.lean:12:73: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [deriv_P0, P0, ell_p0 K Lam mu gam W F hW0 hF0, deriv_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BHS1_A4_MUTATE.lean:29:2: error: ring failed, ring expressions not equal
+K Lam M mu gam s : ℝ
+W F : ℝ → ℝ
+hK : K ≠ 0
+hs : s ^ 2 = 1
+hW0 : W 0 = 0
+hF0 : F 0 = 0
+r : ℝ
+hr : Dom M (3 * Lam / 2) r
+hh : r * fp M (3 * Lam / 2) r + f M (3 * Lam / 2) r - 1 + 3 * Lam / 2 * r ^ 2 = 0
+hf : f M (3 * Lam / 2) r ≠ 0
+⊢ 5 - r * fp M (3 * Lam / 2) r * 5 + r ^ 2 * Lam * (-11 / 2) - f M (3 * Lam / 2) r * 5 = 0
+BHS1_A4_MUTATE.lean:35:2: error: Type mismatch
+  this
+has type
+  EL_B K (3 * Lam / 2) mu gam W F (A0 M (3 * Lam / 2)) (B0 M (3 * Lam / 2)) (H0 M (3 * Lam / 2) s) P0 r = 0
+but is expected to have type
+  EL_B K Lam mu gam W F (A0 M (3 * Lam / 2)) (B0 M (3 * Lam / 2)) (H0 M (3 * Lam / 2) s) P0 r = 0
+exit 1
