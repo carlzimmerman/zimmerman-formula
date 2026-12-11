@@ -1,4 +1,33 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A9). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A10). kappa, X and L* are FITTED
+
+**Addendum A10 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A10.md`, origin 4db953bd9c; amendment
+`FROZEN_CRITERIA_A10_AMENDMENT_V2F.md`, origin c065921872): SPINE CLOSED: NO. SPINE COMPLETE: NO.** 26 PROVED,
+1 PROVED-DISCRETE (S10c-disc), 1 COMPLETE-WITH-NUMERICS (S13d, P17), 2 POSTULATE (P14, P16), 1 FITTED (L*),
+3 OPEN (S2b, S12d, S14b). A9's words not moved.
+- S10c-disc -> PROVED-DISCRETE. Variational solver (`drv1_a10_var.py`): Newton on A8's lattice energy
+  E = sum_f w_f (a0^2 / 8 pi G) f_B(|g_f| / a0) + sum_c M_c phi_c with HLZ1's face field, plus (amendment V2F)
+  zero-normal faces on the symmetric plane, axis and Neumann sides. Lean `DRV1.VAR.variational_lattice_existsUnique`
+  (A8's existence + uniqueness transferred through the normal-difference rows). V2 identity 4.3e-16 (line 1e-12;
+  Picard twin 0.98 FAILS as predicted); V3 uniqueness 2.3e-16 / 6.3e-15 (line 1e-9); V4 controls K0a 1.9e-4,
+  K0b 1.8e-4, K0c 1.2e-4 (line 1e-3). The frozen functional (no boundary faces) FAILED V4 (K0a 1.5e-2, K0b 0.12);
+  recorded. Graded rows rerun (`a10_rerun/`): V1 passed on 921 of 954 solves; the 33 misses (32 HUD rows in the
+  hz0.05 and Rg1.5 variants, AGC canonical hz0.05) are listed and not used, as frozen (`drv1_a10_used.out`). Words:
+  SPARC K3 0.0068 / 0.0074 dex vs QX8 (HLZ1 0.0070 / 0.0074), G10a NEGLIGIBLE; HUD median S_A primary -0.0064 /
+  -0.0065 (shift 0.0000 vs HLZ1), BOUNDED both footings (used rows; Rg1.5 -0.024); AGC 114905 +0.0022 at 9.9 kpc,
+  NEGLIGIBLE; MW K_z AQUAL band 70.86-84.94 / 75.02-89.35 vs HLZ1 70.84-84.92 / 75.00-89.33, NEGLIGIBLE.
+  **No HLZ1 word changes.** Residual for COMPLETE: the continuum limit (Gamma-convergence).
+- S13d -> COMPLETE-WITH-NUMERICS. R3n3 (CAMB 1.6.6, late radiation truncation off, accuracy boosts): Newtonian
+  cold-sector continuity and Euler residuals max 1.03e-6 over k 0.001-0.5 and eta 50-14000 Mpc (line 1e-3); twin
+  theta = -k v 2.0 FAILS as predicted. C_l production vs R3n3: TT 0.018, EE 0.026, TE 0.019 cosmic variance (line
+  0.1). R3n and R3n2 counted as failures. P17 names the Boltzmann physics and recombination as integrated.
+- S2b, S14b: the Mathlib definitions that would close them are listed in SPINE.md (H^1_0, Poincare, weak lsc /
+  Mazur, Rellich, C^{1,alpha} regularity; closed forms, Kato's representation theorem, Friedrichs extension).
+- S12d: candidate P18 (held clock) written for Carl's decision, not adopted; it would pose the moving-source case,
+  not the sympy variation.
+- Lean: DRV1/Variational.lean, 2 theorems; 351/351 audit lines, all on standard axioms (2 sizeOf_spec need none);
+  MUTATE control + M1 MATCH (`drv1_a10_mutate.out`). Build peak RSS 0.2 GB. Rerun peak RSS 7.9 GB (HUD stage):
+  above the 6 GB line, disclosed (A10-D5).
+
 
 **Addendum A9 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A9.md`, origin caee3c3eb9; amendment
 `FROZEN_CRITERIA_A9_AMENDMENT_R3n2.md`, origin 9f5ddf2f0c): SPINE CLOSED: NO. SPINE COMPLETE: NO.** One word per

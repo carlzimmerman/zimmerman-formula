@@ -211,6 +211,12 @@ curvature, Sobolev spaces and unbounded operators, infinite ODE hierarchies) or 
 
 ## Final table (addendum A9, Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A9.md`, origin caee3c3eb9)
 
+**Addendum A10 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A10.md`, origin 4db953bd9c; amendment
+`FROZEN_CRITERIA_A10_AMENDMENT_V2F.md`, origin c065921872).** Two rows regraded with A9's frozen words, words not moved:
+S10c-disc OPEN -> PROVED-DISCRETE (a variational solver that minimises A8's lattice functional, Lean
+`DRV1.VAR.variational_lattice_existsUnique`; graded rows rerun; no HLZ1 word changes) and S13d OPEN ->
+COMPLETE-WITH-NUMERICS (P17). S2b, S12d, S14b stay OPEN; what would close each is stated at the end of this file.
+
 Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 
 | step | A9 word | Lean modules | residual (OPEN rows) |
@@ -233,7 +239,7 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 | S10a | **PROVED** | DRV1/Phantom |  |
 | S10b | **PROVED** | DRV1/Phantom, DRV1/Spine |  |
 | S10c | **PROVED** | DRV1/Phantom, DRV1/Law |  |
-| S10c-disc | **OPEN** | DRV1/Disc, DRV1/ELV2, DRV1/Newton, DRV1/Split, DRV1/Solve2, DRV1/Assemble , DRV1/Closure | (i) no scorecard AQUAL row comes from a consistent variational lattice: QX4 / QX8, PSR1 and HLZ1's default mode are non-variational (A8 R3; A9 R1n-b-M), HLZ1's no_transverse mode is variational (A9 R1n-b: identity 6.3e-14) but anisotropic in 2-D / 3-D (HLZ1's own M2: K0a 10 % off); needs a consistent variational solver (A8's Lean covers any d) and the regrade of the AQUAL rows; (ii) the continuum limit (Gamma-convergence). Radial case: the lattice equals the continuum law exactly at its faces (`CL.radial_lattice_law`; R2n 2e-30) |
+| S10c-disc | **PROVED-DISCRETE** (A10) | DRV1/Disc, DRV1/ELV2, DRV1/Newton, DRV1/Split, DRV1/Solve2, DRV1/Assemble, DRV1/Closure, DRV1/Lattice, DRV1/Variational | residual for COMPLETE only: the continuum limit (Gamma-convergence of the lattice energy to AQUAL) |
 | S11a | **PROVED** | DRV1/Lensing, DRV1/Spine |  |
 | S11b | **PROVED** | DRV1/Lensing |  |
 | S12a | **PROVED** | DRV1/Solar |  |
@@ -243,20 +249,21 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 | S13a | **PROVED** | DRV1/Cosmo, DRV1/Background |  |
 | S13b | **PROVED** | DRV1/Cosmo |  |
 | S13c | **PROVED** | DRV1/Cosmo, DRV1/Background |  |
-| S13d | **OPEN** | DRV1/Perturb, DRV1/Hierarchy | R3n FAILED as frozen (wrong API: synchronous variables); R3n2 FAILED (Euler residual 2.0e-2 against 1e-3, one spike per k at k eta 15-80, below 1e-5 for eta >= 1000 Mpc; consistent with CAMB's approximation switches, not confirmed); the photon / neutrino hierarchy and recombination would be P17 if a regression passed |
+| S13d | **COMPLETE-WITH-NUMERICS (P17)** (A10) | DRV1/Perturb, DRV1/Hierarchy | R3n and R3n2 FAILED as frozen (counted as failures); R3n3 (CAMB approximations off / late) PASSED 1.03e-6 vs 1e-3; P17 names the numerics |
 | S14a | **PROVED** | DRV1/Law |  |
 | S14b | **OPEN** | DRV1/Health, DRV1/Scalar, DRV1/G8bChain | G8b's continuum hypotheses H-W, H-R, H-T (no Sobolev spaces with boundary conditions, closed forms or Friedrichs extension in Mathlib); the quadratic action's derivation is KM1's sympy; non-FRW backgrounds are C5's WKB numerics |
 | S15 | **PROVED** | DRV1/Cosmo, DRV1/FormB |  |
 | S16 | **POSTULATE (P16; v*(0), the R_3 fraction FITTED)** | DRV1/Cosmo, DRV1/Rules |  |
 | S17 | **FITTED (L*)** | DRV1/FormB |  |
 
-Counts (34 rows): PROVED 26, PROVED-DISCRETE 0, COMPLETE-WITH-NUMERICS 0, POSTULATE 2, FITTED 1, OPEN 5.
+Counts (34 rows) after A10: PROVED 26, PROVED-DISCRETE 1 (S10c-disc), COMPLETE-WITH-NUMERICS 1 (S13d), POSTULATE 2,
+FITTED 1, OPEN 3. (A9: PROVED 26, PROVED-DISCRETE 0, COMPLETE-WITH-NUMERICS 0, POSTULATE 2, FITTED 1, OPEN 5.)
 
-**SPINE CLOSED: NO** (five OPEN rows: S2b, S10c-disc, S12d, S13d, S14b).
-**SPINE COMPLETE: NO.**
+**SPINE CLOSED: NO** (three OPEN rows: S2b, S12d, S14b).
+**SPINE COMPLETE: NO** (also S10c-disc's continuum limit and S13d's P17).
 
 All postulates in one place (POSTULATES.md; FITTED: P6 kappa = 1/2, P11 X = 5.41, P14's L*, P16's v*(0) and R_3
-fraction; P17 was not named because S13d's regression failed):
+fraction; P17 named in A10 for S13d's numerics):
 - P1 | P-action: The static sector's Lagrangian is AQUAL with F(s) = s - 2 sqrt s + 2 log(1 + sqrt s). It is the same law as QX17B's W in Legendre form.
 - P2 | P-EL: The radial field equation is the action's Euler-Lagrange equation in divergence form: d/dr [r^2 mu(g/a0) g] = 4 pi G r^2 rho.
 - P3 | P-matter: Matter couples to the metric only. The baryons' Newtonian field obeys Gauss: g_N = G M / r^2 with M' = 4 pi r^2 rho.
@@ -273,3 +280,36 @@ fraction; P17 was not named because S13d's regression failed):
 - P14 | P-screen: Newton inside a length L*, the law outside. The covariant key is not defined in the action (MUT2 erratum E2).
 - P15 | rule 5: Counted once: a hot system holds X times the baryons that fell into it.
 - P16 | rule 6: The joint: in systems slower than v*(z), the law's halo inside R_3 and the reference layout outside.
+- P17 | numerics (A10, S13d only): standard photon-baryon-neutrino Boltzmann physics and recombination as integrated by CAMB 1.6.6; its approximation switches are bounded by the C_l check (production vs approximations off / late: TT 0.018, EE 0.026, TE 0.019 cosmic variance, line 0.1).
+
+
+### A10: what would close the remaining OPEN rows (texts only; FROZEN_CRITERIA_A10.md section 3)
+
+**S2b (continuum existence and regularity of the AQUAL field).** Mathlib definitions and theorems that would close it:
+(1) the Sobolev space H^1_0(U) = W^{1,2}_0(U) of a bounded open U subset of R^3 (weak derivatives, the completion of
+C_c^infinity in the H^1 norm, as a Hilbert space); (2) the Poincare inequality on H^1_0(U); (3) weak sequential
+compactness of bounded sets in a Hilbert space plus Mazur's lemma (weak lower semicontinuity of the convex functional
+integral F(|grad phi|^2) + rho phi): with (1)-(2), these give existence and, with strict convexity, uniqueness of the weak
+minimiser (the continuum twin of A8); (4) Rellich-Kondrachov (compact embedding H^1_0 -> L^2), needed for the
+continuum limit of the lattice (Gamma-convergence) rather than for existence; (5) C^{1,alpha} regularity for
+quasilinear elliptic equations (Uraltseva / DiBenedetto / Tolksdorf), needed to recover the C^1 (weak form) or C^2
+hypothesis under which `ELV1` proves the stationarity <=> EL equivalence. None of (1), (2), (4), (5) is in Mathlib.
+**S14b (G8b's continuum hypotheses).** H-W needs (1) above plus the trace / boundary-condition machinery (H^1_0 as
+the form domain); H-R needs closed, densely defined, semibounded quadratic forms on a Hilbert space and the
+representation theorem (Kato's first representation theorem: one self-adjoint operator per closed form); H-T needs
+the Friedrichs extension of a semibounded symmetric operator and the form-order comparison (H >= K as forms implies
+the operator bound on the form domain). Mathlib has bounded self-adjoint operators and positivity (used by
+`G8b.Cont_chain`) but no unbounded closed forms, representation theorem or Friedrichs extension. The quadratic action
+itself is KM1's sympy (a separate residual of the same row).
+
+**S12d: candidate postulate for Carl to accept or reject (not adopted).**
+> **P18 (held clock).** In a screened region the khronon is held to the cosmic frame (chi = 0, its tilt relative to
+> the CMB rest frame set to zero) by a holding force that acts only on the khronon, exerts no force on matter and
+> carries no stress-energy at first post-Newtonian order, also when the source moves relative to that frame.
+
+What it would close: PNX1's S-hold / U-hold moving-source regime (now INCONSISTENT, NOT DERIVABLE) becomes a posed
+problem whose alpha1, alpha2 can be derived (the held clock's static case already gives gamma = 1 and the Helmholtz
+00 equation). What it would not close: residual (a), the covariant variation is sympy (PNX1), not Lean; so S12d
+would stay OPEN under A9's rule until that variation is in Lean or Carl counts the CAS step. Accepting P18 is Carl's
+decision; it is a new physical input, and the PNX1 held-clock sizes (constant anomalous acceleration
+G M mu_K^2 / 2) would then need the planetary-ephemeris check PNX1 flagged.

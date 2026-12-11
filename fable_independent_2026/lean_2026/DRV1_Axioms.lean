@@ -1,6 +1,6 @@
 import DRV1
 
-/-! DRV1 axiom audit (with addenda A1, A2, A3, A4, A5, A6, A7, A8 and A9): one `#print axioms` line per theorem of the DRV1 library (list generated from the environment). -/
+/-! DRV1 axiom audit (with addenda A1, A2, A3, A4, A5, A6, A7, A8, A9 and A10): one `#print axioms` line per theorem of the DRV1 library (list generated from the environment). -/
 
 #print axioms DRV1.Background.a_pos
 #print axioms DRV1.Background.a_zero
@@ -351,3 +351,5 @@ import DRV1
 #print axioms DRV1.LAT.formB_lattice_EL
 #print axioms DRV1.CL.radial_lattice_flux
 #print axioms DRV1.CL.radial_lattice_law
+#print axioms DRV1.VAR.poinc_of_comp
+#print axioms DRV1.VAR.variational_lattice_existsUnique

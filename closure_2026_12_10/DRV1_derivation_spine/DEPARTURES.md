@@ -197,3 +197,22 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
   kept PROVED as graded before A9 (its Lean content is the PPN algebra; the sympy is a check). Flagged: under a strict
   reading of A9 section 1 it would be OPEN; the count would then be 25 / 6.
 
+## A10
+
+- **A10-D1 (V4 frozen FAIL).** With the functional as frozen, V4 FAILED (K0a 1.52e-2 unconverged in 60 steps,
+  K0b 1.22e-1; K0c 1.18e-4), `drv1_a10_checks_v4_frozen.out`. Amendment V2F (boundary-layer faces, maxit 100) was
+  frozen and committed (c065921872) before any graded row was run; no graded row used the frozen functional.
+- **A10-D2 (solver change beyond V2F's text).** V2F froze "below E's rounding accept a step only if it lowers
+  |grad E|_2". The code run uses the max scaled gradient as that merit, and takes full Newton steps once max r_c <= 1e-6
+  (a near-converged HUD-size start stalled at ratio 972 otherwise). Changed after V2F was frozen and before the graded
+  rerun; the functional, V1 line and grading are unchanged. `drv1_a10_var_frozen.py` keeps the frozen code.
+- **A10-D3 (V1 on a control).** K0a under V2F stopped at 100 iterations with V1 ratio 1.12 (missed); its V4 error
+  1.86e-4 is within 1e-3. V4 is graded on the error line; the V1 miss is reported. Not a graded row.
+- **A10-D4 (V1 misses in the rerun; V2a).** 33 of 954 solves missed V1 (31 at ratio <= 2.2 at the 100-iteration cap,
+  2 at 1.6e3 and 2.1e3); per the frozen rule they are listed and not used (`drv1_a10_used.out`); words over the used
+  rows equal the words over all rows. V2a (face field equals HLZ1's to 10 x the rounding bound) is an added, unfrozen
+  check; its first form (relative 1e-13) failed on rounding (`drv1_a10_checks_v2_first.out`).
+- **A10-D5 (memory).** The rerun's HUD stage peaked at 7.9 GB RSS, above the 6 GB line in the criteria (one process,
+  OMP 1); other stages 1.7-3.7 GB. No result depends on it; reported as a hygiene breach.
+- **A10-D6 (S13d).** R3n and R3n2 (A9) stay FAILS and are counted as such; S13d's word rests on R3n3 alone.
+
