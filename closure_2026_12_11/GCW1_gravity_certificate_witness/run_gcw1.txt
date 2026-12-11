@@ -1,0 +1,33 @@
+# GCW1 run log (commands in order, exit codes, wall times, peak memory, bugs fixed)
+# Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+# Paths: <repo> = repository root, <scratch> = session scratch directory outside the repository.
+
+1. Anchors hashed before any file was written (C1, pre-check): python3 <scratch>/anchors.py <repo>
+   -> exit 0; 61 files (GRAVCERT folder 20 incl. mutate/, FPC1 15, BHS1 5, BHR1 1, ELV1 4, DRV1 16); no unresolved import.
+   The same hashing is inlined in build_gcw1.sh (before and after the run).
+2. Read-only reads: FROZEN_CRITERIA.md; GRAVCERT.lean, GRAVCERT_Horizon.lean, GRAVCERT_Axioms.lean, build_gravecert.sh,
+   mutate/M1-M6, gravecert_k0.py, GRAVCERT_build.out / _axioms.out / _mutate.out / _time.txt; FPC1_FULL.lean
+   (fullWitness, full_consistent, full_chain_nonvacuous); FPC1_FS.lean (static_consistent); BHS1 Stealth / Covariant /
+   Variations; lakefile.toml, lake-manifest.json, lean-toolchain.
+   gravecert_k0.py writes gravecert_k0.json into its --root folder -> run on a scratch copy (<out>/gravcert_copy),
+   temp files via TMPDIR=<out>/tmp.
+3. Wrote GCW1.lean, GCW1_Axioms.lean, twins/GCW1_T1..T4.lean, build_gcw1.sh.
+4. bash -n build_gcw1.sh -> exit 0.
+5. bash build_gcw1.sh ./x_should_refuse (inside the repository) -> exit 2, "refusing", no directory created.
+6. bash build_gcw1.sh <scratch>/gcw1_num/out   (background; from zero compiled files; one lean process at a time,
+   LEAN_NUM_THREADS=2, nice -n 10) -> exit 0, total wall 262 s.
+   R: 23 dependency/GRAVCERT modules exit 0 (2-15 s each); free memory before the master 29%; GRAVCERT.lean exit 0,
+   5 s, peak RSS 5898158080 bytes (5.90 GB; record 5927780352); 0 errors / 0 warnings; GRAVCERT_Axioms exit 0,
+   34 axiom lines (record 34), 34 standard, 0 sorryAx; source scan 0; mutants 6/6 fail (exit 1, errors at
+   M1 10:2, M2 8:2, M3 9:2, M4 9:2, M5 13:2, M6 13:8, no import error); free memory before K0/K1 49%;
+   K0/K1 on the scratch copy 62/62 PASS, exit 0.
+   GCW1: exit 0, 5 s, 0 errors, 0 warnings. GCW1_Axioms exit 0: 12 axiom lines, all [propext, Classical.choice,
+   Quot.sound], 0 sorryAx. Twins 4/4 fail (exit 1). Anchors 61 files UNCHANGED.
+   The first build was the from-zero build of record; no rerun was needed.
+
+Bugs fixed (all before the run of record):
+- build_gcw1.sh first created the out dir before testing whether it lay inside the repository; the test now runs on
+  the absolute path before mkdir, and again on the resolved path.
+- build_gcw1.sh wrote gcw1_build.out only at the end; an EXIT trap now writes it (sanitised) on any early exit.
+- GCW1.lawJ_one_ne: replaced a norm_num-shape-dependent proof by simp only [lawJ] + rewrite 1 + 1 = 2 + linarith with
+  Real.log_two_lt_d9 (written before any compile; compiled first time).

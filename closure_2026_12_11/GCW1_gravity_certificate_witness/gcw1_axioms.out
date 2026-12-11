@@ -1,0 +1,278 @@
+# GCW1. Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+# command: lean -R <lane> GCW1_Axioms.lean -> exit 0
+# axiom lines: 12; standard-axiom lines [propext, Classical.choice, Quot.sound]: 12; no-axiom lines: 0; sorryAx lines: 0
+# GRAVCERT_Axioms.lean rerun (R): axiom lines 34 (record 34); standard 34; sorryAx 0
+## GCW1_Axioms.lean output
+structure GRAVCERT.GravPremises : Type
+number of parameters: 0
+parents:
+  GRAVCERT.GravPremises.toFullPremises : FPC1Full.FullPremises
+fields:
+  FPC1.Core.G : ℝ
+  FPC1.Core.c : ℝ
+  FPC1.Core.H0 : ℝ
+  FPC1.Core.ΩΛ : ℝ
+  FPC1.Core.hG : 0 < self.G
+  FPC1.Core.hc : 0 < self.c
+  FPC1.Core.hH0 : 0 < self.H0
+  FPC1.Core.hΩΛ : 0 < self.ΩΛ
+  FPC1.Core.X : ℝ
+  FPC1.Core.X_nonneg : 0 ≤ self.X
+  FPC1.Core.Lstar : ℝ
+  FPC1.Core.Lstar_pos : 0 < self.Lstar
+  FPC1.Core.footing : DRV1.Footing
+  FPC1.Core.a0 : ℝ
+  FPC1.Core.a0_pos : 0 < self.a0
+  FPC1.Core.μq : ℝ → ℝ
+  FPC1.Core.Fq : ℝ → ℝ
+  FPC1.Core.Fq_cont : ContinuousOn self.Fq (Set.Ici 0)
+  FPC1.Core.Fq_zero : self.Fq 0 = 0
+  FPC1.Core.Fq_deriv : ∀ (s : ℝ), 0 < s → HasDerivAt self.Fq (self.μq √s) s
+  FPC1.Core.cap : FPC1.CapPrinciple self.μq self.a0
+  FPC1.FirstPrinciples.X_measured : self.X = 541 / 100
+  FPC1.FirstPrinciples.vac : FPC1.VacuumSourced self.a0 self.G (FPC1.rhoFoot self.G self.H0 self.ΩΛ self.footing) self.c
+  FPC1FS.StaticPremises.ρ : ℝ → ℝ
+  FPC1FS.StaticPremises.ρ_cont : Continuous self.ρ
+  FPC1FS.StaticPremises.ρ_nonneg : ∀ (s : ℝ), 0 ≤ s → 0 ≤ self.ρ s
+  FPC1FS.StaticPremises.ρ_supp : FPC1A9.SuppAtZero self.ρ
+  FPC1FS.StaticPremises.C : ℝ
+  FPC1FS.StaticPremises.Λ : ℝ
+  FPC1FS.StaticPremises.dΦ : ℝ → ℝ
+  FPC1FS.StaticPremises.noSlip : FPC1.P12NoSlip (deriv (FPC1A9.phiOf self.a0 (4 * Real.pi * self.G) 0 self.ρ)) self.dΦ
+  FPC1FS.StaticPremises.m : ℝ
+  FPC1FS.StaticPremises.m_pos : 0 < self.m
+  FPC1FS.StaticPremises.m_lt_one : self.m < 1
+  FPC1FS.StaticPremises.clock : FPC1A6.Fld
+  FPC1FS.StaticPremises.clock_smooth : FPC1A6.SmF self.clock
+  FPC1Full.FullPremises.I : Set ℝ
+  FPC1Full.FullPremises.I_open : IsOpen self.I
+  FPC1Full.FullPremises.I_conn : IsPreconnected self.I
+  FPC1Full.FullPremises.zero_mem : 0 ∈ self.I
+  FPC1Full.FullPremises.a : ℝ → ℝ
+  FPC1Full.FullPremises.a' : ℝ → ℝ
+  FPC1Full.FullPremises.a'' : ℝ → ℝ
+  FPC1Full.FullPremises.ρL : ℝ → ℝ
+  FPC1Full.FullPremises.ρL' : ℝ → ℝ
+  FPC1Full.FullPremises.a_pos : ∀ t ∈ self.I, 0 < self.a t
+  FPC1Full.FullPremises.da : ∀ t ∈ self.I, HasDerivAt self.a (self.a' t) t
+  FPC1Full.FullPremises.da' : ∀ t ∈ self.I, HasDerivAt self.a' (self.a'' t) t
+  FPC1Full.FullPremises.dρL : ∀ t ∈ self.I, HasDerivAt self.ρL (self.ρL' t) t
+  FPC1Full.FullPremises.a_zero : self.a 0 = 1
+  FPC1Full.FullPremises.B0 : ℝ
+  FPC1Full.FullPremises.B0_pos : 0 < self.B0
+  FPC1Full.FullPremises.nb : ℝ → ℝ
+  FPC1Full.FullPremises.baryons : ∀ t ∈ self.I, self.nb t * self.a t ^ 3 = self.B0
+  FPC1Full.FullPremises.tau : ℝ → ℝ
+  FPC1Full.FullPremises.v : ℝ → ℝ
+  FPC1Full.FullPremises.v' : ℝ → ℝ
+  FPC1Full.FullPremises.dtau : ∀ t ∈ self.I, HasDerivAt self.tau (self.v t) t
+  FPC1Full.FullPremises.dv : ∀ t ∈ self.I, HasDerivAt self.v (self.v' t) t
+  FPC1Full.FullPremises.μc : ℝ
+  FPC1Full.FullPremises.μc_pos : 0 < self.μc
+  FPC1Full.FullPremises.clock_eq : ∀ t ∈ self.I,
+      FPC1A10.ELtau (FPC1A10.Lred (FPC1A10.fq self.μc (4 * Real.pi * self.G))) self.a self.tau t = 0
+  FPC1Full.FullPremises.share0 : self.a 0 ^ 3 *
+        FPC1A10.nF (FPC1A10.fq self.μc (4 * Real.pi * self.G)) self.a self.tau 0 =
+      self.X * self.B0
+  FPC1Full.FullPremises.efe : ∀ (y : ELV1.FRW.Pt),
+      y 0 ∈ self.I →
+        ∀ (μ ν : Fin 4),
+          ELV1.FRW.Gup self.a y μ ν =
+            8 * Real.pi * self.G *
+              ELV1.FRW.TT self.a (fun t => self.ρL t + (self.B0 / self.a t ^ 3 + self.X * (self.B0 / self.a t ^ 3)))
+                (fun t => -self.ρL t + 0) (y 0) μ ν
+  GRAVCERT.GravPremises.Mbh : ℝ
+  GRAVCERT.GravPremises.Mbh_pos : 0 < self.Mbh
+  GRAVCERT.GravPremises.Lam : ℝ
+  GRAVCERT.GravPremises.Lam_nonneg : 0 ≤ self.Lam
+  GRAVCERT.GravPremises.s : ℝ
+  GRAVCERT.GravPremises.s_sq : self.s ^ 2 = 1
+  GRAVCERT.GravPremises.muK : ℝ
+  GRAVCERT.GravPremises.muK_nonneg : 0 ≤ self.muK
+  GRAVCERT.GravPremises.gam : ℝ
+  GRAVCERT.GravPremises.W : ℝ → ℝ
+  GRAVCERT.GravPremises.F : ℝ → ℝ
+  GRAVCERT.GravPremises.dF0 : ℝ
+  GRAVCERT.GravPremises.W_deriv : HasDerivAt self.W 0 0
+  GRAVCERT.GravPremises.W_zero : self.W 0 = 0
+  GRAVCERT.GravPremises.F_deriv : HasDerivAt self.F self.dF0 0
+  GRAVCERT.GravPremises.F_zero : self.F 0 = 0
+  GRAVCERT.GravPremises.ELgrav : Fin 4 → Fin 4 → BHS1.A5.X → ℝ
+  GRAVCERT.GravPremises.hilbert : GRAVCERT.Horizon.HilbertVariationAll self.s self.Mbh self.Lam (4 * Real.pi * self.G)
+      self.ELgrav
+constructor:
+  GRAVCERT.GravPremises.mk (toFullPremises : FPC1Full.FullPremises) (Mbh : ℝ) (Mbh_pos : 0 < Mbh) (Lam : ℝ)
+    (Lam_nonneg : 0 ≤ Lam) (s : ℝ) (s_sq : s ^ 2 = 1) (muK : ℝ) (muK_nonneg : 0 ≤ muK) (gam : ℝ) (W F : ℝ → ℝ) (dF0 : ℝ)
+    (W_deriv : HasDerivAt W 0 0) (W_zero : W 0 = 0) (F_deriv : HasDerivAt F dF0 0) (F_zero : F 0 = 0)
+    (ELgrav : Fin 4 → Fin 4 → BHS1.A5.X → ℝ)
+    (hilbert : GRAVCERT.Horizon.HilbertVariationAll s Mbh Lam (4 * Real.pi * toFullPremises.G) ELgrav) :
+    GRAVCERT.GravPremises
+field notation resolution order:
+  GRAVCERT.GravPremises, FPC1Full.FullPremises, FPC1FS.StaticPremises, FPC1.FirstPrinciples, FPC1.Core
+'GCW1.gravPremises_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GCW1.gravity_certified_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GCW1.bh_extension_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GCW1.hilbert_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GCW1.hilbert_unique_on_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GCW1.gravPremises_law_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GCW1.mkGrav' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GCW1.canonEL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GCW1.lawJ_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GCW1.lawJ_hasDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GCW1.lawJ_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.gravity_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+## GRAVCERT_Axioms.lean output (rebuild)
+structure GRAVCERT.GravPremises : Type
+number of parameters: 0
+parents:
+  GRAVCERT.GravPremises.toFullPremises : FPC1Full.FullPremises
+fields:
+  FPC1.Core.G : ℝ
+  FPC1.Core.c : ℝ
+  FPC1.Core.H0 : ℝ
+  FPC1.Core.ΩΛ : ℝ
+  FPC1.Core.hG : 0 < self.G
+  FPC1.Core.hc : 0 < self.c
+  FPC1.Core.hH0 : 0 < self.H0
+  FPC1.Core.hΩΛ : 0 < self.ΩΛ
+  FPC1.Core.X : ℝ
+  FPC1.Core.X_nonneg : 0 ≤ self.X
+  FPC1.Core.Lstar : ℝ
+  FPC1.Core.Lstar_pos : 0 < self.Lstar
+  FPC1.Core.footing : DRV1.Footing
+  FPC1.Core.a0 : ℝ
+  FPC1.Core.a0_pos : 0 < self.a0
+  FPC1.Core.μq : ℝ → ℝ
+  FPC1.Core.Fq : ℝ → ℝ
+  FPC1.Core.Fq_cont : ContinuousOn self.Fq (Set.Ici 0)
+  FPC1.Core.Fq_zero : self.Fq 0 = 0
+  FPC1.Core.Fq_deriv : ∀ (s : ℝ), 0 < s → HasDerivAt self.Fq (self.μq √s) s
+  FPC1.Core.cap : FPC1.CapPrinciple self.μq self.a0
+  FPC1.FirstPrinciples.X_measured : self.X = 541 / 100
+  FPC1.FirstPrinciples.vac : FPC1.VacuumSourced self.a0 self.G (FPC1.rhoFoot self.G self.H0 self.ΩΛ self.footing) self.c
+  FPC1FS.StaticPremises.ρ : ℝ → ℝ
+  FPC1FS.StaticPremises.ρ_cont : Continuous self.ρ
+  FPC1FS.StaticPremises.ρ_nonneg : ∀ (s : ℝ), 0 ≤ s → 0 ≤ self.ρ s
+  FPC1FS.StaticPremises.ρ_supp : FPC1A9.SuppAtZero self.ρ
+  FPC1FS.StaticPremises.C : ℝ
+  FPC1FS.StaticPremises.Λ : ℝ
+  FPC1FS.StaticPremises.dΦ : ℝ → ℝ
+  FPC1FS.StaticPremises.noSlip : FPC1.P12NoSlip (deriv (FPC1A9.phiOf self.a0 (4 * Real.pi * self.G) 0 self.ρ)) self.dΦ
+  FPC1FS.StaticPremises.m : ℝ
+  FPC1FS.StaticPremises.m_pos : 0 < self.m
+  FPC1FS.StaticPremises.m_lt_one : self.m < 1
+  FPC1FS.StaticPremises.clock : FPC1A6.Fld
+  FPC1FS.StaticPremises.clock_smooth : FPC1A6.SmF self.clock
+  FPC1Full.FullPremises.I : Set ℝ
+  FPC1Full.FullPremises.I_open : IsOpen self.I
+  FPC1Full.FullPremises.I_conn : IsPreconnected self.I
+  FPC1Full.FullPremises.zero_mem : 0 ∈ self.I
+  FPC1Full.FullPremises.a : ℝ → ℝ
+  FPC1Full.FullPremises.a' : ℝ → ℝ
+  FPC1Full.FullPremises.a'' : ℝ → ℝ
+  FPC1Full.FullPremises.ρL : ℝ → ℝ
+  FPC1Full.FullPremises.ρL' : ℝ → ℝ
+  FPC1Full.FullPremises.a_pos : ∀ t ∈ self.I, 0 < self.a t
+  FPC1Full.FullPremises.da : ∀ t ∈ self.I, HasDerivAt self.a (self.a' t) t
+  FPC1Full.FullPremises.da' : ∀ t ∈ self.I, HasDerivAt self.a' (self.a'' t) t
+  FPC1Full.FullPremises.dρL : ∀ t ∈ self.I, HasDerivAt self.ρL (self.ρL' t) t
+  FPC1Full.FullPremises.a_zero : self.a 0 = 1
+  FPC1Full.FullPremises.B0 : ℝ
+  FPC1Full.FullPremises.B0_pos : 0 < self.B0
+  FPC1Full.FullPremises.nb : ℝ → ℝ
+  FPC1Full.FullPremises.baryons : ∀ t ∈ self.I, self.nb t * self.a t ^ 3 = self.B0
+  FPC1Full.FullPremises.tau : ℝ → ℝ
+  FPC1Full.FullPremises.v : ℝ → ℝ
+  FPC1Full.FullPremises.v' : ℝ → ℝ
+  FPC1Full.FullPremises.dtau : ∀ t ∈ self.I, HasDerivAt self.tau (self.v t) t
+  FPC1Full.FullPremises.dv : ∀ t ∈ self.I, HasDerivAt self.v (self.v' t) t
+  FPC1Full.FullPremises.μc : ℝ
+  FPC1Full.FullPremises.μc_pos : 0 < self.μc
+  FPC1Full.FullPremises.clock_eq : ∀ t ∈ self.I,
+      FPC1A10.ELtau (FPC1A10.Lred (FPC1A10.fq self.μc (4 * Real.pi * self.G))) self.a self.tau t = 0
+  FPC1Full.FullPremises.share0 : self.a 0 ^ 3 *
+        FPC1A10.nF (FPC1A10.fq self.μc (4 * Real.pi * self.G)) self.a self.tau 0 =
+      self.X * self.B0
+  FPC1Full.FullPremises.efe : ∀ (y : ELV1.FRW.Pt),
+      y 0 ∈ self.I →
+        ∀ (μ ν : Fin 4),
+          ELV1.FRW.Gup self.a y μ ν =
+            8 * Real.pi * self.G *
+              ELV1.FRW.TT self.a (fun t => self.ρL t + (self.B0 / self.a t ^ 3 + self.X * (self.B0 / self.a t ^ 3)))
+                (fun t => -self.ρL t + 0) (y 0) μ ν
+  GRAVCERT.GravPremises.Mbh : ℝ
+  GRAVCERT.GravPremises.Mbh_pos : 0 < self.Mbh
+  GRAVCERT.GravPremises.Lam : ℝ
+  GRAVCERT.GravPremises.Lam_nonneg : 0 ≤ self.Lam
+  GRAVCERT.GravPremises.s : ℝ
+  GRAVCERT.GravPremises.s_sq : self.s ^ 2 = 1
+  GRAVCERT.GravPremises.muK : ℝ
+  GRAVCERT.GravPremises.muK_nonneg : 0 ≤ self.muK
+  GRAVCERT.GravPremises.gam : ℝ
+  GRAVCERT.GravPremises.W : ℝ → ℝ
+  GRAVCERT.GravPremises.F : ℝ → ℝ
+  GRAVCERT.GravPremises.dF0 : ℝ
+  GRAVCERT.GravPremises.W_deriv : HasDerivAt self.W 0 0
+  GRAVCERT.GravPremises.W_zero : self.W 0 = 0
+  GRAVCERT.GravPremises.F_deriv : HasDerivAt self.F self.dF0 0
+  GRAVCERT.GravPremises.F_zero : self.F 0 = 0
+  GRAVCERT.GravPremises.ELgrav : Fin 4 → Fin 4 → BHS1.A5.X → ℝ
+  GRAVCERT.GravPremises.hilbert : GRAVCERT.Horizon.HilbertVariationAll self.s self.Mbh self.Lam (4 * Real.pi * self.G)
+      self.ELgrav
+constructor:
+  GRAVCERT.GravPremises.mk (toFullPremises : FPC1Full.FullPremises) (Mbh : ℝ) (Mbh_pos : 0 < Mbh) (Lam : ℝ)
+    (Lam_nonneg : 0 ≤ Lam) (s : ℝ) (s_sq : s ^ 2 = 1) (muK : ℝ) (muK_nonneg : 0 ≤ muK) (gam : ℝ) (W F : ℝ → ℝ) (dF0 : ℝ)
+    (W_deriv : HasDerivAt W 0 0) (W_zero : W 0 = 0) (F_deriv : HasDerivAt F dF0 0) (F_zero : F 0 = 0)
+    (ELgrav : Fin 4 → Fin 4 → BHS1.A5.X → ℝ)
+    (hilbert : GRAVCERT.Horizon.HilbertVariationAll s Mbh Lam (4 * Real.pi * toFullPremises.G) ELgrav) :
+    GRAVCERT.GravPremises
+field notation resolution order:
+  GRAVCERT.GravPremises, FPC1Full.FullPremises, FPC1FS.StaticPremises, FPC1.FirstPrinciples, FPC1.Core
+structure GRAVCERT.PremiseList (P : GRAVCERT.GravPremises) : Prop
+number of parameters: 1
+fields:
+  GRAVCERT.PremiseList.P1 : GRAVCERT.P1_action P
+  GRAVCERT.PremiseList.P2 : GRAVCERT.P2_einstein P
+  GRAVCERT.PremiseList.P3 : GRAVCERT.P3_matter P
+  GRAVCERT.PremiseList.P4 : GRAVCERT.P4_regularity P
+  GRAVCERT.PremiseList.P5 : GRAVCERT.P5_tie P
+  GRAVCERT.PremiseList.P6 : GRAVCERT.P6_kappa P
+  GRAVCERT.PremiseList.P7 : GRAVCERT.P7_footing P
+constructor:
+  GRAVCERT.PremiseList.mk {P : GRAVCERT.GravPremises} (P1 : GRAVCERT.P1_action P) (P2 : GRAVCERT.P2_einstein P)
+    (P3 : GRAVCERT.P3_matter P) (P4 : GRAVCERT.P4_regularity P) (P5 : GRAVCERT.P5_tie P) (P6 : GRAVCERT.P6_kappa P)
+    (P7 : GRAVCERT.P7_footing P) : GRAVCERT.PremiseList P
+'GRAVCERT.premises_hold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.classical_anchors_hold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.bh_chart_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.bh_observables_hold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.weak_field_law_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.horizon_chart_hold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.boundary_hold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.gravity_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.gravity_certified_full_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.v_hasDeriv_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.v1_hasDeriv_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.I1_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.I2_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.I3_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.sds_einstein_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.sds_free_fall_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.stealth_covariant_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.pg_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.det_neg_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.ELg_value_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.ELP_zero_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.stealth_solves_A_hilbert_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.hilbertVariation_of_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.s18_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.falling_clock_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.held_norm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.held_clock_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.held_clock_no_regular_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.fS_at_two_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.pg_chart_through_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.log_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.tendsto_Jlaw_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.tendsto_sigHeld_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GRAVCERT.Horizon.held_J_stress_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
