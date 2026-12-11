@@ -113,3 +113,24 @@
   - The by-hand premise (r_sw close to r_pk) fails for the Sun: r_pk is about 4 L*, inside LSB1's stiff zone, where
     the field is at 0.018 / 0.015 of the law at 10 L*.
   - The number needs a new boundary-value problem (LSB1's solver with the tidal term and an outer boundary below c/H).
+- **D37 (A5 memory).**
+  - `/usr/bin/time -l lake build BHS1` reports maximum RSS 6.35 GB, above the frozen 6 GB.
+  - The physical footprint is 328 MB.
+  - The RSS is dominated by memory-mapped read-only Mathlib .olean pages: a one-line Mathlib file reaches 5.73 GB on
+    this machine.
+  - No split per component was needed; the module compiles in about 40 s.
+- **D38 (A5 sign of the gamma_L term in EP).**
+  - The first Lean draft wrote EP with -gamma_L (d_m F'(Pi) + F'(Pi) A_m).
+  - The variation of -gamma_L F(Pi) with Pi = nabla.P - P.A gives +gamma_L (...). K0 (d3)'s `euler_equations` on an
+    accelerated clock confirm the plus sign.
+  - The sign was corrected before K0 and the final build. The background result does not depend on it (the bracket
+    vanishes there).
+- **D39 (A5 W term).**
+  - W(K|P|) is not differentiable at P = 0 in the direction sense.
+  - EP carries it as -K W'(0) e_m with an arbitrary direction field e and the hypothesis W'(0) = 0.
+  - Sympy does not derive this term. On the background, 0 also lies in the subgradient for any W'(0) >= 0, since
+    A = 0 and lambda = 0.
+- **D40 (A5 domain).**
+  - The Lean domain is r in US (r > 0, 0 < f < 1) and sin theta != 0. That is the frozen domain; it includes
+    sin theta < 0, a harmless superset of the usual chart.
+  - sqrt(-g) is written r^2 |sin theta| in ET and Pi; both vanish identically there, so the factor does not matter.
