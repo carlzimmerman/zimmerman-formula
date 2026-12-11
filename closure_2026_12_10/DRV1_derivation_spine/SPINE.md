@@ -251,11 +251,11 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 | S13c | **PROVED** | DRV1/Cosmo, DRV1/Background |  |
 | S13d | **COMPLETE-WITH-NUMERICS (P17)** (A10) | DRV1/Perturb, DRV1/Hierarchy | R3n and R3n2 FAILED as frozen (counted as failures); R3n3 (CAMB approximations off / late) PASSED 1.03e-6 vs 1e-3; P17 names the numerics |
 | S14a | **PROVED** | DRV1/Law |  |
-| S14b | **OPEN** | DRV1/Health, DRV1/Scalar, DRV1/G8bChain, SOB1/Forms, HLT1 | H-W, H-R, H-T NOT DISCHARGED. Box / Dirichlet / real analogues PROVED (SOB1): `SOB1.Box.bw_bounded`, `spectral_gap` (B-W); `bt_lower`, `bt_upper`, `bt_symm` (B-T); `br_existsUnique` (B-R, Lax-Milgram). G8b's statements need the graded spherical shell with a Neumann inner face, over complex scalars. The quadratic action's derivation is KM1's sympy. Non-FRW static backgrounds at PN order: HLT1 (quadratic action exact; Omega^2 = rho_tau (k^2/chi - K), chi > 0, no gradient instability where rho_tau >= 0, bounded soft-side rate in host-field lobes; Lean HLT1, 11 theorems); residual beyond-PN, the covariant full-metric quadratic action about P0 != 0, nonlinear stability. SKY1's flagged conjugate pair: closed as an ARTEFACT (HLT1 B0) |
+| S14b | **OPEN** | DRV1/Health, DRV1/Scalar, DRV1/G8bChain, SOB1/Forms, HLT1 | H-W, H-R, H-T DISCHARGED ON T^3 for constant media (complex scalars) (A16, SOB1 A4: `SOB1.Torus.g8b_chain_T3`); on G8b's shell, modulo the H^1_D form domain (Prop `FormDomain`, Poincare-Friedrichs) and the pointwise-to-operator bound of the medium; R^3 open (no gap). Box / Dirichlet / real analogues PROVED (SOB1): `SOB1.Box.bw_bounded`, `spectral_gap` (B-W); `bt_lower`, `bt_upper`, `bt_symm` (B-T); `br_existsUnique` (B-R, Lax-Milgram). G8b's statements need the graded spherical shell with a Neumann inner face, over complex scalars. The quadratic action's derivation is KM1's sympy. Non-FRW static backgrounds at PN order: HLT1 (quadratic action exact; Omega^2 = rho_tau (k^2/chi - K), chi > 0, no gradient instability where rho_tau >= 0, bounded soft-side rate in host-field lobes; Lean HLT1, 11 theorems); residual beyond-PN, the covariant full-metric quadratic action about P0 != 0, nonlinear stability. SKY1's flagged conjugate pair: closed as an ARTEFACT (HLT1 B0) |
 | S15 | **PROVED** | DRV1/Cosmo, DRV1/FormB |  |
 | S16 | **POSTULATE (P16; v*(0), the R_3 fraction FITTED)** | DRV1/Cosmo, DRV1/Rules | A11 note (BHS1 A2, information only): with q_c > 0, (A) joins a held law zone to the Hubble-flow clock at r_j >= 0.4^(1/3) r_0, r_0 = (GM/q_c)^(1/3), a free constant (Sun 111-122 pc, MW-like galaxy 0.44-0.48 Mpc); reverse orientation to P14; not forced, so P16 stays a postulate |
 | S17 | **FITTED (L*)** | DRV1/FormB |  |
-| S18 (A11, new) | **OPEN** | BHS1/Stealth, BHS1/Horizons, BHS1/FarZone | action (A)'s static spherical vacuum solution is Schwarzschild-de Sitter with the clock on Painleve-Gullstrand time (Q = 1, A = 0, P = 0, charge 0); no universal horizon; photon sphere 3M, shadow = Schwarzschild's (EHT CONSISTENT, PROVISIONAL bounds). Lean holds the algebra (`BHS1.hamiltonian`, `killing_horizon`, `shadow_b`); the reduced EL of (A) in A, B and the tilted clock is sympy (covariant re-check numeric), a CAS step with no named postulate: OPEN under A9 (A15: superseded; the reduced EL is now Lean, BHS1 A4, and the OPEN reason is the named premise `PalaisStaticSpherical`). Open items: a static hole inside a law zone has no regular solution in (A) (junction forced to the horizon scale, held clock log-singular); non-static clocks untested A12 (BHS1 A3, origin c90c06371d): the reduction now keeps (A)'s stiffness term -gamma_L F(Pi) (Pi = D.P, gamma_L = K L*^2/2, P a field, F generic); on the stealth hole P = 0 so Pi = 0, and the only residual, -gamma_L F(0) r^2, a Lambda shift, vanishes for the raw and the blend F: Schwarzschild-de Sitter on the Painleve clock is exact for every gamma_L >= 0 (every L*); photon sphere, shadow (EHT CONSISTENT) and health (c_0 = 0) unchanged; Lean `BHS1.Stiff` (F'(0) = 0 for both forms, the Lambda shift, the interface steps), 50/50 standard axioms. Open items: A1's falling-core / held-law join still impossible with gamma_L > 0 (interface sign); A2's weak shells exist only at gamma_L = 0; with gamma_L > 0 the screen is the stiffened held clock (QX17C, LSB1), not a join; non-static clocks untested. Still a sympy reduction with no named postulate: OPEN, reason unchanged |
+| S18 (A11, new) | **OPEN** | BHS1/Stealth, BHS1/Horizons, BHS1/FarZone | action (A)'s static spherical vacuum solution is Schwarzschild-de Sitter with the clock on Painleve-Gullstrand time (Q = 1, A = 0, P = 0, charge 0); no universal horizon; photon sphere 3M, shadow = Schwarzschild's (EHT CONSISTENT, PROVISIONAL bounds). Lean holds the algebra (`BHS1.hamiltonian`, `killing_horizon`, `shadow_b`); the reduced EL of (A) in A, B and the tilted clock is sympy (covariant re-check numeric), a CAS step with no named postulate: OPEN under A9 (A15: superseded; the reduced EL is now Lean, BHS1 A4, and the OPEN reason is the named premise `PalaisStaticSpherical`; A16: superseded again; BHS1 A5 evaluates the full 4-D equations of (A) on the PG SdS chart in Lean, no Palais step, and the OPEN reason narrows to the named premise `CovariantELForm`: Hilbert's variation plus CAS-checked mu_K and P variations). Open items: a static hole inside a law zone has no regular solution in (A) (junction forced to the horizon scale, held clock log-singular); non-static clocks untested A12 (BHS1 A3, origin c90c06371d): the reduction now keeps (A)'s stiffness term -gamma_L F(Pi) (Pi = D.P, gamma_L = K L*^2/2, P a field, F generic); on the stealth hole P = 0 so Pi = 0, and the only residual, -gamma_L F(0) r^2, a Lambda shift, vanishes for the raw and the blend F: Schwarzschild-de Sitter on the Painleve clock is exact for every gamma_L >= 0 (every L*); photon sphere, shadow (EHT CONSISTENT) and health (c_0 = 0) unchanged; Lean `BHS1.Stiff` (F'(0) = 0 for both forms, the Lambda shift, the interface steps), 50/50 standard axioms. Open items: A1's falling-core / held-law join still impossible with gamma_L > 0 (interface sign); A2's weak shells exist only at gamma_L = 0; with gamma_L > 0 the screen is the stiffened held clock (QX17C, LSB1), not a join; non-static clocks untested. Still a sympy reduction with no named postulate: OPEN, reason unchanged |
 
 Counts (34 rows) after A10: PROVED 26, PROVED-DISCRETE 1 (S10c-disc), COMPLETE-WITH-NUMERICS 1 (S13d), POSTULATE 2,
 FITTED 1, OPEN 3. (A9: PROVED 26, PROVED-DISCRETE 0, COMPLETE-WITH-NUMERICS 0, POSTULATE 2, FITTED 1, OPEN 5.)
@@ -533,3 +533,64 @@ Verdict: **no count or word changes** (26 / 1 / 1 / 2 / 1 / 3 OPEN, S18 OPEN; SP
     Saturn-orbit density 1.25e3 times, and DR4 gives r_b 0.52 against 0.2. It survives on CTS1's branch (about
     1 / Mpc).
   - P18H passes every bound on both branches but is a different postulate.
+
+## A16 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A16.md`, origin 7b965b9023)
+
+Verdict: **no count or word changes** (26 / 1 / 1 / 2 / 1 / 3 OPEN, S18 OPEN; SPINE CLOSED NO, COMPLETE NO). A14's
+disclosed word applies to neither row. Check here: `drv1_a16_axioms.out`, 17/17 declarations on the standard axioms
+(4 BHS1 A5, 13 SOB1 A4); peak RSS 5.73 GB; `BHS1/Covariant.lean` and `SOB1/Torus.lean` have 0 sorry and no axiom;
+both MUTATE outputs on disk fail as predicted (BHS1 A5 twin exit 1; SOB1 A4 M-gap, M-HT, M-ghost AS PREDICTED).
+
+**S18 and BHS1 A5 (criteria 1e682f331c, same file as local 347bd931aa; result 9d375de0a4).**
+- **Reading 1 (A9's words; the row word): S18 OPEN, reason narrowed.** Lean evaluates (A)'s full 4-D equations on
+  the explicit Painleve-Gullstrand Schwarzschild-de Sitter chart, with no symmetry reduction and no Palais step:
+  - `sds_einstein`: G + Lam g = 0 in all 16 components;
+  - `Q_one`;
+  - `stealth_covariant`: metric, clock, P and multiplier equations all vanish, for every gamma_L (every L*), Lambda,
+    M, mu_K, K != 0.
+
+  A4's `PalaisStaticSpherical` is no longer needed. What stays unproved is the identification of `Eg`, `ET`, `EP`,
+  `Elam` as (A)'s Euler-Lagrange equations: the named premise `CovariantELForm`. That premise is a `def ... : Prop`
+  entering only as a hypothesis; `stealth_solves_A_covariant` is its one-line application.
+- **Reading 2 (A14's word): does NOT apply.** `CovariantELForm` bundles three things:
+  - Hilbert's variation of sqrt(-g)(R - 2 Lam), a literature theorem;
+  - the mu_K term's algebraic variations, checked against the action in sympy;
+  - the P terms' linearity and the P equation, checked with sympy's `euler_equations`.
+
+  Two of its three parts are CAS steps. Reading 2 is therefore: 4-D covariant equations PROVED on the chart, and the
+  EL identification is a named premise (literature theorem plus CAS-checked algebraic variations). No new word.
+  - Route to the word: prove the mu_K and P variations in Lean. They are finite-dimensional algebraic derivatives in
+    g^bc and the P jets, so Hilbert's theorem would remain alone.
+  - Route to PROVED: an EL calculus on Lorentzian manifolds. Mathlib has none.
+- Side note, words unchanged: A2's Lambda-branch numbers stay NOT COMPUTED for gamma_L > 0.
+
+**S14b and SOB1 A4 (criteria 5b630bc96f, result 3d3aa12ea6).**
+- **Reading 1 (A9's words): S14b OPEN.** The final-table residual is replaced as the patch proposes. S14b's statement
+  is G8b's chain on the physical domains. On R^3 that chain is OPEN (no gap, J unbounded), and A9 has no
+  domain-restricted PROVED.
+- **Reading 2:**
+  - **(a) S14b-T3 PROVED (on T^3 only; outside the counts).**
+    - KM1's scalar sector is healthy mode by mode with the same A, B > 0 for every m != 0 (`km1_mode_T3`,
+      `km1_forms_T3`).
+    - HLT1's uniform-host chi is bounded below (`host_mode_T3`).
+    - H-W, closed form, H-R, H-T are proved for constant media (`torus_HW`, `torus_form_closed`, `torus_HR`,
+      `AHinv_apply`, `torus_HT`), and G8b's `Cont_chain` holds (`g8b_chain_T3`).
+    - No premise; complex scalars; mean-zero modes.
+  - **(b) S14b-bounded: A14's word does NOT apply.** Three reasons:
+    - Besides `FormDomain`, the theorem carries the medium's operator bound (`hlo`, `hhi` on M). The patch itself
+      names the pointwise-to-operator bound as a step, not an input.
+    - `FormDomain` cites Necas 1967 ch. 1, with no theorem number.
+    - **Reading check (frozen in the criteria):** the proof of `chain_modulo_formDomain` uses only the existence of a
+      complete space W, the isometry Gr and the injective J. It discards both the Poincare-Friedrichs bound and the
+      weak-gradient identity (`obtain ⟨W, i1, i2, i3, Gr, J, hJ, -, -⟩`). So the bounded-domain statement does not
+      depend on the classical theorem's analytic content, and its link to Omega's PDE is weaker than its name.
+      This is information for SOB1; no SOB1 file is edited.
+  - **(c) R^3: OPEN.**
+
+**Records beside (no count or word change; not re-run).**
+- **DCS1** aa4f65ce5e: at mu_K = 0, A13's well-posedness wall is removed on every box (Lean). The decoupled sector
+  itself is EXCLUDED by data (G10a, G11a, G13a, KiDS), both footings.
+- **KGD1** e9b4b6a8fe: the data do NOT DECIDE between kappa = 1/2 and 0.4607; a gate needs about 4 % on a0. kappa
+  stays FITTED.
+- **FDP1** b5a2b2fa16: under linear response, action (A) forbids Model U's charge transfer, f <= 1 (Lean). Beyond
+  linear response it is NOT DECIDED.

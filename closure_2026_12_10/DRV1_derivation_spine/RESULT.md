@@ -1,4 +1,19 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A15). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A16). kappa, X and L* are FITTED
+
+**Addendum A16 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A16.md`, origin 7b965b9023): SPINE CLOSED: NO.
+SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). A14's word applies to neither
+row. Check: 17/17 standard axioms, peak RSS 5.73 GB.
+- **S18 (BHS1 A5): OPEN under A9, reason narrowed.** The full 4-D equations of (A) vanish on the PG SdS chart in Lean,
+  with no Palais step, for every gamma_L, Lambda, M, mu_K. The only premise left is `CovariantELForm`.
+  - A14's word does **not** apply: Hilbert's variation plus CAS-checked mu_K and P variations.
+  - Reading 2: covariant equations PROVED on the chart; EL identification = named premise.
+- **S14b (SOB1 A4): OPEN under A9; residual replaced.**
+  - Reading 2: **S14b-T3 PROVED (T^3 only, constant media, outside the counts)**.
+  - Bounded domains: A14's word does **not** apply. There is an extra medium-bound hypothesis and no theorem number,
+    and `chain_modulo_formDomain` uses neither the Poincare bound nor the weak gradient of `FormDomain`.
+  - R^3: OPEN.
+- Beside: DCS1 aa4f65ce5e (mu_K = 0 removes A13's wall; sector EXCLUDED by data), KGD1 e9b4b6a8fe (kappa 1/2 vs
+  0.4607 NOT DECIDED), FDP1 b5a2b2fa16 (Model U transfer forbidden under linear response, f <= 1).
 
 **Addendum A15 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A15.md`, origin 118e6c2398): SPINE CLOSED: NO.
 SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN).

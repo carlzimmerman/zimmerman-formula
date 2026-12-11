@@ -275,3 +275,11 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
 - **A15-D2 (residual text placement).** HCK1's (e) and (f) wording is recorded in the A15 section, and the A9
   final-table S12d row cites it with a short parenthesis. The main-table S12d row was not rewritten.
 
+
+## A16
+
+- **A16-D1 (hash of BHS1 A5's criteria).** The message cites 1e682f331c, on origin/main. BHS1's result commit cites
+  local 347bd931aa. The criteria file is byte-identical in both, so both are recorded.
+- **A16-D2 (reading check result).** As frozen, the proof of `chain_modulo_formDomain` was read. It drops two of
+  `FormDomain`'s three clauses. This adds a third reason, beside the two the criteria expected, why A14's word does not
+  apply to S14b-bounded. No word changes on it.
