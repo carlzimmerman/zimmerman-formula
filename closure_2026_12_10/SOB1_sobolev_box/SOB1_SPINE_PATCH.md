@@ -201,3 +201,35 @@ Words:
 
 `sob1_a4_axioms.out`: 13/13 cited declarations use [propext, Classical.choice, Quot.sound]. `FormDomain` enters only
 as a hypothesis. SOB1/Torus imports `DRV1.G8bChain`; no DRV1 module imports SOB1.
+
+## Addendum A5 (criteria 672dab0e5b; DRV1 rows S2b / P2; for DRV1 to apply; not applied by SOB1)
+
+Words:
+- Exhaustion route to R^3 (box minimisers, uniform energy bound, deep-MOND tail): NO-GO (PROVED).
+- S2b on R^3: OPEN.
+
+### Main table, row S2b
+
+- Add to modules: `SOB1/R3`.
+- Add to theorems: `SOB1.R3.fB_bounds`, `SOB1.R3.tail_infinite_energy`, `SOB1.R3.unbounded_below`.
+- Append:
+> (SOB1 A5) On R^3, for a source of mass M > 0, form B's AQUAL energy is unbounded below on compactly supported
+> trials (`unbounded_below`). A field with the deep-MOND tail |grad u| >= k/r has infinite energy
+> (`tail_infinite_energy`). The R^3 problem is therefore not variational: exhaustion by box minimisers has no uniform
+> energy bound, so P2 on R^3 needs a renormalised formulation. That formulation (monopole subtraction plus
+> Browder-Minty on the homogeneous Orlicz-Sobolev space) is named and not formalised.
+
+### Final table, row S2b
+
+- Residual text: replace "domains other than boxes (R^3)" by "R^3: the variational route is NO-GO (energy unbounded
+  below for M != 0, SOB1 A5); a renormalised solution theory (monopole split plus Browder-Minty) is not formalised".
+- Word: stays OPEN.
+
+### P2
+
+- Note: P2's "decay at infinity" cannot be read as finite energy for M != 0. The deep-MOND tail has log-divergent
+  energy.
+
+### Axioms
+
+`sob1_a5_axioms.out`: 6/6 cited declarations use [propext, Classical.choice, Quot.sound].

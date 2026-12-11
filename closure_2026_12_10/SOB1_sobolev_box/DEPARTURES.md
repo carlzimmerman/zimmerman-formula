@@ -83,3 +83,15 @@
   medium's operator bound (H-T in operator form) is a separate hypothesis of `chain_modulo_formDomain`, as frozen.
 - D21 (HLT1 direction factor). `host_mode_T3` takes HLT1's directional q as a number with a lower bound q_min > 0.
   It does not re-derive q from the uniaxial H.
+
+## Addendum A5
+
+- D22 (trial regularity). T3 formalises three properties of the trial: compact support, an integrable energy
+  density, and its gradient off two spheres (which have measure zero, `Measure.addHaar_sphere`). It does not
+  formalise that the trial is Lipschitz (slope <= lambda/R0), nor that it is in H^1_0 of a box containing its support.
+  So step (1)'s failure, "box minima -> -inf", is stated in words from T3 (criteria T4, as frozen).
+- D23 (source hypotheses). `unbounded_below` assumes rho = 0 outside the ball and int rho = M > 0. It needs no
+  separate integrability hypothesis, because a non-integrable rho has Bochner integral 0, not M > 0. No sign
+  condition on rho is assumed.
+- D24 (tail radius). T2 uses R1 = max(R0, k/a0), where the field is in the deep regime (k/(a0 r) <= 1). The
+  statement holds for every field bounded below by k/|x|, so no upper bound on the field is assumed.
