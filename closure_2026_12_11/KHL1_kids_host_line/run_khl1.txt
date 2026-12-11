@@ -1,0 +1,42 @@
+KHL1 run log (numbers agent). Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+
+Environment for every command (one thread per process, nice 15):
+  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1
+  KHL1_CACHE=<session scratch>/khl1_num/cache   (table caches, about 2 GB; never in this folder)
+  each command run as: /usr/bin/time -l nice -n 15 python3 khl1.py <mode>
+Before starting: ps showed no other large compute job (a system media-analysis daemon ran at 1-2 cores throughout).
+At most three khl1 processes at any time.
+
+| # | command (mode) | exit | wall s | user s | peak RSS GB | note |
+|---|---|---|---|---|---|---|
+| 1 | --prep | 0 | 287 | 267 | 1.40 | picture (A) tables: MK1 own + neighbour tables, both footings, and M-SIGN canonical |
+| 2 | --small | 0 | 275 | 273 | 0.13 | KA3, KA5a, KA6, rotation rows (MK1 row 5, QX10 G5 incl. f_cap rows) |
+| 3a | --one A_canonical_mu0_s+1 (KA1, run beside 3b) | 0 | 127 | 122 | 1.25 | first check of the (A) path |
+| 3b | --one B_canonical_mu39_fc0_core (KA4) | 0 | 204 | 188 | 1.60 | first check of the (B) path |
+| 4 | --ka (then --work 0 3 in the same shell) | 0 | 666 | 632 | 1.61 | KA1 alt, KA2 points, KA4 alt |
+| 5 | --work 0 3 | 0 | 9466 | 2426 | 1.83 | see note on wall time |
+| 6 | --work 1 3 | 0 | 7448 | 2537 | 1.75 | |
+| 7 | --work 2 3 | 0 | 7661 | 2620 | 1.83 | |
+| 8a | --one B_canonical_mu130_fc1.52_core (M4) | 0 | 191 | 180 | 1.64 | started when workers 6, 7 had exited, to finish worker 5's queue |
+| 8b | --one B_alt_mu130_fc0.25_core | 0 | 208 | 194 | 1.63 | same; worker 5 later found both part files and skipped them |
+| 9 | --final | 0 | 0.2 | 0.15 | 0.07 | khl1.out / .json, khl1_MUT.out / .json |
+
+Totals: about 9,400 s of CPU, 2 h 40 min wall (07:18 to 10:05), peak 1.83 GB per process, 50 KiDS points + the small tasks.
+Wall time: with nice 15 the KiDS workers ran at about one third of a core on average (user s / wall s 0.26-0.34): the system
+was busy (load 4-5). Three (B) points show this: B_alt_mu3_fc0.76 6,330 s (its neighbour-table build 3,349 s against a
+usual 62-114 s), B_alt_mu130_fc0.05 5,084 s, B_canonical_mu39_shell1Mpc 5,294 s. Their numbers are not affected (same code;
+CPU-bound only).
+
+Bugs fixed (all before any graded number was read):
+1. (B) profile, last grid point: the cap test used x < x_cap, so the derivative of the enclosed mass dropped to the core-only
+   value at the end point x = x_cap itself; with zero core the projected ratio then differed from ONE1's by up to 9.5e-3.
+   Changed to x <= x_cap (left limit at the cap). After the fix the zero-core table matches MK1's m = 0 profile to 2.1e-6
+   and ONE1's rho_tab to 1.1e-6 (u 0.3-1000). Found in a scratch test of the profile, before KA4 was run.
+2. The final printer showed M4's factor to 4 decimals; changed to print it unrounded (1.4443112280616233), as the frozen
+   window's edge 1.5 is near.
+No other change. No member, band, gate, tolerance, bracket, mutation or word was changed.
+
+Read-only reuse: MK1's mk1_kids.py (prefix up to its grid, which runs ONE1's one1_kids.py sections 1-6) and mk1_lib.py;
+MK1's mk1_sparc.py (prefix up to its grid, which runs QX8's qx8.py functions); QX10's qx10_i2.py (which runs QX5's prefix).
+Bytecode writing was off; git status of those folders is unchanged; nothing was written there (MK1's PARTS redirected to the
+cache).
