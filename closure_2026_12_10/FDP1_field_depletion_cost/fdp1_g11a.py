@@ -89,8 +89,8 @@ for f in FOOTS:
     SH.update(on=True, mode="primary", sign=1.0); RES["cells"][f"U+a0+depletion primary|{f}"] = grade(f, "U + (a0) + depletion (primary)", m=m3)
     SH.update(on=False)
     reg = RES["cells"][f"U+depletion primary|{f}"]["KRR W1 (registered)"]; reg0 = base["KRR W1 (registered)"]
-    RES["words"][f] = dict(G11a="PASSES" if reg["pass_"] else "FAILS", G1M=reg["group_words"]["G1M"], chi2=reg["chi2"],
-                           G11a_without_depletion="PASSES" if reg0["pass_"] else "FAILS", G1M_without_depletion=reg0["group_words"]["G1M"])
+    RES["words"][f] = dict(G11a="PASSES" if reg["row_pass"] else "FAILS", G1M=reg["group_words"]["G1M"], chi2=reg["chi2"],
+                           G11a_without_depletion="PASSES" if reg0["row_pass"] else "FAILS", G1M_without_depletion=reg0["group_words"]["G1M"])
     P(f"WORD [{f}] G11a with the depleted field (registered KRR W1): {RES['words'][f]['G11a']} (chi2 {reg['chi2']:.2f}); "
       f"G1M {RES['words'][f]['G1M']}; without the depletion: {RES['words'][f]['G11a_without_depletion']}, G1M {RES['words'][f]['G1M_without_depletion']}")
     save()
