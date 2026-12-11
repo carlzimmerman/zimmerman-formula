@@ -188,3 +188,13 @@
   - Scratch compiles used `lake env lean`, which does not apply the lakefile's `relaxedAutoImplicit = false`. One
     theorem (`stealth_stationary`) had auto-bound `gam`, `dF0`, so the first `lake build` failed.
   - The binders were made explicit; the second build passed. No statement changed.
+- **D52 (A8 source reading).**
+  - The equation content of Carroll gr-qc/9712019v1 (4.54)-(4.67) is taken from the coordinating session's reading
+    of the PDF. This lane fetched nothing and commits no PDF.
+  - The Ricci convention was matched through (4.60) and A5's de Sitter sign check. Carroll's chapter-3 definition
+    equations were not read, so no chapter-3 equation number is quoted.
+- **D53 (A8 symmetry hypothesis).**
+  - A7's `HilbertIntegrated` also covered non-symmetric delta G^mn, which is outside Carroll's (4.66).
+  - A8 adds `hsym` to the premise and to `stealth_stationary` and `stealth_action_stationary`. The matter results
+    (a)-(d) still hold for any delta G.
+  - Memory: maximum RSS 6.51 GB (above the frozen 6 GB, as D37, D43 and D49); peak footprint 336 MB.

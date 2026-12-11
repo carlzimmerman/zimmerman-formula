@@ -625,7 +625,9 @@ theorem ELlam_zero (mu gam K : ℝ) (W F : ℝ → ℝ) (x : X) : ELlam mu gam K
   (var_lam mu gam K W F (j0 (vS s M Lam) x) rfl rfl).deriv
 
 /-- **The one remaining premise: Hilbert's variation (literature).** The metric Euler-Lagrange expression of
-sqrt(-g)(R - 2 Lam)/(4K) with respect to G^mn is sqrt(-g)(G_mn + Lam g_mn)/(4K). `ELgrav` is that expression on the
+sqrt(-g)(R - 2 Lam)/(4K) with respect to G^mn is sqrt(-g)(G_mn + Lam g_mn)/(4K). Locator (BHS1 A8): S. M. Carroll,
+arXiv:gr-qc/9712019v1, ch. 4, eqs. (4.66)-(4.67), pp. 114-116 (the Lambda term by (4.65) = `Sg_line`); the integrated
+form with the boundary term dropped is `BHS1.A7.HilbertIntegrated`. `ELgrav` is that expression on the
 chart (Lean has no variational calculus for curvature, so it enters only through this statement). -/
 def HilbertVariation (s M Lam K : ℝ) (ELgrav : Fin 4 → Fin 4 → X → ℝ) : Prop :=
   ∀ x ∈ D6 (US M Lam), ∀ m n, ELgrav m n x = Sg (j0 (vS s M Lam) x).G * Ein (vS s M Lam) Lam m n x / (4 * K)

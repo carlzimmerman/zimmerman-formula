@@ -14,8 +14,8 @@ Frozen criteria: closure_2026_12_10/BHS1_black_hole_solution/FROZEN_CRITERIA_A7.
 * (d) `action_hasDeriv`: d/d eps int L_m = int d/d eps L_m at eps = 0 (dominated differentiation with a
   base-point Lipschitz bound on the compact support), and `stealth_action_stationary`.
 
-The gravity part enters only through `HilbertIntegrated` (Hilbert 1915; Wald 1984 App. E.1; Carroll 2004
-sec. 4.3; Landau-Lifshitz sec. 95; section-level locators, equation numbers not checked against the books).
+The gravity part enters only through `HilbertIntegrated`: Carroll, arXiv:gr-qc/9712019v1, eqs. (4.56), (4.61),
+(4.65)-(4.66), pp. 114-116 (BHS1 A8); Hilbert 1915. Symmetric metric variations, as in the source.
 Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word.
 -/
 
@@ -557,14 +557,20 @@ theorem matter_first_variation_zero (hs : s ^ 2 = 1) (mu K' : ℝ) (W F : ℝ �
 end flux
 
 /-- **Hilbert's variation, integrated form: the one cited premise.**
-D. Hilbert, "Die Grundlagen der Physik (Erste Mitteilung)", Nachr. Ges. Wiss. Goettingen, Math.-Phys. Kl. (1915)
-395-407; textbook statements: Wald, General Relativity (1984), Appendix E.1; Carroll, Spacetime and Geometry (2004),
-section 4.3; Landau and Lifshitz, The Classical Theory of Fields, section 95 (section-level locators; equation numbers
-not checked against the books). For a compactly supported variation delta g^mn, the first variation of
-int sqrt(-g)(R - 2 Lam)/(4K) is int sqrt(-g)(G_mn + Lam g_mn) delta g^mn/(4K) (the boundary term of delta R_mn is a
-divergence and integrates to zero). `dSgrav` is that first variation as a function of the variation. -/
+Locator (equation level): S. M. Carroll, "Lecture Notes on General Relativity", arXiv:gr-qc/9712019v1 (1997),
+ch. 4, pp. 114-116: eq. (4.56) splits delta int d^n x sqrt(-g) R into (dS)_1 + (dS)_2 + (dS)_3; eq. (4.61) drops
+(dS)_1 = int sqrt(-g) nabla_s(...) by Stokes for variations vanishing at infinity (compact support here); eq. (4.65)
+delta sqrt(-g) = -(1/2) sqrt(-g) g_mn delta g^mn (proved in Lean as A6's `Sg_line`); eq. (4.66)
+delta int d^n x sqrt(-g) R = int d^n x sqrt(-g) (R_mn - (1/2) R g_mn) delta g^mn. Original: D. Hilbert, Nachr. Ges.
+Wiss. Goettingen, Math.-Phys. Kl. (1915) 395-407.
+How the premise sits on (4.66): the varied variable is the inverse metric G^mn = g^mn (`δ.G`), symmetric (`hsym`, as
+in Carroll); the measure is d^4x with sqrt(-g) = `Sg` (A6 `Sg_j0`: r^2 sin theta); `Ric` is R^a_bac with
+R^r_sln = d_l Gam^r_ns - d_n Gam^r_ls + ..., the convention under which (4.60) holds as printed; the Lambda term
+-2 Lam sqrt(-g) varies by (4.65) to + Lam sqrt(-g) g_mn delta g^mn, giving `Ein` = G_mn + Lam g_mn; the factor
+1/(4K) multiplies both sides; variations are smooth with compact support inside the chart domain, a subclass of
+Carroll's. `dSgrav` is that first variation as a function of the variation (Lean defines no gravity action). -/
 def HilbertIntegrated (s M Lam K : ℝ) (dSgrav : Var → ℝ) : Prop :=
-  ∀ (δ : Var) (Kset : Set X), VarOK M Lam δ Kset →
+  ∀ (δ : Var) (Kset : Set X), VarOK M Lam δ Kset → (∀ a b x, δ.G a b x = δ.G b a x) →
     dSgrav δ = ∫ x, ∑ m, ∑ n, Sg (j0 (vS s M Lam) x).G * Ein (vS s M Lam) Lam m n x / (4 * K) * δ.G m n x
 
 /-- **A7 main theorem.** Under Hilbert's integrated variation alone, the stealth hole makes the action of (A)
@@ -572,9 +578,9 @@ stationary: for every admissible compactly supported variation of all fields, gr
 integral of the matter density's first variation is zero. The matter integration by parts (D41) is proved here. -/
 theorem stealth_stationary {gam dF0 : ℝ} {δ : Var} {K : Set X} (hs : s ^ 2 = 1) (mu K' : ℝ) (W F : ℝ → ℝ) (hW : HasDerivAt W 0 0)
     (hW0 : W 0 = 0) (hF : HasDerivAt F dF0 0) (hF0 : F 0 = 0) (dSgrav : Var → ℝ)
-    (hH : HilbertIntegrated s M Lam K' dSgrav) (hok : VarOK M Lam δ K) :
+    (hH : HilbertIntegrated s M Lam K' dSgrav) (hok : VarOK M Lam δ K) (hsym : ∀ a b x, δ.G a b x = δ.G b a x) :
     dSgrav δ + ∫ x, Dfv mu gam K' W F (vS s M Lam) δ x = 0 := by
-  rw [matter_first_variation_zero hs mu K' W F hW hW0 hF hF0 hok, hH δ K hok, add_zero]
+  rw [matter_first_variation_zero hs mu K' W F hW hW0 hF hF0 hok, hH δ K hok hsym, add_zero]
   have : (fun x => ∑ m, ∑ n, Sg (j0 (vS s M Lam) x).G * Ein (vS s M Lam) Lam m n x / (4 * K') * δ.G m n x) =
       fun _ => 0 := by
     funext x
@@ -1081,12 +1087,13 @@ proved), Hilbert's integrated variation for the gravity part is 0 on the hole, a
 (gravity plus matter) is 0. -/
 theorem stealth_action_stationary (hs : s ^ 2 = 1) (mu K' : ℝ) {W F : ℝ → ℝ} (hWc : Continuous W)
     (hFc : Continuous F) (hW : HasDerivAt W 0 0) (hW0 : W 0 = 0) (hF : HasDerivAt F dF0 0) (hF0 : F 0 = 0)
-    (dSgrav : Var → ℝ) (hH : HilbertIntegrated s M Lam K' dSgrav) (hok : VarOK M Lam δ K) :
+    (dSgrav : Var → ℝ) (hH : HilbertIntegrated s M Lam K' dSgrav) (hok : VarOK M Lam δ K)
+    (hsym : ∀ a b x, δ.G a b x = δ.G b a x) :
     HasDerivAt (fun ε => ∫ x, Phi mu gam K' W F (vS s M Lam) δ (ε, x)) 0 0 ∧ dSgrav δ = 0 ∧
       dSgrav δ + deriv (fun ε => ∫ x, Phi mu gam K' W F (vS s M Lam) δ (ε, x)) 0 = 0 := by
   have h := action_hasDeriv (gam := gam) hs mu K' hWc hFc hW hW0 hF hF0 hok
   rw [matter_first_variation_zero hs mu K' W F hW hW0 hF hF0 hok] at h
-  have hg := stealth_stationary hs mu K' W F hW hW0 hF hF0 dSgrav hH hok (gam := gam)
+  have hg := stealth_stationary hs mu K' W F hW hW0 hF hF0 dSgrav hH hok hsym (gam := gam)
   rw [matter_first_variation_zero hs mu K' W F hW hW0 hF hF0 hok, add_zero] at hg
   exact ⟨h, hg, by rw [h.deriv, hg, add_zero]⟩
 
