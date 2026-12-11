@@ -1,0 +1,76 @@
+MKV1 - independent SI check of MUK_CENSUS
+==============================================================================
+K1 units
+  [PASS] 1 Mpc / 1 AU = 206264.806...e6
+  [PASS] c / (100 km/s/Mpc) = 2997.92458 Mpc
+
+C4  H/c in 1/Mpc from SI, at the record's H values
+  alt H0 = 67.4                            H = 67.400000 km/s/Mpc  H/c = 2.248222e-4 /Mpc = 7.285991e-27 /m ; 0.232/(H/c) = 1031.93
+  canonical H_Lambda = 67.4 sqrt(0.6847)   H = 55.771209 km/s/Mpc  H/c = 1.860327e-4 /Mpc = 6.028910e-27 /m ; 0.232/(H/c) = 1247.09
+  H0 at which H0/c = 0.232e-3 /Mpc exactly: 69.5519 km/s/Mpc (not a record H)
+  readings of 0.232: H0/c at H0 = 67.4 is 0.2248 per Gpc (3.1 % below 0.232);
+    at H0 = 70: 0.2335 per Gpc; neither record H gives 0.232 per Gpc to 1 %
+  [PASS] C4 band: 0.232/(H0/c) at alt within 1000 x [0.9, 1.1]
+  [PASS] C4 refutation band [100, 10000] not entered
+
+C2/K3  exact rational
+  [PASS] 0.4/0.232 == 50/29
+  50/29 = 1.724137931034 ; rounds to 3 s.f. = 1.72
+  [PASS] 50/29 rounds to 1.72 at 3 s.f.
+
+C3  SPINE3's window = 1.72 sqrt(1 -/+ 0.0005) (a tolerance on 5.41, no data)
+  window [1.7195699, 1.7204299] ; record text 1.71956-1.72043
+  [PASS] window reproduced to 1e-5
+  50/29 = 1.7241379 inside the window? False  (the exact quotient gives N_h/N_b = 5.41 x (50/29 / 1.72)^2 = 5.43606)
+
+C5  MUT2's chameleon m = 0.4 /Mpc
+  used in mut2_charge.py as ker = (1 + m r) exp(-m r) with r in Mpc (rM_Mpc, RG), a grid value of
+  mut2_charge_ga.py (m in 0.4, 0.7, 1.0, 1.5, 2.0, 3.0): no H, no c, no km in its chain.
+  1/m = 2.5000 Mpc = 7.714194e+22 m
+
+C6  1.72 x H/c (arithmetic only)
+  alt        mu = 3.866942e-4 /Mpc = 1.253191e-26 /m ; 1/mu = 2586.023 Mpc
+  canonical  mu = 3.199763e-4 /Mpc = 1.036973e-26 /m ; 1/mu = 3125.232 Mpc
+  [PASS] 1.72 H0/c = 3.8669e-4 /Mpc (to 1e-4 rel)
+  [PASS] coherence 2586 Mpc (to 1e-3 rel)
+
+C8  the other two scales
+  0.4 /Mpc -> 1/m = 2.5 Mpc
+  P9 1e9 /Mpc -> 1/mu = 206.2648 AU ; pi/mu = 648.00 AU ; pi sqrt(3)/mu = 1122.4 AU
+  [PASS] 1/P9 = 206.265 AU to 0.1 %
+  [PASS] DRV1 A13 L_max at P9 (mu_min 1) = 1122 AU to 0.1 %
+
+C9  A5's comparison, 0.5 mu^2 DeltaPhi vs 4 pi G rho_b (s^-2)
+  (a) MUK_CENSUS's own inputs: galaxy DeltaPhi 4e10 m^2/s^2, rho_b 1e-21 kg/m^3; cluster 1e12, 1e-24
+    galaxy   cold 3.1410e-42  op 8.3872e-31  log10(op/cold) = 11.43
+    cluster  cold 7.8524e-41  op 8.3872e-34  log10(op/cold) = 7.03
+  (b) the record's own A5 inputs (FPC1_A5.lean: v 220 km/s, rho_b 0.1 Msun/pc^3), per m^2 after / c^2
+    P9 1e9         coldLB/opLaw = 4.477591e+12
+    BBN 8.89e6     coldLB/opLaw = 3.538734e+8
+    KiDS 0.063     coldLB/opLaw = 1.777156e-8
+    1.72 H0/c      coldLB/opLaw = 6.695448e-13
+    chameleon 0.4  coldLB/opLaw = 7.164145e-7
+  [PASS] record's L4_P9 ratio 4.478e12 reproduced to 0.1 %
+
+C10 crossovers mu_x = sqrt(8 pi G rho_b / DeltaPhi), MUK_CENSUS's inputs
+    galaxy   mu_x = 199.8220 /Mpc
+    cluster  mu_x = 1.2638 /Mpc
+  [PASS] galaxy crossover 199.8 /Mpc to 0.5 %
+  [PASS] cluster crossover 1.26 /Mpc to 0.5 %
+
+Consequence scales (reciprocals, for the table in RESULT.md)
+    HCK1 Mars ceiling 1.417e5        1.417E+5 /Mpc ; 1/mu = 1.4556e+6 AU = 7.0572e-6 Mpc ; mu/(1.72 H0/c) = 3.664e+8
+    BBN floor 8.89e6                  8.89E+6 /Mpc ; 1/mu = 2.3202e+4 AU = 1.1249e-7 Mpc ; mu/(1.72 H0/c) = 2.299e+10
+    MK1 cold by z 3400 198                198 /Mpc ; 1/mu = 1.0417e+9 AU = 5.0505e-3 Mpc ; mu/(1.72 H0/c) = 5.120e+5
+    FRS1 k* 30                             30 /Mpc ; 1/mu = 6.8755e+9 AU = 3.3333e-2 Mpc ; mu/(1.72 H0/c) = 7.758e+4
+    CTS1 late 1.00                          1 /Mpc ; 1/mu = 2.0626e+11 AU = 1.0000e+0 Mpc ; mu/(1.72 H0/c) = 2.586e+3
+    CTS1 alt 0.765                      0.765 /Mpc ; 1/mu = 2.6963e+11 AU = 1.3072e+0 Mpc ; mu/(1.72 H0/c) = 1.978e+3
+    RPS1 KiDS 0.063                     0.063 /Mpc ; 1/mu = 3.2740e+12 AU = 1.5873e+1 Mpc ; mu/(1.72 H0/c) = 1.629e+2
+
+K2 planted slips
+  c entered as 299.792458: H0/c -> 0.224822 /Mpc, factor 1000.0
+  [PASS] planted c-slip flagged as a 1e3 change
+  0.4 read as /m instead of /Mpc: length changes by 3.085678e+22
+  [PASS] planted /m slip flagged as 3.0857e22
+
+CONTROLS: ALL PASS
