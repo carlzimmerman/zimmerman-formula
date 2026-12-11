@@ -47,3 +47,27 @@
 - **A3-D3 (H3 numbers dropped).** A draft printed void growth-rate numbers from a mixed-unit formula; removed before
   any word. H3 keeps the symbolic bounded-growth result (Lean L4b) only.
 - **A3-D4 (RSS).** Lean `maximum resident set size` 5.78 GB (mapped oleans; footprint 0.14 GB), under the 6 GB cap.
+
+## A4 (criteria FROZEN_CRITERIA_A4.md, origin e9500a26b7)
+
+- **A4-D1 (R as eta).** The frozen radii R in {10, 100, 1000} are run as the tangential frequency eta, with
+  s-hat = s/eta in the frozen window (|(s, eta)| = eta sqrt(1 + |s-hat|^2)). Same zero set; no word depends on it.
+- **A4-D2 (junction determinant, first run).** The first full run printed "KL FAILS" from two artifacts, both fixed
+  before the word was taken:
+  - (i) Nelder-Mead left the frozen window (minima at Re s-hat = 1100 and 4480); the minimiser is now confined to
+    Re s-hat in [0.05, 1], Im s-hat in [-1.5, 1.5].
+  - (ii) The eigenvector basis collapses where two decaying roots coalesce. The clock's spatial root
+    -sqrt(H_l/H_t) eta meets the metric root -sqrt(s^2 + eta^2) at s-hat = sqrt(H_l/H_t - 1) = 1 for H_l = 2, H_t = 1,
+    and the determinant went to zero there spuriously. The Lopatinskii determinant is defined on the stable subspace
+    E^s, so the script now builds E^s from the linearised pencil by ordered QZ.
+  - S1, S2 and S4 are unchanged; the KL answer moved from FAILS to HOLDS; the H3 word (through S1) did not move. The
+    first run's output files were overwritten; its numbers are quoted here.
+- **A4-D3 (cosmetics and beside).** Q0 declared positive (sympy printed Abs(Q0)); S1 growth printed as ranges;
+  S2 (e) (physical size of the rate, beside only) added after the first run.
+- **A4-D4 (pressure label).** A draft of S4 and Lean N8 called Q f' - f the clock pressure. For L = f(Q) that is the
+  energy density a(Q^2 - 1); the pressure (normal stress) is f = a(Q - 1)^2 = L_K. Corrected before the word; the
+  conclusion (Q = 1 needed on Sigma) is the same.
+- **A4-D5 (lower order).** Dropped as lower differential order: P0 times the second variation of A, the -u.A0
+  pieces inside dA, the multiplier lambda n.P. The P0 != 0 grid rows grow faster than the P0 = 0 formula
+  (up to G/k = 1.00 in one state); the class (UNBOUNDED) is the same in every theta = 1, Q < 1 row.
+- **A4-D6 (RSS).** Lean `maximum resident set size` 5.80 GB (mapped oleans; footprint 0.14 GB), under the 6 GB cap.

@@ -1,0 +1,47 @@
+psi = delta ln Q = h(t, x, y)/2 + Derivative(phi(t, x, y), t)/Q0
+K(Q) quadratic part: a*(Q0**2*h(t, x, y)**2 + 8*Q0**2*h(t, x, y)*Derivative(phi(t, x, y), t) - 4*Q0*h(t, x, y)*Derivative(phi(t, x, y), t) + 4*Q0*Derivative(phi(t, x, y), t)**2 - 4*Q0*Derivative(phi(t, x, y), x)**2 - 4*Q0*Derivative(phi(t, x, y), y)**2 + 4*Derivative(phi(t, x, y), x)**2 + 4*Derivative(phi(t, x, y), y)**2)/(4*Q0)
+dropped as lower order: P0 * (second variation of A), -u.A0 cross terms inside dA, lambda n.P (constraint)
+det M degree in lambda: 6 ; in s: 4
+== S1 bulk symbol outside the screen
+clock + longitudinal P block det (1+1, P0 = A0 = 0): (2*H_l*Q0**2*a*k**2 + 2*H_l*Q0**2*a*s**2 - 2*H_l*Q0*a*k**2 + 2*Q0**2*a*gamma*k**4*theta + 2*Q0**2*a*gamma*k**2*s**2*theta - 2*Q0*a*gamma*k**4*theta + k**2*s**2)/Q0**2
+  theta = 0: s^2 = [-2*H_l*Q0*a*k**2*(Q0 - 1)/(2*H_l*Q0**2*a + k**2)] ; k -> oo: s^2 -> [-2*H_l*Q0*a*(Q0 - 1)] ; s^2/k^2 -> [0]
+  theta = 1: s^2 = [-2*Q0*a*k**2*(H_l + gamma*k**2)*(Q0 - 1)/(2*H_l*Q0**2*a + 2*Q0**2*a*gamma*k**2 + k**2)] ; k -> oo: s^2 -> [-oo*sign(Q0 - 1)] ; s^2/k^2 -> [-2*Q0*a*gamma*(Q0 - 1)/(2*Q0**2*a*gamma + 1)]
+  Sherman-Morrison k.(H + g k k)^-1 k = q/(1 + g q): True ; capped below 1/g: h1*h2/(g*(g*h1*k2**2 + g*h2*k1**2 + h1*h2))
+  leading-in-R term of det M (theta = 0, s and k scaled by R): H_t*k**2*s**2*sigma_E*(k**2 + s**2)/(8*K*Q0**2)
+  Q0 = 0.8, theta = 0 (record branch): classes ['BOUNDED']; growth at k = 1e3: 1.137e-13 to 1.421e-13; at k = 1e4: 9.095e-13 to 1.819e-12
+  Q0 = 0.8, theta = 1 (off the record branch): classes ['UNBOUNDED']; growth at k = 1e3: 246.2 to 1000; at k = 1e4: 2462 to 1e+04
+  Q0 = 1.25, theta = 0 (off the record branch): classes ['BOUNDED']; growth at k = 1e3: 0.559 to 1.369; at k = 1e4: 0.559 to 1.369
+  Q0 = 1.25, theta = 1 (record branch): classes ['BOUNDED']; growth at k = 1e3: 2.336e-14 to 7.958e-13; at k = 1e4: 2.506e-13 to 7.276e-12
+== S2 Q >= 1 where K(Q) is active?
+  (a) FRW today canonical constant: Qbar - 1 = (3/2) Omega_c (H0/c)^2/mu_K^2 = 2.494e-22 > 0
+  (a) FRW today canonical CTS1: Qbar - 1 = (3/2) Omega_c (H0/c)^2/mu_K^2 = 1.971e-08 > 0
+  (a) FRW today alt constant: Qbar - 1 = (3/2) Omega_c (H0/c)^2/mu_K^2 = 2.495e-22 > 0
+  (a) FRW today alt CTS1: Qbar - 1 = (3/2) Omega_c (H0/c)^2/mu_K^2 = 3.368e-08 > 0
+  (b) record: the conserved comoving charge is D + Pi (mixed_dbi_evolution), not D; continuity keeps sign(D + Pi), not sign(Q - 1); no record bound gives Q >= 1 outside FRW
+  (c) record relation Pi = -mu Q (Q - 1)/b: Q*mu*(1 - Q)/b ; Q = 0.8: 4*mu/(25*b)  (> 0 for b, mu > 0); Q = 1.25: -5*mu/(16*b)
+  (d) beside, void Phi/c^2 = +1e-5: Q - 1 = -1.000e-05 (canonical_constant)
+  (d) beside, void Phi/c^2 = +1e-5: Q - 1 = -9.980e-06 (canonical_CTS1)
+  (d) beside, void Phi/c^2 = +1e-5: Q - 1 = -1.000e-05 (alt_constant)
+  (d) beside, void Phi/c^2 = +1e-5: Q - 1 = -9.966e-06 (alt_CTS1)
+  (e) beside, void 1 - Q = 1e-5, canonical constant: a gamma_L = 9.304e+03, c_eff/c = 3.162e-03; e-fold time 1.679e-04 s at wavelength 1 km, 3.562e+03 yr at wavelength L*
+  (e) beside, void 1 - Q = 1e-5, canonical CTS1: a gamma_L = 1.177e-10, c_eff/c = 4.852e-08; e-fold time 1.094e+01 s at wavelength 1 km, 2.321e+08 yr at wavelength L*
+  (e) beside, void 1 - Q = 1e-5, alt constant: a gamma_L = 1.036e+04, c_eff/c = 3.162e-03; e-fold time 1.679e-04 s at wavelength 1 km, 3.759e+03 yr at wavelength L*
+  (e) beside, void 1 - Q = 1e-5, alt CTS1: a gamma_L = 7.672e-11, c_eff/c = 3.917e-08; e-fold time 1.355e+01 s at wavelength 1 km, 3.034e+08 yr at wavelength L*
+  J ABSORBS
+== S3 junction (Sigma at x = 0; interior x < 0 GR proxy, exterior the S1 system)
+  B1 h continuous; B2 -F_h^ext + F_h^int + d ell/dh = 0 (variational Israel with layer); B3 clock natural condition; B4 -F_ux = gamma theta dPi = 0 (theta = 1 only)
+  F_ux = -gamma*theta*(P0*(Q0*Derivative(h(t, x, y), x) + 2*Derivative(phi(t, x, y), t, x)) + 2*Q0*(-A0*ux(t, x, y) + Derivative(ux(t, x, y), x) + Derivative(uy(t, x, y), y)))/(2*Q0)
+  states scanned: 192; with a zero at Re s/eta >= 0.05 for every eta: 0; smallest min|Delta|/median: 2.577e-14; decaying-root count mismatches: 32
+    {'a': 0.5, 'Hl': 0.5, 'gamma': 0.5, 'P0': 0.0, 'A0': 0.0, 'Q0': 0.8, 'mL': 0.0, 'theta': 0} {10.0: (0.1401, [0.05, 0.0]), 100.0: (0.2387, [0.05, 0.0]), 1000.0: (0.2461, [0.05000000001823681, 1.907025311294268e-09])}
+    {'a': 0.5, 'Hl': 0.5, 'gamma': 0.5, 'P0': 0.0, 'A0': 0.0, 'Q0': 0.8, 'mL': 1.0, 'theta': 0} {10.0: (0.1278, [0.05, 0.0]), 100.0: (0.2386, [0.05, 0.0]), 1000.0: (0.2461, [0.05000000001823681, 1.907025311294268e-09])}
+    {'a': 0.5, 'Hl': 0.5, 'gamma': 0.5, 'P0': 0.0, 'A0': 0.0, 'Q0': 1.25, 'mL': 0.0, 'theta': 0} {10.0: (0.0643, [0.05000000000001968, 0.014718829345298506]), 100.0: (0.2133, [0.05000000000000322, 8.540553068575033e-13]), 1000.0: (0.2458, [0.05000000000446578, 1.18496704265163e-09])}
+    {'a': 0.5, 'Hl': 0.5, 'gamma': 0.5, 'P0': 0.0, 'A0': 0.0, 'Q0': 1.25, 'mL': 0.0, 'theta': 1} {10.0: (0.0273, [0.05, 0.0]), 100.0: (0.0545, [0.050000000000024136, 6.403398926705674e-12]), 1000.0: (0.0549, [0.05000000000626371, 1.6618929654782454e-09])}
+  KL HOLDS (no interface mode with Re s growing in proportion to the tangential frequency)
+  glancing beside: pure-GR transparent interface Delta_GR = -2 mu, zero at mu = 0 (Re s = 0) only
+== S4 reader layer
+  Kr on Schwarzschild: 48*M**2/r**6 ; r_g: r
+  d r_g / d f''' at Schwarzschild: r**4*(2*M - r)/(36*M) (nonzero)
+  so (1 - sigma(Psi[g])) f(Q) depends on third metric derivatives where sigma' f != 0: its metric variation has order up to six there; second order only if f = L_K = 0 on Sigma (Q = 1). Isolated mass at L*: Q - 1 = GM/(c^2 L*) != 0.
+  -> the reader is a BACKGROUND (non-dynamical) switch. Costs: prior geometry (Sigma not varied: A2's J0 diffeomorphism argument no longer applies); the Bianchi identity then needs [T_nn] = 0 across Sigma with no surface stress; the clock's normal stress is its pressure p_K = f = a(Q - 1)^2 = L_K (inside, K(Q) + mirror = 0), so Q = 1 on Sigma; the switch does not follow a moving or growing source by itself.
+  k-essence L = f(Q): pressure p_K = f = a*(Q - 1)**2 (= L_K, A2's layer); energy density Q f' - f = a*(Q - 1)*(Q + 1) ; isolated mass at L*: Q - 1 = GM/(c^2 L*) != 0, so p_K != 0 on Sigma
+H3 WORD: WELL-POSED (linear, frozen coefficients, background switch)
