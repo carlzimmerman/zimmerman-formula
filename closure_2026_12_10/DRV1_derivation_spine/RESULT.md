@@ -1,4 +1,14 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A16). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A17). kappa, X and L* are FITTED
+
+**Addendum A17 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A17.md`, origin 561f0950d7): SPINE CLOSED: NO.
+SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). Check: 18/18 standard
+axioms, 0 sorry, peak RSS 5.73 GB.
+- **S18 (BHS1 A6): OPEN under A9, reason narrowed.** All matter variations of (A) are now Lean derivatives, and the EL
+  operators vanish on the PG SdS chart for every gamma_L, Lambda, M, mu_K. Outside Lean: `HilbertVariation`, and D41
+  (the Euler-Lagrange integration-by-parts theorem, built into `SolvesA`).
+- **A14's word does not apply.** D41 counts as a second premise, and Hilbert's variation has no locator in the file.
+  - Reading 2: equations and matter variations PROVED on the chart; Hilbert and the EL theorem outside Lean.
+- Beside: FDP1 A1 6f9eac78fa (a_c - g = S_x exact; TRANSFER FORBIDDEN for any W, m uniform).
 
 **Addendum A16 (Carl's decision 2026-12-10; criteria `FROZEN_CRITERIA_A16.md`, origin 7b965b9023): SPINE CLOSED: NO.
 SPINE COMPLETE: NO.** No count or word changes (26 / 1 / 1 / 2 / 1 / 3 OPEN; S18 OPEN). A14's word applies to neither

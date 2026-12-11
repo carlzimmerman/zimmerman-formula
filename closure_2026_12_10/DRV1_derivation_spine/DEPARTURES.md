@@ -283,3 +283,8 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
 - **A16-D2 (reading check result).** As frozen, the proof of `chain_modulo_formDomain` was read. It drops two of
   `FormDomain`'s three clauses. This adds a third reason, beside the two the criteria expected, why A14's word does not
   apply to S14b-bounded. No word changes on it.
+
+## A17
+
+- **A17-D1 (hash of BHS1 A6's criteria).** The message cites 8520736bfc. BHS1's result commit cites a8a2100725, a
+  same-subject criteria commit; the two differ only by unrelated replay content. Both are recorded.
