@@ -322,3 +322,32 @@ Word: S2b existence on R^3 OPEN. Open steps:
 ### Axioms
 
 `sob1_a8_axioms.out`: 8/8 cited declarations use [propext, Classical.choice, Quot.sound].
+
+## Addendum A9 (criteria 978c54f234; DRV1 row S2b; for DRV1 to apply; not applied by SOB1)
+
+Word: GLUING PROVED / 3-D BOUND PROVED, then S2b EXISTENCE (weak, local) MODULO PoincareWirtinger. The decay step
+stays OPEN as `DeepMONDDecay`.
+
+### Main table, row S2b
+
+- Add to modules: `SOB1/Glue`, `SOB1/Glue2`.
+- Add to theorems: `SOB1.GL.exists_weak_local`, `SOB1.GL.Data.energy_le`, `SOB1.GL.bound3`,
+  `SOB1.GL.cutoff_mem`, `SOB1.GL.Lim.minty_cube`, `SOB1.GL.witness`.
+- Append:
+> (SOB1 A9) The box solutions glue into a weak solution on R^d of the renormalised flux-form equation. G is in
+> L^2_loc, there is a potential on every cube, and the equation holds for all C^1 compactly supported tests. The
+> proof assumes one classical inequality, Poincare-Wirtinger on a cube (Prop `PoincareWirtinger`; Evans 5.8.1
+> Thm 1, UNREAD). The uniform bound holds in any dimension without harmonics: energy <= int |R|^2/w, finite with
+> the monopole matched. Open: the decay class for A6's uniqueness (`DeepMONDDecay`), and C^1 regularity of this
+> G (A3's Lieberman Prop).
+
+### Final table, row S2b
+
+- Proposed residual: "R^3: uniqueness PROVED (A6); existence (weak, local) MODULO PoincareWirtinger (A9); open:
+  DeepMONDDecay (A6 class), C^1 of the weak solution".
+- Word: left to DRV1's grading. SOB1 proposes OPEN for the full S2b, because the solution is not yet shown to lie in
+  A6's class.
+
+### Axioms
+
+`sob1_a9_axioms.out`: 26/26 cited declarations use [propext, Classical.choice, Quot.sound].

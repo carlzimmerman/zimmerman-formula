@@ -141,3 +141,27 @@
 - D39 (no Prop). The criteria asked for ONE named compactness Prop. Compactness on H^1_0(Q) is already a theorem
   (`rellich`), and what is missing is infrastructure (H^1(Q) without a trace condition, restriction and cutoff maps),
   not a theorem. So no Prop is defined. Rellich-Kondrachov's locator is noted as UNREAD.
+
+## Addendum A9
+
+- D40 (module split). The criteria named `SOB1/Glue.lean`. B1-B5, G1-G4, L1 and `weak_extract_H` are there.
+  The assembly (Data, Lim, Strong, `minty_weighted`, `exists_strong`, `exists_weak_local`, the two named Props and
+  `witness`) is in `SOB1/Glue2.lean`, in the same namespace `SOB1.GL`.
+- D41 (flux-form source). The Lean data are g (continuous) and R in L^2 on every cube, with the flux-form
+  equation. The scalar density and R = F - kappa gB(grad Phi_0), div F = rho, are by hand, not in Lean.
+- D42 (cubes). The exhaustion uses open sup-norm balls Om k of radius k + 1. Box k is (0, 2(k+1))^d shifted by
+  (k+1, ..., k+1), so it covers Om k.
+- D43 (no diagonal). One weighted global weak extraction replaces the diagonal subsequence. Strong convergence is
+  taken per cube along a further subsequence. G is the same on every cube. The potential and its gauge constants
+  are per cube.
+- D44 (Minty form). L1 `minty_local` is proved as frozen (general measure, Lp). The assembly uses the integral
+  form `Data.minty_weighted`, since G is only L^2_loc. L1 is not used in the assembly.
+- D45 (G2). `IsH1.mono` restricts the predicate. `H1sub` is the closed subspace for each Omega. No restriction
+  operator between the `H1sub` spaces is written.
+- D46 (hypotheses of L2). The theorem assumes w > 0 a.e. (g != 0 a.e.) and int |R|^2/w < infinity, as in B2.
+  Its conclusion gives one potential per cube. `DeepMONDDecay` is stated and assumed nowhere.
+- D47 (beside the frozen list). `witness` (non-vacuity of the hypotheses, non-zero source) and the extra twin M-pw
+  were added at the result.
+- D48 (twin script). In the first twin run, M-hardy's control failed because the block cutter took the following
+  `section` line. The cutter now stops at `section`, and all six twins were re-run. The reported run is the second
+  one.
