@@ -1,0 +1,27 @@
+CTS1 A1 MUTATE (kernel n = 0 PLANTED in place of 4). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Kernel diff (unified, 0 context):
+  --- I2.limber_ratio (harness)
+  +++ limber_n (CTS1 A1)
+  @@ -1 +1 @@
+  -def limber_ratio(M, H0, kgrid, zgrid, R):
+  +def limber_n(M, H0, kgrid, zgrid, R, n):
+  @@ -8 +8 @@
+  -    Ls = np.arange(2, LMAX + 1); num = np.zeros(len(Ls)); den = np.zeros(len(Ls))
+  +    Ls = np.arange(2, I2.LMAX + 1); num = np.zeros(len(Ls)); den = np.zeros(len(Ls))
+  @@ -12,2 +12,3 @@
+  -        num[m] += w[j] * Pj * Rj**2 / chi[j]**2; den[m] += w[j] * Pj / chi[j]**2
+  -    S = np.ones(LMAX + 1); ok = den > 0; S[Ls[ok]] = num[ok] / den[ok]
+  +        ex = (chi[j] / (Ls[m] + 0.5)) ** n if n else 1.0
+  +        num[m] += w[j] * Pj * Rj**2 / chi[j]**2 * ex; den[m] += w[j] * Pj / chi[j]**2 * ex
+  +    S = np.ones(I2.LMAX + 1); ok = den > 0; S[Ls[ok]] = num[ok] / den[ok]
+G-H5 line 4.0; sigma_A,rel 0.0241 (3 sigma_A 0.0722); X0 fit amplitude 1.021029; reference (dust history) fit: n = 0 A 1.021029 chi2 8.5708; n = 4 A 1.021029 chi2 8.5708; c0 8.5708
+M-a re-referred: A_X0 / A_ref(n = 0) - 1 = -1.630e-09; largest |amp shift diff| after re-referring 8.882e-16 (step grid)
+M-a n = 0 planted: 110 arm-rows against the first result: largest |dchi2 diff| 0.000e+00 (exact required); largest |amp shift diff| 1.733e-08 (<= 1e-8; the first result's reference was the X0 fit, here the dust history on the same kernel) -> FAIL
+M-b [step 20/0.5] n = 4: arm J dchi2 0.005806, planted arm S 0.005806; largest |diff| 0.00e+00
+M-b [step 1000/3] n = 4: arm J dchi2 41.980813, planted arm S 41.980813; largest |diff| 0.00e+00
+M-b [E-host 0.3149] n = 4: arm J dchi2 0.005760, planted arm S 0.005760; largest |diff| 0.00e+00
+M-b [E-host 0.912] n = 4: arm J dchi2 0.000353, planted arm S 0.000353; largest |diff| 0.00e+00
+M-b [pow 0.759 q4] n = 4: arm J dchi2 0.004908, planted arm S 0.004908; largest |diff| 0.00e+00
+M-b single-fluid factor planted in arm S reproduces arm J on n = 4: PASS
+M-c E-host mu_L -> dust, n = 4: dchi2 J 3.71e-11 S 3.70e-11; amp shift J 0.00e+00 S 0.00e+00 -> PASS
+MUTATE: FAIL  [55 s]

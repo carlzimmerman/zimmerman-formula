@@ -1,0 +1,137 @@
+run_cts1_a1: main run, 2026-12-11T00:27Z
+CTS1 A1 (kernel n = 4). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Kernel diff (unified, 0 context):
+  --- I2.limber_ratio (harness)
+  +++ limber_n (CTS1 A1)
+  @@ -1 +1 @@
+  -def limber_ratio(M, H0, kgrid, zgrid, R):
+  +def limber_n(M, H0, kgrid, zgrid, R, n):
+  @@ -8 +8 @@
+  -    Ls = np.arange(2, LMAX + 1); num = np.zeros(len(Ls)); den = np.zeros(len(Ls))
+  +    Ls = np.arange(2, I2.LMAX + 1); num = np.zeros(len(Ls)); den = np.zeros(len(Ls))
+  @@ -12,2 +12,3 @@
+  -        num[m] += w[j] * Pj * Rj**2 / chi[j]**2; den[m] += w[j] * Pj / chi[j]**2
+  -    S = np.ones(LMAX + 1); ok = den > 0; S[Ls[ok]] = num[ok] / den[ok]
+  +        ex = (chi[j] / (Ls[m] + 0.5)) ** n if n else 1.0
+  +        num[m] += w[j] * Pj * Rj**2 / chi[j]**2 * ex; den[m] += w[j] * Pj / chi[j]**2 * ex
+  +    S = np.ones(I2.LMAX + 1); ok = den > 0; S[Ls[ok]] = num[ok] / den[ok]
+G-H5 line 4.0; sigma_A,rel 0.0241 (3 sigma_A 0.0722); X0 fit amplitude 1.021029; reference (dust history) fit: n = 0 A 1.021029 chi2 8.5708; n = 4 A 1.021029 chi2 8.5708; c0 8.5708
+KA-A1a arm J n = 4 vs GL3 'new' (48 cells): largest |diff| 7.105e-14 -> PASS
+Power check: arm J lambda_s 1000 Mpc, z_s 3, n = 4: dchi2 41.98 (GL3 41.98) -> G-H5c FAILS (check PASS)
+KA-A1b both arms n = 0 vs cts1_grade.json (110 arm-rows: step grid + E-host): largest |diff| 0.000e+00 -> PASS
+Step grid, n = 4: dchi2 J | S; refitted amplitude shift (%) J | S
+  lambda_L   1.000: z_s 0.1: 0.00|-0.00 (+0.00|+0.00), z_s 0.25: 0.00|-0.00 (+0.00|+0.00), z_s 0.5: 0.00|0.00 (+0.00|+0.00), z_s 0.75: 0.00|0.00 (+0.00|+0.00), z_s 1.0: 0.00|0.00 (+0.00|+0.00), z_s 1.5: 0.00|0.00 (+0.00|+0.00), z_s 2.0: 0.00|0.00 (+0.01|+0.01)
+  lambda_L   3.000: z_s 0.1: 0.00|-0.00 (+0.00|+0.00), z_s 0.25: 0.00|-0.00 (+0.00|+0.00), z_s 0.5: 0.00|0.00 (+0.00|+0.00), z_s 0.75: 0.00|0.00 (+0.00|+0.00), z_s 1.0: 0.00|0.00 (+0.01|+0.01), z_s 1.5: 0.01|0.00 (+0.03|+0.03), z_s 2.0: 0.01|0.01 (+0.07|+0.06)
+  lambda_L   6.283: z_s 0.1: 0.00|0.00 (+0.00|+0.00), z_s 0.25: 0.00|0.00 (+0.00|+0.00), z_s 0.5: 0.00|0.00 (+0.01|+0.00), z_s 0.75: 0.00|0.00 (+0.02|+0.01), z_s 1.0: 0.01|0.00 (+0.04|+0.03), z_s 1.5: 0.03|0.01 (+0.13|+0.10), z_s 2.0: 0.06|0.03 (+0.27|+0.22)
+  lambda_L   8.213: z_s 0.1: 0.00|-0.00 (+0.00|+0.00), z_s 0.25: 0.00|-0.00 (+0.00|+0.00), z_s 0.5: 0.00|0.00 (+0.01|+0.00), z_s 0.75: 0.00|0.00 (+0.03|+0.02), z_s 1.0: 0.01|0.00 (+0.07|+0.05), z_s 1.5: 0.04|0.01 (+0.21|+0.16), z_s 2.0: 0.10|0.04 (+0.44|+0.34)
+  lambda_L  10.000: z_s 0.1: 0.00|-0.00 (+0.00|+0.00), z_s 0.25: 0.00|-0.00 (+0.00|+0.00), z_s 0.5: 0.00|-0.00 (+0.01|+0.01), z_s 0.75: 0.01|0.00 (+0.04|+0.03), z_s 1.0: 0.02|0.00 (+0.10|+0.07), z_s 1.5: 0.06|0.01 (+0.30|+0.22), z_s 2.0: 0.15|0.04 (+0.63|+0.47)
+  lambda_L  20.000: z_s 0.1: 0.00|-0.00 (+0.00|+0.00), z_s 0.25: -0.00|-0.00 (+0.01|+0.00), z_s 0.5: 0.01|-0.00 (+0.04|+0.02), z_s 0.75: 0.02|-0.01 (+0.14|+0.07), z_s 1.0: 0.05|-0.01 (+0.33|+0.18), z_s 1.5: 0.18|-0.01 (+1.03|+0.58), z_s 2.0: 0.53|0.03 (+2.13|+1.23)
+  lambda_L  30.000: z_s 0.1: -0.00|-0.00 (+0.00|+0.00), z_s 0.25: -0.00|-0.00 (+0.01|+0.00), z_s 0.5: 0.01|-0.00 (+0.08|+0.03), z_s 0.75: 0.03|-0.01 (+0.29|+0.11), z_s 1.0: 0.07|-0.02 (+0.68|+0.28), z_s 1.5: 0.33|-0.03 (+2.04|+0.93), z_s 2.0: 1.21|-0.01 (+4.10|+1.96)
+Largest arm-S dchi2 on the grid: 0.042 (lambda 10.00, z_s 2.0); arm J largest 1.210 (lambda 30.00, z_s 2.0); largest |arm-S amp shift| 1.96 % (lambda 30.00, z_s 2.0)
+Late window, capped host set [canonical]: groups [0.912, 1.514] & SPARC <= 7.08 & KiDS <= 1.0 & Solar <= 6220 -> [0.912, 1.0] (non-empty)
+Late window, capped host set [alt]: groups [0.759, 1.38] & SPARC <= 5.62 & KiDS <= 0.765 & Solar <= 6220 -> [0.759, 0.765] (non-empty)
+Uncapped host bound mu <= 0.3149 against the groups row's lower edge: canonical 0.912 / alt 0.759 -> no stiffness meets both
+E-host (dust for z >= 0.5, mu below), n = 4. Columns: dchi2 J | S; amp shift % J | S (pull S); no-refit dchi2 J | S; T^2(1 h/Mpc, z0) J | S
+  SV5_T0.3        mu 0.3149: 0.006 | -0.002; +0.04 | +0.02 (+0.01 sigma_A); no-refit 0.01 | -0.00; T^2 0.582 | 0.942 -> S: G-H5c PASS, G-H5a PASS, G-H6 PASS
+  W_canonical_lo  mu 0.9120: 0.000 | 0.000; +0.01 | +0.00 (+0.00 sigma_A); no-refit 0.00 | 0.00; T^2 0.942 | 0.969 -> S: G-H5c PASS, G-H5a PASS, G-H6 PASS
+  W_canonical_hi  mu 1.0000: 0.000 | 0.000; +0.01 | +0.00 (+0.00 sigma_A); no-refit 0.00 | 0.00; T^2 0.951 | 0.972 -> S: G-H5c PASS, G-H5a PASS, G-H6 PASS
+  W_alt_lo        mu 0.7590: 0.000 | 0.000; +0.01 | +0.00 (+0.00 sigma_A); no-refit 0.00 | 0.00; T^2 0.916 | 0.963 -> S: G-H5c PASS, G-H5a PASS, G-H6 PASS
+  W_alt_hi        mu 0.7650: 0.000 | 0.000; +0.01 | +0.00 (+0.00 sigma_A); no-refit 0.00 | 0.00; T^2 0.918 | 0.963 -> S: G-H5c PASS, G-H5a PASS, G-H6 PASS
+  C56(reported)   mu 0.0630: -0.051 | 0.003; +0.56 | +0.06 (+0.02 sigma_A); no-refit 0.00 | 0.00; T^2 0.098 | 0.935 -> S: G-H5c PASS, G-H5a PASS, G-H6 PASS
+Power laws, n = 4: mu = mu_host (t(z 0.5) / t)^q
+  SV5_T0.3        q 3: mu(z 2) 5.78 BELOW 17.02; dchi2 0.028 | 0.006; amp S +0.13 %; no-refit S 0.01; T^2 S 0.765 -> S: PASS/PASS/FAIL
+  SV5_T0.3        q 4: mu(z 2) 15.26 BELOW 17.02; dchi2 0.015 | 0.001; amp S +0.08 %; no-refit S 0.00; T^2 S 0.822 -> S: PASS/PASS/FAIL
+  SV5_T0.3        q 6: mu(z 2) 106.21 ok; dchi2 -0.008 | -0.001; amp S +0.06 %; no-refit S -0.00; T^2 S 0.869 -> S: PASS/PASS/PASS
+  W_canonical_lo  q 3: mu(z 2) 16.75 BELOW 17.02; dchi2 0.004 | 0.002; amp S +0.02 %; no-refit S 0.00; T^2 S 0.899 -> S: PASS/PASS/PASS
+  W_canonical_lo  q 4: mu(z 2) 44.19 ok; dchi2 0.003 | 0.001; amp S +0.02 %; no-refit S 0.00; T^2 S 0.915 -> S: PASS/PASS/PASS
+  W_canonical_lo  q 6: mu(z 2) 307.59 ok; dchi2 0.005 | -0.001; amp S +0.01 %; no-refit S -0.00; T^2 S 0.926 -> S: PASS/PASS/PASS
+  W_canonical_hi  q 3: mu(z 2) 18.36 ok; dchi2 0.003 | 0.002; amp S +0.02 %; no-refit S 0.00; T^2 S 0.908 -> S: PASS/PASS/PASS
+  W_canonical_hi  q 4: mu(z 2) 48.45 ok; dchi2 0.002 | 0.001; amp S +0.01 %; no-refit S 0.00; T^2 S 0.921 -> S: PASS/PASS/PASS
+  W_canonical_hi  q 6: mu(z 2) 337.27 ok; dchi2 0.004 | -0.001; amp S +0.01 %; no-refit S -0.00; T^2 S 0.930 -> S: PASS/PASS/PASS
+  W_alt_lo        q 3: mu(z 2) 13.94 BELOW 17.02; dchi2 0.006 | 0.003; amp S +0.03 %; no-refit S 0.00; T^2 S 0.879 -> S: PASS/PASS/PASS
+  W_alt_lo        q 4: mu(z 2) 36.78 ok; dchi2 0.005 | 0.001; amp S +0.02 %; no-refit S 0.00; T^2 S 0.901 -> S: PASS/PASS/PASS
+  W_alt_lo        q 6: mu(z 2) 255.99 ok; dchi2 0.006 | -0.001; amp S +0.02 %; no-refit S -0.00; T^2 S 0.917 -> S: PASS/PASS/PASS
+  W_alt_hi        q 3: mu(z 2) 14.05 BELOW 17.02; dchi2 0.006 | 0.003; amp S +0.03 %; no-refit S 0.00; T^2 S 0.880 -> S: PASS/PASS/PASS
+  W_alt_hi        q 4: mu(z 2) 37.07 ok; dchi2 0.005 | 0.001; amp S +0.02 %; no-refit S 0.00; T^2 S 0.901 -> S: PASS/PASS/PASS
+  W_alt_hi        q 6: mu(z 2) 258.01 ok; dchi2 0.006 | -0.001; amp S +0.02 %; no-refit S -0.00; T^2 S 0.917 -> S: PASS/PASS/PASS
+  C56(reported)   q 3: mu(z 2) 1.16 BELOW 17.02; dchi2 0.213 | 0.049; amp S +1.11 %; no-refit S 0.26; T^2 S 0.541 -> S: PASS/PASS/FAIL
+  C56(reported)   q 4: mu(z 2) 3.05 BELOW 17.02; dchi2 0.019 | 0.012; amp S +0.62 %; no-refit S 0.08; T^2 S 0.658 -> S: PASS/PASS/FAIL
+  C56(reported)   q 6: mu(z 2) 21.25 ok; dchi2 -0.011 | -0.001; amp S +0.32 %; no-refit S 0.02; T^2 S 0.769 -> S: PASS/PASS/FAIL
+Forest floor (reported), n = 4
+  SV5_T0.3        literal       : dchi2 1143.426 | 438.116; amp S +205.87 %; no-refit S 1022.11; T^2 S 0.006 -> S: FAIL/FAIL/FAIL
+  SV5_T0.3        dust above z 3: dchi2 0.019 | 0.001; amp S +0.07 %; no-refit S 0.00; T^2 S 0.833 -> S: PASS/PASS/FAIL
+  W_canonical_lo  literal       : dchi2 1143.416 | 438.078; amp S +205.86 %; no-refit S 1022.06; T^2 S 0.007 -> S: FAIL/FAIL/FAIL
+  W_canonical_lo  dust above z 3: dchi2 0.003 | 0.003; amp S +0.02 %; no-refit S 0.00; T^2 S 0.913 -> S: PASS/PASS/PASS
+  W_canonical_hi  literal       : dchi2 1143.416 | 438.077; amp S +205.86 %; no-refit S 1022.06; T^2 S 0.007 -> S: FAIL/FAIL/FAIL
+  W_canonical_hi  dust above z 3: dchi2 0.003 | 0.003; amp S +0.02 %; no-refit S 0.00; T^2 S 0.921 -> S: PASS/PASS/PASS
+  W_alt_lo        literal       : dchi2 1143.417 | 438.082; amp S +205.86 %; no-refit S 1022.07; T^2 S 0.007 -> S: FAIL/FAIL/FAIL
+  W_alt_lo        dust above z 3: dchi2 0.004 | 0.003; amp S +0.03 %; no-refit S 0.00; T^2 S 0.899 -> S: PASS/PASS/PASS
+  W_alt_hi        literal       : dchi2 1143.417 | 438.082; amp S +205.86 %; no-refit S 1022.07; T^2 S 0.007 -> S: FAIL/FAIL/FAIL
+  W_alt_hi        dust above z 3: dchi2 0.004 | 0.003; amp S +0.03 %; no-refit S 0.00; T^2 S 0.899 -> S: PASS/PASS/PASS
+WORD [canonical] SHEET ROW R11: STALE ON THE STANDING KERNEL  (arm J, lambda_s 20 Mpc, z_s 0.5, n = 4: dchi2 0.0058 vs 4.0; beside: arm J T^2 0.580 -> G-H6 FAIL; arm S dchi2 -0.0021)
+WORD [canonical] LATE WINDOW, CAPPED HOST SET: OPEN (linear response; X-COP unchanged)  (mu 0.912: dchi2 0.0002, amp +0.00 % (+0.00 sigma_A), T^2 0.969; mu 1.000: dchi2 0.0002, amp +0.00 % (+0.00 sigma_A), T^2 0.972)
+WORD [canonical] LATE WINDOW, UNCAPPED HOST BOUND: EMPTY BY ROWS  (groups lower edge 0.912 vs 0.3149)
+WORD [alt] SHEET ROW R11: STALE ON THE STANDING KERNEL  (arm J, lambda_s 20 Mpc, z_s 0.5, n = 4: dchi2 0.0058 vs 4.0; beside: arm J T^2 0.580 -> G-H6 FAIL; arm S dchi2 -0.0021)
+WORD [alt] LATE WINDOW, CAPPED HOST SET: OPEN (linear response; X-COP unchanged)  (mu 0.759: dchi2 0.0000, amp +0.00 % (+0.00 sigma_A), T^2 0.963; mu 0.765: dchi2 0.0001, amp +0.00 % (+0.00 sigma_A), T^2 0.963)
+WORD [alt] LATE WINDOW, UNCAPPED HOST BOUND: EMPTY BY ROWS  (groups lower edge 0.759 vs 0.3149)
+done [105 s]
+exit 0
+
+run_cts1_a1: --mutate, 2026-12-11T00:28Z
+CTS1 A1 MUTATE (kernel n = 0 PLANTED in place of 4). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Kernel diff (unified, 0 context):
+  --- I2.limber_ratio (harness)
+  +++ limber_n (CTS1 A1)
+  @@ -1 +1 @@
+  -def limber_ratio(M, H0, kgrid, zgrid, R):
+  +def limber_n(M, H0, kgrid, zgrid, R, n):
+  @@ -8 +8 @@
+  -    Ls = np.arange(2, LMAX + 1); num = np.zeros(len(Ls)); den = np.zeros(len(Ls))
+  +    Ls = np.arange(2, I2.LMAX + 1); num = np.zeros(len(Ls)); den = np.zeros(len(Ls))
+  @@ -12,2 +12,3 @@
+  -        num[m] += w[j] * Pj * Rj**2 / chi[j]**2; den[m] += w[j] * Pj / chi[j]**2
+  -    S = np.ones(LMAX + 1); ok = den > 0; S[Ls[ok]] = num[ok] / den[ok]
+  +        ex = (chi[j] / (Ls[m] + 0.5)) ** n if n else 1.0
+  +        num[m] += w[j] * Pj * Rj**2 / chi[j]**2 * ex; den[m] += w[j] * Pj / chi[j]**2 * ex
+  +    S = np.ones(I2.LMAX + 1); ok = den > 0; S[Ls[ok]] = num[ok] / den[ok]
+G-H5 line 4.0; sigma_A,rel 0.0241 (3 sigma_A 0.0722); X0 fit amplitude 1.021029; reference (dust history) fit: n = 0 A 1.021029 chi2 8.5708; n = 4 A 1.021029 chi2 8.5708; c0 8.5708
+M-a n = 0 planted: 110 arm-rows against the first result: largest |dchi2 diff| 0.000e+00 (exact required); largest |amp shift diff| 1.733e-08 (<= 1e-8; the first result's reference was the X0 fit, here the dust history on the same kernel) -> FAIL
+M-b [step 20/0.5] n = 4: arm J dchi2 0.005806, planted arm S 0.005806; largest |diff| 0.00e+00
+M-b [step 1000/3] n = 4: arm J dchi2 41.980813, planted arm S 41.980813; largest |diff| 0.00e+00
+M-b [E-host 0.3149] n = 4: arm J dchi2 0.005760, planted arm S 0.005760; largest |diff| 0.00e+00
+M-b [E-host 0.912] n = 4: arm J dchi2 0.000353, planted arm S 0.000353; largest |diff| 0.00e+00
+M-b [pow 0.759 q4] n = 4: arm J dchi2 0.004908, planted arm S 0.004908; largest |diff| 0.00e+00
+M-b single-fluid factor planted in arm S reproduces arm J on n = 4: PASS
+M-c E-host mu_L -> dust, n = 4: dchi2 J 3.71e-11 S 3.70e-11; amp shift J 0.00e+00 S 0.00e+00 -> PASS
+MUTATE: FAIL  [31 s]
+exit 1
+
+run_cts1_a1: --mutate rerun with a re-referred amplitude comparison added (the M-a pass rule is unchanged), 2026-12-11T00:29Z
+CTS1 A1 MUTATE (kernel n = 0 PLANTED in place of 4). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Kernel diff (unified, 0 context):
+  --- I2.limber_ratio (harness)
+  +++ limber_n (CTS1 A1)
+  @@ -1 +1 @@
+  -def limber_ratio(M, H0, kgrid, zgrid, R):
+  +def limber_n(M, H0, kgrid, zgrid, R, n):
+  @@ -8 +8 @@
+  -    Ls = np.arange(2, LMAX + 1); num = np.zeros(len(Ls)); den = np.zeros(len(Ls))
+  +    Ls = np.arange(2, I2.LMAX + 1); num = np.zeros(len(Ls)); den = np.zeros(len(Ls))
+  @@ -12,2 +12,3 @@
+  -        num[m] += w[j] * Pj * Rj**2 / chi[j]**2; den[m] += w[j] * Pj / chi[j]**2
+  -    S = np.ones(LMAX + 1); ok = den > 0; S[Ls[ok]] = num[ok] / den[ok]
+  +        ex = (chi[j] / (Ls[m] + 0.5)) ** n if n else 1.0
+  +        num[m] += w[j] * Pj * Rj**2 / chi[j]**2 * ex; den[m] += w[j] * Pj / chi[j]**2 * ex
+  +    S = np.ones(I2.LMAX + 1); ok = den > 0; S[Ls[ok]] = num[ok] / den[ok]
+G-H5 line 4.0; sigma_A,rel 0.0241 (3 sigma_A 0.0722); X0 fit amplitude 1.021029; reference (dust history) fit: n = 0 A 1.021029 chi2 8.5708; n = 4 A 1.021029 chi2 8.5708; c0 8.5708
+M-a re-referred: A_X0 / A_ref(n = 0) - 1 = -1.630e-09; largest |amp shift diff| after re-referring 8.882e-16 (step grid)
+M-a n = 0 planted: 110 arm-rows against the first result: largest |dchi2 diff| 0.000e+00 (exact required); largest |amp shift diff| 1.733e-08 (<= 1e-8; the first result's reference was the X0 fit, here the dust history on the same kernel) -> FAIL
+M-b [step 20/0.5] n = 4: arm J dchi2 0.005806, planted arm S 0.005806; largest |diff| 0.00e+00
+M-b [step 1000/3] n = 4: arm J dchi2 41.980813, planted arm S 41.980813; largest |diff| 0.00e+00
+M-b [E-host 0.3149] n = 4: arm J dchi2 0.005760, planted arm S 0.005760; largest |diff| 0.00e+00
+M-b [E-host 0.912] n = 4: arm J dchi2 0.000353, planted arm S 0.000353; largest |diff| 0.00e+00
+M-b [pow 0.759 q4] n = 4: arm J dchi2 0.004908, planted arm S 0.004908; largest |diff| 0.00e+00
+M-b single-fluid factor planted in arm S reproduces arm J on n = 4: PASS
+M-c E-host mu_L -> dust, n = 4: dchi2 J 3.71e-11 S 3.70e-11; amp shift J 0.00e+00 S 0.00e+00 -> PASS
+MUTATE: FAIL  [56 s]
+exit 1

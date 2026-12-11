@@ -1,0 +1,64 @@
+{
+ "lane": "CTS1 A1",
+ "mutate": true,
+ "n": 0,
+ "kernel_diff": [
+  "--- I2.limber_ratio (harness)",
+  "+++ limber_n (CTS1 A1)",
+  "@@ -1 +1 @@",
+  "-def limber_ratio(M, H0, kgrid, zgrid, R):",
+  "+def limber_n(M, H0, kgrid, zgrid, R, n):",
+  "@@ -8 +8 @@",
+  "-    Ls = np.arange(2, LMAX + 1); num = np.zeros(len(Ls)); den = np.zeros(len(Ls))",
+  "+    Ls = np.arange(2, I2.LMAX + 1); num = np.zeros(len(Ls)); den = np.zeros(len(Ls))",
+  "@@ -12,2 +12,3 @@",
+  "-        num[m] += w[j] * Pj * Rj**2 / chi[j]**2; den[m] += w[j] * Pj / chi[j]**2",
+  "-    S = np.ones(LMAX + 1); ok = den > 0; S[Ls[ok]] = num[ok] / den[ok]",
+  "+        ex = (chi[j] / (Ls[m] + 0.5)) ** n if n else 1.0",
+  "+        num[m] += w[j] * Pj * Rj**2 / chi[j]**2 * ex; den[m] += w[j] * Pj / chi[j]**2 * ex",
+  "+    S = np.ones(I2.LMAX + 1); ok = den > 0; S[Ls[ok]] = num[ok] / den[ok]"
+ ],
+ "line": 4.0,
+ "sigma_A_rel": 0.024061596724788335,
+ "A_X0": 1.021028693246012,
+ "ref_fit": {
+  "0": {
+   "chi2": 8.570836280098174,
+   "A": 1.0210286949102072
+  },
+  "4": {
+   "chi2": 8.57083620308327,
+   "A": 1.0210286932472017
+  }
+ },
+ "Ma": {
+  "re_referred": 8.881784197001252e-16,
+  "ref_ratio_minus_1": -1.6299200877867293e-09,
+  "largest_dchi2": 0.0,
+  "largest_amp": 1.7325300305515157e-08,
+  "rows": 110,
+  "pass_": false
+ },
+ "Mb": {
+  "largest": 0.0,
+  "pass_": true
+ },
+ "Mc": {
+  "rows": {
+   "J": {
+    "dchi2": 3.7060132740407425e-11,
+    "amp_shift": 0.0,
+    "amp_pull": 0.0,
+    "dchi2_norefit": 3.7060132740407425e-11
+   },
+   "S": {
+    "dchi2": 3.7045921885692223e-11,
+    "amp_shift": 0.0,
+    "amp_pull": 0.0,
+    "dchi2_norefit": 3.7045921885692223e-11
+   }
+  },
+  "pass_": true
+ },
+ "MUTATE_pass": false
+}
