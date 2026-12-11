@@ -68,3 +68,18 @@
 - D17 (Lieberman's Prop). `LiebermanC1` asks for a C^1 representative only, which is weaker than Thm 1.7's
   C^{1,alpha}_loc. It quantifies over weak solutions on the whole box, restricted to O with closure in Q. Lieberman's
   theorem is local, so that restriction is within it.
+
+## Addendum A4
+
+- D18 (criteria wording). FROZEN_CRITERIA_A4.md says that the `SOB1` library "globs" its modules. In fact the
+  library root `SOB1.lean` imports them, and A4 appended `import SOB1.Torus` there. The lakefile was not edited.
+- D19 (shallow mutants). All three twins fail at elaboration, not at a deep step:
+  - M-gap and M-ghost fail at the first use of the changed hypothesis (type mismatch);
+  - M-HT fails at the bound (type mismatch).
+  Each mutated statement is false: m = 0 gives lamT = 0; delta 1 <= T <= (delta/2) 1 is impossible on a non-zero space;
+  A < 0 for -2/3 < eps < 0 (`DRV1.ghost_if_eps_neg`).
+- D20 (scope of `FormDomain`). The frozen text names the domain together with its Dirichlet boundary part. The Prop
+  takes Omega and the Poincare constant C_P only: the Dirichlet part enters through C_P, and no trace is encoded. The
+  medium's operator bound (H-T in operator form) is a separate hypothesis of `chain_modulo_formDomain`, as frozen.
+- D21 (HLT1 direction factor). `host_mode_T3` takes HLT1's directional q as a number with a lower bound q_min > 0.
+  It does not re-derive q from the uniaxial H.

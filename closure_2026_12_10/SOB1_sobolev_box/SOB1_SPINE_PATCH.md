@@ -168,3 +168,36 @@ Unchanged by A3.
 
 `sob1_a3_axioms.out`: 12/12 cited declarations use [propext, Classical.choice, Quot.sound]. Lieberman enters only as
 a hypothesis of type `LiebermanC1`, never as an axiom. No DRV1 module imports SOB1.
+
+## Addendum A4 (criteria 5b630bc96f; DRV1 row S14b; for DRV1 to apply; not applied by SOB1)
+
+Words:
+- (a) T^3, constant media: S14b PROVED ON T^3.
+- (b) bounded domains: PROVED MODULO NAMED CLASSICAL THEOREM (Prop `SOB1.Torus.FormDomain`: the H^1_D form domain
+  with the Poincare-Friedrichs inequality, Necas 1967 ch. 1; medium operator bound as a hypothesis).
+- (c) R^3: OPEN for G8b's chain (no gap).
+
+### Main table, row S14b
+
+- Add to modules: `SOB1/Torus`.
+- Add to theorems: `SOB1.Torus.km1_mode_T3`, `km1_forms_T3`, `host_mode_T3`, `torus_HW`, `torus_form_closed`,
+  `torus_HR`, `AHinv_apply`, `torus_HT`, `g8b_chain_T3`, `chain_of_isometry`, `chain_modulo_formDomain`.
+- Append:
+> (SOB1 A4) On the 3-torus (complex scalars, modes m != 0), KM1's scalar sector is healthy mode by mode with the same
+> A, B > 0 for every m. The reduced kinetic form is positive definite and the gradient form coercive with gap
+> (2 pi/l)^2. HLT1's uniform-host chi is bounded below uniformly. G8b's H-W (Poincare, form identity, domain), closed
+> form (lower semicontinuity), H-R (J J* = 1/|k|^2, unique weak solutions, A_H^-1 = J T^-1 J*) and H-T
+> (delta <= T <= K^-1 for constant media) are proved, and `Cont_chain` holds on T^3. Beyond T^3 the chain follows
+> from the Prop `FormDomain` (not an axiom) and the medium's operator bound.
+
+### Final table, row S14b
+
+- Residual text: replace "H-W, H-R, H-T NOT DISCHARGED" by "H-W, H-R, H-T DISCHARGED ON T^3 for constant media
+  (complex scalars); on G8b's shell, modulo the H^1_D form domain (Prop `FormDomain`, Poincare-Friedrichs) and the
+  pointwise-to-operator bound of the medium; R^3 open (no gap)". KM1's sympy derivation is unchanged.
+- Word: stays OPEN unless DRV1 grades a T^3-only reading.
+
+### Axioms
+
+`sob1_a4_axioms.out`: 13/13 cited declarations use [propext, Classical.choice, Quot.sound]. `FormDomain` enters only
+as a hypothesis. SOB1/Torus imports `DRV1.G8bChain`; no DRV1 module imports SOB1.
