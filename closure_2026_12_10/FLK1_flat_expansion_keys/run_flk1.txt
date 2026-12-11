@@ -1,0 +1,28 @@
+FLK1 numbers: commands in order, exit codes, fixes.
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+All runs from the lane folder, env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1, nice -n 15.
+Before the lane scripts: a scratch prototype of the linearisation (outside the repository) ran too slowly (sympy
+factor/Berkowitz on uncleared rational entries) and was stopped before printing any determinant; no number from it.
+
+1. python3 flk1_sympy.py                    exit 1  (21/22: 1+1 all PASS, KA1a/b/c PASS; the 3-D row FAILED by a
+   sympy artefact: for an abstract W(P1, P2, P3) sympy 1.13 leaves the eps-shifted mixed second derivatives
+   unevaluated and the key's m'' inside Subs objects, so the Hessian symbols came out misnamed)
+   fix (3-D block only): W written as g.P + P.H.P/2 with constant symbols g_i, H_ij (W enters the linear system only
+   through EL_P, which is never differentiated, so at frozen coefficients this is general); Subs(m^(n)) objects mapped
+   to m_n; a count of unevaluated objects left (0) and a check that no background-derivative symbol is in the 3-D
+   leading coefficient added. 1+1 code and tolerances unchanged.
+2. python3 flk1_sympy.py                    exit 0  (22/22)
+3. python3 flk1_sympy.py --mutate           exit 0  (MUTATE b PASS: leading coefficient -K m_0^3 s^2, no m'')
+4. python3 flk1.py                          exit 1  (KA1-KA3 PASS; KA4 reported FAIL by a parsing bug in flk1.py: the
+   symbolic-line filter also caught the header line "KA4 exact parts (symbolic): ..." (7 lines, header not ending in
+   PASS); every symbolic family line read PASS)
+   fix: filter restricted to the six family lines (those containing "joins"); no number, tolerance or gate changed.
+5. python3 flk1.py                          exit 0  (KA1-KA4 PASS; G-FIN PASS both footings)
+6. python3 flk1.py                          exit 0  (rerun: flk1.out and flk1.json byte-identical)
+7. python3 flk1.py --mutate                 exit 0  (M-a, M-b, M-c PASS)
+8. python3 flk1_sympy.py                    exit 0  (rerun: flk1_sympy.out byte-identical)
+   python3 flk1.py                          exit 0  (flk1.out, flk1.json byte-identical)
+9. read-only check in a python session (no file written): Q4 with c reversed, canonical r 10 kpc, largest Re sigma
+   at wavelengths 4 / 1 / 0.25 / 0.0625 kpc = 8.105 / 8.002 / 7.996 / 7.995 per Gyr (theta_c 0.1 H0) and
+   80.02 / 79.96 / 79.95 / 79.95 (theta_c 1 H0): bounded in k (reported in NUM_RESULT.md flags).
+Wall time printed to the screen only (sympy ~9 s, numbers ~2 s).

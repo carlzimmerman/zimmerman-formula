@@ -1,0 +1,75 @@
+FLK1 N1 (sympy 1.13.1). Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+1+1: L = -rho S - K rho^2/(2 m(theta_xx)) + P S_x - W(P) - Phi_x^2/(2K) - rho_b Phi, S = theta_t + theta_x^2/2 + Phi (TKS1)
+EL forms (as TKS1 N1):
+  EL_rho = -S - K rho/m(theta_e): PASS
+  EL_P = S_x - W'(P): PASS
+  EL_Phi = Phi_xx/K - (rho_b + N): PASS
+  EL_theta = N_t + (N v)_x + Z_xx, Z = K rho^2 m'/(2 m^2): PASS
+Reduced cold term: on the lock rho = -m S/K the terms -rho S - K rho^2/(2m) equal m(theta_e) S^2/(2K):
+  -rho S - K rho^2/(2m) at rho = -m S/K minus m S^2/(2K) = 0: PASS
+  second variation, (delta theta_e)^2 part = (l_2/2), l_2 = m'' S^2/(2K): PASS
+  cross term = m'(theta_e) S delta_S delta_theta_e / K: PASS
+  (delta S)^2 part: m(theta_e)/(2*K)
+  cross term at frozen coefficients, c = m'(theta_e) S/K, v constant: L_c = c (T_t + v T_x + F) T_xx; its EL:
+    c T_t T_xx: EL_T = 0, EL_F = 0
+  c T_t T_xx is a total derivative (both EL vanish): PASS
+    c v T_x T_xx: EL_T = 0, EL_F = 0
+  c v T_x T_xx is a total derivative (both EL vanish): PASS
+    c F T_xx: EL_T = c*Derivative(F(t, x), (x, 2)), EL_F = c*Derivative(T(t, x), (x, 2))
+    -> c delta_Phi delta_theta_xx is NOT a total derivative: it couples delta_Phi_x to delta_theta_x (two derivatives,
+       below the four of the l_2 term). The statement in section 1 holds for the delta theta part of delta S only.
+Linearisation about an arbitrary smooth solution (thb, rhob, Pb, Phib, rho_b functions of t and x):
+  linear lock: R = (K*rhob(t, x)*Derivative(T(t, x), (x, 2))*Derivative(m(Derivative(thb(t, x), (x, 2))), Derivative(thb(t, x), (x, 2))) - (F(t, x) + Derivative(T(t, x), t) + Derivative(T(t, x), x)*Derivative(thb(t, x), x))*m(Derivative(thb(t, x), (x, 2)))**2)/(K*m(Derivative(thb(t, x), (x, 2))))
+  frozen-coefficient symbols in the linear system: K, Pb_x, Pb_xx, W_2, m_0, m_1, m_2, m_3, m_4, rhob_0, rhob_t, rhob_x, rhob_xx, thb_tx, thb_txx, thb_x, thb_xx, thb_xxx, thb_xxxx
+  background values: v = thb_x, theta_e = thb_xx, rho = rhob_0; background-derivative symbols: Pb_x, Pb_xx, rhob_t, rhob_x, rhob_xx, thb_tx, thb_txx, thb_xxx, thb_xxxx
+  linear system is exactly A (T0, Q0, F0): PASS
+  rows (EL_P, EL_Phi, EL_theta) multiplied by [1, K*m_0, 2*K*m_0**4] (nonzero) to clear denominators
+    A[EL_P, T0] = -k**2*thb_x + k*(I*sigma + I*thb_xx)
+    A[EL_P, Q0] = -W_2
+    A[EL_P, F0] = I*k
+    A[EL_Phi, T0] = K*k**2*m_1*rhob_0 + I*k*m_0**2*thb_x + m_0**2*sigma
+    A[EL_Phi, Q0] = -I*K*k*m_0
+    A[EL_Phi, F0] = -k**2*m_0 + m_0**2
+    A[EL_theta, T0] = K**2*k**4*m_0**2*m_2*rhob_0**2 - 2*K*m_0**3*m_1*rhob_xx*sigma - 2*K*m_0**3*m_2*rhob_0*sigma*thb_xxxx - 4*K*m_0**3*m_2*rhob_x*sigma*thb_xxx - 2*K*m_0**3*m_3*rhob_0*sigma*thb_xxx**2 + 2*K*m_0**2*m_1**2*rhob_0*sigma*thb_xxxx + 4*K*m_0**2*m_1**2*rhob_x*sigma*thb_xxx + 6*K*m_0**2*m_1*m_2*rhob_0*sigma*thb_xxx**2 - 4*K*m_0*m_1**3*rhob_0*sigma*thb_xxx**2 + k**3*(-4*I*K**2*m_0**2*m_2*rhob_0*rhob_x - 2*I*K**2*m_0**2*m_3*rhob_0**2*thb_xxx + 4*I*K**2*m_0*m_1*m_2*rhob_0**2*thb_xxx) + k**2*(-2*K**2*m_0**2*m_2*rhob_0*rhob_xx - 2*K**2*m_0**2*m_2*rhob_x**2 - K**2*m_0**2*m_3*rhob_0**2*thb_xxxx - 4*K**2*m_0**2*m_3*rhob_0*rhob_x*thb_xxx - K**2*m_0**2*m_4*rhob_0**2*thb_xxx**2 + 2*K**2*m_0*m_1*m_2*rhob_0**2*thb_xxxx + 8*K**2*m_0*m_1*m_2*rhob_0*rhob_x*thb_xxx + 4*K**2*m_0*m_1*m_3*rhob_0**2*thb_xxx**2 + 2*K**2*m_0*m_2**2*rhob_0**2*thb_xxx**2 - 6*K**2*m_1**2*m_2*rhob_0**2*thb_xxx**2 - 2*K*Pb_x*m_0**4 - 2*K*m_0**4*rhob_0 + 2*K*m_0**3*m_1*rhob_0*thb_xx - 2*K*m_0**3*m_1*rhob_t + 2*K*m_0**3*m_1*rhob_x*thb_x - 2*K*m_0**3*m_2*rhob_0*thb_txx + 2*K*m_0**3*m_2*rhob_0*thb_x*thb_xxx + 2*K*m_0**2*m_1**2*rhob_0*thb_txx - 2*K*m_0**2*m_1**2*rhob_0*thb_x*thb_xxx + 2*m_0**5*thb_x**2) + k*(2*I*K*Pb_xx*m_0**4 + 2*I*K*m_0**4*rhob_x - 2*I*K*m_0**3*m_1*rhob_0*thb_xxx - 4*I*K*m_0**3*m_1*rhob_x*sigma - 4*I*K*m_0**3*m_1*rhob_x*thb_xx - 2*I*K*m_0**3*m_1*rhob_xx*thb_x - 4*I*K*m_0**3*m_2*rhob_0*sigma*thb_xxx - 2*I*K*m_0**3*m_2*rhob_0*thb_x*thb_xxxx - 4*I*K*m_0**3*m_2*rhob_0*thb_xx*thb_xxx - 4*I*K*m_0**3*m_2*rhob_x*thb_x*thb_xxx - 2*I*K*m_0**3*m_3*rhob_0*thb_x*thb_xxx**2 + 4*I*K*m_0**2*m_1**2*rhob_0*sigma*thb_xxx + 2*I*K*m_0**2*m_1**2*rhob_0*thb_x*thb_xxxx + 4*I*K*m_0**2*m_1**2*rhob_0*thb_xx*thb_xxx + 4*I*K*m_0**2*m_1**2*rhob_x*thb_x*thb_xxx + 6*I*K*m_0**2*m_1*m_2*rhob_0*thb_x*thb_xxx**2 - 4*I*K*m_0*m_1**3*rhob_0*thb_x*thb_xxx**2 - 4*I*m_0**5*sigma*thb_x - 2*I*m_0**5*thb_tx - 4*I*m_0**5*thb_x*thb_xx - 2*I*m_0**4*m_1*thb_txx*thb_x - 2*I*m_0**4*m_1*thb_x**2*thb_xxx) - 2*m_0**5*sigma**2 - 2*m_0**5*sigma*thb_xx - 2*m_0**4*m_1*sigma*thb_txx - 2*m_0**4*m_1*sigma*thb_x*thb_xxx
+    A[EL_theta, Q0] = -2*K*k**2*m_0**4*thb_x + k*(2*I*K*m_0**4*sigma + 2*I*K*m_0**4*thb_xx)
+    A[EL_theta, F0] = 2*K*k**2*m_0**3*m_1*rhob_0 - 2*K*m_0**3*m_1*rhob_xx - 2*K*m_0**3*m_2*rhob_0*thb_xxxx - 4*K*m_0**3*m_2*rhob_x*thb_xxx - 2*K*m_0**3*m_3*rhob_0*thb_xxx**2 + 2*K*m_0**2*m_1**2*rhob_0*thb_xxxx + 4*K*m_0**2*m_1**2*rhob_x*thb_xxx + 6*K*m_0**2*m_1*m_2*rhob_0*thb_xxx**2 - 4*K*m_0*m_1**3*rhob_0*thb_xxx**2 + k*(-4*I*K*m_0**3*m_1*rhob_x - 4*I*K*m_0**3*m_2*rhob_0*thb_xxx + 4*I*K*m_0**2*m_1**2*rhob_0*thb_xxx - 2*I*m_0**5*thb_x) - 2*m_0**5*sigma - 2*m_0**5*thb_xx - 2*m_0**4*m_1*thb_txx - 2*m_0**4*m_1*thb_x*thb_xxx
+  determinant: 140 terms; degree in sigma 2, in k 6
+DETCOEF 2: -2*K*k**4*m_0**5 - 2*W_2*k**2*m_0**6
+DETCOEF 1: -4*I*K*W_2*k**3*m_0**4*m_1*rhob_x - 4*I*K*W_2*k**3*m_0**4*m_2*rhob_0*thb_xxx + 4*I*K*W_2*k**3*m_0**3*m_1**2*rhob_0*thb_xxx - 2*K*W_2*k**2*m_0**4*m_1*rhob_xx - 2*K*W_2*k**2*m_0**4*m_2*rhob_0*thb_xxxx - 4*K*W_2*k**2*m_0**4*m_2*rhob_x*thb_xxx - 2*K*W_2*k**2*m_0**4*m_3*rhob_0*thb_xxx**2 + 2*K*W_2*k**2*m_0**3*m_1**2*rhob_0*thb_xxxx + 4*K*W_2*k**2*m_0**3*m_1**2*rhob_x*thb_xxx + 6*K*W_2*k**2*m_0**3*m_1*m_2*rhob_0*thb_xxx**2 - 4*K*W_2*k**2*m_0**2*m_1**3*rhob_0*thb_xxx**2 - 4*I*K*k**5*m_0**5*thb_x - 4*K*k**4*m_0**5*thb_xx - 4*I*W_2*k**3*m_0**6*thb_x - 2*W_2*k**2*m_0**6*thb_xx - 2*W_2*k**2*m_0**5*m_1*thb_txx - 2*W_2*k**2*m_0**5*m_1*thb_x*thb_xxx
+DETCOEF 0: -K**3*k**6*m_0**3*m_2*rhob_0**2 + 4*I*K**3*k**5*m_0**3*m_2*rhob_0*rhob_x + 2*I*K**3*k**5*m_0**3*m_3*rhob_0**2*thb_xxx - 4*I*K**3*k**5*m_0**2*m_1*m_2*rhob_0**2*thb_xxx + 2*K**3*k**4*m_0**3*m_2*rhob_0*rhob_xx + 2*K**3*k**4*m_0**3*m_2*rhob_x**2 + K**3*k**4*m_0**3*m_3*rhob_0**2*thb_xxxx + 4*K**3*k**4*m_0**3*m_3*rhob_0*rhob_x*thb_xxx + K**3*k**4*m_0**3*m_4*rhob_0**2*thb_xxx**2 - 2*K**3*k**4*m_0**2*m_1*m_2*rhob_0**2*thb_xxxx - 8*K**3*k**4*m_0**2*m_1*m_2*rhob_0*rhob_x*thb_xxx - 4*K**3*k**4*m_0**2*m_1*m_3*rhob_0**2*thb_xxx**2 - 2*K**3*k**4*m_0**2*m_2**2*rhob_0**2*thb_xxx**2 + 6*K**3*k**4*m_0*m_1**2*m_2*rhob_0**2*thb_xxx**2 + 2*K**2*Pb_x*k**4*m_0**5 - 2*I*K**2*Pb_xx*k**3*m_0**5 + K**2*W_2*k**6*m_0**3*m_2*rhob_0**2 - 4*I*K**2*W_2*k**5*m_0**3*m_2*rhob_0*rhob_x - 2*I*K**2*W_2*k**5*m_0**3*m_3*rhob_0**2*thb_xxx + 4*I*K**2*W_2*k**5*m_0**2*m_1*m_2*rhob_0**2*thb_xxx - K**2*W_2*k**4*m_0**4*m_2*rhob_0**2 + 2*K**2*W_2*k**4*m_0**3*m_1**2*rhob_0**2 - 2*K**2*W_2*k**4*m_0**3*m_2*rhob_0*rhob_xx - 2*K**2*W_2*k**4*m_0**3*m_2*rhob_x**2 - K**2*W_2*k**4*m_0**3*m_3*rhob_0**2*thb_xxxx - 4*K**2*W_2*k**4*m_0**3*m_3*rhob_0*rhob_x*thb_xxx - K**2*W_2*k**4*m_0**3*m_4*rhob_0**2*thb_xxx**2 + 2*K**2*W_2*k**4*m_0**2*m_1*m_2*rhob_0**2*thb_xxxx + 8*K**2*W_2*k**4*m_0**2*m_1*m_2*rhob_0*rhob_x*thb_xxx + 4*K**2*W_2*k**4*m_0**2*m_1*m_3*rhob_0**2*thb_xxx**2 + 2*K**2*W_2*k**4*m_0**2*m_2**2*rhob_0**2*thb_xxx**2 - 6*K**2*W_2*k**4*m_0*m_1**2*m_2*rhob_0**2*thb_xxx**2 + 4*I*K**2*W_2*k**3*m_0**4*m_2*rhob_0*rhob_x + 2*I*K**2*W_2*k**3*m_0**4*m_3*rhob_0**2*thb_xxx - 4*I*K**2*W_2*k**3*m_0**3*m_1**2*rhob_0*rhob_x - 8*I*K**2*W_2*k**3*m_0**3*m_1*m_2*rhob_0**2*thb_xxx + 4*I*K**2*W_2*k**3*m_0**2*m_1**3*rhob_0**2*thb_xxx + 2*K**2*W_2*k**2*m_0**4*m_2*rhob_0*rhob_xx + 2*K**2*W_2*k**2*m_0**4*m_2*rhob_x**2 + K**2*W_2*k**2*m_0**4*m_3*rhob_0**2*thb_xxxx + 4*K**2*W_2*k**2*m_0**4*m_3*rhob_0*rhob_x*thb_xxx + K**2*W_2*k**2*m_0**4*m_4*rhob_0**2*thb_xxx**2 - 2*K**2*W_2*k**2*m_0**3*m_1**2*rhob_0*rhob_xx - 4*K**2*W_2*k**2*m_0**3*m_1*m_2*rhob_0**2*thb_xxxx - 12*K**2*W_2*k**2*m_0**3*m_1*m_2*rhob_0*rhob_x*thb_xxx - 6*K**2*W_2*k**2*m_0**3*m_1*m_3*rhob_0**2*thb_xxx**2 - 2*K**2*W_2*k**2*m_0**3*m_2**2*rhob_0**2*thb_xxx**2 + 2*K**2*W_2*k**2*m_0**2*m_1**3*rhob_0**2*thb_xxxx + 4*K**2*W_2*k**2*m_0**2*m_1**3*rhob_0*rhob_x*thb_xxx + 12*K**2*W_2*k**2*m_0**2*m_1**2*m_2*rhob_0**2*thb_xxx**2 - 4*K**2*W_2*k**2*m_0*m_1**4*rhob_0**2*thb_xxx**2 + 2*K**2*k**4*m_0**5*rhob_0 - 2*K**2*k**4*m_0**4*m_1*rhob_0*thb_xx + 2*K**2*k**4*m_0**4*m_1*rhob_t + 2*K**2*k**4*m_0**4*m_1*rhob_x*thb_x + 2*K**2*k**4*m_0**4*m_2*rhob_0*thb_txx + 2*K**2*k**4*m_0**4*m_2*rhob_0*thb_x*thb_xxx - 2*K**2*k**4*m_0**3*m_1**2*rhob_0*thb_txx - 2*K**2*k**4*m_0**3*m_1**2*rhob_0*thb_x*thb_xxx - 2*I*K**2*k**3*m_0**5*rhob_x + 2*I*K**2*k**3*m_0**4*m_1*rhob_0*thb_xxx - 2*K**2*k**2*m_0**4*m_1*rhob_xx*thb_xx - 2*K**2*k**2*m_0**4*m_2*rhob_0*thb_xx*thb_xxxx - 4*K**2*k**2*m_0**4*m_2*rhob_x*thb_xx*thb_xxx - 2*K**2*k**2*m_0**4*m_3*rhob_0*thb_xx*thb_xxx**2 + 2*K**2*k**2*m_0**3*m_1**2*rhob_0*thb_xx*thb_xxxx + 4*K**2*k**2*m_0**3*m_1**2*rhob_x*thb_xx*thb_xxx + 6*K**2*k**2*m_0**3*m_1*m_2*rhob_0*thb_xx*thb_xxx**2 - 4*K**2*k**2*m_0**2*m_1**3*rhob_0*thb_xx*thb_xxx**2 - 2*K*Pb_x*W_2*k**4*m_0**5 + 2*K*Pb_x*W_2*k**2*m_0**6 + 2*I*K*Pb_xx*W_2*k**3*m_0**5 - 2*I*K*Pb_xx*W_2*k*m_0**6 - 2*K*W_2*k**4*m_0**5*rhob_0 + 2*K*W_2*k**4*m_0**4*m_1*rhob_0*thb_xx - 2*K*W_2*k**4*m_0**4*m_1*rhob_t + 2*K*W_2*k**4*m_0**4*m_1*rhob_x*thb_x - 2*K*W_2*k**4*m_0**4*m_2*rhob_0*thb_txx + 2*K*W_2*k**4*m_0**4*m_2*rhob_0*thb_x*thb_xxx + 2*K*W_2*k**4*m_0**3*m_1**2*rhob_0*thb_txx - 2*K*W_2*k**4*m_0**3*m_1**2*rhob_0*thb_x*thb_xxx + 2*I*K*W_2*k**3*m_0**5*rhob_x - 2*I*K*W_2*k**3*m_0**4*m_1*rhob_0*thb_xxx - 4*I*K*W_2*k**3*m_0**4*m_1*rhob_x*thb_xx - 2*I*K*W_2*k**3*m_0**4*m_1*rhob_xx*thb_x - 2*I*K*W_2*k**3*m_0**4*m_2*rhob_0*thb_x*thb_xxxx - 4*I*K*W_2*k**3*m_0**4*m_2*rhob_0*thb_xx*thb_xxx - 4*I*K*W_2*k**3*m_0**4*m_2*rhob_x*thb_x*thb_xxx - 2*I*K*W_2*k**3*m_0**4*m_3*rhob_0*thb_x*thb_xxx**2 + 2*I*K*W_2*k**3*m_0**3*m_1**2*rhob_0*thb_x*thb_xxxx + 4*I*K*W_2*k**3*m_0**3*m_1**2*rhob_0*thb_xx*thb_xxx + 4*I*K*W_2*k**3*m_0**3*m_1**2*rhob_x*thb_x*thb_xxx + 6*I*K*W_2*k**3*m_0**3*m_1*m_2*rhob_0*thb_x*thb_xxx**2 - 4*I*K*W_2*k**3*m_0**2*m_1**3*rhob_0*thb_x*thb_xxx**2 + 2*K*W_2*k**2*m_0**6*rhob_0 - 4*K*W_2*k**2*m_0**5*m_1*rhob_0*thb_xx + 2*K*W_2*k**2*m_0**5*m_1*rhob_t + 2*K*W_2*k**2*m_0**5*m_1*rhob_x*thb_x + 2*K*W_2*k**2*m_0**5*m_2*rhob_0*thb_txx + 2*K*W_2*k**2*m_0**5*m_2*rhob_0*thb_x*thb_xxx - 4*K*W_2*k**2*m_0**4*m_1**2*rhob_0*thb_txx - 4*K*W_2*k**2*m_0**4*m_1**2*rhob_0*thb_x*thb_xxx - 2*I*K*W_2*k*m_0**6*rhob_x + 2*I*K*W_2*k*m_0**5*m_1*rhob_0*thb_xxx + 4*I*K*W_2*k*m_0**5*m_1*rhob_x*thb_xx + 4*I*K*W_2*k*m_0**5*m_2*rhob_0*thb_xx*thb_xxx - 4*I*K*W_2*k*m_0**4*m_1**2*rhob_0*thb_xx*thb_xxx + 2*K*k**6*m_0**5*thb_x**2 - 4*I*K*k**5*m_0**5*thb_x*thb_xx - 2*K*k**4*m_0**5*thb_xx**2 + 2*I*K*k**3*m_0**6*thb_tx + 2*I*K*k**3*m_0**6*thb_x*thb_xx - 2*K*k**2*m_0**5*m_1*thb_txx*thb_xx - 2*K*k**2*m_0**5*m_1*thb_x*thb_xx*thb_xxx + 2*W_2*k**4*m_0**6*thb_x**2 - 2*I*W_2*k**3*m_0**6*thb_tx - 4*I*W_2*k**3*m_0**6*thb_x*thb_xx - 2*I*W_2*k**3*m_0**5*m_1*thb_txx*thb_x - 2*I*W_2*k**3*m_0**5*m_1*thb_x**2*thb_xxx + 2*I*W_2*k*m_0**7*thb_tx + 2*I*W_2*k*m_0**7*thb_x*thb_xx
+sigma = -i k v + s k, background lock rho = -m S/K (value only; rhob_t, rhob_x, rhob_xx left free):
+  degree in k: 6
+  LEADING coefficient (k^6): -m_0**5*(K*S**2*m_2 + 2*K*s**2 - S**2*W_2*m_2)
+  NEXT coefficient (k^5): -2*m_0**4*(2*I*K**2*S*m_2*rhob_x - I*K*S**2*m_0*m_3*thb_xxx + 2*I*K*S**2*m_1*m_2*thb_xxx - 2*I*K*S*W_2*m_2*rhob_x + 2*K*m_0*s*thb_xx + I*S**2*W_2*m_0*m_3*thb_xxx - 2*I*S**2*W_2*m_1*m_2*thb_xxx)
+  leading / [s^2 - (W'' - K) m'' S^2/(2K)] = -2*K*m_0**5
+  KA1a ratio is free of s (so the leading coefficient vanishes exactly when s^2 = (W'' - K) m'' S^2/(2K)): PASS
+  KA1b leading coefficient contains no m'(theta_e) (m_1): PASS
+  KA1c leading coefficient contains no background-derivative symbol: PASS
+  leading coefficient's symbols: ['K', 'S', 'W_2', 'm_0', 'm_2', 's']
+  next coefficient's symbols: ['K', 'S', 'W_2', 'm_0', 'm_1', 'm_2', 'm_3', 'rhob_x', 's', 'thb_xx', 'thb_xxx']
+  next / (leading's factor) = (2*I*K**2*S*m_2*rhob_x - I*K*S**2*m_0*m_3*thb_xxx + 2*I*K*S**2*m_1*m_2*thb_xxx - 2*I*K*S*W_2*m_2*rhob_x + 2*K*m_0*s*thb_xx + I*S**2*W_2*m_0*m_3*thb_xxx - 2*I*S**2*W_2*m_1*m_2*thb_xxx)/(K*m_0)
+  independent route: weights rows (EL_P, EL_Phi, EL_theta) and columns (T, Q, F) with deg A_ij <= w_i + u_j:
+    degrees in k: [[2, 0, 1], [2, 1, 2], [4, 2, 2]]
+    w = [0, 1, 2], u = (2, 0, 1), total 6; det of the principal parts = -m_0**5*(K*S**2*m_2 + 2*K*s**2 - S**2*W_2*m_2)
+  principal-part determinant equals the leading coefficient of the full determinant: PASS
+  D = W''(P) - K; l_2 = m'' S^2/(2K): growth s = +/- sqrt(D l_2) where D l_2 > 0 (sigma = -i k v + s k, Re sigma = s k)
+3-D: theta_e = laplacian theta, vector P, W(P1, P2, P3); principal part (weights fixed by the 1+1 result) about an
+  arbitrary background; k along x (no loss: the Hessian W_ij is a general symmetric matrix).
+  unevaluated objects left after freezing: 0
+  weights respected: True; principal determinant (k along x): -(K*S**2*W_22*W_33*m_2 - K*S**2*W_23**2*m_2 + 2*K*W_22*W_33*s**2 - 2*K*W_23**2*s**2 - S**2*W_11*W_22*W_33*m_2 + S**2*W_11*W_23**2*m_2 + S**2*W_12**2*W_33*m_2 - 2*S**2*W_12*W_13*W_23*m_2 + S**2*W_13**2*W_22*m_2)/(2*K**2)
+  symbols: ['K', 'S', 'W_11', 'W_12', 'W_13', 'W_22', 'W_23', 'W_33', 'm_2', 's']
+  principal determinant / [s^2 - (1/(H^-1)_kk - K) m'' S^2/(2K)] = -(W_22*W_33 - W_23**2)/K  (H = W_ij, (H^-1)_kk = khat.H^-1.khat)
+  background-derivative symbols in the 3-D leading coefficient: []
+  3-D: leading coefficient vanishes exactly when s^2 = (1/(khat.H^-1.khat) - K) l_2, no m', no background derivative: PASS
+  3-D reading: the same form with W'' replaced by the longitudinal stiffness 1/(khat.H^-1.khat) and k^2 = |k|^2; it
+  equals the 1+1 coefficient when khat is an eigenvector of H with eigenvalue W'' (e.g. k along grad S for W(|P|)).
+KA4 exact parts (symbolic): m0, Dm = m(theta_z) - m0 > 0, theta_z > 6 H, theta_p in {H, 3H}, H > 0
+  KA4 Q4: m(0) = m0, m'(0) = m''(0) = 0, m(theta_z) = m0 + Dm exactly; joins (m, m', m'' one-sided equal): []: PASS
+  KA4 Q6: m(0) = m0, m'(0) = m''(0) = 0, m(theta_z) = m0 + Dm exactly; joins (m, m', m'' one-sided equal): []: PASS
+  KA4 Q8: m(0) = m0, m'(0) = m''(0) = 0, m(theta_z) = m0 + Dm exactly; joins (m, m', m'' one-sided equal): []: PASS
+  KA4 PL1: m(0) = m0, m'(0) = m''(0) = 0, m(theta_z) = m0 + Dm exactly; joins (m, m', m'' one-sided equal): [True]: PASS
+  KA4 PL3: m(0) = m0, m'(0) = m''(0) = 0, m(theta_z) = m0 + Dm exactly; joins (m, m', m'' one-sided equal): [True]: PASS
+  KA4 SS: m(0) = m0, m'(0) = m''(0) = 0, m(theta_z) = m0 + Dm exactly; joins (m, m', m'' one-sided equal): [True, True]: PASS
+  SS: d^2/dt^2 (6 t^5 - 15 t^4 + 10 t^3) = 60*t*(t - 1)*(2*t - 1): positive on (0, 1/2), negative on (1/2, 1)
+  PL: m'' = 6 c (theta - theta_p) > 0 for theta > theta_p; Q_p: m'' = c p (p - 1) theta^(p - 2) > 0 for theta != 0
+ALL N1 CHECKS: PASS (22/22)
