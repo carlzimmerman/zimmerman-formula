@@ -1,0 +1,54 @@
+== 1. SI check (W = 1/(1 + (r_V/r)^6), r_V = (G M / T_V)^(1/3))
+  rV_1Msun_AU: 3409.957248348561
+  W_7.6kAU: 0.9919074904410167
+  W_20kAU: 0.9999754357808855
+  rV_1e7_pc: 3.561698343520115
+  W_1e7_1kpc: 0.999999999999998
+  rV_1e11_pc: 76.73446466708832
+  a0_over_TV_pc: {'canonical': 0.003033466638298609, 'alt': 0.003665969532219466}
+  proposal: 34,100 AU; 1.2e-4; 0.039; 36 pc; 0.99998; 768 pc
+
+== 2. MASTER_SCREEN cells for pow T* = 2.000e-24, n = 2
+  controls: bins True, G1 True, Arm A True, K1 True (2 rows)
+  [canonical] DR4 bins zmax 3.602 chi2 36.288 -> False; G1 5.2080 Park -> False; Arm A gamma 1.19812 (band (1.1614, 1.1814)) -> False
+  [alt] DR4 bins zmax 4.748 chi2 64.147 -> False; G1 5.7045 Park -> False; Arm A gamma 1.26750 (band (1.1917, 1.2267)) -> False
+  Pal 4 S max/min 1.000000/1.000000: G6 central False, corner True; SS max 4.938e-16 -> True; S(1 AU) 6.361e-22
+  G10c words {'line105': False, 'faint': True, 'gasrich': True, 'all': True, 'rms': True} -> False
+  RAW2 beside [canonical]: gamma-hat 1.0683 vs gated 1.1981: pull -3.83 sigma
+  RAW2 beside [alt]: gamma-hat 1.0757 vs gated 1.2675: pull -5.76 sigma
+
+== 3. dwarfs, G16, SPARC per point
+  dwarfs (ALT1 T band): min W 1.000000 -> True
+  G16: sqrt(T) 6.890e-30 s^-2, W 1.00000000 -> UNCHANGED (NOT DECIDED)
+  SPARC [tide_g_over_r] n 3389: rms shift 4.24e-10 dex, max 1.75e-08; g_bar < a0: n 2573, max 6.96e-11 -> True
+  SPARC [tide_plus_disc_density] n 3389: rms shift 1.18e-09 dex, max 4.51e-08; g_bar < a0: n 2573, max 1.43e-09 -> True
+
+== 4. Cassini bound (D3) and the k^4 sign (D5)
+  [canonical] 1 AU: tau 1.572e+21, W 6.361e-22, |gamma-1| <= 1.060e-21 -> True
+  [alt] 1 AU: tau 1.572e+21, W 6.361e-22, |gamma-1| <= 1.060e-21 -> True
+  [canonical] 1 AU: tau 1.572e+21 UNSTABLE, lambda_c 3.435e-03 m (k_c r_V 933044554025639680.00), rate at 2 k_c 1.900e+12 /s, at 10 k_c 5.456e+13 /s
+  [canonical] 100 AU: tau 1.572e+09 UNSTABLE, lambda_c 3.433e+07 m (k_c r_V 93368957.52), rate at 2 k_c 1.901e+02 /s, at 10 k_c 5.460e+03 /s
+  [canonical] 0.5 r_V: tau 6.400e+01 UNSTABLE, lambda_c 4.458e+13 m (k_c r_V 71.90), rate at 2 k_c 1.464e-04 /s, at 10 k_c 4.204e-03 /s
+  [canonical] r_V: tau 1.000e+00 UNSTABLE, lambda_c 3.212e+14 m (k_c r_V 9.98), rate at 2 k_c 2.032e-05 /s, at 10 k_c 5.836e-04 /s
+  [canonical] 1.1 r_V: tau 5.645e-01 UNSTABLE, lambda_c 1.473e+14 m (k_c r_V 21.76), rate at 2 k_c 4.431e-05 /s, at 10 k_c 1.273e-03 /s
+  [canonical] 1.2 r_V: tau 3.349e-01 stable (Gamma -1.388e-01)
+  [alt] 1 AU: tau 1.572e+21 UNSTABLE, lambda_c 3.776e-03 m (k_c r_V 848745686787199360.00), rate at 2 k_c 1.728e+12 /s, at 10 k_c 4.963e+13 /s
+  [alt] 100 AU: tau 1.572e+09 UNSTABLE, lambda_c 3.773e+07 m (k_c r_V 84943956.48), rate at 2 k_c 1.729e+02 /s, at 10 k_c 4.967e+03 /s
+  [alt] 0.5 r_V: tau 6.400e+01 UNSTABLE, lambda_c 4.843e+13 m (k_c r_V 66.18), rate at 2 k_c 1.347e-04 /s, at 10 k_c 3.870e-03 /s
+  [alt] r_V: tau 1.000e+00 UNSTABLE, lambda_c 3.432e+14 m (k_c r_V 9.34), rate at 2 k_c 1.901e-05 /s, at 10 k_c 5.461e-04 /s
+  [alt] 1.1 r_V: tau 5.645e-01 UNSTABLE, lambda_c 1.569e+14 m (k_c r_V 20.43), rate at 2 k_c 4.160e-05 /s, at 10 k_c 1.195e-03 /s
+  [alt] 1.2 r_V: tau 3.349e-01 stable (Gamma -1.388e-01)
+
+== 5. a0_GHY = c H_Lambda / (2 pi)
+  a0_GHY 8.62572e-11 m/s^2: -7.85 % vs canonical, -23.75 % vs alt
+  [GHY] a0 8.6257e-11: algebraic rms 0.0552 U 0.55 -> True; exact-field rms 0.0571 U 0.62 -> True (transplanted canonical grid)
+  [canonical] a0 9.3603e-11: algebraic rms 0.0541 U 0.52 -> True; exact-field rms 0.0560 U 0.58 -> True (own grid)
+  [alt] a0 1.1312e-10: algebraic rms 0.0537 U 0.44 -> False; exact-field rms 0.0558 U 0.52 -> True (own grid)
+  control (QX8 0.0541 @ 0.52 / 0.0537 @ 0.44): True
+  precision: log a0_GHY -10.0642 vs record combined -10.0159 +- 0.0592: pull -0.82 sigma
+  inside M/L priors (median Upsilon in [0.50, 0.80]): True
+  WORD: A0_GHY SURVIVES
+
+== WORD (1): TIDAL GATE FAILS (G2 (canonical), DR4 bins (canonical), G1 quadrupole (canonical), G2 (alt), DR4 bins (alt), G1 quadrupole (alt), G6 central, G10c, Stability (k^4))
+== WORD (2): A0_GHY SURVIVES
+done in 86 s
