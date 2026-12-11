@@ -5,9 +5,8 @@ SPINE COMPLETE: NO.** A9's words, not moved; 34 rows: 26 PROVED, 1 PROVED-DISCRE
 2 POSTULATE (P14, P16), 1 FITTED (L*), 3 OPEN (S2b, S12d, S14b); new row S18 (static hole) OPEN, so 4 OPEN over 35.
 - P14 does NOT drop to "derived with FITTED L*": (A) admits the screened structure as a weak solution for every R
   (BHS1 A2), but the unique regular static clock is the held one (BHS1 A1) and nothing in (A) selects the branch,
-  the weak class or R = L*. P14 is restated as exactly that selection. Carl's decision on SKY1's patch labels S12b
-  PROVED (PARTIAL), which is outside A9's words: recorded in the row and flagged for Carl's decision (under that label
-  POSTULATE 1, PROVED (PARTIAL) 1). Cross-lane conflict flagged: SKY1 puts L* in (A)'s gamma_L F(Pi); BHS1 drops
+  the weak class or R = L*. P14 is restated as exactly that selection. The S12b flag is RESOLVED by Carl's decision (2026-12-10): P14 stays POSTULATE as A9's words grade it;
+  SKY1's PROVED (PARTIAL) relabel is not applied. Cross-lane conflict flagged: SKY1 puts L* in (A)'s gamma_L F(Pi); BHS1 drops
   gamma_L from its reductions.
 - S2b stays OPEN, narrowed by SOB1: continuum AQUAL on boxes PROVED (existence, uniqueness, weak EL, Poincare,
   Rellich, H^1_0 membership, H^2_loc and the a.e. field equation off nulls); residual R3-H, R4-H, non-box domains.

@@ -243,7 +243,7 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 | S11a | **PROVED** | DRV1/Lensing, DRV1/Spine |  |
 | S11b | **PROVED** | DRV1/Lensing |  |
 | S12a | **PROVED** | DRV1/Solar |  |
-| S12b | **POSTULATE (P14, restated in A11; its number L* FITTED)**; Carl's decision (2026-12-10) on SKY1's patch labels it PROVED (PARTIAL), a label outside A9's words, recorded and flagged | DRV1/Solar, DRV1/Rules, SKY1, BHS1 (Join, Motion) | graded by A9's rule in A11: (A) does not derive the step as the scorecard uses it. SKY1: the screen's linear kernel is Lean (`SKY1.lam_par`, `lam_perp`, `pole_iff`, `kernel_q0`), the nonlinear 3-D stiffened solve is numerics (QX17C, C6, D10, LSB1, SSG1), and inside L* the action gives g - g_N = G M / L*^2, not 0. BHS1 A1/A2: (A) admits P14's structure for every R as a weak solution, but the unique regular static clock is the held one (the law everywhere), and neither motion nor the cosmic clock forces R. The branch, the weak class and R = L* are selected, not derived. MUT2 erratum E2 dropped (SKY1). Open cross-lane item: SKY1 places L* in (A)'s gamma_L F(Pi) term; BHS1 (D4, D17) drops gamma_L from its reductions and finds that any clock-gradient term removes the weak family |
+| S12b | **POSTULATE (P14, restated in A11; its number L* FITTED)**; flag RESOLVED by Carl's decision (2026-12-10): P14 stays POSTULATE as A9's words grade it; SKY1's PROVED (PARTIAL) relabel is not applied (`CARLS_DECISION_2026-12-10_P14_STAYS_POSTULATE.md`) | DRV1/Solar, DRV1/Rules, SKY1, BHS1 (Join, Motion) | graded by A9's rule in A11: (A) does not derive the step as the scorecard uses it. SKY1: the screen's linear kernel is Lean (`SKY1.lam_par`, `lam_perp`, `pole_iff`, `kernel_q0`), the nonlinear 3-D stiffened solve is numerics (QX17C, C6, D10, LSB1, SSG1), and inside L* the action gives g - g_N = G M / L*^2, not 0. BHS1 A1/A2: (A) admits P14's structure for every R as a weak solution, but the unique regular static clock is the held one (the law everywhere), and neither motion nor the cosmic clock forces R. The branch, the weak class and R = L* are selected, not derived. MUT2 erratum E2 dropped (SKY1). Open cross-lane item: SKY1 places L* in (A)'s gamma_L F(Pi) term; BHS1 (D4, D17) drops gamma_L from its reductions and finds that any clock-gradient term removes the weak family |
 | S12c | **PROVED** | DRV1/Solar, PNX1 |  |
 | S12d | **OPEN** | DRV1/PPN, DRV1/PNDerive, PNX1, BHS1 | the covariant variation is sympy (PNX1; Mathlib has no Lorentzian curvature of a general metric); the held clock against a moving source is NOT DERIVABLE (needs the P-sector khronon current, or a postulate named by Carl; candidate P18 in this file, not adopted); items (b)-(d) and (f) of its row. BHS1 A1: the held clock is the unique regular static clock around a star (C = 0), so the held-clock premise is consistent with (A) in the static class, but the Newton-inside screen the solar-system numbers need is not (a held clock carries the a0 boost to the centre). BHS1 A2: the held clock is admitted wherever the clock stops relative to the body; where it stops is not set by (A). The 3-D moving case with shells is OPEN (BHS1) |
 | S13a | **PROVED** | DRV1/Cosmo, DRV1/Background |  |
@@ -264,9 +264,8 @@ FITTED 1, OPEN 3. (A9: PROVED 26, PROVED-DISCRETE 0, COMPLETE-WITH-NUMERICS 0, P
 **SPINE COMPLETE: NO** (also S10c-disc's continuum limit and S13d's P17).
 
 Counts after A11 (A9's words; 34 rows): PROVED 26, PROVED-DISCRETE 1, COMPLETE-WITH-NUMERICS 1, POSTULATE 2 (P14,
-P16), FITTED 1, OPEN 3 (S2b, S12d, S14b). With the new row S18 (35 rows): OPEN 4. Under the label of Carl's decision on
-SKY1's patch (S12b PROVED (PARTIAL)): POSTULATE 1 (P16), PROVED (PARTIAL) 1; that label is outside A9's word set and is
-flagged for Carl's decision, not counted here.
+P16), FITTED 1, OPEN 3 (S2b, S12d, S14b). With the new row S18 (35 rows): OPEN 4. The S12b flag (SKY1's PROVED (PARTIAL) label) is RESOLVED by Carl's
+decision (2026-12-10): P14 stays POSTULATE; the relabel is not applied. Counts and words unchanged.
 
 **SPINE CLOSED: NO** (A11: S2b, S12d, S14b; S18 too).
 **SPINE COMPLETE: NO.**
