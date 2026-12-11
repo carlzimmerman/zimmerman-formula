@@ -1,0 +1,29 @@
+# V4K1 sympy (v4k1_sympy.py). Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word.
+rho_P = P'(q)/c^2 at q = x q_max: rho_star*x/sqrt(1 - x**2)   (claim: rho_* x/sqrt(1-x^2)) -> MATCH
+c_s^2 / c^2 = P'/(P'' c^2)... P'/P'' = -q_max*x*(x - 1)*(x + 1)  (= q_max x (1-x^2))
+in w = rho_P/rho_*: c_s^2/c^2 = q_max*w/(w**2 + 1)**(3/2)  (DBI1 cs2B2 / c^2 = q w/(1+w^2)^(3/2)) -> MATCH
+P''/c^4 = rho_star/(c**2*q_max*(1 - x**2)**(3/2));  rho_P/c_s^2 = rho_star/(c**2*q_max*(1 - x**2)**(3/2)) -> EQUAL  (so mu^2 = K rho_0/c_s^2)
+
+L2 = -k^2 Phi^2/2K + (1-eps) k^2 (Phi - xi_t)^2/2K + mu^2 (Phi - xi_t)^2/2K - rho_0 k^2 xi^2/2
+Phi's net coefficient a = -epsilon*k**2 + mu**2   (eps = 0: mu**2: the EH -k^2 cancels against the AQUAL +k^2)
+G3 time-derivative coefficient before Phi is eliminated (x 2K): -epsilon*k**2 + k**2 + mu**2  (> 0 for eps < 1)
+
+reduced xi_t coefficient (x 2K): -k**2*(epsilon*k**2 - k**2 - mu**2)/(epsilon*k**2 - mu**2)
+claim: k^2 (mu^2 + (1-eps) k^2)/(eps k^2 - mu^2) -> REPRODUCED
+xi coefficient (x 2K): -K*k**2*rho_0  (claim -K rho_0 k^2) -> REPRODUCED
+omega^2 = -K*rho_0*(epsilon*k**2 - mu**2)/(epsilon*k**2 - k**2 - mu**2) -> REPRODUCED (claim)
+eps = 0: omega^2 = -K*mu**2*rho_0/(k**2 + mu**2): growth at every k, rate^2 <= K rho_0, -> K rho_0 mu^2/k^2 as k -> oo (bounded, no UV catastrophe)
+eps > 0: omega^2 = 0 at k^2 = mu^2/eps (k_J = mu/sqrt(eps)); reduced coefficient < 0 for k < k_J at EVERY eps (the claim's own eps = 2e-3 included)
+
+References (same procedure):
+plain fluid: reduced coefficient k**2*mu**2/((k - mu)*(k + mu)) (< 0 for k < mu: the Jeans band), omega^2 = -K*rho_0 + c_s**2*k**2
+pressureless dust (mu -> oo): reduced coefficient -> -k**2 (< 0 at EVERY k), omega^2 -> -K*rho_0
+So the claim's ghost sign at eps = 0 is the sign ordinary dust coupled to Newtonian gravity has at every k: the
+reduced coefficient of the velocity potential after the Phi constraint is the Jeans (gravitational-instability) sign.
+
+with baryons, velocity Hessian after eliminating Phi: diag-entries -k**2*(epsilon*k**2 - k**2 - mu**2)/(epsilon*k**2 - mu**2)/K, rho_b; off 0
+before eliminating Phi: [-(epsilon*k**2 - k**2 - mu**2)/K, 0, 0, rho_b] -> positive definite for eps < 1
+
+s - F(s) near s = 0: -2*s**(3/2)/3 + s + O(s^(3/2)): leading term s, so (1-eps) |grad Q|^2/2K is exact at quadratic order
+mu(x) = F'(x^2): x/(x + 1) (= x/(1+x)); mu_eps = 1 - (1-eps)(1 - mu) = (epsilon + x)/(x + 1)
+W(T) multiplies (s - F(s)) = O(delta^2), and T = O(delta^2) on flat FRW slices: W - 1 = O(delta^2), so W(T) enters at O(delta^4).
