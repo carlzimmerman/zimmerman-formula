@@ -126,3 +126,26 @@ theorem budget_identity (F f g : ℝ) (hF0 : 0 < F) (hF1 : F < 1) (h : F * f + (
     · intro hp; by_contra hc; push Not at hc; nlinarith
 
 end FXG11
+
+/-! A3: the baryon-budget law. Rule 6's region identity and the two readings' charge per original baryon. -/
+namespace FXG11A3
+/-- rule 6's region identity: C times the cosmic-share baryons of M_ta = (1 + 1/C) X M is X M. -/
+theorem rule6_share (C X M : ℝ) (hC : 0 < C) : C * (1 / (1 + C)) * ((1 + 1 / C) * X * M) = X * M := by
+  have h1 : (1 + C) ≠ 0 := by linarith
+  have h2 : C ≠ 0 := ne_of_gt hC
+  field_simp
+  ring
+/-- reading A: charge b X M over the region's original baryons X M / C is C b. -/
+theorem readingA_per_region (C b X M : ℝ) (hC : 0 < C) (hX : 0 < X) (hM : 0 < M) :
+    (b * X * M) / (X * M / C) = C * b := by
+  have h2 : C ≠ 0 := ne_of_gt hC
+  have h3 : X * M ≠ 0 := by positivity
+  field_simp
+theorem readingA_broken (C b : ℝ) (hC : 0 < C) (hb : 1 < b) : C < C * b := by nlinarith
+/-- reading B: a halo inside the turnaround region gets less charge than rule 6 gives the region. -/
+theorem readingB_below (C X M Mh : ℝ) (hC : 0 < C) (hlt : Mh < (1 + 1 / C) * X * M) :
+    C * (1 / (1 + C)) * Mh < X * M := by
+  have hpos : 0 < C * (1 / (1 + C)) := by positivity
+  calc C * (1 / (1 + C)) * Mh < C * (1 / (1 + C)) * ((1 + 1 / C) * X * M) := mul_lt_mul_of_pos_left hlt hpos
+    _ = X * M := rule6_share C X M hC
+end FXG11A3

@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 R = json.load(open(os.path.join(HERE, "fxg11.json"))); core = open(os.path.join(HERE, "FXG11_core.lean")).read()
 LINE = 73683                       # chi2 line in milli-units, ceil(1000 * isf(0.01, 48)) = ceil(73682.6)
 mi = lambda x: int(math.floor(1000 * x))
-def words(mut=False):
+def words(mut=False, mut3=False):
     s = ["", "namespace FXG11W", "-- Word codes. Arm (a): 0 CLASS CLOSED, 1 PASSES BREAKS, 2 ROUTE FOUND. Arm (b1): 0 NO c_F, 1 OUTSIDE, 2 DATA ROUTE.",
          "-- Arm (c2): 0 DOES NOT PASS, 1 PASSES BREAKS G11c, 2 ROUTE FOUND. Numbers are chi2 x 1000 (floor) from fxg11.json.",
          "def wordA (chi2min : Nat) (passes keeps : Bool) : Nat := if passes then (if keeps then 2 else 1) else (if LINE_ < chi2min then 0 else 0)",
@@ -53,7 +53,21 @@ def words(mut=False):
         s.append(f"theorem a2_g10_unchanged_{f} : ({A2[f'G10|{f}']['n_beyond']} : Nat) = 0 := by decide")
         cU = (LINE - 1) if (mut and f == "canonical") else mi(A2[f"U|{f}"]["KRR W1 (registered)"]["chi2"])
         s.append(f"theorem a2_word_{f} : wordU (decide (LINE_ < {cU})) (decide ({E} ≤ {A})) (decide (({A2[f'G10|{f}']['n_beyond']} : Nat) = 0)) = 0 := by decide")
-    s += ["end FXG11W", "", "#print axioms FXG11.mph_bounds", "#print axioms FXG11.xta_exponent", "#print axioms FXG11.budget_identity",
+    A3 = json.load(open(os.path.join(HERE, "fxg11_a3.json")))["A3"]
+    s += ["-- A3 baryon-budget law: arm words (0 = FAILS) from KRR W1 chi2 (x 1000), budget, G10a, X-COP",
+          "def wordBB (g11Fails budgetBroken g10Fails xcopMoved : Bool) : Nat := if g11Fails || budgetBroken || g10Fails || xcopMoved then 0 else 1"]
+    xm = "false" if A3["xcop"]["word"] == "UNMOVED" else "true"
+    for f in ("canonical", "alt"):
+        for nm in ("A-T", "A-P", "B-T", "B-P"):
+            c = A3[f"G11a|{nm}|{f}"]["KRR W1 (registered)"]["chi2"]; t = nm.replace("-", "")
+            cc = (LINE - 1) if (mut3 and f == "canonical" and nm == "A-T") else mi(c)
+            bb = "true" if A3[f"budget|{f}"][nm[0]]["word"] == "BROKEN" else "false"
+            g10 = "true" if A3[f"G10a|{nm}|{f}"]["word"] == "FAILS" else "false"
+            s.append(f"-- A3 {nm} {f}: KRR W1 chi2 {c:.3f}; budget {A3[f'budget|{f}'][nm[0]]['word']}; G10a {A3[f'G10a|{nm}|{f}']['word']}; X-COP {A3['xcop']['word']}")
+            s.append(f"theorem a3_{t}_g11a_fails_{f} : LINE_ < {cc} := by decide")
+            s.append(f"theorem a3_{t}_word_{f} : wordBB (decide (LINE_ < {cc})) {bb} {g10} {xm} = 0 := by decide")
+    s += ["end FXG11W", "", "#print axioms FXG11A3.rule6_share", "#print axioms FXG11A3.readingA_per_region",
+          "#print axioms FXG11A3.readingA_broken", "#print axioms FXG11A3.readingB_below", "#print axioms FXG11.mph_bounds", "#print axioms FXG11.xta_exponent", "#print axioms FXG11.budget_identity",
           "#print axioms FXG11.esd_le_point", "#print axioms FXG11.esd_eq_point_iff",
           "#print axioms FXG11.beta_bounds", "#print axioms FXG11.esd_offset_free", "#print axioms FXG11.layout_law_local",
           "#print axioms FXG11.layout_total", "#print axioms FXG11W.a_word_canonical", "#print axioms FXG11W.c_word_alt", ""]
@@ -61,4 +75,5 @@ def words(mut=False):
 open(os.path.join(HERE, "FXG11.lean"), "w").write(core + words(False))
 open(os.path.join(HERE, "FXG11_MUTATE.lean"), "w").write(core + words(True).replace("namespace FXG11W", "-- MUTATE: arm (a) canonical pass flag flipped to true; a_word_canonical must fail\nnamespace FXG11W"))
 open(os.path.join(HERE, "FXG11_A2_MUTATE.lean"), "w").write(core + words(False).replace("namespace FXG11W", "-- MUTATE (A2): U canonical KRR W1 chi2 set one below the line; a2_U_g11a_fails_canonical must fail\nnamespace FXG11W", 1).replace(f"theorem a2_U_g11a_fails_canonical : LINE_ < {mi(json.load(open(os.path.join(HERE, 'fxg11_a2.json')))['A2']['U|canonical']['KRR W1 (registered)']['chi2'])}", f"theorem a2_U_g11a_fails_canonical : LINE_ < {LINE - 1}"))
-print("wrote FXG11.lean, FXG11_MUTATE.lean, FXG11_A2_MUTATE.lean")
+open(os.path.join(HERE, "FXG11_A3_MUTATE.lean"), "w").write(core + words(False, True).replace("namespace FXG11W", "-- MUTATE (A3): A-T canonical KRR W1 chi2 set one below the line; a3_AT_g11a_fails_canonical must fail\nnamespace FXG11W", 1))
+print("wrote FXG11.lean, FXG11_MUTATE.lean, FXG11_A2_MUTATE.lean, FXG11_A3_MUTATE.lean")

@@ -1,0 +1,111 @@
+GLX1 core. ISO1 build: KRR1 KA1-KA5 pass True; lenses per bin [50822, 41748, 43721, 45140]  [24 s]
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing.
+N-QNL shifts (WEB1 reading 1, e_N, A added) [canonical]: G100 -0.0031 G200 -0.0023 G300 -0.0014 G1M -0.0007 G3M +0.0001
+N-QNL shifts (WEB1 reading 1, e_N, A added) [alt]: G100 -0.0033 G200 -0.0025 G300 -0.0015 G1M -0.0008 G3M +0.0001
+G11R1. Harness loaded (GLX1 prefix of ISO1's build), KRR1 KA pass True  [24 s]
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Adopts nothing; changes no gate word.
+counts W0: excess M_b per lens per bin -2.505e+11, -4.661e+11, -4.256e+11, -1.149e+11
+counts W1: excess M_b per lens per bin -3.249e+10, -2.750e+10, 5.189e+10, 1.237e+11
+FXG11. Harness loaded (G11R1 prefix), KRR1 KA pass True; 48 graded points, line chi2 73.68  [24 s]
+kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Adopts nothing; changes no gate word.
+
+===== K0 (zero member = G11R1 W1 / ISO1)
+CHECK K0|canonical: PASS {"chi2": 199.11175882823207, "ref": 199.1117588282, "rel": 1.609823385706477e-13}
+  [canonical] base: G100 +0.036(+1.3s) G200 +0.028(+1.1s) G300 +0.053(+2.0s)* G1M +0.185(+7.5s)* G3M +0.273(+6.4s)* | chi2 199.11/48 p 2.6e-20
+CHECK K0|alt: PASS {"chi2": 195.82665415200586, "ref": 195.826654152, "rel": 2.9976021664879227e-14}
+  [alt] base: G100 -0.003(-0.1s) G200 +0.008(+0.3s) G300 +0.045(+1.7s) G1M +0.181(+7.4s)* G3M +0.272(+6.4s)* | chi2 195.83/48 p 9.3e-20
+CHECK SHMR_copy_equals_PA7: PASS {}
+[K1000] raw stack loaded  [47 s]
+
+===== K0
+CHECK K0_b1|A-T|canonical: PASS {"chi2": 199.1117588282321, "rel": 1.6120438317557273e-13}
+CHECK K0_b1|A-P|canonical: PASS {"chi2": 199.11175882823207, "rel": 1.609823385706477e-13}
+CHECK K0_raw_b1|canonical: PASS {"chi2": 58.82613404575782}
+CHECK K0_b1|A-T|alt: PASS {"chi2": 195.82665415200586, "rel": 2.9976021664879227e-14}
+CHECK K0_b1|A-P|alt: PASS {"chi2": 195.82665415200586, "rel": 2.9976021664879227e-14}
+CHECK K0_raw_b1|alt: PASS {"chi2": 63.368217410122035}
+
+===== b = s / f_b,obs at the KiDS bins (stellar = M_b - 0.095 dex; M200c from the SHMR)
+  moster: log M_b 10.223, 10.731, 10.963, 11.161 -> b 3.59, 4.32, 8.47, 16.93; reading A X_e/X = b; reading B X_e/X = C b / X = 0.326, 0.393, 0.770, 1.540
+  behroozi: log M_b 10.223, 10.731, 10.963, 11.161 -> b 4.42, 4.50, 7.91, 22.40; reading A X_e/X = b; reading B X_e/X = C b / X = 0.402, 0.410, 0.720, 2.037
+
+===== (1) G11a, four arms (Moster 2013 primary)
+  [canonical] A-T | KRR W1 (registered): G100 -1.300(-23.5s)* G200 -0.821(-93.7s)* G300 -1.039(-151.3s)* G1M -0.999(-165.2s)* G3M -0.912(-88.7s)* | chi2 66591.83/48 p 0 -> FAILS
+  [canonical] A-T | KRR W0: G100 -1.272(-23.5s)* G200 -0.821(-93.7s)* G300 -1.039(-152.0s)* G1M -0.996(-179.0s)* G3M -1.374(-221.3s)* | chi2 111492.97/48 p 0 -> FAILS
+  [canonical] A-T | raw K1000 D7 W1: G100 +0.001(+0.0s) G200 +0.053(+1.3s) G300 -0.058(-1.7s) G1M -0.023(-0.7s) G3M -0.129(-2.3s)* | chi2 172.80/44 p 3.6e-17 | lambda 0.353, 0.431, 0.216, 0.093 -> FAILS
+  [canonical] A-P | KRR W1 (registered): G100 -1.043(-150.1s)* G200 -1.102(-190.3s)* G300 -1.142(-193.0s)* G1M -1.034(-179.4s)* G3M -0.913(-88.8s)* | chi2 134199.85/48 p 0 -> FAILS
+  [canonical] A-P | KRR W0: G100 -1.043(-150.1s)* G200 -1.102(-190.3s)* G300 -1.141(-193.6s)* G1M -1.027(-192.8s)* G3M -1.387(-227.8s)* | chi2 182105.25/48 p 0 -> FAILS
+  [canonical] A-P | raw K1000 D7 W1: G100 +0.009(+0.2s) G200 +0.001(+0.0s) G300 -0.007(-0.2s) G1M +0.088(+2.3s)* G3M -0.003(-0.0s) | chi2 70.05/44 p 0.0075 | lambda 0.269, 0.293, 0.150, 0.074 -> FAILS
+  [canonical] B-T | KRR W1 (registered): G100 +0.065(+2.3s)* G200 -0.001(-0.0s) G300 -0.069(-2.7s)* G1M +0.016(+0.7s) G3M +0.122(+3.0s)* | chi2 358.94/48 p 3.5e-49 -> FAILS
+  [canonical] B-T | KRR W0: G100 +0.066(+2.3s)* G200 -0.001(-0.0s) G300 -0.069(-2.7s)* G1M +0.019(+0.9s) G3M -0.351(-12.0s)* | chi2 497.52/48 p 5e-76 -> FAILS
+  [canonical] B-T | raw K1000 D7 W1: G100 -0.046(-1.0s) G200 +0.034(+0.8s) G300 +0.004(+0.1s) G1M +0.089(+2.3s)* G3M +0.063(+0.9s) | chi2 98.74/44 p 4.4e-06 | lambda 1.475, 1.627, 1.395, 0.928 -> FAILS
+  [canonical] B-P | KRR W1 (registered): G100 -0.052(-1.9s) G200 -0.083(-3.5s)* G300 -0.111(-4.4s)* G1M +0.000(+0.0s) G3M +0.122(+3.0s)* | chi2 480.28/48 p 1.2e-72 -> FAILS
+  [canonical] B-P | KRR W0: G100 -0.051(-1.9s) G200 -0.083(-3.4s)* G300 -0.111(-4.4s)* G1M +0.007(+0.3s) G3M -0.355(-12.2s)* | chi2 622.85/48 p 5.2e-101 -> FAILS
+  [canonical] B-P | raw K1000 D7 W1: G100 -0.018(-0.4s) G200 +0.006(+0.2s) G300 +0.008(+0.2s) G1M +0.109(+2.8s)* G3M +0.034(+0.5s) | chi2 72.22/44 p 0.0046 | lambda 2.570, 2.752, 1.511, 0.778 -> FAILS
+  [canonical] A-T Behroozi bracket (no word) | KRR W1: chi2 143602.62
+  [canonical] B-T Behroozi bracket (no word) | KRR W1: chi2 673.15
+  [canonical] MUTATE b -> 1/b in A-T: chi2 900.36 vs 66591.83 -> BITES
+  [alt] A-T | KRR W1 (registered): G100 -1.040(-22.2s)* G200 -0.824(-94.5s)* G300 -1.039(-151.6s)* G1M -0.999(-165.3s)* G3M -0.912(-88.8s)* | chi2 66833.76/48 p 0 -> FAILS
+  [alt] A-T | KRR W0: G100 -1.026(-22.3s)* G200 -0.823(-94.5s)* G300 -1.040(-152.4s)* G1M -0.996(-179.1s)* G3M -1.374(-221.4s)* | chi2 111780.74/48 p 0 -> FAILS
+  [alt] A-T | raw K1000 D7 W1: G100 +0.025(+0.2s) G200 +0.051(+1.2s) G300 -0.058(-1.7s) G1M -0.023(-0.7s) G3M -0.128(-2.3s)* | chi2 169.49/44 p 1.3e-16 | lambda 0.349, 0.428, 0.216, 0.094 -> FAILS
+  [alt] A-P | KRR W1 (registered): G100 -1.096(-170.2s)* G200 -1.127(-201.7s)* G300 -1.152(-197.8s)* G1M -1.038(-181.1s)* G3M -0.913(-88.8s)* | chi2 147488.48/48 p 0 -> FAILS
+  [alt] A-P | KRR W0: G100 -1.095(-170.2s)* G200 -1.127(-201.7s)* G300 -1.152(-198.4s)* G1M -1.030(-194.5s)* G3M -1.389(-228.6s)* | chi2 195770.20/48 p 0 -> FAILS
+  [alt] A-P | raw K1000 D7 W1: G100 -0.012(-0.3s) G200 +0.003(+0.1s) G300 +0.006(+0.2s) G1M +0.107(+2.8s)* G3M +0.018(+0.3s) | chi2 72.68/44 p 0.0042 | lambda 0.259, 0.277, 0.142, 0.071 -> FAILS
+  [alt] B-T | KRR W1 (registered): G100 +0.023(+0.9s) G200 -0.019(-0.8s) G300 -0.075(-3.0s)* G1M +0.013(+0.6s) G3M +0.121(+3.0s)* | chi2 356.09/48 p 1.2e-48 -> FAILS
+  [alt] B-T | KRR W0: G100 +0.023(+0.9s) G200 -0.019(-0.8s) G300 -0.075(-3.0s)* G1M +0.017(+0.8s) G3M -0.352(-12.0s)* | chi2 495.77/48 p 1.1e-75 -> FAILS
+  [alt] B-T | raw K1000 D7 W1: G100 -0.055(-1.3s) G200 +0.035(+0.9s) G300 +0.013(+0.3s) G1M +0.101(+2.5s)* G3M +0.079(+1.1s) | chi2 101.80/44 p 1.8e-06 | lambda 1.376, 1.503, 1.318, 0.903 -> FAILS
+  [alt] B-P | KRR W1 (registered): G100 -0.098(-3.8s)* G200 -0.106(-4.5s)* G300 -0.121(-4.9s)* G1M -0.004(-0.1s) G3M +0.122(+3.0s)* | chi2 509.31/48 p 2.3e-78 -> FAILS
+  [alt] B-P | KRR W0: G100 -0.098(-3.8s)* G200 -0.106(-4.5s)* G300 -0.121(-4.9s)* G1M +0.004(+0.2s) G3M -0.356(-12.3s)* | chi2 653.44/48 p 3.6e-107 -> FAILS
+  [alt] B-P | raw K1000 D7 W1: G100 -0.035(-0.8s) G200 +0.009(+0.2s) G300 +0.020(+0.5s) G1M +0.128(+3.3s)* G3M +0.054(+0.8s) | chi2 76.08/44 p 0.0019 | lambda 2.484, 2.615, 1.437, 0.741 -> FAILS
+  [alt] A-T Behroozi bracket (no word) | KRR W1: chi2 143973.85
+  [alt] B-T Behroozi bracket (no word) | KRR W1: chi2 676.12
+  [alt] MUTATE b -> 1/b in A-T: chi2 892.24 vs 66833.76 -> BITES
+
+===== (2) G10a SPARC, QX8 algebraic grader (Upsilon free per galaxy)
+CHECK K0_G10a|canonical: PASS {"rms": 0.05408744787993926, "U_median": 0.52}
+  [canonical] record: rms 0.0541 U 0.52
+  [canonical] A-T: rms 0.0541 U 0.52 -> G10a PASSES; b at Upsilon 0.5 median 6.01 (range 2.30-70.99)
+  [canonical] A-P: rms 0.4187 U 0.30 -> G10a FAILS; b at Upsilon 0.5 median 6.01 (range 2.30-70.99)
+  [canonical] B-T: rms 0.0541 U 0.52 -> G10a PASSES; b at Upsilon 0.5 median 6.01 (range 2.30-70.99)
+  [canonical] B-P: rms 0.0985 U 0.72 -> G10a FAILS; b at Upsilon 0.5 median 6.01 (range 2.30-70.99)
+CHECK K0_G10a|alt: PASS {"rms": 0.05371798965550355, "U_median": 0.44}
+  [alt] record: rms 0.0537 U 0.44
+  [alt] A-T: rms 0.0537 U 0.44 -> G10a PASSES; b at Upsilon 0.5 median 6.01 (range 2.30-70.99)
+  [alt] A-P: rms 0.4556 U 0.30 -> G10a FAILS; b at Upsilon 0.5 median 6.01 (range 2.30-70.99)
+  [alt] B-T: rms 0.0537 U 0.44 -> G10a PASSES; b at Upsilon 0.5 median 6.01 (range 2.30-70.99)
+  [alt] B-P: rms 0.0937 U 0.66 -> G10a FAILS; b at Upsilon 0.5 median 6.01 (range 2.30-70.99)
+
+===== (3) budget (FDP1): charge per original baryon of the turnaround region, in units of C
+  [canonical] reading A: charge / original baryon of the region: KiDS bins 19.41, 23.38, 45.82, 91.60; SPARC max 384.04; share C = 5.41 -> BROKEN
+  [canonical] reading B: charge / original baryon of the region: KiDS bins 1.76, 2.13, 4.17, 8.33; SPARC max 34.93; share C = 5.41 -> BROKEN
+  [alt] reading A: charge / original baryon of the region: KiDS bins 19.41, 23.38, 45.82, 91.60; SPARC max 384.04; share C = 5.41 -> BROKEN
+  [alt] reading B: charge / original baryon of the region: KiDS bins 1.76, 2.13, 4.17, 8.33; SPARC max 34.92; share C = 5.41 -> BROKEN
+
+===== (4) X-COP: b = s / f_b,obs at R500 (gas + stars over hydrostatic)
+  A1644: f_b,obs(R500) 0.1410 (stars no) -> b 1.107
+  A1795: f_b,obs(R500) 0.1620 (stars yes) -> b 0.963
+  A2029: f_b,obs(R500) 0.1645 (stars yes) -> b 0.948
+  A2142: f_b,obs(R500) 0.1635 (stars yes) -> b 0.954
+  A2255: f_b,obs(R500) 0.1491 (stars no) -> b 1.046
+  A2319: f_b,obs(R500) 0.1890 (stars yes) -> b 0.826
+  A3158: f_b,obs(R500) 0.1401 (stars no) -> b 1.114
+  A3266: f_b,obs(R500) 0.1375 (stars no) -> b 1.135
+  A644: f_b,obs(R500) 0.1654 (stars yes) -> b 0.943
+  A85: f_b,obs(R500) 0.1624 (stars yes) -> b 0.961
+  RXC1825: f_b,obs(R500) 0.1333 (stars no) -> b 1.171
+  ZW1215: f_b,obs(R500) 0.1118 (stars yes) -> b 1.395
+  X-COP: n 12, b median 1.005 (range 0.826-1.395) -> NOT EVALUABLE
+
+===== words
+  [canonical] A-T: FAILS ['G11a', 'budget', 'X-COP']
+  [canonical] A-P: FAILS ['G11a', 'budget', 'G10a', 'X-COP']
+  [canonical] B-T: FAILS ['G11a', 'budget', 'X-COP']
+  [canonical] B-P: FAILS ['G11a', 'budget', 'G10a', 'X-COP']
+  [canonical] OVERALL: FAILS
+  [alt] A-T: FAILS ['G11a', 'budget', 'X-COP']
+  [alt] A-P: FAILS ['G11a', 'budget', 'G10a', 'X-COP']
+  [alt] B-T: FAILS ['G11a', 'budget', 'X-COP']
+  [alt] B-P: FAILS ['G11a', 'budget', 'G10a', 'X-COP']
+  [alt] OVERALL: FAILS
+A3 done. Information only; adopts nothing; changes no gate word.
+exit 0

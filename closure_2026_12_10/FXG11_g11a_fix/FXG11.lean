@@ -127,6 +127,29 @@ theorem budget_identity (F f g : ℝ) (hF0 : 0 < F) (hF1 : F < 1) (h : F * f + (
 
 end FXG11
 
+/-! A3: the baryon-budget law. Rule 6's region identity and the two readings' charge per original baryon. -/
+namespace FXG11A3
+/-- rule 6's region identity: C times the cosmic-share baryons of M_ta = (1 + 1/C) X M is X M. -/
+theorem rule6_share (C X M : ℝ) (hC : 0 < C) : C * (1 / (1 + C)) * ((1 + 1 / C) * X * M) = X * M := by
+  have h1 : (1 + C) ≠ 0 := by linarith
+  have h2 : C ≠ 0 := ne_of_gt hC
+  field_simp
+  ring
+/-- reading A: charge b X M over the region's original baryons X M / C is C b. -/
+theorem readingA_per_region (C b X M : ℝ) (hC : 0 < C) (hX : 0 < X) (hM : 0 < M) :
+    (b * X * M) / (X * M / C) = C * b := by
+  have h2 : C ≠ 0 := ne_of_gt hC
+  have h3 : X * M ≠ 0 := by positivity
+  field_simp
+theorem readingA_broken (C b : ℝ) (hC : 0 < C) (hb : 1 < b) : C < C * b := by nlinarith
+/-- reading B: a halo inside the turnaround region gets less charge than rule 6 gives the region. -/
+theorem readingB_below (C X M Mh : ℝ) (hC : 0 < C) (hlt : Mh < (1 + 1 / C) * X * M) :
+    C * (1 / (1 + C)) * Mh < X * M := by
+  have hpos : 0 < C * (1 / (1 + C)) := by positivity
+  calc C * (1 / (1 + C)) * Mh < C * (1 / (1 + C)) * ((1 + 1 / C) * X * M) := mul_lt_mul_of_pos_left hlt hpos
+    _ = X * M := rule6_share C X M hC
+end FXG11A3
+
 namespace FXG11W
 -- Word codes. Arm (a): 0 CLASS CLOSED, 1 PASSES BREAKS, 2 ROUTE FOUND. Arm (b1): 0 NO c_F, 1 OUTSIDE, 2 DATA ROUTE.
 -- Arm (c2): 0 DOES NOT PASS, 1 PASSES BREAKS G11c, 2 ROUTE FOUND. Numbers are chi2 x 1000 (floor) from fxg11.json.
@@ -189,8 +212,38 @@ theorem a2_Upa0_g11a_fails_alt : LINE_ < 79773 := by decide
 theorem a2_budget_feasible_alt : 3048 ≤ 3432 := by decide
 theorem a2_g10_unchanged_alt : (0 : Nat) = 0 := by decide
 theorem a2_word_alt : wordU (decide (LINE_ < 96245)) (decide (3048 ≤ 3432)) (decide ((0 : Nat) = 0)) = 0 := by decide
+-- A3 baryon-budget law: arm words (0 = FAILS) from KRR W1 chi2 (x 1000), budget, G10a, X-COP
+def wordBB (g11Fails budgetBroken g10Fails xcopMoved : Bool) : Nat := if g11Fails || budgetBroken || g10Fails || xcopMoved then 0 else 1
+-- A3 A-T canonical: KRR W1 chi2 66591.831; budget BROKEN; G10a PASSES; X-COP NOT EVALUABLE
+theorem a3_AT_g11a_fails_canonical : LINE_ < 66591830 := by decide
+theorem a3_AT_word_canonical : wordBB (decide (LINE_ < 66591830)) true false true = 0 := by decide
+-- A3 A-P canonical: KRR W1 chi2 134199.854; budget BROKEN; G10a FAILS; X-COP NOT EVALUABLE
+theorem a3_AP_g11a_fails_canonical : LINE_ < 134199854 := by decide
+theorem a3_AP_word_canonical : wordBB (decide (LINE_ < 134199854)) true true true = 0 := by decide
+-- A3 B-T canonical: KRR W1 chi2 358.941; budget BROKEN; G10a PASSES; X-COP NOT EVALUABLE
+theorem a3_BT_g11a_fails_canonical : LINE_ < 358941 := by decide
+theorem a3_BT_word_canonical : wordBB (decide (LINE_ < 358941)) true false true = 0 := by decide
+-- A3 B-P canonical: KRR W1 chi2 480.285; budget BROKEN; G10a FAILS; X-COP NOT EVALUABLE
+theorem a3_BP_g11a_fails_canonical : LINE_ < 480284 := by decide
+theorem a3_BP_word_canonical : wordBB (decide (LINE_ < 480284)) true true true = 0 := by decide
+-- A3 A-T alt: KRR W1 chi2 66833.761; budget BROKEN; G10a PASSES; X-COP NOT EVALUABLE
+theorem a3_AT_g11a_fails_alt : LINE_ < 66833760 := by decide
+theorem a3_AT_word_alt : wordBB (decide (LINE_ < 66833760)) true false true = 0 := by decide
+-- A3 A-P alt: KRR W1 chi2 147488.476; budget BROKEN; G10a FAILS; X-COP NOT EVALUABLE
+theorem a3_AP_g11a_fails_alt : LINE_ < 147488475 := by decide
+theorem a3_AP_word_alt : wordBB (decide (LINE_ < 147488475)) true true true = 0 := by decide
+-- A3 B-T alt: KRR W1 chi2 356.090; budget BROKEN; G10a PASSES; X-COP NOT EVALUABLE
+theorem a3_BT_g11a_fails_alt : LINE_ < 356089 := by decide
+theorem a3_BT_word_alt : wordBB (decide (LINE_ < 356089)) true false true = 0 := by decide
+-- A3 B-P alt: KRR W1 chi2 509.315; budget BROKEN; G10a FAILS; X-COP NOT EVALUABLE
+theorem a3_BP_g11a_fails_alt : LINE_ < 509314 := by decide
+theorem a3_BP_word_alt : wordBB (decide (LINE_ < 509314)) true true true = 0 := by decide
 end FXG11W
 
+#print axioms FXG11A3.rule6_share
+#print axioms FXG11A3.readingA_per_region
+#print axioms FXG11A3.readingA_broken
+#print axioms FXG11A3.readingB_below
 #print axioms FXG11.mph_bounds
 #print axioms FXG11.xta_exponent
 #print axioms FXG11.budget_identity

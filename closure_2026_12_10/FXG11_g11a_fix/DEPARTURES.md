@@ -29,3 +29,13 @@ None of these changes a word.
   G-OUT-M3 and G-MID-T3, and at f* 0.0615 it applies the f* 0.034 relative lift rather than rerunning the chain. Where
   FXG13 grades the same clusters, its fuller grade governs. Here, G13a carries no weight in the overall U word, by the
   frozen rule.
+- **D8 (A3 first run).** The first A3 run stopped with a TypeError in one print line: the Behroozi bracket's per-group
+  line received a None. Its log is kept as `run_a3_first_attempt_crashed.txt`. All lines printed before the crash are
+  identical in the complete rerun (`run_a3.txt`). The only change is that this bracket now prints its chi2 alone. It
+  carries no word.
+- **D9 (A3 reading B's Lean premise).** `readingB_below` assumes M_halo < M_ta. In KiDS bin 4 the Moster 2013 M200c is
+  larger than the record's turnaround mass (C b / X = 1.54 > 1), so there the premise fails and reading B gives more
+  charge than rule 6. In bins 1-3 the premise holds. The budget word (BROKEN) comes from the printed numbers, not from
+  that theorem.
+- **D10 (A3 X-COP in the row list).** The frozen word rule lists X-COP among the rows whenever it is not UNMOVED. Here
+  it is NOT EVALUABLE: b ranges 0.83-1.40, median 1.005. It is listed as not evaluable, not as a failed grade.

@@ -268,3 +268,71 @@ Lean (`FXG11.lean`):
 - the A2 words by `decide`.
 
 `FXG11_A2_MUTATE.lean` puts U's canonical chi2 one below the line, and it must fail.
+
+## A3: the baryon-budget law (criteria `AMENDMENT_A3_CRITERIA.md`, code `fxg11_a3.py`, output `fxg11_a3.json` / `run_a3.txt`)
+
+**Word: FAILS on both footings, in all four arms.** G11a fails in every arm, and the budget is broken in every arm.
+No gate word changes. The proposal came from outside the record and is graded, not adopted.
+
+All controls pass:
+- b = 1 reproduces 199.1117588282 / 195.8266541520 exact (A-T and A-P) and raw 58.826 / 63.368;
+- the SHMR copy equals PA7's;
+- QX8 G10a K0 gives 0.0541 / 0.52 and 0.0537 / 0.44;
+- MUTATE b -> 1/b moves A-T from 66592 to 900 (canonical), so it bites.
+
+**(1) Derivable?** No. Rule 5 is postulate P15. Rule 6's region identity, M_ta = (1 + 1/C) X M_b with
+s = 1/(1 + C), gives C s M_ta = X M_b (Lean `rule6_share`). So rule 6 already charges each turnaround region with
+5.41 times its original, cosmic-share baryons. The proposal's premise is therefore not new. The factor on top of it is
+a new assumption:
+- **Reading A:** Q = b Q_rule6, with b = s / f_b,obs. Lean: the charge per original baryon of the region is C b > C
+  (`readingA_per_region`, `readingA_broken`).
+- **Reading B:** the premise applied at the halo, Q = C s M_halo. Lean: this is below rule 6 when M_halo < M_ta
+  (`readingB_below`).
+
+**(2) f_b,obs on disk?** For KiDS and SPARC, only LCDM stellar-to-halo relations are on disk: Moster 2013 (primary)
+and Behroozi 2013, as coded in PA7. They are not framework-native, and that is disclosed. For X-COP, the gas, stellar
+and hydrostatic masses are on disk.
+
+**b at the KiDS bins** (log M_b 10.22 / 10.73 / 10.96 / 11.16):
+
+| relation | bin 1 | bin 2 | bin 3 | bin 4 |
+|---|---|---|---|---|
+| Moster | 3.59 | 4.32 | 8.47 | 16.93 |
+| Behroozi | 4.42 | 4.50 | 7.91 | 22.40 |
+
+b **rises** with mass, while A1's demanded charge factor (1 + q) **falls**: 3.01 / 1.80 / 1.74 / 1.68.
+
+**(3) G11a.** KRR W1 is the registered cell, line 73.68 (canonical / alt).
+
+| arm | KRR W1 | raw K1000 D7 W1 (line 68.71) | G10a (QX8) |
+|---|---|---|---|
+| A-T (b X, law local) | 66592 / 66834 (all groups -1 dex) | 172.8 / 169.5 | PASSES (unchanged) |
+| A-P (profile x b) | 134200 / 147488 | 70.05 / 72.68 | FAILS (rms 0.419 / 0.456) |
+| B-T (C b, law local) | 358.9 / 356.1 (G3M +3.0 s, G300 -2.7 / -3.0 s) | 98.7 / 101.8 | PASSES (unchanged) |
+| B-P (profile x C b / X) | 480.3 / 509.3 | 72.2 / 76.1 | FAILS (rms 0.099 / 0.094) |
+
+- The Behroozi brackets carry no word: A-T 143603 / 143974 and B-T 673 / 676.
+- The raw cell fits a level per bin, so it absorbs most of the amplitude (its lambda falls to 0.07-0.35 in reading
+  A). The registered KRR cell does not.
+
+**(3b) SPARC.** b at Upsilon 0.5 has median 6.0 (range 2.3-71): galaxies are the most boosted, as suspected.
+- **Layout P** (the boost reaches the inner phantom): G10a breaks.
+- **Layout T** (the law stays local; the total only matters beyond x_set): G10a is unchanged, because every SPARC
+  radius lies inside the cap.
+
+**(4) Budget (FDP1).** Charge per original baryon of the turnaround region, against the share C = 5.41:
+
+| reading | KiDS bins 1-4 | SPARC max | word |
+|---|---|---|---|
+| A | 19.4 / 23.4 / 45.8 / 91.6 | 384 | **BROKEN** |
+| B | 1.76 / 2.13 / 4.17 / 8.33 | 34.9 | **BROKEN** (bin 4 and SPARC, where the LCDM halo exceeds the record's turnaround mass; D9) |
+
+**(5) X-COP.** f_b,obs(R500) runs 0.112-0.189, so b runs 0.83-1.40 (median 1.005). The proposal's claim that b tends
+to 1 holds on the median. Spread above 10 % in 6 of 12 clusters (worst ZW1215, 1.40) makes the word NOT EVALUABLE
+(D10).
+
+The boost that SHMRs give runs the wrong way with mass, and it is 2-10 times too large. Without the boost, the premise
+is rule 6 itself.
+
+Lean (`FXG11.lean`): `FXG11A3.rule6_share`, `readingA_per_region`, `readingA_broken` and `readingB_below` (standard
+axioms), plus the arm words by `decide`. `FXG11_A3_MUTATE.lean` puts A-T's canonical chi2 below the line and exits 1.
