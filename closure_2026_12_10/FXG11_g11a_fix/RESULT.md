@@ -143,3 +143,65 @@ family overshoots at beta 0.296) and G14.
 | Lean `FXG11.lean` | exit 0; beta_bounds, esd_offset_free, layout_law_local, layout_total use [propext, Classical.choice, Quot.sound]; words by `decide`, no axioms; zero sorry; peak RSS 2.40 GB |
 | Lean `FXG11_MUTATE.lean` (arm (a) canonical pass flag flipped) | exit 1 (`a_word_canonical` fails): BITES |
 | Machine | main run 625 s, peak RSS about 1.7 GB; nice 15, one thread, no network |
+
+## A1 (addendum): the own-halo ceiling, the per-bin charge the data demand, and what scales that way
+
+- **Criteria:** `AMENDMENT_A1_CRITERIA.md`, committed alone first.
+- **Code:** `fxg11_a1.py`; outputs `fxg11_a1.out` / `fxg11_a1.json`, log `run_a1.txt` (D6).
+- **Where the question came from:** a sibling session's reading of an untrusted DeepSeek check. It was re-derived here
+  on this harness.
+- **How arm (a) differs from DeepSeek FREECOLD.** FREECOLD (uncommitted, untrusted, not re-run here, none of its
+  numbers used) grades an NFW cold halo with the law off in groups. Arm (a) keeps the record's rule-6 layout (the law
+  on inside R_set) and grades a whole class of inward-only redistributions plus a bounded infall excess as a convex
+  programme.
+
+**V1: CEILING HOLDS / CEILING HOLDS.**
+- Lean `esd_le_point` (ESD <= M_tot/(pi R^2) when the projected mass is at most the total and Sigma >= 0) and
+  `esd_eq_point_iff` (equality iff all the mass is inside R and Sigma(R) = 0).
+- On the harness, beyond 1.2 r_ta the median lens's own rule-6 ESD equals the point-mass ESD of (1 + X) M_b to
+  1.3e-4 in every bin and both footings. Lean `v1_*` checks the frozen band [0.999, 1.001].
+- The stack's base component reads 1.0000 at 1.41-2.60 Mpc in bins 1-3, and 0.957 at 1.41 Mpc in bin 4 (r_ta =
+  1.41 Mpc).
+- Against X M_b alone (without the baryons) the ratio is 1.017.
+- MUTATE (point mass x 0.9): CEILING FAILS (bites).
+
+So no cold layout that keeps the region charge X can raise a lens's own ESD at R >= 1.2 r_ta. Only three things can:
+- more gravitating charge;
+- a lensing response beyond the mass;
+- a different neighbour or host accounting.
+
+Inside r_ta the ceiling does not bind. That is where arm (a)'s redistribution acts: G1M goes from +0.185 to +0.042.
+
+**V2: the extra charge the data demand.** A point-like extra charge q_b X M_b in 0.8-1.0 r_ta, per bin, q >= 0
+(the free-sign fit gives the same q):
+
+| | bin 1 | bin 2 | bin 3 | bin 4 |
+|---|---|---|---|---|
+| q_b (canonical) | 2.01 | 0.80 | 0.74 | 0.68 |
+| extra charge [M_b] | 119.6 | 47.6 | 44.0 | 40.2 |
+| (1 + q_b) | 3.01 | 1.80 | 1.74 | 1.68 |
+
+- The demand falls with mass: d log(1 + q) / d log M_b = **-0.279** on both footings (alt q 2.01 / 0.80 / 0.74 / 0.68).
+- **This alone does not pass.** chi2 167.8 / 164.4. G3M improves to +0.070, but G1M stays at +0.189 / +0.186. The
+  0.5-1.1 Mpc deficit lies inside r_ta for bins 2-4 (r_ta 1.0-1.4 Mpc), so a charge at r_ta cannot reach it.
+- G11a needs both pieces:
+  - more charge beyond r_ta, falling with mass (V2);
+  - charge moved inward inside r_ta (arm (a)).
+
+**V3: which derived quantity scales that way.**
+
+| candidate (canonical) | bin 1 | bin 2 | bin 3 | bin 4 | log-slope | word |
+|---|---|---|---|---|---|---|
+| (i) uncapped law's charge at r_ta, Mph(x_ta)/X | 2.32 | 1.88 | 1.74 | 1.61 | -0.169 | **SAME DIRECTION** |
+| (ii) x_ta = r_ta / r_M | 138 | 112 | 104 | 96 | -0.169 | DIFFERENT (value test) |
+| (iii) X (the share) | 59.49 | 59.49 | 59.49 | 59.49 | 0 | DIFFERENT |
+
+Alt (i) gives 2.55 / 2.06 / 1.91 / 1.77, also SAME DIRECTION.
+
+The one derived quantity with the demanded trend is the law's own unscaled charge at turnaround, which rule 6's cap
+replaces by X. It matches the demand within 4 % in bins 2-4 (canonical) and gives 2.32 against 3.01 in bin 1. Its
+slope is -0.17 against -0.28.
+
+This points to one forced, ungraded layout: the law unscaled out to r_ta, then flat at Mph(x_ta), not capped at X. It
+raises the region's charge above the cosmic share by 1.6-2.3 times, so it must also face G14 (and G13a). It is not
+graded here. GLX1's bare law (uncapped beyond r_ta too) scored 113.7 / 126.8.

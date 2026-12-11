@@ -79,6 +79,25 @@ theorem layout_total (Mph CR : ℝ → ℝ) (X xset xta : ℝ) (hlt : xset < xta
   field_simp
   ring
 
+/-- (A1 V1) the ESD point-mass ceiling: with the projected mass inside R at most the total, a non-negative surface
+density on the circle and R > 0, the ESD at R is at most M_tot / (pi R^2). -/
+theorem esd_le_point (Mtot Mcyl S R : ℝ) (hR : 0 < R) (hM : Mcyl ≤ Mtot) (hS : 0 ≤ S) :
+    Mcyl / (π * R ^ 2) - S ≤ Mtot / (π * R ^ 2) := by
+  have hd : 0 < π * R ^ 2 := by positivity
+  have : Mcyl / (π * R ^ 2) ≤ Mtot / (π * R ^ 2) := div_le_div_of_nonneg_right hM hd.le
+  linarith
+
+/-- equality needs both slacks to vanish: if the ESD equals the ceiling, the whole mass is inside R and Sigma(R) = 0. -/
+theorem esd_eq_point_iff (Mtot Mcyl S R : ℝ) (hR : 0 < R) (hM : Mcyl ≤ Mtot) (hS : 0 ≤ S)
+    (heq : Mcyl / (π * R ^ 2) - S = Mtot / (π * R ^ 2)) : Mcyl = Mtot ∧ S = 0 := by
+  have hd : 0 < π * R ^ 2 := by positivity
+  have h1 : Mcyl / (π * R ^ 2) ≤ Mtot / (π * R ^ 2) := div_le_div_of_nonneg_right hM hd.le
+  have hS0 : S = 0 := by linarith
+  refine ⟨?_, hS0⟩
+  rw [hS0, sub_zero] at heq
+  field_simp at heq
+  linarith
+
 end FXG11
 
 -- MUTATE: arm (a) canonical pass flag flipped to true; a_word_canonical must fail
@@ -115,8 +134,23 @@ theorem c_ls_above_line_alt_yc_1em04 : LINE_ < 113171 := by decide
 theorem c_ls_above_line_alt_yc_3em04 : LINE_ < 90983 := by decide
 theorem c_ls_above_line_alt_yc_1em03 : LINE_ < 96836 := by decide
 theorem c_word_alt : wordC [false, false, false, false, false] [false, false, false, false, false] = 0 := by decide
+-- A1 V1: own-profile ESD / point-mass ESD of (1 + X) M_b, x 1e5 (floor of max, ceil-safe floor of min at R >= 1.2 r_ta)
+theorem v1_canonical_bin1 : 100013 ≤ 100100 ∧ 99900 ≤ 100012 := by decide
+theorem v1_canonical_bin2 : 100013 ≤ 100100 ∧ 99900 ≤ 100012 := by decide
+theorem v1_canonical_bin3 : 99998 ≤ 100100 ∧ 99900 ≤ 99997 := by decide
+theorem v1_canonical_bin4 : 99998 ≤ 100100 ∧ 99900 ≤ 99997 := by decide
+-- A1 V2/V3 canonical: q per bin [2.01, 0.801, 0.74, 0.676], demand slope -0.279; Mph(x_ta)/X slope -0.1692
+theorem v3_same_sign_canonical : (-279 : Int) < 0 ∧ (-1692 : Int) < 0 := by decide
+theorem v1_alt_bin1 : 100013 ≤ 100100 ∧ 99900 ≤ 100012 := by decide
+theorem v1_alt_bin2 : 100013 ≤ 100100 ∧ 99900 ≤ 100012 := by decide
+theorem v1_alt_bin3 : 99998 ≤ 100100 ∧ 99900 ≤ 99997 := by decide
+theorem v1_alt_bin4 : 99999 ≤ 100100 ∧ 99900 ≤ 99998 := by decide
+-- A1 V2/V3 alt: q per bin [2.01, 0.802, 0.742, 0.679], demand slope -0.279; Mph(x_ta)/X slope -0.1692
+theorem v3_same_sign_alt : (-279 : Int) < 0 ∧ (-1692 : Int) < 0 := by decide
 end FXG11W
 
+#print axioms FXG11.esd_le_point
+#print axioms FXG11.esd_eq_point_iff
 #print axioms FXG11.beta_bounds
 #print axioms FXG11.esd_offset_free
 #print axioms FXG11.layout_law_local

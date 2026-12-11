@@ -20,3 +20,6 @@ None of these changes a word.
   feasible point is kept. K1 recovers a planted member to chi2 1e-27 and |du| 1e-14, and the linear and full-harness
   chi2 agree to 1e-15. The A(inf) canonical bracket (74.03 against the 73.68 line) is a near miss in a bracket that
   carries no word.
+- **D6 (A1 run).** The first A1 run was killed at 115 s by a timeout wrapper in my own shell command (exit 124), during
+  V2. Its log is kept as `run_a1_first_attempt_killed.txt`. Its V1 lines are identical to the complete rerun's
+  (`run_a1.txt`). The code was not changed between the two runs.

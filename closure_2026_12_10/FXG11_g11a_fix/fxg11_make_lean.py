@@ -30,7 +30,16 @@ def words(mut=False):
         s += [f"-- arm (c2) {f}: least-squares chi2 per y_c " + ", ".join(f"{k} {C[k]['at_eps_ls']['chi2']:.3f}" for k in keys)]
         for k in keys: s.append(f"theorem c_ls_above_line_{f}_{k.replace('=', '_').replace('-', 'm').replace('+', 'p')} : LINE_ < {mi(C[k]['at_eps_ls']['chi2'])} := by decide")
         s.append(f"theorem c_word_{f} : wordC [{', '.join(pl)}] [{', '.join(kl)}] = 0 := by decide")
-    s += ["end FXG11W", "",
+    A1 = json.load(open(os.path.join(HERE, "fxg11_a1.json")))["A1"]
+    s += ["-- A1 V1: own-profile ESD / point-mass ESD of (1 + X) M_b, x 1e5 (floor of max, ceil-safe floor of min at R >= 1.2 r_ta)"]
+    for f in ("canonical", "alt"):
+        for i, b in enumerate(A1[f"V1|{f}"]["per_bin"]):
+            r = b["ratio_1pX"]; mx = int(math.ceil(1e5 * max(r))); far = r[-b["n_far"]:]; mn = int(math.floor(1e5 * min(far)))
+            s.append(f"theorem v1_{f}_bin{i + 1} : {mx} ≤ 100100 ∧ 99900 ≤ {mn} := by decide")
+        q = A1[f"V2|{f}"]["q >= 0"]; sl = int(round(1000 * q["slope"])); v3 = A1[f"V3|{f}"]["(i) Mph(x_ta)/X"]; s3 = int(round(1e4 * v3["slope"]))
+        s.append(f"-- A1 V2/V3 {f}: q per bin {[round(x, 3) for x in q['q']]}, demand slope {q['slope']:+.3f}; Mph(x_ta)/X slope {v3['slope']:+.4f}")
+        s.append(f"theorem v3_same_sign_{f} : ({sl} : Int) < 0 ∧ ({s3} : Int) < 0 := by decide")
+    s += ["end FXG11W", "", "#print axioms FXG11.esd_le_point", "#print axioms FXG11.esd_eq_point_iff",
           "#print axioms FXG11.beta_bounds", "#print axioms FXG11.esd_offset_free", "#print axioms FXG11.layout_law_local",
           "#print axioms FXG11.layout_total", "#print axioms FXG11W.a_word_canonical", "#print axioms FXG11W.c_word_alt", ""]
     return "\n".join(s)

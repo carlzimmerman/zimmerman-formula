@@ -79,4 +79,23 @@ theorem layout_total (Mph CR : ℝ → ℝ) (X xset xta : ℝ) (hlt : xset < xta
   field_simp
   ring
 
+/-- (A1 V1) the ESD point-mass ceiling: with the projected mass inside R at most the total, a non-negative surface
+density on the circle and R > 0, the ESD at R is at most M_tot / (pi R^2). -/
+theorem esd_le_point (Mtot Mcyl S R : ℝ) (hR : 0 < R) (hM : Mcyl ≤ Mtot) (hS : 0 ≤ S) :
+    Mcyl / (π * R ^ 2) - S ≤ Mtot / (π * R ^ 2) := by
+  have hd : 0 < π * R ^ 2 := by positivity
+  have : Mcyl / (π * R ^ 2) ≤ Mtot / (π * R ^ 2) := div_le_div_of_nonneg_right hM hd.le
+  linarith
+
+/-- equality needs both slacks to vanish: if the ESD equals the ceiling, the whole mass is inside R and Sigma(R) = 0. -/
+theorem esd_eq_point_iff (Mtot Mcyl S R : ℝ) (hR : 0 < R) (hM : Mcyl ≤ Mtot) (hS : 0 ≤ S)
+    (heq : Mcyl / (π * R ^ 2) - S = Mtot / (π * R ^ 2)) : Mcyl = Mtot ∧ S = 0 := by
+  have hd : 0 < π * R ^ 2 := by positivity
+  have h1 : Mcyl / (π * R ^ 2) ≤ Mtot / (π * R ^ 2) := div_le_div_of_nonneg_right hM hd.le
+  have hS0 : S = 0 := by linarith
+  refine ⟨?_, hS0⟩
+  rw [hS0, sub_zero] at heq
+  field_simp at heq
+  linarith
+
 end FXG11
