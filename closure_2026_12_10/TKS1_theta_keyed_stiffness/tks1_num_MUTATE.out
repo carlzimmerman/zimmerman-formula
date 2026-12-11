@@ -1,0 +1,19 @@
+TKS1 numbers MUTATE. Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Background: h 0.65, Om 0.333917, flat; early rows add Or 9.9023e-05 (photons T 2.7255 K + 3.046 neutrinos). K = 4 pi G. Footings never pooled.
+MUTATE (a) m_2 = 0; (b) m_2 sign reversed; (c) flux term dropped from N1's charge law (tks1_sympy.py --mutate)
+M-a m_2 = 0: 36 rows, largest e-folds per Gyr 0.000e+00, all rate^2 < 0: True -> PASS
+M-b m_2 -> -m_2: 36 rows, largest e-folds per Gyr 0.000e+00 -> PASS
+    [canonical|1e+09] r 30 kpc lambda 1 kpc: rate^2 -1.100e-28 s^-2 (oscillation 3.310e+02 rad/Gyr)
+    [canonical|6e+10] r 30 kpc lambda 1 kpc: rate^2 -2.463e-25 s^-2 (oscillation 1.566e+04 rad/Gyr)
+    [canonical|2e+11] r 30 kpc lambda 1 kpc: rate^2 -2.293e-24 s^-2 (oscillation 4.779e+04 rad/Gyr)
+    [alt|1e+09] r 30 kpc lambda 1 kpc: rate^2 -1.109e-28 s^-2 (oscillation 3.324e+02 rad/Gyr)
+    [alt|6e+10] r 30 kpc lambda 1 kpc: rate^2 -2.597e-25 s^-2 (oscillation 1.608e+04 rad/Gyr)
+    [alt|2e+11] r 30 kpc lambda 1 kpc: rate^2 -2.372e-24 s^-2 (oscillation 4.861e+04 rad/Gyr)
+    sympy: TKS1 N1 (sympy 1.13.1) MUTATE. Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+    sympy: 1+1: L = -rho S - K rho^2/(2 m(theta_xx)) + P S_x - W(P) - Phi_x^2/(2K) - rho_b Phi, S = theta_t + theta_x^2/2 + Phi
+    sympy: EL by the jet formula EL_f = sum_alpha (-D)^alpha dL/df_alpha (theta: -d_t dL/dth_t - d_x dL/dth_x + d_xx dL/dth_xx + d_xt dL/dth_xt)
+    sympy: MUTATE (c): charge law with the flux term Z_xx dropped
+    sympy:   EL_theta - [N_t + (N v)_x]  (must be NONZERO): residual K*(-2*(rho(t, x)*Derivative(m(Derivative(theta(t, x), (x, 2))), Derivative(theta(t, x), (x, 2)))*Derivative(theta(t, x), (x, 4)) + 3*rho(t, x)
+    sympy: MUTATE c: PASS (nonzero residual; the flux is needed)
+M-c flux term dropped: tks1_sympy.py --mutate exit 0 -> PASS
+MUTATE: PASS  [wall 0.7 s]

@@ -1,0 +1,63 @@
+TKS1 N1 (sympy 1.13.1). Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+1+1: L = -rho S - K rho^2/(2 m(theta_xx)) + P S_x - W(P) - Phi_x^2/(2K) - rho_b Phi, S = theta_t + theta_x^2/2 + Phi
+EL by the jet formula EL_f = sum_alpha (-D)^alpha dL/df_alpha (theta: -d_t dL/dth_t - d_x dL/dth_x + d_xx dL/dth_xx + d_xt dL/dth_xt)
+  EL_rho = -S - K rho / m(theta_e): residual 0 -> PASS
+  EL_P = S_x - W'(P): residual 0 -> PASS
+  EL_Phi = Phi_xx/K - (rho_b + N): residual 0 -> PASS
+  EL_theta = N_t + (N v)_x + Z_xx, Z = K rho^2 m'(theta_e)/(2 m^2): residual 0 -> PASS
+  on the lock rho = -(m/K) S: Z = m'(theta_e) S^2 / (2K): residual 0 -> PASS
+  sympy euler_equations EL_rho: equals the jet formula times +1
+  sympy euler_equations EL_rho - (+1) x jet formula: residual 0 -> PASS
+  sympy euler_equations EL_P: equals the jet formula times +1
+  sympy euler_equations EL_P - (+1) x jet formula: residual 0 -> PASS
+  sympy euler_equations EL_Phi: equals the jet formula times +1
+  sympy euler_equations EL_Phi - (+1) x jet formula: residual 0 -> PASS
+  sympy euler_equations EL_theta: equals the jet formula times +1
+  sympy euler_equations EL_theta - (+1) x jet formula: residual 0 -> PASS
+  constant m = mu^2: EL_rho = -S - K rho/mu^2 (DJN1 EL_rho): residual 0 -> PASS
+  constant m: EL_theta = N_t + (N v)_x (DJN1 EL_theta): residual 0 -> PASS
+  constant m: EL_P, EL_Phi unchanged: residual 0 -> PASS
+  eom identity: d_x(v_t + v v_x) - [d_x S_x - Phi_xx] = 0 (pure kinematics): residual 0 -> PASS
+  eom on shell: W1(P)_x - K(rho_b + N) = -K(rho_b + rho) + (W1'(P) - K) P_x: residual 0 -> PASS
+3-D: theta_e = laplacian theta, P a vector, W(P1, P2, P3) arbitrary
+  3-D EL_rho = -S - K rho / m(lap theta): residual 0 -> PASS
+  3-D EL_P1 = d_x S - dW/dP1: residual 0 -> PASS
+  3-D EL_P2 = d_y S - dW/dP2: residual 0 -> PASS
+  3-D EL_P3 = d_z S - dW/dP3: residual 0 -> PASS
+  3-D EL_Phi = lap Phi / K - (rho_b + N): residual 0 -> PASS
+  3-D EL_theta = N_t + div(N grad theta + grad Z)  (flux = N v + grad Z): residual 0 -> PASS
+Linear modes. Key with m(0) = m0, m'(0) = 0, m''(0) = m2, m'''(0) = m3 (m3 must drop out).
+  (a) background EL_rho: 0 -> PASS
+  (a) background EL_P: 0 -> PASS
+  (a) background EL_Phi: 0 -> PASS
+  (a) background EL_theta: 0 -> PASS
+  (a) theta_e1,t = -K c N_1, c = m0/(k^2 + m0): residual 0 -> PASS
+  (a) EL_theta linear = N_1,t + (Nbar - l2 k^2) theta_e1  [i.e. N_1,t = -(Nbar - l2 k^2) theta_e1]: residual 0 -> PASS
+  (a) l2 = m2 Sbar^2/(2K) = K*Nbar**2*m2/(2*m0**2); signs: K c > 0; inertia Nbar - l2 k^2 < 0 above k*^2 = Nbar/l2 (m2 > 0) -> theta_e,tt = K c (Nbar - l2 k^2) theta_e: growth below k*, bounded oscillation above. m3 absent: PASS
+  (b) static held zone: v = 0, background Sbar(x), Pbar(x), Nbar(x), rhobar = -(m0/K) Sbar; general W; m'(0) = 0
+    background EL_rho: 0  (zero on the background equations)
+    background EL_P: Derivative(Sbar(x), x) - Derivative(W(Pbar(x)), Pbar(x))  (zero on the background equations)
+    background EL_Phi: (-K*(rhobar_b(x) + Derivative(Pbar(x), x)) + m0*Sbar(x) + Derivative(Sbar(x), (x, 2)))/K  (zero on the background equations)
+    background EL_theta: 0  (zero on the background equations)
+  (b) exact linear EL_P: S1_x - W''(Pbar) Q1: residual 0 -> PASS
+  (b) exact linear EL_Phi: F1_xx/K - N1: residual 0 -> PASS
+  (b) theta_e1,t - [(W''(Pbar) Q1)_x - K N1] = d_x(EL_P,1) - K EL_Phi,1 (so it holds on shell, any k): residual 0 -> PASS
+  (b) exact linear EL_rho: R1 = -(m0/K)(T1_t + F1): residual 0 -> PASS
+  (b) exact linear EL_theta: N1_t + (Nbar_x... ) = N1_t + d_x(Nbar T1_x) + d_xx(l2(x) T1_xx): residual 0 -> PASS
+    charge law N1_t = -[d_x(Nbar T1_x) + d_xx(l2 T1_xx)]; the frozen leading form is N1_t = -(Nbar - l2 k^2) theta_e1.
+    remainder (exact - leading) by power of k (each is dropped; relative order 1/(kL) or 1/(kL)^2 against l2 k^4 A):
+      k^3: -2*I*m2*(A(x)*Derivative(Sbar(x), x) + Sbar(x)*Derivative(A(x), x))*Sbar(x)*a(t)/K
+      k^2: -m2*(A(x)*Sbar(x)*Derivative(Sbar(x), (x, 2)) + A(x)*Derivative(Sbar(x), x)**2 + 3*Sbar(x)**2*Derivative(A(x), (x, 2)) + 6*Sbar(x)*Derivative(A(x), x)
+      k^1: -I*(-K*A(x)*Derivative(Pbar(x), (x, 2)) - 2*K*Derivative(A(x), x)*Derivative(Pbar(x), x) + m0*A(x)*Derivative(Sbar(x), x) + 2*m0*Sbar(x)*Derivative(A(
+      k^0: -(-2*K*Derivative(A(x), x)*Derivative(Pbar(x), (x, 2)) - 2*K*Derivative(A(x), (x, 2))*Derivative(Pbar(x), x) + 2*m0*Sbar(x)*Derivative(A(x), (x, 2)) +
+    highest power in the remainder k^3 (leading terms are k^4 l2 and k^2 Nbar): PASS (remainder down by >= 1/(kL))
+    eom: theta_e1,t = (S1 - F1)_xx = (W''(Pbar) Q1)_x - K N1 = D N1 - W'' R1 + W'''(Pbar) Pbar_x Q1, D = W'' - K
+      dropped: -W'' R1 = W'' (m0/K) S1 ~ W''^2 m0 Q1/(K i k): relative to D N1 ~ D i k Q1 is O(m0 W''^2/(K D k^2)) (stiff limit);
+      W''' Pbar_x Q1: relative O(1/(kL)) (short waves). N1 = R1 + Q1_x ~ ik Q1 (1 + O(m0/k^2)).
+    D = W''(Pbar) - K = K u(2 - u)/(1 - u)^2 > 0 for 0 < u < 1 on the law's W' = K P/(1 - K P/a0) (checked below).
+  W''(P) - K = K u (2 - u) / (1 - u)^2 at K P = a0 u: residual 0 -> PASS
+    so theta_e,tt = D N1_t = -D (Nbar - l2 k^2) theta_e: growth rate^2 = D (l2 k^2 - Nbar) > 0 above k* (m2 > 0, D > 0),
+    unbounded in k; with m2 < 0 (l2 < 0) or m2 = 0 the rate^2 = -D(Nbar + |l2| k^2) < 0: oscillation only.
+  spherical (stiff limit): q_t = -4 pi r^2 (Nbar v + d_r Z1), Z1 = l2 r^-2 d_r(r^2 v); v_t = (d acc/d q) q1
+    -> v_tt = -W2 [v + (1/Nbar) d_r(l2 r^-2 d_r(r^2 v))], W2 = (d acc/d q) 4 pi r^2 Nbar = D Nbar (the N5 operator).
+ALL N1 CHECKS: PASS (34/34)  [2.1 s]

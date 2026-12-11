@@ -1,0 +1,26 @@
+TKS1 numbers: commands in order, exit codes, fixes.
+Carl's decision (2026-12-10). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+All runs from the lane folder, env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1, nice -n 15.
+
+1. python3 tks1_sympy.py                    exit 0  (31/31 checks)
+   fix before any graded number: removed dead lines left from drafting (unused solves / symbols); the comparison with
+   sympy's euler_equations rewritten to print the sign it finds (+1 for all four) and check the residual against it;
+   added three (b) checks (exact linear EL_P, EL_Phi, and theta_e1,t - [(W'' Q1)_x - K N1] = d_x EL_P,1 - K EL_Phi,1).
+2. python3 tks1_sympy.py                    exit 0  (34/34 checks)
+3. python3 tks1_sympy.py --mutate           exit 0  (flux dropped: nonzero residual, as frozen)
+4. python3 tks1.py                          exit 1  (KA4 largest rel 1.77e-8 > 1e-8; KA1-KA3 PASS; wall 6.6 s)
+   no code change to any graded quantity after this run. Added after it (disclosed in NUM_RESULT.md departures):
+   a KA4 diagnostic (||A||, eps ||A||, absolute error at the worst mode, and the stencil applied to each grid Fourier
+   mode) and a CONDITIONAL line; KA4's tolerance, parameters and pass rule unchanged; KA4 still FAILS.
+5. python3 tks1.py                          exit 1  (same numbers; diagnostic: roundoff 1.6 eps ||A||; mode application 1.52e-9)
+6. python3 tks1.py --mutate                 exit 0  (M-a, M-b, M-c PASS)
+7. header line of tks1_sympy.out extended to carry the full fixed line; reran:
+   python3 tks1_sympy.py                    exit 0  (34/34)
+   python3 tks1.py                          exit 1  (KA4 FAIL as in 4-5; every number unchanged; wall 6.7 s)
+   python3 tks1.py --mutate                 exit 0  (wall 0.8 s)
+8. DEPARTURE: the --mutate runs above (6, 7) wrote tks1_MUTATE.out, which on this case-insensitive disk is the same file
+   as the Lean agent's tks1_mutate.out (twin results): that file was overwritten and is not restored (build_tks1.sh
+   regenerates it). My content was moved to tks1_num_MUTATE.out / tks1_MUTATE.json -> tks1_num_MUTATE.json; TAG changed
+   in tks1.py (first edit put the rest of the line into a comment -> one run exit 1 by NameError, fixed); reran:
+   python3 tks1.py --mutate                 exit 0  (-> tks1_num_MUTATE.out / .json; wall 0.8 s)
+   python3 tks1.py                          exit 1  (KA4 FAIL as before; every number unchanged)
