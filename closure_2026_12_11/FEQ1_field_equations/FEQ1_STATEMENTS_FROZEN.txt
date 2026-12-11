@@ -1,0 +1,258 @@
+import FEQ1_Defs
+
+/-!
+# FEQ1 interface: statements only (proofs `sorry`), design draft
+
+Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+
+Blocks: I (interface lemmas between the three proof parts), M (matter first variation on every P = 0 background),
+T (total), E (field equations, fundamental lemma), N (non-triviality), H (known answer 1, the stealth hole),
+F (known answer 2, flat FRW), C (link to the full-chain premises `FPC1Full.FullPremises`).
+-/
+
+noncomputable section
+namespace FEQ1
+open BHS1.A5 BHS1.A6 HIL1
+open scoped ContDiff
+
+variable {U : Set X} {Gf : Field} {tau lam : X → ℝ} {δ : BHS1.A7.Var} {Kc : Set X}
+
+/-! ## I: interface lemmas -/
+
+/-- I1 at eps = 0 the varied jet is the background jet (no hypothesis). -/
+theorem vj_zero (Gf : Field) (tau lam : X → ℝ) (δ : BHS1.A7.Var) (x : X) :
+    vj Gf tau lam δ 0 x = bj Gf tau lam x := by sorry
+
+/-- I2 off the support the varied jet is the background jet, for every eps. -/
+theorem vj_off (Gf : Field) (tau lam : X → ℝ) (hV : MVar U δ Kc) {x : X} (hx : x ∉ Kc) (ε : ℝ) :
+    vj Gf tau lam δ ε x = bj Gf tau lam x := by sorry
+
+/-- I3 on the chart the varied jet is A7's jet line through the background jet in the direction of the variation's
+jet (`BHS1.A7.jline`, `BHS1.A7.kj`): the bridge to A7's `first_var_line`. -/
+theorem vj_line (hbg : MBg U Gf tau lam) (hV : MVar U δ Kc) {x : X} (hx : x ∈ U) (ε : ℝ) :
+    vj Gf tau lam δ ε x = BHS1.A7.jline (bj Gf tau lam x) (BHS1.A7.kj δ x) ε := by sorry
+
+/-- I4 the jet's Christoffel symbols are HIL1's on the chart. -/
+theorem Gm_bj (hbg : MBg U Gf tau lam) {x : X} (hx : x ∈ U) (a b c : Fin 4) :
+    (bj Gf tau lam x).Gm a b c = GamG Gf a b c x := by sorry
+
+/-- I5 the divergence identity d_b(sqrt(-g) G^bc) = -sqrt(-g) G^ab Gamma^c_ab on every background (A6's
+`div_identity` is the hole's case). -/
+theorem div_identity_gen (hB : Background U Gf) {x : X} (hx : x ∈ U) (c : Fin 4) :
+    ∑ b, pd b (fun y => sq Gf y * Gf b c y) x = -(sq Gf x * ∑ a, ∑ b, Gf a b x * GamG Gf c a b x) := by sorry
+
+/-- I6 the pointwise first variation of the matter density at a P = 0 background: the integrand of (M) plus the
+divergence of the explicit flux `Jm`. -/
+theorem matter_density_variation (mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 : ℝ} (hW : HasDerivAt W 0 0)
+    (hF : HasDerivAt F dF0 0) (hbg : MBg U Gf tau lam) (hV : MVar U δ Kc) {x : X} (hx : x ∈ U) :
+    HasDerivAt (fun ε => Ldens mu gam K W F (vj Gf tau lam δ ε x))
+      (DmVal mu gam K W F dF0 Gf tau lam δ x + ∑ b, pd b (Jm mu gam K dF0 Gf tau δ b) x) 0 := by sorry
+
+/-- I7 the flux is C^1 with support in Kc (so its divergence integrates to zero). -/
+theorem Jm_smooth (mu gam K dF0 : ℝ) (hbg : MBg U Gf tau lam) (hV : MVar U δ Kc) (b : Fin 4) :
+    ContDiff ℝ 1 (Jm mu gam K dF0 Gf tau δ b) ∧ tsupport (Jm mu gam K dF0 Gf tau δ b) ⊆ Kc := by sorry
+
+/-- I8 the densities are continuous on the chart (needed by the fundamental lemma in E). -/
+theorem densities_continuousOn (Lam mu gam K : ℝ) (W F : ℝ → ℝ) (dF0 : ℝ) (hbg : MBg U Gf tau lam) :
+    (∀ m n, ContinuousOn (EG Lam mu gam K W F Gf tau lam m n) U) ∧ ContinuousOn (Etau mu K Gf tau) U ∧
+      ∀ c, ContinuousOn (EP gam dF0 Gf tau lam c) U := by sorry
+
+/-! ## M, T, E -/
+
+/-- **M** the matter first variation on every smooth background of the P = 0 sector. -/
+theorem matter_variation (mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 : ℝ} (hWc : Continuous W) (hFc : Continuous F)
+    (hW : HasDerivAt W 0 0) (hW0 : W 0 = 0) (hF : HasDerivAt F dF0 0) (hF0 : F 0 = 0)
+    (hbg : MBg U Gf tau lam) (hV : MVar U δ Kc) :
+    HasDerivAt (dSm mu gam K W F Gf tau lam δ) (∫ x, DmVal mu gam K W F dF0 Gf tau lam δ x) 0 := by sorry
+
+/-- **T** the total first variation (HIL1's gravity plus the matter part). -/
+theorem total_variation (Lam mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 : ℝ} (hWc : Continuous W) (hFc : Continuous F)
+    (hW : HasDerivAt W 0 0) (hW0 : W 0 = 0) (hF : HasDerivAt F dF0 0) (hF0 : F 0 = 0)
+    (hbg : MBg U Gf tau lam) (hV : MVar U δ Kc) :
+    HasDerivAt (dStot Lam mu gam K W F Gf tau lam δ) (∫ x, DVal Lam mu gam K W F dF0 Gf tau lam δ x) 0 := by sorry
+
+/-- E0 the metric density is symmetric on the chart. -/
+theorem EG_symm (Lam mu gam K : ℝ) (W F : ℝ → ℝ) (hbg : MBg U Gf tau lam) {x : X} (hx : x ∈ U) (m n : Fin 4) :
+    EG Lam mu gam K W F Gf tau lam m n x = EG Lam mu gam K W F Gf tau lam n m x := by sorry
+
+/-- **E** the field equations: the total first variation vanishes for every admissible variation iff, at every
+point of the chart, the symmetrised metric density, the clock density and the P density vanish. -/
+theorem field_equations (Lam mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 : ℝ} (hWc : Continuous W) (hFc : Continuous F)
+    (hW : HasDerivAt W 0 0) (hW0 : W 0 = 0) (hF : HasDerivAt F dF0 0) (hF0 : F 0 = 0)
+    (hbg : MBg U Gf tau lam) :
+    (∀ (δ : BHS1.A7.Var) (Kc : Set X), MVar U δ Kc → HasDerivAt (dStot Lam mu gam K W F Gf tau lam δ) 0 0) ↔
+      ∀ x ∈ U, (∀ m n, EG Lam mu gam K W F Gf tau lam m n x + EG Lam mu gam K W F Gf tau lam n m x = 0) ∧
+        Etau mu K Gf tau x = 0 ∧ ∀ c, EP gam dF0 Gf tau lam c x = 0 := by sorry
+
+/-! ## N: non-triviality -/
+
+/-- N1 the class `MVar` holds, at every point of every open chart domain, a variation non-zero in every field. -/
+theorem mvar_nontrivial (hU : IsOpen U) {x0 : X} (hx0 : x0 ∈ U) :
+    ∃ (δ : BHS1.A7.Var) (Kc : Set X), MVar U δ Kc ∧ δ.G 0 0 x0 ≠ 0 ∧ δ.T x0 ≠ 0 ∧ (∀ c, δ.P c x0 ≠ 0) ∧
+      δ.lam x0 ≠ 0 := by sorry
+
+/-- the flat background with a clock running at twice the coordinate rate (Q = 2). -/
+def tau2 : X → ℝ := fun x => 2 * x 0
+
+/-- N2 the value of T is not zero for some background and variation: flat space, Lam = 0, Q = 2 (not a solution),
+mu != 0, K != 0. -/
+theorem total_value_ne_zero (mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 : ℝ} (hmu : mu ≠ 0) (hK : K ≠ 0)
+    (hWc : Continuous W) (hFc : Continuous F) (hW : HasDerivAt W 0 0) (hW0 : W 0 = 0) (hF : HasDerivAt F dF0 0)
+    (hF0 : F 0 = 0) :
+    MBg Set.univ etaF tau2 lam0 ∧ ∃ (δ : BHS1.A7.Var) (Kc : Set X), MVar Set.univ δ Kc ∧
+      ∃ d : ℝ, d ≠ 0 ∧ HasDerivAt (dStot 0 mu gam K W F etaF tau2 lam0 δ) d 0 := by sorry
+
+/-! ## H: known answer 1, the stealth hole -/
+
+section hole
+variable {s M Lam : ℝ}
+
+/-- H0 the hole's background jet is A6's `j0`. -/
+theorem bj_hole (x : X) : bj (giS s M Lam) Tc lam0 x = j0 (vS s M Lam) x := by sorry
+
+/-- H1 the hole is an admissible P = 0 background on `D6 (US M Lam)`. -/
+theorem hole_background : MBg (D6 (US M Lam)) (giS s M Lam) Tc lam0 := by sorry
+
+/-- H2 A7s' smooth class with symmetric metric part is `MVar` on the hole's chart. -/
+theorem mvar_of_varOKs (hok : HIL1.A7s.VarOKs M Lam δ Kc) (hsym : ∀ a b x, δ.G a b x = δ.G b a x) :
+    MVar (D6 (US M Lam)) δ Kc := by sorry
+
+/-- H3 with W(0) = F(0) = 0 the hole's matter action difference is A7's integral of `Phi`. -/
+theorem dSm_hole (mu gam K : ℝ) {W F : ℝ → ℝ} (hW0 : W 0 = 0) (hF0 : F 0 = 0) (hV : MVar (D6 (US M Lam)) δ Kc)
+    (ε : ℝ) : dSm mu gam K W F (giS s M Lam) Tc lam0 δ ε = ∫ x, BHS1.A7.Phi mu gam K W F (vS s M Lam) δ (ε, x) := by
+  sorry
+
+/-- H4 at the hole (s^2 = 1, W(0) = F(0) = 0) the three densities vanish on the chart. -/
+theorem hole_densities_zero (hs : s ^ 2 = 1) (mu gam K : ℝ) {W F : ℝ → ℝ} (dF0 : ℝ) (hW0 : W 0 = 0) (hF0 : F 0 = 0)
+    {x : X} (hx : x ∈ D6 (US M Lam)) :
+    (∀ m n, EG Lam mu gam K W F (giS s M Lam) Tc lam0 m n x = 0) ∧ Etau mu K (giS s M Lam) Tc x = 0 ∧
+      ∀ c, EP gam dF0 (giS s M Lam) Tc lam0 c x = 0 := by sorry
+
+/-- H5 (T) at the hole reproduces `HIL1.total_action_stationary` (same hypotheses, same conclusion; to be proved
+from `total_variation`, `hole_densities_zero`, `dSm_hole`, `mvar_of_varOKs`, not from the HIL1 theorem). -/
+theorem hole_total_stationary (hs : s ^ 2 = 1) (mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 : ℝ} (hWc : Continuous W)
+    (hFc : Continuous F) (hW : HasDerivAt W 0 0) (hW0 : W 0 = 0) (hF : HasDerivAt F dF0 0) (hF0 : F 0 = 0)
+    (hok : HIL1.A7s.VarOKs M Lam δ Kc) (hsym : ∀ a b x, δ.G a b x = δ.G b a x) :
+    HasDerivAt (fun ε => dS Lam K (giS s M Lam) δ.G ε + ∫ x, BHS1.A7.Phi mu gam K W F (vS s M Lam) δ (ε, x)) 0 0 := by
+  sorry
+
+end hole
+
+/-! ## F: known answer 2, flat FRW -/
+
+section frw
+variable {I : Set ℝ} {a τ : ℝ → ℝ}
+
+/-- F1 flat FRW with a homogeneous clock and lambda = 0 is an admissible P = 0 background on the slab. -/
+theorem frw_background (hD : FRWData I a τ) : MBg (frwU I) (frwG a) (frwTau τ) lam0 := by sorry
+
+/-- F2a the lowered metric is the record's `ELV1.FRW.gT`, and sqrt(-g) = a^3. -/
+theorem frw_low_sq (hD : FRWData I a τ) {x : X} (hx : x ∈ frwU I) :
+    (∀ m n, low (frwG a) m n x = ELV1.FRW.gT a (x 0) m n) ∧ sq (frwG a) x = a (x 0) ^ 3 := by sorry
+
+/-- F2b closed form of HIL1's G_mn + Lam g_mn on flat FRW (indices down):
+tt 3 H^2 - Lam, ii -(2 a a'' + a'^2) + Lam a^2, off-diagonal 0. -/
+theorem frw_EinG (hD : FRWData I a τ) (Lam : ℝ) {x : X} (hx : x ∈ frwU I) (m n : Fin 4) :
+    EinG (frwG a) Lam m n x =
+      if m = n then
+        (if m = 0 then 3 * (deriv a (x 0) / a (x 0)) ^ 2 - Lam
+          else -(2 * a (x 0) * deriv (deriv a) (x 0) + deriv a (x 0) ^ 2) + Lam * a (x 0) ^ 2)
+      else 0 := by sorry
+
+/-- F2c the record's `ELV1.FRW.Gup` (both indices up, no Lambda term) is HIL1's `EinG` at Lam = 0 raised with
+`ELV1.FRW.giT`, at every point of the slab (local in t: ELV1's `einstein` assumes a > 0 and derivatives on all of R). -/
+theorem frw_Gup (hD : FRWData I a τ) {x : X} (hx : x ∈ frwU I) (μ ν : Fin 4) :
+    ELV1.FRW.Gup a x μ ν =
+      ∑ α, ∑ β, ELV1.FRW.giT a (x 0) μ α * ELV1.FRW.giT a (x 0) ν β * EinG (frwG a) 0 α β x := by sorry
+
+/-- F3a the matter stress coefficient on FRW (Q = tau'). -/
+theorem frw_Tm (hD : FRWData I a τ) (mu gam K : ℝ) (W F : ℝ → ℝ) {x : X} (hx : x ∈ frwU I) (m n : Fin 4) :
+    TmF mu gam K W F (frwG a) (frwTau τ) lam0 m n x =
+      if m = n then
+        (if m = 0 then -(mu ^ 2 * (deriv τ (x 0) - 1) * deriv τ (x 0) / (2 * K)) +
+            (1 / 2) * (mu ^ 2 * (deriv τ (x 0) - 1) ^ 2 / (2 * K) - W 0 - gam * F 0)
+          else -(1 / 2) * a (x 0) ^ 2 * (mu ^ 2 * (deriv τ (x 0) - 1) ^ 2 / (2 * K) - W 0 - gam * F 0))
+      else 0 := by sorry
+
+/-- F3b the clock density on FRW: E_tau = -d/dt( (mu^2/K) a^3 (tau' - 1) ). -/
+theorem frw_Etau (hD : FRWData I a τ) (mu K : ℝ) {x : X} (hx : x ∈ frwU I) :
+    Etau mu K (frwG a) (frwTau τ) x = -deriv (fun s => mu ^ 2 / K * a s ^ 3 * (deriv τ s - 1)) (x 0) := by sorry
+
+/-- F3c the P density vanishes on FRW (comoving clock in free fall, lambda = 0). -/
+theorem frw_EP (hD : FRWData I a τ) (gam dF0 : ℝ) {x : X} (hx : x ∈ frwU I) (c : Fin 4) :
+    EP gam dF0 (frwG a) (frwTau τ) lam0 c x = 0 := by sorry
+
+/-- F3d (link to the reduced action) the clock density is FPC1 A10's reduced Euler-Lagrange expression with the
+record's f = mu^2 (Q - 1)^2/(2K) (`FPC1A10.fq`). -/
+theorem frw_Etau_reduced (hD : FRWData I a τ) (mu K : ℝ) {x : X} (hx : x ∈ frwU I) :
+    Etau mu K (frwG a) (frwTau τ) x = FPC1A10.ELtau (FPC1A10.Lred (FPC1A10.fq mu K)) a τ (x 0) := by sorry
+
+/-- F3e (link to the reduced action) with W(0) = F(0) = 0: -2 Tm_00 is A10's energy density and -2 Tm_ii / a^2 its
+pressure. -/
+theorem frw_eps_p (hD : FRWData I a τ) (mu gam K : ℝ) {W F : ℝ → ℝ} (hW0 : W 0 = 0) (hF0 : F 0 = 0)
+    {x : X} (hx : x ∈ frwU I) :
+    -2 * TmF mu gam K W F (frwG a) (frwTau τ) lam0 0 0 x = FPC1A10.epsF (FPC1A10.fq mu K) a τ (x 0) ∧
+      ∀ i : Fin 4, i ≠ 0 →
+        -2 * TmF mu gam K W F (frwG a) (frwTau τ) lam0 i i x / a (x 0) ^ 2 =
+          FPC1A10.pF (FPC1A10.fq mu K) a τ (x 0) := by sorry
+
+/-- **F4** flat FRW with a homogeneous clock is a stationary point of the total action for every admissible
+variation iff, at every t in I: the first Friedmann equation with the clock's energy, the second (acceleration)
+equation with the clock's pressure, and the clock equation. -/
+theorem frw_field_equations (hD : FRWData I a τ) (Lam mu gam K : ℝ) (hK : K ≠ 0) {W F : ℝ → ℝ} {dF0 : ℝ}
+    (hWc : Continuous W) (hFc : Continuous F) (hW : HasDerivAt W 0 0) (hW0 : W 0 = 0) (hF : HasDerivAt F dF0 0)
+    (hF0 : F 0 = 0) :
+    (∀ (δ : BHS1.A7.Var) (Kc : Set X), MVar (frwU I) δ Kc →
+        HasDerivAt (dStot Lam mu gam K W F (frwG a) (frwTau τ) lam0 δ) 0 0) ↔
+      ∀ t ∈ I, 3 * (deriv a t / a t) ^ 2 = Lam + mu ^ 2 * (deriv τ t ^ 2 - 1) ∧
+        2 * a t * deriv (deriv a) t + deriv a t ^ 2 = Lam * a t ^ 2 - mu ^ 2 * a t ^ 2 * (deriv τ t - 1) ^ 2 ∧
+        deriv (fun s => mu ^ 2 / K * a s ^ 3 * (deriv τ s - 1)) t = 0 := by sorry
+
+end frw
+
+/-! ## C: link to the full-chain premises -/
+
+/-- the clock's stiff remainder K (X B0)^2/(2 mu^2 a^6) of `FPC1Full.ClockFRWHolds` (density = pressure). -/
+def stiff (Pr : FPC1Full.FullPremises) (t : ℝ) : ℝ :=
+  4 * Real.pi * Pr.G * (Pr.X * Pr.B0) ^ 2 / (2 * Pr.μc ^ 2 * Pr.a t ^ 6)
+
+/-- **C** on the premises' background (made smooth), with mu = mu_c and K = 4 pi G: the premises' scale factor and
+clock form FRW data; the clock equation of (A) holds exactly (`clock_eq`); the metric equation of (A),
+E_mn := G_mn + Lam g_mn + 4K Tm_mn, is NOT zero: its tt part equals 8 pi G (baryon density) - 8 pi G (stiff
+remainder) + (8 pi G rho_L - Lam), its ii part a^2 (Lam - 8 pi G rho_L) - 8 pi G a^2 (stiff remainder), its
+off-diagonal parts 0. So `efe` = (A)'s metric equation + baryon dust - the stiff remainder, with Lam = 8 pi G rho_L. -/
+theorem premise_link (Pr : FPC1Full.FullPremises) (ha : ContDiffOn ℝ ∞ Pr.a Pr.I)
+    (hτ : ContDiffOn ℝ ∞ Pr.tau Pr.I) (Lam gam : ℝ) {W F : ℝ → ℝ} (hW0 : W 0 = 0) (hF0 : F 0 = 0) :
+    FRWData Pr.I Pr.a Pr.tau ∧
+    ∀ x ∈ frwU Pr.I,
+      Etau Pr.μc (4 * Real.pi * Pr.G) (frwG Pr.a) (frwTau Pr.tau) x = 0 ∧
+      EinG (frwG Pr.a) Lam 0 0 x +
+          4 * (4 * Real.pi * Pr.G) * TmF Pr.μc gam (4 * Real.pi * Pr.G) W F (frwG Pr.a) (frwTau Pr.tau) lam0 0 0 x =
+        8 * Real.pi * Pr.G * Pr.nb (x 0) - 8 * Real.pi * Pr.G * stiff Pr (x 0) +
+          (8 * Real.pi * Pr.G * Pr.ρL (x 0) - Lam) ∧
+      (∀ i : Fin 4, i ≠ 0 →
+        EinG (frwG Pr.a) Lam i i x +
+            4 * (4 * Real.pi * Pr.G) * TmF Pr.μc gam (4 * Real.pi * Pr.G) W F (frwG Pr.a) (frwTau Pr.tau) lam0 i i x =
+          Pr.a (x 0) ^ 2 * (Lam - 8 * Real.pi * Pr.G * Pr.ρL (x 0)) -
+            8 * Real.pi * Pr.G * Pr.a (x 0) ^ 2 * stiff Pr (x 0)) ∧
+      (∀ m n : Fin 4, m ≠ n →
+        EinG (frwG Pr.a) Lam m n x +
+            4 * (4 * Real.pi * Pr.G) * TmF Pr.μc gam (4 * Real.pi * Pr.G) W F (frwG Pr.a) (frwTau Pr.tau) lam0 m n x
+          = 0) := by sorry
+
+/-- C1 the premise structure's own witness meets the extra smoothness hypotheses of `premise_link`. -/
+theorem premise_witness_smooth (SP : FPC1FS.StaticPremises) {ρ m μ : ℝ} (hρ : 0 < ρ) (hm : 0 < m) (hμ : 0 < μ) :
+    ContDiffOn ℝ ∞ (FPC1Full.fullWitness SP hρ hm hμ).a (FPC1Full.fullWitness SP hρ hm hμ).I ∧
+      ContDiffOn ℝ ∞ (FPC1Full.fullWitness SP hρ hm hμ).tau (FPC1Full.fullWitness SP hρ hm hμ).I := by sorry
+
+/-- C2 on that witness, with Lam = 8 pi G rho (its constant rho_L), the tt part of (A)'s metric equation is not zero
+at some point of the slab: the premise background is not a stationary point of (A) (A has no baryons). -/
+theorem premise_witness_not_A (SP : FPC1FS.StaticPremises) {ρ m μ : ℝ} (hρ : 0 < ρ) (hm : 0 < m) (hμ : 0 < μ)
+    (gam : ℝ) {W F : ℝ → ℝ} (hW0 : W 0 = 0) (hF0 : F 0 = 0) :
+    ∃ x ∈ frwU (FPC1Full.fullWitness SP hρ hm hμ).I,
+      EinG (frwG (FPC1Full.fullWitness SP hρ hm hμ).a) (8 * Real.pi * SP.G * ρ) 0 0 x +
+          4 * (4 * Real.pi * SP.G) * TmF μ gam (4 * Real.pi * SP.G) W F (frwG (FPC1Full.fullWitness SP hρ hm hμ).a)
+            (frwTau (FPC1Full.fullWitness SP hρ hm hμ).tau) lam0 0 0 x ≠ 0 := by sorry
+
+end FEQ1
+end

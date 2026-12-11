@@ -1,0 +1,13 @@
+# FEQ1. Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+# Each twin must FAIL to compile: non-zero exit and an error inside the twin file (not an import error).
+twin FEQ1_T1 exit 1 -> FAILS AS REQUIRED :: closure_2026_12_11/FEQ1_field_equations/twins/FEQ1_T1.lean:14:2: error: Type mismatch
+twin FEQ1_T2 exit 1 -> FAILS AS REQUIRED :: closure_2026_12_11/FEQ1_field_equations/twins/FEQ1_T2.lean:7:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+twin FEQ1_T3 exit 1 -> FAILS AS REQUIRED :: closure_2026_12_11/FEQ1_field_equations/twins/FEQ1_T3.lean:16:2: error: Type mismatch
+twin FEQ1_T4 exit 1 -> FAILS AS REQUIRED :: closure_2026_12_11/FEQ1_field_equations/twins/FEQ1_T4.lean:10:19: error: Application type mismatch: The argument
+# twins failing as required: 4/4
+# Each control (the twin with its mutation undone) must COMPILE: exit 0 and no error.
+control FEQ1_T1_control exit 0 -> COMPILES AS REQUIRED
+control FEQ1_T2_control exit 0 -> COMPILES AS REQUIRED
+control FEQ1_T3_control exit 0 -> COMPILES AS REQUIRED
+control FEQ1_T4_control exit 0 -> COMPILES AS REQUIRED
+# controls compiling as required: 4/4
