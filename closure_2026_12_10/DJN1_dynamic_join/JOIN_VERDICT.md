@@ -84,3 +84,24 @@ JOINT_CLOSURE_STATEMENT.md:14-18): a term nobody has written is outside it.
 - Smooth clocks only. Nothing is said past the first fold of the clock, and no forming galaxy is evolved.
 - N >= 0 in the supply bound is a hypothesis. The closures cited in the table keep their own conditions.
 - kappa = 1/2, 5.41 and L* stay FITTED; rule 6 stays an input; no gate word changes.
+
+## Addendum (2026-12-10, later): the cited closure of a clock-time stiffness does not hold; see lane CTS1
+
+Append-only. Nothing above is rewritten, and no DJN1 theorem is affected.
+
+- This file (lines 47-49 and the table row "a stiffness of clock time") CITED the record's closure of time-only
+  switches (SLR1 REQUIREMENTS.md:56; census_A.md:23 against :24) and did not re-grade it. Lane
+  `closure_2026_12_10/CTS1_clock_time_stiffness_regrade/` re-graded it.
+- The cited reason does not stand: it was graded on a lensing kernel the record corrected on 2026-11-07 (on the
+  standing kernel census row R11 no longer contradicts R12, as GL3 had already recorded), and with a single-fluid
+  pressure term that is not the growth law of this lane's own equations (CTS1.lean: `helmholtz_m`, `shares`,
+  `growth_root`).
+- CTS1's words: SPLIT GROWTH LAW PROVED; SHEET ROW R11 STALE ON THE STANDING KERNEL; LATE WINDOW, CAPPED HOST SET:
+  OPEN (linear response; X-COP unchanged), [0.912, 1.00] / [0.759, 0.765] per Mpc; LATE WINDOW, UNCAPPED HOST BOUND:
+  EMPTY BY ROWS.
+- So the table above should read, for that row: "a time-only switch (PROVED on held zones); NOT closed by growth or
+  lensing at linear response; open only on the capped host model, with a fitted history; nothing nonlinear
+  evolved". The sentence that no untested entry of the lead's list is left was too strong: this entry is a
+  candidate at the lowest tier, not a closed one.
+- Unchanged: the join itself is a keep-out (the lock holds for any motion and for any m(theta)); rule 6 stays an
+  input; kappa = 1/2, 5.41 and L* stay FITTED; no gate word changes.
