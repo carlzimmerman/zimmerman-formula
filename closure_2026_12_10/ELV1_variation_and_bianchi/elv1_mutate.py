@@ -15,6 +15,9 @@ For each twin, the theorem block is copied verbatim from the library, renamed, a
   M-d (addendum A2): Jv_hasFDerivAt_zero (form B's flux has derivative 0 at v = 0) with the Newtonian flux
        v -> v (mu = 1) in place of form B's.
   M-e (addendum A2): ibpU with the hypothesis tsupport eta inside U dropped from the test class.
+  M-h (addendum A3): hardy_eps with the Hardy constant 1/4 replaced by 1/2 (4 -> 2).
+  M-En (addendum A3): energy_conserved with the wave equation's sign flipped (K psi_tt = -div(G grad psi)).
+  M-M (addendum A3): morawetz_neon_bulk with Neon's b = 1/(r+R) replaced by 2/(r+R).
 """
 import os
 import re
@@ -80,6 +83,33 @@ TWINS = [
         footer="\nend ELV1.D3\n",
         old="(hη : IsTestU U η)",
         new="(hη : ContDiff ℝ 1 η ∧ HasCompactSupport η)",
+    ),
+    dict(
+        tag="M-h",
+        path="ELV1/Hardy3.lean",
+        name="hardy_eps",
+        header="import ELV1.Morawetz4\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\n",
+        footer="\nend ELV1.D3\n",
+        old="∫ x, ψ x ^ 2 / (sq3 x + ε) ≤ 4 * ∫ x, gsq ψ x",
+        new="∫ x, ψ x ^ 2 / (sq3 x + ε) ≤ 2 * ∫ x, gsq ψ x",
+    ),
+    dict(
+        tag="M-En",
+        path="ELV1/Energy4.lean",
+        name="energy_conserved",
+        header="import ELV1.Morawetz4\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\n",
+        footer="\nend ELV1.D3\n",
+        old="K z * pdi (pdi ψ 0) 0 z = ∑ j : Fin 3, pdi (gflux G ψ j) j.succ z",
+        new="K z * pdi (pdi ψ 0) 0 z = -∑ j : Fin 3, pdi (gflux G ψ j) j.succ z",
+    ),
+    dict(
+        tag="M-M",
+        path="ELV1/Morawetz4.lean",
+        name="morawetz_neon_bulk",
+        header="import ELV1.Morawetz4\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\n",
+        footer="\nend ELV1.D3\n",
+        old="≤ bulk A B (aN R) (bN R) ψ x",
+        new="≤ bulk A B (aN R) (fun y => 2 * bN R y) ψ x",
     ),
 ]
 

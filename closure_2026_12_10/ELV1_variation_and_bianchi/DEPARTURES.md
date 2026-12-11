@@ -70,3 +70,22 @@
   whole-space integration by parts, one coordinate at a time. It needs J differentiable only on tsupport eta, so the
   generic theorem asks for J to be C^1 on an open V containing U. The first variation (`first_variationK`) is stated
   for U measurable inside a compact K. It is used with K = closure U, which is where rho must be continuous.
+
+## Addendum A3 (gapless health on R^3)
+
+- **D18 (lane number).** The request named this lane "ELV1 A1". A1 and A2 already exist in this folder, so it is
+  filed as A3, and its files carry `_a3` / `A3` (patch 4).
+- **D19 (Hardy route).** Neon's text expands |grad psi + x psi/(2|x|^2)|^2 with the singular field x/|x|^2. Lean uses
+  the regularised field x/(|x|^2 + eps), which is smooth, so ELV1 A2's `ibpU` applies. It then lets eps -> 0 by
+  Fatou. The result is stated as a lintegral (`hardy3`), which also shows that psi^2/|x|^2 has a finite integral.
+  The Bochner-integrable form is not stated separately.
+- **D20 (energy hypotheses).** The solution is C^2 on R^4. K and G are C^1 on R^4 with zero time partials
+  everywhere, and G is symmetric. The spatial support of psi is compact and locally uniform in t (one compact set
+  for each unit time window); finite propagation speed, which would supply this, is not proved. The wave equation is
+  stated pointwise in divergence form.
+- **D21 (Morawetz scope).** M1 is proved pointwise, at any point where psi is C^2, a is C^1 and b is C^2. Neon's b
+  is not C^2 at x = 0, so M2 holds at every x != 0. The integration step M3 is a named Prop, as the criteria allowed.
+  M covers the isotropic constant medium; the uniaxial uniform host is left OPEN rather than handled by an unproved
+  change of variables.
+- **D22 (twin file names).** On the case-insensitive disk, the twin tagged M-E wrote `elv1_me_*.lean` over A2's M-e
+  files. It was renamed M-En (`elv1_men_*`), and all twins were re-run, so the M-e files on disk are A2's again.
