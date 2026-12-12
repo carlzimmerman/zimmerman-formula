@@ -1,5 +1,11 @@
 # ELV1 addendum A4 — RESULT: S14b's R^3 leftovers (Morawetz integration, galaxy weighted Hardy)
 
+> **CORRECTION (A5, 2026-12-11).** NVA1 (origin ec31830188) proved that the class of A3's Prop `MorawetzIntegration`
+> (one compact for all t) holds only psi = 0 for A, B > 0. Item 1's word MORAWETZ PROVED (Minkowski) is
+> **WITHDRAWN** and replaced by **PROVED ON A DEGENERATE CLASS (NVA1)**. The integration step is restated on the window
+> class and proved there, with a non-zero witness, in `RESULT_A5.md`: MORAWETZ PROVED (Minkowski, window class,
+> WITNESSED). Items 2 and 3 are unchanged. The text below is kept as written.
+
 Criteria: `FROZEN_CRITERIA_A4.md` (committed alone before any A4 Lean, script or build). Carl's decision
 (2026-12-11). Information only: this adopts nothing and changes no gate word. kappa = 1/2, 5.41 and L* stay FITTED.
 

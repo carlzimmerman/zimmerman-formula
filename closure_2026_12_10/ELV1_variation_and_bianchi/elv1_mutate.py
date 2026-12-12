@@ -23,6 +23,8 @@ For each twin, the theorem block is copied verbatim from the library, renamed, a
   M-Hf (addendum A4): hardy_field with -Q dropped from the left side.
   M-Ng (addendum A4): capacity_zero with W <= C0/|x| weakened to W <= C0 (false for W = 1).
   M-Id (addendum A4): morawetz_identity_G with the factor 1/2 on the (d_k G) term replaced by 1.
+  M-W1 (addendum A5): morawetzW_bound with the support window (-1, T+1) shrunk to the closed [0, T].
+  M-W2 (addendum A5): contDiff_psiW for the witness without the time cutoff chi (G(ct + r)/r alone).
 """
 import os
 import re
@@ -160,6 +162,24 @@ TWINS = [
         footer="\nend ELV1.D3\n",
         old="+ bulkG A a b G ψ x := by",
         new="+ bulkG A a b G ψ x - (1 / 2) * ∑ k : Fin 3, a k x * ∑ i : Fin 3, ∑ j : Fin 3,\n        pdi (G i j) k.succ x * pdi ψ i.succ x * pdi ψ j.succ x := by",
+    ),
+    dict(
+        tag="M-W1",
+        path="ELV1/Window6.lean",
+        name="morawetzW_bound",
+        header="import ELV1.Witness6\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\n",
+        footer="\nend ELV1.D3\n",
+        old="(hsupp : ∃ Ks : Set (Fin 3 → ℝ), IsCompact Ks ∧ ∀ t ∈ Ioo (-1) (T + 1), ∀ y, y ∉ Ks → ψ (emb t y) = 0)",
+        new="(hsupp : ∃ Ks : Set (Fin 3 → ℝ), IsCompact Ks ∧ ∀ t ∈ Icc 0 T, ∀ y, y ∉ Ks → ψ (emb t y) = 0)",
+    ),
+    dict(
+        tag="M-W2",
+        path="ELV1/Witness6.lean",
+        name="contDiff_psiW",
+        header="import ELV1.Witness6\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\n",
+        footer="\nend ELV1.D3\n",
+        old="ContDiff ℝ 2 (psiW c) := by",
+        new="ContDiff ℝ 2 (fW c) := by",
     ),
 ]
 

@@ -112,3 +112,19 @@
   (M-I1 at a rewrite, M-I2 and M-Hf at the last step, M-Ng at an application, M-Id with unsolved goals); this shows
   the proof does not carry the mutated statement, not that the mutated statement is false. M-Ng's mutant statement
   is false (W = 1: the unit ball has positive Newtonian capacity), but that is not proved in Lean.
+
+## Addendum A5 (Morawetz integration on a class with content)
+
+- **D29 (record correction).** A4's item-1 word is withdrawn, as frozen in the A5 criteria, because NVA1 proved
+  A3's class is {0}. A3's Prop and A4's theorem stay in the library unchanged, so the history and NVA1's proof still
+  build; the record cites `morawetzIntegrationW_proved` from now on.
+- **D30 (window shape).** The window is the open interval (-1, T+1). The slice calculus needs an open set around
+  [0, T]; the margin 1 matches A3's unit time windows. The wave equation is asked only in the window. The theorem
+  `morawetzW_bound` carries the explicit constant, and the Prop is its existential form.
+- **D31 (time integrand).** In the Fatou step the time integrand is the slice integral over Ks, which is continuous
+  for every t and equals the full slice integral inside the window. This avoids a measurability argument for the
+  full integral outside the window.
+- **D32 (witness).** The witness is at T = 0 for every A, B > 0, with G(u) = phi(u - 3c),
+  phi(v) = S(v) S(1 - v), chi(t) = 1 - S(t - 1) and S = `Real.smoothTransition`. Its energy is shown positive at a
+  point where phi' > 0, found by the mean value theorem on [0, 1/2]. The radial Laplacian is computed from Smooth5's
+  lemmas at eps = 0 off the axis (r > 0); on r < c the wave vanishes identically.
