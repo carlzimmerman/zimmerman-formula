@@ -1,0 +1,730 @@
+\documentclass[11pt]{article}
+% FCN2 note: version 2 of the FCN1 note. Every number and record word is a macro read from git at the pin by
+% FCN2_sources.py. kappa = 1/2 FITTED, 5.41 FITTED, L* FITTED. Footings never pooled. Adopts nothing; changes no gate word.
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\input{FCN2_facts_macros.tex}
+\hypersetup{pdftitle={A Machine-Checked Conditional Chain for a Dark-Energy-Scaled Acceleration Law, and the One-Stiffness Problem It Leaves Open},
+  pdfauthor={\csname fact@creator\endcsname}}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\stag}[1]{\textsf{\small #1}}
+% lane EGR1: its row and sentence appear only when its VERDICT.md is at the pin (flag set by FCN2_sources.py)
+\ifnum\factEGR=1
+\newcommand{\egrrow}{EGR1 & \fact{egr_key} & lane: \fact{egr_word}; constant coefficient: \fact{egr_const};
+law-keyed coefficient: \fact{egr_lawkey} & \texttt{\fact{c_egr}} & \fact{egr_limit} \\}
+\else
+\newcommand{\egrrow}{}
+\fi
+\title{A Machine-Checked Conditional Chain for a Dark-Energy-Scaled Acceleration Law, and the One-Stiffness Problem It Leaves Open}
+\author{\fact{creator}\\ \small \fact{affil}}
+\date{\vspace{-6pt}December 2026, version 2 (research note; no new observations)\vspace{-10pt}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+``Form B'' is an acceleration law of the MOND family (Famaey \& McGaugh 2012) whose scale is tied to the dark-energy
+density, $a_0=\kappa c\sqrt{G\rho_{\rm DE}}$. This note reports the assembled chain: one Lean theorem, \lean{full\_chain}, which says that from \fact{n_fields} listed premises
+\fact{n_concl} conclusions follow, from the expanding background with matter to the law, a Jeans relation and the
+seam between the cosmic background and the zones where the law acts. Beyond these fields, rule~6 (zero cold stiffness
+where the law acts) is written into the static action by definition, rule~5 is the hypothesis of one conjunct, and the
+law follows in spherical symmetry; cited, not proved in the chain, are the three reductions of the covariant action,
+the identification of the Jeans step's weak-field carrier Lagrangian with the $1+1$ reduction, and the screen's kernel
+(computer algebra); the Jeans step assumes the uniform background charge subtracted. It is a closed implication from
+listed premises, not a derivation of those premises. It leaves one problem open by construction: the background needs
+a positive stiffness of the cold term and the law needs zero stiffness where it acts, and on a held clock one constant
+cannot do both. We state that equation and list, in each lane's own words, the mechanism lanes of 2026-12-10 that
+tried to resolve it.
+This version corrects version~1 (doi:\fact{v1_doi}): a sentence-by-sentence check against the Lean (lane PNF1) found
+prose stronger than the Lean on the Jeans step, the screen's kernel, the independence models, the vacuum density and
+the hole's chart, and lane PNC1 found that the static and seam conjuncts take their background from an all-time class
+that holds no universe with matter; those sentences now say what the Lean says. It also re-reads the record at a
+later pin: later lanes' results on the Einstein premise, the static reduction and the black hole are added where they
+bear on a corrected sentence and listed in their own section with ids and words, and the record values that read
+differently at the new pin are printed beside version~1's.
+The later lanes' theorems on the whole action are stated for potentials continuous on the whole real line; the law's own
+potential is not, so as stated they do not cover it (conditions (C), Section~\ref{sec:premises}).
+\end{abstract}
+
+\noindent\fbox{\begin{minipage}{0.965\textwidth}\footnotesize
+\textbf{What is claimed, in one box.}
+\begin{itemize}\itemsep1pt
+\item \emph{One Lean theorem.} \lean{full\_chain} (file \path{FPC1_FULL.lean}): given the \fact{n_fields} premises of
+the structure \lean{FullPremises}, \fact{n_concl} conclusions follow. Lean checks every step; the printed axioms are
+only \fact{ax_full_chain}, with \fact{n_sorry} uses of \texttt{sorryAx} over \fact{n_decl} declarations.
+\item \emph{What ``closed (conditional)'' means.} The word is \fact{chain_word}: ``\fact{cond_def}''. In the record's
+fixed paragraph: ``\fact{fix_impl}.'' It is not a statement that the premises are true, nor that the theory is right.
+\item \emph{Fitted, not derived.} $\kappa$ = \fact{kappa}, the cold share \fact{share} and the screen length $L_*$.
+\item \emph{The gate record} (the author's decision of 2026-12-10; file in Section~\ref{sec:gates}), each footing:
+\fact{t_pass} PASSES / \fact{t_fail} FAILS (\fact{t_fails}) / \fact{t_nd} NOT DECIDED (\fact{t_nd_names}) / \fact{t_nogo}
+NO-GO (G0b); on the letter, \fact{t_letter}. \fact{fix_gate}.
+\end{itemize}
+\vspace{2pt}
+\begin{tabularx}{\textwidth}{@{}p{2.6cm}L@{}}
+\toprule
+kind & what \\
+\midrule
+proved in Lean & the background on a time interval from an assumed Einstein equation (content: the vacuum density,
+the baryons and the clock's dust part, its stiff remainder dropped; FEQ1 later proved that, on the premises'
+background made smooth, at $P=0$ and with $\Lambda=8\pi G\rho_\Lambda$, it is \fact{feq_efe}); the clock's charge
+conserved and its share constant; the clock's content as dust plus a stiff part; the static field equation in planar
+and spherical form and, in spherical symmetry with the cold term absent, the law; the interpolating function forced by
+the cap principle (the cap principle is equivalent to the law); $\kappa$ = \fact{kappa} as equivalent to the vacuum
+postulate; the static spherical solution; the algebra of the screen's kernel; the Jeans relation on a weak-field
+carrier system with the uniform source subtracted; Schwarzschild--de~Sitter from cited reduced equations; the seam as
+an obstruction (the static sector and the seam hold for every background slot of A7's all-time class, which holds no
+universe with matter; Section~\ref{sec:what}) \\
+assumed & Einstein's equation with a stated content; baryon conservation; the clock's reduced equation; the cap
+principle in the AQUAL class; the vacuum postulate; the screen key; no slip; the three cited reductions of the
+covariant action, the Jeans carrier's identification with the $1+1$ reduction and the screen's kernel (computer
+algebra); the Jeans step's uniform-source subtraction; rules~5 and~6 \\
+fitted to data & $\kappa$ = \fact{kappa}, the share \fact{share}, $L_*$ (and the two numbers of rule~6) \\
+fails or open & rule~6, an input the action cannot produce (``\fact{seam_text}''); ``\fact{out_join}''; the
+derivation spine reads ``\fact{drv1_word}''; on the gate card, \fact{t_fail} gates fail; G0b (a theory gate) is
+recorded \fact{dec_g0b} by the decision on the record's lanes, outside the Lean; printed beside:
+\fact{dec_g0b_letter} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}}
+
+\section{What the chain is}\label{sec:what}
+A law of gravity rests on premises. The companion note (``\fact{spn_title}'', doi:\fact{spn_doi}) listed the steps
+from the premises to each formula the law's gate table uses, and gave each step a word. This note reports the next
+piece of the record, lane FPC1: the steps from the background to the law, the Jeans relation and the seam assembled
+into one Lean theorem whose hypotheses are one structure of
+named premises. Lean~4 is a proof assistant; Mathlib is its library of mathematics. A Lean theorem is a statement
+whose proof the program has checked to the axioms of the logic. The physics premises are not Lean axioms: they are the
+fields of the structure, visible in the theorem's statement.
+
+The master theorem, in the record's file \path{closure_2026_12_10/FPC1_first_principles_chain/FPC1_FULL.lean}, is
+\begin{center}\small\begin{tabular}{l}
+\texttt{theorem full\_chain (F : FullPremises) :}\\
+\texttt{\ \ BackgroundHolds F $\wedge$ ClockFRWHolds F $\wedge$ StaticAll F $\wedge$}\\
+\texttt{\ \ ($\forall$ E0 : EinsteinFRW F.G F.H0 F.X,}\\
+\texttt{\ \ \ \ SeamHolds F.toStaticPremises E0 F.$\mu$c) $\wedge$ JeansHolds F $\wedge$ ScopeHolds}
+\end{tabular}\end{center}
+Its \fact{n_concl} conjuncts are, in order: the background (Section~\ref{sec:bg}); the clock on the background
+(Sections~\ref{sec:clock} and~\ref{sec:cons}); the static sector (Sections~\ref{sec:static}--\ref{sec:screen}); the
+seam (Section~\ref{sec:seam}); the Jeans relation (Section~\ref{sec:jeans}); and a scope block that records what is
+not derived. A separate theorem, \lean{full\_chain\_bh}, adds the black hole under its own premises
+(Section~\ref{sec:bh}). The static conjunct and the seam conjunct take a background slot \texttt{E0} from A7's
+all-time class \lean{FPC1.EinsteinFRW}, and so does \lean{full\_chain\_bh}; that class holds de~Sitter
+(\lean{FPC1FS.carrier\_exists}) and no universe with matter (\lean{FPC1A13.no\_global\_matter}), the static
+conclusion is the same for every member of it (\lean{FPC1FS.static\_indep}) and the potential does not read it
+(\lean{FPC1FS.pot\_eq}). So these conjuncts are not vacuous, but their slot is not the background with matter: that
+background enters only through the background and clock conjuncts on the interval (Sections~\ref{sec:clock}
+to~\ref{sec:cons}); the seam's stiffness is the premise field $\mu_c$, the one the clock on the interval uses. Finally, \lean{full\_chain\_nonvacuous} exhibits, on each footing, one explicit model of all the
+premises with matter and a non-trivial clock, so the premises are not contradictory. The record is careful about that
+model: it shows \fact{out_witness}.
+
+The record's word for the assembly is \fact{chain_word}. Two of its fixed sentences set the reading: ``\fact{fix_impl}''
+and ``\fact{fix_gate}''. The word ``closed'' is used in this note only in that sense.
+
+An earlier assembly (addendum A7, word \fact{w_closed}, \fact{a7_total} premise fields) had a background premise that
+only a universe without positive matter density can meet: the record proves that every solution defined for all
+times has no positive matter density (\lean{no\_global\_matter}). The final assembly (addendum A16) therefore states the
+background on an open time interval and supersedes A7 for a universe with matter.\footnote{File
+\path{FULL_CHAIN.md} of lane FPC1 (at commit \texttt{\fact{c_full}}) says so in its header; this note follows the later assembly.}
+
+\section{The premises}\label{sec:premises}
+The premise structure \lean{FullPremises} has \fact{n_top} top-level fields (\fact{n_own} of its own and
+\fact{n_inh} inherited from the static assembly) and \fact{n_nested} nested ones, \fact{n_fields} in all. The record
+types each field; its counts, machine-derived from Lean's printout of the structure, are:
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+type & fields \\
+\midrule
+PRINCIPLE (a physical law taken as given) & \fact{p_principle} \\
+RULE (a modelling rule) & \fact{p_rule} \\
+MEASURED (a constant read from data) & \fact{p_measured} \\
+CITED STEP (a step proved elsewhere, not in Lean) & \fact{p_cited} \\
+EXISTENCE / REGULARITY (objects exist and are smooth) & \fact{p_exist} \\
+\midrule
+total & \fact{p_total} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Principles.} Einstein's equation on a flat Friedmann--Robertson--Walker (FRW) space at every time in an open,
+connected time set $I$ containing $t=0$, with energy density $\rho_\Lambda(t)+B_0/a^3+XB_0/a^3$ and pressure
+$-\rho_\Lambda(t)$ (field \texttt{efe}); here $a(t)$ is the scale factor with $a(0)=1$, $\rho_\Lambda$ the vacuum density, $B_0$ the
+comoving baryon content and $X$ the share. This equation is assumed, with that content; it is not the metric equation
+of action~(A). Lane FEQ1 (word \fact{feq_word}, file at \texttt{\fact{c_feq}}) proved afterwards
+(\lean{premise\_link}), on the premises' background made smooth (scale factor and clock of class $C^\infty$ on $I$,
+\texttt{ContDiffOn} of order $\infty$), at $P=0$ with zero multiplier, with $\mu=\mu_c$, $K=4\pi G$ and potentials
+with $W(0)=F(0)=0$, that the action's metric equation differs from the premise by the baryon dust, the clock's stiff
+remainder and a term $8\pi G\rho_\Lambda-\Lambda$ in the time-time component ($a^2(\Lambda-8\pi G\rho_\Lambda)$ in
+each space-space component). $\Lambda$ is free in the theorem and $\rho_\Lambda$ is constant on $I$, so at
+$\Lambda=8\pi G\rho_\Lambda$ the premise is \fact{feq_efe}; in FEQ1's words, ``\fact{feq_baryon}'' and
+``\fact{feq_cond}''.
+Baryon conservation, $n_b a^3=B_0$ on $I$. A positive clock stiffness
+$\mu_c$ and the clock's equation of a reduced action (field \texttt{clock\_eq}; FEQ1, on the background made smooth:
+``\fact{feq_clock}''). The cap principle inside the AQUAL class (Section~\ref{sec:law}).
+The vacuum postulate (Section~\ref{sec:kappa}). Two free constants of the static Lagrangian.
+\emph{The rule.} The screen key $m$, with $0<m<1$ (Section~\ref{sec:screen}).
+\emph{Measured.} $B_0$; the initial condition $a(0)^3n(0)=XB_0$; $G$, $c$, $H_0$, $\Omega_\Lambda$; $X$ and its value
+\fact{share}; $L_*$; the footing. \emph{Cited step.} No slip: the lensing potential equals the dynamical one in the
+weak field. \emph{Existence and regularity.} The time set is open, connected and contains $0$; the scale factor, the
+vacuum density, the clock and its rate have the stated derivatives on $I$; the galaxy density is continuous,
+non-negative and has positive enclosed mass at every radius. A physicist leaves such statements unwritten; a proof
+assistant cannot differentiate a function it has not been told is differentiable. Two of them carry content: the time
+set must be connected for the charge to be constant (\lean{charge\_not\_const\_disconnected}), and positive enclosed
+mass at every radius is necessary and sufficient for a positive field in the spherical construction without a central
+mass.
+
+\emph{Conditions of the later lanes' theorems (C).} The theorems of lanes FEQ1, HIL1 and BHW1 on the first variation of
+the whole action~(A) that this note uses (\lean{frw\_field\_equations}, \lean{total\_action\_stationary},
+\lean{hole\_total\_stationary}, \lean{wide\_total\_stationary}) are stated at $P=0$ with zero multiplier, for potentials $W$ (of $K|P|$) and $F$ (of the divergence term $\Pi$) that are
+continuous on the whole real line, with $W(0)=0$, $W'(0)=0$, $F(0)=0$ and $F$ differentiable at $0$;
+\lean{premise\_link} asks of them only $W(0)=F(0)=0$, with the smoothness above and $\Lambda$ free. The
+law's own potential, as lane SRA1 defines it (\lean{Wlaw}), has $W(0)=0$ and $W'(0)=0$ in Lean (\lean{Wlaw\_zero},
+\lean{lg\_W0}); it grows without bound as its argument approaches $a_0$, so it is not continuous on the whole line,
+and no Lean statement applies these theorems to it. $F(0)=0$ is a condition on the $\Pi$-term. Below, ``under (C)''
+refers to this paragraph.
+
+Two rules enter not as fields but through definitions and hypotheses. Rule~6 (in systems slower than a speed scale
+$v_*$, the law's halo inside a radius $R_3$ and a reference layout outside) is written into the static action as zero
+cold stiffness, $\mu_K=0$ (definition \lean{Aof}). Rule~5 (``counted once'': a hot system holds $X$ times its baryons)
+is the hypothesis of one conjunct. The record: ``\fact{fix_rules}.''
+
+\emph{The footings.} The scale $a_0$ is computed on one footing at a time and the two are never pooled: canonical,
+$\rho_{\rm DE}=\Omega_\Lambda\rho_{\rm crit}$, $a_0$ = \fact{a0_can}\,m\,s$^{-2}$; alternative,
+$\rho_{\rm DE}=\rho_{\rm crit}$, $a_0$ = \fact{a0_alt}\,m\,s$^{-2}$. The premise ledger types the three fitted constants
+differently from the gate card: in the record's words ``\fact{fix_meas}'' and ``\fact{fix_vac}'', while
+``\fact{fix_fitted}''.\footnote{Both readings stand in \path{FULL_CHAIN.md}; this note reports both and calls the three
+constants fitted, as the gate card does.}
+
+\section{The chain, step by step}\label{sec:chain}
+The order is the record's. Each step gives the equations, a two-sentence argument, a status tag and the Lean names.
+The tags are those of the reader's document (\fact{rdr_title}, at commit \texttt{\fact{c_rdr}}, archived with this note): \stag{PROVED} (Lean, with what
+it is conditional on), \stag{CITED} (a step done outside Lean and taken as input), \stag{PREMISE}, \stag{FITTED},
+\stag{OPEN}. Throughout, $K=4\pi G$.
+
+\subsection{The action and what the chain takes from it}\label{sec:action}
+The theory starts from the record's covariant action (its ``action (A)''): the metric, a clock scalar $\tau$ whose
+level sets define a preferred time, a field $P$ that carries the law, and in the weak field the Newtonian potential
+$\Phi$. FPC1's Lean does not start from the covariant form. It starts from three reductions of it, from an assumed
+Einstein equation for the background (Section~\ref{sec:premises}), and, for the Jeans step, from a weak-field carrier
+Lagrangian with an auxiliary field whose identification with the $1+1$ reduction is cited (Section~\ref{sec:jeans}),
+and, for the screen, from a linear kernel taken as a closed form (Section~\ref{sec:screen}).
+The static weak-field density is
+\begin{equation}
+\mathcal L_{\rm static}=-\frac{a_0^2}{K}F_j\Big(\frac{|\nabla\Phi|^2}{a_0^2}\Big)+\frac{\mu_K^2(\Phi+C)^2}{2K}-\rho\,\Phi-\frac{\Lambda}{2K},
+\qquad F_j=\frac{F}{2},
+\end{equation}
+with \texttt{F(s) = \fact{F_def}}. The homogeneous (minisuperspace) Lagrangian is $L=Na^3f(\tau'/N)$, with lapse $N$
+and cold term $f$. The $1+1$ weak-field Lagrangian (one space dimension and time) is
+\begin{equation}
+L=-\rho S-\frac{K\rho^2}{2\mu^2}+P\,\partial_x S-W(P)-\frac{\Phi_x^2}{2K}-\rho_b\Phi,\qquad S=\theta_t+\tfrac{1}{2}\theta_x^2+\Phi .
+\end{equation}
+Here $\rho$ is the cold density, $\rho_b$ the baryon density and $\theta$ the clock.
+Status in FPC1: \stag{CITED}, all three.
+
+\emph{Later lanes (FPC1's Lean is unchanged by them).} Lane SRA1 (file at \texttt{\fact{c_sra}}), word
+\fact{sra_word}: on the record's chart, for every static spherical configuration in isotropic gauge (lapse $N$ and
+conformal factor $B$ smooth and positive on an open set of radii $r>0$, the class \lean{SData}), off the axis and
+with radial $P$, the action's density is computed exactly; inside the law's domain, at $\gamma=0$ and with $W$ the
+law's potential, the configuration is stationary under every smooth compactly supported variation of $P$ and its
+multiplier exactly when the multiplier vanishes and $P$ takes the law's value $p^*$ (\lean{pvar\_equations}); and
+with equal potentials $N=1+\Phi$, $B=1-\Phi$ and $P=p^*$, the density (per $\sin\theta$, up to a total
+$r$-derivative, at $\gamma=0$, with $W$ the law's potential) is $r^2$ times $\mathcal L_{\rm static}$ at density slot
+$-\Lambda/K$ plus a remainder ${\rm Rem}$ (\lean{static\_weak\_link}). The remainder vanishes at $\Phi=0$, is not
+zero (\lean{Rem\_ne}), and for $|\Phi|\le1/2$ obeys $|{\rm Rem}|\le$ \fact{rem_const}\,$|\Phi|\,\big(\Phi'^2/K+
+\mu^2\Phi^2/K+|\Lambda|\Phi^2/K+(a_0^2/K)\,h(|\Phi'|/a_0)\big)$ with $h(u)=u-\ln(1+u)$ (\lean{Rem\_bound}). The
+terms in the bracket are the sizes of the density's separate pieces, not $\mathcal L_{\rm static}$'s own terms: where
+$|\Phi'|$ is far below $a_0$ the leading gradient term is of order $|\Phi'|^3/(a_0K)$, while the bound's gradient
+piece is of order $\Phi'^2/K$. So the bound is a first-order statement in $|\Phi|$ on the pieces, not a statement that
+the remainder is small against $\mathcal L_{\rm static}$; in SRA1's words, ``\fact{sra_lead}.'' TPS1 (file at
+\texttt{\fact{c_tps}}), word \fact{tps_word}. With the two potentials kept apart, $N=1+\Phi$, $B=1-\Psi$, the two equations of the leading
+density hold exactly when $\Phi$ solves the record's one-potential equation with density slot $\rho-\Lambda/K$ and
+the slip is $\Psi'-\Phi'=\Lambda r/2+c/r^2$ (\lean{two\_iff\_one}, \lean{slip\_value}); the slip vanishes exactly when
+$\Lambda=0$ and $c=0$ (\lean{noslip\_iff}), and \fact{tps_c} (\lean{c\_free}): \fact{tps_gauge}; \fact{tps_c0}. What stays cited after
+both lanes, in TPS1's words: \fact{tps_cited}; and the constant $c$. The minisuperspace reduction: FEQ1 derived the
+FRW equations from the covariant action, under (C) (Section~\ref{sec:clock}). The $1+1$ reduction stays cited. In version~1
+the static reduction was cited to a computer-algebra check; SRA1 states why that check is not a reduction from the
+action: ``\fact{sra_why}.''
+
+\subsection{The clock's equation on the background}\label{sec:clock}
+The clock's conjugate momentum per comoving volume is a conserved charge, and its energy and pressure follow from the
+same Lagrangian. With rate $Q=\tau'$ and lapse $N=1$,
+\begin{equation}
+\frac{d}{dt}\big[a^3f'(Q)\big]=0,\quad n=f'(Q),\quad \varepsilon=Qf'(Q)-f(Q),\quad p=f(Q),\quad
+\dot\varepsilon+3\frac{\dot a}{a}(\varepsilon+p)=0 .
+\end{equation}
+For the record's $f=\mu^2(Q-1)^2/(2K)$ and $a^3n=N_0$,
+\begin{equation}
+\varepsilon=\frac{N_0}{a^3}+\frac{KN_0^2}{2\mu^2a^6},\qquad p=\frac{KN_0^2}{2\mu^2a^6}:
+\end{equation}
+the cold sector is dust plus a stiff part that falls as $a^{-6}$. The Euler--Lagrange expression in the $\tau$ slot is
+$-\frac{d}{dt}[a^3f'(Q)]$, so the charge is constant on the connected interval by Mathlib's zero-derivative theorem;
+energy and pressure are read from the lapse and scale-factor slots. Status: \stag{PROVED}, conditional on the cited
+minisuperspace reduction; the clock's equation holding on $I$ is itself a premise. Addendum word: \fact{w_a10}; the
+record adds that this is the ``\fact{a10_scope}''. Lean: \lean{EL\_tau\_explicit}, \lean{nF\_eq},
+\lean{charge\_const}, \lean{eps\_eq}, \lean{p\_eq}, \lean{continuity}; on the interval \lean{charge\_const\_I},
+\lean{continuity\_I}, \lean{quad\_eps\_scaling\_I} (addendum word \fact{w_a14}). Since version~1, lane FEQ1 proved
+from the covariant action, under (C) (at $P=0$ with zero multiplier), that flat FRW with a homogeneous clock (scale
+factor and clock smooth on an open set $I$, scale factor positive, clock rate positive) is a stationary point of the
+total action for every smooth variation of all fields with compact support in the slab over $I$ exactly when, at every
+time of $I$, the two Friedmann equations with $\Lambda$ and the clock's energy and pressure (no baryons) and the
+clock's equation hold (\lean{frw\_field\_equations}); the clock's density is A10's Euler--Lagrange expression
+(\lean{frw\_Etau\_reduced}), and on the premises' background made smooth the premise \texttt{clock\_eq} is the
+action's clock equation (\lean{premise\_link}).
+
+\subsection{The background with matter on a time interval}\label{sec:bg}
+Einstein's equation with the content of Section~\ref{sec:premises} gives Friedmann's equation, a constant vacuum
+density and dust dilution on $I$:
+\begin{equation}
+\Big(\frac{\dot a}{a}\Big)^2=\frac{8\pi G}{3}\big(n_b+Xn_b+\rho_\Lambda\big),\qquad \dot\rho_\Lambda=0,\qquad
+n_b(t)=\frac{n_b(0)}{a(t)^3},\qquad \frac{H^2}{H_0^2}=(1+X)\,\Omega_b a^{-3}+\frac{\rho_\Lambda(0)}{\rho_{\rm crit}} ,
+\end{equation}
+with $\Omega_b=n_b(0)/\rho_{\rm crit}$ and $\rho_{\rm crit}$ the critical density at $H_0$. Nothing in the Lean ties
+$\rho_\Lambda(0)$ to the measured $\Omega_\Lambda$; if $\rho_\Lambda(0)=\Omega_\Lambda\rho_{\rm crit}$ (an
+identification, which the conjunct takes as a hypothesis, not a premise) the last term is $\Omega_\Lambda$, and on the
+canonical footing $a_0$ then equals $\tfrac{1}{2}c\sqrt{G\rho_\Lambda(t)}$ at every $t$ in $I$. Without it the Lean
+gives that $\tfrac{1}{2}c\sqrt{G\rho_\Lambda(t)}$ is the same at every $t$ in $I$ (\lean{T8BackgroundOn}).
+The time-time component of the Einstein tensor, computed from the FRW metric, gives Friedmann's equation; the
+contracted Bianchi identity with conservation of the rest gives a constant $\rho_\Lambda$, and the matter density
+$B_0/a^3$ is built, not assumed. The model that shows the premises consistent uses
+$a^3=(M_w/\rho_\Lambda)\sinh^2\!\big(\beta(t-t_b)\big)$ on $(t_b,\infty)$, with $M_w=(1+X)B_0$, $\rho_\Lambda$ the
+witness's constant vacuum density and $\beta=\sqrt{6\pi G\rho_\Lambda}$.
+Status: \stag{PROVED}, conditional on Einstein's equation with the stated content, the clock's stiff remainder dropped;
+the record states that drop openly (``\fact{out_stiff}''). That equation is not action~(A)'s own metric equation: FEQ1
+proved, on the premises' background made smooth, at $P=0$ and with $\Lambda=8\pi G\rho_\Lambda$, that it is
+\fact{feq_efe} (\lean{premise\_link}; conditions in Section~\ref{sec:premises}). Addendum word: \fact{w_a13}. Lean: \lean{background}, \lean{background\_holds},
+\lean{T8\_background\_on}, \lean{no\_global\_matter}, \lean{friedmann\_of\_einstein}, \lean{rhoL\_const}.
+
+\subsection{Conservation and the constant share}\label{sec:cons}
+The clock's charge per baryon is constant in time and its value is the initial condition; baryons plus the clock's
+full content (stiff part kept) are covariantly conserved:
+\begin{equation}
+a^3n=XB_0\ \text{on } I,\qquad \frac{n}{n_b}=X,\qquad \nabla_\mu T^{\mu\nu}\big[n_b+\varepsilon,\,p\big]=0 .
+\end{equation}
+The difference between the exact content and the dust content used in Einstein's equation is
+$K(XB_0)^2/(2\mu_c^2a^6)$, in density and in pressure. Charge constancy plus the initial condition gives the first
+equation, and dividing by $n_ba^3=B_0$ gives the share. Status: \stag{PROVED}, conditional on baryon conservation, the
+clock's equation and the initial condition. The value is \stag{FITTED}: in the record's words, ``\fact{a10_share}''.
+By the author's decision of 2026-12-10 (file \path{CARLS_DECISION_2026-12-10_5P41_READ_AS_FREE.md}) the share
+\fact{share} is \fact{dec_541}. Lean: \lean{charge\_eq},
+\lean{clock\_frw\_holds}, \lean{share\_const\_I}, \lean{clock\_conserved\_full\_I},
+\lean{exact\_content\_remainder\_I}.
+
+\subsection{The static weak field}\label{sec:static}
+The Euler--Lagrange equation of $\mathcal L_{\rm static}$ is an AQUAL equation (Bekenstein \& Milgrom 1984) with a
+Helmholtz term:
+\begin{equation}
+\nabla\cdot\Big[\mu\Big(\frac{|\nabla\Phi|}{a_0}\Big)\nabla\Phi\Big]+\mu_K^2(\Phi+C)=K\rho,\qquad \mu(x)=\frac{x}{1+x}.
+\end{equation}
+With $\mu_K=0$ in spherical symmetry the solution is built from the density: $M(r)=\int_0^r4\pi s^2\rho\,ds$,
+$g_N=GM/r^2$, $g=\big(g_N+\sqrt{g_N^2+4a_0g_N}\big)/2$, and the potential is the integral of $g$. The quadratic
+$g^2/(a_0+g)=g_N$ has exactly one non-negative root, and the fundamental theorem of calculus gives the field;
+uniqueness needs equal central mass, and a counterexample shows that hypothesis is needed. Status: \stag{PROVED},
+conditional on the static reduction (cited in FPC1; Section~\ref{sec:action} for SRA1 and TPS1), for spherical symmetry with the cold term absent,
+for every background slot of A7's all-time class, which the static conclusion does not read (Section~\ref{sec:what}); addendum words
+\fact{w_a9} and, for the reassembled static sector, \fact{w_fs}. In three dimensions the Euler--Lagrange equivalence reads, in spine row S2b, \fact{s2b_word}; existence and
+regularity of a three-dimensional solution are \stag{OPEN} (Section~\ref{sec:open}).
+Lean: \lean{ELplanar\_iff}, \lean{ELsph\_iff}, \lean{E1\_inversion}, \lean{sph\_exists}, \lean{E4\_unique},
+\lean{E4\_needs\_central\_mass}, \lean{static\_chain}, \lean{sphere\_holds}.
+
+\subsection{The law and its interpolating function}\label{sec:law}
+With the cold term absent and in spherical symmetry the field equation integrates once (Gauss's theorem) to the law,
+which relates the Newtonian acceleration $g_N$ to the true one $g$:
+\begin{equation}\label{eq:law}
+g_N=\frac{g^2}{a_0+g}\iff g=\nu\Big(\frac{g_N}{a_0}\Big)g_N,\qquad \nu(y)=\frac{1}{2}+\sqrt{\frac{1}{4}+\frac{1}{y}},\qquad a_0=\kappa\,c\,\sqrt{G\rho_{\rm DE}} .
+\end{equation}
+In the record's notation: \texttt{\fact{law_g}}, i.e.\ \texttt{\fact{law}}, with the tie \texttt{\fact{a0_law}}
+and \texttt{mu = \fact{mu_def}}. Given the cap principle (equivalent to the law) and the AQUAL class, the
+interpolating function is fixed; the record types the action's $F$ as a postulate, ``\fact{p1_choice}'' (DRV1's
+P1). The cap principle,
+$1/(g-g_N)=1/g+1/a_0$, is one line of algebra from the law; within the AQUAL class a response obeying it for every
+$g>0$ must be $\mu(x)=x/(1+x)$, and then $F$ is unique by the mean value theorem; conversely the cap holds exactly for
+the action's $F$. The limits follow: $0\le g-g_N\le a_0$, and $(rg)^2\to GMa_0$ far out. Status: \stag{PROVED},
+conditional on $\mu_K=0$ (rule~6) and spherical symmetry. The record: ``\fact{ch_link}''; and the cap principle and the
+AQUAL class are themselves postulates: ``\fact{ch_cap}''. Lean: \lean{T1\_cap\_iff\_law}, \lean{T2\_mu\_forced},
+\lean{T3\_F\_forced}, \lean{L3\_law}, \lean{L5\_link}, \lean{L5\_aqual\_iff\_cold}, \lean{L5\_cold\_iff\_muK\_zero},
+\lean{L5\_converse}.
+
+\subsection{The scale: \texorpdfstring{$\kappa$}{kappa} and the two footings}\label{sec:kappa}
+The vacuum postulate says there is a length $L>0$ with $G\rho L=c^2/L$ and $c^2=2a_0L$, where $\rho$ is the footing's
+density. Then $L=c/\sqrt{G\rho}$ and $a_0=\tfrac{1}{2}c\sqrt{G\rho}$, so the postulate holds exactly when $\kappa$ =
+\fact{kappa}: it is exactly as strong as the number. Two independence statements are proved for the smaller
+structure \lean{Core} (the constants $G$, $c$, $H_0$, $\Omega_\Lambda$, $X$ and $L_*$, the footing, a free scale
+$a_0>0$, and a response in the AQUAL class obeying the cap principle), not for \lean{FullPremises}: for every other positive $\kappa$ there is a
+model of \lean{Core} with $X$ = \fact{share} and $a_0=\kappa c\sqrt{G\rho}$, in which the vacuum postulate holds
+exactly when $\kappa$ = \fact{kappa} (\lean{T7a\_kappa\_free}); and for every non-negative share and every positive
+$L_*$ there is a model of \lean{Core} with the vacuum postulate (\lean{T7b\_X\_Lstar\_free}). In both models the
+static sphere is the point mass, whose density is zero (\lean{pointMass}), and the background is DRV1's all-time
+structure \lean{Background} with zero matter density; of that structure lane NVA1 (word \fact{nva_word}) proved that
+\fact{nva_bg} (\lean{empty\_bg\_matter\_lambda}). So these models carry no time interval, no Einstein equation with
+matter, no baryons and no clock: they show that \lean{Core} with the cap principle does not fix $\kappa$, $X$ or
+$L_*$, and say nothing about the full premise list. Status: \stag{PROVED} as an equivalence; $\kappa$ = \fact{kappa} is \stag{FITTED}. On the canonical footing
+$a_0=\sqrt{\Omega_\Lambda}\,cH_0/Z$ and on the alternative $a_0=cH_0/Z$, with $Z=2\sqrt{8\pi/3}$; the values are
+\fact{a0_can} and \fact{a0_alt}\,m\,s$^{-2}$, never pooled. Lean: \lean{T4\_kappa\_half}, \lean{T4\_iff},
+\lean{T7a\_kappa\_free}, \lean{T7b\_X\_Lstar\_free}; DRV1's \lean{a0\_alt\_value}, \lean{a0\_canonical\_value}.
+
+\subsection{The screen}\label{sec:screen}
+Inside a length $L_*$ gravity is Newtonian; outside, the law acts. That the linear kernel below is the action's
+response from its stiffness term in the linear regime is computer algebra, cited here: lane SKY1 (word
+\fact{sky_word}; file at \texttt{\fact{c_sky}}) derives it, and its Lean file says ``\fact{sky_cas}'' and takes the
+outputs as closed forms. Lean proves the algebra of the given kernel. The kernel's length is not derived. The linear
+kernel and the excess field of a point mass are
+\begin{equation}
+\frac{m}{1-m+q^2m/2}=\frac{\chi_0}{1+\lambda^2k^2},\quad \lambda=L_*\sqrt{\frac{m}{2(1-m)}},\qquad
+g_x=\frac{GM\chi_0}{r^2}\Big[1-\Big(1+\frac r\lambda\Big)e^{-r/\lambda}\Big],
+\end{equation}
+with $k$ the wavenumber, $q=L_*k$ and $\chi_0=m/(1-m)$ (the record's convention).
+The kernel is a Lorentzian, and the radial step that the gate table uses is this curve's idealisation within two
+proved bounds, not exact; $\lambda=L_*$ only at $m=2/3$. Status: the kernel itself \stag{CITED} (computer algebra);
+its Lorentzian form, the Yukawa field and the two bounds \stag{PROVED}, for the given kernel, in the linear regime
+and for one fixed $m$; the radius step, postulate P14, a \stag{PREMISE} (the spine's word POSTULATE, kept so by
+the author's decision of 2026-12-10, file \path{CARLS_DECISION_2026-12-10_P14_STAYS_POSTULATE.md}); $L_*$ \stag{FITTED}, with no mechanism found by the record's lanes. Lean:
+\lean{kernel\_lorentzian}, \lean{gx\_inner\_limit}, \lean{gx\_deficit\_le}, \lean{lam\_eq\_Lstar\_iff},
+\lean{chain\_screen\_yukawa}, \lean{Lstar\_free}.
+
+\subsection{Jeans}\label{sec:jeans}
+The Jeans conjunct is not proved on the $1+1$ Lagrangian of Section~\ref{sec:action}. Its Lean works on the residuals
+of A4/A6's weak-field carrier Lagrangian (\lean{LagG}),
+\begin{equation}
+L_G=\frac{1}{2K}\Big[-\Phi_x^2+(\psi_x-\chi_x)^2+\mu^2\psi^2+s_W\Big]-\rho_b\Phi+c_h,\qquad
+\psi=\Phi+s_t\xi_t+\tfrac{1}{2}s_q\xi_x^2,
+\end{equation}
+with the clock $\xi$, an auxiliary field $\chi$, the law part entering through the slot $s_W$ and a further slot $c_h$.
+In the scope note of the record's file \path{FPC1_CLOSED.lean}: ``\fact{closed_scope}''; the record's reduction of
+action~(A) has the same sign $s_q=+1$, and ``\fact{closed_cited}''. That identification is a cited step.
+
+On this system a uniform clock charge is unstable to clumping exactly for the sign $s_q=+1$, and the stiffness sets
+the scale at which the growth rate halves. With the auxiliary field frozen and $\omega^2=W_2$,
+\begin{equation}
+W_2\,(k^2+\mu^2)=-KN_0\,\mu^2 ,
+\end{equation}
+so $W_2<0$ at every wavenumber $k$, and $W_2(k)=W_2(0)/2$ exactly when $k^2=\mu^2$. The uniform background solves
+Poisson's equation only if the baryon density is minus the background charge, $\rho_b=-N_0$. The first Jeans
+conjunct (\lean{jeans\_derived}), which states that this background solves both equations and gives the growth and
+wave criteria, takes this as a hypothesis (\texttt{hsub}; the record: ``\fact{a12_sub}''). The half-rate statement
+(\lean{rate\_half\_at\_mu}) is algebra on the dispersion relation and has no $\rho_b$; the locked statement
+(\lean{jeans\_locked}: auxiliary field locked, $s_q=+1$, for $k\ne0$ and $k^2\ne\mu^2$ a growing mode exactly when $k^2<\mu^2$) has no condition on
+$\rho_b$ and does not state that its background is a solution. The first-order residuals of the carrier system about
+that background are derived as derivatives at zero amplitude and solved for plane waves and growing modes. Status:
+\stag{PROVED}: the derived relation conditional on that regime, on the uniform-source subtraction $\rho_b=-N_0$ and
+on the cited identification of the carrier with action~(A)'s $1+1$ reduction; the half-rate scale and the locked
+case conditional on the regime and the identification; word \fact{w_a12}. Lean:
+\lean{jeans\_derived}, \lean{rate\_half\_at\_mu}, \lean{jeans\_locked}, \lean{jeans\_holds}.
+
+\subsection{The black hole}\label{sec:bh}
+With the clock falling on Painlev\'e--Gullstrand time, the static spherical hole is Schwarzschild--de~Sitter; on that
+clock $Q=1$, so the cold term, its charge and the law all vanish (a ``stealth'' hole):
+\begin{equation}
+F=N=1-\frac{2m_\bullet}{r}-\frac{\Lambda r^2}{3},\quad m_\bullet=\frac{GM_\bullet}{c^2};\qquad
+\text{at }\Lambda=0:\ r_h=2m_\bullet,\quad r_{\rm ph}=3m_\bullet,\quad b_c=3\sqrt3\,m_\bullet .
+\end{equation}
+From the reduced equations $rF'+F-1+\Lambda r^2=0$ and $N=F$, the quantity $rF-r+\Lambda r^3/3$ has zero derivative on
+$(0,\infty)$, so it equals $-2m_\bullet$; at $\Lambda=0$ the horizon, photon sphere and shadow follow by algebra
+(the record states these locations at $\Lambda=0$ only). Status: \stag{PROVED},
+conditional on the cited reduced field equations and two rule fields; word \fact{w_bh}. The black-hole premises are a
+separate structure, not among the \fact{n_fields}. Lean: \lean{sds\_of\_fe}, \lean{closed\_chain\_bh},
+\lean{full\_chain\_bh}. The join of the falling clock near the hole to the held clock where the law acts is
+\stag{OPEN}; lane BHS1 found \fact{w_bhs_a1} in the static class.
+
+The step behind the field equations of the hole has several readings in the record at the pin. FPC1's block: a cited
+step, word \fact{w_bh}. BHS1's addendum A4 (file at \texttt{\fact{c_bhs_a4}}): the reduced equations in Lean modulo
+one named premise, \lean{PalaisStaticSpherical} (\lean{stealth\_reduced\_EL}), word \fact{w_bhs_a4}. BHS1's
+addendum A5 (file at \texttt{\fact{c_bhs_a5}}): the four-dimensional covariant equations of the action evaluated in
+Lean on the explicit Painlev\'e--Gullstrand Schwarzschild--de~Sitter chart between the horizons, $0<r$, $0<f<1$, off
+the axis (the domain \lean{US}), with no symmetry reduction, modulo one named premise, \lean{CovariantELForm}: ``\fact{a5_prem}'' (\lean{stealth\_covariant},
+\lean{stealth\_solves\_A\_covariant}); word \fact{w_bhs_a5}. Not done, in A5's words: \fact{a5_limit}. DRV1's spine
+addendum A16 graded A5 and kept row S18 \fact{s18_word}: ``\fact{s18_only}''; its second reading: ``\fact{s18_r2}''.
+At the pin the spine's latest addendum is \fact{drv1_last}; its addendum A20 gives as second reading
+``\fact{s18_a20}'', now on \fact{s18_a20_dom}; A21 keeps row S18 \fact{s18_a21}; A22 records ``\fact{s18_a22}''.
+FPC1's black-hole block was updated after none of these and still calls the reduced equations a cited step.
+
+Since version~1, three lanes proved in Lean on a chart, without a cited premise, that the hole ($s^2=1$, at $P=0$
+with zero multiplier) makes the first variation of action~(A) (the Lean-defined Einstein--Hilbert action difference
+plus (A)'s matter action) vanish for every smooth variation of the inverse metric (symmetric), the clock, $P$ and the
+multiplier with compact support inside the chart domain, under (C) (Section~\ref{sec:premises}). HIL1 (word
+\fact{hil_word}; file at \texttt{\fact{c_hil}}): Hilbert's variation on a chart (\lean{hilbert\_variation}) and the
+total action stationary between the horizons, $0<r$, $0<f<1$, $\sin\theta>0$ (\lean{total\_action\_stationary}); it
+also proved ``\fact{hil_zero}'' (\lean{varOK\_trivial}), the class BHS1's integrated statements had used. FEQ1 (word
+\fact{feq_word}): the same statement between the horizons, through the general first variation of the action
+(\lean{hole\_total\_stationary}). BHW1 (word \fact{bhw_word}; file at \texttt{\fact{c_bhw}}): on the wide chart
+$r>0$, $f<1$, $\sin\theta>0$ (\lean{UW}), through the black-hole horizon (\lean{wide\_total\_stationary}). For
+$\Lambda>0$ and $M\ge0$ the set $f<1$ also holds the region beyond the cosmological horizon, and for $s=-1$ the
+chart is the time-reversed one, so its region inside the black-hole horizon's radius is the white-hole region; these
+two are readings of the chart's definition, not Lean statements. The words above are the lanes' own; the spine's row S18 reads as above at the pin, and grading these lanes is the spine's.
+
+\subsection{The seam}\label{sec:seam}
+The background's cold sector needs a positive stiffness; the static sector holds at stiffness zero. On a held clock
+(a clock at rest with the matter, rate $Q(r)=Ce^{-\Phi(r)}$ in the weak field) the cold density is $n=f'(Q)$, so for
+the record's $f$,
+\begin{equation}\label{eq:seam}
+n(r)=\frac{\mu^2}{K}\big(Ce^{-\Phi(r)}-1\big),\qquad n=0\ \text{on }[r_1,r_2]\iff\mu=0\quad(\Phi\ \text{strictly monotone}),
+\end{equation}
+while the background needs $a^3f'(Q)=XB_0>0$, hence $\mu_c\ne0$. $f'$ vanishes only at the single rate $Q=1$, and a
+held region with a non-zero field spans an interval of rates, so zero density forces zero stiffness; the same $f$ is
+used on both sides (\lean{fq\_same}). In \lean{full\_chain} the seam conjunct holds for every background slot of
+A7's all-time class (Section~\ref{sec:what}), with the premises' stiffness $\mu_c$. Status: the obstruction \stag{PROVED}; rule~6 a \stag{PREMISE}. In the record's
+words: ``\fact{seam_text}.'' Scope, in the record's words: \fact{a11_scope}; the held clock is $\tau=Ct$ with constant $C>0$, whose rate seen by
+static observers is $Q(r)=Ce^{-\Phi(r)}$ (\lean{Qh}).
+Addendum word: \fact{w_a11}. Lean: \lean{one\_stiffness\_seam}, \lean{held\_class\_holds},
+\lean{L3\_absent\_iff\_flat\_mono}, \lean{L5\_absent\_iff\_mu\_zero}, \lean{seam\_holds}.
+
+\section{The one-stiffness problem}\label{sec:osp}
+Equation~(\ref{eq:seam}) is the whole problem. Action (A) has one cold stiffness. The background needs it positive;
+the law in a held zone needs it zero there. The lanes listed below tried to make the stiffness depend on something
+(a ``key'') so that it is positive on the cosmic mean and effectively zero where the law acts. Each lane's words are
+read from its own file at the commit shown; the main limit is this note's summary of the lane's stated scope.
+
+The time-dependent sector is not part of \lean{full\_chain}. Lane DJN1 proved, in its own Lean files, that in the
+$1+1$ weak-field reduction of the same action, for any smooth clock, the cold density is tied to the clock's rate at every event
+(\lean{lock}), so the law is on only where the cold density has a gradient (\lean{law\_on\_forces\_gradient}), and a
+region with no cold density has no law, whatever its clock does (\lean{no\_third\_option\_any\_motion}). The record
+reads this as: \fact{djn_reading}. DJN1 differs in one convention: \fact{djn_K}, where this note fixes $K=4\pi G$.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.4cm}p{1.75cm}>{\raggedright\arraybackslash}p{4.85cm}@{}}
+\caption{Mechanism lanes for the one-stiffness problem. Words as the lanes' files give them; ``(A1)'' marks a word
+set in an addendum, which the record grades weaker than a frozen word.}\label{tab:osp}\\
+\toprule
+lane & key tried & record's words & file at & main limit \\
+\midrule
+\endfirsthead
+\toprule
+lane & key tried & record's words & file at & main limit \\
+\midrule
+\endhead
+OSP1 & any cold term that is a function of the cold density & \fact{osp1_word} & \texttt{\fact{c_osp1}} &
+``\fact{osp1_scope}''; conditional on the lane's extension of the forest cap (H) and on dust-like formation (F); the
+loophole is \fact{osp1_door} (n\_2: the mean density at redshift two); \fact{osp1_close} (L: a late-clustering
+scenario) \\
+OSP2 & stiffness keyed on local densities & \fact{osp2_word} & \texttt{\fact{c_osp2}} & the forest and the KiDS host
+wells share baryon and cold densities; the overlap holds without D (forest bound within a decade of the mean) at the
+forest's mean point \\
+DJN1 & a join that moves, forms or oscillates & \fact{djn1_word}; join \fact{djn1_join} & \texttt{\fact{c_djn1}} &
+$1+1$ weak field, smooth clocks, nothing past the first fold \\
+DJN1 A1 & a stiffness of the clock's own time on held zones & \fact{djn1a1_w1}. \fact{djn1a1_w2} & \texttt{\fact{c_djn1a1}}
+& the cited closure of time-only switches was later found not to hold (CTS1); DJN1's addendum says so \\
+CTS1 & clock-time stiffness $m(\theta)$, graded on growth and lensing & \fact{cts_lean}; R11 \fact{cts_r11}; late
+window, capped host set: \fact{cts_capped}, \fact{cts_win_can} / \fact{cts_win_alt} per Mpc; uncapped host bound:
+\fact{cts_uncapped} & \texttt{\fact{c_cts}} & linear response, one host model, fitted history; nothing nonlinear
+evolved \\
+SHL1 & the same key, evolved as shells (nonlinear, spherical) & \fact{shl_lean}; as frozen, \fact{shl_ne}; \fact{shl_rc}; \fact{shl_lens};
+\fact{shl_fold} & \texttt{\fact{c_shl}} & frozen start, histories and masses; isolated galaxy; ``\fact{shl_member}'' \\
+TKS1 & stiffness keyed on the clock's expansion $\theta_e$ & \fact{tks_lean}; as frozen, \fact{tks_ne}; \fact{tks_num}; \fact{tks_lane} &
+\texttt{\fact{c_tks}} & linear, short waves, Newtonian; keys flat to second order at rest and non-smooth keys outside \\
+FLK1 & expansion keys flat at rest & \fact{flk_lean}; \fact{flk_sym}; \fact{flk_fin}; \fact{flk_lane} &
+\texttt{\fact{c_flk}} & local, frozen coefficients, weak field; keys not twice differentiable, a covariant version, a
+regulator and anything nonlinear are outside \\
+\egrrow
+
+\bottomrule
+\end{longtable}}
+
+The windows in the CTS1 row are canonical / alternative, never pooled. The column ``file at'' is the last commit that
+touched the lane's word file at the pin. Lane DJN1's verdict first said that no untested entry of the list was left;
+its own later addendum (file at \texttt{\fact{c_djv}}) withdraws that for the clock-time stiffness: \fact{djn1_add}, see lane CTS1. The record reads
+``closed'' for these lanes in its member sense: a term nobody has written is outside it.
+\ifnum\factEGR=1
+For lane EGR1 (\fact{egr_key}) the lane word is \fact{egr_word}; ``see below'' points into the lane's own verdict
+file. Its one-line limit, in its own words: ``\fact{egr_limit}'' Its verdict explains why it does not use the
+lenient word ``\fact{egr_notused}'', and says: ``\fact{egr_nogo}.''
+\fi
+
+
+\section{The gate record}\label{sec:gates}
+The gate card is the record's set of pre-registered comparisons with data. In the record's words: ``\fact{fix_gate}''.
+By the author's decision of 2026-12-10 (file \path{closure_2026_12_10/CARLS_DECISION_2026-12-10_5P41_READ_AS_FREE.md}, at commit \texttt{\fact{c_dec}}, option
+``\fact{dec_choice}''), the tally on each footing is
+\begin{center}
+\fact{t_pass} PASSES / \fact{t_fail} FAILS (\fact{t_fails}) / \fact{t_nd} NOT DECIDED (\fact{t_nd_names}) / \fact{t_nogo} NO-GO (G0b).
+\end{center}
+G0b, a covariant action that delivers rule~6 from its own dynamics, is recorded as \fact{dec_g0b}: \fact{dec_g0b_why}.
+Its frozen letter is still unmet, and that is printed beside: \fact{dec_g0b_letter}, so on the letter the tally is
+\fact{t_letter}. \fact{g0a}. The NO-GO word for G0b is the record's; it is not part of the Lean chain. The gate names
+are the record's labels; this note neither describes nor re-grades them, and nothing in it changes any of these words.\footnote{The repository's
+\path{STANDING.md} does not state this tally; the decision files do.}
+
+\section{What is not derived, and what is open}\label{sec:open}
+\emph{Fitted.} $\kappa$ = \fact{kappa} (equivalent to the vacuum postulate), the share \fact{share} (an initial
+condition, read as free by the author's decision of 2026-12-10), $L_*$ (every positive length carries a screen,
+\lean{Lstar\_free}), and the two numbers of rule~6. The spine's full list: \fact{fitted_list}.
+
+\emph{Inputs.} The cap principle and the AQUAL class (equivalent to the action's $F$); the screen step P14 and its
+key; rule~5; rule~6, which the action cannot produce; the uniform-source subtraction $\rho_b=-N_0$ of the Jeans step.
+\emph{Cited in FPC1.} The three reductions of the covariant action (static, minisuperspace, $1+1$); the identification
+of the Jeans step's carrier Lagrangian with the $1+1$ reduction; the screen's kernel as the action's linear response
+(computer algebra, SKY1); and the black hole's reduced equations in FPC1's block. Of these, later lanes proved in
+their own Lean, each under its stated conditions: the minisuperspace FRW equations from the covariant action under
+(C) (FEQ1); the static reduction to first order, with a remainder bounded by the sizes of the density's pieces and not
+zero (SRA1, TPS1; still cited there: \fact{tps_cited}; and the slip's constant $c$); and the hole's stationarity at
+$P=0$ without a cited premise under (C) (HIL1 and FEQ1 between the horizons, BHW1 through the horizon).
+Conditions (C) ask a potential continuous on the whole real line, which the law's own potential is not; so none of these
+whole-action theorems, as stated, covers the law's own potential, and a version asking continuity only near $0$ is
+not in Lean at the pin.
+\emph{Assumed, not the action's own equation.} Einstein's equation of the background: FEQ1 proved
+(\lean{premise\_link}, under the conditions of Section~\ref{sec:premises}) that it is \fact{feq_efe}. \emph{Open.} \fact{out_join}.
+In the static sector and the background, the sphere's density is not the background's; the two share only $G$, $H_0$,
+$X$ and $a_0$.
+
+\emph{The derivation spine's own word.} Lane DRV1 grades each step on its own rules. Its word, in its result file at commit \texttt{\fact{c_drv1}}, reads ``\fact{drv1_word}'',
+with \fact{s_rows} rows: \fact{s_proved} PROVED, \fact{s_disc} PROVED-DISCRETE, \fact{s_cwn} COMPLETE-WITH-NUMERICS,
+\fact{s_post} POSTULATE (P14, P16), \fact{s_fit} FITTED ($L_*$), \fact{s_open} OPEN (\fact{s_open_names}); with the
+black-hole row S18, \fact{s_open18} OPEN over \fact{s_rows18} rows. Addendum A16 recorded no count or word change
+(\fact{s15_compact}); the latest addendum, \fact{drv1_last}, records none either (\fact{a22_counts}). The open residuals are: S2b, existence and regularity of the three-dimensional AQUAL field outside
+boxes (on boxes it is proved modulo a classical regularity theorem, Lieberman 1991); S12d, the covariant
+post-Newtonian variation is computer algebra and a clock held against a moving source is not derivable; S14b, the
+continuum health hypotheses of the clock (A16's second reading: \fact{s14b_t3}; \fact{s14b_r3}); S18,
+the identification of the hole's covariant equations as the action's Euler--Lagrange equations (after A16:
+``\fact{s18_only}''; the later readings in Section~\ref{sec:bh}).\footnote{FPC1's
+\path{FULL_CHAIN.md} still lists DRV1's \fact{fc_stale} as unchanged; the spine's later addenda moved two of them, and
+this note uses the spine's own counts.}
+
+\emph{The black-hole step} reads \fact{w_bh} in FPC1's block (a cited step), \fact{w_bhs_a4} in BHS1's addendum A4
+and \fact{w_bhs_a5} in its addendum A5; the spine's row S18 reads \fact{s18_word} after
+its addendum A16 and \fact{s18_a21} after A21; HIL1, FEQ1 and BHW1 are reported in Section~\ref{sec:bh}.
+
+\section{How to check it}\label{sec:check}
+\emph{Standard axioms only.} Lean prints, for every theorem, the axioms its proof uses. \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} are the axioms of ordinary classical mathematics in Lean and
+Mathlib. The record's output for the assembly lists \fact{n_std} of \fact{n_decl} declarations on exactly these
+three, and \lean{full\_chain} itself on \fact{ax_full_chain}. The physics premises are not axioms; they are the fields
+of \lean{FullPremises}.
+
+\emph{\fact{n_sorry} sorryAx.} \texttt{sorry} is Lean's placeholder for a missing proof, and a proof that uses one
+shows the axiom \texttt{sorryAx}. The output has \fact{n_sorry} such lines, \fact{n_errwarn} errors or warnings in the
+build log, and \fact{n_srcbad} occurrences of \texttt{sorry}, \texttt{axiom} or \texttt{native\_decide} in the source.
+
+\emph{Twins fail.} A twin is a file that imports the built theorem and plants a false or unsupported claim, for
+example a share of $X+1$, or a positive stiffness with zero held-clock density. It must fail to compile, or the check
+is vacuous. Of the \fact{n_twins} twins, \fact{n_twins_fail} exit with an error, each marked \fact{twin_word}.
+
+\emph{The build.} The record's command is \texttt{\fact{build_cmd}}; the script lies at
+\path{closure_2026_12_10/FPC1_first_principles_chain/build_full.sh} and runs from any folder. It runs inside the repository's Lean project
+(\path{fable_independent_2026/lean_2026}), sets \fact{build_threads} Lean threads, compiles every module of the chain
+from source into the temporary folder in dependency order (lane FPC1's addenda, BHS1's three modules and BHR1), and
+writes \path{fpc1_full_axioms.out}, \path{fpc1_full_premises.out} and \path{fpc1_full_mutate.out}. Lean \fact{lean_tc},
+Mathlib at commit \texttt{\fact{mathlib_rev}}. The output files of this note's archive are those committed at the
+record's commit \texttt{\fact{c_axo}}. The later lanes cited here (HIL1, FEQ1, BHW1, SRA1, TPS1, NVA1) have their own
+build scripts and outputs, archived with their folders. The archive is for reading the sources and outputs; a rebuild needs the
+repository's layout and a Lean~4 project with Mathlib at the stated commit.
+
+\section{Relation to the companion note and to the reader's document}\label{sec:rel}
+The companion note (doi:\fact{spn_doi}) graded the derivation spine row by row and reported its counts and residuals.
+This note continues it: it reports the assembled implication, its premise ledger, the seam it leaves open and the
+mechanism lanes for that seam. The longer reader's version, ``\fact{rdr_title}'' (lane RDR1), gives every statement
+here with the file it comes from and is in the archive; this note was checked again against those files at the pin.
+Where the record's files disagree, the later assembly or the lane's own file is used, and each case is footnoted.
+
+\section{Since version 1}\label{sec:since}
+Later lanes whose results this version uses, by id, word and file commit: PNF1 (the sentence-by-sentence check of
+the published notes), \fact{pnf_word} (file at \texttt{\fact{c_pnf}}); HIL1, \fact{hil_word} (\texttt{\fact{c_hil}});
+FEQ1, \fact{feq_word} (\texttt{\fact{c_feq}}); BHW1, \fact{bhw_word} (\texttt{\fact{c_bhw}}); SRA1, \fact{sra_word}
+(\texttt{\fact{c_sra}}); TPS1, \fact{tps_word} (\texttt{\fact{c_tps}}); NVA1, \fact{nva_word} (\texttt{\fact{c_nva}}).
+Later lanes on the stiffness of the cold term, by id and word: FRS1, stage~1 \fact{frs1_word}
+(\texttt{\fact{c_frs}}), stage~2 \fact{frs2_word} (\texttt{\fact{c_frs2}}); KHL1, \fact{khl_word}
+(\texttt{\fact{c_khl}}); RCM1, \fact{rcm_word} (\texttt{\fact{c_rcm}}).
+
+\section{Changes from version 1}\label{sec:changes}
+Version~1 is doi:\fact{v1_doi} (concept doi:\fact{v1_concept}). Lane PNF1 read every Lean-backed sentence of it against
+the Lean statement it names and grouped what it found into \fact{pnf_fcn_gaps} distinct gaps, one entry it left NOT
+DECIDED, and one sentence to add (entries~6 and~44). A later lane, PNC1, found one further gap, listed here too. One
+line per item; the file \path{CHANGES_FROM_V1.md} in the archive gives every
+entry with the old and new sentence.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}
+\toprule
+item & version 1 said & what the Lean says & version 2 \\
+\midrule
+\endfirsthead
+\toprule
+item & version 1 said & what the Lean says & version 2 \\
+\midrule
+\endhead
+Jeans carrier & the Jeans step rests on the displayed $1+1$ Lagrangian, ``conditional on the cited $1+1$ reduction'';
+the cited steps are the three reductions & \lean{jeans\_derived} works on the residuals of A4/A6's carrier
+\lean{LagG} (auxiliary field $\chi$, a law slot); the identification with action~(A)'s reduction is cited
+(\path{FPC1_CLOSED.lean}) & abstract, box, Sections~\ref{sec:action}, \ref{sec:jeans}, \ref{sec:open}, Limits \\
+Jeans subtraction & not stated & the first Jeans conjunct (\lean{jeans\_derived}) has the hypothesis $\rho_b=-N_0$ (\texttt{hsub}); the half-rate
+and locked conjuncts have no such hypothesis & abstract,
+box, Sections~\ref{sec:jeans}, \ref{sec:open} \\
+Screen kernel & ``the form of the screen comes from the action's stiffness term''; the form \stag{PROVED} &
+\lean{kernel\_lorentzian} is algebra on a given kernel; that the kernel is the action's response is computer algebra
+(SKY1) & box, Sections~\ref{sec:screen}, \ref{sec:open}, Limits \\
+Independence models & for every other $\kappa$ ``a model of every other premise''; every share and $L_*$ ``satisfy
+all the principles'' & \lean{T7a\_kappa\_free}, \lean{T7b\_X\_Lstar\_free}: models of \lean{Core} with a point-mass
+sphere of zero density and an all-time background with zero matter density & Section~\ref{sec:kappa} \\
+Vacuum density & $H^2/H_0^2$ with $\Omega_\Lambda$, and a constant $a_0$ on $I$ & \lean{T8BackgroundOn}:
+$\rho_\Lambda(0)/\rho_{\rm crit}$; its sixth conjunct is an implication: the canonical footing and
+$\rho_\Lambda(0)=\Omega_\Lambda\rho_{\rm crit}$ imply that $a_0$ equals the vacuum tie on $I$ & Section~\ref{sec:bg} \\
+Hole's chart & A5's equations ``on the explicit Painlev\'e--Gullstrand chart'' & \lean{stealth\_covariant} holds on
+\lean{US}: $0<r$, $0<f<1$, off the axis & Section~\ref{sec:bh} \\
+Abstract, Jeans (NOT DECIDED) & ``the Jeans relation'' among the conclusions & as the two Jeans lines above &
+abstract \\
+Einstein premise (added) & ``conditional on Einstein's equation with the clock's stiff remainder dropped'' (true at
+the pin) & FPC1 unchanged; FEQ1's \lean{premise\_link} (premises' background made smooth, $P=0$, $W(0)=F(0)=0$, read at
+$\Lambda=8\pi G\rho_\Lambda$): the premise is the action's metric equation plus baryon dust minus the stiff
+remainder; \texttt{clock\_eq} is the action's clock equation; \lean{frw\_field\_equations} under (C) & box,
+Sections~\ref{sec:premises}, \ref{sec:clock}, \ref{sec:bg}, \ref{sec:open} \\
+Cited reductions and the hole (added) & the static reduction cited (a computer-algebra check); four readings of the
+hole & SRA1 and TPS1 (what stays cited, named; the remainder bound as \lean{Rem\_bound} states it); the spine's S18
+readings after A16; HIL1, FEQ1, BHW1 under (C) & Sections~\ref{sec:premises}, \ref{sec:action}, \ref{sec:bh},
+\ref{sec:open} \\
+Background slot (PNC1) & ``from the expanding background with matter to the law''; the static sector and the seam
+with no word on their background & the static and seam conjuncts of \lean{full\_chain} (and \lean{full\_chain\_bh})
+take a slot from \lean{FPC1.EinsteinFRW}, which holds de~Sitter (\lean{FPC1FS.carrier\_exists}) and no universe with
+matter (\lean{FPC1A13.no\_global\_matter}); the static conclusion is the same for every member
+(\lean{FPC1FS.static\_indep}) & abstract, box, Sections~\ref{sec:what}, \ref{sec:static}, \ref{sec:seam} \\
+Other wording & heading ``its three cited reductions''; ``conditional on the cited static reduction''; ``unstable to
+clumping with the record's sign''; the spine's counts and S18 residual read at A16 & heading ``what the chain takes
+from it''; ``the static reduction (cited in FPC1 ...)''; ``exactly for the sign $s_q=+1$'' (\lean{jeans\_derived},
+growth iff $s_q=+1$); A16's counts and S18 quote kept, the latest addendum added & Sections~\ref{sec:action},
+\ref{sec:static}, \ref{sec:jeans}, \ref{sec:open} \\
+\bottomrule
+\end{longtable}}
+
+Unchanged from version~1: the title, every number and record word re-read at the new pin except the spine's latest
+addendum (\fact{v1_drv1_last} at version~1's pin \texttt{\fact{c_v1_pin}}, \fact{drv1_last} at this one) and its
+result file's commit (\texttt{\fact{c_v1_drv1}} then, \texttt{\fact{c_drv1}} now), the gate tally, the one-stiffness section and its table. No gate word and no spine word
+is changed by this version.
+
+\section*{Limits}
+\begin{itemize}\itemsep1pt
+\item AI-assisted research programme; not peer reviewed. The proofs are machine-checked; the choice of premises, what
+to formalize and the summaries are not.
+\item A Lean theorem certifies a conclusion from its premises. It does not certify that the premises describe nature,
+and it grades no gate.
+\item In FPC1 the three reductions of the covariant action, the Jeans carrier's identification and the screen's
+kernel are cited, not proved in Lean. Later lanes' theorems on the static reduction, the FRW equations and the hole
+are separate theorems with their own scope, stated where they are used; they do not change FPC1's premises.
+\item $\kappa$, the cold share and $L_*$ are fitted. The two footings are computed separately and never pooled. The
+cold component is cold dark energy, a gravitating field component of the clock, not a particle.
+\item This note adopts nothing and changes no gate word. It does not say the data favour form B.
+\end{itemize}
+
+\section*{Software}
+Proofs: the Lean~4 theorem prover (de~Moura \& Ullrich 2021), version \fact{lean_tc}, with the Mathlib library (The
+Mathlib Community 2020) at commit \texttt{\fact{mathlib_rev}}. Typesetting: Tectonic. This note uses no observational
+data of its own.
+
+\section*{Data and code}
+Every number and record word here is a macro read by script from committed record files at git commit
+\texttt{\factpin}. The archive holds those files, the Lean sources of the chain, of the mechanism lanes and of the
+later lanes cited, the reader's document, the list of changes from version~1 and the scripts that build and audit the
+note.
+
+\section*{References}
+\small
+Bekenstein, J., \& Milgrom, M.\ 1984, ApJ, 286, 7.\\
+de~Moura, L., \& Ullrich, S.\ 2021, in Automated Deduction -- CADE 28, LNCS 12699, 625.\\
+Famaey, B., \& McGaugh, S.\,S.\ 2012, Living Rev.\ Relativ., 15, 10.\\
+Lieberman, G.\,M.\ 1991, Comm.\ Partial Differential Equations, 16, 311.\\
+The Mathlib Community 2020, in Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ on Certified Programs and Proofs (CPP 2020), 367.\\
+Zimmerman, C.\,P.\ 2026, ``\fact{spn_title}'', Zenodo, doi:\fact{spn_doi}.
+
+\vspace{6pt}\noindent\emph{AI-assisted research programme; not peer reviewed. $\kappa$, the cold share and $L_*$ are
+fitted. Footings never pooled. This note adopts nothing and changes no gate word.}
+\end{document}
