@@ -21,3 +21,13 @@
   0.15-3 Mpc grid. Stack values are log-means weighted by the cluster's OUTER C\* sum, as frozen. The chain's own r_ta
   is logged but not used: r_ta comes from RGK1's table for every set, as frozen. The logged rows include duplicates
   from X73's internal K0 call; the last call per cluster is used, and its baryons are identical.
+
+## A1 departures (criteria 5f14cbff66)
+
+- **A1-D1 (after the H4 number was seen).** The frozen K0 reference for H4 (KGD1 L1 at kappa 1/2: 46.73 + 2.90 /
+  46.73 + 1.55) misread KGD1's D as a raw chi2. KGD1's L1 is a Gaussian read in log a0 (best -9.7235, sigma 0.179),
+  so its 2.90 / 1.55 are ((log a0 - best)/sigma)^2, not chi2 differences. The raw chi2 at a0 fixed is 193.7 / 132.6.
+  A corrected check K0b (KGD1's printed chi2_min 46.73 at log a0 -9.7235) was added and passes (46.731). H4 is beside
+  only in the criteria and decides no word; the frozen K0_H4 FAIL is kept in the json and the out file.
+- **A1-D2 (before any number).** The Accelerate matmul warnings are filtered in this script (as MMR1 D2 found them
+  spurious); no number depends on it.
