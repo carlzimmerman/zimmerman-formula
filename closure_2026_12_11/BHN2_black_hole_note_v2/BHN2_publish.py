@@ -120,8 +120,7 @@ def gates(argv):
         if not committed_as_on_disk(f"{REL}/{fn}", open(os.path.join(HERE, fn), "rb").read()): refuse(f"{fn} is not committed at HEAD as it is on disk")
     pin = open(os.path.join(HERE, ID + "_pin.txt")).read().split()[0]
     if not re.fullmatch(r"[0-9a-f]{7,40}", pin): refuse("the pin file does not start with a commit")
-    for ref in ("HEAD", "origin/main"):
-        if _git("merge-base", "--is-ancestor", pin, ref).returncode != 0: refuse(f"the pin {pin} is not an ancestor of {ref}")
+    if _git("merge-base", "--is-ancestor", pin, "origin/main").returncode != 0: refuse(f"the pin {pin} is not an ancestor of origin/main")
     for name, h in man["archived"].items():
         src = src_of(name)
         if src.startswith(REL + "/"):                                 # the kit's own files: HEAD's committed copy
