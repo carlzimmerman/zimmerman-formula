@@ -67,3 +67,5 @@ argument is not a Lean lemma." inserted (A15).
 kappa = 1/2 FITTED, 5.41 FITTED, L* FITTED. Footings never pooled. Cold dark energy is a gravitating field component.
 A Lean proof shows an implication from stated premises, not that nature obeys them. Adopts nothing; changes no gate
 word.
+
+PUBLISHED 2026-12-11 as version 2.0: doi:10.5281/zenodo.25110474 (new version of doi:10.5281/zenodo.25063948; concept doi:10.5281/zenodo.25063947). Receipt: SPN2_record.json. Any wording above that calls this kit a draft or unpublished describes it before that date.
