@@ -1,0 +1,46 @@
+LAW1 design checks: the record's jet and curvature on the static spherical configuration
+====================================================================================================
+K1  Sg = N B^3 r^2 sin(theta):                          residual 0
+K2  Q = 1/N:                                           residual 0
+    nu = (1/N, 0, 0, 0):                               residuals [0, 0, 0, 0]
+    A = (0, N'/N, 0, 0):                               residuals [0, 0, 0, 0]
+K3  Pi = p'/B^2 + 2p/(r B^2) + p B'/B^3:                residual 0
+    (equivalently (B r^2 p)'/(B^3 r^2)):               residual 0
+    Pn = |p|/B:                                        residual (sqrt(p(rp)**2) - Abs(p(rp)))/Bp
+K4  Ldens(static jet) = r^2 sin N B^3 [mu^2 (1/N-1)^2/(2K) + p N'/(N B^2) - W(K|p|/B) - gam F(Pi)]:
+                                                       residual Bp**3*Np*rp**2*s*(-W(K*sqrt(p(rp)**2)/Bp) + W(K*Abs(p(rp))/Bp))
+K5  RsG = -2N''/(N B^2) - 4B''/B^3 + 2B'^2/B^4 - 2N'B'/(N B^3) - 4N'/(r N B^2) - 8B'/(r B^3):
+                                                       residual 0
+    Ricci off-diagonal entries zero:                   True
+K6  LEH = sin/(4K) [ (Vg)' + r^2 (4N'B' + 2N B'^2/B) - 2 Lam N B^3 r^2 ],  Vg = -r^2 (4 N B' + 2 B N'):
+                                                       residual 0
+    the gradient part r^2 (4N'B' + 2NB'^2/B) is NOT a total derivative (Euler operator in N of it is nonzero):
+    E_N[r^2 (4N'B' + 2NB'^2/B)] = 2*r*(r*Derivative(B(r), r)**2 - 2*(r*Derivative(B(r), (r, 2)) + 2*Derivative(B(r), r))*B(r))/B(r)
+    and on flat slices (B = 1) the whole Hilbert density is sin/(4K)[(-2 r^2 N')' - 2 Lam N r^2]: no |grad N|^2
+K7  Legendre (y > 0 branch): sigma* y/K - W(sigma*) - (a0^2/K) h(y/a0), sigma* = a0 y/(a0+y):  0
+    d/dsigma at sigma*:                                0
+    d2/dsigma2 (sigma in [0, a0)):                     -a0p**2/(Kp*(a0p - sigma)**2)
+    K W'(s) - a0 s/(a0 - s):                           0
+    W(0), W'(0):                                       0, 0
+    gap - [(x - 1) - log x], x = (1-|t|)(1+|v|):       0
+K8  P equation (c = 1), W = Wlaw, gam = 0, from the jet: E_P^1 = Sg (G^1b A_b - a0 K G^1b P_b/(a0 - K|P|) + lam nu^1)
+    E_P^1 at p = p* = (B/K) a0 y/(a0 + |y|), y = N'/(N B):  0
+    E_P^0 = lam/N (so the P_0 equation forces lam = 0):    0
+K9  var_P_gen W-term on a random jet (q0 = 87/100 > 0): d/de W(K|P+e v|) - K W'(K|P|) (G(v,P)+G(P,v))/(2|P|) = 0
+K10 lstar(1+phi, q, 1-phi, -q) = r^2 [FPC1A5.Ldens a0 K mu 0 Lam (-Lam/K) phi q + Rem(phi, q)]:  residual 0
+    numeric spot check of K10 at 5 random points:
+      0
+      0
+      0
+      0
+      0
+K11 |Rem| <= 12 |phi| (q^2/K + mu^2 phi^2/K + |Lam| phi^2/K + (a0^2/K) h(|q|/a0)) on |phi| <= 1/2:
+    400000 log-uniform samples: violations 0; worst |Rem| / (|phi| * bracket) = 5.7495 (constant 12 claimed)
+K12 Rem(1/2, 0) with mu = K = a0 = 1, Lam = 0: -11/96 (nonzero: L_static is not exact on the ansatz)
+    the Lambda source: d/dphi of the r^0 part of lstar at phi = 0 contains + Lam/K, J3's L_static has none:
+    d/dphi [lstar(1+phi, 0, 1-phi, 0)/r^2] at 0 = Lambda/Kp
+K13 flat slices B = 1: lstar(1+phi, q, 1, 0)/r^2 = (-Lambda*(phi + 1)**2 - 2*a0p*(phi + 1)*(a0p*(phi + 1)*log((a0p*(phi + 1) + Abs(q))/(a0p*(phi + 1))) - Abs(q)) + mu**2*phi**2)/(2*Kp*(phi + 1))
+K14 witness N = 2 - 1/(r+1), B = 1 + 1/(r+1): N' = (r + 1)**(-2), gradient part r^2(4N'B' + 2NB'^2/B) = -6*r**2/((r + 1)**4*(r + 2))
+K15 lgrav 0 K 1 (Nw 1) (Nw' 1) (Bw 1) (Bw' 1) = -1/(32*Kk) ; expected -1/(32K): residual 0
+    pstar 1 1 (3/2) (1/4) (3/2) = 3/20
+    lgrav_noslip residual: 0

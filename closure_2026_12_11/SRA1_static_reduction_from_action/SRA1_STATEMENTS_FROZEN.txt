@@ -1,0 +1,266 @@
+import SRA1_Defs
+
+/-!
+# SRA1 interface: every proposed statement, proofs left as `sorry`
+
+Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+
+Blocks (see SRA1_DESIGN.md for the hand derivations and the sympy residuals of sra1_check.py):
+* A (module SRA1_Static): the static spherical configuration is a background; exact values of sqrt(-g), Q, n, A,
+  |P|, Pi and of the record's matter density `BHS1.A6.Ldens` on it, with P != 0.
+* C (module SRA1_Geom): HIL1's Ricci scalar and Hilbert density on it, exactly: a total r-derivative plus
+  r^2 (4 N'B' + 2 N B'^2/B)/(4K) - Lam N B^3 r^2/(2K), per sin theta.
+* B (module SRA1_Legendre): the P slot of `Ldens` at P != 0 (general jet), the law's W, the P equation on the static
+  jet, and the Legendre step (the eliminated density is the maximum over p, reached only at p = p*).
+* D (module SRA1_Link): the total static density; with p = p* and N = 1 + Phi, B = 1 - Phi it is
+  r^2 [FPC1A5.Ldens a0 K mu 0 Lam (-Lam/K) Phi Phi' + Rem] plus a divergence; Rem is O(|Phi|) relative and not zero.
+* E (module SRA1_PVar): the P and multiplier equations of the full chart action (every smooth compactly supported
+  variation of P and lam, metric and clock held, gam = 0): stationary iff lam = 0 and p = p* on the chart.
+-/
+
+noncomputable section
+namespace SRA1
+open BHS1.A5 BHS1.A6 HIL1 MeasureTheory
+open scoped ContDiff
+
+variable {U : Set ℝ} {N B p : ℝ → ℝ} {lam : X → ℝ}
+
+/-! ## Block A: the static configuration and the exact matter density -/
+
+/-- A1: the static configuration's metric is an HIL1 background on the chart domain D6 U. -/
+theorem sGf_background (hS : SData U N B) : Background (D6 U) (sGf N B) := by sorry
+
+/-- A2: sqrt(-g) = N B^3 r^2 sin theta. -/
+theorem sq_static (hS : SData U N B) {x : X} (hx : x ∈ D6 U) :
+    sq (sGf N B) x = N (x 1) * B (x 1) ^ 3 * x 1 ^ 2 * Real.sin (x 2) := by sorry
+
+/-- A3: Q = 1/N (the clock tau = t). -/
+theorem Q_static (hS : SData U N B) {x : X} (hx : x ∈ D6 U) : (sj N B p lam x).Q = (N (x 1))⁻¹ := by sorry
+
+/-- A3: n^a = (1/N, 0, 0, 0). -/
+theorem nu_static (hS : SData U N B) {x : X} (hx : x ∈ D6 U) (c : Fin 4) :
+    (sj N B p lam x).nu c = if c = 0 then (N (x 1))⁻¹ else 0 := by sorry
+
+/-- A4: the clock's acceleration A_m = (0, N'/N, 0, 0) (from the jet's Christoffel symbols and dQ, exactly). -/
+theorem A_static (hS : SData U N B) {x : X} (hx : x ∈ D6 U) (m : Fin 4) :
+    (sj N B p lam x).A m = if m = 1 then deriv N (x 1) / N (x 1) else 0 := by sorry
+
+/-- A5: |P| = |p|/B. -/
+theorem Pn_static (hS : SData U N B) {x : X} (hx : x ∈ D6 U) : (sj N B p lam x).Pn = |p (x 1)| / B (x 1) := by sorry
+
+/-- A5: Pi = p'/B^2 + 2p/(r B^2) + p B'/B^3 (no differentiability of p needed: both sides read `deriv p`). -/
+theorem Pi_static (hS : SData U N B) {x : X} (hx : x ∈ D6 U) : (sj N B p lam x).Pi = PiS B p (x 1) := by sorry
+
+/-- A6 (main of block A): the record's matter density on the static configuration, exactly, for every W, F, gam, lam:
+sqrt(-g)[mu^2 (Q-1)^2/(2K) + P.A - W(K|P|) - gam F(Pi) + lam n.P]
+  = sin theta * N B^3 r^2 [mu^2 (1/N - 1)^2/(2K) + p N'/(N B^2) - W(K|p|/B) - gam F(Pi)]. -/
+theorem Ldens_static (hS : SData U N B) {x : X} (hx : x ∈ D6 U) (mu gam K : ℝ) (W F : ℝ → ℝ) :
+    Ldens mu gam K W F (sj N B p lam x) =
+      Real.sin (x 2) * lmat mu gam K W F (x 1) (N (x 1)) (deriv N (x 1)) (B (x 1)) (p (x 1)) (PiS B p (x 1)) := by
+  sorry
+
+/-- A7: the multiplier density vanishes on the static configuration (P_0 = 0). -/
+theorem Elamj_static (hS : SData U N B) {x : X} (hx : x ∈ D6 U) : Elamj (sj N B p lam x) = 0 := by sorry
+
+/-- A-witness: the class SData has a non-flat member, N = 2 - 1/(r+1), B = 1 + 1/(r+1) on r > 0. -/
+theorem witness_SData : SData (Set.Ioi 0) Nw Bw := by sorry
+
+/-- A-witness: its lapse gradient is not zero (so A != 0 and p* != 0 there). -/
+theorem witness_deriv : deriv Nw 1 = 1 / 4 ∧ deriv Bw 1 = -(1 / 4) := by sorry
+
+/-! ## Block C: the Hilbert density on the static configuration -/
+
+/-- C1: HIL1's Ricci scalar of the static configuration, closed form (needs N, B twice differentiable: SData). -/
+theorem RsG_static (hS : SData U N B) {x : X} (hx : x ∈ D6 U) : RsG (sGf N B) x = RsS N B (x 1) := by sorry
+
+/-- C2 (main of block C): sqrt(-g)(R - 2 Lam)/(4K) = sin theta [ Vg'/(4K) + r^2 (4N'B' + 2N B'^2/B)/(4K)
+  - Lam N B^3 r^2/(2K) ], Vg = -r^2 (4 N B' + 2 B N'). Exact; the first term is a total r-derivative. -/
+theorem LEH_static (hS : SData U N B) {x : X} (hx : x ∈ D6 U) (Lam K : ℝ) :
+    LEH Lam K (sGf N B) x =
+      Real.sin (x 2) * (deriv (Vg N B) (x 1) / (4 * K) +
+        lgrav Lam K (x 1) (N (x 1)) (deriv N (x 1)) (B (x 1)) (deriv B (x 1))) := by sorry
+
+/-- C3: on flat slices (B = 1, B' = 0) the Hilbert density carries no gradient term at all: the Newtonian
+-(grad Phi)^2/(2K) of L_static needs the spatial potential (B != 1). -/
+theorem lgrav_flat (Lam K r n n1 : ℝ) : lgrav Lam K r n n1 1 0 = -(Lam * n * r ^ 2 / (2 * K)) := by sorry
+
+/-- C4: with no slip imposed (N = 1 + phi, B = 1 - phi) the gradient part is -(r^2 q^2)/(2K) times (1 - 2 phi/(1 - phi)),
+i.e. the Newtonian term and an O(phi) correction (q = phi'). -/
+theorem lgrav_noslip (K r φ q : ℝ) (hφ : φ ≠ 1) :
+    lgrav 0 K r (1 + φ) q (1 - φ) (-q) = r ^ 2 * (-(q ^ 2 / (2 * K)) + q ^ 2 * φ / (K * (1 - φ))) := by sorry
+
+/-- C-witness: the gradient part is not zero on the witness (C2 is not 0 = 0): at r = 1 it is -1/(32 K). -/
+theorem lgrav_witness (K : ℝ) :
+    lgrav 0 K 1 (Nw 1) (deriv Nw 1) (Bw 1) (deriv Bw 1) = -(1 / (32 * K)) := by sorry
+
+/-! ## Block B: the P slot at P != 0 and the Legendre step -/
+
+/-- B1: the P slot of the record's density at a general jet with G(P, P) > 0 (no symmetry of G assumed):
+d/deps Ldens(P + eps e) = sqrt(-g)[ G(e, A) - W'(K|P|) K (G(e,P) + G(P,e))/(2|P|) - gam F'(Pi) dPi(e) + lam n.e ]. -/
+theorem var_P_gen (mu gam K : ℝ) {W F : ℝ → ℝ} {w1 f1 : ℝ} (j : Jet) (e : Fin 4 → ℝ)
+    (hq : 0 < ∑ a, ∑ b, j.G a b * j.P a * j.P b) (hW : HasDerivAt W w1 (K * j.Pn)) (hF : HasDerivAt F f1 j.Pi) :
+    HasDerivAt (fun ε => Ldens mu gam K W F (jPl j e ε))
+      (Sg j.G * ((∑ a, ∑ b, j.G a b * e a * j.A b)
+        - w1 * K * (∑ a, ∑ b, j.G a b * (e a * j.P b + j.P a * e b)) / (2 * j.Pn)
+        - gam * f1 * piE j e + j.lam * ∑ a, j.nu a * e a)) 0 := by sorry
+
+/-- B2: the law's W: W(0) = 0, W'(0) = 0, and K W'(s) = a0 s/(a0 - s) on [0, a0). -/
+theorem Wlaw_zero (a0 K : ℝ) : Wlaw a0 K 0 = 0 := by sorry
+
+theorem Wlaw_hasDeriv {a0 K s : ℝ} (ha : 0 < a0) (hK : 0 < K) (hs : s < a0) :
+    HasDerivAt (Wlaw a0 K) (a0 * s / (K * (a0 - s))) s := by sorry
+
+/-- B3: with W = Wlaw the P slot has a derivative at every jet inside W's domain, P = 0 included (the |P| kink is
+absorbed by W'(0) = 0); the W term is a0 K (G(e,P) + G(P,e))/(2(a0 - K|P|)). -/
+theorem var_P_law (mu gam K a0 : ℝ) {F : ℝ → ℝ} {f1 : ℝ} (ha : 0 < a0) (hK : 0 < K) (j : Jet) (e : Fin 4 → ℝ)
+    (hdom : K * j.Pn < a0) (hP : 0 < ∑ a, ∑ b, j.G a b * j.P a * j.P b ∨ j.P = 0) (hF : HasDerivAt F f1 j.Pi) :
+    HasDerivAt (fun ε => Ldens mu gam K (Wlaw a0 K) F (jPl j e ε))
+      (Sg j.G * ((∑ a, ∑ b, j.G a b * e a * j.A b)
+        - a0 * K * (∑ a, ∑ b, j.G a b * (e a * j.P b + j.P a * e b)) / (2 * (a0 - K * j.Pn))
+        - gam * f1 * piE j e + j.lam * ∑ a, j.nu a * e a)) 0 := by sorry
+
+/-- B3': at gam = 0 the coordinate P slot c has derivative `EPj` (no hypothesis on F). -/
+theorem var_P_EPj (mu K a0 : ℝ) {F : ℝ → ℝ} (ha : 0 < a0) (hK : 0 < K) (j : Jet) (c : Fin 4)
+    (hdom : K * j.Pn < a0) (hP : 0 < ∑ a, ∑ b, j.G a b * j.P a * j.P b ∨ j.P = 0) :
+    HasDerivAt (fun ε => Ldens mu 0 K (Wlaw a0 K) F (jPl j (fun a => if a = c then 1 else 0) ε)) (EPj a0 K j c) 0 := by
+  sorry
+
+/-- B4: E_P on the static configuration: c = 0 gives sqrt(-g) lam/N, c = 1 gives
+sqrt(-g)(N'/N - a0 K p/(a0 - K|p|/B))/B^2, c = 2, 3 give 0. -/
+theorem EPj_static (hS : SData U N B) {x : X} (hx : x ∈ D6 U) (a0 K : ℝ) (c : Fin 4) :
+    EPj a0 K (sj N B p lam x) c =
+      sq (sGf N B) x * (if c = 0 then lam x / N (x 1)
+        else if c = 1 then (deriv N (x 1) / N (x 1) - a0 * K * p (x 1) / (a0 - K * (|p (x 1)| / B (x 1)))) / B (x 1) ^ 2
+        else 0) := by sorry
+
+/-- B5: the radial P equation solved: inside W's domain, n1/n = a0 K p/(a0 - K|p|/b) iff p = p*. -/
+theorem P_eq_iff {a0 K n n1 b pp : ℝ} (ha : 0 < a0) (hK : 0 < K) (hn : 0 < n) (hb : 0 < b)
+    (hdom : K * |pp| / b < a0) :
+    n1 / n - a0 * K * pp / (a0 - K * (|pp| / b)) = 0 ↔ pp = pstar a0 K n n1 b := by sorry
+
+/-- B5: p* lies inside W's domain. -/
+theorem pstar_dom {a0 K n n1 b : ℝ} (ha : 0 < a0) (hK : 0 < K) (hn : 0 < n) (hb : 0 < b) :
+    K * |pstar a0 K n n1 b| / b < a0 := by sorry
+
+/-- B6 (Legendre, one real variable): for |sigma| < a0, sigma y/K - W(|sigma|) <= (a0^2/K) h(|y|/a0). -/
+theorem legendre_le {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (y σ : ℝ) (hσ : |σ| < a0) :
+    σ * y / K - Wlaw a0 K |σ| ≤ a0 ^ 2 / K * legH (|y| / a0) := by sorry
+
+/-- B6: equality iff sigma = a0 y/(a0 + |y|) (the maximiser is unique). -/
+theorem legendre_eq_iff {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (y σ : ℝ) (hσ : |σ| < a0) :
+    σ * y / K - Wlaw a0 K |σ| = a0 ^ 2 / K * legH (|y| / a0) ↔ σ = a0 * y / (a0 + |y|) := by sorry
+
+/-- B7 (elimination on the static configuration, gam = 0): the matter part is at most its eliminated value, for every
+p inside W's domain. -/
+theorem lmat_le_lmatstar {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (mu : ℝ) (F : ℝ → ℝ) {r n n1 b pp pi : ℝ}
+    (hn : 0 < n) (hb : 0 < b) (hdom : K * |pp| / b < a0) :
+    lmat mu 0 K (Wlaw a0 K) F r n n1 b pp pi ≤ lmatstar a0 mu K r n n1 b := by sorry
+
+/-- B7: the value at p = p* is the eliminated value (gam = 0). -/
+theorem lmat_pstar {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (mu : ℝ) (F : ℝ → ℝ) {r n n1 b pi : ℝ}
+    (hn : 0 < n) (hb : 0 < b) :
+    lmat mu 0 K (Wlaw a0 K) F r n n1 b (pstar a0 K n n1 b) pi = lmatstar a0 mu K r n n1 b := by sorry
+
+/-- B7: for r != 0 the value is reached only at p = p*. -/
+theorem lmat_eq_iff {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (mu : ℝ) (F : ℝ → ℝ) {r n n1 b pp pi : ℝ}
+    (hr : r ≠ 0) (hn : 0 < n) (hb : 0 < b) (hdom : K * |pp| / b < a0) :
+    lmat mu 0 K (Wlaw a0 K) F r n n1 b pp pi = lmatstar a0 mu K r n n1 b ↔ pp = pstar a0 K n n1 b := by sorry
+
+/-- B-witness: p* is not zero on the witness (a0 = K = 1, r = 1). -/
+theorem pstar_witness_ne : pstar 1 1 (Nw 1) (deriv Nw 1) (Bw 1) ≠ 0 := by sorry
+
+/-! ## Block D: the link to FPC1 A5's L_static -/
+
+/-- D1: the total density (Hilbert + matter) on the static configuration = sin theta [Vg'/(4K) + lred], exactly. -/
+theorem total_static (hS : SData U N B) {x : X} (hx : x ∈ D6 U) (Lam mu gam K : ℝ) (W F : ℝ → ℝ) :
+    LEH Lam K (sGf N B) x + Ldens mu gam K W F (sj N B p lam x) =
+      Real.sin (x 2) * (deriv (Vg N B) (x 1) / (4 * K) +
+        lred Lam mu gam K W F (x 1) (N (x 1)) (deriv N (x 1)) (B (x 1)) (deriv B (x 1)) (p (x 1)) (PiS B p (x 1))) := by
+  sorry
+
+/-- D2: with gam = 0, W = Wlaw and p = p* at the point, the total density is sin theta [Vg'/(4K) + lstar]. -/
+theorem total_static_star (hS : SData U N B) {x : X} (hx : x ∈ D6 U) {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K)
+    (Lam mu : ℝ) (F : ℝ → ℝ) (hp : p (x 1) = pstar a0 K (N (x 1)) (deriv N (x 1)) (B (x 1))) :
+    LEH Lam K (sGf N B) x + Ldens mu 0 K (Wlaw a0 K) F (sj N B p lam x) =
+      Real.sin (x 2) * (deriv (Vg N B) (x 1) / (4 * K) +
+        lstar a0 Lam mu K (x 1) (N (x 1)) (deriv N (x 1)) (B (x 1)) (deriv B (x 1))) := by sorry
+
+/-- D2': for every p inside W's domain the total density is at most that value (P enters as a maximum). -/
+theorem total_static_le (hS : SData U N B) {x : X} (hx : x ∈ D6 U) {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K)
+    (Lam mu : ℝ) (F : ℝ → ℝ) (hdom : K * |p (x 1)| / B (x 1) < a0) :
+    LEH Lam K (sGf N B) x + Ldens mu 0 K (Wlaw a0 K) F (sj N B p lam x) ≤
+      Real.sin (x 2) * (deriv (Vg N B) (x 1) / (4 * K) +
+        lstar a0 Lam mu K (x 1) (N (x 1)) (deriv N (x 1)) (B (x 1)) (deriv B (x 1))) := by sorry
+
+/-- D3 (the identity behind J3, exact): with N = 1 + phi, B = 1 - phi (no slip imposed), q = phi',
+lstar = r^2 [ FPC1A5.Ldens a0 K mu 0 Lam (-Lam/K) phi q + Rem ]. The density slot of A5's L_static is -Lam/K:
+(A) carries the Lambda source that J3's L_static omits. -/
+theorem lstar_weak {a0 K : ℝ} (ha : 0 < a0) (hK : K ≠ 0) (Lam mu r φ q : ℝ) (hφ : |φ| < 1) :
+    lstar a0 Lam mu K r (1 + φ) q (1 - φ) (-q) =
+      r ^ 2 * (FPC1A5.Ldens a0 K mu 0 Lam (-(Lam / K)) φ q + Rem a0 Lam mu K φ q) := by sorry
+
+/-- D4: the remainder vanishes at phi = 0. -/
+theorem Rem_phi_zero (a0 Lam mu K q : ℝ) : Rem a0 Lam mu K 0 q = 0 := by sorry
+
+/-- D4: the remainder is O(|phi|) relative to the four leading terms, with the constant 40, on |phi| <= 1/2
+(sra1_check.py K11: worst sampled ratio 5.75; the constant is not sharp). -/
+theorem Rem_bound {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (Lam mu φ q : ℝ) (hφ : |φ| ≤ 1 / 2) :
+    |Rem a0 Lam mu K φ q| ≤
+      40 * |φ| * (q ^ 2 / K + mu ^ 2 * φ ^ 2 / K + |Lam| * φ ^ 2 / K + a0 ^ 2 / K * legH (|q| / a0)) := by sorry
+
+/-- D5: the remainder is not zero (J3's form is not exact on the configuration): Rem = -11/96 at a0 = K = mu = 1,
+Lam = 0, phi = 1/2, q = 0. -/
+theorem Rem_ne : Rem 1 0 1 1 (1 / 2) 0 = -(11 / 96) := by sorry
+
+/-- D6: the baryons enter by hand (not in (A)'s Lean density): adding -rho_b phi moves A5's density slot. -/
+theorem Ldens_baryons (a0 K μK C Λ ρ1 ρ2 φ q : ℝ) :
+    FPC1A5.Ldens a0 K μK C Λ ρ1 φ q - ρ2 * φ = FPC1A5.Ldens a0 K μK C Λ (ρ1 + ρ2) φ q := by sorry
+
+/-- D7 (main of block D): on the static configuration with N = 1 + Phi, B = 1 - Phi on U and p = p* at the point,
+the full chart density of (A) (Hilbert + matter, gam = 0, W = Wlaw) is
+sin theta [ Vg'/(4K) + r^2 (FPC1A5.Ldens a0 K mu 0 Lam (-Lam/K) Phi Phi' + Rem(Phi, Phi')) ]. -/
+theorem static_weak_link (hS : SData U N B) {x : X} (hx : x ∈ D6 U) {Φ : ℝ → ℝ}
+    (hN : ∀ r ∈ U, N r = 1 + Φ r) (hB : ∀ r ∈ U, B r = 1 - Φ r) {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K)
+    (Lam mu : ℝ) (F : ℝ → ℝ) (hp : p (x 1) = pstar a0 K (N (x 1)) (deriv N (x 1)) (B (x 1))) :
+    LEH Lam K (sGf N B) x + Ldens mu 0 K (Wlaw a0 K) F (sj N B p lam x) =
+      Real.sin (x 2) * (deriv (Vg N B) (x 1) / (4 * K) +
+        x 1 ^ 2 * (FPC1A5.Ldens a0 K mu 0 Lam (-(Lam / K)) (Φ (x 1)) (deriv Φ (x 1))
+          + Rem a0 Lam mu K (Φ (x 1)) (deriv Φ (x 1)))) := by sorry
+
+/-- D8: A5's spherical Euler-Lagrange equation of the leading density (density slot rho_b - Lam/K): the AQUAL equation
+with muB, the mass term, and the Lambda source -Lam r^2. -/
+theorem EL_link {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (mu Lam : ℝ) (ρb Φ : ℝ → ℝ) (r : ℝ) :
+    FPC1A5.ELsph a0 K mu 0 Lam (fun s => ρb s - Lam / K) Φ r = 0 ↔
+      deriv (fun s => s ^ 2 * (DRV1.muB (|deriv Φ s| / a0) * deriv Φ s)) r + r ^ 2 * (mu ^ 2 * Φ r)
+        = K * (r ^ 2 * ρb r) - Lam * r ^ 2 := by sorry
+
+/-! ## Block E: the P and multiplier equations of the chart action at static configurations (gam = 0) -/
+
+/-- E1: first variation of the matter action in P and lam (metric and clock held), gam = 0, W = Wlaw, p inside W's
+domain on U: d/deps at 0 = int [ sum_c E_P^c dP_c + E_lam dlam ]. -/
+theorem pvar_value (hS : SData U N B) {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (mu : ℝ) (F : ℝ → ℝ)
+    (hp : ContinuousOn p U) (hdom : ∀ r ∈ U, K * |p r| / B r < a0) (hl : ContinuousOn lam (D6 U))
+    {δP : Fin 4 → X → ℝ} {δl : X → ℝ} {Kc : Set X} (hV : PVar U δP δl Kc) :
+    HasDerivAt (dSP a0 mu K F N B p lam δP δl)
+      (∫ x, ((∑ c, EPj a0 K (sj N B p lam x) c * δP c x) + Elamj (sj N B p lam x) * δl x)) 0 := by sorry
+
+/-- E2 (main of block E): stationary under every admissible P / multiplier variation iff, on the chart, lam = 0 and
+p = p*(N, N', B): the P equation of the full chart action IS the Legendre elimination. -/
+theorem pvar_equations (hS : SData U N B) {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (mu : ℝ) (F : ℝ → ℝ)
+    (hp : ContinuousOn p U) (hdom : ∀ r ∈ U, K * |p r| / B r < a0) (hl : ContinuousOn lam (D6 U)) :
+    (∀ (δP : Fin 4 → X → ℝ) (δl : X → ℝ) (Kc : Set X), PVar U δP δl Kc →
+        HasDerivAt (dSP a0 mu K F N B p lam δP δl) 0 0) ↔
+      (∀ x ∈ D6 U, lam x = 0) ∧ ∀ r ∈ U, p r = pstar a0 K (N r) (deriv N r) (B r) := by sorry
+
+/-- E-witness: the class PVar has, at any point of the chart, a member non-zero in every P slot and in lam. -/
+theorem pvar_nontrivial (hU : IsOpen U) {x0 : X} (hx0 : x0 ∈ D6 U) :
+    ∃ (δP : Fin 4 → X → ℝ) (δl : X → ℝ) (Kc : Set X), PVar U δP δl Kc ∧ (∀ c, δP c x0 ≠ 0) ∧ δl x0 ≠ 0 := by sorry
+
+/-- E-witness: E2 is not vacuous: on the witness with p = 0 (not p*) and lam = 0 some admissible variation has a
+non-zero derivative. -/
+theorem pvar_not_stationary (mu : ℝ) (F : ℝ → ℝ) :
+    ¬ ∀ (δP : Fin 4 → X → ℝ) (δl : X → ℝ) (Kc : Set X), PVar (Set.Ioi 0) δP δl Kc →
+        HasDerivAt (dSP 1 mu 1 F Nw Bw (fun _ => 0) (fun _ => 0) δP δl) 0 0 := by sorry
+
+end SRA1
+end
