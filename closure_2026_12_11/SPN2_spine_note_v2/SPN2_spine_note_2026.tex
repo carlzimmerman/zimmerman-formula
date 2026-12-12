@@ -1,0 +1,603 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\input{SPN2_facts_macros.tex}
+\setlength{\emergencystretch}{6em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\lean}[1]{\texttt{#1}}
+\title{A Machine-Checked Derivation Spine for a Dark-Energy-Scaled Acceleration Law:\\[2pt] What Is Proved, What Is Postulated, What Is Fitted}
+\author{\fact{creator}\\ \small \fact{affil}}
+\date{December 2026 (research note, version 2; no new observations)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+``Form B'' is an acceleration law of the MOND family (Famaey \& McGaugh 2012) whose scale is tied to the dark-energy density,
+$a_0=\kappa c\sqrt{G\rho_{\rm DE}}$. This note reports its derivation spine: the steps from a named list of postulates
+and data inputs to every formula the law's public gate table uses, each with one word; the PROVED steps are theorems
+of the Lean proof assistant with the Mathlib library and no physics axiom. This version 2 corrects version 1
+(doi:\fact{v1_doi}) where a sentence said more than the Lean statement it names: three PROVED rows rest, wholly
+(S13c, as an expansion history) or by one route (S9's Bianchi route, S13a's background statement), on classes that
+no universe with matter and a non-negative cosmological constant belongs to, five rows are a postulate plus
+arithmetic, algebra on computer-algebra expressions, a definition, an identity or a scalar inequality, three
+statements carry hypotheses version 1 did not print, and the sentence that every open gap was named is withdrawn.
+Version 2 both corrects sentences of version 1 and re-reads the record at a later pin: lanes that entered the record
+later are reported in their own section with their ids and words, and where a row's word read at the new pin differs
+from version 1's, both are printed. At origin \texttt{\factpin} the spine has \fact{n_rows9} steps and a
+black-hole row: \fact{c_proved} PROVED, \fact{c_pdisc} PROVED-DISCRETE, \fact{c_cwn} COMPLETE-WITH-NUMERICS,
+\fact{c_post} POSTULATE (the screen and the joint rule), \fact{c_fit} FITTED (the screen length) and \fact{c_open}
+OPEN, with the black-hole row OPEN as well. The PROVED count carries a qualification: S9 by its Bianchi route, S13a
+by its background statement and S13c as a history are proved on classes that ask a positive scale factor and the
+equations at every real time, which no universe with dust and $\rho_\Lambda\ge 0$ meets (S13a also holds through a
+statement that asks only a scale factor positive at every real time, with no Friedmann equation); S15 is the
+counted-once rule, itself a postulate, plus arithmetic; S13b
+is algebra on expressions from computer algebra; S8e is an identity; S14a's ``QUMOND well posed'' is a scalar
+inequality; S12c's zeros at the action's constants are computer algebra. The law is derived, not assumed as a rule:
+from the static Lagrangian postulated as P1, in spherical symmetry, the law \texttt{\fact{law}} follows; after $P$ is eliminated
+by its own equation, action (A)'s reduced static density is the full chain's static density, from which the law also
+follows, plus a bounded non-zero remainder (lane SRA1). The three-dimensional field
+equation is the action's Euler--Lagrange equation on any bounded open region, field nulls included, and on boxes with
+Dirichlet data it has at most one solution; the first of QUMOND's two Poisson solves is proved on all of space. The
+post-Newtonian field equations of the covariant action, derived by computer algebra, are Einstein's in the screened
+regime: $\gamma=\beta=1$ and $\alpha_1=\alpha_2=0$. On the rows the gates grade, the curl term that separates the
+action's field from the algebraic rule is small: in the lane's words, \fact{hl_plain}. Three constants stay fitted:
+$\kappa$ = \fact{kappa}, the cold share \fact{share} (a free initial condition by Carl's decision) and the screen
+length; \fact{bst_n} self-consistency closures fix none of them. The spine certifies formulas, not grades; this note
+adopts nothing and changes no gate word.
+\end{abstract}
+
+\section{What a spine is, and what this note claims}
+A law of gravity is used through formulas: the rotation-curve relation, the baryonic Tully--Fisher limit, the
+phantom (apparent extra) mass, the lensing mass, the Solar-System limits, the background expansion. Each formula
+rests on premises. A \emph{derivation spine} lists every premise by name and every step from the premises to each
+formula, and gives each step one word. The record's closure pass (DRV1 addendum A9) graded every row once with six
+words:
+\begin{itemize}\itemsep1pt
+\item PROVED: \fact{rule_proved};
+\item PROVED-DISCRETE: Lean proves existence, uniqueness and the Euler--Lagrange equations of a lattice functional, and
+the code behind the row's numbers computes exactly that functional;
+\item COMPLETE-WITH-NUMERICS: the code behind the row's numbers integrates exactly the Lean-stated equations, any other
+physics being a named postulate;
+\item POSTULATE: a named physical input the action does not derive; FITTED: a fitted constant;
+\item OPEN: none of the above, with the residual named.
+\end{itemize}
+Version 1 printed the words of the spine's step table, from the second addendum (\fact{n_proved} PROVED,
+\fact{n_partial} PROVED (PARTIAL), \fact{n_postrow} POSTULATE, \fact{n_fitrow} POSTULATE-FITTED). At origin
+\texttt{\factpin} the record grades the rows with the six words above; Table~\ref{tab:spine} prints both. The spine
+is the record's lane DRV1 (criteria committed alone at ad4a23c102 before any proof), extended by its addenda and by
+lanes with their own frozen criteria: ELV1 (the variation and the Bianchi step), ELV2 (uniqueness in three
+dimensions), PNX1 (post-Newtonian parameters from the action), HLZ1 (the size of the curl term) and, after version 1,
+others named in the spine's rows. Its overall word is \fact{spine_word}. This note reports what is proved, what is
+postulated and what is fitted, and what the Lean statement behind each PROVED word covers; it does not regrade any
+gate and does not say the data favour form B.
+
+\section{The action and the law}\label{sec:law}
+The static sector is of AQUAL type (Bekenstein \& Milgrom 1984): its Lagrangian density is $(a_0^2/8\pi G)\,F(|\nabla\phi|^2/a_0^2)$ with \texttt{F(s) = \fact{F_def}}.
+This choice is postulate P1, and the record labels it plainly: \fact{p1_status}. From it the following are theorems
+(Sections~\ref{sec:spine} and~\ref{sec:3d}):
+\begin{equation}
+\begin{gathered}
+\mu(x)=F'(x^2)=\frac{x}{1+x},\qquad \nabla\cdot\Big[\mu\Big(\frac{|\nabla\phi|}{a_0}\Big)\nabla\phi\Big]=4\pi G\rho,\\
+\frac{g^2}{a_0+g}=g_N,\qquad \nu(y)=\frac{1}{2}+\sqrt{\frac{1}{4}+\frac{1}{y}} .
+\end{gathered}
+\end{equation}
+The scale is not downstream of $F$. The tie
+\begin{equation}
+a_0=\kappa\,c\,\sqrt{G\rho_{\rm DE}}
+\end{equation}
+is three postulates: P5 ($a_0$ is $\kappa$ times a monomial in $c$, $G$, $\rho$), P6 (the value of $\kappa$, fitted)
+and P7 (which density: the footing). In Lean it is the definition \lean{DRV1.a0tie}; units then fix the monomial's
+exponents (\lean{DRV1.dim\_unique}, from the three dimension equations as typed in). In the record's own notation:
+\texttt{mu = \fact{mu_def}}; the field equation \texttt{\fact{field_eq}}; the law \texttt{\fact{law_g}}, i.e.\
+\texttt{\fact{law}}; and the tie \texttt{\fact{a0_law}}. In spherical symmetry the Gauss step and the inversion give
+the law from the field equation, so \fact{nu_derived}; the form of $F$ is the postulate. The limits follow:
+$1\le\nu(y)\le 1+1/y$ (Newtonian), $\nu\sqrt{y}\to 1$ (deep), and, for a point mass, the baryonic Tully--Fisher
+relation $(rg)^2\to GMa_0$ on either footing.
+
+The scale $a_0$ is computed on two footings, kept apart and never pooled: canonical, $\rho_{\rm DE}=\Omega_\Lambda
+\rho_{\rm crit}$, with $a_0$ = \fact{a0_can}\,m\,s$^{-2}$; alternative, $\rho_{\rm DE}=\rho_{\rm crit}$, with $a_0$ =
+\fact{a0_alt}\,m\,s$^{-2}$. With $\kappa$ = \fact{kappa} the alternative footing is \texttt{a0 = \fact{zfoot}}, with
+\texttt{\fact{zbounds}} proved from Mathlib's bounds on $\pi$. \fact{ratio_words} (\lean{DRV1.footing\_ratio}). The
+theorem \lean{DRV1.kappa\_of\_a0} is the identity $\kappa=a_0/(c\sqrt{G\rho})$ for $c,G,\rho>0$, true for every
+$\kappa$; the law, Tully--Fisher, phantom, lensing, Solar-System and background theorems take $a_0$ as a parameter.
+That nothing fixes the value of $\kappa$ is the record's reading of these facts, not a Lean theorem (the spine's own
+label for row S8e is ``\fact{s8e_v1}''). The record's committed footings imply $H_0$ =
+\fact{h0}\,km\,s$^{-1}$\,Mpc$^{-1}$ and $\Omega_\Lambda$ = \fact{omL}. The phantom density of a spherical system is
+proved \fact{phantom_sign}.
+
+The full postulate list has \fact{n_post} postulates and \fact{n_data} data inputs ($G$, $c$, $H_0$,
+$\Omega_\Lambda$); in the spherical, Friedmann--Robertson--Walker (FRW) and bounded-region scope \fact{n_post_scope}
+of them remain after the variation and the Bianchi step (Section~\ref{sec:3d}); addendum A10 names one more, P17, for
+the early-universe numerics (\fact{p17}). Besides the screen (P14) and the joint (P16), the action does not derive
+P15, rule~5: ``\fact{p15}''. The cold component of the theory, called cold dark energy, is a gravitating field
+component, not a particle; it enters the background as \fact{share} times the baryon density.
+
+\section{How the checking works}\label{sec:check}
+Every PROVED word rests on Lean~4 theorems over Mathlib's real numbers (Lean \fact{lean_tc}, Mathlib at commit
+\texttt{\fact{mathlib_rev}}). No physics premise is a Lean \texttt{axiom}. The premises enter in three ways: as fields
+of explicit structures, as hypotheses of the theorems that use them, and as definitions: the static Lagrangian's $F$
+(P1), the tie \lean{DRV1.a0tie}, and, in the early-universe row, the cold component's sound speed and velocity
+parameter, \lean{DRV1.csClock} and \lean{DRV1.vClock}, both defined as zero. Three explicit instances show that the
+structures are inhabited: a placeholder witness (\lean{DRV1.FormB.consistent}), a point mass whose field is the law
+(\lean{DRV1.StaticSphere.pointMass}, with zero density) and de~Sitter (\lean{DRV1.Background.exists\_bg}, with no
+matter). They do not show that the background structure holds a universe with matter and a non-negative
+cosmological constant: \lean{DRV1.Background}
+\fact{nva_bg_ask}, and the audit NVA1 proved that it has \fact{nva_bg_none}
+(\lean{NVA1.A2.empty\_bg\_matter\_lambda}): with dust and $\rho_\Lambda\ge 0$ the scale factor reaches zero at a
+finite time. \texttt{\#print axioms} lists only Lean's own three axioms (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}) for \fact{drv1_ax} DRV1 theorems after its sixth addendum and \fact{drv1_xax} cross-library
+constants after its second, \fact{e1_ax} of ELV1's second addendum, \fact{e2_ax} of ELV2's and \fact{pn_ax} of PNX1's. There is no
+\texttt{sorry} and no \texttt{native\_decide}.
+
+Each lane also runs \emph{mutation twins}: a copy of the library with one premise changed (for example $\kappa$
+changed, or the flux replaced by a non-monotone one), with the set of theorems that must then fail written down before
+the run. DRV1's second addendum ran \fact{drv1_mut_c} controls and \fact{drv1_mut_t} twins, and every twin failed exactly its predicted set; its third ran a \fact{a3_mut}, each failing exactly its predicted \fact{a3_mut_n} theorems; ELV2's twins read \fact{e2_mut}. One earlier twin did not match: in DRV1's first addendum
+\fact{a1_mut} step twins matched; in the record's words, ``\fact{a1_mut_why}'' (a literal in one theorem that the flip made wrong). That
+mismatch stands in the record as the result. Symbolic regressions (\fact{drv1_reg} in the second addendum, all exact)
+check that the record's numerical graders implement the closed forms Lean proves.
+
+\section{The spine}\label{sec:spine}
+Table~\ref{tab:spine} lists the \fact{n_rows9} steps and the black-hole row S18 with the word version 1 printed (the
+step table's word, second addendum) and the word each carries at origin \texttt{\factpin} (final table, addendum A9
+and later). Both are read from the spine file by script; the second agree with the record's counts: \fact{c_proved}
+PROVED, \fact{c_pdisc} PROVED-DISCRETE, \fact{c_cwn} COMPLETE-WITH-NUMERICS, \fact{c_post} POSTULATE, \fact{c_fit}
+FITTED, \fact{c_open} OPEN, and S18 OPEN (\fact{n_rows18} rows in all). The content column says what the Lean
+statements cover; Section~\ref{sec:cover} gives the hypotheses of the rows marked there.
+
+{\footnotesize
+\begin{longtable}{@{}p{1.3cm}p{9.6cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}
+\caption{The derivation spine. Content is summarised; each word is the record's.}\label{tab:spine}\\
+\toprule
+step & content (what the Lean covers) & version 1 & at the pin \\
+\midrule
+\endfirsthead
+\toprule
+step & content (what the Lean covers) & version 1 & at the pin \\
+\midrule
+\endhead
+S1 & the postulate structures are inhabited (three instances; the background instance is de~Sitter, without matter) & \fact{w_S1} & \fact{fw_S1} \\
+S2a & the radial density's derivative is the flux $\mu(g/a_0)\,g/4\pi G$ & \fact{w_S2a} & \fact{fw_S2a} \\
+S2b & the field equation is the action's Euler--Lagrange equation (spherical, and in three dimensions on any bounded open region) & \fact{w_S2b} & \fact{fw_S2b} \\
+S2c & spherical Gauss step: $\mu(g/a_0)\,g=g_N$ & \fact{w_S2c} & \fact{fw_S2c} \\
+S3 & $F'(x^2)=\mu(x)=x/(1+x)$ & \fact{w_S3} & \fact{fw_S3} \\
+S4 & the inversion to the law; $\nu$ derived in spherical symmetry & \fact{w_S4} & \fact{fw_S4} \\
+S5 & Newtonian limit; $0\le g-g_N\le a_0$ & \fact{w_S5} & \fact{fw_S5} \\
+S6 & deep limit, $\nu\sqrt{y}\to 1$ & \fact{w_S6} & \fact{fw_S6} \\
+S7 & baryonic Tully--Fisher limit for a point mass, on either footing & \fact{w_S7} & \fact{fw_S7} \\
+S8a & units fix the exponents of the monomial postulated in P5 & \fact{w_S8a} & \fact{fw_S8a} \\
+S8b & $a_0$ on the alternative footing, in closed form & \fact{w_S8b} & \fact{fw_S8b} \\
+S8c & $a_0$ on the canonical footing; the footings' ratio is $\sqrt{\Omega_\Lambda}$ & \fact{w_S8c} & \fact{fw_S8c} \\
+S8d & $a_0$ written through $\Lambda$ & \fact{w_S8d} & \fact{fw_S8d} \\
+S8e & $\kappa=a_0/(c\sqrt{G\rho})$, an identity for every $\kappa$ (that nothing fixes $\kappa$ is a reading)$^\ast$ & \fact{w_S8e} & \fact{fw_S8e} \\
+S9 & $a_0$ constant in time on flat FRW: for a $\rho_\Lambda$ conserved on its own, with $a>0$ at every real time; by the Bianchi route only on a class that holds no universe with dust of positive density and $\rho_\Lambda\ge 0$ (\lean{PNC1.bianchi\_route\_no\_dust})$^\ast$ & \fact{w_S9} & \fact{fw_S9} \\
+S10a & phantom mass $(\nu-1)M\ge 0$ & \fact{w_S10a} & \fact{fw_S10a} \\
+S10b & spherical phantom density & \fact{w_S10b} & \fact{fw_S10b} \\
+S10c & phantom density non-negative where $\rho\ge 0$ (spherical) & \fact{w_S10c} & \fact{fw_S10c} \\
+S10c-disc & the non-spherical field: slab and cylinder exact from QUMOND's one-dimensional relations; the disc phantom's sign condition in vacuum; QUMOND as a projection given the Helmholtz split; uniqueness on boxes; a lattice functional's minimiser$^\ast$ & \fact{w_S10cdisc} & \fact{fw_S10cdisc} \\
+S11a & lensing equals dynamics under no slip; lensing mass $M+M_{\rm ph}$ & \fact{w_S11a} & \fact{fw_S11a} \\
+S11b & a conformal factor cancels from $\Phi+\Psi$; the null cone is kept & \fact{w_S11b} & \fact{fw_S11b} \\
+S12a & Solar System: relative excess at most $a_0/g_N$ & \fact{w_S12a} & \fact{fw_S12a} \\
+S12b & the screen: exactly Newton inside $L_*$, the law outside (P14) & \fact{w_S12b} & \fact{fw_S12b} \\
+S12c & aether parameters: $\alpha_1$, $\alpha_2$ as algebra off the action's constants; their zeros at the action by computer algebra; $c_T$ from the literature formula (P13)$^\ast$ & \fact{w_S12c} & \fact{fw_S12c} \\
+S12d & post-Newtonian order: $\gamma=\beta=1$ from derived field equations & \fact{w_S12d} & \fact{fw_S12d} \\
+S13a & a conserved current dilutes as $a^{-3}$ for a scale factor positive at every real time (no Friedmann equation; $a=e^t$ is a member, \lean{PNC1.comoving\_member}); in the background structure, which holds no universe with baryons and $\rho_\Lambda\ge 0$ (\lean{PNC1.background\_no\_matter})$^\ast$ & \fact{w_S13a} & \fact{fw_S13a} \\
+S13b & algebra on the clock sector's background energy and stress as given by computer algebra, not derived from the clock action$^\ast$ & \fact{w_S13b} & \fact{fw_S13b} \\
+S13c & expansion rate with the cold share: a rewrite of the postulated Friedmann equation at one instant; as a history only in the background structure, which holds no universe with baryons and $\rho_\Lambda\ge 0$ (\lean{PNC1.background\_no\_matter})$^\ast$ & \fact{w_S13c} & \fact{fw_S13c} \\
+S13d & early-universe perturbations reduce to the cold-dust equations when the cold component's equation of state, sound speed and velocity parameter are zero, put in by definition$^\ast$ & \fact{w_S13d} & \fact{fw_S13d} \\
+S14a & static-law health: no ghost, ellipticity, the scalar inequality $(y\nu)'>1$ (no theorem on QUMOND's well-posedness)$^\ast$ & \fact{w_S14a} & \fact{fw_S14a} \\
+S14b & clock and light-cone health: finite-dimensional and algebraic statements, the chain's continuum hypotheses on the torus for constant media, and energy, Hardy and Morawetz identities on all of space (sub-statements); the scalar sector healthy for $\varepsilon>0$, $0<\alpha<2$, a range that by the record's computer algebra excludes the action's constants, $\varepsilon=\alpha=0$$^\ast$ & \fact{w_S14b} & \fact{fw_S14b} \\
+S15 & counted once: total mass is one plus the share times the baryons; the postulated rule~5 (P15) plus arithmetic$^\ast$ & \fact{w_S15} & \fact{fw_S15} \\
+S16 & rule~6, the joint of the slow and fast layouts (P16) & \fact{w_S16} & \fact{fw_S16} \\
+S17 & the screen length $L_*$ & \fact{w_S17} & \fact{fw_S17} \\
+S18 & action (A)'s static spherical vacuum solution (the black-hole row, added after version 1) & --- & \fact{fw_S18} \\
+\bottomrule
+\end{longtable}}
+
+\subsection{What the Lean behind the marked rows covers}\label{sec:cover}
+\emph{S9.} Two routes. \lean{ELV1.FRW.lambda\_rho\_const}: for a scale factor positive at every real time and a
+$\rho_\Lambda$ with pressure $-\rho_\Lambda$ conserved on its own, $\rho_\Lambda$ is constant; no Friedmann equation
+is assumed, and the conservation of $\Lambda$ on its own is the first branch of P8'. \lean{ELV1.FRW.lambda\_const\_of\_einstein}
+(the Bianchi route): if $a>0$ and $G^{\mu\nu}=k\,T^{\mu\nu}$ ($k\ne 0$) hold at every real time and the rest of the
+fluid is conserved on its own, $\rho_\Lambda$ is constant. Here $k$ is the coupling in $G^{\mu\nu}=k\,T^{\mu\nu}$, not
+a spatial curvature (the metric is flat FRW). The contracted Bianchi identity itself
+(\lean{ELV1.FRW.bianchi\_frw}) and the converse for $w\ne -1$ (\lean{ELV1.FRW.rho\_varies}) assume no Einstein
+equation.
+
+Since version 1 the record proves that the Bianchi route's class holds no universe with dust and
+$\rho_\Lambda\ge 0$. \lean{PNC1.bianchi\_route\_no\_dust} takes every hypothesis of
+\lean{ELV1.FRW.lambda\_const\_of\_einstein} ($a>0$; $a$, $\dot a$, $\rho_\Lambda$ and the rest density
+differentiable; $G^{\mu\nu}=k\,T^{\mu\nu}$ with total density $\rho_\Lambda+\rho_m$ and total pressure
+$-\rho_\Lambda$; all at every real time; $k\ne 0$) with the rest dust (pressure zero) conserved on its own,
+$\rho_m(0)>0$ and $\rho_\Lambda(0)\ge 0$, and shows that they are contradictory, for every $k\ne 0$. For $k<0$ the
+time-time component asks $\rho_\Lambda(0)+\rho_m(0)\le 0$; for $k>0$ it bounds $\dot a^2a$ below by a positive
+constant, which no scale factor positive at every real time allows (\lean{PNC1.no\_global\_lower}). The class itself
+is not empty: in its dust form de~Sitter with $k=1$, $\rho_\Lambda=3$ and rest density zero is a member
+(\lean{PNC1.bianchi\_route\_nonempty}), and NVA1's member, $a=\cosh t$ with $k=1$ and $\rho_\Lambda=1$, has a rest
+whose pressure is not zero and whose density is negative at $t=0$ (\lean{NVA1.C.FRWw.w\_lambda\_const\_of\_einstein}).
+The record proves the same exclusion for the structure \lean{DRV1.Background}, for $G>0$, $1+X>0$, $n(0)>0$ and
+$\rho_\Lambda\ge 0$ (\lean{NVA1.A2.empty\_bg\_matter\_lambda}, restated as \lean{PNC1.background\_no\_matter}); the
+members of that structure the record exhibits are de~Sitter, without matter (\lean{DRV1.Background.exists\_bg}), and
+a static one with matter and negative $\rho_\Lambda$ (\lean{NVA1.A2.bgStatic}). It proves it also for the full
+chain's all-time Einstein structure (\lean{FPC1A13.no\_global\_matter\_nonnegLambda}).
+
+On an interval of time the full chain's class \lean{FPC1A13.EinsteinFRWOn} holds a universe with dust and
+$\rho_\Lambda>0$: \lean{PNC1.interval\_matter\_member} exhibits one on $(t_b,\infty)$, $t_b<0$, with $G=H_0=1$,
+$X$ = \texttt{\fact{pnc_X}}, $n(0)=1$ and $\rho_\Lambda(0)=1$ (units, not either footing's values); on it
+$\rho_\Lambda$ and $a_0$ are constant and the dust and expansion statements hold. The full-chain note
+(doi:\fact{fcn_doi}) states the background on such an interval (\lean{FPC1A13.T8\_background\_matter}); rows S9, S13a
+and S13c do not cite this class. The spine's PROVED word for S9 rests on its rule's ``stated scope'' clause, the
+scope being ``\fact{s9_scope}''.
+
+\emph{S13a and S13c.} \lean{DRV1.conserved\_comoving}: for $a>0$ and $n'=-3(a'/a)\,n$ at every real time, the
+product $n\,a^3$ is constant; no Friedmann equation is assumed, and $a=e^t$ with $n=e^{-3t}$ is a member
+(\lean{PNC1.comoving\_member}; its density is not constant, \lean{PNC1.comoving\_member\_nontrivial}). The spine's
+statements inside the background structure, \lean{DRV1.Background.dust} and \lean{DRV1.Background.expansion}, ask the
+Friedmann equation with the share and $a>0$ at every real time, so they hold no universe with baryons and
+$\rho_\Lambda\ge 0$ (\lean{PNC1.background\_no\_matter}).
+\lean{DRV1.friedmann\_share} is the one-instant statement: if $H^2=(8\pi G/3)(\rho_{b0}/a^3+X\rho_{b0}/a^3+\rho_L)$ at
+an instant, then $H^2/H_0^2=(1+X)\Omega_b/a^3+\Omega_\Lambda$ there, a rewrite of postulate P10 with the dilution put
+in. The expansion history of a universe with baryons and $\rho_\Lambda\ge 0$ is therefore not a Lean statement of the
+spine.
+
+\emph{S15.} \lean{DRV1.counted\_once}: $M_b+XM_b=(1+X)M_b$ and $M_b/(M_b+XM_b)=1/(1+X)$ for $M_b>0$, $X\ge 0$, and
+\lean{DRV1.counted\_once\_value} gives the number at the fitted share. The physics is postulate P15 (rule~5); the
+spine's step table says ``\fact{s15_v1}''.
+
+\emph{S13b.} \lean{DRV1.frw\_dust\_QX17B}, \lean{DRV1.ac2q\_frw\_stress\_zero} and \lean{DRV1.Y\_gating} are ring
+identities on expressions taken from lane QX17B (a Lean algebra lane whose expressions come from the
+computer-algebra variation of lanes QX17 and QX17A) and from L297; they are not derived in Lean from
+the clock action (the spine's word: ``\fact{s13b_v1}''). The postulate list calls the clock's absence of stress on FRW
+supported, not derived (P10).
+
+\emph{S13d.} \lean{DRV1.cdm\_reduction} and \lean{DRV1.cold\_reduction} evaluate the fluid and hierarchy equations at
+equation of state zero and coupling zero, set by hand, with \lean{DRV1.csClock} and \lean{DRV1.vClock} defined as
+zero; \lean{DRV1.pressure\_bound} takes a small sound speed as a hypothesis. That the cold component has these values
+is the input, not a result.
+
+\emph{S14a.} The four theorems \lean{DRV1.F\_prime\_pos}, \lean{DRV1.ellipticity}, \lean{DRV1.ynu\_deriv\_gt\_one} and
+\lean{DRV1.nuB\_deriv\_neg} are scalar inequalities for positive arguments. ``QUMOND well posed'' in the spine's row
+names the inequality $1<{}$\texttt{ynuDeriv}$(y)$ for $y>0$ (\lean{DRV1.ynu\_deriv\_gt\_one}), where
+\texttt{ynuDeriv} is the derivative of $y/2+\sqrt{y^2/4+y}$ (\lean{DRV1.ynu\_hasDeriv}), which equals $y\,\nu(y)$ for
+$y>0$ (\lean{DRV1.ynu\_eq}). That $y\mapsto y\,\nu(y)$ is therefore strictly increasing on $y>0$ is a consequence
+(the mean value theorem), not a Lean declaration of the spine. No Lean theorem states the
+well-posedness of QUMOND's equations (existence, uniqueness, continuous dependence). What is proved for QUMOND's two
+solves is in Section~\ref{sec:3d}.
+
+\emph{S8e.} See Section~\ref{sec:law}: an identity, true for every $\kappa$.
+
+\emph{S10c-disc.} \lean{DRV1.slab\_exact}: if $g'=(\nu g_N)'$ everywhere and $g(0)=g_N(0)=0$, the law holds at every
+height; \lean{DRV1.cylinder\_exact}: $(Rg)'=(R\nu g_N)'$ gives the law at every $R\ne 0$. Both start from QUMOND's
+one-dimensional (curl-free) relations. That the action's AQUAL equation gives the law in these two symmetries is not
+a Lean statement; in spherical symmetry it is (\lean{DRV1.spherical\_law}). \lean{DRV1.phantom\_negative\_iff} is
+the vacuum case, and \lean{DRV1.qumond\_projection} takes the Helmholtz split as a hypothesis.
+
+\emph{S12c} (not decided in the fidelity check of version 1; settled here from the Lean). \lean{DRV1.alpha1\_clock}
+asks $K_B\ne 0$ ($c_{14}$ free); \lean{DRV1.alpha2\_clock} asks $K_B\ne 0$, $c_2\ne 0$ and $c_{14}\ne 2$;
+\lean{PNX1.khronon\_alpha2\_eq\_closed} asks $c_2\ne 0$ and $c_{14}\ne 2$; \lean{DRV1.alpha2\_zero\_locus} asks
+$c_{14}\ne 0$, $c_2\ne 0$ and $c_{14}\ne 2$. Form B's action has no $c_1$, $c_2$, $c_3$ or $c_4$ term (so $K_B=0$ and
+$c_{14}=c_2=0$), so each of these is a statement about the khronon off the action's constants. At the action
+\lean{PNX1.fj\_undefined\_at\_action} (no hypothesis; four identities between numerals) checks that the literature
+formulas' denominators vanish, and \lean{PNX1.derived\_zero\_at\_c14\_zero} (no hypothesis) evaluates the formula
+derived for $c_2\ne 0$ at $c_{14}=0$ for every $c_2$ (at $c_2=0$ through Lean's convention that division by zero gives
+zero). The zeros at the action are PNX1's computer algebra (Section~\ref{sec:pn}). \lean{DRV1.cT\_clock} (no
+hypothesis) is $1/(1-(K_B-K_B))=1$ on Jacobson's literature formula (P13).
+
+\emph{S14b} (not decided in the fidelity check of version 1; settled here from the Lean). \lean{DRV1.scalar\_healthy}:
+for $0<\varepsilon$, $0<\alpha$ and $\alpha<2$, the kinetic coefficient $(8+12\varepsilon)/\varepsilon$ and the
+gradient coefficient $4(2-\alpha)/\alpha$ are positive and so is their ratio $c_s^2$ (no ghost, no gradient
+instability). These are the coefficients of KM1's khronometric family ($\lambda=1+\varepsilon$,
+$\alpha=r\varepsilon$) after its two constraints are eliminated, which \lean{DRV1.reduced\_scalar} shows for
+$k\ne 0$, $\varepsilon\ne 0$ and $r\ne 0$. \lean{DRV1.ghost\_if\_eps\_neg} gives a negative kinetic coefficient (a
+ghost) for $-2/3<\varepsilon<0$. The Lean does not place action (A) in $(\varepsilon,\alpha)$. The record's computer
+algebra does: KM1's script sets \texttt{\fact{km1_map}}, and PNX1 reads the action's constants as $c_{14}=0$ and
+$c_2=0$ (the action has no $c_1$, $c_2$, $c_3$ term). Together they put the action's constants at
+$\varepsilon=\alpha=0$, outside this range (both inequalities are strict), where the kinetic coefficient
+$(8+12\varepsilon)/\varepsilon$ is not defined. The scalar sector's health at the action's own constants is therefore
+not a statement of the spine; the placement at $\varepsilon=\alpha=0$ is the record's computer algebra, not Lean.
+KM1's own values (\fact{km1_window})
+are those of the earlier khronon of L297. The other items are finite-dimensional statements:
+\lean{DRV1.kin\_entries} at $\eta=0$ (the $\beta=0$ route, where the gradient entry is zero by that hypothesis) and
+\lean{DRV1.sigma\_eliminated} (with $k\ne 0$ and $\gamma_L\ge 0$), both for the record's $K(Q)$ on FRW with $a$, $K$,
+$N>0$ and $H\ne 0$; \lean{DRV1.tensor\_minkowski} for $K>0$; \lean{DRV1.g8b\_one\_cell}, one cell of the discretised
+chain (with $K>0$, face weight $w>0$, gradient $d\ne 0$, response $M\ge 1$ and floor $g\ge c_0>0$). The spine's row
+also lists, as sub-statements outside the counts, the chain's continuum hypotheses discharged on the torus for
+constant media and, on all of space, an energy identity with conservation, Hardy inequalities and the Morawetz
+identity (Section~\ref{sec:notproved}).
+
+\emph{S12b and S16.} The postulates P14 and P16 are Lean structures with their consequences proved; one of these,
+\lean{DRV1.P16Joint.lensing\_inside}, is algebra under a condition that is always true (noted by NVA1).
+
+\subsection{The rows that are not PROVED}\label{sec:notproved}
+\begin{itemize}\itemsep1pt
+\item \emph{S2b, the variation} (\fact{fw_S2b}). On bounded open regions the Euler--Lagrange equivalence holds for
+potentials twice continuously differentiable on all of space (once, for the weak form; Section~\ref{sec:3d}). After
+version 1 the record proved, as sub-statements outside the counts, a unique minimiser on boxes, the field equation
+almost everywhere off field nulls and, for data $\rho$ in $H^1_0$ of the box, the field equation almost everywhere on
+interior sets with field nulls included (lane SOB1); in the record's words, \fact{res_s2b}.
+\item \emph{S10c-disc, the disc field} (\fact{fw_S10cdisc}). QUMOND's first Poisson solve is proved on all of space and
+its second is closed in the weak sense for QUMOND's own field and continuous densities with compact support
+(Section~\ref{sec:3d}); a variational solver minimises a lattice functional whose
+minimiser Lean proves unique. The residual for COMPLETE is \fact{res_disc}; HLZ1 bounds the AQUAL--QUMOND difference
+where graded (Section~\ref{sec:curl}).
+\item \emph{S12d, post-Newtonian order} (\fact{fw_S12d}). The variation of the covariant action is computer algebra,
+not Lean, because Mathlib has no Lorentzian curvature of a general metric; a radial Euler--Lagrange expression nonlinear
+in the field is used as the stationarity condition; two parameters ($\zeta_1$, $\alpha_3$) and the Nordtvedt and
+Mercury combinations use the literature's PPN formulas (Will 2014); a clock held against a moving source is not
+derivable (Section~\ref{sec:pn}).
+\item \emph{S13d, the early universe} (\fact{fw_S13d}). The photon and neutrino Boltzmann hierarchy, recombination and
+the line of sight are numerics, named as P17; the fluid and hierarchy equations' form is the literature's (Ma \&
+Bertschinger 1995); the cold values are put in by definition (above); the share is fitted.
+\item \emph{S14b, clock health} (\fact{fw_S14b}). The continuum hypotheses of the multi-cell chain are discharged on
+the torus for constant media (a sub-statement outside the counts) and remain open on the graded shell; the quadratic
+action's derivation from the covariant clock action is computer algebra; on all of space the spectral chain is
+replaced by sub-statements outside the counts (an energy identity with conservation, Hardy inequalities, the Morawetz
+identity) and, in the record's words, \fact{res_s14b}. The action's constants lie outside the range of the scalar
+sector's health theorem by the record's computer algebra (Section~\ref{sec:cover}). ELV1's fourth addendum had
+called the integrated decay proved; its fifth reads \fact{e1a4_withdrawn} (\fact{e1a4_new}) and proves a version on a
+window class, \fact{e1a5_word}. Its sixth reads, for the galaxy medium on all of space: no growing mode,
+\fact{e1a6_d}; exterior Hardy, \fact{e1a6_b}; local energy decay, \fact{e1a6_cg}; and, for a uniform host,
+\fact{e1a6_u}, with local energy decay \fact{e1a6_ch}. The spine at the pin carries neither addendum.
+\item \emph{S18, the black hole} (\fact{fw_S18}). Added after version 1; this note does not report it. Section~\ref{sec:since}
+lists the later lanes' words.
+\end{itemize}
+
+\section{The three-dimensional field equation: variation and uniqueness}\label{sec:3d}
+\emph{Variation (ELV1).} In spherical symmetry the radial action is stationary on an interval, for an inward field
+($\phi'>0$ there), exactly when the field equation holds there (\fact{e1_s2b}; \lean{ELV1.radial\_stationary\_iff});
+the proof goes through differentiation under the integral, integration by parts and the fundamental lemma of the
+calculus of variations, which Mathlib lacks and the lane proves with smooth bump functions. In three dimensions the
+same holds on any bounded open region $U$ (\lean{ELV1.D3.formB\_stationaryU\_iff}): for $\phi$ twice continuously
+differentiable on all of space and $\rho$ continuous on the closure of $U$, the functional is stationary if and only if
+the field equation holds at every point of $U$. Field nulls ($\nabla\phi=0$) are included (\fact{e1_n}), because the
+flux $v\mapsto\mu(|v|/a_0)\,v$ is continuously differentiable with derivative zero at $v=0$
+(\lean{ELV1.D3.Jv\_contDiff}); general bounded domains are included (\fact{e1_d}). One consequence: a
+twice-differentiable stationary point has no field null where the density is non-zero
+(\lean{ELV1.D3.null\_forces\_vacuumU}). At a galaxy centre with a uniform core the deep limit gives
+\texttt{\fact{e1_core}}, which is only once differentiable; for once-differentiable potentials the weak form of the
+equation is equivalent to stationarity (\lean{ELV1.D3.formB\_weakU\_iff}). The Bianchi step on flat FRW is
+\fact{e1_s9}: the contracted Bianchi identity is computed from the FRW metric; a cosmological constant conserved on its
+own keeps $\rho_\Lambda$ and $a_0$ constant, while any other equation of state lets both vary. Derived instead from
+Einstein's equation, the constancy asks $a>0$ and the equation at every real time, which no flat universe with dust
+of positive density and $\rho_\Lambda\ge 0$ satisfies (\lean{PNC1.bianchi\_route\_no\_dust};
+Section~\ref{sec:cover}).
+
+\emph{Uniqueness (ELV2).} The flux is strictly monotone, $(J(u)-J(v))\cdot(u-v)>0$ for $u\ne v$
+(\lean{ELV2.JB\_strictMono}), proved from the Cauchy--Schwarz inequality and the strict increase of $t^2/(a_0+t)$.
+By the monotone-operator argument the field equation with given $\rho$ and given boundary values has at most one
+once-differentiable solution on a box, weak or strong (\lean{ELV2.formB\_weak\_unique},
+\lean{ELV2.formB\_strong\_unique}); so do the two linear Poisson steps of QUMOND (\lean{ELV2.poisson\_unique}). Two
+twice continuously differentiable stationary points of the action whose gradients vanish nowhere on the closed box
+and which agree on the boundary coincide (\lean{ELV2.stationary\_unique}); a version with field nulls is not a
+declaration on the spine. Word: \fact{e2_word}. Scope, as the lane states it: the residuals are \fact{e2_resid};
+existence and the Helmholtz identification are \fact{e2_c}. A check made after the words explains why the whole-space
+case needs another statement: near a point mass in the deep regime the action density falls as $1/r$. \fact{e2_log},
+so on all of space the physical solution is not the minimiser of a finite functional, and whole-space uniqueness must
+be stated for differences of solutions with a decay condition.
+
+\emph{Existence of the first QUMOND solve (DRV1, third addendum; criteria committed alone at 562d0d9347).} For a
+twice continuously differentiable density with compact support, the Newtonian potential $u=-G\,(1/|x|)*\rho$ is
+twice continuously differentiable (\lean{DRV1.newtonPot\_contDiff}), satisfies $\nabla^2u=4\pi G\rho$ at every
+point of space (\lean{DRV1.newton\_poisson}), tends to zero at infinity (\lean{DRV1.newtonPot\_decay}), and is the unique decaying solution among twice continuously differentiable
+ones (\lean{DRV1.poisson\_unique\_decaying}). Word: \fact{a3_word}, in \fact{a3_n} theorems built on Mathlib's
+convolution calculus, polar integration, integration by parts and a regularised kernel. The phantom source of the
+second solve, \texttt{\fact{a3_V}}, is proved continuous with explicit bounds; the second solve followed in two more
+addenda. The fourth splits it without Riesz transforms into \fact{a4_word}. The fifth shows that at the isotropic
+linear null $g_N=-c\,x$ (the centre of a smooth spherical density) no potential twice differentiable at the null has
+gradient $-V(g_N)$ at every other point (\lean{DRV1.null\_no\_go}): there the phantom source grows like the square
+root of the distance. The Lean statement covers this one model, not every null of a Newtonian field. Read weakly, the
+second solve is \fact{a5_weak} for every continuous remainder of that decay (\lean{DRV1.phiW\_weak}). The sixth
+addendum replaces the point-mass monopole by a uniform ball's and assembles the weak potential: QUMOND's second solve
+is \fact{a6_word} (\lean{DRV1.qumond\_weak\_solve}, for a continuous density with compact support, centre of mass
+at the origin and positive mass; criteria committed alone at 1b9d8744f6). The residual is
+existence for the action's own AQUAL equation on all of space, and densities without compact support.
+
+\section{Post-Newtonian parameters from the action}\label{sec:pn}
+The covariant action of form B, as the record writes it (its ``form (A)''), is
+\begin{center}\footnotesize\texttt{\fact{pn_action}}\end{center}
+It has no $c_1$, $c_2$, $c_3$ \fact{pn_noc} and no constant term in the clock's acceleration squared. PNX1 varied it by computer
+algebra (sympy) on a general Lorentzian metric, with the Christoffel symbols computed from the metric and no
+space-time split assumed. The clock's stress vanishes at its equilibrium, and that equilibrium solves the clock's own
+equation, so in the screened regime with a free clock \fact{pn_einstein}. The static nonlinear expansion then has the
+unique solution \texttt{\fact{pn_unique}} (and $\zeta_2=\zeta_3=\zeta_4=0$); the moving-source linear theory gives
+$\alpha_1=\alpha_2=0$, with general relativity and the Einstein-aether results of Foster \& Jacobson (2006) as controls. A Lean
+library checks the extracted coefficient equations (\lean{PNX1.static\_ppn\_unique}).
+
+Against the record's earlier numbers the words are: $\gamma$ = \fact{pn_gamma} and $\beta$ = \fact{pn_beta}, both MATCH;
+$\alpha_1$ \fact{pn_a1w}; $\alpha_2$ \fact{pn_a2w}. The last word needs plain words. The record had graded $\alpha_2$
+with a formula of Blas, Pujol\`as and Sibiryakov in a parametrisation with constants $(\alpha_c, c_2)$,
+\texttt{\fact{pn_a2_bps}}. Form B's action contains neither constant, and both that formula and the Foster--Jacobson
+form are $0/0$ there. For the record's parametrisation the derived clock value is the Foster--Jacobson closed form, not
+the formula used; the two differ by \texttt{\fact{pn_a2_diff}} (\lean{PNX1.khronon\_vs\_km3}, for $c_2\ne 0$ and $c_{14}\ne 2$). The
+earlier rows differ from the derived zero by at most \fact{pn_a2_km3} for $\alpha_2$ and \fact{pn_a1_km3} for
+$\alpha_1$, and the derived zeros pass the pulsar and lunar-laser-ranging bounds. The formula is corrected; the gate
+word is unchanged.
+
+Two regimes are reported as they came out. Unscreened with a free clock the record reads ``\fact{pn_U}''; the clock falls with the source
+and the law is not seen. A clock held in the cosmic frame against a moving source is inconsistent, and its word is
+\fact{pn_hold}: the missing piece is \fact{pn_hold_miss}. A static held clock adds a Helmholtz term of
+the form $\mu_K^2U$, not of PPN form; at the edge allowed by nucleosynthesis the constant anomalous acceleration it
+would give near the Sun is \fact{pn_helm}, printed beside and not graded. A mutation that inserts a khronometric
+$\lambda$ term shows that the zeros rest on the action having none: with it, \fact{pn_mutl}.
+
+\section{The curl term}\label{sec:curl}
+The gates read the law as the algebraic rule $g=\nu(g_N/a_0)\,g_N$. The action gives the AQUAL equation. AQUAL and the
+rule agree exactly in spherical symmetry (\lean{DRV1.spherical\_law}); in slab and cylinder symmetry Lean proves that
+QUMOND's one-dimensional relations give the rule (\lean{DRV1.slab\_exact}, \lean{DRV1.cylinder\_exact}); in a disc
+AQUAL and QUMOND differ by a curl term. Whether the Helmholtz identification of that term holds in general stays
+\fact{hl_nf} in Lean (Mathlib has no Helmholtz--Hodge decomposition). HLZ1 measured its size instead, with criteria
+committed alone at b6147b30c2: a new axisymmetric finite-volume solver for Newton, AQUAL and QUMOND on the same
+baryons, checked against exact spherical, slab and cylinder solutions and against an earlier independent solver
+(median difference \fact{hl_k3}\,dex, canonical / alternative). The shift
+$S_A=\log_{10}g_{\rm AQUAL}-\log_{10}[\nu(g_N/a_0)\,g_N]$ at each gate's graded radius reads:
+\begin{itemize}\itemsep1pt
+\item SPARC rotation curves (G10a): \fact{hl_sparc}. The gate is already graded on the exact field; the rms change it
+carries is \fact{hl_g10a}.
+\item The \fact{n_huds} gas-rich ultra-diffuse galaxies (G10c): \fact{hl_hud}. The median shift is \fact{hl_med}\,dex and at
+most \fact{hl_max} at any frozen sweep end, while moving the gate needs \texttt{\fact{hl_need}}: about \fact{hl_frac} of
+what is needed. AGC~114905 (G10c): \fact{hl_agc}.
+\item The Milky Way's vertical field (G16, exact-field column): \fact{hl_mw}; G16 stays NOT DECIDED by Carl's earlier
+decision.
+\end{itemize}
+AQUAL and QUMOND (the curl-free projection) differ by \fact{hl_aq}\,dex for these galaxies and AGC~114905. One frozen
+mutation of HLZ1, $a_0$ multiplied by ten on these galaxies, \fact{hl_m4}, because deep-regime ratios depend on shape only;
+the lane records the mutation as badly designed (its departure D3), and the $a_0$ wiring bites in its other twins. The curl term therefore does not
+account for the G10c fail; it is a numerical bound, not a Lean theorem.
+
+\section{What stays fitted}
+Three constants enter the spine only through postulates:
+\begin{itemize}\itemsep1pt
+\item $\kappa$ = \fact{kappa} (P6), word \fact{kappa_word}. It enters only the value theorems of $a_0$; the law, the
+Tully--Fisher limit, the phantom, lensing, Solar-System and background theorems take $a_0$ as a parameter and hold for
+any $\kappa$, as the mutation twin with $\kappa$ changed shows.
+\item The cold share \fact{share} (P11), fitted to the cosmic microwave background. By Carl's decision of 2026-12-10
+(option ``\fact{dec_choice}'') it is \fact{dec_541}, not a quantity the action must derive.
+\item The screen length $L_*$ (P14), \fact{lstar} on the gates that read it (\fact{lstar_mut1} for one other member of
+the screen family); at the pin its row word is \fact{fw_S17}.
+\end{itemize}
+BST1 asked whether the theory's own outputs could fix them, through \fact{bst_n} self-consistency closures written
+before any was solved: the phantom census against the share, the background against the law, a body's field against
+its screen, and variational, stability and energy closures. Its title states the result: ``\fact{bst_title}''. Per
+constant: $\kappa$ \fact{bst_kw} (one closure, $\kappa=\sqrt{2\pi/3}\,\Omega_m$, gives \fact{bst_kv} on the two
+footings, but random closures of the same form land in the window \fact{bst_krate} of the time); the share
+\fact{bst_xw} (the isolated fixed points are \fact{bst_xfix}, where the microwave background says \fact{bst_xcmb});
+$L_*$ \fact{bst_lw}, in the lane's words: ``\fact{bst_lwhy}''.
+
+\section{Open gaps}\label{sec:gaps}
+\emph{Library gaps} (Mathlib, at the commit above), as named at version 1's pin: Sobolev spaces and the direct method,
+so existence of solutions of the AQUAL form of the three-dimensional field equation (on boxes the record has since
+proved a unique minimiser, lane SOB1; on all of space it is open); the Helmholtz--Hodge decomposition on all of
+space, so the general identification of the curl term (bounded numerically in Section~\ref{sec:curl}); the
+Levi-Civita connection and curvature of a general Lorentzian metric, so the covariant variation and the general
+Bianchi identity; the Boltzmann hierarchy of photons and neutrinos (numerics, P17); and, for the multi-cell clock
+chain, Sobolev spaces with boundary conditions, closed quadratic forms and the Friedrichs extension. The record's own
+present list is the closure checklist of DRV1's addendum A22.
+
+\emph{Physics gaps}, which no library would close: the screen's covariant key is not defined by the action (P14,
+stated exactly as a Lean structure with its consequences proved), and rule~6, the joint between the law's halo and
+the reference layout, is not constructible in the action family (P16, likewise); the counted-once rule (P15) is a
+rule, not a solution of the action. The held-clock case of Section~\ref{sec:pn} needs a holding force the action does
+not supply. The tensor speed $c_T=c$ still rests on the literature formula for Einstein-aether (Jacobson \& Mattingly
+2004), postulate P13, which PNX1 did not recompute.
+
+\emph{Restricted classes.} The all-time background classes behind S9's Bianchi route, S13a's background statement
+and S13c's history hold no universe with dust of positive density and $\rho_\Lambda\ge 0$
+(\lean{PNC1.bianchi\_route\_no\_dust}, \lean{PNC1.background\_no\_matter}; Section~\ref{sec:cover}); a background on an
+interval of time, as the full-chain note uses, holds one (\lean{PNC1.interval\_matter\_member}) but is not part of the
+spine's rows. Version 1 said that every open gap was named; it did not name this one,
+and that sentence is withdrawn.
+
+\section{The gate record}
+The spine says which theorems each gate's formula rests on; the grade itself comes from numerics and data. The
+record's gate table, graded in the closure note (doi:\fact{cln_doi}) and amended by Carl's decision of 2026-12-10
+(file \path{closure_2026_12_10/CARLS_DECISION_2026-12-10_5P41_READ_AS_FREE.md}), reads on each footing:
+\fact{t_pass} PASSES / \fact{t_fail} FAILS (\fact{t_fails}) / \fact{t_nd} NOT DECIDED / \fact{t_nogo} NO-GO. The
+no-go is G0b, a covariant action that delivers rule~6 from its own dynamics: \fact{dec_g0b}, with
+``\fact{dec_g0b_letter}'' printed beside, so on the letter the tally is \fact{t_letter}. Nothing in this note changes
+any of these words.
+
+\section{Since version 1}\label{sec:since}
+Lanes that entered the record after version 1's pin (\texttt{\fact{v1_pin}}) and bear on its rows, each with its own
+word, without interpretation:
+\begin{itemize}\itemsep1pt
+\item PNF1, the fidelity check of the published notes against the Lean: \fact{w2_pnf1}. For this note \fact{pnf_n}
+entries: \fact{pnf_faith} FAITHFUL, \fact{pnf_strong} STRONGER IN PROSE (\fact{pnf_ctrl} of them controls),
+\fact{pnf_nlc} NOT A LEAN CLAIM, \fact{pnf_nd} NOT DECIDED; \fact{pnf_gaps} distinct gaps.
+\item NVA1, the non-vacuity audit of the spine's Lean names: \fact{w2_nva1}.
+\item ELV1, fifth addendum: \fact{e1a5_word}.
+\item HIL1: \fact{w2_hil1}. BHS1, eleventh addendum: \fact{w2_bhs1a11}. BHW1: \fact{w2_bhw1}.
+\item FEQ1: \fact{w2_feq1}.
+\item SRA1: \fact{w2_sra1}.
+\item TPS1: \fact{w2_tps1}. \fact{w2_tps1_tail}.
+\item GCW1: \fact{w2_gcw1}.
+\item ELV1, sixth addendum (galaxy medium on all of space): \fact{e1a6_d}; \fact{e1a6_b}; local energy decay,
+uniform host \fact{e1a6_ch}, galaxy \fact{e1a6_cg}; \fact{e1a6_u}.
+\item PNC1, Lean for the corrections of this note (Section~\ref{sec:cover}): its run of record at the pin prints
+\fact{pnc_build}; \fact{pnc_axioms} (axioms: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); and
+\fact{pnc_twins}. The lane's result file is not at the pin.
+\end{itemize}
+
+\section{Changes from version 1}\label{sec:changes}
+One line per distinct gap the fidelity check PNF1 found in version 1, and per claim version 2 adds or narrows at the
+level of the abstract and the table. Every other edit of a version-1 sentence (wording, a qualifier, a hypothesis
+printed, a later lane's sub-statement added) is listed, with the old and the new sentence, in the file
+CHANGES\_FROM\_V1.md of the archive; the fidelity check's entry files list every sentence it read.
+
+{\footnotesize
+\begin{longtable}{@{}p{2.6cm}p{4.6cm}p{5.6cm}p{3.0cm}@{}}
+\toprule
+gap & version 1 said & the Lean says & version 2 \\
+\midrule
+\endfirsthead
+\toprule
+gap & version 1 said & the Lean says & version 2 \\
+\midrule
+\endhead
+all-time classes & S9 (``Bianchi step''), S13a, S13c PROVED, with no restriction; Bianchi step ``so'' $\rho_\Lambda$ constant & \lean{ELV1.FRW.lambda\_const\_of\_einstein} and \lean{DRV1.Background} ask $a>0$ and the equations at every real time; no member with dust and $\rho_\Lambda\ge 0$ (\lean{NVA1.A2.empty\_bg\_matter\_lambda}; for the Bianchi route \lean{PNC1.bianchi\_route\_no\_dust}); \lean{DRV1.conserved\_comoving} alone carries S13a & abstract; Table; Sections~\ref{sec:cover}, \ref{sec:3d}, \ref{sec:gaps} \\
+S15 & PROVED & the postulated rule~5 plus a ring identity (\lean{DRV1.counted\_once}) & abstract; Table; Section~\ref{sec:cover} \\
+S13b & the clock sector's background energy and stress PROVED & ring identities on computer-algebra expressions (\lean{DRV1.frw\_dust\_QX17B}) & Table; Section~\ref{sec:cover} \\
+S13d & perturbations reduce to the cold-dust equations & cold values put in by definition (\lean{DRV1.csClock}, \lean{DRV1.vClock}) & Table; Section~\ref{sec:cover} \\
+S14a & ``QUMOND well posed'' & the scalar inequality (\lean{DRV1.ynu\_deriv\_gt\_one}) & Table; Section~\ref{sec:cover} \\
+null no-go & a classical second solve does not exist at a null & one model, the isotropic linear null (\lean{DRV1.null\_no\_go}) & Section~\ref{sec:3d} \\
+stationary points & two stationary points with equal boundary values coincide & also C$^2$ with non-zero gradient on the closed box (\lean{ELV2.stationary\_unique}) & Section~\ref{sec:3d} \\
+slab, cylinder & AQUAL and the rule agree exactly in slab and cylinder symmetry & from QUMOND's one-dimensional relations (\lean{DRV1.slab\_exact}, \lean{DRV1.cylinder\_exact}) & Sections~\ref{sec:cover}, \ref{sec:curl} \\
+the tie & listed under ``everything downstream of it is a theorem'' & the definition \lean{DRV1.a0tie}; postulates P5, P6, P7 & Section~\ref{sec:law} \\
+$\kappa$ free & ``nothing fixes it'' as a PROVED row & the identity \lean{DRV1.kappa\_of\_a0}; the rest is a reading & Section~\ref{sec:law}; Table \\
+premises & ``fields of explicit structures or hypotheses'' & also definitions (\lean{DRV1.csClock}, \lean{DRV1.vClock}, \lean{DRV1.a0tie}) & Section~\ref{sec:check} \\
+S12c (not decided) & aether parameters PROVED & algebra off the action's constants (each of the four statements asks $K_B\ne 0$ or $c_2\ne 0$); zeros at the action by computer algebra & Table; Section~\ref{sec:cover} \\
+S14b (not decided) & clock health PROVED (PARTIAL) & scalar sector for $\varepsilon>0$, $0<\alpha<2$; the Lean does not place the action; by the record's computer algebra (KM1's map, PNX1's constants) it sits at $\varepsilon=\alpha=0$, outside & Table; Sections~\ref{sec:cover}, \ref{sec:notproved} \\
+the law & derived ``from the action's static Lagrangian'' & from the Lagrangian postulated as P1; action (A)'s own static density is the chain's at leading order, with a non-zero remainder (SRA1) & abstract \\
+abstract count & the PROVED count without qualification & see the rows above & abstract \\
+``every open gap is named'' & printed in the abstract & the restriction above was not named & withdrawn; Section~\ref{sec:gaps} \\
+instances & three instances show the postulate set not vacuous & de~Sitter has no matter; the point mass has zero density & Section~\ref{sec:check} \\
+record words & the step table's words of the second addendum & the final table's words (A9 to A22) at the pin & abstract; Sections~1, \ref{sec:spine} \\
+\bottomrule
+\end{longtable}}
+
+\section{Limits}
+\begin{itemize}\itemsep1pt
+\item AI-assisted research programme; not peer reviewed. The proofs are machine-checked; the choice of what to
+formalize, the postulates and the summaries are not.
+\item A Lean theorem certifies a formula from its premises. It does not certify that the premises describe nature, and
+it does not grade any gate.
+\item The lanes were test lanes, not blind: their criteria were frozen before proofs or numbers, but their authors knew
+the record. Items marked post hoc set no word.
+\item The covariant variation and the post-Newtonian extraction are computer algebra checked against controls, not
+Lean.
+\item This version corrects sentences against the Lean statements they name. A further reading could still find an
+unstated hypothesis; numbers, data and gate words are read from the record as before, not re-derived.
+\item $\kappa$, the cold share and $L_*$ are fitted. The two footings are computed separately and never pooled.
+\item This note adopts nothing and changes no gate word. It does not say the data favour form B.
+\end{itemize}
+
+\section*{Software}
+Proofs: the Lean~4 theorem prover (de~Moura \& Ullrich 2021), version \fact{lean_tc}, with the Mathlib library (The
+Mathlib Community 2020) at commit \texttt{\fact{mathlib_rev}}. Computer algebra: SymPy (Meurer et al.\ 2017).
+Typesetting: Tectonic. This note uses no observational data of its own; the numbers it quotes from graded rows are
+those of the record.
+
+\section*{Data and code}
+Every number and word here is a macro read by script from committed record files at git commit \texttt{\factpin}. The
+archive holds those files, the lanes' Lean sources, version 1's text and the scripts that build and audit the note.
+
+\section*{References}
+\small
+Bekenstein, J., \& Milgrom, M.\ 1984, ApJ, 286, 7.\\
+Blas, D., Pujol\`as, O., \& Sibiryakov, S.\ 2011, JHEP, 04, 018.\\
+de~Moura, L., \& Ullrich, S.\ 2021, in Automated Deduction -- CADE 28, LNCS 12699, 625.\\
+Famaey, B., \& McGaugh, S.\,S.\ 2012, Living Rev.\ Relativ., 15, 10.\\
+Foster, B.\,Z., \& Jacobson, T.\ 2006, Phys.\ Rev.\ D, 73, 064015.\\
+Jacobson, T., \& Mattingly, D.\ 2004, Phys.\ Rev.\ D, 70, 024003.\\
+Ma, C.-P., \& Bertschinger, E.\ 1995, ApJ, 455, 7.\\
+Meurer, A., et al.\ 2017, PeerJ Comput.\ Sci., 3, e103.\\
+The Mathlib Community 2020, in Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ on Certified Programs and Proofs (CPP 2020), 367.\\
+Will, C.\,M.\ 2014, Living Rev.\ Relativ., 17, 4.\\
+Zimmerman, C.\,P.\ 2026, ``\fact{cln_title}'', Zenodo, doi:\fact{cln_doi}.\\
+Zimmerman, C.\,P.\ 2026, version 1 of this note, Zenodo, doi:\fact{v1_doi}.
+
+\vspace{6pt}\noindent\emph{AI-assisted research programme; not peer reviewed. $\kappa$, the cold share and $L_*$ are
+fitted. Footings never pooled. This note adopts nothing and changes no gate word.}
+\end{document}
