@@ -68,3 +68,5 @@ of `BHN2_pin.txt` and run the five commands (the Lean rebuild first). A10 compar
 
 kappa = 1/2 FITTED, 5.41 FITTED, L* FITTED. Footings never pooled. Adopts nothing; changes no gate word.
 Cold dark energy is a gravitating field component.
+
+PUBLISHED 2026-12-11 as version 2.0: doi:10.5281/zenodo.25110485 (new version of doi:10.5281/zenodo.25096659; concept doi:10.5281/zenodo.25096658). Receipt: BHN2_record.json. Any wording above that calls this kit a draft or unpublished describes it before that date.
