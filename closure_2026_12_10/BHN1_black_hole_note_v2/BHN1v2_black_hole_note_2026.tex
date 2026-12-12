@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+% BHN1 note, version 2. Every number and record word is a macro read from git at the pin by BHN1v2_sources.py.
+% Carl's decision (2026-12-11). kappa = 1/2 FITTED, 5.41 FITTED, L* FITTED. Footings never pooled. Adopts nothing;
+% changes no gate word.
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\input{BHN1v2_facts_macros.tex}
+\hypersetup{pdftitle={A Machine-Checked Stealth Schwarzschild-de Sitter Solution of a Khronon-Flux Action},
+  pdfauthor={\csname fact@creator\endcsname}}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\lean}[1]{\texttt{#1}}
+\title{A Machine-Checked Stealth Schwarzschild-de Sitter Solution of a Khronon-Flux Action}
+\author{\fact{creator}\\ \small \fact{affil}}
+\date{\vspace{-6pt}December 2026, version 2 (research note; no new observations)\vspace{-10pt}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Action (A) is the covariant action of ``form B'', an acceleration law of the MOND family (Famaey \& McGaugh 2012)
+whose scale is tied to the dark-energy density, $a_0=\kappa c\sqrt{G\rho_{\rm DE}}$. Besides the metric it has a clock
+field $T$ (a khronon), a covector flux $P$ and a multiplier $\lambda$. We report a Lean~4 / Mathlib certificate that the
+Schwarzschild-de~Sitter metric on the Painlev\'e-Gullstrand chart, with the clock on free-fall time and $P=0$, is a
+stationary point of (A): for every smooth ($C^\infty$) variation of all fields with compact support in the chart domain
+and symmetric metric variation $\delta g^{mn}$, the action difference of (A), gravity part included, has derivative $0$.
+No statement is cited as a premise. Hilbert's variation of the Einstein-Hilbert action is proved in Lean on a chart; it
+is the textbook statement eq.~(\fact{eq_hilb}) of Carroll's lecture notes (arXiv:\fact{cr_arxiv}), with a cosmological
+term and a factor $1/(4K)$. Carroll is cited for that textbook result of general relativity only; he has no connection to
+this work. The explicit geometry, all matter variations, the chart identity, the vanishing of the divergence integral
+and the derivative-integral interchange are Lean theorems for every such variation, and each class of variations used
+has non-zero members whenever its chart domain is not empty (Lean shows the domain is not empty at $M=1$, $\Lambda=0$). On the wider chart $r>0$, $f<1$, off the axis ($\sin\theta>0$ in every stationarity statement), the same holds for variations whose
+support crosses the black-hole horizon or lies inside it. This is version~2: version~1 (doi:\fact{v1_doi}) stated the
+same result, but the Lean class of variations it pinned held only the zero variation (correction below).
+\emph{Limits.} Chart domains only: $r>0$ with $0<f<1$, off the axis, and on the wider chart $r>0$ with $f<1$, off the
+axis; nothing is proved at $r=0$, on the axis or at the bifurcation sphere. ``Stealth'' means the metric is exactly that
+of general relativity, so no new black-hole observable is claimed. Only the background with $P=0$ is treated: no
+perturbations and no stability. $\kappa$ = \fact{kappa}, the cold share \fact{share} and the screen length $L_*$ are
+FITTED, not derived. The record's derivation spine stays \fact{drv22_word}; its row S18 stays OPEN in the counts and
+has not yet graded the results reported here. On the gate card form~B FAILS \fact{t_fail} gates (\fact{t_fails}) on
+each footing.
+\end{abstract}
+
+% BEGIN-CORRECTION
+\noindent\fbox{\begin{minipage}{0.965\textwidth}\footnotesize
+\textbf{Correction to version~1} (doi:\fact{v1_doi}; its Lean pinned at origin \texttt{\fact{v1_pin}}). Version~1 described
+its admissible variations as smooth ($C^\infty$) fields with compact support in the chart domain. The Lean class it
+pinned, \lean{BHS1.A7.VarOK}, asks \texttt{ContDiff} at the level $\top$ of each field, which in the pinned Mathlib is
+real-analyticity, not $C^\infty$. An analytic field that vanishes outside a compact set inside the chart vanishes
+everywhere, so version~1's Lean held only the zero variation (\lean{HIL1.varOK\_trivial}, \lean{BHS1.A11.old\_varOK\_zero}),
+and its cited premise \lean{BHS1.A7.HilbertIntegrated} held for the zero functional and for a point evaluation alike
+(\lean{HIL1.hilbertIntegrated\_zero}, \lean{BHS1.A11.old\_premise\_zero}). Version~1's integrated theorems (the
+divergence integral, the matter first variation, the derivative-integral interchange and
+\lean{BHS1.A7.stealth\_action\_stationary}) were therefore true but said nothing beyond the zero variation. Its pointwise
+theorems (Sections~\ref{sec:chart}-\ref{sec:matter}, \lean{first\_var\_line}, \lean{chart\_identity}) do not use the class
+and are unchanged. \emph{The result version~1 stated is true as written on this version's pin}, with the symmetric
+metric variation that version~1's box stated and its abstract did not: on the smooth class the total action difference
+is stationary (\lean{HIL1.total\_action\_stationary}) with Hilbert's variation proved, not cited
+(\lean{HIL1.hilbert\_variation}); version~1's own statements, with the class restated at $C^\infty$ and nothing else
+changed, also compile (\lean{BHS1R.A7.stealth\_action\_stationary}; they keep version~1's premise, which the zero functional
+meets on the hole, so the premise-free statement is HIL1's), and one explicit input ($s=1$, $M=1$, $\Lambda=0$, $W=F=0$) meets all their
+hypotheses with a non-zero variation (\lean{BHS1.A11.varOK\_nonvacuous}, \lean{BHS1.A11.a7r\_hypotheses\_inhabited}). A
+sentence-by-sentence reading of version~1 against its Lean (the record's lane PNF1, word ``\fact{pnf_word}'' over three
+notes) found \fact{pnf_str} of version~1's \fact{pnf_n} entries stronger in prose than the Lean; this version replaces each
+of them, and every Lean name it prints was rebuilt from zero at its pin (Section~\ref{sec:lean}). Version~1's files are
+unchanged.
+\end{minipage}}
+% END-CORRECTION
+
+\medskip
+\noindent\fbox{\begin{minipage}{0.965\textwidth}\footnotesize
+\textbf{What is claimed, in one box.}
+\begin{itemize}\itemsep1pt
+\item \emph{Proved in Lean, the hole is stationary} (\lean{HIL1.total\_action\_stationary}; the same statement through
+FEQ1's general first variation, \lean{FEQ1.hole\_total\_stationary}): for every $s=\pm1$, $M$, $\Lambda$, $\mu_K$,
+$\gamma_L$ (every $L_*$) and $K$ (the Lean statement carries no hypothesis on $K$; at $K=0$ Lean's division gives $0$, a
+degenerate case), every continuous $W$, $F$,
+differentiable at $0$, with $W(0)=W'(0)=F(0)=0$ ($F'(0)$ arbitrary), and every smooth variation of all fields with
+compact support inside the chart domain (\lean{HIL1.A7s.VarOKs}) and symmetric $\delta g^{mn}$, the action difference of
+(A), gravity part included, has derivative $0$ at $\epsilon=0$. Nothing is cited.
+\item \emph{Proved in Lean, Hilbert's variation} (\lean{HIL1.hilbert\_variation}): for every smooth symmetric inverse metric with
+$\det g^{\cdot\cdot}<0$ on an open set $U$ of $\mathbb{R}^4$ and every smooth symmetric variation with compact support
+in $U$, the Einstein-Hilbert action difference has derivative (\ref{eq:hilbert}). Carroll's eq.~(\fact{eq_hilb}) is the
+textbook statement it matches; the lane's word: \fact{w_hil}.
+\item \emph{Proved in Lean, through the horizon} (\lean{BHW1.wide\_total\_stationary}): the same for every smooth
+compactly supported variation of all fields, symmetric in $\delta g^{mn}$, on the wider chart $r>0$, $f<1$, off the
+axis; the support may cross the black-hole horizon or lie inside it. The lane's word: \fact{w_bhw}.
+\item \emph{Not empty:} each class has non-zero members whenever its chart domain is not empty
+(\lean{HIL1.varOKs\_nontrivial}, \lean{FEQ1.mvar\_nontrivial}); the domain is not empty at $M=1$, $\Lambda=0$
+(\lean{BHS1.A11.chart\_point}), and there Lean exhibits members non-zero at a point of the horizon and
+inside it (\lean{BHW1.horizon\_variation}, \lean{BHW1.interior\_variation}); and off the solution (clock doubled, at
+$s=1$, $M=1$, $\Lambda=0$, $\mu_K\neq0$, $K\neq0$) the same first variation is a non-zero number for a bump on one metric
+entry (\lean{BHW1.wide\_value\_ne\_zero}).
+\item \emph{Not covered:} $r=0$, the axis, the bifurcation sphere (the record's word for the clock there: \fact{w_a10});
+perturbations and stability; the join to the held clock where the law acts (\fact{bh_4d}: OPEN). The hole is
+\fact{bh_exact}: no new observable.
+\item \emph{Fitted, not derived:} $\kappa$ = \fact{kappa}, the share \fact{share}, $L_*$. Footings
+$a_0$ = \fact{a0_can} and \fact{a0_alt} m\,s$^{-2}$, never pooled (no number of this note depends on $a_0$).
+\item \emph{Gate record} (the author's decision of 2026-12-10), each footing: \fact{t_pass} PASSES / \fact{t_fail}
+FAILS (\fact{t_fails}) / \fact{t_nd} NOT DECIDED (\fact{t_nd_names}) / \fact{t_nogo} NO-GO (G0b); on the letter,
+\fact{t_letter}. This note changes no gate word.
+\end{itemize}
+\end{minipage}}
+
+\section{Scope and record}\label{sec:scope}
+This note collects one result of the research record of form~B: lane BHS1 (the static spherically symmetric black
+hole of action (A)) with its addenda A5 to A11, lane HIL1 (Hilbert's variation in Lean), lane FEQ1 (the field
+equations of (A) from the action), lane BHW1 (the hole on the wide chart), and the record's reading of version~1 against
+its Lean (lane PNF1). Every number and record word in the note is read by script from a committed file at one origin
+commit, \texttt{\factpin}; the facts file lists each source. The archive beside the note carries those files, the Lean
+sources and the Lean outputs. Commits: BHS1 A5 \texttt{\fact{c_a5}}, A6 \texttt{\fact{c_a6}}, A7 \texttt{\fact{c_a7}},
+A8 \texttt{\fact{c_a8}}, A10 \texttt{\fact{c_a10}}, A11 criteria \texttt{\fact{c_a11c}} and result \texttt{\fact{c_a11}};
+HIL1 criteria \texttt{\fact{c_hilc}} and result \texttt{\fact{c_hil}}; FEQ1 result \texttt{\fact{c_feq}}; BHW1 criteria
+\texttt{\fact{c_bhwc}} and result \texttt{\fact{c_bhw}}; PNF1 result \texttt{\fact{c_pnf}}; DRV1 A19 criteria
+\texttt{\fact{c_drvc}}, A22 criteria \texttt{\fact{c_drv22c}}, spine result \texttt{\fact{c_drv}}.
+
+BHS1's base result reads: ``Form B's black hole is \fact{bh_exact}''. The clock runs on the proper time of radial
+free-fall observers with unit Killing energy ($u_T=-1$; for $\Lambda=0$, those dropped from rest at infinity); on that
+clock the law's sector, the cold term and its charge vanish identically,
+a ``stealth'' hole (the term and the comparison with Mukohyama (2005) and Babichev \& Charmousis (2014) are this
+note's context, not the record's). A clock field of this kind is a khronon (Blas, Pujol\`as \& Sibiryakov 2011). ``\fact{bh_law}.'' The new
+content here is not the solution, which is classical (Kottler 1918; Painlev\'e 1921; Gullstrand 1922), but a
+machine-checked statement that it is a stationary point of (A), with nothing cited, and an exact account of its scope.
+
+Terms of the record used below: the \emph{cold term} is the $\mu_K$ term of (A), whose content the record calls cold
+dark energy, a gravitating field component; the \emph{cold share} is a fitted ratio of that component to the baryons;
+the \emph{gate card} is the record's list of pre-registered data gates; the two \emph{footings} are two calibrations of
+$a_0$, never pooled; the \emph{lead} is the coordinating researcher of a lane.
+
+\section{Action (A)}\label{sec:action}
+As written in the record (the gravity part as defined in HIL1, the matter density in the header of
+\path{BHS1/Variations.lean}), with signature $(-,+,+,+)$, $g^{ab}$ the inverse metric and $K$ a coupling:
+\begin{equation}\label{eq:action}
+S_A=\int d^4x\,\sqrt{-g}\,\Big[\frac{R-2\Lambda}{4K}+\frac{\mu_K^2\,(Q-1)^2}{2K}+P\!\cdot\!A-W(K|P|)-\gamma_L\,F(\Pi)+\lambda\,n\!\cdot\!P\Big],
+\end{equation}
+\begin{equation}\label{eq:defs}
+Q=\sqrt{-g^{ab}\partial_aT\,\partial_bT},\quad n_a=-\frac{\partial_aT}{Q},\quad A_m=n^a\nabla_a n_m,\quad
+\Pi=\nabla^bP_b-P^bA_b,\quad |P|=\sqrt{g^{ab}P_aP_b}.
+\end{equation}
+$T$ is the clock, $n$ its unit normal and $A$ its acceleration; $W$ and $F$ are continuous functions, differentiable
+at $0$, with $W(0)=W'(0)=F(0)=0$ in every theorem below, $F'(0)$ arbitrary (these zeros make the background matter
+density vanish, so the matter action is finite: the lane's departure D46); $\gamma_L$ carries the screen length ($\gamma_L=KL_*^2/2$ on record), so a
+statement for every $\gamma_L$ is a statement for every $L_*$. In Lean the matter density is one explicit real
+function \lean{Ldens} of the jet $(g^{ab},\partial_cg^{ab},\partial_aT,\partial_a\partial_bT,P_a,\partial_bP_a,\lambda)$,
+with $\sqrt{-g}=1/\sqrt{-\det g^{\cdot\cdot}}$ from the written Leibniz determinant \lean{det4} and $g_{ab}$ from
+written cofactors (\lean{laplace}, \lean{gl\_inverse}). The gravity part is the Lean function \lean{HIL1.LEH}, the
+density $\sqrt{-g}\,(R-2\Lambda)/(4K)$ of a general inverse-metric field on $\mathbb{R}^4$ with the record's own
+Christoffel, Ricci and scalar expressions. On a chart the action itself need not converge, so Lean defines action
+differences, $S[\text{fields}+\epsilon\,\delta]-S[\text{fields}]$ (\lean{HIL1.dS} for gravity), and every statement below
+is about their derivative at $\epsilon=0$. For the matter part on the hole, HIL1 and A7 differentiate the matter action
+$\int L_m$ along the variation itself, which equals its difference because the background matter density is $0$ at every
+point; FEQ1 and BHW1 use differences for both parts.
+
+\section{The chart and the explicit geometry (BHS1 A5)}\label{sec:chart}
+On coordinates $x=(T,r,\theta,\phi)$ the Painlev\'e-Gullstrand form of Schwarzschild-de~Sitter is
+\begin{equation}\label{eq:metric}
+\begin{gathered}
+ds^2=-(1-v^2)\,dT^2+2v\,dT\,dr+dr^2+r^2\big(d\theta^2+\sin^2\!\theta\,d\phi^2\big),\\
+v=s\sqrt{\frac{2M}{r}+\frac{\Lambda r^2}{3}},\qquad f=1-\frac{2M}{r}-\frac{\Lambda r^2}{3}=1-v^2,
+\end{gathered}
+\end{equation}
+with $s^2=1$. The chart domain is $r>0$, $0<f<1$, $\sin\theta>0$ (Lean's \lean{D6}, used by every matter and
+integrated statement); A5's pointwise geometry also holds where $\sin\theta\neq0$: in the record's words, ``\fact{a5_dom}''. For $\Lambda>0$, when both horizons exist, it is the open region between the
+black-hole and cosmological horizons, minus the axis. The Painlev\'e-Gullstrand metric is regular at the black-hole
+horizon; Section~\ref{sec:wide} extends the stationarity statement through it. Lean (namespace \lean{BHS1.A5}, file
+\path{BHS1/Covariant.lean}) writes the metric and its inverse as explicit real functions of $x$ and proves the inverse
+(\lean{inverse}); partial derivatives are Mathlib's \texttt{deriv} along coordinate lines (\lean{pd}); the Christoffel
+symbols, the Ricci tensor
+\[
+R_{bc}=\partial_a\Gamma^a_{bc}-\partial_c\Gamma^a_{ba}+\Gamma^a_{ae}\Gamma^e_{bc}-\Gamma^a_{ce}\Gamma^e_{ba},
+\]
+the Ricci scalar and $E_{bc}=R_{bc}-\tfrac12Rg_{bc}+\Lambda g_{bc}$ are built by these formulas and proved equal to
+closed forms for every $v$ that is twice differentiable on an open set of non-zero radii (\lean{Gam\_cf}, \lean{Ric\_cf},
+\lean{Rs\_cf}, \lean{Ein\_cf}). Then:
+\begin{itemize}\itemsep1pt
+\item \lean{sds\_einstein}: $E_{bc}=0$ for every $b,c$ on the chart domain, for $v$ as in (\ref{eq:metric});
+\item \lean{Q\_one}, \lean{Acc\_zero}, \lean{sds\_free\_fall}: with $T=x^0$, $Q=1$ and $A_m=0$ (the clock falls freely);
+\item \lean{stealth\_covariant}: the covariant field equations of (A) at $P=0$, $\lambda=0$ (metric, clock, $P$,
+multiplier), written by hand, all vanish, for every $s$, $M$, $\Lambda$, $\mu_K$, $\gamma_L$ and $K\neq0$.
+\end{itemize}
+``\fact{a5_no_palais}.'' A5's word was \fact{w_a5}: at that stage the identification of those hand-written equations
+with the Euler-Lagrange equations of (A) was a named premise; Sections~\ref{sec:d41}-\ref{sec:wide} replace it by the
+action's own first variation.
+
+\section{All matter variations as Lean derivatives (BHS1 A6)}\label{sec:matter}
+Every variation of the matter part is a Mathlib \texttt{HasDerivAt} along a slot line $\epsilon\mapsto$
+\lean{Ldens}$(j+\epsilon k)$ of the jet; in the record's words, ``\fact{a6_novc}''. In \lean{BHS1.A6}
+(\path{BHS1/Variations.lean}):
+\begin{itemize}\itemsep1pt
+\item \lean{det\_line} (Jacobi's formula from the written determinant) and \lean{Sg\_line}:
+$\delta\sqrt{-g}=-\tfrac12\sqrt{-g}\,g_{nm}\,\delta g^{mn}$, at any jet with $\det g^{\cdot\cdot}<0$;
+\item \lean{mu\_metric\_var}, \lean{mu\_clock\_var}: the $\mu_K$ term's metric and clock variations at any jet (not only
+at $P=0$) with $Q>0$, the metric one also with $\det g^{\cdot\cdot}<0$; both hold on the hole;
+\item \lean{var\_G}, \lean{var\_dG}, \lean{var\_T1}, \lean{var\_T2}, \lean{var\_P}, \lean{var\_dP}, \lean{var\_lam}: the
+derivatives along each slot at $P=0$, $\partial P=0$ (the metric slot also at $\det g^{\cdot\cdot}<0$ and $Q>0$, the clock
+slot at $Q>0$);
+\item \lean{W\_abs}, \lean{W\_sqrt}: $W(K|P|)$ has a kink at $P=0$, yet $\epsilon\mapsto W(k|\epsilon|)$ has derivative
+$0$ at $0$ when $W'(0)=0$;
+\item the Euler-Lagrange operators \lean{ELg}, \lean{ELT}, \lean{ELP}, \lean{ELlam} built from those derivatives and the
+chart partials; on the chart, \lean{ELg\_value} gives $\tfrac12\sqrt{-g}\,g_{nm}(W(0)+\gamma_LF(0))$, zero here;
+\lean{ELT\_zero}, \lean{ELP\_zero} (through the identity \lean{div\_identity},
+$\partial_b(\sqrt{-g}\,g^{bc})+\sqrt{-g}\,g^{ab}\Gamma^c_{ab}=0$, and free fall), \lean{ELlam\_zero};
+\item \lean{stealth\_solves\_A\_hilbert}: with \lean{sds\_einstein}, all equations of (A) hold under the pointwise
+statement \lean{HilbertVariation}. A6's word: \fact{w_a6}. Section~\ref{sec:hilbert} supports that pointwise statement
+without making it a theorem of its own: among continuous symmetric densities, the Einstein expression is the unique
+Euler-Lagrange density of the Lean-defined gravity action difference (\lean{HIL1.isELDensity\_einstein},
+\lean{HIL1.elDensity\_unique}); the integrated results below do not use \lean{HilbertVariation}.
+\end{itemize}
+
+\section{The first variation of the matter action (BHS1 A7, on the smooth class)}\label{sec:d41}
+An admissible variation (\lean{BHS1.A7.Var} with \lean{HIL1.A7s.VarOKs}) is a family of smooth ($C^\infty$, Mathlib's
+\texttt{ContDiff} at the level $\infty$) fields $\delta g^{ab},\delta T,\delta P_c,\delta\lambda$ on $\mathbb{R}^4$ whose
+supports lie in one compact set inside the chart domain; the class has non-zero members (\lean{HIL1.varOKs\_nontrivial}).
+Version~1's class (correction above) asked the analytic level and held only the zero variation.
+With $D(x)$ the derivative at $\epsilon=0$ of the matter density along $j_0(x)+\epsilon\,k_\delta(x)$, Lean proves:
+\begin{itemize}\itemsep1pt
+\item (a) \lean{first\_var\_line} (\lean{BHS1.A7}, \path{BHS1/Stationary.lean}): at a base jet with $P=\partial P=0$,
+$\det g^{\cdot\cdot}<0$, $Q>0$, $D$ is the sum of A6's slot coefficients times the slots of the variation, for any
+direction at once;
+\item (b) \lean{chart\_identity} (same file): on the chart domain, for every variation whose $\delta P$ is
+differentiable (no support condition)
+\begin{equation}\label{eq:chart}
+D=\sum_{m,n}\mathrm{EL}^{g}_{mn}\,\delta g^{mn}+\sum_c\mathrm{EL}^{P}_c\,\delta P_c+\mathrm{EL}^{\lambda}\,\delta\lambda
++\sum_b\partial_bJ^b,\qquad J^b=-\gamma_LF'(0)\sqrt{-g}\,g^{bc}\,\delta P_c ;
+\end{equation}
+there is no $\delta T$ term: at $Q=1$ the clock enters $D$ only through $(Q-1)$, and the $\partial g$, $\partial T$ and
+$\partial\partial T$ fluxes vanish on the background;
+\item (c) \lean{HIL1.A7s.div\_integral\_zero}: $\int\partial_bJ^b\,d^4x=0$ for every admissible variation (Mathlib's
+integration by parts along lines), and \lean{HIL1.A7s.matter\_first\_variation\_zero}: $\int D\,d^4x=0$ for every
+admissible variation;
+\item (d) \lean{HIL1.A7s.action\_hasDeriv}: $\frac{d}{d\epsilon}\int L_m(j_0+\epsilon k_\delta)\,d^4x\big|_0=\int D\,d^4x$
+for every admissible variation, by Mathlib's dominated differentiation under the integral, with a uniform window
+(\lean{HIL1.A7s.window}) and a Lipschitz bound (\lean{HIL1.A7s.lip\_bound}) on the compact support.
+\end{itemize}
+Items (a) and (b) hold for any $\delta g^{mn}$, symmetric or not; (c) and (d) hold on the smooth class, symmetric or not.
+The proofs of (c) and (d) are A7's proofs with the class renamed and its level set to $\infty$ (HIL1's matter copy;
+the lines that differ are listed in its file). A7's word was \fact{w_a7}; its class held only the zero variation, and the
+step it names is proved on the smooth class by HIL1.
+
+\section{Hilbert's variation, proved (HIL1)}\label{sec:hilbert}
+For the gravity part Lean proves, at every point of the chart, the first variation of the density as the Einstein
+expression plus the divergence of a flux (\lean{HIL1.first\_variation\_density}), and then, for every smooth symmetric inverse
+metric with $\det g^{\cdot\cdot}<0$ on an open set $U$ of $\mathbb{R}^4$ (\lean{HIL1.Background}) and every smooth
+symmetric variation $\delta g^{mn}$ with compact support in $U$ (\lean{HIL1.Variation}), \lean{HIL1.hilbert\_variation}:
+\begin{equation}\label{eq:hilbert}\begin{gathered}
+\frac{d}{d\epsilon}\Big|_{0}\,\mathrm{dS}(\epsilon)=\int d^4x\,\sum_{m,n}\frac{\sqrt{-g}\,\big(R_{mn}-\tfrac12Rg_{mn}+\Lambda g_{mn}\big)}{4K}\,\delta g^{mn},\\
+\mathrm{dS}(\epsilon)=\int d^4x\,\big[L_{\rm EH}(g+\epsilon\,\delta g)-L_{\rm EH}(g)\big],\quad L_{\rm EH}=\sqrt{-g}\,\frac{R-2\Lambda}{4K}.
+\end{gathered}\end{equation}
+The route is the textbook one: Jacobi's formula for the determinant, the Palatini identity as a finite-sum identity,
+metric compatibility in the inverse-metric form, integration of a divergence of compact support, and differentiation
+under the integral with a bound on a compact window. The class has non-zero members at every point of every open $U$
+(\lean{HIL1.variation\_nontrivial}), and on flat space with $\Lambda\neq0$ and $K\neq0$ (not a solution) the derivative is not zero
+for some admissible variation (\lean{HIL1.flat\_first\_variation\_ne\_zero}), so (\ref{eq:hilbert}) is not an empty
+statement. On the hole: its inverse metric is an admissible background on the chart domain (\lean{HIL1.sds\_background}),
+there the lane's Einstein expression is A5's (\lean{HIL1.EinG\_sds}), (\ref{eq:hilbert}) holds for every admissible
+variation with symmetric $\delta g^{mn}$ (\lean{HIL1.hilbert\_sds}), and with \lean{sds\_einstein} the gravity first
+variation is $0$ (\lean{HIL1.gravity\_first\_variation\_zero}). Adding Section~\ref{sec:d41}(c)-(d) gives the first item
+of the box: the total action difference has derivative $0$ (\lean{HIL1.total\_action\_stationary}), with no premise.
+
+\textbf{The textbook statement.} S.~M.~Carroll, ``Lecture Notes on General Relativity'', arXiv:\fact{cr_arxiv}
+(\mbox{\fact{cr_date}}).
+In \fact{cr_chap}, printed pp.~\fact{cr_pages}, it gives: (\fact{eq_sh})-(\fact{eq_sh2}) the action
+$S_H=\int d^nx\sqrt{-g}\,R$; (\fact{eq_split}) the split of $\delta S$ into three terms; (\fact{eq_riem}) the variation of
+the Riemann tensor; (\fact{eq_stokes}) the first term is a total covariant divergence, zero by Stokes;
+(\fact{eq_detg}) $\delta\sqrt{-g}=-\tfrac12\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu}$; (\fact{eq_hilb})
+$\delta S=\int d^nx\sqrt{-g}\,(R_{\mu\nu}-\tfrac12Rg_{\mu\nu})\,\delta g^{\mu\nu}$; (\fact{eq_fd}) the functional-derivative
+form. The printed (\fact{eq_typo}) is not used. The original is Hilbert, \fact{hilb_ref}. Lean's statement
+(\ref{eq:hilbert}) is (\fact{eq_hilb}) in dimension $n=4$, on a chart, with the term $-2\Lambda\sqrt{-g}$ varied by
+(\fact{eq_detg}) (\fact{a8_lam}: \lean{Sg\_line}), \fact{a8_norm}, for symmetric variations of compact support inside the
+chart, a subclass of the variations ``vanishing at infinity'' that Carroll's (\fact{eq_stokes}) uses. The Ricci convention
+is the one whose variation is (\fact{eq_riem}); its sign is checked by \lean{sds\_einstein} with $f$ as in
+(\ref{eq:metric}): ``\fact{a8_sign}''. \emph{Carroll's notes are cited for this textbook result of general relativity
+only, as the source of the equation Lean's statement matches. Carroll has no connection to this work, and nothing here
+should be read as his endorsement or review.} Where the equation numbers come from (the lane's departure D52, verbatim):
+``\fact{d52}.'' ``\fact{d52_fetch}.'' That is: the equation numbers come from the lead's reading of a copy of the PDF,
+passed to the lane; neither the lane nor this kit fetched or archived the PDF. Version~1 graded this comparison as
+\fact{w_a8} when (\fact{eq_hilb}) was a cited premise; it is now a description of what Lean proves.
+
+\section{Through the horizon (BHW1)}\label{sec:wide}
+On the wider chart $r>0$, $f<1$, off the axis (for $M=1$, $\Lambda=0$ it contains the horizon $r=2M$ and the interior),
+the hole with its clock, $P=0$ and multiplier $0$ is a smooth background with a timelike clock
+(\lean{BHW1.wide\_background}); FEQ1's metric, clock and $P$ densities vanish at every point
+(\lean{BHW1.wide\_densities\_zero}); and for every smooth compactly supported variation of all four fields on that chart,
+symmetric in $\delta g^{mn}$ (\lean{FEQ1.MVar}), the total action difference of (A) has derivative $0$
+(\lean{BHW1.wide\_total\_stationary}). The class has members that are non-zero at a point of the horizon and at a point
+inside it (\lean{BHW1.horizon\_variation}, \lean{BHW1.interior\_variation}); with the clock doubled (not a solution; $s=1$, $M=1$, $\Lambda=0$, $\mu_K\neq0$, $K\neq0$) the
+same first variation is a non-zero number for a bump on one metric entry (\lean{BHW1.wide\_value\_ne\_zero}), so the
+statement is not about zero. This goes through FEQ1's general first-variation formula (lane word: \fact{w_feq}); nothing
+is cited. The record's copy of version~1's statement on this chart, \lean{BHS1RH.A9.stationary\_on\_wide\_domain}, compiles
+on the repaired class (with version~1's premise, met by the zero functional, at $s=1$, $M=1$, $\Lambda=0$, $W=F=0$) and is met with a variation non-zero at the
+horizon (\lean{BHS1.A11.varOK\_nonvacuous\_wide},
+\lean{BHS1.A11.a9r\_hypotheses\_inhabited}). At the bifurcation sphere, for Schwarzschild ($\Lambda=0$, $M>0$), Lean proves that
+neither Painlev\'e-Gullstrand clock has a finite limit as $r$ decreases to $2M$ at fixed Schwarzschild time
+(\lean{BHS1H.A10.bifurcation\_path}, \lean{BHS1H.A10.no\_limit\_Tp}, \lean{BHS1H.A10.no\_limit\_Tm}); the record's word:
+\fact{w_a10}.
+
+\section{How the record grades it (DRV1)}\label{sec:grade}
+DRV1 is the record's derivation spine. Its addendum A19 graded version~1's result: S18 \fact{drv_r1} in the counts, and
+in a second reading outside the counts \fact{drv_r2}. Both grades rested on version~1's Lean, whose class held only the
+zero variation. At this note's pin the spine's latest addendum, A22, reads \fact{drv22_word}, with S18 still OPEN in the
+counts (\fact{drv_counts}) and this flag: ``\fact{drv22_flag}''. The lanes reported here (BHS1 A11, HIL1, FEQ1, BHW1)
+are not yet graded by the spine; that grade is DRV1's, not this note's. The counts are the spine's \fact{s_rows} rows:
+\fact{s_proved} PROVED, \fact{s_disc} PROVED-DISCRETE, \fact{s_cwn} COMPLETE-WITH-NUMERICS, \fact{s_post} POSTULATE,
+\fact{s_fit} FITTED ($L_*$), \fact{s_open} OPEN (\fact{s_open_names}); S18 is a further row and stays OPEN in the counts.
+
+\section{Limits}\label{sec:limits}
+\begin{itemize}\itemsep1pt
+\item \emph{Chart domains only.} $r>0$ with $0<f<1$, off the axis (for $\Lambda>0$ with both horizons present: between
+the horizons), and the wider chart $r>0$ with $f<1$, off the axis; in every stationarity statement ``off the axis'' is
+$\sin\theta>0$, one sheet $0<\theta<\pi$ of the coordinate. Fixed coordinates on an open set of $\mathbb{R}^4$; no
+atlas, no boundary term, no value of the action: differences only. Nothing at $r=0$, on the axis or at the bifurcation
+sphere.
+\item \emph{No new observable.} The metric is exactly GR's Schwarzschild-de~Sitter: shadow, photon sphere and horizons
+are GR's. The result says that (A) does not spoil this solution; on this background it predicts nothing that GR
+does not. Perturbations, where (A) could differ (quasinormal modes), are OPEN.
+\item \emph{Background only.} $P=0$ throughout. ``\fact{bh_5c}'' are OPEN in BHS1's base result; stability is not
+claimed. The clock mode is marginal on this background (BHS1 base result).
+\item \emph{The law does not act here.} The join of this falling clock to the held clock where the law acts
+(\fact{bh_4d}) is OPEN; in BHS1's words it needs the holding force (rule~6 / P16, P14), physics not in the action.
+The companion note FCN1 (doi:\fact{fcn_doi}) states the related open problem of the held clock.
+\item \emph{Fitted, not derived:} $\kappa$ = \fact{kappa}, the cold share \fact{share}, $L_*$. Footings never pooled.
+\item \emph{Gate record}, each footing: \fact{t_pass} PASSES / \fact{t_fail} FAILS (\fact{t_fails}) / \fact{t_nd} NOT
+DECIDED (\fact{t_nd_names}) / \fact{t_nogo} NO-GO (G0b); on the letter, \fact{t_letter}. The comparison with data is
+outside the Lean and outside this note.
+\item \emph{Lean is not evidence about nature.} A proof that the hole is a stationary point of (A) says nothing about
+whether (A) describes gravity. Nobody outside this project has rebuilt the Lean yet.
+\end{itemize}
+AI-assisted research programme; not peer reviewed. This note adopts nothing and changes no gate word. Cold dark
+energy is a gravitating field component.
+
+\section{The Lean certificate}\label{sec:lean}
+Lean~4 \fact{lean_tc} with Mathlib at commit \texttt{\fact{mathlib_rev}}. Every Lean name this note prints is listed by
+its full name in \path{BHN1v2_Cited.lean} (in the archive), which prints its axioms. The kit rebuilt them from zero at
+this note's pin (\path{BHN1v2_lean_build.py}): the pin's sources were extracted from git, \fact{k_mods} modules were
+compiled from source one at a time with the record's own build folder off the search path (\fact{k_modok} of them exit
+$0$ with no error and no \texttt{sorry} warning), and of the \fact{k_cited} cited names \fact{k_std} depend on exactly
+\texttt{[propext, Classical.choice, Quot.sound]} and \fact{k_none} (definitions) on no axiom; \texttt{sorryAx} appears
+nowhere (log: ``\fact{k_ok}''). Twins that must fail to compile: version~1's \path{BHS1_A7_MUTATE.lean} (a flipped sign of
+the flux $J$, and $D$ without the $\partial P$ term), A11's \path{BHS1_A11_MUTATE.lean} (a smooth non-zero variation given
+to version~1's class: Lean asks for the analytic level), and the kit's twin of the box's first item with derivative $1$
+in place of $0$; \fact{k_twins} fail as required, and the kit twin's control compiles (\fact{k_ctrls}). The lanes' own
+runs agree: HIL1 \fact{hil_std} of \fact{hil_ax} axiom lines standard; BHW1 \fact{bhw_ax} theorems standard; BHS1 A11
+\fact{n11_std} of \fact{n11_lines} standard, \texttt{sorryAx} \fact{n11_sorry} times, its twin failing with
+\fact{n11_mut_err} errors. The archive carries the sources, the outputs and the lanes' result files; a rebuild needs the
+repository's Lean project at the pin.
+
+\section*{References}
+\begin{small}
+\noindent E.~Babichev and C.~Charmousis, Dressing a black hole with a time-dependent Galileon, JHEP 08 (2014) 106.\\
+D.~Blas, O.~Pujol\`as and S.~Sibiryakov, Models of non-relativistic quantum gravity: the good, the bad and the
+healthy, JHEP 04 (2011) 018.\\
+S.~M.~Carroll, Lecture Notes on General Relativity, arXiv:gr-qc/9712019v1 (1997).\\
+L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, CADE-28 (2021).\\
+B.~Famaey and S.~S.~McGaugh, Modified Newtonian Dynamics (MOND), Living Rev.\ Relativ.\ 15 (2012) 10.\\
+A.~Gullstrand, Allgemeine L\"osung des statischen Eink\"orperproblems in der Einsteinschen Gravitationstheorie,
+Ark.\ Mat.\ Astron.\ Fys.\ 16, no.~8 (1922) 1.\\
+D.~Hilbert, Die Grundlagen der Physik (Erste Mitteilung), Nachr.\ Ges.\ Wiss.\ G\"ottingen, Math.-Phys.\ Kl.\ (1915) 395.\\
+F.~Kottler, \"Uber die physikalischen Grundlagen der Einsteinschen Gravitationstheorie, Ann.\ Phys.\ 361 (1918) 401.\\
+The mathlib Community, The Lean mathematical library, CPP 2020.\\
+S.~Mukohyama, Black holes in the ghost condensate, Phys.\ Rev.\ D 71 (2005) 104019.\\
+P.~Painlev\'e, La m\'ecanique classique et la th\'eorie de la relativit\'e, C.\ R.\ Acad.\ Sci.\ 173 (1921) 677.\\
+C.~P.~Zimmerman, the FCN1 note (the conditional chain of form B), Zenodo, doi:10.5281/zenodo.25078451 (2026).\\
+C.~P.~Zimmerman, the BHN1 note, version 1, Zenodo, doi:10.5281/zenodo.25096659 (2026).
+\end{small}
+\end{document}
