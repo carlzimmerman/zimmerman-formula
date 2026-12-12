@@ -14,10 +14,12 @@ Honesty, frozen in CRITERIA.md before the first run:
 State is checkpointed after every generation block; Ctrl-C, kill, or a STOP file stops it cleanly, and the next
 start resumes exactly (populations, RNG, card draws, counters).
 
-Usage:  python3 click_engine.py --run NAME [--qwen-every 3] [--pop 200] [--no-qwen]
+Usage:  python3 click_engine.py --run NAME [--pop 200] [--no-qwen]
+(Qwen 4 runs in a background thread, one call at a time; each formula's constants are tuned before it competes,
+and the best 5 Qwen formulas per target|footing re-enter that population every generation.)
 Report: python3 click_report.py --run NAME
 """
-import argparse, ast, json, math, os, pickle, random, signal, sys, time, urllib.request
+import argparse, ast, json, math, os, pickle, queue, random, signal, sys, threading, time, urllib.request
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -280,6 +282,31 @@ def evolve(rng, pop, data, args, st):
         else: nxt.append(rand_tree(rng, rng.randint(1, 5)))     # fresh blood
     return nxt, scored[0]
 
+def tune(rng, t, data, iters=300):
+    """Hill-climb a formula's constants (an incoming Qwen formula is judged after tuning, not on its rough numbers)."""
+    best_s, _ = score(t, *data); n = 1
+    cp = [p for p, sub in nodes(t) if sub[0] == 'c']
+    if not cp: return t, best_s, n
+    for _ in range(iters):
+        p = rng.choice(cp); c = dict(nodes(t))[p][1]
+        cand = put(t, p, ('c', round(c + rng.gauss(0, 0.3 * max(1.0, abs(c))), 4)))
+        s2, _ = score(cand, *data); n += 1
+        if s2 < best_s: t, best_s = cand, s2
+    return t, best_s, n
+
+def qwen_worker(args, deck, keys_ref, outq, seed):
+    """Background: one Ollama call at a time, so the evolution never waits. Results go to outq."""
+    rng = random.Random(seed)
+    while not STOP:
+        key = rng.choice(keys_ref); tg = key.split('|')[0]; ids, why, fl, raw = None, '', '', ''
+        try:
+            ids, why, fl, raw = ask_qwen(rng, deck, args.ollama, args.model, tg)
+            outq.put(dict(key=key, cards=ids, why=why, formula=fl))
+        except Exception as ex:
+            down = 'refused' in str(ex) or 'Connection' in str(ex)
+            outq.put(dict(key=key, cards=ids, error=str(ex)[:200], raw=raw[-600:]))
+            time.sleep(120 if down else 5)                 # Ollama closed: back off, evolution goes on
+
 def on_signal(sig, frm):
     global STOP; STOP = True
     print('\n[stop requested: finishing this generation and saving]', flush=True)
@@ -308,21 +335,31 @@ def main():
         print(f"new run {args.run}: sealed {[(f, sum(st['split'][f])) for f in FOOTINGS]}")
     ensure_layout(st, tabs, args)
     rng = random.Random(); rng.setstate(st['rng'])
-    keys = sorted(st['pops']); session = 0
+    keys = sorted(st['pops']); session = 0; last_save = time.time(); outq = queue.Queue()
+    if not args.no_qwen:
+        threading.Thread(target=qwen_worker, args=(args, deck, keys, outq, st['seed'] + st['gen']), daemon=True).start()
     while not STOP and not os.path.exists(stopf) and (args.max_gens == 0 or session < args.max_gens):
         key = keys[st['gen'] % len(keys)]; tg, f = key.split('|')   # cycle through every gate target and footing
         data = subset(tabs, f, tg, 'search', st)
-        # Qwen 4 crosses idea cards into a formula that joins this population
-        if not args.no_qwen and st['gen'] % args.qwen_every == 0:
-            st['qwen_calls'] += 1
+        # drain finished Qwen 4 crossings (computed in the background); tune each, keep it in a protected niche
+        while True:
+            try: q = outq.get_nowait()
+            except queue.Empty: break
+            st['qwen_calls'] += 1; qk = q['key']; qtg, qf = qk.split('|')
+            if 'error' in q:
+                log(rd, 'qwen.jsonl', dict(gen=st['gen'], **q)); continue
             try:
-                ids, why, fl, raw = None, '', '', ''
-                ids, why, fl, raw = ask_qwen(rng, deck, args.ollama, args.model, tg)
-                t = parse_expr(fl); s, ab = score(t, *data); st['evals'] += 1
-                st['pops'][key][-1] = t; st['qwen_ok'] += 1
-                log(rd, 'qwen.jsonl', dict(gen=st['gen'], key=key, cards=ids, why=why, formula=fl, score=s))
+                t0 = parse_expr(q['formula']); qdata = subset(tabs, qf, qtg, 'search', st)
+                raw_s, _ = score(t0, *qdata)
+                t1, s1, n = tune(rng, t0, qdata); st['evals'] += n; st['qwen_ok'] += 1
+                niche = st.setdefault('niche', {}).setdefault(qk, [])
+                niche.append((s1, t1)); niche.sort(key=lambda z: z[0]); del niche[5:]
+                log(rd, 'qwen.jsonl', dict(gen=st['gen'], key=qk, cards=q['cards'], why=q['why'], formula=q['formula'],
+                                           score_raw=raw_s, score=s1, tuned=show(t1)))
             except Exception as ex:
-                log(rd, 'qwen.jsonl', dict(gen=st['gen'], key=key, cards=ids, error=str(ex)[:200], raw=raw[-600:]))
+                log(rd, 'qwen.jsonl', dict(gen=st['gen'], key=qk, cards=q['cards'], formula=q['formula'], error=str(ex)[:200]))
+        for i, (s_, t_) in enumerate(st.get('niche', {}).get(key, [])):   # Qwen ideas re-enter every generation of their key
+            st['pops'][key][-1 - i] = t_
         st['pops'][key], best = evolve(rng, st['pops'][key], data, args, st)
         st['nulls'][key], nbest = evolve(rng, st['nulls'][key], subset(tabs, f, tg, 'search', st, null=True), args, st)
         # hall of fame: new best per key gets scored ONCE on the sealed half (never fed back)
@@ -339,11 +376,13 @@ def main():
                        sealed_family_z=per, a=best[2][0], b=best[2][1], formula=show(best[1]), size=size(best[1]),
                        evals=st['evals'])
             hof.append(ent); log(rd, 'hall_of_fame.jsonl', ent)
-        log(rd, 'progress.jsonl', dict(gen=st['gen'], key=key, best=best[0], null_best=nbest[0], evals=st['evals'],
-                                       t=time.strftime('%H:%M:%S')))
+        if st['gen'] % 60 == 0:
+            log(rd, 'progress.jsonl', dict(gen=st['gen'], key=key, best=best[0], null_best=nbest[0], evals=st['evals'],
+                                           t=time.strftime('%H:%M:%S')))
         st['gen'] += 1; session += 1
-        st['rng'] = rng.getstate(); save(sp, st)
-        if st['gen'] % 24 == 0:
+        if time.time() - last_save > 10:
+            st['rng'] = rng.getstate(); save(sp, st); last_save = time.time()
+        if st['gen'] % 1200 == 0:
             print(f"gen {st['gen']} evals {st['evals']} qwen {st['qwen_ok']}/{st['qwen_calls']} | {key} best {best[0]:.3f} null {nbest[0]:.3f}", flush=True)
     st['rng'] = rng.getstate(); save(sp, st)
     print(f"saved at generation {st['gen']}; restart the same command to continue")

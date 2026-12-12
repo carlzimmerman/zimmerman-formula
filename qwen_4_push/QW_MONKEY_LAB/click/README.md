@@ -22,7 +22,8 @@ Results live in `qwen_4_push/QW_MONKEY_LAB/click_runs/main/`: `progress.jsonl` (
 (every new best with its sealed score), `qwen.jsonl` (every Qwen crossing: cards, reasoning, formula, score),
 `state.pkl` (the resumable state), `run_config.json`.
 
-Options: `--qwen-every 3` (Qwen call every N generations; each call takes 1-2 minutes), `--no-qwen` (pure random
+Qwen 4 runs in the background (one call at a time) while evolution runs flat out; each Qwen formula's constants
+are tuned before it competes, and the best 5 per target|footing stay in a protected niche. Options: `--no-qwen` (pure random
 evolution, very fast), `--pop 200`, `--model qwen4:latest`. Ollama must be running for Qwen crossings; if it is not,
 the call is logged as an error and the random evolution goes on. Edit `deck.json` to add cards; it is read at start.
 
