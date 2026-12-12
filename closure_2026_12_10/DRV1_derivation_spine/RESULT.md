@@ -1,5 +1,7 @@
 # DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A22). kappa, X and L* are FITTED
 
+**Addendum A23 (Carl's decision 2026-12-12; criteria `FROZEN_CRITERIA_A23.md`): no count or word changes. Sub-statements added outside the counts: S2b existence and uniqueness of the form B minimiser on every bounded measurable domain; S18 Lambda > 0 horizon structure (qwen_4_push lanes QW5_S2B_MULTID and QW5_B7_LAMBDA, rebuilt from source, 235 theorems, standard axioms only). S2b on R^3 and S18 stay OPEN.**
+
 **Addendum A22 (Carl's decision 2026-12-11; criteria `FROZEN_CRITERIA_A22.md`, origin 057cb19f07): SPINE CLOSED: NO.
 SPINE COMPLETE: NO.** Consolidation: SOB1 A7 and A8 (S2b), ELV1 A3 (S14b on R^3) and HCK1 A3 (P18M health) verify and
 are applied. No count or word changes: 26 PROVED / 1 PROVED-DISCRETE / 1 COMPLETE-WITH-NUMERICS / 2 POSTULATE (P14,
