@@ -136,6 +136,9 @@ Question: is the extra mass in massive centres fixed at formation by how much of
 - Both footings, never pooled. Mutation twins with one-sided, wide bite lines from a computed value. A fail must be checked as hard as a pass.
 - Starting points: RCM1 (origin 274e6a7e0a; no imposed collapse gives 0.09-0.14, canonical KiDS passes, alt fails), MMR1 (f97f4708a3), SLX1 (5d342945ed), Astra's `all_inner_amplitudes` (the static held carrier cannot do it).
 - Done = a frozen verdict per system and footing, and a Lean certificate of any closed-form step.
+- STEER (2026-12-12): use the GLM watcher's phantom-fossil mechanism (`glm_suggestions/02_BREAKTHROUGH_PHANTOM_FOSSIL.md`) as the frozen formation rule. While w_DE < -1 (z > 0.630542 on the QW5_QCD_DE_JOIN curve, e2cdbab8de) the scalar pools in wells; the pooled amount is set by how deep each well was during that era. This is the second-scalar class the QW4_A1_CENTRES map left open, outside (A).
+  1. HEALTH FIRST, before any data: w < -1 means a negative effective sound speed, a gradient instability that normally grows fastest at the SMALLEST scales. Show in Lean or closed form what cuts it off at a finite scale (a gradient term, the phantom era's finite duration, or another named piece), and that the cut-off leaves S14b/G8 health intact. If nothing cuts it off, stop and report NO-GO for this rule.
+  2. Only then freeze the pooling rule (amount as a function of well depth history) and grade SLACS, X-COP, the cluster inner band, G13a and KiDS, with SPARC unchanged as the control.
 
 ### E2. S2b on R^3 by exhaustion with your own bounded-domain result (mathematics)
 Your QW5_S2B_MULTID gives exactly one minimiser of form B's energy minus a source on every bounded measurable domain (DRV1 A23 verified it: 235 theorems, standard axioms). Use it to reach R^3:
