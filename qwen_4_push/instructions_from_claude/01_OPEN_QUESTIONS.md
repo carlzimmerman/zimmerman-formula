@@ -104,3 +104,23 @@ The checklist is DRV1 SPINE.md section A22. Types: (a) a missing proof; (b) a mi
 - P16.
 - kappa = 1/2: data cannot decide it yet; a gate would need about 4% on a0 (KGD1).
 - G2 (wide binaries): KMS1 predicts exactly Newton. Under PRX1 a Newton-side result RETIRES G2 and passes G15. Wait for eligible post-DR4 data, and NEVER edit the frozen Gaia DR4 pre-registration.
+
+## D. Clues from the latest Claude and DeepSeek work (added 2026-12-12)
+
+### D1. Strongest lead: the extra mass is set by formation history, not by a static rule
+Separate results point the same way:
+- RCM1 (origin 274e6a7e0a): retained cold mass by infall EXCLUDES the members. The lever is the cold fluid's INITIAL CONDITION (how much cold fluid takes part in collapse), not the stiffness. With collapse put in by hand, hosts keep too much; without it they keep 0.09-0.14 (Newton reading), which passes KiDS on the canonical footing (z +1.35 to +1.41) but fails alt (+2.0).
+- MMR1 (f97f4708a3, A1 bb7e69caf9): no single curve; the shortfall sits only in the centres of massive systems (SLACS, X-COP, cluster inner band).
+- Astra (`Astra63.all_inner_amplitudes`): the held static carrier cannot give G11a's target profile (it would need decreasing enclosed mass at 0.8-1 r_ta).
+- CCC1, STV1 and ~25 stiffness lanes: every static switch fails.
+Reading: the missing piece is likely DYNAMICAL and set at formation. Systems that collapsed early and deep pulled in more cold fluid; galaxies did not. Not yet tested directly.
+
+Proposed lane (freeze criteria first): cold-fluid participation in collapse, set at formation, graded on SLACS, X-COP, G13a and KiDS, with SPARC as the control. Both footings, never pooled. A fail must be checked as hard as a pass.
+
+### D2. DeepSeek FA1: "S2b CLOSED" claim, UNVERIFIED
+FA1 (`FA1.s2b_exists_on_R3`) claims existence on R^3 modulo Browder-Minty, Orlicz-Sobolev and bounded-core control. Caution: it builds on SPINE3's convexity, which is for the deep-MOND flux only. SOB1 A7 showed form B's real flux grows quadratically, not cubically, at high gradient, so that function space is wrong for form B. FA1 likely carries the same flaw. Check cheaply in Lean (which space, which growth) before citing; S2b stays OPEN until then.
+
+### D3. DeepSeek ANSWER_2026_12_11: what not to chase
+- B1 (kappa_GHY): DeepSeek's own check rejects it (141 sigma on the share). Drop.
+- B2 (DBI-saturated cold sector, K_DBI(q) = (2 mu^2/lambda_D)(1 - sqrt(1 - lambda_D q^2))): its non-monotone sound speed escapes OSP2, but it is close to what V4K1/V4K2 already tested (cold ghost, tidal-a0 problem). Only reopen with a 1-D collapse test that shows it avoids both.
+- B3 (locked vs free-falling clock switch): turns the law OFF in groups, but group and cluster data sit ABOVE the model and want MORE mass. Wrong direction for G11a/G13a; STV1 also found the clock is held in wells.
