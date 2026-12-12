@@ -1,0 +1,74 @@
+import FEQ1_Hole
+
+/-!
+# BHW1: the stealth hole on the wide chart (through the horizon and in the interior), on the smooth class
+
+Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+
+The Painleve-Gullstrand chart of the Schwarzschild-de Sitter hole is regular wherever r > 0 and f < 1. The record's
+integrated statement on that wide domain (`BHS1H.A9.stationary_on_wide_domain`) quantifies over a class that holds
+only the zero variation (NVA1). Here the statement is made on the smooth class `FEQ1.MVar`, through
+`FEQ1.total_variation` / `FEQ1.field_equations`.
+-/
+
+noncomputable section
+namespace BHW1
+open BHS1.A5 BHS1.A6 HIL1 FEQ1
+open scoped ContDiff
+
+/-- the wide radial domain: r > 0 and f < 1 (no condition f > 0). -/
+def UW (M Lam : ℝ) : Set ℝ := {r | 0 < r ∧ fS M Lam r < 1}
+
+variable {s M Lam : ℝ} {δ : BHS1.A7.Var} {Kc : Set X}
+
+/-- W0 the old chart is inside the wide one. -/
+theorem old_sub_wide : D6 (US M Lam) ⊆ D6 (UW M Lam) := by sorry
+
+/-- W0' every radius with f <= 0 (a horizon, or the interior) is in the wide radial domain. -/
+theorem nonpos_in_wide {r : ℝ} (hr : 0 < r) (hf : fS M Lam r ≤ 0) : r ∈ UW M Lam := by sorry
+
+/-- W1 the hole is an admissible P = 0 background on the wide chart. -/
+theorem wide_background : MBg (D6 (UW M Lam)) (giS s M Lam) Tc lam0 := by sorry
+
+/-- W2 the three field-equation densities vanish at every point of the wide chart. -/
+theorem wide_densities_zero (hs : s ^ 2 = 1) (mu gam K : ℝ) {W F : ℝ → ℝ} (dF0 : ℝ) (hW0 : W 0 = 0) (hF0 : F 0 = 0)
+    {x : X} (hx : x ∈ D6 (UW M Lam)) :
+    (∀ m n, EG Lam mu gam K W F (giS s M Lam) Tc lam0 m n x = 0) ∧ Etau mu K (giS s M Lam) Tc x = 0 ∧
+      ∀ c, EP gam dF0 (giS s M Lam) Tc lam0 c x = 0 := by sorry
+
+/-- **W3** on the wide chart the total action of (A) is stationary at the hole for every smooth compactly supported
+variation of all fields (supports may cross the horizon and lie in the interior). -/
+theorem wide_total_stationary (hs : s ^ 2 = 1) (mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 : ℝ} (hWc : Continuous W)
+    (hFc : Continuous F) (hW : HasDerivAt W 0 0) (hW0 : W 0 = 0) (hF : HasDerivAt F dF0 0) (hF0 : F 0 = 0)
+    (hV : MVar (D6 (UW M Lam)) δ Kc) :
+    HasDerivAt (dStot Lam mu gam K W F (giS s M Lam) Tc lam0 δ) 0 0 := by sorry
+
+/-- W4 (the class has content at the horizon) M = 1, Lam = 0: the point r = 2, theta = pi/2 is on the horizon
+(f = 0), lies in the wide chart and not in the old one, and an admissible variation is non-zero there in every
+field. -/
+theorem horizon_variation :
+    fS 1 0 2 = 0 ∧ (fun i : Fin 4 => if i = 1 then (2 : ℝ) else if i = 2 then Real.pi / 2 else 0) ∈ D6 (UW 1 0) ∧
+      (fun i : Fin 4 => if i = 1 then (2 : ℝ) else if i = 2 then Real.pi / 2 else 0) ∉ D6 (US 1 0) ∧
+      ∃ (δ : BHS1.A7.Var) (Kc : Set X), MVar (D6 (UW 1 0)) δ Kc ∧
+        δ.G 0 0 (fun i : Fin 4 => if i = 1 then (2 : ℝ) else if i = 2 then Real.pi / 2 else 0) ≠ 0 ∧
+        δ.T (fun i : Fin 4 => if i = 1 then (2 : ℝ) else if i = 2 then Real.pi / 2 else 0) ≠ 0 := by sorry
+
+/-- W5 (and in the interior) M = 1, Lam = 0: the point r = 1, theta = pi/2 has f = -1 < 0, lies in the wide chart,
+and an admissible variation is non-zero there. -/
+theorem interior_variation :
+    fS 1 0 1 = -1 ∧ (fun i : Fin 4 => if i = 1 then (1 : ℝ) else if i = 2 then Real.pi / 2 else 0) ∈ D6 (UW 1 0) ∧
+      ∃ (δ : BHS1.A7.Var) (Kc : Set X), MVar (D6 (UW 1 0)) δ Kc ∧
+        δ.G 0 0 (fun i : Fin 4 => if i = 1 then (1 : ℝ) else if i = 2 then Real.pi / 2 else 0) ≠ 0 ∧
+        δ.T (fun i : Fin 4 => if i = 1 then (1 : ℝ) else if i = 2 then Real.pi / 2 else 0) ≠ 0 := by sorry
+
+/-- W6 (the statement is not about zero) on the wide chart the value of the total first variation at a
+non-solution is not zero: the same chart and class with the clock 2 T in place of T (so Q = 2), Lam = 0, M = 1,
+mu != 0, K != 0. -/
+theorem wide_value_ne_zero (mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 : ℝ} (hmu : mu ≠ 0) (hK : K ≠ 0)
+    (hWc : Continuous W) (hFc : Continuous F) (hW : HasDerivAt W 0 0) (hW0 : W 0 = 0) (hF : HasDerivAt F dF0 0)
+    (hF0 : F 0 = 0) :
+    MBg (D6 (UW 1 0)) (giS 1 1 0) (fun x => 2 * x 0) lam0 ∧ ∃ (δ : BHS1.A7.Var) (Kc : Set X),
+      MVar (D6 (UW 1 0)) δ Kc ∧ ∃ d : ℝ, d ≠ 0 ∧
+        HasDerivAt (dStot 0 mu gam K W F (giS 1 1 0) (fun x => 2 * x 0) lam0 δ) d 0 := by sorry
+
+end BHW1
