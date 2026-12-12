@@ -1,0 +1,155 @@
+TPS1 statements (frozen with the criteria), verbatim from `theorem` to `:= by`, grouped by module. Every proof is `sorry` in the stubs.
+Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+
+== module TPS1_Density (7 statements; imports TPS1_Defs; namespace TPS1) ==
+theorem lstar_two {K : ℝ} (hK : K ≠ 0) (a0 Lam mu r φ ψ q s : ℝ) (hφ : |φ| < 1) (hψ : |ψ| < 1) :
+    SRA1.lstar a0 Lam mu K r (1 + φ) q (1 - ψ) (-s) =
+      r ^ 2 * (L2 a0 K mu Lam φ ψ q s + Rem2 a0 Lam mu K φ ψ q s) := by
+
+theorem L2_diag {a0 : ℝ} (ha : 0 < a0) (K mu Lam φ q : ℝ) :
+    L2 a0 K mu Lam φ φ q q = FPC1A5.Ldens a0 K mu 0 Lam (-(Lam / K)) φ q := by
+
+theorem Rem2_diag (a0 Lam mu K φ q : ℝ) : Rem2 a0 Lam mu K φ φ q q = SRA1.Rem a0 Lam mu K φ q := by
+
+theorem Rem2_zero (a0 Lam mu K q s : ℝ) : Rem2 a0 Lam mu K 0 0 q s = 0 := by
+
+theorem Rem2_bound {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (Lam mu φ ψ q s : ℝ) (hφ : |φ| ≤ 1 / 2)
+    (hψ : |ψ| ≤ 1 / 2) :
+    |K * Rem2 a0 Lam mu K φ ψ q s| ≤
+      40 * (|φ| + |ψ|) * (q ^ 2 + s ^ 2 + mu ^ 2 * φ ^ 2 + |Lam| * (|φ| + |ψ|) + a0 ^ 2 * SRA1.legH (|q| / a0)) := by
+
+theorem Rem2_ne : Rem2 1 1 1 1 0 (1 / 2) 0 0 = -(5 / 16) := by
+
+theorem lstar_two_link {a0 K : ℝ} (ha : 0 < a0) (hK : K ≠ 0) (Lam mu r φ ψ q s : ℝ) (hφ : |φ| < 1)
+    (hψ : |ψ| < 1) :
+    SRA1.lstar a0 Lam mu K r (1 + φ) q (1 - ψ) (-s) =
+      r ^ 2 * (FPC1A5.Ldens a0 K mu 0 Lam (-(Lam / K)) φ q
+        + ((s - q) ^ 2 / (2 * K) + 3 * Lam * (ψ - φ) / (2 * K))
+        + Rem2 a0 Lam mu K φ ψ q s) := by
+
+== module TPS1_Slots (12 statements; imports TPS1_Defs; namespace TPS1) ==
+theorem L2_ds (a0 K mu Lam φ ψ q s : ℝ) :
+    HasDerivAt (fun x => L2 a0 K mu Lam φ ψ q x) ((s - q) / K) s := by
+
+theorem L2_dpsi (a0 K mu Lam φ ψ q s : ℝ) :
+    HasDerivAt (fun x => L2 a0 K mu Lam φ x q s) (3 * Lam / (2 * K)) ψ := by
+
+theorem L2_dphi (a0 K mu Lam φ ψ q s : ℝ) :
+    HasDerivAt (fun x => L2 a0 K mu Lam x ψ q s) (-(Lam / (2 * K)) + mu ^ 2 * φ / K) φ := by
+
+theorem L2_dq {a0 : ℝ} (ha : 0 < a0) (K mu Lam φ ψ q s : ℝ) :
+    HasDerivAt (fun x => L2 a0 K mu Lam φ ψ x s) ((-s + a0 * q / (a0 + |q|)) / K) q := by
+
+theorem lawflux_hasDeriv {a0 : ℝ} (ha : 0 < a0) (x : ℝ) :
+    HasDerivAt (fun y => a0 * y / (a0 + |y|)) (a0 ^ 2 / (a0 + |x|) ^ 2) x := by
+
+theorem lawflux_muB {a0 : ℝ} (ha : 0 < a0) (x : ℝ) : x - a0 * x / (a0 + |x|) = DRV1.muB (|x| / a0) * x := by
+
+theorem ELpsi_eq (a0 K mu Lam : ℝ) (ρ Φ Ψ : ℝ → ℝ) (r : ℝ) :
+    ELpsi a0 K mu Lam ρ Φ Ψ r = EPsi K Lam Φ Ψ r := by
+
+theorem ELphi_eq {a0 : ℝ} (ha : 0 < a0) (K mu Lam : ℝ) (ρ Φ Ψ : ℝ → ℝ) (r : ℝ) :
+    ELphi a0 K mu Lam ρ Φ Ψ r = EPhi a0 K mu Lam ρ Φ Ψ r := by
+
+theorem lstar_db1 (a0 Lam mu K r n n1 b b1 : ℝ) :
+    HasDerivAt (fun x => SRA1.lstar a0 Lam mu K r n n1 b x) (r ^ 2 * (n1 + n * b1 / b) / K) b1 := by
+
+theorem lstar_db {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (Lam mu r : ℝ) {n b : ℝ} (hn : 0 < n) (hb : 0 < b)
+    (n1 b1 : ℝ) :
+    HasDerivAt (fun x => SRA1.lstar a0 Lam mu K r n n1 x b1)
+      (-(r ^ 2 * n * b1 ^ 2 / (2 * K * b ^ 2)) - 3 * Lam * n * b ^ 2 * r ^ 2 / (2 * K)
+        + n * b ^ 2 * r ^ 2 * (3 * mu ^ 2 * (1 / n - 1) ^ 2 / (2 * K)
+          + a0 ^ 2 / K * (3 * SRA1.legH (|n1| / (a0 * n * b))
+            - (|n1| / (a0 * n * b)) ^ 2 / (1 + |n1| / (a0 * n * b))))) b := by
+
+theorem lstar_dn1 {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (Lam mu r : ℝ) {n b : ℝ} (hn : 0 < n) (hb : 0 < b)
+    (n1 b1 : ℝ) :
+    HasDerivAt (fun x => SRA1.lstar a0 Lam mu K r n x b b1)
+      (r ^ 2 * b1 / K + r ^ 2 * b * SRA1.pstar a0 K n n1 b) n1 := by
+
+theorem lstar_dn {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (Lam mu r : ℝ) {n b : ℝ} (hn : 0 < n) (hb : 0 < b)
+    (n1 b1 : ℝ) :
+    HasDerivAt (fun x => SRA1.lstar a0 Lam mu K r x n1 b b1)
+      (r ^ 2 * b1 ^ 2 / (2 * K * b) - Lam * b ^ 3 * r ^ 2 / (2 * K)
+        + b ^ 3 * r ^ 2 * (mu ^ 2 * (1 - 1 / n ^ 2) / (2 * K)
+          + a0 ^ 2 / K * (SRA1.legH (|n1| / (a0 * n * b))
+            - (|n1| / (a0 * n * b)) ^ 2 / (1 + |n1| / (a0 * n * b))))) n := by
+
+== module TPS1_Equations (10 statements; imports TPS1_Defs; namespace TPS1; open Set) ==
+variable {U : Set ℝ} {Φ Ψ : ℝ → ℝ}
+
+theorem slip_first_integral {K : ℝ} (hK : 0 < K) (Lam : ℝ) (hT : TData U Φ Ψ) (hc : IsPreconnected U) :
+    (∀ r ∈ U, EPsi K Lam Φ Ψ r = 0) ↔
+      ∃ c : ℝ, ∀ r ∈ U, r ^ 2 * (deriv Ψ r - deriv Φ r) = Lam * r ^ 3 / 2 + c := by
+
+theorem two_to_one {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (mu Lam : ℝ) (ρ : ℝ → ℝ) (hT : TData U Φ Ψ)
+    (h1 : ∀ r ∈ U, EPhi a0 K mu Lam ρ Φ Ψ r = 0) (h2 : ∀ r ∈ U, EPsi K Lam Φ Ψ r = 0) :
+    ∀ r ∈ U, FPC1A5.ELsph a0 K mu 0 Lam (fun t => ρ t - Lam / K) Φ r = 0 := by
+
+theorem one_to_two {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (mu Lam c : ℝ) (ρ : ℝ → ℝ) (hU : IsOpen U)
+    (hΦ : ContDiffOn ℝ 2 Φ U) (hs : ∀ r ∈ U, r ^ 2 * (deriv Ψ r - deriv Φ r) = Lam * r ^ 3 / 2 + c)
+    (hE : ∀ r ∈ U, FPC1A5.ELsph a0 K mu 0 Lam (fun t => ρ t - Lam / K) Φ r = 0) :
+    ∀ r ∈ U, EPhi a0 K mu Lam ρ Φ Ψ r = 0 ∧ EPsi K Lam Φ Ψ r = 0 := by
+
+theorem two_iff_one {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (mu Lam : ℝ) (ρ : ℝ → ℝ) (hT : TData U Φ Ψ)
+    (hc : IsPreconnected U) :
+    (∀ r ∈ U, EPhi a0 K mu Lam ρ Φ Ψ r = 0 ∧ EPsi K Lam Φ Ψ r = 0) ↔
+      (∀ r ∈ U, FPC1A5.ELsph a0 K mu 0 Lam (fun t => ρ t - Lam / K) Φ r = 0) ∧
+        ∃ c : ℝ, ∀ r ∈ U, r ^ 2 * (deriv Ψ r - deriv Φ r) = Lam * r ^ 3 / 2 + c := by
+
+theorem slip_value {Lam c : ℝ} (hpos : ∀ r ∈ U, 0 < r)
+    (hs : ∀ r ∈ U, r ^ 2 * (deriv Ψ r - deriv Φ r) = Lam * r ^ 3 / 2 + c) :
+    ∀ r ∈ U, deriv Ψ r - deriv Φ r = Lam * r / 2 + c / r ^ 2 := by
+
+theorem noslip_of_lam_zero {Lam c : ℝ} (hpos : ∀ r ∈ U, 0 < r)
+    (hs : ∀ r ∈ U, r ^ 2 * (deriv Ψ r - deriv Φ r) = Lam * r ^ 3 / 2 + c) (hL : Lam = 0) (hc0 : c = 0) :
+    ∀ r ∈ U, deriv Ψ r = deriv Φ r := by
+
+theorem noslip_iff {Lam c : ℝ} (hU : IsOpen U) (hne : U.Nonempty) (hpos : ∀ r ∈ U, 0 < r)
+    (hs : ∀ r ∈ U, r ^ 2 * (deriv Ψ r - deriv Φ r) = Lam * r ^ 3 / 2 + c) :
+    (∀ r ∈ U, deriv Ψ r = deriv Φ r) ↔ Lam = 0 ∧ c = 0 := by
+
+theorem slip_ne {Lam c : ℝ} (hL : Lam ≠ 0) (hU : IsOpen U) (hne : U.Nonempty) (hpos : ∀ r ∈ U, 0 < r)
+    (hs : ∀ r ∈ U, r ^ 2 * (deriv Ψ r - deriv Φ r) = Lam * r ^ 3 / 2 + c) :
+    ∃ r ∈ U, deriv Ψ r ≠ deriv Φ r := by
+
+theorem c_free :
+    (∀ c : ℝ, ∀ r ∈ Ioi (0 : ℝ),
+      EPsi 1 1 Phiw (Psiw c) r = 0 ∧ EPhi 1 1 1 1 rhow Phiw (Psiw c) r = 0 ∧
+        r ^ 2 * (deriv (Psiw c) r - deriv Phiw r) = 1 * r ^ 3 / 2 + c) ∧
+    (∀ c c' : ℝ, c ≠ c' → Psiw c 1 ≠ Psiw c' 1) ∧ Phiw 1 ≠ 0 := by
+
+theorem eqs_witness (c : ℝ) :
+    TData (Ioi 0) Phiw (Psiw c) ∧ IsPreconnected (Ioi (0 : ℝ)) ∧ ContinuousOn rhow (Ioi 0) ∧
+      (∀ r ∈ Ioi (0 : ℝ), EPhi 1 1 1 1 rhow Phiw (Psiw c) r = 0 ∧ EPsi 1 1 Phiw (Psiw c) r = 0) ∧
+      (∀ r ∈ Ioi (0 : ℝ), FPC1A5.ELsph 1 1 1 0 1 (fun t => rhow t - 1 / 1) Phiw r = 0) ∧
+      ∃ r ∈ Ioi (0 : ℝ), deriv (Psiw c) r ≠ deriv Phiw r := by
+
+== module TPS1_Var (5 statements; imports TPS1_Defs; namespace TPS1; open Set MeasureTheory) ==
+variable {U : Set ℝ} {Φ Ψ ρ : ℝ → ℝ}
+
+theorem tvar_weak {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (mu Lam : ℝ) (hU : IsOpen U) (hΦ : ContDiffOn ℝ 1 Φ U)
+    (hΨ : ContDiffOn ℝ 1 Ψ U) (hρ : ContinuousOn ρ U) {δΦ δΨ : ℝ → ℝ} {Kc : Set ℝ} (hv : TVar U δΦ δΨ Kc) :
+    HasDerivAt (dS a0 K mu Lam ρ Φ Ψ δΦ δΨ)
+      (∫ r, r ^ 2 * ((-(Lam / (2 * K)) + mu ^ 2 * Φ r / K - ρ r) * δΦ r + 3 * Lam / (2 * K) * δΨ r
+        + (-deriv Ψ r + a0 * deriv Φ r / (a0 + |deriv Φ r|)) / K * deriv δΦ r
+        + (deriv Ψ r - deriv Φ r) / K * deriv δΨ r)) 0 := by
+
+theorem tvar_value {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (mu Lam : ℝ) (hT : TData U Φ Ψ) (hρ : ContinuousOn ρ U)
+    {δΦ δΨ : ℝ → ℝ} {Kc : Set ℝ} (hv : TVar U δΦ δΨ Kc) :
+    HasDerivAt (dS a0 K mu Lam ρ Φ Ψ δΦ δΨ)
+      (-∫ r, (EPhi a0 K mu Lam ρ Φ Ψ r * δΦ r + EPsi K Lam Φ Ψ r * δΨ r)) 0 := by
+
+theorem tvar_equations {a0 K : ℝ} (ha : 0 < a0) (hK : 0 < K) (mu Lam : ℝ) (hT : TData U Φ Ψ)
+    (hρ : ContinuousOn ρ U) :
+    (∀ (δΦ δΨ : ℝ → ℝ) (Kc : Set ℝ), TVar U δΦ δΨ Kc → HasDerivAt (dS a0 K mu Lam ρ Φ Ψ δΦ δΨ) 0 0) ↔
+      ∀ r ∈ U, EPhi a0 K mu Lam ρ Φ Ψ r = 0 ∧ EPsi K Lam Φ Ψ r = 0 := by
+
+theorem tvar_nontrivial (hU : IsOpen U) {r0 : ℝ} (hr0 : r0 ∈ U) :
+    ∃ (δΦ δΨ : ℝ → ℝ) (Kc : Set ℝ), TVar U δΦ δΨ Kc ∧ δΦ r0 ≠ 0 ∧ δΨ r0 ≠ 0 := by
+
+theorem tvar_not_stationary :
+    ¬ ∀ (δΦ δΨ : ℝ → ℝ) (Kc : Set ℝ), TVar (Ioi 0) δΦ δΨ Kc →
+      HasDerivAt (dS 1 1 1 1 (fun _ => 0) (fun _ => 0) (fun _ => 0) δΦ δΨ) 0 0 := by
+
+total 34 statements

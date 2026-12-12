@@ -1,0 +1,29 @@
+K1 identity lstar(1+phi, q, 1-psi, -s) = r^2 (L2 + Rem2), residual: True 0
+K2 diagonal L2 = A5 Ldens (density slot -Lam/K), q sign 1, residual: True 0
+K2 diagonal L2 = A5 Ldens (density slot -Lam/K), q sign -1, residual: True 0
+K2b q = 0: L2(phi,phi,0,0) - Ldens: True
+K2c slip part L2(phi,psi,q,s) - L2(phi,phi,q,q) = (s-q)^2/(2K) + 3 Lam (psi-phi)/(2K), residual: True 0
+K3 Rem2(phi, phi, q, q) = SRA1.Rem(phi, q), residual: True 0
+K4 Rem2 at phi = psi = 0: True
+K5 Rem2 1 1 1 1 0 (1/2) 0 0 =: True -5/16
+K6 ratio scan |K Rem2| / ((|phi|+|psi|)(q^2+s^2+mu^2 phi^2+|Lam|(|phi|+|psi|)+a0^2 legH(|q|/a0))), 400000 points, worst: True 2.875 at (a0, Lam, mu, phi, psi, q, s) = (0.67496402940528, 0.0, 0.00020572963948990163, -0.5, -0.5, 0.0, 0.0)
+K6b hand per-term bounds |T1|<=e s^2, |T2|<=2|Lam|e^2, |T3|<=5e mu^2 phi^2, |T4|<=7.125 e a0^2 h + 4.5 e q^2 hold on every point: True
+K6c per-term constants sum to at most 7.125 per leading term (hand constant 8); chosen C = 40 >= 5 x worst: True
+K7 slot derivatives of L2 (q sign 1): s, psi, phi, q residuals: True (0, 0, 0, 0)
+K7 slot derivatives of L2 (q sign -1): s, psi, phi, q residuals: True (0, 0, 0, 0)
+K7b law term derivative at q = 0 is 0 (limit of difference quotient): True
+K7c x -> a0 x/(a0+|x|) has derivative a0^2/(a0+|x|)^2 on both branches: True
+K8 EPsi = d/dr(dL/dpsi') - dL/dpsi of r^2 (L2 - rho phi): True
+K8 EPhi = d/dr(dL/dphi') - dL/dphi of r^2 (L2 - rho phi), Phi' > 0: True
+K8 EPhi, Phi' < 0 branch (|Phi'| = -Phi'): True
+K9 first order of the exact N equation = EPhi (a0, Lam, rho of first order): True
+K9 first order of the exact B equation = -EPsi: True
+K10a EPsi = 0 on r^2 (Psi' - Phi') = Lam r^3/2 + c: True
+K10b on the first integral, K EPhi = -(one-potential equation with slot rho - Lam/K), Phi' > 0: True
+K10b same, Phi' < 0: True
+K10c identity t^2(-Psi' + a0 Phi'/(a0+|Phi'|)) = -(t^2 muB(|Phi'|/a0) Phi') - Lam t^3/2 - c (Phi' > 0): True
+K10e slip at c = 0 is Lam r/2: True
+K11 witness: EPsi = 0, EPhi = 0 for every c, one-potential equation holds, first integral r^3/2 + c: True
+K12 exact slot derivatives of lstar (n1 sign 1): b1, b, n1, n residuals: True (0, 0, 0, 0)
+K12 exact slot derivatives of lstar (n1 sign -1): b1, b, n1, n residuals: True (0, 0, 0, 0)
+K13 first variation: dS/deps(0) vs -int (EPhi dPhi + EPsi dPsi): True -4.94066052031 vs -4.9406605202 (Phi' changes sign at r = 1.2309594)
