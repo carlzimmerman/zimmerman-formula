@@ -1,7 +1,7 @@
 # Click engine: brute-force, mutating, resumable search with Qwen 4
 
 What it does: keeps populations of candidate formulas for log10 R (R = mass the data need / mass the law gives on
-baryons) built from each system's properties, for every failing-gate target (ALL, G11a, G13a, CENTRES) and each
+baryons) built from each system's properties, for every failing-gate target (ALL, G11a, G13a, CENTRES, G10c, G2) and each
 footing separately. Every generation it mutates and breeds them at random. Every few generations the local Qwen 4
 draws 2-3 idea cards from `deck.json` (dead ideas included) and turns the combination into a formula that joins the
 population. Rules are frozen in `CRITERIA.md`: a sealed third of every family, a within-family shuffled null, and a
@@ -26,4 +26,5 @@ Options: `--qwen-every 3` (Qwen call every N generations; each call takes 1-2 mi
 evolution, very fast), `--pop 200`, `--model qwen4:latest`. Ollama must be running for Qwen crossings; if it is not,
 the call is logged as an error and the random evolution goes on. Edit `deck.json` to add cards; it is read at start.
 
-Not covered yet: G2 (wide binaries) and G10c (HUDs) are not in MMR1's table; G0b is a NO-GO by conservation.
+Data: `data_mmr1.json` (MMR1's 258 systems) and `data_g2_g10c.json` (105 HUDs for G10c, the pooled wide binaries for G2).
+G0b is a NO-GO by conservation and is not searched. A run started before G2/G10c were added picks them up on restart.

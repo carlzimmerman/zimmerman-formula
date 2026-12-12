@@ -7,7 +7,11 @@ null and hall-of-fame entry is per footing.
   258 systems per footing; y = log10 R, R = needed mass / law-on-baryons mass; error `sig` in dex.
 - Targets, cycled in turn, each with SPARC isolated galaxies as the control that must stay at R = 1:
   ALL (every family), G11a (KiDS-G11a + KiDS-ISO), G13a (G13a + X-COP), CENTRES (SLACS + X-COP).
-  G2 (wide binaries) and G10c (HUDs) are NOT in this table and are not searched yet; G0b is a NO-GO by conservation.
+  G10c (HUD-G10c + SPARC) and G2 (WB-G2 + SPARC + SLACS + X-COP) from `data_g2_g10c.json`, added the same day before
+  any real run: G10c = HCR1's 105 HUDs, log10 R = D_B_J (the law over-predicts them, R < 1); G2 = RAW2 A1's pooled
+  wide-binary gamma (7,416 pairs) against the bare law's own forecast anchor, one row per footing, R = (gamma/anchor)^2
+  for a typical pair (1.5 Msun at 20 kAU). G2 has one row, so it is never sealed and constrains the search only.
+  ALL includes both. G0b is a NO-GO by conservation and is not searched.
 - Seal: one third of every family with >= 3 rows, chosen with the run's seed at creation, never scored in the search.
 - Score (search): weighted least squares for log10 R = a + b f(x); mean over families of chi2/n with
   sigma^2 = sig^2 + 0.10^2 dex; + 0.01 per formula node. Lower is better.

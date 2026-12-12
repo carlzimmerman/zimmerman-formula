@@ -37,19 +37,25 @@ TARGET_DEFS = {
     'G11a':      ['SPARC', 'KiDS-G11a', 'KiDS-ISO'],
     'G13a':      ['SPARC', 'G13a', 'X-COP'],
     'CENTRES':   ['SPARC', 'SLACS', 'X-COP'],
+    'G10c':      ['SPARC', 'HUD-G10c'],
+    'G2':        ['SPARC', 'WB-G2', 'SLACS', 'X-COP'],
 }
+TARGET_DEFS['ALL'] = TARGET_DEFS['ALL'] + ['HUD-G10c', 'WB-G2']
 
 def load_tables():
     d = json.load(open(os.path.join(HERE, 'data_mmr1.json')))
+    d2 = json.load(open(os.path.join(HERE, 'data_g2_g10c.json')))      # appended AFTER MMR1's rows (order fixed)
     tabs = {}
     for f in FOOTINGS:
-        rows = d[f]
+        rows = d[f] + d2[f]
         X = np.array([[math.log10(r['Mb_tot']), math.log10(r['Sigma_b']), math.log10(r['yN']), math.log10(r['V_b']),
                        math.log10(r['r_over_rta']), math.log10(1 + r['z'])] for r in rows])
         y = np.log10([r['R'] for r in rows]); e = np.array([r['sig'] for r in rows])
         fam = np.array([r['set'] for r in rows])
         tabs[f] = (X, y, e, fam)
+    for f in FOOTINGS: N_MMR1[f] = len(d[f])
     return tabs
+N_MMR1 = {}
 
 # ---------------------------------------------------------------- expressions
 def rand_tree(rng, depth):
@@ -199,7 +205,7 @@ def new_state(args, tabs):
     st = dict(version=1, created=time.strftime('%Y-%m-%d %H:%M:%S'), seed=args.seed, gen=0, evals=0,
               qwen_calls=0, qwen_ok=0, pops={}, nulls={}, hof={}, split={}, shuffle={})
     for f in FOOTINGS:
-        X, y, e, fam = tabs[f]
+        X, y, e, fam = tabs[f]; nm = N_MMR1[f]; X, y, e, fam = X[:nm], y[:nm], e[:nm], fam[:nm]
         sealed = np.zeros(len(y), bool)
         for k in np.unique(fam):                              # seal one third of every family (fixed seed)
             idx = sorted(np.where(fam == k)[0].tolist()); rng.shuffle(idx)
@@ -218,6 +224,30 @@ def new_state(args, tabs):
             st['hof'][key] = []
     st['rng'] = rng.getstate()
     return st
+
+def ensure_layout(st, tabs, args):
+    """Rows added after a run started (new data files) get a seal and a within-family shuffle from their own seeded
+    RNG; existing rows keep theirs. Targets added later get fresh populations. Deterministic."""
+    for f in FOOTINGS:
+        X, y, e, fam = tabs[f]; n0 = len(st['split'][f]); n = len(y)
+        if n0 < n:
+            rng = random.Random(st['seed'] * 7 + n); sealed = list(st['split'][f]) + [False] * (n - n0)
+            perm = list(st['shuffle'][f]) + list(range(n0, n))
+            for k in np.unique(fam[n0:]):
+                idx = [i for i in range(n0, n) if fam[i] == k]; rng.shuffle(idx)
+                if len(idx) >= 3:
+                    for i in idx[:len(idx) // 3]: sealed[i] = True
+                sh = idx[:]; rng.shuffle(sh)
+                for i, j in zip(idx, sh): perm[i] = j
+            st['split'][f] = sealed; st['shuffle'][f] = perm
+    rng = random.Random(st['seed'] * 11 + len(st['pops']))
+    for tg in TARGET_DEFS:
+        for f in FOOTINGS:
+            key = f"{tg}|{f}"
+            if key not in st['pops']:
+                st['pops'][key] = [rand_tree(rng, rng.randint(1, 4)) for _ in range(args.pop)]
+                st['nulls'][key] = [rand_tree(rng, rng.randint(1, 4)) for _ in range(args.pop)]
+                st['hof'][key] = []
 
 def save(path, st):
     tmp = path + '.tmp'
@@ -276,8 +306,9 @@ def main():
                        created=st['created'], sealed_counts={f: int(sum(st['split'][f])) for f in FOOTINGS}),
                   open(os.path.join(rd, 'run_config.json'), 'w'), indent=1)
         print(f"new run {args.run}: sealed {[(f, sum(st['split'][f])) for f in FOOTINGS]}")
+    ensure_layout(st, tabs, args)
     rng = random.Random(); rng.setstate(st['rng'])
-    keys = list(st['pops']); session = 0
+    keys = sorted(st['pops']); session = 0
     while not STOP and not os.path.exists(stopf) and (args.max_gens == 0 or session < args.max_gens):
         key = keys[st['gen'] % len(keys)]; tg, f = key.split('|')   # cycle through every gate target and footing
         data = subset(tabs, f, tg, 'search', st)
