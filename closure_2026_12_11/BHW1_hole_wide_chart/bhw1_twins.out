@@ -1,0 +1,11 @@
+# BHW1. Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+# Each twin must FAIL to compile: non-zero exit and an error inside the twin file (not an import error).
+twin BHW1_T1 exit 1 -> FAILS AS REQUIRED :: closure_2026_12_11/BHW1_hole_wide_chart/twins/BHW1_T1.lean:10:58: error: Application type mismatch: The argument
+twin BHW1_T2 exit 1 -> FAILS AS REQUIRED :: closure_2026_12_11/BHW1_hole_wide_chart/twins/BHW1_T2.lean:6:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+twin BHW1_T3 exit 1 -> FAILS AS REQUIRED :: closure_2026_12_11/BHW1_hole_wide_chart/twins/BHW1_T3.lean:7:2: error: Type mismatch
+# twins failing as required: 3/3
+# Each control (the twin with its mutation undone) must COMPILE: exit 0 and no error.
+control BHW1_T1_control exit 0 -> COMPILES AS REQUIRED
+control BHW1_T2_control exit 0 -> COMPILES AS REQUIRED
+control BHW1_T3_control exit 0 -> COMPILES AS REQUIRED
+# controls compiling as required: 3/3
