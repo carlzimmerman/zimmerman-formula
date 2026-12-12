@@ -1,0 +1,37 @@
+import BHS1.R.Witness
+/- BHS1 A11 axiom report (criteria FROZEN_CRITERIA_A11.md). -/
+#print axioms BHS1.A11.analytic_field_zero
+#print axioms BHS1.A11.zero_notin_D6
+#print axioms BHS1.A11.old_varOK_zero
+#print axioms BHS1.A11.oldH_varOK_zero
+#print axioms BHS1.A11.old_premise_zero
+#print axioms BHS1.A11.oldH_premise_zero
+#print axioms BHS1.A11.wvar_symm
+#print axioms BHS1.A11.wvarH_symm
+#print axioms BHS1.A11.varOK_nonvacuous
+#print axioms BHS1.A11.varOK_nonvacuous_wide
+#print axioms BHS1.A11.chart_point
+#print axioms BHS1.A11.horizon_point
+#print axioms BHS1.A11.interior_point
+#print axioms BHS1.A11.rhs_zero
+#print axioms BHS1.A11.new_premise_zero
+#print axioms BHS1.A11.new_premise_rejects_eval
+#print axioms BHS1.A11.a7r_hypotheses_inhabited
+#print axioms BHS1.A11.a9r_hypotheses_inhabited
+#print axioms BHS1.A11.hilbertVariation_inhabited
+#print axioms BHS1.A11.covariantELForm_inhabited
+#print axioms BHS1.A11.covariantELForm_false_fails
+#print axioms BHS1.A11.palais_inhabited
+#print axioms BHS1.A11.dom_inhabited
+#print axioms BHS1.A11.a10_instance
+#print axioms BHS1.A11.hilbertVariationH_inhabited
+#print axioms BHS1.A11.covariantELFormH_inhabited
+#print axioms BHS1R.A7.div_integral_zero
+#print axioms BHS1R.A7.matter_first_variation_zero
+#print axioms BHS1R.A7.stealth_stationary
+#print axioms BHS1R.A7.action_hasDeriv
+#print axioms BHS1R.A7.stealth_action_stationary
+#print axioms BHS1RH.A7.stealth_action_stationary
+#print axioms BHS1RH.A9.stationary_on_wide_domain
+#print axioms BHS1RH.A9.stealth_at_horizon
+#print axioms BHS1RH.A9.stealth_inside

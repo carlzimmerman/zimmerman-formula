@@ -1,0 +1,57 @@
+OK  BHS1/R/Stationary.lean: +/- BHS1 A11 repaired copy (criteria FROZEN_CRITERIA_A11.md): the variation class at ContDiff ℝ ∞ (smooth) in place of
+OK  BHS1/R/Stationary.lean: +   ContDiff ℝ ⊤ (analytic in the pinned Mathlib, which made the class the zero variation). Record file not edited. -/
+OK  BHS1/R/Stationary.lean: -namespace BHS1.A7
+OK  BHS1/R/Stationary.lean: +namespace BHS1R.A7
+OK  BHS1/R/Stationary.lean: +open scoped ContDiff
+OK  BHS1/R/Stationary.lean: -  cG : ∀ a b, ContDiff ℝ ⊤ (δ.G a b)
+OK  BHS1/R/Stationary.lean: -  cT : ContDiff ℝ ⊤ δ.T
+OK  BHS1/R/Stationary.lean: -  cP : ∀ c, ContDiff ℝ ⊤ (δ.P c)
+OK  BHS1/R/Stationary.lean: -  cl : ContDiff ℝ ⊤ δ.lam
+OK  BHS1/R/Stationary.lean: +  cG : ∀ a b, ContDiff ℝ ∞ (δ.G a b)
+OK  BHS1/R/Stationary.lean: +  cT : ContDiff ℝ ∞ δ.T
+OK  BHS1/R/Stationary.lean: +  cP : ∀ c, ContDiff ℝ ∞ (δ.P c)
+OK  BHS1/R/Stationary.lean: +  cl : ContDiff ℝ ∞ δ.lam
+OK  BHS1/R/Stationary.lean: -lemma Jfl_contDiffOn (gam dF0 : ℝ) (δ : Var) (hP : ∀ c, ContDiff ℝ ⊤ (δ.P c)) (b : Fin 4) :
+OK  BHS1/R/Stationary.lean: +lemma Jfl_contDiffOn (gam dF0 : ℝ) (δ : Var) (hP : ∀ c, ContDiff ℝ ∞ (δ.P c)) (b : Fin 4) :
+OK  BHS1/R/Stationary.lean: -  have hP1 : ∀ c, ContDiffAt ℝ 1 (δ.P c) y := fun c => ((hP c).of_le le_top).contDiffAt
+OK  BHS1/R/Stationary.lean: +  have hP1 : ∀ c, ContDiffAt ℝ 1 (δ.P c) y := fun c => ((hP c).of_le (by simp)).contDiffAt
+OK  BHS1/R/Stationary.lean: -lemma pd_smooth {f : X → ℝ} (hf : ContDiff ℝ ⊤ f) (i : Fin 4) : ContDiff ℝ ⊤ (fun z => pd i f z) := by
+OK  BHS1/R/Stationary.lean: +lemma pd_smooth {f : X → ℝ} (hf : ContDiff ℝ ∞ f) (i : Fin 4) : ContDiff ℝ ∞ (fun z => pd i f z) := by
+OK  BHS1/R/Stationary.lean: -lemma pd_cont {f : X → ℝ} (hf : ContDiff ℝ ⊤ f) (i : Fin 4) : Continuous (fun z => pd i f z) :=
+OK  BHS1/R/Stationary.lean: +lemma pd_cont {f : X → ℝ} (hf : ContDiff ℝ ∞ f) (i : Fin 4) : Continuous (fun z => pd i f z) :=
+OK  BHS1/R/Stationary.lean: -end BHS1.A7
+OK  BHS1/R/Stationary.lean: +end BHS1R.A7
+OK  BHS1/RH/Stationary.lean: +/- BHS1 A11 repaired copy (criteria FROZEN_CRITERIA_A11.md): the variation class at ContDiff ℝ ∞ (smooth) in place of
+OK  BHS1/RH/Stationary.lean: +   ContDiff ℝ ⊤ (analytic in the pinned Mathlib, which made the class the zero variation). Record file not edited. -/
+OK  BHS1/RH/Stationary.lean: -namespace BHS1H.A7
+OK  BHS1/RH/Stationary.lean: +namespace BHS1RH.A7
+OK  BHS1/RH/Stationary.lean: +open scoped ContDiff
+OK  BHS1/RH/Stationary.lean: -  cG : ∀ a b, ContDiff ℝ ⊤ (δ.G a b)
+OK  BHS1/RH/Stationary.lean: -  cT : ContDiff ℝ ⊤ δ.T
+OK  BHS1/RH/Stationary.lean: -  cP : ∀ c, ContDiff ℝ ⊤ (δ.P c)
+OK  BHS1/RH/Stationary.lean: -  cl : ContDiff ℝ ⊤ δ.lam
+OK  BHS1/RH/Stationary.lean: +  cG : ∀ a b, ContDiff ℝ ∞ (δ.G a b)
+OK  BHS1/RH/Stationary.lean: +  cT : ContDiff ℝ ∞ δ.T
+OK  BHS1/RH/Stationary.lean: +  cP : ∀ c, ContDiff ℝ ∞ (δ.P c)
+OK  BHS1/RH/Stationary.lean: +  cl : ContDiff ℝ ∞ δ.lam
+OK  BHS1/RH/Stationary.lean: -lemma Jfl_contDiffOn (gam dF0 : ℝ) (δ : Var) (hP : ∀ c, ContDiff ℝ ⊤ (δ.P c)) (b : Fin 4) :
+OK  BHS1/RH/Stationary.lean: +lemma Jfl_contDiffOn (gam dF0 : ℝ) (δ : Var) (hP : ∀ c, ContDiff ℝ ∞ (δ.P c)) (b : Fin 4) :
+OK  BHS1/RH/Stationary.lean: -  have hP1 : ∀ c, ContDiffAt ℝ 1 (δ.P c) y := fun c => ((hP c).of_le le_top).contDiffAt
+OK  BHS1/RH/Stationary.lean: +  have hP1 : ∀ c, ContDiffAt ℝ 1 (δ.P c) y := fun c => ((hP c).of_le (by simp)).contDiffAt
+OK  BHS1/RH/Stationary.lean: -lemma pd_smooth {f : X → ℝ} (hf : ContDiff ℝ ⊤ f) (i : Fin 4) : ContDiff ℝ ⊤ (fun z => pd i f z) := by
+OK  BHS1/RH/Stationary.lean: +lemma pd_smooth {f : X → ℝ} (hf : ContDiff ℝ ∞ f) (i : Fin 4) : ContDiff ℝ ∞ (fun z => pd i f z) := by
+OK  BHS1/RH/Stationary.lean: -lemma pd_cont {f : X → ℝ} (hf : ContDiff ℝ ⊤ f) (i : Fin 4) : Continuous (fun z => pd i f z) :=
+OK  BHS1/RH/Stationary.lean: +lemma pd_cont {f : X → ℝ} (hf : ContDiff ℝ ∞ f) (i : Fin 4) : Continuous (fun z => pd i f z) :=
+OK  BHS1/RH/Stationary.lean: -end BHS1H.A7
+OK  BHS1/RH/Stationary.lean: +end BHS1RH.A7
+OK  BHS1/RH/Interior.lean: -import BHS1.H.Stationary
+OK  BHS1/RH/Interior.lean: +import BHS1.RH.Stationary
+OK  BHS1/RH/Interior.lean: +/- BHS1 A11 repaired copy (criteria FROZEN_CRITERIA_A11.md): the variation class at ContDiff ℝ ∞ (smooth) in place of
+OK  BHS1/RH/Interior.lean: +   ContDiff ℝ ⊤ (analytic in the pinned Mathlib, which made the class the zero variation). Record file not edited. -/
+OK  BHS1/RH/Interior.lean: -namespace BHS1H.A9
+OK  BHS1/RH/Interior.lean: +namespace BHS1RH.A9
+OK  BHS1/RH/Interior.lean: -open Real BHS1H.A5 BHS1H.A6 BHS1H.A7
+OK  BHS1/RH/Interior.lean: +open Real BHS1H.A5 BHS1H.A6 BHS1RH.A7
+OK  BHS1/RH/Interior.lean: -end BHS1H.A9
+OK  BHS1/RH/Interior.lean: +end BHS1RH.A9
+changed lines (- and +): 56; unexpected: 0

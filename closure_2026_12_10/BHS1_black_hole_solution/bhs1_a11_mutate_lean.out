@@ -1,0 +1,42 @@
+BHS1_A11_MUTATE.lean:13:9: error: Application type mismatch: The argument
+  hfd
+has type
+  ContDiff ℝ ∞ f
+but is expected to have type
+  ContDiff ℝ ω { G := fun a b => if a = 0 ∧ b = 0 then f else 0, T := f, P := fun x => 0, lam := 0 }.T
+in the application
+  BHS1.A7.VarOK.mk ?m.100 hfd
+BHS1_A11_MUTATE.lean:14:15: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case refine_1
+M Lam : ℝ
+x0 : X
+hx0 : x0 ∈ D6 (US M Lam)
+f : X → ℝ
+hfs : tsupport f ⊆ D6 (US M Lam)
+hfc : HasCompactSupport f
+hfd : ContDiff ℝ ∞ f
+hf1 : f x0 = 1
+a b : Fin 4
+⊢ ContDiff ℝ ω ({ G := fun a b => if a = 0 ∧ b = 0 then f else 0, T := f, P := fun x => 0, lam := 0 }.G a b)
+BHS1_A11_MUTATE.lean:17:15: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case refine_2
+M Lam : ℝ
+x0 : X
+hx0 : x0 ∈ D6 (US M Lam)
+f : X → ℝ
+hfs : tsupport f ⊆ D6 (US M Lam)
+hfc : HasCompactSupport f
+hfd : ContDiff ℝ ∞ f
+hf1 : f x0 = 1
+a b : Fin 4
+⊢ tsupport ({ G := fun a b => if a = 0 ∧ b = 0 then f else 0, T := f, P := fun x => 0, lam := 0 }.G a b) ⊆ tsupport f
+BHS1_A11_MUTATE.lean:27:15: error: Application type mismatch: The argument
+  δ
+has type
+  BHS1R.A7.Var
+but is expected to have type
+  BHS1.A7.Var
+in the application
+  hH δ
