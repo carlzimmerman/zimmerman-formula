@@ -56,3 +56,5 @@ result file's commit. Every other version-1 fact reads the same; the one-stiffne
 
 kappa = 1/2 FITTED, 5.41 FITTED, L* FITTED. Footings never pooled. Adopts nothing; changes no gate word.
 Cold dark energy is a gravitating field component.
+
+PUBLISHED 2026-12-11 as version 2.0: doi:10.5281/zenodo.25110479 (new version of doi:10.5281/zenodo.25078451; concept doi:10.5281/zenodo.25078450). Receipt: FCN2_record.json. Any wording above that calls this kit a draft or unpublished describes it before that date.
