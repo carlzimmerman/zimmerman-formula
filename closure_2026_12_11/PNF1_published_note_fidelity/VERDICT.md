@@ -144,3 +144,13 @@ axis, the bifurcation sphere; P = 0 sector; no stability claim; fitted constants
 - Two readers and the lead read each Lean-backed sentence once or twice; a third reading could still find an
   unstated hypothesis. The first reading missed 12 of the 50 entries now graded STRONGER IN PROSE (controls included).
 - Nothing was edited: no note, kit or Lean file. Whether corrected versions are issued is Carl's decision.
+
+## Correction (2026-12-11, after the version-2 readers)
+
+- The line "Jeans subtraction" above says every Jeans conjunct assumes rho_b = -N0. That is inexact. In
+  `FPC1Full.JeansHolds` only the first conjunct (`jeans_derived`) takes rho_b = -N0bg (`hsub`), and it is the only
+  conjunct that states the background solves both equations. `rate_half_at_mu` has no rho_b (algebra on the
+  dispersion relation). `jeans_locked` quantifies rho_b with no condition and does not state that its background is
+  a solution. The gap stands (the published note does not state the subtraction); its wording is corrected here.
+  Found by both readers of the version-2 full-chain note; checked by the lead in the declaration. The word, the
+  counts and every grade are unchanged.
