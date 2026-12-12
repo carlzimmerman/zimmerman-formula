@@ -51,6 +51,15 @@ def head_bytes(rel):
     r = subprocess.run(["git", "-C", ROOT, "show", f"HEAD:{rel}"], capture_output=True); return r.stdout if r.returncode == 0 else None
 
 
+def committed_as_on_disk(rel, disk):
+    """HEAD's copy equals the disk bytes; for a Git LFS pointer, its oid and size must equal the disk file's (as version 1's)."""
+    hb = head_bytes(rel)
+    if hb is not None and hb.startswith(b"version https://git-lfs.github" b".com/spec/v1"):
+        ptr = dict(l.split(" ", 1) for l in hb.decode().splitlines() if " " in l)
+        return ptr.get("oid") == "sha256:" + hashlib.sha256(disk).hexdigest() and ptr.get("size") == str(len(disk))
+    return hb == disk
+
+
 def read_decision(perm):
     hb = head_bytes(perm)
     disk = open(os.path.join(ROOT, perm), "rb").read() if os.path.isfile(os.path.join(ROOT, perm)) else None
@@ -93,7 +102,7 @@ def kit_gates():
     if r.returncode != 0 or not last[0].startswith("AUDIT: PASS"): refuse(f"the audit does not pass ({last[0]!r})")
     man = json.load(open(MANI))
     for fn in COMMITTED:
-        if head_bytes(f"{REL}/{fn}") != open(os.path.join(HERE, fn), "rb").read(): refuse(f"{fn} is not committed at HEAD as it is on disk")
+        if not committed_as_on_disk(f"{REL}/{fn}", open(os.path.join(HERE, fn), "rb").read()): refuse(f"{fn} is not committed at HEAD as it is on disk")
     for name, h in man["archived"].items():
         if hashlib.sha256(head_bytes(man["sources"][name]) or b"").hexdigest() != h: refuse(f"{name} in the archive is not the committed copy at HEAD")
     for name, h in man["deposit"].items():
