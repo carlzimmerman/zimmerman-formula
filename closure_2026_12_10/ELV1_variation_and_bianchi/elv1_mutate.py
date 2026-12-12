@@ -25,6 +25,12 @@ For each twin, the theorem block is copied verbatim from the library, renamed, a
   M-Id (addendum A4): morawetz_identity_G with the factor 1/2 on the (d_k G) term replaced by 1.
   M-W1 (addendum A5): morawetzW_bound with the support window (-1, T+1) shrunk to the closed [0, T].
   M-W2 (addendum A5): contDiff_psiW for the witness without the time cutoff chi (G(ct + r)/r alone).
+  M-G1 (addendum A6): growth_bound with the conservation premise replaced by the empty E(t) = E(t).
+  M-G2 (addendum A6): growth_bound with 2 E(0)/(k0 eps^2) replaced by 2 E(0)/(k0 eps).
+  M-X1 (addendum A6): galaxy_exterior with 4 r^3 replaced by 2 r^3 in the weight.
+  M-X2 (addendum A6): galaxy_exterior with the support asked only inside R^3, not ext(rho).
+  M-U1 (addendum A6): host_to_mink with G = M^T M in place of M M^T.
+  M-U2 (addendum A6): energy_transfer without the factor |det M|^-1.
 """
 import os
 import re
@@ -180,6 +186,60 @@ TWINS = [
         footer="\nend ELV1.D3\n",
         old="ContDiff ℝ 2 (psiW c) := by",
         new="ContDiff ℝ 2 (fW c) := by",
+    ),
+    dict(
+        tag="M-G1",
+        path="ELV1/Grow7.lean",
+        name="growth_bound",
+        header="import ELV1.Grow7\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\nvariable {K : (Fin 4 → ℝ) → ℝ} {G : Fin 3 → Fin 3 → (Fin 4 → ℝ) → ℝ} {ψ : (Fin 4 → ℝ) → ℝ}\n\n",
+        footer="\nend ELV1.D3\n",
+        old="(hcons : ∀ t ∈ Ioo (-1) (T + 1), energy K G ψ t = energy K G ψ 0)",
+        new="(hcons : ∀ t ∈ Ioo (-1) (T + 1), energy K G ψ t = energy K G ψ t)",
+    ),
+    dict(
+        tag="M-G2",
+        path="ELV1/Grow7.lean",
+        name="growth_bound",
+        header="import ELV1.Grow7\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\nvariable {K : (Fin 4 → ℝ) → ℝ} {G : Fin 3 → Fin 3 → (Fin 4 → ℝ) → ℝ} {ψ : (Fin 4 → ℝ) → ℝ}\n\n",
+        footer="\nend ELV1.D3\n",
+        old="l2s ψ t ≤ (l2s ψ 0 + 2 * energy K G ψ 0 / (k0 * ε ^ 2)) * Real.exp (ε * t)",
+        new="l2s ψ t ≤ (l2s ψ 0 + 2 * energy K G ψ 0 / (k0 * ε)) * Real.exp (ε * t)",
+    ),
+    dict(
+        tag="M-X1",
+        path="ELV1/Hext7.lean",
+        name="galaxy_exterior",
+        header="import ELV1.Hext7\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\n",
+        footer="\nend ELV1.D3\n",
+        old="(4 * Real.sqrt (sq3 x) ^ 3 *",
+        new="(2 * Real.sqrt (sq3 x) ^ 3 *",
+    ),
+    dict(
+        tag="M-X2",
+        path="ELV1/Hext7.lean",
+        name="galaxy_exterior",
+        header="import ELV1.Hext7\n\nopen Set Filter Topology MeasureTheory Finset\n\nnamespace ELV1.D3\n\n",
+        footer="\nend ELV1.D3\n",
+        old="(hψ : IsTestU (ext3 ρ) ψ)",
+        new="(hψ : IsTestU Set.univ ψ)",
+    ),
+    dict(
+        tag="M-U1",
+        path="ELV1/Host7.lean",
+        name="host_to_mink",
+        header="import ELV1.Host7\n\nopen Set Filter Topology MeasureTheory Finset Matrix\n\nnamespace ELV1.D3\n\n",
+        footer="\nend ELV1.D3\n",
+        old="∑ j : Fin 3, pdi (gflux (fun i j _ => (M * Mᵀ) i j) ψ j) j.succ (liftM M z)) :",
+        new="∑ j : Fin 3, pdi (gflux (fun i j _ => (Mᵀ * M) i j) ψ j) j.succ (liftM M z)) :",
+    ),
+    dict(
+        tag="M-U2",
+        path="ELV1/Host7.lean",
+        name="energy_transfer",
+        header="import ELV1.Host7\n\nopen Set Filter Topology MeasureTheory Finset Matrix\n\nnamespace ELV1.D3\n\n",
+        footer="\nend ELV1.D3\n",
+        old="|M.det|⁻¹ * energy (fun _ => K) (fun i j _ => (M * Mᵀ) i j) ψ t := by",
+        new="energy (fun _ => K) (fun i j _ => (M * Mᵀ) i j) ψ t := by",
     ),
 ]
 

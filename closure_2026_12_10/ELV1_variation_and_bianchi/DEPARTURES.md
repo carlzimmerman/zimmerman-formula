@@ -128,3 +128,23 @@
   phi(v) = S(v) S(1 - v), chi(t) = 1 - S(t - 1) and S = `Real.smoothTransition`. Its energy is shown positive at a
   point where phi' > 0, found by the mean value theorem on [0, 1/2]. The radial Laplacian is computed from Smooth5's
   lemmas at eps = 0 off the axis (r > 0); on r < c the wave vanishes identically.
+
+## Addendum A6 (criteria `FROZEN_CRITERIA_A6.md`)
+
+- **D33 (galaxy corollary added).** D-a is stated for a general continuous medium. A corollary not named in the
+  criteria, `growth_bound_galaxy`, applies it to the record's `galG` lifted to spacetime (G(t, x) = galG(x)): G is
+  continuous (`continuous_galG`) and positive semidefinite (`galG_lower` with w_gal >= 0). It keeps D-a's
+  conservation premise, which for `galG` is OPEN at the centre.
+- **D34 (Mathlib imports).** `Host7` imports `Mathlib.Analysis.Matrix.Order` and `Mathlib.Analysis.CStarAlgebra.Matrix`
+  for U-f (the star factorisation of a non-negative matrix, under `open scoped MatrixOrder`). No other module uses
+  them.
+- **D35 (host statement form).** U-e takes M with det M != 0 and G = M M^T in the statement; M^{-1} is formed
+  inside the proof (`Matrix.nonsing_inv_mul`). U-f supplies M for every positive definite G, so the two together
+  cover the host. The bulk in U-e is read in the adapted coordinates y = M^{-1} x.
+- **D36 ((c) for the host).** The criteria said the host's local energy decay follows from item 3. U-e bounds the
+  time integral of the Morawetz bulk; the bulk's pointwise lower bound by the local energy is A3's
+  `morawetz_neon_bulk`. The step joining them (monotonicity of the integrals) is not written as one Lean theorem; the
+  word records this.
+- **D37 (twin M-G1 form).** The frozen M-G1 removes the conservation premise with the proof kept. The twin replaces
+  the premise by the empty statement E(t) = E(t), so that the premise's name stays bound and the failure is in the
+  proof's use of conservation, not an unknown identifier.
