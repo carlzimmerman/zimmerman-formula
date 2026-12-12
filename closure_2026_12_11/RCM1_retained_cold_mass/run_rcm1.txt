@@ -1,0 +1,65 @@
+RCM1 numbers: run log (criteria cafcfcd453).
+Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+
+Environment for every command below (one thread per process, nice 15, at most three processes at once):
+  export KHL1_CACHE=<scratch cache folder>  (named only through this variable)
+  export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1
+  each command run as: /usr/bin/time -l nice -n 15 python3 rcm1.py <mode>, from the lane folder; logs kept in the scratch folder ($SCRATCH/logs).
+  Times are wall seconds; memory is peak resident set size from /usr/bin/time -l.
+
+Before the lane runs (scratch only, RCM1_PARTS pointed at $SCRATCH/testparts; nothing written to the lane):
+  - build and test of the engine (switches off by default) and of the known answers; timing tries of single runs
+    (N kc100 lm12, L, LB kc15 lm10) and three diagnostic runs of arm L / LB (inner shells, turned fraction by z).
+  - numerics fixed here, before any lane run, from these tests (listed as departures in NUM_RESULT.md):
+      innermost shell mass m1 = 1e-2 of the sphere mass (was 1e-3; N kc30 lm11 F_c(z 0.3) 1.2414 -> 1.2652, 3.4x fewer steps);
+      C kernel for the K > 0 branch (ctypes; cc -O2 -ffp-contract=off -fno-fast-math), checked against the Python branch (KA0);
+      outer grid M_out = 60 (N), 600 (LB), 768000 (L) sphere masses, extended x4 up to three times under the 0.8 radius rule.
+  Bugs fixed in this phase:
+      1 dust-mode absorbed shells were not flagged turned (KA3 'contiguous' False) -> flagged on absorption.
+      2 Python engine hit its 2e7 step cap for L kc30 lm11 and N kc100 lm12 (KeyError on the missing z 0 snapshot);
+        cause: every step Courant-limited at the second (dense inner) shell -> m1 change above and the C kernel.
+      3 ctypes argtypes count wrong (8 doubles declared, 7 passed) -> fixed.
+      4 pow(r, 3) -> r*r*r in C (speed); C vs Python agreement still about 5e-13 relative.
+      5 arm L grid: 3000 sphere masses fully turned by z 1, 48000 by z 0.3, 192000 to 0.92 of radius at z 0 -> M_out(L) 768000.
+
+Lane runs, in order (exit code; wall s; peak memory):
+   1 --ka                     exit 0;    22.85 s; 0.158 GB   (KA0, KA1, KA2, KA3; ka.json)
+   2 --ka4kids                exit 0;   168.53 s; 1.669 GB   (KA4 G5 and KiDS paths)
+   3 --work prep 0 1          exit 0;     1.41 s; 0.109 GB   (delta_i parts)
+   4 --work mut 0 1           exit 0;     3.27 s; 0.109 GB   (mutation runs; written to rcm1_MUT.* by --final)
+   5 --work primary 0 3       exit 0;  3420.64 s; 0.108 GB
+     --work primary 1 3       exit 0;  5477.70 s; 0.110 GB
+     --work primary 2 3       exit 0;  3770.12 s; 0.109 GB
+     one run, primary_L_alt_kc100_lm10, ended NO RUN (step cap 4e8 reached at z 0.042).
+   6 --kids primary 0 3       exit 0;  1493.49 s; 1.727 GB
+     --kids primary 1 3       exit 0;  1335.67 s; 1.798 GB
+   7 hand step: rcm1.py changed to retry a step-cap run once at a 1e9 cap (flag retried_step_cap in the part);
+     the NO RUN part was moved out of rcm1_parts to $SCRATCH/norun_primary_L_alt_kc100_lm10_first.json so the worker would redo it.
+     --work primary 0 1 (retry pass; only the missing run is computed)
+                              exit 0;  7748.19 s; 0.110 GB   (409,074,713 steps, 7747 s; ok)
+   8 --kids primary 0 1       exit 0;   168.86 s; 1.642 GB   (single pass over all points; existing points loaded, the
+                                                             points that needed the retried run computed)
+   9 --work unpert 0 2        exit 0;  8455.91 s; 0.112 GB
+     --work unpert 1 2        exit 0;  5680.46 s; 0.112 GB
+  10 --work bracket 0 3       exit 0;    53.94 s; 0.115 GB   (all arm N brackets fall in worker 0 by the i % 3 split)
+  11 --work bracket 1 3 and --work bracket 2 3: a delayed-start shell meant to launch them was thought dead and the two
+     were started by hand; the delayed shell had in fact also started them, so each ran twice at once.
+     Parts are deterministic and a worker skips a part that exists; the duplicate of worker 2 finished (both exit 0;
+     204.05 s; 0.116 GB); the duplicate of worker 1 was stopped by SIGTERM (it stops between runs; exit 0).
+     Both copies wrote into the same log file, so br1/br2 logs are interleaved; the part files are the record.
+     --work bracket 1 3       exit 0; 11750.26 s; 0.132 GB   (all 18 arm L brackets; duplicate stopped about 25 min in)
+     --kids unpert 0 1        exit 0;  1423.40 s; 1.059 GB   (6 points: arm N, both footings; F_c between 0.05 and 0.25)
+  12 bracket KiDS points: none needed (every bracket F_c(z 0.3) >= 0.25, rule class FAIL).
+  13 trial --final before the L brackets ended (outputs overwritten by step 14); it showed a wrong message when the
+     resolution test was missing (it printed the 'moved by more than 10 per cent' line) -> message split into
+     'moved' and 'missing' (the strict reading, missing counts as UNCONVERGED, unchanged).
+  14 --final                  exit 0;     8.71 s; 0.112 GB   (rcm1.out, rcm1.json, rcm1_MUT.out, rcm1_MUT.json; G5 computed here)
+     trial --final of step 13: exit 0; 9.63 s.
+
+Hand steps, all listed: the moved NO RUN part (7); the retry code added after a NO RUN (7); the duplicate bracket workers
+and the SIGTERM (11); old waiting shells of mine stopped; the grading message fix (13). No part file was edited or stamped by hand.
+
+Compute: about 14.3 process-hours of wall time over the logged lane commands (51,400 s), plus about 0.4 h
+  for the duplicate bracket workers and the scratch tests before the lane runs (not logged by /usr/bin/time).
+  The 10 CPU hour estimate was passed during the primary grid (arm L, 1e8 to 4e8 steps per run); the frozen order
+  of work was kept and nothing was dropped. Peak memory of any process 1.80 GB (KiDS hand-off); engine runs <= 0.13 GB.
