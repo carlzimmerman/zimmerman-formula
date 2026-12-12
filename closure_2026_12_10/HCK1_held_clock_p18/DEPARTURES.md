@@ -71,3 +71,25 @@
   pieces inside dA, the multiplier lambda n.P. The P0 != 0 grid rows grow faster than the P0 = 0 formula
   (up to G/k = 1.00 in one state); the class (UNBOUNDED) is the same in every theta = 1, Q < 1 row.
 - **A4-D6 (RSS).** Lean `maximum resident set size` 5.80 GB (mapped oleans; footprint 0.14 GB), under the 6 GB cap.
+
+## A5 (criteria FROZEN_CRITERIA_A5.md, origin 77235b51da)
+
+- **A5-D1 (E3 beside run).** As frozen, E3 fails e > 0 on CTS1: at u1 = -1e-5 the clock pressure mu u^2/2 exceeds W
+  at x = 0.1. A beside run at u1 = -1e-6 passes every check on both footings. It is not graded and not used for the
+  word; the B word rests on E1/E1g and E2.
+- **A5-D2 (E3 state offsets).** The first run's residual check (4.5e-6) was limited by roundoff in finite differences
+  of N, which is about 1. E3 now integrates the offsets N - N1 and m - m1; the equations are the same. Residual
+  8e-8. No other E3 check moved.
+- **A5-D3 (Row L bug).** The first two runs gave nan for Row L, which read FAIL:
+  - the Legendre scan ran to |A| = 400, past the frozen u_max = 100, where the compensated K0_eps is not convex;
+  - then the outer root-finder's rtol was set below scipy's floor.
+  
+  Both were fixed to the frozen range before the word. The first run's R word was NO REPAIR IN CLASS J (Row L), and
+  that came from the bug.
+- **A5-D4 (beside rate).** The first run crashed at the beside growth-rate step: the limits were re-parsed from
+  strings, which dropped the positive=True assumptions. It now uses the sympy objects. Not graded.
+- **A5-D5 (reading of the brief).** The brief asks to keep J uncapped "where Pi < 0". A4's cap sits where Pi > 0, so
+  the lane reads it as Pi > 0.
+- Lead's check beyond the criteria (no word moved): the junction with the repair at eta up to 5000 for the
+  thinnest-margin state. Root counting fails on most of the window above eta = 1000, so it is not settled. This is
+  reported in RESULT_A5 as FRAGILE.
