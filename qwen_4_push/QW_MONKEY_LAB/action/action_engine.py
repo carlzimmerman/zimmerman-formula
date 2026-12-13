@@ -42,7 +42,7 @@ BI = ['add', 'sub', 'mul', 'div', 'pow']                         # pow only to a
 FOOTINGS = ['canonical', 'alt']
 SINT, LAMBDA = 0.10, 0.01
 FORM_B = Z - 2 * sp.sqrt(Z) + 2 * sp.log(1 + sp.sqrt(Z))        # mu = sqrt z/(1 + sqrt z): the law itself
-XG = np.logspace(-4, 4, 33); QG = np.logspace(0, 20, 201); PG = np.linspace(2, 16, 8)   # D5: q to 1e20 (Solar System); D6: p = log10(c^2/|Phi|) grid       # health grid (x, q); D1: q 11 -> 161 points (a pole at q = 6 slipped through)
+XG = np.logspace(-4, 4, 33); QG = np.logspace(-3, 20, 231); PG = np.linspace(2, 16, 8)   # D5: q to 1e20 (Solar System); D6: p = log10(c^2/|Phi|) grid       # health grid (x, q); D1: q 11 -> 161 points (a pole at q = 6 slipped through)
 STOP = False
 
 # ---------------------------------------------------------------- genome: tuple trees -> sympy
@@ -123,6 +123,7 @@ def composite_const(t):
         return any(abs(float(a)) > 4 * math.pi + 1e-9 or (a.is_Rational and a.q > 4) for a in F.atoms(sp.Number))
     if not has_var(t): return True                                # any variable-free operation, pow included
     if t[0] == 'pow' and t[2][0] != 'c': return True              # an exponent must be one alphabet atom
+    if t[0] == 'pow' and t[1][0] in ('pow', 'sqrt'): return True   # D7: stacked powers build exponents like 9/64, 1/72
     return any(composite_const(c) for c in t[1:])
 
 def n_consts(t):

@@ -63,3 +63,28 @@ The G11a member changes a0 only near turnaround (q of about 1) and leaves galaxy
   - A DOI is Carl's call in the chat that runs it.
 
 Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+
+## C. Addendum: the first click (a1 generation 1731)
+
+**The click.** Target G11a, with F = F_B(z m)/m and m = exp(e^-q).
+- There are no numbers in it at all.
+- It passes every frozen click condition on both footings. Sealed scores:
+
+| footing | sealed | law | family-mean bar | 0.8 x null | families |
+|---|---|---|---|---|---|
+| canonical | 0.632 | 0.868 | 0.962 | 0.658 | within 2 sigma |
+| alt | 0.734 | 0.917 | 0.839 | 1.015 | within 2 sigma |
+
+It is a CANDIDATE, not a result. Reasons to doubt it, all stated before any lane runs:
+- **Few sealed rows decide it.** SPARC (51 sealed rows) is untouched by construction: q is large there, so m = 1. Only 2 KiDS-G11a and 4 KiDS-ISO sealed rows carry the gain.
+- **Its near-identical siblings fail.** m = 1 + e^-q misses canonical null (0.681 > 0.658). m = exp(e^-q/2) misses too (0.729). Three G11a entries were sealed-scored and one passed, so the pass sits on the exact strength.
+- **The grading is approximate.** Lens rows are graded as a local nu ratio, not the projected lens ratio (about a factor 2, SLX1). The G11a rows are MMR1's (12-11), not QW11's re-pinned set.
+- **Physical reading.** a0 -> a0 exp(-e^-q / 2) acts only near and beyond turnaround (q <= a few), where m reaches e^0.95 = 2.6 at q = 0.05. It weakens the boost in the outer weak-lensing radii and leaves galaxies alone.
+
+**Lane QW12_CURVATURE_A0 now takes this exact F** (replacing m = 1 + e^-q). Freeze, before running:
+- the record's G11a grader (projected) on QW11's pinned rows, both footings;
+- SPARC must stay within 0.01 chi2/n of the law;
+- the five Lean obligations in `action_runs/a1/lean_obligations/` for this F;
+- a failing twin with the sign of e^-q flipped.
+
+If the projected grader removes the gain, the word is NOT CONFIRMED and the click is recorded as an artifact of the local-ratio grading.
