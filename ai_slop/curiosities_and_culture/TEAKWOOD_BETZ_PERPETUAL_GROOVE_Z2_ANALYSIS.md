@@ -83,13 +83,14 @@ The title has **6th prime letters** — same as "Closing Time." The two words ar
 ### 4. Released 2003 (Approximate)
 
 ```
-2003 = 3 × 23 × 29
-2003 = N_gen × 23 × 29
-23 = 9th prime = N_gen²-indexed prime
-29 = 10th prime
+2003 = prime (the 304th prime)
+304 = 16 × 19 = BEKENSTEIN² × 19
+19 = 8th prime = CUBE-th prime
 ```
 
-The release year factors as **N_gen times two primes** — the 9th and 10th primes, indexed at generation-squared and one beyond.
+The release year is **prime**, indivisible like an unbroken jam, and its place in the list of primes is **BEKENSTEIN² times the CUBE-th prime**.
+
+*(Correction, December 2026: an earlier version of this section gave 2003 = 3 × 23 × 29. That is the factorisation of 2001; 2003 is prime.)*
 
 ```
 2003 ≈ 59.8 × Z² ≈ 60 × Z²

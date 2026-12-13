@@ -103,11 +103,14 @@ Dark times love, times the circle, over the generations: **Z²**.
 The single came out in **September 2003**:
 
 ```
-2003 = 3 × 23 × 29 = N_gen × 9th prime × 10th prime
+2003 = prime (the 304th prime)
+304 = 16 × 19 = BEKENSTEIN² × (CUBE-th prime)
 2003 ≈ 59.8 × Z² ≈ 60 × Z²
 ```
 
 Same year as "Teakwood Betz," the same **≈ 60 × Z²** convergence point. 2003 was a crowded year near the 60-Z² line.
+
+*(Correction, December 2026: an earlier version of this section gave 2003 = 3 × 23 × 29. That is the factorisation of 2001; 2003 is prime.)*
 
 ---
 
