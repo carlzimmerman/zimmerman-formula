@@ -1,0 +1,69 @@
+CHECK KA1_deepMOND_test_fluid: PASS {"max_rel": 1.3817676027150227e-05, "note": "enclosed mass compared (DEPARTURES D1)"}
+CHECK KA2_isothermal_SIS_asymptote: PASS {"mean_ratio": 0.9942409052887433}
+CHECK CCC1loader_K0_SLX1_internal: PASS {}
+CHECK CCC1loader_K0_SLACS|canonical|Chabrier: PASS {}
+CHECK CCC1loader_K0_SLACS|canonical|Salpeter: PASS {}
+CHECK CCC1loader_K0_SLACS|alt|Chabrier: PASS {}
+CHECK CCC1loader_K0_SLACS|alt|Salpeter: PASS {}
+CHECK CCC1loader_K-Phi_hernquist: PASS {}
+CHECK CCC1loader_K-cyl_hernquist: PASS {}
+CHECK CCC1loader_K0_SPARC_medianR|canonical: PASS {}
+CHECK CCC1loader_K0_SPARC_medianR|alt: PASS {}
+CHECK CCC1loader_K0_xcop_rows_K2: PASS {}
+loaders: SLACS 70, SPARC 175, X-COP 7 clusters / 35 rows
+X-COP r_ta (Mpc): A1795 8.88, A2029 11.22, A2142 12.11, A2319 10.46, A644 9.44, A85 9.35, ZW1215 9.39
+CHECK K0_xcop_law|canonical: PASS {"mean": 0.4674638109780612, "rms": 0.4762714051641162, "n": 35, "passes": false}
+CHECK K0_xcop_law|alt: PASS {"mean": 0.43448720262171686, "rms": 0.44412212264220413, "n": 35, "passes": false}
+[canonical] FIT X-COP (SG): c_s 648.8 km/s, eps 1.0000e+00 -> mean +0.0819 rms 0.1153 FAIL; status {'noeq': 7}; 11 s
+    per cluster: {'A1795': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 3.539743781363769, 'Mf_half_r_kpc': 910.8690459828146}, 'A2029': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 2.131488386900041, 'Mf_half_r_kpc': 1106.3614732000358}, 'A2142': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 1.8036089730785874, 'Mf_half_r_kpc': 1176.476730145823}, 'A2319': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 1.7182465475857656, 'Mf_half_r_kpc': 723.4755695793647}, 'A644': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 3.137118056905639, 'Mf_half_r_kpc': 971.6932603996422}, 'A85': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 2.6820146141597716, 'Mf_half_r_kpc': 805.8400865877094}, 'ZW1215': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 3.3730431406009544, 'Mf_half_r_kpc': 1026.4639869649322}}
+[alt] FIT X-COP (SG): c_s 675.9 km/s, eps 1.0000e+00 -> mean +0.0497 rms 0.0946 PASS (fitted); status {'noeq': 7}; 11 s
+    per cluster: {'A1795': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 3.842387937819722, 'Mf_half_r_kpc': 910.8690459828146}, 'A2029': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 2.3137282733701543, 'Mf_half_r_kpc': 1106.3614732000358}, 'A2142': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 1.9578155343295982, 'Mf_half_r_kpc': 1176.476730145823}, 'A2319': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 1.8651547163959665, 'Mf_half_r_kpc': 723.4755695793647}, 'A644': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 3.4053381617147935, 'Mf_half_r_kpc': 971.6932603996421}, 'A85': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 2.911323880773469, 'Mf_half_r_kpc': 805.8400865877093}, 'ZW1215': {'status': 'noeq', 'Mf_over_Mb_at_rmax': 3.661434577673673, 'Mf_half_r_kpc': 1026.4639869649325}}
+CHECK K0_G10a_law|canonical: PASS {"rms": 0.0540874741364631}
+CHECK K0_KiDS_law|canonical: PASS {"chi2": 268.57564940011076}
+CHECK K-zero_SLACS|canonical: PASS {"median_z": -4.32170056469829, "word": "UNDER-PREDICTS"}
+CHECK K0_G10a_law|alt: PASS {"rms": 0.053717972291490536}
+CHECK K0_KiDS_law|alt: PASS {"chi2": 207.78538118292659}
+CHECK K-zero_SLACS|alt: PASS {"median_z": -3.9600952597309, "word": "UNDER-PREDICTS"}
+[canonical] GRADE at c_s 648.8 km/s, eps 1.0000e+00 (SG primary)
+  [canonical primary] H3|Chabrier: median z -4.32 [-5.13, -3.85] M/M_E 0.537 -> UNDER-PREDICTS (max dB 6.974e-04; {'eq': 70})
+  [canonical primary] H3|Salpeter: median z -0.95 [-1.12, -0.58] M/M_E 0.857 -> FORM B MATCHES SLACS M(<R_E) (max dB 5.829e-04; {'eq': 70})
+  [canonical primary] H4 G10a rms 0.054090 (law 0.054087) PASS; max g_fluid/g_law 1.825e+283; H5 KiDS chi2 978388.252 (d +978119.676) FAIL; H6 f 3.360e+00 FAIL; H7 w 4.68e-06 PASS; H8 dSigma 5.067e+02 Msun/pc^2 FAIL
+[canonical] BRACKET TF (no self-gravity), same (c_s, eps)
+  [canonical TF] H1 X-COP {'mean': -0.7486178220010287, 'rms': 1.0495455781094287, 'n': 35, 'passes': False}
+  [canonical TF] H3|Chabrier: median z -4.32 [-5.13, -3.85] M/M_E 0.537 -> UNDER-PREDICTS (max dB 6.931e-04; {'tf': 70})
+  [canonical TF] H3|Salpeter: median z -0.95 [-1.12, -0.58] M/M_E 0.857 -> FORM B MATCHES SLACS M(<R_E) (max dB 5.772e-04; {'tf': 70})
+  [canonical TF] H4 G10a rms 0.054090 (law 0.054087) PASS; max g_fluid/g_law 1.825e+283; H5 KiDS chi2 nan (d +nan) FAIL; H6 f 3.360e+00 FAIL; H7 w 4.68e-06 PASS; H8 dSigma 8.926e+08 Msun/pc^2 FAIL
+[canonical] T1 eps -> 1e-12 at c_s 648.8
+  T1 X-COP {'mean': 0.4674638109502856, 'rms': 0.4762714051386115, 'n': 35, 'passes': False} -> BITES
+[canonical] T2 MUTATE c_s / 3 = 216.3 at eps 1.0000e+00
+  [canonical T2] H3|Chabrier: median z -4.10 [-4.73, -3.62] M/M_E 0.552 -> UNDER-PREDICTS (max dB 3.785e-01; {'eq': 60, 'noeq': 10})
+  [canonical T2] H3|Salpeter: median z +0.10 [-0.33, +0.59] M/M_E 1.028 -> FORM B MATCHES SLACS M(<R_E) (max dB 8.212e-01; {'noeq': 44, 'eq': 26})
+  [canonical T2] H4 G10a rms 0.054055 (law 0.054087) PASS; max g_fluid/g_law 2.531e+283; H5 KiDS chi2 10514.072 (d +10245.496) FAIL; H6 f 3.360e+00 FAIL; H7 w 5.20e-07 PASS; H8 dSigma 5.630e+01 Msun/pc^2 FAIL
+  T2 -> BITES
+[canonical] P-LYA (information only): eps fixed 0.002976
+  P-LYA c_s 507.1 km/s -> X-COP mean +0.1785 rms 0.1966 FAIL
+  [canonical P-LYA] H3|Chabrier: median z -4.32 [-5.14, -3.85] M/M_E 0.537 -> UNDER-PREDICTS (max dB 2.368e-06; {'eq': 70})
+  [canonical P-LYA] H3|Salpeter: median z -0.95 [-1.12, -0.58] M/M_E 0.857 -> FORM B MATCHES SLACS M(<R_E) (max dB 2.121e-06; {'eq': 70})
+  [canonical P-LYA] H4 G10a rms 0.054087 (law 0.054087) PASS; max g_fluid/g_law 5.575e+280; H5 KiDS chi2 360859.952 (d +360591.376) FAIL; H6 f 1.000e-02 PASS; H7 w 2.86e-06 PASS; H8 dSigma 3.095e+02 Msun/pc^2 FAIL
+[alt] GRADE at c_s 675.9 km/s, eps 1.0000e+00 (SG primary)
+  [alt primary] H3|Chabrier: median z -3.96 [-4.74, -3.50] M/M_E 0.559 -> UNDER-PREDICTS (max dB 6.655e-04; {'eq': 70})
+  [alt primary] H3|Salpeter: median z -0.72 [-0.95, -0.42] M/M_E 0.884 -> FORM B MATCHES SLACS M(<R_E) (max dB 5.617e-04; {'eq': 70})
+  [alt primary] H4 G10a rms 0.053724 (law 0.053718) PASS; max g_fluid/g_law 1.826e+283; H5 KiDS chi2 1159856.239 (d +1159648.453) FAIL; H6 f 3.360e+00 FAIL; H7 w 5.08e-06 PASS; H8 dSigma 5.500e+02 Msun/pc^2 FAIL
+[alt] BRACKET TF (no self-gravity), same (c_s, eps)
+  [alt TF] H1 X-COP {'mean': -0.7637543498386163, 'rms': 1.0584788437274537, 'n': 35, 'passes': False}
+  [alt TF] H3|Chabrier: median z -3.96 [-4.74, -3.50] M/M_E 0.559 -> UNDER-PREDICTS (max dB 6.617e-04; {'tf': 70})
+  [alt TF] H3|Salpeter: median z -0.72 [-0.95, -0.42] M/M_E 0.884 -> FORM B MATCHES SLACS M(<R_E) (max dB 5.566e-04; {'tf': 70})
+  [alt TF] H4 G10a rms 0.053724 (law 0.053718) PASS; max g_fluid/g_law 1.826e+283; H5 KiDS chi2 nan (d +nan) FAIL; H6 f 3.360e+00 FAIL; H7 w 5.08e-06 PASS; H8 dSigma 3.001e+06 Msun/pc^2 FAIL
+[alt] T1 eps -> 1e-12 at c_s 675.9
+  T1 X-COP {'mean': 0.43448720259522916, 'rms': 0.44412212261806255, 'n': 35, 'passes': False} -> BITES
+[alt] T2 MUTATE c_s / 3 = 225.3 at eps 1.0000e+00
+  [alt T2] H3|Chabrier: median z -3.78 [-4.28, -3.38] M/M_E 0.575 -> UNDER-PREDICTS (max dB 2.999e-01; {'eq': 62, 'noeq': 8})
+  [alt T2] H3|Salpeter: median z +0.14 [-0.20, +0.51] M/M_E 1.038 -> FORM B MATCHES SLACS M(<R_E) (max dB 8.634e-01; {'noeq': 40, 'eq': 30})
+  [alt T2] H4 G10a rms 0.053793 (law 0.053718) PASS; max g_fluid/g_law 2.538e+283; H5 KiDS chi2 13071.509 (d +12863.724) FAIL; H6 f 3.360e+00 FAIL; H7 w 5.65e-07 PASS; H8 dSigma 6.112e+01 Msun/pc^2 FAIL
+  T2 -> BITES
+[alt] P-LYA (information only): eps fixed 0.002976
+  P-LYA c_s 528.1 km/s -> X-COP mean +0.1449 rms 0.1666 FAIL
+  [alt P-LYA] H3|Chabrier: median z -3.96 [-4.74, -3.50] M/M_E 0.559 -> UNDER-PREDICTS (max dB 2.263e-06; {'eq': 70})
+  [alt P-LYA] H3|Salpeter: median z -0.73 [-0.95, -0.42] M/M_E 0.884 -> FORM B MATCHES SLACS M(<R_E) (max dB 2.047e-06; {'eq': 70})
+  [alt P-LYA] H4 G10a rms 0.053718 (law 0.053718) PASS; max g_fluid/g_law 5.578e+280; H5 KiDS chi2 428847.491 (d +428639.706) FAIL; H6 f 1.000e-02 PASS; H7 w 3.10e-06 PASS; H8 dSigma 3.358e+02 Msun/pc^2 FAIL
+done [75 s], peak RSS 0.16 GB. Information only; adopts nothing.
