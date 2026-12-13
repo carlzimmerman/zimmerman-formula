@@ -32,7 +32,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'click'))
 import click_engine_v2 as ce                                    # data loader and target families only
 
 RUNS = os.path.join(os.path.dirname(HERE), 'action_runs')
-Z, Q = sp.symbols('z q', positive=True)
+Z, Q, P = sp.symbols('z q p', positive=True)
+PHI = False                                                     # D5: --phi adds p = (V_b/c)^2, baryon potential depth (a background, like q)
 CONSTS = [sp.Rational(1, 2), sp.Integer(1), sp.Integer(2), sp.Integer(3), sp.Integer(4), sp.Rational(1, 3),
           sp.pi, 2 * sp.pi, 4 * sp.pi]
 UN = ['sqrt', 'log1p', 'inv', 'expm']                            # sqrt(a), log(1+a), 1/a, exp(-a)
@@ -41,12 +42,14 @@ BI = ['add', 'sub', 'mul', 'div', 'pow']                         # pow only to a
 FOOTINGS = ['canonical', 'alt']
 SINT, LAMBDA = 0.10, 0.01
 FORM_B = Z - 2 * sp.sqrt(Z) + 2 * sp.log(1 + sp.sqrt(Z))        # mu = sqrt z/(1 + sqrt z): the law itself
-XG = np.logspace(-4, 4, 33); QG = np.logspace(0, 10, 161)       # health grid (x, q); D1: q 11 -> 161 points (a pole at q = 6 slipped through)
+XG = np.logspace(-4, 4, 33); QG = np.logspace(0, 20, 201); PG = np.logspace(-13, -3, 6)   # D5: q to 1e20 (Solar System), p grid       # health grid (x, q); D1: q 11 -> 161 points (a pole at q = 6 slipped through)
 STOP = False
 
 # ---------------------------------------------------------------- genome: tuple trees -> sympy
 def rand_q(rng, d):
-    if d <= 0 or rng.random() < 0.3: return ('q',) if rng.random() < 0.6 else ('c', rng.randrange(len(CONSTS)))
+    if d <= 0 or rng.random() < 0.3:
+        r = rng.random()
+        return (('p',) if PHI and r < 0.3 else ('q',)) if r < 0.6 else ('c', rng.randrange(len(CONSTS)))
     if rng.random() < 0.4: return (rng.choice(UN), rand_q(rng, d - 1))
     op = rng.choice(BI)
     if op == 'pow': return ('pow', rand_q(rng, d - 1), ('c', rng.randrange(len(CONSTS))))
@@ -56,7 +59,7 @@ def rand_tree(rng, d):
     if rng.random() < 0.4: return ('modB', rand_q(rng, rng.randint(1, 3)))   # form B with z -> z m(q): curvature-keyed a0
     if d <= 0 or rng.random() < 0.25:
         r = rng.random()
-        return ('z',) if r < 0.45 else ('q',) if r < 0.65 else ('c', rng.randrange(len(CONSTS)))
+        return ('z',) if r < 0.45 else (('p',) if PHI and r < 0.55 else ('q',)) if r < 0.65 else ('c', rng.randrange(len(CONSTS)))
     if rng.random() < 0.35: return (rng.choice(UN), rand_tree(rng, d - 1))
     op = rng.choice(BI)
     if op == 'pow': return ('pow', rand_tree(rng, d - 1), ('c', rng.randrange(len(CONSTS))))
@@ -66,8 +69,9 @@ def to_sym(t):
     k = t[0]
     if k == 'z': return Z
     if k == 'q': return Q
+    if k == 'p': return P
     if k == 'c': return CONSTS[t[1]]
-    if k == 'sym': return sp.sympify(t[1], locals={'z': Z, 'q': Q})
+    if k == 'sym': return sp.sympify(t[1], locals={'z': Z, 'q': Q, 'p': P})
     a = to_sym(t[1])
     if k == 'modB': return FORM_B.subs(Z, Z * a) / a
     if k == 'sqrt': return sp.sqrt(a)
@@ -88,7 +92,11 @@ def put(t, p, new):
 
 def mutate(rng, t):
     ps = [p for p, s in nodes(t) if s[0] != 'sym']
-    return put(t, rng.choice(ps), rand_tree(rng, rng.randint(0, 3))) if ps else rand_tree(rng, 3)
+    if ps: return put(t, rng.choice(ps), rand_tree(rng, rng.randint(0, 3)))
+    op = rng.choice(['add', 'mul', 'pow', 'modB'])                # D5: a Qwen ('sym') genome evolves by composition
+    if op == 'pow': return ('pow', t, ('c', rng.randrange(len(CONSTS))))
+    if op == 'modB': return ('modB', rand_q(rng, 2))
+    return (op, t, rand_tree(rng, 2))
 
 def cross(rng, a, b):
     pa = [p for p, s in nodes(a) if s[0] != 'sym']; sb = [s for _, s in nodes(b)]
@@ -102,16 +110,16 @@ def derive(t):
         return None, dict(wall='derive: ' + type(ex).__name__, F='?', n_ops=99)
 
 def has_var(t):
-    if t[0] in ('z', 'q'): return True
+    if t[0] in ('z', 'q', 'p'): return True
     if t[0] == 'sym': return True
     if t[0] == 'c': return False
     return any(has_var(c) for c in t[1:])
 
 def composite_const(t):
     """D3: a constant must be ONE alphabet atom. A variable-free subtree with an operation (2*2*55, 4*pi/3 ...) is a fit."""
-    if t[0] in ('z', 'q', 'c'): return False
+    if t[0] in ('z', 'q', 'p', 'c'): return False
     if t[0] == 'sym':
-        F = sp.sympify(t[1], locals={'z': Z, 'q': Q})
+        F = sp.sympify(t[1], locals={'z': Z, 'q': Q, 'p': P})
         return any(abs(float(a)) > 4 * math.pi + 1e-9 or (a.is_Rational and a.q > 4) for a in F.atoms(sp.Number))
     if not has_var(t): return True                                # any variable-free operation, pow included
     if t[0] == 'pow' and t[2][0] != 'c': return True              # an exponent must be one alphabet atom
@@ -119,10 +127,10 @@ def composite_const(t):
 
 def n_consts(t):
     if t[0] == 'c': return 1
-    if t[0] in ('z', 'q', 'sym'): return 0
+    if t[0] in ('z', 'q', 'p', 'sym'): return 0
     return sum(n_consts(c) for c in t[1:])
 
-def tsize(t): return 1 if t[0] in ('z', 'q', 'c', 'sym') else 1 + sum(tsize(c) for c in t[1:])
+def tsize(t): return 1 if t[0] in ('z', 'q', 'p', 'c', 'sym') else 1 + sum(tsize(c) for c in t[1:])
 
 def _derive(t):
     if tsize(t) > 40: return None, dict(wall='W6 genome too large', F='?', n_ops=99)       # D4: memory guard
@@ -135,23 +143,22 @@ def _derive(t):
     if F.count_ops() > 400: return None, dict(wall='W6 expression too large', F='?', n_ops=99)  # D4
     key = sp.srepr(F)
     if key in CACHE: return key, CACHE[key]
-    if t[0] != 'sym' and composite_const(('sym', str(F))): return None, dict(wall='W5 composite constant', F=str(F), n_ops=99)
     info = dict(F=str(F), n_ops=int(sp.count_ops(F)) + 1 + 2 * n_consts(t), wall=None)   # D3: +0.02 per constant atom
     try:
         if not F.has(Z): info['wall'] = 'no z: no field'
         else:
             mu = sp.diff(F, Z); ell = mu + 2 * Z * sp.diff(mu, Z)
             info['mu'] = str(mu)
-            fm = sp.lambdify((Z, Q), mu, 'numpy'); fe = sp.lambdify((Z, Q), ell, 'numpy')
-            xx, qq = np.meshgrid(XG, QG)
+            fm = sp.lambdify((Z, Q, P), mu, 'numpy'); fe = sp.lambdify((Z, Q, P), ell, 'numpy')
+            xx, qq, pp = np.meshgrid(XG, QG, PG)
             with np.errstate(all='ignore'):
-                m = np.broadcast_to(np.asarray(fm(xx ** 2, qq), dtype=complex), xx.shape)
-                e = np.broadcast_to(np.asarray(fe(xx ** 2, qq), dtype=complex), xx.shape)
-                mN = np.broadcast_to(np.asarray(fm(1e16, QG), dtype=complex), QG.shape)
+                m = np.broadcast_to(np.asarray(fm(xx ** 2, qq, pp), dtype=complex), xx.shape)
+                e = np.broadcast_to(np.asarray(fe(xx ** 2, qq, pp), dtype=complex), xx.shape)
+                qN, pN = np.meshgrid(QG, PG); mN = np.broadcast_to(np.asarray(fm(1e16, qN, pN), dtype=complex), qN.shape)
             if not (np.all(np.isfinite(m)) and np.all(np.abs(m.imag) < 1e-12) and np.all(m.real > 0)): info['wall'] = 'W1 ghost'
             elif not (np.all(np.isfinite(e)) and np.all(np.abs(e.imag) < 1e-12) and np.all(e.real > 0)): info['wall'] = 'W2 not elliptic'
             elif not (np.all(np.isfinite(mN)) and np.all(np.abs(mN - 1) < 1e-6)): info['wall'] = 'W3 Newton limit'
-            elif not mu.has(Q): info['wall'] = 'W4 single curve in y (MMR1)'; info['mu_f'] = fm
+            elif not (mu.has(Q) or mu.has(P)): info['wall'] = 'W4 single curve in y (MMR1)'; info['mu_f'] = fm
             else: info['mu_f'] = fm
     except Exception as ex:
         info['wall'] = 'derive: ' + str(ex)[:60]
@@ -165,7 +172,7 @@ def solve_x(fm, y, q):
     for _ in range(64):
         mid = 0.5 * (lo + hi); x = 10 ** mid
         with np.errstate(all='ignore'):
-            v = x * np.real(np.asarray(fm(x * x, q), dtype=complex))
+            v = x * np.real(np.asarray(fm(x * x, q[0], q[1]), dtype=complex))
         up = v > y; hi = np.where(up, mid, hi); lo = np.where(up, lo, mid)
     return 10 ** (0.5 * (lo + hi))
 
@@ -186,7 +193,7 @@ def load():
     tabs = ce.load_tables(); out = {}
     for f in FOOTINGS:
         X, yv, e, fam = tabs[f]
-        out[f] = dict(y=10 ** X[:, 2], q=(10 ** X[:, 4]) ** -3.0, R=yv, e=e, fam=fam)
+        out[f] = dict(y=10 ** X[:, 2], q=np.vstack([(10 ** X[:, 4]) ** -3.0, (10 ** X[:, 3] / 299792.458) ** 2]), R=yv, e=e, fam=fam)
     return out
 
 def make_split(D, seed):
@@ -203,7 +210,7 @@ def make_split(D, seed):
 def part(D, f, tg, half, st, null=False):
     d = D[f]; m = np.isin(d['fam'], ce.TARGET_DEFS[tg]) & (st['split'][f] if half == 'sealed' else ~st['split'][f])
     R = d['R'][st['shuffle'][f]] if null else d['R']
-    return d['y'][m], d['q'][m], R[m], d['e'][m], d['fam'][m]
+    return d['y'][m], d['q'][:, m], R[m], d['e'][m], d['fam'][m]
 
 def fitness(t, D, tg, st, null=False, half='search'):
     key, info = derive(t); st['evals'] += 1
@@ -242,7 +249,8 @@ def ask_qwen(rng, url, model, timeout=900):   # D2: 180 -> 900 s (Ollama is shar
     cs = rng.sample(CARDS, 3)
     prompt = ("Write ONE Lagrangian kinetic function F(z, q) for a static gravitational potential. z = |grad Phi|^2/a0^2 "
               "(dimensionless), q = (r_ta/r)^3 (local density over the de Sitter turnaround density, q >= 1 inside systems). "
-              "The field law is x*dF/dz = y_N/a0 with x = sqrt z. Requirements: dF/dz -> 1 when z is huge (Newton); "
+              + ("p = (V_b/c)^2, the baryons' potential depth (1e-8 in faint galaxies, 3e-6 in clusters). " if PHI else "")
+              + "The field law is x*dF/dz = y_N/a0 with x = sqrt z. Requirements: dF/dz -> 1 when z is huge (Newton); "
               "dF/dz > 0 and dF/dz + 2 z d2F/dz2 > 0 (no ghost, elliptic); F must depend on q. Use ONLY z, q, the numbers "
               "1/2 1 2 3 4 1/3 pi, + - * / **, sqrt(), log(), exp(). No fitted decimals. Massive dense centres need about "
               "1.5-2.5x more pull than form B; ordinary galaxies need form B. Combine these ideas:\n"
@@ -254,9 +262,9 @@ def ask_qwen(rng, url, model, timeout=900):   # D2: 180 -> 900 s (Ollama is shar
     fl = next((l.split(':', 1)[1].strip() for l in txt.splitlines() if l.strip().upper().startswith('F:')), '')
     return [a for a, _ in cs], why, fl.strip('` ')
 
-SAFE = re.compile(r'^[zq0-9+\-*/(). ]*$')
+SAFE = re.compile(r'^[zqp0-9+\-*/(). ]*$')
 def qwen_tree(s):
-    s2 = s.replace('^', '**')
+    s2 = re.sub(r'^\s*F\s*(\([^)]*\))?\s*=\s*', '', s).replace('^', '**')   # D5: strip a leading 'F(z,q) ='
     if not SAFE.match(re.sub(r'\b(sqrt|log|exp|pi)\b', '', s2)): raise ValueError('disallowed token')
     if re.search(r'\d\.\d', s2): raise ValueError('fitted decimal')
     return ('sym', s2)
@@ -312,9 +320,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--run', required=True); ap.add_argument('--pop', type=int, default=60)
     ap.add_argument('--seed', type=int, default=20261214); ap.add_argument('--no-qwen', action='store_true')
-    ap.add_argument('--model', default='qwen4:latest'); ap.add_argument('--max-gens', type=int, default=0)
+    ap.add_argument('--phi', action='store_true'); ap.add_argument('--model', default='qwen4:latest'); ap.add_argument('--max-gens', type=int, default=0)
     ap.add_argument('--ollama', default=os.environ.get('OLLAMA_URL', 'http://localhost:11434'))
-    args = ap.parse_args()
+    args = ap.parse_args(); global PHI; PHI = args.phi
     signal.signal(signal.SIGINT, on_signal); signal.signal(signal.SIGTERM, on_signal)
     rd = os.path.join(RUNS, args.run); os.makedirs(rd, exist_ok=True)
     spth = os.path.join(rd, 'state.pkl'); stopf = os.path.join(rd, 'STOP')

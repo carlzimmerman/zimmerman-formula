@@ -60,3 +60,11 @@ Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; 
   - derived F above 400 sympy ops is walled (W6);
   - a watchdog exits the run when its resident memory passes 4 GB (logged to memory_kill.jsonl; at most 15 s of work lost).
 - D4b: W5 now also covers pow. Every exponent must be one alphabet atom. The memory bomb was z^(3^(3^3)) in a G11a null genome, which passed the first W5 because W5 skipped exponents.
+- D5 (from Neon's code audit 2026-12-13, each claim checked against the code and data first). Run a1 keeps the code it started with. New runs get these changes:
+  - (a) `--phi` adds p = (V_b/c)^2, the baryon potential depth, as a second background invariant (grid 1e-13 to 1e-3). In the data, p orders HUD (log -8.1, R -0.39) < SPARC (-7.6, 0) < SLACS (-6.2, +0.27) < X-COP (-5.5, +0.22), where q does not. KiDS-G11a (-8.6, 0) and WB-G2 (-12.1, 0) break that order, and the record's STV1 failed a velocity (V^2) key in the stiffness lane. p is graded, not assumed.
+  - (b) The Newton wall and health grid now run q to 1e20 (1 AU is about 1e16-1e20), so m(q) laws that fail in the Solar System are walled.
+  - (c) W5 is checked on the genome tree only. sympy merging separate legal atoms (1/2 + q + 1/3) no longer walls a genome; variable-free operations are still walled.
+  - (d) Qwen genomes evolve. A pure sympy genome is wrapped by add / mul / pow / modB instead of being discarded, and a leading `F(z,q) =` is stripped before parsing.
+  - Not adopted: a 5-shuffle median null. The null population is evolved on one shuffle, so scoring it on others weakens the bar, which flatters the candidate. G11a's near-miss stands as a near-miss.
+  - Not adopted: SLACS-Salpeter target and projected lens grader. These belong to QW11_MONKEY_REPIN and QW12_CURVATURE_A0.
+  - Checked: form-B control equals the law on all 12 cells, with and without --phi.
