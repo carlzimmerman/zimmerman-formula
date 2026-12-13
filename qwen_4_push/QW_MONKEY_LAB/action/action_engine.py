@@ -303,6 +303,11 @@ def lean_obligation(rd, ent):
         "5. a failing twin: the same statements with the sign of the q term flipped must fail one of 2-4.\n\n"
         f"Numbers at freeze: {json.dumps({k: ent[k] for k in ('target', 'sealed', 'law', 'fam') if k in ent})}\n")
 
+def save_state(st, path):
+    """Atomic: write a temp file then rename, so a kill mid-write never leaves a truncated state.pkl."""
+    with open(path + '.tmp', 'wb') as fh: pickle.dump(st, fh)
+    os.replace(path + '.tmp', path)
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--run', required=True); ap.add_argument('--pop', type=int, default=60)
@@ -337,7 +342,7 @@ def main():
                 ctrl[f'{tg}|{f}'] = dict(form_B=chi(predict(derive(seed_B)[1], y, q), R, e, fam), law=chi(np.zeros_like(R), R, e, fam))
         json.dump(dict(seed=args.seed, pop=args.pop, created=st['created'], controls=ctrl,
                        sealed={f: int(st['split'][f].sum()) for f in FOOTINGS}), open(os.path.join(rd, 'run_config.json'), 'w'), indent=1)
-        pickle.dump(st, open(spth, 'wb')); print(f'new run {args.run}; form-B control written to run_config.json')
+        save_state(st, spth); print(f'new run {args.run}; form-B control written to run_config.json')
     threading.Thread(target=mem_watchdog, args=(rd,), daemon=True).start()
     rng = random.Random(); rng.setstate(st['rng']); tgs = sorted(ce.TARGET_DEFS); outq = queue.Queue(); last = time.time(); session = 0
     if not args.no_qwen: threading.Thread(target=qwen_worker, args=(args, outq, st['gen'] + 7), daemon=True).start()
@@ -380,10 +385,10 @@ def main():
             if not ent['wall'] and all(ent['sealed'][f] < ent['law'][f] for f in FOOTINGS): lean_obligation(rd, ent)
         st['gen'] += 1; session += 1
         if time.time() - last > 15:
-            st['rng'] = rng.getstate(); pickle.dump(st, open(spth, 'wb')); last = time.time()
+            st['rng'] = rng.getstate(); save_state(st, spth); last = time.time()
         if st['gen'] % 60 == 0:
             print(f"gen {st['gen']} evals {st['evals']} qwen {st['qwen_ok']}/{st['qwen_calls']} | {tg} best {best[0]:.3f} null {nb[0]:.3f}", flush=True)
-    st['rng'] = rng.getstate(); pickle.dump(st, open(spth, 'wb')); print(f"saved at generation {st['gen']}")
+    st['rng'] = rng.getstate(); save_state(st, spth); print(f"saved at generation {st['gen']}")
 
 if __name__ == '__main__':
     main()
