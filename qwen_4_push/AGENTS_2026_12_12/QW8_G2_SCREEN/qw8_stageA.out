@@ -1,0 +1,124 @@
+QW8_G2_SCREEN Stage A -- exact interval analysis in the (y = |Phi|/c^2, x = g_amb/a0) plane
+
+== 1. The class boxes (record objects only; y = G M MSUN/(r c^2), x = g_amb/a0)
+class log10 y range          log10 x range          need         source
+WB    [ -12.784,  -10.909]   [  +0.307,   +0.307]   partial (S4 in band) BinsHarness pop r3d/Mt; GE[WB]
+SUN   [  -9.483,   -7.597]   [  +0.394,   +0.394]   off (S<=0.02)  solver r in [0.39, 30] AU; GE[Sun]
+P4    [ -10.179,   -9.914]   [  -1.865,   -0.132]   off (S<=0.02)  pal4 grid [r_lo, L95], M = 3e4; GE[P4]
+SP    [  -8.756,   -4.756]   [ -19.971,   -1.854]   on by r<=LMAX  r99 grid, M 1e7..1e11, r <= LMAX; GE[SP]
+MW    [  -6.843,   -6.445]   [  +0.307,   +0.307]   on (S>=0.99)   Hernquist M_b 6e10, a = 3 kpc, 8/20 kpc; GE[WB]
+
+   log10 y = -12 is a SHALLOWER potential than log10 y = -9.  'partial' = the screen's transition must
+   fall INSIDE the wide-binary box (a fully-on wide binary is the bare law, S4 = 1.146875 < the floor
+   1.1614 canonical, so 'fully on' is NOT a G2 pass).
+
+== 2. Item 31's numbers recomputed from record objects (the suggestion's figures in brackets)
+  wide binary 1 Msun, 10 kAU     |Phi|/c^2 = 9.873e-13   (item 31: 1.0e-12)   ratio 0.987
+  outer GC 1e5 Msun, 25 pc       |Phi|/c^2 = 1.915e-10   (item 31: 2.0e-10)   ratio 0.957
+  Solar System 1 Msun, 10 AU     |Phi|/c^2 = 9.873e-10   (item 31: 1.0e-09)   ratio 0.987
+  Solar System g at 10 AU: g/a0 = 6.337e+05   (item 31: 6e5)
+  outer-GC / wide-binary depth ratio: 193.9   (item 31: 200)
+
+== 3. Ambient densities of the F7 family from the record's own Hernquist MW model (M_b 6e10, a = 3 kpc)
+  rho(8 kpc) = 1.8213e-22 kg/m^3
+  MW disc (GE[WB] 1.9e-10) ge 1.900e-10 -> R_GC     3.6 kpc  rho 1.826e-21 kg/m^3  rho8/rho = 9.974e-02
+  Pal 4 field 1.277e-12    ge 1.277e-12 -> R_GC    77.9 kpc  rho 4.696e-26 kg/m^3  rho8/rho = 3.879e+03
+  Pal 4 field 6.902e-11    ge 6.902e-11 -> R_GC     8.0 kpc  rho 1.815e-22 kg/m^3  rho8/rho = 1.004e+00
+  SPARC field 1.310e-12    ge 1.310e-12 -> R_GC    76.9 kpc  rho 4.945e-26 kg/m^3  rho8/rho = 3.683e+03
+  item 31 quotes 'MW disc rho_c ~ 120x higher than outer GCs at 87 kpc'.  The record's own model gives
+  rho8/rho(R_GC = 78 kpc) = 3.879e+03, i.e. 32x LARGER than the suggestion's figure.
+  SPARC's ge = 0 cell has no finite R_GC and no ambient density on record -> L_eff = inf -> S = 0 there.
+
+== 4. Monotone separability of every ON/OFF class pair (exact on the box corners)
+  -- canonical
+     SP  ON / P4  OFF : SEPARABLE (ON-above/nondecreasing; ON-above/nonincreasing)
+     SP  ON / SUN OFF : SEPARABLE (ON-above/nonincreasing; ON-below/nonincreasing)
+     MW  ON / SUN OFF : SEPARABLE (ON-above/nondecreasing; ON-above/nonincreasing; ON-below/nonincreasing)
+     MW  ON / P4  OFF : SEPARABLE (ON-above/nondecreasing; ON-above/nonincreasing; ON-below/nondecreasing)
+     SP  ON / MW  OFF : SEPARABLE (ON-above/nonincreasing; ON-below/nonincreasing)
+  -- alt
+     SP  ON / P4  OFF : SEPARABLE (ON-above/nondecreasing; ON-above/nonincreasing)
+     SP  ON / SUN OFF : SEPARABLE (ON-above/nonincreasing; ON-below/nonincreasing)
+     MW  ON / SUN OFF : SEPARABLE (ON-above/nondecreasing; ON-above/nonincreasing; ON-below/nonincreasing)
+     MW  ON / P4  OFF : SEPARABLE (ON-above/nondecreasing; ON-above/nonincreasing; ON-below/nondecreasing)
+     SP  ON / MW  OFF : SEPARABLE (ON-above/nonincreasing; ON-below/nonincreasing)
+
+== 5. Family-by-family feasibility in the hard-edge limit (w -> 0)
+    'on'  = S = 1 at every sampled point of the class box;  'off' = S = 0 everywhere;
+    'part'= the wide-binary box is split (the transition is inside it).
+  F1 ('u0', 'w')           : EMPTY -- 181 hard-edge members scanned
+  F2 ('v0', 'w')           : EMPTY -- 82 hard-edge members scanned
+  F3 ('u0', 'v0', 'w')     : EMPTY -- 7462 hard-edge members scanned
+  F4 ('u0', 'v0', 'w')     : EMPTY -- 7462 hard-edge members scanned
+  F5 ('u0', 'u1', 'w')     : EMPTY -- 16290 hard-edge members scanned
+  F6 ('v0', 'u1', 'u2', 'w'): EMPTY -- 335790 hard-edge members scanned
+  F8 ('v0', 'u2', 'w')     : EMPTY -- 14661 hard-edge members scanned
+  F9 ('v0', 'u1', 'u2', 'w'): EMPTY -- 331695 hard-edge members scanned
+
+== 5b. F7 (ambient density) windows
+   every (L0, alpha) is EMPTY at the record's ge = 0 SPARC cell (L_eff = inf -> S = 0 -> r99 = inf).
+   beside, the L_eff these rows give at the two bracketing fields:
+   L0 pc  alpha  L_eff@SP 1.31e-12  L_eff@P4 1.28e-12  SP r99 <= 272.6 pc?
+   0.01   0.5    0.6069             0.6228             yes
+   0.01   1.0    36.83              38.79              yes
+   0.01   1.5    2235               2416               NO
+   0.01   2.0    1.357e+05          1.504e+05          NO
+   0.02   0.5    1.214              1.246              yes
+   0.02   1.0    73.66              77.57              yes
+   0.02   1.5    4471               4831               NO
+   0.02   2.0    2.713e+05          3.009e+05          NO
+   0.05   0.5    3.034              3.114              yes
+   0.05   1.0    184.2              193.9              yes
+   0.05   1.5    1.118e+04          1.208e+04          NO
+   0.05   2.0    6.783e+05          7.522e+05          NO
+   0.10   0.5    6.069              6.228              yes
+   0.10   1.0    368.3              387.9              NO
+   0.10   1.5    2.235e+04          2.416e+04          NO
+   0.10   2.0    1.357e+06          1.504e+06          NO
+   0.25   0.5    15.17              15.57              yes
+   0.25   1.0    920.8              969.7              NO
+   0.25   1.5    5.588e+04          6.039e+04          NO
+   0.25   2.0    3.391e+06          3.761e+06          NO
+   0.50   0.5    30.34              31.14              yes
+   0.50   1.0    1842               1939               NO
+   0.50   1.5    1.118e+05          1.208e+05          NO
+   0.50   2.0    6.783e+06          7.522e+06          NO
+
+== 6. The exact conflicts (pairs of record requirements no member of the family can meet)
+  [F1/F5 (potential depth only)]
+      G10a ON at u = -8.756 (SPARC 1e7 Msun at LMAX) vs G1/G3 OFF at u = -9.483 (Sun at 30 AU): the Sun's innermost point (u = -7.597) is DEEPER than SPARC's outermost, so one u-threshold cannot separate them
+      gap = 1.16 dex
+  [F1 (potential depth only)]
+      G2 transition inside the wide-binary box [-12.784, -10.909] vs G10a ON at u = -8.756
+      gap = 2.15 dex
+  [F2/F3/F6 (ON at HIGH ambient field)]
+      G10a at the record's ge = 0 SPARC cell (x = 0, no threshold crossable) vs G6 OFF at x >= -1.865
+  [F4 (OR)]
+      G10a ON at u = -8.756 forces the y-branch on, so Pal 4 at u <= -9.914 is ON too
+      gap = 1.16 dex
+  [F5 (band)]
+      G10a ON at u = -8.756 and G1/G3 OFF at u = -9.483 are in the same window
+      gap = 1.16 dex
+  [F6 (anti-EFE notch)]
+      G10a ON for u >= -8.756 vs G1/G3 OFF on [-9.483, -7.597]: the notch's upper edge must be <= -8.756 and >= -9.483
+      gap = -0.73 dex
+  [F8 (EFE-AND)]
+      G10a ON for u >= -8.756 vs G1/G3 OFF on [-9.483, -7.597] at a HIGHER ambient field: with the gate open at the Sun the u-threshold must exceed -9.483 and fall below -8.756
+      gap = -0.73 dex
+  [F7 (ambient density)]
+      G10a at the ge = 0 cell: rho_amb = 0 -> L_eff = inf -> S = 0, r99 = inf
+
+== 7. F9 (the EFE-direction notch) -- the only family with a non-empty hard-edge window
+    v_MW  = [+0.307, +0.307]   (log10 GE[WB]/a0)
+    v_SUN = [+0.394, +0.394]   (log10 GE[Sun]/a0)
+    the deep branch must be ON in the Milky Way disc and OFF at the Sun, so v0 must satisfy
+        v0 > max(v_MW) = +0.307  and  v0 < min(v_SUN) = +0.394   ->  width 0.087 dex (22.1 %)
+    u1 (the shallow branch) must cut the wide binary: u1 in (-12.784, -10.909)
+    u2 (the deep branch) must be below SPARC's shallowest point: u2 < -8.756
+    P4 and the Sun then read OFF through the u-branch, SPARC ON through the gate, the MW ON through the gate.
+
+    LIKE-FOR-LIKE READING: GE[WB] = 1.9e-10 and GE[Sun] = 2.32e-10 are two brackets of the SAME local
+    Galactic field (the wide binaries and the Sun sit in the same disc field).  Read with one value
+    (GE[Sun]) for both cells, the window becomes v0 > +0.394 and v0 < +0.394: width 0.000 dex, i.e. EMPTY.
+
+QW8_G2_SCREEN STAGE A COMPLETE: 8 hard-edge families, 0 feasible (F7 counted separately; F9 only inside the bracket window printed above).

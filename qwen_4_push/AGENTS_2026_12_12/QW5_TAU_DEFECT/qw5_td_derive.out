@@ -1,0 +1,164 @@
+QW5_TAU_DEFECT: derivation of the inner-edge defect exponent p_def
+read-only; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing
+python 3.13.9, numpy 1.26.4, sympy 1.13.1
+
+DERIVATION OF THE INNER-EDGE DEFECT EXPONENT p_def
+===================================================
+
+Model (frozen engine, QW4_FORMATION FROZEN_CRITERIA sections 5-7; read-only):
+
+    X_{,tau tau}(lambda,tau) = a(X,lambda) = -(1+lambda)/X^2 + W'(p),
+    W'(p) = p/(1-|p|),  J(lambda,tau) = X_{,lambda}(lambda,tau),
+    lambda_i = lambda_0 + i*Dlam,  a_i = -(1+lambda_i)/X_i^2 + W'(p_i).              (M)
+
+The discrete fold measure of a label family is the first cell's chord slope
+
+    J_disc(tau) = [X(lambda_0 + Dlam, tau) - X(lambda_0, tau)] / Dlam,               (F)
+
+and tau_f is the first zero of J_disc.  The three frozen families differ ONLY in
+lambda_0: node D, cell D/2, edge 0, with Dlam = 100/N (edge 100/(N-1)).
+
+D1. THE DEFECT.  The innermost shell is the shell nearest the inner boundary; it never
+    crosses (no material lies inside it; the fold is the pair (0,1) crossing).  Its label
+    is lambda_0, and the engine counts that label as enclosed at its own position.  Three
+    O(lambda_0) effects separate a family from the lambda_0 = 0 continuum inner boundary:
+
+      (a) enclosed-mass offset:  1 + lambda_i = 1 + lambda_0 + i*Dlam  instead of 1 + i*Dlam
+          -> a *uniform* offset +lambda_0 on every shell;
+      (b) radius offset:         X(lambda_0 + i*Dlam, 0) - X(i*Dlam, 0) = lambda_0 J + O(lambda_0^2);
+      (c) inner field data:      Q(inner) = lambda_0 instead of 0, so p(inner) = lambda_0/X^2, and
+          W'(p(inner)) = lambda_0/X^2 + O(lambda_0^2) -- which *cancels* (a) at the innermost
+          shell exactly to first order (the phantom-counted-once structure).
+
+    Every channel is first order in lambda_0.  There is no channel of order 1/2 or 2:
+    the defect amplitude is delta = lambda_0 = c_0 D with c_0 = 1 (node), 1/2 (cell), 0 (edge).
+
+D2. THE ORDER OF THE FOLD ZERO IN TIME.  A simple (generic) fold has
+    J_min(tau) = c (tau_f - tau)^alpha with alpha = 1 and c > 0 finite.  Measured from the
+    stored audit arrays (this script, section 2): the four-decade fit gives alpha =
+    0.9988 .. 0.9990 at N = 3840 (0.9985 .. 0.9989 over the 12 family x rung cells), and
+    the *local* exponent between J = 3e-4 and 1e-4 is 0.9999 .. 1.0000, between 3e-5 and
+    1e-5 it is 1.0000 .. 1.0001: alpha -> 1 as J -> 0, i.e. a simple zero with a finite
+    closing rate c = 1.40e-2 .. 2.11e-2.  The four-decade fit's 0.1% deficit is the O(J)
+    curvature of the pre-grind approach, not a different exponent.
+
+D3. THE EXPONENT.  Let the defect perturb J_disc by delta_J(lambda_0; tau).  The zero of
+    J_disc + delta_J moves by
+
+        delta tau_f = (-delta_J/c)^(1/alpha)                                          (Z)
+
+    (because c (tau_f + delta tau_f - tau)^alpha + delta_J = 0 at tau = tau_f).
+    alpha = 1 (D2) and delta_J = O(lambda_0) (D1) therefore give
+
+        delta tau_f = -delta_J / c = O(lambda_0) = O(D)   =>   p_def = 1.           (E)
+
+    Closed-form amplitude (the fold-geometry functional frozen as D2 of the criteria):
+
+        A_def(family) = (1/c) * d J_disc / d lambda_0 |_{tau = tau_f}
+                      = c_0 * (1/c) [ J_{,lambda}(lambda_m, tau_f)
+                                      + d/d lambda_0 int_0^{tau_f} (tau_f - s) d_lambda[delta a](s) ds ]
+
+    with lambda_m = lambda_0 + Dlam/2 the first-cell midpoint, delta a the first-order
+    acceleration response of D1, and J_{,lambda} the fold profile slope.  The first term is
+    the chord (relabelling) channel; the second is the dynamical (mass/field) channel.
+
+    The CAUSTIC_TRANSPORT cusp alternative p_def = 1/2 would require either
+      (i) delta_J ~ lambda_0^(1/2) -- i.e. the defect's *mass content at the caustic* being
+          the square root of a first-order radius defect, or
+      (ii) a marginal zero alpha = 1/2, which by (Z) gives p = 2, not 1/2.
+    Both are refuted by measurement: the matched-time ratio delta_J(node)/delta_J(cell)
+    = 1.991 (section 3; 2 would be p = 1, 1.414 would be p = 1/2, 4 would be p = 2), and
+    alpha = 0.9986 (not 1/2).
+
+D4. WHAT THE DERIVATION DOES *NOT* GIVE.  The finite-D response function F(D) in
+    R_f(D) = lambda_0 F(D) beyond its leading power is a dynamical functional, not a
+    closed form: the defect at N = 120 (D = 0.833) is 83% of the baryon mass, so the
+    linear response is only the D -> 0 limit.  The exponent and the lambda_0 tie are
+    derived; the amplitude's D-dependence is measured, and its residual is named in the
+    report.
+
+D5. THE FAMILY-INDEPENDENCE PREDICTION.  With p_def = 1 and A_def = c_0 A (one
+    fold-geometry amplitude A per footing, because every family samples the same fold
+    geometry), all three families extrapolate to the same tau*: the test is R3/R5 of the
+    frozen criteria, and the numbers are printed by qw5_td_test.py.
+
+
+== symbolic checks of D1/D3 (sympy, exact)
+  [S1 chord identity edge] (chord - J(mid))/(Dlam^2 X'''/24) = 1.000000041565258
+  [S1 chord identity cell] (chord - J(mid))/(Dlam^2 X'''/24) = 1.000000041536186
+  [S1 chord identity node] (chord - J(mid))/(Dlam^2 X'''/24) = 1.000000041507145
+      -> the chord is the midpoint derivative to O(Dlam^2); the residual is
+         the pure geometric O(Dlam^2) term, identical in form for all families.
+  [S2 inner cancellation] (-(1+lam0)/X^2 + W'(lam0/X^2)) * X^2 = -1
+      -> = -1 + O(lam0^2): the O(lam0) mass offset is cancelled by the carrier
+         force at the innermost shell; the surviving first-order defect is the
+         O(lam0) radius/label offset and its gradient across the cell.
+  [S3 zero shift alpha=1]   c*dt + dJ = 0  ->  dtau_f = [-deltaJ/c]
+  [S3 zero shift alpha=1/2] c*sqrt(dt) + dJ = 0 -> dtau_f = (dJ/c)^2
+      -> alpha=1: dtau = -dJ/c (p_def = order(dJ) = 1);
+         alpha=1/2: dtau = (dJ/c)^2 (p = 2), NOT 1/2.  FROZEN_CRITERIA
+         section 4's marginal branch said 'p_def = 1/2': that is the algebra
+         slip declared in DEPARTURES D1; the frozen tests R1-R6 are unchanged
+         and the alternative p = 1/2 is tested directly at R4.
+
+== measured fold geometry (stored audit arrays, read-only)
+  canonical node  N=3840 tau_f=199.253367 alpha=0.998575 c=1.505971e-02 J0=-4.693e-11 J1=2.3540e-03 J_,lam=0.09039
+  canonical cell  N=3840 tau_f=204.624641 alpha=0.998623 c=1.484932e-02 J0=-1.255e-10 J1=2.4757e-03 J_,lam=0.09507
+  canonical edge  N=3840 tau_f=210.300997 alpha=0.998733 c=1.464291e-02 J0=-2.510e-11 J1=2.6073e-03 J_,lam=0.10009
+  alt       node  N=3840 tau_f=229.695117 alpha=0.998688 c=1.436351e-02 J0=-1.277e-10 J1=2.5880e-03 J_,lam=0.09938
+  alt       cell  N=3840 tau_f=235.887559 alpha=0.998733 c=1.416282e-02 J0=-1.124e-10 J1=2.7219e-03 J_,lam=0.10452
+  alt       edge  N=3840 tau_f=242.431722 alpha=0.998840 c=1.396592e-02 J0=-8.947e-11 J1=2.8665e-03 J_,lam=0.11005
+
+  alpha over all 12 (family x rung) cells (C2), four-decade fit and the
+  local exponent at the finest available decade (J 3e-5 -> 1e-5):
+   canonical node  alpha = ['0.998911', '0.998696', '0.998564', '0.998517', '0.998526', '0.998575']
+                   local = ['0.999988', '0.999987', '0.999993', '0.999995', '1.000006', '1.000086']
+   canonical cell  alpha = ['0.998817', '0.998614', '0.998537', '0.998535', '0.998568', '0.998623']
+                   local = ['0.999993', '0.999993', '0.999993', '0.999980', '0.999981', '1.000054']
+   canonical edge  alpha = ['0.998818', '0.998776', '0.998757', '0.998740', '0.998725', '0.998733']
+                   local = ['0.999990', '0.999991', '0.999990', '0.999990', '0.999915', '1.000073']
+   alt       node  alpha = ['0.998999', '0.998799', '0.998691', '0.998649', '0.998654', '0.998688']
+                   local = ['0.999991', '0.999988', '0.999993', '1.000001', '0.999974', '0.999898']
+   alt       cell  alpha = ['0.998920', '0.998731', '0.998661', '0.998665', '0.998697', '0.998733']
+                   local = ['0.999997', '0.999997', '0.999997', '0.999981', '1.000014', '0.999886']
+   alt       edge  alpha = ['0.998932', '0.998885', '0.998860', '0.998853', '0.998854', '0.998840']
+                   local = ['0.999996', '0.999988', '0.999992', '1.000000', '1.000124', '0.999999']
+
+== D3 amplitude decomposition at the finest rung (canonical)
+  node: R=11.0476 lam0=0.026042 A_def(measured)=R/lam0=424.2; A_chord=J_,lam/c=6.84 -> chord share 1.61%, dynamical share 98.39%
+  cell: R=5.6764 lam0=0.013021 A_def(measured)=R/lam0=435.9; A_chord=J_,lam/c=6.84 -> chord share 1.57%, dynamical share 98.43%
+  edge: residual vs its own p=1 limit = 0.1006; chord prediction (Dlam/2)*A_chord = 0.0890 (agreement 11.5%)
+
+== D1 measured order of the defect: R/lambda_0 vs D (per footing)
+  canonical:
+        N         D    R_node    R_cell  R/l0 node  R/l0 cell   ratio
+      120   0.83333    92.810    62.319      111.4      149.6  1.4893
+      240   0.41667    76.953    48.895      184.7      234.7  1.5739
+      480   0.20833    56.331    33.289      270.4      319.6  1.6922
+      960   0.10417    36.222    20.022      347.7      384.4  1.8091
+     1920   0.05208    20.980    11.082      402.8      425.5  1.8932
+     3840   0.02604    11.048     5.676      424.2      435.9  1.9463
+  alt:
+        N         D    R_node    R_cell  R/l0 node  R/l0 cell   ratio
+      120   0.83333   106.988    71.840      128.4      172.4  1.4892
+      240   0.41667    88.712    56.366      212.9      270.6  1.5738
+      480   0.20833    64.940    38.377      311.7      368.4  1.6922
+      960   0.10417    41.759    23.083      400.9      443.2  1.8091
+     1920   0.05208    24.187    12.776      464.4      490.6  1.8932
+     3840   0.02604    12.737     6.544      489.1      502.6  1.9463
+  -> R/lambda_0 is the same function of D for node and cell to a few percent
+     (the derived lambda_0 tie), and it approaches a finite constant as D->0
+     (the derived p_def = 1 leading law).
+[A0 anchor derive] read-only sources unchanged: True
+    formation_core.py sha256=32ec3dd762ac83f1 -> 32ec3dd762ac83f1
+    qw5_cont_core.py sha256=268cfe1fd883a7d4 -> 268cfe1fd883a7d4
+    qw5_tau_core.py sha256=e2996d9339ae6cef -> e2996d9339ae6cef
+    QW5_TAU_FROZEN_CRITERIA.md sha256=abe92d0fac1a24ad -> abe92d0fac1a24ad
+    QW5_TAU_ladder.out sha256=96ee6855ae0a26a4 -> 96ee6855ae0a26a4
+    QW5_TAU_results.json sha256=b1124d5dbd02bb74 -> b1124d5dbd02bb74
+    QW5_CONT_REPORT.md sha256=8c3413669b1ace7b -> 8c3413669b1ace7b
+    QW5_CAUSTIC_REPORT.md sha256=f3cafd6cd554abd3 -> f3cafd6cd554abd3
+
+wall 2.9s; anchors ok: True
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

@@ -1,0 +1,14 @@
+# QW5_CARRIER_STATIONARY S9 twins/controls. Information only; adopts nothing; changes no gate word.
+# each twin exits 0 only if the frozen check it attacks FIRED (the twin FAILED on content);
+# each control exits 0 only if it PASSED.  One process at a time.
+twin      T1_record_charge_inner.py          exit 0 -> FIRES AS REQUIRED :: => FIRES: the inner stationarity is the carrier-first inversion, not the record charge
+twin      T2_free_outer_end.py               exit 0 -> FIRES AS REQUIRED :: => FIRES: the member is stationary on the Dirichlet class only, not on a free end
+twin      T3_perturbed_carrier.py            exit 0 -> FIRES AS REQUIRED :: => FIRES: the instrument detects a non-stationary carrier
+twin      T4_stiffness_slip.py               exit 0 -> FIRES AS REQUIRED :: => FIRES: the residual measures the stiffness, not just the carrier shape
+twin      T5_origin_c2_positive.py           exit 0 -> FIRES AS REQUIRED :: => FIRES: c2 != 0 makes the origin slot infinite, the functional ill-posed
+control   C1_member_dirichlet.py             exit 0 -> PASSES AS REQUIRED :: CONTROL C1  member, 12 Dirichlet test functions: worst |dF|/A = 6.710e-12 vs gate 1e-05  => PASSES AS REQUIRED
+control   C2_free_end_undone.py              exit 0 -> PASSES AS REQUIRED :: CONTROL C2  same quadrature, Dirichlet probe poly_1_1: |dF|/A = 4.153e-13 vs gate 1e-05  => PASSES AS REQUIRED
+control   C3_stiffness_undone.py             exit 0 -> PASSES AS REQUIRED :: CONTROL C3  the same nodes with eta = the member own stiffness: max|R4| = 2.842e-14 vs gate 1e-08  => PASSES AS REQUIRED
+# twins firing as required: 5/5
+# controls passing as required: 3/3
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

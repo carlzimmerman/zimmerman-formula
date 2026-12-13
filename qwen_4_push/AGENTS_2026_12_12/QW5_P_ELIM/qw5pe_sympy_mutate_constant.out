@@ -1,0 +1,37 @@
+==============================================================================
+QW5_P_ELIM symbolic layer   mutations: ['constant']
+==============================================================================
+[PASS] P0 the lane's P sector IS the P sector of QW4 LdensS: nothing of the P slots is left over and the rho / rho^2 / Phi / Phir / rhob sectors are untouched
+  I1  EL_P(R-A) = r*(-r*Derivative(S(r), (r, 2)) - r*Derivative(Wg(P(r)), P(r)) - 2*Derivative(S(r), r))
+[PASS] I1  R-A: EL_P = -(r^2 S_r)_r - r^2 W'(P) exactly  :: residual 0
+  I2  EL_P(R-B) = r*(K**2*r*Derivative(P(r), (r, 2))*Subs(Derivative(Wg(_xi_1), (_xi_1, 2)), _xi_1, K*Derivative(P(r), r)/a0) + 2*K*a0*Subs(Derivative(Wg(_xi_1), _xi_1), _xi_1, K*Derivative(P(r), r)/a0) - a0**2*(r*Derivative(S(r), (r, 2)) + 2*Derivative(S(r), r)))/a0**2
+[PASS] I2  R-B: EL_P = +D_r[ r^2 ( (K/a0) W'(pi) - S_r ) ], pi = K P_r/a0, exactly  :: residual 0
+  I2s EL_P(s-chart) = (K**2*(s**2 - 2*s + 1)*Derivative(Ps(s), (s, 2))*Subs(Derivative(Wg(_xi_1), (_xi_1, 2)), _xi_1, -K*Derivative(Ps(s), s)/(R*a0)) + 2*K*R*a0*(1 - s)*Subs(Derivative(Wg(q), q), q, -K*Derivative(Ps(s), s)/(R*a0)) + a0**2*(-s**2*Derivative(S(s), (s, 2)) - 2*s*Derivative(S(s), s) + 2*s*Derivative(S(s), (s, 2)) + 2*Derivative(S(s), s) - Derivative(S(s), (s, 2))))/a0**2
+[PASS] I2s s-chart: EL_P = -D_s[ u^2 ( S' + (K R/a0) W'(p) ) ], p = -K P_s/(R a0), exactly  :: residual 0
+  I3  B(R-A) = r**2*(-S(r)*Derivative(dP(r), r) + dP(r)*Derivative(S(r), r))
+  I3  B(R-B) = r**2*(-K*dP(r)*Subs(Derivative(Wg(_xi_1), _xi_1), _xi_1, K*Derivative(P(r), r)/a0) + a0*(-S(r)*Derivative(dP(r), r) + dP(r)*Derivative(S(r), r)))/a0
+[PASS] I3a R-A Green identity: dL = EL_P dP + d/dr[ r^2 ( S_r dP - S dP_r ) ] exactly, every boundary term kept  :: residual 0
+[PASS] I3b R-B Green identity: dL = EL_P dP + d/dr[ r^2 ( (S_r - (K/a0)W') dP - S dP_r ) ] exactly, every boundary term kept  :: residual 0
+[PASS] I4a enclosed polarization charge = surface flux: int_0^r (s^2 P_r)' ds = r^2 P_r(r) exactly (FTC; the lower face vanishes because s^2 = 0 there)  :: value Integral(sv*(sv*Derivative(Pf(sv), sv) + 2*Pf(sv)), (sv, 0, r))
+[PASS] I4b signed law: Q - C = 4 pi r^2 P_r/M = p x^2 u^2 under T4 (K = 4 pi G, x^2 = R^2 a0/(G M), r = R u, p = K P_r/a0) exactly, no free constant  :: residual 0
+  I5  Phi_P = J_P  =>  S_r = -J_P/r**2 + K*wpv/a0
+[PASS] I5a the constraint: EL_P = 0 <=> r^2((K/a0)W'(pi) - S_r) = J_P; the regular-centre member J_P = 0 is S_r = (K/a0) W'(pi) exactly
+[PASS] I5b the ONE chart constant: the record's force law S_r = a0 W'(pi) is the derived constraint S_r = (K/a0) W'(pi) iff K = a0^2, i.e. the clock normalization c_S = a0^2/K is 1
+[PASS] I6a R-A + the local force law S_r = lam W'(P): on the exact member W = x^2/2, P = r^2/2 (w = W'(P) = r^2/2), S = lam r^3/6 (S_r = lam w), EL_P(R-A) equals exactly -[lam (r^2 w)' + r^2 w]  :: EL_P = r**3*(-4*lam - r)/2, residual target = r**3*(-4*lam - r)/2
+  I6  residual with constant w: r*w0*(2*lam + r)
+[PASS] I6b the residual is not an identity of the class: with constant w != 0 it is w (2 lam r + r^2), nonzero at every r > 0  :: value at lam=w0=r=1: 3
+[PASS] I6c sign: R-A with w > 0 gives (r^2 S_r)' = -r^2 w < 0, hence S_r < 0 for r > 0 at a regular centre, the opposite sign to the record's S_r = +a0 w > 0
+      rho' from constraint + lock = -R*mu**2*p/(a0*(p - 1))
+      bridge hforce              = -R*a0*mu**2*p/(K*(p - 1))
+[FAIL] I7  bridge hforce: with K = a0^2, EL_P's constraint composed with the derivative of the rho-lock (QW4 B3) gives rho' = (mu^2 R a0/K) p/(1 - |p|) exactly  :: residual R*mu**2*p*(-K + a0**2)/(K*a0*(p - 1))
+[PASS] I7b without the constant the mismatch is exactly the factor K/a0^2 = 1/c_S (the reciprocal clock normalization)  :: ratio K/a0**2
+------------------------------------------------------------------------------
+exact witnesses (non-vacuity)
+[PASS] W1 witness: W = x^2/2, P = r^2/2, S = r^2/2, K = a0 = 1 make EL_P identically 0 and the force law S_r = (K/a0) W'(pi) hold identically (pi = P_r = r, W'(pi) = r, S_r = r)  :: EL_P 0, Phi_P 0
+[PASS] W2 counter-witness (R-A): with W' = 1 and the local force law S_r = 1 the residual is 2 r + r^2, nonzero at every r > 0, so R-A carries NO local force law  :: residual r*(r + 2) at r = 1: 3
+[PASS] W3 witness (signed law, exact): M = 4 pi, G = 1/(4 pi), K = a0 = R = x = 1, u = 24/25, p = 3/5 give Q - C = 1728/3125 = p x^2 u^2 with x^2 = R^2 a0/(G M) = 1  :: 1728/3125 vs 1728/3125
+------------------------------------------------------------------------------
+checks passed: 17/18
+FAILED CHECKS: I7  bridge hforce: with K = a0^2, EL_P's constraint composed with the derivative of the rho-lock (QW4 B3) gives rho' = (mu^2 R a0/K) p/(1 - |p|) exactly
+QW5_P_ELIM SYMBOLIC MUTATION CAUGHT (constant)
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

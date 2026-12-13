@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+# QW5_GATE_PATHS derived numbers: every ratio quoted in REPORT.md, printed from its two record
+# numbers. No network, no stored result. Run: python3 -B gate_paths_numbers.py
+# qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled;
+# adopts nothing; changes no gate word.
+TERM = ("qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; "
+        "adopts nothing; changes no gate word.")
+
+
+def p(label, a, b, unit=""):
+    print("%-58s %-14s / %-14s = %10.4f %s" % (label, ("%.6g" % a), ("%.6g" % b), a / b, unit))
+
+
+print("DERIVED RATIOS (numerator / denominator, printed by this script)")
+print("")
+print("-- G10c central mass vs the carrier (QW5_MEMBER_VS_LENS, core/RESULT.md)")
+p("Chabrier 60.5 / member 1.10 (can)", 60.5, 1.10, "x short")
+p("Chabrier 60.5 / member 1.14 (alt)", 60.5, 1.14, "x short")
+p("Salpeter 31.0 / member 0.62 (can)", 31.0, 0.62, "x short")
+p("Salpeter 31.0 / member 0.65 (alt)", 31.0, 0.65, "x short")
+p("Chabrier 60.5 / f=1 ceiling 41.89 (can)", 60.5, 41.89, "x short")
+p("Chabrier 60.5 / f=1 ceiling 42.27 (alt)", 60.5, 42.27, "x short")
+p("Salpeter 31.0 / f=1 ceiling 30.19 (can)", 31.0, 30.19, "x short")
+p("Salpeter 31.0 / f=1 ceiling 30.54 (alt)", 31.0, 30.54, "x short")
+p("aperture bound 81/161", 81.0, 161.0, "of the Chabrier median")
+p("C needed at R_E: 0.605/(1-0.605)", 0.605, 0.395, "M_b")
+print("")
+print("-- G11a added mass vs the supply accounting (LENSING.md section 3)")
+p("required 0.836789 / ceiling 0.78004 (z=0.3, can)", 0.836789, 0.78004, "x over")
+p("required 0.787286 / ceiling 0.52262 (z=0, can)", 0.787286, 0.52262, "x over")
+print("")
+print("-- G0b delivery (QW4_G0B_FLUX, QW5_G0B_PHASE, QW5_FORMATION_NORM)")
+p("1 / D_3 0.08570 (can)", 1.0, 0.08570, "x short")
+p("1 / D_3 0.07770 (alt)", 1.0, 0.07770, "x short")
+p("1 / D_bar 0.025495 (can)", 1.0, 0.025495, "x short")
+p("1 / D_bar 0.023443 (alt)", 1.0, 0.023443, "x short")
+p("1 / A5 0.603236 (can)", 1.0, 0.603236, "x short")
+p("1 / A5 0.546476 (alt)", 1.0, 0.546476, "x short")
+print("")
+print("-- G2 boost and the G6 floor (CQ2, D10, RGT2)")
+p("band edge 0.1614 / gamma_v-1 8.1e-6 (can)", 0.1614, 8.1e-6, "x")
+p("band edge 0.1917 / gamma_v-1 8.1e-6 (alt)", 0.1917, 8.1e-6, "x")
+p("G6 floor 21.7 pc in AU / filter 6.978 kAU", 21.7 * 206264.8, 6978.0, "x")
+print("")
+print("-- G1 margin (AX1)")
+p("line 5.2e-27 / measured 1.9e-34", 5.2e-27, 1.9e-34, "x margin")
+print("")
+print("-- G13a and G11a (ZN4, FBR1)")
+p("line 2 / Z 4.408 (can, h=0.672)", 2.0, 4.408, "of the line")
+p("line 2 / Z 4.407 (alt, h=0.672)", 2.0, 4.407, "of the line")
+print("fraction of the Z gap to close, can: %.3f" % (1.0 - 2.0 / 4.408))
+print("fraction of the Z gap to close, alt: %.3f" % (1.0 - 2.0 / 4.407))
+print("2 sigma equivalent in dex, can: %.4f (0.142 * 2/6.2)" % (0.142 * 2.0 / 6.2))
+print("2 sigma equivalent in dex, alt: %.4f (0.139 * 2/6.0)" % (0.139 * 2.0 / 6.0))
+print("")
+print("-- G11c and G15 arithmetical checks")
+p("A offset 0.129 / sigma 0.206 (can)", 0.129, 0.206, "sigma")
+p("A offset 0.035 / sigma 0.187 (alt)", 0.035, 0.187, "sigma")
+p("anchor-gamma 0.0239 / sigma_b 0.0629 (can)", 1.1614 - 1.1375, 0.0629, "sigma_b")
+p("anchor-gamma 0.0342 / sigma_b 0.0572 (alt)", 1.1917 - 1.1575, 0.0572, "sigma_b")
+print("")
+print(TERM)

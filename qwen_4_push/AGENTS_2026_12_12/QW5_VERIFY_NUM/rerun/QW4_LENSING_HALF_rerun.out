@@ -1,0 +1,433 @@
+===== qw4_lensing_MUTATE.log
+QW4_LENSING_HALF -- MUTATE twins and controls (frozen K5-K8).
+
+Each twin alters one ingredient of the frozen lensing map and is run through the SAME criteria as
+the main run.  A twin must FAIL on content (no crash, a measured number against the frozen
+threshold); the matched controls must PASS.  A twin that passes is a criteria error -> DEPARTURES.md.
+
+  M1a  global Lambda -> -Lambda (both sides): CONTROL.  Every Lambda-odd piece flips; the contrast
+       (kappa_exc, DeltaSigma_exc) is invariant.
+  M1b  MISMATCHED Lambda (lens +Lambda, background -Lambda): TWIN.  Predicted kappa_exc = -Lambda L/3.
+  M2   the background term dropped (psi_exc = psi_lens - 0): TWIN.  Breaks the Lambda-only control.
+  M3a  "Lambda r/4 is a lens acceleration": M_spur = Lambda R^3/(4G).  TWIN.
+  M3b  "the kappa_Lambda offset is a lens surface density": uniform Sigma; ESD = 0.  TWIN.
+  M3c  "Phi' alone is the lensing gradient" (slip dropped): kappa shift +Lambda L/2.  TWIN.
+  M4   unfitted c (c_lens != c_bg) vs matched c (CONTROL): a point lensing mass (c_l-c_b)/(2G).
+
+Run: /usr/bin/python3 qw4_lensing_MUTATE.py > qw4_lensing_MUTATE.out
+
+============================================================================================================
+[setup] H1-H9; same constants, geometry and profiles as the main run
+  canonical Lambda_nd=5.452135e-53 m^-2  rho_Lambda=5.842678e-27 kg/m^3  D_eff=0.7878 Gpc  L=3.4057 Gpc
+  alt       Lambda_nd=7.962801e-53 m^-2  rho_Lambda=8.533185e-27 kg/m^3  D_eff=0.7878 Gpc  L=3.4057 Gpc
+
+============================================================================================================
+[M1a] CONTROL: global Lambda -> -Lambda on BOTH sides (frozen 'stated way': every Lambda-odd
+      piece flips sign; the contrast does not)
+============================================================================================================
+  canonical kappa_bg(+L)=-2.321500e-02  kappa_bg(-L)=2.321500e-02  ratio=-1.000000
+            kappa_exc(+L)=1.388e-17  kappa_exc(-L)=-1.388e-17  rel. difference vs |kappa_bg| = 1.20e-15
+            ESD contrast(+L)=6.518e-04  ESD contrast(-L)=6.518e-04  rel. invariance = 0.00e+00
+            Lambda-odd slope dpsi'/dLambda = 0.250000 r (at +Lambda) and -0.250000 r (at -Lambda)
+  M1a_global_flip_canonical                      PASS   {'rel_kappa': '1.1956e-15', 'rel_esd': '0.0000e+00', 'odd_at_plus': '2.5000e-01', 'odd_at_minus': '-2.5000e-01', 'passed': True}
+  alt       kappa_bg(+L)=-3.390533e-02  kappa_bg(-L)=3.390533e-02  ratio=-1.000000
+            kappa_exc(+L)=-6.939e-18  kappa_exc(-L)=6.939e-18  rel. difference vs |kappa_bg| = 4.09e-16
+            ESD contrast(+L)=6.518e-04  ESD contrast(-L)=6.518e-04  rel. invariance = 0.00e+00
+            Lambda-odd slope dpsi'/dLambda = 0.250000 r (at +Lambda) and -0.250000 r (at -Lambda)
+  M1a_global_flip_alt                            PASS   {'rel_kappa': '4.0931e-16', 'rel_esd': '0.0000e+00', 'odd_at_plus': '2.5000e-01', 'odd_at_minus': '-2.5000e-01', 'passed': True}
+
+============================================================================================================
+[M1b] TWIN: mismatched Lambda (lens at +Lambda, background at -Lambda).  Predicted
+      kappa_exc = -Lambda L/3 ; the frozen K3 threshold |kappa_exc| <= 1e-12 |kappa_bg| must FAIL.
+============================================================================================================
+  canonical kappa_exc = -4.6430001468e-02 ; predicted -Lambda_nd D_eff L/3 = -4.6430001468e-02 ; ratio = 1.000000000000
+            threshold = 2.322e-14 ; FAILS = True ; caught (and equals the prediction) = True
+  M1b_mismatched_flip_canonical                  CAUGHT    {'measured': '-4.6430e-02', 'predicted': '-4.6430e-02', 'threshold': '2.3215e-14', 'agreement': '2.1871e-14', 'caught': True}
+  alt       kappa_exc = -6.7810657268e-02 ; predicted -Lambda_nd D_eff L/3 = -6.7810657268e-02 ; ratio = 1.000000000000
+            threshold = 3.391e-14 ; FAILS = True ; caught (and equals the prediction) = True
+  M1b_mismatched_flip_alt                        CAUGHT    {'measured': '-6.7811e-02', 'predicted': '-6.7811e-02', 'threshold': '3.3905e-14', 'agreement': '2.1094e-14', 'caught': True}
+
+============================================================================================================
+[M2] TWIN: background term dropped (psi_exc = psi_lens - 0).  The Lambda-only control must break:
+     measured kappa_exc = kappa_bg = -Lambda L/6 != 0, threshold |kappa_exc| <= 1e-12|kappa_bg|.
+============================================================================================================
+  canonical kappa_exc = -2.3215000734e-02 ; kappa_bg = -2.3215000734e-02 ; threshold = 2.322e-14 ; measured/threshold = 1.000e+12
+            the ESD route is BLIND here: a uniform Sigma has DeltaSigma = 0 identically (K3);
+            the kappa route is the one that breaks.  This is a finding, not a twin success.
+  M2_background_dropped_canonical                CAUGHT    {'measured': '-2.3215e-02', 'threshold': '2.3215e-14', 'measured_over_threshold': '1.0000e+12', 'caught': True}
+  alt       kappa_exc = -3.3905328634e-02 ; kappa_bg = -3.3905328634e-02 ; threshold = 3.391e-14 ; measured/threshold = 1.000e+12
+            the ESD route is BLIND here: a uniform Sigma has DeltaSigma = 0 identically (K3);
+            the kappa route is the one that breaks.  This is a finding, not a twin success.
+  M2_background_dropped_alt                      CAUGHT    {'measured': '-3.3905e-02', 'threshold': '3.3905e-14', 'measured_over_threshold': '1.0000e+12', 'caught': True}
+
+============================================================================================================
+[M3a] TWIN (planted misreading): 'Lambda r/4 is a lens acceleration', M_spur(R) = Lambda R^3/(4G).
+      Criteria: (i) M_spur(M_b=0) = 0 ; (ii) M proportional to M_b (dM/dM_b != 0).  Both must FAIL.
+============================================================================================================
+  canonical M_spur(100 kpc) = 5.392907e+38 kg = 2.7114e+08 Msun (no lens!) ; M_spur(1 Mpc) = 2.7114e+11 Msun
+            criterion (i): |M_spur(M_b=0)| <= 0 -> measured 5.3929e+38 kg ; criterion (ii): dM/dM_b != 0 -> measured 0
+  M3a_term_as_acceleration_canonical             CAUGHT    {'M_spur_100kpc_kg': '5.3929e+38', 'M_spur_100kpc_Msun': '2.7114e+08', 'M_spur_1Mpc_Msun': '2.7114e+11', 'dM_dMb': '0.0000e+00', 'threshold_i': '0.0000e+00', 'threshold_ii': '0.0000e+00', 'caught': True}
+  alt       M_spur(100 kpc) = 7.876298e+38 kg = 3.9599e+08 Msun (no lens!) ; M_spur(1 Mpc) = 3.9599e+11 Msun
+            criterion (i): |M_spur(M_b=0)| <= 0 -> measured 7.8763e+38 kg ; criterion (ii): dM/dM_b != 0 -> measured 0
+  M3a_term_as_acceleration_alt                   CAUGHT    {'M_spur_100kpc_kg': '7.8763e+38', 'M_spur_100kpc_Msun': '3.9599e+08', 'M_spur_1Mpc_Msun': '3.9599e+11', 'dM_dMb': '0.0000e+00', 'threshold_i': '0.0000e+00', 'threshold_ii': '0.0000e+00', 'caught': True}
+
+============================================================================================================
+[M3b] TWIN: 'the kappa_Lambda offset is a lens surface density', Sigma_spur = -Lambda L/(24 pi G),
+      uniform.  Criterion: a lens mass must produce a nonzero ESD.  Must FAIL.
+============================================================================================================
+  canonical Sigma_spur = -1.138622e-18 kg/m^2 (uniform) ; its DeltaSigma = 0.0 ; ratio = 0.0
+            a claimed lens mass with zero shear is not a lens mass: criterion |DeltaSigma/Sigma| > 1e-12 FAILS
+  M3b_kappa_offset_as_sigma_canonical            CAUGHT    {'Sigma_spur': '-1.1386e-18', 'DeltaSigma_spur': '0.0000e+00', 'ratio': '0.0000e+00', 'threshold': '1.0000e-12', 'caught': True}
+  alt       Sigma_spur = -1.662949e-18 kg/m^2 (uniform) ; its DeltaSigma = 0.0 ; ratio = 0.0
+            a claimed lens mass with zero shear is not a lens mass: criterion |DeltaSigma/Sigma| > 1e-12 FAILS
+  M3b_kappa_offset_as_sigma_alt                  CAUGHT    {'Sigma_spur': '-1.6629e-18', 'DeltaSigma_spur': '0.0000e+00', 'ratio': '0.0000e+00', 'threshold': '1.0000e-12', 'caught': True}
+
+============================================================================================================
+[M3c] TWIN: 'Phi' alone is the lensing gradient' (slip dropped: psi = Phi instead of Phi + Lambda r^2/8).
+      The kappa shift is +Lambda_nd L/2 (predicted); criterion |shift| <= 1e-12|kappa_bg| must FAIL.
+============================================================================================================
+  canonical kappa(psi=Phi) - kappa(half-sum) = -6.9645002202e-02 ; predicted -Lambda_nd D L/2 = -6.9645002202e-02 ; ratio = 1.000000000000
+            threshold = 2.322e-14 -> FAILS = True ; the ESD route is blind (uniform shift), the kappa route is not
+  M3c_phi_alone_canonical                        CAUGHT    {'shift': '-6.9645e-02', 'predicted': '-6.9645e-02', 'threshold': '2.3215e-14', 'caught': True}
+  alt       kappa(psi=Phi) - kappa(half-sum) = -1.0171598590e-01 ; predicted -Lambda_nd D L/2 = -1.0171598590e-01 ; ratio = 1.000000000000
+            threshold = 3.391e-14 -> FAILS = True ; the ESD route is blind (uniform shift), the kappa route is not
+  M3c_phi_alone_alt                              CAUGHT    {'shift': '-1.0172e-01', 'predicted': '-1.0172e-01', 'threshold': '3.3905e-14', 'caught': True}
+
+============================================================================================================
+[M4] c slip: Psi - Phi = Lambda r^2/4 - c/r  =>  psi = Phi + Lambda r^2/8 - c/(2r), a pure 1/r term,
+     i.e. by linearity a POINT lensing mass c/(2G) (SLP1 fixes c = 0, first order, scoped).
+     TWIN: c_lens != c_bg.  Criterion: the inferred lensing mass independent of c  -> must FAIL.
+     CONTROL: c_lens = c_bg = 1 m  -> must PASS.
+============================================================================================================
+  canonical c_lens=1.0 m, c_bg=0.0 m, M_b=0 : inferred lensing mass = 7.491759e+09 kg ; predicted (c_l-c_b)/(2G) = 7.491759e+09 kg
+            as a fraction of a 1e11 Msun lens: 3.767e-32 (structurally undetermined, numerically tiny)
+  M4_unfitted_c_canonical                        CAUGHT    {'measured': '7.4918e+09', 'predicted': '7.4918e+09', 'threshold': '0.0000e+00', 'fraction_of_1e11Msun': '3.7666e-32', 'caught': True}
+  M4_matched_c_canonical                         PASS   {'measured': '0.0000e+00', 'threshold': '1.0000e-12', 'note': 'matched c cancels exactly in the contrast (c_l - c_b = 0)', 'passed': True}
+  alt       c_lens=1.0 m, c_bg=0.0 m, M_b=0 : inferred lensing mass = 7.491759e+09 kg ; predicted (c_l-c_b)/(2G) = 7.491759e+09 kg
+            as a fraction of a 1e11 Msun lens: 3.767e-32 (structurally undetermined, numerically tiny)
+  M4_unfitted_c_alt                              CAUGHT    {'measured': '7.4918e+09', 'predicted': '7.4918e+09', 'threshold': '0.0000e+00', 'fraction_of_1e11Msun': '3.7666e-32', 'caught': True}
+  M4_matched_c_alt                               PASS   {'measured': '0.0000e+00', 'threshold': '1.0000e-12', 'note': 'matched c cancels exactly in the contrast (c_l - c_b = 0)', 'passed': True}
+
+============================================================================================================
+SUMMARY
+  twins: 12, caught: 12 ; controls: 4, passed 4
+wrote qw4_lensing_MUTATE.json
+
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+
+===== qw4_lensing_merge.log
+wrote QW4_LENSING_HALF_results.json
+checks: 29, passed 27, failed: ['K4_KA2_raw_alt', 'K4_KA2_raw_canonical']
+twins: 12 caught 12 ; controls: 4 passed 4
+CANCELLATION PROVED claimed: True
+
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+
+===== qw4_lensing_num.log
+QW4_LENSING_HALF -- numeric part: ray-geometry known answers (K2), the Lambda-only control (K3),
+the record's weak-lensing limit at Lambda -> 0 (K4), and the reported digits (K9 + misreading sizes).
+
+Units: potentials in the record's dimensionless form (psi = Phi_SI/c^2); Lambda is held in both
+conventions, Lambda_t = 16 pi a0^2/c^2 [1/s^2] and Lambda_nd = Lambda_t/c^2 [1/m^2], and the one
+used in each formula is named.  Sigmund [kg/m^2], DeltaSigma [kg/m^2], 4G DeltaSigma [m/s^2].
+
+Every number is printed with its hypothesis set (H1-H9, FROZEN_CRITERIA.md) and its source.
+No network; record constants only (SRH1R).  Run: /usr/bin/python3 qw4_lensing_num.py > qw4_lensing_num.out
+
+============================================================================================================
+[constants] H8, each footing separately (never pooled)
+============================================================================================================
+  canonical a0=9.3603e-11 m/s^2  Lambda_t=4.900134e-36 s^-2  Lambda_nd=5.452135e-53 m^-2  rho_Lambda=5.842678e-27 kg/m^3
+            r_M(1e11)=3.7659e+20 m = 12.204 kpc ; Lambda_nd r_M^2=7.732e-12 (O(eps)-small) ; Lambda_t R^3/(3GM) at r_M=6.571e-06
+  alt       a0=1.1312e-10 m/s^2  Lambda_t=7.156608e-36 s^-2  Lambda_nd=7.962801e-53 m^-2  rho_Lambda=8.533185e-27 kg/m^3
+            r_M(1e11)=3.4256e+20 m = 11.102 kpc ; Lambda_nd r_M^2=9.344e-12 (O(eps)-small) ; Lambda_t R^3/(3GM) at r_M=7.224e-06
+  geometry (record cosmology, H9 constants): z_l=0.30 z_s=1.00  D_l=1.2375 Gpc  D_s=3.4057 Gpc
+            D_ls=2.1682 Gpc  D_eff=0.7878 Gpc  L=chi(z_s)=3.4057 Gpc
+
+============================================================================================================
+[K2] ray geometry against known answers (H1-H7)
+============================================================================================================
+
+K2a point mass: reduced deflection alpha_red(R) = 4 G M (D_ls/D_s)/(c^2 R), record geometry
+   u=10    R=3.7659e+21 m  alpha_num=9.9877070328e-08  alpha_ana=9.9877070328e-08  rel=1.04e-13
+   u=30    R=1.1298e+22 m  alpha_num=3.3292356776e-08  alpha_ana=3.3292356776e-08  rel=1.04e-13
+   u=100   R=3.7659e+22 m  alpha_num=9.9877070328e-09  alpha_ana=9.9877070328e-09  rel=1.04e-13
+  K2a_point_deflection                 measured = 1.041389e-13         <= 1.000000e-10 -> PASS
+
+K2b Plummer sphere M=1e11 Msun, s=10 kpc, D=1 Gpc: kappa from lap_perp psi vs 4 pi G D Sigma/c^2
+   R/s=0.5   kappa_num=1.2253660522e-01  kappa_ana=1.2253660522e-01  rel=7.82e-13
+   R/s=1.0   kappa_num=4.7865861415e-02  kappa_ana=4.7865861416e-02  rel=2.02e-12
+   R/s=2.0   kappa_num=7.6585378264e-03  kappa_ana=7.6585378265e-03  rel=1.26e-11
+   R/s=5.0   kappa_num=2.8322994911e-04  kappa_ana=2.8322994920e-04  rel=3.38e-10
+  K2b_kappa_equals_projection          measured = 3.379366e-10         <= 1.000000e-09 -> PASS
+
+K2c Plummer DeltaSigma = M R^2/(pi (R^2+s^2)^2)  (H7; core point baryon set to 0)
+   R/s=0.5   DeltaSigma_num=1.0638918747e-01  closed=1.0638918747e-01  rel=1.16e-13
+   R/s=1.0   DeltaSigma_num=1.6623310543e-01  closed=1.6623310543e-01  rel=4.70e-14
+   R/s=2.0   DeltaSigma_num=1.0638918747e-01  closed=1.0638918747e-01  rel=1.39e-14
+   R/s=5.0   DeltaSigma_num=2.4590696069e-02  closed=2.4590696069e-02  rel=2.00e-15
+  K2c_ESD_closed_form                  measured = 1.155742e-13         <= 1.000000e-10 -> PASS
+
+K2d gamma_t = DeltaSigma/Sigma_crit = Sigma_bar/Sigma_crit - kappa
+   R/s=1.0   gamma_t(ESD)=4.786586e-02  Sigma_bar/S_crit-kappa=4.786586e-02  rel=2.02e-12
+   R/s=2.0   gamma_t(ESD)=3.063415e-02  Sigma_bar/S_crit-kappa=3.063415e-02  rel=3.15e-12
+  K2d_gamma_identity                   measured = 3.150480e-12         <= 1.000000e-10 -> PASS
+
+============================================================================================================
+[K3] control C1: a Lambda-only universe must give zero CONTRAST lensing (task control (1))
+============================================================================================================
+
+  footing canonical:
+   kappa_bg = -D_eff Lambda_nd L/(6) analytic = -2.321500073385e-02 ; quadrature = -2.321500073384e-02 (rel 2.15e-14)
+   kappa_lens(M_b=0) = Phi_bg piece + slip piece = -2.321500073384e-02
+   kappa_exc = 1.388e-17 ; threshold 2.322e-14
+   kappa_bg at 2L = -4.643000146769e-02 ; ratio = 2.0000000000 (absolute value scales with L)
+   ESD of the uniform column: Sigma = rho_Lambda L = 6.140056e-01 kg/m^2 ; Sigma_bar = Sigma ; DeltaSigma = 0 identically
+  K3_kappa_exc_canonical               measured = 1.387779e-17         <= 2.321500e-14 -> PASS
+  K3_ESD_uniform_canonical             measured = 0.000000e+00         <= 4.280000e-14 -> PASS
+  K3_kappa_bg_scales_L_canonical       measured = 2.000000e+00         |ratio-2|<= 2.000000e+00 -> PASS
+   ESD contrast test: DeltaSigma(Lambda + Plummer) - DeltaSigma(Lambda) = 6.5183062613e-04 ; DeltaSigma(Plummer, Lambda=0) = 6.5183062613e-04 ; rel = 1.47e-14
+  K3_ESD_contrast_canonical            measured = 1.465494e-14         <= 1.000000e-12 -> PASS
+
+  footing alt:
+   kappa_bg = -D_eff Lambda_nd L/(6) analytic = -3.390532863393e-02 ; quadrature = -3.390532863392e-02 (rel 2.13e-14)
+   kappa_lens(M_b=0) = Phi_bg piece + slip piece = -3.390532863392e-02
+   kappa_exc = -6.939e-18 ; threshold 3.391e-14
+   kappa_bg at 2L = -6.781065726785e-02 ; ratio = 2.0000000000 (absolute value scales with L)
+   ESD of the uniform column: Sigma = rho_Lambda L = 8.967504e-01 kg/m^2 ; Sigma_bar = Sigma ; DeltaSigma = 0 identically
+  K3_kappa_exc_alt                     measured = 6.938894e-18         <= 3.390533e-14 -> PASS
+  K3_ESD_uniform_alt                   measured = 0.000000e+00         <= 4.280000e-14 -> PASS
+  K3_kappa_bg_scales_L_alt             measured = 2.000000e+00         |ratio-2|<= 2.000000e+00 -> PASS
+   ESD contrast test: DeltaSigma(Lambda + Plummer) - DeltaSigma(Lambda) = 6.5183062613e-04 ; DeltaSigma(Plummer, Lambda=0) = 6.5183062613e-04 ; rel = 1.47e-14
+  K3_ESD_contrast_alt                  measured = 1.465494e-14         <= 1.000000e-12 -> PASS
+
+  canonical split of kappa_bg: Phi_bg alone = -4.643000e-02 ; slip Lambda r^2/8 alone = 6.964500e-02 ; sum = -2.321500e-02
+  exact isotropic de Sitter (H4) is an Einstein space, R_mu_nu = (R/4) g_mu_nu; for a null k,
+  R_mu_nu k^mu k^nu = 0: the exact background has ZERO Ricci focusing.  The static-chart linearised
+  value -Lambda L/6 above is an extrapolation artifact; both routes give 0 in the CONTRAST.
+
+============================================================================================================
+[K4] control C2: the record's weak-lensing limit at Lambda -> 0 (task control (3))
+============================================================================================================
+
+K4(i) Lambda = 0 => the slip is 0 (c = 0) and psi = Phi exactly (K1a at Lambda = 0; TPS1's own
+      statement: 'with c = 0 and Lam = 0 the potentials are equal, which is what lensing in the
+      record assumes').
+   KA1 point mass R=30   kpc  DeltaSigma=7.38813802e-02  M/(piR^2)=7.38813802e-02  rel=0.00e+00
+   KA1 point mass R=100  kpc  DeltaSigma=6.64932422e-03  M/(piR^2)=6.64932422e-03  rel=0.00e+00
+   KA1 point mass R=300  kpc  DeltaSigma=7.38813802e-04  M/(piR^2)=7.38813802e-04  rel=0.00e+00
+  K4_KA1_point_mass                    measured = 0.000000e+00         <= 1.000000e-06 -> PASS
+
+K4(ii) KA2: the record's law halo M(<r)=M_b(sqrt(1/4+x^2)-1/2), untruncated;
+       4 G DeltaSigma R / sqrt(G M_b a0) = 1 (SRH1R's frozen 1e-3 on 30 <= R/r_M <= 1000)
+   canonical u=30     4G DeltaSigma R/sqrt(GM a0) = 1.02142897 ; raw rel=2.14e-02 ; after (2/pi)/u rel=2.08e-04
+   canonical u=100    4G DeltaSigma R/sqrt(GM a0) = 1.00638495 ; raw rel=6.38e-03 ; after (2/pi)/u rel=1.87e-05
+   canonical u=300    4G DeltaSigma R/sqrt(GM a0) = 1.00212415 ; raw rel=2.12e-03 ; after (2/pi)/u rel=2.08e-06
+   canonical u=1000   4G DeltaSigma R/sqrt(GM a0) = 1.00063681 ; raw rel=6.37e-04 ; after (2/pi)/u rel=1.87e-07
+  K4_KA2_raw_canonical                 measured = 2.142897e-02         <= 1.000000e-03 -> FAIL
+  K4_KA2_after_next_term_canonical     measured = 2.083153e-04         <= 1.000000e-03 -> PASS
+   alt       u=30     4G DeltaSigma R/sqrt(GM a0) = 1.02142897 ; raw rel=2.14e-02 ; after (2/pi)/u rel=2.08e-04
+   alt       u=100    4G DeltaSigma R/sqrt(GM a0) = 1.00638495 ; raw rel=6.38e-03 ; after (2/pi)/u rel=1.87e-05
+   alt       u=300    4G DeltaSigma R/sqrt(GM a0) = 1.00212415 ; raw rel=2.12e-03 ; after (2/pi)/u rel=2.08e-06
+   alt       u=1000   4G DeltaSigma R/sqrt(GM a0) = 1.00063681 ; raw rel=6.37e-04 ; after (2/pi)/u rel=1.87e-07
+  K4_KA2_raw_alt                       measured = 2.142897e-02         <= 1.000000e-03 -> FAIL
+  K4_KA2_after_next_term_alt           measured = 2.083153e-04         <= 1.000000e-03 -> PASS
+
+K4(iii) KA3 far field: law halo truncated at 100 r_M; beyond the edge DeltaSigma pi R^2/M_tot = 1
+   canonical u=150    DeltaSigma pi R^2/[(1+X)M_b] = 1.0000000000  rel=0.00e+00  (X=99.501250)
+   canonical u=300    DeltaSigma pi R^2/[(1+X)M_b] = 1.0000000000  rel=0.00e+00  (X=99.501250)
+  K4_KA3_far_field_canonical           measured = 0.000000e+00         <= 1.000000e-06 -> PASS
+   alt       u=150    DeltaSigma pi R^2/[(1+X)M_b] = 1.0000000000  rel=1.11e-16  (X=99.501250)
+   alt       u=300    DeltaSigma pi R^2/[(1+X)M_b] = 1.0000000000  rel=1.11e-16  (X=99.501250)
+  K4_KA3_far_field_alt                 measured = 1.110223e-16         <= 1.000000e-06 -> PASS
+
+K4(v) the record's Lambda=0 weak-lensing numbers (law halo + central point baryon), both footings
+   canonical R=30    kpc  4G DeltaSigma=4.910690e-11 m/s^2  DeltaSigma=88058024.422708 Msun/kpc^2
+   canonical R=100   kpc  4G DeltaSigma=1.234298e-11 m/s^2  DeltaSigma=22133319.430779 Msun/kpc^2
+   canonical R=300   kpc  4G DeltaSigma=3.907653e-12 m/s^2  DeltaSigma=7007166.980800 Msun/kpc^2
+   alt       R=30    kpc  4G DeltaSigma=5.278582e-11 m/s^2  DeltaSigma=94655025.165967 Msun/kpc^2
+   alt       R=100   kpc  4G DeltaSigma=1.347472e-11 m/s^2  DeltaSigma=24162736.098572 Msun/kpc^2
+   alt       R=300   kpc  4G DeltaSigma=4.285750e-12 m/s^2  DeltaSigma=7685165.238065 Msun/kpc^2
+
+============================================================================================================
+[K9] reported diagnostic (no pass/fail): the O(eps^2) Lambda truncation of the lens's own phantom
+============================================================================================================
+  canonical r_Lambda=(3GM/Lambda_t)^(1/3) = 2.0105e+22 m = 0.6516 Mpc
+     at 30    kpc : sqrt(1 - Lambda_t r^3/(3GM)) = 0.99995119  (1 - 4.881e-05)
+     at 100   kpc : sqrt(1 - Lambda_t r^3/(3GM)) = 0.99819079  (1 - 1.809e-03)
+     at 300   kpc : sqrt(1 - Lambda_t r^3/(3GM)) = 0.94994254  (1 - 5.006e-02)
+     at 1000  kpc : sqrt(1 - Lambda_t r^3/(3GM)) = 0.00000000  (1 - 1.000e+00)
+     scheme check (OPEN: common weak ordering): with TPS1's a0 -> eps a scaling the lambda-only
+     background fails its own N equation by 4 Lambda_nd r/(9 a0_nd): 7.179e-05 at 100 kpc, 7.179e-04 at 1 Mpc
+  alt       r_Lambda=(3GM/Lambda_t)^(1/3) = 1.7721e+22 m = 0.5743 Mpc
+     at 30    kpc : sqrt(1 - Lambda_t r^3/(3GM)) = 0.99992872  (1 - 7.128e-05)
+     at 100   kpc : sqrt(1 - Lambda_t r^3/(3GM)) = 0.99735655  (1 - 2.643e-03)
+     at 300   kpc : sqrt(1 - Lambda_t r^3/(3GM)) = 0.92598195  (1 - 7.402e-02)
+     at 1000  kpc : sqrt(1 - Lambda_t r^3/(3GM)) = 0.00000000  (1 - 1.000e+00)
+     scheme check (OPEN: common weak ordering): with TPS1's a0 -> eps a scaling the lambda-only
+     background fails its own N equation by 4 Lambda_nd r/(9 a0_nd): 8.676e-05 at 100 kpc, 8.676e-04 at 1 Mpc
+
+============================================================================================================
+[misreading sizes] the numbers behind K7 (task control (2): the term alone is not lens mass)
+============================================================================================================
+  canonical M_spur(R)=Lambda R^3/(4G): 2.7114e+08 Msun at 100 kpc ; 2.7114e+11 Msun at 1 Mpc (M_b = 1e11 Msun)
+            kappa_bg = -2.3215e-02 ; kappa_lens(100 kpc) = 9.6983e-03 ; |kappa_bg/kappa_lens| = 2.3937
+            uniform Sigma_spur = -Lambda_nd L/(24 pi G) = -1.1386e-18 kg/m^2 ; its DeltaSigma = 0 exactly
+  alt       M_spur(R)=Lambda R^3/(4G): 3.9599e+08 Msun at 100 kpc ; 3.9599e+11 Msun at 1 Mpc (M_b = 1e11 Msun)
+            kappa_bg = -3.3905e-02 ; kappa_lens(100 kpc) = 1.0663e-02 ; |kappa_bg/kappa_lens| = 3.1796
+            uniform Sigma_spur = -Lambda_nd L/(24 pi G) = -1.6629e-18 kg/m^2 ; its DeltaSigma = 0 exactly
+
+wrote qw4_lensing_num.json
+
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+
+===== qw4_lensing_sym.log
+QW4_LENSING_HALF -- symbolic part: the ray geometry, the half-sum Phi' + Lambda r/4, and the
+same-Lambda background subtraction, on the record's SRA1/TPS1 static spherical chart.
+
+Hypothesis set (printed with every number; frozen in FROZEN_CRITERIA.md H1-H9):
+  H1 chart   ds^2 = -N^2 dt^2 + B^2 (dr^2 + r^2 dOmega^2), r > 0, N,B smooth > 0; areal radius rB.
+  H2 weak    N = 1 + eps Phi, B = 1 - eps Psi, Lambda -> eps Lambda, first order in eps only.
+  H3 slip    Psi' - Phi' = Lambda r/2 + c/r^2 (TPS1 slip_value); c = 0 (SLP1 radial_fixes_c, scope).
+  H4 bg      the record's first-order Lambda-only solution Phi_bg = -Lambda r^2/6, Psi_bg = +Lambda r^2/12,
+             i.e. the eps-expansion of the exact isotropic de Sitter of H1's chart (checked in K1c).
+  H5 lensing thin lens, small angles, straight rays; localized excess; D_eff = D_l D_ls / D_s.
+  H6 kappa   psi_lens = 2 D_eff Int psi dl, alpha = grad psi_lens, kappa = (1/2) lap psi_lens.
+  H7 ESD     Sigma = Int (rho_l - rho_bg) dl, Sigma_bar = M_2D/(pi R^2), DeltaSigma = Sigma_bar - Sigma.
+
+K1a...K1d are the symbolic identities of the frozen criteria.  Nothing here is fitted; kappa = 1/2,
+5.41 and L* are not used.  No network.  Run: /usr/bin/python3 qw4_lensing_sym.py > qw4_lensing_sym.out
+
+====================================================================================================
+H1/H2: chart and weak order as frozen; H3 slip family Psi = Phi + sigma Lambda r^2 - c/r
+       (sigma = 1/4 reproduces TPS1's Psi' - Phi' = Lambda r/2; c = 0 is SLP1's scoped fixing)
+====================================================================================================
+
+[K1a] psi = (Phi+Psi)/2 = Lambda*r**2*sigma/2 - c/(2*r) + Phi(r)
+      psi' = Lambda*r*sigma + c/(2*r**2) + Derivative(Phi(r), r)
+      Phi' + sigma Lambda r + c/(2r^2) = Lambda*r*sigma + c/(2*r**2) + Derivative(Phi(r), r)
+      residual = 0
+PASS K1a_half_sum_derivative  {'residual': '0', 'target': 'exactly 0'}
+      at sigma = 1/4 (the record) and c = 0: psi' = Phi' + Lambda r/4 ; residual = 0
+      the Lambda-odd coefficient dpsi'/dLambda = sigma r = r/4 at sigma = 1/4  (K5a diagnostic)
+
+[K1b] the H4 background in the record's first-order equations (scheme A: a0 fixed, the law term is O(eps^2),
+      which is RADIAL.md's own counting for E1: 'The last bracket contributes O(eps^2)').
+      E1 = 2r(Psi'-Phi') - Lambda r^2 = 0
+      N-equation residual (rho = 0, mu = 0): (r^2 Phi')' - r^2(-Lambda) = 0
+PASS K1b_background_E1  {'residual': '0', 'target': 'exactly 0'}
+PASS K1b_background_N  {'residual': '0', 'target': 'exactly 0'}
+      identity (checked): (r^2(-Psi'))' + r^2(Lambda/2 + K rho - mu^2 Phi) = -[(r^2 Phi')' - r^2(K rho - Lambda - mu^2 Phi)] : True
+      => at first order lap Phi = K rho - Lambda - mu^2 Phi, independent of sigma and c.
+      The difference of two solutions with the SAME Lambda obeys
+         lap(delta Phi) = K delta rho - mu^2 delta Phi        (Lambda cancels identically).
+
+[K1c] exact isotropic de Sitter of H1's chart: N = (1-Lam r^2/12)/(1+Lam r^2/12), B = 1/(1+Lam r^2/12)
+      r/Lambda^-1/2 = 0.3  EB = -1.616974e-17   |residual|/(r^2 Lambda/K) = 1.797e-16
+      r/Lambda^-1/2 = 0.3  EN =  5.181394e-20   |residual|/(r^2 Lambda/K) = 5.757e-19
+      r/Lambda^-1/2 = 1.0  EB =  1.030088e-16   |residual|/(r^2 Lambda/K) = 1.030e-16
+      r/Lambda^-1/2 = 1.0  EN =  1.649132e-16   |residual|/(r^2 Lambda/K) = 1.649e-16
+      r/Lambda^-1/2 = 2.0  EB =  1.755417e-16   |residual|/(r^2 Lambda/K) = 4.389e-17
+      r/Lambda^-1/2 = 2.0  EN =  2.047986e-16   |residual|/(r^2 Lambda/K) = 5.120e-17
+      r/Lambda^-1/2 = 5.0  EB =  2.607601e-16   |residual|/(r^2 Lambda/K) = 1.043e-17
+      r/Lambda^-1/2 = 5.0  EN = -4.228543e-17   |residual|/(r^2 Lambda/K) = 1.691e-18
+PASS K1c_exact_dS_solves_exact_EL  {'worst_relative_residual': 1.7966374473999358e-16, 'threshold': 1e-12}
+      eps-expansion: N = Lambda**2*epsilon**2*r**4/72 - Lambda*epsilon*r**2/6 + 1   => Phi_bg = -Lambda r^2/6
+                     B = Lambda**2*epsilon**2*r**4/144 - Lambda*epsilon*r**2/12 + 1   => Psi_bg = +Lambda r^2/12
+
+[K1d] the 3-D and 2-D Laplacians of the slip piece Lambda r^2/8 are different constants:
+      lap(Lambda r^2/8) = 3*Lambda/4  ;  lap_perp(Lambda r^2/8) = Lambda/2
+PASS K1d_two_lambda_constants  {'lap3': '3*Lambda/4', 'lap_perp': 'Lambda/2', 'target': '3/4 and 1/2 exactly'}
+
+====================================================================================================
+[ray geometry] null condition in the chart, Fermat, deflection, convergence
+====================================================================================================
+      A null curve of ds^2 = -N^2 dt^2 + B^2 dx^2 has dt = (B/N)|dx|, so the effective
+      refractive index is n = B/N = (1-eps Psi)/(1+eps Phi) = 1 - eps(Phi+Psi) + O(eps^2) = 1 - 2 eps psi.
+      Fermat: alpha_hat = Int grad_perp (n-1) dl = -2 Int grad_perp psi dl.
+      (The sign is fixed by the point-mass check below: the ray bends toward the mass.)
+      point mass psi = -GM/r:  Int_{-inf}^{inf} grad_perp psi dz = (2) GM/R  (magnitude of one factor)
+      => alpha_hat = -2 * (2 GM/R) = -4GM/R, i.e. toward the mass; the reduced deflection is
+         alpha = (D_ls/D_s) * 4GM/R = 4GM D_eff/R  (K2a).
+
+      lens equation beta = theta - alpha,  alpha = grad_theta psi_lens,  psi_lens = 2 D_eff Int psi dl.
+      kappa = (1/2) lap_theta psi_lens = D_eff Int lap_perp psi dl            (definition; exact).
+      For f(r): lap_perp f = lap f - d^2 f/dz^2.  The second term integrates to the boundary value
+      [d f/dz] at the two ends of the ray; it vanishes for a LOCALIZED f and does NOT vanish for the
+      non-local Lambda piece (printed below).
+      check lap f - f'' =  2*Derivative(f1(r), r)/r   (= (2/r) f', so lap_perp f = (2/r) f' - f''_z; identity used below)
+      Int d^2/dz^2 (1/r) dz over the whole line = 0  (so the boundary term of 1/r vanishes)
+      for the Lambda piece: Int lap_perp (Lambda r^2/8) dz over [-L/2,L/2] = L*Lambda/2
+      whereas Int lap (Lambda r^2/8) dz = (3 Lambda/4) L ; the difference is exactly the boundary term
+      [d psi/dz]_{-L/2}^{L/2} = Lambda L/4 (since d psi/dz = Lambda z/4).  So the absolute
+      background kappa is boundary/convention dependent; only the contrast is well defined.
+
+====================================================================================================
+[c piece] psi = Phi + Lambda r^2/8 - c/(2r): the c term is exactly (c/(2GM)) times the point-mass
+          potential -GM/r, so by linearity it is a POINT lensing mass c/(2G) (used in MUTATE M4).
+          psi_c / psi_point = c/(2*GM)  => M_c = c/(2G) at GM = 1
+PASS C_c_is_point_mass  {'ratio': 'c/(2*GM)', 'note': 'a 1/r slip piece is a point lensing mass c/(2G)'}
+
+[dS] exact isotropic de Sitter of H1's chart: R_mu_nu = (R/4) g_mu_nu, so R_mu_nu k^mu k^nu = 0
+          R = 4*Lambda
+          max |R_mu_nu - (R/4) g_mu_nu| = 0
+PASS C_dS_Einstein_space  {'note': 'Einstein space => zero Ricci focusing for null k'}
+
+====================================================================================================
+[ESD] DeltaSigma = Sigma_bar - Sigma, and the uniform piece
+====================================================================================================
+      uniform Sigma = Sigma_0:  Sigma_bar(<R) = (2/R^2) Int_0^R R' Sigma_0 dR' = Sigma_0  => DeltaSigma = 0
+PASS S_uniform_ESD_zero  {'residual': '0', 'target': 'exactly 0'}
+      => any R-independent Sigma (the Lambda piece is one, K1d/lap_perp = const) has DeltaSigma = 0 identically;
+         the shear gamma_t = DeltaSigma/Sigma_crit is blind to it.  kappa is not: kappa = Sigma/Sigma_crit.
+
+====================================================================================================
+[cancellation] the same-Lambda contrast, exactly
+====================================================================================================
+      psi_lens - psi_bg = (Phi_l - Phi_bg) + sigma Lambda r^2/2 - sigma Lambda r^2/2 - c/(2r)
+                        = Lambda*r**2*sigma/2 + Lambda*r**2/24 - c/(2*r) + Phi_l(r)   at c = 0 and Phi_l - Phi_bg = delta Phi
+      with Phi_l = Phi_bg + dPhi and c = 0:  psi_exc = dPhi(r)
+      residual psi_exc - dPhi = 0
+PASS C_psi_exc  {'residual': '0', 'note': 'the whole Lambda piece cancels in the contrast, for every sigma'}
+      psi_exc' = dPhi'   (the Lambda r/4 term is NOT in the contrast derivative)
+      kappa_exc = D_eff Int lap_perp dPhi dl = 4 pi G D_eff Sigma_exc  (boundary term of the localized dPhi is 0)
+      residual psi_exc' - dPhi' = 0
+PASS C_kappa_exc  {'residual': '0', 'note': 'kappa_exc carries no Lambda piece at first order'}
+
+====================================================================================================
+[statements] what cancels and what does not (first order in eps, H1-H7)
+====================================================================================================
+CANCELS (identically, in the contrast lens minus same-Lambda background):
+  (1) the slip itself: Psi - Phi = Lambda r^2/4 is the same on both sides, so delta(Psi-Phi) = 0;
+  (2) the half-sum's Lambda piece: sigma Lambda r^2/2 in psi and sigma Lambda r in psi', so the
+      contrast derivative is delta Phi' alone (K1a / C_psi_exc);
+  (3) the convergence offset: kappa_Lambda = -Lambda L/6 (background value) cancels against its own
+      background value; the exact de Sitter has zero Ricci focusing anyway (diagnostic in K3);
+  (4) the uniform surface density it would project: a constant Sigma has DeltaSigma = 0 identically
+      (S_uniform_ESD_zero), so the ESD/shear is blind to it with or without an explicit subtraction;
+  (5) the c/r^2 slip piece, provided the SAME c is used on both sides (K8 control).
+DOES NOT CANCEL:
+  (a) the c/r^2 slip when c is unfitted or differs between lens and background: it adds a point
+      surface density c/(2G) delta^2, i.e. an undetermined lensing mass (K8; SLP1 fixes c = 0, scoped);
+  (b) the O(eps^2) backreaction of Lambda on the lens's own phantom: the law equation carries -Lambda,
+      so the lens's phantom is truncated at r_Lambda = (3GM/Lambda)^(1/3) (K9, reported, OPEN);
+  (c) the areal-radius conversion R_areal = rB at finite aperture: it is O(eps) and the Lambda part of
+      it is common-mode, but it must be applied identically on both sides (OPEN step, not computed);
+  (d) a mismatched Lambda (different on the two sides): the residual is -Lambda L/3 in kappa (K5b).
+
+====================================================================================================
+SUMMARY (symbolic part)
+  K1a_half_sum_derivative      PASS
+  K1b_background_E1            PASS
+  K1b_background_N             PASS
+  K1c_exact_dS_solves_exact_EL PASS
+  K1d_two_lambda_constants     PASS
+  C_c_is_point_mass            PASS
+  C_dS_Einstein_space          PASS
+  S_uniform_ESD_zero           PASS
+  C_psi_exc                    PASS
+  C_kappa_exc                  PASS
+  10/10 symbolic checks PASS
+wrote qw4_lensing_sym.json
+
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

@@ -1,0 +1,1542 @@
+{
+ "section": "analyze",
+ "checks": [
+  {
+   "name": "G0",
+   "ok": true,
+   "measured": "max rel dev 2.62e-07 over the five node/canonical points (full-precision cross-check: max 0.0e+00)",
+   "threshold": "<= 1e-6 on all five",
+   "reading": "The lane's engine is the frozen engine: it reproduces QW5_FORMATION_CONT's ladder exactly (only the label array is re-implemented)."
+  },
+  {
+   "name": "G1",
+   "ok": true,
+   "measured": "0 violations of condition/bracket over 38 fit runs",
+   "threshold": "0 violations",
+   "reading": "Every ladder run stops at the first downward zero of min_lambda J (no earlier J<=0, bracket straddles zero), so the tracked zero is the FIRST fold."
+  },
+  {
+   "name": "G2",
+   "ok": true,
+   "measured": "0 fit runs stopped away from SHELL_CROSSING (the extra N=7680 check is excluded by definition, not a fit point)",
+   "threshold": "0 exclusions from the fit set",
+   "reading": "Every run used in a fit stops at SHELL_CROSSING; the word is not scoped down."
+  },
+  {
+   "name": "G3",
+   "ok": true,
+   "measured": "canonical: rel 9.19685684982313e-05; alt: rel 9.19428586254144e-05",
+   "threshold": "<= 5% on each footing",
+   "reading": "The fold time is insensitive to the field-grid resolution at the 5% gate (both values enter sigma)."
+  },
+  {
+   "name": "G4",
+   "ok": true,
+   "measured": "canonical: 8.446120171878846e-05 vs 0.00011044130333459634; alt: 6.909438834923343e-05 vs 0.00010135353983820039",
+   "threshold": "the derivative's change from 1920 to 3840 <= the change from 960 to 1920",
+   "reading": "The inner-edge derivative converges monotonically with the label resolution."
+  },
+  {
+   "name": "G5",
+   "ok": true,
+   "measured": "twins failing as required 4/4; controls passing 4/4",
+   "threshold": "4/4 twins fail on content; 4/4 controls pass",
+   "reading": "Every twin is rejected by its own content check and every control passes: the criteria are not satisfied by the masquerades and the instrument is sane."
+  }
+ ],
+ "twins": [
+  {
+   "kind": "twin",
+   "file": "T1_edge_boundary_masquerade.py",
+   "result": "FAIL",
+   "ok_as_required": true,
+   "rc": 0,
+   "tail": [
+    "TWIN T1: edge-boundary masquerade (innermost label D instead of 0)",
+    "  NB the literal planting puts the innermost label at D while the next shell is already at D,",
+    "  so the planted family is degenerate at the initial condition (two shells, one label);",
+    "  the frozen monitor then fires at steps=0 and the planted fold time is tau=0 exactly.",
+    "  canonical: edge(N=960) 210.6054  edge+O(D) core charge 0.0000  rel 1.000   [degenerate IC: monitor fires at steps=0]",
+    "  alt      : edge(N=960) 242.7826  edge+O(D) core charge 0.0000  rel 1.000   [degenerate IC: monitor fires at steps=0]",
+    "  canonical: [non-degenerate cross-check] node(N=960) 174.3835 vs edge 210.6054: rel 0.172",
+    "  alt      : [non-degenerate cross-check] node(N=960) 201.0240 vs edge 242.7826: rel 0.172",
+    "",
+    "[TWIN T1]",
+    "  detail: worst relative shift 1.000 (gate: the agreement rule rejects at > 5%); planted core charge: canonical 0.000, alt 0.000; non-degenerate node-family shift canonical 0.172, alt 0.172",
+    "  FAILED AS REQUIRED",
+    "TWIN T1 FAILED AS REQUIRED",
+    "RESULT T1 FAIL"
+   ]
+  },
+  {
+   "kind": "twin",
+   "file": "T2_finite_limit_masquerade.py",
+   "result": "FAIL",
+   "ok_as_required": true,
+   "rc": 0,
+   "tail": [
+    "TWIN T2: finite-limit masquerade on the node-centred (record) sequence",
+    "  canonical: tau(N)=['119.48', '134.42', '154.54', '174.38', '189.42', '199.25']",
+    "            L1 T=347.959 p=+0.1300 R2=0.99455; L2 T=187.509; LOO 249.77..5343.66 (spread 14.639); accepted=False [p>0 True, R2 True, LOO False, L2 False]",
+    "  alt      : tau(N)=['137.74', '154.96', '178.15', '201.02', '218.36', '229.70']",
+    "            L1 T=401.116 p=+0.1300 R2=0.99454; L2 T=216.155; LOO 287.93..6159.89 (spread 14.639); accepted=False [p>0 True, R2 True, LOO False, L2 False]",
+    "",
+    "[TWIN T2]",
+    "  detail: the frozen acceptance rule REJECTS the finite-limit claim on the node sequence on every footing: claimed T = canonical 347.959 (p=+0.130, R2=0.9945), alt 401.116 (p=+0.130, R2=0.9945)",
+    "  FAILED AS REQUIRED",
+    "RESULT T2 FAIL"
+   ]
+  },
+  {
+   "kind": "twin",
+   "file": "T3_fold_sign_flip.py",
+   "result": "FAIL",
+   "ok_as_required": true,
+   "rc": 0,
+   "tail": [
+    "TWIN T3: fold-sign flip (track max cell Jacobian instead of min)",
+    "  canonical node  N=960: tracked tau*=174.3835; flipped tracker finds None; min over time of max inner cell J = +4.260e-01",
+    "  canonical cell  N=960: tracked tau*=190.5830; flipped tracker finds None; min over time of max inner cell J = +2.665e-01",
+    "  canonical edge  N=960: tracked tau*=210.6054; flipped tracker finds None; min over time of max inner cell J = +5.691e-02",
+    "",
+    "[TWIN T3]",
+    "  detail: the flipped tracker finds no zero at any of the three families' folds (max cell J stays > 0 throughout); the fold monitor is sign-specific",
+    "  FAILED AS REQUIRED",
+    "RESULT T3 FAIL"
+   ]
+  },
+  {
+   "kind": "twin",
+   "file": "T4_two_point_masquerade.py",
+   "result": "FAIL",
+   "ok_as_required": true,
+   "rc": 0,
+   "tail": [
+    "TWIN T4: two-point masquerade (cell N=240/960 mean as the converged limit)",
+    "  canonical: cell 240 162.4787 / 960 190.5830 -> two-point mean 176.5308; node L1 T 347.9593; max/min 1.9711",
+    "  alt      : cell 240 187.3012 / 960 219.6995 -> two-point mean 203.5003; node L1 T 401.1164; max/min 1.9711",
+    "",
+    "[TWIN T4]",
+    "  detail: the frozen 5% agreement rule rejects the two-point 'limit' against the node L1 limit on every footing",
+    "  FAILED AS REQUIRED",
+    "RESULT T4 FAIL"
+   ]
+  },
+  {
+   "kind": "control",
+   "file": "C1_analytic_fold_tracker.py",
+   "result": "PASS",
+   "ok_as_required": true,
+   "rc": 0,
+   "tail": [
+    "  cubic node  N= 240: J0_min=1.108714e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+    "  cubic node  N= 960: J0_min=1.102185e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+    "  cubic cell  N= 120: J0_min=1.111599e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+    "  cubic cell  N= 240: J0_min=1.105816e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+    "  cubic cell  N= 960: J0_min=1.101457e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+    "  cubic edge  N= 120: J0_min=1.105861e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+    "  cubic edge  N= 240: J0_min=1.102924e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+    "  cubic edge  N= 960: J0_min=1.100730e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+    "  max rel dev 0.00e+00 over 18 (profile, family, N) cases",
+    "",
+    "[CONTROL C1]",
+    "  detail: the tracker returns tau_f identically for every label family, every N and every X0 profile: the zero-tracking rule itself is convention-free",
+    "  PASS",
+    "RESULT C1 PASS"
+   ]
+  },
+  {
+   "kind": "control",
+   "file": "C2_frozen_stops.py",
+   "result": "PASS",
+   "ok_as_required": true,
+   "rc": 0,
+   "tail": [
+    "CONTROL C2: the seven frozen QW4_FORMATION stops at N_lambda = 240",
+    "  R1: observed 134.419903  published 134.4199  rel 2.11e-08  condition SHELL_CROSSING",
+    "  R2: observed 154.955766  published 154.9558  rel 2.18e-07  condition SHELL_CROSSING",
+    "  R3: observed 75.363020  published 75.3630  rel 2.65e-07  condition SHELL_CROSSING",
+    "  R4: observed 133.115012  published 133.1150  rel 8.85e-08  condition SHELL_CROSSING",
+    "  R5: observed 53.283617  published 53.2836  rel 3.14e-07  condition SHELL_CROSSING",
+    "  R6: observed 323.503808  published 323.5038  rel 2.54e-08  condition SHELL_CROSSING",
+    "  R7: observed 194.726195  published 194.7262  rel 2.77e-08  condition SHELL_CROSSING",
+    "  max rel dev 3.14e-07, 7/7 SHELL_CROSSING: True",
+    "",
+    "[CONTROL C2]",
+    "  detail: the lane's engine reproduces the record's own seven stopping times to <= 1e-3 relative on every configuration",
+    "  PASS",
+    "RESULT C2 PASS"
+   ]
+  },
+  {
+   "kind": "control",
+   "file": "C3_quadratic_map_derivative.py",
+   "result": "PASS",
+   "ok_as_required": true,
+   "rc": 0,
+   "tail": [
+    "  node  N=480: tau=0.5: dX/dlambda(0)=0.041999999999997  exact 0.042  rel 7.52e-14",
+    "  node  N=480: tau=1.5: dX/dlambda(0)=0.041999999999970  exact 0.042  rel 7.22e-13",
+    "  node  N=480: tau=3.5: dX/dlambda(0)=0.041999999999999  exact 0.042  rel 3.27e-14",
+    "  cell  N=480: tau=0.5: dX/dlambda(0)=0.041999999999975  exact 0.042  rel 6.07e-13",
+    "  cell  N=480: tau=1.5: dX/dlambda(0)=0.041999999999975  exact 0.042  rel 5.89e-13",
+    "  cell  N=480: tau=3.5: dX/dlambda(0)=0.041999999999958  exact 0.042  rel 9.97e-13",
+    "  edge  N=480: tau=0.5: dX/dlambda(0)=0.042000000000019  exact 0.042  rel 4.48e-13",
+    "  edge  N=480: tau=1.5: dX/dlambda(0)=0.041999999999998  exact 0.042  rel 5.15e-14",
+    "  edge  N=480: tau=3.5: dX/dlambda(0)=0.042000000000009  exact 0.042  rel 2.04e-13",
+    "",
+    "[CONTROL C3]",
+    "  detail: the D5 derivative extractor returns the exact quadratic coefficient on every label family (the interpolant is exact for a quadratic)",
+    "  PASS",
+    "RESULT C3 PASS"
+   ]
+  },
+  {
+   "kind": "control",
+   "file": "C4_engine_identity.py",
+   "result": "PASS",
+   "ok_as_required": true,
+   "rc": 0,
+   "tail": [
+    "CONTROL C4: node-family LadderEngine vs the frozen qc.AuditEngine, 200 steps",
+    "  after 200 steps: max|dX|=0.000e+00  max|dV|=0.000e+00  |dtau|=0.000e+00",
+    "  bit-identical: True",
+    "",
+    "[CONTROL C4]",
+    "  detail: the lane's engine is the frozen engine: the re-implemented label array leaves the state bit-identical over 200 steps",
+    "  PASS",
+    "RESULT C4 PASS"
+   ]
+  }
+ ],
+ "data": {
+  "ladder": {
+   "canonical_node": {
+    "N": [
+     120,
+     240,
+     480,
+     960,
+     1920,
+     3840
+    ],
+    "D": [
+     0.8333333333333334,
+     0.4166666666666667,
+     0.20833333333333334,
+     0.10416666666666667,
+     0.052083333333333336,
+     0.026041666666666668
+    ],
+    "tau": [
+     119.4840687539205,
+     134.41990283016955,
+     154.53799944195873,
+     174.38353258393306,
+     189.42434298098794,
+     199.25336729835436
+    ]
+   },
+   "canonical_cell": {
+    "N": [
+     120,
+     240,
+     480,
+     960,
+     1920,
+     3840
+    ],
+    "D": [
+     0.8333333333333334,
+     0.4166666666666667,
+     0.20833333333333334,
+     0.10416666666666667,
+     0.052083333333333336,
+     0.026041666666666668
+    ],
+    "tau": [
+     149.9753559592008,
+     162.47865447353723,
+     177.57989410450324,
+     190.58302759781074,
+     199.32229306850604,
+     204.6246407686206
+    ]
+   },
+   "canonical_edge": {
+    "N": [
+     120,
+     240,
+     480,
+     960,
+     1920,
+     3840
+    ],
+    "D": [
+     0.8333333333333334,
+     0.4166666666666667,
+     0.20833333333333334,
+     0.10416666666666667,
+     0.052083333333333336,
+     0.026041666666666668
+    ],
+    "tau": [
+     212.2940076749578,
+     211.3731570245034,
+     210.868523268386,
+     210.60537064087563,
+     210.4040776639569,
+     210.3009970645828
+    ]
+   },
+   "alt_node": {
+    "N": [
+     120,
+     240,
+     480,
+     960,
+     1920,
+     3840
+    ],
+    "D": [
+     0.8333333333333334,
+     0.4166666666666667,
+     0.20833333333333334,
+     0.10416666666666667,
+     0.052083333333333336,
+     0.026041666666666668
+    ],
+    "tau": [
+     137.7404557268714,
+     154.95576618725326,
+     178.14636784024324,
+     201.02400700012956,
+     218.36362706349436,
+     229.69511725207107
+    ]
+   },
+   "alt_cell": {
+    "N": [
+     120,
+     240,
+     480,
+     960,
+     1920,
+     3840
+    ],
+    "D": [
+     0.8333333333333334,
+     0.4166666666666667,
+     0.20833333333333334,
+     0.10416666666666667,
+     0.052083333333333336,
+     0.026041666666666668
+    ],
+    "tau": [
+     172.88834098297352,
+     187.3012106399502,
+     204.7091812211484,
+     219.69946197714506,
+     229.77463210992656,
+     235.88755928123092
+    ]
+   },
+   "alt_edge": {
+    "N": [
+     120,
+     240,
+     480,
+     960,
+     1920,
+     3840
+    ],
+    "D": [
+     0.8333333333333334,
+     0.4166666666666667,
+     0.20833333333333334,
+     0.10416666666666667,
+     0.052083333333333336,
+     0.026041666666666668
+    ],
+    "tau": [
+     244.7288112675419,
+     243.66768259728,
+     243.08594947504062,
+     242.7826083926551,
+     242.5505612772548,
+     242.4317217536013
+    ]
+   }
+  },
+  "fits": {
+   "canonical_node": {
+    "L1": {
+     "law": "L1",
+     "T": 347.95928701135654,
+     "A": -235.83582101369743,
+     "p": 0.1299999999999999,
+     "r2": 0.994545217939191,
+     "ss": 26.822070694912
+    },
+    "L2": {
+     "law": "L2",
+     "T": 187.5087683044098,
+     "A": -93.5920127616819,
+     "p": 1.0,
+     "r2": 0.8498931484468666
+    },
+    "L3": {
+     "law": "L3",
+     "A": 118.87860365478244,
+     "q": 0.1527958939172372,
+     "r2": 0.9715873759152652,
+     "r2_log": 0.977857324965181
+    },
+    "L4": {
+     "law": "L4",
+     "T": 193.52295182359978,
+     "A": -142.7958083163848,
+     "p": null,
+     "r2": 0.23730313200888054
+    },
+    "loo_T": [
+     249.7714653001584,
+     320.44269373670954,
+     323.24409925251075,
+     413.8944210987017,
+     351.8711835382591,
+     5343.6636823648005
+    ],
+    "accept": {
+     "p_positive": true,
+     "r2_ge_099": true,
+     "loo_le_10pct": false,
+     "L2_within_25pct": false,
+     "loo_spread": 14.639333988801942,
+     "accepted": false
+    }
+   },
+   "canonical_cell": {
+    "L1": {
+     "law": "L1",
+     "T": 244.96079907898903,
+     "A": -100.79169222822298,
+     "p": 0.26000000000000023,
+     "r2": 0.99488358286032,
+     "ss": 11.78099379222372
+    },
+    "L2": {
+     "law": "L2",
+     "T": 198.71303597502413,
+     "A": -65.65446087799815,
+     "p": 1.0,
+     "r2": 0.893128915213375
+    },
+    "L3": {
+     "law": "L3",
+     "A": 150.57798903680523,
+     "q": 0.09222234792369277,
+     "r2": 0.9610495124296665,
+     "r2_log": 0.9656458401867477
+    },
+    "L4": {
+     "law": "L4",
+     "T": 199.89749600992997,
+     "A": -86.46092077959474,
+     "p": null,
+     "r2": 0.1857852288487023
+    },
+    "loo_T": [
+     221.98812388380708,
+     236.75659303380147,
+     242.68710811498633,
+     253.73098923155246,
+     243.92165858007158,
+     302.720435133361
+    ],
+    "accept": {
+     "p_positive": true,
+     "r2_ge_099": true,
+     "loo_le_10pct": false,
+     "L2_within_25pct": true,
+     "loo_spread": 0.3295723705715105,
+     "accepted": false
+    }
+   },
+   "canonical_edge": {
+    "L1": {
+     "law": "L1",
+     "T": 210.18238505206168,
+     "A": 2.4390528092076735,
+     "p": 0.8050000000000002,
+     "r2": 0.9995812259086849,
+     "ss": 0.0011836663088264665
+    },
+    "L2": {
+     "law": "L2",
+     "T": 210.3105767643816,
+     "A": 2.4275338672599993,
+     "p": 1.0,
+     "r2": 0.9946785827289052
+    },
+    "L3": {
+     "law": "L3",
+     "A": 212.01166534659708,
+     "q": -0.0025637103218502347,
+     "r2": 0.8728820747425416,
+     "r2_log": 0.8728793960292855
+    },
+    "L4": {
+     "law": "L4",
+     "T": 210.69308983874183,
+     "A": 1.2707676958131715,
+     "p": null,
+     "r2": 0.03269416890808752
+    },
+    "loo_T": [
+     210.14038228232008,
+     210.16685498376623,
+     210.1795317695564,
+     210.18009929315525,
+     210.1887108344941,
+     210.21193597908743
+    ],
+    "accept": {
+     "p_positive": true,
+     "r2_ge_099": true,
+     "loo_le_10pct": true,
+     "L2_within_25pct": true,
+     "loo_spread": 0.00034043622042650827,
+     "accepted": true
+    }
+   },
+   "alt_node": {
+    "L1": {
+     "law": "L1",
+     "T": 401.1163985106079,
+     "A": -271.8624831568337,
+     "p": 0.1299999999999999,
+     "r2": 0.9945443811346689,
+     "ss": 35.648257377335696
+    },
+    "L2": {
+     "law": "L2",
+     "T": 216.1548189874712,
+     "A": -107.88789202576088,
+     "p": 1.0,
+     "r2": 0.8498705617101472
+    },
+    "L3": {
+     "law": "L3",
+     "A": 137.04107664482146,
+     "q": 0.152793493586161,
+     "r2": 0.9715962392052192,
+     "r2_log": 0.9778647591926395
+    },
+    "L4": {
+     "law": "L4",
+     "T": 223.090136832771,
+     "A": -164.61864614212354,
+     "p": null,
+     "r2": 0.23732922452759975
+    },
+    "loo_T": [
+     287.93122889606184,
+     369.3956999699371,
+     372.625567792828,
+     477.12482769096664,
+     405.62552429082393,
+     6159.888881332493
+    ],
+    "accept": {
+     "p_positive": true,
+     "r2_ge_099": true,
+     "loo_le_10pct": false,
+     "L2_within_25pct": false,
+     "loo_spread": 14.639036634352763,
+     "accepted": false
+    }
+   },
+   "alt_cell": {
+    "L1": {
+     "law": "L1",
+     "T": 282.3861431087239,
+     "A": -116.19183649479629,
+     "p": 0.26000000000000023,
+     "r2": 0.9948834666833027,
+     "ss": 15.656460900544376
+    },
+    "L2": {
+     "law": "L2",
+     "T": 229.07194972728723,
+     "A": -75.68537121605998,
+     "p": 1.0,
+     "r2": 0.8931157587439122
+    },
+    "L3": {
+     "law": "L3",
+     "A": 173.58240621561612,
+     "q": 0.09222363413900954,
+     "r2": 0.961057053360077,
+     "r2_log": 0.96565291833815
+    },
+    "L4": {
+     "law": "L4",
+     "T": 230.4385133862095,
+     "A": -99.67585305376703,
+     "p": null,
+     "r2": 0.18580165673274984
+    },
+    "loo_T": [
+     255.9040111416417,
+     272.92831350683707,
+     279.7651334118988,
+     292.4966083349438,
+     281.1880576429667,
+     348.96952077263063
+    ],
+    "accept": {
+     "p_positive": true,
+     "r2_ge_099": true,
+     "loo_le_10pct": false,
+     "L2_within_25pct": true,
+     "loo_spread": 0.3295682592865649,
+     "accepted": false
+    }
+   },
+   "alt_edge": {
+    "L1": {
+     "law": "L1",
+     "T": 242.29507672282762,
+     "A": 2.811212851453009,
+     "p": 0.8050000000000002,
+     "r2": 0.9995822676211572,
+     "ss": 0.0015685277981643772
+    },
+    "L2": {
+     "law": "L2",
+     "T": 242.44283329466998,
+     "A": 2.797918473358734,
+     "p": 1.0,
+     "r2": 0.9946669408236026
+    },
+    "L3": {
+     "law": "L3",
+     "A": 244.40351170759482,
+     "q": -0.002563342577173006,
+     "r2": 0.8729348658358709,
+     "r2_log": 0.8729321188290193
+    },
+    "L4": {
+     "law": "L4",
+     "T": 242.8835469388656,
+     "A": 1.4653885979097423,
+     "p": null,
+     "r2": 0.03272645668033414
+    },
+    "loo_T": [
+     242.24657670706958,
+     242.27716788917036,
+     242.29177829726143,
+     242.29244066040258,
+     242.30238357604483,
+     242.32917078343092
+    ],
+    "accept": {
+     "p_positive": true,
+     "r2_ge_099": true,
+     "loo_le_10pct": true,
+     "L2_within_25pct": true,
+     "loo_spread": 0.00034088218992509326,
+     "accepted": true
+    }
+   }
+  },
+  "agreement": {
+   "canonical": {
+    "T": 210.18238505206168,
+    "ratio": null,
+    "cured": false,
+    "all_three_accepted": false,
+    "accepted": [
+     "edge"
+    ]
+   },
+   "alt": {
+    "T": 242.29507672282762,
+    "ratio": null,
+    "cured": false,
+    "all_three_accepted": false,
+    "accepted": [
+     "edge"
+    ]
+   }
+  },
+  "g3": {
+   "canonical": {
+    "tau_481": 210.60537064087563,
+    "tau_961": 210.62473971533151,
+    "rel": 9.19685684982313e-05,
+    "ok": true
+   },
+   "alt": {
+    "tau_481": 242.7826083926551,
+    "tau_961": 242.80493051969526,
+    "rel": 9.19428586254144e-05,
+    "ok": true
+   }
+  },
+  "g4": {
+   "canonical": {
+    "N": [
+     120,
+     240,
+     480,
+     960,
+     1920,
+     3840
+    ],
+    "J": [
+     1.4065144810845422,
+     1.4077969927327345,
+     1.4084819883021544,
+     1.4085387546998023,
+     1.4084283133964677,
+     1.408343852194749
+    ],
+    "last_change": 8.446120171878846e-05,
+    "prev_change": 0.00011044130333459634,
+    "ok": true
+   },
+   "alt": {
+    "N": [
+     120,
+     240,
+     480,
+     960,
+     1920,
+     3840
+    ],
+    "J": [
+     1.5993751396879587,
+     1.6006313275312332,
+     1.6012640574642074,
+     1.6013028356442995,
+     1.6012014821044613,
+     1.601132387716112
+    ],
+    "last_change": 6.909438834923343e-05,
+    "prev_change": 0.00010135353983820039,
+    "ok": true
+   }
+  },
+  "deriv": {
+   "canonical_node_N120": {
+    "40.0": 1.1133970504783073,
+    "80.0": 0.0831367693192575
+   },
+   "canonical_node_N240": {
+    "40.0": 1.2327954031199,
+    "80.0": 0.49041333621222155,
+    "120.0": -0.5673980699126764
+   },
+   "canonical_node_N480": {
+    "40.0": 1.3605339770219047,
+    "80.0": 0.9179025842217762,
+    "120.0": 0.21332234266794464
+   },
+   "canonical_node_N960": {
+    "40.0": 1.4389169411584777,
+    "80.0": 1.179848576098448,
+    "120.0": 0.6879712527969915,
+    "160.0": 0.06554670399007655
+   },
+   "canonical_node_N1920": {
+    "40.0": 1.4754247701035879,
+    "80.0": 1.3042201452693798,
+    "120.0": 0.9179520917247809,
+    "160.0": 0.3909573578257952
+   },
+   "canonical_node_N3840": {
+    "40.0": 1.4919921100820388,
+    "80.0": 1.3602755308900716,
+    "120.0": 1.0236509432794716,
+    "160.0": 0.545790766851001
+   },
+   "canonical_cell_N120": {
+    "40.0": 1.3501593649290018,
+    "80.0": 0.8777295576397642,
+    "120.0": 0.09147359199643842
+   },
+   "canonical_cell_N240": {
+    "40.0": 1.3950108568930362,
+    "80.0": 1.0295180185714752,
+    "120.0": 0.3954093257558055,
+    "160.0": -0.36221222839151196
+   },
+   "canonical_cell_N480": {
+    "40.0": 1.4440708630293508,
+    "80.0": 1.19619655672117,
+    "120.0": 0.7138618787834525,
+    "160.0": 0.09962743591012424
+   },
+   "canonical_cell_N960": {
+    "40.0": 1.475743444599481,
+    "80.0": 1.3041963214932204,
+    "120.0": 0.9170553649175084,
+    "160.0": 0.3913469941377362
+   },
+   "canonical_cell_N1920": {
+    "40.0": 1.4915620057351189,
+    "80.0": 1.3587271523408149,
+    "120.0": 1.0202853566800898,
+    "160.0": 0.5414463138274559
+   },
+   "canonical_cell_N3840": {
+    "40.0": 1.4991637579171975,
+    "80.0": 1.3846697451688554,
+    "120.0": 1.0697053514488801,
+    "160.0": 0.614260003301384
+   },
+   "canonical_edge_N120": {
+    "40.0": 1.5050110601306093,
+    "80.0": 1.4065144810845422,
+    "120.0": 1.111994610992117,
+    "160.0": 0.6776255035742073
+   },
+   "canonical_edge_N240": {
+    "40.0": 1.5058154476290562,
+    "80.0": 1.4077969927327345,
+    "120.0": 1.1139708782687838,
+    "160.0": 0.6806155756562471
+   },
+   "canonical_edge_N480": {
+    "40.0": 1.506123106964645,
+    "80.0": 1.4084819883021544,
+    "120.0": 1.1151373394783515,
+    "160.0": 0.6823494723400994
+   },
+   "canonical_edge_N960": {
+    "40.0": 1.506119316744633,
+    "80.0": 1.4085387546998023,
+    "120.0": 1.1152953943627335,
+    "160.0": 0.6826285409671792
+   },
+   "canonical_edge_N1920": {
+    "40.0": 1.5060764495313268,
+    "80.0": 1.4084283133964677,
+    "120.0": 1.1151033674089423,
+    "160.0": 0.6823410879695204
+   },
+   "canonical_edge_N3840": {
+    "40.0": 1.5060579026934158,
+    "80.0": 1.408343852194749,
+    "120.0": 1.1149095215281313,
+    "160.0": 0.6819367906279278
+   },
+   "alt_node_N120": {
+    "40.0": 1.3162254463727332,
+    "80.0": 0.45459949175467285,
+    "120.0": -0.8403431529604186
+   },
+   "alt_node_N240": {
+    "40.0": 1.4178481946795338,
+    "80.0": 0.804111453073217,
+    "120.0": -0.14349182642989045
+   },
+   "alt_node_N480": {
+    "40.0": 1.5260612442631094,
+    "80.0": 1.1752799565251595,
+    "120.0": 0.5636072726027693,
+    "160.0": -0.1707643101848009
+   },
+   "alt_node_N960": {
+    "40.0": 1.592298941681348,
+    "80.0": 1.403316983084017,
+    "120.0": 0.9937170616669764,
+    "160.0": 0.447560050705212
+   },
+   "alt_node_N1920": {
+    "40.0": 1.623075544526829,
+    "80.0": 1.5110768242137471,
+    "120.0": 1.2003179551820273,
+    "160.0": 0.7526846048643215
+   },
+   "alt_node_N3840": {
+    "40.0": 1.6370689423185665,
+    "80.0": 1.5595802043791693,
+    "120.0": 1.2943779811300773,
+    "160.0": 0.8945588596126796
+   },
+   "alt_cell_N120": {
+    "40.0": 1.516780099751036,
+    "80.0": 1.1438135895526802,
+    "120.0": 0.4741789681393615,
+    "160.0": -0.3723896983481036
+   },
+   "alt_cell_N240": {
+    "40.0": 1.555102489733005,
+    "80.0": 1.274040169269773,
+    "120.0": 0.7369878928234209,
+    "160.0": 0.05011931996843597
+   },
+   "alt_cell_N480": {
+    "40.0": 1.5966478941317277,
+    "80.0": 1.4178860735459042,
+    "120.0": 1.018683580706379,
+    "160.0": 0.4793015794017174
+   },
+   "alt_cell_N960": {
+    "40.0": 1.6233756755944242,
+    "80.0": 1.5112616632587934,
+    "120.0": 1.199696417187253,
+    "160.0": 0.7515284660165218
+   },
+   "alt_cell_N1920": {
+    "40.0": 1.636701115807717,
+    "80.0": 1.5583037355683194,
+    "120.0": 1.291464361024342,
+    "160.0": 0.8902442606241338
+   },
+   "alt_cell_N3840": {
+    "40.0": 1.6431157133971057,
+    "80.0": 1.5807023100365096,
+    "120.0": 1.3352370354874425,
+    "160.0": 0.956958724422541
+   },
+   "alt_edge_N120": {
+    "40.0": 1.6478598058532885,
+    "80.0": 1.5993751396879587,
+    "120.0": 1.372482540762234,
+    "160.0": 1.0145088941045697
+   },
+   "alt_edge_N240": {
+    "40.0": 1.6486912973814334,
+    "80.0": 1.6006313275312332,
+    "120.0": 1.3743322712422836,
+    "160.0": 1.0171684240748693
+   },
+   "alt_edge_N480": {
+    "40.0": 1.6489834904544471,
+    "80.0": 1.6012640574642074,
+    "120.0": 1.3753933610679914,
+    "160.0": 1.0187377492422445
+   },
+   "alt_edge_N960": {
+    "40.0": 1.6489799650007095,
+    "80.0": 1.6013028356442995,
+    "120.0": 1.3755200252646218,
+    "160.0": 1.0189706088529622
+   },
+   "alt_edge_N1920": {
+    "40.0": 1.648941953787583,
+    "80.0": 1.6012014821044613,
+    "120.0": 1.3753453111471294,
+    "160.0": 1.018712351009868
+   },
+   "alt_edge_N3840": {
+    "40.0": 1.6489266106002232,
+    "80.0": 1.601132387716112,
+    "120.0": 1.3751871930054123,
+    "160.0": 1.01840906615662
+   }
+  },
+  "deriv_norm": {
+   "canonical_node_N120": {
+    "0.25": 1.2600018550346692,
+    "0.5": 0.6822442862091518,
+    "0.75": -0.2421177988863031
+   },
+   "canonical_node_N240": {
+    "0.25": 1.2998417872557,
+    "0.5": 0.7778297886602873,
+    "0.75": -0.04178120423174915
+   },
+   "canonical_node_N480": {
+    "0.25": 1.368468106380351,
+    "0.5": 0.9587109456084065,
+    "0.75": 0.29204708799523044
+   },
+   "canonical_node_N960": {
+    "0.25": 1.4287062981580103,
+    "0.5": 1.1050271815574257,
+    "0.75": 0.5297116333563057
+   },
+   "canonical_node_N1920": {
+    "0.25": 1.4646916707504303,
+    "0.5": 1.1824771786843937,
+    "0.75": 0.6412908458295767
+   },
+   "canonical_node_N3840": {
+    "0.25": 1.4834664346878037,
+    "0.5": 1.2160772968277347,
+    "0.75": 0.6829086534589036
+   },
+   "canonical_cell_N120": {
+    "0.25": 1.3652226484437198,
+    "0.5": 0.9575338905166472,
+    "0.75": 0.25573596332833637
+   },
+   "canonical_cell_N240": {
+    "0.25": 1.3922183181707224,
+    "0.5": 1.013129003389626,
+    "0.75": 0.3617953714498203
+   },
+   "canonical_cell_N480": {
+    "0.25": 1.4322622980589625,
+    "0.5": 1.1062931128914444,
+    "0.75": 0.5214217456335258
+   },
+   "canonical_cell_N960": {
+    "0.25": 1.4644028678363616,
+    "0.5": 1.1768011465453252,
+    "0.75": 0.6286520315489709
+   },
+   "canonical_cell_N1920": {
+    "0.25": 1.4828046901598784,
+    "0.5": 1.2133509199191979,
+    "0.75": 0.6781228817449335
+   },
+   "canonical_cell_N3840": {
+    "0.25": 1.4922154394202292,
+    "0.5": 1.229218989985663,
+    "0.75": 0.696362516041579
+   },
+   "canonical_edge_N120": {
+    "0.25": 1.4991941187268143,
+    "0.5": 1.2321159392760097,
+    "0.75": 0.6871744542051005
+   },
+   "canonical_edge_N240": {
+    "0.25": 1.50047725010107,
+    "0.5": 1.2375008034616906,
+    "0.75": 0.6985470990564308
+   },
+   "canonical_edge_N480": {
+    "0.25": 1.5010786430942593,
+    "0.5": 1.2404870744327878,
+    "0.75": 0.7048477176045883
+   },
+   "canonical_edge_N960": {
+    "0.25": 1.5011773412554852,
+    "0.5": 1.2416483215324472,
+    "0.75": 0.7075101047824434
+   },
+   "canonical_edge_N1920": {
+    "0.25": 1.501185087257564,
+    "0.5": 1.2422828394868124,
+    "0.75": 0.7090535535409696
+   },
+   "canonical_edge_N3840": {
+    "0.25": 1.5011880352895617,
+    "0.5": 1.2425434256194954,
+    "0.75": 0.7095988626853701
+   },
+   "alt_node_N120": {
+    "0.25": 1.3852875194874361,
+    "0.5": 0.7501011043238343,
+    "0.75": -0.2661605607333512
+   },
+   "alt_node_N240": {
+    "0.25": 1.4290737537558638,
+    "0.5": 0.8551503620821642,
+    "0.75": -0.045967173030616426
+   },
+   "alt_node_N480": {
+    "0.25": 1.5045172699042366,
+    "0.5": 1.054005442467706,
+    "0.75": 0.3210420695279392
+   },
+   "alt_node_N960": {
+    "0.25": 1.5707476549382766,
+    "0.5": 1.2148783370954392,
+    "0.75": 0.5823535188219905
+   },
+   "alt_node_N1920": {
+    "0.25": 1.6103149301744302,
+    "0.5": 1.3000396349063186,
+    "0.75": 0.7050449388832899
+   },
+   "alt_node_N3840": {
+    "0.25": 1.6309580733201543,
+    "0.5": 1.3369828216071609,
+    "0.75": 0.750803544979025
+   },
+   "alt_cell_N120": {
+    "0.25": 1.500955369475014,
+    "0.5": 1.0527317087150665,
+    "0.75": 0.2811525250320344
+   },
+   "alt_cell_N240": {
+    "0.25": 1.5306341612299177,
+    "0.5": 1.11384488598627,
+    "0.75": 0.3977403266754518
+   },
+   "alt_cell_N480": {
+    "0.25": 1.574661192029106,
+    "0.5": 1.216277399653466,
+    "0.75": 0.5732483058704312
+   },
+   "alt_cell_N960": {
+    "0.25": 1.6099972970672582,
+    "0.5": 1.2937976341899586,
+    "0.75": 0.6911459560102479
+   },
+   "alt_cell_N1920": {
+    "0.25": 1.6302304068207911,
+    "0.5": 1.3339855456499103,
+    "0.75": 0.7455424184207897
+   },
+   "alt_cell_N3840": {
+    "0.25": 1.6405778033333638,
+    "0.5": 1.3514328842089305,
+    "0.75": 0.7655974450480881
+   },
+   "alt_edge_N120": {
+    "0.25": 1.6482463249620956,
+    "0.5": 1.3546056360635388,
+    "0.75": 0.7554754029954517
+   },
+   "alt_edge_N240": {
+    "0.25": 1.6496614950091544,
+    "0.5": 1.360537895831663,
+    "0.75": 0.7679983838666649
+   },
+   "alt_edge_N480": {
+    "0.25": 1.6503232568991766,
+    "0.5": 1.3638232017550547,
+    "0.75": 0.7749286753496684
+   },
+   "alt_edge_N960": {
+    "0.25": 1.6504315237492453,
+    "0.5": 1.3650991771231649,
+    "0.75": 0.7778546166445571
+   },
+   "alt_edge_N1920": {
+    "0.25": 1.6504401320047546,
+    "0.5": 1.3657968906332367,
+    "0.75": 0.7795516584327945
+   },
+   "alt_edge_N3840": {
+    "0.25": 1.6504433177808555,
+    "0.5": 1.366083293907038,
+    "0.75": 0.7801510770978413
+   }
+  },
+  "verdict": {
+   "canonical": {
+    "accepted_families": [
+     "edge"
+    ],
+    "agreement_ratio": null,
+    "cured": false,
+    "all_three_accepted": false,
+    "gates": {
+     "G0": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G5": true
+    },
+    "gate_g4": true,
+    "limits": {
+     "node": {
+      "T": 347.95928701135654,
+      "p": 0.1299999999999999,
+      "r2": 0.994545217939191,
+      "L2_T": 187.5087683044098,
+      "loo": [
+       249.7714653001584,
+       320.44269373670954,
+       323.24409925251075,
+       413.8944210987017,
+       351.8711835382591,
+       5343.6636823648005
+      ]
+     },
+     "cell": {
+      "T": 244.96079907898903,
+      "p": 0.26000000000000023,
+      "r2": 0.99488358286032,
+      "L2_T": 198.71303597502413,
+      "loo": [
+       221.98812388380708,
+       236.75659303380147,
+       242.68710811498633,
+       253.73098923155246,
+       243.92165858007158,
+       302.720435133361
+      ]
+     },
+     "edge": {
+      "T": 210.18238505206168,
+      "p": 0.8050000000000002,
+      "r2": 0.9995812259086849,
+      "L2_T": 210.3105767643816,
+      "loo": [
+       210.14038228232008,
+       210.16685498376623,
+       210.1795317695564,
+       210.18009929315525,
+       210.1887108344941,
+       210.21193597908743
+      ]
+     }
+    },
+    "blocking": [
+     "family node: no accepted finite limit (L1 leave-one-out spread 1464%)",
+     "family cell: no accepted finite limit (L1 leave-one-out spread 33%)",
+     "the accepted limits do not span the three families, so the family-independence test of D4 cannot be completed"
+    ],
+    "word": "OPEN (exact missing step)",
+    "edge_limit": {
+     "T": 210.18238505206168,
+     "sigma": 0.24217871650571965,
+     "p": 0.8050000000000002,
+     "r2": 0.9995812259086849,
+     "L2_T": 210.3105767643816
+    },
+    "spread_set": [
+     210.18238505206168,
+     210.3105767643816,
+     210.14038228232008,
+     210.16685498376623,
+     210.1795317695564,
+     210.18009929315525,
+     210.1887108344941,
+     210.21193597908743,
+     210.60537064087563,
+     210.62473971533151
+    ]
+   },
+   "alt": {
+    "accepted_families": [
+     "edge"
+    ],
+    "agreement_ratio": null,
+    "cured": false,
+    "all_three_accepted": false,
+    "gates": {
+     "G0": true,
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G5": true
+    },
+    "gate_g4": true,
+    "limits": {
+     "node": {
+      "T": 401.1163985106079,
+      "p": 0.1299999999999999,
+      "r2": 0.9945443811346689,
+      "L2_T": 216.1548189874712,
+      "loo": [
+       287.93122889606184,
+       369.3956999699371,
+       372.625567792828,
+       477.12482769096664,
+       405.62552429082393,
+       6159.888881332493
+      ]
+     },
+     "cell": {
+      "T": 282.3861431087239,
+      "p": 0.26000000000000023,
+      "r2": 0.9948834666833027,
+      "L2_T": 229.07194972728723,
+      "loo": [
+       255.9040111416417,
+       272.92831350683707,
+       279.7651334118988,
+       292.4966083349438,
+       281.1880576429667,
+       348.96952077263063
+      ]
+     },
+     "edge": {
+      "T": 242.29507672282762,
+      "p": 0.8050000000000002,
+      "r2": 0.9995822676211572,
+      "L2_T": 242.44283329466998,
+      "loo": [
+       242.24657670706958,
+       242.27716788917036,
+       242.29177829726143,
+       242.29244066040258,
+       242.30238357604483,
+       242.32917078343092
+      ]
+     }
+    },
+    "blocking": [
+     "family node: no accepted finite limit (L1 leave-one-out spread 1464%)",
+     "family cell: no accepted finite limit (L1 leave-one-out spread 33%)",
+     "the accepted limits do not span the three families, so the family-independence test of D4 cannot be completed"
+    ],
+    "word": "OPEN (exact missing step)",
+    "edge_limit": {
+     "T": 242.29507672282762,
+     "sigma": 0.2791769063128413,
+     "p": 0.8050000000000002,
+     "r2": 0.9995822676211572,
+     "L2_T": 242.44283329466998
+    },
+    "spread_set": [
+     242.29507672282762,
+     242.44283329466998,
+     242.24657670706958,
+     242.27716788917036,
+     242.29177829726143,
+     242.29244066040258,
+     242.30238357604483,
+     242.32917078343092,
+     242.7826083926551,
+     242.80493051969526
+    ]
+   }
+  },
+  "overall": "OPEN (exact missing step)",
+  "g0": true,
+  "g0_devs": {
+   "120": 2.6150826345561274e-07,
+   "240": 2.1054691568531885e-08,
+   "480": 3.6110295135441324e-09,
+   "960": 1.868521566709244e-07,
+   "1920": 2.2690324291180236e-07
+  },
+  "g0_full_precision": {
+   "120": {
+    "ref": 119.4840687539205,
+    "obs": 119.4840687539205,
+    "rel": 0.0
+   },
+   "240": {
+    "ref": 134.41990283016955,
+    "obs": 134.41990283016955,
+    "rel": 0.0
+   },
+   "480": {
+    "ref": 154.53799944195873,
+    "obs": 154.53799944195873,
+    "rel": 0.0
+   },
+   "960": {
+    "ref": 174.38353258393306,
+    "obs": 174.38353258393306,
+    "rel": 0.0
+   },
+   "1920": {
+    "ref": 189.42434298098794,
+    "obs": 189.42434298098794,
+    "rel": 0.0
+   }
+  },
+  "g5": true,
+  "twins": [
+   {
+    "kind": "twin",
+    "file": "T1_edge_boundary_masquerade.py",
+    "result": "FAIL",
+    "ok_as_required": true,
+    "rc": 0,
+    "tail": [
+     "TWIN T1: edge-boundary masquerade (innermost label D instead of 0)",
+     "  NB the literal planting puts the innermost label at D while the next shell is already at D,",
+     "  so the planted family is degenerate at the initial condition (two shells, one label);",
+     "  the frozen monitor then fires at steps=0 and the planted fold time is tau=0 exactly.",
+     "  canonical: edge(N=960) 210.6054  edge+O(D) core charge 0.0000  rel 1.000   [degenerate IC: monitor fires at steps=0]",
+     "  alt      : edge(N=960) 242.7826  edge+O(D) core charge 0.0000  rel 1.000   [degenerate IC: monitor fires at steps=0]",
+     "  canonical: [non-degenerate cross-check] node(N=960) 174.3835 vs edge 210.6054: rel 0.172",
+     "  alt      : [non-degenerate cross-check] node(N=960) 201.0240 vs edge 242.7826: rel 0.172",
+     "",
+     "[TWIN T1]",
+     "  detail: worst relative shift 1.000 (gate: the agreement rule rejects at > 5%); planted core charge: canonical 0.000, alt 0.000; non-degenerate node-family shift canonical 0.172, alt 0.172",
+     "  FAILED AS REQUIRED",
+     "TWIN T1 FAILED AS REQUIRED",
+     "RESULT T1 FAIL"
+    ]
+   },
+   {
+    "kind": "twin",
+    "file": "T2_finite_limit_masquerade.py",
+    "result": "FAIL",
+    "ok_as_required": true,
+    "rc": 0,
+    "tail": [
+     "TWIN T2: finite-limit masquerade on the node-centred (record) sequence",
+     "  canonical: tau(N)=['119.48', '134.42', '154.54', '174.38', '189.42', '199.25']",
+     "            L1 T=347.959 p=+0.1300 R2=0.99455; L2 T=187.509; LOO 249.77..5343.66 (spread 14.639); accepted=False [p>0 True, R2 True, LOO False, L2 False]",
+     "  alt      : tau(N)=['137.74', '154.96', '178.15', '201.02', '218.36', '229.70']",
+     "            L1 T=401.116 p=+0.1300 R2=0.99454; L2 T=216.155; LOO 287.93..6159.89 (spread 14.639); accepted=False [p>0 True, R2 True, LOO False, L2 False]",
+     "",
+     "[TWIN T2]",
+     "  detail: the frozen acceptance rule REJECTS the finite-limit claim on the node sequence on every footing: claimed T = canonical 347.959 (p=+0.130, R2=0.9945), alt 401.116 (p=+0.130, R2=0.9945)",
+     "  FAILED AS REQUIRED",
+     "RESULT T2 FAIL"
+    ]
+   },
+   {
+    "kind": "twin",
+    "file": "T3_fold_sign_flip.py",
+    "result": "FAIL",
+    "ok_as_required": true,
+    "rc": 0,
+    "tail": [
+     "TWIN T3: fold-sign flip (track max cell Jacobian instead of min)",
+     "  canonical node  N=960: tracked tau*=174.3835; flipped tracker finds None; min over time of max inner cell J = +4.260e-01",
+     "  canonical cell  N=960: tracked tau*=190.5830; flipped tracker finds None; min over time of max inner cell J = +2.665e-01",
+     "  canonical edge  N=960: tracked tau*=210.6054; flipped tracker finds None; min over time of max inner cell J = +5.691e-02",
+     "",
+     "[TWIN T3]",
+     "  detail: the flipped tracker finds no zero at any of the three families' folds (max cell J stays > 0 throughout); the fold monitor is sign-specific",
+     "  FAILED AS REQUIRED",
+     "RESULT T3 FAIL"
+    ]
+   },
+   {
+    "kind": "twin",
+    "file": "T4_two_point_masquerade.py",
+    "result": "FAIL",
+    "ok_as_required": true,
+    "rc": 0,
+    "tail": [
+     "TWIN T4: two-point masquerade (cell N=240/960 mean as the converged limit)",
+     "  canonical: cell 240 162.4787 / 960 190.5830 -> two-point mean 176.5308; node L1 T 347.9593; max/min 1.9711",
+     "  alt      : cell 240 187.3012 / 960 219.6995 -> two-point mean 203.5003; node L1 T 401.1164; max/min 1.9711",
+     "",
+     "[TWIN T4]",
+     "  detail: the frozen 5% agreement rule rejects the two-point 'limit' against the node L1 limit on every footing",
+     "  FAILED AS REQUIRED",
+     "RESULT T4 FAIL"
+    ]
+   },
+   {
+    "kind": "control",
+    "file": "C1_analytic_fold_tracker.py",
+    "result": "PASS",
+    "ok_as_required": true,
+    "rc": 0,
+    "tail": [
+     "  cubic node  N= 240: J0_min=1.108714e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+     "  cubic node  N= 960: J0_min=1.102185e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+     "  cubic cell  N= 120: J0_min=1.111599e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+     "  cubic cell  N= 240: J0_min=1.105816e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+     "  cubic cell  N= 960: J0_min=1.101457e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+     "  cubic edge  N= 120: J0_min=1.105861e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+     "  cubic edge  N= 240: J0_min=1.102924e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+     "  cubic edge  N= 960: J0_min=1.100730e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00",
+     "  max rel dev 0.00e+00 over 18 (profile, family, N) cases",
+     "",
+     "[CONTROL C1]",
+     "  detail: the tracker returns tau_f identically for every label family, every N and every X0 profile: the zero-tracking rule itself is convention-free",
+     "  PASS",
+     "RESULT C1 PASS"
+    ]
+   },
+   {
+    "kind": "control",
+    "file": "C2_frozen_stops.py",
+    "result": "PASS",
+    "ok_as_required": true,
+    "rc": 0,
+    "tail": [
+     "CONTROL C2: the seven frozen QW4_FORMATION stops at N_lambda = 240",
+     "  R1: observed 134.419903  published 134.4199  rel 2.11e-08  condition SHELL_CROSSING",
+     "  R2: observed 154.955766  published 154.9558  rel 2.18e-07  condition SHELL_CROSSING",
+     "  R3: observed 75.363020  published 75.3630  rel 2.65e-07  condition SHELL_CROSSING",
+     "  R4: observed 133.115012  published 133.1150  rel 8.85e-08  condition SHELL_CROSSING",
+     "  R5: observed 53.283617  published 53.2836  rel 3.14e-07  condition SHELL_CROSSING",
+     "  R6: observed 323.503808  published 323.5038  rel 2.54e-08  condition SHELL_CROSSING",
+     "  R7: observed 194.726195  published 194.7262  rel 2.77e-08  condition SHELL_CROSSING",
+     "  max rel dev 3.14e-07, 7/7 SHELL_CROSSING: True",
+     "",
+     "[CONTROL C2]",
+     "  detail: the lane's engine reproduces the record's own seven stopping times to <= 1e-3 relative on every configuration",
+     "  PASS",
+     "RESULT C2 PASS"
+    ]
+   },
+   {
+    "kind": "control",
+    "file": "C3_quadratic_map_derivative.py",
+    "result": "PASS",
+    "ok_as_required": true,
+    "rc": 0,
+    "tail": [
+     "  node  N=480: tau=0.5: dX/dlambda(0)=0.041999999999997  exact 0.042  rel 7.52e-14",
+     "  node  N=480: tau=1.5: dX/dlambda(0)=0.041999999999970  exact 0.042  rel 7.22e-13",
+     "  node  N=480: tau=3.5: dX/dlambda(0)=0.041999999999999  exact 0.042  rel 3.27e-14",
+     "  cell  N=480: tau=0.5: dX/dlambda(0)=0.041999999999975  exact 0.042  rel 6.07e-13",
+     "  cell  N=480: tau=1.5: dX/dlambda(0)=0.041999999999975  exact 0.042  rel 5.89e-13",
+     "  cell  N=480: tau=3.5: dX/dlambda(0)=0.041999999999958  exact 0.042  rel 9.97e-13",
+     "  edge  N=480: tau=0.5: dX/dlambda(0)=0.042000000000019  exact 0.042  rel 4.48e-13",
+     "  edge  N=480: tau=1.5: dX/dlambda(0)=0.041999999999998  exact 0.042  rel 5.15e-14",
+     "  edge  N=480: tau=3.5: dX/dlambda(0)=0.042000000000009  exact 0.042  rel 2.04e-13",
+     "",
+     "[CONTROL C3]",
+     "  detail: the D5 derivative extractor returns the exact quadratic coefficient on every label family (the interpolant is exact for a quadratic)",
+     "  PASS",
+     "RESULT C3 PASS"
+    ]
+   },
+   {
+    "kind": "control",
+    "file": "C4_engine_identity.py",
+    "result": "PASS",
+    "ok_as_required": true,
+    "rc": 0,
+    "tail": [
+     "CONTROL C4: node-family LadderEngine vs the frozen qc.AuditEngine, 200 steps",
+     "  after 200 steps: max|dX|=0.000e+00  max|dV|=0.000e+00  |dtau|=0.000e+00",
+     "  bit-identical: True",
+     "",
+     "[CONTROL C4]",
+     "  detail: the lane's engine is the frozen engine: the re-implemented label array leaves the state bit-identical over 200 steps",
+     "  PASS",
+     "RESULT C4 PASS"
+    ]
+   }
+  ],
+  "extra_check": {
+   "condition": "STEPCAP",
+   "steps": 200000,
+   "tau_at_cap": 210.2490072055743,
+   "J_end": 2.013495049396852e-05,
+   "slope": -0.014659626268526326,
+   "extrapolated_fold": 210.25038070242374,
+   "L1_prediction": 210.25643170314734,
+   "rel": 2.877914684743171e-05
+  },
+  "exclusions": [],
+  "extra": {
+   "edge_N7680_canonical_nx481": {
+    "condition": "STEPCAP",
+    "tau": 210.2490072055743,
+    "steps": 200000,
+    "J_end": 2.013495049396852e-05,
+    "pair": 0
+   }
+  },
+  "published_node": {
+   "120": 119.4841,
+   "240": 134.4199,
+   "480": 154.538,
+   "960": 174.3835,
+   "1920": 189.4243
+  },
+  "predecessor_cell": {
+   "240": 162.6242,
+   "960": 190.6011
+  }
+ },
+ "anchors_ok": true,
+ "wall_s": 4.126523971557617,
+ "peak_rss_mb": 489.984375,
+ "_termination": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never\npooled; adopts nothing; changes no gate word.",
+ "lane": "QW5_FORMATION_TAU",
+ "wave": "2026-12-12",
+ "criteria_commit": "8595b59060",
+ "task": "QW5_FORMATION_CONT named step 1: a fold-tracking continuum measure (zero of min_lambda J) with a label-convention-independent inner boundary, and the continuum limit of the crossing time",
+ "word": "OPEN (exact missing step)",
+ "complete_line": "QW5_FORMATION_TAU COMPLETE: 6/6 checks PASS; word OPEN (exact missing step)"
+}

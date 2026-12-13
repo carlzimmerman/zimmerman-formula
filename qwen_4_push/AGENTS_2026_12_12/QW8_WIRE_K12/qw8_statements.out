@@ -1,0 +1,376 @@
+# QW8_WIRE_K12 Lean build. qwen_4_push wave 2026-12-12. Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+# the printed statements of the wired variant and its witnesses
+MARK master_before
+TheoryOfGravity.certified.{u, u_1, u_2} (Lam kappa share : ℝ) (hLam : 0 < Lam) (hkappa : kappa = 1 / 2)
+  (hshare : share = 5.41) {Qm Cm : ℝ → ℝ} {eta u1 u2 : ℝ} (hC1Slice : QW5ShortTime.MethodOfLines Qm Cm eta u1 u2)
+  (hSymmetriser : TheoryOfGravity.SymmetriserExists) (hStationary : TheoryOfGravity.StationaryMember Qm Cm eta u1 u2) :
+  (∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+      [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] {Ω : Set E},
+      2 ≤ Module.finrank ℝ E →
+        MeasurableSet Ω →
+          Bornology.IsBounded Ω →
+            ∀ (K : SOB1.Coef) (ell : QW5.S2bMulti.H Ω →L[ℝ] ℝ), QW5.S2bMulti.ExistsUniqueMin K Ω ell) ∧
+    (∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (K : SOB1.Coef) (p q : E),
+        K.c / K.a0 ^ 2 * (‖p - q‖ ^ 3 / (K.a0 + ‖p - q‖)) ≤ inner ℝ (K.Df p - K.Df q) (p - q)) ∧
+      (∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (K : SOB1.Coef) (p q : E),
+          K.c / K.a0 ^ 2 * ((‖q‖ / 2) ^ 3 / (K.a0 + ‖q‖ / 2)) ≤ K.Pf (p + q) - K.Pf p - inner ℝ (K.Df p) q) ∧
+        (∀ (a b : ℝ), QW5.S2bBuild.PoincareTest a b ↔ QW5.S2bBuild.PoincareCC a b) ∧
+          (∀ (K : SOB1.Coef) (a b : ℝ), QW5.S2bBuild.WLSC K a b) ∧
+            (∀ (a b : ℝ), QW5.S2bBuild.PoincareTest a b) ∧
+              (∀ (K : SOB1.Coef) (a b : ℝ), QW5.S2bBuild.StrictConvexQ K a b) ∧
+                (∀ (K : SOB1.Coef) (a b : ℝ), QW5.S2bBuild.MidpointGap K a b) ∧
+                  (∀ (K : SOB1.Coef) (a b : ℝ) (ell : QW5.S2bBuild.H a b →L[ℝ] ℝ),
+                      QW5.S2bBuild.ExistsUniqueMin K a b ell) ∧
+                    (∀ (a b : ℝ), QW5.S2bClose.WeakSeqCompact a b) ∧
+                      (∀ (M : ℝ),
+                          0 < M →
+                            0 < Lam →
+                              9 * Lam * M ^ 2 < 1 →
+                                ∃ rh rc,
+                                  2 * M < rh ∧
+                                    rh < 3 * M ∧
+                                      3 * M < rc ∧
+                                        rc < 3 / √Lam ∧
+                                          QW5B7L.fL M Lam rh = 0 ∧
+                                            QW5B7L.fL M Lam rc = 0 ∧
+                                              ∀ (r : ℝ), 0 < r → QW5B7L.fL M Lam r = 0 → r = rh ∨ r = rc) ∧
+                        (∀ (T : ℝ → ℝ → ℝ), ¬∀ (U V : ℝ), QW5B7L.xiT kappa T U V = 1) ∧
+                          (∀ {Qm Cm : ℝ → ℝ} {eta u1 u2 : ℝ} (a : QW5ShortTime.MethodOfLines Qm Cm eta u1 u2),
+                              QW5Chain5.ShortTimeCoupledSolution Qm Cm eta u1 u2) ∧
+                            (∀ {Qm Cm : ℝ → ℝ} {eta u1 u2 : ℝ},
+                                QW5Chain5.ShortTimeCoupledSolution Qm Cm eta u1 u2 →
+                                  QW5Chain5.LocalMovingContinuation Qm eta u1 u2) ∧
+                              (∀ (eta u1 u2 B0 : ℝ),
+                                  0 < B0 → QW5Chain5.LocalMovingContinuation (fun u => -1 + B0 * u ^ 3) eta u1 u2) ∧
+                                (∀ {eps x eta b q : ℝ} {Qm : ℝ → ℝ} {Q V C : ℝ → ℝ → ℝ} {T f : ℝ → ℝ},
+                                    0 < eps →
+                                      0 < x →
+                                        b = eta * x →
+                                          QW5Chain5.MovingFields eps Qm eta (24 / 25 * x) x Q V C →
+                                            (∀ τ ∈ Set.Ico 0 eps, ContDiff ℝ 2 (C τ)) →
+                                              (∀ τ ∈ Set.Ico 0 eps, ∀ s ∈ QW5Chain5.J, q ≤ Q τ (x * (1 - s))) →
+                                                (∀ τ ∈ Set.Ico 0 eps, AntitoneOn (QW5Chain5.Cs C x τ) QW5Chain5.J) →
+                                                  (∀ τ ∈ Set.Ico 0 eps, 0 ≤ C τ (x * (1 - 1 / 25))) →
+                                                    (∀ τ ∈ Set.Ico 0 eps, Q τ x = T τ - 1) →
+                                                      200 ≤ b →
+                                                        112 ≤ x →
+                                                          (∀ τ ∈ Set.Ico 0 eps, 119 ≤ T τ) →
+                                                            q ≤ 120 →
+                                                              (∀ τ ∈ Set.Ico 0 eps, T τ - 1 - q ≤ 104 / 100) →
+                                                                (∀ τ ∈ Set.Ico 0 eps,
+                                                                    (1 - f τ) * T τ * (1 - |(Q τ x - C τ x) / x ^ 2|) =
+                                                                      (Q τ x - C τ x) / x ^ 2 * x ^ 2) →
+                                                                  ∀ τ ∈ Set.Ico 0 eps, 99 / 100 ≤ f τ) ∧
+                                  (∀ {b x T q f : ℝ} {C Q p : ℝ → ℝ},
+                                      (∀ s ∈ Astra63.Bridge.I,
+                                          ContDiffAt ℝ 2 Q s ∧ ContDiffAt ℝ 2 C s ∧ ContDiffAt ℝ 2 p s) →
+                                        (∀ s ∈ Astra63.Bridge.I, p s * x ^ 2 = Q s - C s ∧ |p s| < 1) →
+                                          (∀ s ∈ Astra63.Bridge.I,
+                                              deriv (deriv C) s + 2 * deriv C s / (1 - s) =
+                                                -b ^ 2 * (Q s - C s) / (1 - |p s|)) →
+                                            (∀ s ∈ Astra63.Bridge.I, q ≤ Q s) ∧
+                                                AntitoneOn C Astra63.Bridge.I ∧ 0 ≤ C (1 / 25) →
+                                              Q 0 = T - 1 ∧
+                                                  200 ≤ b ∧ 112 ≤ x ∧ 119 ≤ T ∧ q ≤ 120 ∧ T - 1 - q ≤ 104 / 100 →
+                                                (1 - f) * T * (1 - |p 0|) = p 0 * x ^ 2 → 99 / 100 ≤ f) ∧
+                                    (∀ {b x T f q : ℝ} {z v a Q p : ℝ → ℝ},
+                                        200 ≤ b →
+                                          112 ≤ x →
+                                            119 ≤ T →
+                                              q ≤ 120 →
+                                                T - 1 - q ≤ 104 / 100 →
+                                                  Q 0 = T - 1 →
+                                                    (∀ s ∈ Set.Icc 0 (1 / 25), q ≤ Q s) →
+                                                      (∀ s ∈ Set.Icc 0 (1 / 25), HasDerivAt z (v s) s) →
+                                                        (∀ s ∈ Set.Icc 0 (1 / 25), HasDerivAt v (a s) s) →
+                                                          24 / 25 * z (1 / 25) ≤ q →
+                                                            (∀ s ∈ Set.Icc 0 (1 / 25), z s ≤ (1 - s) * v s) →
+                                                              (∀ s ∈ Set.Icc 0 (1 / 25), |p s| < 1) →
+                                                                (∀ s ∈ Set.Icc 0 (1 / 25),
+                                                                    ((1 - s) * ((1 - s) * a s - 2 * v s) +
+                                                                          2 * ((1 - s) * v s - z s)) *
+                                                                        (1 - |p s|) =
+                                                                      b ^ 2 * (1 - s) * (Q s - q + (1 - s) * z s)) →
+                                                                  p 0 * x ^ 2 = Q 0 - (q - z 0) →
+                                                                    (1 - f) * T * (1 - |p 0|) = Q 0 - (q - z 0) →
+                                                                      99 / 100 ≤ f) ∧
+                                      (∀ {Qu N U Udot : ℝ},
+                                          Qu = 4 * Real.pi * U ^ 2 * N →
+                                            Udot * Qu - 4 * Real.pi * U ^ 2 * N * Udot = 0) ∧
+                                        (∀ {u z a J b p Q C : ℝ},
+                                            0 < u →
+                                              0 ≤ z →
+                                                |p| < 1 →
+                                                  Q - C = u * z →
+                                                    u * a - 2 * z / u = b ^ 2 * (Q - C) / (1 - |p|) - J →
+                                                      J ≤ 0 → b ^ 2 * z + 2 * z / u ^ 2 ≤ a) ∧
+                                          (∀ (eps alpha : ℝ),
+                                              eps ≠ 0 →
+                                                alpha ≠ 0 →
+                                                  (0 < QW5HS.Akin eps ∧
+                                                      0 < QW5HS.Bgrad alpha ∧ 0 < QW5HS.cs2 eps alpha ↔
+                                                    0 < alpha ∧ alpha < 2 ∧ (0 < eps ∨ eps < -2 / 3))) ∧
+                                            (∀ (a0 mu n n1 a r1 rr : ℝ),
+                                                a0 ≠ 0 →
+                                                  n ≠ 0 →
+                                                    a ≠ 0 →
+                                                      1 + |n1| / (a0 * n * a) ≠ 0 →
+                                                        SLP1.Erad a0 Lam mu n n1 a r1 rr =
+                                                          1 - QW5R5.Qsl n n1 a r1 rr ^ 2 - Lam * rr ^ 2 +
+                                                              mu ^ 2 * rr ^ 2 * (1 / n - 1) ^ 2 +
+                                                            2 * a0 ^ 2 * rr ^ 2 * QW5R5.rho (|n1| / (a0 * n * a))) ∧
+                                              (∀ {a b : ℝ},
+                                                  0 < a →
+                                                    a < b →
+                                                      (∀ (u φ : QW5.S14bT.SmoothShell b) (j : Fin 3),
+                                                          ∫ (x : QW5.S14bT.X) in QW5.S14bT.gradedShell a b,
+                                                              ↑u x * (fderiv ℝ (↑φ) x) (EuclideanSpace.single j 1) =
+                                                            -∫ (x : QW5.S14bT.X) in QW5.S14bT.gradedShell a b,
+                                                                (fderiv ℝ (↑u) x) (EuclideanSpace.single j 1) * ↑φ x) →
+                                                        ∀ (u φ : QW5.S14bT.SmoothShell b) (j : Fin 3),
+                                                          ∫ (x : QW5.S14bT.X) in Metric.closedBall 0 a,
+                                                              (fderiv ℝ (fun y => ↑u y * ↑φ y) x)
+                                                                (EuclideanSpace.single j 1) =
+                                                            0) ∧
+                                                (∀ {a0 k R0 A ε T : ℝ},
+                                                    0 < a0 →
+                                                      0 ≤ k →
+                                                        0 < R0 →
+                                                          0 < A →
+                                                            0 < ε →
+                                                              0 ≤ T →
+                                                                ∀ {ψ : (Fin 4 → ℝ) → ℝ},
+                                                                  ContDiff ℝ 2 ψ →
+                                                                    ∀ {Ks : Set (Fin 3 → ℝ)},
+                                                                      IsCompact Ks →
+                                                                        ELV1.D3.SuppKI (Set.Ioo (-1) (T + 1)) Ks ψ →
+                                                                          (∀ (z : Fin 4 → ℝ),
+                                                                              z 0 ∈ Set.Ioo (-1) (T + 1) →
+                                                                                Fin.tail z ≠ 0 →
+                                                                                  A *
+                                                                                      ELV1.D3.pdi (ELV1.D3.pdi ψ 0) 0
+                                                                                        z =
+                                                                                    ∑ j,
+                                                                                      ELV1.D3.pdi
+                                                                                        (ELV1.D3.gflux
+                                                                                          (QW4EC.GALift a0 k R0) ψ j)
+                                                                                        j.succ z) →
+                                                                            ∀ t ∈ Set.Icc 0 T,
+                                                                              ELV1.D3.l2s ψ t ≤
+                                                                                (ELV1.D3.l2s ψ 0 +
+                                                                                    2 *
+                                                                                        ELV1.D3.energy (fun x => A)
+                                                                                          (QW4EC.GALift a0 k R0) ψ 0 /
+                                                                                      (A * ε ^ 2)) *
+                                                                                  Real.exp (ε * t)) ∧
+                                                  ∀ {W : ℝ → ℝ} {K a0 : ℝ} {P S : ℝ → ℝ},
+                                                    (∀ (x : ℝ), HasDerivAt S (deriv S x) x) →
+                                                      (∀ (x : ℝ), HasDerivAt (deriv S) (deriv (deriv S) x) x) →
+                                                        (∀ (x : ℝ),
+                                                            HasDerivAt (fun y => deriv W (K * deriv P y / a0))
+                                                              (deriv (fun y => deriv W (K * deriv P y / a0)) x) x) →
+                                                          DifferentiableOn ℝ (QW5PE.PhiP W K a0 P S)
+                                                              (Set.Ioo (-1) (2 / 25)) →
+                                                            (∀ x ∈ Set.Ioo (-1) (2 / 25), QW5PE.ELPB W K a0 P S x = 0) →
+                                                              QW5PE.PhiP W K a0 P S 0 = 0 →
+                                                                ∀ {x : ℝ},
+                                                                  x ∈ QW5PE.I →
+                                                                    x ≠ 0 →
+                                                                      deriv S x = K / a0 * deriv W (K * deriv P x / a0)
+PREMISES TheoryOfGravity.certified explicit 9 implicit 5
+CONJUNCTS TheoryOfGravity.certified top-level 25
+MARK v3_after
+TheoryOfGravity.certifiedV3.{u, u_1, u_2} (Lam kappa share : ℝ) (hLam : 0 < Lam) (hkappa : kappa = 1 / 2)
+  (hshare : share = 5.41) {Qm Cm : ℝ → ℝ} {eta u1 u2 : ℝ} (hC1Slice : QW5ShortTime.MethodOfLines Qm Cm eta u1 u2)
+  (hStationary : TheoryOfGravity.StationaryMember Qm Cm eta u1 u2) :
+  ((∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+        [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] {Ω : Set E},
+        2 ≤ Module.finrank ℝ E →
+          MeasurableSet Ω →
+            Bornology.IsBounded Ω →
+              ∀ (K : SOB1.Coef) (ell : QW5.S2bMulti.H Ω →L[ℝ] ℝ), QW5.S2bMulti.ExistsUniqueMin K Ω ell) ∧
+      (∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (K : SOB1.Coef) (p q : E),
+          K.c / K.a0 ^ 2 * (‖p - q‖ ^ 3 / (K.a0 + ‖p - q‖)) ≤ inner ℝ (K.Df p - K.Df q) (p - q)) ∧
+        (∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (K : SOB1.Coef) (p q : E),
+            K.c / K.a0 ^ 2 * ((‖q‖ / 2) ^ 3 / (K.a0 + ‖q‖ / 2)) ≤ K.Pf (p + q) - K.Pf p - inner ℝ (K.Df p) q) ∧
+          (∀ (a b : ℝ), QW5.S2bBuild.PoincareTest a b ↔ QW5.S2bBuild.PoincareCC a b) ∧
+            (∀ (K : SOB1.Coef) (a b : ℝ), QW5.S2bBuild.WLSC K a b) ∧
+              (∀ (a b : ℝ), QW5.S2bBuild.PoincareTest a b) ∧
+                (∀ (K : SOB1.Coef) (a b : ℝ), QW5.S2bBuild.StrictConvexQ K a b) ∧
+                  (∀ (K : SOB1.Coef) (a b : ℝ), QW5.S2bBuild.MidpointGap K a b) ∧
+                    (∀ (K : SOB1.Coef) (a b : ℝ) (ell : QW5.S2bBuild.H a b →L[ℝ] ℝ),
+                        QW5.S2bBuild.ExistsUniqueMin K a b ell) ∧
+                      (∀ (a b : ℝ), QW5.S2bClose.WeakSeqCompact a b) ∧
+                        (∀ (M : ℝ),
+                            0 < M →
+                              0 < Lam →
+                                9 * Lam * M ^ 2 < 1 →
+                                  ∃ rh rc,
+                                    2 * M < rh ∧
+                                      rh < 3 * M ∧
+                                        3 * M < rc ∧
+                                          rc < 3 / √Lam ∧
+                                            QW5B7L.fL M Lam rh = 0 ∧
+                                              QW5B7L.fL M Lam rc = 0 ∧
+                                                ∀ (r : ℝ), 0 < r → QW5B7L.fL M Lam r = 0 → r = rh ∨ r = rc) ∧
+                          (∀ (T : ℝ → ℝ → ℝ), ¬∀ (U V : ℝ), QW5B7L.xiT kappa T U V = 1) ∧
+                            (∀ {Qm Cm : ℝ → ℝ} {eta u1 u2 : ℝ} (a : QW5ShortTime.MethodOfLines Qm Cm eta u1 u2),
+                                QW5Chain5.ShortTimeCoupledSolution Qm Cm eta u1 u2) ∧
+                              (∀ {Qm Cm : ℝ → ℝ} {eta u1 u2 : ℝ},
+                                  QW5Chain5.ShortTimeCoupledSolution Qm Cm eta u1 u2 →
+                                    QW5Chain5.LocalMovingContinuation Qm eta u1 u2) ∧
+                                (∀ (eta u1 u2 B0 : ℝ),
+                                    0 < B0 → QW5Chain5.LocalMovingContinuation (fun u => -1 + B0 * u ^ 3) eta u1 u2) ∧
+                                  (∀ {eps x eta b q : ℝ} {Qm : ℝ → ℝ} {Q V C : ℝ → ℝ → ℝ} {T f : ℝ → ℝ},
+                                      0 < eps →
+                                        0 < x →
+                                          b = eta * x →
+                                            QW5Chain5.MovingFields eps Qm eta (24 / 25 * x) x Q V C →
+                                              (∀ τ ∈ Set.Ico 0 eps, ContDiff ℝ 2 (C τ)) →
+                                                (∀ τ ∈ Set.Ico 0 eps, ∀ s ∈ QW5Chain5.J, q ≤ Q τ (x * (1 - s))) →
+                                                  (∀ τ ∈ Set.Ico 0 eps, AntitoneOn (QW5Chain5.Cs C x τ) QW5Chain5.J) →
+                                                    (∀ τ ∈ Set.Ico 0 eps, 0 ≤ C τ (x * (1 - 1 / 25))) →
+                                                      (∀ τ ∈ Set.Ico 0 eps, Q τ x = T τ - 1) →
+                                                        200 ≤ b →
+                                                          112 ≤ x →
+                                                            (∀ τ ∈ Set.Ico 0 eps, 119 ≤ T τ) →
+                                                              q ≤ 120 →
+                                                                (∀ τ ∈ Set.Ico 0 eps, T τ - 1 - q ≤ 104 / 100) →
+                                                                  (∀ τ ∈ Set.Ico 0 eps,
+                                                                      (1 - f τ) * T τ *
+                                                                          (1 - |(Q τ x - C τ x) / x ^ 2|) =
+                                                                        (Q τ x - C τ x) / x ^ 2 * x ^ 2) →
+                                                                    ∀ τ ∈ Set.Ico 0 eps, 99 / 100 ≤ f τ) ∧
+                                    (∀ {b x T q f : ℝ} {C Q p : ℝ → ℝ},
+                                        (∀ s ∈ Astra63.Bridge.I,
+                                            ContDiffAt ℝ 2 Q s ∧ ContDiffAt ℝ 2 C s ∧ ContDiffAt ℝ 2 p s) →
+                                          (∀ s ∈ Astra63.Bridge.I, p s * x ^ 2 = Q s - C s ∧ |p s| < 1) →
+                                            (∀ s ∈ Astra63.Bridge.I,
+                                                deriv (deriv C) s + 2 * deriv C s / (1 - s) =
+                                                  -b ^ 2 * (Q s - C s) / (1 - |p s|)) →
+                                              (∀ s ∈ Astra63.Bridge.I, q ≤ Q s) ∧
+                                                  AntitoneOn C Astra63.Bridge.I ∧ 0 ≤ C (1 / 25) →
+                                                Q 0 = T - 1 ∧
+                                                    200 ≤ b ∧ 112 ≤ x ∧ 119 ≤ T ∧ q ≤ 120 ∧ T - 1 - q ≤ 104 / 100 →
+                                                  (1 - f) * T * (1 - |p 0|) = p 0 * x ^ 2 → 99 / 100 ≤ f) ∧
+                                      (∀ {b x T f q : ℝ} {z v a Q p : ℝ → ℝ},
+                                          200 ≤ b →
+                                            112 ≤ x →
+                                              119 ≤ T →
+                                                q ≤ 120 →
+                                                  T - 1 - q ≤ 104 / 100 →
+                                                    Q 0 = T - 1 →
+                                                      (∀ s ∈ Set.Icc 0 (1 / 25), q ≤ Q s) →
+                                                        (∀ s ∈ Set.Icc 0 (1 / 25), HasDerivAt z (v s) s) →
+                                                          (∀ s ∈ Set.Icc 0 (1 / 25), HasDerivAt v (a s) s) →
+                                                            24 / 25 * z (1 / 25) ≤ q →
+                                                              (∀ s ∈ Set.Icc 0 (1 / 25), z s ≤ (1 - s) * v s) →
+                                                                (∀ s ∈ Set.Icc 0 (1 / 25), |p s| < 1) →
+                                                                  (∀ s ∈ Set.Icc 0 (1 / 25),
+                                                                      ((1 - s) * ((1 - s) * a s - 2 * v s) +
+                                                                            2 * ((1 - s) * v s - z s)) *
+                                                                          (1 - |p s|) =
+                                                                        b ^ 2 * (1 - s) * (Q s - q + (1 - s) * z s)) →
+                                                                    p 0 * x ^ 2 = Q 0 - (q - z 0) →
+                                                                      (1 - f) * T * (1 - |p 0|) = Q 0 - (q - z 0) →
+                                                                        99 / 100 ≤ f) ∧
+                                        (∀ {Qu N U Udot : ℝ},
+                                            Qu = 4 * Real.pi * U ^ 2 * N →
+                                              Udot * Qu - 4 * Real.pi * U ^ 2 * N * Udot = 0) ∧
+                                          (∀ {u z a J b p Q C : ℝ},
+                                              0 < u →
+                                                0 ≤ z →
+                                                  |p| < 1 →
+                                                    Q - C = u * z →
+                                                      u * a - 2 * z / u = b ^ 2 * (Q - C) / (1 - |p|) - J →
+                                                        J ≤ 0 → b ^ 2 * z + 2 * z / u ^ 2 ≤ a) ∧
+                                            (∀ (eps alpha : ℝ),
+                                                eps ≠ 0 →
+                                                  alpha ≠ 0 →
+                                                    (0 < QW5HS.Akin eps ∧
+                                                        0 < QW5HS.Bgrad alpha ∧ 0 < QW5HS.cs2 eps alpha ↔
+                                                      0 < alpha ∧ alpha < 2 ∧ (0 < eps ∨ eps < -2 / 3))) ∧
+                                              (∀ (a0 mu n n1 a r1 rr : ℝ),
+                                                  a0 ≠ 0 →
+                                                    n ≠ 0 →
+                                                      a ≠ 0 →
+                                                        1 + |n1| / (a0 * n * a) ≠ 0 →
+                                                          SLP1.Erad a0 Lam mu n n1 a r1 rr =
+                                                            1 - QW5R5.Qsl n n1 a r1 rr ^ 2 - Lam * rr ^ 2 +
+                                                                mu ^ 2 * rr ^ 2 * (1 / n - 1) ^ 2 +
+                                                              2 * a0 ^ 2 * rr ^ 2 * QW5R5.rho (|n1| / (a0 * n * a))) ∧
+                                                (∀ {a b : ℝ},
+                                                    0 < a →
+                                                      a < b →
+                                                        (∀ (u φ : QW5.S14bT.SmoothShell b) (j : Fin 3),
+                                                            ∫ (x : QW5.S14bT.X) in QW5.S14bT.gradedShell a b,
+                                                                ↑u x * (fderiv ℝ (↑φ) x) (EuclideanSpace.single j 1) =
+                                                              -∫ (x : QW5.S14bT.X) in QW5.S14bT.gradedShell a b,
+                                                                  (fderiv ℝ (↑u) x) (EuclideanSpace.single j 1) *
+                                                                    ↑φ x) →
+                                                          ∀ (u φ : QW5.S14bT.SmoothShell b) (j : Fin 3),
+                                                            ∫ (x : QW5.S14bT.X) in Metric.closedBall 0 a,
+                                                                (fderiv ℝ (fun y => ↑u y * ↑φ y) x)
+                                                                  (EuclideanSpace.single j 1) =
+                                                              0) ∧
+                                                  (∀ {a0 k R0 A ε T : ℝ},
+                                                      0 < a0 →
+                                                        0 ≤ k →
+                                                          0 < R0 →
+                                                            0 < A →
+                                                              0 < ε →
+                                                                0 ≤ T →
+                                                                  ∀ {ψ : (Fin 4 → ℝ) → ℝ},
+                                                                    ContDiff ℝ 2 ψ →
+                                                                      ∀ {Ks : Set (Fin 3 → ℝ)},
+                                                                        IsCompact Ks →
+                                                                          ELV1.D3.SuppKI (Set.Ioo (-1) (T + 1)) Ks ψ →
+                                                                            (∀ (z : Fin 4 → ℝ),
+                                                                                z 0 ∈ Set.Ioo (-1) (T + 1) →
+                                                                                  Fin.tail z ≠ 0 →
+                                                                                    A *
+                                                                                        ELV1.D3.pdi (ELV1.D3.pdi ψ 0) 0
+                                                                                          z =
+                                                                                      ∑ j,
+                                                                                        ELV1.D3.pdi
+                                                                                          (ELV1.D3.gflux
+                                                                                            (QW4EC.GALift a0 k R0) ψ j)
+                                                                                          j.succ z) →
+                                                                              ∀ t ∈ Set.Icc 0 T,
+                                                                                ELV1.D3.l2s ψ t ≤
+                                                                                  (ELV1.D3.l2s ψ 0 +
+                                                                                      2 *
+                                                                                          ELV1.D3.energy (fun x => A)
+                                                                                            (QW4EC.GALift a0 k R0) ψ 0 /
+                                                                                        (A * ε ^ 2)) *
+                                                                                    Real.exp (ε * t)) ∧
+                                                    ∀ {W : ℝ → ℝ} {K a0 : ℝ} {P S : ℝ → ℝ},
+                                                      (∀ (x : ℝ), HasDerivAt S (deriv S x) x) →
+                                                        (∀ (x : ℝ), HasDerivAt (deriv S) (deriv (deriv S) x) x) →
+                                                          (∀ (x : ℝ),
+                                                              HasDerivAt (fun y => deriv W (K * deriv P y / a0))
+                                                                (deriv (fun y => deriv W (K * deriv P y / a0)) x) x) →
+                                                            DifferentiableOn ℝ (QW5PE.PhiP W K a0 P S)
+                                                                (Set.Ioo (-1) (2 / 25)) →
+                                                              (∀ x ∈ Set.Ioo (-1) (2 / 25),
+                                                                  QW5PE.ELPB W K a0 P S x = 0) →
+                                                                QW5PE.PhiP W K a0 P S 0 = 0 →
+                                                                  ∀ {x : ℝ},
+                                                                    x ∈ QW5PE.I →
+                                                                      x ≠ 0 →
+                                                                        deriv S x =
+                                                                          K / a0 * deriv W (K * deriv P x / a0)) ∧
+    TheoryOfGravity.SymmetriserExists
+PREMISES TheoryOfGravity.certifiedV3 explicit 8 implicit 5
+CONJUNCTS TheoryOfGravity.certifiedV3 top-level 26
+MARK witnesses
+TheoryOfGravity.k12_witnesses_pinned :
+  ∃ k1 k2 H,
+    k1 = 1 ∧
+      k2 = 1 / 8 ∧
+        H = Matrix.diagonal ![1, 8] ∧ k1 ≠ 0 ∧ k2 ≠ 0 ∧ H ≠ 1 ∧ ∀ (x : Fin 2 → ℚ), x ≠ 0 → 0 < x ⬝ᵥ H.mulVec x
+QW7D.k1Rec_value : QW7D.k1Rec = 1
+QW7D.k2Rec_value : QW7D.k2Rec = 1 / 8
+QW7D.Hrec_value : QW7D.Hrec = Matrix.diagonal ![1, 8]
+QW7D.Hrec_ne_one : QW7D.Hrec ≠ 1
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

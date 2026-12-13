@@ -1,0 +1,2884 @@
+{
+ "lane": "QW5_VERIFY_NUM",
+ "wave": "qwen_4_push 2026-12-12",
+ "protocol": "FROZEN_CRITERIA.md sections 1-4",
+ "totals": {
+  "lanes": 9,
+  "numbers": 287,
+  "match": 280,
+  "diff": 7,
+  "json_files": 30,
+  "json_match": 30,
+  "findings": 6,
+  "notes": 5,
+  "criteria_first_pass": 9,
+  "criteria_first_fail": 0
+ },
+ "lanes": [
+  {
+   "lane": "QW4_GRID_RATIONALS",
+   "cmd": "./run_lane.sh",
+   "exit": "0 (C0/C1/C2=0; T1/T2=2 as frozen)",
+   "wall": "1.45 s",
+   "captures": "the six .out files are rewritten: identical except peak-RSS lines; results JSON identical"
+  },
+  {
+   "lane": "QW4_FORMATION",
+   "cmd": "python3 qw4_formation.py",
+   "exit": "0",
+   "wall": "49.2 s",
+   "captures": "stdout capture vs committed qw4_formation.out: only per-run wall/s lines differ (20 lines); results JSON differs only in wall_s/peak_rss_mb"
+  },
+  {
+   "lane": "QW4_G0B_FLUX",
+   "cmd": "identity; MUTATE=1 identity; cosmo; MUTATE=1 cosmo; verify; MUTATE=1 verify; make_numbers",
+   "exit": "0,1,0,1,0,1,0 (as declared)",
+   "wall": "<1 s each",
+   "captures": "all 13 .out/.json rewritten and byte-identical"
+  },
+  {
+   "lane": "QW4_CARRIER_BUILD",
+   "cmd": "python3 scripts/qw4_build.py ; python3 scripts/qw4_machinery_check.py",
+   "exit": "0, 0",
+   "wall": "0.68 s, 0.47 s",
+   "captures": "fresh stdout captures byte-identical to QW4_CARRIER_BUILD.out and QW4_MACHINERY_CHECK.out (0 diff lines); results JSON rewritten identical"
+  },
+  {
+   "lane": "QW4_A4_HUD_JOIN",
+   "cmd": "python3 -I -B join_qw4_a4.py ; ... --mutate",
+   "exit": "0, 0",
+   "wall": "2.70 s, 0.08 s",
+   "captures": "fresh stdout captures byte-identical to both committed .out files (0 diff lines); both JSONs rewritten identical"
+  },
+  {
+   "lane": "QW4_LENSING_HALF",
+   "cmd": "qw4_lensing_sym.py ; qw4_lensing_num.py ; qw4_lensing_MUTATE.py ; qw4_lensing_merge.py",
+   "exit": "0,0,0,0",
+   "wall": "~1.2 s total",
+   "captures": "fresh stdout captures byte-identical to all four committed .out files (0 diff lines); all four JSONs rewritten identical"
+  },
+  {
+   "lane": "QW4_BOLTZ",
+   "cmd": "qw4_boltz_einstein.py ; qw4_boltz_rhs.py --dump ; qw4_boltz_recomb.py ; qw4_boltz_checks.py --fast",
+   "exit": "0,0,0,0",
+   "wall": "4.6 s, 0.3 s, 0.2 s, 117 s",
+   "captures": "checks.out rewritten byte-identical; einstein_derivation.out and recomb.out identical; rhs_dump.out differs only in signed zeros (-0. vs 0.); phase/result JSON differ only in wall"
+  },
+  {
+   "lane": "QW4_A1_CENTRES",
+   "cmd": "a1_numbers.py ; a1_map.py ; a1_assembly.py",
+   "exit": "0,0,0",
+   "wall": "<0.1 s total",
+   "captures": "the six numeric .out/.json rewritten byte-identical (the Lean artefacts qw4a1_*.out are not rebuilt; the Lean lane owns them)"
+  },
+  {
+   "lane": "QW4_HCK1_JUNCTION",
+   "cmd": "qw4_counts.py ; qw4_counts.py MUTATE ; qw4_kl.py ; qw4_mutate.py ; qw4_verify.py ; qw4_assemble.py",
+   "exit": "0 x6",
+   "wall": "53.6 s, 61.1 s, 176 s, 91.6 s, 7.5 s, 0.02 s",
+   "captures": "the .out files are rewritten: numbers identical; diffs are the timing brackets plus the missing termination line (N3); all JSON byte-identical"
+  }
+ ],
+ "rows": [
+  {
+   "id": "GRID-01",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "c/canonical R (Mpc)",
+   "reported": "1.026156",
+   "rerun": "measured: b = [203.17887620878798, 203.17887620878798]  (R = [1.0261559404484242, 1.0261559404484242] Mpc)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "GRID-02",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "c/canonical b = 198R",
+   "reported": "203.1789",
+   "rerun": "measured: b = [203.17887620878798, 203.17887620878798]  (R = [1.0261559404484242, 1.0261559404484242] Mpc)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "GRID-03",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "c/canonical x = xta",
+   "reported": "112.12474",
+   "rerun": "xta   = 112.12474168671008  robust [112.124741686, 112.124741687]",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "GRID-04",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "c/canonical A = T(0.8R)",
+   "reported": "114.45195",
+   "rerun": "114.4519533328090559920906559300 (JSON bounds A_T08R)",
+   "verdict": "MATCH",
+   "note": "precision-limited: REPORT prints 8 s.f.; JSON carries the full interval; .out prints the K9 gap only"
+  },
+  {
+   "id": "GRID-05",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "c/canonical B = T(0.96R)",
+   "reported": "118.95497",
+   "rerun": "118.9549690136262799306867097085 (JSON bounds B_T096R)",
+   "verdict": "MATCH",
+   "note": "precision-limited: REPORT prints 8 s.f.; B = T(R) - gap agrees (119.97225 - 1.017278)"
+  },
+  {
+   "id": "GRID-06",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "c/canonical T(R)",
+   "reported": "119.97225",
+   "rerun": "measured: T(R) = [119.97224734654422119944612720932841307393, 119.97224734654422119944612720932841314638]",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "GRID-07",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "c/canonical q = B-1",
+   "reported": "117.95497",
+   "rerun": "measured: q = [117.95496901362627993068670970853106582726, 117.95496901362627993068670970853106588167]  (lo(q) = 117.95496901362628 >= 0: True)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "GRID-08",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "c/canonical gap T-B",
+   "reported": "1.017278",
+   "rerun": "measured: T(R) - T(0.96R) = [1.0172783329179412687594175007973471922699, 1.0172783329179412687594175007973473191105]",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "GRID-09",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "c/canonical h",
+   "reported": "1.089872",
+   "rerun": "measured: h = [1.0898716053671017380131213296282292816231, 1.0898716053671017380131213296282294084971]  vs x^2 >= 12571.957698311462",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "GRID-10",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "c/canonical L",
+   "reported": "0.222590",
+   "rerun": "measured: L = 0.22258957511451627 (y range [25.134050897929111, 26.181303018676157], y >= 1: True)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "GRID-11",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "c/canonical f_worst",
+   "reported": "0.990914848",
+   "rerun": "measured: f_worst = 0.99091484806378216 (exact rational see json (outward 60-digit))",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "GRID-12",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "m/canonical f_worst",
+   "reported": "0.990998438",
+   "rerun": "measured: f_worst = 0.99099843834251433 (exact rational see json (outward 60-digit))",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "GRID-13",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "p/canonical f_worst",
+   "reported": "0.990826805",
+   "rerun": "measured: f_worst = 0.99082680499363829 (exact rational see json (outward 60-digit))",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "GRID-14",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "c/alt R (Mpc)",
+   "reported": "1.026252",
+   "rerun": "measured: b = [203.19791796249393, 203.19791796249393]  (R = [1.0262521109216864, 1.0262521109216864] Mpc)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "GRID-15",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "c/alt b",
+   "reported": "203.1979",
+   "rerun": "measured: b = [203.19791796249393, 203.19791796249393]  (R = [1.0262521109216864, 1.0262521109216864] Mpc)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "GRID-16",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "m/alt f_worst",
+   "reported": "0.991111325",
+   "rerun": "measured: f_worst = 0.99111132499233889 (exact rational see json (outward 60-digit))",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "GRID-17",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "alt x = xta",
+   "reported": "123.27272",
+   "rerun": "xta   = 123.27271736087833  robust [123.27271736, 123.272717361]",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "GRID-18",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "largest composite interval width",
+   "reported": "1.282e-34",
+   "rerun": "1.2819193287315497346e-34 (max hi-lo over all JSON bounds)",
+   "verdict": "MATCH",
+   "note": "derived from the committed results-JSON interval bounds; the printed 1.253e-34/1.282e-34 table lives only in the uncommitted _scratch_widths.out (see N5)"
+  },
+  {
+   "id": "GRID-19",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "T1 catching b (canonical)",
+   "reported": "197.08350992252434",
+   "rerun": "[low-muR] c|canonical: premise K6 FAILS as planted | measured b = [197.08350992252434, 197.08350992252434]  (R = [0.99537126223497141, 0.99537126223497141] Mpc) | threshold 200",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "GRID-20",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "T1 catching b (alt)",
+   "reported": "197.1019804236191",
+   "rerun": "[low-muR] c|alt: premise K6 FAILS as planted | measured b = [197.1019804236191, 197.1019804236191]  (R = [0.99546454759403591, 0.99546454759403591] Mpc) | threshold 200",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "GRID-21",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "T2 catching gap m/alt",
+   "reported": "1.044043937027613",
+   "rerun": "[outer-jump] m|alt: premise K9 FAILS as planted | measured T(R) - T(0.96R) = [1.0440439370276136563338633791253377256849, 1.0440439370276136563338633791253378495690] | threshold [0, 104/100]",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "GRID-22",
+   "lane": "QW4_GRID_RATIONALS",
+   "quantity": "C0 replay worst f",
+   "reported": "0.990915",
+   "rerun": "c|canonical  1.02616  203.179  118.95497 119.97225   0.990915",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-01",
+   "lane": "QW4_FORMATION",
+   "quantity": "R1 tau* (E1 canonical)",
+   "reported": "134.4199",
+   "rerun": "terminated: SHELL_CROSSING at tau=134.4199 (step 6943, wall 3.6s)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-02",
+   "lane": "QW4_FORMATION",
+   "quantity": "R2 tau* (E1 alt)",
+   "reported": "154.9558",
+   "rerun": "terminated: SHELL_CROSSING at tau=154.9558 (step 7134, wall 3.6s)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-03",
+   "lane": "QW4_FORMATION",
+   "quantity": "R3 tau* (E2 canonical)",
+   "reported": "75.3630",
+   "rerun": "terminated: SHELL_CROSSING at tau=75.3630 (step 4688, wall 2.4s)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-04",
+   "lane": "QW4_FORMATION",
+   "quantity": "R4 tau* (E1 mu-var)",
+   "reported": "133.1150",
+   "rerun": "terminated: SHELL_CROSSING at tau=133.1150 (step 6810, wall 3.5s)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-05",
+   "lane": "QW4_FORMATION",
+   "quantity": "R5 tau* (scale 54.633)",
+   "reported": "53.2836",
+   "rerun": "terminated: SHELL_CROSSING at tau=53.2836 (step 5362, wall 2.8s)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-06",
+   "lane": "QW4_FORMATION",
+   "quantity": "R6 tau* (scale 218.534)",
+   "reported": "323.5038",
+   "rerun": "terminated: SHELL_CROSSING at tau=323.5038 (step 8675, wall 4.3s)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-07",
+   "lane": "QW4_FORMATION",
+   "quantity": "R7 tau* (lam_max 50)",
+   "reported": "194.7262",
+   "rerun": "terminated: SHELL_CROSSING at tau=194.7262 (step 9671, wall 5.1s)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-08",
+   "lane": "QW4_FORMATION",
+   "quantity": "R1 contact depth",
+   "reported": "2.60e-12",
+   "rerun": "-2.600586e-12 (R1 SHELL_CROSSING dX)",
+   "verdict": "MATCH",
+   "note": "magnitude: REPORT prints |dX| = 2.60e-12; the capture prints the signed value"
+  },
+  {
+   "id": "FORM-09",
+   "lane": "QW4_FORMATION",
+   "quantity": "R1 contact X",
+   "reported": "113.13",
+   "rerun": "details: {\"SHELL_CROSSING\": \"pair 0,1: dX=-2.600586e-12 <= 0 at X=113.129572\"}",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "FORM-10",
+   "lane": "QW4_FORMATION",
+   "quantity": "C1 err(1604)",
+   "reported": "2.262e-08",
+   "rerun": "N=1604: ok=True resid=2.02e-10 rel_err=2.262e-08",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-11",
+   "lane": "QW4_FORMATION",
+   "quantity": "C1 convergence ratios",
+   "reported": "4.01/4.01",
+   "rerun": "measured:  rel_err(N)=['3.632e-07', '9.058e-08', '2.262e-08']; ratios=['4.01', '4.01'] || measured:  rel_err(N)=['3.632e-07', '9.058e-08', '2.262e-08']; ratios=['4.01', '4.01']",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "FORM-12",
+   "lane": "QW4_FORMATION",
+   "quantity": "C3 exact witness identities",
+   "reported": "7/7",
+   "rerun": "measured:  7/7 exact-rational identities hold",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-13",
+   "lane": "QW4_FORMATION",
+   "quantity": "C4 pairwise spread",
+   "reported": "2.90e-16",
+   "rerun": "canonical: ok=True multistart_spread=2.90e-16 resid=8.57e-14 max|p|=0.000318 (margin 9.997e-01) iters=31",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-14",
+   "lane": "QW4_FORMATION",
+   "quantity": "C4 residuals canonical/alt",
+   "reported": "8.57e-14 / 8.19e-14",
+   "rerun": "canonical: ok=True multistart_spread=2.90e-16 resid=8.57e-14 max|p|=0.000318 (margin 9.997e-01) iters=31 || alt: ok=True multistart_spread=2.90e-16 resid=8.19e-14 max|p|=0.000263 (margin 9.997e-01) iters=31",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "FORM-15",
+   "lane": "QW4_FORMATION",
+   "quantity": "C4 max abs p canonical/alt",
+   "reported": "3.18e-4 / 2.63e-4",
+   "rerun": "canonical: ok=True multistart_spread=2.90e-16 resid=8.57e-14 max|p|=0.000318 (margin 9.997e-01) iters=31 || alt: ok=True multistart_spread=2.90e-16 resid=8.19e-14 max|p|=0.000263 (margin 9.997e-01) iters=31",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "FORM-16",
+   "lane": "QW4_FORMATION",
+   "quantity": "C5 lambda_min canonical",
+   "reported": "2.447744e-04",
+   "rerun": "canonical: lambda_min=2.447744e-04 (scale W''max=1.001e+00; lumped_fallback=False); random draws positive 200/200, worst=3.409e+01",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-17",
+   "lane": "QW4_FORMATION",
+   "quantity": "C5 lambda_min alt",
+   "reported": "2.447286e-04",
+   "rerun": "alt: lambda_min=2.447286e-04 (scale W''max=1.001e+00; lumped_fallback=False); random draws positive 200/200, worst=2.522e+01",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-18",
+   "lane": "QW4_FORMATION",
+   "quantity": "C5 seeded draws positive",
+   "reported": "200/200",
+   "rerun": "canonical: lambda_min=2.447744e-04 (scale W''max=1.001e+00; lumped_fallback=False); random draws positive 200/200, worst=3.409e+01",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-19",
+   "lane": "QW4_FORMATION",
+   "quantity": "C6 bulk residuals (120/240/480)",
+   "reported": "1.30e-02/1.03e-02/9.39e-03",
+   "rerun": "n_lambda=120: BULK residual=1.303e-02 [diag cubic 1.278e-02; worst bulk x=135.32; norm 1.491e+00] | WIDE-grid residual=3.508e-01 [diag cubic 3.507e-01; worst x=138.73, material span at A [71.51,136.86]; norm 1.517e+00] || n_lambda=240: BULK residual=1.025e-02 [diag cubic 1.032e-02; worst bulk x=135.40; norm 1.490e+00] | WIDE-grid residual=3.591e-01 [diag cubic 3.594e-01; worst x=137.89, material span at A [70.81,136.81]; norm 1.517e+00] || n_lambda=480: BULK residual=9.385e-03 [diag cubic 9.393e-03; worst bulk x=135.38; norm 1.492e+00] | WIDE-grid residual=3.566e-01 [diag cubic 3.566e-01; worst x=137.89, material span at A [70.47,136.81]; norm 1.519e+00]",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "FORM-20",
+   "lane": "QW4_FORMATION",
+   "quantity": "C6 refinement factors",
+   "reported": "1.27/1.09",
+   "rerun": "measured:  BULK residuals(120/240/480)=['1.303e-02', '1.025e-02', '9.385e-03']; factors per doubling=['1.27', '1.09']; log2 exponents=['0.35', '0.13']; WIDE-grid diagnostics=['3.508e-01', '3.591e-01', '3.566e-01'] || measured:  BULK residuals(120/240/480)=['1.303e-02', '1.025e-02', '9.385e-03']; factors per doubling=['1.27', '1.09']; log2 exponents=['0.35', '0.13']; WIDE-grid diagnostics=['3.508e-01', '3.591e-01', '3.566e-01']",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "FORM-21",
+   "lane": "QW4_FORMATION",
+   "quantity": "C6b divergence",
+   "reported": "3.876e-04",
+   "rerun": "measured:  outer-shell trajectory divergence=3.876e-04 (span0=112.125)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-22",
+   "lane": "QW4_FORMATION",
+   "quantity": "K-E1 drift",
+   "reported": "3.318e-04",
+   "rerun": "measured:  condition=SHELL_CROSSING, tau=134.4199, steps=6943, X_min_end=113.1296, pmax_end=5.734279986694738e-05, drift_rel=3.318e-04",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-23",
+   "lane": "QW4_FORMATION",
+   "quantity": "K-E1 shell-leg relative",
+   "reported": "2.823e-07",
+   "rerun": "[K-E1 leg audit diagnostics] shell-leg disagreement=2.823e-07 rel; F-leg disagreement=3.320e-04 rel (scale 28.123)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-24",
+   "lane": "QW4_FORMATION",
+   "quantity": "K-E1 ladder drift (480,961)",
+   "reported": "1.915e-04",
+   "rerun": "measured:  condition=SHELL_CROSSING, tau=323.5038, steps=8675, X_min_end=207.9904, pmax_end=1.3175572039021037e-05, drift_rel=1.915e-04",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-25",
+   "lane": "QW4_FORMATION",
+   "quantity": "K-E2 drift",
+   "reported": "3.107e-04",
+   "rerun": "measured:  condition=SHELL_CROSSING, tau=133.1150, steps=6810, X_min_end=112.5913, pmax_end=5.562142605079023e-05, drift_rel=3.107e-04",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-26",
+   "lane": "QW4_FORMATION",
+   "quantity": "K-E3 twin shift",
+   "reported": "3.3x gate",
+   "rerun": "observed: drift_rel=3.307e-04 (gate 1e-4; ratio 3.3x); absolute shift vs single-count trajectory 4.318e-05; potential-sector range over the run [9.777e-06,4.318e-05]",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "FORM-27",
+   "lane": "QW4_FORMATION",
+   "quantity": "run tally",
+   "reported": "16/20 checks PASS",
+   "rerun": "QW4_FORMATION COMPLETE: 16/20 checks PASS.",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "FORM-28",
+   "lane": "QW4_FORMATION",
+   "quantity": "R1 E_total(0)",
+   "reported": "28.123",
+   "rerun": "[K-E1 leg audit diagnostics] shell-leg disagreement=2.823e-07 rel; F-leg disagreement=3.320e-04 rel (scale 28.123)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-01",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K1 symbolic residual",
+   "reported": "0",
+   "rerun": "K1 exact identity (symbolic witness, J=-N grad xi): measured = residual = 0 threshold = exactly 0 -> PASS | Q, S evaluated in closed form; witness N=n0(1+r^2/R0^2)(1+t/T0), v=-u0(r/R0)(1+t/2T0)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-02",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K3 finest max rel residual",
+   "reported": "1.149e-13",
+   "rerun": "synthetic nt=800 nr=1600: max rel residual 1.149e-13, median 2.848e-14; slipped max 7.856e-01, median 7.567e-01",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-03",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K3 convergence order",
+   "reported": "2.87",
+   "rerun": "K3 smooth convergence: measured = finest max rel residual = 1.149e-13; order = 2.87 threshold = <= 1e-8 and order >= 1.8 -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-04",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K4 corr ratio min",
+   "reported": "0.9123",
+   "rerun": "canonical logM  9.00: t 0.560->13.318 Gyr, z 5.52->-0.00; DeltaQ = 8.6221e+08 M_sun; I_corr = 7.8661e+08; I_old = 3.6909e+08; ratio_corr = 0.9123; ratio_old = 0.4281",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-05",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K4 corr ratio max",
+   "reported": "1.0068",
+   "rerun": "canonical logM 10.45: t 0.440->13.318 Gyr, z 6.09->-0.00; DeltaQ = 2.4308e+10 M_sun; I_corr = 2.4473e+10; I_old = 8.5709e+09; ratio_corr = 1.0068; ratio_old = 0.3526",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-06",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K4 slipped ratio min",
+   "reported": "0.3526",
+   "rerun": "canonical logM 10.45: t 0.440->13.318 Gyr, z 6.09->-0.00; DeltaQ = 2.4308e+10 M_sun; I_corr = 2.4473e+10; I_old = 8.5709e+09; ratio_corr = 1.0068; ratio_old = 0.3526",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-07",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K4 slipped ratio max",
+   "reported": "0.4281",
+   "rerun": "canonical logM  9.00: t 0.560->13.318 Gyr, z 5.52->-0.00; DeltaQ = 8.6221e+08 M_sun; I_corr = 7.8661e+08; I_old = 3.6909e+08; ratio_corr = 0.9123; ratio_old = 0.4281",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-08",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K4 canonical logM 9.00 DeltaQ (M_sun)",
+   "reported": "8.6221e+08",
+   "rerun": "canonical logM  9.00: t 0.560->13.318 Gyr, z 5.52->-0.00; DeltaQ = 8.6221e+08 M_sun; I_corr = 7.8661e+08; I_old = 3.6909e+08; ratio_corr = 0.9123; ratio_old = 0.4281",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-09",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K4 canonical logM 9.00 I_corr",
+   "reported": "7.8661e+08",
+   "rerun": "canonical logM  9.00: t 0.560->13.318 Gyr, z 5.52->-0.00; DeltaQ = 8.6221e+08 M_sun; I_corr = 7.8661e+08; I_old = 3.6909e+08; ratio_corr = 0.9123; ratio_old = 0.4281",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-10",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K4 canonical logM 9.00 I_old",
+   "reported": "3.6909e+08",
+   "rerun": "canonical logM  9.00: t 0.560->13.318 Gyr, z 5.52->-0.00; DeltaQ = 8.6221e+08 M_sun; I_corr = 7.8661e+08; I_old = 3.6909e+08; ratio_corr = 0.9123; ratio_old = 0.4281",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-11",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K4 canonical logM 10.45 DeltaQ",
+   "reported": "2.4308e+10",
+   "rerun": "canonical logM 10.45: t 0.440->13.318 Gyr, z 6.09->-0.00; DeltaQ = 2.4308e+10 M_sun; I_corr = 2.4473e+10; I_old = 8.5709e+09; ratio_corr = 1.0068; ratio_old = 0.3526",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-12",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K4 canonical logM 11.50 DeltaQ",
+   "reported": "2.7658e+11",
+   "rerun": "canonical logM 11.50: t 0.400->13.318 Gyr, z 6.30->-0.00; DeltaQ = 2.7658e+11 M_sun; I_corr = 2.7524e+11; I_old = 1.0211e+11; ratio_corr = 0.9952; ratio_old = 0.3692",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-13",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K4 alt logM 10.45 ratio_corr",
+   "reported": "0.9719",
+   "rerun": "alt       logM 10.45: t 0.440->13.319 Gyr, z 6.09->0.00; DeltaQ = 2.4307e+10 M_sun; I_corr = 2.3624e+10; I_old = 9.6029e+09; ratio_corr = 0.9719; ratio_old = 0.3951",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-14",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "benchmark D3 canonical",
+   "reported": "0.08570",
+   "rerun": "canonical: benchmark D3 = 0.08570, required_once = 0.39676, shortfall strict = 11.669x, once = 4.630x; best logM 11.5 D3 = 0.12076 (strict 8.281x, once 2.111x); worst logM 9.0 D3 = 0.04434 (strict 22.555x, once 16.314x)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-15",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "benchmark D3 alt",
+   "reported": "0.07770",
+   "rerun": "alt: benchmark D3 = 0.07770, required_once = 0.45352, shortfall strict = 12.870x, once = 5.837x; best logM 11.5 D3 = 0.10930 (strict 9.149x, once 2.980x); worst logM 9.0 D3 = 0.04025 (strict 24.846x, once 18.605x)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-16",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "strict shortfall canonical",
+   "reported": "11.669x",
+   "rerun": "canonical: benchmark D3 = 0.08570, required_once = 0.39676, shortfall strict = 11.669x, once = 4.630x; best logM 11.5 D3 = 0.12076 (strict 8.281x, once 2.111x); worst logM 9.0 D3 = 0.04434 (strict 22.555x, once 16.314x)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-17",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "strict shortfall alt",
+   "reported": "12.870x",
+   "rerun": "alt: benchmark D3 = 0.07770, required_once = 0.45352, shortfall strict = 12.870x, once = 5.837x; best logM 11.5 D3 = 0.10930 (strict 9.149x, once 2.980x); worst logM 9.0 D3 = 0.04025 (strict 24.846x, once 18.605x)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-18",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "charitable required canonical",
+   "reported": "0.39676",
+   "rerun": "canonical: benchmark D3 = 0.08570, required_once = 0.39676, shortfall strict = 11.669x, once = 4.630x; best logM 11.5 D3 = 0.12076 (strict 8.281x, once 2.111x); worst logM 9.0 D3 = 0.04434 (strict 22.555x, once 16.314x)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-19",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "charitable required alt",
+   "reported": "0.45352",
+   "rerun": "alt: benchmark D3 = 0.07770, required_once = 0.45352, shortfall strict = 12.870x, once = 5.837x; best logM 11.5 D3 = 0.10930 (strict 9.149x, once 2.980x); worst logM 9.0 D3 = 0.04025 (strict 24.846x, once 18.605x)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-20",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "charitable shortfall canonical",
+   "reported": "4.630x",
+   "rerun": "canonical: benchmark D3 = 0.08570, required_once = 0.39676, shortfall strict = 11.669x, once = 4.630x; best logM 11.5 D3 = 0.12076 (strict 8.281x, once 2.111x); worst logM 9.0 D3 = 0.04434 (strict 22.555x, once 16.314x)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-21",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "charitable shortfall alt",
+   "reported": "5.837x",
+   "rerun": "alt: benchmark D3 = 0.07770, required_once = 0.45352, shortfall strict = 12.870x, once = 5.837x; best logM 11.5 D3 = 0.10930 (strict 9.149x, once 2.980x); worst logM 9.0 D3 = 0.04025 (strict 24.846x, once 18.605x)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-22",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "best cell D3 canonical (logM 11.5)",
+   "reported": "0.12076",
+   "rerun": "canonical: benchmark D3 = 0.08570, required_once = 0.39676, shortfall strict = 11.669x, once = 4.630x; best logM 11.5 D3 = 0.12076 (strict 8.281x, once 2.111x); worst logM 9.0 D3 = 0.04434 (strict 22.555x, once 16.314x)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-23",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "best cell D3 alt",
+   "reported": "0.10930",
+   "rerun": "alt: benchmark D3 = 0.07770, required_once = 0.45352, shortfall strict = 12.870x, once = 5.837x; best logM 11.5 D3 = 0.10930 (strict 9.149x, once 2.980x); worst logM 9.0 D3 = 0.04025 (strict 24.846x, once 18.605x)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-24",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "worst cell D3 canonical (logM 9.0)",
+   "reported": "0.04434",
+   "rerun": "canonical: benchmark D3 = 0.08570, required_once = 0.39676, shortfall strict = 11.669x, once = 4.630x; best logM 11.5 D3 = 0.12076 (strict 8.281x, once 2.111x); worst logM 9.0 D3 = 0.04434 (strict 22.555x, once 16.314x)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-25",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "worst cell D3 alt",
+   "reported": "0.04025",
+   "rerun": "alt: benchmark D3 = 0.07770, required_once = 0.45352, shortfall strict = 12.870x, once = 5.837x; best logM 11.5 D3 = 0.10930 (strict 9.149x, once 2.980x); worst logM 9.0 D3 = 0.04025 (strict 24.846x, once 18.605x)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-26",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "V1 exact Gaussian finest",
+   "reported": "3.418e-13",
+   "rerun": "V1 nt=800: corrected max rel residual 3.418e-13; slipped max 1.160e+00",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-27",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "V1 order",
+   "reported": "2.53",
+   "rerun": "V1 exact Gaussian identity (corrected sign): measured = finest 3.418e-13, order 2.53 threshold = <= 1e-10 and order >= 1.8 -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-28",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "V1 slipped finest",
+   "reported": "1.160e+00",
+   "rerun": "V1 nt=200: corrected max rel residual 1.135e-11; slipped max 1.160e+00",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-29",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "V2 max ratio difference",
+   "reported": "0.0014",
+   "rerun": "V2 independent Rdot estimator: measured = max |ratio difference| = 0.0014 threshold = <= 0.05 -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-30",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "K12 C0 max relative deviation",
+   "reported": "2.220e-15",
+   "rerun": "K12 C0 reader control vs R6CONV z=0: measured = max rel deviation over 18 cells = 2.220e-15 threshold = <= 1e-6 -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-31",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "18-seed ratio_corr median",
+   "reported": "0.9824",
+   "rerun": "secondary S-seed: 18 runs; ratio_corr median 0.9824, range [0.9288, 1.0545]; ratio_old median 0.3620",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-32",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "band w=0.1 corrected median",
+   "reported": "0.9106",
+   "rerun": "band-width sensitivity w=0.1: ratio_corr median 0.9106, range [0.8965066541517422, 0.9601238632510004], ratio_old median 0.3852",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-33",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "band w=0.2 corrected median",
+   "reported": "0.8270",
+   "rerun": "band-width sensitivity w=0.2: ratio_corr median 0.8270, range [0.8045123838510758, 0.8357952445208892], ratio_old median 0.4508",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-34",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "Q_req/M_pass max",
+   "reported": "0.2711",
+   "rerun": "alt       logM  9.00: Q = 8.6692e+08 M_sun; Phi_3/c2 = 4.405e-08; Q_req/M_pass = 0.2711; rest-mass debit residual = 0.0e+00 -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "G0B-35",
+   "lane": "QW4_G0B_FLUX",
+   "quantity": "M1 caught (max slipped ratio)",
+   "reported": "0.4281",
+   "rerun": "canonical logM  9.00: t 0.560->13.318 Gyr, z 5.52->-0.00; DeltaQ = 8.6221e+08 M_sun; I_corr = 7.8661e+08; I_old = 3.6909e+08; ratio_corr = 0.9123; ratio_old = 0.4281",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "CAR-01",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K1 worst abs deficit diff",
+   "reported": "4.79e-04",
+   "rerun": "K1 deficit reproduction: PASS (worst |diff| 4.79e-04 <= 0.001)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "CAR-02",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K2 worst node error",
+   "reported": "0.00e+00",
+   "rerun": "K2 split identity: PASS (worst node err 0.00e+00 <= 1e-12)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "CAR-03",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K5 C(first node) worst",
+   "reported": "2.220e-16",
+   "rerun": "2.220446049250313e-16 (JSON checks/K5/per_cell/*/C_first_node)",
+   "verdict": "MATCH",
+   "note": "precision-limited: the .out prints 2.22e-16 class figures; JSON carries the value"
+  },
+  {
+   "id": "CAR-04",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K5 nodal reintegration error",
+   "reported": "1.39e-17",
+   "rerun": "1.3877787807814457e-17 (JSON checks/K5/per_cell reintegration_err)",
+   "verdict": "MATCH",
+   "note": "precision-limited: .out prints the K5 summary only"
+  },
+  {
+   "id": "CAR-05",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K6 min margin",
+   "reported": "-2.842e-14",
+   "rerun": "-2.842170943040401e-14 (JSON checks/K6/cells margin)",
+   "verdict": "MATCH",
+   "note": "precision-limited: .out prints the K6 summary only"
+  },
+  {
+   "id": "CAR-06",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K7 normalised residual (rep. cell)",
+   "reported": "7.1063e-02",
+   "rerun": "0.07106330466118223 (JSON K7 representative_normalized_residual)",
+   "verdict": "MATCH",
+   "note": ".out prints 7.106e-02 (3 s.f.); REPORT prints 5 s.f.; JSON carries the value"
+  },
+  {
+   "id": "CAR-07",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K7 lambda* (rep. cell)",
+   "reported": "1.353e-06",
+   "rerun": "K7 held test (30 cells): FAIL; representative c|canonical compatible=False norm_resid=7.106e-02 lambda*=1.353e-06",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "CAR-08",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K7 structural kill width (u)",
+   "reported": "414.8615",
+   "rerun": "414.8615442408273 (JSON K7 width_u)",
+   "verdict": "MATCH",
+   "note": ".out prints 414.862; REPORT prints 414.8615; JSON carries the value"
+  },
+  {
+   "id": "CAR-09",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K7 residual restricted u<=x",
+   "reported": "1.3588e-01",
+   "rerun": "0.1358778637613823 (JSON K7 cells[0].norm_residual_inner_u_le_x)",
+   "verdict": "MATCH",
+   "note": ".out prints 1.359e-01 class figures; JSON carries the value"
+  },
+  {
+   "id": "CAR-10",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K7 grid guard drift",
+   "reported": "3.22e-03",
+   "rerun": "0.0032191495770706735 (JSON K7 grid_guard_drift)",
+   "verdict": "MATCH",
+   "note": "REPORT prints 3.22e-03; JSON carries the value"
+  },
+  {
+   "id": "CAR-11",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K7 grid guard worst",
+   "reported": "4.309e-03",
+   "rerun": "grid-convergence guard: 0/30 pass (drift <= 1e-06); worst drift 4.309e-03",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "CAR-12",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K7 min residual over 30 cells",
+   "reported": "3.4131e-05",
+   "rerun": "3.4130727771046254e-05 (JSON K7 cells[11])",
+   "verdict": "MATCH",
+   "note": "minimum over the 30 cells; JSON carries the value"
+  },
+  {
+   "id": "CAR-13",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K8 planted rho_min",
+   "reported": "-1.087e-05",
+   "rerun": "K8 planted negative shell: CAUGHT at cell 513 (planted 513), rho_min -1.087e-05",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "CAR-14",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K8 planted cell index",
+   "reported": "513",
+   "rerun": "K8 planted negative shell: CAUGHT at cell 513 (planted 513), rho_min -1.087e-05",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "CAR-15",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K9a min deficit",
+   "reported": "23.552283",
+   "rerun": "23.55228320961561 (JSON K9a plantings[16].deficit_after)",
+   "verdict": "MATCH",
+   "note": "minimum common-amplitude deficit; JSON carries the value"
+  },
+  {
+   "id": "CAR-16",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "K9b final abs residual",
+   "reported": "2.84e-14",
+   "rerun": "c|canonical  deficit0 22.890769 cure 22.890768898 residual 2.84e-14",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "CAR-17",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "positive-control residual",
+   "reported": "2.4859e-12",
+   "rerun": "2.485936728796004e-12 (JSON twin.normalized_residual)",
+   "verdict": "MATCH",
+   "note": "precision-limited: .out prints 2.486e-12"
+  },
+  {
+   "id": "CAR-18",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "positive-control lambda*",
+   "reported": "1.0000000000489",
+   "rerun": "1.0000000000488654 (JSON twin.lambda_star)",
+   "verdict": "MATCH",
+   "note": "precision-limited: .out prints 1.000000000"
+  },
+  {
+   "id": "CAR-19",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "positive-control rho_0",
+   "reported": "0.031833921916",
+   "rerun": "0.031833921916050875 (JSON twin.rho0_fitted)",
+   "verdict": "MATCH",
+   "note": "precision-limited: .out prints 0.031834"
+  },
+  {
+   "id": "CAR-20",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "positive-control convergence ratio",
+   "reported": "3.9958",
+   "rerun": "3.9957721631089034 (JSON twin.convergence_ratio_expected_4)",
+   "verdict": "MATCH",
+   "note": "precision-limited: .out prints 4.00"
+  },
+  {
+   "id": "CAR-21",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "checks passed",
+   "reported": "8/9",
+   "rerun": "QW4_CARRIER_BUILD COMPLETE: 8/9 checks PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "CAR-22",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "machinery exact cubic",
+   "reported": "2.220e-16",
+   "rerun": "M1 exact cubic field: max |phi - (u^2-1)/2| = 2.220e-16  threshold 1e-12  PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "CAR-23",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "machinery Simpson",
+   "reported": "5.329e-14",
+   "rerun": "M2 cubic field vs per-cell Simpson: max |dphi| = 5.329e-14  threshold 1e-12  PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "CAR-24",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "R_rep max carrier C_rep",
+   "reported": "1.655347",
+   "rerun": "PROFILE c|canonical: x_ta=112.1247 C_rep(x)=1.655347 C_rep_max=1.655347 rho_max=9.322e-05 zero-density cells 3798/4007 carrier support u <= 0.3000 x",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "CAR-25",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "R_rep rho_max",
+   "reported": "9.322e-05",
+   "rerun": "PROFILE c|canonical: x_ta=112.1247 C_rep(x)=1.655347 C_rep_max=1.655347 rho_max=9.322e-05 zero-density cells 3798/4007 carrier support u <= 0.3000 x",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "CAR-26",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "R_rep zero cell densities",
+   "reported": "3798 of 4007",
+   "rerun": "PROFILE c|canonical: x_ta=112.1247 C_rep(x)=1.655347 C_rep_max=1.655347 rho_max=9.322e-05 zero-density cells 3798/4007 carrier support u <= 0.3000 x || PROFILE c|canonical: x_ta=112.1247 C_rep(x)=1.655347 C_rep_max=1.655347 rho_max=9.322e-05 zero-density cells 3798/4007 carrier support u <= 0.3000 x",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "CAR-27",
+   "lane": "QW4_CARRIER_BUILD",
+   "quantity": "S1 literal C(first node) canonical",
+   "reported": "59.486124",
+   "rerun": "S1 literal constant compensation (DEPARTURES D2): K5 regular-core fails in 30/30 cells; C(first node) = w_bin_sum*X = 59.486124 (canonical first cell) vs threshold 1e-12",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-01",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "N pairs at 10 arcsec",
+   "reported": "0",
+   "rerun": "N pairs = 0 (join_qw4_a4.out)",
+   "verdict": "MATCH",
+   "note": "exact line"
+  },
+  {
+   "id": "A4-02",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "E kNN (primary)",
+   "reported": "1.977922e-06",
+   "rerun": "E_1 = 1.977922e-06  (Poisson P(0) = exp(-E_1) = 0.999998022)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-03",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "P(0)",
+   "reported": "0.999998022",
+   "rerun": "E_1 = 1.977922e-06  (Poisson P(0) = exp(-E_1) = 0.999998022)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-04",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "E bounding box",
+   "reported": "1.944620e-06",
+   "rerun": "density 2 (global bounding box): A = 10471.03 deg^2, rho = 0.010028 deg^-2, E_2 = 1.944620e-06  P(0)=0.999998055",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-05",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "closest sealed-to-HUD separation (arcsec)",
+   "reported": "3096.024",
+   "rerun": "AGC 242019  nearest HUD AGC 249428      3096.024 arcsec  (   0.8600 deg)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-06",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "HUD internal NN min (arcsec)",
+   "reported": "1207.482",
+   "rerun": "internal HUD-HUD nearest neighbour: min 1207.482 arcsec, 5th pct 3114.411, median 12730.395",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-07",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "HUD internal NN 5th pct (arcsec)",
+   "reported": "3114.411",
+   "rerun": "internal HUD-HUD nearest neighbour: min 1207.482 arcsec, 5th pct 3114.411, median 12730.395",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-08",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "HUD internal NN median (arcsec)",
+   "reported": "12730.395",
+   "rerun": "internal HUD-HUD nearest neighbour: min 1207.482 arcsec, 5th pct 3114.411, median 12730.395",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-09",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "frozen set sha256",
+   "reported": "f56e02b827c6dcd06bed96c8fd1afd6092270d14b758233a7cb1e29f080d049",
+   "rerun": "f56e02b827c6dcd06bed96c8fd1afd6092270d14b7582333a7cb1e29f080d049",
+   "verdict": "DIFF",
+   "note": "FINDING F1: the REPORT prints a 63-hex-character string (one '3' missing at position 47); the run, the .out and the results JSON all carry the 64-character digest above."
+  },
+  {
+   "id": "A4-10",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "empty pair-set sha256",
+   "reported": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rerun": "sha256(empty string)        : e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  (must equal the frozen constant: PASS)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-11",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "parent sizes L/H/F",
+   "reported": "115/105/9",
+   "rerun": "set sizes test T1 (frozen: 115/105/9): |L|=115 |H|=105 |F|=9  PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-12",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "L minus (H union F)",
+   "reported": "{AGC 114905}",
+   "rerun": "FRD1 all twelve objects           : 12  [103435, 114905, 121790, 189096, 198477, 198540, 219199, 226721, 238961, 238984, 242019, 258576]",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A4-13",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "power floor N_min",
+   "reported": "46",
+   "rerun": "N_max = 8 < N_min = 46 (join_qw4_a4.out)",
+   "verdict": "MATCH",
+   "note": "exact line"
+  },
+  {
+   "id": "A4-14",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "2-sigma resolution at N=8 (dex)",
+   "reported": "0.239",
+   "rerun": "N=  8: sigma_median = 0.119 dex -> 2 sigma resolves 0.239 dex (line 0.10)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-15",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "2-sigma resolution at N=46",
+   "reported": "0.100",
+   "rerun": "N= 46: sigma_median = 0.050 dex -> 2 sigma resolves 0.100 dex (line 0.10)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-16",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "K4' hits",
+   "reported": "821",
+   "rerun": "hits 821, rate 8.2100e-04 per draw, analytic 8.6522e-04 per draw, ratio 0.9489 +- 0.0331 (4 sigma 0.1325)  PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-17",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "K4' measured rate",
+   "reported": "8.2100e-04",
+   "rerun": "hits 821, rate 8.2100e-04 per draw, analytic 8.6522e-04 per draw, ratio 0.9489 +- 0.0331 (4 sigma 0.1325)  PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-18",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "K4' analytic rate",
+   "reported": "8.6522e-04",
+   "rerun": "hits 821, rate 8.2100e-04 per draw, analytic 8.6522e-04 per draw, ratio 0.9489 +- 0.0331 (4 sigma 0.1325)  PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-19",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "K4' ratio +- sigma",
+   "reported": "0.9489 +- 0.0331",
+   "rerun": "hits 821, rate 8.2100e-04 per draw, analytic 8.6522e-04 per draw, ratio 0.9489 +- 0.0331 (4 sigma 0.1325)  PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-20",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "K4' implied 10-arcsec expectation",
+   "reported": "1.824e-06",
+   "rerun": "implied total E at 10 arcsec (same rate, exact theta^2 scaling): 1.824e-06 vs S2 box 1.945e-06",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-21",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "duplicate HUD-HUD pairs within 10 arcsec",
+   "reported": "0 of 105",
+   "rerun": "RAW10 rows                        : 91 AGC-hud + 0 AGC-sparc + 14 non-AGC (SPARC)  (closure_2026_12_09/RAW10_g10c_raw_hi/raw10_table.csv) || HCR1 105 rows                     : 105  (closure_2026_12_08/HCR1_hud_joint_corner/hcr1_table.csv)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A4-22",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "duplicate parent pairs within 10 arcsec",
+   "reported": "0 of 115",
+   "rerun": "RAW10 rows                        : 91 AGC-hud + 0 AGC-sparc + 14 non-AGC (SPARC)  (closure_2026_12_09/RAW10_g10c_raw_hi/raw10_table.csv) || Leisman+2017 parent rows          : 115  (closure_2026_11_19/FRD1_frida_udg_sealed_prediction/inputs/leisman2017_table1_mrt.txt)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A4-23",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "M1 planted pair separation (arcsec)",
+   "reported": "2.9999999999999356",
+   "rerun": "pairs found 1 ; synthetic pair [(121790, 999001, 2.9999999999999356)]",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-24",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "M2 separation at 60 arcsec",
+   "reported": "29.999999999999968",
+   "rerun": "at theta=60\": decoy pairs 1 [(189096, 999002, 29.999999999999968)]",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "A4-25",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "M3 duplicate separation",
+   "reported": "0.0",
+   "rerun": "synthetic pair [(198477, 999003, 0.0)] (mutate .out)",
+   "verdict": "MATCH",
+   "note": "exact line"
+  },
+  {
+   "id": "A4-26",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "K1 self-join pairs",
+   "reported": "8",
+   "rerun": "pairs 8, max separation 0.000000 arcsec (K1 self-join)",
+   "verdict": "MATCH",
+   "note": "exact line"
+  },
+  {
+   "id": "A4-27",
+   "lane": "QW4_A4_HUD_JOIN",
+   "quantity": "K1 max self separation (arcsec)",
+   "reported": "0.000000",
+   "rerun": "pairs 8, max separation 0.000000 arcsec  PASS (threshold: 8 pairs, all 0.000)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-01",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "K2a point-mass deflection worst",
+   "reported": "1.04e-13",
+   "rerun": "u=10    R=3.7659e+21 m  alpha_num=9.9877070328e-08  alpha_ana=9.9877070328e-08  rel=1.04e-13",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-02",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "K2b Plummer kappa worst",
+   "reported": "3.38e-10",
+   "rerun": "R/s=5.0   kappa_num=2.8322994911e-04  kappa_ana=2.8322994920e-04  rel=3.38e-10",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-03",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "K2c Plummer ESD worst",
+   "reported": "1.16e-13",
+   "rerun": "R/s=0.5   DeltaSigma_num=1.0638918747e-01  closed=1.0638918747e-01  rel=1.16e-13",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-04",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "K2d shear identity worst",
+   "reported": "3.14e-12",
+   "rerun": "3.150480e-12 (K2d_gamma_identity measured)",
+   "verdict": "DIFF",
+   "note": "FINDING F2: REPORT prints 3.14e-12; the rerun .out prints 3.150480e-12 (3.15e-12). Last-digit transcription defect."
+  },
+  {
+   "id": "LENS-05",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "kappa_bg canonical",
+   "reported": "-2.3215000734e-02",
+   "rerun": "kappa_bg = -D_eff Lambda_nd L/(6) analytic = -2.321500073385e-02 ; quadrature = -2.321500073384e-02 (rel 2.15e-14)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-06",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "kappa_bg alt",
+   "reported": "-3.3905328634e-02",
+   "rerun": "kappa_bg = -D_eff Lambda_nd L/(6) analytic = -3.390532863393e-02 ; quadrature = -3.390532863392e-02 (rel 2.13e-14)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-07",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "kappa_exc canonical",
+   "reported": "1.387779e-17",
+   "rerun": "K3_kappa_exc_canonical               measured = 1.387779e-17         <= 2.321500e-14 -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-08",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "kappa_exc alt",
+   "reported": "6.938894e-18",
+   "rerun": "K3_kappa_exc_alt                     measured = 6.938894e-18         <= 3.390533e-14 -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-09",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "ESD contrast canonical",
+   "reported": "1.465494e-14",
+   "rerun": "K3_ESD_contrast_canonical            measured = 1.465494e-14         <= 1.000000e-12 -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-10",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "ESD contrast alt",
+   "reported": "1.465494e-14",
+   "rerun": "K3_ESD_contrast_canonical            measured = 1.465494e-14         <= 1.000000e-12 -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-11",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "kappa_bg ratio 2L/L",
+   "reported": "2.0000000000",
+   "rerun": "kappa_bg at 2L = -4.643000146769e-02 ; ratio = 2.0000000000 (absolute value scales with L)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-12",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "uniform Sigma column (kg/m^2)",
+   "reported": "0.6140056",
+   "rerun": "ESD of the uniform column: Sigma = rho_Lambda L = 6.140056e-01 kg/m^2 ; Sigma_bar = Sigma ; DeltaSigma = 0 identically",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-13",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "uniform Sigma column (Msun/kpc^2)",
+   "reported": "2.94e8",
+   "rerun": "0.6140056 kg/m^2 -> 2.9408e8 Msun/kpc^2",
+   "verdict": "MATCH",
+   "note": "derived unit conversion (1 Msun/kpc^2 = 2.0879e-9 kg/m^2) from the rerun .out value 6.140056e-01"
+  },
+  {
+   "id": "LENS-14",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "lens Sigma(100 kpc) (kg/m^2)",
+   "reported": "0.0428",
+   "rerun": "0.0427518 kg/m^2 (kappa_lens(100 kpc) x Sigma_crit)",
+   "verdict": "MATCH",
+   "note": "derived: 9.6983e-03 x 4.40818 kg/m^2 from rerun .out primaries"
+  },
+  {
+   "id": "LENS-15",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "lens Sigma(100 kpc) (Msun/kpc^2)",
+   "reported": "2.05e7",
+   "rerun": "2.0476e7 Msun/kpc^2",
+   "verdict": "MATCH",
+   "note": "derived unit conversion of LENS-14"
+  },
+  {
+   "id": "LENS-16",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "M_spur at 100 kpc (Msun)",
+   "reported": "2.7114e+08",
+   "rerun": "canonical M_spur(R)=Lambda R^3/(4G): 2.7114e+08 Msun at 100 kpc ; 2.7114e+11 Msun at 1 Mpc (M_b = 1e11 Msun)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-17",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "M_spur at 1 Mpc (Msun)",
+   "reported": "2.7114e+11",
+   "rerun": "canonical M_spur(R)=Lambda R^3/(4G): 2.7114e+08 Msun at 100 kpc ; 2.7114e+11 Msun at 1 Mpc (M_b = 1e11 Msun)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-18",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "Sigma_spur (kg/m^2)",
+   "reported": "-1.1386e-18",
+   "rerun": "uniform Sigma_spur = -Lambda_nd L/(24 pi G) = -1.1386e-18 kg/m^2 ; its DeltaSigma = 0 exactly",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-19",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "M3c kappa shift canonical",
+   "reported": "-6.9645e-02",
+   "rerun": "M3c_phi_alone_canonical                        CAUGHT    {'shift': '-6.9645e-02', 'predicted': '-6.9645e-02', 'threshold': '2.3215e-14', 'caught': True}",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-20",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "M3c kappa shift alt",
+   "reported": "-1.0172e-01",
+   "rerun": "M3c_phi_alone_alt                              CAUGHT    {'shift': '-1.0172e-01', 'predicted': '-1.0172e-01', 'threshold': '3.3905e-14', 'caught': True}",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-21",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "M4 lensing mass from 1 m",
+   "reported": "7.4918e+09",
+   "rerun": "M4_unfitted_c_canonical                        CAUGHT    {'measured': '7.4918e+09', 'predicted': '7.4918e+09', 'threshold': '0.0000e+00', 'fraction_of_1e11Msun': '3.7666e-32', 'caught': True}",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-22",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "M1b predicted/measured canonical",
+   "reported": "-4.643001e-02",
+   "rerun": "-4.6430001468e-02 -> -4.643000e-02 at 7 s.f.",
+   "verdict": "DIFF",
+   "note": "FINDING F3: REPORT prints -4.643001e-02; the rerun .out prints -4.6430001468e-02. Last-digit transcription defect (the alt row -6.781066e-02 matches)."
+  },
+  {
+   "id": "LENS-23",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "M1b predicted/measured alt",
+   "reported": "-6.781066e-02",
+   "rerun": "alt       kappa_exc = -6.7810657268e-02 ; predicted -Lambda_nd D_eff L/3 = -6.7810657268e-02 ; ratio = 1.000000000000",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-24",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "KA2 raw residual",
+   "reported": "2.142897e-02",
+   "rerun": "K4_KA2_raw_canonical                 measured = 2.142897e-02         <= 1.000000e-03 -> FAIL",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-25",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "KA2 rec() residual",
+   "reported": "2.083153e-04",
+   "rerun": "K4_KA2_after_next_term_canonical     measured = 2.083153e-04         <= 1.000000e-03 -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-26",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "KA1 residual",
+   "reported": "0.0",
+   "rerun": "K3_ESD_uniform_canonical             measured = 0.000000e+00         <= 4.280000e-14 -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-27",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "KA3 residual canonical/alt",
+   "reported": "0.0 / 1.11e-16",
+   "rerun": "the record's weak-lensing limit at Lambda -> 0 (K4), and the reported digits (K9 + misreading sizes). || alt       u=150    DeltaSigma pi R^2/[(1+X)M_b] = 1.0000000000  rel=1.11e-16  (X=99.501250)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-28",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "check tally",
+   "reported": "29 checks, 27 PASS",
+   "rerun": "checks: 29, passed 27, failed: ['K4_KA2_raw_alt', 'K4_KA2_raw_canonical'] || checks: 29, passed 27, failed: ['K4_KA2_raw_alt', 'K4_KA2_raw_canonical']",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-29",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "twins caught",
+   "reported": "12/12",
+   "rerun": "twins: 12 caught 12 ; controls: 4 passed 4 || twins: 12 caught 12 ; controls: 4 passed 4",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-30",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "controls passed",
+   "reported": "4/4",
+   "rerun": "wrote QW4_LENSING_HALF_results.json || wrote QW4_LENSING_HALF_results.json",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-31",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "Lambda_nd r_M^2 canonical",
+   "reported": "7.732e-12",
+   "rerun": "r_M(1e11)=3.7659e+20 m = 12.204 kpc ; Lambda_nd r_M^2=7.732e-12 (O(eps)-small) ; Lambda_t R^3/(3GM) at r_M=6.571e-06",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-32",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "Lambda_nd r_M^2 alt",
+   "reported": "9.344e-12",
+   "rerun": "r_M(1e11)=3.4256e+20 m = 11.102 kpc ; Lambda_nd r_M^2=9.344e-12 (O(eps)-small) ; Lambda_t R^3/(3GM) at r_M=7.224e-06",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-33",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "Lambda_nd r^2 at 100 kpc canonical",
+   "reported": "5.19e-10",
+   "rerun": "5.191199164830768e-10 (Lambda_nd x (100 kpc)^2)",
+   "verdict": "MATCH",
+   "note": "derived from the rerun constant 5.452135e-53 m^-2"
+  },
+  {
+   "id": "LENS-34",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "Lambda_nd r^2 at 100 kpc alt",
+   "reported": "7.58e-10",
+   "rerun": "7.581706230846008e-10 (Lambda_nd x (100 kpc)^2)",
+   "verdict": "MATCH",
+   "note": "derived from the rerun constant 7.962801e-53 m^-2"
+  },
+  {
+   "id": "LENS-35",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "4GDeltaSigma canonical at 30 kpc",
+   "reported": "8.680050e-11",
+   "rerun": "4.910690e-11 m/s^2 (K4(v) canonical R=30 kpc)",
+   "verdict": "DIFF",
+   "note": "FINDING F4: REPORT prints 8.680050e-11; the rerun .out prints 4.910690e-11 (ratio 1.7676). The 100 kpc and 300 kpc canonical rows and all three alt rows match."
+  },
+  {
+   "id": "LENS-36",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "4GDeltaSigma canonical at 100 kpc",
+   "reported": "1.234298e-11",
+   "rerun": "canonical R=100   kpc  4G DeltaSigma=1.234298e-11 m/s^2  DeltaSigma=22133319.430779 Msun/kpc^2",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-37",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "4GDeltaSigma canonical at 300 kpc",
+   "reported": "3.907653e-12",
+   "rerun": "canonical R=300   kpc  4G DeltaSigma=3.907653e-12 m/s^2  DeltaSigma=7007166.980800 Msun/kpc^2",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-38",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "DeltaSigma canonical at 30 kpc",
+   "reported": "1.55649834e+08",
+   "rerun": "88058024.422708 Msun/kpc^2 (K4(v) canonical R=30 kpc)",
+   "verdict": "DIFF",
+   "note": "FINDING F4: REPORT prints 1.55649834e+08; the rerun .out prints 8.8058024e+07 (same 1.7676 factor as LENS-35)."
+  },
+  {
+   "id": "LENS-39",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "DeltaSigma canonical at 100 kpc",
+   "reported": "2.21333194e+07",
+   "rerun": "canonical R=100   kpc  4G DeltaSigma=1.234298e-11 m/s^2  DeltaSigma=22133319.430779 Msun/kpc^2",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-40",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "DeltaSigma canonical at 300 kpc",
+   "reported": "7.00716698e+06",
+   "rerun": "canonical R=300   kpc  4G DeltaSigma=3.907653e-12 m/s^2  DeltaSigma=7007166.980800 Msun/kpc^2",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-41",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "4GDeltaSigma alt at 30 kpc",
+   "reported": "5.278582e-11",
+   "rerun": "alt       R=30    kpc  4G DeltaSigma=5.278582e-11 m/s^2  DeltaSigma=94655025.165967 Msun/kpc^2",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-42",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "4GDeltaSigma alt at 100 kpc",
+   "reported": "1.347472e-11",
+   "rerun": "alt       R=100   kpc  4G DeltaSigma=1.347472e-11 m/s^2  DeltaSigma=24162736.098572 Msun/kpc^2",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-43",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "4GDeltaSigma alt at 300 kpc",
+   "reported": "4.285750e-12",
+   "rerun": "alt       R=300   kpc  4G DeltaSigma=4.285750e-12 m/s^2  DeltaSigma=7685165.238065 Msun/kpc^2",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "LENS-44",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "DeltaSigma alt at 30 kpc",
+   "reported": "9.46550252e+07",
+   "rerun": "alt       R=30    kpc  4G DeltaSigma=5.278582e-11 m/s^2  DeltaSigma=94655025.165967 Msun/kpc^2",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-45",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "DeltaSigma alt at 100 kpc",
+   "reported": "2.41627361e+07",
+   "rerun": "alt       R=100   kpc  4G DeltaSigma=1.347472e-11 m/s^2  DeltaSigma=24162736.098572 Msun/kpc^2",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-46",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "DeltaSigma alt at 300 kpc",
+   "reported": "7.68516524e+06",
+   "rerun": "alt       R=300   kpc  4G DeltaSigma=4.285750e-12 m/s^2  DeltaSigma=7685165.238065 Msun/kpc^2",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-47",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "Lambda O(eps2) depletion at 30 kpc (%)",
+   "reported": "0.0049",
+   "rerun": "4.881e-05 = 0.004881 %",
+   "verdict": "MATCH",
+   "note": "derived from the K9 table (1 - 4.881e-05)"
+  },
+  {
+   "id": "LENS-48",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "depletion at 100 kpc (%)",
+   "reported": "0.181",
+   "rerun": "1.809e-03 = 0.1809 %",
+   "verdict": "MATCH",
+   "note": "derived from the K9 table (1 - 1.809e-03)"
+  },
+  {
+   "id": "LENS-49",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "depletion at 300 kpc (%)",
+   "reported": "5.01",
+   "rerun": "5.006e-02 = 5.006 %",
+   "verdict": "MATCH",
+   "note": "derived from the K9 table (1 - 5.006e-02)"
+  },
+  {
+   "id": "LENS-50",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "r_Lambda truncation (Mpc)",
+   "reported": "0.652",
+   "rerun": "canonical r_Lambda=(3GM/Lambda_t)^(1/3) = 2.0105e+22 m = 0.6516 Mpc",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "LENS-51",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "K1a symbolic psi' residual",
+   "reported": "0 exactly",
+   "rerun": "residual = 0 (K1a_half_sum_derivative)",
+   "verdict": "MATCH",
+   "note": "exact symbolic zero"
+  },
+  {
+   "id": "LENS-52",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "K1b background equation residuals",
+   "reported": "0",
+   "rerun": "residual = 0 (K1b_background_E1 and _N)",
+   "verdict": "MATCH",
+   "note": "exact symbolic zero"
+  },
+  {
+   "id": "LENS-53",
+   "lane": "QW4_LENSING_HALF",
+   "quantity": "K1c exact de Sitter EB/EN max relative",
+   "reported": "1.80e-16",
+   "rerun": "r/Lambda^-1/2 = 0.3  EB = -1.616974e-17   |residual|/(r^2 Lambda/K) = 1.797e-16",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "BOLTZ-01",
+   "lane": "QW4_BOLTZ",
+   "quantity": "z_rec",
+   "reported": "1281.4",
+   "rerun": "z_rec 1281.4 (CAMB zstar 1090.03); r_s 129.47 Mpc (CAMB rstar 144.21); l_A 337.0 (CAMB 301.9)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-02",
+   "lane": "QW4_BOLTZ",
+   "quantity": "CAMB zstar",
+   "reported": "1090.03",
+   "rerun": "z_rec 1281.4 (CAMB zstar 1090.03); r_s 129.47 Mpc (CAMB rstar 144.21); l_A 337.0 (CAMB 301.9)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-03",
+   "lane": "QW4_BOLTZ",
+   "quantity": "eta_rec (Mpc)",
+   "reported": "247.99",
+   "rerun": "247.99 Mpc (recomb.out)",
+   "verdict": "MATCH",
+   "note": "the .out named in the freeze (checks.out) omits eta_rec; the lane's recomb.out prints it; results JSON background/eta_rec = 247.98609824814557"
+  },
+  {
+   "id": "BOLTZ-04",
+   "lane": "QW4_BOLTZ",
+   "quantity": "r_s (Mpc)",
+   "reported": "129.47",
+   "rerun": "z_rec 1281.4 (CAMB zstar 1090.03); r_s 129.47 Mpc (CAMB rstar 144.21); l_A 337.0 (CAMB 301.9)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-05",
+   "lane": "QW4_BOLTZ",
+   "quantity": "CAMB rstar (Mpc)",
+   "reported": "144.21",
+   "rerun": "z_rec 1281.4 (CAMB zstar 1090.03); r_s 129.47 Mpc (CAMB rstar 144.21); l_A 337.0 (CAMB 301.9)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-06",
+   "lane": "QW4_BOLTZ",
+   "quantity": "l_A",
+   "reported": "337.0",
+   "rerun": "z_rec 1281.4 (CAMB zstar 1090.03); r_s 129.47 Mpc (CAMB rstar 144.21); l_A 337.0 (CAMB 301.9)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-07",
+   "lane": "QW4_BOLTZ",
+   "quantity": "CAMB l_A",
+   "reported": "301.9",
+   "rerun": "z_rec 1281.4 (CAMB zstar 1090.03); r_s 129.47 Mpc (CAMB rstar 144.21); l_A 337.0 (CAMB 301.9)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-08",
+   "lane": "QW4_BOLTZ",
+   "quantity": "tau(z_rec)",
+   "reported": "0.196",
+   "rerun": "tau_model(z_rec) 0.196 vs fitted 0.0697; visibility FWHM 151 in z",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-09",
+   "lane": "QW4_BOLTZ",
+   "quantity": "visibility FWHM in z",
+   "reported": "151",
+   "rerun": "tau_model(z_rec) 0.196 vs fitted 0.0697; visibility FWHM 151 in z",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-10",
+   "lane": "QW4_BOLTZ",
+   "quantity": "L1(a) flatness",
+   "reported": "1.18",
+   "rerun": "L1 (SW plateau): flatness 1.18 vs 1.30 -> PASS; level 9.504e-09 vs A_s T0^2 1.239e-10 (ratio 76.68, thr 25%) -> FAIL; T0 = -0.239",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-11",
+   "lane": "QW4_BOLTZ",
+   "quantity": "L1(b) SW plateau",
+   "reported": "9.504e-09",
+   "rerun": "L1 (SW plateau): flatness 1.18 vs 1.30 -> PASS; level 9.504e-09 vs A_s T0^2 1.239e-10 (ratio 76.68, thr 25%) -> FAIL; T0 = -0.239",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-12",
+   "lane": "QW4_BOLTZ",
+   "quantity": "L1(b) A_s T0^2",
+   "reported": "1.239e-10",
+   "rerun": "L1 (SW plateau): flatness 1.18 vs 1.30 -> PASS; level 9.504e-09 vs A_s T0^2 1.239e-10 (ratio 76.68, thr 25%) -> FAIL; T0 = -0.239",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-13",
+   "lane": "QW4_BOLTZ",
+   "quantity": "L1(b) ratio",
+   "reported": "76.68",
+   "rerun": "L1 (SW plateau): flatness 1.18 vs 1.30 -> PASS; level 9.504e-09 vs A_s T0^2 1.239e-10 (ratio 76.68, thr 25%) -> FAIL; T0 = -0.239",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-14",
+   "lane": "QW4_BOLTZ",
+   "quantity": "T0",
+   "reported": "-0.239",
+   "rerun": "L1 (SW plateau): flatness 1.18 vs 1.30 -> PASS; level 9.504e-09 vs A_s T0^2 1.239e-10 (ratio 76.68, thr 25%) -> FAIL; T0 = -0.239",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-15",
+   "lane": "QW4_BOLTZ",
+   "quantity": "L2 l_peak",
+   "reported": "224",
+   "rerun": "L2 (acoustic scale): l_A 337.0 vs CAMB 301.9 -> PASS; l_peak 224, l_peak/l_A 0.66 -> FAIL",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-16",
+   "lane": "QW4_BOLTZ",
+   "quantity": "L2 l_peak/l_A",
+   "reported": "0.66",
+   "rerun": "L2 (acoustic scale): l_A 337.0 vs CAMB 301.9 -> PASS; l_peak 224, l_peak/l_A 0.66 -> FAIL",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-17",
+   "lane": "QW4_BOLTZ",
+   "quantity": "L3 l_D",
+   "reported": "1054.5",
+   "rerun": "L3 (Silk envelope): l_D fit not measurable vs analytic 1054.5 -> FAIL (corr nan)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-18",
+   "lane": "QW4_BOLTZ",
+   "quantity": "C0 TT/EE/TE",
+   "reported": "0.032/0.033/0.019",
+   "rerun": "C0 (record's frozen CAMB check re-run): TT 0.032, EE 0.033, TE 0.019 vs 0.1 -> PASS (record 0.018/0.026/0.019) || C0 (record's frozen CAMB check re-run): TT 0.032, EE 0.033, TE 0.019 vs 0.1 -> PASS (record 0.018/0.026/0.019) || C0 (record's frozen CAMB check re-run): TT 0.032, EE 0.033, TE 0.019 vs 0.1 -> PASS (record 0.018/0.026/0.019)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "BOLTZ-19",
+   "lane": "QW4_BOLTZ",
+   "quantity": "C1 max",
+   "reported": "228.142",
+   "rerun": "C1 (this code, production vs high accuracy): TT 228.142 vs 0.1 -> FAIL",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-20",
+   "lane": "QW4_BOLTZ",
+   "quantity": "K1 same-settings max rel diff",
+   "reported": "0.00e+00",
+   "rerun": "K1 (same settings twice): max relative difference 0.00e+00",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-21",
+   "lane": "QW4_BOLTZ",
+   "quantity": "M1 flatness",
+   "reported": "1.43",
+   "rerun": "M1 (sign of the driving term flipped): L1 flatness 1.43 -> FAILS as predicted",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-22",
+   "lane": "QW4_BOLTZ",
+   "quantity": "L4a/L4b/L4c/L4d",
+   "reported": "0.000e+00",
+   "rerun": "L4a: 0.000e+00 vs 1e-12 -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-23",
+   "lane": "QW4_BOLTZ",
+   "quantity": "L4e record MUTATE",
+   "reported": "2.511e+01",
+   "rerun": "L4e (record MUTATE v=1/10): 2.511e+01 -> FAILS as predicted",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "BOLTZ-24",
+   "lane": "QW4_BOLTZ",
+   "quantity": "L1(b) resolution sensitivity",
+   "reported": "8.9 at Nk=60/L=300",
+   "rerun": "no committed capture; not reproduced",
+   "verdict": "DIFF",
+   "note": "FINDING F6: the '8.9 at Nk=60/L=300' L1(b) sensitivity value has no committed .out and no frozen command; it cannot be reproduced from the committed artifacts (the committed checks.out is Nk=80/L=350)."
+  },
+  {
+   "id": "BOLTZ-25",
+   "lane": "QW4_BOLTZ",
+   "quantity": "C1 production settings Nk/L",
+   "reported": "80/350",
+   "rerun": "QW4_BOLTZ checks: L4 done; background done; running the solver (prod Nk=80 L=350; high Nk=140 L=500) || QW4_BOLTZ checks: L4 done; background done; running the solver (prod Nk=80 L=350; high Nk=140 L=500)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "BOLTZ-26",
+   "lane": "QW4_BOLTZ",
+   "quantity": "C1 high settings Nk/L",
+   "reported": "140/500",
+   "rerun": "QW4_BOLTZ checks: L4 done; background done; running the solver (prod Nk=80 L=350; high Nk=140 L=500) || QW4_BOLTZ checks: L4 done; background done; running the solver (prod Nk=80 L=350; high Nk=140 L=500)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-01",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "C0 worst abs diff",
+   "reported": "4.91e-3",
+   "rerun": "4.795651162819992e-3 (max abs_diff over the 16 C0 rows; .out max 4.80e-03)",
+   "verdict": "DIFF",
+   "note": "FINDING F5: REPORT prints 4.91e-3; the .out and JSON both give 4.80e-3 (the 4.91e-04 SLACS-alt row appears to have been misread as e-3). Threshold <= 5e-3 still PASS."
+  },
+  {
+   "id": "A1-02",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "C0 values reproduced",
+   "reported": "16/16",
+   "rerun": "16/16 C0 rows pass=True (JSON C0.rows)",
+   "verdict": "MATCH",
+   "note": "derived count over the JSON"
+  },
+  {
+   "id": "A1-03",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "C1 map rows",
+   "reported": "21",
+   "rerun": "rows: 21 (a1_map.out)",
+   "verdict": "MATCH",
+   "note": "exact"
+  },
+  {
+   "id": "A1-04",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "C1 frozen classes covered",
+   "reported": "19/19",
+   "rerun": "R19  heavier stellar populations (the baryon normalisation)     NO    PARTIAL            closure_2026_12_11/SLX1_strong_lens_fdm || R19  heavier stellar populations (the baryon normalisation)     NO    PARTIAL            closure_2026_12_11/SLX1_strong_lens_fdm",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-05",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "C1 citation problems",
+   "reported": "0",
+   "rerun": "problems 0 (a1_map.out)",
+   "verdict": "MATCH",
+   "note": "exact"
+  },
+  {
+   "id": "A1-06",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "M1 median q range",
+   "reported": "1.87e6 .. 2.15e12",
+   "rerun": "canonical  G13a              3    0.9074  -1.067e+05  -1.438e+05   1.868e+06   -9.502e+17    0.000e+00 || canonical  SLACS            70    1.8632   2.147e+12   9.650e+11   4.586e+12    2.720e+23    1.033e+14",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-07",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "M1' median q_well range",
+   "reported": "1.33e18 .. 2.72e23",
+   "rerun": "alt        X-COP            12    1.5153   1.524e+07   1.130e+07   1.785e+07    1.326e+18    2.280e+11 || canonical  SLACS            70    1.8632   2.147e+12   9.650e+11   4.586e+12    2.720e+23    1.033e+14",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-08",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "M1' mu_req range (/Mpc)",
+   "reported": "2.28e11 .. 1.03e14",
+   "rerun": "alt        X-COP            12    1.5153   1.524e+07   1.130e+07   1.785e+07    1.326e+18    2.280e+11 || canonical  SLACS            70    1.8632   2.147e+12   9.650e+11   4.586e+12    2.720e+23    1.033e+14",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-09",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "SLACS R canonical/alt",
+   "reported": "1.8632 / 1.7895",
+   "rerun": "canonical  SLACS          70     1.8632     1.8600   3.25e-03 PASS || alt        SLACS          70     1.7895     1.7900   4.91e-04 PASS",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-10",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "SLACS rho_bar_b (kg/m^3)",
+   "reported": "6.256e-20",
+   "rerun": "6.255952075189045e-20 (JSON numbers/M1/*/SLACS/median_rho_bar_b)",
+   "verdict": "MATCH",
+   "note": "precision-limited: .out prints 6.256e-20 in the anchor table"
+  },
+  {
+   "id": "A1-11",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "SLACS Phi",
+   "reported": "2.90e-6",
+   "rerun": "2.895345780424675e-06 (JSON numbers/M1/*/SLACS/median_phi)",
+   "verdict": "MATCH",
+   "note": "precision-limited: .out prints 2.90e-6 in the anchor table"
+  },
+  {
+   "id": "A1-12",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "SLACS q generous canonical/alt",
+   "reported": "2.147e12 / 1.999e12",
+   "rerun": "canonical  SLACS            70    1.8632   2.147e+12   9.650e+11   4.586e+12    2.720e+23    1.033e+14 || alt        SLACS            70    1.7895   1.999e+12   8.794e+11   4.274e+12    2.491e+23    9.882e+13",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-13",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "SLACS q_well canonical/alt",
+   "reported": "2.720e23 / 2.491e23",
+   "rerun": "canonical  SLACS            70    1.8632   2.147e+12   9.650e+11   4.586e+12    2.720e+23    1.033e+14 || alt        SLACS            70    1.7895   1.999e+12   8.794e+11   4.274e+12    2.491e+23    9.882e+13",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-14",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "SLACS mu_req_well canonical/alt",
+   "reported": "1.033e14 / 9.882e13",
+   "rerun": "canonical  SLACS            70    1.8632   2.147e+12   9.650e+11   4.586e+12    2.720e+23    1.033e+14 || alt        SLACS            70    1.7895   1.999e+12   8.794e+11   4.274e+12    2.491e+23    9.882e+13",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-15",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "X-COP R canonical/alt",
+   "reported": "1.6448 / 1.5153",
+   "rerun": "canonical  X-COP          12     1.6448     1.6400   4.80e-03 PASS || alt        X-COP          12     1.5153     1.5200   4.71e-03 PASS",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-16",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "X-COP q generous canonical/alt",
+   "reported": "1.903e7 / 1.524e7",
+   "rerun": "canonical  X-COP            12    1.6448   1.903e+07   1.474e+07   2.259e+07    1.705e+18    2.585e+11 || alt        X-COP            12    1.5153   1.524e+07   1.130e+07   1.785e+07    1.326e+18    2.280e+11",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-17",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "X-COP q_well canonical/alt",
+   "reported": "1.705e18 / 1.326e18",
+   "rerun": "canonical  X-COP            12    1.6448   1.903e+07   1.474e+07   2.259e+07    1.705e+18    2.585e+11 || alt        X-COP            12    1.5153   1.524e+07   1.130e+07   1.785e+07    1.326e+18    2.280e+11",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-18",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "X-COP mu_req_well canonical/alt",
+   "reported": "2.585e11 / 2.280e11",
+   "rerun": "canonical  X-COP            12    1.6448   1.903e+07   1.474e+07   2.259e+07    1.705e+18    2.585e+11 || alt        X-COP            12    1.5153   1.524e+07   1.130e+07   1.785e+07    1.326e+18    2.280e+11",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-19",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "G13a OUT-M3 R canonical/alt",
+   "reported": "1.5612 / 1.4311",
+   "rerun": "canonical  G-OUT-M3        1     1.5612     1.5600   1.24e-03 PASS || alt        G-OUT-M3        1     1.4311     1.4300   1.09e-03 PASS",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-20",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "G13a q generous canonical/alt",
+   "reported": "1.868e6 / 1.434e6",
+   "rerun": "canonical  G13a              3    0.9074  -1.067e+05  -1.438e+05   1.868e+06   -9.502e+17    0.000e+00 || alt        G13a              3    0.8296  -1.624e+05  -1.963e+05   1.434e+06   -1.749e+18    0.000e+00",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-21",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "G13a q_well canonical/alt",
+   "reported": "1.994e18 / 1.532e18",
+   "rerun": "canonical  G-OUT-M3          1    1.5612   1.868e+06   1.868e+06   1.868e+06    1.994e+18    2.796e+11 || alt        G-OUT-M3          1    1.4311   1.434e+06   1.434e+06   1.434e+06    1.532e+18    2.451e+11",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-22",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "G13a mu_req_well canonical/alt",
+   "reported": "2.796e11 / 2.451e11",
+   "rerun": "canonical  G-OUT-M3          1    1.5612   1.868e+06   1.868e+06   1.868e+06    1.994e+18    2.796e+11 || alt        G-OUT-M3          1    1.4311   1.434e+06   1.434e+06   1.434e+06    1.532e+18    2.451e+11",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-23",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "clock mass max SLACS (Msun)",
+   "reported": "0.10",
+   "rerun": "1.0262e-01 Msun (SLACS clock mass, canonical row)",
+   "verdict": "MATCH",
+   "note": "precision-limited: REPORT prints 0.10"
+  },
+  {
+   "id": "A1-24",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "clock mass max R500 (Msun)",
+   "reported": "2.84e6",
+   "rerun": "canonical  X-COP|set              1.6448   5.0699e+13   2.8436e+06    1.903e+07    2.585e+11",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-25",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "clock mass max 2 Mpc (Msun)",
+   "reported": "1.22e7",
+   "rerun": "canonical  G13a|G-OUT-M3          1.5612   2.2702e+13   1.2151e+07    1.868e+06    2.796e+11",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-26",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "missing mass SLACS/R500/2Mpc (Msun)",
+   "reported": "1.88e11 / 5.07e13 / 2.27e13",
+   "rerun": "canonical  SLACS|set              1.8632   1.8798e+11   1.0262e-01    2.147e+12    1.033e+14 || canonical  X-COP|set              1.6448   5.0699e+13   2.8436e+06    1.903e+07    2.585e+11 || canonical  G13a|G-OUT-M3          1.5612   2.2702e+13   1.2151e+07    1.868e+06    2.796e+11",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-27",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "mu/a0 ratio canonical/alt",
+   "reported": "6.16e6 / 5.10e6",
+   "rerun": "6.1612e6 canonical / 5.0982e6 alt (mu c^2/a0)",
+   "verdict": "MATCH",
+   "note": "derived from the committed constants: mu = 198/Mpc, a0 as frozen"
+  },
+  {
+   "id": "A1-28",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "G13a terciles (inner->outer)",
+   "reported": "1.16->0.60, 1.75->0.91, 2.27->1.56",
+   "rerun": "tercile T1   MID 1.16 / 1.16  OUT 0.60 / 0.55  falls outward: True / True || canonical  G-OUT-M1        1     0.5978     0.6000   2.23e-03 PASS || tercile T2   MID 1.75 / 1.75  OUT 0.91 / 0.83  falls outward: True / True",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-29",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "M2a objects with 3+ radii",
+   "reported": "0 of 258",
+   "rerun": "## C0  reading the record (printed value vs this script, tol 5e-3) || objects in the points file: 258 ; objects with 3 or more distinct radii: 0 -> NOT EVALUABLE",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-30",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "M4 rows with free parameters flagged",
+   "reported": "5 of 21",
+   "rerun": "16 of 21 use only fixed parameters; the check bites on 5 row(s)",
+   "verdict": "MATCH",
+   "note": "exact wording in a1_map.out"
+  },
+  {
+   "id": "A1-31",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "map verdict counts",
+   "reported": "14 REFUTED / 1 STATEMENT FALSE / 1 PROVED / 1 OPEN / 1 PARTIAL / 3 NOT DERIVABLE",
+   "rerun": "R14  the screen L* as a mass scale                              NO    REFUTED            closure_2026_12_10/LSM1_screen_length_mechanism || # a1_map.py \u2014 QW4_A1_CENTRES. Information only; adopts nothing; changes no gate word. || # a1_map.py \u2014 QW4_A1_CENTRES. Information only; adopts nothing; changes no gate word.",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "A1-32",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "M5 controls passed",
+   "reported": "4/4",
+   "rerun": "4/4 controls True (M5: T1 control, T2 control, T3 monotone + turning point)",
+   "verdict": "MATCH",
+   "note": "derived count over the four printed control booleans"
+  },
+  {
+   "id": "A1-33",
+   "lane": "QW4_A1_CENTRES",
+   "quantity": "verification checks",
+   "reported": "7/7",
+   "rerun": "verification checks passed: 7/7",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-01",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "C1 graded points",
+   "reported": "5,580",
+   "rerun": "930 points x 6 eta = 5,580 (script + JSON C1 rows)",
+   "verdict": "MATCH",
+   "note": "derived count; per-eta line in .out"
+  },
+  {
+   "id": "HCK1-02",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "C2 graded points",
+   "reported": "512",
+   "rerun": "512 (JSON counts/C2/points; 64 states x 2 eta x 4 s-corners from GRID 2^6)",
+   "verdict": "MATCH",
+   "note": "the .out's summary line misprints '16 x 2 eta x 4 points = 128' (N2); the JSON has 128 state-eta keys x 4 = 512"
+  },
+  {
+   "id": "HCK1-03",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "C3 graded points",
+   "reported": "32",
+   "rerun": "states 8 x 4 points = 32; nd = 2; states failing: 0 -> C3 EXACT COUNT PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-04",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "total graded points",
+   "reported": "6,124",
+   "rerun": "5,580 + 512 + 32 = 6,124",
+   "verdict": "MATCH",
+   "note": "derived from the rerun JSON"
+  },
+  {
+   "id": "HCK1-05",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "C1 count failures (per eta)",
+   "reported": "0",
+   "rerun": "nB != nd: 0, uncertified: 0, failures 0 at every eta",
+   "verdict": "MATCH",
+   "note": "exact lines"
+  },
+  {
+   "id": "HCK1-06",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "C2 failing states",
+   "reported": "0",
+   "rerun": "states with a failing point: 0",
+   "verdict": "MATCH",
+   "note": "exact line"
+  },
+  {
+   "id": "HCK1-07",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "C3 failing states",
+   "reported": "0",
+   "rerun": "states failing: 0",
+   "verdict": "MATCH",
+   "note": "exact line"
+  },
+  {
+   "id": "HCK1-08",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "M5 count-claim rejected",
+   "reported": "every eta",
+   "rerun": "M5 count-claim N_- = nd+1 = 4: rejected by exact methods: True",
+   "verdict": "MATCH",
+   "note": "exact line, every eta block"
+  },
+  {
+   "id": "HCK1-09",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "KL ratio eta=100",
+   "reported": "0.9982",
+   "rerun": "eta 100: N!=3/uncertified 0; min 2.281015e-03 at (1.000,-1.50); refined 2.281015e-03 at (1.000,-1.50); median 2.285164e-03; ratio 9.982e-01 (line 1e-06) -> KL HOLDS [8.8 s]",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "HCK1-10",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "KL ratio eta=10000",
+   "reported": "0.9999998",
+   "rerun": "0.9999998162539517 (JSON ladder/10000/ratio)",
+   "verdict": "MATCH",
+   "note": "the .out prints the ratio to 4 s.f. (1.000e+00); the JSON carries 0.9999998"
+  },
+  {
+   "id": "HCK1-11",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "eta=100 min abs Delta",
+   "reported": "2.281015e-03",
+   "rerun": "eta 100: N!=3/uncertified 0; min 2.281015e-03 at (1.000,-1.50); refined 2.281015e-03 at (1.000,-1.50); median 2.285164e-03; ratio 9.982e-01 (line 1e-06) -> KL HOLDS [8.8 s]",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-12",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "eta=100 median abs Delta",
+   "reported": "2.285164e-03",
+   "rerun": "eta 100: N!=3/uncertified 0; min 2.281015e-03 at (1.000,-1.50); refined 2.281015e-03 at (1.000,-1.50); median 2.285164e-03; ratio 9.982e-01 (line 1e-06) -> KL HOLDS [8.8 s]",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-13",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "eta=1000 min abs Delta",
+   "reported": "2.404590e-04",
+   "rerun": "eta 1000: N!=3/uncertified 0; min 2.404590e-04 at (1.000,-1.50); refined 2.404590e-04 at (1.000,-1.50); median 2.404634e-04; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [9.9 s]",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-14",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "eta=1000 median abs Delta",
+   "reported": "2.404634e-04",
+   "rerun": "eta 1000: N!=3/uncertified 0; min 2.404590e-04 at (1.000,-1.50); refined 2.404590e-04 at (1.000,-1.50); median 2.404634e-04; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [9.9 s]",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-15",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "eta=10000 min abs Delta",
+   "reported": "2.418351e-05",
+   "rerun": "eta 10000: N!=3/uncertified 0; min 2.418351e-05 at (1.000,-1.50); refined 2.418351e-05 at (1.000,-1.50); median 2.418352e-05; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [17.2 s]",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-16",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "eta x Delta at eta=10000",
+   "reported": "0.2418",
+   "rerun": "10000 x 2.418351e-05 = 0.2418351",
+   "verdict": "MATCH",
+   "note": "derived from the rerun ladder"
+  },
+  {
+   "id": "HCK1-17",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "QZ count mismatches at eta=1000",
+   "reported": "22 of 104",
+   "rerun": "104 scan points: QZ count mismatches 22; among the 82 QZ-valid points, relative difference > 1e-02 at 82 points; worst 4.371e+02 || 104 scan points: QZ count mismatches 22; among the 82 QZ-valid points, relative difference > 1e-02 at 82 points; worst 4.371e+02",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "HCK1-18",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "QZ-valid points wrong > 1e-2",
+   "reported": "82 of 82",
+   "rerun": "104 scan points: QZ count mismatches 22; among the 82 QZ-valid points, relative difference > 1e-02 at 82 points; worst 4.371e+02 || 104 scan points: QZ count mismatches 22; among the 82 QZ-valid points, relative difference > 1e-02 at 82 points; worst 4.371e+02",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "HCK1-19",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "worst QZ relative difference",
+   "reported": "4.371e+02",
+   "rerun": "104 scan points: QZ count mismatches 22; among the 82 QZ-valid points, relative difference > 1e-02 at 82 points; worst 4.371e+02",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-20",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "plateau (0,0) KL ratio 1000/3000/10000",
+   "reported": "0.3614 / 0.3614 / 0.3614",
+   "rerun": "P0 0.00 A0 0.00 eta 1000: min 4.808e-09 median 1.330e-08 ratio 3.614e-01 || P0 0.00 A0 0.00 eta 1000: min 4.808e-09 median 1.330e-08 ratio 3.614e-01 || P0 0.00 A0 0.00 eta 1000: min 4.808e-09 median 1.330e-08 ratio 3.614e-01",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "HCK1-21",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "V1 certified Delta at eta=100",
+   "reported": "2.283477762e-03",
+   "rerun": "== V2 certified Delta at eta 100, s-hat (1,0): 0.002283477762 vs A5's printed 2.283478e-03, relative 1.04e-07 (threshold 1e-6) -> PASS",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "HCK1-22",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "V1 vs A5 relative",
+   "reported": "1.04e-07",
+   "rerun": "== V2 certified Delta at eta 100, s-hat (1,0): 0.002283477762 vs A5's printed 2.283478e-03, relative 1.04e-07 (threshold 1e-6) -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-23",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "V2 A5 lop ratio",
+   "reported": "0.998185",
+   "rerun": "== V3 A5 lop at eta 100: valid 104/104; min/median 0.998185 (A5's printed 0.9981845291749781); relative 7.71e-11 (threshold 1e-4)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-24",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "V2 relative vs A5",
+   "reported": "7.7e-11",
+   "rerun": "== V3 A5 lop at eta 100: valid 104/104; min/median 0.998185 (A5's printed 0.9981845291749781); relative 7.71e-11 (threshold 1e-4)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "HCK1-25",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "V3 exact vs float det worst rel",
+   "reported": "1.137e-13",
+   "rerun": "== V1 exact polynomial vs float det M at 9 (point, lambda): worst relative 1.137e-13 (threshold 1e-10)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-26",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "V4 basis-invariance worst relative",
+   "reported": "1.75e-75",
+   "rerun": "== V4 basis invariance of abs(Delta) at eta 1000, s-hat (1,0): reversed order rel 1.75e-75; unitary mix rel 3.33e-76; threshold 1e-20 -> PASS",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-27",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "R-S1 bounded states",
+   "reported": "512/512",
+   "rerun": "512/512 BOUNDED (JSON counts/C2/points = 512; rows R-S1 BOUNDED)",
+   "verdict": "MATCH",
+   "note": "derived; the .out prints the class verdict"
+  },
+  {
+   "id": "HCK1-28",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "R-S1 G(1e3)/G(1e4)",
+   "reported": "1.131 / 1.131",
+   "rerun": "R-S1 class BOUNDED (G(1e3) 1.131, G(1e4) 1.131); KL subset ratio 1.000e+00 (line 1e-06) || R-S1 class BOUNDED (G(1e3) 1.131, G(1e4) 1.131); KL subset ratio 1.000e+00 (line 1e-06)",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "HCK1-29",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "R-ghost leading coefficient",
+   "reported": "3.522812e+03",
+   "rerun": "R-ghost kin 3.522812e+03 (> 0); diagonal s^2 coefficients ['-1', '0', '0', '-0.125']",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-30",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "Row L compensated",
+   "reported": "2.190e-12",
+   "rerun": "eps = 1/(2K(1+100)^2): convex True, Row L rel change 2.190e-12 (line 1e-08)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-31",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "Row L mutant L1",
+   "reported": "4.906e-02",
+   "rerun": "0.049063817272941845 (JSON rows/L/L1)",
+   "verdict": "MATCH",
+   "note": "Row L uncompensated mutant; JSON carries the value; .out prints the L2 mutant line"
+  },
+  {
+   "id": "HCK1-32",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "Row S static response e",
+   "reported": "1.962e-08",
+   "rerun": "1.9615384613547128e-08 (JSON rows/S/e_max)",
+   "verdict": "MATCH",
+   "note": "precision-limited: .out prints 1.962e-08 class figures"
+  },
+  {
+   "id": "HCK1-33",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "M1g KL ratio",
+   "reported": "6.221e-07",
+   "rerun": "KL subset ratio 6.221e-07; c_h^2 -0.7600",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-34",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "M2 v_max",
+   "reported": "2.000000",
+   "rerun": "spectral fastest speed v_max = 2.000000 (threshold <= 1) -> SUPERLUMINAL (BITES)",
+   "verdict": "MATCH",
+   "note": "exact substring in rerun capture"
+  },
+  {
+   "id": "HCK1-35",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "M2 KL ratio",
+   "reported": "0.8578",
+   "rerun": "R-S1 BOUNDED; KL ratio 8.578e-01 (healthy 1.000e+00, rel change 1.422e-01); kin 3.523e+03",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  },
+  {
+   "id": "HCK1-36",
+   "lane": "QW4_HCK1_JUNCTION",
+   "quantity": "M1t kinematic coefficient",
+   "reported": "3.5228e+03",
+   "rerun": "R-ghost kin 3.522812e+03 (> 0); diagonal s^2 coefficients ['-1', '0', '0', '-0.125']",
+   "verdict": "MATCH",
+   "note": "numeric match at printed precision"
+  }
+ ],
+ "audit": [
+  {
+   "lane": "QW4_GRID_RATIONALS",
+   "criteria": "bb63a7af59",
+   "alone": true,
+   "criteria_files": 1,
+   "ancestor_of": "9196320f9c",
+   "content": [
+    "9196320f9c"
+   ],
+   "note": "criteria 1 file; result commit on top; scripts and results only in 9196320f9c"
+  },
+  {
+   "lane": "QW4_FORMATION",
+   "criteria": "a5cf645c36",
+   "alone": true,
+   "criteria_files": 1,
+   "ancestor_of": "f162bb221e",
+   "content": [
+    "f162bb221e",
+    "3deeb55e91"
+   ],
+   "note": "result f162bb221e; re-run refresh 3deeb55e91 (claimed no number changed; verified: the fresh run reproduces the current .out byte-for-byte)"
+  },
+  {
+   "lane": "QW4_G0B_FLUX",
+   "criteria": "15d0440683",
+   "alone": true,
+   "criteria_files": 1,
+   "ancestor_of": "165fc5740f",
+   "content": [
+    "165fc5740f",
+    "617c4cfb5f",
+    "cadf1c7f78",
+    "54ff043459"
+   ],
+   "note": "result 165fc5740f; three follow-up commits, each claiming no number changed"
+  },
+  {
+   "lane": "QW4_CARRIER_BUILD",
+   "criteria": "fc09dd2e05",
+   "alone": true,
+   "criteria_files": 1,
+   "ancestor_of": "8c5ade882d",
+   "content": [
+    "8c5ade882d",
+    "89f8dce588"
+   ],
+   "note": "result 8c5ade882d; hygiene 89f8dce588 (termination lines; results JSON unchanged)"
+  },
+  {
+   "lane": "QW4_A4_HUD_JOIN",
+   "criteria": "d7b4da9e38",
+   "alone": true,
+   "criteria_files": 1,
+   "ancestor_of": "10b1fea78a",
+   "content": [
+    "5171ce2761",
+    "5aab505633",
+    "c6182c0ea7",
+    "10b1fea78a"
+   ],
+   "note": "code+departures 5171ce2761 before the final run; result 10b1fea78a"
+  },
+  {
+   "lane": "QW4_LENSING_HALF",
+   "criteria": "ffa1ba7e3b",
+   "alone": true,
+   "criteria_files": 1,
+   "ancestor_of": "b81e486ac3",
+   "content": [
+    "b81e486ac3",
+    "8868a98052",
+    "1bf3e351ac"
+   ],
+   "note": "KNOWN SWEEP: the 16 result files landed in sibling commit b81e486ac3 (titled QW4_A1_CENTRES RESULT); the lane's own reconciliation is 8868a98052 (D11); criteria predate b81e486ac3"
+  },
+  {
+   "lane": "QW4_BOLTZ",
+   "criteria": "5ba9fee1a1",
+   "alone": true,
+   "criteria_files": 1,
+   "ancestor_of": "849698cc47",
+   "content": [
+    "849698cc47",
+    "321eb6f521",
+    "a262e77fd9"
+   ],
+   "note": "criteria wording fix a262e77fd9 also touches only FROZEN_CRITERIA.md; result 849698cc47; correction 321eb6f521 (D10, numbers re-measured)"
+  },
+  {
+   "lane": "QW4_A1_CENTRES",
+   "criteria": "50ee7d60ea",
+   "alone": true,
+   "criteria_files": 1,
+   "ancestor_of": "bf55ad6d76",
+   "content": [
+    "bf55ad6d76",
+    "b81e486ac3",
+    "c891713b21",
+    "4e3b3e9501",
+    "e4cbd3dcf3"
+   ],
+   "note": "KNOWN SWEEP: the lane content landed in sibling WAVE_STATUS commit bf55ad6d76; the lane's own commit b81e486ac3 carries QW4_LENSING_HALF's 16 files; addendum 68ce4d20cb also alone; criteria predate bf55ad6d76"
+  },
+  {
+   "lane": "QW4_A1_CENTRES",
+   "criteria": "68ce4d20cb",
+   "alone": true,
+   "criteria_files": 1,
+   "ancestor_of": "bf55ad6d76",
+   "content": [],
+   "note": "addendum A1, committed alone before any script"
+  },
+  {
+   "lane": "QW4_HCK1_JUNCTION",
+   "criteria": "5bb5e36a80",
+   "alone": true,
+   "criteria_files": 1,
+   "ancestor_of": "19fd6ec222",
+   "content": [
+    "19fd6ec222",
+    "c85fac41c6",
+    "2f6f6a8837"
+   ],
+   "note": "result 19fd6ec222; REPORT reorder c85fac41c6; V4 addendum 2f6f6a8837"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "row": "A4-09",
+   "lane": "QW4_A4_HUD_JOIN",
+   "kind": "REPORT hash typo",
+   "reported": "f56e02b827c6dcd06bed96c8fd1afd6092270d14b758233a7cb1e29f080d049 (63 hex chars)",
+   "rerun": "f56e02b827c6dcd06bed96c8fd1afd6092270d14b7582333a7cb1e29f080d049 (64 hex chars)",
+   "detail": "The REPORT's frozen matched-set hash drops one '3' at position 47. The run, join_qw4_a4.out and QW4_A4_HUD_JOIN_results.json all print the 64-character digest. The prefix f56e02b827c6dcd0 and sha256('') for the empty pair set are correct; only the quoted full digest is wrong. No join number is affected."
+  },
+  {
+   "id": "F2",
+   "row": "LENS-04",
+   "lane": "QW4_LENSING_HALF",
+   "kind": "transcription",
+   "reported": "3.14e-12",
+   "rerun": "3.150480e-12",
+   "detail": "K2d shear-identity worst relative residual: the REPORT rounds 3.150480e-12 to 3.14e-12 instead of 3.15e-12. Threshold 1e-10 PASS either way."
+  },
+  {
+   "id": "F3",
+   "row": "LENS-22",
+   "lane": "QW4_LENSING_HALF",
+   "kind": "transcription",
+   "reported": "-4.643001e-02",
+   "rerun": "-4.6430001468e-02",
+   "detail": "M1b canonical measured/predicted kappa_exc: at the REPORT's 7 significant figures the value is -4.643000e-02; the REPORT prints -4.643001e-02. The alt row (-6.781066e-02) matches. Twin still caught."
+  },
+  {
+   "id": "F4",
+   "row": "LENS-35, LENS-38",
+   "lane": "QW4_LENSING_HALF",
+   "kind": "numeric (30 kpc canonical row only)",
+   "reported": "4G DeltaSigma = 8.680050e-11 m/s^2 ; DeltaSigma = 1.55649834e+08 Msun/kpc^2",
+   "rerun": "4G DeltaSigma = 4.910690e-11 m/s^2 ; DeltaSigma = 88058024.422708 Msun/kpc^2",
+   "detail": "K4(v) canonical R=30 kpc row. Ratio reported/rerun = 1.7676 for both columns; the canonical 100 kpc and 300 kpc rows and all three alt rows reproduce exactly. The REPORT's 30 kpc pair is inconsistent with its own committed .out and results JSON."
+  },
+  {
+   "id": "F5",
+   "row": "A1-01",
+   "lane": "QW4_A1_CENTRES",
+   "kind": "transcription",
+   "reported": "4.91e-3",
+   "rerun": "4.795651e-3 (a1_numbers JSON max abs_diff; .out max 4.80e-03)",
+   "detail": "C0 worst |diff| over the 16 printed values: the rerun max is 4.795651e-3 (the X-COP canonical row, 4.80e-03). 4.91e-04 is the SLACS-alt row, six times smaller. Threshold <= 5e-3 still PASS."
+  },
+  {
+   "id": "F6",
+   "row": "BOLTZ-24",
+   "lane": "QW4_BOLTZ",
+   "kind": "not reproducible as committed",
+   "reported": "8.9 at Nk=60/L=300",
+   "rerun": "no committed capture; not reproduced",
+   "detail": "The L1(b) resolution-sensitivity value is quoted in REPORT.md but no committed .out contains it and no frozen command produces it: the committed checks.out is Nk=80/L=350 (production, --fast) and Nk=140/L=500 (high). A dedicated Nk=60/L=300 run is not on the record."
+  }
+ ],
+ "notes": [
+  {
+   "id": "N1",
+   "lane": "QW4_BOLTZ",
+   "kind": "invocation ambiguity",
+   "detail": "The committed captures (checks.out, prod/high/M1/M2/K1 JSONs) are produced by `python3 qw4_boltz_checks.py --fast` (Nk=80/L=350; high Nk=140/L=500). Running the script with no flag uses Nk=120/L=500 (high 240/800) and gives different numbers (flatness 1.15, L1 ratio 76.80, l_peak 234, C1 177.0, M1 1.40). The REPORT's reproduction block shows `[--fast]`; the settings are otherwise visible only in the .out header. With --fast the rerun is byte-identical to checks.out."
+  },
+  {
+   "id": "N2",
+   "lane": "QW4_HCK1_JUNCTION",
+   "kind": "script print defect",
+   "detail": "qw4_counts.py prints 'states 16 x 2 eta x 4 points = 128' for C2. The loop builds product over 7 two-valued parameters = 64 states, 2 eta, 4 s-corners = 512 points; the JSON has 128 state-eta keys x 4 = 512 points, matching the REPORT and the 6,124 total. Only the summary line is wrong."
+  },
+  {
+   "id": "N3",
+   "lane": "QW4_HCK1_JUNCTION",
+   "kind": "capture convention",
+   "detail": "The five HCK1 scripts carry the wave termination line only as a source comment; a fresh run's .out files do not end with it, while the committed .out files do. Byte mismatch confined to that line (plus timing fields); no number affected."
+  },
+  {
+   "id": "N4",
+   "lane": "QW4_BOLTZ",
+   "kind": "REPORT internal inconsistency",
+   "detail": "REPORT.md open-step 3 still says 'C1 = 233' while the headline, results JSON and checks.out give 228.142 (the D10 correction). Stale sentence, no number moved."
+  },
+  {
+   "id": "N5",
+   "lane": "QW4_GRID_RATIONALS",
+   "kind": "provenance of a printed number",
+   "detail": "The per-case interval-width table and the 'largest composite width' (1.253e-34 / 1.282e-34) appear only in the uncommitted _scratch_widths.out; they are reproducible from the results-JSON bounds (max hi-lo = 1.281919e-34) and match, but no committed .out carries them."
+  }
+ ],
+ "termination": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

@@ -1,0 +1,27 @@
+==============================================================================
+QW4_A4_HUD_JOIN  MUTATE (twins M1-M4; each must be caught)
+==============================================================================
+
+baseline (real catalogues, theta=10.000): N = 0
+
+M1 planted true pair (+3.000 arcsec Dec, fresh AGC 999001)
+  pairs found 1 ; synthetic pair [(121790, 999001, 2.9999999999999356)]
+  M1 CAUGHT (threshold: exactly one synthetic pair at 3.000 arcsec)
+
+M2 planted off-sky decoy (+30.000 arcsec Dec, fresh AGC 999002)
+  at theta=10": 0 pairs total, decoy pairs 0
+  at theta=60": decoy pairs 1 [(189096, 999002, 29.999999999999968)]
+  M2 CAUGHT (threshold: zero pairs at 10 arcsec, one pair at 60 arcsec)
+
+M3 planted duplicate entry (0.000 arcsec, fresh AGC 999003)
+  synthetic pair [(198477, 999003, 0.0)]
+  M3 CAUGHT (threshold: one synthetic pair at 0.000 arcsec)
+
+M4 zero-radius control (not a content twin; DEPARTURE D5)
+  real catalogues at theta=0: 0 pairs ; with M3 injected at theta=0: 1 synthetic pairs
+  M4 CONTROL READS AS FROZEN-MODULO-D5 (frozen sentence: 'must lose M3's exact-duplicate pair' -- ill-posed, s=0.0 <= 0;
+     operative reading: 0 pairs on the real catalogues, radius inclusive at equality)
+
+MUTATE record: ALL THREE CONTENT TWINS CAUGHT (M1-M3); M4 control reads as D5
+baseline after mutation is unchanged: N(real) = 0
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

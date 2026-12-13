@@ -1,0 +1,144 @@
+{
+ "lane": "QW4_MOVING_ACTION",
+ "wave": "qwen_4_push 2026-12-11",
+ "criteria_commit": "6d219c5136",
+ "symbolic": {
+  "control": {
+   "checks_passed": "16/16",
+   "failed_checks": [],
+   "exit": "0",
+   "final": "QW4 TASK1 SYMBOLIC PASS"
+  },
+  "mutate_sign": {
+   "checks_passed": "14/16",
+   "failed_checks": [
+    "B2 EL_theta = d_t(r^2 N) + d_r(r^2 N v),  N = rho + (r^2 P_r)_r/r^2 (outward r)",
+    "B4 EL_Phi = (r^2 Phi_r)_r/(4 pi G) - r^2(rho_b + N) - Lam r^2/(2K):  Lambda SURVIVES (no cancellation proved here)"
+   ],
+   "exit": "1",
+   "final": "QW4 TASK1 SYMBOLIC RUN: FAILED (a mutation fired, or a claim broke)"
+  },
+  "mutate_2over": {
+   "checks_passed": "14/16",
+   "failed_checks": [
+    "B2 EL_theta = d_t(r^2 N) + d_r(r^2 N v),  N = rho + (r^2 P_r)_r/r^2 (outward r)",
+    "B4 EL_Phi = (r^2 Phi_r)_r/(4 pi G) - r^2(rho_b + N) - Lam r^2/(2K):  Lambda SURVIVES (no cancellation proved here)"
+   ],
+   "exit": "1",
+   "final": "QW4 TASK1 SYMBOLIC RUN: FAILED (a mutation fired, or a claim broke)"
+  },
+  "mutate_flux": {
+   "checks_passed": "15/16",
+   "failed_checks": [
+    "B8d [MUTATED] surface law with nonzero inner flux J0 != 0 claimed unconditionally"
+   ],
+   "exit": "1",
+   "final": "QW4 TASK1 SYMBOLIC RUN: FAILED (a mutation fired, or a claim broke)"
+  },
+  "mutate_measure": {
+   "checks_passed": "13/16",
+   "failed_checks": [
+    "B2 EL_theta = d_t(r^2 N) + d_r(r^2 N v),  N = rho + (r^2 P_r)_r/r^2 (outward r)",
+    "B3 EL_rho = -r^2 (S + K rho/mu^2)  (lock; S = -K rho/mu^2 on shell)",
+    "B4 EL_Phi = (r^2 Phi_r)_r/(4 pi G) - r^2(rho_b + N) - Lam r^2/(2K):  Lambda SURVIVES (no cancellation proved here)"
+   ],
+   "exit": "1",
+   "final": "QW4 TASK1 SYMBOLIC RUN: FAILED (a mutation fired, or a claim broke)"
+  }
+ },
+ "witness": {
+  "checks_passed": "34/34",
+  "final": "QW4 WITNESS EXACT PASS"
+ },
+ "enclosure": {
+  "checks_passed": "158/158",
+  "rows": {
+   "c|canonical": {
+    "f_enc_lo": 0.990914848,
+    "f_enc_hi": 0.990914848,
+    "slack": 0.0009148
+   },
+   "m|canonical": {
+    "f_enc_lo": 0.990998438,
+    "f_enc_hi": 0.990998438,
+    "slack": 0.0009984
+   },
+   "p|canonical": {
+    "f_enc_lo": 0.990826805,
+    "f_enc_hi": 0.990826805,
+    "slack": 0.0008268
+   },
+   "c|alt": {
+    "f_enc_lo": 0.991050836,
+    "f_enc_hi": 0.991050836,
+    "slack": 0.001051
+   },
+   "m|alt": {
+    "f_enc_lo": 0.991111325,
+    "f_enc_hi": 0.991111325,
+    "slack": 0.001111
+   },
+   "p|alt": {
+    "f_enc_lo": 0.990991401,
+    "f_enc_hi": 0.990991401,
+    "slack": 0.0009914
+   }
+  },
+  "span": [
+   0.990826805,
+   0.991111325
+  ],
+  "final": "QW4 ENCLOSURE PASS: all six rows, exact rational inequalities, strictly positive slack"
+ },
+ "build": {
+  "modules": [
+   "Unheld exit 0 4s errors 0 sorry-warnings 0 source astra_63_push/Unheld.lean",
+   "Moving exit 0 9s errors 0 sorry-warnings 0 source astra_63_push/Moving.lean",
+   "QW4_Defs exit 0 2s errors 0 sorry-warnings 0 source qwen_4_push/AGENTS_2026_12_11/QW4_MOVING_ACTION/QW4_Defs.lean",
+   "QW4_SphAction exit 0 8s errors 0 sorry-warnings 0 source qwen_4_push/AGENTS_2026_12_11/QW4_MOVING_ACTION/QW4_SphAction.lean",
+   "QW4_Witness exit 0 8s errors 0 sorry-warnings 0 source qwen_4_push/AGENTS_2026_12_11/QW4_MOVING_ACTION/QW4_Witness.lean",
+   "QW4_WitnessInstantiation exit 0 7s errors 0 sorry-warnings 0 source qwen_4_push/AGENTS_2026_12_11/QW4_MOVING_ACTION/QW4_WitnessInstantiation.lean",
+   "QW4_AxAll exit 0; AUDIT QW4: theorems 52, non-standard 0; AUDIT QW4Witness: theorems 67, non-standard 0; AUDIT Astra63.Unheld: theorems 5, non-standard 0; AUDIT Astra63.Moving: theorems 12, non-standard 0"
+  ],
+  "audit_summary": "AUDIT QW4: theorems 52, non-standard 0; AUDIT QW4Witness: theorems 67, non-standard 0; AUDIT Astra63.Unheld: theorems 5, non-standard 0; AUDIT Astra63.Moving: theorems 12, non-standard 0",
+  "source_scan": "# lane source scan: sorry / admit / axiom / native_decide / unsafe / implemented_by code lines: 0",
+  "twins": "# twins failing as required: 3/3",
+  "controls": "# controls compiling as required: 3/3",
+  "anchors": "# anchors: 2 record sources, unchanged",
+  "peak_rss_bytes": 3513745408,
+  "final": "QW4 BUILD OK"
+ },
+ "twins_controls": [
+  "twin QW4_TWIN1_polarisation_sign exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_MOVING_ACTION/twins/QW4_TWIN1_polarisation_sign.lean:24:63: error: unsolved goals",
+  "twin QW4_TWIN2_drop_spherical_factor exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_MOVING_ACTION/twins/QW4_TWIN2_drop_spherical_factor.lean:25:55: error: unsolved goals",
+  "twin QW4_TWIN3_nonzero_inner_flux exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_MOVING_ACTION/twins/QW4_TWIN3_nonzero_inner_flux.lean:23:58: error: unsolved goals",
+  "control QW4_Control1_polarisation_sign exit 0 -> COMPILES AS REQUIRED",
+  "control QW4_Control2_drop_spherical_factor exit 0 -> COMPILES AS REQUIRED",
+  "control QW4_Control3_nonzero_inner_flux exit 0 -> COMPILES AS REQUIRED"
+ ],
+ "axioms": {
+  "witness_actionToInfall": "QW4Witness.witness_actionToInfall : [propext, Classical.choice, Quot.sound]",
+  "non_standard_lines": 0,
+  "sorryAx_lines": 0
+ },
+ "words": {
+  "proved": [
+   "A0/B1-B8 symbolic identities (control 16/16; each of the four script mutations fails its frozen check)",
+   "six-row exact rational certificate (158/158 exact inequalities, strictly positive slack)",
+   "Lean: QW4, QW4Witness and Astra63.Unheld/Moving axioms standard, zero sorry; twins T1-T3 fail on content and controls compile",
+   "witness instantiation of Astra63.Moving.actionToInfall from the exact rationals b=200, x=112, T=120, p=1/(b^2x^2+1); conclusion 99/100 <= fV"
+  ],
+  "proved_modulo": [
+   "the covariant-to-slice dictionary B9 (structure only; the exact constant matching is not pinned by the record)",
+   "the interior Poisson variant of the witness (symbolic section 4 of qw4_witness_check.py, not Lean)"
+  ],
+  "open": [
+   "covariant first variation with P live (FEQ1-class dominated convergence)",
+   "EL_P identification of the first-order signed law",
+   "epsilon-expansion remainder estimates",
+   "CHAIN step 5 (existence over a time interval, formation history)",
+   "exact scale matching of the B9 dictionary (R/M = G not pinned)",
+   "H1-H6 bridge lemmas not formalized in Lean (direct instantiation of actionToInfall is what is certified)"
+  ]
+ }
+}

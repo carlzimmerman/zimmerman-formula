@@ -1,0 +1,75 @@
+==============================================================================
+QW4_TASK1 moving spherical weak action, r^2 measure  (mutations: ['flux']
+==============================================================================
+[PASS] A0 DJN1 control: EL_rho = -S - K rho/mu^2
+[PASS] A0 DJN1 control: EL_P = S_x - W'(P)
+[PASS] A0 DJN1 control: EL_Phi = Phi_xx/(4 pi G) - (rho_b + N)
+[PASS] A0 DJN1 control: EL_theta = d_t N + d_x(v N)
+[PASS] B1 ibp boundary term: d_r[(r^2 P_r) S] = (r^2 P_r)_r S + r^2 P_r S_r  (kept explicit)
+[PASS] B2 EL_theta = d_t(r^2 N) + d_r(r^2 N v),  N = rho + (r^2 P_r)_r/r^2 (outward r)
+[PASS] B3 EL_rho = -r^2 (S + K rho/mu^2)  (lock; S = -K rho/mu^2 on shell)
+[PASS] B4 EL_Phi = (r^2 Phi_r)_r/(4 pi G) - r^2(rho_b + N) - Lam r^2/(2K):  Lambda SURVIVES (no cancellation proved here)
+      => Poisson with source: (r^2 Phi_r)_r = 4 pi G r^2 (rho_b + N) + Lam r^2/2  [at K = 4 pi G]
+      EL_P exact expression (jet slots):
+                                                                            2  ↪
+               2                             3                ⎛ 2          ⎞   ↪
+       2    2 ∂               2 ∂           ∂               2 ⎜∂           ⎟   ↪
+- Wp′⋅r  - r ⋅───(Φ(t, r)) - r ⋅──(θ(t, r))⋅───(θ(t, r)) - r ⋅⎜───(θ(t, r))⎟   ↪
+                2               ∂r            3               ⎜  2         ⎟   ↪
+              ∂r                            ∂r                ⎝∂r          ⎠   ↪
+
+↪                                                                              ↪
+↪         3                                                 2                  ↪
+↪    2   ∂                   ∂                 ∂           ∂                   ↪
+↪ - r ⋅──────(θ(t, r)) - 2⋅r⋅──(Φ(t, r)) - 2⋅r⋅──(θ(t, r))⋅───(θ(t, r)) - 2⋅r⋅ ↪
+↪           2                ∂r                ∂r            2                 ↪
+↪      ∂t ∂r                                               ∂r                  ↪
+
+↪               
+↪   2           
+↪  ∂            
+↪ ─────(θ(t, r))
+↪ ∂t ∂r         
+↪               
+      EL_P contains third-or-higher clock derivatives: True ['Derivative(theta(t, r), (r, 2), t)', 'Derivative(theta(t, r), (r, 3))']
+      EL_P mixed-slot inventory: ['Derivative(Phi(t, r), (r, 2))', 'Derivative(Phi(t, r), r)', 'Derivative(theta(t, r), (r, 2))', 'Derivative(theta(t, r), (r, 2), t)', 'Derivative(theta(t, r), (r, 3))', 'Derivative(theta(t, r), r)', 'Derivative(theta(t, r), r, t)']
+[PASS] B5 EL_P is a higher-order (third-derivative) expression: first-order signed law NOT read off directly; identification named OPEN (moving analogue of SRA1's static P-elimination, or the full covariant computation)
+[PASS] B6 THEORY internal: C_rr - 2 C_r/r = -mu^2 (Q-C)/(1-|p|) follows from C_r = 4 pi r^2 rho/M, the signed law and p x^2 = Q-C, with K = 4 pi G and x = r/r_M
+[PASS] B7 r^2 (C_r/r^2)_r = C_rr - 2 C_r/r  (J integrates in once and is retained until regularity removes it; never silently dropped)
+[PASS] B8a continuity scales to the charge density: d_t qden + d_r(4 pi X_flx/M) = (4 pi/M)[d_t(r^2 N) + d_r(r^2 N v)]  (vanishes on shell)
+[PASS] B8b d_t qden = (4 pi/M) d_t(r^2 N) exactly, and d_r(-4 pi X_flx/M) = -(4 pi/M) d_r X_flx exactly; with B2/B8a these give d_t qden = d_r A on shell (antiderivative carried)
+[PASS] B8c surface-law residual: dQ/dt - 4 pi R^2 N (Rdot - v)/M = J0(eps) exactly, with J0 = 4 pi eps^2 (N v)(eps)/M the inner flux term
+[FAIL] B8d [MUTATED] surface law with nonzero inner flux J0 != 0 claimed unconditionally  :: fails as required: the J0 term survives
+------------------------------------------------------------------------------
+B9 slice correspondence with astra_63_push/MOVING_CRITERIA.md (ASTRA's target; structure only)
+[PASS] B9a W'(p) = p/(1-|p|) reduces to p/(1-p) on the p > 0 branch used by MOVING_CRITERIA  :: negative-p branch: |p| = -p; the sign test lives in B2 (charge-sign claim)
+      B9b H - mu^2R^2*(lock span) = (-K*M + 4*pi*R_t(t))*R_t(t)**2*rho(t, r)/M   -> zero iff R/M = G (geometrized normalisation; constants NOT pinned by the record)
+      B9c their P-direction D + x^2 w(p) is affine in (d_s S, W'(p)); my EL_P is affine in
+          the clock/potential jets and Wp plus higher-order mixed slots (B5): the fixed-time
+          restriction plus the cited static P-elimination identifies them up to scale.
+      B9d their hc identity (1-s)v - z = (1-s)^2 h is the slice form of charge conservation
+          (B2) with h the slice charge density; their hP identity is the slice form of the
+          signed law (B6 chain). Composition slice->snapshot: Astra63.Moving.actionToInfall.
+------------------------------------------------------------------------------
+C  tracked sectors (corrected force instead of importing 99% where terms survive):
+   Lambda: SURVIVES in EL_Phi with source -Lam r^2/(2K) (B4); no cancellation proved.
+     Gauss at regular centre (J_g = 0): Phi_r = G M_enc(r)/r^2 + Lam r/6, so the
+     corrected acceleration carries a_Lam = -Lam r/6; bound |a_Lam| <= |Lam| R/6 on r <= R.
+     THIS LANE THEREFORE DOES NOT IMPORT THE 99% CONCLUSION; Astra's slice target and
+     Unheld.snapshot proceed under their own premises, which exclude Lambda (THEORY scope).
+   Background: rho_b kept arbitrary; a uniform host contributes (4 pi G rho_b/3) r to the
+     acceleration magnitude at radius r (Gauss); no background cancellation claimed here
+     (the gauge/expansion discussion is ELV1 territory, cited).
+   gamma: the form-B terms -gamma_L F(Pi) (JSS1 MEMBERS.md:14) are OMITTED under the P14
+     postulate gamma = 0; their omission is recorded, not proved away (named departure).
+   Centre terms: J (B7) and J_g (B8/C) retained until regularity removes them.
+   Remainders: relativistic corrections (v^2/c^2, Phi^2/c^2, ...), stress sector beyond
+     W(P), expansion terms, baryon pressure: omitted at this weak order, estimates OPEN.
+
+checks passed: 15/16
+FAILED CHECKS: ['B8d [MUTATED] surface law with nonzero inner flux J0 != 0 claimed unconditionally']
+QW4 TASK1 SYMBOLIC RUN: FAILED (a mutation fired, or a claim broke)
+flux exit: 1
+[lane note appended after the run: the mandated wave termination line]
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

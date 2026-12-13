@@ -1,0 +1,21 @@
+====================================================================================================
+QW5_CERT_MOTION  R9/R10 symbolic layer: the motion identities (literal sympy zeros)
+====================================================================================================
+[PASS] S1 charge density: d/du [int 4 pi u^2 N du] = 4 pi u^2 N, hence N = Q_u/(4 pi u^2)
+[PASS] S2 continuity: N_tau + (1/u^2)(u^2 N V)_u = (Q_tau + V Q_u)_u/(4 pi u^2)
+[PASS] S3 velocity: Q_tau + V Q_u = 0  =>  V = -Q_tau/Q_u
+[PASS] S4 current: j = N V = -Q_tau/(4 pi u^2)
+[PASS] S5 moving-surface law: dQ/dtau = Q_tau(U) + Udot Q_u(U) = 4 pi U^2 N(U)(Udot - V(U))
+[PASS] S5b chain rule (concrete polynomial Q = a(tau)u^2 + b(tau)u + c(tau)): d/dtau Q(tau,U(tau)) = Q_tau(U) + Udot Q_u(U)
+    (the fixed-sphere identity gives Q_tau = -4 pi u^2 N V; the moving surface adds Udot Q_u)
+[PASS] S6a z-form of H3 with retained J: D = u z, D = q - C  =>  D'' + 2D'/u = u z'' - 2z/u
+[PASS] S6b z'' = (b^2 + 2/u^2) z + b^2 [(Q-C)/(1-|p|) - u z]/u - J/u  (with Q-C = u z the bracket is >= 0)
+[PASS] S6c sign lemma: 0 <= Q-C, |p| < 1  =>  (Q-C)/(1-|p|) >= Q-C  [the b^2 step]
+    (frac - QCv = QCv*|p|/(1-|p|) >= 0; therefore z'' >= (b^2 + 2/u^2) z - J/u, and J <= 0 suffices.)
+[PASS] S7 force law: a_c/a0 = -(1+Q)/u^2 + W'(p) = W'(p) - T/u^2  given T = 1+Q
+[PASS] S8 J = 0: the F[C,Q] Euler equation (C_u/(eta^2 u^2))_u = -W'(p) is exactly H3 with no constant
+[PASS] S9 slice force law: -(1+lambda)/X^2 + W'(p) at lambda = Q, X = u equals a_c/a0
+
+checks passed: 12/12
+run 0.35 s
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

@@ -1,0 +1,88 @@
+================================================================================================================
+QW7_G10C_IMF_CEILING  ·  controls K1-K6, record reproduction C7
+================================================================================================================
+QW6 arms imported read-only; astra core re-run unchanged; every number printed by this script
+identity  f_Chab = 1 - (1 - f_Salp)/1.75   target pair (0.3100 Salpeter, 0.6057143 Chabrier)
+identity floor 1 - 1/alpha = 0.4285714 ; budget bound 5.41/(1+5.41) = 0.8439938
+footings never pooled: canonical a0 = 9.360300000000000e-11, alt a0 = 1.131200000000000e-10 m/s^2
+
+-- C1 / K1  QW6_SLACS_SERSIC_IMF committed medians (reference: its committed results JSON)
+  K1 arm S n=2.5 canonical chabrier                        measured      +0.2760623635  ref      +0.2760623635  thr 5.0e-05  PASS 
+  K1 arm AC n=4 z=4 canonical chabrier                     measured      +0.3092917728  ref      +0.3092917728  thr 5.0e-05  PASS 
+  K1 arm S n=2.5 canonical salpeter                        measured      +0.1993233247  ref      +0.1993233247  thr 5.0e-05  PASS 
+  K1 arm AC n=4 z=4 canonical salpeter                     measured      +0.2503322531  ref      +0.2503322531  thr 5.0e-05  PASS 
+  K1 arm S n=2.5 alt chabrier                              measured      +0.3047763883  ref      +0.3047763883  thr 5.0e-05  PASS 
+  K1 arm AC n=4 z=4 alt chabrier                           measured      +0.3290861780  ref      +0.3290861780  thr 5.0e-05  PASS 
+  K1 arm S n=2.5 alt salpeter                              measured      +0.2236509182  ref      +0.2236509182  thr 5.0e-05  PASS 
+  K1 arm AC n=4 z=4 alt salpeter                           measured      +0.2691284326  ref      +0.2691284326  thr 5.0e-05  PASS 
+  K1 summary: 8/8 reproduced ; the six targets named in FROZEN_CRITERIA §4(a):
+    19.932% (can Salpeter)             19.93233%   committed 19.932% (can Salpeter)
+    22.365% (alt Salpeter)             22.36509%   committed 22.365% (alt Salpeter)
+    25.033% (can Salpeter, AC z=4)     25.03323%   committed 25.033% (can Salpeter, AC z=4)
+    26.913% (alt Salpeter, AC z=4)     26.91284%   committed 26.913% (alt Salpeter, AC z=4)
+    27.606% (can Chabrier)             27.60624%   committed 27.606% (can Chabrier)
+    30.478% (alt Chabrier)             30.47764%   committed 30.478% (alt Chabrier)
+
+-- C2 / K2  the former member (QW5_MEMBER_VS_LENS, point baryon, stored member charge)
+  K2 member f_DM canonical chabrier                        measured      +0.0109640845  ref      +0.0109640000  thr 1.0e-06  PASS 
+  K2 member f_DM canonical salpeter                        measured      +0.0062488400  ref      +0.0062490000  thr 1.0e-06  PASS 
+  K2 member f_DM alt chabrier                              measured      +0.0114243337  ref      +0.0114240000  thr 1.0e-06  PASS 
+  K2 member f_DM alt salpeter                              measured      +0.0065124645  ref      +0.0065120000  thr 1.0e-06  PASS 
+  K2 summary: 4/4 reproduced ; 1.096% (can Chabrier) and 1.142% (alt Chabrier) are the two the task names
+
+-- C3 / K3  astra_63_push/core/test_core.py re-run UNCHANGED vs its committed results.json
+  subprocess: exit 0, 1.3 s, stdout 33408 bytes, stderr 30 lines
+  K3 astra worst |fresh - committed| over 30 cases x 2 IMFs measured      +0.0000000000  ref      +0.0000000000  thr 5.0e-05  PASS admissibility mismatches 0
+  K3 cases compared: 30 ; matched cell keys: 6 ; matches list identical: True
+  K3 astra matches (fractions passing both targets in all six cells): []
+
+-- C4 / K4  the same f = 1 construction through the lane projector (qw5mvl_common.m2d_dim)
+  K4 f=1 c|canonical chabrier                              measured      +0.4188649580  ref      +0.4188649581  thr 1.0e-05  PASS 
+  K4 f=1 c|canonical salpeter                              measured      +0.3019427265  ref      +0.3019427266  thr 1.0e-05  PASS 
+  K4 f=1 m|canonical chabrier                              measured      +0.4191020549  ref      +0.4191020549  thr 1.0e-05  PASS 
+  K4 f=1 m|canonical salpeter                              measured      +0.3021374586  ref      +0.3021374587  thr 1.0e-05  PASS 
+  K4 f=1 p|canonical chabrier                              measured      +0.4186043775  ref      +0.4186043776  thr 1.0e-05  PASS 
+  K4 f=1 p|canonical salpeter                              measured      +0.3017287210  ref      +0.3017287210  thr 1.0e-05  PASS 
+  K4 f=1 c|alt chabrier                                    measured      +0.4227235665  ref      +0.4227235665  thr 1.0e-05  PASS 
+  K4 f=1 c|alt salpeter                                    measured      +0.3054404266  ref      +0.3054404267  thr 1.0e-05  PASS 
+  K4 f=1 m|alt chabrier                                    measured      +0.4229103769  ref      +0.4229103770  thr 1.0e-05  PASS 
+  K4 f=1 m|alt salpeter                                    measured      +0.3055944332  ref      +0.3055944333  thr 1.0e-05  PASS 
+  K4 f=1 p|alt chabrier                                    measured      +0.4225348337  ref      +0.4225348338  thr 1.0e-05  PASS 
+  K4 f=1 p|alt salpeter                                    measured      +0.3052848445  ref      +0.3052848446  thr 1.0e-05  PASS 
+  K4 summary: 12/12 reproduced ; worst |own - astra| = 4.204e-11 (two independent projectors)
+
+-- C5 / K5  the aperture bound 81/161 and its rank pair
+  K5 81/161                                                measured      +0.5031055901  ref      +0.5031055901  thr 1.0e-15  PASS 
+  K5 (c/s)^4 at the two medians                            measured     +10.0000000000  ref     +10.0000000000  thr 1.0e-12  PASS lens J1644+2625 vs J1644+2625
+  K5 |dlog10 M| *4 at the pair                             measured      +1.0000000000  ref      +1.0000000000  thr 1.0e-12  PASS 
+  K5 same lens name                                        measured      +1.0000000000  ref      +1.0000000000  thr 0.0e+00  PASS 
+  K5 the bound re-stated: if Salpeter <= 0.36 then m_s <= 9/16; c/s <= 9/5 gives m_c <= 81/80;
+     f_c = m/(1+m) <= (81/80)/(161/80) = 81/161 = 0.5031056  (10.2 points below 60.5%)
+
+-- C6 / K6  the identity arithmetic
+  K6 identity target                                       measured      +0.6057142857  ref      +0.6057142857  thr 1.0e-15  PASS 
+  K6 |data 0.605 - identity| (D2: gate 1e-3, the frozen text says 0.0007) measured      +0.0007142857  ref      +0.0000000000  thr 1.0e-03  PASS 
+  K6 floor 1 - 1/1.75                                      measured      +0.4285714286  ref      +0.4285714286  thr 1.0e-15  PASS 
+
+-- C7  the record's f = 1 ceiling and aperture bound, WITH the IMF label each belongs to
+  astra core committed medians at f = 1 (its own Chabrier / Salpeter columns, six cells):
+    c|canonical   Chabrier 0.41886   Salpeter 0.30194   admissible True
+    m|canonical   Chabrier 0.41910   Salpeter 0.30214   admissible True
+    p|canonical   Chabrier 0.41860   Salpeter 0.30173   admissible True
+    c|alt         Chabrier 0.42272   Salpeter 0.30544   admissible True
+    m|alt         Chabrier 0.42291   Salpeter 0.30559   admissible True
+    p|alt         Chabrier 0.42253   Salpeter 0.30528   admissible True
+  -> the record's "41.89%%" is the Chabrier column of cell c|canonical; "42.27%%" is c|alt Chabrier.
+  -> the SAME scan's Salpeter column is 30.19% (c|canonical) / 30.54% (c|alt); max over cells 30.55944.
+  identity conversion of the quoted Chabrier ceiling:
+    f_Chabrier 41.89% (c|canonical) -> f_Salpeter by the identity = -0.01692  (NEGATIVE: below the identity floor, not a pair member ; floor test BELOW-FLOOR)
+    f_Chabrier 42.27% (c|alt)       -> f_Salpeter by the identity = -0.01027  (NEGATIVE: below the identity floor, not a pair member ; floor test BELOW-FLOOR)
+    f_Chabrier 42.29% (m|alt)       -> f_Salpeter by the identity = -0.00992  (NEGATIVE: below the identity floor, not a pair member ; floor test BELOW-FLOOR)
+  aperture bound 50.31%% = 81/161 is a CHABRIER-space bound derived under "Salpeter <= 0.36";
+    its identity image is f_Salpeter = 0.13043.
+  the same conversion done in DEFINITION B (shared physical dark mass) for the DATA pair:
+    f_Chabrier = 0.605 -> f_Salpeter = 0.46673  (negative: the data pair lives in DEFINITION A)
+
+QW7IC CONTROLS: 32/32 checks PASS.
+run 44.0 s
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

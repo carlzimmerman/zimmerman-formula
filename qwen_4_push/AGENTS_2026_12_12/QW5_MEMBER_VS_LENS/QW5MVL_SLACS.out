@@ -1,0 +1,75 @@
+==============================================================================================================
+QW5_MEMBER_VS_LENS  P1: the member's f_DM(<R_E) against the frozen SLACS facts
+==============================================================================================================
+member: the committed profile of QW5_INNER_MATCH (0ee9ada7cc), six cells at log10 M_b = 10.75, z = 0.3;
+        the lensing mass is T = 1 + Q (THEORY.md); the baryon is a point mass M_b at the origin.
+estimator (SLX1 5ae71b2c0d): f_DM(<R_E) = 1 - 1/B, B = M_lens,2D(<R_E)/M_b,2D(<R_E), point baryon;
+        per lens at its own u_E = R_E/r_M(M_b, IMF) with its own stellar mass (the same IMF on both sides).
+data (SLX1 frozen): f_DM,obs = 60.5%% Chabrier (16-84 50.0-67.0), 31.0%% Salpeter (10.0-41.0), 70 lenses.
+record prediction (SLX1, de Vaucouleurs stars, cylinder): 25.2%% / 28.0%% Chabrier, 17.7%% / 20.0%% Salpeter.
+footings never pooled: canonical a0 = 9.3603e-11, alt a0 = 1.1312e-10 m/s^2.
+
+--------------------------------------------------------------------------------------------------------------
+A4  data read (control): committed Auger+2009 SLACS table, frozen sha256, 70 lenses, the frozen medians
+    sha256 MATCHES ; N = 70 (frozen N = 70) -> PASS
+    M_E geometry (Sigma_crit pi R_E^2 vs the table Mass): median +0.0007 dex, scatter 0.0032 dex -> PASS
+    f_DM,obs median: Chabrier 0.6050 (frozen 0.605) ; Salpeter 0.3100 (frozen 0.310) -> PASS
+    median R_E = 4.0700 kpc ; median V-band Re = 7.5348 kpc ; z_l = 0.193, z_s = 0.605 (medians)
+    A4 PASS
+
+--------------------------------------------------------------------------------------------------------------
+A5  mass port (diagnostic, gate: the construction completes at log10 M_b = 11.3, z = 0.3)
+    canonical  log10 M_b 11.3: grid node 11.30 (z 0.30) ; x_ta 90.7893 ; eta 3.4133 ; solver residual 1.0e-10 ; q3 = 0.039233 (10.75 cell 0.018604) ; max|p| = 7.87e-04 -> PASS
+    alt        log10 M_b 11.3: grid node 11.30 (z 0.30) ; x_ta 99.8160 ; eta 3.1049 ; solver residual 1.0e-10 ; q3 = 0.030723 (10.75 cell 0.014784) ; max|p| = 6.50e-04 -> PASS
+    A5 PASS 2/2
+    A5 cluster leg (log10 M_b = 13.9, the frozen criterion): NOT EVALUABLE as frozen - the committed RGK1
+       node grid ends at LMG = 13.0 and the compensated table at 11.3, so the record supplies no cluster
+       charge.  The nearest in-grid node (12.9, z = 0.1) is attempted below as the diagnostic:
+       canonical  log10 M_b = 12.9: solver residual 3.01e-06 (frozen gate 1e-6) -> FAIL (the cluster-mass member is OPEN) ; x_ta 56.065 ; eta 21.537 ; q3 0.44695
+       alt        log10 M_b = 12.9: solver residual 5.49e-06 (frozen gate 1e-6) -> FAIL (the cluster-mass member is OPEN) ; x_ta 61.639 ; eta 19.591 ; q3 0.33962
+
+--------------------------------------------------------------------------------------------------------------
+P1  the member's f_DM(<R_E): per cell, per IMF, per footing (member profile at each lens's own u_E)
+    classification (frozen): MATCH iff |f_pred - f_obs| <= 0.05 ; GAP iff > 0.05 and f_pred >= f_obs/10 ;
+    FAIL iff f_pred < f_obs/10.  The record-side column is the SAME estimator applied to the record's
+    own inner charge Mph (point baryon), for the estimator-systematic comparison with SLX1.
+    canonical  Chabrier  interpolant validation: max |m2d_interp/m2d_direct - 1| = 4.01e-07
+    canonical  Chabrier  member f_DM(<R_E): 0.010964  (16-84 0.007243-0.016931) | data 0.605 | gap -0.5940 | f/obs 0.0181 -> FAIL
+               u_E range 0.1081 - 0.3486 (median 0.2043) ; |f_pred - obs| = 0.5940 (threshold 0.05)
+               record-side (same point-baryon estimator, charge = Mph): 0.102733  (16-84 0.075180-0.140163) ; member/record = 0.1067
+               port to log10 M_b = 11.3 (variant c): member f_DM(<R_E) = 0.016946 ; member(11.3)/member(10.75) = 1.5456
+    canonical  Salpeter  interpolant validation: max |m2d_interp/m2d_direct - 1| = 2.15e-07
+    canonical  Salpeter  member f_DM(<R_E): 0.006249  (16-84 0.004090-0.009713) | data 0.310 | gap -0.3038 | f/obs 0.0202 -> FAIL
+               u_E range 0.0820 - 0.2584 (median 0.1539) ; |f_pred - obs| = 0.3038 (threshold 0.05)
+               record-side (same point-baryon estimator, charge = Mph): 0.067058  (16-84 0.047909-0.093910) ; member/record = 0.0932
+               port to log10 M_b = 11.3 (variant c): member f_DM(<R_E) = 0.009684 ; member(11.3)/member(10.75) = 1.5498
+    alt        Chabrier  interpolant validation: max |m2d_interp/m2d_direct - 1| = 4.06e-07
+    alt        Chabrier  member f_DM(<R_E): 0.011424  (16-84 0.007548-0.017637) | data 0.605 | gap -0.5936 | f/obs 0.0189 -> FAIL
+               u_E range 0.1189 - 0.3833 (median 0.2246) ; |f_pred - obs| = 0.5936 (threshold 0.05)
+               record-side (same point-baryon estimator, charge = Mph): 0.117700  (16-84 0.086753-0.159130) ; member/record = 0.0971
+               port to log10 M_b = 11.3 (variant c): member f_DM(<R_E) = 0.017511 ; member(11.3)/member(10.75) = 1.5328
+    alt        Salpeter  interpolant validation: max |m2d_interp/m2d_direct - 1| = 2.18e-07
+    alt        Salpeter  member f_DM(<R_E): 0.006512  (16-84 0.004263-0.010121) | data 0.310 | gap -0.3035 | f/obs 0.0210 -> FAIL
+               u_E range 0.0902 - 0.2841 (median 0.1692) ; |f_pred - obs| = 0.3035 (threshold 0.05)
+               record-side (same point-baryon estimator, charge = Mph): 0.077553  (16-84 0.055713-0.107833) ; member/record = 0.0840
+               port to log10 M_b = 11.3 (variant c): member f_DM(<R_E) = 0.010010 ; member(11.3)/member(10.75) = 1.5370
+
+--------------------------------------------------------------------------------------------------------------
+P1  per-lens sample (first 10 lenses, canonical, Chabrier): R_E, M_b, u_E, member f_DM, data f_DM
+    lens         R_E [kpc] M_b [Msun]   u_E       f_member     f_obs     
+    J0008-0004   6.590    2.3988e+11   0.3486    0.031251     0.730     
+    J0029-0055   3.480    2.1380e+11   0.1950    0.009997     0.500     
+    J0037-0942   4.950    3.0200e+11   0.2334    0.014257     0.600     
+    J0044+0113   1.720    1.6982e+11   0.1081    0.003096     0.630     
+    J0157-0056   4.890    3.1623e+11   0.2253    0.013300     0.490     
+    J0216-0813   5.530    6.1660e+11   0.1825    0.008765     0.640     
+    J0252+0039   4.400    1.6218e+11   0.2831    0.020833     0.600     
+    J0330-0020   5.450    2.2387e+11   0.2985    0.023100     0.590     
+    J0728+3835   4.210    2.7542e+11   0.2079    0.011342     0.440     
+    J0737+3216   4.660    5.2481e+11   0.1667    0.007323     0.590     
+
+==============================================================================================================
+SUMMARY  A4 PASS ; A5 PASS ; P1 words: canonical|Chabrier->FAIL canonical|Salpeter->FAIL alt|Chabrier->FAIL alt|Salpeter->FAIL
+run 62.9 s ; peak RSS 1838.5 MB
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+written QW5MVL_slacs.json and QW5MVL_SLACS.out

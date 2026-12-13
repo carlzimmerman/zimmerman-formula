@@ -1,0 +1,80 @@
+============================================================================================================
+QW8_SYNTHESIS — the derivation chain, exact checks (qwen_4_push wave 2026-12-12)
+repo root (relative to the lane): ../../../   |  no network  |  footings never pooled
+============================================================================================================
+
+## L1 — the action and its Euler-Lagrange equation (S1-S3)
+  S1   L1  W' = p/(1-|p|), W'' = 1/(1-|p|)^2 on both branches         PASS
+        residuals 0 0 0 0 (p>0: 2, p<0: 2)
+  S2   L1  EL(C) = 0 <=> C_uu - 2 C_u/u + eta^2 (Q-C)/(1-|p|) = 0, both branches PASS
+        residuals 0 0 0 ; the Q-slot force is dL/dQ = +W'(p)
+        c|canonical  p 1.487565e-03 (print 1.4880e-03)  W' 1.489781e-03 (print 1.489778e-03)  a_c/a0 -0.109522 (print -0.109522)
+        m|canonical  p 1.539981e-03 (print 1.5400e-03)  W' 1.542356e-03 (print 1.542355e-03)  a_c/a0 -0.112253 (print -0.112253)
+        p|canonical  p 1.432389e-03 (print 1.4320e-03)  W' 1.434444e-03 (print 1.434443e-03)  a_c/a0 -0.106665 (print -0.106665)
+        c|alt        p 1.301428e-03 (print 1.3010e-03)  W' 1.303124e-03 (print 1.303125e-03)  a_c/a0 -0.094296 (print -0.094296)
+        m|alt        p 1.332860e-03 (print 1.3330e-03)  W' 1.334638e-03 (print 1.334638e-03)  a_c/a0 -0.095946 (print -0.095946)
+        p|alt        p 1.270563e-03 (print 1.2710e-03)  W' 1.272180e-03 (print 1.272177e-03)  a_c/a0 -0.092682 (print -0.092682)
+  S3   L1  W'(p) = a_c/a0 + T/u^2 reproduces the six-cell table (printed precision) PASS
+        worst relative deviation 3.44e-04 vs the 5e-4 line (4-significant-digit p column; D1)
+
+## L2 — the carrier field equation (S4-S6)
+  S4   L2  B = u^2 p/(1-|p|) => p = B/(u^2+|B|); any C gives R4 = 0 identically PASS
+        inverse residuals 0, 0 ; R4 = (C_ss-2C_s/u) + eta^2 u^2 p/(1-|p|) = 0 by B's definition (0)
+  S5   L2  d^2F[k] = int[k_u^2/(eta^2 u^2) + W'' k^2/u^2]; W'' >= 1 > 0 PASS
+        residuals 0, 0 (W'' = 1/(1-|p|)^2 >= 1 on |p| < 1)
+  S6   L2  U3: the volumetric lift = C_ss/(eta^2 s^2); deficit -2 C_s/(eta^2 s^3); non-local flux exact PASS
+        lift-C_ss residual 0 ; (N5)-lift = -2*Derivative(C(s), s)/(eta**2*s**3) ; deficit identity residual 0 ; flux identity residual 0
+
+## L3 — the law: the rest state of the frozen S2 action (S7-S9)
+  S7   L3  u^2+n gbar u = a0 gbar <=> g^2 = gbar^2 + a0 gbar + (2-n) gbar u; n=1 Form B; n=2 quadratic PASS
+        n=1 residuals 0 0 0 ; n=2 residual 0 ; roots 0 0 ; n=2-not-canonical at gbar=a0=1: 1 - sqrt(2)
+  S8   L3  PAPER49 nu(1e-4 a0) = 100.50125; tether capacity 213.8 / 106.9 Msun/pc^2 PASS
+        nu = 100.50124999 ; Sigma_max(n=1) = 213.7527, (n=2) = 106.8764 Msun/pc^2 at AG4's a0 = 9.3619e-11
+  S9   L3  three distinct laws at y=1 (1.618034 / 1.414214 / 0.618034); SPARC formula = Form B PASS
+        nu_FormB 1.618034, nu_n2 1.414214, nu_bal 0.618034 ; SPARC-formula residual 0 ; implicit Form B residual 0
+  S9b  L3  a2_IL(n) = (n^2-5n+5)/4: Form B (n=1) = +1/4, the n=2 line = -1/4 (excluded), bracket n < 1.381966 PASS
+        a2(1) = 1/4 ; a2(2) = -1/4 ; a2((5-sqrt5)/2) = 0 ; the bracket's root = 1.381966
+
+## L4 — a0: the scaling theorem and the coefficient (S10-S12)
+  S10  L4  exponent nullspace of {G, rho, c, a0}: dim 1, generator (1/2,1/2,1,-1) PASS
+        dim = 1, generator ['-1/2', '-1/2', '-1', '1'] (proportional to (1/2,1/2,1,-1)); M*v = [0, 0, 0]
+  S11  L4  kappa = q Z/2; census of 5 has 0 entries = 1/2; closest 7.868%; q_req = 1/Z PASS
+        kappa = q*Z/2 residual 0 ; Z = 5.788810036 ; entries = 1/2: 0 ; closest 7.8682% ; q_req = 0.172747074736
+  S12  L4  balance: deep limit g^2/(2cH), q = 2 exactly; law = g_obs^2-g_bar^2 = a0 g_bar; mu = nu_2 PASS
+        series residual 0 ; gbar root residual 0 ; law residual 0 ; mu_hat 0 ; n2 member 0 ; exact square 0
+
+## L5 — the lensing / EFE saturated tensor (S13)
+  S13a L5  L0 = dln(mu)/dln(x) = 1/(1+x); A_ij = mu_e (delta_ij + L0 ghat_i ghat_j) PASS
+        L0 residual 0 ; operator residual Matrix([[0, 0], [0, 0]])
+        [canonical] x_e 1.900000  nu_e 1.526316  L0 0.344828  B_par 1.526316  B_perp 1.316167
+            f1_(5/9)Rpar+(4/9)Rperp      R_avg +0.432916  gamma_v 1.197045  in band False
+            f2_(4/9)Rpar+(5/9)Rperp      R_avg +0.409567  gamma_v 1.187252  in band False
+            f3_interp_cos2_to_Rpar       R_avg +0.479619  gamma_v 1.216396  in band False
+            f4_interp_sin2_to_Rpar       R_avg +0.456263  gamma_v 1.206757  in band False
+            f5_interp_cos2_to_Rperp      R_avg +0.386220  gamma_v 1.177378  in band True
+            f6_mean                      R_avg +0.421242  gamma_v 1.192158  in band False
+        [alt] x_e 1.572185  nu_e 1.636057  L0 0.388775  B_par 1.636057  B_perp 1.388298
+            f1_(5/9)Rpar+(4/9)Rperp      R_avg +0.525942  gamma_v 1.235290  in band False
+            f2_(4/9)Rpar+(5/9)Rperp      R_avg +0.498413  gamma_v 1.224097  in band True
+            f3_interp_cos2_to_Rpar       R_avg +0.581003  gamma_v 1.257380  in band False
+            f4_interp_sin2_to_Rpar       R_avg +0.553467  gamma_v 1.246382  in band False
+            f5_interp_cos2_to_Rperp      R_avg +0.470888  gamma_v 1.212802  in band True
+            f6_mean                      R_avg +0.512178  gamma_v 1.229706  in band False
+  S13b L5  the tensor numbers (1.526316 / 1.316167 ; 1.636057 / 1.388296) reproduce PASS
+        canonical 1.526316 / 1.316167 ; alt 1.636057 / 1.388298
+        [canonical] report gamma_v 1.174696 => R_avg 0.379911 ; implied angular weight w = 0.5460
+        [alt] report gamma_v 1.209105 => R_avg 0.461935 ; implied angular weight w = 0.5350
+  S13c L5  the report's composite gamma_v 1.174696/1.209105 from the record's own tensor **FAIL**
+        closest candidate per footing: f5_interp_cos2_to_Rperp (|d| 2.682e-03) / f5_interp_cos2_to_Rperp (|d| 3.697e-03); a SINGLE angular weight w = 0.5460 (canonical) / 0.5350 (alt) would reproduce the pair, but w is neither cos^2(39.23) = 0.600 nor sin^2 = 0.400, and the committed script prints gamma_v_inf = 0.00000 (qw7d_efe_binary.out L122/L132)
+
+## L7 — the certificate (S15)
+  S15  L7  certificate: 25 conjuncts, 9 premises; K12 k1=1, k2=1/8, H=diag(1,8)!=I PASS
+        conjuncts 25/25; premises 9/9 {'(Lam kappa share : ℝ)': True, '(hLam : 0 < Lam)': True, '(hkappa : kappa = 1 / 2)': True, '(hshare : share = 5.41)': True, '(hC1Slice : QW5ShortTime.MethodOfLines': True, '(hSymmetriser : SymmetriserExists)': True, '(hStationary : StationaryMember': True}; K12 {'k1Rec = 1': True, 'k2Rec = 1 / 8': True, 'Hrec = Matrix.diagonal ![(1 : ℚ), 8]': True, 'Hrec_ne_one': True}
+  S15b L7  qslot + balance force C = -1 (the only exact member is the void) PASS
+        MemberBalance at p = 0 reads 0 = 1 + C (0), so C = -1 identically; T = 1+Q = 0
+
+## summary
+  checks: 17/18 PASS
+  FAILED: S13c (each is a deliverable, printed with both values above)
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

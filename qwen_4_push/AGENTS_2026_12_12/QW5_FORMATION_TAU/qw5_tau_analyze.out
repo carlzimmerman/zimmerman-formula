@@ -1,0 +1,196 @@
+QW5_FORMATION_TAU analysis: the continuum fold time and its convergence law
+frozen criteria 8595b59060; kappa = 1/2, 5.41 and L* FITTED; footings never pooled
+runs found: 39
+
+### D3 ladder: tau_fold (interpolated first downward zero of min_lambda J)
+foot       family N=120     N=240     N=480     N=960     N=1920    N=3840      increments per doubling
+canonical  node    119.4841  134.4199  154.5380  174.3835  189.4243  199.2534    +14.94  +20.12  +19.85  +15.04   +9.83
+canonical  cell    149.9754  162.4787  177.5799  190.5830  199.3223  204.6246    +12.50  +15.10  +13.00   +8.74   +5.30
+canonical  edge    212.2940  211.3732  210.8685  210.6054  210.4041  210.3010     -0.92   -0.50   -0.26   -0.20   -0.10
+alt        node    137.7405  154.9558  178.1464  201.0240  218.3636  229.6951    +17.22  +23.19  +22.88  +17.34  +11.33
+alt        cell    172.8883  187.3012  204.7092  219.6995  229.7746  235.8876    +14.41  +17.41  +14.99  +10.08   +6.11
+alt        edge    244.7288  243.6677  243.0859  242.7826  242.5506  242.4317     -1.06   -0.58   -0.30   -0.23   -0.12
+
+### G0 instrument reproduction (node family, canonical, vs QW5_FORMATION_CONT)
+  N=  120: observed 119.484069  published 119.4841  rel dev 2.62e-07
+  N=  240: observed 134.419903  published 134.4199  rel dev 2.11e-08
+  N=  480: observed 154.537999  published 154.5380  rel dev 3.61e-09
+  N=  960: observed 174.383533  published 174.3835  rel dev 1.87e-07
+  N= 1920: observed 189.424343  published 189.4243  rel dev 2.27e-07
+  full precision vs the predecessor's stored ladder: N=120:0.0e+00, N=240:0.0e+00, N=480:0.0e+00, N=960:0.0e+00, N=1920:0.0e+00
+
+[G0]
+  measured:  max rel dev 2.62e-07 over the five node/canonical points (full-precision cross-check: max 0.0e+00)
+  threshold: <= 1e-6 on all five
+  PASS
+  reading:   The lane's engine is the frozen engine: it reproduces QW5_FORMATION_CONT's ladder exactly (only the label array is re-implemented).
+
+### G1/G2 run integrity: every fit run stops at SHELL_CROSSING with a straddling bracket
+  fit runs 38 (39 in store), violations 0; all stop at the fold, J crosses 0 downward
+  G2 exclusions from the fit set: 0 (none)
+  [extra, NOT a fit point] edge_N7680_canonical_nx481: STEPCAP tau=210.2490 steps=200000 J_end=+2.013e-05 pair=0 (J>0 at the last step: no fold reached before the step cap)
+
+[G1]
+  measured:  0 violations of condition/bracket over 38 fit runs
+  threshold: 0 violations
+  PASS
+  reading:   Every ladder run stops at the first downward zero of min_lambda J (no earlier J<=0, bracket straddles zero), so the tracked zero is the FIRST fold.
+
+[G2]
+  measured:  0 fit runs stopped away from SHELL_CROSSING (the extra N=7680 check is excluded by definition, not a fit point)
+  threshold: 0 exclusions from the fit set
+  PASS
+  reading:   Every run used in a fit stops at SHELL_CROSSING; the word is not scoped down.
+
+### L1-L4 fits per footing and family (D = 100/N; L1 primary)
+  canonical node : L1 T= 347.9593 p=+0.1300 R2=0.99455 | L2 T= 187.5088 R2=0.84989 | L4 T= 193.5230 R2=0.23730 | L3 q=+0.1528 R2=0.97159 | LOO spread 14.639 | accepted False
+  canonical cell : L1 T= 244.9608 p=+0.2600 R2=0.99488 | L2 T= 198.7130 R2=0.89313 | L4 T= 199.8975 R2=0.18579 | L3 q=+0.0922 R2=0.96105 | LOO spread 0.330 | accepted False
+  canonical edge : L1 T= 210.1824 p=+0.8050 R2=0.99958 | L2 T= 210.3106 R2=0.99468 | L4 T= 210.6931 R2=0.03269 | L3 q=-0.0026 R2=0.87288 | LOO spread 0.000 | accepted True
+  alt       node : L1 T= 401.1164 p=+0.1300 R2=0.99454 | L2 T= 216.1548 R2=0.84987 | L4 T= 223.0901 R2=0.23733 | L3 q=+0.1528 R2=0.97160 | LOO spread 14.639 | accepted False
+  alt       cell : L1 T= 282.3861 p=+0.2600 R2=0.99488 | L2 T= 229.0719 R2=0.89312 | L4 T= 230.4385 R2=0.18580 | L3 q=+0.0922 R2=0.96106 | LOO spread 0.330 | accepted False
+  alt       edge : L1 T= 242.2951 p=+0.8050 R2=0.99958 | L2 T= 242.4428 R2=0.99467 | L4 T= 242.8835 R2=0.03273 | L3 q=-0.0026 R2=0.87293 | LOO spread 0.000 | accepted True
+
+### extra one-point consistency check (edge, canonical, N = 7680; NOT a fit point)
+  run stops at STEPCAP, tau=210.2490, J_min=+2.013e-05 (no fold reached); linear J_min(tau) over its last 2000 steps -> zero at 210.2504
+  L1 law of the six ladder points predicts tau(7680) = 210.2564; rel dev 2.88e-05
+
+### convention agreement (frozen: all three families accepted, max/min <= 1.05)
+  canonical: accepted families ['edge'] -> single family only; cure NOT established
+  alt      : accepted families ['edge'] -> single family only; cure NOT established
+
+### G3 field-resolution control (edge, N=960, N_x 481 vs 961)
+  canonical: 481 -> 210.6054, 961 -> 210.6247, rel 9.20e-05, PASS
+  alt      : 481 -> 242.7826, 961 -> 242.8049, rel 9.19e-05, PASS
+
+[G3]
+  measured:  canonical: rel 9.19685684982313e-05; alt: rel 9.19428586254144e-05
+  threshold: <= 5% on each footing
+  PASS
+  reading:   The fold time is insensitive to the field-grid resolution at the 5% gate (both values enter sigma).
+
+### D5 inner-edge derivative J_edge(tau) = dX/dlambda at lambda=0
+  canonical node  N=  120: tau=40.0:+1.1134e+00  tau=80.0:+8.3137e-02
+  canonical node  N=  240: tau=40.0:+1.2328e+00  tau=80.0:+4.9041e-01  tau=120.0:-5.6740e-01
+  canonical node  N=  480: tau=40.0:+1.3605e+00  tau=80.0:+9.1790e-01  tau=120.0:+2.1332e-01
+  canonical node  N=  960: tau=40.0:+1.4389e+00  tau=80.0:+1.1798e+00  tau=120.0:+6.8797e-01  tau=160.0:+6.5547e-02
+  canonical node  N= 1920: tau=40.0:+1.4754e+00  tau=80.0:+1.3042e+00  tau=120.0:+9.1795e-01  tau=160.0:+3.9096e-01
+  canonical node  N= 3840: tau=40.0:+1.4920e+00  tau=80.0:+1.3603e+00  tau=120.0:+1.0237e+00  tau=160.0:+5.4579e-01
+  canonical cell  N=  120: tau=40.0:+1.3502e+00  tau=80.0:+8.7773e-01  tau=120.0:+9.1474e-02
+  canonical cell  N=  240: tau=40.0:+1.3950e+00  tau=80.0:+1.0295e+00  tau=120.0:+3.9541e-01  tau=160.0:-3.6221e-01
+  canonical cell  N=  480: tau=40.0:+1.4441e+00  tau=80.0:+1.1962e+00  tau=120.0:+7.1386e-01  tau=160.0:+9.9627e-02
+  canonical cell  N=  960: tau=40.0:+1.4757e+00  tau=80.0:+1.3042e+00  tau=120.0:+9.1706e-01  tau=160.0:+3.9135e-01
+  canonical cell  N= 1920: tau=40.0:+1.4916e+00  tau=80.0:+1.3587e+00  tau=120.0:+1.0203e+00  tau=160.0:+5.4145e-01
+  canonical cell  N= 3840: tau=40.0:+1.4992e+00  tau=80.0:+1.3847e+00  tau=120.0:+1.0697e+00  tau=160.0:+6.1426e-01
+  canonical edge  N=  120: tau=40.0:+1.5050e+00  tau=80.0:+1.4065e+00  tau=120.0:+1.1120e+00  tau=160.0:+6.7763e-01
+  canonical edge  N=  240: tau=40.0:+1.5058e+00  tau=80.0:+1.4078e+00  tau=120.0:+1.1140e+00  tau=160.0:+6.8062e-01
+  canonical edge  N=  480: tau=40.0:+1.5061e+00  tau=80.0:+1.4085e+00  tau=120.0:+1.1151e+00  tau=160.0:+6.8235e-01
+  canonical edge  N=  960: tau=40.0:+1.5061e+00  tau=80.0:+1.4085e+00  tau=120.0:+1.1153e+00  tau=160.0:+6.8263e-01
+  canonical edge  N= 1920: tau=40.0:+1.5061e+00  tau=80.0:+1.4084e+00  tau=120.0:+1.1151e+00  tau=160.0:+6.8234e-01
+  canonical edge  N= 3840: tau=40.0:+1.5061e+00  tau=80.0:+1.4083e+00  tau=120.0:+1.1149e+00  tau=160.0:+6.8194e-01
+  alt       node  N=  120: tau=40.0:+1.3162e+00  tau=80.0:+4.5460e-01  tau=120.0:-8.4034e-01
+  alt       node  N=  240: tau=40.0:+1.4178e+00  tau=80.0:+8.0411e-01  tau=120.0:-1.4349e-01
+  alt       node  N=  480: tau=40.0:+1.5261e+00  tau=80.0:+1.1753e+00  tau=120.0:+5.6361e-01  tau=160.0:-1.7076e-01
+  alt       node  N=  960: tau=40.0:+1.5923e+00  tau=80.0:+1.4033e+00  tau=120.0:+9.9372e-01  tau=160.0:+4.4756e-01
+  alt       node  N= 1920: tau=40.0:+1.6231e+00  tau=80.0:+1.5111e+00  tau=120.0:+1.2003e+00  tau=160.0:+7.5268e-01
+  alt       node  N= 3840: tau=40.0:+1.6371e+00  tau=80.0:+1.5596e+00  tau=120.0:+1.2944e+00  tau=160.0:+8.9456e-01
+  alt       cell  N=  120: tau=40.0:+1.5168e+00  tau=80.0:+1.1438e+00  tau=120.0:+4.7418e-01  tau=160.0:-3.7239e-01
+  alt       cell  N=  240: tau=40.0:+1.5551e+00  tau=80.0:+1.2740e+00  tau=120.0:+7.3699e-01  tau=160.0:+5.0119e-02
+  alt       cell  N=  480: tau=40.0:+1.5966e+00  tau=80.0:+1.4179e+00  tau=120.0:+1.0187e+00  tau=160.0:+4.7930e-01
+  alt       cell  N=  960: tau=40.0:+1.6234e+00  tau=80.0:+1.5113e+00  tau=120.0:+1.1997e+00  tau=160.0:+7.5153e-01
+  alt       cell  N= 1920: tau=40.0:+1.6367e+00  tau=80.0:+1.5583e+00  tau=120.0:+1.2915e+00  tau=160.0:+8.9024e-01
+  alt       cell  N= 3840: tau=40.0:+1.6431e+00  tau=80.0:+1.5807e+00  tau=120.0:+1.3352e+00  tau=160.0:+9.5696e-01
+  alt       edge  N=  120: tau=40.0:+1.6479e+00  tau=80.0:+1.5994e+00  tau=120.0:+1.3725e+00  tau=160.0:+1.0145e+00
+  alt       edge  N=  240: tau=40.0:+1.6487e+00  tau=80.0:+1.6006e+00  tau=120.0:+1.3743e+00  tau=160.0:+1.0172e+00
+  alt       edge  N=  480: tau=40.0:+1.6490e+00  tau=80.0:+1.6013e+00  tau=120.0:+1.3754e+00  tau=160.0:+1.0187e+00
+  alt       edge  N=  960: tau=40.0:+1.6490e+00  tau=80.0:+1.6013e+00  tau=120.0:+1.3755e+00  tau=160.0:+1.0190e+00
+  alt       edge  N= 1920: tau=40.0:+1.6489e+00  tau=80.0:+1.6012e+00  tau=120.0:+1.3753e+00  tau=160.0:+1.0187e+00
+  alt       edge  N= 3840: tau=40.0:+1.6489e+00  tau=80.0:+1.6011e+00  tau=120.0:+1.3752e+00  tau=160.0:+1.0184e+00
+
+### D5b (extra, not gated): J_edge at tau/tau_fold = 0.25/0.50/0.75
+  canonical node  N=  120: 0.25:+1.2600e+00  0.5:+6.8224e-01  0.75:-2.4212e-01
+  canonical node  N=  240: 0.25:+1.2998e+00  0.5:+7.7783e-01  0.75:-4.1781e-02
+  canonical node  N=  480: 0.25:+1.3685e+00  0.5:+9.5871e-01  0.75:+2.9205e-01
+  canonical node  N=  960: 0.25:+1.4287e+00  0.5:+1.1050e+00  0.75:+5.2971e-01
+  canonical node  N= 1920: 0.25:+1.4647e+00  0.5:+1.1825e+00  0.75:+6.4129e-01
+  canonical node  N= 3840: 0.25:+1.4835e+00  0.5:+1.2161e+00  0.75:+6.8291e-01
+  canonical cell  N=  120: 0.25:+1.3652e+00  0.5:+9.5753e-01  0.75:+2.5574e-01
+  canonical cell  N=  240: 0.25:+1.3922e+00  0.5:+1.0131e+00  0.75:+3.6180e-01
+  canonical cell  N=  480: 0.25:+1.4323e+00  0.5:+1.1063e+00  0.75:+5.2142e-01
+  canonical cell  N=  960: 0.25:+1.4644e+00  0.5:+1.1768e+00  0.75:+6.2865e-01
+  canonical cell  N= 1920: 0.25:+1.4828e+00  0.5:+1.2134e+00  0.75:+6.7812e-01
+  canonical cell  N= 3840: 0.25:+1.4922e+00  0.5:+1.2292e+00  0.75:+6.9636e-01
+  canonical edge  N=  120: 0.25:+1.4992e+00  0.5:+1.2321e+00  0.75:+6.8717e-01
+  canonical edge  N=  240: 0.25:+1.5005e+00  0.5:+1.2375e+00  0.75:+6.9855e-01
+  canonical edge  N=  480: 0.25:+1.5011e+00  0.5:+1.2405e+00  0.75:+7.0485e-01
+  canonical edge  N=  960: 0.25:+1.5012e+00  0.5:+1.2416e+00  0.75:+7.0751e-01
+  canonical edge  N= 1920: 0.25:+1.5012e+00  0.5:+1.2423e+00  0.75:+7.0905e-01
+  canonical edge  N= 3840: 0.25:+1.5012e+00  0.5:+1.2425e+00  0.75:+7.0960e-01
+  alt       node  N=  120: 0.25:+1.3853e+00  0.5:+7.5010e-01  0.75:-2.6616e-01
+  alt       node  N=  240: 0.25:+1.4291e+00  0.5:+8.5515e-01  0.75:-4.5967e-02
+  alt       node  N=  480: 0.25:+1.5045e+00  0.5:+1.0540e+00  0.75:+3.2104e-01
+  alt       node  N=  960: 0.25:+1.5707e+00  0.5:+1.2149e+00  0.75:+5.8235e-01
+  alt       node  N= 1920: 0.25:+1.6103e+00  0.5:+1.3000e+00  0.75:+7.0504e-01
+  alt       node  N= 3840: 0.25:+1.6310e+00  0.5:+1.3370e+00  0.75:+7.5080e-01
+  alt       cell  N=  120: 0.25:+1.5010e+00  0.5:+1.0527e+00  0.75:+2.8115e-01
+  alt       cell  N=  240: 0.25:+1.5306e+00  0.5:+1.1138e+00  0.75:+3.9774e-01
+  alt       cell  N=  480: 0.25:+1.5747e+00  0.5:+1.2163e+00  0.75:+5.7325e-01
+  alt       cell  N=  960: 0.25:+1.6100e+00  0.5:+1.2938e+00  0.75:+6.9115e-01
+  alt       cell  N= 1920: 0.25:+1.6302e+00  0.5:+1.3340e+00  0.75:+7.4554e-01
+  alt       cell  N= 3840: 0.25:+1.6406e+00  0.5:+1.3514e+00  0.75:+7.6560e-01
+  alt       edge  N=  120: 0.25:+1.6482e+00  0.5:+1.3546e+00  0.75:+7.5548e-01
+  alt       edge  N=  240: 0.25:+1.6497e+00  0.5:+1.3605e+00  0.75:+7.6800e-01
+  alt       edge  N=  480: 0.25:+1.6503e+00  0.5:+1.3638e+00  0.75:+7.7493e-01
+  alt       edge  N=  960: 0.25:+1.6504e+00  0.5:+1.3651e+00  0.75:+7.7785e-01
+  alt       edge  N= 1920: 0.25:+1.6504e+00  0.5:+1.3658e+00  0.75:+7.7955e-01
+  alt       edge  N= 3840: 0.25:+1.6504e+00  0.5:+1.3661e+00  0.75:+7.8015e-01
+
+### G4 fixed-time derivative convergence (edge family, tau=80)
+  canonical: N=120:+1.40651e+00 N=240:+1.40780e+00 N=480:+1.40848e+00 N=960:+1.40854e+00 N=1920:+1.40843e+00 N=3840:+1.40834e+00  |last change|=8.446e-05 vs |prev|=1.104e-04 PASS
+  alt      : N=120:+1.59938e+00 N=240:+1.60063e+00 N=480:+1.60126e+00 N=960:+1.60130e+00 N=1920:+1.60120e+00 N=3840:+1.60113e+00  |last change|=6.909e-05 vs |prev|=1.014e-04 PASS
+
+[G4]
+  measured:  canonical: 8.446120171878846e-05 vs 0.00011044130333459634; alt: 6.909438834923343e-05 vs 0.00010135353983820039
+  threshold: the derivative's change from 1920 to 3840 <= the change from 960 to 1920
+  PASS
+  reading:   The inner-edge derivative converges monotonically with the label resolution.
+
+### G5 twins (must FAIL on content) and controls (must pass)
+  twin    T1_edge_boundary_masquerade.py           FAIL  as required (exit 0)
+  twin    T2_finite_limit_masquerade.py            FAIL  as required (exit 0)
+  twin    T3_fold_sign_flip.py                     FAIL  as required (exit 0)
+  twin    T4_two_point_masquerade.py               FAIL  as required (exit 0)
+  control C1_analytic_fold_tracker.py              PASS  as required (exit 0)
+  control C2_frozen_stops.py                       PASS  as required (exit 0)
+  control C3_quadratic_map_derivative.py           PASS  as required (exit 0)
+  control C4_engine_identity.py                    PASS  as required (exit 0)
+
+[G5]
+  measured:  twins failing as required 4/4; controls passing 4/4
+  threshold: 4/4 twins fail on content; 4/4 controls pass
+  PASS
+  reading:   Every twin is rejected by its own content check and every control passes: the criteria are not satisfied by the masquerades and the instrument is sane.
+
+### uncertainty and verdict (per footing, never pooled)
+  canonical node : L1 limit T= 347.9593 p=+0.1300 R2=0.99455 accepted False  [p>0 True, R2>=0.99 True, LOO<=10% False (1463.9% spread), L2 within 25% False]
+  canonical cell : L1 limit T= 244.9608 p=+0.2600 R2=0.99488 accepted False  [p>0 True, R2>=0.99 True, LOO<=10% False (33.0% spread), L2 within 25% True]
+  canonical edge : L1 limit T= 210.1824 p=+0.8050 R2=0.99958 accepted True
+  canonical: edge-family limit (NOT tau*: convention not cured) = 210.1824 +- 0.2422 (0.12% ; set 210.140..210.625)
+  canonical: -> OPEN (exact missing step)  [family node: no accepted finite limit (L1 leave-one-out spread 1464%); family cell: no accepted finite limit (L1 leave-one-out spread 33%); the accepted limits do not span the three families, so the family-independence test of D4 cannot be completed]
+  alt       node : L1 limit T= 401.1164 p=+0.1300 R2=0.99454 accepted False  [p>0 True, R2>=0.99 True, LOO<=10% False (1463.9% spread), L2 within 25% False]
+  alt       cell : L1 limit T= 282.3861 p=+0.2600 R2=0.99488 accepted False  [p>0 True, R2>=0.99 True, LOO<=10% False (33.0% spread), L2 within 25% True]
+  alt       edge : L1 limit T= 242.2951 p=+0.8050 R2=0.99958 accepted True
+  alt      : edge-family limit (NOT tau*: convention not cured) = 242.2951 +- 0.2792 (0.12% ; set 242.247..242.805)
+  alt      : -> OPEN (exact missing step)  [family node: no accepted finite limit (L1 leave-one-out spread 1464%); family cell: no accepted finite limit (L1 leave-one-out spread 33%); the accepted limits do not span the three families, so the family-independence test of D4 cannot be completed]
+
+OVERALL: OPEN (exact missing step)
+[A0 anchor analyze] QW4_FORMATION sources unchanged: True
+    formation_core.py sha256=32ec3dd762ac83f1 -> 32ec3dd762ac83f1
+    qw4_formation.py sha256=36e17cf4ca7b6ef3 -> 36e17cf4ca7b6ef3
+    FROZEN_CRITERIA.md sha256=46ab93d7747ca4d9 -> 46ab93d7747ca4d9
+
+analyze: 6/6 checks PASS; wall 4.1s; peak RSS 490.0 MB
+wrote _scratch/sec_analyze.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.
+wrote QW5_FORMATION_TAU_results.json
+anchors unchanged: True

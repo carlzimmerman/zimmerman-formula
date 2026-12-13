@@ -1,0 +1,11 @@
+# QW5_FORMATION_NORM Lean build. qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED;
+# Each twin must FAIL to compile: non-zero exit and an error inside the twin file (not an import error).
+twin T5_drop_radius_square exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_NORM/twins/T5_drop_radius_square.lean:7:57: error: unsolved goals
+twin T6_monotone_reversed exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_NORM/twins/T6_monotone_reversed.lean:27:2: error: linarith failed to find a contradiction
+# twins failing as required: 2/2
+# Each control (the twin with its mutation undone) must COMPILE: exit 0 and no error.
+control T5_drop_radius_square exit 0 -> COMPILES AS REQUIRED
+control T6_monotone_reversed exit 0 -> COMPILES AS REQUIRED
+# controls compiling as required: 2/2
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

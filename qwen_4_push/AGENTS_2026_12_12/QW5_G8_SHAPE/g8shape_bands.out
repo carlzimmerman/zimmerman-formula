@@ -1,0 +1,724 @@
+QW5_G8_SHAPE supplementary: shape geometry vs both Pal-4 external-field bands
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+
+## The shape geometry (x in units of the shape's own length ell)
+
+| shape | x_002 (h=0.02) | x_hi (h=1) | x_002/x_hi | h(0.867) | note |
+|---|---|---|---|---|---|
+| `step` | 1.0000 | 1.0000 | 1.0000 | 0.0000 | Theta(x>=1); the record's own screen shape; FXG2 N-RE-step |
+| `gk` | 0.2010 | inf | 0 (asymptotic) | 0.3134 | 1-exp(-x^2/2); FXG2 N-RE-gk |
+| `din` | 0.1429 | inf | 0 (asymptotic) | 0.4292 | x^2/(1+x^2) = (1/2)(1+tanh ln x); FXG2 N-RE-din |
+| `mu` | 0.0204 | inf | 0 (asymptotic) | 0.4644 | x/(1+x); the record's own interpolating function mu = x/(1+x) (F = simple) |
+| `erf` | 0.2341 | inf | 0 (asymptotic) | 0.4202 | (1/2)(1+erf(ln x)); Gaussian-smoothed step in log radius, unit log width |
+| `atan` | 0.0314 | inf | 0 (asymptotic) | 0.4548 | (2/pi) arctan x |
+| `css01` | 0.0840 | 1.0000 | 0.0840 | 0.9518 | cubic smoothstep on [0,1]; exactly 1 at x=1 |
+| `ss231` | 0.6947 | 1.0000 | 0.6947 | 0.6503 | cubic smoothstep on [2/3,1]; exactly 1 at x=1 |
+| `ss3` | 0.5840 | 1.5000 | 0.3894 | 0.3055 | cubic smoothstep (C^1) on [1/2,3/2] |
+| `ss5` | 0.6353 | 1.5000 | 0.4235 | 0.2625 | quintic smoothstep (C^2) on [1/2,3/2] |
+| `css12` | 1.0840 | 2.0000 | 0.5420 | 0.0000 | cubic smoothstep (C^1) on [1,2] |
+| `cedge` | 0.2556 | inf | 0 (asymptotic) | 0.3156 | exp(-1/x); C^inf, flat at 0; MUT1's cedge with m = 1 |
+| `qp` | 0.2000 | inf | 0 (asymptotic) | 0.3760 | x^2/2 below 1; 1-(1/2)exp(-2(x-1)) above; value 1/2 and slope 1 at 1 |
+| `qd` | 0.1429 | inf | 0 (asymptotic) | 0.4292 | x^2/(1+x^2) below 1; 1-(1/2)exp(-(x-1)) above; value 1/2 and slope 1/2 at 1 |
+
+## Pal 4 with the shape alone: the record's GE band vs D10's x_e band
+
+| foot | band | r_e at M = 3e4 (pc) | floor (pc) | P2b needs |
+|---|---|---|---|---|
+| canonical | record GE | 7.78-57.22 | 21.68 | x_002 >= floor/(c r_e) = 2.785/c |
+| canonical | D10 x_e | 18.22-24.46 | 21.68 | x_002 >= floor/(c r_e) = 1.190/c |
+| alt | record GE | 7.57-54.67 | 22.85 | x_002 >= floor/(c r_e) = 3.018/c |
+| alt | D10 x_e | 17.72-23.35 | 22.85 | x_002 >= floor/(c r_e) = 1.290/c |
+
+## The P2b word and the Pal-4 max S, per shape and c (both bands; footings separate)
+
+| foot | band | shape | c | ell_P4 pc | pal4_shape | P2b |
+|---|---|---|---|---|---|---|
+| canonical | record GE | `step` | 0.5 | 3.89 | 1 | n |
+| canonical | record GE | `step` | 0.75 | 5.84 | 1 | n |
+| canonical | record GE | `step` | 1 | 7.78 | 1 | n |
+| canonical | record GE | `step` | 1.5 | 11.68 | 1 | n |
+| canonical | record GE | `step` | 2 | 15.57 | 1 | n |
+| canonical | record GE | `step` | 3 | 23.35 | 0 | Y |
+| canonical | record GE | `step` | 4 | 31.14 | 0 | Y |
+| canonical | record GE | `step` | 6 | 46.71 | 0 | Y |
+| canonical | record GE | `gk` | 0.5 | 3.89 | 1 | n |
+| canonical | record GE | `gk` | 0.75 | 5.84 | 0.999 | n |
+| canonical | record GE | `gk` | 1 | 7.78 | 0.979 | n |
+| canonical | record GE | `gk` | 1.5 | 11.68 | 0.822 | n |
+| canonical | record GE | `gk` | 2 | 15.57 | 0.621 | n |
+| canonical | record GE | `gk` | 3 | 23.35 | 0.35 | n |
+| canonical | record GE | `gk` | 4 | 31.14 | 0.215 | n |
+| canonical | record GE | `gk` | 6 | 46.71 | 0.102 | n |
+| canonical | record GE | `din` | 0.5 | 3.89 | 0.969 | n |
+| canonical | record GE | `din` | 0.75 | 5.84 | 0.932 | n |
+| canonical | record GE | `din` | 1 | 7.78 | 0.886 | n |
+| canonical | record GE | `din` | 1.5 | 11.68 | 0.775 | n |
+| canonical | record GE | `din` | 2 | 15.57 | 0.66 | n |
+| canonical | record GE | `din` | 3 | 23.35 | 0.463 | n |
+| canonical | record GE | `din` | 4 | 31.14 | 0.326 | n |
+| canonical | record GE | `din` | 6 | 46.71 | 0.177 | n |
+| canonical | record GE | `mu` | 0.5 | 3.89 | 0.848 | n |
+| canonical | record GE | `mu` | 0.75 | 5.84 | 0.788 | n |
+| canonical | record GE | `mu` | 1 | 7.78 | 0.736 | n |
+| canonical | record GE | `mu` | 1.5 | 11.68 | 0.65 | n |
+| canonical | record GE | `mu` | 2 | 15.57 | 0.582 | n |
+| canonical | record GE | `mu` | 3 | 23.35 | 0.481 | n |
+| canonical | record GE | `mu` | 4 | 31.14 | 0.41 | n |
+| canonical | record GE | `mu` | 6 | 46.71 | 0.317 | n |
+| canonical | record GE | `erf` | 0.5 | 3.89 | 0.992 | n |
+| canonical | record GE | `erf` | 0.75 | 5.84 | 0.968 | n |
+| canonical | record GE | `erf` | 1 | 7.78 | 0.926 | n |
+| canonical | record GE | `erf` | 1.5 | 11.68 | 0.809 | n |
+| canonical | record GE | `erf` | 2 | 15.57 | 0.68 | n |
+| canonical | record GE | `erf` | 3 | 23.35 | 0.458 | n |
+| canonical | record GE | `erf` | 4 | 31.14 | 0.304 | n |
+| canonical | record GE | `erf` | 6 | 46.71 | 0.139 | n |
+| canonical | record GE | `atan` | 0.5 | 3.89 | 0.887 | n |
+| canonical | record GE | `atan` | 0.75 | 5.84 | 0.833 | n |
+| canonical | record GE | `atan` | 1 | 7.78 | 0.781 | n |
+| canonical | record GE | `atan` | 1.5 | 11.68 | 0.685 | n |
+| canonical | record GE | `atan` | 2 | 15.57 | 0.604 | n |
+| canonical | record GE | `atan` | 3 | 23.35 | 0.476 | n |
+| canonical | record GE | `atan` | 4 | 31.14 | 0.387 | n |
+| canonical | record GE | `atan` | 6 | 46.71 | 0.277 | n |
+| canonical | record GE | `css01` | 0.5 | 3.89 | 1 | n |
+| canonical | record GE | `css01` | 0.75 | 5.84 | 1 | n |
+| canonical | record GE | `css01` | 1 | 7.78 | 1 | n |
+| canonical | record GE | `css01` | 1.5 | 11.68 | 1 | n |
+| canonical | record GE | `css01` | 2 | 15.57 | 1 | n |
+| canonical | record GE | `css01` | 3 | 23.35 | 0.985 | n |
+| canonical | record GE | `css01` | 4 | 31.14 | 0.779 | n |
+| canonical | record GE | `css01` | 6 | 46.71 | 0.446 | n |
+| canonical | record GE | `ss231` | 0.5 | 3.89 | 1 | n |
+| canonical | record GE | `ss231` | 0.75 | 5.84 | 1 | n |
+| canonical | record GE | `ss231` | 1 | 7.78 | 1 | n |
+| canonical | record GE | `ss231` | 1.5 | 11.68 | 1 | n |
+| canonical | record GE | `ss231` | 2 | 15.57 | 1 | n |
+| canonical | record GE | `ss231` | 3 | 23.35 | 0.881 | n |
+| canonical | record GE | `ss231` | 4 | 31.14 | 0.0222 | n |
+| canonical | record GE | `ss231` | 6 | 46.71 | 0 | Y |
+| canonical | record GE | `ss3` | 0.5 | 3.89 | 1 | n |
+| canonical | record GE | `ss3` | 0.75 | 5.84 | 1 | n |
+| canonical | record GE | `ss3` | 1 | 7.78 | 1 | n |
+| canonical | record GE | `ss3` | 1.5 | 11.68 | 1 | n |
+| canonical | record GE | `ss3` | 2 | 15.57 | 0.968 | n |
+| canonical | record GE | `ss3` | 3 | 23.35 | 0.393 | n |
+| canonical | record GE | `ss3` | 4 | 31.14 | 0.1 | n |
+| canonical | record GE | `ss3` | 6 | 46.71 | 0 | Y |
+| canonical | record GE | `ss5` | 0.5 | 3.89 | 1 | n |
+| canonical | record GE | `ss5` | 0.75 | 5.84 | 1 | n |
+| canonical | record GE | `ss5` | 1 | 7.78 | 1 | n |
+| canonical | record GE | `ss5` | 1.5 | 11.68 | 1 | n |
+| canonical | record GE | `ss5` | 2 | 15.57 | 0.989 | n |
+| canonical | record GE | `ss5` | 3 | 23.35 | 0.367 | n |
+| canonical | record GE | `ss5` | 4 | 31.14 | 0.0551 | n |
+| canonical | record GE | `ss5` | 6 | 46.71 | 0 | Y |
+| canonical | record GE | `css12` | 0.5 | 3.89 | 1 | n |
+| canonical | record GE | `css12` | 0.75 | 5.84 | 1 | n |
+| canonical | record GE | `css12` | 1 | 7.78 | 1 | n |
+| canonical | record GE | `css12` | 1.5 | 11.68 | 0.944 | n |
+| canonical | record GE | `css12` | 2 | 15.57 | 0.341 | n |
+| canonical | record GE | `css12` | 3 | 23.35 | 0 | Y |
+| canonical | record GE | `css12` | 4 | 31.14 | 0 | Y |
+| canonical | record GE | `css12` | 6 | 46.71 | 0 | Y |
+| canonical | record GE | `cedge` | 0.5 | 3.89 | 0.836 | n |
+| canonical | record GE | `cedge` | 0.75 | 5.84 | 0.764 | n |
+| canonical | record GE | `cedge` | 1 | 7.78 | 0.698 | n |
+| canonical | record GE | `cedge` | 1.5 | 11.68 | 0.584 | n |
+| canonical | record GE | `cedge` | 2 | 15.57 | 0.488 | n |
+| canonical | record GE | `cedge` | 3 | 23.35 | 0.341 | n |
+| canonical | record GE | `cedge` | 4 | 31.14 | 0.238 | n |
+| canonical | record GE | `cedge` | 6 | 46.71 | 0.116 | n |
+| canonical | record GE | `qp` | 0.5 | 3.89 | 1 | n |
+| canonical | record GE | `qp` | 0.75 | 5.84 | 0.998 | n |
+| canonical | record GE | `qp` | 1 | 7.78 | 0.986 | n |
+| canonical | record GE | `qp` | 1.5 | 11.68 | 0.91 | n |
+| canonical | record GE | `qp` | 2 | 15.57 | 0.772 | n |
+| canonical | record GE | `qp` | 3 | 23.35 | 0.431 | n |
+| canonical | record GE | `qp` | 4 | 31.14 | 0.242 | n |
+| canonical | record GE | `qp` | 6 | 46.71 | 0.108 | n |
+| canonical | record GE | `qd` | 0.5 | 3.89 | 0.995 | n |
+| canonical | record GE | `qd` | 0.75 | 5.84 | 0.967 | n |
+| canonical | record GE | `qd` | 1 | 7.78 | 0.916 | n |
+| canonical | record GE | `qd` | 1.5 | 11.68 | 0.788 | n |
+| canonical | record GE | `qd` | 2 | 15.57 | 0.662 | n |
+| canonical | record GE | `qd` | 3 | 23.35 | 0.463 | n |
+| canonical | record GE | `qd` | 4 | 31.14 | 0.326 | n |
+| canonical | record GE | `qd` | 6 | 46.71 | 0.177 | n |
+| canonical | D10 x_e | `step` | 0.5 | 9.11 | 1 | n |
+| canonical | D10 x_e | `step` | 0.75 | 13.67 | 1 | n |
+| canonical | D10 x_e | `step` | 1 | 18.22 | 1 | n |
+| canonical | D10 x_e | `step` | 1.5 | 27.33 | 0 | Y |
+| canonical | D10 x_e | `step` | 2 | 36.44 | 0 | Y |
+| canonical | D10 x_e | `step` | 3 | 54.66 | 0 | Y |
+| canonical | D10 x_e | `step` | 4 | 72.88 | 0 | Y |
+| canonical | D10 x_e | `step` | 6 | 109.32 | 0 | Y |
+| canonical | D10 x_e | `gk` | 0.5 | 9.11 | 0.941 | n |
+| canonical | D10 x_e | `gk` | 0.75 | 13.67 | 0.716 | n |
+| canonical | D10 x_e | `gk` | 1 | 18.22 | 0.507 | n |
+| canonical | D10 x_e | `gk` | 1.5 | 27.33 | 0.27 | n |
+| canonical | D10 x_e | `gk` | 2 | 36.44 | 0.162 | n |
+| canonical | D10 x_e | `gk` | 3 | 54.66 | 0.0756 | n |
+| canonical | D10 x_e | `gk` | 4 | 72.88 | 0.0433 | n |
+| canonical | D10 x_e | `gk` | 6 | 109.32 | 0.0195 | Y |
+| canonical | D10 x_e | `din` | 0.5 | 9.11 | 0.85 | n |
+| canonical | D10 x_e | `din` | 0.75 | 13.67 | 0.716 | n |
+| canonical | D10 x_e | `din` | 1 | 18.22 | 0.586 | n |
+| canonical | D10 x_e | `din` | 1.5 | 27.33 | 0.386 | n |
+| canonical | D10 x_e | `din` | 2 | 36.44 | 0.261 | n |
+| canonical | D10 x_e | `din` | 3 | 54.66 | 0.136 | n |
+| canonical | D10 x_e | `din` | 4 | 72.88 | 0.0813 | n |
+| canonical | D10 x_e | `din` | 6 | 109.32 | 0.0378 | n |
+| canonical | D10 x_e | `mu` | 0.5 | 9.11 | 0.704 | n |
+| canonical | D10 x_e | `mu` | 0.75 | 13.67 | 0.613 | n |
+| canonical | D10 x_e | `mu` | 1 | 18.22 | 0.543 | n |
+| canonical | D10 x_e | `mu` | 1.5 | 27.33 | 0.442 | n |
+| canonical | D10 x_e | `mu` | 2 | 36.44 | 0.373 | n |
+| canonical | D10 x_e | `mu` | 3 | 54.66 | 0.284 | n |
+| canonical | D10 x_e | `mu` | 4 | 72.88 | 0.229 | n |
+| canonical | D10 x_e | `mu` | 6 | 109.32 | 0.165 | n |
+| canonical | D10 x_e | `erf` | 0.5 | 9.11 | 0.89 | n |
+| canonical | D10 x_e | `erf` | 0.75 | 13.67 | 0.743 | n |
+| canonical | D10 x_e | `erf` | 1 | 18.22 | 0.597 | n |
+| canonical | D10 x_e | `erf` | 1.5 | 27.33 | 0.372 | n |
+| canonical | D10 x_e | `erf` | 2 | 36.44 | 0.231 | n |
+| canonical | D10 x_e | `erf` | 3 | 54.66 | 0.0955 | n |
+| canonical | D10 x_e | `erf` | 4 | 72.88 | 0.0432 | n |
+| canonical | D10 x_e | `erf` | 6 | 109.32 | 0.0111 | Y |
+| canonical | D10 x_e | `atan` | 0.5 | 9.11 | 0.747 | n |
+| canonical | D10 x_e | `atan` | 0.75 | 13.67 | 0.642 | n |
+| canonical | D10 x_e | `atan` | 1 | 18.22 | 0.555 | n |
+| canonical | D10 x_e | `atan` | 1.5 | 27.33 | 0.427 | n |
+| canonical | D10 x_e | `atan` | 2 | 36.44 | 0.342 | n |
+| canonical | D10 x_e | `atan` | 3 | 54.66 | 0.24 | n |
+| canonical | D10 x_e | `atan` | 4 | 72.88 | 0.184 | n |
+| canonical | D10 x_e | `atan` | 6 | 109.32 | 0.125 | n |
+| canonical | D10 x_e | `css01` | 0.5 | 9.11 | 1 | n |
+| canonical | D10 x_e | `css01` | 0.75 | 13.67 | 1 | n |
+| canonical | D10 x_e | `css01` | 1 | 18.22 | 1 | n |
+| canonical | D10 x_e | `css01` | 1.5 | 27.33 | 0.889 | n |
+| canonical | D10 x_e | `css01` | 2 | 36.44 | 0.641 | n |
+| canonical | D10 x_e | `css01` | 3 | 54.66 | 0.347 | n |
+| canonical | D10 x_e | `css01` | 4 | 72.88 | 0.213 | n |
+| canonical | D10 x_e | `css01` | 6 | 109.32 | 0.102 | n |
+| canonical | D10 x_e | `ss231` | 0.5 | 9.11 | 1 | n |
+| canonical | D10 x_e | `ss231` | 0.75 | 13.67 | 1 | n |
+| canonical | D10 x_e | `ss231` | 1 | 18.22 | 1 | n |
+| canonical | D10 x_e | `ss231` | 1.5 | 27.33 | 0.323 | n |
+| canonical | D10 x_e | `ss231` | 2 | 36.44 | 0 | Y |
+| canonical | D10 x_e | `ss231` | 3 | 54.66 | 0 | Y |
+| canonical | D10 x_e | `ss231` | 4 | 72.88 | 0 | Y |
+| canonical | D10 x_e | `ss231` | 6 | 109.32 | 0 | Y |
+| canonical | D10 x_e | `ss3` | 0.5 | 9.11 | 1 | n |
+| canonical | D10 x_e | `ss3` | 0.75 | 13.67 | 1 | n |
+| canonical | D10 x_e | `ss3` | 1 | 18.22 | 0.771 | n |
+| canonical | D10 x_e | `ss3` | 1.5 | 27.33 | 0.208 | n |
+| canonical | D10 x_e | `ss3` | 2 | 36.44 | 0.0253 | n |
+| canonical | D10 x_e | `ss3` | 3 | 54.66 | 0 | Y |
+| canonical | D10 x_e | `ss3` | 4 | 72.88 | 0 | Y |
+| canonical | D10 x_e | `ss3` | 6 | 109.32 | 0 | Y |
+| canonical | D10 x_e | `ss5` | 0.5 | 9.11 | 1 | n |
+| canonical | D10 x_e | `ss5` | 0.75 | 13.67 | 1 | n |
+| canonical | D10 x_e | `ss5` | 1 | 18.22 | 0.823 | n |
+| canonical | D10 x_e | `ss5` | 1.5 | 27.33 | 0.154 | n |
+| canonical | D10 x_e | `ss5` | 2 | 36.44 | 0.00739 | Y |
+| canonical | D10 x_e | `ss5` | 3 | 54.66 | 0 | Y |
+| canonical | D10 x_e | `ss5` | 4 | 72.88 | 0 | Y |
+| canonical | D10 x_e | `ss5` | 6 | 109.32 | 0 | Y |
+| canonical | D10 x_e | `css12` | 0.5 | 9.11 | 1 | n |
+| canonical | D10 x_e | `css12` | 0.75 | 13.67 | 0.628 | n |
+| canonical | D10 x_e | `css12` | 1 | 18.22 | 0.0945 | n |
+| canonical | D10 x_e | `css12` | 1.5 | 27.33 | 0 | Y |
+| canonical | D10 x_e | `css12` | 2 | 36.44 | 0 | Y |
+| canonical | D10 x_e | `css12` | 3 | 54.66 | 0 | Y |
+| canonical | D10 x_e | `css12` | 4 | 72.88 | 0 | Y |
+| canonical | D10 x_e | `css12` | 6 | 109.32 | 0 | Y |
+| canonical | D10 x_e | `cedge` | 0.5 | 9.11 | 0.657 | n |
+| canonical | D10 x_e | `cedge` | 0.75 | 13.67 | 0.532 | n |
+| canonical | D10 x_e | `cedge` | 1 | 18.22 | 0.432 | n |
+| canonical | D10 x_e | `cedge` | 1.5 | 27.33 | 0.283 | n |
+| canonical | D10 x_e | `cedge` | 2 | 36.44 | 0.186 | n |
+| canonical | D10 x_e | `cedge` | 3 | 54.66 | 0.0804 | n |
+| canonical | D10 x_e | `cedge` | 4 | 72.88 | 0.0347 | n |
+| canonical | D10 x_e | `cedge` | 6 | 109.32 | 0.00646 | Y |
+| canonical | D10 x_e | `qp` | 0.5 | 9.11 | 0.968 | n |
+| canonical | D10 x_e | `qp` | 0.75 | 13.67 | 0.845 | n |
+| canonical | D10 x_e | `qp` | 1 | 18.22 | 0.658 | n |
+| canonical | D10 x_e | `qp` | 1.5 | 27.33 | 0.315 | n |
+| canonical | D10 x_e | `qp` | 2 | 36.44 | 0.177 | n |
+| canonical | D10 x_e | `qp` | 3 | 54.66 | 0.0787 | n |
+| canonical | D10 x_e | `qp` | 4 | 72.88 | 0.0442 | n |
+| canonical | D10 x_e | `qp` | 6 | 109.32 | 0.0197 | Y |
+| canonical | D10 x_e | `qd` | 0.5 | 9.11 | 0.874 | n |
+| canonical | D10 x_e | `qd` | 0.75 | 13.67 | 0.722 | n |
+| canonical | D10 x_e | `qd` | 1 | 18.22 | 0.586 | n |
+| canonical | D10 x_e | `qd` | 1.5 | 27.33 | 0.386 | n |
+| canonical | D10 x_e | `qd` | 2 | 36.44 | 0.261 | n |
+| canonical | D10 x_e | `qd` | 3 | 54.66 | 0.136 | n |
+| canonical | D10 x_e | `qd` | 4 | 72.88 | 0.0813 | n |
+| canonical | D10 x_e | `qd` | 6 | 109.32 | 0.0378 | n |
+| alt | record GE | `step` | 0.5 | 3.79 | 1 | n |
+| alt | record GE | `step` | 0.75 | 5.68 | 1 | n |
+| alt | record GE | `step` | 1 | 7.57 | 1 | n |
+| alt | record GE | `step` | 1.5 | 11.36 | 1 | n |
+| alt | record GE | `step` | 2 | 15.14 | 1 | n |
+| alt | record GE | `step` | 3 | 22.71 | 1 | n |
+| alt | record GE | `step` | 4 | 30.28 | 0 | Y |
+| alt | record GE | `step` | 6 | 45.43 | 0 | Y |
+| alt | record GE | `gk` | 0.5 | 3.79 | 1 | n |
+| alt | record GE | `gk` | 0.75 | 5.68 | 1 | n |
+| alt | record GE | `gk` | 1 | 7.57 | 0.989 | n |
+| alt | record GE | `gk` | 1.5 | 11.36 | 0.868 | n |
+| alt | record GE | `gk` | 2 | 15.14 | 0.68 | n |
+| alt | record GE | `gk` | 3 | 22.71 | 0.397 | n |
+| alt | record GE | `gk` | 4 | 30.28 | 0.248 | n |
+| alt | record GE | `gk` | 6 | 45.43 | 0.119 | n |
+| alt | record GE | `din` | 0.5 | 3.79 | 0.973 | n |
+| alt | record GE | `din` | 0.75 | 5.68 | 0.942 | n |
+| alt | record GE | `din` | 1 | 7.57 | 0.901 | n |
+| alt | record GE | `din` | 1.5 | 11.36 | 0.802 | n |
+| alt | record GE | `din` | 2 | 15.14 | 0.695 | n |
+| alt | record GE | `din` | 3 | 22.71 | 0.503 | n |
+| alt | record GE | `din` | 4 | 30.28 | 0.363 | n |
+| alt | record GE | `din` | 6 | 45.43 | 0.202 | n |
+| alt | record GE | `mu` | 0.5 | 3.79 | 0.858 | n |
+| alt | record GE | `mu` | 0.75 | 5.68 | 0.801 | n |
+| alt | record GE | `mu` | 1 | 7.57 | 0.751 | n |
+| alt | record GE | `mu` | 1.5 | 11.36 | 0.668 | n |
+| alt | record GE | `mu` | 2 | 15.14 | 0.601 | n |
+| alt | record GE | `mu` | 3 | 22.71 | 0.502 | n |
+| alt | record GE | `mu` | 4 | 30.28 | 0.43 | n |
+| alt | record GE | `mu` | 6 | 45.43 | 0.335 | n |
+| alt | record GE | `erf` | 0.5 | 3.79 | 0.994 | n |
+| alt | record GE | `erf` | 0.75 | 5.68 | 0.976 | n |
+| alt | record GE | `erf` | 1 | 7.57 | 0.941 | n |
+| alt | record GE | `erf` | 1.5 | 11.36 | 0.839 | n |
+| alt | record GE | `erf` | 2 | 15.14 | 0.72 | n |
+| alt | record GE | `erf` | 3 | 22.71 | 0.503 | n |
+| alt | record GE | `erf` | 4 | 30.28 | 0.345 | n |
+| alt | record GE | `erf` | 6 | 45.43 | 0.166 | n |
+| alt | record GE | `atan` | 0.5 | 3.79 | 0.895 | n |
+| alt | record GE | `atan` | 0.75 | 5.68 | 0.845 | n |
+| alt | record GE | `atan` | 1 | 7.57 | 0.796 | n |
+| alt | record GE | `atan` | 1.5 | 11.36 | 0.706 | n |
+| alt | record GE | `atan` | 2 | 15.14 | 0.627 | n |
+| alt | record GE | `atan` | 3 | 22.71 | 0.502 | n |
+| alt | record GE | `atan` | 4 | 30.28 | 0.412 | n |
+| alt | record GE | `atan` | 6 | 45.43 | 0.297 | n |
+| alt | record GE | `css01` | 0.5 | 3.79 | 1 | n |
+| alt | record GE | `css01` | 0.75 | 5.68 | 1 | n |
+| alt | record GE | `css01` | 1 | 7.57 | 1 | n |
+| alt | record GE | `css01` | 1.5 | 11.36 | 1 | n |
+| alt | record GE | `css01` | 2 | 15.14 | 1 | n |
+| alt | record GE | `css01` | 3 | 22.71 | 1 | n |
+| alt | record GE | `css01` | 4 | 30.28 | 0.849 | n |
+| alt | record GE | `css01` | 6 | 45.43 | 0.505 | n |
+| alt | record GE | `ss231` | 0.5 | 3.79 | 1 | n |
+| alt | record GE | `ss231` | 0.75 | 5.68 | 1 | n |
+| alt | record GE | `ss231` | 1 | 7.57 | 1 | n |
+| alt | record GE | `ss231` | 1.5 | 11.36 | 1 | n |
+| alt | record GE | `ss231` | 2 | 15.14 | 1 | n |
+| alt | record GE | `ss231` | 3 | 22.71 | 1 | n |
+| alt | record GE | `ss231` | 4 | 30.28 | 0.172 | n |
+| alt | record GE | `ss231` | 6 | 45.43 | 0 | Y |
+| alt | record GE | `ss3` | 0.5 | 3.79 | 1 | n |
+| alt | record GE | `ss3` | 0.75 | 5.68 | 1 | n |
+| alt | record GE | `ss3` | 1 | 7.57 | 1 | n |
+| alt | record GE | `ss3` | 1.5 | 11.36 | 1 | n |
+| alt | record GE | `ss3` | 2 | 15.14 | 1 | n |
+| alt | record GE | `ss3` | 3 | 22.71 | 0.509 | n |
+| alt | record GE | `ss3` | 4 | 30.28 | 0.161 | n |
+| alt | record GE | `ss3` | 6 | 45.43 | 2.72e-05 | Y |
+| alt | record GE | `ss5` | 0.5 | 3.79 | 1 | n |
+| alt | record GE | `ss5` | 0.75 | 5.68 | 1 | n |
+| alt | record GE | `ss5` | 1 | 7.57 | 1 | n |
+| alt | record GE | `ss5` | 1.5 | 11.36 | 1 | n |
+| alt | record GE | `ss5` | 2 | 15.14 | 1 | n |
+| alt | record GE | `ss5` | 3 | 22.71 | 0.511 | n |
+| alt | record GE | `ss5` | 4 | 30.28 | 0.108 | n |
+| alt | record GE | `ss5` | 6 | 45.43 | 2.72e-07 | Y |
+| alt | record GE | `css12` | 0.5 | 3.79 | 1 | n |
+| alt | record GE | `css12` | 0.75 | 5.68 | 1 | n |
+| alt | record GE | `css12` | 1 | 7.57 | 1 | n |
+| alt | record GE | `css12` | 1.5 | 11.36 | 1 | n |
+| alt | record GE | `css12` | 2 | 15.14 | 0.514 | n |
+| alt | record GE | `css12` | 3 | 22.71 | 0.000108 | Y |
+| alt | record GE | `css12` | 4 | 30.28 | 0 | Y |
+| alt | record GE | `css12` | 6 | 45.43 | 0 | Y |
+| alt | record GE | `cedge` | 0.5 | 3.79 | 0.847 | n |
+| alt | record GE | `cedge` | 0.75 | 5.68 | 0.78 | n |
+| alt | record GE | `cedge` | 1 | 7.57 | 0.718 | n |
+| alt | record GE | `cedge` | 1.5 | 11.36 | 0.608 | n |
+| alt | record GE | `cedge` | 2 | 15.14 | 0.515 | n |
+| alt | record GE | `cedge` | 3 | 22.71 | 0.37 | n |
+| alt | record GE | `cedge` | 4 | 30.28 | 0.266 | n |
+| alt | record GE | `cedge` | 6 | 45.43 | 0.137 | n |
+| alt | record GE | `qp` | 0.5 | 3.79 | 1 | n |
+| alt | record GE | `qp` | 0.75 | 5.68 | 0.999 | n |
+| alt | record GE | `qp` | 1 | 7.57 | 0.991 | n |
+| alt | record GE | `qp` | 1.5 | 11.36 | 0.934 | n |
+| alt | record GE | `qp` | 2 | 15.14 | 0.819 | n |
+| alt | record GE | `qp` | 3 | 22.71 | 0.506 | n |
+| alt | record GE | `qp` | 4 | 30.28 | 0.285 | n |
+| alt | record GE | `qp` | 6 | 45.43 | 0.127 | n |
+| alt | record GE | `qd` | 0.5 | 3.79 | 0.997 | n |
+| alt | record GE | `qd` | 0.75 | 5.68 | 0.976 | n |
+| alt | record GE | `qd` | 1 | 7.57 | 0.934 | n |
+| alt | record GE | `qd` | 1.5 | 11.36 | 0.818 | n |
+| alt | record GE | `qd` | 2 | 15.14 | 0.699 | n |
+| alt | record GE | `qd` | 3 | 22.71 | 0.503 | n |
+| alt | record GE | `qd` | 4 | 30.28 | 0.363 | n |
+| alt | record GE | `qd` | 6 | 45.43 | 0.202 | n |
+| alt | D10 x_e | `step` | 0.5 | 8.86 | 1 | n |
+| alt | D10 x_e | `step` | 0.75 | 13.29 | 1 | n |
+| alt | D10 x_e | `step` | 1 | 17.72 | 1 | n |
+| alt | D10 x_e | `step` | 1.5 | 26.57 | 0 | Y |
+| alt | D10 x_e | `step` | 2 | 35.43 | 0 | Y |
+| alt | D10 x_e | `step` | 3 | 53.15 | 0 | Y |
+| alt | D10 x_e | `step` | 4 | 70.87 | 0 | Y |
+| alt | D10 x_e | `step` | 6 | 106.30 | 0 | Y |
+| alt | D10 x_e | `gk` | 0.5 | 8.86 | 0.964 | n |
+| alt | D10 x_e | `gk` | 0.75 | 13.29 | 0.772 | n |
+| alt | D10 x_e | `gk` | 1 | 17.72 | 0.565 | n |
+| alt | D10 x_e | `gk` | 1.5 | 26.57 | 0.309 | n |
+| alt | D10 x_e | `gk` | 2 | 35.43 | 0.188 | n |
+| alt | D10 x_e | `gk` | 3 | 53.15 | 0.0883 | n |
+| alt | D10 x_e | `gk` | 4 | 70.87 | 0.0507 | n |
+| alt | D10 x_e | `gk` | 6 | 106.30 | 0.0228 | n |
+| alt | D10 x_e | `din` | 0.5 | 8.86 | 0.869 | n |
+| alt | D10 x_e | `din` | 0.75 | 13.29 | 0.747 | n |
+| alt | D10 x_e | `din` | 1 | 17.72 | 0.625 | n |
+| alt | D10 x_e | `din` | 1.5 | 26.57 | 0.425 | n |
+| alt | D10 x_e | `din` | 2 | 35.43 | 0.294 | n |
+| alt | D10 x_e | `din` | 3 | 53.15 | 0.156 | n |
+| alt | D10 x_e | `din` | 4 | 70.87 | 0.0942 | n |
+| alt | D10 x_e | `din` | 6 | 106.30 | 0.0442 | n |
+| alt | D10 x_e | `mu` | 0.5 | 8.86 | 0.721 | n |
+| alt | D10 x_e | `mu` | 0.75 | 13.29 | 0.632 | n |
+| alt | D10 x_e | `mu` | 1 | 17.72 | 0.563 | n |
+| alt | D10 x_e | `mu` | 1.5 | 26.57 | 0.462 | n |
+| alt | D10 x_e | `mu` | 2 | 35.43 | 0.392 | n |
+| alt | D10 x_e | `mu` | 3 | 53.15 | 0.301 | n |
+| alt | D10 x_e | `mu` | 4 | 70.87 | 0.244 | n |
+| alt | D10 x_e | `mu` | 6 | 106.30 | 0.177 | n |
+| alt | D10 x_e | `erf` | 0.5 | 8.86 | 0.91 | n |
+| alt | D10 x_e | `erf` | 0.75 | 13.29 | 0.778 | n |
+| alt | D10 x_e | `erf` | 1 | 17.72 | 0.641 | n |
+| alt | D10 x_e | `erf` | 1.5 | 26.57 | 0.415 | n |
+| alt | D10 x_e | `erf` | 2 | 35.43 | 0.267 | n |
+| alt | D10 x_e | `erf` | 3 | 53.15 | 0.116 | n |
+| alt | D10 x_e | `erf` | 4 | 70.87 | 0.0547 | n |
+| alt | D10 x_e | `erf` | 6 | 106.30 | 0.0148 | Y |
+| alt | D10 x_e | `atan` | 0.5 | 8.86 | 0.765 | n |
+| alt | D10 x_e | `atan` | 0.75 | 13.29 | 0.665 | n |
+| alt | D10 x_e | `atan` | 1 | 17.72 | 0.58 | n |
+| alt | D10 x_e | `atan` | 1.5 | 26.57 | 0.452 | n |
+| alt | D10 x_e | `atan` | 2 | 35.43 | 0.365 | n |
+| alt | D10 x_e | `atan` | 3 | 53.15 | 0.258 | n |
+| alt | D10 x_e | `atan` | 4 | 70.87 | 0.199 | n |
+| alt | D10 x_e | `atan` | 6 | 106.30 | 0.135 | n |
+| alt | D10 x_e | `css01` | 0.5 | 8.86 | 1 | n |
+| alt | D10 x_e | `css01` | 0.75 | 13.29 | 1 | n |
+| alt | D10 x_e | `css01` | 1 | 17.72 | 1 | n |
+| alt | D10 x_e | `css01` | 1.5 | 26.57 | 0.947 | n |
+| alt | D10 x_e | `css01` | 2 | 35.43 | 0.711 | n |
+| alt | D10 x_e | `css01` | 3 | 53.15 | 0.396 | n |
+| alt | D10 x_e | `css01` | 4 | 70.87 | 0.245 | n |
+| alt | D10 x_e | `css01` | 6 | 106.30 | 0.119 | n |
+| alt | D10 x_e | `ss231` | 0.5 | 8.86 | 1 | n |
+| alt | D10 x_e | `ss231` | 0.75 | 13.29 | 1 | n |
+| alt | D10 x_e | `ss231` | 1 | 17.72 | 1 | n |
+| alt | D10 x_e | `ss231` | 1.5 | 26.57 | 0.618 | n |
+| alt | D10 x_e | `ss231` | 2 | 35.43 | 0 | Y |
+| alt | D10 x_e | `ss231` | 3 | 53.15 | 0 | Y |
+| alt | D10 x_e | `ss231` | 4 | 70.87 | 0 | Y |
+| alt | D10 x_e | `ss231` | 6 | 106.30 | 0 | Y |
+| alt | D10 x_e | `ss3` | 0.5 | 8.86 | 1 | n |
+| alt | D10 x_e | `ss3` | 0.75 | 13.29 | 1 | n |
+| alt | D10 x_e | `ss3` | 1 | 17.72 | 0.886 | n |
+| alt | D10 x_e | `ss3` | 1.5 | 26.57 | 0.295 | n |
+| alt | D10 x_e | `ss3` | 2 | 35.43 | 0.0569 | n |
+| alt | D10 x_e | `ss3` | 3 | 53.15 | 0 | Y |
+| alt | D10 x_e | `ss3` | 4 | 70.87 | 0 | Y |
+| alt | D10 x_e | `ss3` | 6 | 106.30 | 0 | Y |
+| alt | D10 x_e | `ss5` | 0.5 | 8.86 | 1 | n |
+| alt | D10 x_e | `ss5` | 0.75 | 13.29 | 1 | n |
+| alt | D10 x_e | `ss5` | 1 | 17.72 | 0.934 | n |
+| alt | D10 x_e | `ss5` | 1.5 | 26.57 | 0.251 | n |
+| alt | D10 x_e | `ss5` | 2 | 35.43 | 0.0242 | n |
+| alt | D10 x_e | `ss5` | 3 | 53.15 | 0 | Y |
+| alt | D10 x_e | `ss5` | 4 | 70.87 | 0 | Y |
+| alt | D10 x_e | `ss5` | 6 | 106.30 | 0 | Y |
+| alt | D10 x_e | `css12` | 0.5 | 8.86 | 1 | n |
+| alt | D10 x_e | `css12` | 0.75 | 13.29 | 0.808 | n |
+| alt | D10 x_e | `css12` | 1 | 17.72 | 0.203 | n |
+| alt | D10 x_e | `css12` | 1.5 | 26.57 | 0 | Y |
+| alt | D10 x_e | `css12` | 2 | 35.43 | 0 | Y |
+| alt | D10 x_e | `css12` | 3 | 53.15 | 0 | Y |
+| alt | D10 x_e | `css12` | 4 | 70.87 | 0 | Y |
+| alt | D10 x_e | `css12` | 6 | 106.30 | 0 | Y |
+| alt | D10 x_e | `cedge` | 0.5 | 8.86 | 0.679 | n |
+| alt | D10 x_e | `cedge` | 0.75 | 13.29 | 0.559 | n |
+| alt | D10 x_e | `cedge` | 1 | 17.72 | 0.461 | n |
+| alt | D10 x_e | `cedge` | 1.5 | 26.57 | 0.313 | n |
+| alt | D10 x_e | `cedge` | 2 | 35.43 | 0.212 | n |
+| alt | D10 x_e | `cedge` | 3 | 53.15 | 0.0977 | n |
+| alt | D10 x_e | `cedge` | 4 | 70.87 | 0.045 | n |
+| alt | D10 x_e | `cedge` | 6 | 106.30 | 0.00954 | Y |
+| alt | D10 x_e | `qp` | 0.5 | 8.86 | 0.979 | n |
+| alt | D10 x_e | `qp` | 0.75 | 13.29 | 0.881 | n |
+| alt | D10 x_e | `qp` | 1 | 17.72 | 0.72 | n |
+| alt | D10 x_e | `qp` | 1.5 | 26.57 | 0.37 | n |
+| alt | D10 x_e | `qp` | 2 | 35.43 | 0.208 | n |
+| alt | D10 x_e | `qp` | 3 | 53.15 | 0.0924 | n |
+| alt | D10 x_e | `qp` | 4 | 70.87 | 0.052 | n |
+| alt | D10 x_e | `qp` | 6 | 106.30 | 0.0231 | n |
+| alt | D10 x_e | `qd` | 0.5 | 8.86 | 0.897 | n |
+| alt | D10 x_e | `qd` | 0.75 | 13.29 | 0.757 | n |
+| alt | D10 x_e | `qd` | 1 | 17.72 | 0.626 | n |
+| alt | D10 x_e | `qd` | 1.5 | 26.57 | 0.425 | n |
+| alt | D10 x_e | `qd` | 2 | 35.43 | 0.294 | n |
+| alt | D10 x_e | `qd` | 3 | 53.15 | 0.156 | n |
+| alt | D10 x_e | `qd` | 4 | 70.87 | 0.0942 | n |
+| alt | D10 x_e | `qd` | 6 | 106.30 | 0.0442 | n |
+
+## What the two bands say together
+
+  canonical record GE: P2b passes in 9 of 112 (shape, c) cells; e.g. `step` c=3, `step` c=4, `step` c=6, `ss231` c=6, `ss3` c=6, `ss5` c=6
+  canonical D10 x_e  : P2b passes in 25 of 112 (shape, c) cells; e.g. `step` c=1.5, `step` c=2, `step` c=3, `step` c=4, `step` c=6, `gk` c=6
+  alt       record GE: P2b passes in 8 of 112 (shape, c) cells; e.g. `step` c=4, `step` c=6, `ss231` c=6, `ss3` c=6, `ss5` c=6, `css12` c=3
+  alt       D10 x_e  : P2b passes in 22 of 112 (shape, c) cells; e.g. `step` c=1.5, `step` c=2, `step` c=3, `step` c=4, `step` c=6, `erf` c=6
+
+## The HARD cap at L* (class IIIh: ell = min(c r_e, L*)), the variant printed beside class III
+
+| foot | shape | c | ell_P4 pc | pal4_shape | P2b | switch_ok (G8c) |
+|---|---|---|---|---|---|---|
+| canonical | `step` | 0.5 | 3.89 | 1 | n | Y |
+| canonical | `step` | 0.75 | 5.84 | 1 | n | Y |
+| canonical | `step` | 1 | 7.78 | 1 | n | Y |
+| canonical | `step` | 1.5 | 11.68 | 1 | n | Y |
+| canonical | `step` | 2 | 15.57 | 1 | n | Y |
+| canonical | `step` | 3 | 23.35 | 0 | Y | Y |
+| canonical | `step` | 4 | 31.14 | 0 | Y | Y |
+| canonical | `step` | 6 | 46.71 | 0 | Y | Y |
+| canonical | `gk` | 0.5 | 3.89 | 1 | n | n |
+| canonical | `gk` | 0.75 | 5.84 | 0.999 | n | n |
+| canonical | `gk` | 1 | 7.78 | 0.979 | n | n |
+| canonical | `gk` | 1.5 | 11.68 | 0.822 | n | n |
+| canonical | `gk` | 2 | 15.57 | 0.621 | n | n |
+| canonical | `gk` | 3 | 23.35 | 0.35 | n | n |
+| canonical | `gk` | 4 | 31.14 | 0.313 | n | n |
+| canonical | `gk` | 6 | 46.71 | 0.313 | n | n |
+| canonical | `din` | 0.5 | 3.89 | 0.969 | n | n |
+| canonical | `din` | 0.75 | 5.84 | 0.932 | n | n |
+| canonical | `din` | 1 | 7.78 | 0.886 | n | n |
+| canonical | `din` | 1.5 | 11.68 | 0.775 | n | n |
+| canonical | `din` | 2 | 15.57 | 0.66 | n | n |
+| canonical | `din` | 3 | 23.35 | 0.463 | n | n |
+| canonical | `din` | 4 | 31.14 | 0.429 | n | n |
+| canonical | `din` | 6 | 46.71 | 0.429 | n | n |
+| canonical | `mu` | 0.5 | 3.89 | 0.848 | n | n |
+| canonical | `mu` | 0.75 | 5.84 | 0.788 | n | n |
+| canonical | `mu` | 1 | 7.78 | 0.736 | n | n |
+| canonical | `mu` | 1.5 | 11.68 | 0.65 | n | n |
+| canonical | `mu` | 2 | 15.57 | 0.582 | n | n |
+| canonical | `mu` | 3 | 23.35 | 0.481 | n | n |
+| canonical | `mu` | 4 | 31.14 | 0.464 | n | n |
+| canonical | `mu` | 6 | 46.71 | 0.464 | n | n |
+| canonical | `erf` | 0.5 | 3.89 | 0.992 | n | n |
+| canonical | `erf` | 0.75 | 5.84 | 0.968 | n | n |
+| canonical | `erf` | 1 | 7.78 | 0.926 | n | n |
+| canonical | `erf` | 1.5 | 11.68 | 0.809 | n | n |
+| canonical | `erf` | 2 | 15.57 | 0.68 | n | n |
+| canonical | `erf` | 3 | 23.35 | 0.458 | n | n |
+| canonical | `erf` | 4 | 31.14 | 0.42 | n | n |
+| canonical | `erf` | 6 | 46.71 | 0.42 | n | n |
+| canonical | `atan` | 0.5 | 3.89 | 0.887 | n | n |
+| canonical | `atan` | 0.75 | 5.84 | 0.833 | n | n |
+| canonical | `atan` | 1 | 7.78 | 0.781 | n | n |
+| canonical | `atan` | 1.5 | 11.68 | 0.685 | n | n |
+| canonical | `atan` | 2 | 15.57 | 0.604 | n | n |
+| canonical | `atan` | 3 | 23.35 | 0.476 | n | n |
+| canonical | `atan` | 4 | 31.14 | 0.455 | n | n |
+| canonical | `atan` | 6 | 46.71 | 0.455 | n | n |
+| canonical | `css01` | 0.5 | 3.89 | 1 | n | Y |
+| canonical | `css01` | 0.75 | 5.84 | 1 | n | Y |
+| canonical | `css01` | 1 | 7.78 | 1 | n | Y |
+| canonical | `css01` | 1.5 | 11.68 | 1 | n | Y |
+| canonical | `css01` | 2 | 15.57 | 1 | n | Y |
+| canonical | `css01` | 3 | 23.35 | 0.985 | n | Y |
+| canonical | `css01` | 4 | 31.14 | 0.952 | n | Y |
+| canonical | `css01` | 6 | 46.71 | 0.952 | n | Y |
+| canonical | `ss231` | 0.5 | 3.89 | 1 | n | Y |
+| canonical | `ss231` | 0.75 | 5.84 | 1 | n | Y |
+| canonical | `ss231` | 1 | 7.78 | 1 | n | Y |
+| canonical | `ss231` | 1.5 | 11.68 | 1 | n | Y |
+| canonical | `ss231` | 2 | 15.57 | 1 | n | Y |
+| canonical | `ss231` | 3 | 23.35 | 0.881 | n | Y |
+| canonical | `ss231` | 4 | 31.14 | 0.65 | n | Y |
+| canonical | `ss231` | 6 | 46.71 | 0.65 | n | Y |
+| canonical | `ss3` | 0.5 | 3.89 | 1 | n | n |
+| canonical | `ss3` | 0.75 | 5.84 | 1 | n | n |
+| canonical | `ss3` | 1 | 7.78 | 1 | n | n |
+| canonical | `ss3` | 1.5 | 11.68 | 1 | n | n |
+| canonical | `ss3` | 2 | 15.57 | 0.968 | n | n |
+| canonical | `ss3` | 3 | 23.35 | 0.393 | n | n |
+| canonical | `ss3` | 4 | 31.14 | 0.305 | n | n |
+| canonical | `ss3` | 6 | 46.71 | 0.305 | n | n |
+| canonical | `ss5` | 0.5 | 3.89 | 1 | n | n |
+| canonical | `ss5` | 0.75 | 5.84 | 1 | n | n |
+| canonical | `ss5` | 1 | 7.78 | 1 | n | n |
+| canonical | `ss5` | 1.5 | 11.68 | 1 | n | n |
+| canonical | `ss5` | 2 | 15.57 | 0.989 | n | n |
+| canonical | `ss5` | 3 | 23.35 | 0.367 | n | n |
+| canonical | `ss5` | 4 | 31.14 | 0.262 | n | n |
+| canonical | `ss5` | 6 | 46.71 | 0.262 | n | n |
+| canonical | `css12` | 0.5 | 3.89 | 1 | n | n |
+| canonical | `css12` | 0.75 | 5.84 | 1 | n | n |
+| canonical | `css12` | 1 | 7.78 | 1 | n | n |
+| canonical | `css12` | 1.5 | 11.68 | 0.944 | n | n |
+| canonical | `css12` | 2 | 15.57 | 0.341 | n | n |
+| canonical | `css12` | 3 | 23.35 | 0 | Y | n |
+| canonical | `css12` | 4 | 31.14 | 0 | Y | n |
+| canonical | `css12` | 6 | 46.71 | 0 | Y | n |
+| canonical | `cedge` | 0.5 | 3.89 | 0.836 | n | n |
+| canonical | `cedge` | 0.75 | 5.84 | 0.764 | n | n |
+| canonical | `cedge` | 1 | 7.78 | 0.698 | n | n |
+| canonical | `cedge` | 1.5 | 11.68 | 0.584 | n | n |
+| canonical | `cedge` | 2 | 15.57 | 0.488 | n | n |
+| canonical | `cedge` | 3 | 23.35 | 0.341 | n | n |
+| canonical | `cedge` | 4 | 31.14 | 0.316 | n | n |
+| canonical | `cedge` | 6 | 46.71 | 0.316 | n | n |
+| canonical | `qp` | 0.5 | 3.89 | 1 | n | n |
+| canonical | `qp` | 0.75 | 5.84 | 0.998 | n | n |
+| canonical | `qp` | 1 | 7.78 | 0.986 | n | n |
+| canonical | `qp` | 1.5 | 11.68 | 0.91 | n | n |
+| canonical | `qp` | 2 | 15.57 | 0.772 | n | n |
+| canonical | `qp` | 3 | 23.35 | 0.431 | n | n |
+| canonical | `qp` | 4 | 31.14 | 0.376 | n | n |
+| canonical | `qp` | 6 | 46.71 | 0.376 | n | n |
+| canonical | `qd` | 0.5 | 3.89 | 0.995 | n | n |
+| canonical | `qd` | 0.75 | 5.84 | 0.967 | n | n |
+| canonical | `qd` | 1 | 7.78 | 0.916 | n | n |
+| canonical | `qd` | 1.5 | 11.68 | 0.788 | n | n |
+| canonical | `qd` | 2 | 15.57 | 0.662 | n | n |
+| canonical | `qd` | 3 | 23.35 | 0.463 | n | n |
+| canonical | `qd` | 4 | 31.14 | 0.429 | n | n |
+| canonical | `qd` | 6 | 46.71 | 0.429 | n | n |
+| alt | `step` | 0.5 | 3.79 | 1 | n | Y |
+| alt | `step` | 0.75 | 5.68 | 1 | n | Y |
+| alt | `step` | 1 | 7.57 | 1 | n | Y |
+| alt | `step` | 1.5 | 11.36 | 1 | n | Y |
+| alt | `step` | 2 | 15.14 | 1 | n | Y |
+| alt | `step` | 3 | 22.71 | 1 | n | Y |
+| alt | `step` | 4 | 30.28 | 0 | Y | Y |
+| alt | `step` | 6 | 45.43 | 0 | Y | Y |
+| alt | `gk` | 0.5 | 3.79 | 1 | n | n |
+| alt | `gk` | 0.75 | 5.68 | 1 | n | n |
+| alt | `gk` | 1 | 7.57 | 0.989 | n | n |
+| alt | `gk` | 1.5 | 11.36 | 0.868 | n | n |
+| alt | `gk` | 2 | 15.14 | 0.68 | n | n |
+| alt | `gk` | 3 | 22.71 | 0.397 | n | n |
+| alt | `gk` | 4 | 30.28 | 0.341 | n | n |
+| alt | `gk` | 6 | 45.43 | 0.341 | n | n |
+| alt | `din` | 0.5 | 3.79 | 0.973 | n | n |
+| alt | `din` | 0.75 | 5.68 | 0.942 | n | n |
+| alt | `din` | 1 | 7.57 | 0.901 | n | n |
+| alt | `din` | 1.5 | 11.36 | 0.802 | n | n |
+| alt | `din` | 2 | 15.14 | 0.695 | n | n |
+| alt | `din` | 3 | 22.71 | 0.503 | n | n |
+| alt | `din` | 4 | 30.28 | 0.455 | n | n |
+| alt | `din` | 6 | 45.43 | 0.455 | n | n |
+| alt | `mu` | 0.5 | 3.79 | 0.858 | n | n |
+| alt | `mu` | 0.75 | 5.68 | 0.801 | n | n |
+| alt | `mu` | 1 | 7.57 | 0.751 | n | n |
+| alt | `mu` | 1.5 | 11.36 | 0.668 | n | n |
+| alt | `mu` | 2 | 15.14 | 0.601 | n | n |
+| alt | `mu` | 3 | 22.71 | 0.502 | n | n |
+| alt | `mu` | 4 | 30.28 | 0.478 | n | n |
+| alt | `mu` | 6 | 45.43 | 0.478 | n | n |
+| alt | `erf` | 0.5 | 3.79 | 0.994 | n | n |
+| alt | `erf` | 0.75 | 5.68 | 0.976 | n | n |
+| alt | `erf` | 1 | 7.57 | 0.941 | n | n |
+| alt | `erf` | 1.5 | 11.36 | 0.839 | n | n |
+| alt | `erf` | 2 | 15.14 | 0.72 | n | n |
+| alt | `erf` | 3 | 22.71 | 0.503 | n | n |
+| alt | `erf` | 4 | 30.28 | 0.449 | n | n |
+| alt | `erf` | 6 | 45.43 | 0.449 | n | n |
+| alt | `atan` | 0.5 | 3.79 | 0.895 | n | n |
+| alt | `atan` | 0.75 | 5.68 | 0.845 | n | n |
+| alt | `atan` | 1 | 7.57 | 0.796 | n | n |
+| alt | `atan` | 1.5 | 11.36 | 0.706 | n | n |
+| alt | `atan` | 2 | 15.14 | 0.627 | n | n |
+| alt | `atan` | 3 | 22.71 | 0.502 | n | n |
+| alt | `atan` | 4 | 30.28 | 0.471 | n | n |
+| alt | `atan` | 6 | 45.43 | 0.471 | n | n |
+| alt | `css01` | 0.5 | 3.79 | 1 | n | Y |
+| alt | `css01` | 0.75 | 5.68 | 1 | n | Y |
+| alt | `css01` | 1 | 7.57 | 1 | n | Y |
+| alt | `css01` | 1.5 | 11.36 | 1 | n | Y |
+| alt | `css01` | 2 | 15.14 | 1 | n | Y |
+| alt | `css01` | 3 | 22.71 | 1 | n | Y |
+| alt | `css01` | 4 | 30.28 | 0.979 | n | Y |
+| alt | `css01` | 6 | 45.43 | 0.979 | n | Y |
+| alt | `ss231` | 0.5 | 3.79 | 1 | n | Y |
+| alt | `ss231` | 0.75 | 5.68 | 1 | n | Y |
+| alt | `ss231` | 1 | 7.57 | 1 | n | Y |
+| alt | `ss231` | 1.5 | 11.36 | 1 | n | Y |
+| alt | `ss231` | 2 | 15.14 | 1 | n | Y |
+| alt | `ss231` | 3 | 22.71 | 1 | n | Y |
+| alt | `ss231` | 4 | 30.28 | 0.835 | n | Y |
+| alt | `ss231` | 6 | 45.43 | 0.835 | n | Y |
+| alt | `ss3` | 0.5 | 3.79 | 1 | n | n |
+| alt | `ss3` | 0.75 | 5.68 | 1 | n | n |
+| alt | `ss3` | 1 | 7.57 | 1 | n | n |
+| alt | `ss3` | 1.5 | 11.36 | 1 | n | n |
+| alt | `ss3` | 2 | 15.14 | 1 | n | n |
+| alt | `ss3` | 3 | 22.71 | 0.509 | n | n |
+| alt | `ss3` | 4 | 30.28 | 0.372 | n | n |
+| alt | `ss3` | 6 | 45.43 | 0.372 | n | n |
+| alt | `ss5` | 0.5 | 3.79 | 1 | n | n |
+| alt | `ss5` | 0.75 | 5.68 | 1 | n | n |
+| alt | `ss5` | 1 | 7.57 | 1 | n | n |
+| alt | `ss5` | 1.5 | 11.36 | 1 | n | n |
+| alt | `ss5` | 2 | 15.14 | 1 | n | n |
+| alt | `ss5` | 3 | 22.71 | 0.511 | n | n |
+| alt | `ss5` | 4 | 30.28 | 0.342 | n | n |
+| alt | `ss5` | 6 | 45.43 | 0.342 | n | n |
+| alt | `css12` | 0.5 | 3.79 | 1 | n | n |
+| alt | `css12` | 0.75 | 5.68 | 1 | n | n |
+| alt | `css12` | 1 | 7.57 | 1 | n | n |
+| alt | `css12` | 1.5 | 11.36 | 1 | n | n |
+| alt | `css12` | 2 | 15.14 | 0.514 | n | n |
+| alt | `css12` | 3 | 22.71 | 0.000108 | Y | n |
+| alt | `css12` | 4 | 30.28 | 0 | Y | n |
+| alt | `css12` | 6 | 45.43 | 0 | Y | n |
+| alt | `cedge` | 0.5 | 3.79 | 0.847 | n | n |
+| alt | `cedge` | 0.75 | 5.68 | 0.78 | n | n |
+| alt | `cedge` | 1 | 7.57 | 0.718 | n | n |
+| alt | `cedge` | 1.5 | 11.36 | 0.608 | n | n |
+| alt | `cedge` | 2 | 15.14 | 0.515 | n | n |
+| alt | `cedge` | 3 | 22.71 | 0.37 | n | n |
+| alt | `cedge` | 4 | 30.28 | 0.335 | n | n |
+| alt | `cedge` | 6 | 45.43 | 0.335 | n | n |
+| alt | `qp` | 0.5 | 3.79 | 1 | n | n |
+| alt | `qp` | 0.75 | 5.68 | 0.999 | n | n |
+| alt | `qp` | 1 | 7.57 | 0.991 | n | n |
+| alt | `qp` | 1.5 | 11.36 | 0.934 | n | n |
+| alt | `qp` | 2 | 15.14 | 0.819 | n | n |
+| alt | `qp` | 3 | 22.71 | 0.506 | n | n |
+| alt | `qp` | 4 | 30.28 | 0.418 | n | n |
+| alt | `qp` | 6 | 45.43 | 0.418 | n | n |
+| alt | `qd` | 0.5 | 3.79 | 0.997 | n | n |
+| alt | `qd` | 0.75 | 5.68 | 0.976 | n | n |
+| alt | `qd` | 1 | 7.57 | 0.934 | n | n |
+| alt | `qd` | 1.5 | 11.36 | 0.818 | n | n |
+| alt | `qd` | 2 | 15.14 | 0.699 | n | n |
+| alt | `qd` | 3 | 22.71 | 0.503 | n | n |
+| alt | `qd` | 4 | 30.28 | 0.455 | n | n |
+| alt | `qd` | 6 | 45.43 | 0.455 | n | n |
+
+  canonical hard cap: P2b 6/112, G8c 24/112, both 3/112 (`step` c=3, `step` c=4, `step` c=6)
+  alt       hard cap: P2b 5/112, G8c 24/112, both 2/112 (`step` c=4, `step` c=6)
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

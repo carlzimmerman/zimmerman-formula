@@ -1,0 +1,152 @@
+QW6_DR4_COMPANION AUDIT — the registered statistic, the Devine tiers, and the sigma_b floor
+kappas: kappa = 1/2 FITTED; the share 5.41 FITTED; footings never pooled; information only.
+inputs: fits f714685b8ae28f07  sigma_sys fcf81c89b0378d97  outcome_map 0d93ee959c40e445  pipeline_log 4ff43eba1e320515
+
+A1 THE CONTROL — the record's own gamma-hat reproduced from the stored catalogue
+  canonical reproduced gamma-hat 1.1375 +- 0.0475  (chi2/bin 1.16, bins 6, kappa 0.9932); registered 1.1375 +- 0.0475  [pipeline_dr4.log]
+  [A1-canonical] PASS  base fit equals the registered line on canonical
+  alt       reproduced gamma-hat 1.1575 +- 0.0487  (chi2/bin 0.39, bins 7, kappa 0.9872); registered 1.1575 +- 0.0487  [pipeline_dr4.log]
+  [A1-alt] PASS  base fit equals the registered line on alt
+
+A2 sigma_b = sqrt(sigma_fit^2 + sigma_sys(b)^2) from the printed terms [sigma_sys_dr4.json]
+  [A2-canonical] PASS  canonical: hypot(0.0475, 0.04125) = 0.062911 vs 0.0629
+  [A2-alt] PASS  alt: hypot(0.0487, 0.03000) = 0.057199 vs 0.0572
+
+A3 the ladder and (b) = max(0.020, 0.5 x spread) reproduced from sigma_sys_dr4.json's own fits
+  canonical base 1.1400  R_chance 1.2225  3-20kAU 1.1675  NSS-off(seed-mean) 1.1418  spread 0.0825  (b) 0.04125  [file (b) 0.04125]
+  [A3-canonical] PASS  canonical: (b) recomputed 0.04125 = file 0.04125 = registered 0.04125
+  alt       base 1.1525  R_chance 1.2125  3-20kAU 1.1850  NSS-off(seed-mean) 1.1578  spread 0.0600  (b) 0.03000  [file (b) 0.03000]
+  [A3-alt] PASS  alt: (b) recomputed 0.03000 = file 0.03000 = registered 0.03
+
+A4 the registered 3-sigma edges [outcome_map_dr4.out]
+  canonical law-first excluded if gamma-hat <= 0.9727; screened excluded if >= 1.1887; label at 1.1375 = UNDECIDED
+  alt       law-first excluded if gamma-hat <= 1.0201; screened excluded if >= 1.1716; label at 1.1575 = UNDECIDED
+  [A4-can] PASS  canonical edges 0.9727 / 1.1887
+  [A4-alt] PASS  alt edges 1.0201 / 1.1716
+  [A4-label-canonical] PASS  canonical: the registered label is UNDECIDED (the frozen word)
+  [A4-label-alt] PASS  alt: the registered label is UNDECIDED (the frozen word)
+
+A5 THE TIERS — gamma-hat and the total sigma under each Devine tier (frozen DP2 response; T0R measured)
+  --- canonical ---
+  T0  N= 7416  gamma 1.1375  sigma_fit 0.0475  (b) 0.04125  sigma_b 0.0629  floor-gamma +0.0239  law-first edge 0.9727  (anchor-g)/sigma_b +0.38  UNDECIDED
+  T0R N= 7193  gamma 1.1300  sigma_fit 0.0475  (b) 0.04125  sigma_b 0.0629  floor-gamma +0.0314  law-first edge 0.9727  (anchor-g)/sigma_b +0.50  UNDECIDED
+  T1  N= 7416  gamma 1.1237  sigma_fit 0.0475  (b) 0.04125  sigma_b 0.0629  floor-gamma +0.0377  law-first edge 0.9727  (anchor-g)/sigma_b +0.60  UNDECIDED
+  T1R N= 7193  gamma 1.1217  sigma_fit 0.0475  (b) 0.04125  sigma_b 0.0629  floor-gamma +0.0397  law-first edge 0.9727  (anchor-g)/sigma_b +0.63  UNDECIDED
+  c(0.182) 0.02057  c(0.050) 0.00680  Delta_c 0.01377  Delta_RUWE -0.0075 (carried -0.0021)
+  T1R unattentuated bracket: 1.1162 .. 1.1217
+  --- alt ---
+  T0  N= 7416  gamma 1.1575  sigma_fit 0.0487  (b) 0.03000  sigma_b 0.0572  floor-gamma +0.0342  law-first edge 1.0201  (anchor-g)/sigma_b +0.60  UNDECIDED
+  T0R N= 7193  gamma 1.1375  sigma_fit 0.0450  (b) 0.03000  sigma_b 0.0541  floor-gamma +0.0542  law-first edge 1.0295  (anchor-g)/sigma_b +1.00  UNDECIDED
+  T1  N= 7416  gamma 1.1426  sigma_fit 0.0487  (b) 0.03000  sigma_b 0.0572  floor-gamma +0.0491  law-first edge 1.0201  (anchor-g)/sigma_b +0.86  UNDECIDED
+  T1R N= 7193  gamma 1.1371  sigma_fit 0.0450  (b) 0.03000  sigma_b 0.0541  floor-gamma +0.0546  law-first edge 1.0295  (anchor-g)/sigma_b +1.01  UNDECIDED
+  c(0.182) 0.02148  c(0.050) 0.00660  Delta_c 0.01488  Delta_RUWE -0.0200 (carried -0.0055)
+  T1R unattentuated bracket: 1.1226 .. 1.1371
+  [A5-canonical] PASS  canonical: a uniform companion correction does not change sigma_b (common-mode) and no tier lands
+  [A5-alt] PASS  alt: a uniform companion correction does not change sigma_b (common-mode) and no tier lands
+
+A6 the frozen response function is used inside its node domain and gives a positive Delta_c
+  [A6-canonical] PASS  canonical: f_t 0.182 -> 0.05 inside [0, 0.30]; Delta_c = +0.01377
+  [A6-alt] PASS  alt: f_t 0.182 -> 0.05 inside [0, 0.30]; Delta_c = +0.01488
+
+A7 DIRECTION — floor - gamma_hat at T0 vs each corrected tier (positive = statistic below the band)
+  canonical T0R: floor-gamma +0.0239 -> +0.0314  (+0.0075)  -> AWAY
+  canonical T1: floor-gamma +0.0239 -> +0.0377  (+0.0138)  -> AWAY
+  canonical T1R: floor-gamma +0.0239 -> +0.0397  (+0.0158)  -> AWAY
+  alt       T0R: floor-gamma +0.0342 -> +0.0542  (+0.0200)  -> AWAY
+  alt       T1: floor-gamma +0.0342 -> +0.0491  (+0.0149)  -> AWAY
+  alt       T1R: floor-gamma +0.0342 -> +0.0546  (+0.0204)  -> AWAY
+  [A7-canonical] PASS  canonical: word AWAY
+  [A7-alt] PASS  alt: word AWAY
+
+A8 our own ladder re-fit (frozen pipeline on the stored rungs) reproduces (b)
+  canonical base 1.1375  R_chance 1.2175  3-20 1.1850  NSS-off(single 1.1175, seed-mean 1.1393)  spread 0.0800  (b) 0.04000  [registered 0.04125]
+  [A8-canonical] PASS  canonical: our (b) 0.04000 within 0.005 of the registered 0.04125
+  alt       base 1.1575  R_chance 1.2175  3-20 1.1900  NSS-off(single 1.1250, seed-mean 1.1628)  spread 0.0600  (b) 0.03000  [registered 0.03000]
+  [A8-alt] PASS  alt: our (b) 0.03000 within 0.005 of the registered 0.03000
+
+A8b rung-level reproducibility against dp3_sigma_sys.json's own fits (the record's 1e6-master path)
+  canonical base                   dp3 1.1400  ours 1.1375  delta -0.0025
+  canonical R_chance < 0.001       dp3 1.2225  ours 1.2175  delta -0.0050
+  canonical 3-20 kAU               dp3 1.1675  ours 1.1850  delta +0.0175
+  canonical NSS-off (single seed)  dp3 1.1075  ours 1.1175  delta +0.0100
+  [A8b-canonical] PASS  canonical: base and the R_chance rung (the spread's driver) reproduce within 0.005; worst rung delta 0.0175 reported, not repaired
+  alt       base                   dp3 1.1525  ours 1.1575  delta +0.0050
+  alt       R_chance < 0.001       dp3 1.2125  ours 1.2175  delta +0.0050
+  alt       3-20 kAU               dp3 1.1850  ours 1.1900  delta +0.0050
+  alt       NSS-off (single seed)  dp3 1.1225  ours 1.1250  delta +0.0025
+  [A8b-alt] PASS  alt: base and the R_chance rung (the spread's driver) reproduce within 0.005; worst rung delta 0.0050 reported, not repaired
+
+A9 COMMON-MODE LEMMA — a uniform shift of every ladder entry leaves the spread (and (b)) unchanged
+  [A9-canonical--0.05] PASS  canonical: shift -0.05 leaves spread at 0.0800
+  [A9-canonical-+0.03] PASS  canonical: shift +0.03 leaves spread at 0.0800
+  [A9-alt--0.05] PASS  alt: shift -0.05 leaves spread at 0.0600
+  [A9-alt-+0.03] PASS  alt: shift +0.03 leaves spread at 0.0600
+
+A10 DIFFERENTIAL TEST — the RUWE screen applied inside each rung (the only way (b) can move)
+  canonical base         1.1375 -> 1.1300  delta -0.0075
+  canonical rchance001   1.2175 -> 1.2325  delta +0.0150
+  canonical sep3_20      1.1850 -> 1.1500  delta -0.0350
+  canonical nss_off      1.1175 -> 1.1100  delta -0.0075
+  canonical spread with the RUWE screen inside every rung 0.1025 -> (b) 0.05125; reduction needed from the registered spread for (b)<=0.020: +0.0400
+  [A10-canonical] PASS  canonical: a RUWE screen inside every rung leaves (b) at 0.05125 (movement +0.01000); it does not reduce the floor, let alone reach 0.020
+  alt       base         1.1575 -> 1.1375  delta -0.0200
+  alt       rchance001   1.2175 -> 1.2175  delta +0.0000
+  alt       sep3_20      1.1900 -> 1.1650  delta -0.0250
+  alt       nss_off      1.1250 -> 1.1150  delta -0.0100
+  alt       spread with the RUWE screen inside every rung 0.0800 -> (b) 0.04000; reduction needed from the registered spread for (b)<=0.020: +0.0200
+  [A10-alt] PASS  alt: a RUWE screen inside every rung leaves (b) at 0.04000 (movement +0.01000); it does not reduce the floor, let alone reach 0.020
+
+A11 THE DECISIVE ARITHMETIC — 3 sigma_b vs anchor - gamma_hat
+  canonical T0: anchor-gamma 0.0239; 3 sigma_b today 0.1887; even at (b)=0.020, 3 sigma_b 0.1546 (sigma_b 0.0515); need sigma_b <= 0.00797
+  canonical T0: sigma_fit alone 0.0475; N needed at that sigma_fit for a landing at this central value 263,635 pairs (35.5x the DR4 sample); label at (b)=0.020: UNDECIDED
+  canonical T1: anchor-gamma 0.0377; 3 sigma_b today 0.1887; even at (b)=0.020, 3 sigma_b 0.1546 (sigma_b 0.0515); need sigma_b <= 0.01256
+  canonical T1: sigma_fit alone 0.0475; N needed at that sigma_fit for a landing at this central value 106,111 pairs (14.3x the DR4 sample); label at (b)=0.020: UNDECIDED
+  alt       T0: anchor-gamma 0.0342; 3 sigma_b today 0.1716; even at (b)=0.020, 3 sigma_b 0.1579 (sigma_b 0.0526); need sigma_b <= 0.01140
+  alt       T0: sigma_fit alone 0.0487; N needed at that sigma_fit for a landing at this central value 135,337 pairs (18.2x the DR4 sample); label at (b)=0.020: UNDECIDED
+  alt       T1: anchor-gamma 0.0491; 3 sigma_b today 0.1716; even at (b)=0.020, 3 sigma_b 0.1579 (sigma_b 0.0526); need sigma_b <= 0.01636
+  alt       T1: sigma_fit alone 0.0487; N needed at that sigma_fit for a landing at this central value 65,709 pairs (8.9x the DR4 sample); label at (b)=0.020: UNDECIDED
+  canonical exact Newton: needs sigma_b <= 0.05380, i.e. sigma_sys(b) <= 0.02526 at sigma_fit 0.0475; at (b)=0.020 sigma_b = 0.0515 -> (anchor-g)/sigma_b = 3.13 -> LAW_FIRST_EXCLUDED
+  canonical pipeline Newton mean 1.0065: needs sigma_b <= 0.05163, i.e. sigma_sys(b) <= 0.02024 at sigma_fit 0.0475; at (b)=0.020 sigma_b = 0.0515 -> (anchor-g)/sigma_b = 3.01 -> LAW_FIRST_EXCLUDED
+  alt       exact Newton: needs sigma_b <= 0.06390, i.e. sigma_sys(b) <= 0.04137 at sigma_fit 0.0487; at (b)=0.020 sigma_b = 0.0526 -> (anchor-g)/sigma_b = 3.64 -> LAW_FIRST_EXCLUDED
+  alt       pipeline Newton mean 1.0065: needs sigma_b <= 0.06173, i.e. sigma_sys(b) <= 0.03794 at sigma_fit 0.0487; at (b)=0.020 sigma_b = 0.0526 -> (anchor-g)/sigma_b = 3.52 -> LAW_FIRST_EXCLUDED
+
+A12 REQUIRED COMPANION-MODEL PRECISION
+  canonical frozen precision target (half the 0.020 sigma_b) 0.010; required cut in the largest rung +0.0400; model response at f_t=0.182 +0.0206; at 0.10 +0.0127; at 0.30 +0.0423; model error against the record's own probes: DR3 NSS-off 0.062, IPD-removed pairs (upper bound, blends included) 0.170
+  alt       frozen precision target (half the 0.020 sigma_b) 0.010; required cut in the largest rung +0.0200; model response at f_t=0.182 +0.0215; at 0.10 +0.0132; at 0.30 +0.0421; model error against the record's own probes: DR3 NSS-off 0.045, IPD-removed pairs (upper bound, blends included) 0.170
+  [A12] PASS  the frozen companion model misses the record's own contamination probes by more than the 0.010 target
+
+A13 CROSS-CHECK — Devine's own alpha_grav collapse applied to our gamma-1 (external anchor, data)
+  canonical Devine Tier0 +0.367 -> Tier1 +0.076 = factor 0.2071; imported: gamma 1.1375 -> 1.0285; (anchor-g)/sigma_b 2.11 today, 2.58 at (b)=0.020; labels UNDECIDED / UNDECIDED
+  alt       Devine Tier0 +0.367 -> Tier1 +0.076 = factor 0.2071; imported: gamma 1.1575 -> 1.0326; (anchor-g)/sigma_b 2.78 today, 3.02 at (b)=0.020; labels UNDECIDED / LAW_FIRST_EXCLUDED
+  [A13-can] PASS  even the imported Devine collapse does not land a retirement at today's sigma_b or at (b)=0.020
+
+A14 WHAT WOULD MOVE (b) — the rung that must change, and by how much
+  canonical spread 0.0800; largest rung (R_chance<0.001) shift +0.0800; without that rung spread 0.0475 -> (b) 0.0238; to reach (b)=0.020 the R_chance shift must fall to <= 0.0400 (50.0% cut)
+  alt       spread 0.0600; largest rung (R_chance<0.001) shift +0.0600; without that rung spread 0.0325 -> (b) 0.0200; to reach (b)=0.020 the R_chance shift must fall to <= 0.0400 (33.3% cut)
+
+A16 THE SHELL WHAT-IF — the record already holds a DR4 sample at sigma_sys(b) = 0.0200
+   source: closure_2026_12_03/DR4CS1_shell_250_500pc/RESULT.md (registered secondary, 13,111 pairs,
+   250-500 pc; its OWN registered word is UNDECIDED against its own references). POST HOC WHAT-IF ONLY:
+   the G15 anchor rule applied to that sample is not a registered label and is not D15.
+  canonical primary        gamma 1.0525, sigma_tot 0.0365 (sigma_sys(b) 0.0200), (anchor-gamma)/sigma_tot = 2.984; edge 1.0519 vs 1.0525 (short by +0.0006)
+  alt       primary        gamma 1.0450, sigma_tot 0.0405 (sigma_sys(b) 0.0279), (anchor-gamma)/sigma_tot = 3.622; edge 1.0702 vs 1.0450 (short by -0.0252)
+  alt       alt recipe     gamma 1.0450, sigma_tot 0.0374 (sigma_sys(b) 0.0279), (anchor-gamma)/sigma_tot = 3.922; edge 1.0795 vs 1.0450 (short by -0.0345)
+  [A16] PASS  information only: at the shell's own precision the floor 0.0200 is already on record; the registered anchor rule applied post hoc reads 2.983 sigma canonical (0.02 sigma short) and 3.62-3.92 sigma alt
+
+A17 THE RECORD'S OWN SIGMA TABLE — the law-first case at the measured central value is not printed
+  canonical PRX1 prints 0.0269/0.0320 (a label wherever gamma lands) and 0.0538/0.0639 (truth Newton or
+  canonical anchor) and, for the BOOST side only, (gamma-1)/3 = 0.0458;
+  canonical the LAW-FIRST requirement at the measured value is (anchor-gamma)/3 = 0.00797 (3.38x tighter than the printed any-label line)
+  alt       PRX1 prints 0.0269/0.0320 (a label wherever gamma lands) and 0.0538/0.0639 (truth Newton or
+  alt       anchor) and, for the BOOST side only, (gamma-1)/3 = 0.0525;
+  alt       the LAW-FIRST requirement at the measured value is (anchor-gamma)/3 = 0.01140 (2.81x tighter than the printed any-label line)
+  [A17] PASS  PRX1's table is correct as printed but omits the law-first-at-the-measured-value row; the omission is reported, not repaired (owner lane PRX1)
+
+A15 VERDICT
+  control: REPRODUCED; direction: {'canonical': 'AWAY', 'alt': 'AWAY'}; word: NOT BREAKABLE
+  multiplicity route: NO; reachable elsewhere: YES at DR4 precision, but not by multiplicity: the 250-500 pc shell (13,111 pairs) records sigma_sys(b) 0.0200 and sigma_tot 0.0365; the registered anchor rule applied post hoc reads 2.984 sigma canonical (0.02 sigma short) and 3.62-3.92 sigma alt
+  landing at 250 pc: needs sigma_b <= 0.00797 canonical / 0.01140 alt at the measured central value (0.00797 vs (b)=0.020's total 0.0515); with a Newton-valued sky, sigma_b <= 0.0538 / 0.0639, i.e. sigma_sys(b) <= 0.02526 / 0.04137, which (b)=0.020 would just meet
+  blocker: (b) is a rung spread whose maximum is the R_chance<0.001 rung (+0.0800 canonical / +0.0600 alt); a uniform companion correction cancels (A9); the differential part measured with the RUWE screen inside every rung RAISES (b) by +0.01000 / +0.01000 (A10); and even at (b)=0.020 the total sigma_b is 0.0515 canonical / 0.0526 alt, whose 3 sigma is 6.47x / 4.62x the offset of the measured central value from the anchor (A11)
+
+checks: 30/30 PASS; wrote qwen_4_push/AGENTS_2026_12_12/QW6_DR4_COMPANION/QW6_DR4_COMPANION_results.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

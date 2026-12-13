@@ -1,0 +1,81 @@
+{
+  "lane": "QW4_CHART_DENSITY",
+  "wave": "qwen_4_push 2026-12-11",
+  "question": "SLP1 named open step 2 (the unfixed-chart density from HIL1/BHS1, sympy-only in the record) and step 3 (baryon radial pressure, layer stress, gamma set to 0)",
+  "constants": {"kappa": "1/2 (FITTED, not derived)", "share_5_41": "FITTED", "Lstar": "FITTED", "footings": "never pooled; neither footing is used in this lane"},
+  "criteria_commit": "676b2f1324",
+  "task1": {
+    "word": "UNFIXED-CHART DENSITY PROVED (scope: local chart, C-infinity data, off the axis)",
+    "proved": [
+      "sq3: sqrt(-g) = N A R^2 sin(theta) from BHS1.A6.det4/Sg",
+      "cd_low, cd_Gam, cd_Ric: the record's lowered metric, all 64 Christoffels and the diagonal Ricci tensor equal their closed forms",
+      "Rs3: HIL1.RsG with N,A,R independent equals RsU (theta-free)",
+      "ident3: n a R^2 (RsU/2 - Lam) = gravU - fluxD for nonzero n, a, R (D1)",
+      "leh3: HIL1.LEH = sin(theta) (gravU - fluxD)/(2K), K != 0",
+      "chart_is_bulk: 2K (LEH + sqrt(-g) Ldark) = sin(theta) (SLP1.Dbulk - fluxD)",
+      "a_slot3: d(Dbulk)/da = N Erad (SLP1 L2 reused, D2)",
+      "elA_chart: d(Dbulk - fluxD)/da = N Erad - fluxDa",
+      "fluxDa_total: fluxDa = d/dr[-(R^2 N' + 2 N R R')/A^2], the divergence's A-slot piece is a total r-derivative",
+      "E1_weak: first-order radial residual = 2 r (Psi' - Phi') - Lam r^2 (SLP1 L4b reused, D2)"
+    ],
+    "planted_values_exact_rationals": {
+      "de_Sitter_r1_Lam9_4": {"RsU": 9, "gravU": "-5/2", "fluxD": "-19/4", "identity": "9/4"},
+      "flat_r2_Lam1": {"RsU": 0, "gravU": "-2", "fluxD": 2, "identity": -4},
+      "G1_r3_2_Lam1_2": {"RsU": "20276/30625", "gravU": "-21699/16000", "fluxD": "2337/4000", "identity": "-31047/16000"},
+      "gauge_fixed_isotropic_control_at_G1": "-2894/39375"
+    },
+    "sympy_control": {
+      "record_script": "astra_63_push/radial.py, rerun unmodified with python3 -I",
+      "record_script_exit": 0,
+      "lane_script": "cd_sympy_check.py",
+      "random_rational_jets": 300,
+      "worst_identity_residual": 0
+    }
+  },
+  "task2": {
+    "word": "SOURCES PARTIALLY RESTORED (scope: exact A-slot derivatives and the first-order radial equation)",
+    "proved": [
+      "dust_src: rho = c m, m = M/(A R^2) -> A slot identically 0 (the record's dust omission is exact)",
+      "baryon_src: conserved fluid -> A slot = n 2K R^2 (m rho' - rho) = 2K n R^2 p_b",
+      "layer_tang_A: tangential-only density -> A slot = n (-2K R^2 sigma); layer_tang_R: R slot = 4K n a R p_t",
+      "gamma_src: A slot = n (-2K R^2 gam (F(Pi) + a F'(Pi) dPi/da))",
+      "gamma_Aprime: dPi/dA' = -p/A^3 != 0, so the gamma term reintroduces A''",
+      "E1src_split: E1_with_sources = E1 + 2K r^2 p_b1 - 2 r^2 gam F'(0)(Phi'' + 2 Phi'/r)"
+    ],
+    "planted_values_exact_rationals": {
+      "Pi_at_planted_jet": "-103/140",
+      "dPi_da_at_planted_jet": "37/28",
+      "dPi_dA_prime_at_planted_jet": "-3/5",
+      "E1_zero_source_at_planted_jet": "-6/5",
+      "baryon_pressure_shift_pb1_7_4_K_1_r_1": "7/2",
+      "gamma_shift_gam_1_2_Fprime0_3_phi1_3_5_phid_-2_7_r_1": "-96/35"
+    }
+  },
+  "twins": {
+    "T1_gauge_fixed": "fails on content (goal False); control compiles and refutes the equality (-2894/39375 vs 20276/30625)",
+    "T2_source_dropped": "fails on content (goal False); control compiles (-96/35 shift)"
+  },
+  "build": {
+    "script": "build_chart_density.py",
+    "from_source": true,
+    "record_modules_compiled_from_source": 69,
+    "record_total_wall_s": 703,
+    "invocation1_log": "qw4cd_build_invocation1.out",
+    "run_of_record_log": "qw4cd_build.out (invocation 2, --keep, same folder)",
+    "lane_wall_s": [5, 19, 10, 8],
+    "record_build_folder_on_path": false,
+    "axioms": "propext, Classical.choice, Quot.sound only",
+    "theorems_audited": 84,
+    "non_standard": 0,
+    "sorry": 0,
+    "anchors": "69 record sources unchanged",
+    "peak_rss_gb": 5.86,
+    "twins_fail": "2/2",
+    "controls_compile": "2/2",
+    "result_line": "QW4_CHART_DENSITY BUILD OK"
+  },
+  "open_steps": ["O1 boundary step from density to equation (SLP1 step 1)", "O2 distributional shell layer", "O3 the P-domain link of Picf to BHS1.A6.Jet.Pi", "O4 coupled P-elimination with gam != 0", "O5 TPS1's two equations re-derived with a source", "O6 the R-slot equation", "O7 off-diagonal Ricci entries"],
+  "changes_no_gate_word": true,
+  "adopts_nothing": true,
+  "termination": "qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

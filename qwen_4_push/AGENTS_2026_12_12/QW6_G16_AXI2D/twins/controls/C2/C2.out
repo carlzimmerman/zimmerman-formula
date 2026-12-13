@@ -1,0 +1,17 @@
+============================================================================================================
+QW6_G16_AXI2D TWINS / CONTROLS  (each twin must be detected; each control must pass)
+============================================================================================================
+base M1 canonical: q_rho 0.6682; K_z 68.68 (1.04 errors); V_c(R0) 196.51 km/s; A* 1.190
+T1 flatten-to-1D: q_rho 0.9889; K_z 66.58 (0.08 errors); V_c 197.37; disc-quadrupole proxy 0.0129 (gate >= 0.5) => DETECTED
+   NOTE: the flattened twin PASSES the numerical G16 gates (q_rho 0.99, K_z 0.08 errors) — the frozen numbers
+   alone cannot reject it; it fails on the content check that the disc shape enters the source (DEPARTURES D15).
+   control (base M1): disc-quadrupole proxy 0.9238 => PASS
+T2 drop-the-carrier: q_rho 0.0762; its own carrier effect +0.0000 (gate >= 0.10) => DETECTED
+   control (base M1): carrier effect +0.5921 => PASS
+T3 swap-footings: run with a0(alt) 3.490529e+03 labelled canonical 2.888294e+03; A* 1.097 vs canonical 1.325 +- 0.035 => tag_bad True, A_bad True => DETECTED
+   control (base M1 canonical): tag ok, A* 1.190 within 2 sigma of 1.325 => PASS
+============================================================================================================
+TWINS SUMMARY
+============================================================================================================
+  twins detected: T1 True T2 True T3 True; controls pass: C1 True C2 True C3 True => ALL AS REQUIRED
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

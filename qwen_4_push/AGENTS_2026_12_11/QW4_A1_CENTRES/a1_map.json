@@ -1,0 +1,391 @@
+{
+ "checks": {
+  "C1": {
+   "classes_covered": [
+    "Lambda-floor",
+    "P-shape",
+    "aether",
+    "anisotropic",
+    "baryon",
+    "clock",
+    "data-arms",
+    "gamma",
+    "gated-core",
+    "keyed",
+    "mirror-clock",
+    "mu-length",
+    "multiplier",
+    "nonstatic",
+    "rule6",
+    "screen",
+    "second-scalar",
+    "stellar",
+    "transfer"
+   ],
+   "classes_missing": [],
+   "n_rows": 21,
+   "pass": true,
+   "problems": []
+  },
+  "M4": {
+   "flagged": [
+    [
+     "R10",
+     [
+      "gate_scale"
+     ]
+    ],
+    [
+     "R15",
+     [
+      "key_scale",
+      "key_shape"
+     ]
+    ],
+    [
+     "R16",
+     [
+      "vector_coupling"
+     ]
+    ],
+    [
+     "R17",
+     [
+      "scalar_mass",
+      "scalar_coupling"
+     ]
+    ],
+    [
+     "R20",
+     [
+      "W_shape"
+     ]
+    ]
+   ],
+   "note": "flagged rows are the ones whose mechanism needs a free coefficient or shape; they are NOT DERIVABLE by construction, which is the point of the check.",
+   "pass": true
+  },
+  "M5": {
+   "T1_control_passes": true,
+   "T1_keyed_row_caught": true,
+   "T2_control_passes": true,
+   "T2_free_coefficient_caught": true,
+   "T3": {
+    "monotone_key_passes": true,
+    "turning_point_fails": true
+   },
+   "pass": true
+  }
+ },
+ "criteria": [
+  "50ee7d60ea",
+  "68ce4d20cb"
+ ],
+ "lane": "QW4_A1_CENTRES",
+ "rows": [
+  {
+   "cite": "closure_2026_12_11/SRA1_static_reduction_from_action 1897c6f44e",
+   "derivable": true,
+   "id": "R1",
+   "key": "P-shape",
+   "klass": "P-sector profile p != p*",
+   "note": "P enters the density as a maximum (lmat_le_lmatstar / lmat_eq_iff). Every other radial profile in the admissible class lowers the dark density, so no p can raise the mass above the law.",
+   "origin": "P: the W(K|P|) and P.A slots",
+   "params": [],
+   "record_word": "PROVED (scope): the P part of the density is at most its Legendre value, equal only at p*",
+   "verdict": "REFUTED"
+  },
+  {
+   "cite": "qwen_4_push/AGENTS_2026_12_11/QW4_A1_CENTRES 68ce4d20cb + closure_2026_12_11/SRA1_static_reduction_from_action 1897c6f44e",
+   "derivable": true,
+   "id": "R2",
+   "key": "clock",
+   "klass": "clock sector (Q, n, A) including its velocity and stress",
+   "note": "Two legs. (i) In the static class the clock has no independent degree of freedom: Q = 1/N, n = N^-1 d_t, A_m = (0, N'/N, 0, 0) (SRA1 A3/A4). A \"clock velocity key\" is a key on the lapse gradient, i.e. on g_bar (STV1 blocked that route). (ii) The slot itself: rho_clock = mu^2(Q-1)^2/(2K) <= mu^2Phi^2/(2K) in a well, and this lane measures q_well = (R-1)rho_bar_b/rho_clock = 1.3e18 .. 2.7e23 at the three anchors (a1_numbers.out), needing mu = 2.3e11 .. 1.0e14 /Mpc, 1.2e9 .. 5.2e11 times MKV1's 198/Mpc benchmark and 6.0e14 .. 2.7e17 times 1.72 H0/c.",
+   "origin": "clock tau: the mu^2(Q-1)^2/(2K), n and A slots",
+   "params": [
+    "mu_198",
+    "K"
+   ],
+   "record_word": "no stand-alone source: Q = 1/N and A = d ln N are fixed by the lapse (PROVED, scope)",
+   "verdict": "REFUTED"
+  },
+  {
+   "cite": "closure_2026_12_11/SRA1_static_reduction_from_action 1897c6f44e",
+   "derivable": true,
+   "id": "R3",
+   "key": "multiplier",
+   "klass": "the multiplier lam",
+   "note": "A constraint multiplier is not a source: its own equation forces n.P = 0 and lam = 0 (E2, Elamj_static A7). No mass can be booked here.",
+   "origin": "lam: the lam n.P slot",
+   "params": [],
+   "record_word": "PROVED (scope): lam = 0 on shell and the slot vanishes under the constraint n.P = 0",
+   "verdict": "PROVED (scope)"
+  },
+  {
+   "cite": "closure_2026_12_11/SRA1_static_reduction_from_action 1897c6f44e + closure_2026_12_10/DRV1_derivation_spine d1ed594f3e",
+   "derivable": true,
+   "id": "R4",
+   "key": "gamma",
+   "klass": "gamma F(Pi) sector",
+   "note": "On the static branch the term is inert (F' = 0 forces Pi <= 0 and F = 0). The Pi > 0 branch would need gamma as a free coefficient, which P14 is the postulate against; M4 flags it. So a gamma-sector surplus is either zero or a fitted coefficient, never a derivation.",
+   "origin": "gam F(Pi): the polarization-current slot",
+   "params": [
+    "gamma_P14"
+   ],
+   "record_word": "with the record's F = max(Pi,0)^2/2, F' = F = 0 wherever Pi <= 0; P14 fixes gamma_L = 0",
+   "verdict": "STATEMENT FALSE"
+  },
+  {
+   "cite": "closure_2026_12_11/SLP1_radial_slip 5e1eaeef71 + closure_2026_12_11/TPS1_two_potential_static 1165c5e576",
+   "derivable": true,
+   "id": "R5",
+   "key": "anisotropic",
+   "klass": "anisotropic stress / the metric slip",
+   "note": "TPS1: slip = Lam r/2 + c/r^2 and the two equations give the one-potential equation; SLP1 fixes c = 0 at first order from the radial equation. A surplus through an anisotropic stress therefore needs the SECOND-order slip, which SLP1 names as its own open steps (lift the static A variation, add the baryon radial pressure, check the lensing half-sum). This is the one row of the map that is genuinely open.",
+   "origin": "the metric and P stress: the difference of the two potentials",
+   "params": [],
+   "record_word": "PROVED (scope) at first order: the radial equation fixes c = 0 (SLP1); second order OPEN",
+   "verdict": "OPEN"
+  },
+  {
+   "cite": "qwen_4_push/AGENTS_2026_12_11/QW4_A1_CENTRES 68ce4d20cb + closure_2026_12_11/MMR1_missing_mass_ratio 6e95a92327",
+   "derivable": true,
+   "id": "R6",
+   "key": "mu-length",
+   "klass": "the mu length: a two-length structure mu r",
+   "note": "mu r is strictly increasing in r inside one system for every mu > 0 (Lean: mu_r_monotone), so a monotone f(mu r) makes R monotone in r. The record has R falling outward in all three G13a terciles (1.16->0.60, 1.75->0.91, 2.27->1.56) and the inner band 2.47 above every MID value: no increasing key can do that (Lean: no_monotone_key). A decreasing key is excluded at matched values by MMR1 (same y_N, SPARC reads R<1, the clusters R>1). A non-monotone f is a fitted shape: M4. The ratio mu/a0 = 6.16e6 (canonical) / 5.10e6 (alt) is a constant and cannot vary between systems.",
+   "origin": "mu: the clock stiffness, the action's only length besides a0 and Lambda",
+   "params": [
+    "mu_198"
+   ],
+   "record_word": "this lane M2b + MMR1: R falls outward within every G13a tercile while mu r rises",
+   "verdict": "REFUTED"
+  },
+  {
+   "cite": "closure_2026_12_10/FXG13_g13a_fix 15b34ad998",
+   "derivable": true,
+   "id": "R7",
+   "key": "nonstatic",
+   "klass": "non-static: transient, carrier fluid, multi-stream Vlasov",
+   "note": "A4 collisionless multi-stream radial shells in the record's own history fall short; A5 confirms. Transient routes do not reach the +3.9 sigma gap.",
+   "origin": "time dependence of the same fields (T1, T2, dP)",
+   "params": [],
+   "record_word": "FALLS SHORT (free fall -0.07 / -0.03 against the needed +0.44 / +0.27)",
+   "verdict": "REFUTED"
+  },
+  {
+   "cite": "closure_2026_12_10/FDP1_field_depletion_cost 35a2a6c817",
+   "derivable": true,
+   "id": "R8",
+   "key": "transfer",
+   "klass": "charge transfer inward / free fall",
+   "note": "FDP1 A1: under linear response the cold is pushed outward relative to the baryons. The sign of the needed transfer is the one the action forbids.",
+   "origin": "the P.A slot and the carrier current",
+   "params": [],
+   "record_word": "FORBIDDEN: matter-frame charge gain is forbidden for any W; the Eulerian path is not decided by sign",
+   "verdict": "REFUTED"
+  },
+  {
+   "cite": "qwen_4_push/AGENTS_2026_12_11/QW4_CARRIER_BUILD 89f8dce588 + closure_2026_12_10/FDP1_field_depletion_cost 35a2a6c817",
+   "derivable": true,
+   "id": "R9",
+   "key": "clock",
+   "klass": "the held static carrier (positive, nonnegative, nondecreasing)",
+   "note": "K7 fails in all 30 cells (best residual 3.41e-5); the structural note gives C(0+) = -1 for a regular core with a point baryon, so a nonnegative carrier and the held equation are mutually exclusive.",
+   "origin": "the carried cold charge C",
+   "params": [],
+   "record_word": "REJECTED for dynamical admissibility: held residual 7.11e-2 against 1e-6, C(0+) = -1",
+   "verdict": "REFUTED"
+  },
+  {
+   "cite": "closure_2026_12_11/CCC1_core_concentrated_cold 97a08d0ad6",
+   "derivable": false,
+   "id": "R10",
+   "key": "gated-core",
+   "klass": "a gated core cold component",
+   "note": "Fails SLACS (Chabrier) and G-OUT-all; the gate scale and shape are free, so M4 flags it too.",
+   "origin": "none in (A): a gate function S(...) and its scale are added by hand",
+   "params": [
+    "gate_scale"
+   ],
+   "record_word": "NEW ASSUMPTION; FAILS on both footings",
+   "verdict": "REFUTED"
+  },
+  {
+   "cite": "closure_2026_12_11/SRA1_static_reduction_from_action 1897c6f44e",
+   "derivable": true,
+   "id": "R11",
+   "key": "Lambda-floor",
+   "klass": "a uniform density floor (the Lambda term)",
+   "note": "rho_Lambda/rho_bar_b = 0.84% at X-COP R500 and 9.4e-8 at SLACS R_E, so the floor supplies 76x and 9e6x less than the anchors need; and a uniform floor raises R where the baryons are thin, i.e. outward, while the record's R falls outward. Both size and sign are wrong.",
+   "origin": "Lambda in the Hilbert slot: the -Lambda/K density source",
+   "params": [
+    "Lambda"
+   ],
+   "record_word": "PROVED (scope): (A) carries the -Lambda/K source; its size is rho_Lambda = 6.0e-27 kg/m^3",
+   "verdict": "REFUTED"
+  },
+  {
+   "cite": "closure_2026_11_28/JCL1_joint_closure_statement 05e0721a71 + closure_2026_12_11/MMR1_missing_mass_ratio 6e95a92327",
+   "derivable": true,
+   "id": "R12",
+   "key": "rule6",
+   "klass": "rule 6 / the joint",
+   "note": "JCL1: rule 6 stays NOT DERIVED and is not derivable in the family. MMR1 adds that rule 6 places its charge out toward r_ta, the opposite of where the shortfall is.",
+   "origin": "the record's own cold-charge construction",
+   "params": [],
+   "record_word": "NOT CONSTRUCTIBLE in form B's action family (member sense)",
+   "verdict": "REFUTED"
+  },
+  {
+   "cite": "closure_2026_12_10/HCK1_held_clock_p18 3c9a137423",
+   "derivable": true,
+   "id": "R13",
+   "key": "mirror-clock",
+   "klass": "the mirror clock P18M",
+   "note": "States with Q < 1 exist around galaxies and in voids, so the completion is ill-posed where it is needed; the repair that exists (class J) is a new assumption with a fragile junction above eta = 1000.",
+   "origin": "the clock sector's mirror completion",
+   "params": [],
+   "record_word": "ill-posed wherever Q < 1; class F has NO REPAIR; class J is a new assumption",
+   "verdict": "REFUTED"
+  },
+  {
+   "cite": "closure_2026_12_10/LSM1_screen_length_mechanism ba0e2fa0fd + closure_2026_12_10/SKY1_screen_from_the_action 6bd557d02d",
+   "derivable": false,
+   "id": "R14",
+   "key": "screen",
+   "klass": "the screen L* as a mass scale",
+   "note": "No candidate fixes L* without breaking a gate or adding a fitted number; the screen's scale is not forced by the action.",
+   "origin": "none: L* is a fitted scale, not a field of (A)",
+   "params": [
+    "Lstar"
+   ],
+   "record_word": "NO MECHANISM / NO MECHANISM (canonical / alt); KEY IN THE ACTION / SCALE NOT FORCED",
+   "verdict": "REFUTED"
+  },
+  {
+   "cite": "closure_2026_12_11/STV1_velocity_keyed_stiffness f5c66c9c72 + closure_2026_12_10/OSP2_local_density_key_overlap 670292cbce + closure_2026_11_08/PJ1_potential_gated_jeans fed6098f3c",
+   "derivable": false,
+   "id": "R15",
+   "key": "keyed",
+   "klass": "a keyed stiffness of any kind (density, potential, velocity, time, expansion)",
+   "note": "Every key tried (local density, potential, clock velocity, clock time, expansion, expansion gradient, shell relaxation) either fails the forest cap or the wells, or is empty where it is needed. STV1 proves the velocity key cannot separate: the clock is held in wells.",
+   "origin": "none: mu -> mu_0 S(key) is added by hand",
+   "params": [
+    "key_scale",
+    "key_shape"
+   ],
+   "record_word": "CLOSED / about 25 one-stiffness lanes failed; Lean no_velocity_key",
+   "verdict": "REFUTED"
+  },
+  {
+   "cite": "qwen_4_push/instructions_from_claude/02_SETTLED_DO_NOT_REDO.md 2e87fa3096",
+   "derivable": false,
+   "id": "R16",
+   "key": "aether",
+   "klass": "an aether / vector field",
+   "note": "A new field with its own coupling; nothing in (A) fixes its strength or its mass, so it enters as a postulate (and M4 flags it).",
+   "origin": "none in (A)",
+   "params": [
+    "vector_coupling"
+   ],
+   "record_word": "a new postulate (settled list)",
+   "verdict": "NOT DERIVABLE"
+  },
+  {
+   "cite": "qwen_4_push/instructions_from_claude/02_SETTLED_DO_NOT_REDO.md 2e87fa3096",
+   "derivable": false,
+   "id": "R17",
+   "key": "second-scalar",
+   "klass": "a second scalar with its own scale",
+   "note": "The only escape that is not excluded by a record no-go, and it is not derivable: its scale and coupling would be free (M4). Named as the open step, not proposed as an answer.",
+   "origin": "none in (A)",
+   "params": [
+    "scalar_mass",
+    "scalar_coupling"
+   ],
+   "record_word": "a new postulate",
+   "verdict": "NOT DERIVABLE"
+  },
+  {
+   "cite": "closure_2026_12_10/FXG13_g13a_fix 15b34ad998",
+   "derivable": false,
+   "id": "R18",
+   "key": "data-arms",
+   "klass": "two-halo, miscentring, Sigma_crit, boost, m",
+   "note": "The data sit above the model, so every data-side correction widens the gap; the best within-record value is +3.944/+3.632 against the |Z|<=2 line.",
+   "origin": "data side, not (A)",
+   "params": [],
+   "record_word": "NO ASSUMPTION CHANGES THE WORD (both footings)",
+   "verdict": "REFUTED"
+  },
+  {
+   "cite": "closure_2026_12_11/SLX1_strong_lens_fdm 5ae71b2c0d + closure_2026_12_11/MMR1_missing_mass_ratio 6e95a92327",
+   "derivable": false,
+   "id": "R19",
+   "key": [
+    "baryon",
+    "stellar"
+   ],
+   "klass": "heavier stellar populations (the baryon normalisation)",
+   "note": "This is the one class that covers an anchor, and it covers only SLACS: inside R_E Salpeter stars bring R to 1.17/1.13 (still 17% high) and the f_DM comparison to 18/20% against 31%. It cannot move X-COP or G13a, where the baryons are gas.",
+   "origin": "the -rho_b Phi coupling, by hand; the stellar IMF is data side",
+   "params": [],
+   "record_word": "SLACS moves 1.86 -> 1.17 (Salpeter) and SLX1's f_DM match holds just; clusters are gas-dominated and do not move",
+   "verdict": "PARTIAL"
+  },
+  {
+   "cite": "closure_2026_12_10/NGX1_single_law_no_go da87d56bf2 + closure_2026_12_11/SRA1_static_reduction_from_action 1897c6f44e",
+   "derivable": true,
+   "id": "R20",
+   "key": "P-shape",
+   "klass": "the interpolation W itself",
+   "note": "The law g_obs^2 - g_bar^2 = a0 g_bar is one algebraic relation at every acceleration, so the interpolation is determined, not free. Changing it is a new law, and NGX1 finds no single acceleration law that fits SPARC, the binaries and the HUDs together.",
+   "origin": "W in the P slot",
+   "params": [
+    "W_shape"
+   ],
+   "record_word": "W is fixed by the adopted law at all accelerations; a different W is a different law",
+   "verdict": "NOT DERIVABLE"
+  },
+  {
+   "cite": "closure_2026_12_10/FXG13_g13a_fix 15b34ad998",
+   "derivable": true,
+   "id": "R21",
+   "key": "data-arms",
+   "klass": "environment / external field",
+   "note": "The record's own neighbour/external term lowers the model-data gap by 0.008; an external field makes an internal system MORE Newtonian, i.e. it lowers R, not raises it.",
+   "origin": "the field's outer boundary and neighbours (the record's own a1 arm)",
+   "params": [],
+   "record_word": "M3 moves by +0.008 in the record's own 2-halo arm (the wrong way)",
+   "verdict": "REFUTED"
+  }
+ ],
+ "verdict_counts": {
+  "NOT DERIVABLE": 3,
+  "OPEN": 1,
+  "PARTIAL": 1,
+  "PROVED (scope)": 1,
+  "REFUTED": 14,
+  "STATEMENT FALSE": 1
+ },
+ "vocab": [
+  "NOT DERIVABLE",
+  "NOT EVALUABLE",
+  "OPEN",
+  "PARTIAL",
+  "PROVED (scope)",
+  "PROVED MODULO",
+  "REFUTED",
+  "STATEMENT FALSE"
+ ],
+ "words": {
+  "EXHAUSTION_MAP_COMPLETE": true,
+  "open_rows": [
+   "R5"
+  ],
+  "rows_derivable": 14,
+  "rows_not_derivable": 7
+ }
+}

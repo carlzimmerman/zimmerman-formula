@@ -1,0 +1,11 @@
+# QW4_SYMCRIT_P. Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word.
+# Each twin must FAIL to compile: non-zero exit and an error inside the twin file (not an import error).
+twin W1_symcrit exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_SYMCRIT_P/twins/W1_symcrit.lean:19:2: error: linarith failed to find a contradiction
+twin W2_gauge_slice exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_SYMCRIT_P/twins/W2_gauge_slice.lean:15:112: error: unsolved goals
+twin W3_boundary_dropped exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_SYMCRIT_P/twins/W3_boundary_dropped.lean:17:68: error: unsolved goals
+# twins failing as required: 3/3
+# Each control (the twin with its mutation undone) must COMPILE: exit 0 and no error.
+control W1_control exit 0 -> COMPILES AS REQUIRED
+control W2_control exit 0 -> COMPILES AS REQUIRED
+control W3_control exit 0 -> COMPILES AS REQUIRED
+# controls compiling as required: 3/3

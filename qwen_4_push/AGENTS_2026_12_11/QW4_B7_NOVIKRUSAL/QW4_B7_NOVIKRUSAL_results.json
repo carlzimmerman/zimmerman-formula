@@ -1,0 +1,277 @@
+{
+ "lane": "QW4_B7_NOVIKRUSAL",
+ "task": "Claude B7 item 1: the Novikov/Kruskal extension through the bifurcation sphere; the PG clock cannot reach it (BHS1 A10)",
+ "criteria_commit": "427eb60aaa",
+ "scope": {
+  "Lambda": 0,
+  "M": "> 0",
+  "r": "> 0",
+  "covers": [
+   "r > 0",
+   "the black-hole horizon r = 2M",
+   "the bifurcation sphere U = V = 0"
+  ],
+  "does_not_cover": [
+   "r = 0 (the singularity: Omega M 0 = 0, curvature 48 M^2/r^6 diverges)",
+   "Lambda > 0 bifurcation spheres (OPEN)"
+  ],
+  "record_form": "ds^2 = -f dt^2 + dr^2/f + r^2 dOmega^2, f = 1 - 2M/r (BHS1H.A5.fS M 0, proved equal at QW4B7.fS_eq_record)"
+ },
+ "words": {
+  "extension": "EXTENSION PROVED (scope)",
+  "clock_regular": "CLOCK REGULAR ACROSS BIFURCATION PROVED (scope)",
+  "clock_stationary": "CLOCK REGULAR ACROSS BIFURCATION AND STATIONARY REFUTED",
+  "reading_A": "STATIONARY POINT OF THE ACTION WITH A REGULAR CLOCK PROVED (scope)",
+  "open": [
+   "OPEN (Lambda > 0 bifurcation spheres)",
+   "OPEN (Lean form of the manifold / implicit-function / Gaussian-normal steps)"
+  ]
+ },
+ "targets": {
+  "T1": {
+   "lean": [
+    "phi_hasDerivAt",
+    "phi_strictMonoOn",
+    "phi_inj"
+   ],
+   "status": "PROVED"
+  },
+  "T2": {
+   "lean": [
+    "Omega_pos",
+    "Omega_two_M",
+    "Omega_one_two"
+   ],
+   "status": "PROVED"
+  },
+  "T3": {
+   "lean": [
+    "Omega_mul_phi"
+   ],
+   "status": "PROVED"
+  },
+  "T4": {
+   "lean": [
+    "kruskal_metric"
+   ],
+   "status": "PROVED"
+  },
+  "T5": {
+   "lean": [
+    "hasDerivAt_Uk_t",
+    "hasDerivAt_Vk_t",
+    "hasDerivAt_Uk_r",
+    "hasDerivAt_Vk_r",
+    "Uk_mul_Vk",
+    "Uk_at_B",
+    "Vk_at_B"
+   ],
+   "status": "PROVED"
+  },
+  "T6": {
+   "lean": [
+    "kruskal_det",
+    "kruskal_det_ne_zero"
+   ],
+   "status": "PROVED"
+  },
+  "T7": {
+   "lean": [
+    "xiU",
+    "xiV",
+    "xi_zero"
+   ],
+   "status": "PROVED"
+  },
+  "T8": {
+   "lean": [
+    "xi_norm"
+   ],
+   "status": "PROVED"
+  },
+  "T9": {
+   "lean": [
+    "xiT",
+    "xiT_bifurcation",
+    "no_unit_rate_clock"
+   ],
+   "status": "PROVED"
+  },
+  "T10": {
+   "lean": [
+    "invariant_clock_gradient_zero"
+   ],
+   "status": "PROVED"
+  },
+  "T11": {
+   "lean": [
+    "TK",
+    "TK_partials",
+    "TK_timelike",
+    "TK_Q_at_B_ne_one"
+   ],
+   "status": "PROVED"
+  },
+  "T12": {
+   "lean": [
+    "eg_clock_term_ne_zero"
+   ],
+   "status": "PROVED"
+  },
+  "T13": {
+   "script": "novikov_verify.py Part 3",
+   "status": "PROVED (paper derivation; identities verified exactly by script)"
+  },
+  "T14": {
+   "script": "novikov_verify.py Part 4",
+   "status": "PROVED (paper + exact sample) for regularity, Q = 1, A = 0; non-stationarity by the exact sample"
+  },
+  "T15": {
+   "script": "paper",
+   "status": "PROVED (scope: P = 0, lambda = 0, Lambda = 0; paper-grade continuity)"
+  },
+  "T16": {
+   "script": "assembly",
+   "status": "Reading S REFUTED; Reading A PROVED with the Novikov clock and REFUTED with the record clock"
+  }
+ },
+ "numbers": {
+  "source_file": "novikov_verify.py -> novikov_verify.json (exact sympy arithmetic)",
+  "all_residuals": {
+   "tortoise_deriv_is_inv_f": true,
+   "null_residuals": [
+    "0",
+    "0",
+    "0"
+   ],
+   "UV_residual": "0",
+   "ratio_residual": "0",
+   "metric_identity_residuals": [
+    "0",
+    "0",
+    "0"
+   ],
+   "metric_identity_rational_residual": "0",
+   "Omega_phi_residual": "0",
+   "jacobian_residual": "0",
+   "xi_norm_residual": "0",
+   "Lxi_g_residual": "0",
+   "cycloid_geodesic_residual": "0",
+   "novikov_gtautau_residual": "0",
+   "novikov_gtauR_residual": "0",
+   "novikov_gRR_residual": "0",
+   "xiT_at_B": "0",
+   "invariant_clock_grad": [
+    "0",
+    "0"
+   ],
+   "Gamma_tautautau": "0",
+   "eg_term_at_Q1": "0"
+  },
+  "Ric_schwarzschild_4d": [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "metric_identity_samples_r_3M_4M_6M": {
+   "3": "0",
+   "4": "0",
+   "6": "0"
+  },
+  "Omega_2M_over_M2": "16*exp(-1)",
+  "Omega_2M_M1": 5.886071058743077,
+  "jacobian_at_2M_M1": 0.33978522855738064,
+  "phi_prime_at_2M_M1": 1.3591409142295225,
+  "TK_Q2_at_B_M1": 0.16989261427869032,
+  "TK_Q_at_B_M1": 0.41218031767503205,
+  "dr_dw_at_B": "-2*M*exp(-1)",
+  "dr_dw_at_B_M1": -0.7357588823428847,
+  "r_series_coeffs": [
+   "-2*M*exp(-1)",
+   "-2*M*exp(-2)",
+   "-3*M*exp(-3)",
+   "-16*M*exp(-4)/3",
+   "-125*M*exp(-5)/12",
+   "-108*M*exp(-6)/5",
+   "-16807*M*exp(-7)/360"
+  ],
+  "dgRR_dtau_sample_exact": "sqrt(2)*(8 + 3*pi)*(3*pi + 10)/64",
+  "dgRR_dtau_sample": 7.479254988185925,
+  "gRR_sample": 11.791312463287245,
+  "tau_linear_coeff_M1": -0.582910995399281,
+  "Lambda_sample_rh": [
+   2.027793946151302,
+   16.217354832407434
+  ],
+  "Lambda_sample_kappa": [
+   0.23643440669587026,
+   0.05025560562887781
+  ]
+ },
+ "thresholds": {
+  "exact_residuals_must_be_zero": true,
+  "dgRR_dtau_abs_gt_1e-6": true,
+  "verify_ok": true,
+  "residuals_not_zero": []
+ },
+ "lean": {
+  "record_modules_in_closure": 2,
+  "lane_modules": 1,
+  "axiom_audit": "35",
+  "standard_axioms_only": true,
+  "sorry_code_lines": 0,
+  "twins_failing": "3",
+  "controls_compiling": "3",
+  "anchors": "2",
+  "peak_child_rss_mib": 6074.2,
+  "build_ok": true,
+  "toolchain": "Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+  "mathlib_rev": "85e3a25e006c35636f0e53b0e9296caca2685bc0"
+ },
+ "twins": [
+  "twin TWIN_A_clock_continuous exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_B7_NOVIKRUSAL/twins/TWIN_A_clock_continuous.lean:18:2: error: Type mismatch",
+  "twin TWIN_B_atlas_through_origin exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_B7_NOVIKRUSAL/twins/TWIN_B_atlas_through_origin.lean:15:2: error: failed to prove positivity/nonnegativity/nonzeroness",
+  "twin TWIN_C_stationary_clock exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_B7_NOVIKRUSAL/twins/TWIN_C_stationary_clock.lean:17:2: error: Type mismatch",
+  "control CONTROL_A_clock_no_limit exit 0 -> COMPILES AS REQUIRED",
+  "control CONTROL_B_regular_at_horizon exit 0 -> COMPILES AS REQUIRED",
+  "control CONTROL_C_no_stationary_clock exit 0 -> COMPILES AS REQUIRED"
+ ],
+ "citations": {
+  "BHS1_A10": [
+   "BHS1H.A10.no_limit_Tp",
+   "BHS1H.A10.no_limit_Tm",
+   "BHS1H.A10.bifurcation_path",
+   "BHS1H.A10.kruskal_UV",
+   "BHS1H.A10.Tp_kruskal",
+   "BHS1H.A10.Tm_kruskal"
+  ],
+  "S18_INTEGRATED": [
+   "bifurcation_excluded_from_pg_scope (result dd358485a1)"
+  ],
+  "record_form": [
+   "BHS1H.A5.fS",
+   "BHS1H.A5.Q_one",
+   "BHS1H.A5.gcf",
+   "FEQ1.Eg",
+   "FEQ1.Etau",
+   "FEQ1.EP",
+   "FEQ1.Elam",
+   "FEQ1.MBg"
+  ]
+ },
+ "no_footing_used": "no a0 enters this lane; footings are not pooled because they are not used",
+ "termination_line": "qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

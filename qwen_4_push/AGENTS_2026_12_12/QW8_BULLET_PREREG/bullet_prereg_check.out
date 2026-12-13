@@ -1,0 +1,44 @@
+# QW8_BULLET_PREREG · checker run (bullet_prereg_check.py)
+
+## deliverable (must exit 0)
+  PASS  QW8_BULLET_PREREG_results.json  (20 verdict rows)
+exit=0
+
+## twins (each must exit non-zero)
+  FAIL  twins/T1_formB_marked_pass.json
+        - R4: bullet_main FORM_B clause 1 stored PASS but offset 127.8 vs sigma 41.0 / 22 recomputes FAIL
+exit=1
+  FAIL  twins/T2_condensate_sign_flipped.json
+        - R4: bullet_main CONDENSATE clause 1 stored PASS but offset -30.0 / a_c_max 240.0 recomputes FAIL
+exit=1
+  FAIL  twins/T3_footings_pooled.json
+        - R2: aperture key 'pooled|K1|BCG1' has a non-single footing
+        - R2: A2 key 'pooled|K1|BCG1' has a non-single footing
+        - R6: A2 pooled|K1|BCG1 ratio 5.7e-15 != M_tot/M_obs 5.714285714285714e-15
+exit=1
+  FAIL  twins/T4_uncarried_input.json
+        - R3: input plummer_model has no carrier
+exit=1
+  FAIL  twins/T5_amplitude_arithmetic.json
+        - R6: A1 BCG1 ratio 0.7774469228571429 != M_pred/M_obs 0.7697494285714286
+exit=1
+  FAIL  twins/T6_ac_max_overstated.json
+        - R7: a_c_max stored 480.0 but the largest passing a_c is 240.0
+exit=1
+  FAIL  twins/T7_threshold_softened.json
+        - R8: threshold z_gal_kpc = 50.0, frozen 22.0
+exit=1
+
+## controls (each must exit 0)
+  PASS  twins/controls/CTL1_baseline.json  (20 verdict rows)
+exit=0
+  PASS  twins/controls/CTL2_reordered_keys.json  (20 verdict rows)
+exit=0
+  PASS  twins/controls/CTL3_extra_legal_field.json  (20 verdict rows)
+exit=0
+  PASS  twins/controls/CTL4_extra_legal_row.json  (21 verdict rows)
+exit=0
+  PASS  twins/controls/CTL5_extra_legal_check.json  (20 verdict rows)
+exit=0
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

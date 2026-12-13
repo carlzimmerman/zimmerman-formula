@@ -1,0 +1,31 @@
+QW7_RAR_EXACT_REPLICATION -- independent grader over the committed QX8 parts (E-1, E-4, twins, controls).
+sample: 175 rotmods; U grid 0.30..1.20 step 0.01; U_b = 1.4 U_d; mask GB>0/GO>0/Vobs>0; W = 1/(eV/Vobs)^2; pooled weighted rms. a0 never pooled.
+[C0] part-file identity (canonical): 175/175 names match the sorted rotmods -> PASS
+[C0] part-file identity (alt): 175/175 names match the sorted rotmods -> PASS
+
+=== canonical (house a0 9.3603248250279747e-11; QX8 literal 9.360300e-11)
+[E-1] exact-field pooled weighted rms 0.05604648661757  (record 0.05604651300950)  |d| 2.64e-08 <= 1e-06 -> PASS; median U 0.58, masked rows 3389
+      reported-only a0-literal arm 0.05604651300950  |d| 6.94e-18 -> reproduces (the record printed its number with the 5-s.f. a0)
+[C1] newton arm 0.25282211036963  (record 0.25282211036963)  |d| 1.11e-16 -> PASS; median U 1.20
+[C2] law arm (house a0) 0.05408744787994  (record 0.05408747413646)  |d| 2.63e-08 -> PASS; a0-literal arm 0.05408747413646 |d| 1.39e-17
+[C4] law at a0 = 0 vs newton: 0.25282211036963 vs 0.25282211036963 |d| 0.00e+00 -> PASS
+[E-4] law arm vs QW7_RAR_EVIDENCE 0.0540879: 0.0540874  |d| 4.52e-07 <= 0.0001 -> PASS
+[T1] pure Newton (a0 term dropped): rms 0.252822 @ U 1.20  -> E-1 FAIL (bites); expected ~0.252822
+[T2] unweighted weighting: rms 0.143386 @ U 0.56  -> E-1 FAIL (bites); expected ~0.15
+[T3] bulge term zeroed: rms 0.162099 @ U 0.65  shift +0.106053 dex  -> E-1 FAIL (bites) (needs |shift| > 0.003)
+
+=== alt (house a0 1.1312035414413022e-10; QX8 literal 1.131200e-10)
+[E-1] exact-field pooled weighted rms 0.05582589999394  (record 0.05582588353469)  |d| 1.65e-08 <= 1e-06 -> PASS; median U 0.52, masked rows 3389
+      reported-only a0-literal arm 0.05582588353469  |d| 0.00e+00 -> reproduces (the record printed its number with the 5-s.f. a0)
+[C1] newton arm 0.25282211036963  (record 0.25282211036963)  |d| 1.11e-16 -> PASS; median U 1.20
+[C2] law arm (house a0) 0.05371798965550  (record 0.05371797229149)  |d| 1.74e-08 -> PASS; a0-literal arm 0.05371797229149 |d| 6.94e-18
+[C4] law at a0 = 0 vs newton: 0.25282211036963 vs 0.25282211036963 |d| 0.00e+00 -> PASS
+[E-4] law arm vs QW7_RAR_EVIDENCE 0.0537180: 0.0537180  |d| 1.03e-08 <= 0.0001 -> PASS
+[T1] pure Newton (a0 term dropped): rms 0.252822 @ U 1.20  -> E-1 FAIL (bites); expected ~0.252822
+[T2] unweighted weighting: rms 0.146375 @ U 0.50  -> E-1 FAIL (bites); expected ~0.15
+[T3] bulge term zeroed: rms 0.157097 @ U 0.57  shift +0.101272 dex  -> E-1 FAIL (bites) (needs |shift| > 0.003)
+
+checks: 10/10 PASS  E1_canonical=PASS E1_alt=PASS C0_names=PASS C1=PASS C2=PASS C4=PASS E4=PASS T1=PASS T2=PASS T3=PASS
+runtime 1.3 s; peak RSS 72.0 MB
+QW7_RAR_EXACT_REPLICATION grade COMPLETE: 10/10 checks PASS.
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

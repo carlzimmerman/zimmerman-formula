@@ -1,0 +1,149 @@
+QW4_LENSING_HALF -- symbolic part: the ray geometry, the half-sum Phi' + Lambda r/4, and the
+same-Lambda background subtraction, on the record's SRA1/TPS1 static spherical chart.
+
+Hypothesis set (printed with every number; frozen in FROZEN_CRITERIA.md H1-H9):
+  H1 chart   ds^2 = -N^2 dt^2 + B^2 (dr^2 + r^2 dOmega^2), r > 0, N,B smooth > 0; areal radius rB.
+  H2 weak    N = 1 + eps Phi, B = 1 - eps Psi, Lambda -> eps Lambda, first order in eps only.
+  H3 slip    Psi' - Phi' = Lambda r/2 + c/r^2 (TPS1 slip_value); c = 0 (SLP1 radial_fixes_c, scope).
+  H4 bg      the record's first-order Lambda-only solution Phi_bg = -Lambda r^2/6, Psi_bg = +Lambda r^2/12,
+             i.e. the eps-expansion of the exact isotropic de Sitter of H1's chart (checked in K1c).
+  H5 lensing thin lens, small angles, straight rays; localized excess; D_eff = D_l D_ls / D_s.
+  H6 kappa   psi_lens = 2 D_eff Int psi dl, alpha = grad psi_lens, kappa = (1/2) lap psi_lens.
+  H7 ESD     Sigma = Int (rho_l - rho_bg) dl, Sigma_bar = M_2D/(pi R^2), DeltaSigma = Sigma_bar - Sigma.
+
+K1a...K1d are the symbolic identities of the frozen criteria.  Nothing here is fitted; kappa = 1/2,
+5.41 and L* are not used.  No network.  Run: /usr/bin/python3 qw4_lensing_sym.py > qw4_lensing_sym.out
+
+====================================================================================================
+H1/H2: chart and weak order as frozen; H3 slip family Psi = Phi + sigma Lambda r^2 - c/r
+       (sigma = 1/4 reproduces TPS1's Psi' - Phi' = Lambda r/2; c = 0 is SLP1's scoped fixing)
+====================================================================================================
+
+[K1a] psi = (Phi+Psi)/2 = Lambda*r**2*sigma/2 - c/(2*r) + Phi(r)
+      psi' = Lambda*r*sigma + c/(2*r**2) + Derivative(Phi(r), r)
+      Phi' + sigma Lambda r + c/(2r^2) = Lambda*r*sigma + c/(2*r**2) + Derivative(Phi(r), r)
+      residual = 0
+PASS K1a_half_sum_derivative  {'residual': '0', 'target': 'exactly 0'}
+      at sigma = 1/4 (the record) and c = 0: psi' = Phi' + Lambda r/4 ; residual = 0
+      the Lambda-odd coefficient dpsi'/dLambda = sigma r = r/4 at sigma = 1/4  (K5a diagnostic)
+
+[K1b] the H4 background in the record's first-order equations (scheme A: a0 fixed, the law term is O(eps^2),
+      which is RADIAL.md's own counting for E1: 'The last bracket contributes O(eps^2)').
+      E1 = 2r(Psi'-Phi') - Lambda r^2 = 0
+      N-equation residual (rho = 0, mu = 0): (r^2 Phi')' - r^2(-Lambda) = 0
+PASS K1b_background_E1  {'residual': '0', 'target': 'exactly 0'}
+PASS K1b_background_N  {'residual': '0', 'target': 'exactly 0'}
+      identity (checked): (r^2(-Psi'))' + r^2(Lambda/2 + K rho - mu^2 Phi) = -[(r^2 Phi')' - r^2(K rho - Lambda - mu^2 Phi)] : True
+      => at first order lap Phi = K rho - Lambda - mu^2 Phi, independent of sigma and c.
+      The difference of two solutions with the SAME Lambda obeys
+         lap(delta Phi) = K delta rho - mu^2 delta Phi        (Lambda cancels identically).
+
+[K1c] exact isotropic de Sitter of H1's chart: N = (1-Lam r^2/12)/(1+Lam r^2/12), B = 1/(1+Lam r^2/12)
+      r/Lambda^-1/2 = 0.3  EB = -1.616974e-17   |residual|/(r^2 Lambda/K) = 1.797e-16
+      r/Lambda^-1/2 = 0.3  EN =  5.181394e-20   |residual|/(r^2 Lambda/K) = 5.757e-19
+      r/Lambda^-1/2 = 1.0  EB =  1.030088e-16   |residual|/(r^2 Lambda/K) = 1.030e-16
+      r/Lambda^-1/2 = 1.0  EN =  1.649132e-16   |residual|/(r^2 Lambda/K) = 1.649e-16
+      r/Lambda^-1/2 = 2.0  EB =  1.755417e-16   |residual|/(r^2 Lambda/K) = 4.389e-17
+      r/Lambda^-1/2 = 2.0  EN =  2.047986e-16   |residual|/(r^2 Lambda/K) = 5.120e-17
+      r/Lambda^-1/2 = 5.0  EB =  2.607601e-16   |residual|/(r^2 Lambda/K) = 1.043e-17
+      r/Lambda^-1/2 = 5.0  EN = -4.228543e-17   |residual|/(r^2 Lambda/K) = 1.691e-18
+PASS K1c_exact_dS_solves_exact_EL  {'worst_relative_residual': 1.7966374473999358e-16, 'threshold': 1e-12}
+      eps-expansion: N = Lambda**2*epsilon**2*r**4/72 - Lambda*epsilon*r**2/6 + 1   => Phi_bg = -Lambda r^2/6
+                     B = Lambda**2*epsilon**2*r**4/144 - Lambda*epsilon*r**2/12 + 1   => Psi_bg = +Lambda r^2/12
+
+[K1d] the 3-D and 2-D Laplacians of the slip piece Lambda r^2/8 are different constants:
+      lap(Lambda r^2/8) = 3*Lambda/4  ;  lap_perp(Lambda r^2/8) = Lambda/2
+PASS K1d_two_lambda_constants  {'lap3': '3*Lambda/4', 'lap_perp': 'Lambda/2', 'target': '3/4 and 1/2 exactly'}
+
+====================================================================================================
+[ray geometry] null condition in the chart, Fermat, deflection, convergence
+====================================================================================================
+      A null curve of ds^2 = -N^2 dt^2 + B^2 dx^2 has dt = (B/N)|dx|, so the effective
+      refractive index is n = B/N = (1-eps Psi)/(1+eps Phi) = 1 - eps(Phi+Psi) + O(eps^2) = 1 - 2 eps psi.
+      Fermat: alpha_hat = Int grad_perp (n-1) dl = -2 Int grad_perp psi dl.
+      (The sign is fixed by the point-mass check below: the ray bends toward the mass.)
+      point mass psi = -GM/r:  Int_{-inf}^{inf} grad_perp psi dz = (2) GM/R  (magnitude of one factor)
+      => alpha_hat = -2 * (2 GM/R) = -4GM/R, i.e. toward the mass; the reduced deflection is
+         alpha = (D_ls/D_s) * 4GM/R = 4GM D_eff/R  (K2a).
+
+      lens equation beta = theta - alpha,  alpha = grad_theta psi_lens,  psi_lens = 2 D_eff Int psi dl.
+      kappa = (1/2) lap_theta psi_lens = D_eff Int lap_perp psi dl            (definition; exact).
+      For f(r): lap_perp f = lap f - d^2 f/dz^2.  The second term integrates to the boundary value
+      [d f/dz] at the two ends of the ray; it vanishes for a LOCALIZED f and does NOT vanish for the
+      non-local Lambda piece (printed below).
+      check lap f - f'' =  2*Derivative(f1(r), r)/r   (= (2/r) f', so lap_perp f = (2/r) f' - f''_z; identity used below)
+      Int d^2/dz^2 (1/r) dz over the whole line = 0  (so the boundary term of 1/r vanishes)
+      for the Lambda piece: Int lap_perp (Lambda r^2/8) dz over [-L/2,L/2] = L*Lambda/2
+      whereas Int lap (Lambda r^2/8) dz = (3 Lambda/4) L ; the difference is exactly the boundary term
+      [d psi/dz]_{-L/2}^{L/2} = Lambda L/4 (since d psi/dz = Lambda z/4).  So the absolute
+      background kappa is boundary/convention dependent; only the contrast is well defined.
+
+====================================================================================================
+[c piece] psi = Phi + Lambda r^2/8 - c/(2r): the c term is exactly (c/(2GM)) times the point-mass
+          potential -GM/r, so by linearity it is a POINT lensing mass c/(2G) (used in MUTATE M4).
+          psi_c / psi_point = c/(2*GM)  => M_c = c/(2G) at GM = 1
+PASS C_c_is_point_mass  {'ratio': 'c/(2*GM)', 'note': 'a 1/r slip piece is a point lensing mass c/(2G)'}
+
+[dS] exact isotropic de Sitter of H1's chart: R_mu_nu = (R/4) g_mu_nu, so R_mu_nu k^mu k^nu = 0
+          R = 4*Lambda
+          max |R_mu_nu - (R/4) g_mu_nu| = 0
+PASS C_dS_Einstein_space  {'note': 'Einstein space => zero Ricci focusing for null k'}
+
+====================================================================================================
+[ESD] DeltaSigma = Sigma_bar - Sigma, and the uniform piece
+====================================================================================================
+      uniform Sigma = Sigma_0:  Sigma_bar(<R) = (2/R^2) Int_0^R R' Sigma_0 dR' = Sigma_0  => DeltaSigma = 0
+PASS S_uniform_ESD_zero  {'residual': '0', 'target': 'exactly 0'}
+      => any R-independent Sigma (the Lambda piece is one, K1d/lap_perp = const) has DeltaSigma = 0 identically;
+         the shear gamma_t = DeltaSigma/Sigma_crit is blind to it.  kappa is not: kappa = Sigma/Sigma_crit.
+
+====================================================================================================
+[cancellation] the same-Lambda contrast, exactly
+====================================================================================================
+      psi_lens - psi_bg = (Phi_l - Phi_bg) + sigma Lambda r^2/2 - sigma Lambda r^2/2 - c/(2r)
+                        = Lambda*r**2*sigma/2 + Lambda*r**2/24 - c/(2*r) + Phi_l(r)   at c = 0 and Phi_l - Phi_bg = delta Phi
+      with Phi_l = Phi_bg + dPhi and c = 0:  psi_exc = dPhi(r)
+      residual psi_exc - dPhi = 0
+PASS C_psi_exc  {'residual': '0', 'note': 'the whole Lambda piece cancels in the contrast, for every sigma'}
+      psi_exc' = dPhi'   (the Lambda r/4 term is NOT in the contrast derivative)
+      kappa_exc = D_eff Int lap_perp dPhi dl = 4 pi G D_eff Sigma_exc  (boundary term of the localized dPhi is 0)
+      residual psi_exc' - dPhi' = 0
+PASS C_kappa_exc  {'residual': '0', 'note': 'kappa_exc carries no Lambda piece at first order'}
+
+====================================================================================================
+[statements] what cancels and what does not (first order in eps, H1-H7)
+====================================================================================================
+CANCELS (identically, in the contrast lens minus same-Lambda background):
+  (1) the slip itself: Psi - Phi = Lambda r^2/4 is the same on both sides, so delta(Psi-Phi) = 0;
+  (2) the half-sum's Lambda piece: sigma Lambda r^2/2 in psi and sigma Lambda r in psi', so the
+      contrast derivative is delta Phi' alone (K1a / C_psi_exc);
+  (3) the convergence offset: kappa_Lambda = -Lambda L/6 (background value) cancels against its own
+      background value; the exact de Sitter has zero Ricci focusing anyway (diagnostic in K3);
+  (4) the uniform surface density it would project: a constant Sigma has DeltaSigma = 0 identically
+      (S_uniform_ESD_zero), so the ESD/shear is blind to it with or without an explicit subtraction;
+  (5) the c/r^2 slip piece, provided the SAME c is used on both sides (K8 control).
+DOES NOT CANCEL:
+  (a) the c/r^2 slip when c is unfitted or differs between lens and background: it adds a point
+      surface density c/(2G) delta^2, i.e. an undetermined lensing mass (K8; SLP1 fixes c = 0, scoped);
+  (b) the O(eps^2) backreaction of Lambda on the lens's own phantom: the law equation carries -Lambda,
+      so the lens's phantom is truncated at r_Lambda = (3GM/Lambda)^(1/3) (K9, reported, OPEN);
+  (c) the areal-radius conversion R_areal = rB at finite aperture: it is O(eps) and the Lambda part of
+      it is common-mode, but it must be applied identically on both sides (OPEN step, not computed);
+  (d) a mismatched Lambda (different on the two sides): the residual is -Lambda L/3 in kappa (K5b).
+
+====================================================================================================
+SUMMARY (symbolic part)
+  K1a_half_sum_derivative      PASS
+  K1b_background_E1            PASS
+  K1b_background_N             PASS
+  K1c_exact_dS_solves_exact_EL PASS
+  K1d_two_lambda_constants     PASS
+  C_c_is_point_mass            PASS
+  C_dS_Einstein_space          PASS
+  S_uniform_ESD_zero           PASS
+  C_psi_exc                    PASS
+  C_kappa_exc                  PASS
+  10/10 symbolic checks PASS
+wrote qw4_lensing_sym.json
+
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

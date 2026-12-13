@@ -1,0 +1,62 @@
+QW9_G13A_SHEAR_READING: the registered G13a label (FROZEN_CRITERIA.md section 6)
+Z = (meas - pred)/s per h cell; PASSES iff |Z| <= 2 in BOTH h cells at f* 0.034.
+kappa = 1/2, 5.41 and L* FITTED; footings read side by side, never pooled.
+
+K0  ZN4's canonical G-OUT-M3 cells recomputed from meas/pred/s (bar 1e-09):
+    h0672 meas 1.559642334577 pred 1.040287151458 s 0.117817472616 -> Z +4.408133798721 (stored +4.408133798721, |d| 0.0e+00)
+    h0686 meas 1.517747584497 pred 1.021575178972 s 0.121799532499 -> Z +4.073680705868 (stored +4.073680705868, |d| 0.0e+00)
+    K0 PASS
+K1  KiDS-Legacy cells recomputed from meas/pred/s (bar 1e-09):
+    canonical h0672 Z +3.663211196404 (stored +3.663211196404, |d| 0.0e+00)  h0686 Z +3.378845493836 (stored +3.378845493836, |d| 0.0e+00)
+    alt       h0672 Z +3.662232022418 (stored +3.662232022418, |d| 0.0e+00)  h0686 Z +3.377605662396 (stored +3.377605662396, |d| 0.0e+00)
+    K1 PASS
+
+--- the label on the record's grader-compatible inputs, f* 0.034 ---
+KIDS1000_ZN4:
+  canonical h0672 Z  +4.408134   h0686 Z  +4.073681   ->  FAILS
+  alt       h0672 Z  +4.407494   h0686 Z  +4.069612   ->  FAILS
+  smallest |Z| over the four cells: 4.069612 (the line is 2)
+LEGACY_KLC1:
+  canonical h0672 Z  +3.663211   h0686 Z  +3.378845   ->  FAILS
+  alt       h0672 Z  +3.662232   h0686 Z  +3.377606   ->  FAILS
+  smallest |Z| over the four cells: 3.377606 (the line is 2)
+
+--- KLC1's six frozen variants (stored Z; printed beside, never used to read the word) ---
+  F0615    canonical h0672 Z  +3.377053 h0686 Z  +3.160829 -> FAILS
+  F0615    alt       h0672 Z  +3.376150 h0686 Z  +3.159669 -> FAILS
+  LEAK0    canonical h0672 Z  +3.657659 h0686 Z  +3.374361 -> FAILS
+  LEAK0    alt       h0672 Z  +3.656681 h0686 Z  +3.373123 -> FAILS
+  MHI      canonical h0672 Z  +3.480059 h0686 Z  +3.239286 -> FAILS
+  MHI      alt       h0672 Z  +3.479129 h0686 Z  +3.238098 -> FAILS
+  MLO      canonical h0672 Z  +3.846364 h0686 Z  +3.518405 -> FAILS
+  MLO      alt       h0672 Z  +3.845336 h0686 Z  +3.517114 -> FAILS
+  PZ03     canonical h0672 Z  +3.210599 h0686 Z  +3.002380 -> FAILS
+  PZ03     alt       h0672 Z  +3.209485 h0686 Z  +3.001687 -> FAILS
+  RANDOFF  canonical h0672 Z  +3.925993 h0686 Z  +3.520020 -> FAILS
+  RANDOFF  alt       h0672 Z  +3.924943 h0686 Z  +3.518728 -> FAILS
+  FRAGILE: no variant flips the Legacy word
+
+--- the independent measurements, in their OWN statistic (information only) ---
+  HSC-ESH1 canonical f* 0.034: level L +0.239236 +- 0.027826 (Z +8.598) / +0.251875 +- 0.027826 (Z +9.052)
+  HSC-ESH1 canonical            shape A +0.027862 +- 0.034479 (Z +0.808) / +0.027284 +- 0.034479 (Z +0.791)
+  HSC-ESH1 footing note: one cell set serves both footings; ESH1 check 'footing_alt_vs_canonical_maxrel' = 0.0 in esh1_results.json
+  HSC-ESH1 label by the SAME |Z| <= 2 rule, its own cells: level FAILS; shape PASSES
+  OCS1R Planck  Z_out over the four cells: 0.034|0.672 -1.917  0.034|0.686 -1.975  0.0615|0.672 -2.174  0.0615|0.686 -2.237
+  OCS1R ACT     Z_out over the four cells: 0.034|0.672 +5.069  0.034|0.686 +4.160  0.0615|0.672 +4.740  0.0615|0.686 +3.908
+  (neither is a G-OUT-M3 Z: different samples/bands, diagonal errors — information only)
+
+--- the absence algebra (FROZEN_CRITERIA section 7), grader band units ---
+  KIDS1000_ZN4  canonical h0672: A* = 1.275922 (r* 1.226510 vs r 1.499242, 18.19% below); s* = 0.259678 (2.204x today's s); shortfall 2.408 sigma
+  KIDS1000_ZN4  canonical h0686: A* = 1.265174 (r* 1.238454 vs r 1.485693, 16.64% below); s* = 0.248086 (2.037x today's s); shortfall 2.074 sigma
+  KIDS1000_ZN4  alt       no meas/pred/s stored for this cell set; algebra not printed
+  LEGACY_KLC1   canonical h0672: A* = 1.266446 (r* 1.220603 vs r 1.404058, 13.07% below); s* = 0.209617 (1.832x today's s); shortfall 1.663 sigma
+  LEGACY_KLC1   canonical h0686: A* = 1.314402 (r* 1.289512 vs r 1.489108, 13.40% below); s* = 0.249274 (1.689x today's s); shortfall 1.379 sigma
+  LEGACY_KLC1   alt       h0672: A* = 1.161107 (r* 1.220662 vs r 1.404058, 13.06% below); s* = 0.192172 (1.831x today's s); shortfall 1.662 sigma
+  LEGACY_KLC1   alt       h0686: A* = 1.204993 (r* 1.289618 vs r 1.489108, 13.40% below); s* = 0.228506 (1.689x today's s); shortfall 1.378 sigma
+--- the same algebra on the independent level, its own units ---
+  HSC-ESH1 level h0672: L +0.239236 +- 0.027826; L*(2 sigma) = 0.055652; s*(2 sigma) = 0.119618 (4.299x its error); shortfall 6.598 sigma
+  HSC-ESH1 level h0686: L +0.251875 +- 0.027826; L*(2 sigma) = 0.055652; s*(2 sigma) = 0.125937 (4.526x its error); shortfall 7.052 sigma
+
+Reading: no grader-compatible input reads PASSES; the two that exist read FAILS at
+3.38-4.41 sigma on both footings. The independent HSC reading is FAILS on its level and
+PASSES on its shape, in its own statistic; it cannot be poured into the grader (A1/A3/A4).

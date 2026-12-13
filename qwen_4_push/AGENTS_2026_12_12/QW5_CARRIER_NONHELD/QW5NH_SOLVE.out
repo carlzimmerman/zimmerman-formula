@@ -1,0 +1,78 @@
+====================================================================================================
+QW5_CARRIER_NONHELD  A1 the origin lemma (F-origin)
+====================================================================================================
+The record charge has Q = Mph(u) = sqrt(1/4+u^2)-1/2 = u^2 - u^4 + 2u^6 - 5u^8 + ... so q2 = 1 exactly.
+With C = c2 u^2 + c3 u^3 + c4 u^4 + ... and p = (Q-C)/u^2, the equation
+    C'' - 2 C'/u = -eta^2 (Q-C)/(1-|p|)
+order u^0 coefficient                    : -2*c2   => c2 = 0 (|p| < 1 needs c2 = 0; c2 < 0 gives |p| > 1)
+order u^1 coefficient                    : 0   => c3 = q3
+order u^2 coefficient                    : (4*c4*q2 - 4*c4 - eta**2*q2)/(q2 - 1)
+    c4 = eta**2*q2/(4*(q2 - 1))    (for 0 < q2 < 1: c4 = -eta^2 q2/(4(1-q2)) < 0)
+    literal check with q2 = 4/5, q3 = 0 : -eta**2
+    so for every 0 < q2 < 1 the carrier density rho = C_u/(4 pi u^2) = c4 u/pi + O(u^2) is NEGATIVE
+    in a neighbourhood of the origin, for every eta > 0 and every q3.
+For q2 = 1 (the record cusp) 1-p = -(q4-c4)u^2 + O(u^3), so the right-hand side of the equation tends to
+    eta^2 * lim (Q-C)/(1-p) = q2/(c4 - q4)    (finite, nonzero) while C''-2C'/u -> 0: no C^2 solution.
+    the order u^0 balance is 0 = eta^2/(q4-c4), impossible for every finite c4 => no regular member at all.
+A1 VERDICT: (F-origin) is EMPTY for the record charge. q2 = 1 admits no C^2 solution; every softened
+    cusp 0 < q2 < 1 has rho < 0 near the origin.  Positivity on (0, x_ta] fails for every member.
+
+numeric witness of the q2 = 1 obstruction (canonical c node, benchmark eta; C(0)=C'(0)=0 start at u0):
+    at a start u0 with C = C' = 0 the right-hand side -eta^2 (Q-C)/(1-|p|) is finite (-eta^2), while
+    C''-2C'/u = 0 at that point: the order u^0 balance 0 = eta^2/(q4-c4) has no solution.  Printed:
+    u0=1e-04  p = 0.999999994  1-|p| = 6.077e-09  RHS = -5.403033   C''-2C'/u at C=0 : 0.000000
+    u0=1e-03  p = 0.999999000  1-|p| = 1.000e-06  RHS = -3.283477   C''-2C'/u at C=0 : 0.000000
+    u0=1e-02  p = 0.999900020  1-|p| = 9.998e-05  RHS = -3.284006   C''-2C'/u at C=0 : 0.000000
+    for a softened cusp 0 < q2 < 1 the same balance gives c4 = -eta^2 q2/(4(1-q2)) < 0 (canonical eta):
+      q2=0.2 -> c4 = -0.205230  => rho = c4 u/pi + O(u^2) < 0 near the origin
+      q2=0.5 -> c4 = -0.820919  => rho = c4 u/pi + O(u^2) < 0 near the origin
+      q2=0.8 -> c4 = -3.283678  => rho = c4 u/pi + O(u^2) < 0 near the origin
+
+====================================================================================================
+QW5_CARRIER_NONHELD  A2-A5, A7 the record-annulus member (F-annulus), six cells, footings separate
+====================================================================================================
+c|canonical  eta=1.812092 b=203.18  C(0.8x)=+113.069459 C(x)=+118.899446 ratio=0.9510  Cmax=118.9249 at 1.006x  C(3.5x)=-3.90e-18
+             rho_min(u1,x]=+5.932e-07 (floor -1e-15)  rho_min_field=-5.603e-05  x_z=112.824 (1.006x)  p in [-0.00005,+0.07943]
+             certificate(node x): q096=117.954969 T-1-q=1.016854 |p(x)|=5.77e-06 f_cert=0.999397 (measured f_x=0.99940) premises q_le_120=True T_ge_119=True gap_le_1p04=True x_ge_112=True b_ge_200=True p_abs_lt_1=True
+             |a_c|/a0 med=2.074e-02 max=7.894e-02  f(0.8x)=0.99670 f(x)=0.99940 f(3.5x)=0.01615  A2=PASS A3=PASS A4=PASS A5=PASS A7=NON-HELD => PASS
+m|canonical  eta=1.812092 b=203.18  C(0.8x)=+113.123930 C(x)=+118.900061 ratio=0.9514  Cmax=118.9251 at 1.006x  C(3.5x)=-6.70e-18
+             rho_min(u1,x]=+5.862e-07 (floor -1e-15)  rho_min_field=-5.603e-05  x_z=112.824 (1.006x)  p in [-0.00005,+0.08189]
+             certificate(node x): q096=117.965002 T-1-q=1.006825 |p(x)|=5.72e-06 f_cert=0.999402 (measured f_x=0.99940) premises q_le_120=True T_ge_119=True gap_le_1p04=True x_ge_112=True b_ge_200=True p_abs_lt_1=True
+             |a_c|/a0 med=2.077e-02 max=8.061e-02  f(0.8x)=0.99670 f(x)=0.99940 f(3.5x)=0.01615  A2=PASS A3=PASS A4=PASS A5=PASS A7=NON-HELD => PASS
+p|canonical  eta=1.812092 b=203.18  C(0.8x)=+113.012086 C(x)=+118.898799 ratio=0.9505  Cmax=118.9247 at 1.006x  C(3.5x)=-6.70e-18
+             rho_min(u1,x]=+6.007e-07 (floor -1e-15)  rho_min_field=-5.603e-05  x_z=112.824 (1.006x)  p in [-0.00005,+0.07684]
+             certificate(node x): q096=117.944402 T-1-q=1.027417 |p(x)|=5.82e-06 f_cert=0.999391 (measured f_x=0.99939) premises q_le_120=True T_ge_119=True gap_le_1p04=True x_ge_112=True b_ge_200=True p_abs_lt_1=True
+             |a_c|/a0 med=2.070e-02 max=7.720e-02  f(0.8x)=0.99669 f(x)=0.99939 f(3.5x)=0.01615  A2=PASS A3=PASS A4=PASS A5=PASS A7=NON-HELD => PASS
+c|alt        eta=1.648373 b=203.20  C(0.8x)=+113.189555 C(x)=+118.933882 ratio=0.9517  Cmax=118.9586 at 1.006x  C(3.5x)=+2.38e-18
+             rho_min(u1,x]=+4.380e-07 (floor -1e-15)  rho_min_field=-4.217e-05  x_z=124.041 (1.006x)  p in [-0.00004,+0.06903]
+             certificate(node x): q096=118.004394 T-1-q=1.000889 |p(x)|=4.71e-06 f_cert=0.999405 (measured f_x=0.99940) premises q_le_120=True T_ge_119=True gap_le_1p04=True x_ge_112=True b_ge_200=True p_abs_lt_1=True
+             |a_c|/a0 med=1.721e-02 max=6.756e-02  f(0.8x)=0.99670 f(x)=0.99940 f(3.5x)=0.01621  A2=PASS A3=PASS A4=PASS A5=PASS A7=NON-HELD => PASS
+m|alt        eta=1.648373 b=203.20  C(0.8x)=+113.228985 C(x)=+118.934327 ratio=0.9520  Cmax=118.9588 at 1.006x  C(3.5x)=+2.38e-18
+             rho_min(u1,x]=+4.341e-07 (floor -1e-15)  rho_min_field=-4.217e-05  x_z=124.021 (1.006x)  p in [-0.00004,+0.07050]
+             certificate(node x): q096=118.011656 T-1-q=0.993629 |p(x)|=4.68e-06 f_cert=0.999409 (measured f_x=0.99941) premises q_le_120=True T_ge_119=True gap_le_1p04=True x_ge_112=True b_ge_200=True p_abs_lt_1=True
+             |a_c|/a0 med=1.723e-02 max=6.856e-02  f(0.8x)=0.99670 f(x)=0.99941 f(3.5x)=0.01621  A2=PASS A3=PASS A4=PASS A5=PASS A7=NON-HELD => PASS
+p|alt        eta=1.648373 b=203.20  C(0.8x)=+113.150814 C(x)=+118.933445 ratio=0.9514  Cmax=118.9585 at 1.006x  C(3.5x)=+2.38e-18
+             rho_min(u1,x]=+4.417e-07 (floor -1e-15)  rho_min_field=-4.217e-05  x_z=124.041 (1.006x)  p in [-0.00004,+0.06758]
+             certificate(node x): q096=117.997258 T-1-q=1.008022 |p(x)|=4.74e-06 f_cert=0.999401 (measured f_x=0.99940) premises q_le_120=True T_ge_119=True gap_le_1p04=True x_ge_112=True b_ge_200=True p_abs_lt_1=True
+             |a_c|/a0 med=1.719e-02 max=6.657e-02  f(0.8x)=0.99670 f(x)=0.99940 f(3.5x)=0.01621  A2=PASS A3=PASS A4=PASS A5=PASS A7=NON-HELD => PASS
+
+A2 (two-radius nondecreasing-carrier test, applied FIRST): the ratio C(0.8x)/C(x) is printed above;
+    the held window [64/125, 1] is a consequence of the held (E6) monotonicity and is NOT a non-held criterion.
+    c|canonical  ratio 0.950967 ; held window [0.512, 1] diagnostic -> INSIDE ; nondecreasing -> PASS
+    m|canonical  ratio 0.951420 ; held window [0.512, 1] diagnostic -> INSIDE ; nondecreasing -> PASS
+    p|canonical  ratio 0.950490 ; held window [0.512, 1] diagnostic -> INSIDE ; nondecreasing -> PASS
+    c|alt        ratio 0.951702 ; held window [0.512, 1] diagnostic -> INSIDE ; nondecreasing -> PASS
+    m|alt        ratio 0.952029 ; held window [0.512, 1] diagnostic -> INSIDE ; nondecreasing -> PASS
+    p|alt        ratio 0.951379 ; held window [0.512, 1] diagnostic -> INSIDE ; nondecreasing -> PASS
+
+robustness (canonical c): four meshes and initial guesses
+    n0=600   y0=(0.0001, 1e-06)  C(0.8x)=113.069459 C(x)=118.899446 Cmax=118.924885 resid=1.00e-10 nodes=25989
+    n0=1500  y0=(0.001, 0.0001)  C(0.8x)=113.069459 C(x)=118.899446 Cmax=118.924885 resid=1.00e-10 nodes=27263
+    n0=3000  y0=(1.0, 0.001)     C(0.8x)=113.069459 C(x)=118.899446 Cmax=118.924885 resid=1.00e-10 nodes=27686
+    n0=5000  y0=(0.01, 1.0)      C(0.8x)=113.069459 C(x)=118.899446 Cmax=118.924884 resid=1.00e-10 nodes=30171
+    max spread of C(0.8x) over the four runs: 0.000e+00
+
+====================================================================================================
+A1 :: (F-origin) EMPTY (proof above)  ;  A2-A5+A7 on (F-annulus) :: PASS on all six cells
+run 7.93 s ; peak RSS 385.89 MB
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

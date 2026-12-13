@@ -1,0 +1,43 @@
+== P3: the committed count ledger re-derived (QW5_G0B_SURFACE P7_rows)
+  source: qwen_4_push/AGENTS_2026_12_12/QW5_G0B_SURFACE/QW5_G0B_SURFACE_results.json (committed, read-only)
+  canonical logM 10.45: dQ 2.730234e+08 vs q_in-q_out 2.730234e+08; residual 5.02e-15; crossings out/in 747/490; gross/net = q_in/|dQ| = 119.0
+  canonical logM 10.75: dQ 5.277905e+08 vs q_in-q_out 5.277905e+08; residual 8.81e-15; crossings out/in 1327/1014; gross/net = q_in/|dQ| = 112.2
+  canonical logM 11.50: dQ 3.099819e+09 vs q_in-q_out 3.099819e+09; residual 3.69e-15; crossings out/in 3122/3122; gross/net = q_in/|dQ| = 171.2
+  alt       logM 10.45: dQ 2.784264e+08 vs q_in-q_out 2.784264e+08; residual 2.14e-15; crossings out/in 846/846; gross/net = q_in/|dQ| = 106.9
+  alt       logM 10.75: dQ 5.555282e+08 vs q_in-q_out 5.555282e+08; residual 8.15e-15; crossings out/in 702/702; gross/net = q_in/|dQ| = 199.1
+  alt       logM 11.50: dQ 3.090285e+09 vs q_in-q_out 3.090285e+09; residual 1.36e-14; crossings out/in 2804/2708; gross/net = q_in/|dQ| = 181.7
+[P3 the committed count ledger is the identity (Delta Q = q_in - q_out)] measured: max relative residual 1.36e-14 over 6 cells; Q <= q_total everywhere; gross/net 106.9..199.1
+    threshold: residual <= 1e-12; Q <= q_total
+    PASS
+
+== P7: the committed band ladder at the caustic surface (QW5_G0B_SURFACE P10_rows, w = 0.05/0.10/0.20)
+  source: qwen_4_push/AGENTS_2026_12_12/QW5_G0B_SURFACE/QW5_G0B_SURFACE_results.json (committed, read-only)
+  canonical logM 10.45: |ratio| 4788.6 -> 1921.3 -> 818.0; span 5.854; local exponent +1.275; monotone True -> PASS
+  canonical logM 10.75: |ratio| 14314.8 -> 6850.5 -> 3114.6; span 4.596; local exponent +1.100; monotone True -> PASS
+  canonical logM 11.50: |ratio| 2659.3 -> 1421.9 -> 691.5; span 3.846; local exponent +0.972; monotone True -> PASS
+  alt       logM 10.45: |ratio| 5775.9 -> 2348.4 -> 1013.2; span 5.700; local exponent +1.256; monotone True -> PASS
+  alt       logM 10.75: |ratio| 3511.2 -> 1855.5 -> 841.6; span 4.172; local exponent +1.030; monotone True -> PASS
+  alt       logM 11.50: |ratio| 21768.7 -> 10403.0 -> 4805.6; span 4.530; local exponent +1.090; monotone True -> PASS
+[P7 the record's own band ladder is non-convergent as the band narrows] measured: spans [5.854, 4.596, 3.846, 5.7, 4.172, 4.53]; exponents [1.275, 1.1, 0.972, 1.256, 1.03, 1.09]
+    threshold: |ratio(0.05)|/|ratio(0.20)| >= 3 and local exponent in [0.8,1.3], every cell
+    PASS
+  reading: the exponents sit near the DISCRETE one-shell law N_out ~ 1/w (S4c), not the
+  continuum cusp law w^(-1/2) (S4d): at N = 2400 the band at the fold is a few shells.
+
+== P8: the positive control — QW4's K4 identity at the record's R_3, recomputed
+  sources: closure_2026_11_14/CSD1_charge_delivery_at_the_caustic/runs/csd1_*_N2400_A11.3.json (committed) and qwen_4_push/AGENTS_2026_12_11/QW4_G0B_FLUX/QW4_G0B_FLUX_results.json (committed)
+  canonical logM  9.00: segment 0.560-13.318 Gyr; dQ 8.6221e+08; I_corr 7.8661e+08; ratio 0.912320 (QW4 stored 0.912320, dev 0.0e+00); slipped 0.4281 -> PASS
+  canonical logM 10.45: segment 0.440-13.318 Gyr; dQ 2.4308e+10; I_corr 2.4473e+10; ratio 1.006778 (QW4 stored 1.006778, dev 0.0e+00); slipped 0.3526 -> PASS
+  canonical logM 11.50: segment 0.400-13.318 Gyr; dQ 2.7658e+11; I_corr 2.7524e+11; ratio 0.995155 (QW4 stored 0.995155, dev 0.0e+00); slipped 0.3692 -> PASS
+  alt       logM  9.00: segment 0.560-13.319 Gyr; dQ 8.6212e+08; I_corr 7.9052e+08; ratio 0.916959 (QW4 stored 0.916959, dev 0.0e+00); slipped 0.4251 -> PASS
+  alt       logM 10.45: segment 0.440-13.319 Gyr; dQ 2.4307e+10; I_corr 2.3624e+10; ratio 0.971896 (QW4 stored 0.971896, dev 0.0e+00); slipped 0.3951 -> PASS
+  alt       logM 11.50: segment 0.400-13.319 Gyr; dQ 2.7656e+11; I_corr 2.6791e+11; ratio 0.968746 (QW4 stored 0.968746, dev 0.0e+00); slipped 0.3882 -> PASS
+[P8 QW4's K4 identity at R_3 reproduced from the committed CSD1 runs] measured: corrected ratios [0.91232, 1.006778, 0.995155, 0.916959, 0.971896, 0.968746]; max |deviation from QW4| 0.00e+00; max slipped 0.4281
+    threshold: corrected in [0.75,1.25] on all six, slipped <= 0.65, deviation from the stored ratios <= 5e-3
+    PASS
+
+== summary of the record checks
+  P3 PASS; P7 PASS; P8 PASS
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

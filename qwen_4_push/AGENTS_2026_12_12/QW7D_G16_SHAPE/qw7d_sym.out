@@ -1,0 +1,48 @@
+============================================================================================================
+U1 - the EL of F[C,Q], its second variation, and uniqueness at fixed Q
+============================================================================================================
+W  = -|p| - log(1-|p|) on 0<=p<1;   W' - p/(1-p) = 0
+W'' = (p - 1)**(-2)  ;   W'' - 1/(1-p)^2 = 0
+EL - [ (C_x/(eta^2 x^2))_x + p/(1-p) ] = 0
+  -> the EL is exactly (C_x/(eta^2 x^2))_x = -p/(1-p) = -W'(p), i.e. (N5); and (N4) is its expansion.
+second-variation integrand x^2-weighted: x**6*k(x)**2/(x**2 + C(x) - Q(x))**2 + x**2*Derivative(k(x), x)**2/eta**2
+strict positivity: (k_x)^2/eta^2 >= 0 and W'' = 1/(1-p)^2 > 0 on |p| < 1; the integral vanishes iff
+  k_x = 0 and k = 0 a.e.; with k = 0 on the boundary, k == 0. F is strictly convex in C at fixed Q.
+consequence: two distinct stationary C at the same Q and the same Dirichlet data would each be the
+  unique minimiser (strict convexity) -> contradiction. U1 holds on the record's Dirichlet class.
+
+============================================================================================================
+U4 - each law form implies exactly one AQUAL interpolation; the two forms are different completions
+============================================================================================================
+LC : g_N(x) = a0*x**2/(x + 1)    mu(x) = g_N/(a0 x) = x/(x + 1)
+LQ : g_N(x) = a0*(sqrt(4*x**2 + 1) - 1)/2    mu(x) = g_N/(a0 x) = (sqrt(4*x**2 + 1) - 1)/(2*x)
+mu_LC - x/(1+x) = 0
+mu_LQ - (sqrt(1+4x^2)-1)/(2x) = 0
+AQUAL(mu = x/(1+x)) against the LQ law, (g^2 - g_N^2 - a0 g_N)/a0^2 = x**3/(x + 1)**2
+  -> nonzero for every x > 0: the record's two law forms are different completions, not one law.
+curl_z[nu g_N] at (R,z) = (8.122, 1.1) kpc, M = 1e10 Msun, a0 = 2888 (km/s)^2/kpc:
+  numeric curl = -0.013251748507261716
+  |nu g_N| = law_g(|g_N|) at every point by construction; the field is NOT a gradient.
+  -> the direction is free, and the pointwise completion and the gradient completion are different fields.
+
+============================================================================================================
+U3 - (N5) is the derivative of a radial flux; the local volumetric 3D lift does not reduce to it
+============================================================================================================
+record (N5):  (C_s/(eta^2 s^2))_s = (s*Derivative(C(s), (s, 2)) - 2*Derivative(C(s), s))/(eta**2*s**3)
+volumetric 3D lift (1/s^2)(s^2 C_s/(eta^2 s^2))_s = Derivative(C(s), (s, 2))/(eta**2*s**2)
+record - volumetric = -2*Derivative(C(s), s)/(eta**2*s**3)
+  -> the two differ by 2 C_s/(eta^2 s^3): the record's equation is not the reduction of the local 3D
+     divergence; it is the s-derivative of a flux (C_s/(eta^2 s^2)), i.e. an ENCLOSED-charge equation.
+the 3D flux whose spherical reduction is (N5): F_s = -Integral(sp**2*Wp(sp), (sp, 0, s))/s**2   (a radial integral: NONLOCAL)
+  -> no local 3D carrier equation reduces to (N4)/(N5); the off-plane continuation is a choice.
+
+============================================================================================================
+U2 - Q is data in the carrier sector: two admissible Q's, same q_rho = 1, different densities
+============================================================================================================
+held closed form (THEORY.md's recovered a_c = 0 limit): C = T^2/(T+x^2) - 1, T = 1+Q
+  p = (Q-C)/x^2 = T/(T + xv**2)  ;  p/(1-p) - T/x^2 = 0
+  T=2.0: C_x(1) = -0.888889 ; C_x(8.122) = -0.014066  (two different density profiles, both functions of s)
+  T=3.0: C_x(1) = -1.125000 ; C_x(8.122) = -0.030736  (two different density profiles, both functions of s)
+both are functions of s alone -> q_rho = 1 identically; the profile is Q-dependent.
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

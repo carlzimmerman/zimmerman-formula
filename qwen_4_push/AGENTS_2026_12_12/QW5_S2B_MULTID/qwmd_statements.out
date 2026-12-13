@@ -1,0 +1,84 @@
+# QW5_S2B_MULTID. Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+# the printed types of the frozen statements as this lane states them
+QW5.S2bMulti.MidpointGap.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (K : SOB1.Coef) (Ω : Set E) : Prop
+QW5.S2bMulti.StrictConvexQ.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (K : SOB1.Coef) (Ω : Set E) : Prop
+QW5.S2bMulti.WLSC.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (K : SOB1.Coef) (Ω : Set E) : Prop
+QW5.S2bMulti.PoincareTest.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (C : ℝ) (Ω : Set E) : Prop
+QW5.S2bMulti.ExistsUniqueMin.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (K : SOB1.Coef) (Ω : Set E) (ell : QW5.S2bMulti.H Ω →L[ℝ] ℝ) : Prop
+QW5.S2bMulti.WeakSeqCompact.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (Ω : Set E) : Prop
+QW5.S2bMulti.HasWeakDeriv.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (Ω : Set E) : Prop
+QW5.S2bMulti.GradInj.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (Ω : Set E) : Prop
+QW5.S2bMulti.midpointGap.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (K : SOB1.Coef) (Ω : Set E) : QW5.S2bMulti.MidpointGap K Ω
+QW5.S2bMulti.strictConvexQ_of_gradInj.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {Ω : Set E} (K : SOB1.Coef)
+  (hInj : QW5.S2bMulti.GradInj Ω) : QW5.S2bMulti.StrictConvexQ K Ω
+QW5.S2bMulti.wlsc.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (K : SOB1.Coef) (Ω : Set E) : QW5.S2bMulti.WLSC K Ω
+QW5.S2bMulti.weakSeqCompact.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (Ω : Set E) : QW5.S2bMulti.WeakSeqCompact Ω
+QW5.S2bMulti.existsUniqueMin_of_weakSeqCompact.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {Ω : Set E} {C : ℝ} (K : SOB1.Coef)
+  (hC : QW5.S2bMulti.PoincareTest C Ω) (hC0 : 0 ≤ C) (hΩ : MeasureTheory.IsFiniteMeasure (QW5.S2bMulti.μΩ Ω))
+  (ell : QW5.S2bMulti.H Ω →L[ℝ] ℝ) (h : QW5.S2bMulti.WeakSeqCompact Ω) : QW5.S2bMulti.ExistsUniqueMin K Ω ell
+QW5.S2bMulti.existsUniqueMin_of_poincare.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {Ω : Set E} {C : ℝ} (K : SOB1.Coef)
+  (hC : QW5.S2bMulti.PoincareTest C Ω) (hC0 : 0 ≤ C) (hΩ : MeasureTheory.IsFiniteMeasure (QW5.S2bMulti.μΩ Ω))
+  (ell : QW5.S2bMulti.H Ω →L[ℝ] ℝ) : QW5.S2bMulti.ExistsUniqueMin K Ω ell
+QW5.S2bMulti.poincareTest_interval (a b : ℝ) : QW5.S2bMulti.PoincareTest ((b - a) ^ 2) (Set.Ioo a b)
+QW5.S2bMulti.poincareTest_of_three_le.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {Ω : Set E} (h3 : 2 < Module.finrank ℝ E)
+  (hΩm : MeasurableSet Ω) (hΩb : Bornology.IsBounded Ω) :
+  QW5.S2bMulti.PoincareTest (↑(MeasureTheory.eLpNormLESNormFDerivOfLeConst ℝ MeasureTheory.volume Ω 2 2) ^ 2) Ω
+QW5.S2bMulti.poincareTest_of_finrank_two.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {Ω : Set E} (h2 : Module.finrank ℝ E = 2)
+  (hΩm : MeasurableSet Ω) (hΩb : Bornology.IsBounded Ω) :
+  QW5.S2bMulti.PoincareTest
+    ((↑(MeasureTheory.eLpNormLESNormFDerivOfLeConst ℝ MeasureTheory.volume Ω 1 2) *
+        (MeasureTheory.volume Ω).toReal ^ (1 / 2)) ^
+      2)
+    Ω
+QW5.S2bMulti.exists_poincareTest_of_bounded.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {Ω : Set E} (h2 : 2 ≤ Module.finrank ℝ E)
+  (hΩm : MeasurableSet Ω) (hΩb : Bornology.IsBounded Ω) : ∃ C, 0 ≤ C ∧ QW5.S2bMulti.PoincareTest C Ω
+QW5.S2bMulti.existsUniqueMin_of_bounded.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {Ω : Set E} (h2 : 2 ≤ Module.finrank ℝ E)
+  (hΩm : MeasurableSet Ω) (hΩb : Bornology.IsBounded Ω) (K : SOB1.Coef) (ell : QW5.S2bMulti.H Ω →L[ℝ] ℝ) :
+  QW5.S2bMulti.ExistsUniqueMin K Ω ell
+QW5.S2bMulti.existsUniqueMin_ball.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (h2 : 2 ≤ Module.finrank ℝ E) (c : E) (r : ℝ)
+  (K : SOB1.Coef) (ell : QW5.S2bMulti.H (Metric.ball c r) →L[ℝ] ℝ) :
+  QW5.S2bMulti.ExistsUniqueMin K (Metric.ball c r) ell
+QW5.S2bMulti.existsUniqueMin_closedBall.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (h2 : 2 ≤ Module.finrank ℝ E) (c : E) (r : ℝ)
+  (K : SOB1.Coef) (ell : QW5.S2bMulti.H (Metric.closedBall c r) →L[ℝ] ℝ) :
+  QW5.S2bMulti.ExistsUniqueMin K (Metric.closedBall c r) ell
+QW5.S2bMulti.existsUniqueMin_cube {d : ℕ} (hd : 2 ≤ d) (L : ℝ) (K : SOB1.Coef)
+  (ell : QW5.S2bMulti.H (⇑(EuclideanSpace.equiv (Fin d) ℝ).symm '' Set.univ.pi fun x => Set.Icc 0 L) →L[ℝ] ℝ) :
+  QW5.S2bMulti.ExistsUniqueMin K (⇑(EuclideanSpace.equiv (Fin d) ℝ).symm '' Set.univ.pi fun x => Set.Icc 0 L) ell
+QW5.S2bMulti.gradInj_interval (a b : ℝ) : QW5.S2bMulti.GradInj (Set.Ioo a b)
+QW5.S2bMulti.strictConvexQ_interval (K : SOB1.Coef) (a b : ℝ) : QW5.S2bMulti.StrictConvexQ K (Set.Ioo a b)
+QW5.S2bMulti.existsUniqueMin_interval (K : SOB1.Coef) (a b : ℝ) (ell : QW5.S2bMulti.H (Set.Ioo a b) →L[ℝ] ℝ) :
+  QW5.S2bMulti.ExistsUniqueMin K (Set.Ioo a b) ell
+QW5.S2bMulti.existsUniqueMin_witness_interval :
+  ∃! x,
+    ∀ (y : QW5.S2bMulti.H (Set.Ioo 0 1)),
+      QW5.S2bMulti.Qfun QW5.S2bMulti.coefOne x - 0 x ≤ QW5.S2bMulti.Qfun QW5.S2bMulti.coefOne y - 0 y
+QW5.S2bMulti.separableSpace_H.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (Ω : Set E) :
+  TopologicalSpace.SeparableSpace (QW5.S2bMulti.H Ω)
+QW5.S2bMulti.norm_sq_decomp.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] {Ω : Set E} (x : QW5.S2bMulti.H Ω) :
+  ‖x‖ ^ 2 = ‖(QW5.S2bMulti.incl Ω) x‖ ^ 2 + ‖(QW5.S2bMulti.grad Ω) x‖ ^ 2
+QW5.S2bMulti.emb_norm.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] {Ω : Set E} (x : QW5.S2bMulti.H Ω) : ‖(QW5.S2bMulti.emb Ω) x‖ = ‖x‖
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

@@ -1,0 +1,141 @@
+{
+  "lane": "QW4_S14B_DOMAIN",
+  "wave": "qwen_4_push 2026-12-11",
+  "criteria_commit": "185b18f8d6",
+  "row": "S14b (SPINE4 spine, 3-D mixed Sobolev domain on the graded shell)",
+  "toolchain": "Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+  "mathlib_revision": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+  "build": {
+    "status": "QW4_S14B_DOMAIN BUILD OK",
+    "record_modules_compiled_from_source": 22,
+    "lane_modules": 2,
+    "peak_child_rss_mib": 3153.5,
+    "source_scan_clean": true
+  },
+  "axioms": {
+    "summary": "theorems 34, non-standard 0",
+    "theorems_under_namespace": 34,
+    "non_standard": 0,
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "C1_shell_geometry": {
+      "word": "PROVED",
+      "theorems": [
+        "gradedShell_nonempty",
+        "gradedShell_measurable",
+        "gradedShell_measure_pos",
+        "gradedShell_measure_lt_top",
+        "gradedShell_restrict_univ_pos",
+        "gradedShell_restrict_univ_ne_top"
+      ],
+      "theorems_present": 6,
+      "theorems_audited": 6
+    },
+    "C2_ambient_nontriviality": {
+      "word": "PROVED",
+      "theorems": [
+        "gradedShell_Lp_nontrivial"
+      ],
+      "theorems_present": 1,
+      "theorems_audited": 1
+    },
+    "C3_defect_exclusion": {
+      "word": "PROVED",
+      "theorems": [
+        "defect_exclusion",
+        "zero_space_no_dense_range",
+        "zero_space_not_chain_on_shell"
+      ],
+      "theorems_present": 3,
+      "theorems_audited": 3
+    },
+    "C4_chain_bridge": {
+      "word": "PROVED",
+      "theorems": [
+        "shell_chain_with_nontrivial"
+      ],
+      "theorems_present": 1,
+      "theorems_audited": 1
+    },
+    "C5_outer_trace_certificate": {
+      "word": "PROVED",
+      "theorems": [
+        "outer_face_trace_bound",
+        "face_trace_bound",
+        "outer_face_eq_of_graph_zero"
+      ],
+      "theorems_present": 3,
+      "theorems_audited": 3
+    },
+    "C6_natural_neumann": {
+      "word": "PROVED",
+      "theorems": [
+        "natural_neumann",
+        "natural_neumann_continuous",
+        "outer_boundary_term_vanish",
+        "weak_equation_of_euler_lagrange"
+      ],
+      "theorems_present": 4,
+      "theorems_audited": 4
+    },
+    "C7_explicit_witness": {
+      "word": "PROVED",
+      "theorems": [
+        "hasDerivAt_witnessU",
+        "hasDerivAt_witnessU'",
+        "continuousOn_witnessU'",
+        "continuousOn_witnessU''",
+        "witnessU'_at_a",
+        "witness_hypotheses",
+        "witness_natural_neumann"
+      ],
+      "theorems_present": 7,
+      "theorems_audited": 7
+    },
+    "C10_angular_face_trace": {
+      "word": "PROVED",
+      "theorems": [
+        "weighted_l2_le",
+        "angular_face_trace",
+        "angular_face_trace_frozen"
+      ],
+      "theorems_present": 3,
+      "theorems_audited": 3
+    }
+  },
+  "twins": {
+    "verdict": "FAIL AS REQUIRED",
+    "count": "3/3",
+    "lines": [
+      "twin T1_zero_space_admitted exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_S14B_DOMAIN/twins/T1_zero_space_admitted.lean:39:46: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+      "twin T2_inner_dirichlet exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_S14B_DOMAIN/twins/T2_inner_dirichlet.lean:33:2: error: Type mismatch",
+      "twin T3_trace_without_l2 exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_S14B_DOMAIN/twins/T3_trace_without_l2.lean:26:2: error: linarith failed to find a contradiction"
+    ]
+  },
+  "controls": {
+    "verdict": "COMPILE AS REQUIRED",
+    "count": "3/3",
+    "lines": [
+      "control C1_defect_exclusion exit 0 -> COMPILES AS REQUIRED",
+      "control C2_natural_neumann exit 0 -> COMPILES AS REQUIRED",
+      "control C3_trace_bound exit 0 -> COMPILES AS REQUIRED"
+    ]
+  },
+  "anchors": {
+    "record_sources": 22,
+    "unchanged": true
+  },
+  "open_steps": [
+    "O1: full three-dimensional construction (a Hilbert space W of functions on the shell, isometric weak-gradient embedding Gr, densely ranged inclusion J, assembled as a completion of a smooth core). OPEN: the pinned Mathlib has no trace theorem and no smooth-density theorem for H1 on a general 3-D domain.",
+    "O2: Friedrichs completeness of the smooth core in the graph norm (closure identification in full). OPEN; this lane delivers the outer trace certificate (C5) and the boundary conditions (C6) that the completion must satisfy.",
+    "O3: whole-space gapless health statement (Hardy-type or dispersive bound in place of the spectral gap) -- Neon 2026-12-11 wanted item. NOT ATTEMPTED here (separate formulation; bounded-shell gap does not carry to R^3).",
+    "O4: finite propagation speed. No hyperbolic structure emerged from this elliptic form-domain construction; the step is named, not proved.",
+    "O5: CLOSURE.md section 3 remainder (galaxy multiplier, centre conservation, degeneracy bounds, propagation, full metric second variation, nonlinear stability); sibling lane QW4_ELV1_CENTER owns the first two. UNTOUCHED here."
+  ],
+  "termination_line": "qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

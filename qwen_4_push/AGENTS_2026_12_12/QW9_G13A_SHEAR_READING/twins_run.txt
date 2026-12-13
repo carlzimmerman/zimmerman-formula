@@ -1,0 +1,27 @@
+QW9_G13A_SHEAR_READING: twins (each must FAIL on content, exit 1)
+  T1_admissible_measurement_exists.py        exit 1  FAIL-ON-CONTENT (ok)
+      TWIN FAILS ON CONTENT (as required): an admissible D13-B measurement exists in the record
+        the lane's artifacts contradict the claim:
+        admissible set = [] (0 of 16 candidates); the only |Z| <= 2 cells among the grader-compatible labels are []
+  T2_legacy_passes.py                        exit 1  FAIL-ON-CONTENT (ok)
+      TWIN FAILS ON CONTENT (as required): KLC1's KiDS-Legacy profile reads PASSES at f* 0.034
+        the lane's artifacts contradict the claim:
+        it reads FAILS: Z(h0672) = +3.663211, Z(h0686) = +3.378845; the line is |Z| <= 2
+  T3_kids1000_inside_line.py                 exit 1  FAIL-ON-CONTENT (ok)
+      TWIN FAILS ON CONTENT (as required): the KiDS-1000 profile reads |Z| <= 2 in both h cells
+        the lane's artifacts contradict the claim:
+        Z(h0672) = +4.408134 and Z(h0686) = +4.073681
+  T4_esh1_same_sample.py                     exit 1  FAIL-ON-CONTENT (ok)
+      TWIN FAILS ON CONTENT (as required): the independent HSC measurement (ESH1) is on the same 109-cluster sample
+        the lane's artifacts contradict the claim:
+        A1a fails for HSC_ESH1: 63 clusters, 41 in M3's MGAS500 range, not the 109; failing tests ['A1a', 'A1b', 'A3', 'A4']
+  T5_ocs1r_is_g_out_m3.py                    exit 1  FAIL-ON-CONTENT (ok)
+      TWIN FAILS ON CONTENT (as required): the ACT x HSC-Y3 stack (OCS1R) is a G-OUT-M3 measurement
+        the lane's artifacts contradict the claim:
+        A4 fails for HSC_ACT_OCS1R: it is a dex level at 2-3 Mpc on ACT DR5 SZ clusters, not the grader's band amplitude on the 109 clusters; failing tests ['A1a', 'A1b', 'A3', 'A4']
+  T6_independent_within_2sigma.py            exit 1  FAIL-ON-CONTENT (ok)
+      TWIN FAILS ON CONTENT (as required): an independent measurement of the same eRASS1 cluster population sits within 2 sigma of form B's amplitude
+        the lane's artifacts contradict the claim:
+        the only independent measurement of the same eRASS1 population (HSC-SSP, ESH1) is +6.598 / +7.052 sigma PAST the 2-sigma edge (Z_L +8.598 / +9.052); the OCS1R Planck stack, which is 1.92 sigma from form B on DIFFERENT clusters, is not a same-population reading; OCS1R ACT |Z_out|-2 = ['+1.91', '+2.16', '+2.74', '+3.07']
+TWINS OK (6 twins, 6 fail on content)
+

@@ -1,0 +1,21 @@
+QW5_FORMATION_ENERGY task 2a: the step-cap arms (S3 control, R2 chatter, R1 books)
+footings separately, never pooled; kappa = 1/2, 5.41 and L* FITTED
+
+--- S3 control: merge OFF must reproduce the published numbers ---
+  canonical: STEPCAP at tau=156.4928 steps 60000 crossings 52179
+      first crossing 156.492288 (published 156.492288); crossings 52179 (published 52179); ledger {'n_out': 240, 'n_in': 0, 'n_out_charge': 100.00000000000027, 'n_in_charge': 0.0, 'Qs': 0.0, 'resid': 2.3647750424515834e-14}
+      drift: com_rank 1.8658e-03 com_mid 7.4298e-04 com_mid_total 7.4298e-04 com_cic 1.5101e-03 eul_qw5 1.5120e-03
+  alt      : STEPCAP at tau=180.4015 steps 60000 crossings 51780
+      first crossing 180.400942 (published 180.400942); crossings 51780 (published 51780); ledger {'n_out': 240, 'n_in': 0, 'n_out_charge': 100.00000000000027, 'n_in_charge': 0.0, 'Qs': 0.0, 'resid': 2.3647750424515834e-14}
+      drift: com_rank 1.8658e-03 com_mid 7.4297e-04 com_mid_total 7.4297e-04 com_cic 1.5102e-03 eul_qw5 1.5121e-03
+
+[S3]
+  measured:  canonical: crossings 52179/52179, ledger 240/240 out, resid 2.4e-14, drift 1.5120e-03; alt: crossings 51780/51780, ledger 240/240 out, resid 2.4e-14, drift 1.5121e-03
+  threshold: crossings equal 52179/51780, ledger 240 out / 0 in, |net charge| = 100 to 1e-9, ledger residual <= 1e-12, Eulerian drift within 2e-5 of 1.512e-03
+  PASS
+  reading:   The re-implemented multi-stream engine reproduces the published QW5_FORMATION_CONT run: same counting events, same ledger, same Eulerian drift. The null control is held, so every difference below is the merge's.
+
+--- R2: chatter, merge OFF vs merge ON, same step cap (60000) ---
+  OFF  canonical rank: STEPCAP tau=  119.909 steps 60000 crossings  53769
+  OFF  canonical cic : STEPCAP tau=  156.493 steps 60000 crossings  52179
+  ON   canonical rank: STEPCAP tau=  257.111 steps 60000 crossings     40 merges  40

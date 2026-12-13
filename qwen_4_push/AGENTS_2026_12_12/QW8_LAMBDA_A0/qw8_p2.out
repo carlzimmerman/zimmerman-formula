@@ -1,0 +1,121 @@
+== B0/B1  a2 in reading R1 (the interpolating law's quartic)
+NUM  B1.a2_FormB                    = 1/4                             [F1 mu = y/(1+y), H = y - ln(1+y)]
+NUM  B1.mu_series_FormB             = y*(y**4 - y**3 + y**2 - y + 1)  [F1 mu series]
+PASS B1.F1_positive | Form B: a2_IL > 0 exactly | 1/4
+NUM  B1.a2_slowtail                 = 5/8                             [F2 mu = 1 - 1/sqrt(1+2x) (KAP1 L18)]
+PASS B1.F2 | slow-tail kernel: a2_IL > 0 (sign reported) | 5/8
+NUM  B1.a2_n_family                 = n**2/4 - 5*n/4 + 5/4            [F3 capacity family, exact in n]
+PASS B1.F3_form | a2_IL(n) = (n^2 - 5n + 5)/4 exactly | 0
+NUM  B1.n_lo                        = 1.3819660112501051518           [positivity lower root (5 - sqrt5)/2]
+NUM  B1.n_hi                        = 3.6180339887498948482           [positivity upper root (5 + sqrt5)/2]
+PASS B1.F3_interval | a2_IL(n=1) = 1/4 exactly (Form B reproduces the family value at n=1) | 1/4
+PASS B1.H1 | H1: Form B (n=1) interior and the quadratic a0-line (n=2) OUTSIDE a2_IL > 0 | a2(1)=1/4 a2(2)=-1/4
+PASS B1.F3_bracket | the capacity bracket is n < (5-sqrt5)/2 = 1.38197 (n=3/2 and n=2 both outside) | -1/16
+NUM  B1.a2_n_1_2                    = 11/16                           [a2_IL(n=1/2)]
+NUM  B1.a2_n_3_4                    = 29/64                           [a2_IL(n=3/4)]
+NUM  B1.a2_n_1                      = 1/4                             [a2_IL(n=1)]
+NUM  B1.a2_n_5_4                    = 5/64                            [a2_IL(n=5/4)]
+NUM  B1.a2_n_3_2                    = -1/16                           [a2_IL(n=3/2)]
+NUM  B1.a2_n_2                      = -1/4                            [a2_IL(n=2)]
+NUM  B1.a2_n_3                      = -1/4                            [a2_IL(n=3)]
+NUM  B1.a2_n_4                      = 1/4                             [a2_IL(n=4)]
+NUM  B1.a2_alpha_1                  = 1/4                             [F4 mu = y(1+y^alpha)^(-1/alpha)]
+NUM  B1.a2_alpha_2                  = -1/8                            [F4 mu = y(1+y^alpha)^(-1/alpha)]
+NUM  B1.a2_alpha_3                  = 0                               [F4 mu = y(1+y^alpha)^(-1/alpha)]
+NUM  B1.a2_alpha_4                  = 0                               [F4 mu = y(1+y^alpha)^(-1/alpha)]
+NUM  B1.a2_alpha_6                  = 0                               [F4 mu = y(1+y^alpha)^(-1/alpha)]
+PASS B1.F4_alpha1 | alpha=1 is Form B, a2 = 1/4 exact | 1/4
+PASS B1.H2 | H2: alpha=2 (standard/DBI kernel) has a2_IL < 0 | -1/8
+NUM  B1.a2_eps                      = eps/4 + 1/4                     [F5 a2_IL(eps) = a2_IL(0) + eps/4]
+PASS B1.F5_form | a2_IL(eps) = 1/4 + eps/4 exactly | 0
+== B2  a2 in reading R2 (the action's field-space quartic, p = u/a0)
+NUM  B2.a2_FS_n                     = n**2/4                          [R2: W_n'(p) = p/(1-np); a2_FS = coeff of p^4]
+PASS B2.H3 | a2_FS(n) = n^2/4 > 0 for every n > 0 (BLIND) | 0
+NUM  B2.a2_FS_1                     = 1/4                             [a2_FS(n=1)]
+NUM  B2.a2_FS_2                     = 1                               [a2_FS(n=2)]
+NUM  B2.a2_FS_3                     = 9/4                             [a2_FS(n=3)]
+PASS B2.record_W | W_n at n=1 IS the record's W(p) = -p - ln(1-p) | 0
+== B3  subluminality: c_s^2 = 1/(eta^2 W'') from the record's V8
+PASS B3.record_Wpp | W'' = 1/(1-p)^2 exactly (QW7D L97) | 0
+PASS B3.record_Wp | W' = p/(1-p) exactly (QW7D L96) | 0
+NUM  B3.cs2_n1_eta10.0_max          = 0.01                            [max_p c_s^2, n=1 eta=10.0, p in [0, (1-1e-3)/n]]
+NUM  B3.cs2_n1_eta10.0_min          = 1.0e-8                          [min_p c_s^2 on the open domain]
+PASS B3.n1_eta10.0 | 0 < c_s^2 <= 1 for n=1 eta=10.0 (strictly inside the domain) | 0.01
+NUM  B3.cs2_n1_eta100.0_max         = 0.0001                          [max_p c_s^2, n=1 eta=100.0, p in [0, (1-1e-3)/n]]
+NUM  B3.cs2_n1_eta100.0_min         = 1.0e-10                         [min_p c_s^2 on the open domain]
+PASS B3.n1_eta100.0 | 0 < c_s^2 <= 1 for n=1 eta=100.0 (strictly inside the domain) | 0.0001
+NUM  B3.cs2_n1_eta1.0e+3_max        = 1.0e-6                          [max_p c_s^2, n=1 eta=1000.0, p in [0, (1-1e-3)/n]]
+NUM  B3.cs2_n1_eta1.0e+3_min        = 1.0e-12                         [min_p c_s^2 on the open domain]
+PASS B3.n1_eta1.0e+3 | 0 < c_s^2 <= 1 for n=1 eta=1000.0 (strictly inside the domain) | 1.0e-6
+NUM  B3.cs2_n1_eta1.0e+4_max        = 1.0e-8                          [max_p c_s^2, n=1 eta=10000.0, p in [0, (1-1e-3)/n]]
+NUM  B3.cs2_n1_eta1.0e+4_min        = 1.0e-14                         [min_p c_s^2 on the open domain]
+PASS B3.n1_eta1.0e+4 | 0 < c_s^2 <= 1 for n=1 eta=10000.0 (strictly inside the domain) | 1.0e-8
+NUM  B3.cs2_n2_eta10.0_max          = 0.01                            [max_p c_s^2, n=2 eta=10.0, p in [0, (1-1e-3)/n]]
+NUM  B3.cs2_n2_eta10.0_min          = 1.0e-8                          [min_p c_s^2 on the open domain]
+PASS B3.n2_eta10.0 | 0 < c_s^2 <= 1 for n=2 eta=10.0 (strictly inside the domain) | 0.01
+NUM  B3.cs2_n2_eta100.0_max         = 0.0001                          [max_p c_s^2, n=2 eta=100.0, p in [0, (1-1e-3)/n]]
+NUM  B3.cs2_n2_eta100.0_min         = 1.0e-10                         [min_p c_s^2 on the open domain]
+PASS B3.n2_eta100.0 | 0 < c_s^2 <= 1 for n=2 eta=100.0 (strictly inside the domain) | 0.0001
+NUM  B3.cs2_n2_eta1.0e+3_max        = 1.0e-6                          [max_p c_s^2, n=2 eta=1000.0, p in [0, (1-1e-3)/n]]
+NUM  B3.cs2_n2_eta1.0e+3_min        = 1.0e-12                         [min_p c_s^2 on the open domain]
+PASS B3.n2_eta1.0e+3 | 0 < c_s^2 <= 1 for n=2 eta=1000.0 (strictly inside the domain) | 1.0e-6
+NUM  B3.cs2_n2_eta1.0e+4_max        = 1.0e-8                          [max_p c_s^2, n=2 eta=10000.0, p in [0, (1-1e-3)/n]]
+NUM  B3.cs2_n2_eta1.0e+4_min        = 1.0e-14                         [min_p c_s^2 on the open domain]
+PASS B3.n2_eta1.0e+4 | 0 < c_s^2 <= 1 for n=2 eta=10000.0 (strictly inside the domain) | 1.0e-8
+NUM  B3.cs2_n3_eta10.0_max          = 0.01                            [max_p c_s^2, n=3 eta=10.0, p in [0, (1-1e-3)/n]]
+NUM  B3.cs2_n3_eta10.0_min          = 1.0e-8                          [min_p c_s^2 on the open domain]
+PASS B3.n3_eta10.0 | 0 < c_s^2 <= 1 for n=3 eta=10.0 (strictly inside the domain) | 0.01
+NUM  B3.cs2_n3_eta100.0_max         = 0.0001                          [max_p c_s^2, n=3 eta=100.0, p in [0, (1-1e-3)/n]]
+NUM  B3.cs2_n3_eta100.0_min         = 1.0e-10                         [min_p c_s^2 on the open domain]
+PASS B3.n3_eta100.0 | 0 < c_s^2 <= 1 for n=3 eta=100.0 (strictly inside the domain) | 0.0001
+NUM  B3.cs2_n3_eta1.0e+3_max        = 1.0e-6                          [max_p c_s^2, n=3 eta=1000.0, p in [0, (1-1e-3)/n]]
+NUM  B3.cs2_n3_eta1.0e+3_min        = 1.0e-12                         [min_p c_s^2 on the open domain]
+PASS B3.n3_eta1.0e+3 | 0 < c_s^2 <= 1 for n=3 eta=1000.0 (strictly inside the domain) | 1.0e-6
+NUM  B3.cs2_n3_eta1.0e+4_max        = 1.0e-8                          [max_p c_s^2, n=3 eta=10000.0, p in [0, (1-1e-3)/n]]
+NUM  B3.cs2_n3_eta1.0e+4_min        = 1.0e-14                         [min_p c_s^2 on the open domain]
+PASS B3.n3_eta1.0e+4 | 0 < c_s^2 <= 1 for n=3 eta=10000.0 (strictly inside the domain) | 1.0e-8
+NUM  B3.cs2_FormB_eta1_max          = 1                               [eta=1: max c_s^2 = 1 at p=0 (saturating, not superluminal)]
+NUM  B3.cs2_eps0.01_eta10_max       = 0.01                            [max_p c_s^2 for the witness eps=0.01, eta=10]
+PASS B3.eps0.01_pass | the witness eps=0.01 passes c_s^2 in (0,1] at eta=10 | 0.01
+NUM  B3.cs2_eps1.0_eta10_max        = 0.01                            [max_p c_s^2 for the witness eps=1.0, eta=10]
+PASS B3.eps1.0_pass | the witness eps=1.0 passes c_s^2 in (0,1] at eta=10 | 0.01
+== B4  no caustics in static spherical symmetry (exact theorem + scan)
+NUM  B4.dudg                        = a0/(sqrt(gbar)*sqrt(4*a0 + gbar*n**2)) + sqrt(gbar)*n**2/(2*sqrt(4*a0 + gbar*n**2)) - n/2  [du/dgbar (capacity family)]
+PASS B4.dudg_form | du/dgbar equals [-n + (n^2 gbar + 2a0)/sqrt(n^2 gbar^2 + 4a0 gbar)]/2 (5 rational points) | 1.97215e-31
+PASS B4.fold_free | the squared comparison is exactly 4 a0^2 > 0, so du/dgbar > 0 for every gbar > 0 and every n > 0: NO FOLD (no caustic) at finite gbar | 4*a0**2
+PASS B4.cap_limit | p = u/a0 -> 1/n as gbar -> infinity: the cap is approached strictly, never reached | 1/n
+NUM  B4.scan_worst_margin           = 1.86503e-7                      [min over the 120 grid points of 1 - n p]
+PASS B4.scan | no grid point reaches the cap (all margins > 0) | violations 0/120
+     canonical M=10000000000.0 r=0.5 n=1 g/a0=59.57617958 p=0.983755668423 margin=0.016244331577 dp/dlnM=0.01572501098
+     canonical M=10000000000.0 r=0.5 n=2 g/a0=59.57617958 p=0.497919272404 margin=0.00416145519211 dp/dlnM=0.002063481655
+     canonical M=10000000000.0 r=0.5 n=3 g/a0=59.57617958 p=0.332713966197 margin=0.00185810141043 dp/dlnM=0.0006170697118
+     canonical M=10000000000.0 r=1.0 n=1 g/a0=14.89404489 p=0.940598682984 margin=0.0594013170161 dp/dlnM=0.05273997649
+     canonical M=10000000000.0 r=1.0 n=2 g/a0=14.89404489 p=0.491877834212 margin=0.016244331577 dp/dlnM=0.007862505488
+     canonical M=10000000000.0 r=1.0 n=3 g/a0=14.89404489 p=0.330883056553 margin=0.00735083034121 dp/dlnM=0.00241451651
+     alt M=100000000000000.0 r=100.0 n=1 g/a0=12.32432182 p=0.929845075666 margin=0.0701549243341 dp/dlnM=0.06095679181
+     alt M=100000000000000.0 r=100.0 n=2 g/a0=12.32432182 p=0.490249188931 margin=0.0195016221388 dp/dlnM=0.009377772657
+     alt M=100000000000000.0 r=100.0 n=3 g/a0=12.32432182 p=0.330381130553 margin=0.0088566083409 dp/dlnM=0.002900368846
+== B5  uniqueness: the deformation witness and the open-set argument
+NUM  B5.eps_c_eta10.0               = -1.0                            [numerical lower bound on eps for c_s^2 <= 1 at eta=10.0 (bisection, 1000-point grid)]
+NUM  B5.eps_c_eta1.0                = -1.0                            [numerical lower bound on eps for c_s^2 <= 1 at eta=1.0 (bisection, 1000-point grid)]
+PASS B5.eps_at_minus1 | eps = -1 is exactly the a2 = 0 boundary (strict a2 > 0 fails there) | 0
+PASS B5.eps_interval | admissible eps interval is (-1, inf) EXACTLY: a2 binds at eps=-1; c_s^2<=1 holds throughout (min W'' = 1 at p=0 for eps=-1) | min W''(eps=-1)=1.0
+PASS B5.witness_eps0.01 | eps=0.01 passes a2>0, c_s^2<=1 (eta=10), and keeps the only branch point at p=1 | min W''=1.0
+PASS B5.witness_eps1.0 | eps=1.0 passes a2>0, c_s^2<=1 (eta=10), and keeps the only branch point at p=1 | min W''=1.0
+NUM  B5.d_a2                        = 1/4                             [Form B distance to the a2 = 0 boundary]
+NUM  B5.d_cs2                       = 0.99                            [Form B distance to the c_s^2 = 1 boundary at eta=10]
+NUM  B5.d_caustic                   = 1.86503e-7                      [smallest caustic margin on the frozen grid (Form B)]
+PASS B5.U2 | U2: a2>0, c_s^2<=1 (strict at eta>=10) and the no-caustic margin are all STRICT inequalities on the C^4 jet at p=0 plus a strict margin; their solutions form an OPEN set; Form B is interior (distances printed) -> not a point
+PASS B5.U1 | U1: eps = 1/100 and eps = 1 are explicit witnesses with eps != 0 passing B1-B4 -> B-SELECTED fails
+== B6  the cross-check: Part A's law (n=2) against B1
+PASS B6.consistency | the dS-Unruh balance law IS n=2 (Part A A2.iv) and a2_IL(n=2) < 0: the mechanism that fixes the Lambda->a0 coefficient produces the law positivity EXCLUDES | -1/4
+== controls
+PASS C-B2.deeplimit | deep-MOND limit mu/y -> 1 for every tested kernel (the tests are not merely the deep limit)
+PASS C-B1.FormB | control: Form B a2 = 1/4 exact | 1/4
+B-BRACKETED = yes (a2_IL: n < (5-sqrt5)/2; n=2 and alpha=2 excluded)
+B-NEGATIVE = yes (Form B is interior; an eps != 0 ray passes)
+B-BLIND = yes for a2_FS, c_s^2, caustics
+B6 INCONSISTENT = yes (Part A's law is n=2, and a2_IL(n=2) < 0)
+FAILS: none
+WROTE qw8_p2_results.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

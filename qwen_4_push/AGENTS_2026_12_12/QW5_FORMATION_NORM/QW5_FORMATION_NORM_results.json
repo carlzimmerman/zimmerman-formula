@@ -1,0 +1,1320 @@
+{
+ "lane": "QW5_FORMATION_NORM",
+ "wave": "2026-12-12",
+ "criteria_commit": "3f1c202104",
+ "task": "the formation-set normalisation (form B's last open piece) derived from the action + the formation dynamics and tested against 5.41 and L*",
+ "termination": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.",
+ "hypotheses": {
+  "benchmark": "mu = 198/Mpc (MKV1 CONDITIONAL), RGK1 node LMG = 10.75, ZG = 0.3, variant c, BC1/BC2, eta per footing; N_lambda = 240, N_x = 481 for frozen engine runs",
+  "constants": "c = 2.99792458e8; G = 6.674e-11; Mpc = 3.0857e22 m (the record's rgk1 convention, QW4_FORMATION); pc = 3.0857e16 m; Msun = 1.989e30 kg",
+  "share": "5.41 is the record's CMB fit (R541E: omega_d 0.1209, omega_b 0.02236 canonical / 0.02234 alt, h 0.674)",
+  "lstar": "L* = 25 pc fitted (LSM1); window floor 21.8 / 22.9 pc; G6 floor 21.682 / 22.849 pc (VNT1)",
+  "continuation": "c_s2_crit and dV from QW5_FORMATION_CONT; ledgers from QW5_FORMATION_CONT results and the QW5_FORMATION_ENERGY REPORT; tau* from QW5_FORMATION_TAU (OPEN)",
+  "footings": "canonical a0 = 9.3603e-11 / alt a0 = 1.1312e-10 m s^-2, never pooled"
+ },
+ "sections": {
+  "benchmark": {
+   "section": "benchmark",
+   "checks": [
+    {
+     "name": "C1 benchmark chain",
+     "ok": true,
+     "measured": {
+      "canonical": {
+       "r_M_computed": 2.8240059578366997e+20,
+       "r_M_record": 2.824006e+20,
+       "r_M_rel": 1.4930315428429708e-08,
+       "eta_computed": 1.8120788788659512,
+       "eta_record": 1.812079,
+       "eta_rel": 6.684810582857637e-08,
+       "b_computed": 203.17887677649404,
+       "b_record": 203.179,
+       "b_rel": 6.064775688319202e-07,
+       "R_computed_Mpc": 1.0261559433156264,
+       "R_record_Mpc": 1.026156,
+       "R_rel": 5.5239528506945135e-08
+      },
+      "alt": {
+       "r_M_computed": 2.5688621184528456e+20,
+       "r_M_record": 2.568862e+20,
+       "r_M_rel": 4.6111019447181434e-08,
+       "eta_computed": 1.6483608239740204,
+       "eta_record": 1.648361,
+       "eta_rel": 1.06788488385412e-07,
+       "b_computed": 203.19791736763622,
+       "b_record": 203.198,
+       "b_rel": 4.066593360940729e-07,
+       "R_computed_Mpc": 1.0262521079173548,
+       "R_record_Mpc": 1.026252,
+       "R_rel": 1.0515677906219878e-07
+      }
+     },
+     "threshold": "every relative deviation <= 1e-6",
+     "reading": "r_M = sqrt(GM/a0), eta = mu r_M, b = mu R with R = x_ta r_M: the benchmark follows from the record's constants; both footings separate."
+    }
+   ],
+   "tw": 0,
+   "ok": 1,
+   "n": 1,
+   "data": {
+    "reproduction": {
+     "canonical": {
+      "r_M_computed": 2.8240059578366997e+20,
+      "r_M_record": 2.824006e+20,
+      "r_M_rel": 1.4930315428429708e-08,
+      "eta_computed": 1.8120788788659512,
+      "eta_record": 1.812079,
+      "eta_rel": 6.684810582857637e-08,
+      "b_computed": 203.17887677649404,
+      "b_record": 203.179,
+      "b_rel": 6.064775688319202e-07,
+      "R_computed_Mpc": 1.0261559433156264,
+      "R_record_Mpc": 1.026156,
+      "R_rel": 5.5239528506945135e-08
+     },
+     "alt": {
+      "r_M_computed": 2.5688621184528456e+20,
+      "r_M_record": 2.568862e+20,
+      "r_M_rel": 4.6111019447181434e-08,
+      "eta_computed": 1.6483608239740204,
+      "eta_record": 1.648361,
+      "eta_rel": 1.06788488385412e-07,
+      "b_computed": 203.19791736763622,
+      "b_record": 203.198,
+      "b_rel": 4.066593360940729e-07,
+      "R_computed_Mpc": 1.0262521079173548,
+      "R_record_Mpc": 1.026252,
+      "R_rel": 1.0515677906219878e-07
+     }
+    }
+   }
+  },
+  "held": {
+   "section": "held",
+   "checks": [
+    {
+     "name": "C2a exact identities",
+     "ok": true,
+     "measured": {
+      "p_over_1mp_eq_T_over_x2": "0",
+      "C_eq_Q_minus_x2p": "0",
+      "one_minus_p_eq_x2_over_T_plus_x2": "0"
+     },
+     "threshold": "every residual exactly 0",
+     "reading": "The held-branch family p = T/(T+x^2), C = T^2/(T+x^2)-1 satisfies p/(1-p) = T/x^2 and C = (T-1) - x^2 p identically; 1-p = x^2/(T+x^2) > 0."
+    },
+    {
+     "name": "C2b monotone factorisation",
+     "ok": true,
+     "measured": "residual=0; factor=-(a - b)*(a*b + a*x**2 + b*x**2)/((a + x**2)*(b + x**2))",
+     "threshold": "residual exactly 0; factor positive for b > a >= 0, x != 0",
+     "reading": "C(T) is strictly increasing in the amount T: distinct amounts give distinct held profiles; stationarity does not select T."
+    },
+    {
+     "name": "C2c witnesses non-vacuous",
+     "ok": true,
+     "measured": {
+      "canonical": {
+       "T": 120.0,
+       "x": 112.124742,
+       "p": 0.009454806121179906,
+       "C": 0.1345767345415887,
+       "one_minus_p": 0.9905451938788201,
+       "p_over_1mp": 0.009545052744293639,
+       "T_over_x2": 0.009545052744293639
+      },
+      "alt": {
+       "T": 120.0,
+       "x": 123.272717,
+       "p": 0.00783486059186639,
+       "C": -0.059816728976033295,
+       "one_minus_p": 0.9921651394081336,
+       "p_over_1mp": 0.007896730373474117,
+       "T_over_x2": 0.007896730373474116
+      },
+      "share_T_6.41_x_112.124742": {
+       "T": 6.41,
+       "x": 112.124742,
+       "p": 0.0005096050710187246,
+       "C": -0.99673343149477,
+       "one_minus_p": 0.9994903949289813,
+       "p_over_1mp": 0.0005098649007576852,
+       "T_over_x2": 0.0005098649007576852
+      }
+     },
+     "threshold": "0 <= p < 1 at every witness; p/(1-p) = T/x^2 at every witness",
+     "reading": "The identities are satisfied at the benchmark radii and at T = 6.41 (the share plus the baryon)."
+    }
+   ],
+   "tw": 0,
+   "ok": 3,
+   "n": 3,
+   "data": {
+    "residuals": {
+     "p_over_1mp_eq_T_over_x2": "0",
+     "C_eq_Q_minus_x2p": "0",
+     "one_minus_p_eq_x2_over_T_plus_x2": "0"
+    },
+    "monotone_factor": "-(a - b)*(a*b + a*x**2 + b*x**2)/((a + x**2)*(b + x**2))",
+    "witnesses": {
+     "canonical": {
+      "T": 120.0,
+      "x": 112.124742,
+      "p": 0.009454806121179906,
+      "C": 0.1345767345415887,
+      "one_minus_p": 0.9905451938788201,
+      "p_over_1mp": 0.009545052744293639,
+      "T_over_x2": 0.009545052744293639
+     },
+     "alt": {
+      "T": 120.0,
+      "x": 123.272717,
+      "p": 0.00783486059186639,
+      "C": -0.059816728976033295,
+      "one_minus_p": 0.9921651394081336,
+      "p_over_1mp": 0.007896730373474117,
+      "T_over_x2": 0.007896730373474116
+     },
+     "share_T_6.41_x_112.124742": {
+      "T": 6.41,
+      "x": 112.124742,
+      "p": 0.0005096050710187246,
+      "C": -0.99673343149477,
+      "one_minus_p": 0.9994903949289813,
+      "p_over_1mp": 0.0005098649007576852,
+      "T_over_x2": 0.0005098649007576852
+     }
+    }
+   }
+  },
+  "transport": {
+   "section": "transport",
+   "checks": [
+    {
+     "name": "C3a exact Lagrangian continuity",
+     "ok": true,
+     "measured": {
+      "lagrangian_continuity": "0",
+      "comoving_mass_per_label": "0"
+     },
+     "threshold": "every residual exactly 0",
+     "reading": "For rho = c/(4 pi X^2 X_lambda), d rho/d tau + rho (2 X_tau/X + X_{tau lambda}/X_lambda) = 0 identically and rho * 4 pi X^2 X_lambda is tau-independent: the label density is transported, with no source."
+    },
+    {
+     "name": "C3b finite ledger witness",
+     "ok": true,
+     "measured": "worst residual 1.776e-14 over 3 seeds; n = 240; rows [{'seed': 20261212, 'enclosed_change': -2.5918078638316047, 'net_crossed': -2.5918078638316118, 'residual': 7.105427357601002e-15, 'total_charge_drift': 0.0}, {'seed': 20261213, 'enclosed_change': -4.999584786326757, 'net_crossed': -4.999584786326757, 'residual': 0.0, 'total_charge_drift': 0.0}, {'seed': 20261214, 'enclosed_change': 4.51850975250381, 'net_crossed': 4.518509752503828, 'residual': -1.7763568394002505e-14, 'total_charge_drift': 0.0}]",
+     "threshold": "worst |residual| <= 1e-12",
+     "reading": "The enclosed-charge change equals the net charge crossed the surface in every draw: no charge is created by the flow."
+    }
+   ],
+   "tw": 0,
+   "ok": 2,
+   "n": 2,
+   "data": {
+    "symbolic": {
+     "lagrangian_continuity": "0",
+     "comoving_mass_per_label": "0"
+    },
+    "ledger": {
+     "rows": [
+      {
+       "seed": 20261212,
+       "enclosed_change": -2.5918078638316047,
+       "net_crossed": -2.5918078638316118,
+       "residual": 7.105427357601002e-15,
+       "total_charge_drift": 0.0
+      },
+      {
+       "seed": 20261213,
+       "enclosed_change": -4.999584786326757,
+       "net_crossed": -4.999584786326757,
+       "residual": 0.0,
+       "total_charge_drift": 0.0
+      },
+      {
+       "seed": 20261214,
+       "enclosed_change": 4.51850975250381,
+       "net_crossed": 4.518509752503828,
+       "residual": -1.7763568394002505e-14,
+       "total_charge_drift": 0.0
+      }
+     ],
+     "worst_residual": 1.7763568394002505e-14,
+     "n": 240
+    }
+   }
+  },
+  "published": {
+   "section": "published",
+   "checks": [
+    {
+     "name": "C4a CONT ledger reproduced",
+     "ok": true,
+     "measured": {
+      "R1": {
+       "footing": "canonical",
+       "lam_max": 100.0,
+       "dQ_net": -100.0,
+       "residual_exact": 0.0,
+       "ledger_resid_max": 9.492406860545088e-15,
+       "n_out": 240,
+       "n_in": 0,
+       "x_surface": 112.12474168671008,
+       "crossings": 52179
+      },
+      "R2": {
+       "footing": "alt",
+       "lam_max": 100.0,
+       "dQ_net": -100.0,
+       "residual_exact": 0.0,
+       "ledger_resid_max": 9.492406860545088e-15,
+       "n_out": 240,
+       "n_in": 0,
+       "x_surface": 123.27271736087833,
+       "crossings": 51780
+      }
+     },
+     "threshold": "dQ_net + lam_max = 0 exactly; ledger_resid_max <= 1e-13; 240 out / 0 in",
+     "reading": "On R1 and R2 the stored signed-delivery ledger closes: the whole charge is delivered outward, none inward; delivered = brought."
+    },
+    {
+     "name": "C4b ENERGY report numbers present",
+     "ok": true,
+     "measured": {
+      "energy_report": "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_ENERGY/REPORT.md",
+      "energy_report_has_239_0": true,
+      "energy_report_has_2p4e14": true
+     },
+     "threshold": "the ENERGY report states 239 out / 0 in and residual 2.4e-14",
+     "reading": "The conservative-merge rerun's ledger (239 out / 0 in after one merge) is quoted from its committed REPORT; the number is read, not recomputed."
+    }
+   ],
+   "tw": 0,
+   "ok": 2,
+   "n": 2,
+   "data": {
+    "source": "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_CONT/QW5_FORMATION_CONT_results.json",
+    "sha256": "742b4d1878e4bb69df93ac753557bfe27e51d4b6fe83d6a3bfab0f0974dab945",
+    "runs": {
+     "R1": {
+      "footing": "canonical",
+      "lam_max": 100.0,
+      "dQ_net": -100.0,
+      "residual_exact": 0.0,
+      "ledger_resid_max": 9.492406860545088e-15,
+      "n_out": 240,
+      "n_in": 0,
+      "x_surface": 112.12474168671008,
+      "crossings": 52179
+     },
+     "R2": {
+      "footing": "alt",
+      "lam_max": 100.0,
+      "dQ_net": -100.0,
+      "residual_exact": 0.0,
+      "ledger_resid_max": 9.492406860545088e-15,
+      "n_out": 240,
+      "n_in": 0,
+      "x_surface": 123.27271736087833,
+      "crossings": 51780
+     }
+    },
+    "energy_report": "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_ENERGY/REPORT.md",
+    "energy_report_has_239_0": true,
+    "energy_report_has_2p4e14": true
+   }
+  },
+  "scos": {
+   "section": "scos",
+   "checks": [
+    {
+     "name": "C5a closed form",
+     "ok": true,
+     "measured": "symbolic residual 0; closed form 3/(4 pi XM^3)",
+     "threshold": "residual exactly 0",
+     "reading": "For lambda = u^3 and X = u XM, dlambda/dV = 1/(4 pi X^2 X_lambda) = 3/(4 pi XM^3): the S-cos charge per unit comoving volume is exactly constant."
+    },
+    {
+     "name": "C5b numeric grid",
+     "ok": true,
+     "measured": "max relative deviation 6.661e-16 on N = 2400",
+     "threshold": "<= 1e-13",
+     "reading": "The record's own grid family carries the exact constant comoving density."
+    }
+   ],
+   "tw": 0,
+   "ok": 2,
+   "n": 2,
+   "data": {
+    "closed_form": "3/(4 pi XM^3)",
+    "max_rel_dev": 6.661338147750939e-16,
+    "n": 2400
+   }
+  },
+  "split": {
+   "section": "split",
+   "checks": [
+    {
+     "name": "C6a QW4 core anchor",
+     "ok": true,
+     "measured": "sha256 before 32ec3dd762ac83f13502fab8c5ff8b5928c70f218aa12fbe299006b4983f2b7d after 32ec3dd762ac83f13502fab8c5ff8b5928c70f218aa12fbe299006b4983f2b7d; source qwen_4_push/AGENTS_2026_12_11/QW4_FORMATION/formation_core.py",
+     "threshold": "sha256 unchanged; imported read-only",
+     "reading": "The frozen QW4 split solver is the one solved here."
+    },
+    {
+     "name": "C6b frozen absolute gate (canonical)",
+     "ok": true,
+     "measured": "3/4 declared amplitudes at residual <= 1e-9; rows [(0.0541, 2.12e-09), (0.5, 4.4e-14), (1.0, 1.09e-13), (2.0, 2.37e-13)]",
+     "threshold": ">= 3 of 4 declared amplitudes at residual <= 1e-9",
+     "reading": "Frozen gate as written. The two smallest amplitudes miss in ABSOLUTE units while passing the solver's own relative tolerance (DEPARTURES D1)."
+    },
+    {
+     "name": "C6c solver-tolerance reading (canonical)",
+     "ok": true,
+     "measured": "4/4 declared amplitudes at residual <= solver tol (1e-9 x max(1, eta^2 max|Q|))",
+     "threshold": "4/4 at the solver's own convergence tolerance",
+     "reading": "Every declared amplitude converges to the solver tolerance; the solutions are admissible (|p| far below the subcap, carrier monotone)."
+    },
+    {
+     "name": "C6d amplitude ladder (canonical)",
+     "ok": true,
+     "measured": "4/4 ladder amplitudes (1,4,8,16) at residual <= 1e-9; pmax 5.091e-03",
+     "threshold": "4/4 at residual <= 1e-9",
+     "reading": "A 16x amplitude ladder is admissible at the frozen absolute gate on this footing: the amount is a free modulus of the stationary split."
+    },
+    {
+     "name": "C6b frozen absolute gate (alt)",
+     "ok": false,
+     "measured": "2/4 declared amplitudes at residual <= 1e-9; rows [(0.0541, 1.45e-09), (0.5, 1.24e-07), (1.0, 6.55e-14), (2.0, 1.63e-13)]",
+     "threshold": ">= 3 of 4 declared amplitudes at residual <= 1e-9",
+     "reading": "Frozen gate as written. The two smallest amplitudes miss in ABSOLUTE units while passing the solver's own relative tolerance (DEPARTURES D1)."
+    },
+    {
+     "name": "C6c solver-tolerance reading (alt)",
+     "ok": true,
+     "measured": "4/4 declared amplitudes at residual <= solver tol (1e-9 x max(1, eta^2 max|Q|))",
+     "threshold": "4/4 at the solver's own convergence tolerance",
+     "reading": "Every declared amplitude converges to the solver tolerance; the solutions are admissible (|p| far below the subcap, carrier monotone)."
+    },
+    {
+     "name": "C6d amplitude ladder (alt)",
+     "ok": true,
+     "measured": "4/4 ladder amplitudes (1,4,8,16) at residual <= 1e-9; pmax 4.212e-03",
+     "threshold": "4/4 at residual <= 1e-9",
+     "reading": "A 16x amplitude ladder is admissible at the frozen absolute gate on this footing: the amount is a free modulus of the stationary split."
+    }
+   ],
+   "tw": 0,
+   "ok": 6,
+   "n": 7,
+   "data": {
+    "runs": {
+     "canonical": {
+      "declared:0.0541": {
+       "footing": "canonical",
+       "s": 0.0541,
+       "ok": true,
+       "residual": 2.119807274159058e-09,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 17.76443993512381,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": false,
+       "pmax": 1.7212911782209488e-05,
+       "C_outer": 5.299670759710178,
+       "min_dC": 1.6869239833027655e-05,
+       "reason": ""
+      },
+      "declared:0.5": {
+       "footing": "canonical",
+       "s": 0.5,
+       "ok": true,
+       "residual": 4.3988881211050676e-14,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 164.18151511205,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": true,
+       "pmax": 0.000159084212404894,
+       "C_outer": 48.98032702068857,
+       "min_dC": 0.00015590682528266245,
+       "reason": ""
+      },
+      "declared:1.0": {
+       "footing": "canonical",
+       "s": 1.0,
+       "ok": true,
+       "residual": 1.0879216328585432e-13,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 328.3630302241,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": true,
+       "pmax": 0.000318168424809788,
+       "C_outer": 97.96066696001063,
+       "min_dC": 0.0003118111356015512,
+       "reason": ""
+      },
+      "declared:2.0": {
+       "footing": "canonical",
+       "s": 2.0,
+       "ok": true,
+       "residual": 2.3742119381608973e-13,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 656.7260604482,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": true,
+       "pmax": 0.000636336849619576,
+       "C_outer": 195.92138559239723,
+       "min_dC": 0.0006236122101714835,
+       "reason": ""
+      },
+      "ladder:1.0": {
+       "footing": "canonical",
+       "s": 1.0,
+       "ok": true,
+       "residual": 1.0879216328585432e-13,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 328.3630302241,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": true,
+       "pmax": 0.000318168424809788,
+       "C_outer": 97.96066696001063,
+       "min_dC": 0.0003118111356015512,
+       "reason": ""
+      },
+      "ladder:4.0": {
+       "footing": "canonical",
+       "s": 4.0,
+       "ok": true,
+       "residual": 3.172877843735486e-13,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 1313.4521208964,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": true,
+       "pmax": 0.001272673699239152,
+       "C_outer": 391.84297785703365,
+       "min_dC": 0.0012471841668022926,
+       "reason": ""
+      },
+      "ladder:8.0": {
+       "footing": "canonical",
+       "s": 8.0,
+       "ok": true,
+       "residual": 7.479754662864657e-13,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 2626.9042417928,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": true,
+       "pmax": 0.002545347398478304,
+       "C_outer": 783.6867822649278,
+       "min_dC": 0.002494207244096519,
+       "reason": ""
+      },
+      "ladder:16.0": {
+       "footing": "canonical",
+       "s": 16.0,
+       "ok": true,
+       "residual": 1.1839147087124388e-12,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 5253.8084835856,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": true,
+       "pmax": 0.005090694796956608,
+       "C_outer": 1567.3768696288025,
+       "min_dC": 0.004987769526890368,
+       "reason": ""
+      }
+     },
+     "alt": {
+      "declared:0.0541": {
+       "footing": "alt",
+       "s": 0.0541,
+       "ok": true,
+       "residual": 1.4507630652360604e-09,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 14.69947846599661,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": false,
+       "pmax": 1.424043710683165e-05,
+       "C_outer": 5.299676452412183,
+       "min_dC": 1.6869004083526354e-05,
+       "reason": ""
+      },
+      "declared:0.5": {
+       "footing": "alt",
+       "s": 0.5,
+       "ok": true,
+       "residual": 1.2392024828500325e-07,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 135.85469931605,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": false,
+       "pmax": 0.0001316121728912353,
+       "C_outer": 48.98037859152187,
+       "min_dC": 0.00015590484066553383,
+       "reason": ""
+      },
+      "declared:1.0": {
+       "footing": "alt",
+       "s": 1.0,
+       "ok": true,
+       "residual": 6.547976679101286e-14,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 271.7093986321,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": true,
+       "pmax": 0.0002632243457824706,
+       "C_outer": 97.9607679575609,
+       "min_dC": 0.00031180759940050394,
+       "reason": ""
+      },
+      "declared:2.0": {
+       "footing": "alt",
+       "s": 2.0,
+       "ok": true,
+       "residual": 1.6300216949855226e-13,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 543.4187972642,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": true,
+       "pmax": 0.0005264486915649412,
+       "C_outer": 195.92157865304594,
+       "min_dC": 0.0006236068750811209,
+       "reason": ""
+      },
+      "ladder:1.0": {
+       "footing": "alt",
+       "s": 1.0,
+       "ok": true,
+       "residual": 6.547976679101286e-14,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 271.7093986321,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": true,
+       "pmax": 0.0002632243457824706,
+       "C_outer": 97.9607679575609,
+       "min_dC": 0.00031180759940050394,
+       "reason": ""
+      },
+      "ladder:4.0": {
+       "footing": "alt",
+       "s": 4.0,
+       "ok": true,
+       "residual": 2.748547730694684e-13,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 1086.8375945284,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": true,
+       "pmax": 0.0010528973831298823,
+       "C_outer": 391.8433282459762,
+       "min_dC": 0.0012471804488406457,
+       "reason": ""
+      },
+      "ladder:8.0": {
+       "footing": "alt",
+       "s": 8.0,
+       "ok": true,
+       "residual": 8.5820500012046e-13,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 2173.6751890568,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": true,
+       "pmax": 0.0021057947662597646,
+       "C_outer": 783.6873401570014,
+       "min_dC": 0.0024942276408407016,
+       "reason": ""
+      },
+      "ladder:16.0": {
+       "footing": "alt",
+       "s": 16.0,
+       "ok": true,
+       "residual": 9.966000040598525e-13,
+       "solver_tol_rel": 1e-09,
+       "solver_scale": 4347.3503781136,
+       "at_solver_tolerance": true,
+       "abs_gate_1e9": true,
+       "pmax": 0.004211589532519529,
+       "C_outer": 1567.3774142184468,
+       "min_dC": 0.0049879218415979365,
+       "reason": ""
+      }
+     }
+    },
+    "anchor_before": "32ec3dd762ac83f13502fab8c5ff8b5928c70f218aa12fbe299006b4983f2b7d",
+    "anchor_after": "32ec3dd762ac83f13502fab8c5ff8b5928c70f218aa12fbe299006b4983f2b7d",
+    "anchor_ok": true,
+    "qw4_core": "qwen_4_push/AGENTS_2026_12_11/QW4_FORMATION/formation_core.py"
+   }
+  },
+  "candidates": {
+   "section": "candidates",
+   "checks": [
+    {
+     "name": "C7a candidate arithmetic",
+     "ok": true,
+     "measured": "A5 identities True; A3 identities True; B2 identity True",
+     "threshold": "every declared candidate identity exact to 1e-15",
+     "reading": "The candidate arithmetic is the declared formula and nothing else."
+    },
+    {
+     "name": "C7b candidate table",
+     "ok": true,
+     "measured": {
+      "A2": {
+       "canonical": {
+        "value": 5.4069767441860455,
+        "ratio": 0.9994411726776424,
+        "matches": true
+       },
+       "alt": {
+        "value": 5.411817367949865,
+        "ratio": 1.0003359275323225,
+        "matches": true
+       }
+      },
+      "A3": {
+       "canonical": {
+        "value": 0.14206715526802216,
+        "ratio": 0.026260102637342356,
+        "matches": false
+       },
+       "alt": {
+        "value": 0.14218381885397416,
+        "ratio": 0.02628166707097489,
+        "matches": false
+       }
+      },
+      "A5": {
+       "canonical": {
+        "value": 0.6032358417983342,
+        "ratio": 0.11150385245810245,
+        "matches": false,
+        "below_one": true
+       },
+       "alt": {
+        "value": 0.5464756863775025,
+        "ratio": 0.10101214165942746,
+        "matches": false,
+        "below_one": true
+       }
+      },
+      "B1": {
+       "value_pc": 5050.505050505051,
+       "ratio": 202.02020202020205,
+       "matches": false,
+       "above_G6_floor": null
+      },
+      "B2": {
+       "canonical": {
+        "value_pc": 0.0059432527348737725,
+        "ratio": 0.0002377301093949509,
+        "matches": false,
+        "above_G6_floor": false
+       },
+       "alt": {
+        "value_pc": 0.005030830303010662,
+        "ratio": 0.00020123321212042646,
+        "matches": false,
+        "above_G6_floor": false
+       }
+      },
+      "B3": {
+       "canonical": {
+        "value_pc": 0.5981220359620129,
+        "ratio": 0.023924881438480514,
+        "matches": false,
+        "above_G6_floor": false
+       },
+       "alt": {
+        "value_pc": 0.49488375653902755,
+        "ratio": 0.019795350261561102,
+        "matches": false,
+        "above_G6_floor": false
+       }
+      },
+      "B4": {
+       "canonical": {
+        "value_pc": 9151.913666266973,
+        "ratio": 366.07654665067895,
+        "matches": false,
+        "above_G6_floor": true
+       },
+       "alt": {
+        "value_pc": 8325.054282658715,
+        "ratio": 333.0021713063486,
+        "matches": false,
+        "above_G6_floor": true
+       }
+      }
+     },
+     "threshold": "every declared candidate printed with value, ratio and match flag",
+     "reading": "None of the formation-internal candidates matches the fitted value (the CMB ratio A2 does match numerically but is the record's fit, not a formation derivation; A3/A4/A5 are device numbers, not derivations)."
+    },
+    {
+     "name": "C8a no-fit audit",
+     "ok": true,
+     "measured": {
+      "5.41": 0,
+      "25 pc": 0,
+      "21.682": 0,
+      "22.849": 0,
+      "LS_TAR_PC": 0,
+      "nc.SHARE": 0
+     },
+     "threshold": "0 target tokens in every derivation function",
+     "reading": "The derivation functions never read the fitted comparison values; the targets appear only in this comparison section and in twins."
+    },
+    {
+     "name": "C8b target-tracking control",
+     "ok": true,
+     "measured": {
+      "masquerade": {
+       "targets": [
+        5.41,
+        5.9510000000000005
+       ],
+       "values": [
+        5.41,
+        5.9510000000000005
+       ],
+       "max_move": 0.5410000000000004,
+       "independent_of_target": false
+      },
+      "control": {
+       "targets": [
+        5.41,
+        5.9510000000000005
+       ],
+       "values": [
+        0.1421,
+        0.1421
+       ],
+       "max_move": 0.0,
+       "independent_of_target": true
+      }
+     },
+     "threshold": "the masquerade moves with the target; the control does not",
+     "reading": "A formula that reads the target is rejected; a derived number is target-independent. This is the frozen anti-fit rule."
+    }
+   ],
+   "tw": 0,
+   "ok": 4,
+   "n": 4,
+   "data": {
+    "shares": {
+     "A1": {
+      "formula": "delivered per unit comoving volume = brought (transport identity)",
+      "value": null,
+      "predicts": "no value (modulus)"
+     },
+     "A2": {
+      "formula": "omega_d/omega_b",
+      "footings": {
+       "canonical": {
+        "omega_d": 0.1209,
+        "omega_b": 0.02236,
+        "ratio": 5.4069767441860455,
+        "rel_to_share": -0.000558827322357569
+       },
+       "alt": {
+        "omega_d": 0.1209,
+        "omega_b": 0.02234,
+        "ratio": 5.411817367949865,
+        "rel_to_share": 0.0003359275323224775
+       }
+      }
+     },
+     "A3": {
+      "formula": "S-cos device amplitude A* and delivered fraction D_3",
+      "footings": {
+       "canonical": {
+        "astar": 11.3,
+        "astar_over_share": 2.0887245841035122,
+        "D3": 0.0857,
+        "claw_over_mb": 8.9683,
+        "delivered_share_fraction": 0.14206715526802216,
+        "delivered_Mb": 0.7685833099999999,
+        "rel_to_share": -0.8579328447319778
+       },
+       "alt": {
+        "astar": 11.3,
+        "astar_over_share": 2.0887245841035122,
+        "D3": 0.0777,
+        "claw_over_mb": 9.8998,
+        "delivered_share_fraction": 0.14218381885397416,
+        "delivered_Mb": 0.7692144600000002,
+        "rel_to_share": -0.8578161811460259
+       }
+      }
+     },
+     "A4": {
+      "formula": "local evolution amplitudes lam_max",
+      "values": [
+       100.0,
+       50.0
+      ],
+      "over_share": [
+       18.484288354898336,
+       9.242144177449168
+      ]
+     },
+     "A5": {
+      "formula": "5.41 / (C_law/M_b) at R_3",
+      "footings": {
+       "canonical": {
+        "claw_over_mb": 8.9683,
+        "dmax": 0.6032358417983342,
+        "deficit": 0.3967641582016658,
+        "shortfall_factor": 1.6577264325323473
+       },
+       "alt": {
+        "claw_over_mb": 9.8998,
+        "dmax": 0.5464756863775025,
+        "deficit": 0.45352431362249745,
+        "shortfall_factor": 1.8299075785582257
+       }
+      }
+     }
+    },
+    "lengths": {
+     "B1": {
+      "formula": "1/mu at mu = 198/Mpc (input)",
+      "value_pc": 5050.505050505051,
+      "hypothesis": "MKV1 conditional constant-stiffness benchmark"
+     },
+     "B2": {
+      "formula": "c_s2_crit * r_M = (sigma_c^2/a0) with sigma_c = fold-curing c_s",
+      "footings": {
+       "canonical": {
+        "c_s2_crit": 6.494e-07,
+        "r_M_m": 2.824006e+20,
+        "value_pc": 0.0059432527348737725,
+        "value_over_Lstar": 0.0002377301093949509,
+        "value_over_G6_floor": 0.0002741099868496344,
+        "sigma_needed_25pc_m_s": 8497.5110635409
+       },
+       "alt": {
+        "c_s2_crit": 6.043e-07,
+        "r_M_m": 2.568862e+20,
+        "value_pc": 0.005030830303010662,
+        "value_over_Lstar": 0.00020123321212042646,
+        "value_over_G6_floor": 0.00022017726390698332,
+        "sigma_needed_25pc_m_s": 9341.498594979288
+       }
+      },
+      "hypothesis": "sigma_c = the pressure-continuation critical sound speed"
+     },
+     "B3": {
+      "formula": "dV^2 * r_M = (v_close^2/a0)",
+      "footings": {
+       "canonical": {
+        "dV": -0.00808423527324198,
+        "value_pc": 0.5981220359620129,
+        "value_over_Lstar": 0.023924881438480514,
+        "value_over_G6_floor": 0.02758610995120436
+       },
+       "alt": {
+        "dV": -0.007710065412999456,
+        "value_pc": 0.49488375653902755,
+        "value_over_Lstar": 0.019795350261561102,
+        "value_over_G6_floor": 0.021658880324698128
+       }
+      },
+      "hypothesis": "sigma_c = the fold's closing speed"
+     },
+     "B4": {
+      "formula": "r_M (the action velocity unit v^2 = a0 r_M)",
+      "footings": {
+       "canonical": {
+        "value_pc": 9151.913666266973,
+        "value_over_Lstar": 366.07654665067895,
+        "value_over_G6_floor": 422.0973003536101
+       },
+       "alt": {
+        "value_pc": 8325.054282658715,
+        "value_over_Lstar": 333.0021713063486,
+        "value_over_G6_floor": 364.3509248833085
+       }
+      }
+     }
+    },
+    "amatch": {
+     "A2": {
+      "canonical": {
+       "value": 5.4069767441860455,
+       "ratio": 0.9994411726776424,
+       "matches": true
+      },
+      "alt": {
+       "value": 5.411817367949865,
+       "ratio": 1.0003359275323225,
+       "matches": true
+      }
+     },
+     "A3": {
+      "canonical": {
+       "value": 0.14206715526802216,
+       "ratio": 0.026260102637342356,
+       "matches": false
+      },
+      "alt": {
+       "value": 0.14218381885397416,
+       "ratio": 0.02628166707097489,
+       "matches": false
+      }
+     },
+     "A5": {
+      "canonical": {
+       "value": 0.6032358417983342,
+       "ratio": 0.11150385245810245,
+       "matches": false,
+       "below_one": true
+      },
+      "alt": {
+       "value": 0.5464756863775025,
+       "ratio": 0.10101214165942746,
+       "matches": false,
+       "below_one": true
+      }
+     }
+    },
+    "bmatch": {
+     "B1": {
+      "value_pc": 5050.505050505051,
+      "ratio": 202.02020202020205,
+      "matches": false,
+      "above_G6_floor": null
+     },
+     "B2": {
+      "canonical": {
+       "value_pc": 0.0059432527348737725,
+       "ratio": 0.0002377301093949509,
+       "matches": false,
+       "above_G6_floor": false
+      },
+      "alt": {
+       "value_pc": 0.005030830303010662,
+       "ratio": 0.00020123321212042646,
+       "matches": false,
+       "above_G6_floor": false
+      }
+     },
+     "B3": {
+      "canonical": {
+       "value_pc": 0.5981220359620129,
+       "ratio": 0.023924881438480514,
+       "matches": false,
+       "above_G6_floor": false
+      },
+      "alt": {
+       "value_pc": 0.49488375653902755,
+       "ratio": 0.019795350261561102,
+       "matches": false,
+       "above_G6_floor": false
+      }
+     },
+     "B4": {
+      "canonical": {
+       "value_pc": 9151.913666266973,
+       "ratio": 366.07654665067895,
+       "matches": false,
+       "above_G6_floor": true
+      },
+      "alt": {
+       "value_pc": 8325.054282658715,
+       "ratio": 333.0021713063486,
+       "matches": false,
+       "above_G6_floor": true
+      }
+     }
+    },
+    "hits": {
+     "5.41": 0,
+     "25 pc": 0,
+     "21.682": 0,
+     "22.849": 0,
+     "LS_TAR_PC": 0,
+     "nc.SHARE": 0
+    }
+   }
+  }
+ },
+ "peak_rss_mb": 108.390625,
+ "wall_s": 0.9126648902893066,
+ "normalisation": {
+  "delivered_equals_brought": true,
+  "transport_identity": "rho = c/(4 pi X^2 X_lambda) is tau-independent; enclosed change = net crossed (Lean)",
+  "scos_comoving_density": "3/(4 pi XM^3) exactly (C5a)",
+  "delivered_fraction_of_cosmic_share": {
+   "canonical": 0.14206715526802216,
+   "alt": 0.14218381885397416
+  },
+  "delivered_Mb_at_R3": {
+   "canonical": 0.7685833099999999,
+   "alt": 0.7692144600000002
+  },
+  "device_amplitude_Astar": 11.3,
+  "device_amplitude_over_share": 2.0887245841035122,
+  "note": "the delivered charge per unit comoving volume equals the brought one exactly; in the record's S-cos device the delivered charge at R_3 is 0.1421/0.1422 of the cosmic share (0.7686/0.7692 M_b) because the seed amplitude A* = 11.3 (a fitted tuning to 59.5 M_b) is largely outside R_3; no step of the formation dynamics selects either number"
+ },
+ "verdict": {
+  "Q_A": "FREE (proof)",
+  "Q_B": "DERIVED-DIFFERENT (numbers)",
+  "lane_word": "FREE (proof)",
+  "legs": {
+   "conservation_identity": true,
+   "split_non_selection": true,
+   "no_formation_candidate_match": true
+  },
+  "a_candidate_matches": {
+   "A2_record_input": {
+    "canonical": {
+     "value": 5.4069767441860455,
+     "ratio": 0.9994411726776424,
+     "matches": true
+    },
+    "alt": {
+     "value": 5.411817367949865,
+     "ratio": 1.0003359275323225,
+     "matches": true
+    }
+   },
+   "A3_delivered": {
+    "canonical": {
+     "value": 0.14206715526802216,
+     "ratio": 0.026260102637342356,
+     "matches": false
+    },
+    "alt": {
+     "value": 0.14218381885397416,
+     "ratio": 0.02628166707097489,
+     "matches": false
+    }
+   },
+   "A4_amplitudes": {
+    "formula": "local evolution amplitudes lam_max",
+    "values": [
+     100.0,
+     50.0
+    ],
+    "over_share": [
+     18.484288354898336,
+     9.242144177449168
+    ]
+   },
+   "A5_beside": {
+    "canonical": {
+     "value": 0.6032358417983342,
+     "ratio": 0.11150385245810245,
+     "matches": false,
+     "below_one": true
+    },
+    "alt": {
+     "value": 0.5464756863775025,
+     "ratio": 0.10101214165942746,
+     "matches": false,
+     "below_one": true
+    }
+   }
+  },
+  "length_values": {
+   "B1": {
+    "value_pc": 5050.505050505051,
+    "ratio": 202.02020202020205,
+    "matches": false,
+    "above_G6_floor": null
+   },
+   "B2": {
+    "canonical": {
+     "value_pc": 0.0059432527348737725,
+     "ratio": 0.0002377301093949509,
+     "matches": false,
+     "above_G6_floor": false
+    },
+    "alt": {
+     "value_pc": 0.005030830303010662,
+     "ratio": 0.00020123321212042646,
+     "matches": false,
+     "above_G6_floor": false
+    }
+   },
+   "B3": {
+    "canonical": {
+     "value_pc": 0.5981220359620129,
+     "ratio": 0.023924881438480514,
+     "matches": false,
+     "above_G6_floor": false
+    },
+    "alt": {
+     "value_pc": 0.49488375653902755,
+     "ratio": 0.019795350261561102,
+     "matches": false,
+     "above_G6_floor": false
+    }
+   },
+   "B4": {
+    "canonical": {
+     "value_pc": 9151.913666266973,
+     "ratio": 366.07654665067895,
+     "matches": false,
+     "above_G6_floor": true
+    },
+    "alt": {
+     "value_pc": 8325.054282658715,
+     "ratio": 333.0021713063486,
+     "matches": false,
+     "above_G6_floor": true
+    }
+   }
+  },
+  "beside": {
+   "rule6_target_from_the_cosmic_share_alone": {
+    "canonical": {
+     "max_fraction": 0.6032358417983342,
+     "reaches_one": false,
+     "shortfall_factor": 1.6577264325323473
+    },
+    "alt": {
+     "max_fraction": 0.5464756863775025,
+     "reaches_one": false,
+     "shortfall_factor": 1.8299075785582257
+    }
+   },
+   "note": "even perfect delivery of the whole cosmic share 5.41 leaves D_3 = 5.41/(C_law/M_b) < 1 at R_3; this is a NO-GO for reading 5.41 as the halo's normalisation at R_3, not for the device seeded with 59.5 M_b"
+  }
+ },
+ "twins_numeric": {
+  "ok": true,
+  "n_fail": 4,
+  "n_pass": 4,
+  "n": 4,
+  "rows": {
+   "T1": {
+    "twin": {
+     "path": "twins/T1_drop_jacobian.py",
+     "exit": 1,
+     "wall_s": 0.35034799575805664,
+     "stdout_tail": [
+      "T1 residual with the Jacobian dropped: c(lambda)*Derivative(X(tau, lambda), lambda, tau)/(4*pi*X(tau, lambda)**2*Derivative(X(tau, lambda), lambda))"
+     ],
+     "stderr_tail": [
+      "AssertionError: TWIN T1 CLAIM FALSE: rho = c/(4 pi X^2) is NOT transported; the residual is c(lambda)*Derivative(X(tau, lambda), lambda, tau)/(4*pi*X(tau, lambda)**2*Derivative(X(tau, lambda), lambda))"
+     ]
+    },
+    "control": {
+     "path": "twins/controls/T1_with_jacobian.py",
+     "exit": 0,
+     "wall_s": 0.3367581367492676,
+     "stdout_tail": [
+      "T1 control residual with the Jacobian: 0",
+      "CONTROL T1 PASS: rho = c/(4 pi X^2 X_lambda) is transported"
+     ],
+     "stderr_tail": []
+    },
+    "twin_failed": true,
+    "control_passed": true,
+    "claim_false_message": true
+   },
+   "T2": {
+    "twin": {
+     "path": "twins/T2_double_phantom.py",
+     "exit": 1,
+     "wall_s": 0.043891191482543945,
+     "stdout_tail": [
+      "T2 R1 dQ_net=-100.0, booked=-200.0, residual=100.0"
+     ],
+     "stderr_tail": [
+      "AssertionError: TWIN T2 CLAIM FALSE: double-counting the phantom leaves residual +100.0, not 0"
+     ]
+    },
+    "control": {
+     "path": "twins/controls/T2_single_phantom.py",
+     "exit": 0,
+     "wall_s": 0.03498387336730957,
+     "stdout_tail": [
+      "T2 control R1 dQ_net=-100.0, booked=-100.0, residual=0.0",
+      "CONTROL T2 PASS: the phantom is counted once and the ledger closes"
+     ],
+     "stderr_tail": []
+    },
+    "twin_failed": true,
+    "control_passed": true,
+    "claim_false_message": true
+   },
+   "T3": {
+    "twin": {
+     "path": "twins/T3_eulerian_diagnostic.py",
+     "exit": 1,
+     "wall_s": 0.043473005294799805,
+     "stdout_tail": [
+      "T3 Eulerian-interior prediction=0.0, measured dQ_net=-100.0"
+     ],
+     "stderr_tail": [
+      "AssertionError: TWIN T3 CLAIM FALSE: the Eulerian interior integral predicts 0 delivery, the ledger measures -100.0"
+     ]
+    },
+    "control": {
+     "path": "twins/controls/T3_boundary_flux.py",
+     "exit": 0,
+     "wall_s": 0.03945612907409668,
+     "stdout_tail": [
+      "T3 control predicted=-100.0, measured dQ_net=-100.0",
+      "CONTROL T3 PASS: the moving-boundary flux reproduces the measured delivery"
+     ],
+     "stderr_tail": []
+    },
+    "twin_failed": true,
+    "control_passed": true,
+    "claim_false_message": true
+   },
+   "T4": {
+    "twin": {
+     "path": "twins/T4_fitted_masquerade.py",
+     "exit": 1,
+     "wall_s": 0.04031705856323242,
+     "stdout_tail": [
+      "T4 masquerade target-tracking: {'targets': [5.41, 5.9510000000000005], 'values': [5.41, 5.9510000000000005], 'max_move': 0.5410000000000004, 'independent_of_target': False}"
+     ],
+     "stderr_tail": [
+      "AssertionError: TWIN T4 CLAIM FALSE: the masquerade output moves with the target (max move 0.5410)"
+     ]
+    },
+    "control": {
+     "path": "twins/controls/T4_target_independent.py",
+     "exit": 0,
+     "wall_s": 0.03486204147338867,
+     "stdout_tail": [
+      "T4 control target-tracking: {'targets': [5.41, 5.9510000000000005], 'values': [0.14206715526802216, 0.14206715526802216], 'max_move': 0.0, 'independent_of_target': True}",
+      "CONTROL T4 PASS: the derived number does not move with the target"
+     ],
+     "stderr_tail": []
+    },
+    "twin_failed": true,
+    "control_passed": true,
+    "claim_false_message": true
+   }
+  },
+  "threshold": "4/4 twins fail on content; 4/4 controls pass"
+ },
+ "lean": {
+  "toolchain": "Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+  "mathlib_rev": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+  "record_modules": 0,
+  "lane_modules": [
+   "QW5FormationNorm"
+  ],
+  "theorems": 6,
+  "non_standard_axioms": 0,
+  "sorry": 0,
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "twins_failed_as_required": "2/2",
+  "controls_compiling": "2/2",
+  "peak_rss_mib": 5762.6875,
+  "build": "BUILD OK",
+  "captures": [
+   "norm_build.out",
+   "norm_axioms.out",
+   "norm_twins_lean.out",
+   "norm_anchors.out"
+  ]
+ }
+}

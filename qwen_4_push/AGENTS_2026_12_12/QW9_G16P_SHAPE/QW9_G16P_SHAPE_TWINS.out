@@ -1,0 +1,45 @@
+============================================================================================================
+QW9_G16P_SHAPE · twins (each must FAIL its frozen check on content; controls PASS)
+============================================================================================================
+lane QW9_G16P_SHAPE, qwen_4_push wave 2026-12-12; FROZEN_CRITERIA.md 5498a0cd31.
+footings never pooled: canonical 9.360324825027975e-11, alt 1.1312035414413022e-10 m/s^2
+
+level f = 2.0: 380 x 332 cells; dR = 0.100 kpc to 20 kpc then x1.040; dz first 0.0050 kpc x1.030 (dz at z 0.1 / 1 / 5 kpc: 0.0078 / 0.0341 / 0.1542); box R, z to 3044 / 3046 kpc; dR at R0 0.100
+base R1 canonical q 0.668248 quad(smoothed) +0.19886 quad(source) +0.85841
+base R1 alt       q 0.664038 quad(smoothed) +0.20190 quad(source) +0.86194
+
+============================================================================================================
+T1 · carrier length removed: mu -> 100 x (lambda = 50 pc), rho_c -> rho_ph
+============================================================================================================
+  canonical q_rho base 0.668248 (check > 0.30 True) | twin 0.100348 (check > 0.30 False) -> twin DETECTED
+  alt       q_rho base 0.664038 (check > 0.30 True) | twin 0.097702 (check > 0.30 False) -> twin DETECTED
+
+============================================================================================================
+T2 · swap footings: R1 with the alt a0, labelled canonical
+============================================================================================================
+  base canonical: a0 9.360324825027975e-11 vs expected 9.360324825027975e-11 (dev 0) -> PASS
+  twin: a0 1.1312035414413022e-10 labelled canonical -> dev 20.8509% (line 1e-6) -> DETECTED
+
+============================================================================================================
+T3 · flatten to spherical: the phantom replaced by its spherical average
+============================================================================================================
+  canonical source quadrupole base +0.85841 (>= 0.50 True) | twin +0.00000 (content > 0.10 False) -> twin DETECTED
+      smoothed q_rho: base 0.668248 | twin 0.991577 (the smoothed shape would pass G1: the content check is what rejects it)
+  alt       source quadrupole base +0.86194 (>= 0.50 True) | twin +0.00000 (content > 0.10 False) -> twin DETECTED
+      smoothed q_rho: base 0.664038 | twin 0.991436 (the smoothed shape would pass G1: the content check is what rejects it)
+
+============================================================================================================
+T4 · law-form blind: the LQ round shape labelled LC
+============================================================================================================
+  canonical Kz labelled LC: true LC 71.056 (+0.00% vs target 71.056) | LQ 67.991 (-4.31%) -> twin DETECTED
+  alt       Kz labelled LC: true LC 72.389 (+0.00% vs target 72.389) | LQ 69.046 (-4.62%) -> twin DETECTED
+
+============================================================================================================
+SUMMARY
+============================================================================================================
+twins detected: 4/4 -> ALL DETECTED
+controls (mutation undone) PASS: T1 base q_rho > 0.30 (both), T2 canonical tag exact, T3 base quadrupole >= 0.50 (both),
+                                 T4 LC shape within 2%% of its own target (both)
+
+elapsed 59.0 s ; twins -> QW9_G16P_SHAPE_twins.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

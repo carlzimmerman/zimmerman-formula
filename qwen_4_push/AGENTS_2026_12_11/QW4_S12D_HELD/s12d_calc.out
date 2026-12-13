@@ -1,0 +1,21 @@
+PASS Q1 ricci2 is the Christoffel-built tensor, general symmetric h and general p
+PASS Q2 einstein2 = -2 G^(1) (standard linearized Einstein tensor)
+PASS Q3 contracted Bianchi identity, all four components (polynomial identity)  :: ricci2 divergence terms per component: [18, 18, 18, 18]
+PASS Q4a reaction divergence splits as rho (p.u) u_b plus the clock-charge delta
+PASS Q4b frozen covector: p.u = 0 exactly and the forcing is -(2 m h00 (k vz)) at b=0  :: p.u = 0 ; forcing(b=0) = -2*h00*k*m*vz ; forcing(b!=0) = 0
+PASS Q5 class Z: with R = 0 the forcing 2 m h00 (k vz) = 0, so h00 = 0 when k m vz != 0  :: the constraint is 2*k*m*vz*h00 = 0
+PASS Q6 stress-free clause load-bearing: h00 = 1 solved by a NONZERO R with the Q4 divergence  :: R00=-11/4 R11=31/32 R33=-3/64 div=['-1/2', '0', '0', '0']
+PASS Q7a witness solves the held system with R = 0, general (k, rho, vx, vz)  :: 16 components; h00 = 0
+PASS Q7b the same witness, exact rationals, five velocities (each: all 16 components zero)  :: frozen slow: h01=-1/2 h03=19/16 h11=19/30 h22=11/30 h33=0 ok=True; axial slow: h01=0 h03=15/16 h11=1/2 h22=1/2 h33=0 ok=True; slow 2: h01=-3/80 h03=809/3200 h11=2427/12800 h22=2373/12800 h33=0 ok=True; slow 2vz2=18/25: h01=-1/2 h03=89/240 h11=89/128 h22=39/128 h33=0 ok=True; superluminal: h01=-1/2 h03=-11/32 h11=11/24 h22=13/24 h33=0 ok=True
+PASS Q8 the frozen witness is not pure gauge (no xi solves h = p xi + xi p)  :: einstein2_00(witness) = 1
+PASS Q9 the witness is outside the screened sector (h03 != 0 vs gaugeTensor's h03 = 0)  :: h03 = 19/16
+PASS Q10a sector, general (vx, vz): the four-amplitude system is inconsistent (no solution)  :: linsolve -> []
+PASS Q10b sector: the relation vx^2 = (2 vz^2 - 1)(1 - vz^2) is the exact consistency condition  :: checked at five exact rational velocities
+PASS Q10c frozen slow data: vx^2 = 1/4 but the sector relation gives -105/128, no root  :: (2 vz^2 - 1)(1 - vz^2) at vz=1/4: -105/128 ; vx^2 = 1/4
+PASS Q11 general polarization: 10 equations, 9 unknowns, rank 6, a three-parameter solution family  :: rank 6, solution family free parameters: ['y5', 'y7', 'y8']
+PASS Q11b sector: 10 equations, 4 amplitudes, rank 4, augmented rank 5 -> inconsistent  :: rank(A) = 4, rank([A|b]) = 5
+PASS Q12 clock jet: Q^2 - 1 = eps (h00 + 2 u) + O(eps^2), so h00 = u = 0 keeps Q = 1 at first order  :: linear coefficient = a + 2*u ; coefficient at h00 = 0, u = 0: 0
+PASS Q13 the transverse {1,2} reaction block lies in the kernel of the divergence contraction  :: kernel = ['0', '0', '0', '0']
+PASS Q14 frozen witness data: 2 vz^2 = 1/8 < 1 and vx^2 + vz^2 = 5/16 < 1 (slow, subluminal)  :: 2 vz^2 = 1/8 ; |v|^2 = 5/16
+
+SUMMARY: 19 PASS, 0 FAIL

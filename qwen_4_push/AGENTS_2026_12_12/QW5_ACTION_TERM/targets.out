@@ -1,0 +1,108 @@
+==============================================================================
+0 -- inputs, with provenance (every number below is arithmetic on these)
+==============================================================================
+M_b                 = 5.6234132519e+10 M_sun   [qwen_4_push/AGENTS_2026_12_12/QW5_G11A_WITNESS/ constants.M_b_Msun]
+a0 canonical / alt  = 9.3603e-11 / 1.1312e-10 m s^-2  [qwen_4_push/AGENTS_2026_12_12/QW5_G11A_WITNESS/ constants.a0]
+share X             = 5.41  [qwen_4_push/AGENTS_2026_12_12/QW5_G0B_POST/ X]
+Q_req (K2)          = 2.000979e+11 can / 2.524800e+11 alt M_sun  [qwen_4_push/AGENTS_2026_12_12/QW5_G11A_WITNESS/ pairs.K2]
+R_3 (device)        = 86.53 kpc   [qwen_4_push/AGENTS_2026_12_12/QW5_G11A_WITNESS/ witnesses.C5: 'fold 3.1368 kpc, C_law/M_b 0.104806, D_fold 0.093532; R3 86.53 kpc']
+r_M canonical     = 2.824006e+20 m   [qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_NORM/ sections.benchmark C1]
+r_M alt           = 2.568862e+20 m   [qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_NORM/ sections.benchmark C1]
+
+==============================================================================
+1 -- the demand: Q_req = (C_law/M_b - 5.41) M_b, recomputed and compared
+==============================================================================
+canonical  C_law/M_b 8.968300 (precise 8.968268270)
+           Q_req = (8.968300 - 5.41) * 5.623413e+10 = 2.000979e+11 M_sun = 3.558300 M_b
+           stored 2.000979e+11, rel dev 0.00e+00 ; precise-form rel dev 8.92e-06
+           frozen-target ceiling 5.41/(C_law/M_b) = 0.603236  (needs D_3 >= 1)
+           charitable target 1 - 5.41/(C_law/M_b) = 0.396764 (stored 0.396762, rel 5.4e-06)
+           whole share / Q_req = 1.520389 M_b / M_b
+alt        C_law/M_b 9.899800 (precise 9.899788817)
+           Q_req = (9.899800 - 5.41) * 5.623413e+10 = 2.524800e+11 M_sun = 4.489800 M_b
+           stored 2.524800e+11, rel dev 0.00e+00 ; precise-form rel dev 2.49e-06
+           frozen-target ceiling 5.41/(C_law/M_b) = 0.546476  (needs D_3 >= 1)
+           charitable target 1 - 5.41/(C_law/M_b) = 0.453524 (stored 0.453524, rel 1.4e-06)
+           whole share / Q_req = 1.204953 M_b / M_b
+
+==============================================================================
+2 -- what the existing action delivers at R_3, and the in-principle ceilings
+==============================================================================
+canonical  device at R_3        0.768580 M_b = 0.216037 Q_req -> short by 4.6297x
+           frozen D_3 = 0.085700 vs 1 ; charitable 0.025495 vs 0.396764
+           fold: one-sided bound 0.383210 M_b = 0.107715 Q_req ; measured 0.009933 M_b (0.002791 Q_req)
+           (measured = D_fold 0.093532 x C_law(R_fold)/M_b 0.106198 ; the lane's REPORT table prints 0.104806 can / 2.356269 alt, its JSON carries this -- D5)
+           fold excursion Rf 0.8769 .. 25.7572 kpc ; closed-cycle net 1.310e-12 (relative)
+           D_fold (device) 0.093532 ; D_bar 0.025495 ; D_phase_max 1.034305
+alt        device at R_3        0.769210 M_b = 0.171337 Q_req -> short by 5.8369x
+           frozen D_3 = 0.077700 vs 1 ; charitable 0.023443 vs 0.453524
+           fold: one-sided bound 44.855793 M_b = 9.991391 Q_req ; measured 0.009889 M_b (0.002203 Q_req)
+           (measured = D_fold 0.004193 x C_law(R_fold)/M_b 2.358563 ; the lane's REPORT table prints 0.104806 can / 2.356269 alt, its JSON carries this -- D5)
+           fold excursion Rf 0.8502 .. 256.9607 kpc ; closed-cycle net 2.394e-07 (relative)
+           D_fold (device) 0.004193 ; D_bar 0.023443 ; D_phase_max 0.908568
+
+==============================================================================
+3 -- the donor debit and the phantom count
+==============================================================================
+canonical  debit 59.486124 M_b ; record-layout donor stock 0.000000 M_b ; overdraft 59.486124 M_b
+           device patch supply 59.50 M_b = 16.72 Q_req ; ledger residual 2.84e-14 M_b ; counted once True
+alt        debit 59.502850 M_b ; record-layout donor stock 0.000000 M_b ; overdraft 59.502850 M_b
+           device patch supply 59.50 M_b = 13.25 Q_req ; ledger residual -7.11e-15 M_b ; counted once True
+
+==============================================================================
+4 -- the channel table: every existing channel's delivered charge at R_3
+==============================================================================
+-- canonical (Q_req = 3.558300 M_b)
+   CH1 multiplier slot                          0.000000 M_b  0.000000 Q_req   0 (exact)
+   CH2 clock density coupling                   0.000000 M_b  0.000000 Q_req   0 (exact)
+   CH3a moving surface (material)               0.000000 M_b  0.000000 Q_req   0 (exact)
+   CH3a moving surface (device R_3)             0.768580 M_b  0.215996 Q_req   0.768580 M_b
+   CH3b field boundary (natural end)            0.000000 M_b  0.000000 Q_req   0 (carrier flux only)
+   CH4 F cross term                             0.000000 M_b  0.000000 Q_req   0 (exact)
+   CH5 Xdot^2 kinetic                           0.000000 M_b  0.000000 Q_req   0 (exact)
+   channels with a nonzero delivery: 1 of 7
+   max fraction of Q_req delivered by an existing channel: 0.215996
+-- alt (Q_req = 4.489800 M_b)
+   CH1 multiplier slot                          0.000000 M_b  0.000000 Q_req   0 (exact)
+   CH2 clock density coupling                   0.000000 M_b  0.000000 Q_req   0 (exact)
+   CH3a moving surface (material)               0.000000 M_b  0.000000 Q_req   0 (exact)
+   CH3a moving surface (device R_3)             0.769210 M_b  0.171324 Q_req   0.769210 M_b
+   CH3b field boundary (natural end)            0.000000 M_b  0.000000 Q_req   0 (carrier flux only)
+   CH4 F cross term                             0.000000 M_b  0.000000 Q_req   0 (exact)
+   CH5 Xdot^2 kinetic                           0.000000 M_b  0.000000 Q_req   0 (exact)
+   channels with a nonzero delivery: 1 of 7
+   max fraction of Q_req delivered by an existing channel: 0.171324
+
+==============================================================================
+5 -- the two ceilings: conservation (action-free) and the fold geometry
+==============================================================================
+canonical  frozen target needs C_law/5.41 = 1.6577 x the whole share -> excluded by conservation: True
+           charitable target needs 1.5204 x Q_req of share -> allowed by conservation: True
+           fold one-sided bound = 0.107715 Q_req -> below demand: True
+alt        frozen target needs C_law/5.41 = 1.8299 x the whole share -> excluded by conservation: True
+           charitable target needs 1.2050 x Q_req of share -> allowed by conservation: True
+           fold one-sided bound = 9.991391 Q_req -> below demand: False
+
+==============================================================================
+6 -- the geometry at R_3 and the |p| increment a delivered Q_req would make
+==============================================================================
+canonical  x_R3 = R_3/r_M = 9.4548 ; Delta p = Q_req/x^2 = 0.039805 (M_b units) ; 1/Delta p = 25.12
+           the record's own |p| at 0.8 x_ta is <= 7.943e-02 (QW5_CARRIER_NONHELD);
+           |p| < 1 is the W domain: the increment uses 0.0398 of the line
+alt        x_R3 = R_3/r_M = 10.3939 ; Delta p = Q_req/x^2 = 0.041560 (M_b units) ; 1/Delta p = 24.06
+           the record's own |p| at 0.8 x_ta is <= 7.943e-02 (QW5_CARRIER_NONHELD);
+           |p| < 1 is the W domain: the increment uses 0.0416 of the line
+
+==============================================================================
+7 -- the energy the delivery must book, and the equivalent steady rate
+==============================================================================
+tau* = 210.1824 can / 242.2951 alt  [QW5_FORMATION_TAU/REPORT.md (e930afd0f8): edge-family limits, word OPEN, tau* convention-dependent; relative half-width 0.0012 / 0.0012]
+canonical  x_ta = 112.124 r_M = 1026.156 kpc ; M(<R_3) = 5.0432e+11 M_sun
+           Delta E = G M(<R_3) Q_req (1/R_3 - 1/x_ta) = 9.1373e+51 J = 0.3633 x G M^2/R_3
+           t_form = tau* sqrt(r_M/a0) = 3.6508e+17 s = 11.569 Gyr ; steady rate = 17.2967 M_sun/yr
+alt        x_ta = 123.272 r_M = 1026.252 kpc ; M(<R_3) = 5.5671e+11 M_sun
+           Delta E = G M(<R_3) Q_req (1/R_3 - 1/x_ta) = 1.2727e+52 J = 0.4153 x G M^2/R_3
+           t_form = tau* sqrt(r_M/a0) = 3.6513e+17 s = 11.570 Gyr ; steady rate = 21.8216 M_sun/yr
+
+wrote targets.json / targets.out
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

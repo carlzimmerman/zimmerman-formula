@@ -1,0 +1,20 @@
+== QW7D_G0B_PHASE twins (must fail on content) and controls (must pass) ==
+
+[T1 ratio of averages as the average of ratios] FAILS AS REQUIRED: {'canonical': {'ratio_of_averages': 0.00898715167611976, 'D_bar': 0.025495183807590457, 'rel': 0.6474961018541826}, 'alt': {'ratio_of_averages': 0.00788991664350942, 'D_bar': 0.023443169850174583, 'rel': 0.6634449737840951}}
+[T2 phase maximum as the phase-independent statistic] FAILS AS REQUIRED: {'canonical': {'max_D': 1.068581138274488, 'D_bar': 0.025495183807590457, 'ratio': 41.91305880902686, 'max_ge_1': True}, 'alt': {'max_D': 0.9085675305277745, 'D_bar': 0.023443169850174583, 'ratio': 38.7561723237273, 'max_ge_1': False}}
+[T3 the R_3 phase average as the fold statistic] FAILS AS REQUIRED: {'canonical': {'S2': 0.08523956995393155, 'S2_defined': False, 'S3': 0.025495183807590457, 'rel': 2.3433596948045503}, 'alt': {'S2': 0.07724597297275264, 'S2_defined': False, 'S3': 0.023443169850174583, 'rel': 2.295031067318628}}
+[T4 the device patch's whole charge as the share] FAILS AS REQUIRED: {'canonical': {'q_total_Mb': 3375.00000000209, 'C_over_Mb': 8.968268269898465, 'A5_share': 0.603237976071522, 'A5_patch': 376.3268335014136}, 'alt': {'q_total_Mb': 3375.00000000209, 'C_over_Mb': 9.89978881654255, 'A5_share': 0.5464763037126498, 'A5_patch': 340.91636322205824}}
+[T5 the pericentre pin as the phase-independent statistic] FAILS AS REQUIRED: {'canonical': {'D_peri': 0.4430537450716597, 'D_bar': 0.025495183807590457, 'ratio': 17.377938845836177}, 'alt': {'D_peri': 0.4446099803210135, 'D_bar': 0.023443169850174583, 'ratio': 18.965437829547717}}
+
+== controls
+
+[C1 null arm bit-identical] PASS: max rel dev 0.000e+00 over 72 columns, NaN mismatches 0, worst , 667 rows
+[C2 dense run reproduces SURFACE's single-phase D] PASS: {'canonical': {'D_at_z03': 0.0935316469025393, 'surface_ref': 0.0935316469025393, 'rel': 0.0}, 'alt': {'D_at_z03': 0.004192728874592202, 'surface_ref': 0.004192728874592202, 'rel': 0.0}}
+[C3 fold statistic reproduces QW5_G0B_PHASE] PASS: {'canonical': {'D_bar': 0.025495183807590457, 'record_Dbar': 0.025495183807590457, 'rel_Dbar': 0.0, 'C_cycle_mean': 1.0508193345878183, 'record_C': 1.050819334587166, 'rel_C': 6.20817516196575e-13}, 'alt': {'D_bar': 0.023443169850174583, 'record_Dbar': 0.023443169850174583, 'rel_Dbar': 0.0, 'C_cycle_mean': 1.2085647117356244, 'record_C': 1.2085647117348741, 'rel_C': 6.208097197912175e-13}}
+[C4 record reader (QW4 K5_bench + exact A5)] PASS: {'canonical': {'D3': 0.08569697400929531, 'rel_D3': 0.0, 'C_over_Mb': 8.968268269898465, 'rel_C': 0.0, 'A5': '0.603237976071521973', 'rel_A5': 0.0}, 'alt': {'D3': 0.07770124482766187, 'rel_D3': 0.0, 'C_over_Mb': 9.89978881654255, 'rel_C': 0.0, 'A5': '0.546476303712649750', 'rel_A5': 0.0}}
+[C5 analytic estimator + quadrature order] PASS: {'sin': {'D_bar': 0.6999999999999998, 'exact': 0.7, 'rel': 1.5860328923216522e-16, 'n_c': 6}, 'switch': {'D_bar': 1.0, 'exact': 1.0, 'rel': 0.0, 'n_c': 6}, 'piece': {'D_bar': 0.7164999999999999, 'exact': 0.7150000000000001, 'rel': 0.0020979020979018667, 'halving': 2.000000000000296, 'n_c': 6}, 'quadrature_ratio': 99.99998509569771}
+[C6 exact arithmetic (decimal, 30 digits)] PASS: {'A5 can': {'decimal': '0.603237976071521973', 'ref': 0.603237976071522, 'rel': 0.0}, 'A5 alt': {'decimal': '0.546476303712649750', 'ref': 0.5464763037126498, 'rel': 0.0}, 'gap can': {'decimal': '1.657720567448884473', 'ref': 1.6577205674488844, 'rel': 0.0}, 'gap alt': {'decimal': '1.829905511375702402', 'ref': 1.8299055113757023, 'rel': 0.0}}
+
+TWINS 5/5 FAIL ON CONTENT; CONTROLS 6/6 PASS
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

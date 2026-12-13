@@ -1,0 +1,13 @@
+# QW5JF. Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+# Each twin must FAIL to compile: non-zero exit and an error inside the twin file (not an import error).
+twin T1_kinetic_invertible exit 1 2s -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/twins/T1_kinetic_invertible.lean:14:82: error: unsolved goals
+twin T2_symmetriser_definite exit 1 19s -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/twins/T2_symmetriser_definite.lean:18:13: error: unsolved goals
+twin T3_symmetriser_sign exit 1 3s -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/twins/T3_symmetriser_sign.lean:15:108: error: unsolved goals
+twin T4_one_term_reduction exit 1 2s -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/twins/T4_one_term_reduction.lean:18:78: error: unsolved goals
+# twins failing as required: 4/4
+# Each control (the twin with its mutation undone) must COMPILE: exit 0 and no error.
+control C1_kinetic_singular exit 0 2s -> COMPILES AS REQUIRED
+control C2_kernel_in_hyperplane exit 0 2s -> COMPILES AS REQUIRED
+control C3_symmetriser_minus_one exit 0 2s -> COMPILES AS REQUIRED
+control C4_two_term exit 0 2s -> COMPILES AS REQUIRED
+# controls compiling as required: 4/4

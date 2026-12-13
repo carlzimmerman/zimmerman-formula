@@ -1,0 +1,47 @@
+E1 solved: p = T/(T + u**2)    (target T/(T+u^2))
+   p - T/(T+u^2) literal zero ? True
+   1 - p = u**2/(T + u**2)    == u^2/(T+u^2) ? True
+E2  C - (T^2/(T+u^2) - 1)  literal zero ? True  ->  0
+step A: C'' - 2C'/u - 4 pi u^2 rho~' = 0  literal zero ? True
+step B: definition rho~ = rho r_M^3/M  =>  d rho~/du = r_M^4/M d rho/dr  (chain rule, r = r_M u)
+step C: rho_r = -(mu^2/K) S_r = -T*a0*mu**2/(K*u**2)
+step D: r_M^4 mu^2 a0/(M K) = eta**2/(4*pi)    - eta^2/(4 pi) literal zero ? True
+step E: rho~_u = -T*eta**2/(4*pi*u**2)    + eta^2 T/(4 pi u^2) literal zero ? True
+E5: C'' - 2C'/u = 4 pi u^2 rho~_u = -T*eta**2    + eta^2 T literal zero ? True
+identity  C'' - 2C'/u = (C'/u^2)' u^2  literal zero ? True
+E6: (C'/u^2)' = -eta^2 T/u^2 < 0 for every eta > 0 and T > 0  => w := C'/u^2 strictly decreasing.
+E5 residual series (ansatz to a7): a2*eta**2*u**2 - 2*a2 + a3*eta**2*u**3 + a4*eta**2*u**4 + 4*a4*u**2 + a5*eta**2*u**5 + 10*a5*u**3 + 18*a6*u**4 + 28*a7*u**5 - eta**2*u**4 + eta**2*u**2 + eta**2
+   order u^0: -2*a2 + eta**2 = 0  ->  a2 = eta**2/2
+   order u^1: identically zero (no constraint)  -> a3 FREE
+   order u^2: a2*eta**2 + 4*a4 + eta**2 = 0  ->  a4 = eta**2*(-a2 - 1)/4
+   order u^3: a3*eta**2 + 10*a5 = 0  ->  a5 = -a3*eta**2/10
+   order u^4: a4*eta**2 + 18*a6 - eta**2 = 0  ->  a6 = eta**2*(1 - a4)/18
+   order u^5: a5*eta**2 + 28*a7 = 0  ->  a7 = -a5*eta**2/28
+   a2 - eta^2/2 literal zero ? True
+   a3 free: True    a5 = -eta^2 a3/10 ? True
+   => C = (eta^2/2) u^2 + a3 u^3 + O(u^4);  rho~ = C'/(4 pi u^2) = eta^2/(4 pi u) + 3 a3/(4 pi) + O(u)
+      the held carrier is a 1/u cusp at the centre for every eta > 0.
+      linearised homogeneous modes at u=0: p(p-3) + eta^2 = 0, p = (3 +- sqrt(9-4 eta^2))/2;
+      the analytic branch keeps p=3 (a3 free) and is the one this lane integrates.
+eta=0: C = a3 u^3 gives C'' - 2C'/u = 0  (exact solution, uniform rho~ = 3a3/(4 pi))
+eta=0: C = a2 u^2 gives C'' - 2C'/u = -2*a2   (so a2 != 0 is not an eta=0 solution: a2 = eta^2/2 only)
+two-shell: C(sY)=rho1 (sY)^3/3 ; C(Y)=C(sY)+rho2 (Y^3-(sY)^3)/3
+lower: C(sY)/C(Y) - s^3 = -s**3*(r1 - r2)*(s - 1)*(s**2 + s + 1)/(r1*s**3 - r2*s**3 + r2)   >= 0 iff rho2 <= rho1 : True   d/drho2 = r1*s**3*(s**3 - 1)/(r1*s**3 - r2*(s**3 - 1))**2
+upper: C(Y)/C(sY) - 1/s^3 = (r1 - r2)*(s - 1)*(s**2 + s + 1)/(r1*s**3)  <= 0 iff rho2 <= rho1 : True
+   at s = 4/5: s^3 = 64/125 = 0.512 ; 1/s^3 = 125/64 = 1.953125
+   window: C(0.8Y)/C(Y) in [64/125, 1];  C(Y)/C(0.8Y) in [1, 125/64].
+d/du[C/u^3] = (u*Derivative(C(u), u) - 3*C(u))/u**4  = (C' u - 3C)/u^4 = (w u^3 - 3C)/u^4 with C' = w u^2
+   w decreasing => C = int_0^u w s^2 ds >= w(u) u^3/3 => numerator <= 0 => C/u^3 nonincreasing
+   => C(sY)/(sY)^3 >= C(Y)/Y^3 => C(sY)/C(Y) >= s^3. Theorem holds continuum and two-shell.
+
+Record ratios C(x)/C(0.8x) = (B^2/(B+x^2)-1)/(A^2/(A+0.64x^2)-1):
+   c|canonical  A=114.451953 B=119.972247 x=112.124742  C(0.8x)=+0.605201 C(x)=+0.134054 ratio=+0.221504
+   c|alt        A=114.572079 B=120.005700 x=123.272717  C(0.8x)=+0.334005 C(x)=-0.059728 ratio=-0.178823
+   m|canonical  A=114.506398 B=119.972247 x=112.124742  C(0.8x)=+0.606718 C(x)=+0.134054 ratio=+0.220950
+   m|alt        A=114.611489 B=120.005700 x=123.272717  C(0.8x)=+0.334917 C(x)=-0.059728 ratio=-0.178336
+   p|canonical  A=114.394609 B=119.972247 x=112.124742  C(0.8x)=+0.603604 C(x)=+0.134054 ratio=+0.222090
+   p|alt        A=114.533356 B=120.005700 x=123.272717  C(0.8x)=+0.333108 C(x)=-0.059728 ratio=-0.179304
+
+W1 VERDICT: every identity above printed with its literal-zero test; see the lines above.
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

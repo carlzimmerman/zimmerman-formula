@@ -1,0 +1,116 @@
+{
+ "A1_carrier_EL": {
+  "expr": "d/dx(C_x/(eta^2 x^2)) + W'(p) = 0",
+  "record_form": "C_xx - 2 C_x/x = -eta^2 (Q-C)/(1-|p|)",
+  "residual_x_units": "0"
+ },
+ "A2_Q_variation": {
+  "dF_dQ": "(-C(x) + Q(x))/(x**2 + C(x) - Q(x))",
+  "derivatives_of_phi": [],
+  "residual_vs_Wp": "0"
+ },
+ "A3_shell_and_lambda": {
+  "X_tautau_attractive_reading": "(lambda + Xd(tau)**2*Derivative(Xd(tau), (tau, 2)) + 1)/Xd(tau)**2",
+  "X_tautau_printed_reading": "(-lambda + Xd(tau)**2*Derivative(Xd(tau), (tau, 2)) - 1)/Xd(tau)**2",
+  "dS_dlambda": "-1/X (printed sign); magnitude 1/X != 0 for every X",
+  "lambda_is_free": false
+ },
+ "CH1": {
+  "exact_zero": true,
+  "flux": "0",
+  "witness": "A2: no derivative of the variation; A3: no lambda-EL"
+ },
+ "CH2": {
+  "exact_zero": true,
+  "flux": "0",
+  "witness": "d/dlambda[-(1+lam)/X] = -1/X; no gradient, no velocity"
+ },
+ "CH3a": {
+  "exact_zero_at_material": true,
+  "flux": "4*pi*x_s^2*N(x_s)*(Xdot_s - V(x_s))",
+  "witness": "C3 (Part C witness, residual 0)"
+ },
+ "CH3b": {
+  "carrier_boundary_term": "Derivative(C(x), x)/(eta**2*x**2)",
+  "exact_zero": true,
+  "flux": "0 (as a charge flux)",
+  "split_identity_residual": "0"
+ },
+ "CH4": {
+  "exact_zero": true,
+  "flux": "0",
+  "free_Q_root": [
+   "0"
+  ]
+ },
+ "CH5": {
+  "exact_zero": true,
+  "flux": "0",
+  "witness": "no lambda-dependence and no Q-dependence; surface content is energy"
+ },
+ "C_lemma": {
+  "free_symbols": [
+   "tau"
+  ],
+  "residual": "0",
+  "witness": "N=A(tau)(1+x^2), V by continuity"
+ },
+ "D_phantom": {
+  "cW_field_record": 1,
+  "cW_shell_record": 1,
+  "doubled_residual": "(cW-1) W' V != 0 for cW != 1",
+  "shell_general": "-cW_shell*(-C(Xd(tau)) + Q(Xd(tau)))/((-(-C(Xd(tau)) + Q(Xd(tau)))/Xd(tau)**2 + 1)*Xd(tau)**2) + (lambda + 1)/Xd(tau)**2 + Derivative(Xd(tau), (tau, 2))"
+ },
+ "channel_ids": [
+  "CH1",
+  "CH2",
+  "CH3a",
+  "CH3b",
+  "CH4",
+  "CH5"
+ ],
+ "channels": [
+  {
+   "exact_zero": true,
+   "flux": "0",
+   "witness": "A2: no derivative of the variation; A3: no lambda-EL"
+  },
+  {
+   "exact_zero": true,
+   "flux": "0",
+   "witness": "d/dlambda[-(1+lam)/X] = -1/X; no gradient, no velocity"
+  },
+  {
+   "exact_zero_at_material": true,
+   "flux": "4*pi*x_s^2*N(x_s)*(Xdot_s - V(x_s))",
+   "witness": "C3 (Part C witness, residual 0)"
+  },
+  {
+   "carrier_boundary_term": "Derivative(C(x), x)/(eta**2*x**2)",
+   "exact_zero": true,
+   "flux": "0 (as a charge flux)",
+   "split_identity_residual": "0"
+  },
+  {
+   "exact_zero": true,
+   "flux": "0",
+   "free_Q_root": [
+    "0"
+   ]
+  },
+  {
+   "exact_zero": true,
+   "flux": "0",
+   "witness": "no lambda-dependence and no Q-dependence; surface content is energy"
+  }
+ ],
+ "summary": {
+  "CH1": "0",
+  "CH2": "0",
+  "CH3a": "4*pi*x_s^2*N(x_s)*(Xdot_s - V(x_s))",
+  "CH3b": "0 (as a charge flux)",
+  "CH4": "0",
+  "CH5": "0"
+ },
+ "terminal_line": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

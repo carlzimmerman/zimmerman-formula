@@ -1,0 +1,127 @@
+TWIN T1: edge-boundary masquerade (innermost label D instead of 0)
+  NB the literal planting puts the innermost label at D while the next shell is already at D,
+  so the planted family is degenerate at the initial condition (two shells, one label);
+  the frozen monitor then fires at steps=0 and the planted fold time is tau=0 exactly.
+  canonical: edge(N=960) 210.6054  edge+O(D) core charge 0.0000  rel 1.000   [degenerate IC: monitor fires at steps=0]
+  alt      : edge(N=960) 242.7826  edge+O(D) core charge 0.0000  rel 1.000   [degenerate IC: monitor fires at steps=0]
+  canonical: [non-degenerate cross-check] node(N=960) 174.3835 vs edge 210.6054: rel 0.172
+  alt      : [non-degenerate cross-check] node(N=960) 201.0240 vs edge 242.7826: rel 0.172
+
+[TWIN T1]
+  detail: worst relative shift 1.000 (gate: the agreement rule rejects at > 5%); planted core charge: canonical 0.000, alt 0.000; non-degenerate node-family shift canonical 0.172, alt 0.172
+  FAILED AS REQUIRED
+TWIN T1 FAILED AS REQUIRED
+RESULT T1 FAIL
+
+TWIN T2: finite-limit masquerade on the node-centred (record) sequence
+  canonical: tau(N)=['119.48', '134.42', '154.54', '174.38', '189.42', '199.25']
+            L1 T=347.959 p=+0.1300 R2=0.99455; L2 T=187.509; LOO 249.77..5343.66 (spread 14.639); accepted=False [p>0 True, R2 True, LOO False, L2 False]
+  alt      : tau(N)=['137.74', '154.96', '178.15', '201.02', '218.36', '229.70']
+            L1 T=401.116 p=+0.1300 R2=0.99454; L2 T=216.155; LOO 287.93..6159.89 (spread 14.639); accepted=False [p>0 True, R2 True, LOO False, L2 False]
+
+[TWIN T2]
+  detail: the frozen acceptance rule REJECTS the finite-limit claim on the node sequence on every footing: claimed T = canonical 347.959 (p=+0.130, R2=0.9945), alt 401.116 (p=+0.130, R2=0.9945)
+  FAILED AS REQUIRED
+RESULT T2 FAIL
+
+TWIN T3: fold-sign flip (track max cell Jacobian instead of min)
+  canonical node  N=960: tracked tau*=174.3835; flipped tracker finds None; min over time of max inner cell J = +4.260e-01
+  canonical cell  N=960: tracked tau*=190.5830; flipped tracker finds None; min over time of max inner cell J = +2.665e-01
+  canonical edge  N=960: tracked tau*=210.6054; flipped tracker finds None; min over time of max inner cell J = +5.691e-02
+
+[TWIN T3]
+  detail: the flipped tracker finds no zero at any of the three families' folds (max cell J stays > 0 throughout); the fold monitor is sign-specific
+  FAILED AS REQUIRED
+RESULT T3 FAIL
+
+TWIN T4: two-point masquerade (cell N=240/960 mean as the converged limit)
+  canonical: cell 240 162.4787 / 960 190.5830 -> two-point mean 176.5308; node L1 T 347.9593; max/min 1.9711
+  alt      : cell 240 187.3012 / 960 219.6995 -> two-point mean 203.5003; node L1 T 401.1164; max/min 1.9711
+
+[TWIN T4]
+  detail: the frozen 5% agreement rule rejects the two-point 'limit' against the node L1 limit on every footing
+  FAILED AS REQUIRED
+RESULT T4 FAIL
+
+CONTROL C1: analytic fold tracker (X = X0(lambda)(1 - tau/tau_f), tau_f = 3.7)
+  quad  node  N= 120: J0_min=1.117500e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  quad  node  N= 240: J0_min=1.108750e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  quad  node  N= 960: J0_min=1.102187e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  quad  cell  N= 120: J0_min=1.111667e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  quad  cell  N= 240: J0_min=1.105833e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  quad  cell  N= 960: J0_min=1.101458e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  quad  edge  N= 120: J0_min=1.105882e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  quad  edge  N= 240: J0_min=1.102929e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  quad  edge  N= 960: J0_min=1.100730e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  cubic node  N= 120: J0_min=1.117354e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  cubic node  N= 240: J0_min=1.108714e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  cubic node  N= 960: J0_min=1.102185e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  cubic cell  N= 120: J0_min=1.111599e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  cubic cell  N= 240: J0_min=1.105816e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  cubic cell  N= 960: J0_min=1.101457e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  cubic edge  N= 120: J0_min=1.105861e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  cubic edge  N= 240: J0_min=1.102924e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  cubic edge  N= 960: J0_min=1.100730e-01 -> tracked tau_f=3.700000000000  rel dev 0.00e+00
+  max rel dev 0.00e+00 over 18 (profile, family, N) cases
+
+[CONTROL C1]
+  detail: the tracker returns tau_f identically for every label family, every N and every X0 profile: the zero-tracking rule itself is convention-free
+  PASS
+RESULT C1 PASS
+
+CONTROL C2: the seven frozen QW4_FORMATION stops at N_lambda = 240
+  R1: observed 134.419903  published 134.4199  rel 2.11e-08  condition SHELL_CROSSING
+  R2: observed 154.955766  published 154.9558  rel 2.18e-07  condition SHELL_CROSSING
+  R3: observed 75.363020  published 75.3630  rel 2.65e-07  condition SHELL_CROSSING
+  R4: observed 133.115012  published 133.1150  rel 8.85e-08  condition SHELL_CROSSING
+  R5: observed 53.283617  published 53.2836  rel 3.14e-07  condition SHELL_CROSSING
+  R6: observed 323.503808  published 323.5038  rel 2.54e-08  condition SHELL_CROSSING
+  R7: observed 194.726195  published 194.7262  rel 2.77e-08  condition SHELL_CROSSING
+  max rel dev 3.14e-07, 7/7 SHELL_CROSSING: True
+
+[CONTROL C2]
+  detail: the lane's engine reproduces the record's own seven stopping times to <= 1e-3 relative on every configuration
+  PASS
+RESULT C2 PASS
+
+CONTROL C3: quadratic-map derivative dX/dlambda at lambda = 0 (exact = 0.042)
+  node  N=480: tau=0.5: dX/dlambda(0)=0.041999999999997  exact 0.042  rel 7.52e-14
+  node  N=480: tau=1.5: dX/dlambda(0)=0.041999999999970  exact 0.042  rel 7.22e-13
+  node  N=480: tau=3.5: dX/dlambda(0)=0.041999999999999  exact 0.042  rel 3.27e-14
+  cell  N=480: tau=0.5: dX/dlambda(0)=0.041999999999975  exact 0.042  rel 6.07e-13
+  cell  N=480: tau=1.5: dX/dlambda(0)=0.041999999999975  exact 0.042  rel 5.89e-13
+  cell  N=480: tau=3.5: dX/dlambda(0)=0.041999999999958  exact 0.042  rel 9.97e-13
+  edge  N=480: tau=0.5: dX/dlambda(0)=0.042000000000019  exact 0.042  rel 4.48e-13
+  edge  N=480: tau=1.5: dX/dlambda(0)=0.041999999999998  exact 0.042  rel 5.15e-14
+  edge  N=480: tau=3.5: dX/dlambda(0)=0.042000000000009  exact 0.042  rel 2.04e-13
+
+[CONTROL C3]
+  detail: the D5 derivative extractor returns the exact quadratic coefficient on every label family (the interpolant is exact for a quadratic)
+  PASS
+RESULT C3 PASS
+
+CONTROL C4: node-family LadderEngine vs the frozen qc.AuditEngine, 200 steps
+  after 200 steps: max|dX|=0.000e+00  max|dV|=0.000e+00  |dtau|=0.000e+00
+  bit-identical: True
+
+[CONTROL C4]
+  detail: the lane's engine is the frozen engine: the re-implemented label array leaves the state bit-identical over 200 steps
+  PASS
+RESULT C4 PASS
+
+
+### tally
+  twin    T1_edge_boundary_masquerade.py           ok (exit 0)
+  twin    T2_finite_limit_masquerade.py            ok (exit 0)
+  twin    T3_fold_sign_flip.py                     ok (exit 0)
+  twin    T4_two_point_masquerade.py               ok (exit 0)
+  control C1_analytic_fold_tracker.py              ok (exit 0)
+  control C2_frozen_stops.py                       ok (exit 0)
+  control C3_quadratic_map_derivative.py           ok (exit 0)
+  control C4_engine_identity.py                    ok (exit 0)
+
+twins failing as required: 4/4; controls passing: 4/4
+QW5_FORMATION_TAU TWINS OK
+wrote qw5_tau_twins.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

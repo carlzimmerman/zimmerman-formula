@@ -1,0 +1,74 @@
+====================================================================================================
+QW7D_K12_QSLOT  Part A (K12)  the record member's OWN symmetriser magnitudes, exact
+====================================================================================================
+frozen criteria: qwen_4_push/AGENTS_2026_12_12/QW7D_K12_QSLOT/FROZEN_CRITERIA.md (commit 94b4657039, alone first)
+footings never pooled: canonical a0 = 9.3603e-11 m/s^2, alt a0 = 1.1312e-10 m/s^2, separate everywhere
+
+## A0  constants, read from the record (no value typed by hand)
+  source qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/qw5jf_form.py L53-L63 (SSTAR, A4W, GRID, ETAS), parsed as an AST with F = fractions.Fraction
+  S*        a = 1/2  H_l = 2  gamma = 2  P0 = 7/10  A0 = 0  Q0 = 4/5  H_t = 1  theta = 1
+  A4corner a = 2  H_l = 1/2  gamma = 1/2  P0 = 7/10  A0 = 3/10  Q0 = 5/4  H_t = 1  theta = 1
+  GRID      a in [Fraction(1, 2), Fraction(2, 1)] ; H_l in [Fraction(1, 2), Fraction(2, 1)] ; gamma in [Fraction(1, 2), Fraction(2, 1)] ; P0 in [Fraction(0, 1), Fraction(7, 10)] ; A0 in [Fraction(0, 1), Fraction(3, 10)] ; Q0 in [Fraction(4, 5), Fraction(5, 4)]
+  ETAS      (10, 100, 1000, 10000)
+  sigma_E = 1 ; K = 1   [source qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/qw5jf_form.py L73 par(): SYM["sE"]: sp.Integer(1), SYM["K"]: sp.Integer(1)]
+  e (gated set) = {0, 1/20, 1/5}  [record: qwen_4_push/AGENTS_2026_12_12/QW5_J_DERIVE/FROZEN_CRITERIA.md FROZEN_CRITERIA.md L171-L173 "e in {0, 1.96e-8, 0.05, 0.2}"; 0.05 and 0.2 are the graded values]
+  e (reported, not gated) = 1.96e-8 = 49/2500000000 (the Row-S admissible value, A5)
+  the carrier member's own eta, per cell [source qwen_4_push/AGENTS_2026_12_12/QW5_CARRIER_STATIONARY/QW5_CARRIER_STATIONARY_results.json cells[*].eta]:
+    c|canonical  eta = 1.812092044242  footing a0 = 9.3603e-11
+    m|canonical  eta = 1.812092044242  footing a0 = 9.3603e-11
+    p|canonical  eta = 1.812092044242  footing a0 = 9.3603e-11
+    c|alt        eta = 1.648372799882  footing a0 = 1.1312e-10
+    m|alt        eta = 1.648372799882  footing a0 = 1.1312e-10
+    p|alt        eta = 1.648372799882  footing a0 = 1.1312e-10
+
+## the two magnitudes (the record's own formulas, QW5_J_FORM L3)
+   k1 = 2a + e*eta^2/(H_l*Q0^2)      k2 = sigma_E/(8K)
+   source of the formula: qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/scripts/QW5_J_Form.lean kinG + docstring L11/L123;
+                          qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/qw5jf_form.py L125-L127 (S3)
+   k2 = sigma_E/(8K) = 1/8 = 1/8  (a single rational for the whole class)
+
+## A1  exact k1, k2 at the record's frozen states (fractions.Fraction; sympy.Rational cross-check)
+   64 corners = 64 (a x H_l x gamma x P0 x A0 x Q0), H_t = 1, sigma_E = K = 1, theta = 1
+   states (gated): 768 = 64 corners x 4 eta rungs x 3 e values
+   min k1 = 1  at  {'a': '1/2', 'Hl': '1/2', 'Q0': '4/5', 'gamma': '1/2', 'e': '0', 'eta': 10, 'k1': '1', 'k2': '1/8'}
+   max k1 = 62500004  at  {'a': '2', 'Hl': '1/2', 'Q0': '4/5', 'gamma': '1/2', 'e': '1/5', 'eta': 10000, 'k1': '62500004', 'k2': '1/8'}
+   k2 = 1/8 at every state
+   residual (ii) Fraction vs sympy.Rational, whole table: 0
+
+   A1(i) CONTROL: the record's own printed S3 values vs this lane's exact rationals
+     S*        record k1 = "1" [qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/qw5jf_form.json S3] ; lane k1 = 1 ; deviation = 0
+     A4corner  record k1 = "4" [qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/qw5jf_form.json S3] ; lane k1 = 4 ; deviation = 0
+     k2       record prints "sigma_E/(8*K)" (symbolic) ; at sigma_E = K = 1 the lane value is 1/8 ; deviation = 0
+     the record's committed Lean theorems: kinG_Sstar = diag(-1,0,0,-1/8) [qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/scripts/QW5_J_Form.lean] found: True ; kinG_A4corner = diag(-4,0,0,-1/8) found: True
+     => at S*: k1 = 2a = 1 (1/2), k2 = 1/8 ; at the A4 corner k1 = 2a = 4, k2 = 1/8
+
+   THE FROZEN DATA (the record member's own witnesses):
+     S*  (a = 1/2, H_l = 2, Q0 = 4/5, e = 0, sigma_E = K = 1): k1 = 1 , k2 = 1/8 , H_red = diag(1/k1, 1/k2) = diag(1, 8) != I
+     A4  (a = 2, H_l = 1/2, Q0 = 5/4, e = 0, sigma_E = K = 1): k1 = 4 , k2 = 1/8 , H_red = diag(1/4, 8) != I
+     S* graded (e = 1/5, eta = 10): k1 = 133/8 , k2 = 1/8 , H_red = diag(8/133, 8)
+
+   the member's OWN eta (the interface exponent of the carrier member, six cells, footings SEPARATE):
+     c|canonical  eta = 1.812092044242 : k1(S*,e=0) = 1 ; k1(S*,e=1/5) = 1.513074621375853 ; k1(A4,e=1/5) = 4.840621459662198 ; k2 = 1/8
+     m|canonical  eta = 1.812092044242 : k1(S*,e=0) = 1 ; k1(S*,e=1/5) = 1.513074621375853 ; k1(A4,e=1/5) = 4.840621459662198 ; k2 = 1/8
+     p|canonical  eta = 1.812092044242 : k1(S*,e=0) = 1 ; k1(S*,e=1/5) = 1.513074621375853 ; k1(A4,e=1/5) = 4.840621459662198 ; k2 = 1/8
+     c|alt        eta = 1.648372799882 : k1(S*,e=0) = 1 ; k1(S*,e=1/5) = 1.424552013654915 ; k1(A4,e=1/5) = 4.695586019172213 ; k2 = 1/8
+     m|alt        eta = 1.648372799882 : k1(S*,e=0) = 1 ; k1(S*,e=1/5) = 1.424552013654915 ; k1(A4,e=1/5) = 4.695586019172213 ; k2 = 1/8
+     p|alt        eta = 1.648372799882 : k1(S*,e=0) = 1 ; k1(S*,e=1/5) = 1.424552013654915 ; k1(A4,e=1/5) = 4.695586019172213 ; k2 = 1/8
+     (e = 0 => k1 = 2a exactly, eta-free; the eta enters only through the repair term)
+
+   reported, not gated: at the Row-S admissible e = 1.96e-8, k1 over the 64 corners x 4 eta rungs: min 78125049/78125000 , max 10.125
+
+## A2  the kill condition (frozen): if k1 <= 0 or k2 <= 0 on the record's member -> D1 NEGATIVE
+   min k1 over the gated set = 1 (> 0: True) ; min k2 = 1/8 (> 0: True)
+   states with k1 <= 0 or k2 <= 0: 0
+   => Part A word: D1 DISCHARGED
+   the analytic reason the scan cannot fire: a > 0, e >= 0, eta^2 >= 0, H_l > 0, Q0^2 > 0 =>
+   2a + e eta^2/(H_l Q0^2) >= 2a > 0 ; sigma_E > 0, K > 0 => sigma_E/(8K) > 0
+   (proved for the whole class in QW7D_K12.lean: k1_class_pos, k2_class_pos)
+
+## twins and controls (Part A)
+   NT1 k1(e-term sign flipped) at S*, e = 1/5, eta = 10: -117/8 -> kill fires: True (must be True)
+   NT2 k2 as sigma_E*8K = 8 vs the record 1/8 -> mismatch: True (must be True)
+   NC1 the plain recomputation above reproduces the record's S3 k1 = 1 / 4 and k2 = 1/8: True
+   NC2 Fraction vs sympy.Rational over the whole table: residual 0 (must be 0)
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

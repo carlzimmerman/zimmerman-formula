@@ -1,0 +1,59 @@
+QW6_GATE_SCOPE · Test 1 (G10c): the HUD deficit restatement and the fixed-seed bound
+Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+
+== C1 · reproduction of the committed HCR1 intervals (join/replay.py, read-only)
+  CHECK C1a_row_count: PASS n=105
+  CHECK C1_repro|canonical: PASS median=-0.4221 ci_lo=-0.501681 ci_hi=-0.284864 max_error=3.884326730024812e-05 dev=0.0
+  CHECK C1_repro|alt: PASS median=-0.459 ci_lo=-0.540073 ci_hi=-0.322896 max_error=3.404081558427974e-05 dev=0.0
+  CHECK C1_repro|R1+NFW: PASS median=-0.3607 ci_lo=-0.495429 ci_hi=-0.264529 max_error=3.908308748951095e-05 dev=0.0
+   published: canonical median -0.4221 [-.502, -.285], alt -0.4590 [-.540, -.323]
+   R1+NFW at canonical J: median -0.3607, upper -0.2645
+
+== C2 · which statistic each number is (line L = -0.10)
+   [canonical] upper endpoint -0.284864 -> L - upper = 0.184864 dex   |  median -0.422100 -> L - median = 0.322100 dex
+   [alt] upper endpoint -0.322896 -> L - upper = 0.222896 dex   |  median -0.459000 -> L - median = 0.359000 dex
+  CHECK C2_upper_deficit: PASS u_can=0.184864035 u_alt=0.222896091
+  CHECK C2_median_distance: PASS m_can=0.3221 m_alt=0.359
+  CHECK C2_assignment: PASS gap_can=0.1372 gap_alt=0.1361
+   => 0.185 / 0.223 are UPPER-ENDPOINT deficits; 0.3221 / 0.3590 are MEDIAN distances; the pairs differ by 0.1372 / 0.1361 dex
+
+== C3 · uniform rescaling of predicted accelerations (Delta -> Delta - log10 q)
+   [canonical] q = 10^(upper - L) = 0.653335 (65.334% of predicted g); q_med = 47.63% (context only)
+   [alt] q = 10^(upper - L) = 0.598555 (59.855% of predicted g); q_med = 43.75% (context only)
+  CHECK C3_rescale: PASS q_can=65.334 q_alt=59.855 claim=about 65% / 60%
+   [canonical] the same q moves the median by +0.1849 dex: -0.4221 -> -0.2372 (needs +0.3221 to reach the line: it still misses by 0.1372)
+   [alt] the same q moves the median by +0.2229 dex: -0.4590 -> -0.2361 (needs +0.3590 to reach the line: it still misses by 0.1361)
+   a uniform rescale is the SAME factor at every radius; it cannot repair a central-only defect without moving the whole curve
+
+== C4 · the fixed-seed upper-endpoint bound (join/seeded.py, 4,000 draws, seed 11)
+   seeded.py exit 0, wall 100.6 s
+  CHECK C4_exit: PASS rc=0 stderr=
+  CHECK C4_byte_equal: PASS keys=['D_B_alt_J', 'D_B_can_J', 'D_LCDM_R1NFW_J', 'planted']
+   scores M (max draws any four rows can flip, two quartets -> <= M): D_B_can_J 34, D_B_alt_J 16, D_LCDM_R1NFW_J 70
+  CHECK C4_bound_below_100: PASS scores={'D_B_can_J': 34, 'D_B_alt_J': 16, 'D_LCDM_R1NFW_J': 70} planted=200
+  CHECK C4_percentile_need: PASS need=100 n=4000 percentile_at=(39*s[3899] + s[3900])/40
+  CHECK C4_independent_score: PASS indep={'D_B_can_J': 34, 'D_B_alt_J': 16, 'D_LCDM_R1NFW_J': 70} recorded={'D_B_can_J': 34, 'D_B_alt_J': 16, 'D_LCDM_R1NFW_J': 70}
+   => with M <= 70 < 100, at most M of the 4000 draws can be flipped; the upper 95% endpoint (needing >= 100 draws at the line) cannot reach -0.10 under ANY eight-row improvement
+
+== C5 · FRD1, reported separately (no word merges with HCR1)
+  CHECK C5_frd1_counts: PASS predicted=12 graded=8 join_rows=8
+  CHECK C5_zero_overlap: PASS exact_agc_matches=0
+   FRD1: 12 predicted, 8 graded (i >= 35 deg), 8 joined rows, exact AGC overlap 0
+   join resolution quoted by QW4_A4: 0.239 dex at 2 sigma against a 0.10 dex line -> a join could not have decided G10c
+   FRD1 ten-object table: graded set AGC 121790, AGC 189096, AGC 198477, AGC 226721, AGC 238961, AGC 238984, AGC 242019, AGC 258576
+
+== C6 · is a SLACS failure a different test? (A1 table, per footing)
+   [canonical] SLACS inside R_E, Chabrier: R = 1.860 -> log10 R = +0.2695 dex of missing central acceleration; a repair shifts Delta by -0.2695
+   [canonical] SLACS inside R_E, Salpeter: R = 1.170 -> log10 R = +0.0682 dex of missing central acceleration; a repair shifts Delta by -0.0682
+   [alt] SLACS inside R_E, Chabrier: R = 1.790 -> log10 R = +0.2529 dex of missing central acceleration; a repair shifts Delta by -0.2529
+   [alt] SLACS inside R_E, Salpeter: R = 1.130 -> log10 R = +0.0531 dex of missing central acceleration; a repair shifts Delta by -0.0531
+  CHECK C6_direction: PASS n=4
+   canonical Chabrier repair would move the HUD median -0.4221 -> -0.6916 (away from the -0.10 line)
+  CHECK C6_algebra: PASS shift_can=-0.2695
+   statistic: G10c = median and upper 95% endpoint of a per-object log residual vs -0.10;
+   SLACS = a central mass ratio inside one radius; sample: 105 gas-rich HUDs vs massive
+   ellipticals inside R_E; sign: adding central acceleration LOWERS Delta at fixed
+   measured velocity, so a SLACS repair moves G10c the wrong way. They are different tests.
+
+TEST 1 (G10c): VERIFIED — 17/17 checks PASS
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

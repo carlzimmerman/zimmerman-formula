@@ -1,0 +1,35 @@
+QW5_WALLOFF2 control C2 — exact sympy residuals of FROZEN_CRITERIA section 2
+
+== F1b: the four literal pieces of Phi (each derivative vs the force term)
+[V_bar] residual = 0  -> PASS
+[V_dust] residual = 0  -> PASS
+[V_bg] residual = 0  -> PASS | Phi_bg = -k x^2/2, F_bg = +k x
+[V_law] residual = 0  -> PASS
+
+== F1a/F1b: -dPhi/dx = F_full, literally (r_Q^2 = G m/a0 substituted)
+[full_derivative] residual = 0  -> PASS
+
+== the law sector: -y + U(y) with y = G m/x^2, U(y) = a0 y/(a0 - y), r_Q^2 = G m/a0
+[law_identity] residual = 0  -> PASS
+
+== F1d: dV_law/dx = -G m r_Q^2/(x^2 (x^2-r_Q^2)) < 0 for x > r_Q
+[V_law_decreasing] residual = 0  -> PASS | sign: -Gm r_Q^2/(x^2(x^2-r_Q^2)) < 0 on x > r_Q
+
+== F1d: Phi -> +inf as x -> r_Q^+
+[limit_at_rQ] V_law -> oo  -> PASS
+
+== F1d: the root of artanh(u) - u = lam on (0,1), lam = E r_Q/(G m) > 0
+[root_monotone] residual = 0  -> PASS | g' = u^2/(1-u^2) > 0 on (0,1): unique root; r_t decreasing in E
+[root_limits] g(0+) = -lam, g(1-) = +inf -> a root exists for every lam > 0: -lam / oo
+
+== the m < 0 branch (check only; the barrier never reflects m <= 0)
+[m_neg_branch] residual = 0  -> PASS | the m<0 sink branch: -dV/dx = -y + U(y)
+
+== the two footings: a0 in the device's units (kpc, km/s), exactly as the record's constants give them
+[footing:canonical] a0 = 9.3603e-11 m/s^2 -> 2888.307771 (km/s)^2/kpc
+   r_Q(m=1e8 Msun) = sqrt(G m/a0) = 0.385885 kpc
+[footing:alt] a0 = 1.1312e-10 m/s^2 -> 3490.543840 (km/s)^2/kpc
+   r_Q(m=1e8 Msun) = sqrt(G m/a0) = 0.351021 kpc
+
+C2 ALL PASS = True
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

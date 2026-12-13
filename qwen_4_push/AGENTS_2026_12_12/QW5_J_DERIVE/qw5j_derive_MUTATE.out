@@ -1,0 +1,77 @@
+== build: the record's L2 and pencil (HCK1 A5), 17.4 s
+== Q0 S1: counts nb = nd + ni, and the interior mode
+   theta = 1: nb = 4, nd = 3, ni = 1 (lam_i = -sqrt(s^2+eta^2), Re < 0 for Re s > 0) -> nb = nd + ni: True
+   theta = 0: nb = 3, nd = 2, ni = 1 (lam_i = -sqrt(s^2+eta^2), Re < 0 for Re s > 0) -> nb = nd + ni: True
+   measured decaying-root counts over 12 graded points, theta = 1: [3] (frozen nd = 3)
+== Q0 S4: the kinetic degeneracy (diagonal s^2 coefficients at eta = lam = 0)
+   symbolic diagonal s^2 coefficients: [-2*a, 0, 0, -sigma_E/(8*K)]
+   identically zero slots: [1, 2] -> the kinetic matrix has a kernel of dimension >= 2 for every state and every e (the u_x, u_y slots)
+   at S*, e = 0.2: [-1, 0, 0, -1/8] (exact rationals)
+   the two kernel vectors e_ux, e_uy are independent and in the kernel exactly (Lean: kinDiag_ker_ux, kinDiag_ker_uy, kinDiag_two_independent)
+== Q1 R1: the record's junction rows ARE the variational matching conditions (canonical momenta)
+   rows: [h] = 0; B2 = -F_h + d(ell)/dh; B3 = -F_phi - d_t(d(ell)/d phi_t); B4 = -F_ux  (all homogeneous)
+== Q1 R2: the count/index
+   nb = nd + ni exactly (4 = 3 + 1 at theta = 1; 3 = 2 + 1 at theta = 0).  A weaker count fails (F1: kernel), a stronger count fails (F2: no solution); at the exact count the outcome is det B, a free scalar.
+== Q1 R3: the multiplier / clock slots
+   the multiplier is empty on the aligned branch (A5 B0) and is not a slot of the frozen L2 -> 0 rows; the clock's natural condition is already row B3 of the nb -> no extra datum
+== Q1 R4: the frozen healthy-sector requirement
+   a bulk inequality on states, not a row condition; A5's own Q < 1 examples (E1/E1g/E2) show it is not global
+== Q1 F1 (short): {h continuity, h momentum}, nr = 2 < nd + ni = 4
+   the F1 matrix is 2 x 4; rank = 2 <= 2 < 4 = nd + ni -> a non-trivial kernel at every state and every (s, eta): J fails identically.  Inequality: rank <= nr < nd + ni.
+== Q1 F2 (long): the record's 4 rows + [phi] = 0, nr = 5 > nd + ni = 4
+   rank(B) = 4 <= 4 < 5 = nr; rank([B | e5]) = 5 -> the datum b = e5 has NO solution: the interface problem is unsatisfiable.  Inequality: rank <= nd + ni = 4 < nr = 5.
+== Q1 F3 (duplicated row): two identical rows at e = 0.2, eta = 1000, S*
+   F3 e=1/5      eta=1000   cert 104 bad  0 | min 2.404590e-04 median 2.404634e-04 ratio 9.999816e-01 | argmin ['1', '-3/2'] | res 3e-74 amb 6e-02 60/100 7e-70 -> no zero
+   duplicated row: |Delta| = 0.000e+00, ratio to the healthy median 0.000e+00 -> zero rule fires: True
+== Q1 F4 (the record's own maximal variational span, un-repaired e = 0) at eta = 10
+   F4 e=0        eta=10     cert  99 bad  5 | min 2.277130e-02 median 2.005422e-01 ratio 1.135487e-01 | argmin ['1/20', '0'] | res 2e-77 amb 6e-02 60/100 2e-76 -> no zero
+   e = 0, eta = 10: min |Delta|/median = 1.135487e-01 against the 1e-6 line -> no zero
+== Q0 S2 (demonstration): the interface mode at the F4 minimum
+   at e = 0, eta = 10, s-hat = ['1/20', '0']: |Delta| = 2.277e-02 (< 1e-6 x median 2.005e-01: False); interface-mode coefficients (c_ext1, c_ext2, c_ext3, c_int) = ['(0.0 + 1.0j)', '(0.0752549 + 0.0j)', '(0.0 + 0.0964527j)', '(0.0305081 + 0.0j)']
+== Q0 S3: span invariance (det (G B) = det G det B)
+   det B = 2.047180e-04, det G = 3.605551e+00, det(GB) = 7.381213e-04, |det(GB)/(det G det B) - 1| = 5e-80
+== Q2: the frozen scan at e in {0, 1.96e-8, 0.05, 0.2} and eta in {10, 100, 1000, 10000}
+   Q2 e=0        eta=10     cert  99 bad  5 | min 2.277130e-02 median 2.005422e-01 ratio 1.135487e-01 | argmin ['1/20', '0'] | res 2e-77 amb 6e-02 60/100 2e-76 -> no zero
+      dimensionless repair size eps eta^2 = 0.000e+00
+   Q2 e=0        eta=100    cert  99 bad  5 | min 6.932883e-04 median 1.518462e-01 ratio 4.565728e-03 | argmin ['13/35', '0'] | res 1e-74 amb 6e-02 60/100 4e-73 -> no zero
+      dimensionless repair size eps eta^2 = 0.000e+00
+   Q2 e=0        eta=1000   cert  99 bad  5 | min 6.844510e-04 median 1.478397e-01 ratio 4.629682e-03 | argmin ['13/35', '0'] | res 2e-71 amb 6e-02 60/100 3e-69 -> no zero
+      dimensionless repair size eps eta^2 = 0.000e+00
+   Q2 e=0        eta=10000  cert  99 bad  5 | min 6.807355e-04 median 1.477783e-01 ratio 4.606464e-03 | argmin ['13/35', '0'] | res 1e-68 amb 6e-02 60/100 1e-65 -> no zero
+      dimensionless repair size eps eta^2 = 0.000e+00
+   Q2 e=981/50000000000 eta=10     cert  99 bad  5 | min 2.277130e-02 median 2.005418e-01 ratio 1.135489e-01 | argmin ['1/20', '0'] | res 1e-77 amb 6e-02 60/100 3e-77 -> no zero
+      dimensionless repair size eps eta^2 = 9.810e-07
+   Q2 e=981/50000000000 eta=100    cert  99 bad  5 | min 6.895931e-04 median 1.518236e-01 ratio 4.542068e-03 | argmin ['13/35', '0'] | res 7e-75 amb 6e-02 60/100 2e-72 -> no zero
+      dimensionless repair size eps eta^2 = 9.810e-05
+   Q2 e=981/50000000000 eta=1000   cert  99 bad  5 | min 3.524638e-04 median 1.512084e-01 ratio 2.330981e-03 | argmin ['13/35', '0'] | res 8e-72 amb 6e-02 60/100 1e-68 -> no zero
+      dimensionless repair size eps eta^2 = 9.810e-03
+   Q2 e=981/50000000000 eta=10000  cert 103 bad  1 | min 7.685840e-04 median 5.975325e-02 ratio 1.286263e-02 | argmin ['153/560', '0'] | res 2e-68 amb 6e-02 60/100 2e-64 -> no zero
+      dimensionless repair size eps eta^2 = 9.810e-01
+   Q2 e=1/20     eta=10     cert 104 bad  0 | min 2.403069e-02 median 4.689487e-02 ratio 5.124376e-01 | argmin ['1/20', '0'] | res 8e-78 amb 6e-02 60/100 1e-77 -> no zero
+      dimensionless repair size eps eta^2 = 2.500e+00
+   Q2 e=1/20     eta=100    cert 104 bad  0 | min 7.484501e-03 median 7.498990e-03 ratio 9.980679e-01 | argmin ['1', '-3/2'] | res 2e-74 amb 6e-02 60/100 5e-74 -> no zero
+      dimensionless repair size eps eta^2 = 2.500e+02
+   Q2 e=1/20     eta=1000   cert 104 bad  0 | min 9.335965e-04 median 9.336152e-04 ratio 9.999800e-01 | argmin ['1', '-3/2'] | res 4e-73 amb 6e-02 60/100 3e-70 -> no zero
+      dimensionless repair size eps eta^2 = 2.500e+04
+   Q2 e=1/20     eta=10000  cert 104 bad  0 | min 9.580761e-05 median 9.580763e-05 ratio 9.999998e-01 | argmin ['1', '-3/2'] | res 2e-72 amb 6e-02 60/100 3e-65 -> no zero
+      dimensionless repair size eps eta^2 = 2.500e+06
+   Q2 e=1/5      eta=10     cert 104 bad  0 | min 1.900657e-02 median 2.165789e-02 ratio 8.775818e-01 | argmin ['1', '-3/2'] | res 1e-77 amb 6e-02 60/100 1e-77 -> no zero
+      dimensionless repair size eps eta^2 = 1.000e+01
+   Q2 e=1/5      eta=100    cert 104 bad  0 | min 2.281015e-03 median 2.285164e-03 ratio 9.981845e-01 | argmin ['1', '-3/2'] | res 1e-74 amb 6e-02 60/100 4e-73 -> no zero
+      dimensionless repair size eps eta^2 = 1.000e+03
+   Q2 e=1/5      eta=1000   cert 104 bad  0 | min 2.404590e-04 median 2.404634e-04 ratio 9.999816e-01 | argmin ['1', '-3/2'] | res 3e-74 amb 6e-02 60/100 7e-70 -> no zero
+      dimensionless repair size eps eta^2 = 1.000e+05
+   Q2 e=1/5      eta=10000  cert 104 bad  0 | min 2.418351e-05 median 2.418352e-05 ratio 9.999998e-01 | argmin ['1', '-3/2'] | res 8e-73 amb 6e-02 60/100 4e-66 -> no zero
+      dimensionless repair size eps eta^2 = 1.000e+07
+== control M6: reproduce the record at eta = 100 and eta = 1000 (S*, e = 0.2)
+   eta = 100: ratio 0.998185 vs QW4 0.998200 (rel 1.5e-05, line 1e-3) -> PASS
+   eta = 1000: ratio 0.999982 vs QW4 0.999982 (rel 3.6e-07, line 1e-3) -> PASS
+== twin T4: duplicate one boundary row (the zero rule must fire) at e = 0.2, eta = 1000
+   sh ['1/2', '0']: |Delta| = 3.142e-89 ratio 1.307e-85 -> ZERO (rule fires)
+   sh ['1/2', '1/4']: |Delta| = 0.000e+00 ratio 0.000e+00 -> ZERO (rule fires)
+   sh ['1/20', '0']: |Delta| = 6.284e-89 ratio 2.613e-85 -> ZERO (rule fires)
+== twin T5: the F2 long family must report rank <= 4 < 5
+   rank(B) = 4, rank([B|e5]) = 5 -> over-determined: True
+== verdicts
+   Q0: J EQUIVALENT TO A NAMED CONDITION (exact) -- J at (s, eta) <=> det B != 0 <=> the variational matching operator is injective on the decaying subspace; counts 4 = 3 + 1 and 3 = 2 + 1; det (GB) = det G det B; the kinetic matrix has a 2-dimensional kernel.
+# qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

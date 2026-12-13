@@ -1,0 +1,17 @@
+# QW8_LEAN_S14B. Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+# Each twin must FAIL to compile: non-zero exit and an error inside the twin file (not an import error).
+twin QW8Tr_T1_no_pos_a exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW8_LEAN_S14B/twins/QW8Tr_T1_no_pos_a.lean:21:36: error: failed to prove positivity/nonnegativity/nonzeroness
+twin QW8Tr_T2_no_lt exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW8_LEAN_S14B/twins/QW8Tr_T2_no_lt.lean:20:34: error: linarith failed to find a contradiction
+twin QW8Tr_T3_wrong_constant exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW8_LEAN_S14B/twins/QW8Tr_T3_wrong_constant.lean:23:32: error: linarith failed to find a contradiction
+twin QW8Tr_T4_no_gap exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW8_LEAN_S14B/twins/QW8Tr_T4_no_gap.lean:19:28: error: linarith failed to find a contradiction
+twin QW8Tr_T5_trace_by_L2 exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW8_LEAN_S14B/twins/QW8Tr_T5_trace_by_L2.lean:18:2: error: Type mismatch
+# twins failing as required: 5/5
+# Each control (the twin with its mutation undone) must COMPILE: exit 0 and no error.
+control QW8Tr_C1_inner_trace exit 0 -> COMPILES AS REQUIRED
+control QW8Tr_C2_trace_left exit 0 -> COMPILES AS REQUIRED
+control QW8Tr_C3_trace_bound exit 0 -> COMPILES AS REQUIRED
+control QW8Tr_C4_congr exit 0 -> COMPILES AS REQUIRED
+control QW8Tr_C5_trace_bound_W exit 0 -> COMPILES AS REQUIRED
+# controls compiling as required: 5/5
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

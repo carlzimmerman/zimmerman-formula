@@ -1,0 +1,71 @@
+============================================================================================================
+QW6_G16_AXI2D  controls, M1 (N3 low-pass) both footings, M2 strict-EL admissibility, grades, verdict
+============================================================================================================
+frozen criteria: FROZEN_CRITERIA.md (commit c942a20497, committed alone first)
+footings never pooled: canonical a0 = 9.360324825027975e-11 m/s^2; alt a0 = 1.1312035414413022e-10 m/s^2
+mu = 198/Mpc = 0.198000 kpc^-1; lambda_mu = 5.0505 kpc; R_sun = 8.122 kpc; z_ref = 1.1 kpc
+McMillan total baryon mass used for the r_M normalisation: 6.68100e+10 Msun
+
+grid: f=2.0 380 x 332 cells; dR at R0 0.100 kpc; dz at z=1.1 0.0373 kpc; outer faces 3044/3046 kpc
+
+C1 mu-free reconstruction: g_b + Newton(rho_ph) vs the exact AQUAL field on R 3-14 kpc, z<=4 kpc: max |dev|/max|g| R 8.172e-03, z 1.300e-02 (th 2e-2) => PASS
+
+C2 spherical Gaussian phantom (3 kpc, 1e10 Msun): 2D smoothed rho_c on the axis vs the 1D convolution:
+   r = 3 / 5 / 8.122 / 12 / 20 kpc rel dev: 2.691e-02 / 3.405e-02 / 3.735e-02 / 4.437e-02 / 4.542e-02 (th 5e-2) => PASS
+
+C3 [c|canonical]: our C(0.8x) 113.069458747 vs record 113.069448305 (rel 9.23e-08); C(x) 118.899446481 vs 118.899446184 (rel 2.50e-09); solve_bvp status 1 => PASS
+C3 [m|canonical]: our C(0.8x) 113.123929534 vs record 113.123919093 (rel 9.23e-08); C(x) 118.900061051 vs 118.900060757 (rel 2.48e-09); solve_bvp status 1 => PASS
+C3 [p|canonical]: our C(0.8x) 113.012086435 vs record 113.012075993 (rel 9.24e-08); C(x) 118.898799174 vs 118.898798874 (rel 2.52e-09); solve_bvp status 1 => PASS
+C3 [c|alt]: our C(0.8x) 113.189555288 vs record 113.189544843 (rel 9.23e-08); C(x) 118.933881755 vs 118.933881462 (rel 2.46e-09); solve_bvp status 1 => PASS
+C3 [m|alt]: our C(0.8x) 113.228984688 vs record 113.228974243 (rel 9.22e-08); C(x) 118.934326578 vs 118.934326287 (rel 2.45e-09); solve_bvp status 1 => PASS
+C3 [p|alt]: our C(0.8x) 113.150813533 vs record 113.150803088 (rel 9.23e-08); C(x) 118.933444690 vs 118.933444395 (rel 2.48e-09); solve_bvp status 1 => PASS
+C3 verdict: PASS (six cells, th 1e-6)
+
+C4 [canonical]: q_rho(exact field) = 0.0762 (must be < 0.70); q_rho(round halo) = 1.0000 => PASS
+C4 [alt]: q_rho(exact field) = 0.0741 (must be < 0.70); q_rho(round halo) = 1.0000 => PASS
+
+K_z table: 43 Bovy & Rix 2013 rows, |z| = 1.1 kpc, model R_i = 8.122 - (R0-R)
+============================================================================================================
+M1 (N3 low-pass)  footing canonical   a0 = 9.360325e-11 m/s^2
+============================================================================================================
+  q_rho = 0.6682  (frozen proxy: rho_c(0,R0)/rho_c(R0,0); PASS band [0.80,1.00], kill < 0.70)
+  K_z(R0,1.1) = 0.6015 e-10 m/s^2 = 68.68 Msun/pc^2 ; measured 66.4 +- 2.2 (1.04 errors)
+  K_z 43-row chi2: E1 67.4 (dof 43), E2 54.6; mean diff -12.39, rms 21.28 Msun/pc^2
+  V_c (km/s): R0 196.5 / 20 183.3 / 30 180.8 / 40 179.0 / 50 177.5 / 60 176.2  (LFL1 canonical bands at the six radii printed in the criteria)
+  DESI DR2 III: M(<80) = 5.668e11 vs 6.36 +- 0.50 (-1.37 sigma); one-amplitude chi2/dof 0.217 (record 0.258); A* = 1.1904 (record 1.3250 +- 0.0350)
+  pulsars (PSR1 measured, kept & covered): N 53 of 53 kept; chi2/N 28.50; RMS standardised residual 5.34 (PASS < 2.0); max|z| 27.45
+  GATES [canonical]: G1 q_rho PASS False (kill True); G2 K_z within 2 errors True; G3 no regression False (a PASS b PASS c FAIL d FAIL); G4 pulsars PASS False
+
+============================================================================================================
+M1 (N3 low-pass)  footing alt   a0 = 1.131204e-10 m/s^2
+============================================================================================================
+  q_rho = 0.6640  (frozen proxy: rho_c(0,R0)/rho_c(R0,0); PASS band [0.80,1.00], kill < 0.70)
+  K_z(R0,1.1) = 0.6098 e-10 m/s^2 = 69.63 Msun/pc^2 ; measured 66.4 +- 2.2 (1.47 errors)
+  K_z 43-row chi2: E1 64.0 (dof 43), E2 52.1; mean diff -11.29, rms 20.59 Msun/pc^2
+  V_c (km/s): R0 199.1 / 20 189.4 / 30 187.9 / 40 186.5 / 50 185.2 / 60 184.1  (LFL1 alt bands at the six radii printed in the criteria)
+  DESI DR2 III: M(<80) = 6.195e11 vs 6.36 +- 0.50 (-0.33 sigma); one-amplitude chi2/dof 0.258 (record 0.217); A* = 1.0974 (record 1.1450 +- 0.0325)
+  pulsars (PSR1 measured, kept & covered): N 53 of 53 kept; chi2/N 28.27; RMS standardised residual 5.32 (PASS < 2.0); max|z| 27.32
+  GATES [alt]: G1 q_rho PASS False (kill True); G2 K_z within 2 errors True; G3 no regression False (a PASS b PASS c PASS d FAIL); G4 pulsars PASS False
+
+============================================================================================================
+C5 grid ladder: M1 canonical on PSR1 grids f = 1.5 and f = 2.0
+============================================================================================================
+  f = 1.5: 286 x 250; q_rho 0.67341; K_z(R0,1.1) 0.6007 e-10; V_c(R0) 196.34 km/s
+  f = 2.0: 380 x 332; q_rho 0.66825; K_z(R0,1.1) 0.6015 e-10; V_c(R0) 196.51 km/s
+  max |change| between the two finest grids: 0.0077 (th 0.02) => PASS
+
+============================================================================================================
+M2 strict F[C,Q] EL: admissibility (the frozen G5b gate)
+============================================================================================================
+  strict 1D spherical MW source: solve_bvp status 1; |p| >= 1 at 84 of 8000 nodes; outermost x with |p|>=1 = 0.2273 x = 2.267 kpc; max|p| 12.667 (cap 1e-2)
+  strict 2D attempt: not converged in 8 Newton steps (scanned family); converged False; |p|max 4.417248193569881; admissibility gate G5b => FAIL
+
+============================================================================================================
+VERDICT
+============================================================================================================
+  controls C1-C5: PASS; G5 (record F: C3 + strict admissibility): FAIL
+  q_rho kill fired: True; G12 regression fired: True
+  LANE WORD: FAIL  (M1 only; controls or the record's own F[C,Q] control/admissibility did not all hold)
+   [canonical] q_rho 0.6682; K_z(1.1) 68.68; M80 5.668e11 (-1.37s); A* 1.190; pulsar RMS 5.34; V_c(R0) 196.5
+   [alt] q_rho 0.6640; K_z(1.1) 69.63; M80 6.195e11 (-0.33s); A* 1.097; pulsar RMS 5.32; V_c(R0) 199.1
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

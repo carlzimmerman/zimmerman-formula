@@ -1,0 +1,89 @@
+================================================================================================================
+QW10_G16_VC  the LFL1 floor's baryon normalisation vs the record's own M_b, and R3's V_c(R0) gap
+================================================================================================================
+kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+criteria FROZEN_CRITERIA.md (7635257835), committed alone before any script/number.
+
+INPUTS
+  sealed CFG553  campaign_fresh_gravity/CFG553_sealed_gaia_dr4_predictions/cfg553_predictions.json  sha256 f8bea44f44c8117d... (pinned)
+  LFL1 bands     closure_2026_11_28/LFL1_like_for_like_milky_way/RESULT.md
+  QW9 instrument qwen_4_push/AGENTS_2026_12_12/QW9_G16P_SHAPE/QW9_G16P_SHAPE_results.json
+  record census  PSR1 mcm (McMillan 2017 stars + HI/H2 gas, s = M/5.43e10 = 1.0), grid level f = 2.0
+  band at R0 [canonical] at_s = 217.5782 222.0314 226.3688 230.5994 234.7312  (lo 217.578172, hi 234.731158)
+  band at R0 [alt      ] at_s = 222.8581 227.3204 231.6646 235.9000 240.0346  (lo 222.858053, hi 240.034648)
+  s axis = 0.895028 0.947514 1.000000 1.052486 1.104972 (s_list);  census_stars 5.430000e+10;  gas (MWB1 C7) 1.200e+10;  Mb_grid[s=1] 6.641782e+10
+  K3 [canonical] at_s vs B1_s-..B1_s+ Vc_R0 max dev 0.00e+00; lo/hi vs min/max 0.00e+00; vs LFL1 RESULT printed max dev 0.0312 km/s -> PASS
+  K3 [alt      ] at_s vs B1_s-..B1_s+ Vc_R0 max dev 0.00e+00; lo/hi vs min/max 0.00e+00; vs LFL1 RESULT printed max dev 0.0419 km/s -> PASS
+  K3 -> PASS
+
+THE RECORD'S OWN BARYONS (PSR1 mcm, f = 2.0):
+  M_b total              6.646114390e+10 Msun
+  M_b,sph(<8.122)        4.909013706e+10 Msun
+  M_gas (grid integral)  1.190866663e+10 Msun;  M_stars = M_b - M_gas = 5.455247727e+10 Msun (census_stars 5.43e10)
+  g_plane(R0,0)          3867.158589 (km/s)^2/kpc   y = g/a0 = 1.338907 canonical / 1.107900 alt
+  M_eff(R0) = R g/G      5.931405261e+10 Msun  (the plane/disc effective enclosed mass)
+
+THE SEALED CENSUS'S OWN R0 EFFECTIVE-MASS SEQUENCE (LFL1's recovery, lfl1_score.py lines 64-69):
+  B1_s-     s=0.895028  M_eff,rec(R0) = 5.342017e+10 Msun
+  B1_s-/2   s=0.947514  M_eff,rec(R0) = 5.635078e+10 Msun
+  B1_s1     s=1.000000  M_eff,rec(R0) = 5.928140e+10 Msun
+  B1_s+/2   s=1.052486  M_eff,rec(R0) = 6.221201e+10 Msun
+  B1_s+     s=1.104972  M_eff,rec(R0) = 6.514262e+10 Msun
+
+THE BARYON-SCALE AXIS (three pre-registered measures):
+  M1 total mass          s = (6.646114e+10 - 1.200e+10)/(6.641782e+10 - 1.200e+10) = 1.00079620
+  M2 R0 effective mass   s = 1.00058487   (record 5.931405e+10 vs sealed s=1 5.928140e+10, ratio 1.000551)
+  M3' stars-only mass    s = 5.455248e+10/5.430000e+10 = 1.00464967
+  spread M1/M2/M3'       0.004065  (line 0.02) -> PASS
+  s_rec (primary M1)     1.00079620
+  [information] the pre-registered M3 as originally written (record SPHERICAL enclosed 4.909014e+10 against the sealed EFFECTIVE sequence 5.342-6.514e10) has no solution inside the band: read by linear extrapolation it gives s = 0.817478, below the floor -- the disc's plane/spherical ratio at R0 (1.2083) is a geometry factor, not a normalisation (DEPARTURES D2; twin T3).
+
+THE MODELS (both footings, never pooled)
+  [canonical] S1 exact 215.3170 | R2 (sph LC) 215.2240 (Kz 71.056 q 0.996877) | R3 (sph LQ) 203.1551 (Kz 67.991 q 0.998387)
+             plane field: MONO 226.3324  LC 229.0825  LQ 216.6276 | spherical: MONO 212.9441  LC 215.2150  LQ 203.1468
+  [alt      ] S1 exact 220.5265 | R2 (sph LC) 220.2581 (Kz 72.389 q 0.996680) | R3 (sph LQ) 207.3726 (Kz 69.046 q 0.998192)
+             plane field: MONO 231.6564  LC 234.1783  LQ 220.7678 | spherical: MONO 218.1784  LC 220.2490  LQ 207.3643
+  K1 [canonical] R2        Vc 215.224016 vs QW9 215.224016 (rel 0.00e+00); Kz 71.05616 vs 71.05616 (rel 0.00e+00) -> PASS
+  K1 [canonical] R3        Vc 203.155111 vs QW9 203.155111 (rel 0.00e+00); Kz 67.99064 vs 67.99064 (rel 0.00e+00) -> PASS
+  K1 [canonical] S1        Vc 215.317029 vs QW9 215.317029 (rel 0.00e+00); Kz 92.39435 vs 92.39435 (rel 0.00e+00) -> PASS
+  K1 [alt      ] R2        Vc 220.258089 vs QW9 220.258089 (rel 0.00e+00); Kz 72.38932 vs 72.38932 (rel 0.00e+00) -> PASS
+  K1 [alt      ] R3        Vc 207.372640 vs QW9 207.372640 (rel 0.00e+00); Kz 69.04574 vs 69.04574 (rel 0.00e+00) -> PASS
+  K1 [alt      ] S1        Vc 220.526492 vs QW9 220.526492 (rel 0.00e+00); Kz 96.97703 vs 96.97703 (rel 0.00e+00) -> PASS
+  K1 -> PASS
+  K2 [canonical] R2  analytic 215.2150 vs solver 215.2240 rel 4.17e-05 -> PASS
+  K2 [canonical] R3  analytic 203.1468 vs solver 203.1551 rel 4.10e-05 -> PASS
+  K2 [alt      ] R2  analytic 220.2490 vs solver 220.2581 rel 4.15e-05 -> PASS
+  K2 [alt      ] R3  analytic 207.3643 vs solver 207.3726 rel 4.02e-05 -> PASS
+  K2 -> PASS
+  K5 [canonical] plane-field nu_mono from the record's own baryons 226.3324 vs sealed s=1 central 226.3688 rel 1.61e-04 -> PASS
+  K5 [alt      ] plane-field nu_mono from the record's own baryons 231.6564 vs sealed s=1 central 231.6646 rel 3.57e-05 -> PASS
+  K5 -> PASS (the record's baryon model IS the sealed census at s = 1; the construction of 2b is implemented)
+  K4 three s measures spread 0.004065 <= 0.02 -> PASS
+  K6 footing tags: a0 9.360324825028e-11 / 1.131203541441e-10; |dVc(R3)| = 4.217529 km/s > 1e-6 -> PASS
+  K7 R3 roundness: analytic q_rho = 1.000000 exactly (U2: both proxy points at s = R_sun); grid-sampled 0.998386573 / 0.998191588, |q - 1| = 1.61e-03 / 1.81e-03 <= 1e-2 -> PASS
+     (K7 is read in this coherent split: the frozen line's 'QW9's grid-sampled 1.000000' mis-states QW9's K7, whose grid-sampled values are 0.99688-0.99839; DEPARTURES D3)
+
+THE COMPARATOR (the frozen 5 km/s allowance is unchanged)
+  [canonical] R3 Vc(R0) 203.155111 | floor (s=0.895028) 217.578172 -> gap -14.4231 (2.88x the 5 km/s) | band(s_rec=1.000796) 226.432933 -> gap -23.2778 (4.66x)
+  [alt      ] R3 Vc(R0) 207.372640 | floor (s=0.895028) 222.858053 -> gap -15.4854 (3.10x the 5 km/s) | band(s_rec=1.000796) 231.728899 -> gap -24.3563 (4.87x)
+
+THE DECOMPOSITION (both footings; identity checked to 1e-9)
+  [canonical] frozen gap -14.4231 = T_shape -12.1619 [R3 - S1 exact] + T_comparator -11.1159 [S1 - band(s_rec)] + T_baryon +8.8548 [band(s_rec) - floor];  residual 0.0e+00
+             like-for-like gap -23.2778 = T_kernel -9.7974 [LQ -> nu_mono, same construction] + T_nuarg -13.3799 [spherical -> plane nu argument] + T_resid -0.1006 [reconstruction vs band(s=1)];  residual 0.0e+00
+  [alt      ] frozen gap -15.4854 = T_shape -13.1539 [R3 - S1 exact] + T_comparator -11.2024 [S1 - band(s_rec)] + T_baryon +8.8708 [band(s_rec) - floor];  residual 0.0e+00
+             like-for-like gap -24.3563 = T_kernel -10.8144 [LQ -> nu_mono, same construction] + T_nuarg -13.4693 [spherical -> plane nu argument] + T_resid -0.0725 [reconstruction vs band(s=1)];  residual 0.0e+00
+  K8 identity residuals -> PASS
+
+THE ROW'S SIX GATES (R3; G1/G2/G4/G5/G6 carried from QW9's committed JSON, G3 recomputed here)
+  [canonical] G1 q_rho True (1.000000) | G2 Kz True (+0.723 err) | G4 A* True (1.2611) | G5 M80 True (5.395 e11) | G6 chi2/dof True (0.2312) || G3 like-for-like False (-23.278 km/s) | G3 floor reading False (-14.423 km/s)
+  [alt      ] G1 q_rho True (1.000000) | G2 Kz True (+1.203 err) | G4 A* True (1.1555) | G5 M80 True (5.923 e11) | G6 chi2/dof True (0.2376) || G3 like-for-like False (-24.356 km/s) | G3 floor reading False (-15.485 km/s)
+
+K9 grid ladder f = 1.5 vs 2.0
+  f=1.5: M_b 6.646114e+10, g_plane 3867.9716, R3 analytic Vc 203.1690 (f=2.0 203.1468) rel 0.0001; s_M1 1.000796 (f=2.0 1.000796) d 0.000000 -> PASS
+
+CONTROLS: K1=PASS K2=PASS K3=PASS K4=PASS K5=PASS K6=PASS K7=PASS K8=PASS K9=PASS
+other five gates on both footings (carried from QW9): True;  G3 like-for-like on both footings: False
+WORD: VC-MISS
+
+wrote QW10_G16_VC_RUN.out and QW10_G16_VC_results.json  (23.4 s)
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

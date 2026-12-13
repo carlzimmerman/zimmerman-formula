@@ -1,0 +1,836 @@
+QW5_G8_SHAPE main run
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+engine: closure_2026_12_09/MUT1_lagrangian_mutation_search/mut1_core.py (read-only) + FXG2's three patches
+criteria: FROZEN_CRITERIA.md (commit 0b98fedf65), frozen before this script existed
+
+harnesses up: 52.0 s
+
+== STAGE 0: controls (C1-C5)
+
+C1: FXG2's six RE rows reproduced at c = 1 (the record's own numbers)
+  [PASS] C1_step_canonical: chi2 24.109 (24.11) S4 1.2694 (1.2694) EXT 1.2734 (1.2734) park 1.930 (1.93); max rel dev 1.0e-04 (line 5e-3)
+  [PASS] C1_gk_canonical: chi2 12.426 (12.43) S4 1.2231 (1.2231) EXT 1.2267 (1.2267) park 1.915 (1.91); max rel dev 2.4e-03 (line 5e-3)
+  [PASS] C1_din_canonical: chi2 11.045 (11.05) S4 1.1969 (1.1969) EXT 1.2009 (1.2009) park 2.465 (2.47); max rel dev 2.0e-03 (line 5e-3)
+  [PASS] C1_step_alt: chi2 40.730 (40.73) S4 1.3362 (1.3362) EXT 1.3241 (1.3241) park 2.314 (2.31); max rel dev 1.9e-03 (line 5e-3)
+  [PASS] C1_gk_alt: chi2 22.179 (22.18) S4 1.2894 (1.2894) EXT 1.2731 (1.2731) park 2.155 (2.16); max rel dev 2.1e-03 (line 5e-3)
+  [PASS] C1_din_alt: chi2 21.190 (21.19) S4 1.2606 (1.2606) EXT 1.2439 (1.2439) park 2.744 (2.74); max rel dev 1.5e-03 (line 5e-3)
+
+C2: form B
+  [PASS] C2_canonical: S4 0.9925 (record 0.9925), chi2 27.672, pal4 0
+  [PASS] C2_alt: S4 1.0131 (record 1.0131), chi2 27.672, pal4 0
+
+C3: MUT1's best member (a CONTROL: its hi length is FITTED)
+  [PASS] C3: chi2 10.111 (10.111) S4 1.1719 (1.1719) EXT 1.1739 (1.1739) park 0.4248 (0.4248)
+
+C4: r_e arithmetic and FXG2's K3 identity
+  [PASS] C4a: r_e(1.5, 1.9e-10) 6.84313 kAU (6.84313); r_e(1.5, 1.778e-10) 7.07401 kAU (7.07401)
+  [PASS] C4b: K3 identity (RE with g_ext := a0 == RM) max |dS| 4.44e-16 over 716117 pairs
+
+C4c: the record's Pal-4 g_ext band as graded (mut1_core GE) and D10's x_e band (TWO_LENGTH) beside
+  canonical: record GE[P4] [1.277298636937127e-12, 6.901813889287927e-11] -> x_e 0.0136-0.7373, r_e 4.72-67.34 pc; D10 x_e (0.0747, 0.1346) -> r_e 11.05-28.78 pc
+  alt: record GE[P4] [1.3995986531961783e-12, 7.296784630602793e-11] -> x_e 0.0124-0.6450, r_e 4.59-64.33 pc; D10 x_e (0.0678, 0.1178) -> r_e 10.74-27.48 pc
+
+C5: SFA1 A1's rows, cited (the record's own numbers; not recomputed here)
+  [PASS] C5: canonical 1.1631 / alt 1.2250 pooled (four pops) at ell 6.978 kAU; windows [6.494,6.978] can, [6.978,7.365] alt; sixteen-pop 1.1670+-0.0049 / 1.2028+-0.0054 (SFA1_A1_RESULT.md)
+
+== STAGE 1: class I (hi = h(r/(c r_e)), lo = form B's step(25 pc))
+  I  step   c 0.50 canonical chi2  44.060 S4 1.1794 EXT 1.1825 pal4 0e+00/1e+00 r99P4   28.92 park  5.277 G8 100 P4 -0.0908 | - [2.05s]
+  I  step   c 0.50 alt       chi2  76.125 S4 1.2481 EXT 1.2309 pal4 0e+00/1e+00 r99P4   27.37 park  5.780 G8 100 P4 -0.0908 | - [2.1s]
+    -- step c 0.50: rows 2, elapsed 74 s
+  I  step   c 0.75 canonical chi2  30.690 S4 1.2337 EXT 1.2427 pal4 0e+00/1e+00 r99P4   43.06 park  3.835 G8 100 P4 -0.0908 | - [1.94s]
+  I  step   c 0.75 alt       chi2  54.530 S4 1.3119 EXT 1.3005 pal4 0e+00/1e+00 r99P4   41.32 park  4.298 G8 100 P4 -0.0908 | - [1.9s]
+    -- step c 0.75: rows 4, elapsed 77 s
+  I  step   c 1.00 canonical chi2  24.109 S4 1.2694 EXT 1.2734 pal4 0e+00/1e+00 r99P4   57.46 park  1.930 G8 100 P4 -0.0908 | - [1.92s]
+  I  step   c 1.00 alt       chi2  40.730 S4 1.3362 EXT 1.3241 pal4 0e+00/1e+00 r99P4   55.14 park  2.314 G8 100 P4 -0.0908 | - [1.9s]
+    -- step c 1.00: rows 6, elapsed 81 s
+  I  step   c 1.50 canonical chi2  19.216 S4 1.2437 EXT 1.2522 pal4 0e+00/1e+00 r99P4   86.75 park  0.165 G8 100 P4 -0.0908 | - [1.95s]
+  I  step   c 1.50 alt       chi2  25.728 S4 1.3106 EXT 1.2958 pal4 0e+00/1e+00 r99P4   82.12 park  0.203 G8 100 P4 -0.0908 | - [2.23s]
+    -- step c 1.50: rows 8, elapsed 85 s
+  I  step   c 2.00 canonical chi2  19.901 S4 1.1981 EXT 1.1998 pal4 0e+00/1e+00 r99P4  115.75 park  0.022 G8 100 P4 -0.0908 | - [2.11s]
+  I  step   c 2.00 alt       chi2  22.670 S4 1.2619 EXT 1.2341 pal4 0e+00/1e+00 r99P4  109.57 park  0.028 G8 100 P4 -0.0908 | - [1.93s]
+    -- step c 2.00: rows 10, elapsed 90 s
+  I  step   c 3.00 canonical chi2  22.649 S4 1.1000 EXT 1.1061 pal4 0e+00/0e+00 r99P4  172.38 park  0.001 G8 100 P4 -0.0908 | - [1.95s]
+  I  step   c 3.00 alt       chi2  22.940 S4 1.1681 EXT 1.1286 pal4 0e+00/1e+00 r99P4  165.43 park  0.002 G8 100 P4 -0.0908 | - [1.89s]
+    -- step c 3.00: rows 12, elapsed 93 s
+  I  step   c 4.00 canonical chi2  24.299 S4 1.0381 EXT 1.0506 pal4 0e+00/0e+00 r99P4  230.01 park  0.000 G8 100 P4 -0.0908 | - [2.54s]
+  I  step   c 4.00 alt       chi2  24.013 S4 1.0794 EXT 1.0630 pal4 0e+00/0e+00 r99P4  220.73 park  0.000 G8 100 P4 -0.0908 | - [2.15s]
+    -- step c 4.00: rows 14, elapsed 98 s
+  I  step   c 6.00 canonical chi2  26.735 S4 1.0056 EXT 1.0100 pal4 0e+00/0e+00 r99P4  347.28 park  0.000 G8 100 P4 -0.0908 | - [2.4s]
+  I  step   c 6.00 alt       chi2  26.543 S4 1.0319 EXT 1.0150 pal4 0e+00/0e+00 r99P4  328.72 park  0.000 G8 100 P4 -0.0908 | - [2.34s]
+    -- step c 6.00: rows 16, elapsed 103 s
+  I  gk     c 0.50 canonical chi2  31.121 S4 1.1994 EXT 1.2056 pal4 0e+00/1e+00 r99P4   87.95 park  4.269 G8 110 P4 +0.0000 | - [2.74s]
+  I  gk     c 0.50 alt       chi2  56.004 S4 1.2656 EXT 1.2528 pal4 0e+00/1e+00 r99P4   83.25 park  4.716 G8 110 P4 +0.0000 | - [3.68s]
+    -- gk c 0.50: rows 18, elapsed 109 s
+  I  gk     c 0.75 canonical chi2  18.884 S4 1.2200 EXT 1.2273 pal4 0e+00/1e+00 r99P4  130.98 park  2.842 G8 110 P4 +0.0000 | - [3.43s]
+  I  gk     c 0.75 alt       chi2  34.995 S4 1.2881 EXT 1.2762 pal4 0e+00/1e+00 r99P4  125.70 park  3.177 G8 110 P4 +0.0000 | - [3.93s]
+    -- gk c 0.75: rows 20, elapsed 117 s
+  I  gk     c 1.00 canonical chi2  12.426 S4 1.2231 EXT 1.2267 pal4 0e+00/1e+00 r99P4  174.77 park  1.915 G8 110 P4 +0.0000 | - [2.94s]
+  I  gk     c 1.00 alt       chi2  22.179 S4 1.2894 EXT 1.2731 pal4 0e+00/1e+00 r99P4  167.71 park  2.155 G8 110 P4 +0.0000 | - [2.61s]
+    -- gk c 1.00: rows 22, elapsed 122 s
+  I  gk     c 1.50 canonical chi2   9.243 S4 1.1962 EXT 1.1983 pal4 0e+00/8e-01 r99P4  263.87 park  0.987 G8 110 P4 +0.0000 | - [3.17s]
+  I  gk     c 1.50 alt       chi2  12.325 S4 1.2587 EXT 1.2389 pal4 0e+00/9e-01 r99P4  249.77 park  1.118 G8 110 P4 +0.0000 | - [3.48s]
+    -- gk c 1.50: rows 24, elapsed 129 s
+  I  gk     c 2.00 canonical chi2  10.479 S4 1.1600 EXT 1.1614 pal4 0e+00/6e-01 r99P4  352.08 park  0.588 G8 110 P4 +0.0000 | - [3.64s]
+  I  gk     c 2.00 alt       chi2  10.913 S4 1.2181 EXT 1.1980 pal4 0e+00/7e-01 r99P4  333.26 park  0.668 G8 110 P4 +0.0000 | - [4.37s]
+    -- gk c 2.00: rows 26, elapsed 137 s
+  I  gk     c 3.00 canonical chi2  14.826 S4 1.1019 EXT 1.1045 pal4 0e+00/4e-01 r99P4  524.34 park  0.273 G8 110 P4 +0.0000 | - [3.71s]
+  I  gk     c 3.00 alt       chi2  13.680 S4 1.1469 EXT 1.1291 pal4 0e+00/4e-01 r99P4  503.17 park  0.311 G8 110 P4 +0.0000 | - [3.81s]
+    -- gk c 3.00: rows 28, elapsed 144 s
+  I  gk     c 4.00 canonical chi2  18.367 S4 1.0662 EXT 1.0708 pal4 0e+00/2e-01 r99P4  699.62 park  0.156 G8 110 P4 +0.0000 | - [4.24s]
+  I  gk     c 4.00 alt       chi2  17.125 S4 1.1069 EXT 1.0872 pal4 0e+00/2e-01 r99P4  671.38 park  0.178 G8 110 P4 +0.0000 | - [4.09s]
+    -- gk c 4.00: rows 30, elapsed 153 s
+  I  gk     c 6.00 canonical chi2  22.464 S4 1.0312 EXT 1.0341 pal4 0e+00/1e-01 r99P4 1056.31 park  0.070 G8 110 P4 +0.0000 | - [3.83s]
+  I  gk     c 6.00 alt       chi2  21.577 S4 1.0637 EXT 1.0458 pal4 0e+00/1e-01 r99P4  999.85 park  0.080 G8 110 P4 +0.0000 | - [4.09s]
+    -- gk c 6.00: rows 32, elapsed 161 s
+  I  din    c 0.50 canonical chi2  26.441 S4 1.1812 EXT 1.1900 pal4 0e+00/1e+00 r99P4  286.54 park  4.225 G8 110 P4 +0.0000 | - [3.9s]
+  I  din    c 0.50 alt       chi2  48.832 S4 1.2512 EXT 1.2345 pal4 0e+00/1e+00 r99P4  274.97 park  4.645 G8 110 P4 +0.0000 | - [4.13s]
+    -- din c 0.50: rows 34, elapsed 169 s
+  I  din    c 0.75 canonical chi2  16.678 S4 1.1950 EXT 1.2002 pal4 0e+00/9e-01 r99P4  432.62 park  3.226 G8 110 P4 +0.0000 | - [4.05s]
+  I  din    c 0.75 alt       chi2  32.019 S4 1.2619 EXT 1.2448 pal4 0e+00/9e-01 r99P4  409.50 park  3.571 G8 110 P4 +0.0000 | - [3.82s]
+    -- din c 0.75: rows 36, elapsed 176 s
+  I  din    c 1.00 canonical chi2  11.045 S4 1.1969 EXT 1.2009 pal4 0e+00/9e-01 r99P4  569.37 park  2.465 G8 110 P4 +0.0000 | - [3.01s]
+  I  din    c 1.00 alt       chi2  21.190 S4 1.2606 EXT 1.2439 pal4 0e+00/9e-01 r99P4  546.39 park  2.744 G8 110 P4 +0.0000 | - [2.81s]
+    -- din c 1.00: rows 38, elapsed 182 s
+  I  din    c 1.50 canonical chi2   7.046 S4 1.1837 EXT 1.1867 pal4 0e+00/8e-01 r99P4  859.66 park  1.503 G8 110 P4 +0.0000 | - [2.8s]
+  I  din    c 1.50 alt       chi2  11.159 S4 1.2425 EXT 1.2264 pal4 0e+00/8e-01 r99P4  824.96 park  1.687 G8 110 P4 +0.0000 | - [2.74s]
+    -- din c 1.50: rows 40, elapsed 188 s
+  I  din    c 2.00 canonical chi2   7.398 S4 1.1625 EXT 1.1647 pal4 0e+00/7e-01 r99P4 1147.04 park  0.982 G8 110 P4 +0.0000 | - [2.72s]
+  I  din    c 2.00 alt       chi2   8.610 S4 1.2194 EXT 1.2009 pal4 0e+00/7e-01 r99P4 1100.74 park  1.107 G8 110 P4 +0.0000 | - [2.72s]
+    -- din c 2.00: rows 42, elapsed 193 s
+  I  din    c 3.00 canonical chi2  11.090 S4 1.1231 EXT 1.1230 pal4 0e+00/5e-01 r99P4 1708.22 park  0.497 G8 110 P4 +0.0000 | - [2.68s]
+  I  din    c 3.00 alt       chi2  10.169 S4 1.1719 EXT 1.1502 pal4 0e+00/5e-01 r99P4 1639.27 park  0.564 G8 110 P4 +0.0000 | - [2.58s]
+    -- din c 3.00: rows 44, elapsed 199 s
+  I  din    c 4.00 canonical chi2  14.637 S4 1.0931 EXT 1.0928 pal4 0e+00/3e-01 r99P4 2279.27 park  0.295 G8 110 P4 +0.0000 | - [2.5s]
+  I  din    c 4.00 alt       chi2  13.259 S4 1.1350 EXT 1.1147 pal4 0e+00/4e-01 r99P4 2187.27 park  0.335 G8 110 P4 +0.0000 | - [2.49s]
+    -- din c 4.00: rows 46, elapsed 204 s
+  I  din    c 6.00 canonical chi2  19.481 S4 1.0537 EXT 1.0547 pal4 0e+00/2e-01 r99P4 3441.33 park  0.136 G8 110 P4 +0.0000 | - [2.47s]
+  I  din    c 6.00 alt       chi2  18.259 S4 1.0862 EXT 1.0686 pal4 0e+00/2e-01 r99P4 3302.43 park  0.155 G8 110 P4 +0.0000 | - [2.49s]
+    -- din c 6.00: rows 48, elapsed 208 s
+  I  mu     c 0.50 canonical chi2  15.155 S4 1.1600 EXT 1.1656 pal4 0e+00/8e-01 r99P4 2839.39 park  3.700 G8 110 P4 +0.0016 | - [3.34s]
+  I  mu     c 0.50 alt       chi2  29.992 S4 1.2187 EXT 1.2033 pal4 0e+00/9e-01 r99P4 2724.78 park  4.058 G8 110 P4 +0.0016 | - [3.12s]
+    -- mu c 0.50: rows 50, elapsed 215 s
+  I  mu     c 0.75 canonical chi2   9.568 S4 1.1575 EXT 1.1611 pal4 0e+00/8e-01 r99P4 4287.02 park  3.122 G8 110 P4 +0.0016 | - [3.33s]
+  I  mu     c 0.75 alt       chi2  19.977 S4 1.2137 EXT 1.1969 pal4 0e+00/8e-01 r99P4 4113.98 park  3.431 G8 110 P4 +0.0016 | - [3.81s]
+    -- mu c 0.75: rows 52, elapsed 222 s
+  I  mu     c 1.00 canonical chi2   6.521 S4 1.1512 EXT 1.1556 pal4 0e+00/7e-01 r99P4 5720.14 park  2.704 G8 110 P4 +0.0016 | - [3.21s]
+  I  mu     c 1.00 alt       chi2  13.979 S4 1.2069 EXT 1.1900 pal4 0e+00/8e-01 r99P4 5414.39 park  2.977 G8 110 P4 +0.0016 | - [2.96s]
+    -- mu c 1.00: rows 54, elapsed 228 s
+  I  mu     c 1.50 canonical chi2   3.975 S4 1.1387 EXT 1.1439 pal4 0e+00/6e-01 r99P4 8518.69 park  2.138 G8 110 P4 +0.0016 | - [3.77s]
+  I  mu     c 1.50 alt       chi2   7.636 S4 1.1925 EXT 1.1766 pal4 0e+00/7e-01 r99P4 8174.85 park  2.358 G8 110 P4 +0.0016 | - [2.79s]
+    -- mu c 1.50: rows 56, elapsed 235 s
+  I  mu     c 2.00 canonical chi2   3.546 S4 1.1287 EXT 1.1320 pal4 0e+00/6e-01 r99P4 11366.43 park  1.770 G8 110 P4 +0.0016 | - [3.76s]
+  I  mu     c 2.00 alt       chi2   5.106 S4 1.1800 EXT 1.1628 pal4 0e+00/6e-01 r99P4 10907.64 park  1.955 G8 110 P4 +0.0016 | - [3.06s]
+    -- mu c 2.00: rows 58, elapsed 242 s
+  I  mu     c 3.00 canonical chi2   4.643 S4 1.1112 EXT 1.1128 pal4 0e+00/5e-01 r99P4 17161.46 park  1.318 G8 110 P4 +0.0016 | - [3.49s]
+  I  mu     c 3.00 alt       chi2   4.192 S4 1.1594 EXT 1.1392 pal4 0e+00/5e-01 r99P4 16244.15 park  1.459 G8 110 P4 +0.0016 | - [3.44s]
+    -- mu c 3.00: rows 60, elapsed 249 s
+  I  mu     c 4.00 canonical chi2   6.420 S4 1.0975 EXT 1.0983 pal4 0e+00/4e-01 r99P4 22898.42 park  1.051 G8 110 P4 +0.0016 | - [2.76s]
+  I  mu     c 4.00 alt       chi2   5.047 S4 1.1387 EXT 1.1227 pal4 0e+00/4e-01 r99P4 21674.45 park  1.164 G8 110 P4 +0.0016 | - [2.56s]
+    -- mu c 4.00: rows 62, elapsed 254 s
+  I  mu     c 6.00 canonical chi2   9.732 S4 1.0769 EXT 1.0775 pal4 0e+00/3e-01 r99P4 34101.34 park  0.748 G8 110 P4 +0.0016 | - [2.66s]
+  I  mu     c 6.00 alt       chi2   7.748 S4 1.1150 EXT 1.0967 pal4 0e+00/3e-01 r99P4 32724.90 park  0.830 G8 110 P4 +0.0016 | - [3.08s]
+    -- mu c 6.00: rows 64, elapsed 260 s
+  I  erf    c 0.50 canonical chi2  29.771 S4 1.1869 EXT 1.1947 pal4 0e+00/1e+00 r99P4  150.26 park  4.367 G8 110 P4 -0.0073 | - [3.47s]
+  I  erf    c 0.50 alt       chi2  54.080 S4 1.2544 EXT 1.2392 pal4 0e+00/1e+00 r99P4  142.23 park  4.804 G8 110 P4 -0.0073 | - [2.89s]
+    -- erf c 0.50: rows 66, elapsed 266 s
+  I  erf    c 0.75 canonical chi2  18.841 S4 1.2031 EXT 1.2094 pal4 0e+00/1e+00 r99P4  223.78 park  3.254 G8 110 P4 -0.0073 | - [3.21s]
+  I  erf    c 0.75 alt       chi2  35.557 S4 1.2719 EXT 1.2573 pal4 0e+00/1e+00 r99P4  214.75 park  3.608 G8 110 P4 -0.0073 | - [3.35s]
+    -- erf c 0.75: rows 68, elapsed 273 s
+  I  erf    c 1.00 canonical chi2  12.526 S4 1.2062 EXT 1.2133 pal4 0e+00/9e-01 r99P4  298.59 park  2.402 G8 110 P4 -0.0073 | - [4.41s]
+  I  erf    c 1.00 alt       chi2  23.470 S4 1.2750 EXT 1.2597 pal4 0e+00/9e-01 r99P4  286.54 park  2.683 G8 110 P4 -0.0073 | - [3.99s]
+    -- erf c 1.00: rows 70, elapsed 281 s
+  I  erf    c 1.50 canonical chi2   8.183 S4 1.1981 EXT 1.1984 pal4 0e+00/8e-01 r99P4  450.82 park  1.335 G8 110 P4 -0.0073 | - [3.69s]
+  I  erf    c 1.50 alt       chi2  12.628 S4 1.2562 EXT 1.2389 pal4 0e+00/8e-01 r99P4  426.72 park  1.510 G8 110 P4 -0.0073 | - [3.51s]
+    -- erf c 1.50: rows 72, elapsed 288 s
+  I  erf    c 2.00 canonical chi2   8.957 S4 1.1737 EXT 1.1745 pal4 0e+00/7e-01 r99P4  593.32 park  0.776 G8 110 P4 -0.0073 | - [3.62s]
+  I  erf    c 2.00 alt       chi2  10.238 S4 1.2287 EXT 1.2103 pal4 0e+00/7e-01 r99P4  569.37 park  0.886 G8 110 P4 -0.0073 | - [2.89s]
+    -- erf c 2.00: rows 74, elapsed 295 s
+  I  erf    c 3.00 canonical chi2  13.320 S4 1.1244 EXT 1.1239 pal4 0e+00/5e-01 r99P4  895.82 park  0.298 G8 110 P4 -0.0073 | - [2.77s]
+  I  erf    c 3.00 alt       chi2  12.606 S4 1.1756 EXT 1.1523 pal4 0e+00/5e-01 r99P4  859.66 park  0.345 G8 110 P4 -0.0073 | - [2.67s]
+    -- erf c 3.00: rows 76, elapsed 300 s
+  I  erf    c 4.00 canonical chi2  17.352 S4 1.0875 EXT 1.0892 pal4 0e+00/3e-01 r99P4 1195.29 park  0.131 G8 110 P4 -0.0073 | - [2.68s]
+  I  erf    c 4.00 alt       chi2  16.190 S4 1.1300 EXT 1.1112 pal4 0e+00/3e-01 r99P4 1147.04 park  0.153 G8 110 P4 -0.0073 | - [2.64s]
+    -- erf c 4.00: rows 78, elapsed 305 s
+  I  erf    c 6.00 canonical chi2  22.181 S4 1.0462 EXT 1.0472 pal4 0e+00/1e-01 r99P4 1780.07 park  0.033 G8 110 P4 -0.0073 | - [2.67s]
+  I  erf    c 6.00 alt       chi2  21.329 S4 1.0769 EXT 1.0598 pal4 0e+00/2e-01 r99P4 1708.22 park  0.040 G8 110 P4 -0.0073 | - [2.72s]
+    -- erf c 6.00: rows 80, elapsed 311 s
+  I  atan   c 0.50 canonical chi2  18.246 S4 1.1675 EXT 1.1741 pal4 0e+00/9e-01 r99P4 1829.64 park  3.851 G8 110 P4 +0.0010 | - [2.6s]
+  I  atan   c 0.50 alt       chi2  35.185 S4 1.2300 EXT 1.2125 pal4 0e+00/9e-01 r99P4 1755.79 park  4.227 G8 110 P4 +0.0010 | - [2.52s]
+    -- atan c 0.50: rows 82, elapsed 316 s
+  I  atan   c 0.75 canonical chi2  11.464 S4 1.1681 EXT 1.1734 pal4 0e+00/8e-01 r99P4 2762.46 park  3.150 G8 110 P4 +0.0010 | - [2.78s]
+  I  atan   c 0.75 alt       chi2  23.176 S4 1.2287 EXT 1.2116 pal4 0e+00/8e-01 r99P4 2614.80 park  3.469 G8 110 P4 +0.0010 | - [2.87s]
+    -- atan c 0.75: rows 84, elapsed 322 s
+  I  atan   c 1.00 canonical chi2   7.670 S4 1.1650 EXT 1.1695 pal4 0e+00/8e-01 r99P4 3685.94 park  2.635 G8 110 P4 +0.0010 | - [2.98s]
+  I  atan   c 1.00 alt       chi2  15.842 S4 1.2225 EXT 1.2067 pal4 0e+00/8e-01 r99P4 3488.91 park  2.910 G8 110 P4 +0.0010 | - [2.99s]
+    -- atan c 1.00: rows 86, elapsed 328 s
+  I  atan   c 1.50 canonical chi2   4.667 S4 1.1531 EXT 1.1561 pal4 0e+00/7e-01 r99P4 5489.26 park  1.954 G8 110 P4 +0.0010 | - [2.89s]
+  I  atan   c 1.50 alt       chi2   8.417 S4 1.2075 EXT 1.1909 pal4 0e+00/7e-01 r99P4 5267.70 park  2.164 G8 110 P4 +0.0010 | - [3.0s]
+    -- atan c 1.50: rows 88, elapsed 333 s
+  I  atan   c 2.00 canonical chi2   4.385 S4 1.1394 EXT 1.1411 pal4 0e+00/6e-01 r99P4 7324.28 park  1.537 G8 110 P4 +0.0010 | - [2.96s]
+  I  atan   c 2.00 alt       chi2   5.712 S4 1.1919 EXT 1.1736 pal4 0e+00/6e-01 r99P4 7028.65 park  1.705 G8 110 P4 +0.0010 | - [2.96s]
+    -- atan c 2.00: rows 90, elapsed 339 s
+  I  atan   c 3.00 canonical chi2   6.140 S4 1.1144 EXT 1.1158 pal4 0e+00/5e-01 r99P4 11058.47 park  1.066 G8 110 P4 +0.0010 | - [3.07s]
+  I  atan   c 3.00 alt       chi2   5.357 S4 1.1637 EXT 1.1436 pal4 0e+00/5e-01 r99P4 10467.38 park  1.184 G8 110 P4 +0.0010 | - [2.94s]
+    -- atan c 3.00: rows 92, elapsed 345 s
+  I  atan   c 4.00 canonical chi2   8.467 S4 1.0975 EXT 1.0970 pal4 0e+00/4e-01 r99P4 14755.25 park  0.812 G8 110 P4 +0.0010 | - [2.95s]
+  I  atan   c 4.00 alt       chi2   6.896 S4 1.1387 EXT 1.1197 pal4 0e+00/4e-01 r99P4 13966.55 park  0.902 G8 110 P4 +0.0010 | - [2.88s]
+    -- atan c 4.00: rows 94, elapsed 351 s
+  I  atan   c 6.00 canonical chi2  12.301 S4 1.0694 EXT 1.0714 pal4 0e+00/3e-01 r99P4 21974.17 park  0.547 G8 110 P4 +0.0010 | - [2.81s]
+  I  atan   c 6.00 alt       chi2  10.433 S4 1.1087 EXT 1.0886 pal4 0e+00/3e-01 r99P4 21087.22 park  0.609 G8 110 P4 +0.0010 | - [2.87s]
+    -- atan c 6.00: rows 96, elapsed 357 s
+  I  css01  c 0.50 canonical chi2  48.353 S4 1.1481 EXT 1.1589 pal4 0e+00/1e+00 r99P4   27.00 park  5.896 G8 110 P4 +0.0000 | - [2.9s]
+  I  css01  c 0.50 alt       chi2  83.662 S4 1.2100 EXT 1.1969 pal4 0e+00/1e+00 r99P4   25.91 park  6.423 G8 110 P4 +0.0000 | - [2.88s]
+    -- css01 c 0.50: rows 98, elapsed 363 s
+  I  css01  c 0.75 canonical chi2  44.760 S4 1.1644 EXT 1.1709 pal4 0e+00/1e+00 r99P4   40.76 park  5.548 G8 110 P4 +0.0000 | - [2.92s]
+  I  css01  c 0.75 alt       chi2  77.795 S4 1.2281 EXT 1.2136 pal4 0e+00/1e+00 r99P4   39.12 park  6.059 G8 110 P4 +0.0000 | - [2.95s]
+    -- css01 c 0.75: rows 100, elapsed 369 s
+  I  css01  c 1.00 canonical chi2  38.449 S4 1.1837 EXT 1.1909 pal4 0e+00/1e+00 r99P4   54.39 park  4.982 G8 110 P4 +0.0000 | - [3.03s]
+  I  css01  c 1.00 alt       chi2  68.073 S4 1.2537 EXT 1.2380 pal4 0e+00/1e+00 r99P4   51.48 park  5.472 G8 110 P4 +0.0000 | - [2.96s]
+    -- css01 c 1.00: rows 102, elapsed 375 s
+  I  css01  c 1.50 canonical chi2  26.029 S4 1.2169 EXT 1.2248 pal4 0e+00/1e+00 r99P4   81.00 park  3.548 G8 110 P4 +0.0000 | - [2.93s]
+  I  css01  c 1.50 alt       chi2  47.362 S4 1.2850 EXT 1.2709 pal4 0e+00/1e+00 r99P4   77.73 park  3.957 G8 110 P4 +0.0000 | - [2.99s]
+    -- css01 c 1.50: rows 104, elapsed 380 s
+  I  css01  c 2.00 canonical chi2  17.518 S4 1.2294 EXT 1.2352 pal4 0e+00/1e+00 r99P4  108.07 park  2.437 G8 110 P4 +0.0000 | - [2.86s]
+  I  css01  c 2.00 alt       chi2  32.103 S4 1.2956 EXT 1.2836 pal4 0e+00/1e+00 r99P4  103.71 park  2.739 G8 110 P4 +0.0000 | - [2.69s]
+    -- css01 c 2.00: rows 106, elapsed 386 s
+  I  css01  c 3.00 canonical chi2  10.614 S4 1.2194 EXT 1.2216 pal4 0e+00/1e+00 r99P4  163.17 park  1.286 G8 110 P4 +0.0000 | - [2.73s]
+  I  css01  c 3.00 alt       chi2  16.609 S4 1.2831 EXT 1.2659 pal4 0e+00/1e+00 r99P4  154.45 park  1.455 G8 110 P4 +0.0000 | - [2.67s]
+    -- css01 c 3.00: rows 108, elapsed 391 s
+  I  css01  c 4.00 canonical chi2   9.990 S4 1.1875 EXT 1.1916 pal4 0e+00/8e-01 r99P4  217.72 park  0.781 G8 110 P4 +0.0000 | - [2.67s]
+  I  css01  c 4.00 alt       chi2  12.030 S4 1.2512 EXT 1.2311 pal4 0e+00/8e-01 r99P4  206.08 park  0.886 G8 110 P4 +0.0000 | - [2.74s]
+    -- css01 c 4.00: rows 110, elapsed 397 s
+  I  css01  c 6.00 canonical chi2  12.942 S4 1.1256 EXT 1.1289 pal4 0e+00/4e-01 r99P4  324.23 park  0.373 G8 110 P4 +0.0000 | - [2.72s]
+  I  css01  c 6.00 alt       chi2  12.270 S4 1.1837 EXT 1.1591 pal4 0e+00/5e-01 r99P4  311.15 park  0.424 G8 110 P4 +0.0000 | - [2.66s]
+    -- css01 c 6.00: rows 112, elapsed 402 s
+  I  ss231  c 0.50 canonical chi2  46.787 S4 1.1612 EXT 1.1700 pal4 0e+00/1e+00 r99P4   28.13 park  5.582 G8 110 P4 -0.0497 | - [2.79s]
+  I  ss231  c 0.50 alt       chi2  80.768 S4 1.2281 EXT 1.2127 pal4 0e+00/1e+00 r99P4   27.00 park  6.092 G8 110 P4 -0.0497 | - [2.81s]
+    -- ss231 c 0.50: rows 114, elapsed 408 s
+  I  ss231  c 0.75 canonical chi2  36.539 S4 1.2031 EXT 1.2097 pal4 0e+00/1e+00 r99P4   42.48 park  4.628 G8 110 P4 -0.0497 | - [2.78s]
+  I  ss231  c 0.75 alt       chi2  64.538 S4 1.2775 EXT 1.2628 pal4 0e+00/1e+00 r99P4   40.20 park  5.102 G8 110 P4 -0.0497 | - [2.62s]
+    -- ss231 c 0.75: rows 116, elapsed 413 s
+  I  ss231  c 1.00 canonical chi2  27.495 S4 1.2500 EXT 1.2548 pal4 0e+00/1e+00 r99P4   56.67 park  3.199 G8 110 P4 -0.0497 | - [2.57s]
+  I  ss231  c 1.00 alt       chi2  48.751 S4 1.3212 EXT 1.3116 pal4 0e+00/1e+00 r99P4   53.65 park  3.623 G8 110 P4 -0.0497 | - [2.6s]
+    -- ss231 c 1.00: rows 118, elapsed 418 s
+  I  ss231  c 1.50 canonical chi2  19.999 S4 1.2606 EXT 1.2694 pal4 0e+00/1e+00 r99P4   84.40 park  0.661 G8 100 P4 -0.0497 | - [2.57s]
+  I  ss231  c 1.50 alt       chi2  30.614 S4 1.3344 EXT 1.3198 pal4 0e+00/1e+00 r99P4   81.00 park  0.840 G8 100 P4 -0.0497 | - [2.58s]
+    -- ss231 c 1.50: rows 120, elapsed 424 s
+  I  ss231  c 2.00 canonical chi2  18.649 S4 1.2312 EXT 1.2336 pal4 0e+00/1e+00 r99P4  112.62 park  0.097 G8 100 P4 -0.0497 | - [2.7s]
+  I  ss231  c 2.00 alt       chi2  23.543 S4 1.2969 EXT 1.2794 pal4 0e+00/1e+00 r99P4  108.07 park  0.127 G8 100 P4 -0.0497 | - [2.55s]
+    -- ss231 c 2.00: rows 122, elapsed 429 s
+  I  ss231  c 3.00 canonical chi2  21.003 S4 1.1500 EXT 1.1527 pal4 0e+00/9e-01 r99P4  170.03 park  0.006 G8 100 P4 -0.0497 | - [2.74s]
+  I  ss231  c 3.00 alt       chi2  22.105 S4 1.2131 EXT 1.1847 pal4 0e+00/1e+00 r99P4  160.94 park  0.008 G8 100 P4 -0.0497 | - [3.54s]
+    -- ss231 c 3.00: rows 124, elapsed 435 s
+  I  ss231  c 4.00 canonical chi2  22.959 S4 1.0794 EXT 1.0848 pal4 0e+00/2e-02 r99P4  226.87 park  0.001 G8 100 P4 -0.0497 | - [3.53s]
+  I  ss231  c 4.00 alt       chi2  22.987 S4 1.1356 EXT 1.1073 pal4 0e+00/2e-01 r99P4  214.75 park  0.001 G8 100 P4 -0.0497 | - [2.8s]
+    -- ss231 c 4.00: rows 126, elapsed 441 s
+  I  ss231  c 6.00 canonical chi2  25.687 S4 1.0262 EXT 1.0256 pal4 0e+00/0e+00 r99P4  337.87 park  0.000 G8 100 P4 -0.0497 | - [2.83s]
+  I  ss231  c 6.00 alt       chi2  25.367 S4 1.0537 EXT 1.0334 pal4 0e+00/0e+00 r99P4  324.23 park  0.000 G8 100 P4 -0.0497 | - [2.79s]
+    -- ss231 c 6.00: rows 128, elapsed 447 s
+  I  ss3    c 0.50 canonical chi2  41.982 S4 1.1781 EXT 1.1842 pal4 0e+00/1e+00 r99P4   41.32 park  5.200 G8 110 P4 -0.0026 | - [2.82s]
+  I  ss3    c 0.50 alt       chi2  73.255 S4 1.2500 EXT 1.2319 pal4 0e+00/1e+00 r99P4   39.66 park  5.696 G8 110 P4 -0.0026 | - [2.76s]
+    -- ss3 c 0.50: rows 130, elapsed 453 s
+  I  ss3    c 0.75 canonical chi2  29.430 S4 1.2256 EXT 1.2342 pal4 0e+00/1e+00 r99P4   62.39 park  3.727 G8 110 P4 -0.0026 | - [2.79s]
+  I  ss3    c 0.75 alt       chi2  52.714 S4 1.3000 EXT 1.2861 pal4 0e+00/1e+00 r99P4   59.87 park  4.167 G8 110 P4 -0.0026 | - [2.73s]
+    -- ss3 c 0.75: rows 132, elapsed 458 s
+  I  ss3    c 1.00 canonical chi2  21.264 S4 1.2506 EXT 1.2589 pal4 0e+00/1e+00 r99P4   83.25 park  2.124 G8 110 P4 -0.0026 | - [2.79s]
+  I  ss3    c 1.00 alt       chi2  37.489 S4 1.3219 EXT 1.3105 pal4 0e+00/1e+00 r99P4   78.80 park  2.451 G8 110 P4 -0.0026 | - [2.78s]
+    -- ss3 c 1.00: rows 134, elapsed 464 s
+  I  ss3    c 1.50 canonical chi2  15.991 S4 1.2419 EXT 1.2478 pal4 0e+00/1e+00 r99P4  123.98 park  0.499 G8 110 P4 -0.0026 | - [2.74s]
+  I  ss3    c 1.50 alt       chi2  22.622 S4 1.3087 EXT 1.2933 pal4 0e+00/1e+00 r99P4  118.98 park  0.611 G8 110 P4 -0.0026 | - [2.74s]
+    -- ss3 c 1.50: rows 136, elapsed 469 s
+  I  ss3    c 2.00 canonical chi2  17.011 S4 1.1981 EXT 1.2048 pal4 0e+00/1e+00 r99P4  165.43 park  0.099 G8 110 P4 -0.0026 | - [2.76s]
+  I  ss3    c 2.00 alt       chi2  19.606 S4 1.2687 EXT 1.2444 pal4 0e+00/1e+00 r99P4  158.75 park  0.128 G8 110 P4 -0.0026 | - [2.74s]
+    -- ss3 c 2.00: rows 138, elapsed 475 s
+  I  ss3    c 3.00 canonical chi2  20.728 S4 1.1094 EXT 1.1192 pal4 0e+00/4e-01 r99P4  249.77 park  0.006 G8 100 P4 -0.0026 | - [2.74s]
+  I  ss3    c 3.00 alt       chi2  20.878 S4 1.1706 EXT 1.1456 pal4 0e+00/5e-01 r99P4  236.42 park  0.008 G8 100 P4 -0.0026 | - [2.74s]
+    -- ss3 c 3.00: rows 140, elapsed 480 s
+  I  ss3    c 4.00 canonical chi2  23.255 S4 1.0581 EXT 1.0642 pal4 0e+00/1e-01 r99P4  333.26 park  0.001 G8 100 P4 -0.0026 | - [2.83s]
+  I  ss3    c 4.00 alt       chi2  22.866 S4 1.1044 EXT 1.0825 pal4 0e+00/2e-01 r99P4  315.45 park  0.001 G8 100 P4 -0.0026 | - [2.74s]
+    -- ss3 c 4.00: rows 142, elapsed 486 s
+  I  ss3    c 6.00 canonical chi2  26.023 S4 1.0144 EXT 1.0166 pal4 0e+00/0e+00 r99P4  496.31 park  0.000 G8 100 P4 -0.0026 | - [2.8s]
+  I  ss3    c 6.00 alt       chi2  25.783 S4 1.0425 EXT 1.0247 pal4 0e+00/3e-05 r99P4  476.28 park  0.000 G8 100 P4 -0.0026 | - [2.71s]
+    -- ss3 c 6.00: rows 144, elapsed 491 s
+  I  ss5    c 0.50 canonical chi2  42.456 S4 1.1781 EXT 1.1833 pal4 0e+00/1e+00 r99P4   40.20 park  5.223 G8 110 P4 -0.0033 | - [2.77s]
+  I  ss5    c 0.50 alt       chi2  74.011 S4 1.2500 EXT 1.2312 pal4 0e+00/1e+00 r99P4   38.58 park  5.719 G8 110 P4 -0.0033 | - [2.97s]
+    -- ss5 c 0.50: rows 146, elapsed 497 s
+  I  ss5    c 0.75 canonical chi2  29.794 S4 1.2275 EXT 1.2367 pal4 0e+00/1e+00 r99P4   59.87 park  3.754 G8 110 P4 -0.0033 | - [2.8s]
+  I  ss5    c 0.75 alt       chi2  53.230 S4 1.3050 EXT 1.2886 pal4 0e+00/1e+00 r99P4   57.46 park  4.197 G8 110 P4 -0.0033 | - [2.62s]
+    -- ss5 c 0.75: rows 148, elapsed 502 s
+  I  ss5    c 1.00 canonical chi2  22.015 S4 1.2562 EXT 1.2619 pal4 0e+00/1e+00 r99P4   79.89 park  2.071 G8 110 P4 -0.0033 | - [2.57s]
+  I  ss5    c 1.00 alt       chi2  38.336 S4 1.3256 EXT 1.3142 pal4 0e+00/1e+00 r99P4   76.67 park  2.405 G8 110 P4 -0.0033 | - [2.54s]
+    -- ss5 c 1.00: rows 150, elapsed 508 s
+  I  ss5    c 1.50 canonical chi2  16.849 S4 1.2419 EXT 1.2500 pal4 0e+00/1e+00 r99P4  120.62 park  0.393 G8 110 P4 -0.0033 | - [2.6s]
+  I  ss5    c 1.50 alt       chi2  23.585 S4 1.3119 EXT 1.2955 pal4 0e+00/1e+00 r99P4  115.75 park  0.490 G8 110 P4 -0.0033 | - [2.56s]
+    -- ss5 c 1.50: rows 152, elapsed 513 s
+  I  ss5    c 2.00 canonical chi2  17.905 S4 1.1962 EXT 1.2045 pal4 0e+00/1e+00 r99P4  160.94 park  0.067 G8 100 P4 -0.0033 | - [2.56s]
+  I  ss5    c 2.00 alt       chi2  20.501 S4 1.2675 EXT 1.2434 pal4 0e+00/1e+00 r99P4  154.45 park  0.087 G8 100 P4 -0.0033 | - [2.51s]
+    -- ss5 c 2.00: rows 154, elapsed 518 s
+  I  ss5    c 3.00 canonical chi2  21.252 S4 1.1056 EXT 1.1166 pal4 0e+00/4e-01 r99P4  239.69 park  0.004 G8 100 P4 -0.0033 | - [2.55s]
+  I  ss5    c 3.00 alt       chi2  21.526 S4 1.1706 EXT 1.1422 pal4 0e+00/5e-01 r99P4  230.01 park  0.005 G8 100 P4 -0.0033 | - [2.33s]
+    -- ss5 c 3.00: rows 156, elapsed 523 s
+  I  ss5    c 4.00 canonical chi2  23.570 S4 1.0581 EXT 1.0605 pal4 0e+00/6e-02 r99P4  319.81 park  0.001 G8 100 P4 -0.0033 | - [2.39s]
+  I  ss5    c 4.00 alt       chi2  23.214 S4 1.0975 EXT 1.0769 pal4 0e+00/1e-01 r99P4  306.90 park  0.001 G8 100 P4 -0.0033 | - [2.34s]
+    -- ss5 c 4.00: rows 158, elapsed 527 s
+  I  ss5    c 6.00 canonical chi2  26.217 S4 1.0125 EXT 1.0155 pal4 0e+00/0e+00 r99P4  482.86 park  0.000 G8 100 P4 -0.0033 | - [2.33s]
+  I  ss5    c 6.00 alt       chi2  25.982 S4 1.0387 EXT 1.0216 pal4 0e+00/3e-07 r99P4  463.37 park  0.000 G8 100 P4 -0.0033 | - [2.26s]
+    -- ss5 c 6.00: rows 160, elapsed 532 s
+  I  css12  c 0.50 canonical chi2  30.099 S4 1.2287 EXT 1.2383 pal4 0e+00/1e+00 r99P4   55.90 park  3.780 G8 110 P4 -0.0026 | - [2.29s]
+  I  css12  c 0.50 alt       chi2  53.681 S4 1.3062 EXT 1.2911 pal4 0e+00/1e+00 r99P4   53.65 park  4.225 G8 110 P4 -0.0026 | - [2.27s]
+    -- css12 c 0.50: rows 162, elapsed 537 s
+  I  css12  c 0.75 canonical chi2  20.535 S4 1.2606 EXT 1.2703 pal4 0e+00/1e+00 r99P4   84.40 park  1.320 G8 110 P4 -0.0026 | - [2.27s]
+  I  css12  c 0.75 alt       chi2  33.892 S4 1.3331 EXT 1.3197 pal4 0e+00/1e+00 r99P4   79.89 park  1.584 G8 110 P4 -0.0026 | - [2.33s]
+    -- css12 c 0.75: rows 164, elapsed 541 s
+  I  css12  c 1.00 canonical chi2  17.761 S4 1.2431 EXT 1.2514 pal4 0e+00/1e+00 r99P4  111.08 park  0.291 G8 100 P4 -0.0026 | - [2.3s]
+  I  css12  c 1.00 alt       chi2  24.475 S4 1.3137 EXT 1.2989 pal4 0e+00/1e+00 r99P4  106.60 park  0.373 G8 100 P4 -0.0026 | - [2.28s]
+    -- css12 c 1.00: rows 166, elapsed 546 s
+  I  css12  c 1.50 canonical chi2  19.578 S4 1.1762 EXT 1.1812 pal4 0e+00/9e-01 r99P4  167.71 park  0.018 G8 100 P4 -0.0026 | - [2.28s]
+  I  css12  c 1.50 alt       chi2  21.287 S4 1.2394 EXT 1.2155 pal4 0e+00/1e+00 r99P4  160.94 park  0.024 G8 100 P4 -0.0026 | - [2.24s]
+    -- css12 c 1.50: rows 168, elapsed 550 s
+  I  css12  c 2.00 canonical chi2  21.824 S4 1.1050 EXT 1.1141 pal4 0e+00/3e-01 r99P4  223.78 park  0.002 G8 100 P4 -0.0026 | - [2.35s]
+  I  css12  c 2.00 alt       chi2  22.112 S4 1.1637 EXT 1.1386 pal4 0e+00/5e-01 r99P4  214.75 park  0.003 G8 100 P4 -0.0026 | - [2.61s]
+    -- css12 c 2.00: rows 170, elapsed 555 s
+  I  css12  c 3.00 canonical chi2  24.805 S4 1.0362 EXT 1.0403 pal4 0e+00/0e+00 r99P4  333.26 park  0.000 G8 100 P4 -0.0026 | - [2.56s]
+  I  css12  c 3.00 alt       chi2  24.408 S4 1.0712 EXT 1.0514 pal4 0e+00/1e-04 r99P4  319.81 park  0.000 G8 100 P4 -0.0026 | - [2.54s]
+    -- css12 c 3.00: rows 172, elapsed 560 s
+  I  css12  c 4.00 canonical chi2  26.441 S4 1.0100 EXT 1.0128 pal4 0e+00/0e+00 r99P4  444.67 park  0.000 G8 100 P4 -0.0026 | - [2.58s]
+  I  css12  c 4.00 alt       chi2  26.232 S4 1.0369 EXT 1.0191 pal4 0e+00/0e+00 r99P4  426.72 park  0.000 G8 100 P4 -0.0026 | - [2.58s]
+    -- css12 c 4.00: rows 174, elapsed 565 s
+  I  css12  c 6.00 canonical chi2  27.491 S4 0.9962 EXT 0.9986 pal4 0e+00/0e+00 r99P4  671.38 park  0.000 G8 100 P4 -0.0026 | - [2.6s]
+  I  css12  c 6.00 alt       chi2  27.462 S4 1.0162 EXT 1.0027 pal4 0e+00/0e+00 r99P4  644.28 park  0.000 G8 100 P4 -0.0026 | - [2.57s]
+    -- css12 c 6.00: rows 176, elapsed 571 s
+qwen_4_push/AGENTS_2026_12_12/QW5_G8_SHAPE/g8shape_common.py:114: RuntimeWarning: invalid value encountered in divide
+  return np.where(x > 0, np.exp(-1.0 / np.maximum(x, 1e-300)) / np.maximum(x, 1e-300) ** 2, 0.0)
+  I  cedge  c 0.50 canonical chi2  12.133 S4 1.1681 EXT 1.1739 pal4 0e+00/8e-01 r99P4 2878.65 park  3.190 G8 110 P4 -0.0059 | - [2.51s]
+  I  cedge  c 0.50 alt       chi2  24.270 S4 1.2287 EXT 1.2133 pal4 0e+00/8e-01 r99P4 2724.78 park  3.514 G8 110 P4 -0.0059 | - [2.6s]
+    -- cedge c 0.50: rows 178, elapsed 576 s
+  I  cedge  c 0.75 canonical chi2   7.004 S4 1.1681 EXT 1.1714 pal4 0e+00/8e-01 r99P4 4287.02 park  2.378 G8 110 P4 -0.0059 | - [2.52s]
+  I  cedge  c 0.75 alt       chi2  14.067 S4 1.2269 EXT 1.2094 pal4 0e+00/8e-01 r99P4 4113.98 park  2.635 G8 110 P4 -0.0059 | - [2.54s]
+    -- cedge c 0.75: rows 180, elapsed 581 s
+  I  cedge  c 1.00 canonical chi2   5.347 S4 1.1619 EXT 1.1647 pal4 0e+00/7e-01 r99P4 5720.14 park  1.794 G8 110 P4 -0.0059 | - [2.58s]
+  I  cedge  c 1.00 alt       chi2   9.165 S4 1.2150 EXT 1.2011 pal4 0e+00/7e-01 r99P4 5489.26 park  1.999 G8 110 P4 -0.0059 | - [2.6s]
+    -- cedge c 1.00: rows 182, elapsed 586 s
+  I  cedge  c 1.50 canonical chi2   6.417 S4 1.1462 EXT 1.1469 pal4 0e+00/6e-01 r99P4 8636.49 park  1.048 G8 110 P4 -0.0059 | - [2.5s]
+  I  cedge  c 1.50 alt       chi2   6.913 S4 1.2006 EXT 1.1786 pal4 0e+00/6e-01 r99P4 8174.85 park  1.180 G8 110 P4 -0.0059 | - [2.52s]
+    -- cedge c 1.50: rows 184, elapsed 591 s
+  I  cedge  c 2.00 canonical chi2   9.346 S4 1.1256 EXT 1.1270 pal4 0e+00/5e-01 r99P4 11523.60 park  0.628 G8 110 P4 -0.0059 | - [2.62s]
+  I  cedge  c 2.00 alt       chi2   8.535 S4 1.1750 EXT 1.1547 pal4 0e+00/5e-01 r99P4 10907.64 park  0.716 G8 110 P4 -0.0059 | - [2.7s]
+    -- cedge c 2.00: rows 186, elapsed 596 s
+  I  cedge  c 3.00 canonical chi2  14.873 S4 1.0944 EXT 1.0930 pal4 0e+00/3e-01 r99P4 17161.46 park  0.240 G8 110 P4 -0.0059 | - [2.75s]
+  I  cedge  c 3.00 alt       chi2  13.493 S4 1.1331 EXT 1.1144 pal4 0e+00/4e-01 r99P4 16468.77 park  0.279 G8 110 P4 -0.0059 | - [2.7s]
+    -- cedge c 3.00: rows 188, elapsed 602 s
+  I  cedge  c 4.00 canonical chi2  18.857 S4 1.0662 EXT 1.0681 pal4 0e+00/2e-01 r99P4 22898.42 park  0.098 G8 110 P4 -0.0059 | - [3.32s]
+  I  cedge  c 4.00 alt       chi2  17.601 S4 1.1019 EXT 1.0842 pal4 0e+00/3e-01 r99P4 21974.17 park  0.116 G8 110 P4 -0.0059 | - [4.52s]
+    -- cedge c 4.00: rows 190, elapsed 610 s
+  I  cedge  c 6.00 canonical chi2  23.233 S4 1.0331 EXT 1.0361 pal4 0e+00/1e-01 r99P4 34572.90 park  0.019 G8 110 P4 -0.0059 | - [4.14s]
+  I  cedge  c 6.00 alt       chi2  22.503 S4 1.0644 EXT 1.0472 pal4 0e+00/1e-01 r99P4 32724.90 park  0.023 G8 110 P4 -0.0059 | - [3.39s]
+    -- cedge c 6.00: rows 192, elapsed 617 s
+  I  qp     c 0.50 canonical chi2  36.234 S4 1.1844 EXT 1.1933 pal4 0e+00/1e+00 r99P4   85.57 park  4.778 G8 110 P4 +0.0000 | - [3.21s]
+  I  qp     c 0.50 alt       chi2  64.175 S4 1.2544 EXT 1.2386 pal4 0e+00/1e+00 r99P4   81.00 park  5.252 G8 110 P4 +0.0000 | - [2.9s]
+    -- qp c 0.50: rows 194, elapsed 623 s
+  I  qp     c 0.75 canonical chi2  23.787 S4 1.2156 EXT 1.2225 pal4 0e+00/1e+00 r99P4  127.43 park  3.449 G8 110 P4 +0.0000 | - [2.81s]
+  I  qp     c 0.75 alt       chi2  43.718 S4 1.2850 EXT 1.2703 pal4 0e+00/1e+00 r99P4  122.29 park  3.840 G8 110 P4 +0.0000 | - [2.77s]
+    -- qp c 0.75: rows 196, elapsed 629 s
+  I  qp     c 1.00 canonical chi2  16.133 S4 1.2281 EXT 1.2337 pal4 0e+00/1e+00 r99P4  170.03 park  2.336 G8 110 P4 +0.0000 | - [2.97s]
+  I  qp     c 1.00 alt       chi2  29.479 S4 1.2950 EXT 1.2816 pal4 0e+00/1e+00 r99P4  163.17 park  2.635 G8 110 P4 +0.0000 | - [2.62s]
+    -- qp c 1.00: rows 198, elapsed 634 s
+  I  qp     c 1.50 canonical chi2  10.564 S4 1.2169 EXT 1.2178 pal4 0e+00/9e-01 r99P4  256.72 park  1.118 G8 110 P4 +0.0000 | - [2.54s]
+  I  qp     c 1.50 alt       chi2  15.899 S4 1.2806 EXT 1.2606 pal4 0e+00/9e-01 r99P4  243.00 park  1.273 G8 110 P4 +0.0000 | - [2.48s]
+    -- qp c 1.50: rows 200, elapsed 639 s
+  I  qp     c 2.00 canonical chi2  10.794 S4 1.1844 EXT 1.1858 pal4 0e+00/8e-01 r99P4  342.54 park  0.634 G8 110 P4 +0.0000 | - [2.54s]
+  I  qp     c 2.00 alt       chi2  12.505 S4 1.2450 EXT 1.2255 pal4 0e+00/8e-01 r99P4  324.23 park  0.724 G8 110 P4 +0.0000 | - [2.75s]
+    -- qp c 2.00: rows 202, elapsed 645 s
+  I  qp     c 3.00 canonical chi2  14.350 S4 1.1200 EXT 1.1239 pal4 0e+00/4e-01 r99P4  510.13 park  0.283 G8 110 P4 +0.0000 | - [2.58s]
+  I  qp     c 3.00 alt       chi2  13.734 S4 1.1787 EXT 1.1522 pal4 0e+00/5e-01 r99P4  489.54 park  0.322 G8 110 P4 +0.0000 | - [2.69s]
+    -- qp c 3.00: rows 204, elapsed 650 s
+  I  qp     c 4.00 canonical chi2  17.864 S4 1.0794 EXT 1.0823 pal4 0e+00/2e-01 r99P4  680.67 park  0.159 G8 110 P4 +0.0000 | - [2.77s]
+  I  qp     c 4.00 alt       chi2  16.696 S4 1.1231 EXT 1.1033 pal4 0e+00/3e-01 r99P4  653.19 park  0.181 G8 110 P4 +0.0000 | - [2.58s]
+    -- qp c 4.00: rows 206, elapsed 655 s
+  I  qp     c 6.00 canonical chi2  22.115 S4 1.0381 EXT 1.0400 pal4 0e+00/1e-01 r99P4 1027.69 park  0.071 G8 100 P4 +0.0000 | - [2.51s]
+  I  qp     c 6.00 alt       chi2  21.215 S4 1.0694 EXT 1.0519 pal4 0e+00/1e-01 r99P4  972.76 park  0.081 G8 100 P4 +0.0000 | - [2.32s]
+    -- qp c 6.00: rows 208, elapsed 660 s
+  I  qd     c 0.50 canonical chi2  28.751 S4 1.1881 EXT 1.1953 pal4 0e+00/1e+00 r99P4  142.23 park  4.291 G8 110 P4 +0.0000 | - [2.29s]
+  I  qd     c 0.50 alt       chi2  52.534 S4 1.2550 EXT 1.2395 pal4 0e+00/1e+00 r99P4  134.63 park  4.722 G8 110 P4 +0.0000 | - [2.28s]
+    -- qd c 0.50: rows 210, elapsed 665 s
+  I  qd     c 0.75 canonical chi2  18.008 S4 1.2012 EXT 1.2072 pal4 0e+00/1e+00 r99P4  211.82 park  3.240 G8 110 P4 +0.0000 | - [2.27s]
+  I  qd     c 0.75 alt       chi2  34.261 S4 1.2694 EXT 1.2534 pal4 0e+00/1e+00 r99P4  203.27 park  3.589 G8 110 P4 +0.0000 | - [2.29s]
+    -- qd c 0.75: rows 212, elapsed 669 s
+  I  qd     c 1.00 canonical chi2  11.800 S4 1.2025 EXT 1.2069 pal4 0e+00/9e-01 r99P4  282.63 park  2.468 G8 110 P4 +0.0000 | - [2.39s]
+  I  qd     c 1.00 alt       chi2  22.480 S4 1.2687 EXT 1.2511 pal4 0e+00/9e-01 r99P4  271.22 park  2.748 G8 110 P4 +0.0000 | - [2.37s]
+    -- qd c 1.00: rows 214, elapsed 674 s
+  I  qd     c 1.50 canonical chi2   7.279 S4 1.1881 EXT 1.1900 pal4 0e+00/8e-01 r99P4  426.72 park  1.503 G8 110 P4 +0.0000 | - [2.37s]
+  I  qd     c 1.50 alt       chi2  11.609 S4 1.2481 EXT 1.2306 pal4 0e+00/8e-01 r99P4  403.91 park  1.687 G8 110 P4 +0.0000 | - [2.3s]
+    -- qd c 1.50: rows 216, elapsed 679 s
+  I  qd     c 2.00 canonical chi2   7.466 S4 1.1644 EXT 1.1673 pal4 0e+00/7e-01 r99P4  569.37 park  0.982 G8 110 P4 +0.0000 | - [3.58s]
+  I  qd     c 2.00 alt       chi2   8.783 S4 1.2219 EXT 1.2033 pal4 0e+00/7e-01 r99P4  538.94 park  1.107 G8 110 P4 +0.0000 | - [2.53s]
+    -- qd c 2.00: rows 218, elapsed 685 s
+  I  qd     c 3.00 canonical chi2  11.096 S4 1.1244 EXT 1.1236 pal4 0e+00/5e-01 r99P4  847.94 park  0.497 G8 110 P4 +0.0000 | - [2.93s]
+  I  qd     c 3.00 alt       chi2  10.198 S4 1.1719 EXT 1.1503 pal4 0e+00/5e-01 r99P4  813.71 park  0.564 G8 110 P4 +0.0000 | - [2.84s]
+    -- qd c 3.00: rows 220, elapsed 691 s
+  I  qd     c 4.00 canonical chi2  14.637 S4 1.0931 EXT 1.0928 pal4 0e+00/3e-01 r99P4 1131.39 park  0.295 G8 110 P4 +0.0000 | - [2.66s]
+  I  qd     c 4.00 alt       chi2  13.265 S4 1.1350 EXT 1.1150 pal4 0e+00/4e-01 r99P4 1085.73 park  0.335 G8 110 P4 +0.0000 | - [2.55s]
+    -- qd c 4.00: rows 222, elapsed 696 s
+  I  qd     c 6.00 canonical chi2  19.481 S4 1.0537 EXT 1.0547 pal4 0e+00/2e-01 r99P4 1708.22 park  0.136 G8 110 P4 +0.0000 | - [2.57s]
+  I  qd     c 6.00 alt       chi2  18.259 S4 1.0862 EXT 1.0686 pal4 0e+00/2e-01 r99P4 1616.91 park  0.155 G8 110 P4 +0.0000 | - [2.56s]
+    -- qd c 6.00: rows 224, elapsed 701 s
+
+== STAGE 2: class II (single branch, no lo step: the single-mechanism member)
+  II step   c 0.50 canonical pal4 1e+00 r99P4   28.92 dwarf 52199.5 G8c 1 | -
+  II step   c 0.50 alt       pal4 1e+00 r99P4   27.37 dwarf 47415.0 G8c 1 | -
+  II step   c 0.75 canonical pal4 1e+00 r99P4   43.06 dwarf 77737.8 G8c 1 | -
+  II step   c 0.75 alt       pal4 1e+00 r99P4   41.32 dwarf 70612.5 G8c 1 | -
+  II step   c 1.00 canonical pal4 1e+00 r99P4   57.46 dwarf 103725.0 G8c 1 | -
+  II step   c 1.00 alt       pal4 1e+00 r99P4   55.14 dwarf 94217.8 G8c 1 | -
+  II step   c 1.50 canonical pal4 1e+00 r99P4   86.75 dwarf 156607.9 G8c 1 | -
+  II step   c 1.50 alt       pal4 1e+00 r99P4   82.12 dwarf 142253.6 G8c 1 | -
+  II step   c 2.00 canonical pal4 1e+00 r99P4  115.75 dwarf 208960.8 G8c 1 | -
+  II step   c 2.00 alt       pal4 1e+00 r99P4  109.57 dwarf 189808.0 G8c 1 | -
+  II step   c 3.00 canonical pal4 0e+00 r99P4  172.38 dwarf 311193.7 G8c 1 | -
+  II step   c 3.00 alt       pal4 1e+00 r99P4  165.43 dwarf 282670.4 G8c 1 | -
+  II step   c 4.00 canonical pal4 0e+00 r99P4  230.01 dwarf 415223.6 G8c 1 | -
+  II step   c 4.00 alt       pal4 0e+00 r99P4  220.73 dwarf 377165.2 G8c 1 | -
+  II step   c 6.00 canonical pal4 0e+00 r99P4  347.28 dwarf 626920.3 G8c 1 | -
+  II step   c 6.00 alt       pal4 0e+00 r99P4  328.72 dwarf 569458.3 G8c 1 | -
+  II gk     c 0.50 canonical pal4 1e+00 r99P4   87.95 dwarf 156607.9 G8c 1 | -
+  II gk     c 0.50 alt       pal4 1e+00 r99P4   83.25 dwarf 144220.7 G8c 1 | -
+  II gk     c 0.75 canonical pal4 1e+00 r99P4  130.98 dwarf 236452.5 G8c 1 | -
+  II gk     c 0.75 alt       pal4 1e+00 r99P4  125.70 dwarf 214779.8 G8c 1 | -
+  II gk     c 1.00 canonical pal4 1e+00 r99P4  174.77 dwarf 315496.9 G8c 1 | -
+  II gk     c 1.00 alt       pal4 1e+00 r99P4  167.71 dwarf 286579.2 G8c 1 | -
+  II gk     c 1.50 canonical pal4 8e-01 r99P4  263.87 dwarf 469852.0 G8c 1 | -
+  II gk     c 1.50 alt       pal4 9e-01 r99P4  249.77 dwarf 432688.2 G8c 1 | -
+  II gk     c 2.00 canonical pal4 6e-01 r99P4  352.08 dwarf 626920.3 G8c 1 | -
+  II gk     c 2.00 alt       pal4 7e-01 r99P4  333.26 dwarf 577332.8 G8c 1 | -
+  II gk     c 3.00 canonical pal4 4e-01 r99P4  524.34 dwarf 946548.0 G8c 1 | -
+  II gk     c 3.00 alt       pal4 4e-01 r99P4  503.17 dwarf 859789.7 G8c 1 | -
+  II gk     c 4.00 canonical pal4 2e-01 r99P4  699.62 dwarf     inf G8c 1 | -
+  II gk     c 4.00 alt       pal4 2e-01 r99P4  671.38 dwarf     inf G8c 1 | -
+  II gk     c 6.00 canonical pal4 1e-01 r99P4 1056.31 dwarf     inf G8c 1 | -
+  II gk     c 6.00 alt       pal4 1e-01 r99P4  999.85 dwarf     inf G8c 1 | -
+  II din    c 0.50 canonical pal4 1e+00 r99P4  286.54 dwarf 517263.1 G8c 1 | -
+  II din    c 0.50 alt       pal4 1e+00 r99P4  274.97 dwarf 469852.0 G8c 1 | -
+  II din    c 0.75 canonical pal4 9e-01 r99P4  432.62 dwarf 770331.2 G8c 1 | -
+  II din    c 0.75 alt       pal4 9e-01 r99P4  409.50 dwarf 709400.4 G8c 1 | -
+  II din    c 1.00 canonical pal4 9e-01 r99P4  569.37 dwarf     inf G8c 1 | -
+  II din    c 1.00 alt       pal4 9e-01 r99P4  546.39 dwarf 933637.5 G8c 1 | -
+  II din    c 1.50 canonical pal4 8e-01 r99P4  859.66 dwarf     inf G8c 1 | -
+  II din    c 1.50 alt       pal4 8e-01 r99P4  824.96 dwarf     inf G8c 1 | -
+  II din    c 2.00 canonical pal4 7e-01 r99P4 1147.04 dwarf     inf G8c 1 | -
+  II din    c 2.00 alt       pal4 7e-01 r99P4 1100.74 dwarf     inf G8c 1 | -
+  II din    c 3.00 canonical pal4 5e-01 r99P4 1708.22 dwarf     inf G8c 1 | -
+  II din    c 3.00 alt       pal4 5e-01 r99P4 1639.27 dwarf     inf G8c 1 | -
+  II din    c 4.00 canonical pal4 3e-01 r99P4 2279.27 dwarf     inf G8c 1 | -
+  II din    c 4.00 alt       pal4 4e-01 r99P4 2187.27 dwarf     inf G8c 1 | -
+  II din    c 6.00 canonical pal4 2e-01 r99P4 3441.33 dwarf     inf G8c 1 | -
+  II din    c 6.00 alt       pal4 2e-01 r99P4 3302.43 dwarf     inf G8c 1 | -
+  II mu     c 0.50 canonical pal4 8e-01 r99P4 2839.39 dwarf     inf G8c 1 | -
+  II mu     c 0.50 alt       pal4 9e-01 r99P4 2724.78 dwarf     inf G8c 1 | -
+  II mu     c 0.75 canonical pal4 8e-01 r99P4 4287.02 dwarf     inf G8c 1 | -
+  II mu     c 0.75 alt       pal4 8e-01 r99P4 4113.98 dwarf     inf G8c 1 | -
+  II mu     c 1.00 canonical pal4 7e-01 r99P4 5720.14 dwarf     inf G8c 1 | -
+  II mu     c 1.00 alt       pal4 8e-01 r99P4 5414.39 dwarf     inf G8c 1 | -
+  II mu     c 1.50 canonical pal4 6e-01 r99P4 8518.69 dwarf     inf G8c 1 | -
+  II mu     c 1.50 alt       pal4 7e-01 r99P4 8174.85 dwarf     inf G8c 1 | -
+  II mu     c 2.00 canonical pal4 6e-01 r99P4 11366.43 dwarf     inf G8c 1 | -
+  II mu     c 2.00 alt       pal4 6e-01 r99P4 10907.64 dwarf     inf G8c 1 | -
+  II mu     c 3.00 canonical pal4 5e-01 r99P4 17161.46 dwarf     inf G8c 1 | -
+  II mu     c 3.00 alt       pal4 5e-01 r99P4 16244.15 dwarf     inf G8c 1 | -
+  II mu     c 4.00 canonical pal4 4e-01 r99P4 22898.42 dwarf     inf G8c 1 | -
+  II mu     c 4.00 alt       pal4 4e-01 r99P4 21674.45 dwarf     inf G8c 1 | -
+  II mu     c 6.00 canonical pal4 3e-01 r99P4 34101.34 dwarf     inf G8c 1 | -
+  II mu     c 6.00 alt       pal4 3e-01 r99P4 32724.90 dwarf     inf G8c 1 | -
+  II erf    c 0.50 canonical pal4 1e+00 r99P4  150.26 dwarf 267561.1 G8c 1 | -
+  II erf    c 0.50 alt       pal4 1e+00 r99P4  142.23 dwarf 246397.9 G8c 1 | -
+  II erf    c 0.75 canonical pal4 1e+00 r99P4  223.78 dwarf 403973.9 G8c 1 | -
+  II erf    c 0.75 alt       pal4 1e+00 r99P4  214.75 dwarf 366946.6 G8c 1 | -
+  II erf    c 1.00 canonical pal4 9e-01 r99P4  298.59 dwarf 539019.6 G8c 1 | -
+  II erf    c 1.00 alt       pal4 9e-01 r99P4  286.54 dwarf 489614.3 G8c 1 | -
+  II erf    c 1.50 canonical pal4 8e-01 r99P4  450.82 dwarf 802731.9 G8c 1 | -
+  II erf    c 1.50 alt       pal4 8e-01 r99P4  426.72 dwarf 739238.3 G8c 1 | -
+  II erf    c 2.00 canonical pal4 7e-01 r99P4  593.32 dwarf     inf G8c 1 | -
+  II erf    c 2.00 alt       pal4 7e-01 r99P4  569.37 dwarf 972907.0 G8c 1 | -
+  II erf    c 3.00 canonical pal4 5e-01 r99P4  895.82 dwarf     inf G8c 1 | -
+  II erf    c 3.00 alt       pal4 5e-01 r99P4  859.66 dwarf     inf G8c 1 | -
+  II erf    c 4.00 canonical pal4 3e-01 r99P4 1195.29 dwarf     inf G8c 1 | -
+  II erf    c 4.00 alt       pal4 3e-01 r99P4 1147.04 dwarf     inf G8c 1 | -
+  II erf    c 6.00 canonical pal4 1e-01 r99P4 1780.07 dwarf     inf G8c 1 | -
+  II erf    c 6.00 alt       pal4 2e-01 r99P4 1708.22 dwarf     inf G8c 1 | -
+  II atan   c 0.50 canonical pal4 9e-01 r99P4 1829.64 dwarf     inf G8c 1 | -
+  II atan   c 0.50 alt       pal4 9e-01 r99P4 1755.79 dwarf     inf G8c 1 | -
+  II atan   c 0.75 canonical pal4 8e-01 r99P4 2762.46 dwarf     inf G8c 1 | -
+  II atan   c 0.75 alt       pal4 8e-01 r99P4 2614.80 dwarf     inf G8c 1 | -
+  II atan   c 1.00 canonical pal4 8e-01 r99P4 3685.94 dwarf     inf G8c 1 | -
+  II atan   c 1.00 alt       pal4 8e-01 r99P4 3488.91 dwarf     inf G8c 1 | -
+  II atan   c 1.50 canonical pal4 7e-01 r99P4 5489.26 dwarf     inf G8c 1 | -
+  II atan   c 1.50 alt       pal4 7e-01 r99P4 5267.70 dwarf     inf G8c 1 | -
+  II atan   c 2.00 canonical pal4 6e-01 r99P4 7324.28 dwarf     inf G8c 1 | -
+  II atan   c 2.00 alt       pal4 6e-01 r99P4 7028.65 dwarf     inf G8c 1 | -
+  II atan   c 3.00 canonical pal4 5e-01 r99P4 11058.47 dwarf     inf G8c 1 | -
+  II atan   c 3.00 alt       pal4 5e-01 r99P4 10467.38 dwarf     inf G8c 1 | -
+  II atan   c 4.00 canonical pal4 4e-01 r99P4 14755.25 dwarf     inf G8c 1 | -
+  II atan   c 4.00 alt       pal4 4e-01 r99P4 13966.55 dwarf     inf G8c 1 | -
+  II atan   c 6.00 canonical pal4 3e-01 r99P4 21974.17 dwarf     inf G8c 1 | -
+  II atan   c 6.00 alt       pal4 3e-01 r99P4 21087.22 dwarf     inf G8c 1 | -
+  II css01  c 0.50 canonical pal4 1e+00 r99P4   27.00 dwarf 48735.4 G8c 1 | -
+  II css01  c 0.50 alt       pal4 1e+00 r99P4   25.91 dwarf 44268.4 G8c 1 | -
+  II css01  c 0.75 canonical pal4 1e+00 r99P4   40.76 dwarf 73582.5 G8c 1 | -
+  II css01  c 0.75 alt       pal4 1e+00 r99P4   39.12 dwarf 66838.1 G8c 1 | -
+  II css01  c 1.00 canonical pal4 1e+00 r99P4   54.39 dwarf 98180.6 G8c 1 | -
+  II css01  c 1.00 alt       pal4 1e+00 r99P4   51.48 dwarf 89181.6 G8c 1 | -
+  II css01  c 1.50 canonical pal4 1e+00 r99P4   81.00 dwarf 146215.0 G8c 1 | -
+  II css01  c 1.50 alt       pal4 1e+00 r99P4   77.73 dwarf 132813.3 G8c 1 | -
+  II css01  c 2.00 canonical pal4 1e+00 r99P4  108.07 dwarf 195093.6 G8c 1 | -
+  II css01  c 2.00 alt       pal4 1e+00 r99P4  103.71 dwarf 177211.8 G8c 1 | -
+  II css01  c 3.00 canonical pal4 1e+00 r99P4  163.17 dwarf 294559.7 G8c 1 | -
+  II css01  c 3.00 alt       pal4 1e+00 r99P4  154.45 dwarf 267561.1 G8c 1 | -
+  II css01  c 4.00 canonical pal4 8e-01 r99P4  217.72 dwarf 393029.0 G8c 1 | -
+  II css01  c 4.00 alt       pal4 8e-01 r99P4  206.08 dwarf 357004.9 G8c 1 | -
+  II css01  c 6.00 canonical pal4 4e-01 r99P4  324.23 dwarf 585316.3 G8c 1 | -
+  II css01  c 6.00 alt       pal4 5e-01 r99P4  311.15 dwarf 531667.6 G8c 1 | -
+  II ss231  c 0.50 canonical pal4 1e+00 r99P4   28.13 dwarf 50785.2 G8c 1 | -
+  II ss231  c 0.50 alt       pal4 1e+00 r99P4   27.00 dwarf 46130.4 G8c 1 | -
+  II ss231  c 0.75 canonical pal4 1e+00 r99P4   42.48 dwarf 76677.5 G8c 1 | -
+  II ss231  c 0.75 alt       pal4 1e+00 r99P4   40.20 dwarf 69649.4 G8c 1 | -
+  II ss231  c 1.00 canonical pal4 1e+00 r99P4   56.67 dwarf 102310.2 G8c 1 | -
+  II ss231  c 1.00 alt       pal4 1e+00 r99P4   53.65 dwarf 92932.7 G8c 1 | -
+  II ss231  c 1.50 canonical pal4 1e+00 r99P4   84.40 dwarf 152364.9 G8c 1 | -
+  II ss231  c 1.50 alt       pal4 1e+00 r99P4   81.00 dwarf 138399.5 G8c 1 | -
+  II ss231  c 2.00 canonical pal4 1e+00 r99P4  112.62 dwarf 203299.4 G8c 1 | -
+  II ss231  c 2.00 alt       pal4 1e+00 r99P4  108.07 dwarf 184665.5 G8c 1 | -
+  II ss231  c 3.00 canonical pal4 9e-01 r99P4  170.03 dwarf 306949.1 G8c 1 | -
+  II ss231  c 3.00 alt       pal4 1e+00 r99P4  160.94 dwarf 278814.9 G8c 1 | -
+  II ss231  c 4.00 canonical pal4 2e-02 r99P4  226.87 dwarf 409560.1 G8c 1 | -
+  II ss231  c 4.00 alt       pal4 2e-01 r99P4  214.75 dwarf 372020.8 G8c 1 | -
+  II ss231  c 6.00 canonical pal4 0e+00 r99P4  337.87 dwarf 609935.1 G8c 1 | -
+  II ss231  c 6.00 alt       pal4 0e+00 r99P4  324.23 dwarf 554029.9 G8c 1 | -
+  II ss3    c 0.50 canonical pal4 1e+00 r99P4   41.32 dwarf 74600.0 G8c 1 | -
+  II ss3    c 0.50 alt       pal4 1e+00 r99P4   39.66 dwarf 67762.4 G8c 1 | -
+  II ss3    c 0.75 canonical pal4 1e+00 r99P4   62.39 dwarf 112634.0 G8c 1 | -
+  II ss3    c 0.75 alt       pal4 1e+00 r99P4   59.87 dwarf 102310.2 G8c 1 | -
+  II ss3    c 1.00 canonical pal4 1e+00 r99P4   83.25 dwarf 150286.7 G8c 1 | -
+  II ss3    c 1.00 alt       pal4 1e+00 r99P4   78.80 dwarf 136511.8 G8c 1 | -
+  II ss3    c 1.50 canonical pal4 1e+00 r99P4  123.98 dwarf 223813.6 G8c 1 | -
+  II ss3    c 1.50 alt       pal4 1e+00 r99P4  118.98 dwarf 203299.4 G8c 1 | -
+  II ss3    c 2.00 canonical pal4 1e+00 r99P4  165.43 dwarf 298633.0 G8c 1 | -
+  II ss3    c 2.00 alt       pal4 1e+00 r99P4  158.75 dwarf 271261.0 G8c 1 | -
+  II ss3    c 3.00 canonical pal4 4e-01 r99P4  249.77 dwarf 450887.4 G8c 1 | -
+  II ss3    c 3.00 alt       pal4 5e-01 r99P4  236.42 dwarf 409560.1 G8c 1 | -
+  II ss3    c 4.00 canonical pal4 1e-01 r99P4  333.26 dwarf 601615.9 G8c 1 | -
+  II ss3    c 4.00 alt       pal4 2e-01 r99P4  315.45 dwarf 546473.2 G8c 1 | -
+  II ss3    c 6.00 canonical pal4 0e+00 r99P4  496.31 dwarf 895953.0 G8c 1 | -
+  II ss3    c 6.00 alt       pal4 3e-05 r99P4  476.28 dwarf 813832.2 G8c 1 | -
+  II ss5    c 0.50 canonical pal4 1e+00 r99P4   40.20 dwarf 72578.9 G8c 1 | -
+  II ss5    c 0.50 alt       pal4 1e+00 r99P4   38.58 dwarf 65926.5 G8c 1 | -
+  II ss5    c 0.75 canonical pal4 1e+00 r99P4   59.87 dwarf 108087.7 G8c 1 | -
+  II ss5    c 0.75 alt       pal4 1e+00 r99P4   57.46 dwarf 98180.6 G8c 1 | -
+  II ss5    c 1.00 canonical pal4 1e+00 r99P4   79.89 dwarf 144220.7 G8c 1 | -
+  II ss5    c 1.00 alt       pal4 1e+00 r99P4   76.67 dwarf 131001.8 G8c 1 | -
+  II ss5    c 1.50 canonical pal4 1e+00 r99P4  120.62 dwarf 217749.8 G8c 1 | -
+  II ss5    c 1.50 alt       pal4 1e+00 r99P4  115.75 dwarf 197791.4 G8c 1 | -
+  II ss5    c 2.00 canonical pal4 1e+00 r99P4  160.94 dwarf 290542.1 G8c 1 | -
+  II ss5    c 2.00 alt       pal4 1e+00 r99P4  154.45 dwarf 263911.7 G8c 1 | -
+  II ss5    c 3.00 canonical pal4 4e-01 r99P4  239.69 dwarf 432688.2 G8c 1 | -
+  II ss5    c 3.00 alt       pal4 5e-01 r99P4  230.01 dwarf 393029.0 G8c 1 | -
+  II ss5    c 4.00 canonical pal4 6e-02 r99P4  319.81 dwarf 577332.8 G8c 1 | -
+  II ss5    c 4.00 alt       pal4 1e-01 r99P4  306.90 dwarf 524415.9 G8c 1 | -
+  II ss5    c 6.00 canonical pal4 0e+00 r99P4  482.86 dwarf 871679.0 G8c 1 | -
+  II ss5    c 6.00 alt       pal4 3e-07 r99P4  463.37 dwarf 791783.0 G8c 1 | -
+  II css12  c 0.50 canonical pal4 1e+00 r99P4   55.90 dwarf 100914.7 G8c 1 | -
+  II css12  c 0.50 alt       pal4 1e+00 r99P4   53.65 dwarf 91665.1 G8c 1 | -
+  II css12  c 0.75 canonical pal4 1e+00 r99P4   84.40 dwarf 150286.7 G8c 1 | -
+  II css12  c 0.75 alt       pal4 1e+00 r99P4   79.89 dwarf 138399.5 G8c 1 | -
+  II css12  c 1.00 canonical pal4 1e+00 r99P4  111.08 dwarf 200526.5 G8c 1 | -
+  II css12  c 1.00 alt       pal4 1e+00 r99P4  106.60 dwarf 182146.7 G8c 1 | -
+  II css12  c 1.50 canonical pal4 9e-01 r99P4  167.71 dwarf 302762.5 G8c 1 | -
+  II css12  c 1.50 alt       pal4 1e+00 r99P4  160.94 dwarf 275012.0 G8c 1 | -
+  II css12  c 2.00 canonical pal4 3e-01 r99P4  223.78 dwarf 403973.9 G8c 1 | -
+  II css12  c 2.00 alt       pal4 5e-01 r99P4  214.75 dwarf 366946.6 G8c 1 | -
+  II css12  c 3.00 canonical pal4 0e+00 r99P4  333.26 dwarf 601615.9 G8c 1 | -
+  II css12  c 3.00 alt       pal4 1e-04 r99P4  319.81 dwarf 546473.2 G8c 1 | -
+  II css12  c 4.00 canonical pal4 0e+00 r99P4  444.67 dwarf 802731.9 G8c 1 | -
+  II css12  c 4.00 alt       pal4 0e+00 r99P4  426.72 dwarf 729155.4 G8c 1 | -
+  II css12  c 6.00 canonical pal4 0e+00 r99P4  671.38 dwarf     inf G8c 1 | -
+  II css12  c 6.00 alt       pal4 0e+00 r99P4  644.28 dwarf     inf G8c 1 | -
+  II cedge  c 0.50 canonical pal4 8e-01 r99P4 2878.65 dwarf     inf G8c 1 | -
+  II cedge  c 0.50 alt       pal4 8e-01 r99P4 2724.78 dwarf     inf G8c 1 | -
+  II cedge  c 0.75 canonical pal4 8e-01 r99P4 4287.02 dwarf     inf G8c 1 | -
+  II cedge  c 0.75 alt       pal4 8e-01 r99P4 4113.98 dwarf     inf G8c 1 | -
+  II cedge  c 1.00 canonical pal4 7e-01 r99P4 5720.14 dwarf     inf G8c 1 | -
+  II cedge  c 1.00 alt       pal4 7e-01 r99P4 5489.26 dwarf     inf G8c 1 | -
+  II cedge  c 1.50 canonical pal4 6e-01 r99P4 8636.49 dwarf     inf G8c 1 | -
+  II cedge  c 1.50 alt       pal4 6e-01 r99P4 8174.85 dwarf     inf G8c 1 | -
+  II cedge  c 2.00 canonical pal4 5e-01 r99P4 11523.60 dwarf     inf G8c 1 | -
+  II cedge  c 2.00 alt       pal4 5e-01 r99P4 10907.64 dwarf     inf G8c 1 | -
+  II cedge  c 3.00 canonical pal4 3e-01 r99P4 17161.46 dwarf     inf G8c 1 | -
+  II cedge  c 3.00 alt       pal4 4e-01 r99P4 16468.77 dwarf     inf G8c 1 | -
+  II cedge  c 4.00 canonical pal4 2e-01 r99P4 22898.42 dwarf     inf G8c 1 | -
+  II cedge  c 4.00 alt       pal4 3e-01 r99P4 21974.17 dwarf     inf G8c 1 | -
+  II cedge  c 6.00 canonical pal4 1e-01 r99P4 34572.90 dwarf     inf G8c 1 | -
+  II cedge  c 6.00 alt       pal4 1e-01 r99P4 32724.90 dwarf     inf G8c 1 | -
+  II qp     c 0.50 canonical pal4 1e+00 r99P4   85.57 dwarf 154471.8 G8c 1 | -
+  II qp     c 0.50 alt       pal4 1e+00 r99P4   81.00 dwarf 140313.3 G8c 1 | -
+  II qp     c 0.75 canonical pal4 1e+00 r99P4  127.43 dwarf 230046.3 G8c 1 | -
+  II qp     c 0.75 alt       pal4 1e+00 r99P4  122.29 dwarf 208960.8 G8c 1 | -
+  II qp     c 1.00 canonical pal4 1e+00 r99P4  170.03 dwarf 306949.1 G8c 1 | -
+  II qp     c 1.00 alt       pal4 1e+00 r99P4  163.17 dwarf 278814.9 G8c 1 | -
+  II qp     c 1.50 canonical pal4 9e-01 r99P4  256.72 dwarf 463443.4 G8c 1 | -
+  II qp     c 1.50 alt       pal4 9e-01 r99P4  243.00 dwarf 420965.3 G8c 1 | -
+  II qp     c 2.00 canonical pal4 8e-01 r99P4  342.54 dwarf 609935.1 G8c 1 | -
+  II qp     c 2.00 alt       pal4 8e-01 r99P4  324.23 dwarf 561691.1 G8c 1 | -
+  II qp     c 3.00 canonical pal4 4e-01 r99P4  510.13 dwarf 920903.1 G8c 1 | -
+  II qp     c 3.00 alt       pal4 5e-01 r99P4  489.54 dwarf 836495.3 G8c 1 | -
+  II qp     c 4.00 canonical pal4 2e-01 r99P4  680.67 dwarf     inf G8c 1 | -
+  II qp     c 4.00 alt       pal4 3e-01 r99P4  653.19 dwarf     inf G8c 1 | -
+  II qp     c 6.00 canonical pal4 1e-01 r99P4 1027.69 dwarf     inf G8c 1 | -
+  II qp     c 6.00 alt       pal4 1e-01 r99P4  972.76 dwarf     inf G8c 1 | -
+  II qd     c 0.50 canonical pal4 1e+00 r99P4  142.23 dwarf 256761.5 G8c 1 | -
+  II qd     c 0.50 alt       pal4 1e+00 r99P4  134.63 dwarf 233227.4 G8c 1 | -
+  II qd     c 0.75 canonical pal4 1e+00 r99P4  211.82 dwarf 382380.7 G8c 1 | -
+  II qd     c 0.75 alt       pal4 1e+00 r99P4  203.27 dwarf 347332.6 G8c 1 | -
+  II qd     c 1.00 canonical pal4 9e-01 r99P4  282.63 dwarf 510207.9 G8c 1 | -
+  II qd     c 1.00 alt       pal4 9e-01 r99P4  271.22 dwarf 463443.4 G8c 1 | -
+  II qd     c 1.50 canonical pal4 8e-01 r99P4  426.72 dwarf 770331.2 G8c 1 | -
+  II qd     c 1.50 alt       pal4 8e-01 r99P4  403.91 dwarf 699724.5 G8c 1 | -
+  II qd     c 2.00 canonical pal4 7e-01 r99P4  569.37 dwarf     inf G8c 1 | -
+  II qd     c 2.00 alt       pal4 7e-01 r99P4  538.94 dwarf 933637.5 G8c 1 | -
+  II qd     c 3.00 canonical pal4 5e-01 r99P4  847.94 dwarf     inf G8c 1 | -
+  II qd     c 3.00 alt       pal4 5e-01 r99P4  813.71 dwarf     inf G8c 1 | -
+  II qd     c 4.00 canonical pal4 3e-01 r99P4 1131.39 dwarf     inf G8c 1 | -
+  II qd     c 4.00 alt       pal4 4e-01 r99P4 1085.73 dwarf     inf G8c 1 | -
+  II qd     c 6.00 canonical pal4 2e-01 r99P4 1708.22 dwarf     inf G8c 1 | -
+  II qd     c 6.00 alt       pal4 2e-01 r99P4 1616.91 dwarf     inf G8c 1 | -
+
+== STAGE 3: class III (ell = softmin(c r_e, L*): the two-piece length)
+  III step   c 0.50 canonical chi2  44.062 S4 1.1794 EXT 1.1822 pal4 0e+00/1e+00 r99P4   13.40 park  5.277 dwarf    25.2 G8 101 | - [2.38s]
+  III step   c 0.50 alt       chi2  76.131 S4 1.2481 EXT 1.2311 pal4 0e+00/1e+00 r99P4   13.22 park  5.780 dwarf    25.2 G8 101 | - [2.38s]
+  III step   c 0.75 canonical chi2  30.720 S4 1.2337 EXT 1.2419 pal4 0e+00/1e+00 r99P4   15.80 park  3.835 dwarf    25.2 G8 101 | - [2.83s]
+  III step   c 0.75 alt       chi2  54.566 S4 1.3119 EXT 1.3005 pal4 0e+00/1e+00 r99P4   15.59 park  4.298 dwarf    25.2 G8 101 | - [2.68s]
+  III step   c 1.00 canonical chi2  24.123 S4 1.2694 EXT 1.2734 pal4 0e+00/1e+00 r99P4   17.64 park  1.930 dwarf    25.2 G8 101 | - [2.71s]
+  III step   c 1.00 alt       chi2  40.781 S4 1.3362 EXT 1.3239 pal4 0e+00/1e+00 r99P4   17.16 park  2.314 dwarf    25.2 G8 101 | - [2.36s]
+  III step   c 1.50 canonical chi2  19.230 S4 1.2444 EXT 1.2525 pal4 0e+00/1e+00 r99P4   19.42 park  0.165 dwarf    25.2 G8 101 | - [2.32s]
+  III step   c 1.50 alt       chi2  25.790 S4 1.3106 EXT 1.2959 pal4 0e+00/1e+00 r99P4   19.42 park  0.219 dwarf    25.2 G8 101 | - [2.29s]
+  III step   c 2.00 canonical chi2  19.879 S4 1.1981 EXT 1.1998 pal4 0e+00/1e+00 r99P4   20.80 park  0.022 dwarf    25.2 G8 101 | - [2.35s]
+  III step   c 2.00 alt       chi2  22.671 S4 1.2619 EXT 1.2344 pal4 0e+00/1e+00 r99P4   20.51 park  0.030 dwarf    25.2 G8 101 | - [2.3s]
+  III step   c 3.00 canonical chi2  22.630 S4 1.1000 EXT 1.1066 pal4 0e+00/1e+00 r99P4   21.97 park  0.001 dwarf    25.2 G8 101 | - [2.32s]
+  III step   c 3.00 alt       chi2  22.934 S4 1.1681 EXT 1.1295 pal4 0e+00/1e+00 r99P4   21.97 park  0.002 dwarf    25.2 G8 101 | - [2.38s]
+  III step   c 4.00 canonical chi2  24.259 S4 1.0406 EXT 1.0511 pal4 0e+00/1e+00 r99P4   22.58 park  0.000 dwarf    25.2 G8 101 | - [2.45s]
+  III step   c 4.00 alt       chi2  23.970 S4 1.0787 EXT 1.0641 pal4 0e+00/1e+00 r99P4   22.58 park  0.000 dwarf    25.2 G8 101 | - [2.49s]
+  III step   c 6.00 canonical chi2  26.708 S4 1.0056 EXT 1.0105 pal4 0e+00/1e+00 r99P4   23.53 park  0.000 dwarf    25.2 G8 101 | - [2.51s]
+  III step   c 6.00 alt       chi2  26.518 S4 1.0319 EXT 1.0150 pal4 0e+00/1e+00 r99P4   23.53 park  0.000 dwarf    25.2 G8 101 | - [2.47s]
+  III gk     c 0.50 canonical chi2  31.141 S4 1.1994 EXT 1.2056 pal4 0e+00/1e+00 r99P4   40.76 park  4.270 dwarf    25.2 G8 110 | - [2.78s]
+  III gk     c 0.50 alt       chi2  56.032 S4 1.2656 EXT 1.2528 pal4 0e+00/1e+00 r99P4   39.66 park  4.718 dwarf    25.2 G8 110 | - [2.72s]
+  III gk     c 0.75 canonical chi2  18.916 S4 1.2200 EXT 1.2273 pal4 0e+00/1e+00 r99P4   48.06 park  2.845 dwarf    25.2 G8 110 | - [2.81s]
+  III gk     c 0.75 alt       chi2  35.037 S4 1.2881 EXT 1.2762 pal4 0e+00/1e+00 r99P4   47.41 park  3.180 dwarf    25.2 G8 110 | - [2.78s]
+  III gk     c 1.00 canonical chi2  12.448 S4 1.2231 EXT 1.2267 pal4 0e+00/1e+00 r99P4   52.91 park  1.917 dwarf    25.2 G8 110 | - [2.77s]
+  III gk     c 1.00 alt       chi2  22.235 S4 1.2894 EXT 1.2734 pal4 0e+00/1e+00 r99P4   52.19 park  2.159 dwarf    25.2 G8 110 | - [2.78s]
+  III gk     c 1.50 canonical chi2   9.253 S4 1.1969 EXT 1.1984 pal4 0e+00/1e+00 r99P4   59.06 park  0.989 dwarf    25.2 G8 110 | - [2.8s]
+  III gk     c 1.50 alt       chi2  12.350 S4 1.2587 EXT 1.2389 pal4 0e+00/1e+00 r99P4   58.25 park  1.121 dwarf    25.2 G8 110 | - [2.78s]
+  III gk     c 2.00 canonical chi2  10.456 S4 1.1606 EXT 1.1617 pal4 0e+00/9e-01 r99P4   62.39 park  0.590 dwarf    25.2 G8 110 | - [2.84s]
+  III gk     c 2.00 alt       chi2  10.902 S4 1.2187 EXT 1.1991 pal4 0e+00/9e-01 r99P4   62.39 park  0.670 dwarf    25.2 G8 110 | - [3.36s]
+  III gk     c 3.00 canonical chi2  14.785 S4 1.1019 EXT 1.1052 pal4 0e+00/8e-01 r99P4   66.83 park  0.274 dwarf    25.2 G8 110 | - [3.51s]
+  III gk     c 3.00 alt       chi2  13.653 S4 1.1494 EXT 1.1292 pal4 0e+00/8e-01 r99P4   65.92 park  0.312 dwarf    25.2 G8 110 | - [3.21s]
+  III gk     c 4.00 canonical chi2  18.313 S4 1.0662 EXT 1.0711 pal4 0e+00/7e-01 r99P4   68.69 park  0.157 dwarf    25.2 G8 110 | - [2.87s]
+  III gk     c 4.00 alt       chi2  17.049 S4 1.1094 EXT 1.0877 pal4 0e+00/8e-01 r99P4   68.69 park  0.179 dwarf    25.2 G8 110 | - [2.76s]
+  III gk     c 6.00 canonical chi2  22.401 S4 1.0319 EXT 1.0348 pal4 0e+00/6e-01 r99P4   71.58 park  0.071 dwarf    25.2 G8 110 | - [2.75s]
+  III gk     c 6.00 alt       chi2  21.504 S4 1.0644 EXT 1.0467 pal4 0e+00/6e-01 r99P4   70.60 park  0.081 dwarf    25.2 G8 110 | - [2.74s]
+  III din    c 0.50 canonical chi2  26.455 S4 1.1812 EXT 1.1900 pal4 0e+00/1e+00 r99P4  132.79 park  4.226 dwarf    25.2 G8 110 | - [2.76s]
+  III din    c 0.50 alt       chi2  48.856 S4 1.2512 EXT 1.2344 pal4 0e+00/1e+00 r99P4  130.98 park  4.646 dwarf    25.2 G8 110 | - [2.74s]
+  III din    c 0.75 canonical chi2  16.700 S4 1.1950 EXT 1.2002 pal4 0e+00/1e+00 r99P4  158.75 park  3.228 dwarf    25.2 G8 110 | - [3.26s]
+  III din    c 0.75 alt       chi2  32.059 S4 1.2619 EXT 1.2448 pal4 0e+00/1e+00 r99P4  156.58 park  3.573 dwarf    25.2 G8 110 | - [3.04s]
+  III din    c 1.00 canonical chi2  11.070 S4 1.1969 EXT 1.2011 pal4 0e+00/9e-01 r99P4  174.77 park  2.468 dwarf    25.2 G8 110 | - [2.65s]
+  III din    c 1.00 alt       chi2  21.236 S4 1.2612 EXT 1.2441 pal4 0e+00/9e-01 r99P4  172.38 park  2.747 dwarf    25.2 G8 110 | - [2.56s]
+  III din    c 1.50 canonical chi2   7.054 S4 1.1844 EXT 1.1869 pal4 0e+00/9e-01 r99P4  195.06 park  1.506 dwarf    25.2 G8 110 | - [3.07s]
+  III din    c 1.50 alt       chi2  11.188 S4 1.2425 EXT 1.2264 pal4 0e+00/9e-01 r99P4  192.40 park  1.690 dwarf    25.2 G8 110 | - [2.71s]
+  III din    c 2.00 canonical chi2   7.380 S4 1.1631 EXT 1.1647 pal4 0e+00/8e-01 r99P4  206.08 park  0.985 dwarf    25.2 G8 110 | - [2.81s]
+  III din    c 2.00 alt       chi2   8.615 S4 1.2194 EXT 1.2016 pal4 0e+00/9e-01 r99P4  203.27 park  1.111 dwarf    25.2 G8 110 | - [3.1s]
+  III din    c 3.00 canonical chi2  11.035 S4 1.1237 EXT 1.1234 pal4 0e+00/8e-01 r99P4  217.72 park  0.500 dwarf    25.2 G8 110 | - [3.18s]
+  III din    c 3.00 alt       chi2  10.139 S4 1.1719 EXT 1.1505 pal4 0e+00/8e-01 r99P4  217.72 park  0.566 dwarf    25.2 G8 110 | - [3.18s]
+  III din    c 4.00 canonical chi2  14.578 S4 1.0931 EXT 1.0928 pal4 0e+00/7e-01 r99P4  226.87 park  0.297 dwarf    25.2 G8 110 | - [3.64s]
+  III din    c 4.00 alt       chi2  13.196 S4 1.1350 EXT 1.1153 pal4 0e+00/7e-01 r99P4  223.78 park  0.337 dwarf    25.2 G8 110 | - [2.76s]
+  III din    c 6.00 canonical chi2  19.394 S4 1.0544 EXT 1.0550 pal4 0e+00/6e-01 r99P4  233.19 park  0.138 dwarf    25.2 G8 110 | - [2.43s]
+  III din    c 6.00 alt       chi2  18.187 S4 1.0862 EXT 1.0691 pal4 0e+00/7e-01 r99P4  233.19 park  0.157 dwarf    25.2 G8 110 | - [2.61s]
+  III mu     c 0.50 canonical chi2  15.165 S4 1.1600 EXT 1.1656 pal4 0e+00/9e-01 r99P4 1334.09 park  3.701 dwarf    25.2 G8 110 | - [2.88s]
+  III mu     c 0.50 alt       chi2  30.008 S4 1.2187 EXT 1.2033 pal4 0e+00/9e-01 r99P4 1297.95 park  4.059 dwarf    25.2 G8 110 | - [2.77s]
+  III mu     c 0.75 canonical chi2   9.582 S4 1.1575 EXT 1.1611 pal4 0e+00/8e-01 r99P4 1573.11 park  3.123 dwarf    25.2 G8 110 | - [2.74s]
+  III mu     c 0.75 alt       chi2  19.997 S4 1.2137 EXT 1.1969 pal4 0e+00/8e-01 r99P4 1551.65 park  3.432 dwarf    25.2 G8 110 | - [2.96s]
+  III mu     c 1.00 canonical chi2   6.532 S4 1.1512 EXT 1.1559 pal4 0e+00/8e-01 r99P4 1731.84 park  2.706 dwarf    25.2 G8 110 | - [3.18s]
+  III mu     c 1.00 alt       chi2  14.005 S4 1.2069 EXT 1.1900 pal4 0e+00/8e-01 r99P4 1708.22 park  2.978 dwarf    25.2 G8 110 | - [3.41s]
+  III mu     c 1.50 canonical chi2   3.984 S4 1.1387 EXT 1.1439 pal4 0e+00/7e-01 r99P4 1932.96 park  2.140 dwarf    25.2 G8 110 | - [3.24s]
+  III mu     c 1.50 alt       chi2   7.661 S4 1.1925 EXT 1.1766 pal4 0e+00/7e-01 r99P4 1906.60 park  2.360 dwarf    25.2 G8 110 | - [2.9s]
+  III mu     c 2.00 canonical chi2   3.547 S4 1.1287 EXT 1.1320 pal4 0e+00/7e-01 r99P4 2042.12 park  1.772 dwarf    25.2 G8 110 | - [3.29s]
+  III mu     c 2.00 alt       chi2   5.122 S4 1.1800 EXT 1.1630 pal4 0e+00/7e-01 r99P4 2042.12 park  1.958 dwarf    25.2 G8 110 | - [3.26s]
+  III mu     c 3.00 canonical chi2   4.625 S4 1.1112 EXT 1.1130 pal4 0e+00/6e-01 r99P4 2187.27 park  1.321 dwarf    25.2 G8 110 | - [2.97s]
+  III mu     c 3.00 alt       chi2   4.189 S4 1.1594 EXT 1.1392 pal4 0e+00/7e-01 r99P4 2157.44 park  1.462 dwarf    25.2 G8 110 | - [2.65s]
+  III mu     c 4.00 canonical chi2   6.383 S4 1.0987 EXT 1.0987 pal4 0e+00/6e-01 r99P4 2248.18 park  1.054 dwarf    25.2 G8 110 | - [2.32s]
+  III mu     c 4.00 alt       chi2   5.028 S4 1.1394 EXT 1.1228 pal4 0e+00/6e-01 r99P4 2248.18 park  1.168 dwarf    25.2 G8 110 | - [2.27s]
+  III mu     c 6.00 canonical chi2   9.660 S4 1.0769 EXT 1.0783 pal4 0e+00/6e-01 r99P4 2310.79 park  0.752 dwarf    25.2 G8 110 | - [2.22s]
+  III mu     c 6.00 alt       chi2   7.690 S4 1.1150 EXT 1.0973 pal4 0e+00/6e-01 r99P4 2310.79 park  0.834 dwarf    25.2 G8 110 | - [2.14s]
+  III erf    c 0.50 canonical chi2  29.788 S4 1.1869 EXT 1.1947 pal4 0e+00/1e+00 r99P4   69.64 park  4.368 dwarf    25.2 G8 110 | - [2.58s]
+  III erf    c 0.50 alt       chi2  54.112 S4 1.2537 EXT 1.2392 pal4 0e+00/1e+00 r99P4   67.75 park  4.805 dwarf    25.2 G8 110 | - [2.67s]
+  III erf    c 0.75 canonical chi2  18.868 S4 1.2031 EXT 1.2094 pal4 0e+00/1e+00 r99P4   82.12 park  3.256 dwarf    25.2 G8 110 | - [2.65s]
+  III erf    c 0.75 alt       chi2  35.600 S4 1.2719 EXT 1.2573 pal4 0e+00/1e+00 r99P4   81.00 park  3.611 dwarf    25.2 G8 110 | - [2.61s]
+  III erf    c 1.00 canonical chi2  12.546 S4 1.2062 EXT 1.2133 pal4 0e+00/1e+00 r99P4   90.40 park  2.405 dwarf    25.2 G8 110 | - [2.8s]
+  III erf    c 1.00 alt       chi2  23.521 S4 1.2750 EXT 1.2597 pal4 0e+00/1e+00 r99P4   89.17 park  2.686 dwarf    25.2 G8 110 | - [3.07s]
+  III erf    c 1.50 canonical chi2   8.188 S4 1.1981 EXT 1.1984 pal4 0e+00/9e-01 r99P4  100.90 park  1.339 dwarf    25.2 G8 110 | - [2.96s]
+  III erf    c 1.50 alt       chi2  12.655 S4 1.2562 EXT 1.2389 pal4 0e+00/9e-01 r99P4   99.52 park  1.513 dwarf    25.2 G8 110 | - [3.09s]
+  III erf    c 2.00 canonical chi2   8.936 S4 1.1744 EXT 1.1745 pal4 0e+00/9e-01 r99P4  106.60 park  0.779 dwarf    25.2 G8 110 | - [2.92s]
+  III erf    c 2.00 alt       chi2  10.244 S4 1.2287 EXT 1.2108 pal4 0e+00/9e-01 r99P4  106.60 park  0.890 dwarf    25.2 G8 110 | - [2.95s]
+  III erf    c 3.00 canonical chi2  13.275 S4 1.1244 EXT 1.1244 pal4 0e+00/8e-01 r99P4  114.17 park  0.300 dwarf    25.2 G8 110 | - [2.92s]
+  III erf    c 3.00 alt       chi2  12.550 S4 1.1787 EXT 1.1531 pal4 0e+00/8e-01 r99P4  112.62 park  0.348 dwarf    25.2 G8 110 | - [2.88s]
+  III erf    c 4.00 canonical chi2  17.286 S4 1.0875 EXT 1.0894 pal4 0e+00/7e-01 r99P4  117.35 park  0.132 dwarf    25.2 G8 110 | - [2.91s]
+  III erf    c 4.00 alt       chi2  16.121 S4 1.1300 EXT 1.1119 pal4 0e+00/8e-01 r99P4  117.35 park  0.155 dwarf    25.2 G8 110 | - [2.88s]
+  III erf    c 6.00 canonical chi2  22.117 S4 1.0462 EXT 1.0486 pal4 0e+00/7e-01 r99P4  122.29 park  0.034 dwarf    25.2 G8 110 | - [2.91s]
+  III erf    c 6.00 alt       chi2  21.244 S4 1.0787 EXT 1.0609 pal4 0e+00/7e-01 r99P4  120.62 park  0.041 dwarf    25.2 G8 110 | - [2.83s]
+  III atan   c 0.50 canonical chi2  18.258 S4 1.1675 EXT 1.1741 pal4 0e+00/9e-01 r99P4  859.66 park  3.852 dwarf    25.2 G8 110 | - [2.81s]
+  III atan   c 0.50 alt       chi2  35.206 S4 1.2300 EXT 1.2125 pal4 0e+00/9e-01 r99P4  836.37 park  4.228 dwarf    25.2 G8 110 | - [2.8s]
+  III atan   c 0.75 canonical chi2  11.479 S4 1.1681 EXT 1.1734 pal4 0e+00/9e-01 r99P4 1013.68 park  3.152 dwarf    25.2 G8 110 | - [2.83s]
+  III atan   c 0.75 alt       chi2  23.205 S4 1.2287 EXT 1.2116 pal4 0e+00/9e-01 r99P4  999.85 park  3.471 dwarf    25.2 G8 110 | - [2.81s]
+  III atan   c 1.00 canonical chi2   7.685 S4 1.1650 EXT 1.1695 pal4 0e+00/8e-01 r99P4 1115.96 park  2.637 dwarf    25.2 G8 110 | - [2.75s]
+  III atan   c 1.00 alt       chi2  15.875 S4 1.2225 EXT 1.2069 pal4 0e+00/8e-01 r99P4 1100.74 park  2.911 dwarf    25.2 G8 110 | - [2.76s]
+  III atan   c 1.50 canonical chi2   4.674 S4 1.1531 EXT 1.1564 pal4 0e+00/8e-01 r99P4 1245.56 park  1.956 dwarf    25.2 G8 110 | - [2.85s]
+  III atan   c 1.50 alt       chi2   8.446 S4 1.2075 EXT 1.1909 pal4 0e+00/8e-01 r99P4 1228.57 park  2.166 dwarf    25.2 G8 110 | - [2.78s]
+  III atan   c 2.00 canonical chi2   4.380 S4 1.1394 EXT 1.1412 pal4 0e+00/7e-01 r99P4 1315.90 park  1.539 dwarf    25.2 G8 110 | - [2.79s]
+  III atan   c 2.00 alt       chi2   5.728 S4 1.1919 EXT 1.1737 pal4 0e+00/8e-01 r99P4 1297.95 park  1.708 dwarf    25.2 G8 110 | - [2.71s]
+  III atan   c 3.00 canonical chi2   6.117 S4 1.1144 EXT 1.1159 pal4 0e+00/7e-01 r99P4 1390.21 park  1.069 dwarf    25.2 G8 110 | - [2.97s]
+  III atan   c 3.00 alt       chi2   5.343 S4 1.1644 EXT 1.1436 pal4 0e+00/7e-01 r99P4 1390.21 park  1.187 dwarf    25.2 G8 110 | - [2.87s]
+  III atan   c 4.00 canonical chi2   8.420 S4 1.0975 EXT 1.0970 pal4 0e+00/6e-01 r99P4 1448.68 park  0.815 dwarf    25.2 G8 110 | - [2.6s]
+  III atan   c 4.00 alt       chi2   6.864 S4 1.1387 EXT 1.1206 pal4 0e+00/7e-01 r99P4 1428.92 park  0.906 dwarf    25.2 G8 110 | - [2.58s]
+  III atan   c 6.00 canonical chi2  12.227 S4 1.0706 EXT 1.0717 pal4 0e+00/6e-01 r99P4 1489.02 park  0.550 dwarf    25.2 G8 110 | - [2.48s]
+  III atan   c 6.00 alt       chi2  10.351 S4 1.1094 EXT 1.0897 pal4 0e+00/6e-01 r99P4 1489.02 park  0.612 dwarf    25.2 G8 110 | - [2.45s]
+  III css01  c 0.50 canonical chi2  48.353 S4 1.1481 EXT 1.1586 pal4 0e+00/1e+00 r99P4   12.68 park  5.896 dwarf    25.2 G8 111 | - [2.83s]
+  III css01  c 0.50 alt       chi2  83.666 S4 1.2100 EXT 1.1969 pal4 0e+00/1e+00 r99P4   12.34 park  6.423 dwarf    25.2 G8 111 | - [3.03s]
+  III css01  c 0.75 canonical chi2  44.775 S4 1.1644 EXT 1.1709 pal4 0e+00/1e+00 r99P4   14.96 park  5.549 dwarf    25.2 G8 111 | - [3.26s]
+  III css01  c 0.75 alt       chi2  77.823 S4 1.2281 EXT 1.2136 pal4 0e+00/1e+00 r99P4   14.75 park  6.060 dwarf    25.2 G8 111 | - [3.05s]
+  III css01  c 1.00 canonical chi2  38.490 S4 1.1837 EXT 1.1909 pal4 0e+00/1e+00 r99P4   16.47 park  4.985 dwarf    25.2 G8 111 | - [3.72s]
+  III css01  c 1.00 alt       chi2  68.121 S4 1.2537 EXT 1.2377 pal4 0e+00/1e+00 r99P4   16.24 park  5.475 dwarf    25.2 G8 111 | - [3.5s]
+  III css01  c 1.50 canonical chi2  26.097 S4 1.2169 EXT 1.2248 pal4 0e+00/1e+00 r99P4   18.38 park  3.554 dwarf    25.2 G8 111 | - [3.33s]
+  III css01  c 1.50 alt       chi2  47.477 S4 1.2850 EXT 1.2709 pal4 0e+00/1e+00 r99P4   18.13 park  3.963 dwarf    25.2 G8 111 | - [3.13s]
+  III css01  c 2.00 canonical chi2  17.601 S4 1.2294 EXT 1.2350 pal4 0e+00/1e+00 r99P4   19.42 park  2.444 dwarf    25.2 G8 111 | - [3.37s]
+  III css01  c 2.00 alt       chi2  32.247 S4 1.2956 EXT 1.2837 pal4 0e+00/1e+00 r99P4   19.15 park  2.747 dwarf    25.2 G8 111 | - [3.52s]
+  III css01  c 3.00 canonical chi2  10.648 S4 1.2187 EXT 1.2222 pal4 0e+00/1e+00 r99P4   20.80 park  1.292 dwarf    25.2 G8 111 | - [2.77s]
+  III css01  c 3.00 alt       chi2  16.713 S4 1.2844 EXT 1.2664 pal4 0e+00/1e+00 r99P4   20.51 park  1.462 dwarf    25.2 G8 111 | - [2.54s]
+  III css01  c 4.00 canonical chi2   9.971 S4 1.1875 EXT 1.1925 pal4 0e+00/1e+00 r99P4   21.38 park  0.786 dwarf    25.2 G8 111 | - [2.51s]
+  III css01  c 4.00 alt       chi2  12.089 S4 1.2544 EXT 1.2312 pal4 0e+00/1e+00 r99P4   21.38 park  0.892 dwarf    25.2 G8 111 | - [2.56s]
+  III css01  c 6.00 canonical chi2  12.872 S4 1.1281 EXT 1.1306 pal4 0e+00/1e+00 r99P4   21.97 park  0.377 dwarf    25.2 G8 111 | - [2.69s]
+  III css01  c 6.00 alt       chi2  12.215 S4 1.1844 EXT 1.1619 pal4 0e+00/1e+00 r99P4   21.97 park  0.428 dwarf    25.2 G8 111 | - [2.97s]
+  III ss231  c 0.50 canonical chi2  46.810 S4 1.1612 EXT 1.1697 pal4 0e+00/1e+00 r99P4   13.22 park  5.582 dwarf    25.2 G8 111 | - [3.16s]
+  III ss231  c 0.50 alt       chi2  80.787 S4 1.2281 EXT 1.2127 pal4 0e+00/1e+00 r99P4   12.86 park  6.093 dwarf    25.2 G8 111 | - [3.15s]
+  III ss231  c 0.75 canonical chi2  36.583 S4 1.2031 EXT 1.2097 pal4 0e+00/1e+00 r99P4   15.59 park  4.631 dwarf    25.2 G8 111 | - [3.17s]
+  III ss231  c 0.75 alt       chi2  64.608 S4 1.2762 EXT 1.2628 pal4 0e+00/1e+00 r99P4   15.37 park  5.105 dwarf    25.2 G8 111 | - [3.14s]
+  III ss231  c 1.00 canonical chi2  27.539 S4 1.2500 EXT 1.2545 pal4 0e+00/1e+00 r99P4   17.16 park  3.205 dwarf    25.2 G8 111 | - [3.31s]
+  III ss231  c 1.00 alt       chi2  48.862 S4 1.3212 EXT 1.3109 pal4 0e+00/1e+00 r99P4   16.92 park  3.630 dwarf    25.2 G8 111 | - [3.09s]
+  III ss231  c 1.50 canonical chi2  19.995 S4 1.2606 EXT 1.2695 pal4 0e+00/1e+00 r99P4   19.15 park  0.667 dwarf    25.2 G8 101 | - [3.19s]
+  III ss231  c 1.50 alt       chi2  30.667 S4 1.3344 EXT 1.3197 pal4 0e+00/1e+00 r99P4   18.89 park  0.847 dwarf    25.2 G8 101 | - [3.77s]
+  III ss231  c 2.00 canonical chi2  18.656 S4 1.2312 EXT 1.2345 pal4 0e+00/1e+00 r99P4   20.23 park  0.098 dwarf    25.2 G8 101 | - [3.1s]
+  III ss231  c 2.00 alt       chi2  23.598 S4 1.2981 EXT 1.2800 pal4 0e+00/1e+00 r99P4   19.96 park  0.129 dwarf    25.2 G8 101 | - [3.23s]
+  III ss231  c 3.00 canonical chi2  20.972 S4 1.1506 EXT 1.1530 pal4 0e+00/1e+00 r99P4   21.67 park  0.006 dwarf    25.2 G8 101 | - [3.27s]
+  III ss231  c 3.00 alt       chi2  22.114 S4 1.2150 EXT 1.1853 pal4 0e+00/1e+00 r99P4   21.38 park  0.008 dwarf    25.2 G8 101 | - [3.23s]
+  III ss231  c 4.00 canonical chi2  22.941 S4 1.0794 EXT 1.0861 pal4 0e+00/1e+00 r99P4   22.27 park  0.001 dwarf    25.2 G8 101 | - [3.21s]
+  III ss231  c 4.00 alt       chi2  22.986 S4 1.1356 EXT 1.1084 pal4 0e+00/1e+00 r99P4   22.27 park  0.001 dwarf    25.2 G8 101 | - [3.19s]
+  III ss231  c 6.00 canonical chi2  25.630 S4 1.0281 EXT 1.0266 pal4 0e+00/1e+00 r99P4   22.89 park  0.000 dwarf    25.2 G8 101 | - [3.07s]
+  III ss231  c 6.00 alt       chi2  25.313 S4 1.0550 EXT 1.0339 pal4 0e+00/1e+00 r99P4   22.89 park  0.000 dwarf    25.2 G8 101 | - [3.01s]
+  III ss3    c 0.50 canonical chi2  41.998 S4 1.1781 EXT 1.1842 pal4 0e+00/1e+00 r99P4   19.42 park  5.201 dwarf    25.2 G8 110 | - [3.19s]
+  III ss3    c 0.50 alt       chi2  73.293 S4 1.2500 EXT 1.2317 pal4 0e+00/1e+00 r99P4   18.89 park  5.697 dwarf    25.2 G8 110 | - [3.11s]
+  III ss3    c 0.75 canonical chi2  29.489 S4 1.2256 EXT 1.2337 pal4 0e+00/1e+00 r99P4   22.89 park  3.730 dwarf    25.2 G8 110 | - [3.14s]
+  III ss3    c 0.75 alt       chi2  52.785 S4 1.3000 EXT 1.2861 pal4 0e+00/1e+00 r99P4   22.58 park  4.171 dwarf    25.2 G8 110 | - [3.29s]
+  III ss3    c 1.00 canonical chi2  21.314 S4 1.2506 EXT 1.2589 pal4 0e+00/1e+00 r99P4   25.21 park  2.129 dwarf    25.2 G8 110 | - [3.31s]
+  III ss3    c 1.00 alt       chi2  37.547 S4 1.3219 EXT 1.3105 pal4 0e+00/1e+00 r99P4   24.86 park  2.457 dwarf    25.2 G8 110 | - [3.28s]
+  III ss3    c 1.50 canonical chi2  15.998 S4 1.2419 EXT 1.2483 pal4 0e+00/1e+00 r99P4   28.13 park  0.503 dwarf    25.2 G8 110 | - [3.62s]
+  III ss3    c 1.50 alt       chi2  22.674 S4 1.3087 EXT 1.2933 pal4 0e+00/1e+00 r99P4   27.75 park  0.615 dwarf    25.2 G8 110 | - [3.3s]
+  III ss3    c 2.00 canonical chi2  16.995 S4 1.1981 EXT 1.2053 pal4 0e+00/1e+00 r99P4   29.72 park  0.101 dwarf    25.2 G8 110 | - [4.22s]
+  III ss3    c 2.00 alt       chi2  19.616 S4 1.2687 EXT 1.2452 pal4 0e+00/1e+00 r99P4   29.72 park  0.130 dwarf    25.2 G8 110 | - [5.51s]
+  III ss3    c 3.00 canonical chi2  20.680 S4 1.1094 EXT 1.1208 pal4 0e+00/1e+00 r99P4   31.83 park  0.006 dwarf    25.2 G8 100 | - [4.47s]
+  III ss3    c 3.00 alt       chi2  20.863 S4 1.1725 EXT 1.1470 pal4 0e+00/1e+00 r99P4   31.40 park  0.008 dwarf    25.2 G8 100 | - [3.67s]
+  III ss3    c 4.00 canonical chi2  23.212 S4 1.0600 EXT 1.0650 pal4 0e+00/1e+00 r99P4   32.72 park  0.001 dwarf    25.2 G8 100 | - [3.68s]
+  III ss3    c 4.00 alt       chi2  22.832 S4 1.1044 EXT 1.0836 pal4 0e+00/1e+00 r99P4   32.72 park  0.001 dwarf    25.2 G8 100 | - [3.66s]
+  III ss3    c 6.00 canonical chi2  25.979 S4 1.0150 EXT 1.0169 pal4 0e+00/9e-01 r99P4   33.63 park  0.000 dwarf    25.2 G8 100 | - [5.86s]
+  III ss3    c 6.00 alt       chi2  25.745 S4 1.0431 EXT 1.0250 pal4 0e+00/1e+00 r99P4   33.63 park  0.000 dwarf    25.2 G8 100 | - [3.17s]
+  III ss5    c 0.50 canonical chi2  42.465 S4 1.1781 EXT 1.1830 pal4 0e+00/1e+00 r99P4   18.63 park  5.224 dwarf    25.2 G8 110 | - [3.8s]
+  III ss5    c 0.50 alt       chi2  74.031 S4 1.2500 EXT 1.2311 pal4 0e+00/1e+00 r99P4   18.38 park  5.720 dwarf    25.2 G8 110 | - [3.21s]
+  III ss5    c 0.75 canonical chi2  29.822 S4 1.2275 EXT 1.2367 pal4 0e+00/1e+00 r99P4   22.27 park  3.758 dwarf    25.2 G8 110 | - [3.3s]
+  III ss5    c 0.75 alt       chi2  53.294 S4 1.3050 EXT 1.2886 pal4 0e+00/1e+00 r99P4   21.67 park  4.201 dwarf    25.2 G8 110 | - [3.68s]
+  III ss5    c 1.00 canonical chi2  22.034 S4 1.2556 EXT 1.2617 pal4 0e+00/1e+00 r99P4   24.52 park  2.076 dwarf    25.2 G8 110 | - [3.77s]
+  III ss5    c 1.00 alt       chi2  38.398 S4 1.3256 EXT 1.3142 pal4 0e+00/1e+00 r99P4   24.19 park  2.411 dwarf    25.2 G8 110 | - [3.65s]
+  III ss5    c 1.50 canonical chi2  16.859 S4 1.2419 EXT 1.2503 pal4 0e+00/1e+00 r99P4   27.00 park  0.396 dwarf    25.2 G8 110 | - [3.51s]
+  III ss5    c 1.50 alt       chi2  23.627 S4 1.3137 EXT 1.2955 pal4 0e+00/1e+00 r99P4   27.00 park  0.493 dwarf    25.2 G8 110 | - [3.62s]
+  III ss5    c 2.00 canonical chi2  17.905 S4 1.1962 EXT 1.2045 pal4 0e+00/1e+00 r99P4   28.92 park  0.068 dwarf    25.2 G8 100 | - [3.75s]
+  III ss5    c 2.00 alt       chi2  20.509 S4 1.2675 EXT 1.2441 pal4 0e+00/1e+00 r99P4   28.52 park  0.088 dwarf    25.2 G8 100 | - [5.86s]
+  III ss5    c 3.00 canonical chi2  21.222 S4 1.1075 EXT 1.1173 pal4 0e+00/1e+00 r99P4   30.55 park  0.004 dwarf    25.2 G8 100 | - [3.43s]
+  III ss5    c 3.00 alt       chi2  21.526 S4 1.1725 EXT 1.1430 pal4 0e+00/1e+00 r99P4   30.55 park  0.005 dwarf    25.2 G8 100 | - [3.43s]
+  III ss5    c 4.00 canonical chi2  23.551 S4 1.0587 EXT 1.0605 pal4 0e+00/1e+00 r99P4   31.83 park  0.001 dwarf    25.2 G8 100 | - [3.73s]
+  III ss5    c 4.00 alt       chi2  23.176 S4 1.0981 EXT 1.0783 pal4 0e+00/1e+00 r99P4   31.40 park  0.001 dwarf    25.2 G8 100 | - [3.43s]
+  III ss5    c 6.00 canonical chi2  26.177 S4 1.0125 EXT 1.0155 pal4 0e+00/1e+00 r99P4   32.72 park  0.000 dwarf    25.2 G8 100 | - [3.88s]
+  III ss5    c 6.00 alt       chi2  25.941 S4 1.0387 EXT 1.0222 pal4 0e+00/1e+00 r99P4   32.72 park  0.000 dwarf    25.2 G8 100 | - [3.33s]
+  III css12  c 0.50 canonical chi2  30.113 S4 1.2287 EXT 1.2383 pal4 0e+00/1e+00 r99P4   25.91 park  3.783 dwarf    25.2 G8 110 | - [2.89s]
+  III css12  c 0.50 alt       chi2  53.722 S4 1.3062 EXT 1.2911 pal4 0e+00/1e+00 r99P4   25.55 park  4.228 dwarf    25.2 G8 110 | - [2.66s]
+  III css12  c 0.75 canonical chi2  20.550 S4 1.2600 EXT 1.2702 pal4 0e+00/1e+00 r99P4   30.97 park  1.324 dwarf    25.2 G8 110 | - [2.79s]
+  III css12  c 0.75 alt       chi2  33.954 S4 1.3331 EXT 1.3197 pal4 0e+00/1e+00 r99P4   30.55 park  1.589 dwarf    25.2 G8 110 | - [2.65s]
+  III css12  c 1.00 canonical chi2  17.767 S4 1.2431 EXT 1.2519 pal4 0e+00/1e+00 r99P4   34.10 park  0.293 dwarf    25.2 G8 100 | - [3.39s]
+  III css12  c 1.00 alt       chi2  24.487 S4 1.3137 EXT 1.2986 pal4 0e+00/1e+00 r99P4   33.63 park  0.376 dwarf    25.2 G8 100 | - [4.45s]
+  III css12  c 1.50 canonical chi2  19.572 S4 1.1762 EXT 1.1814 pal4 0e+00/1e+00 r99P4   38.06 park  0.019 dwarf    25.2 G8 100 | - [2.92s]
+  III css12  c 1.50 alt       chi2  21.290 S4 1.2394 EXT 1.2162 pal4 0e+00/1e+00 r99P4   37.54 park  0.024 dwarf    25.2 G8 100 | - [3.03s]
+  III css12  c 2.00 canonical chi2  21.802 S4 1.1050 EXT 1.1144 pal4 0e+00/1e+00 r99P4   40.20 park  0.003 dwarf    25.2 G8 100 | - [2.92s]
+  III css12  c 2.00 alt       chi2  22.072 S4 1.1681 EXT 1.1400 pal4 0e+00/1e+00 r99P4   39.66 park  0.003 dwarf    25.2 G8 100 | - [2.67s]
+  III css12  c 3.00 canonical chi2  24.785 S4 1.0369 EXT 1.0406 pal4 0e+00/9e-01 r99P4   42.48 park  0.000 dwarf    25.2 G8 100 | - [2.56s]
+  III css12  c 3.00 alt       chi2  24.378 S4 1.0731 EXT 1.0517 pal4 0e+00/1e+00 r99P4   42.48 park  0.000 dwarf    25.2 G8 100 | - [2.6s]
+  III css12  c 4.00 canonical chi2  26.423 S4 1.0100 EXT 1.0130 pal4 0e+00/6e-01 r99P4   44.26 park  0.000 dwarf    25.2 G8 100 | - [2.56s]
+  III css12  c 4.00 alt       chi2  26.211 S4 1.0369 EXT 1.0194 pal4 0e+00/7e-01 r99P4   43.66 park  0.000 dwarf    25.2 G8 100 | - [2.54s]
+  III css12  c 6.00 canonical chi2  27.487 S4 0.9962 EXT 0.9987 pal4 0e+00/3e-01 r99P4   45.49 park  0.000 dwarf    25.2 G8 100 | - [2.59s]
+  III css12  c 6.00 alt       chi2  27.456 S4 1.0162 EXT 1.0027 pal4 0e+00/4e-01 r99P4   45.49 park  0.000 dwarf    25.2 G8 100 | - [2.51s]
+  III cedge  c 0.50 canonical chi2  12.142 S4 1.1681 EXT 1.1739 pal4 0e+00/9e-01 r99P4 1334.09 park  3.191 dwarf    25.2 G8 110 | - [2.4s]
+  III cedge  c 0.50 alt       chi2  24.290 S4 1.2287 EXT 1.2133 pal4 0e+00/9e-01 r99P4 1315.90 park  3.515 dwarf    25.2 G8 110 | - [2.37s]
+  III cedge  c 0.75 canonical chi2   7.011 S4 1.1681 EXT 1.1714 pal4 0e+00/8e-01 r99P4 1573.11 park  2.380 dwarf    25.2 G8 110 | - [2.43s]
+  III cedge  c 0.75 alt       chi2  14.089 S4 1.2269 EXT 1.2094 pal4 0e+00/8e-01 r99P4 1551.65 park  2.637 dwarf    25.2 G8 110 | - [3.12s]
+  III cedge  c 1.00 canonical chi2   5.350 S4 1.1619 EXT 1.1647 pal4 0e+00/8e-01 r99P4 1731.84 park  1.796 dwarf    25.2 G8 110 | - [3.1s]
+  III cedge  c 1.00 alt       chi2   9.182 S4 1.2156 EXT 1.2011 pal4 0e+00/8e-01 r99P4 1708.22 park  2.001 dwarf    25.2 G8 110 | - [3.13s]
+  III cedge  c 1.50 canonical chi2   6.401 S4 1.1462 EXT 1.1469 pal4 0e+00/7e-01 r99P4 1932.96 park  1.050 dwarf    25.2 G8 110 | - [3.01s]
+  III cedge  c 1.50 alt       chi2   6.911 S4 1.2006 EXT 1.1787 pal4 0e+00/7e-01 r99P4 1906.60 park  1.183 dwarf    25.2 G8 110 | - [2.99s]
+  III cedge  c 2.00 canonical chi2   9.315 S4 1.1256 EXT 1.1272 pal4 0e+00/6e-01 r99P4 2042.12 park  0.631 dwarf    25.2 G8 110 | - [2.52s]
+  III cedge  c 2.00 alt       chi2   8.514 S4 1.1750 EXT 1.1547 pal4 0e+00/7e-01 r99P4 2042.12 park  0.719 dwarf    25.2 G8 110 | - [2.33s]
+  III cedge  c 3.00 canonical chi2  14.804 S4 1.0944 EXT 1.0930 pal4 0e+00/6e-01 r99P4 2187.27 park  0.242 dwarf    25.2 G8 110 | - [2.31s]
+  III cedge  c 3.00 alt       chi2  13.440 S4 1.1337 EXT 1.1147 pal4 0e+00/6e-01 r99P4 2187.27 park  0.282 dwarf    25.2 G8 110 | - [2.26s]
+  III cedge  c 4.00 canonical chi2  18.798 S4 1.0669 EXT 1.0684 pal4 0e+00/5e-01 r99P4 2248.18 park  0.099 dwarf    25.2 G8 110 | - [2.28s]
+  III cedge  c 4.00 alt       chi2  17.530 S4 1.1031 EXT 1.0850 pal4 0e+00/5e-01 r99P4 2248.18 park  0.117 dwarf    25.2 G8 110 | - [2.9s]
+  III cedge  c 6.00 canonical chi2  23.167 S4 1.0356 EXT 1.0364 pal4 0e+00/5e-01 r99P4 2342.74 park  0.019 dwarf    25.2 G8 110 | - [3.46s]
+  III cedge  c 6.00 alt       chi2  22.419 S4 1.0644 EXT 1.0480 pal4 0e+00/5e-01 r99P4 2342.74 park  0.024 dwarf    25.2 G8 110 | - [2.76s]
+  III qp     c 0.50 canonical chi2  36.254 S4 1.1844 EXT 1.1933 pal4 0e+00/1e+00 r99P4   39.66 park  4.779 dwarf    25.2 G8 110 | - [2.68s]
+  III qp     c 0.50 alt       chi2  64.196 S4 1.2537 EXT 1.2386 pal4 0e+00/1e+00 r99P4   39.12 park  5.253 dwarf    25.2 G8 110 | - [3.52s]
+  III qp     c 0.75 canonical chi2  23.816 S4 1.2156 EXT 1.2225 pal4 0e+00/1e+00 r99P4   46.76 park  3.451 dwarf    25.2 G8 110 | - [2.96s]
+  III qp     c 0.75 alt       chi2  43.776 S4 1.2850 EXT 1.2703 pal4 0e+00/1e+00 r99P4   46.12 park  3.843 dwarf    25.2 G8 110 | - [2.57s]
+  III qp     c 1.00 canonical chi2  16.159 S4 1.2281 EXT 1.2337 pal4 0e+00/1e+00 r99P4   51.48 park  2.340 dwarf    25.2 G8 110 | - [2.79s]
+  III qp     c 1.00 alt       chi2  29.544 S4 1.2950 EXT 1.2816 pal4 0e+00/1e+00 r99P4   50.78 park  2.639 dwarf    25.2 G8 110 | - [3.13s]
+  III qp     c 1.50 canonical chi2  10.588 S4 1.2169 EXT 1.2178 pal4 0e+00/1e+00 r99P4   57.46 park  1.121 dwarf    25.2 G8 110 | - [3.43s]
+  III qp     c 1.50 alt       chi2  15.945 S4 1.2806 EXT 1.2612 pal4 0e+00/1e+00 r99P4   56.67 park  1.277 dwarf    25.2 G8 110 | - [2.76s]
+  III qp     c 2.00 canonical chi2  10.788 S4 1.1844 EXT 1.1867 pal4 0e+00/1e+00 r99P4   60.70 park  0.637 dwarf    25.2 G8 110 | - [2.55s]
+  III qp     c 2.00 alt       chi2  12.515 S4 1.2450 EXT 1.2256 pal4 0e+00/1e+00 r99P4   60.70 park  0.726 dwarf    25.2 G8 110 | - [2.94s]
+  III qp     c 3.00 canonical chi2  14.318 S4 1.1219 EXT 1.1241 pal4 0e+00/9e-01 r99P4   65.02 park  0.284 dwarf    25.2 G8 110 | - [2.95s]
+  III qp     c 3.00 alt       chi2  13.712 S4 1.1800 EXT 1.1531 pal4 0e+00/9e-01 r99P4   64.13 park  0.324 dwarf    25.2 G8 110 | - [2.47s]
+  III qp     c 4.00 canonical chi2  17.806 S4 1.0794 EXT 1.0836 pal4 0e+00/8e-01 r99P4   66.83 park  0.160 dwarf    25.2 G8 110 | - [2.76s]
+  III qp     c 4.00 alt       chi2  16.650 S4 1.1250 EXT 1.1045 pal4 0e+00/9e-01 r99P4   66.83 park  0.183 dwarf    25.2 G8 110 | - [2.76s]
+  III qp     c 6.00 canonical chi2  22.065 S4 1.0387 EXT 1.0402 pal4 0e+00/7e-01 r99P4   69.64 park  0.072 dwarf    25.2 G8 100 | - [2.69s]
+  III qp     c 6.00 alt       chi2  21.143 S4 1.0719 EXT 1.0520 pal4 0e+00/8e-01 r99P4   68.69 park  0.082 dwarf    25.2 G8 100 | - [2.36s]
+  III qd     c 0.50 canonical chi2  28.767 S4 1.1881 EXT 1.1953 pal4 0e+00/1e+00 r99P4   65.92 park  4.293 dwarf    25.2 G8 110 | - [3.1s]
+  III qd     c 0.50 alt       chi2  52.570 S4 1.2550 EXT 1.2395 pal4 0e+00/1e+00 r99P4   65.02 park  4.724 dwarf    25.2 G8 110 | - [3.02s]
+  III qd     c 0.75 canonical chi2  18.037 S4 1.2012 EXT 1.2072 pal4 0e+00/1e+00 r99P4   77.73 park  3.242 dwarf    25.2 G8 110 | - [3.14s]
+  III qd     c 0.75 alt       chi2  34.314 S4 1.2694 EXT 1.2534 pal4 0e+00/1e+00 r99P4   76.67 park  3.591 dwarf    25.2 G8 110 | - [3.08s]
+  III qd     c 1.00 canonical chi2  11.825 S4 1.2025 EXT 1.2069 pal4 0e+00/1e+00 r99P4   85.57 park  2.470 dwarf    25.2 G8 110 | - [2.56s]
+  III qd     c 1.00 alt       chi2  22.528 S4 1.2687 EXT 1.2511 pal4 0e+00/1e+00 r99P4   84.40 park  2.750 dwarf    25.2 G8 110 | - [2.48s]
+  III qd     c 1.50 canonical chi2   7.290 S4 1.1881 EXT 1.1900 pal4 0e+00/9e-01 r99P4   95.51 park  1.506 dwarf    25.2 G8 110 | - [2.56s]
+  III qd     c 1.50 alt       chi2  11.645 S4 1.2481 EXT 1.2308 pal4 0e+00/9e-01 r99P4   94.20 park  1.690 dwarf    25.2 G8 110 | - [2.87s]
+  III qd     c 2.00 canonical chi2   7.451 S4 1.1644 EXT 1.1673 pal4 0e+00/9e-01 r99P4  100.90 park  0.985 dwarf    25.2 G8 110 | - [3.31s]
+  III qd     c 2.00 alt       chi2   8.792 S4 1.2219 EXT 1.2033 pal4 0e+00/9e-01 r99P4  100.90 park  1.111 dwarf    25.2 G8 110 | - [3.23s]
+  III qd     c 3.00 canonical chi2  11.041 S4 1.1244 EXT 1.1236 pal4 0e+00/8e-01 r99P4  108.07 park  0.500 dwarf    25.2 G8 110 | - [3.14s]
+  III qd     c 3.00 alt       chi2  10.168 S4 1.1719 EXT 1.1509 pal4 0e+00/8e-01 r99P4  106.60 park  0.566 dwarf    25.2 G8 110 | - [2.86s]
+  III qd     c 4.00 canonical chi2  14.578 S4 1.0931 EXT 1.0933 pal4 0e+00/7e-01 r99P4  111.08 park  0.297 dwarf    25.2 G8 110 | - [3.13s]
+  III qd     c 4.00 alt       chi2  13.201 S4 1.1350 EXT 1.1153 pal4 0e+00/7e-01 r99P4  111.08 park  0.337 dwarf    25.2 G8 110 | - [3.06s]
+  III qd     c 6.00 canonical chi2  19.392 S4 1.0544 EXT 1.0550 pal4 0e+00/6e-01 r99P4  115.75 park  0.138 dwarf    25.2 G8 110 | - [3.02s]
+  III qd     c 6.00 alt       chi2  18.186 S4 1.0862 EXT 1.0691 pal4 0e+00/7e-01 r99P4  114.17 park  0.157 dwarf    25.2 G8 110 | - [3.02s]
+
+== STAGE 4: summary
+rows: 672
+  class I: 224 rows; P1 12; P2a 224; P2b 17; P3 0; P4 0; full pass 0
+  class II: 224 rows; P1 12; P2a 17; P2b 17; P3 170; P4 0; full pass 0
+  class III: 224 rows; P1 12; P2a 224; P2b 0; P3 22; P4 0; full pass 0
+
+peak RSS 3.45 GB, wall 1370.2 s; checks failed: none
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

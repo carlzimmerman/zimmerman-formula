@@ -1,0 +1,203 @@
+====================================================================================================
+QW5_TWO_LENGTH  the two-length requirement: one mechanism for the 6.978 kAU G2 band and the 21.7 pc G6 scale
+====================================================================================================
+lane QW5_TWO_LENGTH | qwen_4_push wave 2026-12-12 | criteria commit c6be1222b8
+kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+
+-- 1. THE FROZEN REQUIREMENT (record rows) ------------------------------------------------------------
+  [canonical] a0 = 9.36030e-11 m/s^2
+    G2 band gamma_v [1.1614, 1.1814]  -> gamma_v-1 [0.1614, 0.1814]
+    G6 floor L* >= 21.68 pc;  L* = 25 pc FITTED (not rejected)
+    binary scale ell_bin* = 6.978 kAU = 0.033830299 pc (SFA1 A1, one length both footings, AT THE EDGE)
+    required span ell_clu*/ell_bin* = 640.8457  (record rounded 21.7 pc / 6.978 kAU = 641.44)
+    SFA1 window [6.494, 6.978] kAU
+  [alt] a0 = 1.13120e-10 m/s^2
+    G2 band gamma_v [1.1917, 1.2267]  -> gamma_v-1 [0.1917, 0.2267]
+    G6 floor L* >= 22.85 pc;  L* = 25 pc FITTED (not rejected)
+    binary scale ell_bin* = 6.978 kAU = 0.033830299 pc (SFA1 A1, one length both footings, AT THE EDGE)
+    required span ell_clu*/ell_bin* = 675.4300  (record rounded 21.7 pc / 6.978 kAU = 641.44)
+    SFA1 window [6.978, 7.365] kAU
+  SFA1 windows' common length: [6.978, 6.978] kAU (the two windows touch at one grid point)
+  alternative G2-passer (MUT1, FITTED): 0.05832 pc = 12.0294 kAU; span vs floor 371.74/391.80
+
+-- 2. THE TWO ENVIRONMENTS (computed from the record's class inputs) ----------------------------------------
+  [canonical]
+    WB 0.5-2.5 Msun at 20 kAU: g_int [7.4145e-12, 3.7073e-11]; law boost 0.8775..2.6911; expansion rate 1.8775..3.6911
+    WB full class (2-30 kAU): g_int log10 [-11.482, -8.431]; law boost 0.0125..4.4226; g_int/g_ext [0.01734, 19.5119] (g_ext 1.9e-10)
+    P4 13.13-15.88 pc, 1.1028e4-4.154e4 Msun: g_int [6.0970e-12, 3.3594e-11]; law boost 0.9458..3.0438; expansion 1.9458..4.0438
+    P4 at r_h = 23 pc: g_int [2.9065e-12, 1.0948e-11] (printed beside, not the band)
+    P4 g_ext = x_e a0, x_e (0.0747, 0.1346) -> [6.992e-12, 1.260e-11]; g_int/g_ext [0.4839, 4.8045] (23 pc: [0.2307, 1.5657])
+    P4 density [4.451e-20, 2.966e-19] kg/m^3; WB density at 20 kAU (1.5 Msun) 2.659e-17 kg/m^3; WB/P4 90..597
+    ALT1 overlap: P4 g_int band inside WB: True; P4 g_ratio band inside WB: True
+  [alt]
+    WB 0.5-2.5 Msun at 20 kAU: g_int [7.4145e-12, 3.7073e-11]; law boost 1.0128..3.0319; expansion rate 2.0128..4.0319
+    WB full class (2-30 kAU): g_int log10 [-11.482, -8.431]; law boost 0.0151..4.9437; g_int/g_ext [0.01734, 19.5119] (g_ext 1.9e-10)
+    P4 13.13-15.88 pc, 1.1028e4-4.154e4 Msun: g_int [6.0970e-12, 3.3594e-11]; law boost 1.0898..3.4219; expansion 2.0898..4.4219
+    P4 at r_h = 23 pc: g_int [2.9065e-12, 1.0948e-11] (printed beside, not the band)
+    P4 g_ext = x_e a0, x_e (0.0678, 0.1178) -> [7.670e-12, 1.333e-11]; g_int/g_ext [0.4575, 4.3802] (23 pc: [0.2181, 1.4275])
+    P4 density [4.451e-20, 2.966e-19] kg/m^3; WB density at 20 kAU (1.5 Msun) 2.659e-17 kg/m^3; WB/P4 90..597
+    ALT1 overlap: P4 g_int band inside WB: True; P4 g_ratio band inside WB: True
+
+-- 3. THE FOUR CANDIDATES (parameters fixed by the record; no fitting) ----------------------------------
+
+  C1 W-law interpolation (r_M = sqrt(GM/a0))
+    fixed parameters: G; a0 per footing; WB mass band 0.5-2.5 Msun (ALT1/CW1); P4 mass band 1.1028e4-4.154e4 Msun (ALT1/CFG332)
+    [canonical] ell_bin r_M(1.5) = 9.7496 kAU; ell_clu r_M(P4) = 4.0529..7.8659 pc (char 6.6174); span 140.0 (band 66.4..288.2)
+          law boost at WB 20 kAU 0.8775..2.6911; at P4 0.9458..3.0438; bare-law S4 1.1470, bins chi2 48.8
+          T1 FAIL: bare law S4 1.1470 is 0.0144 below the 1.1614 floor; bins chi2 48.8 > 14.067 | T2 FAIL: r_M(P4) band [4.0529, 7.8659] pc below floor 21.68 pc (short by 2.76x) | T3 FAIL | T4 PASS (all fixed)
+    [alt] ell_bin r_M(1.5) = 8.8687 kAU; ell_clu r_M(P4) = 3.6867..7.1552 pc (char 6.0196); span 140.0 (band 66.4..288.2)
+          law boost at WB 20 kAU 1.0128..3.0319; at P4 1.0898..3.4219; bare-law S4 1.2070, bins chi2 84.5
+          T1 FAIL: bare law S4 1.2070 is inside 1.1917-1.2267, but bins chi2 84.5 > 14.067 (the graded member needs all three legs) | T2 FAIL: r_M(P4) band [3.6867, 7.1552] pc below floor 22.85 pc (short by 3.19x) | T3 FAIL | T4 PASS (all fixed)
+    VERDICT: EXCLUDED (T1, T2, T3)
+
+  C2 clock Q and its gradient (Q = sqrt(1/4+u^2)-1/2; length x_ta or Q/Q'=r/2)
+    fixed parameters: eta per footing (QW5_INNER_MATCH cells); x_ta per footing; MKV1 mu = 198/Mpc
+    [canonical] eta 1.812092; x_ta 1.026163 Mpc (1.026e+06 pc); Q/Q'=r/2: binary 0.016915 pc, cluster 10.8400 pc; grad span 640.8457
+          x_ta / ell_bin = 3.033e+07; x_ta / floor = 47332.3; 1/mu = 5050.505 pc: /floor 232.96, /ell_bin 1.493e+05
+          T1 FAIL: the gradient length at the binary scale is 0.016915 pc, 2.0000x below the 0.033830 pc window; x_ta is 1.026e+06 pc (3.033e+07 x the window) | T2 FAIL: the gradient length at the cluster scale is 10.840000 pc, 2.0000x below the 21.68 pc floor | T3 PASS only trivially (r/2 is proportional to the evaluation radius; ratio 640.845658) | T4 PASS (all fixed)
+    [alt] eta 1.648373; x_ta 1.026260 Mpc (1.026e+06 pc); Q/Q'=r/2: binary 0.016915 pc, cluster 11.4250 pc; grad span 675.4300
+          x_ta / ell_bin = 3.034e+07; x_ta / floor = 44912.9; 1/mu = 5050.505 pc: /floor 221.03, /ell_bin 1.493e+05
+          T1 FAIL: the gradient length at the binary scale is 0.016915 pc, 2.0000x below the 0.033830 pc window; x_ta is 1.026e+06 pc (3.034e+07 x the window) | T2 FAIL: the gradient length at the cluster scale is 11.425000 pc, 2.0000x below the 22.85 pc floor | T3 PASS only trivially (r/2 is proportional to the evaluation radius; ratio 675.430041) | T4 PASS (all fixed)
+    VERDICT: EXCLUDED (T1, T2)
+
+  C3 carrier profile over the 641x interval (single power law C = A u^p, p fixed)
+    fixed parameters: p = 3 (q2=0 inner member, QW5_INNER_MATCH c3 = 0.013997..0.018652); p = 2 (held cusp, QW5_CARRIER_DYN eta^2/2 u^2); x_ta per footing; u_m = 0.20 x_ta / u = 0.12 x_ta breaks
+    [canonical] interval u [3.2968e-08, 2.1127e-05] (ratio 640.8457); p=3 gradient length 0.011277 pc / 7.2267 pc; p=2 0.016915 / 10.8400
+          profile ratio 641^p: p=2 4.1068e+05, p=3 2.6318e+08; two-radius ratio 0.8^p: p=2 0.6400, p=3 0.5120
+          breaks: 0.12 x_ta = 123139.6 pc (5680x floor), 0.20 x_ta = 205232.7 pc (9466x floor)
+          T1 FAIL: a single power law has no length; its gradient length r/p is 0.01128 pc (p=3) / 0.01692 pc (p=2) at the binary end, 3.000x below the window | T2 FAIL: gradient length r/p = 7.2267 pc (p=3) / 10.8400 pc (p=2) at the cluster end, 3.00x below the floor | T3 PASS only trivially (r/p is proportional to the evaluation radius; ratio 640.845658) | T4 PASS (all fixed)
+    [alt] interval u [3.2965e-08, 2.2265e-05] (ratio 675.4300); p=3 gradient length 0.011277 pc / 7.6167 pc; p=2 0.016915 / 11.4250
+          profile ratio 641^p: p=2 4.5621e+05, p=3 3.0814e+08; two-radius ratio 0.8^p: p=2 0.6400, p=3 0.5120
+          breaks: 0.12 x_ta = 123151.1 pc (5390x floor), 0.20 x_ta = 205251.9 pc (8983x floor)
+          T1 FAIL: a single power law has no length; its gradient length r/p is 0.01128 pc (p=3) / 0.01692 pc (p=2) at the binary end, 3.000x below the window | T2 FAIL: gradient length r/p = 7.6167 pc (p=3) / 11.4250 pc (p=2) at the cluster end, 3.00x below the floor | T3 PASS only trivially (r/p is proportional to the evaluation radius; ratio 675.430041) | T4 PASS (all fixed)
+    VERDICT: NO-GO (single-power-law class: scale-free, at most one switch)
+
+  C4 external-field effect (r_e = sqrt(GM/g_ext); EFE key y = g_int/g_ext)
+    fixed parameters: g_ext(WB) = 1.9e-10 (ALT1/CQ1) and 1.778e-10 (G1); g_ext(P4) = x_e a0, x_e D10 band; WB/P4 mass bands; FXG2 C2 RE shapes as graded members
+    [canonical] r_e(WB, 1.9e-10) = 6.84313 kAU (0.033176 pc); r_e(WB, 1.778e-10) = 7.07401 kAU; in SFA1 win: primary True, G1 False
+          r_e(P4) = 11.0469..28.7799 pc; span 333.0..867.5 (required 640.85); floor 21.68
+          T1 FAIL: the graded RE members read S4 above the band (see FXG2 rows) | T2 NOT A SINGLE-BRANCH PASS: the graded RE members' G6 PASS is carried by their form-B lo branch (25 pc), not by r_e(P4); the r_e(P4) band [11.0469, 28.7799] pc straddles the 21.68 pc floor | T3 PASS over part of the band: span range [333.0, 867.5] vs required 640.85 | T4 PASS (all fixed)
+    [alt] r_e(WB, 1.9e-10) = 6.84313 kAU (0.033176 pc); r_e(WB, 1.778e-10) = 7.07401 kAU; in SFA1 win: primary False, G1 True
+          r_e(P4) = 10.7416..27.4796 pc; span 323.8..828.3 (required 675.43); floor 22.85
+          T1 FAIL: the graded RE members read S4 above the band (see FXG2 rows) | T2 NOT A SINGLE-BRANCH PASS: the graded RE members' G6 PASS is carried by their form-B lo branch (25 pc), not by r_e(P4); the r_e(P4) band [10.7416, 27.4796] pc straddles the 22.85 pc floor | T3 PASS over part of the band: span range [323.8, 828.3] vs required 675.43 | T4 PASS (all fixed)
+    VERDICT: EXCLUDED (T1: S4 above band; G1 fails for step/gk; G8 broken for all twelve). T2 is not a single-branch pass (the graded G6 pass is the 25 pc lo branch); T3 partial.
+
+  FXG2 C2 N-RE-* graded rows (the external-field-radius family):
+    N-RE-step  canonical S4 1.2694 EXT 1.2734 G1 1.93 x Park; G6 Pal4 max S 0.0; G8 BREAKS
+    N-RE-gk    canonical S4 1.2231 EXT 1.2267 G1 1.91 x Park; G6 Pal4 max S 0.0; G8 BREAKS
+    N-RE-din   canonical S4 1.1969 EXT 1.2009 G1 2.47 x Park; G6 Pal4 max S 0.0; G8 BREAKS
+    N-RE-step  alt       S4 1.3362 EXT 1.3241 G1 2.31 x Park; G6 Pal4 max S 0.0; G8 BREAKS
+    N-RE-gk    alt       S4 1.2894 EXT 1.2731 G1 2.16 x Park; G6 Pal4 max S 0.0; G8 BREAKS
+    N-RE-din   alt       S4 1.2606 EXT 1.2439 G1 2.74 x Park; G6 Pal4 max S 0.0; G8 BREAKS
+
+-- 4. THE TWO-LENGTH CONTROL (MUT1best, never a pass) ----------------------------------------------
+  hi gk 0.05832 pc = 12.0294 kAU for g_e >= 1e-10 (FITTED); lo step 25.0 pc (FITTED)
+  S4 1.1719, EXT 1.1739, bins chi2 10.111, G1 0.4248 x Park; G6 PASS (Pal4 max S 0); G8 BREAKS
+  span hi->lo 428.67; span floor/hi 371.74; 0 of 100 regraded beating members survives +-10% of the hi length (MUT1 RESULT)
+  WORD: CONTROL: a two-length TEMPLATE, never a pass (two fitted lengths; G8 broken; 0/100 robust)
+
+-- 5. THE SINGLE-POWER-LAW LEMMA ------------------------------------------------------------
+  r2/r1 = 640.8457 (= the required span)
+  p=1: rC'/C = 1 at r1 and at r2; C(r2)/C(r1) = 6.408457e+02; C(0.8x)/C(x) = 0.800000 at both radii; crossings of C=Theta: 1
+  p=2: rC'/C = 2 at r1 and at r2; C(r2)/C(r1) = 4.106832e+05; C(0.8x)/C(x) = 0.640000 at both radii; crossings of C=Theta: 1
+  p=3: rC'/C = 3 at r1 and at r2; C(r2)/C(r1) = 2.631845e+08; C(0.8x)/C(x) = 0.512000 at both radii; crossings of C=Theta: 1
+  the record's C4 two-radius window 0.950490-0.952029 -> p_eff 0.2203..0.2276 (a single power law would give one p at every x)
+  STATEMENT: C(r)=A r^p is scale-free: every dimensionless combination is r-independent; a monotone screen of it crosses a fixed threshold at most once; the required N-L-N-L sequence needs three switches and the two-scale pair needs two; hence the single-power-law class has no two-scale member and the 641x cannot be spanned as two scales
+  SCOPE: single-power-law carrier profiles with a monotone screen of the profile; NOT a statement about profiles with breaks, and NOT a statement about the law itself
+
+-- 6. WITNESSES (numbers, both scales) --------------------------------------------------------
+  W1  the law's own transition (r_M)
+      {"alt": {"rm_1Msun_kAU": 7.24129781185644, "rm_1p5_kAU": 8.86874235729031, "rm_P4_band_pc": [3.686715752222359, 7.155245215484101]}, "canonical": {"rm_1Msun_kAU": 7.960516065170751, "rm_1p5_kAU": 9.749601224448229, "rm_P4_band_pc": [4.05288
+      source: computed from G, Msun, a0; r_M(1 Msun) matches FXG2 K2 7.9605/7.2413 kAU
+  W2  the record's q2=0 inner profile is one power law over the interval
+      {"alt": {"break_020_over_clu": 8982.578266924698, "c3_range": [0.013996584943789483, 0.01466869246094883], "u1": 3.296466094522697e-08, "u2": 2.226532227795134e-05, "u_ratio": 675.430040519655}, "canonical": {"break_020_over_clu": 9466.4519
+      source: QW5_INNER_MATCH cells; QW5_CARRIER_DYN E-series
+  W3  the EFE radius supplies both scales
+      {"alt": {"bin_kAU": 6.843132298312502, "clu_band_pc": [10.74155135988354, 27.47955370068108], "span": [323.77044801340094, 828.2851438113205]}, "canonical": {"bin_kAU": 6.843132298312502, "clu_band_pc": [11.046938563685927, 28.7798837358640
+      source: computed from ALT1/D10 inputs; graded members FXG2
+  W4  the two-length control (MUT1best)
+      {"EXT": 1.1739, "S4": 1.1719, "chi2": 10.111, "hi_kAU": 12.029363500330659, "hi_pc": 0.05832, "lo_pc": 25.0, "span_floor_hi": 371.74211248285326}
+      source: MUT1 RESULT
+  W5  the single-power-law class has no two-scale member
+      {"crossings": 1, "profile_ratio_p3": 263184517.85059512, "ratio": 640.8456577009241, "required_crossings": 2}
+      source: lemma, computed
+  W6  the ARA7 grammar's own ceiling (independent reaudit of the 3,712 committed draws)
+      {"ceiling_row": "simple | QUMOND | L0 2 r_M M^0.45 | clock off", "computed": 312, "g2_first_fail": 550, "in_band": 0, "max_alt": 1.1192, "max_can": 1.0839, "max_minus_floor_alt": 0.07250000000000001, "max_minus_floor_can": 0.077499999999999
+      source: closure_2026_12_03/ARA7_mutation_search_two_readings/engine/ara7_draws.csv (read-only reaudit)
+
+-- 7. CHECKS --------------------------------------------------------------------------------
+  K01 a0 canonical                             PASS  9.3603e-11
+  K02 a0 alt                                   PASS  1.1312e-10
+  K03 no pooled a0                             PASS  'absent'
+  K04 G                                        PASS  6.6743e-11
+  K05 Msun                                     PASS  1.98892e+30
+  K06 AU                                       PASS  149597870700.0
+  K07 PC                                       PASS  3.085677581491367e+16
+  K08 band canonical                           PASS  [1.1614, 1.1814]
+  K09 band alt                                 PASS  [1.1917, 1.2267]
+  K10 gamma_v-1 canonical                      PASS  [0.1614, 0.1814]
+  K11 gamma_v-1 alt                            PASS  [0.19169999999999998, 0.2266999999999999]
+  K12 G6 floor canonical                       PASS  21.68
+  K13 G6 floor alt                             PASS  22.85
+  K14 L* fitted                                PASS  25.0
+  K15 ell_bin 6.978 kAU / 0.033830 pc          PASS  6.978000 kAU / 0.033830299 pc
+  K16 span canonical 640.85                    PASS  640.845658
+  K17 span alt 675.43                          PASS  675.430041
+  K18 SFA1 windows                             PASS  {'canonical': [6.494, 6.978], 'alt': [6.978, 7.365]}
+  K19 MUT1 hi length                           PASS  0.058320 pc / 12.02936 kAU
+  K20 MUT1 lo length                           PASS  25.0
+  K21 MUT1 graded numbers                      PASS  S4 1.1719 EXT 1.1739 chi2 10.111
+  K22 MUT1 is fitted, not derived              PASS  derived=False fitted=True
+  K23 bare law S4                              PASS  {'canonical': 1.147, 'alt': 1.207}
+  K24 bare law bins                            PASS  {'canonical': 48.8, 'alt': 84.5}
+  K25 FXG2 RE S4 canonical above band          PASS  min 1.1969 vs top 1.1814
+  K26 FXG2 RE S4 alt above band                PASS  min 1.2606 vs top 1.2267
+  K27 FXG2 RE G1 fails for step/gk (can)       PASS  min 1.91 x Park
+  K28 FXG2 RE G6 max S = 0                     PASS  0.0
+  K29 FXG2 RE G8 broken (all twelve)           PASS  all twelve BREAK G8 (MUT1 health rule; FXG2 D1)
+  K30 WB g_int band matches ALT1               PASS  log10 [-11.482, -8.431]
+  K31 P4 g_int band matches ALT1               PASS  log10 [-11.215, -10.474]
+  K32 P4 g_int band inside WB (exact overlap)  PASS  (6.097021259980663e-12, 3.3593788848176867e-11)
+  K33 P4 g_ratio band inside WB                PASS  [0.4839, 4.8045] vs WB [0.0173, 19.5119]
+  K34 r_M(1 Msun) = FXG2 K2                    PASS  7.9605 / 7.2413 kAU
+  K35 r_M(1.5)                                 PASS  9.74960 kAU
+  K36 r_M(P4) band below floor                 PASS  can [4.0529, 7.8659] pc
+  K37 C1 span below 640.85                     PASS  max 288.2
+  K38 r_e(WB) 6.8431 kAU                       PASS  6.84313 kAU
+  K39 r_e(WB, 1.778e-10) 7.0740 kAU            PASS  7.07401 kAU
+  K40 r_e(P4) band 10.75-28.78 pc              PASS  [11.0469, 28.7799] pc
+  K41 r_e straddles the sole common length     PASS  can primary=True g1=False; alt primary=False g1=True
+  K42 eta cells                                PASS  can 1.812092 alt 1.648373
+  K43 x_ta physical 1.02616 Mpc                PASS  1.026163 Mpc
+  K44 c3 range                                 PASS  0.01399658..0.01865150
+  K45 two-radius window and p_eff              PASS  p_eff 0.2203..0.2276
+  K46 x_ta over floor                          PASS  47332.3
+  K47 1/mu over floor 232.96                   PASS  232.9569
+  K48 rC'/C = p at both radii                  PASS  p in {1,2,3}
+  K49 profile ratio 640.85^p                   PASS  {1: '640.8', 2: '4.107e+05', 3: '2.632e+08'}
+  K50 two-radius ratio x-independent           PASS  {'1': 0.8, '2': 0.6400000000000001, '3': 0.5120000000000001}
+  K51 at most one crossing                     PASS  max 1
+  K52 single power law is NOT two-scale        PASS  False
+  K53 break sits above the cluster scale       PASS  9466x
+  K54 C1 EXCLUDED                              PASS  EXCLUDED (T1, T2, T3)
+  K55 C2 EXCLUDED                              PASS  EXCLUDED (T1, T2)
+  K56 C3 NO-GO                                 PASS  NO-GO (single-power-law class: scale-free, at most one switch)
+  K57 C4 EXCLUDED on T1                        PASS  EXCLUDED (T1: S4 above band; G1 fails for step/gk; G8 broken for all twelve). T2 is not a single-branch pass (the graded G6 pass is the 25 pc lo branch); T3 partial.
+  K58 main word NO-GO (scoped)                 PASS  NO-GO (scoped)
+  K59 open step names a fixed-length healthy shape PASS  a G8-healthy (not SFR1-unstable) switch shape whose two leng
+  K60 termination line                         PASS  qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+  K63 ARA7 draws 3,712                         PASS  rows=3712
+  K64 ARA7 G2 first-fails 550 (312 computed + 238 quoted) PASS  550 = 312 + 238
+  K65 ARA7 ceiling 1.0839/1.1192, 0 in band    PASS  max 1.0839/1.1192; in-band 0
+checks: 63/63 PASS
+
+-- 8. WORDS ----------------------------------------------------------------------------------
+  MAIN: NO-GO (scoped)
+  SCOPE: the four named record-fixed families C1-C4 and the single-power-law carrier class; a NEW mechanism outside them is OPEN, not excluded
+  BESIDE: CONTROL: MUT1best's two-length template passes G2/G6 only at two FITTED lengths (0.05832 pc, 25 pc), 0/100 robust under +-10%, and breaks G8. FITTED: L* = 25 pc and SFA1's ell = 6.978 kAU (post hoc, at the edge).
+  OPEN (exact missing ingredient): a G8-healthy (not SFR1-unstable) switch shape whose two lengths are both fixed by the record: the EFE radius r_e gives 6.8431 kAU at the WB and 11.05-28.78 pc at Pal 4 (span 324-868x), but every graded RE shape reads S4 above the G2 band; the only in-band shape (SFA1 Gaussian) is UNSTABLE and its one common length is 6.978 kAU with r_e = 6.8431/7.0740 kAU straddling it, footing by footing
+
+seconds 0.028
+
+results: QW5_TWO_LENGTH_results.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

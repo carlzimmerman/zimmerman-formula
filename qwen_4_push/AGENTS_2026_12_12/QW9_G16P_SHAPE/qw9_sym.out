@@ -1,0 +1,49 @@
+============================================================================================================
+U1 · R1's operator: positive low-pass, mass-preserving kernel, unique solution
+============================================================================================================
+  (a) int_R3 mu^2 e^(-mu r)/(4 pi r) d^3r = 1
+  U1a kernel normalisation = 1                                 residual = 1                              PASS
+  (b) gain k->0 = 1 ; k->oo = 0
+  U1b gain at k=0 equals 1                                     residual = 1                              PASS
+  U1b gain at k=oo equals 0                                    residual = 0                              PASS
+  U1b gain strictly decreasing (dgain/dk != 0)                 value = -2*k*mu**2/(k**2 + mu**2)**2      PASS
+  (c) u^T (mu^2 V - A) u = mass term + interior-face terms + Dirichlet-face terms: h**3*mu**2*u0**2/2 + h**3*mu**2*u1**2/2 + 3*h**3*mu**2*u2**2/2 + 3*h**...
+  U1c sum-of-squares identity (SPD)                            residual = 0                              PASS
+      every coefficient (mu^2 V, AR/dRf, AZ/dzf, bR, bZ) is positive; hence q > 0 for every nonzero u.
+
+============================================================================================================
+U2 · an s-only density gives q_rho = 1 identically
+============================================================================================================
+  U2 s at (0, R_sun) equals s at (R_sun, 0)                    residual = 0                              PASS
+  U2 ratio rho_s(s1)/rho_s(s2) - 1 = 0                         residual = 0                              PASS
+
+============================================================================================================
+U3 · LC <=> mu = x/(1+x); LQ <=> mu = (sqrt(1+4x^2)-1)/(2x); the completions differ
+============================================================================================================
+  U3a LC: g^2/(a0+g) - g_N = 0 (g = a0 x, g_N = a0 x^2/(1+x))  residual = 0                              PASS
+  U3b LQ: g^2 - g_N^2 - a0 g_N = 0 (g = a0 x, g_N = a0 (sqrt(1+4x^2)-1)/2) residual = 0                              PASS
+  U3c LC-mu - LQ-mu is not identically zero                    value = (x**2 - (x + 1)*(sqrt(4*x**2 + 1) - 1)/2)/(x*(x + 1)) PASS
+       value at x = 1: -0.118034 ; x = 0.1: -0.008110 ; x = 10: -0.042158 ; x -> 0: 0.000000
+       sign scan x = 10^-3..10^3 (3000 points): min = -1.215837e-01, max = -9.980009e-07
+
+============================================================================================================
+U4 · the law form changes the round shape: M_c^LC - M_c^LQ = M_b (nu_LC - nu_LQ)
+============================================================================================================
+  nu_LC - nu_LQ = (sqrt(gN) - 2*sqrt(a0 + gN) + sqrt(4*a0 + gN))/(2*sqrt(gN))
+    gN/a0 = 1/10 -> difference = 0.384937
+    gN/a0 = 1    -> difference = 0.203820
+    gN/a0 = 10   -> difference = 0.042799
+  U4 nu_LC - nu_LQ is not identically zero                     value = (sqrt(gN) - 2*sqrt(a0 + gN) + sqrt(4*a0 + gN))/(2*sqrt(gN)) PASS
+  M_c^LC(s) - M_c^LQ(s) = M_b(s) * (nu_LC - nu_LQ) at every s, so the unique round shape
+  is not fixed until the law form is chosen.
+
+============================================================================================================
+X1 · QW7D's printed AQUAL-vs-LQ residual x^3/(1+x)^2, re-derived
+============================================================================================================
+  x = g/a0 convention: residual = x**3/(x + 1)**2 -> matches the printed x^3/(1+x)^2
+  X1 QW7D's printed residual reproduced (x = g/a0)             residual = 0                              PASS
+  y = g_N/a0 convention: residual = -(-y**(3/2)*sqrt(y + 4) + y**2)/2  (different expression, same nonvanishing)
+  The printed form is correct in its own convention; no erratum, no departure.
+
+SUMMARY: 12 / 12 checks PASS
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

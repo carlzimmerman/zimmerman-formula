@@ -1,0 +1,358 @@
+{
+ "lane": "QW5_MOVING_BRIDGE",
+ "wave": "qwen_4_push wave 2026-12-12",
+ "frozen_criteria_commit": "314a6dc89e",
+ "words": {
+  "bridge": "BRIDGE INDEPENDENTLY VERIFIED",
+  "premises": "PREMISES = NAMED OBLIGATIONS (exact)",
+  "scope_note": "the H1-H6 -> Unheld.snapshot -> f >= 99/100 direction is astra_63_push/Bridge.lean (a1c1173e52), independently audited here and NOT reproved; this lane adds the reverse direction (solution -> premises) and the exact list of what cannot be derived"
+ },
+ "audit_bridge_lean": {
+  "verdict": "OK",
+  "unheld_exit": 0,
+  "bridge_exit": 0,
+  "bridge_warnings": 0,
+  "axiom_summary": "AUDIT Astra63.Bridge: theorems 3, non-standard 0",
+  "twins": 2,
+  "control": "True",
+  "anchors_unchanged": "True",
+  "peak_rss": 2444361728,
+  "axioms": {
+   "Astra63.Bridge.fromRadial": "[propext, Classical.choice, Quot.sound]",
+   "Astra63.Bridge.frozen": "[propext, Classical.choice, Quot.sound]",
+   "Astra63.Bridge.spherical": "[propext, Classical.choice, Quot.sound]"
+  },
+  "twin_rows": [
+   "twin Sign exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_MOVING_BRIDGE/twins/QW5_BRIDGE_TWIN_Sign.lean:67:4: error: ring failed, ring expressions not equal",
+   "twin Planar exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_MOVING_BRIDGE/twins/QW5_BRIDGE_TWIN_Planar.lean:67:4: error: ring failed, ring expressions not equal",
+   "control QW5_Control_Bridge (byte copy of Bridge.lean, sha256 f968baefc88a46d83582c7edc3faff0b23994f86de1f40669f23b2bb5b7374dc) exit 0 -> COMPILES AS REQUIRED"
+  ],
+  "examples_files_exit": "0",
+  "record_script": "exit 0; 16/16 14/16 14/16 15/16 13/16"
+ },
+ "covariant_recheck": {
+  "source_sha256": "df31d49d023ba40a69f4107293939cebf93baa6b7250c3eff9cdfe6969a71a30",
+  "modes": {
+   "control": {
+    "checks_passed": 16,
+    "expected": 16,
+    "match": true,
+    "failed_checks": [],
+    "expected_exit": 0,
+    "verdict_line": [
+     "QW4 TASK1 SYMBOLIC PASS"
+    ]
+   },
+   "sign": {
+    "checks_passed": 14,
+    "expected": 14,
+    "match": true,
+    "failed_checks": [
+     "B2"
+    ],
+    "expected_exit": 1,
+    "verdict_line": [
+     "QW4 TASK1 SYMBOLIC RUN: FAILED (a mutation fired, or a claim broke)"
+    ]
+   },
+   "2over": {
+    "checks_passed": 14,
+    "expected": 14,
+    "match": true,
+    "failed_checks": [
+     "B2"
+    ],
+    "expected_exit": 1,
+    "verdict_line": [
+     "QW4 TASK1 SYMBOLIC RUN: FAILED (a mutation fired, or a claim broke)"
+    ]
+   },
+   "flux": {
+    "checks_passed": 15,
+    "expected": 15,
+    "match": true,
+    "failed_checks": [
+     "B8d"
+    ],
+    "expected_exit": 1,
+    "verdict_line": [
+     "QW4 TASK1 SYMBOLIC RUN: FAILED (a mutation fired, or a claim broke)"
+    ]
+   },
+   "measure": {
+    "checks_passed": 13,
+    "expected": 13,
+    "match": true,
+    "failed_checks": [
+     "B2"
+    ],
+    "expected_exit": 1,
+    "verdict_line": [
+     "QW4 TASK1 SYMBOLIC RUN: FAILED (a mutation fired, or a claim broke)"
+    ]
+   }
+  },
+  "all_match": true
+ },
+ "premises": {
+  "word": "PREMISES = NAMED OBLIGATIONS (exact)",
+  "named_obligation": "the moving P-elimination: the first-order signed law p(s) x^2 (1-s)^2 = Q(s) - C(s) (physical local-radius normalization) and the signed force law rho'(t) = (mu^2 R a0 / K) (p(t)/(1-|p(t)|)) (= the rho-lock B3 composed with S_r = a0 p/(1-|p|)); QW4_MOVING_ACTION B5: EL_P is third order, so this identification is OPEN",
+  "lean_signatures": [
+   "hsigned : \u2200 s \u2208 I, p s * x ^ 2 * (1 - s) ^ 2 = Q s - C s",
+   "hforce : \u2200 t \u2208 I, rho' t = (mu ^ 2 * R * a0 / K) * (p t / (1 - |p t|))"
+  ],
+  "rows": [
+   {
+    "premise": "H1 smoothness (Q_hat, C_hat, p C^2 on I)",
+    "tag": "CLASS-REGULARITY",
+    "why": "no field equation supplies smoothness; the moving sector scope is \"smooth interior fields with one-sided limits at the edges\" (astra_63_push/THEORY.md Scope)",
+    "lean": "hypothesis h2C of QW5.solution_to_infall"
+   },
+   {
+    "premise": "H2a signed law, physical form p x^2 u^2 = Q - C",
+    "tag": "NAMED-OBLIGATION",
+    "why": "the EL_P identification (QW4_MOVING_ACTION REPORT section 7 item 2; B5 third order)",
+    "lean": "hypothesis hsigned of QW5.solution_to_infall"
+   },
+   {
+    "premise": "H2a signed law, frozen literal form p x^2 = Q - C",
+    "tag": "NAMED-OBLIGATION (edge instance only)",
+    "why": "equals the physical form at u = 1 (QW5.h2_edge); both in the interior away from s = 0 force p = 0 (QW5.h2_exclusive)",
+    "lean": "QW5.h2_edge, QW5.h2_exclusive"
+   },
+   {
+    "premise": "H2b |p| < 1",
+    "tag": "FREE-DATA (admissibility / subcap)",
+    "why": "a restriction on the solution class, not a consequence of the equations",
+    "lean": "hypothesis hcap of QW5.solution_to_infall"
+   },
+   {
+    "premise": "H3 radial equation C'' + 2C'/u = -b^2 (Q - C)/(1 - |p|)",
+    "tag": "DERIVED-SLICE (modulo the named P-elimination)",
+    "why": "from T1 (physical signed law), T2 (force law + rho-lock B3), T3 (charge definition C_r = 4 pi r^2 rho/M), T4 (K = 4 pi G, b = muR, x^2 = R^2 a0/(G M)); T1 and T2 are the named obligation",
+    "lean": "QW5.h3_sform (+ QW5.hasDerivAt_chargeRate), consumed by QW5.solution_to_infall"
+   },
+   {
+    "premise": "H4a q <= Q_hat on I",
+    "tag": "FREE-DATA (definition of q as a lower bound)",
+    "why": "\"Let q be any lower bound on Q in this interval\" (THEORY.md)",
+    "lean": "hypothesis hq of QW5.solution_to_infall"
+   },
+   {
+    "premise": "H4b C_hat nonincreasing / C_r >= 0",
+    "tag": "DERIVED-SLICE (from rho >= 0 + the charge definition)",
+    "why": "QW5.antitone_of_density; the density nonnegativity itself is FREE-DATA",
+    "lean": "QW5.antitone_of_density (+ hypothesis hdens)"
+   },
+   {
+    "premise": "H4c C_hat(1/25) >= 0",
+    "tag": "FREE-DATA (inner-face carrier nonnegativity)",
+    "why": "\"Suppose C >= 0 at the inner face\" (THEORY.md Comparison)",
+    "lean": "hypothesis hinner of QW5.solution_to_infall"
+   },
+   {
+    "premise": "H5a Q_hat(0) = T - 1",
+    "tag": "FREE-DATA (definition T = 1 + Q(R))",
+    "why": "a convention fixing T",
+    "lean": "hypothesis hQ0 of QW5.solution_to_infall"
+   },
+   {
+    "premise": "H5b numeric bounds 200 <= b, 112 <= x, 119 <= T, q <= 120, T-1-q <= 104/100",
+    "tag": "FREE-DATA (grid data)",
+    "why": "external grid values; reproduced by astra_63_push/unheld.py (qw5_unheld_replay.out) and certified in exact rational arithmetic by QW4_MOVING_ACTION qw4_enclose.py (158/158, not refitted here)",
+    "lean": "hypotheses hb200 hx112 hT119 hq120 hgap of QW5.solution_to_infall"
+   },
+   {
+    "premise": "H6 f-definition (1-f) T (1-|p(0)|) = Q_hat(0) - (q - z(0))",
+    "tag": "FREE-DATA (definition of the inward acceleration fraction f)",
+    "why": "a definition; equivalent to p(0) x^2 by h2_edge",
+    "lean": "hypothesis h6 of QW5.solution_to_infall"
+   }
+  ],
+  "tag_counts": {
+   "CLASS-REGULARITY": 1,
+   "NAMED-OBLIGATION": 2,
+   "FREE-DATA": 6,
+   "DERIVED-SLICE": 2
+  },
+  "derived_lean": [
+   "QW5.h3_sform",
+   "QW5.antitone_of_density",
+   "QW5.h2_edge",
+   "QW5.h2_exclusive"
+  ],
+  "composed": {
+   "name": "QW5.solution_to_infall",
+   "conclusion": "99/100 <= f",
+   "consumes": "Astra63.Bridge.spherical (astra_63_push/Bridge.lean, a1c1173e52), not reproved",
+   "witness": "QW5.witness_solution_to_infall (constant model): nonzero, but p == 0 and rho == 0; the NONZERO-polarization model is the bridge_examples spherical family, certified in exact rational arithmetic (qw5_bridge_exact.out), not in Lean"
+  }
+ },
+ "numbers": {
+  "bridge_examples_exact": [
+   "p = 1/501760001 = 1.9929846899055632e-09",
+   "frozen: T = 119920665327/1003520002 = 119.500024999999951 ; f = 2398412804779999/2398413306540000 = 0.99999979079502288 ; T-1-q = 501785089/1003520002 = 0.500024999999950 ; cross residual at u=24/25 = 614656/313600000625 ; f - 99/100 = 23983631305399/2398413306540000 = 1.000e-02",
+   "spherical: T = 240343090655/2007040004 = 119.750024999999951 ; f = 2403430404789999/2403430906550000 = 0.9999997912317764 ; T-1-q = 1505330179/2007040004 = 0.750024999999950 ; cross residual at u=24/25 = -614656/313600000625 ; f - 99/100 = 24033807305499/2403430906550000 = 1.000e-02"
+  ],
+  "certificate_consumption": [
+   {
+    "item": "enclosed clock charge Q_hat with Q(0) = T - 1 and q <= Q on I",
+    "supplied": true,
+    "by": "H4a + H5a (free data) -> QW5.solution_to_infall"
+   },
+   {
+    "item": "the clock-charge EVOLUTION law dQ/dt = 4 pi R^2 N (Rdot - v)/M",
+    "supplied": false,
+    "by": "not consumed by Unheld.snapshot / Bridge.spherical (fixed-time statement); it lives in CHAIN step 3 / G0b (QW4 B8, zero-centre-current), outside this certificate; nothing claimed here"
+   },
+   {
+    "item": "T(R) >= 119",
+    "supplied": true,
+    "by": "H5b grid data: 119.97225 canonical / 120.00570 alt (unheld.py replay)"
+   },
+   {
+    "item": "T - 1 - q <= 1.04",
+    "supplied": true,
+    "by": "H5b: 0.01728 / 0.00725 / 0.02785 canonical, 0.00131 / -0.00596 / 0.00844 alt"
+   },
+   {
+    "item": "x(R) >= 112",
+    "supplied": true,
+    "by": "H5b: 112.124741687 canonical / 123.272717361 alt (QW4 exact certificate)"
+   },
+   {
+    "item": "q <= 120",
+    "supplied": true,
+    "by": "H5b: 118.94440 ... 119.01166 (unheld.py replay)"
+   },
+   {
+    "item": "b = mu R >= 200",
+    "supplied": true,
+    "by": "H5b: 203.178876 canonical / 203.197918 alt (QW4 exact certificate)"
+   },
+   {
+    "item": "z'' >= (b^2 + 2/u^2) z  [Unheld.radial cleared form]",
+    "supplied": true,
+    "by": "QW5.h3_sform in the physical normalization with rho >= 0 and the branch C(0) < q; equivalently from H3 at J = 0. With a retained inner flux J > 0 the derivation does NOT supply it (twin T3) -- the direction needs J <= 0"
+   },
+   {
+    "item": "z'(0) >= z(0) > 0",
+    "supplied": "conditional",
+    "by": "z'(0) >= z(0) follows from C_r >= 0 (H4b) at s = 0; z(0) = q - C(0) > 0 only on the shortfall branch C(0) < q -- Unheld.retention handles the other branch without z"
+   }
+  ],
+  "unheld_replay": [
+   {
+    "variant": "c",
+    "footing": "canonical",
+    "R_Mpc": 1.02616,
+    "b_198R": 203.179,
+    "T_0.96R": 118.95497,
+    "T_R": 119.97225,
+    "lower_f": 0.990915,
+    "T_minus_1_minus_q": 0.01728
+   },
+   {
+    "variant": "m",
+    "footing": "canonical",
+    "R_Mpc": 1.02616,
+    "b_198R": 203.179,
+    "T_0.96R": 118.965,
+    "T_R": 119.97225,
+    "lower_f": 0.990998,
+    "T_minus_1_minus_q": 0.00725
+   },
+   {
+    "variant": "p",
+    "footing": "canonical",
+    "R_Mpc": 1.02616,
+    "b_198R": 203.179,
+    "T_0.96R": 118.9444,
+    "T_R": 119.97225,
+    "lower_f": 0.990827,
+    "T_minus_1_minus_q": 0.02785
+   },
+   {
+    "variant": "c",
+    "footing": "alt",
+    "R_Mpc": 1.02625,
+    "b_198R": 203.198,
+    "T_0.96R": 119.00439,
+    "T_R": 120.0057,
+    "lower_f": 0.991051,
+    "T_minus_1_minus_q": 0.00131
+   },
+   {
+    "variant": "m",
+    "footing": "alt",
+    "R_Mpc": 1.02625,
+    "b_198R": 203.198,
+    "T_0.96R": 119.01166,
+    "T_R": 120.0057,
+    "lower_f": 0.991111,
+    "T_minus_1_minus_q": -0.00596
+   },
+   {
+    "variant": "p",
+    "footing": "alt",
+    "R_Mpc": 1.02625,
+    "b_198R": 203.198,
+    "T_0.96R": 118.99726,
+    "T_R": 120.0057,
+    "lower_f": 0.990991,
+    "T_minus_1_minus_q": 0.00844
+   }
+  ],
+  "unheld_all_bounds_hold": true
+ },
+ "footings": {
+  "canonical a0 m/s^2": 9.3603e-11,
+  "alt a0 m/s^2": 1.1312e-10
+ },
+ "lane_build": {
+  "verdict": "QW5 BUILD OK",
+  "peak_rss": 2756804608,
+  "modules": [
+   "Unheld exit 0 8s errors 0 warnings 0 sorry-warnings 0 source astra_63_push/Unheld.lean",
+   "Bridge exit 0 3s errors 0 warnings 0 sorry-warnings 0 source astra_63_push/Bridge.lean",
+   "QW5_Premises exit 0 2s errors 0 warnings 0 sorry-warnings 0 source qwen_4_push/AGENTS_2026_12_12/QW5_MOVING_BRIDGE/QW5_Premises.lean"
+  ],
+  "twins_note": [
+   "# twins failing as required: 5/5"
+  ],
+  "source_scan": "0",
+  "axiom_summaries": [
+   "AUDIT QW5: theorems 8, non-standard 0",
+   "AUDIT Astra63.Bridge: theorems 3, non-standard 0",
+   "AUDIT Astra63.Unheld: theorems 5, non-standard 0"
+  ]
+ },
+ "capture_sha256": {
+  "DEPARTURES.md": "535b0ab1760d537ce056b568c9ebd4e5833dc1aa8fe9b7f6e8b5d654a05804d9",
+  "FROZEN_CRITERIA.md": "94ee7004ba93699e420febc055e0a88077dc6450cdb565910960f2a6a82d8466",
+  "QW5_Premises.lean": "258010d2821ef87fa301a999444dfa98744bc78cee35295e5e336a1e625fb505",
+  "REPORT.md": "b6d0602bab3d880b374b84e55ddf587c34b9bd4adeec58365acb11feefbbc61b",
+  "SOURCES.md": "7afd70f5ce7e05f86c968eac0ab3f423528563ad646d82be84611f875f665891",
+  "qw5_anchors.out": "6049629e450dc6197a8a85d5fdbf53fee1dccf9a777cbbe2a9784010e5681efb",
+  "qw5_audit_bridge.out": "57eb555bc71daf95843d99809a49d0f97e84562344a40a5e8a41f531b2dfaaa1",
+  "qw5_audit_bridge.py": "c732ae3904700ca0fc1d99fd21afedb0660ef476c6352589f66ea3c35d1b11d7",
+  "qw5_axioms.out": "b878045af5a25a03ffa24c3fbb86e9c243d944eec7bcd436141a1e78ee5f081f",
+  "qw5_bridge_axioms.out": "7002974a4e87545f897ba14ad53958aad5bae86ff1bd08f11e4a7c36e406c370",
+  "qw5_bridge_exact.out": "f5e15c31657394d760181b9acefe224c468dfa5759c9259302640a22766ae45a",
+  "qw5_bridge_examples.out": "af5b8dc1f8f651b6f44660eb0786e8576573b0a1f0e02311cac3674b0332fd39",
+  "qw5_bridge_twins.out": "c5195fc1fe4045580266586f1533471653fa7b063d295f914f6800548f09fb28",
+  "qw5_build.out": "ae334a982feee00dd4a6da681e5b147080e2fbe7087d9ecfdbdf0bb9a3f85c61",
+  "qw5_build.py": "e78f764dfd0f9a267f6e635b89494359ac8b8047f843b8325d92930d175997de",
+  "qw5_check_bridge_sh.out": "c0b402ea2a586478d1d88ea6bfdb6542d8a43dc25e6a2b504a9ba1c4c2617c9c",
+  "qw5_covariant_recheck.py": "df31d49d023ba40a69f4107293939cebf93baa6b7250c3eff9cdfe6969a71a30",
+  "qw5_covariant_recheck_2over.out": "23397ff30cf03dc87c0ff7f79483dd0744f97e796783bad4b09c17468a269de2",
+  "qw5_covariant_recheck_control.out": "a6a6161364074a4aebf719c28cb41e017ea6f66a6a1124149287f6e8e7819fe9",
+  "qw5_covariant_recheck_flux.out": "d00a3120ae3beb258052d24e5e236c85f54d139228c44936285cb53ff325488d",
+  "qw5_covariant_recheck_measure.out": "775a6d8d99359b913eea32250e18c6933a183fdf0f0305e5d2fa1e69b880ec2e",
+  "qw5_covariant_recheck_sign.out": "dc0de68e2666e5593009baf48ba244fdc21a7824b860da52d2ca561e6fc4b2cb",
+  "qw5_make_twins.py": "3039ab1209a9cbfb1fe24087314296d5360ee5e7788d5cf01cf0914261a7c4f4",
+  "qw5_twins.out": "7ce7e32c1655f760b26f8979c8eaed4f724125aefd0e676890d347bf72ae5f52",
+  "qw5_unheld_replay.out": "8fe808711c8f7170ae0e20a0daf111cf491724f581ea463e947ebe342484d4a4"
+ },
+ "termination_line": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

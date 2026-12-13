@@ -1,0 +1,64 @@
+== K4: moving-boundary identity on the record's cosmological integration (S-cos, z_i=10)
+  canonical logM  9.00: t 0.560->13.318 Gyr, z 5.52->-0.00; DeltaQ = 8.6221e+08 M_sun; I_corr = 7.8661e+08; I_old = 3.6909e+08; ratio_corr = 0.9123; ratio_old = 0.4281
+  canonical logM 10.45: t 0.440->13.318 Gyr, z 6.09->-0.00; DeltaQ = 2.4308e+10 M_sun; I_corr = 2.4473e+10; I_old = 8.5709e+09; ratio_corr = 1.0068; ratio_old = 0.3526
+  canonical logM 11.50: t 0.400->13.318 Gyr, z 6.30->-0.00; DeltaQ = 2.7658e+11 M_sun; I_corr = 2.7524e+11; I_old = 1.0211e+11; ratio_corr = 0.9952; ratio_old = 0.3692
+  alt       logM  9.00: t 0.560->13.319 Gyr, z 5.52->0.00; DeltaQ = 8.6212e+08 M_sun; I_corr = 7.9052e+08; I_old = 3.6647e+08; ratio_corr = 0.9170; ratio_old = 0.4251
+  alt       logM 10.45: t 0.440->13.319 Gyr, z 6.09->0.00; DeltaQ = 2.4307e+10 M_sun; I_corr = 2.3624e+10; I_old = 9.6029e+09; ratio_corr = 0.9719; ratio_old = 0.3951
+  alt       logM 11.50: t 0.400->13.319 Gyr, z 6.30->0.00; DeltaQ = 2.7656e+11 M_sun; I_corr = 2.6791e+11; I_old = 1.0737e+11; ratio_corr = 0.9687; ratio_old = 0.3882
+K4 record identity at moving R_3 (corrected sign, all six S-cos runs): measured = ratios corr = [0.9123, 1.0068]; old = [0.3526, 0.4281] threshold = corr in [0.75,1.25] and old <= 0.65 for all six -> PASS
+K10 MUTATE M1 record arm (slipped sign caught on all six): measured = max old ratio = 0.4281 threshold = <= 0.65 for all six -> PASS
+  band-width sensitivity w=0.1: ratio_corr median 0.9106, range [0.8965066541517422, 0.9601238632510004], ratio_old median 0.3852
+  band-width sensitivity w=0.2: ratio_corr median 0.8270, range [0.8045123838510758, 0.8357952445208892], ratio_old median 0.4508
+  secondary S-seed: 18 runs; ratio_corr median 0.9824, range [0.9288, 1.0545]; ratio_old median 0.3620
+
+== K5/K6: rule-6 target from the integrated flow
+  canonical benchmark logM 10.75 z 0.3: D3 = 0.08570, C_law/M_b = 8.9683, required_once = 0.39676, shortfall = 4.630x; z=0 grid D3 = [0.04434, 0.07823, 0.12076] (best logM 11.5 0.12076, worst logM 9.0 0.04434)
+  alt       benchmark logM 10.75 z 0.3: D3 = 0.07770, C_law/M_b = 9.8998, required_once = 0.45352, shortfall = 5.837x; z=0 grid D3 = [0.04025, 0.07092, 0.1093] (best logM 11.5 0.10930, worst logM 9.0 0.04025)
+K5 target reached (D3 >= 1, benchmark logM 10.75 z 0.3): measured = D3_canonical = 0.08570, D3_alt = 0.07770 threshold = D3 >= 1 in the benchmark cell (both footings separately) -> FAIL
+K6 charitable sensitivity (D3 >= 1 - X/(C_law/M_b)): measured = canonical 0.08570 vs 0.39676; alt 0.07770 vs 0.45352 threshold = D3 >= required in the benchmark cell (both footings separately) -> FAIL
+
+== K7: every gain matched to a donor debit (P_patch = 59.5 M_b)
+  canonical logM  9.00: gain = debit = 8.6692e+08 M_sun; Q_req = 1.4143e+10; P_patch = 5.9500e+10; residual = 0.00e+00 -> PASS
+  canonical logM 10.45: gain = debit = 2.4395e+10 M_sun; Q_req = 1.5935e+11; P_patch = 1.6769e+12; residual = 0.00e+00 -> PASS
+  canonical logM 11.50: gain = debit = 2.7731e+11 M_sun; Q_req = 5.8552e+11; P_patch = 1.8816e+13; residual = 0.00e+00 -> PASS
+  canonical logM 10.75: gain = debit = 4.3219e+10 M_sun; Q_req = 2.0010e+11; P_patch = 3.3459e+12; residual = 0.00e+00 -> PASS
+  alt       logM  9.00: gain = debit = 8.6692e+08 M_sun; Q_req = 1.6129e+10; P_patch = 5.9500e+10; residual = 0.00e+00 -> PASS
+  alt       logM 10.45: gain = debit = 2.4395e+10 M_sun; Q_req = 1.9149e+11; P_patch = 1.6769e+12; residual = 0.00e+00 -> PASS
+  alt       logM 11.50: gain = debit = 2.7731e+11 M_sun; Q_req = 8.2645e+11; P_patch = 1.8816e+13; residual = 0.00e+00 -> PASS
+  alt       logM 10.75: gain = debit = 4.3257e+10 M_sun; Q_req = 2.5248e+11; P_patch = 3.3459e+12; residual = 0.00e+00 -> PASS
+K7 donor debit: measured = max residual = 0.00e+00; all availability inequalities threshold = |residual| <= 1e-12 and gain,Q_req <= P_patch in all cells -> PASS
+
+== K8: energy balance (rest mass moved and debited; gravitational work released)
+  canonical logM  9.00: Q = 8.6692e+08 M_sun; Phi_3/c2 = 4.016e-08; Q_req/M_pass = 0.2377; rest-mass debit residual = 0.0e+00 -> PASS
+  canonical logM 10.45: Q = 2.4395e+10 M_sun; Phi_3/c2 = 2.174e-07; Q_req/M_pass = 0.0950; rest-mass debit residual = 0.0e+00 -> PASS
+  canonical logM 11.50: Q = 2.7731e+11 M_sun; Phi_3/c2 = 7.440e-07; Q_req/M_pass = 0.0311; rest-mass debit residual = 0.0e+00 -> PASS
+  canonical logM 10.75: Q = 4.3219e+10 M_sun; Phi_3/c2 = 3.104e-07; Q_req/M_pass = 0.0598; rest-mass debit residual = 0.0e+00 -> PASS
+  alt       logM  9.00: Q = 8.6692e+08 M_sun; Phi_3/c2 = 4.405e-08; Q_req/M_pass = 0.2711; rest-mass debit residual = 0.0e+00 -> PASS
+  alt       logM 10.45: Q = 2.4395e+10 M_sun; Phi_3/c2 = 2.381e-07; Q_req/M_pass = 0.1142; rest-mass debit residual = 0.0e+00 -> PASS
+  alt       logM 11.50: Q = 2.7731e+11 M_sun; Phi_3/c2 = 8.132e-07; Q_req/M_pass = 0.0439; rest-mass debit residual = 0.0e+00 -> PASS
+  alt       logM 10.75: Q = 4.3257e+10 M_sun; Phi_3/c2 = 3.397e-07; Q_req/M_pass = 0.0755; rest-mass debit residual = 0.0e+00 -> PASS
+K8 energy balance: measured = max residual = 0.0e+00; max Q_req/M_pass = 0.2711 threshold = residual <= 1e-12 and Q_req <= M_pass in all cells -> PASS
+
+== K9: the 5.41 fit is not evidence of transport
+  X = 5.2137 canonical: required = 0.41865; shortfall = 4.885x
+  X = 5.2137 alt      : required = 0.47335; shortfall = 6.092x
+  X = 5.4096 canonical: required = 0.39681; shortfall = 4.630x
+  X = 5.4096 alt      : required = 0.45356; shortfall = 5.837x
+  X = 5.4112 canonical: required = 0.39663; shortfall = 4.628x
+  X = 5.4112 alt      : required = 0.45340; shortfall = 5.835x
+  X = 5.4100 canonical: required = 0.39676; shortfall = 4.630x
+  X = 5.4100 alt      : required = 0.45352; shortfall = 5.837x
+K9 share-fit independence: measured = min shortfall = 4.628x; CMB tokens = none threshold = shortfall >= 1.5 under every X in {5.2137,5.4096,5.4112,5.41} and no CMB input token -> PASS
+
+== K11: MUTATE M2 phantom not counted once
+  phantom doubled (debit = 2Q): gain = 4.3219e+10, debit = 8.6438e+10, residual = -1.000000000 (planted -1.000000000) -> CAUGHT
+  phantom dropped (debit = 0): gain = 4.3219e+10, debit = 0.0000e+00, residual = +1.000000000 (planted +1.000000000) -> CAUGHT
+K11 phantom twins caught: measured = residuals = [-1.0, 1.0] threshold = each equals the planted term to <=1e-9 relative and |residual| >= 1e-6 -> PASS
+
+== K12 C0: CSD1 z=0 table re-read against R6CONV
+K12 C0 reader control vs R6CONV z=0: measured = max rel deviation over 18 cells = 2.220e-15 threshold = <= 1e-6 -> PASS
+
+[MUTATE] planted twins: (M1) slipped sign on all six S-cos runs; (M2) phantom debit double/drop
+[MUTATE] M1 caught = True (old ratios <= 0.65); M2 caught = True (exact planted residuals)
+
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

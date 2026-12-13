@@ -1,0 +1,104 @@
+QW10_G15_SIGMA — audit of the DR4 (b) systematic budget and its 0.020 floor
+kappa = 1/2 FITTED; footings never pooled; adopts nothing; changes no gate word.
+inputs (repo-relative, read-only, sha256 pinned):
+  fcf81c89b0378d97  fcf81c89b0378d97  dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/sigma_sys_dr4.json
+  f5df0243fa7d4b56  f5df0243fa7d4b56  dr4_push_2026_11_05/DP3_release_day/dr4_outcome_map.py
+  5fc753c0e24d502b  5fc753c0e24d502b  dr4_push_2026_11_05/DP3_release_day/dp3_sigma_sys.py
+  20677265fdace8e1  20677265fdace8e1  prep_2026/gaia_dr4_prep/PREREGISTRATION_DR4.md
+  e25be2cf54bdd933  e25be2cf54bdd933  prep_2026/gaia_dr4_prep/NOTE_2026-10-22_FORK_SCORING_PRE_DR4.md
+  7c884e0e0a4cb9cb  7c884e0e0a4cb9cb  prep_2026/gaia_dr4_prep/wide_binary_pipeline.py
+  124f8aeab7a9e92f  124f8aeab7a9e92f  dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/O12r.out
+  4ff43eba1e320515  4ff43eba1e320515  dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4.log
+label inputs (the record's own registered fit, pipeline_dr4.log):
+  [canonical] gamma_hat 1.1375  sigma_fit 0.0475  anchor 1.1614  target (A-g)/3 0.007966666666666677
+  [alt] gamma_hat 1.1575  sigma_fit 0.0487  anchor 1.1917  target (A-g)/3 0.011400000000000002
+
+A1 — reproduce (b), (e), (g2) from the committed components
+  [canonical] entries: base 1.1399999999999948, V1 R_chance<0.001 1.222499999999993, V2 sep 3-20 kAU 1.1674999999999942, V3 NSS-off seed-mean 1.1417999999999948
+  [canonical] spread 0.08249999999999824  b_recomputed 0.04124999999999912  b_filed 0.04124999999999912  |d| 0.0
+  [canonical] e_filed 0.019237398472766138  e_recomputed 0.019237398472766138  |d| 0.0
+  [canonical] g2_filed 0.02216990983204  g2_recomputed 0.02216990983204  |d| 0.0
+  [canonical] sigma_b 0.06291114766080752  z_N 2.1856221848208297  z_A 0.3799008743070394  label UNDECIDED
+  [alt] entries: base 1.1524999999999945, V1 R_chance<0.001 1.2124999999999932, V2 sep 3-20 kAU 1.1849999999999938, V3 NSS-off seed-mean 1.1578499999999945
+  [alt] spread 0.05999999999999872  b_recomputed 0.02999999999999936  b_filed 0.02999999999999936  |d| 0.0
+  [alt] e_filed 0.013817913720360397  e_recomputed 0.013817913720360397  |d| 0.0
+  [alt] g2_filed 0.021937857868149686  g2_recomputed 0.021937857868149686  |d| 0.0
+  [alt] sigma_b 0.05719868879616002  z_N 2.753559623740424  z_A 0.5979158040122066  label UNDECIDED
+
+A2 — endpoint decomposition
+  [canonical] max = V1 R_chance<0.001 at 1.222499999999993 ; min = base at 1.1399999999999948
+  [canonical] b - 0.5*(V1 - base) = 0.0
+  [alt] max = V1 R_chance<0.001 at 1.2124999999999932 ; min = base at 1.1524999999999945
+  [alt] b - 0.5*(V1 - base) = 0.0
+
+A3 — floor activity
+  [canonical] b 0.04124999999999912 - 0.020 0.02 = 0.02124999999999912 ; b with max() removed 0.04124999999999912 ; |d| 0.0 ; b/floor 2.062500
+  [alt] b 0.02999999999999936 - 0.020 0.02 = 0.00999999999999936 ; b with max() removed 0.02999999999999936 ; |d| 0.0 ; b/floor 1.500000
+
+A4 — reductions already applied by the record
+  [canonical] single-seed b 0.057499999999998774 -> seed-mean b 0.04124999999999912 (Delta -0.016249999999999654); V6-included b (O12r, 4-dp quoted) 0.05125
+  [alt] single-seed b 0.04499999999999904 -> seed-mean b 0.02999999999999936 (Delta -0.01499999999999968); V6-included b (O12r, 4-dp quoted) 0.03375
+
+A5 — the double count: base variance in sigma_fit (weight 1) and in the half-spread (weight 1/4)
+  [canonical] sigma_fit(base) 0.04874999999999896  sigma_fit(V1) 0.057499999999998774  V1 shift 0.08249999999999824
+  [canonical] shift/sigma_fit(base) 1.692308 ; shift/sqrt(s0^2+s1^2) [independence] 1.094390 ; shift/sqrt(|s1^2-s0^2|) [nested, Cov=s0^2] 2.705736
+  [canonical] b_indep 0.01675885959723955 [inadmissible: rung is a subsample] ; b_nested 0.03832937026615409 [admissible bound]
+  [alt] sigma_fit(base) 0.046249999999999014  sigma_fit(V1) 0.057499999999998774  V1 shift 0.05999999999999872
+  [alt] shift/sigma_fit(base) 1.297297 ; shift/sqrt(s0^2+s1^2) [independence] 0.813092 ; shift/sqrt(|s1^2-s0^2|) [nested, Cov=s0^2] 1.756228
+  [alt] b_indep 0.0 [inadmissible: rung is a subsample] ; b_nested 0.024661774571185544 [admissible bound]
+
+A6 — the floor's own decomposition (PREREG §1.5)
+  linear 0.015 + 0.005 = 0.02 (0.020 exact)
+  quadrature sqrt(0.015^2+0.005^2) = 0.015811388300841896
+  [canonical] target 0.007966666666666677 ; 0.020/target 2.510460 ; 0.015/target 1.882845
+  [alt] target 0.011400000000000002 ; 0.020/target 1.754386 ; 0.015/target 1.315789
+
+A7 — filed definitions vs the PASS target
+  [canonical] (a) sigma_sys 0.02  sigma_b 0.05153882032022076  z_A 0.463728  sigma_sys/target 2.510460  above target True  label UNDECIDED
+  [canonical] (b) sigma_sys 0.04124999999999912  sigma_b 0.06291114766080752  z_A 0.379901  sigma_sys/target 5.177824  above target True  label UNDECIDED
+  [canonical] (e) sigma_sys 0.019237398472766138  sigma_b 0.051247707265788825  z_A 0.466362  sigma_sys/target 2.414736  above target True  label UNDECIDED
+  [canonical] (g2) sigma_sys 0.02216990983204  sigma_b 0.05241903186783197  z_A 0.455941  sigma_sys/target 2.782834  above target True  label UNDECIDED
+  [canonical] (c) full spread 0.08249999999999824 ; (d) 0.174 ; (f) 0.085 / 0.099 / 0.131 quoted from NOTE_2026-10-22 A2
+  [canonical] smallest filed (a)/(b)/(e)/(g2) = 0.019237398472766138 ; 0.020 is NOT the smallest filed systematic: e < 0.020 = True
+  [alt] (a) sigma_sys 0.02  sigma_b 0.0526468422604813  z_A 0.649612  sigma_sys/target 1.754386  above target True  label UNDECIDED
+  [alt] (b) sigma_sys 0.02999999999999936  sigma_b 0.05719868879616002  z_A 0.597916  sigma_sys/target 2.631579  above target True  label UNDECIDED
+  [alt] (e) sigma_sys 0.013817913720360397  sigma_b 0.05062237390308088  z_A 0.675591  sigma_sys/target 1.212098  above target True  label SCREENED_EXCLUDED
+  [alt] (g2) sigma_sys 0.021937857868149686  sigma_b 0.0534131033346981  z_A 0.640292  sigma_sys/target 1.924373  above target True  label UNDECIDED
+  [alt] (c) full spread 0.05999999999999872 ; (d) 0.174 ; (f) 0.070 / 0.086 / 0.122 quoted from NOTE_2026-10-22 A2
+  [alt] smallest filed (a)/(b)/(e)/(g2) = 0.013817913720360397 ; 0.020 is NOT the smallest filed systematic: e < 0.020 = True
+
+A8 — scenarios (sigma_sys, sigma_b, z_A, label; the any-N limit)
+  [canonical] S0_filed                    sys 0.04124999999999912  sigma_b 0.06291114766080752  z_A 0.379901  label UNDECIDED          | N->inf: sigma_b 0.04124999999999912  z_A 0.579394  z_N 3.333333  label SCREENED_EXCLUDED  PASS-any-N NO
+  [canonical] S1_drop_V1                  sys 0.02  sigma_b 0.05153882032022076  z_A 0.463728  label UNDECIDED          | N->inf: sigma_b 0.02  z_A 1.195000  z_N 6.875000  label SCREENED_EXCLUDED  PASS-any-N NO
+  [canonical] S2_drop_floor_only          sys 0.04124999999999912  sigma_b 0.06291114766080752  z_A 0.379901  label UNDECIDED          | N->inf: sigma_b 0.04124999999999912  z_A 0.579394  z_N 3.333333  label SCREENED_EXCLUDED  PASS-any-N NO
+  [canonical] S3_drop_V1_and_floor        sys 0.013749999999999707  sigma_b 0.04945010111213112  z_A 0.483315  label UNDECIDED          | N->inf: sigma_b 0.013749999999999707  z_A 1.738182  z_N 10.000000  label SCREENED_EXCLUDED  PASS-any-N NO
+  [canonical] S4_nested_denoise           sys 0.03832937026615409  sigma_b 0.061035978119466046  z_A 0.391572  label UNDECIDED          | N->inf: sigma_b 0.03832937026615409  z_A 0.623543  z_N 3.587327  label SCREENED_EXCLUDED  PASS-any-N NO
+  [canonical] S5_indep_denoise_floor      sys 0.02  sigma_b 0.05153882032022076  z_A 0.463728  label UNDECIDED          | N->inf: sigma_b 0.02  z_A 1.195000  z_N 6.875000  label SCREENED_EXCLUDED  PASS-any-N NO
+  [canonical] S6_indep_denoise_floor015   sys 0.01675885959723955  sigma_b 0.05036972677114686  z_A 0.474491  label UNDECIDED          | N->inf: sigma_b 0.01675885959723955  z_A 1.426111  z_N 8.204616  label SCREENED_EXCLUDED  PASS-any-N NO
+  [canonical] S7_zero_systematic          sys 0.0  sigma_b 0.0475  z_A 0.503158  label UNDECIDED          | N->inf: sigma_b 0.0  z_A inf  z_N inf  label BOTH_EXCLUDED      PASS-any-N NO
+  [alt] S0_filed                    sys 0.02999999999999936  sigma_b 0.05719868879616002  z_A 0.597916  label UNDECIDED          | N->inf: sigma_b 0.02999999999999936  z_A 1.140000  z_N 5.250000  label SCREENED_EXCLUDED  PASS-any-N NO
+  [alt] S1_drop_V1                  sys 0.02  sigma_b 0.0526468422604813  z_A 0.649612  label UNDECIDED          | N->inf: sigma_b 0.02  z_A 1.710000  z_N 7.875000  label SCREENED_EXCLUDED  PASS-any-N NO
+  [alt] S2_drop_floor_only          sys 0.02999999999999936  sigma_b 0.05719868879616002  z_A 0.597916  label UNDECIDED          | N->inf: sigma_b 0.02999999999999936  z_A 1.140000  z_N 5.250000  label SCREENED_EXCLUDED  PASS-any-N NO
+  [alt] S3_drop_V1_and_floor        sys 0.016249999999999654  sigma_b 0.051339580247602226  z_A 0.666153  label SCREENED_EXCLUDED  | N->inf: sigma_b 0.016249999999999654  z_A 2.104615  z_N 9.692308  label SCREENED_EXCLUDED  PASS-any-N NO
+  [alt] S4_nested_denoise           sys 0.024661774571185544  sigma_b 0.05458839734778787  z_A 0.626507  label UNDECIDED          | N->inf: sigma_b 0.024661774571185544  z_A 1.386762  z_N 6.386402  label SCREENED_EXCLUDED  PASS-any-N NO
+  [alt] S5_indep_denoise_floor      sys 0.02  sigma_b 0.0526468422604813  z_A 0.649612  label UNDECIDED          | N->inf: sigma_b 0.02  z_A 1.710000  z_N 7.875000  label SCREENED_EXCLUDED  PASS-any-N NO
+  [alt] S6_indep_denoise_floor015   sys 0.015  sigma_b 0.05095772757884716  z_A 0.671145  label SCREENED_EXCLUDED  | N->inf: sigma_b 0.015  z_A 2.280000  z_N 10.500000  label SCREENED_EXCLUDED  PASS-any-N NO
+  [alt] S7_zero_systematic          sys 0.0  sigma_b 0.0487  z_A 0.702259  label SCREENED_EXCLUDED  | N->inf: sigma_b 0.0  z_A inf  z_N inf  label BOTH_EXCLUDED      PASS-any-N NO
+
+A9 — PASS target and the reachability algebra
+  [canonical] target 0.007966666666666677 ; pairs at zero systematic (sigma_fit/target)^2*7416 = 263635.353 ; any-N PASS needs sigma_sys <= target
+  [alt] target 0.011400000000000002 ; pairs at zero systematic (sigma_fit/target)^2*7416 = 135337.435 ; any-N PASS needs sigma_sys <= target
+
+A9b — beside the frozen tests: the lone-law-first interval for sigma_b at the filed gamma_hat
+  [canonical] lone LAW_FIRST needs (gamma-1)/3 < sigma_b <= (A-gamma)/3: (0.045833333333333316, 0.007966666666666677] ; non-empty NO ; midpoint (A+1)/2 1.0807 vs gamma 1.1375
+  [alt] lone LAW_FIRST needs (gamma-1)/3 < sigma_b <= (A-gamma)/3: (0.05249999999999999, 0.011400000000000002] ; non-empty NO ; midpoint (A+1)/2 1.09585 vs gamma 1.1575
+  Exact consequence: at the filed central values the PASS word is unreachable for EVERY sigma_b (hence every N,
+  every systematic, every floor). As sigma_b falls the label moves UNDECIDED -> SCREENED_EXCLUDED -> BOTH_EXCLUDED,
+  both FAIL words. Reducing the floor cannot buy G15's PASS branch; it can only reach the FAIL branch (alt first).
+
+WORD: FLOOR-IRREDUCIBLE
+  [canonical] largest admissible reduction: sigma_sys 0.03832937026615409 (filed 0.04124999999999912) ; target 0.007966666666666677 ; above target True ; z_A 0.391572
+  [canonical] maximal conceivable (independence de-noise + floor 0.015): sigma_sys 0.01675885959723955 ; above target True ; z_A 0.474491 ; N->inf label SCREENED_EXCLUDED
+  [alt] largest admissible reduction: sigma_sys 0.024661774571185544 (filed 0.02999999999999936) ; target 0.011400000000000002 ; above target True ; z_A 0.626507
+  [alt] maximal conceivable (independence de-noise + floor 0.015): sigma_sys 0.015 ; above target True ; z_A 0.671145 ; N->inf label SCREENED_EXCLUDED
+  G15 row word, unchanged: CANNOT BE DECIDED WITH DATA IN HAND (both footings); the filed label is UNDECIDED.

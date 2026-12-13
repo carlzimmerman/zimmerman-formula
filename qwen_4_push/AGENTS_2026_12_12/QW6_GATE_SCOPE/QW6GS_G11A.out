@@ -1,0 +1,67 @@
+QW6_GATE_SCOPE · Test 2 (G11a): the joint spatial allocation, max-flow/min-cut
+Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+Footings canonical and alt are computed and reported separately; never pooled.
+
+  CHECK K_cfg_w: PASS max_rel=0.0
+== G1 · aggregate control (the record's own supply arithmetic)
+  CHECK G1_exact: PASS max_dev=0.0 F=0.599718 S=0.248378 demand=0.23848 available=0.400282
+  CHECK G1_astra_rounded: PASS claim=F 0.59972, S 0.24838, demand 0.23848, available 0.40028 at z = 0.3
+   z = 0.3: F 0.5997175348, S 0.2483780872, demand 0.2384801068, available 0.4002824652
+   z = 0  : F 0.6927672749, S 0.2412540153, demand 0.2313601513, available 0.3072327251
+   max local depletion 0.6687983144 (z=0.3), 0.8641206908 (z=0); summed volume 0.9314606213 / 0.9140795228
+
+== G2 · local arithmetic (the record's debit, per epoch)
+   z = 0.3: debit(m=1) 0.6687983144 (66.88%); debit(m=0.8) 0.5350386515 (53.50%); 2 x lightest 1.0700773030; 2 x heaviest 1.3375966288
+   z = 0.0: debit(m=1) 0.8641206908 (86.41%); debit(m=0.8) 0.6912965527 (69.13%); 2 x lightest 1.3825931053; 2 x heaviest 1.7282413817
+  CHECK G2_lightest: PASS z03=53.504 z0=69.13 claim=53.50% at z = 0.3, 69.13% at z = 0
+  CHECK G2_two_withdrawals: PASS sum08_03=1.0701 sum08_0=1.3826
+  CHECK G2_max_local: PASS d1_03=0.6687983144 d1_0=0.8641206908
+
+== G3 · the exact two-host bound (Overlap.lean equal_capacity)
+   z = 0.3: c_max = 2 - 2 d = 2 - 2 x 0.6687983144 = 0.662403371216  (rounded 0.6624)
+   z = 0.0: c_max = 2 - 2 d = 2 - 2 x 0.8641206908 = 0.271758618317  (rounded 0.2718)
+  CHECK G3_unrounded: PASS cmax_03=0.6624033712 cmax_0=0.2717586183 rounded_03=0.6624 rounded_0=0.2718
+  CHECK G3_geometry|0.3: PASS s_over_R=0.458142 union_over_V=1.337596628784
+  CHECK G3_geometry|0.0: PASS s_over_R=1.074316 union_over_V=1.728241381683
+  CHECK G3_lean: PASS rc=0 axioms=['[propext]', '[propext, Classical.choice, Quot.sound]', '[propext, Classical.choice, Quot.sound]', '[propext, Classical.choice, Quot.sound]', '[propext, Classical.choice, Quot.sound]', '[propext, Classical.choice, Quot.sound]']
+
+== G4 · the committed halo/void catalog and the joint spatial allocation
+   hosts: four W1 bins, Tinker08 number density; shells [1, 3.5] x_ta in the record's
+   Delta_ta = 11.81 geometry; 216 hosts in a periodic cube of side 6 a, a = n_tot^(-1/3).
+   z = 0.3: bin1 n 2.819927e-03, <log Mb> 10.218, R_ta 0.8413, R_out 2.9444 Mpc | bin2 n 9.134847e-04, <log Mb> 10.655, R_ta 1.1770, R_out 4.1196 Mpc | bin3 n 2.620254e-04, <log Mb> 10.955, R_ta 1.4815, R_out 5.1851 Mpc | bin4 n 1.875394e-04, <log Mb> 11.170, R_ta 1.7473, R_out 6.1155 Mpc
+      n_tot 4.182977e-03 Mpc^-3, a 6.2064 Mpc, sum n V_shell 0.880680
+   z = 0.0: bin1 n 2.682620e-03, <log Mb> 10.218, R_ta 0.8416, R_out 2.9455 Mpc | bin2 n 8.822623e-04, <log Mb> 10.656, R_ta 1.1775, R_out 4.1213 Mpc | bin3 n 2.574044e-04, <log Mb> 10.955, R_ta 1.4817, R_out 5.1860 Mpc | bin4 n 1.872983e-04, <log Mb> 11.170, R_ta 1.7478, R_out 6.1172 Mpc
+      n_tot 4.009585e-03 Mpc^-3, a 6.2946 Mpc, sum n V_shell 0.855420
+  CHECK G4_lattice|0.3|canonical: PASS flow=290334349 demand=290334349 cells_over=0 pair_fails=0 worst_margin=125.531
+  CHECK G4_flow_vs_pairs|0.3|canonical: PASS pair_fails_seed0=1 flow_saturated=False flow=280810762 demand=290334349 cells_over=0
+   [0.3|canonical] lattice: flow 290334349/290334349 units, cells over 0, pair fails 0, worst pair margin +125.53 Mpc^3 at overlap fraction 0.0363 (ceiling 0.6624), max cell multiplicity 3.00
+   [0.3|canonical] Poisson: 56/64 catalogs with a deficient exact pair cut (median pair fails 2); seed 0 flow 280810762/290334349 saturates=False, 22 hosts unsatisfied, unsatisfied demand 952.36 Mpc^3; worst pair margin -77.29 Mpc^3
+  CHECK G4_lattice|0.3|alt: PASS flow=290334349 demand=290334349 cells_over=0 pair_fails=0 worst_margin=125.531
+  CHECK G4_flow_vs_pairs|0.3|alt: PASS pair_fails_seed0=1 flow_saturated=False flow=280810762 demand=290334349 cells_over=0
+   [0.3|alt] lattice: flow 290334349/290334349 units, cells over 0, pair fails 0, worst pair margin +125.53 Mpc^3 at overlap fraction 0.0363 (ceiling 0.6624), max cell multiplicity 3.00
+   [0.3|alt] Poisson: 56/64 catalogs with a deficient exact pair cut (median pair fails 2); seed 0 flow 280810762/290334349 saturates=False, 22 hosts unsatisfied, unsatisfied demand 952.36 Mpc^3; worst pair margin -77.29 Mpc^3
+  CHECK G4_lattice|0.0|canonical: PASS flow=378625859 demand=378625859 cells_over=0 pair_fails=0 worst_margin=50.033
+  CHECK G4_flow_vs_pairs|0.0|canonical: PASS pair_fails_seed0=70 flow_saturated=False flow=308622464 demand=378625859 cells_over=0
+   [0.0|canonical] lattice: flow 378625859/378625859 units, cells over 0, pair fails 0, worst pair margin +50.03 Mpc^3 at overlap fraction 0.0295 (ceiling 0.2718), max cell multiplicity 3.20
+   [0.0|canonical] Poisson: 64/64 catalogs with a deficient exact pair cut (median pair fails 64); seed 0 flow 308622464/378625859 saturates=False, 101 hosts unsatisfied, unsatisfied demand 7000.34 Mpc^3; worst pair margin -298.66 Mpc^3
+  CHECK G4_lattice|0.0|alt: PASS flow=378625859 demand=378625859 cells_over=0 pair_fails=0 worst_margin=50.033
+  CHECK G4_flow_vs_pairs|0.0|alt: PASS pair_fails_seed0=70 flow_saturated=False flow=308622464 demand=378625859 cells_over=0
+   [0.0|alt] lattice: flow 378625859/378625859 units, cells over 0, pair fails 0, worst pair margin +50.03 Mpc^3 at overlap fraction 0.0295 (ceiling 0.2718), max cell multiplicity 3.20
+   [0.0|alt] Poisson: 64/64 catalogs with a deficient exact pair cut (median pair fails 64); seed 0 flow 308622464/378625859 saturates=False, 101 hosts unsatisfied, unsatisfied demand 7000.34 Mpc^3; worst pair margin -298.66 Mpc^3
+
+== K controls
+  CHECK K2_pair_bound_sides: PASS cmax=0.6624033712
+  CHECK K3_union_volume: PASS rel=[0.00059, 0.00309, 0.0017]
+  CHECK K4_zero_demand: PASS flow=0
+  CHECK K5_planted: PASS pair_fails=1 flow=290268423 demand=290334349
+  CHECK K6_conservation: PASS flow=290334349 demand=290334349
+  CHECK K8_refine: PASS flow9=290334349 demand9=290334349 cells9=157464 pairs9=0
+  CHECK K8_deficient_refines: PASS deficit_Mpc3_by_h=[952.36, 1071.77, 1121.88]
+
+TEST 2 (G11a): NO-GO
+   aggregate True, local arithmetic True, exact bound True; homogeneous lattice saturates True; deficient Poisson seeds {'poisson|0.3|canonical': 56, 'poisson|0.3|alt': 56, 'poisson|0.0|canonical': 64, 'poisson|0.0|alt': 64}
+   deficient cut [poisson|0.3|canonical]: hosts 103 and 156 (bins 3, 3) at s 1.2733 Mpc; shell radii 5.185 / 5.185; overlap fraction 0.7979; demand 762.860 vs union inventory 685.567 Mpc^3, deficit 77.292
+   deficient cut [poisson|0.3|alt]: hosts 103 and 156 (bins 3, 3) at s 1.2733 Mpc; shell radii 5.185 / 5.185; overlap fraction 0.7979; demand 762.860 vs union inventory 685.567 Mpc^3, deficit 77.292
+   deficient cut [poisson|0.0|canonical]: hosts 103 and 156 (bins 3, 3) at s 1.2914 Mpc; shell radii 5.186 / 5.186; overlap fraction 0.7951; demand 986.172 vs union inventory 687.516 Mpc^3, deficit 298.656
+   deficient cut [poisson|0.0|alt]: hosts 103 and 156 (bins 3, 3) at s 1.2914 Mpc; shell radii 5.186 / 5.186; overlap fraction 0.7951; demand 986.172 vs union inventory 687.516 Mpc^3, deficit 298.656
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

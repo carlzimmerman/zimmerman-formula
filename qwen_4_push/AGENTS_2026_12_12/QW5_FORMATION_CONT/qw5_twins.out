@@ -1,0 +1,56 @@
+QW5_FORMATION_CONT twins (must FAIL on content) and controls (must PASS)
+
+[TWIN T1]
+  expected: twin fails on content; control passes
+  observed: twin exit=1 (claim-false message: True); control exit=0
+  FAILED AS REQUIRED
+  detail:   twin tail: ['R1 stop SHELL_CROSSING at tau=134.4199; J_min=-6.241e-12'] ['AssertionError: TWIN T1 CLAIM FALSE: the label-map Jacobian is NOT bounded away from zero at the stop (J_min=-6.241e-12)']; control tail: ['R1 stop SHELL_CROSSING at tau=134.4199; J_min=-6.241e-12', 'CONTROL T1 PASS: the Jacobian of the charge-label map reaches zero at the stop']
+
+  [T1] twin exit=1 control exit=0 (twin_failed=True, control_passed=True, claim_false_message=True)
+
+[TWIN T2]
+  expected: twin fails on content; control passes
+  observed: twin exit=1 (claim-false message: True); control exit=0
+  FAILED AS REQUIRED
+  detail:   twin tail: ['R1 stop at tau=134.4199; min dX=-2.601e-12; n inverted=1'] ['AssertionError: TWIN T2 CLAIM FALSE: the single-stream map is NOT injective at the stop (an adjacent pair has inverted)']; control tail: ['CIC enclosed charge total = 100.000000000000 (lam_max=100)', 'CONTROL T2 PASS: inversion at the stop and exact charge conservation in the sum']
+
+  [T2] twin exit=1 control exit=0 (twin_failed=True, control_passed=True, claim_false_message=True)
+
+[TWIN T3]
+  expected: twin fails on content; control passes
+  observed: twin exit=1 (claim-false message: True); control exit=0
+  FAILED AS REQUIRED
+  detail:   twin tail: ['frozen 3-snapshot bulk residual=1.0323e-02; 9-snapshot fixed-dt=1.2644e-02; relative difference=0.225'] ['AssertionError: TWIN T3 CLAIM FALSE: the frozen C6 residual is NOT temporally converged (frozen 1.032e-02 vs fixed-dt 1.264e-02, rel diff 22.5%)']; control tail: ['frozen 3-snapshot bulk residual=1.0323e-02; 9-snapshot fixed-dt=1.2644e-02; relative difference=0.225', 'CONTROL T3 PASS: the frozen C6 residual is dominated by temporal sampling']
+
+  [T3] twin exit=1 control exit=0 (twin_failed=True, control_passed=True, claim_false_message=True)
+
+[TWIN T4]
+  expected: twin fails on content; control passes
+  observed: twin exit=1 (claim-false message: True); control exit=0
+  FAILED AS REQUIRED
+  detail:   twin tail: ['max|a_p|=1.370e-01'] ['AssertionError: TWIN T4 CLAIM FALSE: the pressure force is not identically zero (max|a_p|=1.370e-01)']; control tail: ['max|a_p|=1.370e-01; independent-form max deviation=2.168e-19', 'CONTROL T4 PASS: nonzero force, exact two-cell form, correct free-surface signs']
+
+  [T4] twin exit=1 control exit=0 (twin_failed=True, control_passed=True, claim_false_message=True)
+
+[TWIN T5]
+  expected: twin fails on content; control passes
+  observed: twin exit=1 (claim-false message: True); control exit=0
+  FAILED AS REQUIRED
+  detail:   twin tail: ['x_in=4.4850 x_out=112.1247 det=3.771587e+04 (3 x_out^2)'] ['AssertionError: TWIN T5 CLAIM FALSE: the BC-pairing determinant is 3.772e+04 != 0, so the linear BVP is uniquely solvable (well-posed)']; control tail: ['linearised-operator scaled determinant = 6.528612e-01 (log10 amplification 1.40)', 'CONTROL T5 PASS: the split BVP is well posed (nonzero BC determinant)']
+
+  [T5] twin exit=1 control exit=0 (twin_failed=True, control_passed=True, claim_false_message=True)
+
+[TWINS]
+  measured:  twins failed as required: 5/5; controls passed: 5/5
+  threshold: 5/5 twins fail on content and 5/5 controls pass
+  PASS
+  reading:   Every twin asserts a statement this lane measured to be false and is caught; every control asserts the true companion statement and passes. The criteria are non-vacuous.
+[A0 anchor twins] QW4_FORMATION sources unchanged: True
+    formation_core.py sha256=32ec3dd762ac83f1 -> 32ec3dd762ac83f1
+    qw4_formation.py sha256=36e17cf4ca7b6ef3 -> 36e17cf4ca7b6ef3
+    FROZEN_CRITERIA.md sha256=46ab93d7747ca4d9 -> 46ab93d7747ca4d9
+
+twins: 1/1 checks PASS; wall 18.5s; peak RSS 67.5 MB
+wrote _scratch/sec_twins.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

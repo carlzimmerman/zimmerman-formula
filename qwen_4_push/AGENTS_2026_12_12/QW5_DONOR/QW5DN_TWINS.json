@@ -1,0 +1,76 @@
+{
+ "twins": {
+  "T1": {
+   "script": "twins/T1_double_donor.py",
+   "exit": 0,
+   "fired": true,
+   "output": "T1 double donor: delivered 0.476960213629, debit 0.238480106814, residual 0.238480106814 (of the total cosmic charge)\nT1 C3/C4 rule fires (residual/delivered = 0.500000000): FAILED AS REQUIRED"
+  },
+  "T2": {
+   "script": "twins/T2_unmatch_debit.py",
+   "exit": 0,
+   "fired": true,
+   "output": "T2 unmatch the debit: delivered 0.238480106814, debit 0.000000000000, residual 0.238480106814 (of the total cosmic charge)\nT2 C3/C4 rule fires (residual/delivered = 1.000000000): FAILED AS REQUIRED"
+  },
+  "T3": {
+   "script": "twins/T3_negative_density.py",
+   "exit": 0,
+   "fired": true,
+   "output": "T3 negative density: d = F/A = 1.281980113539, final density fraction = -0.281980113539\nT3 C3 nonnegativity rule fires (final < 0): FAILED AS REQUIRED"
+  },
+  "T4": {
+   "script": "twins/T4_self_supply.py",
+   "exit": 0,
+   "fired": true,
+   "output": "T4 self-supply: shell stock 0.000000000000 M_b, d_req inf, final -inf\nT4 C1/C3 rule fires (stock = 0, no nonnegative debit possible): FAILED AS REQUIRED"
+  },
+  "T5": {
+   "script": "twins/T5_universal_count.py",
+   "exit": 0,
+   "fired": true,
+   "output": "T5 universal recipient count: demand/stock = 1.281980113539, final = -0.281980113539, 0.90 F / A = 1.153782102\nT5 C3 rule fires (d_req > 1 and 0.90 F > A): FAILED AS REQUIRED"
+  }
+ },
+ "controls": {
+  "K1": {
+   "script": "twins/controls/K1_record_supply.py",
+   "exit": 0,
+   "passed": true,
+   "output": "CONTROL K1 z=0.3: F 0.5617840865190561 (dev 0.0e+00), A 0.4382159134809439 (dev 0.0e+00), ceiling 0.7800433013263706 (dev 4.2e-06), A/(0.9F) 0.866714779 (dev 1.7e-05)\nCONTROL K1 canonical m_min 0.836799450601 (record 0.836789, rel dev 1.2e-05; bisection tolerance)\nCONTROL K1 alt       m_min 0.787294074757 (record 0.787286, rel dev 1.0e-05; bisection tolerance)\nCONTROL K1: PASS"
+  },
+  "K2": {
+   "script": "twins/controls/K2_k3_stock.py",
+   "exit": 0,
+   "passed": true,
+   "output": "CONTROL K2 canonical x_ta 112.124742 r_M, x_set 8.326409 r_M; M3(3.5x) 59.486123673272, M3(1.0x) 59.486123673272, stock 0.000e+00 M_b\nCONTROL K2 alt       x_ta 123.272717 r_M, x_set 9.149417 r_M; M3(3.5x) 59.502850209484, M3(1.0x) 59.502850209484, stock 0.000e+00 M_b\nCONTROL K2: PASS"
+  },
+  "K3": {
+   "script": "twins/controls/K3_debit.py",
+   "exit": 0,
+   "passed": true,
+   "output": "CONTROL K3 canonical X 59.486123673272104 (dev 0.0e+00), X M_b = 3.345151e+12 M_sun (P_patch 3.3459e12, dev 2.2e-04)\nCONTROL K3 alt       X 59.502850209484031 (dev 0.0e+00), X M_b = 3.346091e+12 M_sun (P_patch 3.3459e12, dev 5.7e-05)\nCONTROL K3: PASS"
+  },
+  "K4": {
+   "script": "twins/controls/K4_population.py",
+   "exit": 0,
+   "passed": true,
+   "output": "CONTROL K4 F(min-region)    0.561784086519 vs record 0.561800 (dev 2.8e-05)\nCONTROL K4 F(cut 10)        0.599717534849 vs record 0.599700 (dev 2.9e-05)\nCONTROL K4 S(four bins)     0.248378087224 vs record 0.248380 (dev 7.7e-06)\nCONTROL K4 population.py stdout: canonical 0.3 [(9.0, 0.7381), (9.5, 0.672), (10.0, 0.5997), (10.223445774193328, 0.5618), (10.5, 0.512), (11, 0.4115), (11.3, 0.3513), (11.6, 0.2829), (12.0, 0.1911)]\nCONTROL K4: PASS"
+  },
+  "K5": {
+   "script": "twins/controls/K5_fdp1_numbers.py",
+   "exit": 0,
+   "passed": true,
+   "output": "CONTROL K5 canonical E 0.2339595249552850 (dev 0.0e+00), D 0.5338909833210765 (dev 0.0e+00), D - E/A 0.0e+00\nCONTROL K5 alt       E 0.3133378835299614 (dev 0.0e+00), D 0.7150308190338850 (dev 0.0e+00), D - E/A 0.0e+00\nCONTROL K5 peak local depletion 0.668798314 (record 66.9%), summed-volume coverage 0.931460621 (record 93.1%)\nCONTROL K5 canonical z = 0: D = 1.402598351 > 1 -> INFEASIBLE (record 1.40 / 1.73)\nCONTROL K5 alt       z = 0: D = 1.733031180 > 1 -> INFEASIBLE (record 1.40 / 1.73)\nCONTROL K5: PASS"
+  },
+  "K6": {
+   "script": "twins/controls/K6_fdp1_audit.py",
+   "exit": 0,
+   "passed": true,
+   "output": "CONTROL K6 canonical f 0.422687-2.309653 (record 0.42-2.31); f=1 at 2.532015e+12 M_sun (record 2.53e+12); charge-poor contribution -0.029889 (record -0.0299)\nCONTROL K6 alt       f 0.465424-2.539528 (record 0.47-2.54); f=1 at 4.463868e+12 M_sun (record 4.46e+12); charge-poor contribution -0.017374 (record -0.0174)\nCONTROL K6: PASS"
+  }
+ },
+ "summary": {
+  "twins_failed_as_required": true,
+  "controls_pass": true
+ }
+}

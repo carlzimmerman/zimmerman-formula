@@ -1,0 +1,229 @@
+{
+  "lane": "QW5_DIFF_TRIAGE",
+  "wave": "qwen_4_push 2026-12-12",
+  "protocol": "FROZEN_CRITERIA.md (94caa046c8), sections 1-7",
+  "scope": "Triage of the 7 DIFFs / 6 findings F1-F6 and the 5 notes N1-N5 of QW5_VERIFY_NUM (VERIFY_REPORT.md, verify_results.json). Read-only over owner lanes; corrections live only in this dossier.",
+  "totals": {
+    "findings": 6,
+    "numeric_diffs": 7,
+    "typo": 2,
+    "precision": 2,
+    "stale": 1,
+    "real": 1,
+    "open": 0,
+    "notes": 5,
+    "notes_confirmed": 5,
+    "gate_words_changed": 0,
+    "owner_files_edited": 0
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "lane": "QW4_A4_HUD_JOIN",
+      "row": "A4-09",
+      "quantity": "frozen-set sha256 (FRD1SET)",
+      "reported": "f56e02b827c6dcd06bed96c8fd1afd6092270d14b758233a7cb1e29f080d049 (63 hex chars)",
+      "authoritative": "f56e02b827c6dcd06bed96c8fd1afd6092270d14b7582333a7cb1e29f080d049 (64 hex chars)",
+      "authority": "join_qw4_a4.out:93; QW4_A4_HUD_JOIN_results.json:69; independent sha256 of the REPORT's preimage string",
+      "classification": "TYPO",
+      "correction_old": "f56e02b827c6dcd06bed96c8fd1afd6092270d14b758233a7cb1e29f080d049",
+      "correction_new": "f56e02b827c6dcd06bed96c8fd1afd6092270d14b7582333a7cb1e29f080d049",
+      "destination": "QW4_A4_HUD_JOIN/REPORT.md section 2, bullet 'The frozen matched set' (line 60)",
+      "gate_effect": "none; quoted handle only, no join number depends on it",
+      "evidence": "The REPORT string is 63 characters; the run, the committed .out, the results JSON, the lane's own _scratch run logs and the verification copies all carry 64 characters. Common prefix is the first 47 characters; the REPORT then has 'a' where the run has '3' (one '3' dropped). Independent sha256('FRD1SET:AGC121790,AGC189096,AGC198477,AGC226721,AGC238961,AGC238984,AGC242019,AGC258576') = f56e02b827c6dcd06bed96c8fd1afd6092270d14b7582333a7cb1e29f080d049, matching the .out and JSON and not the REPORT."
+    },
+    {
+      "id": "F2",
+      "lane": "QW4_LENSING_HALF",
+      "row": "LENS-04",
+      "quantity": "K2d shear-identity worst relative residual",
+      "reported": "3.14e-12",
+      "authoritative": "3.150480e-12 (JSON measured 3.1504798769788067e-12)",
+      "authority": "qw4_lensing_num.out:48; qw4_lensing_num.json key K2d_gamma_identity.measured",
+      "classification": "PRECISION",
+      "correction_old": "| K2d shear identity | `gamma_t = DeltaSigma/Sigma_crit = Sigma_bar/Sigma_crit - kappa` | 3.14e-12 | <= 1e-10 | PASS |",
+      "correction_new": "| K2d shear identity | `gamma_t = DeltaSigma/Sigma_crit = Sigma_bar/Sigma_crit - kappa` | 3.15e-12 | <= 1e-10 | PASS |",
+      "destination": "QW4_LENSING_HALF/REPORT.md section 2, ray-geometry table, K2d row (line 98)",
+      "gate_effect": "none; threshold 1e-10 passes either way",
+      "evidence": "3.150480e-12 rounded to three significant figures is 3.15e-12, not 3.14e-12. The capture prints 3.150480e-12 and the JSON carries 3.1504798769788067e-12."
+    },
+    {
+      "id": "F3",
+      "lane": "QW4_LENSING_HALF",
+      "row": "LENS-22",
+      "quantity": "M1b canonical measured/predicted kappa_exc",
+      "reported": "-4.643001e-02 (both the predicted and measured numeric columns)",
+      "authoritative": "-4.6430001468e-02, i.e. -4.643000e-02 at 7 s.f. (MUTATE JSON measured -0.04643000146768926, predicted -0.046430001467690274)",
+      "authority": "qw4_lensing_MUTATE.out:42; qw4_lensing_MUTATE.json twins/M1b_mismatched_flip_canonical",
+      "classification": "PRECISION",
+      "correction_old": "`-Lambda_nd D_eff L/3` = -4.643001e-02 / -6.781066e-02 | -4.643001e-02 / -6.781066e-02",
+      "correction_new": "`-Lambda_nd D_eff L/3` = -4.643000e-02 / -6.781066e-02 | -4.643000e-02 / -6.781066e-02",
+      "destination": "QW4_LENSING_HALF/REPORT.md section 6, MUTATE table, M1b row (line 245)",
+      "gate_effect": "none; the twin is caught and the alt row already matches",
+      "evidence": "The committed MUTATE capture prints canonical kappa_exc = -4.6430001468e-02 and predicted -Lambda_nd D_eff L/3 = -4.6430001468e-02. At the REPORT's 7 significant figures both round to -4.643000e-02; the REPORT prints a spurious final '1'. The alt row (-6.781066e-02) matches the capture."
+    },
+    {
+      "id": "F4",
+      "lane": "QW4_LENSING_HALF",
+      "row": "LENS-35, LENS-38",
+      "quantity": "K4(v) record Lambda->0 ESD, canonical footing, R = 30 kpc",
+      "reported": "4G DeltaSigma = 8.680050e-11 m/s^2 ; DeltaSigma = 1.55649834e+08 Msun/kpc^2",
+      "authoritative": "4G DeltaSigma = 4.9106899386628256e-11 m/s^2 ; DeltaSigma = 88058024.42270793 Msun/kpc^2 (print: 4.910690e-11 ; 88058024.422708)",
+      "authority": "qw4_lensing_num.out:119; QW4_LENSING_HALF_results.json record_4GDeltaSigma.canonical['30 kpc']; fresh scratch rerun of the committed qw4_lensing_num.py byte-identical to the committed .out (0 diff lines)",
+      "classification": "REAL",
+      "correction_old": "| canonical | 4GDeltaSigma = 8.680050e-11 ; DeltaSigma = 1.55649834e+08 | 1.234298e-11 ; 2.21333194e+07 | 3.907653e-12 ; 7.00716698e+06 |",
+      "correction_new": "| canonical | 4GDeltaSigma = 4.910690e-11 ; DeltaSigma = 8.80580244e+07 | 1.234298e-11 ; 2.21333194e+07 | 3.907653e-12 ; 7.00716698e+06 |",
+      "destination": "QW4_LENSING_HALF/REPORT.md section 5, 'Control (3)' record-numbers table, canonical row, 30 kpc cell (line 228)",
+      "gate_effect": "none; one descriptive cell of a non-gated table, but it is a genuine REPORT-vs-run numeric discrepancy and is flagged for the owner",
+      "evidence": "REPORT/rerun ratio = 1.767582581759 in both columns. The rerun is not wrong: it is byte-identical to the committed qw4_lensing_num.out content at b81e486ac3, 8868a98052 and 1bf3e351ac (all print 4.910690e-11), stable under n = 96..1536 and umax = 1e2..1e7 r_M, and agrees with SRH1R's independent model at the same M_b (8.80576748e7 Msun/kpc^2, 4.910670e-11) to ~4e-6 relative. No committed file anywhere carries the exact values 8.680050e-11 or 1.55649834e+08 except REPORT.md line 228. The value corresponds to a uniform 1.7675826 amplitude rescale (M_b = 1.767582582e11) or to R = 19.384954 kpc, neither a documented state. Not stale in the commit sense: no committed state ever produced it."
+    },
+    {
+      "id": "F5",
+      "lane": "QW4_A1_CENTRES",
+      "row": "A1-01",
+      "quantity": "C0 worst absolute difference over the 16 printed values",
+      "reported": "4.91e-3",
+      "authoritative": "4.795651162819992e-3 (print 4.80e-03; max row canonical X-COP)",
+      "authority": "a1_numbers.out:14; a1_numbers.json C0.rows[4].abs_diff = 0.004795651162819992",
+      "classification": "TYPO",
+      "correction_old": "16/16 printed values reproduced; worst \\|diff\\| 4.91e-3",
+      "correction_new": "16/16 printed values reproduced; worst \\|diff\\| 4.80e-3 (4.795651e-3; X-COP canonical)",
+      "destination": "QW4_A1_CENTRES/REPORT.md section 8, checks table, C0 row (line 212)",
+      "gate_effect": "none; threshold <= 5e-3 still PASS",
+      "evidence": "The 16-row C0 table in a1_numbers.out has its maximum at canonical X-COP, 4.80e-03; the JSON maximum is 4.795651162819992e-3. The REPORT's 4.91e-3 mixes the digits of the alt-SLACS row (4.91e-04, six times smaller) with the exponent/magnitude of the true maximum."
+    },
+    {
+      "id": "F6",
+      "lane": "QW4_BOLTZ",
+      "row": "BOLTZ-24",
+      "quantity": "L1(b) resolution-sensitivity ratio quoted as 8.9 at Nk=60/L=300",
+      "reported": "8.9 at Nk=60/L=300",
+      "authoritative": "fresh run of the committed solver at Nk=60/L=300 with tcl=2.0, dtmax=0.2 gives L1 ratio 77.3142 (committed comparison setting Nk=80/L=350 gives 76.6828, checks.out); no committed capture contains the 8.9 value",
+      "authority": "qw4_boltz_checks.py L1 block + qw4_boltz_solve.run_one; checks.out:1 header and line 14; fresh scratch run at the named setting (see evidence)",
+      "classification": "STALE",
+      "correction_old": "The ratio is also resolution-dependent (8.9 at Nk=60/L=300, 76.7 at Nk=80/L=350), which is itself part of the FAIL.",
+      "correction_new": "The ratio is 76.68 at the committed setting (Nk=80/L=350, checks.out); a fresh Nk=60/L=300 run of the same committed script gives 77.31, so the previously quoted 8.9 at Nk=60/L=300 is withdrawn (no committed capture; not reproducible).",
+      "destination": "QW4_BOLTZ/REPORT.md 'First kill' paragraph (line 21); erratum appended to QW4_BOLTZ/DEPARTURES.md D10 (line 70)",
+      "gate_effect": "none; L1(b) FAILs on the 76.7 vs 25% line either way",
+      "evidence": "No committed .out, JSON or script prints 8.9. The committed capture is the --fast run (Nk=80/L=350; ratio 76.68). A faithful Nk=60/L=300 run of the committed solver gives 77.31 (flatness 1.168), not 8.9; the pre-D10 sign gives 83.10, so 8.9 is not a committed historical state either. Settings scan tcl in {2,6} x dtmax in {0.5,0.2,0.1} produced no 8.9. The figure is a superseded/unbacked prose number and its 'resolution-dependent' claim is withdrawn."
+    }
+  ],
+  "notes": [
+    {
+      "id": "N1",
+      "lane": "QW4_BOLTZ",
+      "quantity": "invocation ambiguity (--fast vs default)",
+      "verdict": "CONFIRMED (documentation defect)",
+      "authority": "checks.out:1 header (prod Nk=80 L=350; high Nk=140 L=500); qw4_boltz_checks.py:111-114 (default 120/500, high 240/800; --fast 80/350, 140/500); FROZEN_CRITERIA.md section 9 command line omits the flag",
+      "correction": "Record the realized command as 'python3 qw4_boltz_checks.py --fast' in an appended DEPARTURES D11/SOURCES note; the no-flag command uses Nk=120/L=500 (high 240/800) and does not reproduce checks.out (QW5_VERIFY_NUM rerun: C1 177.0, l_peak 234, L1 ratio 76.80, M1 1.40).",
+      "destination": "QW4_BOLTZ/DEPARTURES.md (append D11) or SOURCES.md command list",
+      "gate_effect": "none; numbers unchanged, provenance fixed"
+    },
+    {
+      "id": "N2",
+      "lane": "QW4_HCK1_JUNCTION",
+      "quantity": "C2 state/point count print says 16 x 2 eta x 4 = 128",
+      "verdict": "CONFIRMED (script print defect)",
+      "authority": "qw4_counts.json C2 rows = 128 keys x 4 points = 512; qw4_counts.py KEYS has 7 entries but GRID['Ht'] has 1 value, so product = 2*2*1*2*2*2*2 = 64 states",
+      "correction": "qw4_counts.py line 3 docstring 'C2 (16 binary-corner states' -> 'C2 (64 binary-corner states'; line 108 '== C2: 16 binary-corner states' -> '== C2: 64 binary-corner states'; line 124 'states 16 x 2 eta x 4 points = 128' -> 'states 64 x 2 eta x 4 points = 512'.",
+      "destination": "QW4_HCK1_JUNCTION/qw4_counts.py docstring and print statements; REPORT.md already correct (64 states / 512 points)",
+      "gate_effect": "none; JSON total 6,124 (5,580 + 512 + 32) is right"
+    },
+    {
+      "id": "N3",
+      "lane": "QW4_HCK1_JUNCTION",
+      "quantity": "fresh captures lack the mandated termination line",
+      "verdict": "CONFIRMED (capture convention defect)",
+      "authority": "fresh scratch run of qw4_verify.py ends 'done 6.2 s' with no termination line; committed qw4_verify.out ends with the wave line; qw4_*.py carry it only as a source comment (e.g. qw4_verify.py:150)",
+      "correction": "Print the termination line at the end of each script (shared constant in qw4_core.py called by qw4_counts.py, qw4_kl.py, qw4_mutate.py, qw4_verify.py) and regenerate the .out files; alternatively record in SOURCES.md that the committed .out files were post-processed to append the line.",
+      "destination": "QW4_HCK1_JUNCTION scripts (and regenerated .out); SOURCES.md if post-processing is kept",
+      "gate_effect": "none; numbers identical"
+    },
+    {
+      "id": "N4",
+      "lane": "QW4_BOLTZ",
+      "quantity": "REPORT open-step 3 says C1 = 233",
+      "verdict": "CONFIRMED (STALE prose)",
+      "authority": "checks.out:19 C1 TT 228.142; QW4_BOLTZ_results.json C1.TT 228.14231658310962; REPORT.md:108 already says 228.1; DEPARTURES D10 records 233.2 -> 228.1",
+      "correction": "REPORT.md line 144 'C1 = 233 is dominated by the tau_tc line' -> 'C1 = 228.1 is dominated by the tau_tc line'.",
+      "destination": "QW4_BOLTZ/REPORT.md 'Remaining open steps' item 3 (line 144)",
+      "gate_effect": "none; FAIL stands"
+    },
+    {
+      "id": "N5",
+      "lane": "QW4_GRID_RATIONALS",
+      "quantity": "interval-width provenance (per-case table in uncommitted _scratch_widths.out)",
+      "verdict": "CONFIRMED (provenance note, no number moved)",
+      "authority": "QW4_GRID_RATIONALS_results.json bounds: max hi-lo = 1.2819193287315497346e-34; per-case maxima 1.268740e-34 / 1.256227e-34 / 1.281919e-34 / 1.248221e-34 / 1.239168e-34 / 1.257116e-34 (canonical c/m/p, alt c/m/p), matching _scratch_widths.out's rounded 1.269/1.256/1.282/1.248/1.239/1.257e-34",
+      "correction": "REPORT.md line 52 'largest composite interval width over all six cases and all quantities: 1.3e-34' -> '...: 1.281919e-34 (max hi-lo over the committed results-JSON bounds)'; commit a small width-regeneration script/capture if the per-case table is to be quoted.",
+      "destination": "QW4_GRID_RATIONALS/REPORT.md section 2 (line 52) and/or a new committed widths capture",
+      "gate_effect": "none; the committed 1.3e-34 is confirmed",
+      "verify_note_discrepancy": "QW5_VERIFY_NUM's N5 text says '1.253e-34'; no current committed or scratch value equals 1.253e-34. The per-case values above are the actual ones. The substantive point (table only in uncommitted scratch) stands."
+    }
+  ],
+  "f4_state_matrix": {
+    "unit_4G": "m/s^2",
+    "unit_DeltaSigma": "Msun/kpc^2",
+    "rows": [
+      {"footing": "canonical", "R_kpc": 30, "fourG": "4.9106899386628256e-11", "DeltaSigma": "88058024.42270793", "report_fourG": "8.680050e-11", "report_DeltaSigma": "1.55649834e+08", "verdict": "DIFF/REAL"},
+      {"footing": "canonical", "R_kpc": 100, "fourG": "1.2342982908200522e-11", "DeltaSigma": "22133319.430779397", "report_fourG": "1.234298e-11", "report_DeltaSigma": "2.21333194e+07", "verdict": "MATCH"},
+      {"footing": "canonical", "R_kpc": 300, "fourG": "3.907653461081925e-12", "DeltaSigma": "7007166.980799633", "report_fourG": "3.907653e-12", "report_DeltaSigma": "7.00716698e+06", "verdict": "MATCH"},
+      {"footing": "alt", "R_kpc": 30, "fourG": "5.27858173941185e-11", "DeltaSigma": "94655025.1659666", "report_fourG": "5.278582e-11", "report_DeltaSigma": "9.46550252e+07", "verdict": "MATCH"},
+      {"footing": "alt", "R_kpc": 100, "fourG": "1.3474718042757316e-11", "DeltaSigma": "24162736.098572023", "report_fourG": "1.347472e-11", "report_DeltaSigma": "2.41627361e+07", "verdict": "MATCH"},
+      {"footing": "alt", "R_kpc": 300, "fourG": "4.285749522424585e-12", "DeltaSigma": "7685165.238065041", "report_fourG": "4.285750e-12", "report_DeltaSigma": "7.68516524e+06", "verdict": "MATCH"}
+    ],
+    "ratio_reported_to_rerun": 1.767582581759,
+    "radius_scan_canonical_4G": {
+      "5 kpc": "7.718416265e-10",
+      "10 kpc": "2.318230038e-10",
+      "15 kpc": "1.246099464e-10",
+      "16 kpc": "1.135292534e-10",
+      "17 kpc": "1.041586722e-10",
+      "18 kpc": "9.614383382e-11",
+      "19 kpc": "8.921965149e-11",
+      "20 kpc": "8.318435974e-11",
+      "25 kpc": "6.190011484e-11",
+      "30 kpc": "4.910689939e-11",
+      "40 kpc": "3.460101455e-11",
+      "50 kpc": "2.665138168e-11",
+      "100 kpc": "1.234298291e-11",
+      "300 kpc": "3.907653461e-12"
+    },
+    "radius_reproducing_report_value_kpc": 19.384954,
+    "implied_Mb_solar": "1.767582582e+11",
+    "stable_under": "n in {96,192,384,768,1536}: identical to 15 digits; umax in {1e2,1e3,1e4,1e5,1e6,1e7} r_M: identical to 11+ digits",
+    "historical_state_test": {
+      "b81e486ac3": "prints 4.910690e-11 / 88058024.422708",
+      "8868a98052": "prints 4.910690e-11 / 88058024.422708",
+      "1bf3e351ac": "prints 4.910690e-11 / 88058024.422708",
+      "script_diff_b81_to_current": "only the appended termination print (num.py) and comment (lib); K4(v) block unchanged"
+    },
+    "independent_model_check": "SRH1R's own srh1r_model.dsig_exact at layout(1e11, 0.3, canonical, one1) gives DeltaSigma(30 kpc) = 8.80576748e7 Msun/kpc^2 = 4.910670e-11, agreeing with the lane to ~4e-6 relative",
+    "variants_tried": "law-halo profile variants (no -1/2, sqrt(1+x^2)-1), NFW-like profile, SRH1R set-case f in {0.3,0.5,0.7,0.8,0.9,0.95,0.99}: none gives 8.680050e-11",
+    "bias_note": "No committed state, setting, footing, radius, quadrature or profile variant reproduces the REPORT value. The rerun is not wrong; the REPORT cell is a REPORT-only number -> REAL."
+  },
+  "adjacent_observations": [
+    {
+      "item": "QW4_BOLTZ REPORT.md line 17 prints T0 = -0.231; checks.out:14 and the results JSON give T0 = -0.23923311762348484 (REPORT BOLTZ-14 rerun matched -0.239).",
+      "status": "probable additional TYPO/STALE, not part of F1-F6; flagged to the owner, not counted in the totals.",
+      "destination": "QW4_BOLTZ/REPORT.md 'First kill' paragraph (line 17)"
+    }
+  ],
+  "sources": {
+    "criteria_commit_this_lane": "94caa046c8",
+    "owner_lanes_read": [
+      "qwen_4_push/AGENTS_2026_12_11/QW4_A4_HUD_JOIN (criteria d7b4da9e38; content 5171ce2761, 5aab505633, c6182c0ea7, 10b1fea78a)",
+      "qwen_4_push/AGENTS_2026_12_11/QW4_LENSING_HALF (criteria ffa1ba7e3b; content b81e486ac3; D11 8868a98052; formatting 1bf3e351ac)",
+      "qwen_4_push/AGENTS_2026_12_11/QW4_A1_CENTRES (criteria 50ee7d60ea + 68ce4d20cb; content bf55ad6d76, b81e486ac3, c891713b21, 4e3b3e9501, e4cbd3dcf3)",
+      "qwen_4_push/AGENTS_2026_12_11/QW4_BOLTZ (criteria 5ba9fee1a1; result 849698cc47; correction 321eb6f521; wording a262e77fd9)",
+      "qwen_4_push/AGENTS_2026_12_11/QW4_HCK1_JUNCTION (criteria 5bb5e36a80; content 19fd6ec222, c85fac41c6, 2f6f6a8837)",
+      "qwen_4_push/AGENTS_2026_12_11/QW4_GRID_RATIONALS (criteria bb63a7af59; content 9196320f9c)"
+    ],
+    "verification_inputs": [
+      "qwen_4_push/AGENTS_2026_12_12/QW5_VERIFY_NUM/VERIFY_REPORT.md",
+      "qwen_4_push/AGENTS_2026_12_12/QW5_VERIFY_NUM/verify_results.json"
+    ],
+    "scratch_only": "All reruns and instrumentation lived in a byte-identical copy outside the repository; no owner file was run in place or edited. Scratch is not committed."
+  },
+  "termination_line": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

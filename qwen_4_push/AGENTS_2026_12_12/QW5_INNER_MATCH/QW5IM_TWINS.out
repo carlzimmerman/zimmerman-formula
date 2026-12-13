@@ -1,0 +1,61 @@
+====================================================================================================
+QW5_INNER_MATCH  C11 twins (must FAIL on content) and controls (must PASS)
+====================================================================================================
+----------------------------------------------------------------------------------------------------
+TWIN T1_q2_softened.py  (exit 1; expected 1 = caught)
+    T1 q2=+0.5 : c4_target = -0.820919394 ; a4 = -2.075995e+05 ; roots [73136.9391792328]
+    T1 measured : q2_fit=+5.002007e-01 c2=+0.00e+00 c4=-8.209194e-01 c3=+3.974220 rho(0+)=+9.484819e-01 rho_min=-3.192511e-02 max|p|=5.000e-01
+    T1 frozen C2 gate : q2 False c2 True c4 True rho0>=0 True => C2 FAIL
+    T1 frozen C3 gate : C_u>=0 on [0,u_m] False (measured C_u_min=-5.209e+01, rho_min=-3.193e-02) ; |p|<1 True
+    T1 firing gate : the softened cusp c4<0 drives rho NEGATIVE inside the central region (rho_min=-3.192511e-02 < 0) -> C3/C5 positivity REJECTS the member; the C2 q2-target fit also fails (|q2_fit-q2|=2.0e-04 > 1e-6).
+    T1 softened-cusp twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+TWIN T2_join_at_012.py  (exit 1; expected 1 = caught)
+    T2 annulus inner face : C(0.12x)=-1.816e-28 C'(0.12x)=27.520213
+    T2 inward extension to 0.1194 x : C_min=-1.963266e+00 C(end)=-1.963266e+00 rho_min=+1.209697e-02 rho(end)=+1.372962e-02 max|p|=0.0908
+    T2 lemma : a regular inner carrier has C(0)=0 and rho=C_u/(4 pi u^2)>=0 => C_u>=0 => C>=0 on [0,u1];
+               C(u1)=0 then forces C_u(u1)=0, but the annulus member has C_u(0.12x)=27.520213 > 0.
+    T2 |p|=1 hit below the face at u = 12.170120543410922 (0.1085 x_ta)
+    T2 firing gate : the inward extension hits |p| = 1 at 0.1085 x_ta, so no member with |p| < 1 can be completed below that radius (the frozen C3/C6 |p|<1 gate), and the C^1 join at u1 with C(u1)=0, C'(u1)>0 contradicts C(0)=0 and C_u>=0 (the frozen C6 endpoint gate).
+    T2 join-at-0.12x twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+TWIN T3_record_cusp.py  (exit 1; expected 1 = caught)
+    T3 q2=1 : c4 = -eta^2 q2/(4(1-|q2|)) has denominator 0.0 -> the construction is undefined
+    T3 numeric witness of the order-u^0 mismatch (canonical c, eta=1.812092044):
+        u0=1e-04 p=0.999999994 1-|p|=6.077e-09 RHS=-5.403033 LHS(C=C'=0)=0.000000
+        u0=1e-03 p=0.999999000 1-|p|=1.000e-06 RHS=-3.283477 LHS(C=C'=0)=0.000000
+        u0=1e-02 p=0.999900020 1-|p|=9.998e-05 RHS=-3.284006 LHS(C=C'=0)=0.000000
+    T3 symbolic lim (Q-C)/(1-|p|) for q2=1, C=c4 u^4 : 1/(c4 - q4) ; the order-u^0 balance 0 = eta^2/(q4-c4) has no finite root
+    T3 record-cusp twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+TWIN T4_c2_positive.py  (exit 1; expected 1 = caught)
+    T4 mutated carrier c2=0.050 : q2_fit=+1.245884 (family B predicts 1+c2=1.050) rho(0+)=+7.095207e+00 c3=+0.018029
+    T4 frozen C2 q2 gate : |q2_fit - 0| <= 1e-6 -> FAIL
+    T4 positive-cusp twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+CONTROL C1_canonical_gates.py  (exit 0; expected 0 = pass)
+    C1 canonical roots: [-620.4343637454318]
+    C1 measured: q2_fit=-5.91e-07 c2=+0.0e+00 c4=-0.0e+00 rho(0+)=+4.3041e-03 Cp_min=+5.41e-14 max|p|=1.488e-03 Qmono=True
+    C1 frozen gates: C2 PASS C3 PASS
+    C1 control: PASS
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+CONTROL C2_annulus_reproduction.py  (exit 0; expected 0 = pass)
+    C2 control: C(0.8x)=113.069458747 vs 113.069458747 (rel 0.00e+00) ; C(x)=118.899446481 vs 118.899446481 (rel 0.00e+00) ; C(3.5x)=-3.90e-18
+    C2 control: PASS
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+CONTROL C3_inversion_identity.py  (exit 0; expected 0 = pass)
+    C3 inversion branch |B| = +1 B : u^2 p/(1-|p|) - B = 0
+    C3 inversion branch |B| = -1 B : u^2 p/(1-|p|) - B = 0
+    C3 origin balance root : c4 = eta**2*q2/(4*(q2 - 1))
+    C3 control: PASS
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+====================================================================================================
+C11 :: twins 4/4 FAILED AS REQUIRED ; controls 3/3 PASS
+run 12.1 s
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

@@ -1,0 +1,102 @@
+QW5_FORMATION_ENERGY task 1: the action-level comoving energy
+footings separately, never pooled; kappa = 1/2, 5.41 and L* FITTED
+python 3.13.9; numpy 1.26.4; sympy 1.13.1
+
+[A1 symbolic] substitution identity residual: 0
+   dlam_dX_minus_3X2_over_XM3       = 0
+   Xprime_minus_XM_over_3u2         = 0
+   Xprime_in_lambda                 = 0
+   rho_com_minus_const              = 0
+[A1 numeric] frozen grid: dlam/dX dev 1.178e-13; cell-rule |w-c| 7.105e-15; X' range 0.3274..1.2714
+[A1 numeric] S-cos grid (N=2400): dlam/dX dev 2.694e-14; density dev 5.551e-17; X' dev 6.933e-16; charge spread max/min 1.240e+08
+[A1d quadrature order] right-endpoint errors ['3.672e-01', '1.838e-01', '9.193e-02'] -> order ['1.00', '1.00']
+                      midpoint(lambda only) errors ['1.090e-01', '5.473e-02', '2.742e-02'] -> order ['0.99', '1.00']
+                      midpoint(lambda+X) errors  ['4.003e-04', '1.024e-04', '2.589e-05'] -> order ['1.97', '1.98']
+
+[A1]
+  measured:  substitution residual 0; three S-cos closed forms symbolic 0; numeric deviations <= 1.18e-13; label cell weights == c_i to 7.11e-15; right-endpoint order ['1.00', '1.00'], cell-midpoint order ['1.97', '1.98']
+  threshold: symbolic residuals identically 0; float residuals <= 1e-12; right-endpoint quadrature first order, cell-midpoint quadrature (lambda and X both at the cell midpoint) second order
+  PASS
+  reading:   The volume form is dx = X' dlambda: the field functional in the label frame is int dlambda X' f(X), the comoving density is dlambda/dV = 1/(4 pi X^2 X'), and on the S-cos family (lambda = u^3, uniform comoving density) all three are exact closed forms. The label cell weights ARE the trapezoid weights of the label measure (the two agree identically), and the two quadratures of the potential are first order (right endpoint, the record's convention) and second order (cell midpoint).
+
+[A2 symbolic] C-variation - EL density = 0
+   deltaF/deltaQ - W'(p) (times dQ) = 0
+   EL density + split equation/(eta^2 x^2) = 0
+   W'(p) - p/(1-|p|) = 0
+[A2 numeric multiplier] dF/dX_i / (-c_i W'(p)) per shell: ['0.999771', '0.999899', '0.999929'] (spread from 1: 2.294e-04)
+
+[A2]
+  measured:  C-variation residual 0, deltaF/deltaQ residual 0, EL-vs-split residual 0, exact discrete ratios dF/dX_i / (-c_i W'(p)) = ['0.999771', '0.999899', '0.999929'] (spread from 1: 2.29e-04)
+  threshold: symbolic residuals identically 0; the exact discrete multiplier ratio within 1e-3 of exactly 1
+  PASS
+  reading:   The C-variation of the label-frame action reproduces the frozen split equation exactly, and the Q-variation is exactly W'(p): the Lagrange multiplier of the continuity statement Q_tau + V Q_x = 0 is the field W'(p), and it is the SAME slot that enters the shell equation with coefficient +1. The discrete check confirms the factor is 1, not 1/2 and not 2.
+
+[A3 symbolic] interior energy residual = 0
+[A4] single phantom residual 0; doubled phantom residual V1*W1*c1
+
+[A3]
+  measured:  dE/dtau - (boundary work) residual = 0 (interior, 3-shell model, shell equations imposed)
+  threshold: identically 0
+  PASS
+  reading:   The action-level comoving energy E = int dlambda [X' f(X) + V^2/2 - (1+lambda)/X] is conserved along the shell equations up to the boundary work at the two material edges, L2 V_max - L1 V_min, which is exactly what the record's K-E ledger books. The identity is exact: the field's dF/dtau contribution -sum c_i W'(p(X_i)) V_i cancels the W' term of the shell equations term by term.
+
+[A4]
+  measured:  single-phantom residual 0; doubled-phantom residual V1*W1*c1
+  threshold: single identically 0 and doubled nonzero (the coefficient is exactly 1)
+  PASS
+  reading:   Phantom counted once: the coefficient of W'(p) in the shell force and the coefficient of W in F are each exactly +1; doubling either leaves the residual -c_i W_i V_i, i.e. a spurious energy source of that size (TW4).
+  [A5] frozen single-stream canonical: SHELL_CROSSING at tau=134.4199 (steps 6943)
+  [A5] frozen single-stream alt      : SHELL_CROSSING at tau=154.9558 (steps 7134)
+  [A5] multi-stream CIC canonical: tau=135.4334 steps 1817 crossings 0
+        com_rank   drift 1.7226e-03  E0 -28.122434
+        com_mid    drift 7.4298e-04  E0 -27.939090
+        com_cic    drift 1.3846e-03  E0 -28.070185
+        eul_qw5    drift 1.3862e-03  E0 -28.070239
+  [A5] multi-stream CIC alt      : tau=155.9694 steps 1900 crossings 0
+        com_rank   drift 1.7217e-03  E0 -25.579226
+        com_mid    drift 7.4297e-04  E0 -25.412462
+        com_cic    drift 1.3823e-03  E0 -25.531702
+        eul_qw5    drift 1.3839e-03  E0 -25.531752
+  [A5] multi-stream rank canonical: STEPCAP tau=119.9094 steps 60000 crossings 53769
+        com_rank   drift 2.1288e-04  E0 -28.122592
+        com_mid    drift 2.1568e-03  E0 -27.939248
+        com_cic    drift 4.2553e-03  E0 -27.866963
+        eul_qw5    drift 4.2536e-03  E0 -27.867020
+  [A5] multi-stream rank alt      : STEPCAP tau=138.2120 steps 60000 crossings 53456
+        com_rank   drift 2.1432e-04  E0 -25.579370
+        com_mid    drift 2.1553e-03  E0 -25.412606
+        com_cic    drift 4.2546e-03  E0 -25.346858
+        eul_qw5    drift 4.2530e-03  E0 -25.346910
+
+[A5]
+  measured:  comoving (midpoint) drift 7.4298e-04 / 7.4297e-04 vs Eulerian 1.3862e-03 / 1.3839e-03 -> improvement factor 1.87 (gate 1e-4 and >= 3)
+  threshold: comoving drift <= 1e-4 on both footings AND Eulerian/comoving >= 3
+  FAIL
+  reading:   The comoving quadrature is the action's, but the drift of the continuation is NOT set by the quadrature: it is set by the FORCE representation. On the CIC instrument's trajectory every energy definition drifts by 1.4e-3-4.5e-3, while on the frozen system's own (rank) force the same definitions drift by 2.1e-4. The gate FAILS; the decomposition below is the finding.
+
+[A5b decomposition, reported]
+   canonical CIC : com_rank 1.723e-03 com_mid 7.430e-04 com_cic 1.385e-03 eul 1.386e-03
+   canonical rank: com_rank 2.129e-04 com_mid 2.157e-03 com_cic 4.255e-03 eul 4.254e-03
+   alt       CIC : com_rank 1.722e-03 com_mid 7.430e-04 com_cic 1.382e-03 eul 1.384e-03
+   alt       rank: com_rank 2.143e-04 com_mid 2.155e-03 com_cic 4.255e-03 eul 4.253e-03
+
+[A6 symbolic] background source residual 0; ramp source residual 0; eta source residual 0
+[A6 coef] finite-difference error 2.68e-11 (dE/deta -0.233236 vs -0.233236; dE/dmu -0.166667 vs -0.166667; dE/dA -0.486000 vs -0.486000)
+[A6 witness] 3-shell controlled eta(0.7(1+0.25 sin 2tau)): E - int(dF/deta etadot) drift 4.618e-03; E alone drift 2.422e-01 (E0 -0.757195, 12001 steps)
+[A6 muvar reported] steps 613 tau 40.06: drift with eta-work 1.3064e-04, without 1.2206e-04, no work at all 1.3599e-04 (the frozen mu modulation has period 1.5e3 tau: too slow to separate the term at this window - reported, not used as the witness)
+
+[A6]
+  measured:  source residuals 0 / 0 / 0; finite-difference coefficient error 2.68e-11; accumulation witness: corrected drift 4.618e-03, uncorrected 2.422e-01 (ratio 52); frozen muvar (reported) with 1.3064e-04 vs without 1.2206e-04
+  threshold: symbolic source residuals identically 0; the three source coefficients verified by finite differences to 1e-5; the corrected energy conserved to 1e-4 and the uncorrected one at least 100x driftier
+  FAIL
+  reading:   A6 did not close - see residuals.
+[A0 anchor action] read-only sources unchanged: True
+    formation_core.py sha256=32ec3dd762ac83f1 -> 32ec3dd762ac83f1
+    qw4_formation.py sha256=36e17cf4ca7b6ef3 -> 36e17cf4ca7b6ef3
+    FROZEN_CRITERIA.md sha256=46ab93d7747ca4d9 -> 46ab93d7747ca4d9
+    qw5_continuations.out sha256=f3fd6d3c6eef8625 -> f3fd6d3c6eef8625
+
+action: 4/6 checks PASS; wall 77.2s; peak RSS 308.2 MB
+wrote _scratch/sec_action.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

@@ -1,0 +1,52 @@
+== D1: S2 (distributional transport) on the analytic fold flow — exact symbolic residuals
+  flow r(lambda,t) = lambda + A(t) lambda^2, A(t) = -t/(2 lambda0), lambda0 = 1;
+  fold label lambda* = 1/t, fold radius R_fold = 1/(2t): at t = 2 the shell lambda = 1/2
+  sits exactly at r = R_fold = 1/4 with J = dr/dlambda = 0.  The shell set includes it.
+  psi = 1 + r + r^2 : sympy residual 0; rational cross-check +2.207531782845e+00 + -2.207531782845e+00 = +0.0e+00 (exact residual 0) -> PASS
+  psi = r^3         : sympy residual 0; rational cross-check +2.732940880420e-01 + -2.732940880420e-01 = +0.0e+00 (exact residual 0) -> PASS
+  psi = 2 r^2 - r   : sympy residual 0; rational cross-check -2.718316091762e+00 + +2.718316091762e+00 = +0.0e+00 (exact residual 0) -> PASS
+[D1 S2 exact on the analytic fold flow (fold shell with J = 0 included)] measured: three polynomial tests, 25 shells; every residual exactly 0; fold shell present = True
+    threshold: symbolic residual exactly 0 and rational residual exactly 0
+    PASS
+
+== D2: S3c (jump formula) on AMENDMENT A2 configuration C1 — exact rational crossings
+  all trajectories are linear in t, so g_i(t) = r_i(t) - R(t) = alpha + beta t has the
+  rational root t_c = -alpha/beta; sigma = sign(R' - r') = -sign(beta).
+  [2, 101/50] zeta = (t-a)^2(b-t)^2            : -int zeta' Q = -5.281951e-11 (87 numerator digits); atom sum = -5.281951e-11; residual 0; crossings 9, tangencies 1 -> PASS
+  [2, 101/50] zeta = (t-a)(b-t)(t-(a+b)/2)     : -int zeta' Q = +2.891433e-12 (64 numerator digits); atom sum = +2.891433e-12; residual 0; crossings 9, tangencies 1 -> PASS
+  [2, 21/10] zeta = (t-a)^2(b-t)^2            : -int zeta' Q = -3.386017e-07 (369 numerator digits); atom sum = -3.386017e-07; residual 0; crossings 48, tangencies 1 -> PASS
+  [2, 21/10] zeta = (t-a)(b-t)(t-(a+b)/2)     : -int zeta' Q = -5.622852e-07 (275 numerator digits); atom sum = -5.622852e-07; residual 0; crossings 48, tangencies 1 -> PASS
+  [2, 9/4] zeta = (t-a)^2(b-t)^2            : -int zeta' Q = -1.680328e-05 (698 numerator digits); atom sum = -1.680328e-05; residual 0; crossings 112, tangencies 1 -> PASS
+  [2, 9/4] zeta = (t-a)(b-t)(t-(a+b)/2)     : -int zeta' Q = -2.527672e-05 (525 numerator digits); atom sum = -2.527672e-05; residual 0; crossings 112, tangencies 1 -> PASS
+  the fold shell lambda = 1/2: r(t) - R(t) = 0 identically at t = 2, 2.02, 2.1, 2.25: True; it contributes m to Q at every t and no atom (S3c tangency).
+[D2 S3c exact jump formula on C1 (three windows x two tests, tangency included)] measured: every exact residual 0; crossings per (window,test) [9, 9, 48, 48, 112, 112]; tangencies [1, 1, 1, 1, 1, 1]
+    threshold: exact zero in Fraction arithmetic on every window and test
+    PASS
+
+== D2b: one shell with two crossings (entering, then leaving) — exact sum over events
+  r(t) = (t-2)^2, R = 1, m = 7/5, zeta = t(4-t)(1+t): crossings at t = 1 (entering, sigma = +1) and t = 3 (leaving, sigma = -1); -int zeta' Q = 42/5; atom sum = 42/5; residual 0 -> PASS
+[D2b S3c with two crossings per shell: the finite sum over events] measured: residual 0 exactly
+    threshold: exact zero
+    PASS
+
+== D3: the count ledger is the same finite sum of the same atoms — exact correspondence
+  step 0 [2, 201/100]: Delta Q = -1/250; sum sigma m = -1/250; q_in - q_out = -1/250; residual 0
+  step 8 [52/25, 209/100]: Delta Q = -1/200; sum sigma m = -1/200; q_in - q_out = -1/200; residual 0
+  step 9 [209/100, 21/10]: Delta Q = -1/250; sum sigma m = -1/250; q_in - q_out = -1/250; residual 0
+[D3 exact ledger = exact atom sum on every output step of [2.0, 2.1]] measured: every exact residual 0 over 10 steps; total Delta Q = -77/1000
+    threshold: exact zero in Fraction arithmetic, every step
+    PASS
+
+== D4: independent high-precision quadrature of the same two sides (support, not proof)
+  window [2, 2.02], zeta = (t-a)^2(b-t)^2: 60-digit quadrature -int zeta' Q = -5.2819514429991476274e-11; atom sum = -5.2819514429991476274e-11; relative difference 2.3917e-59
+[D4 independent 60-digit quadrature agrees with the exact jump formula] measured: relative difference 2.3917e-59
+    threshold: <= 1e-40
+    PASS
+
+== summary of the distributional checks
+  D1 PASS; D2 PASS; D2b PASS; D3 PASS; D4 PASS
+  reading: S2 and S3c are exact identities on the finite shell measure, not approximations;
+  the count ledger and the distributional jump formula carry the same atom weights sigma m.
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

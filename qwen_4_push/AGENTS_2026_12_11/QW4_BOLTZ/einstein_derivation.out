@@ -1,0 +1,45 @@
+QW4_BOLTZ: linearized Einstein tensor, conformal Newtonian gauge
+metric ds^2 = a^2 [-(1+2 Psi) d eta^2 + (1-2 Phi) dx^2]; 
+background checked below (G^0_0 at epsilon^0 must be -3 (a'/a)^2 / a^2)
+
+background G^0_0 (epsilon^0) = -3*Derivative(a(eta), eta)**2/a(eta)**4
+  -> equals -3 H^2/a^2 with H = a'/a: True
+
+G^0_0 (coefficient of epsilon) =
+   2*(3*Psi(eta, z)*Derivative(a(eta), eta)**2 - a(eta)**2*Derivative(Phi(eta, z), (z, 2)) + 3*a(eta)*Derivative(Phi(eta, z), eta)*Derivative(a(eta), eta))/a(eta)**4
+
+G^0_z (coefficient of epsilon) =
+   2*(-a(eta)*Derivative(Phi(eta, z), eta, z) - Derivative(Psi(eta, z), z)*Derivative(a(eta), eta))/a(eta)**3
+
+G^z_z (coefficient of epsilon) =
+   2*(2*Psi(eta, z)*a(eta)*Derivative(a(eta), (eta, 2)) - Psi(eta, z)*Derivative(a(eta), eta)**2 + a(eta)**2*Derivative(Phi(eta, z), (eta, 2)) + 2*a(eta)*Derivative(Phi(eta, z), eta)*Derivative(a(eta), eta) + a(eta)*Derivative(Psi(eta, z), eta)*Derivative(a(eta), eta))/a(eta)**4
+
+G^x_x (coefficient of epsilon) =
+   (4*Psi(eta, z)*a(eta)*Derivative(a(eta), (eta, 2)) - 2*Psi(eta, z)*Derivative(a(eta), eta)**2 + 2*a(eta)**2*Derivative(Phi(eta, z), (eta, 2)) - a(eta)**2*Derivative(Phi(eta, z), (z, 2)) + a(eta)**2*Derivative(Psi(eta, z), (z, 2)) + 4*a(eta)*Derivative(Phi(eta, z), eta)*Derivative(a(eta), eta) + 2*a(eta)*Derivative(Psi(eta, z), eta)*Derivative(a(eta), eta))/a(eta)**4
+
+Fourier form (d_z -> i k):  with H = a'/a,
+
+  G^0_0 = (1/a^2) [ 6 H^2 Psi + 2 k^2 Phi + 6 H Phi' ]
+  G^0_z = -(2 i k/a^2) [ Phi' + H Psi ]
+  G^x_x - G^z_z = k^2 (Phi - Psi)/a^2
+
+Einstein equations G^mu_nu = 8 pi G T^mu_nu with
+  T^0_0 = -rho (1+delta),  T^0_z = -i (rho+p) theta / k,  T^x_x - T^z_z = (rho+p) sigma
+give, using 8 pi G a^2 rho_tot = 3 H^2:
+
+  (0-0):   k^2 Phi + 3 H (Phi' + H Psi) = -(3/2) H^2 sum_i Omega_i delta_i
+  (0-i):   k^2 (Phi' + H Psi) = 4 pi G a^2 sum_i (rho_i + p_i) theta_i
+  slip :   k^2 (Phi - Psi) = 12 pi G a^2 sum_i (rho_i + p_i) sigma_i
+
+The anisotropic stress of radiation with Theta = sum_l (-i)^l (2l+1) Theta_l P_l is
+  (rho+p) sigma = (2/3) rho Theta_2,  so  k^2 (Phi-Psi) = 8 pi G a^2 sum_{gamma,nu} rho_i Theta_{2,i}
+  = 3 H^2 (Omega_gamma Theta_2 + Omega_nu N_2).
+
+Eliminating (Phi' + H Psi) between (0-0) and (0-i) gives the algebraic Poisson form
+the solver uses:
+  k^2 Phi = -(3/2) H^2 sum_i Omega_i [ delta_i + 3 H (1+w_i) theta_i / k^2 ]
+and the slip gives Psi = Phi - 3 H^2 (Omega_gamma Theta_2 + Omega_nu N_2)/k^2.
+(0-i) is then NOT used to solve: it is the solver's consistency check K3.
+
+Termination: qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED;
+footings never pooled; adopts nothing; changes no gate word.

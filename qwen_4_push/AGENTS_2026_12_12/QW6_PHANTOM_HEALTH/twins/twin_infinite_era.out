@@ -1,0 +1,173 @@
+====================================================================================================
+QW6_PHANTOM_HEALTH — mutational state: infinite_era
+====================================================================================================
+join arms: A1 (Omega_m 0.306) / A2 (Omega_m 0.373); z_q = 0.68, Delta z_q = 0.82, H_0 = 67.74 km/s/Mpc
+crossings: A1 z = 0.630542, A2 z = 0.743323
+record equation: A psi_tt = B Laplacian psi  (ELV1.D3.km1_energy_conserved), c_s^2 = B/A  (DRV1.reduced_scalar)
+
+----------------------------------------------------------------------------------------------------
+K0 — the record's own algebra (DRV1.Scalar, QW4_HEALTH_CONST C-I anchor)
+     A(1,1)=20.000000000000 (20), B(1)=4.000000000000 (4), c_s^2(1,1)=0.200000000000 (1/5)
+     c_s^2 = B/A identity, worst relative deviation 0.00e+00 over 5 points
+     Schur complement at k=1,5,50 (eps=0.7, alpha=r*eps=0.91): A = 23.428571428571 (23.428571428571), B = 4.791208791209 (4.791208791209); dev 9.2e-14 / 3.7e-16 -> coefficients are k-INDEPENDENT
+K0   PASS  record algebra reproduced: A=20, B=4, c_s^2=1/5 at (1,1); c_s^2=B/A; A,B k-independent
+
+----------------------------------------------------------------------------------------------------
+K1 / C3 — the join's committed values reproduced by the join's own imported model
+     A1 z=0.0 w=-0.95472777 (committed -0.95472777) ; A1 z=0.5 w=-0.97395577 (committed -0.97395577) ; A1 z=1.0 w=-1.11029519 (committed -1.11029519) ; A1 z=2.0 w=-1.55993644 (committed -1.55993644)
+     worst |w_fresh - w_committed| = 0.00e+00 over both arms, 5 z values each
+     crossing: A1 0.630542 (committed 0.630542), A2 0.743323 (committed 0.743323); dev 0.0e+00
+K1/C3 PASS  join reproduced: w to 0.0e+00, crossing to 0.0e+00
+
+----------------------------------------------------------------------------------------------------
+K2 — the phantom era's extent on the join's own w(z)
+     A1: w < -1 at every z in (0.630542, 300] : YES (0 of 4000 points above -1); w(3)=-2.04792 w(10)=-4.97095 w(100)=-41.55205
+     A2: w < -1 at every z in (0.743323, 300] : YES (0 of 4000 points above -1); w(3)=-2.04564 w(10)=-4.97105 w(100)=-41.55290
+K2   PASS  the phantom era covers every z in (z_cross, 300] on both arms; w(3) = -2.04792 (A1)
+
+----------------------------------------------------------------------------------------------------
+K3 — the record's fluid route: c_a^2 = w - (1/3)(dw/dln a)/(1+w), from the join's w(z)
+     A1:
+       z=0.10 w=-0.9477 ca2= -0.6428 | z=0.30 w=-0.9501 ca2= -1.5313 | z=0.50 w=-0.9740 ca2= -4.2265 | z=0.60 w=-0.9932 ca2=-17.9326 | z=0.63 w=-0.9999 ca2=-1002.6168 | z=0.70 w=-1.0169 ca2= +7.6183 | z=0.80 w=-1.0445 ca2= +2.9332 | z=1.00 w=-1.1103 ca2= +1.0649 |
+       z=1.50 w=-1.3188 ca2= -0.1142 | z=2.00 w=-1.5599 ca2= -0.6765 | z=3.00 w=-2.0479 ca2= -1.4477 | z=5.00 w=-2.9271 ca2= -2.4930 | z=10.00 w=-4.9710 ca2= -4.5956 | z=30.00 w=-13.1001 ca2=-12.7530 | z=100.00 w=-41.5520 ca2=-41.2146 |
+     A2:
+       z=0.10 w=-0.9024 ca2= -0.8070 | z=0.30 w=-0.9096 ca2= -1.3630 | z=0.50 w=-0.9391 ca2= -2.5601 | z=0.60 w=-0.9611 ca2= -4.2830 | z=0.63 w=-0.9686 ca2= -5.3733 | z=0.70 w=-0.9874 ca2=-13.6983 | z=0.80 w=-1.0175 ca2= +9.9111 | z=1.00 w=-1.0878 ca2= +1.8046 |
+       z=1.50 w=-1.3051 ca2= -0.0069 | z=2.00 w=-1.5520 ca2= -0.6393 | z=3.00 w=-2.0456 ca2= -1.4403 | z=5.00 w=-2.9270 ca2= -2.4926 | z=10.00 w=-4.9710 ca2= -4.5957 | z=30.00 w=-13.1004 ca2=-12.7533 | z=100.00 w=-41.5529 ca2=-41.2155 |
+     A1 above the crossing, 3000 points in (z_cross, 30]: c_a^2 < 0 at 2920, c_a^2 > 0 at 80 ; the positive window [0.640, 1.414]
+     A2 above the crossing, 3000 points in (z_cross, 30]: c_a^2 < 0 at 2923, c_a^2 > 0 at 77 ; the positive window [0.753, 1.494]
+     READING: the sign of c_a^2 does NOT track the sign of (1+w): it is negative on both sides of the
+     crossing and positive in a window above it, because the w-evolution term -(1/3)(dw/dln a)/(1+w)
+     dominates and diverges AT the crossing.  The join alone therefore supplies no negative-sound-speed
+     theorem; that is a model reading, reported as such (FROZEN_CRITERIA.md sec. 1).
+K3   PASS  c_a^2(z) tabulated; its sign is not aligned with (1+w): negative on both sides, positive in a window above the crossing
+
+----------------------------------------------------------------------------------------------------
+K4 — the phantom era's conformal duration eta_ph (Mpc), candidate (b)'s own quantity
+     A1: eta(3)=4173.863 eta(10)=7343.341 eta(100)=10559.797 eta(300)=11213.036 Mpc ; doubling 100->300 changes it by +6.1861%
+     A2: eta(3)=3520.009 eta(10)=6391.815 eta(100)=9307.664 eta(300)=9901.954 Mpc ; doubling 100->300 changes it by +6.3850%
+K4   PASS  eta_ph finite on both arms: 4173.863 Mpc (A1, z_max=3), 3520.009 Mpc (A2)
+
+----------------------------------------------------------------------------------------------------
+K5 — candidate (b) FROZEN TEST: E(k) = k * eta_ph * |c_s| and the E <= 1 bar at k = 100 and 1 Mpc^-1
+     A1|cs1.0|zmax3:
+       k=1e-05 E=4.174e-02 log10A=0.02 |  k=1e-04 E=4.174e-01 log10A=0.18 |  k=1e-03 E=4.174e+00 log10A=1.81 |  k=1e-02 E=4.174e+01 log10A=18.13 |  k=1e-01 E=4.174e+02 log10A=181.27 |  k=1e+00 E=4.174e+03 log10A=1812.69 |  k=1e+01 E=4.174e+04 log10A=18126.86 |  k=1e+02 E=4.174e+05 log10A=181268.56 |  k=1e+03 E=4.174e+06 log10A=1812685.55 |  k=1e+06 E=4.174e+09 log10A=1812685553.27 |
+     A1|cs1.0|zmax300:
+       k=1e-05 E=1.121e-01 log10A=0.05 |  k=1e-04 E=1.121e+00 log10A=0.49 |  k=1e-03 E=1.121e+01 log10A=4.87 |  k=1e-02 E=1.121e+02 log10A=48.70 |  k=1e-01 E=1.121e+03 log10A=486.98 |  k=1e+00 E=1.121e+04 log10A=4869.76 |  k=1e+01 E=1.121e+05 log10A=48697.60 |  k=1e+02 E=1.121e+06 log10A=486975.97 |  k=1e+03 E=1.121e+07 log10A=4869759.69 |  k=1e+06 E=1.121e+10 log10A=4869759689.09 |
+     A1|cs0.1|zmax3:
+       k=1e-05 E=4.174e-03 log10A=0.00 |  k=1e-04 E=4.174e-02 log10A=0.02 |  k=1e-03 E=4.174e-01 log10A=0.18 |  k=1e-02 E=4.174e+00 log10A=1.81 |  k=1e-01 E=4.174e+01 log10A=18.13 |  k=1e+00 E=4.174e+02 log10A=181.27 |  k=1e+01 E=4.174e+03 log10A=1812.69 |  k=1e+02 E=4.174e+04 log10A=18126.86 |  k=1e+03 E=4.174e+05 log10A=181268.56 |  k=1e+06 E=4.174e+08 log10A=181268555.33 |
+     A2|cs1.0|zmax3:
+       k=1e-05 E=3.520e-02 log10A=0.02 |  k=1e-04 E=3.520e-01 log10A=0.15 |  k=1e-03 E=3.520e+00 log10A=1.53 |  k=1e-02 E=3.520e+01 log10A=15.29 |  k=1e-01 E=3.520e+02 log10A=152.87 |  k=1e+00 E=3.520e+03 log10A=1528.72 |  k=1e+01 E=3.520e+04 log10A=15287.20 |  k=1e+02 E=3.520e+05 log10A=152872.04 |  k=1e+03 E=3.520e+06 log10A=1528720.35 |  k=1e+06 E=3.520e+09 log10A=1528720352.49 |
+     bar E <= 1 at k = 100 Mpc^-1 (10 kpc well): E = 4.174e+05 (A1, |c_s|=1) -> FAIL
+     bar E <= 1 at k =   1 Mpc^-1 ( 1 Mpc well): E = 4.174e+03 (A1, |c_s|=1) -> FAIL
+     log10 of the growth factor at 10 kpc: 181268.56 (A1, |c_s|=1, z_max=3)
+K5   PASS  candidate (b): the E <= 1 bar FAILS at both pooling wavenumbers on both arms (E(100 Mpc^-1) = 4.174e+05)
+
+----------------------------------------------------------------------------------------------------
+K6 / C6 — the exact mode integration psi'' + 2H psi' - |c_s|^2 k^2 psi = 0 (record's own equation)
+     k=1e-04 Mpc^-1: ODE lnA =     0.051511 ; k*eta*|c_s| =     0.417386 ; ln(a_s/a_e) = -0.897382 ; predicted    -0.479996 ; rel dev 1.11e+00  (INFO: below the WKB range, abs offset 0.53)
+     k=1e-03 Mpc^-1: ODE lnA =     2.873497 ; k*eta*|c_s| =     4.173863 ; ln(a_s/a_e) = -0.897382 ; predicted     3.276481 ; rel dev 1.23e-01  (INFO: below the WKB range, abs offset 0.40)
+     k=1e-02 Mpc^-1: ODE lnA =    40.180004 ; k*eta*|c_s| =    41.738627 ; ln(a_s/a_e) = -0.897382 ; predicted    40.841246 ; rel dev 1.62e-02
+     k=1e-01 Mpc^-1: ODE lnA =   415.798965 ; k*eta*|c_s| =   417.386273 ; ln(a_s/a_e) = -0.897382 ; predicted   416.488892 ; rel dev 1.66e-03
+K6/C6 PASS  the exact integration reproduces the closed form lnA = k*eta*|c_s| + ln(a_start/a_end) to 1.62e-02 relative at k >= 0.01 Mpc^-1 (the O(1) offset is 0.69)
+
+----------------------------------------------------------------------------------------------------
+K7 — THE DECISIVE STRUCTURAL TEST: k_max * eta_ph * |c_s| <= 1 is required for E <= 1
+     A1 |c_s|=0.1: k_max* = 2.3959e-03 Mpc^-1, cut-off length 1/k = 417.4 Mpc = 0.417 Gpc (= eta_ph); ratio k_gal/k_max* = 4.174e+04 ; k_cl/k_max* = 4.174e+02
+     A1 |c_s|=1.0: k_max* = 2.3959e-04 Mpc^-1, cut-off length 1/k = 4173.9 Mpc = 4.174 Gpc (= eta_ph); ratio k_gal/k_max* = 4.174e+05 ; k_cl/k_max* = 4.174e+03
+     A2 |c_s|=0.1: k_max* = 2.8409e-03 Mpc^-1, cut-off length 1/k = 352.0 Mpc = 0.352 Gpc (= eta_ph); ratio k_gal/k_max* = 3.520e+04 ; k_cl/k_max* = 3.520e+02
+     A2 |c_s|=1.0: k_max* = 2.8409e-04 Mpc^-1, cut-off length 1/k = 3520.0 Mpc = 3.520 Gpc (= eta_ph); ratio k_gal/k_max* = 3.520e+05 ; k_cl/k_max* = 3.520e+03
+     READ: the largest cut-off that keeps the amplification <= e sits 5.6 decades BELOW the 10 kpc well
+     scale in wavenumber; a cut-off at any astrophysical scale leaves E = k*eta*|c_s| >> 1 at the well.
+K7   PASS  the structural test: k_max* = 2.396e-04 Mpc^-1 vs k_gal = 100 Mpc^-1, a factor 4.17e+05 apart
+
+----------------------------------------------------------------------------------------------------
+K8 — candidate (a): does the action's gradient term impose a finite k_max?
+     dispersion in the record's convention: A omega^2 = B k^2, so omega^2 = c_s^2 k^2, c_s^2 = B/A = 0.200000 at (eps,alpha)=(1,1)
+     K0 proved A and B are k-INDEPENDENT: a k-independent gradient coefficient cannot produce k_max;
+     with c_s^2 < 0 the symbol is negative for EVERY k, i.e. omega^2 -> -infinity as k -> infinity.
+     mass term, m = H_0, |c_s|=0.1: k_Jeans = 2.2596e-03 Mpc^-1 (length 442.563 Mpc); unstable set is k > k_Jeans -> an IR cut, the WRONG direction
+     mass term, m = H_0, |c_s|=1.0: k_Jeans = 2.2596e-04 Mpc^-1 (length 4425.634 Mpc); unstable set is k > k_Jeans -> an IR cut, the WRONG direction
+     mass term, m = mu_K = 198/Mpc (MKV1, the record's own mass scale), |c_s|=0.1: k_Jeans = 1.9800e+03 Mpc^-1 (length 0.001 Mpc); unstable set is k > k_Jeans -> an IR cut, the WRONG direction
+     mass term, m = mu_K = 198/Mpc (MKV1, the record's own mass scale), |c_s|=1.0: k_Jeans = 1.9800e+02 Mpc^-1 (length 0.005 Mpc); unstable set is k > k_Jeans -> an IR cut, the WRONG direction
+     mass term, m = 1/L* (L* = 25 pc FITTED), |c_s|=0.1: k_Jeans = 4.0000e+05 Mpc^-1 (length 0.000 Mpc); unstable set is k > k_Jeans -> an IR cut, the WRONG direction
+     mass term, m = 1/L* (L* = 25 pc FITTED), |c_s|=1.0: k_Jeans = 4.0000e+04 Mpc^-1 (length 0.000 Mpc); unstable set is k > k_Jeans -> an IR cut, the WRONG direction
+     with mu_K the instability is confined to k > 198/|c_s| Mpc^-1 (below 5.05 kpc at |c_s|=1) and its rate there
+     is Gamma = sqrt(|c_s|^2 k^2 - mu_K^2) -> |c_s| k UNBOUNDED: the mass shifts the onset, it does not cap the growth.
+       k = 1e+03 Mpc^-1: Gamma = 9.802e+02 Mpc^-1, exponent E = 4.091e+06 (z_max=3, A1)
+       k = 1e+04 Mpc^-1: Gamma = 9.998e+03 Mpc^-1, exponent E = 4.173e+07 (z_max=3, A1)
+       k = 1e+06 Mpc^-1: Gamma = 1.000e+06 Mpc^-1, exponent E = 4.174e+09 (z_max=3, A1)
+     quartic term, |c_s|=0.1: a UV cut k_max = |c_s|/sqrt(c4) exists, but E_max = |c_s| eta/(2 ell);
+       E_max <= 1 requires ell = sqrt(c4)/|c_s| >= 208.7 Mpc = 0.209 Gpc (comoving) = 0.05 x the conformal horizon eta_ph
+     quartic term, |c_s|=1.0: a UV cut k_max = |c_s|/sqrt(c4) exists, but E_max = |c_s| eta/(2 ell);
+       E_max <= 1 requires ell = sqrt(c4)/|c_s| >= 2086.9 Mpc = 2.087 Gpc (comoving) = 0.50 x the conformal horizon eta_ph
+     the record's action (QX17 RESULT.md:21): Q depends on |grad Phi|^2 only; there is NO (Laplacian)^2 term.
+     Its only mass scale is mu_K = 198/Mpc (MKV1), and it cuts at LOW k (above): the only UV cut needs a NEW
+     coefficient c4 with the dimensions of a length squared -- a new postulate, not an action coefficient.
+K8   PASS  candidate (a) REFUTED: no action coefficient gives a finite k_max; a mass term cuts at low k (wrong direction); a k^4 cut needs a new coefficient
+
+----------------------------------------------------------------------------------------------------
+K9 — candidate (c): the expansion rate and Hubble friction Gamma = -H + sqrt(H^2 + |c_s|^2 k^2) vs |c_s| k
+     A1 z=1 k=   1.0 Mpc^-1: H=2.010e-04  Gamma=9.997990e-01  |c_s|k=1.000000e+00  ratio=0.999799019
+     A1 z=1 k=  10.0 Mpc^-1: H=2.010e-04  Gamma=9.999799e+00  |c_s|k=1.000000e+01  ratio=0.999979900
+     A1 z=1 k= 100.0 Mpc^-1: H=2.010e-04  Gamma=9.999980e+01  |c_s|k=1.000000e+02  ratio=0.999997990
+     A1 z=2 k=   1.0 Mpc^-1: H=2.229e-04  Gamma=9.997771e-01  |c_s|k=1.000000e+00  ratio=0.999777090
+     A1 z=2 k=  10.0 Mpc^-1: H=2.229e-04  Gamma=9.999777e+00  |c_s|k=1.000000e+01  ratio=0.999977707
+     A1 z=2 k= 100.0 Mpc^-1: H=2.229e-04  Gamma=9.999978e+01  |c_s|k=1.000000e+02  ratio=0.999997771
+     A1 z=3 k=   1.0 Mpc^-1: H=2.517e-04  Gamma=9.997483e-01  |c_s|k=1.000000e+00  ratio=0.999748323
+     A1 z=3 k=  10.0 Mpc^-1: H=2.517e-04  Gamma=9.999748e+00  |c_s|k=1.000000e+01  ratio=0.999974829
+     A1 z=3 k= 100.0 Mpc^-1: H=2.517e-04  Gamma=9.999975e+01  |c_s|k=1.000000e+02  ratio=0.999997483
+     ratio -> 1 as k -> infinity for every fixed H: friction reduces the LOW-k rate (Gamma -> |c_s|^2 k^2/(2H)), it never removes growth.
+K9   PASS  candidate (c) REFUTED: at k=100 Mpc^-1 the damped rate is 0.999997 of the free rate (friction is negligible); no k_max
+
+----------------------------------------------------------------------------------------------------
+K10 — candidate (d): the record's own G8 / S14b health conditions (eps>0, 0<alpha<2, A>0, B>0, c_s^2>0)
+     (eps,alpha)=(1.00,1.00) healthy band                 A= +20.0000 B=  +4.0000 c_s^2= +0.20000  health=YES
+     (eps,alpha)=(-0.10,1.00) ghost band -2/3<eps<0        A= -68.0000 B=  +4.0000 c_s^2= -0.05882  health=NO
+     (eps,alpha)=(0.10,3.00) no-ghost branch alpha>2      A= +92.0000 B=  -1.3333 c_s^2= -0.01449  health=NO
+     (eps,alpha)=(0.10,1.00) healthy band eps=0.1         A= +92.0000 B=  +4.0000 c_s^2= +0.04348  health=YES
+     The phantom sign required by the rule is c_s^2 < 0 (or the ghost A < 0, which is worse).  Health
+     requires c_s^2 > 0.  The two are contradictory: the health conditions cannot CUT OFF the instability,
+     they EXCLUDE the regime.  Morawetz's own side conditions (A,B > 0) are exactly what the phantom branch
+     violates.
+K10  PASS  candidate (d) REFUTED: S14b/G8 health (c_s^2>0) and the phantom sign (c_s^2<0) are contradictory
+
+----------------------------------------------------------------------------------------------------
+K11 — the premise: is 'w < -1 => c_s^2 < 0' supplied by the record?
+     (i) the record's scalar quadratic form: the phantom NEC violation puts the sign in B (no-ghost branch)
+         or in A (ghost branch); either way A*B < 0 and c_s^2 = B/A < 0 -- PROVED in Lean (cs2_neg_of_product_neg),
+         but the w->A,B dictionary is a READING: the join has no perturbation sector (QW5 REPORT sec.11 item 5).
+     (ii) the join's own fluid route (K3): c_a^2 is negative on both sides of the crossing and POSITIVE in a
+         window above it -- the sign of c_a^2 is not the sign of (1+w).
+     WORD for the premise: PROVED (scope: the record's quadratic form with the phantom sign in either
+     principal coefficient) / NOT SUPPLIED by the join's w(z) alone (OPEN: the DE sector's own c_s^2(z)).
+
+----------------------------------------------------------------------------------------------------
+CONTROLS
+C1   PASS  w = -1 marginal control (c_s^2 = 0): amplification = 1.000000000000 (bar |x-1| < 1e-9); the record's p = -rho case has constant rho (ELV1.FRW.lambda_rho_const)
+C2   PASS  healthy band: c_s^2(1,1) = 0.200000000000 > 0 ; ODE with c_s^2 = +1 at k = 1 Mpc^-1: amplification = 0.437027256 <= 1 (no growth)
+C4   PASS  record algebra (A=20, B=4, c_s^2=1/5; c_s^2=B/A)
+C5   PASS  ODE convergence at k = 0.1 Mpc^-1: lnA 60000 -> 415.798964765, 120000 -> 415.798964784, rel 4.43e-11 (bar 1e-6)
+C6   PASS  analytic vs exact exponent (K6): worst rel dev 1.62e-02 (bar 5e-2)
+
+----------------------------------------------------------------------------------------------------
+VERDICT
+     candidate a_gradient   REFUTED
+     candidate c_friction   REFUTED
+     candidate d_health     REFUTED
+     candidate b_duration REFUTED: finite eta_ph = 4173.863 Mpc bounds E at each fixed k but gives no finite k_max;
+       the k_max that would make E <= 1 is 2.396e-04 Mpc^-1, 5.6 decades below k_gal
+
+     candidates passing (i)^(ii)^(iii): 0 of 4
+     WORD: NO-GO
+     pre-registered hard stop: the rule dies; NO data are graded in this lane (SLACS / X-COP / G13a / KIDS are not read).
+
+----------------------------------------------------------------------------------------------------
+TWINS (each must FAIL on content)
+T3 infinite_era: asserts a finite-duration bound uniform in k; sup_k E(k) = 1.121e+10 > 1 (even at z_max = 300 and beyond).  Assertion FALSE
+
+results written: twins/QW6_PHANTOM_HEALTH_MUTATE_infinite_era.json
+
+QW6_PHANTOM_HEALTH COMPLETE: 11/11 checks PASS; controls 5/5 PASS.
+TWIN infinite_era: FAILS ON CONTENT as required
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

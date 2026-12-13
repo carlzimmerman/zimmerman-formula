@@ -1,0 +1,71 @@
+QW5_GATE_PATHS build -- gate matrix and ranked minimal paths
+footings separate: canonical a0 = 9.3603e-11, alt a0 = 1.1312e-10 m/s^2
+
+GATE MATRIX (26 leaf rows; shortfall = amount outside the line, positive = short)
+id     word can               word alt                      line measured can shortfall can  ratio can
+G0a    PASSES                 PASSES                           -           -           -          -
+G0b    NO-GO (PROVEN)         NO-GO (PROVEN)                   1      0.0857     +0.9143    11.6686
+G1     PASSES                 PASSES                     5.2e-27     1.9e-34          +0 2.73684e+07
+G2     FAILS                  FAILS                       0.1614     8.1e-06   +0.161392    19925.9
+G3     PASSES                 PASSES                           1       0.173          +0    5.78035
+G4     PASSES                 PASSES                           -           -           -          -
+G5     PASSES                 PASSES                           -           -           -          -
+G6     PASSES                 PASSES                        21.7          25          +0      0.868
+G7     PASSES                 PASSES                           -           -           -          -
+G8     PASSES                 PASSES                           -           -           -          -
+G9     PASSES                 PASSES                           1     1.7e-07          +0 5.88235e+06
+G10a   PASSES                 PASSES                       0.066      0.0563          +0    1.17229
+G10b   NOT DECIDED (RED TEAM) PASSES                        0.15        0.17       +0.02   0.882353
+G10c   FAILS                  FAILS                         -0.1      -0.422      +0.322   0.236967
+G10d   NOT DECIDED (RED TEAM) NOT DECIDED (RED TEAM)        0.15        0.21       +0.06   0.714286
+G11a   FAILS                  FAILS                            2         6.2        +4.2   0.322581
+G11b   NOT DECIDED            NOT DECIDED                      -           -           -          -
+G11c   PASSES                 PASSES                           2     0.62621          +0    3.19382
+G12    PASSES                 PASSES                        7.24        7.72       +0.48   0.937824
+G13a   FAILS                  FAILS                            2       4.408      +2.408   0.453721
+G13b   NOT DECIDED            NOT DECIDED                      1       1.095      +0.095   0.913242
+G13c   NOT DECIDED            NOT DECIDED                      2         2.6        +0.6   0.769231
+G13d   NOT DECIDED            NOT DECIDED                      -           -           -          -
+G14    PASSES                 PASSES                           -           -           -          -
+G15    NOT DECIDED            NOT DECIDED                      3        0.38       +2.62    7.89474
+G16    NOT DECIDED            NOT DECIDED                      -           -           -          -
+
+TALLY (17 top rows, adopted words, per footing): 10 PASSES / 4 FAILS / 2 NOT DECIDED / 1 NO-GO
+
+PATHS, ranked (-coverage, postulates, conflicts, -falsifiability, id)
+1  P_ALL17              coverage 4  postulates 10  conflicts 10  falsifiability 2
+      moves G0b   NO-GO (PROVEN) -> PASSES  [P4; D_3 >= 1]
+      moves G2    FAILS -> RETIRED  [P5; not a pass]
+      moves G13a  FAILS -> PASSES  [P7; +0.551 / +0.328]
+      moves G15   NOT DECIDED -> PASSES  [P5]
+      moves G16   NOT DECIDED -> PASSES  [P8]
+2  P_G2_DATA            coverage 1  postulates  0  conflicts 1  falsifiability 1
+      moves G2    FAILS -> RETIRED  [not a pass: the row leaves the tally as RETIRED]
+      moves G15   NOT DECIDED -> PASSES  [LAW_FIRST_EXCLUDED: anchor - gamma_hat >= 3 sigma_b; form B predicts gamma_v - 1 = 8.1e-6]
+3  P_DISC_SHAPE         coverage 1  postulates  1  conflicts 2  falsifiability 1
+      moves G16   NOT DECIDED -> PASSES  [conditional on a blind pass under G16-P (an equation-selected shape)]
+4  P_CLUSTER_U          coverage 1  postulates  1  conflicts 4  falsifiability 2
+      moves G13a  FAILS -> PASSES  [+4.408 / +4.074 -> +0.551 / +0.328 (can); -0.299 / -0.447 (alt); all four cells |Z| <= 2]
+5  P_TWO_LENGTH         coverage 1  postulates  2  conflicts 4  falsifiability 2
+      moves G2    FAILS -> PASSES  [gamma_v - 1 from 8.1e-6 to >= 0.1614: 19,926x]
+6  P_ACTION_TERM        coverage 1  postulates  2  conflicts 7  falsifiability 2
+      moves G0b   NO-GO (PROVEN) -> PASSES  [D_3 >= 1: must beat 0.08570 / 0.07770 by 11.67x / 12.87x, and A5 >= 1 (currently 0.603236 / 0.546476, 1.66x / 1.83x)]
+7  P_CENTRAL_Q2NEG      coverage 0  postulates  1  conflicts 0  falsifiability 2
+8  P_SYMMETRISER        coverage 0  postulates  1  conflicts 0  falsifiability 1
+9  P_FORMATION_DONOR    coverage 0  postulates  2  conflicts 0  falsifiability 2
+
+VERDICT: INCOMPATIBILITY
+  pair: G10c central mass vs the carrier's positive-cusp class
+    a: SLACS median f_DM(<R_E) = 60.5% Chabrier (50.0-67.0) / 31.0% Salpeter (10.0-41.0)
+    b: the full carrier member predicts 1.10% / 1.14% Chabrier, 0.62% / 0.65% Salpeter
+    number: 55.0x / 53.1x short (Chabrier); 50.0x / 47.7x (Salpeter); the strongest central redistribution (f = 1) reaches 41.89% / 42.27%, 1.444x / 1.431x short
+  pair: G11a added mass vs the supply accounting
+    a: the fixed-shape solution needs m >= 0.836789 (can) / 0.787286 (alt) at the 73.683 chi^2 line
+    b: the supply ceiling mF <= A gives m <= 0.78004 at z = 0.3 and 0.52262 at z = 0
+    number: 1.0728x over at z = 0.3 (can); 1.5064x over at z = 0 (can)
+  pair: G2 boost vs G6 floor (two lengths)
+    a: a wide-binary boost at 2-30 kAU needs a switch between 10 AU and 2 kAU
+    b: G6 needs L* >= 21.7 pc = 4.48e6 AU; the G2-passing filter is at 6.978 kAU
+    number: 641x below the G6 floor
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

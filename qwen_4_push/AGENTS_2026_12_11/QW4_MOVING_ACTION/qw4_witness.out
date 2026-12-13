@@ -1,0 +1,45 @@
+==============================================================================
+QW4 witness verification (Astra's explicit nonzero example, exact rationals)
+==============================================================================
+data: b=200 x=112 T=120 p=1/501760001 (=1.993e-09) q=237332430297/2007040004
+      gap T-1-q = 1505330179/2007040004 = 3/4 + x^2 p = 1505330179/2007040004
+[PASS] 1a H = b^2 S + h is the ZERO polynomial on the slice (identically, not just at nodes)  :: H-poly coefficients = [Fraction(0, 1), Fraction(0, 1)]
+[PASS] 1b Pdir = D + x^2 w(p) vanishes identically (constant in s): D + x^2 p/(1-p) = 0  :: Pdir = 0; equivalently p/(1-p) = 1/501760000 = 1/(b^2 x^2) = 1/501760000
+[PASS] 1c p/(1-p) = 1/(b^2 x^2) exactly
+[PASS] 1d |p| < 1 (subcap)  :: p = 1.993e-09
+[PASS] 1e density h >= 2 on [0,1/25] (h = 3-u, u in [24/25,1]; endpoint-checked, h affine in s)  :: min h = 2 (= 2 at s=0)
+[PASS] 1f p > 0
+[PASS] 1g path constant in its parameter e (H = Pdir = 0 identically): rate zero, hs premise trivial
+[PASS] 1h rate(0,s) = (1-s)^2 (H^2 + b^2 x^2 Pdir^2) = 0 at the witness
+[PASS] 2a v = z' exactly (polynomial derivative)
+[PASS] 2b a = v' exactly
+[PASS] 2c v and a match the handoff forms 2u-3u^2/4 and -2+3u/2
+[PASS] 2d u v - z = u^2 (3-u) = u^2 h identically (hc premise identity)
+[PASS] 2e C - q = -u z = u^3 - u^4/4 = u^3(1-u/4) exactly (mass-split structure)
+[PASS] 2f min(C-q) and min(Q-q) on [0,1/25] strictly positive (hmin premise q <= Q)  :: min(C-q)=0.672399, min(Q-q)=0.672422
+[PASS] 2g inner C strictly positive: C(1/25) = q + (24/25)*0.700416... > 0  :: C(1/25) = 118.922374
+[PASS] 2h Q(0) = T - 1 exactly (hQ premise)  :: Q(0) = 119
+[PASS] 2i gap T-1-q = 3/4 + x^2 p < 0.751 and <= 104/100 (hgap premise)  :: gap = 0.75002500
+[PASS] 2j actionToInfall numeric premises: 200<=b, 112<=x, 119<=T, q<=120  :: b=200, x=112, T=120, q=118.249975
+[PASS] 2k hmass: (24/25) z(1/25) <= q  :: (24/25)z(1/25) = -0.672399 <= q = 118.249975
+[PASS] 2l hden: 0 <= h on [0,1/25]
+[PASS] 2m hf: At + U(0)*Ur = f*T exactly (At = T - 1/b^2, f = 1 - 1/(b^2 T))  :: At = 4799999/40000, fT = 4799999/40000
+[PASS] 2n edge conclusion D = (f-1)T at s=0 (consistent with the edge theorem)
+[PASS] 2o hS: S = A + 0*s^2/2 + Phi with A = S + T s, Phi = -T s (definitional)
+[PASS] 2p hD: S' = D exactly (S affine, slope -1/b^2 = D)
+[PASS] 2q hA/hg: A' = At = T - 1/b^2 and Phi' = -T exactly
+[PASS] 3a sign test: p -> -p alone makes the p residual exactly -2/b^2  :: residual = -1/20000 = -2/b^2 = -5.000e-05
+[PASS] 3b stationarity lost: rate(0,s) = 4 x^2 (1-s)^2 / b^2 > 0, so the hs premise fails  :: rate(0,0) = 784/625 = 4x^2/b^2 (nonzero => integral of rate nonzero => not stationary)
+[PASS] 3c recorded explicitly: f is UNCHANGED by the sign test (f depends only on b, T); observing f > 99% would miss the failure -- the failure is non-stationarity
+[PASS] 3d consistent recomputation retains Q'(0) = T-1 and q' <= 120, gap' <= 104/100  :: q' = 118.250025, gap' = 0.74997500
+[PASS] 4a interior Poisson identity u*dPhi/du - Phi = 1 + Q holds EXACTLY as polynomials in u  :: lhs=[Fraction(239339470301, 2007040004), Fraction(0, 1), Fraction(12544, 501760001), Fraction(1, 1), Fraction(-1, 4)]
+[PASS] 4b Phi_int'(0) = -(1+Q(0)) = -T (hg premise of actionToInfall reproduced)  :: Phi'(0) = -120
+[PASS] 4c At_int = At = T - 1/b^2 and hf retained under the interior variant
+[PASS] 4d scope recorded: the interior variant supplies the gradient at s = 0 by the Q(0)=T-1 identity; no time evolution, no grid certification, not a cosmological solution
+[PASS] 5 conclusion value: f = 1 - 1/(b^2 T) >= 99/100 with exact slack  :: f = 4799999/4800000 = 0.999999792; slack = 0.009999792
+
+witness checks passed: 34/34
+QW4 WITNESS EXACT PASS
+[lane note appended after the run: the mandated wave termination line]
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

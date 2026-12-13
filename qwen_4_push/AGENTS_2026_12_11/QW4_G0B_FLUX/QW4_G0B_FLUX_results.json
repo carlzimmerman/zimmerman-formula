@@ -1,0 +1,786 @@
+{
+ "lane": "QW4_G0B_FLUX",
+ "checks": {
+  "K4 record identity at moving R_3 (corrected sign, all six S-cos runs)": {
+   "measured": "ratios corr = [0.9123, 1.0068]; old = [0.3526, 0.4281]",
+   "threshold": "corr in [0.75,1.25] and old <= 0.65 for all six",
+   "pass": true
+  },
+  "K10 MUTATE M1 record arm (slipped sign caught on all six)": {
+   "measured": "max old ratio = 0.4281",
+   "threshold": "<= 0.65 for all six",
+   "pass": true
+  },
+  "K4_band_sensitivity": {
+   "0.1": {
+    "ratio_corr_median": 0.9105654938780301,
+    "ratio_corr_range": [
+     0.8965066541517422,
+     0.9601238632510004
+    ],
+    "ratio_old_median": 0.385197450828212
+   },
+   "0.2": {
+    "ratio_corr_median": 0.8270194621640465,
+    "ratio_corr_range": [
+     0.8045123838510758,
+     0.8357952445208892
+    ],
+    "ratio_old_median": 0.45080987299051645
+   }
+  },
+  "K4_secondary_seed": {
+   "n": 18,
+   "ratio_corr_median": 0.9823784835594898,
+   "ratio_old_median": 0.3620428097360827
+  },
+  "K5 target reached (D3 >= 1, benchmark logM 10.75 z 0.3)": {
+   "measured": "D3_canonical = 0.08570, D3_alt = 0.07770",
+   "threshold": "D3 >= 1 in the benchmark cell (both footings separately)",
+   "pass": false
+  },
+  "K6 charitable sensitivity (D3 >= 1 - X/(C_law/M_b))": {
+   "measured": "canonical 0.08570 vs 0.39676; alt 0.07770 vs 0.45352",
+   "threshold": "D3 >= required in the benchmark cell (both footings separately)",
+   "pass": false
+  },
+  "K7 donor debit": {
+   "measured": "max residual = 0.00e+00; all availability inequalities",
+   "threshold": "|residual| <= 1e-12 and gain,Q_req <= P_patch in all cells",
+   "pass": true
+  },
+  "K8 energy balance": {
+   "measured": "max residual = 0.0e+00; max Q_req/M_pass = 0.2711",
+   "threshold": "residual <= 1e-12 and Q_req <= M_pass in all cells",
+   "pass": true
+  },
+  "K9 share-fit independence": {
+   "measured": "min shortfall = 4.628x; CMB tokens = none",
+   "threshold": "shortfall >= 1.5 under every X in {5.2137,5.4096,5.4112,5.41} and no CMB input token",
+   "pass": true
+  },
+  "K11 phantom twins caught": {
+   "measured": "residuals = [-1.0, 1.0]",
+   "threshold": "each equals the planted term to <=1e-9 relative and |residual| >= 1e-6",
+   "pass": true
+  },
+  "K12 C0 reader control vs R6CONV z=0": {
+   "measured": "max rel deviation over 18 cells = 2.220e-15",
+   "threshold": "<= 1e-6",
+   "pass": true
+  },
+  "K4_runs": [
+   {
+    "footing": "canonical",
+    "logMb": 9.0,
+    "t0": 0.5600067547924092,
+    "t1": 13.318194279732753,
+    "z0": 5.524696164429772,
+    "z1": -2.220446049250313e-16,
+    "Q0": 4704684.92136295,
+    "Q1": 866918190.9575229,
+    "dQ": 862213506.0361599,
+    "I": 786614262.705597,
+    "I_old": 369092510.5913493,
+    "ratio": 0.9123195788498907,
+    "ratio_old": 0.42807553814387844,
+    "band": "0.05"
+   },
+   {
+    "footing": "canonical",
+    "logMb": 10.45,
+    "t0": 0.44001705393016327,
+    "t1": 13.318194279732753,
+    "z0": 6.086529766431035,
+    "z1": -2.220446049250313e-16,
+    "Q0": 86702248.4519923,
+    "Q1": 24395152646.089813,
+    "dQ": 24308450397.63782,
+    "I": 24473222313.80765,
+    "I_old": 8570877156.870436,
+    "ratio": 1.0067783800890016,
+    "ratio_old": 0.35258838044663315,
+    "band": "0.05"
+   },
+   {
+    "footing": "canonical",
+    "logMb": 11.5,
+    "t0": 0.4000030829360167,
+    "t1": 13.318194279732753,
+    "z0": 6.302147259737839,
+    "z1": -2.220446049250313e-16,
+    "Q0": 735546286.335325,
+    "Q1": 277311251296.42725,
+    "dQ": 276575705010.0919,
+    "I": 275235713543.9042,
+    "I_old": 102111581105.71352,
+    "ratio": 0.9951550644474039,
+    "ratio_old": 0.3691993882904053,
+    "band": "0.05"
+   },
+   {
+    "footing": "alt",
+    "logMb": 9.0,
+    "t0": 0.5600694755604464,
+    "t1": 13.319412397206396,
+    "z0": 5.5245949039601765,
+    "z1": 0.0,
+    "Q0": 4803081.680354666,
+    "Q1": 866918190.9575167,
+    "dQ": 862115109.277162,
+    "I": 790524243.9544985,
+    "I_old": 366473027.7917467,
+    "ratio": 0.9169590411393107,
+    "ratio_old": 0.42508595876369104,
+    "band": "0.05"
+   },
+   {
+    "footing": "alt",
+    "logMb": 10.45,
+    "t0": 0.4400007464082016,
+    "t1": 13.319412397206396,
+    "z0": 6.0867724016506,
+    "z1": 0.0,
+    "Q0": 87968118.56178525,
+    "Q1": 24395152646.08982,
+    "dQ": 24307184527.528034,
+    "I": 23624055993.11999,
+    "I_old": 9602918379.554482,
+    "ratio": 0.9718960238428932,
+    "ratio_old": 0.3950650215650899,
+    "band": "0.05"
+   },
+   {
+    "footing": "alt",
+    "logMb": 11.5,
+    "t0": 0.4000000526624816,
+    "t1": 13.319412397206396,
+    "z0": 6.302318918405232,
+    "z1": 0.0,
+    "Q0": 755301816.3702509,
+    "Q1": 277311251296.4271,
+    "dQ": 276555949480.0569,
+    "I": 267912597653.2649,
+    "I_old": 107367634285.91147,
+    "ratio": 0.9687464621786585,
+    "ratio_old": 0.38823114992741825,
+    "band": "0.05"
+   }
+  ],
+  "K5_bench": {
+   "canonical": {
+    "logMb": 10.75,
+    "z": 0.3,
+    "D3": 0.08569697400929531,
+    "C_over_Mb": 8.968268269898465,
+    "D3_z0": 0.09038523275397223,
+    "C_z0": 9.977537916543751,
+    "D3_z22": 0.0560046686263415,
+    "C_z22": 2.576227174478312
+   },
+   "alt": {
+    "logMb": 10.75,
+    "z": 0.3,
+    "D3": 0.07770124482766187,
+    "C_over_Mb": 9.89978881654255,
+    "D3_z0": 0.0818865694849359,
+    "C_z0": 11.009893588535334,
+    "D3_z22": 0.0511941886649263,
+    "C_z22": 2.8691252605882576
+   }
+  },
+  "K7_rows": [
+   {
+    "footing": "canonical",
+    "logMb": 9.0,
+    "gain_Msun": 866918190.9575229,
+    "debit_Msun": 866918190.9575229,
+    "Qreq_Msun": 14143097995.092926,
+    "P_patch_Msun": 59500000000.0,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "canonical",
+    "logMb": 10.45,
+    "gain_Msun": 24395152646.089813,
+    "debit_Msun": 24395152646.089813,
+    "Qreq_Msun": 159349273223.36508,
+    "P_patch_Msun": 1676937844102.3474,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "canonical",
+    "logMb": 11.5,
+    "gain_Msun": 277311251296.42725,
+    "debit_Msun": 277311251296.42725,
+    "Qreq_Msun": 585517459504.8755,
+    "P_patch_Msun": 18815552078001.86,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "canonical",
+    "logMb": 10.75,
+    "gain_Msun": 43218936714.622055,
+    "debit_Msun": 43218936714.622055,
+    "Qreq_Msun": 200096129427.7473,
+    "P_patch_Msun": 3345930884882.5767,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "alt",
+    "logMb": 9.0,
+    "gain_Msun": 866918190.9575167,
+    "debit_Msun": 866918190.9575167,
+    "Qreq_Msun": 16129157162.482536,
+    "P_patch_Msun": 59500000000.0,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "alt",
+    "logMb": 10.45,
+    "gain_Msun": 24395152646.08982,
+    "debit_Msun": 24395152646.08982,
+    "Qreq_Msun": 191494211514.5491,
+    "P_patch_Msun": 1676937844102.3474,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "alt",
+    "logMb": 11.5,
+    "gain_Msun": 277311251296.4271,
+    "debit_Msun": 277311251296.4271,
+    "Qreq_Msun": 826445457737.7021,
+    "P_patch_Msun": 18815552078001.86,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "alt",
+    "logMb": 10.75,
+    "gain_Msun": 43256752017.360695,
+    "debit_Msun": 43256752017.360695,
+    "Qreq_Msun": 252479379291.93463,
+    "P_patch_Msun": 3345930884882.5767,
+    "residual": 0.0,
+    "pass_": true
+   }
+  ],
+  "K8_rows": [
+   {
+    "footing": "canonical",
+    "logMb": 9.0,
+    "Q_Msun": 866918190.9575229,
+    "phi_over_c2": 4.015685637826841e-08,
+    "E_grav_over_rest": 4.015685637826841e-08,
+    "Qreq_over_Mpass": 0.23769912596794834,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "canonical",
+    "logMb": 10.45,
+    "Q_Msun": 24395152646.089813,
+    "phi_over_c2": 2.1740166491287875e-07,
+    "E_grav_over_rest": 2.1740166491287875e-07,
+    "Qreq_over_Mpass": 0.09502395916687276,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "canonical",
+    "logMb": 11.5,
+    "Q_Msun": 277311251296.42725,
+    "phi_over_c2": 7.440127701802464e-07,
+    "E_grav_over_rest": 7.440127701802464e-07,
+    "Qreq_over_Mpass": 0.03111880305598002,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "canonical",
+    "logMb": 10.75,
+    "Q_Msun": 43218936714.622055,
+    "phi_over_c2": 3.103850421843337e-07,
+    "E_grav_over_rest": 3.103850421843337e-07,
+    "Qreq_over_Mpass": 0.05980282806552042,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "alt",
+    "logMb": 9.0,
+    "Q_Msun": 866918190.9575167,
+    "phi_over_c2": 4.404582201526936e-08,
+    "E_grav_over_rest": 4.404582201526936e-08,
+    "Qreq_over_Mpass": 0.27107827163836196,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "alt",
+    "logMb": 10.45,
+    "Q_Msun": 24395152646.08982,
+    "phi_over_c2": 2.380614616647205e-07,
+    "E_grav_over_rest": 2.3806146166472047e-07,
+    "Qreq_over_Mpass": 0.11419279026233352,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "alt",
+    "logMb": 11.5,
+    "Q_Msun": 277311251296.4271,
+    "phi_over_c2": 8.131763405239692e-07,
+    "E_grav_over_rest": 8.131763405239692e-07,
+    "Qreq_over_Mpass": 0.04392352955212715,
+    "residual": 0.0,
+    "pass_": true
+   },
+   {
+    "footing": "alt",
+    "logMb": 10.75,
+    "Q_Msun": 43256752017.360695,
+    "phi_over_c2": 3.3971576195897735e-07,
+    "E_grav_over_rest": 3.3971576195897735e-07,
+    "Qreq_over_Mpass": 0.07545863557214369,
+    "residual": 0.0,
+    "pass_": true
+   }
+  ],
+  "K9_rows": [
+   {
+    "X": 5.2137,
+    "footing": "canonical",
+    "required": 0.4186503076073763,
+    "shortfall": 4.8852402601982945
+   },
+   {
+    "X": 5.2137,
+    "footing": "alt",
+    "required": 0.4733524020948906,
+    "shortfall": 6.09195390813579
+   },
+   {
+    "X": 5.4096,
+    "footing": "canonical",
+    "required": 0.3968066256272633,
+    "shortfall": 4.630345822761756
+   },
+   {
+    "X": 5.4096,
+    "footing": "alt",
+    "required": 0.45356410118965795,
+    "shortfall": 5.837282300890343
+   },
+   {
+    "X": 5.4112,
+    "footing": "canonical",
+    "required": 0.39662821883212207,
+    "shortfall": 4.628263989684174
+   },
+   {
+    "X": 5.4112,
+    "footing": "alt",
+    "required": 0.45340248158042695,
+    "shortfall": 5.835202287763276
+   },
+   {
+    "X": 5.41,
+    "footing": "canonical",
+    "required": 0.39676202392847804,
+    "shortfall": 4.629825364492361
+   },
+   {
+    "X": 5.41,
+    "footing": "alt",
+    "required": 0.45352369628735023,
+    "shortfall": 5.836762297608576
+   }
+  ],
+  "K11_rows": [
+   {
+    "twin": "phantom doubled (debit = 2Q)",
+    "gain": 43218936714.622055,
+    "debit": 86437873429.24411,
+    "residual": -1.0,
+    "expected": -1.0,
+    "caught": true
+   },
+   {
+    "twin": "phantom dropped (debit = 0)",
+    "gain": 43218936714.622055,
+    "debit": 0.0,
+    "residual": 1.0,
+    "expected": 1.0,
+    "caught": true
+   }
+  ],
+  "z0_cells": {
+   "canonical": [
+    {
+     "logMb": 9.0,
+     "D3": 0.044336615669552,
+     "C_over_Mb": 19.553097995092926,
+     "C": 19553097995.092926,
+     "Q": 866918190.9575229,
+     "R3": 24.49182028494847,
+     "Nout05": 5199.815984695938
+    },
+    {
+     "logMb": 10.45,
+     "D3": 0.07823377639455685,
+     "C_over_Mb": 11.063925570428928,
+     "C": 311823789804.7718,
+     "Q": 24395152646.089813,
+     "R3": 74.85325674755293,
+     "Nout05": 4649.470238500577
+    },
+    {
+     "logMb": 11.5,
+     "D3": 0.1207638736525106,
+     "C_over_Mb": 7.261568781830811,
+     "C": 2296309673655.9688,
+     "Q": 277311251296.42725,
+     "R3": 168.07962329617152,
+     "Nout05": 2708.432487639052
+    }
+   ],
+   "alt": [
+    {
+     "logMb": 9.0,
+     "D3": 0.04024847325351882,
+     "C_over_Mb": 21.539157162482535,
+     "C": 21539157162.482536,
+     "Q": 866918190.9575167,
+     "R3": 24.486997170511426,
+     "Nout05": 5202.889156243379
+    },
+    {
+     "logMb": 10.45,
+     "D3": 0.07092258875139483,
+     "C_over_Mb": 12.204471020608844,
+     "C": 343968728095.9558,
+     "Q": 24395152646.08982,
+     "R3": 74.81822310852087,
+     "Nout05": 4656.004641727877
+    },
+    {
+     "logMb": 11.5,
+     "D3": 0.10929652131878853,
+     "C_over_Mb": 8.023450008351565,
+     "C": 2537237671888.7954,
+     "Q": 277311251296.4271,
+     "R3": 167.96190000359869,
+     "Nout05": 2714.131442919595
+    }
+   ]
+  },
+  "verdict_inputs": {
+   "K4": true,
+   "K5": false,
+   "K6": false,
+   "K7": true,
+   "K8": true,
+   "K9": true,
+   "K10": true,
+   "K11": true,
+   "K12C0": true
+  }
+ },
+ "identity": {
+  "lane": "QW4_G0B_FLUX",
+  "script": "g0bf_identity.py",
+  "K1 exact identity (symbolic witness, J=-N grad xi)": {
+   "measured": "residual = 0",
+   "threshold": "exactly 0",
+   "pass": true,
+   "extra": "Q, S evaluated in closed form; witness N=n0(1+r^2/R0^2)(1+t/T0), v=-u0(r/R0)(1+t/2T0)"
+  },
+  "K2 slipped sign differs by 8 pi R^2 N v": {
+   "measured": "residual_old = pi*R0**2*n0*u0*(T0 + t)*(2*T0 + t)*(10*T0 + t)**3*(200*T0**2 + 20*T0*t + t**2)/(25000*T0**7)",
+   "threshold": "equals -8 pi R^2 N v exactly, non-zero",
+   "pass": true,
+   "extra": "the old ZBS2 sign J=+N grad xi leaves exactly -8 pi R^2 N v"
+  },
+  "K3 smooth convergence": {
+   "measured": "finest max rel residual = 1.149e-13; order = 2.87",
+   "threshold": "<= 1e-8 and order >= 1.8",
+   "pass": true,
+   "extra": ""
+  },
+  "K10a slipped sign on synthetic": {
+   "measured": "finest max rel residual = 7.856e-01",
+   "threshold": ">= 1e-2",
+   "pass": true,
+   "extra": ""
+  },
+  "C1 control v=0 (Reynolds at rest)": {
+   "measured": "max rel residual = 7.621e-13",
+   "threshold": "<= 1e-10",
+   "pass": true,
+   "extra": ""
+  },
+  "C2 control comoving boundary (v=Rdot)": {
+   "measured": "max rel identity residual = 3.053e-13, Q drift = 8.512e-16",
+   "threshold": "<= 1e-10 both",
+   "pass": true,
+   "extra": ""
+  },
+  "C1": {
+   "measured": 7.62109563910172e-13,
+   "threshold": 1e-10,
+   "pass": true
+  },
+  "C2": {
+   "measured": {
+    "residual": 3.053084926355306e-13,
+    "q_drift": 8.512336978893818e-16
+   },
+   "threshold": 1e-10,
+   "pass": true
+  }
+ },
+ "verify": {
+  "lane": "QW4_G0B_FLUX",
+  "script": "g0bf_verify.py",
+  "V1 exact Gaussian identity (corrected sign)": {
+   "measured": "finest 3.418e-13, order 2.53",
+   "threshold": "<= 1e-10 and order >= 1.8",
+   "pass": true
+  },
+  "V1 slipped sign caught": {
+   "measured": "finest 1.160e+00",
+   "threshold": ">= 1e-2",
+   "pass": true
+  },
+  "V2 independent Rdot estimator": {
+   "measured": "max |ratio difference| = 0.0014",
+   "threshold": "<= 0.05",
+   "pass": true
+  },
+  "V3 no CMB input token in lane scripts": {
+   "measured": "tokens = none",
+   "threshold": "none",
+   "pass": true
+  },
+  "V4 C0 independent re-read": {
+   "measured": "max rel over 18 cells = 2.220e-15",
+   "threshold": "<= 1e-6",
+   "pass": true
+  }
+ },
+ "summary": {
+  "canonical": {
+   "cells": [
+    {
+     "logMb": 9.0,
+     "D3": 0.044336615669552,
+     "C_over_Mb": 19.553097995092926,
+     "required_once": 0.7233175018425366,
+     "shortfall_strict": 22.55472107869402,
+     "shortfall_once": 16.31422450539616
+    },
+    {
+     "logMb": 10.45,
+     "D3": 0.07823377639455685,
+     "C_over_Mb": 11.063925570428928,
+     "required_once": 0.5110234639991107,
+     "shortfall_strict": 12.782202855154202,
+     "shortfall_once": 6.532005580580224
+    },
+    {
+     "logMb": 11.5,
+     "D3": 0.1207638736525106,
+     "C_over_Mb": 7.261568781830811,
+     "required_once": 0.25498192435546785,
+     "shortfall_strict": 8.280622091317047,
+     "shortfall_once": 2.1114089557044196
+    }
+   ],
+   "best": {
+    "logMb": 11.5,
+    "D3": 0.1207638736525106,
+    "C_over_Mb": 7.261568781830811,
+    "required_once": 0.25498192435546785,
+    "shortfall_strict": 8.280622091317047,
+    "shortfall_once": 2.1114089557044196
+   },
+   "worst": {
+    "logMb": 9.0,
+    "D3": 0.044336615669552,
+    "C_over_Mb": 19.553097995092926,
+    "required_once": 0.7233175018425366,
+    "shortfall_strict": 22.55472107869402,
+    "shortfall_once": 16.31422450539616
+   },
+   "bench": {
+    "logMb": 10.75,
+    "z": 0.3,
+    "D3": 0.08569697400929531,
+    "C_over_Mb": 8.968268269898465,
+    "D3_z0": 0.09038523275397223,
+    "C_z0": 9.977537916543751,
+    "D3_z22": 0.0560046686263415,
+    "C_z22": 2.576227174478312
+   },
+   "bench_required_once": 0.39676202392847804,
+   "bench_shortfall_strict": 11.669023458069042,
+   "bench_shortfall_once": 4.629825364492361
+  },
+  "alt": {
+   "cells": [
+    {
+     "logMb": 9.0,
+     "D3": 0.04024847325351882,
+     "C_over_Mb": 21.539157162482535,
+     "required_once": 0.7488295405809435,
+     "shortfall_strict": 24.845662932383966,
+     "shortfall_once": 18.605166359086063
+    },
+    {
+     "logMb": 10.45,
+     "D3": 0.07092258875139483,
+     "C_over_Mb": 12.204471020608844,
+     "required_once": 0.5567198290803012,
+     "shortfall_strict": 14.099880131354244,
+     "shortfall_once": 7.8496828567802694
+    },
+    {
+     "logMb": 11.5,
+     "D3": 0.10929652131878853,
+     "C_over_Mb": 8.023450008351565,
+     "required_once": 0.3257264650033638,
+     "shortfall_strict": 9.149422030398105,
+     "shortfall_once": 2.980208894785474
+    }
+   ],
+   "best": {
+    "logMb": 11.5,
+    "D3": 0.10929652131878853,
+    "C_over_Mb": 8.023450008351565,
+    "required_once": 0.3257264650033638,
+    "shortfall_strict": 9.149422030398105,
+    "shortfall_once": 2.980208894785474
+   },
+   "worst": {
+    "logMb": 9.0,
+    "D3": 0.04024847325351882,
+    "C_over_Mb": 21.539157162482535,
+    "required_once": 0.7488295405809435,
+    "shortfall_strict": 24.845662932383966,
+    "shortfall_once": 18.605166359086063
+   },
+   "bench": {
+    "logMb": 10.75,
+    "z": 0.3,
+    "D3": 0.07770124482766187,
+    "C_over_Mb": 9.89978881654255,
+    "D3_z0": 0.0818865694849359,
+    "C_z0": 11.009893588535334,
+    "D3_z22": 0.0511941886649263,
+    "C_z22": 2.8691252605882576
+   },
+   "bench_required_once": 0.45352369628735023,
+   "bench_shortfall_strict": 12.869806683508846,
+   "bench_shortfall_once": 5.836762297608576
+  }
+ },
+ "verdict": {
+  "word": "NO-GO RETAINED (numbers)",
+  "failed_step": "the integrated flux at moving R_3 (transport magnitude): the corrected identity holds; the delivered fraction D_3 does not reach C_law(R_3)",
+  "per_footing": {
+   "canonical": {
+    "bench_D3": 0.08569697400929531,
+    "bench_required_once": 0.39676202392847804,
+    "best_D3": 0.1207638736525106,
+    "best_shortfall_once": 2.1114089557044196,
+    "best_shortfall_strict": 8.280622091317047
+   },
+   "alt": {
+    "bench_D3": 0.07770124482766187,
+    "bench_required_once": 0.45352369628735023,
+    "best_D3": 0.10929652131878853,
+    "best_shortfall_once": 2.980208894785474,
+    "best_shortfall_strict": 9.149422030398105
+   }
+  }
+ },
+ "artifacts": [
+  [
+   "FROZEN_CRITERIA.md",
+   "268fc2871ee3b43361c9f48bb200a90f3ac1afe9ee5125e394e09f1aa49a2d41",
+   11554
+  ],
+  [
+   "g0bf_identity.py",
+   "c0e32651f02c752b99fcbe8d98359f526508965675976e2c895d509a13057349",
+   9478
+  ],
+  [
+   "g0bf_cosmo.py",
+   "63ba587fcadf875e0750ab7424282e1690e49f2e2b344e49cd927655e74a0077",
+   17211
+  ],
+  [
+   "g0bf_verify.py",
+   "5e2ae80196865378cfe5e0f8abedb6ba56d6900e70f4612ad03b20c16962b278",
+   7225
+  ],
+  [
+   "make_numbers.py",
+   "16e1d4b9fcfde6e4c426e34c4c8f5c2392da1b7fa8b6caa2c844ea31bc28dc87",
+   5579
+  ],
+  [
+   "g0bf_identity.out",
+   "847a072f796c02dd8a2aeb77fad989b0bcf045aece3babf29741415fa42084af",
+   1422
+  ],
+  [
+   "g0bf_cosmo.out",
+   "2e1b0a8cbd77b59805b31e862b3b959487fdaef6b6d314ceb27a718c7e4b0bb7",
+   6682
+  ],
+  [
+   "g0bf_verify.out",
+   "131623042d88ad86c3f4a912febbda1ce32017ca82f738ba5cc8217b5537af0e",
+   1307
+  ],
+  [
+   "g0bf_identity_MUTATE.out",
+   "9aa0770eceb9cb2030586bc6830893be268b320fea03e3e8de13786a043d0da2",
+   1678
+  ],
+  [
+   "g0bf_cosmo_MUTATE.out",
+   "5e410d8d096f30eef3e2f9c0050803f9a9191a646d30539a5a2d0382b8604492",
+   6870
+  ],
+  [
+   "g0bf_verify_MUTATE.out",
+   "4a0c6e548eff088471d6d3457cc3c3259be7c09ed9e607d40d6ede16d71aaac3",
+   1468
+  ],
+  [
+   "REPORT.md",
+   "789a94531224bd84e7cdc6fc98a7adbd662e4c70c895f8b1e59a1162cc03a4b7",
+   15848
+  ],
+  [
+   "DEPARTURES.md",
+   "a12a873ea86af229594ccaf875276da4d0cedfe38a78d37d9d7c037b357715f5",
+   5376
+  ],
+  [
+   "SOURCES.md",
+   "60f2ffc2df8a69e68bccfe6e612b80ab06034977194bff3700d84e9b63403a4c",
+   4141
+  ]
+ ]
+}

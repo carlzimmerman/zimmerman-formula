@@ -1,0 +1,142 @@
+{
+ "jcl1_conditions": {
+  "carry_energy_away": false,
+  "hold_two_lengths": false,
+  "pay_the_switch": false,
+  "source_law_without_conserved_charge": true
+ },
+ "lane": "QW5_ACTION_TERM",
+ "part1": {
+  "N_variation_of_S_E": "2*pi*x**2*(2*Phi(x, tau) + 2*Derivative(theta(x, tau), tau) + Derivative(theta(x, tau), x)**2)",
+  "N_variation_of_S_Sigma": "0",
+  "current_form": "int 4 pi x^2 J_s d_x theta",
+  "divergence_form": "Sigma = -(1/x^2) d_x(x^2 J_s)",
+  "theta_variation_of_S_E": "4*pi*x*(x*N(x, tau)*Derivative(theta(x, tau), (x, 2)) + x*Derivative(N(x, tau), tau) + x*Derivative(N(x, tau), x)*Derivative(theta(x, tau), x) + 2*N(x, tau)*Derivative(theta(x, tau), x))",
+  "theta_variation_of_S_Sigma": "-4*pi*x**2*Sigma(x, tau)"
+ },
+ "part2": {
+  "Sigma": "Sigma = (Q_req/Delta_tau) chi [delta(x-R_s)/(4 pi R_s^2) - delta(x-R_d)/(4 pi R_d^2)]",
+  "amplitude": "Q_req, fixed by the record (no new fit)",
+  "current": "J_s = -(Q_req/Delta_tau) chi(tau) Theta(x-R_s) Theta(R_d-x)/(4 pi x^2)",
+  "dipole_from_symmetry": true,
+  "divergence_form": "S_Sigma = int dtau int dx 4 pi x^2 theta Sigma, Sigma = -div J_s",
+  "exact_form": "S_Sigma = int dtau int dx 4 pi x^2 J_s(x,tau) d_x theta(x,tau)",
+  "shift_residual": "0",
+  "symmetry": "clock shift theta -> theta + c (the record's own phase symmetry)"
+ },
+ "part3": {
+  "T00_1plus1": "-X*g00",
+  "T11_1plus1": "-X*g11",
+  "anisotropic_stress": "0 (pure trace)",
+  "l1_x": "0",
+  "l1_z": "0",
+  "l2": "0",
+  "trace_form": "T_munu = -g_munu theta*Sigma (pure trace, isotropic, p = rho)"
+ },
+ "postulates": {
+  "P_DON": {
+   "falsifier": "a measured outer population whose depletion exceeds its stock (the G11a supply ceiling at its own radius and redshift, m <= 0.78004 at z = 0.3; FDP1's overlap 91.4/93.1%) -- the gate's business, not this lane's",
+   "name": "the donor population",
+   "not_a_fit": "the stock requirement is Q_req, and the device's patch already holds 59.50 M_b (16.72 / 13.25 Q_req); no new number is introduced",
+   "statement": "a cold-charge population outside R_3 holds at least Q_req and is depleted by the exchange; the record's own graded layout holds 0.000000 M_b there (K3) and must be extended by a population, not by a re-reading of M3"
+  },
+  "P_EX": {
+   "falsifier": "a formation run whose charge ledger at the moving surface closes WITHOUT any exchange term at the required amplitude; or the total charge measured non-conserved; or the released energy (9.14e51 J can / 1.27e52 J alt) not carried away, which would show in the halo's measured velocity dispersion",
+   "name": "the formation-surface exchange",
+   "not_a_fit": "the amplitude is the record's Q_req at R_3; no gate and no 5.41 is fitted",
+   "statement": "S_Sigma is a term of the action, with theta the record's clock phase and J_s a prescribed inward current of amplitude Q_req/Delta_tau active in the formation window"
+  }
+ },
+ "scoped_beside": {
+  "alt": "OPEN: the fold one-sided bound 9.991391 Q_req is above Q_req, and no committed configuration attains it (measured 0.171337 Q_req at R_3, fold delivery 0.004193)",
+  "canonical": "NO-GO (scoped): all five channels and the fold one-sided bound 0.107715 Q_req are below Q_req"
+ },
+ "section": "minimal_term",
+ "seven_costs": {
+  "G0a": {
+   "cost": "0 (exact)",
+   "kind": "exact-zero",
+   "ratio_to_margin": 0.0,
+   "witness": "Sigma carries chi(tau) with compact support; a tau-independent configuration has chi = 0, so the static system is the record's own (no static residue)"
+  },
+  "G1": {
+   "cost": "0 (exact)",
+   "kind": "exact-zero",
+   "margin": "5.2e-27 s^-2 (record 1.9e-34)",
+   "ratio_to_margin": 0.0,
+   "witness": "l=2 projection of a radial source: int (3cos^2-1)/2 sin(theta) dtheta = 0"
+  },
+  "G3": {
+   "cost": "0 (exact)",
+   "kind": "exact-zero",
+   "margin": "gamma-1 <= 9.8e-14 can / 1.3e-13 alt",
+   "ratio_to_margin": 0.0,
+   "witness": "Sigma = 0 at 10 AU (support: R_s ~ 86 kpc .. R_d ~ 1 Mpc, and 0 after the window); the term has no derivative coupling to the metric, so gamma-1 and beta-1 are the record's"
+  },
+  "G4": {
+   "cost": "0 (exact)",
+   "kind": "exact-zero",
+   "margin": "|c_T/c - 1| <= 5.1e-32 can / 6.2e-32 alt",
+   "ratio_to_margin": 0.0,
+   "witness": "no d(metric) in S_Sigma -> the graviton's principal symbol is unchanged -> c_T = c exactly"
+  },
+  "G5": {
+   "cost": "0 (exact)",
+   "kind": "exact-zero",
+   "margin": "slip <= 5.9e-15",
+   "ratio_to_margin": 0.0,
+   "witness": "T_munu = -g_munu theta*Sigma is a pure trace: anisotropic stress exactly 0 -> slip 0"
+  },
+  "G8": {
+   "cost": "Delta p = 0.039805 can / 0.041560 alt (M_b units) at R_3",
+   "kind": "number",
+   "margin": "|p| < 1 is the W domain; 1/Delta p = 25.12 can / 24.06 alt",
+   "ratio_to_margin": 0.04155986103491592,
+   "second_ratio": "Delta p / |p|_record(0.8 x_ta) = 0.501 can / 0.523 alt (different radii: x = 9.45/10.39 vs 0.8 x_ta = 89.7/98.6 r_M; the record does not print p at R_3)",
+   "witness": "Delta p = Q_req / x_R3^2 with x_R3 = R_3/r_M = 9.4548 can / 10.3939 alt"
+  },
+  "G9": {
+   "cost": "0 (exact)",
+   "kind": "exact-zero",
+   "margin": "alpha1 = alpha2 = 0 (exact)",
+   "ratio_to_margin": 0.0,
+   "witness": "l=1 projection of a radial current: int n_i dOmega = 0; the terminal state has no relative flow between the charge and the clock's foliation"
+  }
+ },
+ "terminal_line": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.",
+ "tests": {
+  "T1_exact_form": {
+   "verdict": "PASS",
+   "witness": "written in the record's variables; theta is the record's clock phase (THEORY.md: v = d_r theta); the variation is derived in part 1, residual 0"
+  },
+  "T2_symmetry": {
+   "verdict": "PASS",
+   "witness": "the clock's shift symmetry theta -> theta + c: only d_x theta appears, exactly invariant; the dipole (zero total source) follows from compact support"
+  },
+  "T3_two_postulates": {
+   "verdict": "PASS",
+   "witness": "P_EX (the formation-surface exchange) and P_DON (the donor population), both named and both falsifiable in part 6"
+  },
+  "T4_amplitude_fixed": {
+   "verdict": "PASS",
+   "witness": "amplitude = Q_req = the record's own R_3 demand, not a fit"
+  },
+  "T5_no_double_phantom": {
+   "verdict": "PASS",
+   "witness": "S_Sigma contains no W and no W'; the W' coefficient in the shell equation stays +1 and the W coefficient in F stays +1 (channels D)"
+  },
+  "T6_dipole": {
+   "verdict": "PASS",
+   "witness": "int 4 pi x^2 Sigma dx = 0 exactly (source at R_s, sink at R_d, equal magnitude)"
+  },
+  "T7_transient": {
+   "verdict": "PASS",
+   "witness": "chi(tau) has compact support: the tau-independent residue is exactly 0"
+  },
+  "T8_seven_costs": {
+   "verdict": "PASS",
+   "witness": "six exact zeros and one number (Delta p) with its ratio, part 4"
+  }
+ },
+ "word": "MINIMAL NEW TERM"
+}

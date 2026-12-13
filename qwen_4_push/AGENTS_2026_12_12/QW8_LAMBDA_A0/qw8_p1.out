@@ -1,0 +1,76 @@
+== A1 dimensional theorem (exact exponent algebra; scope: Lambda the only vacuum scale)
+PASS A1.nullspace_dim | exponent nullspace dimension is 1 | 1
+PASS A1.generator | generator is G^(1/2) rho^(1/2) c a0^(-1), i.e. a0 = kappa c sqrt(G rho) | [1/2, 1/2, 1, -1]
+NUM  A1.generator                 = [1/2, 1/2, 1, -1]                 [A1 exact nullspace]
+PASS A1.free_kappa | the generator fixes the SCALING only; the solution space is a ray (one free multiplicative pure number kappa), so the number 1/2 is not an output of A1 (twin T-A1)
+== A2 the dS-Unruh balance functional: EXACT coefficient
+PASS A2.deeplimit | g_eff = g^2/(2cH) + O(g^4): deep-MOND normalisation mu -> g/a0 forces q = a0/(cH) = 2 | g**2/(2*H*c)
+PASS A2.muhat_identity | mu_du(g) = g_eff/g is IDENTICALLY mu_hat(y) = sqrt(1+(2y)^-2) - (2y)^-1 at y=g/a0, a0=2cH | 0
+PASS A2.law_identity | with mu_hat, the law is IDENTICALLY g^2 - gbar^2 = a0 gbar (the quadratic a0-line, n=2) | 0
+PASS A2.n2_y2 | nu_2*x squared = x^2 + x exactly | x*(x + 1)
+PASS A2.n2_sqrt | 1 + 4*nu_2*x^2 = (2x+1)^2 exactly | 0
+PASS A2.n2_member | with the exact sqrt, the same mu is IDENTICALLY the n=2 capacity member (nu_2 = sqrt(1+1/x)), not Form B (n=1) | 0
+PASS A2.formB_is_n1 | Form B (n=1) is g^2 = gbar (g + a0), a DIFFERENT rest state | 0
+PASS A2.forms_distinct | the two laws differ identically (AG4 T7: n=2 equals canonical only if gbar*u = 0) | -211/220 + sqrt(401)/20
+NUM  A2.q_balance                 = 2                                 [A2 deep-limit matching (exact)]
+NUM  A2.kappa_balance             = Z = 4*sqrt(6)*sqrt(pi)/3          [kappa = q Z/2 at q = 2]
+== A3 coefficient census (exact pure numbers; kappa = q Z/2)
+construction                                         q            kappa = q Z/2              kappa~       
+energy-matching 8pi (a0^2/(8piG) = rho c^2/(8pi))    1            2*sqrt(6)*sqrt(pi)/3       2.89440501823 
+a0 = c sqrt(G rho)                                   1            2*sqrt(6)*sqrt(pi)/3       2.89440501823 
+Unruh-DeWitt alone (a0 = cH)                         1            2*sqrt(6)*sqrt(pi)/3       2.89440501823 
+dS-Unruh balance (Milgrom 1999: a0 = 2cH)            2            4*sqrt(6)*sqrt(pi)/3       5.78881003647 
+reduced GH wavelength (a0 = cH/(2pi))                1/(2*pi)     sqrt(6)/(3*sqrt(pi))       0.460658865962 
+PASS A3.count_half | CONSTRUCTION entries equal to kappa = 1/2: count printed (reference row excluded, D1) | 0
+NUM  A3.kappa_Z                   = 5.78881003646614127               [kappa at q=2 (dS-Unruh balance)]
+NUM  A3.kappa_Z_over_4pi          = 0.460658865961780639              [kappa at q=1/(2pi) (reduced GH postulate)]
+NUM  A3.kappa_1                   = 1                                 [kappa at q=1 (Einstein 8pi matching)]
+NUM  A3.q_required_half           = 0.17274707473566774               [q needed by kappa = 1/2: q = 1/Z]
+NUM  A3.closest_rel_dist          = 0.0786822680764                   [min |kappa/0.5 - 1| over the census]
+PASS A3.no_entry_half | no census entry has kappa = 1/2 (the value in use is an INSERTED q = 1/Z)
+== A4 numerology guards (each must fire)
+NUM  A4.Taylor_ratio_2Z           = 11.5776200729322825               [the balance coefficient is 2Z = 11.5776... times the kappa in use (Taylor 1/2 is not kappa)]
+PASS A4.Taylor_guard | T-A2 (kappa read off the Taylor 1/2) is off by 2Z, not 1 | 11.57762007
+PASS A4.restatement_32pi | a0 = kappa c sqrt(G rho)  <=>  Lambda l0^2 = 8 pi/kappa^2 EXACTLY (kappa=1/2 <=> 32 pi) | 0
+PASS A4.half_iff_32pi | kappa = 1/2 <=> Lambda l0^2 = 32 pi exactly | 32
+PASS A4.energy_form | a0^2/(8 pi G) = kappa^2 rho c^2/(8 pi): the natural 8pi matching gives kappa = 1, the 32pi matching gives kappa = 1/2 -- the 4 in 32 pi = 4*8 pi IS kappa^-2 restated | 0
+PASS A4.circular_twin | T-A3 ('32 pi = 4*8 pi derives kappa=1/2') is CIRCULAR: the 4 is inserted, not derived
+PASS A4.16_3_nonclaim | Z^2/(2 pi) = 16/3 exactly; recorded as a NON-CLAIM and used nowhere in this lane | 16/3
+NUM  A4.16_3                      = 16/3                              [ARGON 01 numerology guard (non-claim)]
+PASS A4.S24_spelling | a0 = 1/2 c sqrt(G rho_Lambda) = c^2 sqrt(Lambda/32 pi) EXACTLY (S24's spelling) | 0
+== A5 record reproductions (controls)
+NUM  A5.Z                         = 5.788810036466141274904117        [A1/A3 Z = 2 sqrt(8 pi/3)]
+PASS A5.Z_repro | Z reproduces GF1's 5.788810036466141 to < 1e-12 relative | 4.74889e-17
+NUM  A5.cH_canonical              = 5.41970115501348813e-10           [cH_f = c sqrt(8 pi G rho_f/3), rho_f = Omega_L rho_crit0]
+NUM  A5.a0_from_cH_over_Z_canonical = 9.36237520470099802e-11           [cH_f/Z]
+NUM  A5.a0_record_canonical       = 9.3603e-11                        [record footing value]
+PASS A5.repro_canonical | cH_f/Z reproduces the canonical a0 to < 5e-3 relative | 0.000221703
+NUM  A5.kappa_on_rhoL_canonical   = 0.499889173172                    [fitted kappa on rho_Lambda, canonical footing]
+NUM  A5.census_a0_canonical_energymatc = 5.41970115501e-10                 [q * cH_f, q=1]
+NUM  A5.census_a0_canonical_a0    = 5.41970115501e-10                 [q * cH_f, q=1]
+NUM  A5.census_a0_canonical_UnruhDeWit = 5.41970115501e-10                 [q * cH_f, q=1]
+NUM  A5.census_a0_canonical_dSUnruh = 1.083940231e-9                    [q * cH_f, q=2]
+NUM  A5.census_a0_canonical_reduced = 8.62572228901e-11                 [q * cH_f, q=1/(2*pi)]
+NUM  A5.cH_alt                    = 6.54832241398145264e-10           [cH_f = c sqrt(8 pi G rho_f/3), rho_f = rho_crit0]
+NUM  A5.a0_from_cH_over_Z_alt     = 1.13120354144130218e-10           [cH_f/Z]
+NUM  A5.a0_record_alt             = 1.1312e-10                        [record footing value]
+PASS A5.repro_alt | cH_f/Z reproduces the alt a0 to < 5e-3 relative | 3.13069e-6
+NUM  A5.kappa_on_rhoL_alt         = 0.604120202015                    [fitted kappa on rho_Lambda, alt footing]
+NUM  A5.census_a0_alt_energymatc  = 6.54832241398e-10                 [q * cH_f, q=1]
+NUM  A5.census_a0_alt_a0          = 6.54832241398e-10                 [q * cH_f, q=1]
+NUM  A5.census_a0_alt_UnruhDeWit  = 6.54832241398e-10                 [q * cH_f, q=1]
+NUM  A5.census_a0_alt_dSUnruh     = 1.3096644828e-9                   [q * cH_f, q=2]
+NUM  A5.census_a0_alt_reduced     = 1.04219788114e-10                 [q * cH_f, q=1/(2*pi)]
+NUM  A5.cH_Lambda                 = 5.41970115501348813e-10           [cH_Lambda]
+NUM  A5.a0_reduced_GH             = 8.62572228901251124e-11           [cH_Lambda/(2 pi)]
+PASS A5.repro_reduced_GH | cH_Lambda/(2 pi) reproduces the record's 8.6257e-11 to < 5e-3 relative | 2.58402e-6
+NUM  A5.ratio_2cH_over_canonical  = 11.5801868637                     [2cH_Lambda / a0_canonical (exact 2Z times cH/Z, compared to the record's rounded a0)]
+PASS A5.ratio_2Z_exact | 2cH divided by cH/Z is 2Z exactly | 11.5776200729
+PASS A5.ratio_2Z | the dS-Unruh prediction a0 = 2cH is 2Z = 11.5776x the canonical a0 (to the record's a0 rounding) | 11.5801868637
+== words
+A-SCALING = DERIVED (scope: Lambda the only vacuum scale; the scaling, not the number)
+A-COEFFICIENT = NEGATIVE (no single-scale construction in the census gives kappa = 1/2)
+A-VALUE = POSTULATE (kappa = 1/2 inserted; S24's word)
+FAILS: none
+WROTE qw8_p1_results.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

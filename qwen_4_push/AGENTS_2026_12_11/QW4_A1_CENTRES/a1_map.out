@@ -1,0 +1,54 @@
+# a1_map.py — QW4_A1_CENTRES. Information only; adopts nothing; changes no gate word.
+# rows: one per mechanism class; verdict is this lane's grading, record_word quotes the source.
+
+id   class                                                      deriv verdict            cite
+R1   P-sector profile p != p*                                   yes   REFUTED            closure_2026_12_11/SRA1_static_reduction_from_action
+R2   clock sector (Q, n, A) including its velocity and stress   yes   REFUTED            qwen_4_push/AGENTS_2026_12_11/QW4_A1_CENTRES
+R3   the multiplier lam                                         yes   PROVED (scope)     closure_2026_12_11/SRA1_static_reduction_from_action
+R4   gamma F(Pi) sector                                         yes   STATEMENT FALSE    closure_2026_12_11/SRA1_static_reduction_from_action
+R5   anisotropic stress / the metric slip                       yes   OPEN               closure_2026_12_11/SLP1_radial_slip
+R6   the mu length: a two-length structure mu r                 yes   REFUTED            qwen_4_push/AGENTS_2026_12_11/QW4_A1_CENTRES
+R7   non-static: transient, carrier fluid, multi-stream Vlasov  yes   REFUTED            closure_2026_12_10/FXG13_g13a_fix
+R8   charge transfer inward / free fall                         yes   REFUTED            closure_2026_12_10/FDP1_field_depletion_cost
+R9   the held static carrier (positive, nonnegative, nondecreas yes   REFUTED            qwen_4_push/AGENTS_2026_12_11/QW4_CARRIER_BUILD
+R10  a gated core cold component                                NO    REFUTED            closure_2026_12_11/CCC1_core_concentrated_cold
+R11  a uniform density floor (the Lambda term)                  yes   REFUTED            closure_2026_12_11/SRA1_static_reduction_from_action
+R12  rule 6 / the joint                                         yes   REFUTED            closure_2026_11_28/JCL1_joint_closure_statement
+R13  the mirror clock P18M                                      yes   REFUTED            closure_2026_12_10/HCK1_held_clock_p18
+R14  the screen L* as a mass scale                              NO    REFUTED            closure_2026_12_10/LSM1_screen_length_mechanism
+R15  a keyed stiffness of any kind (density, potential, velocit NO    REFUTED            closure_2026_12_11/STV1_velocity_keyed_stiffness
+R16  an aether / vector field                                   NO    NOT DERIVABLE      qwen_4_push/instructions_from_claude/02_SETTLED_DO_NOT_REDO.md
+R17  a second scalar with its own scale                         NO    NOT DERIVABLE      qwen_4_push/instructions_from_claude/02_SETTLED_DO_NOT_REDO.md
+R18  two-halo, miscentring, Sigma_crit, boost, m                NO    REFUTED            closure_2026_12_10/FXG13_g13a_fix
+R19  heavier stellar populations (the baryon normalisation)     NO    PARTIAL            closure_2026_12_11/SLX1_strong_lens_fdm
+R20  the interpolation W itself                                 yes   NOT DERIVABLE      closure_2026_12_10/NGX1_single_law_no_go
+R21  environment / external field                               yes   REFUTED            closure_2026_12_10/FXG13_g13a_fix
+
+## C1 completeness and citation
+rows: 21; classes covered 19 of 19; problems 0
+C1: PASS
+
+## M4 no-fitting check (allowed: ['5.41', 'G', 'K', 'Lambda', 'Lstar', 'a0', 'gamma_P14', 'kappa', 'mu_172H', 'mu_198'])
+  FLAGGED R10: free parameter(s) ['gate_scale'] -> not derivable
+  FLAGGED R15: free parameter(s) ['key_scale', 'key_shape'] -> not derivable
+  FLAGGED R16: free parameter(s) ['vector_coupling'] -> not derivable
+  FLAGGED R17: free parameter(s) ['scalar_mass', 'scalar_coupling'] -> not derivable
+  FLAGGED R20: free parameter(s) ['W_shape'] -> not derivable
+rows using only action-fixed or record-fitted parameters: 16 of 21
+M4: PASS (the check bites on 5 row(s); a flagged row cannot be a derivation)
+
+## M5 twins
+T1 keyed row with no settled cite caught: True ; control (cite restored) passes: True
+T2 free coefficient caught: True ; control (record parameter only) passes: True
+T3 planted monotone key passes: True ; planted turning point fails: True
+M5: PASS
+
+## verdict counts
+  NOT DERIVABLE    3
+  OPEN             1
+  PARTIAL          1
+  PROVED (scope)   1
+  REFUTED          14
+  STATEMENT FALSE  1
+
+# qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

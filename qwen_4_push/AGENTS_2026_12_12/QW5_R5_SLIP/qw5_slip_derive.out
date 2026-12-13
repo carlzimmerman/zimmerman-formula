@@ -1,0 +1,76 @@
+
+# QW5_R5_SLIP derive: the second-order slip sector of the record static spherical density
+# density: SLP1.Dbulk / SLP1.Erad verbatim (branch n1 < 0: u = -n1/(a0 n a) > 0)
+# units: the record's own a0, K, mu, Lam; no footing number enters this file
+
+## K1  the exact closed form of the radial (A-slot) residual
+K1 Erad = 1 - Q^2 - Lam R^2 + mu^2 R^2 (1/N-1)^2 + 2 a0^2 R^2 rho(u) (literal zero) PASS residual 0
+K1 same identity on the other absolute-value branch PASS residual 0
+K1 Q = (R' + R N'/N)/A = (R N)'/(A N) PASS by the product rule: (R N)' = R' N + R N' (exact, one line)
+
+## K2  rho(u) = hE(u) + u^2/2: value, derivative, sign, order
+K2a rho(0) = 0 PASS rho(0) = 0
+K2b rho'(u) = u^2 (2+u)/(1+u)^2  (>= 0 for u >= 0) PASS residual 0
+K2c rho = (2/3)u^3 - (3/4)u^4 + O(u^5): cubic zero PASS series -3*uu**4/4 + 2*uu**3/3
+K2d rho(u) > 0 at 39 rational u in (0, 5.6] PASS min rho(1/7) = 1.672689e-03
+
+## K3-K7  the eps-expansion of the A slot (formal: fixed potentials, fixed a0, u = O(e))
+K3a the u-surrogates agree with the exact functions through u^8 PASS residuals 0 / 0 / 0
+  u = e**2*p1*p1p/a0 - e**2*p1p*q1/a0 - e**2*p2p/a0 - e*p1p/a0
+K3b E0 = 0 (the record's static vacuum configuration) PASS E0 = 0
+K3c E1 = 2 r (Psi' - Phi') - Lam r^2  (SLP1.E1 reproduced) PASS E1 = -r*(Lam*r + 2*p1p - 2*q1p)
+  E2 = r*(2*Lam*q1*r + mu**2*p1**2*r + 2*p1*p1p - p1p**2*r + 2*p1p*q1p*r - 2*p2p + 2*q1*q1p - q1p**2*r + 2*q2p)
+K4a E2 has no Phi2, no Psi2 (only their derivatives): d/dPhi2 = d/dPsi2 = 0 PASS d/dPhi2 = 0 ; d/dPsi2 = 0
+K4b dE2/dPhi2' = -2r and dE2/dPsi2' = +2r  (coefficient of the slip derivative) PASS d/dPhi2' = -2*r ; d/dPsi2' = 2*r
+  E2 = 2 r (Psi2' - Phi2') + src,  src = r*(2*Lam*q1*r + mu**2*p1**2*r + 2*p1*p1p - p1p**2*r + 2*p1p*q1p*r + 2*q1*q1p - q1p**2*r)
+K5a E2 is invariant under (Phi2,Psi2) -> (Phi2+K, Psi2+K) PASS change = 0 (K4a already forces it)
+K5b the A slot on the constant mode: 0 PASS EA2(mode) = 0
+K5c the N slot on the constant mode: 2 mu^2 r^2 K != 0 PASS EN2(mode) = 2*Kc*mu**2*r**2
+K5d the R slot on the constant mode: 0 PASS ER2(mode) = 0
+
+## K6  TPS1's constant c at first and second order
+K6a on S1' = Lam r/2 + c/r^2 the first-order residual is exactly 2c/r PASS E1 = 2c/r
+  E2 on the c-family = (-Lam**2*r**6 - 4*Lam*cc*r**3 + 12*Lam*q1*r**4 - 4*cc**2 + 8*cc*q1*r + 4*mu**2*p1**2*r**4 + 8*p1*p1p*r**3 + 8*p1p*q1*r**3 - 8*p2p*r**3 + 8*q2p*r**3)/(4*r**2)
+  dE2/dc = (-Lam*r**3 - 2*cc + 2*q1*r)/r**2  (E2 sees c, so a nonzero c is not a free second-order constant: the order-e equation 2c/r = 0 already kills it pointwise)
+
+## K7  the a0 law sector in the A slot at order e^2
+K7 the law term's e^2 coefficient in the A slot is exactly 0 (rho has a cubic zero at u = 0) PASS coefficient = 0
+
+## K8  the second-order A-slot fluid stress (CHART_DENSITY form, expanded exactly)
+  p_b(m) = m rho_b'(m) - rho_b(m) = 2*mm**3*s3 + mm**2*s2  (vanishes identically for dust rho_b = m)
+K8a dust (rho_b = m): p_b = 0 identically, at every order PASS p = m - m = 0
+  p_b first order  = 6*M**2*q1*(3*M*s3 + r**2*s2)/r**6
+  p_b second order = 3*M**2*(30*M*q1**2*s3 + 6*M*q2*s3 + 7*q1**2*r**2*s2 + 2*q2*r**2*s2)/r**6
+
+## K9  the gamma sector at second order
+  CHART_DENSITY first order: E1_src = E1 + 2 K r^2 p_b1 - 2 r^2 gam F'(0) (Phi'' + 2 Phi'/r)
+  at second order the same slot form applies with p_b2 and the Phi2/Phi1 products; with gam = 0
+  (P14, the record's static-sector postulate) the gamma column is identically zero, so the
+  second-order radial equation keeps the form E2 = 0 of K4.  The gamma coefficient is first
+  order in gam and the shift of p* is O(gam): restoring gam != 0 is a departure (D-gamma).
+
+## K10  the exact slip identity and the exact slip law
+K10a exact: Q = 1 + r (Phi'/(1+Phi) - Psi'/(1-Psi)), so 1 - Q = r S' PASS residual 0
+  exact slip law (E = 0):  S' = [Lam R^2 - mu^2 R^2 (1/N-1)^2 - 2 a0^2 R^2 rho(u) - S_src] / (r (1+Q))
+K10b exact: 1 - Q = r S', so 1 - Q^2 = r S' (1 + Q) PASS residual 0
+K10c sign bound: the clock and law terms are non-negative in the residual, so S' <= Lam R^2/(r(1+Q)) with equality iff 1/N = 1 and rho(u) = 0 and S_src = 0 PASS rho >= 0 (K2) and (1/N-1)^2 >= 0
+
+## K11  the constant-sigma parametrisation Psi = sigma Phi
+  on Psi1 = sigma Phi1: E1 = 2 r (sigma-1) Phi1' - Lam r^2
+  E1 = 0 forces Phi1' = Lam r/(2 (sigma-1)) (a rising potential, for sigma != 1)
+  the N slot at first order is source-free and reads EN1 = -Lam r^2 + 2 mu^2 r^2 Phi1 - 4 r Phi1'
+    - 2 r^2 Phi1'' + 2 r^2 Psi1'' + 4 r Psi1'   [K12 cross-checked, and identical to
+    QW4_SLIP_LIFT's printed EN1]; on E1 = 0 and Psi1 = sigma Phi1
+  it reduces to 2 mu^2 r^2 Phi1 + 2 Lam r^2 = 0, i.e. Phi1 = -Lam/mu^2, a CONSTANT.
+K11 the constant-sigma branch has no first-order solution for Lam != 0: the N slot forces Phi1 = -Lam/mu^2 (so Phi1' = 0), E1 then gives E1 = -Lam r^2 != 0 PASS E1 at Phi1' = 0: -Lam*r**2 ; required 0
+
+## K12  numerical cross-check of the analytic residuals against finite differences
+  e = 1/100: N slot  numeric 7.933288187621e-03  vs  e*EN1 7.916666666667e-03  (ratio 1.002099561)
+  e = 1/100: A slot  numeric 5.997405815764e-03  vs  e*E1  5.963541666667e-03  (ratio 1.005678530)
+K12 e=1/100 both slots: |numeric/(e*first order) - 1| <= 100 e  (residual = e*R1 + O(e^2)) PASS N 1.002099561  A 1.005678530  (100e = 1.000)
+  e = 1/200: N slot  numeric 3.962536600541e-03  vs  e*EN1 3.958333333333e-03  (ratio 1.001061878)
+  e = 1/200: A slot  numeric 2.990228748688e-03  vs  e*E1  2.981770833333e-03  (ratio 1.002836541)
+K12 e=1/200 both slots: |numeric/(e*first order) - 1| <= 100 e  (residual = e*R1 + O(e^2)) PASS N 1.001061878  A 1.002836541  (100e = 0.500)
+K12 both ratios move toward 1 when e halves (the discrepancy is the O(e^2) remainder) PASS N 1.002100 -> 1.001062 ; A 1.005679 -> 1.002837
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

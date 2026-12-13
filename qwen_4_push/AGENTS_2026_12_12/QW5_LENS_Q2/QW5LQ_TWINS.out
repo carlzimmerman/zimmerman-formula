@@ -1,0 +1,64 @@
+======================================================================================================================
+QW5_LENS_Q2  twins (must FAIL on content) and controls (must PASS)
+======================================================================================================================
+----------------------------------------------------------------------------------------------------------------------
+TWIN T1_drop_lambda.py  (exit 1; expected 1 = caught)
+    T1 drop_Lambda_subtraction  c|canonical  R = 100 kpc (u = 10.92668)
+       kappa_member = 1.221486129e-02 ; kappa_bg = -2.321500073e-02 ; wrong kappa_exc = kappa_member + kappa_bg = -1.100013945e-02
+       gate |wrong kappa_exc - kappa_member| = 2.321500e-02 (threshold 1.0e-09) ; shift |kappa_bg| = 2.321500e-02
+       -> CAUGHT (exit 1)
+----------------------------------------------------------------------------------------------------------------------
+TWIN T2_flip_lambda.py  (exit 1; expected 1 = caught)
+    T2 flip_Lambda_sign  c|canonical  R = 100 kpc (u = 10.92668)
+       kappa_member = 1.221486129e-02 ; |kappa_bg| = 2.321500073e-02 ; wrong kappa_exc = kappa_member + |kappa_bg| = 3.542986202e-02
+       gate |wrong kappa_exc - kappa_member| = 2.321500e-02 (threshold 1.0e-09) ; displacement from T1's kappa_member - |kappa_bg| = 4.643000e-02 = 2 x 2.321500e-02
+       d psi'/d Lambda = +0.250000 r flips to -0.250000 r (QW4 K1a, exact)
+       -> CAUGHT (exit 1)
+----------------------------------------------------------------------------------------------------------------------
+TWIN T3_salpeter_for_chabrier.py  (exit 1; expected 1 = caught)
+    T3 Salpeter_for_Chabrier  c|canonical
+       Chabrier mass column -> f_DM(<R_E) = 0.013182224
+       Salpeter mass column used for the Chabrier comparison -> 0.007386928
+       gate |f_same - f_mixed| = 5.795296e-03 f_DM = 0.579530 points (threshold 1.0e-09)
+       -> CAUGHT (exit 1)
+----------------------------------------------------------------------------------------------------------------------
+TWIN T4_carrier_for_charge.py  (exit 1; expected 1 = caught)
+    T4 carrier_instead_of_charge  c|canonical  (lensing mass T = 1 + Q, never 1 + C)
+       at 0.12 x_ta (u = 13.454969): C = 14.324819912  Q = 14.380139900  Q - C = 0.055319988
+       at x_ta      (u = 112.124742): C = 118.899446481  Q = 118.972247347  Q - C = 0.072800866
+       gate |(1+C) - (1+Q)| = 5.531999e-02 / 7.280087e-02 (threshold 1.0e-09)
+       -> CAUGHT (exit 1)
+----------------------------------------------------------------------------------------------------------------------
+CONTROL C1_construction.py  (exit 0; expected 0 = pass)
+    C1 c|canonical  worst 0.00e+00  booleans OK  -> PASS
+    C1 m|canonical  worst 0.00e+00  booleans OK  -> PASS
+    C1 p|canonical  worst 0.00e+00  booleans OK  -> PASS
+    C1 c|alt        worst 0.00e+00  booleans OK  -> PASS
+    C1 m|alt        worst 0.00e+00  booleans OK  -> PASS
+    C1 p|alt        worst 0.00e+00  booleans OK  -> PASS
+    C1 PASS 6/6
+----------------------------------------------------------------------------------------------------------------------
+CONTROL C2_projection.py  (exit 0; expected 0 = pass)
+    C2 canonical  max |lane/SRH1R - 1| at 30/100/300 kpc = 2.40e-10 (threshold 1e-9) -> PASS
+    C2 alt        max |lane/SRH1R - 1| at 30/100/300 kpc = 2.40e-10 (threshold 1e-9) -> PASS
+    C2 PASS 2/2
+----------------------------------------------------------------------------------------------------------------------
+CONTROL C3_lambda_background.py  (exit 0; expected 0 = pass)
+    C3 canonical  kappa_bg rel 6.67e-12 ; mass/pot -6.000000000 ; max|DS_uniform|/Sigma 5.42e-16 -> PASS
+    C3 alt        kappa_bg rel 2.21e-12 ; mass/pot -6.000000000 ; max|DS_uniform|/Sigma 1.98e-15 -> PASS
+    C3 PASS 2/2
+----------------------------------------------------------------------------------------------------------------------
+CONTROL C4_data_read.py  (exit 0; expected 0 = pass)
+    C4 sha256 MATCHES ; N = 70 ; M_E median +0.0007 dex scatter 0.0032 dex ; f_obs 0.6050 / 0.3100 -> PASS
+----------------------------------------------------------------------------------------------------------------------
+CONTROL C5_baseline.py  (exit 0; expected 0 = pass)
+    C5 canonical  Chabrier  baseline 0.010964085 vs stored 0.010964084 |diff| 5.5e-10 -> PASS
+    C5 canonical  Salpeter  baseline 0.006248840 vs stored 0.006248840 |diff| 3.6e-10 -> PASS
+    C5 canonical  X-COP baseline R_member 3.827584 vs stored 3.827584 |diff| 0.0e+00 -> PASS
+    C5 alt        Chabrier  baseline 0.011424334 vs stored 0.011424333 |diff| 5.8e-10 -> PASS
+    C5 alt        Salpeter  baseline 0.006512465 vs stored 0.006512464 |diff| 3.7e-10 -> PASS
+    C5 alt        X-COP baseline R_member 3.750222 vs stored 3.750222 |diff| 0.0e+00 -> PASS
+    C5 PASS 6/6
+======================================================================================================================
+TALLY  twins caught 4/4 ; controls pass 5/5 ; run 30.1 s -> OK
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

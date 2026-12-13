@@ -1,0 +1,14 @@
+# QW5_SHORTTIME Lean layer. Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled: canonical a0 = 9.3603e-11 m/s^2, alt a0 = 1.1312e-10 m/s^2.
+# Each twin must FAIL to compile: non-zero exit and an error inside the twin file.
+twin twin_T1_kernel_sign exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_SHORTTIME/twins/twin_T1_kernel_sign.lean:13:55: error: unsolved goals
+twin twin_T2_transport_dropped exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_SHORTTIME/twins/twin_T2_transport_dropped.lean:16:2: error: Type mismatch: After simplification, term
+twin twin_T3_picard_no_lipschitz exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_SHORTTIME/twins/twin_T3_picard_no_lipschitz.lean:14:77: error: unsolved goals
+twin twin_T4_surface_no_relative_motion exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_SHORTTIME/twins/twin_T4_surface_no_relative_motion.lean:14:70: error: unsolved goals
+# twins failing as required: 4/4
+# Each control (the twin with its mutation undone) must COMPILE: exit 0 and no error.
+control control_T1_kernel_sign exit 0 -> COMPILES AS REQUIRED
+control control_T2_transport_dropped exit 0 -> COMPILES AS REQUIRED
+control control_T3_picard_no_lipschitz exit 0 -> COMPILES AS REQUIRED
+control control_T4_surface_no_relative_motion exit 0 -> COMPILES AS REQUIRED
+# controls compiling as required: 4/4
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

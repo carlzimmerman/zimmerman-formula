@@ -1,0 +1,138 @@
+##############################################################################################################
+# QW4_GAMMA_LIMIT part 1: the 1-D P1 lattice of A8's functional (lattice units a0 = 1, c_d = 1)
+# toolchain: python 3.13.9, numpy 1.26.4, scipy 1.14.1
+##############################################################################################################
+
+## A. T7 (frozen criterion 3.T7): affine data must give the continuum value EXACTLY, for every h
+# u(x) = p (x - 1), u(1) = 0; g = 1, rho = 0; predicted |E_h - S| / S <= 1e-13 for every h
+# predicted continuum value S = c_d f(|p+g|/a0) = 2.197224577336220e+00
+   N      E_h                     |E_h-S|/S
+   A/N=    8: E_h = 2.197224577336220e+00  rel = 0.000e+00 PASS
+   A/N=   16: E_h = 2.197224577336220e+00  rel = 0.000e+00 PASS
+   A/N=   32: E_h = 2.197224577336220e+00  rel = 0.000e+00 PASS
+   A/N=   64: E_h = 2.197224577336220e+00  rel = 0.000e+00 PASS
+   A/N=  128: E_h = 2.197224577336219e+00  rel = 2.021e-16 PASS
+   A/N=  256: E_h = 2.197224577336219e+00  rel = 2.021e-16 PASS
+   A/N=  512: E_h = 2.197224577336219e+00  rel = 2.021e-16 PASS
+   A/N= 1024: E_h = 2.197224577336219e+00  rel = 2.021e-16 PASS
+A T7 exactness: PASS
+
+# reference (frozen, node-lumped) N = 16384: E_ref = 2.711151459130e-01, S(u_ref) = 2.711051238596e-01, |E_ref - S| = 1.002e-05, Newton iterations 299
+# reference (diagnostic, consistent source) N = 16384: E_ref = 2.711051234039e-01, S(u_ref) = 2.711051234039e-01, |E_ref - S| = 5.551e-17
+
+## B1. T5/T6 (frozen criteria 3.T5, 3.T6) on the FROZEN family (node-lumped source, A8's <c,u>)
+# statements: E_h(min) -> S(u*) and the minimisers converge to u*. Frozen rate thresholds (committed before
+# the run): energy and nodal L2 orders >= 1.6, gradient >= 0.8.
+    N     E_h                    E_h - E_ref          L2 (nodal)        H1 (gradient)
+     8  2.906604543945e-01  +1.955533e-02   3.046065e-02   5.781457e-02
+    16  2.811153286572e-01  +1.001020e-02   1.462564e-02   3.064653e-02
+    32  2.761719521589e-01  +5.066828e-03   7.144467e-03   1.608245e-02
+    64  2.736545259304e-01  +2.549402e-03   3.522989e-03   8.376996e-03
+   128  2.723839072913e-01  +1.278783e-03   1.743727e-03   4.334323e-03
+   256  2.717455492730e-01  +6.404254e-04   8.622489e-04   2.225449e-03
+   512  2.714255968543e-01  +3.204730e-04   4.235955e-04   1.129872e-03
+  1024  2.712654255117e-01  +1.603017e-04   2.047982e-04   5.624440e-04
+  2048  2.711852907687e-01  +8.016691e-05   9.553319e-05   2.692283e-04
+B1 energy convergence: E_h(N=2048) - E_ref = +7.014e-05; non-increasing: True PASS
+B1 minimiser L2 convergence: L2(N=2048) = 9.553e-05 PASS
+B1 frozen rate: energy >= 1.6: measured order = 0.993 FAIL
+B1 frozen rate: nodal L2 >= 1.6: measured order = 1.032 FAIL
+B1 frozen rate: gradient >= 0.8: measured order = 0.964 PASS
+# frozen rate thresholds (criterion 4): FAIL - reported in REPORT.md as a miscalibrated rate prediction (D2); they gate no statement of any target
+# measured rates: energy 0.993, nodal L2 1.032, gradient 0.964
+
+## B2. POST-HOC diagnostic (outside the frozen family, added after B1 showed first order): the same lattice
+# with a CONSISTENT source, i.e. the exact integral of rho u_h instead of the node-lumped sum. Prediction
+# stated for this diagnostic: if the lumping is the cause, energy AND L2 orders rise to ~2 and the gradient
+# order stays ~1 (P1 gradients are a first-order approximation of grad u).
+    N     E_h                    E_h - E_refc         L2 (nodal)        H1 (gradient)
+     8  2.720916329152e-01  +9.865095e-04   6.543118e-04   3.614879e-03
+    16  2.713550365169e-01  +2.499131e-04   1.722798e-04   1.807015e-03
+    32  2.711681655188e-01  +6.304211e-05   4.502800e-05   9.043683e-04
+    64  2.711209824313e-01  +1.585903e-05   1.170376e-05   4.524551e-04
+   128  2.711091053604e-01  +3.981956e-06   3.029057e-06   2.262053e-04
+   256  2.711061217785e-01  +9.983745e-07   7.810250e-07   1.129354e-04
+   512  2.711053733559e-01  +2.499520e-07   2.005517e-07   5.619912e-05
+  1024  2.711051858038e-01  +6.239983e-08   5.114969e-08   2.772252e-05
+  2048  2.711051388368e-01  +1.543287e-08   1.283594e-08   1.334814e-05
+B2 diagnostic L2 order >= 1.6: measured order = 1.954 PASS
+B2 diagnostic energy order >= 1.6: measured order = 1.995 PASS
+B2 diagnostic gradient order >= 0.8: measured order = 1.007 PASS
+# measured rates: energy 1.995, nodal L2 1.954, gradient 1.007
+
+## C. T4 stress (frozen criterion 4): the liminf inequality on admissible sequences
+# admissible: u_h = I_h u_ref + a_h (-1)^j with a_h -> 0, so I_h u_h -> u_ref in L2; predicted
+# E_h(u_h) - S(u_ref) >= -1e-10 at every h and every amplitude
+    N     a_h        L2 dist       E_h - S_ref
+    C/N=16 a=0: E_h - S_ref = +1.046358e-02  (L2 dist 0.000e+00) PASS
+    C/N=16 a=L*h^0.00: E_h - S_ref = +2.347031e+00  (L2 dist 6.250e-02) PASS
+    C/N=16 a=L*h^1.00: E_h - S_ref = +1.094304e+01  (L2 dist 1.250e-01) PASS
+    C/N=16 a=L*h^2.00: E_h - S_ref = +5.010575e+01  (L2 dist 2.500e-01) PASS
+    C/N=16 a=L*h^3.00: E_h - S_ref = +2.188526e+02  (L2 dist 5.000e-01) PASS
+    C/N=32 a=0: E_h - S_ref = +5.182112e-03  (L2 dist 0.000e+00) PASS
+    C/N=32 a=L*h^0.00: E_h - S_ref = +2.415651e+00  (L2 dist 3.125e-02) PASS
+    C/N=32 a=L*h^1.25: E_h - S_ref = +1.651146e+01  (L2 dist 7.433e-02) PASS
+    C/N=32 a=L*h^2.50: E_h - S_ref = +1.080223e+02  (L2 dist 1.768e-01) PASS
+    C/N=32 a=L*h^3.75: E_h - S_ref = +6.610457e+02  (L2 dist 4.204e-01) PASS
+    C/N=64 a=0: E_h - S_ref = +2.578448e-03  (L2 dist 0.000e+00) PASS
+    C/N=64 a=L*h^0.00: E_h - S_ref = +2.450025e+00  (L2 dist 1.562e-02) PASS
+    C/N=64 a=L*h^1.50: E_h - S_ref = +2.450020e+01  (L2 dist 4.419e-02) PASS
+    C/N=64 a=L*h^3.00: E_h - S_ref = +2.272267e+02  (L2 dist 1.250e-01) PASS
+    C/N=64 a=L*h^4.50: E_h - S_ref = +1.942165e+03  (L2 dist 3.536e-01) PASS
+    C/N=128 a=0: E_h - S_ref = +1.286042e-03  (L2 dist 0.000e+00) PASS
+    C/N=128 a=L*h^0.00: E_h - S_ref = +2.467181e+00  (L2 dist 7.812e-03) PASS
+    C/N=128 a=L*h^1.75: E_h - S_ref = +3.600377e+01  (L2 dist 2.628e-02) PASS
+    C/N=128 a=L*h^3.50: E_h - S_ref = +4.705763e+02  (L2 dist 8.839e-02) PASS
+    C/N=128 a=L*h^5.25: E_h - S_ref = +5.616066e+03  (L2 dist 2.973e-01) PASS
+    C/N=256 a=0: E_h - S_ref = +6.422202e-04  (L2 dist 0.000e+00) PASS
+    C/N=256 a=L*h^0.00: E_h - S_ref = +2.475734e+00  (L2 dist 3.906e-03) PASS
+    C/N=256 a=L*h^2.00: E_h - S_ref = +5.257433e+01  (L2 dist 1.562e-02) PASS
+    C/N=256 a=L*h^4.00: E_h - S_ref = +9.644578e+02  (L2 dist 6.250e-02) PASS
+    C/N=256 a=L*h^6.00: E_h - S_ref = +1.609055e+04  (L2 dist 2.500e-01) PASS
+    C/N=512 a=0: E_h - S_ref = +3.209089e-04  (L2 dist 0.000e+00) PASS
+    C/N=512 a=L*h^0.00: E_h - S_ref = +2.479999e+00  (L2 dist 1.953e-03) PASS
+    C/N=512 a=L*h^2.25: E_h - S_ref = +7.641545e+01  (L2 dist 9.291e-03) PASS
+    C/N=512 a=L*h^4.50: E_h - S_ref = +1.962592e+03  (L2 dist 4.419e-02) PASS
+    C/N=512 a=L*h^6.75: E_h - S_ref = +4.585404e+04  (L2 dist 2.102e-01) PASS
+C T4 liminf stress: PASS
+
+## D. W1 (frozen criterion 6, twin): sign-flipped lattice energy, E^- = -E. Predicted: the liminf
+# inequality FAILS on an admissible sequence, i.e. liminf E^-_h < S(u_ref) while I_h u_h -> u_ref in L2.
+# Control: the unflipped energy on the same sequence satisfies the liminf inequality.
+    N     E^-_h - S_ref          control: E^+_h - S_ref
+    D/N=16 W1: E^-_h - S_ref = -2.193948e+02   control E^+_h - S_ref = +2.188526e+02 PASS
+    D/N=32 W1: E^-_h - S_ref = -6.615879e+02   control E^+_h - S_ref = +6.610457e+02 PASS
+    D/N=64 W1: E^-_h - S_ref = -1.942707e+03   control E^+_h - S_ref = +1.942165e+03 PASS
+    D/N=128 W1: E^-_h - S_ref = -5.616608e+03   control E^+_h - S_ref = +5.616066e+03 PASS
+    D/N=256 W1: E^-_h - S_ref = -1.609110e+04   control E^+_h - S_ref = +1.609055e+04 PASS
+    D/N=512 W1: E^-_h - S_ref = -4.585459e+04   control E^+_h - S_ref = +4.585404e+04 PASS
+D W1 sign-flipped liminf: FAILS AS REQUIRED
+# W1 divergence check (predicted |E^-_h| ~ h^-3/2 for amplitude h^1/4):
+    N =   64: |E^-_h| = 1.942135e+03
+    N =  128: |E^-_h| = 5.616138e+03   ratio vs previous = 2.892 (predicted 2^1.5 = 2.828)
+    N =  256: |E^-_h| = 1.609071e+04   ratio vs previous = 2.865 (predicted 2^1.5 = 2.828)
+    N =  512: |E^-_h| = 4.585428e+04   ratio vs previous = 2.850 (predicted 2^1.5 = 2.828)
+
+## E. W2a (frozen criterion 6): a candidate that converges to the minimiser but is not a recovery
+# sequence (oscillation amplitude h^1/4): predicted E_h - S_ref >= 1 and -> +infinity
+## E. W2b: a candidate that converges to a NON-minimiser u_dag = u_ref + 0.05 sin(pi x): predicted
+# E_h - S_ref -> S(u_dag) - S(u_ref) = Delta > 0
+# predicted Delta = S(u_dag) - S(u_ref) = 7.242723673e-03
+    N     W2a: E_h - S_ref        W2b: E_h - S_ref     (Delta)
+    E/N=16 W2a: E_h - S_ref = +2.188526e+02 PASS
+    E/N=16 W2b: E_h - S_ref = +1.763190e-02  (Delta = 7.242724e-03; the O(h) lattice bias is separate and vanishes: |deficit - Delta| = 1.04e-02) PASS
+    E/N=32 W2a: E_h - S_ref = +6.610457e+02 PASS
+    E/N=32 W2b: E_h - S_ref = +1.240444e-02  (Delta = 7.242724e-03; the O(h) lattice bias is separate and vanishes: |deficit - Delta| = 5.16e-03) PASS
+    E/N=64 W2a: E_h - S_ref = +1.942165e+03 PASS
+    E/N=64 W2b: E_h - S_ref = +9.815634e-03  (Delta = 7.242724e-03; the O(h) lattice bias is separate and vanishes: |deficit - Delta| = 2.57e-03) PASS
+    E/N=128 W2a: E_h - S_ref = +5.616066e+03 PASS
+    E/N=128 W2b: E_h - S_ref = +8.527274e-03  (Delta = 7.242724e-03; the O(h) lattice bias is separate and vanishes: |deficit - Delta| = 1.28e-03) PASS
+    E/N=256 W2a: E_h - S_ref = +1.609055e+04 PASS
+    E/N=256 W2b: E_h - S_ref = +7.884545e-03  (Delta = 7.242724e-03; the O(h) lattice bias is separate and vanishes: |deficit - Delta| = 6.42e-04) PASS
+    E/N=512 W2a: E_h - S_ref = +4.585404e+04 PASS
+    E/N=512 W2b: E_h - S_ref = +7.563527e-03  (Delta = 7.242724e-03; the O(h) lattice bias is separate and vanishes: |deficit - Delta| = 3.21e-04) PASS
+E W2a/W2b recovery candidates: FAIL AS REQUIRED
+
+#============================================================================================================
+PART 1 SUMMARY: A(T7)=PASS B1 statements=PASS B1 frozen rates=FAIL(reported) B2 diagnostic=PASS C(T4)=PASS D(W1 caught)=YES E(W2 caught)=YES
+PART 1 EXIT 0

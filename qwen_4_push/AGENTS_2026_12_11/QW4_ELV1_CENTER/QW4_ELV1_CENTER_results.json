@@ -1,0 +1,151 @@
+{
+  "lane": "QW4_ELV1_CENTER",
+  "wave": "qwen_4_push 2026-12-11",
+  "question": "ELV1 A6 items 1 and 2: weak-form galaxy energy conservation at the centre; variable-medium Morawetz for the anisotropic galG (closure_2026_12_10/ELV1_variation_and_bianchi/RESULT_A6.md, pin 086f34dcf3)",
+  "criteria": {
+    "file": "FROZEN_CRITERIA.md",
+    "commit": "3b39241092",
+    "note": "committed before any script/Lean file/build output existed here (DEPARTURES QD4)"
+  },
+  "verdicts": {
+    "C_a_T1_galG_explicit": {
+      "word": "PROVED (scope)",
+      "scope": "a0 > 0, R0 > 0, 0 <= k, sq3 x != 0 (off centre); k = 0 included",
+      "theorem": "QW4EC.galG_explicit",
+      "module": "QW4EC_Form.lean"
+    },
+    "C_b_T2_galG_symm": {
+      "word": "PROVED (scope)",
+      "scope": "a0 > 0, R0 > 0, 0 <= k, all x; lifted version as GALift_comm",
+      "theorem": "QW4EC.galG_comm / QW4EC.GALift_comm",
+      "module": "QW4EC_Form.lean"
+    },
+    "C_c_T3_galG_reg": {
+      "word": "PROVED (scope)",
+      "scope": "(i) centre zero, (ii) ContDiffAt 2 off centre, (iii) |galG| <= 2k sqrt(sq3)/(a0 R0^2), (iv) lifted versions incl. time-independence",
+      "theorem": "QW4EC.galG_centre_zero / galG_contDiffAt / galG_bound / GALift_contDiffAt / GALift_differentiableAt / GALift_pdi_zero",
+      "module": "QW4EC_Form.lean"
+    },
+    "C_d_T4_energy_conserved_galaxy_weak": {
+      "word": "OPEN (step)",
+      "step": "hasDerivAt_eDen_gal (pointwise slice derivative, medium held fixed) and pdi_eDen_zero, then the bound assembly; the analytic core (excision lemma flux_integral_zero) is PROVED",
+      "theorem": null,
+      "module": "QW4EC_Centr.lean (components)"
+    },
+    "C_e_T5_growth_bound_galaxy_discharged": {
+      "word": "NOT EVALUATED",
+      "reason": "depends on C-d",
+      "theorem": null
+    },
+    "W1_k0_witness": {
+      "word": "NOT EVALUATED",
+      "reason": "not attempted in this run"
+    },
+    "M_a_exploration": {
+      "word": "REPORTED (script)",
+      "instrument": "explore_bulk.py",
+      "capture": "explore_bulk.out"
+    },
+    "M_b_T6_morawetz_identity_galaxy": {
+      "word": "PROVED (scope)",
+      "scope": "pointwise, psi C^2 at z, z off the centre worldline, time-independent a and b, GALift",
+      "theorem": "QW4EC.morawetz_identity_gal",
+      "module": "QW4EC_Mor.lean"
+    },
+    "M_c_outcome": {
+      "word": "outcome B REPORTED (script-exact); Lean certificate OPEN (step)",
+      "families": {
+        "F1 alpha=beta=1/(r+R)": {
+          "negative_rows": "72/72",
+          "worst_min": -0.07555,
+          "worst_at": "a0=1, k=3, R0=2, R=0.25, r=0.325 (C_1+C_2)"
+        },
+        "F2 alpha=1/(r+R), beta=1/(2(r+R))": {
+          "negative_rows": "72/72",
+          "worst_min": -0.6505,
+          "worst_at": "a0=1, k=3, R0=0.5, R=0.25, r=0.0579"
+        },
+        "F3 alpha=(r+R)^-2, beta=2(r+R)^-2": {
+          "negative_rows": "72/72",
+          "worst_min": -12.0,
+          "worst_at": "a0=1, k=0.5, R0=0.5, R=0.25, r=0.001"
+        },
+        "F4 alpha=(r+R)^-1, beta=2/(r+R)": {
+          "negative_rows": "72/72",
+          "worst_min": -3.0,
+          "worst_at": "a0=1, k=0.5, R0=0.5, R=0.25, r=0.001"
+        }
+      },
+      "structural_reason": "the sign of -(1/2) sum_k a_k d_k G_ij psi_i psi_j tracks p' and q', positive for r < R0 and negative for r > R0; a second failure of C_0 at large r is due to the 1/r decay of the medium",
+      "lean_certificate_step": "differentiate galG explicitly at an axis point (pdi of the C-a form) and evaluate bulkG at explicit jet data"
+    }
+  },
+  "lean_modules": [
+    "QW4EC_Form.lean",
+    "QW4EC_Centr.lean",
+    "QW4EC_Mor.lean"
+  ],
+  "build": {
+    "command": "python3 build_qw4ec.py <empty folder outside the repository>",
+    "record_modules": 19,
+    "lane_modules": 3,
+    "peak_memory": {
+      "bytes": 3148201984,
+      "gb": 3.148,
+      "note": "Darwin ru_maxrss is in bytes; the capture's '(%.3f GB)' factor was mis-scaled (DEPARTURES QD5). The byte count is the measured value."
+    },
+    "source_scan": "# lane source scan: sorry / admit / axiom / native_decide / unsafe / implemented_by code lines: 0",
+    "verdict_line": "QW4EC BUILD OK"
+  },
+  "axioms": {
+    "summary": "AUDIT QW4EC: theorems 44, non-standard 0",
+    "file": "qw4ec_axioms.out"
+  },
+  "anchors": {
+    "line": "# SHA-256 of every record source in the import closure, before = after: True",
+    "file": "qw4ec_anchors.out"
+  },
+  "twins": {
+    "rows": [
+      "twin QW4EC_TW1 exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_ELV1_CENTER/twins/QW4EC_TW1.lean:15:14: error: unsolved goals",
+      "twin QW4EC_TW2 exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_ELV1_CENTER/twins/QW4EC_TW2.lean:14:67: error: unsolved goals",
+      "twin QW4EC_TW3 exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_ELV1_CENTER/twins/QW4EC_TW3.lean:20:43: error: unsolved goals",
+      "twin QW4EC_TW4 exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_ELV1_CENTER/twins/QW4EC_TW4.lean:19:22: error: unsolved goals",
+      "control QW4EC_TW1_control exit 0 -> COMPILES AS REQUIRED",
+      "control QW4EC_TW2_control exit 0 -> COMPILES AS REQUIRED",
+      "control QW4EC_TW3_control exit 0 -> COMPILES AS REQUIRED",
+      "control QW4EC_TW4_control exit 0 -> COMPILES AS REQUIRED"
+    ],
+    "twins_summary": "# twins failing as required: 4/4",
+    "controls_summary": "# controls compiling as required: 4/4",
+    "file": "qw4ec_twins.out"
+  },
+  "numbers": {
+    "explore_bulk": {
+      "source": "explore_bulk.py -> explore_bulk.out",
+      "hypothesis_set": "A = 3/2; family F1-F4; parameter sets as printed per row; r-grid 1e-3..1e3 (161 points)"
+    },
+    "formula_check": {
+      "source": "explore_bulk.out section 1",
+      "hypothesis_set": "explicit polynomial psi, finite-difference h = 1e-5; agreement <= 1.6e-4 (the FD error)"
+    }
+  },
+  "open_steps": [
+    "hasDerivAt_eDen_gal: the pointwise slice derivative equals dEdt (medium held at the fixed spatial point)",
+    "pdi_eDen_zero: the formal d_t eDen formula (the record's he with K = A)",
+    "C-d-ii: the bound assembly (|flux| <= C r from C-c iii; |dEdt| <= Cg by compactness) and the energy identity",
+    "T5 (growth bound with hcons discharged); W1 (k = 0 witness)",
+    "Lean certificate of outcome B (differentiate galG at an axis point and evaluate bulkG)",
+    "a variable-medium multiplier family with all four bulk coefficients non-negative for galG",
+    "the integration step from a bulk bound to galaxy local energy decay"
+  ],
+  "house": {
+    "kappa": "1/2 (FITTED)",
+    "share": "5.41 (FITTED)",
+    "Lstar": "FITTED",
+    "footings": "never pooled: canonical a0 = 9.3603e-11 m/s^2, alt a0 = 1.1312e-10 m/s^2",
+    "adopts": "nothing",
+    "gate_word": "unchanged"
+  },
+  "termination": "qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

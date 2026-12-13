@@ -1,0 +1,73 @@
+QW9_G13A_SHEAR_READING: the absence statement and the lane word
+
+LANE WORD: NO-DATA
+  basis: no candidate passes A1a/A1b/A2a/A2b/A3/A4/A5
+  admissible set: empty
+  candidates graded: 16 (se_candidates.out)
+
+THE LABEL ON THE RECORD'S GRADER-COMPATIBLE INPUTS (registered definition, f* 0.034):
+  KIDS1000_ZN4  canonical h0672 Z +4.408134  h0686 Z +4.073681  -> FAILS
+  KIDS1000_ZN4  alt       h0672 Z +4.407494  h0686 Z +4.069612  -> FAILS
+  LEGACY_KLC1   canonical h0672 Z +3.663211  h0686 Z +3.378845  -> FAILS
+  LEGACY_KLC1   alt       h0672 Z +3.662232  h0686 Z +3.377606  -> FAILS
+
+THE ABSENCE STATEMENT -- WHAT DATUM:
+  outer tangential shear at 1.42-3 Mpc around the same eRASS1 G-OUT-M3 clusters from a survey other than KiDS-1000 or a deeper KiDS release (for example KiDS-Legacy, DES Y6, HSC, Euclid). Produced by those survey teams. Whether such a profile is public: UNKNOWN WITHOUT A FETCH.
+  (PREREG_OPEN_ROWS.md section 1(a) D13-B, adopted 2026-12-09b)
+  grader form it must take: ZN4's G-OUT-M3 Z, the frozen grader with only the shear profile and its covariance replaced; line |Z| <= 2 in both h cells. PASSES if |Z| <= 2 in both cells, else FAILS.
+
+-- WHERE FROM: a survey other than KiDS-1000 (DES Y3/Y6, HSC-Y3, Euclid), or a deeper
+   KiDS release PRODUCED BY THAT SURVEY'S TEAM. On disk the record holds exactly two shear
+   catalogues, both KiDS: KiDS-1000 and KiDS-Legacy (se_scan.out). No DES, HSC or Euclid
+   cluster-shear catalogue is on disk, and no survey-team outer-shear profile for these
+   clusters is on the record: KLC1 says it itself ("A DES, HSC or Euclid profile would be the independent check; none is on disk.").
+
+-- AT WHAT PRECISION (grader band units, per h cell; the datum must place |Z| on one side of 2):
+  h0672: today's KiDS-1000 amplitude r = A/pred = 1.499242, s = 0.117817 (Z 4.408)
+        a PASS needs A <= pred + 2s = 1.275922, i.e. r <= 1.226510 (18.19% below today's r),
+        or, at today's amplitude, an error s >= 0.259678 (2.204x today's s);
+        a 3-sigma DECISION either way needs s <= 0.173118 (today's s already meets it);
+        more precision alone cannot pass the row: Z grows with 1/s, so a PASS needs
+        a LOWER central amplitude, not a better error.
+  h0686: today's KiDS-1000 amplitude r = A/pred = 1.485693, s = 0.121800 (Z 4.074)
+        a PASS needs A <= pred + 2s = 1.265174, i.e. r <= 1.238454 (16.64% below today's r),
+        or, at today's amplitude, an error s >= 0.248086 (2.037x today's s);
+        a 3-sigma DECISION either way needs s <= 0.165391 (today's s already meets it);
+        more precision alone cannot pass the row: Z grows with 1/s, so a PASS needs
+        a LOWER central amplitude, not a better error.
+  Same algebra on the only D13-B-by-name run (KiDS-Legacy, canonical):
+    h0672: r 1.404058 -> a PASS needs r <= 1.220603 (13.07% below); s* = 0.209617 (1.832x); shortfall 1.663 sigma
+    h0686: r 1.489108 -> a PASS needs r <= 1.289512 (13.40% below); s* = 0.249274 (1.689x); shortfall 1.379 sigma
+  Physical object (RT20, bin 2.06-3 Mpc, h 0.672): data 39.2 +- 3.8, form B 22.6
+    -> a PASS needs the bin at or below 30.2 Msun/pc^2 at today's error, or an error
+       of at least 8.3; the gap is 4.37 sigma, shortfall 2.37 sigma.
+
+WHAT THE RECORD HOLDS INSTEAD (each in its own statistic; none admissible):
+  * KiDS-Legacy (KLC1): the deeper release of the same survey, produced by the record's own
+    chain; A2b fails. It reads FAILS at +3.663 / +3.379 (canonical), +3.662 / +3.378 (alt).
+  * HSC-SSP (ESH1, Okabe et al. 2025): independent, same population, 63 clusters of which
+    41 are in M3's gas range - not the 109-cluster sample; different bands; diagonal errors.
+    The data sit +0.239 / +0.252 dex ABOVE form B at 2-3 Mpc (Z_L +8.598 / +9.052): FAILS, its own cells.
+    Its shape reads +0.028 +- 0.034 dex: PASSES. So the independent survey agrees that form B's
+    AMPLITUDE is too low at these radii - it cannot lift the row toward the line.
+  * Planck x HSC-Y3 and ACT x HSC-Y3 (OCS1R): independent, but Planck/ACT clusters, dex
+    levels at 2-3 Mpc; Z_out per cell 0.034|0.672 -1.92 0.034|0.686 -1.97 0.0615|0.672 -2.17 0.0615|0.686 -2.24 (Planck) and 0.034|0.672 +5.07 0.034|0.686 +4.16 0.0615|0.672 +4.74 0.0615|0.686 +3.91 (ACT).
+  * CAG4 (blind, same data as ESH1): eRASS1 clusters on HSC-SSP, form B graded blind; its
+    frozen word is NOT EVALUABLE (K2 missed by 0.003 dex) and its read is STILL FAILS on both
+    levels (+11.0 IN, +7.6 OUT) and PASSES on shape. 63 clusters, own bands: not D13-B.
+  * DES Y3 (Grandis et al. 2024): raw |g_t| only, no errors: NOT EVALUABLE; not admitted.
+  * CAG2 (LoCuSS/CCCP/CLASH/XXL x HSC): form B PASSES the per-cluster lensing mass ratio on
+    massive gas-rich clusters (+0.004 to +0.029 +- 0.011) and is undecided on XXL x HSC; a
+    different sample and aperture statistic, so it neither meets D13-B nor contradicts it.
+  * SPL1 (AMICO x KiDS-DR3): the one PASSING shape statistic in the record (r +0.029, Z +0.95)
+    is on other clusters; AMICO x KiDS-1000 and DES Y1 redMaPPer read STILL FAILS (Z +3, +4).
+
+BESIDE-LINES, UNMOVED:
+  * like-for-like: CANNOT BE DECIDED (G13a like for like at the measured hydrostatic bias reads CANNOT BE DECIDED WITH DATA IN HAND on both footings)
+  * gate word: FAILS (unchanged); the sheet row reads FAILS / FAILS
+
+So the row cannot close on existing data: no admissible D13-B measurement exists; the only
+D13-B-by-name run reads FAILS at 3.38-3.66; the row's own stack reads FAILS at 4.07-4.41; and
+the independent HSC measurement of the same population reads FAILS at 6.6-7.1 sigma in the
+same direction. The independent stacks on OTHER clusters do not all point the same way
+(Planck x HSC-Y3 has form B above the data at 1.9-2.2 sigma), and none of them is D13-B.

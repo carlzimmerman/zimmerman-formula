@@ -1,0 +1,27 @@
+rho_c0 = 2.2716978334376505e-27 kg/m^3 = 33.557136 Msun/kpc^3
+mu0 = 0.198 /kpc; 1/Msun/kpc^3 = 6.769642e-29 kg/m^3
+rho_ph(R0,plane) = 5.620167e+07 Msun/kpc^3 = 0.056202 Msun/pc^3 ; ratio to rho_c0 = 1.6748e+06
+operator check vs axi2d_common.smooth (const mu): max rel dev 0.000e+00
+
+====================================================================================================
+N-a: rho_* = rho_c0 = 33.5571 Msun/kpc^3 (the frozen primary)
+====================================================================================================
+  iters 14 final rel 1.18e-06 nonlinear residual 3.93e-06; 10.3 s
+  mu_eff/mu0 at (R_sun,0) = 1161.32 -> lambda_eff = 4.3 pc
+  mu_eff/mu0 at (2.3 kpc,0) = 1947.98
+  q_rho 0.0932 (>=0.70 False, band False); K_z 90.96 (11.16 err); V_c(R0) 214.4 (band True); M80 5.720 (-1.27s); A* 1.1345
+  V_c 20/30/40/50/60: 195.2 / 187.3 / 182.8 / 179.8 / 177.8
+  (reference: exact field q_rho 0.0762, K_z 92.39, V_c 215.3)
+
+====================================================================================================
+N-b: rho_* = rho_c(R_sun,0) self-consistently (diagnostic re-calibration)
+====================================================================================================
+  outer 0: rho_* 5.620167e+07 -> rho_c(R0) 1.946054e+04  rel 1.00e+00; inner 25 it, res 1.26e-01
+  outer 1: rho_* 1.946054e+04 -> rho_c(R0) 3.478876e+07  rel 1.79e+03; inner 19 it, res 7.94e-06
+  outer 2: rho_* 3.478876e+07 -> rho_c(R0) 2.610079e+05  rel 9.92e-01; inner 25 it, res 2.00e-02
+  rho_* settles 2.610079e+05 Msun/kpc^3 = 7.7780e+03 rho_c0; mu_eff(R0)/mu0 = 1.000000
+  mu_eff/mu0 at 1.1 kpc height: 0.993; at (0,R_sun): 0.956; at (2.3 kpc,0): 1.138
+  q_rho 0.9138 (>=0.70 True, band True); K_z 62.20 (1.91 err); V_c(R0) 178.1 (band False); M80 2.218 (-8.20s); A* 3.1243
+  V_c 20/30/40/50/60: 129.2 / 112.5 / 105.7 / 103.7 / 104.4
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

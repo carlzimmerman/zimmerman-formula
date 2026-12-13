@@ -1,0 +1,106 @@
+QW6_LAW_REGRADE — the seventeen-row card under both law closures
+CAN gbar = g^2/(g+a0); QUAD g^2 - gbar^2 = a0 gbar.  Footings never pooled.  Adopts nothing.
+
+== closures and identities (C4) ==
+  I1: {'can': 1.618033988749895, 'quad': 1.4142135623730951, 'target_can': 1.618033988749895, 'target_quad': 1.4142135623730951, 'pass_': True} -> PASS
+  I2: {'gbar_over_a0': 1000000.0, 'can': 0.9999989999909381, 'quad': 0.49999987506601684, 'pass_': True} -> PASS
+  I3: {'gbar_over_a0': 1e-10, 'ratio_can': 1.0000050000125, 'ratio_quad': 1.0000000000500002, 'pass_': True} -> PASS
+  I4: {'grid': [1e-06, 1e-05, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0], 'min_diff': 4.99999124992101e-07, 'max_diff': 0.49962500011713473, 'pass_': True} -> PASS
+  I5: {'can_poly_at_quad_root': '-gb**(3/2)*sqrt(a + gb) + gb**2', 'quad_poly_at_quad_root': '0', 'pass_': True} -> PASS
+  I6: {'a0': {'canonical': 9.360324825027975e-11, 'alt': 1.1312035414413022e-10}, 'pass_': True} -> PASS
+CONTROL C4_identities: PASS :: I1-I6
+
+== law-dependent rows ==
+G0b [canonical] C_law/M_b record 8.9683 | CAN 8.9683 | QUAD 8.5169 | A5 0.6032 -> 0.6352 | shortfall 1.6577x -> 1.5743x | D3 0.08570
+G0b [alt] C_law/M_b record 9.8998 | CAN 9.8998 | QUAD 9.4442 | A5 0.5465 -> 0.5728 | shortfall 1.8299x -> 1.7457x | D3 0.07770
+CONTROL C1_G0b: PASS :: CAN reproduces QW4's Claw_k3/M_b 8.9683/9.8998 exactly (the run's own cumulative charge)
+
+[G0b] class D :: CAN {'canonical': {'C_over_Mb': 8.968268269898465, 'A5': 0.603237976071522, 'shortfall': 1.6577205674488844}, 'alt': {'C_over_Mb': 9.89978881654255, 'A5': 0.5464763037126498, 'shortfall': 1.8299055113757023}} :: QUAD {'canonical': {'C_over_Mb': 8.51694674965748, 'A5': 0.6352041593095049, 'shortfall': 1.5742969962398299}, 'alt': {'C_over_Mb': 9.444231716246156, 'A5': 0.5728364320724586, 'shortfall': 1.7456990233357035}} :: word NO-GO -> NO-GO  (qwen_4_push/AGENTS_2026_12_11/QW4_G0B_FLUX/g0bf_cosmo.py; closure_2026_11_14/CSD1/csd1_shells.py mph)
+G1 [canonical] max Q2 CAN 1.8563e-34 QUAD 3.3485e-34 (s^-2) at canonical|24|E3; line 5.2e-27; margin 1.553e+07; CAN reproduction rel 0.0e+00
+G1 [alt] max Q2 CAN 1.5798e-34 QUAD 2.8571e-34 (s^-2) at alt|24|E3; line 5.2e-27; margin 1.820e+07; CAN reproduction rel 0.0e+00
+CONTROL C1_G1: PASS :: CAN reproduces C6's R1 Q2 cells exactly (rel <= 1e-9); QUAD uses the exact n=2 kernel map
+
+[G1] class D :: CAN {'canonical': {'max_Q2': 1.8562694557724457e-34, 'margin': 28013174.401106194}, 'alt': {'max_Q2': 1.579763199072137e-34, 'margin': 32916325.706626058}} :: QUAD {'canonical': {'max_Q2': 3.3485173301207545e-34, 'margin': 15529261.1246915}, 'alt': {'max_Q2': 2.8571105686279656e-34, 'margin': 18200205.680164248}} :: word PASSES -> PASSES  (covariant_push_2026_10_22/C6_literal_cassini/c6_literal_cassini.py; c6_solver.routeF_Q2)
+G2 [canonical] bare S4 record 1.147 vs floor 1.1614 (gap 0.0144); nu at the band corner 3.0389 -> 2.6825; QUAD S4 < 1.147 by I4
+G2 [alt] bare S4 record 1.207 vs floor 1.1917 (gap -0.0153); nu at the band corner 3.0389 -> 2.6825; QUAD S4 < 1.207 by I4
+CONTROL C1_G2: PASS :: record canonical gap 0.0144 below the 1.1614 floor; alt bare 1.207 is in band but the bins chi2 84.5 fails
+
+[G2] class D :: CAN {'canonical': {'bare_S4': 1.147, 'gap': 0.014399999999999968}, 'alt': {'bare_S4': 1.207, 'gap': -0.015300000000000091}} :: QUAD {'canonical': {'bare_S4_upper': 1.147, 'gap_lower': 0.014399999999999968, 'proof': 'I4 pointwise nu_QUAD < nu_CAN; pooled S4 is a positive-weight mean'}, 'alt': {'bare_S4_upper': 1.207, 'gap_lower': -0.015300000000000091, 'proof': 'I4 pointwise nu_QUAD < nu_CAN; pooled S4 is a positive-weight mean'}} :: word FAILS -> FAILS  (cq_lanes_2026_11_04/CQ2_v3s_dr4_seal/cq2.py; closure_2026_12_10/FXG2_g2_fix/fxg2.py; QW5_G2_PATH)
+G6 [canonical] CAN: xe 0.1002; sigma(NGC2419) AQUAL 5.794 | 24 pc 5.526 | 50 pc 4.995 km/s (obs 4.771)
+G6 [canonical] QUAD: xe 0.0960; sigma(NGC2419) AQUAL 5.270 | 24 pc 5.183 | 50 pc 4.896 km/s (obs 4.771)
+G6 [alt] CAN: xe 0.0908; sigma(NGC2419) AQUAL 5.967 | 24 pc 5.620 | 50 pc 5.017 km/s (obs 4.771)
+G6 [alt] QUAD: xe 0.0873; sigma(NGC2419) AQUAL 5.396 | 24 pc 5.273 | 50 pc 4.923 km/s (obs 4.771)
+G6 CONTROL: OPEN (D10 cell not bit-reproduced; full floor scan not rerun) — word certified by the direction
+
+[G6] class D :: CAN {'canonical': {'sigma_AQUAL': 5.793999593537027, 'sigma_24': 5.525780082648024}, 'alt': {'sigma_AQUAL': 5.9668731465607845, 'sigma_24': 5.620422589277319}} :: QUAD {'canonical': {'sigma_AQUAL': 5.270261869896794, 'sigma_24': 5.182609604837489, 'ratio_AQUAL': 0.9096068760128252, 'direction': 'lower (weaker law); the floor cannot rise'}, 'alt': {'sigma_AQUAL': 5.396145595306927, 'sigma_24': 5.273100819045633, 'ratio_AQUAL': 0.9043506477789265, 'direction': 'lower (weaker law); the floor cannot rise'}} :: word PASSES -> PASSES  (doors_push_2026_10_22/D10_native_Lstar/d10_native_lstar.py; d10_solver.py (_pflux, law_v))
+G10c [CAN canonical] AGC chi2(31deg) 843.6, delta -0.7265; HUD median -0.6466 [-0.7355, -0.5703] vs line -0.10
+G10c [CAN alt] AGC chi2(31deg) 995.8, delta -0.7652; HUD median -0.6861 [-0.7742, -0.6086] vs line -0.10
+G10c [QUAD canonical] AGC chi2(31deg) 756.8, delta -0.7025; HUD median -0.6116 [-0.7056, -0.5434] vs line -0.10
+G10c [QUAD alt] AGC chi2(31deg) 904.5, delta -0.7430; HUD median -0.6507 [-0.7460, -0.5837] vs line -0.10
+CONTROL C1_G10c: PASS :: CAN reproduces RTG10 AGC delta and HUD median (rel 8.4e-07 / 2.2e-16)
+
+[G10c] class D :: CAN {'canonical': {'agc_delta': -0.7265115400391521, 'hud_median': -0.6465717644655536, 'hud_ci95': [-0.7355338098614274, -0.5702769566660615]}, 'alt': {'agc_delta': -0.7651581408226591, 'hud_median': -0.6861338928709138, 'hud_ci95': [-0.7742355931603196, -0.6085706805573975]}} :: QUAD {'canonical': {'agc_delta': -0.702499344620304, 'hud_median': -0.6115779426681429, 'hud_ci95': [-0.7055980241570504, -0.5433900231579857]}, 'alt': {'agc_delta': -0.743032881460348, 'hud_median': -0.6506602502986, 'hud_ci95': [-0.7459626803007775, -0.5837457013494193]}} :: word FAILS -> FAILS  (closure_2026_12_03/RTG10_red_team_g10_rows/rtg10_g10c.py; UD1/ud1.py; CDT1/cdt1.py)
+cfg514_head:78: RuntimeWarning: overflow encountered in cosh
+cfg514_head:78: RuntimeWarning: overflow encountered in square
+cfg514_head:79: RuntimeWarning: overflow encountered in cosh
+cfg514_head:79: RuntimeWarning: overflow encountered in square
+G12 [CAN canonical] LFL1 chi2_F 7.716, halo 7.241, delta -0.475, label LEVEL, MWB1 NOT DIAGNOSTIC, excluded []
+G12 [CAN alt] LFL1 chi2_F 7.014, halo 7.241, delta +0.227, label LEVEL, MWB1 NOT DIAGNOSTIC, excluded []
+G12 [QUAD canonical] LFL1 chi2_F 16.335, halo 7.241, delta -9.094, label PREDICTED HALO PREFERRED, MWB1 NOT DIAGNOSTIC, excluded []
+G12 [QUAD alt] LFL1 chi2_F 10.770, halo 7.241, delta -3.529, label LEVEL, MWB1 NOT DIAGNOSTIC, excluded []
+  G12 sensitivity: QUAD curve x 0.980 -> delta_can -11.259 (PREDICTED HALO PREFERRED), delta_alt -4.790
+  G12 sensitivity: QUAD curve x 0.990 -> delta_can -10.141 (PREDICTED HALO PREFERRED), delta_alt -4.122
+  G12 sensitivity: QUAD curve x 0.995 -> delta_can -9.609 (PREDICTED HALO PREFERRED), delta_alt -3.816
+  G12 sensitivity: QUAD curve x 1.000 -> delta_can -9.094 (PREDICTED HALO PREFERRED), delta_alt -3.529
+  G12 sensitivity: QUAD curve x 1.005 -> delta_can -8.596 (LEVEL), delta_alt -3.259
+  G12 sensitivity: QUAD curve x 1.010 -> delta_can -8.115 (LEVEL), delta_alt -3.008
+  G12 sensitivity: QUAD curve x 1.020 -> delta_can -7.203 (LEVEL), delta_alt -2.558
+CONTROL C1_G12: PASS :: CAN reproduces the record's LFL1 7.72/7.24 and 7.01/7.24 (got 7.716/7.241, 7.014/7.241)
+
+[G12] class D :: CAN {'canonical': {'chi2_F': 7.71623597711805, 'chi2_L_best': 7.240995403165243, 'delta': -0.4752405739528065, 'lfl_label': 'LEVEL'}, 'alt': {'chi2_F': 7.01413092872185, 'chi2_L_best': 7.240995403165243, 'delta': 0.22686447444339297, 'lfl_label': 'LEVEL'}} :: QUAD {'canonical': {'chi2_F': 16.33508733612701, 'chi2_L_best': 7.240995403165243, 'delta': -9.094091932961767, 'lfl_label': 'PREDICTED HALO PREFERRED'}, 'alt': {'chi2_F': 10.769758858382756, 'chi2_L_best': 7.240995403165243, 'delta': -3.528763455217513, 'lfl_label': 'LEVEL'}} :: word PASSES/PASSES -> FAILS (can) / PASSES (alt)  (closure_2026_11_28/LFL1_like_for_like_milky_way/lfl1_score.py; KAP1/kdr4_scan.py vc_rmv; CFG553 sealed)
+G16 [CAN canonical] RM-v band [45.06, 67.37] exact band [70.84, 84.92] exact-field d 2.019560679873361 W1 NO VERDICT for form B
+G16 [CAN alt] RM-v band [45.97, 68.74] exact band [75.0, 89.34] exact-field d 3.910222215796808 W1 NO VERDICT for form B
+G16 [QUAD canonical] RM-v band [43.26, 64.21] exact band [70.84, 84.92] exact-field d 2.019560679873361 W1 NO VERDICT for form B
+G16 [QUAD alt] RM-v band [44.06, 65.28] exact band [75.0, 89.34] exact-field d 3.910222215796808 W1 NO VERDICT for form B
+CONTROL C1_G16: PASS :: CAN reproduces the record's exact-field 2.02/3.91 errors
+
+[G16] class D :: CAN {'canonical': {'rmv_band': [45.06, 67.37], 'exact_d': 2.019560679873361}, 'alt': {'rmv_band': [45.97, 68.74], 'exact_d': 3.910222215796808}} :: QUAD {'canonical': {'rmv_band': [43.26, 64.21], 'exact_d': 2.019560679873361}, 'alt': {'rmv_band': [44.06, 65.28], 'exact_d': 3.910222215796808}} :: word NOT DECIDED -> NOT DECIDED  (closure_2026_12_07/RKZ2_vertical_bracket_halo_free_rows/rkz2.py (law_g shadowed))
+
+== unaffected rows ==
+
+[G3] class N :: CAN {'record': 'PASSES'} :: QUAD {'record': 'PASSES'} :: word PASSES -> PASSES  (V3W w1_ppn.py)
+
+[G4] class N :: CAN {'record': 'PASSES'} :: QUAD {'record': 'PASSES'} :: word PASSES -> PASSES  (V3W w2_c6_rerun.py)
+
+[G5] class N :: CAN {'record': 'PASSES'} :: QUAD {'record': 'PASSES'} :: word PASSES -> PASSES  (V3W w3_lensing.py)
+
+[G7] class N :: CAN {'record': 'PASSES'} :: QUAD {'record': 'PASSES'} :: word PASSES -> PASSES  (Owner decision 11-09)
+
+[G8] class N :: CAN {'record': 'PASSES'} :: QUAD {'record': 'PASSES'} :: word PASSES -> PASSES  (H2N5/H2N3)
+
+[G9] class N :: CAN {'record': 'PASSES'} :: QUAD {'record': 'PASSES'} :: word PASSES -> PASSES  (AX1/V3S)
+
+[G11a] class N :: CAN {'record': 'FAILS'} :: QUAD {'record': 'FAILS'} :: word FAILS -> FAILS  (FBR1/RGK1)
+
+[G13a] class N :: CAN {'record': 'FAILS'} :: QUAD {'record': 'FAILS'} :: word FAILS -> FAILS  (QW5_CLUSTER_U_DYN/OTA1/ZN1)
+
+[G14] class N :: CAN {'record': 'PASSES'} :: QUAD {'record': 'PASSES'} :: word PASSES -> PASSES  (CJ1 scorecard)
+
+[G15] class N :: CAN {'record': 'NOT DECIDED'} :: QUAD {'record': 'NOT DECIDED'} :: word NOT DECIDED -> NOT DECIDED  (DP3 outcome map)
+
+== tallies ==
+  CAN  [canonical] 10 PASSES / 4 FAILS / 2 NOT DECIDED / 1 NO-GO = 17
+  QUAD [canonical] 9 PASSES / 5 FAILS / 2 NOT DECIDED / 1 NO-GO = 17
+  CAN  [alt] 10 PASSES / 4 FAILS / 2 NOT DECIDED / 1 NO-GO = 17
+  QUAD [alt] 10 PASSES / 4 FAILS / 2 NOT DECIDED / 1 NO-GO = 17
+CONTROL C2_canonical_tally: PASS :: CAN tally is the record's 10/4/2/1 on each footing, total 17
+  literal-frozen (beside, never pooled): 10/5/2
+CONTROL C3_footing_separation: PASS :: 7 D rows carry both footings as separate keys, never an average
+CONTROL C6_law_scan: PASS :: every D row's cited code contains a closure call; G7/G14 contain none; N rows with tokens (G5, G11a) carry their path reason in the note
+CONTROL C7_no_readjudication: PASS :: every CAN word equals the record's frozen word; no threshold moved
+
+VERDICT: CARD LAW-DEPENDENT
+  MOVED: G12 PASSES -> FAILS :: {'chi2_F': 7.71623597711805, 'chi2_L_best': 7.240995403165243, 'delta': -0.4752405739528065, 'lfl_label': 'LEVEL'} -> {'chi2_F': 16.33508733612701, 'chi2_L_best': 7.240995403165243, 'delta': -9.094091932961767, 'lfl_label': 'PREDICTED HALO PREFERRED'}
+
+seconds 130.1
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

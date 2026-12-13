@@ -1,0 +1,975 @@
+{
+  "lane": "QW5_HEALTH_SCREEN",
+  "wave": "qwen_4_push 2026-12-12",
+  "question": "the exact degeneracy locus in the (eps, alpha) plane and the healthy/physical domain of the record's own reduced scalar (DRV1.scalar_healthy / reduced_scalar / km1M)",
+  "arithmetic": "exact rational (sympy Rational / fractions.Fraction); inertia by exact Sturm sequences; no floating point in any measured value",
+  "frozen_class": {
+    "eps_alpha": "real, the record map alpha = r*eps (DRV1/Scalar.lean:7)",
+    "k": "k != 0 (the dispersion setting of reduced_scalar and dispersion_is_det)",
+    "omega": "free",
+    "A": "(8+12 eps)/eps",
+    "B": "4(2-alpha)/alpha",
+    "cs2": "eps(2-alpha)/(alpha(2+3 eps))",
+    "health": "0 < A and 0 < B and 0 < cs2",
+    "physical_branch": "health and cs2 <= 1 (frozen extra label, causal reading)"
+  },
+  "checks": [
+    {
+      "id": "K1",
+      "fact": "det km1M = -16 eps k^4 Delta with Delta = eps k^2 r + 3 eps omega^2 r - 2 k^2 + 2 omega^2 r (reproduces QW4 C-D; the second factor is dispersion_is_det's Delta)",
+      "threshold": "symbolic difference exactly 0",
+      "measured": {
+        "det - (-16 eps k^4 Delta)": "0",
+        "Delta - Delta_record": "0",
+        "det factored": "-16*eps*k**4*(eps*k**2*r + 3*eps*om**2*r - 2*k**2 + 2*om**2*r)"
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:24-33",
+        "DRV1/Scalar.lean:100-110",
+        "QW4HC_HealthConst.lean C-D"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K2",
+      "fact": "for eps != 0: det km1M = -16 k^4 (alpha (2+3 eps) omega^2 - eps (2-alpha) k^2)",
+      "threshold": "symbolic difference exactly 0 and 8/8 exact rational spot checks MATCH",
+      "measured": {
+        "difference": "0",
+        "spot_checks": [
+          [
+            "1",
+            "1",
+            "1",
+            "1",
+            "-64",
+            "-64",
+            "MATCH"
+          ],
+          [
+            "1/10",
+            "1",
+            "2",
+            "3",
+            "-25984/5",
+            "-25984/5",
+            "MATCH"
+          ],
+          [
+            "-1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "MATCH"
+          ],
+          [
+            "-3",
+            "1/2",
+            "5",
+            "7/3",
+            "-8410000/9",
+            "-8410000/9",
+            "MATCH"
+          ],
+          [
+            "-2/3",
+            "1",
+            "1",
+            "1",
+            "-32/3",
+            "-32/3",
+            "MATCH"
+          ],
+          [
+            "2",
+            "1",
+            "3/2",
+            "1/4",
+            "324",
+            "324",
+            "MATCH"
+          ],
+          [
+            "1/3",
+            "7/5",
+            "2",
+            "5",
+            "-133376/5",
+            "-133376/5",
+            "MATCH"
+          ],
+          [
+            "-5",
+            "19/10",
+            "1",
+            "1",
+            "1936/5",
+            "1936/5",
+            "MATCH"
+          ]
+        ],
+        "mismatches": 0
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:24-33",
+        "FROZEN_CRITERIA K2"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K3",
+      "fact": "for eps != 0, alpha != 0, 2+3 eps != 0: det = 0 iff omega^2 = cs2(eps,alpha) k^2 (the determinant is the reduced dispersion relation)",
+      "threshold": "exact cancellation (difference 0) and off-shell determinants nonzero at 4 exact points",
+      "measured": {
+        "cancellation DET2 - (-16 k^4 alpha (2+3eps)(omega^2 - cs2 k^2))": "0",
+        "spot": [
+          [
+            "1",
+            "1",
+            "1",
+            "1/5",
+            "det(om=cs k)=0",
+            "det(om=2 cs k)=-48"
+          ],
+          [
+            "1/10",
+            "1",
+            "2",
+            "1/23",
+            "det(om=cs k)=0",
+            "det(om=2 cs k)=-1536/5"
+          ],
+          [
+            "-1",
+            "1",
+            "3",
+            "1",
+            "det(om=cs k)=0",
+            "det(om=2 cs k)=34992"
+          ],
+          [
+            "-3",
+            "1/2",
+            "1",
+            "9/7",
+            "det(om=cs k)=0",
+            "det(om=2 cs k)=216"
+          ]
+        ]
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:100-110",
+        "FROZEN_CRITERIA K3"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K4",
+      "fact": "with k != 0 the determinant vanishes identically in (k, omega) iff eps = 0 (DRV1 reading: every r) or (eps, alpha) = (-2/3, 2)",
+      "threshold": "omega-coefficient analysis: both coefficients vanish exactly at the two solutions; det(eps=0) = 0 identically",
+      "measured": {
+        "omega^2 coefficient": "-16*alpha*k**4*(3*eps + 2)",
+        "omega coefficient": "0",
+        "constant coefficient": "-16*eps*k**6*(alpha - 2)",
+        "solutions": [
+          [
+            "-2/3",
+            "2"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "det at eps=0": "0"
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:24-33",
+        "QW4HC_HealthConst.lean C-D/C-E"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K5",
+      "fact": "zero modes: (-omega,k,0) kills every row of km1M 0 k omega r; (1,0,1) kills every row of km1M (-2/3) k omega (-3); at alpha = 0 with eps != 0 the kernel is trivial",
+      "threshold": "all row products identically 0; nullspace empty and det != 0 at (eps=1, alpha=0, k=1, omega=1)",
+      "measured": {
+        "rows at eps=0 on (-omega,k,0)": [
+          "0",
+          "0",
+          "0"
+        ],
+        "rows at (-2/3,2) on (1,0,1)": [
+          "0",
+          "0",
+          "0"
+        ],
+        "rank at (-2/3,2)": 2,
+        "det at (-2/3,2)": "0",
+        "alpha=0 matrix (eps=1,k=1,om=1)": "[[0, 0, -4], [0, -2, -10], [-4, -10, -26]]",
+        "det": "32",
+        "nullspace dim": 0
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:24-33",
+        "QW4HC_HealthConst.lean C-F",
+        "FROZEN_CRITERIA K5"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K6",
+      "fact": "A sign law: 0 < A(eps) iff (0 < eps or eps < -2/3); A = 0 iff eps = -2/3; A < 0 iff -2/3 < eps < 0",
+      "threshold": "exact rational grid, 0 mismatches (eps = -2/3 gives A = 0 exactly)",
+      "measured": {
+        "grid": [
+          [
+            "-3",
+            "28/3",
+            "1",
+            "PRED A>0",
+            "MATCH"
+          ],
+          [
+            "-1",
+            "4",
+            "1",
+            "PRED A>0",
+            "MATCH"
+          ],
+          [
+            "-2/3",
+            "0",
+            "0",
+            "PRED A<=0",
+            "MATCH"
+          ],
+          [
+            "-1/2",
+            "-4",
+            "-1",
+            "PRED A<=0",
+            "MATCH"
+          ],
+          [
+            "-1/3",
+            "-12",
+            "-1",
+            "PRED A<=0",
+            "MATCH"
+          ],
+          [
+            "-1/10",
+            "-68",
+            "-1",
+            "PRED A<=0",
+            "MATCH"
+          ],
+          [
+            "-1/1000",
+            "-7988",
+            "-1",
+            "PRED A<=0",
+            "MATCH"
+          ],
+          [
+            "1/1000",
+            "8012",
+            "1",
+            "PRED A>0",
+            "MATCH"
+          ],
+          [
+            "1/10",
+            "92",
+            "1",
+            "PRED A>0",
+            "MATCH"
+          ],
+          [
+            "1/2",
+            "28",
+            "1",
+            "PRED A>0",
+            "MATCH"
+          ],
+          [
+            "1",
+            "20",
+            "1",
+            "PRED A>0",
+            "MATCH"
+          ],
+          [
+            "3",
+            "44/3",
+            "1",
+            "PRED A>0",
+            "MATCH"
+          ]
+        ],
+        "mismatches": 0,
+        "A factored": "4*(3*eps + 2)/eps"
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:90-97,113-114",
+        "FROZEN_CRITERIA K6"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K7",
+      "fact": "B sign law: 0 < B(alpha) iff 0 < alpha < 2; B = 0 iff alpha = 2; B < 0 iff alpha < 0 or 2 < alpha",
+      "threshold": "exact rational grid, 0 mismatches (alpha = 2 gives B = 0 exactly)",
+      "measured": {
+        "grid": [
+          [
+            "-3",
+            "-20/3",
+            "-1",
+            "PRED B<=0",
+            "MATCH"
+          ],
+          [
+            "-1",
+            "-12",
+            "-1",
+            "PRED B<=0",
+            "MATCH"
+          ],
+          [
+            "-1/10",
+            "-84",
+            "-1",
+            "PRED B<=0",
+            "MATCH"
+          ],
+          [
+            "1/1000",
+            "7996",
+            "1",
+            "PRED B>0",
+            "MATCH"
+          ],
+          [
+            "1/10",
+            "76",
+            "1",
+            "PRED B>0",
+            "MATCH"
+          ],
+          [
+            "1/2",
+            "12",
+            "1",
+            "PRED B>0",
+            "MATCH"
+          ],
+          [
+            "1",
+            "4",
+            "1",
+            "PRED B>0",
+            "MATCH"
+          ],
+          [
+            "2",
+            "0",
+            "0",
+            "PRED B<=0",
+            "MATCH"
+          ],
+          [
+            "3",
+            "-4/3",
+            "-1",
+            "PRED B<=0",
+            "MATCH"
+          ],
+          [
+            "10",
+            "-16/5",
+            "-1",
+            "PRED B<=0",
+            "MATCH"
+          ]
+        ],
+        "mismatches": 0,
+        "B factored": "-4*(alpha - 2)/alpha"
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:90-97",
+        "FROZEN_CRITERIA K7"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K8",
+      "fact": "the health domain: H iff (0 < alpha < 2 and (0 < eps or eps < -2/3)) at every defined point of a 2-D exact grid, and the undefined points are exactly eps = 0, alpha = 0, eps = -2/3",
+      "threshold": "0 mismatches over a grid of at least 120 defined points; every flagged undefined point lies on eps = 0, alpha = 0 or eps = -2/3 (169 grid points, 133 defined, 36 flagged; the isolated point (-2/3, 2) is totalized to 0 by the record arithmetic, not flagged, and reported in K11)",
+      "measured": {
+        "grid_points": 169,
+        "undefined_points": 36,
+        "mismatches": 0,
+        "diffs": [],
+        "undefined": [
+          [
+            "-4",
+            "0"
+          ],
+          [
+            "-3",
+            "0"
+          ],
+          [
+            "-1",
+            "0"
+          ],
+          [
+            "-2/3",
+            "-3"
+          ],
+          [
+            "-2/3",
+            "-1"
+          ],
+          [
+            "-2/3",
+            "-1/1000"
+          ],
+          [
+            "-2/3",
+            "0"
+          ],
+          [
+            "-2/3",
+            "1/1000"
+          ],
+          [
+            "-2/3",
+            "1/10"
+          ],
+          [
+            "-2/3",
+            "1/2"
+          ],
+          [
+            "-2/3",
+            "1"
+          ],
+          [
+            "-2/3",
+            "3/2"
+          ]
+        ]
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:90-97",
+        "FROZEN_CRITERIA K8"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K9",
+      "fact": "B(alpha)/A(eps) = cs2(eps,alpha)",
+      "threshold": "symbolic difference exactly 0",
+      "measured": {
+        "difference": "0"
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:90-97",
+        "FROZEN_CRITERIA K9"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K10",
+      "fact": "cs2 - 1 = 2(eps - alpha(1+2 eps))/(alpha(2+3 eps)); on H, cs2 <= 1 iff alpha >= eps/(1+2 eps), and cs2 = 1 exactly on that curve",
+      "threshold": "identity exactly 0; 8/8 grid points that lie in H MATCH (the 9th candidate, (-1/2, 1), is off H and correctly skipped; all nine exact sample points are printed in K12)",
+      "measured": {
+        "identity difference": "0",
+        "grid": [
+          [
+            "1",
+            "1",
+            "1/5",
+            "1/3",
+            "cs2<=1 True",
+            "PRED True",
+            "MATCH"
+          ],
+          [
+            "1",
+            "1/10",
+            "19/5",
+            "1/3",
+            "cs2<=1 False",
+            "PRED False",
+            "MATCH"
+          ],
+          [
+            "1",
+            "1/3",
+            "1",
+            "1/3",
+            "cs2<=1 True",
+            "PRED True",
+            "MATCH"
+          ],
+          [
+            "1/10",
+            "1",
+            "1/23",
+            "1/12",
+            "cs2<=1 True",
+            "PRED True",
+            "MATCH"
+          ],
+          [
+            "-1",
+            "1",
+            "1",
+            "1",
+            "cs2<=1 True",
+            "PRED True",
+            "MATCH"
+          ],
+          [
+            "-1",
+            "1/2",
+            "3",
+            "1",
+            "cs2<=1 False",
+            "PRED False",
+            "MATCH"
+          ],
+          [
+            "-3",
+            "1/2",
+            "9/7",
+            "3/5",
+            "cs2<=1 False",
+            "PRED False",
+            "MATCH"
+          ],
+          [
+            "-3",
+            "1",
+            "3/7",
+            "3/5",
+            "cs2<=1 True",
+            "PRED True",
+            "MATCH"
+          ]
+        ],
+        "mismatches": 0,
+        "curve at (1,1/3)": "1"
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:90-97",
+        "FROZEN_CRITERIA K10"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K11",
+      "fact": "extendability: three distinct limits at the origin (1, infinity, 0); the eps -> 0 ray at fixed alpha converges to 0; the alpha -> 0 ray diverges as 1/alpha; eps = -2/3 is a pole unless alpha = 2, and at (eps, alpha) = (-2/3, 2) all three coefficients totalize to 0 (the record's 0/0 = 0 reading; undefined in ordinary arithmetic)",
+      "threshold": "exact rationals; three-way values exactly 19/23, 199/23, 1/23; both rays six distinct exact values; poles UNDEFINED; the double-zero point totalized to 0",
+      "measured": {
+        "three_way_at_eps_tenth": {
+          "alpha = eps = 1/10": "19/23",
+          "alpha = eps^2 = 1/100": "199/23",
+          "alpha = 1": "1/23"
+        },
+        "ray_eps_to_zero_alpha_1": [
+          "1/23",
+          "1/203",
+          "1/2003",
+          "1/20003",
+          "1/200003",
+          "1/2000003"
+        ],
+        "ray_alpha_to_zero_eps_1": [
+          "19/5",
+          "199/5",
+          "1999/5",
+          "19999/5",
+          "199999/5",
+          "1999999/5"
+        ],
+        "pole_at_eps_minus_two_thirds": {
+          "alpha = 1": "UNDEFINED",
+          "alpha = 19/10": "UNDEFINED",
+          "alpha = 2 (A = B = 0 too, total division)": "0"
+        }
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:90-97",
+        "QW4HC C-H",
+        "FROZEN_CRITERIA K11"
+      ],
+      "note": "alpha -> 0 values 19/5, 199/5, 1999/5, ... grow linearly in 1/alpha: no finite limit"
+    },
+    {
+      "id": "K12",
+      "fact": "sample table: exact A, B, cs2, det and the exact characteristic polynomial and root count of the 3x3 matrix at 14 named (eps, alpha, k, omega) points",
+      "threshold": "every entry exact; the inertia is counted by exact Sturm sequences (count_roots), never numerically",
+      "measured": {
+        "table": [
+          [
+            "1",
+            "1",
+            "1",
+            "1",
+            "20",
+            "4",
+            "1/5",
+            "-64",
+            "-lam**3 - 26*lam**2 + 120*lam - 64",
+            "1 neg / 2 pos / 0 zero"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "0",
+            "20",
+            "4",
+            "1/5",
+            "16",
+            "-lam**3 + 4*lam**2 + 20*lam + 16",
+            "2 neg / 1 pos / 0 zero"
+          ],
+          [
+            "1/10",
+            "1",
+            "1",
+            "1",
+            "92",
+            "4",
+            "1/23",
+            "-176/5",
+            "-lam**3 - 8*lam**2 + 276*lam/5 - 176/5",
+            "1 neg / 2 pos / 0 zero"
+          ],
+          [
+            "-1",
+            "1",
+            "1",
+            "1",
+            "4",
+            "4",
+            "1",
+            "0",
+            "-lam**3 + 14*lam**2 - 24*lam",
+            "0 neg / 2 pos / 1 zero"
+          ],
+          [
+            "-1",
+            "1/2",
+            "1",
+            "1",
+            "4",
+            "12",
+            "3",
+            "-16",
+            "-lam**3 + 13*lam**2 - 12*lam - 16",
+            "1 neg / 2 pos / 0 zero"
+          ],
+          [
+            "-3",
+            "1/2",
+            "1",
+            "1",
+            "28/3",
+            "12",
+            "9/7",
+            "-16",
+            "-lam**3 + 53*lam**2 - 116*lam - 16",
+            "1 neg / 2 pos / 0 zero"
+          ],
+          [
+            "-1/3",
+            "1",
+            "1",
+            "1",
+            "-12",
+            "4",
+            "-1/3",
+            "-64/3",
+            "-lam**3 + 2*lam**2/3 + 24*lam - 64/3",
+            "1 neg / 2 pos / 0 zero"
+          ],
+          [
+            "1",
+            "3",
+            "1",
+            "1",
+            "20",
+            "-4/3",
+            "-1/15",
+            "-256",
+            "-lam**3 - 22*lam**2 + 232*lam - 256",
+            "1 neg / 2 pos / 0 zero"
+          ],
+          [
+            "1",
+            "1/10",
+            "1",
+            "1",
+            "20",
+            "76",
+            "19/5",
+            "112/5",
+            "-lam**3 - 139*lam**2/5 + 348*lam/5 + 112/5",
+            "2 neg / 1 pos / 0 zero"
+          ],
+          [
+            "1",
+            "1/3",
+            "1",
+            "1",
+            "20",
+            "20",
+            "1",
+            "0",
+            "-lam**3 - 82*lam**2/3 + 248*lam/3",
+            "1 neg / 1 pos / 1 zero"
+          ],
+          [
+            "-2/3",
+            "2",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-lam**3 + 28*lam**2/3 - 32*lam/3",
+            "0 neg / 2 pos / 1 zero"
+          ],
+          [
+            "-2/3",
+            "1",
+            "1",
+            "1",
+            "0",
+            "4",
+            "UNDEFINED",
+            "-32/3",
+            "-lam**3 + 22*lam**2/3 - 32/3",
+            "1 neg / 2 pos / 0 zero"
+          ],
+          [
+            "2",
+            "1",
+            "1",
+            "1",
+            "16",
+            "4",
+            "1/4",
+            "-96",
+            "-lam**3 - 46*lam**2 + 192*lam - 96",
+            "1 neg / 2 pos / 0 zero"
+          ],
+          [
+            "-1/2",
+            "1",
+            "1",
+            "1",
+            "-4",
+            "4",
+            "-1",
+            "-16",
+            "-lam**3 + 4*lam**2 + 12*lam - 16",
+            "1 neg / 2 pos / 0 zero"
+          ]
+        ],
+        "charpoly": {
+          "(1,1,k=1,om=0)": "-(lam + 2)*(lam**2 - 6*lam - 8)",
+          "(1,1,k=1,om=1)": "-lam**3 - 26*lam**2 + 120*lam - 64",
+          "(-1,1,k=1,om=1)": "-lam*(lam - 12)*(lam - 2)"
+        }
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:24-33",
+        "FROZEN_CRITERIA K12"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K13",
+      "fact": "P14/P16 structure: neither postulate structure carries eps or alpha (the screen fixes L*, the joint fixes v*(0), H0, H(z), R_3, S); they are silent on the scalar plane",
+      "threshold": "field lists read verbatim; 2 fields in P14Screen, 11 in P16Joint; no eps/alpha field",
+      "measured": {
+        "fields": {
+          "P14Screen": [
+            "Lstar : \u211d",
+            "Lstar_pos : 0 < Lstar"
+          ],
+          "P16Joint": [
+            "vstar0 : \u211d",
+            "H0 : \u211d",
+            "Hz : \u211d \u2192 \u211d",
+            "R3 : \u211d",
+            "R3_pos : 0 < R3",
+            "S : \u211d \u2192 \u211d",
+            "S_mono : Monotone S",
+            "S_cont : Continuous S",
+            "S_zero : S 0 = 0",
+            "S_lt : S R3 < 1",
+            "S_lim : Filter.Tendsto S Filter.atTop (nhds 1)"
+          ]
+        },
+        "eps_or_alpha_field": false
+      },
+      "pass": true,
+      "sources": [
+        "fable_independent_2026/lean_2026/DRV1/Rules.lean:23-69",
+        "FROZEN_CRITERIA K13"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K14",
+      "fact": "witnesses: (1,1) 20,4,1/5; (1,1/3) cs2=1; (1,1/10) cs2=19/5; (-1,1) 4,4,1; (-3,1/2) cs2=9/7; (-1/3,1) A=-12; (1,3) B=-4/3",
+      "threshold": "exact rationals, all seven points",
+      "measured": {
+        "observed": {
+          "A": [
+            "20",
+            "20",
+            "20",
+            "4",
+            "28/3",
+            "-12",
+            "20"
+          ],
+          "B": [
+            "4",
+            "20",
+            "76",
+            "4",
+            "12",
+            "4",
+            "-4/3"
+          ],
+          "cs2": [
+            "1/5",
+            "1",
+            "19/5",
+            "1",
+            "9/7",
+            "-1/3",
+            "-1/15"
+          ]
+        },
+        "expected": {
+          "A": [
+            "20",
+            "20",
+            "20",
+            "4",
+            "28/3",
+            "-12",
+            "20"
+          ],
+          "B": [
+            "4",
+            "20",
+            "76",
+            "4",
+            "12",
+            "4",
+            "-4/3"
+          ],
+          "cs2": [
+            "1/5",
+            "1",
+            "19/5",
+            "1",
+            "9/7",
+            "-1/3",
+            "-1/15"
+          ]
+        }
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:90-97",
+        "QW4HC C-H/C-I",
+        "FROZEN_CRITERIA K14"
+      ],
+      "note": ""
+    }
+  ],
+  "summary": {
+    "n_pass": 14,
+    "n_total": 14
+  },
+  "verdict": {
+    "degeneracy_locus": {
+      "health_test_undefined": "eps = 0 (A and cs2 undefined, M00 = M11 = 0, alpha = r*eps = 0 for every r), alpha = 0 (M00 = 0, B and cs2 undefined), eps = -2/3 (A = 0, cs2 pole)",
+      "determinant_vanishes_identically_in_mode": "eps = 0 (every r, k, omega) and the isolated point (eps, alpha) = (-2/3, 2) (kernel (1,0,1))",
+      "single_mode_zero_locus": "omega^2 = cs2(eps,alpha) k^2 for eps != 0, alpha != 0, 2+3 eps != 0 (the physical dispersion surface, not a pathology)",
+      "zero_modes": "(-omega, k, 0) at eps = 0 for every (r,k,omega); (1,0,1) at (eps,alpha) = (-2/3,2); trivial kernel at alpha = 0 with eps != 0",
+      "cs2_extendability": "no extension at the origin (three distinct limits 1, +infinity, 0); the eps -> 0 ray at fixed alpha != 0 converges to 0; the alpha -> 0 ray diverges; eps = -2/3 is a pole unless alpha = 2"
+    },
+    "healthy_domain": "H = {(eps,alpha) : 0 < alpha < 2 and (eps > 0 or eps < -2/3)}: exactly TWO open components",
+    "components": [
+      {
+        "name": "P1 (the record's own region)",
+        "set": "0 < eps, 0 < alpha < 2",
+        "witness": "(1,1): 20, 4, 1/5"
+      },
+      {
+        "name": "P2 (not stated in the record)",
+        "set": "eps < -2/3, 0 < alpha < 2",
+        "witness": "(-1,1): 4, 4, 1"
+      }
+    ],
+    "physical_branch": "PHYS = H and cs2 <= 1 = H and alpha >= eps/(1+2eps); nonempty in BOTH components ((1,1) cs2=1/5; (-1,1) cs2=1); the superluminal part of H is nonempty ((1,1/10) cs2=19/5; (-3,1/2) cs2=9/7)",
+    "record_placement": "(eps, alpha) = (0,0) lies on the degenerate line eps = 0: no point of that line is healthy or non-degenerate",
+    "scoped_no_go": "no (eps, alpha) with eps = 0 yields a healthy non-degenerate sector (det identically 0, zero mode, elimination undefined); the isolated point (-2/3,2) is doubly degenerate (A = B = 0, zero mode (1,0,1))",
+    "P14_P16": "neither postulate carries eps or alpha; both require only that the scalar sector be non-degenerate (eps != 0, alpha != 0, A > 0) so that a propagating mode and a definite-sign stress-energy exist; neither selects a component or a point"
+  },
+  "termination_line": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.",
+  "build_checks": {
+    "note": "parsed from the captured outputs qw5hs_build.out / qw5hs_axioms.out / qw5hs_twins.out / qw5hs_anchors.out; a rerun of this script after a rebuild reproduces this block",
+    "toolchain": "Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+    "mathlib_revision": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+    "record_modules_exit0": 14,
+    "lane_modules_exit0": 1,
+    "lane_module_errors": 0,
+    "sorry_warnings": 0,
+    "source_scan_code_lines": 0,
+    "twins_fail": "4/4",
+    "controls_compile": "4/4",
+    "anchors_unchanged": "unchanged",
+    "peak_child_rss_mib": 3243.7,
+    "wall_seconds_total": null,
+    "build_ok": true,
+    "axioms": "AUDIT QW5HS: theorems 53, non-standard 0",
+    "axiom_sets": 53,
+    "twin_lines": [
+      "twin T1_det_no_delta exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_HEALTH_SCREEN/twins/T1_det_no_delta.lean:15:66: error: unsolved goals",
+      "twin T2_health_needs_pos_eps exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_HEALTH_SCREEN/twins/T2_health_needs_pos_eps.lean:24:2: error: linarith failed to find a contradiction",
+      "twin T3_kernel_all_eps exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_HEALTH_SCREEN/twins/T3_kernel_all_eps.lean:17:60: error: unsolved goals",
+      "twin T4_cs2_always_subluminal exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_HEALTH_SCREEN/twins/T4_cs2_always_subluminal.lean:18:59: error: linarith failed to find a contradiction"
+    ]
+  }
+}

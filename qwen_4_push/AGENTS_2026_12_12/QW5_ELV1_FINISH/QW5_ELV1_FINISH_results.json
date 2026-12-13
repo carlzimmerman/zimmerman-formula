@@ -1,0 +1,143 @@
+{
+  "lane": "QW5_ELV1_FINISH",
+  "wave": "qwen_4_push 2026-12-12",
+  "question": "Finish QW4_ELV1_CENTER's ELV1 A6 item 1: prove the two blocked pointwise lemmas (hasDerivAt_eDen_gal, pdi_eDen_zero), assemble the weak-form energy identity for the record's galaxy medium galG (QW4's frozen C-d), and discharge hcons of growth_bound_galaxy (A6 D33). QW4 lane pin 2463162d9b; RESULT_A6.md pin 086f34dcf3",
+  "criteria": {
+    "file": "FROZEN_CRITERIA.md",
+    "commit": "f47fda2093",
+    "note": "committed alone before any script, number, Lean file or build output existed in this folder"
+  },
+  "verdicts": {
+    "F1_hasDerivAt_eDen_gal": {
+      "word": "PROVED (scope)",
+      "scope": "a0 > 0, R0 > 0, 0 <= k, A arbitrary, psi ContDiff 2, EVERY t and EVERY y including the centre y = 0; no differentiability of the medium is used (the medium is exactly constant along the time slice, GALift_emb)",
+      "theorem": "QW5EF.hasDerivAt_eDen_gal",
+      "module": "QW5EF_Ptwise.lean"
+    },
+    "F2_pdi_eDen_zero": {
+      "word": "PROVED (scope)",
+      "scope": "off the centre worldline only (Fin.tail z != 0); at the centre pdi (eDen ...) 0 is junk and no statement is made there. Delivered as the difference form and the equality form",
+      "theorem": "QW5EF.pdi_eDen_zero / QW5EF.pdi_eDen_eq_dEdt",
+      "module": "QW5EF_Ptwise.lean"
+    },
+    "F3_energy_flux_integral_zero": {
+      "word": "PROVED (scope)",
+      "scope": "a0 > 0, R0 > 0, 0 <= k, A, T, psi ContDiff 2, Ks compact with SuppKI (Ioo (-1) (T+1)) Ks psi, t0 in the window; current = ecur GALift psi j o emb t0, O(|x|) flux bound from C-c iii, divergence identity a.e. in y; QW4's excision lemma flux_integral_zero applied",
+      "theorem": "QW5EF.energy_flux_integral_zero",
+      "module": "QW5EF_Bound.lean"
+    },
+    "F4_T4_energy_conserved_galaxy_weak": {
+      "word": "PROVED (scope)",
+      "scope": "a0 > 0, R0 > 0, 0 <= k, A > 0, T >= 0, psi ContDiff 2, Ks compact, SuppKI (Ioo (-1) (T+1)) Ks psi, wave equation asked ONLY off the centre worldline; energy (fun _ => A) GALift psi constant on the window",
+      "theorem": "QW5EF.T4_energy_conserved_galaxy_weak",
+      "module": "QW5EF_Energy.lean"
+    },
+    "F5_T5_growth_bound_galaxy_discharged": {
+      "word": "PROVED (scope)",
+      "scope": "DISCHARGED at the constant slot K = fun _ => A, k0 = A > 0 (QW4's C-e case): the conservation slot comes from F4. General continuous K is delivered only as T5_growth_bound_galaxy_slot with hcons as an explicit hypothesis (PROVED (scope: hcons assumed)); a general continuous K has no time-slice derivative (DEPARTURES D1)",
+      "theorem": "QW5EF.T5_growth_bound_galaxy_discharged; QW5EF.T5_growth_bound_galaxy_slot",
+      "module": "QW5EF_Energy.lean"
+    },
+    "F6_interface_facts": {
+      "word": "PROVED (scope)",
+      "scope": "ContDiffAt 1 of ecur GALift psi j off the centre worldline; continuity of the slice everywhere; one O(|x|) constant over the window, |ecur ...| <= C sqrt(sq3 y)",
+      "theorem": "QW5EF.contDiffAt_ecur_gal / contDiffAt_ecur_gal_slice / continuous_ecur_gal_slice / ecur_gal_slice_bound",
+      "module": "QW5EF_Bound.lean"
+    },
+    "W1_k0_witness": {
+      "word": "PROVED (scope: k = 0 ONLY)",
+      "scope": "galG a0 0 R0 = 0 identically; psiWit = smoothTransition(1 - sq3 (tail z)) is non-zero, C^inf, supported in {sq3 y <= 2}, time-independent, satisfies the off-centre wave equation trivially, and F4 applies to it. At k > 0 the hypothesis set is NOT witnessed (existence of galaxy-medium solutions is the separate A6 open item)",
+      "theorem": "QW5EF.witness_k0, QW5EF.witness_k0_growth (+ galG_zero_k, GALift_zero_k, psiWit_wave, psiWit_ne_zero)",
+      "module": "QW5EF_Energy.lean"
+    }
+  },
+  "item1_word": {
+    "word": "PROVED (scope)",
+    "scope": "the OPEN step QW4 named (hasDerivAt_eDen_gal, pdi_eDen_zero, then the bound assembly) is closed; the frozen C-d hypothesis set is exactly QW4's, the wave equation is asked only off the centre worldline, and no regularity of galG beyond the O(|x|) bound C-c iii is used anywhere",
+    "not_claimed": "A6's own word for the record is not touched by this lane; existence of galaxy-medium solutions at k > 0 and galaxy local energy decay remain OPEN; general-K hcons remains a hypothesis"
+  },
+  "lean_modules": [
+    "QW5EF_Ptwise.lean",
+    "QW5EF_Bound.lean",
+    "QW5EF_Energy.lean"
+  ],
+  "imported_read_only": [
+    "qwen_4_push/AGENTS_2026_12_11/QW4_ELV1_CENTER/QW4EC_Form.lean",
+    "qwen_4_push/AGENTS_2026_12_11/QW4_ELV1_CENTER/QW4EC_Centr.lean"
+  ],
+  "build": {
+    "command": "python3 build_qw5ef.py <empty folder outside the repository>",
+    "record_modules": 19,
+    "imported_qw4_modules": 2,
+    "lane_modules": 3,
+    "all_exit": "0, errors 0, sorry-warnings 0",
+    "peak_memory": {
+      "bytes": 3150364672,
+      "gb": 3.15,
+      "source": "qw5ef_build.out, line '# peak resident memory of the largest child process: 3150364672 BYTES (Darwin ru_maxrss) = 3.150 GB'"
+    },
+    "source_scan": "# lane source scan: sorry / admit / axiom / native_decide / unsafe / implemented_by code lines: 0",
+    "verdict_line": "QW5EF BUILD OK"
+  },
+  "axioms": {
+    "summary": "AUDIT QW5EF: theorems 30, non-standard 0",
+    "detail": "every theorem under namespace QW5EF on exactly [propext, Classical.choice, Quot.sound]; zero sorryAx",
+    "file": "qw5ef_axioms.out"
+  },
+  "anchors": {
+    "line": "# SHA-256 of every record source in the import closure and of the imported QW4 lane modules, before = after: True",
+    "count": "19 record sources + 2 imported QW4 lane modules",
+    "file": "qw5ef_anchors.out"
+  },
+  "twins": {
+    "rows": [
+      "twin QW5EF_TW1 exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_ELV1_FINISH/twins/QW5EF_TW1.lean:22:2: error: unsolved goals",
+      "twin QW5EF_TW2 exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_ELV1_FINISH/twins/QW5EF_TW2.lean:28:66: error: unsolved goals",
+      "twin QW5EF_TW3 exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_ELV1_FINISH/twins/QW5EF_TW3.lean:21:64: error: unsolved goals",
+      "twin QW5EF_TW4 exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_ELV1_FINISH/twins/QW5EF_TW4.lean:26:38: error: unsolved goals",
+      "control QW5EF_TW1_control exit 0 -> COMPILES AS REQUIRED",
+      "control QW5EF_TW2_control exit 0 -> COMPILES AS REQUIRED",
+      "control QW5EF_TW3_control exit 0 -> COMPILES AS REQUIRED",
+      "control QW5EF_TW4_control exit 0 -> COMPILES AS REQUIRED"
+    ],
+    "mutations": {
+      "TW1": "drop the O(|x|) centre regularity: ContDiffAt 1 (galG ...) 0 at the centre claimed (false for k > 0)",
+      "TW2": "flip the galG sign: the explicit form negated at x = (1,0,0), a0 = k = R0 = 1, 0-0 entry; on content +5/9, twin claims -5/9",
+      "TW3": "F1 with a wrong derivative: the kinetic (A) term's sign flipped (dEdt (-A))",
+      "TW4": "F4 with the centre term dropped: pointwise local conservation asserted at the centre worldline"
+    },
+    "twins_summary": "# twins failing as required: 4/4",
+    "controls_summary": "# controls compiling as required: 4/4",
+    "file": "qw5ef_twins.out"
+  },
+  "numbers": {
+    "galG_explicit_value": {
+      "value": "5/9",
+      "expression": "p + q = 1/3 + 2/9 with g = gGal 1 1 x = 1/2, a0 = 1",
+      "point": "x = (1,0,0) (xW), i = j = 0, a0 = k = R0 = 1",
+      "source": "twins/controls/QW5EF_TW2_control.lean, theorem QW5EF_TW2C.control_galG_explicit_value (exact evaluation in Lean, not arithmetic done by hand)",
+      "hypothesis_set": "a0 = 1 > 0, k = 1 >= 0, R0 = 1 > 0, sq3 xW = 1 != 0"
+    },
+    "theorem_count": {
+      "value": 30,
+      "source": "qw5ef_axioms.out, line 'AUDIT QW5EF: theorems 29, non-standard 0'",
+      "note": "29 named results plus the equation lemma psiWit.eq_1"
+    }
+  },
+  "open_steps": [
+    "existence of galaxy-medium solutions at k > 0 in Lean (the separate A6 open item; the k = 0 witness is the only non-vacuity certificate here)",
+    "general continuous K: the conservation slot hcons is not discharged (a general continuous K has no time-slice derivative); only the constant slot K = fun _ => A is discharged",
+    "the integration step from ELV1's Morawetz bulk bound to galaxy local energy decay (QW4 M-c outcome B stands; no non-negative-bulk multiplier family exists in the four families tested)",
+    "Lean certificate of QW4's M-c outcome B (differentiate the explicit galG at an axis point and evaluate bulkG at explicit jet data)",
+    "finite propagation speed (out of scope everywhere in ELV1)"
+  ],
+  "house": {
+    "kappa": "1/2 (FITTED)",
+    "share": "5.41 (FITTED)",
+    "Lstar": "FITTED",
+    "footings": "never pooled: canonical a0 = 9.3603e-11 m/s^2, alt a0 = 1.1312e-10 m/s^2; neither enters any statement here (a0 is the record's own symbol in galG, not a measured value)",
+    "adopts": "nothing",
+    "gate_word": "unchanged"
+  },
+  "termination": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

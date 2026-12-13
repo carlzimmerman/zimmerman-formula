@@ -1,0 +1,23 @@
+QW9_G10C_HI_READING twins/controls — every twin must be caught by the frozen criteria
+  frozen inventory: |105| 105; Gault cubes 11 (of the 105: 10); Shi 1; MALS 1; HRC1 rows 15; Mirashi 6; FRIDA 12; floor 12
+  frozen count on the true table: N_strict 10 -> count test FAILS
+
+  T1 the 11 cubes + AGC 242019 read as 12 resolved objects
+     planted count 12 vs frozen 10 -> CAUGHT (the planted count does not survive)   A1: AGC 114905 (companion) and AGC 242019 (FRD1/FRIDA) are not rows of the 105; the 105 count is 10
+  T2 channel-map half-widths counted as curves (MIR1's six)
+     planted count 16 vs frozen 10 -> CAUGHT (the planted count does not survive)   A2/A4: a half-width is not a rotation curve, and none of the six is one of the 105
+  T3 FRIDA's Sigma_HI profiles counted as resolved 2D HI
+     planted count 22 vs frozen 10 -> CAUGHT (the planted count does not survive)   A2/A3/A4: no velocity, no inclination, no curve; none is one of the 105
+  T4 drop the 'of the 105' clause and count all 15 HRC1 rows
+     planted count 15 vs frozen 10 -> CAUGHT (the planted count does not survive)   only 10 of the 15 rows are rows of the 105 (A1)
+
+== CONTROLS (must pass) ==
+  C1 true count N_strict 10 < 12 -> count test FAILS as frozen  PASS
+  C2 table arithmetic recomputed from the files (FMX1 names ∩ HCR1 105): 10  PASS
+  C3 the same rule fed 10 true + 2 explicitly synthetic rows (membership clause off) reads 12 and PASSES -> the rule can pass; on the true 105 it fails  PASS
+  C4 AGC 114905 clause: PRESENT with a measured distance, ABSENT with a flow-only distance; on the record it is ABSENT  PASS
+
+  twins caught 4/4; controls pass 4/4
+  TWINS PASS: every twin fails on content
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

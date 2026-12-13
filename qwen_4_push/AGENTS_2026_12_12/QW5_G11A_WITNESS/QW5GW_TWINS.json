@@ -1,0 +1,66 @@
+{
+ "twins": {
+  "T1": {
+   "script": "twins/T1_phantom_twice.py",
+   "exit": 0,
+   "fired": true,
+   "output": "T1 double phantom: delivered 118.972247347 M_b, debit 59.486123673 M_b, residual 59.486123673 M_b\nT1 C3(a) rule fires (residual/pos = 1.000000): FAILED AS REQUIRED"
+  },
+  "T2": {
+   "script": "twins/T2_unmatch_donor.py",
+   "exit": 0,
+   "fired": true,
+   "output": "T2 unmatch donor: delivered 59.486123673 M_b, debit 0.000000000 M_b, residual 59.486123673 M_b\nT2 C3(a) rule fires (residual/pos = 1.000000): FAILED AS REQUIRED"
+  },
+  "T3": {
+   "script": "twins/T3_negative_density.py",
+   "exit": 0,
+   "fired": true,
+   "output": "T3 negative density (canonical): carrier rho_min = -5.602515e-05 -> \"nonnegative\" FALSE, claim fires\nT3 negative density (alt): carrier rho_min = -4.217348e-05 -> \"nonnegative\" FALSE, claim fires\nT3 C3(c) rule: FAILED AS REQUIRED"
+  },
+  "T4": {
+   "script": "twins/T4_R3_masquerade.py",
+   "exit": 0,
+   "fired": true,
+   "output": "T4 R3 masquerade (canonical): C_law/M_b R3 8.9683 vs fold 0.104806 (ratio 85.570); Q_req R3 2.0010e+11 vs fold -2.9833e+11 M_sun -> surfaces DIFFER, claim fires\nT4 R3 masquerade (alt): C_law/M_b R3 9.8998 vs fold 2.356269 (ratio 4.201); Q_req R3 2.5248e+11 vs fold -1.7172e+11 M_sun -> surfaces DIFFER, claim fires\nT4 C5 rule: FAILED AS REQUIRED"
+  },
+  "T5": {
+   "script": "twins/T5_doubled_sweep.py",
+   "exit": 0,
+   "fired": true,
+   "output": "T5 doubled sweep (c|canonical): one-sided 3.832105e-01 M_b, mutated net 7.664209e-01 M_b, |net|/max = 2.000 -> rule fires\nT5 doubled sweep (c|alt): one-sided 4.485577e+01 M_b, mutated net 8.971153e+01 M_b, |net|/max = 2.000 -> rule fires\nT5 C6(a) rule: FAILED AS REQUIRED"
+  }
+ },
+ "controls": {
+  "C1": {
+   "script": "twins/controls/C1_machinery.py",
+   "exit": 0,
+   "passed": true,
+   "output": "CONTROL C1 machinery rebuild: True; record table 6/6: True; base chi2 (variants.json): {'c|canonical': 199.11175882823207, 'c|alt': 195.82665415200586, 'm|canonical': 200.1555447297127, 'm|alt': 198.73905388913664, 'p|canonical': 202.32119416933077, 'p|alt': 196.49080000209133}\nCONTROL C1: PASS"
+  },
+  "C2": {
+   "script": "twins/controls/C2_six_scores.py",
+   "exit": 0,
+   "passed": true,
+   "output": "CONTROL C2 c|canonical  chi2 70.5911 vs ONE_SHOT 70.591 (MATCH) max|z| 1.6747 -> PASS\nCONTROL C2 c|alt        chi2 68.4094 vs ONE_SHOT 68.409 (MATCH) max|z| 0.6552 -> PASS\nCONTROL C2 m|canonical  chi2 72.3518 vs ONE_SHOT 72.352 (MATCH) max|z| 1.0509 -> PASS\nCONTROL C2 m|alt        chi2 71.8533 vs ONE_SHOT 71.853 (MATCH) max|z| 0.5934 -> PASS\nCONTROL C2 p|canonical  chi2 72.9159 vs ONE_SHOT 72.916 (MATCH) max|z| 1.8779 -> PASS\nCONTROL C2 p|alt        chi2 68.4512 vs ONE_SHOT 68.451 (MATCH) max|z| 0.7209 -> PASS\nCONTROL C2: PASS 6/6"
+  },
+  "C3": {
+   "script": "twins/controls/C3_rule6_arithmetic.py",
+   "exit": 0,
+   "passed": true,
+   "output": "CONTROL C3 canonical Q_req 3.558300 M_b = 2.00098e+11 M_sun (record 2.0006e+11, rel 1.9e-04); D_3 0.08570 (record 0.08570, rel 4.3e-06); P_patch 3.3459e+12 M_sun\nCONTROL C3 alt       Q_req 4.489800 M_b = 2.52480e+11 M_sun (record 2.5246e+11, rel 7.9e-05); D_3 0.07770 (record 0.07770, rel 5.8e-06); P_patch 3.3459e+12 M_sun\nCONTROL C3: PASS"
+  },
+  "C4": {
+   "script": "twins/controls/C4_member_charge.py",
+   "exit": 0,
+   "passed": true,
+   "output": "CONTROL C4 c|canonical  max|Q_member - Q_rec| at the 12 edges = 4.97e-13 -> PASS\nCONTROL C4 c|alt        max|Q_member - Q_rec| at the 12 edges = 3.69e-13 -> PASS\nCONTROL C4 m|canonical  max|Q_member - Q_rec| at the 12 edges = 1.35e-13 -> PASS\nCONTROL C4 m|alt        max|Q_member - Q_rec| at the 12 edges = 1.24e-13 -> PASS\nCONTROL C4 p|canonical  max|Q_member - Q_rec| at the 12 edges = 4.12e-13 -> PASS\nCONTROL C4 p|alt        max|Q_member - Q_rec| at the 12 edges = 1.14e-12 -> PASS\nCONTROL C4: PASS 6/6"
+  }
+ },
+ "lane": "QW5_G11A_WITNESS",
+ "section": "twins",
+ "wave": "2026-12-12",
+ "twins_all_fired": true,
+ "controls_all_passed": true,
+ "seconds": 0.9
+}

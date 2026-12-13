@@ -1,0 +1,191 @@
+
+======================================================================================================================
+A. the estimator, against two exact answers and against the carrier's own outputs
+======================================================================================================================
+  (the carrier is hunt_2026/h57_bullet_peaks.py / .out; its A1, A2, C-rows and D-row are
+   reproduced here with the house footings, so that this lane's numbers rest on a
+   re-implementation that is CHECKED, not on trust)
+  C1 sphere identity: for a point mass, the flux integral over a sphere of radius r is
+       X(g/a0) * g * 4 pi r^2 = X(y) M exactly, for EVERY kernel (y = g/a0).
+  [PASS] C1-K1-y0.5  K1 at y=0.5: quadrature 1.0000000000e+14 vs exact X(y)M 1.0000000000e+14 Msun (-1.68e-10%)
+  [PASS] C1-K1-y2.0  K1 at y=2.0: quadrature 3.6602540378e+13 vs exact X(y)M 3.6602540378e+13 Msun (-4.26e-10%)
+  [PASS] C1-K2-y0.5  K2 at y=0.5: quadrature 7.3205080757e+13 vs exact X(y)M 7.3205080757e+13 Msun (-1.06e-10%)
+  [PASS] C1-K2-y2.0  K2 at y=2.0: quadrature 2.2474487139e+13 vs exact X(y)M 2.2474487139e+13 Msun (-1.85e-10%)
+  [PASS] C1-K3-y0.5  K3 at y=0.5: quadrature 9.7265385472e+13 vs exact X(y)M 9.7265385473e+13 Msun (-1.52e-10%)
+  [PASS] C1-K3-y2.0  K3 at y=2.0: quadrature 3.2120770203e+13 vs exact X(y)M 3.2120770203e+13 Msun (-1.33e-10%)
+  [PASS] C1-K4-y0.5  K4 at y=0.5: quadrature 1.4142135624e+14 vs exact X(y)M 1.4142135624e+14 Msun (-2.52e-10%)
+  [PASS] C1-K4-y2.0  K4 at y=2.0: quadrature 7.0710678118e+13 vs exact X(y)M 7.0710678119e+13 Msun (-1.01e-09%)
+  C2 deep-MOND cylinder: M_ph(R,Z) = sqrt(M a0/G) * int_0^R arctan(Z/rho) d rho.
+  [PASS] C2-R300  R=300 kpc: quadrature 1.20761e+14 vs analytic 1.21456e+14 Msun (-0.572%)
+  [PASS] C2-R150  R=150 kpc: quadrature 6.07162e+13 vs analytic 6.08900e+13 Msun (-0.285%)
+  projected baryons within 300 kpc: BCG1 4.2032e+13 (T12 4.203e13), BCG3 2.3590e+13 (T12 2.359e13)
+  [PASS] C0-baryons  the carrier's aperture baryons reproduced: 4.2032e+13 vs 4.203e13 (+0.01%), 2.3590e+13 vs 2.359e13 (+0.00%)
+  C3 carrier cross-check: Route A (K3) total in the BCG1 aperture, canonical, against
+       h57's R1 = 1.103e14 Msun (house a0 differs from the carrier's rounded one by 0.003%).
+  [PASS] C3-RouteA  K3 BCG1 canonical: 1.1030e+14 vs carrier 1.103e14 (-0.00%); BCG3 7.2932e+13 vs 7.293e13 (+0.00%)
+
+======================================================================================================================
+B. the Bullet's projected mass in the two 300 kpc apertures, per kernel, per footing
+======================================================================================================================
+     footing kernel  peak       M_bar        M_ph       M_tot  boost      M_obs  ratio shortfall
+   canonical     K1  BCG1   4.203e+13   6.918e+13   1.112e+14   2.65  3.500e+14  0.318     3.147
+   canonical     K1  BCG3   2.359e+13   4.978e+13   7.337e+13   3.11  2.300e+14  0.319     3.135
+   canonical     K2  BCG1   4.203e+13   5.609e+13   9.812e+13   2.33  3.500e+14  0.280     3.567
+   canonical     K2  BCG3   2.359e+13   4.182e+13   6.541e+13   2.77  2.300e+14  0.284     3.516
+   canonical     K3  BCG1   4.203e+13   6.826e+13   1.103e+14   2.62  3.500e+14  0.315     3.173
+   canonical     K3  BCG3   2.359e+13   4.934e+13   7.293e+13   3.09  2.300e+14  0.317     3.154
+         alt     K1  BCG1   4.203e+13   7.748e+13   1.195e+14   2.84  3.500e+14  0.341     2.929
+         alt     K1  BCG3   2.359e+13   5.552e+13   7.911e+13   3.35  2.300e+14  0.344     2.907
+         alt     K2  BCG1   4.203e+13   6.378e+13   1.058e+14   2.52  3.500e+14  0.302     3.308
+         alt     K2  BCG3   2.359e+13   4.725e+13   7.084e+13   3.00  2.300e+14  0.308     3.247
+         alt     K3  BCG1   4.203e+13   7.664e+13   1.187e+14   2.82  3.500e+14  0.339     2.949
+         alt     K3  BCG3   2.359e+13   5.512e+13   7.871e+13   3.34  2.300e+14  0.342     2.922
+  (M_obs: T13, Rihtarsic+2026 via Famaey 2026; M_bar: T12; the K3 row is the carrier's kernel,
+   K1 is pure Form B, K2 is the quadratic a0-law; footings never pooled)
+
+======================================================================================================================
+C. the convergence map: where does the baryon-sourced phantom put the peak?
+======================================================================================================================
+  C4 the record's own two centroid readings for the Bullet (T15/T16/T18):
+       W1 baryon-weighted: M_gas/(M_gas+M_stars) = 0.9292   (record 0.929)
+       W2 QUMOND phantom-concentration: (M_gas + 0.52 Phi)/(M_bar + Phi) = 0.6117   (record 0.612)
+  [PASS] C4-W1  W1 0.9292 vs transcribed 0.929
+  [PASS] C4-W2  W2 0.6117 vs transcribed 0.612
+  peak K1 canonical: kappa = 0.336 at (225, 100) kpc; nearest gas centre 36 kpc; nearest galaxy concentration 246 kpc
+  peak K3 canonical: kappa = 0.333 at (225, 100) kpc; nearest gas centre 36 kpc; nearest galaxy concentration 246 kpc
+  peak K1       alt: kappa = 0.362 at (225, 100) kpc; nearest gas centre 36 kpc; nearest galaxy concentration 246 kpc
+  peak K3       alt: kappa = 0.360 at (225, 100) kpc; nearest gas centre 36 kpc; nearest galaxy concentration 246 kpc
+  [PASS] C5-carrier-peak  K3 canonical peak (225, 100) kappa 0.333 vs carrier's (225, 100) kappa 0.333
+  competing gas maxima K1 canonical: main-gas region kappa 0.3359 at (225.0, 100.0); bullet-gas region kappa 0.3355 at (625.0, 175.0); ratio 0.9988
+  competing gas maxima K3 canonical: main-gas region kappa 0.3334 at (225.0, 100.0); bullet-gas region kappa 0.3321 at (625.0, 175.0); ratio 0.9960
+  competing gas maxima K1       alt: main-gas region kappa 0.3619 at (225.0, 100.0); bullet-gas region kappa 0.3598 at (625.0, 175.0); ratio 0.9942
+  competing gas maxima K3       alt: main-gas region kappa 0.3597 at (225.0, 100.0); bullet-gas region kappa 0.3567 at (625.0, 175.0); ratio 0.9917
+  [FAIL] C6-resolution  K1 peak at 25 kpc (225, 100) and at 12.5 kpc (625, 162): 404.9 kpc apart
+  kappa at the carrier's reference points (carrier's Route A numbers in brackets, R5):
+  K1       BCG1: kappa = 0.238 (baryons alone 0.096);  carrier R5 0.236
+  K1       BCG3: kappa = 0.151 (baryons alone 0.049);  carrier R5 0.150
+  K1   main_gas: kappa = 0.326 (baryons alone 0.121);  carrier R5 0.323
+  K1 bullet_gas: kappa = 0.295 (baryons alone 0.132);  carrier R5 0.292
+  K1   midpoint: kappa = 0.256 (baryons alone 0.099);  carrier R5 0.254
+  K3       BCG1: kappa = 0.236 (baryons alone 0.096);  carrier R5 0.236
+  K3       BCG3: kappa = 0.150 (baryons alone 0.049);  carrier R5 0.150
+  K3   main_gas: kappa = 0.323 (baryons alone 0.121);  carrier R5 0.323
+  K3 bullet_gas: kappa = 0.292 (baryons alone 0.132);  carrier R5 0.292
+  K3   midpoint: kappa = 0.254 (baryons alone 0.099);  carrier R5 0.254
+  kappa-weighted centroid inside the 300 kpc aperture at BCG1 (the gas pulls it toward (190,90)):
+    K1 canonical: centroid (29.7, 13.6) kpc; distance to BCG1 32.6 kpc, to the main gas centre 177.6 kpc
+    K1       alt: centroid (29.5, 13.5) kpc; distance to BCG1 32.5 kpc, to the main gas centre 177.8 kpc
+    K3 canonical: centroid (29.6, 13.5) kpc; distance to BCG1 32.5 kpc, to the main gas centre 177.7 kpc
+    K3       alt: centroid (29.4, 13.5) kpc; distance to BCG1 32.4 kpc, to the main gas centre 177.9 kpc
+
+======================================================================================================================
+D. the two-point centroid model: pure Form B's predicted lensing offset
+======================================================================================================================
+  (galaxy peak at 0, gas peak at s = d(gal,gas); the model's lensing centroid sits at
+   x_c * s; W1 = baryon-weighted, W2 = the transcribed QUMOND phantom-concentration split)
+     bullet_main: s =  209.0 kpc  W1 x_c = 0.929 ->  194.2 kpc (4.74 sigma);  W2 x_c = 0.612 ->  127.8 kpc (3.12 sigma);  observed +0 +- 41
+      bullet_sub: s =  194.0 kpc  W1 x_c = 0.929 ->  180.3 kpc (4.74 sigma);  W2 x_c = 0.612 ->  118.7 kpc (3.12 sigma);  observed +0 +- 38
+     macs0025_se: s =  371.0 kpc  W1 x_c = 0.911 ->  337.8 kpc (2.61 sigma);  observed +45 +- 112
+     macs0025_nw: s =  170.0 kpc  W1 x_c = 0.935 ->  159.0 kpc (1.38 sigma);  observed +29 +- 94
+  El Gordo (T8): no kpc-level row under the record's own frozen rule; the transcribed
+  statement is 'mass coincides within 1 sigma with the luminosity peaks' and 'SE X-ray
+  97 kpc from the mass, ~2 sigma'.  Clause 1 is graded on the statement, clause 3 is NOT EVALUATED.
+
+======================================================================================================================
+E. the amplitude: pure Form B's two readings, and the condensate's requirement
+======================================================================================================================
+    A1 reference layout, share 5.41 (footing-independent): BCG1 (6.41 x 4.203e+13) = 2.694e+14 vs observed 3.500e+14 -> ratio 0.770, shortfall 1.30x, -23.0%
+    A1 reference layout, share 5.41 (footing-independent): BCG3 (6.41 x 2.359e+13) = 1.512e+14 vs observed 2.300e+14 -> ratio 0.657, shortfall 1.52x, -34.3%
+    A1 whole cluster: 6.41 x 2.392e+14 = 1.533e+15 vs the transcribed
+       total lensing mass 1.1e+15 -> 1.39x OVER, while 1.30x/1.52x UNDER at the peaks:
+       pure Form B's failure is the SHAPE (mass laid on the gas), not the total.
+       the same numbers re-expressed as a share: the Bullet's own total/baryons = 4.60 -> an implied cold share 3.60 vs the record's FITTED 5.41.
+    A3 required condensate, canonical K1: BCG1 3.500e+14 - 1.112e+14 = 2.388e+14 Msun (5.7 x the aperture baryons, 1.00 x the whole cluster's baryons)
+    A3 required condensate, canonical K1: BCG3 2.300e+14 - 7.337e+13 = 1.566e+14 Msun (6.6 x the aperture baryons, 0.65 x the whole cluster's baryons)
+    A3 required condensate, canonical K2: BCG1 3.500e+14 - 9.812e+13 = 2.519e+14 Msun (6.0 x the aperture baryons, 1.05 x the whole cluster's baryons)
+    A3 required condensate, canonical K2: BCG3 2.300e+14 - 6.541e+13 = 1.646e+14 Msun (7.0 x the aperture baryons, 0.69 x the whole cluster's baryons)
+    A3 required condensate,       alt K1: BCG1 3.500e+14 - 1.195e+14 = 2.305e+14 Msun (5.5 x the aperture baryons, 0.96 x the whole cluster's baryons)
+    A3 required condensate,       alt K1: BCG3 2.300e+14 - 7.911e+13 = 1.509e+14 Msun (6.4 x the aperture baryons, 0.63 x the whole cluster's baryons)
+    A3 required condensate,       alt K2: BCG1 3.500e+14 - 1.058e+14 = 2.442e+14 Msun (5.8 x the aperture baryons, 1.02 x the whole cluster's baryons)
+    A3 required condensate,       alt K2: BCG3 2.300e+14 - 7.084e+13 = 1.592e+14 Msun (6.7 x the aperture baryons, 0.67 x the whole cluster's baryons)
+    shape diagnostic: BCG1's share of the total is 0.318 for the lensing mass and 0.176 for the baryons
+       (ratio 1.81); BCG3's is 0.209 vs 0.099 (ratio 2.12).
+       the lensing mass is ~1.8-2.1x more concentrated on the galaxies than the baryons are;
+       a dark mass laid out with the baryons cannot produce that ratio, a galaxy-centred one can.
+
+======================================================================================================================
+F. the condensate's geometry: how compact must it be, and what share does the amplitude force?
+======================================================================================================================
+  Model: Sigma_cond = two Plummer spheres at BCG1 and BCG3, scale a_c, split in proportion
+  to the stellar masses; M_cond solved so that the BCG1 aperture total equals the observed
+  3.5e14 exactly (so clause 3 is satisfied by construction and clause 1 is what is graded).
+    a_c [kpc]  M_cond,tot implied share   peak x   peak y  d(BCG1)  d(gas) centroid d  M_ap(5.41)  ratio
+           30   3.218e+14          1.35        0        0      0.0   210.2       10.1    9.602e+14    2.74
+           60   3.313e+14          1.39        0        0      0.0   210.2       10.1    9.327e+14    2.66
+          120   3.692e+14          1.54        0        0      0.0   210.2       10.2    8.370e+14    2.39
+          240   5.196e+14          2.17        0        0      0.0   210.2       10.5    5.947e+14    1.70
+          480   1.101e+15          4.60       50       25     55.9   154.4       11.8    2.808e+14    0.80
+  a_c,max (largest scanned a_c with the kappa peak within 22 kpc of BCG1): 240 kpc
+  the implied share column is the condensate mass the amplitude REQUIRES, in units of the
+  cluster's total baryons: it is a requirement, not a prediction (F7: the formation-set
+  normalisation selects no amount).
+
+======================================================================================================================
+G. the pass rule, clause by clause, per system, per model, per footing
+======================================================================================================================
+  clause 1 CENTROID: |d(lens-gal)| <= 1 sigma, and <= 22 kpc where the record's G13c number
+  clause 2 GAS EXCLUSION: |d(lens-gas)| >= 1 sigma_gas
+  clause 3 AMPLITUDE: |M_pred/M_obs - 1| <= 0.15, per footing; NOT EVALUATED where no mass
+          system      model   footing            c1            c2            c3
+     bullet_main     FORM_B canonical          FAIL          PASS          FAIL
+     bullet_main CONDENSATE canonical          PASS          PASS NO-PREDICTION
+     bullet_main     FORM_B       alt          FAIL          PASS          FAIL
+     bullet_main CONDENSATE       alt          PASS          PASS NO-PREDICTION
+      bullet_sub     FORM_B canonical          FAIL          PASS          FAIL
+      bullet_sub CONDENSATE canonical          PASS          PASS NO-PREDICTION
+      bullet_sub     FORM_B       alt          FAIL          PASS          FAIL
+      bullet_sub CONDENSATE       alt          PASS          PASS NO-PREDICTION
+     macs0025_se     FORM_B canonical          FAIL          FAIL          FAIL
+     macs0025_se CONDENSATE canonical          PASS          PASS NO-PREDICTION
+     macs0025_se     FORM_B       alt          FAIL          FAIL          FAIL
+     macs0025_se CONDENSATE       alt          PASS          PASS NO-PREDICTION
+     macs0025_nw     FORM_B canonical          FAIL          FAIL          FAIL
+     macs0025_nw CONDENSATE canonical          PASS          PASS NO-PREDICTION
+     macs0025_nw     FORM_B       alt          FAIL          FAIL          FAIL
+     macs0025_nw CONDENSATE       alt          PASS          PASS NO-PREDICTION
+     el_gordo_se     FORM_B canonical          FAIL          FAIL NOT EVALUATED
+     el_gordo_se CONDENSATE canonical          PASS          PASS NOT EVALUATED
+     el_gordo_se     FORM_B       alt          FAIL          FAIL NOT EVALUATED
+     el_gordo_se CONDENSATE       alt          PASS          PASS NOT EVALUATED
+
+======================================================================================================================
+H. what the lane says
+======================================================================================================================
+  pure Form B: clause 1 FAILS in 10 of 10 rows; clause 2 FAILS in 6; clause 3 FAILS wherever a mass is transcribed, on both footings.
+  the collisionless condensate: clause 1 PASSES with offset 0 conditional on the condensate being
+  more compact than a_c,max = 240 kpc (the overlap of the two concentrations is the only
+  displacement term); clause 2 PASSES (its centroid is the galaxies', d(gal,gas) away from the gas);
+  clause 3 is NO-PREDICTION, and the REQUIRED amount is named in section E.
+
+  WORD: PRE-REGISTERED / NO-PREDICTION.
+  PRE-REGISTERED: the test, its inputs, its estimator and its pass rule are frozen in
+  FROZEN_CRITERIA.md (commit e78040fdf9), before this script existed.
+  NO-PREDICTION: the convergence amplitude of the condensate reading -- the record's
+  formation-set normalisation is transport and selects no amount (QW5_FORMATION_NORM).
+
+======================================================================================================================
+CHECKS
+======================================================================================================================
+  16 checks, 15 PASS, 1 FAIL
+
+  NOTE: the failing check(s) ['C6-resolution'] are substantive findings, not code errors.
+  C6 aborts the PEAK-LOCATION claim only: the baryon-sourced kappa map has TWO maxima,
+  on the two gas clumps, 0.12-0.80% apart (section C), so which one is the argmax is a
+  coin flip in the line-of-sight quadrature.  Clause 1 is therefore graded on the frozen
+  two-point centroid model (FROZEN_CRITERIA sec 3.4), which uses only the transcribed
+  separations and mass splits; the map's ROBUST content -- the peak is on a gas clump,
+  246 kpc from the nearest galaxy concentration (the record's galaxy-gas separations
+  are 194-210 kpc), in every kernel and footing -- reported as corroboration.  See D3.
+  results JSON: QW8_BULLET_PREREG_results.json (24691 bytes)
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

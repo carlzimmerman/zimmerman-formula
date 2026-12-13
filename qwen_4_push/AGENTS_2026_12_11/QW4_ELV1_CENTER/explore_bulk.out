@@ -1,0 +1,56 @@
+# QW4_ELV1_CENTER M-a exploration: bulk of morawetz_identity_G for the galaxy medium
+# search instrument, not a proof; every number below is numeric or exact-symbolic, not a Lean result
+# A = 3/2 throughout. medium galG = p Id + q xhat(x)xhat, p = g/(a0+g), q = a0 g/(a0+g)^2,
+# g = k r/(R0^2+r^2). multiplier a_k = alpha(r) x_k, b = beta(r) (time-independent).
+
+## 1. formula check: C_t psi_t^2 + C_1 |grad|^2 + C_2 u^2 + C_0 psi^2  vs  direct bulkG
+# explicit psi = t^2/3 + t(x0+2x1) + x0^2/2 + x0x1 + 3x1^2/4 + x2/5 + 1/7; x = (1,2,3)/5, t = 1/5
+# hypothesis set of each row: family id, a0, k, R0, R; A = 3/2. direct uses finite differences (h=1e-5)
+F1 alpha=beta=1/(r+R)                a0=1.0 k=0.5 R0=1.5 R=1.0 : direct=0.383274291 formula=0.383267923 diff=6.37e-06
+F1 alpha=beta=1/(r+R)                a0=1.0 k=1.0 R0=1.0 R=2.0 : direct=0.393899634 formula=0.393896491 diff=3.14e-06
+F1 alpha=beta=1/(r+R)                a0=2.0 k=3.0 R0=1.0 R=0.3333333333333333 : direct=0.709283391 formula=0.709239054 diff=4.43e-05
+F2 alpha=1/(r+R), beta=1/(2(r+R))    a0=1.0 k=0.5 R0=1.5 R=1.0 : direct=0.834093959 formula=0.834090775 diff=3.18e-06
+F2 alpha=1/(r+R), beta=1/(2(r+R))    a0=1.0 k=1.0 R0=1.0 R=2.0 : direct=0.593678127 formula=0.593676555 diff=1.57e-06
+F2 alpha=1/(r+R), beta=1/(2(r+R))    a0=2.0 k=3.0 R0=1.0 R=0.3333333333333333 : direct=1.114542806 formula=1.114520638 diff=2.22e-05
+F3 alpha=(r+R)^-2, beta=2(r+R)^-2    a0=1.0 k=0.5 R0=1.5 R=1.0 : direct=-0.416087965 formula=-0.416097011 diff=9.05e-06
+F3 alpha=(r+R)^-2, beta=2(r+R)^-2    a0=1.0 k=1.0 R0=1.0 R=2.0 : direct=-0.021833713 formula=-0.021848330 diff=1.46e-05
+F3 alpha=(r+R)^-2, beta=2(r+R)^-2    a0=2.0 k=3.0 R0=1.0 R=0.3333333333333333 : direct=-0.938133555 formula=-0.938296658 diff=1.63e-04
+F4 alpha=(r+R)^-1, beta=2/(r+R)      a0=1.0 k=0.5 R0=1.5 R=1.0 : direct=-0.518365045 formula=-0.518377782 diff=1.27e-05
+F4 alpha=(r+R)^-1, beta=2/(r+R)      a0=1.0 k=1.0 R0=1.0 R=2.0 : direct=-0.005657353 formula=-0.005663638 diff=6.29e-06
+F4 alpha=(r+R)^-1, beta=2/(r+R)      a0=2.0 k=3.0 R0=1.0 R=0.3333333333333333 : direct=-0.101235439 formula=-0.101324112 diff=8.87e-05
+
+## 2. family sweep: min over a log r-grid (1e-3..1e3, 161 points) of C_t, C_0, C_1, C_1+C_2
+# hypothesis set of each row: family id, a0, k, R0, R; A = 3/2. A row FAILS if any of the four
+# is < -1e-10 somewhere on the grid (the bulk is then negative for some jet at that r).
+F1 alpha=beta=1/(r+R)                negative rows 72/72 ; worst min = -7.555e-02 at a0=1.0 k=3.0 R0=2.0 R=0.25 (r=0.325)
+    first failing set: a0=1.0 k=0.5 R0=0.5 R=0.25 min=-1.131e-02 at r=1.41
+F2 alpha=1/(r+R), beta=1/(2(r+R))    negative rows 72/72 ; worst min = -6.505e-01 at a0=1.0 k=3.0 R0=0.5 R=0.25 (r=0.0579)
+    first failing set: a0=1.0 k=0.5 R0=0.5 R=0.25 min=-4.584e-01 at r=0.163
+F3 alpha=(r+R)^-2, beta=2(r+R)^-2    negative rows 72/72 ; worst min = -1.200e+01 at a0=1.0 k=0.5 R0=0.5 R=0.25 (r=0.001)
+    first failing set: a0=1.0 k=0.5 R0=0.5 R=0.25 min=-1.200e+01 at r=0.001
+F4 alpha=(r+R)^-1, beta=2/(r+R)      negative rows 72/72 ; worst min = -3.000e+00 at a0=1.0 k=0.5 R0=0.5 R=0.25 (r=0.001)
+    first failing set: a0=1.0 k=0.5 R0=0.5 R=0.25 min=-3.000e+00 at r=0.001
+
+## 3. structural sign of the radial-derivative term -(1/2) alpha r [p' |grad psi|^2 + q' u^2]
+# p' and q' change sign at r = R0: p'>0, q'>0 for r<R0 (the alpha r p' term is then negative),
+# p'<0, q'<0 for r>R0. hypothesis set: a0=1, k=1, R0=1 (R does not enter).
+    r=0.25  p=0.190476 q=0.154195 p'=+0.544218 q'=+0.336897
+    r=0.50  p=0.285714 q=0.204082 p'=+0.244898 q'=+0.104956
+    r=0.75  p=0.324324 q=0.219138 p'=+0.081812 q'=+0.028745
+    r=1.00  p=0.333333 q=0.222222 p'=+0.000000 q'=-0.000000
+    r=1.50  p=0.315789 q=0.216066 p'=-0.055402 q'=-0.020411
+    r=2.00  p=0.285714 q=0.204082 p'=-0.061224 q'=-0.026239
+    r=4.00  p=0.190476 q=0.154195 p'=-0.034014 q'=-0.021056
+
+## 4. explicit negative bulk: F1 at the point r = 1/10 with purely tangential gradient
+# hypothesis set: a0, k, R0, R as printed, alpha = beta = 1/(r+R), jet psi_t = 0,
+# grad psi tangential (u = 0), psi = 0: bulk = C_1 |grad psi|^2.
+# exact rational check (sympy) for each row.
+    none found at these points
+
+## 5. conclusion of the search (not a proof)
+    F1 alpha=beta=1/(r+R)                : 72/72 rows have a negative coefficient
+    F2 alpha=1/(r+R), beta=1/(2(r+R))    : 72/72 rows have a negative coefficient
+    F3 alpha=(r+R)^-2, beta=2(r+R)^-2    : 72/72 rows have a negative coefficient
+    F4 alpha=(r+R)^-1, beta=2/(r+R)      : 72/72 rows have a negative coefficient
+# end of exploration. Nothing here is a proof; QW4EC_Mor.lean carries the certified statement.

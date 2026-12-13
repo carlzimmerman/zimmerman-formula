@@ -1,0 +1,99 @@
+==============================================================================================================
+QW6_SLACS_SERSIC_IMF  ·  the F[C,Q] solve on the extended (Sersic / Hernquist) baryon charge
+==============================================================================================================
+lane qwen_4_push/AGENTS_2026_12_12/QW6_SLACS_SERSIC_IMF ; criteria commit 45ba1f1648 (committed alone)
+footings never pooled: canonical a0 = 9.3603e-11, alt a0 = 1.1312e-10 m/s^2 ; mu = 198/Mpc (MKV1)
+the record: F[C,Q] = Int [ C_u^2/(2 eta^2 u^2) + u^2 W(p) ] du, W = -|p| - log(1-|p|), p = (Q-C)/u^2
+
+--------------------------------------------------------------------------------------------------------------
+C0  the derivation (sympy literal zeros / exact series)
+--------------------------------------------------------------------------------------------------------------
+(i) T(mu,u) = mu/2 + sqrt(mu^2/4 + mu u^2);  Q = T - mu = sqrt(mu)*sqrt(mu + 4*u**2)/2 - mu/2
+    mu = 1  ->  T =  sqrt(4*u**2 + 1)/2 + 1/2  ;  Q - Mph = 0
+    C0(i) POINT-MASS LIMIT T == 1 + Mph : True
+(ii) mu = beta_3 u^s  ->  Q(u) = sqrt(beta_3)*u**(s/2)*sqrt(beta_3*u**s + 4*u**2)/2 - beta_3*u**s/2
+     at s = 9/4 (Sersic n = 4): Q = 33*beta_3**(15/2)*u**(31/8)/33554432 - 21*beta_3**(13/2)*u**(29/8)/4194304 + 7*beta_3**(11/2)*u**(27/8)/262144 - 5*beta_3**(9/2)*u**(25/8)/32768 + beta_3**(7/2)*u**(23/8)/1024 - beta_3**(5/2)*u**(21/8)/128 + beta_3**(3/2)*u**(19/8)/8 + sqrt(beta_3)*u**(17/8) - beta_3*u**(9/4)/2
+     exact ratio Q/(sqrt(beta_3) u^(1+s/2)) = (-sqrt(beta_3)*u**(s/2) + sqrt(beta_3*u**s + 4*u**2))/(2*u)
+     both terms in the denominator vanish as u -> 0 for every s > 2, so the ratio -> 1 and Q = o(u^2):
+     the u^2 coefficient of Q is  q2 = 0  for every s > 2  (verified by the series coefficient = 0 )
+     (a finite-density core is s = 3; a Sersic n has s = 3 - (1 - 1/n) in (2,3]; Hernquist has s = 2)
+(iii) C = c3 u^3 + c4 u^4 :  C_uu - 2 C_u/u = 4*c_4*u**2   ->  c4 = eta**2*q2/(4*(q2 - 1))
+      c4 < 0 for every 0 < q2 < 1  (eta^2 > 0) ;  c4 = 0  <=>  q2 = 0  (the extended baryon)
+      rho = C_u/(4 pi u^2) = (3*c_3/4 + c_4*u)/pi   ->  rho(0+) = 3c3/(4 pi)
+(iv) (C_u/(eta^2 u^2))_u = -W'(p) with W'(p) = p/(1-|p|) : sign(F') = -sign(p)  [exact]
+(v)  d2F = Int [ k_u^2/(eta^2 u^2) + W''(p) k^2/u^2 ] du,  W''(p) = 1/(1-|p|)^2 >= 1 > 0  [exact]
+
+--------------------------------------------------------------------------------------------------------------
+S1  the numerical origin class per profile (Q/u^2 at small u; q2 = lim Q/u^2)
+--------------------------------------------------------------------------------------------------------------
+n1    Sersic n = 1.0  b_n = 1.678347  inner mu slope s = 3.0000  forward-projection |I_proj/I - 1| <= 3.33e-16
+n2p5  Sersic n = 2.5  b_n = 4.670909  inner mu slope s = 2.4000  forward-projection |I_proj/I - 1| <= 7.77e-16
+n4    Sersic n = 4.0  b_n = 7.669249  inner mu slope s = 2.2500  forward-projection |I_proj/I - 1| <= 2.22e-16
+n6    Sersic n = 6.0  b_n = 11.668363  inner mu slope s = 2.1667  forward-projection |I_proj/I - 1| <= 4.44e-16
+hern  Hernquist  a = R_e/1.8153  inner mu slope s = 2 exactly (gamma = 1)
+
+median lens: R_E = 4.070 kpc, R_e(V) = 7.535 kpc, log M_b = 11.370 (Chabrier) / 11.615 (Salpeter), log M_E = 11.285
+canonical node 11.35: x_ta = 89.0638, r_M = 18.2605 kpc, eta = 3.6156, X = 59.4861
+
+  profile  R_e/r_M   q2_fit (u in [1e-3,1e-2] u_E)   Q/u^2 at u_E   Q/u^2 max        |p| domain
+  n1      0.41263  local slope s = 90.637  Q/u^2 at 1e-3,1e-2,1e-1 u_E = 2.01e-143, 2.01e-145, 6.00e-01  max 0.7549 at u=0.2157  q2 = 0 exactly (c4 = 0)
+  n2p5    0.41263  local slope s = 90.622  Q/u^2 at 1e-3,1e-2,1e-1 u_E = 2.01e-143, 2.01e-145, 9.32e-01  max 0.9336 at u=0.0162  q2 = 0 exactly (c4 = 0)
+  n4      0.41263  local slope s = 90.618  Q/u^2 at 1e-3,1e-2,1e-1 u_E = 2.01e-143, 2.01e-145, 9.74e-01  max 0.9792 at u=0.0101  q2 = 0 exactly (c4 = 0)
+  n6      0.41263  local slope s = 90.617  Q/u^2 at 1e-3,1e-2,1e-1 u_E = 2.01e-143, 2.01e-145, 9.86e-01  max 0.9914 at u=0.0086  q2 = 0 exactly (c4 = 0)
+  hern    0.41263  local slope s = 1.993  Q/u^2 at 1e-3,1e-2,1e-1 u_E = 9.53e-01, 9.52e-01, 9.44e-01  max 0.9531 at u=0.0000  q2 = 1/a_u = 4.399 > 1 -> |p| EXITS AT THE ORIGIN
+
+--------------------------------------------------------------------------------------------------------------
+S2  the F[C,Q] carrier solve on the derived charge:  C(0) = C(3.5 x_ta) = 0, rho >= 0 on (0, x_ta]
+--------------------------------------------------------------------------------------------------------------
+scan c3 over [1e-4, 3e2] (12.6 decades, 140 points); each run reports the turnover u_z (first C_u = 0),
+min rho on (0, x_ta], max|p|, C(U), and whether |p| exited the domain (event at |p| = 0.999).
+positivity needs u_z >= x_ta; the outer condition needs C(U) = 0.
+
+  prof   footing   mass       c3 scan (60 pts, 1e-4 .. 3e2)    turnover / exit        verdict
+  n4     canonical median n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00333-0.495]  NO SOLUTION
+  n4     canonical QW5 cell n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00333-2.02]  NO SOLUTION
+  n4     alt       median n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00333-0.871]  NO SOLUTION
+  n4     alt       QW5 cell n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00333-1.51]  NO SOLUTION
+  n2p5   canonical median n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00333-0.704]  NO SOLUTION
+  n2p5   canonical QW5 cell n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00333-3.35]  NO SOLUTION
+  n2p5   alt       median n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00333-1.14]  NO SOLUTION
+  n2p5   alt       QW5 cell n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00333-1.94]  NO SOLUTION
+  n6     canonical median n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00333-0.584]  NO SOLUTION
+  n6     canonical QW5 cell n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00333-1.7]  NO SOLUTION
+  n6     alt       median n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00333-0.548]  NO SOLUTION
+  n6     alt       QW5 cell n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00333-1.59]  NO SOLUTION
+  hern   canonical median n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.0065-0.517]  NO SOLUTION
+  hern   canonical QW5 cell n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00616-1.53]  NO SOLUTION
+  hern   alt       median n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00647-0.736]  NO SOLUTION
+  hern   alt       QW5 cell n_ok=0   n_pex=60   u_z range [none]  u_exit range [0.00608-2.27]  NO SOLUTION
+
+--------------------------------------------------------------------------------------------------------------
+S2b  the quantified obstruction (why no c3 works)
+--------------------------------------------------------------------------------------------------------------
+  positivity on (0, x_ta] requires 3 c3/eta^2 >= Int_0^x_ta W'(Q/u^2) du ; the |p| < 1 domain requires
+  C(x_ta) <= Q(x_ta) + x_ta^2.  Both are printed per footing with the charge-alone maximum of Q/u^2.
+
+  canonical eta = 3.6156 ; Int_0^x_ta W'(Q/u^2) du = 10.2306  ->  c3 >= 44.5796  (positivity)
+            max Q/u^2 = 0.97925 at u = 0.01011 (r = 0.185 kpc) ; Q(x_ta) = 88.565 ; x_ta^2 = 7932.4
+  alt       eta = 3.2889 ; Int_0^x_ta W'(Q/u^2) du = 9.8060  ->  c3 >= 35.3571  (positivity)
+            max Q/u^2 = 0.97513 at u = 0.01114 (r = 0.185 kpc) ; Q(x_ta) = 97.420 ; x_ta^2 = 9588.1
+
+--------------------------------------------------------------------------------------------------------------
+S3  the N1 arm: eta_eff^2 = eta^2 rho_c/rho_ref (mu_eff^2 ~ rho_c)
+--------------------------------------------------------------------------------------------------------------
+  rho_ref is the F[C,Q] density at u = x_ta of the best available constant-mu run; the arm is reported
+  as a diagnostic because f_DM does not depend on eta at all (Q is the law's charge, C is separate).
+
+  canonical constant-mu reference: c3 = 3.66, u_z = 0.1218 ; N1 normalisation rho_ref = rho_c(0+) = 3c3/(4 pi) = 8.737e-01
+      N1 c3 = 0.001    status = ok        u_z = inf       C(U) = 5.784e-02   max|p| = 0.9792   min rho = 1.231e-09 
+      N1 c3 = 0.01     status = ok        u_z = inf       C(U) = 5.859e-01   max|p| = 0.9792   min rho = 1.246e-08 
+      N1 c3 = 0.1      status = ok        u_z = inf       C(U) = 6.692e+00   max|p| = 0.9784   min rho = 1.409e-07 
+      N1 c3 = 1        status = ok        u_z = inf       C(U) = 1.004e+03   max|p| = 0.9709   min rho = 8.614e-06 
+  alt       constant-mu reference: c3 = 3.66, u_z = 0.3255 ; N1 normalisation rho_ref = rho_c(0+) = 3c3/(4 pi) = 8.737e-01
+      N1 c3 = 0.001    status = ok        u_z = inf       C(U) = 1.112e+00   max|p| = 0.9751   min rho = 1.528e-08 
+      N1 c3 = 0.01     status = ok        u_z = inf       C(U) = 1.148e+01   max|p| = 0.9750   min rho = 1.559e-07 
+      N1 c3 = 0.1      status = ok        u_z = inf       C(U) = 1.666e+02   max|p| = 0.9741   min rho = 1.940e-06 
+      N1 c3 = 1        status = p_exit    u_z = inf       C(U) = nan         max|p| = 0.9990   min rho = 1.128e-03 
+
+run 216.2 s
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

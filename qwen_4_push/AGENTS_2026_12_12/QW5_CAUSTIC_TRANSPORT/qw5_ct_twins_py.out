@@ -1,0 +1,32 @@
+== TWIN T1_drop_jacobian.py: exit 1 -> FAILED AS REQUIRED
+   T1 finiteness gate: isfinite(N) = False -> caught
+   T1 exact ledger of the same step: (Q1-Q0) - (q_in-q_out) = 0 (exact; it never divides by J)
+   T1 FAILS ON CONTENT: a finite density was read at the fold; caught by the finiteness gate
+== TWIN T2_smooth_formula_at_fold.py: exit 1 -> FAILED AS REQUIRED
+   T2 exact ledger over the cadence: Delta Q = -9.000000e-03 Msun; F*DT/Delta Q = 38.065
+   T2 frozen error factor >= 10: |ratio| = 38.065 -> caught
+   T2 FAILS ON CONTENT: the smooth-band formula reads the band, not the surface, at the caustic
+== TWIN T3_strict_inside.py: exit 1 -> FAILED AS REQUIRED
+   T3 miss = 1.000000 (exactly the surface shell's mass), relative = 0.666667
+   T3 frozen relative threshold 0.5: 0.666667 >= 0.5 -> caught
+   T3 FAILS ON CONTENT: the strict convention drops the atom on the surface
+== TWIN T4_indicator_continuous.py: exit 1 -> FAILED AS REQUIRED
+   T4 miss = 1.000000 (the atom mass), relative = 1.000000
+   T4 frozen thresholds |miss| >= 1e-6 and rel >= 0.5: 1.000000 >= 1e-6 and 1.000000 >= 0.5 -> caught
+   T4 FAILS ON CONTENT: the indicator in R jumps by the atom mass; it is not continuous
+== CONTROL CT1_smooth_witness.py: exit 0 -> PASS
+   CT1 qw5_ct_theory.py exit 0; P9 PASS present: True
+   CT1 PASS
+== CONTROL CT2_exact_ledger.py: exit 0 -> PASS
+   CT2 qw5_ct_theory.py exit 0; P2 PASS present: True
+   CT2 PASS
+== CONTROL CT3_record_replay.py: exit 0 -> PASS
+   CT3 qw5_ct_record.py exit 0; P3 PASS present: True
+   CT3 PASS
+== CONTROL CT4_k4_reproduction.py: exit 0 -> PASS
+   CT4 qw5_ct_record.py exit 0; P8 PASS present: True
+   CT4 PASS
+
+twins failing as required: 4/4; controls passing: 4/4
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

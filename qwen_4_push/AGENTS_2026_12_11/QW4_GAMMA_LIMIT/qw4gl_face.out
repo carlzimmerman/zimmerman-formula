@@ -1,0 +1,43 @@
+##############################################################################################################
+# QW4_GAMMA_LIMIT part 2: the production face lattice of A10 (HLZ1 face field; A10 weights 1/2 A_f d_f)
+# lattice units a0 = 1, c_d = 1; box [0,1] x [0,1]; phi = sin(pi R) sin(pi z), Dirichlet on all four sides
+# toolchain: python 3.13.9, numpy 1.26.4
+##############################################################################################################
+# continuum S = 9.140543976113e+00; anisotropic candidate of the normal-only family = 4.371950142952e+00;
+# anisotropic/isotropic ratio = 0.478303059
+
+## T8 (frozen criterion 3.T8): full face field (HLZ1's transverse interpolation) with A10's 1/2 weights
+# predicted R_h = E_h/S -> 1; threshold |R_h - 1| <= 2e-2 at the finest grid
+     n      E_h                     R_h                |R_h-1|
+     T8/n=  16: E_h = 8.980765712559e+00  R_h = 0.982519830  |R_h-1| = 1.748e-02 PASS
+     T8/n=  32: E_h = 9.102891068537e+00  R_h = 0.995880671  |R_h-1| = 4.119e-03 PASS
+     T8/n=  64: E_h = 9.131452768397e+00  R_h = 0.999005398  |R_h-1| = 9.946e-04 PASS
+     T8/n= 128: E_h = 9.138313112664e+00  R_h = 0.999755938  |R_h-1| = 2.441e-04 PASS
+     T8/n= 256: E_h = 9.139991588964e+00  R_h = 0.999939567  |R_h-1| = 6.043e-05 PASS
+     T8 trend: |R_h-1| non-increasing on the last two refinements: True PASS
+T8 production family constant: PASS
+
+## W3 (frozen criterion 6, twin): the same face field with FULL weights A_f d_f. Predicted: the recovery
+# half FAILS because the measured constant is 2, not 1 (E_h - S -> S > 0)
+     n      E_h                     R_h                |R_h-2|
+     W3/n=  16: E_h = 1.796153142512e+01  R_h = 1.965039660  |R_h-2| = 3.496e-02 PASS
+     W3/n=  32: E_h = 1.820578213707e+01  R_h = 1.991761342  |R_h-2| = 8.239e-03 PASS
+     W3/n=  64: E_h = 1.826290553679e+01  R_h = 1.998010795  |R_h-2| = 1.989e-03 PASS
+     W3/n= 128: E_h = 1.827662622533e+01  R_h = 1.999511875  |R_h-2| = 4.881e-04 PASS
+     W3/n= 256: E_h = 1.827998317793e+01  R_h = 1.999879135  |R_h-2| = 1.209e-04 PASS
+W3 doubled weight: FAILS AS REQUIRED (constant 2)
+
+## T9 / W4 (frozen criterion 3.T9): normal-only face field (t_f = 0, HLZ1's no_transverse; the energy of
+# drv1_a8_regress.py). Predicted: R_h -> R_aniso = (1/2) int [f(|d_R phi|)+f(|d_z phi|)] / int f(|grad phi|),
+# which is not 1: the identification 'this lattice -> AQUAL' is FALSE for this family
+     n      E_h                     R_h                |R_h-R_aniso|      |R_h-1|
+     T9/n=  16: E_h = 4.355140973038e+00  R_h = 0.476464091  |R_h-R_aniso| = 1.839e-03  |R_h-1| = 5.235e-01 PASS
+     T9/n=  32: E_h = 4.367738053230e+00  R_h = 0.477842245  |R_h-R_aniso| = 4.608e-04  |R_h-1| = 5.222e-01 PASS
+     T9/n=  64: E_h = 4.370896500359e+00  R_h = 0.478187787  |R_h-R_aniso| = 1.153e-04  |R_h-1| = 5.218e-01 PASS
+     T9/n= 128: E_h = 4.371686692646e+00  R_h = 0.478274237  |R_h-R_aniso| = 2.882e-05  |R_h-1| = 5.217e-01 PASS
+     T9/n= 256: E_h = 4.371884277113e+00  R_h = 0.478295853  |R_h-R_aniso| = 7.206e-06  |R_h-1| = 5.217e-01 PASS
+T9 normal-only family: NOT AQUAL AS REQUIRED
+
+#============================================================================================================
+PART 2 SUMMARY: T8(production)=PASS W3(doubled weight caught)=YES T9(normal-only not AQUAL)=YES
+PART 2 EXIT 0

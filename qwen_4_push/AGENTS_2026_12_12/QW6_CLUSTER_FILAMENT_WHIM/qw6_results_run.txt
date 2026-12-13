@@ -1,0 +1,17 @@
+escape (b) [WHIM|0.034]: canonical: M3 +4.41/+4.07 row FAIL; keys HOLD | alt: M3 +4.41/+4.07 row FAIL; keys HOLD  ->  FAIL (cells)
+escape (c) [N1|0.034]: canonical: M3 +11.75/+11.05 row FAIL; keys BROKEN ['G-MID-b', 'G-OUT-all', 'G-MID-T1', 'X-COP'] | alt: M3 +11.75/+11.04 row FAIL; keys BROKEN ['G-MID-b', 'G-OUT-all', 'G-MID-T1', 'X-COP']  ->  FAIL (cells)
+escape (b) margins: fmiss_0.00: M3 +4.408/+4.074; fmiss_0.50: M3 +4.427/+4.064
+escape (b) f_miss margin: 0.50 moves G-OUT-M3 by at most 0.019 Z (needs ~2.4); f_miss^req none in [0, 0.5]
+
+LANE WORD: NO-GO
+  (a) FAIL (geometry: B_max at mu=1 < B_req)
+  (b) FAIL (cells)
+  (c) FAIL (cells)
+CHECK R1_B_req_recomputed: PASS {"max_abs_dev": 0.0}
+CHECK R2_base_row_fails: PASS {"canonical|h0672": 4.408133798720584, "canonical|h0686": 4.073680705868256, "alt|h0672": 4.4074939609026345, "alt|h0686": 4.069612435487035}
+CHECK R3_base_four_keys_hold: PASS {"canonical": true, "alt": true}
+CHECK R4_word_b_follows: PASS {"word": "FAIL (cells)", "expected": "FAIL", "row_ok": false, "keys_ok": true}
+CHECK R4_word_c_follows: PASS {"word": "FAIL (cells)", "expected": "FAIL", "row_ok": false, "keys_ok": false}
+CHECK R5_word_a_follows: PASS {"word": "FAIL (geometry: B_max at mu=1 < B_req)", "B_max": 1.0163168942012772, "B_req": 1.2727326176133873}
+checks: 6 pass, 0 fail.
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

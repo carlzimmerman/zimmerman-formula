@@ -1,0 +1,53 @@
+[a1 J'(s) = (a0/K) s/(a0+s)] residual = 0
+  PASS
+[a1 cap: a0 - K P = a0^2/(a0+s) > 0] residual = a0**2/(a0 + s)
+  PASS
+[a2 inverse: y = a0 s/(a0+s) at s = a0 y/(a0-y)] residual = 0
+  PASS
+[a3 K W'(Kp) = a0 y/(a0-y) = U(y)] residual = 0 | z = Kp -> y = Kp
+  PASS
+[a3 odd extension U(-y) = -U(y)] residual = 0
+  PASS
+[a4 W(-1+eps) = -ln(eps) - 1 + eps + O(eps^2)] residual = 0
+  PASS
+[a4 W'(-1+eps) = 1 - 1/eps (diverges)] residual = 0
+  PASS
+[a4 u < -1: |Im ln(1+u)| = pi (no real continuation)] residual = pi
+  PASS
+[a4 T1: (no-|y|) - (modulus) = 2 a0 y^2/(a0^2-y^2) on y<0] residual = 0
+  PASS
+[b1 d(K P)/ds = a0^2/(a0+s)^2 > 0 (strictly increasing)] residual = a0**2/(a0 + s)**2
+  PASS
+[b1 image of s in [0,inf) is [0,a0)] residual = [0, a0]
+  PASS
+[b2 |grad h| -> +inf as y -> a0^-] residual = oo
+  PASS
+[D1 m>0: dV/dr = -F, V = -1/r + artanh(1/r)] residual = 0
+  PASS
+[D1 m<0, r>r_Q: dV/dr = -F, V = +1/r - artanh(1/r)] residual = 0
+  PASS
+[D1 m<0, r<r_Q: dV/dr = -F, V = +1/r - artanh(r)] residual = 0
+  PASS
+[D2 m>0: V -> 0^+ at infinity (leading +1/(3 r^3))] residual = 1/(3*rr**3)
+  PASS
+  D2 m>0 near r_Q: log(2)/2 - 1 - log(eps)/2 + 5*eps/4 + O(eps**2)
+[D2 m>0: V -> +inf at r_Q^+ (log divergence)] residual = log(2)/2 - 1 - log(eps)/2 + 5*eps/4 + O(eps**2) | log divergence: -ln(eps) leading
+  PASS
+[D2 m<0: V -> 0^- at infinity] residual = -1/(3*rr**3)
+  PASS
+[D2 m<0: V -> -inf at r_Q (both sides), +inf at 0] residual = [-oo, -oo, oo]
+  PASS
+[D2 m>0 V>0 at r/r_Q = 1] residual = 9.708206468132994 | V = 9.708206e+00
+  PASS
+[D2 m>0 V>0 at r/r_Q = 2] residual = 0.04930614433405489 | V = 4.930614e-02
+  PASS
+[D2 m>0 V>0 at r/r_Q = 1000] residual = 3.333335333016024e-10 | V = 3.333335e-10
+  PASS
+[D3 d/dx[artanh x - x] = x^2/(1-x^2) > 0 on (0,1): unique root] residual = 0
+  PASS
+  D3: r_t = r_Q/x(lam), strictly decreasing in lam = E r_Q/(G m); r_t -> r_Q as E -> inf, r_t -> inf as E -> 0
+  D4: x in (0,1) => r_t > r_Q for every finite E; the artanh branch is complex for r < r_Q
+
+C2 ALL PASS = True  (23 checks)
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

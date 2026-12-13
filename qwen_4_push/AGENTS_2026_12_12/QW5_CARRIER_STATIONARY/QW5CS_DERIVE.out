@@ -1,0 +1,69 @@
+====================================================================================================
+QW5_CARRIER_STATIONARY  S0  the record F[C,Q] first variation, every slot, boundary terms kept
+====================================================================================================
+
+L(u, C, C_u; Q, eta) = C_u^2/(2 eta^2 u^2) + u^2 W(p),   p = (Q-C)/u^2,   W = -|p| - log(1-|p|)
+every |p| below is written s*p with s = sign(p) in {+1,-1}, so |p| = s*p exactly on each branch
+
+--- W, W′ and W″ on both branches of |p|  (the record prints W = -|p| - log(1-|p|))
+W = -pp - log(1 - pp) on p > 0, i.e. W = -|p| - log(1-|p|) with |p| = s p literal zero: True  
+W′(p) = dW/dp = p/(1-|p|) on p > 0                             literal zero: True  
+W″(p) = d2W/dp^2 = 1/(1-|p|)^2 on p > 0                        literal zero: True  
+W = pp - log(pp + 1) on p < 0, i.e. W = -|p| - log(1-|p|) with |p| = s p literal zero: True  
+W′(p) = dW/dp = p/(1-|p|) on p < 0                             literal zero: True  
+W″(p) = d2W/dp^2 = 1/(1-|p|)^2 on p < 0                        literal zero: True  
+      |p| < 1  =>  1 - |p| > 0  =>  W″ = 1/(1-|p|)^2 > 0  (the second variation is positive definite).
+
+--- (V1)-(V5) every slot of L, each a literal zero against the frozen expression
+(V1) dL/dC_u   = C_u/(eta^2 u^2)                               literal zero: True  
+(V2) dL/dC     = -W′(p)                                        literal zero: True  
+(V3) dL/dQ     = +W′(p)                                        literal zero: True  
+(V4) dL/du|_expl = -C_u^2/(eta^2 u^3) + 2uW(p) - 2(Q-C)W′(p)/u literal zero: True  
+(V5) dL/deta   = -C_u^2/(eta^3 u^2)                            literal zero: True  
+
+--- (V6) the first variation at fixed Q and fixed eta: the bulk slot and the KEPT boundary slot
+(V6a) L_C k + L_Cu k′ = [L_Cu k]′ + (L_C - (L_Cu)′) k          literal zero: True  
+      =>  deltaF[k] = int_a^b [ -(C_u/(eta^2 u^2))_u - W′(p) ] k du + [ C_u k/(eta^2 u^2) ]_a^b
+      boundary slots:  B_a = -C_u(a) k(a)/(eta^2 a^2),   B_b = +C_u(b) k(b)/(eta^2 b^2)
+
+--- (V7) the bulk Euler-Lagrange equation, both directions, as literal zeros
+(V7a) (C_u/(eta^2 u^2))_u + W′ = (C_uu - 2C_u/u + eta^2 u^2 W′)/(eta^2 u^2) literal zero: True  
+(V7b) eta^2 u^2 W′(p) = eta^2 (Q-C)/(1-|p|) on p > 0           literal zero: True  
+(V7b) eta^2 u^2 W′(p) = eta^2 (Q-C)/(1-|p|) on p < 0           literal zero: True  
+      so  (C_u/(eta^2 u^2))_u = -W′(p)  <=>  C_uu - 2 C_u/u = -eta^2 (Q-C)/(1-|p|)   [(N4)/(N5)]
+
+--- (V8) the second variation at fixed Q and fixed endpoints, against the record printed form
+(V8) d2F[k]/deps^2 = k_u^2/(eta^2 u^2) + W″(p) k^2/u^2         literal zero: True  
+      the record prints int[(dk/dx)^2/eta^2 + W″ k^2] dx/x^2: the same integrand, and W″ > 0 (above),
+      so the quadratic form is strictly positive for every nonzero k: at most one stationary split.
+
+--- the carrier-first inversion: u^2 p/(1-|p|) = B, on both branches (|p| = s p, |B| = s B)
+inversion, s = +1: u^2 p/(1-|p|) = B                           literal zero: True  
+inversion, s = +1: 1 - |p| = u^2/(u^2 + |B|)                   literal zero: True  
+inversion, s = -1: u^2 p/(1-|p|) = B                           literal zero: True  
+inversion, s = -1: 1 - |p| = u^2/(u^2 + |B|)                   literal zero: True  
+      p = B/(u^2 + |B|) and |p| = |B|/(u^2+|B|) < 1 for every finite B and every u != 0;
+      the branch parameter s is sign(B) = sign(p), and it is the record’s own |p| branch.
+
+--- the member inner piece: the (N4) residual vanishes identically under the inversion
+residual C_uu - 2C_u/u + eta^2 u^2 p/(1-|p|) = 0, s = +1       literal zero: True  
+residual C_uu - 2C_u/u + eta^2 u^2 p/(1-|p|) = 0, s = -1       literal zero: True  
+      B = (2C_u/u - C_uu)/eta^2  =>  eta^2 u^2 p/(1-|p|) = eta^2 B = 2C_u/u - C_uu, identically.
+
+--- the origin: the member inner carrier C = c3 u^3 + c5 u^5 + c6 u^6 + c7 u^7
+C_u/u^2 = 3 c3 + 5 c5 u^2 + 6 c6 u^3 + 7 c7 u^4 (removable singularity) literal zero: True  
+lim_{u->0} C_u/u^2 = 3 c3  (finite; zero iff c3 = 0)           literal zero: True  
+      => the origin slot -C_u(0+) k(0)/(eta^2 0+^2) = -(3 c3/eta^2) k(0): FINITE, and zero for every
+         admissible k with k(0) = 0.  The natural condition there would be 3 c3 = 0, i.e. rho(0) = 0.
+
+--- the join at u_m: flux continuity kills the join slot; a Q_u jump contributes no delta
+join slot [F] k(u_m) = (C_u^- - C_u^+)/(eta^2 u_m^2) k(u_m)    literal zero: True  
+W′(p) at u_m is independent of the charge SLOPE q1 = Q_u(u_m)  literal zero: True  
+      the delta coefficient is [C_u]/(eta^2 u_m^2) alone: W′(p) depends on p = (Q-C)/u^2, i.e. on the
+      VALUE of Q at u_m and never on Q_u, so a jump in Q_u changes the residual FUNCTION (a bounded
+      jump), not the delta.  C_u continuous => no delta at u_m at all.
+
+====================================================================================================
+S0 RESULT: every identity above is a literal zero: YES
+====================================================================================================
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

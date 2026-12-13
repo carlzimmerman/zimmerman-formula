@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "lane": "QW6_DR4_COMPANION",
+  "claims": "qwen_4_push/AGENTS_2026_12_12/QW6_DR4_COMPANION/QW6_DR4_COMPANION_results.json",
+  "termination": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+ },
+ "twins": [
+  {
+   "name": "T1 multiplicity dropped (Tier 1 = Tier 0)",
+   "failed_on_content": true,
+   "fired": [
+    "K4-canonical",
+    "K4-alt"
+   ],
+   "why": "a zero companion correction must fire K4/K7"
+  },
+  {
+   "name": "T2 companion fraction doubled (f_t = 0.364)",
+   "failed_on_content": true,
+   "fired": [
+    "K5-canonical",
+    "K5-alt"
+   ],
+   "why": "outside the frozen node domain; K5 must fire"
+  },
+  {
+   "name": "T3 footings swapped",
+   "failed_on_content": true,
+   "fired": [
+    "K1-canonical",
+    "K6-canonical",
+    "K1-alt",
+    "K2-alt",
+    "K6-alt"
+   ],
+   "why": "the canonical slot must hold 1.1375; K6/K7 must fire"
+  },
+  {
+   "name": "T4 sigma_b break asserted (b) = 0.020",
+   "failed_on_content": true,
+   "fired": [
+    "K10-canonical",
+    "K10-alt"
+   ],
+   "why": "the claim contradicts its own spread; K10 must fire"
+  },
+  {
+   "name": "T5 a retirement landing claimed",
+   "failed_on_content": true,
+   "fired": [
+    "K8-canonical-T0",
+    "K9-canonical-T0",
+    "K8-alt-T0",
+    "K9-alt-T0"
+   ],
+   "why": "3 sigma_b does not reach the anchor gap; K8/K9 must fire"
+  },
+  {
+   "name": "T6 the band floor moved to the statistic",
+   "failed_on_content": true,
+   "fired": [
+    "K11-canonical"
+   ],
+   "why": "the frozen band is not ours to move; K11 must fire"
+  }
+ ],
+ "controls": [
+  {
+   "name": "C2a independent log parse",
+   "ok": true,
+   "detail": "pipeline_dr4.log -> {'canonical': (1.1375, 0.0475), 'alt': (1.1575, 0.0487)}"
+  },
+  {
+   "name": "C3a empty claims rejected",
+   "ok": true,
+   "detail": "no vacuous pass"
+  },
+  {
+   "name": "C4a determinism",
+   "ok": true,
+   "detail": "sha16 004815064d7c9053 over two passes"
+  },
+  {
+   "name": "C5a sigma_b second path",
+   "ok": true,
+   "detail": "sqrt(sf^2+ss^2) == registered"
+  }
+ ],
+ "all_twins_failed": true,
+ "all_controls_passed": true
+}

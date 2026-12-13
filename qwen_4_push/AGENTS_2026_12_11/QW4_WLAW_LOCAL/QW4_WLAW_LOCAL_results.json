@@ -1,0 +1,98 @@
+{
+  "lane": "QW4W_WLAW_LOCAL",
+  "wave": "qwen_4_push 2026-12-11",
+  "authority": "Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word.",
+  "status": "RESULT",
+  "question": {
+    "source": "qwen_4_push/instructions_from_claude/01_OPEN_QUESTIONS.md pin 2e87fa3096, section B4",
+    "text": "FEQ1.frw_field_equations, HIL1.total_action_stationary, FEQ1.hole_total_stationary and BHW1.wide_total_stationary assume Continuous W on the whole real line; the law's own SRA1.Wlaw is not continuous there. Prove local versions covering Wlaw on its domain.",
+    "published_gap": "FCN2_full_chain_note_2026.tex lines 186-188 (pin c1e2bfdaee); BHN2_black_hole_note_2026.tex lines 31, 63, 81, 156-157 (pin 38f15362c1)"
+  },
+  "word": {
+    "L1_frw_field_equations_local": "PROVED (scope)",
+    "L2_total_action_stationary_local": "PROVED (scope)",
+    "L2_alias_hole_total_stationary_local": "PROVED (scope)",
+    "L3_wide_total_stationary_local": "PROVED (scope)",
+    "I1..I4_at_Wlaw": "PROVED (scope)",
+    "scope": "chart-local; P = 0 sector; action differences; germ at eps = 0; W continuous on Set.Icc (-r) r with r < a0 at the instantiation r = a0/2; F continuity global (not localized, scope limit)",
+    "global_only_residuals": [
+      "F's continuity hypothesis stays global in every local version (B4 names W only; F is TPS1 territory)",
+      "the four ORIGINAL record statements stand unchanged (this lane adds, never edits)",
+      "the P != 0 static sector is out of scope",
+      "no claim about action-difference VALUES at finite eps away from 0 (germ statements, as the record's)"
+    ],
+    "no_theorem_left_global_only_for_W": true
+  },
+  "method": {
+    "hypothesis_replacement": "(hWc : Continuous W) -> (r : ℝ) (hr : 0 < r) (hWcLoc : ContinuousOn W (Set.Icc (-r) r))",
+    "mechanism": "truncate: Wbar W r = W o clamp(r,.) ; apply the record theorem to Wbar ; transfer the germ at eps = 0",
+    "new_analysis": "confinement: |K * Pn| <= r on a window (Pn = sqrt (eps^2 * cL), cL bounded on the compact slab Icc (-e) e x Kc)",
+    "kink": "absorbed by HasDerivAt W 0 0 (BHS1.A6.W_abs + SRA1.lg_W0); no subdifferential formulation needed",
+    "boundary": "r = a0/2 < a0, so W is never evaluated at or beyond s = a0"
+  },
+  "coverage": {
+    "R1 FEQ1.frw_field_equations": "covered by L1 QW4W.frw_field_equations_local and I1 QW4W.wlaw_frw_field_equations",
+    "R2 HIL1.total_action_stationary": "covered by L2 QW4W.total_action_stationary_local and I2 QW4W.wlaw_total_action_stationary",
+    "R3 FEQ1.hole_total_stationary": "covered by L2 (identical statement) + alias QW4W.hole_total_stationary_local; I3 QW4W.wlaw_hole_total_stationary",
+    "R4 BHW1.wide_total_stationary": "covered by L3 QW4W.wide_total_stationary_local and I4 QW4W.wlaw_wide_total_stationary"
+  },
+  "record_pins": {
+    "FEQ1_FRW.lean": "5d9e2a370b",
+    "FEQ1_Hole.lean": "5d9e2a370b",
+    "FEQ1_Main.lean": "5d9e2a370b",
+    "FEQ1_MainAux.lean": "5d9e2a370b",
+    "HIL1_SdS.lean": "ca4a122ffc",
+    "HIL1_Matter.lean": "ca4a122ffc",
+    "BHS1/Stationary.lean": "4f1eb516e7",
+    "BHS1/Variations.lean": "4f1eb516e7",
+    "BHW1.lean": "3b94fa967d",
+    "SRA1_Defs.lean": "f61d6e910c",
+    "SRA1_Legendre.lean": "1897c6f44e"
+  },
+  "run": {
+    "toolchain": "Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+    "mathlib_revision": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+    "record_modules_compiled_from_source": 68,
+    "lane_modules": 3,
+    "all_modules_exit0": true,
+    "lane_modules_exit0": true,
+    "lane_sorry_warnings": 0,
+    "axiom_audit_theorems_under_QW4W": 39,
+    "axiom_audit_non_standard": 0,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx_present": false,
+    "source_scan_banned_lines": 0,
+    "twins_failing_as_required": "3/3",
+    "controls_compiling_as_required": "3/3",
+    "twin_and_control_lines": [
+      "twin QW4W_T1 exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_WLAW_LOCAL/twins/QW4W_T1.lean:23:2: error: Type mismatch",
+      "twin QW4W_T2 exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_WLAW_LOCAL/twins/QW4W_T2.lean:26:2: error: Type mismatch",
+      "twin QW4W_T3 exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_11/QW4_WLAW_LOCAL/twins/QW4W_T3.lean:24:2: error: Type mismatch",
+      "control QW4W_T1_control exit 0 -> COMPILES AS REQUIRED",
+      "control QW4W_T2_control exit 0 -> COMPILES AS REQUIRED",
+      "control QW4W_T3_control exit 0 -> COMPILES AS REQUIRED"
+    ],
+    "record_sources_in_closure": 68,
+    "record_sources_sha256_unchanged": true,
+    "peak_rss_one_lean_process_bytes": 6544375808,
+    "build_ok_line": true,
+    "build_word": "QW4_WLAW_LOCAL BUILD OK"
+  },
+  "probe": {
+    "file": "qw4wlaw_probe.py / qw4wlaw_probe.out",
+    "all_checks_pass": true,
+    "checks": 14,
+    "fails": 0,
+    "note": "probe values are not record numbers; a0 = K = 1 as symbols, dimensionless"
+  },
+  "twins": {
+    "T1": "global continuity of Wlaw demanded (Continuous vs ContinuousOn): fails on a type mismatch",
+    "T2": "non-zero VarOK member extracted from HIL1.varOK_trivial (δ.G = 0 vs δ.G != 0): fails on a type mismatch",
+    "T3": "DifferentiableAt at the boundary a0 supplied with the derivative at 0: fails on a type mismatch"
+  },
+  "termination_line": "qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

@@ -1,0 +1,16 @@
+# QW5_MOVING_BRIDGE build. qwen_4_push wave 2026-12-12. Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+# Each twin must FAIL to compile: non-zero exit and an error inside the twin file.
+# The Bridge twins and their control are generated fresh by qw5_audit_bridge.py; the QW5 twins mutate the lane theorem h3_sform.
+twin QW5_BRIDGE_TWIN_Planar exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_MOVING_BRIDGE/twins/QW5_BRIDGE_TWIN_Planar.lean:67:4: error: ring failed, ring expressions not equal
+twin QW5_BRIDGE_TWIN_Sign exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_MOVING_BRIDGE/twins/QW5_BRIDGE_TWIN_Sign.lean:67:4: error: ring failed, ring expressions not equal
+twin QW5_TWIN_Flux exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_MOVING_BRIDGE/twins/QW5_TWIN_Flux.lean:83:92: error: unsolved goals
+twin QW5_TWIN_Planar exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_MOVING_BRIDGE/twins/QW5_TWIN_Planar.lean:95:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+twin QW5_TWIN_Sign exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_MOVING_BRIDGE/twins/QW5_TWIN_Sign.lean:83:88: error: unsolved goals
+# twins failing as required: 5/5
+# Each control (the twin with its mutation undone) must COMPILE: exit 0 and no error.
+control QW5_Control1_Sign exit 0 -> COMPILES AS REQUIRED
+control QW5_Control2_Planar exit 0 -> COMPILES AS REQUIRED
+control QW5_Control3_Flux exit 0 -> COMPILES AS REQUIRED
+control QW5_Control_Bridge exit 0 -> COMPILES AS REQUIRED
+# controls compiling as required: 4/4
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

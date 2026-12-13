@@ -1,0 +1,143 @@
+========================================================================================================
+QW5_DONOR — the donor inventory outside the W1 primary population, the ledger, and the ceilings
+========================================================================================================
+criteria FROZEN_CRITERIA.md (f7c244ed63); M_b = 10^10.75 M_sun = 5.623413252e+10 M_sun; z = 0.3
+footings separate: canonical a0 = 9.3603e-11, alt a0 = 1.1312e-10 m/s^2; never pooled
+
+========================================================================================================
+S1 — THE LEDGER (record X per footing; the compensated table rows 1.0, 1.0, 1.0, 0.8)
+========================================================================================================
+  [canonical] X = 59.486123673272104  debit X M_b = 59.486123673 M_b = 3.345151e+12 M_sun
+  [alt      ] X = 59.502850209484031  debit X M_b = 59.502850209 M_b = 3.346091e+12 M_sun
+  record cross-check P_patch = 3.3459e12 M_sun (QW5_G11A_WITNESS C3); computed 3.345151e+12 / 3.346091e+12 M_sun
+  the ledger is population-normalised: a lens holds X M_b = 0.843994 of the fair cosmic charge
+  (1+1/5.41) X M_b = 1.1848429 X M_b; the table row sum is 1.0,1.0,1.0,0.8 tenths of X M_b
+
+========================================================================================================
+S2 — THE RECORD SUPPLY NUMBERS AT z = 0.3 (FDP1 fdp1.json; LENSING.md section 3)
+========================================================================================================
+  [canonical] F = 0.5617840865190561  A = 0.4382159134809439  E = 0.2339595249552850  D = E/A = 0.5338909833210765  rho_f = 0.460102293
+             at z = 0: F = 0.6567623774800423  A = 0.3432376225199577  E = 0.4814245233100093  D = 1.4025983508903270
+             z_x = 1.121274 (LATE); budget word: INFEASIBLE AT z = [0.0]
+  [alt      ] F = 0.5617840865190561  A = 0.4382159134809439  E = 0.3133378835299614  D = E/A = 0.7150308190338850  rho_f = 0.460102293
+             at z = 0: F = 0.6567623774800423  A = 0.3432376225199577  E = 0.5948415021331583  D = 1.7330311804574132
+             z_x = 1.430420 (LATE); budget word: INFEASIBLE AT z = [0.0]
+  committed at z = 0.3: F = 0.5617840865190561, A = 0.4382159134809439 (both footings identical; same mass function)
+
+========================================================================================================
+S3 — THE RECORD POPULATION ACCOUNTING AT z = 0.3 (population.py UNCHANGED; charge-weighted)
+========================================================================================================
+  population.py stdout (its own (F,S) table, reproduced as K4):
+    canonical 0.0 [(9.0, 0.8232), (9.5, 0.761), (10.0, 0.6928), (10.223445774193328, 0.6568), (10.5, 0.6092), (11, 0.5116), (11.3, 0.4515), (11.6, 0.3811), (12.0, 0.2815)]
+    canonical 0.3 [(9.0, 0.7381), (9.5, 0.672), (10.0, 0.5997), (10.223445774193328, 0.5618), (10.5, 0.512), (11, 0.4115), (11.3, 0.3513), (11.6, 0.2829), (12.0, 0.1911)]
+    alt 0.0 [(9.0, 0.8232), (9.5, 0.761), (10.0, 0.6928), (10.223445774193328, 0.6568), (10.5, 0.6092), (11, 0.5116), (11.3, 0.4515), (11.6, 0.3811), (12.0, 0.2815)]
+    alt 0.3 [(9.0, 0.7381), (9.5, 0.672), (10.0, 0.5997), (10.223445774193328, 0.5618), (10.5, 0.512), (11, 0.4115), (11.3, 0.3513), (11.6, 0.2829), (12.0, 0.1911)]
+  sum(w) over the mass grid = 0.964098958659384 (the mass function covers 96.41% of RHO at z = 0.3)
+  F (min-region cut log M_b = 10.223445774) = 0.5617840865190561   <-- the record F = 0.56178
+  F (cut log M_b = 10.0)            = 0.5997175348488395   <-- the record F in Supply.lean = 0.59972
+  S (four W1 intervals 10.0-11.3)   = 0.2483780872238889   <-- the record S = 0.24838
+    bin 1 [10.000000000000, 10.477117573798) charge fraction 0.0830555995026315
+    bin 2 [10.477117573798, 10.846733971314) charge fraction 0.0736864319094973
+    bin 3 [10.846733971314, 11.061698003253) charge fraction 0.0421461537642709
+    bin 4 [11.061698003253, 11.300000000000) charge fraction 0.0494899020474892
+  outside the four intervals 1 - S = 0.7516219127761110; w(>=11.3) = 0.3513394476249504; w(>=11.6) = 0.2828830814005905; w(>=12) = 0.1911165583266621
+  FDP1 f = 1 crossings: 2.532015e+12 / 4.463868e+12 M_sun (log10 12.403466 / 12.649711); charge-poor fraction above them: 0.1075000808469793 / 0.0687476375919018
+  FDP1 f range 0.422687-2.309653 / 0.465424-2.539528; its E split: f>1 contributes +0.247389 / +0.322118, f<1 -0.029889 / -0.017374
+
+========================================================================================================
+S4 — THE DEMAND OF THE FROZEN TABLE, AND THE TWO CEILINGS AT z = 0.3
+========================================================================================================
+  the table (rows 1.0, 1.0, 1.0, 0.8) applied to its own four intervals:
+    d_tab = sum_i row_i S_i = 0.2384801068143911  (of the total cosmic cold charge)
+    d_uniform = 1.0 x S = 0.2483780872238889  (if every body received 1.0 X M_b, the K3 debit)
+  ceilings:
+    universal (m applied to every region above the min mass; LENSING section 3 / G11A C2):
+      A/F = 0.4382159134809439 / 0.5617840865190561 = 0.7800433013263706   <-- the frozen 0.78004
+      m = 0.90 demand 0.90 F = 0.505605678 vs A = 0.438215913 -> 1.153782x over; max fraction A/(0.90F) = 0.866715
+    selected (the table applied to its own four intervals; Supply.lean S m <= 1 - F):
+      (1 - F_cut10)/S = 0.4002824651511605 / 0.2483780872238889 = 1.6115852635194199
+    all-outside (every non-recipient region may donate):
+      (1 - S)/S = 3.0261200622686020
+    the LENSING A over the four-bin charge: A/S = 1.7643098808709903 (A is not disjoint: it contains [10, 10.223445774))
+  required addition on the fixed shape (variants.json chi2 polynomials, line 73.68263852):
+    [canonical] m_min = 0.836799450601  (record 0.836789 / 0.787286)
+    [alt      ] m_min = 0.787294074757  (record 0.836789 / 0.787286)
+  demand at m_min: 0.207842647 (can) / 0.195546596 (alt) of the cosmic charge
+
+========================================================================================================
+S5 — THE RECORD SUPPLY THEOREM (Supply.lean) EVALUATED AT z = 0.3
+========================================================================================================
+  global supply   S m = 0.2483780872 <= 1 - F = 0.4002824652 : OK
+  summed volume   F + 41.875 S = 11.0005499373 < 11.81 : OK  (coverage 0.931461 = 93.146%)
+  local shell     m (11.81 - F) = 11.2102824652 < (1 - F) 41.875 = 16.7618282282 : OK  (peak local depletion 0.668798)
+
+========================================================================================================
+S6 — THE FROZEN CANDIDATE TABLE (outside the W1 four intervals; stock, depletion, ledger, density)
+========================================================================================================
+  frozen d_max = min(1, record local 0.668798314) = 0.668798314
+  D0 the record debit shell 1-3.5 x_ta: M3(3.5x) = 59.4861236732721181, M3(1.0x) = 59.4861236732721181, stock = 0.0000000000000000 M_b
+     (x_ta = 112.124741687 r_M, x_set = 8.326408700 r_M; both edges sit in the constant branch beyond x_ta)
+  spatial (uniform-field model): shell multiplicity = 0.880680136; per-shell withdrawal / outside charge = 0.050352130;
+    total withdrawal / fair local charge = 0.017750174; / outside local charge = 0.044344121; record local clause = 0.668798314
+    summed-volume coverage = 0.931460621 = 93.146% (record 93.1%)
+
+  id   population                                        stock      d_req      final   lens M_b  meas   C1-C5      C6
+  D0   record debit shell 1.0-3.5 x_ta             0.000000000        inf       -inf     0.0000  none   nnnnY       Y
+        RGK1 M3; constant beyond x_ta
+  D1   low-mass field log10 M_b < 10.0             0.400282465   0.595780   0.404220    95.8670  none   YYYYY       Y
+        mass function, outside the four bins
+  D2   massive regions log10 M_b >= 11.3           0.351339448   0.678774   0.321226    84.1452  none   YnnYY       Y
+        mass function; charge-poor above the f=1 crossing
+  D3   union outside the four W1 bins              0.751621913   0.317287   0.682713   180.0122  none   YYYYY       Y
+        mass function 1 - S
+  D4   FDP1 outside field A = 1 - F                0.438215913   0.544207   0.455793   104.9520  none   YYYYY       Y
+        FDP1 accounting; NOT disjoint: it contains [10, 10.223445774)
+  D5   any other committed population              0.000000000        inf       -inf     0.0000  none   nnnnY       Y
+        none found in the record (SOURCES.md)
+  lens M_b = the candidate stock per lens carrying the K3 debit X M_b: Q_don x X / S (M_b units, canonical footing).
+  d_req = d_tab / Q_don (the table demand); for the uniform K3 debit 1.0 x S the value is d_uniform/Q_don = 0.620507039 (D1).
+
+========================================================================================================
+S7 — THE INVARIANT (the shear-independent recipient population demand at z = 0.3)
+========================================================================================================
+  For any donor outside a recipient population R with cold-charge fraction F_R, stock Q <= 1 - F_R
+  and depletion d in (0, 1] (nonnegative final density), a per-recipient addition m requires
+
+        m F_R  <=  d Q  <=  1 - F_R      ==>      m <= (1 - F_R)/F_R .
+
+  The demand m F_R at z = 0.3 is fixed by the population accounting alone; no donor inventory
+  changes it, and d <= 1 is the nonnegativity bound. The ceiling is therefore an identity:
+    universal recipients  F_R = F = 0.5617840865190561 -> m <= 0.7800433013263706  (proved; cannot be lifted by any donor)
+    W1 four-bin recipients F_R = S = 0.2483780872238889 -> m <= (1 - F_cut10)/S = 1.6115852635194199 (record Supply.lean)
+    all non-recipient charge  F_R = S -> m <= (1 - S)/S = 3.0261200622686020
+  The W1 table exists only on 10 <= log10 M_b < 11.3 (compensated.json): the NEW reading applies
+  (selected). The 0.78004 ceiling is proved and is NOT the W1 table's ceiling: it is the ceiling
+  of the universal reading, which the table does not perform. The record's own Supply.lean uses S,
+  not F, for the global supply clause and passes at m = 1 (0.248378 <= 0.400282).
+  At the frozen K3 debit (X M_b per lens, row 1-3 amount) the demand is 1.0 x S = 0.248378087.
+
+========================================================================================================
+S8 — THE FDP1 CONTEXT: is the same-size demand already payable at z = 0.3 in the record model?
+========================================================================================================
+  [canonical] E = 0.2339595249552850 vs d_tab = 0.2384801068143911 -> d_tab/E = 1.019322068; D(z=0.3) = E/A = 0.533890983 < 1 -> payable; d_tab/A = 0.544206861
+             FDP1 at z = 0: D = 1.402598351 > 1 -> INFEASIBLE AT z = [0.0]
+  [alt      ] E = 0.3133378835299614 vs d_tab = 0.2384801068143911 -> d_tab/E = 0.761095671; D(z=0.3) = E/A = 0.715030819 < 1 -> payable; d_tab/A = 0.544206861
+             FDP1 at z = 0: D = 1.733031180 > 1 -> INFEASIBLE AT z = [0.0]
+  D = E/A is a DEMAND ratio (how much of A Model U's own excess would use), not a measured
+  depletion of any population; it is recorded here as context only and is not eligible for C2.
+
+========================================================================================================
+S9 — THE WORD (mechanical: section 5 of FROZEN_CRITERIA.md)
+========================================================================================================
+  candidates with a committed MEASURED depletion passing C1-C6: NONE
+  applicable ceiling (selected) = 1.6115852635194199 vs m_min = 0.836799450601 / 0.787294074757 -> ABOVE m_min (no supply ceiling)
+  conditional donors (pass C1-C5 with a bound, no measurement): D1, D3, D4
+
+  WORD: OPEN
+  exact missing datum: a committed MEASURED depletion for a disjoint donor population outside
+  the W1 four intervals, at or above the thresholds d >= 0.595780 (D1), 0.678774 (D2), 0.317287 (D3)
+  at the frozen demand d_tab = 0.238480107 (or 0.248378 for the uniform K3 debit 1.0 x S), plus the
+  transport (signed flux) that moves the charge into each lens. The record holds no such measurement.
+
+QW5_DONOR inventory done (0.6 s).
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

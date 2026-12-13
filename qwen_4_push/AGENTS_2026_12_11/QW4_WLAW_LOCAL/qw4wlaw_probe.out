@@ -1,0 +1,51 @@
+# QW4W_WLAW_LOCAL probe. Carl's decision (2026-12-11). Information only; adopts nothing;
+# changes no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+# All numbers are PROBE values, not record numbers. Formulas: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0)))
+# Hypothesis set of every line: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0
+
+P0    record definition read: def Wlaw (a0 K s : ℝ) : ℝ := a0 ^ 2 / K * (-(s / a0) - Real.log (1 - s / a0))
+  PASS P0 the probe's W is the record's Wlaw form (log of 1 - s/a0, minus s/a0)
+
+P1    Wlaw 0 =                                   -0.0                   [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+  PASS P1 Wlaw_zero (SRA1.Legendre Wlaw_zero) reproduces numerically
+P2    central differences of Wlaw at 0 (h -> 0); W(s) ~ s^2/2 near 0 so the quotient is O(h^2):
+P2    h = 1e-02   (W(h)-W(-h))/(2h) =            3.333533347710943e-05  [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+  PASS P2 h = 1e-02: |quotient| <= h (lg_W0: W'(0) = 0, second order)
+P2    h = 1e-04   (W(h)-W(-h))/(2h) =            3.3332231831433023e-09 [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+  PASS P2 h = 1e-04: |quotient| <= h (lg_W0: W'(0) = 0, second order)
+P2    h = 1e-06   (W(h)-W(-h))/(2h) =            -2.6422028119295424e-11 [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+  PASS P2 h = 1e-06: |quotient| <= h (lg_W0: W'(0) = 0, second order)
+P2    h = 1e-08   (W(h)-W(-h))/(2h) =            -5.263557860008666e-10 [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+  PASS P2 h = 1e-08: |quotient| <= h (lg_W0: W'(0) = 0, second order)
+
+P3    W overlaps the boundary: s = a0 (1 - delta), delta -> 0:
+P3    delta = 1e-02   Wlaw s =                   3.615170e+00           [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+P3    delta = 1e-04   Wlaw s =                   8.210440e+00           [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+P3    delta = 1e-08   Wlaw s =                   1.742068e+01           [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+P3    delta = 1e-12   Wlaw s =                   2.663104e+01           [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+  PASS P3 |Wlaw| grows without bound as s -> a0: no global continuity hypothesis can hold
+
+P4    max |Wbar(s) - W(s)| on Icc(-a0/2, a0/2), 2001 grid points = 0.000e+00              [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+  PASS P4 Wbar_eq_of_mem (clamp_eq_self): exact agreement on the interval
+
+P5    window e = r/(|K| sqrt(Bc)+1), Bc = 3.0, r = 1.0: e = 0.366025               [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+P5    max |K * sqrt(eps^2 cL)| over |eps| < e, worst cL = Bc = 0.633975               [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+  PASS P5 confinement: |K Pn| < r on the window (confine_Jq / confine_Jp)
+
+P6    kink absorption: (Wlaw(kk |eps|) - Wlaw 0)/eps, kk = 1.7; small_W gives |q| <= kk^2 |eps|:
+P6    eps = 1e-02   quotient =                   1.461588e-02           [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+  PASS P6 eps = 1e-02: |quotient| <= kk^2 |eps| (wlaw_kink_absorbed)
+P6    eps = 1e-03   quotient =                   1.446640e-03           [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+  PASS P6 eps = 1e-03: |quotient| <= kk^2 |eps| (wlaw_kink_absorbed)
+P6    eps = 1e-04   quotient =                   1.445164e-04           [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+  PASS P6 eps = 1e-04: |quotient| <= kk^2 |eps| (wlaw_kink_absorbed)
+P6    eps = 1e-06   quotient =                   1.444995e-06           [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+  PASS P6 eps = 1e-06: |quotient| <= kk^2 |eps| (wlaw_kink_absorbed)
+
+P7    sup_{0<|s|<=dW} |W s / s|, dW = 1e-2 =     5.033585e-03           [src: SRA1_Defs.lean:78 (Wlaw a0 K s = a0^2/K (-(s/a0) - log (1 - s/a0))) ; hyp: a0 = K = 1 (symbols, dimensionless); W = Wlaw; P = 0 at eps = 0]
+  PASS P7 small_W: |W s| <= |s| on the window
+
+PROBE SUMMARY: all checks PASS
+Every number above is a probe value, not a record number; nothing here enters a gate word.
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

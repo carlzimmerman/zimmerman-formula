@@ -1,0 +1,63 @@
+# qw5_slip_numbers.py — QW5_R5_SLIP. Information only; adopts nothing; changes no gate word.
+# input: closure_2026_12_11/MMR1_missing_mass_ratio/mmr1_main.json (MMR1, 6e95a92327), read-only
+# units: c = 1; G = 6.674300e-11 m/kg; K = 4 pi G = 9.331988e-27 m/kg; Msun = 1.988920e+30 kg; pc = 3.085678e+16 m
+# a0 = kappa c sqrt(G rho_Lambda) with kappa = 1/2; Lambda = 8 pi G rho_Lambda/c^2 per footing.
+# footings NEVER pooled: canonical a0 = 9.3603e-11 m/s^2, alt a0 = 1.1312e-10 m/s^2
+# canonical a0/c^2 = 1.041474e-27 /m ; rho_Lambda = 5.842415e-27 kg/m^3 ; Lambda = 1.090427e-52 /m^2
+# alt       a0/c^2 = 1.258630e-27 /m ; rho_Lambda = 8.532802e-27 kg/m^3 ; Lambda = 1.592560e-52 /m^2
+# mu = 198/Mpc = 6.416743e-21 /m (MKV1 benchmark) ; r(G13a OUT) = 2.0 Mpc
+
+## The frozen data lines (A1, never refitted) and the exact slip the record forces
+## S' = (Lambda R^2 - mu^2 R^2 (1/N-1)^2 - 2 a0^2 R^2 rho(u))/(r(1+Q)),  S'_req = 2 G M_req/r^2
+
+### footing canonical   (Lambda = 1.090427e-52 /m^2, a0 = 9.360300e-11 m/s^2)
+anchor                    n M_req[Msun] M_del[Msun]       ratio   ratio_Lam ratio_nonLam           u
+SLACS                    70  1.8798e+11 -8.7031e+05  -5.034e-06   1.663e-07  -5.210e-06   4.104e+01
+X-COP                    12  5.0699e+13 -9.5161e+12  -1.881e-01   1.877e-02  -2.080e-01   1.368e-01
+G13a G-OUT-M3             1  2.2702e+13  5.9607e+11   2.626e-02   1.911e-01  -1.648e-01   2.352e-02
+
+  detail per anchor (medians over the anchor's points):
+  anchor                      phi_b    phi_tot      S_req      S_Lam    S_clock      S_law
+  SLACS                   2.895e-06  5.154e-06  3.696e-26  6.847e-33 -6.641e-32 -9.938e-32
+  X-COP                   3.175e-06  5.341e-06  1.078e-28  2.074e-30 -2.202e-29 -6.011e-35
+  G13a G-OUT-M3           9.681e-07  1.511e-06  1.761e-29  3.365e-30 -2.902e-30 -5.653e-37
+  anchor                     p_need      rho_b p_need/rho_b   phi_need       r[m]
+  SLACS                  -3.513e-20  6.256e-20 -5.755e-01  1.510e-03  1.256e+20
+  X-COP                  -3.710e-25  7.061e-25 -4.938e-01  1.413e-03  3.803e+22
+  G13a G-OUT-M3          -2.977e-26  8.172e-26 -3.643e-01  7.371e-04  6.171e+22
+  anchor                 Phi_need/Phi (Phi/Phi_need)^2 S2_pert/S_req
+  SLACS                      290.39  1.186e-05  8.215e-19
+  X-COP                      270.01  1.372e-05 -1.516e-09
+  G13a G-OUT-M3              487.69  4.204e-06 -3.968e-08
+
+### footing alt   (Lambda = 1.592560e-52 /m^2, a0 = 1.131200e-10 m/s^2)
+anchor                    n M_req[Msun] M_del[Msun]       ratio   ratio_Lam ratio_nonLam           u
+SLACS                    70  1.7298e+11 -8.0993e+05  -4.943e-06   2.608e-07  -5.274e-06   3.278e+01
+X-COP                    12  4.0072e+13 -7.4876e+12  -1.821e-01   3.422e-02  -2.184e-01   1.043e-01
+G13a G-OUT-M3             1  1.7424e+13  3.1963e+12   1.834e-01   3.636e-01  -1.802e-01   1.782e-02
+
+  detail per anchor (medians over the anchor's points):
+  anchor                      phi_b    phi_tot      S_req      S_Lam    S_clock      S_law
+  SLACS                   2.895e-06  4.952e-06  3.355e-26  1.000e-32 -6.081e-32 -9.179e-32
+  X-COP                   3.175e-06  4.922e-06  8.618e-29  3.028e-30 -1.871e-29 -4.023e-35
+  G13a G-OUT-M3           9.674e-07  1.384e-06  1.351e-29  4.914e-30 -2.435e-30 -3.617e-37
+  anchor                     p_need      rho_b p_need/rho_b   phi_need       r[m]
+  SLACS                  -3.272e-20  6.256e-20 -5.263e-01  1.433e-03  1.256e+20
+  X-COP                  -2.953e-25  7.061e-25 -3.930e-01  1.256e-03  3.803e+22
+  G13a G-OUT-M3          -1.916e-26  8.165e-26 -2.347e-01  6.458e-04  6.171e+22
+  anchor                 Phi_need/Phi (Phi/Phi_need)^2 S2_pert/S_req
+  SLACS                      289.36  1.194e-05  1.930e-18
+  X-COP                      259.46  1.486e-05 -4.047e-09
+  G13a G-OUT-M3              466.46  4.596e-06 -1.103e-07
+
+## Planted numeric control (the frozen control of FROZEN_CRITERIA.md section 4)
+  X-COP A1644: S_req = 6.421048e-29 /m ; a slip equal to S_req gives ratio 1.0 (PASS readable) ;
+  a zero slip gives ratio 0.0 (FAIL readable).
+
+## Verdict inputs (the frozen decision rule of FROZEN_CRITERIA.md section 3)
+  canonical: ratio_total in [-1.881e-01, 2.626e-02] ; ratio_nonLam in [-2.080e-01, -5.210e-06]
+  alt      : ratio_total in [-1.821e-01, 1.834e-01] ; ratio_nonLam in [-2.184e-01, -5.274e-06]
+  (b2, magnitude) ratio_total <= 1e-2 at all three anchors, both footings: False
+  (b3, sign) ratio_nonLam < 0 at all three anchors, both footings: True
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

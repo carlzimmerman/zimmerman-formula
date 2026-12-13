@@ -1,0 +1,68 @@
+====================================================================================================
+QW5_CARRIER_DYN  W5 machinery control (rebuilt response vs the committed record)
+====================================================================================================
+   base c|canonical  chi2 199.11175883 vs committed 199.11175883 (rel 5.28e-15) ; max dz 5.11e-14 PASS
+   base c|alt        chi2 195.82665415 vs committed 195.82665415 (rel 4.06e-15) ; max dz 5.04e-14 PASS
+   base m|canonical  chi2 200.15554473 vs committed 200.15554473 (rel 3.98e-15) ; max dz 5.53e-14 PASS
+   base m|alt        chi2 198.73905389 vs committed 198.73905389 (rel 3.43e-15) ; max dz 6.13e-14 PASS
+   base p|canonical  chi2 202.32119417 vs committed 202.32119417 (rel 5.48e-15) ; max dz 5.68e-14 PASS
+   base p|alt        chi2 196.49080000 vs committed 196.49080000 (rel 4.77e-15) ; max dz 5.64e-14 PASS
+
+committed shells.json table (uniform, per mass bin) at m = 0.9 and 1.0:
+   c|canonical  m=0.9 chi2 72.04168250 vs committed 72.04168250 (rel 0.00e+00) PASS
+   c|canonical  m=1.0 chi2 71.69247695 vs committed 71.69247695 (rel 1.59e-15) PASS
+   c|alt        m=0.9 chi2 70.16885807 vs committed 70.16885807 (rel 1.82e-15) PASS
+   c|alt        m=1.0 chi2 69.98105227 vs committed 69.98105227 (rel 4.06e-16) PASS
+   m|canonical  m=0.9 chi2 73.96931906 vs committed 73.96931906 (rel 1.92e-16) PASS
+   m|canonical  m=1.0 chi2 73.71831914 vs committed 73.71831914 (rel 2.12e-15) PASS
+   m|alt        m=0.9 chi2 73.72775556 vs committed 73.72775556 (rel 1.93e-16) PASS
+   m|alt        m=1.0 chi2 73.61178284 vs committed 73.61178284 (rel 1.16e-15) PASS
+   p|canonical  m=0.9 chi2 74.18471259 vs committed 74.18471259 (rel 2.49e-15) PASS
+   p|canonical  m=1.0 chi2 73.71701756 vs committed 73.71701756 (rel 3.86e-16) PASS
+   p|alt        m=0.9 chi2 70.09591155 vs committed 70.09591155 (rel 1.01e-15) PASS
+   p|alt        m=1.0 chi2 69.82620660 vs committed 69.82620660 (rel 1.22e-15) PASS
+W5 control :: PASS
+
+====================================================================================================
+QW5_CARRIER_DYN  W5 P1 the benchmark (mu = 198/Mpc) held family - central-mass ray
+====================================================================================================
+At the benchmark stiffness no member reaches 0.12 x_ta (W3: it dies at u* = 4.4936/eta), so every
+member projects to a central mass. The family's projection is the ray base + s*sum_b cols[b][:,0].
+   c|canonical  ray: best s=1.142655e-01 chi2_min=170.516333 ; CONE (NNLS over all 189 per-body amplitudes): chi2_min=62.672605 p=7.579e-02 max|z|=2.7199 (active 25) -> FAIL
+   c|alt        ray: best s=1.142655e-01 chi2_min=169.444056 ; CONE (NNLS over all 189 per-body amplitudes): chi2_min=62.430621 p=7.879e-02 max|z|=2.6985 (active 24) -> FAIL
+   m|canonical  ray: best s=1.142655e-01 chi2_min=173.350853 ; CONE (NNLS over all 189 per-body amplitudes): chi2_min=65.253915 p=4.929e-02 max|z|=2.7054 (active 23) -> FAIL
+   m|alt        ray: best s=1.142655e-01 chi2_min=173.755771 ; CONE (NNLS over all 189 per-body amplitudes): chi2_min=66.262454 p=4.134e-02 max|z|=2.6864 (active 24) -> FAIL
+   p|canonical  ray: best s=1.248893e-01 chi2_min=171.497729 ; CONE (NNLS over all 189 per-body amplitudes): chi2_min=64.002835 p=6.094e-02 max|z|=2.7187 (active 25) -> FAIL
+   p|alt        ray: best s=1.142655e-01 chi2_min=168.502224 ; CONE (NNLS over all 189 per-body amplitudes): chi2_min=62.109731 p=8.292e-02 max|z|=2.7064 (active 25) -> FAIL
+
+   reference base chi2 (no carrier):
+      c|canonical  199.111759
+      c|alt        195.826654
+      m|canonical  200.155545
+      m|alt        198.739054
+      p|canonical  202.321194
+      p|alt        196.490800
+
+====================================================================================================
+QW5_CARRIER_DYN  W5 P2 the record-amplitude matched-donor member (descriptive mu from W3c)
+====================================================================================================
+   mu = 0.040702/Mpc ; node shell increments/X = [ 1.973875e-05  5.051337e-05  1.063509e-04  2.651668e-04  4.498644e-04  6.050518e-04  1.142547e-03  1.733904e-03  1.804181e-03 -9.671065e-04 -5.216941e-03]
+   sum of increments = -6.728e-06 (matched donors: zero)
+   c|canonical  chi2=198.826598 p=2.929e-20 max|z|=7.4690 -> FAIL
+   c|alt        chi2=195.541556 p=1.037e-19 max|z|=7.3560 -> FAIL
+   m|canonical  chi2=199.870348 p=1.957e-20 max|z|=7.3725 -> FAIL
+   m|alt        chi2=198.453919 p=3.382e-20 max|z|=7.2779 -> FAIL
+   p|canonical  chi2=202.036060 p=8.467e-21 max|z|=7.5759 -> FAIL
+   p|alt        chi2=196.205736 p=8.035e-20 max|z|=7.4398 -> FAIL
+
+   same profile WITHOUT the debit (diagnostic; the record's own negative control notes that omitting
+   the debit also clears its score line):
+   c|canonical  chi2=198.836343 max|z|=7.4689 -> FAIL
+   c|alt        chi2=195.551311 max|z|=7.3559 -> FAIL
+   m|canonical  chi2=199.880062 max|z|=7.3724 -> FAIL
+   m|alt        chi2=198.463650 max|z|=7.2778 -> FAIL
+   p|canonical  chi2=202.045868 max|z|=7.5758 -> FAIL
+   p|alt        chi2=196.215540 max|z|=7.4397 -> FAIL
+
+run 0.3 s
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

@@ -1,0 +1,169 @@
+===== a4_main.log
+==============================================================================
+QW4_A4_HUD_JOIN  G10c FRD1/HCR1 sky join
+==============================================================================
+
+-- pinned inputs (sha256 checked at start; mismatch stops the run) --
+  OK   6bc28f77ac26598d  closure_2026_11_19/FRD1_frida_udg_sealed_prediction/prediction_table.csv
+  OK   9ca24e1f453c1de8  closure_2026_11_19/FRD1_frida_udg_sealed_prediction/PREDICTION.md
+  OK   a5a1926664b5330d  closure_2026_11_19/FRD1_frida_udg_sealed_prediction/inputs/leisman2017_table1_mrt.txt
+  OK   afde37c4cfa2863e  closure_2026_11_19/FRD1_frida_udg_sealed_prediction/inputs/janowiecki2019_tableA_rows.tex
+  OK   7bcd6853fd230221  closure_2026_11_19/HIW1_udg_hi_width_red_team/hiw1_table.csv
+  OK   21ecdaebf28a2435  closure_2026_12_08/HCR1_hud_joint_corner/hcr1_table.csv
+  OK   c48dd9b848c43a31  closure_2026_12_08/HCR1_hud_joint_corner/HCR1_CRITERIA.md
+  OK   b97c2f7a8e81351d  closure_2026_12_08/HCR1_hud_joint_corner/RESULT.md
+  OK   b07be422ab7df813  real_research/data/alfalfa_huds_leisman2017.tsv
+  OK   d6e8009349d3b686  closure_2026_12_09/RAW10_g10c_raw_hi/raw10_table.csv
+
+-- samples (identifiers and positions only) --
+  FRD1 sealed graded objects        : 8  [121790, 189096, 198477, 226721, 238961, 238984, 242019, 258576]
+  Leisman+2017 parent rows          : 115  (closure_2026_11_19/FRD1_frida_udg_sealed_prediction/inputs/leisman2017_table1_mrt.txt)
+  Janowiecki+2019 Table A rows      : 2  [198477, 219199]
+  Leisman VizieR Table 1 rows       : 115  (real_research/data/alfalfa_huds_leisman2017.tsv)
+  HCR1 105 rows                     : 105  (closure_2026_12_08/HCR1_hud_joint_corner/hcr1_table.csv)
+  HIW1 chain rows                   : 105 HUD + 9 FRIDA  (closure_2026_11_19/HIW1_udg_hi_width_red_team/hiw1_table.csv)
+  RAW10 rows                        : 91 AGC-hud + 0 AGC-sparc + 14 non-AGC (SPARC)  (closure_2026_12_09/RAW10_g10c_raw_hi/raw10_table.csv)
+  FRD1 all twelve objects           : 12  [103435, 114905, 121790, 189096, 198477, 198540, 219199, 226721, 238961, 238984, 242019, 258576]
+  set sizes test T1 (frozen: 115/105/9): |L|=115 |H|=105 |F|=9  PASS
+
+-- K2 row resolution: every object carries a position --
+  FRD1 without position: 0 []
+  HCR1 rows without a parent position: 0 []
+  K2 PASS (threshold: 8/8 FRD1 and 105/105 HUDs carry a position)
+  HUD sky range: RA 4.443 to 359.625 deg, Dec 0.878 to 31.996 deg (105 rows)
+
+-- Q1 the frozen join: FRD1(8) x HCR1(105), theta = 10.000 arcsec --
+  N pairs = 0 ; N distinct FRD1 objects matched = 0
+  sensitivity N(theta): 1"=0  3"=0  10"=0  30"=0  60"=0  210"=0
+  K6 radius monotonicity PASS (threshold: N non-decreasing over the grid)
+
+-- S3 closest approach of each sealed object to the 105 (arcsec; deg in brackets) --
+  AGC 121790  nearest HUD AGC 123953      6227.590 arcsec  (   1.7299 deg)
+  AGC 189096  nearest HUD AGC 182467     33456.479 arcsec  (   9.2935 deg)
+  AGC 198477  nearest HUD AGC 198452     14248.609 arcsec  (   3.9579 deg)
+  AGC 226721  nearest HUD AGC 227878     29124.736 arcsec  (   8.0902 deg)
+  AGC 238961  nearest HUD AGC 238764     21328.753 arcsec  (   5.9247 deg)
+  AGC 238984  nearest HUD AGC 232008     16912.223 arcsec  (   4.6978 deg)
+  AGC 242019  nearest HUD AGC 249428      3096.024 arcsec  (   0.8600 deg)
+  AGC 258576  nearest HUD AGC 258600     11817.339 arcsec  (   3.2826 deg)
+  internal HUD-HUD nearest neighbour: min 1207.482 arcsec, 5th pct 3114.411, median 12730.395
+
+-- S2 expected random-match count at 10.000 arcsec --
+  density 1 (primary, conservative: kNN k=10 at each FRD1 position)
+    AGC         d_k [deg] rho_i [deg^-2]            E_i
+    121790        30.4065       0.003099      7.511e-08
+    189096        23.8718       0.005027      1.219e-07
+    198477        22.5474       0.005635      1.366e-07
+    226721        13.5985       0.015492      3.755e-07
+    238961        14.0186       0.014577      3.534e-07
+    238984        13.2683       0.016273      3.945e-07
+    242019        13.3288       0.016125      3.909e-07
+    258576        23.1046       0.005367      1.301e-07
+    E_1 = 1.977922e-06  (Poisson P(0) = exp(-E_1) = 0.999998022)
+    k= 5 sensitivity: E = 2.224910e-06
+    k=20 sensitivity: E = 1.723127e-06
+  density 2 (global bounding box): A = 10471.03 deg^2, rho = 0.010028 deg^-2, E_2 = 1.944620e-06  P(0)=0.999998055
+  free unit (Density 2): rho * cap = 1.852019e-08
+
+-- S4 internal duplicate scan at 10.000 arcsec (reported, no word) --
+  HUD-HUD pairs inside the 105 : 0 []
+  HUD-HUD pairs inside Leisman 115: 0 []
+
+-- P-arm: where each sealed object lives on disk, and position identity --
+  AGC 121790  parent leisman_mrt   position identity: 0.000 arcsec
+  AGC 189096  parent leisman_mrt   position identity: 0.000 arcsec
+  AGC 198477  parent janowiecki_A  position identity: 0.000 arcsec (only source)
+  AGC 226721  parent leisman_mrt   position identity: 0.000 arcsec
+  AGC 238961  parent leisman_mrt   position identity: 0.000 arcsec
+  AGC 238984  parent leisman_mrt   position identity: 0.000 arcsec
+  AGC 242019  parent leisman_mrt   position identity: 0.000 arcsec
+  AGC 258576  parent leisman_mrt   position identity: 0.000 arcsec
+
+-- structural tests T2-T5 (frozen) --
+  T2 H&F empty: |H^F| = 0  PASS
+  T3 H&D empty: |H^D_all| = 0  PASS (D_all = the twelve FRD1 in L)
+  T4 L\(H u F) = [114905]  PASS
+  T5 D = F u {114905}: |D|=7, D-F=[], F-D=[103435, 198540]  FAIL
+  T5 FAILS AS FROZEN: D was frozen as the eight GRADED objects, while F is the nine HIW1
+  FRIDA rows, which include two ungraded FRD1 objects (AGC 103435, i=30; AGC 198540, i=27).
+  T5' (DEPARTURE D1, same statement on the twelve): D_all = F u {114905}: |D_all|=10,
+     D_all-F=[114905], F-D_all=[]  PASS
+
+-- frozen hash rule (executed before any velocity path) --
+  canonical sealed set string : FRD1SET:AGC121790,AGC189096,AGC198477,AGC226721,AGC238961,AGC238984,AGC242019,AGC258576
+  sha256(FRD1SET)             : f56e02b827c6dcd06bed96c8fd1afd6092270d14b7582333a7cb1e29f080d049  (prefix f56e02b827c6dcd0)
+  FRD1:AGC121790 -> dbdba689e07519bb
+  FRD1:AGC189096 -> dded74dce64f0118
+  FRD1:AGC198477 -> d114102af89fb686
+  FRD1:AGC226721 -> dd11649a572b6381
+  FRD1:AGC238961 -> 7430dd9361a1d159
+  FRD1:AGC238984 -> 6fefdc0758d760b6
+  FRD1:AGC242019 -> daa32868facc856e
+  FRD1:AGC258576 -> cdb352f888674a8f
+  pair hashes                 : NONE
+  sha256(empty string)        : e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  (must equal the frozen constant: PASS)
+  K3 hash determinism PASS (threshold: hashlib == shasum, empty hash == frozen constant)
+
+-- S5 what the join could decide, even if it were full (arithmetic only) --
+  per-row scale 0.27 dex (HIW1 S_INC_HUD, hiw1.py line 27); sigma_median = 1.25*0.27/sqrt(N)
+    N=  8: sigma_median = 0.119 dex -> 2 sigma resolves 0.239 dex (line 0.10)
+    N= 20: sigma_median = 0.075 dex -> 2 sigma resolves 0.151 dex (line 0.10)
+    N= 46: sigma_median = 0.050 dex -> 2 sigma resolves 0.100 dex (line 0.10)
+    N=105: sigma_median = 0.033 dex -> 2 sigma resolves 0.066 dex (line 0.10)
+  the eight-object join has N_max = 8 < N_min = 46: NO OUTCOME of this join can score G10c
+
+-- K1 matcher identity (FRD1 x FRD1 self-join) --
+  pairs 8, max separation 0.000000 arcsec  PASS (threshold: 8 pairs, all 0.000)
+
+-- K4 expectation formula vs Monte Carlo --
+  frozen form: 50,000 draws at 10 arcsec -> 0 hits; expected 0.0972 hits; VACUOUS
+  (not a pass, not a failure: a 0.1-hit test cannot discriminate. DEPARTURE D2.)
+  K4' (powered, 600 arcsec, 1000000 draws in the theta-padded box, A_pad 10590.31 deg^2):
+      hits 821, rate 8.2100e-04 per draw, analytic 8.6522e-04 per draw, ratio 0.9489 +- 0.0331 (4 sigma 0.1325)  PASS
+      implied total E at 10 arcsec (same rate, exact theta^2 scaling): 1.824e-06 vs S2 box 1.945e-06
+
+-- K5 column allow-list PASS (threshold: every read field in {AGC,DEJ2000,RAJ2000,agc,dec,dec_sex,footing,galaxy,graded,kind,name,ra,ra_sex,set,src}) --
+
+-- phase gate (frozen section 7) --
+  velocity columns read: NONE (N = 0: the E1 path is not entered)
+  K7 phase order PASS (threshold: phase 1 completes and records before any velocity read)
+
+-- word (frozen section 8) --
+  JOIN EMPTY
+  statistics: N=0, E_1=1.98e-06 (kNN k=10), E_2=1.94e-06 (box), P(0)=0.999998, theta=10.000 arcsec
+
+  (raw10 cross-check: 0 of 8 sealed objects in RAW10's hud rows; 0 in HCR1)
+
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+
+QW4_A4_HUD_JOIN run complete: ALL CONTROLS PASS
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+
+===== a4_mut.log
+==============================================================================
+QW4_A4_HUD_JOIN  MUTATE (twins M1-M4; each must be caught)
+==============================================================================
+
+baseline (real catalogues, theta=10.000): N = 0
+
+M1 planted true pair (+3.000 arcsec Dec, fresh AGC 999001)
+  pairs found 1 ; synthetic pair [(121790, 999001, 2.9999999999999356)]
+  M1 CAUGHT (threshold: exactly one synthetic pair at 3.000 arcsec)
+
+M2 planted off-sky decoy (+30.000 arcsec Dec, fresh AGC 999002)
+  at theta=10": 0 pairs total, decoy pairs 0
+  at theta=60": decoy pairs 1 [(189096, 999002, 29.999999999999968)]
+  M2 CAUGHT (threshold: zero pairs at 10 arcsec, one pair at 60 arcsec)
+
+M3 planted duplicate entry (0.000 arcsec, fresh AGC 999003)
+  synthetic pair [(198477, 999003, 0.0)]
+  M3 CAUGHT (threshold: one synthetic pair at 0.000 arcsec)
+
+M4 zero-radius control (not a content twin; DEPARTURE D5)
+  real catalogues at theta=0: 0 pairs ; with M3 injected at theta=0: 1 synthetic pairs
+  M4 CONTROL READS AS FROZEN-MODULO-D5 (frozen sentence: 'must lose M3's exact-duplicate pair' -- ill-posed, s=0.0 <= 0;
+     operative reading: 0 pairs on the real catalogues, radius inclusive at equality)
+
+MUTATE record: ALL THREE CONTENT TWINS CAUGHT (M1-M3); M4 control reads as D5
+baseline after mutation is unchanged: N(real) = 0
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

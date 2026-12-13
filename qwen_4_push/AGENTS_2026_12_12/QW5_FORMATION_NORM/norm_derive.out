@@ -1,0 +1,94 @@
+[held] C2a exact identities: PASS
+    measured: {'p_over_1mp_eq_T_over_x2': '0', 'C_eq_Q_minus_x2p': '0', 'one_minus_p_eq_x2_over_T_plus_x2': '0'}
+    threshold: every residual exactly 0
+    reading: The held-branch family p = T/(T+x^2), C = T^2/(T+x^2)-1 satisfies p/(1-p) = T/x^2 and C = (T-1) - x^2 p identically; 1-p = x^2/(T+x^2) > 0.
+[held] C2b monotone factorisation: PASS
+    measured: residual=0; factor=-(a - b)*(a*b + a*x**2 + b*x**2)/((a + x**2)*(b + x**2))
+    threshold: residual exactly 0; factor positive for b > a >= 0, x != 0
+    reading: C(T) is strictly increasing in the amount T: distinct amounts give distinct held profiles; stationarity does not select T.
+[held] C2c witnesses non-vacuous: PASS
+    measured: {'canonical': {'T': 120.0, 'x': 112.124742, 'p': 0.009454806121179906, 'C': 0.1345767345415887, 'one_minus_p': 0.9905451938788201, 'p_over_1mp': 0.009545052744293639, 'T_over_x2': 0.009545052744293639}, 'alt': {'T': 120.0, 'x': 123.272717, 'p': 0.00783486059186639, 'C': -0.059816728976033295, 'one_minus_p': 0.9921651394081336, 'p_over_1mp': 0.007896730373474117, 'T_over_x2': 0.007896730373474116}, 'share_T_6.41_x_112.124742': {'T': 6.41, 'x': 112.124742, 'p': 0.0005096050710187246, 'C': -0.99673343149477, 'one_minus_p': 0.9994903949289813, 'p_over_1mp': 0.0005098649007576852, 'T_over_x2': 0.0005098649007576852}}
+    threshold: 0 <= p < 1 at every witness; p/(1-p) = T/x^2 at every witness
+    reading: The identities are satisfied at the benchmark radii and at T = 6.41 (the share plus the baryon).
+[transport] C3a exact Lagrangian continuity: PASS
+    measured: {'lagrangian_continuity': '0', 'comoving_mass_per_label': '0'}
+    threshold: every residual exactly 0
+    reading: For rho = c/(4 pi X^2 X_lambda), d rho/d tau + rho (2 X_tau/X + X_{tau lambda}/X_lambda) = 0 identically and rho * 4 pi X^2 X_lambda is tau-independent: the label density is transported, with no source.
+[transport] C3b finite ledger witness: PASS
+    measured: worst residual 1.776e-14 over 3 seeds; n = 240; rows [{'seed': 20261212, 'enclosed_change': -2.5918078638316047, 'net_crossed': -2.5918078638316118, 'residual': 7.105427357601002e-15, 'total_charge_drift': 0.0}, {'seed': 20261213, 'enclosed_change': -4.999584786326757, 'net_crossed': -4.999584786326757, 'residual': 0.0, 'total_charge_drift': 0.0}, {'seed': 20261214, 'enclosed_change': 4.51850975250381, 'net_crossed': 4.518509752503828, 'residual': -1.7763568394002505e-14, 'total_charge_drift': 0.0}]
+    threshold: worst |residual| <= 1e-12
+    reading: The enclosed-charge change equals the net charge crossed the surface in every draw: no charge is created by the flow.
+[published] C4a CONT ledger reproduced: PASS
+    measured: {'R1': {'footing': 'canonical', 'lam_max': 100.0, 'dQ_net': -100.0, 'residual_exact': 0.0, 'ledger_resid_max': 9.492406860545088e-15, 'n_out': 240, 'n_in': 0, 'x_surface': 112.12474168671008, 'crossings': 52179}, 'R2': {'footing': 'alt', 'lam_max': 100.0, 'dQ_net': -100.0, 'residual_exact': 0.0, 'ledger_resid_max': 9.492406860545088e-15, 'n_out': 240, 'n_in': 0, 'x_surface': 123.27271736087833, 'crossings': 51780}}
+    threshold: dQ_net + lam_max = 0 exactly; ledger_resid_max <= 1e-13; 240 out / 0 in
+    reading: On R1 and R2 the stored signed-delivery ledger closes: the whole charge is delivered outward, none inward; delivered = brought.
+[published] C4b ENERGY report numbers present: PASS
+    measured: {'energy_report': 'qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_ENERGY/REPORT.md', 'energy_report_has_239_0': True, 'energy_report_has_2p4e14': True}
+    threshold: the ENERGY report states 239 out / 0 in and residual 2.4e-14
+    reading: The conservative-merge rerun's ledger (239 out / 0 in after one merge) is quoted from its committed REPORT; the number is read, not recomputed.
+[scos] C5a closed form: PASS
+    measured: symbolic residual 0; closed form 3/(4 pi XM^3)
+    threshold: residual exactly 0
+    reading: For lambda = u^3 and X = u XM, dlambda/dV = 1/(4 pi X^2 X_lambda) = 3/(4 pi XM^3): the S-cos charge per unit comoving volume is exactly constant.
+[scos] C5b numeric grid: PASS
+    measured: max relative deviation 6.661e-16 on N = 2400
+    threshold: <= 1e-13
+    reading: The record's own grid family carries the exact constant comoving density.
+[split] C6a QW4 core anchor: PASS
+    measured: sha256 before 32ec3dd762ac83f13502fab8c5ff8b5928c70f218aa12fbe299006b4983f2b7d after 32ec3dd762ac83f13502fab8c5ff8b5928c70f218aa12fbe299006b4983f2b7d; source qwen_4_push/AGENTS_2026_12_11/QW4_FORMATION/formation_core.py
+    threshold: sha256 unchanged; imported read-only
+    reading: The frozen QW4 split solver is the one solved here.
+[split] C6b frozen absolute gate (canonical): PASS
+    measured: 3/4 declared amplitudes at residual <= 1e-9; rows [(0.0541, 2.12e-09), (0.5, 4.4e-14), (1.0, 1.09e-13), (2.0, 2.37e-13)]
+    threshold: >= 3 of 4 declared amplitudes at residual <= 1e-9
+    reading: Frozen gate as written. The two smallest amplitudes miss in ABSOLUTE units while passing the solver's own relative tolerance (DEPARTURES D1).
+[split] C6c solver-tolerance reading (canonical): PASS
+    measured: 4/4 declared amplitudes at residual <= solver tol (1e-9 x max(1, eta^2 max|Q|))
+    threshold: 4/4 at the solver's own convergence tolerance
+    reading: Every declared amplitude converges to the solver tolerance; the solutions are admissible (|p| far below the subcap, carrier monotone).
+[split] C6d amplitude ladder (canonical): PASS
+    measured: 4/4 ladder amplitudes (1,4,8,16) at residual <= 1e-9; pmax 5.091e-03
+    threshold: 4/4 at residual <= 1e-9
+    reading: A 16x amplitude ladder is admissible at the frozen absolute gate on this footing: the amount is a free modulus of the stationary split.
+[split] C6b frozen absolute gate (alt): FAIL
+    measured: 2/4 declared amplitudes at residual <= 1e-9; rows [(0.0541, 1.45e-09), (0.5, 1.24e-07), (1.0, 6.55e-14), (2.0, 1.63e-13)]
+    threshold: >= 3 of 4 declared amplitudes at residual <= 1e-9
+    reading: Frozen gate as written. The two smallest amplitudes miss in ABSOLUTE units while passing the solver's own relative tolerance (DEPARTURES D1).
+[split] C6c solver-tolerance reading (alt): PASS
+    measured: 4/4 declared amplitudes at residual <= solver tol (1e-9 x max(1, eta^2 max|Q|))
+    threshold: 4/4 at the solver's own convergence tolerance
+    reading: Every declared amplitude converges to the solver tolerance; the solutions are admissible (|p| far below the subcap, carrier monotone).
+[split] C6d amplitude ladder (alt): PASS
+    measured: 4/4 ladder amplitudes (1,4,8,16) at residual <= 1e-9; pmax 4.212e-03
+    threshold: 4/4 at residual <= 1e-9
+    reading: A 16x amplitude ladder is admissible at the frozen absolute gate on this footing: the amount is a free modulus of the stationary split.
+[candidates] C7a candidate arithmetic: PASS
+    measured: A5 identities True; A3 identities True; B2 identity True
+    threshold: every declared candidate identity exact to 1e-15
+    reading: The candidate arithmetic is the declared formula and nothing else.
+[candidates] C7b candidate table: PASS
+    measured: {'A2': {'canonical': {'value': 5.4069767441860455, 'ratio': 0.9994411726776424, 'matches': True}, 'alt': {'value': 5.411817367949865, 'ratio': 1.0003359275323225, 'matches': True}}, 'A3': {'canonical': {'value': 0.14206715526802216, 'ratio': 0.026260102637342356, 'matches': False}, 'alt': {'value': 0.14218381885397416, 'ratio': 0.02628166707097489, 'matches': False}}, 'A5': {'canonical': {'value': 0.6032358417983342, 'ratio': 0.11150385245810245, 'matches': False, 'below_one': True}, 'alt': {'value': 0.5464756863775025, 'ratio': 0.10101214165942746, 'matches': False, 'below_one': True}}, 'B1': {'value_pc': 5050.505050505051, 'ratio': 202.02020202020205, 'matches': False, 'above_G6_floor': None}, 'B2': {'canonical': {'value_pc': 0.0059432527348737725, 'ratio': 0.0002377301093949509, 'matches': False, 'above_G6_floor': False}, 'alt': {'value_pc': 0.005030830303010662, 'ratio': 0.00020123321212042646, 'matches': False, 'above_G6_floor': False}}, 'B3': {'canonical': {'value_pc': 0.5981220359620129, 'ratio': 0.023924881438480514, 'matches': False, 'above_G6_floor': False}, 'alt': {'value_pc': 0.49488375653902755, 'ratio': 0.019795350261561102, 'matches': False, 'above_G6_floor': False}}, 'B4': {'canonical': {'value_pc': 9151.913666266973, 'ratio': 366.07654665067895, 'matches': False, 'above_G6_floor': True}, 'alt': {'value_pc': 8325.054282658715, 'ratio': 333.0021713063486, 'matches': False, 'above_G6_floor': True}}}
+    threshold: every declared candidate printed with value, ratio and match flag
+    reading: None of the formation-internal candidates matches the fitted value (the CMB ratio A2 does match numerically but is the record's fit, not a formation derivation; A3/A4/A5 are device numbers, not derivations).
+[candidates] C8a no-fit audit: PASS
+    measured: {'5.41': 0, '25 pc': 0, '21.682': 0, '22.849': 0, 'LS_TAR_PC': 0, 'nc.SHARE': 0}
+    threshold: 0 target tokens in every derivation function
+    reading: The derivation functions never read the fitted comparison values; the targets appear only in this comparison section and in twins.
+[candidates] C8b target-tracking control: PASS
+    measured: {'masquerade': {'targets': [5.41, 5.9510000000000005], 'values': [5.41, 5.9510000000000005], 'max_move': 0.5410000000000004, 'independent_of_target': False}, 'control': {'targets': [5.41, 5.9510000000000005], 'values': [0.1421, 0.1421], 'max_move': 0.0, 'independent_of_target': True}}
+    threshold: the masquerade moves with the target; the control does not
+    reading: A formula that reads the target is rejected; a derived number is target-independent. This is the frozen anti-fit rule.
+[benchmark] C1 benchmark chain: PASS
+    measured: {'canonical': {'r_M_computed': 2.8240059578366997e+20, 'r_M_record': 2.824006e+20, 'r_M_rel': 1.4930315428429708e-08, 'eta_computed': 1.8120788788659512, 'eta_record': 1.812079, 'eta_rel': 6.684810582857637e-08, 'b_computed': 203.17887677649404, 'b_record': 203.179, 'b_rel': 6.064775688319202e-07, 'R_computed_Mpc': 1.0261559433156264, 'R_record_Mpc': 1.026156, 'R_rel': 5.5239528506945135e-08}, 'alt': {'r_M_computed': 2.5688621184528456e+20, 'r_M_record': 2.568862e+20, 'r_M_rel': 4.6111019447181434e-08, 'eta_computed': 1.6483608239740204, 'eta_record': 1.648361, 'eta_rel': 1.06788488385412e-07, 'b_computed': 203.19791736763622, 'b_record': 203.198, 'b_rel': 4.066593360940729e-07, 'R_computed_Mpc': 1.0262521079173548, 'R_record_Mpc': 1.026252, 'R_rel': 1.0515677906219878e-07}}
+    threshold: every relative deviation <= 1e-6
+    reading: r_M = sqrt(GM/a0), eta = mu r_M, b = mu R with R = x_ta r_M: the benchmark follows from the record's constants; both footings separate.
+
+===== RESULTS =====
+checks PASS: 20/21
+Q-A (the amount / share): FREE (proof)
+Q-B (L*): DERIVED-DIFFERENT (numbers)
+FREE legs: {'conservation_identity': True, 'split_non_selection': True, 'no_formation_candidate_match': True}
+beside (A5): the whole cosmic share delivered reaches at most canonical 0.603236, alt 0.546476 of the rule-6 target at R_3 (both < 1: NO-GO for 5.41 as the R_3 normalisation)
+wrote QW5_FORMATION_NORM_results.json (40447 bytes), peak RSS 108.4 MB, wall 0.9 s
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

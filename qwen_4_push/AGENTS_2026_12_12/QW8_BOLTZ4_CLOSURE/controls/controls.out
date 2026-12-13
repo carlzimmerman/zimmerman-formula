@@ -1,0 +1,15 @@
+QW8 controls -- each must pass
+
+   C-U unit identity: predecessor D_2 printed 788.7; x T_CMB^2/T^2 = 5858.4; /CAMB 5.5910 (target 5.59) -> PASS
+   C-B K1 no-op (same code and settings twice): max rel 0.000e+00 vs 1e-10 -> PASS
+   C-F Bessel vs scipy: max rel 1.129e-10 over l = 2..2100 -> PASS
+   C-Q quadrature n_ref 16 vs 32: max |dD_l|/D_l 5.290e-02 vs 2e-2 -> FAIL
+   C-PP lensing normalisation (CAMB Weyl through this lane's integral): mean ratio 0.000536, |mean-1| 9.995e-01 vs 1e-3, corr 0.88444 -> FAIL
+   C-G growth kernel: canonical 1.010906 vs 1.00973, alt 1.015448 vs 1.01359 (line 0.001) -> FAIL
+   C-R recombination rows: z_rec 1089.34022 (6.36e-04 vs 0.02), r_s 144.29545 (6.27e-04 vs 0.05) -> PASS
+   C-Z footing identity: max rel difference canonical vs alt over TT/TE/EE/PP 0.000e+00 -> PASS
+
+   ==> all 8 controls pass: False
+
+Termination: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED;
+footings never pooled; adopts nothing; changes no gate word.

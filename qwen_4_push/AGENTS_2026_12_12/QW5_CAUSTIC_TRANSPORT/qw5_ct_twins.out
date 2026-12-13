@@ -1,0 +1,15 @@
+# QW5_CAUSTIC_TRANSPORT. Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+# Each twin must FAIL to compile: non-zero exit and an error inside the twin file (not an import error).
+twin T1_fold_density exit 1 5s -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_CAUSTIC_TRANSPORT/twins/T1_fold_density.lean:7:6: error: unsolved goals
+twin T2_band_equality exit 1 5s -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_CAUSTIC_TRANSPORT/twins/T2_band_equality.lean:8:37: error: unsolved goals
+twin T3_strict_ledger exit 1 4s -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_CAUSTIC_TRANSPORT/twins/T3_strict_ledger.lean:7:67: error: unsolved goals
+twin T4_indicator_continuous exit 1 9s -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_CAUSTIC_TRANSPORT/twins/T4_indicator_continuous.lean:7:61: error: unsolved goals
+# twins failing as required: 4/4
+# Each control (the twin with its mutation undone) must COMPILE: exit 0 and no error.
+control CT1_no_fold_density exit 0 3s -> COMPILES AS REQUIRED
+control CT2_band_inequality exit 0 4s -> COMPILES AS REQUIRED
+control CT3_surface_atom exit 0 9s -> COMPILES AS REQUIRED
+control CT4_atom_jump exit 0 4s -> COMPILES AS REQUIRED
+# controls compiling as required: 4/4
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

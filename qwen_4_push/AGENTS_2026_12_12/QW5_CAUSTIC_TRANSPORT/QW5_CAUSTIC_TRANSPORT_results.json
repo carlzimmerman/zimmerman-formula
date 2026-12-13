@@ -1,0 +1,962 @@
+{
+ "lane": "QW5_CAUSTIC_TRANSPORT",
+ "wave": "2026-12-12",
+ "identity": "d_t mu + d_r (v mu) = 0 in D'((0,inf) x (t0,t1)) for the finite shell measure mu_t = sum_i m_i delta_{r_i(t)}: for every zeta in C_c^1((t0,t1)) and psi in C^1, -int zeta'(t) <mu_t, psi> dt = int zeta(t) <mu_t, v psi'> dt.  Its exact discrete content is the count ledger Q_{k+1} - Q_k = q_in,k - q_out,k (S3a, inclusive tie), equivalently the jump formula dQ/dt = sum_i m_i sigma_i delta(t - t_i), sigma_i = sign(R' - r_i') (S3c), a tangential fold shell contributing no atom.",
+ "checks": {
+  "P1 S1 smooth-test witness on the analytic fold flow": {
+   "measured": "worst d/dt rel 3.49e-12; worst integrated 4.29e-15; worst MVT 1.95e-16; min order 4.00 (a polynomial test is exact; no order)",
+   "threshold": "d/dt <= 1e-8 with order >= 1.8; integrated <= 1e-8; MVT <= 1e-10",
+   "pass_": true,
+   "extra": ""
+  },
+  "P2 S3a exact ledger in rational arithmetic (12 random draws + one leave-and-return)": {
+   "measured": "max |residual| = 0; 12/12 exact; leave-and-return telescopes to 0 exactly = True",
+   "threshold": "residual exactly 0 (bit-exact in Fraction arithmetic)",
+   "pass_": true,
+   "extra": ""
+  },
+  "P4 S4b/S4c no density at a fold + the one-shell band law": {
+   "measured": "no solution at J=0 (residual -dm); N_out*V/m = 1 to machine; N_out*w*4piR^3/m in [0.428571,1]; local exponent -1.001442",
+   "threshold": "no finite N at J=0; relative 1e-12; range [3/7,1]; exponent in [-1.01,-0.99]",
+   "pass_": true,
+   "extra": "global diagnostic exponent -1.021136"
+  },
+  "P5 S4d continuum fold density exponent and coefficient": {
+   "measured": "slopes [-0.497264, -0.497264, -0.495856, -0.495856]; coefficient ratios [0.999999959, 0.999999959, 0.99999996, 0.99999996]",
+   "threshold": "slope -0.5 +- 0.01; coefficient ratio in [0.99,1.01]",
+   "pass_": true,
+   "extra": ""
+  },
+  "P6 the band estimator at a fold diverges and reads the exterior shell": {
+   "measured": "(a) |F_w| exponent over w in [0.02,0.2] = -1.0722; (b) |F*DeltaT/DeltaQ| at w=0.05 = 38.065 (cadence-integrated reading 16.161); (c) exterior shell removed: |F| = 0.000e+00",
+   "threshold": "exponent in [-1.1,-0.9]; >= 10 (both readings); clean fold |F| <= 1e-12",
+   "pass_": true,
+   "extra": ""
+  },
+  "P9 the a.c. control: Reynolds holds and its shell discretisation converges": {
+   "measured": "worst rel residual 9.61e-13 (min order 3.98); discretisation order 2.00",
+   "threshold": "residual <= 1e-9 with order >= 1.9; discretisation order >= 1.9 with finest <= 1e-3",
+   "pass_": true,
+   "extra": ""
+  },
+  "P3 the committed count ledger is the identity (Delta Q = q_in - q_out)": {
+   "measured": "max relative residual 1.36e-14 over 6 cells; Q <= q_total everywhere; gross/net 106.9..199.1",
+   "threshold": "residual <= 1e-12; Q <= q_total",
+   "pass_": true,
+   "extra": ""
+  },
+  "P7 the record's own band ladder is non-convergent as the band narrows": {
+   "measured": "spans [5.854, 4.596, 3.846, 5.7, 4.172, 4.53]; exponents [1.275, 1.1, 0.972, 1.256, 1.03, 1.09]",
+   "threshold": "|ratio(0.05)|/|ratio(0.20)| >= 3 and local exponent in [0.8,1.3], every cell",
+   "pass_": true,
+   "extra": ""
+  },
+  "P8 QW4's K4 identity at R_3 reproduced from the committed CSD1 runs": {
+   "measured": "corrected ratios [0.91232, 1.006778, 0.995155, 0.916959, 0.971896, 0.968746]; max |deviation from QW4| 0.00e+00; max slipped 0.4281",
+   "threshold": "corrected in [0.75,1.25] on all six, slipped <= 0.65, deviation from the stored ratios <= 5e-3",
+   "pass_": true,
+   "extra": ""
+  },
+  "D1 S2 exact on the analytic fold flow (fold shell with J = 0 included)": {
+   "measured": "three polynomial tests, 25 shells; every residual exactly 0; fold shell present = True",
+   "threshold": "symbolic residual exactly 0 and rational residual exactly 0",
+   "pass_": true,
+   "extra": ""
+  },
+  "D2 S3c exact jump formula on C1 (three windows x two tests, tangency included)": {
+   "measured": "every exact residual 0; crossings per (window,test) [9, 9, 48, 48, 112, 112]; tangencies [1, 1, 1, 1, 1, 1]",
+   "threshold": "exact zero in Fraction arithmetic on every window and test",
+   "pass_": true,
+   "extra": ""
+  },
+  "D2b S3c with two crossings per shell: the finite sum over events": {
+   "measured": "residual 0 exactly",
+   "threshold": "exact zero",
+   "pass_": true,
+   "extra": ""
+  },
+  "D3 exact ledger = exact atom sum on every output step of [2.0, 2.1]": {
+   "measured": "every exact residual 0 over 10 steps; total Delta Q = -77/1000",
+   "threshold": "exact zero in Fraction arithmetic, every step",
+   "pass_": true,
+   "extra": ""
+  },
+  "D4 independent 60-digit quadrature agrees with the exact jump formula": {
+   "measured": "relative difference 2.3917e-59",
+   "threshold": "<= 1e-40",
+   "pass_": true,
+   "extra": ""
+  },
+  "P10 Lean build, axioms, twins, controls, anchors": {
+   "measured": "modules 2 with errors 0 and sorry-warnings 0; AUDIT QW5.CausticTransport: theorems 30, non-standard 0; Lean twins 4/4, controls 4/4; Python twins 4/4, controls 4/4; anchors unchanged True",
+   "threshold": "zero errors, zero sorry, axioms exactly [propext, Classical.choice, Quot.sound], twins 4/4 fail, controls 4/4 compile, anchors unchanged, BUILD OK",
+   "pass_": true,
+   "extra": ""
+  }
+ },
+ "P1_rows": [
+  {
+   "test": "exp(-r^2/2)",
+   "deriv_worst": 2.9225261561898917e-12,
+   "order": 3.9995840976009642,
+   "exact_poly": false,
+   "integrated": 4.2894671485628204e-15,
+   "mvt": 0.0,
+   "n_shells_mvt": 2401,
+   "pass_": true
+  },
+  {
+   "test": "1/(1+r^2)",
+   "deriv_worst": 3.485903114645974e-12,
+   "order": 3.99874556797567,
+   "exact_poly": false,
+   "integrated": 1.7568093379881386e-15,
+   "mvt": 1.952010375542381e-16,
+   "n_shells_mvt": 2401,
+   "pass_": true
+  },
+  {
+   "test": "r^3",
+   "deriv_worst": 6.042788191669221e-13,
+   "order": NaN,
+   "exact_poly": true,
+   "integrated": 1.1807248450398173e-16,
+   "mvt": 0.0,
+   "n_shells_mvt": 2401,
+   "pass_": true
+  }
+ ],
+ "P2_rows": [
+  {
+   "draw": 0,
+   "n": 9,
+   "residual": "0",
+   "exact": true
+  },
+  {
+   "draw": 1,
+   "n": 9,
+   "residual": "0",
+   "exact": true
+  },
+  {
+   "draw": 2,
+   "n": 9,
+   "residual": "0",
+   "exact": true
+  },
+  {
+   "draw": 3,
+   "n": 9,
+   "residual": "0",
+   "exact": true
+  },
+  {
+   "draw": 4,
+   "n": 9,
+   "residual": "0",
+   "exact": true
+  },
+  {
+   "draw": 5,
+   "n": 9,
+   "residual": "0",
+   "exact": true
+  },
+  {
+   "draw": 6,
+   "n": 9,
+   "residual": "0",
+   "exact": true
+  },
+  {
+   "draw": 7,
+   "n": 9,
+   "residual": "0",
+   "exact": true
+  },
+  {
+   "draw": 8,
+   "n": 9,
+   "residual": "0",
+   "exact": true
+  },
+  {
+   "draw": 9,
+   "n": 9,
+   "residual": "0",
+   "exact": true
+  },
+  {
+   "draw": 10,
+   "n": 9,
+   "residual": "0",
+   "exact": true
+  },
+  {
+   "draw": 11,
+   "n": 9,
+   "residual": "0",
+   "exact": true
+  }
+ ],
+ "P4_rows": [
+  {
+   "w": 0.001,
+   "Nout": 5.087868614370538,
+   "Nout_times_V_over_m": 1.0,
+   "Nout_w_4piR3_over_m": 0.9990006663335351,
+   "exact_3w": 0.9990006663335351,
+   "pass_": true
+  },
+  {
+   "w": 0.002,
+   "Nout": 2.5413929151162478,
+   "Nout_times_V_over_m": 1.0,
+   "Nout_w_4piR3_over_m": 0.998002664001794,
+   "exact_3w": 0.998002664001794,
+   "pass_": true
+  },
+  {
+   "w": 0.005,
+   "Nout": 1.013515611765894,
+   "Nout_times_V_over_m": 1.0,
+   "Nout_w_4piR3_over_m": 0.995016625069468,
+   "exact_3w": 0.995016625069468,
+   "pass_": true
+  },
+  {
+   "w": 0.01,
+   "Nout": 0.5042366435702414,
+   "Nout_times_V_over_m": 1.0,
+   "Nout_w_4piR3_over_m": 0.9900663344444035,
+   "exact_3w": 0.9900663344444034,
+   "pass_": true
+  },
+  {
+   "w": 0.02,
+   "Nout": 0.24962218234253555,
+   "Nout_times_V_over_m": 1.0,
+   "Nout_w_4piR3_over_m": 0.9802640177754519,
+   "exact_3w": 0.9802640177754517,
+   "pass_": true
+  },
+  {
+   "w": 0.05,
+   "Nout": 0.09693179722012335,
+   "Nout_times_V_over_m": 1.0,
+   "Nout_w_4piR3_over_m": 0.9516256938937345,
+   "exact_3w": 0.9516256938937345,
+   "pass_": true
+  },
+  {
+   "w": 0.1,
+   "Nout": 0.04615974180308741,
+   "Nout_times_V_over_m": 1.0,
+   "Nout_w_4piR3_over_m": 0.9063444108761317,
+   "exact_3w": 0.9063444108761319,
+   "pass_": true
+  },
+  {
+   "w": 0.5,
+   "Nout": 0.0064332103312934544,
+   "Nout_times_V_over_m": 1.0,
+   "Nout_w_4piR3_over_m": 0.631578947368421,
+   "exact_3w": 0.631578947368421,
+   "pass_": true
+  },
+  {
+   "w": 1.0,
+   "Nout": 0.002182696362403136,
+   "Nout_times_V_over_m": 1.0,
+   "Nout_w_4piR3_over_m": 0.4285714285714286,
+   "exact_3w": 0.42857142857142855,
+   "pass_": true
+  }
+ ],
+ "P5_rows": [
+  {
+   "A": -1.0,
+   "wfun": "w=1",
+   "r_star": 0.25,
+   "lam_star": 0.5,
+   "pred_coeff": 1.2732395447351628,
+   "slope": -0.49726428553801705,
+   "ratio_smallest_delta": 0.9999999594293163,
+   "pass_": true
+  },
+  {
+   "A": -1.0,
+   "wfun": "w=1+lambda",
+   "r_star": 0.25,
+   "lam_star": 0.5,
+   "pred_coeff": 1.909859317102744,
+   "slope": -0.4972642855380168,
+   "ratio_smallest_delta": 0.9999999594293163,
+   "pass_": true
+  },
+  {
+   "A": -1.5,
+   "wfun": "w=1 (A=-3/2)",
+   "r_star": 0.16666666666666666,
+   "lam_star": 0.3333333333333333,
+   "pred_coeff": 2.3390904037010287,
+   "slope": -0.49585606531310855,
+   "ratio_smallest_delta": 0.9999999598318328,
+   "pass_": true
+  },
+  {
+   "A": -1.5,
+   "wfun": "w=1+lambda (A=-3/2)",
+   "r_star": 0.16666666666666666,
+   "lam_star": 0.3333333333333333,
+   "pred_coeff": 3.1187872049347045,
+   "slope": -0.49585606531310866,
+   "ratio_smallest_delta": 0.9999999598318332,
+   "pass_": true
+  }
+ ],
+ "P6_rows": {
+  "F_C1": -17.12926249008722,
+  "pred_C1": -0.34258524980174443,
+  "dQ_C1": -0.009000000000000008,
+  "ratio_C1": 38.06502775574935,
+  "I_int_C1": -0.14544716620891396,
+  "ratio_int_C1": 16.16079624543487,
+  "F_C0": 0.0,
+  "dQ_C0": -0.009000000000000008,
+  "ratio_C0": -0.0,
+  "I_int_C0": -1.263022759707098e-05,
+  "w_ladder": [
+   0.02,
+   0.03,
+   0.05,
+   0.08,
+   0.1,
+   0.15,
+   0.2
+  ],
+  "F_ladder": [
+   44.111880799895324,
+   29.11773269921382,
+   17.12926249008722,
+   10.396131099063572,
+   8.157099697885187,
+   5.183585313174948,
+   3.7087912087912103
+  ],
+  "exponent": -1.0721663125192646,
+  "diagnostic": [
+   {
+    "t": 2.0,
+    "F": -17.12926249008722,
+    "dQ": -0.009000000000000008,
+    "ratio": 38.06502775574935
+   },
+   {
+    "t": 2.02,
+    "F": -0.0017192704203013748,
+    "dQ": -0.010000000000000009,
+    "ratio": 0.003438540840602747
+   },
+   {
+    "t": 2.04,
+    "F": -0.0072840149541180494,
+    "dQ": -0.040000000000000036,
+    "ratio": 0.0036420074770590212
+   },
+   {
+    "t": 2.06,
+    "F": -0.42877879607904024,
+    "dQ": -0.009000000000000008,
+    "ratio": 0.952841769064533
+   },
+   {
+    "t": 2.08,
+    "F": -0.4449635606661378,
+    "dQ": -0.009000000000000008,
+    "ratio": 0.9888079125914164
+   },
+   {
+    "t": 2.1,
+    "F": -0.46448469468675635,
+    "dQ": -0.009000000000000008,
+    "ratio": 1.0321882104150133
+   },
+   {
+    "t": 2.12,
+    "F": -0.0621951777549057,
+    "dQ": -0.009000000000000008,
+    "ratio": 0.13821150612201255
+   },
+   {
+    "t": 2.14,
+    "F": -0.08396142334552704,
+    "dQ": -0.008999999999999897,
+    "ratio": 0.18658094076784001
+   },
+   {
+    "t": 2.16,
+    "F": -0.10911319518670481,
+    "dQ": -0.008000000000000007,
+    "ratio": 0.2727829879667618
+   },
+   {
+    "t": 2.18,
+    "F": -0.13451741597023126,
+    "dQ": -0.008000000000000007,
+    "ratio": 0.33629353992557787
+   },
+   {
+    "t": 2.2,
+    "F": -0.16274639175257755,
+    "dQ": -0.008999999999999897,
+    "ratio": 0.36165864833906536
+   }
+  ],
+  "M_band_C1": 0.201,
+  "N_out_C1": 19.483291241244793,
+  "v_out_C1": 0.9944029850746269
+ },
+ "P9_rows": {
+  "rows": [
+   {
+    "t": 0.5,
+    "residual": 2.5010780264638113e-13,
+    "order": 3.9935847520208227
+   },
+   {
+    "t": 1.0,
+    "residual": 5.605176848761276e-13,
+    "order": 3.981025700506473
+   },
+   {
+    "t": 1.5,
+    "residual": 9.614243459028174e-13,
+    "order": 3.983534273374377
+   }
+  ],
+  "conv": [
+   [
+    50,
+    0.0002096923069245804
+   ],
+   [
+    100,
+    5.241737706906946e-05
+   ],
+   [
+    200,
+    1.3103988043994264e-05
+   ],
+   [
+    400,
+    3.2759747456978516e-06
+   ],
+   [
+    800,
+    8.189922935386562e-07
+   ]
+  ],
+  "order": 2.0000520854121135
+ },
+ "P3_rows": [
+  {
+   "footing": "canonical",
+   "logMb": 10.45,
+   "dQ": 273023402.2058473,
+   "qin": 32491240944.42781,
+   "qout": 32218217542.221962,
+   "residual": 5.021206309634888e-15,
+   "crossing_out": 747,
+   "crossing_in": 490,
+   "gross_over_net": 119.00533317627799,
+   "pass_": true
+  },
+  {
+   "footing": "canonical",
+   "logMb": 10.75,
+   "dQ": 527790466.5089904,
+   "qin": 59200728758.92391,
+   "qout": 58672938292.41492,
+   "residual": 8.808727302771913e-15,
+   "crossing_out": 1327,
+   "crossing_in": 1014,
+   "gross_over_net": 112.16710515917491,
+   "pass_": true
+  },
+  {
+   "footing": "canonical",
+   "logMb": 11.5,
+   "dQ": 3099819388.4320793,
+   "qin": 530682443259.41046,
+   "qout": 527582623870.9784,
+   "residual": 3.691857609376248e-15,
+   "crossing_out": 3122,
+   "crossing_in": 3122,
+   "gross_over_net": 171.19785921715751,
+   "pass_": true
+  },
+  {
+   "footing": "alt",
+   "logMb": 10.45,
+   "dQ": 278426360.02853715,
+   "qin": 29772801046.609505,
+   "qout": 29494374686.580967,
+   "residual": 2.1407687393277518e-15,
+   "crossing_out": 846,
+   "crossing_in": 846,
+   "gross_over_net": 106.93240770578603,
+   "pass_": true
+  },
+  {
+   "footing": "alt",
+   "logMb": 10.75,
+   "dQ": 555528225.4544723,
+   "qin": 110604884794.63751,
+   "qout": 110049356569.18304,
+   "residual": 8.154316550205485e-15,
+   "crossing_out": 702,
+   "crossing_in": 702,
+   "gross_over_net": 199.0985871224684,
+   "pass_": true
+  },
+  {
+   "footing": "alt",
+   "logMb": 11.5,
+   "dQ": 3090284813.3848457,
+   "qin": 561391610031.5233,
+   "qout": 558301325218.1384,
+   "residual": 1.3578576880722399e-14,
+   "crossing_out": 2804,
+   "crossing_in": 2708,
+   "gross_over_net": 181.66338830647157,
+   "pass_": true
+  }
+ ],
+ "P7_rows": [
+  {
+   "footing": "canonical",
+   "logMb": 10.45,
+   "r05": 4788.615748050793,
+   "r10": 1921.2916260674888,
+   "r20": 817.9572422766904,
+   "abs_span": 5.85435949527414,
+   "exponent": 1.274755669604193,
+   "monotone": true,
+   "band_masses": null,
+   "pass_": true
+  },
+  {
+   "footing": "canonical",
+   "logMb": 10.75,
+   "r05": -14314.761641809579,
+   "r10": -6850.510567527767,
+   "r20": -3114.620213747925,
+   "abs_span": 4.595989449572137,
+   "exponent": 1.100187743088246,
+   "monotone": true,
+   "band_masses": null,
+   "pass_": true
+  },
+  {
+   "footing": "canonical",
+   "logMb": 11.5,
+   "r05": -2659.2544708682913,
+   "r10": -1421.9149335580066,
+   "r20": -691.5156073407176,
+   "abs_span": 3.8455451223938124,
+   "exponent": 0.971594060423929,
+   "monotone": true,
+   "band_masses": null,
+   "pass_": true
+  },
+  {
+   "footing": "alt",
+   "logMb": 10.45,
+   "r05": 5775.944190654265,
+   "r10": 2348.371830296814,
+   "r20": 1013.2427792211677,
+   "abs_span": 5.700454332469029,
+   "exponent": 1.2555384541192793,
+   "monotone": true,
+   "band_masses": null,
+   "pass_": true
+  },
+  {
+   "footing": "alt",
+   "logMb": 10.75,
+   "r05": -3511.169447049043,
+   "r10": -1855.5056175466286,
+   "r20": -841.6405793254343,
+   "abs_span": 4.171815776591009,
+   "exponent": 1.030337725613075,
+   "monotone": true,
+   "band_masses": null,
+   "pass_": true
+  },
+  {
+   "footing": "alt",
+   "logMb": 11.5,
+   "r05": -21768.665882149264,
+   "r10": -10402.9979978393,
+   "r20": -4805.639805389335,
+   "abs_span": 4.529816374863668,
+   "exponent": 1.0897262844687656,
+   "monotone": true,
+   "band_masses": null,
+   "pass_": true
+  }
+ ],
+ "P8_rows": [
+  {
+   "footing": "canonical",
+   "logMb": 9.0,
+   "t0": 0.5600067547924092,
+   "t1": 13.318194279732753,
+   "dQ": 862213506.0361599,
+   "I": 786614262.705597,
+   "ratio": 0.9123195788498907,
+   "ratio_old": 0.42807553814387844,
+   "qw4_ratio": 0.9123195788498907,
+   "abs_dev": 0.0,
+   "pass_": true
+  },
+  {
+   "footing": "canonical",
+   "logMb": 10.45,
+   "t0": 0.44001705393016327,
+   "t1": 13.318194279732753,
+   "dQ": 24308450397.63782,
+   "I": 24473222313.80765,
+   "ratio": 1.0067783800890016,
+   "ratio_old": 0.35258838044663315,
+   "qw4_ratio": 1.0067783800890016,
+   "abs_dev": 0.0,
+   "pass_": true
+  },
+  {
+   "footing": "canonical",
+   "logMb": 11.5,
+   "t0": 0.4000030829360167,
+   "t1": 13.318194279732753,
+   "dQ": 276575705010.0919,
+   "I": 275235713543.9042,
+   "ratio": 0.9951550644474039,
+   "ratio_old": 0.3691993882904053,
+   "qw4_ratio": 0.9951550644474039,
+   "abs_dev": 0.0,
+   "pass_": true
+  },
+  {
+   "footing": "alt",
+   "logMb": 9.0,
+   "t0": 0.5600694755604464,
+   "t1": 13.319412397206396,
+   "dQ": 862115109.277162,
+   "I": 790524243.9544985,
+   "ratio": 0.9169590411393107,
+   "ratio_old": 0.42508595876369104,
+   "qw4_ratio": 0.9169590411393107,
+   "abs_dev": 0.0,
+   "pass_": true
+  },
+  {
+   "footing": "alt",
+   "logMb": 10.45,
+   "t0": 0.4400007464082016,
+   "t1": 13.319412397206396,
+   "dQ": 24307184527.528034,
+   "I": 23624055993.11999,
+   "ratio": 0.9718960238428932,
+   "ratio_old": 0.3950650215650899,
+   "qw4_ratio": 0.9718960238428932,
+   "abs_dev": 0.0,
+   "pass_": true
+  },
+  {
+   "footing": "alt",
+   "logMb": 11.5,
+   "t0": 0.4000000526624816,
+   "t1": 13.319412397206396,
+   "dQ": 276555949480.0569,
+   "I": 267912597653.2649,
+   "ratio": 0.9687464621786585,
+   "ratio_old": 0.38823114992741825,
+   "qw4_ratio": 0.9687464621786585,
+   "abs_dev": 0.0,
+   "pass_": true
+  }
+ ],
+ "D1_rows": [
+  {
+   "psi": "1 + r + r^2",
+   "sympy_residual": "0",
+   "lhs_float": 2.207531782844739,
+   "rhs_float": -2.207531782844739,
+   "exact_residual": "0",
+   "pass_": true
+  },
+  {
+   "psi": "r^3",
+   "sympy_residual": "0",
+   "lhs_float": 0.27329408804196575,
+   "rhs_float": -0.27329408804196575,
+   "exact_residual": "0",
+   "pass_": true
+  },
+  {
+   "psi": "2 r^2 - r",
+   "sympy_residual": "0",
+   "lhs_float": -2.718316091762445,
+   "rhs_float": 2.718316091762445,
+   "exact_residual": "0",
+   "pass_": true
+  }
+ ],
+ "D2_rows": [
+  {
+   "window": [
+    "2",
+    "101/50"
+   ],
+   "zeta": "(t-a)^2(b-t)^2",
+   "minus_integral_float": -5.281951442999148e-11,
+   "atom_sum_float": -5.281951442999148e-11,
+   "exact_residual": "0",
+   "rational_digits": 87,
+   "crossings": 9,
+   "tangencies": 1,
+   "pass_": true
+  },
+  {
+   "window": [
+    "2",
+    "101/50"
+   ],
+   "zeta": "(t-a)(b-t)(t-(a+b)/2)",
+   "minus_integral_float": 2.8914334337965116e-12,
+   "atom_sum_float": 2.8914334337965116e-12,
+   "exact_residual": "0",
+   "rational_digits": 64,
+   "crossings": 9,
+   "tangencies": 1,
+   "pass_": true
+  },
+  {
+   "window": [
+    "2",
+    "21/10"
+   ],
+   "zeta": "(t-a)^2(b-t)^2",
+   "minus_integral_float": -3.3860167628006003e-07,
+   "atom_sum_float": -3.3860167628006003e-07,
+   "exact_residual": "0",
+   "rational_digits": 369,
+   "crossings": 48,
+   "tangencies": 1,
+   "pass_": true
+  },
+  {
+   "window": [
+    "2",
+    "21/10"
+   ],
+   "zeta": "(t-a)(b-t)(t-(a+b)/2)",
+   "minus_integral_float": -5.622851968562666e-07,
+   "atom_sum_float": -5.622851968562666e-07,
+   "exact_residual": "0",
+   "rational_digits": 275,
+   "crossings": 48,
+   "tangencies": 1,
+   "pass_": true
+  },
+  {
+   "window": [
+    "2",
+    "9/4"
+   ],
+   "zeta": "(t-a)^2(b-t)^2",
+   "minus_integral_float": -1.6803275486993862e-05,
+   "atom_sum_float": -1.6803275486993862e-05,
+   "exact_residual": "0",
+   "rational_digits": 698,
+   "crossings": 112,
+   "tangencies": 1,
+   "pass_": true
+  },
+  {
+   "window": [
+    "2",
+    "9/4"
+   ],
+   "zeta": "(t-a)(b-t)(t-(a+b)/2)",
+   "minus_integral_float": -2.5276718261513935e-05,
+   "atom_sum_float": -2.5276718261513935e-05,
+   "exact_residual": "0",
+   "rational_digits": 525,
+   "crossings": 112,
+   "tangencies": 1,
+   "pass_": true
+  }
+ ],
+ "D2b_rows": {
+  "minus_integral": "42/5",
+  "atoms": "42/5",
+  "residual": "0"
+ },
+ "D3_rows": [
+  {
+   "step": 0,
+   "a": "2",
+   "b": "201/100",
+   "dQ": "-1/250",
+   "events": "-1/250",
+   "qin": "0",
+   "qout": "1/250",
+   "residual": "0",
+   "pass_": true
+  },
+  {
+   "step": 1,
+   "a": "201/100",
+   "b": "101/50",
+   "dQ": "-1/200",
+   "events": "-1/200",
+   "qin": "0",
+   "qout": "1/200",
+   "residual": "0",
+   "pass_": true
+  },
+  {
+   "step": 2,
+   "a": "101/50",
+   "b": "203/100",
+   "dQ": "-1/200",
+   "events": "-1/200",
+   "qin": "0",
+   "qout": "1/200",
+   "residual": "0",
+   "pass_": true
+  },
+  {
+   "step": 3,
+   "a": "203/100",
+   "b": "51/25",
+   "dQ": "-1/200",
+   "events": "-1/200",
+   "qin": "0",
+   "qout": "1/200",
+   "residual": "0",
+   "pass_": true
+  },
+  {
+   "step": 4,
+   "a": "51/25",
+   "b": "41/20",
+   "dQ": "-7/200",
+   "events": "-7/200",
+   "qin": "0",
+   "qout": "7/200",
+   "residual": "0",
+   "pass_": true
+  },
+  {
+   "step": 5,
+   "a": "41/20",
+   "b": "103/50",
+   "dQ": "-1/200",
+   "events": "-1/200",
+   "qin": "0",
+   "qout": "1/200",
+   "residual": "0",
+   "pass_": true
+  },
+  {
+   "step": 6,
+   "a": "103/50",
+   "b": "207/100",
+   "dQ": "-1/250",
+   "events": "-1/250",
+   "qin": "0",
+   "qout": "1/250",
+   "residual": "0",
+   "pass_": true
+  },
+  {
+   "step": 7,
+   "a": "207/100",
+   "b": "52/25",
+   "dQ": "-1/200",
+   "events": "-1/200",
+   "qin": "0",
+   "qout": "1/200",
+   "residual": "0",
+   "pass_": true
+  },
+  {
+   "step": 8,
+   "a": "52/25",
+   "b": "209/100",
+   "dQ": "-1/200",
+   "events": "-1/200",
+   "qin": "0",
+   "qout": "1/200",
+   "residual": "0",
+   "pass_": true
+  },
+  {
+   "step": 9,
+   "a": "209/100",
+   "b": "21/10",
+   "dQ": "-1/250",
+   "events": "-1/250",
+   "qin": "0",
+   "qout": "1/250",
+   "residual": "0",
+   "pass_": true
+  }
+ ],
+ "D4_rows": {
+  "quadrature": "-0.0000000000528195144299914762744541635657632541282060176543809419516314",
+  "atoms": "-0.0000000000528195144299914762744541635657632541282060176543809419516301",
+  "rel": "2.39166763482973244449926993588115947536332416243320119235988e-59"
+ },
+ "P10": {
+  "build_ok": true,
+  "module_lines": [
+   "QW5CT_Core exit 0 8s errors 0 sorry-warnings 0 peakRSS 5966462976 bytes source QW5CT_Core.lean",
+   "QW5CT_Witness exit 0 6s errors 0 sorry-warnings 0 peakRSS 5778358272 bytes source QW5CT_Witness.lean"
+  ],
+  "errors": 0,
+  "sorry_warnings": 0,
+  "axiom_summary": "AUDIT QW5.CausticTransport: theorems 30, non-standard 0",
+  "axioms_standard": true,
+  "twins_lean": "4/4",
+  "controls_lean": "4/4",
+  "twins_py": "4/4",
+  "controls_py": "4/4",
+  "anchors_unchanged": true,
+  "pass_": true
+ },
+ "verdict": {
+  "word": "CAUSTIC TRANSPORT PROVED (scope)",
+  "open_step": null,
+  "scope": "finite shell measure (D1/D2), C^1 and indicator tests, per-shell mass conservation; the refinement limit of the device measure (D2 with N -> infinity) is named OPEN and is not used by any statement or number of this lane.",
+  "rule": "FROZEN_CRITERIA.md section 6: PROVED (scope) iff P1-P9 PASS and P10 PASS; the exact identities D1-D4 (S2, S3c) are required in addition and all pass",
+  "lean_carries": [
+   "S1: pairing_change_mvt, pairing_transport",
+   "S2: shell_weak_form, pairing_weak_form",
+   "S3a: ledger_exact, ledger_telescope, single_crossing_in, single_crossing_out",
+   "S3b: single_crossing_in, single_crossing_out",
+   "S3c: shell_jump_leaving, shell_jump_entering, shell_no_jump_inside, shell_no_jump_outside, shell_jump_any, ledger_jumps",
+   "S4a/S4b: no_density_at_fold (the atom is the def pairing)",
+   "S4c: band_density_divergence"
+  ],
+  "certificate_carries": [
+   "S4d: qw5_ct_theory.py P5 (exact cusp formula on the exact quadratic map, hypothesis A != 0 as frozen section 7.3)"
+  ],
+  "adopts": "nothing; writes no gate word; regrades no lane"
+ },
+ "termination": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never\npooled; adopts nothing; changes no gate word."
+}

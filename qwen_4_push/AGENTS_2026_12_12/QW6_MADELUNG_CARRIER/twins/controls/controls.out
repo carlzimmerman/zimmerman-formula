@@ -1,0 +1,26 @@
+QW6_MADELUNG_CARRIER · controls C0-C6 (exit 0 iff all PASS)
+
+  CHECK C6a_rho_c0_two_routes: PASS  2.271697833437651e-27 vs 2.2716978334376505e-27
+  CHECK C6b_rho_c0_vs_T1: PASS  2.271697833437651e-27 vs lane 2.2716978334376505e-27
+  CHECK C0a_Omega_stiff: PASS  6.852053366514e-14 vs 6.852053366514e-14
+  CHECK C0a_R0: PASS  7.441845064433e-10 vs 7.441845064433e-10
+  CHECK C0a_R_3e8: PASS  6.697660603e+07 vs committed 6.697660603e+07
+  CHECK C0a_kill_reproduced: PASS  R(3e8) = 6.697661e+07 (the constant-mu BBN blow-up COMPILES: R >> 1)
+  CHECK C2_madelung_identity: PASS  literal sympy zero
+  CHECK C2_mu_eff_map: PASS  [{mu: 2*sqrt(rho_s)/ell}]
+  CHECK C3a_dust_identity: PASS  rho_c(a)/rho_c0 = a^-3 exactly
+  CHECK C3b_R_scaling: PASS  R(z;3/2) = R_0 (1+z)^-1 on z in [0,3e8], <1e-30 relative
+  CHECK C3c_p32_passes_BBN: PASS  R(3e8) = 2.480615e-18 <= 0.013424251921
+  CHECK C1_stationarity_of_F: PASS  |dF/deps|/F at eps=1e-3,5e-4,2.5e-4: 5.34e-07, 1.21e-06, 1.37e-06 (F 1.4292e-02); at the trapz quadrature floor, dF/deps = 0 to <= 1e-5 relative
+  CHECK C5_canonical_hud_baseline: PASS  median -0.422100, CI [-0.501681, -0.284864] vs record [-0.501681, -0.284864]
+  CHECK C5_alt_hud_baseline: PASS  median -0.459000, CI [-0.540073, -0.322896] vs record [-0.540073, -0.322896]
+  CHECK C4_canonical_sparc_baseline: PASS  independent median 0.07129 vs lane 0.07129
+  CHECK C4_alt_sparc_baseline: PASS  independent median 0.07232 vs lane 0.07232
+  CHECK C0b_strict_max_p: PASS  independent 12.6665 vs lane 12.6665
+  CHECK C0b_outermost_over: PASS  independent 2.2673 kpc vs lane 2.2673 kpc (committed 2.267)
+  CHECK C0c_q_rho: PASS  0.668248 vs committed 0.668248
+  CHECK C0c_Kz: PASS  68.6772 vs committed 68.6772
+  CHECK C0c_Vc: PASS  196.5064 vs committed 196.5064
+
+CONTROLS: 21/21 PASS
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

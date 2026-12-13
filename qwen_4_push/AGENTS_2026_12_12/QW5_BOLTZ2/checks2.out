@@ -1,0 +1,70 @@
+QW5_BOLTZ2 checks: running the solver (prod Nk=120 L=500 tc=2.0 dt=0.2; high Nk=240 L=700 tc=6.0 dt=0.1)
+
+=== QW5_BOLTZ2 frozen checks ===
+
+L4 (Lean DRV1 reductions, 4096 random points, 1e-12):
+  L4a: 0.000e+00 vs 1e-12 -> PASS
+  L4b: 0.000e+00 vs 1e-12 -> PASS
+  L4c: 0.000e+00 vs 1e-12 -> PASS
+  L4d: 0.000e+00 vs 1e-12 -> PASS
+  L4e (record MUTATE v=1/10): 2.511e+01 -> FAILS as predicted
+
+R (recombination; the reference is CAMB 1.6.6, whose default model IS Recfast):
+  R1 z_rec = 1089.34 vs CAMB zstar 1090.033 (dev 0.064 %, thr 2 %) -> PASS
+  R2 r_s   = 144.30 Mpc vs CAMB rstar 144.205 (dev 0.063 %, thr 5 %) -> PASS
+  R3 helium: z(HeIII->II) = 5901 ([5000,7000]); z(HeII->I) = 2491 ([1800,2800]); he_e(1500) = 0.0000 (<=0.01) -> PASS
+  R4 tau(1100) = 1.185 in [0.5, 2.0] -> PASS
+  (reported: eta_rec = 280.21 Mpc vs CAMB 280.246, dev 0.012 %)
+  K-REC x_e vs CAMB Recfast (thr 10 %%): PASS
+      z      code x_e     CAMB x_e    code/CAMB
+      1500  9.552742e-01  9.549702e-01   1.0003
+      1400  8.076490e-01  8.030447e-01   1.0057
+      1300  5.687702e-01  5.618380e-01   1.0123
+      1200  3.258870e-01  3.226107e-01   1.0102
+      1100  1.451202e-01  1.452227e-01   0.9993
+      1000  4.817435e-02  4.889221e-02   0.9853
+       900  1.235873e-02  1.277443e-02   0.9675
+       800  3.356416e-03  3.576307e-03   0.9385
+
+L1 (SW plateau):
+  (a) flatness = 1.099 <= 1.30 -> PASS
+  (b) level = 2.0352e-09 vs A_s T0^2 = 1.0627e-10 (ratio 19.15, thr 25 %) -> FAIL
+      CAMB's own D_l(2..10) against the same line gives ratio 8.42 (the criterion's calibration)
+  (c) conservation: max |(Theta0+Psi)(eta_rec)/(eta_hc) - 1| = 2.8031e+01 (thr 0.02) -> FAIL
+      k = 0.001: at eta_hc 0.009885, at eta_rec -0.267196, dev 2.803e+01
+      k = 0.003: at eta_hc -0.128916, at eta_rec -0.175848, dev 3.641e-01
+  L1 -> FAIL
+
+L2 (acoustic scale):
+  l_A = 301.7 vs CAMB 301.9 (dev 0.06 %, thr 15 %) -> PASS
+  l_peak = 216 in [200,260] -> PASS
+  l_peak/l_A = 0.716 in [0.68,0.78] -> PASS
+  L2 -> PASS
+
+L3 (Silk envelope, fit over l=800..2000 on the dedicated l_max run):
+  l_D fit = 1973.9 (n=1201), analytic = 700.6, corr = 0.3137 (thr 0.98), l_D > 400, |ratio-1| <= 0.30 -> FAIL
+
+C0 (the record's frozen CAMB check re-run): TT 0.032, EE 0.033, TE 0.019 vs 0.1 -> PASS (record 0.018/0.026/0.019)
+C1 (this code, production vs high): TT 134.125 vs 0.1 -> FAIL
+K1 (same settings twice): max relative difference 0.00e+00 -> PASS
+K2 (RHS vs 4th-order trajectory difference): 7.92e-10 (thr 1e-8) -> PASS
+K3 (Poisson-constraint residual, subhorizon k=0.05/0.1): 1.014e-02 (thr 1e-3); superhorizon k=1e-3/1e-2 max 1.185e+00 -> FAIL
+K-ISW: corr 0.709, mean ratio 2.269 -> FAIL
+K-E: TE cross-correlation coefficient 0.999 -> PASS
+C-KA (reported, not graded):
+    l =     2  code      2118.6  CAMB      1047.9 muK^2  ratio 2.022
+    l =    10  code      1927.5  CAMB       822.4 muK^2  ratio 2.344
+    l =   221  code      1574.9  CAMB      5696.1 muK^2  ratio 0.276
+    l =   300  code       264.8  CAMB      4061.7 muK^2  ratio 0.065
+    l =   550  code      1007.5  CAMB      2563.6 muK^2  ratio 0.393
+    l =  1000  code       200.6  CAMB      1063.6 muK^2  ratio 0.189
+    l =  2000  code        34.0  CAMB       231.0 muK^2  ratio 0.147
+
+M1 (sign of the driving term flipped): flatness 1.15, ratio vs SW 12.24 -> FAILS as predicted
+M2 (neutrino octupole dropped): max shift nan cv vs 0.1 -> DOES NOT BITE
+M3 (QW4 recombination substituted): z_rec 1282.3, r_s 129.4, l_A 337.2, l_peak 234 -> R1 FAILS as predicted, L2 DOES NOT FAIL
+
+total wall 21.6s
+
+Termination: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED;
+footings never pooled; adopts nothing; changes no gate word.

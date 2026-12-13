@@ -1,0 +1,36 @@
+QW6 controls — each must PASS.  MOCK only.  kappa = 1/2 FITTED.
+
+## C1 known answer: E0 on a pure-generator T_N f=0 sky, N = 30,000 (CFG943 A0 = 1.0037)
+  mean 1.0006 +- 0.0037 (sd 0.0165) vs 1.0037, tol 0.0113: PASS
+
+## C2 generator identity: the lane copy vs the frozen make_population on a shared seed
+  10 frozen fields byte-identical: PASS
+
+## C3 veto calibration vs DP2 A-D Dphys (fractions of all pairs removed)
+  f 0.05: removed 0.0272 vs DP2 0.026 (tol 0.01): PASS
+  f 0.10: removed 0.0547 vs DP2 0.051 (tol 0.01): PASS
+  f 0.20: removed 0.1054 vs DP2 0.102 (tol 0.01): PASS
+
+## C5 stored-sample statistics: mock vs stored deciles
+  s      deciles mock [338301202253036.9, 385669461021106.7, 443653445016975.5, 515832055466664.94, 609888063814101.0, 736845797119295.5, 926589571236353.0, 1201984711845674.8, 1735637419286262.5] vs stored [337371886769753.94, 385756707096119.2, 444311389815074.5, 515261312345514.1, 611081682311906.2, 739200020966891.1, 926002931917156.8, 1204743134339245.8, 1740072472494994.5]; max rel 0.003 (tol 0.02): PASS
+  M_tot  deciles mock [0.798, 0.905, 1.015, 1.134, 1.248, 1.379, 1.525, 1.695, 1.965] vs stored [0.767, 0.89, 1.012, 1.128, 1.254, 1.39, 1.542, 1.727, 2.025]; max rel 0.039 (tol 0.1): PASS
+  d      deciles mock [98.212, 125.516, 144.996, 162.896, 179.948, 195.284, 210.337, 222.189, 234.93] vs stored [96.909, 124.236, 143.921, 162.261, 179.442, 194.995, 209.4, 223.096, 236.007]; max rel 0.013 (tol 0.1): PASS
+
+## C6 scale-boost invariance of A_b (model grid, f=0): A(gamma=1.1614) vs A(gamma=1.0)
+  canonical: A(1.1614) [0.0963, -0.0422, 0.0046, 0.0015, 0.0001, 0.0075, -0.0004, -0.0072]
+  canonical: A(1.0)     [0.075, -0.0422, 0.004, 0.0011, 0.0001, 0.0073, -0.0005, -0.0071]
+  canonical: max|diff| 0.0213 (<= 0.003): FAIL
+  alt      : A(1.1614) [0.0543, -0.0289, 0.0119, 0.0004, -0.0013, 0.0086, -0.0029, -0.0072]
+  alt      : A(1.0)     [0.0443, -0.0292, 0.0114, 0.0004, -0.0015, 0.0085, -0.0029, -0.0071]
+  alt      : max|diff| 0.0100 (<= 0.003): FAIL
+
+## C4 determinism: one mock twice
+  run1 (1.0099999999999976, 0.0, 0.018749999999999545), run2 (1.0099999999999976, 0.0, 0.018749999999999545): PASS
+
+## C7 degenerate input: an all-NaN bin set is rejected, not fitted
+  joint_fit returns ok=False (must be False): PASS
+
+CONTROLS: C1 PASS, C2 PASS, C3 PASS, C5 PASS, C6 FAIL, C4 PASS, C7 PASS
+CONTROLS FAILED — the lane is void
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

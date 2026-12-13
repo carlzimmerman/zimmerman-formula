@@ -1,0 +1,106 @@
+========================================================================================================
+QW6_MADELUNG_CARRIER T1: the N1 mapping, exact algebra, OSP2 overlap on rho_c
+========================================================================================================
+frozen criteria: FROZEN_CRITERIA.md, commit 912110c16f (committed alone first)
+B2 background: h = 0.6740783101172539; Omega_c = 0.26616765406123577
+H_0 = 2.1845390268916524e-18 1/s; rho_crit = 8.534838094620667e-27 kg/m^3; rho_c0 = Omega_c rho_crit = 2.2716978334376505e-27 kg/m^3
+mu0 = 198/Mpc = 6.4167429930998426e-21 1/m = 0.19799999999999998 1/kpc (lambda0 = 5.050505 kpc)
+
+========================================================================================================
+T1a · the Madelung identity |grad psi|^2 = (grad rho)^2/(4 rho) + rho (grad theta)^2, literal sympy
+========================================================================================================
+  |grad psi|^2 - [ (grad rho)^2/(4 rho) + rho (grad theta)^2 ] = 0   (literal zero) => True
+  the cross terms cancel identically; no term of the phase sector enters the amplitude sector and conversely.
+
+========================================================================================================
+T1a' · the stiffness map: matching the amplitude term to the record's kinetic coefficient
+========================================================================================================
+  1/(2 mu_eff^2) = ell^2/(8 rho_c)  =>  [{mu: 2*sqrt(rho_*)/ell}]
+  with the K-normalised clock stiffness f(q) = mu^2 (q-1)^2/(2K) the map is mu_eff^2 = 4 rho_c/(ell_Q^2 K):
+    mu_eff^2 - 4 rho_c/(K ell_Q^2) = 0
+  normalisation convention (one identification, not a derivation):
+    ell_Q^2 := 4 rho_*/(K mu0^2)  =>  mu_eff^2 = K mu0^2 (rho_c/rho_*) ;  K FITTED, so the map carries ONE new scale rho_*.
+    (In the lane's and the criteria' notation the K is absorbed: mu_eff^2 = mu0^2 (rho_c/rho_*).)
+
+========================================================================================================
+T1a'' · p = 3/2 from rho_c ∝ a^-3 (derived, not fitted)
+========================================================================================================
+  rho_c(a)/rho_c0 = a^-3 exactly;  mu_eff^2(a)/mu0^2 = rho_c(a)/rho_c0 = a**(-3)
+  mu_eff(a) = mu0 a^p with p = 3/2  (p = 3/2)
+  exponent of the Epoch stiff term, n = -6 + 2p = -3   (dust, not stiff)
+
+========================================================================================================
+T1b · the Euler-Lagrange equation of the record's frozen 1D F[C,Q] under mu -> mu_eff(rho_c)
+========================================================================================================
+  kinetic term after the substitution, C_x^2/(2 eta_eff^2 x^2) with eta_eff^2 = eta0^2 C_x/(x^2 rho_t):
+    = (eta0**2*x**2*W((-C(x) + Q(x))/x**2) + rho_t*Derivative(C(x), x)/2)/eta0**2   (linear in C_x: the amplitude weighting turns the gradient term into a total derivative)
+  EL residual  d/dx[dL/dC_x] - dL/dC = -Subs(Derivative(W(_xi_1), _xi_1), _xi_1, -(C(x) - Q(x))/x**2)
+  with W'(p) = p/(1-p) for p >= 0, stationarity forces p = 0, i.e. C = Q and, by (N3), rho_c = rho_b.
+  => the record's 1D F[C,Q] does NOT admit the N1 weighting: the carrier's equation degenerates (no dark mass).
+  (The 3D N1 functional does not degenerate: |grad rho|^2/rho is not a total derivative there. But the record
+   defines F[C,Q] only in 1D spherical symmetry, so the substitution has no arena inside the record.)
+
+  control: constant eta, EL residual = (-eta0**2*x**3*Subs(Derivative(W(_xi_1), _xi_1), _xi_1, (-C(x) + Q(x))/x**2) - x*Derivative(C(x), (x, 2)) + 2*Derivative(C(x), x))/(eta0**2*x**3)
+  the record's (N4) is C_xx - 2 C_x/x + eta^2 (Q-C)/(1-|p|) = 0; the residual above is (N4) divided by
+  eta^2 x^2 ... check: ELc * eta0^2*x^2 = (-eta0**2*x**3*Subs(Derivative(W(_xi_1), _xi_1), _xi_1, (-C(x) + Q(x))/x**2) - x*Derivative(C(x), (x, 2)) + 2*Derivative(C(x), x))/x  (the (N4) left-minus-source form).
+
+========================================================================================================
+T1d · the core exponents: what p = 3/2 gives, and what the brief's rho_c^-1/4 would need
+========================================================================================================
+  mu_eff ∝ rho_c^(p/3)  [from mu ∝ a^-p, rho ∝ a^-3];  R_core = pi/mu_eff ∝ rho_c^(-p/3)
+  P_eff = K rho^2/(2 mu_eff^2) ∝ rho^(2-2p/3);  c_s^2 ∝ rho^(1-2p/3);  lambda_J = c_s sqrt(pi/(G rho)) ∝ rho^(-p/3)
+  p = 3/2: R_core exponent -p/3 = -1/2;  lambda_J exponent -p/3 = -1/2
+  the brief's -1/4 needs p = 3/4 = 3/4:
+    p = 3/4 gives the Epoch exponent n = -6 + 2(3/4) = -4.5, i.e. R(z) = R_0 (1+z)^+0.5: R(3e8) = 1.29e-5, which
+    PASSES the BBN bound (T2). So the brief's rho_c^-1/4 is reachable on BBN but is NOT the canonical Madelung
+    weight: it needs mu_eff^2 ∝ rho_c^(1/2), i.e. a kinetic term |grad rho|^2/rho^(1/2) (a |psi| weight, not |psi|^2).
+    The lane does not adopt it; recorded in DEPARTURES.
+
+========================================================================================================
+T1b' · the amplitude-mode kinetic sign (the K8 ghost check): the record's sign, and the neon minus sign
+========================================================================================================
+  Z_+ = ell_Q2/(8*rho_bar) > 0  => c_s^2 = +c^2 (healthy amplitude mode, NO ghost) -- the record's kinetic sign
+  Z_- = -ell_Q2/(8*rho_bar) < 0 => c_s^2 = -c^2 (gradient/ghost instability) -- the neon text's minus sign, NOT adopted
+  the record's own kinetic term +C_x^2/(2 eta^2 x^2) is positive stiffness: the amplitude weighting keeps it positive -> K8 does NOT fire.
+
+========================================================================================================
+T1c · the OSP2 overlap test applied to N1's own key rho_c (not rho_b)
+========================================================================================================
+OSP2's bounds (per Mpc, on the same mu the record uses): forest >= 17.02; z 3400 >= 198.25; BBN >= 8.89e6;
+KiDS wells <= 1.00 / 0.765; SPARC wells <= 7.08 / 5.62. The OSP2 table's rho_b columns are not used here;
+the N1 key is rho_c, so the same sites are re-valued in rho_c and the interval logic is applied to that variable.
+
+  site                              bound (per Mpc)   rho_c [kg/m^3]   rho_c/rho_c0    mu_eff(N1)/mu0   mu_eff [per Mpc]   vs bound
+  forest z=2.0                       l 17.02        6.1336e-26     2.7000e+01     5.1962e+00       1.0288e+03        PASS
+  forest z=3.0                       l 17.02        1.4539e-25     6.4000e+01     8.0000e+00       1.5840e+03        PASS
+  z 3400                             l 198.2        8.9366e-17     3.9339e+10     1.9834e+05       3.9271e+07        PASS
+  BBN 0.1 MeV                        l 8.89e+06     1.7562e-01     7.7309e+25     8.7925e+12       1.7409e+15        PASS
+  KiDS well 1e10 r=1kpc              u 1            6.4224e-21     2.8272e+06     1.6814e+03       3.3292e+05        FAIL
+  KiDS well 1e11 r=1kpc              u 1            7.1384e-21     3.1423e+06     1.7727e+03       3.5099e+05        FAIL
+  KiDS well 1e12 r=1kpc              u 1            7.2239e-21     3.1800e+06     1.7832e+03       3.5308e+05        FAIL
+  SPARC well 1e9 r=1kpc              u 7.08         3.7680e-21     1.6586e+06     1.2879e+03       2.5500e+05        FAIL
+  SPARC well 1e10 r=1kpc             u 7.08         6.4224e-21     2.8272e+06     1.6814e+03       3.3292e+05        FAIL
+  SPARC well 1e11 r=1kpc             u 7.08         7.1384e-21     3.1423e+06     1.7727e+03       3.5099e+05        FAIL
+
+  forest rho_c interval [6.1336e-26, 1.4539e-25]; KiDS well rho_c interval [6.4224e-21, 7.2239e-21]
+  the well bottom is 4.645 dex above the forest top  => the rho_c intervals do NOT overlap => NOT CLOSED
+  (OSP2's own words: the closure is 'stiffness keys that are functions of local densities alone' on rho_b and
+   (rho_b, n); rho_c is a different variable and its site intervals are separated by ~4.5-5 dex. N1 is therefore
+   OUTSIDE OSP2's overlap closure -- kill K5 does not fire.)
+
+  BUT the same table read as BOUNDS: N1's mu_eff at the host-well sites is
+    KiDS wells 2.5500e+05 to ... per Mpc against the OSP2 bound <= 1.00  (violated by 5.41 decades)
+    SPARC wells 2.5500e+05 per Mpc against <= 7.08 (violated by 4.56 decades)
+    the record's constant mu0 = 198/Mpc already violates the KiDS bound by 2.30 decades; N1 makes
+    the well-side violation 3.11 decades WORSE. So N1 escapes OSP2's overlap class but not the one-stiffness problem:
+    at galactic carrier densities the amplitude weighting gives a stiffness 3-6 orders too large for the wells,
+    which is the same statement as T1b's: the carrier is switched off in galaxies.
+
+  two one-line implications, printed here and quantified in T3/T4:
+   (i) mu_eff(R_sun)/mu0 = sqrt(rho_c(R_sun)/rho_c0): with the record's local dark density 7e-22 kg/m^3 this is
+       555.1 -- the MW would sit at eta_eff = sqrt(rho_c/rho_c0) eta0, i.e. no MOND;
+   (ii) a density-keyed mu cannot give two values at one rho_c: the MW's own K_z, q_rho and V_c demands sit at
+        the same solar-circle carrier density (factor <= 1.5 apart) and are quantified in T3.
+
+written QW6_MADELUNG_CARRIER_results.json (T1 part)
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

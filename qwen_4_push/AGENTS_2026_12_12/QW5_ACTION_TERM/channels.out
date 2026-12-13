@@ -1,0 +1,105 @@
+
+==============================================================================
+A1 -- the carrier Euler-Lagrange equation of the printed F[C,Q]
+==============================================================================
+d/dx(dF/dC_x) - dF/dC  =
+   (eta**2*x**3*(-C(x) + Q(x)) + x*(x**2 + C(x) - Q(x))*Derivative(C(x), (x, 2)) - 2*(x**2 + C(x) - Q(x))*Derivative(C(x), x))/(eta**2*x**3*(x**2 + C(x) - Q(x)))
+multiplied by eta^2 x^2 (so the coefficient of W' is exactly +1):
+   0
+residual of  eta^2 x^2 * EL  minus  (C_xx - 2 C_x/x + eta^2 x^2 W'(p))  = 0
+and  eta^2 x^2 W'(p)  =  eta^2 (Q-C)/(1-p)  since x^2 p = Q-C:
+   0
+=> C_xx - 2 C_x/x = -eta^2 (Q-C)/(1-p) : the record's printed radial equation (in x units).
+
+==============================================================================
+A2 -- the Q-variation: delta F / delta Q  (the record's multiplier slot)
+==============================================================================
+delta F/delta Q(x) = x^2 W'(p) * d/dQ[(Q-C)/x^2] = W'(p)  exactly -- algebraic, no derivative.
+sympy: dF/dQ = (-C(x) + Q(x))/(x**2 + C(x) - Q(x))    (equals W'(p): True )
+delta F[Q+eps*phi] / delta eps |_{eps=0} = (-C(x) + Q(x))*phi(tau, x)/(x**2 + C(x) - Q(x))
+derivatives of the variation phi present: []
+=> no integration by parts, hence NO boundary term, hence no flux from the Q-variation.
+
+==============================================================================
+A3 -- the shell law, the shell energy, and the lambda-linearity (is lambda free?)
+==============================================================================
+EL expression (set = 0),  V = -(1+lam)/X  i.e.  L = Xdot^2/2 + (1+lam)/X :
+   (lambda + Xd(tau)**2*Derivative(Xd(tau), (tau, 2)) + 1)/Xd(tau)**2    =>  X_tautau = -(1+lam)/X^2  (INWARD, the printed law)
+EL expression (set = 0),  L = Xdot^2/2 - (1+lam)/X  (the printed string as T - U) :
+   (-lambda + Xd(tau)**2*Derivative(Xd(tau), (tau, 2)) - 1)/Xd(tau)**2    =>  X_tautau = +(1+lam)/X^2  (OUTWARD)
+Hamiltonian energy,  L = Xdot^2/2 + (1+lam)/X :   (-lambda + Xd(tau)*Derivative(Xd(tau), tau)**2/2 - 1)/Xd(tau)
+Hamiltonian energy,  L = Xdot^2/2 - (1+lam)/X :   (lambda + Xd(tau)*Derivative(Xd(tau), tau)**2/2 + 1)/Xd(tau)
+the record's printed energy is  Xdot^2/2 - (1+lam)/X  and its printed law is inward:
+BOTH follow from L = Xdot^2/2 + (1+lam)/X, NEITHER from the printed string as T - U.
+=> the printed action's shell term carries a sign typo; the EOM and the energy agree with
+   each other and disagree with the printed string by one sign.  D1; no flux depends on it.
+
+lambda enters the shell integrand linearly: d/dlambda[-(1+lam)/X] = -1/X.
+|dS/dlambda| = 1/X > 0 for every X, so a promoted field lambda has NO stationary point.
+and the continuity's multiplier is not free either: it is W'(p), a function of the state (A2).
+
+==============================================================================
+B -- the five channels, exact charge flux at a surface x_s
+==============================================================================
+Convention: J = charge per unit tau through the surface, positive inward.
+
+CH1  multiplier slot: J_CH1 = 0 identically.
+     reason: A2 -- the Q-variation is algebraic; no Q_tau and no Q_x anywhere in S;
+     lambda's own equation does not exist (A3).  Witness: derivatives_of_phi = [] above.
+
+CH2  clock density coupling  -(1+lam)/X :  J_CH2 = 0 identically.
+     reason: d/dlambda of the coupling is -1/X (a force term); there is no lambda-gradient,
+     no lambda-velocity and no Q in the coupling.  The clock density enters p and the
+     enclosed charge (1+lam) -- i.e. the force and the potential -- never a current.
+
+CH3a moving surface (the record's own law, CHAIN5 A3):
+     dQ_encl/dtau = 4 pi x_s^2 N(x_s) (Xdot_s - V(x_s)),  exactly 0 at a material surface.
+
+CH3b field boundary at the surface: the F-boundary term is [Pi_C dC], Pi_C = C_x/(eta^2 x^2).
+     Pi_C = dF/dC_x = Derivative(C(x), x)/(eta**2*x**2)
+     Dirichlet end: dC = 0 kills it.  Natural end: Pi_C != 0 -- a CARRIER flux.
+     It is not a charge flux: Q = C + x^2 p identically (p = (Q-C)/x^2), so a boundary
+     change of C at fixed Q is exactly a boundary change of x^2 p; the charge budget of
+     the surface is the label flux of CH3a alone.  OCS1 C1: the phantom's mean is 0.
+     Q - (C + x^2 p) = 0   (identity)
+
+CH4  F[C,Q] cross term  x^2 W((Q-C)/x^2):  J_CH4 = 0 identically.
+     A2: dF/dQ = W'(p) algebraic.  If Q were varied freely at fixed C:
+     W'(p) = 0  <=>  p = [0]   <=>  Q = C : the cross term would pin the charge
+     to the carrier and delete the polarization.  No transport, no flux.
+
+CH5  Xdot^2/2 kinetic term:  J_CH5 = 0 identically.
+     d(Xdot^2/2)/dlambda = 0 and d/dQ = 0.  Its surface content is ENERGY:
+     Xdot^2/2 at the moving end plus the boundary work L2 Xdot_max - L1 Xdot_min (A3 of
+     QW5_FORMATION_ENERGY).  Energy is not charge.
+
+==============================================================================
+C -- the conservation lemma on a polynomial witness
+==============================================================================
+witness  N = A(tau)(1+x^2);  V from continuity exactly:  V = x*(-3*x**2 - 5)*Derivative(A(tau), tau)/(15*(x**2 + 1)*A(tau))
+Q_encl(tau) = 4*pi*(3*Xs(tau)**2 + 5)*A(tau)*Xs(tau)**3/15
+dQ_encl/dtau = 4*pi*(15*A(tau)*Xs(tau)**2*Derivative(Xs(tau), tau) + 15*A(tau)*Derivative(Xs(tau), tau) + 3*Xs(tau)**3*Derivative(A(tau), tau) + 5*Xs(tau)*Derivative(A(tau), tau))*Xs(tau)**2/15
+4 pi x_s^2 N(x_s)(Xdot_s - V(x_s)) = 4*pi*(15*(Xs(tau)**2 + 1)*A(tau)*Derivative(Xs(tau), tau) + (3*Xs(tau)**2 + 5)*Xs(tau)*Derivative(A(tau), tau))*Xs(tau)**2/15
+RESIDUAL = 0
+free symbols of the identity (must contain no eta, no W, no p, no C): ['tau']
+
+==============================================================================
+D -- phantom once: the +1 coefficients, and the doubled variant
+==============================================================================
+shell equation with coefficient cW_shell on W': -cW_shell*(-C(Xd(tau)) + Q(Xd(tau)))/((-(-C(Xd(tau)) + Q(Xd(tau)))/Xd(tau)**2 + 1)*Xd(tau)**2) + (lambda + 1)/Xd(tau)**2 + Derivative(Xd(tau), (tau, 2)) = 0
+the record's law is the cW_shell = 1 case (QW5_FORMATION_ENERGY A4): True
+coefficient of W in F: cW_field (record: +1)
+energy bookkeeping: F-derivative = -int W' V dlambda, shell derivative = +int cW_shell W' V dlambda
+coincidence requires cW_shell = cW_field = 1; the doubled variant (2 in either slot) leaves
+the spurious source  (cW-1) W' V  != 0.  That is TW2's content.
+
+==============================================================================
+SUMMARY
+==============================================================================
+channel fluxes: {"CH1": "0", "CH2": "0", "CH3a": "4*pi*x_s^2*N(x_s)*(Xdot_s - V(x_s))", "CH3b": "0 (as a charge flux)", "CH4": "0", "CH5": "0"}
+identically zero: CH1, CH2, CH3b, CH4, CH5 (5 of 6 entries)
+nonzero: CH3a only, and exactly 0 at a material surface
+=> the action's charge flux is purely kinematic; F[C,Q] never enters it.
+
+wrote channels.json / channels.out
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

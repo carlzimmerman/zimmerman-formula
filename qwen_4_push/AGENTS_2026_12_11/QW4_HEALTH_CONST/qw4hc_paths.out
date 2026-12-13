@@ -1,0 +1,57 @@
+# QW4HC path checks. Carl's decision wave 2026-12-11. Information only; adopts nothing;
+# changes no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+# exact rational arithmetic (fractions.Fraction) + sympy; no floating input; no network.
+# source pins: see SOURCES.md; record matrix transcribed from DRV1/Scalar.lean
+# total division: x/0 = 0 (Mathlib div_zero) modelled by tdiv; exact Fractions
+
+[PASS] K1 -- F1: instantiated scalar_healthy conclusion is FALSE at (eps,alpha)=(0,0)
+    measured: {"A(0,0)": "0", "B(0,0)": "0", "conjuncts": [false, false, true, false], "cs2(0,0)": "0", "instantiated_conclusion": false}
+    threshold: exactly A=B=cs2=0 under total division, hence 0 < A, 0 < B, 0 < cs2 all false
+    sources: DRV1/Scalar.lean:90-97; FROZEN_CRITERIA.md F1
+    note: the ratio conjunct B/A = cs2 is true (0/0 totalises to 0 = 0); the three positivity conjuncts are the false ones. The record implication stays vacuously true because its hypotheses fail (K2); what is refuted is the instantiated CONCLUSION.
+[PASS] K2 -- F2: the placed point lies in NEITHER the health region NOR the ghost band
+    measured: {"-2/3 < eps < 0 at 0": false, "0 < alpha < 2 at 0": false, "0 < eps at 0": false, "ghost_band_contains_point": false, "health_region_contains_point": false}
+    threshold: both hypothesis sets evaluate to False at (0,0)
+    sources: DRV1/Scalar.lean:90-93, :113-114; FROZEN_CRITERIA.md F2
+[PASS] K3 -- F3: reduced_scalar identity COLLAPSES at the action constants (4 vs 0)
+    measured: {"M00": "0", "M02": "-4", "M11": "0", "M12": "0", "M22": "4", "Schur-complement LHS": "4", "difference": "4", "reduced RHS": "0", "witness (eps,k,omega,r)": ["0", "1", "0", "1"]}
+    threshold: LHS - RHS != 0 at the witness, under total division
+    sources: DRV1/Scalar.lean:82-87; FROZEN_CRITERIA.md F3
+    note: reduced_scalar assumes k != 0, eps != 0, r != 0; at eps = 0 all three of M00, M11 and the RHS denominators vanish, and the totalised reading gives 4 != 0.
+[PASS] K4 -- F4a: det(km1M eps k omega r) = -16 eps k^4 Delta, identically; det(0,.) = 0
+    measured: {"claimed factorization": "-16*eps**2*k**6*r - 48*eps**2*k**4*omega**2*r + 32*eps*k**6 - 32*eps*k**4*omega**2*r", "det at eps = 0": "0", "det(km1M) expanded": "-16*eps**2*k**6*r - 48*eps**2*k**4*omega**2*r + 32*eps*k**6 - 32*eps*k**4*omega**2*r", "difference simplifies to": "0", "second factor equals dispersion_is_det Delta": true}
+    threshold: symbolic difference exactly 0; det at eps=0 identically 0
+    sources: DRV1/Scalar.lean:24-33, :100-110; FROZEN_CRITERIA.md F4a
+[PASS] K5 -- F4b: kerVec(omega,k) = (-omega,k,0) is annihilated by every row of km1M at eps=0
+    measured: {"kerVec": "(-omega, k, 0)", "rational spot checks (k,omega,r)": [["0", "0", "0"], ["0", "0", "0"], ["0", "0", "0"]], "symbolic row products": ["0", "0", "0"]}
+    threshold: all three row products identically 0 and 0 at every rational witness
+    sources: DRV1/Scalar.lean:24-33; FROZEN_CRITERIA.md F4b
+    note: the zero mode is nontrivial whenever (omega,k) != (0,0); the dispersion setting already excludes k = 0. This is the Lean counterpart of KM1 C2: at alpha = 0 there is no solution.
+[PASS] K6 -- F5: c_s^2 is path-dependent at the origin (1 along alpha=eps, 0 along alpha=1)
+    measured: {"exact identity diag - 1 = -5 eps/(2+3 eps)": true, "exact identity fixed = eps/(2+3 eps)": true, "instance eps=1/10 alpha=1": "1/23", "instance eps=1/10 diagonal": "19/23", "table": [{"cs2(alpha=1)": "1/23", "cs2(alpha=eps)": "19/23", "diag - 1": "-4/23", "eps": "1/10", "fixed - 0": "1/23", "gap": "18/23"}, {"cs2(alpha=1)": "1/203", "cs2(alpha=eps)": "199/203", "diag - 1": "-4/203", "eps": "1/100", "fixed - 0": "1/203", "gap": "198/203"}, {"cs2(alpha=1)": "1/2003", "cs2(alpha=eps)": "1999/2003", "diag - 1": "-4/2003", "eps": "1/1000", "fixed - 0": "1/2003", "gap": "1998/2003"}, {"cs2(alpha=1)": "1/20003", "cs2(alpha=eps)": "19999/20003", "diag - 1": "-4/20003", "eps": "1/10000", "fixed - 0": "1/20003", "gap": "19998/20003"}, {"cs2(alpha=1)": "1/200003", "cs2(alpha=eps)": "199999/200003", "diag - 1": "-4/200003", "eps": "1/100000", "fixed - 0": "1/200003", "gap": "199998/200003"}, {"cs2(alpha=1)": "1/2000003", "cs2(alpha=eps)": "1999999/2000003", "diag - 1": "-4/2000003", "eps": "1/1000000", "fixed - 0": "1/2000003", "gap": "1999998/2000003"}]}
+    threshold: exact 19/23 vs 1/23 at eps=1/10; exact identities and strict monotone approach on eps = 10^-1..10^-6; the two paths differ at every tabulated eps
+    sources: DRV1/Scalar.lean:90-97; FROZEN_CRITERIA.md F5
+    note: the identity and the two instance values are Lean-certified (C-H); the LIMIT readings 1 and 0 are table-reads here, as frozen.
+[PASS] K7 -- F6: non-vacuity - the predicate is TRUE at the family member (eps,alpha)=(1,1)
+    measured: {"A(1,1)": "20", "B(1,1)": "4", "cs2(1,1)": "1/5"}
+    threshold: exactly 20, 4, 1/5 and all positive; ratio identity holds
+    sources: DRV1/Scalar.lean:90-97; FROZEN_CRITERIA.md F6
+[PASS] K8 -- corroboration: the Schur complement equals A omega^2 - B k^2 for generic eps
+    measured: {"difference (sympy, generic eps)": "0", "difference numerator factor": "0"}
+    threshold: symbolic difference simplifies to 0 (generic, i.e. away from eps=0, r=0, k=0)
+    sources: DRV1/Scalar.lean:82-87
+    note: this is the identity reduced_scalar proves under k != 0, eps != 0, r != 0; K3 exhibits its collapse exactly where those hypotheses fail.
+[PASS] K9 -- corroboration: dispersion_is_det also degenerates at eps = 0
+    measured: {"A omega^2 - B k^2 - 4/(r eps) Delta": "0", "at eps=0 (totalised): A omega^2 - B k^2": "0", "at eps=0: Delta at (k,omega,r)=(1,0,1)": "-2", "iff-value at eps=0:": ["(A om^2 - B k^2 = 0)", "True", "(Delta = 0)", "False"]}
+    threshold: identity holds off eps=0; at eps=0 the totalised A omega^2 - B k^2 is 0 while Delta need not vanish (witness 1,0,1: Delta = -2), so the iff fails there
+    sources: DRV1/Scalar.lean:100-110
+    note: arithmetic remark, not a Lean statement in this lane.
+[PASS] K10 -- anchor: the script matrix is the Lean file matrix (all 9 entries)
+    measured: {"entries": ["(0,0) 2 * r * eps * k ^ 2 -> 2*eps*k**2*r", "(0,1) 0 -> 0", "(0,2) -4 * k ^ 2 -> -4*k**2", "(1,0) 0 -> 0", "(1,1) -2 * eps * k ^ 2 -> -2*eps*k**2", "(1,2) om * k * (-4 - 6 * eps) -> k*omega*(-6*eps - 4)", "(2,0) -4 * k ^ 2 -> -4*k**2", "(2,1) om * k * (-4 - 6 * eps) -> k*omega*(-6*eps - 4)", "(2,2) 4 * k ^ 2 + 6 * om ^ 2 - 18 * (1 + eps) * om ^ 2 -> 4*k**2 - omega**2*(18*eps + 18) + 6*omega**2"], "entries found in Scalar.lean": 9, "mismatches at 3 rational points": {}}
+    threshold: 9 entries, identical at 3 exact rational points each
+    sources: DRV1/Scalar.lean:24-33
+    note: transcription anchor: a typo in either matrix would break this check.
+
+QW4HC COMPLETE: 10/10 checks PASS.
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled;
+adopts nothing; changes no gate word.

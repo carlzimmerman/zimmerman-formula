@@ -1,0 +1,46 @@
+QW6_BOLTZ3_RECONCILE phase instrument (P1): the record-level l=0/l=1 equation diff
+
+THE ONE-LINE DIFF (theta = k Theta_1, as the engine stores it):
+  tight coupling :  dTheta_0 = -theta/3 + Phi'   theta' = k^2 Theta_0            + k^2 Psi
+  full hierarchy :  dTheta_0 = -theta   - Psi'   theta' = k^2(Theta_0-2Theta_2)/3 + k^2 Psi
+
+PROVENANCE OF THE 3: Theta(k,mu) = sum_l (-i)^l (2l+1) Theta_l P_l(mu) gives
+  int mu P_1 dmu/2 = 1/3  and  int mu Theta dmu/2 = -i Theta_1, while the momentum flux
+  T^0_i = (4/3) rho v_i fixes v_gamma = 3 Theta_1, i.e. theta_gamma = 3 k Theta_1.
+The tight-coupling pair IS the fluid conservation system (continuity
+delta' = -(4/3)theta + 4Phi', Euler theta' = k^2 delta/4 + k^2 Psi) written for the PHYSICAL
+velocity but stored in the slot the full hierarchy reads as the Legendre coefficient.
+One slot, two variables, ratio exactly 3.
+
+The repaired pair (this lane), one normalisation -- the exact Legendre moments:
+  l=0 : Theta_0' = -k Theta_1 + Phi'          l=1 : Theta_1' = k(Theta_0-2Theta_2)/3 + k Psi/3
+  drag: -Gamma(Theta_1 - v_b/3);  baryon: (Gamma/R)(3 k Theta_1 - theta_b)
+
+  tau_tc  k [/Mpc]   dTh0(tc.pub)  dTh0(full.pub)  ratio   | dTh0(tc.rep)  dTh0(full.rep)  ratio
+    2.0  0.0010  +1.1732e-04  -2.4057e-04  -2.0505   | +1.1407e-04  +1.1407e-04  +1.00000
+    2.0  0.0493  -1.4712e-02  -4.6735e-02  +3.1766   | -1.7891e-02  -1.7891e-02  +1.00000
+    2.0  0.1000  -1.7857e-02  -5.4912e-02  +3.0751   | +1.6288e-02  +1.6288e-02  +1.00000
+    6.0  0.0010  +1.1907e-04  -2.4627e-04  -2.0683   | +1.3352e-04  +1.3352e-04  +1.00000
+    6.0  0.0493  -1.3115e-02  -4.9773e-02  +3.7951   | -5.0128e-03  -5.0128e-03  +1.00000
+    6.0  0.1000  +2.1208e-02  +6.5503e-02  +3.0887   | -4.1697e-03  -4.1697e-03  +1.00000
+   10.0  0.0010  +1.0796e-04  -1.7372e-04  -1.6091   | +1.4196e-04  +1.4196e-04  +1.00000
+   10.0  0.0493  -4.3112e-03  -2.8213e-02  +6.5441   | +3.2251e-03  +3.2251e-03  +1.00000
+   10.0  0.1000  -2.6108e-02  -8.2826e-02  +3.1724   | -4.1413e-02  -4.1413e-02  +1.00000
+
+  tau_tc  k [/Mpc]   dTh1(tc.pub)  dTh1(full.pub)  ratio   | dTh1(tc.rep)  dTh1(full.rep)  ratio
+    2.0  0.0010  -2.1737e-04  -3.9925e-04  +1.8367   | -8.6519e-05  -9.0418e-05  +1.04506
+    2.0  0.0493  -2.4892e-02  -1.0105e-02  +0.4060   | -1.3457e-03  -1.3510e-03  +1.00389
+    2.0  0.1000  +6.3326e-02  +1.3755e-02  +0.2172   | +1.9623e-02  +1.9614e-02  +0.99951
+    6.0  0.0010  -2.4247e-04  -4.4565e-04  +1.8380   | -9.2809e-05  -9.6551e-05  +1.04032
+    6.0  0.0493  +1.5129e-02  -1.8170e-03  -0.1201   | +7.5657e-03  +7.5611e-03  +0.99940
+    6.0  0.1000  -6.7454e-02  -2.2176e-02  +0.3288   | -2.3813e-02  -2.3815e-02  +1.00011
+   10.0  0.0010  -2.5448e-04  -4.6524e-04  +1.8282   | -9.5785e-05  -9.9446e-05  +1.03822
+   10.0  0.0493  +2.1902e-02  -1.9256e-03  -0.0879   | +7.1480e-03  +7.1439e-03  +0.99943
+   10.0  0.1000  -6.5454e-02  -2.2973e-02  +0.3510   | -1.0859e-02  -1.0863e-02  +1.00034
+
+P1 (dTheta_0 full/tc, max |ratio-1| over the table):  published 5.5441  ->  repaired 0.00e+00
+P1 (dTheta_1 full/tc, max |ratio-1| over the table):  repaired 4.51e-02
+  frozen line: <= 0.05 with the repair (the O(1/Gamma) truncation of the switch seeding), and the published value must be the 3.18-3.80 class.
+
+Termination: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED;
+footings never pooled; adopts nothing; changes no gate word.

@@ -1,0 +1,23 @@
+== build: the record's L2 (HCK1 A5 hck1_a5.py), sympy, seconds: 6.8
+== M4 control: the exact counter on synthetic polynomials of known count
+   p1 (deg 6, roots 1, -2, -3+-4i, -5 double): A 5 (cert True, ambiguous 0) B 5 (cert True) Routh-left 10 (degenerate False); expect N_- 5, axis 0 -> CONTROL PASS
+   p2 (deg 4, one +-2i pair): A 1 (cert False, ambiguous 2) B 1 (cert False) Routh-left None (degenerate True); expect N_- 1, axis 2 -> CONTROL PASS
+   p3 (deg 5, -1 triple, 2 double): A 3 (cert True, ambiguous 0) B 3 (cert True) Routh-left 6 (degenerate False); expect N_- 3, axis 0 -> CONTROL PASS
+   M4 PASS
+== C1: S* lead window (8x13 = 930 points), eta in {100,1000,2000,3000,5000,10000}
+   eta 100: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [3.5 s]
+      M5 count-claim N_- = nd+1 = 4: rejected by exact methods: True
+   eta 1000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [4.2 s]
+      M5 count-claim N_- = nd+1 = 4: rejected by exact methods: True
+   eta 2000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [4.3 s]
+      M5 count-claim N_- = nd+1 = 4: rejected by exact methods: True
+   eta 3000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [5.0 s]
+      M5 count-claim N_- = nd+1 = 4: rejected by exact methods: True
+   eta 5000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [3.8 s]
+      M5 count-claim N_- = nd+1 = 4: rejected by exact methods: True
+   eta 10000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [5.4 s]
+      M5 count-claim N_- = nd+1 = 4: rejected by exact methods: True
+== C2: 16 binary-corner states, eta in {1000,3000}, 4 s-corners
+   states 16 x 2 eta x 4 points = 128; states with a failing point: 0 -> C2 EXACT COUNT PASS
+== C3: 8 theta = 0 corner states (a, H_l, gamma; P0 = A0 = 0), eta = 3000, 4 s-corners
+   states 8 x 4 points = 32; nd = 2; states failing: 0 -> C3 EXACT COUNT PASS

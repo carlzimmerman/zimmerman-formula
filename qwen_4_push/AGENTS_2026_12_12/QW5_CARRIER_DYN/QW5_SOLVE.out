@@ -1,0 +1,73 @@
+====================================================================================================
+QW5_CARRIER_DYN  W2 machinery controls
+====================================================================================================
+W2a eta=0 exact family C=a u^3 (a=0.3): max|C_num - a u^3| = 3.908e-14  (<= 1e-12 required)
+     uniform rho~ = 3a/(4 pi) = 0.071619724 ; measured spread 1.665e-16
+W2b E5 normalised residual: 1001 nodes 1.065e-06 ; 2001 nodes 2.670e-07 ; ratio 3.991 (>=3.5 required)
+W2c |T_from_quadratic(C,u) - T| max = 0.000e+00  (<= 1e-12 required)
+W2 :: eta=0 control PASS ; convergence PASS ; algebra PASS
+
+====================================================================================================
+QW5_CARRIER_DYN  W3 the derived family, six cells, benchmark mu = 198/Mpc, footings separate
+====================================================================================================
+c|canonical  eta=1.812092  MAX EXTENT over the amplitude scan u_max=2.4797 (4.4934/eta) = 0.0221 x_ta  < x_ta => NO matched-donor member reaches turnaround
+m|canonical  eta=1.812092  MAX EXTENT over the amplitude scan u_max=2.4797 (4.4934/eta) = 0.0221 x_ta  < x_ta => NO matched-donor member reaches turnaround
+p|canonical  eta=1.812092  MAX EXTENT over the amplitude scan u_max=2.4797 (4.4934/eta) = 0.0221 x_ta  < x_ta => NO matched-donor member reaches turnaround
+c|alt        eta=1.648373  MAX EXTENT over the amplitude scan u_max=2.7260 (4.4934/eta) = 0.0221 x_ta  < x_ta => NO matched-donor member reaches turnaround
+m|alt        eta=1.648373  MAX EXTENT over the amplitude scan u_max=2.7260 (4.4934/eta) = 0.0221 x_ta  < x_ta => NO matched-donor member reaches turnaround
+p|alt        eta=1.648373  MAX EXTENT over the amplitude scan u_max=2.7260 (4.4934/eta) = 0.0221 x_ta  < x_ta => NO matched-donor member reaches turnaround
+W3 :: FAIL - no matched-donor member reaches turnaround at the benchmark (see above)
+
+the reach law measured here (three stiffnesses, frozen ladder):
+   mu= 198.0000/Mpc eta=1.8121e+00 u_max=2.4797 eta*u_max=4.4934
+   mu=  19.8000/Mpc eta=1.8121e-01 u_max=24.7968 eta*u_max=4.4934
+   mu=   1.9800/Mpc eta=1.8121e-02 u_max=247.9681 eta*u_max=4.4934
+   => a held member reaches 3.5 x_ta only if eta <= (eta*u_max)/(3.5 x_ta); at these nodes eta_limit = 1.145003e-02 (mu_limit = 1.2511/Mpc)
+
+====================================================================================================
+QW5_CARRIER_DYN  W3c matched-donor members across the descriptive mu ladder (post hoc, never evidence)
+====================================================================================================
+   c|canonical  mu=198.000000/Mpc eta=1.8121e+00 : NO matched-donor member (u_max/x_ta = 0.022)
+   c|canonical  mu= 19.800000/Mpc eta=1.8121e-01 : NO matched-donor member (u_max/x_ta = 0.221)
+   c|canonical  mu=  1.980000/Mpc eta=1.8121e-02 : NO matched-donor member (u_max/x_ta = 2.212)
+   c|canonical  mu=  0.198000/Mpc eta=1.8121e-03 a3=+1.2221e-05 C(0.8x)=+4.940764e+00 C(x)=+8.926508e+00 ratio=0.553493 T(x)=358.2624 x_z=284.32 pos=Y (stored +0.605/+0.134)
+   c|canonical  mu=  0.019800/Mpc eta=1.8121e-04 a3=+6.6239e-08 C(0.8x)=+1.192257e-02 C(x)=+1.980223e-02 ratio=0.602082 T(x)=113.7405 x_z=281.28 pos=Y (stored +0.605/+0.134)
+   c|canonical  mu=  0.001980/Mpc eta=1.8121e-05 a3=+6.5933e-10 C(0.8x)=+1.171252e-04 C(x)=+1.940701e-04 ratio=0.603520 T(x)=112.6368 x_z=281.08 pos=Y (stored +0.605/+0.134)
+   c|alt        mu=198.000000/Mpc eta=1.6484e+00 : NO matched-donor member (u_max/x_ta = 0.022)
+   c|alt        mu= 19.800000/Mpc eta=1.6484e-01 : NO matched-donor member (u_max/x_ta = 0.221)
+   c|alt        mu=  1.980000/Mpc eta=1.6484e-02 : NO matched-donor member (u_max/x_ta = 2.211)
+   c|alt        mu=  0.198000/Mpc eta=1.6484e-03 a3=+1.0755e-05 C(0.8x)=+5.916273e+00 C(x)=+1.070348e+01 ratio=0.552743 T(x)=427.6126 x_z=312.59 pos=Y (stored +0.334/-0.060)
+   c|alt        mu=  0.019800/Mpc eta=1.6484e-04 a3=+5.5696e-08 C(0.8x)=+1.312871e-02 C(x)=+2.181179e-02 ratio=0.601909 T(x)=125.1218 x_z=309.25 pos=Y (stored +0.334/-0.060)
+   c|alt        mu=  0.001980/Mpc eta=1.6484e-05 a3=+5.5418e-10 C(0.8x)=+1.287458e-04 C(x)=+2.133360e-04 ratio=0.603488 T(x)=123.7870 x_z=309.03 pos=Y (stored +0.334/-0.060)
+
+record-amplitude matched-donor member (C(x) = the stored outer carrier):
+   c|canonical  mu=0.040702/Mpc eta=3.7251e-04 C(0.8x)=+0.053440 C(x)=+0.089432 ratio=0.597548 (window [0.512,1]) T(0.8x)=92.5936 T(x)=117.5772 rho_min=+1.136e-08 x_z=281.672 -> stored A=114.4520 B=119.9722
+   c|alt        not bracketed by the ladder -> NOT EVALUATED
+
+====================================================================================================
+QW5_CARRIER_DYN  W4 record comparison (descriptive, no threshold)
+====================================================================================================
+   c|canonical  stored C(0.8x)=+0.605201 C(x)=+0.134054 ratio=+0.221504 -> OUTSIDE the window [0.512,1]
+   m|canonical  stored C(0.8x)=+0.606718 C(x)=+0.134054 ratio=+0.220950 -> OUTSIDE the window [0.512,1]
+   p|canonical  stored C(0.8x)=+0.603604 C(x)=+0.134054 ratio=+0.222090 -> OUTSIDE the window [0.512,1]
+   c|alt        stored C(0.8x)=+0.334005 C(x)=-0.059728 ratio=-0.178823 -> OUTSIDE the window [0.512,1]
+   m|alt        stored C(0.8x)=+0.334917 C(x)=-0.059728 ratio=-0.178336 -> OUTSIDE the window [0.512,1]
+   p|alt        stored C(0.8x)=+0.333108 C(x)=-0.059728 ratio=-0.179304 -> OUTSIDE the window [0.512,1]
+   :: 6/6 stored ratios outside [0.512, 1]
+
+   c|canonical  y=1.605201 R(y,x)=142.863016 B_stored=119.972247 excess=+22.890769
+   m|canonical  y=1.606718 R(y,x)=142.930880 B_stored=119.972247 excess=+22.958633
+   p|canonical  y=1.603604 R(y,x)=142.791537 B_stored=119.972247 excess=+22.819290
+   c|alt        y=1.334005 R(y,x)=143.047470 B_stored=120.005700 excess=+23.041769
+   m|alt        y=1.334917 R(y,x)=143.096617 B_stored=120.005700 excess=+23.090917
+   p|alt        y=1.333108 R(y,x)=142.999179 B_stored=120.005700 excess=+22.993479
+
+====================================================================================================
+QW5_CARRIER_DYN  robustness - the alternative held reading source = 1+C (the QW4 K7 form)
+====================================================================================================
+   c|canonical  u_max=2.4797 (0.0221 x_ta) ; no matched-donor member at the benchmark
+   c|alt        u_max=2.7260 (0.0221 x_ta) ; no matched-donor member at the benchmark
+
+====================================================================================================
+W2 PASS ; W3 FAIL (no member reaches turnaround at the benchmark) ; run 102.96 s ; peak RSS 76.89 MB
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

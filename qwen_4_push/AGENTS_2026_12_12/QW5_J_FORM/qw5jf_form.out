@@ -1,0 +1,85 @@
+== build: the record's L2, pencil and junction rows (HCK1 A5), re-instantiated  [9.3 s]
+   the frozen state grid: 64 corners (a, H_l, gamma, P0, A0, Q0 in {1/2,2} x {1/2,2} x {1/2,2} x {0,7/10} x {0,3/10} x {4/5,5/4}), H_t = 1, m_L = 0, sigma_E = K = 1, theta = 1 (the four-row class)
+   the frozen window: Re s-hat in [0.05, 1.0] (8 points) x Im s-hat in [-1.5, 1.5] (13 points); eta in {10, 100, 1000, 10000}
+== Q1 S1: the kinetic symbol G := [s^2] M at GENERAL parameters (exact, sympy) ==
+   G = diag(-2*a - e_r*eta**2/(H_l*Q0**2), 0, 0, -sigma_E/(8*K))
+   every off-diagonal entry identically zero: True ;  G equals the stated diagonal exactly: True
+   the two zero slots are exactly u_x and u_y; the nonzero entries are -(2a + e eta^2/(H_l Q0^2)) < 0 and -sigma_E/(8K) < 0 whenever a, H_l, Q0, K, sigma_E > 0 and e >= 0
+   => rank G = 2, ker G = span(e_ux, e_uy), signature (2 negative, 2 zero), at EVERY state and EVERY e
+== Q0: the interior column and the Laplace reduction at GENERAL parameters (exact) ==
+   rows_int = (-1, -sigma_E lam_i/(8K), 0, 0) exactly: True
+   => Laplace expansion along the interior column gives  det B = d0 - (sigma_E/(8K)) lam_i d1,
+      d0 = det of the three exterior columns in rows (1,2,3), d1 = the same in rows (0,2,3).
+== Q1 S3: the symmetrizer on the constraint-reduced symbol (exact) ==
+   G_red = diag(-(2a + e eta^2/(H_l Q0^2)), -sigma_E/(8K));  H_red = diag(1/(2a + e eta^2/(H_l Q0^2)), 8K/sigma_E)
+   H_red G_red = -I_2 exactly: True ; H_red symmetric positive definite for a, K, sigma_E > 0, e >= 0
+   => the definite boundary form is b(v) = v^T H_red G_red v = -|v|^2, constant 1, on the propagating slots
+   at S*        G_red = diag(-1, -sigma_E/(8*K)) ; H_red = diag(1, 8*K/sigma_E) ; H_red G_red = -I_2
+   at A4corner  G_red = diag(-4, -sigma_E/(8*K)) ; H_red = diag(1/4, 8*K/sigma_E) ; H_red G_red = -I_2
+== control M6: reproduce the record at S*, e = 0.2, eta = 100 and 1000 (QW4's certified ratios) ==
+   M6 eta=100    cert 104 bad  0 | min 2.281015e-03 median 2.285164e-03 ratio 9.981845e-01 | argmin ['1', '-3/2'] (refined) | -> no zero
+   M6 eta = 100: ratio 0.998184534 vs QW4 0.998200 (rel 1.55e-05, line 1e-3) -> PASS
+   M6 eta=1000   cert 104 bad  0 | min 2.404590e-04 median 2.404634e-04 ratio 9.999816e-01 | argmin ['1', '-3/2'] (refined) | -> no zero
+   M6 eta = 1000: ratio 0.999981640 vs QW4 0.999982 (rel 3.60e-07, line 1e-3) -> PASS
+== control M7: the record's thinnest A4-class margin AT ITS OWN REPORTED POINT, state (2, 1/2, 1, 1/2, 7/10, 3/10, 5/4), e = 0, eta = 10, s-hat = (3/50, 0) ==
+   M7 scan eta=10     cert 104 bad  0 | min 5.315953e-03 median 1.636818e-01 ratio 3.247736e-02 | argmin ['1/20', '0'] | -> no zero
+   M7: at the record's reported point abs(Delta) = 3.591836104e-06 (line 3.591836e-06, rel 2.89e-08) ; median over the frozen scan = 1.636818362e-01 ; ratio = 2.194401e-05 (line 2.189e-05, rel 2.47e-03) -> PASS
+   M7 note (reported, not graded): this lane's confined minimiser, run from the same scan minimum, lands at s-hat = ['1/20', '0'] with min 5.315953e-03 -- NOT at the record's point.  The record's own minimiser is grid-fragile; that fragility is the reason its thinnest margin is not the infimum (Q2).
+== control M8: bisection on sigma_min from the M7 minimum (the resolution the record's minimiser lacked) ==
+   coarse bracket on Re s_hat: [119/2000, 121/2000] ; sigma_min at the ends 2.505e-04 / 2.591e-04
+   polish: bracket [0.059993205664449892, 0.059993205664449913] -> s_hat* = 29996602832224953/500000000000000000 ; sigma_min 60/100 digits 1.114073e-17 / 1.114073e-17
+   M8: s_hat* = 29996602832224953/500000000000000000 (0.059993205664450) ; sigma_min = 1.114073e-17 ; nstable 3 ; resid 1e-79 -> PASS
+== Q2 (1): the collapse certification at the M8 point (frozen criteria (z1)-(z7)) ==
+   (z1) nstable = 3 = nd 3 ; smallest |Re lam|/|lam| over the stable roots = 1.000e+00 (line 1e-3)
+   (z2) min root separation / |lam| over the three stable roots = 1.552471e-02 (line 1e-2): no coalescence
+   (z3) worst root residual = 1e-79 (line 1e-40)
+   (z4) abs(Delta) at 29996602832224953/500000000000000000 : 2.634899e-17 (60 digits) / 2.634899e-17 (100 digits); |D60/D100 - 1| = 1e-63 (line 1e-20)
+   (z5) second algorithm (LAPACK svd null vectors, double precision): |det| = 1.819397e-15, sigma_min = 1.760362e-15 -> relative difference from the 60-digit path = 6.80e+01 (line 1e-10)
+   (z1..z5) stable roots: ['(-7.030164579 + 0.0j)', '(-9.709376847 + 0.0j)', '(-9.862489087 + 0.0j)'] ; lam_i = (10.01797976 + 0.0j)
+   (z6) |s-hat - s-hat*| = 1e-02 : |Delta|(-) 5.319568e-03  |Delta|(+) 5.204652e-03  ratio to the distance 0.526211
+   (z6) |s-hat - s-hat*| = 1e-03 : |Delta|(-) 5.292407e-04  |Delta|(+) 5.280224e-04  ratio to the distance 0.528632
+   (z6) |s-hat - s-hat*| = 1e-04 : |Delta|(-) 5.287164e-05  |Delta|(+) 5.285945e-05  ratio to the distance 0.528655
+   (z6) |s-hat - s-hat*| = 1e-05 : |Delta|(-) 5.286618e-06  |Delta|(+) 5.286496e-06  ratio to the distance 0.528656
+   (z6) |s-hat - s-hat*| = 1e-06 : |Delta|(-) 5.286563e-07  |Delta|(+) 5.286551e-07  ratio to the distance 0.528656
+   (z6) linear collapse over 4 decades: slope in [0.5262, 0.5287] -> inside [0.2, 2.0]: True
+   (z7) record zero rule at that state and eta = 10: median 1.636818e-01 ; abs(Delta)/median = 1.610e-16 (line 1e-6) -> ZERO
+   kernel vector at the zero (c_ext1, c_ext2, c_ext3, c_int) = ['-0.354817', '(-0.80191 + 0.0j)', '(-0.479097 + 0.0j)', '(0.0388643 + 0.0j)'] ; |B c| = 1.689e-17 ; singular values ['1.40697', '1.30411', '0.56543', '2.53971e-17']
+   sequence 2: Q0 = 5/4 - 1e-01 at fixed s-hat* : abs(Delta) = 1.163813e-02 ; ratio to |dQ0| = 0.116381
+   sequence 2: Q0 = 5/4 - 3e-02 at fixed s-hat* : abs(Delta) = 2.497427e-03 ; ratio to |dQ0| = 0.083248
+   sequence 2: Q0 = 5/4 - 1e-02 at fixed s-hat* : abs(Delta) = 7.708348e-04 ; ratio to |dQ0| = 0.077083
+   sequence 2: Q0 = 5/4 - 3e-03 at fixed s-hat* : abs(Delta) = 2.254361e-04 ; ratio to |dQ0| = 0.075145
+   sequence 2: Q0 = 5/4 - 1e-03 at fixed s-hat* : abs(Delta) = 7.461025e-05 ; ratio to |dQ0| = 0.074610
+   sequence 2: Q0 = 5/4 - 3e-04 at fixed s-hat* : abs(Delta) = 2.232745e-05 ; ratio to |dQ0| = 0.074425
+   sequence 2: Q0 = 5/4 - 1e-04 at fixed s-hat* : abs(Delta) = 7.437203e-06 ; ratio to |dQ0| = 0.074372
+   => certified zero (z1)-(z7): True
+== Q2 (2): the class screen — 64 corners x 4 eta rungs x the frozen 8x13 scan (+ confined minimiser) ==
+   ... 8 of 64 corners screened (65 s)
+   ... 16 of 64 corners screened (139 s)
+   ... 24 of 64 corners screened (218 s)
+   ... 32 of 64 corners screened (322 s)
+   ... 40 of 64 corners screened (432 s)
+   ... 48 of 64 corners screened (533 s)
+   ... 56 of 64 corners screened (658 s)
+   ... 64 of 64 corners screened (830 s)
+   cells: 256 ; cells with the record zero rule firing: 0 ; thinnest ratio 7.603650e-05 at eta 10 corner {'a': '2', 'Hl': '1/2', 'gam': '1/2', 'P0': '7/10', 'A0': '0', 'Q0': '5/4'}
+   thinnest ratio by eta rung:
+      eta 10     : thinnest ratio 7.603650e-05 (corner {'a': '2', 'Hl': '1/2', 'gam': '1/2', 'P0': '7/10', 'A0': '0', 'Q0': '5/4'}, argmin ['29/480', '0']) ; cells below 1e-4: 2 of 64
+      eta 100    : thinnest ratio 9.608293e-05 (corner {'a': '2', 'Hl': '2', 'gam': '2', 'P0': '7/10', 'A0': '0', 'Q0': '4/5'}, argmin ['16/35', '0']) ; cells below 1e-4: 1 of 64
+      eta 1000   : thinnest ratio 2.610270e-04 (corner {'a': '2', 'Hl': '2', 'gam': '2', 'P0': '7/10', 'A0': '0', 'Q0': '4/5'}, argmin ['16/35', '0']) ; cells below 1e-4: 0 of 64
+      eta 10000  : thinnest ratio 2.623118e-04 (corner {'a': '1/2', 'Hl': '2', 'gam': '2', 'P0': '7/10', 'A0': '3/10', 'Q0': '4/5'}, argmin ['589/1680', '0']) ; cells below 1e-4: 0 of 64
+== Q2 (3): the eta tail at fixed s-hat (the ladder's behaviour, reported not graded) ==
+   A4corner  s_hat (1/4, 0)   : 10:5.6958e-02 30:3.3991e-02 100:2.7330e-02 300:2.7162e-02 1000:2.7515e-02 3000:2.7665e-02 10000:2.7723e-02 30000:2.7740e-02 100000:2.7746e-02
+   A4corner  s_hat (1/2, 1/4) : 10:9.2959e-02 30:5.9762e-02 100:5.4640e-02 300:5.4033e-02 1000:5.3921e-02 3000:5.3899e-02 10000:5.3892e-02 30000:5.3891e-02 100000:5.3890e-02
+   A4corner  s_hat (1, 1/2)   : 10:1.4247e-01 30:1.0783e-01 100:1.0151e-01 300:1.0025e-01 1000:9.9871e-02 3000:9.9767e-02 10000:9.9731e-02 30000:9.9721e-02 100000:9.9718e-02
+   S*        s_hat (1/4, 0)   : 10:6.1921e-02 30:2.4401e-02 100:1.9169e-02 300:1.8349e-02 1000:1.8130e-02 3000:1.8074e-02 10000:1.8055e-02 30000:1.8049e-02 100000:1.8047e-02
+   S*        s_hat (1/2, 1/4) : 10:7.4009e-02 30:5.4188e-02 100:5.1187e-02 300:5.0704e-02 1000:5.0573e-02 3000:5.0539e-02 10000:5.0528e-02 30000:5.0525e-02 100000:5.0524e-02
+   S*        s_hat (1, 1/2)   : 10:1.5791e-01 30:1.3616e-01 100:1.3271e-01 300:1.3215e-01 1000:1.3199e-01 3000:1.3195e-01 10000:1.3194e-01 30000:1.3194e-01 100000:1.3194e-01
+== verdicts ==
+   Q1 S1/S2: SYMMETRIZER IMPOSSIBLE (exact) -- ker G = span(e_ux,e_uy) at every state and every e, so E^s (dim 3) meets ker G in >= 1 dimension and no symmetric H makes v^T H G v definite on E^s (Lean L2).
+   Q1 S3: SYMMETRIZER CONSTRUCTED (scope: constraint-reduced symbol; constant 1) -- G_red = diag(-(2a+e eta^2/(H_l Q0^2)), -sigma_E/(8K)), H_red = its inverse magnitude diagonal, H_red G_red = -I_2, b(v) = -|v|^2.
+   Q2: NO-GO (collapse on a named family) -- a certified zero of the interface determinant at a point of the record's own four-row class: state (2, 1/2, 1, 1/2, 7/10, 3/10, 5/4), theta = 1, eta = 10, s-hat* = 29996602832224953/500000000000000000; |Delta| = 0.5287 x |s-hat - s-hat*| over four decades; the record's zero rule fires (ratio 1.61e-16).
+   The sequence: s-hat -> s-hat* at fixed state and eta drives |Delta| -> 0 linearly; the second sequence Q0 -> 5/4 at fixed s-hat* does the same.
+   Consequence: no delta > 0 has |Delta| >= delta on the class; J is not a theorem for it.
+   LANE WORD: NO-GO (collapse on a named family)
+   A5's word stays unchanged either way: this lane produces the ingredient; the owner decides whether the word changes. Nothing here adopts anything or changes a gate word.
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

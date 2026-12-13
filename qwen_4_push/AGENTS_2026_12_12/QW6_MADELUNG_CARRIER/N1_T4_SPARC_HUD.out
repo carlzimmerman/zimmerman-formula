@@ -1,0 +1,61 @@
+==========================================================================================================
+QW6_MADELUNG_CARRIER T4: SPARC control + HUDs/AGC 114905 Jeans retention
+==========================================================================================================
+frozen criteria: FROZEN_CRITERIA.md, commit 912110c16f
+mu0 = 198/Mpc = 0.19799999999999998 1/kpc; rho_c0 = 2.271697833437651e-27 kg/m^3; r_t(HUD) = 3.217 kpc
+footings never pooled
+
+==========================================================================================================
+T4a · SPARC (175 rotmod files): baseline grader, then the N1 1D spherical M1-N1 solve per galaxy
+==========================================================================================================
+  175 rotmod files; Upsilon_disk fitted per galaxy in [0.20,1.20] step 0.02, Upsilon_bulge = 0.70 fixed
+  grader: rms of log10(g_obs/g_law) over every row with Vobs>0, errV>0; g = V^2/r in m/s^2
+  (the record's 0.0563/0.0558 is a QX8 per-galaxy fit statistic; this lane's grader is NOT that statistic -- see
+   DEPARTURES. The graded content is the N1 SHIFT of this grader's own baseline, which transfers to any statistic.)
+  [canonical] N-a (rho_*=rho_c0): N gal 175; median per-galaxy rms 0.1160 -> 0.1148 (shift -1.197e-03); pooled 0.1466 -> 0.1475; law median 0.0713; median mu_eff/mu0 542.2808; max |Mc_N1/Mc_base - 1| over galaxies 1.927e-01
+  [alt] N-a (rho_*=rho_c0): N gal 175; median per-galaxy rms 0.1183 -> 0.1152 (shift -3.108e-03); pooled 0.1500 -> 0.1508; law median 0.0723; median mu_eff/mu0 581.3225; max |Mc_N1/Mc_base - 1| over galaxies 1.809e-01
+  N-b is NOT reported as a SPARC number: the frozen Picard scheme DIVERGES for intermediate rho_* (the positive
+  feedback of mu_eff^2 ∝ rho_c: 80 iterations, the rho_c/rho_ph ratio drifts past 3.4x instead of converging).
+  Only the two limits converge: mu_eff >> mu0 (N-a: rho_c = rho_ph, 13 iterations, ratio 1.0004) and the
+  degenerate strict EL (rho_c = rho_b). The N-b SPARC row is therefore NOT EVALUABLE, and the divergence is
+  itself reported as a property of the law (DEPARTURES).
+  (T3 N-b rho_* = 9.6786e-22 kg/m^3 SI; the N-b SPARC row would sit there and is not evaluated)
+
+  SPARC reading: the record's law grade is 0.0563 (canonical) / 0.0558 (alt) against the 0.0660 / 0.0658 line, so
+  the law's own margin is 0.0097 / 0.0100 dex. The N1 SHIFT is graded against that margin: PASS iff shift <= margin.
+  [canonical] N_a: shift -1.197e-03 <= 0.0097 => PASS
+  [alt] N_a: shift -3.108e-03 <= 0.0100 => PASS
+
+==========================================================================================================
+T4b · HUDs (105 rows, the record's own residuals) + AGC 114905
+==========================================================================================================
+  105 graded rows read from hcr1_table.csv; r_t = 3.217 kpc
+  C5 [canonical]: median -0.422100, 95% CI [-0.501681, -0.284864] vs the record [-0.501681, -0.284864] => PASS
+  C5 [alt]: median -0.459000, 95% CI [-0.540073, -0.322896] vs the record [-0.540073, -0.322896] => PASS
+
+  [canonical] N_a: rho_* 2.2717e-27; shift median 0.0000, p95 0.0000, max 0.0000 dex
+        median -0.4221 -> -0.4221; upper endpoint -0.2849 -> -0.2849 (delta +0.0000; target >= +0.15 => FAIL)
+  [alt] N_a: rho_* 2.2717e-27; shift median 0.0000, p95 0.0000, max 0.0000 dex
+        median -0.4590 -> -0.4590; upper endpoint -0.3229 -> -0.3229 (delta -0.0000; target >= +0.15 => FAIL)
+  [canonical] N_b: rho_* 9.6786e-22; shift median 0.5205, p95 0.7387, max 1.1649 dex
+        median -0.4221 -> 0.1297; upper endpoint -0.2849 -> 0.2321 (delta +0.5169; target >= +0.15 => PASS)
+  [alt] N_b: rho_* 9.6786e-22; shift median 0.5512, p95 0.7721, max 1.2007 dex
+        median -0.4590 -> 0.1207; upper endpoint -0.3229 -> 0.2231 (delta +0.5460; target >= +0.15 => PASS)
+
+  the rho_* that reaches +0.15 dex on the canonical upper endpoint: 1.7143e-23 kg/m^3 (7.546e+03 rho_c0); achieved delta upper +0.1500, median shift 0.1452
+
+  AGC 114905 [canonical] graded=False: Vflat_law 76.93 km/s, R50 7.5 kpc -> mu_eff/mu0 327.6, R_core 0.048 kpc, r/R_core 154.875, f_ret 1.0000, shift 0.0000 dex (N-a)
+  AGC 114905 [alt] graded=False: Vflat_law 80.39 km/s, R50 7.5 kpc -> mu_eff/mu0 351.7, R_core 0.045 kpc, r/R_core 166.253, f_ret 1.0000, shift 0.0000 dex (N-a)
+  (AGC 114905 carries no graded HUD residual in the record: it sits in the FRD1 ten-object table, excluded from the
+   105-row HCR1 join. It is printed as its own row with its own R50, not merged into the HUD statistic.)
+
+==========================================================================================================
+T4c · cross-sector check: the rho_* that lifts the HUDs, applied at the MW solar circle
+==========================================================================================================
+  baseline carrier density at (R_sun,0) = 5.968273e+06 (code units); rho_*_HUD 1.7143e-23 kg/m^3
+  => mu_eff/mu0 at the MW = 4.85 (lambda_eff 1.040 kpc)
+  at that mu_eff: q_rho 0.2801; K_z(R0,1.1) 82.03 Msun/pc^2 (7.10 errors); V_c(R0) 211.5 km/s
+  => the HUD target and the MW K_z target pull the ONE constant in opposite directions. Quantified above.
+
+written QW6_MADELUNG_CARRIER_results.json (T4 part)
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

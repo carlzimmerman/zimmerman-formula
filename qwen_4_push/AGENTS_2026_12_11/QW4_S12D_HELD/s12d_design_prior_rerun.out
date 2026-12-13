@@ -1,0 +1,45 @@
+PASS D1 ricci-from-christoffel identity, general p,h (40/40)
+PASS D2 contracted Bianchi, general h, general p (40/40)
+INFO antisymmetric-part probe: Bianchi holds = True (symmetry hypothesis not load-bearing; physical h is symmetric)
+PASS D3a frozen-sector forcing reduces to SPINE4 required_reaction_divergence RHS  :: req=['-2*a*k*m*vz', '0', '0', '0']
+PASS D3b general forcing p^a R_ab = -(rho (p.u) u_b + 2 m h00 (raised p)^0 delta_b0)
+INFO sector(1/2,1/4): solutions = 0
+PASS D4a sector control: slow comoving data (vx=1/2, vz=1/4, 2vz^2=1/8<1) INCONSISTENT inside the sector (record obstruction reproduced)
+INFO sector(0,sqrt(2)/2): solutions = 1
+INFO sector boundary solution (aa,bb,cc,dd) = ['0', '0', '1/2', '1/2']
+PASS D4b sector control: vz^2=1/2, vx=0 CONSISTENT inside the sector (held_boundary_mode analogue)
+INFO frozen-dir slow: p.u = 0 (must be 0); 2vz^2 = 1/8 (<1); |v|^2 = 5/16 (<1)
+INFO [frozen-slow] particular solution exact: True (params set 0: ['x5', 'x7', 'x8'])
+INFO [frozen-slow] h (rows 0..3) =
+INFO [frozen-slow]   ['0', '-1/2', '0', '19/16']
+INFO [frozen-slow]   ['-1/2', '19/30', '0', '0']
+INFO [frozen-slow]   ['0', '0', '11/30', '0']
+INFO [frozen-slow]   ['19/16', '0', '0', '0']
+INFO [frozen-slow] h00 = 0 ; residual check rerun:
+INFO [frozen-slow]   all zero: True
+PASS D5a outside-sector SLOW comoving witness exists (frozen direction)
+INFO oblique slow: p.u = 0 (must be 0); normSq(p) = 23/16
+INFO [oblique-slow] particular solution exact: True (params set 0: ['x5', 'x7', 'x8'])
+INFO [oblique-slow] h (rows 0..3) =
+INFO [oblique-slow]   ['0', '-31/368', '0', '87/368']
+INFO [oblique-slow]   ['-31/368', '12/23', '0', '0']
+INFO [oblique-slow]   ['0', '0', '11/46', '0']
+INFO [oblique-slow]   ['87/368', '0', '0', '0']
+INFO [oblique-slow] h00 = 0 ; residual check rerun:
+INFO [oblique-slow]   all zero: True
+PASS D5b outside-sector SLOW comoving witness exists (oblique direction)
+INFO [window-exit] particular solution exact: True (params set 0: ['x5', 'x7', 'x8'])
+INFO [window-exit] h (rows 0..3) =
+INFO [window-exit]   ['0', '0', '0', '7/48']
+INFO [window-exit]   ['0', '1/2', '0', '0']
+INFO [window-exit]   ['0', '0', '1/2', '0']
+INFO [window-exit]   ['7/48', '0', '0', '0']
+INFO [window-exit] h00 = 0 ; residual check rerun:
+INFO [window-exit]   all zero: True
+PASS D5c outside-sector witness exists at window exit vz^2=9/8>1/2 (record sufficiency branch, unrestricted polarization)
+PASS D6 canonical-gradient stress divergence scales as eps^2 (holder amplitude enters the held charge channel only at second order)
+PASS D7 transverse {1,2}-block reaction invisible to the divergence constraint (3-parameter family, arbitrary sigma/tau/upsilon)  :: ker=['0', '0', '0', '0']
+PASS D8 comoving moving-source witness exists (p.u=0, raised(p)^0=1!=0, u!=0)
+PASS D9 stress-free clause load-bearing: held system solved with h00=1 != 0 by a NONZERO reaction R whose divergence matches the D3 forcing (lapse-zero fails without R=0)  :: R00=-11/4 R11=31/32 R33=-3/64 R01=5/6 div=['-1/2', '0', '0', '0']
+
+SUMMARY: 13 PASS, 0 FAIL

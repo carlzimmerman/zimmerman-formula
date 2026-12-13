@@ -1,0 +1,120 @@
+============================================================================================================
+QW9_G16P_SHAPE · the G16-P shape pass: do the four free structures collapse, and does the shape pass?
+============================================================================================================
+lane QW9_G16P_SHAPE, qwen_4_push wave 2026-12-12; FROZEN_CRITERIA.md committed alone first (5498a0cd31).
+footings never pooled: canonical a0 = 9.360324825027975e-11, alt a0 = 1.1312035414413022e-10 m/s^2
+registered conditions: R1 = C-M1 (record's zero-new-parameter 2D carrier, mu = 198/Mpc);
+R2 = C-SPH-LC; R3 = C-SPH-LQ (the round continuation with the law form named).
+comparator: S1 = the record's exact AQUAL field (PSR1's solver).
+
+level f = 2.0: 380 x 332 cells; dR = 0.100 kpc to 20 kpc then x1.040; dz first 0.0050 kpc x1.030 (dz at z 0.1 / 1 / 5 kpc: 0.0078 / 0.0341 / 0.1542); box R, z to 3044 / 3046 kpc; dR at R0 0.100
+census mcm: M_baryon = 6.646114e+10 Msun (4 pi sum of 2-pi-omitted cell masses); M_b(s < 8.122) = 4.909014e+10
+
+============================================================================================================
+S1 · the record's exact AQUAL field (comparator, not a registered condition)
+============================================================================================================
+S1-EXACT       canonical q=0.07619 Kz=  92.39 d= 11.82 43chi2=  215.5 A*=1.1268 (-5.66 s) chi2dof=0.466 M80=5.74 (-1.24 s) Vc=215.3 196.1 188.1 183.5 180.3 178.2  FAIL
+   exact-field phantom: max |rho_ph| = 4.7330e+08 Msun/kpc^3 ; q_rho(phantom) = 0.07619 ; quad = 0.85841
+S1-EXACT       alt       q=0.07415 Kz=  96.98 d= 13.90 43chi2=  303.9 A*=1.0375 (-3.26 s) chi2dof=0.389 M80=6.28 (-0.17 s) Vc=220.5 203.3 195.7 191.3 188.2 186.1  FAIL
+   exact-field phantom: max |rho_ph| = 5.6526e+08 Msun/kpc^3 ; q_rho(phantom) = 0.07415 ; quad = 0.86194
+
+============================================================================================================
+R1 · C-M1: the record's zero-new-parameter 2D carrier, mu = 198/Mpc
+============================================================================================================
+R1-M1          canonical q=0.66825 Kz=  68.68 d=  1.04 43chi2=   67.4 A*=1.1904 (-3.85 s) chi2dof=0.217 M80=5.67 (-1.38 s) Vc=196.5 183.3 180.8 179.0 177.5 176.2  FAIL
+   solve residual ||D rho_c - mu^2 V rho_ph||/||mu^2 V rho_ph|| = 6.804e-14 (line 1e-10)
+   q_rho 0.668248 -> kill margin 0.70 - q = +0.031752 ; Kz(1.1) = 68.6772 (1.035 errors) ; Vc(R0) = 196.51 km/s
+   gates fired: G1_qrho,G3_vc,G4_A ; kill_qrho = True
+R1-M1          alt       q=0.66404 Kz=  69.63 d=  1.47 43chi2=   64.0 A*=1.0974 (-1.44 s) chi2dof=0.258 M80=6.19 (-0.33 s) Vc=199.1 189.4 187.9 186.5 185.2 184.1  FAIL
+   solve residual ||D rho_c - mu^2 V rho_ph||/||mu^2 V rho_ph|| = 6.700e-14 (line 1e-10)
+   q_rho 0.664038 -> kill margin 0.70 - q = +0.035962 ; Kz(1.1) = 69.6266 (1.467 errors) ; Vc(R0) = 199.07 km/s
+   gates fired: G1_qrho,G3_vc ; kill_qrho = True
+
+============================================================================================================
+R2/R3 · the round continuations, law form named (q_rho = 1 by construction)
+============================================================================================================
+R2-SPH-LC      canonical q=1.00000 Kz=  71.06 d=  2.12 43chi2=   53.7 A*=1.1518 (-4.95 s) chi2dof=0.358 M80=5.70 (-1.33 s) Vc=215.2 193.2 185.3 181.2 178.7 177.0  FAIL
+   analytic q_rho = 1 ; grid-sampled 0.99688 ; grid-sampled quad = +0.00156 ; gates fired: G2_kz,G4_A
+R2-SPH-LC      alt       q=1.00000 Kz=  72.39 d=  2.72 43chi2=   51.7 A*=1.0613 (-2.54 s) chi2dof=0.296 M80=6.23 (-0.27 s) Vc=220.3 200.1 192.7 188.9 186.4 184.9  FAIL
+   analytic q_rho = 1 ; grid-sampled 0.99668 ; grid-sampled quad = +0.00166 ; gates fired: G2_kz,G4_A
+R3-SPH-LQ      canonical q=1.00000 Kz=  67.99 d=  0.72 43chi2=   65.7 A*=1.2611 (-1.83 s) chi2dof=0.231 M80=5.40 (-1.93 s) Vc=203.2 181.2 175.5 173.0 171.7 171.0  FAIL
+   analytic q_rho = 1 ; grid-sampled 0.99839 ; grid-sampled quad = +0.00081 ; gates fired: G3_vc
+R3-SPH-LQ      alt       q=1.00000 Kz=  69.05 d=  1.20 43chi2=   61.0 A*=1.1555 (+0.32 s) chi2dof=0.238 M80=5.92 (-0.87 s) Vc=207.4 188.0 183.0 180.8 179.7 179.1  FAIL
+   analytic q_rho = 1 ; grid-sampled 0.99819 ; grid-sampled quad = +0.00091 ; gates fired: G3_vc
+
+============================================================================================================
+CONTROLS K1-K8 (all must PASS before any word)
+============================================================================================================
+K1 law off (a0 x 1e-8): phantom and response relative to the live scales: canonical 1.066e-08 1.495e-08 / alt 1.082e-08 1.558e-08 (line 1e-6) -> PASS
+K2 R1 solve residuals: 6.804e-14 / 6.700e-14 (line 1e-10) -> PASS
+K3 canonical q 0.668248 vs QW6 0.668248 (+0.000%) ; Kz 68.677 vs 68.677 (+0.000%)
+K3 alt       q 0.664038 vs QW6 0.664038 (+0.000%) ; Kz 69.627 vs 69.627 (-0.000%)
+   max |dev| = 0.0000% (line 2%) -> PASS
+K4 canonical Kz 92.394 vs CFG514 90.0 (+2.66%) vs QW6 92.39 (+0.00%) ; q_rho 0.07619
+K4 alt       Kz 96.977 vs CFG514 94.8 (+2.30%) vs QW6 96.98 (-0.00%) ; q_rho 0.07415
+   max |dev| = 2.660% (line 2%) -> FAIL
+K5 grid ladder f = 1.5 vs 2.0 (R1): building the ladder grid ...
+   level f = 1.5: 286 x 250 cells; dR = 0.133 kpc to 20 kpc then x1.053; dz first 0.0067 kpc x1.040 (dz at z 0.1 / 1 / 5 kpc: 0.0103 / 0.0456 / 0.2022); box R, z to 3104 / 3021 kpc; dR at R0 0.133
+   canonical dq=+0.772% dKz=-0.129% dVc=-0.086%
+   alt       dq=+0.782% dKz=-0.148% dVc=-0.099%
+   max |change| = 0.7815% (line 2%) -> PASS
+K6 footing tag: R1 canonical q 0.668248 vs alt 0.664038 (|dq| 0.004210 > 1e-6) ; a0 tags 9.360324825027975e-11 / 1.1312035414413022e-10 -> PASS
+K7 round construction: R2-SPH-LC/canonical q=1.0 (grid 0.99688) quad +0.00156 ; R2-SPH-LC/alt q=1.0 (grid 0.99668) quad +0.00166 ; R3-SPH-LQ/canonical q=1.0 (grid 0.99839) quad +0.00081 ; R3-SPH-LQ/alt q=1.0 (grid 0.99819) quad +0.00091 -> PASS
+K8 R2-SPH-LC   canonical Kz 71.056 vs 71.056 (+0.00%) ; Vc 215.2 vs 215.2 (+0.01%) ; A* 1.1518 vs 1.1518 (+0.00%)
+K8 R2-SPH-LC   alt       Kz 72.389 vs 72.389 (+0.00%) ; Vc 220.3 vs 220.3 (-0.02%) ; A* 1.0613 vs 1.0613 (+0.00%)
+K8 R3-SPH-LQ   canonical Kz 67.991 vs 67.991 (-0.00%) ; Vc 203.2 vs 203.2 (-0.02%) ; A* 1.2611 vs 1.2611 (-0.00%)
+K8 R3-SPH-LQ   alt       Kz 69.046 vs 69.046 (-0.00%) ; Vc 207.4 vs 207.4 (-0.01%) ; A* 1.1555 vs 1.1555 (-0.00%)
+   max |dev| = 0.022% (line 2%) -> PASS
+
+CONTROLS: 7/8 PASS -> A CONTROL FAILED
+
+============================================================================================================
+Exact derivations U1-U4 (sympy: qw9_sym.out, 12/12) — numerical re-check here
+============================================================================================================
+U1a kernel mass by quadrature = 1.000000000 (exact 1)
+U1b gain at k = 0 / 0.03 / 0.198 / 1 / 10 / 1e3: 1.000000 1.000000 0.977558 0.500000 0.037725 0.000392 0.000000
+U2 s at (0, R_sun) and (R_sun, 0) = 8.122000 / 8.122000 (equal) -> q_rho = 1 for any s-only density
+U3 mu_LC - mu_LQ at x = 0.1 / 1 / 10: -0.008110 -0.118034 -0.042158
+U4 nu_LC - nu_LQ at gN/a0 = 0.1 / 1 / 10: +0.384937 +0.203820 +0.042799
+-> PASS
+
+============================================================================================================
+The collapse table: the four free structures F1-F4 against the three conditions
+============================================================================================================
+  R1-M1
+    F1 ABSENT (the linearized carrier has no Q-slot; the source is the exact AQUAL phantom) provenance: READING (linearization of the EL: QW6 D1)
+    F2 FIXED (a 3D elliptic PDE; unique solution, U1c) provenance: READING (the 2D lift is QW6's modelling step)
+    F3 FIXED (AQUAL gradient, mu = x/(1+x)) provenance: READING (a completion of an algebraic law, U4)
+    F4 FIXED (LC)     provenance: READING (the branch is chosen, not derived)
+  R2-SPH-LC
+    F1 ABSENT (the profile is the law's algebraic enclosed excess, not the EL at Q) provenance: READING (bypasses the carrier EL)
+    F2 FIXED (s-only) provenance: READING (the round continuation is a choice)
+    F3 FIXED (Newton of the round density) provenance: READING (a completion)
+    F4 FIXED (LC)     provenance: READING (the branch is chosen)
+  R3-SPH-LQ
+    F1 ABSENT (the profile is the law's algebraic enclosed excess, not the EL at Q) provenance: READING (bypasses the carrier EL)
+    F2 FIXED (s-only) provenance: READING (the round continuation is a choice)
+    F3 FIXED (Newton of the round density) provenance: READING (a completion)
+    F4 FIXED (LQ)     provenance: READING (the branch is chosen)
+
+============================================================================================================
+THE GRADE (frozen rule section 6)
+============================================================================================================
+  R1-M1       canonical: q 0.6682  Kz +1.04 err  Vc -21.1 km/s  A* -3.85 s  fired G1_qrho,G3_vc,G4_A   FAIL
+              alt      : q 0.6640  Kz +1.47 err  Vc -23.8 km/s  A* -1.44 s  fired G1_qrho,G3_vc        FAIL
+  R2-SPH-LC   canonical: q 1.0000  Kz +2.12 err  Vc -2.4 km/s  A* -4.95 s  fired G2_kz,G4_A           FAIL
+              alt      : q 1.0000  Kz +2.72 err  Vc -2.6 km/s  A* -2.54 s  fired G2_kz,G4_A           FAIL
+  R3-SPH-LQ   canonical: q 1.0000  Kz +0.72 err  Vc -14.4 km/s  A* -1.83 s  fired G3_vc                FAIL
+              alt      : q 1.0000  Kz +1.20 err  Vc -15.5 km/s  A* +0.32 s  fired G3_vc                FAIL
+
+  registered conditions passing all six gates on BOTH footings: NONE
+  SHAPE-PASS requires (i) 4/4 collapse, (ii) a unique shape, (iii) all six gates both footings.
+  (i) and (ii) hold for all three registered conditions; (iii) holds for none:
+    R1 fails G1 (q_rho 0.664-0.668 < 0.70), G3 (V_c(R0) -21.1 / -23.8 km/s) and G4 on canonical (-3.8 sigma);
+    R2 fails G2 (Kz +2.12 / +2.72 errors) and G4 (A* -4.95 / -2.54 sigma) on both footings;
+    R3 fails G3 only (V_c(R0) -14.4 / -15.5 km/s, 2.9x / 3.1x the 5 km/s line).
+  Therefore the frozen rule gives G16-OPEN with the obstruction printed above.
+
+elapsed 142.5 s ; results -> QW9_G16P_SHAPE_results.json
+WORD: G16-OPEN (no registered condition's unique shape passes the frozen row on both footings).
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

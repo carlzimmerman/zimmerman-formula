@@ -1,0 +1,14 @@
+# QW8_WIRE_K12 Lean build. qwen_4_push wave 2026-12-12. Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+# TWINS must fail ON CONTENT: T1 to compile (error inside the twin); T2 by the premise
+# counter (printed 9, the frozen gate is 8); T3 by the conjunct counter (printed 25, the
+# frozen gate is 26). CONTROLS must compile and print their frozen counts.
+T T1_k12_k1_zero                     exit 1 errors 1 own-file errors 1  REJECTED (error inside the twin)
+    first: qwen_4_push/AGENTS_2026_12_12/QW8_WIRE_K12/twins/T1_k12_k1_zero.lean:19:44: error: unsolved goals
+T T2_premise_retained                exit 0 errors 0 premises 9 conjuncts 26  REJECTED by G3 (premise count 9 != 8)
+T T3_drop_conjunct                   exit 0 errors 0 premises 8 conjuncts 25  REJECTED by G3 (conjunct count 25 != 26)
+# twins rejected on content: 3/3
+C C1_old_master_reproduced           exit 0 errors 0 premises 9 conjuncts 25 axiom-lines 26 (standard 26)  COMPILES; OLD MASTER REPRODUCED (9, 26)
+C C2_k12_instantiation               exit 0 errors 0 axiom-lines 3 (standard 3)  COMPILES (k1 = 1, k2 = 1/8, H = diag(1,8) != I)
+C C3_real_v3                         exit 0 errors 0 premises 8 conjuncts 26 axiom-lines 3 (standard 3)  COMPILES (8 premises, 26 conjuncts)
+# controls: 3/3 compile with their frozen counts
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

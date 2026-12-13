@@ -1,0 +1,152 @@
+====================================================================================================
+QW7D_K12_QSLOT  Part B (QSLOT)  reproduce S7, identify W'(p), re-solve with the Q variation enforced
+====================================================================================================
+frozen criteria: qwen_4_push/AGENTS_2026_12_12/QW7D_K12_QSLOT/FROZEN_CRITERIA.md (commit 94b4657039, alone first)
+record machinery: qwen_4_push/AGENTS_2026_12_12/QW5_CARRIER_STATIONARY/scripts/qw5cs_common.py (read-only import; build_member = QW5_INNER_MATCH's frozen
+  construction; the charge is the record's own Q_rec = M3 + compensated shell table - matched debit)
+footings never pooled: canonical a0 = 9.3603e-11, alt a0 = 1.1312e-10, separate in every cell line
+
+## B1  reproduce S7 (max|dF/dQ| = max|W'(p)|), S2 and S3a of QW5CS_RES.out
+   F[C,Q] = Int[(C_u)^2/(2 eta^2 u^2) + u^2 W(p)]du,  p = (Q-C)/u^2,  W'(p) = p/(1-|p|)
+   dF/dQ = sum_u dL/dQ du = Int W'(p) du  (slot V3), so max|dF/dQ| = max|W'(p)| over [0,U]
+
+   cell         max|W'(p)| (lane) record S7 (print) rel dev   record S7 (JSON) rel dev   S6-implied
+   c|canonical  1.489777861e-03 1.489777000e-03 5.777e-07 1.489776699e-03 7.797e-07 2.012e-09
+        max|p| 1.487561721152e-03 vs the record's own S6 p_absmax 1.487561721155e-03 (rel 2.22e-12)
+        S2 max|R4| inner 2001 nodes 1.154632e-14 (record print 1.155e-14, JSON 1.154632e-14, rel 0.00e+00)  |  S3a at 27263 nodes 2.842171e-14 (JSON 2.842171e-14, rel 0.00e+00)
+   m|canonical  1.542354906e-03 1.542352000e-03 1.884e-06 1.542351770e-03 2.034e-06 5.881e-08
+        max|p| 1.539979702407e-03 vs the record's own S6 p_absmax 1.539979620769e-03 (rel 5.30e-08)
+        S2 max|R4| inner 2001 nodes 1.154632e-14 (record print 1.155e-14, JSON 1.154632e-14, rel 0.00e+00)  |  S3a at 27282 nodes 2.842171e-14 (JSON 2.842171e-14, rel 0.00e+00)
+   p|canonical  1.434443304e-03 1.434443000e-03 2.117e-07 1.434443271e-03 2.282e-08 7.288e-08
+        max|p| 1.432388617051e-03 vs the record's own S6 p_absmax 1.432388519191e-03 (rel 6.83e-08)
+        S2 max|R4| inner 2001 nodes 1.154632e-14 (record print 1.155e-14, JSON 1.154632e-14, rel 0.00e+00)  |  S3a at 27243 nodes 2.842171e-14 (JSON 2.842171e-14, rel 0.00e+00)
+   c|alt        1.303125416e-03 1.303125000e-03 3.191e-07 1.303124834e-03 4.465e-07 2.698e-08
+        max|p| 1.301429490026e-03 vs the record's own S6 p_absmax 1.301429454959e-03 (rel 2.69e-08)
+        S2 max|R4| inner 2001 nodes 9.658940e-15 (record print 9.659e-15, JSON 9.658940e-15, rel 0.00e+00)  |  S3a at 26355 nodes 2.842171e-14 (JSON 2.842171e-14, rel 0.00e+00)
+   m|alt        1.334637629e-03 1.334638000e-03 2.781e-07 1.334637614e-03 1.116e-08 9.572e-08
+        max|p| 1.332858744777e-03 vs the record's own S6 p_absmax 1.332858618042e-03 (rel 9.51e-08)
+        S2 max|R4| inner 2001 nodes 9.769963e-15 (record print 9.770e-15, JSON 9.769963e-15, rel 0.00e+00)  |  S3a at 26365 nodes 2.842171e-14 (JSON 2.842171e-14, rel 0.00e+00)
+   p|alt        1.272177386e-03 1.272176000e-03 1.090e-06 1.272175608e-03 1.398e-06 4.898e-09
+        max|p| 1.270561001135e-03 vs the record's own S6 p_absmax 1.270561001130e-03 (rel 3.43e-12)
+        S2 max|R4| inner 2001 nodes 9.547918e-15 (record print 9.548e-15, JSON 9.547918e-15, rel 0.00e+00)  |  S3a at 26345 nodes 2.842171e-14 (JSON 2.842171e-14, rel 0.00e+00)
+
+   B1 gate (rel <= 1e-6 vs the record's printed S7): 4/6 cells pass; the two misses are 2.03e-06 and 1.40e-06
+   the same comparison against the record's FULL-PRECISION S7 (its results JSON): max rel 2.03e-06 ; and against the exact identity max|W'| = max|p|/(1-max|p|) evaluated at the record's own S6
+   p_absmax: max rel 9.57e-08 over the six cells  => the lane's number IS the exact maximum; the record's
+   S7 print is 5.8e-07..1.9e-06 BELOW the maximum implied by its own S6 (its S7 is a node sample, its
+   S6 a maximum). FINDING, reported, no threshold moved (DEPARTURES D3).
+   the S7 FACT itself — the member is not stationary under a variation of Q, max|dF/dQ| = 1.27e-3..1.54e-3,
+   six orders above the 1e-9 gate — is reproduced on 6/6 cells; nothing below uses the 7th digit.
+
+## B2  what W'(p) is physically (the record's own symbols)
+   p = (Q-C)/u^2 = K P_r/a0 (dimensionless carrier pressure);  T = 1+Q;  a_c/a0 = p/(1-|p|) - T/u^2
+   slot V3: dL/dQ = +W'(p) = +p/(1-|p|) = +(a_c/a0 + T/u^2)
+   slot V2: dL/dC = -W'(p)  -> the SAME quantity with the opposite sign is the carrier's source
+   the record HOLDS Q fixed (Q = Q_rec, data), so V3 is never imposed: W'(p) is the charge-sector
+   force left unbalanced by the one-field (fixed-charge) treatment.
+
+   cell         u*         C(u*)        Q(u*)        p(u*)        W'(p) at u*    a_c/a0 = W'-T/u^2
+   c|canonical  5.813968   2.702150     2.752433     1.488e-03    1.489778e-03   -0.109522     
+   m|canonical  5.837722   2.825542     2.878023     1.540e-03    1.542355e-03   -0.112253     
+   p|canonical  5.787434   2.572743     2.620720     1.432e-03    1.434443e-03   -0.106665     
+   c|alt        6.433620   2.903140     2.957008     1.301e-03    1.303125e-03   -0.094296     
+   m|alt        6.451030   2.992959     3.048427     1.333e-03    1.334638e-03   -0.095946     
+   p|alt        6.415828   2.815117     2.867417     1.271e-03    1.272177e-03   -0.092682     
+
+   => the identification: W'(p) is the Euler-Lagrange residual of the Q (charge) slot, i.e. the
+   force conjugate to the charge; on the member it is 1.27e-3..1.54e-3, so the charge is NOT at its
+   variational value. Same OMISSION CLASS as AG1's G081 V2-4 (`-delta_rho*dPhi0/dr` was dropped from
+   the linearized Euler equation, argon_push/AG1_g081_mode_adjudication/FROZEN_CRITERIA.md L14-L17):
+   a two-slot bilinear coupling (here d^2L/dCdQ = -W''(p)/u^2) whose one-sided variation was dropped
+   because the other slot was held fixed. It is NOT the same term in the same equation; it is the
+   same structural omission, and it has the same consequence class: the held-field treatment picks
+   a solution the full variation does not admit (AG1: the double homology zero mode was fake; here:
+   the Q-enforced member is not the record's — B3/B4).
+
+## B3  re-solve with the Q variation ENFORCED (route 1: dF/dQ = W'(p) = 0)
+   V3 = 0  <=>  W'(p) = 0  <=>  p = 0  <=>  Q = C (the charge relaxes onto the carrier)
+   then V2/V7: (C_u/(eta^2 u^2))_u = -W'(p) = 0  <=>  C_uu - 2C_u/u = 0
+   on the record's Dirichlet class C(0) = C(U) = 0 this forces C = 0 and Q = 0 identically.
+   solver: status 0, nodes 4001, max|C| on the solution = 5.179e-19 (must be 0: the exact solution is C = 0)
+   re-run S2 (inner max|R4|)   = 6.492e-16   (the C-equation is homogeneous and C = 0 solves it)
+   re-run S3a (max|R4|, all u) = 6.492e-16
+   re-run S7  (max|W'(p)|)    = 0.000e+00   => the member IS stationary under a Q variation
+   MemberBalance pointwise: B - (1 + C + u^2 p) = 0 - (1 + 0 + 0) = -1.000000 at EVERY u
+   |MemberBalance| = 1.000000e+00 vs the frozen 1e-9 line: 1.0e+09 x the line  => route 1 FAILS the balance
+   and it is not the record's member: Q = 0 everywhere vs the record's Q(u_m) = 35.1053778 (canonical)
+   the exact reason the two slots cannot both hold: V2 needs W'(p) != 0 wherever the flux term is
+   non-zero, while V3 needs W'(p) = 0; together they force the constant carrier (and, with the
+   record's Dirichlet data, the zero carrier), where the balance reads 0 = 1.
+
+## B4  re-solve with the BALANCE enforced (route 2: MemberBalance == identity 3), record class
+   identity 3 (QW7CVA-proved equivalent to MemberBalance) with B = u^2 p/(1-|p|):
+     1 + C = u^2 p|p|/(1-|p|)        (B1)      C_uu - 2C_u/u = -eta^2 u^2 p/(1-|p|)   (B2)
+   (B1) has the sign of p: p >= 0 and 1 + C >= 0, and u^2 p/(1-|p|) = (1+C)/p.
+
+   (i) the cap at the origin. With C(0) = 0 (the record's Dirichlet origin) and u -> 0,
+       A = (1+C)/u^2 -> infinity, p -> 1 and 1 - p ~ 1/A = u^2/(1+C):
+   u            1-|p| (C(0)=0)   S6 cap 1-|p| >= 1e-9
+   1.000000e-06 0.000000e+00     FAIL            
+   1.000000e-05 0.000000e+00     FAIL            
+   3.162278e-05 0.000000e+00     FAIL            
+   1.000000e-04 7.450581e-09     PASS            
+   1.000000e-03 1.000008e-06     PASS            
+   1.000000e-02 9.998000e-05     PASS            
+   1.000000e-01 9.804864e-03     PASS            
+   5.000000e-01 1.715729e-01     PASS            
+   => for ANY member with C(0) = 0 the frozen S6 cap fails on (0, 1.000000e+00): the balance-enforced member
+      has p -> 1 at the origin, W''(p) = 1/(1-p)^2 -> infinity. That is not the record's class
+      (regular origin C = O(u^3); S6 cap |p| <= 1-1e-9).
+
+   (ii) the C the balance requires on the record's OWN member (using its own p at each u):
+   u        C_member(u)    C_required(u)  difference     1+C_member  
+   0.5      0.002248       -0.999999982   -1.002248      1.002248    
+   1.0      0.017852       -0.999999739   -1.017852      1.017852    
+   2.0      0.138928       -0.999996744   -1.138924      1.138928    
+   5.0      1.833528       -0.999946297   -2.833474      2.833528    
+   10.0     8.941494       -0.999891421   -9.941385      9.941494    
+   20.0     27.783184      -0.999996977   -28.783181     28.783184   
+   22.0     33.681259      -0.999804633   -34.681063     34.681259   
+   => the balance demands C = -1 + O(u^2 p^2) ~ -1 near the origin, while the record's member has
+      C(0.5) = +0.002248; the required carrier differs by O(1) (and by 1.0022 at u = 0.5).
+
+   (iii) the exact constant solution: C = -1, Q = -1 (T = 1+Q = 0):
+   void   C = -1.0 Q = -1.0 : B = 0.0 ; MemberBalance residual 0.0 ; identity1 residual 0.0 ; identity2 |p| 0.0 < 1 ; identity3 residual 0.0 ; T = 0.0
+   => the balance IS satisfiable — by the void T = 0. Its charge is -1, not the record's 35.1053778;
+      its carrier is -1, not the record's 0 at the faces. It is a model of StationaryMember, not a
+      member of the record.
+
+   (iv) does ANY Dirichlet solution of (B1)+(B2) exist? Write D = 1+C >= 0 (the balance forces
+        D >= 0). Then u^2 p/(1-|p|) = D/p and D_uu - 2D_u/u = -eta^2 D/p, p = (sqrt(A^2+4A)-A)/2,
+        A = D/u^2. At LARGE u (A = D/u^2 << 1) p ~ sqrt(D)/u, so the source is -eta^2 u^3 sqrt(D):
+        with D(U) = 1, C(U) = 0, the source is -eta^2 u^3 = -1.985e+08 at u = U, and D collapses to 0
+        within Delta u ~ 1/sqrt(eta^2 u) = 0.0279. Integrating inwards from the outer Dirichlet face
+        with a terminal event at D = 0, for several D'(U) = s:
+   s = D'(U)  D = 0 first at u   U - u          end status     end D     
+   0.00       3.9239500850e+02   4.158740e-02   1              6.019e-12 
+   1.00       3.9239501048e+02   4.158543e-02   1              -6.928e-12
+   -1.00      3.9239500653e+02   4.158938e-02   1              3.926e-12 
+   10.00      3.9239502825e+02   4.156765e-02   1              5.667e-12 
+   -10.00     3.9239498875e+02   4.160715e-02   1              6.776e-12 
+   100.00     3.9239520574e+02   4.139016e-02   1              4.248e-15 
+   -100.00    3.9239481074e+02   4.178516e-02   1              4.231e-12 
+   => the collapse is INDEPENDENT of the shooting parameter (u = 392.395008 +- 0.0418 over s in
+      [-100, 100]): with C(U) = 0 the balance drives C to -1 within Delta u = 0.0418 of the outer face
+      and the branch cannot be continued past D = 0 (D < 0 has no real p). The only GLOBAL solution
+      of the balance-enforced system is the constant void C = -1, Q = -1. So no member of the
+      record's class (C(0) = C(U) = 0, |p| < 1, Q = Q_rec) satisfies MemberBalance — to any
+      tolerance, not merely to 1e-9.
+
+## the frozen 1e-9 test on the record's own member (for the record)
+   inner piece [5e-3, u_m] (the audit's grid) and the full member [5e-3, U]:
+   cell         inner max|bal|     at u       full max|bal|      at u       vs 1e-9     
+   c|canonical  3.569925e+01       22.425     1.199249e+02       112.809    1.2e+11     
+   m|canonical  3.605734e+01       22.425     1.199251e+02       112.809    1.2e+11     
+   p|canonical  3.532207e+01       22.425     1.199247e+02       112.809    1.2e+11     
+   c|alt        3.628943e+01       24.655     1.199586e+02       124.004    1.2e+11     
+   m|alt        3.654864e+01       24.655     1.199588e+02       124.004    1.2e+11     
+   p|alt        3.603473e+01       24.655     1.199585e+02       124.025    1.2e+11     
+   => the record's member fails the 1e-9 line by ~1e11 (full member) and ~1e10..1e11 (inner piece):
+      the audit's finding, re-derived on the member's own machinery, not on a coefficient read-off.
+      (the audit's -1.00..-34.68 grid on cells[c|canonical].c is the same quantity on the inner piece)
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

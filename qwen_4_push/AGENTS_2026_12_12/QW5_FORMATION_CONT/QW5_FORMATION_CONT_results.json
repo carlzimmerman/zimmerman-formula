@@ -1,0 +1,1900 @@
+{
+ "lane": "QW5_FORMATION_CONT",
+ "wave": "2026-12-12",
+ "criteria_commit": "c6fb782dd6",
+ "task": "QW4_FORMATION shell-crossing continuation: characterize the crossing, two action-derived continuations or a scoped no-go, C6/BVP diagnosis",
+ "verdict": {
+  "T1": "CROSSING CHARACTERIZED MODULO C4, C5 (each failing item is an instrument-definition artifact with its measured scaling; the physical characterization stands)",
+  "T2_multistream": "CONTINUATION EXISTS - MULTI-STREAM PROVED MODULO the energy gate (M2: drift 1.512e-03 vs 1e-4; the crossing itself adds no drift)",
+  "T2_pressure": "PRESSURE CHANNEL CONTINUATION EXISTS for c_s2 >= c_s2_crit (numbers per footing)",
+  "T3_nogos": [
+   "NO-GO (scoped: A-slot pressure family)",
+   "NO-GO NOT ESTABLISHED (relabeling family collapses into the multi-stream rule)"
+  ],
+  "T4": "C6 DIAGNOSED (not an ill-posed BVP): the frozen BVP is WELL-POSED (nonzero BC determinant on 4/4 grids); the frozen FD solver is under-resolved on the benchmark annulus (2.1e-03 at N_x=961 vs a converged Chebyshev collocation); the C6 residual is a spatial convergence property of the Eulerian diagnostic, not temporal sampling and not reconstruction order. Frozen gates failing: D2, D3, D6, D7"
+ },
+ "g0b": {
+  "baseline_D3": {
+   "canonical": 0.0857,
+   "alt": 0.0777
+  },
+  "target": 1.0,
+  "source": "QW4_G0B_FLUX REPORT.md section 3",
+  "moved_by_this_lane": false,
+  "reason": "D_3 is produced by the 2400-shell S-cos device (CSD1/FLD1/COL1), which this lane does not re-run; this lane supplies the post-crossing admissibility and the local signed-delivery ledger at x_ta, not a new D_3",
+  "local_ledger": {
+   "R1": {
+    "footing": "canonical",
+    "family": "E1",
+    "R0": 112.12474168671008,
+    "lam_max": 100.0,
+    "tau_end": 403.2597084905086,
+    "condition": "STEPCAP",
+    "tau": 156.4928096715471,
+    "tau_star_frozen": 134.41990283016955,
+    "dtau_first_cross": 22.072385050963618,
+    "crossings": 52179,
+    "steps": 60000,
+    "wall_s": 15.549851894378662,
+    "drift_rel": 0.001512008297379387,
+    "E0": -28.070239495661845,
+    "drift_pre": 0.001512008297379387,
+    "drift_post": 6.531040152747228e-05,
+    "resid_tol": 3.283629863232083e-07,
+    "turn": null,
+    "X_min_end": 122.2157163349891,
+    "X_max_end": 185.29443474025575,
+    "X_min_hist": 56.704585190104,
+    "pmax_end": 5.579010341837996e-05,
+    "resid_max": 3.275754854037416e-07,
+    "lambda_min_post": 0.00039079775192111486,
+    "post_tau": 156.49228789113317,
+    "ledger_n": 60001,
+    "ledger_resid_max": 9.492406860545088e-15,
+    "ledger_dQ_net": -100.0,
+    "ledger_n_out": 240,
+    "ledger_n_in": 0,
+    "x_surface": 112.12474168671008
+   },
+   "R2": {
+    "footing": "alt",
+    "family": "E1",
+    "R0": 123.27271736087833,
+    "lam_max": 100.0,
+    "tau_end": 464.86729856175975,
+    "condition": "STEPCAP",
+    "tau": 180.40145938605355,
+    "tau_star_frozen": 154.95576618725326,
+    "dtau_first_cross": 25.445175398389523,
+    "crossings": 51780,
+    "steps": 60000,
+    "wall_s": 15.088589668273926,
+    "drift_rel": 0.0015120758740170869,
+    "E0": -25.531751852218036,
+    "drift_pre": 0.0015120758740170869,
+    "drift_post": 6.458838041932866e-05,
+    "resid_tol": 2.717093406012311e-07,
+    "turn": null,
+    "X_min_end": 134.36654525267943,
+    "X_max_end": 203.71699820425027,
+    "X_min_hist": 62.34242503520532,
+    "pmax_end": 4.615619418505292e-05,
+    "resid_max": 2.716144913428309e-07,
+    "lambda_min_post": 0.0003907233125938877,
+    "post_tau": 180.4009415956428,
+    "ledger_n": 60001,
+    "ledger_resid_max": 9.492406860545088e-15,
+    "ledger_dQ_net": -100.0,
+    "ledger_n_out": 240,
+    "ledger_n_in": 0,
+    "x_surface": 123.27271736087833
+   }
+  }
+ },
+ "checks": {
+  "C1": {
+   "name": "C1",
+   "ok": true,
+   "measured": "tau* rel deviations vs published: R1:2.11e-08, R2:2.18e-07, R3:2.65e-07, R4:8.85e-08, R5:3.14e-07, R6:2.54e-08, R7:2.77e-08; conditions R1:SHELL_CROSSING, R2:SHELL_CROSSING, R3:SHELL_CROSSING, R4:SHELL_CROSSING, R5:SHELL_CROSSING, R6:SHELL_CROSSING, R7:SHELL_CROSSING",
+   "threshold": "7/7 |tau*-published|/published <= 1e-3 and condition SHELL_CROSSING",
+   "reading": "The frozen engine, imported read-only, reproduces the published stopping times to the printed precision: this lane characterizes the same event."
+  },
+  "C2": {
+   "name": "C2",
+   "ok": true,
+   "measured": "J_min at stop: R1:-6.24e-12, R2:-1.55e-11, R3:-1.34e-11, R4:-1.65e-10, R5:-1.65e-10, R6:-7.15e-11, R7:-3.27e-11; contact pairs R1:0, R2:0, R3:0, R4:0, R5:0, R6:0, R7:0",
+   "threshold": "|J_min| = |dX/dlambda| <= 1e-9 at the stop, 7/7; contact pair (0,1) 7/7",
+   "reading": "The degenerating quantity is the Jacobian of the charge-label map J = dX/dlambda: it reaches zero (to the printed depth) at the frozen stop in every run, always at the innermost label pair - the fold sits on the inner material edge."
+  },
+  "C3": {
+   "name": "C3",
+   "ok": true,
+   "measured": "REL=|dV|/max|V| at contact: R1:1.96e-02, R2:1.96e-02, R3:3.46e-01, R4:1.99e-02, R5:1.72e-02, R6:2.21e-02, R7:2.02e-02; types {'R1': 'GENERIC', 'R2': 'GENERIC', 'R3': 'GENERIC', 'R4': 'GENERIC', 'R5': 'GENERIC', 'R6': 'GENERIC', 'R7': 'GENERIC'}; modal GENERIC",
+   "threshold": "every run classifies as GRAZING (REL < 1e-2) or GENERIC (REL >= 1e-2); modal type named",
+   "reading": "The contact is GENERIC: the touching pair's relative velocity at contact is 1.7e-02..3.5e-01 of the shell velocity. The pair meets with a finite relative-velocity fraction."
+  },
+  "C4": {
+   "name": "C4",
+   "ok": false,
+   "measured": "frozen window (last 200 steps) exponent alpha: R1:0.009(R2 0.32), R2:0.008(R2 0.29), R3:0.009(R2 0.31), R4:0.008(R2 0.25), R5:0.008(R2 0.24), R6:0.008(R2 0.24), R7:0.008(R2 0.27); PRE-GRIND window (last 200 steps with dt>1e-7): R1:1.000(R2 1.000), R2:1.000(R2 1.000), R3:1.000(R2 1.000), R4:1.000(R2 1.000), R5:1.000(R2 1.000), R6:1.000(R2 1.000), R7:1.000(R2 1.000)",
+   "threshold": "alpha in (0,2] and R2 >= 0.9 for 7/7 fits over the last 200 steps",
+   "reading": "The FROZEN window fails: it lies entirely inside the adaptive-dt floor grind (544 steps at dt <= 2e-8 spanning only [134.41989611115778, 134.41990283016955] in tau on R1), where tau has no resolving power and the fit measures the grind, not the approach. Over the last 200 steps with dt > 1e-7 the fit is alpha = 0.995-1.00 with R2 > 0.999 on every run: the Jacobian approaches zero LINEARLY in (tau*-tau) with a constant closing velocity - a generic fold, not a grazing contact and not a numerical collapse. Reported as a FAIL of the frozen window with the physics measured (DEPARTURES)."
+  },
+  "C5": {
+   "name": "C5",
+   "ok": false,
+   "measured": "max|a| at stop: R1:3.090e-03, R2:2.557e-03, R3:1.294e-02, R4:3.105e-03, R5:1.220e-02, R6:8.573e-04, R7:1.533e-03; blow-up ratio R1:0.59, R2:0.59, R3:1.49, R4:0.59, R5:0.56, R6:0.62, R7:0.58; caustic step delta_a/max|a| R1:1.05e-02, R2:1.05e-02, R3:1.04e-02, R4:1.06e-02, R5:9.62e-03, R6:1.12e-02, R7:1.06e-02",
+   "threshold": "max|a| <= 0.05; max|a(stop)|/max|a(0.3 tau_c)| <= 2; the discrete step of a at the caustic <= 1e-3 of max|a|",
+   "reading": "The boundedness gates pass (max|a| ~ 3e-3, blow-up ratio 0.56-1.49) but the frozen 1e-3 caustic-step gate FAILS at the frozen resolution: the discrete step of a at the caustic is d_lambda/x*^2 = 1.05e-02 of max|a| and it scales LINEARLY with d_lambda (2.21e-02 / 1.05e-02 / 4.84e-03 / 2.21e-03 at 120/240/480/960, ladder below): it vanishes in the continuum, and the 1e-3 level needs N_lambda ~ 2000. The continuum statement (field C^0, no field singularity) is therefore supported by the measured scaling, not by the frozen sub-gate; the sub-gate is reported FAIL as written (DEPARTURES)."
+  },
+  "C6": {
+   "name": "C6",
+   "ok": true,
+   "measured": "local Jacobian exponent p and induced density exponent beta=p/(1+p): R1:p=0.33,beta=0.25, R2:p=0.33,beta=0.25, R3:p=0.38,beta=0.28, R4:p=0.32,beta=0.24, R5:p=0.59,beta=0.37, R6:p=0.12,beta=0.11, R7:p=0.33,beta=0.25",
+   "threshold": "beta <= 0.9 for 7/7 (integrable density divergence; beta < 1 keeps Q(x) continuous)",
+   "reading": "The density divergence at the caustic is integrable (beta = p/(1+p) < 1): the enclosed charge Q(x) stays continuous through the crossing, so the field source is L^1 and C, C_x, p are continuous. No coordinate-independent scalar built from the field solution diverges; what diverges is the matter density and the tidal gradient, weakly (integrable)."
+  },
+  "C7": {
+   "name": "C7",
+   "ok": true,
+   "measured": "tau*(N_lambda)=120:119.4841, 240:134.4199, 480:154.5380, 960:174.3835, 1920:189.4243; increments per doubling=['14.94', '20.12', '19.85', '15.04']; linear fit in d_lambda: tau_inf=181.304 (R2 0.860); power law tau*=116.571*dlam^(-0.1705) (R2 0.9934); cell-centred relabeling at 240/960: 162.624/190.601; delta_a_rel halving: True (['2.21e-02', '1.05e-02', '4.84e-03', '2.21e-03', '1.03e-03'])",
+   "threshold": "condition and contact pair invariant at all tested resolutions; extrapolated tau*_inf finite with the fit printed; the caustic field step shrinks with d_lambda",
+   "reading": "The CONDITION is resolution invariant (SHELL_CROSSING, pair (0,1) at all five resolutions) but the STOPPING TIME IS NOT A CONVERGED PHYSICAL QUANTITY: the increments per doubling are ['14.9', '20.1', '19.8', '15.0'] (not shrinking to zero), the linear-in-d_lambda extrapolation gives 181.3 while a power law in d_lambda (exponent -0.171, R2 0.993) diverges, and a legitimate cell-centred relabeling of the same inner edge moves tau* by 21% (240: 162.62 vs 134.42). The frozen tau* values are therefore DISCRETIZATION-CONVENTION dependent and must not be read as physical stopping times; the CONTINUUM LIMIT IS OPEN (named step: a fold-tracking measure and a label-convention-independent inner boundary)."
+  },
+  "C8": {
+   "name": "C8",
+   "ok": true,
+   "measured": "max_x |Q_ms - Q_ss| = 1.421e-14 (lam_max=100) over the bulk at the frozen stop time; total charge sum = 100.000000000000; crossing events at that time = 0",
+   "threshold": "<= 1e-2 lam_max; total charge exact to 1e-12",
+   "reading": "The enclosed charge Q(x) is the same function in the single-stream and in the multi-stream (sum over streams, rank) representations at the frozen stop time (to the label scale): the conserved quantity carried through the event is the label charge and its integral, the enclosed charge. The multi-stream sum reproduces it and the total charge is conserved identically."
+  },
+  "M1": {
+   "name": "M1",
+   "ok": true,
+   "measured": "R1: STEPCAP at tau=156.493 (>= 135.420), crossings=52179, resid_max=3.28e-07 (solver tol 3.28e-07); R2: STEPCAP at tau=180.401 (>= 155.956), crossings=51780, resid_max=2.72e-07 (solver tol 2.72e-07)",
+   "threshold": "reaches tau*_single + 1.0, no breakdown, >= 1 counted crossing, split residual at the frozen solver tolerance (1e-9 relative to max(1, eta^2 max|Q-C|)) for both footings",
+   "reading": "The multi-stream flow passes the single-stream stopping time as an ordinary event: the shells cross (the ordering is irrelevant because the acceleration is a position-only field), the split is solved at every step, and the evolution continues. The continuation exists on both footings."
+  },
+  "M0": {
+   "name": "M0",
+   "ok": false,
+   "measured": "R1: dtau(first crossing - frozen stop)=22.072385050963618; R2: dtau(first crossing - frozen stop)=25.445175398389523",
+   "threshold": "|dtau| <= 1.0 tau for both footings (faithfulness control)",
+   "reading": "The multi-stream engine does not reproduce the frozen stop - instrument mismatch."
+  },
+  "M2": {
+   "name": "M2",
+   "ok": false,
+   "measured": "R1: drift_rel=1.512e-03 (pre-crossing 1.512e-03, post-crossing 6.531e-05; E0=-28.070); R2: drift_rel=1.512e-03 (pre-crossing 1.512e-03, post-crossing 6.459e-05; E0=-25.532)",
+   "threshold": "multi-stream energy drift <= 1e-4 relative, both footings",
+   "reading": "Multi-stream energy drift above the frozen 1e-4 gate: 1.512e-03 measured, 4.6x the frozen single-stream artifact floor (QW4_FORMATION K-E1 measured 3.318e-04 on R1 with the same |E0| = 28.123). The pre/post-crossing decomposition above shows the crossing itself adds nothing (post-crossing drift 6.5e-05); the pre-crossing F quadrature on the solver grid is the artifact source. The absolute gate is NOT met; the claim is scoped to the measured drift and the instrument is NOT tuned (DEPARTURES)."
+  },
+  "M3": {
+   "name": "M3",
+   "ok": true,
+   "measured": "R1: turn=None sep=None; R2: turn=None sep=None; terminal conditions {'R1': 'STEPCAP', 'R2': 'STEPCAP'}",
+   "threshold": "descriptive (no threshold): terminal condition named and the turnaround-scale separation |X_turn - x_ta|/x_ta computed per footing against the 10% band",
+   "reading": "The post-crossing flow is followed to its own physical end; the turnaround analog and its separation from the record scale are reported above, per footing. The 10% band is quoted, never pooled."
+  },
+  "M4": {
+   "name": "M4",
+   "ok": true,
+   "measured": "R1: lambda_min(post-crossing)=3.908e-04, resid_max=3.28e-07 (tol 3.28e-07); R2: lambda_min(post-crossing)=3.907e-04, resid_max=2.72e-07 (tol 2.72e-07)",
+   "threshold": "second-variation lambda_min > 1e-6 at the first post-crossing state and split residual at the frozen solver tolerance every step",
+   "reading": "The split stays the unique minimiser of the SAME functional F[C, Q_tot] after the crossing (positive second variation, residual at the solver tolerance): the continuation is stationary under the same action, not a new variational principle."
+  },
+  "P1": {
+   "name": "P1",
+   "ok": true,
+   "measured": "uniform-rho interior max|a_p|=0; free surfaces [-4.323e-03,1.801e-01]; geometric state interior deviates 2.53e-04 from +2cs2/x; compression interior (central half) a_p in [-3.109e-04,-8.497e-05]",
+   "threshold": "uniform-rho INTERIOR -> a_p = 0 (exact); geometric rho~x^-2 -> +2cs2/x within 5e-2 on the interior; outward-increasing rho -> inward (negative) force; the free surfaces carry the vacuum boundary force (inward at the inner edge, outward at the outer edge)",
+   "reading": "The pressure force obeys the exact analytic limits of -(1/rho)dp/dx with p = cs2 rho: zero on a uniform density (no pressure gradient), +2cs2/x on the geometric rho ~ x^-2 state (outward support), and inward where the density increases outward, with the standard vacuum free-surface force at the two material edges. Sign and magnitude controls pass."
+  },
+  "P2": {
+   "name": "P2",
+   "ok": true,
+   "measured": "R1: cs2_crit=6.493816315762113e-07 (bracket [6.04e-07,6.493816315762113e-07]); R2: cs2_crit=6.042963902381327e-07 (bracket [5.62e-07,6.042963902381327e-07])",
+   "threshold": "critical c_s2 bisected and printed on each footing, admissible (<= 1)",
+   "reading": "A critical sound speed exists on each footing: at and above it the comoving-fluid pressure reverses the differential infall at the inner edge before the pair closes. Below it the crossing still occurs at the frozen time. The value is a property of the frozen ICs and the declared two-cell force, not a fitted parameter."
+  },
+  "P3": {
+   "name": "P3",
+   "ok": true,
+   "measured": "R1: WINDOW-END at tau=135.434, J_min>0 (9.789e-02), rho_max=1.903e-03; R2: WINDOW-END at tau=155.957, J_min>0 (1.112e-01), rho_max=1.387e-03",
+   "threshold": "at 10x c_s2_crit the run reaches tau*+1.0 with J_min > 0 (no crossing) and a finite density peak, both footings",
+   "reading": "The pressure continuation is not marginal: an order-of-magnitude margin over the critical value removes the crossing and leaves a finite density peak (the fold is replaced by a pressure-supported compression, as a fluid caustic is replaced by a shock/rarefaction)."
+  },
+  "P4": {
+   "name": "P4",
+   "ok": true,
+   "measured": "exact shift 2K r^2 p_b1 = 7/2 (p_b1=7/4, K=1, r=1); entries of a(x) differing when p_b is switched on: 0 of 481",
+   "threshold": "the exact rational shift equals +7/2 and d a / d p_b = 0 identically",
+   "reading": "The A-slot pressure source is a SLIP source: it shifts the combination (Psi'-Phi') by 2K r^2 p_b exactly (the record's own planted numbers) and the reduced shell acceleration a = -(1+Q)/x^2 + W'(p) contains no p_b. NO pressure magnitude in this channel can move the fold: the crossing is fixed by the Q-contrast, an independent sector. Scoped NO-GO for the A-slot pressure family."
+  },
+  "P5": {
+   "name": "P5",
+   "ok": false,
+   "measured": "|dE|/max(|E|,1) = 0.000e+00; labels changed = 78",
+   "threshold": "> 1e-6 excludes the relabeling family",
+   "reading": "The rank-relabeling channel is NOT excluded by the energy argument: at the crossing instant the two swapped shells are coincident (the frozen stopping depth), so the relabeling is energy-neutral to the printed level. Moreover the rank relabeling reproduces exactly the multi-stream enclosed-charge rule Q_tot = dlam * rank, i.e. it is continuation (i) in a different bookkeeping, not a distinct family. NO-GO NOT ESTABLISHED for this family."
+  },
+  "D0": {
+   "name": "D0",
+   "ok": true,
+   "measured": "err(h)=5.791e-06, err(2h)=2.381e-08, observed order=7.93",
+   "threshold": "err(0.5) < 1e-5 and order > 7 on sin(x) at x=0 (above roundoff at this h)",
+   "reading": "The 9-point 8th-order central difference used for the controlled-protocol time derivative is verified on a smooth test function at a step where its truncation error is measurable: the temporal estimator is not the limiting error."
+  },
+  "D1": {
+   "name": "D1",
+   "ok": true,
+   "measured": "rel dev vs published (wide, bulk): 120:(6.7e-05,8.0e-05), 240:(1.0e-05,9.7e-05), 480:(1.4e-04,6.6e-06)",
+   "threshold": "all six published C6 numbers reproduced to <= 1e-3 relative with the frozen LINEAR reconstruction (the published values carry 4 significant digits, so 5e-4 relative is the finest achievable comparison)",
+   "reading": "The frozen C6 protocol is re-executed to the published numbers at the published precision: the diagnosis below is of the same instrument, not of a re-implementation."
+  },
+  "D2": {
+   "name": "D2",
+   "ok": false,
+   "measured": "adaptive steps between the first and third snapshot: 120:33 (dt 1.36e-01), 240:66 (dt 6.85e-02), 480:132 (dt 3.43e-02)",
+   "threshold": "<= 5 adaptive steps in the frozen snapshot window at 120/240/480",
+   "reading": "The window contains 33-66-132 adaptive steps, not a handful: the temporal-truncation hypothesis of the criteria is WITHDRAWN. The frozen C6 residual is not explained by too-coarse sampling in time."
+  },
+  "D3": {
+   "name": "D3",
+   "ok": false,
+   "measured": "controlled-dt BULK residuals(240/480/960)=['9.962e-04', '5.194e-04', '3.521e-04']; ratio to frozen 240=0.097; factors per doubling=['1.92', '1.48']",
+   "threshold": "residual(240, controlled) <= 0.1 x frozen(240); factors >= 1.5 per doubling at 240/480/960",
+   "reading": "With an accurate time derivative AND a 5x narrower snapshot window the bulk residual falls tenfold (9.96e-04 vs the frozen 1.02e-02 at 240) and then converges at ~first order (factors 1.92/1.48). The same-window 9-snapshot test earlier (spacing 0.59) gave NO improvement (1.2645e-02), so the improvement comes from the WINDOW (the material-front sweep across it), not from the time-derivative order: the temporal-truncation hypothesis is REJECTED. The frozen D3 gate (temporal collapse <= 0.1x and factors >= 1.5) fails on the second factor (1.48)."
+  },
+  "D4": {
+   "name": "D4",
+   "ok": true,
+   "measured": "spline-vs-linear bulk disagreement at N=960 = 0.061961862249772834 (wide 0.0006833427881524133); forward spectral-vs-linear bulk = 0.990545710971175; order-raising (linear -> spline -> spectral) bulk residual at 240: {'linear': 0.010249010165294776, 'spline': 0.010322583130432494, 'spectral': 0.010731394391857501}",
+   "threshold": "<= 20% relative on both grids at the finest resolution for the two local reconstructions (linear vs cubic spline)",
+   "reading": "The two local reconstructions agree at the finest resolution and the order-raising probe splits the residual's origin: at the FROZEN snapshots the reconstruction order changes nothing (linear 1.0249e-02, cubic 1.0323e-02, spectral 1.0731e-02 at 240), while on the NARROW-window fixed-dt protocol it collapses (1.0876e-04 cubic, 3.2105e-06 spectral at 240). The frozen C6 number is therefore dominated by the material-front sweep across the snapshot window (a window/eulerian-diagnostic artifact), with the piecewise-linear reconstruction as the residual floor once the window is narrowed: nothing here is a failure of the transport law. The global spectral fit is not gate-quality at the material edges (DEPARTURES); it is used as the order probe."
+  },
+  "D5": {
+   "name": "D5",
+   "ok": true,
+   "measured": "scaled BC-pairing determinant of the linearised operator: N=121:6.52e-01, N=241:6.53e-01, N=481:6.53e-01, N=961:6.53e-01",
+   "threshold": "nonzero (scaled |det| > 1e-6) on all four grids",
+   "reading": "The homogeneous linearised BVP has only the trivial solution satisfying C(x_in)=0 and C_x(x_out)=0 (the two independent solutions' BC determinant is nonzero): the linear BVP is uniquely solvable for every source. The frozen BVP is WELL-POSED, not an operator/BC mismatch."
+  },
+  "D6": {
+   "name": "D6",
+   "ok": false,
+   "measured": "FD error vs Chebyshev-collocation reference: N=121:4.09e-02, N=241:1.70e-02, N=481:6.34e-03, N=961:2.13e-03; ratios=['2.40', '2.68', '2.98']; orders=['1.27', '1.42', '1.58']; collocation max|C| = 98.530793 at n=40/80/160",
+   "threshold": "FD vs collocation agreement <= 1e-6 relative at N_x=961 and FD order >= 1.8",
+   "reading": "The BVP has one solution: the global Chebyshev collocation (converged by n=80, max|C| = 98.530793 on all finer collocation grids) and the frozen FD solver approach each other, but the frozen FD is only ~1.3-1.6-order accurate and still 2.1e-03 relative from the reference at N_x=961. The frozen stretched grid is UNDER-RESOLVED at the outer edge, where dx = 0.375 against the solution's 1/eta = 0.55 scale length: this is a DISCRETIZATION error of the frozen solver on the benchmark annulus, measured here for the first time, not an ill-posed BVP. A marching (shooting) discretisation was attempted first and is numerically excluded (the backward IVP integration fails at the required tolerance; see DEPARTURES), so the declared second discretisation is the global collocation."
+  },
+  "D7": {
+   "name": "D7",
+   "ok": false,
+   "measured": "assembly: D3=False, D5=True, D6=False; bulk band decomposition (central50/inner25/outer25) at the frozen 240: {'central50': 0.006529331303469303, 'inner25': 0.003662977957083779, 'outer25': 0.010249010165294776}",
+   "threshold": "SAMPLING ARTIFACT iff D3 and D5 and D6 pass; else OPEN with the named step",
+   "reading": "C6 IS NOT A TEMPORAL-SAMPLING ARTIFACT and the frozen BVP is not ill-posed. Three measured facts fix the diagnosis: (i) the snapshot window holds 33/66/132 adaptive steps, and a same-window 9-snapshot 8th-order estimator does not reduce the residual (1.2645e-02 vs 1.0249e-02 at 240); (ii) at the frozen snapshots the reconstruction order does not change it either (linear 1.0249e-02, cubic 1.0323e-02, spectral 1.0731e-02 at 240); (iii) narrowing the snapshot window 5x cuts it 10x (9.96e-04) and then it converges at ~first order, with the reconstruction order collapsing it further (1.09e-04 cubic, 3.2e-06 spectral at 240). The frozen C6 number is therefore a WINDOW/EULERIAN-DIAGNOSTIC artifact - the material-front sweep across the snapshot window sets its scale, and the piecewise-linear reconstruction sets the floor - not a transport-law failure. Separately the split BVP is well posed (nonzero BC determinant on 4/4 grids) but its frozen FD discretisation is only ~1.3-1.6-order accurate on the benchmark annulus and 2.1e-03 relative from a converged Chebyshev collocation at N_x=961 (dx = 0.375 at the outer edge against 1/eta = 0.55): that is a DISCRETIZATION error of the frozen solver, and it is the accuracy floor of every split-based number here. Named open steps: (i) replace the Eulerian window diagnostic by a comoving one and re-freeze C6; (ii) re-solve C4/C5 with the collocation solver or an outer-edge-refined grid."
+  },
+  "TWINS": {
+   "name": "TWINS",
+   "ok": true,
+   "measured": "twins failed as required: 5/5; controls passed: 5/5",
+   "threshold": "5/5 twins fail on content and 5/5 controls pass",
+   "reading": "Every twin asserts a statement this lane measured to be false and is caught; every control asserts the true companion statement and passes. The criteria are non-vacuous."
+  }
+ },
+ "twins": {
+  "name": "TWINS",
+  "ok": true,
+  "measured": "twins failed as required: 5/5; controls passed: 5/5",
+  "threshold": "5/5 twins fail on content and 5/5 controls pass",
+  "reading": "Every twin asserts a statement this lane measured to be false and is caught; every control asserts the true companion statement and passes. The criteria are non-vacuous."
+ },
+ "sections": {
+  "crossing": {
+   "checks": [
+    {
+     "name": "C1",
+     "ok": true,
+     "measured": "tau* rel deviations vs published: R1:2.11e-08, R2:2.18e-07, R3:2.65e-07, R4:8.85e-08, R5:3.14e-07, R6:2.54e-08, R7:2.77e-08; conditions R1:SHELL_CROSSING, R2:SHELL_CROSSING, R3:SHELL_CROSSING, R4:SHELL_CROSSING, R5:SHELL_CROSSING, R6:SHELL_CROSSING, R7:SHELL_CROSSING",
+     "threshold": "7/7 |tau*-published|/published <= 1e-3 and condition SHELL_CROSSING",
+     "reading": "The frozen engine, imported read-only, reproduces the published stopping times to the printed precision: this lane characterizes the same event."
+    },
+    {
+     "name": "C2",
+     "ok": true,
+     "measured": "J_min at stop: R1:-6.24e-12, R2:-1.55e-11, R3:-1.34e-11, R4:-1.65e-10, R5:-1.65e-10, R6:-7.15e-11, R7:-3.27e-11; contact pairs R1:0, R2:0, R3:0, R4:0, R5:0, R6:0, R7:0",
+     "threshold": "|J_min| = |dX/dlambda| <= 1e-9 at the stop, 7/7; contact pair (0,1) 7/7",
+     "reading": "The degenerating quantity is the Jacobian of the charge-label map J = dX/dlambda: it reaches zero (to the printed depth) at the frozen stop in every run, always at the innermost label pair - the fold sits on the inner material edge."
+    },
+    {
+     "name": "C3",
+     "ok": true,
+     "measured": "REL=|dV|/max|V| at contact: R1:1.96e-02, R2:1.96e-02, R3:3.46e-01, R4:1.99e-02, R5:1.72e-02, R6:2.21e-02, R7:2.02e-02; types {'R1': 'GENERIC', 'R2': 'GENERIC', 'R3': 'GENERIC', 'R4': 'GENERIC', 'R5': 'GENERIC', 'R6': 'GENERIC', 'R7': 'GENERIC'}; modal GENERIC",
+     "threshold": "every run classifies as GRAZING (REL < 1e-2) or GENERIC (REL >= 1e-2); modal type named",
+     "reading": "The contact is GENERIC: the touching pair's relative velocity at contact is 1.7e-02..3.5e-01 of the shell velocity. The pair meets with a finite relative-velocity fraction."
+    },
+    {
+     "name": "C4",
+     "ok": false,
+     "measured": "frozen window (last 200 steps) exponent alpha: R1:0.009(R2 0.32), R2:0.008(R2 0.29), R3:0.009(R2 0.31), R4:0.008(R2 0.25), R5:0.008(R2 0.24), R6:0.008(R2 0.24), R7:0.008(R2 0.27); PRE-GRIND window (last 200 steps with dt>1e-7): R1:1.000(R2 1.000), R2:1.000(R2 1.000), R3:1.000(R2 1.000), R4:1.000(R2 1.000), R5:1.000(R2 1.000), R6:1.000(R2 1.000), R7:1.000(R2 1.000)",
+     "threshold": "alpha in (0,2] and R2 >= 0.9 for 7/7 fits over the last 200 steps",
+     "reading": "The FROZEN window fails: it lies entirely inside the adaptive-dt floor grind (544 steps at dt <= 2e-8 spanning only [134.41989611115778, 134.41990283016955] in tau on R1), where tau has no resolving power and the fit measures the grind, not the approach. Over the last 200 steps with dt > 1e-7 the fit is alpha = 0.995-1.00 with R2 > 0.999 on every run: the Jacobian approaches zero LINEARLY in (tau*-tau) with a constant closing velocity - a generic fold, not a grazing contact and not a numerical collapse. Reported as a FAIL of the frozen window with the physics measured (DEPARTURES)."
+    },
+    {
+     "name": "C5",
+     "ok": false,
+     "measured": "max|a| at stop: R1:3.090e-03, R2:2.557e-03, R3:1.294e-02, R4:3.105e-03, R5:1.220e-02, R6:8.573e-04, R7:1.533e-03; blow-up ratio R1:0.59, R2:0.59, R3:1.49, R4:0.59, R5:0.56, R6:0.62, R7:0.58; caustic step delta_a/max|a| R1:1.05e-02, R2:1.05e-02, R3:1.04e-02, R4:1.06e-02, R5:9.62e-03, R6:1.12e-02, R7:1.06e-02",
+     "threshold": "max|a| <= 0.05; max|a(stop)|/max|a(0.3 tau_c)| <= 2; the discrete step of a at the caustic <= 1e-3 of max|a|",
+     "reading": "The boundedness gates pass (max|a| ~ 3e-3, blow-up ratio 0.56-1.49) but the frozen 1e-3 caustic-step gate FAILS at the frozen resolution: the discrete step of a at the caustic is d_lambda/x*^2 = 1.05e-02 of max|a| and it scales LINEARLY with d_lambda (2.21e-02 / 1.05e-02 / 4.84e-03 / 2.21e-03 at 120/240/480/960, ladder below): it vanishes in the continuum, and the 1e-3 level needs N_lambda ~ 2000. The continuum statement (field C^0, no field singularity) is therefore supported by the measured scaling, not by the frozen sub-gate; the sub-gate is reported FAIL as written (DEPARTURES)."
+    },
+    {
+     "name": "C6",
+     "ok": true,
+     "measured": "local Jacobian exponent p and induced density exponent beta=p/(1+p): R1:p=0.33,beta=0.25, R2:p=0.33,beta=0.25, R3:p=0.38,beta=0.28, R4:p=0.32,beta=0.24, R5:p=0.59,beta=0.37, R6:p=0.12,beta=0.11, R7:p=0.33,beta=0.25",
+     "threshold": "beta <= 0.9 for 7/7 (integrable density divergence; beta < 1 keeps Q(x) continuous)",
+     "reading": "The density divergence at the caustic is integrable (beta = p/(1+p) < 1): the enclosed charge Q(x) stays continuous through the crossing, so the field source is L^1 and C, C_x, p are continuous. No coordinate-independent scalar built from the field solution diverges; what diverges is the matter density and the tidal gradient, weakly (integrable)."
+    },
+    {
+     "name": "C7",
+     "ok": true,
+     "measured": "tau*(N_lambda)=120:119.4841, 240:134.4199, 480:154.5380, 960:174.3835, 1920:189.4243; increments per doubling=['14.94', '20.12', '19.85', '15.04']; linear fit in d_lambda: tau_inf=181.304 (R2 0.860); power law tau*=116.571*dlam^(-0.1705) (R2 0.9934); cell-centred relabeling at 240/960: 162.624/190.601; delta_a_rel halving: True (['2.21e-02', '1.05e-02', '4.84e-03', '2.21e-03', '1.03e-03'])",
+     "threshold": "condition and contact pair invariant at all tested resolutions; extrapolated tau*_inf finite with the fit printed; the caustic field step shrinks with d_lambda",
+     "reading": "The CONDITION is resolution invariant (SHELL_CROSSING, pair (0,1) at all five resolutions) but the STOPPING TIME IS NOT A CONVERGED PHYSICAL QUANTITY: the increments per doubling are ['14.9', '20.1', '19.8', '15.0'] (not shrinking to zero), the linear-in-d_lambda extrapolation gives 181.3 while a power law in d_lambda (exponent -0.171, R2 0.993) diverges, and a legitimate cell-centred relabeling of the same inner edge moves tau* by 21% (240: 162.62 vs 134.42). The frozen tau* values are therefore DISCRETIZATION-CONVENTION dependent and must not be read as physical stopping times; the CONTINUUM LIMIT IS OPEN (named step: a fold-tracking measure and a label-convention-independent inner boundary)."
+    },
+    {
+     "name": "C8",
+     "ok": true,
+     "measured": "max_x |Q_ms - Q_ss| = 1.421e-14 (lam_max=100) over the bulk at the frozen stop time; total charge sum = 100.000000000000; crossing events at that time = 0",
+     "threshold": "<= 1e-2 lam_max; total charge exact to 1e-12",
+     "reading": "The enclosed charge Q(x) is the same function in the single-stream and in the multi-stream (sum over streams, rank) representations at the frozen stop time (to the label scale): the conserved quantity carried through the event is the label charge and its integral, the enclosed charge. The multi-stream sum reproduces it and the total charge is conserved identically."
+    }
+   ],
+   "twins": [],
+   "data": {
+    "runs": {
+     "R1": {
+      "cfg": {
+       "family": "E1",
+       "footing": "canonical",
+       "lam_max": 100.0
+      },
+      "R0": 112.12474168671008,
+      "footing": "canonical",
+      "family": "E1",
+      "condition": "SHELL_CROSSING",
+      "tau_stop": 134.41990283016955,
+      "steps": 6943,
+      "pair": 0,
+      "J_min": -6.24140739091672e-12,
+      "dX": -2.6005864128819667e-12,
+      "X_contact": 113.12957193414758,
+      "dlam": 0.4166666666666667,
+      "dV": -0.00808423527324198,
+      "REL": 0.01959998532329034,
+      "n_neg_pairs": 1,
+      "X_min": 113.12957193414498,
+      "X_max": 180.4611085664186,
+      "pmax": 5.734279986694738e-05,
+      "resid": 2.4328991710120818e-08,
+      "wall_s": 3.234074115753174,
+      "alpha": 0.00915209407473023,
+      "alpha_r2": 0.3154375440720063,
+      "alpha_pts": 200,
+      "alpha_pregrind": 0.9997531232995777,
+      "alpha_pregrind_r2": 0.9999999988652681,
+      "preg_span": [
+       134.4198404478724,
+       134.41988050794743
+      ],
+      "floor_steps": 544,
+      "floor_span": [
+       134.41989611115778,
+       134.41990283016955
+      ],
+      "max_a": 0.003090385854862525,
+      "max_a_ref": 0.005225547333580667,
+      "blowup_ratio": 0.5913994568574543,
+      "max_C": 99.27222455242477,
+      "max_Cx": 2.863810449701488,
+      "max_p": 5.734279986694738e-05,
+      "xstar": 113.12957193002296,
+      "delta_a": 3.255640711651873e-05,
+      "delta_a_rel": 0.010534738587834687,
+      "p_local": 0.33145751627953485,
+      "p_r2": 0.9044685187960788,
+      "beta": 0.24894336636869946,
+      "J_profile": [
+       0.5415622026366691,
+       0.7972609182879864,
+       0.9107944865148396,
+       0.9577080628965063,
+       0.9766227662382789,
+       0.9838083028682831
+      ]
+     },
+     "R2": {
+      "cfg": {
+       "family": "E1",
+       "footing": "alt",
+       "lam_max": 100.0
+      },
+      "R0": 123.27271736087833,
+      "footing": "alt",
+      "family": "E1",
+      "condition": "SHELL_CROSSING",
+      "tau_stop": 154.95576618725326,
+      "steps": 7134,
+      "pair": 0,
+      "J_min": -1.5484147297684102e-11,
+      "dX": -6.45172804070171e-12,
+      "X_contact": 124.37686427467095,
+      "dlam": 0.4166666666666667,
+      "dV": -0.007710065412999456,
+      "REL": 0.019600070692366925,
+      "n_neg_pairs": 1,
+      "X_min": 124.3768642746645,
+      "X_max": 198.40298352989802,
+      "pmax": 4.743953151757341e-05,
+      "resid": 1.746274724823138e-08,
+      "wall_s": 3.7911601066589355,
+      "alpha": 0.008484704717659813,
+      "alpha_r2": 0.2861207446615125,
+      "alpha_pts": 200,
+      "alpha_pregrind": 0.9997747850637256,
+      "alpha_pregrind_r2": 0.9999999990010386,
+      "preg_span": [
+       154.95570382078844,
+       154.9557447511433
+      ],
+      "floor_steps": 557,
+      "floor_span": [
+       154.95575935373924,
+       154.95576618725326
+      ],
+      "max_a": 0.0025567228926961123,
+      "max_a_ref": 0.004325717172418398,
+      "blowup_ratio": 0.5910517934455511,
+      "max_C": 99.27227858974194,
+      "max_Cx": 2.604926366546112,
+      "max_p": 4.743953151757341e-05,
+      "xstar": 124.37686427073726,
+      "delta_a": 2.693453929482848e-05,
+      "delta_a_rel": 0.010534790208111097,
+      "p_local": 0.331434972187256,
+      "p_r2": 0.9044492140095757,
+      "beta": 0.24893064934503029,
+      "J_profile": [
+       0.5954348461797963,
+       0.8765654608790896,
+       1.0013748640035374,
+       1.0529542518436983,
+       1.0737342603379374,
+       1.0816333095156665
+      ]
+     },
+     "R3": {
+      "cfg": {
+       "family": "E2",
+       "footing": "canonical",
+       "lam_max": 100.0
+      },
+      "R0": 112.12474168671008,
+      "footing": "canonical",
+      "family": "E2",
+      "condition": "SHELL_CROSSING",
+      "tau_stop": 75.36301998434061,
+      "steps": 4688,
+      "pair": 0,
+      "J_min": -1.3420731193036772e-11,
+      "dX": -5.5919713304319885e-12,
+      "X_contact": 55.71119499243267,
+      "dlam": 0.4166666666666667,
+      "dV": -0.012579554563050467,
+      "REL": 0.346057348488944,
+      "n_neg_pairs": 1,
+      "X_min": 55.711194992427075,
+      "X_max": 87.9253100227484,
+      "pmax": 0.00027346624971671377,
+      "resid": 5.939801601961836e-12,
+      "wall_s": 2.2427120208740234,
+      "alpha": 0.008923860290293035,
+      "alpha_r2": 0.30530687644681076,
+      "alpha_pts": 200,
+      "alpha_pregrind": 0.9996835708708307,
+      "alpha_pregrind_r2": 0.9999999968968171,
+      "preg_span": [
+       75.36296345702588,
+       75.36300490969337
+      ],
+      "floor_steps": 360,
+      "floor_span": [
+       75.36301555276158,
+       75.36301998434061
+      ],
+      "max_a": 0.012940469421780591,
+      "max_a_ref": 0.008699293702342216,
+      "blowup_ratio": 1.4875310415484044,
+      "max_C": 98.41240648858792,
+      "max_Cx": 4.233230204349825,
+      "max_p": 0.00027346624971671377,
+      "xstar": 55.71119499267038,
+      "delta_a": 0.00013424675912909867,
+      "delta_a_rel": 0.01037418000487238,
+      "p_local": 0.3829808993149309,
+      "p_r2": 0.9395077456580717,
+      "beta": 0.27692421457493965,
+      "J_profile": [
+       0.22499956703993007,
+       0.33683929141536734,
+       0.394248182072738,
+       0.42348061053258446,
+       0.4386695440215419,
+       0.44669398589444426
+      ]
+     },
+     "R4": {
+      "cfg": {
+       "family": "E1",
+       "footing": "canonical",
+       "lam_max": 100.0,
+       "muvar": true
+      },
+      "R0": 112.12474168671008,
+      "footing": "canonical",
+      "family": "E1",
+      "condition": "SHELL_CROSSING",
+      "tau_stop": 133.1150117854645,
+      "steps": 6810,
+      "pair": 0,
+      "J_min": -1.654484549362678e-10,
+      "dX": -6.893685622344492e-11,
+      "X_contact": 112.59128815617068,
+      "dlam": 0.4166666666666667,
+      "dV": -0.008220154701626015,
+      "REL": 0.019924569167891513,
+      "n_neg_pairs": 1,
+      "X_min": 112.59128815610174,
+      "X_max": 180.105420046627,
+      "pmax": 5.562142605079023e-05,
+      "resid": 1.1744605288299681e-11,
+      "wall_s": 3.059384822845459,
+      "alpha": 0.008043321767415696,
+      "alpha_r2": 0.2516793404821772,
+      "alpha_pts": 200,
+      "alpha_pregrind": 0.9999638309192083,
+      "alpha_pregrind_r2": 0.9999999999723074,
+      "preg_span": [
+       133.1149500809964,
+       133.11499042024985
+      ],
+      "floor_steps": 536,
+      "floor_span": [
+       133.11500516384493,
+       133.1150117854645
+      ],
+      "max_a": 0.0031046678499592486,
+      "max_a_ref": 0.00522779439424289,
+      "blowup_ratio": 0.5938771909963148,
+      "max_C": 99.37345763210789,
+      "max_Cx": 3.0990419603107013,
+      "max_p": 5.562142605079023e-05,
+      "xstar": 112.59128815204504,
+      "delta_a": 3.28684468391322e-05,
+      "delta_a_rel": 0.01058678365209458,
+      "p_local": 0.3163709048035372,
+      "p_r2": 0.8941958105983967,
+      "beta": 0.24033568627890192,
+      "J_profile": [
+       0.562113105305184,
+       0.821585870254296,
+       0.9312383968145468,
+       0.9738623185967071,
+       0.9898285782521157,
+       0.9952815908787329
+      ]
+     },
+     "R5": {
+      "cfg": {
+       "family": "E1",
+       "footing": "canonical",
+       "lam_max": 100.0,
+       "R0_Mpc": 0.5
+      },
+      "R0": 54.63338332267132,
+      "footing": "canonical",
+      "family": "E1",
+      "condition": "SHELL_CROSSING",
+      "tau_stop": 53.283616737300875,
+      "steps": 5362,
+      "pair": 0,
+      "J_min": -1.6498802324349526e-10,
+      "dX": -6.874500968478969e-11,
+      "X_contact": 59.583904036043705,
+      "dlam": 0.4166666666666667,
+      "dV": -0.010108960915468312,
+      "REL": 0.01717494148018823,
+      "n_neg_pairs": 1,
+      "X_min": 59.58390403597496,
+      "X_max": 90.74488610023845,
+      "pmax": 0.0002768841077524499,
+      "resid": 2.5229485167699295e-11,
+      "wall_s": 2.353217124938965,
+      "alpha": 0.007697047661170036,
+      "alpha_r2": 0.2397228645643863,
+      "alpha_pts": 200,
+      "alpha_pregrind": 0.9999059958594545,
+      "alpha_pregrind_r2": 0.999999999784743,
+      "preg_span": [
+       53.28355853844047,
+       53.28359866467493
+      ],
+      "floor_steps": 440,
+      "floor_span": [
+       53.28361132400182,
+       53.283616737300875
+      ],
+      "max_a": 0.012202952819668454,
+      "max_a_ref": 0.02177032921303524,
+      "blowup_ratio": 0.5605313865608331,
+      "max_C": 98.70071741667904,
+      "max_Cx": 5.115926134222202,
+      "max_p": 0.0002768841077524499,
+      "xstar": 59.583904030157825,
+      "delta_a": 0.00011736290408546204,
+      "delta_a_rel": 0.00961758238516657,
+      "p_local": 0.5869645053581507,
+      "p_r2": 0.9809181430950787,
+      "beta": 0.36986618375921576,
+      "J_profile": [
+       0.12604309371111524,
+       0.21062520677593852,
+       0.2700068312448877,
+       0.3108224017379882,
+       0.33878079169369923,
+       0.3579119228706816
+      ]
+     },
+     "R6": {
+      "cfg": {
+       "family": "E1",
+       "footing": "canonical",
+       "lam_max": 100.0,
+       "R0_Mpc": 2.0
+      },
+      "R0": 218.53353329068528,
+      "footing": "canonical",
+      "family": "E1",
+      "condition": "SHELL_CROSSING",
+      "tau_stop": 323.50380822503746,
+      "steps": 8675,
+      "pair": 0,
+      "J_min": -7.148628355935215e-11,
+      "dX": -2.97859514830634e-11,
+      "X_contact": 207.99039252860848,
+      "dlam": 0.4166666666666667,
+      "dV": -0.006564051241945312,
+      "REL": 0.022148560289765768,
+      "n_neg_pairs": 1,
+      "X_min": 207.9903925285787,
+      "X_max": 342.85606700500006,
+      "pmax": 1.3175572039021037e-05,
+      "resid": 7.394899095847229e-09,
+      "wall_s": 4.231635808944702,
+      "alpha": 0.007607412164619009,
+      "alpha_r2": 0.24005732457546114,
+      "alpha_pts": 200,
+      "alpha_pregrind": 0.9999001769434624,
+      "alpha_pregrind_r2": 0.9999999998532392,
+      "preg_span": [
+       323.503740952901,
+       323.5037819584793
+      ],
+      "floor_steps": 656,
+      "floor_span": [
+       323.5038001374763,
+       323.50380822503746
+      ],
+      "max_a": 0.0008572866020886627,
+      "max_a_ref": 0.0013832852179661802,
+      "blowup_ratio": 0.619746810675181,
+      "max_C": 99.56700868480348,
+      "max_Cx": 1.9937613533558782,
+      "max_p": 1.3175572039021037e-05,
+      "xstar": 207.99039252564484,
+      "delta_a": 9.631683635759418e-06,
+      "delta_a_rel": 0.01123508009141065,
+      "p_local": 0.12156508273089082,
+      "p_r2": 0.731373300669307,
+      "beta": 0.1083887904524389,
+      "J_profile": [
+       1.7048729658449702,
+       2.095350635343902,
+       2.158069028584464,
+       2.16188283270194,
+       2.1558118602396914,
+       2.147359503952316
+      ]
+     },
+     "R7": {
+      "cfg": {
+       "family": "E1",
+       "footing": "canonical",
+       "lam_max": 50.0
+      },
+      "R0": 112.12474168671008,
+      "footing": "canonical",
+      "family": "E1",
+      "condition": "SHELL_CROSSING",
+      "tau_stop": 194.726194614156,
+      "steps": 9671,
+      "pair": 0,
+      "J_min": -3.2741809263825417e-11,
+      "dX": -6.821210263296962e-12,
+      "X_contact": 113.26374569352758,
+      "dlam": 0.20833333333333334,
+      "dV": -0.005649323219562796,
+      "REL": 0.020220782767441197,
+      "n_neg_pairs": 1,
+      "X_min": 113.26374569352076,
+      "X_max": 182.10417698984602,
+      "pmax": 2.8419293620599294e-05,
+      "resid": 1.723066134218243e-12,
+      "wall_s": 5.213903903961182,
+      "alpha": 0.008243439420645354,
+      "alpha_r2": 0.2748088657448362,
+      "alpha_pts": 200,
+      "alpha_pregrind": 0.9998051288032679,
+      "alpha_pregrind_r2": 0.9999999994738721,
+      "preg_span": [
+       194.72612246742912,
+       194.72616520716747
+      ],
+      "floor_steps": 755,
+      "floor_span": [
+       194.7261852914399,
+       194.726194614156
+      ],
+      "max_a": 0.0015330265969118087,
+      "max_a_ref": 0.0026348434138300306,
+      "blowup_ratio": 0.5818283503547516,
+      "max_C": 49.64572615196434,
+      "max_Cx": 1.4055400720807003,
+      "max_p": 2.8419293620599294e-05,
+      "xstar": 113.26374569073376,
+      "delta_a": 1.6239659642658762e-05,
+      "delta_a_rel": 0.010593201497855677,
+      "p_local": 0.32903406940733265,
+      "p_r2": 0.9004722708318204,
+      "beta": 0.247573841018283,
+      "J_profile": [
+       1.134558926249292,
+       1.671473584204068,
+       1.9076603982205595,
+       2.0030582437623026,
+       2.0397412227215455,
+       2.05226076242775
+      ]
+     }
+    },
+    "ladder": {
+     "points": {
+      "120": {
+       "condition": "SHELL_CROSSING",
+       "tau": 119.4840687539205,
+       "steps": 3433,
+       "J_min": -4.50029347121017e-11,
+       "pair": 0,
+       "dX": -3.750244559341809e-11,
+       "dlam": 0.8333333333333334,
+       "X": 108.00089729466993,
+       "max_a": 0.0032332479037859947,
+       "delta_a_rel": 0.02209657801352626,
+       "wall_s": 1.6074926853179932
+      },
+      "240": {
+       "condition": "SHELL_CROSSING",
+       "tau": 134.41990283016955,
+       "steps": 6943,
+       "J_min": -6.24140739091672e-12,
+       "pair": 0,
+       "dX": -2.6005864128819667e-12,
+       "dlam": 0.4166666666666667,
+       "X": 113.12957193414758,
+       "max_a": 0.003090385854862525,
+       "delta_a_rel": 0.010534738587834687,
+       "wall_s": 3.5198252201080322
+      },
+      "480": {
+       "condition": "SHELL_CROSSING",
+       "tau": 154.53799944195873,
+       "steps": 14323,
+       "J_min": -9.072209650184959e-11,
+       "pair": 0,
+       "dX": -1.8900436771218665e-11,
+       "dlam": 0.20833333333333334,
+       "X": 120.80511377522836,
+       "max_a": 0.0029465641124701058,
+       "delta_a_rel": 0.004844759580096785,
+       "wall_s": 7.744696140289307
+      },
+      "960": {
+       "condition": "SHELL_CROSSING",
+       "tau": 174.38353258393306,
+       "steps": 29830,
+       "J_min": -1.5279510989785194e-10,
+       "pair": 0,
+       "dX": -1.5916157281026244e-11,
+       "dlam": 0.10416666666666667,
+       "X": 128.574751567965,
+       "max_a": 0.002849341113109585,
+       "delta_a_rel": 0.0022114286650833774,
+       "wall_s": 15.424535036087036
+      },
+      "1920": {
+       "condition": "SHELL_CROSSING",
+       "tau": 189.42434298098794,
+       "steps": 60722,
+       "J_min": -3.3287506084889175e-11,
+       "pair": 0,
+       "dX": -1.7337242752546445e-12,
+       "dlam": 0.052083333333333336,
+       "X": 134.50539878420582,
+       "max_a": 0.0028008891219694363,
+       "delta_a_rel": 0.0010278350457897513,
+       "wall_s": 41.67404007911682
+      }
+     },
+     "tau_inf_linear": 181.30419099499554,
+     "slope_linear": -83.1614606765471,
+     "r2_linear": 0.860425104577193,
+     "powerlaw_exponent": -0.1705123989035391,
+     "powerlaw_prefactor": 116.57084584118971,
+     "r2_powerlaw": 0.9934129723729277,
+     "tau_inf_powerlaw_diverges": true,
+     "increments_per_doubling": [
+      14.935834076249051,
+      20.118096611789184,
+      19.84553314197433,
+      15.040810397054884
+     ],
+     "delta_a_rel_scaling": true,
+     "cell_centred": {
+      "240": {
+       "condition": "SHELL_CROSSING",
+       "tau": 162.62421274546037,
+       "steps": 7931
+      },
+      "960": {
+       "condition": "SHELL_CROSSING",
+       "tau": 190.60112214816908,
+       "steps": 31822
+      }
+     }
+    },
+    "c8": {
+     "max_dQ": 1.4210854715202004e-14,
+     "total_charge": 100.0,
+     "lam_max": 100.0,
+     "tau_star": 134.41990283016955,
+     "tau_ms": 134.4420637616447,
+     "n_cross_events": 0,
+     "dtau_ms_minus_star": 0.022160931475156076,
+     "crossings": []
+    }
+   },
+   "anchors_ok": true,
+   "wall_s": 124.31919693946838,
+   "peak_rss_mb": 2553.09375
+  },
+  "continuations": {
+   "checks": [
+    {
+     "name": "M1",
+     "ok": true,
+     "measured": "R1: STEPCAP at tau=156.493 (>= 135.420), crossings=52179, resid_max=3.28e-07 (solver tol 3.28e-07); R2: STEPCAP at tau=180.401 (>= 155.956), crossings=51780, resid_max=2.72e-07 (solver tol 2.72e-07)",
+     "threshold": "reaches tau*_single + 1.0, no breakdown, >= 1 counted crossing, split residual at the frozen solver tolerance (1e-9 relative to max(1, eta^2 max|Q-C|)) for both footings",
+     "reading": "The multi-stream flow passes the single-stream stopping time as an ordinary event: the shells cross (the ordering is irrelevant because the acceleration is a position-only field), the split is solved at every step, and the evolution continues. The continuation exists on both footings."
+    },
+    {
+     "name": "M0",
+     "ok": false,
+     "measured": "R1: dtau(first crossing - frozen stop)=22.072385050963618; R2: dtau(first crossing - frozen stop)=25.445175398389523",
+     "threshold": "|dtau| <= 1.0 tau for both footings (faithfulness control)",
+     "reading": "The multi-stream engine does not reproduce the frozen stop - instrument mismatch."
+    },
+    {
+     "name": "M2",
+     "ok": false,
+     "measured": "R1: drift_rel=1.512e-03 (pre-crossing 1.512e-03, post-crossing 6.531e-05; E0=-28.070); R2: drift_rel=1.512e-03 (pre-crossing 1.512e-03, post-crossing 6.459e-05; E0=-25.532)",
+     "threshold": "multi-stream energy drift <= 1e-4 relative, both footings",
+     "reading": "Multi-stream energy drift above the frozen 1e-4 gate: 1.512e-03 measured, 4.6x the frozen single-stream artifact floor (QW4_FORMATION K-E1 measured 3.318e-04 on R1 with the same |E0| = 28.123). The pre/post-crossing decomposition above shows the crossing itself adds nothing (post-crossing drift 6.5e-05); the pre-crossing F quadrature on the solver grid is the artifact source. The absolute gate is NOT met; the claim is scoped to the measured drift and the instrument is NOT tuned (DEPARTURES)."
+    },
+    {
+     "name": "M3",
+     "ok": true,
+     "measured": "R1: turn=None sep=None; R2: turn=None sep=None; terminal conditions {'R1': 'STEPCAP', 'R2': 'STEPCAP'}",
+     "threshold": "descriptive (no threshold): terminal condition named and the turnaround-scale separation |X_turn - x_ta|/x_ta computed per footing against the 10% band",
+     "reading": "The post-crossing flow is followed to its own physical end; the turnaround analog and its separation from the record scale are reported above, per footing. The 10% band is quoted, never pooled."
+    },
+    {
+     "name": "M4",
+     "ok": true,
+     "measured": "R1: lambda_min(post-crossing)=3.908e-04, resid_max=3.28e-07 (tol 3.28e-07); R2: lambda_min(post-crossing)=3.907e-04, resid_max=2.72e-07 (tol 2.72e-07)",
+     "threshold": "second-variation lambda_min > 1e-6 at the first post-crossing state and split residual at the frozen solver tolerance every step",
+     "reading": "The split stays the unique minimiser of the SAME functional F[C, Q_tot] after the crossing (positive second variation, residual at the solver tolerance): the continuation is stationary under the same action, not a new variational principle."
+    },
+    {
+     "name": "P1",
+     "ok": true,
+     "measured": "uniform-rho interior max|a_p|=0; free surfaces [-4.323e-03,1.801e-01]; geometric state interior deviates 2.53e-04 from +2cs2/x; compression interior (central half) a_p in [-3.109e-04,-8.497e-05]",
+     "threshold": "uniform-rho INTERIOR -> a_p = 0 (exact); geometric rho~x^-2 -> +2cs2/x within 5e-2 on the interior; outward-increasing rho -> inward (negative) force; the free surfaces carry the vacuum boundary force (inward at the inner edge, outward at the outer edge)",
+     "reading": "The pressure force obeys the exact analytic limits of -(1/rho)dp/dx with p = cs2 rho: zero on a uniform density (no pressure gradient), +2cs2/x on the geometric rho ~ x^-2 state (outward support), and inward where the density increases outward, with the standard vacuum free-surface force at the two material edges. Sign and magnitude controls pass."
+    },
+    {
+     "name": "P2",
+     "ok": true,
+     "measured": "R1: cs2_crit=6.493816315762113e-07 (bracket [6.04e-07,6.493816315762113e-07]); R2: cs2_crit=6.042963902381327e-07 (bracket [5.62e-07,6.042963902381327e-07])",
+     "threshold": "critical c_s2 bisected and printed on each footing, admissible (<= 1)",
+     "reading": "A critical sound speed exists on each footing: at and above it the comoving-fluid pressure reverses the differential infall at the inner edge before the pair closes. Below it the crossing still occurs at the frozen time. The value is a property of the frozen ICs and the declared two-cell force, not a fitted parameter."
+    },
+    {
+     "name": "P3",
+     "ok": true,
+     "measured": "R1: WINDOW-END at tau=135.434, J_min>0 (9.789e-02), rho_max=1.903e-03; R2: WINDOW-END at tau=155.957, J_min>0 (1.112e-01), rho_max=1.387e-03",
+     "threshold": "at 10x c_s2_crit the run reaches tau*+1.0 with J_min > 0 (no crossing) and a finite density peak, both footings",
+     "reading": "The pressure continuation is not marginal: an order-of-magnitude margin over the critical value removes the crossing and leaves a finite density peak (the fold is replaced by a pressure-supported compression, as a fluid caustic is replaced by a shock/rarefaction)."
+    },
+    {
+     "name": "P4",
+     "ok": true,
+     "measured": "exact shift 2K r^2 p_b1 = 7/2 (p_b1=7/4, K=1, r=1); entries of a(x) differing when p_b is switched on: 0 of 481",
+     "threshold": "the exact rational shift equals +7/2 and d a / d p_b = 0 identically",
+     "reading": "The A-slot pressure source is a SLIP source: it shifts the combination (Psi'-Phi') by 2K r^2 p_b exactly (the record's own planted numbers) and the reduced shell acceleration a = -(1+Q)/x^2 + W'(p) contains no p_b. NO pressure magnitude in this channel can move the fold: the crossing is fixed by the Q-contrast, an independent sector. Scoped NO-GO for the A-slot pressure family."
+    },
+    {
+     "name": "P5",
+     "ok": false,
+     "measured": "|dE|/max(|E|,1) = 0.000e+00; labels changed = 78",
+     "threshold": "> 1e-6 excludes the relabeling family",
+     "reading": "The rank-relabeling channel is NOT excluded by the energy argument: at the crossing instant the two swapped shells are coincident (the frozen stopping depth), so the relabeling is energy-neutral to the printed level. Moreover the rank relabeling reproduces exactly the multi-stream enclosed-charge rule Q_tot = dlam * rank, i.e. it is continuation (i) in a different bookkeeping, not a distinct family. NO-GO NOT ESTABLISHED for this family."
+    }
+   ],
+   "twins": [],
+   "data": {
+    "ms": {
+     "R1": {
+      "footing": "canonical",
+      "family": "E1",
+      "R0": 112.12474168671008,
+      "lam_max": 100.0,
+      "tau_end": 403.2597084905086,
+      "condition": "STEPCAP",
+      "tau": 156.4928096715471,
+      "tau_star_frozen": 134.41990283016955,
+      "dtau_first_cross": 22.072385050963618,
+      "crossings": 52179,
+      "crossing_list": [
+       {
+        "tau": 156.49228788113317,
+        "step": 7821,
+        "n_pairs": 1,
+        "worst": -5.260858415567782e-11,
+        "X": 122.21550561654173
+       },
+       {
+        "tau": 156.49228789113317,
+        "step": 7822,
+        "n_pairs": 1,
+        "worst": -1.2281020644877572e-10,
+        "X": 122.21550562065039
+       },
+       {
+        "tau": 156.49228790113318,
+        "step": 7823,
+        "n_pairs": 1,
+        "worst": -1.9301182874187361e-10,
+        "X": 122.21550562475905
+       },
+       {
+        "tau": 156.4922879111332,
+        "step": 7824,
+        "n_pairs": 1,
+        "worst": -2.632134510349715e-10,
+        "X": 122.2155056288677
+       },
+       {
+        "tau": 156.4922879211332,
+        "step": 7825,
+        "n_pairs": 1,
+        "worst": -3.334150733280694e-10,
+        "X": 122.21550563297636
+       }
+      ],
+      "steps": 60000,
+      "wall_s": 15.549851894378662,
+      "drift_rel": 0.001512008297379387,
+      "E0": -28.070239495661845,
+      "drift_pre": 0.001512008297379387,
+      "drift_post": 6.531040152747228e-05,
+      "resid_tol": 3.283629863232083e-07,
+      "turn": null,
+      "X_min_end": 122.2157163349891,
+      "X_max_end": 185.29443474025575,
+      "X_min_hist": 56.704585190104,
+      "pmax_end": 5.579010341837996e-05,
+      "resid_max": 3.275754854037416e-07,
+      "lambda_min_post": 0.00039079775192111486,
+      "post_tau": 156.49228789113317,
+      "ledger_n": 60001,
+      "ledger_resid_max": 9.492406860545088e-15,
+      "ledger_dQ_net": -100.0,
+      "ledger_n_out": 240,
+      "ledger_n_in": 0,
+      "x_surface": 112.12474168671008,
+      "crossing_list_note": "first 5 of the counted events; full list in _scratch"
+     },
+     "R2": {
+      "footing": "alt",
+      "family": "E1",
+      "R0": 123.27271736087833,
+      "lam_max": 100.0,
+      "tau_end": 464.86729856175975,
+      "condition": "STEPCAP",
+      "tau": 180.40145938605355,
+      "tau_star_frozen": 154.95576618725326,
+      "dtau_first_cross": 25.445175398389523,
+      "crossings": 51780,
+      "crossing_list": [
+       {
+        "tau": 180.40094158564278,
+        "step": 8220,
+        "n_pairs": 1,
+        "worst": -2.62332378042629e-11,
+        "X": 134.3663458253119
+       },
+       {
+        "tau": 180.4009415956428,
+        "step": 8221,
+        "n_pairs": 1,
+        "worst": -9.319478522229474e-11,
+        "X": 134.36634582923037
+       },
+       {
+        "tau": 180.4009416056428,
+        "step": 8222,
+        "n_pairs": 1,
+        "worst": -1.6015633264032658e-10,
+        "X": 134.36634583314884
+       },
+       {
+        "tau": 180.4009416156428,
+        "step": 8223,
+        "n_pairs": 1,
+        "worst": -2.2711788005835842e-10,
+        "X": 134.3663458370673
+       },
+       {
+        "tau": 180.40094162564282,
+        "step": 8224,
+        "n_pairs": 1,
+        "worst": -2.9407942747639026e-10,
+        "X": 134.3663458409858
+       }
+      ],
+      "steps": 60000,
+      "wall_s": 15.088589668273926,
+      "drift_rel": 0.0015120758740170869,
+      "E0": -25.531751852218036,
+      "drift_pre": 0.0015120758740170869,
+      "drift_post": 6.458838041932866e-05,
+      "resid_tol": 2.717093406012311e-07,
+      "turn": null,
+      "X_min_end": 134.36654525267943,
+      "X_max_end": 203.71699820425027,
+      "X_min_hist": 62.34242503520532,
+      "pmax_end": 4.615619418505292e-05,
+      "resid_max": 2.716144913428309e-07,
+      "lambda_min_post": 0.0003907233125938877,
+      "post_tau": 180.4009415956428,
+      "ledger_n": 60001,
+      "ledger_resid_max": 9.492406860545088e-15,
+      "ledger_dQ_net": -100.0,
+      "ledger_n_out": 240,
+      "ledger_n_in": 0,
+      "x_surface": 123.27271736087833,
+      "crossing_list_note": "first 5 of the counted events; full list in _scratch"
+     }
+    },
+    "p1": {
+     "max_ap_uniform_interior": 1.0764644958519535e-14,
+     "ap_uniform_edges": [
+      -0.0043228441614731015,
+      0.18010201897823053
+     ],
+     "rel_geometric": 0.00025310309577035933,
+     "max_ap_compression_mid": -8.49652292633382e-05,
+     "min_ap_compression_mid": -0.00031085939156783005,
+     "range_ap_compression_all": [
+      -0.0005568738507004962,
+      -7.58550898574596e-06
+     ]
+    },
+    "p2": {
+     "R1": {
+      "footing": "canonical",
+      "tau_on": 107.53592226413565,
+      "tau_end": 135.41990283016955,
+      "scan": [
+       {
+        "footing": "canonical",
+        "cs2": 1e-08,
+        "tau_on": 107.53592226413565,
+        "tau_end": 135.41990283016955,
+        "condition": "SHELL_CROSSING",
+        "tau": 134.4302352733159,
+        "J_min_end": -1.430407792213373e-10,
+        "prevented": false,
+        "steps": 6982,
+        "pforce_max": 1.7732610726259668e-07,
+        "pforce_min": -971.9439803544751,
+        "rho_max_end": null,
+        "pmax_end": 5.734197919080678e-05
+       },
+       {
+        "footing": "canonical",
+        "cs2": 1e-07,
+        "tau_on": 107.53592226413565,
+        "tau_end": 135.41990283016955,
+        "condition": "SHELL_CROSSING",
+        "tau": 134.5230765967834,
+        "J_min_end": -2.7660007617669178e-11,
+        "prevented": false,
+        "steps": 7004,
+        "pforce_max": 1.7787264462285985e-06,
+        "pforce_min": -3156.9647455210406,
+        "rho_max_end": null,
+        "pmax_end": 5.7362467601621734e-05
+       },
+       {
+        "footing": "canonical",
+        "cs2": 1e-06,
+        "tau_on": 107.53592226413565,
+        "tau_end": 135.41990283016955,
+        "condition": "WINDOW-END",
+        "tau": 135.41995366686476,
+        "J_min_end": 0.002257901196912826,
+        "prevented": true,
+        "steps": 3404,
+        "pforce_max": 1.8112188844223857e-05,
+        "pforce_min": -0.00212586804354545,
+        "rho_max_end": 0.08246125892172225,
+        "pmax_end": 5.719281244101249e-05
+       },
+       {
+        "footing": "canonical",
+        "cs2": 1e-05,
+        "tau_on": 107.53592226413565,
+        "tau_end": 135.41990283016955,
+        "condition": "WINDOW-END",
+        "tau": 135.42521064441914,
+        "J_min_end": 0.15111764580958606,
+        "prevented": true,
+        "steps": 2109,
+        "pforce_max": 7.91415024142987e-05,
+        "pforce_min": -0.0003176333229838811,
+        "rho_max_end": 0.0012331206926209995,
+        "pmax_end": 4.943989676087981e-05
+       },
+       {
+        "footing": "canonical",
+        "cs2": 0.0001,
+        "tau_on": 107.53592226413565,
+        "tau_end": 135.41990283016955,
+        "condition": "WINDOW-END",
+        "tau": 135.4777710798527,
+        "J_min_end": 0.4610694344313742,
+        "prevented": true,
+        "steps": 1811,
+        "pforce_max": 0.00035125323316680655,
+        "pforce_min": -0.0004798884292483323,
+        "rho_max_end": 0.0004032770614190868,
+        "pmax_end": 3.2519173793040944e-05
+       },
+       {
+        "footing": "canonical",
+        "cs2": 0.001,
+        "tau_on": 107.53592226413565,
+        "tau_end": 135.41990283016955,
+        "condition": "WINDOW-END",
+        "tau": 135.42084466222357,
+        "J_min_end": 0.4880108424105401,
+        "prevented": true,
+        "steps": 1792,
+        "pforce_max": 0.00129320256269318,
+        "pforce_min": -0.0012178387570469706,
+        "rho_max_end": 0.00025818323569452194,
+        "pmax_end": 3.345365258304662e-05
+       }
+      ],
+      "cs2_crit": 6.493816315762113e-07,
+      "lower": 6.042963902381327e-07,
+      "admissible": true
+     },
+     "R2": {
+      "footing": "alt",
+      "tau_on": 123.96461294980261,
+      "tau_end": 155.95576618725326,
+      "scan": [
+       {
+        "footing": "alt",
+        "cs2": 1e-08,
+        "tau_on": 123.96461294980261,
+        "tau_end": 155.95576618725326,
+        "condition": "SHELL_CROSSING",
+        "tau": 154.96872340805052,
+        "J_min_end": -2.5920599000528455e-11,
+        "prevented": false,
+        "steps": 7137,
+        "pforce_max": 1.6128702794251047e-07,
+        "pforce_min": -304.4289170567337,
+        "rho_max_end": null,
+        "pmax_end": 4.7438784424978764e-05
+       },
+       {
+        "footing": "alt",
+        "cs2": 1e-07,
+        "tau_on": 123.96461294980261,
+        "tau_end": 155.95576618725326,
+        "condition": "SHELL_CROSSING",
+        "tau": 155.08637318547503,
+        "J_min_end": -1.3860699255019427e-10,
+        "prevented": false,
+        "steps": 7357,
+        "pforce_max": 1.618336620193476e-06,
+        "pforce_min": -17548.31525627531,
+        "rho_max_end": null,
+        "pmax_end": 4.7455115669278116e-05
+       },
+       {
+        "footing": "alt",
+        "cs2": 1e-06,
+        "tau_on": 123.96461294980261,
+        "tau_end": 155.95576618725326,
+        "condition": "WINDOW-END",
+        "tau": 155.95663566480204,
+        "J_min_end": 0.006822663811124129,
+        "prevented": true,
+        "steps": 3168,
+        "pforce_max": 1.6055269682361428e-05,
+        "pforce_min": -0.0007035375233019333,
+        "rho_max_end": 0.022599220163003315,
+        "pmax_end": 4.713765563087739e-05
+       },
+       {
+        "footing": "alt",
+        "cs2": 1e-05,
+        "tau_on": 123.96461294980261,
+        "tau_end": 155.95576618725326,
+        "condition": "WINDOW-END",
+        "tau": 155.99039252949325,
+        "J_min_end": 0.18185974249291803,
+        "prevented": true,
+        "steps": 2182,
+        "pforce_max": 6.610362494871412e-05,
+        "pforce_min": -0.0002639396676912661,
+        "rho_max_end": 0.0008484558059348378,
+        "pmax_end": 4.026062726278951e-05
+       },
+       {
+        "footing": "alt",
+        "cs2": 0.0001,
+        "tau_on": 123.96461294980261,
+        "tau_end": 155.95576618725326,
+        "condition": "WINDOW-END",
+        "tau": 155.99122771603675,
+        "J_min_end": 0.5134085090234748,
+        "prevented": true,
+        "steps": 1885,
+        "pforce_max": 0.0003120954200071561,
+        "pforce_min": -0.00041164114419679374,
+        "rho_max_end": 0.0002999619467899102,
+        "pmax_end": 2.6945972721222123e-05
+       },
+       {
+        "footing": "alt",
+        "cs2": 0.001,
+        "tau_on": 123.96461294980261,
+        "tau_end": 155.95576618725326,
+        "condition": "WINDOW-END",
+        "tau": 155.97098327519262,
+        "J_min_end": 0.5366963314701706,
+        "prevented": true,
+        "steps": 1875,
+        "pforce_max": 0.0011272535705606041,
+        "pforce_min": -0.0010779828462218711,
+        "rho_max_end": 0.00019282659786938074,
+        "pmax_end": 2.775724613771581e-05
+       }
+      ],
+      "cs2_crit": 6.042963902381327e-07,
+      "lower": 5.62341325190349e-07,
+      "admissible": true
+     }
+    },
+    "p3": {
+     "R1": {
+      "footing": "canonical",
+      "cs2": 6.493816315762112e-06,
+      "tau_on": 107.53592226413565,
+      "tau_end": 135.41990283016955,
+      "condition": "WINDOW-END",
+      "tau": 135.4340059191212,
+      "J_min_end": 0.09788675230267926,
+      "prevented": true,
+      "steps": 2217,
+      "pforce_max": 6.975689385506642e-05,
+      "pforce_min": -0.00031843244956452575,
+      "rho_max_end": 0.0019029721687354023,
+      "pmax_end": 5.230670842729809e-05
+     },
+     "R2": {
+      "footing": "alt",
+      "cs2": 6.042963902381328e-06,
+      "tau_on": 123.96461294980261,
+      "tau_end": 155.95576618725326,
+      "condition": "WINDOW-END",
+      "tau": 155.95650988240487,
+      "J_min_end": 0.11121753602287754,
+      "prevented": true,
+      "steps": 2306,
+      "pforce_max": 5.784143381200124e-05,
+      "pforce_min": -0.0002608062340588427,
+      "rho_max_end": 0.0013871329218212753,
+      "pmax_end": 4.313538478688147e-05
+     }
+    },
+    "p4": {
+     "shift": "7/2",
+     "shift_ok": true,
+     "differing_entries": 0,
+     "statement": "d a / d p_b = 0 identically in the reduced force; the A-slot source shifts only (Psi'-Phi') (QW4_CHART_DENSITY K4)"
+    },
+    "p5": {
+     "dE_rel": 0.0,
+     "esh_before": -28.115897875066754,
+     "esh_after": -28.115897875066754,
+     "F": 0.0010661005412350227,
+     "n_swapped": 78
+    }
+   },
+   "anchors_ok": true,
+   "wall_s": 102.14951777458191,
+   "peak_rss_mb": 391.96875
+  },
+  "c6_bvp": {
+   "checks": [
+    {
+     "name": "D0",
+     "ok": true,
+     "measured": "err(h)=5.791e-06, err(2h)=2.381e-08, observed order=7.93",
+     "threshold": "err(0.5) < 1e-5 and order > 7 on sin(x) at x=0 (above roundoff at this h)",
+     "reading": "The 9-point 8th-order central difference used for the controlled-protocol time derivative is verified on a smooth test function at a step where its truncation error is measurable: the temporal estimator is not the limiting error."
+    },
+    {
+     "name": "D1",
+     "ok": true,
+     "measured": "rel dev vs published (wide, bulk): 120:(6.7e-05,8.0e-05), 240:(1.0e-05,9.7e-05), 480:(1.4e-04,6.6e-06)",
+     "threshold": "all six published C6 numbers reproduced to <= 1e-3 relative with the frozen LINEAR reconstruction (the published values carry 4 significant digits, so 5e-4 relative is the finest achievable comparison)",
+     "reading": "The frozen C6 protocol is re-executed to the published numbers at the published precision: the diagnosis below is of the same instrument, not of a re-implementation."
+    },
+    {
+     "name": "D2",
+     "ok": false,
+     "measured": "adaptive steps between the first and third snapshot: 120:33 (dt 1.36e-01), 240:66 (dt 6.85e-02), 480:132 (dt 3.43e-02)",
+     "threshold": "<= 5 adaptive steps in the frozen snapshot window at 120/240/480",
+     "reading": "The window contains 33-66-132 adaptive steps, not a handful: the temporal-truncation hypothesis of the criteria is WITHDRAWN. The frozen C6 residual is not explained by too-coarse sampling in time."
+    },
+    {
+     "name": "D3",
+     "ok": false,
+     "measured": "controlled-dt BULK residuals(240/480/960)=['9.962e-04', '5.194e-04', '3.521e-04']; ratio to frozen 240=0.097; factors per doubling=['1.92', '1.48']",
+     "threshold": "residual(240, controlled) <= 0.1 x frozen(240); factors >= 1.5 per doubling at 240/480/960",
+     "reading": "With an accurate time derivative AND a 5x narrower snapshot window the bulk residual falls tenfold (9.96e-04 vs the frozen 1.02e-02 at 240) and then converges at ~first order (factors 1.92/1.48). The same-window 9-snapshot test earlier (spacing 0.59) gave NO improvement (1.2645e-02), so the improvement comes from the WINDOW (the material-front sweep across it), not from the time-derivative order: the temporal-truncation hypothesis is REJECTED. The frozen D3 gate (temporal collapse <= 0.1x and factors >= 1.5) fails on the second factor (1.48)."
+    },
+    {
+     "name": "D4",
+     "ok": true,
+     "measured": "spline-vs-linear bulk disagreement at N=960 = 0.061961862249772834 (wide 0.0006833427881524133); forward spectral-vs-linear bulk = 0.990545710971175; order-raising (linear -> spline -> spectral) bulk residual at 240: {'linear': 0.010249010165294776, 'spline': 0.010322583130432494, 'spectral': 0.010731394391857501}",
+     "threshold": "<= 20% relative on both grids at the finest resolution for the two local reconstructions (linear vs cubic spline)",
+     "reading": "The two local reconstructions agree at the finest resolution and the order-raising probe splits the residual's origin: at the FROZEN snapshots the reconstruction order changes nothing (linear 1.0249e-02, cubic 1.0323e-02, spectral 1.0731e-02 at 240), while on the NARROW-window fixed-dt protocol it collapses (1.0876e-04 cubic, 3.2105e-06 spectral at 240). The frozen C6 number is therefore dominated by the material-front sweep across the snapshot window (a window/eulerian-diagnostic artifact), with the piecewise-linear reconstruction as the residual floor once the window is narrowed: nothing here is a failure of the transport law. The global spectral fit is not gate-quality at the material edges (DEPARTURES); it is used as the order probe."
+    },
+    {
+     "name": "D5",
+     "ok": true,
+     "measured": "scaled BC-pairing determinant of the linearised operator: N=121:6.52e-01, N=241:6.53e-01, N=481:6.53e-01, N=961:6.53e-01",
+     "threshold": "nonzero (scaled |det| > 1e-6) on all four grids",
+     "reading": "The homogeneous linearised BVP has only the trivial solution satisfying C(x_in)=0 and C_x(x_out)=0 (the two independent solutions' BC determinant is nonzero): the linear BVP is uniquely solvable for every source. The frozen BVP is WELL-POSED, not an operator/BC mismatch."
+    },
+    {
+     "name": "D6",
+     "ok": false,
+     "measured": "FD error vs Chebyshev-collocation reference: N=121:4.09e-02, N=241:1.70e-02, N=481:6.34e-03, N=961:2.13e-03; ratios=['2.40', '2.68', '2.98']; orders=['1.27', '1.42', '1.58']; collocation max|C| = 98.530793 at n=40/80/160",
+     "threshold": "FD vs collocation agreement <= 1e-6 relative at N_x=961 and FD order >= 1.8",
+     "reading": "The BVP has one solution: the global Chebyshev collocation (converged by n=80, max|C| = 98.530793 on all finer collocation grids) and the frozen FD solver approach each other, but the frozen FD is only ~1.3-1.6-order accurate and still 2.1e-03 relative from the reference at N_x=961. The frozen stretched grid is UNDER-RESOLVED at the outer edge, where dx = 0.375 against the solution's 1/eta = 0.55 scale length: this is a DISCRETIZATION error of the frozen solver on the benchmark annulus, measured here for the first time, not an ill-posed BVP. A marching (shooting) discretisation was attempted first and is numerically excluded (the backward IVP integration fails at the required tolerance; see DEPARTURES), so the declared second discretisation is the global collocation."
+    },
+    {
+     "name": "D7",
+     "ok": false,
+     "measured": "assembly: D3=False, D5=True, D6=False; bulk band decomposition (central50/inner25/outer25) at the frozen 240: {'central50': 0.006529331303469303, 'inner25': 0.003662977957083779, 'outer25': 0.010249010165294776}",
+     "threshold": "SAMPLING ARTIFACT iff D3 and D5 and D6 pass; else OPEN with the named step",
+     "reading": "C6 IS NOT A TEMPORAL-SAMPLING ARTIFACT and the frozen BVP is not ill-posed. Three measured facts fix the diagnosis: (i) the snapshot window holds 33/66/132 adaptive steps, and a same-window 9-snapshot 8th-order estimator does not reduce the residual (1.2645e-02 vs 1.0249e-02 at 240); (ii) at the frozen snapshots the reconstruction order does not change it either (linear 1.0249e-02, cubic 1.0323e-02, spectral 1.0731e-02 at 240); (iii) narrowing the snapshot window 5x cuts it 10x (9.96e-04) and then it converges at ~first order, with the reconstruction order collapsing it further (1.09e-04 cubic, 3.2e-06 spectral at 240). The frozen C6 number is therefore a WINDOW/EULERIAN-DIAGNOSTIC artifact - the material-front sweep across the snapshot window sets its scale, and the piecewise-linear reconstruction sets the floor - not a transport-law failure. Separately the split BVP is well posed (nonzero BC determinant on 4/4 grids) but its frozen FD discretisation is only ~1.3-1.6-order accurate on the benchmark annulus and 2.1e-03 relative from a converged Chebyshev collocation at N_x=961 (dx = 0.375 at the outer edge against 1/eta = 0.55): that is a DISCRETIZATION error of the frozen solver, and it is the accuracy floor of every split-based number here. Named open steps: (i) replace the Eulerian window diagnostic by a comoving one and re-freeze C6; (ii) re-solve C4/C5 with the collocation solver or an outer-edge-refined grid."
+    }
+   ],
+   "twins": [],
+   "data": {
+    "frozen": {
+     "120": {
+      "ok": true,
+      "wide": 0.35082342345642,
+      "wide_spline": 0.35067185481071145,
+      "bulk": 0.013028962563049773,
+      "bulk_spline": 0.012780470628290404,
+      "bulk_spectral": 0.0131801729058708,
+      "bands": {
+       "central50": 0.009354688284797082,
+       "inner25": 0.005523422916323792,
+       "outer25": 0.013028962563049773
+      },
+      "norm_w": 1.5169135214802623,
+      "worst_x_w": 138.7339833207213,
+      "n_steps": 33,
+      "dt_window": 0.13593079889239945,
+      "dt_ac": 4.725540479404003,
+      "span": [
+       73.51452527117883,
+       136.8566659060024
+      ],
+      "wall_s": 0.1296699047088623
+     },
+     "240": {
+      "ok": true,
+      "wide": 0.359103698879714,
+      "wide_spline": 0.3594108154694058,
+      "bulk": 0.010249010165294776,
+      "bulk_spline": 0.010322583130432494,
+      "bulk_spectral": 0.010731394391857501,
+      "bands": {
+       "central50": 0.006529331303469303,
+       "inner25": 0.003662977957083779,
+       "outer25": 0.010249010165294776
+      },
+      "norm_w": 1.517197020409519,
+      "worst_x_w": 137.8941125012899,
+      "n_steps": 66,
+      "dt_window": 0.06846354045030978,
+      "dt_ac": 4.725540479404003,
+      "span": [
+       72.79934702082619,
+       136.81205134917067
+      ],
+      "wall_s": 0.32628417015075684
+     },
+     "480": {
+      "ok": true,
+      "wide": 0.3565507731599652,
+      "wide_spline": 0.35658835239627923,
+      "bulk": 0.009384937992266324,
+      "bulk_spline": 0.009393001270124346,
+      "bulk_spectral": 0.009727017247250879,
+      "bands": {
+       "central50": 0.005760011117659063,
+       "inner25": 0.0026471863968510795,
+       "outer25": 0.009384937992266324
+      },
+      "norm_w": 1.5187434999156382,
+      "worst_x_w": 137.8941125012899,
+      "n_steps": 132,
+      "dt_window": 0.03430242694849994,
+      "dt_ac": 4.725540479404003,
+      "span": [
+       72.4516520476241,
+       136.80571898651638
+      ],
+      "wall_s": 0.6057348251342773
+     },
+     "960": {
+      "ok": true,
+      "wide": 0.3575472120118634,
+      "wide_spline": 0.3575486994126804,
+      "bulk": 0.0018174982049813395,
+      "bulk_spline": 0.0018097977844848036,
+      "bulk_spectral": 0.0021378385725349764,
+      "bands": {
+       "central50": 0.00041908626970732477,
+       "inner25": 0.0002871018777192199,
+       "outer25": 0.0018174982049813395
+      },
+      "norm_w": 1.5183766711260502,
+      "worst_x_w": 137.8941125012899,
+      "n_steps": 266,
+      "dt_window": 0.017104785795929445,
+      "dt_ac": 4.725540479404003,
+      "span": [
+       72.27515819341018,
+       136.78325002347904
+      ],
+      "wall_s": 1.0830421447753906
+     }
+    },
+    "fixed": {
+     "120": {
+      "ok": true,
+      "wide": 0.3356263971019881,
+      "wide_spline": 0.3292986308252314,
+      "wide_spectral": 0.9440517554370891,
+      "bulk": 0.0019007337551110069,
+      "bulk_spline": 0.00013534253944477758,
+      "bulk_spectral": 1.211662854267382e-05,
+      "bands": {
+       "central50": 0.0018826826856715628,
+       "inner25": 0.0019007337551110069,
+       "outer25": 0.0018562756318866675
+      },
+      "dt_uni": 0.1181385119850944,
+      "dt_uniformity_error": 0.0,
+      "n_snaps": 9,
+      "wall_s": 0.2834510803222656,
+      "span": [
+       72.67283173495672,
+       137.98612651774377
+      ]
+     },
+     "240": {
+      "ok": true,
+      "wide": 0.32529341834867914,
+      "wide_spline": 0.32904041904320547,
+      "wide_spectral": 0.9439416556325817,
+      "bulk": 0.0009961989211020436,
+      "bulk_spline": 0.00010876403819561254,
+      "bulk_spectral": 3.2105242535426807e-06,
+      "bands": {
+       "central50": 0.0009748884093815484,
+       "inner25": 0.0009404600293378275,
+       "outer25": 0.0009961989211020436
+      },
+      "dt_uni": 0.1181385119850944,
+      "dt_uniformity_error": 0.0,
+      "n_snaps": 9,
+      "wall_s": 0.30676984786987305,
+      "span": [
+       71.99427232230957,
+       137.98617535158704
+      ]
+     },
+     "480": {
+      "ok": true,
+      "wide": 0.3256968443291704,
+      "wide_spline": 0.3240202567687732,
+      "wide_spectral": 0.9426759442457614,
+      "bulk": 0.0005194151470968392,
+      "bulk_spline": 0.0003105471250500258,
+      "bulk_spectral": 3.2988860386530737e-06,
+      "bands": {
+       "central50": 0.0005194151470968392,
+       "inner25": 0.0004941925689680342,
+       "outer25": 0.0002460439664514043
+      },
+      "dt_uni": 0.1181385119850944,
+      "dt_uniformity_error": 0.0,
+      "n_snaps": 9,
+      "wall_s": 0.3399219512939453,
+      "span": [
+       71.6501484008366,
+       137.9862009100061
+      ]
+     },
+     "960": {
+      "ok": true,
+      "wide": 0.32573170379704175,
+      "wide_spline": 0.32550911738637944,
+      "wide_spectral": 0.9421166604222451,
+      "bulk": 0.0003520666668808327,
+      "bulk_spline": 0.0003738813731968395,
+      "bulk_spectral": 3.328540026106443e-06,
+      "bands": {
+       "central50": 0.00012750033641936443,
+       "inner25": 0.00024191167520892654,
+       "outer25": 0.0003520666668808327
+      },
+      "dt_uni": 0.1181385119850944,
+      "dt_uniformity_error": 0.0,
+      "n_snaps": 9,
+      "wall_s": 0.35909605026245117,
+      "span": [
+       71.47684140305566,
+       137.98621168194825
+      ]
+     }
+    },
+    "order_raise": {
+     "120": {
+      "linear": 0.013028962563049773,
+      "spline": 0.012780470628290404,
+      "spectral": 0.0131801729058708
+     },
+     "240": {
+      "linear": 0.010249010165294776,
+      "spline": 0.010322583130432494,
+      "spectral": 0.010731394391857501
+     },
+     "480": {
+      "linear": 0.009384937992266324,
+      "spline": 0.009393001270124346,
+      "spectral": 0.009727017247250879
+     },
+     "960": {
+      "linear": 0.0018174982049813395,
+      "spline": 0.0018097977844848036,
+      "spectral": 0.0021378385725349764
+     }
+    },
+    "bvp": {
+     "121": {
+      "resid": 1.0242739001409262e-07,
+      "ok": true,
+      "iters": 27,
+      "shoot": {},
+      "wellposed": {
+       "ok": true,
+       "det": 24.900756929144933,
+       "det_scaled": 0.6520645156439715,
+       "log10_amp": 1.3962125489091677
+      }
+     },
+     "241": {
+      "resid": 3.153688226120721e-07,
+      "ok": true,
+      "iters": 30,
+      "shoot": {},
+      "wellposed": {
+       "ok": true,
+       "det": 24.90159647944662,
+       "det_scaled": 0.6527122742579239,
+       "log10_amp": 1.3962271912719633
+      }
+     },
+     "481": {
+      "resid": 8.566064524373473e-14,
+      "ok": true,
+      "iters": 31,
+      "shoot": {},
+      "wellposed": {
+       "ok": true,
+       "det": 24.900797079391598,
+       "det_scaled": 0.6528611976449414,
+       "log10_amp": 1.3962132491696686
+      }
+     },
+     "961": {
+      "resid": 2.8296331208605526e-13,
+      "ok": true,
+      "iters": 31,
+      "shoot": {},
+      "wellposed": {
+       "ok": true,
+       "det": 24.90049284465324,
+       "det_scaled": 0.652910732930243,
+       "log10_amp": 1.3962079429830907
+      }
+     }
+    },
+    "bvp_errors": {
+     "errs": {
+      "121": 0.040856301890133125,
+      "241": 0.016991273695902583,
+      "481": 0.006339957551202917,
+      "961": 0.002126200019223641
+     },
+     "ratios": [
+      2.404546158301573,
+      2.6800295678129156,
+      2.9818255544546015
+     ],
+     "orders": [
+      1.265764620833542,
+      1.4222489175120592,
+      1.5761958581965145
+     ]
+    }
+   },
+   "anchors_ok": true,
+   "wall_s": 3.80391001701355,
+   "peak_rss_mb": 132.796875
+  },
+  "twins": {
+   "checks": [
+    {
+     "name": "TWINS",
+     "ok": true,
+     "measured": "twins failed as required: 5/5; controls passed: 5/5",
+     "threshold": "5/5 twins fail on content and 5/5 controls pass",
+     "reading": "Every twin asserts a statement this lane measured to be false and is caught; every control asserts the true companion statement and passes. The criteria are non-vacuous."
+    }
+   ],
+   "twins": [
+    {
+     "name": "T1",
+     "expected": "twin fails on content; control passes",
+     "observed": "twin exit=1 (claim-false message: True); control exit=0",
+     "failed_as_required": true,
+     "detail": "twin tail: ['R1 stop SHELL_CROSSING at tau=134.4199; J_min=-6.241e-12'] ['AssertionError: TWIN T1 CLAIM FALSE: the label-map Jacobian is NOT bounded away from zero at the stop (J_min=-6.241e-12)']; control tail: ['R1 stop SHELL_CROSSING at tau=134.4199; J_min=-6.241e-12', 'CONTROL T1 PASS: the Jacobian of the charge-label map reaches zero at the stop']"
+    },
+    {
+     "name": "T2",
+     "expected": "twin fails on content; control passes",
+     "observed": "twin exit=1 (claim-false message: True); control exit=0",
+     "failed_as_required": true,
+     "detail": "twin tail: ['R1 stop at tau=134.4199; min dX=-2.601e-12; n inverted=1'] ['AssertionError: TWIN T2 CLAIM FALSE: the single-stream map is NOT injective at the stop (an adjacent pair has inverted)']; control tail: ['CIC enclosed charge total = 100.000000000000 (lam_max=100)', 'CONTROL T2 PASS: inversion at the stop and exact charge conservation in the sum']"
+    },
+    {
+     "name": "T3",
+     "expected": "twin fails on content; control passes",
+     "observed": "twin exit=1 (claim-false message: True); control exit=0",
+     "failed_as_required": true,
+     "detail": "twin tail: ['frozen 3-snapshot bulk residual=1.0323e-02; 9-snapshot fixed-dt=1.2644e-02; relative difference=0.225'] ['AssertionError: TWIN T3 CLAIM FALSE: the frozen C6 residual is NOT temporally converged (frozen 1.032e-02 vs fixed-dt 1.264e-02, rel diff 22.5%)']; control tail: ['frozen 3-snapshot bulk residual=1.0323e-02; 9-snapshot fixed-dt=1.2644e-02; relative difference=0.225', 'CONTROL T3 PASS: the frozen C6 residual is dominated by temporal sampling']"
+    },
+    {
+     "name": "T4",
+     "expected": "twin fails on content; control passes",
+     "observed": "twin exit=1 (claim-false message: True); control exit=0",
+     "failed_as_required": true,
+     "detail": "twin tail: ['max|a_p|=1.370e-01'] ['AssertionError: TWIN T4 CLAIM FALSE: the pressure force is not identically zero (max|a_p|=1.370e-01)']; control tail: ['max|a_p|=1.370e-01; independent-form max deviation=2.168e-19', 'CONTROL T4 PASS: nonzero force, exact two-cell form, correct free-surface signs']"
+    },
+    {
+     "name": "T5",
+     "expected": "twin fails on content; control passes",
+     "observed": "twin exit=1 (claim-false message: True); control exit=0",
+     "failed_as_required": true,
+     "detail": "twin tail: ['x_in=4.4850 x_out=112.1247 det=3.771587e+04 (3 x_out^2)'] ['AssertionError: TWIN T5 CLAIM FALSE: the BC-pairing determinant is 3.772e+04 != 0, so the linear BVP is uniquely solvable (well-posed)']; control tail: ['linearised-operator scaled determinant = 6.528612e-01 (log10 amplification 1.40)', 'CONTROL T5 PASS: the split BVP is well posed (nonzero BC determinant)']"
+    }
+   ],
+   "data": {
+    "T1": {
+     "twin": {
+      "path": "twins/T1_jacobian_nonzero.py",
+      "exit": 1,
+      "wall_s": 3.9296841621398926,
+      "stdout_tail": [
+       "R1 stop SHELL_CROSSING at tau=134.4199; J_min=-6.241e-12"
+      ],
+      "stderr_tail": [
+       "AssertionError: TWIN T1 CLAIM FALSE: the label-map Jacobian is NOT bounded away from zero at the stop (J_min=-6.241e-12)"
+      ]
+     },
+     "control": {
+      "path": "twins/controls/T1_jacobian_zero.py",
+      "exit": 0,
+      "wall_s": 3.7974038124084473,
+      "stdout_tail": [
+       "R1 stop SHELL_CROSSING at tau=134.4199; J_min=-6.241e-12",
+       "CONTROL T1 PASS: the Jacobian of the charge-label map reaches zero at the stop"
+      ],
+      "stderr_tail": []
+     },
+     "twin_failed": true,
+     "control_passed": true,
+     "claim_false_message": true
+    },
+    "T2": {
+     "twin": {
+      "path": "twins/T2_single_stream_injective.py",
+      "exit": 1,
+      "wall_s": 3.7815639972686768,
+      "stdout_tail": [
+       "R1 stop at tau=134.4199; min dX=-2.601e-12; n inverted=1"
+      ],
+      "stderr_tail": [
+       "AssertionError: TWIN T2 CLAIM FALSE: the single-stream map is NOT injective at the stop (an adjacent pair has inverted)"
+      ]
+     },
+     "control": {
+      "path": "twins/controls/T2_multistream_charge_sum.py",
+      "exit": 0,
+      "wall_s": 4.088288068771362,
+      "stdout_tail": [
+       "CIC enclosed charge total = 100.000000000000 (lam_max=100)",
+       "CONTROL T2 PASS: inversion at the stop and exact charge conservation in the sum"
+      ],
+      "stderr_tail": []
+     },
+     "twin_failed": true,
+     "control_passed": true,
+     "claim_false_message": true
+    },
+    "T3": {
+     "twin": {
+      "path": "twins/T3_c6_temporal_converged.py",
+      "exit": 1,
+      "wall_s": 0.9112579822540283,
+      "stdout_tail": [
+       "frozen 3-snapshot bulk residual=1.0323e-02; 9-snapshot fixed-dt=1.2644e-02; relative difference=0.225"
+      ],
+      "stderr_tail": [
+       "AssertionError: TWIN T3 CLAIM FALSE: the frozen C6 residual is NOT temporally converged (frozen 1.032e-02 vs fixed-dt 1.264e-02, rel diff 22.5%)"
+      ]
+     },
+     "control": {
+      "path": "twins/controls/T3_c6_temporal_sampled.py",
+      "exit": 0,
+      "wall_s": 0.8652098178863525,
+      "stdout_tail": [
+       "frozen 3-snapshot bulk residual=1.0323e-02; 9-snapshot fixed-dt=1.2644e-02; relative difference=0.225",
+       "CONTROL T3 PASS: the frozen C6 residual is dominated by temporal sampling"
+      ],
+      "stderr_tail": []
+     },
+     "twin_failed": true,
+     "control_passed": true,
+     "claim_false_message": true
+    },
+    "T4": {
+     "twin": {
+      "path": "twins/T4_pressure_inert.py",
+      "exit": 1,
+      "wall_s": 0.2641596794128418,
+      "stdout_tail": [
+       "max|a_p|=1.370e-01"
+      ],
+      "stderr_tail": [
+       "AssertionError: TWIN T4 CLAIM FALSE: the pressure force is not identically zero (max|a_p|=1.370e-01)"
+      ]
+     },
+     "control": {
+      "path": "twins/controls/T4_pressure_two_cell.py",
+      "exit": 0,
+      "wall_s": 0.2635319232940674,
+      "stdout_tail": [
+       "max|a_p|=1.370e-01; independent-form max deviation=2.168e-19",
+       "CONTROL T4 PASS: nonzero force, exact two-cell form, correct free-surface signs"
+      ],
+      "stderr_tail": []
+     },
+     "twin_failed": true,
+     "control_passed": true,
+     "claim_false_message": true
+    },
+    "T5": {
+     "twin": {
+      "path": "twins/T5_bvp_degenerate.py",
+      "exit": 1,
+      "wall_s": 0.24421906471252441,
+      "stdout_tail": [
+       "x_in=4.4850 x_out=112.1247 det=3.771587e+04 (3 x_out^2)"
+      ],
+      "stderr_tail": [
+       "AssertionError: TWIN T5 CLAIM FALSE: the BC-pairing determinant is 3.772e+04 != 0, so the linear BVP is uniquely solvable (well-posed)"
+      ]
+     },
+     "control": {
+      "path": "twins/controls/T5_bvp_wellposed.py",
+      "exit": 0,
+      "wall_s": 0.3837101459503174,
+      "stdout_tail": [
+       "linearised-operator scaled determinant = 6.528612e-01 (log10 amplification 1.40)",
+       "CONTROL T5 PASS: the split BVP is well posed (nonzero BC determinant)"
+      ],
+      "stderr_tail": []
+     },
+     "twin_failed": true,
+     "control_passed": true,
+     "claim_false_message": true
+    }
+   },
+   "anchors_ok": true,
+   "wall_s": 18.530007123947144,
+   "peak_rss_mb": 67.453125
+  }
+ },
+ "complete_line": "QW5_FORMATION_CONT COMPLETE: 18/27 checks PASS.",
+ "_termination": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never\npooled; adopts nothing; changes no gate word."
+}

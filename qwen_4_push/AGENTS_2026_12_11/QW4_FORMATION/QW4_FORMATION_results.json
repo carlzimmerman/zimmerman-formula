@@ -1,0 +1,379 @@
+{
+ "lane": "QW4_FORMATION",
+ "wave": "2026-12-11",
+ "task": "astra handoff Task 3 (01_TASKS.md section 3)",
+ "criteria_commit": "a5cf645c36",
+ "verdict": {
+  "formation": "FORMATION STOPS AT SHELL_CROSSING (tau=134.4199 on the primary E1 canonical run; modal condition across R1-R7: SHELL_CROSSING x7)",
+  "existence": "PROVED MODULO analytic certification: an admissible stationary split exists on the tested annuli (exact rational witness + multi-start BVP + positive second variation, both footings); the direct-method existence proof in Lean/analytic form remains the named OPEN step"
+ },
+ "checks": [
+  {
+   "name": "C1",
+   "ok": true,
+   "measured": "rel_err(N)=['3.632e-07', '9.058e-08', '2.262e-08']; ratios=['4.01', '4.01']",
+   "threshold": "ratios in [3,5]; err(1604) < 1e-7 (relative); all solves ok",
+   "reading": "Second-order FD BVP solver verified against an exact manufactured solution of the frozen Euler equation; convergence at the designed rate."
+  },
+  {
+   "name": "C2",
+   "ok": true,
+   "measured": "max|C|=0.000e+00, resid=0.00e+00",
+   "threshold": "max|C| < 1e-12 with solve ok",
+   "reading": "Q=0 admits C=0 exactly; the solver returns it at roundoff."
+  },
+  {
+   "name": "C3",
+   "ok": true,
+   "measured": "7/7 exact-rational identities hold",
+   "threshold": "all identities zero/exact in fractions.Fraction arithmetic",
+   "reading": "The astra explicit nonzero witness satisfies the record radial equation (H3 s-form) and its stated identities EXACTLY in rational arithmetic: a nonvacuous admissible split exists on the annulus (existence anchor, independent of the fitted grid)."
+  },
+  {
+   "name": "C4",
+   "ok": true,
+   "measured": "canonical spread=2.90e-16 resid=8.57e-14 pmax=0.000318; alt spread=2.90e-16 resid=8.19e-14 pmax=0.000263",
+   "threshold": "3 starts converge to ONE split (spread<1e-8 rel), resid<1e-9, max|p|<1, per footing",
+   "reading": "A unique admissible stationary split exists for the cubic uniform-density charge on the benchmark annulus [x_ta/25, x_ta] at the benchmark stiffness, on both footings separately (numerical existence; analytic certification remains a named open step)."
+  },
+  {
+   "name": "C5",
+   "ok": true,
+   "measured": "lambda_min canonical=2.448e-04, alt=2.447e-04; random draws 200/200 positive on both footings (worst 3.41e+01 / 2.52e+01)",
+   "threshold": "lambda_min > 1e-6 absolute and 200/200 seeded perturbations positive, per footing",
+   "reading": "The frozen second variation int[(k')^2/eta^2 + W''k^2]dx/x^2 is strictly positive on the tested annuli: numerical confirmation of the THEORY.md uniqueness input (uniqueness itself is cited from THEORY.md, not re-proved). Random-draw evaluation shares the assembly with the eigen check (cross-consistency only, not independent quadrature)."
+  },
+  {
+   "name": "C6",
+   "ok": false,
+   "measured": "BULK residuals(120/240/480)=['1.303e-02', '1.025e-02', '9.385e-03']; factors per doubling=['1.27', '1.09']; log2 exponents=['0.35', '0.13']; WIDE-grid diagnostics=['3.508e-01', '3.591e-01', '3.566e-01']",
+   "threshold": "BULK residual monotone decreasing AND factor >= 1.5 per doubling (bulk = common material span shrunk 2%; wide grid kept as diagnostic)",
+   "reading": "Continuity reconstruction failed the BULK monotone/factor gates (or windows were cut short by a stop) - transport instrument untrusted; see numbers."
+  },
+  {
+   "name": "C6b",
+   "ok": true,
+   "measured": "outer-shell trajectory divergence=3.876e-04 (span0=112.125)",
+   "threshold": "divergence < 1e-3 x span0 over the common window",
+   "reading": "The stretched solver grid gives trajectory-convergent dynamics over the tested window; dependent numbers trusted at this resolution."
+  },
+  {
+   "name": "V-R1",
+   "ok": true,
+   "measured": "condition=SHELL_CROSSING, tau=134.4199, steps=6943, X_min_end=113.1296, pmax_end=5.734279986694738e-05, drift_rel=3.318e-04",
+   "threshold": "terminates by a named monitor condition (or reported cap); no breakdown",
+   "reading": "The run ends at the frozen admissibility boundary 'SHELL_CROSSING' with the numbers above; this is the finding, not an instrument failure."
+  },
+  {
+   "name": "V-R2",
+   "ok": true,
+   "measured": "condition=SHELL_CROSSING, tau=154.9558, steps=7134, X_min_end=124.3769, pmax_end=4.743953151757341e-05, drift_rel=3.317e-04",
+   "threshold": "terminates by a named monitor condition (or reported cap); no breakdown",
+   "reading": "The run ends at the frozen admissibility boundary 'SHELL_CROSSING' with the numbers above; this is the finding, not an instrument failure."
+  },
+  {
+   "name": "V-R3",
+   "ok": true,
+   "measured": "condition=SHELL_CROSSING, tau=75.3630, steps=4688, X_min_end=55.7112, pmax_end=0.00027346624971671377, drift_rel=2.795e-05",
+   "threshold": "terminates by a named monitor condition (or reported cap); no breakdown",
+   "reading": "The run ends at the frozen admissibility boundary 'SHELL_CROSSING' with the numbers above; this is the finding, not an instrument failure."
+  },
+  {
+   "name": "V-R4",
+   "ok": true,
+   "measured": "condition=SHELL_CROSSING, tau=133.1150, steps=6810, X_min_end=112.5913, pmax_end=5.562142605079023e-05, drift_rel=3.107e-04",
+   "threshold": "terminates by a named monitor condition (or reported cap); no breakdown",
+   "reading": "The run ends at the frozen admissibility boundary 'SHELL_CROSSING' with the numbers above; this is the finding, not an instrument failure."
+  },
+  {
+   "name": "V-R5",
+   "ok": true,
+   "measured": "condition=SHELL_CROSSING, tau=53.2836, steps=5362, X_min_end=59.5839, pmax_end=0.0002768841077524499, drift_rel=7.916e-04",
+   "threshold": "terminates by a named monitor condition (or reported cap); no breakdown",
+   "reading": "The run ends at the frozen admissibility boundary 'SHELL_CROSSING' with the numbers above; this is the finding, not an instrument failure."
+  },
+  {
+   "name": "V-R6",
+   "ok": true,
+   "measured": "condition=SHELL_CROSSING, tau=323.5038, steps=8675, X_min_end=207.9904, pmax_end=1.3175572039021037e-05, drift_rel=1.915e-04",
+   "threshold": "terminates by a named monitor condition (or reported cap); no breakdown",
+   "reading": "The run ends at the frozen admissibility boundary 'SHELL_CROSSING' with the numbers above; this is the finding, not an instrument failure."
+  },
+  {
+   "name": "V-R7",
+   "ok": true,
+   "measured": "condition=SHELL_CROSSING, tau=194.7262, steps=9671, X_min_end=113.2637, pmax_end=2.8419293620599294e-05, drift_rel=3.205e-04",
+   "threshold": "terminates by a named monitor condition (or reported cap); no breakdown",
+   "reading": "The run ends at the frozen admissibility boundary 'SHELL_CROSSING' with the numbers above; this is the finding, not an instrument failure."
+  },
+  {
+   "name": "K-E1",
+   "ok": false,
+   "measured": "drift_rel=3.318e-04 over tau in [0.236,134.420] (|E0|=28.123)",
+   "threshold": "drift_rel <= 1e-4 through the whole pre-stop window (constant mu)",
+   "reading": "Identity conserved only to 3.32e-04 relative on R1 at the frozen stepper settings - ABOVE the 1e-4 gate. Mechanism: label-frame quadrature/interp artifact in the F leg (shell leg verified separately to ~3e-5; F-leg residual converges ~dlambda^1.5-2 in refinement probes). Scoped statement in REPORT.md; NOT tuned away."
+  },
+  {
+   "name": "K-E2",
+   "ok": true,
+   "measured": "drift_rel=3.107e-04 with the dF/dmu mudot work term INCLUDED (mu(t) varying)",
+   "threshold": "drift_rel <= 1e-3 through the pre-stop window (varying mu)",
+   "reading": "With varying eta(tau) = eta0(1+0.3 sin(0.5 tau/tau_c)) and the derived envelope-theorem work term included, the identity holds to 3.11e-04 relative on R4."
+  },
+  {
+   "name": "K-E2nec",
+   "ok": false,
+   "measured": "drift with mu work term dropped=2.944e-04; ratio vs K-E2=0.9",
+   "threshold": "necessity: dropping the mu work term increases drift by >= 10x",
+   "reading": "Dropping the mu term changes the drift by only 0.9x (<10) - the necessity claim is NOT DEMONSTRATED at the frozen settings. Mechanism (measured): the mu-work integrand dF/deta * etadot is O(1e-4) rate in the screened benchmark regime (dF/deta is a kinetic-sector integral of C_x^2/eta^3 with C ~ Q smooth), comparable to the label-frame artifact floor of the identity itself; the frozen 0.3 amplitude was not tuned afterwards. Reported as a FAIL deliverable; necessity remains OPEN pending finer discretization or a larger frozen amplitude in a future wave."
+  },
+  {
+   "name": "V2-control",
+   "ok": true,
+   "measured": "condition=SHELL_CROSSING at step 4686 (planted at 4686)",
+   "threshold": "SHELL_CROSSING fires exactly at the planted step",
+   "reading": "The intact crossing detector catches a manually inverted adjacent shell pair at the planted step; the plant scenario is otherwise identical to the E2 schedule."
+  },
+  {
+   "name": "V3-control",
+   "ok": true,
+   "measured": "condition=LOSS_OF_POSITIVITY at step 195 (planted at 195)",
+   "threshold": "LOSS_OF_POSITIVITY fires exactly at the planted step",
+   "reading": "The intact positivity gate fires on a planted carrier profile with a negative slope segment beyond tolerance; transient admissibility monitoring works."
+  },
+  {
+   "name": "V4",
+   "ok": false,
+   "measured": "canonical best separations: none (all NOT EVALUATED); alt: none (all NOT EVALUATED)",
+   "threshold": "at least one same-footing run's turnaround analog within 10% of x_ta on BOTH footings (never pooled; footings judged separately, check ok requires both)",
+   "reading": "Fixed-time fits cannot certify transport: even a pass here would say nothing about G0b (owned by the sibling flux lane). The comparison used the six records as outputs only; no run initialized on a snapshot."
+  }
+ ],
+ "twins": [
+  {
+   "name": "K-E3",
+   "expected": "phantom double-counted in F must break conservation (drift >= 100x gate)",
+   "observed": "drift_rel=3.307e-04 (gate 1e-4; ratio 3.3x); absolute shift vs single-count trajectory 4.318e-05; potential-sector range over the run [9.777e-06,4.318e-05]",
+   "broke_as_mutated": false,
+   "detail": "Variant recomputed offline from R1's stored scalars; the acceleration path ignores the variant flag, so the trajectory is identical and the comparison isolates the counting convention. DID NOT BREAK: in the screened benchmark regime (max|p| ~ 6e-5, consistent with the record's own bound p <= 1.14/112^2 near turnaround) the phantom sector enters W(p) ~ p^2/2 ~ 1e-9 densities, so double-counting shifts E_total by less than the discretization artifact floor. The counting convention is formally fixed (THEORY.md, phantom once) but numerically inert HERE; the identity check discriminates flow/work bookkeeping errors, not this convention. Stated per the frozen rule; see DEPARTURES.md."
+  },
+  {
+   "name": "T1",
+   "expected": "crossing detector disabled => instrument misses the planted crossing",
+   "observed": "live stop=STEPCAP at step 18744; audit-first-inversion tau=75.36302007434055",
+   "broke_as_mutated": true,
+   "detail": "With the detector off the run does not stop at the plant (audited inversion present in the stored states); the intact control above catches it. The twin breaches as required, proving the control non-vacuous."
+  },
+  {
+   "name": "T2",
+   "expected": "positivity gate relaxed => planted negative slope passes through",
+   "observed": "live stop=SHELL_CROSSING at step 1666 (plant at 195)",
+   "broke_as_mutated": true,
+   "detail": "With the gate relaxed the planted negative slope does not stop the run (it proceeds to the natural admissibility boundary); the intact control above fires at the plant. Twin breaches as required."
+  }
+ ],
+ "runs": {
+  "R1": {
+   "name": "R1",
+   "family": "E1",
+   "footing": "canonical",
+   "R0_x": 112.12474168671008,
+   "R0_Mpc": null,
+   "lam_max": 100.0,
+   "muvar": false,
+   "n_lambda": 240,
+   "n_x": 481,
+   "condition": "SHELL_CROSSING",
+   "tau_stop": 134.41990283016955,
+   "step_stop": 6943,
+   "details": {
+    "SHELL_CROSSING": "pair 0,1: dX=-2.600586e-12 <= 0 at X=113.129572"
+   },
+   "X_min_end": 113.12957193414498,
+   "pmax_end": 5.734279986694738e-05,
+   "drift_rel": 0.00033176007146125023,
+   "turn": null,
+   "wall_s": 3.4524452686309814,
+   "eta0": 1.812078878865951
+  },
+  "R2": {
+   "name": "R2",
+   "family": "E1",
+   "footing": "alt",
+   "R0_x": 123.27271736087833,
+   "R0_Mpc": null,
+   "lam_max": 100.0,
+   "muvar": false,
+   "n_lambda": 240,
+   "n_x": 481,
+   "condition": "SHELL_CROSSING",
+   "tau_stop": 154.95576618725326,
+   "step_stop": 7134,
+   "details": {
+    "SHELL_CROSSING": "pair 0,1: dX=-6.451728e-12 <= 0 at X=124.376864"
+   },
+   "X_min_end": 124.3768642746645,
+   "pmax_end": 4.743953151757341e-05,
+   "drift_rel": 0.00033174111377135104,
+   "turn": null,
+   "wall_s": 3.689548969268799,
+   "eta0": 1.6483608239740202
+  },
+  "R3": {
+   "name": "R3",
+   "family": "E2",
+   "footing": "canonical",
+   "R0_x": 112.12474168671008,
+   "R0_Mpc": null,
+   "lam_max": 100.0,
+   "muvar": false,
+   "n_lambda": 240,
+   "n_x": 481,
+   "condition": "SHELL_CROSSING",
+   "tau_stop": 75.36301998434061,
+   "step_stop": 4688,
+   "details": {
+    "SHELL_CROSSING": "pair 0,1: dX=-5.591971e-12 <= 0 at X=55.711195"
+   },
+   "X_min_end": 55.711194992427075,
+   "pmax_end": 0.00027346624971671377,
+   "drift_rel": 2.795111102734245e-05,
+   "turn": null,
+   "wall_s": 2.5057308673858643,
+   "eta0": 1.812078878865951
+  },
+  "R4": {
+   "name": "R4",
+   "family": "E1",
+   "footing": "canonical",
+   "R0_x": 112.12474168671008,
+   "R0_Mpc": null,
+   "lam_max": 100.0,
+   "muvar": true,
+   "n_lambda": 240,
+   "n_x": 481,
+   "condition": "SHELL_CROSSING",
+   "tau_stop": 133.1150117854645,
+   "step_stop": 6810,
+   "details": {
+    "SHELL_CROSSING": "pair 0,1: dX=-6.893686e-11 <= 0 at X=112.591288"
+   },
+   "X_min_end": 112.59128815610174,
+   "pmax_end": 5.562142605079023e-05,
+   "drift_rel": 0.0003107107884181686,
+   "turn": null,
+   "wall_s": 3.549124002456665,
+   "eta0": 1.812078878865951
+  },
+  "R5": {
+   "name": "R5",
+   "family": "E1",
+   "footing": "canonical",
+   "R0_x": 54.63338332267132,
+   "R0_Mpc": 0.5,
+   "lam_max": 100.0,
+   "muvar": false,
+   "n_lambda": 240,
+   "n_x": 481,
+   "condition": "SHELL_CROSSING",
+   "tau_stop": 53.283616737300875,
+   "step_stop": 5362,
+   "details": {
+    "SHELL_CROSSING": "pair 0,1: dX=-6.874501e-11 <= 0 at X=59.583904"
+   },
+   "X_min_end": 59.58390403597496,
+   "pmax_end": 0.0002768841077524499,
+   "drift_rel": 0.0007916345961210509,
+   "turn": null,
+   "wall_s": 2.73301100730896,
+   "eta0": 1.812078878865951
+  },
+  "R6": {
+   "name": "R6",
+   "family": "E1",
+   "footing": "canonical",
+   "R0_x": 218.53353329068528,
+   "R0_Mpc": 2.0,
+   "lam_max": 100.0,
+   "muvar": false,
+   "n_lambda": 240,
+   "n_x": 481,
+   "condition": "SHELL_CROSSING",
+   "tau_stop": 323.50380822503746,
+   "step_stop": 8675,
+   "details": {
+    "SHELL_CROSSING": "pair 0,1: dX=-2.978595e-11 <= 0 at X=207.990393"
+   },
+   "X_min_end": 207.9903925285787,
+   "pmax_end": 1.3175572039021037e-05,
+   "drift_rel": 0.00019152042083686965,
+   "turn": null,
+   "wall_s": 5.559622764587402,
+   "eta0": 1.812078878865951
+  },
+  "R7": {
+   "name": "R7",
+   "family": "E1",
+   "footing": "canonical",
+   "R0_x": 112.12474168671008,
+   "R0_Mpc": null,
+   "lam_max": 50.0,
+   "muvar": false,
+   "n_lambda": 240,
+   "n_x": 481,
+   "condition": "SHELL_CROSSING",
+   "tau_stop": 194.726194614156,
+   "step_stop": 9671,
+   "details": {
+    "SHELL_CROSSING": "pair 0,1: dX=-6.821210e-12 <= 0 at X=113.263746"
+   },
+   "X_min_end": 113.26374569352076,
+   "pmax_end": 2.8419293620599294e-05,
+   "drift_rel": 0.0003205356491149872,
+   "turn": null,
+   "wall_s": 4.901517152786255,
+   "eta0": 1.812078878865951
+  }
+ },
+ "benchmark": {
+  "canonical": {
+   "rM_m": 2.8240059578366997e+20,
+   "x_ta": 112.12474168671008,
+   "R_Mpc": 1.0261559404484242,
+   "b": 203.17887620878798,
+   "eta": 1.812078878865951
+  },
+  "alt": {
+   "rM_m": 2.5688621184528456e+20,
+   "x_ta": 123.27271736087833,
+   "R_Mpc": 1.0262521109216864,
+   "b": 203.1979179624939,
+   "eta": 1.6483608239740202
+  }
+ },
+ "constants": {
+  "a0": {
+   "canonical": 9.3603e-11,
+   "alt": 1.1312e-10
+  },
+  "MPC": 3.0857e+22,
+  "mu_bench": 198.0,
+  "seed": 20261211,
+  "n_prod_lambda": 240,
+  "n_prod_nx": 481
+ },
+ "provenance_sha256": {
+  "astra_63_push/compensated_results.json": "70ffaa61ccf1c8152ff20eead9930afb",
+  "closure_2026_11_29/RGK1_kids_stack_rows_adopted_rule/rgk1_layout.npz": "6865f23dafcf5387e15a6e9c33444416",
+  "closure_2026_11_29/RGK1_kids_stack_rows_adopted_rule/rgk1_layout_eval.py": "d270e09ce5e4e716c051a201b2240735"
+ },
+ "environment": {
+  "python": "3.13.9",
+  "numpy": "1.26.4",
+  "platform": "darwin",
+  "peak_rss_mb": 535.5625,
+  "wall_s": 59.665769815444946
+ },
+ "complete_line": "QW4_FORMATION COMPLETE: 16/20 checks PASS.",
+ "_termination": "qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never\npooled; adopts nothing; changes no gate word."
+}

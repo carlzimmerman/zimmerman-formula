@@ -1,0 +1,77 @@
+# QW6_LEAN_LAGRANGE Lean layer. Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled: canonical a0 = 9.3603e-11 m/s^2, alt a0 = 1.1312e-10 m/s^2.
+# the exact statements the lane claims, as the kernel prints them
+QW6Lag.lag2_complete : ∀ (u1 u2 : ℝ), CompleteSpace (QW6Lag.Lag2 u1 u2)
+@QW6Lag.LagData.MV : {u1 u2 : ℝ} → QW6Lag.LagData u1 u2 → ℝ
+@QW6Lag.LagData.KV : {u1 u2 : ℝ} → QW6Lag.LagData u1 u2 → ℝ
+@QW6Lag.LagData.KB : {u1 u2 : ℝ} → QW6Lag.LagData u1 u2 → ℝ
+@QW6Lag.LagData.lagField : {u1 u2 : ℝ} → QW6Lag.LagData u1 u2 → QW6Lag.Lag2 u1 u2 → QW6Lag.Lag2 u1 u2
+@QW6Lag.LagData.lagField_pointwise : ∀ {u1 u2 : ℝ} (D : QW6Lag.LagData u1 u2) (y z : QW6Lag.Lag2 u1 u2)
+  (lam : ↑(Set.Icc u1 u2)),
+  y.1 lam = z.1 lam →
+    y.2 lam = z.2 lam → (D.lagField y).1 lam = (D.lagField z).1 lam ∧ (D.lagField y).2 lam = (D.lagField z).2 lam
+@QW6Lag.LagData.abs_rhsV_le : ∀ {u1 u2 : ℝ} (D : QW6Lag.LagData u1 u2) (lam : ↑(Set.Icc u1 u2)) (X : ℝ),
+  |D.rhsV lam X| ≤ D.MV
+@QW6Lag.LagData.abs_rhsV_sub_le : ∀ {u1 u2 : ℝ} (D : QW6Lag.LagData u1 u2) (lam : ↑(Set.Icc u1 u2)) (X X' : ℝ),
+  |D.rhsV lam X - D.rhsV lam X'| ≤ D.KV * |X - X'|
+@QW6Lag.LagData.lagField_lipschitz : ∀ {u1 u2 : ℝ} (D : QW6Lag.LagData u1 u2) (y z : QW6Lag.Lag2 u1 u2),
+  ‖D.lagField y - D.lagField z‖ ≤ D.KB * ‖y - z‖
+@QW6Lag.LagData.Tstar : {u1 u2 : ℝ} → QW6Lag.LagData u1 u2 → QW6Lag.Lag2 u1 u2 → ℝ
+@QW6Lag.LagData.Tstar_pos : ∀ {u1 u2 : ℝ} (D : QW6Lag.LagData u1 u2) (y0 : QW6Lag.Lag2 u1 u2), 0 < D.Tstar y0
+@QW6Lag.LagData.lag_picard_exists : ∀ {u1 u2 : ℝ} (D : QW6Lag.LagData u1 u2) (y0 : QW6Lag.Lag2 u1 u2),
+  ∃ y, y 0 = y0 ∧ ∀ t ∈ Set.Icc 0 (D.Tstar y0), HasDerivWithinAt y (D.lagField (y t)) (Set.Icc 0 (D.Tstar y0)) t
+@QW6Lag.LagData.lag_solution_mem_ball : ∀ {u1 u2 : ℝ} (D : QW6Lag.LagData u1 u2) (y0 : QW6Lag.Lag2 u1 u2)
+  {y : ℝ → QW6Lag.Lag2 u1 u2},
+  y 0 = y0 →
+    (∀ t ∈ Set.Icc 0 (D.Tstar y0), HasDerivWithinAt y (D.lagField (y t)) (Set.Icc 0 (D.Tstar y0)) t) →
+      ∀ t ∈ Set.Icc 0 (D.Tstar y0), y t ∈ Metric.closedBall y0 1
+@QW6Lag.LagData.rhsV_eq_true : ∀ {u1 u2 : ℝ} (D : QW6Lag.LagData u1 u2) {lam X : ↑(Set.Icc u1 u2)},
+  D.xm ≤ ↑X → |D.polTrue lam X| ≤ D.p0 → D.rhsV lam ↑X = D.rhsV_true lam X
+@QW6Lag.strictMonoOn_of_pos_deriv : ∀ {X : ℝ → ℝ} {u1 u2 : ℝ},
+  ContinuousOn X (Set.Icc u1 u2) → (∀ x ∈ Set.Ioo u1 u2, 0 < deriv X x) → StrictMonoOn X (Set.Icc u1 u2)
+@QW6Lag.inverse_hasDerivAt : ∀ {X Λ : ℝ → ℝ} {J lam : ℝ},
+  HasStrictDerivAt X J lam → J ≠ 0 → (∀ᶠ (x : ℝ) in nhds lam, Λ (X x) = x) → HasDerivAt Λ J⁻¹ (X lam)
+@QW6Lag.inverse_deriv_eq : ∀ {X Λ : ℝ → ℝ} {J lam : ℝ},
+  HasStrictDerivAt X J lam → J ≠ 0 → (∀ᶠ (x : ℝ) in nhds lam, Λ (X x) = x) → deriv Λ (X lam) = 1 / J
+@QW6Lag.e1_of_lagrangian : ∀ {Qm : ℝ → ℝ} {Λ : ℝ → ℝ → ℝ} {u tau Qm' LamU LamT V J : ℝ},
+  HasDerivAt Qm Qm' (Λ tau u) →
+    HasDerivAt (Λ tau) LamU u →
+      HasDerivAt (fun s => Λ s u) LamT tau →
+        J ≠ 0 →
+          LamT = -(V / J) → LamU = 1 / J → HasDerivAt (fun s => Qm (Λ s u)) (-(V * deriv (fun v => Qm (Λ tau v)) u)) tau
+@QW6Lag.e2_of_lagrangian : ∀ {Vt Vl LamT LamU V J rhs : ℝ},
+  J ≠ 0 → LamT = -(V / J) → LamU = 1 / J → Vt = rhs → Vt + Vl * LamT + V * (Vl * LamU) = rhs
+@QW6Lag.e2_transport_cancels : ∀ {Vt Vl LamT LamU V J : ℝ},
+  J ≠ 0 → LamT = -(V / J) → LamU = 1 / J → Vt + Vl * LamT + V * (Vl * LamU) = Vt
+@QW6Lag.e4_dictionary : ∀ {Cuu Cu Cl Cll Jl J X f : ℝ},
+  X ≠ 0 →
+    J ≠ 0 →
+      Cu = Cl / J →
+        Cuu = Cll / J ^ 2 - Cl * Jl / J ^ 3 → Cll - Cl * Jl / J - 2 * Cl * J / X = f * J ^ 2 → Cuu - 2 * Cu / X = f
+@QW6Lag.e4_dictionary_back : ∀ {Cuu Cu Cl Cll Jl J X f : ℝ},
+  X ≠ 0 →
+    J ≠ 0 →
+      Cu = Cl / J →
+        Cuu = Cll / J ^ 2 - Cl * Jl / J ^ 3 → Cuu - 2 * Cu / X = f → Cll - Cl * Jl / J - 2 * Cl * J / X = f * J ^ 2
+QW6Lag.Residual : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ → Type
+@QW6Lag.Residual.movingFields_init_cap : ∀ {Qm Cm : ℝ → ℝ} {eta u1 u2 : ℝ} (R : QW6Lag.Residual Qm Cm eta u1 u2),
+  (∀ u ∈ Set.Icc u1 u2, R.Q 0 u = Qm u) ∧
+    (∀ u ∈ Set.Icc u1 u2, R.VE 0 u = 0) ∧
+      (∀ u ∈ Set.Icc u1 u2, R.CE 0 u = Cm u) ∧
+        ∀ τ ∈ Set.Ico 0 R.eps, ∀ u ∈ Set.Icc u1 u2, |(R.Q τ u - R.CE τ u) / u ^ 2| < 1
+@QW6Lag.Residual.Q : {Qm Cm : ℝ → ℝ} → {eta u1 u2 : ℝ} → QW6Lag.Residual Qm Cm eta u1 u2 → ℝ → ℝ → ℝ
+@QW6Lag.Residual.cap : ∀ {Qm Cm : ℝ → ℝ} {eta u1 u2 : ℝ} (R : QW6Lag.Residual Qm Cm eta u1 u2) {τ : ℝ},
+  τ ∈ Set.Ico 0 R.eps → ∀ {u : ℝ}, u ∈ Set.Icc u1 u2 → |(R.Q τ u - R.CE τ u) / u ^ 2| < 1
+@QW6B4.tube_exists : ∀ {X : Type u_1} [inst : TopologicalSpace X] {p dp : X → ℝ},
+  Continuous p →
+    Continuous dp →
+      HasCompactSupport dp →
+        (∀ (x : X), |p x| < 1) → ∃ eps, 0 < eps ∧ ∀ (t : ℝ), |t| < eps → ∀ (x : X), |p x + t * dp x| < 1
+@QW6B4.continuousOn_Icc_of_Ioo : ∀ {W : ℝ → ℝ},
+  ContinuousOn W (Set.Ioo (-1) 1) → ∀ {r : ℝ}, r < 1 → ContinuousOn W (Set.Icc (-r) r)
+QW6B4.wlaw_continuousOn_Ioo : ∀ (K : ℝ), ContinuousOn (QW6B4.wlaw K) (Set.Ioo (-1) 1)
+@QW6B4.wlaw_bundle_on_Ioo : ∀ {K : ℝ},
+  K ≠ 0 →
+    ContinuousOn (QW6B4.wlaw K) (Set.Ioo (-1) 1) ∧
+      ContinuousOn (QW6B4.wlaw K) (Set.Icc (-(1 / 2)) (1 / 2)) ∧ QW6B4.wlaw K 0 = 0 ∧ HasDerivAt (QW6B4.wlaw K) 0 0
+@QW6B4.wlaw_hasDerivAt_zero : ∀ {K : ℝ}, K ≠ 0 → HasDerivAt (QW6B4.wlaw K) 0 0
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

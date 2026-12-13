@@ -1,0 +1,118 @@
+QW5_G2_PATH — audit (frozen criteria G2A1-G2A7)
+repo-relative sources: FREEZE.md, FXG2 RESULT.md, astra_63_push/AUDIT.md, DR4BR1 FROZEN_CRITERIA.md,
+  RAW2 A1_RESULT.md, PRX1 PREREG_OPEN_ROWS.md, ARA7 engine/ara7_draws.csv, QW5_HEALTH_SCREEN json,
+  QW5_MEMBER_VS_LENS REPORT.md, QW5_INNER_MATCH results json, QW5_G0B_PHASE REPORT.md
+
+[PASS] CLAIM-band-canonical band canonical
+        claims (1.1614, 1.1814) vs record (1.1614, 1.1814)
+[PASS] CLAIM-S4-canonical form B S4 canonical
+        claims 0.992500 vs record 0.992500
+[PASS] CLAIM-EXT-canonical form B EXT canonical
+        claims 0.996410 vs record 0.996410
+[PASS] CLAIM-bare-canonical bare-law S4 canonical
+        claims 1.1470 vs record 1.1470
+[PASS] CLAIM-band-alt   band alt
+        claims (1.1917, 1.2267) vs record (1.1917, 1.2267)
+[PASS] CLAIM-S4-alt     form B S4 alt
+        claims 1.013120 vs record 1.013120
+[PASS] CLAIM-EXT-alt    form B EXT alt
+        claims 0.998590 vs record 0.998590
+[PASS] CLAIM-bare-alt   bare-law S4 alt
+        claims 1.2070 vs record 1.2070
+[PASS] CLAIM-gamma-v    form B gamma_v - 1 at 20 kAU
+        claims 8.100e-06 vs record 8.100e-06
+[PASS] CLAIM-cw1        CW1 pooled values
+        claims {'canonical': 1.149, 'alt': 1.208} vs record {'canonical': 1.149, 'alt': 1.208}
+[PASS] CLAIM-mut1       MUT1's test vector
+        claims {'bins_chi2': 10.111, 'S4': 1.171875, 'EXT': 1.173906} vs record {'bins_chi2': 10.111, 'S4': 1.171875, 'EXT': 1.173906}
+[PASS] CLAIM-retired-reason G2-R reason
+        claim "the law's own band is excluded at 3 sigma by a registered sample" vs record "the law's own band is excluded at 3 sigma by a registered sample"
+[PASS] G2A1-canonical   gate anatomy canonical
+        band 1.1614-1.1814 (w=0.0200, floor-1=0.1614); form B S4=0.99250 EXT=0.99641 gamma_v=1.0000081; in band: S4 False EXT False gamma_v False
+[PASS] G2A1-alt         gate anatomy alt
+        band 1.1917-1.2267 (w=0.0350, floor-1=0.1917); form B S4=1.01312 EXT=0.99859 gamma_v=1.0000081; in band: S4 False EXT False gamma_v False
+[PASS] G2A2-canonical   band calibration canonical
+        half-width 0.0100 vs |anchor-CW1| 0.0124 and |anchor-bare S4| 0.0144 -> BAND NARROWER THAN THE PIPELINE SPREAD
+[PASS] G2A2-alt         band calibration alt
+        half-width 0.0175 vs |anchor-CW1| 0.0163 and |anchor-bare S4| 0.0153 -> BAND AT LEAST AS WIDE
+[PASS] G2A3-canonical   class C_M reachability (S4) canonical
+        reachable pooled set [1, 1.1470] vs band [1.1614, 1.1814]: gap to floor +0.0144 -> IMPOSSIBLE FOR CLASS C_M
+[PASS] G2A3-alt         class C_M reachability (S4) alt
+        reachable pooled set [1, 1.2070] vs band [1.1917, 1.2267]: gap to floor -0.0153 -> REACHABLE FOR CLASS C_M
+[PASS] G2A4-counts      ARA7 first-failing-gate counts
+        recomputed {'G1': 122, 'H0': 2142, 'G3': 184, 'G6': 714, 'G2': 550} vs claims {'H0': 2142, 'G6': 714, 'G2': 550, 'G3': 184, 'G1': 122} (n=3712)
+[PASS] G2A4-split       the 550 G2 deaths decomposed
+        recomputed {'quoted_family_N': 232, 'quoted_other': 6, 'computed': 312} vs claims {'quoted_family_N': 232, 'quoted_other': 6, 'computed': 312}
+[PASS] G2A4-max-canonical computed G2 deaths, canonical
+        n=312 gamma_v max 1.0839 (gamma_v-1 +0.0839, claim +0.0839); in band 0; floor 1.1614
+[PASS] G2A4-max-alt     computed G2 deaths, alt
+        n=312 gamma_v max 1.1192 (gamma_v-1 +0.1192, claim +0.1192); in band 0; floor 1.1917
+[PASS] G2A4-formB       the record's own draw
+        2 row(s): [('off', 'G2', 'gamma_v [total-mass, corrected] [0.9989, 1.0014]'), ('on', 'G2', 'QUOTED family N: moving binaries keep <= 1.4e-4 ')]
+[PASS] G2A4-ceiling-canonical the grammar ceiling, canonical
+        max gamma_v over every row with a printed value = 1.0839 (simple | L0 2 r_M M^0.45 | QUMOND | clock off, first fail G2); band floor 1.1614; gap +0.0775
+[PASS] G2A4-ceiling-alt the grammar ceiling, alt
+        max gamma_v over every row with a printed value = 1.1192 (simple | L0 2 r_M M^0.45 | QUMOND | clock off, first fail G2); band floor 1.1917; gap +0.0725
+[PASS] G2A5-canonical   D15 label arithmetic canonical
+        gamma_hat 1.1375 sigma_b 0.0629: (g-1)/sigma_b 2.186, (anchor-g)/sigma_b 0.380 -> UNDECIDED
+[PASS] G2A5-alt         D15 label arithmetic alt
+        gamma_hat 1.1575 sigma_b 0.0572: (g-1)/sigma_b 2.753, (anchor-g)/sigma_b 0.598 -> UNDECIDED
+[PASS] G2A5-needs-canonical sigma_b needed for a label canonical
+        any 0.0269 / truth 0.0538 / boost 0.0458 (PRX1 0.0269 / 0.0538 / 0.0458); sigma_sys(b) 0.0412
+[PASS] G2A5-needs-alt   sigma_b needed for a label alt
+        any 0.0319 / truth 0.0639 / boost 0.0525 (PRX1 0.0320 / 0.0639 / 0.0525); sigma_sys(b) 0.0300
+[PASS] G2A6-base        the adopted tally (astra reading)
+        {'PASSES': 10, 'FAILS': 4, 'NOT DECIDED': 2, 'NOGO': 1, 'RETIRED': 0} over 17 rows; FRZ1 literal (10, 5, 2) (G0 counted as a fail there)
+[PASS] G2A6-G2R         G2-R (retirement)
+        {'PASSES': 11, 'FAILS': 3, 'NOT DECIDED': 1, 'NOGO': 1, 'RETIRED': 1}; moved rows: ['G2', 'G15']; G2=RETIRED (not PASSES)
+[PASS] G2A6-G2K         G2-K (kept as FAILS)
+        {'PASSES': 11, 'FAILS': 4, 'NOT DECIDED': 1, 'NOGO': 1, 'RETIRED': 0}; moved rows: ['G15']
+[PASS] G2A6-DYN         a dynamics witness, if one existed
+        {'PASSES': 11, 'FAILS': 3, 'NOT DECIDED': 2, 'NOGO': 1, 'RETIRED': 0}; G2=PASSES and nothing else moves
+[PASS] G2A6-IMP         IMPOSSIBLE for class C_M
+        moves no word ({'PASSES': 10, 'FAILS': 4, 'NOT DECIDED': 2, 'NOGO': 1, 'RETIRED': 0}); it is a statement about a class, not a grade
+[PASS] G2A7-M1          M1 the carrier member
+        charge = the record above u_m (|ratio-1| <= 5.7e-10); u_m = 205232.7-205251.9 pc vs the binary at 0.09696 pc -> 2.1e+06 x below the member's inner boundary; central charge is a hole (q2 = 0) -> NOT EVALUABLE AT AU SCALES
+[PASS] G2A7-M2          M2 the formed history
+        D_bar 0.025495 / 0.023443 against 1 (39.2x / 42.7x short); the fold surface is kpc-scale -> NO WITNESS
+[PASS] G2A7-M3          M3 a data-side population choice
+        G2's line is the completion's predicted gamma against a predicted band; a population choice moves the measured gamma (G15), never the predicted one -> NOT A MECHANISM
+[PASS] G2A7-M4          M4 a new screen in the record's grammar
+        FXG2: 12 zero-new-constant members all FAILS G2 and BREAKS G8; the only G2-passing member (MUT1) needs a fitted 0.0583 pc length, fails +-10 per cent, breaks G8; ALT1: no one-variable screen passes G2 and G6-central -> NO NATURAL ROUTE
+[PASS] G2A7-M5          M5 the record's own health point
+        record point (0.0, 0.0); claims point (0.0, 0.0); A = (8+12 eps)/eps at eps = 0.0; health test undefined; healthy domain H = {(eps,alpha) : 0 < alpha < 2 and (eps > 0 or; P14/P16 select no point
+[PASS] G2A7-joint       the joint condition (a)-(f)
+        witnesses: 0 -> NO WITNESS; failing legs: M1 scale, M2 kpc surface, M3 not a mechanism, M4 fitted-and-unhealthy, M5 degenerate point
+
+--- the four path flags ---
+DATA-SIDE    CANNOT MOVE G2 TO A PASS (the frozen line is a predicted band; the only data-facing route is RETIREMENT)
+DYNAMICS     NO WITNESS
+RETIREMENT   LIVE, NOT TRIGGERED TODAY (D15 absent; the registered label is UNDECIDED)
+IMPOSSIBLE   PROVED FOR CLASS C_M on canonical
+
+--- tally effect of every path (astra reading; 17 rows; every other word fixed) ---
+base          {'PASSES': 10, 'FAILS': 4, 'NOT DECIDED': 2, 'NOGO': 1, 'RETIRED': 0}
+G2-R         {'PASSES': 11, 'FAILS': 3, 'NOT DECIDED': 1, 'NOGO': 1, 'RETIRED': 1} moved=['G2', 'G15']
+G2-K         {'PASSES': 11, 'FAILS': 4, 'NOT DECIDED': 1, 'NOGO': 1, 'RETIRED': 0} moved=['G15']
+DYNAMICS     {'PASSES': 11, 'FAILS': 3, 'NOT DECIDED': 2, 'NOGO': 1, 'RETIRED': 0} moved=['G2']
+IMPOSSIBLE   {'PASSES': 10, 'FAILS': 4, 'NOT DECIDED': 2, 'NOGO': 1, 'RETIRED': 0} moved=[]
+
+--- derived (report-side arithmetic on printed numbers; not a check) ---
+canonical band width 0.0200 = 0.318 sigma_b = 0.485 sigma_sys(b); half-width 0.0100 = 0.243 sigma_sys(b); D15 sigma_b 0.0629 (needs <= 0.0269 for any label, <= 0.0538 if the truth is Newton or the anchor)
+alt       band width 0.0350 = 0.612 sigma_b = 1.167 sigma_sys(b); half-width 0.0175 = 0.583 sigma_sys(b); D15 sigma_b 0.0572 (needs <= 0.0320 for any label, <= 0.0639 if the truth is Newton or the anchor)
+
+--- G2A1 detail table (per footing) ---
+canonical band 1.1614-1.1814 width 0.0200 | form B S4 0.99250 EXT 0.99641 gamma_v 1.0000081 | bare S4 1.1470 (chi2 48.80)
+canonical D15: gamma_hat 1.1375 sigma_b 0.0629 -> (g-1)/sb 2.186 (RAW2 2.19), (anchor-g)/sb 0.380 (RAW2 0.38) -> UNDECIDED
+alt       band 1.1917-1.2267 width 0.0350 | form B S4 1.01312 EXT 0.99859 gamma_v 1.0000081 | bare S4 1.2070 (chi2 84.50)
+alt       D15: gamma_hat 1.1575 sigma_b 0.0572 -> (g-1)/sb 2.753 (RAW2 2.75), (anchor-g)/sb 0.598 (RAW2 0.60) -> UNDECIDED
+
+--- ARA7 reaudit ---
+rows 3712; counts {'G1': 122, 'H0': 2142, 'G3': 184, 'G6': 714, 'G2': 550}; split {'quoted_family_N': 232, 'quoted_other': 6, 'computed': 312}
+canonical computed G2 deaths n=312 gamma_v 0.9989..1.0839 (median 1.0014); in band 0
+alt       computed G2 deaths n=312 gamma_v 0.9967..1.1192 (median 1.0017); in band 0
+record's own draw: simple | AQUAL | Lstar 22.9 pc | clock off | content CDE | screen Lstar 22.9 pc | clock off | content CDE -> first fail G2 (path H0:PASSES > G1:PASSES > G3:PASSES > G6:PASSES > G2:FAILS)
+record's own draw: simple | AQUAL | Lstar 22.9 pc | clock on | content CDE | screen Lstar 22.9 pc | clock on | content CDE -> first fail G2 (path H0:PASSES > G1:PASSES > G3:PASSES > G6:PASSES > G2:FAILS)
+
+checks: 40/40 PASS
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

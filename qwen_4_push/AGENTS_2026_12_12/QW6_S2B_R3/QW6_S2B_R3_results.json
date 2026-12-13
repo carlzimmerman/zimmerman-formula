@@ -1,0 +1,152 @@
+{
+  "lane": "QW6_S2B_R3",
+  "wave": "2026-12-12",
+  "dispatch": "qwen_4_push/instructions_from_claude/01_OPEN_QUESTIONS.md E2",
+  "termination_line": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.",
+  "word": "PROVED MODULO {TightOn, ExhaustionLimitInClass}",
+  "frozen_criteria_commit": "b71ded41a3",
+  "items": [
+    {
+      "item": "E1 Euler-Lagrange link",
+      "word": "PROVED",
+      "theorems": [
+        "QW6.S2bR3.gateaux_hasDerivAt",
+        "QW6.S2bR3.el_of_min",
+        "QW6.S2bR3.el_of_min_test",
+        "QW6.S2bR3.el_energy",
+        "QW6.S2bR3.el_source",
+        "QW6.S2bR3.el_source_self",
+        "QW6.S2bR3.el_physical",
+        "QW6.S2bR3.two_c_div_a0_sq"
+      ],
+      "scope": "every finite-dimensional real inner product space E; every bounded measurable Omega; every K, every continuous linear ell; u the unique minimiser of Jfun K ell",
+      "residual": null
+    },
+    {
+      "item": "E2 renormalised uniform bound on balls",
+      "word": "PROVED",
+      "theorems": [
+        "QW6.S2bR3.existsUniqueMin_renorm",
+        "QW6.S2bR3.existsUniqueMin_renorm_ball",
+        "QW6.S2bR3.el_renorm",
+        "QW6.S2bR3.shift_energy",
+        "QW6.S2bR3.wt_coercive",
+        "QW6.S2bR3.uniform_bound",
+        "QW6.S2bR3.local_bound"
+      ],
+      "scope": "every bounded measurable Omega (ball included); residual flux R in L^2; background G in H Omega; the right side has no ball radius",
+      "residual": null
+    },
+    {
+      "item": "E3 weak compactness + diagonal + Minty",
+      "word": "PROVED MODULO TightOn",
+      "theorems": [
+        "QW6.S2bR3.DfLpMap",
+        "QW6.S2bR3.DfLpMap_mono",
+        "QW6.S2bR3.DfLpMap_lip",
+        "QW6.S2bR3.DfLpMap_continuousAt_line",
+        "QW6.S2bR3.weak_seq_compact_Lp",
+        "QW6.S2bR3.minty_flux",
+        "QW6.S2bR3.limit_equation",
+        "QW6.S2bR3.limit_of_tight",
+        "QW6.S2bR3.tightOn_const"
+      ],
+      "scope": "one fixed ball at a time; L^2 gradient fields",
+      "residual": "TightOn"
+    },
+    {
+      "item": "E4 uniqueness in the SOB1 decay class",
+      "word": "PROVED MODULO ExhaustionLimitInClass",
+      "theorems": [
+        "QW6.S2bR3.AB_continuous",
+        "QW6.S2bR3.AB_mono",
+        "QW6.S2bR3.AB_strict",
+        "QW6.S2bR3.unique_R3_formB",
+        "QW6.S2bR3.eq_of_inClass",
+        "QW6.S2bR3.exists_unique_R3"
+      ],
+      "scope": "E3 = EuclideanSpace R (Fin 3); C^1 weak solutions; A6's InClass",
+      "residual": "ExhaustionLimitInClass (= SOB1.R3U.ExistsR3 for form B)"
+    }
+  ],
+  "named_residuals": {
+    "TightOn": "def TightOn (K : SOB1.Coef) (bn : \u2115 \u2192 Lp E 2 (\u03bc\u03a9 \u03a9)) (b \u03c7 : Lp E 2 (\u03bc\u03a9 \u03a9)) : Prop := \u2200 \u03b5 > 0, \u2200\u1da0 n in atTop, \u27eaDfLpMap K (bn n), bn n\u27eb_\u211d \u2264 \u27ea\u03c7, b\u27eb_\u211d + \u03b5",
+    "ExhaustionLimitInClass": "def ExhaustionLimitInClass (G a0 : \u211d) (hG : 0 < G) (ha : 0 < a0) (\u03c1 uref : SOB1.R3.E3 \u2192 \u211d) : Prop := SOB1.R3U.ExistsR3 (SOB1.R3U.AB hG ha) \u03c1 uref",
+    "decomposition_of_ExhaustionLimitInClass": [
+      "TightOn (E3 local energy tightness; cutoff/localisation on the completion)",
+      "diagonal extraction of one subsequence converging on every ball",
+      "C^1 regularity of the limit (A3 Lieberman's Prop, not proved on R^3)",
+      "pointwise deep-MOND decay membership in InClass (A9 DeepMONDDecay, OPEN)"
+    ]
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+    "modules": [
+      "QW6R3_EL.lean",
+      "QW6R3_Bound.lean",
+      "QW6R3_Limit.lean",
+      "QW6R3_Unique.lean"
+    ],
+    "theorem_count": 53,
+    "theorem_count_audited": 56,
+    "nonstandard_axioms": 0,
+    "sorry_count": 0,
+    "build": "QW6_S2B_R3 BUILD OK; 63 record modules + 4 lane modules, all exit 0, errors 0, sorry-warnings 0",
+    "peak_rss_mib": 3211.7,
+    "twins_fail": "6/6",
+    "controls_compile": "6/6",
+    "build_capture": "qw6r3_build.out",
+    "axioms_capture": "qw6r3_axioms.out",
+    "twins_capture": "qw6r3_twins.out",
+    "anchors_capture": "qw6r3_anchors.out"
+  },
+  "twins": {
+    "W1": {
+      "twin": "W1_el_wrongsign.lean",
+      "control": "controls/W1_el_control.lean",
+      "twin_fails": true
+    },
+    "W2": {
+      "twin": "W2_el_nohyp.lean",
+      "control": "controls/W2_el_control.lean",
+      "twin_fails": true
+    },
+    "W3": {
+      "twin": "W3_wt_double.lean",
+      "control": "controls/W3_wt_control.lean",
+      "twin_fails": true
+    },
+    "W4": {
+      "twin": "W4_shift_drop.lean",
+      "control": "controls/W4_shift_control.lean",
+      "twin_fails": true
+    },
+    "W5": {
+      "twin": "W5_minty_sign.lean",
+      "control": "controls/W5_minty_control.lean",
+      "twin_fails": true
+    },
+    "W6": {
+      "twin": "W6_unique_nodec.lean",
+      "control": "controls/W6_unique_control.lean",
+      "twin_fails": true
+    }
+  },
+  "departures": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7"
+  ],
+  "footings": {
+    "canonical_a0": "9.3603e-11 m/s^2",
+    "alt_a0": "1.1312e-10 m/s^2",
+    "pooled": false,
+    "numbers_printed": "none (pure functional analysis)"
+  },
+  "termination_line_verbatim": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

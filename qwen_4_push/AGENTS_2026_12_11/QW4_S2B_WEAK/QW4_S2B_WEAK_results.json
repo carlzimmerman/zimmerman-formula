@@ -1,0 +1,180 @@
+{
+  "lane": "QW4_S2B_WEAK",
+  "wave": "qwen_4_push 2026-12-11",
+  "spine_row": "S2b (SPINE4: completed gradient space and whole-space weak existence, form B AQUAL)",
+  "frozen_criteria_commit": "4b64143650693e99ade3226550ae585f0dbf593c",
+  "question": "Formalize at estimate level the weak-existence argument of closure_2026_12_11/SPINE4_lean_foundations/S2b/WEAK_EXISTENCE.md, reusing S2b/FormB.lean convexity and SOB1 A9 box/gluing infrastructure, and discharge Poincare-Wirtinger in the scalar model; floor deliverable is the named O1-O9 list of what Mathlib lacks, stretch is S2b existence + uniqueness on R^3 with no named Prop.",
+  "verdicts": {
+    "floor_O1_O9_delivered": true,
+    "T1_pw1d_explicit": "PROVED (scope: u : R -> R, ContDiff R 1 u, a < b, constant (b-a)^2; spectral constant not claimed)",
+    "T2_growth_half_eighth": "PROVED (scope: a > 0, t >= 0)",
+    "T3_bregman_growth_control": "PROVED (scope: arbitrary measure space, p q a.e. strongly measurable, exact Bregman density integrable)",
+    "T4_split_bounds": "PROVED (scope: integral level; no L^p quotient norms)",
+    "T5_midpoint_integrated": "PROVED (scope: pointwise FormB midpoint gap integrated; exact growth density, no outer exponent)",
+    "T6_mass_cauchy": "STATEMENT FALSE as frozen (missing 0 <= Mnm; Lean witness frozen_T6_counterexample); PROVED with nonnegativity added (D1)",
+    "T7_minimizer_unique_ae": "STATEMENT FALSE as frozen (admissibility direction reversed; Lean witness frozen_T7_counterexample); PROVED with midpoint minimality (E1+E2)/2 <= Emid (D2)",
+    "T8_radial_profile": "PROVED (scope: d and explicit dInv on [0,inf); full radial reference needs flux identity O8)",
+    "S1_holder_chain": "OPEN (blocker: eLpNorm/Holder packing for L^2 cap L^{3/2})",
+    "S2_pw_box_smooth": "OPEN (blocker: iterated 1-D tower + Fubini assembly on coordinate boxes)",
+    "S2b_existence_uniqueness_no_named_prop": "OPEN (named steps O1-O4; SOB1.GL.PoincareWirtinger remains a hypothesis)",
+    "spine_row_word": "UNCHANGED; this lane writes no gate word"
+  },
+  "theorems": [
+    "QW4.S2bWeak.pw1d_explicit",
+    "QW4.S2bWeak.growth_half_eighth",
+    "QW4.S2bWeak.growth_quarter_sixtyfourth",
+    "QW4.S2bWeak.bregman_growth_control",
+    "QW4.S2bWeak.split_bounds",
+    "QW4.S2bWeak.midpoint_integrated",
+    "QW4.S2bWeak.mass_cauchy",
+    "QW4.S2bWeak.minimizer_unique_ae",
+    "QW4.S2bWeak.radFlux_zero",
+    "QW4.S2bWeak.radFlux_strictMonoOn",
+    "QW4.S2bWeak.radFlux_mapsTo",
+    "QW4.S2bWeak.radFluxInv_left_inv",
+    "QW4.S2bWeak.radFlux_right_inv",
+    "QW4.S2bWeak.radFluxInv_strictMonoOn",
+    "QW4.S2bWeak.radFlux_surjOn",
+    "QW4.S2bWeak.frozen_T6_counterexample",
+    "QW4.S2bWeak.frozen_T7_counterexample"
+  ],
+  "witness_theorems": [
+    "QW4.S2bWeak.witness_pw1d",
+    "QW4.S2bWeak.witness_growth",
+    "QW4.S2bWeak.witness_bregman_growth",
+    "QW4.S2bWeak.witness_split",
+    "QW4.S2bWeak.witness_midpoint",
+    "QW4.S2bWeak.witness_mass",
+    "QW4.S2bWeak.witness_unique",
+    "QW4.S2bWeak.witness_radial"
+  ],
+  "build": {
+    "command": "python3 build_qw4s2b.py <empty folder outside the repository>",
+    "result": "QW4_S2B_WEAK BUILD OK",
+    "toolchain": "Lean 4.34.0-rc2 (commit 6a10ac8c22beadecabdbb0919c2b50214762f91d)",
+    "mathlib_revision": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+    "record_modules_from_source": 6,
+    "lane_modules_from_source": 5,
+    "axiom_audit": {
+      "theorems": 35,
+      "non_standard": 0,
+      "axioms_seen": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "sorry_scan_lines": 0,
+    "twins_failing": "5/5",
+    "controls_compiling": "5/5",
+    "anchors": {
+      "record_sources": 6,
+      "before_equals_after": true
+    },
+    "peak_child_rss_MiB": 3127.5,
+    "out_files": [
+      "qw4_s2b_build.out",
+      "qw4_s2b_axioms.out",
+      "qw4_s2b_twins.out",
+      "qw4_s2b_anchors.out"
+    ]
+  },
+  "twins": {
+    "W1": "PW constant (b-a) instead of (b-a)^2 -> fails by type mismatch (refuted numerically: LHS 1152 > mutant RHS 576 on [0,24], qw4s2b_math.py)",
+    "W2": "midpoint gap direction flipped (>= for <=) -> fails by type mismatch",
+    "W3": "uniqueness with midpoint-minimality input removed (corrected T7 analogue of the frozen admissibility twin) -> fails by type mismatch",
+    "W4": "splitting constant 2*a0 tightened to a0 -> fails by type mismatch (refuted exactly: 1/2 > 1/4, qw4s2b_math.py)",
+    "W5": "mass-Cauchy upgraded to sequence convergence with no completeness input -> fails by type mismatch"
+  },
+  "witness_numbers": {
+    "source": "qw4s2b_math.py -> qw4_s2b_math.out",
+    "T1": {
+      "lhs": "1/12",
+      "rhs": "1",
+      "kind": "EXACT",
+      "hypotheses": "u = id, a = 0, b = 1, ContDiff R 1"
+    },
+    "W1_refutation": {
+      "lhs": "1152",
+      "mutant_rhs": "576",
+      "kind": "EXACT",
+      "hypotheses": "u = id, a = 0, b = 24, mutant constant (b-a)"
+    },
+    "T2": {
+      "lhs": "1/12",
+      "rhs": "1/16",
+      "kind": "EXACT",
+      "hypotheses": "a = 1, t = 1"
+    },
+    "T3": {
+      "fB1": 0.3862943611,
+      "growth_density": 0.5,
+      "lhs": 0.0625,
+      "kind": "FLOAT",
+      "hypotheses": "K = <1,1>, p = 0, q = 1, volume on Icc 0 1"
+    },
+    "T4": {
+      "lhs": "1/2",
+      "rhs": "1/2",
+      "kind": "EXACT",
+      "hypotheses": "a0 = 1, q = 1 on a set of measure 1/2"
+    },
+    "T5": {
+      "midpoint_rhs": 0.2091780055,
+      "lhs": 0.0078125,
+      "kind": "FLOAT",
+      "hypotheses": "K = <1,1>, p = 0, q = 1, r = 2, volume on Icc 0 1"
+    },
+    "W4_refutation": {
+      "lhs": "1/2",
+      "mutant_rhs": "1/4",
+      "kind": "EXACT",
+      "hypotheses": "same T4 data, constant a0"
+    },
+    "T8": {
+      "d_at_1": "1",
+      "dInv_at_1": "1",
+      "kind": "EXACT at t = s = 1; FLOAT round-trips max error 0",
+      "hypotheses": "c = a = 1"
+    }
+  },
+  "floor_deliverable": {
+    "O1": "H^1 transfer of Poincare-Wirtinger: Mathlib lacks H^1(domains), smooth density, traces, mollifier/weak-derivative transfer; it does have Bessel-potential Sobolev spaces on R^d (Analysis/Distribution/Sobolev.lean) and compact-support Gagliardo-Nirenberg-Sobolev",
+    "O2": "cube/ball Poincare-Wirtinger even for C^1: no Poincare/Wirtinger inequality in Mathlib; coordinate-average + Fubini assembly absent",
+    "O3": "X = L^2 + L^3 Banach quotient, closedness of X_grad, compactness extraction: absent",
+    "O4": "weak-equation recovery by difference quotients / dominated convergence: absent",
+    "O5": "DeepMONDDecay (SOB1 A6 uniqueness class): research-level, no locator",
+    "O6": "local C^1 regularity (SOB1.LiebermanC1 named Prop, UNREAD)",
+    "O7": "pointwise far-field asymptotics; clock-mass sector: separate named steps",
+    "O8": "radial flux identity div D(p) = f0 and F0(r) = O(r^3) integration by parts: absent",
+    "O9": "form B Orlicz-Sobolev space on R^3: absent; Browder-Minty named-but-UNREAD"
+  },
+  "carried_no_gos": {
+    "box_exhaustion": "NO-GO (SOB1 A5 f21c6acf85; unbounded_below, tail_infinite_energy)",
+    "renormalised_not_coercive": "SPINE2 e096fab082 (Lean renormalised_not_coercive)",
+    "cubic_orlicz_wrong": "SOB1 A7 (formB_quadratic, formB_no_cubic)",
+    "browder_minty": "named but UNREAD (Zeidler II/B Thm 26.A)"
+  },
+  "departures": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "D10"
+  ],
+  "remaining_open_steps": [
+    "O1/O2: H^1(Omega) with weak derivatives, density, traces, mollifier transfer; cube Poincare-Wirtinger for IsH1 pairs",
+    "O3: X = L^2 + L^3 Banach quotient, closed X_grad, Rellich extraction",
+    "O4: difference quotients and first variation; recover the weak equation",
+    "S1: eLpNorm/Holder chain; S2: coordinate-box C^1 Poincare-Wirtinger by iterated 1-D + Fubini",
+    "O5/O6/O7/O8/O9 as listed",
+    "SPINE4 row S2b gate word is not this lane's to write"
+  ],
+  "termination_line": "qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.",
+  "_termination": "qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

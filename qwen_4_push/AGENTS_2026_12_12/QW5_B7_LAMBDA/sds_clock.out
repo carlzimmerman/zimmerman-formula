@@ -1,0 +1,87 @@
+====================================================================================================
+QW5_B7_LAMBDA / sds_clock — the Novikov clock at the outer root, M = 1, Lam = 1/100
+====================================================================================================
+  r_h = 2.027793946151302277684945176711 ; r_c = 16.217354832407434455056755586075 ; r_m = (3M/Lam)^(1/3) = 6.6943295008216952188265932463993
+  kappa_h = 0.23643440669587026311038029259262 ; kappa_c = 0.050255605628877811009485383689812
+  xref_qd_lambda_verify_results                  PASS (max rel.diff vs QW5_B7_LAMBDA_results.json: 2.43e-32)
+
+## 1. (a) The R-family exists exactly where f(R) > 0, i.e. on the static patch (r_h, r_c)
+  f(r_h       ) = -5.2202435743988196214e-52   E^2 = f(R) < 0 (not a rest observer)
+  f(r_h+1e-6  ) = 4.7286857019813896283e-7   E^2 = f(R) > 0 (timelike)
+  f(2.5       ) = 0.17916666666666666667   E^2 = f(R) > 0 (timelike)
+  f(3         ) = 0.30333333333333333333   E^2 = f(R) > 0 (timelike)
+  f(r_m       ) = 0.55185952534428352913   E^2 = f(R) > 0 (timelike)
+  f(10        ) = 0.46666666666666666667   E^2 = f(R) > 0 (timelike)
+  f(16        ) = 0.021666666666666666667   E^2 = f(R) > 0 (timelike)
+  f(r_c-1e-6  ) = 1.0051120745551178062e-7   E^2 = f(R) > 0 (timelike)
+  f(r_c       ) = -1.3363823550460978231e-51   E^2 = f(R) < 0 (not a rest observer)
+  f(17        ) = -0.080980392156862745098   E^2 = f(R) < 0 (not a rest observer)
+  Rfamily_lives_exactly_on_patch                 PASS 
+
+## 2. (b) r''(0) = -f'(R)/2 splits the family at f'(R) = 0 <-> Lam R^3 = 3M
+  R = 3      f'(R) = 0.202222222222222222   r''(0) = -0.101111111111111111  inward (crosses r_h)
+  R = 4      f'(R) = 0.0983333333333333333  r''(0) = -0.0491666666666666667 inward (crosses r_h)
+  R = r_m    f'(R) = 8.35238971903811139e-53 r''(0) = -4.1761948595190557e-53 inward (crosses r_h)
+  R = 10     f'(R) = -0.0466666666666666667 r''(0) = 0.0233333333333333333  outward (crosses r_c)
+  R = 15     f'(R) = -0.0911111111111111111 r''(0) = 0.0455555555555555556  outward (crosses r_c)
+  split_at_rm_and_in_patch                       PASS (r_h < r_m < r_c: True)
+  R = 4: (dr/dtau)^2 at r_h / r_c = f(R) = 0.44666666666666666667 > 0
+  R = 10: (dr/dtau)^2 at r_h / r_c = f(R) = 0.46666666666666666667 > 0
+
+## 3. (b) Crossing times: finite at both roots, three independent quadratures
+  R=3   (inward ): raw 4.1063496443057950703    theta 4.1063496443057950703    gauss 4.1063496443058003074    max rel.diff 1.28e-15
+  R=4   (inward ): raw 7.94254136997224449      theta 7.94254136997224449      gauss 7.9425413699722517596    max rel.diff 9.15e-16
+  R=6   (inward ): raw 22.721154457666023082    theta 22.721154457666023082    gauss 22.721154457666005594    max rel.diff 7.7e-16
+  R=10  (outward): raw 21.127794635217337567    theta 21.127794635217337567    gauss 21.127794635217361349    max rel.diff 1.13e-15
+  R=15  (outward): raw 7.248568936655452209     theta 7.248568936655452209     gauss 7.2485689366554640444    max rel.diff 1.63e-15
+  crossing_times_finite_both_roots               PASS (three quadratures agree, worst rel.diff 1.63e-15)
+
+## 4. (c) The Novikov chart: g_tautau = -1, g_tauR = 0, g_RR = (d_R r)^2 / f(R)
+  frozen sample (M, Lam, R, r) = (1, 1/100, 4.0, 3.0):
+    tau = 6.0102676359936875106 ; dr/dtau = 0.37859388972001824073 ; w = d_R r = 1.8031620412720668801
+    g_RR = 7.2792388367562246777 ; dw/dtau = 0.35170417287558961882 ; dg_RR/dtau = 2.8396102132220242083
+    w by dtau/dR Richardson, delta = 1e-4, 1e-5, 1e-6: 1.80316204127206688, 1.80316204127206688, 1.80316204127206688
+    independent ODE cross-check: w = 1.80315185656767538 (rel.diff 5.65e-6), tau = 6.01026763599368751 (rel.diff 6.68e-21)
+  novikov_nonstationary_R4_r3                    PASS (|dg_RR/dtau| = 2.83961 > 1e-6)
+  frozen sample (M, Lam, R, r) = (1, 1/100, 10.0, 12.0):
+    tau = 12.655391253445876122 ; dr/dtau = 0.33665016461206926511 ; w = d_R r = 1.4423614508763403416
+    g_RR = 4.4580140463730747548 ; dw/dtau = 0.072314611119689516309 ; dg_RR/dtau = 0.44701631748923016558
+    w by dtau/dR Richardson, delta = 1e-4, 1e-5, 1e-6: 1.44236145087634034, 1.44236145087634034, 1.44236145087634034
+    independent ODE cross-check: w = 1.44235567859461692 (rel.diff 4.0e-6), tau = 12.6553912534458761 (rel.diff 2.25e-21)
+  novikov_nonstationary_R10_r12                  PASS (|dg_RR/dtau| = 0.447016 > 1e-6)
+  g_tautau = -1 identically (geodesic normalisation |u|^2 = -1); g_tauR = 0 identically
+  (the geodesics are normal to the time-symmetric slice Sigma_0); at tau = 0, d_R r = 1 and
+  g_RR = 1/f(R), the induced metric of Sigma_0. dg_RR/dtau(0) = 0 identically by tau -> -tau.
+  Q(tau) = 1 (g^{tautau} = -1) and A = 0 (Gamma^tau_tautau = 0: g_tautau constant, g_tauR = 0).
+
+## 5. The r_m static geodesic (zero acceleration, maximum of f)
+  f'(r_m) = 8.35239e-53 (coincides with 0 to 1e-40)
+  f(r_m) = 1 - (9 Lam M^2)^(1/3) = 0.55185952534428352913
+  f(r_m) = 0.55185952534428352913 ; f(r_m) - f(r) at r_h+1e-3, 3, 5, 10, r_c-1e-3: 0.551387, 0.248526, 0.0351929, 0.0851929, 0.551759
+  rm_is_static_geodesic                          PASS 
+
+## 6. (c) The Gaussian-normal clock at each bifurcation sphere: d tau != 0
+  root h: Omega_h = 32.008307142551968945 ; Gaussian-normal linearisation tau = (U+V)/sqrt(Omega) + O(3), coeff = 0.1767537543067498731 != 0
+  root c: Omega_c = 1135.7371797199643016 ; Gaussian-normal linearisation tau = (U+V)/sqrt(Omega) + O(3), coeff = 0.02967297416193143149 != 0
+  gaussian_clock_regular_at_both_B               PASS 
+
+## 7. The Lambda -> 0 control: the crossing time reduces to the Schwarzschild cycloid
+  tau(r=2M, R=4M) = 7.2713100629622790606 (quadrature) ; sqrt(R^3/8M)(eta+sin eta) = 7.2713100629045563446 ; rel.diff 7.94e-12
+  Lam0_cycloid_control                           PASS 
+
+## 8. Verdicts
+  xref_qd_lambda_verify_results                  PASS
+  Rfamily_lives_exactly_on_patch                 PASS
+  split_at_rm_and_in_patch                       PASS
+  crossing_times_finite_both_roots               PASS
+  novikov_nonstationary_R4_r3                    PASS
+  novikov_nonstationary_R10_r12                  PASS
+  Q_tau_one                                      PASS
+  A_tau_zero                                     PASS
+  rm_is_static_geodesic                          PASS
+  gaussian_clock_regular_at_both_B               PASS
+  Lam0_cycloid_control                           PASS
+
+  ALL PASS
+
+-- qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

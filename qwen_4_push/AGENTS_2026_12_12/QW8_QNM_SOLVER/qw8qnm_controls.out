@@ -1,0 +1,43 @@
+==============================================================================
+QW8_QNM_SOLVER -- CONTROLS (criteria 03b96eee97, §4)
+==============================================================================
+
+--- K1  outgoing-series recursion vs WKB ---
+[PASS] K1_c1_and_series             measured=|c1-c1_wkb|/|c1|=2.84e-17 ; ODE resid 5.6e-11 (r=50), 5.2e-13 (r=80) line=c1 1e-10 ; series resid <= 1e-12 at r=80 (the radius used)
+       c_1 = 3i/omega matches the WKB coefficient -(1/2omega) int V dr_* (residual 2.8e-17) and the eight-term series satisfies the Regge-Wheeler ODE to 5.2e-13 relative at r = 80 (5.6e-11 at r = 50, the expected truncation there)
+
+--- K2  horizon local solutions ---
+[PASS] K2_horizon_local             measured=|V| = 3.750e-13              line=<= 1e-10
+       psi = exp(+-i om w) leaves the tortoise residual -V psi; |V(r=2+1e-12)| = 3.75e-13, so the horizon projection is exact to O(r-2)
+
+--- K3  Lambda r_g^2 provenance ---
+[PASS] K3_lambda_rg2                measured=1.00453738801442208e-26 (record 1.00453738801442208e-26) line=1e-10 relative
+       Lambda = 3 Omega_L H0^2/c^2 (bhs1_numbers.py L34) and r_g = GM/c^2 reproduce the committed bhs1_numbers.json value to 0.0e+00 relative
+
+--- K4  eikonal algebra ---
+[PASS] K4_eikonal                   measured=r f'-2f=-1.1e-16 ; b_c rel 0.0e+00 ; dOmega ser -0.004510171 vs exact -0.004510171 ; lead=-4.500010 line=1e-14 ; 1e-12 ; 1e-6 ; |lead+4.5| <= 2e-5
+       the photon sphere is r = 3M for every Lambda (Lambda terms cancel identically); b_c = 3 sqrt3 M / sqrt(1-9 Lambda M^2) in closed form and directly; dOmega/Omega = -4.5 Lambda M^2 + O((Lambda M^2)^2) with the exact leading coefficient -4.5.  l -> infinity ONLY.
+
+--- K5  horizons and surface gravities ---
+   Lam=0.02    r_h=2.058119300267 r_c=11.087998933095 kappa_h=0.222359048574 kappa_c=0.065786189898 bracket=True
+   Lam=0.005   r_h=2.013607335845 r_c=23.425941554888 kappa_h=0.243276558951 kappa_c=0.037220994609 bracket=True
+   Lam=0.001   r_h=2.002677390572 r_c=53.743450668196 kappa_h=0.248664434910 kappa_c=0.017568266144 bracket=True
+[PASS] K5_horizons                  measured=3/3 brackets                 line=3/3
+       r_h in (2M,3M), r_c in (3M,3/sqrt(Lambda)); kappa_i = |3M-r_i|/r_i^2 (Lean QW5B7L.exists_two_roots / kappa_closed, pin 17265a3dda)
+
+--- K6  footing provenance (diagnostic) ---
+[PASS] K6_footing_provenance        measured=can 55.7712 ; alt 67.4000 ; H0sqrtOmL 55.7712 line=|can/Heff-1| <= 1e-3
+       the record's registered footing identification reproduces: canonical a0 <-> the de Sitter rate 55.77, alt a0 <-> H0 = 67.40.  No a0 enters any lane number: Lambda is the record's 3 Omega_L H0^2/c^2 and is footing-independent; nothing is pooled.
+
+--- footing guard ---
+[PASS] footing guard: pooled a0 gives H = 61.5856 km/s/Mpc, 10.43 % from H_eff -> REJECTED
+       the pooled value is rejected by the guard (criteria §5 T4); no lane number uses it
+
+--- C1 restatement (independent of the run script) ---
+[PASS] C1_anchor_reproduced         measured=M omega = 0.3736716844284 -0.0889623156622 i ; rel 1.162e-06 line=1e-5
+       control C3 of QW8_STRONG_LAB (pin 953892737d) now PASSES: the solver reproduces the transcribed anchor; the offset 1.2e-06 is at the anchor's six-decimal rounding
+
+==============================================================================
+QW8_QNM_SOLVER CONTROLS COMPLETE: 7/7 PASS (K1-K6 + C1 restatement), wall 8.7 s
+==============================================================================
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

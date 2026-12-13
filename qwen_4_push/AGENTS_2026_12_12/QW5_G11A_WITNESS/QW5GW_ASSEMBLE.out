@@ -1,0 +1,21 @@
+====================================================================================================
+QW5_G11A_WITNESS  the mechanical assembly
+====================================================================================================
+conditions: C1=PASS C2=FAIL C3=FAIL C4=FAIL C5=FAIL C6=FAIL
+
+K1 (C1 vs C2):
+   canonical m_pass(fixed shape) 0.836789 vs ceiling 0.78004 -> 1.0728x over -> FIRES
+   alt       m_pass(fixed shape) 0.787286 vs ceiling 0.78004 -> 1.0093x over -> FIRES
+   m = 0.90 vs ceiling 0.78004 -> 1.1538x over; demand/supply 1.153763; fraction serviceable 0.86670
+K2 (C4 vs C5):
+   canonical Q_req(R3) 2.0010e+11 vs Q_req(fold) -2.9833e+11 M_sun; C_law R3 8.9683 vs fold 0.106198; R3/fold 27.586 -> FIRES
+   alt       Q_req(R3) 2.5248e+11 vs Q_req(fold) -1.7172e+11 M_sun; C_law R3 9.8998 vs fold 2.358563; R3/fold 3.691 -> FIRES
+K3 (C1 vs C3):
+   canonical debit 59.486124 M_b vs donor stock 0.000e+00 M_b -> overdraft 59.486124 M_b -> FIRES
+   alt       debit 59.502850 M_b vs donor stock 0.000e+00 M_b -> overdraft 59.502850 M_b -> FIRES
+
+VERDICT WORD: INCOMPATIBILITY
+first kill (K1-K3 priority): K1
+
+written QW5_G11A_WITNESS_results.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

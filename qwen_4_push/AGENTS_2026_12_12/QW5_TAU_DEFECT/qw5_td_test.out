@@ -1,0 +1,89 @@
+QW5_TAU_DEFECT: the derived inner-edge defect exponent and the family test
+read-only: the committed QW5_FORMATION_TAU ladder + stored audit arrays
+kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing
+python 3.13.9, numpy 1.26.4
+
+== R1 defect linearity: delta_J(node)/delta_J(cell) at tau_q = 0.5 tau_f,node
+   (derived ratio = lambda_0,node/lambda_0,cell = 2; band [1.90, 2.10])
+   canonical N= 120 tau_q=  59.742 delta_J node=-4.01164e-01 cell=-2.06409e-01 ratio=1.94354 [5.65%] PASS
+   canonical N= 240 tau_q=  67.210 delta_J node=-3.52718e-01 cell=-1.80702e-01 ratio=1.95194 [4.81%] PASS
+   canonical N= 480 tau_q=  77.269 delta_J node=-2.79084e-01 cell=-1.42224e-01 ratio=1.96229 [3.77%] PASS
+   canonical N= 960 tau_q=  87.192 delta_J node=-1.92702e-01 cell=-9.76447e-02 ratio=1.97351 [2.65%] PASS
+   canonical N=1920 tau_q=  94.712 delta_J node=-1.17608e-01 cell=-5.92997e-02 ratio=1.98329 [1.67%] PASS
+   canonical N=3840 tau_q=  99.627 delta_J node=-6.41531e-02 cell=-3.22211e-02 ratio=1.99103 [0.90%] PASS
+   alt       N= 120 tau_q=  68.870 delta_J node=-4.41045e-01 cell=-2.26932e-01 ratio=1.94351 [5.65%] PASS
+   alt       N= 240 tau_q=  77.478 delta_J node=-3.87792e-01 cell=-1.98672e-01 ratio=1.95192 [4.81%] PASS
+   alt       N= 480 tau_q=  89.073 delta_J node=-3.06841e-01 cell=-1.56371e-01 ratio=1.96226 [3.77%] PASS
+   alt       N= 960 tau_q= 100.512 delta_J node=-2.11872e-01 cell=-1.07359e-01 ratio=1.97350 [2.65%] PASS
+   alt       N=1920 tau_q= 109.182 delta_J node=-1.29310e-01 cell=-6.52000e-02 ratio=1.98328 [1.67%] PASS
+   alt       N=3840 tau_q= 114.848 delta_J node=-7.05371e-02 cell=-3.54273e-02 ratio=1.99104 [0.90%] PASS
+   R1 PASS (all twelve cells)
+
+== R2 exponent: local p_loc = ln[R(D)/R(D/2)]/ln 2, R = tau_edge - tau_family
+   derived p_def = 1; band [0.90, 1.10]; the finest-pair read is the gate
+   canonical node  R=['92.8099', '76.9533', '56.3305', '36.2218', '20.9797', '11.0476']
+             p_loc=['0.2703', '0.4501', '0.6371', '0.7879', '0.9253']  finest=0.9253 PASS
+   canonical cell  R=['62.3187', '48.8945', '33.2886', '20.0223', '11.0818', '5.6764']
+             p_loc=['0.3500', '0.5546', '0.7334', '0.8534', '0.9652']  finest=0.9652 PASS
+   alt       node  R=['106.9884', '88.7119', '64.9396', '41.7586', '24.1869', '12.7366']
+             p_loc=['0.2703', '0.4500', '0.6370', '0.7878', '0.9252']  finest=0.9252 PASS
+   alt       cell  R=['71.8405', '56.3665', '38.3768', '23.0831', '12.7759', '6.5442']
+             p_loc=['0.3500', '0.5546', '0.7334', '0.8534', '0.9651']  finest=0.9651 PASS
+   R2 PASS
+
+== R3 limit: p=1 FIXED, OLS T + A D on the three finest rungs; 5% vs T_edge; LOO<=10%
+   canonical node  T=206.7738 A=-314.112 rms=0.7125 R2=0.995147 | dev vs edge 1.622% | LOO T ['209.08', '207.54', '204.47'] spread 4.617 (2.23%) | 2-finest T=209.082 PASS
+   canonical cell  T=208.9943 A=-178.027 rms=0.2878 R2=0.997528 | dev vs edge 0.565% | LOO T ['209.93', '209.31', '208.06'] spread 1.865 (0.89%) | 2-finest T=209.927 PASS
+   canonical edge  T=210.2004 A=+3.892 rms=0.0008 R2=0.999965 | dev vs edge 0.009% | LOO T ['210.20', '210.20', '210.20'] spread 0.005 (0.00%) | 2-finest T=210.198 PASS
+   alt       node  T=238.3649 A=-362.123 rms=0.8214 R2=0.995146 | dev vs edge 1.622% | LOO T ['241.03', '239.25', '235.70'] spread 5.323 (2.23%) | 2-finest T=241.027 PASS
+   alt       cell  T=240.9251 A=-205.241 rms=0.3319 R2=0.997528 | dev vs edge 0.565% | LOO T ['242.00', '241.28', '239.85'] spread 2.151 (0.89%) | 2-finest T=242.000 PASS
+   alt       edge  T=242.3157 A=+4.486 rms=0.0009 R2=0.999964 | dev vs edge 0.009% | LOO T ['242.31', '242.31', '242.32'] spread 0.006 (0.00%) | 2-finest T=242.313 PASS
+   R3 PASS
+
+== R4 discrimination: the identical R3 procedure with p = 1/2
+   (the CAUSTIC_TRANSPORT cusp candidate; must be OUTSIDE 5% for >= 1 family)
+   canonical node  p=0.5: T=224.3594 A=-154.444 dev=+6.745% -> OUTSIDE 5%
+   canonical cell  p=0.5: T=218.9232 A=-87.373 dev=+4.159% -> inside 5%
+   alt       node  p=0.5: T=258.6385 A=-178.051 dev=+6.745% -> OUTSIDE 5%
+   alt       cell  p=0.5: T=252.3719 A=-100.730 dev=+4.159% -> inside 5%
+   R4 PASS (per footing: canonical=True, alt=True)
+
+== R5 universal amplitude: p=1, A_node = A, A_cell = A/2 (lambda_0 tie),
+   single (T, A) fit to the six node+cell points at the three finest rungs
+   canonical T=207.8980 A=-328.400 rms=0.7545 rms/(mean R finest)=0.090 dev=+1.087% PASS
+             duplicate-abscissa ties (the lambda_0 tie, measured): node@1920 vs cell@960: -1.1587; node@3840 vs cell@1920: -0.0689
+   alt       T=239.6612 A=-378.597 rms=0.8699 rms/(mean R finest)=0.090 dev=+1.087% PASS
+             duplicate-abscissa ties (the lambda_0 tie, measured): node@1920 vs cell@960: -1.3358; node@3840 vs cell@1920: -0.0795
+   R5 PASS
+
+== R6 diagnostic (not a gate): all-rung fixed-p=1 fits and per-rung residuals
+   canonical node  all-rung T=187.509 A=-93.59 rms=11.091 | finest-law per-rung residual ['+174.47', '+58.53', '+13.20', '+0.33', '-0.99', '+0.66']
+   canonical cell  all-rung T=198.713 A=-65.65 rms=6.404 | finest-law per-rung residual ['+89.34', '+27.66', '+5.67', '+0.13', '-0.40', '+0.27']
+   canonical edge  all-rung T=210.311 A=+2.43 rms=0.050 | finest-law per-rung residual ['-1.15', '-0.45', '-0.14', '-0.00', '+0.00', '-0.00']
+   alt       node  all-rung T=216.155 A=-107.89 rms=12.787 | finest-law per-rung residual ['+201.14', '+67.48', '+15.22', '+0.38', '-1.14', '+0.76']
+   alt       cell  all-rung T=229.072 A=-75.69 rms=7.383 | finest-law per-rung residual ['+103.00', '+31.89', '+6.54', '+0.15', '-0.46', '+0.31']
+   alt       edge  all-rung T=242.443 A=+2.80 rms=0.058 | finest-law per-rung residual ['-1.33', '-0.52', '-0.16', '-0.00', '+0.00', '-0.00']
+   R6 is a diagnostic: coarse-rung residuals measure finite-D non-asymptoticity
+   of the defect response (the defect amplitude at N=120 is 83% of the baryon mass).
+
+== verdict logic (FROZEN_CRITERIA section 6)
+   tau* canonical: 210.1824 +- 5.7172 (2.720%) over 14 members
+   tau* alt: 242.2951 +- 6.5919 (2.721%) over 14 members
+
+   WORD: P_DEF DERIVED + FAMILY INDEPENDENCE
+   p_def = 1 derived; R1, R2, R3, R5 PASS; R4 PASS (p=1/2 fails on the node family on both footings); family independence holds within the frozen 5%
+[A0 anchor test] read-only sources unchanged: True
+    formation_core.py sha256=32ec3dd762ac83f1 -> 32ec3dd762ac83f1
+    qw5_cont_core.py sha256=268cfe1fd883a7d4 -> 268cfe1fd883a7d4
+    qw5_tau_core.py sha256=e2996d9339ae6cef -> e2996d9339ae6cef
+    QW5_TAU_FROZEN_CRITERIA.md sha256=abe92d0fac1a24ad -> abe92d0fac1a24ad
+    QW5_TAU_ladder.out sha256=96ee6855ae0a26a4 -> 96ee6855ae0a26a4
+    QW5_TAU_results.json sha256=b1124d5dbd02bb74 -> b1124d5dbd02bb74
+    QW5_CONT_REPORT.md sha256=8c3413669b1ace7b -> 8c3413669b1ace7b
+    QW5_CAUSTIC_REPORT.md sha256=f3cafd6cd554abd3 -> f3cafd6cd554abd3
+
+wall 1.2s, peak RSS 264.4 MB
+wrote QW5_TAU_DEFECT_results.json; anchors ok: True
+WORD: P_DEF DERIVED + FAMILY INDEPENDENCE
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

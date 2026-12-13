@@ -1,0 +1,67 @@
+== QW7D_G0B_PHASE: can ONE statistic satisfy G0b's two clauses at the 5.41 share? ==
+
+== S1: the record's one-phase reading at R_3 (QW4's committed K5_bench; read, not recomputed)
+  [canonical] D_3 = 0.085696974   C_law/M_b = 8.968268270   A5 = 5.41/C = 0.603238   Q_req = 8.968268 M_b = 1.657721 of the share   shortfall 1/D_3 = 11.6690x
+  [alt      ] D_3 = 0.077701245   C_law/M_b = 9.899788817   A5 = 5.41/C = 0.546476   Q_req = 9.899789 M_b = 1.829906 of the share   shortfall 1/D_3 = 12.8698x
+
+== S2: the phase average at R_3 (same cycle rule as S3; window z in [0.20, 0.55])
+  [canonical M10.45] Dbar_R3 UNDEFINED  n_crossings 1  n_c   0  <C_law/M_b> = 4.2796  A5 = 1.2641  Q_req = 4.2796 M_b  pointwise C_max = 4.774 (0/152 outputs above the share)  whole-window D = 0.075629
+  [canonical M11.50] Dbar_R3 UNDEFINED  n_crossings 1  n_c   0  <C_law/M_b> = 31.3684  A5 = 0.1725  Q_req = 31.3684 M_b  pointwise C_max = 35.082 (152/152 outputs above the share)  whole-window D = 0.115230
+  [alt       M10.45] Dbar_R3 UNDEFINED  n_crossings 1  n_c   0  <C_law/M_b> = 4.7252  A5 = 1.1449  Q_req = 4.7252 M_b  pointwise C_max = 5.270 (0/152 outputs above the share)  whole-window D = 0.068522
+  [alt       M11.50] Dbar_R3 UNDEFINED  n_crossings 1  n_c   0  <C_law/M_b> = 34.6997  A5 = 0.1559  Q_req = 34.6997 M_b  pointwise C_max = 38.785 (152/152 outputs above the share)  whole-window D = 0.104350
+  [canonical M10.75] Dbar_R3 UNDEFINED  n_crossings 1  n_c   0  <C_law/M_b> = 7.5678  A5 = 0.7149  Q_req = 7.5678 M_b = 1.3989 of the share  pointwise C_max = 8.448 (152/152 above)  shortfall 1/(whole-window D) = 11.732x
+              side-number (not a gate): the direct one-phase D at z=0.3 in this run = 0.085182 vs the record's interpolated S1 = 0.085697 (0.9940x)
+  [alt       M10.75] Dbar_R3 UNDEFINED  n_crossings 1  n_c   0  <C_law/M_b> = 8.3598  A5 = 0.6471  Q_req = 8.3598 M_b = 1.5452 of the share  pointwise C_max = 9.326 (152/152 above)  shortfall 1/(whole-window D) = 12.946x
+              side-number (not a gate): the direct one-phase D at z=0.3 in this run = 0.078301 vs the record's interpolated S1 = 0.077701 (1.0077x)
+
+== S3: the phase average at the derived fold surface (QW5_G0B_PHASE's statistic, re-measured)
+  [canonical] Dbar_fold = 0.025495184  n_c  29  P_bar 0.1002 Gyr  <C_law/M_b> = 1.050819  A5 = 5.148364  Q_req = 1.050819 M_b = 0.194236 of the share
+              shortfall 1/Dbar = 39.223x  pointwise C_max = 2.3566 (0/1521 outputs above the share, max A5 = 2.2957)
+              sensitivities: profile-scaled Q_peak/Dbar = 0.412 M_b = 0.076x the share; median-C A5 = 4.9164; whole-window A5 = 5.0079 (stat 0.024822)
+              pins: pericentre 0.443054, apocentre 0.004908
+  [alt      ] Dbar_fold = 0.023443170  n_c  26  P_bar 0.1024 Gyr  <C_law/M_b> = 1.208565  A5 = 4.476384  Q_req = 1.208565 M_b = 0.223395 of the share
+              shortfall 1/Dbar = 42.656x  pointwise C_max = 31.5106 (141/1522 outputs above the share, max A5 = 0.1717)
+              sensitivities: profile-scaled Q_peak/Dbar = 29.194 M_b = 5.396x the share; median-C A5 = 3.9097; whole-window A5 = 1.7462 (stat 0.022281)
+              pins: pericentre 0.444610, apocentre 0.004348
+
+== GATES
+[G1 null arm bit-identical] max rel dev 0.000e+00 over 72 columns, NaN mismatches 0  (worst column , 667 rows)
+     threshold <= 1e-9 and 0 NaN mismatches  -> PASS
+[G2 fold statistic reproduction canonical] Dbar rel 0.000e+00, <C_law/M_b> rel 6.208e-13
+[G2 fold statistic reproduction alt] Dbar rel 0.000e+00, <C_law/M_b> rel 6.208e-13
+     threshold <= 1e-6 each  -> PASS
+[G3 R2 completion] z_end -0.0000, stop None  -> PASS
+[G3 R3 completion] z_end 0.0000, stop None  -> PASS
+[G3 R4 completion] z_end -0.0000, stop None  -> PASS
+[G3 R5 completion] z_end 0.0000, stop None  -> PASS
+[G3 surfaces exist] 2 statistics EXIST and pass, 0 FAIL, 6 NOT CONSTRUCTIBLE; 4/4 run completions  -> PASS
+[G4 conservation R1] label 1.64e-16, count ledger 1.60e-19 of q_total (1.526e-05 Msun; 3.18e-16 of the net crossings)  -> PASS
+[G4 conservation R2] label 1.65e-16, count ledger 8.04e-20 of q_total (1.526e-05 Msun; 1.59e-16 of the net crossings)  -> PASS
+[G4 conservation R3] label 0.00e+00, count ledger 1.61e-19 of q_total (3.052e-05 Msun; 3.19e-16 of the net crossings)  -> PASS
+[G4 conservation R4] label 1.65e-16, count ledger 3.77e-20 of q_total (7.153e-06 Msun; 1.07e-14 of the net crossings)  -> PASS
+[G4 conservation R5] label 0.00e+00, count ledger 4.45e-19 of q_total (8.440e-05 Msun; 1.26e-13 of the net crossings)  -> PASS
+[G5 record reader] D_3 can 0.085696974 (rel 0.00e+00); alt 0.077701245; C_law/M_b 8.968268270 / 9.899788817; A5 0.603238 / 0.546476
+[G6 analytic sin] D_bar 0.700000000000 vs exact 0.700000000000 rel 1.59e-16, n_c 6 -> PASS
+[G6 analytic switch] D_bar 1.000000000000 vs exact 1.000000000000 rel 0.00e+00, n_c 6 -> PASS
+[G6 analytic piece (first order)] D_bar 0.716500000 vs exact 0.715000000 rel 2.10e-03, halving ratio 2.000 (>= 1.8), n_c 6 -> PASS
+[G6 quadrature order] exp(-t/1.7) error ratio dt/10 = 100.00 (>= 50), rel at dt=0.005 7.21e-07  -> PASS
+[G7 exact A5 canonical] 0.6032379760715219... vs 0.603237976072 rel 0.00e+00 -> PASS
+[G7 exact A5 alt] 0.5464763037126497... vs 0.546476303713 rel 0.00e+00 -> PASS
+[G7 exact C_law/X canonical] 1.6577205674488844... vs 1.657720567449 rel 0.00e+00 -> PASS
+[G7 exact C_law/X alt] 1.8299055113757024... vs 1.829905511376 rel 0.00e+00 -> PASS
+[G7 exact A5 fold canonical] 5.1483635882299988... vs 5.148363588230 rel 0.00e+00 -> PASS
+[G7 exact A5 fold alt] 4.4763842163078535... vs 4.476384216308 rel 0.00e+00 -> PASS
+
+== GATES: ALL PASS
+
+== THE DECISION (FROZEN_CRITERIA section 5)
+  S1 R_3 one phase       [canonical] A5 0.603238 (needs 1.657721x the share) measured 0.085697 short 11.67x  [alt] A5 0.546476 (needs 1.829906x the share) measured 0.077701 short 12.87x
+  S2 R_3 phase average   [canonical] A5 0.714871 (needs 1.398855x the share) measured nan short 11.73x  [NO COMPLETE CYCLE: statistic undefined; whole-window sensitivity reported]  [alt] A5 0.647148 (needs 1.545242x the share) measured nan short 12.95x  [NO COMPLETE CYCLE: statistic undefined; whole-window sensitivity reported]
+  S3 fold phase average  [canonical] A5 5.148364 (share covers the requirement 5.148x) measured 0.025495 short 39.22x  [alt] A5 4.476384 (share covers the requirement 4.476x) measured 0.023443 short 42.66x
+
+  WORD: SINGLE-STATISTIC-PASS
+    the single statistic is S3 fold phase average: A5 = 5.148364 canonical / 4.476384 alt (>= 1 on both footings); Q_req = 0.194236476 / 0.223394586 of the 5.41 share; measured value 0.025495184 / 0.023443170, short by 39.223x / 42.656x
+  The gate word is unchanged: G0b FAILS. This lane writes no gate word.
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

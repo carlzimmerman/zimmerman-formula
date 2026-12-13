@@ -1,0 +1,73 @@
+==============================================================================================================
+QW6_SLACS_SERSIC_IMF  ·  controls A1-A8
+==============================================================================================================
+SLACS table sha256 d78d7627d6bbcc0789bde334ca607f760b40b5b7f8a1d04720eae8206f2d7b6d  N = 70
+
+--------------------------------------------------------------------------------------------------------------
+A1  estimator reproduction on QW5_MEMBER_VS_LENS's stored q2 = 0 member charge, mu_b == 1
+--------------------------------------------------------------------------------------------------------------
+  A1   measured worst |f_here - f_QW5| over c/m/p = 5.859e-07  threshold 2e-6                   -> PASS 
+  A1   measured worst |f_here - f_QW5| over c/m/p = 5.163e-07  threshold 2e-6                   -> PASS 
+  A1   measured worst |f_here - f_QW5| over c/m/p = 5.058e-07  threshold 2e-6                   -> PASS 
+  A1   measured worst |f_here - f_QW5| over c/m/p = 4.395e-07  threshold 2e-6                   -> PASS 
+
+--------------------------------------------------------------------------------------------------------------
+A2  law limit: mu_b == 1 -> Q == Mph, and the point-baryon estimator reproduces QW5's record column
+--------------------------------------------------------------------------------------------------------------
+  A2   measured f_DM = 0.10273395                              threshold QW5 record 0.10273300 +- 2e-6 -> PASS diff +9.52e-07
+  A2   measured f_DM = 0.06705928                              threshold QW5 record 0.06705800 +- 2e-6 -> PASS diff +1.28e-06
+  A2   measured f_DM = 0.11770120                              threshold QW5 record 0.11770000 +- 2e-6 -> PASS diff +1.20e-06
+  A2   measured f_DM = 0.07755391                              threshold QW5 record 0.07755300 +- 2e-6 -> PASS diff +9.09e-07
+  the exact charge identity at the median lens: max |Q_law - Mph| over u in [1e-4, 50] = 1.029e-01
+
+--------------------------------------------------------------------------------------------------------------
+A3  profile quality: mu_b(inf) = 1, rho > 0, forward projection, Hernquist R_e/a = 1.8153
+--------------------------------------------------------------------------------------------------------------
+  A3-n1 measured mu(inf)-1 = +0.00e+00 ; min rho = +0.00e+00 ; |I_proj/I-1| = 3.33e-16 ; s_in = 3.0000 threshold 1e-10 / >= 0 / 1e-6    -> PASS 
+  A3-n2p5 measured mu(inf)-1 = +0.00e+00 ; min rho = +6.40e-83 ; |I_proj/I-1| = 7.77e-16 ; s_in = 2.4000 threshold 1e-10 / >= 0 / 1e-6    -> PASS 
+  A3-n4 measured mu(inf)-1 = +0.00e+00 ; min rho = +1.82e-34 ; |I_proj/I-1| = 2.22e-16 ; s_in = 2.2500 threshold 1e-10 / >= 0 / 1e-6    -> PASS 
+  A3-n6 measured mu(inf)-1 = +0.00e+00 ; min rho = +4.11e-23 ; |I_proj/I-1| = 4.44e-16 ; s_in = 2.1667 threshold 1e-10 / >= 0 / 1e-6    -> PASS 
+  A3-hern measured Hernquist M(<a(1+sqrt2))/M = 0.500000000000 ; R_e/a = 1.8153 (exact projected half-light) threshold 0.5 to 1e-12           -> PASS 
+
+--------------------------------------------------------------------------------------------------------------
+A4  SLX1 reproduction: n = 4, R_e = Re(V), no contraction, median lens and the 70-lens median
+--------------------------------------------------------------------------------------------------------------
+  A4   measured 70-lens median 0.25255 (median lens 0.25396); M_pred/M_E = 0.5497 threshold SLX1 0.25228 +- 0.015  -> PASS diff +0.00028
+  A4   measured 70-lens median 0.17759 (median lens 0.18103); M_pred/M_E = 0.8804 threshold SLX1 0.17735 +- 0.015  -> PASS diff +0.00025
+  A4   measured 70-lens median 0.28005 (median lens 0.28152); M_pred/M_E = 0.5708 threshold SLX1 0.27984 +- 0.015  -> PASS diff +0.00021
+  A4   measured 70-lens median 0.20016 (median lens 0.20386); M_pred/M_E = 0.9056 threshold SLX1 0.19993 +- 0.015  -> PASS diff +0.00023
+
+--------------------------------------------------------------------------------------------------------------
+A5  projection: the lane's sigma/m2d against QW5_MEMBER_VS_LENS's committed projection
+--------------------------------------------------------------------------------------------------------------
+  A5   measured worst |mine/ref - 1| = 2.051e-10 at R = 30/100/300 kpc, both footings threshold 1e-9                   -> PASS 
+
+--------------------------------------------------------------------------------------------------------------
+A6  data read
+--------------------------------------------------------------------------------------------------------------
+  A6   measured sha256 d78d7627d6bbcc07... ; N = 70 ; f_DM,obs 0.60500 / 0.31000 ; M_E median +0.0007 dex, scatter 0.0032 dex threshold sha / 70 / 0.605,0.310 / 0.01,0.01 -> PASS 
+
+--------------------------------------------------------------------------------------------------------------
+A7  f_DM is eta-independent (the estimator has no eta argument; the same charge gives the same f_DM)
+--------------------------------------------------------------------------------------------------------------
+  A7   measured f_DM(a) = 0.012439961289, f_DM(b) = 0.012439961289, |diff| = 0.0e+00 ; the estimator signature is (lens, footing, imf, profile, Q, Qu, umax) - no eta threshold 1e-12                  -> PASS 
+
+--------------------------------------------------------------------------------------------------------------
+A8  G10a (SPARC) non-regression: the point-mass limit is exact, and the disk finite-size correction
+--------------------------------------------------------------------------------------------------------------
+  canonical R =    1 R_e =   5.03 kpc : u =  1.304, mu_b = 0.3410, g_ext/g_point - 1 = -0.4987
+  canonical R =    2 R_e =  10.07 kpc : u =  2.609, mu_b = 0.7488, g_ext/g_point - 1 = -0.1564
+  canonical R =    3 R_e =  15.10 kpc : u =  3.913, mu_b = 0.9237, g_ext/g_point - 1 = -0.0436
+  canonical R =    5 R_e =  25.17 kpc : u =  6.522, mu_b = 0.9948, g_ext/g_point - 1 = -0.0028
+  canonical R =   10 R_e =  50.34 kpc : u = 13.044, mu_b = 1.0000, g_ext/g_point - 1 = -0.0000
+  alt       R =    1 R_e =   5.03 kpc : u =  1.434, mu_b = 0.3410, g_ext/g_point - 1 = -0.4923
+  alt       R =    2 R_e =  10.07 kpc : u =  2.868, mu_b = 0.7488, g_ext/g_point - 1 = -0.1545
+  alt       R =    3 R_e =  15.10 kpc : u =  4.302, mu_b = 0.9237, g_ext/g_point - 1 = -0.0432
+  alt       R =    5 R_e =  25.17 kpc : u =  7.170, mu_b = 0.9948, g_ext/g_point - 1 = -0.0028
+  alt       R =   10 R_e =  50.34 kpc : u = 14.339, mu_b = 1.0000, g_ext/g_point - 1 = -0.0000
+  A8   measured mu_b == 1 is identically the record law (C0(i), PROVED); |g_ext/g_point - 1| at 3 R_e = 0.0436 threshold exact at mu=1 ; <= 0.05 at 3 R_e -> PASS 
+
+==============================================================================================================
+SUMMARY controls: 21 PASS, 0 FAIL 
+==============================================================================================================
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

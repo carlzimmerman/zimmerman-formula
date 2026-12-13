@@ -1,0 +1,32 @@
+QW5_BOLTZ2 settings-convergence study (FROZEN_CRITERIA section 6)
+statistic: max_l |C_l^B - C_l^A|/(C_l^A cv), cv = sqrt(2/(2l+1)), the record's frozen form
+
+(i)  Nk= 60 L=500 tc=2 dt=0.2: wall=12.9s z_rec=1089.34 D_l(2..10) mean = 1993.6 muK^2
+(i)  Nk=120 L=500 tc=2 dt=0.2: wall=25.5s z_rec=1089.34 D_l(2..10) mean = 2002.8 muK^2
+(i)  Nk=240 L=500 tc=2 dt=0.2: wall=53.3s z_rec=1089.34 D_l(2..10) mean = 2003.3 muK^2
+    C1-type: 120 vs 60 = 91.826; 240 vs 120 = 20.659; 240 vs 60 = 42.427 (line 0.1)
+    convergence order p (Nk): l=2..100 1.09; l=100..350 0.80; l=350..700 1.07
+
+(ii) Nk=120 L=350 tc=2 dt=0.2: wall=23.3s z_rec=1089.34 lmax=350
+(ii) Nk=120 L=500 tc=2 dt=0.2: wall=26.4s z_rec=1089.34 lmax=500
+(ii) Nk=120 L=700 tc=2 dt=0.2: wall=35.7s z_rec=1089.34 lmax=700
+    C1-type: 500 vs 350 = 0.000; 700 vs 500 = 0.000 (line 0.1)
+    (the l_max sweep is expected to be exact below the smaller l_max: the projection is
+     truncated, not approximated, so a difference there would be a projection bug.)
+
+(iii) tight-coupling switch at the frozen k = 0.05 /Mpc (grid column 0.04453), dt = 0.05 for all: |Delta_l(tau_tc) - Delta_l(10)|/|Delta_l(10)|
+     NOTE: k = 0.05 /Mpc contributes to l ~ k*chi = 693, so the l = 2..20 band (frozen)
+     is the far j_l tail, where |Delta_l| ~ 1e-4 and the ratio is noise-dominated.  The
+     band l = 560..820 is the physical one for this k.  Both are printed (DEPARTURES D11).
+     tau_tc   l=2      l=5      l=10     l=20     max(l=2..20)   max(l=560..820)
+       2.0   0.000e+00 2.564e+00 7.639e+00 6.950e+00   8.484e+00     3.657e+02
+       6.0   0.000e+00 3.076e+00 2.190e+00 2.458e+00   3.533e+00     5.303e+01
+      10.0   0.000e+00 0.000e+00 0.000e+00 0.000e+00   0.000e+00     0.000e+00
+     dt sensitivity at tau_tc = 2: |Delta(dt=0.2) - Delta(dt=0.05)|/|Delta| = 3.971e-04 (l = 2..20)
+
+C1 (production Nk=120/L=500/tc=2/dt=0.2 vs high Nk=240/L=700/tc=6/dt=0.1): TT 134.125 vs 0.1 -> FAIL
+
+total wall 80.6s
+
+Termination: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED;
+footings never pooled; adopts nothing; changes no gate word.

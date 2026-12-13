@@ -1,0 +1,93 @@
+{
+  "lane": "QW4_SLIP_LIFT",
+  "wave": "qwen_4_push 2026-12-11",
+  "question": "Close two of SLP1's four named open steps: (1) lift the static A variation to a compactly supported one without changing E1 (or prove where it fails and the corrected residual); (2) prove the eps -> 0 expansion on N = 1 + eps Phi, A = 1 - eps Psi, R = r (1 - eps Psi), Lam -> eps Lam is uniform/common across all slots simultaneously, or name the slot where it breaks.",
+  "criteria_commit": "f117b7d645",
+  "head_at_start": "df14a818f8",
+  "words": {
+    "step1": "LIFT PROVED (scope: the record's reduced static density; the 4-D chart-density step cited as SLP1's open step (ii)). Correction to the residual: ZERO.",
+    "step2": "COMMON ORDERING PROVED MODULO (D1-D2: the N- and R-slot zeroth order and the full sector order statements are exact computer algebra, not Lean); the ordering is common on the Lam + gravity sector and BREAKS AT THE N SLOT for the mass and law sectors."
+  },
+  "step1_lift": {
+    "lean_theorems": ["ared_hasDeriv", "ared_stationary_iff", "spvar_factor", "lift_pointwise", "lift_iff", "lift_iff_erad", "lift_no_correction", "mean_not_pointwise"],
+    "why_no_boundary_term": "the density SLP1.Dbulk has no A' slot, so the A-slot first variation is the integral of dA * (N * Erad): no integration by parts, no deriv dA, no boundary term",
+    "time_cutoff": "spvar_factor: spvar g chi eta psi = (integral chi) * ((integral eta * sin) * (integral psi * g)); the cutoff and the angular localisation are scalars, non-zero for chi, eta >= 0 non-zero",
+    "residual_unchanged": "lift_iff_erad: product-variation stationarity iff Erad = 0 on U; with SLP1.weak_first_order the first-order residual is SLP1.E1 = 2 r (Psi' - Phi') - Lam r^2",
+    "refuted_reading": "mean_not_pointwise: witness g x = x^2 - 1/3 has vanishing mean on (0,1) and g(1/2) = -1/12 != 0, so dropping compact support loses the pointwise equation"
+  },
+  "step2_ordering": {
+    "family": "N = 1 + eps Phi, A = 1 - eps Psi, R = r (1 - eps Psi), Lam -> eps Lam; ONE eps for every slot",
+    "lean_theorems": ["EA_zero", "EA_first", "lam_orders", "lam_first", "mu_first", "law_n1_order", "law_n1_first", "mu_rescale"],
+    "first_order_coefficients": {
+      "EA1": "2*r*(Psi1 - Phi1) - Lam*r^2  (SLP1's E1; Lean: EA_first)",
+      "EN1": "-Lam*r^2 + 2*mu^2*r^2*Phi - 4*r*Phi1 - 2*r^2*Phi2 + 2*r^2*Psi2 + 4*r*Psi1",
+      "ER1": "-2*Lam*r - 2*r*Phi2 + 2*r*Psi2 - 2*Phi1 + 2*Psi1"
+    },
+    "sector_split_of_first_order": {
+      "EN1": {"Lam": "-Lam*r^2", "mu": "+2*mu^2*r^2*Phi", "law": "-2*r*(2*Phi1 + r*Phi2)", "gravity": "2*r*(r*Psi2 + 2*Psi1)"},
+      "ER1": {"Lam": "-2*Lam*r", "mu": "0", "law": "0", "gravity": "-2*(Phi1 + r*Phi2 - r*Psi2 - Psi1)"},
+      "EA1": {"Lam": "-Lam*r^2", "mu": "0", "law": "0", "gravity": "2*r*(Psi1 - Phi1)"}
+    },
+    "order_table": {
+      "note": "order k = divisible by eps^k with a finite quotient at eps = 0; exact (K4)",
+      "Lam": {"density": 1, "d/dn": 1, "d/dn1": 2, "d/da": 1, "d/drr": 1, "d/dr1": 2, "N_slot": 1, "A_slot": 1, "R_slot": 1},
+      "mu": {"density": 2, "d/dn": 1, "d/dn1": 2, "d/da": 2, "d/drr": 2, "d/dr1": 2, "N_slot": 1, "A_slot": 2, "R_slot": 2},
+      "law_a0": {"density": 2, "d/dn": 2, "d/dn1": 1, "d/da": 2, "d/drr": 2, "d/dr1": 2, "N_slot": 1, "A_slot": 2, "R_slot": 2}
+    },
+    "break": "the N SLOT: the mass sector (coefficient 2*mu^2*r^2*Phi) and the law sector's N'-flux (coefficient 2*r^2*Phi', residual contribution -2*r*(2*Phi1 + r*Phi2)) enter at order eps there and only at order eps^2 in the A and R slots. The Lam sector is order eps everywhere: common. No single rescaling-free ordering puts all sectors at one order in all slots; the mass reaches order eps only under mu^2 proportional to 1/eps (mu_rescale)."
+  },
+  "sympy_check": {
+    "script": "qw4lift_sympy_check.py",
+    "capture": "qw4lift_sympy_check.out",
+    "verdict": "QW4_SLIP_LIFT SYMPY CHECK OK",
+    "checks": {
+      "K1": "the A-slot partial of SLP1.Dbulk is n*Erad exactly",
+      "K2": "the five closed forms are exact at 40 rational jet points (worst deviation 0.0 in every slot)",
+      "K3a": "zeroth order 0 in all three slot residuals (both eps branches)",
+      "K3b": "EA1 = SLP1.E1",
+      "K3c": "the three remainders are eps^2 times a finite quotient at eps = 0",
+      "K4": "the sector order table above, exact",
+      "K5": "the first-order coefficients agree on eps > 0 and eps < 0",
+      "K6": "rate audit on the exact residuals: remainder ratios 0.010 per decade, rate 2.000 in every slot at r = 1 and r = 2",
+      "K7": "mu^2 -> M^2/eps: (M^2/eps)*(1/(1+eps*Phi) - 1)^2 = eps*M^2*Phi^2/(1+eps*Phi)^2"
+    },
+    "K6_numbers": {
+      "r1": {"A": {"R1": 0.220000000, "remainder_1e-2": 1.28e-4, "remainder_1e-5": 1.29e-10}, "N": {"R1": 2.160000000, "remainder_1e-2": 5.29e-4, "remainder_1e-5": 5.38e-10}, "R": {"R1": -0.560000000, "remainder_1e-2": 2.64e-4, "remainder_1e-5": 2.66e-10}},
+      "r2": {"A": {"R1": -1.120000000, "remainder_1e-2": 5.51e-4, "remainder_1e-5": 5.58e-10}, "N": {"R1": 3.440000000, "remainder_1e-2": 1.26e-3, "remainder_1e-5": 1.28e-9}, "R": {"R1": -2.120000000, "remainder_1e-2": 4.52e-4, "remainder_1e-5": 4.55e-10}}
+    }
+  },
+  "lean_build": {
+    "script": "build_qw4lift.py",
+    "captures": ["qw4lift_build.out", "qw4lift_axioms.out", "qw4lift_twins.out", "qw4lift_anchors.out", "qw4lift_run.out"],
+    "verdict": "QW4_SLIP_LIFT BUILD OK",
+    "record_modules": 70,
+    "lane_modules": 3,
+    "lane_lean_lines": 786,
+    "theorems_under_namespace": 33,
+    "axioms": "[propext, Classical.choice, Quot.sound], non-standard 0, no sorryAx",
+    "source_scan": "0",
+    "twins_failing": "4/4",
+    "controls_compiling": "4/4",
+    "anchors": "70 record sources, unchanged (SHA-256 before = after)",
+    "toolchain": "Lean 4.34.0-rc2",
+    "mathlib": "85e3a25e006c",
+    "wall_seconds": 486.79,
+    "peak_rss_bytes": 6531563520,
+    "twins": {
+      "twin_mean_to_pointwise": "FAILS AS REQUIRED (linarith: the mean does not give the pointwise value)",
+      "twin_time_factor_dropped": "FAILS AS REQUIRED (linarith: A = 0 is not available)",
+      "twin_mu_first_in_A": "FAILS AS REQUIRED (linarith: the product is positive, not zero)",
+      "twin_law_flux_zero": "FAILS AS REQUIRED (linarith: 2 r^2 Phi1 is not zero)"
+    }
+  },
+  "departures": ["D1", "D2", "D3", "D4", "D5", "D6"],
+  "open_steps": [
+    "Lean identification of Dn, Dn1, Drr, Dr1 with the density's slot partials (four HasDerivAt chain-rule lemmas); exact in computer algebra only (D1)",
+    "Lean form of EN_zero, ER_zero and the full sector order statements incl. the law sector's order-2 bounds (D2)",
+    "EN1 and ER1 as Lean derivative statements (computer algebra + rate audit here)",
+    "SLP1's remaining steps: (ii) the unfixed-chart density (sibling lane QW4_CHART_DENSITY), (iii) baryon radial pressure / layer stress / gamma set to 0, and the interface sector of the ordering question",
+    "a Lean witness for the positivity hypotheses of lift_pointwise / lift_iff (D5)"
+  ],
+  "footings": "none used (pure mathematics; footings never pooled)",
+  "termination": "qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

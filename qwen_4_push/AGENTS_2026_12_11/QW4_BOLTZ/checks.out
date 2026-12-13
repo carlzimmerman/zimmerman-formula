@@ -1,0 +1,25 @@
+QW4_BOLTZ checks: L4 done; background done; running the solver (prod Nk=80 L=350; high Nk=140 L=500)
+
+L4 (Lean DRV1 reductions, 4096 random points, 1e-12):
+  L4a: 0.000e+00 vs 1e-12 -> PASS
+  L4b: 0.000e+00 vs 1e-12 -> PASS
+  L4c: 0.000e+00 vs 1e-12 -> PASS
+  L4d: 0.000e+00 vs 1e-12 -> PASS
+  L4e (record MUTATE v=1/10): 2.511e+01 -> FAILS as predicted
+
+background/recombination (RECFAST-type fit):
+  z_rec 1281.4 (CAMB zstar 1090.03); r_s 129.47 Mpc (CAMB rstar 144.21); l_A 337.0 (CAMB 301.9)
+  tau_model(z_rec) 0.196 vs fitted 0.0697; visibility FWHM 151 in z
+
+L1 (SW plateau): flatness 1.18 vs 1.30 -> PASS; level 9.504e-09 vs A_s T0^2 1.239e-10 (ratio 76.68, thr 25%) -> FAIL; T0 = -0.239
+L2 (acoustic scale): l_A 337.0 vs CAMB 301.9 -> PASS; l_peak 224, l_peak/l_A 0.66 -> FAIL
+L3 (Silk envelope): l_D fit not measurable vs analytic 1054.5 -> FAIL (corr nan)
+
+C0 (record's frozen CAMB check re-run): TT 0.032, EE 0.033, TE 0.019 vs 0.1 -> PASS (record 0.018/0.026/0.019)
+C1 (this code, production vs high accuracy): TT 228.142 vs 0.1 -> FAIL
+K1 (same settings twice): max relative difference 0.00e+00
+M1 (sign of the driving term flipped): L1 flatness 1.43 -> FAILS as predicted
+M2 (neutrino octupole dropped): max shift nan cv vs 0.1 -> DOES NOT BITE
+
+Termination: qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED;
+footings never pooled; adopts nothing; changes no gate word.

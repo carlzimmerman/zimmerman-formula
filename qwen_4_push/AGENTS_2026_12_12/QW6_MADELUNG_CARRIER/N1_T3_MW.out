@@ -1,0 +1,87 @@
+============================================================================================================
+QW6_MADELUNG_CARRIER T3: the MW 2D re-test with mu_eff^2 = mu0^2 rho_c/rho_*
+============================================================================================================
+frozen criteria: FROZEN_CRITERIA.md, commit 912110c16f
+mu0 = 198/Mpc = 0.198 1/kpc (lambda0 = 5.05051 kpc); rho_c0 = 2.271697833437651e-27 kg/m^3; R_sun = 8.122 kpc
+footings never pooled: canonical / alt a0 printed separately
+
+grid f=2.0: 380 x 332 cells; dR at R0 0.1000 kpc; dz at z=1.1 0.0373 kpc; outer faces 3044/3046 kpc
+the grid's density unit is Msun/kpc^3 (PSR1's units: kpc, Msun, km/s); rho_c0 = 33.557135734414516 Msun/kpc^3
+  (1 Msun/kpc^3 = 6.769642e-29 kg/m^3 => 2.271698e-27 kg/m^3, the T1/T2 value 2.271698e-27; PSR1's own RHO_CRIT x Omega_c = 33.8574 Msun/kpc^3, same to its H0)
+K_z table: 43 Bovy & Rix rows
+
+============================================================================================================
+A · control C0c: the constant-mu0 M1 baseline (the committed lane's numbers must COMPILE)
+============================================================================================================
+[canonical] q_rho 0.6682 (committed 0.6682, dev 0.00e+00); K_z(1.1) 68.68 (committed 68.68, dev 0.00e+00); V_c(R0) 196.5 (committed 196.5, dev 0.00e+00) => COMPILES PASS
+[alt] q_rho 0.6640 (committed 0.6640, dev 0.00e+00); K_z(1.1) 69.63 (committed 69.63, dev 0.00e+00); V_c(R0) 199.1 (committed 199.1, dev 0.00e+00) => COMPILES PASS
+
+============================================================================================================
+B · N1 N-a (rho_* = rho_c0, the cosmic-mean normalisation, no new scale)
+============================================================================================================
+[canonical] fixed point: 40 iters, final rel change 2.92e-02; mu_eff/mu0 at (R_sun,0) 1161.3 -> lambda_eff 0.0043 kpc (grid dR 0.1000, dz 0.0373 kpc)
+        q_rho 0.0932 (kill <0.70 True); V_c(R0) 214.4 (in band True); K_z(1.1) 90.96 (11.16 errors); chi2 E1 192.0; M80 5.720e11 (-1.27s); A* 1.1345
+        T3 gates: q_rho>=0.70 FAIL; K_z<=2err FAIL; V_c in band PASS; 21.9 s
+[alt] fixed point: 40 iters, final rel change 2.98e-02; mu_eff/mu0 at (R_sun,0) 1254.4 -> lambda_eff 0.0040 kpc (grid dR 0.1000, dz 0.0373 kpc)
+        q_rho 0.0895 (kill <0.70 True); V_c(R0) 219.4 (in band True); K_z(1.1) 95.32 (13.14 errors); chi2 E1 269.7; M80 6.252e11 (-0.21s); A* 1.0449
+        T3 gates: q_rho>=0.70 FAIL; K_z<=2err FAIL; V_c in band PASS; 20.0 s
+
+============================================================================================================
+C · N1 N-b (rho_* = rho_c(R_sun), the solar-circle re-calibration; DIAGNOSTIC, no word)
+============================================================================================================
+[canonical] rho_* settles at 1.4297e+07 Msun/kpc^3 = 4.261e+05 rho_c0 after 6 outer steps; mu_eff/mu0(R_sun) = 1.000
+        q_rho 0.3141 (kill True); V_c(R0) 216.2 (in band True); K_z(1.1) 82.08 (7.13 errors)
+        mu_eff/mu0 at 2.3 kpc = 1.98 (the inner-MW boost the law delivers)
+[alt] rho_* settles at 1.7695e+07 Msun/kpc^3 = 5.273e+05 rho_c0 after 6 outer steps; mu_eff/mu0(R_sun) = 1.000
+        q_rho 0.2789 (kill True); V_c(R0) 221.9 (in band True); K_z(1.1) 86.84 (9.29 errors)
+        mu_eff/mu0 at 2.3 kpc = 2.01 (the inner-MW boost the law delivers)
+
+============================================================================================================
+D · the mu_eff ladder (constant mu_eff, canonical): which mu_eff does each MW demand need?
+============================================================================================================
+  mu_eff/mu0 0.30   q_rho 0.8627  V_c(R0)  183.1  K_z(1.1)  63.60 ( 1.27 err)  chi2E1   97.7  M80 5.150  A* 1.516  | q_rho>=0.70 True Kz True Vc False
+  mu_eff/mu0 0.50   q_rho 0.8030  V_c(R0)  187.7  K_z(1.1)  65.11 ( 0.58 err)  chi2E1   86.8  M80 5.520  A* 1.311  | q_rho>=0.70 True Kz True Vc False
+  mu_eff/mu0 0.70   q_rho 0.7463  V_c(R0)  191.7  K_z(1.1)  66.61 ( 0.09 err)  chi2E1   77.6  M80 5.619  A* 1.236  | q_rho>=0.70 True Kz True Vc False
+  mu_eff/mu0 1.00   q_rho 0.6682  V_c(R0)  196.5  K_z(1.1)  68.68 ( 1.04 err)  chi2E1   67.4  M80 5.668  A* 1.190  | q_rho>=0.70 False Kz True Vc False
+  mu_eff/mu0 1.40   q_rho 0.5797  V_c(R0)  201.0  K_z(1.1)  71.07 ( 2.12 err)  chi2E1   59.7  M80 5.691  A* 1.166  | q_rho>=0.70 False Kz False Vc False
+  mu_eff/mu0 2.00   q_rho 0.4793  V_c(R0)  205.3  K_z(1.1)  74.00 ( 3.46 err)  chi2E1   56.6  M80 5.703  A* 1.153  | q_rho>=0.70 False Kz False Vc False
+  mu_eff/mu0 3.00   q_rho 0.3751  V_c(R0)  208.9  K_z(1.1)  77.64 ( 5.11 err)  chi2E1   63.2  M80 5.709  A* 1.145  | q_rho>=0.70 False Kz False Vc False
+  mu_eff/mu0 5.00   q_rho 0.2752  V_c(R0)  211.7  K_z(1.1)  82.29 ( 7.22 err)  chi2E1   89.4  M80 5.713  A* 1.140  | q_rho>=0.70 False Kz False Vc False
+  mu_eff/mu0 10.00  q_rho 0.1814  V_c(R0)  213.3  K_z(1.1)  87.47 ( 9.58 err)  chi2E1  142.3  M80 5.714  A* 1.138  | q_rho>=0.70 False Kz False Vc True
+  mu_eff/mu0 30.00  q_rho 0.1042  V_c(R0)  214.1  K_z(1.1)  90.43 (10.92 err)  chi2E1  183.8  M80 5.715  A* 1.137  | q_rho>=0.70 False Kz False Vc True
+
+  required mu_eff/mu0 intervals (the ladder's own grid): q_rho >= 0.70: [0.3, 0.5, 0.7]
+                                                        K_z <= 2 errors: [0.3, 0.5, 0.7, 1.0]
+                                                        V_c in band +-5: [10.0, 30.0]
+  the N1 law gives ONE mu_eff at the solar-circle carrier density (the q_rho points differ by <= 1.5 in rho_c, i.e.
+  a factor <= 1.22 in mu_eff). The three demands are read against that single value below.
+
+============================================================================================================
+E · M2: the strict 1D EL, (N4) with eta -> eta_eff, a constant-mu ladder (which mu_eff would admissibility need?)
+============================================================================================================
+  mu_eff/mu0 1.0    solve status 1  |p|max   12.667  |p|>=1 at   84/8000 nodes  outermost 2.267330339574783 kpc => admissible FAIL
+  mu_eff/mu0 2.0    solve status 1  |p|max   10.063  |p|>=1 at   47/8000 nodes  outermost 1.3455197524206768 kpc => admissible FAIL
+  mu_eff/mu0 5.0    solve status 1  |p|max    5.151  |p|>=1 at   17/8000 nodes  outermost 0.5981057628362666 kpc => admissible FAIL
+  mu_eff/mu0 10.0   solve status 1  |p|max    2.045  |p|>=1 at    6/8000 nodes  outermost 0.32405396665531616 kpc => admissible FAIL
+  mu_eff/mu0 30.0   solve status 1  |p|max    0.960  |p|>=1 at    0/8000 nodes  outermost None kpc => admissible PASS
+  mu_eff/mu0 100.0  solve status 1  |p|max    0.683  |p|>=1 at    0/8000 nodes  outermost None kpc => admissible PASS
+  the N1 EL itself is degenerate (T1b: p = 0 forced), so admissibility under the literal N1 functional is trivially
+  satisfied -- with no dark mass. The ladder above is the record's (N4)/(N5) form with eta -> eta_eff, i.e. reading B.
+
+============================================================================================================
+F · the degenerate N1 branch (p = 0, rho_c = rho_b): the baryon-only V_c at R_sun
+============================================================================================================
+  V_c from the baryons alone (km/s): 8.122 177.2 / 20 123.7 / 30 100.8 / 40 86.7 / 50 76.9 / 60 69.9
+  against the LFL1 canonical band (217.6, 234.7) at R0 -> the degenerate branch is 40.4 km/s below the band floor
+
+============================================================================================================
+T3 · verdict rows (per footing, never pooled)
+============================================================================================================
+  [canonical] N-a: q_rho 0.0932; V_c(R0) 214.4; K_z(1.1) 90.96 (11.16 err); strict |p|max at mu_eff/mu0 100.00 = 0.68 => NO-GO ['K3_kill_q_rho']
+  [canonical] N-b: q_rho 0.3141; V_c(R0) 216.2; K_z(1.1) 82.08 (7.13 err); strict |p|max at mu_eff/mu0 1.00 = 12.67 => NO-GO ['K1_kill_p', 'K3_kill_q_rho']
+  [alt] N-a: q_rho 0.0895; V_c(R0) 219.4; K_z(1.1) 95.32 (13.14 err); strict |p|max at mu_eff/mu0 100.00 = 0.68 => NO-GO ['K3_kill_q_rho']
+  [alt] N-b: q_rho 0.2789; V_c(R0) 221.9; K_z(1.1) 86.84 (9.29 err); strict |p|max at mu_eff/mu0 1.00 = 12.67 => NO-GO ['K1_kill_p', 'K3_kill_q_rho']
+  strict reading B at mu_eff = mu0: |p|max 12.667, outermost |p|>=1 2.267330339574783 kpc (the committed lane's 2.267 kpc / 12.67 reproduced => control C0b PASS)
+
+written QW6_MADELUNG_CARRIER_results.json (T3 part); 394.2 s
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

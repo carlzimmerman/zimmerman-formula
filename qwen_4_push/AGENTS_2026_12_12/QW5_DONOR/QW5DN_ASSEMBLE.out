@@ -1,0 +1,67 @@
+====================================================================================================
+QW5_DONOR — MECHANICAL ASSEMBLY (FROZEN_CRITERIA.md section 5)
+====================================================================================================
+criteria f7c244ed63; the word is decided from the condition table, not chosen.
+
+S1 · the ledger, per footing
+  canonical  debit X M_b = 59.486123673 M_b = 3.345151e+12 M_sun
+  alt        debit X M_b = 59.502850209 M_b = 3.346091e+12 M_sun
+
+S2 · the candidate table (C1 stock, C2 depletion, C3 ledger/density, C4 once, C5 spatial, C6 ceiling)
+  id   population                                     stock      d_req      final meas C1-C5    C6 
+  D0   record debit shell 1.0-3.5 x_ta          0.000000000        inf       -inf no   nnnnY    Y  
+  D1   low-mass field log10 M_b < 10.0          0.400282465   0.595780   0.404220 no   YYYYY    Y  
+  D2   massive regions log10 M_b >= 11.3        0.351339448   0.678774   0.321226 no   YnnYY    Y  
+  D3   union outside the four W1 bins           0.751621913   0.317287   0.682713 no   YYYYY    Y  
+  D4   FDP1 outside field A = 1 - F             0.438215913   0.544207   0.455793 no   YYYYY    Y  
+  D5   any other committed population           0.000000000        inf       -inf no   nnnnY    Y  
+
+S3 · the ceilings (z = 0.3)
+  universal recipients (m applied above the minimum mass): A/F = 0.7800433013263706  <-- the frozen 0.78004
+  W1 four-bin recipients (the table's own rows): (1 - F_cut10)/S = 1.6115852635194199  <-- applicable
+  all non-recipient charge: (1 - S)/S = 3.0261200622686020
+  required on the fixed shape: m_min = 0.836799450601 canonical / 0.787294074757 alt
+  the applicable ceiling is ABOVE m_min on both footings -> no supply ceiling binds the W1 table
+
+S4 · the invariant (stated, not chosen)
+  m F_R <= d Q <= 1 - F_R  ==>  m <= (1 - F_R)/F_R;  the demand at z = 0.3 is fixed by the
+  population accounting and no donor inventory changes it; d <= 1 is nonnegativity.
+  -- for the universal recipient set (F_R = 0.5617840865190561): 0.7800433013263706, proved, unliftable by any donor.
+  -- for the W1 four-bin recipients (F_R = 0.2483780872238889): 1.6115852635194199 by the record's own Supply.lean.
+
+S5 · twins and controls
+  twins FAILED AS REQUIRED: 5/5
+  controls PASS: 6/6
+    T1 T1_double_donor.py           FAILED AS REQUIRED
+    T2 T2_unmatch_debit.py          FAILED AS REQUIRED
+    T3 T3_negative_density.py       FAILED AS REQUIRED
+    T4 T4_self_supply.py            FAILED AS REQUIRED
+    T5 T5_universal_count.py        FAILED AS REQUIRED
+    K1 K1_record_supply.py          PASS
+    K2 K2_k3_stock.py               PASS
+    K3 K3_debit.py                  PASS
+    K4 K4_population.py             PASS
+    K5 K5_fdp1_numbers.py           PASS
+    K6 K6_fdp1_audit.py             PASS
+
+S6 · WORD
+  candidates with a MEASURED depletion passing C1-C6: NONE
+  applicable ceiling below m_min: NO
+  conditional donors (C1-C5 pass with a bound only): D1, D3, D4
+
+  THE WORD: OPEN
+
+  exact missing datum (OPEN): a committed MEASURED depletion for a disjoint donor population
+  outside the W1 four intervals — thresholds d_req = 0.595779550 (D1, the low-mass field, stock 0.400282465)
+  or 0.317287326 (D3, union outside, stock 0.751621913) at the table demand d_tab = 0.2384801068143911 — plus the
+  transport (signed flux) that moves the charge into each lens. No population in the record
+  carries such a measurement; FDP1's D = 0.533890983 / 0.715030819 is a demand ratio, not a measurement.
+
+  Beside the word (a finding, no gate word changes): the frozen 0.78004 ceiling is the
+  UNIVERSAL reading's ceiling (m applied to every region above the minimum mass). The W1
+  table applies only to 10 <= log10 M_b < 11.3 and its demand is d_tab = 0.2384801068143911 vs A = 0.4382159134809439
+  (1.837537x headroom); the record's own Supply.lean uses S, not F, and passes at m = 1.
+  QW5_G11A_WITNESS C2 remains frozen as written; this lane issues no gate word.
+
+QW5_DONOR assemble done (0.00 s).
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

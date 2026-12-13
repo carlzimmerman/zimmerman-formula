@@ -1,0 +1,63 @@
+== P1: S1 (pairing transport, smooth tests) on the analytic fold flow
+  psi = exp(-r^2/2) : d/dt worst rel 2.923e-12 (order 4.00); integrated 4.289e-15; MVT 0.000e+00 over 2401 shells -> PASS
+  psi = 1/(1+r^2)   : d/dt worst rel 3.486e-12 (order 4.00); integrated 1.757e-15; MVT 1.952e-16 over 2401 shells -> PASS
+  psi = r^3         : d/dt worst rel 6.043e-13 (order nan, polynomial-exact); integrated 1.181e-16; MVT 0.000e+00 over 2401 shells -> PASS
+[P1 S1 smooth-test witness on the analytic fold flow] measured: worst d/dt rel 3.49e-12; worst integrated 4.29e-15; worst MVT 1.95e-16; min order 4.00 (a polynomial test is exact; no order)
+    threshold: d/dt <= 1e-8 with order >= 1.8; integrated <= 1e-8; MVT <= 1e-10
+    PASS
+
+== P2: S3a (the count ledger) in exact rational arithmetic — the residual is zero, not small
+  draw 0: Q1-Q0 = -138/77, q_in-q_out = -138/77, residual = 0 (exact)
+  draw 1: Q1-Q0 = -10688/231, q_in-q_out = -10688/231, residual = 0 (exact)
+  draw 2: Q1-Q0 = -1876/33, q_in-q_out = -1876/33, residual = 0 (exact)
+  the leave-and-return shell: sum of per-step (q_in-q_out) = 0, total Delta Q = 0; exact equality = True
+[P2 S3a exact ledger in rational arithmetic (12 random draws + one leave-and-return)] measured: max |residual| = 0; 12/12 exact; leave-and-return telescopes to 0 exactly = True
+    threshold: residual exactly 0 (bit-exact in Fraction arithmetic)
+    PASS
+
+== P4: S4b/S4c — no finite density at a fold, and the one-shell band law
+  sympy: the solutions of N*(J*dl) = dm in N are [dm/(J*dl)]; at J = 0 the equation reads 0 = dm, which has no solution for dm != 0 (the residual is -dm).
+  residual of the candidate at J = 0: N*(0*dl) - dm = -dm != 0 for every finite N
+  required density N = dm/(J dl) as J -> 0: J=1e+00->N=-4.3e-01, J=1e-01->N=-4.3e+00, J=1e-02->N=-4.3e+01, J=1e-03->N=-4.3e+02, J=1e-04->N=-4.3e+03, J=1e-05->N=-4.3e+04, J=1e-06->N=-4.3e+05
+  (b1) N_out*V/m: 1.000000000000000..1.000000000000000; N_out*w*4piR^3/m: 0.428571..0.999001 against the exact 3w/((1+w)^3-1); range [3/7, 1] = [0.428571, 1]
+  (b2) local secant exponent w: 1e-3 -> 2e-3 = -1.001442 (frozen band [-1.01,-0.99]); diagnostic global exponent 1e-3 -> 1e-1 = -1.021136 (the cubic term; no threshold)
+[P4 S4b/S4c no density at a fold + the one-shell band law] measured: no solution at J=0 (residual -dm); N_out*V/m = 1 to machine; N_out*w*4piR^3/m in [0.428571,1]; local exponent -1.001442
+    threshold: no finite N at J=0; relative 1e-12; range [3/7,1]; exponent in [-1.01,-0.99]
+    PASS
+
+== P5: S4d — the continuum fold density rho ~ C (r-r*)^(-1/2), exact coefficient
+  w=1                    A=-1.00: r* 0.250000, lambda* 0.500000; log-log slope -0.497264; measured/predicted coefficient at delta=1e-10: 0.999999959 -> PASS
+  w=1+lambda             A=-1.00: r* 0.250000, lambda* 0.500000; log-log slope -0.497264; measured/predicted coefficient at delta=1e-10: 0.999999959 -> PASS
+  w=1 (A=-3/2)           A=-1.50: r* 0.166667, lambda* 0.333333; log-log slope -0.495856; measured/predicted coefficient at delta=1e-10: 0.999999960 -> PASS
+  w=1+lambda (A=-3/2)    A=-1.50: r* 0.166667, lambda* 0.333333; log-log slope -0.495856; measured/predicted coefficient at delta=1e-10: 0.999999960 -> PASS
+[P5 S4d continuum fold density exponent and coefficient] measured: slopes [-0.497264, -0.497264, -0.495856, -0.495856]; coefficient ratios [0.999999959, 0.999999959, 0.99999996, 0.99999996]
+    threshold: slope -0.5 +- 0.01; coefficient ratio in [0.99,1.01]
+    PASS
+
+== P6: the band estimator at a fold (configuration C1 of AMENDMENT A2; C0 removes the exterior shell)
+  at t_k = 2.0: R = 0.250000, Rdot = -0.125000; fold shell at r = 0.250000 with v = -0.125000 (tangent: S3c)
+  C1 band w=0.05: M_band = 0.201000, N_out = 1.948329e+01, v_out = 0.994403; flux F = -1.712926e+01 Msun/Gyr -> F*DeltaT = -3.425852e-01 Msun
+  C1 exact ledger over the cadence: Delta Q = -9.000000e-03 Msun -> quotient F*DeltaT/DeltaQ = 38.065
+  C0 (exterior shell removed) at the same instant: N_out = 9.693180e-02, v_out = -0.125000 (== Rdot to the last bit), F = 0.000000e+00, quotient = -0.000e+00
+  beside, not graded: the cadence-INTEGRATED quotient (A2's reading) C1 = 16.161, C0 = 1.403e-03
+  |F_w| ladder at t_k: w=0.02:4.411e+01, w=0.03:2.912e+01, w=0.05:1.713e+01, w=0.08:1.040e+01, w=0.10:8.157e+00, w=0.15:5.184e+00, w=0.20:3.709e+00; log-log exponent -1.0722
+  diagnostic: instantaneous quotient at every output of [2.0, 2.2]: 2.00:+38.07, 2.02:+0.00, 2.04:+0.00, 2.06:+0.95, 2.08:+0.99, 2.10:+1.03, 2.12:+0.14, 2.14:+0.19, 2.16:+0.27, 2.18:+0.34, 2.20:+0.36
+[P6 the band estimator at a fold diverges and reads the exterior shell] measured: (a) |F_w| exponent over w in [0.02,0.2] = -1.0722; (b) |F*DeltaT/DeltaQ| at w=0.05 = 38.065 (cadence-integrated reading 16.161); (c) exterior shell removed: |F| = 0.000e+00
+    threshold: exponent in [-1.1,-0.9]; >= 10 (both readings); clean fold |F| <= 1e-12
+    PASS
+
+== P9: the smooth (absolutely continuous) control — the Reynolds identity it replaces
+  Reynolds dQ/dt = 4 pi R^2 rho(R,t)(Rdot + a R), exact solution rho = f(r e^{at}) e^{3at}, v = -a r:
+    t = 0.5: rel residual 2.501e-13, order 3.99
+    t = 1.0: rel residual 5.605e-13, order 3.98
+    t = 1.5: rel residual 9.614e-13, order 3.98
+  shell discretisation at t=1, R=1.20: |Q_N - Q| = 50:2.10e-04, 100:5.24e-05, 200:1.31e-05, 400:3.28e-06, 800:8.19e-07; order 2.00
+[P9 the a.c. control: Reynolds holds and its shell discretisation converges] measured: worst rel residual 9.61e-13 (min order 3.98); discretisation order 2.00
+    threshold: residual <= 1e-9 with order >= 1.9; discretisation order >= 1.9 with finest <= 1e-3
+    PASS
+
+== summary of the theory checks
+  P1 PASS; P2 PASS; P4 PASS; P5 PASS; P6 PASS; P9 PASS
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

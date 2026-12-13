@@ -1,0 +1,56 @@
+{
+  "lane": "QW5_S2B_BUILD",
+  "wave": "qwen_4_push 2026-12-12",
+  "row": "S2b (SPINE4, form B AQUAL)",
+  "lane_word": "REDUCED (completion built, floor list sharpened to the named analytic steps)",
+  "criteria_commit": "653d34e664",
+  "toolchain": {
+    "lean": "4.34.0-rc2 (commit 6a10ac8c22beadecabdbb0919c2b50214762f91d)",
+    "mathlib": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+    "lean_num_threads": 2,
+    "build_outside_repo": true,
+    "record_lake_build_off_lean_path": true
+  },
+  "claims": {
+    "F1_completion_isometry_graph_norm": "PROVED (scope: 1-D interval)",
+    "F2_dense_embedding_universal_property": "PROVED",
+    "F3_weak_derivative_of_every_element": "PROVED",
+    "F4a_energy_well_defined": "PROVED",
+    "F4b_coercivity": "PROVED (unfactored form; frozen factored form differs by 2c(b-a)(1-1/a0^2), DEPARTURES D1)",
+    "F4c_midpoint_gap": "OPEN (MidpointGap, QW5S2B_Floor.lean)",
+    "F4d_strict_convexity": "OPEN (StrictConvexQ)",
+    "F4e_weak_lower_semicontinuity": "OPEN (WLSC)",
+    "F5_poincare_1d": "OPEN at test level (PoincareCC / PoincareTest); pointwise engine PROVED (abs_le_integral_deriv)",
+    "F6_existence_uniqueness": "OPEN (ExistsUniqueMin)",
+    "F7_ball_cube": "NOT BUILT"
+  },
+  "lean": {
+    "record_modules_from_source": ["ELV1.Variation3", "DRV1.Law", "ELV1.FormB3", "DRV1.Lattice", "SOB1.Pointwise", "S2b.FormB"],
+    "lane_modules": ["QW5S2B_Phi", "QW5S2B_Space", "QW5S2B_Poincare", "QW5S2B_Energy", "QW5S2B_Floor", "QW5S2B_Witness"],
+    "theorems_audited": 80,
+    "non_standard_axioms": 0,
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "sorry_admit_axiom_lines": 0,
+    "twins_failing": "5/5",
+    "controls_compiling": "5/5",
+    "record_anchors_unchanged": "6/6",
+    "peak_child_rss_mib": 3129.5,
+    "wall_seconds": 71,
+    "run_line": "QW5_S2B_BUILD BUILD OK"
+  },
+  "exact_checks": {
+    "source": "qw5s2b_math.py -> qw5_s2b_math.out",
+    "passed": 420,
+    "arithmetic": "Fraction (exact rational)",
+    "blocks": ["A1 midpoint identity", "A2 split inequality", "A3 quadratic control", "A4 upper bound and non-negativity", "A5 factored vs unfactored coercivity constants", "A6 witness values"]
+  },
+  "footings": {
+    "canonical_a0_m_s2": 9.3603e-11,
+    "alt_a0_m_s2": 1.1312e-10,
+    "pooled": false,
+    "printed_in_lane": false
+  },
+  "adopts": false,
+  "changes_gate_word": false,
+  "termination_line": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word."
+}

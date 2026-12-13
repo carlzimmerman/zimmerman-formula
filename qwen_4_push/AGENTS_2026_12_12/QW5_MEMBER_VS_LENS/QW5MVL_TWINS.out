@@ -1,0 +1,88 @@
+==============================================================================================================
+QW5_MEMBER_VS_LENS  twins (must FAIL on content) and controls (must PASS)
+==============================================================================================================
+--------------------------------------------------------------------------------------------------------------
+TWIN T1_drop_lambda.py  (exit 1; expected 1 = caught)
+    T1 drop_Lambda_subtraction : u = 22.4249 (205.231 kpc) ; kappa_member = +4.301700927e-03 ; kappa_bg = -2.321500073e-02
+    T1 measured: kappa_twin = kappa_member + kappa_bg = -1.891329981e-02 ; |kappa_twin - kappa_member| = 2.321500e-02
+    T1 frozen gate |kappa_exc - kappa_member| <= 1e-09 -> FAIL (CAUGHT) (shift/threshold 2.322e+07)
+    T1 relative size: |kappa_bg|/|kappa_member| = 5.3967
+    T1 dropped-Lambda twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+--------------------------------------------------------------------------------------------------------------
+TWIN T2_flip_lambda.py  (exit 1; expected 1 = caught)
+    T2 flip_Lambda_sign : u = 22.4249 ; kappa_member = +4.301700927e-03 ; kappa_bg(Lambda) = -2.321500073e-02
+    T2 measured: kappa_twin = kappa_member + |kappa_bg| = +2.751670166e-02 ; |kappa_twin - kappa_member| = 2.321500e-02
+    T2 frozen gate |kappa_exc - kappa_member| <= 1e-09 -> FAIL (CAUGHT) (shift/threshold 2.322e+07)
+    T2 Lambda-odd diagnostic d psi'/d Lambda = sigma r at r = 300 kpc, in kpc: +Lambda gives +75.000000, -Lambda gives -75.000000 (the sign flips)
+    T2 shift is exactly 2 x |kappa_bg|: 2.321500073e-02 vs 4.643000147e-02 (ratio 0.500000)
+    T2 sign-flipped-Lambda twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+--------------------------------------------------------------------------------------------------------------
+TWIN T3_salpeter_for_chabrier.py  (exit 1; expected 1 = caught)
+    T3 Salpeter_for_Chabrier : member f_DM(<R_E) with the Chabrier stellar mass = 0.010964 ; with the Salpeter stellar mass = 0.006249
+    T3 measured |f_pred(Chabrier M_b) - f_pred(Salpeter M_b)| = 0.004715 (0.47 f_DM points)
+    T3 frozen gate (IMF-diagonal) <= 1e-09 -> FAIL (CAUGHT)
+    T3 the two data facts are different too: Chabrier 0.605 vs Salpeter 0.310 (mixing them changes the gap
+       by 0.4715 points).
+    T3 mixed-IMF twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+--------------------------------------------------------------------------------------------------------------
+TWIN T4_local_3d.py  (exit 1; expected 1 = caught)
+    T4 local_3D_instead_of_projected : u = 0.2180 (1.995 kpc, the SLACS-like u_E) ; Q(<u) = 0.000193 ; m2d(<u) = 0.012618
+    T4 measured: f_2D = m2d/(1+m2d) = 0.012461072 ; f_3D = Q/(1+Q) = 0.000192468 ; |f_3D - f_2D| = 1.226860e-02
+    T4 projection factor f_2D/f_3D = 64.7435 (the column collects dark mass from outside u)
+    T4 frozen gate |f_used - m2d/(1+m2d)| <= 1e-12 -> FAIL (CAUGHT)
+    T4 local-3D twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+--------------------------------------------------------------------------------------------------------------
+TWIN T5_carrier_for_charge.py  (exit 1; expected 1 = caught)
+    T5 c|canonical  u = 0.10 x_ta : Q =    10.992932  C =    10.890991  Q - C = 0.101941  (C/Q = 0.990727)
+    T5 c|canonical  u = 0.12 x_ta : Q =    14.380140  C =    14.312479  Q - C = 0.067661  (C/Q = 0.995295)
+    T5 c|canonical  u = 0.16 x_ta : Q =    22.197661  C =    22.228924  Q - C = -0.031263  (C/Q = 1.001408)
+    T5 c|canonical  u = 0.18 x_ta : Q =    28.381740  C =    28.332663  Q - C = 0.049077  (C/Q = 0.998271)
+    T5 m|canonical  u = 0.10 x_ta : Q =    11.363817  C =    11.257041  Q - C = 0.106776  (C/Q = 0.990604)
+    T5 m|canonical  u = 0.12 x_ta : Q =    14.825000  C =    14.752811  Q - C = 0.072189  (C/Q = 0.995131)
+    T5 m|canonical  u = 0.16 x_ta : Q =    22.626106  C =    22.657176  Q - C = -0.031070  (C/Q = 1.001373)
+    T5 m|canonical  u = 0.18 x_ta : Q =    28.764770  C =    28.717481  Q - C = 0.047289  (C/Q = 0.998356)
+    T5 measured worst |T - (1+Q)| with T = 1+C : 1.133022e-01 over the six cells at 0.10/0.12/0.16/0.18 x_ta (the inner carrier is exact there)
+    T5 frozen gate (the lensing mass is 1+Q, not 1+C) <= 1e-09 -> FAIL (CAUGHT)
+    T5 carrier-instead-of-charge twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+--------------------------------------------------------------------------------------------------------------
+CONTROL C1_construction.py  (exit 0; expected 0 = pass)
+    C1 c|canonical  Q_profile rel 4.1e-14 (1e-12) ; edge identity 7.28e-14 (1e-9) ; c2 0.0e+00 c4 -0.0e+00 -> PASS
+    C1 m|canonical  Q_profile rel 1.9e-14 (1e-12) ; edge identity 3.02e-14 (1e-9) ; c2 0.0e+00 c4 -0.0e+00 -> PASS
+    C1 p|canonical  Q_profile rel 1.2e-14 (1e-12) ; edge identity 0.00e+00 (1e-9) ; c2 0.0e+00 c4 -0.0e+00 -> PASS
+    C1 c|alt        Q_profile rel 2.3e-14 (1e-12) ; edge identity 2.84e-14 (1e-9) ; c2 0.0e+00 c4 -0.0e+00 -> PASS
+    C1 m|alt        Q_profile rel 2.3e-14 (1e-12) ; edge identity 1.24e-13 (1e-9) ; c2 0.0e+00 c4 -0.0e+00 -> PASS
+    C1 p|alt        Q_profile rel 3.2e-14 (1e-12) ; edge identity 8.35e-14 (1e-9) ; c2 0.0e+00 c4 -0.0e+00 -> PASS
+    C1 construction control: PASS (6/6)
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+--------------------------------------------------------------------------------------------------------------
+CONTROL C2_projection.py  (exit 0; expected 0 = pass)
+    C2 canonical  SRH1R 4G DeltaSigma 4.910704e-11 1.234455e-11 3.923136e-12
+                lane  4G DeltaSigma 4.910704e-11 1.234455e-11 3.923136e-12 ; rel dev -1.88e-10 -2.28e-10 -2.40e-10 -> PASS
+    C2 alt        SRH1R 4G DeltaSigma 5.278602e-11 1.347700e-11 4.308900e-12
+                lane  4G DeltaSigma 5.278602e-11 1.347700e-11 4.308900e-12 ; rel dev -1.93e-10 -2.30e-10 -2.40e-10 -> PASS
+    C2 projection control: PASS (2/2)
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+--------------------------------------------------------------------------------------------------------------
+CONTROL C3_lambda_background.py  (exit 0; expected 0 = pass)
+    C3 canonical  kappa_bg = -2.321500073385e-02 (frozen -2.321500073400e-02, rel 6.67e-12) ; mass/potential = -6.000000000 -> PASS
+    C3 alt        kappa_bg = -3.390532863393e-02 (frozen -3.390532863400e-02, rel 2.21e-12) ; mass/potential = -6.000000000 -> PASS
+    C3 uniform column rho_Lambda L = 0.6140056 kg/m^2 ; DeltaSigma with and without the column: 2.539460660667e-02 vs 2.539460660667e-02
+       |DeltaSigma_column - DeltaSigma|/|DeltaSigma| = 2.73e-16 (1e-12) -> PASS
+    C3 Lambda-background control: PASS (3/3)
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+--------------------------------------------------------------------------------------------------------------
+CONTROL C4_data_read.py  (exit 0; expected 0 = pass)
+    C4 sha256 MATCHES ; N = 70
+    C4 M_E geometry: median +0.0007 dex, scatter 0.0032 dex
+    C4 f_DM,obs medians: Chabrier 0.6050 (frozen 0.605) ; Salpeter 0.3100 (frozen 0.310)
+    C4 data-read control: PASS
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+==============================================================================================================
+TALLY  twins caught 5/5 ; controls pass 4/4 ; run 5.3 s -> OK
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+written QW5MVL_TWINS.out and QW5MVL_twins.json

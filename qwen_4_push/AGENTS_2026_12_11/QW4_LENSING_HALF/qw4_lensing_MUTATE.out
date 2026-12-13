@@ -1,0 +1,115 @@
+QW4_LENSING_HALF -- MUTATE twins and controls (frozen K5-K8).
+
+Each twin alters one ingredient of the frozen lensing map and is run through the SAME criteria as
+the main run.  A twin must FAIL on content (no crash, a measured number against the frozen
+threshold); the matched controls must PASS.  A twin that passes is a criteria error -> DEPARTURES.md.
+
+  M1a  global Lambda -> -Lambda (both sides): CONTROL.  Every Lambda-odd piece flips; the contrast
+       (kappa_exc, DeltaSigma_exc) is invariant.
+  M1b  MISMATCHED Lambda (lens +Lambda, background -Lambda): TWIN.  Predicted kappa_exc = -Lambda L/3.
+  M2   the background term dropped (psi_exc = psi_lens - 0): TWIN.  Breaks the Lambda-only control.
+  M3a  "Lambda r/4 is a lens acceleration": M_spur = Lambda R^3/(4G).  TWIN.
+  M3b  "the kappa_Lambda offset is a lens surface density": uniform Sigma; ESD = 0.  TWIN.
+  M3c  "Phi' alone is the lensing gradient" (slip dropped): kappa shift +Lambda L/2.  TWIN.
+  M4   unfitted c (c_lens != c_bg) vs matched c (CONTROL): a point lensing mass (c_l-c_b)/(2G).
+
+Run: /usr/bin/python3 qw4_lensing_MUTATE.py > qw4_lensing_MUTATE.out
+
+============================================================================================================
+[setup] H1-H9; same constants, geometry and profiles as the main run
+  canonical Lambda_nd=5.452135e-53 m^-2  rho_Lambda=5.842678e-27 kg/m^3  D_eff=0.7878 Gpc  L=3.4057 Gpc
+  alt       Lambda_nd=7.962801e-53 m^-2  rho_Lambda=8.533185e-27 kg/m^3  D_eff=0.7878 Gpc  L=3.4057 Gpc
+
+============================================================================================================
+[M1a] CONTROL: global Lambda -> -Lambda on BOTH sides (frozen 'stated way': every Lambda-odd
+      piece flips sign; the contrast does not)
+============================================================================================================
+  canonical kappa_bg(+L)=-2.321500e-02  kappa_bg(-L)=2.321500e-02  ratio=-1.000000
+            kappa_exc(+L)=1.388e-17  kappa_exc(-L)=-1.388e-17  rel. difference vs |kappa_bg| = 1.20e-15
+            ESD contrast(+L)=6.518e-04  ESD contrast(-L)=6.518e-04  rel. invariance = 0.00e+00
+            Lambda-odd slope dpsi'/dLambda = 0.250000 r (at +Lambda) and -0.250000 r (at -Lambda)
+  M1a_global_flip_canonical                      PASS   {'rel_kappa': '1.1956e-15', 'rel_esd': '0.0000e+00', 'odd_at_plus': '2.5000e-01', 'odd_at_minus': '-2.5000e-01', 'passed': True}
+  alt       kappa_bg(+L)=-3.390533e-02  kappa_bg(-L)=3.390533e-02  ratio=-1.000000
+            kappa_exc(+L)=-6.939e-18  kappa_exc(-L)=6.939e-18  rel. difference vs |kappa_bg| = 4.09e-16
+            ESD contrast(+L)=6.518e-04  ESD contrast(-L)=6.518e-04  rel. invariance = 0.00e+00
+            Lambda-odd slope dpsi'/dLambda = 0.250000 r (at +Lambda) and -0.250000 r (at -Lambda)
+  M1a_global_flip_alt                            PASS   {'rel_kappa': '4.0931e-16', 'rel_esd': '0.0000e+00', 'odd_at_plus': '2.5000e-01', 'odd_at_minus': '-2.5000e-01', 'passed': True}
+
+============================================================================================================
+[M1b] TWIN: mismatched Lambda (lens at +Lambda, background at -Lambda).  Predicted
+      kappa_exc = -Lambda L/3 ; the frozen K3 threshold |kappa_exc| <= 1e-12 |kappa_bg| must FAIL.
+============================================================================================================
+  canonical kappa_exc = -4.6430001468e-02 ; predicted -Lambda_nd D_eff L/3 = -4.6430001468e-02 ; ratio = 1.000000000000
+            threshold = 2.322e-14 ; FAILS = True ; caught (and equals the prediction) = True
+  M1b_mismatched_flip_canonical                  CAUGHT    {'measured': '-4.6430e-02', 'predicted': '-4.6430e-02', 'threshold': '2.3215e-14', 'agreement': '2.1871e-14', 'caught': True}
+  alt       kappa_exc = -6.7810657268e-02 ; predicted -Lambda_nd D_eff L/3 = -6.7810657268e-02 ; ratio = 1.000000000000
+            threshold = 3.391e-14 ; FAILS = True ; caught (and equals the prediction) = True
+  M1b_mismatched_flip_alt                        CAUGHT    {'measured': '-6.7811e-02', 'predicted': '-6.7811e-02', 'threshold': '3.3905e-14', 'agreement': '2.1094e-14', 'caught': True}
+
+============================================================================================================
+[M2] TWIN: background term dropped (psi_exc = psi_lens - 0).  The Lambda-only control must break:
+     measured kappa_exc = kappa_bg = -Lambda L/6 != 0, threshold |kappa_exc| <= 1e-12|kappa_bg|.
+============================================================================================================
+  canonical kappa_exc = -2.3215000734e-02 ; kappa_bg = -2.3215000734e-02 ; threshold = 2.322e-14 ; measured/threshold = 1.000e+12
+            the ESD route is BLIND here: a uniform Sigma has DeltaSigma = 0 identically (K3);
+            the kappa route is the one that breaks.  This is a finding, not a twin success.
+  M2_background_dropped_canonical                CAUGHT    {'measured': '-2.3215e-02', 'threshold': '2.3215e-14', 'measured_over_threshold': '1.0000e+12', 'caught': True}
+  alt       kappa_exc = -3.3905328634e-02 ; kappa_bg = -3.3905328634e-02 ; threshold = 3.391e-14 ; measured/threshold = 1.000e+12
+            the ESD route is BLIND here: a uniform Sigma has DeltaSigma = 0 identically (K3);
+            the kappa route is the one that breaks.  This is a finding, not a twin success.
+  M2_background_dropped_alt                      CAUGHT    {'measured': '-3.3905e-02', 'threshold': '3.3905e-14', 'measured_over_threshold': '1.0000e+12', 'caught': True}
+
+============================================================================================================
+[M3a] TWIN (planted misreading): 'Lambda r/4 is a lens acceleration', M_spur(R) = Lambda R^3/(4G).
+      Criteria: (i) M_spur(M_b=0) = 0 ; (ii) M proportional to M_b (dM/dM_b != 0).  Both must FAIL.
+============================================================================================================
+  canonical M_spur(100 kpc) = 5.392907e+38 kg = 2.7114e+08 Msun (no lens!) ; M_spur(1 Mpc) = 2.7114e+11 Msun
+            criterion (i): |M_spur(M_b=0)| <= 0 -> measured 5.3929e+38 kg ; criterion (ii): dM/dM_b != 0 -> measured 0
+  M3a_term_as_acceleration_canonical             CAUGHT    {'M_spur_100kpc_kg': '5.3929e+38', 'M_spur_100kpc_Msun': '2.7114e+08', 'M_spur_1Mpc_Msun': '2.7114e+11', 'dM_dMb': '0.0000e+00', 'threshold_i': '0.0000e+00', 'threshold_ii': '0.0000e+00', 'caught': True}
+  alt       M_spur(100 kpc) = 7.876298e+38 kg = 3.9599e+08 Msun (no lens!) ; M_spur(1 Mpc) = 3.9599e+11 Msun
+            criterion (i): |M_spur(M_b=0)| <= 0 -> measured 7.8763e+38 kg ; criterion (ii): dM/dM_b != 0 -> measured 0
+  M3a_term_as_acceleration_alt                   CAUGHT    {'M_spur_100kpc_kg': '7.8763e+38', 'M_spur_100kpc_Msun': '3.9599e+08', 'M_spur_1Mpc_Msun': '3.9599e+11', 'dM_dMb': '0.0000e+00', 'threshold_i': '0.0000e+00', 'threshold_ii': '0.0000e+00', 'caught': True}
+
+============================================================================================================
+[M3b] TWIN: 'the kappa_Lambda offset is a lens surface density', Sigma_spur = -Lambda L/(24 pi G),
+      uniform.  Criterion: a lens mass must produce a nonzero ESD.  Must FAIL.
+============================================================================================================
+  canonical Sigma_spur = -1.138622e-18 kg/m^2 (uniform) ; its DeltaSigma = 0.0 ; ratio = 0.0
+            a claimed lens mass with zero shear is not a lens mass: criterion |DeltaSigma/Sigma| > 1e-12 FAILS
+  M3b_kappa_offset_as_sigma_canonical            CAUGHT    {'Sigma_spur': '-1.1386e-18', 'DeltaSigma_spur': '0.0000e+00', 'ratio': '0.0000e+00', 'threshold': '1.0000e-12', 'caught': True}
+  alt       Sigma_spur = -1.662949e-18 kg/m^2 (uniform) ; its DeltaSigma = 0.0 ; ratio = 0.0
+            a claimed lens mass with zero shear is not a lens mass: criterion |DeltaSigma/Sigma| > 1e-12 FAILS
+  M3b_kappa_offset_as_sigma_alt                  CAUGHT    {'Sigma_spur': '-1.6629e-18', 'DeltaSigma_spur': '0.0000e+00', 'ratio': '0.0000e+00', 'threshold': '1.0000e-12', 'caught': True}
+
+============================================================================================================
+[M3c] TWIN: 'Phi' alone is the lensing gradient' (slip dropped: psi = Phi instead of Phi + Lambda r^2/8).
+      The kappa shift is +Lambda_nd L/2 (predicted); criterion |shift| <= 1e-12|kappa_bg| must FAIL.
+============================================================================================================
+  canonical kappa(psi=Phi) - kappa(half-sum) = -6.9645002202e-02 ; predicted -Lambda_nd D L/2 = -6.9645002202e-02 ; ratio = 1.000000000000
+            threshold = 2.322e-14 -> FAILS = True ; the ESD route is blind (uniform shift), the kappa route is not
+  M3c_phi_alone_canonical                        CAUGHT    {'shift': '-6.9645e-02', 'predicted': '-6.9645e-02', 'threshold': '2.3215e-14', 'caught': True}
+  alt       kappa(psi=Phi) - kappa(half-sum) = -1.0171598590e-01 ; predicted -Lambda_nd D L/2 = -1.0171598590e-01 ; ratio = 1.000000000000
+            threshold = 3.391e-14 -> FAILS = True ; the ESD route is blind (uniform shift), the kappa route is not
+  M3c_phi_alone_alt                              CAUGHT    {'shift': '-1.0172e-01', 'predicted': '-1.0172e-01', 'threshold': '3.3905e-14', 'caught': True}
+
+============================================================================================================
+[M4] c slip: Psi - Phi = Lambda r^2/4 - c/r  =>  psi = Phi + Lambda r^2/8 - c/(2r), a pure 1/r term,
+     i.e. by linearity a POINT lensing mass c/(2G) (SLP1 fixes c = 0, first order, scoped).
+     TWIN: c_lens != c_bg.  Criterion: the inferred lensing mass independent of c  -> must FAIL.
+     CONTROL: c_lens = c_bg = 1 m  -> must PASS.
+============================================================================================================
+  canonical c_lens=1.0 m, c_bg=0.0 m, M_b=0 : inferred lensing mass = 7.491759e+09 kg ; predicted (c_l-c_b)/(2G) = 7.491759e+09 kg
+            as a fraction of a 1e11 Msun lens: 3.767e-32 (structurally undetermined, numerically tiny)
+  M4_unfitted_c_canonical                        CAUGHT    {'measured': '7.4918e+09', 'predicted': '7.4918e+09', 'threshold': '0.0000e+00', 'fraction_of_1e11Msun': '3.7666e-32', 'caught': True}
+  M4_matched_c_canonical                         PASS   {'measured': '0.0000e+00', 'threshold': '1.0000e-12', 'note': 'matched c cancels exactly in the contrast (c_l - c_b = 0)', 'passed': True}
+  alt       c_lens=1.0 m, c_bg=0.0 m, M_b=0 : inferred lensing mass = 7.491759e+09 kg ; predicted (c_l-c_b)/(2G) = 7.491759e+09 kg
+            as a fraction of a 1e11 Msun lens: 3.767e-32 (structurally undetermined, numerically tiny)
+  M4_unfitted_c_alt                              CAUGHT    {'measured': '7.4918e+09', 'predicted': '7.4918e+09', 'threshold': '0.0000e+00', 'fraction_of_1e11Msun': '3.7666e-32', 'caught': True}
+  M4_matched_c_alt                               PASS   {'measured': '0.0000e+00', 'threshold': '1.0000e-12', 'note': 'matched c cancels exactly in the contrast (c_l - c_b = 0)', 'passed': True}
+
+============================================================================================================
+SUMMARY
+  twins: 12, caught: 12 ; controls: 4, passed 4
+wrote qw4_lensing_MUTATE.json
+
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

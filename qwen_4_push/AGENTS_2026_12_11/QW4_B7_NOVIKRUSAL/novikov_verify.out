@@ -1,0 +1,128 @@
+
+====================================================================================================
+PART 1 — Kruskal-Szekeres coordinates derived from ds^2 = -f dt^2 + dr^2/f + r^2 dOmega^2, f = 1 - 2M/r
+====================================================================================================
+record's static spherical form (BHS1 A5 at Lambda = 0): f = 1 - 2M/r;  w = 2M/r;  v = s sqrt(w).
+clock of the record: T = t + s g(r) with g' = v/f (A10 gPG_hasDeriv) — the PG clock.
+
+step 1: tortoise r_* = r + 2M log(r/2M - 1);  dr_*/dr = r/(-2*M + r)  (= 1/f: True)
+step 2: u = t - r_*, v = t + r_*:  -f du dv = -f dt^2 + dr^2/f exactly:
+        dt^2 coefficient residual 0 ; dr^2 coefficient residual 0 ; cross residual 0
+step 3: U = -exp(-u/(4M)), V = exp(v/(4M)), kappa = 1/(4M) = f'(2M)/2:
+        U V + phi(r) residual 0   (so U V = -phi(r))
+        log(V/(-U)) - t/(2M) residual 0
+        phi(2M) = 0 ; phi'(r) = r*exp(r/(2*M))/(4*M**2) ; phi'(2M) = E/(2*M)
+step 4: metric identity -f dt^2 + dr^2/f = -Omega dU dV with Omega = 32M^3/r exp(-r/(2M)):
+        dt^2 residual 0 ; dr^2 residual 0 ; dtdr residual 0
+        rational form (U V = -phi): residual 0
+        Omega*phi - 16M^2(r-2M)/r residual 0
+        sample radii r = 3M, 4M, 6M: {'3': '0', '4': '0', '6': '0'}
+
+step 5: Omega(2M) = 16*M**2*exp(-1) = 16 M^2/e ;  Omega(2M)/M^2 = 16*exp(-1)
+        Jacobian det d(U,V)/d(t,r) = r*exp(r/(2*M))/(16*M**3)
+        det - r exp(r/2M)/(16 M^3) residual 0
+        det at r = 2M = E/(8*M**2) = e/(8 M^2)
+
+step 6: r(w) from w = -phi(r), series at w = 0 (the bifurcation sphere):
+        r(w) = M*(-16807*w**7 - 7776*E*w**6 - 3750*w**5*exp(2) - 1920*w**4*exp(3) - 1080*w**3*exp(4) - 720*w**2*exp(5) - 720*w*exp(6) + 720*exp(7))*exp(-7)/360 + O(w^8)
+        coefficients a_1..a_7: ['-2*M*exp(-1)', '-2*M*exp(-2)', '-3*M*exp(-3)', '-16*M*exp(-4)/3', '-125*M*exp(-5)/12', '-108*M*exp(-6)/5', '-16807*M*exp(-7)/360']
+        a_1 = dr/dw at the sphere = -2*M*exp(-1) ; equals -2M/e: True
+        a_1 = -1/phi'(2M) = -2*M*exp(-1)   (phi'(2M) = e/(2M))
+        dr = dw/phi'(r); at B: dw = V dU + U dV = 0, so dr|_B = 0 (coefficient 1/phi'(2M) = 2/e/M)
+
+====================================================================================================
+PART 2 — the static Killing field xi of the extended manifold, and xi(T) at the bifurcation sphere
+====================================================================================================
+xi = (V d_V - U d_U)/(4M);  L_xi g_UV = 0   (xi is Killing for every conformal factor Omega(w))
+xi(w) = 0 since xi(U V) = (V*U - U*V)/(4M) = 0  -> xi(Omega(w)) = 0
+g(xi,xi) = -Omega xi^U xi^V = (2*M - r)/r   (with U V = -phi; equals -f: True)
+        so xi is timelike where f > 0, null on f = 0, and xi = 0 at U = V = 0.
+
+xi(T) = (V d_V T - U d_U T)/(4M) for an ARBITRARY clock T;  xi(T)|_(0,0) = 0
+        the coefficient of every derivative vanishes: no clock has xi(T) = 1 at the bifurcation sphere.
+invariant clock T = F(U V):  d_U T|_(0,0) = 0 ;  d_V T|_(0,0) = 0
+
+Kruskal clock T_K = (U+V)/2:  d_U T_K = 1/2 ; d_V T_K = 1/2 ; Q(T_K)^2 = -g^ab d_aT_K d_bT_K = 1/Omega
+        -g^ab d_a T_K d_b T_K = 1/Omega(U_*V_)   (= 1/Omega)
+        at the bifurcation sphere Q(T_K)^2 = 1/Omega(2M) = e/(16 M^2) ; M = 1: 0.16989261427869032
+        Q(T_K) at B = sqrt(e)/(4M): M = 1 -> 0.41218031767503205  (not 1)
+        xi(T_K) = (V - U)/(8M): not constant, and 0 at U = V = 0.
+
+Eg clock term -mu^2 (Q-1)/(2 K Q): at Q = 1 it is 0; its numerator mu^2 (Q-1) != 0 for Q != 1, mu != 0.
+
+====================================================================================================
+PART 3 — Novikov coordinates from Sigma_0 = {t = 0}: geodesics at rest on the slice, tau = proper time
+====================================================================================================
+ansatz (cycloid): r = (R/2)(1+cos eta),  tau = sqrt(R^3/(8M)) (eta + sin eta);  r(eta=0) = R, tau(eta=0) = 0
+geodesic equation  (dr/dtau)^2 - 2M(1/r - 1/R)  residual 0
+        = 2M(1-cos eta)/(R(1+cos eta)): 0
+
+d r/dR at fixed tau = (3*eta*sin(eta) + sin(eta)**2 + 4*cos(eta) + 4)/(4*(cos(eta) + 1))
+Novikov metric ansatz: ds^2 = -dtau^2 + (d r/dR)^2/(1-2M/R) dR^2 + r^2 dOmega^2
+        g_tautau residual (from geodesic normalisation) 0
+        g_tauR  residual (orthogonality)                  0
+        g_RR - (d r/dR)^2/f(R) residual                   0
+        (g_tautau = -1 and g_tauR = 0 are the two conditions that fix the chart; g_RR then follows from
+         them: g_RR = (d r/dR)^2/F with F = 1-2M/R, so the metric has no free function.)
+
+control (NOT required to vanish; the angular part contributes in 2-D): Ric of the 2-D part = [2*M*(2*M - r)/r**4, 0, 0, 2*M/(r**2*(-2*M + r))]
+Ricci of the full static spherical form (4-D): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+====================================================================================================
+PART 4 — the Novikov clock tau: Q = 1, A = 0, regular at the bifurcation sphere, not stationary
+====================================================================================================
+Q(tau):  g^{tau tau} = -1 because g_tautau = -1 and g_tauR = 0  ->  -g^ab d_a tau d_b tau = 1  ->  Q = 1.
+A(tau) = 0: with g_tautau = -1 a constant and g_tauR = 0, the congruence u = d/dtau has
+            Gamma^tau_{tau tau} = (1/2) g^{tau tau} (2 d_tau g_tautau - d_tau g_tautau) = 0,
+            so u^a nabla_a u_m = 0: the observers are in free fall.
+            Gamma^tau_{tau tau} = 0
+
+non-stationarity: g_RR = (d r/dR)^2/(1-2M/R) with r = r(tau,R), so g_RR depends on tau.
+        d g_RR/d tau at (M, R, eta) = (1, 4, pi/2):  exact sqrt(2)*(8 + 3*pi)*(3*pi + 10)/64
+        decimal 7.47925498818593 ; threshold |value| > 1e-6: True
+        g_RR at the same point: (3*pi + 10)**2/32 = 11.7913124632872
+        linearisation of tau at B: tau = -sqrt(2/Omega(2M)) (U+V)/2 + O(3); M = 1 coefficient -0.582910995399281
+
+====================================================================================================
+PART 5 — Lambda > 0: the same construction at each horizon, conformal factor regular (sample check)
+====================================================================================================
+f_Lambda = 1 - 2M/r - Lambda r^2/3.  Sample M = 1, Lambda = 1/100: roots of f_Lambda:
+        (numerically, 40 digits; only the positive real roots are kept): [2.0277939461513022777, 16.217354832407434455]
+        r_h = 2.02779394615 ; kappa_h = |f'(r_h)|/2 = 0.236434406696
+        r_h = 16.2173548324 ; kappa_h = |f'(r_h)|/2 = 0.0502556056289
+        near r_h: f ~ -2 kappa (r - r_h) and e^{-2 kappa r_*} ~ e^{-2 kappa r} e^{-2 kappa C} |r-r_h|
+        so Omega_gen = f e^{-2kappa r_*}/kappa^2 -> 2 e^{-2 kappa r_h} e^{-2 kappa C}/kappa: finite and non-zero,
+        the same structure as Lambda = 0 (where kappa = 1/(4M), C = 0 and Omega(2M) = 16 M^2/e).
+        What changes: TWO positive roots (BH r_+ and cosmological r_c), a Kruskal chart per horizon,
+        a ladder of regions (not the four-region diamond), and the PG chart's single static patch is
+        r_+ < r < r_c. Not attempted in Lean: OPEN.
+
+====================================================================================================
+PART 6 — every exact residual, for the record
+====================================================================================================
+  tortoise_deriv_is_inv_f                  True                                     ZERO
+  null_residuals                           ['0', '0', '0']                          ZERO
+  UV_residual                              0                                        ZERO
+  ratio_residual                           0                                        ZERO
+  metric_identity_residuals                ['0', '0', '0']                          ZERO
+  metric_identity_rational_residual        0                                        ZERO
+  Omega_phi_residual                       0                                        ZERO
+  jacobian_residual                        0                                        ZERO
+  xi_norm_residual                         0                                        ZERO
+  Lxi_g_residual                           0                                        ZERO
+  cycloid_geodesic_residual                0                                        ZERO
+  novikov_gtautau_residual                 0                                        ZERO
+  novikov_gtauR_residual                   0                                        ZERO
+  novikov_gRR_residual                     0                                        ZERO
+  Ric_4d                                   ['0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', ZERO
+  xiT_at_B                                 0                                        ZERO
+  invariant_clock_grad                     ['0', '0']                               ZERO
+
+thresholds: every residual above is exact arithmetic (sympy) and must be exactly ZERO;
+the sample d g_RR/d tau is 7.47925498819 (threshold |value| > 1e-6);
+Omega(2M)/M^2 = 16*exp(-1) (bracket 16/e in (5.8860, 5.8861));
+Jacobian at r = 2M, M = 1: 0.339785228557381 (= e/8); phi'(2M), M=1: 1.35914091422952 (= e/2);
+Q(T_K) at B, M = 1: 0.412180317675032 = sqrt(e)/4 (not 1); 1/Omega(2M), M=1: 0.16989261427869 = e/16.
+
+VERIFY OK (17 residuals, 0 not zero)
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

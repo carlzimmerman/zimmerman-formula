@@ -1,0 +1,13 @@
+# QW5HS. Carl's decision wave, 2026-12-12. Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
+# Each twin must FAIL to compile: non-zero exit and an error inside the twin file (not an import error).
+twin T1_det_no_delta exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_HEALTH_SCREEN/twins/T1_det_no_delta.lean:15:66: error: unsolved goals
+twin T2_health_needs_pos_eps exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_HEALTH_SCREEN/twins/T2_health_needs_pos_eps.lean:24:2: error: linarith failed to find a contradiction
+twin T3_kernel_all_eps exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_HEALTH_SCREEN/twins/T3_kernel_all_eps.lean:17:60: error: unsolved goals
+twin T4_cs2_always_subluminal exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW5_HEALTH_SCREEN/twins/T4_cs2_always_subluminal.lean:18:59: error: linarith failed to find a contradiction
+# twins failing as required: 4/4
+# Each control (the twin with its mutation undone) must COMPILE: exit 0 and no error.
+control C1_det_value exit 0 -> COMPILES AS REQUIRED
+control C2_eps_dichotomy exit 0 -> COMPILES AS REQUIRED
+control C3_kernel_eps_zero exit 0 -> COMPILES AS REQUIRED
+control C4_subluminal_criterion exit 0 -> COMPILES AS REQUIRED
+# controls compiling as required: 4/4

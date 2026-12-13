@@ -1,0 +1,18 @@
+T1  word_changed       rule T1 (a baseline word differs from the record)  must FAIL  G11 word_can -> PASSES
+T2  uncited_item       rule T2 (an item has no committed citation)  must FAIL  I5 cite emptied (a DERIVED-SLICE with no citation)
+T3  tally_mismatch     rule T3 (a combination's tally is not the recount)  must FAIL  combination 000000111 passes + 1
+T4  pooled_footing     rule T4 (a row pools the two footings)  must FAIL  N01 pooled (the two footings collapsed to one number)
+T5  false_admissible   rule T5 (an inadmissible combination is marked admissible)  must FAIL  combination 000001000 marked admissible (violations present)
+T6  rank_mismatch      rule T6 (a stored rank differs from the recomputed rank)  must FAIL  combination 000000011 rank + 5
+T7  max_mismatch       rule T7 (the stored maximum is not the maximum)  must FAIL  claimed max + 1
+T8  ruled_out_door     rule T2 (a live item names a ruled-out door)  must FAIL  I5 names a ruled-out door
+T9  absolute_path      rule hygiene (an absolute path in a committed output)  must FAIL  an absolute path in row G0
+T10  false_honest_sentence rule T7 (the impossible set contains a credited row / a false maximum)  must FAIL  honest sentence claims 17/17 with an empty residual
+C1  identity_copy      legal variation  must PASS  identity
+C2  reverse_key_order  legal variation  must PASS  key order reversed
+C3  extra_top_level_note legal variation  must PASS  extra top-level field
+C4  extra_item_note    legal variation  must PASS  extra item field
+C5  extra_combination_note legal variation  must PASS  extra combination field
+C6  reeserialize_sorted_keys legal variation  must PASS  sort_keys re-serialization
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

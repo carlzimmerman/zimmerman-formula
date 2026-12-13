@@ -1,0 +1,138 @@
+== QW5_G0B_SURFACE: the 2400-shell S-cos device, null control + the multi-stream continuation
+
+arm footing   logM_b  steps     stop            t(z.3)  tf_fold  Rf(z.3)  Df(z.3)  nfold  Rext    Dext
+B   canonical   9.00    149001 None             9.780   0.165    37.66  0.04724   680    20.8 0.04300
+B   canonical  10.45    684891 None             9.780   0.111   114.83  0.08322   484    63.7 0.07602
+B   canonical  11.50   1918701 None             9.780   0.097   257.43  0.12608   615   143.1 0.11615
+B   alt         9.00    150088 None             9.780   0.165    37.66  0.04291   680    20.8 0.03884
+B   alt        10.45    700648 None             9.780   0.111   114.80  0.07552   488    63.6 0.06853
+B   alt        11.50   1978569 None             9.780   0.097   257.33  0.11429   615   142.9 0.10506
+MS  canonical   9.00       468 NONFINITE_OR_RMIN  0.200   0.206     0.00  0.00000     0     1.4 0.00129
+MS  canonical  10.45    445569 None             9.780   0.116    18.62  0.00409     1    63.7 0.00752
+MS  canonical  10.75    421652 None             9.780   0.108     3.14  0.09353     1     0.0 0.00000
+MS  canonical  11.50    362317 None             9.781   0.098    16.97  0.02292     1   143.1 0.01149
+MS  alt         9.00       471 NONFINITE_OR_RMIN  0.200   0.207     0.00  0.00000     0     1.4 0.00114
+MS  alt        10.45    463557 None             9.780   0.116    18.09  0.00379     1    63.6 0.00586
+MS  alt        10.75    439404 None             9.780   0.108    23.43  0.00419     1     0.0 0.00000
+MS  alt        11.50    379250 None             9.780   0.098    12.84  0.03063     1   143.0 0.01039
+
+== P1 / C1: the null arm is the frozen device (all 72 stored columns, every row)
+  canonical logM  9.00: max rel deviation over 72 columns = 0.000e+00  (bit-identical incl. NaN)
+  canonical logM 10.45: max rel deviation over 72 columns = 0.000e+00  (bit-identical incl. NaN)
+  canonical logM 11.50: max rel deviation over 72 columns = 0.000e+00  (bit-identical incl. NaN)
+  alt       logM  9.00: max rel deviation over 72 columns = 0.000e+00  (bit-identical incl. NaN)
+  alt       logM 10.45: max rel deviation over 72 columns = 0.000e+00  (bit-identical incl. NaN)
+  alt       logM 11.50: max rel deviation over 72 columns = 0.000e+00  (bit-identical incl. NaN)
+[P1 null arm reproduces the stored device] measured: max rel deviation = 0.000e+00 (None); all six bit-identical = True
+  threshold: <= 1e-6 over the 72 stored columns of the six S-cos runs
+  PASS
+
+== P1b: the MS arm is QW5_G0B_POST's MS arm (committed control numbers)
+  canonical logM 10.45: D_ext(z=0) = 0.005464641 vs committed 0.005464641; rel 0.00e+00
+  canonical logM 11.50: D_ext(z=0) = 0.008326078 vs committed 0.008326078; rel 0.00e+00
+  canonical logM  9.00: steps 468 / 468; stop NONFINITE_OR_RMIN / NONFINITE_OR_RMIN  PASS
+  alt       logM 10.45: D_ext(z=0) = 0.004953954 vs committed 0.004953954; rel 0.00e+00
+  alt       logM 11.50: D_ext(z=0) = 0.007535460 vs committed 0.007535460; rel 0.00e+00
+  alt       logM  9.00: steps 471 / 471; stop NONFINITE_OR_RMIN / NONFINITE_OR_RMIN  PASS
+[P1b MS arm reproduces QW5_G0B_POST] measured: D_ext rel dev <= 1e-6 and logM 9 steps exact; all = True
+  threshold: <= 1e-6 on 10.45/11.5; exact steps/stop at 9.0
+  PASS
+
+== P2/P3: the fold-tracking surface exists, is non-degenerate, and the runs complete
+  canonical logM 10.45: Jmin(IC)=+8.182e-02; zero bracket t=[0.600929,0.600929] J=[+1.672e-02,-8.515e-04] pair=(0,0); first surface output 6; nfold in [6,489] min 1 max 3 (>1 at 2); bench z 0.300; Rf 18.62 kpc; Qf 2.784e+08; stop None
+  canonical logM 10.75: Jmin(IC)=+8.182e-02; zero bracket t=[0.593215,0.593215] J=[+1.050e-02,-1.003e-02] pair=(0,0); first surface output 6; nfold in [6,489] min 1 max 5 (>1 at 5); bench z 0.300; Rf 3.14 kpc; Qf 5.512e+08; stop None
+  canonical logM 11.50: Jmin(IC)=+8.182e-02; zero bracket t=[0.582454,0.582454] J=[+7.692e-03,-2.136e-02] pair=(0,0); first surface output 5; nfold in [5,489] min 1 max 13 (>1 at 28); bench z 0.300; Rf 16.97 kpc; Qf 3.100e+09; stop None
+  alt       logM 10.45: Jmin(IC)=+8.182e-02; zero bracket t=[0.601016,0.601016] J=[+1.528e-02,-1.076e-03] pair=(0,0); first surface output 6; nfold in [6,489] min 1 max 3 (>1 at 4); bench z 0.300; Rf 18.09 kpc; Qf 2.784e+08; stop None
+  alt       logM 10.75: Jmin(IC)=+8.182e-02; zero bracket t=[0.593307,0.593307] J=[+1.025e-02,-8.682e-03] pair=(0,0); first surface output 6; nfold in [6,489] min 1 max 3 (>1 at 20); bench z 0.300; Rf 23.43 kpc; Qf 5.555e+08; stop None
+  alt       logM 11.50: Jmin(IC)=+8.182e-02; zero bracket t=[0.582530,0.582530] J=[+9.641e-03,-1.765e-02] pair=(0,0); first surface output 5; nfold in [5,489] min 1 max 12 (>1 at 29); bench z 0.300; Rf 12.84 kpc; Qf 3.100e+09; stop None
+[P2 the fold-tracking surface exists and is non-degenerate] measured: 6/6 graded runs pass the bracket + every-output + benchmark gates
+  threshold: all six graded cells (10.45/10.75/11.5 x two footings)
+  PASS
+[P3 the benchmark runs complete] measured: runs reaching z <= 0.05 with no stop: 6/6
+  threshold: both footings at logM 10.75 complete to z <= 0.05 with z(bench) within 0.06 of 0.3
+  PASS
+
+== P4/P5: the signed delivery at the derived surface — DIRECT log10 M_b = 10.75, z = 0.3
+  canonical: t 9.780 Gyr, z 0.300; R_fold 3.14 kpc (innermost fold 3.14); nfold 1
+             Q 5.5125e+08 Msun; C_law 5.8937e+09 (C/M_b 0.1048); D_3 = 0.09353
+             frozen 0.08570; charitable required -50.61897; D_max inside R_ta 0.09353 at 3.1 kpc; R_eq nan
+  alt      : t 9.780 Gyr, z 0.300; R_fold 23.43 kpc (innermost fold 23.43); nfold 1
+             Q 5.5555e+08 Msun; C_law 1.3250e+11 (C/M_b 2.3563); D_3 = 0.00419
+             frozen 0.07770; charitable required -1.29600; D_max inside R_ta 0.01908 at 296.5 kpc; R_eq nan
+[P4 frozen target] measured: D_3 = 0.09353 canonical / 0.00419 alt against 1
+  threshold: D_3 >= 1 on each footing separately
+  FAIL
+[P5 charitable target] measured: canonical 0.09353 vs -50.61897; alt 0.00419 vs -1.29600
+  threshold: D_3 >= 1 - X/(C_law/M_b) on each footing (value below zero = trivial pass; printed, not evidence)
+  PASS
+
+== P6/P9: donor debit and energy book at the benchmark (accounting only)
+  canonical: gain = debit = 5.5125e+08 Msun; Q_req = -2.9833e+11 (negative = the fold surface lies where C_law < X M_b); P_patch = 3.3459e+12; residual 0.0e+00 -> PASS
+             Phi_3/c2 = 3.104e-07; Q_req/M_pass = -0.0892 -> PASS (bookkeeping only; no energy integral in the device)
+  alt      : gain = debit = 5.5555e+08 Msun; Q_req = -1.7172e+11 (negative = the fold surface lies where C_law < X M_b); P_patch = 3.3459e+12; residual 0.0e+00 -> PASS
+             Phi_3/c2 = 3.397e-07; Q_req/M_pass = -0.0513 -> PASS (bookkeeping only; no energy integral in the device)
+[P6 donor debit] measured: residual 0.0e+00; Q_req <= P_patch both footings
+  threshold: residual <= 1e-12 and Q_req <= P_patch
+  PASS
+[P9 energy book] measured: Q_req/M_pass = [-0.0892, -0.0513]
+  threshold: Q_req <= M_pass and rest-mass residual <= 1e-12
+  PASS
+
+== P7: conservation — label charge, exact count ledger, enclosed <= total
+  canonical logM 10.45: label |sum dM - q_tot|/q_tot 1.64e-16; ledger over segment [0.12, 9.78] Gyr: dQ 2.7302e+08 vs q_in-q_out 2.7302e+08; crossings out/in 747/490; residual 5.02e-15; max Q/q_tot 0.0000 -> PASS
+  canonical logM 10.75: label |sum dM - q_tot|/q_tot 1.65e-16; ledger over segment [0.12, 9.78] Gyr: dQ 5.2779e+08 vs q_in-q_out 5.2779e+08; crossings out/in 1327/1014; residual 8.81e-15; max Q/q_tot 0.0000 -> PASS
+  canonical logM 11.50: label |sum dM - q_tot|/q_tot 0.00e+00; ledger over segment [0.10, 9.78] Gyr: dQ 3.0998e+09 vs q_in-q_out 3.0998e+09; crossings out/in 3122/3122; residual 3.69e-15; max Q/q_tot 0.0000 -> PASS
+  alt       logM 10.45: label |sum dM - q_tot|/q_tot 0.00e+00; ledger over segment [0.12, 9.78] Gyr: dQ 2.7843e+08 vs q_in-q_out 2.7843e+08; crossings out/in 846/846; residual 2.14e-15; max Q/q_tot 0.0000 -> PASS
+  alt       logM 10.75: label |sum dM - q_tot|/q_tot 0.00e+00; ledger over segment [0.12, 9.78] Gyr: dQ 5.5553e+08 vs q_in-q_out 5.5553e+08; crossings out/in 702/702; residual 8.15e-15; max Q/q_tot 0.0002 -> PASS
+  alt       logM 11.50: label |sum dM - q_tot|/q_tot 0.00e+00; ledger over segment [0.10, 9.78] Gyr: dQ 3.0903e+09 vs q_in-q_out 3.0903e+09; crossings out/in 2804/2708; residual 1.36e-14; max Q/q_tot 0.0001 -> PASS
+[P7 conservation] measured: label rel <= 1.6e-16; ledger residual <= 1.4e-14; max Q/q_tot 0.0002
+  threshold: label <= 1e-12, count-ledger residual <= 1e-12, Q <= q_total
+  PASS
+
+== P8: the derived surface against the record's R_3 (10.45 / 11.5, both footings, z = 0.3)
+  canonical logM 10.45: t 9.78 z 0.30; R_fold 18.62 vs R_3 63.7 kpc (ratio 0.292); D(R_fold) 0.00409 vs D(R_3) 0.00752 (delta -0.00343); frozen 0.08570
+  canonical logM 11.50: t 9.78 z 0.30; R_fold 16.97 vs R_3 143.1 kpc (ratio 0.119); D(R_fold) 0.02292 vs D(R_3) 0.01149 (delta +0.01143); frozen 0.08570
+  alt       logM 10.45: t 9.78 z 0.30; R_fold 18.09 vs R_3 63.6 kpc (ratio 0.284); D(R_fold) 0.00379 vs D(R_3) 0.00586 (delta -0.00207); frozen 0.07770
+  alt       logM 11.50: t 9.78 z 0.30; R_fold 12.84 vs R_3 143.0 kpc (ratio 0.090); D(R_fold) 0.03063 vs D(R_3) 0.01039 (delta +0.02024); frozen 0.07770
+
+== P10: the transport identity at the derived surface (own word; the count ledger is P7)
+  canonical logM 10.45: segment 0.12-9.78 Gyr; dQ 2.730e+08; I_corr/DeltaQ 4788.6157; slipped -4729.3247; w0.10 1921.292; w0.20 817.957
+  canonical logM 10.75: segment 0.12-9.78 Gyr; dQ 5.278e+08; I_corr/DeltaQ -14314.7616; slipped 14365.4059; w0.10 -6850.511; w0.20 -3114.620
+  canonical logM 11.50: segment 0.10-9.78 Gyr; dQ 3.100e+09; I_corr/DeltaQ -2659.2545; slipped 2687.9354; w0.10 -1421.915; w0.20 -691.516
+  alt       logM 10.45: segment 0.12-9.78 Gyr; dQ 2.784e+08; I_corr/DeltaQ 5775.9442; slipped -5717.5075; w0.10 2348.372; w0.20 1013.243
+  alt       logM 10.75: segment 0.12-9.78 Gyr; dQ 5.555e+08; I_corr/DeltaQ -3511.1694; slipped 3567.6187; w0.10 -1855.506; w0.20 -841.641
+  alt       logM 11.50: segment 0.10-9.78 Gyr; dQ 3.090e+09; I_corr/DeltaQ -21768.6659; slipped 21788.0345; w0.10 -10402.998; w0.20 -4805.640
+[P10 transport identity at the derived surface] measured: corrected [4788.6157, -14314.7616, -2659.2545, 5775.9442, -3511.1694, -21768.6659]; slipped [-4729.3247, 14365.4059, 2687.9354, -5717.5075, 3567.6187, 21788.0345]
+  threshold: corrected in [0.75,1.25] and slipped <= 0.65 (own word; P7 carries conservation)
+  FAIL
+
+== diagnostic (not a frozen check): the derived surface is a single oscillating caustic shell
+  canonical: 152 outputs over z 0.549-0.202; R_fold 0.88-25.76 kpc (median 14.22); D 0.00446-1.03431 (median 0.00809); D>=1 at 1 outputs [0.3916127363986259]
+             D at the frozen benchmark z=0.3: 0.09353 (the surface lands on one orbital phase; the range above is the phase scatter)
+  alt      : 152 outputs over z 0.549-0.202; R_fold 0.85-256.96 kpc (median 15.15); D 0.00402-0.90857 (median 0.00789); D>=1 at 0 outputs []
+             D at the frozen benchmark z=0.3: 0.00419 (the surface lands on one orbital phase; the range above is the phase scatter)
+
+== what the surface change buys (same run, same formula, two surfaces)
+  canonical benchmark 10.75: D_fold 0.09353 / frozen 0.08570 = 1.091x; D_fold / D(R_3) at 10.45/11.5 in P8
+  alt       benchmark 10.75: D_fold 0.00419 / frozen 0.07770 = 0.054x; D_fold / D(R_3) at 10.45/11.5 in P8
+  canonical logM 10.45: D_fold 0.00409 / D(R_3) 0.00752 = 0.544x; D_fold / frozen 0.08570 = 0.048x; R_fold/R_3 = 0.292
+  canonical logM 11.50: D_fold 0.02292 / D(R_3) 0.01149 = 1.995x; D_fold / frozen 0.08570 = 0.267x; R_fold/R_3 = 0.119
+  alt       logM 10.45: D_fold 0.00379 / D(R_3) 0.00586 = 0.647x; D_fold / frozen 0.07770 = 0.049x; R_fold/R_3 = 0.284
+  alt       logM 11.50: D_fold 0.03063 / D(R_3) 0.01039 = 2.948x; D_fold / frozen 0.07770 = 0.394x; R_fold/R_3 = 0.090
+
+== sensitivities: innermost fold (S-a), record R_3 (S-c), fixed reads (S-d), R_eq (S-e)
+  canonical: R_fold 3.14 kpc (innermost fold 3.14); D(R_fold) 0.09353; D(R_3) 0.00000 at 0.0 kpc; D_max inside R_ta 0.09353 at 3.1 kpc
+             fixed reads 10/30/100/300 kpc: 0.01403 / 0.00699 / 0.00973 / 0.02075; R_eq (D=1) nan
+  alt      : R_fold 23.43 kpc (innermost fold 23.43); D(R_fold) 0.00419; D(R_3) 0.00000 at 0.0 kpc; D_max inside R_ta 0.01908 at 296.5 kpc
+             fixed reads 10/30/100/300 kpc: 0.00000 / 0.00315 / 0.00881 / 0.01928; R_eq (D=1) nan
+
+== verdict
+  surface: R_fold = outermost fold point of the turned-around material; formation zero bracketed in every graded run (P2)
+  D_3 (direct 10.75, z=0.3): canonical 0.09353 / alt 0.00419 against 1 and against the frozen 0.08570/0.07770
+  target P4 FAIL; charitable P5 PASS (trivial where required < 0)
+  identity P10 FAILS at the caustic surface (own word)
+  failed gates: none
+  lane word: SURFACE DERIVED + D_3 REMEASURED (numbers; FAIL)
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

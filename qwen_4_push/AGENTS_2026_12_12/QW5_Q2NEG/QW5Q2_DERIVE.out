@@ -1,0 +1,97 @@
+====================================================================================================
+QW5_Q2NEG  C0  the derivation  (sympy 1.13.1)
+====================================================================================================
+Frozen criteria: FROZEN_CRITERIA.md (commit 80f3c76946).  Every line is a literal sympy zero or an
+explicit inequality; the lane changes no threshold if one were nonzero.
+Units (THEORY.md line 15): x = r/r_M, r_M^2 = GM/a0, masses in M, rho in M/r_M^3, K = 4 pi G,
+eta = mu r_M.  Q = enclosed clock charge, C = enclosed carrier, T = 1 + Q, p = K P_r/a0.
+
+----------------------------------------------------------------------------------------------------
+C0.1  the non-held local system (THEORY.md lines 17-20), re-derived to (N4)
+----------------------------------------------------------------------------------------------------
+Assumed (THEORY.md, read-only):
+    p = (Q-C)/x^2,  |p| < 1 ;   S_r = a_c + g = a0 p/(1-|p|) = -(K/mu^2) rho_r ;   C_r = 4 pi r^2 rho/M
+
+(a) the dimensionless density rho~ = rho r_M^3/M  satisfies  rho~ = C_x/(4 pi x^2)   [C_r = 4 pi r^2 rho/M,
+    r = r_M x]  -- the record definition QW4 K5.
+(b) d rho~/dx - (C_xx - 2 C_x/x)/(4 pi x^2) = 0
+(c) d rho~/dx = (r_M^4/M) rho_r = -(r_M^4 a0 mu^2/(K M)) p/(1-|p|);  with r_M^2 = GM/a0, K = 4 pi G,
+    mu = eta/r_M:   r_M^4 a0 mu^2/(K M) = eta**2/(4*pi)
+(d) equating (b) and (c):  C_xx - 2 C_x/x = -eta^2 x^2 p/(1-|p|) = -eta^2 (Q-C)/(1-|p|)
+    (N4)   C_xx - 2 C_x/x = -eta^2 (Q-C)/(1-|p|)      [literal zero above]
+
+(N6) divide (N4) by x^2 and use psi = C_x/x^2:  psi_x = -eta^2 p/(1-|p|)
+     psi_x - (C_xx - 2 C_x/x)/x^2 = 0
+     and (C_xx - 2 C_x/x)/x^2 = -eta^2 p/(1-|p|) by (N4), hence (N6).
+
+(N5) the F[C,Q] Euler equation:  (C_x/(eta^2 x^2))_x = -p/(1-|p|)   <==> (N6), since the bracket IS psi_x/eta^2.
+     (C_x/(eta^2 x^2))_x - psi_x/eta^2 = 0
+
+----------------------------------------------------------------------------------------------------
+C0.2  the carrier-first inversion as a literal identity on both |B| branches
+----------------------------------------------------------------------------------------------------
+  |B| = +1 B :  x^2 p/(1-|p|) - B = 0
+  |B| = -1 B :  x^2 p/(1-|p|) - B = 0
+  So for ANY C^2 carrier, B = (2 C_x/x - C_xx)/eta^2, p = B/(x^2+|B|), Q = C + x^2 p makes (N4) an
+  identity: the split is inverted, not fitted.  |p| < 1 for every finite B.
+
+----------------------------------------------------------------------------------------------------
+C0.3  the origin class for q2 < 0  (O1)-(O4)
+----------------------------------------------------------------------------------------------------
+  p(0+) = lim (Q-C)/x^2 = -c2 + q2
+  order x^0 : -2*c2
+  order x^1 : 0
+  order x^2 : (c2*eta^2 + 4*c4*(Abs(c2 - q2) - 1) - eta^2*q2)/(Abs(c2 - q2) - 1)
+  order x^0 => c2 = [0]   (so c2 = 0; a c2 < 0 would give |p(0)| = |q2 - c2| > 1)
+  order x^2 => c4 = eta^2*q2/(4*(Abs(q2) - 1))
+  i.e. c4 = -eta^2 q2/(4(1-|q2|));  q2 > 0 => c4 < 0 (negative density near the origin),
+       q2 < 0 => c4 > 0 (positive density near the origin), q2 = 1 => the record cusp, no C^2 solution.
+
+  (O3) THE SIGN LEMMA.
+       Q_u = 2 q2 u + 3 q3 u^2 + O(u^3)  ->  Q_u(0+) = 2 q2.
+       For q2 < 0, Q_u < 0 on an initial interval (0, min(-2q2/(3q3), .)).  Hence
+       {q2 < 0} INTERSECT {Q_u >= 0 on [0,u_m]} = EMPTY, for EVERY C^1 charge profile with a
+       q2 x^2 leading term -- every member of every family here and of QW5_INNER_MATCH.  (N1) PROVED.
+
+  (O2) q2 <-> c4 exactly.  With beta = -4 c4/eta^2,  q2 = beta/(1+|beta|):
+       branch |beta| = +1 beta :  beta = -q2/(q2 - 1)   (expected -q2/(q2 - 1) ; residual 0)
+       branch |beta| = -1 beta :  beta = q2/(q2 + 1)   (expected q2/(q2 + 1) ; residual 0)
+       EXACT for every C^2 carrier with C(0)=C_x(0)=C_xx(0)=0: x^2 p/(1-|p|) = B = -4 c4 x^2/eta^2 + O(x^3)
+       forces p(0+) = beta/(1+|beta|), whatever the higher coefficients.  This is what fixes (K2).
+
+  (O4) rho(0+) = 3 c3/(4 pi) = psi(0)/(4 pi),  psi = C_x/x^2.
+
+----------------------------------------------------------------------------------------------------
+C0.4  (I1) the central-density / polarization identity  (E1)
+----------------------------------------------------------------------------------------------------
+Integrate (N6) over [0,u_m] and use psi(0) = 3 c3:
+    3 c3 = psi(u_m) + eta^2 int_0^{u_m} p/(1-|p|) dx ,   psi(u_m) = (C_ann)_x(u_m)/u_m^2 .
+This is exact for every C^2 carrier matched at u_m, so  c3 >= 0  <=>  int p/(1-|p|) dx >= -psi_m/eta^2.
+It is the criterion every member is judged by; the assemble verifies it to <= 1e-13 relative.
+
+----------------------------------------------------------------------------------------------------
+C0.5  the matching identities at u_m
+----------------------------------------------------------------------------------------------------
+If C and C_x agree at u_m from both sides, then by (N4) C_xx agrees too  <=>  p agrees  <=>  Q(u_m) agrees.
+So (K3)+(K4) give C^2 at the join and (K4) is not an extra condition.  Q_x may jump (a charge-density
+jump at a record shell edge, the record convention).
+
+----------------------------------------------------------------------------------------------------
+C0.6  the two exact exclusions  (N1) and (N2)
+----------------------------------------------------------------------------------------------------
+(N1)  {q2 < 0} INTERSECT {Q_u >= 0 on [0,u_m]} = EMPTY   -- by (O3), one line, family-free.
+
+(N2)  the join-at-0.12 family.  Let C be C^1 on [0,u1] with C(0) = 0 and C_x >= 0 on [0,u1].
+      C_x >= 0 makes C nondecreasing, so C(u) <= C(u1) for u <= u1.  If also C(u1) = 0 then
+      C <= 0 on [0,u1]; with C(0) = 0 that forces C == 0 on [0,u1], hence C_x(u1) = 0.
+      The annulus member has (C_ann)_x(u1) = 27.52021312 != 0.  Hence no carrier with C_x >= 0 and
+      C(u1) = 0 joins the annulus at 0.12 x_ta: the family is EMPTY under positivity, and every
+      member of F3 carries rho < 0 in its core.  (Two-line inequality; exact.)
+
+Both exclusions are independent of eta, of the footing and of the discretisation: they are statements
+about (O3) and about monotone carriers.
+
+====================================================================================================
+C0 RESULT: every identity above is a literal zero; (N1) and (N2) are PROVED for their named families.
+run 0.23 s
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

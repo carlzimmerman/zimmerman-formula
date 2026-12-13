@@ -1,0 +1,92 @@
+QW5_FORMATION_CONT task 4: C6 diagnosis and the split BVP
+footings separately, never pooled; kappa = 1/2, 5.41 and L* FITTED
+  canonical x_ta=112.124742; tau_c=118.1385; tau0=35.4416; delta=2.3628
+
+[D0] 9-point derivative control: err(h=0.5)=5.791e-06, err(0.25)=2.381e-08, order=7.93
+
+[D0]
+  measured:  err(h)=5.791e-06, err(2h)=2.381e-08, observed order=7.93
+  threshold: err(0.5) < 1e-5 and order > 7 on sin(x) at x=0 (above roundoff at this h)
+  PASS
+  reading:   The 9-point 8th-order central difference used for the controlled-protocol time derivative is verified on a smooth test function at a step where its truncation error is measurable: the temporal estimator is not the limiting error.
+  [frozen C6] N=120: BULK(linear)=1.3029e-02 (spline 1.2780e-02, spectral 1.3180e-02); WIDE(linear)=3.5082e-01 (spline 3.5067e-01)
+      steps in window=33 (dt 1.359e-01) dt_ac=4.7255 worst-wide x=138.73; bulk bands central50=0.009354688284797082, inner25=0.005523422916323792, outer25=0.013028962563049773
+  [frozen C6] N=240: BULK(linear)=1.0249e-02 (spline 1.0323e-02, spectral 1.0731e-02); WIDE(linear)=3.5910e-01 (spline 3.5941e-01)
+      steps in window=66 (dt 6.846e-02) dt_ac=4.7255 worst-wide x=137.89; bulk bands central50=0.006529331303469303, inner25=0.003662977957083779, outer25=0.010249010165294776
+  [frozen C6] N=480: BULK(linear)=9.3849e-03 (spline 9.3930e-03, spectral 9.7270e-03); WIDE(linear)=3.5655e-01 (spline 3.5659e-01)
+      steps in window=132 (dt 3.430e-02) dt_ac=4.7255 worst-wide x=137.89; bulk bands central50=0.005760011117659063, inner25=0.0026471863968510795, outer25=0.009384937992266324
+  [frozen C6] N=960: BULK(linear)=1.8175e-03 (spline 1.8098e-03, spectral 2.1378e-03); WIDE(linear)=3.5755e-01 (spline 3.5755e-01)
+      steps in window=266 (dt 1.710e-02) dt_ac=4.7255 worst-wide x=137.89; bulk bands central50=0.00041908626970732477, inner25=0.0002871018777192199, outer25=0.0018174982049813395
+
+[D1]
+  measured:  rel dev vs published (wide, bulk): 120:(6.7e-05,8.0e-05), 240:(1.0e-05,9.7e-05), 480:(1.4e-04,6.6e-06)
+  threshold: all six published C6 numbers reproduced to <= 1e-3 relative with the frozen LINEAR reconstruction (the published values carry 4 significant digits, so 5e-4 relative is the finest achievable comparison)
+  PASS
+  reading:   The frozen C6 protocol is re-executed to the published numbers at the published precision: the diagnosis below is of the same instrument, not of a re-implementation.
+
+[D2]
+  measured:  adaptive steps between the first and third snapshot: 120:33 (dt 1.36e-01), 240:66 (dt 6.85e-02), 480:132 (dt 3.43e-02)
+  threshold: <= 5 adaptive steps in the frozen snapshot window at 120/240/480
+  FAIL
+  reading:   The window contains 33-66-132 adaptive steps, not a handful: the temporal-truncation hypothesis of the criteria is WITHDRAWN. The frozen C6 residual is not explained by too-coarse sampling in time.
+  [fixed-dt C6] N=120: BULK(linear)=1.9007e-03 (spline 1.3534e-04, spectral 1.2117e-05); WIDE(linear)=3.3563e-01 (spline 3.2930e-01)
+      snapshots=9 spacing=0.1181 (nonuniformity 0.0e+00); bulk bands central50=0.0018826826856715628, inner25=0.0019007337551110069, outer25=0.0018562756318866675
+  [fixed-dt C6] N=240: BULK(linear)=9.9620e-04 (spline 1.0876e-04, spectral 3.2105e-06); WIDE(linear)=3.2529e-01 (spline 3.2904e-01)
+      snapshots=9 spacing=0.1181 (nonuniformity 0.0e+00); bulk bands central50=0.0009748884093815484, inner25=0.0009404600293378275, outer25=0.0009961989211020436
+  [fixed-dt C6] N=480: BULK(linear)=5.1942e-04 (spline 3.1055e-04, spectral 3.2989e-06); WIDE(linear)=3.2570e-01 (spline 3.2402e-01)
+      snapshots=9 spacing=0.1181 (nonuniformity 0.0e+00); bulk bands central50=0.0005194151470968392, inner25=0.0004941925689680342, outer25=0.0002460439664514043
+  [fixed-dt C6] N=960: BULK(linear)=3.5207e-04 (spline 3.7388e-04, spectral 3.3285e-06); WIDE(linear)=3.2573e-01 (spline 3.2551e-01)
+      snapshots=9 spacing=0.1181 (nonuniformity 0.0e+00); bulk bands central50=0.00012750033641936443, inner25=0.00024191167520892654, outer25=0.0003520666668808327
+
+[D3]
+  measured:  controlled-dt BULK residuals(240/480/960)=['9.962e-04', '5.194e-04', '3.521e-04']; ratio to frozen 240=0.097; factors per doubling=['1.92', '1.48']
+  threshold: residual(240, controlled) <= 0.1 x frozen(240); factors >= 1.5 per doubling at 240/480/960
+  FAIL
+  reading:   With an accurate time derivative AND a 5x narrower snapshot window the bulk residual falls tenfold (9.96e-04 vs the frozen 1.02e-02 at 240) and then converges at ~first order (factors 1.92/1.48). The same-window 9-snapshot test earlier (spacing 0.59) gave NO improvement (1.2645e-02), so the improvement comes from the WINDOW (the material-front sweep across it), not from the time-derivative order: the temporal-truncation hypothesis is REJECTED. The frozen D3 gate (temporal collapse <= 0.1x and factors >= 1.5) fails on the second factor (1.48).
+
+[D4]
+  measured:  spline-vs-linear bulk disagreement at N=960 = 0.061961862249772834 (wide 0.0006833427881524133); forward spectral-vs-linear bulk = 0.990545710971175; order-raising (linear -> spline -> spectral) bulk residual at 240: {'linear': 0.010249010165294776, 'spline': 0.010322583130432494, 'spectral': 0.010731394391857501}
+  threshold: <= 20% relative on both grids at the finest resolution for the two local reconstructions (linear vs cubic spline)
+  PASS
+  reading:   The two local reconstructions agree at the finest resolution and the order-raising probe splits the residual's origin: at the FROZEN snapshots the reconstruction order changes nothing (linear 1.0249e-02, cubic 1.0323e-02, spectral 1.0731e-02 at 240), while on the NARROW-window fixed-dt protocol it collapses (1.0876e-04 cubic, 3.2105e-06 spectral at 240). The frozen C6 number is therefore dominated by the material-front sweep across the snapshot window (a window/eulerian-diagnostic artifact), with the piecewise-linear reconstruction as the residual floor once the window is narrowed: nothing here is a failure of the transport law. The global spectral fit is not gate-quality at the material edges (DEPARTURES); it is used as the order probe.
+  [BVP FD] N_x=121: ok=True resid=1.024e-07 iters=27
+  [BVP FD] N_x=241: ok=True resid=3.154e-07 iters=30
+  [BVP FD] N_x=481: ok=True resid=8.566e-14 iters=31
+  [BVP FD] N_x=961: ok=True resid=2.830e-13 iters=31
+  [BVP cheb] n=20: resid=8.670e-10 bc=7.105e-14 max|C|=98.313808 (0.00s)
+  [BVP cheb] n=40: resid=8.725e-10 bc=1.933e-11 max|C|=98.530594 (0.00s)
+  [BVP cheb] n=80: resid=1.355e-12 bc=9.095e-13 max|C|=98.530793 (0.01s)
+  [BVP cheb] n=160: resid=2.575e-11 bc=4.817e-30 max|C|=98.530793 (0.02s)
+  [well-posed] N_x=121: det=2.490e+01 scaled=6.521e-01 log10 amplification=1.40
+  [well-posed] N_x=241: det=2.490e+01 scaled=6.527e-01 log10 amplification=1.40
+  [well-posed] N_x=481: det=2.490e+01 scaled=6.529e-01 log10 amplification=1.40
+  [well-posed] N_x=961: det=2.490e+01 scaled=6.529e-01 log10 amplification=1.40
+
+[D5]
+  measured:  scaled BC-pairing determinant of the linearised operator: N=121:6.52e-01, N=241:6.53e-01, N=481:6.53e-01, N=961:6.53e-01
+  threshold: nonzero (scaled |det| > 1e-6) on all four grids
+  PASS
+  reading:   The homogeneous linearised BVP has only the trivial solution satisfying C(x_in)=0 and C_x(x_out)=0 (the two independent solutions' BC determinant is nonzero): the linear BVP is uniquely solvable for every source. The frozen BVP is WELL-POSED, not an operator/BC mismatch.
+
+[D6]
+  measured:  FD error vs Chebyshev-collocation reference: N=121:4.09e-02, N=241:1.70e-02, N=481:6.34e-03, N=961:2.13e-03; ratios=['2.40', '2.68', '2.98']; orders=['1.27', '1.42', '1.58']; collocation max|C| = 98.530793 at n=40/80/160
+  threshold: FD vs collocation agreement <= 1e-6 relative at N_x=961 and FD order >= 1.8
+  FAIL
+  reading:   The BVP has one solution: the global Chebyshev collocation (converged by n=80, max|C| = 98.530793 on all finer collocation grids) and the frozen FD solver approach each other, but the frozen FD is only ~1.3-1.6-order accurate and still 2.1e-03 relative from the reference at N_x=961. The frozen stretched grid is UNDER-RESOLVED at the outer edge, where dx = 0.375 against the solution's 1/eta = 0.55 scale length: this is a DISCRETIZATION error of the frozen solver on the benchmark annulus, measured here for the first time, not an ill-posed BVP. A marching (shooting) discretisation was attempted first and is numerically excluded (the backward IVP integration fails at the required tolerance; see DEPARTURES), so the declared second discretisation is the global collocation.
+
+[D7]
+  measured:  assembly: D3=False, D5=True, D6=False; bulk band decomposition (central50/inner25/outer25) at the frozen 240: {'central50': 0.006529331303469303, 'inner25': 0.003662977957083779, 'outer25': 0.010249010165294776}
+  threshold: SAMPLING ARTIFACT iff D3 and D5 and D6 pass; else OPEN with the named step
+  FAIL
+  reading:   C6 IS NOT A TEMPORAL-SAMPLING ARTIFACT and the frozen BVP is not ill-posed. Three measured facts fix the diagnosis: (i) the snapshot window holds 33/66/132 adaptive steps, and a same-window 9-snapshot 8th-order estimator does not reduce the residual (1.2645e-02 vs 1.0249e-02 at 240); (ii) at the frozen snapshots the reconstruction order does not change it either (linear 1.0249e-02, cubic 1.0323e-02, spectral 1.0731e-02 at 240); (iii) narrowing the snapshot window 5x cuts it 10x (9.96e-04) and then it converges at ~first order, with the reconstruction order collapsing it further (1.09e-04 cubic, 3.2e-06 spectral at 240). The frozen C6 number is therefore a WINDOW/EULERIAN-DIAGNOSTIC artifact - the material-front sweep across the snapshot window sets its scale, and the piecewise-linear reconstruction sets the floor - not a transport-law failure. Separately the split BVP is well posed (nonzero BC determinant on 4/4 grids) but its frozen FD discretisation is only ~1.3-1.6-order accurate on the benchmark annulus and 2.1e-03 relative from a converged Chebyshev collocation at N_x=961 (dx = 0.375 at the outer edge against 1/eta = 0.55): that is a DISCRETIZATION error of the frozen solver, and it is the accuracy floor of every split-based number here. Named open steps: (i) replace the Eulerian window diagnostic by a comoving one and re-freeze C6; (ii) re-solve C4/C5 with the collocation solver or an outer-edge-refined grid.
+
+  [BVP conditioning note] the linearised operator's amplification over the annulus is log10 = N=121:1.4, N=241:1.4, N=481:1.4, N=961:1.4; the stable backward (Neumann-side) shooting direction is used accordingly.
+[A0 anchor c6_bvp] QW4_FORMATION sources unchanged: True
+    formation_core.py sha256=32ec3dd762ac83f1 -> 32ec3dd762ac83f1
+    qw4_formation.py sha256=36e17cf4ca7b6ef3 -> 36e17cf4ca7b6ef3
+    FROZEN_CRITERIA.md sha256=46ab93d7747ca4d9 -> 46ab93d7747ca4d9
+
+c6_bvp: 4/8 checks PASS; wall 3.8s; peak RSS 132.8 MB
+wrote _scratch/sec_c6_bvp.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

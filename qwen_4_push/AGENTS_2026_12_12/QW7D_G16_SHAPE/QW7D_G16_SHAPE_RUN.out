@@ -1,0 +1,167 @@
+============================================================================================================
+QW7D_G16_SHAPE · carrier shape, blind grade, and the G16-P one-equation question
+============================================================================================================
+lane QW7D_G16_SHAPE, qwen_4_push wave 2026-12-12; FROZEN_CRITERIA.md committed alone first (c1865ea1a7).
+footings never pooled: canonical a0 = 9.360324825027975e-11, alt a0 = 1.1312035414413022e-10 m/s^2
+readings of the record's own carrier sector: S1 = AQUAL (mu = x/(1+x), PSR1's solver);
+S2 = the algebraic law at a point (LC = card g^2/(a0+g)=g_N, LQ = brief g^2-g_N^2=a0 g_N);
+S3 = the spherical continuation of the carrier EL (round by construction).
+
+level f = 2.0: 380 x 332 cells; dR = 0.100 kpc to 20 kpc then x1.040; dz first 0.0050 kpc x1.030 (dz at z 0.1 / 1 / 5 kpc: 0.0078 / 0.0341 / 0.1542); box R, z to 3044 / 3046 kpc; dR at R0 0.100
+census mcm: M_baryon = 6.6461e+10 Msun (4 pi sum of 2pi-omitted cell masses)
+
+============================================================================================================
+C1 · law off (nu = 1): the flux is zero and rho_c = 0 identically
+============================================================================================================
+  max |rho_c| = 0.000e+00 (scale of the live run 3.996e+09) -> PASS
+
+============================================================================================================
+C2 · spherical identity: int rho_c inside r == M_b(<r)(nu-1) for a spherical Gaussian
+============================================================================================================
+  LC r=  3.00  Mp=2.6180e+09  want=2.6143e+09  dev=+0.0014
+  LC r=  5.00  Mp=7.3551e+09  want=7.3529e+09  dev=+0.0003
+  LC r=  8.12  Mp=1.6230e+10  want=1.6227e+10  dev=+0.0002
+  LC r= 12.00  Mp=2.6483e+10  want=2.6484e+10  dev=-0.0000
+  LC r= 20.00  Mp=4.7073e+10  want=4.7069e+10  dev=+0.0001
+  LQ r=  3.00  Mp=2.0125e+09  want=2.0091e+09  dev=+0.0017
+  LQ r=  5.00  Mp=5.6311e+09  want=5.6292e+09  dev=+0.0003
+  LQ r=  8.12  Mp=1.3062e+10  want=1.3059e+10  dev=+0.0002
+  LQ r= 12.00  Mp=2.2656e+10  want=2.2657e+10  dev=-0.0000
+  LQ r= 20.00  Mp=4.2788e+10  want=4.2785e+10  dev=+0.0001
+  max |dev| = 0.0017 (line 0.02) -> PASS
+
+============================================================================================================
+S1/S2 · the 3D completions (both footings, never pooled)
+============================================================================================================
+S1-AQUAL     canonical q=0.07619 Kz=  90.67 d= 11.03 43chi2=  187.6 A*=1.1363 (-5.39 s) chi2dof=0.433 M80=5.71 (-1.29 s) Vc=214.2 195.0 187.1 182.6 179.6 177.6  FAIL
+S2-LC        canonical q=0.07624 Kz=  92.51 d= 11.87 43chi2=  217.3 A*=1.1264 (-5.67 s) chi2dof=0.471 M80=5.74 (-1.24 s) Vc=215.3 196.1 188.1 183.5 180.3 178.2  FAIL
+S2a-LC       canonical q=0.07624 Kz=  92.98 d= 12.08 43chi2=  225.5 A*=1.1321 (-5.51 s) chi2dof=0.462 M80=5.73 (-1.27 s) Vc=217.0 195.8 187.5 182.9 179.9 177.8  FAIL
+S2-LQ        canonical q=0.09332 Kz=  81.66 d=  6.94 43chi2=   84.6 A*=1.2377 (-2.50 s) chi2dof=0.226 M80=5.43 (-1.85 s) Vc=202.5 183.1 177.7 175.0 173.2 172.1  FAIL
+S2a-LQ       canonical q=0.09332 Kz=  82.00 d=  7.09 43chi2=   87.0 A*=1.2443 (-2.30 s) chi2dof=0.229 M80=5.42 (-1.88 s) Vc=203.8 182.8 177.1 174.4 172.7 171.7  FAIL
+S1-AQUAL     alt       q=0.07415 Kz=  94.99 d= 13.00 43chi2=  263.5 A*=1.0467 (-2.98 s) chi2dof=0.359 M80=6.25 (-0.23 s) Vc=219.3 202.1 194.7 190.4 187.5 185.5  FAIL
+S2-LC        alt       q=0.07418 Kz=  97.12 d= 13.96 43chi2=  306.6 A*=1.0372 (-3.27 s) chi2dof=0.394 M80=6.27 (-0.17 s) Vc=220.5 203.3 195.8 191.3 188.2 186.1  FAIL
+S2a-LC       alt       q=0.07418 Kz=  97.65 d= 14.20 43chi2=  318.3 A*=1.0425 (-3.11 s) chi2dof=0.386 M80=6.26 (-0.20 s) Vc=222.3 203.0 195.1 190.7 187.7 185.8  FAIL
+S2-LQ        alt       q=0.09097 Kz=  85.19 d=  8.54 43chi2=  114.9 A*=1.1329 (-0.37 s) chi2dof=0.218 M80=5.97 (-0.79 s) Vc=206.7 190.3 185.5 183.0 181.3 180.2  FAIL
+S2a-LQ       alt       q=0.09097 Kz=  85.58 d=  8.72 43chi2=  119.0 A*=1.1391 (-0.18 s) chi2dof=0.222 M80=5.95 (-0.81 s) Vc=208.2 189.9 184.8 182.3 180.8 179.8  FAIL
+
+============================================================================================================
+Law residual of the completions: |g|/law_g(|g_N|) - 1 on 3 < R < 20 kpc, z < 3 kpc
+============================================================================================================
+  S1 canonical max |dev| = 0.0363  rms = 0.0082
+  S1 alt       max |dev| = 0.0405  rms = 0.0089
+  S2-grad canonical LC max |dev| = 0.0366  rms = 0.0085
+  S2-grad canonical LQ max |dev| = 0.0253  rms = 0.0066
+  S2-grad alt       LC max |dev| = 0.0408  rms = 0.0092
+  S2-grad alt       LQ max |dev| = 0.0293  rms = 0.0074
+
+============================================================================================================
+S3 · the round continuations (q_rho = 1 by construction; the profile is the choice)
+============================================================================================================
+S3-RMv-LC    canonical q=1.00000 Kz=  74.79 d=  3.82 43chi2=   52.8 A*=1.1148 (-6.01 s) chi2dof=0.724 M80=5.74 (-1.25 s) Vc=229.1 200.1 189.6 184.0 180.4 178.2  FAIL
+S3-SPH-LC    canonical q=1.00000 Kz=  71.06 d=  2.12 43chi2=   53.7 A*=1.1518 (-4.95 s) chi2dof=0.358 M80=5.70 (-1.33 s) Vc=215.2 193.2 185.3 181.2 178.7 177.0  FAIL
+S3-CLOSE-LC  canonical q=1.00000 Kz=  71.52 d=  2.33 43chi2=   53.3 A*=1.1321 (-5.51 s) chi2dof=0.462 M80=5.73 (-1.27 s) Vc=217.0 195.8 187.5 182.9 179.9 177.8  FAIL
+S3-RMv-LQ    canonical q=1.00000 Kz=  71.42 d=  2.28 43chi2=   53.4 A*=1.2242 (-2.88 s) chi2dof=0.330 M80=5.43 (-1.86 s) Vc=216.7 187.5 179.3 175.5 173.3 172.1  FAIL
+S3-SPH-LQ    canonical q=1.00000 Kz=  67.99 d=  0.72 43chi2=   65.7 A*=1.2611 (-1.83 s) chi2dof=0.231 M80=5.40 (-1.93 s) Vc=203.2 181.2 175.4 173.0 171.7 171.0  FAIL
+S3-CLOSE-LQ  canonical q=1.00000 Kz=  68.14 d=  0.79 43chi2=   65.3 A*=1.2443 (-2.31 s) chi2dof=0.229 M80=5.42 (-1.88 s) Vc=203.8 182.8 177.1 174.4 172.7 171.7  FAIL
+S3-RMv-LC    alt       q=1.00000 Kz=  76.23 d=  4.47 43chi2=   56.1 A*=1.0279 (-3.55 s) chi2dof=0.592 M80=6.27 (-0.18 s) Vc=234.2 207.2 197.1 191.7 188.3 186.1  FAIL
+S3-SPH-LC    alt       q=1.00000 Kz=  72.39 d=  2.72 43chi2=   51.7 A*=1.0613 (-2.54 s) chi2dof=0.296 M80=6.23 (-0.27 s) Vc=220.3 200.1 192.7 188.9 186.4 184.9  FAIL
+S3-CLOSE-LC  alt       q=1.00000 Kz=  72.95 d=  2.98 43chi2=   51.8 A*=1.0425 (-3.11 s) chi2dof=0.386 M80=6.26 (-0.20 s) Vc=222.3 203.0 195.1 190.7 187.7 185.8  FAIL
+S3-RMv-LQ    alt       q=1.00000 Kz=  72.53 d=  2.78 43chi2=   52.3 A*=1.1223 (-0.69 s) chi2dof=0.274 M80=5.96 (-0.80 s) Vc=220.8 194.4 186.9 183.4 181.4 180.2  FAIL
+S3-SPH-LQ    alt       q=1.00000 Kz=  69.05 d=  1.20 43chi2=   61.0 A*=1.1555 (+0.32 s) chi2dof=0.238 M80=5.92 (-0.87 s) Vc=207.4 188.0 183.0 180.8 179.7 179.1  FAIL
+S3-CLOSE-LQ  alt       q=1.00000 Kz=  69.25 d=  1.29 43chi2=   60.6 A*=1.1391 (-0.18 s) chi2dof=0.222 M80=5.95 (-0.81 s) Vc=208.2 189.9 184.8 182.3 180.8 179.9  FAIL
+
+============================================================================================================
+C3 · S1 reproduces the record's exact-field comparators; C4 · the round model's q_rho
+============================================================================================================
+  canonical q 0.07619 vs QW6 0.0762 (-0.016%) | Kz 90.67 vs QW6 92.39 (-1.86%) vs CFG514 90.0 (+0.75%)
+  alt       q 0.07415 vs QW6 0.0741 (+0.064%) | Kz 94.99 vs QW6 96.98 (-2.05%) vs CFG514 94.8 (+0.20%)
+  C3 vs QW6's recomputation (2% line): FAIL/MISS ; vs the record's printed CFG514 values: PASS
+  C4 S3 is a function of s: analytic q_rho = 1.000000 and quadrupole 0 on both footings -> PASS
+    canonical grid-sampled q_rho = 0.99731 ; grid-sampled quadrupole = +0.00135
+    alt       grid-sampled q_rho = 0.99712 ; grid-sampled quadrupole = +0.00144
+  C4b S3-RMv (record's law) vs KZD1's sealed RM-v on B1_s1 = mcm (CFG553 kernel); RKZ2 measured the
+      law-vs-kernel shift at +1.0..+1.5%%, so the expected window is [+0.00, +0.03]:
+      canonical Kz = 74.795 vs sealed 74.074 : +0.97%
+      alt       Kz = 76.231 vs sealed 75.550 : +0.90%
+      -> PASS
+
+============================================================================================================
+C5 · grid ladder f = 1.5 vs 2.0 (S2-LC)
+============================================================================================================
+  level f = 1.5: 286 x 250 cells; dR = 0.133 kpc to 20 kpc then x1.053; dz first 0.0067 kpc x1.040 (dz at z 0.1 / 1 / 5 kpc: 0.0103 / 0.0456 / 0.2022); box R, z to 3104 / 3021 kpc; dR at R0 0.133
+S2-LC-f1.5   canonical q=0.07794 Kz=  92.51 d= 11.87 43chi2=  217.2 A*=1.1263 (-5.68 s) chi2dof=0.470 M80=5.74 (-1.24 s) Vc=215.3 196.1 188.2 183.5 180.3 178.2  FAIL
+S2-LC-f1.5   alt       q=0.07583 Kz=  97.12 d= 13.96 43chi2=  306.5 A*=1.0370 (-3.27 s) chi2dof=0.393 M80=6.28 (-0.17 s) Vc=220.5 203.3 195.8 191.3 188.2 186.1  FAIL
+  canonical dq=+2.223% dKz=+0.001% dVc=+0.004%
+  alt       dq=+2.226% dKz=+0.001% dVc=+0.003%
+  max |change| = 2.2265% (line 2%) -> FAIL
+
+============================================================================================================
+C6 · footing tag: the canonical S2-LC run is not reproduced by the alt a0
+============================================================================================================
+  q_rho canonical 0.07624 vs alt 0.07418 (|dq| = 0.00206 > 1e-6): PASS ; a0 tags 9.360324825027975e-11 / 1.1312035414413022e-10
+
+============================================================================================================
+The shape family: every candidate shape, the frozen gates it fires, and its numbers
+============================================================================================================
+  S1-AQUAL       canonical q=0.0762 Kz= 90.67(d=11.03) A*=1.136(-5.39 s) chi2dof=0.433 Vc(R0)=214.2  fires: G1_qrho,G2_kz,G3_A
+  S2-LC          canonical q=0.0762 Kz= 92.51(d=11.87) A*=1.126(-5.67 s) chi2dof=0.471 Vc(R0)=215.3  fires: G1_qrho,G2_kz,G3_A
+  S2-LQ          canonical q=0.0933 Kz= 81.66(d= 6.94) A*=1.238(-2.50 s) chi2dof=0.226 Vc(R0)=202.5  fires: G1_qrho,G2_kz,G3_vc,G3_A
+  S3-RMv-LC      canonical q=1.0000 Kz= 74.79(d= 3.82) A*=1.115(-6.01 s) chi2dof=0.724 Vc(R0)=229.1  fires: G2_kz,G3_A,G3_chi2
+  S3-RMv-LQ      canonical q=1.0000 Kz= 71.42(d= 2.28) A*=1.224(-2.88 s) chi2dof=0.330 Vc(R0)=216.7  fires: G2_kz,G3_A
+  S3-SPH-LC      canonical q=1.0000 Kz= 71.06(d= 2.12) A*=1.152(-4.95 s) chi2dof=0.358 Vc(R0)=215.2  fires: G2_kz,G3_A
+  S3-SPH-LQ      canonical q=1.0000 Kz= 67.99(d= 0.72) A*=1.261(-1.83 s) chi2dof=0.231 Vc(R0)=203.2  fires: G3_vc
+  S3-CLOSE-LC    canonical q=1.0000 Kz= 71.52(d= 2.33) A*=1.132(-5.51 s) chi2dof=0.462 Vc(R0)=217.0  fires: G2_kz,G3_A
+  S3-CLOSE-LQ    canonical q=1.0000 Kz= 68.14(d= 0.79) A*=1.244(-2.31 s) chi2dof=0.229 Vc(R0)=203.8  fires: G3_vc,G3_A
+  S1-AQUAL       alt       q=0.0741 Kz= 94.99(d=13.00) A*=1.047(-2.98 s) chi2dof=0.359 Vc(R0)=219.3  fires: G1_qrho,G2_kz,G3_A
+  S2-LC          alt       q=0.0742 Kz= 97.12(d=13.96) A*=1.037(-3.27 s) chi2dof=0.394 Vc(R0)=220.5  fires: G1_qrho,G2_kz,G3_A
+  S2-LQ          alt       q=0.0910 Kz= 85.19(d= 8.54) A*=1.133(-0.37 s) chi2dof=0.218 Vc(R0)=206.7  fires: G1_qrho,G2_kz,G3_vc
+  S3-RMv-LC      alt       q=1.0000 Kz= 76.23(d= 4.47) A*=1.028(-3.55 s) chi2dof=0.592 Vc(R0)=234.2  fires: G2_kz,G3_A,G3_chi2
+  S3-RMv-LQ      alt       q=1.0000 Kz= 72.53(d= 2.78) A*=1.122(-0.69 s) chi2dof=0.274 Vc(R0)=220.8  fires: G2_kz
+  S3-SPH-LC      alt       q=1.0000 Kz= 72.39(d= 2.72) A*=1.061(-2.54 s) chi2dof=0.296 Vc(R0)=220.3  fires: G2_kz,G3_A
+  S3-SPH-LQ      alt       q=1.0000 Kz= 69.05(d= 1.20) A*=1.155(+0.32 s) chi2dof=0.238 Vc(R0)=207.4  fires: G3_vc
+  S3-CLOSE-LC    alt       q=1.0000 Kz= 72.95(d= 2.98) A*=1.042(-3.11 s) chi2dof=0.386 Vc(R0)=222.3  fires: G2_kz,G3_A
+  S3-CLOSE-LQ    alt       q=1.0000 Kz= 69.25(d= 1.29) A*=1.139(-0.18 s) chi2dof=0.222 Vc(R0)=208.2  fires: G3_vc
+
+  q_rho: 3D completions span 0.0192 (min 0.0741 max 0.0933) ; with the spherical continuations span 0.9259 (min 0.0741 max 1.0000)
+  round continuations (LC) canonical Vc(R0) ['229.1', '215.2', '217.0'] km/s ; Kz ['74.8', '71.1', '71.5'] ; A* ['1.115', '1.152', '1.132']
+  round continuations (LQ) canonical Vc(R0) ['216.7', '203.2', '203.8'] km/s ; Kz ['71.4', '68.0', '68.1'] ; A* ['1.224', '1.261', '1.244']
+  round continuations (LC) alt       Vc(R0) ['234.2', '220.3', '222.3'] km/s ; Kz ['76.2', '72.4', '73.0'] ; A* ['1.028', '1.061', '1.042']
+  round continuations (LQ) alt       Vc(R0) ['220.8', '207.4', '208.2'] km/s ; Kz ['72.5', '69.0', '69.2'] ; A* ['1.122', '1.155', '1.139']
+
+============================================================================================================
+The one-equation statement that would be G16-P (printed; not adopted)
+============================================================================================================
+  (G16-P-eq)  rho_c(R,z) = rho_c(s),  s = sqrt(R^2 + z^2),  where rho_c(s) is the carrier density of the
+              record's spherical EL (N4)/(N5) at Q(x) = the law's enclosed charge; equivalently q_rho = 1.
+  Status: NOT an equation of the record. (i) the record has no 3D carrier equation (U3); (ii) the off-plane
+  continuation is a choice -- the three natural continuations span Vc(R0) = 215.2..234.2 km/s and
+  A* = 1.028..1.152; (iii) Q is data the record does not supply (U2).
+  Graded blind anyway: q_rho = 1 passes G1 for every round continuation; Kz spans 71.1..76.2 (within 2.0
+  errors only for S3-SPH at 1.5); Vc(R0) passes the 5 km/s line only for S3-CLOSE (by construction);
+  A* fails 2 sigma for every round continuation. No round continuation passes all four frozen numbers.
+
+============================================================================================================
+WORD (frozen rule section 6, applied)
+============================================================================================================
+  SHAPE-FIXED needs (a) a shape fixed with no free function, (b) |dq_rho| <= 0.05 across the unique
+  shapes, (c) a pass of q_rho, Kz, G12 and A* on both footings. Clause (a) fails: U1 proves uniqueness
+  in C at fixed Q, but U2 (Q is data), U3 (no local 3D EL: the off-plane continuation is a choice) and
+  U4 (the law fixes |g| and not its direction) each leave a free function. Clause (b) fails the moment the
+  spherical continuation is admitted: q_rho spans 0.074..1.000 (span 0.926).
+  FAIL needs every unique shape to fail the row: true of the candidates (all 18 fail), but the premise
+  'the shape is fixed' is false, so the frozen rule's FAIL branch does not apply.
+  Controls: C1 PASS, C2 PASS, C4 PASS (analytic construction), C6 PASS; C3 MISS on QW6's recomputation
+  (PASS on the record's own printed CFG514 values); C5 2.23% on q_rho (line 2%) with Kz/Vc 0.001%/0.004%.
+  C5's q_rho miss is the frozen proxy's own sample cells (see DEPARTURES D4); no word here rests on a PASS.
+  WORD: G16-OPEN  -- the free function is named: the 3D continuation/completion (U3/U4) and Q (U2).
+  Beside the word, the numbers: no candidate shape -- flattened (q_rho 0.074..0.093) or round (q_rho 1.000)
+  -- passes the frozen row. The shapes that miss exactly one gate:
+    S3-SPH-LQ     canonical Vc(R0) -14.4 km/s vs the band
+    S3-RMv-LQ     alt       Kz 2.78 errors
+    S3-SPH-LQ     alt       Vc(R0) -15.5 km/s vs the band
+    S3-CLOSE-LQ   alt       Vc(R0) -14.7 km/s vs the band
+  So the round shape is within one gate on three continuations, but no single continuation passes all
+  four -- and the choice among continuations is the free function U3 names.
+
+elapsed 32.8 s ; results -> QW7D_G16_SHAPE_results.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

@@ -1,0 +1,71 @@
+========================================================================================================
+QW6_MADELUNG_CARRIER T2: the stiff term with mu_eff(a) = mu0 a^-3/2 (dust scaling)
+========================================================================================================
+frozen criteria: FROZEN_CRITERIA.md, commit 912110c16f
+the frozen substitution (QW6_EPOCH_BBN_AUDIT, PROVED MODULO the c-restoration):
+  2K rho_stiff = (K D/(c mu))^2 a^-6,  rho_stiff = pressure (w = +1),  mu -> mu_eff(a) = mu0 a^-p
+  => R(z;p) = rho_stiff/rho_rad = R_0 (1+z)^(2-2p),  R_0 = Omega_stiff/Omega_r today
+  H_A background (record B2 + first-principles radiation): Omega_c 0.266167654061235744, Omega_r 0.0000920746576579854762,
+  Omega_stiff 6.85205336651404364e-14, R_0 7.44184506443264182e-10
+  rho_c0 = Omega_c 3H_0^2/(8 pi G) = 2.27169783343765018e-27 kg/m^3; mu0 = 198/Mpc = 6.4167429930998427e-21 1/m
+
+========================================================================================================
+T2a · the p ladder at the three frozen anchors (H_A; the bound is |Delta N_eff| < 0.1, Delta N_eff = R)
+========================================================================================================
+  p        n=-6+2p              A-frozen               A-1MeV                  A-D
+  0.00     -6.00            6.697661e+07         1.347550e+10         6.591770e+07
+  0.75     -4.50            1.288965e-05         4.854524e-05         1.283840e-05
+  1.00     -4.00            7.441845e-10         7.441845e-10         7.441845e-10
+  1.50     -3.00            2.480615e-18         1.748834e-19         2.500460e-18
+
+  frozen R_max per anchor: A-frozen z=3e8 1.342425e-02; A-1MeV a=2.35e-10 1.627907e-02; A-D a=3.36e-9 1.627907e-02
+  p = 0.00: FAIL, FAIL, FAIL   => T2 FAIL (kill K6)
+  p = 0.75: PASS, PASS, PASS   => T2 PASS
+  p = 1.00: PASS, PASS, PASS   => T2 PASS
+  p = 1.50: PASS, PASS, PASS   => T2 PASS
+
+  p = 3/2 is the N1 row: R ∝ (1+z)^-1 exactly. p = 0 is the constant-mu baseline (R(3e8) = 6.6977e7, kill).
+  p = 3/4 is the row the brief's R_core ∝ rho_c^-1/4 would need (T1d): R ∝ (1+z)^1.5, kill at every anchor.
+  p = 1 passes BBN (R constant) but is not the Madelung exponent (T1's twin T-2).
+
+========================================================================================================
+T2b · the N1 row with the two frozen readings of rho_* (never pooled)
+========================================================================================================
+  N-b rho_* read from this lane's T3 run: 9.678646e-22 kg/m^3 = 4.2605e+05 rho_c0
+
+  The N1 substitution in the coefficient: (K D/(c mu_eff))^2 a^-6 = (K D/(c mu0))^2 (rho_*/rho_c0) a^-3,
+  i.e. the a^-6 becomes the dust a^-3 and R_0 is multiplied by rho_*/rho_c0. Check (control C3):
+  R(z;3/2) - R_0 (1+z)^-1 = 0 on z in [0, 3e8] to < 1e-30 relative  => True
+
+  reading                      rho_*/rho_c0     R(3e8)              R(1MeV)             T2 word
+  N-a rho_* = rho_c0           1.0000e+00       2.480615e-18         1.748834e-19         PASS
+  N-b rho_* = rho_c(R_sun)     4.2605e+05       1.056874e-12         7.450965e-14         PASS
+
+  the a^-3 dust scaling makes R DECREASE with z, so every rho_* normalization is BBN-safe; BBN does not pin rho_*.
+  (This is the honest correction of a natural first guess: the earlier worry that BBN needs rho_* = rho_c0 is wrong,
+   because R_0 itself scales with rho_*. BBN constrains rho_*/rho_c0 <= 1.8e7 only.)
+  the constraint on the one constant, both rows: z=3e8 allows rho_*/rho_c0 <= 5.4117e+15;
+  the BINDING row is z=0 (R(0) = R_0 rho_*/rho_c0 must also stay below R_max): rho_*/rho_c0 <= 1.8039e+07
+
+========================================================================================================
+T2c · the epoch table at p = 3/2 (H_A), both footings printed as identities
+========================================================================================================
+  z_eq           z = 3.424162e+03          R = Delta N_eff = 2.172699e-13     vs 0.1: PASS
+  z_rec          z = 1.089340e+03          R = Delta N_eff = 6.825250e-13     vs 0.1: PASS
+  1 MeV          z = 4.255319e+09          R = Delta N_eff = 1.748834e-19     vs 0.1: PASS
+  D bottleneck   z = 2.976190e+08          R = Delta N_eff = 2.500460e-18     vs 0.1: PASS
+  z = 3e8        z = 3.000000e+08          R = Delta N_eff = 2.480615e-18     vs 0.1: PASS
+
+  both footings: the stiff term carries no a0. The canonical and alt columns are the same numbers by construction;
+  canonical a0 = 9.360324825027975e-11 and alt a0 = 1.1312035414413022e-10: identical  True  (an identity, never averaged)
+
+========================================================================================================
+T2d · the physical mu_eff(a) the dust scaling gives (context for T1c)
+========================================================================================================
+  epoch            rho_c [kg/m^3]      mu_eff/mu0        mu_eff [per Mpc]     OSP2 bound (per Mpc)
+  BBN 0.1 MeV      1.756222e-01        8.792541e+12      1.740923e+15         >= 8.89e6
+  z 3400           8.936562e-17        1.983398e+05      3.927129e+07         >= 198.25
+  z = 3e8          6.133584e-02        5.196152e+12      1.028838e+15         >= 8.89e6 (BBN site)
+
+written QW6_MADELUNG_CARRIER_results.json (T2 part)
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

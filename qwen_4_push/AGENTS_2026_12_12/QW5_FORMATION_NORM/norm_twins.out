@@ -1,0 +1,18 @@
+QW5_FORMATION_NORM numeric twins (must FAIL on content) and controls (must PASS)
+  [T1] twin exit=1 control exit=0 (twin_failed=True, control_passed=True, claim_false_message=True)
+        twin tail: ['T1 residual with the Jacobian dropped: c(lambda)*Derivative(X(tau, lambda), lambda, tau)/(4*pi*X(tau, lambda)**2*Derivative(X(tau, lambda), lambda))'] ['AssertionError: TWIN T1 CLAIM FALSE: rho = c/(4 pi X^2) is NOT transported; the residual is c(lambda)*Derivative(X(tau, lambda), lambda, tau)/(4*pi*X(tau, lambda)**2*Derivative(X(tau, lambda), lambda))']
+        control tail: ['T1 control residual with the Jacobian: 0', 'CONTROL T1 PASS: rho = c/(4 pi X^2 X_lambda) is transported'] []
+  [T2] twin exit=1 control exit=0 (twin_failed=True, control_passed=True, claim_false_message=True)
+        twin tail: ['T2 R1 dQ_net=-100.0, booked=-200.0, residual=100.0'] ['AssertionError: TWIN T2 CLAIM FALSE: double-counting the phantom leaves residual +100.0, not 0']
+        control tail: ['T2 control R1 dQ_net=-100.0, booked=-100.0, residual=0.0', 'CONTROL T2 PASS: the phantom is counted once and the ledger closes'] []
+  [T3] twin exit=1 control exit=0 (twin_failed=True, control_passed=True, claim_false_message=True)
+        twin tail: ['T3 Eulerian-interior prediction=0.0, measured dQ_net=-100.0'] ['AssertionError: TWIN T3 CLAIM FALSE: the Eulerian interior integral predicts 0 delivery, the ledger measures -100.0']
+        control tail: ['T3 control predicted=-100.0, measured dQ_net=-100.0', 'CONTROL T3 PASS: the moving-boundary flux reproduces the measured delivery'] []
+  [T4] twin exit=1 control exit=0 (twin_failed=True, control_passed=True, claim_false_message=True)
+        twin tail: ["T4 masquerade target-tracking: {'targets': [5.41, 5.9510000000000005], 'values': [5.41, 5.9510000000000005], 'max_move': 0.5410000000000004, 'independent_of_target': False}"] ['AssertionError: TWIN T4 CLAIM FALSE: the masquerade output moves with the target (max move 0.5410)']
+        control tail: ["T4 control target-tracking: {'targets': [5.41, 5.9510000000000005], 'values': [0.14206715526802216, 0.14206715526802216], 'max_move': 0.0, 'independent_of_target': True}", 'CONTROL T4 PASS: the derived number does not move with the target'] []
+
+[C9] numeric twins failed as required: 4/4; controls passed: 4/4 -> PASS
+updated QW5_FORMATION_NORM_results.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

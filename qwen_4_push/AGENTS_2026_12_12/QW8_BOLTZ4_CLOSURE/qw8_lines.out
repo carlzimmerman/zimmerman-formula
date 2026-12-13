@@ -1,0 +1,50 @@
+QW8_BOLTZ4_CLOSURE -- pillar 27: the Boltzmann-engine repair and the full-cosmology grade
+================================================================================================
+
+0. The engine and the settings (frozen)
+   prod : N_k=120 l_max=500 tcl=2.0 dtmax=0.2 n_ref=16 doppler=rec wall=167s steps=5643
+   high : N_k=240 l_max=700 tcl=6.0 dtmax=0.1 n_ref=16 wall=636s steps=10990
+   L3   : N_k=120 l_max=2100 tcl=2.0 wall=593s
+
+1. Recombination rows (inherited, reported)
+   R1 z_rec = 1089.34022 vs 1090.0334067: |ratio-1| = 6.359e-04 (<=0.02) PASS
+   R2 r_s   = 144.29545 Mpc vs 144.20504364: |ratio-1| = 6.269e-04 (<=0.05) PASS
+   l_A = 301.6755 (CAMB 301.8657); eta_rec = 280.21157 Mpc
+
+2. Q-A: the four frozen TT lines
+   C1  prod vs high: max = 94.9679 cv at l = 494 (medians 2-100 6.756e-01, 100-250 3.758, 250-500 53.348) vs 0.1 -> FAIL
+   L3  envelope l=800..2000: corr = 0.9548 vs 0.98; l_D fit = inf, analytic = 702.5 (ratio inf vs |.|<=0.30) -> FAIL
+       D_l at 800/1000/1200/1500/1800/2000 = 6574 8062 10097 25515 23863 64618
+   K3  Poisson residual: subhorizon 5.582e-03 vs 1e-3 (superhorizon 4.934e-02) -> FAIL
+   K-ISW l=2..15: corr = 0.9469 vs 0.95; mean ratio = 1.7038 vs [0.8,1.2] -> FAIL
+       D_l code/CAMB: 2:1753/1048 3:1697/991 4:1626/936 5:1565/893 6:1517/863 7:1480/843 8:1451/831 9:1428/825 10:1410/822 11:1397/823 12:1386/827 13:1378/833 14:1371/840 15:1367/848
+   ==> Q-A = FAIL
+
+3. Q-B: the cosmology beyond TT (both footings separate)
+   B1  TE: corr(l=20..500) = 0.6439 vs 0.90; first three extrema code ['3', '15', '37'] vs CAMB ['3', '12', '33'] (l shifts ['0.000', '0.250', '0.121'], |.|<=0.10) -> FAIL
+   B2  EE: corr(l=10..400) = 0.9143 vs 0.90; geometric mean D_EE ratio (100..400) = 87.0234 vs [0.8,1.2] -> FAIL
+   B3  C_l^phiphi: corr(l=50..1000) = 0.9913 vs 0.95; geometric mean ratio (100..1000) = 94862861189.8034 vs [0.8,1.2] -> FAIL
+       D_l^phiphi code 2:2.547e+05 100:1.612e+02 300:5.468e-03 500:1.216e-03  CAMB 2:8.622e-09 100:1.060e-11 300:4.375e-13 500:8.222e-14
+   B4  P(k): max |P_code/P_CAMB - 1| over 0.02..0.20 = 0.1612 vs 0.15; BAO wiggle amplitude ratio = 1.9485 vs [0.8,1.2]; k_peak ratio = 0.99249 vs 0.02 -> FAIL
+   B5a S8 (GR; both footings identical): code 0.84182 vs CAMB 0.81578, ratio 1.03193 vs 0.05 -> PASS;  sigma8 0.821054 vs 0.795652
+   B5b L180 kernel: sigma8_F/sigma8_L canonical 1.010906 (record 1.00973), alt 1.015448 (record 1.01359) -> control C-G FAIL
+       S8_F canonical 0.87124 / alt 0.87516 (from CAMB's S8; from the code's own S8: 0.85101 / 0.85483)
+   B6  DESI DR2 BAO: chi^2 = 34.5319 / 12 = 2.8777 vs 1.5; max |pull| = 2.864 vs 3 (r_d = 146.86505 Mpc) -> FAIL
+
+4. Controls
+   C-U unit identity: the predecessor's committed D_2 prints as 788.7 (with 1e12); x7.42826 = 5858.4; /CAMB = 5.5910 (target 5.59 +-0.5%) -> PASS
+   C-B K1 no-op: the twin-cost line run twice: max relative difference 0.000e+00 vs 1e-10 -> PASS
+   C-F Bessel evaluator vs scipy.spherical_jn: max relative error 1.129e-10 over l=2..2100 -> PASS
+   C-Q quadrature n_ref 16 vs 32: max |dD_l|/D_l over l=2..500 = 5.290e-02 vs 2e-2 -> FAIL
+       -> C1 downgraded to NO VERDICT (the row it guards cannot be read); Q-A stays FAIL because L3, K3 and K-ISW fail on their own measurements
+   C-PP lensing normalisation: CAMB's own Weyl through this lane's phi-phi integral reproduces CAMB's C_l^phiphi: mean ratio 0.00054, |mean-1| = 9.995e-01 (line 1e-3), corr 0.88444 -> FAIL
+       -> B3 downgraded to NO VERDICT (the row it guards cannot be read)
+   C-Z footing identity (canonical vs alt, a0 differs): max relative difference over TT/TE/EE/PP = 0.000e+00 (must be 0) -> PASS
+   C-G is reported with B5b above; C-R with R1/R2 above.
+
+5. The words
+   Q-A = FAIL (C1 NO VERDICT by C-Q; L3, K3, K-ISW measured FAIL)   (C1 94.9679, L3 corr 0.9548, K3 5.582e-03, K-ISW corr 0.9469, mean ratio 1.704)
+   Q-B = B1 FAIL | B2 FAIL | B3 NO VERDICT | B4 FAIL | B5 PASS | B6 FAIL (B5b growth-kernel row: NO VERDICT (control C-G fails))
+
+Termination: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED;
+footings never pooled; adopts nothing; changes no gate word.

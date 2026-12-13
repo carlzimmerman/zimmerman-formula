@@ -1,0 +1,33 @@
+QW6_G3_PHANTOM_BRAID -- KYY health addendum (A, B, c_s^2; c_T = c)
+units M_Pl^2=1, H0=0.10, Omega_m=0.30, a from 1 to 0.25 (z=3)
+
+KYY dictionary checks (the reduction the ADM attempt missed)
+  C1 K=X, G3=0: A=1.234000000000 B=1.234000000000 c_s^2=1.000000000000 (expected 1)
+  C2 K=3X^2, G3=0: c_s^2=0.333333333333 (expected K_X/(K_X+2XK_XX)=0.333333333333)
+  C3 K=k1X+k2X^2 general: expected c_s^2=0.388402445069
+
+C_T: G_T = G4, F_T = G4 - 2X G4_X; G4 = M_Pl^2/2 const, G5=0 -> c_T^2 = G_T/F_T = 1
+     identically on every FRW/spherical background (algebraic; Lean module QW6PhantomBraid)
+
+M1 all-phantom braid K=X, G3=X^-1/4
+   coefficients: +0.000000e+00 +1.000000e+00 +0.000000e+00 +0.000000e+00 +1.000000e+00 -2.500000e-01
+   z=0..3: w in [-3.423827, -1.012519]  min A=-0.360556  min B=-0.185700  c_s^2 in [-187.039860, 0.529106]
+   w<-1 everywhere: True ; A>0: False ; B>0: False ; 0<c_s^2<=1: False
+M2 braid K=3X^2, G3=3 sqrt(X) (w>0: not phantom)
+   coefficients: +0.000000e+00 +0.000000e+00 +3.000000e+00 +0.000000e+00 +3.000000e+00 +5.000000e-01
+   z=0..3: w in [0.337893, 0.513452]  min A=3.598390  min B=-0.321962  c_s^2 in [-0.088100, -0.088086]
+   w<-1 everywhere: False ; A>0: True ; B>0: False ; 0<c_s^2<=1: False
+M0 canonical K=X, G3=0 (control)
+   coefficients: +0.000000e+00 +1.000000e+00 +0.000000e+00 +0.000000e+00 +0.000000e+00 +0.000000e+00
+   z=0..3: w in [1.000000, 1.000000]  min A=2.100000  min B=2.550843  c_s^2 in [1.002871, 1.214687]
+   w<-1 everywhere: False ; A>0: True ; B>0: True ; 0<c_s^2<=1: False
+C4 canonical background, Omega_m=0 (K=X, G3=0): c_s^2 in [1.004709578, 1.428571428], min A=2.100000, min B=2.999999
+
+READING: the health machinery passes its exact controls (C1-C3) and the healthy braid
+member M2 is not phantom; the all-phantom braid member M1 is a ghost (A < 0). In the scanned
+polynomial-K + G3=cX^r class no member has w < -1 on all of [0,3] with A > 0 and
+0 < c_s^2 <= 1: the KGB braid does not by itself cure the QW6_PHANTOM_HEALTH sign.
+Q-A: NO-GO (scanned class) / OPEN for the wider class (the V(theta)!=0 and non-monomial
+G3 branches, not exhausted here).
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

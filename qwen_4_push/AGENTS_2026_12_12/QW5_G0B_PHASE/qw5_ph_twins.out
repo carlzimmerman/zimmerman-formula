@@ -1,0 +1,38 @@
+== TWIN T1_phase_max_masquerade.py: exit 1 -> FAILED AS REQUIRED
+   T1 canonical: max_t D 1.06858 / D_bar 0.025495 = 41.91 (max >= 1: True; D_bar < 1: True) -> CAUGHT
+   T1 alt      : max_t D 0.90857 / D_bar 0.023443 = 38.76 (max >= 1: False; D_bar < 1: True) -> CAUGHT
+   T1 phase-maximum masquerade: FAILED AS REQUIRED
+== TWIN T2_ratio_of_averages.py: exit 1 -> FAILED AS REQUIRED
+   T2 canonical: <Q>/<C_law> = 0.008922 vs D_bar = 0.025495; rel difference 0.650 -> CAUGHT
+   T2 alt      : <Q>/<C_law> = 0.007846 vs D_bar = 0.023443; rel difference 0.665 -> CAUGHT
+   T2 ratio-of-averages masquerade: FAILED AS REQUIRED
+== TWIN T3_pinned_phase.py: exit 1 -> FAILED AS REQUIRED
+   T3 canonical: pericentre-pinned D 0.443054 (R 1.49 kpc) / D_bar 0.025495 = 17.38 (apocentre pin 0.004908) -> CAUGHT
+   T3 alt      : pericentre-pinned D 0.444610 (R 1.34 kpc) / D_bar 0.023443 = 18.97 (apocentre pin 0.004348) -> CAUGHT
+   T3 pinned-phase masquerade: FAILED AS REQUIRED
+== TWIN T4_one_cycle.py: exit 1 -> FAILED AS REQUIRED
+   T4 canonical: one-cycle mean 0.021981 vs D_bar 0.025495 (rel 0.138); n_c 1 < 5 -> REJECTED (gate fires)
+   T4 alt      : one-cycle mean 0.019674 vs D_bar 0.023443 (rel 0.161); n_c 1 < 5 -> REJECTED (gate fires)
+   T4 one-cycle masquerade: FAILED AS REQUIRED
+== CONTROL C1_null_reproduction.py: exit 0 -> PASS
+   C1 canonical logM 10.45: 667 rows x 72 columns; bit-identical = True; max rel dev = 0.000e+00 -> PASS
+   C1 null reproduction: PASS
+== CONTROL C1b_dense_equivalence.py: exit 0 -> PASS
+   C1b alt      : D(R_fold) at z = 0.3001 = 0.004192729 vs SURFACE's committed 0.004192729; rel 0.00e+00 (vs the REPORT's rounded 0.00419: 6.5e-04) -> PASS
+   C1b dense-cadence equivalence: PASS
+== CONTROL C2_ms_reproduction.py: exit 0 -> PASS
+   C2 alt       logM 11.50: D_ext(z=0) = 0.007535460 vs committed 0.007535460; rel 0.00e+00 -> PASS
+   C2 MS-arm reproduction: PASS
+== CONTROL C3_analytic_estimator.py: exit 0 -> PASS
+   C3 C asymmetric piecewise-linear : D_bar = 1.000090000000; exact 1.000090000000; rel 2.22e-16; n_c 13 (exact 13) -> PASS
+   C3 analytic phase-average estimator: PASS
+== CONTROL C4_quadrature_order.py: exit 0 -> PASS
+   C4 trapezoid error at h = 0.002 Gyr: 9.717e-08 (n_c 13); at h = 0.02 Gyr: 9.717e-06 (n_c 13); ratio 100.0 (second order = 100, gate >= 50) -> PASS
+   C4 quadrature order: PASS
+== CONTROL C5_benchmark_reader.py: exit 0 -> PASS
+   C5 alt      : D_3(bench) = 0.07770 vs frozen 0.07770; rel 1.60e-05; z cells 0.08189 / 0.05119 -> PASS
+   C5 frozen benchmark reader: PASS
+
+twins failing as required: 4/4; controls passing: 6/6
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

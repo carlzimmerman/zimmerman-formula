@@ -1,0 +1,224 @@
+====================================================================================================
+QW5_CARRIER_STATIONARY  S1-S8   the full member 0 -> 3.5 x_ta against the record F[C,Q]
+====================================================================================================
+frozen criteria: FROZEN_CRITERIA.md (commit 230edb8584); thresholds printed with every measured number
+footings never pooled: canonical a0 = 9.3603e-11 m/s^2, alt a0 = 1.1312e-10 m/s^2 (A0 dict below)
+
+----------------------------------------------------------------------------------------------------
+c|canonical   footing a0 = 9.3603e-11 m/s^2
+   eta=1.812092044  x_ta=112.124741687  u_m=22.424948337  U=3.5x_ta=392.436595903  b=eta x_ta=203.180352  X=59.486124
+S1 reconstruction : C(0.8x)=113.069458747 vs capture 113.069458747 (rel 2.82e-12, th 1e-09) ; C(x)=118.899446481 vs 118.899446481 (rel 1.67e-12) ;
+    C(3.5x)=-3.90e-18 vs -3.90e-18 (|dev| 4.56e-21) ; coefficients max|dev| 2.12e-16 (th 1e-09) ; root -620.434363745 vs -620.434363745 (|dev| 3.87e-12) ; Q(u_m) rel 0.00e+00  => PASS
+    note: the results-JSON cell C(0.8x), C(x) are 40001-node composite-grid interpolations; the deviation from them is C(0.8x) rel 9.23e-08, C(x) rel 2.50e-09 (reported, not gated beyond 1e-06)
+    solver: rms residual 1.00e-10 (tol 1e-10) ; nodes 27263 ; Cmax=118.924884504
+S2 inner residual  : max|R4| = 1.155e-14 (th 1e-09) at 2001 nodes ; ladder 501/2001/8001: 1.11e-14 1.15e-14 1.15e-14  => PASS
+    R5 form (flux)  : max|R5| = 2.130e-13  (= R4/(eta^2 u^2) ; same zero set)
+S3 annulus residual: (a) max|R4| at the member own collocation nodes = 2.842e-14 (th 1e-08, nodes 22144)  => PASS
+    (b) dense 40001-node grid: max|R4| = 4.025e-09 at u=392.4273 (3.49992 x_ta), rms 9.127e-11 (cubic-interpolant representation error between nodes; ladder below)
+    R5 form at nodes: max|R5| = 2.168e-19 ; at dense grid: 8.490e-14
+S4 join at u_m     : [C]=4.36e-09 (th 1e-09*max(1,Cmax)) [C_u]=2.28e-09 (th 1e-08) [C_uu]=1.14e-09 (th 1e-06) [Q]=3.95e-09 (th 1e-09)  => PASS
+    delta coefficient D_m = [C_u]/(eta^2 u_m^2) = 1.38e-12 (th 1e-08) ; [R4] at the join = 1.33e-14 (th 1e-06)
+    Q_u at the join: inner Q_in′(u_m) = 2.433607 ; record Q_rec′(u_m^-) = 2.433607, Q_rec′(u_m^+) = 1.515882 (the record charge has its own shell-edge kink: |Q_rec^+ - Q_rec^-| = 0.917726) ; W′ jump = 9.68e-13 (th 1e-02, bounded => no delta)
+S5 boundary slots  : (a) Dirichlet C(0)=+0.00e+00 (th 1e-12) C(3.5x)=-3.90e-18 (th 1e-09*max(1,Cmax))  => PASS
+    (b) origin slot coefficient B_0 = -lim C_u/(eta^2 u^2) = -3 c3/eta^2 = -1.647159e-02 ; carrier density rho(0+) = 3 c3/(4 pi) = +4.304137e-03
+    (c) outer slot coefficient B_U = +C_u(U)/(eta^2 U^2) = -2.144038e-04 (C_u(U) = -1.084256e+02)
+    (d) NATURAL conditions would be C_u(0+)=0 (i.e. c3=0) and C_u(U)=0: the member is 1.6472e-02 and 1.0843e+02 away from them => the member is DIRICHLET at both ends, which is what THEORY.md requires ("matching boundary values on a finite annulus")  => PASS
+S6 second variation: (a) max|p| = 1.4876e-03 (th 1e+00) so W″ = 1/(1-|p|)^2 in [1.000000, 1.002982] > 0  => PASS
+    (b) Rayleigh gap lambda1 (Galerkin, k(0)=k(U)=0): 1.000040 / 1.000040 (meshes), 1.000040 (inner cutoff 10x) ; drift 1.05e-09 (th 5.0e-02) ; exact bound lambda1 >= min W″ >= 1  => PASS
+S7 the Q slot      : max|dF/dQ| = max|W′(p)| = 1.489777e-03 (gate: > 1e-9, i.e. the member is NOT stationary under a variation of Q)  => PASS
+S8 weak form       : worst Dirichlet |dF|/A = 6.719e-12 (cx_0.25) over 12 test functions (th 1e-05)  => PASS
+    quadrature 10 vs 20 nodes: max |dA|/A = 2.94e-13, max |dF|/A = 2.26e-13 (frozen th 1e-09)  => PASS
+    elements per test function: 22766 .. 24693 (member spline nodes, the join, record shell edges, charge kinks, support endpoints, every sign change of base*phi_u and W′(p)*phi)
+    dF for the four global polynomials: poly_1_1=-3.36e-16 poly_1_2=-2.69e-16 poly_2_1=-6.79e-17 poly_2_2=-5.30e-17
+    free-end probe free_U_s   : dF=-2.144038e-04 ; boundary slot F(U)phi(U)-F(0)phi(0) = -2.144038e-04 ; bulk part +4.31e-16 ; residual of the identity 8.55e-16
+    free-end probe free_U_s2  : dF=-2.144038e-04 ; boundary slot F(U)phi(U)-F(0)phi(0) = -2.144038e-04 ; bulk part +8.86e-17 ; residual of the identity 1.77e-16
+    free-end probe free_0_1ms : dF=-1.647159e-02 ; boundary slot F(U)phi(U)-F(0)phi(0) = -1.647159e-02 ; bulk part +1.54e-15 ; residual of the identity 2.96e-15
+    action test act_s3 : half the second variation = 2.022464e-06 ; fitted c2 = 2.022464e-06 (dev 8.25e-08) ; fitted c1 = -4.358e-15 vs the weak-form first variation dF[k] = -1.116e-17 ; dF(eps)/eps^2 = +2.022464e-06 +2.022464e-06 +2.022464e-06 +2.022464e-06 +2.022464e-06
+    action test act_cx : half the second variation = 8.308578e-05 ; fitted c2 = 8.308588e-05 (dev 1.21e-06) ; fitted c1 = -2.610e-12 vs the weak-form first variation dF[k] = -4.483e-19 ; dF(eps)/eps^2 = +8.308587e-05 +8.308582e-05 +8.308580e-05 +8.308579e-05 +8.308578e-05
+   MEMBER c|canonical : S1 PASS S2 PASS S3a PASS S4 PASS S5 PASS S6 PASS S7 PASS S8 PASS => ALL GATES PASS
+
+----------------------------------------------------------------------------------------------------
+m|canonical   footing a0 = 9.3603e-11 m/s^2
+   eta=1.812092044  x_ta=112.124741687  u_m=22.424948337  U=3.5x_ta=392.436595903  b=eta x_ta=203.180352  X=59.486124
+S1 reconstruction : C(0.8x)=113.123929534 vs capture 113.123929534 (rel 2.32e-14, th 1e-09) ; C(x)=118.900061051 vs 118.900061051 (rel 2.70e-12) ;
+    C(3.5x)=-6.70e-18 vs -6.70e-18 (|dev| 3.62e-21) ; coefficients max|dev| 2.12e-16 (th 1e-09) ; root -635.116637588 vs -635.116637588 (|dev| 6.37e-12) ; Q(u_m) rel 0.00e+00  => PASS
+    note: the results-JSON cell C(0.8x), C(x) are 40001-node composite-grid interpolations; the deviation from them is C(0.8x) rel 9.23e-08, C(x) rel 2.48e-09 (reported, not gated beyond 1e-06)
+    solver: rms residual 1.00e-10 (tol 1e-10) ; nodes 27282 ; Cmax=118.925065359
+S2 inner residual  : max|R4| = 1.155e-14 (th 1e-09) at 2001 nodes ; ladder 501/2001/8001: 1.14e-14 1.15e-14 1.18e-14  => PASS
+    R5 form (flux)  : max|R5| = 1.435e-13  (= R4/(eta^2 u^2) ; same zero set)
+S3 annulus residual: (a) max|R4| at the member own collocation nodes = 2.842e-14 (th 1e-08, nodes 22142)  => PASS
+    (b) dense 40001-node grid: max|R4| = 4.038e-09 at u=392.4273 (3.49992 x_ta), rms 9.129e-11 (cubic-interpolant representation error between nodes; ladder below)
+    R5 form at nodes: max|R5| = 3.253e-19 ; at dense grid: 8.491e-14
+S4 join at u_m     : [C]=4.35e-09 (th 1e-09*max(1,Cmax)) [C_u]=2.28e-09 (th 1e-08) [C_uu]=1.13e-09 (th 1e-06) [Q]=3.93e-09 (th 1e-09)  => PASS
+    delta coefficient D_m = [C_u]/(eta^2 u_m^2) = 1.38e-12 (th 1e-08) ; [R4] at the join = 5.11e-15 (th 1e-06)
+    Q_u at the join: inner Q_in′(u_m) = 2.427269 ; record Q_rec′(u_m^-) = 2.427269, Q_rec′(u_m^+) = 1.507541 (the record charge has its own shell-edge kink: |Q_rec^+ - Q_rec^-| = 0.919728) ; W′ jump = 9.64e-13 (th 1e-02, bounded => no delta)
+S5 boundary slots  : (a) Dirichlet C(0)=+0.00e+00 (th 1e-12) C(3.5x)=-6.70e-18 (th 1e-09*max(1,Cmax))  => PASS
+    (b) origin slot coefficient B_0 = -lim C_u/(eta^2 u^2) = -3 c3/eta^2 = -1.704019e-02 ; carrier density rho(0+) = 3 c3/(4 pi) = +4.452718e-03
+    (c) outer slot coefficient B_U = +C_u(U)/(eta^2 U^2) = -2.144038e-04 (C_u(U) = -1.084256e+02)
+    (d) NATURAL conditions would be C_u(0+)=0 (i.e. c3=0) and C_u(U)=0: the member is 1.7040e-02 and 1.0843e+02 away from them => the member is DIRICHLET at both ends, which is what THEORY.md requires ("matching boundary values on a finite annulus")  => PASS
+S6 second variation: (a) max|p| = 1.5400e-03 (th 1e+00) so W″ = 1/(1-|p|)^2 in [1.000000, 1.003087] > 0  => PASS
+    (b) Rayleigh gap lambda1 (Galerkin, k(0)=k(U)=0): 1.000040 / 1.000040 (meshes), 1.000040 (inner cutoff 10x) ; drift 1.05e-09 (th 5.0e-02) ; exact bound lambda1 >= min W″ >= 1  => PASS
+S7 the Q slot      : max|dF/dQ| = max|W′(p)| = 1.542352e-03 (gate: > 1e-9, i.e. the member is NOT stationary under a variation of Q)  => PASS
+S8 weak form       : worst Dirichlet |dF|/A = 6.643e-12 (cx_0.25) over 12 test functions (th 1e-05)  => PASS
+    quadrature 10 vs 20 nodes: max |dA|/A = 2.18e-13, max |dF|/A = 1.68e-13 (frozen th 1e-09)  => PASS
+    elements per test function: 22764 .. 24693 (member spline nodes, the join, record shell edges, charge kinks, support endpoints, every sign change of base*phi_u and W′(p)*phi)
+    dF for the four global polynomials: poly_1_1=-3.36e-16 poly_1_2=-2.69e-16 poly_2_1=-6.72e-17 poly_2_2=-5.25e-17
+    free-end probe free_U_s   : dF=-2.144038e-04 ; boundary slot F(U)phi(U)-F(0)phi(0) = -2.144038e-04 ; bulk part +4.25e-16 ; residual of the identity 8.48e-16
+    free-end probe free_U_s2  : dF=-2.144038e-04 ; boundary slot F(U)phi(U)-F(0)phi(0) = -2.144038e-04 ; bulk part +8.74e-17 ; residual of the identity 1.75e-16
+    free-end probe free_0_1ms : dF=-1.704019e-02 ; boundary slot F(U)phi(U)-F(0)phi(0) = -1.704019e-02 ; bulk part +1.52e-15 ; residual of the identity 3.02e-15
+    action test act_s3 : half the second variation = 2.022464e-06 ; fitted c2 = 2.022464e-06 (dev 8.25e-08) ; fitted c1 = -4.376e-15 vs the weak-form first variation dF[k] = -1.104e-17 ; dF(eps)/eps^2 = +2.022464e-06 +2.022464e-06 +2.022464e-06 +2.022464e-06 +2.022464e-06
+    action test act_cx : half the second variation = 8.308578e-05 ; fitted c2 = 8.308588e-05 (dev 1.21e-06) ; fitted c1 = -2.610e-12 vs the weak-form first variation dF[k] = -5.553e-19 ; dF(eps)/eps^2 = +8.308587e-05 +8.308582e-05 +8.308580e-05 +8.308579e-05 +8.308578e-05
+   MEMBER m|canonical : S1 PASS S2 PASS S3a PASS S4 PASS S5 PASS S6 PASS S7 PASS S8 PASS => ALL GATES PASS
+
+----------------------------------------------------------------------------------------------------
+p|canonical   footing a0 = 9.3603e-11 m/s^2
+   eta=1.812092044  x_ta=112.124741687  u_m=22.424948337  U=3.5x_ta=392.436595903  b=eta x_ta=203.180352  X=59.486124
+S1 reconstruction : C(0.8x)=113.012086435 vs capture 113.012086435 (rel 3.24e-12, th 1e-09) ; C(x)=118.898799174 vs 118.898799174 (rel 2.90e-12) ;
+    C(3.5x)=-6.70e-18 vs -6.70e-18 (|dev| 3.62e-21) ; coefficients max|dev| 3.75e-16 (th 1e-09) ; root -604.970019993 vs -604.970019993 (|dev| 1.90e-11) ; Q(u_m) rel 0.00e+00  => PASS
+    note: the results-JSON cell C(0.8x), C(x) are 40001-node composite-grid interpolations; the deviation from them is C(0.8x) rel 9.24e-08, C(x) rel 2.52e-09 (reported, not gated beyond 1e-06)
+    solver: rms residual 1.00e-10 (tol 1e-10) ; nodes 27243 ; Cmax=118.924695636
+S2 inner residual  : max|R4| = 1.155e-14 (th 1e-09) at 2001 nodes ; ladder 501/2001/8001: 1.15e-14 1.15e-14 1.18e-14  => PASS
+    R5 form (flux)  : max|R5| = 1.407e-13  (= R4/(eta^2 u^2) ; same zero set)
+S3 annulus residual: (a) max|R4| at the member own collocation nodes = 2.842e-14 (th 1e-08, nodes 22146)  => PASS
+    (b) dense 40001-node grid: max|R4| = 4.038e-09 at u=392.4273 (3.49992 x_ta), rms 9.130e-11 (cubic-interpolant representation error between nodes; ladder below)
+    R5 form at nodes: max|R5| = 3.253e-19 ; at dense grid: 8.478e-14
+S4 join at u_m     : [C]=4.38e-09 (th 1e-09*max(1,Cmax)) [C_u]=2.28e-09 (th 1e-08) [C_uu]=1.15e-09 (th 1e-06) [Q]=3.96e-09 (th 1e-09)  => PASS
+    delta coefficient D_m = [C_u]/(eta^2 u_m^2) = 1.38e-12 (th 1e-08) ; [R4] at the join = 2.60e-14 (th 1e-06)
+    Q_u at the join: inner Q_in′(u_m) = 2.440284 ; record Q_rec′(u_m^-) = 2.440284, Q_rec′(u_m^+) = 1.524667 (the record charge has its own shell-edge kink: |Q_rec^+ - Q_rec^-| = 0.915617) ; W′ jump = 9.72e-13 (th 1e-02, bounded => no delta)
+S5 boundary slots  : (a) Dirichlet C(0)=+0.00e+00 (th 1e-12) C(3.5x)=-6.70e-18 (th 1e-09*max(1,Cmax))  => PASS
+    (b) origin slot coefficient B_0 = -lim C_u/(eta^2 u^2) = -3 c3/eta^2 = -1.587269e-02 ; carrier density rho(0+) = 3 c3/(4 pi) = +4.147641e-03
+    (c) outer slot coefficient B_U = +C_u(U)/(eta^2 U^2) = -2.144038e-04 (C_u(U) = -1.084256e+02)
+    (d) NATURAL conditions would be C_u(0+)=0 (i.e. c3=0) and C_u(U)=0: the member is 1.5873e-02 and 1.0843e+02 away from them => the member is DIRICHLET at both ends, which is what THEORY.md requires ("matching boundary values on a finite annulus")  => PASS
+S6 second variation: (a) max|p| = 1.4324e-03 (th 1e+00) so W″ = 1/(1-|p|)^2 in [1.000000, 1.002871] > 0  => PASS
+    (b) Rayleigh gap lambda1 (Galerkin, k(0)=k(U)=0): 1.000040 / 1.000040 (meshes), 1.000040 (inner cutoff 10x) ; drift 1.05e-09 (th 5.0e-02) ; exact bound lambda1 >= min W″ >= 1  => PASS
+S7 the Q slot      : max|dF/dQ| = max|W′(p)| = 1.434443e-03 (gate: > 1e-9, i.e. the member is NOT stationary under a variation of Q)  => PASS
+S8 weak form       : worst Dirichlet |dF|/A = 6.751e-12 (cx_0.25) over 12 test functions (th 1e-05)  => PASS
+    quadrature 10 vs 20 nodes: max |dA|/A = 2.16e-13, max |dF|/A = 1.71e-13 (frozen th 1e-09)  => PASS
+    elements per test function: 22768 .. 24697 (member spline nodes, the join, record shell edges, charge kinks, support endpoints, every sign change of base*phi_u and W′(p)*phi)
+    dF for the four global polynomials: poly_1_1=-3.47e-16 poly_1_2=-2.78e-16 poly_2_1=-6.88e-17 poly_2_2=-5.38e-17
+    free-end probe free_U_s   : dF=-2.144038e-04 ; boundary slot F(U)phi(U)-F(0)phi(0) = -2.144038e-04 ; bulk part +4.34e-16 ; residual of the identity 8.70e-16
+    free-end probe free_U_s2  : dF=-2.144038e-04 ; boundary slot F(U)phi(U)-F(0)phi(0) = -2.144038e-04 ; bulk part +8.92e-17 ; residual of the identity 1.78e-16
+    free-end probe free_0_1ms : dF=-1.587269e-02 ; boundary slot F(U)phi(U)-F(0)phi(0) = -1.587269e-02 ; bulk part +1.55e-15 ; residual of the identity 3.14e-15
+    action test act_s3 : half the second variation = 2.022464e-06 ; fitted c2 = 2.022464e-06 (dev 8.25e-08) ; fitted c1 = -4.364e-15 vs the weak-form first variation dF[k] = -1.128e-17 ; dF(eps)/eps^2 = +2.022464e-06 +2.022464e-06 +2.022464e-06 +2.022464e-06 +2.022464e-06
+    action test act_cx : half the second variation = 8.308578e-05 ; fitted c2 = 8.308588e-05 (dev 1.21e-06) ; fitted c1 = -2.610e-12 vs the weak-form first variation dF[k] = -5.554e-19 ; dF(eps)/eps^2 = +8.308587e-05 +8.308582e-05 +8.308580e-05 +8.308579e-05 +8.308578e-05
+   MEMBER p|canonical : S1 PASS S2 PASS S3a PASS S4 PASS S5 PASS S6 PASS S7 PASS S8 PASS => ALL GATES PASS
+
+----------------------------------------------------------------------------------------------------
+c|alt   footing a0 = 1.1312e-10 m/s^2
+   eta=1.648372800  x_ta=123.272717361  u_m=24.654543472  U=3.5x_ta=431.454510763  b=eta x_ta=203.199394  X=59.502850
+S1 reconstruction : C(0.8x)=113.189555288 vs capture 113.189555288 (rel 9.63e-13, th 1e-09) ; C(x)=118.933881755 vs 118.933881755 (rel 2.44e-12) ;
+    C(3.5x)=+2.38e-18 vs +2.38e-18 (|dev| 3.86e-21) ; coefficients max|dev| 1.61e-16 (th 1e-09) ; root -644.404148958 vs -644.404148958 (|dev| 9.09e-12) ; Q(u_m) rel 0.00e+00  => PASS
+    note: the results-JSON cell C(0.8x), C(x) are 40001-node composite-grid interpolations; the deviation from them is C(0.8x) rel 9.23e-08, C(x) rel 2.46e-09 (reported, not gated beyond 1e-06)
+    solver: rms residual 1.00e-10 (tol 1e-10) ; nodes 26355 ; Cmax=118.958622549
+S2 inner residual  : max|R4| = 9.659e-15 (th 1e-09) at 2001 nodes ; ladder 501/2001/8001: 9.66e-15 9.66e-15 9.88e-15  => PASS
+    R5 form (flux)  : max|R5| = 5.122e-14  (= R4/(eta^2 u^2) ; same zero set)
+S3 annulus residual: (a) max|R4| at the member own collocation nodes = 2.842e-14 (th 1e-08, nodes 21355)  => PASS
+    (b) dense 40001-node grid: max|R4| = 3.337e-09 at u=431.4443 (3.49992 x_ta), rms 7.676e-11 (cubic-interpolant representation error between nodes; ladder below)
+    R5 form at nodes: max|R5| = 2.168e-19 ; at dense grid: 9.452e-14
+S4 join at u_m     : [C]=3.94e-09 (th 1e-09*max(1,Cmax)) [C_u]=1.88e-09 (th 1e-08) [C_uu]=8.50e-10 (th 1e-06) [Q]=3.57e-09 (th 1e-09)  => PASS
+    delta coefficient D_m = [C_u]/(eta^2 u_m^2) = 1.14e-12 (th 1e-08) ; [R4] at the join = 1.69e-14 (th 1e-06)
+    Q_u at the join: inner Q_in′(u_m) = 2.204821 ; record Q_rec′(u_m^-) = 2.204821, Q_rec′(u_m^+) = 1.366885 (the record charge has its own shell-edge kink: |Q_rec^+ - Q_rec^-| = 0.837936) ; W′ jump = 7.23e-13 (th 1e-02, bounded => no delta)
+S5 boundary slots  : (a) Dirichlet C(0)=+0.00e+00 (th 1e-12) C(3.5x)=+2.38e-18 (th 1e-09*max(1,Cmax))  => PASS
+    (b) origin slot coefficient B_0 = -lim C_u/(eta^2 u^2) = -3 c3/eta^2 = -1.582147e-02 ; carrier density rho(0+) = 3 c3/(4 pi) = +3.420960e-03
+    (c) outer slot coefficient B_U = +C_u(U)/(eta^2 U^2) = -1.950466e-04 (C_u(U) = -9.865506e+01)
+    (d) NATURAL conditions would be C_u(0+)=0 (i.e. c3=0) and C_u(U)=0: the member is 1.5821e-02 and 9.8655e+01 away from them => the member is DIRICHLET at both ends, which is what THEORY.md requires ("matching boundary values on a finite annulus")  => PASS
+S6 second variation: (a) max|p| = 1.3014e-03 (th 1e+00) so W″ = 1/(1-|p|)^2 in [1.000000, 1.002608] > 0  => PASS
+    (b) Rayleigh gap lambda1 (Galerkin, k(0)=k(U)=0): 1.000040 / 1.000040 (meshes), 1.000040 (inner cutoff 10x) ; drift 9.86e-10 (th 5.0e-02) ; exact bound lambda1 >= min W″ >= 1  => PASS
+S7 the Q slot      : max|dF/dQ| = max|W′(p)| = 1.303125e-03 (gate: > 1e-9, i.e. the member is NOT stationary under a variation of Q)  => PASS
+S8 weak form       : worst Dirichlet |dF|/A = 6.943e-12 (cx_0.25) over 12 test functions (th 1e-05)  => PASS
+    quadrature 10 vs 20 nodes: max |dA|/A = 1.58e-13, max |dF|/A = 3.27e-13 (frozen th 1e-09)  => PASS
+    elements per test function: 21977 .. 23981 (member spline nodes, the join, record shell edges, charge kinks, support endpoints, every sign change of base*phi_u and W′(p)*phi)
+    dF for the four global polynomials: poly_1_1=-3.18e-16 poly_1_2=-2.55e-16 poly_2_1=-6.28e-17 poly_2_2=-4.95e-17
+    free-end probe free_U_s   : dF=-1.950466e-04 ; boundary slot F(U)phi(U)-F(0)phi(0) = -1.950466e-04 ; bulk part +3.99e-16 ; residual of the identity 7.97e-16
+    free-end probe free_U_s2  : dF=-1.950466e-04 ; boundary slot F(U)phi(U)-F(0)phi(0) = -1.950466e-04 ; bulk part +7.99e-17 ; residual of the identity 1.60e-16
+    free-end probe free_0_1ms : dF=-1.582147e-02 ; boundary slot F(U)phi(U)-F(0)phi(0) = -1.582147e-02 ; bulk part +1.46e-15 ; residual of the identity 2.89e-15
+    action test act_s3 : half the second variation = 1.839565e-06 ; fitted c2 = 1.839566e-06 (dev 6.84e-08) ; fitted c1 = -3.318e-15 vs the weak-form first variation dF[k] = -1.053e-17 ; dF(eps)/eps^2 = +1.839566e-06 +1.839565e-06 +1.839565e-06 +1.839565e-06 +1.839565e-06
+    action test act_cx : half the second variation = 7.557204e-05 ; fitted c2 = 7.557211e-05 (dev 1.00e-06) ; fitted c1 = -1.964e-12 vs the weak-form first variation dF[k] = -7.309e-19 ; dF(eps)/eps^2 = +7.557211e-05 +7.557207e-05 +7.557206e-05 +7.557205e-05 +7.557204e-05
+   MEMBER c|alt : S1 PASS S2 PASS S3a PASS S4 PASS S5 PASS S6 PASS S7 PASS S8 PASS => ALL GATES PASS
+
+----------------------------------------------------------------------------------------------------
+m|alt   footing a0 = 1.1312e-10 m/s^2
+   eta=1.648372800  x_ta=123.272717361  u_m=24.654543472  U=3.5x_ta=431.454510763  b=eta x_ta=203.199394  X=59.502850
+S1 reconstruction : C(0.8x)=113.228984688 vs capture 113.228984688 (rel 4.15e-12, th 1e-09) ; C(x)=118.934326578 vs 118.934326578 (rel 3.63e-12) ;
+    C(3.5x)=+2.38e-18 vs +2.38e-18 (|dev| 3.86e-21) ; coefficients max|dev| 4.16e-17 (th 1e-09) ; root -655.032149913 vs -655.032149913 (|dev| 1.02e-12) ; Q(u_m) rel 0.00e+00  => PASS
+    note: the results-JSON cell C(0.8x), C(x) are 40001-node composite-grid interpolations; the deviation from them is C(0.8x) rel 9.22e-08, C(x) rel 2.45e-09 (reported, not gated beyond 1e-06)
+    solver: rms residual 1.00e-10 (tol 1e-10) ; nodes 26365 ; Cmax=118.958755063
+S2 inner residual  : max|R4| = 9.770e-15 (th 1e-09) at 2001 nodes ; ladder 501/2001/8001: 9.66e-15 9.77e-15 9.77e-15  => PASS
+    R5 form (flux)  : max|R5| = 5.402e-14  (= R4/(eta^2 u^2) ; same zero set)
+S3 annulus residual: (a) max|R4| at the member own collocation nodes = 2.842e-14 (th 1e-08, nodes 21352)  => PASS
+    (b) dense 40001-node grid: max|R4| = 3.337e-09 at u=431.4443 (3.49992 x_ta), rms 7.676e-11 (cubic-interpolant representation error between nodes; ladder below)
+    R5 form at nodes: max|R5| = 2.168e-19 ; at dense grid: 9.452e-14
+S4 join at u_m     : [C]=3.93e-09 (th 1e-09*max(1,Cmax)) [C_u]=1.88e-09 (th 1e-08) [C_uu]=8.46e-10 (th 1e-06) [Q]=3.56e-09 (th 1e-09)  => PASS
+    delta coefficient D_m = [C_u]/(eta^2 u_m^2) = 1.14e-12 (th 1e-08) ; [R4] at the join = 1.73e-14 (th 1e-06)
+    Q_u at the join: inner Q_in′(u_m) = 2.200648 ; record Q_rec′(u_m^-) = 2.200648, Q_rec′(u_m^+) = 1.361394 (the record charge has its own shell-edge kink: |Q_rec^+ - Q_rec^-| = 0.839254) ; W′ jump = 7.21e-13 (th 1e-02, bounded => no delta)
+S5 boundary slots  : (a) Dirichlet C(0)=+0.00e+00 (th 1e-12) C(3.5x)=+2.38e-18 (th 1e-09*max(1,Cmax))  => PASS
+    (b) origin slot coefficient B_0 = -lim C_u/(eta^2 u^2) = -3 c3/eta^2 = -1.619578e-02 ; carrier density rho(0+) = 3 c3/(4 pi) = +3.501892e-03
+    (c) outer slot coefficient B_U = +C_u(U)/(eta^2 U^2) = -1.950466e-04 (C_u(U) = -9.865506e+01)
+    (d) NATURAL conditions would be C_u(0+)=0 (i.e. c3=0) and C_u(U)=0: the member is 1.6196e-02 and 9.8655e+01 away from them => the member is DIRICHLET at both ends, which is what THEORY.md requires ("matching boundary values on a finite annulus")  => PASS
+S6 second variation: (a) max|p| = 1.3329e-03 (th 1e+00) so W″ = 1/(1-|p|)^2 in [1.000000, 1.002671] > 0  => PASS
+    (b) Rayleigh gap lambda1 (Galerkin, k(0)=k(U)=0): 1.000040 / 1.000040 (meshes), 1.000040 (inner cutoff 10x) ; drift 9.85e-10 (th 5.0e-02) ; exact bound lambda1 >= min W″ >= 1  => PASS
+S7 the Q slot      : max|dF/dQ| = max|W′(p)| = 1.334638e-03 (gate: > 1e-9, i.e. the member is NOT stationary under a variation of Q)  => PASS
+S8 weak form       : worst Dirichlet |dF|/A = 7.182e-12 (cx_0.25) over 12 test functions (th 1e-05)  => PASS
+    quadrature 10 vs 20 nodes: max |dA|/A = 1.58e-13, max |dF|/A = 3.27e-13 (frozen th 1e-09)  => PASS
+    elements per test function: 21974 .. 23978 (member spline nodes, the join, record shell edges, charge kinks, support endpoints, every sign change of base*phi_u and W′(p)*phi)
+    dF for the four global polynomials: poly_1_1=-3.26e-16 poly_1_2=-2.62e-16 poly_2_1=-6.42e-17 poly_2_2=-5.05e-17
+    free-end probe free_U_s   : dF=-1.950466e-04 ; boundary slot F(U)phi(U)-F(0)phi(0) = -1.950466e-04 ; bulk part +4.06e-16 ; residual of the identity 8.13e-16
+    free-end probe free_U_s2  : dF=-1.950466e-04 ; boundary slot F(U)phi(U)-F(0)phi(0) = -1.950466e-04 ; bulk part +8.16e-17 ; residual of the identity 1.63e-16
+    free-end probe free_0_1ms : dF=-1.619578e-02 ; boundary slot F(U)phi(U)-F(0)phi(0) = -1.619578e-02 ; bulk part +1.46e-15 ; residual of the identity 2.95e-15
+    action test act_s3 : half the second variation = 1.839565e-06 ; fitted c2 = 1.839566e-06 (dev 6.83e-08) ; fitted c1 = -3.313e-15 vs the weak-form first variation dF[k] = -1.078e-17 ; dF(eps)/eps^2 = +1.839566e-06 +1.839565e-06 +1.839565e-06 +1.839565e-06 +1.839565e-06
+    action test act_cx : half the second variation = 7.557204e-05 ; fitted c2 = 7.557211e-05 (dev 1.00e-06) ; fitted c1 = -1.964e-12 vs the weak-form first variation dF[k] = -7.309e-19 ; dF(eps)/eps^2 = +7.557211e-05 +7.557207e-05 +7.557206e-05 +7.557205e-05 +7.557204e-05
+   MEMBER m|alt : S1 PASS S2 PASS S3a PASS S4 PASS S5 PASS S6 PASS S7 PASS S8 PASS => ALL GATES PASS
+
+----------------------------------------------------------------------------------------------------
+p|alt   footing a0 = 1.1312e-10 m/s^2
+   eta=1.648372800  x_ta=123.272717361  u_m=24.654543472  U=3.5x_ta=431.454510763  b=eta x_ta=203.199394  X=59.502850
+S1 reconstruction : C(0.8x)=113.150813533 vs capture 113.150813533 (rel 4.72e-13, th 1e-09) ; C(x)=118.933444690 vs 118.933444690 (rel 1.35e-12) ;
+    C(3.5x)=+2.38e-18 vs +2.38e-18 (|dev| 3.86e-21) ; coefficients max|dev| 4.46e-16 (th 1e-09) ; root -633.961506740 vs -633.961506740 (|dev| 2.36e-11) ; Q(u_m) rel 0.00e+00  => PASS
+    note: the results-JSON cell C(0.8x), C(x) are 40001-node composite-grid interpolations; the deviation from them is C(0.8x) rel 9.23e-08, C(x) rel 2.48e-09 (reported, not gated beyond 1e-06)
+    solver: rms residual 1.00e-10 (tol 1e-10) ; nodes 26345 ; Cmax=118.958493080
+S2 inner residual  : max|R4| = 9.548e-15 (th 1e-09) at 2001 nodes ; ladder 501/2001/8001: 9.44e-15 9.55e-15 9.55e-15  => PASS
+    R5 form (flux)  : max|R5| = 3.830e-14  (= R4/(eta^2 u^2) ; same zero set)
+S3 annulus residual: (a) max|R4| at the member own collocation nodes = 2.842e-14 (th 1e-08, nodes 21360)  => PASS
+    (b) dense 40001-node grid: max|R4| = 3.337e-09 at u=431.4443 (3.49992 x_ta), rms 7.675e-11 (cubic-interpolant representation error between nodes; ladder below)
+    R5 form at nodes: max|R5| = 2.168e-19 ; at dense grid: 9.452e-14
+S4 join at u_m     : [C]=3.96e-09 (th 1e-09*max(1,Cmax)) [C_u]=1.88e-09 (th 1e-08) [C_uu]=8.53e-10 (th 1e-06) [Q]=3.58e-09 (th 1e-09)  => PASS
+    delta coefficient D_m = [C_u]/(eta^2 u_m^2) = 1.14e-12 (th 1e-08) ; [R4] at the join = 6.44e-15 (th 1e-06)
+    Q_u at the join: inner Q_in′(u_m) = 2.208922 ; record Q_rec′(u_m^-) = 2.208922, Q_rec′(u_m^+) = 1.372281 (the record charge has its own shell-edge kink: |Q_rec^+ - Q_rec^-| = 0.836640) ; W′ jump = 7.25e-13 (th 1e-02, bounded => no delta)
+S5 boundary slots  : (a) Dirichlet C(0)=+0.00e+00 (th 1e-12) C(3.5x)=+2.38e-18 (th 1e-09*max(1,Cmax))  => PASS
+    (b) origin slot coefficient B_0 = -lim C_u/(eta^2 u^2) = -3 c3/eta^2 = -1.545370e-02 ; carrier density rho(0+) = 3 c3/(4 pi) = +3.341439e-03
+    (c) outer slot coefficient B_U = +C_u(U)/(eta^2 U^2) = -1.950466e-04 (C_u(U) = -9.865506e+01)
+    (d) NATURAL conditions would be C_u(0+)=0 (i.e. c3=0) and C_u(U)=0: the member is 1.5454e-02 and 9.8655e+01 away from them => the member is DIRICHLET at both ends, which is what THEORY.md requires ("matching boundary values on a finite annulus")  => PASS
+S6 second variation: (a) max|p| = 1.2706e-03 (th 1e+00) so W″ = 1/(1-|p|)^2 in [1.000000, 1.002546] > 0  => PASS
+    (b) Rayleigh gap lambda1 (Galerkin, k(0)=k(U)=0): 1.000040 / 1.000040 (meshes), 1.000040 (inner cutoff 10x) ; drift 9.87e-10 (th 5.0e-02) ; exact bound lambda1 >= min W″ >= 1  => PASS
+S7 the Q slot      : max|dF/dQ| = max|W′(p)| = 1.272176e-03 (gate: > 1e-9, i.e. the member is NOT stationary under a variation of Q)  => PASS
+S8 weak form       : worst Dirichlet |dF|/A = 6.961e-12 (cx_0.25) over 12 test functions (th 1e-05)  => PASS
+    quadrature 10 vs 20 nodes: max |dA|/A = 1.58e-13, max |dF|/A = 3.27e-13 (frozen th 1e-09)  => PASS
+    elements per test function: 21982 .. 23986 (member spline nodes, the join, record shell edges, charge kinks, support endpoints, every sign change of base*phi_u and W′(p)*phi)
+    dF for the four global polynomials: poly_1_1=-3.24e-16 poly_1_2=-2.61e-16 poly_2_1=-6.32e-17 poly_2_2=-4.99e-17
+    free-end probe free_U_s   : dF=-1.950466e-04 ; boundary slot F(U)phi(U)-F(0)phi(0) = -1.950466e-04 ; bulk part +4.01e-16 ; residual of the identity 8.05e-16
+    free-end probe free_U_s2  : dF=-1.950466e-04 ; boundary slot F(U)phi(U)-F(0)phi(0) = -1.950466e-04 ; bulk part +8.01e-17 ; residual of the identity 1.60e-16
+    free-end probe free_0_1ms : dF=-1.545370e-02 ; boundary slot F(U)phi(U)-F(0)phi(0) = -1.545370e-02 ; bulk part +1.46e-15 ; residual of the identity 2.96e-15
+    action test act_s3 : half the second variation = 1.839565e-06 ; fitted c2 = 1.839566e-06 (dev 6.83e-08) ; fitted c1 = -3.305e-15 vs the weak-form first variation dF[k] = -1.059e-17 ; dF(eps)/eps^2 = +1.839566e-06 +1.839565e-06 +1.839565e-06 +1.839565e-06 +1.839565e-06
+    action test act_cx : half the second variation = 7.557204e-05 ; fitted c2 = 7.557211e-05 (dev 1.00e-06) ; fitted c1 = -1.964e-12 vs the weak-form first variation dF[k] = -7.309e-19 ; dF(eps)/eps^2 = +7.557211e-05 +7.557207e-05 +7.557206e-05 +7.557205e-05 +7.557204e-05
+   MEMBER p|alt : S1 PASS S2 PASS S3a PASS S4 PASS S5 PASS S6 PASS S7 PASS S8 PASS => ALL GATES PASS
+
+====================================================================================================
+S3(b) solver-tolerance ladder and S3(c) tightened solve - representative cell c|canonical, and all six cells
+    tol=1e-06  nodes    2395  dense max|R4| 8.168e-05  C(0.8x)=113.069458747  C(x)=118.899446481
+    tol=1e-08  nodes    6662  dense max|R4| 8.906e-07  C(0.8x)=113.069458747  C(x)=118.899446481
+    tol=1e-10  nodes   27263  dense max|R4| 4.352e-09  C(0.8x)=113.069458747  C(x)=118.899446481
+    tol=1e-12  nodes  280926  dense max|R4| 1.579e-10  C(0.8x)=113.069458747  C(x)=118.899446481
+    dense max|R4| non-increasing under refinement: PASS (th: must not increase)
+    tightened solve c|canonical : nodes  280926 rms 5.21e-10 ; rel dev C(0.8x) 2.82e-12 C(x) 1.67e-12 (th 1e-04)  => PASS
+    tightened solve m|canonical : nodes  280841 rms 5.23e-10 ; rel dev C(0.8x) 2.32e-14 C(x) 2.70e-12 (th 1e-04)  => PASS
+    tightened solve p|canonical : nodes  280156 rms 5.29e-10 ; rel dev C(0.8x) 3.24e-12 C(x) 2.90e-12 (th 1e-04)  => PASS
+    tightened solve c|alt       : nodes  267098 rms 5.04e-10 ; rel dev C(0.8x) 9.63e-13 C(x) 2.44e-12 (th 1e-04)  => PASS
+    tightened solve m|alt       : nodes  267356 rms 5.07e-10 ; rel dev C(0.8x) 4.15e-12 C(x) 3.63e-12 (th 1e-04)  => PASS
+    tightened solve p|alt       : nodes  267663 rms 4.70e-10 ; rel dev C(0.8x) 4.72e-13 C(x) 1.35e-12 (th 1e-04)  => PASS
+    weak form at the tightened solve (c|canonical, tol 1e-12): worst Dirichlet ratio 2.111e-12 vs reference 6.719e-12 (th: tightened <= reference)  => PASS
+
+====================================================================================================
+SUMMARY  six cells: S1 6/6  S2 6/6  S3a 6/6  S4 6/6  S5 6/6  S6 6/6  S7 6/6  S8 6/6
+fails: none
+LANE RESULT: STATIONARY PROVED (scope) - all frozen gates pass on all six cells
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

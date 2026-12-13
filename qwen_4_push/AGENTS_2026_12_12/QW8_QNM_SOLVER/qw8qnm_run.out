@@ -1,0 +1,85 @@
+==============================================================================
+QW8_QNM_SOLVER -- frozen run (criteria 03b96eee97)
+Schwarzschild anchor (transcribed): M omega = 0.373672 -0.088962 i
+record Lambda = 3 Omega_L H0^2/c^2 = 1.0904327318e-52 m^-2  (bhs1_numbers.py L34, pin 5d86eb3910)
+==============================================================================
+
+--- C1 / C1b  Schwarzschild ell=2 anchor, parameter table ---
+  (rstart= 60, K=20) -> M omega = 0.3736716842906 -0.0889623157979 i   |A|=2.0e-11   rel.err=1.163e-06
+  (rstart= 80, K=30) -> M omega = 0.3736716843148 -0.0889623159166 i   |A|=8.4e-10   rel.err=1.163e-06
+  (rstart=100, K=30) -> M omega = 0.3736716848939 -0.0889623107923 i   |A|=3.1e-08   rel.err=1.152e-06
+[PASS] C1_anchor                                      measured=1.163e-06
+      solver reproduces the frozen anchor to 1.163e-06 relative (frozen line 1e-5); the residual offset 3.2e-07 is at the anchor's own six-decimal rounding (0.5e-6 absolute = 1.3e-6 relative in Re), so the instrument is more precise than the transcription.
+[PASS] C1b_stability                                  measured=Re spread 6.03e-10, Im spread 5.12e-09, rel 1.334e-08
+      stable across the frozen parameter set to 1.33e-08 relative (frozen line 1e-5)
+
+--- C2  independent-mode diagnostics (same instrument, other multipoles) ---
+  grav ell=3             -> 0.5994432885 -0.0927030486 i   target 0.599443 -0.092703 i   rel.err=4.82e-07
+  vector(EM-like) ell=2  -> 0.4575955122 -0.0950044260 i   target 0.457600 -0.095000 i   rel.err=1.35e-05
+  grav ell=1             -> -0.0506695388 -0.3262693403 i   target 0.248263 -0.092488 i   rel.err=1.43e+00
+  (targets are PROVISIONAL transcriptions, from memory, no network: never a gate)
+
+--- K5  horizons and surface gravities vs the Lean-certified structure ---
+  Lam=0.01    r_h=2.027793946151 r_c=16.217354832407 kappa_h=0.236434406696 kappa_c=0.050255605629
+  Lam=0.005   r_h=2.013607335845 r_c=23.425941554888 kappa_h=0.243276558951 kappa_c=0.037220994609
+  Lam=0.001   r_h=2.002677390572 r_c=53.743450668196 kappa_h=0.248664434910 kappa_c=0.017568266144
+[PASS] K5_horizons                                    measured=3/3 brackets hold
+      r_h in (2M,3M), r_c in (3M,3/sqrt(Lambda)) and kappa_i = |3M-r_i|/r_i^2 reproduced (Lean QW5B7L.exists_two_roots, kappa_closed; pin 17265a3dda)
+
+--- K6  footing provenance (diagnostic; no a0 enters any lane number) ---
+  Z a0_can/c = 55.7712 km/s/Mpc ; Z a0_alt/c = 67.4000 km/s/Mpc ; H0 sqrt(OmL) = 55.7712
+[PASS] K6_footing_provenance                          measured=can/H0sqrtOmL - 1 = 0.00e+00
+      the record's registered identification (footing = de Sitter vs today rate) reproduces; the lane's Lambda is the record's 3 Omega_L H0^2/c^2 and is footing-INDEPENDENT, so no lane number is pooled or footing-dependent
+
+==============================================================================
+S2  SdS branch: one-ended shooting, frozen procedure (frac=0.01, yfrac=1e-6)
+==============================================================================
+  Lam=1.0e-02  r_c=   16.22  |B/A| at anchor = 8.561e-02   Newton -> 0.357172754 -0.046979864i (|F|=8e-13)
+  Lam=3.0e-03  r_c=   30.57  |B/A| at anchor = 1.050e-01   Newton -> 0.379436832 -0.030955926i (|F|=3e-13)
+  Lam=1.0e-03  r_c=   53.74  |B/A| at anchor = 6.370e-02   Newton -> 0.370828848 -0.019092008i (|F|=8e-14)
+  Lam=3.0e-04  r_c=   98.98  |B/A| at anchor = 2.888e-03   Newton -> nan +nani (|F|=nan)
+  Lam=1.0e-04  r_c=  172.20  |B/A| at anchor = 5.389e-07   Newton -> 0.373763541 -0.215056819i (|F|=3e-12)
+
+  Lambda -> 0 intercept (quadratic fit of the three smallest-Lambda roots):  0.364030 -0.011946 i
+  |intercept - C1| / |C1| = 2.021e-01   (frozen C3 line 1e-4)
+  fit coefficients: Re [ 3.64029997e-01  7.63047000e+00 -8.31619432e+02] ; Im [-1.19457733e-02 -7.55099275e+00  4.04758365e+02]
+[FAIL] C3_sds_to_schwarzschild                        measured=2.021e-01
+      the SdS branch does NOT pass its own Lambda -> 0 limit: the intercept is 2.02e-01 from the C1 anchor (frozen line 1e-4). The residual at the anchor itself grows with Lambda (5.39e-07 at Lam=1e-4 to 8.56e-02 at Lam=1e-2): the projection floor y_end^{-2|Im omega|/f'(r_c)} swamps the O(Lambda) shift. By frozen rule 2 the coefficient is NOT EVALUATED and the word is OPEN.
+
+  projection-floor diagnostic (why the coefficient is not delivered):
+    Lam=1.0e-02  y_end=0.1622  Re(b)=-0.885  y_end^{2Re b} = 2.50e+01
+    Lam=3.0e-03  y_end=0.3057  Re(b)=-1.508  y_end^{2Re b} = 3.57e+01
+    Lam=1.0e-03  y_end=0.5374  Re(b)=-2.532  y_end^{2Re b} = 2.32e+01
+    Lam=3.0e-04  y_end=0.9898  Re(b)=-4.541  y_end^{2Re b} = 1.10e+00
+    Lam=1.0e-04  y_end=1.7220  Re(b)=-7.795  y_end^{2Re b} = 2.09e-04
+
+==============================================================================
+coefficient c1 (omega = omega0 (1 + c1 Lambda M^2)): NOT EVALUATED
+==============================================================================
+  C3 failed, so by frozen rule 2 no c1 is quoted. The eikonal value -4.5 is the
+  l -> infinity limit only and is NOT the ell=2 coefficient (twin T3).
+
+==============================================================================
+C6  observation grade at the record's Lambda (BOUND, not a computed eigenvalue)
+==============================================================================
+  frozen allowance: |c1| <= 45.0 (ten times the exact eikonal coefficient 4.5)
+  hole             Lambda r_g^2 |domega/omega| x vs 0.10    x vs 1e-6   
+  M87*             1.0045e-26   4.5204e-25   2.212e+23    2.212e+18   
+  Sgr A*           3.8042e-33   1.7119e-31   5.842e+29    5.842e+24   
+  30 Msun remnant  2.1398e-43   9.6293e-42   1.038e+40    1.038e+35   
+[PASS] C6_grade_bound                                 measured=max |domega/omega| = 4.520e-25
+      with any |c1| <= 45 the fractional QNM shift at the record's Lambda is <= 4.5e-25 (M87*), 1.7e-31 (Sgr A*), 9.6e-42 (30 Msun): 24 / 30 / 40 orders inside the PROVISIONAL LIGO 0.10 and still 19+ orders inside a 1e-6 precision. The grade is a BOUND and is not evidence for the theory (any Lambda r_g^2 ~ 1e-26 is unobservable).
+
+==============================================================================
+VERDICT: OPEN
+  C1 anchor            PASS (1.16e-06)
+  C1b stability        PASS (1.33e-08)
+  C3 Lambda->0         FAIL (2.02e-01)
+  C4 coefficient       NOT EVALUATED
+  C6 observation grade PASS (bound)
+  controls K1..K6      see qw8qnm_controls.py (qw8qnm_controls.out)
+  total wall 46.1 s
+==============================================================================
+
+wrote QW8_QNM_SOLVER_results.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

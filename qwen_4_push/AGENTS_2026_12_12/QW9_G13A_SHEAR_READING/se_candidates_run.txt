@@ -1,0 +1,116 @@
+QW9_G13A_SHEAR_READING: the admissibility table (FROZEN_CRITERIA.md section 5)
+Every quote below was found verbatim (whitespace-normalised) in its named committed file.
+A candidate is ADMISSIBLE iff A1a, A1b, A2a, A2b, A3, A4 and A5 all pass (five tests; A1 and A2 split).
+
+id                survey / family                        A1a A1b A2a A2b A3  A4  A5   verdict
+---------------------------------------------------------------------------------------------
+KIDS1000_ZN4      KiDS-1000                              T   T   F   F   T   T   T   INADMISSIBLE
+      failing: A2a, A2b
+      the reference: D13-B asks for THIS sample and THIS statistic, from another survey
+      canonical h0672 Z  +4.408134   h0686 Z  +4.073681
+      alt       h0672 Z  +4.407494   h0686 Z  +4.069612
+      cross-check vs rebuild_2026_10_22/ZN4_cluster_resolution/zn4_results.json
+      cell G-OUT-M3: meas 1.5596423345769093 pred 1.0402871514579701 s 0.1178174726161163 -> Z recomputed +4.408133798721, stored +4.408133798721, d 0.0e+00
+LEGACY_KLC1       KiDS-Legacy                            T   T   T   F   T   T   T   INADMISSIBLE
+      failing: A2b
+      PRX1 names KiDS-Legacy as D13-B, but PRX1 also says the profile must be produced by the survey team; this one is produced by the record's own chain, and KLC1 says so itself (section 1)
+      canonical h0672 Z  +3.663211   h0686 Z  +3.378845
+                cell detail: h0672 meas 1.4567904721741813 pred 1.0375569948775236 s 0.11444425527749476
+                              h0686 meas 1.517850666249316 pred 1.0193017589172277 s 0.14755007538570286
+      alt       h0672 Z  +3.662232   h0686 Z  +3.377606
+                cell detail: h0672 meas 1.3355549064803611 pred 0.9512104600695195 s 0.10494814202326473
+                              h0686 meas 1.3913924117307852 pred 0.9343796225526162 s 0.13530673348468664
+HSC_ESH1          HSC-SSP S19A (Okabe et al. 2025, arXiv F   F   T   T   F   F   T   INADMISSIBLE
+      failing: A1a, A1b, A3, A4
+      independent, same population, mostly M3-like; the data sit +0.225 to +0.252 dex ABOVE form B at 2-3 Mpc (Z_L 8.6/9.1 at f* 0.034), shape PASSES
+      stored values: {"canonical|0.034|0.672": {"A": {"Z": 0.808080709351165, "s": 0.03447910287247389, "v": 0.027861897906980494}, "L": {"Z": 8.597556351910427, "s": 0.02782603733892232, "v": 0.2392359240717483}}, "canonical|0.034|0.686": {"A": {"Z": 0.7913207511524246, "s": 0.03447910287247389, "v": 0.02728402958410776}, "L": {"Z": 9.051770725082243, "s": 0.02782603733892232, "v": 0.2518749101795024}}, "canonical|0.
+HSC_PLANCK_OCS1R  Planck PSZ2 x HSC-Y3 (arXiv 2606.17984 F   F   T   T   F   F   T   INADMISSIBLE
+      failing: A1a, A1b, A3, A4
+      independent HSC shear, but Planck clusters, and a dex level at 2-3 Mpc; reads Z_out -1.9 to -2.2 (form B above the data)
+      stored values: {"0.034|0.672": {"R_out": [2.527], "Z_norm": -0.7524720215010902, "Z_out": -1.9167797385451233, "Z_s": -0.5797266907930607, "d_s": -0.09794611813897758, "n_mid": 4, "n_out": 1, "n_slope": 4, "r_mid": -0.05189162431937921, "r_norm": -0.03968482526984187, "r_out": -0.09157644958922108, "s_norm": 0.05273927021323061, "s_out": 0.047776198666795985, "s_s": 0.16895223161967615, "slope_data": -1.14296882
+HSC_ACT_OCS1R     ACT DR5 SZ x HSC-Y3 (arXiv 2407.08201) F   F   T   T   F   F   T   INADMISSIBLE
+      failing: A1a, A1b, A3, A4
+      independent HSC shear; reads Z_out +3.9 to +5.1 at the SZ mass (data above form B), PASSES on lensing-calibrated masses
+      stored values: {"0.034|0.672": {"Z_norm": 1.0009683360707813, "Z_out": 5.068621107861441, "Z_s": 1.070128335843672, "d_s": 0.21879217679384586, "r_norm": 0.04644642310910932, "r_out": 0.18891574077193624, "s_norm": 0.04640149087176017, "s_out": 0.0372716241265159, "s_s": 0.20445414766197517}, "0.034|0.686": {"Z_norm": 1.1174737678183349, "Z_out": 4.1595904425435934, "Z_s": 1.0328369874151793, "d_s": 0.2111678059
+DESY3_ESH1AUX     DES Y3 (Grandis et al. 2024, arXiv 240 F   F   T   T   F   F   F   INADMISSIBLE
+      failing: A1a, A1b, A3, A4, A5
+      NOT EVALUABLE as frozen (no errors); descriptive only
+POINTERS_RT20     DES Y3 / DES Y6 / HSC-Y3 papers        F   F   F   F   F   F   F   INADMISSIBLE
+      failing: A1a, A1b, A2a, A2b, A3, A4, A5
+      no numbers on the record: a pointer is not a datum (PRX1 says whether such a profile is public is UNKNOWN WITHOUT A FETCH)
+CSC1_CORNER       KiDS-1000                              T   T   F   F   T   T   T   INADMISSIBLE
+      failing: A2a, A2b
+      the lowest KiDS-1000 cells in the record (+1.673 easiest), but NOT EVALUABLE as frozen (K0c missed by 1.3e-4) and same-survey; the corner sits 3.16 sigma from the central values
+      value: GENEROUS corner, canonical, f* 0.034 / 0.0615  **GENEROUS** (+ rows 8, 9, 10, 12) | **+2.064, +1.968, +1.751, +1.673**
+                                                            <- closure_2026_12_08/CSC1_cluster_shear_joint_corner/RESULT.md
+      value: frozen word                                    **NOT EVALUABLE** (K0c)
+                                                            <- closure_2026_12_08/CSC1_cluster_shear_joint_corner/RESULT.md
+RAW13_V1          KiDS-1000                              T   T   F   F   T   T   T   INADMISSIBLE
+      failing: A2a, A2b
+      under the line on rebuilt gas, but NOT EVALUABLE (K1 slope plant fails) and same-survey
+      value: V1 (raw gas, record slope), canonical, f* 0.034 | **V1** (raw d, record slope 2.777) | **+1.32 / +1.14**
+                                                            <- closure_2026_12_09/RAW13_g13a_raw_cluster_shear/RESULT.md
+      value: frozen word                                    canonical: NOT EVALUABLE** (frozen rule: K1 fails). The supported reading, V1: Z <= 2 ON RAW GAS (+1.32 / +1.14)
+                                                            <- closure_2026_12_09/RAW13_g13a_raw_cluster_shear/RESULT.md
+RAW13B_APEC       KiDS-1000                              T   T   F   F   T   T   T   INADMISSIBLE
+      failing: A2a, A2b
+      the closest same-survey cells to the line at f*0.0615 (+1.533/+1.734), but the slope control fails and the word is NOT EVALUABLE
+      value: APEC PRIMARY, canonical, f* 0.034 / 0.0615     **PRIMARY Z** (f* 0.034: h 0.672 / 0.686 \| f* 0.0615: h 0.672 / 0.686) | **+2.069 / +1.852 \| +1.733 / +1.534**
+                                                            <- closure_2026_12_09/RAW13b_g13a_slope_and_emissivity/RESULT.md
+      value: frozen word                                    Still **NOT EVALUABLE on both footings**. The slope control still fails
+                                                            <- closure_2026_12_09/RAW13b_g13a_slope_and_emissivity/RESULT.md
+FXG13_A6          KiDS-1000                              T   T   F   F   T   T   T   INADMISSIBLE
+      failing: A2a, A2b
+      every within-record arm stays above 3.6; included so no |Z| <= 2 reading is left out
+      value: best within-record arm (m -0.02, f* 0.0615)    Best within-record value:** +3.944 / +3.632, from (c3) m -0.02 at f* 0.0615.
+                                                            <- closure_2026_12_10/FXG13_g13a_fix/A6/RESULT.md
+      value: word                                           NO ASSUMPTION CHANGES THE WORD
+                                                            <- closure_2026_12_10/FXG13_g13a_fix/A6/RESULT.md
+VG13_ROUTE        KiDS-1000                              T   T   F   F   T   T   T   INADMISSIBLE
+      failing: A2a, A2b
+      the record's own check of a claimed flip: canonical FAILS at +2.009, alt inside by 0.038 with six tuned choices; 0/66 frozen shapes close
+      value: own_mis, canonical / alt                       +0.696783 | -0.081354 | **+2.008716** | 0.3914 | **FAILS**
+                                                            <- closure_2026_12_10/VG13_verify_g13a_flip/RESULT.md
+      value: alt cell                                       **+1.962479**
+                                                            <- closure_2026_12_10/VG13_verify_g13a_flip/RESULT.md
+      value: why it is not a reading                        A is a fitted constant, and so is the shape.
+                                                            <- closure_2026_12_10/VG13_verify_g13a_flip/RESULT.md
+QW5_USHAPE        KiDS-1000                              T   T   F   F   T   T   T   INADMISSIBLE
+      failing: A2a, A2b
+      the row can be made to read inside the line only by a theory-side profile the record's own lane proves it cannot form; not data, not D13-B
+      value: U-shape, canonical / alt, f* 0.034             | canonical | U | 0.034 | **+0.551** | **+0.328** | 13/15 |
+                                                            <- qwen_4_push/AGENTS_2026_12_12/QW5_CLUSTER_U_DYN/REPORT.md
+      value: word                                           **W-mech (the lane word): NO-GO (scoped).**
+                                                            <- qwen_4_push/AGENTS_2026_12_12/QW5_CLUSTER_U_DYN/REPORT.md
+HSC_ERASS1_CAG4   HSC-Y3 via Okabe et al. 2025 (arXiv 25 F   F   T   T   F   F   T   INADMISSIBLE
+      failing: A1a, A1b, A3, A4
+      the closest thing to D13-B in the record: eRASS1 clusters on independent HSC shear, form B graded blind; 63 clusters not 109, own bands, diagonal errors; formal word NOT EVALUABLE, read STILL FAILS on both levels (+11.0 IN, +7.6 OUT) and PASSES on shape
+      value: level IN 0.5-1.4 / OUT 2.26-3, f* 0.034        | form B ZN4, f* 0.034 (canonical = alt) | +0.223 +- 0.020 (+11.0) | +0.289 +- 0.038 (+7.6) | +0.059 +- 0.043 (+1.4) |
+                                                            <- closure_2026_11_19/CAG4_blind_erass1_hsc_amplitude/RESULT.md
+      value: frozen word (K2 by 0.003 dex)                  NOT EVALUABLE (frozen check K2 failed by 0.003 dex)
+                                                            <- closure_2026_11_19/CAG4_blind_erass1_hsc_amplitude/RESULT.md
+SPL1_OTHER_STACKS AMICO x KiDS-1000, AMICO x KiDS-DR3, D F   F   F   T   F   F   T   INADMISSIBLE
+      failing: A1a, A1b, A2a, A3, A4
+      the only PASSING lensing shape statistic in the record is on AMICO x KiDS-DR3 clusters (Z +0.95), not on the eRASS1 M3 sample; different clusters and a shape statistic, so it is not D13-B
+      value: KB AMICO x KiDS-DR3 shape r, Z                 **KB** AMICO x KiDS-DR3, Delta Sigma, Bellagamba+19 | 7 | **+0.029 / +0.027 +- 0.031** | +0.95 / +0.87
+                                                            <- closure_2026_11_19/SPL1_outer_shape_high_sn_stacks/RESULT.md
+      value: KA AMICO x KiDS-1000 shape r, Z                **KA** AMICO x KiDS-1000, g_t, arXiv 2602.07114 | 6 | **+0.091 / +0.089 +- 0.030** | +3.1 / +3.0
+                                                            <- closure_2026_11_19/SPL1_outer_shape_high_sn_stacks/RESULT.md
+      value: DY DES Y1 redMaPPer shape r, Z                 **DY** DES Y1 redMaPPer, Delta Sigma, McClintock+19 | 11 | **+0.083 / +0.080 +- 0.020** | +4.1 / +4.0
+                                                            <- closure_2026_11_19/SPL1_outer_shape_high_sn_stacks/RESULT.md
+CAG2_MASS_RATIO   LoCuSS, CCCP, CLASH, XXL x HSC         F   F   T   T   F   F   T   INADMISSIBLE
+      failing: A1a, A1b, A3, A4
+      form B PASSES lensing on massive gas-rich clusters (LoCuSS/CCCP/CLASH) and is NOT decided on XXL x HSC; a different sample and a mass-ratio statistic, so it neither meets D13-B nor contradicts it
+      value: combined S1-S4 mass ratio                      | combined S1-S4 | | **+0.004 to +0.029 +- 0.011** |
+                                                            <- closure_2026_11_19/CAG2_per_cluster_lensing_amplitude/RESULT.md
+      value: XXL x HSC (independent survey)                 | S4 XXL x HSC (42) | sphere r500,MT | +0.082 to +0.108 +- 0.047 (Z 1.8-2.0) | **NO VERDICT (cells disagree)**
+                                                            <- closure_2026_11_19/CAG2_per_cluster_lensing_amplitude/RESULT.md
+
+ADMISSIBLE candidates: 0 -- none
+candidates graded: 16; by family class: baseline 1; deeper release of the same survey 1; independent survey, different clusters 2; independent survey, no errors published 1; independent survey, same cluster population, form-B graded blind 1; independent survey, same cluster population, not the M3 sample 1; literature pointers only 1; model-side shape 1; other independent stacks, other clusters, shape statistic 1; per-cluster lensing mass ratio, other samples 1; same-survey re-analysis 5
+Candidates with a stored grader cell set: 2
+
+The verdict of every row is computed from its 5-tuple by this script; no verdict is typed.
+The lane word (FROZEN_CRITERIA section 8) follows from this table and is printed by
+se_absence.py, which reads this script's JSON and never re-types a verdict.
+

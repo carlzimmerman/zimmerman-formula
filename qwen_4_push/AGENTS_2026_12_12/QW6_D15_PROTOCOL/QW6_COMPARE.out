@@ -1,0 +1,98 @@
+QW6_D15_PROTOCOL compare — every number a MOCK; truth joined here for the first time. kappa = 1/2 FITTED.
+blind outputs: 480 records, sha256 5987527319deac2e
+frozen hashes at run: pipeline 7c884e0e0a4cb9cb, model npz 497992dbf53f69cb, stored csv 43badf73ec687097
+
+## 0. Calibration ensemble (T_N, f=0, independent seeds 9100+)
+  canonical: n 20, mean 0.9821, sd 0.0328, sigma_cal 0.0073; c_foot = mean-1 = -0.0179
+  alt      : n 20, mean 0.9876, sd 0.0297, sigma_cal 0.0066; c_foot = mean-1 = -0.0124
+
+## 1. Primary ensemble, N = 7,416: E1 (frozen joint estimator) and E0 (frozen DR4 estimator)
+   foot      truth  f_trip   n | E1 mean   sd    bias    sig_fit  sig_sys  sig_b | E0 mean   sd    bias
+  canonical T_N    0.00  40 | 0.9857 0.0340 -0.0143 0.0307 0.0164 0.0348 | 0.9989 0.0384 -0.0011
+  canonical T_N    0.05  40 | 0.9947 0.0363 -0.0053 0.0322 0.0182 0.0370 | 1.0071 0.0381 +0.0071
+  canonical T_N    0.18  40 | 1.0096 0.0430 +0.0096 0.0392 0.0190 0.0436 | 1.0281 0.0454 +0.0281
+  canonical T_M    0.00  40 | 1.1378 0.0454 -0.0236 0.0347 0.0302 0.0460 | 1.1542 0.0361 -0.0072
+  canonical T_M    0.05  40 | 1.1554 0.0484 -0.0060 0.0393 0.0292 0.0490 | 1.1626 0.0419 +0.0012
+  canonical T_M    0.18  40 | 1.1693 0.0542 +0.0079 0.0414 0.0357 0.0547 | 1.1852 0.0367 +0.0238
+  alt       T_N    0.00  40 | 0.9856 0.0332 -0.0144 0.0281 0.0188 0.0338 | 0.9980 0.0324 -0.0020
+  alt       T_N    0.05  40 | 0.9926 0.0336 -0.0074 0.0307 0.0152 0.0342 | 1.0041 0.0400 +0.0041
+  alt       T_N    0.18  40 | 0.9956 0.0416 -0.0044 0.0396 0.0143 0.0421 | 1.0194 0.0406 +0.0194
+  alt       T_M    0.00  40 | 1.1623 0.0432 -0.0294 0.0350 0.0261 0.0437 | 1.1795 0.0401 -0.0122
+  alt       T_M    0.05  40 | 1.1776 0.0567 -0.0141 0.0380 0.0427 0.0571 | 1.1910 0.0468 -0.0007
+  alt       T_M    0.18  40 | 1.2000 0.0569 +0.0083 0.0449 0.0356 0.0573 | 1.2129 0.0327 +0.0212
+
+## 1b. Secondary ensemble, N = 30,000 (information row for a larger DR5; never the pass rule)
+   foot      truth  f_trip   n | E1 mean   sd     bias    sig_fit  sig_b | E0 mean   bias
+  canonical T_N    0.00  20 | 1.0079 0.0187 +0.0079 0.0167 0.0201 | 1.0089 +0.0089
+  canonical T_N    0.05  20 | 1.0135 0.0234 +0.0135 0.0170 0.0245 | 1.0134 +0.0134
+  canonical T_M    0.00  20 | 1.1677 0.0210 +0.0063 0.0161 0.0223 | 1.1630 +0.0016
+  canonical T_M    0.05  20 | 1.1621 0.0318 +0.0007 0.0184 0.0327 | 1.1695 +0.0081
+  alt       T_N    0.00  20 | 1.0010 0.0167 +0.0010 0.0138 0.0179 | 1.0070 +0.0070
+  alt       T_N    0.05  20 | 1.0000 0.0248 +0.0000 0.0161 0.0257 | 1.0119 +0.0119
+  alt       T_M    0.00  20 | 1.1857 0.0238 -0.0060 0.0189 0.0247 | 1.1904 -0.0013
+  alt       T_M    0.05  20 | 1.1842 0.0415 -0.0075 0.0197 0.0420 | 1.1994 +0.0077
+
+## 2. Pass rule (frozen section 5), per footing, f_triple = 0.05
+  canonical: P1 |bias_N| 0.0053 <= 0.005 FAIL; P2 sigma_b 0.0370 <= 0.020 FAIL; P3 |bias_M| 0.0060 FAIL; P4 (mean_M-1)/sigma_b 3.17 >= 3 PASS; P5 guards FAIL
+  alt      : P1 |bias_N| 0.0074 <= 0.005 FAIL; P2 sigma_b 0.0342 <= 0.020 FAIL; P3 |bias_M| 0.0141 FAIL; P4 (mean_M-1)/sigma_b 3.11 >= 3 PASS; P5 guards FAIL
+
+## 2b. Information only: level-only fallback (no anisotropy term), same veto, own calibration
+   foot      truth  f_trip   n | mean     sd     bias    sig_fit  sig_b
+  canonical T_N    0.00  20 | 0.9845 0.0366 -0.0155 0.0312 0.0366
+  canonical T_N    0.05  20 | 1.0019 0.0379 +0.0019 0.0357 0.0379
+  canonical T_N    0.18  20 | 1.0069 0.0398 +0.0069 0.0447 0.0447
+  canonical T_M    0.00  20 | 1.1337 0.0474 -0.0277 0.0403 0.0474
+  canonical T_M    0.05  20 | 1.1516 0.0496 -0.0098 0.0429 0.0496
+  canonical T_M    0.18  20 | 1.1684 0.0534 +0.0070 0.0483 0.0534
+  alt       T_N    0.00  20 | 0.9832 0.0326 -0.0168 0.0296 0.0326
+  alt       T_N    0.05  20 | 0.9972 0.0330 -0.0028 0.0366 0.0366
+  alt       T_N    0.18  20 | 1.0002 0.0445 +0.0002 0.0443 0.0445
+  alt       T_M    0.00  20 | 1.1532 0.0527 -0.0385 0.0411 0.0527
+  alt       T_M    0.05  20 | 1.1817 0.0555 -0.0100 0.0447 0.0555
+  alt       T_M    0.18  20 | 1.1984 0.0552 +0.0067 0.0511 0.0552
+
+## 3. Word: NOT REACHABLE
+
+## 4. Achievable floor and required N (E1, f=0.05, Newton)
+  canonical: sigma_fit 0.0322 (+-), sigma_sys 0.0182 -> sigma_b 0.0370; with the record's (a)=0.020 floor sigma_b >= 0.0379; N needed for the statistical part alone 113,062
+  alt      : sigma_fit 0.0307 (+-), sigma_sys 0.0152 -> sigma_b 0.0342; with the record's (a)=0.020 floor sigma_b >= 0.0366; N needed for the statistical part alone 41,222
+
+## 5. Anisotropy A_b per bin (mean over mocks), T_N vs T_M, f=0
+  canonical: T_N [nan, nan, -0.0316, 0.0015, -0.0006, 0.0027, 0.0007, -0.0079]
+  canonical: T_M [nan, nan, -0.0195, -0.0013, 0.0036, 0.0021, -0.0002, -0.0033]
+  canonical: T_M - T_N [nan, nan, 0.012, -0.0028, 0.0042, -0.0006, -0.0009, 0.0045]  max|d| 0.0120  C6 FAIL
+  alt      : T_N [nan, -0.037, -0.0178, 0.0035, -0.0007, 0.0019, -0.0029, -0.0043]
+  alt      : T_M [nan, -0.0439, -0.0071, 0.0017, 0.002, 0.0005, -0.0018, -0.0011]
+  alt      : T_M - T_N [nan, -0.0069, 0.0106, -0.0018, 0.0026, -0.0014, 0.0011, 0.0031]  max|d| 0.0106  C6 FAIL
+
+## 6. f-hat (E1), mean +- sd per cell (the pre-veto model fraction)
+  canonical T_N   f 0.00: fhat 0.081 +- 0.080; edge_f 0.23, edge_g 0.03; nbin 6.0, veto pairs 0, of triples 0.000
+  canonical T_N   f 0.05: fhat 0.104 +- 0.093; edge_f 0.25, edge_g 0.05; nbin 6.0, veto pairs 191, of triples 0.515
+  canonical T_N   f 0.18: fhat 0.195 +- 0.098; edge_f 0.40, edge_g 0.00; nbin 6.0, veto pairs 688, of triples 0.516
+  canonical T_M   f 0.00: fhat 0.102 +- 0.109; edge_f 0.40, edge_g 0.00; nbin 6.0, veto pairs 0, of triples 0.000
+  canonical T_M   f 0.05: fhat 0.113 +- 0.100; edge_f 0.25, edge_g 0.00; nbin 6.0, veto pairs 192, of triples 0.517
+  canonical T_M   f 0.18: fhat 0.207 +- 0.098; edge_f 0.42, edge_g 0.00; nbin 6.0, veto pairs 685, of triples 0.513
+  alt       T_N   f 0.00: fhat 0.066 +- 0.074; edge_f 0.35, edge_g 0.05; nbin 7.0, veto pairs 0, of triples 0.000
+  alt       T_N   f 0.05: fhat 0.093 +- 0.088; edge_f 0.23, edge_g 0.00; nbin 7.0, veto pairs 191, of triples 0.515
+  alt       T_N   f 0.18: fhat 0.214 +- 0.091; edge_f 0.35, edge_g 0.00; nbin 7.0, veto pairs 688, of triples 0.516
+  alt       T_M   f 0.00: fhat 0.100 +- 0.098; edge_f 0.33, edge_g 0.00; nbin 7.0, veto pairs 0, of triples 0.000
+  alt       T_M   f 0.05: fhat 0.116 +- 0.109; edge_f 0.38, edge_g 0.00; nbin 7.0, veto pairs 192, of triples 0.517
+  alt       T_M   f 0.18: fhat 0.194 +- 0.104; edge_f 0.42, edge_g 0.00; nbin 7.0, veto pairs 685, of triples 0.513
+
+## 7. E0 (frozen DR4) full table for the record
+  canonical T_N   f 0.00: E0 mean 0.9989 sd 0.0384 bias -0.0011
+  canonical T_N   f 0.05: E0 mean 1.0071 sd 0.0381 bias +0.0071
+  canonical T_N   f 0.18: E0 mean 1.0281 sd 0.0454 bias +0.0281
+  canonical T_M   f 0.00: E0 mean 1.1542 sd 0.0361 bias -0.0072
+  canonical T_M   f 0.05: E0 mean 1.1626 sd 0.0419 bias +0.0012
+  canonical T_M   f 0.18: E0 mean 1.1852 sd 0.0367 bias +0.0238
+  alt       T_N   f 0.00: E0 mean 0.9980 sd 0.0324 bias -0.0020
+  alt       T_N   f 0.05: E0 mean 1.0041 sd 0.0400 bias +0.0041
+  alt       T_N   f 0.18: E0 mean 1.0194 sd 0.0406 bias +0.0194
+  alt       T_M   f 0.00: E0 mean 1.1795 sd 0.0401 bias -0.0122
+  alt       T_M   f 0.05: E0 mean 1.1910 sd 0.0468 bias -0.0007
+  alt       T_M   f 0.18: E0 mean 1.2129 sd 0.0327 bias +0.0212
+
+wrote QW6_D15_PROTOCOL_results.json
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

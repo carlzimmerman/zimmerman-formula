@@ -1,0 +1,176 @@
+====================================================================================================
+QW5_B7_LAMBDA — exact algebra (sympy) and 50-digit numbers (mpmath)
+====================================================================================================
+
+## 1. The record's f and the multiplied-out cubic
+  fL_is_record_f                             residual = 0            PASS 
+  fw_eq_r_f                                  residual = 0            PASS 
+  fw_expanded_form                           residual = 0            PASS 
+  fw_sub_fw                                  residual = 0            PASS 
+
+## 2. The three bracket values of fw, and f(3M)
+  fw_at_2M                                   residual = 0            PASS 
+  fw_at_3M                                   residual = 0            PASS 
+  fw_at_3_over_sqrtLam                       residual = 0            PASS 
+  fL_at_3M                                   residual = 0            PASS 
+  signs: fw(2M) = -8 Lam M^3/3 < 0 (Lam>0, M>0); fw(3M) = M(1-9 Lam M^2) > 0 iff 9 Lam M^2 < 1;
+         fw(3/sqrt Lam) = -6/sqrt Lam - 2M < 0 (Lam>0, M>0).
+
+## 3. The derivative at a root and the surface-gravity closed forms
+  hasDerivAt_fL_symbolic                     residual = 0            PASS 
+  cubic_at_root                              residual = 0            PASS 
+  deriv_at_root                              residual = 0            PASS 
+  one_sub_Lam_sq                             residual = 0            PASS 
+  kappa_closed_form_A                        residual = 0            PASS 
+  kappa_closed_form_B                        residual = 0            PASS 
+  Lam_mul_Q                                  residual = 0            PASS 
+  two_M_from_roots                           residual = 0            PASS 
+  kappa_root_form_h                          residual = 0            PASS 
+  kappa_root_form_c                          residual = 0            PASS 
+  kappa_root_only_h                          residual = 0            PASS 
+  kappa_root_only_c                          residual = 0            PASS 
+  deriv_pos_at_rh                            residual = 0            PASS 
+  deriv_neg_at_rc                            residual = 0            PASS 
+  third_root_sum_zero                        residual = 0            PASS 
+  max_of_f_at_rm                             residual = 0            PASS 
+  f_at_rm                                    residual = 0            PASS 
+
+## 4. The degenerate (Nariai) value Lam = 1/(9M^2)
+  nariai_root                                residual = 0            PASS 
+  nariai_deriv                               residual = 0            PASS 
+  nariai_kappa                               residual = 0            PASS 
+
+## 5. The record's sample M = 1, Lam = 1/100, at 50 digits
+  roots found (real, positive): 2
+  r_h = 2.027793946151302277684945176711
+  r_c = 16.217354832407434455056755586075
+  r_3 = -(r_h + r_c) = -18.245148778558736732741700762786
+  |fw(r_h)| = 1.3369759e-61 ; |fw(r_c)| = 1.2446031e-60
+  kappa_h = |f'(r_h)|/2 = 0.23643440669587026311038029259262
+  kappa_c = |f'(r_c)|/2 = 0.050255605628877811009485383689812
+  abs_3M_minus_r_over_r2_h                 = 0.23643440669587026311038029259262   rel.diff = 1.645e-61
+  abs_1_minus_Lam_r2_over_2r_h             = 0.23643440669587026311038029259262   rel.diff = 0.0
+  root_only_h                              = 0.23643440669587026311038029259262   rel.diff = 8.225e-62
+  abs_3M_minus_r_over_r2_c                 = 0.050255605628877811009485383689812   rel.diff = 9.674e-62
+  abs_1_minus_Lam_r2_over_2r_c             = 0.050255605628877811009485383689812   rel.diff = 0.0
+  root_only_c                              = 0.050255605628877811009485383689812   rel.diff = 9.674e-62
+  record r_h      printed 2.027793946151302      rel.diff = 1.369e-16
+  record r_c      printed 16.217354832407434     rel.diff = 2.806e-17
+  record kappa_h  printed 0.23643440669587026    rel.diff = 1.316e-17
+  record kappa_c  printed 0.05025560562887781    rel.diff = 2.009e-17
+  f(2.02)  = -0.0037003432343234323432
+  f(2.03)  = 0.0010419917898193760263
+  f(3)     = 0.30333333333333333333
+  f(16.2)  = 0.0017432098765432098765
+  f(16.3)  = -0.0083327198364008179959
+  f(20)    = -0.43333333333333333333
+
+## 6. The conformal factor at each root: Omega_i = f e^{-2 kappa_i eps_i r_*}/kappa_i^2
+   r_* = -(3/Lam)[A_h ln|r-r_h| + A_c ln|r-r_c| + A_3 ln|r-r_3|] (partial fractions, constant 0)
+    A_h = -0.00704917143810853773676196975903
+    A_c = 0.0331637962732851601638974604275
+    A_3 = -0.0261146248351766224271354906685
+  r_*'(5) = 1.9354838709677419355 ; 1/f(5) = 1.9354838709677419355
+  exact series: f = fp0 u (1 + a1 u + a2 u^2 + a3 u^3) with fp0 = 2 kappa eps;
+                r_* = (1/(fp0 u)) + C + s1 u + s2 u^2 + s3 u^3;
+                Omega*(kappa^2 e^{fp0 C}) = (2 kappa) * (1 + c1 u + c2 u^2 + c3 u^3),
+  series_leading_unity                       residual = 0            PASS 
+    c1 = -2*Lam/(3*fp0) - 4*M/(fp0*rho**3)
+    c2 = (Lam**2*rho**6 + 12*Lam*M*rho**3 + 36*M**2 + 27*M*fp0*rho**2)/(9*fp0**2*rho**6)
+    c3 = 8*M*(-Lam*rho**3 - 6*M - 3*fp0*rho**2)/(9*fp0**2*rho**7)
+    (all are rational in M, Lam, rho, 1/fp0: finite at a simple root, no negative powers)
+
+  root h:  f'(r_h)/2 = 0.23643440669587026311 ; exponent 2 kappa eps (3/Lam) A = -1.0 (must be -1)
+            C_h = -2.814234708285401297449995523378 ; closed form 2 e^{-2 kappa eps C}/kappa = 32.008307142551968944623077248027
+            raw |r-r_i| = 1.0e-8   Omega = 32.0083068133181936891809992065  rel.diff = 1.029e-8   signed = -1.029e-8
+            raw |r-r_i| = 1.0e-15  Omega = 32.0083071425519360212453469409  rel.diff = 1.029e-15  signed = -1.029e-15
+            raw |r-r_i| = 1.0e-25  Omega = 32.0083071425519689446230739557  rel.diff = 1.029e-25  signed = -1.029e-25
+            Richardson(3) at delta0 = 0.0001 -> 32.0083071425506246727282429443299172    rel.diff = 4.2e-14
+            Richardson(3) at delta0 = 1.0e-6 -> 32.0083071425519689432786888990635788    rel.diff = 4.2e-20
+            Taylor coefficients c0..c3 of G (absolute; from the exact formulas): 32.008307142552, -32.923377730307, 20.47629026162, -10.755116202721
+            relative coefficients c1..c3 = -1.02858853434, 0.639718001031, -0.336010153702
+            |G - (c0+c1 u+c2 u^2+c3 u^3)| / c0 at u = 0.0001 : 1.68e-17
+            |G - (c0+c1 u+c2 u^2+c3 u^3)| / c0 at u = 1.0e-5 : 1.68e-21
+            |G - (c0+c1 u+c2 u^2+c3 u^3)| / c0 at u = 1.0e-6 : 1.68e-25
+
+  root c:  f'(r_c)/2 = 0.050255605628877811009 ; exponent 2 kappa eps (3/Lam) A = -1.0 (must be -1)
+            C_c = 33.342119855850024542538064840661 ; closed form 2 e^{-2 kappa eps C}/kappa = 1135.7371797199643016303617780751
+            raw |r-r_i| = 1.0e-8   Omega = 1135.7371788606870907430341149   rel.diff = 7.566e-10  signed = -7.566e-10
+            raw |r-r_i| = 1.0e-15  Omega = 1135.73717971996421570264067799  rel.diff = 7.566e-17  signed = -7.566e-17
+            raw |r-r_i| = 1.0e-25  Omega = 1135.73717971996430163036176948  rel.diff = 7.566e-27  signed = -7.566e-27
+            Richardson(3) at delta0 = 0.0001 -> 1135.73717971996430033255441831718008    rel.diff = 1.143e-18
+            Richardson(3) at delta0 = 1.0e-6 -> 1135.7371797199643016303604802804694     rel.diff = 1.143e-24
+            Taylor coefficients c0..c3 of G (absolute; from the exact formulas): 1135.73717972, 85.927721100085, 1.1352048854693, 0.010382355716616
+            relative coefficients c1..c3 = 0.0756581035071, 0.000999531322686, 9.14151258056e-6
+            |G - (c0+c1 u+c2 u^2+c3 u^3)| / c0 at u = 0.0001 : 5.19e-23
+            |G - (c0+c1 u+c2 u^2+c3 u^3)| / c0 at u = 1.0e-5 : 5.19e-27
+            |G - (c0+c1 u+c2 u^2+c3 u^3)| / c0 at u = 1.0e-6 : 5.19e-31
+
+  Lam -> 0 control (standard Schwarzschild r_* = r + 2M ln(r/2M - 1)):
+  Lam0_C0                                    residual = 0            PASS 
+  Omega_Lam0_16M2_over_e                     residual = 0            PASS 
+    C0 = -2*M*log(M) - 2*M*log(2) + 2*M ; 2 e^{-C0/(2M)}/(1/(4M)) = 16*M**2*exp(-1) = 16 M^2/e ; M = 1: 5.8860710587430771455
+
+## 7. Verdicts
+  fL_is_record_f                                 PASS
+  fw_eq_r_f                                      PASS
+  fw_expanded_form                               PASS
+  fw_sub_fw                                      PASS
+  fw_at_2M                                       PASS
+  fw_at_3M                                       PASS
+  fw_at_3_over_sqrtLam                           PASS
+  fL_at_3M                                       PASS
+  hasDerivAt_fL_symbolic                         PASS
+  cubic_at_root                                  PASS
+  deriv_at_root                                  PASS
+  one_sub_Lam_sq                                 PASS
+  kappa_closed_form_A                            PASS
+  kappa_closed_form_B                            PASS
+  Lam_mul_Q                                      PASS
+  two_M_from_roots                               PASS
+  kappa_root_form_h                              PASS
+  kappa_root_form_c                              PASS
+  kappa_root_only_h                              PASS
+  kappa_root_only_c                              PASS
+  deriv_pos_at_rh                                PASS
+  deriv_neg_at_rc                                PASS
+  third_root_sum_zero                            PASS
+  max_of_f_at_rm                                 PASS
+  f_at_rm                                        PASS
+  nariai_root                                    PASS
+  nariai_deriv                                   PASS
+  nariai_kappa                                   PASS
+  two_positive_roots                             PASS
+  roots_30_digits_stable                         PASS
+  kappa_form_abs_3M_minus_r_over_r2_h            PASS
+  kappa_form_abs_1_minus_Lam_r2_over_2r_h        PASS
+  kappa_form_root_only_h                         PASS
+  kappa_form_abs_3M_minus_r_over_r2_c            PASS
+  kappa_form_abs_1_minus_Lam_r2_over_2r_c        PASS
+  kappa_form_root_only_c                         PASS
+  record_r_h_1e-15                               PASS
+  record_r_c_1e-15                               PASS
+  record_kappa_h_1e-15                           PASS
+  record_kappa_c_1e-15                           PASS
+  sign_structure_sample                          PASS
+  tortoise_deriv_is_inv_f                        PASS
+  series_leading_unity                           PASS
+  series_no_negative_powers                      PASS
+  conformal_exponent_h                           PASS
+  Omega_h_raw_1e-25                              PASS
+  Omega_h_raw_tracks_delta                       PASS
+  Omega_h_limit_1e-15                            PASS
+  series_h_u4                                    PASS
+  series_h_leading                               PASS
+  conformal_exponent_c                           PASS
+  Omega_c_raw_1e-25                              PASS
+  Omega_c_raw_tracks_delta                       PASS
+  Omega_c_limit_1e-15                            PASS
+  series_c_u4                                    PASS
+  series_c_leading                               PASS
+  Lam0_C0                                        PASS
+  Omega_Lam0_16M2_over_e                         PASS
+
+  ALL PASS
+
+-- qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

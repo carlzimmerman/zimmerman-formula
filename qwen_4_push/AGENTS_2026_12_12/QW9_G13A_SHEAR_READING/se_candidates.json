@@ -1,0 +1,938 @@
+{
+ "schema": "QW9_G13A_SHEAR_READING candidates v1",
+ "note": "Every field that decides an admissibility test carries a quote that must be found verbatim (whitespace-normalised) in the named committed file; se_candidates.py HALTs on a miss. The verdict is computed from the tests dict, never typed.",
+ "tests": {
+  "A1a": "same lens sample: the record's G-OUT-M3 sample (109 clusters, or >= 104 of them)",
+  "A1b": "same radial band: the grader's OUTER bins 1.42-2.06 and 2.06-3.0 Mpc physical, grader weights and Sigma_crit",
+  "A2a": "survey: not the KiDS-1000 catalogue (another survey, or a deeper KiDS release)",
+  "A2b": "provenance: produced by that survey's team and on the record as its numbers",
+  "A3": "covariance: a covariance or per-bin errors with correlation able to replace the grader's s",
+  "A4": "grader-compatible: pours into ZN4's G-OUT-M3 grader with only profile + covariance replaced",
+  "A5": "numbers on the record, not a pointer or an errorless figure"
+ },
+ "candidates": [
+  {
+   "id": "KIDS1000_ZN4",
+   "family": "baseline (the row's own stack)",
+   "survey": "KiDS-1000",
+   "sample": "326 eRASS1 primary clusters; G-OUT-M3 = 109",
+   "band": "grader bins 6-7, 1.42-3 Mpc physical",
+   "produced_by": "the record's own pipeline (F1/X2/X7), on KiDS-1000",
+   "covariance": "X7 s_CAL (cluster bootstrap / 30-patch jackknife, max)",
+   "tests": {
+    "A1a": true,
+    "A1b": true,
+    "A2a": false,
+    "A2b": false,
+    "A3": true,
+    "A4": true,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_11_19/RT20_red_team_outer_cluster_shear/RESULT.md",
+     "quote": "326 eRASS1 primary clusters (v3.2, X-ray centres, 0.05 <= z <= 0.5) in the KiDS-1000 footprint"
+    },
+    "A1a_n": {
+     "file": "closure_2026_11_19/RT20_red_team_outer_cluster_shear/RESULT.md",
+     "quote": "G-OUT-M3 is the top tercile (109 clusters, median z 0.30"
+    },
+    "A1b": {
+     "file": "closure_2026_11_19/RT20_red_team_outer_cluster_shear/RESULT.md",
+     "quote": "in bins 6-7 (1.42-3 Mpc)"
+    },
+    "A2a": {
+     "file": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/KLC1_CRITERIA.md",
+     "quote": "KiDS-1000 catalogue on disk"
+    },
+    "A2b": {
+     "file": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/KLC1_CRITERIA.md",
+     "quote": "ZN4's measured shear is X7's per-cluster stack (F1's estimator, X7's replay)"
+    },
+    "A3": {
+     "file": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/KLC1_CRITERIA.md",
+     "quote": "carried by the grader as s = s_CAL x A / A_CAL"
+    },
+    "A4": {
+     "file": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/KLC1_CRITERIA.md",
+     "quote": "Prediction code, model, mass, gas, stars, shapes and line are untouched"
+    },
+    "A5": {
+     "file": "rebuild_2026_10_22/ZN4_cluster_resolution/zn4_results.json",
+     "quote": "G-OUT-M3"
+    }
+   },
+   "cells_json": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/klc1.json::primary",
+   "cells_mode": "kids1000",
+   "cells_crosscheck": "rebuild_2026_10_22/ZN4_cluster_resolution/zn4_results.json::runs|f* 0.034, gas +0.005",
+   "cells_crosscheck_key": "G-OUT-M3",
+   "note": "the reference: D13-B asks for THIS sample and THIS statistic, from another survey"
+  },
+  {
+   "id": "LEGACY_KLC1",
+   "family": "deeper release of the same survey (D13-B by name)",
+   "survey": "KiDS-Legacy",
+   "sample": "108 of the 109 G-OUT-M3 clusters",
+   "band": "grader bins 6-7, 1.42-3 Mpc physical (unchanged)",
+   "produced_by": "KLC1, i.e. the record's own X7 chain re-run on the Legacy catalogue on disk",
+   "covariance": "X7's s_CAL rebuilt on Legacy (bootstrap / jackknife max)",
+   "tests": {
+    "A1a": true,
+    "A1b": true,
+    "A2a": true,
+    "A2b": false,
+    "A3": true,
+    "A4": true,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/RESULT.md",
+     "quote": "G-OUT-M3 keeps 108 of its 109 clusters."
+    },
+    "A1b": {
+     "file": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/KLC1_CRITERIA.md",
+     "quote": "ZN4's OUTER band (two bins, 1.42-3 Mpc physical), unchanged"
+    },
+    "A2a": {
+     "file": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/KLC1_CRITERIA.md",
+     "quote": "KiDS-Legacy is a deeper, re-processed release of the same survey"
+    },
+    "A2b": {
+     "file": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/RESULT.md",
+     "quote": "It does not say an independent survey has spoken. Legacy shares sources with KiDS-1000."
+    },
+    "A2b2": {
+     "file": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/KLC1_CRITERIA.md",
+     "quote": "A DES, HSC or Euclid profile would be the independent check; none is on disk."
+    },
+    "A3": {
+     "file": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/KLC1_CRITERIA.md",
+     "quote": "X7's s_CAL on the new stack (cluster bootstrap / 30-patch jackknife, max)"
+    },
+    "A4": {
+     "file": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/KLC1_CRITERIA.md",
+     "quote": "Prediction code, model, mass, gas, stars, shapes and line are untouched"
+    },
+    "A5": {
+     "file": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/RESULT.md",
+     "quote": "canonical, KiDS-Legacy"
+    }
+   },
+   "cells_json": "closure_2026_12_09/KLC1_kids_legacy_cluster_outer_shear_g13a/klc1.json::primary",
+   "cells_mode": "cells",
+   "note": "PRX1 names KiDS-Legacy as D13-B, but PRX1 also says the profile must be produced by the survey team; this one is produced by the record's own chain, and KLC1 says so itself (section 1)"
+  },
+  {
+   "id": "HSC_ESH1",
+   "family": "independent survey, same cluster population, not the M3 sample",
+   "survey": "HSC-SSP S19A (Okabe et al. 2025, arXiv 2503.09952)",
+   "sample": "63 eRASS1 association clusters; 41 in the record's M3 MGAS500 range",
+   "band": "own bands: level at 2-3 Mpc, anchor 0.5-1.4 Mpc; r in h70^-1 Mpc; dex",
+   "produced_by": "Okabe et al. 2025 (survey team)",
+   "covariance": "diagonal only; no covariance available",
+   "tests": {
+    "A1a": false,
+    "A1b": false,
+    "A2a": true,
+    "A2b": true,
+    "A3": false,
+    "A4": false,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "All 63 association clusters match the eRASS1 primary catalogue v3.2 by name."
+    },
+    "A1a2": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "41 of the 63 lie in the record's M3 MGAS500 range"
+    },
+    "A1b": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "The observable is the stacked reduced-shear Delta Sigma_+, with r in h70^-1 Mpc."
+    },
+    "A2a": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "eRASS1 primary clusters x HSC-SSP S19A shear"
+    },
+    "A2b": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "Okabe et al. 2025, A&A, arXiv 2503.09952"
+    },
+    "A3": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "Errors are diagonal; the paper's covariance includes LSS."
+    },
+    "A4": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "Outer minus anchor is +0.03 +- 0.03 dex, against +0.16 on the KiDS stack."
+    },
+    "A5": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/esh1_results.json",
+     "quote": "HZ_combined"
+    }
+   },
+   "values_json": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/esh1_results.json::HZ_combined|formB",
+   "note": "independent, same population, mostly M3-like; the data sit +0.225 to +0.252 dex ABOVE form B at 2-3 Mpc (Z_L 8.6/9.1 at f* 0.034), shape PASSES"
+  },
+  {
+   "id": "HSC_PLANCK_OCS1R",
+   "family": "independent survey, different clusters (row-20 shape check)",
+   "survey": "Planck PSZ2 x HSC-Y3 (arXiv 2606.17984)",
+   "sample": "19 Planck PSZ2 clusters (one mass imputed)",
+   "band": "own band: r_out 2-3 Mpc, mixed comoving h 0.7; dex amplitude",
+   "produced_by": "the Planck x HSC-Y3 paper (survey team); points extracted from its figure",
+   "covariance": "diagonal only, read from figure error bars",
+   "tests": {
+    "A1a": false,
+    "A1b": false,
+    "A2a": true,
+    "A2b": true,
+    "A3": false,
+    "A4": false,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/FROZEN_CRITERIA.md",
+     "quote": "the 19 clusters of the paper's table 1 (z, M_SZ)"
+    },
+    "A1b": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/RESULT.md",
+     "quote": "Planck: `single_mass_bin_NFW_vs_DE.pdf` (random-subtracted, 14 points)"
+    },
+    "A2a": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/FROZEN_CRITERIA.md",
+     "quote": "Planck PSZ2 clusters x HSC-Y3"
+    },
+    "A2b": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/FROZEN_CRITERIA.md",
+     "quote": "No tables are published. Points come from the vector PDF figures in the arXiv sources"
+    },
+    "A3": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/RESULT.md",
+     "quote": "Errors are diagonal only (no covariance published in numbers)."
+    },
+    "A4": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/RESULT.md",
+     "quote": "Form B, primary (line H at the SZ mass), four cells f* {0.034, 0.0615} x h {0.672, 0.686}"
+    },
+    "A5": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/ocs1r_results.json",
+     "quote": "datasets"
+    }
+   },
+   "values_json": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/ocs1r_results.json::datasets|Planck|formB",
+   "note": "independent HSC shear, but Planck clusters, and a dex level at 2-3 Mpc; reads Z_out -1.9 to -2.2 (form B above the data)"
+  },
+  {
+   "id": "HSC_ACT_OCS1R",
+   "family": "independent survey, different clusters (row-20 shape check)",
+   "survey": "ACT DR5 SZ x HSC-Y3 (arXiv 2407.08201)",
+   "sample": "ACT DR5 SZ bins at z_eff 0.324 / 0.567 / 0.878, mean SZ mass; no published cluster list",
+   "band": "own band: r_out 2-3 Mpc, comoving h 0.7; dex amplitude",
+   "produced_by": "the ACT x HSC-Y3 paper (survey team); points extracted from its figure",
+   "covariance": "diagonal only, read from figure error bars",
+   "tests": {
+    "A1a": false,
+    "A1b": false,
+    "A2a": true,
+    "A2b": true,
+    "A3": false,
+    "A4": false,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/RESULT.md",
+     "quote": "ACT has no published cluster list."
+    },
+    "A1b": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/FROZEN_CRITERIA.md",
+     "quote": "18 radial bins 0.1-100 h^-1 Mpc, comoving, h 0.7"
+    },
+    "A2a": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/FROZEN_CRITERIA.md",
+     "quote": "ACT DR5 SZ clusters x HSC-Y3"
+    },
+    "A2b": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/FROZEN_CRITERIA.md",
+     "quote": "No tables are published. Points come from the vector PDF figures in the arXiv sources"
+    },
+    "A3": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/RESULT.md",
+     "quote": "Errors are diagonal only (no covariance published in numbers)."
+    },
+    "A4": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/RESULT.md",
+     "quote": "Form B, primary (line H at the SZ mass), four cells f* {0.034, 0.0615} x h {0.672, 0.686}"
+    },
+    "A5": {
+     "file": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/ocs1r_results.json",
+     "quote": "datasets"
+    }
+   },
+   "values_json": "closure_2026_11_19/OCS1R_blind_independent_outer_shear/ocs1r_results.json::datasets|ACT|formB",
+   "note": "independent HSC shear; reads Z_out +3.9 to +5.1 at the SZ mass (data above form B), PASSES on lensing-calibrated masses"
+  },
+  {
+   "id": "DESY3_ESH1AUX",
+   "family": "independent survey, no errors published",
+   "survey": "DES Y3 (Grandis et al. 2024, arXiv 2402.08455)",
+   "sample": "richness-selected DES Y3 clusters (not eRASS1)",
+   "band": "raw |g_t|, richness bins; no errors",
+   "produced_by": "the DES Y3 paper",
+   "covariance": "none published (no error bars)",
+   "tests": {
+    "A1a": false,
+    "A1b": false,
+    "A2a": true,
+    "A2b": true,
+    "A3": false,
+    "A4": false,
+    "A5": false
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "the only public profile figure is the raw |g_t| with no error bars, binned by richness"
+    },
+    "A1b": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "the raw |g_t| with no error bars, binned by richness"
+    },
+    "A2a": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "(Grandis et al. 2024)"
+    },
+    "A2b": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "No eRASS1 x DES profile with errors is public."
+    },
+    "A3": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "with no error bars"
+    },
+    "A4": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "has no errors, no contamination correction, and is a richness-selected stack (projection flattens it)"
+    },
+    "A5": {
+     "file": "closure_2026_11_19/ESH1_erass1_independent_shear_outer/RESULT.md",
+     "quote": "**NOT EVALUABLE.** A descriptive read is below."
+    }
+   },
+   "note": "NOT EVALUABLE as frozen (no errors); descriptive only"
+  },
+  {
+   "id": "POINTERS_RT20",
+   "family": "literature pointers only",
+   "survey": "DES Y3 / DES Y6 / HSC-Y3 papers",
+   "sample": "not established on the record",
+   "band": "not established on the record",
+   "produced_by": "the survey teams (papers named, not read)",
+   "covariance": "not on the record",
+   "tests": {
+    "A1a": false,
+    "A1b": false,
+    "A2a": false,
+    "A2b": false,
+    "A3": false,
+    "A4": false,
+    "A5": false
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_11_19/RT20_red_team_outer_cluster_shear/RESULT.md",
+     "quote": "Literature pointers only (newer datasets are handed to OCS1)"
+    },
+    "A1b": {
+     "file": "closure_2026_11_19/RT20_red_team_outer_cluster_shear/RESULT.md",
+     "quote": "Literature pointers only (newer datasets are handed to OCS1)"
+    },
+    "A2a": {
+     "file": "closure_2026_11_19/RT20_red_team_outer_cluster_shear/RESULT.md",
+     "quote": "Grandis et al. 2024 (eRASS1 x DES Y3, arXiv 2402.08455)"
+    },
+    "A2b": {
+     "file": "closure_2026_11_19/RT20_red_team_outer_cluster_shear/RESULT.md",
+     "quote": "the eRASS1 x HSC-Y3 paper (A&A 2025, aa49599-24)"
+    },
+    "A3": {
+     "file": "closure_2026_11_19/RT20_red_team_outer_cluster_shear/RESULT.md",
+     "quote": "Literature pointers only (newer datasets are handed to OCS1)"
+    },
+    "A4": {
+     "file": "closure_2026_11_19/RT20_red_team_outer_cluster_shear/RESULT.md",
+     "quote": "Literature pointers only (newer datasets are handed to OCS1)"
+    },
+    "A5": {
+     "file": "closure_2026_11_19/RT20_red_team_outer_cluster_shear/RESULT.md",
+     "quote": "Literature pointers only"
+    }
+   },
+   "note": "no numbers on the record: a pointer is not a datum (PRX1 says whether such a profile is public is UNKNOWN WITHOUT A FETCH)"
+  },
+  {
+   "id": "CSC1_CORNER",
+   "family": "same-survey re-analysis (data-side corner)",
+   "survey": "KiDS-1000",
+   "sample": "the same 109 clusters / 326",
+   "band": "grader bins, unchanged",
+   "produced_by": "CSC1, on KiDS-1000",
+   "covariance": "grader s with carrier moves",
+   "tests": {
+    "A1a": true,
+    "A1b": true,
+    "A2a": false,
+    "A2b": false,
+    "A3": true,
+    "A4": true,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_12_08/CSC1_cluster_shear_joint_corner/RESULT.md",
+     "quote": "Cells are in the order f* 0.034 h 0.672 | 0.034 h 0.686 | 0.0615 h 0.672 | 0.0615 h 0.686."
+    },
+    "A1b": {
+     "file": "closure_2026_12_08/CSC1_cluster_shear_joint_corner/RESULT.md",
+     "quote": "Cells are in the order f* 0.034 h 0.672 | 0.034 h 0.686 | 0.0615 h 0.672 | 0.0615 h 0.686."
+    },
+    "A2a": {
+     "file": "closure_2026_12_08/CSC1_cluster_shear_joint_corner/RESULT.md",
+     "quote": "ZN4 as graded"
+    },
+    "A2b": {
+     "file": "closure_2026_12_08/CSC1_cluster_shear_joint_corner/RESULT.md",
+     "quote": "R1 and R2 sit at their measured values"
+    },
+    "A3": {
+     "file": "closure_2026_12_08/CSC1_cluster_shear_joint_corner/RESULT.md",
+     "quote": "K0c factor route vs RTG13 GASP"
+    },
+    "A4": {
+     "file": "closure_2026_12_08/CSC1_cluster_shear_joint_corner/RESULT.md",
+     "quote": "**GENEROUS** (+ rows 8, 9, 10, 12) | **+2.064, +1.968, +1.751, +1.673**"
+    },
+    "A5": {
+     "file": "closure_2026_12_08/CSC1_cluster_shear_joint_corner/RESULT.md",
+     "quote": "csc1.out"
+    }
+   },
+   "values": [
+    {
+     "label": "GENEROUS corner, canonical, f* 0.034 / 0.0615",
+     "file": "closure_2026_12_08/CSC1_cluster_shear_joint_corner/RESULT.md",
+     "quote": "**GENEROUS** (+ rows 8, 9, 10, 12) | **+2.064, +1.968, +1.751, +1.673**"
+    },
+    {
+     "label": "frozen word",
+     "file": "closure_2026_12_08/CSC1_cluster_shear_joint_corner/RESULT.md",
+     "quote": "**NOT EVALUABLE** (K0c)"
+    }
+   ],
+   "note": "the lowest KiDS-1000 cells in the record (+1.673 easiest), but NOT EVALUABLE as frozen (K0c missed by 1.3e-4) and same-survey; the corner sits 3.16 sigma from the central values"
+  },
+  {
+   "id": "RAW13_V1",
+   "family": "same-survey re-analysis (data-side gas)",
+   "survey": "KiDS-1000",
+   "sample": "the same 109 clusters / 326",
+   "band": "grader bins, unchanged",
+   "produced_by": "RAW13, on KiDS-1000 and raw eRASS1 photons",
+   "covariance": "grader s, unchanged",
+   "tests": {
+    "A1a": true,
+    "A1b": true,
+    "A2a": false,
+    "A2b": false,
+    "A3": true,
+    "A4": true,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_12_09/RAW13_g13a_raw_cluster_shear/RESULT.md",
+     "quote": "The shear side (KiDS-1000, ZN4's stack) is untouched."
+    },
+    "A1b": {
+     "file": "closure_2026_12_09/RAW13_g13a_raw_cluster_shear/RESULT.md",
+     "quote": "Grade: G-OUT-M3, Z (f* 0.034: h 0.672 / h 0.686 | f* 0.0615: h 0.672 / h 0.686)"
+    },
+    "A2a": {
+     "file": "closure_2026_12_09/RAW13_g13a_raw_cluster_shear/RESULT.md",
+     "quote": "The shear side (KiDS-1000, ZN4's stack) is untouched."
+    },
+    "A2b": {
+     "file": "closure_2026_12_09/RAW13_g13a_raw_cluster_shear/RESULT.md",
+     "quote": "The shear side (KiDS-1000, ZN4's stack) is untouched."
+    },
+    "A3": {
+     "file": "closure_2026_12_09/RAW13_g13a_raw_cluster_shear/RESULT.md",
+     "quote": "Through ZN4's own grader. K0: the driver reproduces ZN4 exactly, |dZ| 0."
+    },
+    "A4": {
+     "file": "closure_2026_12_09/RAW13_g13a_raw_cluster_shear/RESULT.md",
+     "quote": "| **V1** (raw d, record slope 2.777) | **+1.32 / +1.14**"
+    },
+    "A5": {
+     "file": "closure_2026_12_09/RAW13_g13a_raw_cluster_shear/RESULT.md",
+     "quote": "raw13.out"
+    }
+   },
+   "values": [
+    {
+     "label": "V1 (raw gas, record slope), canonical, f* 0.034",
+     "file": "closure_2026_12_09/RAW13_g13a_raw_cluster_shear/RESULT.md",
+     "quote": "| **V1** (raw d, record slope 2.777) | **+1.32 / +1.14**"
+    },
+    {
+     "label": "frozen word",
+     "file": "closure_2026_12_09/RAW13_g13a_raw_cluster_shear/RESULT.md",
+     "quote": "canonical: NOT EVALUABLE** (frozen rule: K1 fails). The supported reading, V1: Z <= 2 ON RAW GAS (+1.32 / +1.14)"
+    }
+   ],
+   "note": "under the line on rebuilt gas, but NOT EVALUABLE (K1 slope plant fails) and same-survey"
+  },
+  {
+   "id": "RAW13B_APEC",
+   "family": "same-survey re-analysis (data-side gas, APEC)",
+   "survey": "KiDS-1000",
+   "sample": "the same 109 clusters / 326",
+   "band": "grader bins, unchanged",
+   "produced_by": "RAW13b, on KiDS-1000 and raw eRASS1 photons",
+   "covariance": "grader s, unchanged",
+   "tests": {
+    "A1a": true,
+    "A1b": true,
+    "A2a": false,
+    "A2b": false,
+    "A3": true,
+    "A4": true,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_12_09/RAW13b_g13a_slope_and_emissivity/RESULT.md",
+     "quote": "The X-COP symmetry row passes."
+    },
+    "A1b": {
+     "file": "closure_2026_12_09/RAW13b_g13a_slope_and_emissivity/RESULT.md",
+     "quote": "Grade (ZN4's G-OUT-M3 through RAW13's driver; Z at f* 0.034: h 0.672 / h 0.686 | f* 0.0615: h 0.672 / h 0.686)"
+    },
+    "A2a": {
+     "file": "closure_2026_12_09/RAW13b_g13a_slope_and_emissivity/RESULT.md",
+     "quote": "through RAW13's driver"
+    },
+    "A2b": {
+     "file": "closure_2026_12_09/RAW13b_g13a_slope_and_emissivity/RESULT.md",
+     "quote": "RAW13's: emissivity, ARF, T, N_H, f_nf bracket, gas shape, annuli, fit grid, bootstrap, grader driver"
+    },
+    "A3": {
+     "file": "closure_2026_12_09/RAW13b_g13a_slope_and_emissivity/RESULT.md",
+     "quote": "K0 driver identity"
+    },
+    "A4": {
+     "file": "closure_2026_12_09/RAW13b_g13a_slope_and_emissivity/RESULT.md",
+     "quote": "**PRIMARY Z** (f* 0.034: h 0.672 / 0.686 \\| f* 0.0615: h 0.672 / 0.686) | **+2.069 / +1.852 \\| +1.733 / +1.534**"
+    },
+    "A5": {
+     "file": "closure_2026_12_09/RAW13b_g13a_slope_and_emissivity/RESULT.md",
+     "quote": "raw13b_apec.out"
+    }
+   },
+   "values": [
+    {
+     "label": "APEC PRIMARY, canonical, f* 0.034 / 0.0615",
+     "file": "closure_2026_12_09/RAW13b_g13a_slope_and_emissivity/RESULT.md",
+     "quote": "**PRIMARY Z** (f* 0.034: h 0.672 / 0.686 \\| f* 0.0615: h 0.672 / 0.686) | **+2.069 / +1.852 \\| +1.733 / +1.534**"
+    },
+    {
+     "label": "frozen word",
+     "file": "closure_2026_12_09/RAW13b_g13a_slope_and_emissivity/RESULT.md",
+     "quote": "Still **NOT EVALUABLE on both footings**. The slope control still fails"
+    }
+   ],
+   "note": "the closest same-survey cells to the line at f*0.0615 (+1.533/+1.734), but the slope control fails and the word is NOT EVALUABLE"
+  },
+  {
+   "id": "FXG13_A6",
+   "family": "same-survey re-analysis (model/data arms)",
+   "survey": "KiDS-1000",
+   "sample": "the same 109 clusters / 326",
+   "band": "grader bins, unchanged",
+   "produced_by": "FXG13 A6, on KiDS-1000",
+   "covariance": "grader s",
+   "tests": {
+    "A1a": true,
+    "A1b": true,
+    "A2a": false,
+    "A2b": false,
+    "A3": true,
+    "A4": true,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_12_10/FXG13_g13a_fix/A6/RESULT.md",
+     "quote": "G-OUT-M3 Z (h 0.672 / 0.686), the G13a line"
+    },
+    "A1b": {
+     "file": "closure_2026_12_10/FXG13_g13a_fix/A6/RESULT.md",
+     "quote": "G-OUT-M3 Z (h 0.672 / 0.686), the G13a line"
+    },
+    "A2a": {
+     "file": "closure_2026_12_10/FXG13_g13a_fix/A6/RESULT.md",
+     "quote": "base (ZN4, K0 exact)"
+    },
+    "A2b": {
+     "file": "closure_2026_12_10/FXG13_g13a_fix/A6/RESULT.md",
+     "quote": "The G13a shortfall is not an artefact of the grader's data model."
+    },
+    "A3": {
+     "file": "closure_2026_12_10/FXG13_g13a_fix/A6/RESULT.md",
+     "quote": "K0:** ZN4 +4.408134 / +4.073681 reproduced to 1e-6"
+    },
+    "A4": {
+     "file": "closure_2026_12_10/FXG13_g13a_fix/A6/RESULT.md",
+     "quote": "Best within-record value:** +3.944 / +3.632"
+    },
+    "A5": {
+     "file": "closure_2026_12_10/FXG13_g13a_fix/A6/RESULT.md",
+     "quote": "fxg13a6.out"
+    }
+   },
+   "values": [
+    {
+     "label": "best within-record arm (m -0.02, f* 0.0615)",
+     "file": "closure_2026_12_10/FXG13_g13a_fix/A6/RESULT.md",
+     "quote": "Best within-record value:** +3.944 / +3.632, from (c3) m -0.02 at f* 0.0615."
+    },
+    {
+     "label": "word",
+     "file": "closure_2026_12_10/FXG13_g13a_fix/A6/RESULT.md",
+     "quote": "NO ASSUMPTION CHANGES THE WORD"
+    }
+   ],
+   "note": "every within-record arm stays above 3.6; included so no |Z| <= 2 reading is left out"
+  },
+  {
+   "id": "VG13_ROUTE",
+   "family": "same-survey re-analysis (fitted profile)",
+   "survey": "KiDS-1000",
+   "sample": "the same 109 clusters / 326",
+   "band": "grader bins, unchanged",
+   "produced_by": "VG13, on KiDS-1000",
+   "covariance": "grader s",
+   "tests": {
+    "A1a": true,
+    "A1b": true,
+    "A2a": false,
+    "A2b": false,
+    "A3": true,
+    "A4": true,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_12_10/VG13_verify_g13a_flip/RESULT.md",
+     "quote": "outer response, signed / floored - 1"
+    },
+    "A1b": {
+     "file": "closure_2026_12_10/VG13_verify_g13a_flip/RESULT.md",
+     "quote": "The routes on G-OUT-M3 (A = 0.390 canonical / 0.350 alt)"
+    },
+    "A2a": {
+     "file": "closure_2026_12_10/VG13_verify_g13a_flip/RESULT.md",
+     "quote": "own_mis (deciding: own shells, own miscentring, exact at RC)"
+    },
+    "A2b": {
+     "file": "closure_2026_12_10/VG13_verify_g13a_flip/RESULT.md",
+     "quote": "No decision adopts the flip."
+    },
+    "A3": {
+     "file": "closure_2026_12_10/VG13_verify_g13a_flip/RESULT.md",
+     "quote": "K0 ZN4 G-OUT-M3 at A = 0"
+    },
+    "A4": {
+     "file": "closure_2026_12_10/VG13_verify_g13a_flip/RESULT.md",
+     "quote": "+0.696783 | -0.081354 | **+2.008716** | 0.3914 | **FAILS**"
+    },
+    "A5": {
+     "file": "closure_2026_12_10/VG13_verify_g13a_flip/RESULT.md",
+     "quote": "vg13.json"
+    }
+   },
+   "values": [
+    {
+     "label": "own_mis, canonical / alt",
+     "file": "closure_2026_12_10/VG13_verify_g13a_flip/RESULT.md",
+     "quote": "+0.696783 | -0.081354 | **+2.008716** | 0.3914 | **FAILS**"
+    },
+    {
+     "label": "alt cell",
+     "file": "closure_2026_12_10/VG13_verify_g13a_flip/RESULT.md",
+     "quote": "**+1.962479**"
+    },
+    {
+     "label": "why it is not a reading",
+     "file": "closure_2026_12_10/VG13_verify_g13a_flip/RESULT.md",
+     "quote": "A is a fitted constant, and so is the shape."
+    }
+   ],
+   "note": "the record's own check of a claimed flip: canonical FAILS at +2.009, alt inside by 0.038 with six tuned choices; 0/66 frozen shapes close"
+  },
+  {
+   "id": "QW5_USHAPE",
+   "family": "model-side shape (no independent data)",
+   "survey": "KiDS-1000",
+   "sample": "the same 109 clusters / 326",
+   "band": "grader bins, unchanged",
+   "produced_by": "QW5_CLUSTER_U_DYN, a theory-side U-shape on the KiDS stack",
+   "covariance": "grader s",
+   "tests": {
+    "A1a": true,
+    "A1b": true,
+    "A2a": false,
+    "A2b": false,
+    "A3": true,
+    "A4": true,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CLUSTER_U_DYN/REPORT.md",
+     "quote": "G13a = ZN4's `G-OUT-M3`, |Z| <= 2 in both h cells"
+    },
+    "A1b": {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CLUSTER_U_DYN/REPORT.md",
+     "quote": "G13a = ZN4's `G-OUT-M3`, |Z| <= 2 in both h cells"
+    },
+    "A2a": {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CLUSTER_U_DYN/REPORT.md",
+     "quote": "Base and U-shape cells re-run through OTA1's driver"
+    },
+    "A2b": {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CLUSTER_U_DYN/REPORT.md",
+     "quote": "NO-GO (scoped)"
+    },
+    "A3": {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CLUSTER_U_DYN/REPORT.md",
+     "quote": "K0 reproduces ZN4's +4.408134 / +4.073681 (1e-6)"
+    },
+    "A4": {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CLUSTER_U_DYN/REPORT.md",
+     "quote": "| canonical | U | 0.034 | **+0.551** | **+0.328** | 13/15 |"
+    },
+    "A5": {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CLUSTER_U_DYN/REPORT.md",
+     "quote": "U-shape is the static response's inner part plus a budget cut; no single dynamical process of the record produces both."
+    }
+   },
+   "values": [
+    {
+     "label": "U-shape, canonical / alt, f* 0.034",
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CLUSTER_U_DYN/REPORT.md",
+     "quote": "| canonical | U | 0.034 | **+0.551** | **+0.328** | 13/15 |"
+    },
+    {
+     "label": "word",
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CLUSTER_U_DYN/REPORT.md",
+     "quote": "**W-mech (the lane word): NO-GO (scoped).**"
+    }
+   ],
+   "note": "the row can be made to read inside the line only by a theory-side profile the record's own lane proves it cannot form; not data, not D13-B"
+  },
+  {
+   "id": "HSC_ERASS1_CAG4",
+   "family": "independent survey, same cluster population, form-B graded blind",
+   "survey": "HSC-Y3 via Okabe et al. 2025 (arXiv 2503.09952), Fig. 6",
+   "sample": "63 eRASS1 association clusters (26/20/17 in z bins), not the M3 109",
+   "band": "own bins: 0.5-1.4 and 2.26-3 Mpc, h70^-1 physical; dex levels",
+   "produced_by": "the paper's stacked profile, extracted from its vector figure",
+   "covariance": "diagonal errors, inverse-variance combined over z bins",
+   "tests": {
+    "A1a": false,
+    "A1b": false,
+    "A2a": true,
+    "A2b": true,
+    "A3": false,
+    "A4": false,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_11_19/CAG4_blind_erass1_hsc_amplitude/RESULT.md",
+     "quote": "These are the stacked ΔΣ_+ profiles of the 63 eRASS1 association clusters (misassociated and poor-fit clusters excluded) on HSC-Y3 shapes."
+    },
+    "A1b": {
+     "file": "closure_2026_11_19/CAG4_blind_erass1_hsc_amplitude/RESULT.md",
+     "quote": "Each has 12 log bins from 0.1 to 3 h70^-1 Mpc, physical."
+    },
+    "A2a": {
+     "file": "closure_2026_11_19/CAG4_blind_erass1_hsc_amplitude/RESULT.md",
+     "quote": "Okabe et al. 2025, arXiv 2503.09952, Fig. 6"
+    },
+    "A2b": {
+     "file": "closure_2026_11_19/CAG4_blind_erass1_hsc_amplitude/RESULT.md",
+     "quote": "These are the stacked ΔΣ_+ profiles of the 63 eRASS1 association clusters"
+    },
+    "A3": {
+     "file": "closure_2026_11_19/CAG4_blind_erass1_hsc_amplitude/RESULT.md",
+     "quote": "combined over the three z bins (inverse variance, diagonal errors)"
+    },
+    "A4": {
+     "file": "closure_2026_11_19/CAG4_blind_erass1_hsc_amplitude/RESULT.md",
+     "quote": "Values are log10(data / model) in dex"
+    },
+    "A5": {
+     "file": "closure_2026_11_19/CAG4_blind_erass1_hsc_amplitude/RESULT.md",
+     "quote": "| form B ZN4, f* 0.034 (canonical = alt) | +0.223 +- 0.020 (+11.0) | +0.289 +- 0.038 (+7.6) | +0.059 +- 0.043 (+1.4) |"
+    }
+   },
+   "values": [
+    {
+     "label": "level IN 0.5-1.4 / OUT 2.26-3, f* 0.034",
+     "file": "closure_2026_11_19/CAG4_blind_erass1_hsc_amplitude/RESULT.md",
+     "quote": "| form B ZN4, f* 0.034 (canonical = alt) | +0.223 +- 0.020 (+11.0) | +0.289 +- 0.038 (+7.6) | +0.059 +- 0.043 (+1.4) |"
+    },
+    {
+     "label": "frozen word (K2 by 0.003 dex)",
+     "file": "closure_2026_11_19/CAG4_blind_erass1_hsc_amplitude/RESULT.md",
+     "quote": "NOT EVALUABLE (frozen check K2 failed by 0.003 dex)"
+    }
+   ],
+   "note": "the closest thing to D13-B in the record: eRASS1 clusters on independent HSC shear, form B graded blind; 63 clusters not 109, own bands, diagonal errors; formal word NOT EVALUABLE, read STILL FAILS on both levels (+11.0 IN, +7.6 OUT) and PASSES on shape"
+  },
+  {
+   "id": "SPL1_OTHER_STACKS",
+   "family": "other independent stacks, other clusters, shape statistic",
+   "survey": "AMICO x KiDS-1000, AMICO x KiDS-DR3, DES Y1 redMaPPer",
+   "sample": "AMICO / redMaPPer clusters, not eRASS1",
+   "band": "own bands 0.5-1.4 and 1.4-3 Mpc; shape r = L(1.4-3) - L(0.5-1.4)",
+   "produced_by": "the papers' stacked profiles (Bellagamba+19, McClintock+19, arXiv 2602.07114)",
+   "covariance": "per-stack errors only, no covariance",
+   "tests": {
+    "A1a": false,
+    "A1b": false,
+    "A2a": false,
+    "A2b": true,
+    "A3": false,
+    "A4": false,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_11_19/SPL1_outer_shape_high_sn_stacks/RESULT.md",
+     "quote": "AMICO x KiDS-1000, g_t, arXiv 2602.07114"
+    },
+    "A1b": {
+     "file": "closure_2026_11_19/SPL1_outer_shape_high_sn_stacks/RESULT.md",
+     "quote": "The statistic is r = L(1.4-3 Mpc) - L(0.5-1.4 Mpc), where L is the inverse-variance mean of lg(data/model) over the band (dex)."
+    },
+    "A2a": {
+     "file": "closure_2026_11_19/SPL1_outer_shape_high_sn_stacks/RESULT.md",
+     "quote": "DES Y1 redMaPPer, Delta Sigma, McClintock+19"
+    },
+    "A2b": {
+     "file": "closure_2026_11_19/SPL1_outer_shape_high_sn_stacks/RESULT.md",
+     "quote": "Criteria are in `FROZEN_CRITERIA.md`, frozen before extraction"
+    },
+    "A3": {
+     "file": "closure_2026_11_19/SPL1_outer_shape_high_sn_stacks/RESULT.md",
+     "quote": "inverse-variance mean of lg(data/model) over the band"
+    },
+    "A4": {
+     "file": "closure_2026_11_19/SPL1_outer_shape_high_sn_stacks/RESULT.md",
+     "quote": "The statistic is r = L(1.4-3 Mpc) - L(0.5-1.4 Mpc)"
+    },
+    "A5": {
+     "file": "closure_2026_11_19/SPL1_outer_shape_high_sn_stacks/RESULT.md",
+     "quote": "**KB** AMICO x KiDS-DR3, Delta Sigma, Bellagamba+19 | 7 | **+0.029 / +0.027 +- 0.031** | +0.95 / +0.87"
+    }
+   },
+   "values": [
+    {
+     "label": "KB AMICO x KiDS-DR3 shape r, Z",
+     "file": "closure_2026_11_19/SPL1_outer_shape_high_sn_stacks/RESULT.md",
+     "quote": "**KB** AMICO x KiDS-DR3, Delta Sigma, Bellagamba+19 | 7 | **+0.029 / +0.027 +- 0.031** | +0.95 / +0.87"
+    },
+    {
+     "label": "KA AMICO x KiDS-1000 shape r, Z",
+     "file": "closure_2026_11_19/SPL1_outer_shape_high_sn_stacks/RESULT.md",
+     "quote": "**KA** AMICO x KiDS-1000, g_t, arXiv 2602.07114 | 6 | **+0.091 / +0.089 +- 0.030** | +3.1 / +3.0"
+    },
+    {
+     "label": "DY DES Y1 redMaPPer shape r, Z",
+     "file": "closure_2026_11_19/SPL1_outer_shape_high_sn_stacks/RESULT.md",
+     "quote": "**DY** DES Y1 redMaPPer, Delta Sigma, McClintock+19 | 11 | **+0.083 / +0.080 +- 0.020** | +4.1 / +4.0"
+    }
+   ],
+   "note": "the only PASSING lensing shape statistic in the record is on AMICO x KiDS-DR3 clusters (Z +0.95), not on the eRASS1 M3 sample; different clusters and a shape statistic, so it is not D13-B"
+  },
+  {
+   "id": "CAG2_MASS_RATIO",
+   "family": "per-cluster lensing mass ratio, other samples",
+   "survey": "LoCuSS, CCCP, CLASH, XXL x HSC",
+   "sample": "41 / 50 / 19 / 42 clusters at lower z and higher mass, not eRASS1 M3",
+   "band": "aperture mass ratio L_S at r500/r2500, not the outer band",
+   "produced_by": "the papers' per-cluster lensing masses",
+   "covariance": "bootstrap sigma per sample; no per-bin covariance",
+   "tests": {
+    "A1a": false,
+    "A1b": false,
+    "A2a": true,
+    "A2b": true,
+    "A3": false,
+    "A4": false,
+    "A5": true
+   },
+   "evidence": {
+    "A1a": {
+     "file": "closure_2026_11_19/CAG2_per_cluster_lensing_amplitude/RESULT.md",
+     "quote": "| S1 LoCuSS (41) | sphere r500,WL |"
+    },
+    "A1b": {
+     "file": "closure_2026_11_19/CAG2_per_cluster_lensing_amplitude/RESULT.md",
+     "quote": "Statistic: L_S = log10(sum M_lens / sum M_pred) at the paper's aperture, with bootstrap sigma."
+    },
+    "A2a": {
+     "file": "closure_2026_11_19/CAG2_per_cluster_lensing_amplitude/RESULT.md",
+     "quote": "| S4 XXL x HSC (42) | sphere r500,MT |"
+    },
+    "A2b": {
+     "file": "closure_2026_11_19/CAG2_per_cluster_lensing_amplitude/RESULT.md",
+     "quote": "Criteria: `FROZEN_CRITERIA.md`, frozen before extraction and before any model number"
+    },
+    "A3": {
+     "file": "closure_2026_11_19/CAG2_per_cluster_lensing_amplitude/RESULT.md",
+     "quote": "with bootstrap sigma"
+    },
+    "A4": {
+     "file": "closure_2026_11_19/CAG2_per_cluster_lensing_amplitude/RESULT.md",
+     "quote": "at the paper's aperture"
+    },
+    "A5": {
+     "file": "closure_2026_11_19/CAG2_per_cluster_lensing_amplitude/RESULT.md",
+     "quote": "| combined S1-S4 | | **+0.004 to +0.029 +- 0.011** |"
+    }
+   },
+   "values": [
+    {
+     "label": "combined S1-S4 mass ratio",
+     "file": "closure_2026_11_19/CAG2_per_cluster_lensing_amplitude/RESULT.md",
+     "quote": "| combined S1-S4 | | **+0.004 to +0.029 +- 0.011** |"
+    },
+    {
+     "label": "XXL x HSC (independent survey)",
+     "file": "closure_2026_11_19/CAG2_per_cluster_lensing_amplitude/RESULT.md",
+     "quote": "| S4 XXL x HSC (42) | sphere r500,MT | +0.082 to +0.108 +- 0.047 (Z 1.8-2.0) | **NO VERDICT (cells disagree)**"
+    }
+   ],
+   "note": "form B PASSES lensing on massive gas-rich clusters (LoCuSS/CCCP/CLASH) and is NOT decided on XXL x HSC; a different sample and a mass-ratio statistic, so it neither meets D13-B nor contradicts it"
+  }
+ ]
+}

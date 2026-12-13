@@ -1,0 +1,74 @@
+====================================================================================================
+QW5_Q2NEG  Z9 twins (must FAIL on content) and controls (must PASS)
+====================================================================================================
+----------------------------------------------------------------------------------------------------
+TWIN T1_q2_positive.py  (exit 1; expected 1 = caught)
+    T1 target -0.020 ; mutant q2 used in (K2) = +0.020 ; c4_target = -1.675346e-02
+    T1 measured: Z1a=FAIL (fit PASS Q0 PASS sign FAIL) ; 2 q2 = +4.000e-02 ; q2_exact = +0.020000
+    T1 firing gate: the frozen Z1a sign clause requires Q_u(0+) = 2 q2 < 0; the mutation gives 2 q2 = +4.000e-02 > 0 -> Z1a REJECTS the member.
+    T1 q2-positive twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+TWIN T2_no_K5.py  (exit 1; expected 1 = caught)
+    T2 (K5) dropped: Q(0.12x) = 15.019518712 vs record 14.380139900 ; |dev| = 6.394e-01 (gate 1e-9)
+    T2 full row: Z1a P Z3 P Z2 P Z4 P Z5 P Z6 P Z8 P Z7 F
+    T2 firing gate: the frozen Z7 requires the record's own charge at 0.12 x_ta; dropping (K5) moves it by 6.394e-01 -> Z7 REJECTS the member.
+    T2 no-first-shell twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+TWIN T3_join_Cpp.py  (exit 1; expected 1 = caught)
+    T3 join datum C''_m mutated by 0.01: member C''(u_m) - C''_m = 1.139e-02 (gate 1e-6 (1+|C''_m|) = 2.139e-06)
+    T3 measured: dC=0.0e+00 dCp=1.4e-14 dCpp=1.1e-02 ; Z8 FAIL
+    T3 firing gate: the frozen Z8 rejects a C'' jump larger than 1e-6 (1+|C''_m|) at the join.
+    T3 Cpp-kink twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+TWIN T4_deep_target.py  (exit 1; expected 1 = caught)
+    T4 deep target q2=-0.100: rho(0+) = -1.003721e-02 ; rho_min = -1.003721e-02 ; gate -1e-15 max|rho| = -1.0e-17
+    T4 measured: Z1a F Z3 P Z2 F Z4 P Z5 P Z6 P Z8 P Z7 P
+    T4 firing gate: the frozen Z2 (carrier positivity rho >= -1e-15 max|rho| on (0, x_ta]) fires
+          with rho(0+) = -1.004e-02 < 0 : the positivity threshold excludes |q2| beyond it.
+    T4 deep-target twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+TWIN T5_central_mass.py  (exit 1; expected 1 = caught)
+    T5 central mass mutated to +1.0e-03: measured C(0) = +1.000e-03 (gate |C(0)| <= 1e-12)
+    T5 measured: Z1a F Z3 P Z2 P Z4 F Z5 P Z6 P Z8 P Z7 P
+    T5 firing gate: the frozen Z4 requires C(0) = 0 (zero central mass, the carrier-first convention); C(0) = +1.0e-03 -> Z4 REJECTS the member.
+    T5 central-mass twin: FAILED AS REQUIRED
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+CONTROL C1_witness.py  (exit 0; expected 0 = pass)
+    C1 witness q2=-0.020: fit 2.29e-10 (gate 1e-9) rho0 +8.104e-03 rho_min +6.038e-07 |p| 0.0200 Qmin -3.039e-04
+    C1 battery: Z1a P Z3 P Z2 P Z4 P Z5 P Z6 P Z8 P Z7 P ; ident 7.3e-15 (gate 1e-13) E 0.4707
+    C1 witness control: PASS
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+CONTROL C2_annulus_control.py  (exit 0; expected 0 = pass)
+    C2 annulus: C(0.8x)=113.069458747 vs 113.069458747 (rel 0.0e+00) ; C(x)=118.899446481 vs 118.899446481 (rel 0.0e+00) ; C(3.5x)=-3.90e-18
+    C2 annulus control: PASS
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+CONTROL C3_inversion_identity.py  (exit 0; expected 0 = pass)
+    C3 branch |B| = +1 B : u^2 p/(1-|p|) - B = 0
+    C3 branch |B| = -1 B : u^2 p/(1-|p|) - B = 0
+    C3 branch |beta| = +1 beta : beta = -q2/(q2 - 1) (expected -q2/(q2 - 1) ; residual 0)
+    C3 branch |beta| = -1 beta : beta = q2/(q2 + 1) (expected q2/(q2 + 1) ; residual 0)
+    C3 inversion control: PASS
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+CONTROL C4_F0_q2zero.py  (exit 0; expected 0 = pass)
+    C4 F0 q2=0: rho0 +4.3041e-03 (prior 4.30e-3, MATCH) c3 +0.01803 (prior 0.018, MATCH) ratio 0.950967
+    C4 battery: Z3 P Z2 P Z4 P Z5 P Z6 P Z8 P Z7 P ; Z1a FAIL (expected FAIL at q2=0)
+    C4 F0 control: PASS
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+----------------------------------------------------------------------------------------------------
+CONTROL C5_F3_join_charge.py  (exit 0; expected 0 = pass)
+    C5 F3 q2=-1e-3: Q(0.12x) = 14.380139899651 vs record 14.380139899651 ; dQ_u1 3.3e-14 (gate 1e-9)
+    C5 join: dC 4.5e-13 dCp 3.3e-13 dCpp 7.1e-15 ; Z8 PASS ; Z7 PASS
+    C5 F3 construction control: PASS
+    qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+====================================================================================================
+Z9 :: twins 5/5 FAILED AS REQUIRED ; controls 5/5 PASS
+run 11.6 s
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

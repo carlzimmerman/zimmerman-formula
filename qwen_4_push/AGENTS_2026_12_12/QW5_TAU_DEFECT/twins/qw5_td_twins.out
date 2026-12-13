@@ -1,0 +1,132 @@
+QW5_TAU_DEFECT twins + controls
+kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing
+
+----- TWIN TW1_fitted_exponent.py (exit 0)
+TW1 fitted exponent (must FAIL on content)
+  canonical node  fitted p=0.1300 T=347.9593 A=-235.84 R2=0.994545 dev vs edge=65.55% LOO spread=1463.93% -> OUTSIDE
+  canonical cell  fitted p=0.2600 T=244.9608 A=-100.79 R2=0.994884 dev vs edge=16.55% LOO spread=32.96% -> OUTSIDE
+  alt       node  fitted p=0.1300 T=401.1164 A=-271.86 R2=0.994544 dev vs edge=65.55% LOO spread=1463.90% -> OUTSIDE
+  alt       cell  fitted p=0.2600 T=282.3861 A=-116.19 R2=0.994883 dev vs edge=16.55% LOO spread=32.96% -> OUTSIDE
+[TW1] fitted exponent reproduces the family-independence verdict: False (0/4 cells inside 5% and stable)
+[TW1] twin FAILS AS REQUIRED
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.
+
+----- TWIN TW2_outer_edge.py (exit 0)
+TW2 wrong edge assignment: defect at the OUTER boundary (must FAIL on content)
+  rung  predicted node:cell   measured delta_J node:cell   ratio error
+  canonical N= 120 predicted=0.000 measured=1.94354 error=100.0%
+  canonical N= 240 predicted=0.000 measured=1.95194 error=100.0%
+  canonical N= 480 predicted=0.000 measured=1.96229 error=100.0%
+  canonical N= 960 predicted=0.000 measured=1.97351 error=100.0%
+  canonical N=1920 predicted=0.000 measured=1.98329 error=100.0%
+  canonical N=3840 predicted=0.000 measured=1.99103 error=100.0%
+  alt       N= 120 predicted=0.000 measured=1.94351 error=100.0%
+  alt       N= 240 predicted=0.000 measured=1.95192 error=100.0%
+  alt       N= 480 predicted=0.000 measured=1.96226 error=100.0%
+  alt       N= 960 predicted=0.000 measured=1.97350 error=100.0%
+  alt       N=1920 predicted=0.000 measured=1.98328 error=100.0%
+  alt       N=3840 predicted=0.000 measured=1.99104 error=100.0%
+[TW2] worst ratio error 100.0% (band 5%); ordering prediction 'node folds last' is REFUTED (node folds first at every rung)
+[TW2] twin FAILS AS REQUIRED
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.
+
+----- TWIN TW3_total_charge.py (exit 0)
+TW3 total-charge assignment of the defect (must FAIL on content)
+  canonical N= 120 predicted R_node/R_cell=1.000; measured 1.4893 (R_node=92.810, R_cell=62.319) -> error 32.9%
+  canonical N=3840 predicted R_node/R_cell=1.000; measured 1.9463 (R_node=11.048, R_cell=5.676) -> error 48.6%
+  alt       N= 120 predicted R_node/R_cell=1.000; measured 1.4892 (R_node=106.988, R_cell=71.840) -> error 32.9%
+  alt       N=3840 predicted R_node/R_cell=1.000; measured 1.9463 (R_node=12.737, R_cell=6.544) -> error 48.6%
+  total charge: edge=100.02605 vs node=cell=100.0 (the twin's whole content); measured R_node != R_cell at every rung
+[TW3] the total-charge prediction is refuted in 12/12 cells
+[TW3] twin FAILS AS REQUIRED
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.
+
+----- TWIN TW4_marginal_fold.py (exit 0)
+TW4 marginal fold / cusp claim p_def = 1/2 (must FAIL on content)
+  canonical node  p=0.5: T=224.3594 A=-154.444 dev=+6.745% -> OUTSIDE 5%
+  canonical cell  p=0.5: T=218.9232 A=-87.373 dev=+4.159% -> inside 5%
+  alt       node  p=0.5: T=258.6385 A=-178.051 dev=+6.745% -> OUTSIDE 5%
+  alt       cell  p=0.5: T=252.3719 A=-100.730 dev=+4.159% -> inside 5%
+  measured alpha over 12 cells: 0.99852 .. 0.99900 (twins claims 0.5)
+[TW4] p=1/2 outside 5% in 2/4 cells; alpha != 1/2 by 0.10%
+[TW4] twin FAILS AS REQUIRED
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.
+
+----- CONTROL C1_ladder_reproduction.py (exit 0)
+C1 ladder reproduction (must PASS)
+  ladder table vs capture: worst |diff| = 4.95e-05 (capture 4 dp)
+  canonical edge L1: T=210.182385052 (pub 210.182385052, rel 0.0e+00); A=2.439053 (pub 2.439053); p=0.8050 (pub 0.8050); R2=0.9995812 (pub 0.9995812) -> PASS
+  alt       edge L1: T=242.295076723 (pub 242.295076723, rel 0.0e+00); A=2.811213 (pub 2.811213); p=0.8050 (pub 0.8050); R2=0.9995823 (pub 0.9995823) -> PASS
+  canonical node  L1: T=347.959287 (pub 347.959287) p=0.1300 (pub 0.1300)
+  canonical cell  L1: T=244.960799 (pub 244.960799) p=0.2600 (pub 0.2600)
+  alt       node  L1: T=401.116399 (pub 401.116399) p=0.1300 (pub 0.1300)
+  alt       cell  L1: T=282.386143 (pub 282.386143) p=0.2600 (pub 0.2600)
+[C1] PASS
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.
+
+----- CONTROL C2_alpha.py (exit 0)
+C2 alpha reproduction (must PASS)
+   rule: last 200 steps with dt > 1e-7, ln J vs ln(tau_f - tau)
+  node N=240 (the published statement): alpha=0.999677 R2=1.0000000 n=201 -> PASS
+  12 cells: worst |alpha-1| = 6.21e-04; worst R2 = 1.0000000; cells=36 -> PASS
+[C2] PASS
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.
+
+----- CONTROL C3_chord.py (exit 0)
+C3 chord identity on the exact initial map (must PASS; 50-digit arithmetic)
+  node  N= 120 Dlam=0.83333 relative residual (chord-J_mid-Dlam^2 X'''/24)/(Dlam^2 X'''/24) = 3.518e-04
+  node  N= 480 Dlam=0.20833 relative residual (chord-J_mid-Dlam^2 X'''/24)/(Dlam^2 X'''/24) = 2.489e-05
+  node  N=3840 Dlam=0.02604 relative residual (chord-J_mid-Dlam^2 X'''/24)/(Dlam^2 X'''/24) = 4.039e-07
+  node  fall factors: 120/480 = 14.1 (16 expected), 480/3840 = 61.6 (64 expected); finest rel 4.039e-07 <= 1e-5 -> PASS
+  cell  N= 120 Dlam=0.83333 relative residual (chord-J_mid-Dlam^2 X'''/24)/(Dlam^2 X'''/24) = 3.715e-04
+  cell  N= 480 Dlam=0.20833 relative residual (chord-J_mid-Dlam^2 X'''/24)/(Dlam^2 X'''/24) = 2.525e-05
+  cell  N=3840 Dlam=0.02604 relative residual (chord-J_mid-Dlam^2 X'''/24)/(Dlam^2 X'''/24) = 4.047e-07
+  cell  fall factors: 120/480 = 14.7 (16 expected), 480/3840 = 62.4 (64 expected); finest rel 4.047e-07 <= 1e-5 -> PASS
+  edge  N= 120 Dlam=0.84034 relative residual (chord-J_mid-Dlam^2 X'''/24)/(Dlam^2 X'''/24) = 3.993e-04
+  edge  N= 480 Dlam=0.20877 relative residual (chord-J_mid-Dlam^2 X'''/24)/(Dlam^2 X'''/24) = 2.573e-05
+  edge  N=3840 Dlam=0.02605 relative residual (chord-J_mid-Dlam^2 X'''/24)/(Dlam^2 X'''/24) = 4.056e-07
+  edge  fall factors: 120/480 = 15.5 (16 expected), 480/3840 = 63.4 (64 expected); finest rel 4.056e-07 <= 1e-5 -> PASS
+[C3] PASS
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.
+
+----- CONTROL C4_matched_time.py (exit 0)
+C4 matched-time control (must PASS)
+  canonical N= 120 delta_J(edge)=+0.0e+00 ratio(cell/node)=0.514525 ratio(node/cell)=1.943542 product=1.000000000000000 -> PASS
+  canonical N= 240 delta_J(edge)=+0.0e+00 ratio(cell/node)=0.512312 ratio(node/cell)=1.951937 product=1.000000000000000 -> PASS
+  canonical N= 480 delta_J(edge)=+0.0e+00 ratio(cell/node)=0.509609 ratio(node/cell)=1.962289 product=1.000000000000000 -> PASS
+  canonical N= 960 delta_J(edge)=+0.0e+00 ratio(cell/node)=0.506713 ratio(node/cell)=1.973506 product=1.000000000000000 -> PASS
+  canonical N=1920 delta_J(edge)=+0.0e+00 ratio(cell/node)=0.504214 ratio(node/cell)=1.983286 product=1.000000000000000 -> PASS
+  canonical N=3840 delta_J(edge)=+0.0e+00 ratio(cell/node)=0.502253 ratio(node/cell)=1.991030 product=1.000000000000000 -> PASS
+  alt       N= 120 delta_J(edge)=+0.0e+00 ratio(cell/node)=0.514532 ratio(node/cell)=1.943513 product=1.000000000000000 -> PASS
+  alt       N= 240 delta_J(edge)=+0.0e+00 ratio(cell/node)=0.512317 ratio(node/cell)=1.951918 product=1.000000000000000 -> PASS
+  alt       N= 480 delta_J(edge)=+0.0e+00 ratio(cell/node)=0.509615 ratio(node/cell)=1.962264 product=1.000000000000000 -> PASS
+  alt       N= 960 delta_J(edge)=+0.0e+00 ratio(cell/node)=0.506715 ratio(node/cell)=1.973495 product=1.000000000000000 -> PASS
+  alt       N=1920 delta_J(edge)=+0.0e+00 ratio(cell/node)=0.504214 ratio(node/cell)=1.983283 product=1.000000000000000 -> PASS
+  alt       N=3840 delta_J(edge)=+0.0e+00 ratio(cell/node)=0.502251 ratio(node/cell)=1.991036 product=1.000000000000000 -> PASS
+  worst |product-1| = 1.11e-16; worst |ratio_cell_node-0.5| = 0.01453 (<= 0.026, the exact mirror of R1's [1.90,2.10] band)
+[C4] PASS
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.
+
+----- CONTROL C5_n7680.py (exit 0)
+C5 independent N = 7680 check of p = 1 (must PASS)
+  stored N=7680: condition=STEPCAP tau_stop=210.2490 J_end=+2.013e-05 steps=200000
+  its own linear J_min extrapolation: 210.2504 (published 210.2504)
+  p=1 ladder law: T=210.2004 A=3.8915 -> prediction at D=100/7680: 210.2510
+  vs the run's own zero 210.2504: rel dev 3.05e-06; vs the published 210.2504: 2.96e-06; the record's free-p L1 prediction is 210.2564 (2.86e-05 off)
+[C5] PASS
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.
+
+TWINS: 4/4 fail on content as required
+CONTROLS: 5/5 pass
+[G5] PASS
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

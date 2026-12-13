@@ -1,0 +1,225 @@
+# QW4_WLAW_LOCAL statement comparison. Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word.
+# Lean 4.34.0-rc2; Mathlib 85e3a25e006c. Statements as the kernel sees them (#check).
+# record declarations and the lane's local/instantiated versions, side by side.
+
+@FEQ1.frw_field_equations : ∀ {I : Set ℝ} {a τ : ℝ → ℝ},
+  FEQ1.FRWData I a τ →
+    ∀ (Lam mu gam K : ℝ),
+      K ≠ 0 →
+        ∀ {W F : ℝ → ℝ} {dF0 : ℝ},
+          Continuous W →
+            Continuous F →
+              HasDerivAt W 0 0 →
+                W 0 = 0 →
+                  HasDerivAt F dF0 0 →
+                    F 0 = 0 →
+                      ((∀ (δ : BHS1.A7.Var) (Kc : Set BHS1.A5.X),
+                          FEQ1.MVar (FEQ1.frwU I) δ Kc →
+                            HasDerivAt (FEQ1.dStot Lam mu gam K W F (FEQ1.frwG a) (FEQ1.frwTau τ) FEQ1.lam0 δ) 0 0) ↔
+                        ∀ t ∈ I,
+                          3 * (deriv a t / a t) ^ 2 = Lam + mu ^ 2 * (deriv τ t ^ 2 - 1) ∧
+                            2 * a t * deriv (deriv a) t + deriv a t ^ 2 =
+                                Lam * a t ^ 2 - mu ^ 2 * a t ^ 2 * (deriv τ t - 1) ^ 2 ∧
+                              deriv (fun s => mu ^ 2 / K * a s ^ 3 * (deriv τ s - 1)) t = 0)
+@QW4W.frw_field_equations_local : ∀ {I : Set ℝ} {a τ : ℝ → ℝ},
+  FEQ1.FRWData I a τ →
+    ∀ (Lam mu gam K : ℝ),
+      K ≠ 0 →
+        ∀ {W F : ℝ → ℝ} {dF0 r : ℝ},
+          0 < r →
+            ContinuousOn W (Set.Icc (-r) r) →
+              Continuous F →
+                HasDerivAt W 0 0 →
+                  W 0 = 0 →
+                    HasDerivAt F dF0 0 →
+                      F 0 = 0 →
+                        ((∀ (δ : BHS1.A7.Var) (Kc : Set BHS1.A5.X),
+                            FEQ1.MVar (FEQ1.frwU I) δ Kc →
+                              HasDerivAt (FEQ1.dStot Lam mu gam K W F (FEQ1.frwG a) (FEQ1.frwTau τ) FEQ1.lam0 δ) 0 0) ↔
+                          ∀ t ∈ I,
+                            3 * (deriv a t / a t) ^ 2 = Lam + mu ^ 2 * (deriv τ t ^ 2 - 1) ∧
+                              2 * a t * deriv (deriv a) t + deriv a t ^ 2 =
+                                  Lam * a t ^ 2 - mu ^ 2 * a t ^ 2 * (deriv τ t - 1) ^ 2 ∧
+                                deriv (fun s => mu ^ 2 / K * a s ^ 3 * (deriv τ s - 1)) t = 0)
+@QW4W.wlaw_frw_field_equations : ∀ {I : Set ℝ} {a τ : ℝ → ℝ},
+  FEQ1.FRWData I a τ →
+    ∀ (Lam mu gam K : ℝ),
+      0 < K →
+        ∀ {a0 : ℝ},
+          0 < a0 →
+            ∀ {F : ℝ → ℝ} {dF0 : ℝ},
+              Continuous F →
+                HasDerivAt F dF0 0 →
+                  F 0 = 0 →
+                    ((∀ (δ : BHS1.A7.Var) (Kc : Set BHS1.A5.X),
+                        FEQ1.MVar (FEQ1.frwU I) δ Kc →
+                          HasDerivAt
+                            (FEQ1.dStot Lam mu gam K (SRA1.Wlaw a0 K) F (FEQ1.frwG a) (FEQ1.frwTau τ) FEQ1.lam0 δ) 0
+                            0) ↔
+                      ∀ t ∈ I,
+                        3 * (deriv a t / a t) ^ 2 = Lam + mu ^ 2 * (deriv τ t ^ 2 - 1) ∧
+                          2 * a t * deriv (deriv a) t + deriv a t ^ 2 =
+                              Lam * a t ^ 2 - mu ^ 2 * a t ^ 2 * (deriv τ t - 1) ^ 2 ∧
+                            deriv (fun s => mu ^ 2 / K * a s ^ 3 * (deriv τ s - 1)) t = 0)
+@HIL1.total_action_stationary : ∀ {s M Lam : ℝ},
+  s ^ 2 = 1 →
+    ∀ (mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 : ℝ},
+      Continuous W →
+        Continuous F →
+          HasDerivAt W 0 0 →
+            W 0 = 0 →
+              HasDerivAt F dF0 0 →
+                F 0 = 0 →
+                  ∀ {δ : BHS1.A7.Var} {Kc : Set BHS1.A5.X},
+                    HIL1.A7s.VarOKs M Lam δ Kc →
+                      (∀ (a b : Fin 4) (x : BHS1.A5.X), δ.G a b x = δ.G b a x) →
+                        HasDerivAt
+                          (fun ε =>
+                            HIL1.dS Lam K (HIL1.giS s M Lam) δ.G ε +
+                              ∫ (x : BHS1.A5.X), BHS1.A7.Phi mu gam K W F (BHS1.A5.vS s M Lam) δ (ε, x))
+                          0 0
+@QW4W.total_action_stationary_local : ∀ {s M Lam : ℝ},
+  s ^ 2 = 1 →
+    ∀ (mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 r : ℝ},
+      0 < r →
+        ContinuousOn W (Set.Icc (-r) r) →
+          Continuous F →
+            HasDerivAt W 0 0 →
+              W 0 = 0 →
+                HasDerivAt F dF0 0 →
+                  F 0 = 0 →
+                    ∀ {δ : BHS1.A7.Var} {Kc : Set BHS1.A5.X},
+                      HIL1.A7s.VarOKs M Lam δ Kc →
+                        (∀ (a b : Fin 4) (x : BHS1.A5.X), δ.G a b x = δ.G b a x) →
+                          HasDerivAt
+                            (fun ε =>
+                              HIL1.dS Lam K (HIL1.giS s M Lam) δ.G ε +
+                                ∫ (x : BHS1.A5.X), BHS1.A7.Phi mu gam K W F (BHS1.A5.vS s M Lam) δ (ε, x))
+                            0 0
+@QW4W.wlaw_total_action_stationary : ∀ {s M Lam : ℝ},
+  s ^ 2 = 1 →
+    ∀ (mu gam : ℝ) {a0 K : ℝ},
+      0 < a0 →
+        0 < K →
+          ∀ {F : ℝ → ℝ} {dF0 : ℝ},
+            Continuous F →
+              HasDerivAt F dF0 0 →
+                F 0 = 0 →
+                  ∀ {δ : BHS1.A7.Var} {Kc : Set BHS1.A5.X},
+                    HIL1.A7s.VarOKs M Lam δ Kc →
+                      (∀ (a b : Fin 4) (x : BHS1.A5.X), δ.G a b x = δ.G b a x) →
+                        HasDerivAt
+                          (fun ε =>
+                            HIL1.dS Lam K (HIL1.giS s M Lam) δ.G ε +
+                              ∫ (x : BHS1.A5.X), BHS1.A7.Phi mu gam K (SRA1.Wlaw a0 K) F (BHS1.A5.vS s M Lam) δ (ε, x))
+                          0 0
+@FEQ1.hole_total_stationary : ∀ {δ : BHS1.A7.Var} {Kc : Set BHS1.A5.X} {s M Lam : ℝ},
+  s ^ 2 = 1 →
+    ∀ (mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 : ℝ},
+      Continuous W →
+        Continuous F →
+          HasDerivAt W 0 0 →
+            W 0 = 0 →
+              HasDerivAt F dF0 0 →
+                F 0 = 0 →
+                  HIL1.A7s.VarOKs M Lam δ Kc →
+                    (∀ (a b : Fin 4) (x : BHS1.A5.X), δ.G a b x = δ.G b a x) →
+                      HasDerivAt
+                        (fun ε =>
+                          HIL1.dS Lam K (HIL1.giS s M Lam) δ.G ε +
+                            ∫ (x : BHS1.A5.X), BHS1.A7.Phi mu gam K W F (BHS1.A5.vS s M Lam) δ (ε, x))
+                        0 0
+@QW4W.hole_total_stationary_local : ∀ {s M Lam : ℝ},
+  s ^ 2 = 1 →
+    ∀ (mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 r : ℝ},
+      0 < r →
+        ContinuousOn W (Set.Icc (-r) r) →
+          Continuous F →
+            HasDerivAt W 0 0 →
+              W 0 = 0 →
+                HasDerivAt F dF0 0 →
+                  F 0 = 0 →
+                    ∀ {δ : BHS1.A7.Var} {Kc : Set BHS1.A5.X},
+                      HIL1.A7s.VarOKs M Lam δ Kc →
+                        (∀ (a b : Fin 4) (x : BHS1.A5.X), δ.G a b x = δ.G b a x) →
+                          HasDerivAt
+                            (fun ε =>
+                              HIL1.dS Lam K (HIL1.giS s M Lam) δ.G ε +
+                                ∫ (x : BHS1.A5.X), BHS1.A7.Phi mu gam K W F (BHS1.A5.vS s M Lam) δ (ε, x))
+                            0 0
+@QW4W.wlaw_hole_total_stationary : ∀ {s M Lam : ℝ},
+  s ^ 2 = 1 →
+    ∀ (mu gam : ℝ) {a0 K : ℝ},
+      0 < a0 →
+        0 < K →
+          ∀ {F : ℝ → ℝ} {dF0 : ℝ},
+            Continuous F →
+              HasDerivAt F dF0 0 →
+                F 0 = 0 →
+                  ∀ {δ : BHS1.A7.Var} {Kc : Set BHS1.A5.X},
+                    HIL1.A7s.VarOKs M Lam δ Kc →
+                      (∀ (a b : Fin 4) (x : BHS1.A5.X), δ.G a b x = δ.G b a x) →
+                        HasDerivAt
+                          (fun ε =>
+                            HIL1.dS Lam K (HIL1.giS s M Lam) δ.G ε +
+                              ∫ (x : BHS1.A5.X), BHS1.A7.Phi mu gam K (SRA1.Wlaw a0 K) F (BHS1.A5.vS s M Lam) δ (ε, x))
+                          0 0
+@BHW1.wide_total_stationary : ∀ {s M Lam : ℝ} {δ : BHS1.A7.Var} {Kc : Set BHS1.A5.X},
+  s ^ 2 = 1 →
+    ∀ (mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 : ℝ},
+      Continuous W →
+        Continuous F →
+          HasDerivAt W 0 0 →
+            W 0 = 0 →
+              HasDerivAt F dF0 0 →
+                F 0 = 0 →
+                  FEQ1.MVar (BHS1.A6.D6 (BHW1.UW M Lam)) δ Kc →
+                    HasDerivAt (FEQ1.dStot Lam mu gam K W F (HIL1.giS s M Lam) BHS1.A5.Tc FEQ1.lam0 δ) 0 0
+@QW4W.wide_total_stationary_local : ∀ {s M Lam : ℝ},
+  s ^ 2 = 1 →
+    ∀ (mu gam K : ℝ) {W F : ℝ → ℝ} {dF0 r : ℝ},
+      0 < r →
+        ContinuousOn W (Set.Icc (-r) r) →
+          Continuous F →
+            HasDerivAt W 0 0 →
+              W 0 = 0 →
+                HasDerivAt F dF0 0 →
+                  F 0 = 0 →
+                    ∀ {δ : BHS1.A7.Var} {Kc : Set BHS1.A5.X},
+                      FEQ1.MVar (BHS1.A6.D6 (BHW1.UW M Lam)) δ Kc →
+                        HasDerivAt (FEQ1.dStot Lam mu gam K W F (HIL1.giS s M Lam) BHS1.A5.Tc FEQ1.lam0 δ) 0 0
+@QW4W.wlaw_wide_total_stationary : ∀ {s M Lam : ℝ},
+  s ^ 2 = 1 →
+    ∀ (mu gam : ℝ) {a0 K : ℝ},
+      0 < a0 →
+        0 < K →
+          ∀ {F : ℝ → ℝ} {dF0 : ℝ},
+            Continuous F →
+              HasDerivAt F dF0 0 →
+                F 0 = 0 →
+                  ∀ {δ : BHS1.A7.Var} {Kc : Set BHS1.A5.X},
+                    FEQ1.MVar (BHS1.A6.D6 (BHW1.UW M Lam)) δ Kc →
+                      HasDerivAt (FEQ1.dStot Lam mu gam K (SRA1.Wlaw a0 K) F (HIL1.giS s M Lam) BHS1.A5.Tc FEQ1.lam0 δ)
+                        0 0
+QW4W.Wbar : (ℝ → ℝ) → ℝ → ℝ → ℝ
+@QW4W.Wbar_continuous : ∀ {W : ℝ → ℝ} {r : ℝ}, 0 < r → ContinuousOn W (Set.Icc (-r) r) → Continuous (QW4W.Wbar W r)
+@QW4W.Wbar_zero_of : ∀ {W : ℝ → ℝ} {r : ℝ}, 0 ≤ r → W 0 = 0 → QW4W.Wbar W r 0 = 0
+@QW4W.Wbar_hasDerivAt : ∀ {W : ℝ → ℝ} {r : ℝ}, 0 < r → HasDerivAt W 0 0 → HasDerivAt (QW4W.Wbar W r) 0 0
+@QW4W.confine_Jq : ∀ {U : Set BHS1.A5.X} {Gf : HIL1.Field} {tau lam : BHS1.A5.X → ℝ} {δ : BHS1.A7.Var}
+  {Kc : Set BHS1.A5.X},
+  FEQ1.MBg U Gf tau lam →
+    FEQ1.MVar U δ Kc →
+      ∀ {K r : ℝ},
+        0 < r → ∃ e, 0 < e ∧ ∀ (ε : ℝ), |ε| < e → ∀ (x : BHS1.A5.X), |K * (FEQ1.Jq Gf tau lam δ (ε, x)).Pn| ≤ r
+@QW4W.confine_Jp : ∀ {s M Lam : ℝ} {δ : BHS1.A7.Var} {Kc : Set BHS1.A5.X},
+  HIL1.A7s.VarOKs M Lam δ Kc →
+    ∀ {K r : ℝ},
+      0 < r →
+        ∃ e, 0 < e ∧ ∀ (ε : ℝ), |ε| < e → ∀ (x : BHS1.A5.X), |K * (BHS1.A7.Jp (BHS1.A5.vS s M Lam) δ (ε, x)).Pn| ≤ r
+@QW4W.wlaw_kink_absorbed : ∀ {a0 K : ℝ},
+  0 < a0 → 0 < K → ∀ (kk : ℝ), HasDerivAt (fun ε => SRA1.Wlaw a0 K (kk * |ε|)) 0 0
+@QW4W.wlaw_boundary_respected : ∀ {a0 : ℝ}, 0 < a0 → a0 / 2 < a0
+@QW4W.wlaw_continuousOn : ∀ {a0 K r : ℝ}, 0 < a0 → 0 < r → r ≤ a0 / 2 → ContinuousOn (SRA1.Wlaw a0 K) (Set.Icc (-r) r)
+
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

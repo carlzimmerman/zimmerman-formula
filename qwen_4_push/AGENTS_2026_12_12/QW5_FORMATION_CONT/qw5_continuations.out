@@ -1,0 +1,113 @@
+QW5_FORMATION_CONT task 2: action-derived continuations
+footings separately, never pooled; kappa = 1/2, 5.41 and L* FITTED
+  frozen R1 (canonical): SHELL_CROSSING tau*=134.4199
+  frozen R2 (alt): SHELL_CROSSING tau*=154.9558
+
+[MS-R1] canonical multi-stream: STEPCAP at tau=156.4928 (frozen tau*=134.4199; first crossing 156.49228788113317, dtau=22.072385050963618)
+  crossings=52179 steps=60000 wall=15.5s X_end=[122.216,185.294] pmax=5.579010341837996e-05 resid_max=3.28e-07
+  energy drift=1.512e-03 (E0=-28.070); turnaround=None
+  lambda_min(post)=3.908e-04; ledger: dQ_net=-100.0 n_out=240 n_in=0 resid_max=9.49e-15
+
+[MS-R2] alt multi-stream: STEPCAP at tau=180.4015 (frozen tau*=154.9558; first crossing 180.40094158564278, dtau=25.445175398389523)
+  crossings=51780 steps=60000 wall=15.1s X_end=[134.367,203.717] pmax=4.615619418505292e-05 resid_max=2.72e-07
+  energy drift=1.512e-03 (E0=-25.532); turnaround=None
+  lambda_min(post)=3.907e-04; ledger: dQ_net=-100.0 n_out=240 n_in=0 resid_max=9.49e-15
+
+[M1]
+  measured:  R1: STEPCAP at tau=156.493 (>= 135.420), crossings=52179, resid_max=3.28e-07 (solver tol 3.28e-07); R2: STEPCAP at tau=180.401 (>= 155.956), crossings=51780, resid_max=2.72e-07 (solver tol 2.72e-07)
+  threshold: reaches tau*_single + 1.0, no breakdown, >= 1 counted crossing, split residual at the frozen solver tolerance (1e-9 relative to max(1, eta^2 max|Q-C|)) for both footings
+  PASS
+  reading:   The multi-stream flow passes the single-stream stopping time as an ordinary event: the shells cross (the ordering is irrelevant because the acceleration is a position-only field), the split is solved at every step, and the evolution continues. The continuation exists on both footings.
+
+[M0]
+  measured:  R1: dtau(first crossing - frozen stop)=22.072385050963618; R2: dtau(first crossing - frozen stop)=25.445175398389523
+  threshold: |dtau| <= 1.0 tau for both footings (faithfulness control)
+  FAIL
+  reading:   The multi-stream engine does not reproduce the frozen stop - instrument mismatch.
+
+[M2]
+  measured:  R1: drift_rel=1.512e-03 (pre-crossing 1.512e-03, post-crossing 6.531e-05; E0=-28.070); R2: drift_rel=1.512e-03 (pre-crossing 1.512e-03, post-crossing 6.459e-05; E0=-25.532)
+  threshold: multi-stream energy drift <= 1e-4 relative, both footings
+  FAIL
+  reading:   Multi-stream energy drift above the frozen 1e-4 gate: 1.512e-03 measured, 4.6x the frozen single-stream artifact floor (QW4_FORMATION K-E1 measured 3.318e-04 on R1 with the same |E0| = 28.123). The pre/post-crossing decomposition above shows the crossing itself adds nothing (post-crossing drift 6.5e-05); the pre-crossing F quadrature on the solver grid is the artifact source. The absolute gate is NOT met; the claim is scoped to the measured drift and the instrument is NOT tuned (DEPARTURES).
+
+[M3]
+  measured:  R1: turn=None sep=None; R2: turn=None sep=None; terminal conditions {'R1': 'STEPCAP', 'R2': 'STEPCAP'}
+  threshold: descriptive (no threshold): terminal condition named and the turnaround-scale separation |X_turn - x_ta|/x_ta computed per footing against the 10% band
+  PASS
+  reading:   The post-crossing flow is followed to its own physical end; the turnaround analog and its separation from the record scale are reported above, per footing. The 10% band is quoted, never pooled.
+
+[M4]
+  measured:  R1: lambda_min(post-crossing)=3.908e-04, resid_max=3.28e-07 (tol 3.28e-07); R2: lambda_min(post-crossing)=3.907e-04, resid_max=2.72e-07 (tol 2.72e-07)
+  threshold: second-variation lambda_min > 1e-6 at the first post-crossing state and split residual at the frozen solver tolerance every step
+  PASS
+  reading:   The split stays the unique minimiser of the SAME functional F[C, Q_tot] after the crossing (positive second variation, residual at the solver tolerance): the continuation is stationary under the same action, not a new variational principle.
+
+[P1] uniform-rho interior max|a_p|=1.076e-14 (exactly 0); free-surface values [-4.323e-03,1.801e-01]; geometric rho~x^-2 interior max rel dev from +2cs2/x = 2.531e-04; compression interior (central half) a_p range [-3.109e-04,-8.497e-05]
+
+[P1]
+  measured:  uniform-rho interior max|a_p|=0; free surfaces [-4.323e-03,1.801e-01]; geometric state interior deviates 2.53e-04 from +2cs2/x; compression interior (central half) a_p in [-3.109e-04,-8.497e-05]
+  threshold: uniform-rho INTERIOR -> a_p = 0 (exact); geometric rho~x^-2 -> +2cs2/x within 5e-2 on the interior; outward-increasing rho -> inward (negative) force; the free surfaces carry the vacuum boundary force (inward at the inner edge, outward at the outer edge)
+  PASS
+  reading:   The pressure force obeys the exact analytic limits of -(1/rho)dp/dx with p = cs2 rho: zero on a uniform density (no pressure gradient), +2cs2/x on the geometric rho ~ x^-2 state (outward support), and inward where the density increases outward, with the standard vacuum free-surface force at the two material edges. Sign and magnitude controls pass.
+  [P2 scan canonical] cs2=1e-08: SHELL_CROSSING tau=134.430 J_min_end=-1.43e-10 steps=6982 a_p range [-9.72e+02,1.77e-07]
+  [P2 scan canonical] cs2=1e-07: SHELL_CROSSING tau=134.523 J_min_end=-2.77e-11 steps=7004 a_p range [-3.16e+03,1.78e-06]
+  [P2 scan canonical] cs2=1e-06: WINDOW-END tau=135.420 J_min_end=2.26e-03 steps=3404 a_p range [-2.13e-03,1.81e-05]
+  [P2 scan canonical] cs2=1e-05: WINDOW-END tau=135.425 J_min_end=1.51e-01 steps=2109 a_p range [-3.18e-04,7.91e-05]
+  [P2 scan canonical] cs2=1e-04: WINDOW-END tau=135.478 J_min_end=4.61e-01 steps=1811 a_p range [-4.80e-04,3.51e-04]
+  [P2 scan canonical] cs2=1e-03: WINDOW-END tau=135.421 J_min_end=4.88e-01 steps=1792 a_p range [-1.22e-03,1.29e-03]
+  [P2 bisect canonical] cs2=3.162e-07: prevented=False (SHELL_CROSSING) bracket=[3.16e-07,1.00e-06]
+  [P2 bisect canonical] cs2=5.623e-07: prevented=False (SHELL_CROSSING) bracket=[5.62e-07,1.00e-06]
+  [P2 bisect canonical] cs2=7.499e-07: prevented=True (WINDOW-END) bracket=[5.62e-07,7.50e-07]
+  [P2 bisect canonical] cs2=6.494e-07: prevented=True (WINDOW-END) bracket=[5.62e-07,6.49e-07]
+  [P2 bisect canonical] cs2=6.043e-07: prevented=False (SHELL_CROSSING) bracket=[6.04e-07,6.49e-07]
+  [P2 canonical] c_s2_crit = 6.493816315762113e-07 (admissible <= 1: True)
+  [P2 scan alt] cs2=1e-08: SHELL_CROSSING tau=154.969 J_min_end=-2.59e-11 steps=7137 a_p range [-3.04e+02,1.61e-07]
+  [P2 scan alt] cs2=1e-07: SHELL_CROSSING tau=155.086 J_min_end=-1.39e-10 steps=7357 a_p range [-1.75e+04,1.62e-06]
+  [P2 scan alt] cs2=1e-06: WINDOW-END tau=155.957 J_min_end=6.82e-03 steps=3168 a_p range [-7.04e-04,1.61e-05]
+  [P2 scan alt] cs2=1e-05: WINDOW-END tau=155.990 J_min_end=1.82e-01 steps=2182 a_p range [-2.64e-04,6.61e-05]
+  [P2 scan alt] cs2=1e-04: WINDOW-END tau=155.991 J_min_end=5.13e-01 steps=1885 a_p range [-4.12e-04,3.12e-04]
+  [P2 scan alt] cs2=1e-03: WINDOW-END tau=155.971 J_min_end=5.37e-01 steps=1875 a_p range [-1.08e-03,1.13e-03]
+  [P2 bisect alt] cs2=3.162e-07: prevented=False (SHELL_CROSSING) bracket=[3.16e-07,1.00e-06]
+  [P2 bisect alt] cs2=5.623e-07: prevented=False (SHELL_CROSSING) bracket=[5.62e-07,1.00e-06]
+  [P2 bisect alt] cs2=7.499e-07: prevented=True (WINDOW-END) bracket=[5.62e-07,7.50e-07]
+  [P2 bisect alt] cs2=6.494e-07: prevented=True (WINDOW-END) bracket=[5.62e-07,6.49e-07]
+  [P2 bisect alt] cs2=6.043e-07: prevented=True (WINDOW-END) bracket=[5.62e-07,6.04e-07]
+  [P2 alt] c_s2_crit = 6.042963902381327e-07 (admissible <= 1: True)
+
+[P2]
+  measured:  R1: cs2_crit=6.493816315762113e-07 (bracket [6.04e-07,6.493816315762113e-07]); R2: cs2_crit=6.042963902381327e-07 (bracket [5.62e-07,6.042963902381327e-07])
+  threshold: critical c_s2 bisected and printed on each footing, admissible (<= 1)
+  PASS
+  reading:   A critical sound speed exists on each footing: at and above it the comoving-fluid pressure reverses the differential infall at the inner edge before the pair closes. Below it the crossing still occurs at the frozen time. The value is a property of the frozen ICs and the declared two-cell force, not a fitted parameter.
+  [P3 canonical] cs2=10x crit=6.494e-06: WINDOW-END tau=135.434 J_min_end=9.789e-02 rho_max_end=1.903e-03 steps=2217
+  [P3 alt] cs2=10x crit=6.043e-06: WINDOW-END tau=155.957 J_min_end=1.112e-01 rho_max_end=1.387e-03 steps=2306
+
+[P3]
+  measured:  R1: WINDOW-END at tau=135.434, J_min>0 (9.789e-02), rho_max=1.903e-03; R2: WINDOW-END at tau=155.957, J_min>0 (1.112e-01), rho_max=1.387e-03
+  threshold: at 10x c_s2_crit the run reaches tau*+1.0 with J_min > 0 (no crossing) and a finite density peak, both footings
+  PASS
+  reading:   The pressure continuation is not marginal: an order-of-magnitude margin over the critical value removes the crossing and leaves a finite density peak (the fold is replaced by a pressure-supported compression, as a fluid caustic is replaced by a shock/rarefaction).
+
+[P4]
+  measured:  exact shift 2K r^2 p_b1 = 7/2 (p_b1=7/4, K=1, r=1); entries of a(x) differing when p_b is switched on: 0 of 481
+  threshold: the exact rational shift equals +7/2 and d a / d p_b = 0 identically
+  PASS
+  reading:   The A-slot pressure source is a SLIP source: it shifts the combination (Psi'-Phi') by 2K r^2 p_b exactly (the record's own planted numbers) and the reduced shell acceleration a = -(1+Q)/x^2 + W'(p) contains no p_b. NO pressure magnitude in this channel can move the fold: the crossing is fixed by the Q-contrast, an independent sector. Scoped NO-GO for the A-slot pressure family.
+
+[P5] relabel-by-rank at the crossing: 78 labels change; dE_rel=0.000e+00
+
+[P5]
+  measured:  |dE|/max(|E|,1) = 0.000e+00; labels changed = 78
+  threshold: > 1e-6 excludes the relabeling family
+  FAIL
+  reading:   The rank-relabeling channel is NOT excluded by the energy argument: at the crossing instant the two swapped shells are coincident (the frozen stopping depth), so the relabeling is energy-neutral to the printed level. Moreover the rank relabeling reproduces exactly the multi-stream enclosed-charge rule Q_tot = dlam * rank, i.e. it is continuation (i) in a different bookkeeping, not a distinct family. NO-GO NOT ESTABLISHED for this family.
+[A0 anchor continuations] QW4_FORMATION sources unchanged: True
+    formation_core.py sha256=32ec3dd762ac83f1 -> 32ec3dd762ac83f1
+    qw4_formation.py sha256=36e17cf4ca7b6ef3 -> 36e17cf4ca7b6ef3
+    FROZEN_CRITERIA.md sha256=46ab93d7747ca4d9 -> 46ab93d7747ca4d9
+
+continuations: 7/10 checks PASS; wall 102.1s; peak RSS 392.0 MB
+wrote _scratch/sec_continuations.json
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

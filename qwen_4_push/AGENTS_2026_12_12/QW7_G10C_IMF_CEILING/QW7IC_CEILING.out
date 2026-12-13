@@ -1,0 +1,206 @@
+================================================================================================================
+QW7_G10C_IMF_CEILING  ·  P2-P5  the ceiling in one IMF, the identity bookkeeping, the aperture bound, the verdict
+================================================================================================================
+identity  f_Chab = 1 - (1 - f_Salp)/1.75   target pair (0.3100 Salpeter, 0.6057143 Chabrier)
+identity floor 1 - 1/alpha = 0.4285714 ; budget bound 5.41/(1+5.41) = 0.8439938
+footings never pooled: canonical a0 = 9.360300000000000e-11, alt a0 = 1.131200000000000e-10 m/s^2
+
+----------------------------------------------------------------------------------------------------------------
+P2a  the f = 1 ceiling at the RECORD deposition scale 1/eta (= 1/lambda, a fixed 5.05 kpc length)
+----------------------------------------------------------------------------------------------------------------
+  median R_E over the 70 lenses: 4.0700 kpc ; the deposition scale 1/eta in physical units is
+  1/eta * r_M = 5.0505 kpc (canonical) / 5.0505 kpc (alt), i.e. 1/lambda = Mpc/198 = 5.0505 kpc : the scale is a
+  FIXED physical length, not an R_E-dependent one.
+  cell         adm    s=1/eta    Chabrier   Salpeter     Sal-target   gap [pts]
+  c|canonical  True   0.551848   Chab  0.41886  Salp  0.30194       0.310   -0.8057
+  m|canonical  True   0.551848   Chab  0.41910  Salp  0.30214       0.310   -0.7863
+  p|canonical  True   0.551848   Chab  0.41860  Salp  0.30173       0.310   -0.8271
+  c|alt        True   0.606659   Chab  0.42272  Salp  0.30544       0.310   -0.4560
+  m|alt        True   0.606659   Chab  0.42291  Salp  0.30559       0.310   -0.4406
+  p|alt        True   0.606659   Chab  0.42253  Salp  0.30528       0.310   -0.4715
+  max over the three variants: Salpeter 0.30214 (can) / 0.30559 (alt) ; Chabrier 0.41910 / 0.42291
+  every cell clears the astra admissibility gates (max|p| < 1, min rho > 0, min dQ >= 0): True
+
+----------------------------------------------------------------------------------------------------------------
+P2b  the deposition-scale scan (DIAGNOSTIC, FROZEN_CRITERIA §9/§10 non-claim): the one length the
+     ceiling turns on.  Same construction, same 5.41 budget, same carrier gates; scale in u units.
+----------------------------------------------------------------------------------------------------------------
+  cell         scale  adm       max|p|     residual   Chabrier    Salpeter    Sal-target +pts
+  c|canonical  0.060  INADMISSIBLE  Newton residual 1.4797810956212904e-09
+  c|canonical  0.070  True      0.999996   3.57e-10   Chab  0.83076 Salp  0.81897  +50.8967
+  c|canonical  0.080  True      0.999993   1.11e-10   Chab  0.82633 Salp  0.81133  +50.1334
+  c|canonical  0.090  True      0.999989   5.11e-11   Chab  0.82137 Salp  0.80286  +49.2861
+  c|canonical  0.100  True      0.999983   2.60e-10   Chab  0.81590 Salp  0.79361  +48.3610
+  c|canonical  0.120  True      0.999965   6.92e-12   Chab  0.80353 Salp  0.77303  +46.3025
+  c|canonical  0.150  True      0.999913   4.20e-11   Chab  0.78180 Salp  0.73793  +42.7932
+  c|canonical  0.200  True      0.999725   3.50e-11   Chab  0.73895 Salp  0.67252  +36.2519
+  c|canonical  0.250  True      0.999324   6.13e-12   Chab  0.69084 Salp  0.60451  +29.4508
+  c|canonical  0.350  True      0.997361   9.31e-11   Chab  0.59074 Salp  0.47876  +16.8757
+  c|canonical  0.450  True      0.992655   2.48e-12   Chab  0.49828 Salp  0.37834   +6.8337
+  c|canonical  0.550  True      0.983292   9.28e-11   Chab  0.42016 Salp  0.30313   -0.6872
+  c|canonical  0.700  True      0.954931   7.32e-11   Chab  0.33037 Salp  0.22580   -8.4199
+  c|canonical  0.900  True      0.874137   9.76e-14   Chab  0.25028 Salp  0.16385  -14.6154
+  c|canonical  1.200  True      0.667431   5.83e-11   Chab  0.18108 Salp  0.11491  -19.5093
+  c|alt        0.060  INADMISSIBLE  Newton residual 2.1787772903550436e-09
+  c|alt        0.070  INADMISSIBLE  Newton residual 1.0472910559199366e-09
+  c|alt        0.080  True      0.999994   1.63e-10   Chab  0.82992 Salp  0.81718  +50.7180
+  c|alt        0.090  True      0.999991   5.78e-11   Chab  0.82579 Salp  0.81007  +50.0073
+  c|alt        0.100  True      0.999986   7.31e-11   Chab  0.82123 Salp  0.80228  +49.2284
+  c|alt        0.120  True      0.999971   8.28e-10   Chab  0.81088 Salp  0.78484  +47.4843
+  c|alt        0.150  True      0.999928   2.16e-12   Chab  0.79255 Salp  0.75476  +44.4756
+  c|alt        0.200  True      0.999772   6.34e-11   Chab  0.75591 Salp  0.69746  +38.7455
+  c|alt        0.250  True      0.999440   1.09e-10   Chab  0.71396 Salp  0.63613  +32.6134
+  c|alt        0.350  True      0.997815   5.05e-10   Chab  0.62377 Salp  0.51779  +20.7792
+  c|alt        0.450  True      0.993913   1.30e-10   Chab  0.53681 Salp  0.41835  +10.8352
+  c|alt        0.550  True      0.986130   3.72e-11   Chab  0.46043 Salp  0.34080   +3.0802
+  c|alt        0.700  True      0.962419   2.67e-11   Chab  0.36914 Salp  0.25816   -5.1845
+  c|alt        0.900  True      0.893359   2.79e-11   Chab  0.28437 Salp  0.18970  -12.0303
+  c|alt        1.200  True      0.700320   8.50e-12   Chab  0.20843 Salp  0.13415  -17.5854
+  m|canonical  0.060  INADMISSIBLE  Newton residual 1.021993297619112e-09
+  m|canonical  0.070  True      0.999996   3.99e-10   Chab  0.83078 Salp  0.81898  +50.8980
+  m|canonical  0.080  True      0.999993   1.29e-10   Chab  0.82635 Salp  0.81135  +50.1348
+  m|canonical  0.090  True      0.999989   4.94e-11   Chab  0.82139 Salp  0.80288  +49.2877
+  m|canonical  0.100  True      0.999983   2.62e-10   Chab  0.81592 Salp  0.79363  +48.3627
+  m|canonical  0.120  True      0.999965   9.14e-12   Chab  0.80356 Salp  0.77305  +46.3046
+  m|canonical  0.150  True      0.999913   4.20e-11   Chab  0.78183 Salp  0.73796  +42.7960
+  m|canonical  0.200  True      0.999725   3.50e-11   Chab  0.73900 Salp  0.67256  +36.2561
+  m|canonical  0.250  True      0.999324   6.12e-12   Chab  0.69091 Salp  0.60457  +29.4570
+  m|canonical  0.350  True      0.997361   9.32e-11   Chab  0.59085 Salp  0.47887  +16.8865
+  m|canonical  0.450  True      0.992655   2.48e-12   Chab  0.49846 Salp  0.37849   +6.8492
+  m|canonical  0.550  True      0.983293   9.47e-11   Chab  0.42040 Salp  0.30332   -0.6678
+  m|canonical  0.700  True      0.954937   7.28e-11   Chab  0.33068 Salp  0.22604   -8.3960
+  m|canonical  0.900  True      0.874177   9.85e-14   Chab  0.25067 Salp  0.16413  -14.5875
+  m|canonical  1.200  True      0.667645   5.79e-11   Chab  0.18155 Salp  0.11522  -19.4780
+  m|alt        0.060  INADMISSIBLE  Newton residual 1.5533291863124536e-09
+  m|alt        0.070  True      0.999997   5.61e-10   Chab  0.83362 Salp  0.82357  +51.3571
+  m|alt        0.080  True      0.999994   1.97e-10   Chab  0.82994 Salp  0.81719  +50.7190
+  m|alt        0.090  True      0.999991   8.80e-11   Chab  0.82581 Salp  0.81008  +50.0084
+  m|alt        0.100  True      0.999986   7.29e-11   Chab  0.82125 Salp  0.80230  +49.2296
+  m|alt        0.120  True      0.999971   8.24e-10   Chab  0.81090 Salp  0.78486  +47.4857
+  m|alt        0.150  True      0.999928   2.52e-12   Chab  0.79257 Salp  0.75478  +44.4775
+  m|alt        0.200  True      0.999772   6.34e-11   Chab  0.75594 Salp  0.69748  +38.7484
+  m|alt        0.250  True      0.999440   1.09e-10   Chab  0.71400 Salp  0.63618  +32.6176
+  m|alt        0.350  True      0.997815   5.05e-10   Chab  0.62385 Salp  0.51787  +20.7867
+  m|alt        0.450  True      0.993913   1.30e-10   Chab  0.53694 Salp  0.41846  +10.8460
+  m|alt        0.550  True      0.986130   3.71e-11   Chab  0.46060 Salp  0.34094   +3.0941
+  m|alt        0.700  True      0.962422   2.66e-11   Chab  0.36936 Salp  0.25833   -5.1669
+  m|alt        0.900  True      0.893381   2.83e-11   Chab  0.28465 Salp  0.18991  -12.0094
+  m|alt        1.200  True      0.700460   8.45e-12   Chab  0.20879 Salp  0.13439  -17.5614
+  class maximum over the admissible scan: Salpeter 0.81898 (can, m|canonical@s=0.070) / 0.82357 (alt, m|alt@s=0.070)
+  at that point |p| = 0.9999959 / 0.9999966 : the charge sits hard against the |p| < 1 cap, not against the budget
+  the budget bound (all charge inside R_E, any profile): 5.41/6.41 = 0.84399
+  the scan boundary below s ~ 0.065 is a SOLVER-TOLERANCE failure (the damped Newton misses its
+  frozen 1e-9 residual, e.g. 1.48e-9 at s = 0.060), not a proof that |p| >= 1; those points are
+  therefore excluded from the class maximum without asserting that they are unphysical.  The class
+  maximum above is a WITNESSED lower bound on the true maximum, not the maximum itself.
+
+----------------------------------------------------------------------------------------------------------------
+P2c  the small-perturbation test: the record scale 1/eta moved by +-5% and +-10%
+----------------------------------------------------------------------------------------------------------------
+  c|canonical   1/eta = 0.551848
+    scale x 0.90 (= 0.496664):  Salpeter 0.34040   +3.8454 points vs the record scale
+    scale x 0.95 (= 0.524256):  Salpeter 0.32036   +1.8414 points vs the record scale
+    scale x 1.00 (= 0.551848):  Salpeter 0.30194   +0.0000 points vs the record scale
+    scale x 1.05 (= 0.579441):  Salpeter 0.28503   -1.6914 points vs the record scale
+    scale x 1.10 (= 0.607033):  Salpeter 0.26949   -3.2450 points vs the record scale
+    local slope: -0.3545 points per 1% of the deposition scale -> the 0.81-point gap to 31.0% is a
+    2.27% change of that one length.
+    the 31.0% line is crossed at scale x 0.9781 (a 2.19% reduction of 1/eta) -> reached-to-crossed
+  c|alt         1/eta = 0.606659
+    scale x 0.90 (= 0.545993):  Salpeter 0.34352   +3.8081 points vs the record scale
+    scale x 0.95 (= 0.576326):  Salpeter 0.32367   +1.8232 points vs the record scale
+    scale x 1.00 (= 0.606659):  Salpeter 0.30544   +0.0000 points vs the record scale
+    scale x 1.05 (= 0.636992):  Salpeter 0.28870   -1.6743 points vs the record scale
+    scale x 1.10 (= 0.667325):  Salpeter 0.27332   -3.2118 points vs the record scale
+    local slope: -0.3510 points per 1% of the deposition scale -> the 0.46-point gap to 31.0% is a
+    1.30% change of that one length.
+    the 31.0% line is crossed at scale x 0.9875 (a 1.25% reduction of 1/eta) -> reached-to-crossed
+
+----------------------------------------------------------------------------------------------------------------
+P3  the identity in BOTH definitions.  A: f = 1 - M_*/M_E (the data); B: f = m2d/(1+m2d) (the estimator)
+    residual_A = f_Chab - (1 - (1-f_Salp)/1.75) ; residual_B = f_Salp - 1/(1 + 1.75(1/f_Chab - 1))
+----------------------------------------------------------------------------------------------------------------
+  DATA (31.0 / 60.5)             Chab 0.60500 Salp 0.31000 | A residual -0.00071 CONSISTENT   | B image 0.46673 residual -0.15673 INCONSISTENT | ABOVE-FLOOR
+  f=1 c|canonical                Chab 0.41886 Salp 0.30194 | A residual -0.18225 INCONSISTENT | B image 0.29172 residual +0.01022 CONSISTENT   | BELOW-FLOOR
+  f=1 m|canonical                Chab 0.41910 Salp 0.30214 | A residual -0.18212 INCONSISTENT | B image 0.29192 residual +0.01022 CONSISTENT   | BELOW-FLOOR
+  f=1 p|canonical                Chab 0.41860 Salp 0.30173 | A residual -0.18238 INCONSISTENT | B image 0.29150 residual +0.01023 CONSISTENT   | BELOW-FLOOR
+  f=1 c|alt                      Chab 0.42272 Salp 0.30544 | A residual -0.18039 INCONSISTENT | B image 0.29500 residual +0.01044 CONSISTENT   | BELOW-FLOOR
+  f=1 m|alt                      Chab 0.42291 Salp 0.30559 | A residual -0.18029 INCONSISTENT | B image 0.29516 residual +0.01043 CONSISTENT   | BELOW-FLOOR
+  f=1 p|alt                      Chab 0.42253 Salp 0.30528 | A residual -0.18049 INCONSISTENT | B image 0.29484 residual +0.01044 CONSISTENT   | BELOW-FLOOR
+  S canonical                    Chab 0.27606 Salp 0.19932 | A residual -0.26641 INCONSISTENT | B image 0.17892 residual +0.02041 CONSISTENT   | BELOW-FLOOR
+  S alt                          Chab 0.30478 Salp 0.22365 | A residual -0.25160 INCONSISTENT | B image 0.20032 residual +0.02333 CONSISTENT   | BELOW-FLOOR
+  AC canonical                   Chab 0.30929 Salp 0.25033 | A residual -0.26233 INCONSISTENT | B image 0.20375 residual +0.04659 CONSISTENT   | BELOW-FLOOR
+  AC alt                         Chab 0.32909 Salp 0.26913 | A residual -0.25327 INCONSISTENT | B image 0.21893 residual +0.05020 INCONSISTENT | BELOW-FLOOR
+  floors: 1 - 1/1.75 = 0.4285714 (any f_Salp >= 0) ; the data pair is A-exact (0.00071) and B-inconsistent (-0.157)
+  implied M_dark,Salp / M_dark,Chab for f=1 c|canonical      = 1.0502  (1.0 = exactly IMF-independent; 1.75 = charge proportional to M_b)
+  implied M_dark,Salp / M_dark,Chab for f=1 c|alt            = 1.0510  (1.0 = exactly IMF-independent; 1.75 = charge proportional to M_b)
+  implied M_dark,Salp / M_dark,Chab for S n=2.5 canonical    = 1.1424  (1.0 = exactly IMF-independent; 1.75 = charge proportional to M_b)
+  implied M_dark,Salp / M_dark,Chab for AC z=4 canonical     = 1.3050  (1.0 = exactly IMF-independent; 1.75 = charge proportional to M_b)
+  every MODEL pair is A-inconsistent and B-consistent: the record's identity test is an A-relation
+  applied to B-space numbers.  The covariance mismatch the SLACS lane flagged is definitional.
+
+----------------------------------------------------------------------------------------------------------------
+P4  the aperture bound 81/161 = 50.31%: its own derivation, and its hypotheses tested
+----------------------------------------------------------------------------------------------------------------
+  derivation (astra core RESULT.md, re-done here): if the Salpeter median is <= 0.36 then
+  m_s <= 0.36/0.64 = 9/16; with the shared-profile density ordering m(c)/c <= m(s)/s and
+  c/s <= 9/5, m_c <= 81/80, so f_c = m_c/(1+m_c) <= (81/80)/(161/80) = 81/161 = 0.5031056
+  the rank pair: Chabrier rank 36 and Salpeter rank 35 are both J1644+2625; (c/s)^4 = 10 exactly:
+    J1644+2625  R_E = 3.07  log10 M_chab = 11.18  log10 M_salp = 11.43  (c/s)^4 = 10^(4 * 0.25) = 10.000000
+  in DEFINITION A (the identity): f_Salp <= 0.36 -> f_Chab <= 1 - 0.64/1.75 = 0.6342857, and 0.605 is INSIDE
+    that window -> under the identity the bound does not bite at all.
+  the bound's premise "one shared m in units of total point baryon mass" is a DEFINITION-B
+  shared-FRACTION assumption; the identity requires a shared ABSOLUTE dark mass.  Applying the
+  bound's own B-relation to the DATA pair gives f_Salp = 0.46673, not 0.310: the premise cannot host
+  the data pair (B-residual -0.157).  So 81/161 is a joint bound on a shared B-space profile, not a
+  bound on the class; and it is conditional on f_Salp <= 0.36, which the class maximum (f_Salp 0.8190)
+  is not.  Its density-ordering hypothesis, tested on the record's own f = 1 construction:
+    c|canonical  m_c 0.721637 c 0.041807 -> m/c 17.261001 ; m_s 0.429700 s 0.023510 -> m/s 18.277318 ; m_c/c <= m_s/s: HOLDS
+    c|alt        m_c 0.733152 c 0.050525 -> m/c 14.510803 ; m_s 0.436871 s 0.028412 -> m/s 15.376271 ; m_c/c <= m_s/s: HOLDS
+  -> at the record scale the hypothesis HOLDS and the construction sits INSIDE the bound
+     (Chabrier 0.41886 <= 0.50311), so 81/161 is consistent with the record's own construction; it
+     forbids only a JOINT five-point pass of both arms, and in DEFINITION A it does not bite.
+
+----------------------------------------------------------------------------------------------------------------
+P5  the single-IMF ceiling C(IMF, footing) and the frozen verdict order
+----------------------------------------------------------------------------------------------------------------
+  canonical salpeter   S 0.19932 | AC 0.25033 | f=1 0.30214  ->  C = 0.30214  vs 0.3100  gap -0.7863 pts  ratio 1.0260
+  canonical chabrier   S 0.27606 | AC 0.30929 | f=1 0.41910  ->  C = 0.41910  vs 0.6050  gap -18.5898 pts  ratio 1.4436
+  alt       salpeter   S 0.22365 | AC 0.26913 | f=1 0.30559  ->  C = 0.30559  vs 0.3100  gap -0.4406 pts  ratio 1.0144
+  alt       chabrier   S 0.30478 | AC 0.32909 | f=1 0.42291  ->  C = 0.42291  vs 0.6050  gap -18.2090 pts  ratio 1.4306
+  identity image of the Salpeter ceiling:
+    canonical C_Salpeter 0.30214 -> f_Chabrier (identity) 0.60122 vs 0.6057143 = -0.4493 points (ratio 1.0075)
+    alt       C_Salpeter 0.30559 -> f_Chabrier (identity) 0.60320 vs 0.6057143 = -0.2517 points (ratio 1.0042)
+  the record's QUOTED pair in the same cell (c|canonical): Chabrier 0.41886, Salpeter 0.30194
+    residual_A = -0.18225  -> INCONSISTENT (band 0.05): the quoted pair is not a pair.
+    identity conversion of 41.89% (Chabrier) -> f_Salpeter = -0.01692 = -1.692% : NEGATIVE, below the floor 0.4285714
+    identity conversion of 50.31% (the aperture bound, Chabrier) -> f_Salpeter = +0.13043
+
+  frozen order:
+    1 quoted pair INCONSISTENT? True (residual -0.18225) -> the 1.444x/1.203x margins may not be used
+    2 C_Salpeter (frozen class) 0.30214 / 0.30559 ; identity image 0.60320 ; NOT-EXCLUDED? False
+    3 EXCLUDED (both footings > 1.0 point short)? False
+    4 frozen-class word: CEILING-REDONE (KNIFE-EDGE)
+    class maximum over admissible deposition scales: Salpeter 0.81898 / 0.82357 -> >= 31.0%? True
+
+  WORD: NOT-EXCLUDED
+
+----------------------------------------------------------------------------------------------------------------
+P6  DIAGNOSTIC ONLY (DEFINITION A): what the same arms would read as 1 - M_*,model/M_E.  NOT a grading:
+    a model whose aperture mass is below M_E (M_pred/M_E = 0.44 .. 0.86 for every arm) has
+    f_A - f_B = M_b/M_tot - M_b/M_E > 0, so A converts the model's MISSING MASS into dark mass.
+----------------------------------------------------------------------------------------------------------------
+  footing   IMF       M_pred/M_E f_B        f_A diag     target       A-gap [pts]
+  canonical chabrier  0.4406     0.27606    0.68106      0.6050        +7.6061
+  canonical salpeter  0.7054     0.19932    0.43516      0.3100       +12.5164
+  alt       chabrier  0.4591     0.30478    0.68083      0.6050        +7.5828
+  alt       salpeter  0.7283     0.22365    0.43455      0.3100       +12.4554
+  canonical A-pair: f_Chab 0.68106 / f_Salp 0.43516 -> residual_A +0.00382 (CONSISTENT)
+  alt       A-pair: f_Chab 0.68083 / f_Salp 0.43455 -> residual_A +0.00394 (CONSISTENT)
+  the A-reading OVERSHOOTS both targets (+12.5/+7.6 points on the pair of n = 2.5),
+  and its pair residual_A is inside the band: this is why A must not be applied to an underproducing model --
+  it would credit as dark the mass the model fails to produce, and the overshoot would then have to
+  be called a miss of the opposite sign.  Reported, not graded, not adopted.
+
+run 52.3 s
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

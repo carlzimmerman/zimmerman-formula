@@ -1,0 +1,529 @@
+QW10_HI_ARCHIVE — deep archive scan for resolved 2-D HI of HUDs of the 105 and AGC 114905
+criteria FROZEN_CRITERIA.md committed alone at 660b4a4af9, before this script existed
+
+git index: 229184 tracked paths; the scan includes untracked and gitignored files and flags them
+
+== 1. FITS INVENTORY, REPO-WIDE (header-only parse; spectral cube = >=3 axes with a spectral axis) ==
+  FITS files in scope           : 24141
+  FITS parsed                   : 24141
+  FITS unreadable (listed)      : 0
+  NAXIS >= 3, spectral axis     : 37
+  NAXIS >= 3, no spectral axis  : 155 in 10 (dir, CTYPE3, NAXIS3) groups
+       143  dir=closure_2026_12_09/RAW10_g10c_raw_hi/raw/legacy_dr10  CTYPE3=''  NAXIS3=3
+         2  dir=_external_data/icg1  CTYPE3='STOKES'  NAXIS3=1
+         2  dir=_external_data/lgj1/lt_ic1613  CTYPE3='STOKES'  NAXIS3=1
+         2  dir=deepseek_push/AGENTS_2026_12_10/RAW_CUBE/casa68/share/casa/data/demo  CTYPE3='STOKES'  NAXIS3=2
+         1  dir=deepseek_push/AGENTS_2026_12_10/RAW_CUBE/casa68/share/casa/data/demo  CTYPE3='STOKES'  NAXIS3=4
+         1  dir=real_research/handoff_resolution_2026_09_27/turnaround/mirror/real_research/cross_thread_review_2026_09_26/astropy/wcs/tests/data  CTYPE3='TIME-TAB'  NAXIS3=1
+         1  dir=real_research/handoff_resolution_2026_09_27/turnaround/mirror/real_research/cross_thread_review_2026_09_26/astropy/io/fits/tests/data  CTYPE3='STOKES'  NAXIS3=1
+         1  dir=real_research/handoff_resolution_2026_09_27/turnaround/mirror/real_research/cross_thread_review_2026_09_26/astropy/io/fits/tests/data  CTYPE3=''  NAXIS3=7
+
+  every spectral cube found (path | NAXIS dims | CTYPE3 | OBJECT | BUNIT | MB | tracked):
+    campaign_fresh_gravity/CFG448_ngc5557_tdg_kinematics/fetched/NGC5557_mom0.fits
+        NAXIS 3 360x360x1 | CTYPE3 'VELO-HEL' | OBJECT 'ngc5557' | BUNIT 'JY' | 0.7 MB | tracked
+    campaign_fresh_gravity/CFG448_ngc5557_tdg_kinematics/fetched/NGC5557_mom1.fits
+        NAXIS 3 360x360x1 | CTYPE3 'VELO-HEL' | OBJECT 'ngc5557' | BUNIT 'KM' | 0.6 MB | tracked
+    campaign_fresh_gravity/_external_data/cfg448/NGC5557_cube.fits.gz
+        NAXIS 3 360x360x448 | CTYPE3 'VELO-HEL' | OBJECT 'ngc5557' | BUNIT 'JY' | 215.5 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/gault2021/DataCubes/A114905.cube.fits
+        NAXIS 3 128x128x256 | CTYPE3 'FREQ' | OBJECT 'AGC 114905' | BUNIT 'Jy' | 16.9 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/gault2021/DataCubes/A122966.cube.fits
+        NAXIS 3 128x128x256 | CTYPE3 'FREQ' | OBJECT 'AGC 122966' | BUNIT 'Jy' | 16.9 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/gault2021/DataCubes/A219533.cube.fits
+        NAXIS 3 128x128x256 | CTYPE3 'FREQ' | OBJECT 'HI1140+16' | BUNIT 'Jy' | 16.9 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/gault2021/DataCubes/A229110.cube.fits
+        NAXIS 3 128x128x256 | CTYPE3 'FREQ' | OBJECT 'AGC 229110' | BUNIT 'Jy' | 16.8 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/gault2021/DataCubes/A238764.cube.fits
+        NAXIS 3 128x128x256 | CTYPE3 'FREQ' | OBJECT 'AGC 238764' | BUNIT 'Jy' | 16.9 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/gault2021/DataCubes/A248937.cube.fits
+        NAXIS 3 128x128x256 | CTYPE3 'FREQ' | OBJECT 'AGC 248937' | BUNIT 'Jy' | 16.9 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/gault2021/DataCubes/A248945.cube.fits
+        NAXIS 3 128x128x256 | CTYPE3 'FREQ' | OBJECT 'AGC 248945' | BUNIT 'Jy' | 16.9 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/gault2021/DataCubes/A334315.cube.fits
+        NAXIS 3 128x128x256 | CTYPE3 'FREQ' | OBJECT 'AGC 334315' | BUNIT 'Jy' | 16.9 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/gault2021/DataCubes/A748738.cube.fits
+        NAXIS 3 128x128x257 | CTYPE3 'FREQ' | OBJECT 'AGC 748738' | BUNIT 'Jy' | 17.0 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/gault2021/DataCubes/A749251.cube.fits
+        NAXIS 3 128x128x256 | CTYPE3 'FREQ' | OBJECT 'AGC 749251' | BUNIT 'Jy' | 16.9 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/gault2021/DataCubes/A749290.cube.fits
+        NAXIS 3 128x128x256 | CTYPE3 'FREQ' | OBJECT 'AGC 749290' | BUNIT 'Jy' | 16.9 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/lt/DDO154_NA_ICL001.FITS
+        NAXIS 4 1024x1024x108x1 | CTYPE3 'FELO-HEL' | OBJECT 'DDO154' | BUNIT 'JY' | 455.6 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/lt/DDO168_NA_ICL001.FITS
+        NAXIS 4 1024x1024x103x1 | CTYPE3 'FELO-HEL' | OBJECT 'DDO168' | BUNIT 'JY' | 434.3 MB | UNTRACKED
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/lt/DDO87_NA_ICL001.FITS
+        NAXIS 4 1024x1024x104x1 | CTYPE3 'FELO-HEL' | OBJECT 'DDO87' | BUNIT 'JY' | 437.4 MB | UNTRACKED
+    deepseek_push/AGENTS_2026_12_10/CUBE_CD/work/agc114905_CD.cube.fits
+        NAXIS 3 256x256x86 | CTYPE3 'FREQ' | OBJECT 'AGC 114905' | BUNIT 'Jy' | 22.6 MB | UNTRACKED
+    deepseek_push/AGENTS_2026_12_10/CUBE_CD/work/agc114905_CD12.cube.fits
+        NAXIS 3 256x256x86 | CTYPE3 'FREQ' | OBJECT 'AGC 114905' | BUNIT 'Jy' | 22.6 MB | UNTRACKED
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/casa68/share/casa/data/demo/Images/test_image.fits
+        NAXIS 3 32x32x8 | CTYPE3 'FELO-LSR' | OBJECT None | BUNIT 'JY' | 0.1 MB | UNTRACKED
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/casa68/share/casa/data/demo/calibrater/G1CH2SP4P3S.fits
+        NAXIS 7 0x3x1x4 | CTYPE3 'FREQ' | OBJECT 'MULTI' | BUNIT 'CORREL.' | 0.2 MB | UNTRACKED
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/casa68/share/casa/data/demo/calibrater/G1CH2SP4P3SB.fits
+        NAXIS 7 0x3x1x4 | CTYPE3 'FREQ' | OBJECT 'MULTI' | BUNIT 'CORREL.' | 0.2 MB | UNTRACKED
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/work/agc114905_C2.cube.fits
+        NAXIS 3 256x256x86 | CTYPE3 'FREQ' | OBJECT 'AGC 114905' | BUNIT 'Jy' | 22.6 MB | tracked
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/work/agc114905_CD.cube.fits
+        NAXIS 3 256x256x86 | CTYPE3 'FREQ' | OBJECT 'AGC 114905' | BUNIT 'Jy' | 22.6 MB | tracked
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/work/testcube.fits
+        NAXIS 3 256x256x61 | CTYPE3 'VOPT' | OBJECT None | BUNIT 'JY' | 16.0 MB | UNTRACKED
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/work/void_first_run/agc114905_CD_linesubtracted.cube.fits
+        NAXIS 3 256x256x44 | CTYPE3 'VRAD' | OBJECT 'AGC 114905' | BUNIT 'Jy' | 11.6 MB | UNTRACKED
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw19.cube.I.pb.fits.gz
+        NAXIS 4 500x500x116x1 | CTYPE3 'FREQ' | OBJECT 'vuds_cosmos_5110377875' | BUNIT '' | 39.1 MB | UNTRACKED
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw19.cube.I.pbcor.fits
+        NAXIS 4 500x500x116x1 | CTYPE3 'FREQ' | OBJECT 'vuds_cosmos_5110377875' | BUNIT 'Jy' | 116.0 MB | UNTRACKED
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw19_21_23_25.cont.I.pbcor.fits
+        NAXIS 4 500x500x1x1 | CTYPE3 'FREQ' | OBJECT 'vuds_cosmos_5110377875' | BUNIT 'Jy' | 1.0 MB | UNTRACKED
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw21.cube.I.pb.fits.gz
+        NAXIS 4 500x500x115x1 | CTYPE3 'FREQ' | OBJECT 'vuds_cosmos_5110377875' | BUNIT '' | 36.7 MB | UNTRACKED
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw21.cube.I.pbcor.fits
+        NAXIS 4 500x500x115x1 | CTYPE3 'FREQ' | OBJECT 'vuds_cosmos_5110377875' | BUNIT 'Jy' | 115.0 MB | UNTRACKED
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw25.cube.I.pb.fits.gz
+        NAXIS 4 500x500x236x1 | CTYPE3 'FREQ' | OBJECT 'vuds_cosmos_5110377875' | BUNIT '' | 80.0 MB | UNTRACKED
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw25.cube.I.pbcor.fits
+        NAXIS 4 500x500x236x1 | CTYPE3 'FREQ' | OBJECT 'vuds_cosmos_5110377875' | BUNIT 'Jy' | 236.0 MB | UNTRACKED
+    reviews/ngc5023_cube_2026_10_20/data/NGC5023-HR-cube.fits
+        NAXIS 3 1024x1024x69 | CTYPE3 'VELO-HEL' | OBJECT 'ngc5023' | BUNIT 'JY' | 289.4 MB | UNTRACKED
+    reviews/ngc5023_cube_2026_10_20/data/NGC5023-LR-cube.fits
+        NAXIS 3 1024x1024x69 | CTYPE3 'VELO-HEL' | OBJECT 'ngc5023' | BUNIT 'JY' | 289.4 MB | UNTRACKED
+    reviews/ngc5023_cube_2026_10_20/independent/UGC_08286cl_WHISP.fits
+        NAXIS 3 512x512x127 | CTYPE3 'FREQ-OHEL' | OBJECT 'UGC8286' | BUNIT 'W.U.' | 66.6 MB | UNTRACKED
+    reviews/ngc5023_cube_2026_10_20/independent/UGC_08286cl_WHISP.fits.gz
+        NAXIS 3 512x512x127 | CTYPE3 'FREQ-OHEL' | OBJECT 'UGC8286' | BUNIT 'W.U.' | 52.5 MB | UNTRACKED
+
+== 2. WHICH SPECTRAL CUBES BELONG TO A HUD OF THE 105 OR TO AGC 114905 ==
+  cubes resolving to a HUD of the 105 : 10 distinct objects, 10 cube files
+      ['AGC 122966', 'AGC 219533', 'AGC 229110', 'AGC 238764', 'AGC 248937', 'AGC 248945', 'AGC 334315', 'AGC 748738', 'AGC 749251', 'AGC 749290']
+  cubes resolving to AGC 114905       : 1 cube files (the companion row)
+  every other spectral cube, with why it is not a HUD cube (A1):
+    campaign_fresh_gravity/CFG448_ngc5557_tdg_kinematics/fetched/NGC5557_mom0.fits  OBJECT 'ngc5557' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    campaign_fresh_gravity/CFG448_ngc5557_tdg_kinematics/fetched/NGC5557_mom1.fits  OBJECT 'ngc5557' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    campaign_fresh_gravity/_external_data/cfg448/NGC5557_cube.fits.gz  OBJECT 'ngc5557' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/lt/DDO154_NA_ICL001.FITS  OBJECT 'DDO154' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/lt/DDO168_NA_ICL001.FITS  OBJECT 'DDO168' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/lt/DDO87_NA_ICL001.FITS  OBJECT 'DDO87' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    deepseek_push/AGENTS_2026_12_10/CUBE_CD/work/agc114905_CD.cube.fits  OBJECT 'AGC 114905' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    deepseek_push/AGENTS_2026_12_10/CUBE_CD/work/agc114905_CD12.cube.fits  OBJECT 'AGC 114905' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/casa68/share/casa/data/demo/Images/test_image.fits  OBJECT None -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/casa68/share/casa/data/demo/calibrater/G1CH2SP4P3S.fits  OBJECT 'MULTI' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/casa68/share/casa/data/demo/calibrater/G1CH2SP4P3SB.fits  OBJECT 'MULTI' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/work/agc114905_C2.cube.fits  OBJECT 'AGC 114905' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/work/agc114905_CD.cube.fits  OBJECT 'AGC 114905' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/work/testcube.fits  OBJECT None -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    deepseek_push/AGENTS_2026_12_10/RAW_CUBE/work/void_first_run/agc114905_CD_linesubtracted.cube.fits  OBJECT 'AGC 114905' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw19.cube.I.pb.fits.gz  OBJECT 'vuds_cosmos_5110377875' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw19.cube.I.pbcor.fits  OBJECT 'vuds_cosmos_5110377875' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw19_21_23_25.cont.I.pbcor.fits  OBJECT 'vuds_cosmos_5110377875' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw21.cube.I.pb.fits.gz  OBJECT 'vuds_cosmos_5110377875' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw21.cube.I.pbcor.fits  OBJECT 'vuds_cosmos_5110377875' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw25.cube.I.pb.fits.gz  OBJECT 'vuds_cosmos_5110377875' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    forecasts/vc875_2026_11_04/inputs/member.uid___A001_X2d1f_X33c.vuds_cosmos_5110377875_sci.spw25.cube.I.pbcor.fits  OBJECT 'vuds_cosmos_5110377875' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    reviews/ngc5023_cube_2026_10_20/data/NGC5023-HR-cube.fits  OBJECT 'ngc5023' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    reviews/ngc5023_cube_2026_10_20/data/NGC5023-LR-cube.fits  OBJECT 'ngc5023' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    reviews/ngc5023_cube_2026_10_20/independent/UGC_08286cl_WHISP.fits  OBJECT 'UGC8286' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+    reviews/ngc5023_cube_2026_10_20/independent/UGC_08286cl_WHISP.fits.gz  OBJECT 'UGC8286' -> not a row of HCR1's 105 and not AGC 114905 (A1 fails)
+
+== 3. ARCHIVES AND ARRAY PRODUCTS (member lists; .npz/.npy name and key screen) ==
+  ARCHIVE _external_data/cag4/src.tgz :: 35 members, 0 FITS
+  ARCHIVE _external_data/cookson2026_arxiv_src/arXiv-2602.24035v1.tar.gz :: 26 members, 0 FITS
+  ARCHIVE _external_data/hl3/umetsu16/arXiv-1507.04385.tar.gz :: 44 members, 0 FITS
+  ARCHIVE _external_data/ic1613_muse2024/eprint.tgz :: 43 members, 0 FITS
+  ARCHIVE _external_data/icd1/leaman2012/eprint.tgz :: 21 members, 0 FITS
+  ARCHIVE _external_data/icd1/leung2021/eprint.tgz :: 19 members, 0 FITS
+  ARCHIVE _external_data/inc2/1703.05293/src.tgz :: 27 members, 0 FITS
+  ARCHIVE _external_data/inc2/1907.10079/src.tgz :: 18 members, 0 FITS
+  ARCHIVE _external_data/inc2/2007.10349/src.tgz :: 24 members, 0 FITS
+  ARCHIVE _external_data/inc2/2108.12985/src.tgz :: 20 members, 0 FITS
+  ARCHIVE _external_data/inc2/2611.14635/src.tgz :: 15 members, 0 FITS
+  ARCHIVE _external_data/kxr1/k24/src.tar.gz :: 80 members, 0 FITS
+  ARCHIVE _external_data/lam9_emiles_bi_basti/EMILES_BASTI_BASE_BI_FITS.tar.gz :: 8904 members, 8904 FITS -> Ebi0.30Zm0.25T00.0300_iTp0.00_baseFe.fits, Ebi0.30Zm0.25T00.0400_iTp0.00_baseFe.fits, Ebi0.30Zm0.25T00.0500_iTp0.00_baseFe.fits, Ebi0.30Zm0.25T00.0600_iTp0.00_baseFe.fits, Ebi0.30Zm0.25T00.0700_iTp0.00_baseFe.fits, Ebi0.30Zm0.25T00.0800_iTp0.00_baseFe.fits ...
+  ARCHIVE _external_data/lgj1/crnojevic2014/eprint.tgz :: 33 members, 0 FITS
+  ARCHIVE _external_data/little_things_oh2015/src/e-print.tgz :: 95 members, 0 FITS
+  ARCHIVE _external_data/mwm1_desi_dr2_mass/desi-dr2-mw-mass-figdata.zip :: 84 members, 0 FITS
+  ARCHIVE _external_data/ocs1/src_1507.04385/src.tgz :: 44 members, 0 FITS
+  ARCHIVE _external_data/ocs1/src_2107.05652/src.tgz :: 44 members, 0 FITS
+  ARCHIVE _external_data/ocs1/src_2402.08455/src.tgz :: 30 members, 0 FITS
+  ARCHIVE _external_data/ocs1/src_2402.08456/src.tgz :: 80 members, 0 FITS
+  ARCHIVE _external_data/ocs1/src_2407.08201/src.tgz :: 20 members, 0 FITS
+  ARCHIVE _external_data/ocs1/src_2606.17984/src.tgz :: 15 members, 0 FITS
+  ARCHIVE _external_data/ocs1r/src_2407.08201.tgz :: 20 members, 0 FITS
+  ARCHIVE _external_data/ocs1r/src_2606.17984.tgz :: 15 members, 0 FITS
+  ARCHIVE _external_data/qx15_cmb_primary/CamSpec_NPIPE.zip :: 14 members, 0 FITS
+  ARCHIVE _external_data/u320/src.tar.gz :: 24 members, 0 FITS
+  ARCHIVE _external_data/udp1/arxiv/1905.06415/src.tgz :: 10 members, 0 FITS
+  ARCHIVE _external_data/udp1/arxiv/2007.11533/src.tgz :: 23 members, 0 FITS
+  ARCHIVE _external_data/udp1/arxiv/2102.00598/src.tgz :: 14 members, 0 FITS
+  ARCHIVE _external_data/udp1/arxiv/2111.06007/src.tgz :: 14 members, 0 FITS
+  ARCHIVE _external_data/udp1/arxiv/2305.06369/src.tgz :: 24 members, 0 FITS
+  ARCHIVE ai_slop/extended_research/biotech/execution/zenodo_upload/zimmerman-formula_20260420.zip :: 3241 members, 1 FITS -> data/kmos3d/k3d_fnlsp_table_v3.fits
+  ARCHIVE ai_slop/extended_research/biotech/hybrid_z2_test/m4_pipeline/prior_art_archive.zip :: 67 members, 0 FITS
+  ARCHIVE ai_slop/extended_research/biotech/medicine/validated_pipeline/alphafold_jobs/results /folds_2026_04_24_01_47.zip :: 452 members, 0 FITS
+  ARCHIVE ai_slop/extended_research/biotech/medicine/validated_pipeline/alphafold_jobs/results /folds_2026_04_24_03_58.zip :: 126 members, 0 FITS
+  ARCHIVE ai_slop/extended_research/biotech/medicine/validated_pipeline/zenodo_upload/ZUGF_validated_pipeline_20260422_100556.zip :: 121 members, 0 FITS
+  ARCHIVE ai_slop/extended_research/biotech/medicine/validated_pipeline/zenodo_upload/ZUGF_validated_pipeline_20260422_101359.zip :: 122 members, 0 FITS
+  ARCHIVE ai_slop/research/offensive_campaign/chae_wide_binaries.zip :: UNREADABLE File is not a zip file
+  ARCHIVE ai_slop/website/_large_assets_not_served/zimmerman-formula-complete-2026-03-29.zip :: 121 members, 0 FITS
+  ARCHIVE ai_slop/website/_large_assets_not_served/zimmerman-formula-complete-2026-04-14.zip :: 2049 members, 1 FITS -> zimmerman-formula/data/kmos3d/k3d_fnlsp_table_v3.fits
+  ARCHIVE ai_slop/website/_large_assets_not_served/zimmerman-formula-v11.1.1-lite.zip :: 357 members, 0 FITS
+  ARCHIVE ai_slop/website/_large_assets_not_served/zimmerman-formula-v5.0.0-src.zip :: 2638 members, 1 FITS -> data/kmos3d/k3d_fnlsp_table_v3.fits
+  ARCHIVE ai_slop/z2_framework_phase4_2026-04-24.zip :: 154 members, 0 FITS
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_contract/NA_canonical_law/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_a/NA_alt_law/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_a/NA_alt_slow/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_a/NA_canonical_law/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_a/NA_canonical_slow/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_a/R_alt_law/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_a/R_alt_slow/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_a/R_canonical_law/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_a/R_canonical_slow/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_a/interrupted/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_a/repeat/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_b/NA_alt_law/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_b/NA_alt_slow/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_b/NA_canonical_law/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_b/NA_canonical_slow/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_b/R_alt_law/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_b/R_alt_slow/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_b/R_canonical_law/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_b/R_canonical_slow/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_b/interrupted/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/mock_verified/contract_b/repeat/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/raw_contract/baseline/NA_bin8_rows32/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/raw_contract/baseline/NA_bin8_rows32/velocity.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/raw_verified/baseline/NA_bin8_rows32/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/raw_verified/baseline/NA_bin8_rows32/velocity.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/raw_verified/baseline/NA_bin8_rows64/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/raw_verified/baseline/NA_bin8_rows64/velocity.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/raw_verified/baseline/R_bin8_rows32/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/raw_verified/baseline/R_bin8_rows32/velocity.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/raw_verified/baseline/R_bin8_rows64/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/raw_verified/baseline/R_bin8_rows64/velocity.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/raw_verified/interrupted/NA_bin8_rows32/cube.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ46_ic1613_redo/raw_verified/interrupted/NA_bin8_rows32/velocity.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/aggregation_verified/contract_a/substituted/fields/bullet_canonical_n128_L4000/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/aggregation_verified/contract_b/substituted/fields/bullet_canonical_n128_L4000/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/evidence_verified/contract_a/field/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/evidence_verified/contract_b/field/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/evidence_verified/mutation_a/mutate/field/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/evidence_verified/mutation_b/mutate/field/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/sampling_verified/contract_a/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/sampling_verified/contract_b/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/sampling_verified/contract_c/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_footprint/pilot_a/run/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/contract_a/baseline/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/contract_a/interrupted/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/contract_b/baseline/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/contract_b/interrupted/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/contract_c/baseline/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/contract_c/interrupted/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/contract_d/baseline/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/contract_d/interrupted/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/contract_d/resume_fresh/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/contract_e/baseline/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/contract_e/interrupted/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/contract_e/resume_fresh/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/homotopy_a/baseline/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/homotopy_a/interrupted/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/homotopy_a/resume_fresh/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/homotopy_b/baseline/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/homotopy_b/interrupted/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/homotopy_b/resume_fresh/field.npy (named cube/velocity/AGC/HUD)
+  ARRAY astra_goal_2026_11_05/AZ48_fa1_completion/worker_verified/plummer_alt_homotopy/field.npy (named cube/velocity/AGC/HUD)
+  ARCHIVE campaign_fresh_gravity/CFG391_plane_membership/fetched/src_1911.05081.tgz :: 30 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg394/arXiv_2501.15380_src.tgz :: 96 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg441/src_1403.0626.tgz :: 16 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg441/src_1510.07206.tgz :: 32 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg441/src_2304.08552.tgz :: 41 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg441/src_2605.17253.tgz :: 40 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg441/src_2608.18385.tgz :: 30 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg442/oh15_arxiv_1502.01281.tar.gz :: 95 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg444/src_1811.11195.tgz :: UNREADABLE file could not be opened successfully:
+- method gz: ReadError('not a gzip file')
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg444/src_2201.04470.tgz :: 21 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg444/src_2401.07676.tgz :: 22 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg444/src_2401.14567.tgz :: UNREADABLE file could not be opened successfully:
+- method gz: ReadError('not a gzip file')
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg444/src_2502.12645.tgz :: 21 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg444/src_2502.18856.tgz :: 19 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg444/src_2509.13911.tgz :: 16 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg444/src_2605.13949.tgz :: 18 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg444/src_2609.00278.tgz :: 16 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg448/Serra2012_Atlas3D_Paper13.zip :: 286 members, 282 FITS -> Serra2012_Atlas3D_Paper13/all_mom0/IC0598_mom0.fits, Serra2012_Atlas3D_Paper13/all_mom0/IC3631_mom0.fits, Serra2012_Atlas3D_Paper13/all_mom0/NGC0661_mom0.fits, Serra2012_Atlas3D_Paper13/all_mom0/NGC0680_mom0.fits, Serra2012_Atlas3D_Paper13/all_mom0/NGC0770_mom0.fits, Serra2012_Atlas3D_Paper13/all_mom0/NGC0821_mom0.fits ...
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg449/anand21_arxiv_2104.02649.tar.gz :: 27 members, 0 FITS
+  ARCHIVE campaign_fresh_gravity/_external_data/cfg449/iorio17_arxiv_1611.03865.tar.gz :: 95 members, 0 FITS
+  ARCHIVE closure_2026_11_15/DR4REC1_gaia_dr4_predata_record/DR4REC1_gaia_dr4_predata_archive_2026.zip :: 1002 members, 0 FITS
+  ARCHIVE closure_2026_11_20/NED_deposit/ned_mutation_search_supplement_2026.zip :: 339 members, 0 FITS
+  ARCHIVE closure_2026_11_20/deposit/QSO1_second_law_supplement_2026.zip :: 401 members, 0 FITS
+  ARCHIVE closure_2026_11_20/deposit/v1.0/QSO1_second_law_supplement_2026.zip :: 336 members, 0 FITS
+  ARCHIVE closure_2026_11_20/deposit/v1.1/QSO1_second_law_supplement_2026.zip :: 346 members, 0 FITS
+  ARCHIVE closure_2026_11_21/deposit/ELM_halo_mechanism_elimination_supplement_2026.zip :: 315 members, 0 FITS
+  ARCHIVE closure_2026_11_21/deposit_v1_1/ELM_halo_mechanism_elimination_supplement_2026.zip :: 368 members, 0 FITS
+  ARCHIVE closure_2026_11_22/deposit_DLM/DLM_delivery_mechanism_supplement_2026.zip :: 126 members, 0 FITS
+  ARCHIVE closure_2026_11_22/deposit_v1_2/ELM_halo_mechanism_elimination_supplement_2026.zip :: 1123 members, 0 FITS
+  ARCHIVE closure_2026_11_23/deposit_v1_3/ELM_halo_mechanism_elimination_supplement_2026.zip :: 1485 members, 0 FITS
+  ARCHIVE closure_2026_11_24/deposit_nogo1_v1_1/NOGO1_counted_once_halo_no_go_supplement_2026.zip :: 130 members, 0 FITS
+  ARCHIVE closure_2026_11_25/SBP1_seal_paper/SBP1_v1_2_archive_2026.zip :: 61 members, 0 FITS
+  ARCHIVE closure_2026_11_28/deposit_nogo1_v1_2/NOGO1_counted_once_halo_no_go_supplement_2026.zip :: 273 members, 0 FITS
+  ARCHIVE closure_2026_12_02/CODEX_rule6_dynamics/wave_clock/even_frame/einstein/spectra/likelihood/plik_lite_2018_AL.zip :: 6 members, 0 FITS
+  ARCHIVE closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_archive_2026.zip :: 493 members, 0 FITS
+  ARRAY closure_2026_12_03/DR4CS1_shell_250_500pc/cs1_field_250pc_tables.npz (named cube/velocity/AGC/HUD)
+  ARRAY closure_2026_12_03/DR4CS1_shell_250_500pc/post_build/out/cs1_field_shell_tables.npz (named cube/velocity/AGC/HUD)
+  ARRAY closure_2026_12_03/DR4CS1_shell_250_500pc/post_build/out/cs1_field_shell_tables_for_h4.npz (named cube/velocity/AGC/HUD)
+  ARCHIVE closure_2026_12_05/GEX1_the_question_is_gamma_explainer/GEX1_archive_2026.zip :: 20 members, 0 FITS
+  ARCHIVE closure_2026_12_07/MWC1_milky_way_census_bracket/run/logs.tar.gz :: 1140 members, 0 FITS
+  ARCHIVE closure_2026_12_08/DLC1_devine_catalogue_like_for_like/data/zip/gaia_dr4_compendium_v1.0_data.zip :: 68 members, 0 FITS
+  ARCHIVE closure_2026_12_09/RHC1_resolved_hud_kinematics/raw/HIimages.tar.gz :: 12 members, 11 FITS -> DataCubes/A748738.cube.fits, DataCubes/A749251.cube.fits, DataCubes/A238764.cube.fits, DataCubes/A114905.cube.fits, DataCubes/A122966.cube.fits, DataCubes/A219533.cube.fits ...
+  ARCHIVE closure_2026_12_10/BHN1_black_hole_note_v2/BHN1v2_archive_2026.zip :: 307 members, 0 FITS
+  ARCHIVE closure_2026_12_10/FCN1_full_chain_note_DRAFT/FCN1_archive_2026.zip :: 420 members, 0 FITS
+  ARCHIVE closure_2026_12_10/FCN1_full_chain_note_v2/FCN1v2_archive_2026.zip :: 512 members, 0 FITS
+  ARCHIVE closure_2026_12_11/FCN2_full_chain_note_v2/FCN2_archive_2026.zip :: 574 members, 0 FITS
+  ARCHIVE closure_2026_12_11/SPN2_spine_note_v2/SPN2_archive_2026.zip :: 498 members, 0 FITS
+  ARCHIVE data_assembly/gs4_24110_lit/boogaard2020_src.tar.gz :: 30 members, 0 FITS
+  ARCHIVE deepseek_push/G070_data/simon2019_e-print.tar.gz :: 14 members, 0 FITS
+  ARCHIVE euclid_eclipse_screen_2026_11_13/inputs/ECLIPSE_D_dr1_redshifts_and_physical_properties.zip :: 5 members, 2 FITS -> eclipse_dr1_catalogue_key_v20261103.fits, eclipse_dr1_catalogue_v20261103.fits
+  ARCHIVE euclid_eclipse_screen_2026_11_13/inputs/ECLIPSE_lens_models.zip :: 6 members, 0 FITS
+  ARCHIVE euclid_eclipse_screen_2026_11_13/inputs/ECLIPSE_object_catalogue.zip :: 3 members, 0 FITS
+  ARRAY euclid_for_j0332_followup_2026_11_13/l015780_joint/interpolation_check_01/direct_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/field_check_01/run_03/best_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/field_check_01/run_03/best_field_refined.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/field_check_01/run_04/best_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/field_check_01/run_04/best_field_refined.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/newton_control/run_01/run_03/anchor_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/newton_control/run_01/run_03/best_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/newton_control/run_01/run_03/best_field_refined.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/newton_control/run_01/run_04/anchor_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/newton_control/run_01/run_04/best_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/newton_control/run_01/run_04/best_field_refined.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/positive_01/run_03/lnlambda_0/best_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/positive_01/run_03/lnlambda_2/best_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/positive_01/run_03/lnlambda_4/best_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/positive_01/run_04/lnlambda_0/best_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/positive_01/run_04/lnlambda_2/best_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/positive_01/run_04/lnlambda_4/best_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/run_01/run_03/best_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/run_01/run_03/best_field_refined.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/run_01/run_04/best_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/aqual_host/run_01/run_04/best_field_refined.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/joint_dynamics/a0_sensitivity_01/Newton_stars_only_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/joint_dynamics/a0_sensitivity_01/a0_fixed_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/joint_dynamics/a0_sensitivity_01/a0_half_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/joint_dynamics/a0_sensitivity_01/a0_twice_field.npz (named cube/velocity/AGC/HUD)
+  ARRAY euclid_for_j0332_followup_2026_11_13/l017819_quasar/joint_dynamics/a0_sensitivity_01/homology_double_mass_a0_field.npz (named cube/velocity/AGC/HUD)
+  ARCHIVE qwen_claude_field_theory/papers_2026/PAPER70_supplement_archive/500b55e31a/PAPER70_supplement_lean_and_record_2026.zip :: 869 members, 0 FITS
+  ARCHIVE qwen_claude_field_theory/papers_2026/PAPER72_supplement_lanes_2026.zip :: 7190 members, 0 FITS
+  ARCHIVE real_research/alpha_principle_2026/Y1_running_precision/y1_scratch/1205.6497.tgz :: 19 members, 0 FITS
+  ARCHIVE real_research/alpha_principle_2026/Y1_running_precision/y1_scratch/1307.3536.tgz :: 28 members, 0 FITS
+  ARCHIVE real_research/data/erass1cl_primary.fits.tgz :: 1 members, 1 FITS -> erass1cl_primary_v3.2.fits
+  ARRAY real_research/data/widebinaries/dr4_extract_bulk/cs1/cs1_field_250pc_stars.npz (named cube/velocity/AGC/HUD)
+  ARRAY real_research/data/widebinaries/dr4_extract_bulk/cs1/cs1_field_250pc_tables_allq.npz (named cube/velocity/AGC/HUD)
+  ARRAY real_research/data/widebinaries/dr4cs1_shell/ids/cs1_field_q3_sample.npy (named cube/velocity/AGC/HUD)
+  ARRAY real_research/data/widebinaries/dr4cs1_shell/ids/cs1_field_sample.npz (named cube/velocity/AGC/HUD)
+  ARCHIVE real_research/data/widebinaries/dvn1_devine_24903799/raw/gaia_dr4_compendium_v1.0_data.zip :: 68 members, 0 FITS
+  ARCHIVE reviews/ngc5023_cube_2026_10_20/independent/arxiv1012.0816v1.tar.gz :: 17 members, 0 FITS
+  ARCHIVE reviews/ngc5023_cube_2026_10_20/warp/arxiv1306.5312v1.tar.gz :: 25 members, 0 FITS
+  ARCHIVE reviews/ngc5023_cube_2026_10_20/warp/arxiv2002.11857v1.tar.gz :: 21 members, 0 FITS
+  ARCHIVE sol61_push/claude_handoff_2026_10_19/research_snapshot.tar.gz :: 411 members, 0 FITS
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/draco_L12_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/draco_L12_long_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/draco_escape_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/draco_escape_long_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/draco_marginal_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/fornax_L8_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/fornax_escape_preflight_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/fornax_marginal_preflight_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/leoi_L8_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/leoi_escape_preflight_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/leoi_marginal_preflight_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/pilot_L8_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/preflight_Draco_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/preflight_Fornax_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/preflight_LeoI_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/preflight_Sextans_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/restart_fast_check_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/restart_original_check_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/sextans_L24_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/sextans_L24_long_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/sextans_M6_control_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/sextans_escape_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/sextans_escape_long_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/sextans_late_dt02_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/sextans_marginal_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/sextans_monopole_dt005_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/sextans_monopole_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/sextans_nogas_L12_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_envelope_formation_2026_10_24/runs/sextans_nogas_refine_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_fine_late_collapse_2026_10_25/Draco_fine_late/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_fine_late_collapse_2026_10_25/Sextans_fine_late/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Draco_base/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Draco_base_v2/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Draco_base_v3/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Draco_base_v4/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Draco_fine_v2/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Draco_fine_v4/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Fornax_base_v2/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Fornax_base_v4/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Fornax_fine_v2/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Fornax_fine_v4/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/LeoI_base_v2/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/LeoI_base_v4/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/LeoI_fine_v2/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/LeoI_fine_v4/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Sextans_base_v2/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Sextans_base_v4/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Sextans_fine_v2/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/Sextans_fine_v4/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_formation_data_2026_10_25/preflight_001/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_late_convergence_2026_10_26/Draco_higher_IC/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_late_convergence_2026_10_26/Draco_later/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_late_convergence_2026_10_26/Sextans_higher_IC/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_late_convergence_2026_10_26/Sextans_later/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_late_convergence_2026_10_26/temporal_001/temporal_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_material_transport_2026_10_24/runs/draco_material_s2_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_material_transport_2026_10_24/runs/draco_material_s4_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_material_transport_2026_10_24/runs/fornax_fixed_initial_L12M8_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_material_transport_2026_10_24/runs/fornax_matched_L12M8_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_material_transport_2026_10_24/runs/fornax_matched_L8_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_material_transport_2026_10_24/runs/fornax_preflight_16384_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_material_transport_2026_10_24/runs/fornax_preflight_8192_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_material_transport_2026_10_24/runs/leoi_fixed_initial_L12M8_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_material_transport_2026_10_24/runs/leoi_matched_L12M8_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_material_transport_2026_10_24/runs/leoi_matched_L8_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_material_transport_2026_10_24/runs/leoi_preflight_4096_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_material_transport_2026_10_24/runs/sextans_material_s2_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_material_transport_2026_10_24/runs/sextans_material_s4_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_moving_cores_2026_10_24/runs/draco_momentum_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_moving_cores_2026_10_24/runs/draco_track_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_moving_cores_2026_10_24/runs/sextans_momentum_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_moving_cores_2026_10_24/runs/sextans_track_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/Draco_base/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/Draco_base_P9/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/Draco_base_continued/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/Draco_energetic_base/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/Draco_fine/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/Fornax_energetic_base/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/LeoI_energetic_base/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/Sextans_base/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/Sextans_base_continued/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/Sextans_energetic_base/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/Sextans_fine/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/Sextans_fine_continued/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/preflight_001/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_pre_stellar_settling_2026_10_25/preflight_002/field.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_prestellar_waves_2026_10_24/runs/draco_L2_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_prestellar_waves_2026_10_24/runs/draco_hybrid_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_prestellar_waves_2026_10_24/runs/fornax_L2_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_prestellar_waves_2026_10_24/runs/leoi_L2_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_prestellar_waves_2026_10_24/runs/sextans_L2_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_prestellar_waves_2026_10_24/runs/sextans_L4_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_prestellar_waves_2026_10_24/runs/sextans_boundary_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_prestellar_waves_2026_10_24/runs/sextans_hybrid_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_prestellar_waves_2026_10_24/runs/sextans_nogas_dt01_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_prestellar_waves_2026_10_24/runs/sextans_nogas_fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/cold_prestellar_waves_2026_10_24/runs/sextans_noseed_fields.npz (named cube/velocity/AGC/HUD)
+  ARCHIVE sol61_push/dwarf_core_convergence_2026_10_20/fmm_feasibility_2026_10_20/vendor/FMM3D-v2.1.0.tar.gz :: 341 members, 0 FITS
+  ARCHIVE sol61_push/dwarf_core_convergence_2026_10_20/scf_feasibility_2026_10_20/vendor/Agama-f302756b8af2b763db58e278e30478517dc8eea3.tar.gz :: 320 members, 0 FITS
+  ARCHIVE sol61_push/dwarf_core_convergence_2026_10_20/scf_feasibility_2026_10_20/vendor/gsl-2.8.tar.gz :: 2327 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/framework_certification_2026_10_12_v1.tar.gz :: 183 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/framework_certification_2026_10_12_v2.tar.gz :: 397 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/framework_certification_2026_10_13_v10.tar.gz :: 1091 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/framework_certification_2026_10_13_v11.tar.gz :: 1284 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/framework_certification_2026_10_13_v12.tar.gz :: 1384 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/framework_certification_2026_10_13_v13.tar.gz :: 1575 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/framework_certification_2026_10_13_v3.tar.gz :: 533 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/framework_certification_2026_10_13_v4.tar.gz :: 655 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/framework_certification_2026_10_13_v5.tar.gz :: 708 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/framework_certification_2026_10_13_v6.tar.gz :: 802 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/framework_certification_2026_10_13_v7.tar.gz :: 803 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/framework_certification_2026_10_13_v8.tar.gz :: 891 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/framework_certification_2026_10_13_v9.tar.gz :: 983 members, 0 FITS
+  ARCHIVE sol61_push/framework_certification_2026_10_12/artifacts/latest_work_2026_10_13_v1.tar.gz :: 161 members, 0 FITS
+  ARRAY sol61_push/framework_certification_2026_10_12/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_12_v1/certification/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_12_v1/certification/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_12_v2/certification/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_12_v2/certification/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v10/certification/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v10/certification/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v11/certification/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v11/certification/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v12/certification/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v12/certification/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v13/certification/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v13/certification/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v3/certification/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v3/certification/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v4/certification/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v4/certification/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v5/certification/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v5/certification/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v6/certification/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v6/certification/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v7/certification/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v7/certification/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v8/certification/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v8/certification/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v9/certification/finite_host/run_N32/fields.npz (named cube/velocity/AGC/HUD)
+  ARRAY sol61_push/framework_certification_2026_10_12/snapshots/framework_certification_2026_10_13_v9/certification/finite_host/run_N64/fields.npz (named cube/velocity/AGC/HUD)
+  (full-size reproductions of the same cubes inside an archive are not separate objects; each FITS
+   member is already counted once by the repo-wide inventory when it is unpacked on disk.)
+
+== 4. ASTRA CORPORA: TEXT SEARCH (files read, hits, snippets) ==
+  astra_63_push: files 89 (text read 86; binary/non-text 3; >16 MB 0)
+      AGC 114905=5 | HUD=4 | rotation curve=1 | inclination=2 | cube=9
+      astra_63_push/CLOSURE.md:29 [AGC 114905] | G10c | Resolve the eight FRIDA objects’ zero exact ID overlap with the 105 before reading velocities. Freeze a valid mapping or disjoint estimator. Apply HCR1
+      astra_63_push/AUDIT.md:32 [AGC 114905] | AGC 114905, J + 2σ | −0.420 | −0.459 |
+      astra_63_push/join/RESULT.md:7 [AGC 114905] [HIW1 lines 153–164](../../closure_2026_11_19/HIW1_udg_hi_width_red_team/hiw1.py) routes members of T2 to FRL and skips them before appending to HUD. This expla
+      astra_63_push/join/results.json:5 [AGC 114905] "AGC 114905",
+      astra_63_push/join/replay.py:2 [rotation curve] No new rotation curves are inputs. Run from any directory with Python and NumPy.
+      astra_63_push/join/CRITERIA.md:11 [AGC 114905] 1. Respect [the adopted count of eight](../../closure_2026_12_08/CARLS_DECISION_2026-12-09b_PRX1_ADOPTED.md) and the [D10c statistic](../../closure_2026_12_08/P
+  astra_goal_2026_11_03: files 231 (text read 230; binary/non-text 1; >16 MB 0)
+      inclination=3 | cube=4
+  astra_goal_2026_11_05: files 3359 (text read 2437; binary/non-text 922; >16 MB 0)
+      rotation curve=1 | inclination=82 | cube=694
+      astra_goal_2026_11_05/AZ46_ic1613_redo/DIAGNOSIS.md:57 [rotation curve] not reproduce16.9. Oh's principal rotation curves use bulk velocity
+  deepseek_push/astra_spawn_ideas: files 6722 (text read 6675; binary/non-text 46; >16 MB 1)
+      AGC 114905=330 | AGC114905=104 | rotation curve=87 | inclination=1287 | TRGB=33 | cube=432
+      deepseek_push/astra_spawn_ideas/AS390_beam_convolution_bias_in_ring_rar.md:10 [rotation curve] Establish whether extracting a rotation curve and then applying the gravity law commutes sufficiently with spatial beam mixing for a specified observation.
+      deepseek_push/astra_spawn_ideas/AS390_beam_convolution_bias_in_ring_rar.md:39 [rotation curve] Start from the declared Q/RAR forward observation operators equations and inspect the source premises for Beam convolution bias in ring RAR. Derive the stated m
+      deepseek_push/astra_spawn_ideas/AS359_compute_the_lensing_signal_of_one_smooth_region_edge.md:10 [rotation curve] The unscored edge layer may contribute measurable lensing even when interior rotation curves look acceptable.
+      deepseek_push/astra_spawn_ideas/AS359_compute_the_lensing_signal_of_one_smooth_region_edge.md:40 [rotation curve] Start from the declared filtered nu_mono common-observable bridge equations and inspect the source premises for Compute the lensing signal of one smooth region 
+      deepseek_push/astra_spawn_ideas/CAMPAIGN_LEDGER.json:13533 [rotation curve] "title": "Boundary-multipole sensitivity of inner rotation curves",
+      deepseek_push/astra_spawn_ideas/CAMPAIGN_LEDGER.json:29733 [rotation curve] "title": "Scale-response rank in dimensionless rotation curves",
+      deepseek_push/astra_spawn_ideas/AS543_scale_response_rank_in_dimensionless_rotation_curves.md:1 [rotation curve] # AS543 — Scale-response rank in dimensionless rotation curves
+      deepseek_push/astra_spawn_ideas/AS1476_epicyclic_stability_of_a_filtered_disk_solution.md:55 [rotation curve] - Negative control: A fitted rotation curve derivative without a controlled potential must not certify dynamical stability.
+      deepseek_push/astra_spawn_ideas/AS1632_proper_motion_rotation_without_spectroscopic_zero_point.md:40 [rotation curve] Derive a galaxy measurement from the framework physical force and ordinary tracer mechanics; mass conversion and instrument calibration remain independent input
+      deepseek_push/astra_spawn_ideas/AS1632_proper_motion_rotation_without_spectroscopic_zero_point.md:49 [rotation curve] 2. Derive a common physical-force likelihood from proper motions alone and determine which degeneracy with distance differs from a line-of-sight rotation curve.
+      deepseek_push/astra_spawn_ideas/AS1540_boundary_multipole_sensitivity_of_inner_rotation_curves.md:1 [rotation curve] # AS1540 — Boundary-multipole sensitivity of inner rotation curves
+      deepseek_push/astra_spawn_ideas/AS1540_boundary_multipole_sensitivity_of_inner_rotation_curves.md:50 [rotation curve] 3. Construct an independent limiting case or exact small-system calculation for boundary-multipole sensitivity of inner rotation curves. Compare it with the ful
+
+== 5. GAULT+2021 PAPER SOURCE AND FIGURE SET (found on disk, raw/ of HRC1) ==
+  source: closure_2026_12_07/HRC1_hud_resolved_curves/raw/2101.01753/VLAHUDs.tex  sha256 b62246ed990d7cfa  UNTRACKED (provenance only)
+  observation table rows (12): 114905, 122966, 198596, 219533, 229110, 238764, 248937, 248945, 334315, 748738, 749251, 749290
+      AGC 198596 row: 198596 &  147.0300 & 16.2606 &Apr 2018     & Aug 2017    & C & 4 & --   & -- & -- \\
+  inclination-table rows (11): 114905, 122966, 219533, 229110, 238764, 248937, 248945, 334315, 748738, 749251, 749290
+      114905 & 79 &	26$\pm$19 &	28$\pm$19 & 33$\pm$5 & 0.86$\pm$0.04 \\% & &\\
+      122966\tablenotemark{*} & 67 &	39$\pm$15 & 43$\pm$15 & 34$\pm$5 & 0.87$\pm$0.05\\%& &\\
+      219533 &  138 &	41$\pm$12 & 46$\pm$12 & 42$\pm$5 & 0.85$\pm$0.04\\%& &\\
+      229110\tablenotemark{*} &  142 & 54$\pm$15 & 62$\pm$15 & -- & 0.77$\pm$0.07\\%& &\\
+      238764 & 27 &	48$\pm$23 & 54$\pm$23 & -- & 0.76$\pm$0.08\\%& &\\
+      248937\tablenotemark{*} & 22 &	44$\pm$13 & 49$\pm$13 &-- & 0.83$\pm$0.06\\%& &\\
+      248945 & 268 &	41$\pm$20 & 46$\pm$20 & 66$\pm$5 &  0.78$\pm$0.07\\%& &\\
+      334315 &  165 &	41$\pm$8 & 46$\pm$8 & 52$\pm$5 & 0.91$\pm$0.03\\%& &\\
+      748738 & 30 &	41$\pm$14 & 45$\pm$14 &-- & 0.74$\pm$0.05\\%& &\\
+      749251 &  5 &	36$\pm$23 & 40$\pm$23 &-- & 0.72$\pm$0.08\\%& &\\
+      749290 &  118 &	44$\pm$17 & 49$\pm$17 & 39$\pm$5 &  0.79$\pm$0.06%& $\sim$289 &\\
+  HI-properties rows (11): 114905, 122966, 219533, 229110, 238764, 248937, 248945, 334315, 748738, 749251, 749290
+  paper text: "We note that we were unable to recover an image of AGC~198596, and thus exclude it from our analysis."
+  paper text: "One of the three C configuration observations of this source was corrupted and unusable, and the other two observations had extreme RFI, such that over 60\% of the data had to be flagged in both observations."
+  paper text: "We find that the estimated inclinations for our 11 sources tend to cluster around 40 degrees, ranging only from 26 to 54 degrees."
+  paper text: "Here we present resolved synthesis observations of 12 \hi-bearing ultra-diffuse galaxies (HUDs) from the Karl G."
+  NOTE: untracked paper text and figures are provenance, never a graded value (criteria section 4);
+        no tabulated speed at a measured radius exists in it, so A4 is not met by the paper alone.
+
+scan wrote qw10_scan.json; runtime 118.0 s; network: NONE
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

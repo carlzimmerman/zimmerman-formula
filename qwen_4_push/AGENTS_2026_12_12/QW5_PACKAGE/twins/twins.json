@@ -1,0 +1,149 @@
+{
+ "lane": "QW5_PACKAGE",
+ "twins": [
+  {
+   "id": "T1",
+   "kind": "twin",
+   "rule": "T1 (a baseline word differs from the record)",
+   "mutation": "word_changed",
+   "file": "twins/T1_word_changed.json",
+   "must": "FAIL",
+   "measured": "G11 word_can -> PASSES"
+  },
+  {
+   "id": "T2",
+   "kind": "twin",
+   "rule": "T2 (an item has no committed citation)",
+   "mutation": "uncited_item",
+   "file": "twins/T2_uncited_item.json",
+   "must": "FAIL",
+   "measured": "I5 cite emptied (a DERIVED-SLICE with no citation)"
+  },
+  {
+   "id": "T3",
+   "kind": "twin",
+   "rule": "T3 (a combination's tally is not the recount)",
+   "mutation": "tally_mismatch",
+   "file": "twins/T3_tally_mismatch.json",
+   "must": "FAIL",
+   "measured": "combination 000000111 passes + 1"
+  },
+  {
+   "id": "T4",
+   "kind": "twin",
+   "rule": "T4 (a row pools the two footings)",
+   "mutation": "pooled_footing",
+   "file": "twins/T4_pooled_footing.json",
+   "must": "FAIL",
+   "measured": "N01 pooled (the two footings collapsed to one number)"
+  },
+  {
+   "id": "T5",
+   "kind": "twin",
+   "rule": "T5 (an inadmissible combination is marked admissible)",
+   "mutation": "false_admissible",
+   "file": "twins/T5_false_admissible.json",
+   "must": "FAIL",
+   "measured": "combination 000001000 marked admissible (violations present)"
+  },
+  {
+   "id": "T6",
+   "kind": "twin",
+   "rule": "T6 (a stored rank differs from the recomputed rank)",
+   "mutation": "rank_mismatch",
+   "file": "twins/T6_rank_mismatch.json",
+   "must": "FAIL",
+   "measured": "combination 000000011 rank + 5"
+  },
+  {
+   "id": "T7",
+   "kind": "twin",
+   "rule": "T7 (the stored maximum is not the maximum)",
+   "mutation": "max_mismatch",
+   "file": "twins/T7_max_mismatch.json",
+   "must": "FAIL",
+   "measured": "claimed max + 1"
+  },
+  {
+   "id": "T8",
+   "kind": "twin",
+   "rule": "T2 (a live item names a ruled-out door)",
+   "mutation": "ruled_out_door",
+   "file": "twins/T8_ruled_out_door.json",
+   "must": "FAIL",
+   "measured": "I5 names a ruled-out door"
+  },
+  {
+   "id": "T9",
+   "kind": "twin",
+   "rule": "hygiene (an absolute path in a committed output)",
+   "mutation": "absolute_path",
+   "file": "twins/T9_absolute_path.json",
+   "must": "FAIL",
+   "measured": "an absolute path in row G0"
+  },
+  {
+   "id": "T10",
+   "kind": "twin",
+   "rule": "T7 (the impossible set contains a credited row / a false maximum)",
+   "mutation": "false_honest_sentence",
+   "file": "twins/T10_false_honest_sentence.json",
+   "must": "FAIL",
+   "measured": "honest sentence claims 17/17 with an empty residual"
+  },
+  {
+   "id": "C1",
+   "kind": "control",
+   "rule": "-",
+   "mutation": "identity_copy",
+   "file": "twins/controls/C1_identity_copy.json",
+   "must": "PASS",
+   "measured": "identity"
+  },
+  {
+   "id": "C2",
+   "kind": "control",
+   "rule": "-",
+   "mutation": "reverse_key_order",
+   "file": "twins/controls/C2_reverse_key_order.json",
+   "must": "PASS",
+   "measured": "key order reversed"
+  },
+  {
+   "id": "C3",
+   "kind": "control",
+   "rule": "-",
+   "mutation": "extra_top_level_note",
+   "file": "twins/controls/C3_extra_top_level_note.json",
+   "must": "PASS",
+   "measured": "extra top-level field"
+  },
+  {
+   "id": "C4",
+   "kind": "control",
+   "rule": "-",
+   "mutation": "extra_item_note",
+   "file": "twins/controls/C4_extra_item_note.json",
+   "must": "PASS",
+   "measured": "extra item field"
+  },
+  {
+   "id": "C5",
+   "kind": "control",
+   "rule": "-",
+   "mutation": "extra_combination_note",
+   "file": "twins/controls/C5_extra_combination_note.json",
+   "must": "PASS",
+   "measured": "extra combination field"
+  },
+  {
+   "id": "C6",
+   "kind": "control",
+   "rule": "-",
+   "mutation": "reeserialize_sorted_keys",
+   "file": "twins/controls/C6_reeserialize_sorted_keys.json",
+   "must": "PASS",
+   "measured": "sort_keys re-serialization"
+  }
+ ]
+}

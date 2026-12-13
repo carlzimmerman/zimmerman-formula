@@ -1,0 +1,320 @@
+{
+  "lane": "QW4_HEALTH_CONST",
+  "wave": "qwen_4_push 2026-12-11",
+  "question": "Claude B5: does DRV1.scalar_healthy say anything about the action constants (eps, alpha) = (0, 0)?",
+  "premise_placement": {
+    "eps": "0",
+    "alpha": "0",
+    "source": [
+      "real_research/khronon_momentum_2026/KM1_khronon_carries_phantom.py:11-12 (lambda - 1 = eps = c2, alpha = c14)",
+      "closure_2026_12_10/PNX1_pn_from_action/RESULT.md \"The action\" (no c1,c2,c3 aether kinetic term; no constant alpha_c a^2 term)",
+      "closure_2026_12_11/SPN2_spine_note_v2/CHANGES_FROM_V1.md row 61 (published v2, the S14b gap sentence)"
+    ],
+    "status": "CITED premise, not re-derived; converting it to Lean is OPEN"
+  },
+  "arithmetic": "exact rational (fractions.Fraction) with Lean/Mathlib total division x/0 = 0; sympy 1.13.1 for the symbolic identities",
+  "path_checks": [
+    {
+      "id": "K1",
+      "fact": "F1: instantiated scalar_healthy conclusion is FALSE at (eps,alpha)=(0,0)",
+      "threshold": "exactly A=B=cs2=0 under total division, hence 0 < A, 0 < B, 0 < cs2 all false",
+      "measured": {
+        "A(0,0)": "0",
+        "B(0,0)": "0",
+        "cs2(0,0)": "0",
+        "conjuncts": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "instantiated_conclusion": false
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:90-97",
+        "FROZEN_CRITERIA.md F1"
+      ],
+      "note": "the ratio conjunct B/A = cs2 is true (0/0 totalises to 0 = 0); the three positivity conjuncts are the false ones. The record implication stays vacuously true because its hypotheses fail (K2); what is refuted is the instantiated CONCLUSION."
+    },
+    {
+      "id": "K2",
+      "fact": "F2: the placed point lies in NEITHER the health region NOR the ghost band",
+      "threshold": "both hypothesis sets evaluate to False at (0,0)",
+      "measured": {
+        "0 < eps at 0": false,
+        "0 < alpha < 2 at 0": false,
+        "-2/3 < eps < 0 at 0": false,
+        "health_region_contains_point": false,
+        "ghost_band_contains_point": false
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:90-93, :113-114",
+        "FROZEN_CRITERIA.md F2"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K3",
+      "fact": "F3: reduced_scalar identity COLLAPSES at the action constants (4 vs 0)",
+      "threshold": "LHS - RHS != 0 at the witness, under total division",
+      "measured": {
+        "witness (eps,k,omega,r)": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "M22": "4",
+        "M00": "0",
+        "M02": "-4",
+        "M11": "0",
+        "M12": "0",
+        "Schur-complement LHS": "4",
+        "reduced RHS": "0",
+        "difference": "4"
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:82-87",
+        "FROZEN_CRITERIA.md F3"
+      ],
+      "note": "reduced_scalar assumes k != 0, eps != 0, r != 0; at eps = 0 all three of M00, M11 and the RHS denominators vanish, and the totalised reading gives 4 != 0."
+    },
+    {
+      "id": "K4",
+      "fact": "F4a: det(km1M eps k omega r) = -16 eps k^4 Delta, identically; det(0,.) = 0",
+      "threshold": "symbolic difference exactly 0; det at eps=0 identically 0",
+      "measured": {
+        "det(km1M) expanded": "-16*eps**2*k**6*r - 48*eps**2*k**4*omega**2*r + 32*eps*k**6 - 32*eps*k**4*omega**2*r",
+        "claimed factorization": "-16*eps**2*k**6*r - 48*eps**2*k**4*omega**2*r + 32*eps*k**6 - 32*eps*k**4*omega**2*r",
+        "difference simplifies to": "0",
+        "second factor equals dispersion_is_det Delta": true,
+        "det at eps = 0": "0"
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:24-33, :100-110",
+        "FROZEN_CRITERIA.md F4a"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K5",
+      "fact": "F4b: kerVec(omega,k) = (-omega,k,0) is annihilated by every row of km1M at eps=0",
+      "threshold": "all three row products identically 0 and 0 at every rational witness",
+      "measured": {
+        "kerVec": "(-omega, k, 0)",
+        "symbolic row products": [
+          "0",
+          "0",
+          "0"
+        ],
+        "rational spot checks (k,omega,r)": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:24-33",
+        "FROZEN_CRITERIA.md F4b"
+      ],
+      "note": "the zero mode is nontrivial whenever (omega,k) != (0,0); the dispersion setting already excludes k = 0. This is the Lean counterpart of KM1 C2: at alpha = 0 there is no solution."
+    },
+    {
+      "id": "K6",
+      "fact": "F5: c_s^2 is path-dependent at the origin (1 along alpha=eps, 0 along alpha=1)",
+      "threshold": "exact 19/23 vs 1/23 at eps=1/10; exact identities and strict monotone approach on eps = 10^-1..10^-6; the two paths differ at every tabulated eps",
+      "measured": {
+        "table": [
+          {
+            "eps": "1/10",
+            "cs2(alpha=eps)": "19/23",
+            "cs2(alpha=1)": "1/23",
+            "diag - 1": "-4/23",
+            "fixed - 0": "1/23",
+            "gap": "18/23"
+          },
+          {
+            "eps": "1/100",
+            "cs2(alpha=eps)": "199/203",
+            "cs2(alpha=1)": "1/203",
+            "diag - 1": "-4/203",
+            "fixed - 0": "1/203",
+            "gap": "198/203"
+          },
+          {
+            "eps": "1/1000",
+            "cs2(alpha=eps)": "1999/2003",
+            "cs2(alpha=1)": "1/2003",
+            "diag - 1": "-4/2003",
+            "fixed - 0": "1/2003",
+            "gap": "1998/2003"
+          },
+          {
+            "eps": "1/10000",
+            "cs2(alpha=eps)": "19999/20003",
+            "cs2(alpha=1)": "1/20003",
+            "diag - 1": "-4/20003",
+            "fixed - 0": "1/20003",
+            "gap": "19998/20003"
+          },
+          {
+            "eps": "1/100000",
+            "cs2(alpha=eps)": "199999/200003",
+            "cs2(alpha=1)": "1/200003",
+            "diag - 1": "-4/200003",
+            "fixed - 0": "1/200003",
+            "gap": "199998/200003"
+          },
+          {
+            "eps": "1/1000000",
+            "cs2(alpha=eps)": "1999999/2000003",
+            "cs2(alpha=1)": "1/2000003",
+            "diag - 1": "-4/2000003",
+            "fixed - 0": "1/2000003",
+            "gap": "1999998/2000003"
+          }
+        ],
+        "instance eps=1/10 diagonal": "19/23",
+        "instance eps=1/10 alpha=1": "1/23",
+        "exact identity diag - 1 = -5 eps/(2+3 eps)": true,
+        "exact identity fixed = eps/(2+3 eps)": true
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:90-97",
+        "FROZEN_CRITERIA.md F5"
+      ],
+      "note": "the identity and the two instance values are Lean-certified (C-H); the LIMIT readings 1 and 0 are table-reads here, as frozen."
+    },
+    {
+      "id": "K7",
+      "fact": "F6: non-vacuity - the predicate is TRUE at the family member (eps,alpha)=(1,1)",
+      "threshold": "exactly 20, 4, 1/5 and all positive; ratio identity holds",
+      "measured": {
+        "A(1,1)": "20",
+        "B(1,1)": "4",
+        "cs2(1,1)": "1/5"
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:90-97",
+        "FROZEN_CRITERIA.md F6"
+      ],
+      "note": ""
+    },
+    {
+      "id": "K8",
+      "fact": "corroboration: the Schur complement equals A omega^2 - B k^2 for generic eps",
+      "threshold": "symbolic difference simplifies to 0 (generic, i.e. away from eps=0, r=0, k=0)",
+      "measured": {
+        "difference (sympy, generic eps)": "0",
+        "difference numerator factor": "0"
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:82-87"
+      ],
+      "note": "this is the identity reduced_scalar proves under k != 0, eps != 0, r != 0; K3 exhibits its collapse exactly where those hypotheses fail."
+    },
+    {
+      "id": "K9",
+      "fact": "corroboration: dispersion_is_det also degenerates at eps = 0",
+      "threshold": "identity holds off eps=0; at eps=0 the totalised A omega^2 - B k^2 is 0 while Delta need not vanish (witness 1,0,1: Delta = -2), so the iff fails there",
+      "measured": {
+        "A omega^2 - B k^2 - 4/(r eps) Delta": "0",
+        "at eps=0 (totalised): A omega^2 - B k^2": "0",
+        "at eps=0: Delta at (k,omega,r)=(1,0,1)": "-2",
+        "iff-value at eps=0:": [
+          "(A om^2 - B k^2 = 0)",
+          "True",
+          "(Delta = 0)",
+          "False"
+        ]
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:100-110"
+      ],
+      "note": "arithmetic remark, not a Lean statement in this lane."
+    },
+    {
+      "id": "K10",
+      "fact": "anchor: the script matrix is the Lean file matrix (all 9 entries)",
+      "threshold": "9 entries, identical at 3 exact rational points each",
+      "measured": {
+        "entries found in Scalar.lean": 9,
+        "entries": [
+          "(0,0) 2 * r * eps * k ^ 2 -> 2*eps*k**2*r",
+          "(0,1) 0 -> 0",
+          "(0,2) -4 * k ^ 2 -> -4*k**2",
+          "(1,0) 0 -> 0",
+          "(1,1) -2 * eps * k ^ 2 -> -2*eps*k**2",
+          "(1,2) om * k * (-4 - 6 * eps) -> k*omega*(-6*eps - 4)",
+          "(2,0) -4 * k ^ 2 -> -4*k**2",
+          "(2,1) om * k * (-4 - 6 * eps) -> k*omega*(-6*eps - 4)",
+          "(2,2) 4 * k ^ 2 + 6 * om ^ 2 - 18 * (1 + eps) * om ^ 2 -> 4*k**2 - omega**2*(18*eps + 18) + 6*omega**2"
+        ],
+        "mismatches at 3 rational points": {}
+      },
+      "pass": true,
+      "sources": [
+        "DRV1/Scalar.lean:24-33"
+      ],
+      "note": "transcription anchor: a typo in either matrix would break this check."
+    }
+  ],
+  "path_summary": {
+    "n_pass": 10,
+    "n_total": 10
+  },
+  "verdict": {
+    "lean_word_at_placed_point": "STATEMENT FALSE (instantiated conclusion, total division)",
+    "mathematical_reading_at_placed_point": "NOT EVALUATED (0/0; expressions undefined)",
+    "obstruction": "the constraint elimination divides by eps and by alpha = r eps; both vanish at the action constants; det km1M = -16 eps k^4 Delta has the explicit kernel (-omega, k, 0) for every (k,omega,r); no continuous extension of c_s^2 (1 vs 0 along two paths); the KM1 system is singular there and KM1 C2 reports no solution at alpha = 0",
+    "does_the_spine_health_row_speak_about_form_B": "NO - it grades KM1 khronometric-family members with eps > 0 and 0 < alpha < 2, a set that excludes the action constants"
+  },
+  "note": "qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.",
+  "build_checks": {
+    "T1_record_modules_exit0": {
+      "n": 14,
+      "pass": true
+    },
+    "T2_lane_modules_exit0_zero_sorry": {
+      "modules": [
+        "QW4HC_HealthConst"
+      ],
+      "pass": true
+    },
+    "T3_axioms_nonstandard": "AUDIT QW4HC: theorems 16, non-standard 0",
+    "T4_source_scan_code_lines": 0,
+    "T5_twins_fail": "3/3",
+    "T5_controls_compile": "3/3",
+    "T6_anchors_unchanged": true,
+    "T7_peak_child_rss_mb": 3242.5,
+    "wall_seconds": 118.1,
+    "T8_path_checks": "10/10",
+    "T9_absolute_repo_path_hits": 0,
+    "T9_no_absolute_repo_paths": true,
+    "T10_build_ok": true,
+    "toolchain": "Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+    "mathlib_revision": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+    "lean_path": "<out>:Mathlib and dependencies; record lake build folder off the path"
+  }
+}

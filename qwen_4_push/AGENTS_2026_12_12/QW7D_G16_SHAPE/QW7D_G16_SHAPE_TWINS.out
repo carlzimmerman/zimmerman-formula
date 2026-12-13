@@ -1,0 +1,28 @@
+============================================================================================================
+T1 · drop-the-gradient-term (rho_c = (nu-1) rho_b)
+============================================================================================================
+  twin  max |dev| = 0.6967  (per radius: +0.190 +0.068 -0.196 -0.462 -0.697)
+  ctrl  max |dev| = 0.0014  (line 0.02)
+  -> twin DETECTED ; control PASS
+
+============================================================================================================
+T2 · swap-footings (canonical pipeline, alt a0, labelled canonical)
+============================================================================================================
+  twin  a0 tag = 1.1312035414413022e-10 labelled 'canonical' (canonical tag 9.360324825027975e-11): relative mismatch 2.085e-01
+  twin  q_rho = 0.07418 vs the canonical run 0.07624 (footing-dependent by 2.065e-03)
+  ctrl  a0 tag = 9.360324825027975e-11 matches canonical ; q_rho = 0.07624
+  -> twin DETECTED ; control PASS
+
+============================================================================================================
+T3 · flatten-to-spherical (rho_c -> its spherical average)
+============================================================================================================
+  twin  source quadrupole at R_sun = +0.00332 (base +0.85832): |diff| = 0.85500
+  twin  q_rho after flattening = 0.99339 (the frozen q_rho gate would PASS)
+  ctrl  base quadrupole = +0.85832
+  -> twin DETECTED ; control PASS
+
+============================================================================================================
+TWINS VERDICT
+============================================================================================================
+  twins DETECTED 3/3 ; controls PASS 3/3 -> OK
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

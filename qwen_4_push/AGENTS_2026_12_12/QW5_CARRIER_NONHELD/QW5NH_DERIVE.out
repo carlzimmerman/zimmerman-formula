@@ -1,0 +1,60 @@
+====================================================================================================
+QW5_CARRIER_NONHELD  A0 symbolic derivation (sympy 1.13.1)
+====================================================================================================
+
+-- (b) the radial equation from EL_rho and the lock
+    rho = M C_r/(4 pi r^2)  =>  rho_r - (M/(4 pi r^2))(C_rr - 2C_r/r) : 0
+    (4 pi r^2/M) * (M/(4 pi r^2)) * [-(mu^2/K) a0 p/(1-p)]  =  4*pi*a0*mu**2*p*r**2/(K*M*(p - 1))
+    the right-hand side C_rr - 2C_r/r with r = u r_M, a0 = G M_b/r_M^2, K = 4 pi G, M = M_b : mu**2*p*u**2/(p - 1)
+    it equals -mu^2 u^2 p/(1-p) and u^2 p = Q - C; so C_rr - 2C_r/r = -mu^2 (Q-C)/(1-p):
+    literal zero (bracket + mu^2 u^2 p/(1-p)) : 0
+    C_uu - 2C_u/u = r_M^2 (C_rr - 2C_r/r) = -eta^2 (Q-C)/(1-p), eta = mu r_M:
+    literal zero ((r_M^2)(bracket) + eta^2 u^2 p/(1-p) with eta = mu r_M) : 0
+    literal zero (u^2 p - (Q-C)) : 0
+    => (N4)  C_uu - 2 C_u/u = -eta^2 (Q-C)/(1-|p|)
+
+-- (c) the F[C,Q] Euler equation is (N4)
+    L = C_u^2/(2 eta^2 u^2) + u^2 W((Q-C)/u^2) ;  dL/dC = -Subs(Derivative(W(_xi_1), _xi_1), _xi_1, (Q - C(u))/u**2)  ;  dL/dC_u = Derivative(C(u), u)/(eta**2*u**2)
+    Euler: d/du dL/dC_u = dL/dC  <=>  (C_u/(eta^2 u^2))_u = -W'(p), W'(p) = p/(1-p)
+    with C_u = eta^2 u^2 * v, (C_u/(eta^2 u^2))_u = v_u; multiplying by eta^2 u^2:
+        (C_uu - 2C_u/u) = -eta^2 u^2 p/(1-p) = -eta^2 (Q-C)/(1-p)       [ = (N4) ]
+    literal zero (C_u/u^2)_u - (C_uu - 2C_u/u)/u^2 : 0
+    literal zero [(d/du dL/dC_u) + W'(p)] - [ (1/(eta^2 u^2))(C_uu - 2C_u/u) + W'(p) ] :
+       0
+    and the stationarity equation, multiplied by eta^2 u^2 (1-|p|), is exactly (N4):
+      literal zero [ (C_uu-2C_u/u) + eta^2 u^2 p/(1-p) ](1-p) - [ (C_uu-2C_u/u)(1-p) + eta^2 u^2 p ] : 0
+      literal zero eta^2 u^2 p/(1-p) - eta^2 (Q-C)/(1-p) with p = (Q-C)/u^2 : 0
+
+-- (d) the forward law
+    T = 1 + Q and Q = C + u^2 p, p = (Q-C)/u^2 ; literal zero : 0
+
+-- (e) the held equivalence a_c = 0 <=> p/(1-|p|) = T/u^2 (p > 0 on the branch)
+    a_c/a0 = p/(1-p) - T/u^2 ; solved for p at a_c = 0 : (Q + 1)/(Q + u**2 + 1)
+    the held carrier C = T^2/(T+u^2)-1 = Q - p_held u^2 ; literal zero (Q - p_held u^2 - C_held) : 0
+    p_held - (Q - C_held)/u^2 : 0
+    under the lock (Q-C)/(1-p) = T:  literal zero : 0
+    so (N4) at a_c = 0 is exactly C_uu - 2C_u/u = -eta^2 T, the held (E5).
+
+-- (f) the origin series: Q = q2 u^2 + q3 u^3 + q4 u^4, C = c2 u^2 + c3 u^3 + c4 u^4
+    order u^0 : -2*c2    => c2 = 0 (q2 != 1); c2 < 0 would give |p| > 1 at the origin
+    order u^1 : 0    => c3 = q3
+    order u^2 : (4*c4*q2 - 4*c4 - eta**2*q2)/(q2 - 1)
+    c4 = eta**2*q2/(4*(q2 - 1))
+    literal check (0<q2<1): c4 = -eta^2 q2/(4(1-q2)); q2 = 3/5 gives -3*eta**2/8
+    => c4 < 0 for every 0 < q2 < 1 and every eta > 0
+    q2 = 1 (the record cusp): 1 - p = -(q4-c4) u^2 + O(u^3) and
+      (Q-C)/(1-p) with q2=1, C=c4 u^4 : -c4*u**2 + q4*u**2 + 1  -> 1 - (q4-c4) u^2 + ...
+      limit u->0+ of (Q-C)/(1-p) : 1/(c4 - q4)   (finite, nonzero)
+      the order u^0 balance of the equation reads 0 = eta^2/(q4-c4): no finite solution =>
+      NO C^2 regular solution for q2 = 1, for every eta > 0 and every q4.
+
+-- (g) the density turn: rho = C_u/(4 pi u^2)
+    rho(u) = (c2/2 + 3*c3*u/4 + c4*u**2)/(pi*u)   ; at c2 = 0 : (3*c3/4 + c4*u)/pi
+    so rho = c4 u/pi + O(u^2) < 0 near the origin whenever c4 < 0
+
+====================================================================================================
+A0 :: every identity above is a literal zero (sympy simplify); the origin lemma:
+  (i) 0 < q2 < 1  => c4 = -eta^2 q2/(4(1-q2)) < 0 => rho < 0 near the origin;
+  (ii) q2 = 1 (the record) => no C^2 regular solution at all;
+  (iii) q2 > 1 => |p| = q2 - c2 > 1 at the origin (excluded); q2 <= 0 is the only positive-cusp case.
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

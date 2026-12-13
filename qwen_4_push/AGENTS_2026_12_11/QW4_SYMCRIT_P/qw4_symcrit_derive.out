@@ -1,0 +1,62 @@
+# QW4_SYMCRIT_P derivation run (record). Carl's decision (2026-12-11). Information only; adopts nothing;
+# changes no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+[D0] static chart ds^2 = -N^2 dt^2 + B^2 dr^2 + R^2 dOmega^2; tau = t; P = (0,p,0,0), p > 0; gam = 0.
+     n^a P_a on the static chart = 0 (multiplier term drops from the static density: proved, not assumed)
+     sqrt(-g) = N B R^2 sin(theta); P.A = p N'/(N B^2); |P| = p/B
+[D1] twelve partials of the per-sin density lr3 = lg3 + lm3 with respect to
+     (n, n1, n2, b, b1, b2, rr, rr1, rr2, pp, pp1); op counts: {'pN0': 43, 'pN1': 14, 'pN2': 5, 'pB0': 85, 'pB1': 12, 'pB2': 0, 'pR0': 56, 'pR1': 13, 'pR2': 4, 'pP0': 8, 'pP1': 0}
+     d lr3 / d pp1 = 0 (radial profile algebraic at gam = 0)
+     partials with W': pB0 contains w1 = W'(Kp/B): True
+     d lr3/dn2 = -rr**2/(2*K*b) ; d lr3/db2 = 0 ; d lr3/drr2 = -n*rr/(K*b)
+[D2] EL expressions (all boundary terms kept; flux F_f = (pF1 - d/dr pF2) df + pF2 df'):
+     op counts {'EN': 58, 'EB': 57, 'ER': 49, 'Ep': 7, 'FFN0': 3, 'FFB0': 9, 'FFR0': 0}
+[K1-N] boundary-term (flux) identity, exact zero: True
+[K1-B] boundary-term (flux) identity, exact zero: True
+[K1-R] boundary-term (flux) identity, exact zero: True
+[K1-p] boundary-term (flux) identity, exact zero: True
+[K2-N] E_N = (jacobian) x (record 4-D metric EL component), exact zero: True
+[K2-B] E_B = (jacobian) x (record 4-D metric EL component), exact zero: True
+[K2-R] E_R = (jacobian) x (record 4-D metric EL component), exact zero: True
+     off-diagonal record metric EL components (value slot) at the static jet: {'01': '0', '02': '0', '03': '0', '12': '0', '13': '0', '23': '0'}
+[K3] isotropic chain rule EB_iso = EB + (R/B) ER with R = B r, exact zero: True
+[K4] EB + (2 sqrt-g/B^3) ELg11 (the B equation IS the rr component: E_B = (-2 sqrt-g/B^3) E_11), exact zero: True
+[K5] EB_iso + (2 sqrt-g/B^3)(ELg11 + (B^2/R^2) ELg22) at R = B r, exact zero: True
+[K6] naive two-slot claim EB_iso = -(2 sqrt-g/B^3) ELg11: residual = -r*(2*K*b**4*n**2*r*wv - 2*K*b**2*n*n1*pp*r + Lambda*b**4*n**2*r - b**4*mu**2*n**2*r + 2*b**4*mu**2*n*r - b**4*mu**2*r + b**2*n*n1 + b**2*n*n2*r + b*b1*n**2 + b*b2*n**2*r - b1**2*n**2*r)/(K*b**2*n)
+     residual + (2 sqrt-g/(B r^2))(ELg22 + ELg33/sin^2) = 0
+[K7] clock EL at the static jet: Etau = sin(theta) * d/dr(lambda N^2 R^2 p / B) = lam*(B(r)*N(r)*R(r)*Derivative(p(r), r) + 2*B(r)*N(r)*p(r)*Derivative(R(r), r) + 2*B(r)*R(r)*p(r)*Derivative(N(r), r) - N(r)*R(r)*p(r)*Derivative(B(r), r))*N(r)*R(r)/B(r)**2 * sin(theta)
+     dL/dT1 at the static jet = (mu^2 (1-N) B R^2 sin/(K N), -lambda N^2 R^2 p sin/B, 0, 0)
+     dL/dT2 at the static jet: (0,1) entry = -N R^2 p sin/B, all others 0; hence at lambda = 0 Etau = 0 identically
+[K8] Ep with W = Wlaw (W' = a0 p/(K(a0 - K p/B))): Ep = -rr**2*(K*n1*pp + a0*b**2*n*pp - a0*b*n1)/(b*(-K*pp + a0*b))
+     Ep = 0 iff N'/(N B) = a0 K p/(a0 - K p/B), i.e. p = pstar a0 K N N' B (SRA1 P_eq_iff), exact
+[K9-N] E_N - (QX17 printed E4 projection)_N = 0
+[K9-B] E_B - (QX17 printed E4 projection)_B = 0
+[K9-R] E_R - (QX17 printed E4 projection)_R = 0
+     (K9 rows are the lane's comparison with the record's printed covariant E4; non-zero rows are reported as
+      the exact difference of that printed form from the EL of the record's own Lean density, with the configuration)
+[W0] isotropic-gauge numbers at the same witness configuration (R = B r):
+     EB_iso (direct EL of the substituted density) = -7.620650407898109364144695
+     EB + (R/B) ER at R = B r (the chain rule)     = -7.620650407898109364144695
+     -(2/B^3) ELg11  (the rr component)            = -2.121947865044595983101416
+     -(2/(B^3 r^2))(ELg22 + ELg33/sin^2) (angular) = -5.498702542853513381043278
+     the naive two-slot claim's error (naive - true) = -5.498702542853513381043278
+     ELg22 = 7.660539085989156544052174 ; ELg33/sin^2 = 7.660539085989156544052174 (equal: spherical symmetry)
+[W1] witness: N = 2 - 1/(r+1), B = 1 + 1/(r+1), R = r B, p = (r+1)/10 at r = 7/5, K = 1/2, Lambda = 1/10,
+     mu = 3/2, W(Kp/B) = 2/3, W' = 7/5 (witness values of the abstract W and W', not a law):
+     EN = 2.563378763915795106387686910200624827750 ; EB = -2.121947865044595983101416234421758612859 ; ER = -3.927644673466795272173770322255722607814 ; Ep = -3.877692129629629629629629629629629629630
+[W2] constant-configuration rows (N,B,R,p constant; the EL degenerates to algebraic values):
+     trial 0 r=1/2 EN=1.686963265306122448979591836734693877551 EB=0.7088595238095238095238095238095238095238 ER=-2.154742857142857142857142857142857142857 Ep=-1.185800000000000000000000000000000000000
+     trial 0 r=1 EN=1.686963265306122448979591836734693877551 EB=0.7088595238095238095238095238095238095238 ER=-2.154742857142857142857142857142857142857 Ep=-1.185800000000000000000000000000000000000
+     trial 0 r=3/2 EN=1.686963265306122448979591836734693877551 EB=0.7088595238095238095238095238095238095238 ER=-2.154742857142857142857142857142857142857 Ep=-1.185800000000000000000000000000000000000
+     trial 1 r=1/2 EN=1.817012228796844181459566074950690335306 EB=-0.09335897435897435897435897435897435897436 ER=-3.296317948717948717948717948717948717949 Ep=-1.783600000000000000000000000000000000000
+     trial 1 r=1 EN=1.817012228796844181459566074950690335306 EB=-0.09335897435897435897435897435897435897436 ER=-3.296317948717948717948717948717948717949 Ep=-1.783600000000000000000000000000000000000
+     trial 1 r=3/2 EN=1.817012228796844181459566074950690335306 EB=-0.09335897435897435897435897435897435897436 ER=-3.296317948717948717948717948717948717949 Ep=-1.783600000000000000000000000000000000000
+     trial 2 r=1/2 EN=1.150625000000000000000000000000000000000 EB=-0.4312500000000000000000000000000000000000 ER=-3.549000000000000000000000000000000000000 Ep=-1.890000000000000000000000000000000000000
+     trial 2 r=1 EN=1.150625000000000000000000000000000000000 EB=-0.4312500000000000000000000000000000000000 ER=-3.549000000000000000000000000000000000000 Ep=-1.890000000000000000000000000000000000000
+     trial 2 r=3/2 EN=1.150625000000000000000000000000000000000 EB=-0.4312500000000000000000000000000000000000 ER=-3.549000000000000000000000000000000000000 Ep=-1.890000000000000000000000000000000000000
+
+[R1] every K1-K5 row is an exact symbolic zero; K9 rows are the comparison finding; the Lean closed forms are
+     dumped to _scratch/lean_defs.txt and transcribed into the lane's Lean files.
+# end of run
+wrote QW4_SYMCRIT_P_results.json, qw4_symcrit_derive.out, _scratch/lean_defs.txt
+wrote QW4_SYMCRIT_P_results.json, qw4_symcrit_derive.out, _scratch/lean_defs.txt

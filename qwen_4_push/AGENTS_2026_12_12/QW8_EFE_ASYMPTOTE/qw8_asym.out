@@ -1,0 +1,133 @@
+QW8_EFE_ASYMPTOTE -- the deep wide-binary composite gamma_v with a DERIVED angular weight.
+kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+g_ext = 1.9 a0_can = 1.7784617168e-10 m/s^2  (wide_binary_pipeline.py GEXT_PHYS)
+  [canonical] a0 9.360324825028e-11 m/s^2 -> x_e = g_ext/a0 = 1.900000000
+  [alt] a0 1.131203541441e-10 m/s^2 -> x_e = g_ext/a0 = 1.572185422
+
+== PART A  the geometry: why the weight is a mean of cos^2(psi) and equals 1/3
+  [ok] K1 axisymmetric tensor projection: e_psi^T (c I + d ee) e_psi = c + d cos^2 psi   residual 0
+  [ok] K2 isotropic weight: (1/2) INT_{-1}^{1} mu^2 dmu = 1/3   residual 0
+  [ok] K2b GL-3 rule (nodes 39.2315 deg, 90 deg; weights 5/9, 4/9) = 1/3 exactly   residual 0
+  [ok] K3 both shapes pass through the record's two entries (psi=0 -> nu_e; psi=90 -> nu_e/sqrt(1+L0))   residuals 0 0 0 0
+  [ok] W3 closed form: INT_0^1 dmu/sqrt(1-k mu^2) = asin(sqrt(k))/sqrt(k)   residual 0
+  [info] the quadratic form is the unique axisymmetric symmetric-tensor interpolation through the
+         two entries; the dielectric shape is the exact Green's-function shape of the record's own
+         linearized operator mu_e[nabla^2 + L0 (e.grad)^2], rescaled to the same two entries.
+
+== PART B  the record's tensor entries (Q-A: exact static field; Q-R: pipeline kernel)
+  -- K-AQUAL: mu = x/(1+x), nu = 0.5+sqrt(0.25+1/y)  [the entries QW7D V3 validates]
+     [canonical] K-AQUAL (mu = x/(1+x)) x_e 1.900000000
+            nu_e 1.526315789  L0 0.344827586 (numeric dln mu/dln x 0.344827586)  B_par 1.526315789  B_perp 1.316167287
+            W1 sqrt((par+2perp)/3) = 1.177377080   band (1.1614, 1.1814)  IN BAND   (margins: floor +0.015977, top +0.004023; positive = inside)
+     [alt] K-AQUAL (mu = x/(1+x)) x_e 1.572185422
+            nu_e 1.636057291  L0 0.388774461 (numeric dln mu/dln x 0.388774461)  B_par 1.636057291  B_perp 1.388297837
+            W1 sqrt((par+2perp)/3) = 1.212800198   band (1.1917, 1.2267)  IN BAND   (margins: floor +0.021100, top +0.013900; positive = inside)
+  -- K-ROUTEA: nu = 1/(1-e^-sqrt(y))  [the kernel the Amendment-10 band was built in]
+     [canonical] K-ROUTEA (nu = 1/(1-e^-sqrt(y))) x_e 1.900000000 y_extN 1.289692546
+            nu_e 1.473219339  L0 0.367437028  B_par 1.473219339  B_perp 1.259835214
+            W1 sqrt((par+2perp)/3) = 1.153673808   band (1.1614, 1.1814)  OUT   (margins: floor -0.007726, top +0.027726; positive = inside)
+     [alt] K-ROUTEA (nu = 1/(1-e^-sqrt(y))) x_e 1.572185422 y_extN 0.991277124
+            nu_e 1.586020079  L0 0.411889540  B_par 1.586020079  B_perp 1.334775789
+            W1 sqrt((par+2perp)/3) = 1.191018004   band (1.1917, 1.2267)  OUT   (margins: floor -0.000682, top +0.035682; positive = inside)
+
+== PART C  the QW7D printed number, its stated recipe, and the S13c weight
+     [canonical] printed gamma_v 1.174696  => R_avg 0.379910692 ; the recipe's own output 0.386219824 (gamma 1.177378369)
+            |printed - recipe| in gamma = 2.682369e-03 ; |printed - W1| = 2.681080e-03 ; S13c's closest = 2.682e-03
+            the printed number implies, in the printed recipe's parametrization, w = 0.545986
+            and in this lane's W1 parametrization w = 0.303326 ; the derived weights are
+            w = 1/3 = 0.333333 (W1) and w_eff = 0.304264 (W3 dielectric) -- the printed number is
+            0.000939 from the dielectric reading's effective weight, 0.030008 from 1/3
+            and its gamma is 8.395220e-05 from W3's 1.174779952 (both in band)
+     [alt] printed gamma_v 1.209105  => R_avg 0.461934901 ; the recipe's own output 0.470887900 (gamma 1.212801674)
+            |printed - recipe| in gamma = 3.696674e-03 ; |printed - W1| = 3.695198e-03 ; S13c's closest = 3.697e-03
+            the printed number implies, in the printed recipe's parametrization, w = 0.534981
+            and in this lane's W1 parametrization w = 0.297212 ; the derived weights are
+            w = 1/3 = 0.333333 (W1) and w_eff = 0.301181 (W3 dielectric) -- the printed number is
+            0.003969 from the dielectric reading's effective weight, 0.036121 from 1/3
+            and its gamma is 4.065420e-04 from W3's 1.209511542 (both in band)
+     the six compositions of S13c, recomputed on the K-AQUAL canonical tensor:
+        f1_(5/9)Rpar+(4/9)Rperp      gamma 1.197044884  |d| to printed 2.235e-02
+        f2_(4/9)Rpar+(5/9)Rperp      gamma 1.187251709  |d| to printed 1.256e-02
+        f3_interp_cos2_to_Rpar       gamma 1.216395971  |d| to printed 4.170e-02
+        f4_interp_sin2_to_Rpar       gamma 1.206757330  |d| to printed 3.206e-02
+        f5_interp_cos2_to_Rperp      gamma 1.177378369  |d| to printed 2.682e-03
+        f6_mean                      gamma 1.192158353  |d| to printed 1.746e-02
+        -> f5 IS the derived weight (w = 1/3) and is S13c's closest; the residual 2.682e-03 is the
+           printed number's own defect, not a missing composition.
+
+== PART D  every reading, printed: the word rides W1 on K-AQUAL only
+     [K-AQUAL/canonical]
+        W1_quadratic_w_one_third                       1.177377080
+        W2_quadratic_mean_of_gamma                     1.177080372
+        W3_dielectric_w_one_third                      1.174779952
+        W3b_dielectric_mean_of_gamma                   1.174501994
+        GL3_rule_as_printed                            1.177378369
+        REJECTED_w_one_half                            1.192158353
+        REJECTED_node_value_as_weight_0p600            1.200939794
+        REJECTED_exact_Ainv_eigenvalues_quadratic      1.181465805
+        EXCLUDED_exact_dielectric_shape_full           1.265095118
+        EXCLUDED parallel endpoints (Ainv ; dielectric) 1.134952767 / 1.770018076
+     [K-AQUAL/alt]
+        W1_quadratic_w_one_third                       1.212800198
+        W2_quadratic_mean_of_gamma                     1.212423372
+        W3_dielectric_w_one_third                      1.209511542
+        W3b_dielectric_mean_of_gamma                   1.209161092
+        GL3_rule_as_printed                            1.212801674
+        REJECTED_w_one_half                            1.229706292
+        REJECTED_node_value_as_weight_0p600            1.239739291
+        REJECTED_exact_Ainv_eigenvalues_quadratic      1.217945386
+        EXCLUDED_exact_dielectric_shape_full           1.313009742
+        EXCLUDED parallel endpoints (Ainv ; dielectric) 1.178058308 / 1.928032579
+     [K-ROUTEA/canonical]
+        W1_quadratic_w_one_third                       1.153673808
+        W2_quadratic_mean_of_gamma                     1.153348872
+        W3_dielectric_w_one_third                      1.150833958
+        W3b_dielectric_mean_of_gamma                   1.150530701
+        GL3_rule_as_printed                            1.153675144
+        REJECTED_w_one_half                            1.168985576
+        REJECTED_node_value_as_weight_0p600            1.178077115
+        REJECTED_exact_Ainv_eigenvalues_quadratic      1.158130212
+        EXCLUDED_exact_dielectric_shape_full           1.244484532
+        EXCLUDED parallel endpoints (Ainv ; dielectric) 1.077358086 / 1.722745321
+     [K-ROUTEA/alt]
+        W1_quadratic_w_one_third                       1.191018004
+        W2_quadratic_mean_of_gamma                     1.190609125
+        W3_dielectric_w_one_third                      1.187455025
+        W3b_dielectric_mean_of_gamma                   1.187076193
+        GL3_rule_as_printed                            1.191019528
+        REJECTED_w_one_half                            1.208469252
+        REJECTED_node_value_as_weight_0p600            1.218820070
+        REJECTED_exact_Ainv_eigenvalues_quadratic      1.196574516
+        EXCLUDED_exact_dielectric_shape_full           1.294396562
+        EXCLUDED parallel endpoints (Ainv ; dielectric) 1.123331559 / 1.884555976
+
+  KERNEL FORK (never pooled): the same formula and the same derived weight in the two kernels
+     [canonical] K-AQUAL 1.177377080 vs K-ROUTEA 1.153673808 ; difference +0.023703 (band width 0.0200)
+            K-ROUTEA vs its band: BELOW FLOOR (0.007726 below the floor)
+     [alt] K-AQUAL 1.212800198 vs K-ROUTEA 1.191018004 ; difference +0.021782 (band width 0.0350)
+            K-ROUTEA vs its band: BELOW FLOOR (0.000682 below the floor)
+
+== PART E  controls K4 (the record's own numbers), K5 (the V3 anchor), K6 (Monte Carlo)
+     [canonical] sqrt(nu(y_extN)) = 1.213762 (Amdt 9 registered 1.2139) ; sqrt[(dx/dy+2nu)/3] = 1.158130 (the record's MI 1.1582 is a canonical-only value)
+     [alt] sqrt(nu(y_extN)) = 1.259373 (Amdt 9 registered 1.2592) ; sqrt[(dx/dy+2nu)/3] = 1.196575 (the record's MI 1.1582 is a canonical-only value)
+  [ok] K4 implementation reproduces the record's own PART A numbers (Amdt 9 / superseded MI)   max |d| 1.73e-04 / 6.98e-05
+     [canonical] V3 solver B_par 1.535834, B_perp 1.310174 ; my entries 1.526315789 / 1.316167287 ; |d| 0.0e+00 / 0.0e+00
+            the two 'exact' endpoint readings, against the same solver: Ainv-parallel 1.134953 -> 35.3% off ; dielectric-parallel 1.770018 -> 13.2% off (bars 2%)
+     [alt] V3 solver B_par 1.649118, B_perp 1.381464 ; my entries 1.636057291 / 1.388297837 ; |d| 0.0e+00 / 0.0e+00
+            the two 'exact' endpoint readings, against the same solver: Ainv-parallel 1.178058 -> 40.0% off ; dielectric-parallel 1.928033 -> 14.5% off (bars 2%)
+  [ok] K5 V3 anchor: entries reproduce the committed predictions; the 'exact' endpoints are excluded   source qwen_4_push/AGENTS_2026_12_12/QW7D_EFE_BINARY/QW7D_EFE_BINARY_results.json (read-only)
+     [canonical] MC N=2000000 : <cos^2> 0.333116111 +- 2.11e-04 (z -1.03)
+            <B> 1.386171139 +- 4.43e-05 vs the closed (par+2perp)/3 = 1.386216788 (z -1.03)
+            <gamma> 1.177061104 +- 1.87e-05 vs the closed W2 = 1.177080372 (z -1.03)
+     [alt] MC N=2000000 : <cos^2> 0.333116111 +- 2.11e-04 (z -1.03)
+            <B> 1.470830502 +- 5.22e-05 vs the closed (par+2perp)/3 = 1.470884321 (z -1.03)
+            <gamma> 1.212401333 +- 2.14e-05 vs the closed W2 = 1.212423372 (z -1.03)
+  [ok] K6 Monte-Carlo orientation average (seed 20261212) agrees with the closed forms   bars 3 SE
+
+== PART F  the word (FROZEN_CRITERIA.md section 4)
+     W1 (K-AQUAL, w = 1/3): canonical 1.177377080 in [1.1614, 1.1814] -> BAND-CONFIRMED ; alt 1.212800198 in [1.1917, 1.2267] -> BAND-CONFIRMED
+     WORD: BAND-CONFIRMED   (weight w = <cos^2 psi> = 1/3, derived, no free parameter)
+     beside it, K-ROUTEA fork [canonical]: 1.153673808, below its band by 0.007726 (never pooled into the word)
+     beside it, K-ROUTEA fork [alt]: 1.191018004, below its band by 0.000682 (never pooled into the word)
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

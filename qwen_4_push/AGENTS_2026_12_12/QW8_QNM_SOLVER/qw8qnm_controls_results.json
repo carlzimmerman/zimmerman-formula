@@ -1,0 +1,58 @@
+{
+ "controls": {
+  "K1_c1_and_series": {
+   "measured": "|c1-c1_wkb|/|c1|=2.84e-17 ; ODE resid 5.6e-11 (r=50), 5.2e-13 (r=80)",
+   "line": "c1 1e-10 ; series resid <= 1e-12 at r=80 (the radius used)",
+   "ok": true,
+   "reading": "c_1 = 3i/omega matches the WKB coefficient -(1/2omega) int V dr_* (residual 2.8e-17) and the eight-term series satisfies the Regge-Wheeler ODE to 5.2e-13 relative at r = 80 (5.6e-11 at r = 50, the expected truncation there)"
+  },
+  "K2_horizon_local": {
+   "measured": "|V| = 3.750e-13",
+   "line": "<= 1e-10",
+   "ok": true,
+   "reading": "psi = exp(+-i om w) leaves the tortoise residual -V psi; |V(r=2+1e-12)| = 3.75e-13, so the horizon projection is exact to O(r-2)"
+  },
+  "K3_lambda_rg2": {
+   "measured": "1.00453738801442208e-26 (record 1.00453738801442208e-26)",
+   "line": "1e-10 relative",
+   "ok": true,
+   "reading": "Lambda = 3 Omega_L H0^2/c^2 (bhs1_numbers.py L34) and r_g = GM/c^2 reproduce the committed bhs1_numbers.json value to 0.0e+00 relative"
+  },
+  "K4_eikonal": {
+   "measured": "r f'-2f=-1.1e-16 ; b_c rel 0.0e+00 ; dOmega ser -0.004510171 vs exact -0.004510171 ; lead=-4.500010",
+   "line": "1e-14 ; 1e-12 ; 1e-6 ; |lead+4.5| <= 2e-5",
+   "ok": true,
+   "reading": "the photon sphere is r = 3M for every Lambda (Lambda terms cancel identically); b_c = 3 sqrt3 M / sqrt(1-9 Lambda M^2) in closed form and directly; dOmega/Omega = -4.5 Lambda M^2 + O((Lambda M^2)^2) with the exact leading coefficient -4.5.  l -> infinity ONLY."
+  },
+  "K5_horizons": {
+   "measured": "3/3 brackets",
+   "line": "3/3",
+   "ok": true,
+   "reading": "r_h in (2M,3M), r_c in (3M,3/sqrt(Lambda)); kappa_i = |3M-r_i|/r_i^2 (Lean QW5B7L.exists_two_roots / kappa_closed, pin 17265a3dda)"
+  },
+  "K6_footing_provenance": {
+   "measured": "can 55.7712 ; alt 67.4000 ; H0sqrtOmL 55.7712",
+   "line": "|can/Heff-1| <= 1e-3",
+   "ok": true,
+   "reading": "the record's registered footing identification reproduces: canonical a0 <-> the de Sitter rate 55.77, alt a0 <-> H0 = 67.40.  No a0 enters any lane number: Lambda is the record's 3 Omega_L H0^2/c^2 and is footing-independent; nothing is pooled."
+  },
+  "footing_guard": {
+   "pooled_H": 61.58560458372743,
+   "relative_offset_from_Heff": 0.10425442630828866,
+   "rejected": 1.0
+  },
+  "C1_anchor_reproduced": {
+   "measured": "M omega = 0.3736716844284 -0.0889623156622 i ; rel 1.162e-06",
+   "line": "1e-5",
+   "ok": true,
+   "reading": "control C3 of QW8_STRONG_LAB (pin 953892737d) now PASSES: the solver reproduces the transcribed anchor; the offset 1.2e-06 is at the anchor's six-decimal rounding"
+  }
+ },
+ "Lambda_m2": 1.0904327318149523e-52,
+ "Lambda_rg2_M87": 1.0045373880144221e-26,
+ "anchor_reproduced": [
+  0.3736716844283585,
+  -0.08896231566221546
+ ],
+ "n_pass": 7.0
+}

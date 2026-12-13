@@ -1,0 +1,57 @@
+{
+ "lane": "QW4_G0B_FLUX",
+ "script": "g0bf_identity.py",
+ "K1 exact identity (symbolic witness, J=-N grad xi)": {
+  "measured": "residual = 0",
+  "threshold": "exactly 0",
+  "pass": true,
+  "extra": "Q, S evaluated in closed form; witness N=n0(1+r^2/R0^2)(1+t/T0), v=-u0(r/R0)(1+t/2T0)"
+ },
+ "K2 slipped sign differs by 8 pi R^2 N v": {
+  "measured": "residual_old = pi*R0**2*n0*u0*(T0 + t)*(2*T0 + t)*(10*T0 + t)**3*(200*T0**2 + 20*T0*t + t**2)/(25000*T0**7)",
+  "threshold": "equals -8 pi R^2 N v exactly, non-zero",
+  "pass": true,
+  "extra": "the old ZBS2 sign J=+N grad xi leaves exactly -8 pi R^2 N v"
+ },
+ "K3 smooth convergence": {
+  "measured": "finest max rel residual = 1.149e-13; order = 2.87",
+  "threshold": "<= 1e-8 and order >= 1.8",
+  "pass": true,
+  "extra": ""
+ },
+ "K10a slipped sign on synthetic": {
+  "measured": "finest max rel residual = 7.856e-01",
+  "threshold": ">= 1e-2",
+  "pass": true,
+  "extra": ""
+ },
+ "C1 control v=0 (Reynolds at rest)": {
+  "measured": "max rel residual = 7.621e-13",
+  "threshold": "<= 1e-10",
+  "pass": true,
+  "extra": ""
+ },
+ "C2 control comoving boundary (v=Rdot)": {
+  "measured": "max rel identity residual = 3.053e-13, Q drift = 8.512e-16",
+  "threshold": "<= 1e-10 both",
+  "pass": true,
+  "extra": ""
+ },
+ "C1": {
+  "measured": 7.62109563910172e-13,
+  "threshold": 1e-10,
+  "pass": true
+ },
+ "C2": {
+  "measured": {
+   "residual": 3.053084926355306e-13,
+   "q_drift": 8.512336978893818e-16
+  },
+  "threshold": 1e-10,
+  "pass": true
+ },
+ "MUTATE_M1": {
+  "caught": true,
+  "slipped_residual": 0.7855803994931012
+ }
+}

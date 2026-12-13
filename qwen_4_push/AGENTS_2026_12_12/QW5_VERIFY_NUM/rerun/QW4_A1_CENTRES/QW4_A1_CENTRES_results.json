@@ -1,0 +1,1392 @@
+{
+ "checks": [
+  {
+   "id": "C0",
+   "measured": "worst |diff| 4.80e-03",
+   "threshold": "<= 5e-3 on 16 printed values",
+   "verdict": "PASS",
+   "what": "the record is read correctly (printed values vs mmr1_main.json)"
+  },
+  {
+   "id": "C1",
+   "measured": "21 rows, 19/19 frozen classes covered, 0 problems",
+   "threshold": "every row cited, every frozen class covered",
+   "verdict": "PASS",
+   "what": "the map is complete and every row cited"
+  },
+  {
+   "id": "M1",
+   "measured": {
+    "G13a|G-OUT-M3": 1434039.2852674422,
+    "SLACS|set": 1999234758857.8887,
+    "X-COP|set": 15240009.016094655
+   },
+   "threshold": "median q <= 1 at an anchor",
+   "verdict": "FAIL (mechanism not viable)",
+   "what": "the clock sector, generous saturation (q <= 1 to be viable)"
+  },
+  {
+   "id": "M1'",
+   "verdict": "REFUTED at every anchor",
+   "what": "the clock sector, well-normalised Q = 1/(1+Phi)"
+  },
+  {
+   "id": "M2a",
+   "measured": "0 of 258 objects have 3+ radii; planted controls PASS",
+   "threshold": "fraction with a significant turning point <= 0.10",
+   "verdict": "NOT EVALUABLE",
+   "what": "within-object turning points (frozen (a))"
+  },
+  {
+   "id": "M2b",
+   "measured": [
+    [
+     "T1",
+     [
+      1.16,
+      1.16
+     ],
+     [
+      0.6,
+      0.55
+     ]
+    ],
+    [
+     "T2",
+     [
+      1.75,
+      1.75
+     ],
+     [
+      0.91,
+      0.83
+     ]
+    ],
+    [
+     "T3",
+     [
+      2.27,
+      2.27
+     ],
+     [
+      1.56,
+      1.43
+     ]
+    ]
+   ],
+   "threshold": "no contradiction for a surviving monotone key",
+   "verdict": "PASS (contradiction found)",
+   "what": "G13a direction: R falls outward at fixed mass tercile"
+  },
+  {
+   "id": "M4",
+   "measured": "flagged rows: [['R10', ['gate_scale']], ['R15', ['key_scale', 'key_shape']], ['R16', ['vector_coupling']], ['R17', ['scalar_mass', 'scalar_coupling']], ['R20', ['W_shape']]]",
+   "threshold": "only action-fixed or record-fitted parameters",
+   "verdict": "PASS",
+   "what": "no-fitting check over every map row"
+  },
+  {
+   "id": "M5",
+   "measured": {
+    "T1_control_passes": true,
+    "T1_keyed_row_caught": true,
+    "T2_control_passes": true,
+    "T2_free_coefficient_caught": true,
+    "T3": {
+     "monotone_key_passes": true,
+     "turning_point_fails": true
+    }
+   },
+   "threshold": "every twin caught, every control passes",
+   "verdict": "PASS",
+   "what": "twins and controls (keyed row, free coefficient, ordering)"
+  },
+  {
+   "id": "LEAN",
+   "measured": "theorems 16, non-standard 0, statements 8/8 identical, twins 3/3 fail, controls 3/3 compile, anchors True, peak child RSS 5656.9 MiB",
+   "threshold": "all of the above",
+   "verdict": "PASS",
+   "what": "QW4A1 build, axioms, twins, anchors"
+  }
+ ],
+ "checks_passed": "7/7",
+ "criteria": [
+  "FROZEN_CRITERIA.md 50ee7d60ea",
+  "FROZEN_CRITERIA_A1.md 68ce4d20cb"
+ ],
+ "lane": "QW4_A1_CENTRES",
+ "lean": {
+  "anchors_unchanged": true,
+  "build_ok": true,
+  "controls_compile": [
+   "3",
+   "3"
+  ],
+  "non_standard_axioms": 0,
+  "peak_child_rss_MiB": 5656.9,
+  "statements_checked": 8,
+  "statements_identical": 8,
+  "theorems": 16,
+  "twins_fail": [
+   "3",
+   "3"
+  ]
+ },
+ "map": {
+  "checks": {
+   "C1": {
+    "classes_covered": [
+     "Lambda-floor",
+     "P-shape",
+     "aether",
+     "anisotropic",
+     "baryon",
+     "clock",
+     "data-arms",
+     "gamma",
+     "gated-core",
+     "keyed",
+     "mirror-clock",
+     "mu-length",
+     "multiplier",
+     "nonstatic",
+     "rule6",
+     "screen",
+     "second-scalar",
+     "stellar",
+     "transfer"
+    ],
+    "classes_missing": [],
+    "n_rows": 21,
+    "pass": true,
+    "problems": []
+   },
+   "M4": {
+    "flagged": [
+     [
+      "R10",
+      [
+       "gate_scale"
+      ]
+     ],
+     [
+      "R15",
+      [
+       "key_scale",
+       "key_shape"
+      ]
+     ],
+     [
+      "R16",
+      [
+       "vector_coupling"
+      ]
+     ],
+     [
+      "R17",
+      [
+       "scalar_mass",
+       "scalar_coupling"
+      ]
+     ],
+     [
+      "R20",
+      [
+       "W_shape"
+      ]
+     ]
+    ],
+    "note": "flagged rows are the ones whose mechanism needs a free coefficient or shape; they are NOT DERIVABLE by construction, which is the point of the check.",
+    "pass": true
+   },
+   "M5": {
+    "T1_control_passes": true,
+    "T1_keyed_row_caught": true,
+    "T2_control_passes": true,
+    "T2_free_coefficient_caught": true,
+    "T3": {
+     "monotone_key_passes": true,
+     "turning_point_fails": true
+    },
+    "pass": true
+   }
+  },
+  "rows": [
+   {
+    "cite": "closure_2026_12_11/SRA1_static_reduction_from_action 1897c6f44e",
+    "derivable": true,
+    "id": "R1",
+    "key": "P-shape",
+    "klass": "P-sector profile p != p*",
+    "note": "P enters the density as a maximum (lmat_le_lmatstar / lmat_eq_iff). Every other radial profile in the admissible class lowers the dark density, so no p can raise the mass above the law.",
+    "origin": "P: the W(K|P|) and P.A slots",
+    "params": [],
+    "record_word": "PROVED (scope): the P part of the density is at most its Legendre value, equal only at p*",
+    "verdict": "REFUTED"
+   },
+   {
+    "cite": "qwen_4_push/AGENTS_2026_12_11/QW4_A1_CENTRES 68ce4d20cb + closure_2026_12_11/SRA1_static_reduction_from_action 1897c6f44e",
+    "derivable": true,
+    "id": "R2",
+    "key": "clock",
+    "klass": "clock sector (Q, n, A) including its velocity and stress",
+    "note": "Two legs. (i) In the static class the clock has no independent degree of freedom: Q = 1/N, n = N^-1 d_t, A_m = (0, N'/N, 0, 0) (SRA1 A3/A4). A \"clock velocity key\" is a key on the lapse gradient, i.e. on g_bar (STV1 blocked that route). (ii) The slot itself: rho_clock = mu^2(Q-1)^2/(2K) <= mu^2Phi^2/(2K) in a well, and this lane measures q_well = (R-1)rho_bar_b/rho_clock = 1.3e18 .. 2.7e23 at the three anchors (a1_numbers.out), needing mu = 2.3e11 .. 1.0e14 /Mpc, 1.2e9 .. 5.2e11 times MKV1's 198/Mpc benchmark and 6.0e14 .. 2.7e17 times 1.72 H0/c.",
+    "origin": "clock tau: the mu^2(Q-1)^2/(2K), n and A slots",
+    "params": [
+     "mu_198",
+     "K"
+    ],
+    "record_word": "no stand-alone source: Q = 1/N and A = d ln N are fixed by the lapse (PROVED, scope)",
+    "verdict": "REFUTED"
+   },
+   {
+    "cite": "closure_2026_12_11/SRA1_static_reduction_from_action 1897c6f44e",
+    "derivable": true,
+    "id": "R3",
+    "key": "multiplier",
+    "klass": "the multiplier lam",
+    "note": "A constraint multiplier is not a source: its own equation forces n.P = 0 and lam = 0 (E2, Elamj_static A7). No mass can be booked here.",
+    "origin": "lam: the lam n.P slot",
+    "params": [],
+    "record_word": "PROVED (scope): lam = 0 on shell and the slot vanishes under the constraint n.P = 0",
+    "verdict": "PROVED (scope)"
+   },
+   {
+    "cite": "closure_2026_12_11/SRA1_static_reduction_from_action 1897c6f44e + closure_2026_12_10/DRV1_derivation_spine d1ed594f3e",
+    "derivable": true,
+    "id": "R4",
+    "key": "gamma",
+    "klass": "gamma F(Pi) sector",
+    "note": "On the static branch the term is inert (F' = 0 forces Pi <= 0 and F = 0). The Pi > 0 branch would need gamma as a free coefficient, which P14 is the postulate against; M4 flags it. So a gamma-sector surplus is either zero or a fitted coefficient, never a derivation.",
+    "origin": "gam F(Pi): the polarization-current slot",
+    "params": [
+     "gamma_P14"
+    ],
+    "record_word": "with the record's F = max(Pi,0)^2/2, F' = F = 0 wherever Pi <= 0; P14 fixes gamma_L = 0",
+    "verdict": "STATEMENT FALSE"
+   },
+   {
+    "cite": "closure_2026_12_11/SLP1_radial_slip 5e1eaeef71 + closure_2026_12_11/TPS1_two_potential_static 1165c5e576",
+    "derivable": true,
+    "id": "R5",
+    "key": "anisotropic",
+    "klass": "anisotropic stress / the metric slip",
+    "note": "TPS1: slip = Lam r/2 + c/r^2 and the two equations give the one-potential equation; SLP1 fixes c = 0 at first order from the radial equation. A surplus through an anisotropic stress therefore needs the SECOND-order slip, which SLP1 names as its own open steps (lift the static A variation, add the baryon radial pressure, check the lensing half-sum). This is the one row of the map that is genuinely open.",
+    "origin": "the metric and P stress: the difference of the two potentials",
+    "params": [],
+    "record_word": "PROVED (scope) at first order: the radial equation fixes c = 0 (SLP1); second order OPEN",
+    "verdict": "OPEN"
+   },
+   {
+    "cite": "qwen_4_push/AGENTS_2026_12_11/QW4_A1_CENTRES 68ce4d20cb + closure_2026_12_11/MMR1_missing_mass_ratio 6e95a92327",
+    "derivable": true,
+    "id": "R6",
+    "key": "mu-length",
+    "klass": "the mu length: a two-length structure mu r",
+    "note": "mu r is strictly increasing in r inside one system for every mu > 0 (Lean: mu_r_monotone), so a monotone f(mu r) makes R monotone in r. The record has R falling outward in all three G13a terciles (1.16->0.60, 1.75->0.91, 2.27->1.56) and the inner band 2.47 above every MID value: no increasing key can do that (Lean: no_monotone_key). A decreasing key is excluded at matched values by MMR1 (same y_N, SPARC reads R<1, the clusters R>1). A non-monotone f is a fitted shape: M4. The ratio mu/a0 = 6.16e6 (canonical) / 5.10e6 (alt) is a constant and cannot vary between systems.",
+    "origin": "mu: the clock stiffness, the action's only length besides a0 and Lambda",
+    "params": [
+     "mu_198"
+    ],
+    "record_word": "this lane M2b + MMR1: R falls outward within every G13a tercile while mu r rises",
+    "verdict": "REFUTED"
+   },
+   {
+    "cite": "closure_2026_12_10/FXG13_g13a_fix 15b34ad998",
+    "derivable": true,
+    "id": "R7",
+    "key": "nonstatic",
+    "klass": "non-static: transient, carrier fluid, multi-stream Vlasov",
+    "note": "A4 collisionless multi-stream radial shells in the record's own history fall short; A5 confirms. Transient routes do not reach the +3.9 sigma gap.",
+    "origin": "time dependence of the same fields (T1, T2, dP)",
+    "params": [],
+    "record_word": "FALLS SHORT (free fall -0.07 / -0.03 against the needed +0.44 / +0.27)",
+    "verdict": "REFUTED"
+   },
+   {
+    "cite": "closure_2026_12_10/FDP1_field_depletion_cost 35a2a6c817",
+    "derivable": true,
+    "id": "R8",
+    "key": "transfer",
+    "klass": "charge transfer inward / free fall",
+    "note": "FDP1 A1: under linear response the cold is pushed outward relative to the baryons. The sign of the needed transfer is the one the action forbids.",
+    "origin": "the P.A slot and the carrier current",
+    "params": [],
+    "record_word": "FORBIDDEN: matter-frame charge gain is forbidden for any W; the Eulerian path is not decided by sign",
+    "verdict": "REFUTED"
+   },
+   {
+    "cite": "qwen_4_push/AGENTS_2026_12_11/QW4_CARRIER_BUILD 89f8dce588 + closure_2026_12_10/FDP1_field_depletion_cost 35a2a6c817",
+    "derivable": true,
+    "id": "R9",
+    "key": "clock",
+    "klass": "the held static carrier (positive, nonnegative, nondecreasing)",
+    "note": "K7 fails in all 30 cells (best residual 3.41e-5); the structural note gives C(0+) = -1 for a regular core with a point baryon, so a nonnegative carrier and the held equation are mutually exclusive.",
+    "origin": "the carried cold charge C",
+    "params": [],
+    "record_word": "REJECTED for dynamical admissibility: held residual 7.11e-2 against 1e-6, C(0+) = -1",
+    "verdict": "REFUTED"
+   },
+   {
+    "cite": "closure_2026_12_11/CCC1_core_concentrated_cold 97a08d0ad6",
+    "derivable": false,
+    "id": "R10",
+    "key": "gated-core",
+    "klass": "a gated core cold component",
+    "note": "Fails SLACS (Chabrier) and G-OUT-all; the gate scale and shape are free, so M4 flags it too.",
+    "origin": "none in (A): a gate function S(...) and its scale are added by hand",
+    "params": [
+     "gate_scale"
+    ],
+    "record_word": "NEW ASSUMPTION; FAILS on both footings",
+    "verdict": "REFUTED"
+   },
+   {
+    "cite": "closure_2026_12_11/SRA1_static_reduction_from_action 1897c6f44e",
+    "derivable": true,
+    "id": "R11",
+    "key": "Lambda-floor",
+    "klass": "a uniform density floor (the Lambda term)",
+    "note": "rho_Lambda/rho_bar_b = 0.84% at X-COP R500 and 9.4e-8 at SLACS R_E, so the floor supplies 76x and 9e6x less than the anchors need; and a uniform floor raises R where the baryons are thin, i.e. outward, while the record's R falls outward. Both size and sign are wrong.",
+    "origin": "Lambda in the Hilbert slot: the -Lambda/K density source",
+    "params": [
+     "Lambda"
+    ],
+    "record_word": "PROVED (scope): (A) carries the -Lambda/K source; its size is rho_Lambda = 6.0e-27 kg/m^3",
+    "verdict": "REFUTED"
+   },
+   {
+    "cite": "closure_2026_11_28/JCL1_joint_closure_statement 05e0721a71 + closure_2026_12_11/MMR1_missing_mass_ratio 6e95a92327",
+    "derivable": true,
+    "id": "R12",
+    "key": "rule6",
+    "klass": "rule 6 / the joint",
+    "note": "JCL1: rule 6 stays NOT DERIVED and is not derivable in the family. MMR1 adds that rule 6 places its charge out toward r_ta, the opposite of where the shortfall is.",
+    "origin": "the record's own cold-charge construction",
+    "params": [],
+    "record_word": "NOT CONSTRUCTIBLE in form B's action family (member sense)",
+    "verdict": "REFUTED"
+   },
+   {
+    "cite": "closure_2026_12_10/HCK1_held_clock_p18 3c9a137423",
+    "derivable": true,
+    "id": "R13",
+    "key": "mirror-clock",
+    "klass": "the mirror clock P18M",
+    "note": "States with Q < 1 exist around galaxies and in voids, so the completion is ill-posed where it is needed; the repair that exists (class J) is a new assumption with a fragile junction above eta = 1000.",
+    "origin": "the clock sector's mirror completion",
+    "params": [],
+    "record_word": "ill-posed wherever Q < 1; class F has NO REPAIR; class J is a new assumption",
+    "verdict": "REFUTED"
+   },
+   {
+    "cite": "closure_2026_12_10/LSM1_screen_length_mechanism ba0e2fa0fd + closure_2026_12_10/SKY1_screen_from_the_action 6bd557d02d",
+    "derivable": false,
+    "id": "R14",
+    "key": "screen",
+    "klass": "the screen L* as a mass scale",
+    "note": "No candidate fixes L* without breaking a gate or adding a fitted number; the screen's scale is not forced by the action.",
+    "origin": "none: L* is a fitted scale, not a field of (A)",
+    "params": [
+     "Lstar"
+    ],
+    "record_word": "NO MECHANISM / NO MECHANISM (canonical / alt); KEY IN THE ACTION / SCALE NOT FORCED",
+    "verdict": "REFUTED"
+   },
+   {
+    "cite": "closure_2026_12_11/STV1_velocity_keyed_stiffness f5c66c9c72 + closure_2026_12_10/OSP2_local_density_key_overlap 670292cbce + closure_2026_11_08/PJ1_potential_gated_jeans fed6098f3c",
+    "derivable": false,
+    "id": "R15",
+    "key": "keyed",
+    "klass": "a keyed stiffness of any kind (density, potential, velocity, time, expansion)",
+    "note": "Every key tried (local density, potential, clock velocity, clock time, expansion, expansion gradient, shell relaxation) either fails the forest cap or the wells, or is empty where it is needed. STV1 proves the velocity key cannot separate: the clock is held in wells.",
+    "origin": "none: mu -> mu_0 S(key) is added by hand",
+    "params": [
+     "key_scale",
+     "key_shape"
+    ],
+    "record_word": "CLOSED / about 25 one-stiffness lanes failed; Lean no_velocity_key",
+    "verdict": "REFUTED"
+   },
+   {
+    "cite": "qwen_4_push/instructions_from_claude/02_SETTLED_DO_NOT_REDO.md 2e87fa3096",
+    "derivable": false,
+    "id": "R16",
+    "key": "aether",
+    "klass": "an aether / vector field",
+    "note": "A new field with its own coupling; nothing in (A) fixes its strength or its mass, so it enters as a postulate (and M4 flags it).",
+    "origin": "none in (A)",
+    "params": [
+     "vector_coupling"
+    ],
+    "record_word": "a new postulate (settled list)",
+    "verdict": "NOT DERIVABLE"
+   },
+   {
+    "cite": "qwen_4_push/instructions_from_claude/02_SETTLED_DO_NOT_REDO.md 2e87fa3096",
+    "derivable": false,
+    "id": "R17",
+    "key": "second-scalar",
+    "klass": "a second scalar with its own scale",
+    "note": "The only escape that is not excluded by a record no-go, and it is not derivable: its scale and coupling would be free (M4). Named as the open step, not proposed as an answer.",
+    "origin": "none in (A)",
+    "params": [
+     "scalar_mass",
+     "scalar_coupling"
+    ],
+    "record_word": "a new postulate",
+    "verdict": "NOT DERIVABLE"
+   },
+   {
+    "cite": "closure_2026_12_10/FXG13_g13a_fix 15b34ad998",
+    "derivable": false,
+    "id": "R18",
+    "key": "data-arms",
+    "klass": "two-halo, miscentring, Sigma_crit, boost, m",
+    "note": "The data sit above the model, so every data-side correction widens the gap; the best within-record value is +3.944/+3.632 against the |Z|<=2 line.",
+    "origin": "data side, not (A)",
+    "params": [],
+    "record_word": "NO ASSUMPTION CHANGES THE WORD (both footings)",
+    "verdict": "REFUTED"
+   },
+   {
+    "cite": "closure_2026_12_11/SLX1_strong_lens_fdm 5ae71b2c0d + closure_2026_12_11/MMR1_missing_mass_ratio 6e95a92327",
+    "derivable": false,
+    "id": "R19",
+    "key": [
+     "baryon",
+     "stellar"
+    ],
+    "klass": "heavier stellar populations (the baryon normalisation)",
+    "note": "This is the one class that covers an anchor, and it covers only SLACS: inside R_E Salpeter stars bring R to 1.17/1.13 (still 17% high) and the f_DM comparison to 18/20% against 31%. It cannot move X-COP or G13a, where the baryons are gas.",
+    "origin": "the -rho_b Phi coupling, by hand; the stellar IMF is data side",
+    "params": [],
+    "record_word": "SLACS moves 1.86 -> 1.17 (Salpeter) and SLX1's f_DM match holds just; clusters are gas-dominated and do not move",
+    "verdict": "PARTIAL"
+   },
+   {
+    "cite": "closure_2026_12_10/NGX1_single_law_no_go da87d56bf2 + closure_2026_12_11/SRA1_static_reduction_from_action 1897c6f44e",
+    "derivable": true,
+    "id": "R20",
+    "key": "P-shape",
+    "klass": "the interpolation W itself",
+    "note": "The law g_obs^2 - g_bar^2 = a0 g_bar is one algebraic relation at every acceleration, so the interpolation is determined, not free. Changing it is a new law, and NGX1 finds no single acceleration law that fits SPARC, the binaries and the HUDs together.",
+    "origin": "W in the P slot",
+    "params": [
+     "W_shape"
+    ],
+    "record_word": "W is fixed by the adopted law at all accelerations; a different W is a different law",
+    "verdict": "NOT DERIVABLE"
+   },
+   {
+    "cite": "closure_2026_12_10/FXG13_g13a_fix 15b34ad998",
+    "derivable": true,
+    "id": "R21",
+    "key": "data-arms",
+    "klass": "environment / external field",
+    "note": "The record's own neighbour/external term lowers the model-data gap by 0.008; an external field makes an internal system MORE Newtonian, i.e. it lowers R, not raises it.",
+    "origin": "the field's outer boundary and neighbours (the record's own a1 arm)",
+    "params": [],
+    "record_word": "M3 moves by +0.008 in the record's own 2-halo arm (the wrong way)",
+    "verdict": "REFUTED"
+   }
+  ],
+  "verdict_counts": {
+   "NOT DERIVABLE": 3,
+   "OPEN": 1,
+   "PARTIAL": 1,
+   "PROVED (scope)": 1,
+   "REFUTED": 14,
+   "STATEMENT FALSE": 1
+  }
+ },
+ "numbers": {
+  "C0": {
+   "pass": true,
+   "rows": [
+    {
+     "abs_diff": 0.0024310486696477174,
+     "footing": "canonical",
+     "median_R": 0.9824310486696477,
+     "n": 153,
+     "pass": true,
+     "printed": 0.98,
+     "set": "SPARC"
+    },
+    {
+     "abs_diff": 0.0017696706712564403,
+     "footing": "canonical",
+     "median_R": 1.0517696706712565,
+     "n": 12,
+     "pass": true,
+     "printed": 1.05,
+     "set": "KiDS-ISO"
+    },
+    {
+     "abs_diff": 0.003248876147625479,
+     "footing": "canonical",
+     "median_R": 1.8632488761476256,
+     "n": 70,
+     "pass": true,
+     "printed": 1.86,
+     "set": "SLACS"
+    },
+    {
+     "abs_diff": 0.0025637005853269557,
+     "footing": "canonical",
+     "median_R": 1.057436299414673,
+     "n": 8,
+     "pass": true,
+     "printed": 1.06,
+     "set": "KiDS-G11a"
+    },
+    {
+     "abs_diff": 0.004795651162819992,
+     "footing": "canonical",
+     "median_R": 1.64479565116282,
+     "n": 12,
+     "pass": true,
+     "printed": 1.64,
+     "set": "X-COP"
+    },
+    {
+     "abs_diff": 0.002227436550382489,
+     "footing": "canonical",
+     "median_R": 0.5977725634496175,
+     "n": 1,
+     "pass": true,
+     "printed": 0.6,
+     "set": "G-OUT-M1"
+    },
+    {
+     "abs_diff": 0.0025777848132376713,
+     "footing": "canonical",
+     "median_R": 0.9074222151867624,
+     "n": 1,
+     "pass": true,
+     "printed": 0.91,
+     "set": "G-OUT-M2"
+    },
+    {
+     "abs_diff": 0.0012392084980843432,
+     "footing": "canonical",
+     "median_R": 1.5612392084980844,
+     "n": 1,
+     "pass": true,
+     "printed": 1.56,
+     "set": "G-OUT-M3"
+    },
+    {
+     "abs_diff": 0.004310870501217812,
+     "footing": "alt",
+     "median_R": 0.9043108705012178,
+     "n": 153,
+     "pass": true,
+     "printed": 0.9,
+     "set": "SPARC"
+    },
+    {
+     "abs_diff": 0.00037868094222504034,
+     "footing": "alt",
+     "median_R": 0.960378680942225,
+     "n": 12,
+     "pass": true,
+     "printed": 0.96,
+     "set": "KiDS-ISO"
+    },
+    {
+     "abs_diff": 0.0004905351163446703,
+     "footing": "alt",
+     "median_R": 1.7895094648836554,
+     "n": 70,
+     "pass": true,
+     "printed": 1.79,
+     "set": "SLACS"
+    },
+    {
+     "abs_diff": 0.0028637563232550844,
+     "footing": "alt",
+     "median_R": 0.962863756323255,
+     "n": 8,
+     "pass": true,
+     "printed": 0.96,
+     "set": "KiDS-G11a"
+    },
+    {
+     "abs_diff": 0.0047111221056113095,
+     "footing": "alt",
+     "median_R": 1.5152888778943887,
+     "n": 12,
+     "pass": true,
+     "printed": 1.52,
+     "set": "X-COP"
+    },
+    {
+     "abs_diff": 0.004498431869737529,
+     "footing": "alt",
+     "median_R": 0.5455015681302625,
+     "n": 1,
+     "pass": true,
+     "printed": 0.55,
+     "set": "G-OUT-M1"
+    },
+    {
+     "abs_diff": 0.000403717523946856,
+     "footing": "alt",
+     "median_R": 0.8295962824760531,
+     "n": 1,
+     "pass": true,
+     "printed": 0.83,
+     "set": "G-OUT-M2"
+    },
+    {
+     "abs_diff": 0.0010850855651804991,
+     "footing": "alt",
+     "median_R": 1.4310850855651804,
+     "n": 1,
+     "pass": true,
+     "printed": 1.43,
+     "set": "G-OUT-M3"
+    }
+   ]
+  },
+  "M1": {
+   "alt": {
+    "G13a": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": -1973422789279.2305,
+     "M_req_over_M_max_median": -162414.01979222646,
+     "median_R": 0.8295962824760531,
+     "median_phi": 3.349974033196571e-07,
+     "median_rho_bar_b": 2.827661585043475e-26,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 3,
+     "q_16": -196301.12573250293,
+     "q_84": 1434039.2852674422,
+     "q_median": -162414.01979222646,
+     "q_positive": false,
+     "q_well_16": -1.5039927453402765e+19,
+     "q_well_84": 1.5323877617827917e+18,
+     "q_well_median": -1.7492006007299827e+18
+    },
+    "KiDS-G11a": {
+     "M_clock_max_median_Msun": 5671554.159147462,
+     "M_req_median_Msun": -5418864573.467295,
+     "M_req_over_M_max_median": -937.8401460746869,
+     "median_R": 0.962863756323255,
+     "median_phi": 2.8354876818013253e-09,
+     "median_rho_bar_b": 4.7148238813002336e-28,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 8,
+     "q_16": -4692.739781806676,
+     "q_84": 1626.6660269871531,
+     "q_median": -937.8401460746869,
+     "q_positive": false,
+     "q_well_16": -3.9393821567458424e+20,
+     "q_well_84": 4.888639008813423e+20,
+     "q_well_median": -9.547290782165092e+19
+    },
+    "KiDS-ISO": {
+     "M_clock_max_median_Msun": 10670.311722811733,
+     "M_req_median_Msun": -1622233917.1254056,
+     "M_req_over_M_max_median": -98382.7284632811,
+     "median_R": 0.960378680942225,
+     "median_phi": 1.6514248656193398e-08,
+     "median_rho_bar_b": 1.674314883234483e-25,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 12,
+     "q_16": -1228426.6127012484,
+     "q_84": 795324.2504594123,
+     "q_median": -98382.72846328109,
+     "q_positive": false,
+     "q_well_16": -4.327637364296572e+21,
+     "q_well_84": 4.398962619869511e+21,
+     "q_well_median": -7.57219782026982e+20
+    },
+    "SLACS": {
+     "M_clock_max_median_Msun": 0.1026220126014701,
+     "M_req_median_Msun": 172984048993.5104,
+     "M_req_over_M_max_median": 1999234758857.8892,
+     "median_R": 1.7895094648836554,
+     "median_phi": 2.895345780424675e-06,
+     "median_rho_bar_b": 6.255952075189045e-20,
+     "mu_req_per_Mpc": 279960710.61180115,
+     "mu_req_well_per_Mpc": 98815476283222.89,
+     "n": 70,
+     "q_16": 879401232416.5209,
+     "q_84": 4274386861063.121,
+     "q_median": 1999234758857.8887,
+     "q_positive": true,
+     "q_well_16": 1.029842007330891e+23,
+     "q_well_84": 5.3726747665646045e+23,
+     "q_well_median": 2.4906893054484708e+23
+    },
+    "SPARC": {
+     "M_clock_max_median_Msun": 2.8749162756715467,
+     "M_req_median_Msun": -248670461.92887974,
+     "M_req_over_M_max_median": -76243338.81595185,
+     "median_R": 0.9043108705012178,
+     "median_phi": 2.0132787861585887e-08,
+     "median_rho_bar_b": 4.5331317915936554e-23,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 153,
+     "q_16": -1153999065.5045304,
+     "q_84": 442490307.02408624,
+     "q_median": -76243338.81595187,
+     "q_positive": false,
+     "q_well_16": -4.5900945529538957e+24,
+     "q_well_84": 1.0826129996268747e+24,
+     "q_well_median": -2.9352106065926287e+22
+    },
+    "X-COP": {
+     "M_clock_max_median_Msun": 2843627.995326122,
+     "M_req_median_Msun": 40071970443273.15,
+     "M_req_over_M_max_median": 15240009.016094655,
+     "median_R": 1.5152888778943887,
+     "median_phi": 3.1750885636406784e-06,
+     "median_rho_bar_b": 7.061290964277585e-25,
+     "mu_req_per_Mpc": 772961.3919640327,
+     "mu_req_well_per_Mpc": 227979703678.268,
+     "n": 12,
+     "q_16": 11298690.490969552,
+     "q_84": 17849083.969047677,
+     "q_median": 15240009.016094655,
+     "q_positive": true,
+     "q_well_16": 8.547108711172636e+17,
+     "q_well_84": 2.270549897793699e+18,
+     "q_well_median": 1.3257510786968392e+18
+    }
+   },
+   "canonical": {
+    "G13a": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": -1295969508695.6042,
+     "M_req_over_M_max_median": -106659.1602057492,
+     "median_R": 0.9074222151867624,
+     "median_phi": 3.3503416062252893e-07,
+     "median_rho_bar_b": 2.8279718477866205e-26,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 3,
+     "q_16": -143804.45839080933,
+     "q_84": 1868392.396218164,
+     "q_median": -106659.16020574918,
+     "q_positive": false,
+     "q_well_16": -1.330379395504953e+19,
+     "q_well_84": 1.993570707327074e+18,
+     "q_well_median": -9.502101989823766e+17
+    },
+    "KiDS-G11a": {
+     "M_clock_max_median_Msun": 5671554.159147462,
+     "M_req_median_Msun": 2397713549.2372017,
+     "M_req_over_M_max_median": 1716.663547711548,
+     "median_R": 1.057436299414673,
+     "median_phi": 2.8354876818013253e-09,
+     "median_rho_bar_b": 4.7148238813002336e-28,
+     "mu_req_per_Mpc": 8203.662457980798,
+     "mu_req_well_per_Mpc": 2968392244319.0317,
+     "n": 8,
+     "q_16": -1656.419670933628,
+     "q_84": 9656.223477474143,
+     "q_median": 1716.6635477115478,
+     "q_positive": true,
+     "q_well_16": -2.913658399801693e+20,
+     "q_well_84": 1.421567762346095e+21,
+     "q_well_median": 2.2475646658844452e+20
+    },
+    "KiDS-ISO": {
+     "M_clock_max_median_Msun": 10670.311722811733,
+     "M_req_median_Msun": 5045014104.357291,
+     "M_req_over_M_max_median": 283775.0966822638,
+     "median_R": 1.0517696706712565,
+     "median_phi": 1.6514248656193398e-08,
+     "median_rho_bar_b": 1.674314883234483e-25,
+     "mu_req_per_Mpc": 105475.67914136163,
+     "mu_req_well_per_Mpc": 8060266078635.624,
+     "n": 12,
+     "q_16": -97989.13500630134,
+     "q_84": 1636635.9794885807,
+     "q_median": 283775.0966822637,
+     "q_positive": true,
+     "q_well_16": -5.941462028707546e+20,
+     "q_well_84": 6.510032897994773e+21,
+     "q_well_median": 1.6571750142435493e+21
+    },
+    "SLACS": {
+     "M_clock_max_median_Msun": 0.1026220126014701,
+     "M_req_median_Msun": 187983074707.31006,
+     "M_req_over_M_max_median": 2146723368492.7095,
+     "median_R": 1.8632488761476256,
+     "median_phi": 2.895345780424675e-06,
+     "median_rho_bar_b": 6.255952075189045e-20,
+     "mu_req_per_Mpc": 290103676.1890276,
+     "mu_req_well_per_Mpc": 103256442740404.86,
+     "n": 70,
+     "q_16": 964967733600.5499,
+     "q_84": 4586350104552.811,
+     "q_median": 2146723368492.7095,
+     "q_positive": true,
+     "q_well_16": 1.1675070582819104e+23,
+     "q_well_84": 5.807692902885694e+23,
+     "q_well_median": 2.719593145444982e+23
+    },
+    "SPARC": {
+     "M_clock_max_median_Msun": 2.8749162756715467,
+     "M_req_median_Msun": -33196685.378377594,
+     "M_req_over_M_max_median": -8682478.970774626,
+     "median_R": 0.9824310486696477,
+     "median_phi": 2.0132787861585887e-08,
+     "median_rho_bar_b": 4.5331317915936554e-23,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 153,
+     "q_16": -738176863.3353469,
+     "q_84": 735170791.1288977,
+     "q_median": -8682478.970774624,
+     "q_positive": false,
+     "q_well_16": -2.547329870238436e+24,
+     "q_well_84": 2.868404583160011e+24,
+     "q_well_median": -1.590100424833968e+21
+    },
+    "X-COP": {
+     "M_clock_max_median_Msun": 2843627.995326122,
+     "M_req_median_Msun": 50699295471991.125,
+     "M_req_over_M_max_median": 19026714.77790793,
+     "median_R": 1.64479565116282,
+     "median_phi": 3.1750885636406784e-06,
+     "median_rho_bar_b": 7.061290964277585e-25,
+     "mu_req_per_Mpc": 863668.5279394535,
+     "mu_req_well_per_Mpc": 258535045104.39355,
+     "n": 12,
+     "q_16": 14737862.46613603,
+     "q_84": 22591931.165810455,
+     "q_median": 19026714.77790793,
+     "q_positive": true,
+     "q_well_16": 1.0432592061362432e+18,
+     "q_well_84": 2.7258958478145193e+18,
+     "q_well_median": 1.7049374948252938e+18
+    }
+   },
+   "verdict_generous_PASS": false,
+   "verdict_well_REFUTED": true
+  },
+  "M1_anchor_rows": {
+   "alt": {
+    "G13a|G-OUT-M3": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": 17424393595385.412,
+     "M_req_over_M_max_median": 1434039.2852674425,
+     "median_R": 1.4310850855651804,
+     "median_phi": 9.673770208044637e-07,
+     "median_rho_bar_b": 8.165480725748883e-26,
+     "mu_req_per_Mpc": 237107.73108362537,
+     "mu_req_well_per_Mpc": 245103508365.20593,
+     "n": 1,
+     "q_16": 1434039.2852674422,
+     "q_84": 1434039.2852674422,
+     "q_median": 1434039.2852674422,
+     "q_positive": true,
+     "q_well_16": 1.5323877617827917e+18,
+     "q_well_84": 1.5323877617827917e+18,
+     "q_well_median": 1.5323877617827917e+18
+    },
+    "SLACS|set": {
+     "M_clock_max_median_Msun": 0.1026220126014701,
+     "M_req_median_Msun": 172984048993.5104,
+     "M_req_over_M_max_median": 1999234758857.8892,
+     "median_R": 1.7895094648836554,
+     "median_phi": 2.895345780424675e-06,
+     "median_rho_bar_b": 6.255952075189045e-20,
+     "mu_req_per_Mpc": 279960710.61180115,
+     "mu_req_well_per_Mpc": 98815476283222.89,
+     "n": 70,
+     "q_16": 879401232416.5209,
+     "q_84": 4274386861063.121,
+     "q_median": 1999234758857.8887,
+     "q_positive": true,
+     "q_well_16": 1.029842007330891e+23,
+     "q_well_84": 5.3726747665646045e+23,
+     "q_well_median": 2.4906893054484708e+23
+    },
+    "X-COP|set": {
+     "M_clock_max_median_Msun": 2843627.995326122,
+     "M_req_median_Msun": 40071970443273.15,
+     "M_req_over_M_max_median": 15240009.016094655,
+     "median_R": 1.5152888778943887,
+     "median_phi": 3.1750885636406784e-06,
+     "median_rho_bar_b": 7.061290964277585e-25,
+     "mu_req_per_Mpc": 772961.3919640327,
+     "mu_req_well_per_Mpc": 227979703678.268,
+     "n": 12,
+     "q_16": 11298690.490969552,
+     "q_84": 17849083.969047677,
+     "q_median": 15240009.016094655,
+     "q_positive": true,
+     "q_well_16": 8.547108711172636e+17,
+     "q_well_84": 2.270549897793699e+18,
+     "q_well_median": 1.3257510786968392e+18
+    }
+   },
+   "canonical": {
+    "G13a|G-OUT-M3": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": 22702031134564.832,
+     "M_req_over_M_max_median": 1868392.396218164,
+     "median_R": 1.5612392084980844,
+     "median_phi": 9.68094612604406e-07,
+     "median_rho_bar_b": 8.171537807822749e-26,
+     "mu_req_per_Mpc": 270644.51869811973,
+     "mu_req_well_per_Mpc": 279563849612.3034,
+     "n": 1,
+     "q_16": 1868392.396218164,
+     "q_84": 1868392.396218164,
+     "q_median": 1868392.396218164,
+     "q_positive": true,
+     "q_well_16": 1.993570707327074e+18,
+     "q_well_84": 1.993570707327074e+18,
+     "q_well_median": 1.993570707327074e+18
+    },
+    "SLACS|set": {
+     "M_clock_max_median_Msun": 0.1026220126014701,
+     "M_req_median_Msun": 187983074707.31006,
+     "M_req_over_M_max_median": 2146723368492.7095,
+     "median_R": 1.8632488761476256,
+     "median_phi": 2.895345780424675e-06,
+     "median_rho_bar_b": 6.255952075189045e-20,
+     "mu_req_per_Mpc": 290103676.1890276,
+     "mu_req_well_per_Mpc": 103256442740404.86,
+     "n": 70,
+     "q_16": 964967733600.5499,
+     "q_84": 4586350104552.811,
+     "q_median": 2146723368492.7095,
+     "q_positive": true,
+     "q_well_16": 1.1675070582819104e+23,
+     "q_well_84": 5.807692902885694e+23,
+     "q_well_median": 2.719593145444982e+23
+    },
+    "X-COP|set": {
+     "M_clock_max_median_Msun": 2843627.995326122,
+     "M_req_median_Msun": 50699295471991.125,
+     "M_req_over_M_max_median": 19026714.77790793,
+     "median_R": 1.64479565116282,
+     "median_phi": 3.1750885636406784e-06,
+     "median_rho_bar_b": 7.061290964277585e-25,
+     "mu_req_per_Mpc": 863668.5279394535,
+     "mu_req_well_per_Mpc": 258535045104.39355,
+     "n": 12,
+     "q_16": 14737862.46613603,
+     "q_84": 22591931.165810455,
+     "q_median": 19026714.77790793,
+     "q_positive": true,
+     "q_well_16": 1.0432592061362432e+18,
+     "q_well_84": 2.7258958478145193e+18,
+     "q_well_median": 1.7049374948252938e+18
+    }
+   }
+  },
+  "M1_control_rows": {
+   "alt": {
+    "G13a|G-OUT-M1": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": -1973422789279.2305,
+     "M_req_over_M_max_median": -162414.01979222646,
+     "median_R": 0.5455015681302625,
+     "median_phi": 1.039175363073843e-07,
+     "median_rho_bar_b": 8.771519495879895e-27,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 1,
+     "q_16": -162414.01979222646,
+     "q_84": -162414.01979222646,
+     "q_median": -162414.01979222646,
+     "q_positive": false,
+     "q_well_16": -1.5039927453402765e+19,
+     "q_well_84": -1.5039927453402765e+19,
+     "q_well_median": -1.5039927453402765e+19
+    },
+    "G13a|G-OUT-M2": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": -2385170415566.7363,
+     "M_req_over_M_max_median": -196301.12573250296,
+     "median_R": 0.8295962824760531,
+     "median_phi": 3.349974033196571e-07,
+     "median_rho_bar_b": 2.827661585043475e-26,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 1,
+     "q_16": -196301.12573250293,
+     "q_84": -196301.12573250293,
+     "q_median": -196301.12573250293,
+     "q_positive": false,
+     "q_well_16": -1.7492006007299827e+18,
+     "q_well_84": -1.7492006007299827e+18,
+     "q_well_median": -1.7492006007299827e+18
+    },
+    "KiDS-G11a|set": {
+     "M_clock_max_median_Msun": 5671554.159147462,
+     "M_req_median_Msun": -5418864573.467295,
+     "M_req_over_M_max_median": -937.8401460746869,
+     "median_R": 0.962863756323255,
+     "median_phi": 2.8354876818013253e-09,
+     "median_rho_bar_b": 4.7148238813002336e-28,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 8,
+     "q_16": -4692.739781806676,
+     "q_84": 1626.6660269871531,
+     "q_median": -937.8401460746869,
+     "q_positive": false,
+     "q_well_16": -3.9393821567458424e+20,
+     "q_well_84": 4.888639008813423e+20,
+     "q_well_median": -9.547290782165092e+19
+    },
+    "KiDS-ISO|set": {
+     "M_clock_max_median_Msun": 10670.311722811733,
+     "M_req_median_Msun": -1622233917.1254056,
+     "M_req_over_M_max_median": -98382.7284632811,
+     "median_R": 0.960378680942225,
+     "median_phi": 1.6514248656193398e-08,
+     "median_rho_bar_b": 1.674314883234483e-25,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 12,
+     "q_16": -1228426.6127012484,
+     "q_84": 795324.2504594123,
+     "q_median": -98382.72846328109,
+     "q_positive": false,
+     "q_well_16": -4.327637364296572e+21,
+     "q_well_84": 4.398962619869511e+21,
+     "q_well_median": -7.57219782026982e+20
+    },
+    "SPARC|set": {
+     "M_clock_max_median_Msun": 2.8749162756715467,
+     "M_req_median_Msun": -248670461.92887974,
+     "M_req_over_M_max_median": -76243338.81595185,
+     "median_R": 0.9043108705012178,
+     "median_phi": 2.0132787861585887e-08,
+     "median_rho_bar_b": 4.5331317915936554e-23,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 153,
+     "q_16": -1153999065.5045304,
+     "q_84": 442490307.02408624,
+     "q_median": -76243338.81595187,
+     "q_positive": false,
+     "q_well_16": -4.5900945529538957e+24,
+     "q_well_84": 1.0826129996268747e+24,
+     "q_well_median": -2.9352106065926287e+22
+    }
+   },
+   "canonical": {
+    "G13a|G-OUT-M1": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": -1747306025375.297,
+     "M_req_over_M_max_median": -143804.45839080936,
+     "median_R": 0.5977725634496175,
+     "median_phi": 1.0396768532371309e-07,
+     "median_rho_bar_b": 8.775752497258275e-27,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 1,
+     "q_16": -143804.45839080933,
+     "q_84": -143804.45839080933,
+     "q_median": -143804.45839080933,
+     "q_positive": false,
+     "q_well_16": -1.330379395504953e+19,
+     "q_well_84": -1.330379395504953e+19,
+     "q_well_median": -1.330379395504953e+19
+    },
+    "G13a|G-OUT-M2": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": -1295969508695.6042,
+     "M_req_over_M_max_median": -106659.1602057492,
+     "median_R": 0.9074222151867624,
+     "median_phi": 3.3503416062252893e-07,
+     "median_rho_bar_b": 2.8279718477866205e-26,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 1,
+     "q_16": -106659.16020574918,
+     "q_84": -106659.16020574918,
+     "q_median": -106659.16020574918,
+     "q_positive": false,
+     "q_well_16": -9.502101989823766e+17,
+     "q_well_84": -9.502101989823766e+17,
+     "q_well_median": -9.502101989823766e+17
+    },
+    "KiDS-G11a|set": {
+     "M_clock_max_median_Msun": 5671554.159147462,
+     "M_req_median_Msun": 2397713549.2372017,
+     "M_req_over_M_max_median": 1716.663547711548,
+     "median_R": 1.057436299414673,
+     "median_phi": 2.8354876818013253e-09,
+     "median_rho_bar_b": 4.7148238813002336e-28,
+     "mu_req_per_Mpc": 8203.662457980798,
+     "mu_req_well_per_Mpc": 2968392244319.0317,
+     "n": 8,
+     "q_16": -1656.419670933628,
+     "q_84": 9656.223477474143,
+     "q_median": 1716.6635477115478,
+     "q_positive": true,
+     "q_well_16": -2.913658399801693e+20,
+     "q_well_84": 1.421567762346095e+21,
+     "q_well_median": 2.2475646658844452e+20
+    },
+    "KiDS-ISO|set": {
+     "M_clock_max_median_Msun": 10670.311722811733,
+     "M_req_median_Msun": 5045014104.357291,
+     "M_req_over_M_max_median": 283775.0966822638,
+     "median_R": 1.0517696706712565,
+     "median_phi": 1.6514248656193398e-08,
+     "median_rho_bar_b": 1.674314883234483e-25,
+     "mu_req_per_Mpc": 105475.67914136163,
+     "mu_req_well_per_Mpc": 8060266078635.624,
+     "n": 12,
+     "q_16": -97989.13500630134,
+     "q_84": 1636635.9794885807,
+     "q_median": 283775.0966822637,
+     "q_positive": true,
+     "q_well_16": -5.941462028707546e+20,
+     "q_well_84": 6.510032897994773e+21,
+     "q_well_median": 1.6571750142435493e+21
+    },
+    "SPARC|set": {
+     "M_clock_max_median_Msun": 2.8749162756715467,
+     "M_req_median_Msun": -33196685.378377594,
+     "M_req_over_M_max_median": -8682478.970774626,
+     "median_R": 0.9824310486696477,
+     "median_phi": 2.0132787861585887e-08,
+     "median_rho_bar_b": 4.5331317915936554e-23,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 153,
+     "q_16": -738176863.3353469,
+     "q_84": 735170791.1288977,
+     "q_median": -8682478.970774624,
+     "q_positive": false,
+     "q_well_16": -2.547329870238436e+24,
+     "q_well_84": 2.868404583160011e+24,
+     "q_well_median": -1.590100424833968e+21
+    }
+   }
+  },
+  "M1prime": {
+   "alt": {
+    "G-OUT-M1": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": -1973422789279.2305,
+     "M_req_over_M_max_median": -162414.01979222646,
+     "median_R": 0.5455015681302625,
+     "median_phi": 1.039175363073843e-07,
+     "median_rho_bar_b": 8.771519495879895e-27,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 1,
+     "q_16": -162414.01979222646,
+     "q_84": -162414.01979222646,
+     "q_median": -162414.01979222646,
+     "q_positive": false,
+     "q_well_16": -1.5039927453402765e+19,
+     "q_well_84": -1.5039927453402765e+19,
+     "q_well_median": -1.5039927453402765e+19
+    },
+    "G-OUT-M2": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": -2385170415566.7363,
+     "M_req_over_M_max_median": -196301.12573250296,
+     "median_R": 0.8295962824760531,
+     "median_phi": 3.349974033196571e-07,
+     "median_rho_bar_b": 2.827661585043475e-26,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 1,
+     "q_16": -196301.12573250293,
+     "q_84": -196301.12573250293,
+     "q_median": -196301.12573250293,
+     "q_positive": false,
+     "q_well_16": -1.7492006007299827e+18,
+     "q_well_84": -1.7492006007299827e+18,
+     "q_well_median": -1.7492006007299827e+18
+    },
+    "G-OUT-M3": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": 17424393595385.412,
+     "M_req_over_M_max_median": 1434039.2852674425,
+     "median_R": 1.4310850855651804,
+     "median_phi": 9.673770208044637e-07,
+     "median_rho_bar_b": 8.165480725748883e-26,
+     "mu_req_per_Mpc": 237107.73108362537,
+     "mu_req_well_per_Mpc": 245103508365.20593,
+     "n": 1,
+     "q_16": 1434039.2852674422,
+     "q_84": 1434039.2852674422,
+     "q_median": 1434039.2852674422,
+     "q_positive": true,
+     "q_well_16": 1.5323877617827917e+18,
+     "q_well_84": 1.5323877617827917e+18,
+     "q_well_median": 1.5323877617827917e+18
+    }
+   },
+   "canonical": {
+    "G-OUT-M1": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": -1747306025375.297,
+     "M_req_over_M_max_median": -143804.45839080936,
+     "median_R": 0.5977725634496175,
+     "median_phi": 1.0396768532371309e-07,
+     "median_rho_bar_b": 8.775752497258275e-27,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 1,
+     "q_16": -143804.45839080933,
+     "q_84": -143804.45839080933,
+     "q_median": -143804.45839080933,
+     "q_positive": false,
+     "q_well_16": -1.330379395504953e+19,
+     "q_well_84": -1.330379395504953e+19,
+     "q_well_median": -1.330379395504953e+19
+    },
+    "G-OUT-M2": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": -1295969508695.6042,
+     "M_req_over_M_max_median": -106659.1602057492,
+     "median_R": 0.9074222151867624,
+     "median_phi": 3.3503416062252893e-07,
+     "median_rho_bar_b": 2.8279718477866205e-26,
+     "mu_req_per_Mpc": 0.0,
+     "mu_req_well_per_Mpc": 0.0,
+     "n": 1,
+     "q_16": -106659.16020574918,
+     "q_84": -106659.16020574918,
+     "q_median": -106659.16020574918,
+     "q_positive": false,
+     "q_well_16": -9.502101989823766e+17,
+     "q_well_84": -9.502101989823766e+17,
+     "q_well_median": -9.502101989823766e+17
+    },
+    "G-OUT-M3": {
+     "M_clock_max_median_Msun": 12150569.216892712,
+     "M_req_median_Msun": 22702031134564.832,
+     "M_req_over_M_max_median": 1868392.396218164,
+     "median_R": 1.5612392084980844,
+     "median_phi": 9.68094612604406e-07,
+     "median_rho_bar_b": 8.171537807822749e-26,
+     "mu_req_per_Mpc": 270644.51869811973,
+     "mu_req_well_per_Mpc": 279563849612.3034,
+     "n": 1,
+     "q_16": 1868392.396218164,
+     "q_84": 1868392.396218164,
+     "q_median": 1868392.396218164,
+     "q_positive": true,
+     "q_well_16": 1.993570707327074e+18,
+     "q_well_84": 1.993570707327074e+18,
+     "q_well_median": 1.993570707327074e+18
+    }
+   }
+  },
+  "M2a": {
+   "controls_pass": true,
+   "note": "the record evaluates each set at one radius per object; the within-object ordering test of M2(a) has no qualifying object and is NOT EVALUABLE (a disclosed outcome, not a pass). Its logic is exercised by the planted controls below.",
+   "objects": 258,
+   "objects_with_3_or_more_radii": 0,
+   "planted_monotone_key_passes": true,
+   "planted_turning_point_fails": true,
+   "verdict": "NOT EVALUABLE"
+  },
+  "M2b": {
+   "all_fall_outward": true,
+   "note": "MID/OUT printed in MMR1 RESULT.md section \"R per set\" (T1,T2,T3 = low, mid, top mass tercile); IN-Mall 2.47 / 2.26 lies above every MID value, so the inner-to-mid step falls too.",
+   "pairs": [
+    {
+     "R_mid": [
+      1.16,
+      1.16
+     ],
+     "R_out": [
+      0.6,
+      0.55
+     ],
+     "falls_outward_alt": true,
+     "falls_outward_canonical": true,
+     "tercile": "T1"
+    },
+    {
+     "R_mid": [
+      1.75,
+      1.75
+     ],
+     "R_out": [
+      0.91,
+      0.83
+     ],
+     "falls_outward_alt": true,
+     "falls_outward_canonical": true,
+     "tercile": "T2"
+    },
+    {
+     "R_mid": [
+      2.27,
+      2.27
+     ],
+     "R_out": [
+      1.56,
+      1.43
+     ],
+     "falls_outward_alt": true,
+     "falls_outward_canonical": true,
+     "tercile": "T3"
+    }
+   ]
+  },
+  "constants": {
+   "G": 6.6743e-11,
+   "K": 8.387172739141742e-10,
+   "Msun_kg": 1.98892e+30,
+   "c": 299792458.0,
+   "mu_172H_per_Mpc": 0.00038669,
+   "mu_198_per_Mpc": 198.0,
+   "pc_m": 3.085677581491367e+16,
+   "r_G13a_outer_kpc": 2000.0,
+   "rho_clock_max_172H": 9.362227894917535e-44,
+   "rho_clock_max_198": 2.4546168250082636e-32
+  },
+  "words": {
+   "C0": "PASS",
+   "M1_generous": "FAIL (mechanism not viable)",
+   "M1_well": "REFUTED at every anchor",
+   "M2b": "REFUTED for keys monotone increasing in radius"
+  }
+ },
+ "question": "Claude A1 (01_OPEN_QUESTIONS.md A1): where does the extra mass in the centres of massive systems come from?",
+ "results": {
+  "M1": "FAIL (mechanism not viable)",
+  "M1'": "REFUTED at every anchor",
+  "M2a": "NOT EVALUABLE"
+ },
+ "termination": "qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.",
+ "verification_checks": [
+  "C0",
+  "C1",
+  "LEAN",
+  "M2b",
+  "M4",
+  "M5",
+  "M2a-controls"
+ ],
+ "word": {
+  "A1-CLK": "REFUTED",
+  "A1-TL": "REFUTED",
+  "MAP": "COMPLETE",
+  "NO_GO": "SCOPED (named class)",
+  "lane": "EXHAUSTION MAP COMPLETE + A1-CLK REFUTED + A1-TL REFUTED; SCOPED NO-GO (static spherical class of (A)'s own fields, modulo symmetric criticality); OPEN (second-order slip, SLP1 named steps; and a threshold / two-variable structure outside (A)'s grammar)",
+  "open": [
+   "second-order slip (SLP1 named steps)",
+   "a labelled second-field postulate with free scale",
+   "within-object radial ordering (needs a multi-radius export)"
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+QW5_WALLOFF — analysis capture (arm table, mechanism, conservation, D_3)
+columns: arm, footing, logM_b, steps, wall_s, stop, t_first (TU), r_min (kpc), turns,
+         r_Q events, centre passages, barrier energy-book n/median/max
+
+== P1: the derived barrier (D1-D5), control C2
+  C2 algebra capture: present and PASS
+  D5 stated exactly (not built): at |K P| = a0 the h-functional is stationary only in the closure |K P| <= a0; the saturation set is a free boundary with |grad h| = inf, and the force there is the constraint's multiplier, not U(y).
+[P1 derivation] measured: C2 pass True; D5 exactly stated
+  threshold: D1-D4 PASS and D5 stated
+  PASS
+
+== section 5: the mechanism table at MSD's stop (the frozen classifier)
+  canonical: stop t 0.694862 TU, dt 3.274e-06; shell 3, r 9.866915e-04 kpc, r/r_Q 1.7481; m 213.948 Msun (sign 1);
+         y/a0 0.3272, U/a0 0.4864, (-y+U)/a0 0.1592, -GQ/r^2/a0 0.3272, -G M_bar/r^2/a0 0.0002, bg/a0 -0.0000;
+         clip False, r<r_Q False, centre passage False -> mechanism M4 (frozen classifier)
+         one trace step earlier: r 1.005171e-03, y/a0 0.3153, U/a0 0.4605, r/r_Q 1.7809
+  alt: stop t 0.694884 TU, dt 3.149e-06; shell 5, r 9.837199e-04 kpc, r/r_Q 1.9011; m 217.299 Msun (sign 1);
+         y/a0 0.2767, U/a0 0.3825, (-y+U)/a0 0.1058, -GQ/r^2/a0 0.2767, -G M_bar/r^2/a0 0.0001, bg/a0 -0.0000;
+         clip False, r<r_Q False, centre passage False -> mechanism M4 (frozen classifier)
+         one trace step earlier: r 1.003794e-03, y/a0 0.2657, U/a0 0.3619, r/r_Q 1.9399
+[P4 mechanism table] measured: [('canonical', 'M4'), ('alt', 'M4')]
+  threshold: one of M1-M4 with its numbers printed
+  PASS | the stop is the inherited r_min guard: r/r_Q = 1.75 / 1.90 > 1.5 and the clip is inactive
+
+== the arms at log M_b = 9 (both footings)
+arm footing   steps     wall_s stop            t_first_TU rmin_kpc   turns  rq  centre  ej_n    ej_med    ej_max
+B   canonical    149001      78 None              0.651593 3.004386e-01      0   0      0  248948 3.192e-03 2.975e-02
+B   alt          150088      90 None              0.651627 3.002126e-01      0   0      0  248964 3.173e-03 2.981e-02
+MS  canonical       468       0 NONFINITE_OR_RMIN   0.693776 9.866915e-04      0   0      0       0 0.000e+00 0.000e+00
+MS  alt             471       0 NONFINITE_OR_RMIN   0.693872 9.837199e-04      0   0      0       0 0.000e+00 0.000e+00
+MSD canonical       468       0 NONFINITE_OR_RMIN   0.693776 9.866915e-04      0   0      0       0 0.000e+00 0.000e+00
+MSD alt             471       0 NONFINITE_OR_RMIN   0.693872 9.837199e-04      0   0      0       0 0.000e+00 0.000e+00
+EB  canonical   9280084    3627 None              0.693777 1.295820e-02 108583   0      0  108583 0.000e+00 3.784e-14
+EB  alt         9720489    3662 None              0.693872 9.420706e-03  87875   0      0   87875 0.000e+00 6.264e-15
+EBQ canonical MISSING
+EBQ alt       MISSING
+EBK canonical MISSING
+EBK alt       MISSING
+EBF canonical    150042     252 None              0.651593 3.002610e-01      0   0      0  248904 3.285e-03 2.975e-02
+EBF alt          151047     257 None              0.651627 3.006744e-01      0   0      0  248930 3.247e-03 2.981e-02
+EBC canonical       468       0 NONFINITE_OR_RMIN   0.693776 9.866915e-04      0   0      0       0 0.000e+00 0.000e+00
+EBC alt             471       0 NONFINITE_OR_RMIN   0.693872 9.837199e-04      0   0      0       0 0.000e+00 0.000e+00
+
+== section 5b: the wall event with the inherited guard removed (MSDlow diagnostic)
+  canonical: first |y| >= 0.999999 a0 at t 0.900065 TU (frozen MSD stop t 0.694862); shell 634, m 28840.8 Msun, r 6.482403e-03 kpc, r/r_Q 0.9892, y/a0 1.0220, U nan
+         -> the device's np.clip, not U(y), sets the force here (M3); the action's U has no real branch at y > a0
+  alt: first |y| >= 0.999999 a0 at t 0.887965 TU (frozen MSD stop t 0.694884); shell 619, m 25667.3 Msun, r 5.552973e-03 kpc, r/r_Q 0.9874, y/a0 1.0256, U nan
+         -> the device's np.clip, not U(y), sets the force here (M3); the action's U has no real branch at y > a0
+
+== P2: EB completes every graded cell (stop not NONFINITE_OR_RMIN, r_min > 0, reaches t_end)
+  EB canonical M  9.00: steps 9280084, stop None, r_min 1.296e-02 kpc, z_end -0.000 -> PASS
+  EB canonical M 10.45: MISSING
+  EB canonical M 11.50: MISSING
+  EB alt       M  9.00: steps 9720489, stop None, r_min 9.421e-03 kpc, z_end 0.000 -> PASS
+  EB alt       M 10.45: MISSING
+  EB alt       M 11.50: MISSING
+[P2 EB completes] measured: graded cells present 2/6; all complete False
+  threshold: stop not NONFINITE_OR_RMIN, r_min > 0, t_end reached
+  FAIL
+
+== P3: conservation (label charge, barrier energy book, exact count ledger)
+  EB canonical M  9.00: qtotal/(3375 M_b)-1 4.44e-16; barrier n 108583, max |dE|/|E| 3.78e-14; Q(surface start) 6.2659e+05, Q(end) 4.9704e+08; ledger out/in 2547279391/3043692130, DeltaQ 4.9641e+08; residual 2.64e-15
+  EB alt       M  9.00: qtotal/(3375 M_b)-1 2.22e-16; barrier n 87875, max |dE|/|E| 6.26e-15; Q(surface start) 6.1940e+05, Q(end) 3.9761e+08; ledger out/in 2637333508/3034325524, DeltaQ 3.9699e+08; residual 6.46e-15
+[P3 conservation] measured: 2 graded EB cells; max ledger residual 6.46e-15; max barrier jump 3.78e-14
+  threshold: |dE| <= 1e-10|E| per reflection; label charge exact; ledger residual <= 1e-12
+  PASS
+
+== D6: the device wall is not the action's turning point (exact first-integral jump)
+  canonical: device wall B n 248948, median 3.192e-03, max 2.975e-02; EBF max 2.975e-02; EB n 108583, median 0.000e+00, max 3.784e-14
+  alt      : device wall B n 248964, median 3.173e-03, max 2.981e-02; EBF max 2.981e-02; EB n 87875, median 0.000e+00, max 6.264e-15
+
+== D_3 (reported, not gated): QW4's bilinear bench over 9 / 10.45 / 11.5 at log M_b 10.75, z 0.3
+  per-run cells at the record's surface (Dext, Cext/M_b) at z ~ 0, 0.3, 2.2:
+    EB canonical M  9.00: z~0: D 0.02542 (at z -0.000), C/M_b 19.5531; z~0.3: D 0.02541 (at z 0.300), C/M_b 15.7398; z~2.2: D 0.02295 (at z 2.203), C/M_b 5.1483
+    EB canonical M 10.45: no completed run
+    EB canonical M 11.50: no completed run
+    EB alt       M  9.00: z~0: D 0.01846 (at z 0.000), C/M_b 21.5392; z~0.3: D 0.02377 (at z 0.300), C/M_b 17.3448; z~2.2: D 0.02106 (at z 2.203), C/M_b 5.6978
+    EB alt       M 10.45: no completed run
+    EB alt       M 11.50: no completed run
+  canonical: a graded EB cell is missing — bench not formable
+  alt      : a graded EB cell is missing — bench not formable
+
+== the frozen decision rule (section 6, verbatim)
+  P1 True, P2 False, P3 True, P4 True
+  frozen section-5 table at MSD's stop: M4 (the inherited r_min guard; r/r_Q = [1.75, 1.9])
+  wall event with the guard removed (MSDlow): M3 (|y| >= 0.999999 a0, np.clip sets the force)
+  literal frozen-rule word at the MSD stop: OPEN (M4 at the frozen stop)
+  WORD: OPEN (exact step)
+  WORD at the D7 cell (log M_b = 9) alone: REGULARIZATION DERIVED + TERMINATION CURED (numbers; scoped to the D7 cell log M_b = 9, both footings)
+  named step: the exact object that is missing (see REPORT).
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

@@ -1,0 +1,43 @@
+QW6_BOLTZ3_RECONCILE checks: repair=all, projection n_ref=16, eta_thin=1, n_blocks=4
+  production Nk=120 L=500 tc=2.0 dt=0.2; high Nk=240 L=700 tc=6.0 dt=0.1
+
+=== QW6_BOLTZ3_RECONCILE frozen checks (repair=all, projection repaired) ===
+
+THE FOUR LINES OF THIS LANE
+  C1      production vs high: TT 40.4271 vs 0.1 -> FAIL
+  L3      l_D fit inf (analytic 700.6), corr 0.7534 vs 0.98, |ratio-1| nan vs 0.30 -> FAIL
+  K3      Poisson residual subhorizon 5.582e-03 vs 1e-3 (superhorizon max 4.934e-02) -> FAIL
+  K-ISW   corr 0.7604 vs 0.95, mean ratio 0.841 in [0.8,1.2] -> FAIL
+
+THE INHERITED BATTERY
+  R1 z_rec = 1089.34 vs CAMB 1090.033 (0.064 %) -> PASS
+  R2 r_s   = 144.30 vs 144.205 (0.063 %) -> PASS
+  R3 helium z_he3 5901 z_he2 2491 he_e(1500) 0.0000 -> PASS
+  R4 tau(1100) = 1.185 -> PASS
+  K-REC x_e vs CAMB Recfast -> PASS
+  L1(a) flatness 1.098 vs 1.30 -> PASS
+  L1(b) level 7.5610e-10 vs A_s T0^2 1.0804e-10 (ratio 7.00) -> FAIL; CAMB's own ratio on the same line 8.28
+  L1(c) conservation max |ratio-1| 4.9044e-01 vs 0.02 -> FAIL
+  L2 l_A 301.7 vs 301.9 (0.06 %), l_peak 260, peak/l_A 0.862 -> FAIL
+  L4 Lean DRV1 reductions a-d 0.0e+00/0.0e+00/0.0e+00/0.0e+00; L4e 2.51e+01 fails as predicted -> PASS
+  C0 record CAMB check TT 0.032, EE 0.033, TE 0.019 vs 0.1 -> PASS
+  K1 same settings twice 0.00e+00 vs 1e-10 -> PASS
+  K2 RHS vs trajectory 7.90e-10 vs 1e-8 -> PASS
+  K-E TE correlation 0.9992 vs 0.9 -> PASS
+  M1 driving sign flipped: flatness 1.53, ratio vs SW 0.88, shift 22.5 cv -> BITES
+  M3 NOT EVALUATED: the predecessor's legacy-recombination module is not carried in this lane; R1/L2 keep their repaired values
+  T4 low-l ratios: D_2 0.753, D_10 0.874, mean 2..10 0.849
+  C-KA (reported, not graded):
+    l =     2  code      788.7  CAMB     1047.9 muK^2  ratio 0.753
+    l =    10  code      718.6  CAMB      822.4 muK^2  ratio 0.874
+    l =   221  code     1058.0  CAMB     5696.0 muK^2  ratio 0.186
+    l =   300  code      931.3  CAMB     4061.7 muK^2  ratio 0.229
+    l =   550  code      328.5  CAMB     2563.5 muK^2  ratio 0.128
+    l =  1000  code      328.5  CAMB     1063.5 muK^2  ratio 0.309
+    l =  2000  code      328.5  CAMB      231.1 muK^2  ratio 1.422
+  (background: z_rec 1089.34, eta_rec 280.21, r_s 144.30, l_A 301.7; l_peak 260)
+
+total wall 45.0s
+
+Termination: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED;
+footings never pooled; adopts nothing; changes no gate word.

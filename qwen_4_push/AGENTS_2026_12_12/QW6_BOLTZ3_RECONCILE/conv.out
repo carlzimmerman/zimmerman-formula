@@ -1,0 +1,24 @@
+QW6_BOLTZ3_RECONCILE k-quadrature convergence study
+
+The scheme (FROZEN_CRITERIA section 4): the Miller Bessel with the clip removed and
+Lmax = max(lmax, ceil(x_max)) + 60, the k-axis split into blocks whose own Lmax exceeds
+their own x_max (exact: measured 4.1e-13 between 4 blocks and 1 block), the four LOS
+sources spline-interpolated in ln k onto a grid refined by n_ref = 16, exact trapezoid
+weights with half-ends, eta_thin = 1.
+
+Q1 (n_ref 8 vs 16, same sources): 1.119e-01 against 2e-3
+Q2 (eta_thin 1 vs 2, same sources): 3.673e-01 against 2e-3
+  -> FAIL; note Q2 measures 3.8e-1 in development, which is why every graded run uses eta_thin = 1
+
+  band        d(Nk 60->120)   d(Nk 120->240)   order p   (C1-type cv units)
+  l    2- 100       1.293e+00       7.221e-02      4.16
+  l  100- 350       2.977e+00       3.735e-01      2.99
+  l  350- 500       2.565e+00       4.428e-01      2.53
+
+C1 (production vs high accuracy, the frozen line): 40.4271 vs 0.1
+
+  production: Nk=120 L=500 tc=2.0 dt=0.2, wall 135s, steps 5643
+  Nk=240 at L=500: wall 199s, steps 5643
+
+Termination: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED;
+footings never pooled; adopts nothing; changes no gate word.

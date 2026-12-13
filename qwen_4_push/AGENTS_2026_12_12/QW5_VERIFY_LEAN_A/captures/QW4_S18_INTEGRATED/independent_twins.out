@@ -1,0 +1,8 @@
+# independent twin/control rebuild, lane QW4_S18_INTEGRATED
+# each twin must fail with an error inside the twin file; each control must compile
+twin T1_analytic_class exit 1 -> FAILS AS REQUIRED :: <scratch>/mirror/qwen_4_push/AGENTS_2026_12_11/QW4_S18_INTEGRATED/twins/T1_analytic_class.lean:33:25: error: Type mismatch
+twin T2_boundary_at_f_zero exit 1 -> FAILS AS REQUIRED :: <scratch>/mirror/qwen_4_push/AGENTS_2026_12_11/QW4_S18_INTEGRATED/twins/T2_boundary_at_f_zero.lean:24:70: error: unsolved goals
+control C1_smooth_class_nonzero exit 0 -> COMPILES AS REQUIRED
+control C2_flux_divergence_zero exit 0 -> COMPILES AS REQUIRED
+# twins failing: 2/2; controls compiling: 2/2
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

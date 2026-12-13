@@ -1,0 +1,30 @@
+====================================================================================================
+VERIFY T1 · Madelung split of the GP equation, independent derivation
+====================================================================================================
+  continuity  rho_t + div(rho grad th)  - 2 rho * (imag part) : 0
+  inertia  th_t + |grad th|^2/2 + mu_eff^2 - Q  + real part : 0
+  dP/drho - mu0^2 rho/rho_s = 0
+  grad(|grad th|^2/2) == (grad th.grad) grad th in components : True
+
+====================================================================================================
+VERIFY T1b · the record's 1D F[C,Q] with mu -> mu_eff(rho_c): degeneracy
+====================================================================================================
+  kinetic term after substitution: 2*pi*rho_s*Derivative(C(r), r)/(M*mu0**2)
+  EL residual (dL/dC - d/dr dL/dC_r): -Subs(Derivative(W(_xi_1), _xi_1), _xi_1, -(C(r) - Q(r))/r**2)
+
+====================================================================================================
+VERIFY T2 · BBN with mu_eff(a) = mu0 a^-3/2, independent mpmath path
+====================================================================================================
+  Omega_c = 0.266167654061235744  Omega_r = 0.0000920746576579854762
+  Omega_stiff,0 = 6.85205336651404364e-14  (Epoch H_A: 6.852053366514e-14)
+  R_0 constant-mu = 7.44184506443264182e-10  (Epoch H_A: 7.441845064433e-10)
+  constant mu: R(3e8) = 66976606.026404481  (Epoch: 6.697660602640e7)  DeltaN = 498922445.887536017 (Epoch 4.989224458875e8)
+  p=3/2  z=0      z=               0.0  R=     7.44184506443e-10  DeltaN(post-e)=      5.54358269513e-9
+  p=3/2  z_rec    z=     1089.34021898  R=     6.82525044466e-13  DeltaN(post-e)=     5.08426874348e-12
+  p=3/2  z_eq     z=     3424.16225222  R=     2.17269855161e-13  DeltaN(post-e)=     1.61848761808e-12
+  p=3/2  z=3e8    z=       300000000.0  R=     2.48061501321e-18  DeltaN(post-e)=     1.84786089222e-17
+  p=3/2  1MeV     z=     4255319147.94  R=     1.74883359014e-19  DeltaN(post-e)=     1.30274193335e-18
+  p=3/2  D        z=     297619046.619  R=     2.50045994165e-18  DeltaN(post-e)=     1.86264378556e-17
+  frozen line |Delta N_eff| < 0.1: max at z=0, R = 7.442e-10
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

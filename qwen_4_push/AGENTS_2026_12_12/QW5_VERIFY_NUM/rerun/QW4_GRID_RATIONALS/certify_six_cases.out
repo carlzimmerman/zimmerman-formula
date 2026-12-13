@@ -1,0 +1,347 @@
+QW4_GRID_RATIONALS certification run (mutation: none)
+node: LMG[75] == 10.75 exactly, ZG[6] == 0.3 (|ZG-0.3| <= 1e-12 as in unheld.py); bin k = 1, tenths sum = 10
+method: exact rational interval arithmetic; series tails < 2^-120; MPC = 30857*10^18 m exact; printed decimals outward-rounded
+anchors sha256[0:16]: closure_2026_11_29/RGK1_kids_stack_rows_adopted_rule/rgk1_layout.npz=6865f23dafcf5387, closure_2026_11_29/RGK1_kids_stack_rows_adopted_rule/rgk1_layout_eval.py=d270e09ce5e4e716, astra_63_push/unheld.py=1966e4df78e93fdf, astra_63_push/Unheld.lean=56e6c24643d4e35b, astra_63_push/compensated_results.json=70ffaa61ccf1c815, astra_63_push/compensated.json=ee01e9ce17bbbfd4
+
+=== case c|canonical  (footing canonical, variant c) ===
+  inputs (exact float64 bit-pattern rationals; robust 12-digit enclosures bracketed):
+    X     = 59.486123673272104  robust [59.4861236732, 59.4861236733]
+    xs    = 4.282626483744032  robust [4.28262648374, 4.28262648375]
+    xta   = 112.12474168671008  robust [112.124741686, 112.124741687]
+    xf    = 15.684831653687061  robust [15.6848316536, 15.6848316537]
+    rM    = 2.8240059578366997e+20  robust [2.82400595783e+20, 2.82400595784e+20]
+    mt    = 2.3393193428434205  robust [2.33931934284, 2.33931934285]
+    xset  = 8.326408699541556  robust [8.32640869954, 8.32640869955]
+    Cin   = 7.8414076648849438  robust [7.84140766488, 7.84140766489]
+    CRs   = 10.667251102505144  robust [10.6672511025, 10.6672511026]
+    t     = 1.0578842420730614  robust [1.05788424207, 1.05788424208]
+    mode  = 1
+  K1  [PASS | robust PASS] mode == 1 (exact)
+       measured: mode = 1
+       threshold: 1   slack: None
+  K2  [PASS | robust PASS] annulus and 0.8R point beyond xset: hi(xset) < lo((24/25) xta)
+       measured: hi(xset) = 8.326408699541556 vs lo((24/25) xta) = 107.63975201924168
+       threshold: xset < (24/25) xta   slack: 99.313343319700124
+  K3  [PASS | robust PASS] min(X, xs, mt, t) > 0
+       measured: lo(X) = 59.486123673272104, lo(xs) = 4.282626483744032, lo(mt) = 2.3393193428434205, lo(t) = 1.0578842420730614
+       threshold: > 0   slack: 1.0578842420730614
+  K4  [PASS | robust PASS] derivative sign on [0.96R, R]: certified pointwise lower bound L > 0 (dM3/dx = (t X/(xs mt)) y/(1+y)^2, y>=1 certified, g decreasing)
+       measured: L = 0.22258957511451627 (y range [25.134050897929111, 26.181303018676157], y >= 1: True)
+       threshold: > 0   slack: 0.22258957511451627
+  K5  [PASS | robust PASS] x = xta >= 112
+       measured: x = [112.12474168671008, 112.12474168671008]
+       threshold: 112   slack: 0.12474168671008101
+  K6  [PASS | robust PASS] muR >= 200: b = 198 R >= 200 (MKV1 conditional benchmark)
+       measured: b = [203.17887620878798, 203.17887620878798]  (R = [1.0261559404484242, 1.0261559404484242] Mpc)
+       threshold: 200   slack: 3.1788762087879801
+  K7  [PASS | robust PASS] T(R) >= 119
+       measured: T(R) = [119.97224734654422119944612720932841307393, 119.97224734654422119944612720932841314638]
+       threshold: 119   slack: 0.97224734654422118
+  K8  [PASS | robust PASS] q = B - 1 <= 120 (q >= 0 reported for the retention lemma)
+       measured: q = [117.95496901362627993068670970853106582726, 117.95496901362627993068670970853106588167]  (lo(q) = 117.95496901362628 >= 0: True)
+       threshold: 120   slack: 2.0450309863737202
+  K9  [PASS | robust PASS] annulus increment 0 <= T(R) - T(0.96R) <= 104/100 (lower side = discrete derivative sign consumed as hmin; upper side = gap budget)
+       measured: T(R) - T(0.96R) = [1.0172783329179412687594175007973471922699, 1.0172783329179412687594175007973473191105]
+       threshold: [0, 104/100]   slack: lo slack 1.0172783329179413, hi slack 0.022721667082058732
+  K10 [PASS | robust PASS] admissibility proxy for |p| < 1: 0 <= h and h < x^2
+       measured: h = [1.0898716053671017380131213296282292816231, 1.0898716053671017380131213296282294084971]  vs x^2 >= 12571.957698311462
+       threshold: [0, x^2)   slack: 12570.867826706095
+  K11 [PASS | robust PASS] conclusion f >= 99/100 (worst corner h_max, T_min, x_min)
+       measured: f_worst = 0.99091484806378216 (exact rational see json (outward 60-digit))
+       threshold: 99/100   slack: 0.00091484806378221487
+  K12 verification-only (never part of a proof):
+    [PASS] V1 export match |A - static.T[0]|, |T(R) - static.T[1]| <= 1e-10: dA = 0.000e+00, dT = 0.000e+00
+    [PASS] V3 unheld.py stdout f agreement <= 1e-6 (frozen tolerance; their print rounds to 6 decimals): |f_mine - f_printed| = 1.519e-07
+    [PASS] V4 MPC deviation |float(3.0857e22) - 30857*10^18| <= 2^21 m and relative impact on b <= 1e-12: dev = 2.621440e+05 m, relative = 8.495e-18
+    [PASS] V2 stored mt vs fresh m_nfw(xta/xs) relative difference <= 1e-12: rel dev = 0.000e+00
+  VERDICT c|canonical: ENCLOSED
+
+=== case m|canonical  (footing canonical, variant m) ===
+  inputs (exact float64 bit-pattern rationals; robust 12-digit enclosures bracketed):
+    X     = 59.486123673272104  robust [59.4861236732, 59.4861236733]
+    xs    = 4.282626483744032  robust [4.28262648374, 4.28262648375]
+    xta   = 112.12474168671008  robust [112.124741686, 112.124741687]
+    xf    = 15.684831653687061  robust [15.6848316536, 15.6848316537]
+    rM    = 2.8240059578366997e+20  robust [2.82400595783e+20, 2.82400595784e+20]
+    mt    = 2.3393193428434205  robust [2.33931934284, 2.33931934285]
+    xset  = 7.1381446681121652  robust [7.13814466811, 7.13814466812]
+    Cin   = 6.6556347938459055  robust [6.65563479384, 6.65563479385]
+    CRs   = 9.0489207638571827  robust [9.04892076385, 9.04892076386]
+    t     = 1.0474508067846191  robust [1.04745080678, 1.04745080679]
+    mode  = 1
+  K1  [PASS | robust PASS] mode == 1 (exact)
+       measured: mode = 1
+       threshold: 1   slack: None
+  K2  [PASS | robust PASS] annulus and 0.8R point beyond xset: hi(xset) < lo((24/25) xta)
+       measured: hi(xset) = 7.1381446681121652 vs lo((24/25) xta) = 107.63975201924168
+       threshold: xset < (24/25) xta   slack: 100.50160735112951
+  K3  [PASS | robust PASS] min(X, xs, mt, t) > 0
+       measured: lo(X) = 59.486123673272104, lo(xs) = 4.282626483744032, lo(mt) = 2.3393193428434205, lo(t) = 1.0474508067846191
+       threshold: > 0   slack: 1.0474508067846191
+  K4  [PASS | robust PASS] derivative sign on [0.96R, R]: certified pointwise lower bound L > 0 (dM3/dx = (t X/(xs mt)) y/(1+y)^2, y>=1 certified, g decreasing)
+       measured: L = 0.2203942744989327 (y range [25.134050897929111, 26.181303018676157], y >= 1: True)
+       threshold: > 0   slack: 0.2203942744989327
+  K5  [PASS | robust PASS] x = xta >= 112
+       measured: x = [112.12474168671008, 112.12474168671008]
+       threshold: 112   slack: 0.12474168671008101
+  K6  [PASS | robust PASS] muR >= 200: b = 198 R >= 200 (MKV1 conditional benchmark)
+       measured: b = [203.17887620878798, 203.17887620878798]  (R = [1.0261559404484242, 1.0261559404484242] Mpc)
+       threshold: 200   slack: 3.1788762087879801
+  K7  [PASS | robust PASS] T(R) >= 119
+       measured: T(R) = [119.97224734654420736663580753146413675165, 119.97224734654420736663580753146413682339]
+       threshold: 119   slack: 0.97224734654420741
+  K8  [PASS | robust PASS] q = B - 1 <= 120 (q >= 0 reported for the retention lemma)
+       measured: q = [117.96500197114157503400945948588457343188, 117.96500197114157503400945948588457348575]  (lo(q) = 117.96500197114158 >= 0: True)
+       threshold: 120   slack: 2.0349980288584248
+  K9  [PASS | robust PASS] annulus increment 0 <= T(R) - T(0.96R) <= 104/100 (lower side = discrete derivative sign consumed as hmin; upper side = gap budget)
+       measured: T(R) - T(0.96R) = [1.0072453754026323326263480455795632659048, 1.0072453754026323326263480455795633914945]
+       threshold: [0, 104/100]   slack: lo slack 1.0072453754026323, hi slack 0.032754624597367665
+  K10 [PASS | robust PASS] admissibility proxy for |p| < 1: 0 <= h and h < x^2
+       measured: h = [1.0798448224557494570051053547170902500461, 1.0798448224557494570051053547170903756689]  vs x^2 >= 12571.957698311462
+       threshold: [0, x^2)   slack: 12570.877853489006
+  K11 [PASS | robust PASS] conclusion f >= 99/100 (worst corner h_max, T_min, x_min)
+       measured: f_worst = 0.99099843834251433 (exact rational see json (outward 60-digit))
+       threshold: 99/100   slack: 0.00099843834251435275
+  K12 verification-only (never part of a proof):
+    [PASS] V1 export match |A - static.T[0]|, |T(R) - static.T[1]| <= 1e-10: dA = 0.000e+00, dT = 0.000e+00
+    [PASS] V3 unheld.py stdout f agreement <= 1e-6 (frozen tolerance; their print rounds to 6 decimals): |f_mine - f_printed| = 4.383e-07
+    [PASS] V4 MPC deviation |float(3.0857e22) - 30857*10^18| <= 2^21 m and relative impact on b <= 1e-12: dev = 2.621440e+05 m, relative = 8.495e-18
+    [PASS] V2 stored mt vs fresh m_nfw(xta/xs) relative difference <= 1e-12: rel dev = 0.000e+00
+  VERDICT m|canonical: ENCLOSED
+
+=== case p|canonical  (footing canonical, variant p) ===
+  inputs (exact float64 bit-pattern rationals; robust 12-digit enclosures bracketed):
+    X     = 59.486123673272104  robust [59.4861236732, 59.4861236733]
+    xs    = 4.282626483744032  robust [4.28262648374, 4.28262648375]
+    xta   = 112.12474168671008  robust [112.124741686, 112.124741687]
+    xf    = 15.684831653687061  robust [15.6848316536, 15.6848316537]
+    rM    = 2.8240059578366997e+20  robust [2.82400595783e+20, 2.82400595784e+20]
+    mt    = 2.3393193428434205  robust [2.33931934284, 2.33931934285]
+    xset  = 9.7124344075107842  robust [9.71243440751, 9.71243440752]
+    Cin   = 9.2252959913927235  robust [9.22529599139, 9.2252959914]
+    CRs   = 12.463879718752379  robust [12.4638797187, 12.4638797188]
+    t     = 1.0688734406314602  robust [1.06887344063, 1.06887344064]
+    mode  = 1
+  K1  [PASS | robust PASS] mode == 1 (exact)
+       measured: mode = 1
+       threshold: 1   slack: None
+  K2  [PASS | robust PASS] annulus and 0.8R point beyond xset: hi(xset) < lo((24/25) xta)
+       measured: hi(xset) = 9.7124344075107842 vs lo((24/25) xta) = 107.63975201924168
+       threshold: xset < (24/25) xta   slack: 97.927317611730899
+  K3  [PASS | robust PASS] min(X, xs, mt, t) > 0
+       measured: lo(X) = 59.486123673272104, lo(xs) = 4.282626483744032, lo(mt) = 2.3393193428434205, lo(t) = 1.0688734406314602
+       threshold: > 0   slack: 1.0688734406314602
+  K4  [PASS | robust PASS] derivative sign on [0.96R, R]: certified pointwise lower bound L > 0 (dM3/dx = (t X/(xs mt)) y/(1+y)^2, y>=1 certified, g decreasing)
+       measured: L = 0.22490181395944853 (y range [25.134050897929111, 26.181303018676157], y >= 1: True)
+       threshold: > 0   slack: 0.22490181395944853
+  K5  [PASS | robust PASS] x = xta >= 112
+       measured: x = [112.12474168671008, 112.12474168671008]
+       threshold: 112   slack: 0.12474168671008101
+  K6  [PASS | robust PASS] muR >= 200: b = 198 R >= 200 (MKV1 conditional benchmark)
+       measured: b = [203.17887620878798, 203.17887620878798]  (R = [1.0261559404484242, 1.0261559404484242] Mpc)
+       threshold: 200   slack: 3.1788762087879801
+  K7  [PASS | robust PASS] T(R) >= 119
+       measured: T(R) = [119.97224734654420439989144213605227199609, 119.97224734654420439989144213605227206929]
+       threshold: 119   slack: 0.97224734654420442
+  K8  [PASS | robust PASS] q = B - 1 <= 120 (q >= 0 reported for the retention lemma)
+       measured: q = [117.94440162530059407845762183726651471099, 117.94440162530059407845762183726651476596]  (lo(q) = 117.9444016253006 >= 0: True)
+       threshold: 120   slack: 2.055598374699406
+  K9  [PASS | robust PASS] annulus increment 0 <= T(R) - T(0.96R) <= 104/100 (lower side = discrete derivative sign consumed as hmin; upper side = gap budget)
+       measured: T(R) - T(0.96R) = [1.0278457212436103214338202987857572301400, 1.0278457212436103214338202987857573582982]
+       threshold: [0, 104/100]   slack: lo slack 1.0278457212436103, hi slack 0.012154278756389679
+  K10 [PASS | robust PASS] admissibility proxy for |p| < 1: 0 <= h and h < x^2
+       measured: h = [1.1004324901829465121349930209324178206683, 1.1004324901829465121349930209324179488604]  vs x^2 >= 12571.957698311462
+       threshold: [0, x^2)   slack: 12570.857265821278
+  K11 [PASS | robust PASS] conclusion f >= 99/100 (worst corner h_max, T_min, x_min)
+       measured: f_worst = 0.99082680499363829 (exact rational see json (outward 60-digit))
+       threshold: 99/100   slack: 0.00082680499363834152
+  K12 verification-only (never part of a proof):
+    [PASS] V1 export match |A - static.T[0]|, |T(R) - static.T[1]| <= 1e-10: dA = 1.421e-14, dT = 0.000e+00
+    [PASS] V3 unheld.py stdout f agreement <= 1e-6 (frozen tolerance; their print rounds to 6 decimals): |f_mine - f_printed| = 1.950e-07
+    [PASS] V4 MPC deviation |float(3.0857e22) - 30857*10^18| <= 2^21 m and relative impact on b <= 1e-12: dev = 2.621440e+05 m, relative = 8.495e-18
+    [PASS] V2 stored mt vs fresh m_nfw(xta/xs) relative difference <= 1e-12: rel dev = 0.000e+00
+  VERDICT p|canonical: ENCLOSED
+
+=== case c|alt  (footing alt, variant c) ===
+  inputs (exact float64 bit-pattern rationals; robust 12-digit enclosures bracketed):
+    X     = 59.502850209484031  robust [59.5028502094, 59.5028502095]
+    xs    = 4.7085223646441046  robust [4.70852236464, 4.70852236465]
+    xta   = 123.27271736087833  robust [123.27271736, 123.272717361]
+    xf    = 17.238759212611196  robust [17.2387592126, 17.2387592127]
+    rM    = 2.5688621184528456e+20  robust [2.56886211845e+20, 2.56886211846e+20]
+    mt    = 2.3393002759251855  robust [2.33930027592, 2.33930027593]
+    xset  = 9.1494171275300022  robust [9.14941712753, 9.14941712754]
+    Cin   = 8.6630690149937948  robust [8.66306901499, 8.663069015]
+    CRs   = 10.664241382045756  robust [10.664241382, 10.6642413821]
+    t     = 1.0409752123391294  robust [1.04097521233, 1.04097521234]
+    mode  = 1
+  K1  [PASS | robust PASS] mode == 1 (exact)
+       measured: mode = 1
+       threshold: 1   slack: None
+  K2  [PASS | robust PASS] annulus and 0.8R point beyond xset: hi(xset) < lo((24/25) xta)
+       measured: hi(xset) = 9.1494171275300022 vs lo((24/25) xta) = 118.3418086664432
+       threshold: xset < (24/25) xta   slack: 109.1923915389132
+  K3  [PASS | robust PASS] min(X, xs, mt, t) > 0
+       measured: lo(X) = 59.502850209484031, lo(xs) = 4.7085223646441046, lo(mt) = 2.3393002759251855, lo(t) = 1.0409752123391294
+       threshold: > 0   slack: 1.0409752123391294
+  K4  [PASS | robust PASS] derivative sign on [0.96R, R]: certified pointwise lower bound L > 0 (dM3/dx = (t X/(xs mt)) y/(1+y)^2, y>=1 certified, g decreasing)
+       measured: L = 0.19928129154340282 (y range [25.133534366335777, 26.1807649649331], y >= 1: True)
+       threshold: > 0   slack: 0.19928129154340282
+  K5  [PASS | robust PASS] x = xta >= 112
+       measured: x = [123.27271736087833, 123.27271736087833]
+       threshold: 112   slack: 11.272717360878332
+  K6  [PASS | robust PASS] muR >= 200: b = 198 R >= 200 (MKV1 conditional benchmark)
+       measured: b = [203.19791796249393, 203.19791796249393]  (R = [1.0262521109216864, 1.0262521109216864] Mpc)
+       threshold: 200   slack: 3.1979179624939187
+  K7  [PASS | robust PASS] T(R) >= 119
+       measured: T(R) = [120.00570041896805124534357758421677220559, 120.00570041896805124534357758421677227685]
+       threshold: 119   slack: 1.0057004189680512
+  K8  [PASS | robust PASS] q = B - 1 <= 120 (q >= 0 reported for the retention lemma)
+       measured: q = [118.00439399112722169026100081523679201727, 118.00439399112722169026100081523679207081]  (lo(q) = 118.00439399112722 >= 0: True)
+       threshold: 120   slack: 1.9956060088727783
+  K9  [PASS | robust PASS] annulus increment 0 <= T(R) - T(0.96R) <= 104/100 (lower side = discrete derivative sign consumed as hmin; upper side = gap budget)
+       measured: T(R) - T(0.96R) = [1.0013064278408295550825767689799801347818, 1.0013064278408295550825767689799802595710]
+       threshold: [0, 104/100]   slack: lo slack 1.0013064278408295, hi slack 0.038693572159170443
+  K10 [PASS | robust PASS] admissibility proxy for |p| < 1: 0 <= h and h < x^2
+       measured: h = [1.0738748237803593602907181210210597837701, 1.0738748237803593602907181210210599085923]  vs x^2 >= 15196.162845534995
+       threshold: [0, x^2)   slack: 15195.088970711213
+  K11 [PASS | robust PASS] conclusion f >= 99/100 (worst corner h_max, T_min, x_min)
+       measured: f_worst = 0.99105083580661368 (exact rational see json (outward 60-digit))
+       threshold: 99/100   slack: 0.0010508358066137217
+  K12 verification-only (never part of a proof):
+    [PASS] V1 export match |A - static.T[0]|, |T(R) - static.T[1]| <= 1e-10: dA = 0.000e+00, dT = 2.842e-14
+    [PASS] V3 unheld.py stdout f agreement <= 1e-6 (frozen tolerance; their print rounds to 6 decimals): |f_mine - f_printed| = 1.642e-07
+    [PASS] V4 MPC deviation |float(3.0857e22) - 30857*10^18| <= 2^21 m and relative impact on b <= 1e-12: dev = 2.621440e+05 m, relative = 8.495e-18
+    [PASS] V2 stored mt vs fresh m_nfw(xta/xs) relative difference <= 1e-12: rel dev = 1.898e-16
+  VERDICT c|alt: ENCLOSED
+
+=== case m|alt  (footing alt, variant m) ===
+  inputs (exact float64 bit-pattern rationals; robust 12-digit enclosures bracketed):
+    X     = 59.502850209484031  robust [59.5028502094, 59.5028502095]
+    xs    = 4.7085223646441046  robust [4.70852236464, 4.70852236465]
+    xta   = 123.27271736087833  robust [123.27271736, 123.272717361]
+    xf    = 17.238759212611196  robust [17.2387592126, 17.2387592127]
+    rM    = 2.5688621184528456e+20  robust [2.56886211845e+20, 2.56886211846e+20]
+    mt    = 2.3393002759251855  robust [2.33930027592, 2.33930027593]
+    xset  = 7.8438990163069757  robust [7.8438990163, 7.84389901631]
+    Cin   = 7.359818813307438  robust [7.3598188133, 7.35981881331]
+    CRs   = 9.0463282234688034  robust [9.04632822346, 9.04632822347]
+    t     = 1.0334250032261203  robust [1.03342500322, 1.03342500323]
+    mode  = 1
+  K1  [PASS | robust PASS] mode == 1 (exact)
+       measured: mode = 1
+       threshold: 1   slack: None
+  K2  [PASS | robust PASS] annulus and 0.8R point beyond xset: hi(xset) < lo((24/25) xta)
+       measured: hi(xset) = 7.8438990163069757 vs lo((24/25) xta) = 118.3418086664432
+       threshold: xset < (24/25) xta   slack: 110.49790965013622
+  K3  [PASS | robust PASS] min(X, xs, mt, t) > 0
+       measured: lo(X) = 59.502850209484031, lo(xs) = 4.7085223646441046, lo(mt) = 2.3393002759251855, lo(t) = 1.0334250032261203
+       threshold: > 0   slack: 1.0334250032261203
+  K4  [PASS | robust PASS] derivative sign on [0.96R, R]: certified pointwise lower bound L > 0 (dM3/dx = (t X/(xs mt)) y/(1+y)^2, y>=1 certified, g decreasing)
+       measured: L = 0.19783590129238787 (y range [25.133534366335777, 26.1807649649331], y >= 1: True)
+       threshold: > 0   slack: 0.19783590129238787
+  K5  [PASS | robust PASS] x = xta >= 112
+       measured: x = [123.27271736087833, 123.27271736087833]
+       threshold: 112   slack: 11.272717360878332
+  K6  [PASS | robust PASS] muR >= 200: b = 198 R >= 200 (MKV1 conditional benchmark)
+       measured: b = [203.19791796249393, 203.19791796249393]  (R = [1.0262521109216864, 1.0262521109216864] Mpc)
+       threshold: 200   slack: 3.1979179624939187
+  K7  [PASS | robust PASS] T(R) >= 119
+       measured: T(R) = [120.00570041896805386330065163927055399200, 120.00570041896805386330065163927055406275]
+       threshold: 119   slack: 1.0057004189680538
+  K8  [PASS | robust PASS] q = B - 1 <= 120 (q >= 0 reported for the retention lemma)
+       measured: q = [118.01165648194044020696678826014521621317, 118.01165648194044020696678826014521626633]  (lo(q) = 118.01165648194043 >= 0: True)
+       threshold: 120   slack: 1.9883435180595599
+  K9  [PASS | robust PASS] annulus increment 0 <= T(R) - T(0.96R) <= 104/100 (lower side = discrete derivative sign consumed as hmin; upper side = gap budget)
+       measured: T(R) - T(0.96R) = [0.99404393702761365633386337912533772568491, 0.99404393702761365633386337912533784956899]
+       threshold: [0, 104/100]   slack: lo slack 0.99404393702761362, hi slack 0.045956062972386344
+  K10 [PASS | robust PASS] admissibility proxy for |p| < 1: 0 <= h and h < x^2
+       measured: h = [1.0666167991339616265200712316513602637926, 1.0666167991339616265200712316513603877095]  vs x^2 >= 15196.162845534995
+       threshold: [0, x^2)   slack: 15195.09622873586
+  K11 [PASS | robust PASS] conclusion f >= 99/100 (worst corner h_max, T_min, x_min)
+       measured: f_worst = 0.99111132499233889 (exact rational see json (outward 60-digit))
+       threshold: 99/100   slack: 0.0011113249923388607
+  K12 verification-only (never part of a proof):
+    [PASS] V1 export match |A - static.T[0]|, |T(R) - static.T[1]| <= 1e-10: dA = 1.421e-14, dT = 2.842e-14
+    [PASS] V3 unheld.py stdout f agreement <= 1e-6 (frozen tolerance; their print rounds to 6 decimals): |f_mine - f_printed| = 3.250e-07
+    [PASS] V4 MPC deviation |float(3.0857e22) - 30857*10^18| <= 2^21 m and relative impact on b <= 1e-12: dev = 2.621440e+05 m, relative = 8.495e-18
+    [PASS] V2 stored mt vs fresh m_nfw(xta/xs) relative difference <= 1e-12: rel dev = 1.898e-16
+  VERDICT m|alt: ENCLOSED
+
+=== case p|alt  (footing alt, variant p) ===
+  inputs (exact float64 bit-pattern rationals; robust 12-digit enclosures bracketed):
+    X     = 59.502850209484031  robust [59.5028502094, 59.5028502095]
+    xs    = 4.7085223646441046  robust [4.70852236464, 4.70852236465]
+    xta   = 123.27271736087833  robust [123.27271736, 123.272717361]
+    xf    = 17.238759212611196  robust [17.2387592126, 17.2387592127]
+    rM    = 2.5688621184528456e+20  robust [2.56886211845e+20, 2.56886211846e+20]
+    mt    = 2.3393002759251855  robust [2.33930027592, 2.33930027593]
+    xset  = 10.672140539739301  robust [10.6721405397, 10.6721405398]
+    Cin   = 10.183846858690321  robust [10.1838468586, 10.1838468587]
+    CRs   = 12.460406927976946  robust [12.4604069279, 12.460406928]
+    t     = 1.0483937463805493  robust [1.04839374638, 1.04839374639]
+    mode  = 1
+  K1  [PASS | robust PASS] mode == 1 (exact)
+       measured: mode = 1
+       threshold: 1   slack: None
+  K2  [PASS | robust PASS] annulus and 0.8R point beyond xset: hi(xset) < lo((24/25) xta)
+       measured: hi(xset) = 10.672140539739301 vs lo((24/25) xta) = 118.3418086664432
+       threshold: xset < (24/25) xta   slack: 107.6696681267039
+  K3  [PASS | robust PASS] min(X, xs, mt, t) > 0
+       measured: lo(X) = 59.502850209484031, lo(xs) = 4.7085223646441046, lo(mt) = 2.3393002759251855, lo(t) = 1.0483937463805493
+       threshold: > 0   slack: 1.0483937463805493
+  K4  [PASS | robust PASS] derivative sign on [0.96R, R]: certified pointwise lower bound L > 0 (dM3/dx = (t X/(xs mt)) y/(1+y)^2, y>=1 certified, g decreasing)
+       measured: L = 0.20070147429858187 (y range [25.133534366335777, 26.1807649649331], y >= 1: True)
+       threshold: > 0   slack: 0.20070147429858187
+  K5  [PASS | robust PASS] x = xta >= 112
+       measured: x = [123.27271736087833, 123.27271736087833]
+       threshold: 112   slack: 11.272717360878332
+  K6  [PASS | robust PASS] muR >= 200: b = 198 R >= 200 (MKV1 conditional benchmark)
+       measured: b = [203.19791796249393, 203.19791796249393]  (R = [1.0262521109216864, 1.0262521109216864] Mpc)
+       threshold: 200   slack: 3.1979179624939187
+  K7  [PASS | robust PASS] T(R) >= 119
+       measured: T(R) = [120.00570041896805399574274415674923247819, 120.00570041896805399574274415674923254997]
+       threshold: 119   slack: 1.0057004189680541
+  K8  [PASS | robust PASS] q = B - 1 <= 120 (q >= 0 reported for the retention lemma)
+       measured: q = [117.99725815760037406097280682127740760478, 117.99725815760037406097280682127740765870]  (lo(q) = 117.99725815760037 >= 0: True)
+       threshold: 120   slack: 2.0027418423996259
+  K9  [PASS | robust PASS] annulus increment 0 <= T(R) - T(0.96R) <= 104/100 (lower side = discrete derivative sign consumed as hmin; upper side = gap budget)
+       measured: T(R) - T(0.96R) = [1.0084422613676799347699373354718248195033, 1.0084422613676799347699373354718249451819]
+       threshold: [0, 104/100]   slack: lo slack 1.00844226136768, hi slack 0.031557738632320066
+  K10 [PASS | robust PASS] admissibility proxy for |p| < 1: 0 <= h and h < x^2
+       measured: h = [1.0810062690300005558322636182950904751697, 1.0810062690300005558322636182950906008815]  vs x^2 >= 15196.162845534995
+       threshold: [0, x^2)   slack: 15195.081839265964
+  K11 [PASS | robust PASS] conclusion f >= 99/100 (worst corner h_max, T_min, x_min)
+       measured: f_worst = 0.99099140149139509 (exact rational see json (outward 60-digit))
+       threshold: 99/100   slack: 0.00099140149139505056
+  K12 verification-only (never part of a proof):
+    [PASS] V1 export match |A - static.T[0]|, |T(R) - static.T[1]| <= 1e-10: dA = 0.000e+00, dT = 2.842e-14
+    [PASS] V3 unheld.py stdout f agreement <= 1e-6 (frozen tolerance; their print rounds to 6 decimals): |f_mine - f_printed| = 4.015e-07
+    [PASS] V4 MPC deviation |float(3.0857e22) - 30857*10^18| <= 2^21 m and relative impact on b <= 1e-12: dev = 2.621440e+05 m, relative = 8.495e-18
+    [PASS] V2 stored mt vs fresh m_nfw(xta/xs) relative difference <= 1e-12: rel dev = 1.898e-16
+  VERDICT p|alt: ENCLOSED
+
+  [low-muR] c|canonical: premise K6 FAILS as planted | measured b = [197.08350992252434, 197.08350992252434]  (R = [0.99537126223497141, 0.99537126223497141] Mpc) | threshold 200
+  [low-muR] m|canonical: premise K6 FAILS as planted | measured b = [197.08350992252434, 197.08350992252434]  (R = [0.99537126223497141, 0.99537126223497141] Mpc) | threshold 200
+  [low-muR] p|canonical: premise K6 FAILS as planted | measured b = [197.08350992252434, 197.08350992252434]  (R = [0.99537126223497141, 0.99537126223497141] Mpc) | threshold 200
+  [low-muR] c|alt: premise K6 FAILS as planted | measured b = [197.1019804236191, 197.1019804236191]  (R = [0.99546454759403591, 0.99546454759403591] Mpc) | threshold 200
+  [low-muR] m|alt: premise K6 FAILS as planted | measured b = [197.1019804236191, 197.1019804236191]  (R = [0.99546454759403591, 0.99546454759403591] Mpc) | threshold 200
+  [low-muR] p|alt: premise K6 FAILS as planted | measured b = [197.1019804236191, 197.1019804236191]  (R = [0.99546454759403591, 0.99546454759403591] Mpc) | threshold 200
+
+MUTANT low-muR: CAUGHT: {'planted': "rM' = rM * 97/100", 'expected_premise': 'K6', 'per_case': [{'key': 'c|canonical', 'expected_premise_failed': True, 'failed_checks': ['K6'], 'catching_number': 'b = [197.08350992252434, 197.08350992252434]  (R = [0.99537126223497141, 0.99537126223497141] Mpc)', 'threshold': '200'}, {'key': 'm|canonical', 'expected_premise_failed': True, 'failed_checks': ['K6'], 'catching_number': 'b = [197.08350992252434, 197.08350992252434]  (R = [0.99537126223497141, 0.99537126223497141] Mpc)', 'threshold': '200'}, {'key': 'p|canonical', 'expected_premise_failed': True, 'failed_checks': ['K6'], 'catching_number': 'b = [197.08350992252434, 197.08350992252434]  (R = [0.99537126223497141, 0.99537126223497141] Mpc)', 'threshold': '200'}, {'key': 'c|alt', 'expected_premise_failed': True, 'failed_checks': ['K6'], 'catching_number': 'b = [197.1019804236191, 197.1019804236191]  (R = [0.99546454759403591, 0.99546454759403591] Mpc)', 'threshold': '200'}, {'key': 'm|alt', 'expected_premise_failed': True, 'failed_checks': ['K6'], 'catching_number': 'b = [197.1019804236191, 197.1019804236191]  (R = [0.99546454759403591, 0.99546454759403591] Mpc)', 'threshold': '200'}, {'key': 'p|alt', 'expected_premise_failed': True, 'failed_checks': ['K6'], 'catching_number': 'b = [197.1019804236191, 197.1019804236191]  (R = [0.99546454759403591, 0.99546454759403591] Mpc)', 'threshold': '200'}], 'caught_in_all_six': True}
+  [outer-jump] c|canonical: premise K9 FAILS as planted | measured T(R) - T(0.96R) = [1.0672783329179412687594175007973471922699, 1.0672783329179412687594175007973473191105] | threshold [0, 104/100]
+  [outer-jump] m|canonical: premise K9 FAILS as planted | measured T(R) - T(0.96R) = [1.0572453754026323326263480455795632659048, 1.0572453754026323326263480455795633914945] | threshold [0, 104/100]
+  [outer-jump] p|canonical: premise K9 FAILS as planted | measured T(R) - T(0.96R) = [1.0778457212436103214338202987857572301400, 1.0778457212436103214338202987857573582982] | threshold [0, 104/100]
+  [outer-jump] c|alt: premise K9 FAILS as planted | measured T(R) - T(0.96R) = [1.0513064278408295550825767689799801347818, 1.0513064278408295550825767689799802595710] | threshold [0, 104/100]
+  [outer-jump] m|alt: premise K9 FAILS as planted | measured T(R) - T(0.96R) = [1.0440439370276136563338633791253377256849, 1.0440439370276136563338633791253378495690] | threshold [0, 104/100]
+  [outer-jump] p|alt: premise K9 FAILS as planted | measured T(R) - T(0.96R) = [1.0584422613676799347699373354718248195033, 1.0584422613676799347699373354718249451819] | threshold [0, 104/100]
+
+MUTANT outer-jump: CAUGHT: {'planted': "shell 1/20 just inside R: T'(R) = T(R) + 1/20", 'expected_premise': 'K9', 'per_case': [{'key': 'c|canonical', 'expected_premise_failed': True, 'failed_checks': ['K9'], 'catching_number': 'T(R) - T(0.96R) = [1.0672783329179412687594175007973471922699, 1.0672783329179412687594175007973473191105]', 'threshold': '[0, 104/100]'}, {'key': 'm|canonical', 'expected_premise_failed': True, 'failed_checks': ['K9'], 'catching_number': 'T(R) - T(0.96R) = [1.0572453754026323326263480455795632659048, 1.0572453754026323326263480455795633914945]', 'threshold': '[0, 104/100]'}, {'key': 'p|canonical', 'expected_premise_failed': True, 'failed_checks': ['K9'], 'catching_number': 'T(R) - T(0.96R) = [1.0778457212436103214338202987857572301400, 1.0778457212436103214338202987857573582982]', 'threshold': '[0, 104/100]'}, {'key': 'c|alt', 'expected_premise_failed': True, 'failed_checks': ['K9'], 'catching_number': 'T(R) - T(0.96R) = [1.0513064278408295550825767689799801347818, 1.0513064278408295550825767689799802595710]', 'threshold': '[0, 104/100]'}, {'key': 'm|alt', 'expected_premise_failed': True, 'failed_checks': ['K9'], 'catching_number': 'T(R) - T(0.96R) = [1.0440439370276136563338633791253377256849, 1.0440439370276136563338633791253378495690]', 'threshold': '[0, 104/100]'}, {'key': 'p|alt', 'expected_premise_failed': True, 'failed_checks': ['K9'], 'catching_number': 'T(R) - T(0.96R) = [1.0584422613676799347699373354718248195033, 1.0584422613676799347699373354718249451819]', 'threshold': '[0, 104/100]'}], 'caught_in_all_six': True}
+C0 control (unheld.py replay capture): VERIFIED - 6 rows parsed, f range check vs THEORY.md 0.990827..0.991111
+
+anchors unchanged before/after run: True
+peak resident memory: 49.2 MiB (ru_maxrss=51576832, platform=darwin)
+wrote qwen_4_push/AGENTS_2026_12_11/QW4_GRID_RATIONALS/QW4_GRID_RATIONALS_results.json
+
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

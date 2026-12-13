@@ -1,0 +1,53 @@
+K1 A-slot partial = n*Erad (exact) PASS 
+K2 five closed forms exact at 40 rational jet points PASS n 0e+00, n1 0e+00, rr 0e+00, r1 0e+00, a 0e+00
+K3a zeroth order zero in all three slots (right branch) PASS 
+K3b A-slot first order = SLP1.E1 PASS 
+  EA1 = -r*(Lam*r + 2*Derivative(ph(r), r) - 2*Derivative(ps(r), r))
+  EN1 = -r*(Lam*r - 2*mup**2*r*ph(r) + 2*r*Derivative(ph(r), (r, 2)) - 2*r*Derivative(ps(r), (r, 2)) + 4*Derivative(ph(r), r) - 4*Derivative(ps(r), r))
+  ER1 = -2*(Lam*r + r*Derivative(ph(r), (r, 2)) - r*Derivative(ps(r), (r, 2)) + Derivative(ph(r), r) - Derivative(ps(r), r))
+K3c EA remainder = eps^2 * finite PASS quotient at 0 = r*(2*Lam*r*ps(r) + mup**2*r*ph(r)**2 - r*Abs(Derivative(ph(r), r))**2 + 2*r*Derivative(ph(r), r)*Derivative(ps(r), r) - r*Derivative(ps(r), r)**2 + 2*ph(r)*Derivative(ph(r), r) + 2*ps(r)*Derivative(ps(r), r))
+K3c EN remainder = eps^2 * finite PASS quotient at 0 = 3*Lam*r**2*ps(r) - 3*mup**2*r**2*ph(r)**2 - 6*mup**2*r**2*ph(r)*ps(r) + 2*r**2*ph(r)*Derivative(ph(r), (r, 2)) + 2*r**2*ps(r)*Derivative(ph(r), (r, 2)) - r**2*Abs(Derivative(ph(r), r))**2 + 2*r**2*Derivative(ph(r), r)**2 + 2*r**2*Derivative(ph(r), r)*Derivative(ps(r), r) + r**2*Derivative(ps(r), r)**2 + 4*r*ph(r)*Derivative(ph(r), r) + 4*r*ps(r)*Derivative(ph(r), r) + 2*r**2*re(Derivative(ph(r), r))*re(Derivative(ph(r), (r, 2)))*Derivative(ph(r), r)/(a0p*Abs(Derivative(ph(r), r))) + 2*r**2*im(Derivative(ph(r), r))*im(Derivative(ph(r), (r, 2)))*Derivative(ph(r), r)/(a0p*Abs(Derivative(ph(r), r))) + 2*r**2*Abs(Derivative(ph(r), r))*Derivative(ph(r), (r, 2))/a0p + 4*r*Abs(Derivative(ph(r), r))*Derivative(ph(r), r)/a0p
+K3c ER remainder = eps^2 * finite PASS quotient at 0 = -2*Lam*r*ph(r) + 4*Lam*r*ps(r) + 2*mup**2*r*ph(r)**2 + 2*r*ph(r)*Derivative(ps(r), (r, 2)) + 2*r*ps(r)*Derivative(ps(r), (r, 2)) + 2*r*Abs(Derivative(ph(r), r))**2 + 2*r*Derivative(ps(r), r)**2 + 2*ph(r)*Derivative(ps(r), r) + 2*ps(r)*Derivative(ps(r), r)
+  EN1 = -r*(Lam*r - 2*P*mup**2*r + 4*p1 + 2*p2*r - 2*r*s2 - 4*s1) ; split: mu 2*P*mup**2*r**2 | law -2*r*(2*p1 + p2*r) | gravity 2*r*(r*s2 + 2*s1) | Lam -Lam*r**2
+  ER1 = -2*(Lam*r + p1 + p2*r - r*s2 - s1) ; split: mu 0 | law 0 | gravity -2*(p1 + p2*r - r*s2 - s1) | Lam -2*Lam*r
+K4 sector orders (exact; 'order k' = divisible by eps^k with a finite quotient at eps=0):
+  Lam sector, n slot: order 1 ; order-1 coefficient -Lam*r**2
+  Lam sector, n1 slot: order 2 ; order-1 coefficient 0
+  Lam sector, a slot: order 1 ; order-1 coefficient -Lam*r**2
+  Lam sector, rr slot: order 1 ; order-1 coefficient -2*Lam*r
+  Lam sector, r1 slot: order 2 ; order-1 coefficient 0
+  Lam sector, N slot: order 1 ; order-1 coefficient -Lam*r**2
+  Lam sector, A slot: order 1 ; order-1 coefficient -Lam*r**2
+  Lam sector, R slot: order 1 ; order-1 coefficient -2*Lam*r
+  mu sector, n slot: order 1 ; order-1 coefficient 2*mup**2*r**2*ph(r)
+  mu sector, n1 slot: order 2 ; order-1 coefficient 0
+  mu sector, a slot: order 2 ; order-1 coefficient 0
+  mu sector, rr slot: order 2 ; order-1 coefficient 0
+  mu sector, r1 slot: order 2 ; order-1 coefficient 0
+  mu sector, N slot: order 1 ; order-1 coefficient 2*mup**2*r**2*ph(r)
+  mu sector, A slot: order 2 ; order-1 coefficient 0
+  mu sector, R slot: order 2 ; order-1 coefficient 0
+  law sector, n slot: order 2 ; order-1 coefficient 0
+  law sector, n1 slot: order 1 ; order-1 coefficient 2*r**2*Derivative(ph(r), r)
+  law sector, a slot: order 2 ; order-1 coefficient 0
+  law sector, rr slot: order 2 ; order-1 coefficient 0
+  law sector, r1 slot: order 2 ; order-1 coefficient 0
+  law sector, N slot: order 1 ; order-1 coefficient -2*r*(r*Derivative(ph(r), (r, 2)) + 2*Derivative(ph(r), r))
+  law sector, A slot: order 2 ; order-1 coefficient 0
+  law sector, R slot: order 2 ; order-1 coefficient 0
+
+K5a first-order coefficients agree on both branches (A) PASS 
+K5b first-order coefficients agree on both branches (N) PASS 
+K5c first-order coefficients agree on both branches (R) PASS 
+K5d zeroth order zero on the left branch PASS 
+K6 rate audit (exact residuals, symbolic then evaluated):
+  r=1 slot=A: |R - eps*R1| ['1.28e-04', '1.29e-06', '1.29e-08', '1.29e-10'] ; ratios ['0.010', '0.010', '0.010'] ; rate 2.000 ; R1 0.220000000
+  r=1 slot=N: |R - eps*R1| ['5.29e-04', '5.37e-06', '5.38e-08', '5.38e-10'] ; ratios ['0.010', '0.010', '0.010'] ; rate 2.000 ; R1 2.160000000
+  r=1 slot=R: |R - eps*R1| ['2.64e-04', '2.66e-06', '2.66e-08', '2.66e-10'] ; ratios ['0.010', '0.010', '0.010'] ; rate 2.000 ; R1 -0.560000000
+  r=2 slot=A: |R - eps*R1| ['5.51e-04', '5.57e-06', '5.58e-08', '5.58e-10'] ; ratios ['0.010', '0.010', '0.010'] ; rate 2.000 ; R1 -1.120000000
+  r=2 slot=N: |R - eps*R1| ['1.26e-03', '1.28e-05', '1.28e-07', '1.28e-09'] ; ratios ['0.010', '0.010', '0.010'] ; rate 2.000 ; R1 3.440000000
+  r=2 slot=R: |R - eps*R1| ['4.52e-04', '4.54e-06', '4.55e-08', '4.55e-10'] ; ratios ['0.010', '0.010', '0.010'] ; rate 2.000 ; R1 -2.120000000
+K6 all slots: remainder O(eps^2), rate in [1.9, 2.1] PASS 
+K7 mu rescaling identity mu^2 -> M^2/eps PASS 
+
+QW4_SLIP_LIFT SYMPY CHECK OK

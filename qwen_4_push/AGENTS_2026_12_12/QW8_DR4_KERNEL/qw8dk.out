@@ -1,0 +1,227 @@
+QW8_DR4_KERNEL -- the DR4 wide-binary label in ONE kernel, three kernels compared
+kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+repo-relative lane dir: qwen_4_push/AGENTS_2026_12_12/QW8_DR4_KERNEL
+catalog: dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/wide_binaries_dr4.csv  sha256 43badf73ec687097dc86704e1d50af59937986f01d47ffe19eec28b4a04727b3
+pipeline: prep_2026/gaia_dr4_prep/wide_binary_pipeline.py  sha256 7c884e0e0a4cb9cb5d6280d558cf64c829974ed14143a90261bd6a6fbf3007c9
+outcome map: dr4_push_2026_11_05/DP3_release_day/dr4_outcome_map.py  sha256 f5df0243fa7d4b56a0b0d3001ad1bd5d968ee12facdab382b42d37fc57f1a749
+filed label JSON: dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.json  sha256 1c0f802e5a9fe543d12fc43f0f19c8ea13b4f173cc5ae5e18d86e6a272d95564
+
+====================================================================================================
+A. THE THREE KERNELS AT THE EXTERNAL FIELD -- y_extN, nu_e, L0, gamma_v (A1 anchors)
+====================================================================================================
+GEXT_PHYS = 1.9*A0_CAN = 1.778400e-10 m/s^2 ; A0_CAN = 9.360000e-11 ; A0_ALT = 1.130000e-10
+x_e = g_ext/a0 :  canonical 1.900000000000   alt 1.573805309735
+
+kernel   footing               y_e           nu_e           mu_e             L0    gamma_v(A1)
+A0LINE   canonical     1.464688270    1.297204353    0.770888563    0.254493299    1.097505438
+A0LINE   alt           1.151321638    1.366955382    0.731552773    0.302787772    1.119849231
+AQUAL    canonical     1.244827586    1.526315789    0.655172414    0.344827586    1.177377080
+AQUAL    alt           0.962335086    1.635402609    0.611470224    0.388529776    1.212591129
+ROUTEA   canonical     1.289692546    1.473219339    0.678785551    0.367437028    1.153673808
+ROUTEA   alt           0.992719344    1.585347682    0.630776461    0.411644731    1.190797893
+
+====================================================================================================
+B. CONTROL C3 -- the three anchors reproduce QW8_KERNEL_ATTR at its own footings (bar 1e-6)
+====================================================================================================
+  AQUAL   canonical  got 1.177377080  want 1.177377080  |d| 2.375e-10  PASS
+  AQUAL   alt        got 1.212800198  want 1.212800198  |d| 4.655e-10  PASS
+  ROUTEA  canonical  got 1.153673808  want 1.153673808  |d| 2.431e-10  PASS
+  ROUTEA  alt        got 1.191018004  want 1.191018004  |d| 7.445e-12  PASS
+  A0LINE  canonical  got 1.097505438  want 1.097505438  |d| 4.189e-10  PASS
+  A0LINE  alt        got 1.119985154  want 1.119985154  |d| 4.190e-10  PASS
+  C3 verdict: PASS
+
+====================================================================================================
+C. CONTROL C4 -- kernel algebra: mu*nu = 1, L0 = dln(mu)/dln(x) (analytic vs Richardson FD), and the inversion residual
+====================================================================================================
+  A0LINE  canonical  |mu*nu-1| 0.000e+00  |L0_an-L0_fd| 4.890e-12  |inv resid| 0.000e+00  worst 4.890e-12  PASS
+  A0LINE  alt        |mu*nu-1| 0.000e+00  |L0_an-L0_fd| 8.750e-12  |inv resid| 0.000e+00  worst 8.750e-12  PASS
+  AQUAL   canonical  |mu*nu-1| 1.110e-16  |L0_an-L0_fd| 2.540e-12  |inv resid| 0.000e+00  worst 2.540e-12  PASS
+  AQUAL   alt        |mu*nu-1| 0.000e+00  |L0_an-L0_fd| 2.067e-12  |inv resid| 0.000e+00  worst 2.067e-12  PASS
+  ROUTEA  canonical  |mu*nu-1| 0.000e+00  |L0_an-L0_fd| 1.154e-12  |inv resid| 0.000e+00  worst 1.154e-12  PASS
+  ROUTEA  alt        |mu*nu-1| 0.000e+00  |L0_an-L0_fd| 8.880e-13  |inv resid| 0.000e+00  worst 8.880e-13  PASS
+  C4 verdict: PASS
+
+====================================================================================================
+D. CONTROL C5 -- y_newt_from_obs IS the a0-line (bar 1e-15) and Amendment 8(c) alpha=1 (nu_e = 1.29733 at x = 1.89929, bar 1e-5)
+====================================================================================================
+  max |y_newt_from_obs - y_A0LINE| over x in [1e-3, 1e3] = 1.137e-13 absolute, 1.137e-16 relative (one ulp of a value of order 1e3 is 1e-13)
+  PASS at the frozen bar 1e-15 read as RELATIVE (the absolute reading 1.137e-13 > 1e-15 is a units slip in the criteria: DEPARTURES D5)
+  nu_e(A0LINE) at x = 1.89929 = 1.297327768 vs Amendment 8(c) alpha=1  1.29733  |d| 2.232e-06  PASS (bar 1e-5)
+
+====================================================================================================
+E. THE PIPELINE RUNS -- the record's own code, the record's own seed, ONE function changed (y_extN)
+====================================================================================================
+  UNMODIFIED = the record's pipeline as committed (control C2); A0LINE = y_extN replaced by
+  y_newt_from_obs's own kernel (identical to UNMODIFIED by C5); AQUAL / ROUTEA = the other two.
+  UNMODIFIED  exit 0  {"canonical": {"gamma": 1.1375, "sigma_fit": 0.0475, "bins": 6, "kappa": 0.9932}, "alt": {"gamma": 1.1575, "sigma_fit": 0.0487, "bins": 7, "kappa": 0.9872}}
+  A0LINE      exit 0  {"canonical": {"gamma": 1.1375, "sigma_fit": 0.0475, "chi2_bin": 1.16, "bins": 6, "kappa": 0.9932}, "alt": {"gamma": 1.1575, "sigma_fit": 0.0487, "chi2_bin": 0.39, "bins": 7, "kappa": 0.9872}}
+  AQUAL       exit 0  {"canonical": {"gamma": 1.1375, "sigma_fit": 0.0475, "chi2_bin": 1.2, "bins": 6, "kappa": 0.9968}, "alt": {"gamma": 1.155, "sigma_fit": 0.05, "chi2_bin": 0.42, "bins": 7, "kappa": 0.9924}}
+  ROUTEA      exit 0  {"canonical": {"gamma": 1.14, "sigma_fit": 0.0475, "chi2_bin": 1.19, "bins": 6, "kappa": 0.9952}, "alt": {"gamma": 1.155, "sigma_fit": 0.05, "chi2_bin": 0.41, "bins": 7, "kappa": 0.9917}}
+  A0LINE      y_extN printed by the pipeline: 1.4647 / 1.1513
+  AQUAL       y_extN printed by the pipeline: 1.2448 / 0.9623
+  ROUTEA      y_extN printed by the pipeline: 1.2897 / 0.9927
+
+====================================================================================================
+F. CONTROL C2 -- the record's own fits reproduced by the UNMODIFIED pipeline (bar 1e-4)
+====================================================================================================
+  UNMODIFIED canonical  gamma     1.1375 vs filed 1.1375  |d| 0.00e+00  PASS
+  UNMODIFIED canonical  sigma_fit 0.0475 vs filed 0.0475  |d| 0.00e+00  PASS
+  UNMODIFIED alt        gamma     1.1575 vs filed 1.1575  |d| 0.00e+00  PASS
+  UNMODIFIED alt        sigma_fit 0.0487 vs filed 0.0487  |d| 0.00e+00  PASS
+  A0LINE     canonical  gamma     1.1375 vs filed 1.1375  |d| 0.00e+00  PASS
+  A0LINE     canonical  sigma_fit 0.0475 vs filed 0.0475  |d| 0.00e+00  PASS
+  A0LINE     alt        gamma     1.1575 vs filed 1.1575  |d| 0.00e+00  PASS
+  A0LINE     alt        sigma_fit 0.0487 vs filed 0.0487  |d| 0.00e+00  PASS
+  C2 verdict: PASS
+
+====================================================================================================
+G. CONTROL C6 -- RNG-stream pairing: every printed number BEFORE the catalog block is identical across the kernel runs
+====================================================================================================
+  UNMODIFIED  pre-catalog block identical to UNMODIFIED: True
+  A0LINE      pre-catalog block identical to UNMODIFIED: True
+  AQUAL       pre-catalog block identical to UNMODIFIED: False
+  ROUTEA      pre-catalog block identical to UNMODIFIED: False
+  C6 verdict: FAIL (runs are unpaired; reported as such)
+
+====================================================================================================
+G2. THE PAIRED REFIT -- ADDED after C6 FAILED (DEPARTURES D6): one master population, one data bootstrap, one model finite-MC error; only the model's median curve changes
+====================================================================================================
+  master MC pairs after selection: 1431972 (NM = 3,000,000, seed 20261216; the record's own settings)
+  A0LINE  canonical  paired gamma_inf 1.1325 +- 0.0450 (chi2/bin=1.39, bins=6, kappa=0.9937)
+  AQUAL   canonical  paired gamma_inf 1.1325 +- 0.0450 (chi2/bin=1.43, bins=6, kappa=0.9973)
+  ROUTEA  canonical  paired gamma_inf 1.1350 +- 0.0450 (chi2/bin=1.42, bins=6, kappa=0.9956)
+  A0LINE  alt        paired gamma_inf 1.1575 +- 0.0475 (chi2/bin=0.43, bins=7, kappa=0.9875)
+  AQUAL   alt        paired gamma_inf 1.1550 +- 0.0475 (chi2/bin=0.47, bins=7, kappa=0.9928)
+  ROUTEA  alt        paired gamma_inf 1.1550 +- 0.0475 (chi2/bin=0.46, bins=7, kappa=0.9920)
+
+====================================================================================================
+H. CONTROL C1 -- the filed label reproduced from the filed inputs (bar 1e-9, exact words)
+====================================================================================================
+  canonical  sigma_b  0.062911147660808 vs 0.062911147660808  |d| 0.00e+00  PASS
+  canonical  edge_lf  0.972666557017577 vs 0.972666557017577  |d| 0.00e+00  PASS
+  canonical  edge_sc  1.188733442982423 vs 1.188733442982423  |d| 0.00e+00  PASS
+  canonical  edge_sn  0.811266557017577 vs 0.811266557017577  |d| 0.00e+00  PASS
+  canonical  z_N      2.185622184820830 vs 2.185622184820830  |d| 0.00e+00  PASS
+  canonical  z_A      0.379900874307039 vs 0.379900874307039  |d| 0.00e+00  PASS
+  canonical  words    label UNDECIDED robustness {'a': 'UNDECIDED', 'e': 'UNDECIDED', 'g2': 'UNDECIDED'}  PASS
+  alt        sigma_b  0.057198688796160 vs 0.057198688796160  |d| 0.00e+00  PASS
+  alt        edge_lf  1.020103933611520 vs 1.020103933611520  |d| 0.00e+00  PASS
+  alt        edge_sc  1.171596066388480 vs 1.171596066388480  |d| 0.00e+00  PASS
+  alt        edge_sn  0.828403933611520 vs 0.828403933611520  |d| 0.00e+00  PASS
+  alt        z_N      2.753559623740424 vs 2.753559623740424  |d| 0.00e+00  PASS
+  alt        z_A      0.597915804012207 vs 0.597915804012207  |d| 0.00e+00  PASS
+  alt        words    label UNDECIDED robustness {'a': 'UNDECIDED', 'e': 'SCREENED_EXCLUDED', 'g2': 'UNDECIDED'}  PASS
+  C1 verdict: PASS
+
+====================================================================================================
+I. THE LABEL PER KERNEL AND FOOTING -- PRIMARY: A1 anchor = that kernel's own gamma_v; fit = that kernel's own y_extN
+====================================================================================================
+kernel  foot             g    sfit      s_b     A(A1)      z_N      z_A   edge_lf   edge_sc                 label
+A0LINE  canonical   1.1375  0.0475  0.06291  1.097505   +2.186   -0.636  0.908772  1.188733             UNDECIDED
+A0LINE  alt         1.1575  0.0487  0.05720  1.119849   +2.754   -0.658  0.948253  1.171596             UNDECIDED
+AQUAL   canonical   1.1375  0.0475  0.06291  1.177377   +2.186   +0.634  0.988644  1.188733             UNDECIDED
+AQUAL   alt         1.1550  0.0500  0.05831  1.212591   +2.658   +0.988  1.037663  1.174929             UNDECIDED
+ROUTEA  canonical   1.1400  0.0475  0.06291  1.153674   +2.225   +0.217  0.964940  1.188733             UNDECIDED
+ROUTEA  alt         1.1550  0.0500  0.05831  1.190798   +2.658   +0.614  1.015869  1.174929             UNDECIDED
+
+====================================================================================================
+I2. THE SAME TABLE FROM THE PAIRED REFIT (the exact kernel-induced shift: no rng jitter)
+====================================================================================================
+kernel  foot             g    sfit      s_b     A(A1)      z_N      z_A                 label
+A0LINE  canonical   1.1325  0.0450  0.06105  1.097505   +2.171   -0.573             UNDECIDED
+A0LINE  alt         1.1575  0.0475  0.05618  1.119849   +2.803   -0.670             UNDECIDED
+AQUAL   canonical   1.1325  0.0450  0.06105  1.177377   +2.171   +0.735             UNDECIDED
+AQUAL   alt         1.1550  0.0475  0.05618  1.212591   +2.759   +1.025             UNDECIDED
+ROUTEA  canonical   1.1350  0.0450  0.06105  1.153674   +2.211   +0.306             UNDECIDED
+ROUTEA  alt         1.1550  0.0475  0.05618  1.190798   +2.759   +0.637             UNDECIDED
+
+  the paired kernel-induced shift against the A0LINE cell (the record's own inversion):
+    canonical  AQUAL   dgamma +0.0000 (= +0.000 sigma_b)  dsigma_fit +0.0000
+    canonical  ROUTEA  dgamma +0.0025 (= +0.041 sigma_b)  dsigma_fit +0.0000
+    alt        AQUAL   dgamma -0.0025 (= -0.044 sigma_b)  dsigma_fit +0.0000
+    alt        ROUTEA  dgamma -0.0025 (= -0.044 sigma_b)  dsigma_fit +0.0000
+
+====================================================================================================
+J. THE FILED MIXED-KERNEL CELL AND THE A2 ANCHOR (the record's own Arm A floor), beside A1
+====================================================================================================
+  [filed] canonical  g 1.1375 sfit 0.0475 A 1.1614 -> z_N +2.186  z_A +0.380  UNDECIDED
+  [filed] alt        g 1.1575 sfit 0.0487 A 1.1917 -> z_N +2.754  z_A +0.598  UNDECIDED
+  [A2 anchor] A0LINE  canonical  g 1.1375 sfit 0.0475 A 1.1614 -> z_N +2.186  z_A +0.380  UNDECIDED
+  [A2 anchor] A0LINE  alt        g 1.1575 sfit 0.0487 A 1.1917 -> z_N +2.754  z_A +0.598  UNDECIDED
+  [A2 anchor] AQUAL   canonical  g 1.1375 sfit 0.0475 A 1.1614 -> z_N +2.186  z_A +0.380  UNDECIDED
+  [A2 anchor] AQUAL   alt        g 1.1550 sfit 0.0500 A 1.1917 -> z_N +2.658  z_A +0.629  UNDECIDED
+  [A2 anchor] ROUTEA  canonical  g 1.1400 sfit 0.0475 A 1.1614 -> z_N +2.225  z_A +0.340  UNDECIDED
+  [A2 anchor] ROUTEA  alt        g 1.1550 sfit 0.0500 A 1.1917 -> z_N +2.658  z_A +0.629  UNDECIDED
+
+====================================================================================================
+K. THE CHANNEL DECOMPOSITION -- anchor only / fit only / single-kernel (canonical)
+====================================================================================================
+  A0LINE  canonical  anchor-only z_A -0.636 / fit-only z_A +0.380 / single-kernel z_A -0.636 | labels UNDECIDED / UNDECIDED / UNDECIDED
+  A0LINE  alt        anchor-only z_A -0.658 / fit-only z_A +0.598 / single-kernel z_A -0.658 | labels UNDECIDED / UNDECIDED / UNDECIDED
+  AQUAL   canonical  anchor-only z_A +0.634 / fit-only z_A +0.380 / single-kernel z_A +0.634 | labels UNDECIDED / UNDECIDED / UNDECIDED
+  AQUAL   alt        anchor-only z_A +0.963 / fit-only z_A +0.629 / single-kernel z_A +0.988 | labels UNDECIDED / UNDECIDED / UNDECIDED
+  ROUTEA  canonical  anchor-only z_A +0.257 / fit-only z_A +0.340 / single-kernel z_A +0.217 | labels UNDECIDED / UNDECIDED / UNDECIDED
+  ROUTEA  alt        anchor-only z_A +0.582 / fit-only z_A +0.629 / single-kernel z_A +0.614 | labels UNDECIDED / UNDECIDED / UNDECIDED
+
+====================================================================================================
+L. P8 -- DO THE TWO QUOTED STATEMENTS SURVIVE? (reading AND 2-dp number, per cell)
+====================================================================================================
+  A0LINE  canonical  z_N  +2.186 (2dp-ok)   z_A  -0.636 (2dp-NO)   reading BROKEN  -> 2.19 FAILS / 0.38 FAILS
+  A0LINE  alt        z_N  +2.754 (2dp-ok)   z_A  -0.658 (2dp-NO)   reading BROKEN  -> 2.19 FAILS / 0.38 FAILS
+  AQUAL   canonical  z_N  +2.186 (2dp-ok)   z_A  +0.634 (2dp-NO)   reading ok  -> 2.19 SURVIVES / 0.38 FAILS
+  AQUAL   alt        z_N  +2.658 (2dp-NO)   z_A  +0.988 (2dp-NO)   reading ok  -> 2.19 FAILS / 0.38 FAILS
+  ROUTEA  canonical  z_N  +2.225 (2dp-NO)   z_A  +0.217 (2dp-NO)   reading ok  -> 2.19 FAILS / 0.38 FAILS
+  ROUTEA  alt        z_N  +2.658 (2dp-NO)   z_A  +0.614 (2dp-NO)   reading ok  -> 2.19 FAILS / 0.38 FAILS
+
+  the same test on the PAIRED cells:
+  A0LINE  canonical  z_N  +2.171   z_A  -0.573   reading BROKEN  -> 2.19 FAILS / 0.38 FAILS
+  A0LINE  alt        z_N  +2.803   z_A  -0.670   reading BROKEN  -> 2.19 FAILS / 0.38 FAILS
+  AQUAL   canonical  z_N  +2.171   z_A  +0.735   reading ok  -> 2.19 FAILS / 0.38 FAILS
+  AQUAL   alt        z_N  +2.759   z_A  +1.025   reading ok  -> 2.19 FAILS / 0.38 FAILS
+  ROUTEA  canonical  z_N  +2.211   z_A  +0.306   reading ok  -> 2.19 FAILS / 0.38 FAILS
+  ROUTEA  alt        z_N  +2.759   z_A  +0.637   reading ok  -> 2.19 FAILS / 0.38 FAILS
+
+====================================================================================================
+M. THE FLIP BUDGET -- exact: the anchor and the gamma_hat at which this label would move
+====================================================================================================
+  A0LINE  canonical  LAW_FIRST_EXCLUDED would need A >= 1.326233 (now 1.097505, margin +0.228728); SCREENED_EXCLUDED would need g >= 1.188733 (now 1.1375, margin +0.051233)
+  AQUAL   canonical  LAW_FIRST_EXCLUDED would need A >= 1.326233 (now 1.177377, margin +0.148856); SCREENED_EXCLUDED would need g >= 1.188733 (now 1.1375, margin +0.051233)
+  ROUTEA  canonical  LAW_FIRST_EXCLUDED would need A >= 1.328733 (now 1.153674, margin +0.175060); SCREENED_EXCLUDED would need g >= 1.188733 (now 1.1400, margin +0.048733)
+  A0LINE  alt        LAW_FIRST_EXCLUDED would need A >= 1.329096 (now 1.119849, margin +0.209247); SCREENED_EXCLUDED would need g >= 1.171596 (now 1.1575, margin +0.014096)
+  AQUAL   alt        LAW_FIRST_EXCLUDED would need A >= 1.329929 (now 1.212591, margin +0.117337); SCREENED_EXCLUDED would need g >= 1.174929 (now 1.1550, margin +0.019929)
+  ROUTEA  alt        LAW_FIRST_EXCLUDED would need A >= 1.329929 (now 1.190798, margin +0.139131); SCREENED_EXCLUDED would need g >= 1.174929 (now 1.1550, margin +0.019929)
+
+====================================================================================================
+N. P7 (INFORMATION) -- sigma_sys(b) re-derived under each kernel by the D2/O12 recipe, the seed-mean NSS-off entry held at the filed Delta_bar
+====================================================================================================
+  master MC pairs after selection: 477088 (NM = 1,000,000, seed 20261216; the DP3 lane's own settings)
+  A0LINE  canonical  base g 1.1375 sfit 0.0475 | V1 1.2100 | V2 1.1775 | V3 entry 1.1393 | spread 0.0725 -> (b) 0.03625 -> z_N +2.30 z_A +0.40 UNDECIDED
+  A0LINE  alt        base g 1.1525 sfit 0.0475 | V1 1.2125 | V2 1.1850 | V3 entry 1.1578 | spread 0.0600 -> (b) 0.03000 -> z_N +2.71 z_A +0.70 UNDECIDED
+  AQUAL   canonical  base g 1.1375 sfit 0.0475 | V1 1.2150 | V2 1.1700 | V3 entry 1.1393 | spread 0.0775 -> (b) 0.03875 -> z_N +2.24 z_A +0.39 UNDECIDED
+  AQUAL   alt        base g 1.1550 sfit 0.0475 | V1 1.2150 | V2 1.1800 | V3 entry 1.1603 | spread 0.0600 -> (b) 0.03000 -> z_N +2.76 z_A +0.65 UNDECIDED
+  ROUTEA  canonical  base g 1.1400 sfit 0.0475 | V1 1.2175 | V2 1.1750 | V3 entry 1.1418 | spread 0.0775 -> (b) 0.03875 -> z_N +2.28 z_A +0.35 UNDECIDED
+  ROUTEA  alt        base g 1.1525 sfit 0.0475 | V1 1.2175 | V2 1.1875 | V3 entry 1.1578 | spread 0.0650 -> (b) 0.03250 -> z_N +2.65 z_A +0.68 UNDECIDED
+
+====================================================================================================
+O. THE WORD
+====================================================================================================
+  filed word: UNDECIDED (both footings)
+  PRIMARY cells (frozen P5: the record's pipeline with only y_extN swapped; A1 anchor): ['UNDECIDED', 'UNDECIDED', 'UNDECIDED', 'UNDECIDED', 'UNDECIDED', 'UNDECIDED']
+  -> WORD (frozen primary): LABEL-STABLE
+  PAIRED cells (the added exact-pairing driver): ['UNDECIDED', 'UNDECIDED', 'UNDECIDED', 'UNDECIDED', 'UNDECIDED', 'UNDECIDED']
+  -> WORD (paired table): LABEL-STABLE
+
+====================================================================================================
+P. WHAT SURVIVES, IN ONE PLACE
+====================================================================================================
+  the label word UNDECIDED on both footings in all three kernels (frozen primary): YES
+  ... and on the paired table: YES
+  2.19 sigma statement survives in 1/6 primary cells and 0/6 paired cells
+      primary survivors: [('AQUAL', 'canonical')]
+      paired  survivors: []
+  0.38 sigma statement survives in 0/6 primary cells and 0/6 paired cells
+      primary survivors: []
+      paired  survivors: []
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

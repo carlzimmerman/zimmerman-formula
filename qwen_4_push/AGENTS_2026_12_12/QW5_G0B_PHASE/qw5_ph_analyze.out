@@ -1,0 +1,128 @@
+== QW5_G0B_PHASE: the phase-independent delivery statistic at the inherited fold surface
+
+== G5: the benchmark runs complete (both footings, log10 M_b = 10.75, N = 2400)
+  canonical: steps 421652, stop None, rows 6661, wall 198s, z_min -0.0000, z(z=0.3 output) 0.3000, t(bench) 9.780 Gyr -> PASS
+  alt      : steps 439404, stop None, rows 6661, wall 205s, z_min 0.0000, z(z=0.3 output) 0.3001, t(bench) 9.780 Gyr -> PASS
+[G5 the benchmark runs complete] measured: 2/2 footings complete to z <= 0.05 with no stop
+  threshold: both 10.75 runs, no stop, z_min <= 0.05, |z(bench)-0.3| <= 0.06
+  PASS
+
+== C1b: the dense cadence (0.002 Gyr) reproduces SURFACE's committed single-phase D_3
+  canonical: D(R_fold) at the z=0.3 output = 0.093531647 vs committed 0.093531647; rel 0.00e+00 (the REPORT's rounded 0.09353 differs by 1.8e-05, its own 3-digit rounding) -> PASS
+  alt      : D(R_fold) at the z=0.3 output = 0.004192729 vs committed 0.004192729; rel 0.00e+00 (the REPORT's rounded 0.00419 differs by 6.5e-04, its own 3-digit rounding) -> PASS
+[C1b dense cadence equivalence] measured: max rel 0.00e+00
+  threshold: <= 1e-4 against QW5_G0B_SURFACE's committed D_3 at z = 0.3 (results JSON, full precision: 0.093531647 / 0.004192729)
+  PASS
+
+== G1: the null arm (ARM=B) is the committed S-cos device, 72 columns, every output
+  canonical logM 10.45: 667/667 stored outputs matched, 72 columns each, max rel deviation 0.000e+00, unmatched 0 -> PASS
+[G1 null arm reproduces the stored device] measured: max rel 0.000e+00 over 72 columns
+  threshold: <= 1e-9 and every stored output time matched; NaN positions identical
+  PASS
+
+== G2: the arm is QW5_G0B_POST's MS (committed D_ext at z = 0)
+  canonical logM 10.45: D_ext(z=0) = 0.005464641 vs committed 0.005464641; rel 0.00e+00 -> PASS
+  canonical logM 11.50: D_ext(z=0) = 0.008326078 vs committed 0.008326078; rel 0.00e+00 -> PASS
+  alt       logM 10.45: D_ext(z=0) = 0.004953954 vs committed 0.004953954; rel 0.00e+00 -> PASS
+  alt       logM 11.50: D_ext(z=0) = 0.007535460 vs committed 0.007535460; rel 0.00e+00 -> PASS
+[G2 MS arm reproduces QW5_G0B_POST] measured: max rel 0.00e+00
+  threshold: <= 1e-6 on all four cells
+  PASS
+
+== THE STATISTIC (FROZEN_CRITERIA 5): complete-cycle mean of D over z in [0.20, 0.55]
+  [canonical] window outputs 1521 (defined 1521); median R_fold 13.94 kpc; crossings 30, complete cycles 29, P_bar 0.1002 Gyr
+  [canonical] lab 1.6e-16; count ledger residual 1.3e-14; max Q/q_tot 8.74e-05
+  [alt] window outputs 1522 (defined 1522); median R_fold 15.15 kpc; crossings 27, complete cycles 26, P_bar 0.1024 Gyr
+  [alt] lab 0.0e+00; count ledger residual 9.7e-14; max Q/q_tot 2.03e-04
+[G3 the statistic exists] measured: coverage [1.0, 1.0]; n_c [29, 26]; P_bar [0.1002, 0.1024]
+  threshold: coverage = 1.0, n_c >= 5, P_bar finite, both footings
+  PASS
+[G4 conservation] measured: label rel <= 1.6e-16; ledger residual <= 9.7e-14
+  threshold: label <= 1e-12, count-ledger residual <= 1e-12, max Q/q_tot <= 1
+  PASS
+
+== THE NUMBER: D_bar per footing with its phase scatter and independent phases
+  [canonical] D_bar = 0.025495  (n_c 29, 1521 samples, u1 1.13e-03 = 4.4%)
+  [canonical] phase scatter of D over the window: min 0.00446 / q05 0.00497 / q25 0.00606 / median 0.00849 / q75 0.01596 / q95 0.08345 / max 1.06858 (mean 0.02506)
+  [canonical] outputs with D >= 1: 2 of 1521  at z [0.3916, 0.3572]
+  [canonical] independent phases: n_c = 29 cycles; phase bins filled 50/50 (100%); Kish n_eff = 164.8
+  [canonical] per-cycle D_bar_c: min 0.01879 / median 0.02385 / max 0.03988; cycle lengths 0.080-0.127 Gyr
+  [canonical] u1 1.129e-03; u2 (half-period shift, n_c 29) 4.025e-08 -> D_bar_shift 0.025495; u3 (decimated, n_c 29) 1.661e-03 -> 0.023834
+  [canonical] sensitivities: whole-window 0.024822; median 0.008489; length-weighted 0.025190; apocentre pin 0.004908 (R 21.70 kpc); pericentre pin 0.443054 (R 1.49 kpc)
+  [canonical] window variants: z 0.5-0.25: D_bar 0.026859 (n_c 21, cov 1.000); z 0.6-0.15: D_bar 0.025636 (n_c 38, cov 1.000)
+  [canonical] branches: outer (R >= median) 50% of outputs, trapz mean 0.006222, sample mean 0.006244; inner 50%, trapz mean 0.037404, sample mean 0.043896
+  [canonical] the single-phase benchmark at z = 0.3 (SURFACE's reading): 0.09353 = 3.669x D_bar; frozen record benchmark 0.08570 = 3.361x D_bar
+  [canonical] charitable: D_bar 0.025495 vs required -4.148364 (<C_law/M_b> 1.0508)
+  [alt] D_bar = 0.023443  (n_c 26, 1522 samples, u1 1.08e-03 = 4.6%)
+  [alt] phase scatter of D over the window: min 0.00398 / q05 0.00444 / q25 0.00551 / median 0.00820 / q75 0.01571 / q95 0.06679 / max 0.90857 (mean 0.02247)
+  [alt] outputs with D >= 1: 0 of 1522
+  [alt] independent phases: n_c = 26 cycles; phase bins filled 50/50 (100%); Kish n_eff = 161.7
+  [alt] per-cycle D_bar_c: min 0.01651 / median 0.02132 / max 0.03568; cycle lengths 0.082-0.126 Gyr
+  [alt] u1 1.076e-03; u2 (half-period shift, n_c 26) 1.038e-06 -> D_bar_shift 0.023442; u3 (decimated, n_c 26) 2.204e-03 -> 0.025648
+  [alt] sensitivities: whole-window 0.022281; median 0.008203; length-weighted 0.023072; apocentre pin 0.004348 (R 22.03 kpc); pericentre pin 0.444610 (R 1.34 kpc)
+  [alt] window variants: z 0.5-0.25: D_bar 0.024538 (n_c 21, cov 1.000); z 0.6-0.15: D_bar 0.023487 (n_c 33, cov 1.000)
+  [alt] branches: outer (R >= median) 50% of outputs, trapz mean 0.007364, sample mean 0.007329; inner 50%, trapz mean 0.031001, sample mean 0.037607
+  [alt] the single-phase benchmark at z = 0.3 (SURFACE's reading): 0.00419 = 0.179x D_bar; frozen record benchmark 0.07770 = 3.314x D_bar
+  [alt] charitable: D_bar 0.023443 vs required -3.476384 (<C_law/M_b> 1.2086)
+
+== u4: the resolution ladder (the SURFACE lane's resolution-limited caustic, quantified)
+  [canonical] N   600: D_bar 0.025925 (n_c 6, cov 1.0, P_bar 0.4008, median R 35.55 kpc); u4 1.685e-02
+  [canonical] N  1200: D_bar 0.025603 (n_c 14, cov 1.0, P_bar 0.197, median R 21.81 kpc); u4 4.212e-03
+  [canonical] N  2400: D_bar 0.025495 (n_c 29, cov 1.0, P_bar 0.1002, median R 13.94 kpc); u4 0.000e+00
+  [canonical] N  4800: D_bar 0.028808 (n_c 60, cov 1.0, P_bar 0.0499, median R 8.71 kpc); u4 1.299e-01
+  [alt] N   600: D_bar 0.024525 (n_c 6, cov 1.0, P_bar 0.4, median R 35.39 kpc); u4 4.614e-02
+  [alt] N  1200: D_bar 0.022013 (n_c 14, cov 1.0, P_bar 0.1968, median R 21.78 kpc); u4 6.100e-02
+  [alt] N  2400: D_bar 0.023443 (n_c 26, cov 1.0, P_bar 0.1024, median R 15.15 kpc); u4 0.000e+00
+  [alt] N  4800: D_bar 0.027000 (n_c 60, cov 1.0, P_bar 0.0498, median R 8.65 kpc); u4 1.517e-01
+
+== the same statistic at the masses where the record's R_3 exists (context, not the benchmark)
+  [canonical] logM 10.45: D_bar 0.023254 (n_c 29); single-phase at the fold 0.00409 (R_fold 18.62 kpc); at the record R_3 0.00752 (R_3 63.7 kpc); frozen 0.08570
+  [canonical] logM 11.50: D_bar 0.036423 (n_c 30); single-phase at the fold 0.02292 (R_fold 16.97 kpc); at the record R_3 0.01149 (R_3 143.1 kpc); frozen 0.08570
+  [alt] logM 10.45: D_bar 0.021241 (n_c 29); single-phase at the fold 0.00379 (R_fold 18.09 kpc); at the record R_3 0.00586 (R_3 63.6 kpc); frozen 0.07770
+  [alt] logM 11.50: D_bar 0.029172 (n_c 30); single-phase at the fold 0.03063 (R_fold 12.84 kpc); at the record R_3 0.01039 (R_3 143.0 kpc); frozen 0.07770
+
+== G6 / G7: the estimator control and the reader control (run as scripts)
+  G6 analytic phase-average estimator: exit 0
+    C3 C asymmetric piecewise-linear : D_bar = 1.000090000000; exact 1.000090000000; rel 2.22e-16; n_c 13 (exact 13) -> PASS
+    C3 analytic phase-average estimator: PASS
+[G6] measured: exit 0
+  threshold: exit 0 (control passes)
+  PASS
+  G7 reader of the frozen benchmark: exit 0
+    C5 alt      : D_3(bench) = 0.07770 vs frozen 0.07770; rel 1.60e-05; z cells 0.08189 / 0.05119 -> PASS
+    C5 frozen benchmark reader: PASS
+[G7] measured: exit 0
+  threshold: exit 0 (control passes)
+  PASS
+
+== P4/P5: the frozen target and the charitable reading, per footing
+[P4 frozen target] measured: D_bar = 0.025495 canonical / 0.023443 alt against 1
+  threshold: D_bar >= 1 on each footing separately
+  FAIL | shortfall 39.2x / 42.7x
+[P5 charitable target] measured: canonical 0.025495 vs -4.148364; alt 0.023443 vs -3.476384
+  threshold: D_bar >= 1 - X/<C_law/M_b> on each footing (below zero = trivial pass, printed as the formula)
+  PASS
+
+== G0b survival rule (FROZEN_CRITERIA section 6)
+  [canonical] average-type estimators: D_bar 0.025495; wholewindow 0.024822; lengthweighted 0.025190; window_050_025 0.026859; window_060_015 0.025636; decimated 0.023834; apocentre_pin 0.004908; pericentre_pin 0.443054; N600 0.025925; N1200 0.025603; N4800 0.028808
+  [alt] average-type estimators: D_bar 0.023443; wholewindow 0.022281; lengthweighted 0.023072; window_050_025 0.024538; window_060_015 0.023487; decimated 0.025648; apocentre_pin 0.004348; pericentre_pin 0.444610; N600 0.024525; N1200 0.022013; N4800 0.027000
+  estimators >= 1: none
+  single-phase outputs with D >= 1: canonical 2/1521; alt 0/1522
+  G0b target-FAIL part: SURVIVES
+
+== the quantified uncertainty of D_bar (per footing, never pooled)
+  [canonical] D_bar 0.025495: u1 1.13e-03 (4.4%), u2 4.03e-08 (1.6e-04%), u3 1.66e-03 (6.5%), u4 3.31e-03 (13.0%); cycle range 0.01879-0.03988; worst window variant 5.3%; pericentre pin 1638% above
+  [canonical] even the largest reading of every average-type estimator (0.443054) is 2.26x below 1
+  [alt] D_bar 0.023443: u1 1.08e-03 (4.6%), u2 1.04e-06 (4.4e-03%), u3 2.20e-03 (9.4%), u4 3.56e-03 (15.2%); cycle range 0.01651-0.03568; worst window variant 4.7%; pericentre pin 1797% above
+  [alt] even the largest reading of every average-type estimator (0.444610) is 2.25x below 1
+
+== verdict
+  statistic: mean over complete cycles of the per-cycle time average of D = Q(R_fold)/C_law(R_fold)
+  D_bar (z in [0.20,0.55], 0.002 Gyr samples, trapezoid, complete-cycle trimmed): canonical 0.025495 / alt 0.023443
+  frozen target P4 FAIL; charitable P5 PASS (trivial where required < 0)
+  G0b target-FAIL part SURVIVES
+  failed gates: none
+  lane word: PHASE-INDEPENDENT D_3 (numbers; FAIL)
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

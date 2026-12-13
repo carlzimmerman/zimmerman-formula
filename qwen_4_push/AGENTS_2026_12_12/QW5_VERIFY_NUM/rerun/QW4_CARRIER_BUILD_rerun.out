@@ -1,0 +1,73 @@
+===== carrier_build.log
+K1 deficit reproduction: PASS (worst |diff| 4.79e-04 <= 0.001)
+   c|canonical  computed 22.890769 vs stored 22.891
+   c|alt        computed 23.041769 vs stored 23.042
+   m|canonical  computed 22.958633 vs stored 22.959
+   m|alt        computed 23.090917 vs stored 23.091
+   p|canonical  computed 22.819290 vs stored 22.819
+   p|alt        computed 22.993479 vs stored 22.993
+K2 split identity: PASS (worst node err 0.00e+00 <= 1e-12)
+K3 Supply.lean box hypotheses: PASS
+K4 extension table (24 cells): PASS
+   c|canonical@bin0     lg 10.2386->10.25 x  135.842 A  114.7160 B  119.9722 deficit  23.2842 box {'orig0_ge_48': True, 'gap_in_0_6': True, 'x_ge_112': True}
+   c|alt@bin0           lg 10.2386->10.25 x  149.348 A  114.8531 B  120.0057 deficit  29.8434 box {'orig0_ge_48': True, 'gap_in_0_6': True, 'x_ge_112': True}
+   m|canonical@bin0     lg 10.2386->10.25 x  135.842 A  114.7445 B  119.9722 deficit  23.3197 box {'orig0_ge_48': True, 'gap_in_0_6': True, 'x_ge_112': True}
+   m|alt@bin0           lg 10.2386->10.25 x  149.348 A  114.8636 B  120.0057 deficit  29.8434 box {'orig0_ge_48': True, 'gap_in_0_6': True, 'x_ge_112': True}
+   p|canonical@bin0     lg 10.2386->10.25 x  135.842 A  114.6920 B  119.9722 deficit  23.2543 box {'orig0_ge_48': True, 'gap_in_0_6': True, 'x_ge_112': True}
+   p|alt@bin0           lg 10.2386->10.25 x  149.348 A  114.8515 B  120.0057 deficit  29.8434 box {'orig0_ge_48': True, 'gap_in_0_6': True, 'x_ge_112': True}
+   m|alt@bin3           lg 11.1808->11.20 x  103.721 A  102.5011 B  108.1051 deficit  19.8320 box {'orig0_ge_48': True, 'gap_in_0_6': True, 'x_ge_112': False}
+   p|canonical@bin3     lg 11.1808->11.20 x   94.341 A  102.2546 B  108.0750 deficit  19.5161 box {'orig0_ge_48': True, 'gap_in_0_6': True, 'x_ge_112': False}
+   p|alt@bin3           lg 11.1808->11.20 x  103.721 A  102.3745 B  108.1051 deficit  19.6743 box {'orig0_ge_48': True, 'gap_in_0_6': True, 'x_ge_112': False}
+K5 admissibility (30 cells): PASS failures=[]
+K6 endpoint inequality of repair (30 cells): PASS saturated 10/30
+   c|canonical          margin +4.118e+01 sat=False Cfit(0.8x) +0.605201 Cfit(x) +0.134054 drop -0.471146 dT(0.8x) +33.0497 dT(x) +64.0701 maxdT +612.1962
+   c|alt                margin +4.303e+01 sat=False Cfit(0.8x) +0.334005 Cfit(x) -0.059728 drop -0.393732 dT(0.8x) +34.5172 dT(x) +66.0726 maxdT +620.9183
+   m|canonical          margin +4.201e+01 sat=False Cfit(0.8x) +0.606718 Cfit(x) +0.134054 drop -0.472663 dT(0.8x) +33.7130 dT(x) +64.9641 maxdT +615.7331
+   m|alt                margin +4.363e+01 sat=False Cfit(0.8x) +0.334917 Cfit(x) -0.059728 drop -0.394645 dT(0.8x) +34.9999 dT(x) +66.7233 maxdT +623.4972
+   p|canonical          margin +4.031e+01 sat=False Cfit(0.8x) +0.603604 Cfit(x) +0.134054 drop -0.469550 dT(0.8x) +32.3509 dT(x) +63.1284 maxdT +608.4701
+   p|alt                margin +4.244e+01 sat=False Cfit(0.8x) +0.333108 Cfit(x) -0.059728 drop -0.392836 dT(0.8x) +34.0429 dT(x) +65.4333 maxdT +618.3841
+   m|alt@bin3           margin +0.000e+00 sat=True Cfit(0.8x) +0.503575 Cfit(x) +0.075515 drop -0.428061 dT(0.8x) +0.0000 dT(x) +19.8320 maxdT +401.3798
+   p|canonical@bin3     margin +0.000e+00 sat=True Cfit(0.8x) +0.803251 Cfit(x) +0.296600 drop -0.506651 dT(0.8x) +0.0000 dT(x) +19.5161 maxdT +399.5725
+   p|alt@bin3           margin +0.000e+00 sat=True Cfit(0.8x) +0.499892 Cfit(x) +0.075515 drop -0.424377 dT(0.8x) -0.0000 dT(x) +19.6743 maxdT +400.7544
+S1 literal constant compensation (DEPARTURES D2): K5 regular-core fails in 30/30 cells; C(first node) = w_bin_sum*X = 59.486124 (canonical first cell) vs threshold 1e-12
+K7 held test (30 cells): FAIL; representative c|canonical compatible=False norm_resid=7.106e-02 lambda*=1.353e-06
+   restricted to u <= x: norm_resid=1.359e-01 lambda*=4.419e-07 compatible=False
+   structural kill: zero-density stretch width 414.862 (u 33.637..448.499), phi rise 0.0730, rho_max 0.00e+00, resid_rms 1.095e-06
+   grid-convergence guard: 0/30 pass (drift <= 1e-06); worst drift 4.309e-03
+STRUCTURAL NOTE: point-baryon held solutions force C(0+) = -1; demo C(1e-2)=-0.999623 C(1e-3)=-0.999996 C(1e-4)=-1.000000
+TWIN: PASS norm_resid=2.486e-12 (half-res 9.933e-12, ratio 4.00) lambda*=1.000000000 vs exact 1.000000000 rho0=0.031834 vs exact 0.031834 phi_err=1.18e-11
+K8 planted negative shell: CAUGHT at cell 513 (planted 513), rho_min -1.087e-05
+K9a common-amplitude bite: PASS
+   c|canonical  m=X/20  deficit 23.623757
+   c|canonical  m=X/10  deficit 24.356476
+   c|canonical  m=X/4   deficit 26.553027
+   c|canonical  m=X     deficit 37.499723
+K9b outer-only cure bisection: PASS
+   c|canonical  deficit0 22.890769 cure 22.890768898 residual 2.84e-14
+   c|alt        deficit0 23.041769 cure 23.041769244 residual 2.84e-14
+   m|canonical  deficit0 22.958633 cure 22.958632702 residual 0.00e+00
+PROFILE c|canonical: x_ta=112.1247 C_rep(x)=1.655347 C_rep_max=1.655347 rho_max=9.322e-05 zero-density cells 3798/4007 carrier support u <= 0.3000 x
+   u/x   0.0000 u      0.000 T_fit      1.0000 C_fit +0.000000 C_rep +0.000000 rho_in +0.000e+00
+   u/x   0.1200 u     13.455 T_fit     15.3801 C_fit +0.204323 C_rep +0.204323 rho_in +3.791e-06
+   u/x   0.2000 u     22.425 T_fit     36.1054 C_fit +1.418623 C_rep +1.418623 rho_in +2.711e-05
+   u/x   0.3000 u     33.637 T_fit     56.1567 C_fit +1.655347 C_rep +1.655347 rho_in +3.292e-06
+   u/x   0.4200 u     47.092 T_fit     75.4273 C_fit +1.481018 C_rep +1.655347 rho_in +0.000e+00
+   u/x   0.6000 u     67.275 T_fit     83.7083 C_fit +0.520103 C_rep +1.655347 rho_in +0.000e+00
+   u/x   0.8000 u     89.700 T_fit    114.4520 C_fit +0.605201 C_rep +1.655347 rho_in +0.000e+00
+   u/x   1.0000 u    112.125 T_fit    119.9722 C_fit +0.134054 C_rep +1.655347 rho_in +0.000e+00
+   u/x   3.9990 u    448.387 T_fit    119.9722 C_fit -0.928452 C_rep +1.655347 rho_in +0.000e+00
+WORD: REJECTED (first killer: K7)
+QW4_CARRIER_BUILD COMPLETE: 8/9 checks PASS
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+
+===== carrier_mach.log
+M1 exact cubic field: max |phi - (u^2-1)/2| = 2.220e-16  threshold 1e-12  PASS
+M2 cubic field vs per-cell Simpson: max |dphi| = 5.329e-14  threshold 1e-12  PASS
+M3 N=  40001: lambda*=1.000000000 (exact 1.000000000, rel 4.89e-11) rho0=0.031834 norm_resid=2.486e-12 PASS
+M3 N=  80001: lambda*=1.000000000 (exact 1.000000000, rel 1.22e-11) rho0=0.031834 norm_resid=6.194e-13 PASS
+M3 N= 160001: lambda*=1.000000000 (exact 1.000000000, rel 3.08e-12) rho0=0.031834 norm_resid=1.511e-13 PASS
+M3 du^2 convergence: norm(80001)/norm(160001) = 4.098 (expected 4)  PASS
+M4 MUTANT (c_i^3 for a_i^3): lambda*=5.650e-01 rho0=0.043527 norm_resid=1.492e-02  CAUGHT (fails on content)
+M5 MUTANT (F(mid) for F(mid)-F(a)): lambda*=1.045e+00 rho0=0.020990 norm_resid=2.143e-01  CAUGHT (fails on content)
+QW4_MACHINERY_CHECK OK
+qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

@@ -1,0 +1,158 @@
+===== qw4_assemble.log
+wrote QW4_HCK1_JUNCTION_results.json
+{
+ "Q1": "EXACT COUNT PASS at every graded eta (100, 1000, 2000, 3000, 5000, 10000): N_- = 3 = nd at 5,580 points; C2 512 points N_- = 3; C3 32 points N_- = 2",
+ "Q2": "JUNCTION PRESERVED",
+ "Q3": "J SURVIVES (graded rows)"
+}
+
+===== qw4_counts.log
+== build: the record's L2 (HCK1 A5 hck1_a5.py), sympy, seconds: 6.4
+== M4 control: the exact counter on synthetic polynomials of known count
+   p1 (deg 6, roots 1, -2, -3+-4i, -5 double): A 5 (cert True, ambiguous 0) B 5 (cert True) Routh-left 10 (degenerate False); expect N_- 5, axis 0 -> CONTROL PASS
+   p2 (deg 4, one +-2i pair): A 1 (cert False, ambiguous 2) B 1 (cert False) Routh-left None (degenerate True); expect N_- 1, axis 2 -> CONTROL PASS
+   p3 (deg 5, -1 triple, 2 double): A 3 (cert True, ambiguous 0) B 3 (cert True) Routh-left 6 (degenerate False); expect N_- 3, axis 0 -> CONTROL PASS
+   M4 PASS
+== C1: S* lead window (8x13 = 930 points), eta in {100,1000,2000,3000,5000,10000}
+   eta 100: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [3.5 s]
+   eta 1000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [3.8 s]
+   eta 2000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [3.8 s]
+   eta 3000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [3.8 s]
+   eta 5000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [4.4 s]
+   eta 10000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [4.0 s]
+== C2: 16 binary-corner states, eta in {1000,3000}, 4 s-corners
+   states 16 x 2 eta x 4 points = 128; states with a failing point: 0 -> C2 EXACT COUNT PASS
+== C3: 8 theta = 0 corner states (a, H_l, gamma; P0 = A0 = 0), eta = 3000, 4 s-corners
+   states 8 x 4 points = 32; nd = 2; states failing: 0 -> C3 EXACT COUNT PASS
+done 53.3 s
+
+===== qw4_counts.py.log
+== build: the record's L2 (HCK1 A5 hck1_a5.py), sympy, seconds: 6.8
+== M4 control: the exact counter on synthetic polynomials of known count
+   p1 (deg 6, roots 1, -2, -3+-4i, -5 double): A 5 (cert True, ambiguous 0) B 5 (cert True) Routh-left 10 (degenerate False); expect N_- 5, axis 0 -> CONTROL PASS
+   p2 (deg 4, one +-2i pair): A 1 (cert False, ambiguous 2) B 1 (cert False) Routh-left None (degenerate True); expect N_- 1, axis 2 -> CONTROL PASS
+   p3 (deg 5, -1 triple, 2 double): A 3 (cert True, ambiguous 0) B 3 (cert True) Routh-left 6 (degenerate False); expect N_- 3, axis 0 -> CONTROL PASS
+   M4 PASS
+== C1: S* lead window (8x13 = 930 points), eta in {100,1000,2000,3000,5000,10000}
+   eta 100: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [3.5 s]
+      M5 count-claim N_- = nd+1 = 4: rejected by exact methods: True
+   eta 1000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [4.2 s]
+      M5 count-claim N_- = nd+1 = 4: rejected by exact methods: True
+   eta 2000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [4.3 s]
+      M5 count-claim N_- = nd+1 = 4: rejected by exact methods: True
+   eta 3000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [5.0 s]
+      M5 count-claim N_- = nd+1 = 4: rejected by exact methods: True
+   eta 5000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [3.8 s]
+      M5 count-claim N_- = nd+1 = 4: rejected by exact methods: True
+   eta 10000: 930 points, nd = 3, nB != nd: 0, uncertified: 0, failures 0 -> EXACT COUNT PASS [5.4 s]
+      M5 count-claim N_- = nd+1 = 4: rejected by exact methods: True
+== C2: 16 binary-corner states, eta in {1000,3000}, 4 s-corners
+   states 16 x 2 eta x 4 points = 128; states with a failing point: 0 -> C2 EXACT COUNT PASS
+== C3: 8 theta = 0 corner states (a, H_l, gamma; P0 = A0 = 0), eta = 3000, 4 s-corners
+   states 8 x 4 points = 32; nd = 2; states failing: 0 -> C3 EXACT COUNT PASS
+done 69.4 s
+
+===== qw4_kl.py.log
+== build 8.7 s
+== Q2 ladder: S*, the frozen 8x13 scan, Delta at 60 digits; rule: zero iff min < 1e-6 x median
+   eta 100: N!=3/uncertified 0; min 2.281015e-03 at (1.000,-1.50); refined 2.281015e-03 at (1.000,-1.50); median 2.285164e-03; ratio 9.982e-01 (line 1e-06) -> KL HOLDS [8.8 s]
+   eta 1000: N!=3/uncertified 0; min 2.404590e-04 at (1.000,-1.50); refined 2.404590e-04 at (1.000,-1.50); median 2.404634e-04; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [9.9 s]
+   eta 1250: N!=3/uncertified 0; min 1.926099e-04 at (1.000,-1.50); refined 1.926099e-04 at (1.000,-1.50); median 1.926122e-04; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [8.3 s]
+   eta 1500: N!=3/uncertified 0; min 1.606437e-04 at (1.000,-1.50); refined 1.606437e-04 at (1.000,-1.50); median 1.606450e-04; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [9.5 s]
+   eta 1750: N!=3/uncertified 0; min 1.377777e-04 at (1.000,-1.50); refined 1.377777e-04 at (1.000,-1.50); median 1.377785e-04; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [9.4 s]
+   eta 2000: N!=3/uncertified 0; min 1.206101e-04 at (1.000,-1.50); refined 1.206101e-04 at (1.000,-1.50); median 1.206106e-04; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [10.5 s]
+   eta 2500: N!=3/uncertified 0; min 9.654936e-05 at (1.000,-1.50); refined 9.654936e-05 at (1.000,-1.50); median 9.654964e-05; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [10.1 s]
+   eta 3000: N!=3/uncertified 0; min 8.049191e-05 at (1.000,-1.50); refined 8.049191e-05 at (1.000,-1.50); median 8.049208e-05; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [12.6 s]
+   eta 4000: N!=3/uncertified 0; min 6.040097e-05 at (1.000,-1.50); refined 6.040097e-05 at (1.000,-1.50); median 6.040104e-05; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [13.4 s]
+   eta 5000: N!=3/uncertified 0; min 4.833618e-05 at (1.000,-1.50); refined 4.833618e-05 at (1.000,-1.50); median 4.833621e-05; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [12.9 s]
+   eta 7500: N!=3/uncertified 0; min 3.223782e-05 at (1.000,-1.50); refined 3.223782e-05 at (1.000,-1.50); median 3.223783e-05; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [24.5 s]
+   eta 10000: N!=3/uncertified 0; min 2.418351e-05 at (1.000,-1.50); refined 2.418351e-05 at (1.000,-1.50); median 2.418352e-05; ratio 1.000e+00 (line 1e-06) -> KL HOLDS [17.2 s]
+== precision stability at each eta's refined minimiser (60 vs 100 digits; line 1e-25)
+   eta 100: Delta(60) 0.002281015485 Delta(100) 0.002281015485 rel 0.00e+00 -> STABLE
+   eta 1000: Delta(60) 0.0002404589667 Delta(100) 0.0002404589667 rel 0.00e+00 -> STABLE
+   eta 1250: Delta(60) 0.0001926099499 Delta(100) 0.0001926099499 rel 0.00e+00 -> STABLE
+   eta 1500: Delta(60) 0.0001606436615 Delta(100) 0.0001606436615 rel 0.00e+00 -> STABLE
+   eta 1750: Delta(60) 0.0001377776545 Delta(100) 0.0001377776545 rel 0.00e+00 -> STABLE
+   eta 2000: Delta(60) 0.0001206100737 Delta(100) 0.0001206100737 rel 0.00e+00 -> STABLE
+   eta 2500: Delta(60) 9.654935514e-5 Delta(100) 9.654935514e-5 rel 0.00e+00 -> STABLE
+   eta 3000: Delta(60) 8.049191167e-5 Delta(100) 8.049191167e-5 rel 0.00e+00 -> STABLE
+   eta 4000: Delta(60) 6.040096988e-5 Delta(100) 6.040096988e-5 rel 0.00e+00 -> STABLE
+   eta 5000: Delta(60) 4.833617574e-5 Delta(100) 4.833617574e-5 rel 0.00e+00 -> STABLE
+   eta 7500: Delta(60) 3.223782341e-5 Delta(100) 3.223782341e-5 rel 0.00e+00 -> STABLE
+   eta 10000: Delta(60) 2.418351304e-5 Delta(100) 2.418351304e-5 rel 0.00e+00 -> STABLE
+== coalescence locus: s^2 = (H_l/H_t - 1) eta^2 (H_l/H_t = 2 -> s-hat = (1,0)); exact double root?
+   eta 100: p(lambda0) = 0: False; p'(lambda0) = 0: False; deg gcd(p,p') = 0; Delta_J 0.0022834778 / median 9.993e-01 -> NO EXACT DOUBLE ROOT (avoided crossing)
+   eta 1000: p(lambda0) = 0: False; p'(lambda0) = 0: False; deg gcd(p,p') = 0; Delta_J 0.00024046161 / median 1.000e+00 -> NO EXACT DOUBLE ROOT (avoided crossing)
+   eta 1250: p(lambda0) = 0: False; p'(lambda0) = 0: False; deg gcd(p,p') = 0; Delta_J 0.0001926113 / median 1.000e+00 -> NO EXACT DOUBLE ROOT (avoided crossing)
+   eta 1500: p(lambda0) = 0: False; p'(lambda0) = 0: False; deg gcd(p,p') = 0; Delta_J 0.00016064445 / median 1.000e+00 -> NO EXACT DOUBLE ROOT (avoided crossing)
+   eta 1750: p(lambda0) = 0: False; p'(lambda0) = 0: False; deg gcd(p,p') = 0; Delta_J 0.00013777815 / median 1.000e+00 -> NO EXACT DOUBLE ROOT (avoided crossing)
+   eta 2000: p(lambda0) = 0: False; p'(lambda0) = 0: False; deg gcd(p,p') = 0; Delta_J 0.00012061041 / median 1.000e+00 -> NO EXACT DOUBLE ROOT (avoided crossing)
+   eta 2500: p(lambda0) = 0: False; p'(lambda0) = 0: False; deg gcd(p,p') = 0; Delta_J 9.6549525e-5 / median 1.000e+00 -> NO EXACT DOUBLE ROOT (avoided crossing)
+   eta 3000: p(lambda0) = 0: False; p'(lambda0) = 0: False; deg gcd(p,p') = 0; Delta_J 8.049201e-5 / median 1.000e+00 -> NO EXACT DOUBLE ROOT (avoided crossing)
+   eta 4000: p(lambda0) = 0: False; p'(lambda0) = 0: False; deg gcd(p,p') = 0; Delta_J 6.0401011e-5 / median 1.000e+00 -> NO EXACT DOUBLE ROOT (avoided crossing)
+   eta 5000: p(lambda0) = 0: False; p'(lambda0) = 0: False; deg gcd(p,p') = 0; Delta_J 4.8336197e-5 / median 1.000e+00 -> NO EXACT DOUBLE ROOT (avoided crossing)
+   eta 7500: p(lambda0) = 0: False; p'(lambda0) = 0: False; deg gcd(p,p') = 0; Delta_J 3.223783e-5 / median 1.000e+00 -> NO EXACT DOUBLE ROOT (avoided crossing)
+   eta 10000: p(lambda0) = 0: False; p'(lambda0) = 0: False; deg gcd(p,p') = 0; Delta_J 2.4183516e-5 / median 1.000e+00 -> NO EXACT DOUBLE ROOT (avoided crossing)
+== A5 rows re-checked (R-S1, R-ghost, Row L, Row S, Row F); measured vs threshold printed separately
+   Row F (FRW): spatial components of A: [0, 0, 0] -> vanish: True (PASS iff True)
+   Row L: compensated max rel change 2.190e-12 (line 1e-08), convex True -> PASS; L1 uncompensated 4.906e-02 (line 1e-03) -> BITES; L2 beyond convexity 2.413e-12, convex False -> BITES
+   Row S: largest e = eps H with rel change <= 1e-06: e = 1.962e-08 (measured 1.00e-06); A5's printed 1.96e-08 -> PASS
+   R-ghost over 129 grid states (64 x theta + S*): A5 clock-block leading coefficient 3.522812e+03 (healthy > 0); diagonal s^2 coefficients ['-1', '0', '0', '-0.125']; states failing: 0
+== R-S1 (bulk dispersion): growth G(k) = max Re s root of det M(s, k) on the A5 grid
+    (0.05, 0) {'BOUNDED': 128}
+    (0.05, 1) {'BOUNDED': 128}
+    (0.2, 0) {'BOUNDED': 128}
+    (0.2, 1) {'BOUNDED': 128}
+   R-S1 non-BOUNDED states: 0 -> PASS (all BOUNDED)
+== beside (not graded): A5's float QZ Lopatinskii path against the certified path, S*, eta = 1000
+   104 scan points: QZ count mismatches 22; among the 82 QZ-valid points, relative difference > 1e-02 at 82 points; worst 4.371e+02
+== beside (not graded): the ratio min|Delta|/median on the four (P0, A0) corners, theta = 1, Q0 = 0.8
+   P0 0.00 A0 0.00 eta 1000: min 4.808e-09 median 1.330e-08 ratio 3.614e-01
+   P0 0.00 A0 0.00 eta 3000: min 1.781e-10 median 4.928e-10 ratio 3.614e-01
+   P0 0.00 A0 0.00 eta 10000: min 4.808e-12 median 1.330e-11 ratio 3.614e-01
+   P0 0.00 A0 0.30 eta 1000: min 4.874e-05 median 4.874e-05 ratio 9.999e-01
+   P0 0.00 A0 0.30 eta 3000: min 1.630e-05 median 1.630e-05 ratio 1.000e+00
+   P0 0.00 A0 0.30 eta 10000: min 4.897e-06 median 4.897e-06 ratio 1.000e+00
+   P0 0.70 A0 0.00 eta 1000: min 2.405e-04 median 2.405e-04 ratio 1.000e+00
+   P0 0.70 A0 0.00 eta 3000: min 8.049e-05 median 8.049e-05 ratio 1.000e+00
+   P0 0.70 A0 0.00 eta 10000: min 2.418e-05 median 2.418e-05 ratio 1.000e+00
+   P0 0.70 A0 0.30 eta 1000: min 1.754e-04 median 1.754e-04 ratio 1.000e+00
+   P0 0.70 A0 0.30 eta 3000: min 5.875e-05 median 5.875e-05 ratio 1.000e+00
+   P0 0.70 A0 0.30 eta 10000: min 1.766e-05 median 1.766e-05 ratio 1.000e+00
+== Q2 verdict inputs: KL HOLDS every eta: True ; counts exact every eta: True ; precision stable: True ; coalescence Delta_J above line: True
+Q2 WORD: JUNCTION PRESERVED
+done 249.9 s
+
+===== qw4_mutate.py.log
+== healthy model (the record's L2): reference values for every graded check
+   R-ghost kin 3.522812e+03 (> 0); diagonal s^2 coefficients ['-1', '0', '0', '-0.125']
+   spectral fastest speed v_max = 1.000000 (1 = light speed; superluminal iff > 1); diagonal h proxy c_h^2 = 2.7600 (contaminated by h-phi mixing, not the graded number)
+   R-S1 class BOUNDED (G(1e3) 1.131, G(1e4) 1.131); KL subset ratio 1.000e+00 (line 1e-06)
+== M1t ghost twin: W_uy
+   kin 3.522812e+03 (threshold > 0) -> still positive; diagonal ['-1', '0', '0', '-0.125'] (healthy ['-1', '0', '0', '-0.125'], sign flip False); R-S1 BOUNDED
+   KL subset ratio 1.000e+00; c_h^2 2.7600
+   GHOST CHECK: NO BITE
+== M1l ghost twin: W_ux
+   kin 3.439688e+03 (threshold > 0) -> still positive; diagonal ['-1', '0', '0', '-0.125'] (healthy ['-1', '0', '0', '-0.125'], sign flip False); R-S1 BOUNDED
+   KL subset ratio 1.000e+00; c_h^2 2.7600
+   GHOST CHECK: NO BITE
+== M1g ghost twin: g_h
+   kin 3.522812e+03 (threshold > 0) -> still positive; diagonal ['-1', '0', '0', '0.125'] (healthy ['-1', '0', '0', '-0.125'], sign flip True); R-S1 BOUNDED
+   KL subset ratio 6.221e-07; c_h^2 -0.7600
+   GHOST CHECK: BITES
+== M2 superluminal twin: metric proxy (h_t^2 - 4|grad h|^2), c_h = 2
+   spectral fastest speed v_max = 2.000000 (threshold <= 1) -> SUPERLUMINAL (BITES)
+   planted gradient/time coefficient ratio (from L2): 4.0; diagonal proxy 5.7600
+   R-S1 BOUNDED; KL ratio 8.578e-01 (healthy 1.000e+00, rel change 1.422e-01); kin 3.523e+03
+== M3 convexity twin: eps = 4/(K(1+100)^2) beyond A5's bound eps <= 1/(K(1+u_max)^2)
+   eps = 1/(2K(1+100)^2): convex True, Row L rel change 2.190e-12 (line 1e-08)
+   eps = 4/(K(1+100)^2): convex False, Row L rel change 2.413e-12 (line 1e-03) -> BITES
+done 117.2 s
+
+===== qw4_verify.py.log
+== build 7.7 s
+== V1 exact polynomial vs float det M at 9 (point, lambda): worst relative 1.137e-13 (threshold 1e-10)
+== V2 certified Delta at eta 100, s-hat (1,0): 0.002283477762 vs A5's printed 2.283478e-03, relative 1.04e-07 (threshold 1e-6) -> PASS
+== V3 A5 lop at eta 100: valid 104/104; min/median 0.998185 (A5's printed 0.9981845291749781); relative 7.71e-11 (threshold 1e-4)
+== V4 basis invariance of abs(Delta) at eta 1000, s-hat (1,0): reversed order rel 1.75e-75; unitary mix rel 3.33e-76; threshold 1e-20 -> PASS
+done 7.9 s

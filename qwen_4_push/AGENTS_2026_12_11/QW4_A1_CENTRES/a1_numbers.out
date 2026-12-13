@@ -1,0 +1,91 @@
+# a1_numbers.py — QW4_A1_CENTRES. Information only; adopts nothing; changes no gate word.
+# inputs: closure_2026_12_11/MMR1_missing_mass_ratio/mmr1_main.json (MMR1, 6e95a92327)
+# constants: G=6.67430e-11 c=2.99792458e8 K=4piG pc=3.0856775814913673e16 Msun=1.98892e30
+# mu_198 = 198/Mpc (MKV1 conditional benchmark); mu_172H = 3.8669e-4/Mpc (MKV1 C6 arithmetic)
+# rho_clock_max(mu) = mu^2/(2K): at mu_198 2.454617e-32 kg/m^3; at mu_172H 9.362228e-44 kg/m^3
+# r for the G13a OUTER stacks: 2.0 Mpc (MMR1 prints "~2 Mpc"; r_kpc is None in the points file)
+
+## C0  reading the record (printed value vs this script, tol 5e-3)
+footing    set             n   computed    printed     |diff| check
+canonical  SPARC         153     0.9824     0.9800   2.43e-03 PASS
+canonical  KiDS-ISO       12     1.0518     1.0500   1.77e-03 PASS
+canonical  SLACS          70     1.8632     1.8600   3.25e-03 PASS
+canonical  KiDS-G11a       8     1.0574     1.0600   2.56e-03 PASS
+canonical  X-COP          12     1.6448     1.6400   4.80e-03 PASS
+canonical  G-OUT-M1        1     0.5978     0.6000   2.23e-03 PASS
+canonical  G-OUT-M2        1     0.9074     0.9100   2.58e-03 PASS
+canonical  G-OUT-M3        1     1.5612     1.5600   1.24e-03 PASS
+alt        SPARC         153     0.9043     0.9000   4.31e-03 PASS
+alt        KiDS-ISO       12     0.9604     0.9600   3.79e-04 PASS
+alt        SLACS          70     1.7895     1.7900   4.91e-04 PASS
+alt        KiDS-G11a       8     0.9629     0.9600   2.86e-03 PASS
+alt        X-COP          12     1.5153     1.5200   4.71e-03 PASS
+alt        G-OUT-M1        1     0.5455     0.5500   4.50e-03 PASS
+alt        G-OUT-M2        1     0.8296     0.8300   4.04e-04 PASS
+alt        G-OUT-M3        1     1.4311     1.4300   1.09e-03 PASS
+C0: PASS
+
+## M1  clock sector, generous saturation: q = (R-1) rho_bar_b / (mu^2/2K) at mu = 198/Mpc
+## M1' well-normalised: q_well = q / (phi/(1-phi))^2, phi = G Mb/(r c^2), Q = 1/(1+Phi)
+footing    set|stack         n     med R       med q        q_16        q_84   med q_well  mu_req_well
+canonical  G13a              3    0.9074  -1.067e+05  -1.438e+05   1.868e+06   -9.502e+17    0.000e+00
+canonical  KiDS-G11a         8    1.0574   1.717e+03  -1.656e+03   9.656e+03    2.248e+20    2.968e+12
+canonical  KiDS-ISO         12    1.0518   2.838e+05  -9.799e+04   1.637e+06    1.657e+21    8.060e+12
+canonical  SLACS            70    1.8632   2.147e+12   9.650e+11   4.586e+12    2.720e+23    1.033e+14
+canonical  SPARC           153    0.9824  -8.682e+06  -7.382e+08   7.352e+08   -1.590e+21    0.000e+00
+canonical  X-COP            12    1.6448   1.903e+07   1.474e+07   2.259e+07    1.705e+18    2.585e+11
+canonical  G-OUT-M1          1    0.5978  -1.438e+05  -1.438e+05  -1.438e+05   -1.330e+19    0.000e+00
+canonical  G-OUT-M2          1    0.9074  -1.067e+05  -1.067e+05  -1.067e+05   -9.502e+17    0.000e+00
+canonical  G-OUT-M3          1    1.5612   1.868e+06   1.868e+06   1.868e+06    1.994e+18    2.796e+11
+alt        G13a              3    0.8296  -1.624e+05  -1.963e+05   1.434e+06   -1.749e+18    0.000e+00
+alt        KiDS-G11a         8    0.9629  -9.378e+02  -4.693e+03   1.627e+03   -9.547e+19    0.000e+00
+alt        KiDS-ISO         12    0.9604  -9.838e+04  -1.228e+06   7.953e+05   -7.572e+20    0.000e+00
+alt        SLACS            70    1.7895   1.999e+12   8.794e+11   4.274e+12    2.491e+23    9.882e+13
+alt        SPARC           153    0.9043  -7.624e+07  -1.154e+09   4.425e+08   -2.935e+22    0.000e+00
+alt        X-COP            12    1.5153   1.524e+07   1.130e+07   1.785e+07    1.326e+18    2.280e+11
+alt        G-OUT-M1          1    0.5455  -1.624e+05  -1.624e+05  -1.624e+05   -1.504e+19    0.000e+00
+alt        G-OUT-M2          1    0.8296  -1.963e+05  -1.963e+05  -1.963e+05   -1.749e+18    0.000e+00
+alt        G-OUT-M3          1    1.4311   1.434e+06   1.434e+06   1.434e+06    1.532e+18    2.451e+11
+
+## M1 anchor rows: the mass the clock would have to supply and the most it can supply (mu_198)
+footing    row                     med R M_req [Msun] M_max [Msun]  M_req/M_max  mu_req_well
+canonical  G13a|G-OUT-M3          1.5612   2.2702e+13   1.2151e+07    1.868e+06    2.796e+11
+canonical  SLACS|set              1.8632   1.8798e+11   1.0262e-01    2.147e+12    1.033e+14
+canonical  X-COP|set              1.6448   5.0699e+13   2.8436e+06    1.903e+07    2.585e+11
+alt        G13a|G-OUT-M3          1.4311   1.7424e+13   1.2151e+07    1.434e+06    2.451e+11
+alt        SLACS|set              1.7895   1.7298e+11   1.0262e-01    1.999e+12    9.882e+13
+alt        X-COP|set              1.5153   4.0072e+13   2.8436e+06    1.524e+07    2.280e+11
+
+## M1 controls (must not be degraded by any mechanism; printed here as the clock ratio)
+  canonical G13a|G-OUT-M1    med R   0.5978  q_median  -1.438e+05  q_well  -1.330e+19
+  canonical G13a|G-OUT-M2    med R   0.9074  q_median  -1.067e+05  q_well  -9.502e+17
+  canonical KiDS-G11a|set    med R   1.0574  q_median   1.717e+03  q_well   2.248e+20
+  canonical KiDS-ISO|set     med R   1.0518  q_median   2.838e+05  q_well   1.657e+21
+  canonical SPARC|set        med R   0.9824  q_median  -8.682e+06  q_well  -1.590e+21
+  alt       G13a|G-OUT-M1    med R   0.5455  q_median  -1.624e+05  q_well  -1.504e+19
+  alt       G13a|G-OUT-M2    med R   0.8296  q_median  -1.963e+05  q_well  -1.749e+18
+  alt       KiDS-G11a|set    med R   0.9629  q_median  -9.378e+02  q_well  -9.547e+19
+  alt       KiDS-ISO|set     med R   0.9604  q_median  -9.838e+04  q_well  -7.572e+20
+  alt       SPARC|set        med R   0.9043  q_median  -7.624e+07  q_well  -2.935e+22
+
+## M1 verdicts
+generous (q <= 1 at an anchor?):           FAIL (mechanism not viable)
+well-normalised (q_well <= 1 anywhere?):  REFUTED at every anchor
+  canonical G13a|G-OUT-M3    mu_req(generous)  2.706e+05 /Mpc ; mu_req(well)  2.796e+11 /Mpc ; x mu_198  1.412e+09
+  canonical SLACS|set        mu_req(generous)  2.901e+08 /Mpc ; mu_req(well)  1.033e+14 /Mpc ; x mu_198  5.215e+11
+  canonical X-COP|set        mu_req(generous)  8.637e+05 /Mpc ; mu_req(well)  2.585e+11 /Mpc ; x mu_198  1.306e+09
+  alt       G13a|G-OUT-M3    mu_req(generous)  2.371e+05 /Mpc ; mu_req(well)  2.451e+11 /Mpc ; x mu_198  1.238e+09
+  alt       SLACS|set        mu_req(generous)  2.800e+08 /Mpc ; mu_req(well)  9.882e+13 /Mpc ; x mu_198  4.991e+11
+  alt       X-COP|set        mu_req(generous)  7.730e+05 /Mpc ; mu_req(well)  2.280e+11 /Mpc ; x mu_198  1.151e+09
+
+## M2b  G13a direction test (MMR1 printed stacks; canonical / alt)
+tercile T1   MID 1.16 / 1.16  OUT 0.60 / 0.55  falls outward: True / True
+tercile T2   MID 1.75 / 1.75  OUT 0.91 / 0.83  falls outward: True / True
+tercile T3   MID 2.27 / 2.27  OUT 1.56 / 1.43  falls outward: True / True
+M2b: REFUTED for keys monotone increasing in radius
+
+## M2a  within-object ordering test (the frozen (a))
+objects in the points file: 258 ; objects with 3 or more distinct radii: 0 -> NOT EVALUABLE
+planted monotone key passes: True ; planted turning point fails: True ; controls: PASS
+
+# qwen_4_push wave 2026-12-11; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

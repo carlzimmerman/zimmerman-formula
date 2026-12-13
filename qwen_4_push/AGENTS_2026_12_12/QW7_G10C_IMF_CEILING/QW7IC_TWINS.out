@@ -1,0 +1,51 @@
+================================================================================================================
+QW7_G10C_IMF_CEILING  ·  twins T1-T3 (each MUST fail on content) and controls C8-C11 (each MUST pass)
+================================================================================================================
+
+T1_imf_swapped_no_identity.py  -> exit 1 (CAUGHT) OK
+    T1  f_Salpeter := f_Chabrier = 0.41886 (the IMF is swapped, the identity is not applied)
+        naive test "does the Salpeter arm reach 31.0%?": 0.41886 >= 0.3100 -> YES (would CREDIT a pass)
+        frozen identity residual_A = f_Chab - (1-(1-f_Salp)/1.75) = -0.24906 (band 0.05) -> INCONSISTENT
+    T1 gate |identity residual| <= 0.05:
+    GATE FIRES -> twin caught (exit 1)
+
+T2_f1_unconcentrated.py  -> exit 1 (CAUGHT) OK
+    T2  f = 1, Plummer scale = L = 13.4550 (unconcentrated): Salpeter f_DM = 0.04125
+        the same f = 1 at the record scale 1/eta = 0.551848 gives 0.30194; |p| at the record scale 0.9831
+        "f = 1 => f_DM = 1" is FALSE: the saturating fraction is the 5.41 charge share, and the
+        resulting f_DM depends on WHERE inside L the charge sits (0.04125 vs 0.30194).
+    T2 gate f_DM(unconcentrated f=1) >= 0.80, i.e. the twin claim f=1 => f_DM=1:
+    GATE FIRES -> twin caught (exit 1)
+
+T3_chabrier_arm_physical.py  -> exit 1 (CAUGHT) OK
+    T3  f_Chabrier = 0.304776 treated as physical (the QW6 alt Chabrier arm, 30.478%)
+        identity floor 1 - 1/1.75 = 0.4285714 ; measured 0.304776 -> BELOW-FLOOR
+        the Salpeter partner it implies: f_Salpeter = 1 - 1.75(1 - f_Chab) = -0.216641
+        a negative Salpeter fraction means M_*,Salpeter > M_E: no non-negative dark fraction exists.
+    T3 gate f_Chabrier >= 1 - 1/1.75:
+    GATE FIRES -> twin caught (exit 1)
+
+C8_identity_accepts_true_pair.py  -> exit 0 (PASSED) OK
+    C8  data pair (0.605 Chabrier, 0.310 Salpeter): residual_A = -0.0007143 -> CONSISTENT
+    C8 gate |residual_A| <= 0.05:
+    GATE PASSES -> twin NOT caught (STATEMENT FALSE)
+
+C9_B_relation_accepts_model_pair.py  -> exit 0 (PASSED) OK
+    C9  model f = 1 pair (0.41886 Chabrier, 0.30194 Salpeter): B image 0.29172, residual +0.01022 -> CONSISTENT
+    C9 gate |residual_B| <= 0.05:
+    GATE PASSES -> twin NOT caught (STATEMENT FALSE)
+
+C10_record_ceiling_reproduced.py  -> exit 0 (PASSED) OK
+    C10 f = 1 c|canonical Chabrier: lane 0.4188649580 vs astra committed 0.4188649580 (diff 3.12e-11)
+    C10 gate |lane - astra| <= 1e-6:
+    GATE PASSES -> twin NOT caught (STATEMENT FALSE)
+
+C11_budget_bounds_class_max.py  -> exit 0 (PASSED) OK
+    C11 budget bound 5.41/6.41 = 0.843994 ; witnessed class maximum (alt, m|alt s=0.070) = 0.823570 ; target 0.310
+        budget >= witnessed maximum: True ; witnessed maximum >= target: True
+    C11 gate budget >= max >= target:
+    GATE PASSES -> twin NOT caught (STATEMENT FALSE)
+
+TWINS: 3/3 caught ; CONTROLS: 4/4 pass
+T0: every twin must exit 1 -> True
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

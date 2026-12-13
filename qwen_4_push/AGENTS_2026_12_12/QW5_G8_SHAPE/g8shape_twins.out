@@ -1,0 +1,50 @@
+QW5_G8_SHAPE twins and controls
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+
+== TWINS (each MUST exit 1: caught on content)
+  [CAUGHT] twins/T1_drop_re.py: exit 1 | TWIN T1 CAUGHT on content: the fixed-length member misses the floor and does not screen Pal 4.
+      T1 twin: the r_e key replaced by the fixed length 6.84313 kAU (0.033176 pc)
+        canonical fixed-step: pal4_shape 1.0000 (line 0.02), r99_P4 0.033626 pc (floor 21.68) -> claim REFUTED
+        canonical fixed-gk: pal4_shape 1.0000 (line 0.02), r99_P4 0.100885 pc (floor 21.68) -> claim REFUTED
+        alt       fixed-step: pal4_shape 1.0000 (line 0.02), r99_P4 0.033626 pc (floor 22.85) -> claim REFUTED
+        alt       fixed-gk: pal4_shape 1.0000 (line 0.02), r99_P4 0.100885 pc (floor 22.85) -> claim REFUTED
+  [CAUGHT] twins/T2_invert.py: exit 1 | TWIN T2 CAUGHT on content: the inverted switch tightens the screen as the field rises (G8c FALSE).
+      T2 twin: hi branch = 1 - step(r/r_e) (screened where the field is stronger)
+        canonical switch_ok FALSE (claim refuted): switch tightens the screen as the field rises (S_hi < S_lo somewhere)
+        alt       switch_ok FALSE (claim refuted): switch tightens the screen as the field rises (S_hi < S_lo somewhere)
+  [CAUGHT] twins/T3_drop_g8.py: exit 1 | T3 twin: G8 and SFR1 rows deleted; the twin claims a pass on S4 alone
+  [CAUGHT] twins/T4_fit_width.py: exit 1 | TWIN T4 CAUGHT on content: 0.05832 pc is a fitted length in pc, not c x r_e on the frozen grid.
+      T4 twin: MUT1's hi length 0.05832 pc declared record-fixed
+        r_e(1.5 Msun, 1.9e-10) = 0.033176 pc -> the length would need c = 1.7579
+        frozen shape grid [0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0]: c = 1.7579 is NOT on
+        the record's own words (MUT1 RESULT): the hi length is FITTED, 0/100 robust under +-10%, breaks G8
+
+== CONTROLS (each MUST exit 0)
+  [PASS] twins/controls/C1_fxg2_rows.py: exit 0
+      canonical step  chi2 24.109 (24.11) S4 1.2694 (1.2694) EXT 1.2734 (1.2734) park 1.930 (1.93) dev 1.0e-04 PASS
+        canonical gk    chi2 12.426 (12.43) S4 1.2231 (1.2231) EXT 1.2267 (1.2267) park 1.915 (1.91) dev 2.4e-03 PASS
+        canonical din   chi2 11.045 (11.05) S4 1.1969 (1.1969) EXT 1.2009 (1.2009) park 2.465 (2.47) dev 2.0e-03 PASS
+        alt       step  chi2 40.730 (40.73) S4 1.3362 (1.3362) EXT 1.3241 (1.3241) park 2.314 (2.31) dev 1.9e-03 PASS
+        alt       gk    chi2 22.179 (22.18) S4 1.2894 (1.2894) EXT 1.2731 (1.2731) park 2.155 (2.16) dev 2.1e-03 PASS
+        alt       din   chi2 21.190 (21.19) S4 1.2606 (1.2606) EXT 1.2439 (1.2439) park 2.744 (2.74) dev 1.5e-03 PASS
+      C1 PASS
+  [PASS] twins/controls/C2_form_b.py: exit 0
+      canonical S4 0.9925 (record 0.9925) chi2 27.672 pal4 0 PASS
+        alt       S4 1.0131 (record 1.0131) chi2 27.672 pal4 0 PASS
+      C2 PASS
+  [PASS] twins/controls/C3_mut1.py: exit 0
+      chi2 10.111 (10.111) S4 1.1719 (1.1719) EXT 1.1739 (1.1739) park 0.4248 (0.4248) -> PASS
+      C3 PASS (CONTROL: the length 0.05832 pc is FITTED)
+  [PASS] twins/controls/C4_re_arith.py: exit 0
+      canonical r_e(1.5, 1.9e-10) 6.84313 kAU (6.84313); r_e(1.5, 1.778e-10) 7.07401 kAU (7.07401) PASS
+        alt       r_e(1.5, 1.9e-10) 6.84313 kAU (6.84313); r_e(1.5, 1.778e-10) 7.07401 kAU (7.07401) PASS
+        K3 identity (RE with g_ext := a0 == RM) max |dS| 4.44e-16 over 716117 pairs PASS
+      C4 PASS
+  [PASS] twins/controls/C5_sfa1_cited.py: exit 0
+      file closure_2026_12_08/SFA1_symmetric_filter_action/SFA1_A1_RESULT.md
+        cited tokens ['1.1631', '1.2250', '6.978', '6.494', '7.365', '1.1670', '1.2028']; missing none
+      C5 PASS
+
+TWINS 4/4 caught, CONTROLS 5/5 pass
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

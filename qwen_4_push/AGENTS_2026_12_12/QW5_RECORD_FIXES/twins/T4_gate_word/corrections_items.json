@@ -1,0 +1,1314 @@
+{
+ "lane": "QW5_RECORD_FIXES",
+ "wave": "2026-12-12",
+ "roster_size": 16,
+ "termination": "qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.",
+ "items": [
+  {
+   "id": "R1",
+   "title": "G0b's frozen row carries two unequal clauses, and they differ by exactly C_law/share",
+   "lane": "QW5_PACKAGE",
+   "dep_marker": "## D4",
+   "subject": "G0b requirement: D_3 >= 1 vs delivered charge >= 5.41 M_b inside R3",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_PACKAGE/DEPARTURES.md",
+     "text": "**What the record says.** The G0b row's pass line has two parts: \"`D_3 >= 1`\" and \"delivered charge\n`>= 5.41 x M_b` inside R3\", \"equivalently `A5 = 5.41/(C_law/M_b) >= 1`\".\n",
+     "where": "lines 55-57"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_GATE_PATHS/REPORT.md",
+     "text": "D_3 >= 1 on both footings: delivered charge >= 5.41 x M_b inside R3, with a matched donor debit and energy balance; equivalently A5 = 5.41/(C_law/M_b) >= 1",
+     "where": "line 74"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_11/QW4_G0B_FLUX/FROZEN_CRITERIA.md",
+     "text": "- The target: `D_3 = 1` (the whole `C_law(R_3)` inside `R_3`). A separate",
+     "where": "line 54"
+    },
+    {
+     "file": "closure_2026_12_08/FRZ1_record_freeze/CLOSURE_SHEET.md",
+     "text": "G0b: the clock's own flow gives 1-7 % (2-12 % seeded) of rule 6's charge",
+     "where": "line 36"
+    }
+   ],
+   "issue": "`D_3` is normalised by `C_law(R_3)`, so `D_3 >= 1` demands `Q = C_law(R_3)`, which the\nlane's own numbers put at `8.9683 M_b` canonical and `9.8998 M_b` alt inside `R_3`. The\nsecond clause demands the cosmic share `5.41 M_b`. The two differ by exactly\n`C_law(R_3)/share`: `8.9683/5.41 = 1.657726` canonical and `9.8998/5.41 = 1.829908` alt,\nequivalently `A5 = 5.41/(C_law/M_b) = 0.603236 / 0.546476 < 1`. So the frozen row, read as\none requirement, is not one requirement: it conflates \"deliver the law's own halo\" with\n\"deliver the whole cosmic share\". The stricter clause is conservation-impossible before any\naction question (`QW5_FORMATION_NORM` A5; `QW5_ACTION_TERM` D2).\n\nSecond, the citation: the paired text exists only in `QW5_GATE_PATHS`'s row table, and that\nrow's `record file` column points at `closure_2026_12_10/CARLS_DECISION_2026-12-10_5P41_READ_AS_FREE.md`,\nwhich contains neither clause (no `D_3` string, no `5.41 x M_b`). The record's `D_3 >= 1`\nletter is in `QW4_G0B_FLUX`'s frozen K5; the share is in `astra_63_push/README.md` line 9 and\nthe 12-10 decision. No `closure_2026_*` file prints both clauses in one sentence.",
+   "numbers": [
+    {
+     "name": "C_law(R_3)/share, canonical",
+     "expr": "8.9683/5.41",
+     "stated": "1.6577",
+     "rel_tol": 5e-05,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_PACKAGE/REPORT.md",
+       "8.9683"
+      ],
+      [
+       "astra_63_push/README.md",
+       "5.41"
+      ]
+     ]
+    },
+    {
+     "name": "C_law(R_3)/share, alt",
+     "expr": "9.8998/5.41",
+     "stated": "1.8299",
+     "rel_tol": 5e-05,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_G11A_WITNESS/REPORT.md",
+       "9.8998"
+      ]
+     ]
+    },
+    {
+     "name": "A5 = share/C_law(R_3), canonical",
+     "expr": "5.41/8.9683",
+     "stated": "0.603236",
+     "rel_tol": 5e-06,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_NORM/REPORT.md",
+       "0.603236"
+      ]
+     ]
+    },
+    {
+     "name": "A5 = share/C_law(R_3), alt",
+     "expr": "5.41/9.8998",
+     "stated": "0.546476",
+     "rel_tol": 5e-06,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_NORM/REPORT.md",
+       "0.546476"
+      ]
+     ]
+    }
+   ],
+   "diff": {
+    "file": "closure_2026_12_08/FRZ1_record_freeze/CLOSURE_SHEET.md",
+    "line": 36,
+    "old_sub": "of rule 6's charge",
+    "new_sub": "of rule 6's charge; the row's two clauses are NOT equivalent: `D_3 >= 1` needs `C_law(R_3) = 8.9683 M_b` (can) / `9.8998` (alt) inside `R_3`, the share clause needs `5.41 M_b`, ratio `1.6577x` / `1.8299x` (`A5 = 0.603236` / `0.546476`). Cite `QW4_G0B_FLUX` K5 for the letter, not the 12-10 decision",
+    "old_line": "| G0 (via G0b) | one covariant action | **FAILS / FAILS** | G0a PASSES (residuals <= 7e-40); G0b: the clock's own flow gives 1-7 % (2-12 % seeded) of rule 6's charge | JCL1 (444884c68c), `JCL1.lean`; FORM6 (11a8754087) | rule 6's charge derived from the action's own clock flow (now 1-7 % of it) | form B as adopted |",
+    "old_text": "of rule 6's charge",
+    "new_line": "| G0 (via G0b) | one covariant action | **FAILS / FAILS** | G0a PASSES (residuals <= 7e-40); G0b: the clock's own flow gives 1-7 % (2-12 % seeded) of rule 6's charge; the row's two clauses are NOT equivalent: `D_3 >= 1` needs `C_law(R_3) = 8.9683 M_b` (can) / `9.8998` (alt) inside `R_3`, the share clause needs `5.41 M_b`, ratio `1.6577x` / `1.8299x` (`A5 = 0.603236` / `0.546476`). Cite `QW4_G0B_FLUX` K5 for the letter, not the 12-10 decision | JCL1 (444884c68c), `JCL1.lean`; FORM6 (11a8754087) | rule 6's charge derived from the action's own clock flow (now 1-7 % of it) | form B as adopted |"
+   },
+   "gate_word": "PASSES",
+   "gate_note": "None as drafted: the patch restates G0b's requirement and fixes its citation; it moves no\nword. G0b's word is moved only by the OWNER's target re-read (`QW5_PACKAGE` I10), which\nthis dossier does not take.",
+   "dep_label": "D4"
+  },
+  {
+   "id": "R2",
+   "title": "The parent-aggregation convention is stated one way and used another",
+   "lane": "QW5_PACKAGE",
+   "dep_marker": "## D3",
+   "subject": "CLOSURE_SHEET: 'A parent row FAILS if any sub-row FAILS' vs its carried-row tally",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_PACKAGE/DEPARTURES.md",
+     "text": "**The record's own text is in tension.** `closure_2026_12_08/FRZ1_record_freeze/CLOSURE_SHEET.md`\n§2 states \"A parent row FAILS if any sub-row FAILS\", while its own tally (10 / 5 / 2, with the\nfive fails G0b, G2, G10c, G11a, G13a) counts the carried sub-rows and does not aggregate G11b or\nG13b-d into their parents. The adopted tally `10 / 4 / 2 / 1` (`astra_63_push/README.md` line 9)\nmatches the carried-row count.",
+     "where": "lines 41-45"
+    },
+    {
+     "file": "closure_2026_12_08/FRZ1_record_freeze/CLOSURE_SHEET.md",
+     "text": "A parent row FAILS if any sub-row FAILS.",
+     "where": "line 29"
+    },
+    {
+     "file": "closure_2026_12_08/FRZ1_record_freeze/CLOSURE_SHEET.md",
+     "text": "**Tally, by decision, each footing: 10 PASSES (G1, G3, G4, G5, G6, G7, G8, G9, G12, G14) / 5 FAILS (G0, G2, G10, G11,\nG13, carried by G0b, G2, G10c, G11a, G13a) / 2 NOT DECIDED (G15, G16).** Certified in `FRZ1.lean`",
+     "where": "lines 57-58"
+    },
+    {
+     "file": "astra_63_push/README.md",
+     "text": "Adopted Form B on each footing has 10 passes, 4 failures, 2 undecided and 1 scoped no-go.",
+     "where": "line 9"
+    }
+   ],
+   "issue": "The sheet states one direction of aggregation only: a parent FAILS if any sub-row FAILS. It\nnever states the other half (what a parent reads when a sub-row is CANNOT BE DECIDED and\nanother is PASSES), and its tally then counts **parents**, each carried by one leaf\n(`G0b, G2, G10c, G11a, G13a`), leaving the CBD leaves `G11b`, `G13b-d` out of the count. The\nadopted tally in `astra_63_push/README.md` (`10 passes, 4 failures, 2 undecided and 1 scoped\nno-go`) is the carried-row count and matches convention A, not the sheet's stated rule.\n\nUnder convention A the tally is `10 + 5 + 2 = 17` (literal) or `10 + 4 + 2 + 1 = 17`\n(adopted, G0b a NO-GO); under convention B (every sub-row must pass) the three parents whose\nnon-carried sub-rows are undecided (G10, G11, G13) read NOT DECIDED, giving `10 + 2 + 5 = 17`.\nThe difference is exactly three rows. `QW5_PACKAGE` D3 computes both and finds the same\n3-row spread at its ceiling. The record must write the convention down; the dossier proposes\nthe sentence, not the choice.",
+   "numbers": [
+    {
+     "name": "literal tally rows",
+     "expr": "10+5+2",
+     "stated": "17",
+     "rel_tol": 0.0,
+     "tokens": []
+    },
+    {
+     "name": "adopted tally rows",
+     "expr": "10+4+2+1",
+     "stated": "17",
+     "rel_tol": 0.0,
+     "tokens": []
+    },
+    {
+     "name": "convention-B tally rows",
+     "expr": "10+2+5",
+     "stated": "17",
+     "rel_tol": 0.0,
+     "tokens": []
+    },
+    {
+     "name": "rows whose parent word depends on the unstated half (G10, G11, G13)",
+     "expr": "3",
+     "stated": "3",
+     "rel_tol": 0.0,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_PACKAGE/DEPARTURES.md",
+       "exactly three rows"
+      ]
+     ]
+    }
+   ],
+   "diff": {
+    "file": "closure_2026_12_08/FRZ1_record_freeze/CLOSURE_SHEET.md",
+    "line": 29,
+    "old_sub": "A parent row FAILS if any sub-row FAILS.",
+    "new_sub": "A parent row FAILS if any sub-row FAILS; where a parent's sub-rows mix PASSES with CANNOT BE DECIDED, the parent takes the word of the sub-row named as its carrier in the tally (convention A). The alternative (B: every sub-row must pass) is printed beside every tally.",
+    "old_line": "Carl's decision 12-07n and is marked as such. A parent row FAILS if any sub-row FAILS. Origins are the commit that first",
+    "old_text": "A parent row FAILS if any sub-row FAILS.",
+    "new_line": "Carl's decision 12-07n and is marked as such. A parent row FAILS if any sub-row FAILS; where a parent's sub-rows mix PASSES with CANNOT BE DECIDED, the parent takes the word of the sub-row named as its carrier in the tally (convention A). The alternative (B: every sub-row must pass) is printed beside every tally. Origins are the commit that first"
+   },
+   "gate_word": "none",
+   "gate_note": "None: the patch states a convention. It re-reads no row and changes no word.",
+   "dep_label": "D3"
+  },
+  {
+   "id": "R3",
+   "title": "THEORY.md's printed shell term is the ENERGY integrand, not the Lagrangian",
+   "lane": "QW5_ACTION_TERM",
+   "dep_marker": "## D1",
+   "subject": "the moving-clock shell term: printed bracket vs the Lagrangian that yields the printed law",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_ACTION_TERM/DEPARTURES.md",
+     "text": "`astra_63_push/THEORY.md` prints\n\n    S = int dtau { F[C,Q] + int_0^Lambda dlambda [Xdot^2/2 - (1+lambda)/X] }",
+     "where": "lines 9-11"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_ACTION_TERM/DEPARTURES.md",
+     "text": "and, twenty lines later, the law `X_tautau = -(1+lambda)/X^2 + W'(p(X))` and the energy\n`int dlambda [Xdot^2/2 - (1+lambda)/X]`. Read as a Lagrangian with the standard Euler-Lagrange\nequation, the printed bracket gives **both** wrong: the EL is `X_tautau = +(1+lambda)/X^2`",
+     "where": "lines 13-15"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_ACTION_TERM/DEPARTURES.md",
+     "text": "So the printed bracket is the energy integrand, and the Lagrangian needs the opposite sign.",
+     "where": "line 21"
+    },
+    {
+     "file": "astra_63_push/THEORY.md",
+     "text": "add the stationary F to ∫[V²/2 − (1+λ)/X] dλ",
+     "where": "line 54"
+    },
+    {
+     "file": "astra_63_push/THEORY.md",
+     "text": "    X_ττ = −(1+λ)/X² + W′(p(X)).",
+     "where": "line 52"
+    }
+   ],
+   "issue": "The record prints the law `X_ττ = −(1+λ)/X² + W′(p(X))` and, ten lines later, tells the reader\nto add the stationary `F` to `∫[V²/2 − (1+λ)/X] dλ` and calls that a sign check by energy. The\nprinted bracket is exactly the ENERGY of the Lagrangian `L = V²/2 + (1+λ)/X`:\n`E = V ∂L/∂V − L = V²/2 − (1+λ)/X`, and that `L`'s Euler–Lagrange equation is\n`X_ττ = −(1+λ)/X²` — the printed law. Read as a Lagrangian, the printed bracket gives\n`X_ττ = +(1+λ)/X²` (outward) and energy `V²/2 + (1+λ)/X`. So the law and the energy agree\nwith each other and both require the **opposite sign** on the potential relative to the\nbracket as written. The lane's rendering `S = int dtau { F + int dlambda [Xdot²/2 − (1+λ)/X] }`\nis a transcription: `THEORY.md` prints the bracket as the energy term, not as an action.\n\nThe checker re-derives both statements numerically (RK4 on `X_ττ = −c/X²`, c = 1): the energy\n`V²/2 − c/X` is conserved along the law to the integration error, and the EL residual of\n`L = V²/2 − c/X` is `2c/X²`, not zero. No flux in `QW5_ACTION_TERM` depends on the sign; the\nrepair is textual and belongs to the record's owner.",
+   "numbers": [],
+   "physics_check": "lagrangian_sign",
+   "diff": {
+    "file": "astra_63_push/THEORY.md",
+    "line": 54,
+    "from": "add the stationary F to",
+    "to": "dλ",
+    "new_sub": "add the stationary F to the ENERGY `E = ∫[V²/2 − (1+λ)/X] dλ` (the Lagrangian that produces line 52's law is `L = V²/2 + (1+λ)/X`; as printed, the bracket is the energy integrand, not the Lagrangian)",
+    "old_line": "**Check the sign by energy.** For constant η, smooth dependence, fixed endpoints and no boundary work or flux, add the stationary F to ∫[V²/2 − (1+λ)/X] dλ. The F derivative is ∫ W′ Q_τ dx = −∫ W′ V dλ. The shell derivative is its opposite. This formal conservation check uses the carrier equation and counts the phantom once. Moving boundaries, varying η or cosmological expansion require the corresponding work terms. Strict convexity at fixed Q says nothing about the stability of Q itself.",
+    "old_text": "add the stationary F to ∫[V²/2 − (1+λ)/X] dλ",
+    "new_line": "**Check the sign by energy.** For constant η, smooth dependence, fixed endpoints and no boundary work or flux, add the stationary F to the ENERGY `E = ∫[V²/2 − (1+λ)/X] dλ` (the Lagrangian that produces line 52's law is `L = V²/2 + (1+λ)/X`; as printed, the bracket is the energy integrand, not the Lagrangian). The F derivative is ∫ W′ Q_τ dx = −∫ W′ V dλ. The shell derivative is its opposite. This formal conservation check uses the carrier equation and counts the phantom once. Moving boundaries, varying η or cosmological expansion require the corresponding work terms. Strict convexity at fixed Q says nothing about the stability of Q itself."
+   },
+   "gate_word": "none",
+   "gate_note": "None: no number and no gate word depends on the sign (the sign enters the force only).\nThe departure's cross-reference to `QW5_P_ELIM` D5 is NOT supported — see R14, which is\nCONTRADICTED: the `F[C,Q]` paragraph's EL already matches the printed radial equation.",
+   "dep_label": "D1"
+  },
+  {
+   "id": "R4",
+   "title": "QW5_G11A_WITNESS prints C_law_fold 0.104806 against its own JSON's 0.10619842",
+   "lane": "QW5_ACTION_TERM",
+   "dep_marker": "## D5",
+   "subject": "a foreign-lane inconsistency in the fold's C_law/M_b",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_ACTION_TERM/DEPARTURES.md",
+     "text": "`QW5_G11A_WITNESS`'s REPORT table (pin `dcc4d55139`) prints `C_law/M_b` at `R_fold` = `0.104806`\ncanonical / `2.356269` alt, while the same lane's `QW5_G11A_WITNESS_results.json` carries\n`0.10619842087960041` / `2.358562786957955` (pair K2, field `C_law_fold`). The relative difference\nis `1.3%` canonical / `0.08%` alt. This lane uses the **JSON** and prints both. No conclusion here",
+     "where": "lines 55-58"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_G11A_WITNESS/REPORT.md",
+     "text": "| `C_law/M_b` at `R_fold` | 0.104806 | 2.356269 |",
+     "where": "line 154"
+    }
+   ],
+   "issue": "`QW5_G11A_WITNESS`'s REPORT prints `C_law/M_b` at `R_fold` as `0.104806` canonical /\n`2.356269` alt; the same lane's results JSON carries `0.10619842087960041` /\n`2.358562786957955` (field `C_law_fold`). The canonical relative difference is\n`1.32857e-2` (1.3%), the alt `9.7348e-4` (0.097%) — the lane's own text calls the alt\ndifference 0.08%, which is a rounding slip in the departure, not in the data. The code path\nthat produced the REPORT's 0.104806 is visible: `scripts/qw5gw_common.py` hard-codes\n`0.10480642219576335` while the member JSON is computed at `0.10619842087960041`, so the\nprinted value is a stale constant, not a second measurement. Nothing in either lane's\nconclusion depends on it: both values are far below `5.41`, and the fold's measured fraction\nof `Q_req` is `0.0028 / 0.0022` either way.",
+   "numbers": [
+    {
+     "name": "canonical relative difference",
+     "expr": "(0.10619842087960041-0.104806)/0.104806",
+     "stated": "0.013286",
+     "rel_tol": 0.0005,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_ACTION_TERM/DEPARTURES.md",
+       "1.3%"
+      ]
+     ],
+     "side": "verified"
+    },
+    {
+     "name": "alt relative difference (lane prints 0.08%)",
+     "expr": "(2.358562786957955-2.356269)/2.356269",
+     "stated": "0.0008",
+     "rel_tol": 0.05,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_ACTION_TERM/DEPARTURES.md",
+       "0.08%"
+      ]
+     ],
+     "side": "contradicted_side_claim"
+    },
+    {
+     "name": "both values far below the share",
+     "expr": "5.41/max(0.10619842087960041,2.358562786957955)",
+     "stated": "2.29",
+     "rel_tol": 0.01,
+     "tokens": []
+    }
+   ],
+   "diff": {
+    "file": "qwen_4_push/AGENTS_2026_12_12/QW5_G11A_WITNESS/REPORT.md",
+    "line": 154,
+    "old_sub": "0.104806 | 2.356269",
+    "new_sub": "0.10619842 | 2.35856279",
+    "old_line": "| `C_law/M_b` at `R_fold` | 0.104806 | 2.356269 |",
+    "old_text": "0.104806 | 2.356269",
+    "new_line": "| `C_law/M_b` at `R_fold` | 0.10619842 | 2.35856279 |"
+   },
+   "gate_word": "none",
+   "gate_note": "None: the row is descriptive and no gate consumes it (the lane's K2 pair turns on the sign\nand the surface, not the third decimal). Side-claim CONTRADICTED: 0.08% -> 0.097%.",
+   "dep_label": "D5"
+  },
+  {
+   "id": "R5",
+   "title": "The '+0.119' range is the alt maximum, and the G2 row's L* is 24 pc, not the adopted 25 pc",
+   "lane": "QW5_G2_PATH",
+   "dep_marker": "## D5",
+   "subject": "ARA7's prose range mixes footings; the G2 row carries C6's 24 pc screen",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_G2_PATH/DEPARTURES.md",
+     "text": "FROZEN_CRITERIA.md section 9 guessed \"the computed G2 draws top out at gamma_v - 1 = +0.119 (1.119)\". The first run\nread the committed CSV: **+0.0839 canonical / +0.1192 alt**, so +0.119 is the *alt* maximum and the canonical maximum\nis 0.0839. The claims table was corrected to the measured values before any word or twin was issued. The guess stays\nin the frozen criteria as written; the threshold (a 2e-3 comparison against the claim, then a hard \"no G2 death in\nband\" and \"ceiling below the floor\") is unchanged.",
+     "where": "lines 9-13"
+    },
+    {
+     "file": "closure_2026_12_03/ARA7_mutation_search_two_readings/engine/RESULT_FULL_RUN.md",
+     "text": "  - 312 computed draws give gamma_v - 1 between -0.001 and +0.119, all below Arm A's band of 1.16-1.23;",
+     "where": "line 47"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_G2_PATH/DEPARTURES.md",
+     "text": "`FREEZE.md` row G2 reads \"gamma_v - 1 = 8.1e-6 at 20 kAU (L* 24 pc)\". The adopted screen is L* = 25 pc. At 25 pc the\nsuppression is stronger, so gamma_v - 1 is smaller than 8.1e-6 and the distance to the band is *larger*: the word is\nunaffected and the direction is adverse to form B. The row is a frozen record file and is not edited here.",
+     "where": "lines 31-33"
+    },
+    {
+     "file": "closure_2026_12_08/FRZ1_record_freeze/FREEZE.md",
+     "text": "gamma_v - 1 = 8.1e-6 at 20 kAU (L* 24 pc)",
+     "where": "line 64"
+    },
+    {
+     "file": "closure_2026_12_08/FRZ1_record_freeze/CLOSURE_SHEET.md",
+     "text": "the adopted screen at L* = 25 pc",
+     "where": "line 19"
+    }
+   ],
+   "issue": "Two record-text imprecisions, both adverse to nothing and both reported by the same lane.\n(a) `ARA7`'s prose says the 312 computed draws give `gamma_v - 1` between `-0.001` and\n`+0.119`. The `+0.119` is the **alt** maximum (`+0.1192`); the canonical maximum is\n`+0.0839`. Both are below their floors (`0.1614` can / `0.1917` alt), so no word moves, but\nthe range as printed mixes footings — the one thing this record forbids.\n(b) `FREEZE.md`'s G2 row grades the prediction at `L* 24 pc` (C6's screen); the adopted\ncompletion is `L* = 25 pc` (`CLOSURE_SHEET` §1). At 25 pc the suppression is stronger, so\n`gamma_v - 1` is *smaller* than `8.1e-6` and the distance to the band is *larger*: the\ndirection is adverse to form B and the word is unaffected. 25/24 = 1.041667.",
+   "numbers": [
+    {
+     "name": "alt max gamma_v - 1 (the printed +0.119)",
+     "expr": "0.1192",
+     "stated": "0.119",
+     "rel_tol": 0.002,
+     "tokens": [
+      [
+       "closure_2026_12_03/ARA7_mutation_search_two_readings/engine/RESULT_FULL_RUN.md",
+       "+0.119"
+      ]
+     ]
+    },
+    {
+     "name": "canonical max gamma_v - 1 (not printed by ARA7)",
+     "expr": "0.0839",
+     "stated": "0.0839",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_G2_PATH/DEPARTURES.md",
+       "+0.0839 canonical"
+      ]
+     ]
+    },
+    {
+     "name": "both maxima below the canonical floor",
+     "expr": "0.1614/max(0.1192,0.0839)",
+     "stated": "1.354",
+     "rel_tol": 0.002,
+     "tokens": []
+    },
+    {
+     "name": "adopted L* / row's L*",
+     "expr": "25/24",
+     "stated": "1.041667",
+     "rel_tol": 1e-05,
+     "tokens": []
+    }
+   ],
+   "diff": {
+    "file": "closure_2026_12_03/ARA7_mutation_search_two_readings/engine/RESULT_FULL_RUN.md",
+    "line": 47,
+    "from": "give gamma_v - 1 between",
+    "to": "+0.119",
+    "new_sub": "give gamma_v - 1 between -0.001 and +0.0839 canonical / +0.119 alt",
+    "old_line": "  - 312 computed draws give gamma_v - 1 between -0.001 and +0.119, all below Arm A's band of 1.16-1.23;",
+    "old_text": "give gamma_v - 1 between -0.001 and +0.119",
+    "new_line": "  - 312 computed draws give gamma_v - 1 between -0.001 and +0.0839 canonical / +0.119 alt, all below Arm A's band of 1.16-1.23;"
+   },
+   "diff2": {
+    "file": "closure_2026_12_08/FRZ1_record_freeze/FREEZE.md",
+    "line": 64,
+    "old_sub": "at 20 kAU (L* 24 pc)",
+    "new_sub": "at 20 kAU (L* 24 pc; the adopted screen is L* = 25 pc, QW5_G2_PATH D4)",
+    "old_line": "| **G2** | wide binaries in Arm A's band (1.1614-1.1814 can, 1.1917-1.2267 alt) | **FAILS** | **FAILS** | gamma_v - 1 = 8.1e-6 at 20 kAU (L* 24 pc): Newtonian | same: Newtonian on both footings | CQ2 `cq_lanes_2026_11_04/CQ2_v3s_dr4_seal/SEALED_PREDICTION.md` (95303af61c); C6 `covariant_push_2026_10_22/C6_literal_cassini/README.md` (ae428dc252); information: HHG1 `closure_2026_12_08/HHG1_hedgehog_g2_g3_squeeze/RESULT.md` (c90957c1d0): a planet-clean form-B-class screen keeps the field below the law out to 28.59 kAU (can) / 30.92 kAU (alt) | frozen grade |",
+    "old_text": "at 20 kAU (L* 24 pc)",
+    "new_line": "| **G2** | wide binaries in Arm A's band (1.1614-1.1814 can, 1.1917-1.2267 alt) | **FAILS** | **FAILS** | gamma_v - 1 = 8.1e-6 at 20 kAU (L* 24 pc; the adopted screen is L* = 25 pc, QW5_G2_PATH D4): Newtonian | same: Newtonian on both footings | CQ2 `cq_lanes_2026_11_04/CQ2_v3s_dr4_seal/SEALED_PREDICTION.md` (95303af61c); C6 `covariant_push_2026_10_22/C6_literal_cassini/README.md` (ae428dc252); information: HHG1 `closure_2026_12_08/HHG1_hedgehog_g2_g3_squeeze/RESULT.md` (c90957c1d0): a planet-clean form-B-class screen keeps the field below the law out to 28.59 kAU (can) / 30.92 kAU (alt) | frozen grade |"
+   },
+   "gate_word": "none",
+   "gate_note": "None: G2's word is FAILS on both footings under either screen, and both maxima are below\ntheir floors. The ARA7 line is information; the G2 row is a regression grade.",
+   "dep_label": "D5"
+  },
+  {
+   "id": "R6",
+   "title": "LENS K4(v) at 30 kpc: REPORT 8.680050e-11 vs the capture's 4.910690e-11 (ratio 1.7675826)",
+   "lane": "QW5_VERIFY_NUM",
+   "dep_marker": "**D6.",
+   "subject": "QW4_LENSING_HALF's canonical 30 kpc row is a uniform 1.7675826 rescale",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_VERIFY_NUM/DEPARTURES.md",
+     "text": "**D6. LENS-35/LENS-38.** The canonical 30 kpc K4(v) row in the REPORT does not match the\nlane's own capture (ratio 1.7676). Reported as finding F4; the other five rows of that\ntable match. No gate consumes this descriptive row.",
+     "where": "lines 42-44"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_VERIFY_NUM/VERIFY_REPORT.md",
+     "text": "| F4 | QW4_LENSING_HALF | LENS-35, LENS-38 | `4G DeltaSigma = 8.680050e-11 m/s^2 ; DeltaSigma = 1.55649834e+08 Msun/kpc^2` | `4G DeltaSigma = 4.910690e-11 m/s^2 ; DeltaSigma = 88058024.422708 Msun/kpc^2` | DIFF |",
+     "where": "line 16"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_11/QW4_LENSING_HALF/REPORT.md",
+     "text": "| canonical | 4GDeltaSigma = 8.680050e-11 ; DeltaSigma = 1.55649834e+08 | 1.234298e-11 ; 2.21333194e+07 | 3.907653e-12 ; 7.00716698e+06",
+     "where": "line 228"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_11/QW4_LENSING_HALF/qw4_lensing_num.out",
+     "text": "   canonical R=30    kpc  4G DeltaSigma=4.910690e-11 m/s^2  DeltaSigma=88058024.422708 Msun/kpc^2",
+     "where": "line 119"
+    }
+   ],
+   "issue": "The canonical 30 kpc row of `QW4_LENSING_HALF`'s table prints `4GDeltaSigma = 8.680050e-11`\nand `DeltaSigma = 1.55649834e+08`. Every committed state of that lane prints `4.910690e-11`\nand `88058024.422708`, and the lane's own capture `qw4_lensing_num.out:119` prints exactly\nthat. The two differ by a uniform factor `1.7675826`:\n`8.680050/4.910690 = 1.7675826` and `1.55649834e8/8.80580244e7 = 1.7675826`. `QW5_DIFF_TRIAGE`\nclassifies the row REAL (not stale): the implied `M_b = 1.767582582e11` or `R = 19.385 kpc`\nis not a documented state. The record correction is the row's old->new text; it is\nREPORT-only and the `1.7675826` reading is the owner's to apply or decline. The other five\nrows of the table match.",
+   "numbers": [
+    {
+     "name": "4G ratio",
+     "expr": "8.680050/4.910690",
+     "stated": "1.7675826",
+     "rel_tol": 1e-07,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_VERIFY_NUM/VERIFY_REPORT.md",
+       "1.7676"
+      ]
+     ]
+    },
+    {
+     "name": "DeltaSigma ratio",
+     "expr": "1.55649834e8/88058024.422708",
+     "stated": "1.7675826",
+     "rel_tol": 1e-07,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_11/QW4_LENSING_HALF/REPORT.md",
+       "1.55649834e+08"
+      ]
+     ]
+    },
+    {
+     "name": "implied M_b factor",
+     "expr": "1.7675826",
+     "stated": "1.7675826",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_DIFF_TRIAGE/corrections_results.json",
+       "1.767582582e11"
+      ]
+     ]
+    }
+   ],
+   "diff": {
+    "file": "qwen_4_push/AGENTS_2026_12_11/QW4_LENSING_HALF/REPORT.md",
+    "line": 228,
+    "old_sub": "4GDeltaSigma = 8.680050e-11 ; DeltaSigma = 1.55649834e+08",
+    "new_sub": "4GDeltaSigma = 4.910690e-11 ; DeltaSigma = 8.80580244e+07",
+    "old_line": "| canonical | 4GDeltaSigma = 8.680050e-11 ; DeltaSigma = 1.55649834e+08 | 1.234298e-11 ; 2.21333194e+07 | 3.907653e-12 ; 7.00716698e+06 |",
+    "old_text": "4GDeltaSigma = 8.680050e-11 ; DeltaSigma = 1.55649834e+08",
+    "new_line": "| canonical | 4GDeltaSigma = 4.910690e-11 ; DeltaSigma = 8.80580244e+07 | 1.234298e-11 ; 2.21333194e+07 | 3.907653e-12 ; 7.00716698e+06 |"
+   },
+   "gate_word": "none",
+   "gate_note": "None: the row is descriptive and no gate consumes it. The patch is REPORT-only; the\n1.7675826 rescale is the owner's correction, not this lane's.",
+   "dep_label": "D6"
+  },
+  {
+   "id": "R7",
+   "title": "O2's frozen weak-gradient identity is FALSE as stated: the inner-face flux is omitted",
+   "lane": "QW5_S14B_TRACE",
+   "dep_marker": "## D1",
+   "subject": "HasWeakGradient on the free-inner-face domain",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_S14B_TRACE/FROZEN_CRITERIA.md",
+     "text": "   `∫_Ω (J w) ∂_j φ = −∫_Ω (Gr w)_j φ`,",
+     "where": "line 57"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_S14B_TRACE/DEPARTURES.md",
+     "text": "∫_Ω u ∂_j φ = −∫_Ω ∂_j u φ − ∫_{closedBall 0 a} ∂_j (u φ)      (core_ibp_inner_term)\n```\n",
+     "where": "lines 15-17"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_S14B_TRACE/DEPARTURES.md",
+     "text": "hence a strictly positive flux in direction",
+     "where": "line 26"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_S14B_TRACE/DEPARTURES.md",
+     "text": "**Consequence.** N2 `HasWeakGradient` is withdrawn as a claim about the free-inner-face domain.\nThe corrected statement at the core level is `core_ibp_inner_term` (PROVED). The `W`-level form\nrequires the inner-face trace on `W` and is residual R2 of `REPORT.md`. The record's chain",
+     "where": "lines 31-33"
+    }
+   ],
+   "issue": "The frozen identity `∫_Ω (J w) ∂_j φ = −∫_Ω (Gr w)_j φ` is the shell's integration by parts\nwith the inner face of the annulus set to zero. On the free inner face that is false: for\ncore `u, φ` the exact statement the lane proves is\n`∫_Ω u ∂_j φ = −∫_Ω ∂_j u φ − ∫_{closedBall 0 a} ∂_j (u φ)`, and the extra term is\n`∫_{sphere 0 a} u φ n_j dS` with `n = x/a`. For `a = 1, b = 2`, a nonnegative bump centred at\na point `p` of the inner sphere with `p₁ > 0` makes it strictly positive in direction\n`j = 1`, so the frozen identity would force a positive number to be zero. The inner face is\nexactly the natural Neumann term of `QW4_S14B_DOMAIN` C6; radially symmetric pairs hide it,\nwhich is why the shell's radial model never showed the failure. `N2 HasWeakGradient` is\nwithdrawn; the record's chain `chain_of_dense_form_domain` does not consume it.",
+   "numbers": [
+    {
+     "name": "inner face radius (witness)",
+     "expr": "1",
+     "stated": "1",
+     "rel_tol": 0.0,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_S14B_TRACE/DEPARTURES.md",
+       "a = 1, b = 2"
+      ]
+     ]
+    },
+    {
+     "name": "outer face radius (witness)",
+     "expr": "2",
+     "stated": "2",
+     "rel_tol": 0.0,
+     "tokens": []
+    }
+   ],
+   "diff": {
+    "file": "qwen_4_push/AGENTS_2026_12_12/QW5_S14B_TRACE/FROZEN_CRITERIA.md",
+    "line": 57,
+    "old_sub": "−∫_Ω (Gr w)_j φ`",
+    "new_sub": "−∫_Ω (Gr w)_j φ − ∫_{S_a} w φ n_j dS` (the inner-face flux is the natural Neumann term of QW4_S14B_DOMAIN C6)",
+    "old_line": "   `∫_Ω (J w) ∂_j φ = −∫_Ω (Gr w)_j φ`,",
+    "old_text": "−∫_Ω (Gr w)_j φ`",
+    "new_line": "   `∫_Ω (J w) ∂_j φ = −∫_Ω (Gr w)_j φ − ∫_{S_a} w φ n_j dS` (the inner-face flux is the natural Neumann term of QW4_S14B_DOMAIN C6),"
+   },
+   "gate_word": "none",
+   "gate_note": "None: O2 is a lane criterion, not a gate row; the record's chain consumes R1 (J injective,\ndense range), not the identity. Withdrawing the identity changes no word.",
+   "dep_label": "D1"
+  },
+  {
+   "id": "R8",
+   "title": "A4's eta = 10 zeros are REAL: QW5_J_FORM certifies one, correcting QW5_J_DERIVE's float-artifact reading",
+   "lane": "QW5_J_FORM",
+   "prov_file": "qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/REPORT.md",
+   "dep_marker": "## 6",
+   "subject": "the interface determinant's zero at the A4 corner",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/REPORT.md",
+     "text": "| **Beside** the reading of A4's `eta = 10` zeros | **A4's zeros are REAL.** This lane certifies one of them exactly. QW5_J_DERIVE's D2 reading (\"the float-QZ artefact class\") is not supported at the resolution the zero needs | §6 |",
+     "where": "line 20"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/REPORT.md",
+     "text": "`s-hat* = 29996602832224953/500000000000000000 = 0.059993205664449906...`; `sigma_min(B) = 1.11e-17`",
+     "where": "line 92"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_J_DERIVE/REPORT.md",
+     "text": "reading — stated here as the explanation, with the certified number as the evidence — is that A4's eta = 10 zeros are\nthe same float artifact, not interface modes. Consequence: the frozen rule's verdict at eta = 10 is **KL HOLDS**",
+     "where": "lines 165-166"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/REPORT.md",
+     "text": "**The screen's silence is a resolution artefact.** The zero is a single point of a 2-D continuum and it is sharp: the\ngrid step of the record's confined minimiser (`~4e-4` in `Re s-hat` at its finest level, and `~7e-6` from the nearest",
+     "where": "lines 124-125"
+    }
+   ],
+   "issue": "`QW5_J_DERIVE` read A4's `eta = 10` zeros as \"the same float artifact, not interface modes\"\nand issued `KL HOLDS` at that rung with a thinnest certified margin `2.189e-05`.\n`QW5_J_FORM` re-ran the question with a 60/100-digit determinant and a `sigma_min`\nbisection: at the record's own grid corner `(a, H_l, gamma, P0, A0, Q0, m_L, theta) =\n(2, 1/2, 1/2, 7/10, 3/10, 5/4, 0, 1)`, `e = 0, eta = 10`, the determinant has a certified\nzero at `s-hat* = 29996602832224953/500000000000000000 = 0.059993205664449906`, with\n`abs(Delta)/median = 1.61e-16` (the record's own zero rule fires) and `sigma_min = 1.11e-17`.\nThe screen sees 0 zeros in 256 cells because the zero is `~1e-5` wide in `s-hat` and the\nrecord's confined minimiser step is `~4e-4`; the lane's M8 resolves it. A4's zeros are real;\nthe artifact reading is not supported at the resolution the zero needs. This does not change\nA4's physics word; it corrects the *reading* of the zeros.",
+   "numbers": [
+    {
+     "name": "certified zero as a fraction",
+     "expr": "29996602832224953/500000000000000000",
+     "stated": "0.059993205664449906",
+     "rel_tol": 1e-15,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/REPORT.md",
+       "29996602832224953"
+      ]
+     ],
+     "side": "verified"
+    },
+    {
+     "name": "A4's old value / certified margin (orders of magnitude)",
+     "expr": "2.189e-05/2.6e-14",
+     "stated": "8.4e8",
+     "rel_tol": 0.05,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_J_DERIVE/REPORT.md",
+       "2.189e-05"
+      ]
+     ]
+    },
+    {
+     "name": "sigma_min at the zero",
+     "expr": "1.11e-17",
+     "stated": "1.11e-17",
+     "rel_tol": 1e-06,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_J_FORM/REPORT.md",
+       "sigma_min(B) = 1.11e-17"
+      ]
+     ]
+    }
+   ],
+   "diff": {
+    "file": "qwen_4_push/AGENTS_2026_12_12/QW5_J_DERIVE/REPORT.md",
+    "lines": [
+     165,
+     166
+    ],
+    "old_sub": "is that A4's eta = 10 zeros are\nthe same float artifact, not interface modes.",
+    "new_sub": "is NOT supported at the resolution the zero needs: QW5_J_FORM certifies one of\nA4's eta = 10 zeros exactly (s-hat* = 0.059993205664449906, |Delta|/median = 1.61e-16).",
+    "old_line": "reading — stated here as the explanation, with the certified number as the evidence — is that A4's eta = 10 zeros are\nthe same float artifact, not interface modes. Consequence: the frozen rule's verdict at eta = 10 is **KL HOLDS**",
+    "old_text": "is that A4's eta = 10 zeros are\nthe same float artifact, not interface modes.",
+    "new_line": "reading — stated here as the explanation, with the certified number as the evidence — is NOT supported at the resolution the zero needs: QW5_J_FORM certifies one of\nA4's eta = 10 zeros exactly (s-hat* = 0.059993205664449906, |Delta|/median = 1.61e-16). Consequence: the frozen rule's verdict at eta = 10 is **KL HOLDS**"
+   },
+   "gate_word": "none",
+   "gate_note": "None: A4's word (`REPAIR TERM FOUND`, class J a NEW ASSUMPTION) is untouched; only the\nreading of the zeros changes. QW5_J_DERIVE's NO-GO stands on Q1, not on the zeros.",
+   "dep_label": "§6 (REPORT)"
+  },
+  {
+   "id": "R9",
+   "title": "The record's l = 0 / l = 1 equations differ by a measured factor 3",
+   "lane": "QW5_TC_SWITCH",
+   "prov_file": "qwen_4_push/AGENTS_2026_12_12/QW5_TC_SWITCH/REPORT.md",
+   "dep_marker": "## 4",
+   "subject": "tight-coupling monopole -theta/3 + Phi' vs the hierarchy's -theta - Psi'",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_TC_SWITCH/REPORT.md",
+     "text": "motion**, measured on the same state at the same epoch: the tight-coupling monopole is\n`dTheta_0 = -theta/3 + Phi'` while the full hierarchy's is `dTheta_0 = -theta - Psi'`, and the\ntight-coupling dipole is `theta' = k^2 Theta_0 + k^2 Psi` while the full dipole is\n`theta' = k^2 (Theta_0 - 2 Theta_2)/3 + k^2 Psi`. The ratio `full/tc` is **3.18 at k = 0.05,",
+     "where": "lines 20-23"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_TC_SWITCH/REPORT.md",
+     "text": "    tight coupling :  dTheta_0 = -theta/3 + Phi'          theta' = k^2 Theta_0 + k^2 Psi\n    full hierarchy :  dTheta_0 = -theta   - Psi'          theta' = k^2(Theta_0 - 2Theta_2)/3 + k^2 Psi\n\nwith `theta = k Theta_1` in both. The difference is a factor 3 in the `Theta_0`/`theta` coupling\nand a sign difference in the potential term; both cannot be the same physical equation. This is\n**not** a switch parameter: it is the record's own published l = 0 and l = 1 equations, and the\nrepair belongs there (a record-level correction, not a lane-level one). It also explains the",
+     "where": "lines 151-157"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_11/QW4_BOLTZ/qw4_boltz_rhs.py",
+     "text": "    Th_0' = -k Th_1 - Psi'",
+     "where": "line 15"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_11/QW4_BOLTZ/qw4_boltz_rhs.py",
+     "text": "    # delta_gamma = 4 Th_0 ; delta_gamma' = -(4/3) theta + 4 Phi'  -> Th_0' = -(1/3)theta + Phi'\n    dTh[:, 0] = -theta / 3.0 + dPhi",
+     "where": "lines 240-241"
+    }
+   ],
+   "issue": "Measured on the same state at the same epoch, the tight-coupling monopole is\n`dTheta_0 = -theta/3 + Phi'` and the full hierarchy's is `dTheta_0 = -theta - Psi'`; the\ndipoles are `theta' = k² Theta_0 + k² Psi` vs `theta' = k²(Theta_0 - 2 Theta_2)/3 + k² Psi`.\nThe `full/tc` ratio of `dTheta_0` is `3.18` at `tau_tc = 2`, `3.80` at 6 and `6.54` at 10 — it\nGROWS with the line, so it is not a truncation error (`O(k/Gamma)` must shrink). The\ndipole ratio runs `2.46 / 0.449 / 0.270` and changes sign at low k. The two forms are the\nrecord's own published equations, carried in `qw4_boltz_rhs.py` (comment line 240 and code\nline 241 for the tight phase; line 15 for the hierarchy), so the repair is record-level: no\nswitch line, slip order or integrator removes a factor 3 in the equations. `tau_tc = 40-100`\ndoes not exist in this history (`tau'` peaks at `29.02/Mpc` at z = 8000).",
+   "numbers": [
+    {
+     "name": "dTheta_0 full/tc at tau_tc = 2",
+     "expr": "3.18",
+     "stated": "3.18",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_TC_SWITCH/REPORT.md",
+       "3.18 at k = 0.05"
+      ]
+     ]
+    },
+    {
+     "name": "dTheta_0 full/tc at tau_tc = 6",
+     "expr": "3.80",
+     "stated": "3.80",
+     "rel_tol": 1e-09,
+     "tokens": []
+    },
+    {
+     "name": "dTheta_0 full/tc at tau_tc = 10",
+     "expr": "6.54",
+     "stated": "6.54",
+     "rel_tol": 1e-09,
+     "tokens": []
+    },
+    {
+     "name": "factor in the Theta_0/theta coupling",
+     "expr": "3",
+     "stated": "3",
+     "rel_tol": 0.0,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_TC_SWITCH/REPORT.md",
+       "factor 3"
+      ]
+     ]
+    },
+    {
+     "name": "tau' peak /Mpc",
+     "expr": "29.02",
+     "stated": "29.02",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_TC_SWITCH/REPORT.md",
+       "29.02"
+      ]
+     ]
+    }
+   ],
+   "diff": {
+    "file": "qwen_4_push/AGENTS_2026_12_11/QW4_BOLTZ/qw4_boltz_rhs.py",
+    "line": 240,
+    "old_sub": "    # delta_gamma = 4 Th_0 ; delta_gamma' = -(4/3) theta + 4 Phi'  -> Th_0' = -(1/3)theta + Phi'",
+    "new_sub": "    # RECORD-LEVEL TENSION (QW5_TC_SWITCH): this tight-coupling monopole is -theta/3 + Phi',\n    # while the full hierarchy's (line 15) is -theta - Psi' -- a factor 3 in the Theta_0/theta\n    # coupling. Reconcile the two published l=0 equations before the next CMB fit.",
+    "old_line": "    # delta_gamma = 4 Th_0 ; delta_gamma' = -(4/3) theta + 4 Phi'  -> Th_0' = -(1/3)theta + Phi'",
+    "old_text": "    # delta_gamma = 4 Th_0 ; delta_gamma' = -(4/3) theta + 4 Phi'  -> Th_0' = -(1/3)theta + Phi'",
+    "new_line": "    # RECORD-LEVEL TENSION (QW5_TC_SWITCH): this tight-coupling monopole is -theta/3 + Phi',\n    # while the full hierarchy's (line 15) is -theta - Psi' -- a factor 3 in the Theta_0/theta\n    # coupling. Reconcile the two published l=0 equations before the next CMB fit."
+   },
+   "gate_word": "none",
+   "gate_note": "None as a text patch. A CODE change here would move CMB numbers (C1, L3, l_peak) and is\noutside this dossier; those are not gate words but they feed G14's fit, so the dossier\nproposes the comment only and names the code repair as the owner's physics decision.",
+   "dep_label": "§4 (REPORT)"
+  },
+  {
+   "id": "R10",
+   "title": "The 'tangential contact' reading was wrong: the contacts are generic folds",
+   "lane": "QW5_FORMATION_CONT",
+   "dep_marker": "**D2 (",
+   "subject": "QW4_FORMATION's contact characterisation",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_CONT/DEPARTURES.md",
+     "text": "- **D2 (C4 and C5 frozen sub-gates FAIL, and why).** Both are instrument-definition\n  failures with the physics measured, reported FAIL as written, never repaired:\n  (a) C4's \"last 200 steps\" approach window lies entirely inside the adaptive-dt FLOOR\n  GRIND: 544 steps at dt <= 2e-8 spanning 1.1e-5 in tau on R1, so the log-log fit sees no\n  approach at all (alpha = 0.008-0.009, R2 0.24-0.32). Over the last 200 steps with\n  dt > 1e-7 the fit is alpha = 1.000 with R2 = 1.000 on 7/7 runs: the Jacobian approaches\n  zero LINEARLY with a constant closing velocity (dV = -8.08e-3 on R1, 1.96% of the shell\n  velocity) - a generic fold, not a grazing contact. The frozen window is kept as the gate.",
+     "where": "lines 14-21"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_CONT/REPORT.md",
+     "text": "**(c) It is a GENERIC fold, not a tangential kiss.** The relative velocity of the touching\npair at contact is dV = -8.084e-03 on R1 (|dV|/max|V| = 1.96e-02) and up to -0.349 (3.5e-01)\non R3; modal type GENERIC 7/7. The ~1e-12 contact DEPTH is the time-step resolution\n(dX ~ dV dt at the 1e-8 dt floor), not evidence of grazing contact: the QW4 report's\n\"tangential contacts\" reading is corrected here.",
+     "where": "lines 51-55"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_11/QW4_FORMATION/REPORT.md",
+     "text": "loses ordering by tangential shell contact before reaching any",
+     "where": "line 341"
+    }
+   ],
+   "issue": "`QW4_FORMATION` read the seven stops as a loss of single-stream ordering \"by tangential shell\ncontact\". The re-run measures the closing velocity at the touching pair: `dV = -8.08e-3` on\nR1, 1.96% of the shell velocity, and over the last 200 steps with `dt > 1e-7` the log-log fit is\n`alpha = 1.000` with `R^2 = 1.000` on 7/7 runs — the Jacobian approaches zero LINEARLY with a\nconstant closing velocity (`dV = -8.08e-3` on R1, 1.96% of the shell velocity). That is a\ngeneric fold (a caustic), not a grazing contact. The frozen C4 window saw `alpha = 0.008`\nonly because it sat inside the adaptive-dt floor grind (544 steps at `dt <= 2e-8`); the\nfrozen window is kept as the gate and reported FAIL, while the physics is printed beside it.\nThe characterisation matters for the continuation: a fold is what admits a multi-stream\ncontinuation, a tangential kiss would not.",
+   "numbers": [
+    {
+     "name": "linear-approach slope alpha",
+     "expr": "1.000",
+     "stated": "1.000",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_CONT/DEPARTURES.md",
+       "alpha = 1.000"
+      ]
+     ]
+    },
+    {
+     "name": "linear-approach R^2",
+     "expr": "1.000",
+     "stated": "1.000",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_CONT/DEPARTURES.md",
+       "R2 = 1.000"
+      ]
+     ]
+    },
+    {
+     "name": "closing velocity dV on R1",
+     "expr": "-8.08e-3",
+     "stated": "-8.08e-3",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_CONT/DEPARTURES.md",
+       "-8.08e-3"
+      ]
+     ]
+    },
+    {
+     "name": "dV as a fraction of the shell velocity",
+     "expr": "1.96e-2",
+     "stated": "1.96e-2",
+     "rel_tol": 1e-06,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_CONT/DEPARTURES.md",
+       "1.96%"
+      ]
+     ]
+    }
+   ],
+   "diff": {
+    "file": "qwen_4_push/AGENTS_2026_12_11/QW4_FORMATION/REPORT.md",
+    "line": 341,
+    "old_sub": "loses ordering by tangential shell contact",
+    "new_sub": "loses ordering by a generic FOLD at the inner material edge (QW5_FORMATION_CONT: alpha = 1.000, R^2 = 1.000, dV = -8.08e-3 = 1.96% of the shell velocity; the 'tangential' reading is corrected)",
+    "old_line": "independent data loses ordering by tangential shell contact before reaching any",
+    "old_text": "loses ordering by tangential shell contact",
+    "new_line": "independent data loses ordering by a generic FOLD at the inner material edge (QW5_FORMATION_CONT: alpha = 1.000, R^2 = 1.000, dV = -8.08e-3 = 1.96% of the shell velocity; the 'tangential' reading is corrected) before reaching any"
+   },
+   "gate_word": "none",
+   "gate_note": "None: the record's stop and its word (SHELL_CROSSING, tau* resolution-dependent) are\nunchanged; only the contact's characterisation is corrected.",
+   "dep_label": "D2"
+  },
+  {
+   "id": "R11",
+   "title": "Node-centred convergence is REFUTED; only the edge family has a limit",
+   "lane": "QW5_FORMATION_TAU",
+   "prov_file": "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_TAU/REPORT.md",
+   "dep_marker": "## 10",
+   "subject": "tau* under the record's node-centred labels",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_TAU/REPORT.md",
+     "text": "- **REFUTED:** \"tau* is a converged physical quantity under the record's node-centred labels.\"\n  The node sequence rises 119.48 -> 199.25 over the ladder with no shrinking increment, L1's\n  finite limit is rejected by leave-one-out (1464%) and the L1 law contradicts the measured\n  increments. (The record's own divergent power law L3 fits with q = +0.1528, R^2 0.9716, but\n  its local exponent is falling; the robust statement is \"no converged value\", not\n  \"divergence proved\".)",
+     "where": "lines 335-340"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_TAU/REPORT.md",
+     "text": "limits: node 347.96 / cell 244.96 / edge 210.18 gives max/min = **1.66** on the canonical",
+     "where": "line 225"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_TAU/REPORT.md",
+     "text": "- **PROVED MODULO the L1 law's applicability (scope: the edge family, each footing\n  separately):** the fold time with the continuum inner boundary **converges**:\n  tau_fold = 210.1824 + 2.4391 D^0.8050 (R^2 0.999581) canonical, 242.2951 + 2.8112 D^0.8050\n  (R^2 0.999582) alt, LOO spread 0.0%, Richardson (L2) +0.061% away, divergent law L3",
+     "where": "lines 328-331"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_11/QW4_FORMATION/REPORT.md",
+     "text": "single-stream ordering at tau* = 134.4199",
+     "where": "line 21"
+    }
+   ],
+   "issue": "The record's device (2400-shell S-cos) and the wave-4/5 status rows quote `tau* = 134.4199`\n(node family, N = 240) as a fold time. The ladder shows the node and cell families admit NO\naccepted finite limit: take the L1 numbers at face value and `node/cell/edge =\n347.96 / 244.96 / 210.18` canonical (`401.12 / 282.39 / 242.30` alt), `max/min = 1.66`\nagainst a 5% agreement rule; the L1 leave-one-out spread is 1464% (node) and 33% (cell).\nOnly the edge family (continuum inner boundary) converges: `T = 210.1824 ± 0.2422` canonical\nand `242.2951 ± 0.2792` alt, law `T + 2.4391 D^0.8050` (R² 0.999581) / `T + 2.8112\nD^0.8050` (R² 0.999582). `QW4_FORMATION`'s own line already says the continuum limit of tau*\nis NOT established, so the correction is a qualification of every unqualified print of\n`134.4199`, not a new physics claim.",
+   "numbers": [
+    {
+     "name": "node/cell/edge max/min, canonical",
+     "expr": "347.96/210.18",
+     "stated": "1.66",
+     "rel_tol": 0.005,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_TAU/REPORT.md",
+       "347.96 / cell 244.96 / edge 210.18"
+      ]
+     ]
+    },
+    {
+     "name": "node/cell/edge max/min, alt",
+     "expr": "401.12/242.30",
+     "stated": "1.66",
+     "rel_tol": 0.005,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_TAU/REPORT.md",
+       "401.12 / 282.39 / 242.30"
+      ]
+     ]
+    },
+    {
+     "name": "edge limit, canonical",
+     "expr": "210.1824",
+     "stated": "210.1824",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_FORMATION_TAU/REPORT.md",
+       "210.1824"
+      ]
+     ]
+    },
+    {
+     "name": "edge limit, alt",
+     "expr": "242.2951",
+     "stated": "242.2951",
+     "rel_tol": 1e-09,
+     "tokens": []
+    }
+   ],
+   "diff": {
+    "file": "qwen_4_push/AGENTS_2026_12_11/QW4_FORMATION/REPORT.md",
+    "line": 21,
+    "old_sub": "single-stream ordering at tau* = 134.4199",
+    "new_sub": "single-stream ordering at tau* = 134.4199 (node family, N = 240; NOT a converged physical value: QW5_FORMATION_TAU gives node/cell/edge 347.96/244.96/210.18, max/min 1.66; the edge-family limit is 210.1824 ± 0.2422 / 242.2951 ± 0.2792)",
+    "old_line": "  single-stream ordering at tau* = 134.4199 (step 6943; innermost label pair, contact",
+    "old_text": "single-stream ordering at tau* = 134.4199",
+    "new_line": "  single-stream ordering at tau* = 134.4199 (node family, N = 240; NOT a converged physical value: QW5_FORMATION_TAU gives node/cell/edge 347.96/244.96/210.18, max/min 1.66; the edge-family limit is 210.1824 ± 0.2422 / 242.2951 ± 0.2792) (step 6943; innermost label pair, contact"
+   },
+   "gate_word": "none",
+   "gate_note": "None: no gate consumes tau* (G0b's D_3 comes from the record's 2400-shell device, not from\nthis lane). The lane's word is OPEN, and this dossier does not change it.",
+   "dep_label": "§10 (REPORT)"
+  },
+  {
+   "id": "R12",
+   "title": "The frozen clause count (4) is exceeded (6), and E4 is a discretization residual",
+   "lane": "QW5_SHORTTIME",
+   "dep_marker": "## D3",
+   "subject": "FROZEN R2's four-clause limit and FROZEN N5's E4 sub-item",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_SHORTTIME/DEPARTURES.md",
+     "text": "`FROZEN_CRITERIA.md` R2 allowed **at most four** clauses in the hypothesis bundle, each of the three\nkinds (i) Lipschitz/bound, (ii) existence+regularity of a named u-ODE/τ-ODE, (iii) positivity/cap.\nThe bundle as proved (`MethodOfLines`) has **six** clauses: (H1) the slice Banach space + `F` +\ndecode; (H2) bound `M`; (H3) Lipschitz `L`; (H4) `eps > 0`, `2 eps M <= 1`, `2 eps L <= 1`;\n(H5) τ-continuity of `F`; (H6) the decode compatibility (initial data, `MovingFields`, joint C¹).\n(H5) and (H1) are outside the three frozen kinds (continuity and a space construction), and the count\nis six. **R2 is FAIL as frozen.**",
+     "where": "lines 43-49"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_SHORTTIME/FROZEN_CRITERIA.md",
+     "text": "  (R2) the number of clauses of H is at most 4, and each clause is a standard-analysis statement of\n       one of these three kinds only: (i) a Lipschitz/bound clause on a named norm, (ii) an\n       existence+regularity clause for a named u-ODE or τ-ODE, (iii) a positivity/cap clause;",
+     "where": "lines 60-62"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_SHORTTIME/DEPARTURES.md",
+     "text": "cap `0.079432` — all inside the frozen thresholds. **E4 does not: `3.51e-5` at tau = 0 measured with\nthe record's own two-point carrier, and `44.8` along the continuation measured with the\nfinite-difference carrier.** Diagnosis: the carrier operator `d² - (2/u)d - k`, `k = eta^2/(1-|p|)`,\nis exponentially stiff (`exp(sqrt(k)(u2-u1)) ~ 1e5` over this annulus). A global Chebyshev solve\ndiverges (measured: `C(x)` = -322.6 / -144.0 / 75.9 / -288.0 at n = 128 / 256 / 512 / 768 — no\nconvergence), the Cauchy march loses the cap (D2), and the two-point finite-difference solve carries\nan `O(h)`-to-`O(h^2)` truncation residual concentrated in the boundary layer. Refinement study of\nthat residual (n, h, scaled E4): (1000, 0.379, 44.8), (2000, 0.189, 29.9), (4000, 0.095, 17.4),\n(8000, 0.047, 9.45), (16000, 0.024, 4.92). The record's own `solve_bvp` carrier needs ~1e3-1e5 nodes",
+     "where": "lines 62-70"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_SHORTTIME/FROZEN_CRITERIA.md",
+     "text": "  `<= 1e-6` and `max|p| <= 0.5` (the frozen cap margin; the member's static max is 0.0794).",
+     "where": "line 104"
+    }
+   ],
+   "issue": "Two frozen sub-clauses FAIL as written, both reported by the lane and both a criteria repair,\nnot a physics result. (a) `R2` allowed \"at most 4\" clauses in the hypothesis bundle; the\nproved `MethodOfLines` bundle has **six** `(H1)-(H6)`, and two of them (`H1` a space\nconstruction, `H5` tau-continuity) are outside `R2`'s three allowed kinds. (b) `N5` put a\n`1e-6` threshold on the scaled E4 residual; measured `44.8` at the frozen two-point carrier,\nfalling `44.8 -> 29.9 -> 17.4 -> 9.45 -> 4.92` as `n = 1000 -> 16000` (`h = 0.379 -> 0.024`).\nThe refinement ratio `9.11` over `15.79x` refinement is order `0.795`, i.e. an `O(h)`\ntruncation residual of the stiff carrier `exp(sqrt(k)(u2-u1)) ~ 1e5`, not a tau-defect: E1 and\nE2 sit at `6.2e-11` and `1.1e-7`. The lane keeps both frozen thresholds and reports FAIL;\nthe dossier proposes raising the clause count to six and grading E4 as a convergence\nresidual.",
+   "numbers": [
+    {
+     "name": "clauses proved vs frozen",
+     "expr": "6-4",
+     "stated": "2",
+     "rel_tol": 0.0,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_SHORTTIME/DEPARTURES.md",
+       "has **six** clauses"
+      ]
+     ]
+    },
+    {
+     "name": "E4 residual at the frozen carrier",
+     "expr": "44.8",
+     "stated": "44.8",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_SHORTTIME/DEPARTURES.md",
+       "44.8"
+      ]
+     ]
+    },
+    {
+     "name": "E4 residual at n = 16000",
+     "expr": "4.92",
+     "stated": "4.92",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_SHORTTIME/DEPARTURES.md",
+       "4.92"
+      ]
+     ]
+    },
+    {
+     "name": "refinement drop",
+     "expr": "44.8/4.92",
+     "stated": "9.11",
+     "rel_tol": 0.005,
+     "tokens": []
+    },
+    {
+     "name": "observed order",
+     "expr": "log(44.8/4.92)/log(0.379/0.024)",
+     "stated": "0.795",
+     "rel_tol": 0.01,
+     "tokens": []
+    }
+   ],
+   "diff": {
+    "file": "qwen_4_push/AGENTS_2026_12_12/QW5_SHORTTIME/FROZEN_CRITERIA.md",
+    "line": 60,
+    "old_sub": "the number of clauses of H is at most 4",
+    "new_sub": "the number of clauses of H is at most 6 (H1-H6 as printed; at 4 the row FAILS as frozen)",
+    "old_line": "  (R2) the number of clauses of H is at most 4, and each clause is a standard-analysis statement of",
+    "old_text": "the number of clauses of H is at most 4",
+    "new_line": "  (R2) the number of clauses of H is at most 6 (H1-H6 as printed; at 4 the row FAILS as frozen), and each clause is a standard-analysis statement of"
+   },
+   "gate_word": "none",
+   "gate_note": "None: the lane's word is `REDUCED TO A STANDARD PDE THEOREM` on its own scope, with the two\nfrozen FAILs printed; the patch changes the criteria text, not a gate row.",
+   "dep_label": "D3"
+  },
+  {
+   "id": "R13",
+   "title": "The printed LocalMovingContinuation carries +2 C_u/u; the refined constraint is -2 C_u/u",
+   "lane": "QW5_CHAIN5",
+   "dep_marker": "## D1",
+   "subject": "a transcription sign flip in CERT_MOTION's printed def",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CHAIN5/DEPARTURES.md",
+     "text": "The text QW5_CERT_MOTION section 5 printed (and `QW5CertMotion.lean` carries) is\n\n    deriv (deriv (C tau)) u + 2 * deriv (C tau) u / u = -eta^2 (Q-C)/(1-|p|)   (printed)\n\nthe u-form of THEORY.md's M4, `C_rr - 2 C_r/r = -mu^2 (Q-C)/(1-|p|)` with `r = r_M u`, is\n\n    C_uu - 2 C_u/u = -eta^2 (Q-C)/(1-|p|)                                      (refined)",
+     "where": "lines 11-17"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CERT_MOTION/REPORT.md",
+     "text": "          deriv (deriv (C tau)) u + 2 * deriv (C tau) u / u",
+     "where": "line 250"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CHAIN5/DEPARTURES.md",
+     "text": "- `printed_constraint_fails_zeropolarization` and `refined_constraint_holds_zeropolarization`: on the\n  cubic zero-polarization family `C = Q = A + B u^3` the refined residual is `0` and the printed\n  residual is `12 B u`, which is nonzero for `B, u != 0`. sympy `QW5C5_SYMBOLIC.out` S1a/S1b.",
+     "where": "lines 26-28"
+    },
+    {
+     "file": "astra_63_push/THEORY.md",
+     "text": "    Cᵣᵣ - 2Cᵣ/r = -μ² (Q-C)/(1-|p|).",
+     "where": "line 20"
+    }
+   ],
+   "issue": "`QW5_CERT_MOTION` section 5 printed (and its Lean module carries)\n`deriv (deriv (C tau)) u + 2 * deriv (C tau) u / u = -eta^2 (Q-C)/(1-|p|)`. THEORY.md's M4 is\n`C_rr - 2 C_r/r = -mu^2 (Q-C)/(1-|p|)`, which in `u = r/r_M` is `C_uu - 2 C_u/u = ...`; and\n`Bridge.lean`'s s-form H3 is `C_ss + 2 C_s/(1-s) = ...`, which maps to the MINUS form under\n`s = 1 - u` (`C_ss = C_uu`, `C_s = -C_u`, `1-s = u`). So the printed `+2` is the s-form's `+2`\nwith the transcription sign flipped. The lane proves both ways: on the cubic\nzero-polarization family `C = Q = A + B u^3` the refined residual is `0` and the printed\nresidual is `12 B u` (nonzero for `B, u != 0`). Every theorem of the lane uses the refined\nform; twin T2 restores the printed sign and fails. This is a text fix in a lane file, not a\nphysics change.",
+   "numbers": [
+    {
+     "name": "printed residual on C = Q = A + B u^3, coefficient",
+     "expr": "12",
+     "stated": "12",
+     "rel_tol": 0.0,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_CHAIN5/DEPARTURES.md",
+       "12 B u"
+      ]
+     ]
+    },
+    {
+     "name": "refined residual on the same family",
+     "expr": "0",
+     "stated": "0",
+     "rel_tol": 0.0,
+     "tokens": []
+    },
+    {
+     "name": "sign in the refined u-form",
+     "expr": "-2",
+     "stated": "-2",
+     "rel_tol": 0.0,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_CHAIN5/DEPARTURES.md",
+       "C_uu - 2 C_u/u"
+      ]
+     ]
+    }
+   ],
+   "diff": {
+    "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CERT_MOTION/REPORT.md",
+    "line": 250,
+    "old_sub": "deriv (deriv (C tau)) u + 2 * deriv (C tau) u / u",
+    "new_sub": "deriv (deriv (C tau)) u - 2 * deriv (C tau) u / u",
+    "old_line": "          deriv (deriv (C tau)) u + 2 * deriv (C tau) u / u",
+    "old_text": "deriv (deriv (C tau)) u + 2 * deriv (C tau) u / u",
+    "new_line": "          deriv (deriv (C tau)) u - 2 * deriv (C tau) u / u"
+   },
+   "diff2": {
+    "file": "qwen_4_push/AGENTS_2026_12_12/QW5_CERT_MOTION/QW5CertMotion.lean",
+    "line": 167,
+    "old_sub": "deriv (deriv (C τ)) u + 2 * deriv (C τ) u / u",
+    "new_sub": "deriv (deriv (C τ)) u - 2 * deriv (C τ) u / u",
+    "old_line": "      deriv (deriv (C τ)) u + 2 * deriv (C τ) u / u",
+    "old_text": "deriv (deriv (C τ)) u + 2 * deriv (C τ) u / u",
+    "new_line": "      deriv (deriv (C τ)) u - 2 * deriv (C τ) u / u"
+   },
+   "gate_word": "none",
+   "gate_note": "None: the certificate's theorems already use the refined form, so the printed text is the\nonly thing wrong; no word and no certificate moves.",
+   "dep_label": "D1"
+  },
+  {
+   "id": "R14",
+   "title": "QW5_P_ELIM D5's THEORY.md sign correction is CONTRADICTED: the printed F[C,Q] is already consistent",
+   "lane": "QW5_P_ELIM",
+   "dep_marker": "## D5",
+   "subject": "the F[C,Q] paragraph's Euler equation",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_P_ELIM/DEPARTURES.md",
+     "text": "THEORY.md (\"How to generate a candidate...\"): `F[C,Q] = ∫[(∂C)^2/(2 eta^2 x^2) + x^2 W((Q-C)/x^2)]dx`\nwith `W'(p) = p/(1-|p|)` is said to have \"the Euler equation ... exactly the radial equation\nabove\". Its EL in `C` is `C_xx - 2 C_x/x = +eta^2 x^2 W'(p)`, while the printed radial equation is\n`C_rr - 2 C_r/r = -mu^2 (Q-C)/(1-|p|) = -mu^2 x^2 W'(p)`; with `eta = mu r_M > 0` the two differ\nby an overall sign. This lane takes T1-T4 verbatim as frozen, does not repair and does not\nexploit that paragraph, and reports the discrepancy for the record's owner. (It does not touch\nthis lane's result: the signed law is derived from the charge current, and the force law from\nEL_P, neither from F.)",
+     "where": "lines 54-61"
+    },
+    {
+     "file": "astra_63_push/THEORY.md",
+     "text": "    F[C,Q] = ∫ [ (∂ₓC)²/(2η²x²) + x² W((Q-C)/x²) ] dx",
+     "where": "line 45"
+    },
+    {
+     "file": "astra_63_push/THEORY.md",
+     "text": "The Euler equation is exactly the radial equation above.",
+     "where": "line 48"
+    },
+    {
+     "file": "astra_63_push/THEORY.md",
+     "text": "    Cᵣᵣ - 2Cᵣ/r = -μ² (Q-C)/(1-|p|).",
+     "where": "line 20"
+    }
+   ],
+   "issue": "`QW5_P_ELIM` D5 says the printed `F[C,Q] = ∫[(∂C)²/(2 eta² x²) + x² W((Q-C)/x²)]dx` has Euler\nequation `C_xx - 2 C_x/x = +eta² x² W'(p)` and therefore differs by an overall sign from the\nprinted radial equation `C_rr - 2 C_r/r = -mu² (Q-C)/(1-|p|)`.\n\nThe computed EL is the OPPOSITE: with `p = (Q-C)/x²`, `∂L/∂C = x² W'(p)·(-1/x²) = -W'(p)`,\nso `∂L/∂C - d/dx ∂L/∂C_x = 0` gives `C_xx - 2 C_x/x = -eta² x² W'(p)`, which is exactly the\nprinted radial equation (with `eta = mu r_M`). The checker re-derives this numerically on a\nsmooth test pair (finite differences, `eta = 1`): the residual of the printed EL equals\n`-eta² x² W'` to the discretisation error. So the record's paragraph is internally\nconsistent and `QW5_P_ELIM` D5 **must not be applied**. The lane's own result does not use\nthe paragraph (its signed law comes from the charge current and its force law from EL_P), so\nnothing in that lane is affected. This is the one roster item whose departure text is\nwrong.",
+   "numbers": [],
+   "physics_check": "pf_el_sign",
+   "diff": {
+    "file": "astra_63_push/THEORY.md",
+    "line": 48,
+    "old_sub": "The Euler equation is exactly the radial equation above.",
+    "new_sub": "The Euler equation is exactly the radial equation above: C_xx - 2 C_x/x = -eta^2 x^2 W'(p), sign included (recomputed; no sign change needed).",
+    "old_line": "W′ = p/(1−|p|), W″ = 1/(1−|p|)². The Euler equation is exactly the radial equation above. The second variation in a carrier perturbation k is ∫[(∂ₓk)²/η² + W″ k²] dx/x², strictly positive for nonzero k. Thus at most one smooth interior stationary split exists for these data. Check positivity after solving. Clipping the density changes the equation. Existence, physical matching and stability of the coupled dynamics remain open.",
+    "old_text": "The Euler equation is exactly the radial equation above.",
+    "new_line": "W′ = p/(1−|p|), W″ = 1/(1−|p|)². The Euler equation is exactly the radial equation above: C_xx - 2 C_x/x = -eta^2 x^2 W'(p), sign included (recomputed; no sign change needed). The second variation in a carrier perturbation k is ∫[(∂ₓk)²/η² + W″ k²] dx/x², strictly positive for nonzero k. Thus at most one smooth interior stationary split exists for these data. Check positivity after solving. Clipping the density changes the equation. Existence, physical matching and stability of the coupled dynamics remain open."
+   },
+   "gate_word": "none",
+   "word": "CONTRADICTED",
+   "gate_note": "None, and none should be drafted from D5: applying it would introduce a spurious sign\nerror into the record. The dossier's proposal is to DECLINE D5 and add the sign to the\nsentence so the next reader does not repeat the mistake.",
+   "dep_label": "D5"
+  },
+  {
+   "id": "R15",
+   "title": "The frozen L1(b) line is miscalibrated and L1(c) is ill-posed at the frozen k",
+   "lane": "QW5_BOLTZ2",
+   "dep_marker": "## D6",
+   "subject": "two CMB rows graded FAIL against lines a correct code cannot meet",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_BOLTZ2/DEPARTURES.md",
+     "text": "## D6 (L1(b) is miscalibrated as written: NO VERDICT on that row).\n\nL1(b) compares the mean `D_l` over l = 2..10 with `A_s T_0^2`, the *pure Sachs-Wolfe* value\n(derived from `int dlnk j_l^2 = 1/(2l(l+1))`, verified numerically to 1e-12 in this lane).  A full\nline-of-sight spectrum also contains the early and late ISW and the Doppler terms, which add\ncoherently at low l.  Evidence, measured on CAMB 1.6.6 at the same parameters: CAMB's own mean\n`D_l(2..10)` is **8.42x** the frozen line (using this lane's `T_0 = -0.2215`; 7.4x using QW4's\n`T_0 = -0.239`), i.e. 917 muK^2 against the line's 109 muK^2.  Since the record's own reference code fails the line by a factor 8, the line\ncannot be a test of a correct full code.  The row is graded **NO VERDICT**, and the informative",
+     "where": "lines 71-79"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_BOLTZ2/DEPARTURES.md",
+     "text": "## D7 (L1(c) is ill-posed at the frozen k: NO VERDICT on that row).\n\nL1(c) freezes k = 1e-3 and 3e-3 /Mpc with `eta_hc = 1/k`.  For those modes `eta_hc = 1000` and\n333 Mpc, while `eta_rec = 280.2 Mpc`: **both modes are still superhorizon at recombination**, so\nthe frozen ratio compares the value *after* recombination with the value at recombination, not",
+     "where": "lines 85-89"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_11/QW4_BOLTZ/REPORT.md",
+     "text": "**L1(b) level:** the code's SW plateau is 9.504e-09 while its own superhorizon transfer gives\nA_s T0^2 = 1.239e-10 — a ratio of **76.7** against a 25 % line. The transfer is physical",
+     "where": "lines 16-17"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_11/QW4_BOLTZ/DEPARTURES.md",
+     "text": "solution at eta_rec is reported as the physical transfer. L1(c) is NOT EVALUATED, not PASS.",
+     "where": "line 50"
+    }
+   ],
+   "issue": "(a) `L1(b)` compares the mean `D_l(2..10)` with the pure Sachs-Wolfe value `A_s T_0²`. A full\nline-of-sight spectrum also carries early and late ISW and Doppler, which add coherently at\nlow l. Measured on CAMB at the same parameters: CAMB's own mean is `8.42x` the frozen line\n(`7.4x` with QW4's `T_0 = -0.239`), i.e. `917 muK²` against `109 muK²`. The record's own\nreference code fails the line by a factor 8, so the line cannot test a correct full code:\ngrade NO VERDICT (the lane does) and replace it with the informative low-l comparison\n(`2.022x` at l = 2, `2.344x` at l = 10 against CAMB).\n(b) `L1(c)` freezes `k = 1e-3` and `3e-3 /Mpc` with `eta_hc = 1/k`, i.e. `1000` and `333` Mpc,\nwhile `eta_rec = 280.2` Mpc: both modes are still superhorizon at recombination, so the\nfrozen ratio compares after-recombination with at-recombination, not horizon crossing with\nrecombination. The frozen numbers are printed as frozen (`|ratio-1| = 28.03` and `0.364` ->\nFAIL); the physically meaningful window `k eta = 0.3 -> 1.0` still fails at 104% at\n`k = 1e-3`, which is a real defect named as an open step.",
+   "numbers": [
+    {
+     "name": "CAMB's own SW plateau over the frozen line",
+     "expr": "8.42",
+     "stated": "8.42",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_BOLTZ2/DEPARTURES.md",
+       "8.42x"
+      ]
+     ]
+    },
+    {
+     "name": "CAMB's own plateau, muK^2",
+     "expr": "917",
+     "stated": "917",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_BOLTZ2/DEPARTURES.md",
+       "917 muK^2"
+      ]
+     ]
+    },
+    {
+     "name": "frozen line, muK^2",
+     "expr": "109",
+     "stated": "109",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_BOLTZ2/DEPARTURES.md",
+       "109 muK^2"
+      ]
+     ]
+    },
+    {
+     "name": "eta_hc at k = 1e-3 [Mpc]",
+     "expr": "1/1e-3",
+     "stated": "1000",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_BOLTZ2/DEPARTURES.md",
+       "1000"
+      ]
+     ]
+    },
+    {
+     "name": "eta_hc at k = 3e-3 [Mpc]",
+     "expr": "1/3e-3",
+     "stated": "333",
+     "rel_tol": 0.002,
+     "tokens": []
+    },
+    {
+     "name": "eta_rec [Mpc]",
+     "expr": "280.2",
+     "stated": "280.2",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_BOLTZ2/DEPARTURES.md",
+       "280.2"
+      ]
+     ]
+    }
+   ],
+   "diff": {
+    "file": "qwen_4_push/AGENTS_2026_12_11/QW4_BOLTZ/REPORT.md",
+    "line": 17,
+    "old_sub": "a ratio of **76.7** against a 25 % line",
+    "new_sub": "a ratio of **76.7** against a 25 % line; the LINE is miscalibrated (QW5_BOLTZ2 D6: CAMB's own mean D_l(2..10) is 8.42x the same line) -> grade NO VERDICT",
+    "old_line": "A_s T0^2 = 1.239e-10 — a ratio of **76.7** against a 25 % line. The transfer is physical",
+    "old_text": "a ratio of **76.7** against a 25 % line",
+    "new_line": "A_s T0^2 = 1.239e-10 — a ratio of **76.7** against a 25 % line; the LINE is miscalibrated (QW5_BOLTZ2 D6: CAMB's own mean D_l(2..10) is 8.42x the same line) -> grade NO VERDICT. The transfer is physical"
+   },
+   "diff2": {
+    "file": "qwen_4_push/AGENTS_2026_12_11/QW4_BOLTZ/DEPARTURES.md",
+    "line": 50,
+    "old_sub": "L1(c) is NOT EVALUATED, not PASS.",
+    "new_sub": "L1(c) is ILL-POSED as frozen: at the frozen k both modes are still superhorizon at recombination (eta_hc = 1000 / 333 Mpc vs eta_rec = 280.2 Mpc; QW5_BOLTZ2 D7). Grade NO VERDICT on the frozen ratio and test the k eta = 0.3 -> 1.0 window instead.",
+    "old_line": "solution at eta_rec is reported as the physical transfer. L1(c) is NOT EVALUATED, not PASS.",
+    "old_text": "L1(c) is NOT EVALUATED, not PASS.",
+    "new_line": "solution at eta_rec is reported as the physical transfer. L1(c) is ILL-POSED as frozen: at the frozen k both modes are still superhorizon at recombination (eta_hc = 1000 / 333 Mpc vs eta_rec = 280.2 Mpc; QW5_BOLTZ2 D7). Grade NO VERDICT on the frozen ratio and test the k eta = 0.3 -> 1.0 window instead."
+   },
+   "gate_word": "none",
+   "gate_note": "None: G14 is PASSES by construction (5.41 fitted to the CMB) and neither row carries a gate.\nThe two rows are the record's C_l breakdown, not a gate word.",
+   "dep_label": "D6"
+  },
+  {
+   "id": "R16",
+   "title": "There is no 2400-shell device surface at log M_b = 10.75; the benchmark is interpolated",
+   "lane": "QW5_G0B_POST",
+   "dep_marker": "**D5",
+   "subject": "the G0b benchmark cell",
+   "quotes": [
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_G0B_POST/DEPARTURES.md",
+     "text": "**D5 — the direct log10 M_b = 10.75 runs are withdrawn.** `FROZEN_CRITERIA.md` section 2\npromised a direct 10.75 run as an interpolation check. The record has no 2400-shell S-cos\nrun at 10.75 (its grid is 9 / 10.45 / 11.5 only), so there is no read-only `R_3(t)` surface\nat that mass and the direct runs cannot be accounted at the record's boundary. They were\nnot graded and no number in the REPORT depends on them; the frozen benchmark is the same",
+     "where": "lines 46-50"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_11/QW4_G0B_FLUX/FROZEN_CRITERIA.md",
+     "text": "- **K5 — target reached (frozen target).** At the last output (`z = 0`) and at\n  the benchmark `log10 M_b = 10.75`, `z = 0.3` (bilinear interpolation of the\n  S-cos ledger in `log M_b` and `z`), the delivered fraction `D_3` must be",
+     "where": "lines 86-88"
+    },
+    {
+     "file": "qwen_4_push/AGENTS_2026_12_12/QW5_G0B_POST/DEPARTURES.md",
+     "text": "**D6 — the interpolation floor of the prescribed surface.** In the null arm the extension\ncolumn `Dext` (at the interpolated `R_3(t)`) differs from the device's own `D_k3` by at\nmost `3.1e-4` absolute at log M_b 10.45 (0.4 % relative), because `R_3(t)` is linearly\ninterpolated between the 0.02 Gyr outputs. This is the resolution of the prescribed",
+     "where": "lines 54-57"
+    }
+   ],
+   "issue": "The record's device grid is `log M_b = 9 / 10.45 / 11.5` only; the G0b benchmark is\n`log M_b = 10.75, z = 0.3`, which is a bilinear interpolation of the S-cos ledger, not a run.\nSo every `D_3` quoted at 10.75 is an interpolated reading, and the interpolation floor is\n`3.1e-4` absolute (`0.4%` relative at 10.45, because `R_3(t)` is linearly interpolated between\nthe 0.02 Gyr outputs). The lane withdrew the direct 10.75 runs rather than invent a surface;\nthe benchmark value `0.08570 / 0.07770` is the same bilinear interpolation QW4 used. Any\nfuture row that quotes a device number \"at 10.75\" must say \"interpolated\", and a direct run\nrequires a new 2400-shell S-cos run at that mass.",
+   "numbers": [
+    {
+     "name": "benchmark mass between grid nodes [dex]",
+     "expr": "10.75-10.45",
+     "stated": "0.30",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_G0B_POST/DEPARTURES.md",
+       "10.45 / 11.5"
+      ]
+     ]
+    },
+    {
+     "name": "interpolation floor at 10.45 [absolute]",
+     "expr": "3.1e-4",
+     "stated": "3.1e-4",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_G0B_POST/DEPARTURES.md",
+       "3.1e-4"
+      ]
+     ]
+    },
+    {
+     "name": "interpolation floor [relative]",
+     "expr": "0.4e-2",
+     "stated": "0.4e-2",
+     "rel_tol": 1e-09,
+     "tokens": [
+      [
+       "qwen_4_push/AGENTS_2026_12_12/QW5_G0B_POST/DEPARTURES.md",
+       "0.4 %"
+      ]
+     ]
+    }
+   ],
+   "diff": {
+    "file": "qwen_4_push/AGENTS_2026_12_11/QW4_G0B_FLUX/FROZEN_CRITERIA.md",
+    "lines": [
+     87,
+     88
+    ],
+    "old_sub": "(bilinear interpolation of the\n  S-cos ledger in `log M_b` and `z`)",
+    "new_sub": "(bilinear interpolation of the\n  S-cos ledger in `log M_b` and `z`; there is NO 2400-shell run at 10.75: the device grid is 9 / 10.45 / 11.5; the interpolation floor is 3.1e-4 absolute)",
+    "old_line": "  the benchmark `log10 M_b = 10.75`, `z = 0.3` (bilinear interpolation of the\n  S-cos ledger in `log M_b` and `z`), the delivered fraction `D_3` must be",
+    "old_text": "(bilinear interpolation of the\n  S-cos ledger in `log M_b` and `z`)",
+    "new_line": "  the benchmark `log10 M_b = 10.75`, `z = 0.3` (bilinear interpolation of the\n  S-cos ledger in `log M_b` and `z`; there is NO 2400-shell run at 10.75: the device grid is 9 / 10.45 / 11.5; the interpolation floor is 3.1e-4 absolute), the delivered fraction `D_3` must be"
+   },
+   "gate_word": "none",
+   "gate_note": "None: the benchmark value and G0b's word are unchanged; the patch says the number is\ninterpolated and names the floor.",
+   "dep_label": "D5"
+  }
+ ]
+}

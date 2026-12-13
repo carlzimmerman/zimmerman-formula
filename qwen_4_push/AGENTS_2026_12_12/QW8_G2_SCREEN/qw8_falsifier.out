@@ -1,0 +1,52 @@
+QW8_G2_SCREEN falsifier -- best (least-failing) member, chosen deterministically from qw8_scan.json
+  F9  {"u1": -12.0, "u2": -9.2, "v0": 0.3084956016911443, "w": 0.0003439229827620656}   failed checks (of 14 over both footings): 6
+  candidate pool: the best scan member and the analytic F9 corner (D3); the smaller failure count wins.
+  graded members in the scan: 4797; admissible (all checks, both footings): 0
+
+  functional form: EFE-NOTCH  S = H_w(v0-v)H_w(u-u2) + H_w(u1-u): EFE-gated deep branch plus an ungated shallow one
+
+== 1. The full card, both footings (every check with its number)
+  -- canonical (a0 = 9.3603e-11 m/s^2)
+     C1  G2      bins chi2   17.8680 (line 14.067)   S4 1.186875 (band 1.1614-1.1814)   EXT 1.192187
+     C2a G6      Pal 4 max S 2.000e-300 (line 0.02)   -> PASS
+     C2b floor   r99(Pal 4) ['1448.68', '1448.68'] pc (floor 21.68 pc)  -> PASS
+     C3  G1      Q2/Park 0.02628 (line 1.0)         -> PASS
+     C4  G3      worst planet 0, ppn 1.02e-257     -> PASS
+     C5  G8      H1 S in [1e-300, 1]; H2 min d(f)/dy 4.042e-06; H3 non-monotone at M=3e+04 ge=6.9e-11 (information); H3 non-monotone at M=1e+07 ge=1.31e-12 (informatio -> PASS
+     C6a G10a    min S inside LMAX 1.000e+00 (line 0.99), r99 inf pc -> PASS (card label k76)
+     C6b G12     S at 8/20 kpc ['9.990e-01', '9.990e-01'] -> PASS
+     C7  SFR1    min F^(q) -1.0898 (line 0.5), growth 0.998 -> FAIL
+  -- alt (a0 = 1.1312e-10 m/s^2)
+     C1  G2      bins chi2   19.5172 (line 14.067)   S4 1.243750 (band 1.1917-1.2267)   EXT 1.224062
+     C2a G6      Pal 4 max S 2.000e-300 (line 0.02)   -> PASS
+     C2b floor   r99(Pal 4) ['1448.68', '1448.68'] pc (floor 22.85 pc)  -> PASS
+     C3  G1      Q2/Park 0.03493 (line 1.0)         -> PASS
+     C4  G3      worst planet 2.08e-06, ppn 1.74e-18     -> PASS
+     C5  G8      H1 S in [1e-300, 1]; H2 min d(f)/dy 4.042e-06; H3 non-monotone at M=3e+04 ge=7.3e-11 (information); H3 non-monotone at M=1e+07 ge=1.58e-12 (informatio -> PASS
+     C6a G10a    min S inside LMAX 1.000e+00 (line 0.99), r99 inf pc -> PASS (card label k76)
+     C6b G12     S at 8/20 kpc ['1.000e+00', '1.000e+00'] -> PASS
+     C7  SFR1    min F^(q) -1.0908 (line 0.5), growth 0.997 -> FAIL
+
+== 2. The inner-GC (R_GC < 5 kpc) prediction -- the immediate falsifier
+   The record's own cluster cells (D10) with their internal structure held fixed and only R_GC changed.
+   sigma columns are D10's predicted sigma_p at Upsilon_V 1.67 (AQUAL and Newton), README 'The numbers'.
+cluster               R_GC g_amb/a0    rho_amb  |Phi|/c^2         S  sigma_N sigma_pred      obs     pull
+NGC 2419             95.93    0.009   2.09e-26   2.03e-09    1.0000     4.36      5.81     4.77    +2.16
+NGC 2419 @ 4 kpc      4.00    1.824   1.41e-21   2.03e-09    1.0000     4.36      5.81     4.77    +2.16
+NGC 2419 @ 2 kpc      2.00    3.575   7.76e-21   2.03e-09    0.0000     4.36      4.36     4.77    -0.85
+Pal 14               68.55    0.017   7.72e-26   3.35e-11    0.0000     0.56      0.56     0.71    -0.94
+Pal 3                98.17    0.009   1.91e-26   5.13e-11    0.0000        -         -     1.70        -
+Pal 4               104.05    0.008   1.52e-26   9.25e-11    0.0000     0.97      0.97     0.88    +0.49
+
+   The two placements of the SAME cluster differ only in the environment:
+     outer (R_GC = 95.93 kpc): g_amb/a0 = 0.009, rho_amb = 2.09e-26 kg/m^3, S = 1.0000
+     inner (R_GC = 4 kpc):    g_amb/a0 = 1.824, rho_amb = 1.41e-21 kg/m^3, S = 1.0000
+
+   FALSIFIER (immediate): the screen predicts NGC 2419's velocity dispersion at R_GC = 4 kpc to be
+   5.81 km/s against a Newtonian 4.36 (S = 1.000); the record's measured value is 4.77 +- 0.48, i.e. a pull
+   of +2.16 sigma from the prediction and -0.85 sigma from Newton.
+   A measured inner-GC dispersion at its Newtonian value with <= 1%% errors, or the AQUAL value, decides
+   between S = 0 and S = 1 at R_GC < 5 kpc -- the one place the two invariants take values no outer GC takes.
+
+QW8_G2_SCREEN FALSIFIER COMPLETE: best member F9 {"u1": -12.0, "u2": -9.2, "v0": 0.3084956016911443, "w": 0.0003439229827620656}, 6 failed checks.
+FALSIFIER exit=0

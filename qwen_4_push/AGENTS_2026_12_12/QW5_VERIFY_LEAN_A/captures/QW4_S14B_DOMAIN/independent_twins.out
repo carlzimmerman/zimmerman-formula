@@ -1,0 +1,10 @@
+# independent twin/control rebuild, lane QW4_S14B_DOMAIN
+# each twin must fail with an error inside the twin file; each control must compile
+twin T1_zero_space_admitted exit 1 -> FAILS AS REQUIRED :: <scratch>/mirror/qwen_4_push/AGENTS_2026_12_11/QW4_S14B_DOMAIN/twins/T1_zero_space_admitted.lean:39:46: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+twin T2_inner_dirichlet exit 1 -> FAILS AS REQUIRED :: <scratch>/mirror/qwen_4_push/AGENTS_2026_12_11/QW4_S14B_DOMAIN/twins/T2_inner_dirichlet.lean:33:2: error: Type mismatch
+twin T3_trace_without_l2 exit 1 -> FAILS AS REQUIRED :: <scratch>/mirror/qwen_4_push/AGENTS_2026_12_11/QW4_S14B_DOMAIN/twins/T3_trace_without_l2.lean:26:2: error: linarith failed to find a contradiction
+control C1_defect_exclusion exit 0 -> COMPILES AS REQUIRED
+control C2_natural_neumann exit 0 -> COMPILES AS REQUIRED
+control C3_trace_bound exit 0 -> COMPILES AS REQUIRED
+# twins failing: 3/3; controls compiling: 3/3
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
