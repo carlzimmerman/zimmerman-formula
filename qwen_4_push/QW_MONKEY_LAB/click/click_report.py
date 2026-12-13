@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Summarise a click run: python3 click_report.py --run NAME. Read-only."""
 import argparse, json, os, collections
-HERE = os.path.dirname(os.path.abspath(__file__)); RUNS = os.path.join(os.path.dirname(HERE), 'click_runs')
+HERE = os.path.dirname(os.path.abspath(__file__)); RUNS = os.path.join(os.path.dirname(HERE), os.environ.get('CLICK_RUNS', 'click_runs'))
 ap = argparse.ArgumentParser(); ap.add_argument('--run', required=True); a = ap.parse_args()
 rd = os.path.join(RUNS, a.run)
 def rows(n):

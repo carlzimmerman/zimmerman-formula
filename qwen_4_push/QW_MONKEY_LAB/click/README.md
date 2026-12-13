@@ -29,3 +29,12 @@ the call is logged as an error and the random evolution goes on. Edit `deck.json
 
 Data: `data_mmr1.json` (MMR1's 258 systems) and `data_g2_g10c.json` (105 HUDs for G10c, the pooled wide binaries for G2).
 G0b is a NO-GO by conservation and is not searched. A run started before G2/G10c were added picks them up on restart.
+
+## Monkey v2 (gas fraction added)
+
+Start or resume (Ollama open for Qwen's cards; the v1 run can keep going beside it):
+
+    cd <repo root> && nice -n 10 python3 qwen_4_push/QW_MONKEY_LAB/click/click_engine_v2.py --run v2
+
+Report: `CLICK_RUNS=click_runs_v2 python3 qwen_4_push/QW_MONKEY_LAB/click/click_report.py --run v2`
+Stop: Ctrl-C, or `touch qwen_4_push/QW_MONKEY_LAB/click_runs_v2/v2/STOP`. Rules: CRITERIA_V2.md.
