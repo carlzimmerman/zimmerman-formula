@@ -68,3 +68,4 @@ Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; 
   - Not adopted: a 5-shuffle median null. The null population is evolved on one shuffle, so scoring it on others weakens the bar, which flatters the candidate. G11a's near-miss stands as a near-miss.
   - Not adopted: SLACS-Salpeter target and projected lens grader. These belong to QW11_MONKEY_REPIN and QW12_CURVATURE_A0.
   - Checked: form-B control equals the law on all 12 cells, with and without --phi.
+- D6: --phi now uses p = log10(c^2/|Phi_b|) = -2 log10(V_b/c), which is about 5.5 to 12 in the data, grid 2 to 16. With raw (V_b/c)^2 of about 1e-8 to 1e-5, every function of p was numerically a constant: a3's incumbents scored exactly the law, and m = 1/2 - p dodged W4. The 12-generation run a3 is superseded; a new run starts fresh.

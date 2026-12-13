@@ -42,7 +42,7 @@ BI = ['add', 'sub', 'mul', 'div', 'pow']                         # pow only to a
 FOOTINGS = ['canonical', 'alt']
 SINT, LAMBDA = 0.10, 0.01
 FORM_B = Z - 2 * sp.sqrt(Z) + 2 * sp.log(1 + sp.sqrt(Z))        # mu = sqrt z/(1 + sqrt z): the law itself
-XG = np.logspace(-4, 4, 33); QG = np.logspace(0, 20, 201); PG = np.logspace(-13, -3, 6)   # D5: q to 1e20 (Solar System), p grid       # health grid (x, q); D1: q 11 -> 161 points (a pole at q = 6 slipped through)
+XG = np.logspace(-4, 4, 33); QG = np.logspace(0, 20, 201); PG = np.linspace(2, 16, 8)   # D5: q to 1e20 (Solar System); D6: p = log10(c^2/|Phi|) grid       # health grid (x, q); D1: q 11 -> 161 points (a pole at q = 6 slipped through)
 STOP = False
 
 # ---------------------------------------------------------------- genome: tuple trees -> sympy
@@ -193,7 +193,7 @@ def load():
     tabs = ce.load_tables(); out = {}
     for f in FOOTINGS:
         X, yv, e, fam = tabs[f]
-        out[f] = dict(y=10 ** X[:, 2], q=np.vstack([(10 ** X[:, 4]) ** -3.0, (10 ** X[:, 3] / 299792.458) ** 2]), R=yv, e=e, fam=fam)
+        out[f] = dict(y=10 ** X[:, 2], q=np.vstack([(10 ** X[:, 4]) ** -3.0, -2 * np.log10(10 ** X[:, 3] / 299792.458)]), R=yv, e=e, fam=fam)
     return out
 
 def make_split(D, seed):
@@ -249,7 +249,7 @@ def ask_qwen(rng, url, model, timeout=900):   # D2: 180 -> 900 s (Ollama is shar
     cs = rng.sample(CARDS, 3)
     prompt = ("Write ONE Lagrangian kinetic function F(z, q) for a static gravitational potential. z = |grad Phi|^2/a0^2 "
               "(dimensionless), q = (r_ta/r)^3 (local density over the de Sitter turnaround density, q >= 1 inside systems). "
-              + ("p = (V_b/c)^2, the baryons' potential depth (1e-8 in faint galaxies, 3e-6 in clusters). " if PHI else "")
+              + ("p = log10(c^2/|Phi_b|), how shallow the baryons' potential is (about 8 in faint galaxies, 7.6 in spirals, 6.2 in lenses, 5.5 in clusters, 12 for wide binaries). " if PHI else "")
               + "The field law is x*dF/dz = y_N/a0 with x = sqrt z. Requirements: dF/dz -> 1 when z is huge (Newton); "
               "dF/dz > 0 and dF/dz + 2 z d2F/dz2 > 0 (no ghost, elliptic); F must depend on q. Use ONLY z, q, the numbers "
               "1/2 1 2 3 4 1/3 pi, + - * / **, sqrt(), log(), exp(). No fitted decimals. Massive dense centres need about "
