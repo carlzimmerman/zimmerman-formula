@@ -1,0 +1,69 @@
+CHECK KA1_deepMOND_test_fluid: PASS {"max_rel": 1.3817676027150227e-05, "note": "enclosed mass compared (DEPARTURES D1)"}
+CHECK KA2_isothermal_SIS_asymptote: PASS {"mean_ratio": 0.9942409052887433}
+CHECK CCC1loader_K0_SLX1_internal: PASS {}
+CHECK CCC1loader_K0_SLACS|canonical|Chabrier: PASS {}
+CHECK CCC1loader_K0_SLACS|canonical|Salpeter: PASS {}
+CHECK CCC1loader_K0_SLACS|alt|Chabrier: PASS {}
+CHECK CCC1loader_K0_SLACS|alt|Salpeter: PASS {}
+CHECK CCC1loader_K-Phi_hernquist: PASS {}
+CHECK CCC1loader_K-cyl_hernquist: PASS {}
+CHECK CCC1loader_K0_SPARC_medianR|canonical: PASS {}
+CHECK CCC1loader_K0_SPARC_medianR|alt: PASS {}
+CHECK CCC1loader_K0_xcop_rows_K2: PASS {}
+loaders: SLACS 70, SPARC 175, X-COP 7 clusters / 35 rows
+X-COP r_ta (Mpc): A1795 8.88, A2029 11.22, A2142 12.11, A2319 10.46, A644 9.44, A85 9.35, ZW1215 9.39
+CHECK K0_xcop_law|canonical: PASS {"mean": 0.4674638109780612, "rms": 0.4762714051641162, "n": 35, "passes": false}
+CHECK K0_xcop_law|alt: PASS {"mean": 0.43448720262171686, "rms": 0.44412212264220413, "n": 35, "passes": false}
+QW7_POLYTROPE_FLUID: eps fixed 0.002976; supply ratio eps/Ob = 0.0627
+CHECK KP1_n30_vs_exp: FAIL {"max_rel": 0.7094200841464453, "note": "frozen KP1 (n 30); its 5 % line was mis-set, DEPARTURES D1"}
+CHECK KP1_n1000_vs_exp: PASS {"max_rel": 0.043440071813085734, "note": "D1 replacement: convergence to the exp limit"}
+CHECK KP2_n1_deepMOND: PASS {"max_rel": 1.6495746356426366e-05}
+[canonical] n 1    c    10.00 km/s  X-COP mean +0.4667 rms 0.4756 FAIL  {'eq': 7}
+[canonical] n 1.5  c    35.72 km/s  X-COP mean +0.4568 rms 0.4671 FAIL  {'eq': 7}
+[canonical] n 2    c   120.90 km/s  X-COP mean +0.4450 rms 0.4559 FAIL  {'eq': 4, 'noeq': 3}
+[canonical] n 3    c   160.62 km/s  X-COP mean +0.4326 rms 0.4405 FAIL  {'noeq': 7}
+[canonical] n 5    c   248.60 km/s  X-COP mean +0.3832 rms 0.3899 FAIL  {'noeq': 7}
+[canonical] n 10   c   351.49 km/s  X-COP mean +0.3030 rms 0.3101 FAIL  {'noeq': 7}
+[canonical] n 30   c   452.78 km/s  X-COP mean +0.2243 rms 0.2360 FAIL  {'noeq': 7}
+[canonical] BEST n 30, c 452.78 km/s
+[canonical] FREE (info) n 2: c 269.9 eps 1.000e+00 -> {'mean': 0.38773373401965205, 'rms': 0.39632765050611596, 'n': 35, 'passes': False}
+[canonical] FREE (info) n 5: c 422.9 eps 1.000e+00 -> {'mean': 0.25946988795810966, 'rms': 0.2672004043753117, 'n': 35, 'passes': False}
+[alt] n 1    c    10.00 km/s  X-COP mean +0.4338 rms 0.4435 FAIL  {'eq': 7}
+[alt] n 1.5  c    35.72 km/s  X-COP mean +0.4246 rms 0.4358 FAIL  {'eq': 7}
+[alt] n 2    c   123.42 km/s  X-COP mean +0.4114 rms 0.4235 FAIL  {'eq': 4, 'noeq': 3}
+[alt] n 3    c   165.68 km/s  X-COP mean +0.4000 rms 0.4088 FAIL  {'noeq': 7}
+[alt] n 5    c   243.29 km/s  X-COP mean +0.3510 rms 0.3580 FAIL  {'noeq': 7}
+[alt] n 10   c   364.87 km/s  X-COP mean +0.2701 rms 0.2781 FAIL  {'noeq': 7}
+[alt] n 30   c   470.79 km/s  X-COP mean +0.1908 rms 0.2046 FAIL  {'noeq': 7}
+[alt] BEST n 30, c 470.79 km/s
+[alt] FREE (info) n 2: c 269.9 eps 1.000e+00 -> {'mean': 0.35611274719327723, 'rms': 0.36513211783436256, 'n': 35, 'passes': False}
+[alt] FREE (info) n 5: c 422.9 eps 1.000e+00 -> {'mean': 0.2302122025485045, 'rms': 0.23922642696894836, 'n': 35, 'passes': False}
+CHECK K0_G10a_law|canonical: PASS {}
+CHECK K0_KiDS_law|canonical: PASS {}
+CHECK K0_G10a_law|alt: PASS {}
+CHECK K0_KiDS_law|alt: PASS {}
+[canonical] GRADE n 30 c 452.78 eps 0.002976
+  [canonical primary] H3|Chabrier: median z -4.32 [-5.14, -3.85] M/M_E 0.537 -> UNDER-PREDICTS (max dB 2.597e-06; {'eq': 70})
+  [canonical primary] H3|Salpeter: median z -0.95 [-1.12, -0.58] M/M_E 0.857 -> FORM B MATCHES SLACS M(<R_E) (max dB 2.445e-06; {'eq': 70})
+  [canonical primary] H4 G10a rms 0.054087 (law 0.054087) PASS; max g_fluid/g_law 5.669e+280; H5 KiDS chi2 268.539 (d -0.037) PASS; H6 f 1.000e-02 PASS; H7 w 2.28e-06 PASS; H8 dSigma 1.633e-06 Msun/pc^2 PASS
+  [canonical] H7 BBN w at z 4e8 = 1.653e-05 PASS
+  [canonical] H9 supply X-COP M_f(<r_ta) / ((eps/Ob) M_b,tot): [50.19, 83.93, 72.07, 96.49, 116.88, 113.26, 95.54] median 95.54
+  [canonical] neighbour n 10: H1 False H3 UNDER-PREDICTS
+  [canonical] T1 {'mean': 0.4674637992178961, 'rms': 0.47627139431324855, 'n': 35, 'passes': False}
+  [canonical T2] H3|Chabrier: median z -4.11 [-4.78, -3.68] M/M_E 0.544 -> UNDER-PREDICTS (max dB 3.781e-01; {'eq': 63, 'noeq': 7})
+  [canonical T2] H3|Salpeter: median z -0.11 [-0.39, +0.18] M/M_E 0.979 -> FORM B MATCHES SLACS M(<R_E) (max dB 3.994e-01; {'noeq': 40, 'eq': 30})
+  [canonical T2] H4 G10a rms 0.054110 (law 0.054087) PASS; max g_fluid/g_law 1.097e+281; H5 KiDS chi2 268.468 (d -0.108) PASS; H6 f 1.000e-02 PASS; H7 w 2.53e-07 PASS; H8 dSigma 1.869e-04 Msun/pc^2 PASS
+  [canonical] T2 -> NO POWER
+[alt] GRADE n 30 c 470.79 eps 0.002976
+  [alt primary] H3|Chabrier: median z -3.96 [-4.74, -3.50] M/M_E 0.559 -> UNDER-PREDICTS (max dB 2.487e-06; {'eq': 70})
+  [alt primary] H3|Salpeter: median z -0.73 [-0.95, -0.42] M/M_E 0.884 -> FORM B MATCHES SLACS M(<R_E) (max dB 2.366e-06; {'eq': 70})
+  [alt primary] H4 G10a rms 0.053718 (law 0.053718) PASS; max g_fluid/g_law 5.675e+280; H5 KiDS chi2 207.755 (d -0.030) PASS; H6 f 1.000e-02 PASS; H7 w 2.47e-06 PASS; H8 dSigma 1.639e-06 Msun/pc^2 PASS
+  [alt] H7 BBN w at z 4e8 = 1.787e-05 PASS
+  [alt] H9 supply X-COP M_f(<r_ta) / ((eps/Ob) M_b,tot): [54.59, 90.73, 77.91, 104.32, 127.72, 123.57, 104.51] median 104.32
+  [alt] neighbour n 10: H1 False H3 UNDER-PREDICTS
+  [alt] T1 {'mean': 0.43448719071986164, 'rms': 0.4441221117351138, 'n': 35, 'passes': False}
+  [alt T2] H3|Chabrier: median z -3.82 [-4.43, -3.40] M/M_E 0.568 -> UNDER-PREDICTS (max dB 3.454e-01; {'eq': 63, 'noeq': 7})
+  [alt T2] H3|Salpeter: median z +0.00 [-0.30, +0.32] M/M_E 1.000 -> FORM B MATCHES SLACS M(<R_E) (max dB 4.182e-01; {'noeq': 39, 'eq': 31})
+  [alt T2] H4 G10a rms 0.053716 (law 0.053718) PASS; max g_fluid/g_law 1.107e+281; H5 KiDS chi2 207.696 (d -0.090) PASS; H6 f 1.000e-02 PASS; H7 w 2.74e-07 PASS; H8 dSigma 1.921e-04 Msun/pc^2 PASS
+  [alt] T2 -> NO POWER
+done [55 s]. Information only; adopts nothing.
