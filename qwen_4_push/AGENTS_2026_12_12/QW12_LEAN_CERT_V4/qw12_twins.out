@@ -1,0 +1,35 @@
+# QW12_LEAN_CERT_V4 Lean build. qwen_4_push wave 2026-12-12. Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+# TWINS must fail ON CONTENT (criteria section 4): T1 certifiedV4 without hLam must fail to compile
+# (frozen expectation: C11 needs it); T2 a FAIL statistic set inside its line must change the
+# derived tally so gateCard_* fails; T3 the checker on a changed source JSON must exit non-zero.
+# CONTROLS must pass: C1 certifiedV3 8 premises / 26 conjuncts; C2 FRZ1.lean tally theorems build.
+T T1_no_hLam            exit 1 errors 1 own-file errors 1  FAILS TO COMPILE, BUT ONLY ON THE MISSING NAME hLam (not on content)
+    qwen_4_push/AGENTS_2026_12_12/QW12_LEAN_CERT_V4/twins/T1_no_hLam.lean:214:50: error(lean.unknownIdentifier): Unknown identifier `hLam`
+    evidence: TheoryOfGravity.certifiedV4_premise_free (0 premises, same 26 conjuncts, C11 from its own antecedent 0 < Lam) COMPILES in QW12_CertV4.lean with standard axioms: hLam is idle
+T T2_g2_inside_band     exit 1 errors 7  REJECTED ON CONTENT (gateCard_canonical fails; derived tally moves)
+    mutation: g2_gm1_can := 0.17 (gamma_v = 1.17, inside 1.1614-1.1814); printed: ("TALLY canonical", 11, 3, 2, 1); ("TALLY alt", 10, 4, 2, 1)
+    error at line 285: theorem g2_fails : g2Can = fails ∧ g2Alt = fails := by decide +kernel
+    error at line 307: theorem gateCard_canonical : tally rowsCan = (10, 4, 2, 1) := by decide +kernel
+    error at line 313: theorem fails_are : idx fails rowsCan = [2, 10, 11, 13] ∧ idx fails rowsAlt = [2, 10, 11, 13] := by decide +ke
+    error at line 319: idx passes rowsAlt = [1, 3, 4, 5, 6, 7, 8, 9, 12, 14] := by decide +kernel
+    error at line 322: ((idx passes rowsCan).filter (fun i => decide (i ∉ decidedBy))).length = 9 := by decide +kernel
+    error at line 323: theorem footings_agree_on_row_words : rowsCan = rowsAlt := by decide +kernel
+    error at line 327: tally (fails :: rowsCan.tail) = (10, 5, 2, 0) := by decide +kernel
+T T3_checker_on_changed_json exit 1  REJECTED ON CONTENT (checker exits non-zero)
+    mutation: rtg13_carry.json cells[canonical|0.0615|h0686].shift_gen 2.1833532696926805 -> 1.9 (twins/T3_rtg13_carry_Zeasy_inside.json)
+    g13a_Zeasy_can       | closure_2026_12_03/RTG13_red_team_cluster_shear/rtg13_carry.json @ eb21f772ba | 7f33dccf8a53f4ea | HASH DIFFERS | 1.9 | 2.1833532696926805 | float rel 1.491e-01 (<= 1e-12)  <-- MISMATCH
+    g13a_Zeasy_alt       | closure_2026_12_03/RTG13_red_team_cluster_shear/rtg13_carry.json @ eb21f772ba | 7f33dccf8a53f4ea | HASH DIFFERS | 2.1462375091408377 | 2.1462375091408377 | float rel 1.742e-17 (<= 1e-12)  <-- MISMATCH
+    g13a_Zhead_can       | closure_2026_12_03/RTG13_red_team_cluster_shear/rtg13_carry.json @ eb21f772ba | 7f33dccf8a53f4ea | HASH DIFFERS | 2.690925814968865 | 2.690925814968865 | float rel 5.622e-17 (<= 1e-12)  <-- MISMATCH
+    g13a_Zhead_alt       | closure_2026_12_03/RTG13_red_team_cluster_shear/rtg13_carry.json @ eb21f772ba | 7f33dccf8a53f4ea | HASH DIFFERS | 2.653140102947982 | 2.653140102947982 | float rel 7.271e-17 (<= 1e-12)  <-- MISMATCH
+    # result: CHECK FAILED (4 mismatches)
+# twins rejected on content: 2/3
+C C1_v3_reproduced      exit 0 errors 0 premises (8, 5) conjuncts 26 axiom-lines 1 (standard 1)  PASSES (QW8 reproduced: 8 / 26)
+C C2_frz1_tally         exit 0 errors 0  PASSES (FRZ1.lean built from source; its tally theorems check)
+    tally_canonical : tally rowsCan = (10, 5, 2)
+    tally_alt : tally rowsAlt = (10, 5, 2)
+    fails_are : idx (-1) rowsCan = [0, 2, 10, 11, 13]
+    'tally_canonical' does not depend on any axioms
+    'tally_alt' does not depend on any axioms
+    'fails_are' does not depend on any axioms
+# controls passing: 2/2
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
