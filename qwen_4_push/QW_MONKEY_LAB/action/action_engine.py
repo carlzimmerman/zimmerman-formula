@@ -101,7 +101,28 @@ def derive(t):
     except Exception as ex:                                       # any sympy/mpmath failure on a genome is a dead genome
         return None, dict(wall='derive: ' + type(ex).__name__, F='?', n_ops=99)
 
+def has_var(t):
+    if t[0] in ('z', 'q'): return True
+    if t[0] == 'sym': return True
+    if t[0] == 'c': return False
+    return any(has_var(c) for c in t[1:])
+
+def composite_const(t):
+    """D3: a constant must be ONE alphabet atom. A variable-free subtree with an operation (2*2*55, 4*pi/3 ...) is a fit."""
+    if t[0] in ('z', 'q', 'c'): return False
+    if t[0] == 'sym':
+        F = sp.sympify(t[1], locals={'z': Z, 'q': Q})
+        return any(abs(float(a)) > 4 * math.pi + 1e-9 or (a.is_Rational and a.q > 4) for a in F.atoms(sp.Number))
+    if t[0] != 'pow' and not has_var(t): return True
+    return any(composite_const(c) for c in t[1:] if isinstance(c, tuple) and not (t[0] == 'pow' and c is t[2]))
+
+def n_consts(t):
+    if t[0] == 'c': return 1
+    if t[0] in ('z', 'q', 'sym'): return 0
+    return sum(n_consts(c) for c in t[1:])
+
 def _derive(t):
+    if composite_const(t): return None, dict(wall='W5 composite constant', F='?', n_ops=99)
     """Returns (key, info). info has 'wall' (str or None), 'mu' callable, F/mu strings, n_ops."""
     try:
         F = to_sym(t)
@@ -109,7 +130,8 @@ def _derive(t):
         return None, dict(wall='parse: ' + str(ex)[:60])
     key = sp.srepr(F)
     if key in CACHE: return key, CACHE[key]
-    info = dict(F=str(F), n_ops=int(sp.count_ops(F)) + 1, wall=None)
+    if t[0] != 'sym' and composite_const(('sym', str(F))): return None, dict(wall='W5 composite constant', F=str(F), n_ops=99)
+    info = dict(F=str(F), n_ops=int(sp.count_ops(F)) + 1 + 2 * n_consts(t), wall=None)   # D3: +0.02 per constant atom
     try:
         if not F.has(Z): info['wall'] = 'no z: no field'
         else:

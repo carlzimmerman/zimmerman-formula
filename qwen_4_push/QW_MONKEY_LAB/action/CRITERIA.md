@@ -50,3 +50,8 @@ Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; 
 
 - D1: the q health grid is now 161 points (it was 11). A genome with m(q) = 1/3 - 1/(q - 6) has a pole at q = 6, which every system crosses at r = r_ta/6^(1/3). It passed W1-W3 between the grid points and became G2's incumbent. On resume, incumbents are re-checked and dropped if they now hit a wall.
 - D2: the Qwen timeout is now 900 s (it was 180). All 10 of a1's first calls timed out while v2 was sharing Ollama.
+- D3 (a1 at generation about 570): W5 composite-constant wall.
+  - Every constant must be ONE alphabet atom. A variable-free subtree with an operation is walled; G13a's incumbent had stacked atoms into 220 e^-q.
+  - In the derived F, any number above 4 pi, or any rational with a denominator above 4, is walled.
+  - Each constant atom adds +0.02 to the score.
+  - On resume, incumbents that hit W5 are dropped. The G11a near-miss F_B(z(1+e^-q))/(1+e^-q) passes W5.
