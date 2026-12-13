@@ -77,3 +77,23 @@ a both-footings click appears. Formulas built on min(lz1, c) or log(log(lz1)) ar
 z = 0 against everything else), never physics.
 
 Adopts nothing; changes no gate word.
+
+## 5. Two uses of QW5_QCD_DE_JOIN (added 2026-12-13)
+
+QW5_QCD_DE_JOIN (criteria 5f9dc38863) found the QCD-vacuum dark energy of arXiv:2606.20036 needs
+c_H = 0.021167 (canonical) / 0.025580 (alt) to give a0(0), against the paper's stated top 0.02. Its z = 3
+FAIL is theory against theory (the record's CPL-based a0(z)), not data; the paper's 68 % box holds a passing
+background. So no data no-go. Two rows for the closure ledger:
+
+1. **Conditional footing theorem (Lean, small).** State and prove: if rho_DE is the paper's
+   3 Hbar H beta/(8 pi G) with c_H <= 0.02 and kappa = 1/2, then a0(0) <= (value) < 1.1312e-10 (the alt footing
+   is excluded) and the canonical footing is missed by a factor sqrt(0.021167/0.02) only. Every constant from the
+   lane's capture; the hypothesis class with a non-zero witness; twins (c_H bound 0.03, kappa 0.6) that must fail
+   the exclusion. The row's word is CONDITIONAL; it is the record's first footing separator (SPARC does not
+   separate them, QW7_RAR_EVIDENCE). Do not cite it as a measurement of the footing.
+2. **a0(z) WAITS row with two templates.** Record both a0(z)/a0(0) curves, the paper's central fit and the
+   record's CPL-based curve, at z = 0, 1, 2, 3, 4 on both footings, and the redshift where they first differ by
+   more than 10 %. The row's word is WAITS (non-linear rotation curves at z >= 3 would pick between them). No new
+   data search (the high-z search is done).
+
+Adopts nothing; changes no gate word.
