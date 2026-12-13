@@ -40,3 +40,42 @@ family-mean floor. More generations will not fix that; more INFORMATION will.
 Sealed third per family (new seed, frozen in v2 CRITERIA), within-family shuffle null, beat the family-mean model,
 every family within 2 sigma, BOTH footings separately. New: no passing gate may regress. A both-footings click is a
 CANDIDATE for a frozen lane: fresh-data test, then an action that produces it, then Lean. Never a result by itself.
+
+## Stages 2 and 3: action monkeys and proof monkeys (added 2026-12-13)
+
+The formula monkeys find the SHAPE of what is missing; a theory needs an action, its equations, health and
+proofs. Two more populations, each with a judge a script runs, so the brute force stays legitimate.
+
+### Stage 2: action monkeys (`QW_MONKEY_LAB/action/`)
+
+- **Genome:** a scalar-tensor or two-field Lagrangian built from a whitelist of pieces: R, Lambda, X = -(1/2)
+  (grad phi)^2, K(X, phi), G3(X, phi) box phi, couplings to rho_b, the form B gradient term, and the record's
+  carrier pieces. Mutation swaps, adds or removes a piece or changes a power or a constant.
+- **Automatic judges, in this order (cheap first; the first failure kills):**
+  1. derive the field equations symbolically (sympy; Euler-Lagrange of each field);
+  2. health: no ghost (kinetic matrix positive), c_s^2 in (0, 1], c_T = c (G4), on the FRW background and on a
+     static well; use the KYY dictionary already in the record (QW6_G3_PHANTOM_BRAID addendum) for the
+     cubic-Galileon sector;
+  3. the null tests by formula: PPN gamma, beta, slip, preferred frame inside the frozen G1/G3/G5/G9 lines;
+  4. the static limit: reduce to a modified Poisson equation and compute the implied R(system) on the v1/v2 data
+     rows; grade it exactly as the formula monkeys grade (sealed third, both footings, no regression);
+  5. background: BBN Delta N_eff and the CMB-era content line (G14) from its FRW equations.
+- **Walls:** kill automatically inside every proved no-go class (F[C,Q] stiff carrier, velocity-keyed stiffness,
+  free collapse, phantom K(X) and polynomial-K + G3 = cX^r, constant mu).
+- **Link to the formula monkeys:** a bonus for an action whose static R matches the best formula-monkey shape on
+  the sealed third (the deep-and-compact lead, or whatever v2 finds).
+
+### Stage 3: proof monkeys (`QW_MONKEY_LAB/proof/`)
+
+- **Targets:** the master certificate's assumed premises (hC1Slice, hSymmetriser, hStationary, the carrier
+  Volterra existence), S2b's TightOn / ExhaustionLimitInClass / DeepMONDDecay, and, for any surviving action
+  from Stage 2, its static reduction theorem.
+- **Loop:** Qwen 4 proposes a Lean proof (or a lemma split); the pinned toolchain compiles it from source; the
+  judge is the compiler plus the axiom sweep. Accept only: exit 0, 0 sorry, axioms exactly [propext,
+  Classical.choice, Quot.sound], the statement byte-identical to the frozen target (no weakening), a non-zero
+  witness for every hypothesis class, and a twin that must fail. Failed attempts feed their error back into the
+  next prompt; proved lemmas join a growing library the next attempts may cite.
+- **Never** edit the target statement, add an axiom, or count a `ContDiff ℝ ⊤` (analytic) class as smooth.
+
+A Stage 2 survivor that passes Stage 3 is a CANDIDATE for a frozen lane, not a result. Adopts nothing; changes no
+gate word.
