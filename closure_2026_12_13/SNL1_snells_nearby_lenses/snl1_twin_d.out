@@ -1,0 +1,30 @@
+SNL1 TWIN d run. SLACS data real_research/data/slacs_auger2009_lenses.tsv sha256 MATCHES
+Carl's decision (2026-12-13). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+SLACS sample N = 70 (criteria expect 70); r_A = median 10^(logMs-logMc) = 1.7783
+
+=== CHECKS ===
+K0a primary:SNL-0          Sigma_cr pi R_E^2 = 14.241e10 vs M_ap 14.3e10 ratio 0.9959 (R_E 1.921 kpc, published 1.92) PASS
+K0a primary:SNL-1          Sigma_cr pi R_E^2 = 9.625e10 vs M_ap 9.49e10 ratio 1.0142 (R_E 1.499 kpc, published nan) reported, not checked
+K0a primary:SNL-2          Sigma_cr pi R_E^2 = 14.117e10 vs M_ap 12.59e10 ratio 1.1212 (R_E 2.322 kpc, published nan) reported, not checked
+K0a primary:J0403          Sigma_cr pi R_E^2 = 10.692e10 vs M_ap 10.64e10 ratio 1.0049 (R_E 1.854 kpc, published 1.8) PASS
+K0a V1_S15:SNL-1           Sigma_cr pi R_E^2 = 9.233e10 vs M_ap 8.9e10 ratio 1.0374 (R_E 1.468 kpc, published 1.47) PASS
+K0a V1_S15:SNL-2           Sigma_cr pi R_E^2 = 13.033e10 vs M_ap 11.5e10 ratio 1.1333 (R_E 2.231 kpc, published 2.23) FAIL
+K0b primary:SNL-0          alpha_rep 1.0483 vs alpha_auth 1.04 +- 0.11 PASS
+K0b primary:SNL-1          alpha_rep 1.1688 vs alpha_auth 1.17 +- 0.09 PASS
+K0b primary:SNL-2          alpha_rep 0.9612 vs alpha_auth 0.96 +- 0.1 PASS
+K0b primary:J0403          alpha_rep 1.1490 vs alpha_auth 1.15 +- 0.1 PASS
+K0b V1_S15:SNL-1           alpha_rep 1.1881 vs alpha_auth 1.2 +- 0.13 PASS
+K0b V1_S15:SNL-2           alpha_rep 0.9348 vs alpha_auth 0.94 +- 0.17 PASS
+K0c Newton (nu = 1): max |alpha_B - alpha_0| = 2.22e-16 PASS
+K0d SLX1 reproduction (median F x B at alpha = 1, V): canonical_Chabrier 0.5367 vs 0.537; canonical_Salpeter 0.8571 vs 0.857; alt_Chabrier 0.5588 vs 0.559; alt_Salpeter 0.8836 vs 0.884 PASS
+K0e projection: projected/exact at R/R_e 0.3,0.6,1,2 = 1.0050, 1.0013, 0.9998, 0.9988 PASS
+checks {'K0a': False, 'K0b': True, 'K0c': True, 'K0d': True, 'K0e': True}
+rows used (pass K0a-K0b): primary:SNL-0, primary:SNL-1, primary:SNL-2, primary:J0403, V1_S15:SNL-1 | EXCLUDED: V1_S15:SNL-2
+
+=== TWIN d (SNELLS side changed; SLACS held at the primary value) ===
+[canonical] alpha_S -> mean + 5 sigma_tot: alpha_S 1.8363 +- 0.0436 (SLACS N=70) | SNELLS mean alpha_B 1.2328 +- 0.0517 (unweighted 1.2273, n=4) | D +0.6036 | sigma_tot 0.1207 | D/sigma +5.00 | SCALES DIFFER (SLACS needs the heavier scale)
+[canonical] alpha_S -> mean:              alpha_S 1.2328 +- 0.0436 (SLACS N=70) | SNELLS mean alpha_B 1.2328 +- 0.0517 (unweighted 1.2273, n=4) | D +0.0000 | sigma_tot 0.1207 | D/sigma +0.00 | ONE SCALE FITS BOTH SAMPLES
+[canonical] -> BITES
+[alt] alpha_S -> mean + 5 sigma_tot: alpha_S 1.8128 +- 0.0405 (SLACS N=70) | SNELLS mean alpha_B 1.2160 +- 0.0511 (unweighted 1.2111, n=4) | D +0.5969 | sigma_tot 0.1194 | D/sigma +5.00 | SCALES DIFFER (SLACS needs the heavier scale)
+[alt] alpha_S -> mean:              alpha_S 1.2160 +- 0.0405 (SLACS N=70) | SNELLS mean alpha_B 1.2160 +- 0.0511 (unweighted 1.2111, n=4) | D +0.0000 | sigma_tot 0.1194 | D/sigma +0.00 | ONE SCALE FITS BOTH SAMPLES
+[alt] -> BITES

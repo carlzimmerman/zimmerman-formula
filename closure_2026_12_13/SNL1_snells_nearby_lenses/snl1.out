@@ -1,0 +1,84 @@
+SNL1 primary run. SLACS data real_research/data/slacs_auger2009_lenses.tsv sha256 MATCHES
+Carl's decision (2026-12-13). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+SLACS sample N = 70 (criteria expect 70); r_A = median 10^(logMs-logMc) = 1.7783
+
+=== CHECKS ===
+K0a primary:SNL-0          Sigma_cr pi R_E^2 = 14.241e10 vs M_ap 14.3e10 ratio 0.9959 (R_E 1.921 kpc, published 1.92) PASS
+K0a primary:SNL-1          Sigma_cr pi R_E^2 = 9.625e10 vs M_ap 9.49e10 ratio 1.0142 (R_E 1.499 kpc, published nan) reported, not checked
+K0a primary:SNL-2          Sigma_cr pi R_E^2 = 14.117e10 vs M_ap 12.59e10 ratio 1.1212 (R_E 2.322 kpc, published nan) reported, not checked
+K0a primary:J0403          Sigma_cr pi R_E^2 = 10.692e10 vs M_ap 10.64e10 ratio 1.0049 (R_E 1.854 kpc, published 1.8) PASS
+K0a V1_S15:SNL-1           Sigma_cr pi R_E^2 = 9.233e10 vs M_ap 8.9e10 ratio 1.0374 (R_E 1.468 kpc, published 1.47) PASS
+K0a V1_S15:SNL-2           Sigma_cr pi R_E^2 = 13.033e10 vs M_ap 11.5e10 ratio 1.1333 (R_E 2.231 kpc, published 2.23) FAIL
+K0b primary:SNL-0          alpha_rep 1.0483 vs alpha_auth 1.04 +- 0.11 PASS
+K0b primary:SNL-1          alpha_rep 1.1688 vs alpha_auth 1.17 +- 0.09 PASS
+K0b primary:SNL-2          alpha_rep 0.9612 vs alpha_auth 0.96 +- 0.1 PASS
+K0b primary:J0403          alpha_rep 1.1490 vs alpha_auth 1.15 +- 0.1 PASS
+K0b V1_S15:SNL-1           alpha_rep 1.1881 vs alpha_auth 1.2 +- 0.13 PASS
+K0b V1_S15:SNL-2           alpha_rep 0.9348 vs alpha_auth 0.94 +- 0.17 PASS
+K0c Newton (nu = 1): max |alpha_B - alpha_0| = 2.22e-16 PASS
+K0d SLX1 reproduction (median F x B at alpha = 1, V): canonical_Chabrier 0.5367 vs 0.537; canonical_Salpeter 0.8571 vs 0.857; alt_Chabrier 0.5588 vs 0.559; alt_Salpeter 0.8836 vs 0.884 PASS
+K0e projection: projected/exact at R/R_e 0.3,0.6,1,2 = 1.0050, 1.0013, 0.9998, 0.9988 PASS
+checks {'K0a': False, 'K0b': True, 'K0c': True, 'K0d': True, 'K0e': True}
+rows used (pass K0a-K0b): primary:SNL-0, primary:SNL-1, primary:SNL-2, primary:J0403, V1_S15:SNL-1 | EXCLUDED: V1_S15:SNL-2
+
+=== TWINS (bite tests; a twin that does not bite voids the primary word of that footing) ===
+canonical: twin_a mean ratio 0.143 (<= 0.5) BITES | twin_b min alpha_B ratio 2.000 (>= 1.8), alpha_rep ratio 2.0000-2.0000 BITES | twin_c mean ratio 0.470 (<= 0.6) BITES | twin_d +5 sigma -> SCALES DIFFER (SLACS needs the heavier scale); equal -> ONE SCALE FITS BOTH SAMPLES BITES
+alt: twin_a mean ratio 0.122 (<= 0.5) BITES | twin_b min alpha_B ratio 2.000 (>= 1.8), alpha_rep ratio 2.0000-2.0000 BITES | twin_c mean ratio 0.465 (<= 0.6) BITES | twin_d +5 sigma -> SCALES DIFFER (SLACS needs the heavier scale); equal -> ONE SCALE FITS BOTH SAMPLES BITES
+
+=== PRIMARY (per footing) ===
+[canonical] a0 = 9.3603e-11  alpha_S 2.1151 +- 0.0436 (SLACS N=70) | SNELLS mean alpha_B 1.2328 +- 0.0517 (unweighted 1.2273, n=4) | D +0.8824 | sigma_tot 0.1207 | D/sigma +7.31 | SCALES DIFFER (SLACS needs the heavier scale)
+  row                          alpha_0       alpha_B        auth    rep  added  gN/a0      B   z_Kr  z_Sal  per-lens word | fixed Kroupa | fixed Salpeter
+  primary:SNL-0           1.247+-0.123  1.165+-0.117  1.04+-0.11  1.048   6.6%   33.3  1.071  -1.36  +3.16  BELOW THE SLACS SCALE | UNDER-PREDICTS | OVER-PREDICTS
+  primary:SNL-1           1.369+-0.116  1.293+-0.110  1.17+-0.09  1.169   5.6%   37.7  1.059  -2.55  +2.24  BELOW THE SLACS SCALE | UNDER-PREDICTS | OVER-PREDICTS
+  primary:SNL-2           1.259+-0.110  1.149+-0.101  0.96+-0.10  0.961   8.8%   23.8  1.096  -1.38  +3.71  BELOW THE SLACS SCALE | UNDER-PREDICTS | OVER-PREDICTS
+  primary:J0403           1.417+-0.098  1.303+-0.092  1.15+-0.10  1.149   8.0%   23.1  1.087  -3.15  +2.57  BELOW THE SLACS SCALE | UNDER-PREDICTS | OVER-PREDICTS
+  SLACS alpha_S,i 16-84: 1.621-2.510
+[alt] a0 = 1.1312e-10  alpha_S 2.0427 +- 0.0405 (SLACS N=70) | SNELLS mean alpha_B 1.2160 +- 0.0511 (unweighted 1.2111, n=4) | D +0.8267 | sigma_tot 0.1194 | D/sigma +6.93 | SCALES DIFFER (SLACS needs the heavier scale)
+  row                          alpha_0       alpha_B        auth    rep  added  gN/a0      B   z_Kr  z_Sal  per-lens word | fixed Kroupa | fixed Salpeter
+  primary:SNL-0           1.247+-0.123  1.151+-0.115  1.04+-0.11  1.048   7.7%   27.5  1.084  -1.24  +3.28  BELOW THE SLACS SCALE | UNDER-PREDICTS | OVER-PREDICTS
+  primary:SNL-1           1.369+-0.116  1.280+-0.109  1.17+-0.09  1.169   6.5%   31.2  1.070  -2.44  +2.35  BELOW THE SLACS SCALE | UNDER-PREDICTS | OVER-PREDICTS
+  primary:SNL-2           1.259+-0.110  1.131+-0.099  0.96+-0.10  0.961  10.2%   19.7  1.114  -1.22  +3.90  BELOW THE SLACS SCALE | UNDER-PREDICTS | OVER-PREDICTS
+  primary:J0403           1.417+-0.098  1.283+-0.091  1.15+-0.10  1.149   9.4%   19.1  1.104  -2.96  +2.77  BELOW THE SLACS SCALE | UNDER-PREDICTS | OVER-PREDICTS
+  SLACS alpha_S,i 16-84: 1.583-2.442
+
+=== VARIANTS (each its own word; primary stands) ===
+V1_S15_masses      [canonical] alpha_S 2.1151 +- 0.0436 (SLACS N=70) | SNELLS mean alpha_B 1.2681 +- 0.0629 (unweighted 1.2645, n=3) | D +0.8470 | sigma_tot 0.1259 | D/sigma +6.73 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.165 BELOW THE SLACS SCALE; SNL-1 1.326 BELOW THE SLACS SCALE; SNL-2 1.137 BELOW THE SLACS SCALE; J0403 1.303 BELOW THE SLACS SCALE
+V1_S15_masses      [alt      ] alpha_S 2.0427 +- 0.0405 (SLACS N=70) | SNELLS mean alpha_B 1.2516 +- 0.0623 (unweighted 1.2487, n=3) | D +0.7911 | sigma_tot 0.1246 | D/sigma +6.35 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.151 BELOW THE SLACS SCALE; SNL-1 1.312 BELOW THE SLACS SCALE; SNL-2 1.116 BELOW THE SLACS SCALE; J0403 1.283 BELOW THE SLACS SCALE
+V2_drop_J0403      [canonical] alpha_S 2.1151 +- 0.0436 (SLACS N=70) | SNELLS mean alpha_B 1.2003 +- 0.0625 (unweighted 1.2022, n=3) | D +0.9148 | sigma_tot 0.1257 | D/sigma +7.28 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.165 BELOW THE SLACS SCALE; SNL-1 1.293 BELOW THE SLACS SCALE; SNL-2 1.149 BELOW THE SLACS SCALE
+V2_drop_J0403      [alt      ] alpha_S 2.0427 +- 0.0405 (SLACS N=70) | SNELLS mean alpha_B 1.1847 +- 0.0618 (unweighted 1.1870, n=3) | D +0.8580 | sigma_tot 0.1243 | D/sigma +6.90 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.151 BELOW THE SLACS SCALE; SNL-1 1.280 BELOW THE SLACS SCALE; SNL-2 1.131 BELOW THE SLACS SCALE
+V3_sersic_n3       [canonical] alpha_S 2.1151 +- 0.0436 (SLACS N=70) | SNELLS mean alpha_B 1.2310 +- 0.0516 (unweighted 1.2256, n=4) | D +0.8842 | sigma_tot 0.1207 | D/sigma +7.33 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.163 BELOW THE SLACS SCALE; SNL-1 1.292 BELOW THE SLACS SCALE; SNL-2 1.148 BELOW THE SLACS SCALE; J0403 1.300 BELOW THE SLACS SCALE
+V3_sersic_n3       [alt      ] alpha_S 2.0427 +- 0.0405 (SLACS N=70) | SNELLS mean alpha_B 1.2138 +- 0.0510 (unweighted 1.2091, n=4) | D +0.8289 | sigma_tot 0.1193 | D/sigma +6.95 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.148 BELOW THE SLACS SCALE; SNL-1 1.279 BELOW THE SLACS SCALE; SNL-2 1.129 BELOW THE SLACS SCALE; J0403 1.280 BELOW THE SLACS SCALE
+V3_sersic_n6       [canonical] alpha_S 2.1151 +- 0.0436 (SLACS N=70) | SNELLS mean alpha_B 1.2350 +- 0.0517 (unweighted 1.2295, n=4) | D +0.8801 | sigma_tot 0.1207 | D/sigma +7.29 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.167 BELOW THE SLACS SCALE; SNL-1 1.294 BELOW THE SLACS SCALE; SNL-2 1.150 BELOW THE SLACS SCALE; J0403 1.306 BELOW THE SLACS SCALE
+V3_sersic_n6       [alt      ] alpha_S 2.0427 +- 0.0405 (SLACS N=70) | SNELLS mean alpha_B 1.2187 +- 0.0512 (unweighted 1.2137, n=4) | D +0.8240 | sigma_tot 0.1194 | D/sigma +6.90 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.154 BELOW THE SLACS SCALE; SNL-1 1.281 BELOW THE SLACS SCALE; SNL-2 1.132 BELOW THE SLACS SCALE; J0403 1.288 BELOW THE SLACS SCALE
+V4_Re_x0.7         [canonical] alpha_S 2.1151 +- 0.0436 (SLACS N=70) | SNELLS mean alpha_B 1.2355 +- 0.0518 (unweighted 1.2299, n=4) | D +0.8796 | sigma_tot 0.1208 | D/sigma +7.28 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.167 BELOW THE SLACS SCALE; SNL-1 1.295 BELOW THE SLACS SCALE; SNL-2 1.152 BELOW THE SLACS SCALE; J0403 1.306 BELOW THE SLACS SCALE
+V4_Re_x0.7         [alt      ] alpha_S 2.0427 +- 0.0405 (SLACS N=70) | SNELLS mean alpha_B 1.2192 +- 0.0512 (unweighted 1.2142, n=4) | D +0.8235 | sigma_tot 0.1194 | D/sigma +6.90 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.154 BELOW THE SLACS SCALE; SNL-1 1.282 BELOW THE SLACS SCALE; SNL-2 1.134 BELOW THE SLACS SCALE; J0403 1.287 BELOW THE SLACS SCALE
+V4_Re_x1.4         [canonical] alpha_S 2.1151 +- 0.0436 (SLACS N=70) | SNELLS mean alpha_B 1.2299 +- 0.0516 (unweighted 1.2246, n=4) | D +0.8852 | sigma_tot 0.1207 | D/sigma +7.34 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.162 BELOW THE SLACS SCALE; SNL-1 1.291 BELOW THE SLACS SCALE; SNL-2 1.146 BELOW THE SLACS SCALE; J0403 1.299 BELOW THE SLACS SCALE
+V4_Re_x1.4         [alt      ] alpha_S 2.0427 +- 0.0405 (SLACS N=70) | SNELLS mean alpha_B 1.2127 +- 0.0510 (unweighted 1.2080, n=4) | D +0.8300 | sigma_tot 0.1193 | D/sigma +6.96 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.148 BELOW THE SLACS SCALE; SNL-1 1.277 BELOW THE SLACS SCALE; SNL-2 1.127 BELOW THE SLACS SCALE; J0403 1.279 BELOW THE SLACS SCALE
+V5_los_20Mpc       [canonical] alpha_S 2.1142 +- 0.0436 (SLACS N=70) | SNELLS mean alpha_B 1.2327 +- 0.0517 (unweighted 1.2272, n=4) | D +0.8815 | sigma_tot 0.1207 | D/sigma +7.30 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.165 BELOW THE SLACS SCALE; SNL-1 1.293 BELOW THE SLACS SCALE; SNL-2 1.149 BELOW THE SLACS SCALE; J0403 1.303 BELOW THE SLACS SCALE
+V5_los_20Mpc       [alt      ] alpha_S 2.0418 +- 0.0405 (SLACS N=70) | SNELLS mean alpha_B 1.2159 +- 0.0511 (unweighted 1.2110, n=4) | D +0.8259 | sigma_tot 0.1194 | D/sigma +6.92 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.151 BELOW THE SLACS SCALE; SNL-1 1.280 BELOW THE SLACS SCALE; SNL-2 1.130 BELOW THE SLACS SCALE; J0403 1.283 BELOW THE SLACS SCALE
+V6_CvD12_Yref      [canonical] alpha_S 2.1151 +- 0.0436 (SLACS N=70) | SNELLS mean alpha_B 1.3217 +- 0.0655 (unweighted 1.3287, n=3) | D +0.7934 | sigma_tot 0.1272 | D/sigma +6.24 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.348 BELOW THE SLACS SCALE; SNL-1 1.335 BELOW THE SLACS SCALE; SNL-2 1.194 BELOW THE SLACS SCALE; J0403 1.303 BELOW THE SLACS SCALE
+V6_CvD12_Yref      [alt      ] alpha_S 2.0427 +- 0.0405 (SLACS N=70) | SNELLS mean alpha_B 1.3044 +- 0.0648 (unweighted 1.3121, n=3) | D +0.7383 | sigma_tot 0.1259 | D/sigma +5.87 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.332 NOT SEPARATED; SNL-1 1.321 BELOW THE SLACS SCALE; SNL-2 1.172 BELOW THE SLACS SCALE; J0403 1.283 BELOW THE SLACS SCALE
+V7_via_Salpeter    [canonical] alpha_S 1.8436 +- 0.0380 (SLACS N=70) | SNELLS mean alpha_B 1.2328 +- 0.0517 (unweighted 1.2273, n=4) | D +0.6108 | sigma_tot 0.1188 | D/sigma +5.14 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.165 BELOW THE SLACS SCALE; SNL-1 1.293 NOT SEPARATED; SNL-2 1.149 BELOW THE SLACS SCALE; J0403 1.303 NOT SEPARATED
+V7_via_Salpeter    [alt      ] alpha_S 1.7805 +- 0.0353 (SLACS N=70) | SNELLS mean alpha_B 1.2160 +- 0.0511 (unweighted 1.2111, n=4) | D +0.5645 | sigma_tot 0.1177 | D/sigma +4.80 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.151 NOT SEPARATED; SNL-1 1.280 NOT SEPARATED; SNL-2 1.131 BELOW THE SLACS SCALE; J0403 1.283 NOT SEPARATED
+V8_SLACS_I_band    [canonical] alpha_S 2.1883 +- 0.0619 (SLACS N=70) | SNELLS mean alpha_B 1.2328 +- 0.0517 (unweighted 1.2273, n=4) | D +0.9555 | sigma_tot 0.1285 | D/sigma +7.44 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.165 BELOW THE SLACS SCALE; SNL-1 1.293 BELOW THE SLACS SCALE; SNL-2 1.149 BELOW THE SLACS SCALE; J0403 1.303 BELOW THE SLACS SCALE
+V8_SLACS_I_band    [alt      ] alpha_S 2.1430 +- 0.0600 (SLACS N=70) | SNELLS mean alpha_B 1.2160 +- 0.0511 (unweighted 1.2111, n=4) | D +0.9270 | sigma_tot 0.1273 | D/sigma +7.28 | SCALES DIFFER (SLACS needs the heavier scale)
+     per lens: SNL-0 1.151 BELOW THE SLACS SCALE; SNL-1 1.280 BELOW THE SLACS SCALE; SNL-2 1.131 BELOW THE SLACS SCALE; J0403 1.283 BELOW THE SLACS SCALE
