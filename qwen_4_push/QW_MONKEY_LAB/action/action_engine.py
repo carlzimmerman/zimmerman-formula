@@ -121,13 +121,17 @@ def n_consts(t):
     if t[0] in ('z', 'q', 'sym'): return 0
     return sum(n_consts(c) for c in t[1:])
 
+def tsize(t): return 1 if t[0] in ('z', 'q', 'c', 'sym') else 1 + sum(tsize(c) for c in t[1:])
+
 def _derive(t):
+    if tsize(t) > 40: return None, dict(wall='W6 genome too large', F='?', n_ops=99)       # D4: memory guard
     if composite_const(t): return None, dict(wall='W5 composite constant', F='?', n_ops=99)
     """Returns (key, info). info has 'wall' (str or None), 'mu' callable, F/mu strings, n_ops."""
     try:
         F = to_sym(t)
     except Exception as ex:
         return None, dict(wall='parse: ' + str(ex)[:60])
+    if F.count_ops() > 400: return None, dict(wall='W6 expression too large', F='?', n_ops=99)  # D4
     key = sp.srepr(F)
     if key in CACHE: return key, CACHE[key]
     if t[0] != 'sym' and composite_const(('sym', str(F))): return None, dict(wall='W5 composite constant', F=str(F), n_ops=99)
@@ -265,6 +269,18 @@ def qwen_worker(args, outq, seed):
             outq.put(dict(error=str(ex)[:200])); time.sleep(120 if 'onnect' in str(ex) or 'refused' in str(ex) else 5)
 
 # ---------------------------------------------------------------- run
+MEM_CAP_GB = 4.0
+def mem_watchdog(rd):
+    """D4: a1 grew to 319 GB (swap filled the disk). Above MEM_CAP_GB of resident memory, log and exit at once;
+    at most the last 15 s of work since the periodic save is lost."""
+    while True:
+        time.sleep(5)
+        try: rss = int(os.popen(f'ps -o rss= -p {os.getpid()}').read().strip() or 0) / 1048576
+        except Exception: continue
+        if rss > MEM_CAP_GB:
+            log(rd, 'memory_kill.jsonl', dict(t=time.strftime('%H:%M:%S'), rss_gb=round(rss, 2)))
+            print(f'\n[memory guard: {rss:.1f} GB > {MEM_CAP_GB} GB, exiting; restart to resume]', flush=True); os._exit(3)
+
 def on_signal(s, f):
     global STOP; STOP = True; print('\n[stop requested: saving]', flush=True)
 
@@ -321,6 +337,7 @@ def main():
         json.dump(dict(seed=args.seed, pop=args.pop, created=st['created'], controls=ctrl,
                        sealed={f: int(st['split'][f].sum()) for f in FOOTINGS}), open(os.path.join(rd, 'run_config.json'), 'w'), indent=1)
         pickle.dump(st, open(spth, 'wb')); print(f'new run {args.run}; form-B control written to run_config.json')
+    threading.Thread(target=mem_watchdog, args=(rd,), daemon=True).start()
     rng = random.Random(); rng.setstate(st['rng']); tgs = sorted(ce.TARGET_DEFS); outq = queue.Queue(); last = time.time(); session = 0
     if not args.no_qwen: threading.Thread(target=qwen_worker, args=(args, outq, st['gen'] + 7), daemon=True).start()
     while not STOP and not os.path.exists(stopf) and (args.max_gens == 0 or session < args.max_gens):

@@ -55,3 +55,7 @@ Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; 
   - In the derived F, any number above 4 pi, or any rational with a denominator above 4, is walled.
   - Each constant atom adds +0.02 to the score.
   - On resume, incumbents that hit W5 are dropped. The G11a near-miss F_B(z(1+e^-q))/(1+e^-q) passes W5.
+- D4: memory guard. a1's old process grew to 319 GB while finishing a generation after Ctrl-C, and swap filled the disk. Three limits now apply:
+  - genomes above 40 nodes are walled (W6);
+  - derived F above 400 sympy ops is walled (W6);
+  - a watchdog exits the run when its resident memory passes 4 GB (logged to memory_kill.jsonl; at most 15 s of work lost).
