@@ -97,6 +97,11 @@ def cross(rng, a, b):
 # ---------------------------------------------------------------- derivation + walls (cached per expression)
 CACHE = {}
 def derive(t):
+    try: return _derive(t)
+    except Exception as ex:                                       # any sympy/mpmath failure on a genome is a dead genome
+        return None, dict(wall='derive: ' + type(ex).__name__, F='?', n_ops=99)
+
+def _derive(t):
     """Returns (key, info). info has 'wall' (str or None), 'mu' callable, F/mu strings, n_ops."""
     try:
         F = to_sym(t)
