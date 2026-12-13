@@ -113,8 +113,9 @@ def composite_const(t):
     if t[0] == 'sym':
         F = sp.sympify(t[1], locals={'z': Z, 'q': Q})
         return any(abs(float(a)) > 4 * math.pi + 1e-9 or (a.is_Rational and a.q > 4) for a in F.atoms(sp.Number))
-    if t[0] != 'pow' and not has_var(t): return True
-    return any(composite_const(c) for c in t[1:] if isinstance(c, tuple) and not (t[0] == 'pow' and c is t[2]))
+    if not has_var(t): return True                                # any variable-free operation, pow included
+    if t[0] == 'pow' and t[2][0] != 'c': return True              # an exponent must be one alphabet atom
+    return any(composite_const(c) for c in t[1:])
 
 def n_consts(t):
     if t[0] == 'c': return 1

@@ -59,3 +59,4 @@ Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; 
   - genomes above 40 nodes are walled (W6);
   - derived F above 400 sympy ops is walled (W6);
   - a watchdog exits the run when its resident memory passes 4 GB (logged to memory_kill.jsonl; at most 15 s of work lost).
+- D4b: W5 now also covers pow. Every exponent must be one alphabet atom. The memory bomb was z^(3^(3^3)) in a G11a null genome, which passed the first W5 because W5 skipped exponents.
