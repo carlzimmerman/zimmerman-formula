@@ -1,0 +1,47 @@
+# ACTION MONKEYS: frozen criteria (2026-12-13, before any run of record)
+
+Stage 2 of `instructions_from_claude/05_MONKEY_V2_FOR_17.md`. Engine: `action_engine.py`.
+
+**Genome.** A Lagrangian kinetic function F(z, q) for one static potential, where:
+- z = |grad Phi|^2 / a0^2;
+- q = (r_ta/r)^3 is local matter curvature over de Sitter turnaround curvature.
+
+Building blocks:
+- constants: only {1/2, 1, 2, 3, 4, 1/3, pi, 2 pi, 4 pi};
+- operations: sqrt, log(1+.), 1/., exp(-.), + - * /, and ** a constant;
+- the wrapper modB(m) = F_B(z m)/m, where F_B = z - 2 sqrt z + 2 log(1 + sqrt z) is form B itself.
+
+No number is fitted, ever.
+
+**Derivation.** mu = dF/dz comes from sympy. The static spherical law is x mu(x^2, q) = y. q is a background set by the baryons and is not varied.
+
+**Walls (automatic kill).** A genome is killed if it fails any of:
+- W1: mu > 0 (no ghost).
+- W2: mu + 2 z mu_z > 0 (elliptic).
+- W3: |mu - 1| < 1e-6 at x = 1e8 for every q on the grid (Newton, G not rescaled). The grid is x in [1e-4, 1e4] (33 points) and q in [1, 1e10] (11 points).
+- W4: mu must depend on q. A law of y alone is a single curve, excluded by MMR1 (origin f97f4708a3). W4 genomes are kept only as stepping stones, with a +0.5 penalty, and are never a click.
+
+**Score.** The prediction is log10 R = log10(nu_L / nu_B), with no scaling.
+- Per family: chi2/n with sigma^2 = sig^2 + 0.10^2; families weigh equally.
+- Complexity: +0.01 per sympy op.
+- ONE Lagrangian is scored on BOTH footings; the fitness is the worse footing.
+- Sealed third: per family, seed 20261214. Null: R shuffled within each family, with a parallel population of the same size.
+
+**Click.** On EACH footing, all of the following, with no wall:
+- sealed < the family-mean bar;
+- sealed < the law (R = 1);
+- sealed < 0.8 x the null population's sealed score;
+- every family's mean residual is within 2 sigma.
+
+A click is a candidate for a frozen lane, not a result.
+
+**Control.** run_config.json must show form_B == law on every target|footing. At freeze: equal to 4 decimals on all 12.
+
+**Lean.** Any genome that beats the law on the sealed third of both footings gets `lean_obligations/<hash>.md`. That file lists the five Lean statements to prove: the field law is the action's derivative, no ghost, ellipticity, the Newton limit, and a failing twin. Proof monkeys (stage 3) or Qwen discharge them. Nothing in an obligation file is proved.
+
+**Known limits, stated now.**
+- R for the lens families (SLACS, KiDS) is a projected ratio. nu_L/nu_B is a local 3-D ratio (cf. SLX1: about a factor 2 between the two). The lens rows are graded under that approximation.
+- WB-G2 has fewer than 3 rows, so it is never sealed.
+- About 3 s per generation per target pair; slow by design (symbolic derivation per genome).
+
+Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
