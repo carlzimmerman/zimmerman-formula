@@ -1,0 +1,156 @@
+==============================================================================================================
+QW7_TWOFLUID_BOGOLIUBOV  R3  SLACS f_DM(<R_E), two-fluid split (S), frozen family Sersic n = 2.5, Salpeter
+==============================================================================================================
+data: real_research/data/slacs_auger2009_lenses.tsv sha256 d78d7627d6bbcc0789bde334ca607f760b40b5b7f8a1d04720eae8206f2d7b6d N = 70
+estimator: qwen_4_push/AGENTS_2026_12_12/QW6_SLACS_SERSIC_IMF/scripts/qw6ssi_common.py (read-only, unchanged)
+a0[canonical] in the committed estimator = 9.36030e-11 ; full footing value 9.3603248250279747e-11 ; rel diff -2.65e-06 (D13)
+a0[alt] in the committed estimator = 1.13120e-10 ; full footing value 1.1312035414413022e-10 ; rel diff -3.13e-06 (D13)
+lines: median f_S >= 0.28 (Salpeter) AND f_C = 1-(1-f_S)/1.75 >= 0.58, both footings; v_c* = 250 km/s
+
+--------------------------------------------------------------------------------------------------------------
+footing canonical   X = 59.486124 (record cap, node 11.35, z 0.3)
+--------------------------------------------------------------------------------------------------------------
+
+  [primary(own logMs, z=0.3)]  R_out median 7031.2 kpc (U_out median 282.7 r_M); cap radius inside R_out for all lenses: True
+    v_vir (Salpeter M_tot at R_out): median 123.51, min 60.49, max 170.49 km/s
+    CONTROL f = 0: committed lens_fdm median 0.19932 (record 0.19932, |d| 3.3e-06) ; split at f = 0 median 0.19932 ; max per-lens |d| 0.0e+00
+    SIS projection vs analytic: max rel 4.39e-11
+    v_c    f_norm med (min-max)     f_S med    f_C map    word
+    250    0.1206 (0.0142-0.3171)     0.19320    0.53897    FAIL
+    260    0.1072 (0.0126-0.2819)     0.19375    0.53929    FAIL
+    270    0.0957 (0.0112-0.2518)     0.19422    0.53955    FAIL
+    280    0.0858 (0.0101-0.2257)     0.19463    0.53979    FAIL
+    290    0.0773 (0.0091-0.2032)     0.19498    0.53999    FAIL
+    300    0.0698 (0.0082-0.1835)     0.19543    0.54025    FAIL
+    310    0.0633 (0.0074-0.1663)     0.19588    0.54050    FAIL
+    320    0.0575 (0.0068-0.1512)     0.19627    0.54073    FAIL
+    330    0.0524 (0.0062-0.1379)     0.19662    0.54093    FAIL
+    340    0.0479 (0.0056-0.1261)     0.19693    0.54110    FAIL
+    350    0.0440 (0.0052-0.1156)     0.19720    0.54126    FAIL
+    360    0.0404 (0.0047-0.1062)     0.19745    0.54140    FAIL
+    370    0.0372 (0.0044-0.0978)     0.19767    0.54152    FAIL
+    380    0.0343 (0.0040-0.0903)     0.19786    0.54163    FAIL
+    §4 band (all lenses at one f): median f_S at f=0 0.19932, at f=1 0.15297 (Chabrier map 0.54247 / 0.51598); line 0.28 / 0.58
+    per-lens best over f in [0,1]: median 0.19932 ; lenses whose band reaches f_S = 0.28: 6 / 70 ; median m_qp/m_sf 0.7532
+
+  [node 11.35, z=0.3]  R_out median 5692.2 kpc (U_out median 229.8 r_M); cap radius inside R_out for all lenses: True
+    v_vir (Salpeter M_tot at R_out): median 137.27, min 46.24, max 221.32 km/s
+    CONTROL f = 0: committed lens_fdm median 0.19932 (record 0.19932, |d| 3.3e-06) ; split at f = 0 median 0.19932 ; max per-lens |d| 0.0e+00
+    SIS projection vs analytic: max rel 4.39e-11
+    v_c    f_norm med (min-max)     f_S med    f_C map    word
+    250    0.1657 (0.0063-0.6938)     0.20003    0.54287    FAIL
+    260    0.1473 (0.0056-0.6168)     0.20004    0.54288    FAIL
+    270    0.1315 (0.0050-0.5508)     0.20005    0.54289    FAIL
+    280    0.1179 (0.0045-0.4938)     0.20006    0.54289    FAIL
+    290    0.1062 (0.0041-0.4445)     0.20006    0.54289    FAIL
+    300    0.0959 (0.0037-0.4015)     0.20007    0.54290    FAIL
+    310    0.0869 (0.0033-0.3639)     0.20007    0.54290    FAIL
+    320    0.0790 (0.0030-0.3308)     0.20008    0.54290    FAIL
+    330    0.0720 (0.0028-0.3017)     0.19931    0.54246    FAIL
+    340    0.0659 (0.0025-0.2758)     0.19891    0.54224    FAIL
+    350    0.0604 (0.0023-0.2528)     0.19892    0.54224    FAIL
+    360    0.0555 (0.0021-0.2324)     0.19892    0.54224    FAIL
+    370    0.0511 (0.0020-0.2140)     0.19892    0.54224    FAIL
+    380    0.0472 (0.0018-0.1976)     0.19892    0.54224    FAIL
+    §4 band (all lenses at one f): median f_S at f=0 0.19932, at f=1 0.18238 (Chabrier map 0.54247 / 0.53279); line 0.28 / 0.58
+    per-lens best over f in [0,1]: median 0.20505 ; lenses whose band reaches f_S = 0.28: 11 / 70 ; median m_qp/m_sf 0.9521
+
+  [own logMs, own z_l]  R_out median 7364.6 kpc (U_out median 299.5 r_M); cap radius inside R_out for all lenses: True
+    v_vir (Salpeter M_tot at R_out): median 120.38, min 56.63, max 172.99 km/s
+    CONTROL f = 0: committed lens_fdm median 0.19932 (record 0.19932, |d| 3.3e-06) ; split at f = 0 median 0.19932 ; max per-lens |d| 0.0e+00
+    SIS projection vs analytic: max rel 4.38e-11
+    v_c    f_norm med (min-max)     f_S med    f_C map    word
+    250    0.1117 (0.0116-0.3313)     0.19283    0.53876    FAIL
+    260    0.0993 (0.0103-0.2945)     0.19342    0.53910    FAIL
+    270    0.0886 (0.0092-0.2630)     0.19393    0.53939    FAIL
+    280    0.0795 (0.0083-0.2358)     0.19436    0.53964    FAIL
+    290    0.0715 (0.0074-0.2122)     0.19485    0.53991    FAIL
+    300    0.0646 (0.0067-0.1917)     0.19537    0.54021    FAIL
+    310    0.0586 (0.0061-0.1738)     0.19583    0.54047    FAIL
+    320    0.0532 (0.0055-0.1580)     0.19623    0.54070    FAIL
+    330    0.0486 (0.0051-0.1440)     0.19658    0.54090    FAIL
+    340    0.0444 (0.0046-0.1317)     0.19689    0.54108    FAIL
+    350    0.0407 (0.0042-0.1207)     0.19717    0.54124    FAIL
+    360    0.0374 (0.0039-0.1109)     0.19741    0.54138    FAIL
+    370    0.0344 (0.0036-0.1022)     0.19764    0.54151    FAIL
+    380    0.0318 (0.0033-0.0943)     0.19783    0.54162    FAIL
+    §4 band (all lenses at one f): median f_S at f=0 0.19932, at f=1 0.14486 (Chabrier map 0.54247 / 0.51135); line 0.28 / 0.58
+    per-lens best over f in [0,1]: median 0.19932 ; lenses whose band reaches f_S = 0.28: 6 / 70 ; median m_qp/m_sf 0.7214
+
+  R3 [canonical] at v_c* = 250: median f_S = 0.19320 (line >= 0.28), f_C = 0.53897 (line >= 0.58); f_norm median 0.1206 => FAIL ; f = 0 control PASS
+
+--------------------------------------------------------------------------------------------------------------
+footing alt   X = 59.502850 (record cap, node 11.35, z 0.3)
+--------------------------------------------------------------------------------------------------------------
+
+  [primary(own logMs, z=0.3)]  R_out median 7031.8 kpc (U_out median 310.8 r_M); cap radius inside R_out for all lenses: True
+    v_vir (Salpeter M_tot at R_out): median 123.52, min 60.50, max 170.50 km/s
+    CONTROL f = 0: committed lens_fdm median 0.22365 (record 0.22365, |d| 9.2e-07) ; split at f = 0 median 0.22365 ; max per-lens |d| 0.0e+00
+    SIS projection vs analytic: max rel 4.38e-11
+    v_c    f_norm med (min-max)     f_S med    f_C map    word
+    250    0.1206 (0.0142-0.3172)     0.21479    0.55131    FAIL
+    260    0.1072 (0.0126-0.2820)     0.21565    0.55180    FAIL
+    270    0.0958 (0.0112-0.2518)     0.21638    0.55221    FAIL
+    280    0.0859 (0.0101-0.2258)     0.21700    0.55257    FAIL
+    290    0.0773 (0.0091-0.2032)     0.21754    0.55288    FAIL
+    300    0.0698 (0.0082-0.1836)     0.21801    0.55315    FAIL
+    310    0.0633 (0.0074-0.1664)     0.21857    0.55347    FAIL
+    320    0.0575 (0.0068-0.1513)     0.21911    0.55378    FAIL
+    330    0.0525 (0.0062-0.1379)     0.21959    0.55405    FAIL
+    340    0.0480 (0.0056-0.1261)     0.22002    0.55430    FAIL
+    350    0.0440 (0.0052-0.1156)     0.22040    0.55451    FAIL
+    360    0.0404 (0.0047-0.1062)     0.22074    0.55471    FAIL
+    370    0.0372 (0.0044-0.0979)     0.22104    0.55488    FAIL
+    380    0.0344 (0.0040-0.0903)     0.22131    0.55503    FAIL
+    §4 band (all lenses at one f): median f_S at f=0 0.22365, at f=1 0.15300 (Chabrier map 0.55637 / 0.51600); line 0.28 / 0.58
+    per-lens best over f in [0,1]: median 0.22365 ; lenses whose band reaches f_S = 0.28: 10 / 70 ; median m_qp/m_sf 0.6506
+
+  [node 11.35, z=0.3]  R_out median 5692.7 kpc (U_out median 252.6 r_M); cap radius inside R_out for all lenses: True
+    v_vir (Salpeter M_tot at R_out): median 137.29, min 46.24, max 221.34 km/s
+    CONTROL f = 0: committed lens_fdm median 0.22365 (record 0.22365, |d| 9.2e-07) ; split at f = 0 median 0.22365 ; max per-lens |d| 0.0e+00
+    SIS projection vs analytic: max rel 4.38e-11
+    v_c    f_norm med (min-max)     f_S med    f_C map    word
+    250    0.1657 (0.0063-0.6940)     0.21882    0.55361    FAIL
+    260    0.1473 (0.0056-0.6170)     0.21932    0.55390    FAIL
+    270    0.1316 (0.0050-0.5509)     0.21974    0.55414    FAIL
+    280    0.1180 (0.0045-0.4940)     0.22011    0.55435    FAIL
+    290    0.1062 (0.0041-0.4446)     0.22059    0.55462    FAIL
+    300    0.0959 (0.0037-0.4016)     0.22093    0.55482    FAIL
+    310    0.0869 (0.0033-0.3640)     0.22080    0.55474    FAIL
+    320    0.0790 (0.0030-0.3309)     0.22111    0.55492    FAIL
+    330    0.0721 (0.0028-0.3017)     0.22135    0.55506    FAIL
+    340    0.0659 (0.0025-0.2759)     0.22152    0.55515    FAIL
+    350    0.0604 (0.0023-0.2529)     0.22166    0.55524    FAIL
+    360    0.0555 (0.0021-0.2324)     0.22179    0.55531    FAIL
+    370    0.0511 (0.0020-0.2141)     0.22191    0.55538    FAIL
+    380    0.0472 (0.0018-0.1976)     0.22202    0.55544    FAIL
+    §4 band (all lenses at one f): median f_S at f=0 0.22365, at f=1 0.18240 (Chabrier map 0.55637 / 0.53280); line 0.28 / 0.58
+    per-lens best over f in [0,1]: median 0.22546 ; lenses whose band reaches f_S = 0.28: 14 / 70 ; median m_qp/m_sf 0.8252
+
+  [own logMs, own z_l]  R_out median 7365.3 kpc (U_out median 329.3 r_M); cap radius inside R_out for all lenses: True
+    v_vir (Salpeter M_tot at R_out): median 120.39, min 56.63, max 173.00 km/s
+    CONTROL f = 0: committed lens_fdm median 0.22365 (record 0.22365, |d| 9.2e-07) ; split at f = 0 median 0.22365 ; max per-lens |d| 0.0e+00
+    SIS projection vs analytic: max rel 4.39e-11
+    v_c    f_norm med (min-max)     f_S med    f_C map    word
+    250    0.1117 (0.0116-0.3314)     0.21484    0.55134    FAIL
+    260    0.0993 (0.0103-0.2946)     0.21557    0.55176    FAIL
+    270    0.0887 (0.0092-0.2631)     0.21631    0.55217    FAIL
+    280    0.0795 (0.0083-0.2359)     0.21694    0.55253    FAIL
+    290    0.0716 (0.0074-0.2123)     0.21748    0.55285    FAIL
+    300    0.0646 (0.0067-0.1918)     0.21801    0.55315    FAIL
+    310    0.0586 (0.0061-0.1738)     0.21863    0.55350    FAIL
+    320    0.0533 (0.0055-0.1580)     0.21917    0.55381    FAIL
+    330    0.0486 (0.0051-0.1441)     0.21964    0.55408    FAIL
+    340    0.0444 (0.0046-0.1317)     0.22007    0.55432    FAIL
+    350    0.0407 (0.0042-0.1208)     0.22044    0.55454    FAIL
+    360    0.0374 (0.0039-0.1110)     0.22077    0.55473    FAIL
+    370    0.0345 (0.0036-0.1022)     0.22107    0.55490    FAIL
+    380    0.0318 (0.0033-0.0944)     0.22134    0.55505    FAIL
+    §4 band (all lenses at one f): median f_S at f=0 0.22365, at f=1 0.14488 (Chabrier map 0.55637 / 0.51136); line 0.28 / 0.58
+    per-lens best over f in [0,1]: median 0.22365 ; lenses whose band reaches f_S = 0.28: 10 / 70 ; median m_qp/m_sf 0.6247
+
+  R3 [alt] at v_c* = 250: median f_S = 0.21479 (line >= 0.28), f_C = 0.55131 (line >= 0.58); f_norm median 0.1206 => FAIL ; f = 0 control PASS
+
+R3 WORD (both footings, v_c* = 250): FAIL
+run 5.5 s
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
