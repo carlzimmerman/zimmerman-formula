@@ -41,7 +41,7 @@ BI = ['add', 'sub', 'mul', 'div', 'pow']                         # pow only to a
 FOOTINGS = ['canonical', 'alt']
 SINT, LAMBDA = 0.10, 0.01
 FORM_B = Z - 2 * sp.sqrt(Z) + 2 * sp.log(1 + sp.sqrt(Z))        # mu = sqrt z/(1 + sqrt z): the law itself
-XG = np.logspace(-4, 4, 33); QG = np.logspace(0, 10, 11)        # health grid (x, q)
+XG = np.logspace(-4, 4, 33); QG = np.logspace(0, 10, 161)       # health grid (x, q); D1: q 11 -> 161 points (a pole at q = 6 slipped through)
 STOP = False
 
 # ---------------------------------------------------------------- genome: tuple trees -> sympy
@@ -206,7 +206,7 @@ CARDS = [
     ('UNRUH', 'acceleration temperature ~ sqrt z compared with the de Sitter temperature ~ 1: ratios of sqrt z and q^(1/3)'),
     ('MMR1-WALL', 'a law of z alone is a single curve in y_N and is already excluded; q must enter'),
 ]
-def ask_qwen(rng, url, model, timeout=180):
+def ask_qwen(rng, url, model, timeout=900):   # D2: 180 -> 900 s (Ollama is shared with the click monkeys)
     cs = rng.sample(CARDS, 3)
     prompt = ("Write ONE Lagrangian kinetic function F(z, q) for a static gravitational potential. z = |grad Phi|^2/a0^2 "
               "(dimensionless), q = (r_ta/r)^3 (local density over the de Sitter turnaround density, q >= 1 inside systems). "
@@ -273,6 +273,9 @@ def main():
     D = load()
     if os.path.exists(spth):
         st = pickle.load(open(spth, 'rb')); print(f"resuming {args.run} at generation {st['gen']}")
+        for tg in list(st['best']):                               # walls may have tightened (D1): re-check the incumbents
+            w = derive(('sym', st['best'][tg]['F']))[1].get('wall')
+            if w and not w.startswith('W4'): print(f'  {tg}: incumbent now hits {w}; dropped'); del st['best'][tg]
     else:
         rng0 = random.Random(args.seed); split, shuf = make_split(D, args.seed)
         seed_B = ('sym', str(FORM_B))

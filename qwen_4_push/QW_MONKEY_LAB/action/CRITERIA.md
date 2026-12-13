@@ -45,3 +45,8 @@ A click is a candidate for a frozen lane, not a result.
 - About 3 s per generation per target pair; slow by design (symbolic derivation per genome).
 
 Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+
+## Departures (after the run a1 started, 2026-12-13)
+
+- D1: the q health grid is now 161 points (it was 11). A genome with m(q) = 1/3 - 1/(q - 6) has a pole at q = 6, which every system crosses at r = r_ta/6^(1/3). It passed W1-W3 between the grid points and became G2's incumbent. On resume, incumbents are re-checked and dropped if they now hit a wall.
+- D2: the Qwen timeout is now 900 s (it was 180). All 10 of a1's first calls timed out while v2 was sharing Ollama.
