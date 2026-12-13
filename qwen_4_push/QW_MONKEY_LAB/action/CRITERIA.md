@@ -72,3 +72,4 @@ Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; 
 - D7 applies to new runs and restarts. a1 and a4 keep their code until restarted.
   - Stacked powers are walled: pow of pow or of sqrt. a4 built exponents such as z^(9/64) and p^(1/72) that way.
   - The q health grid now starts at 1e-3. KiDS-G11a rows reach q = 0.05 (r beyond r_ta), which the grid from 1 never checked.
+- D8: a Lagrangian whose derivation takes more than 10 s is walled (W7). a1 hung 28 minutes on one and could not save on Ctrl-C.

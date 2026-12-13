@@ -104,10 +104,18 @@ def cross(rng, a, b):
 
 # ---------------------------------------------------------------- derivation + walls (cached per expression)
 CACHE = {}
+class SlowGenome(Exception): pass
+def _alarm(sig, frm): raise SlowGenome()
+
 def derive(t):
+    old = signal.signal(signal.SIGALRM, _alarm); signal.alarm(10)    # D8: a genome that takes > 10 s is dead (a1 hung 28 min on one)
     try: return _derive(t)
+    except SlowGenome:
+        return None, dict(wall='W7 derivation over 10 s', F='?', n_ops=99)
     except Exception as ex:                                       # any sympy/mpmath failure on a genome is a dead genome
         return None, dict(wall='derive: ' + type(ex).__name__, F='?', n_ops=99)
+    finally:
+        signal.alarm(0); signal.signal(signal.SIGALRM, old)
 
 def has_var(t):
     if t[0] in ('z', 'q', 'p'): return True
