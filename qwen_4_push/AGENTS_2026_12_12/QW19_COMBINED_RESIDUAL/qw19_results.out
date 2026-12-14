@@ -1,0 +1,26 @@
+QW19_COMBINED_RESIDUAL; sample from qw18.py (definitions only): 13226 groups
+mocks: 50 per group (seed 19); groups dropped (> 10 of 50 mocks below 5 members) 0; bias median -0.0178 dex, 5-95% -0.0560..+0.0101 (15 s)
+
+=== footing canonical (a0 = 9.3603e-11) ===
+half A 6953, half B 6273
+K4 (printed): slope of r vs F2 on B +0.00395 dex per member, z +10.37
+K4 (printed): slope of r_c vs F2 on B +0.00359 dex per member, z +10.37
+Lasso on A (1-SE alpha 6.869e-03): F4_quiescent_frac +0.0322, F7_mag_gap +0.0152, F9_logRrms -0.0048, F10_local_density +0.0025, F12_vcen_over_sigma -0.0110
+secondary boosting (printed): R2 on A 0.1971, on B 0.0873
+B: rho +0.2872, jackknife SE 0.0106, z +27.08, R2_B 0.0776 (A in-sample 0.0808); stable features ['F4_quiescent_frac', 'F7_mag_gap', 'F12_vcen_over_sigma']  ->  word COMBINED-FOUND
+   B-only Lasso coefficients: F4_quiescent_frac +0.0318, F7_mag_gap +0.0117, F9_logRrms -0.0024, F10_local_density +0.0035, F12_vcen_over_sigma -0.0142
+K1 null: z >= 5 in 0/200, z >= 3 in 0/200 -> PASS
+
+=== footing alt (a0 = 1.1312e-10) ===
+half A 6953, half B 6273
+K4 (printed): slope of r vs F2 on B +0.00395 dex per member, z +10.37
+K4 (printed): slope of r_c vs F2 on B +0.00359 dex per member, z +10.37
+Lasso on A (1-SE alpha 6.869e-03): F4_quiescent_frac +0.0322, F7_mag_gap +0.0152, F9_logRrms -0.0048, F10_local_density +0.0025, F12_vcen_over_sigma -0.0110
+secondary boosting (printed): R2 on A 0.1971, on B 0.0873
+B: rho +0.2872, jackknife SE 0.0106, z +27.08, R2_B 0.0776 (A in-sample 0.0808); stable features ['F4_quiescent_frac', 'F7_mag_gap', 'F12_vcen_over_sigma']  ->  word COMBINED-FOUND
+   B-only Lasso coefficients: F4_quiescent_frac +0.0318, F7_mag_gap +0.0117, F9_logRrms -0.0024, F10_local_density +0.0035, F12_vcen_over_sigma -0.0142
+K1 null: z >= 5 in 0/200, z >= 3 in 0/200 -> PASS
+
+LANE: COMBINED-FOUND   (canonical COMBINED-FOUND, alt COMBINED-FOUND)
+runtime 19 s
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
