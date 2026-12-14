@@ -86,3 +86,8 @@ Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; 
 - **Click rule.** Unchanged: on each footing, sealed < family-mean bar, < law, < 0.8 x null-pop sealed, every family |z| <= 2. A click then gets the 200-reseal test of QW12_CA0_LITE before any word.
 - **Control (smoke, 2 generations).** The form-B seed reproduces the law on both footings: 10.4554 / 8.9940.
 - Walls W1-W7 and D1-D8 unchanged. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
+
+## D10 (2026-12-14): SPARC gets its real gas-to-stars ratio under `--pvar comp`
+- **Why.** X2_CLICK_TEST found that run x2's click works for SPARC only near p = 3, the flagged constant D9 gave every SPARC row. At p = 2 or 4 the SPARC family z runs from -17 to +13. The monkeys had tuned to the placeholder.
+- **Change.** Each SPARC row now gets p = log10(1.33 M_HI / (0.5 L[3.6])) from SPARC_Lelli2016c.mrt (galaxy totals; range -1.80..1.24, median -0.10).
+- **Runs.** Run x2 (D9) is retired. A comp run must restart under a new run name.

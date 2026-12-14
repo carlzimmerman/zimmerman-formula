@@ -209,7 +209,19 @@ def load():
         out[f] = dict(y=10 ** X[:, 2], q=np.vstack([(10 ** X[:, 4]) ** -3.0, -2 * np.log10(10 ** X[:, 3] / 299792.458)]), R=yv, e=e, fam=fam)
     return out
 
+def sparc_comp():
+    """D10: per-galaxy log10(1.33 M_HI / (0.5 L[3.6])) from SPARC_Lelli2016c.mrt, in MMR1's SPARC row order."""
+    comp = {}
+    for l in open(os.path.join(HERE, '..', '..', '..', 'real_research', 'data', 'SPARC_Lelli2016c.mrt')).read().splitlines():
+        c = l.split()
+        if len(c) >= 18 and c[1].isdigit():
+            try: comp[c[0]] = math.log10(1.33 * float(c[13]) / (0.5 * float(c[7])))
+            except (ValueError, ZeroDivisionError): pass
+    names = [r['name'] for r in json.load(open(os.path.join(HERE, '..', 'click', 'data_mmr1.json')))['canonical'] if r['set'] == 'SPARC']
+    return np.array([comp[n] for n in names])
+
 def load_xcop():
+    global SPARC_COMP; SPARC_COMP = sparc_comp()
     """SPARC rows from MMR1 (the guard) + X-COP radial-profile rows (build_xcop_profiles.py). Sealing is by cluster."""
     tabs = ce.load_tables(); P = json.load(open(os.path.join(HERE, 'data_xcop_profiles.json'))); out = {}
     for f in FOOTINGS:
@@ -217,7 +229,7 @@ def load_xcop():
         y = np.concatenate([10 ** X[k, 2], [r['yN'] for r in rows]])
         q = np.concatenate([(10 ** X[k, 4]) ** -3.0, [r['q'] for r in rows]])
         sd = np.concatenate([-2 * np.log10(10 ** X[k, 3] / 299792.458), [r['depth'] for r in rows]])
-        if PVAR == 'comp': sd = np.concatenate([np.full(int(k.sum()), 3.0), [r['comp'] for r in rows]])
+        if PVAR == 'comp': sd = np.concatenate([SPARC_COMP, [r['comp'] for r in rows]])   # D10: real SPARC log(1.33 MHI / 0.5 L3.6), not the constant 3
         out[f] = dict(y=y, q=np.vstack([q, sd]), R=np.concatenate([yv[k], np.log10([r['R'] for r in rows])]),
                       e=np.concatenate([e[k], [r['sig'] for r in rows]]), fam=np.array(['SPARC'] * int(k.sum()) + ['XCOP-P'] * len(rows)),
                       grp=np.array([f'S{i}' for i in range(int(k.sum()))] + [r['group'] for r in rows]))
