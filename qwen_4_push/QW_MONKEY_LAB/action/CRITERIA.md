@@ -73,3 +73,16 @@ Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; 
   - Stacked powers are walled: pow of pow or of sqrt. a4 built exponents such as z^(9/64) and p^(1/72) that way.
   - The q health grid now starts at 1e-3. KiDS-G11a rows reach q = 0.05 (r beyond r_ta), which the grid from 1 never checked.
 - D8: a Lagrangian whose derivation takes more than 10 s is walled (W7). a1 hung 28 minutes on one and could not save on Ctrl-C.
+
+## D9 (2026-12-14, frozen before any real run): X-COP radial-profile rows, `--rows xcop`
+- **Why.** REDTEAM_MASS1 (origin 79a8a20cf0) left X-COP as the one deficit that the data teams' assumptions do not absorb: +0.22 / +0.18 dex at R500. HIST_ENV1 (origin 2553dc2dc2) found no history or environment signal.
+- **Rows.** `build_xcop_profiles.py`: 12 clusters x 10 log-spaced radii in [0.1, 1] R500 (70 rows after the files present).
+  - R = M_hydro(M_FORW) / (nu(y) M_b), with M_b = M_gas + M_star (measured).
+  - q uses MMR1's r_ta rule.
+  - p (`--phi`) = depth -2 log10(V_b/c), or with `--pvar comp`, log10(M_gas/M_star)(<r) (SPARC rows get comp = 3, gas-free-of-stars proxy: a flagged constant).
+  - SPARC (MMR1 rows) is kept as the guard family.
+- **Target.** One target, XCOP-P = SPARC + XCOP-P. Fitness is the worse footing, as before.
+- **Sealing.** By whole cluster, a third of the clusters (4 of 12). SPARC is sealed by row as before. Points from one cluster are never split across halves.
+- **Click rule.** Unchanged: on each footing, sealed < family-mean bar, < law, < 0.8 x null-pop sealed, every family |z| <= 2. A click then gets the 200-reseal test of QW12_CA0_LITE before any word.
+- **Control (smoke, 2 generations).** The form-B seed reproduces the law on both footings: 10.4554 / 8.9940.
+- Walls W1-W7 and D1-D8 unchanged. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

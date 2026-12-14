@@ -198,11 +198,29 @@ def chi(p, yv, e, fam):
     return float(np.mean([np.mean(r2[fam == k]) for k in np.unique(fam)]))
 
 # ---------------------------------------------------------------- data, split, scoring
+TARGETS = ce.TARGET_DEFS
+ROWS = 'mmr1'; PVAR = 'depth'                                    # D9: --rows xcop uses X-COP radial profiles; --pvar comp puts log Mgas/Mstar in p
+
 def load():
+    if ROWS == 'xcop': return load_xcop()
     tabs = ce.load_tables(); out = {}
     for f in FOOTINGS:
         X, yv, e, fam = tabs[f]
         out[f] = dict(y=10 ** X[:, 2], q=np.vstack([(10 ** X[:, 4]) ** -3.0, -2 * np.log10(10 ** X[:, 3] / 299792.458)]), R=yv, e=e, fam=fam)
+    return out
+
+def load_xcop():
+    """SPARC rows from MMR1 (the guard) + X-COP radial-profile rows (build_xcop_profiles.py). Sealing is by cluster."""
+    tabs = ce.load_tables(); P = json.load(open(os.path.join(HERE, 'data_xcop_profiles.json'))); out = {}
+    for f in FOOTINGS:
+        X, yv, e, fam = tabs[f]; k = fam == 'SPARC'; rows = P[f]
+        y = np.concatenate([10 ** X[k, 2], [r['yN'] for r in rows]])
+        q = np.concatenate([(10 ** X[k, 4]) ** -3.0, [r['q'] for r in rows]])
+        sd = np.concatenate([-2 * np.log10(10 ** X[k, 3] / 299792.458), [r['depth'] for r in rows]])
+        if PVAR == 'comp': sd = np.concatenate([np.full(int(k.sum()), 3.0), [r['comp'] for r in rows]])
+        out[f] = dict(y=y, q=np.vstack([q, sd]), R=np.concatenate([yv[k], np.log10([r['R'] for r in rows])]),
+                      e=np.concatenate([e[k], [r['sig'] for r in rows]]), fam=np.array(['SPARC'] * int(k.sum()) + ['XCOP-P'] * len(rows)),
+                      grp=np.array([f'S{i}' for i in range(int(k.sum()))] + [r['group'] for r in rows]))
     return out
 
 def make_split(D, seed):
@@ -211,13 +229,16 @@ def make_split(D, seed):
         fam = D[f]['fam']; sealed = np.zeros(len(fam), bool); perm = np.arange(len(fam))
         for k in np.unique(fam):
             idx = sorted(np.where(fam == k)[0].tolist()); rng.shuffle(idx)
-            if len(idx) >= 3: sealed[idx[:len(idx) // 3]] = True
+            if 'grp' in D[f]:                                       # D9: seal whole groups (clusters), a third of them
+                gs = sorted(set(D[f]['grp'][idx])); rng.shuffle(gs); sg = set(gs[:max(1, len(gs) // 3)])
+                sealed[[i for i in idx if D[f]['grp'][i] in sg]] = True
+            elif len(idx) >= 3: sealed[idx[:len(idx) // 3]] = True
             s2 = idx[:]; rng.shuffle(s2); perm[idx] = s2
         sp_[f] = sealed; sh[f] = perm
     return sp_, sh
 
 def part(D, f, tg, half, st, null=False):
-    d = D[f]; m = np.isin(d['fam'], ce.TARGET_DEFS[tg]) & (st['split'][f] if half == 'sealed' else ~st['split'][f])
+    d = D[f]; m = np.isin(d['fam'], TARGETS[tg]) & (st['split'][f] if half == 'sealed' else ~st['split'][f])
     R = d['R'][st['shuffle'][f]] if null else d['R']
     return d['y'][m], d['q'][:, m], R[m], d['e'][m], d['fam'][m]
 
@@ -331,7 +352,9 @@ def main():
     ap.add_argument('--seed', type=int, default=20261214); ap.add_argument('--no-qwen', action='store_true')
     ap.add_argument('--phi', action='store_true'); ap.add_argument('--model', default='qwen4:latest'); ap.add_argument('--max-gens', type=int, default=0)
     ap.add_argument('--ollama', default=os.environ.get('OLLAMA_URL', 'http://localhost:11434'))
-    args = ap.parse_args(); global PHI; PHI = args.phi
+    ap.add_argument('--rows', default='mmr1', choices=['mmr1', 'xcop']); ap.add_argument('--pvar', default='depth', choices=['depth', 'comp'])
+    args = ap.parse_args(); global PHI, ROWS, PVAR, TARGETS; PHI = args.phi; ROWS = args.rows; PVAR = args.pvar
+    if ROWS == 'xcop': TARGETS = {'XCOP-P': ['SPARC', 'XCOP-P']}
     signal.signal(signal.SIGINT, on_signal); signal.signal(signal.SIGTERM, on_signal)
     rd = os.path.join(RUNS, args.run); os.makedirs(rd, exist_ok=True)
     spth = os.path.join(rd, 'state.pkl'); stopf = os.path.join(rd, 'STOP')
@@ -347,13 +370,13 @@ def main():
         seed_B = ('sym', str(FORM_B))
         st = dict(gen=0, evals=0, qwen_calls=0, qwen_ok=0, split=split, shuffle=shuf, pops={}, nulls={}, best={}, niche=[],
                   walls={}, created=time.strftime('%Y-%m-%d %H:%M:%S'))
-        for tg in ce.TARGET_DEFS:
+        for tg in TARGETS:
             st['pops'][tg] = [seed_B] + [rand_tree(rng0, rng0.randint(1, 4)) for _ in range(args.pop - 1)]
             st['nulls'][tg] = [seed_B] + [rand_tree(rng0, rng0.randint(1, 4)) for _ in range(args.pop - 1)]
         st['rng'] = rng0.getstate()
         # controls: form B itself must reproduce the click engine's 'law' column (prediction 0 everywhere)
         ctrl = {}
-        for tg in ce.TARGET_DEFS:
+        for tg in TARGETS:
             for f in FOOTINGS:
                 y, q, R, e, fam = part(D, f, tg, 'sealed', st)
                 ctrl[f'{tg}|{f}'] = dict(form_B=chi(predict(derive(seed_B)[1], y, q), R, e, fam), law=chi(np.zeros_like(R), R, e, fam))
@@ -361,7 +384,7 @@ def main():
                        sealed={f: int(st['split'][f].sum()) for f in FOOTINGS}), open(os.path.join(rd, 'run_config.json'), 'w'), indent=1)
         save_state(st, spth); print(f'new run {args.run}; form-B control written to run_config.json')
     threading.Thread(target=mem_watchdog, args=(rd,), daemon=True).start()
-    rng = random.Random(); rng.setstate(st['rng']); tgs = sorted(ce.TARGET_DEFS); outq = queue.Queue(); last = time.time(); session = 0
+    rng = random.Random(); rng.setstate(st['rng']); tgs = sorted(TARGETS); outq = queue.Queue(); last = time.time(); session = 0
     if not args.no_qwen: threading.Thread(target=qwen_worker, args=(args, outq, st['gen'] + 7), daemon=True).start()
     while not STOP and not os.path.exists(stopf) and (args.max_gens == 0 or session < args.max_gens):
         tg = tgs[st['gen'] % len(tgs)]
