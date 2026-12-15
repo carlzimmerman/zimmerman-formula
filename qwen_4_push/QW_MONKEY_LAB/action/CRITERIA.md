@@ -91,3 +91,18 @@ Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; 
 - **Why.** X2_CLICK_TEST found that run x2's click works for SPARC only near p = 3, the flagged constant D9 gave every SPARC row. At p = 2 or 4 the SPARC family z runs from -17 to +13. The monkeys had tuned to the placeholder.
 - **Change.** Each SPARC row now gets p = log10(1.33 M_HI / (0.5 L[3.6])) from SPARC_Lelli2016c.mrt (galaxy totals; range -1.80..1.24, median -0.10).
 - **Runs.** Run x2 (D9) is retired. A comp run must restart under a new run name.
+
+## D11 (2026-12-15, frozen before run x5): v4 search, from DeepSeek's suggestions S1-S3 as corrected
+- **Why.** x4's best (gen 2429, 105 ops) beats the law about 6x on held-out clusters but fails the click: SPARC alt z -3.15, canonical above the bar. X4_INCUMBENT_TEST: 4/200 reseals, FAILS. The search score (chi^2) did not contain the terms that fail.
+- **S1 `--fit click`.** On each footing, on the SEARCH half only:
+  - score = chi^2 / family-mean bar + max(0, max family |z| - 1.5)^2;
+  - fitness = the worse footing + 0.01 x n_ops.
+  - The sealed half is never seen; the click rule and the reseal test are unchanged.
+- **S2 `--max-ops N` (wall W8).** A genome above N sympy ops is dead. x5 uses N = 35.
+- **S3 (Qwen).**
+  - The prompt carries the current incumbent (if under 300 characters) and its failing family z's, asks for one small edit under 30 ops, and adds the ghost/ellipticity self-check and ASCII-only rules.
+  - The parser keeps the first line and maps the characters · and × to *, and − and – to -.
+  - Format only: no token outside the existing alphabet is admitted.
+- **Not adopted.** S6 (x1 and x4 were different variables, not copies). S7 (no per-row satellite quiescence exists for SPARC or X-COP).
+- **Smoke.** The form-B control reproduces the law, 10.4554 / 8.9940. The score falls over 3 generations.
+- **Run.** x5 = `--rows xcop --phi --pvar comp --fit click --max-ops 35`. x4 is retired once x5 runs.

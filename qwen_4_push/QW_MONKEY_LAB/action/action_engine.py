@@ -199,7 +199,8 @@ def chi(p, yv, e, fam):
 
 # ---------------------------------------------------------------- data, split, scoring
 TARGETS = ce.TARGET_DEFS
-ROWS = 'mmr1'; PVAR = 'depth'                                    # D9: --rows xcop uses X-COP radial profiles; --pvar comp puts log Mgas/Mstar in p
+ROWS = 'mmr1'; PVAR = 'depth'
+FIT = 'chi'; MAX_OPS = 0; BEST_TXT = ''                        # D11: --fit click, --max-ops cap (W8), Qwen sees the incumbent                                    # D9: --rows xcop uses X-COP radial profiles; --pvar comp puts log Mgas/Mstar in p
 
 def load():
     if ROWS == 'xcop': return load_xcop()
@@ -257,12 +258,19 @@ def part(D, f, tg, half, st, null=False):
 def fitness(t, D, tg, st, null=False, half='search'):
     key, info = derive(t); st['evals'] += 1
     if info.get('wall') and not info['wall'].startswith('W4'): return 1e9, key, info
+    if MAX_OPS and info['n_ops'] > MAX_OPS: return 1e9, key, info                     # D11 W8: hard size cap
     worst = 0.0
     for f in FOOTINGS:
         y, q, R, e, fam = part(D, f, tg, half, st, null)
         p = predict(info, y, q)
         if p is None: return 1e9, key, info
-        worst = max(worst, chi(p, R, e, fam))
+        c = chi(p, R, e, fam)
+        if FIT == 'click':                                                            # D11: score the click's own terms, this half only
+            w = 1 / (e ** 2 + SINT ** 2); mk = {k: np.sum((w * R)[fam == k]) / np.sum(w[fam == k]) for k in np.unique(fam)}
+            bar = chi(np.array([mk[k] for k in fam]), R, e, fam); r = (R - p) / np.sqrt(e ** 2 + SINT ** 2)
+            zmax = max(abs(np.mean(r[fam == k])) * math.sqrt((fam == k).sum()) for k in np.unique(fam))
+            c = c / bar + max(0.0, zmax - 1.5) ** 2
+        worst = max(worst, c)
     pen = 0.5 if (info.get('wall') or '').startswith('W4') else 0.0   # W4 kept alive only as stepping stones
     return worst + LAMBDA * info['n_ops'] + pen, key, info
 
@@ -296,7 +304,10 @@ def ask_qwen(rng, url, model, timeout=900):   # D2: 180 -> 900 s (Ollama is shar
               "dF/dz > 0 and dF/dz + 2 z d2F/dz2 > 0 (no ghost, elliptic); F must depend on q. Use ONLY z, q, the numbers "
               "1/2 1 2 3 4 1/3 pi, + - * / **, sqrt(), log(), exp(). No fitted decimals. Massive dense centres need about "
               "1.5-2.5x more pull than form B; ordinary galaxies need form B. Combine these ideas:\n"
-              + "\n".join(f"- {a}: {b}" for a, b in cs) + "\nReply with exactly two lines:\nWHY: <one sentence>\nF: <expression>")
+              + "\n".join(f"- {a}: {b}" for a, b in cs)
+              + (("\nCURRENT BEST (improve it with ONE small edit; keep it short, under 30 operations): " + BEST_TXT) if BEST_TXT else "")
+              + "\nBefore answering, check dF/dz > 0 and dF/dz + 2 z d2F/dz2 > 0 for all z > 0. Plain ASCII only (* not x or ·; - not −; no a0)."
+              + "\nReply with exactly two lines:\nWHY: <one sentence>\nF: <expression>")
     body = json.dumps({'model': model, 'prompt': prompt, 'stream': False, 'options': {'temperature': 1.0, 'num_ctx': 8192}}).encode()
     req = urllib.request.Request(url.rstrip('/') + '/api/generate', data=body, headers={'Content-Type': 'application/json'})
     txt = json.load(urllib.request.urlopen(req, timeout=timeout)).get('response', '')
@@ -306,6 +317,8 @@ def ask_qwen(rng, url, model, timeout=900):   # D2: 180 -> 900 s (Ollama is shar
 
 SAFE = re.compile(r'^[zqp0-9+\-*/(). ]*$')
 def qwen_tree(s):
+    s = s.splitlines()[0] if s else s
+    for a, b in (('·', '*'), ('×', '*'), ('−', '-'), ('–', '-'), ('$', ''), ('\\', '')): s = s.replace(a, b)   # D11: format-only fixes
     s2 = re.sub(r'^\s*F\s*(\([^)]*\))?\s*=\s*', '', s).replace('^', '**')   # D5: strip a leading 'F(z,q) ='
     if not SAFE.match(re.sub(r'\b(sqrt|log|exp|pi)\b', '', s2)): raise ValueError('disallowed token')
     if re.search(r'\d\.\d', s2): raise ValueError('fitted decimal')
@@ -364,8 +377,10 @@ def main():
     ap.add_argument('--seed', type=int, default=20261214); ap.add_argument('--no-qwen', action='store_true')
     ap.add_argument('--phi', action='store_true'); ap.add_argument('--model', default='qwen4:latest'); ap.add_argument('--max-gens', type=int, default=0)
     ap.add_argument('--ollama', default=os.environ.get('OLLAMA_URL', 'http://localhost:11434'))
+    ap.add_argument('--fit', default='chi', choices=['chi', 'click']); ap.add_argument('--max-ops', type=int, default=0)
     ap.add_argument('--rows', default='mmr1', choices=['mmr1', 'xcop']); ap.add_argument('--pvar', default='depth', choices=['depth', 'comp'])
     args = ap.parse_args(); global PHI, ROWS, PVAR, TARGETS; PHI = args.phi; ROWS = args.rows; PVAR = args.pvar
+    global FIT, MAX_OPS; FIT = args.fit; MAX_OPS = args.max_ops
     if ROWS == 'xcop': TARGETS = {'XCOP-P': ['SPARC', 'XCOP-P']}
     signal.signal(signal.SIGINT, on_signal); signal.signal(signal.SIGTERM, on_signal)
     rd = os.path.join(RUNS, args.run); os.makedirs(rd, exist_ok=True)
@@ -434,6 +449,9 @@ def main():
                 and (ent['null_sealed'][f] is None or ent['sealed'][f] < 0.8 * ent['null_sealed'][f])
                 and all(abs(v) <= 2 for v in ent['family_z'][f].values()) for f in FOOTINGS))
             st['best'][tg] = ent; log(rd, 'hall_of_fame.jsonl', ent)
+            global BEST_TXT
+            if len(ent['F']) < 300: BEST_TXT = (f"F = {ent['F']}; failing: " + ", ".join(f"{f} family z {k} {v:+.1f}" for f in FOOTINGS
+                                                for k, v in ent['family_z'][f].items() if abs(v) > 2)) if not ent['wall'] else ''
             if not ent['wall'] and all(ent['sealed'][f] < ent['law'][f] for f in FOOTINGS): lean_obligation(rd, ent)
         st['gen'] += 1; session += 1
         if time.time() - last > 15:
