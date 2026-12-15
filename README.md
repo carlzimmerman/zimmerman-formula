@@ -2,9 +2,11 @@
 
 <img width="704" height="774" alt="Kepler's model of the solar system, Mysterium Cosmographicum (1596)" src="https://github.com/user-attachments/assets/2a72f526-4e02-4063-bafc-5e1f079a8fa7" />
 
-> *"Geometria una et aeterna est in mente Dei refulgens."*
+> *"Geometria una et aeterna est, in mente Dei refulgens, cuius consortium hominibus tributum inter causas est, cur homo sit imago Dei."*
 >
-> — Johannes Kepler, *Harmonices Mundi* (1619)
+> Geometry, one and eternal, shines in the mind of God; the share of it granted to humans is among the reasons why man is the image of God.
+>
+> — Johannes Kepler, *Dissertatio cum Nuncio Sidereo* (1610)
 
 **One claim: the galactic acceleration scale is set by the dark-energy density.**
 
