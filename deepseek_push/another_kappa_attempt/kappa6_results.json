@@ -1,0 +1,102 @@
+{
+ "mode": "normal",
+ "checks_total": 11,
+ "checks_failed": 0,
+ "checks": [
+  {
+   "name": "C0a a_T = cH/(2pi) = sqrt(8pi/3)/(2pi) c sqrt(G rho); kappa_PT = 0.460659",
+   "measured": "sqrt(6)/(3*sqrt(pi)) = 0.460658866",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "C0b both footings reproduce record a0 with the K5 mean/rms dictionary (rel < 1e-9)",
+   "measured": "canonical: rel 1.38e-16, alt: rel 0.00e+00",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "C1 only (d,p) = (3,2) gives kappa = 1/2 exactly among integer d,p in 1..6",
+   "measured": "hits [(3, 2)]; near misses d=2,p=4=0.500476, d=3,p=1=0.531923, d=4,p=2=0.490070, d=1,p=2=0.577350",
+   "pass": true,
+   "reading": "3 spatial dimensions + quadratic energy (Gaussian); continuous (d,p) hits non-integer p"
+  },
+  {
+   "name": "C2 only (a_T = mean, a0 = rms) gives kappa = 1/2; exact alternatives force pi = 8/3, 4, 8",
+   "measured": "mean 0.500000; rms 0.460659; mode 0.564190; comp 0.797885; swapped 0.424413; pi_for {'4/(3pi)': 8/3, '1/sqrt(pi)': 4, 'sqrt(2/pi)': 8}",
+   "pass": true,
+   "reading": "irrational_pi rules out every alternative"
+  },
+  {
+   "name": "C3 the ratio is scale invariant; the v3s action line has no temperature or a_T coupling",
+   "measured": "scaled ratio = 1; d ratio/dsigma = 0; action-line T_dS present False",
+   "pass": true,
+   "reading": "a_T is not a parameter of the frozen action: the dictionary cannot be read out of it"
+  },
+  {
+   "name": "C4a monodromy phase = i(pi kappa^2/2) S_dS (sympy residual 0; sign irrelevant)",
+   "measured": "magnitude = pi**2*kappa**2/(2*G*H**2)",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "C4b monodromy quantization needs n = S_dS/16 ~ 1e121 at kappa=1/2: no topological selection",
+   "measured": "n = S_dS/16 = 2.068e+121; spacing in kappa^2 = 4/S_dS = 1.209e-122",
+   "pass": true,
+   "reading": "y - ln(1+y)'s branch gives a dense grid, not 1/2"
+  },
+  {
+   "name": "C5a a0^2 V4/G = kappa^2 S_dS exactly; at kappa=1/2 the a0 sector carries S_dS/4",
+   "measured": "ratio = kappa**2; at 1/2 = 1/4",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "C5b the Euler integral 64 pi^2 = 32 pi^2 chi (chi=2) supplies 32 pi, not the 1/2",
+   "measured": "32 pi^2 * chi = 64 pi^2; the target 32 pi = 32 pi^2 chi / (2 pi chi) = 64 pi^2/(2 pi * 2)? no coefficient-free 1/2",
+   "pass": true,
+   "reading": "the topological term gives a rewriting of kappa=1/2 (a0^2 V/G = S_dS/4), not a derivation"
+  },
+  {
+   "name": "C6 none of the six menu conversions gives kappa^2 = 1/4 with irrational pi (only the surface-gravity rewrite hits)",
+   "measured": "menu kappa: surface gravity c^2/(2L)=0.230, rate cH=0.461, thermal*2pi=2.894, thermal/(2pi)=0.073, Gauss ball 4pi/3=1.930, escape 8pi/3=3.859",
+   "pass": true,
+   "reading": "surface-gravity entry hits only because R=1/2 is the target written in; the rest are rational x pi^odd"
+  },
+  {
+   "name": "C7 record guard: k01 K2, CFG891 N_half=0, KPE1/D4F1/SGL1 closure, K5 ThermalKappa axioms clean",
+   "measured": "present 6/6; flags True,True,True,True,True,True",
+   "pass": true,
+   "reading": "v3s closure and K5 Lean evidence present"
+  }
+ ],
+ "footings": {
+  "canonical": {
+   "H_Lam": 1.807421796171574e-18,
+   "rho": 5.842445930612313e-27,
+   "a_T": 8.62383323786258e-11,
+   "a0": 9.360324825027975e-11,
+   "rel": 1.380795785695656e-16
+  },
+  "alt": {
+   "H_Lam": 2.1842852410855023e-18,
+   "rho": 8.532855163739318e-27,
+   "a_T": 1.0421978811446008e-10,
+   "a0": 1.1312035414413022e-10,
+   "rel": 0.0
+  }
+ },
+ "dictionary": {
+  "mean": "1/2",
+  "rms": "sqrt(6)/(3*sqrt(pi))",
+  "mode": "1/sqrt(pi)",
+  "component": "sqrt(2)/sqrt(pi)",
+  "rms/mean_degenerate": "4/(3*pi)"
+ },
+ "dp_hits": [
+  [
+   3,
+   2
+  ]
+ ]
+}
