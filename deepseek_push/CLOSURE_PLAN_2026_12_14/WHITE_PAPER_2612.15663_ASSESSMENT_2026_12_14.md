@@ -73,5 +73,56 @@ limiting systematic (G11a), and the wide-binary boost is disputed at the DR4/DR5
 a_Lambda/Z = 9.3603e-11 and cH0/Z = 1.1312e-10 — the record is 8.54% higher by construction.
 Information only; adopts nothing; changes no gate word.
 
+## 6. What in the paper is usable for closure (asked 2026-12-14)
+
+The paper carries no measurement, table, dataset or acceptance bar that a registered row could
+consume. Four items are nonetheless usable, none of them a datum:
+
+1. **G13a — citation-grade backing for the gas audit and the stacking choice.** Sec. 3.2.3:
+   "the X-ray surface brightness of the hot gas generally drops below the sensitivity of current
+   X-ray telescopes (though one can obtain constraints at large radii by stacking many clusters
+   using wide-area X-ray surveys such as the eROSITA all-sky survey [897])"; "the best approach is
+   to stack clusters with similar proper size and estimated mass [899], rather than adopting
+   normalizations in terms of R200 and M200, because the latter approach would be ΛCDM-based".
+   Sec. 3.3: the residual missing mass "can be rather well parametrized as a simple rescaling of
+   the observed ICM content in the central parts, followed by a sharp cut-off". This is the field
+   conceding the outer-gas normalisation as the open quantity, and endorsing the record's
+   MGAS500-tercile stacking definition. Leads to check, not yet read: [897] Zhang, Bulbul,
+   Diemer et al. 2026, A&A 709, A72 (SRG/eROSITA shock-heated gas beyond the halo boundary) and
+   [909] Pizzardo, Diaferio, Rines 2024, A&A 682, A80 (outskirts mass profiles as a gravity
+   probe); neither is D13-B (no outer shear on the 109-cluster G-OUT-M3 sample).
+2. **G2/G15 — a published boost to compare with the band.** Sec. 4.3.3 quotes Ref. [313]
+   (Hernandez et al. 2024, MNRAS 528, 4720) "gamma_g = 1.5 +- 0.2" (gamma_g = Geff/G) on a
+   stringently selected pure DR3 sample; Ref. [1003] (Chae and Yoon 2026, arXiv:2607.14450)
+   confirms the anomaly with f_multi calibrated on the Newtonian regime. In the record's
+   velocity-ratio convention (gamma_v = sqrt(gamma_g)): **gamma_v = 1.2247 +- 0.0816** — inside
+   the alt band [1.1917, 1.2267] (margins 0.40 / 0.02 sigma) and 0.53 sigma above the canonical
+   band [1.1614, 1.1814]. It is not the registered datum (DR5) and moves no word; it says the
+   record's predicted boost amplitude is the size of the claimed anomaly.
+3. **G2/G15 — the DR5 wait priced by the paper.** Sec. 4.3.5: DR5 "2030"; "10-15% [of triples]
+   remain undetected even with DR5 and extensive ground-based followup"; 40% of model triples
+   survive DR3-only cuts; the Newton-vs-MOND difference is concentrated at 0.8 <= v-tilde <= 1.5.
+   Input for the record's S3 acceptance: a DR5-only sample carries a residual triple floor
+   unless the screened/followup sample definition is written into the spec.
+4. **G16 — independence confirmed.** The paper's pulsar-acceleration paragraph (Sec. 2.5.2)
+   cites only Donlon-lineage work: [746] Donlon et al. 2024, PRD 110, 023026 and [747]
+   Donlon II, Widrow, Chakrabarti 2026, PRD 113, 063033 ("the local DM signal cannot yet be
+   unambiguously detected"). No blind independent acceleration sample exists -> the record's
+   B1 NO / B2 NO stands; no D16.
+
+Theory-side pointer (Sec. 3.3.4, Sec. 5.1.2): the paper's own list for the cluster residual
+missing mass includes (i) AeST/Khronon deviations from algebraic MOND at large distance — an
+oscillating force on Mpc scales set by a model parameter and a per-system boundary condition,
+whose "first upwards-bending phase may also explain the missing mass in galaxy clusters"; and
+(ii) EMOND [399] (Zhao and Famaey 2012), a0 replaced by a0(phi), a function of potential depth.
+(i) is the closest published analogue of the record's B2 requirement (second argument carried by
+the environment rather than a global scale). (ii) is the class the record's own matched-|Phi|
+collision rules out: HUD-G10c and low-mass SPARC sit at identical |Phi|/c^2 with R -0.422 vs
+-0.008. Neither is a solution; both are citations for B2's design.
+
+Not usable: Euclid's "1st major data release Nov. 2026" (Table 8) is out and is the strong-lensing
+catalogue the record already mined (EUC1-22, RGE1, Nov 2026) — no weak-lensing products listed,
+so not D13-B/D11a; LSST first data release 2027, CSST/RST late 2026.
+
 qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled;
 adopts nothing; changes no gate word.
