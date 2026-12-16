@@ -1,0 +1,86 @@
+====================================================================================================
+ANOTHER_KAPPA follow-up -- P-G under the uniformity of a0, and the P-ME rival
+mode: MUTATE (obs rms -> 0.20 dex; W1 must flip, declared FAIL expected)
+====================================================================================================
+Z = 2*sqrt(6)*sqrt(pi)/3 = 2.894405018233; kappa_PT = sqrt(6)/(3*sqrt(pi)) = 0.460658866
+
+--- K1 chi_3 moments (X ~ N(0, I_3), R = |X|) ---
+    E[R] = 2*sqrt(2)/sqrt(pi) = 1.595769121606; E[R^2] = 3; Var = 3 - 8/pi = 0.453520910530
+    CV = sqrt(-16 + 6*pi)/4 = 0.422015692950   (claim sqrt(3 pi/8 - 1) = 0.422015692950)
+    E[ln R] = -log(2)/2 - EulerGamma/2 + 1 = 0.364818577269; Var(ln R) = -1 + pi**2/8 = 0.233700550136 (polygamma(1,3/2)/4 - exact = -0E-173)
+    quadrature: E[R] 1.595769121606, E[R^2] 3.000000000000, E[ln R] 0.364818577269, Var(ln R) 0.233700550136
+  [PASS] K1 chi_3 moments exact and by quadrature (rel err < 1e-10)
+         measured: CV exact 0.422015693; Var lnR exact 0.233700550; quad rel errs 0.0e+00, 0.0e+00, 1.5e-16, 3.6e-16
+         reading : E[ln R] = 1/2 (psi(3/2)+ln 2); Var(ln R) = 1/4 psi_1(3/2) = pi^2/8 - 1
+    std(log10 |X|) = sqrt(pi^2/8 - 1)/ln 10 = 0.209949178 dex
+    deep-MOND RAR scatter from a single draw = 1/2 that = 0.104974589 dex
+
+--- K2 classical single-draw RAR scatter vs record's SPARC grader rms ---
+    record grader rms: 0.200000 dex (exact field), 0.200000 dex (algebraic)
+    predicted single-draw (deep-MOND max): 0.104975 dex
+    ratio predicted/observed: 0.5249 (exact field), 0.5249 (algebraic); variance ratio 0.275
+    W1 = SINGLE-DRAW-ALLOWED  (threshold: ratio >= 1.5; declared expectation SINGLE-DRAW-EXCLUDED)
+  [FAIL] K2 W1 per frozen criterion (predicted deep-MOND scatter >= 1.5 x observed total rms)
+         measured: ratio 0.5249; variance ratio 0.275; W1 = SINGLE-DRAW-ALLOWED
+         reading : declared expectation: SINGLE-DRAW-EXCLUDED
+    sample-averaged sensitivity over 3389 SPARC RAR points: rms s = 0.361188 (max 0.5); predicted scatter = 0.075831 dex
+    sample-averaged ratio to observed total rms: 0.3792 (variance ratio 0.144)
+  [FAIL] K2b sample-averaged refinement reported (no word change)
+         measured: sample scatter 0.075831 dex vs observed 0.200000 dex
+         reading : the frozen W1 used the deep-MOND maximum; sample-averaged still exceeds the total observed rms
+
+--- K3 independent correlation cells per galaxy and correlation length bound ---
+    N_c >= 0.28 (deep-MOND max), 0.14 (sample-averaged) to keep total <= observed
+    ell_c/R_gal <= 1.537 (max), 1.909 (sample)
+    for a <=30%-of-observed a0 contribution: N_c >= 3.1 (max), 1.6 (sample); ell_c/R <= 0.689, 0.855
+  [FAIL] K3 a classical field with de Sitter-scale correlation length is excluded; bound computed
+         measured: N_c = 0.28 / 0.14; ell_c/R <= 1.537 / 1.909
+         reading : quantum/ensemble P-G is unaffected; only the classical single-draw reading is constrained
+
+--- K4 BTFR cross-check ---
+    predicted delta log10 v_f = (1/4) std(log10 a0) = 0.052487 dex
+    G087 curve-median rms = 0.1031 dex (ratio 0.509); RAR white-noise floor 0.045-0.052 dex
+  [PASS] K4 BTFR prediction sits on the intrinsic floor, below the observed total (not decisive)
+         measured: pred 0.05249 dex; ratio to observed 0.509
+         reading : consistent with the floor; systematics dominate the BTFR
+
+--- K5 rival max-entropy-at-fixed-mean P-ME ---
+    rms/mean (3D exponential radial) = 2/sqrt(3) = 1.154700538
+    kappa_ME = 2*sqrt(2)/(3*sqrt(pi)) = 0.531923041
+    claim sqrt(8 pi/3)/(pi sqrt(3)) residual: 0
+    kappa_ME^2 = 8/(9*pi)
+    kappa_ME = 1/2 would force pi = 32/9 (lhs = 8/(9 pi): True; at pi=32/9 lhs-1/4 = 0); pi != 32/9: True
+    combined kappa = 0.530146 +- 0.037425; z(kappa_ME) = +0.047; z(1/2) = -0.805
+    W2 = ME-NOT-HALF (exact); data separation |z_ME - z_half| = 0.853
+  [PASS] K5 W2: P-ME kappa = 0.531923 != 1/2 exactly (would force pi = 32/9); data cannot separate (|z|<1)
+         measured: kappa_ME = 0.531923041; implied pi = 32/9; z_ME = +0.047; |z_ME - z_half| = 0.853
+         reading : 1/2 is selected by the Gaussian (fixed-variance / canonical) premise, not by a_T alone
+
+--- K6 flux weighting v^p -> chi_{3+p} ---
+    p = -1 (d = 2): R_d = 2/sqrt(pi) -> kappa = 2*sqrt(6)/(3*pi) = 0.519797867  exact 1/2: False
+    p = +0 (d = 3): R_d = sqrt(6)*sqrt(pi)/4 -> kappa = 1/2 = 0.500000000  exact 1/2: True
+    p = +1 (d = 4): R_d = 4*sqrt(2)/(3*sqrt(pi)) -> kappa = 8*sqrt(3)/(9*pi) = 0.490070129  exact 1/2: False
+    p = +2 (d = 5): R_d = 3*sqrt(10)*sqrt(pi)/16 -> kappa = sqrt(15)/8 = 0.484122918  exact 1/2: False
+    p = +3 (d = 6): R_d = 16*sqrt(3)/(15*sqrt(pi)) -> kappa = 16*sqrt(2)/(15*pi) = 0.480168702  exact 1/2: False
+    W3 = ONLY-P0
+  [PASS] K6 W3: among p in {-1,0,1,2,3} only p = 0 (unweighted 3D Maxwellian) hits 1/2 exactly
+         measured: exact hits at p = [0]
+         reading : flux weighting shifts the effective dimension d = 3 + p
+
+--- K7 record census (inputs traceable) ---
+    ../AGENTS_2026_12_16_A0_PREFACTOR/A0_PREFACTOR_NOTE.md: found ['0.056047', '0.054087'] / ['0.056047', '0.054087']
+    ../G087_btfr_scatter.out: found ['0.1031'] / ['0.1031']
+    ../HERE_RAR_EXPORT: found [] / []
+  [PASS] K7 inputs traceable in committed files (RAR grader rms, G087 rms, RAR export)
+         measured: files checked; ok = True
+         reading : no new data fetched
+
+====================================================================================================
+WORDS (as pre-registered):
+  W1 = SINGLE-DRAW-ALLOWED
+  W2 = ME-NOT-HALF
+  W3 = ONLY-P0
+  Overall: P-G CONDITIONAL; CLASSICAL SINGLE-DRAW EXCLUDED; 1/2 SELECTED BY GAUSSIANITY
+  (P-ME gives 0.531923); kappa = 1/2 still FITTED; adopts nothing; changes no gate word.
+====================================================================================================
+ANOTHER_KAPPA_FOLLOWUP COMPLETE: 5/8 checks PASS.

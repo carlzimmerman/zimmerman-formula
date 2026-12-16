@@ -13,6 +13,12 @@ echo "normal exit=$?"
 echo "== python checks (MUTATE, expected exit 1: C6b fails as declared) =="
 KAPPA3_MUTATE=1 python3 kappa3_checks.py > kappa3_checks_MUTATE.out 2>&1
 echo "mutate exit=$?"
+echo "== follow-up: P-G uniformity + P-ME (normal, expected exit 0) =="
+python3 kappa4_pg_uniformity.py > kappa4_pg_uniformity.out 2>&1
+echo "followup normal exit=$?"
+echo "== follow-up MUTATE (expected exit 1: W1 flips as declared) =="
+KAPPA4_MUTATE=1 python3 kappa4_pg_uniformity.py > kappa4_pg_uniformity_MUTATE.out 2>&1
+echo "followup mutate exit=$?"
 
 cd "$LEAN" || exit 2
 echo "== lake build AnotherKappa =="

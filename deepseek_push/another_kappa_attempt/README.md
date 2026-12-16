@@ -30,3 +30,12 @@ Files:
   `kappa3_results_MUTATE.json` — the checks and outputs (C1–C11).
 - `AnotherKappa.lean` — canonical Lean certificate source.
 - `build.sh` — reproduction (python normal + MUTATE, lake build, axioms, sorry check).
+
+Follow-up (`FOLLOWUP.md`, `FROZEN_CRITERIA_FOLLOWUP.md`, `kappa4_pg_uniformity.py`): the literal
+classical single-draw reading of P-G is excluded by the record's SPARC RAR scatter (predicted
+0.104975 dex vs observed total 0.056047 dex; W1 `SINGLE-DRAW-EXCLUDED`; sample-averaged
+refinement 0.075831 dex still above observed total); it survives only as an ensemble/quantum
+statement (or N_cells >= 3.5, ell_c/R <= 0.30 for a <=30% contribution). Rival max-entropy-at-
+fixed-mean principle P-ME gives kappa_ME = 0.531923 != 1/2 exactly (W2 `ME-NOT-HALF`), so 1/2 is
+selected by the Gaussian (fixed-variance) premise, not by a_T alone. Flux weighting v^p maps
+chi_3 to chi_{3+p}; only p = 0 hits 1/2 (W3 `ONLY-P0`). kappa = 1/2 still FITTED.
