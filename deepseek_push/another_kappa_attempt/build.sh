@@ -27,7 +27,14 @@ echo "build exit=$?"
 echo "== #print axioms (installed copy) =="
 lake env lean AnotherKappa.lean > "$HERE/AnotherKappa_axioms.out" 2>&1
 echo "axioms exit=$?"
+echo "== lake build AnotherKappaFollowup =="
+lake build AnotherKappaFollowup
+echo "followup build exit=$?"
+lake env lean AnotherKappaFollowup.lean > "$HERE/AnotherKappaFollowup_axioms.out" 2>&1
+echo "followup axioms exit=$?"
 echo "== sorryAx count in axioms capture =="
 grep -c "sorryAx" "$HERE/AnotherKappa_axioms.out" || true
+grep -c "sorryAx" "$HERE/AnotherKappaFollowup_axioms.out" || true
 echo "== axiom lines =="
 grep "depends on axioms" "$HERE/AnotherKappa_axioms.out" || true
+grep "depends on axioms" "$HERE/AnotherKappaFollowup_axioms.out" || true

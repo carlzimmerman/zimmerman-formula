@@ -80,6 +80,20 @@ as declared.
   indistinguishable (z +0.05 vs -0.81). A future ~3% a0 determination separates them.
 - kappa = 1/2 remains **FITTED**; nothing adopted; no gate word changed.
 
+## 4 · Lean certificate for the P-ME inequality
+
+`AnotherKappaFollowup.lean` (installed as the separate lake library `AnotherKappaFollowup`,
+defaultTargets unchanged; `lake build AnotherKappaFollowup` exit 0, `lake env lean` exit 0):
+
+- `laplace_rival_sq`: (2 sqrt(2)/(3 sqrt(pi)))^2 = 8/(9 pi);
+- `laplace_rival_not_half`: 2 sqrt(2)/(3 sqrt(pi)) != 1/2 (equality forces pi = 32/9, rational;
+  uses `irrational_pi`).
+
+Both theorems print axioms `{propext, Classical.choice, Quot.sound}`, no `sorryAx`. This certifies
+the P-ME inequality only (scope: the script-level scatter test and P-ME's premise remain named
+statistical statements, not derivations).
+
 Files added: `FROZEN_CRITERIA_FOLLOWUP.md`, `kappa4_pg_uniformity.py`,
 `kappa4_pg_uniformity.out`, `kappa4_pg_uniformity_MUTATE.out`, `kappa4_results.json`,
-`kappa4_results_MUTATE.json`, `FOLLOWUP.md`.
+`kappa4_results_MUTATE.json`, `FOLLOWUP.md`, `AnotherKappaFollowup.lean`,
+`AnotherKappaFollowup_axioms.out`, `AnotherKappaFollowup_build.out`.

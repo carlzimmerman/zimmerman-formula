@@ -38,4 +38,6 @@ refinement 0.075831 dex still above observed total); it survives only as an ense
 statement (or N_cells >= 3.5, ell_c/R <= 0.30 for a <=30% contribution). Rival max-entropy-at-
 fixed-mean principle P-ME gives kappa_ME = 0.531923 != 1/2 exactly (W2 `ME-NOT-HALF`), so 1/2 is
 selected by the Gaussian (fixed-variance) premise, not by a_T alone. Flux weighting v^p maps
-chi_3 to chi_{3+p}; only p = 0 hits 1/2 (W3 `ONLY-P0`). kappa = 1/2 still FITTED.
+chi_3 to chi_{3+p}; only p = 0 hits 1/2 (W3 `ONLY-P0`). kappa = 1/2 still FITTED. Lean for the
+rival inequality: `AnotherKappaFollowup.lean` (2 theorems, `laplace_rival_not_half`, axioms
+`{propext, Classical.choice, Quot.sound}`).
