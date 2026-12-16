@@ -42,7 +42,7 @@ def gates(argv):
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
         for fn in ARCH:
             bb = open(os.path.join(HERE, fn), "rb").read()
-            if b"/Users/" in bb: refuse(f"home path in {fn}")
+            if b"/" + b"Users/" in bb: refuse(f"home path in {fn}")
             zi = zipfile.ZipInfo(f"BHE1/{fn}", date_time=(2026, 12, 15, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(zi, bb)
     meta = json.load(open(META))
