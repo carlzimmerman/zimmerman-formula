@@ -59,8 +59,9 @@ F11 nearest larger group); the tracer velocity bias (QW28 — the wrong sign).
 
 - **(a) an independent group catalogue** (second survey / second finder) — replication; not on
   disk today.
-- **(b) the one-parameter second-argument law test**: freeze sigma^4 = (4/81) G M_ap a0 x
-  10^(beta z(s_q)); fit beta on half A, validate on half B (mean 0, slope 0, held-out R^2).
+- **(b) the one-parameter second-argument law test** — **DONE (QW29, FORM-REPLICATES on both
+  footings; see Addendum)**: sigma^4 = (4/81) G M_ap a0 x 10^(4 beta z(s_q)), beta_A +0.0494
+  (z 9.81), beta_B +0.0607 (z 11.10), z_diff -1.52, held-out slope +0.0036 (z 1.21), R^2_B 0.2304.
 - **(c) a direct age/formation-time measurement** on the same groups (stellar-population ages)
   in place of the quiescent-fraction proxy.
 
@@ -69,3 +70,19 @@ F11 nearest larger group); the tracer velocity bias (QW28 — the wrong sign).
 This is **not a gate row**: the board is unchanged, 10 PASS / 5 FAILS / 2 NOT DECIDED; the
 satellite-quiescence result is the record's B2 second-argument programme. The one signature-ready
 row is still G13a (`OWNER_DECISION_SHEET_2026_12_15.md`).
+
+## Addendum — 22:45 EST, 2026-12-15
+
+- **QW29_FORM_HALVES — FORM-REPLICATES / FORM-REPLICATES** (criteria `259cc46ea3`, result
+  `79eed146cb`): the one-parameter form fitted on half A (5,156 rows) gives beta_A +0.0494
+  (SE 0.0050, z +9.81); on the untouched half B (4,698 rows) beta_B +0.0607 (SE 0.0055,
+  z +11.10), z_diff -1.52, held-out slope on z(s_q) +0.0036 (z +1.21), R^2_B 0.2304. Controls
+  K1 0/200, T1 bites. 4 beta = 0.20-0.24 -> effective a0 x 1.58-1.75 per SD of s_q.
+- **GQS1_group_quiescence_note** (Claude; criteria `1f9251e7e6`; Zenodo DOI
+  10.5281/zenodo.25266423): the QW18-QW29 lane table written up as a working paper; every
+  number read from the committed results; Lean 13 theorems (+ negated twin 13/13 fails);
+  not a gate row.
+- **BHE1_a0_hole_entropy_note** (Claude; criteria e59ee3619c; Zenodo DOI 10.5281/zenodo.25264367):
+  CERTIFIED — entropy of the Schwarzschild hole whose surface gravity is a0.
+- Monkey lab: x5 and x6 stopped by Carl at gen 16,048 / 14,922 (states saved); x7, x8, x9
+  continue (0 clicks).
