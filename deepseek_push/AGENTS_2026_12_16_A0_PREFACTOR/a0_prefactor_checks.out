@@ -1,0 +1,72 @@
+== A1 dictionary (sympy exact) ==
+[PASS] S1 a0^2 = Lambda c^4/(32 pi) 
+[PASS] S2 Lambda = 32 pi a0^2/c^4 
+[PASS] S3 kappa_sg = c^2 sqrt(Lambda/3) = c H_Lam 
+[PASS] S4 kappa_sg = sqrt(32 pi/3) a0 
+[PASS] S5 kappa_sg = sqrt(8 pi/3) c sqrt(G rho) 
+[PASS] S6 Z2 = 2 Z 
+   Z = sqrt(8pi/3) = 2.894405018;  Z2 = sqrt(32pi/3) = 5.788810036
+   canonical: H_Lam 1.807422e-18 s^-1; kappa_sg 5.418514e-10 m/s^2; rho_Lam 5.842446e-27 kg/m^3; L 1.658675e+26 m; a0 9.360324825028e-11
+[PASS] N1 canonical a0 reproduces the record footing (9.360324825028e-11 vs 9.360324825028e-11)
+   alt: H_Lam 2.184285e-18 s^-1; kappa_sg 6.548322e-10 m/s^2; rho_Lam 8.532855e-27 kg/m^3; L 1.372497e+26 m; a0 1.131203541441e-10
+[PASS] N1 alt a0 reproduces the record footing (1.131203541441e-10 vs 1.131203541441e-10)
+   brief's 0.97e-10 vs canonical a0: ratio 1.0363
+
+== Avenue A (Misner-Sharp / unified first law) ==
+[PASS] A1 m_MS(r) = H^2 r^3/(2G) = (4pi/3) rho r^3 (H^2 = 8piG rho/3) 
+[PASS] A2 m_MS(L) = c^2 L/(2G) = c^3/(2 G H_Lam) 
+[PASS] A3 G m_MS(L)/L^2 = c^2/(2L) = kappa_sg/2 
+[PASS] A3b a_at_L = Z a0 = 2.8944 a0 
+[PASS] A4 vacuum ball at R* = c/sqrt(G rho): G m(R*)/R*^2 = (4pi/3) c sqrt(G rho) = (8pi/3) a0 
+[PASS] A5 T_dS S_dS = c^4 L/(2G) = m_MS(L) c^2 
+   G m(L)/L^2 = kappa_sg/2      = 2.709257e-10 =   2.8944 a0
+   k_B T_dS c/hbar (Avenue C)   = 8.623833e-11 =   0.9213 a0
+   vacuum ball at R*            = 7.841687e-10 =   8.3776 a0
+   kappa_sg                     = 5.418514e-10 =   5.7888 a0
+   a0                           = 9.360325e-11 =   1.0000 a0
+   -> no candidate equals a0 without inserting 1/(2 Z2) by hand: AVENUE-A: NO-DERIVATION
+
+== Avenue B (action / symmetry) ==
+[PASS] B1 dimension matrix (G,c,a0,Lambda): rank 3, nullspace dim 1 
+   null vector: [0, 4, -2, 1]  -> the one dimensionless invariant is a0^2/(c^4 Lambda)
+[PASS] B2 invariant a0^2/(c^4 Lambda) = 1/(32 pi) on the a0 = 1/2 c sqrt(G rho) footing 
+[PASS] B3 eps_vac = D a0^2/(16 pi G) => kappa^2 = 16 pi/D 
+[PASS] B4 kappa = 1/2 needs D = 64 pi = 201.0619 (D = 201.0619)
+[PASS] B5 Lambda ell0^2 = 32 pi with ell0 = c^2/a0 
+
+== Avenue C (Unruh / Verlinde / equipartition) ==
+[PASS] C1 k_B T_dS c/hbar = kappa_sg/(2 pi) => kappa = Z/(2 pi) = 0.460658866
+[PASS] C2 kappa_PT^2 = 2/(3 pi) 
+[PASS] C3 Unruh match T_U(a)=T_dS gives a = c^2/L = kappa_sg (2 pi cancels) 
+[PASS] C4 kappa_1/2 / kappa_PT = sqrt(3 pi/8) = 1.085401882
+[PASS] C5 kappa_PT = 1/2 would need pi = 8/3 (kappa_PT 0.460659)
+   de Sitter thermal scale Z/(2 pi)   kappa = 0.460659  (dev from 1/2: -7.87%)
+   Verlinde 1/6 on H_Lam              kappa = 0.482401  (dev from 1/2: -3.52%)
+   Verlinde c H0/6 mapped             kappa = 0.582986  (dev from 1/2: +16.60%)
+   Bekenstein quarter                 kappa = 0.723601  (dev from 1/2: +44.72%)
+   Unruh-dS match / surface gravity   kappa = 2.894405  (dev from 1/2: +478.88%)
+   Tangherlini at R* = 1/(2Z)         kappa = 0.500000  (dev from 1/2: +0.00%)
+
+== A5 what the 1/2 is: a0 = c^2/(2 R*), R* = c/sqrt(G rho) = Z L ==
+[PASS] D1 a0 = c^2/(2 R*) = (1/2) c sqrt(G rho) 
+[PASS] D2 R* = Z L_dS = sqrt(8pi/3) sqrt(3/Lambda) 
+[PASS] D3 r_s = c^2/(2 a0) = R* and G rho r_s^2/c^2 = 1 
+[PASS] D4 K_Sigma = 1/r_s^2 = G rho/c^2 
+[PASS] D5 Lambda ell0^2 = 32 pi with ell0 = c^2/a0 
+[PASS] D6 A Lambda = 32 pi^2 at r_s 
+[PASS] D7 no-go: R* sqrt(Lambda) = sqrt(8 pi) = 5.0133 > sqrt 3 
+   SdS horizon equation x^3/3 - x + 2 M sqrt(Lambda) = 0, x = r sqrt(Lambda); at x = sqrt(8pi): M sqrt(Lambda) = -18.4929
+[PASS] D8 SdS mass for a horizon at R* is negative 
+[PASS] D9 A Lambda at R* = 32 pi^2 = 315.83 > 12 pi = 37.70 
+
+== A6 interpolating-function identities ==
+[PASS] Q1 mu_Q(x)=x/(1+x) and nu(y)=1/2+sqrt(1/4+1/y) are exact duals (nu(y(x)) = x/y) 
+[PASS] Q3 nu ~ 1/sqrt(y) as y->0 and nu-1 ~ 1/y as y->oo 
+[PASS] Q4 mu_Q(1) = 1/2 ; nu(1) = (1+sqrt5)/2 
+   mu_1(x) = 1-(1+x/1)^-1; mu_1(1) = 0.50000; deep slope 1
+   mu_2(x) = 1-(1+x/2)^-2; mu_2(1) = 0.55556; deep slope 1
+   mu_3(x) = 1-(1+x/3)^-3; mu_3(1) = 0.57812; deep slope 1
+   mu_4(x) = 1-(1+x/4)^-4; mu_4(1) = 0.59040; deep slope 1
+[PASS] Q5 mu_n n=1 equals mu_Q 
+[PASS] Q6 mu_n deep limit mu_n/x -> 1 
+[PASS] Q7 mu_std = x/sqrt(1+x^2): 1-mu ~ 1/(2x^2) faster than mu_Q's 1/x 
