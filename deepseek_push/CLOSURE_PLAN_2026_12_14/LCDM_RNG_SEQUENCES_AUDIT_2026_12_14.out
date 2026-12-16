@@ -1,0 +1,52 @@
+# LCDM_RNG_SEQUENCES_AUDIT 2026-12-14 — 37 scripts scanned; 34 RNG entry points
+seed frequency: {'20260925': 1, '0': 23, 'seed': 3, '1': 2, 'SEED': 1, '20260725': 2, '273': 1, '104': 1}
+
+prep_2026/a0z_crossscale/a0z_deepmond_ifu_forecast_2026.py:126  [default_rng(20260925)]  seed=20260925   | rng = np.random.default_rng(20260925)
+prep_2026/a0z_crossscale/a0z_drift_nuisance_dilution_2026.py:679  [default_rng(0)]  seed=0   | rng = np.random.default_rng(0)
+prep_2026/a0z_crossscale/a0z_fork_likelihood_2026.py:651  [default_rng(0)]  seed=0   | rng = np.random.default_rng(0)
+prep_2026/a0z_crossscale/a0z_model_comparison_forecast_2026.py:97  [seed=0]  seed=0   | def draw(dataset=HEAD, prior="uniform", seed=0, ns=NS):
+prep_2026/a0z_crossscale/a0z_model_comparison_forecast_2026.py:101  [default_rng(seed)]  seed=seed   | rng = np.random.default_rng(seed)
+prep_2026/a0z_crossscale/a0z_model_comparison_forecast_2026.py:274  [seed=0]  seed=0   | def evidence(model, err="hon", prior="uniform", dataset=HEAD, use_bounds=False, seed=0):
+prep_2026/a0z_crossscale/a0z_model_comparison_forecast_2026.py:333  [seed=1]  seed=1   | report("M  seed sensitivity (seed=1)", "hon", "uniform")
+prep_2026/a0z_crossscale/a0z_model_comparison_forecast_2026.py:540  [seed=0]  seed=0   | def mc_lnB(pairs, sig, targets=("FLAT", "RISE"), dataset=HEAD, seed=0):
+prep_2026/a0z_crossscale/a0z_prediction_band_2026.py:16  [default_rng(0)]  seed=0   | Cholesky Monte Carlo over (w0,wa), same seed default_rng(0). Regression-checked
+prep_2026/a0z_crossscale/a0z_prediction_band_2026.py:81  [default_rng(0)]  seed=0   | g = np.random.default_rng(0)
+prep_2026/a0z_crossscale/bao_killswitch_a0z.py:77  [default_rng(0)]  seed=0   | g = np.random.default_rng(0)
+prep_2026/a0z_crossscale/bao_killswitch_a0z_2026.py:16  [default_rng(0)]  seed=0   | Cholesky MC over (w0,wa), same seed default_rng(0), same N=400000 (parity with parents).
+prep_2026/a0z_crossscale/bao_killswitch_a0z_2026.py:85  [seed=0]  seed=0   | def mc_pair(w0, sw0, wa, swa, corr, N=400000, seed=0):
+prep_2026/a0z_crossscale/bao_killswitch_a0z_2026.py:88  [default_rng(seed)]  seed=seed   | g = np.random.default_rng(seed)
+prep_2026/a0z_crossscale/bao_razor_desi_forecast.py:13  [default_rng(0)]  seed=0   | Cholesky MC over (w0,wa), same seed default_rng(0). Regression-checked against the
+prep_2026/a0z_crossscale/bao_razor_desi_forecast.py:91  [seed=0]  seed=0   | def mc_pair(w0, sw0, wa, swa, corr, N=400000, seed=0):
+prep_2026/a0z_crossscale/bao_razor_desi_forecast.py:94  [default_rng(seed)]  seed=seed   | g = np.random.default_rng(seed)
+prep_2026/a0z_crossscale/bigwheel_update.py:35  [default_rng(0)]  seed=0   | g=np.random.default_rng(0)
+prep_2026/a0z_crossscale/confront.py:45  [np.random.seed(0)]  seed=0   | np.random.seed(0)
+prep_2026/a0z_crossscale/desi_posterior_a0z.py:10  [default_rng(0)]  seed=0   | NOTE: RNG is SEEDED (default_rng(0)) for reproducibility; results are MC and rerun
+prep_2026/a0z_crossscale/desi_posterior_a0z.py:21  [default_rng(0)]  seed=0   | g = np.random.default_rng(0)
+prep_2026/a0z_crossscale/desi_posterior_a0z_fullband.py:53  [default_rng(0)]  seed=0   | # correlated posterior draw, seed 0 (matches parent script's default_rng(0))
+prep_2026/a0z_crossscale/desi_posterior_a0z_fullband.py:56  [default_rng(0)]  seed=0   | g = np.random.default_rng(0)
+prep_2026/a0z_crossscale/desitter_unruh_horizon_fork_2026.py:83  [default_rng(0)]  seed=0   | rng = np.random.default_rng(0)
+prep_2026/a0z_crossscale/discriminating_power_a0z.py:70  [default_rng(0)]  seed=0   | g = np.random.default_rng(0)                       # seed 0, parity with parent scripts
+prep_2026/a0z_crossscale/footing_honesty_audit.py:86  [default_rng(0)]  seed=0   | g = np.random.default_rng(0)
+prep_2026/a0z_crossscale/forecast_rubin_a0z.py:19  [default_rng(0)]  seed=0   | g=np.random.default_rng(0)
+prep_2026/a0z_crossscale/forecast_rubin_a0z.py:47  [default_rng(1)]  seed=1   | g=np.random.default_rng(1); L=np.linalg.cholesky([[sw0**2,rho*sw0*swa],[rho*sw0*swa,swa**2]])
+prep_2026/a0z_crossscale/galaxy_a0z.py:37  [np.random.seed(0)]  seed=0   | np.random.seed(0)
+prep_2026/a0z_crossscale/jeanneau_perobject_horizon_fork_2026.py:125  [default_rng(SEED)]  seed=SEED   | rng = np.random.default_rng(SEED)
+prep_2026/a0z_crossscale/jeanneau_z09_dec_vs_rise_2026.py:336  [default_rng(20260725)]  seed=20260725   | rng = np.random.default_rng(20260725)
+prep_2026/a0z_crossscale/musedark2_z09_power_2026.py:206  [default_rng(20260725)]  seed=20260725   | RNG = np.random.default_rng(20260725)
+fable_independent_2026/L273_desi_a0z_band.py:53  [default_rng(273)]  seed=273   | rng = np.random.default_rng(273); bands = {}
+hunt_2026/h104_w0wa_from_a0z.py:38  [default_rng(104)]  seed=104   | ck = Check(); rng = np.random.default_rng(104)
+
+default_rng(0) twice gives identical normals: True [0.1257302210933933, -0.1321048632913019]
+
+DESI DR2 combos, a0(3)/a0(0) = sqrt(rho_DE(3)/rho_DE,0) [canonical rho_DE footing]
+  Pantheon+  shared-seed-0: 0.7753 [0.6832, 0.8783]   independent-seed: 0.7752 [0.6841, 0.8782]
+  DESY5      shared-seed-0: 0.7372 [0.6512, 0.8334]   independent-seed: 0.7369 [0.6516, 0.8339]
+  Union3     shared-seed-0: 0.7065 [0.5994, 0.8310]   independent-seed: 0.7062 [0.5999, 0.8317]
+max |median(shared) - median(independent)| = 0.00031
+
+Note: every Cholesky draw in these scripts resets default_rng(0) per dataset, so the three
+SNe combinations reuse the same standard-normal stream. With N=200000 the percentile shift
+is ~1e-4 (negligible); the reuse matters only where a number averages across the combos
+as if their MC errors were independent (desi_posterior_a0z.py SUMMARY averages the sigmas).
+
+Information only; no gate word moves; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
