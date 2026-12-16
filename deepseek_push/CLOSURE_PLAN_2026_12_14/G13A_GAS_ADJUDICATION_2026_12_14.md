@@ -87,5 +87,18 @@ Corrected statement: with real APEC the raw-gas reading is d_M3 = +0.094 +- 0.00
 combined with the raw gas (G13A_LEGACY_RAWGAS). The "+0.116 -> Z +1.32/+1.14" line above is the
 f_nf 0.20 bracket reading, superseded by RAW13b's APEC reading.
 
+## Addendum 2 (2026-12-14): X-COP coverage extended to 5 M3 clusters — median -0.099
+
+`g13a_gas_check_xcop12.py` / `.out`: all 12 X-COP clusters matched to the eRASS1 primary catalogue
+by position (< 3 arcmin) and redshift (|dz| < 0.02). Five match, and all five are M3 by
+MGAS500 (A644 6.72e13, A1644 3.39e13, A3158 5.32e13, A3266 9.00e13, ZW1215 6.28e13):
+log10(cat/XCOP) at the catalogue R500 = -0.099 / -0.139 / -0.106 / -0.047 / -0.074
+(median **-0.099**, rms 0.031; at X-COP's own R500 median -0.111). The other seven X-COP
+clusters (A85, A1795, A2029, A2142, A2255, A2319, RXC1825) are not in the primary catalogue.
+Three independent readings of the M3 gas correction now agree: raw eRASS1 photons with APEC
+**+0.094 +- 0.006** (RAW13b), 5 X-COP profiles **+0.099** (this check), GS4's 2 profile-read
+X-COP rows **+0.122**. The record's +0.005 remains the median of 33 slope-converted
+single-aperture rows.
+
 qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled;
 adopts nothing; changes no gate word.
