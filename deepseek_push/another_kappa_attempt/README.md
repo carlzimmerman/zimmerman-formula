@@ -41,3 +41,21 @@ selected by the Gaussian (fixed-variance) premise, not by a_T alone. Flux weight
 chi_3 to chi_{3+p}; only p = 0 hits 1/2 (W3 `ONLY-P0`). kappa = 1/2 still FITTED. Lean for the
 rival inequality: `AnotherKappaFollowup.lean` (2 theorems, `laplace_rival_not_half`, axioms
 `{propext, Classical.choice, Quot.sound}`).
+
+K5 thermal-vector derivation (`K5_DERIVATION.md`, `FROZEN_CRITERIA_THERMAL.md`,
+`kappa5_thermal_derivation.py`, `ThermalKappa.lean`): the user asked for kappa to be **derived**,
+not left conditional. New structure TVP (stated in full, no adjustable number): the vacuum
+acceleration field is a 3-component canonical degree of freedom in the de Sitter Gibbs state at
+T_dS = hbar H/(2 pi k_B); its one-point law is the max-entropy law at fixed mean energy (the
+Gaussian is now DERIVED, not posited -- sympy Euler-Lagrange + finite Gibbs/KL; Lean
+`maxent_finset`, `maxent_finset_eq`, `kl_nonneg`, `kl_eq_zero_iff`); mean magnitude = a_T =
+c k_B T_dS/hbar; MOND scale = rms. Result: a0 = a_T sqrt(3 pi/8) = (1/2) c sqrt(G rho)
+exactly, kappa = 1/2 with 0 free numerical constants (all from d=3, GH 2pi, Einstein 8pi,
+Friedmann 3). Script 20/20 PASS exit 0; MUTATE d=2 14/20 exit 1 (V4 landing fails);
+`ThermalKappa` lake build exit 0, 8 theorems, axioms [propext, Classical.choice, Quot.sound],
+sorryAx 0. Verdict: **DERIVED-IN-TV COMPLETION**; **CONDITIONAL for frozen v3s** (k01 K2,
+CFG891 N_half=0 stand; kappa = 1/2 stays FITTED there). Rivals: fixed-mean P-ME 0.531923 is not
+a stationary thermal law; Unruh 2 pi reading gives kappa = pi; only d=3 hits 1/2; |Delta z| =
+0.853 between 0.5 and 0.5319 at the record's combined kappa -- not decided today. Open step: J_x
+cubic/quartic are O(1) at the rms (2/3, 1/2); nonlinear one-point law not computed. Adopts
+nothing; changes no gate word; footings never pooled.
