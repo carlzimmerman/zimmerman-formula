@@ -48,7 +48,7 @@ def gates(argv):
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
         items = [(os.path.join(HERE, fn), f"GQS1/{fn}") for fn in ARCH]
         for lane in LANES:
-            out = subprocess.run(["git", "-C", ROOT, "ls-files", lane], capture_output=True, text=True).stdout.split()
+            out = subprocess.run(["git", "-C", ROOT, "ls-tree", "-r", "--name-only", "HEAD", lane], capture_output=True, text=True).stdout.split()
             if not out: refuse(f"no committed files in {lane}")
             items += [(os.path.join(ROOT, rel), f"GQS1/lanes/{rel}") for rel in out]
         for src, arc in items:
