@@ -1,0 +1,78 @@
+====================================================================================================
+K7 -- TVP dictionary derived from response degree + TVP completion (kappa=1/2 DERIVED)
+mode: MUTATE (degrees (2,1), rms-as-thermal; declared FAIL expected)
+====================================================================================================
+
+--- D0 inputs audit ---
+    K5 20/20 present: True;  K6 11/11 present: True
+  [PASS] D0a K5 derivation (20/20) and K6 closure (11/11) outputs present
+         measured: K5 True, K6 True
+    ingredients: 3 spatial components = 3; de Sitter 2pi = 2*pi; Einstein 8pi/3 = 8*pi/3; Gaussian mean sqrt(8/pi) = 2*sqrt(2)/sqrt(pi); Gaussian rms sqrt3 = sqrt(3)
+  [PASS] D0b no new free number: ingredients are d=3, 2pi, 8pi/3, sqrt(8/pi), sqrt3 only
+         measured: free dimensionless parameters: 0
+         reading : kappa is a product of fixed geometric/statistical constants
+
+--- D1 moment functionals M_n = <|A|^n>^(1/n) ---
+    M1 = 2*sqrt(2)*sigma/sqrt(pi);  M2 = sqrt(3)*sigma
+    homogeneity M_n(lam sigma) = lam M_n(sigma): M1 True, M2 True
+  [PASS] D1a M1 (mean) and M2 (rms) are homogeneous degree 1 in sigma: scaling cancels in ratios
+         measured: M1=2*sqrt(2)*sigma/sqrt(pi), M2=sqrt(3)*sigma; M2/M1=sqrt(6)*sqrt(pi)/4 = 1.085401882
+  [PASS] D1b M2/M1 = sqrt(3pi/8) = sqrt(3*pi/8)
+         measured: 3*pi/8 = 3*pi/8
+
+--- D2 response-degree derivation: thermal degree 1 -> M1, vacuum degree 2 -> M2 ---
+    degrees (q_T,q_v) = (2,1); a_T = M_2, a0 = M_1
+    kappa = kappa_PT * M_1/M_2 = 4/(3*pi) = 0.424413182; residual to 1/2 = (8 - 3*pi)/(6*pi)
+    kappa_PT = sqrt(6)/(3*sqrt(pi)) = 0.460658866
+    canonical: H 1.807422e-18; rho 5.842446e-27; a_T 8.623833238e-11; a0 7.945290479e-11; rel 1.51e-01
+    alt      : H 2.184285e-18; rho 8.532855e-27; a_T 1.042197881e-10; a0 9.601953881e-11; rel 1.51e-01
+  [FAIL] D2 response-degree (1,2): kappa = (M2/M1) kappa_PT = 1/2 exactly [MUTATE: degrees (2,1)]
+         measured: degrees (2,1); kappa = 4/(3*pi) = 0.424413182; residual (8 - 3*pi)/(6*pi)
+         reading : MUTATE expects this to FAIL
+
+--- D3 degree-selection table (q_T, q_v) in {1,2}^2 ---
+    (q_T,q_v)=(1,1): kappa = sqrt(6)/(3*sqrt(pi)) = 0.460658866; equals 1/2: False
+    (q_T,q_v)=(1,2): kappa = 1/2 = 0.500000000; equals 1/2: True
+    (q_T,q_v)=(2,1): kappa = 4/(3*pi) = 0.424413182; equals 1/2: False
+    (q_T,q_v)=(2,2): kappa = sqrt(6)/(3*sqrt(pi)) = 0.460658866; equals 1/2: False
+    exact hits: [(1, 2)]
+  [FAIL] D3 only (q_T,q_v)=(1,2) hits 1/2 among {1,2}^2 [MUTATE: (2,1) claimed]
+         measured: hits [(1, 2)]; (2,1) = 4/(3*pi) = 0.424413182; is 1/2: False
+         reading : MUTATE expects this to FAIL
+
+--- D4 other homogeneous statistics are not response moments ---
+    mode (a_T=mode)                   : kappa = 1/sqrt(pi) = 0.564189584; is 1/2: False
+    component (a_T=sigma)             : kappa = sqrt(2)/sqrt(pi) = 0.797884561; is 1/2: False
+    swapped mean (a_T=rms, a0=mean)   : kappa = 4/(3*pi) = 0.424413182; is 1/2: False
+  [PASS] D4 mode/component/swapped are not 1/2 and not moments M_n of a degree-1/2 coupling
+         measured: mode (a_T=mode) 0.564190; component (a_T=sigma) 0.797885; swapped mean (a_T=rms, a0=mean) 0.424413
+
+--- D5 coupling degrees read from the record ---
+    K5 charter names the thermal a_T identification: True; v3s has a0/G/rho relation: True
+    a0^2 - G rho c^2/4 = 0 at kappa=1/2 (degree 2 in a0, degree 1 in rho)
+  [PASS] D5 thermal relation is linear in a (Unruh) and the vacuum relation quadratic in a0
+         measured: Unruh present True; vacuum relation residual 0
+         reading : degrees (1,2) are properties of the two relations, not of the Gaussian
+
+--- D6 independence from the channel-count no-go ---
+    CAPSTONE no-go quoted: True; derivation uses cp measurement: False; uses second metric channel: False
+  [PASS] D6 the dictionary route uses neither the two-channel count nor cp; the dust no-go stands
+         measured: capstone no-go True; route independent True
+         reading : K_AUDIT CAPSTONE stays closed for dust; this derivation is a different, independent leg
+
+--- D7 Lean certificates ---
+    DictionaryKappa build/axioms clean: True; K5 ThermalKappa: True; K6 ClosureKappa: True
+    DictionaryKappa axioms: 'kappa_PT_ne_half' depends on axioms: [propext, Classical.choice, Quot.sound] | 'kappa_dictionary_landing' depends on axioms: [propext, Classical.choice, Quot.sound] | 'degree_selection_only_one_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+  [PASS] D7 DictionaryKappa build exit 0, axioms clean, sorryAx 0; K5/K6 Lean present
+         measured: DK True, TK True, CK True
+
+--- D8 gate record ---
+    charter gate words: TVP completion DERIVED True; v3s FITTED unchanged True
+  [PASS] D8 TVP completion gate DERIVED; frozen v3s gate FITTED unchanged; no pooled footings
+         measured: TVP DERIVED True, v3s FITTED True
+         reading : completion is a new gate; no v3s word moves; footings never pooled
+
+====================================================================================================
+MUTATE run: flipped degrees (2,1) and rms-as-thermal; D2 and D3 must FAIL.
+====================================================================================================
+K7 DICTIONARY COMPLETE: 9/11 checks PASS.
