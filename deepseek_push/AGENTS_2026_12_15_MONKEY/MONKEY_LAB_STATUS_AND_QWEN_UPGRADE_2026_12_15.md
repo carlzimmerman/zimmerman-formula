@@ -57,7 +57,10 @@ rule; the closest failure is now the *family mean* bar on canonical and SPARC's 
    family bar and the failing family z in the prompt; ask for ONE small edit of F_best that fixes
    the named failure ("alt SPARC z = −3.15: prediction too high on SPARC at alt a0") without
    breaking the walls. This is the difference between random generation and iteration.
-   (`qwen_feedback_probe.py` = the first test of this prompt; see its .out.)
+   (`qwen_feedback_probe.py` = the first test of this prompt: ONE call to local Ollama with the
+   best x4 genome, its sealed scores and the alt SPARC z −3.15. **It timed out at 600 s** while
+   x4's own qwen worker held the single Ollama model — the same queue that gives x4 11/124
+   timeouts. Test it when the queue is idle, or pause x4's qwen worker (`--no-qwen` restart).)
 2. **Put the walls in the prompt with a self-check line.** Today only W4 and Newton are hinted.
    49/101 die W1 ghost; 14 die W5 composite constants — both are stated rules the model can
    respect if told them. Require the answer to say why it is ghost-free / elliptic.
