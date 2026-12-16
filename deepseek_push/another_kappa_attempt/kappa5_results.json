@@ -1,0 +1,151 @@
+{
+ "mode": "normal",
+ "checks_total": 20,
+ "checks_failed": 0,
+ "checks": [
+  {
+   "name": "V1a derivation uses only {c, G, rho}; kappa, a0, kappa_law are not inputs",
+   "measured": "input symbols ['G_N', 'c_l', 'rho_L']; kappa simplifies to 1/2",
+   "pass": true,
+   "reading": "TVP-1..3 supply d=3, the GH 2pi, Einstein 8pi, Friedmann 3; nothing is fitted"
+  },
+  {
+   "name": "V1b exact landing a0^2 = G rho c^2 / 4 and kappa = 1/2 (sympy residual 0)",
+   "measured": "residual = 0; kappa = 1/2",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "V1c free numerical constants = 0",
+   "measured": "0 adjustable numbers; 1/2 is an output",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "V2a Gaussian satisfies the fixed-mean-energy Euler-Lagrange equation (residual 0)",
+   "measured": "residual = 0",
+   "pass": true,
+   "reading": "max S = -int f ln f subject to int f = 1, int f |x|^2 = 3 sigma^2  =>  f ~ exp(-lambda |x|^2)"
+  },
+  {
+   "name": "V2b normalization 1 and second moment 3 sigma^2 (sympy exact)",
+   "measured": "int p = 1; E[r^2] = 3*sigma**2",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "V2c Gaussian 3D entropy is (3/2) ln(2 pi e sigma^2); dS/dsigma = 3/sigma, dS/dE = 1/(M sigma^2)",
+   "measured": "S3 = log(2*sqrt(2)*pi**(3/2)*sigma**3) + 3/2; dS/dsigma = 3/sigma",
+   "pass": true,
+   "reading": "dS/dE = (dS/dsigma)/(dE/dsigma) = (3/sigma)/(3 M sigma) = 1/(M sigma^2) = 1/(k_B T) for sigma^2 = k_B T/M"
+  },
+  {
+   "name": "V2d Gibbs/KL inequality sum p ln(p/q) >= 0 for p with the same mean energy; equality at p=q",
+   "measured": "min KL over 4000 same-mean random p = 1.131e-03 (>= 0); KL(q||q) = 0.0e+00",
+   "pass": true,
+   "reading": "q_i = exp(-lambda E_i)/Z maximizes S at fixed mean energy; equality iff p = q"
+  },
+  {
+   "name": "V2e fixed-mean exponential is not stationary for the fixed-mean-energy problem (residual != 0)",
+   "measured": "d/dr ln p_exp + 2 lambda r = -mu + r/sigma**2 + 2/r",
+   "pass": true,
+   "reading": "the physical thermal constraint is the quadratic energy, not the linear magnitude"
+  },
+  {
+   "name": "V3a E[R] = sqrt(8/pi) sigma, E[R^2] = 3 sigma^2, ratio^2 = 3 pi/8 (sympy exact)",
+   "measured": "E[R] = 2*sqrt(2)*sigma/sqrt(pi); E[R^2] = 3*sigma**2; ratio^2 = 3*pi/8",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "V3b ratio independent of sigma (undisturbed by a coth quantum variance factor)",
+   "measured": "d ratio / d sigma = 0",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "V3c higher moments: E[R^4]/E[R^2]^2 = 5/3, CV^2 = 3 pi/8 - 1",
+   "measured": "E[R^4] = 15*sigma**4; kurtosis = 5/3; CV^2 = -1 + 3*pi/8",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "V4a a_T^2 R3^2 = G rho c^2/4 (sympy residual 0)",
+   "measured": "residual = 0",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "V4b both footings: TVP a0 reproduces the record's a0 (rel err < 1e-9) and kappa = 0.5",
+   "measured": "canonical: rel 1.38e-16, kappa 0.500000000000, alt: rel 0.00e+00, kappa 0.500000000000",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "V5a kappa scales linearly with the thermal scale; alpha = 1 (GH frequency) is the physical value",
+   "measured": "kappa(alpha) = alpha/2; slope at 1 = 1/2",
+   "pass": true,
+   "reading": "with a_U = 2 pi a_T (Unruh reading) kappa = pi (V7); the GH 1/(2 pi) is load-bearing"
+  },
+  {
+   "name": "V6 only d = 3 gives kappa = 1/2 exactly (d = 1..6)",
+   "measured": "d=1: 0.577350 ; d=2: 0.519798 ; d=3: 0.500000 ; d=4: 0.490070 ; d=5: 0.484123 ; d=6: 0.480169",
+   "pass": true,
+   "reading": "d=3: sqrt(3) Gamma(3/2)/(sqrt2 Gamma(2)) = sqrt(3 pi/8)"
+  },
+  {
+   "name": "V7a P-ME rival is not 1/2; equality forces pi = 32/9 (rational, impossible)",
+   "measured": "kappa_ME = 2*sqrt(2)/(3*sqrt(pi)) = 0.531923041; kappa_ME^2 = 8/(9*pi); pi needed = []",
+   "pass": true,
+   "reading": "fixed-mean P-ME was ruled out as a thermal ensemble by V2e"
+  },
+  {
+   "name": "V7b Unruh 2pi reading gives kappa = pi exactly (not 1/2); the GH 1/(2pi) is load-bearing",
+   "measured": "kappa_U = pi",
+   "pass": true,
+   "reading": "a_T = c k_B T/\u0127 (thermal frequency carried by c) vs a_U = 2 pi c k_B T/\u0127 (Unruh acceleration)"
+  },
+  {
+   "name": "V7c 2D and 4D Gaussians give 0.519798 and 0.490070, not 1/2",
+   "measured": "kappa_2 = 0.519797867; kappa_4 = 0.490070129",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "V8 record: k01 K2 says the v3s action alone gives outcome 3; CFG891 N_half = 0; TVP is new structure",
+   "measured": "k01 line present True; CFG891 N_half = 0",
+   "pass": true,
+   "reading": "CONDITIONAL for frozen v3s; kappa = 1/2 stays FITTED there; TVP is not read out of the action"
+  },
+  {
+   "name": "V9 J_x nonlinearity is O(1) at the rms: cubic/quadratic = 2/3 = 0.667 (mean 0.614), quartic 0.5",
+   "measured": "cubic/quad rms 0.666667; mean 0.614212; quartic rms 0.500000",
+   "pass": true,
+   "reading": "TVP's Gaussian is leading order (free vacuum sector); the full nonlinear one-point law is NOT computed -- open technical step, no word changed"
+  }
+ ],
+ "footings": {
+  "canonical": {
+   "Omega": 0.6847,
+   "H_Lam": 1.807421796171574e-18,
+   "rho_Lam": 5.842445930612313e-27,
+   "a_T": 8.62383323786258e-11,
+   "a0_tvp": 9.360324825027975e-11,
+   "a0_record": 9.360324825027976e-11,
+   "a0_target": 9.360324825027976e-11,
+   "rel_to_record": 1.380795785695656e-16,
+   "kappa_tvp": 0.49999999999999994
+  },
+  "alt": {
+   "Omega": 1.0,
+   "H_Lam": 2.1842852410855023e-18,
+   "rho_Lam": 8.532855163739318e-27,
+   "a_T": 1.0421978811446008e-10,
+   "a0_tvp": 1.1312035414413022e-10,
+   "a0_record": 1.1312035414413022e-10,
+   "a0_target": 1.1312035414413022e-10,
+   "rel_to_record": 0.0,
+   "kappa_tvp": 0.5
+  }
+ }
+}

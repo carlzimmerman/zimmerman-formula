@@ -1,0 +1,120 @@
+====================================================================================================
+K5 -- thermal-vector derivation of kappa = 1/2 (max entropy at fixed mean energy)
+mode: MUTATE (d=2 landing flipped; declared FAIL expected)
+====================================================================================================
+
+--- V1 derivation-tree audit ---
+    a_T   = sqrt(6)*sqrt(G_N)*c_l*sqrt(rho_L)/(3*sqrt(pi))
+    a_0   = 2*sqrt(6)*sqrt(G_N)*c_l*sqrt(rho_L)/(3*pi)  = 2*sqrt(6)/(3*pi) c sqrt(G rho)
+    kappa = 2*sqrt(6)/(3*pi);  a_0^2 - G rho c^2/4 = G_N*c_l**2*rho_L*(32 - 3*pi**2)/(12*pi**2)
+    input symbols of the two factors (a_T, sqrt(R3^2)): ['G_N', 'c_l', 'rho_L']
+    (sympy simplifies a_T*sqrt(R3^2)/(c sqrt(G rho)) to 2*sqrt(6)/(3*pi); the inputs are what matter)
+  [PASS] V1a derivation uses only {c, G, rho}; kappa, a0, kappa_law are not inputs
+         measured: input symbols ['G_N', 'c_l', 'rho_L']; kappa simplifies to 2*sqrt(6)/(3*pi)
+         reading : TVP-1..3 supply d=3, the GH 2pi, Einstein 8pi, Friedmann 3; nothing is fitted
+  [FAIL] V1b exact landing a0^2 = G rho c^2 / 4 and kappa = 1/2 (sympy residual 0)
+         measured: residual = G_N*c_l**2*rho_L*(32 - 3*pi**2)/(12*pi**2); kappa = 2*sqrt(6)/(3*pi)
+    free numerical constants entering the prediction (beyond d=3, 2pi GH, 8pi Einstein, 3 Friedmann): 0
+  [FAIL] V1c free numerical constants = 0
+         measured: 0 adjustable numbers; 1/2 is an output
+
+--- V2 maximum entropy at fixed mean energy (derives the Gaussian) ---
+    Euler-Lagrange residual ln f + 1 + alpha + lambda r^2 = 0  (lambda = 1/(2*sigma**2), alpha = 3*log(2*pi*sigma**2)/2 - 1)
+  [PASS] V2a Gaussian satisfies the fixed-mean-energy Euler-Lagrange equation (residual 0)
+         measured: residual = 0
+         reading : max S = -int f ln f subject to int f = 1, int f |x|^2 = 3 sigma^2  =>  f ~ exp(-lambda |x|^2)
+    radial pdf p(r) = sqrt(2)*r**2*exp(-r**2/(2*sigma**2))/(sqrt(pi)*sigma**3)
+    int p = 1;  E[r^2] = 3*sigma**2;  E[r^4] = 15*sigma**4
+  [PASS] V2b normalization 1 and second moment 3 sigma^2 (sympy exact)
+         measured: int p = 1; E[r^2] = 3*sigma**2
+    S = -int p ln p dr = log(2*sqrt(2)*pi**(3/2)*sigma**3) + 3/2
+    target (3/2) ln(2 pi e sigma^2) = 3*log(sigma) + 3*log(2)/2 + 3/2 + 3*log(pi)/2
+    dS/dsigma = 3/sigma; with E = (3/2) M sigma^2, dS/dE = 1/(M sigma^2)
+  [PASS] V2c Gaussian 3D entropy is (3/2) ln(2 pi e sigma^2); dS/dsigma = 3/sigma, dS/dE = 1/(M sigma^2)
+         measured: S3 = log(2*sqrt(2)*pi**(3/2)*sigma**3) + 3/2; dS/dsigma = 3/sigma
+         reading : dS/dE = (dS/dsigma)/(dE/dsigma) = (3/sigma)/(3 M sigma) = 1/(M sigma^2) = 1/(k_B T) for sigma^2 = k_B T/M
+    5-state Gibbs test: 4000 random p with E[p]=E[q] (mE = 1.276214393); min sum p ln(p/q) = 1.131e-03; at p=q: 0.0e+00
+  [PASS] V2d Gibbs/KL inequality sum p ln(p/q) >= 0 for p with the same mean energy; equality at p=q
+         measured: min KL over 4000 same-mean random p = 1.131e-03 (>= 0); KL(q||q) = 0.0e+00
+         reading : q_i = exp(-lambda E_i)/Z maximizes S at fixed mean energy; equality iff p = q
+    exponential rival p(r) = mu**3*r**2*exp(-mu*r)/2
+    d/dr ln p + 2 lambda r = -mu + r/sigma**2 + 2/r  (nonzero: not a stationary point of S at fixed <r^2>)
+  [PASS] V2e fixed-mean exponential is not stationary for the fixed-mean-energy problem (residual != 0)
+         measured: d/dr ln p_exp + 2 lambda r = -mu + r/sigma**2 + 2/r
+         reading : the physical thermal constraint is the quadratic energy, not the linear magnitude
+
+--- V3 moments, ratio and scale independence ---
+    E[R] = 2*sqrt(2)*sigma/sqrt(pi);  E[R^2] = 3*sigma**2;  ratio^2 = 3*pi/8
+  [PASS] V3a E[R] = sqrt(8/pi) sigma, E[R^2] = 3 sigma^2, ratio^2 = 3 pi/8 (sympy exact)
+         measured: E[R] = 2*sqrt(2)*sigma/sqrt(pi); E[R^2] = 3*sigma**2; ratio^2 = 3*pi/8
+    d/dsigma ratio = 0  (0: sigma and any quantum coth factor drop out)
+  [PASS] V3b ratio independent of sigma (undisturbed by a coth quantum variance factor)
+         measured: d ratio / d sigma = 0
+  [PASS] V3c higher moments: E[R^4]/E[R^2]^2 = 5/3, CV^2 = 3 pi/8 - 1
+         measured: E[R^4] = 15*sigma**4; kurtosis = 5/3; CV^2 = -1 + 3*pi/8
+
+--- V4 exact landing and footings ---
+    a_T^2 * R3^2 - G rho c^2/4 = G_N*c_l**2*rho_L*(32 - 3*pi**2)/(12*pi**2)
+  [FAIL] V4a a_T^2 R3^2 = G rho c^2/4 (sympy residual 0)
+         measured: residual = G_N*c_l**2*rho_L*(32 - 3*pi**2)/(12*pi**2)
+    canonical: H_lam 1.807421796e-18  a_T 8.623833238e-11  a0(TVP) 9.730953766e-11  kappa 0.519797867489  rel to record 3.96e-02
+    alt      : H_lam 2.184285241e-18  a_T 1.042197881e-10  a0(TVP) 1.175994377e-10  kappa 0.519797867489  rel to record 3.96e-02
+  [FAIL] V4b both footings: TVP a0 reproduces the record's a0 (rel err < 1e-9) and kappa = 0.5
+         measured: canonical: rel 3.96e-02, kappa 0.519797867489, alt: rel 3.96e-02, kappa 0.519797867489
+
+--- V5 independence and scaling ---
+    a_T -> alpha a_T  gives  kappa = 2*sqrt(6)*alpha/(3*pi)  (= alpha/2)
+    d kappa / d alpha at alpha=1: 2*sqrt(6)/(3*pi)
+  [FAIL] V5a kappa scales linearly with the thermal scale; alpha = 1 (GH frequency) is the physical value
+         measured: kappa(alpha) = 2*sqrt(6)*alpha/(3*pi); slope at 1 = 2*sqrt(6)/(3*pi)
+         reading : with a_U = 2 pi a_T (Unruh reading) kappa = pi (V7); the GH 1/(2 pi) is load-bearing
+
+--- V6 d-dimensional census ---
+    d=1: R_d = sqrt(2)*sqrt(pi)/2 = 1.253314137;  kappa_d = 0.577350269;  exact 1/2: False
+    d=2: R_d = 2/sqrt(pi) = 1.128379167;  kappa_d = 0.519797867;  exact 1/2: False
+    d=3: R_d = sqrt(6)*sqrt(pi)/4 = 1.085401882;  kappa_d = 0.500000000;  exact 1/2: True
+    d=4: R_d = 4*sqrt(2)/(3*sqrt(pi)) = 1.063846081;  kappa_d = 0.490070129;  exact 1/2: False
+    d=5: R_d = 3*sqrt(10)*sqrt(pi)/16 = 1.050935853;  kappa_d = 0.484122918;  exact 1/2: False
+    d=6: R_d = 16*sqrt(3)/(15*sqrt(pi)) = 1.042352025;  kappa_d = 0.480168702;  exact 1/2: False
+  [PASS] V6 only d = 3 gives kappa = 1/2 exactly (d = 1..6)
+         measured: d=1: 0.577350 ; d=2: 0.519798 ; d=3: 0.500000 ; d=4: 0.490070 ; d=5: 0.484123 ; d=6: 0.480169
+         reading : d=3: sqrt(3) Gamma(3/2)/(sqrt2 Gamma(2)) = sqrt(3 pi/8)
+
+--- V7 rival ensembles / alternative thermal readings ---
+    P-ME fixed-mean exponential: kappa = 2*sqrt(2)/(3*sqrt(pi)) = 0.531923041; squared = 8/(9*pi)
+    Unruh 2pi reading (a_U = 2pi a_T = cH): kappa = 4*sqrt(6)/3 = 3.265986324
+    2D Rayleigh: kappa = 2*sqrt(6)/(3*pi) = 0.519797867
+    4D: kappa = 8*sqrt(3)/(9*pi) = 0.490070129
+  [PASS] V7a P-ME rival is not 1/2; equality forces pi = 32/9 (rational, impossible)
+         measured: kappa_ME = 2*sqrt(2)/(3*sqrt(pi)) = 0.531923041; kappa_ME^2 = 8/(9*pi); pi needed = []
+         reading : fixed-mean P-ME was ruled out as a thermal ensemble by V2e
+  [FAIL] V7b Unruh 2pi reading gives kappa = pi exactly (not 1/2); the GH 1/(2pi) is load-bearing
+         measured: kappa_U = 4*sqrt(6)/3
+         reading : a_T = c k_B T/ħ (thermal frequency carried by c) vs a_U = 2 pi c k_B T/ħ (Unruh acceleration)
+  [PASS] V7c 2D and 4D Gaussians give 0.519798 and 0.490070, not 1/2
+         measured: kappa_2 = 0.519797867; kappa_4 = 0.490070129
+
+--- V8 record guard (frozen v3s action) ---
+    k01 README: outcome-3 / no-equation line present? True
+    CFG891: N_half = 0
+  [PASS] V8 record: k01 K2 says the v3s action alone gives outcome 3; CFG891 N_half = 0; TVP is new structure
+         measured: k01 line present True; CFG891 N_half = 0
+         reading : CONDITIONAL for frozen v3s; kappa = 1/2 stays FITTED there; TVP is not read out of the action
+
+--- V9 limitation (honesty) ---
+    (frozen charter quoted the cubic/quadratic ratio at the per-component sigma, 0.385;
+     the magnitude's rms is R = sqrt3 sigma = a0, where the ratio is 2/3 = 0.667; the mean
+     magnitude is 0.9213 a0, ratio 0.614.  All O(1); no word changes.)
+    y - ln(1+y) = y**4/4 - y**3/3 + y**2/2
+    J_x cubic/quadratic at R = a0 (rms): (2/3) = 0.666667
+    J_x cubic/quadratic at R = mean = sqrt(8/(3 pi)) a0: 4*sqrt(6)/(9*sqrt(pi)) = 0.614212
+    J_x quartic/quadratic at R = a0: (1/2) = 0.500000
+  [PASS] V9 J_x nonlinearity is O(1) at the rms: cubic/quadratic = 2/3 = 0.667 (mean 0.614), quartic 0.5
+         measured: cubic/quad rms 0.666667; mean 0.614212; quartic rms 0.500000
+         reading : TVP's Gaussian is leading order (free vacuum sector); the full nonlinear one-point law is NOT computed -- open technical step, no word changed
+
+====================================================================================================
+MUTATE run: the declared landing flip (d = 2) must fail V4; see above.
+    mutants printed above: kappa_ME = 0.531923, kappa_U = 3.265986, kappa_2 = 0.519798
+====================================================================================================
+K5 THERMAL COMPLETE: 14/20 checks PASS.
