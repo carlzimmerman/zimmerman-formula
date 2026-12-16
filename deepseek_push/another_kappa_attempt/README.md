@@ -59,3 +59,20 @@ a stationary thermal law; Unruh 2 pi reading gives kappa = pi; only d=3 hits 1/2
 0.853 between 0.5 and 0.5319 at the record's combined kappa -- not decided today. Open step: J_x
 cubic/quartic are O(1) at the rms (2/3, 1/2); nonlinear one-point law not computed. Adopts
 nothing; changes no gate word; footings never pooled.
+
+K6 closure theorem (`K6_CLOSURE.md`, `FROZEN_CRITERIA_K6.md`, `kappa6_closure.py`,
+`ClosureKappa.lean`): mathematical closure of the derivation question. (i) Among isotropic
+max-entropy energies |A|^p in d dimensions with integer d,p in 1..6, ONLY (d,p)=(3,2) [3 spatial
+dimensions + quadratic energy = Gaussian] gives kappa=1/2 exactly (near misses d=2,p=4 0.500476,
+d=3,p=1 0.531923, d=4,p=2 0.490070, d=1,p=2 0.577350). (ii) For the 3D Gaussian, ONLY the
+dictionary (a_T=mean magnitude, a0=rms) hits 1/2; exact alternatives are different numbers
+(rms-time sqrt(2/(3pi))=0.460659; mode-time 1/sqrt(pi)=0.564190; component-time sqrt(2/pi)=
+0.797885; swapped 4/(3pi)=0.424413); equality forces pi=8/3,4,8 (irrational_pi; Lean
+ClosureKappa 3 theorems, build exit 0, axioms standard, sorryAx 0). The dictionary is
+irreducible: both moments scale with sigma and the frozen v3s action has no T_dS/a_T.
+(iii) Mechanisms closed: log-branch monodromy n=S_dS/16~2e121 (dense grid); Euler identity
+a0^2 V4/G=kappa^2 S_dS (rewriting; 1/2 <-> S_dS/4); six-conversion horizon menu pi-parity.
+Verdict: CLASSIFICATION-UNIQUE (3,2), DICTIONARY-UNIQUE IRREDUCIBLE, MECHANISMS-CLOSED;
+kappa=1/2 is a theorem of the Thermal-Vector Completion (K5) and UNDERIVABLE in frozen v3s
+(modulus; k01 K2, CFG891 N_half=0, KPE1/D4F1/SGL1); kappa=1/2 FITTED in v3s; adopts nothing;
+changes no gate word; footings never pooled.
