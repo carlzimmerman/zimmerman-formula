@@ -14,7 +14,7 @@ kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes 
   8958`; first save gen 8,959 at 07:05 (one gen ≈ 1–2 min under the present 6-engine load).
 - Status at 07:03–07:05 EST: x7 gen 3,184 hall 43 (search 110.2, last hall gen 930); x8 gen
   1,792 hall 42 (search 14.46, last hall gen 1,755 — new since gen 501); x9 gen 8,988 hall 2
-  (search 2.28); x10 gen 8,935 hall 1 (search 2.18); x11 gen 8,959; click v3 435,240 gen /
-  174,120,400 evals, hall 140, **0 clicks** (last: ALL|alt best 0.8588 vs null 0.8803; G2|canonical
-  0.634 vs null 0.744; G11a|canonical 0.728). x5, x6 stopped earlier (states saved).
+  (search 2.28); x10 gen 8,935 hall 1 (search 2.18); x11 gen 8,959; click v3 445,534 gen /
+  178,213,600 evals (07:07), hall 140, **0 clicks** (progress 07:07: ALL|alt best 0.859 vs null
+  0.880). x5, x6 stopped earlier (states saved).
 - Load average 13.7 before the clone; 6 engines after (x7, x8, x9, x10, x11, click v3).
