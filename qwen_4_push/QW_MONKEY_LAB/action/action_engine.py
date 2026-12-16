@@ -115,7 +115,10 @@ def derive(t):
     except Exception as ex:                                       # any sympy/mpmath failure on a genome is a dead genome
         return None, dict(wall='derive: ' + type(ex).__name__, F='?', n_ops=99)
     finally:
-        signal.alarm(0); signal.signal(signal.SIGALRM, old)
+        try:
+            signal.alarm(0); signal.signal(signal.SIGALRM, old)
+        except SlowGenome:            # D13: an alarm delivered at the boundary (the result already exists) is dropped
+            signal.alarm(0); signal.signal(signal.SIGALRM, old)
 
 def has_var(t):
     if t[0] in ('z', 'q', 'p'): return True

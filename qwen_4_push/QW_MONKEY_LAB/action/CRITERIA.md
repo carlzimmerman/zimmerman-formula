@@ -117,3 +117,9 @@ Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; 
   - x9 = `--rows xcop --phi --pvar comp --fit click --max-ops 200`, resumed from the copied x4 state.
   - x5 and x6 continue (not retired by this D).
 - **Smoke.** x9 on resume must print the resume generation (6,445) and its first generation must pass the launch check (process alive, log line written).
+
+## D13 (2026-12-16): derive() trailing-alarm race fix (no rule change)
+- **Why.** Run x7 (pid 80300) died at 10:55 EST after ~19 h with an uncaught SlowGenome raised inside the `finally` of `derive()`: the 10 s SIGALRM was delivered at the boundary just after the derivative result existed (traceback in `action_runs/x7.log`); state saved at gen 3,948.
+- **Change.** In `derive()`'s finally: wrap `signal.alarm(0); signal.signal(SIGALRM, old)` in `try/except SlowGenome` and retry the same line once. Nothing else changed (walls, fitness, click rule, split untouched). Running processes keep the old code until they restart; resumed and new runs get this.
+- **Checks.** derive leaf/add unchanged (n_ops 1 / 5; wall W4); a _derive patched to sleep 10.4 s returns W7 (SlowGenome caught); a fake signal object raising SlowGenome on the finally call returns the result (3 calls).
+- **Runs.** x7 restarted 10:57 from state gen 3,948 (pid 95324), log `resuming x7 at generation 3948`.
