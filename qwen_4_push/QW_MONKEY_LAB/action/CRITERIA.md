@@ -106,3 +106,14 @@ Termination line: qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; 
 - **Not adopted.** S6 (x1 and x4 were different variables, not copies). S7 (no per-row satellite quiescence exists for SPARC or X-COP).
 - **Smoke.** The form-B control reproduces the law, 10.4554 / 8.9940. The score falls over 3 generations.
 - **Run.** x5 = `--rows xcop --phi --pvar comp --fit click --max-ops 35`. x4 is retired once x5 runs.
+
+## D12 (2026-12-15, frozen before runs x7, x8, x9; from the DeepSeek max-ops diagnosis, authorised by Carl's decision): W8 cap raised; x9 warm-starts from x4's saved population
+- **Why.** Re-scoring the three incumbents with the engine's own functions on their own state and split (read-only): the D11 click fitness is 246.07 for x5's incumbent (search-half zmax 17.0 / 17.1) and 227.64 for x6's (15.0 / 16.5), but **about 2-3 for x4's champion** (95-105 ops; search-half zmax 1.76 / 2.48). The D11 objective already contains a near-click genome. In x4's entire 6,445-generation run the best genome with <= 35 ops ever found had click fitness 405.7 (gen 54); the first genome with family zmax < 10 had 43 ops; the zmax 2.4-5 region sits at 67-105 ops. The W8 cap of 35 is what fences x5 and x6 out of the basin.
+- **Change.** W8 cap (D11 S2) is raised for the new runs: `--max-ops 200` (a genome above 200 sympy ops is dead). Everything else is unchanged: the D11 click fitness, the walls W1-W8, the split and seed, the click rule, the reseal test.
+- **Warm start (x9).** A new run may start from another run's saved population: x9 copies `action_runs/x4/state.pkl` (gen 6,445; the 60-member population including the gen-2429 champion) into `action_runs/x9/state.pkl` before launch. Same data, same split (seed 20261214), same target XCOP-P. At copy time the incumbent score stored in the copied state is recomputed under the D11 click fitness (x4's stored 2.66 was a chi score) so that the resume's improvement test compares like with like.
+- **Runs.**
+  - x7 = `--rows xcop --phi --pvar comp --fit click --max-ops 200` (fresh; same seed);
+  - x8 = `--rows xcop --phi --pvar depth --fit click --max-ops 200` (fresh; same seed);
+  - x9 = `--rows xcop --phi --pvar comp --fit click --max-ops 200`, resumed from the copied x4 state.
+  - x5 and x6 continue (not retired by this D).
+- **Smoke.** x9 on resume must print the resume generation (6,445) and its first generation must pass the launch check (process alive, log line written).
