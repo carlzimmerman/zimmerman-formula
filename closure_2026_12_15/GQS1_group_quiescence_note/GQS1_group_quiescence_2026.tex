@@ -1,0 +1,84 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Groups With More Quiescent Satellites Move Faster Than Their Stars Predict\\[4pt] \large A Pre-Registered Lead in 9,854 DESI DR1 Galaxy Groups, Replicated on an Untouched Half of the Sky}
+\author{Carl P.\ Zimmerman\\ \small Briar Creek Tech}
+\date{15 December 2026 \quad (note GQS1)}
+\begin{document}
+\maketitle
+\noindent\textbf{AI-assisted research programme; not peer reviewed. Information only: a lead, not a verdict. Every lane below froze its criteria, words and controls in a commit before its numbers existed. The interpolation law is unchanged and no registered gate result moves. $\kappa = 1/2$, the share 5.41 and $L_*$ are fitted; the canonical and alt footings are never pooled; this note adopts nothing.}
+
+\section*{On this page}
+\begin{enumerate}
+\item \textbf{The test.} In the deep regime of the programme's law (form~B), a group's line-of-sight dispersion is set by its baryons alone: $\sigma_\mathrm{law}^4 = \tfrac{4}{81} G M_b a_0$. We compare that with the measured dispersion of DESI DR1 Bright Galaxy Survey groups, stars only.
+\item \textbf{The finding.} At fixed stellar mass, groups whose \emph{satellites} are more often quiescent have larger dispersion than the law predicts: +0.0543 dex in $\sigma$ per standard deviation of the satellite quiescent fraction $s_q$ (SE 0.0037, $z = +14.63$, 9,854 groups), after controls for mass, richness, size, redshift, central dominance, magnitude gap, colour and local environment. In $\sigma^4$ that is a factor $\approx 1.65$ per SD.
+\item \textbf{It replicates.} Fitted on one half of the sky (5,156 groups) the coefficient is +0.0494 ($z = +9.81$); on the untouched other half (4,698 groups) it is +0.0607 ($z = +11.10$). The halves differ by $-1.52\sigma$, and with the first half's coefficients the second half has no leftover trend ($z = +1.21$). Word: \textbf{FORM-REPLICATES}.
+\item \textbf{What it is not.} Not the group finder or the halo mass, not the aperture, not the central galaxy, not projected phase space, not group structure, not the local environment, not modelled hot gas or an old-population mass-to-light ratio, and not a tracer velocity bias (within a group the quiescent satellites are \emph{colder}).
+\item \textbf{What it might be.} Three readings stand: a second argument of the law set by the group's assembly state; unmodelled cold or intragroup baryons that track satellite quiescence; or a remaining estimator effect. This note does not choose.
+\end{enumerate}
+
+\section{Data and the residual}
+The sample is the DESI DR1 value-added group catalogue of the Bright Galaxy Survey, v1.0 \cite{DESIDR1,BGSGroups}. Groups need at least five spectroscopic velocity members at $0.02 \le z \le 0.25$; velocities are clipped three times at $3\sigma$ with the gapper estimator, and $50 \le \sigma_\mathrm{obs} \le 1500$\,km\,s$^{-1}$. The baryonic mass $M_b$ is the catalogue's weighted stellar mass of all members (no gas is added; missing gas is part of what the residual measures), and a regime cut keeps groups with $G M_b/R_\mathrm{rms}^2 < 0.5\,a_0$. The residual is $r = \log_{10}\sigma_\mathrm{obs} - \log_{10}\sigma_\mathrm{law}$, with $a_0 = 9.3603\times10^{-11}$\,m\,s$^{-2}$ (canonical, $a_0 = \tfrac12 c\sqrt{G\rho_\Lambda}$) or $1.1312\times10^{-10}$\,m\,s$^{-2}$ (alt, $cH_0/\sqrt{32\pi/3}$). Halo-model quantities from the catalogue are forbidden as features.
+
+On average the groups are faster than the law with stars alone (QW18, its test half of the sky): mean $r = +0.2376$ dex (canonical) and $+0.2170$ dex (alt), about a factor 8.9 in $\sigma^4$ on the canonical footing. This mean offset is the known baryon-deficit question and is not the subject here; this note is about the \emph{scatter} around it. Because $a_0$ enters $r$ only as a constant, it is absorbed by each regression's intercept: the slopes below are identical on both footings, which are still reported separately.
+
+\section{The lanes}
+\begin{center}
+\small
+\begin{tabular}{llp{9.2cm}}
+\toprule
+lane & word & result \\
+\midrule
+QW19 & COMBINED-FOUND & blind feature search on half A, tested on half B: $z = +27.08$, $R^2_B = 0.0776$; the quiescent fraction is a stable feature \\
+QW20 & SECOND-ARGUMENT-LEAD & neither modelled hot gas nor an old-population $M/L$ (would need $>10\times$) absorbs it \\
+QW21 & CONFOUNDER-CLEARED & full-sample quiescent fraction +0.0655 dex/SD ($z = +28.42$); adding the finder's halo mass and its square leaves +0.0473 ($z = +27.80$) \\
+QW23 & APERTURE-ROBUST & aperture 250\,kpc: +0.0836 ($z = +17.15$); 1000\,kpc: +0.0473 ($z = +22.71$) \\
+QW24 & SATELLITES-DRIVE & satellites $s_q$ +0.0730 ($z = +33.39$); central galaxy's quiescence -0.0134 ($z = -5.28$) \\
+QW25 & SURVIVES-PHASE-SPACE & a projected phase-space (infall-time) proxy does not absorb $s_q$ \\
+QW26 & SURVIVES-STRUCTURE & size, concentration, central dominance, gap and colour do not absorb $s_q$ \\
+QW27 & SURVIVES-ENVIRONMENT & full model E with local density ($z = +9.02$) and nearest larger group ($z = +10.09$): $s_q$ +0.0543, SE 0.0037, $z = +14.63$ \\
+QW28 & BIAS-WRONG-SIGN & in the 2,723 groups with $\ge3$ quiescent and $\ge3$ star-forming survivors, $\langle\log_{10}(\sigma_q/\sigma_{sf})\rangle = -0.0873$ ($z = -16.58$): quiescent satellites are colder; adding it leaves $s_q$ +0.0857 ($z = +13.01$) \\
+QW29 & FORM-REPLICATES & one-parameter form, half A to half B (below) \\
+\bottomrule
+\end{tabular}
+\end{center}
+The anisotropy lane (QW22) had too few groups with the needed data and is not evaluable. Each lane's frozen criteria name its own controls (a full-sample reproduction, a permutation of the feature, a planted-signal twin); the words above are the ones the lanes printed under those controls. In QW29 all three passed: the reproduction is exact, 0 of 200 permutations reach $z \ge 3$, and the planted twin is caught.
+
+\section{The out-of-sample test (QW29)}
+The one-parameter second-argument form is
+\begin{equation}
+\sigma_\mathrm{law}^4 = \tfrac{4}{81}\, G M_b\, a_0 \times 10^{\,4\beta\, z(s_q)},
+\end{equation}
+with $z(s_q)$ the standardised satellite quiescent fraction and the model-E controls alongside. The sky is split by HEALPix ($n_\mathrm{side}=8$) pixel parity; every standardisation uses half A only.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & half A (fit) & half B (untouched) \\
+\midrule
+groups & 5,156 & 4,698 \\
+$\beta$ [dex per SD] & +0.0494 & +0.0607 \\
+SE (pixel jackknife) & 0.0050 & 0.0055 \\
+$z$ & +9.81 & +11.10 \\
+$10^{4\beta}$ (effective $a_0$ factor per SD) & 1.58 & 1.75 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The halves differ by $z_\mathrm{diff} = -1.52$. Holding every coefficient at its half-A value and predicting half B, the half-B residual has slope +0.0036 on $z(s_q)$ ($z = +1.21$); the explained variance on half B is $R^2 = 0.2304$ with half-A coefficients against 0.2334 refitted. The frozen word, the same on both footings, is \textbf{FORM-REPLICATES}.
+
+\section{What this does and does not show}
+It shows a large, sky-stable dependence of group dynamics on the state of the satellite population that a baryons-only law with one global $a_0$ does not carry. It does not show that $a_0$ varies, that the law needs a second argument, or that new mass is absent: all three readings above fit these numbers. Three measurements would separate them: an independent group catalogue (a second survey or finder); direct stellar-population ages for the same groups in place of the quiescent-fraction proxy; and a census of cold and intragroup baryons in quiescent-rich groups. A $\Lambda$CDM mock run through the same pipeline is the like-for-like comparison still to be made. This result is not one of the programme's registered gate rows; the board is unchanged.
+
+\section*{Files and reproduction}
+The archive holds this note's frozen criteria (committed before the build), the build script, the facts file, the Lean certificate of the stated comparisons and its negated twin, and every lane folder QW18--QW29 (frozen criteria, departures, scripts, results, controls). The catalogue is public \cite{BGSGroups}.
+
+\begin{thebibliography}{9}
+\bibitem{DESIDR1} DESI Collaboration, Data Release 1 of the Dark Energy Spectroscopic Instrument, arXiv:2503.14745 (2025).
+\bibitem{BGSGroups} DESI DR1 value-added catalogue ``bgs-groups'' v1.0, \url{https://data.desi.lbl.gov/doc/releases/dr1/vac/bgs-groups/}.
+\end{thebibliography}
+\end{document}
