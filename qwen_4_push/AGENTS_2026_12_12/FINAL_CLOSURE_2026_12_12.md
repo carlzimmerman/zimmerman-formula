@@ -764,5 +764,41 @@ but misses in K-ROUTEA, so the kernel attribution (QW8_KERNEL_ATTR) decides whet
   < KiDS groups 2e-6 < SLACS 4e-6 < clusters 3e-5) where q is not; one monotone a_eff(u_Phi)
   could lift clusters + SLACS and lower HUDs together. Word: DEPTH-LAW-FOUND / FAILS.
 
+## 36. SUPERSESSION 24: G11a is UNIVERSAL (NO-GO) by its frozen text — the table read is dead
+
+- **QW11_G11A_READING: UNIVERSAL (NO-GO).** The earliest committed `FROZEN_CRITERIA.md` that
+  states the G11a supply condition is `QW5_G11A_WITNESS` at `8eea034487` (2026-12-12 14:50:49),
+  which states the **universal addition**. The W1-table reading (`QW5_DONOR` `f7c244ed63`,
+  15:12:33) is 22 minutes later — a later criteria file, information only. The universal
+  arithmetic reproduces: A/F = 0.7800433013264 < m_min = 0.836789 can / 0.787286 alt
+  (1.0728x / 1.0093x over); max-flow 56/64 at z = 0.3, 64/64 at z = 0; min-cut
+  952.3587125835415 / 7000.3412504878615 Mpc^3. The observational FBR1 criteria carries no
+  supply condition, so the K1 pair's first statement decides.
+- **Consequence: the D2 read is dead and the tally loses it.** The card is **10 frozen PASS +
+  G0b pending its Lean lane**; G11a is NO-GO. This is the rule working: tests decide, and a
+  test can take a row down. No owner decision was needed — the frozen text fixed the reading.
+
+## 37. SUPERSESSION 25: the single path is dead — the depth law fails on a proved pair collision; the ceiling is what the tests give
+
+- **QW11_Q_DEPTH: ORDER-NOT-VERIFIED + DEPTH-LAW-FAILS.** The record's own rows do not give
+  neon's ordering: the chain fails at SPARC < KiDS (KiDS-ISO -0.293 dex mean, KiDS-G11a
+  -1.093). The exact ceiling of ALL monotone depth laws is t_min = 4.807 S canonical / 4.770 S
+  alt against the bar of 2 (2.40x/2.39x), and the best of 384 geometric-constant evaluations
+  misses by 11.42/11.55 S (5.7x). The ceiling is set by ONE pair, HUD-G10c vs KiDS-G11a (equal
+  to the full eight-family t_min to 1e-15): at 0.501 dex shallower depth the pair needs a
+  0.377 dex swing the wrong way (slope -0.75 dex/dex, flipping to +1.41 dex/dex). A second
+  solver-free obstruction: WB-G2 vs HUD (+0.083 dex = +2.4S can, +0.118 = +3.4S alt). Dropping
+  the HUD family alone drops the ceiling to 1.070/1.477 S — the HUD family is the only family
+  the depth axis cannot carry.
+- **QW9_S14B_FLUX: R2 second half OPEN** — the calculus layer is proved; the ball/S^2 Gauss
+  flux lemma is not, and the six remaining statements are frozen as exact Props, not axioms.
+- **The theory path is now exhausted.** Every live theory move has been run to its obstruction:
+  the depth law fails (above), the G16 one-gate miss widens under the record's own baryons,
+  G11a is UNIVERSAL (NO-GO) by its frozen text, G15 is unreachable at this gamma_hat (floor
+  irreducible), the Bullet condensate has no amplitude, and kappa stays FITTED. The honest card
+  is **10 frozen PASS**. The remaining seven rows are data and test words: G0b (Lean lane
+  pending), G11a (NO-GO), G13a (level +0.239/+0.252, Z 8.6/9.1), G10c (D10c datum count),
+  G15 (DR5 or re-registration), G16 (D16), G2 (DR5 if WAITS).
+
 qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled;
 adopts nothing; changes no gate word.
