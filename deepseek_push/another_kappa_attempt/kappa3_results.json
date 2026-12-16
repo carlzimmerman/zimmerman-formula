@@ -1,0 +1,115 @@
+{
+ "mode": "normal",
+ "checks_total": 15,
+ "checks_failed": 0,
+ "checks": [
+  {
+   "name": "C1a Z = c H / (c sqrt(G rho)) = sqrt(8 pi/3)",
+   "measured": "Z = 2*sqrt(6)*sqrt(pi)/3 = 2.894405018233; square residual = 0",
+   "pass": true,
+   "reading": "Friedmann normalisation H^2 = 8 pi G rho / 3"
+  },
+  {
+   "name": "C1b a_T = c H/(2 pi) = c^2/(2 pi L_dS)",
+   "measured": "a_T = sqrt(6)*sqrt(G_N)*c_l*sqrt(rho_L)/(3*sqrt(pi)); alt form residual = 0",
+   "pass": true,
+   "reading": "thermal acceleration; kappa_PT = Z/(2 pi) = sqrt(8 pi / 3)/(2 pi) = 0.460659"
+  },
+  {
+   "name": "C1c both footings reproduce the record's a0 (rel err < 1e-9)",
+   "measured": "canonical: 0.00e+00, alt: 0.00e+00",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "C2a N* = 1/(2 Z) = sqrt(3/(32 pi)) = sqrt(6)/(8 sqrt(pi))",
+   "measured": "N* = 0.172747074735668; sympy diff1 = 0, N*^2 = 3/(32*pi)",
+   "pass": true,
+   "reading": "minimal relation: 32 pi N^2 - 3 = 0 (N algebraic of degree 2 over Q(pi))"
+  },
+  {
+   "name": "C3a exact implication: if (p/q) Z = 1/2 then pi = 3 q^2/(32 p^2) (rational)",
+   "measured": "substitution residual = 0",
+   "pass": true,
+   "reading": "contradiction with Lin(emann)/irrational_pi: pi is irrational, RHS is rational"
+  },
+  {
+   "name": "C3b rational grid p/q in 1..60: no hit on 1/2 (threshold gap > 1e-6)",
+   "measured": "closest p/q = 9/52, |kappa - 1/2| = 9.547e-04",
+   "pass": true,
+   "reading": "closest in the p/q <= 60 grid is 9/52 -> kappa 0.500955 (gap 9.5e-4); 1/6 gives 0.482401 (Verlinde 1/6)"
+  },
+  {
+   "name": "C4 unique admissible pair among half-integer m in [-3,3]: m = -1/2, alpha^2 = 3/32",
+   "measured": "m=-1/2 -> alpha^2 = 3/32 (rational); every other m has alpha^2 = rational/pi^(nonzero) -> irrational (pi transcendental)",
+   "pass": true,
+   "reading": "so N = sqrt(3/32) pi^(-1/2) = sqrt(6)/(8 sqrt(pi)): every successful derivation carries 1/sqrt(pi)"
+  },
+  {
+   "name": "C5 Gaussian moments and R3 = sqrt(3 pi/8) (quadrature rel err < 1e-10)",
+   "measured": "|E1-exact|/exact 0.00e+00, |E2-exact|/exact 0.00e+00, |R3-exact|/exact 0.00e+00",
+   "pass": true,
+   "reading": "quad epsabs=0 per the lane-pitfall rule; gamma-integrals exact: E[R] = 4 pi (2 pi)^-3/2 * 2"
+  },
+  {
+   "name": "C6a sympy: a_T * sqrt(3 pi/8) = (1/2) c sqrt(G rho)",
+   "measured": "residual = 0",
+   "pass": true,
+   "reading": "kappa = a0/(c sqrt(G rho)) = 1/2 exactly; no chosen constant"
+  },
+  {
+   "name": "C6b landings on both footings (rel err < 1e-9)",
+   "measured": "symbolic residual = 0; numerical rel errors < 1e-9 check = True",
+   "pass": true,
+   "reading": "normal: exact on both footings; MUTATE: d=2 -> residual nonzero, must FAIL"
+  },
+  {
+   "name": "C7 only d = 3 equals 1/2 exactly; sign of kappa_d - 1/2 crosses at d = 3",
+   "measured": "d=1: 0.577350; d=2: 0.519798; d=3: 0.500000; d=4: 0.490070; d=5: 0.484123; d=6: 0.480169",
+   "pass": true,
+   "reading": "d=1 -> 1/sqrt(3)=0.577350, d=2 -> 0.519798, d=3 -> 0.5, d=4 -> 0.490070, d=5 -> 0.484123, d=6 -> 0.480169"
+  },
+  {
+   "name": "C8 among these standard distributions only the 3D Maxwellian lands on 1/2",
+   "measured": "1D half-normal -> 1/sqrt(3)=0.577350; 2D Rayleigh -> 0.519798; 3D Maxwell -> 1/2; exponential -> 0.651470; variance-mean factor 3 pi/8 = 1.17810",
+   "pass": true,
+   "reading": "the variance-mean reading (a0-line as Var = a0 Mean) is a different object and gives 3 pi/8, not 1/2"
+  },
+  {
+   "name": "C9a prediction does not read kappa_law; at kappa_law=0.4 it misses by 25% (falsifiable)",
+   "measured": "kappa_pred = 0.500000000000; rel miss vs 0.4 = 0.250000",
+   "pass": true,
+   "reading": "normal: pred 0.5 -> 25.00% miss; MUTATE d=2: pred 0.500000 -> 25.00% miss (declared)"
+  },
+  {
+   "name": "C10 recomputation matches k05 combined kappa to 2e-4 and 1/2 sits within 1 sigma",
+   "measured": "combined 0.5301 +- 0.0374; z(1/2) = -0.805",
+   "pass": true,
+   "reading": "no discrimination claimed: P-G predicts the canonical 1/2"
+  },
+  {
+   "name": "C11 the 3D-Gaussian moment reading is not in the named closed-class reports",
+   "measured": "ratio-line hits 5, both-hits 0, missing 0",
+   "pass": true,
+   "reading": "the ratio 3pi/8 appears only as kappa_1/2/kappa_PT; no file pairs it with an rms/Maxwell moment"
+  }
+ ],
+ "footings": {
+  "canonical": {
+   "Omega": 0.6847,
+   "H_Lam": 1.807421796171574e-18,
+   "rho_Lam": 5.842445930612313e-27,
+   "a0": 9.360324825027976e-11,
+   "a_T": 8.62383323786258e-11,
+   "rel_to_record": 0.0
+  },
+  "alt": {
+   "Omega": 1.0,
+   "H_Lam": 2.1842852410855023e-18,
+   "rho_Lam": 8.532855163739318e-27,
+   "a0": 1.1312035414413022e-10,
+   "a_T": 1.0421978811446008e-10,
+   "rel_to_record": 0.0
+  }
+ }
+}

@@ -1,0 +1,120 @@
+====================================================================================================
+ANOTHER_KAPPA -- statistical-moment (P-G) attempt and rational / pi-power obstruction
+mode: MUTATE (d=2 landing flipped; declared FAIL expected)
+====================================================================================================
+
+--- C1 dictionary and footings ---
+  [PASS] C1a Z = c H / (c sqrt(G rho)) = sqrt(8 pi/3)
+         measured: Z = 2*sqrt(6)*sqrt(pi)/3 = 2.894405018233; square residual = 0
+         reading : Friedmann normalisation H^2 = 8 pi G rho / 3
+  [PASS] C1b a_T = c H/(2 pi) = c^2/(2 pi L_dS)
+         measured: a_T = sqrt(6)*sqrt(G_N)*c_l*sqrt(rho_L)/(3*sqrt(pi)); alt form residual = 0
+         reading : thermal acceleration; kappa_PT = Z/(2 pi) = sqrt(8 pi / 3)/(2 pi) = 0.460659
+    canonical: H_lam 1.807421796e-18  rho 5.842445931e-27  a0 9.360324825e-11  a_T 8.623833238e-11  a0/aT 1.085401882  rel to record 0.00e+00
+    alt      : H_lam 2.184285241e-18  rho 8.532855164e-27  a0 1.131203541e-10  a_T 1.042197881e-10  a0/aT 1.085401882  rel to record 0.00e+00
+  [PASS] C1c both footings reproduce the record's a0 (rel err < 1e-9)
+         measured: canonical: 0.00e+00, alt: 0.00e+00
+
+--- C2 the target N* ---
+  [PASS] C2a N* = 1/(2 Z) = sqrt(3/(32 pi)) = sqrt(6)/(8 sqrt(pi))
+         measured: N* = 0.172747074735668; sympy diff1 = 0, N*^2 = 3/(32*pi)
+         reading : minimal relation: 32 pi N^2 - 3 = 0 (N algebraic of degree 2 over Q(pi))
+
+--- C3 rational-count obstruction ---
+  [PASS] C3a exact implication: if (p/q) Z = 1/2 then pi = 3 q^2/(32 p^2) (rational)
+         measured: substitution residual = 0
+         reading : contradiction with Lin(emann)/irrational_pi: pi is irrational, RHS is rational
+  [PASS] C3b rational grid p/q in 1..60: no hit on 1/2 (threshold gap > 1e-6)
+         measured: closest p/q = 9/52, |kappa - 1/2| = 9.547e-04
+         reading : closest in the p/q <= 60 grid is 9/52 -> kappa 0.500955 (gap 9.5e-4); 1/6 gives 0.482401 (Verlinde 1/6)
+
+--- C4 pi-power classification: N = alpha pi^m, alpha algebraic ---
+    m =    -3  alpha^2 =               3*pi**5/32  rational=False  float=28.6893
+    m =  -5/2  alpha^2 =               3*pi**4/32  rational=False  float=9.1321
+    m =    -2  alpha^2 =               3*pi**3/32  rational=False  float=2.90684
+    m =  -3/2  alpha^2 =               3*pi**2/32  rational=False  float=0.925275
+    m =    -1  alpha^2 =                  3*pi/32  rational=False  float=0.294524
+    m =  -1/2  alpha^2 =                     3/32  rational=True  float=0.09375
+    m =     0  alpha^2 =                3/(32*pi)  rational=False  float=0.0298416
+    m =   1/2  alpha^2 =             3/(32*pi**2)  rational=False  float=0.00949886
+    m =     1  alpha^2 =             3/(32*pi**3)  rational=False  float=0.00302358
+    m =   3/2  alpha^2 =             3/(32*pi**4)  rational=False  float=0.000962436
+    m =     2  alpha^2 =             3/(32*pi**5)  rational=False  float=0.000306353
+    m =   5/2  alpha^2 =             3/(32*pi**6)  rational=False  float=9.75151e-05
+    m =     3  alpha^2 =             3/(32*pi**7)  rational=False  float=3.104e-05
+  [PASS] C4 unique admissible pair among half-integer m in [-3,3]: m = -1/2, alpha^2 = 3/32
+         measured: m=-1/2 -> alpha^2 = 3/32 (rational); every other m has alpha^2 = rational/pi^(nonzero) -> irrational (pi transcendental)
+         reading : so N = sqrt(3/32) pi^(-1/2) = sqrt(6)/(8 sqrt(pi)): every successful derivation carries 1/sqrt(pi)
+
+--- C5 3D Gaussian moments (standard normal, unit dispersion) ---
+    E[R]   quadrature 1.595769121605731  exact sqrt(8/pi) 1.595769121605731  rel 0.00e+00
+    E[R^2] quadrature 3.000000000000000  exact 3           3.000000000000000  rel 0.00e+00
+    R3 = sqrt(E[R^2])/E[R] = 1.085401881837401  exact sqrt(3 pi/8) = 1.085401881837401  rel 0.00e+00
+  [PASS] C5 Gaussian moments and R3 = sqrt(3 pi/8) (quadrature rel err < 1e-10)
+         measured: |E1-exact|/exact 0.00e+00, |E2-exact|/exact 0.00e+00, |R3-exact|/exact 0.00e+00
+         reading : quad epsabs=0 per the lane-pitfall rule; gamma-integrals exact: E[R] = 4 pi (2 pi)^-3/2 * 2
+
+--- C6 landing identity ---
+  [PASS] C6a sympy: a_T * sqrt(3 pi/8) = (1/2) c sqrt(G rho)
+         measured: residual = 0
+         reading : kappa = a0/(c sqrt(G rho)) = 1/2 exactly; no chosen constant
+    canonical: a_T*R = 9.730953766e-11 vs a0 9.360324825e-11  rel 3.96e-02
+    alt      : a_T*R = 1.175994377e-10 vs a0 1.131203541e-10  rel 3.96e-02
+  [FAIL] C6b landings on both footings (rel err < 1e-9)
+         measured: symbolic residual = sqrt(G_N)*c_l*sqrt(rho_L)*(-3*pi + 4*sqrt(6))/(6*pi); numerical rel errors < 1e-9 check = False
+         reading : normal: exact on both footings; MUTATE: d=2 -> residual nonzero, must FAIL
+
+--- C7 dimension census: d-dimensional Gaussian rms/mean ---
+    d=1: R_d = sqrt(2)*sqrt(pi)/2 = 1.253314137   kappa_d = 0.577350269   kappa_d^2 - 1/4 = 1/12   equals 1/2 exactly: False
+    d=2: R_d = 2/sqrt(pi) = 1.128379167   kappa_d = 0.519797867   kappa_d^2 - 1/4 = -1/4 + 8/(3*pi**2)   equals 1/2 exactly: False
+    d=3: R_d = sqrt(6)*sqrt(pi)/4 = 1.085401882   kappa_d = 0.500000000   kappa_d^2 - 1/4 = 0   equals 1/2 exactly: True
+    d=4: R_d = 4*sqrt(2)/(3*sqrt(pi)) = 1.063846081   kappa_d = 0.490070129   kappa_d^2 - 1/4 = -1/4 + 64/(27*pi**2)   equals 1/2 exactly: False
+    d=5: R_d = 3*sqrt(10)*sqrt(pi)/16 = 1.050935853   kappa_d = 0.484122918   kappa_d^2 - 1/4 = -1/64   equals 1/2 exactly: False
+    d=6: R_d = 16*sqrt(3)/(15*sqrt(pi)) = 1.042352025   kappa_d = 0.480168702   kappa_d^2 - 1/4 = -1/4 + 512/(225*pi**2)   equals 1/2 exactly: False
+  [PASS] C7 only d = 3 equals 1/2 exactly; sign of kappa_d - 1/2 crosses at d = 3
+         measured: d=1: 0.577350; d=2: 0.519798; d=3: 0.500000; d=4: 0.490070; d=5: 0.484123; d=6: 0.480169
+         reading : d=1 -> 1/sqrt(3)=0.577350, d=2 -> 0.519798, d=3 -> 0.5, d=4 -> 0.490070, d=5 -> 0.484123, d=6 -> 0.480169
+
+--- C8 alternative distributions (ratio rms/mean x a_T) ---
+    1D half-normal          : R = sqrt(2)*sqrt(pi)/2 -> kappa = sqrt(3)/3 = 0.577350269  exact 1/2: False  (rms/mean of |N(0,1)|)
+    2D Rayleigh             : R = 2/sqrt(pi) -> kappa = 2*sqrt(6)/(3*pi) = 0.519797867  exact 1/2: False  (rms/mean of chi_2)
+    3D Maxwell              : R = sqrt(6)*sqrt(pi)/4 -> kappa = 1/2 = 0.500000000  exact 1/2: True  (rms/mean of chi_3)
+    exponential magnitude   : R = sqrt(2) -> kappa = 2*sqrt(3)/(3*sqrt(pi)) = 0.651470016  exact 1/2: False  (rms/mean of Exp(1))
+    variance-mean reading: E[R^2]/E[R] = 3/sqrt(8/pi) = 1.879971206; E[R^2]/E[R]^2 = 3*pi/8 (= 3 pi/8), not 1/2 or 1
+  [PASS] C8 among these standard distributions only the 3D Maxwellian lands on 1/2
+         measured: 1D half-normal -> 1/sqrt(3)=0.577350; 2D Rayleigh -> 0.519798; 3D Maxwell -> 1/2; exponential -> 0.651470; variance-mean factor 3 pi/8 = 1.17810
+         reading : the variance-mean reading (a0-line as Var = a0 Mean) is a different object and gives 3 pi/8, not 1/2
+
+--- C9 independence test (kappa_law = 0.4) ---
+    prediction (symbolic) = 2*sqrt(6)/(3*pi) = 0.519797867489
+    contains kappa_law? False;  deviation from kappa_law=0.4: 29.95%
+  [PASS] C9a prediction does not read kappa_law; at kappa_law=0.4 it misses by 25% (falsifiable)
+         measured: kappa_pred = 0.519797867489; rel miss vs 0.4 = 0.299495
+         reading : normal: pred 0.5 -> 25.00% miss; MUTATE d=2: pred 0.519798 -> 29.95% miss (declared)
+
+--- C10 empirical window (k05's two measurements) ---
+    combined kappa = 0.530146 +- 0.037425 (k05: 0.5301 +- 0.0374)
+    1/2 (P-G)      : z = -0.805
+    0.460659 (P-T) : z = -1.857
+    0.482401 (Ver) : z = -1.276
+  [PASS] C10 recomputation matches k05 combined kappa to 2e-4 and 1/2 sits within 1 sigma
+         measured: combined 0.5301 +- 0.0374; z(1/2) = -0.805
+         reading : no discrimination claimed: P-G predicts the canonical 1/2
+
+--- C11 record census (named committed files) ---
+    named files: 8, missing: 0 []
+    lines with '3 pi/8' or '3π/8': 5
+      ../AGENTS_2026_12_09/KAPPA_HORIZON/REPORT.md:66: - κ_½²/κ_2π² = 3π/8 = 1.178097245, so κ_½/κ_2π = √(3π/8) = 1.085401882: the 8.5 % is a transcendental ratio, not a unit choice.
+      ../AGENTS_2026_12_09/KAPPA_HORIZON/REPORT.md:163: - The two coefficients differ by an exact transcendental ratio: κ_½/κ_2π = √(3π/8) = 1.085401882, i.e. κ_½² = 1/4 versus κ_2π² = 2/(3π). No choice of units, of the normalisation of
+      ../AGENTS_2026_12_09/KAPPA_HORIZON/REPORT.md:209: - κ_PT² = 2/(3π); κ_½² = 1/4; κ_½/κ_2π = √(3π/8) = 1.085401882; κ_PT ≠ ½ (would need π = 8/3).
+      ../AGENTS_2026_12_16_A0_PREFACTOR/A0_PREFACTOR_NOTE.md:20: κ_½/κ_2π = √(3π/8) = 1.0854019.
+      ../AGENTS_2026_12_16_A0_PREFACTOR/A0_PREFACTOR_NOTE.md:132: factor √(3π/8) = 1.0854019 (C4), a transcendental ratio.
+    lines with BOTH 3pi/8 and a moment word (rms/Maxwell/mean speed): 0
+  [PASS] C11 the 3D-Gaussian moment reading is not in the named closed-class reports
+         measured: ratio-line hits 5, both-hits 0, missing 0
+         reading : the ratio 3pi/8 appears only as kappa_1/2/kappa_PT; no file pairs it with an rms/Maxwell moment
+
+====================================================================================================
+MUTATE run: the declared landing flip (d = 2) must fail C6b; see above.
+====================================================================================================
+ANOTHER_KAPPA COMPLETE: 14/15 checks PASS.
