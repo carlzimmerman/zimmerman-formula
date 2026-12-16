@@ -48,6 +48,9 @@ class Tab:
                             math.log10(r['V_b']), math.log10(r['r_over_rta']),
                             math.log10(1 + r['z']), float(r['fg'])] for r in rows], float)
         self.sig2 = self.e ** 2 + Q.SINT ** 2
+        # gate rows (G13a level, G2 band) are never training rows: the search must not fit the
+        # datum it will be graded on (DEPARTURES D1)
+        self.train = ~np.isin(self.kind, ('level', 'band'))
 
 
 def load(path=None):
@@ -165,8 +168,12 @@ def datum_tests(tab, f, families, pred):
         m = fmask(tab, 'G2'); idx = np.where(m)[0]
         br = meta['g2_band_R'][f]; x = float(pred[idx[0]]) if len(idx) else float('nan')
         xhi = math.log10(br['R_hi'])
+        # the band is closed at the floor; a numerical 0 (the law's own prediction) must count as
+        # the floor, not as -1e-12 outside it (DEPARTURES D8)
+        TOL = 1e-9
         out['G2'] = dict(pred_log10R=x, R_hi=br['R_hi'], half_dex=br['half_dex'],
-                         band_chi=float(Q.band_chi(x, f)), passed=bool(0.0 <= x <= xhi))
+                         band_chi=float(Q.band_chi(x, f)),
+                         passed=bool(-TOL <= x <= xhi + TOL))
     return out
 
 
@@ -224,5 +231,6 @@ def summarise_targets(tabs, f, families, pred, split, perm, null_pred=None):
                 null_sealed=st['null_sealed'], z=st['family_z'],
                 A=st['A_sealed_lt_law'], B=st['B_sealed_lt_fammean'],
                 C=st['C_sealed_lt_08_nullsealed'], D=st['D_family_z_ok'],
-                datum={k: v['passed'] for k, v in st['datum'].items()},
+                datum={k: dict(passed=v['passed'], **{kk: vv for kk, vv in v.items() if kk != 'passed'})
+                       for k, v in st['datum'].items()},
                 pass_=st['pass_all'])

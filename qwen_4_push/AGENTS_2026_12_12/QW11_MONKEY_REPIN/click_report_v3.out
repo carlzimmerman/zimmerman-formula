@@ -1,0 +1,57 @@
+run v3: 7681 generations, 3072400 formulas evaluated, Qwen 0 parsed / 0 calls
+footings: {"canonical": 9.360324825027975e-11, "alt": 1.1312035414413022e-10}
+targets:  {"ALL": ["SPARC", "SLACS", "X-COP", "KiDS-ISO", "KiDS-G11a", "G13a", "HUD-G10c", "G2"], "G11a": ["SPARC", "KiDS-G11a", "KiDS-ISO"], "G13a": ["SPARC", "G13a", "X-COP"], "CENTRES": ["SPARC", "SLACS", "X-COP"], "G10c": ["SPARC", "HUD-G10c"], "G2": ["SPARC", "G2", "SLACS", "X-COP"]}
+click rule: sealed<law AND sealed<family_means AND sealed<0.8*null_SEALED AND all |z|<=2, BOTH footings; unsealed families by their own datum test
+
+entries: 65; engine/report rule mismatches: 0
+state.pkl: generation 7690, 3076000 formulas evaluated
+
+Current best per target|footing (lower is better; sealed = never-seen third;
+law = R 1; fam = family-mean model; null = the null's SEALED score):
+target|footing        search  sealed     law     fam    null  A B C D  gates datum formula
+ALL|alt                0.976   0.881   2.117   0.688   0.922 Ynnn  0/5 -  {"G13a": false, "G2": false}  log10R = -0.160 +0.069*[sq(add(lVb, div(fg, add(lyN, 0.2))))]
+ALL|canonical          0.956   0.880   2.359   0.616   1.028 Ynnn  0/5 -  {"G13a": false, "G2": false}  log10R = -0.092 +0.058*[mul(lVb, add(lVb, mul(sqrt(fg), lrta)))]
+CENTRES|alt            0.717   0.669   2.978   0.667   0.761 Ynnn  1/5 G2  {}  log10R = -0.018 +0.522*[sqrt(sqrt(lz1))]
+CENTRES|canonical      0.634   0.663   3.573   0.794   0.688 YYnY  0/5 -  {}  log10R = +0.280 -0.296*[log(log(lz1))]
+G10c|alt               1.216   1.180   1.935   1.169   1.795 YnYn  0/5 -  {}  log10R = -11052.510 -4581.978*[sub(lyN, lSig)]
+G10c|canonical         1.168   1.169   1.762   1.232   1.216 YYnY  0/5 -  {}  log10R = -9466.785 -4063.143*[sub(lyN, lSig)]
+G11a|alt               0.708   0.745   0.977   0.808   0.790 YYnn  1/5 G2  {}  log10R = -0.016 -0.000*[exp(mul(exp(1.637), lrta))]
+G11a|canonical         0.794   0.860   0.922   0.799   0.760 YnnY  0/5 -  {}  log10R = +0.002 -6.090*[exp(add(mul(exp(lVb), lrta), lyN))]
+G13a|alt               0.785   0.810   2.441   0.800   0.916 Ynnn  0/5 -  {"G13a": false}  log10R = -0.045 +0.000*[exp(lVb)]
+G13a|canonical         0.722   0.772   3.088   0.909   0.817 YYnY  1/5 G2  {"G13a": false}  log10R = -0.003 +1.363*[sqrt(lz1)]
+G2|alt                 0.717   0.669   2.978   0.667   0.761 Ynnn  1/5 G2  {"G2": true}  log10R = -0.018 +0.522*[sqrt(sqrt(lz1))]
+G2|canonical           0.634   0.663   3.573   0.794   0.702 YYnY  0/5 -  {"G2": false}  log10R = +0.280 -0.296*[log(log(lz1))]
+
+BOTH-FOOTINGS GRADE (single formula; other footing refit on its own search half and
+graded against its own null population; the click requires both footings):
+  no gates 1/5 [G10c] fg
+      own canonical pass=False  |  alt       pass=False (sealed 1.518 law 1.935 fam 1.169 null 1.323 A=True B=False C=False D=False datum {})
+  no gates 1/5 [G13a] lz1
+      own canonical pass=False  |  alt       pass=False (sealed 0.801 law 2.441 fam 0.800 null 0.916 A=True B=False C=False D=False datum {"G13a": false})
+  no gates 1/5 [CENTRES] sqrt(lz1)
+      own alt       pass=False  |  canonical pass=False (sealed 0.779 law 3.573 fam 0.794 null 0.688 A=True B=True C=False D=True datum {})
+  no gates 1/5 [G13a] sqrt(lz1)
+      own canonical pass=False  |  alt       pass=False (sealed 0.783 law 2.441 fam 0.800 null 0.916 A=True B=True C=False D=False datum {"G13a": false})
+  no gates 1/5 [G2] sqrt(lz1)
+      own alt       pass=False  |  canonical pass=False (sealed 0.779 law 3.573 fam 0.794 null 0.688 A=True B=True C=False D=True datum {"G2": true})
+
+CLOSEST TO A CLICK (A-D tests passed on both footings + datum cells; max 8 + datum cells):
+  6 tests  gates 1/5   [G2] sqrt(lz1)
+  5 tests  gates 1/5   [G13a] sqrt(lz1)
+  4 tests  gates 1/5   [G13a] lz1
+  4 tests  gates 1/5   [CENTRES] sqrt(lz1)
+  2 tests  gates 1/5   [G10c] fg
+
+BOTH-FOOTINGS CANDIDATES (same formula on both footings; each footing graded on its own):
+  gates 0/5 sparc_ok=False worst_chi2=1.216 no  [G10c] sub(lyN, lSig)
+      canonical sealed 1.169 < law 1.762? Y | < fam 1.232? Y | < 0.8*null 0.973? n | z {"SPARC": 0.95, "HUD-G10c": -0.48}
+      alt       sealed 1.180 < law 1.935? Y | < fam 1.169? n | < 0.8*null 1.436? Y | z {"SPARC": -3.15, "HUD-G10c": 0.7}
+
+CLICK-CANDIDATES: 0 of 1 both-footings candidates.
+
+V2-RULE vs V3-RULE on this run's own entries: v2's report rule passes 0, the frozen rule passes 0; 0 entries would be called a click by v2 but are rejected by the frozen rule.
+   component tally over all entries: A 63/65, B 16/65, C 4/65, D 19/65
+A click is a CANDIDATE for a frozen lane, never a result.  No gate word moves.
+
+C8 law-genome control (R=1): SPARC law-alone chi2 per target|footing was written at creation;
+   the law's own sealed score equals the law-alone column exactly by construction (a=b=0).

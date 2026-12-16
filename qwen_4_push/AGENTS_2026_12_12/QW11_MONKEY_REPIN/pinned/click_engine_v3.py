@@ -25,7 +25,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'QW_MONKEY_LAB'))
-RUNS = os.path.join(LAB, 'click_runs_v3')
+RUNS = os.environ.get('CLICK_RUNS_V3', os.path.join(LAB, 'click_runs_v3'))
 sys.path.insert(0, HERE)
 import qwenlib_pinned as Q
 import grading as G
@@ -218,6 +218,8 @@ def subset(tabs, f, target, half, st, null=False):
     tab = tabs[f]
     sealed = np.array(st['split'][f]); keep = np.isin(tab.fam, TARGET_DEFS[target])
     m = keep & (sealed if half == 'sealed' else ~sealed)
+    if half == 'search':
+        m = m & tab.train                    # datum rows are gate rows, never training rows (D1)
     yy = tab.y[np.array(st['shuffle'][f])] if null else tab.y
     return tab.X[m], yy[m], tab.e[m], tab.fam[m]
 
@@ -267,11 +269,24 @@ def on_signal(sig, frm):
 def fit_ab(tab, families, split, tree, half='search'):
     """(a,b) by WLS on the search half of the candidate's own target families."""
     m = np.isin(tab.fam, families) & (~split if half == 'search' else split)
+    if half == 'search':
+        m = m & tab.train
     f = ev(tree, tab.X)
     y, e = tab.y[m], tab.e[m]
     if not np.all(np.isfinite(f)) or np.ptp(f[m]) < 1e-9:
         return (float(np.sum(y / (e ** 2 + SINT ** 2)) / np.sum(1 / (e ** 2 + SINT ** 2))), 0.0)
     w = 1.0 / (e ** 2 + SINT ** 2)
+    A = np.vstack([np.ones(m.sum()), f[m]]).T * np.sqrt(w)[:, None]
+    return tuple(float(v) for v in np.linalg.lstsq(A, y * np.sqrt(w), rcond=None)[0])
+
+def fit_ab_shuffled(tab, families, split, perm, tree):
+    """(a,b) for a null genome on ITS shuffled search half (used to grade a null on the
+    other footing, which the engine tracks through its own key only)."""
+    m = np.isin(tab.fam, families) & (~split) & tab.train
+    f = ev(tree, tab.X); y = tab.y[perm][m]; e = tab.e[m]
+    w = 1.0 / (e ** 2 + SINT ** 2)
+    if not np.all(np.isfinite(f)) or np.ptp(f[m]) < 1e-9:
+        return (float(np.sum(y * w) / np.sum(w)), 0.0)
     A = np.vstack([np.ones(m.sum()), f[m]]).T * np.sqrt(w)[:, None]
     return tuple(float(v) for v in np.linalg.lstsq(A, y * np.sqrt(w), rcond=None)[0])
 
@@ -316,7 +331,7 @@ def grade_entry(st, tabs, meta, key, tree, ab, ntree, nab, search, null_search):
                                                          card[g]['per_footing'][ff]['datum'].items()})
                                          for ff in FOOTINGS})
                     for g in G.GATE_ORDER}
-    ent['sparc'] = G.sparc_control(tabs, preds)
+    ent['sparc'] = G.sparc_control(tabs, raws)
     ent['ab_refit_other_footing'] = abf
     ent['click_candidate'] = False   # becomes True only when both footings are shown
     return ent
