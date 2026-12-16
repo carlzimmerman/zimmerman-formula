@@ -1,6 +1,6 @@
 #!/bin/sh
 # ANOTHER_KAPPA reproduction: python checks (normal + MUTATE), library build, axioms, sorry check.
-# Information only; adopts nothing; changes no gate word; kappa = 1/2 FITTED; footings never pooled.
+# Information only; K6 adopts nothing and changes no v3s gate word; K7 records the owner's adoption of the TVP completion: TVP COMPLETION kappa = 1/2 DERIVED; frozen v3s kappa = 1/2 FITTED unchanged; footings never pooled.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)
@@ -31,6 +31,12 @@ echo "K6 normal exit=$?"
 echo "== K6 MUTATE (d=2,p=4 + rms-time, expected exit 1) =="
 KAPPA6_MUTATE=1 python3 kappa6_closure.py > kappa6_closure_MUTATE.out 2>&1
 echo "K6 mutate exit=$?"
+echo "== K7 TVP dictionary derivation (normal, expected exit 0) =="
+python3 kappa7_dictionary.py > kappa7_dictionary.out 2>&1
+echo "K7 normal exit=$?"
+echo "== K7 MUTATE (degrees (2,1), rms-as-thermal; expected exit 1: D2/D3 fail as declared) =="
+KAPPA7_MUTATE=1 python3 kappa7_dictionary.py > kappa7_dictionary_MUTATE.out 2>&1
+echo "K7 mutate exit=$?"
 
 cd "$LEAN" || exit 2
 echo "== lake build AnotherKappa =="
@@ -54,13 +60,20 @@ lake build ClosureKappa
 echo "K6 build exit=$?"
 lake env lean ClosureKappa.lean > "$HERE/ClosureKappa_axioms.out" 2>&1
 echo "K6 axioms exit=$?"
+echo "== lake build DictionaryKappa =="
+lake build DictionaryKappa
+echo "K7 build exit=$?"
+lake env lean DictionaryKappa.lean > "$HERE/DictionaryKappa_axioms.out" 2>&1
+echo "K7 axioms exit=$?"
 echo "== sorryAx count in axioms capture =="
 grep -c "sorryAx" "$HERE/AnotherKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/AnotherKappaFollowup_axioms.out" || true
 grep -c "sorryAx" "$HERE/ThermalKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/ClosureKappa_axioms.out" || true
+grep -c "sorryAx" "$HERE/DictionaryKappa_axioms.out" || true
 echo "== axiom lines =="
 grep "depends on axioms" "$HERE/AnotherKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/AnotherKappaFollowup_axioms.out" || true
 grep "depends on axioms" "$HERE/ThermalKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/ClosureKappa_axioms.out" || true
+grep "depends on axioms" "$HERE/DictionaryKappa_axioms.out" || true

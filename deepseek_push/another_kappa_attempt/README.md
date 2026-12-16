@@ -76,3 +76,20 @@ Verdict: CLASSIFICATION-UNIQUE (3,2), DICTIONARY-UNIQUE IRREDUCIBLE, MECHANISMS-
 kappa=1/2 is a theorem of the Thermal-Vector Completion (K5) and UNDERIVABLE in frozen v3s
 (modulus; k01 K2, CFG891 N_half=0, KPE1/D4F1/SGL1); kappa=1/2 FITTED in v3s; adopts nothing;
 changes no gate word; footings never pooled.
+
+K7 TVP dictionary derivation + TVP completion (`K7_DICTIONARY.md`,
+`FROZEN_CRITERIA_K7.md`, `kappa7_dictionary.py`, `DictionaryKappa.lean`,
+`OWNER_DECISION_2026-12-16_TVP_COMPLETION.md`): owner direction 2026-12-16 ("okay do it then";
+"i want it derived bro"). The last missing input TVP-3 is DERIVED from the degree of the two
+relations that define the scales: de Sitter temperature is Unruh-linear in acceleration
+magnitude (degree 1) -> first moment a_T = M1 = mean = sqrt(8/pi) sigma; the vacuum relation
+a0^2 = G rho c^2/4 and the a0-line LHS are quadratic (degree 2) -> second moment a0 = M2 = rms =
+sqrt3 sigma. Then a0/a_T = sqrt(3pi/8), kappa = (M2/M1) kappa_PT = 1/2 exactly, zero free numbers.
+Degree-selection table (q_T,q_v) in {1,2}^2: (1,1)/(2,2) kappa_PT=0.460659; (1,2) 1/2;
+(2,1) 4/(3pi)=0.424413; only (1,2) hits. Script 11/11 PASS exit 0; MUTATE ((2,1) rms-as-thermal)
+9/11 exit 1, D2/D3 fail as declared. Lean DictionaryKappa 3 theorems (kappa_dictionary_landing,
+kappa_PT_ne_half, degree_selection_only_one_two), build exit 0, axioms standard, sorryAx 0.
+TVP-1 (3-component canonical acceleration field, quadratic energy, de Sitter Gibbs state at T_dS)
+is the completion's one structural postulate; TVP-2 Gaussian is K5 max-entropy; TVP-3 dictionary
+is derived here. GATE: TVP COMPLETION: kappa = 1/2 DERIVED (adopted by owner decision). Frozen
+v3s: kappa = 1/2 FITTED unchanged; no v3s equation or gate word moves; footings never pooled.
