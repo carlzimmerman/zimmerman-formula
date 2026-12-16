@@ -74,5 +74,18 @@ pointed-gas offset (45 clusters, 4 in the lensing sample). **Passing needs about
    (PASS on the frozen ZN4 line, FRAGILE to f_nf 0.45) on KiDS-1000, and the Legacy shear
    (KLC1: +3.663/+3.379 with the record gas) has not been regraded with the raw gas.
 
+## Addendum (2026-12-14, same day): RAW13b exists — the APEC reading
+
+After this note was first committed, the successor lane `closure_2026_12_09/RAW13b_g13a_slope_and_emissivity`
+was read. It replaces the f_nf bracket with an AtomDB 3.1.3 APEC band emissivity and a PSF /
+own-source forward model. Its reading: M3 d = +0.094 +- 0.006 (not +0.116; the real line
+emission is larger than the 0.20 bracket) and, graded V1/PRIMARY: Z +2.069/+1.852 (f* 0.034),
++1.733/+1.534 (f* 0.0615). Its word: NOT EVALUABLE (K1 slope plant fails — depth limit) and
+FRAGILE (five items cross on KiDS-1000: s+1sigma, abundance 0.5, ARF x1.1, N_H 1e20, clumping 1.5).
+Corrected statement: with real APEC the raw-gas reading is d_M3 = +0.094 +- 0.006, right at the
++0.094 line; Z ~ +2.07/+1.85 on KiDS-1000 (borderline), and +1.26/+1.55 on the Legacy shear
+combined with the raw gas (G13A_LEGACY_RAWGAS). The "+0.116 -> Z +1.32/+1.14" line above is the
+f_nf 0.20 bracket reading, superseded by RAW13b's APEC reading.
+
 qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled;
 adopts nothing; changes no gate word.
