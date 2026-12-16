@@ -252,9 +252,10 @@ Next step (test the locked a₀ against per-galaxy Υ, the record's own conventi
 
 ```python
 # for each of the 175 SPARC rotmod files (real_research/data/sparc_data/*_rotmod.dat):
-#   r, Vobs, eVobs, Vgas, Vdisk, Vbul;  Vbar^2 = Vgas^2 + Yd*Vdisk^2 + Yb*Vbul^2
-#   Vmodel(r) = sqrt(a0 * r) * sqrt(1 + sqrt(1 + 4 Vbar^4/(a0^2 r^2)))/...  # or solve x mu(x) = Vbar^2/(r a0)
-# grid Yd in [0.1, 1.5] (Yb = 0.7 Yd? or 1.4*Yd), a0 in {locked 9.3603e-11, 0.97e-10, 1.20e-10, free}:
+#   r, Vobs, eVobs, Vgas, Vdisk, Vbul;  Vbar^2 = Vgas^2 + Yd*Vdisk^2 + Yb*Vbul^2  (Yb = 1.4*Yd, as in Lelli+16)
+#   gN = Vbar**2 / r / a0 ;  mu_Q: g = gN*(1 + sqrt(1 + 4/gN))/2 * a0  (the exact root of g*mu(g/a0)=gN)
+#   (or solve g*mu(g/a0)=gN by Newton for any mu)   Vmodel = sqrt(r*g)
+# grid Yd in [0.1, 1.5], a0 in {locked 9.3603e-11, 0.97e-10, 1.20e-10, free}:
 #   chi2(Yd, a0) = sum_i (Vobs - Vmodel)^2 / eVobs^2 ; report sum chi2, dof, and the a0 that zeros
 #   the mean log residual for each mu family; Delta chi2(locked - best) decides the locked a0.
 ```
