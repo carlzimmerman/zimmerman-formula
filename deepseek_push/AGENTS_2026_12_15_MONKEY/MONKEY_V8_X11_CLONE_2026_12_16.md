@@ -3,7 +3,7 @@
 Information only. Criteria unchanged (D11/D12 in `qwen_4_push/QW_MONKEY_LAB/action/CRITERIA.md`);
 kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.
 
-- Carl's decision (date in this note).
+- Owner: "keep the monkeys swinging bro".
 - **x11** = copy of `action_runs/x10/state.pkl` at gen 8,958 (population and incumbent carried:
   search 2.18, sealed 1.959 / 1.820), with `rng` re-seeded (random.Random(20261217)) so the
   trajectory diverges from x10 from the same basin.

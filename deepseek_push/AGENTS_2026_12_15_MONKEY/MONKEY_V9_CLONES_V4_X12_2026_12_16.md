@@ -4,7 +4,7 @@ Information only. Criteria unchanged (D11/D12 in `qwen_4_push/QW_MONKEY_LAB/acti
 click rule unchanged, `QW11_MONKEY_REPIN/FROZEN_CRITERIA.md`); kappa = 1/2, 5.41 and L* FITTED;
 footings never pooled; adopts nothing; changes no gate word.
 
-Carl's decision (date in this note). Two clones, both --no-qwen (Ollama still serves x7/x8/x9 only).
+Owner: "keep going then". Two clones, both --no-qwen (Ollama still serves x7/x8/x9 only).
 
 - **click v4** = copy of `click_runs_v3/v3/state.pkl` at gen 577,133 / 230,853,200 evals, `rng`
   re-seeded random.Random(20261218): a second click trajectory from the same basin (populations,

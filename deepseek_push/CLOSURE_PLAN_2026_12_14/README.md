@@ -19,7 +19,7 @@ bookkeeping, two optional computable closers, and four data waits.
 1. **A — board.** Land `QW17_ONE_SHOT` (19 files on disk; build re-run by this audit gives
    `QW17_ONE_SHOT BUILD OK`; words `POSTULATE-DECLARED` / `G11A-V2 FAIL` 1/4 / `HARNESS-SEALED
    (four specs)`), repair the index-only staged deletions, append §49 and re-run both checkers.
-   Consequence: the 12/17 "today" pricing is superseded — both Carl-priced moves ran and
+   Consequence: the 12/17 "today" pricing is superseded — both owner-priced moves ran and
    neither buys a row; the witnessed maximum is **10/17**.
 2. **B — two computable closers, no gate word moves.** B1: grade the monkey lab's one click
    (`m = exp(e^-q)`, FRAGILE 37.0% of 200 reseals) with the record's own projected G11a /

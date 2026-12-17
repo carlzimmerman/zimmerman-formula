@@ -1,4 +1,4 @@
-# CARL DECISION SHEET — THE OPEN ROWS (2026-12-15)
+# OWNER DECISION SHEET — THE OPEN ROWS (2026-12-15)
 
 Information only; a draft for Carl, not a decision. Nothing here moves a word until Carl dates a
 decision or a criterion is committed before its number. kappa = 1/2, 5.41 and L* FITTED; footings
@@ -56,7 +56,7 @@ has no period functional, QW15) or an owner re-registration.
 
 ## 3. G11a — already decided; no signature turns it
 
-The authorised by Carl's decision G11A-V2 re-registration reads **FAIL** at its own TABLE reading (1 of 4
+The owner-authorised G11A-V2 re-registration reads **FAIL** at its own TABLE reading (1 of 4
 conjuncts; `QW17_ONE_SHOT_results.json`, criteria d5b8a17aa7). The universal ceiling
 A/F 0.780043 < m_min 0.836789 / 0.787286 is a conservation-type NO-GO. Doors open: D11a from a
 survey team (raw ESD 0.08-2.7 Mpc, isolated lenses, post-KiDS-1000), or an additive-form

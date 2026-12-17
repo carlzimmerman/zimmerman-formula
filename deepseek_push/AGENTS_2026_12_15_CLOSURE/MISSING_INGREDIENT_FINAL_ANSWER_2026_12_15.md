@@ -84,5 +84,5 @@ row is still G13a (`OWNER_DECISION_SHEET_2026_12_15.md`).
   not a gate row.
 - **BHE1_a0_hole_entropy_note** (Claude; criteria e59ee3619c; Zenodo DOI 10.5281/zenodo.25264367):
   CERTIFIED — entropy of the Schwarzschild hole whose surface gravity is a0.
-- Monkey lab: x5 and x6 stopped by Carl at gen 16,048 / 14,922 (states saved); x7, x8, x9
+- Monkey lab: x5 and x6 stopped by the owner at gen 16,048 / 14,922 (states saved); x7, x8, x9
   continue (0 clicks).

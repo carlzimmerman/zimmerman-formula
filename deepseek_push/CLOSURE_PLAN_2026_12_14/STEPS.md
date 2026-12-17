@@ -104,7 +104,7 @@ item:
 - G11a keeps `FAILS`; the table reading fails V2-B (56/64, 64/64), V2-C (no measured donor
   depletion), V2-D (chi2 199.1118/195.8267 vs 73.68, no D11a).
 
-**Consequence: the 12/17 "today" pricing in §48 is superseded.** Both Carl-priced moves were
+**Consequence: the 12/17 "today" pricing in §48 is superseded.** Both owner-priced moves were
 run as frozen tests and neither buys a row. The board stands `10 PASS / 5 FAILS / 2 NOT
 DECIDED`; the witnessed maximum is `10/17`; no priced owner decision remains that buys a row.
 Re-run `check_final_closure.py` and `check_landing_paper.py` after the append; update the
