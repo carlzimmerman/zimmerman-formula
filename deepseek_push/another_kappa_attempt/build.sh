@@ -37,6 +37,12 @@ echo "K7 normal exit=$?"
 echo "== K7 MUTATE (degrees (2,1), rms-as-thermal; expected exit 1: D2/D3 fail as declared) =="
 KAPPA7_MUTATE=1 python3 kappa7_dictionary.py > kappa7_dictionary_MUTATE.out 2>&1
 echo "K7 mutate exit=$?"
+echo "== K8 robustness audit (normal, expected exit 0) =="
+python3 kappa8_robustness.py > kappa8_robustness.out 2>&1
+echo "K8 normal exit=$?"
+echo "== K8 MUTATE (alpha=2, p=4; expected exit 1: R2/R6 fail as declared) =="
+KAPPA8_MUTATE=1 python3 kappa8_robustness.py > kappa8_robustness_MUTATE.out 2>&1
+echo "K8 mutate exit=$?"
 
 cd "$LEAN" || exit 2
 echo "== lake build AnotherKappa =="
@@ -65,15 +71,22 @@ lake build DictionaryKappa
 echo "K7 build exit=$?"
 lake env lean DictionaryKappa.lean > "$HERE/DictionaryKappa_axioms.out" 2>&1
 echo "K7 axioms exit=$?"
+echo "== lake build RobustKappa =="
+lake build RobustKappa
+echo "K8 build exit=$?"
+lake env lean RobustKappa.lean > "$HERE/RobustKappa_axioms.out" 2>&1
+echo "K8 axioms exit=$?"
 echo "== sorryAx count in axioms capture =="
 grep -c "sorryAx" "$HERE/AnotherKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/AnotherKappaFollowup_axioms.out" || true
 grep -c "sorryAx" "$HERE/ThermalKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/ClosureKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/DictionaryKappa_axioms.out" || true
+grep -c "sorryAx" "$HERE/RobustKappa_axioms.out" || true
 echo "== axiom lines =="
 grep "depends on axioms" "$HERE/AnotherKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/AnotherKappaFollowup_axioms.out" || true
 grep "depends on axioms" "$HERE/ThermalKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/ClosureKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/DictionaryKappa_axioms.out" || true
+grep "depends on axioms" "$HERE/RobustKappa_axioms.out" || true

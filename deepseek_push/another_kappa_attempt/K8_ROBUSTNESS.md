@@ -1,0 +1,66 @@
+# K8 — robustness audit of the TVP derivation
+
+Lane `deepseek_push/another_kappa_attempt`. Charter `FROZEN_CRITERIA_K8.md` committed alone
+(`a59dc75878`) before any script, run or number. Script `kappa8_robustness.py` 12/12 PASS
+(exit 0); MUTATE (`KAPPA8_MUTATE=1`: α=2, p=4) 9/11, R2 and R6 fail as declared (exit 1).
+Lean `RobustKappa.lean`: 3 theorems, `lake build RobustKappa` exit 0 (3450 jobs), `lake env
+lean` exit 0, axioms all `[propext, Classical.choice, Quot.sound]`, `sorryAx` 0. Owner
+direction: "keep going.. make it more robust". Information only relative to the frozen v3s
+action: **TVP COMPLETION: κ = 1/2 DERIVED (unchanged); v3s: κ = 1/2 FITTED (unchanged); no v3s
+gate word moves; footings never pooled.**
+
+## 0 · What is robust and what is sharp
+
+The derived value κ = (M₂/M₁)·κ_PT = √(3π/8)·√(8π/3)/(2π) = 1/2 is **exact and parameter-free
+in the entire free quadratic isotropic 3D sector**: stiffness M, temperature T, mode count, and
+classical/quantum statistics (the coth variance) all cancel. It is also stable at the
+sub-percent/ppm level against everything the completion does not fix: small anisotropy (O(ε²)),
+a coherent mean field/EFE (total-rms κ even in μ, −0.36 % at μ=σ), and small non-Gaussianity
+(generalized-p derivative −0.0152, quartic anharmonic derivative −1/2). The sharp hypotheses are
+exactly: **3 spatial dimensions, quadratic free energy, isotropy, T_dS = ħH_Λ/(2πk_B)**.
+
+## 1 · The robustness table
+
+| variation | result | reading |
+|---|---|---|
+| R1 stiffness M, T, modes, quantum coth | ratio √(3π/8), d/dσ = 0; five coth sets 1…100 all κ=0.5 to 1e-15 | any isotropic quadratic Hamiltonian gives ½ exactly; no microphysical tuning |
+| R2 temperature convention α (a_T=α cH/2π) | κ(α)=α/2; d/dα=1/2; equality iff α=1 | GH 2π period fixes α=1; empirical α=2κ=1.060292±0.074850, z_α=+0.806; Unruh-2π (α=2π) gives κ=π |
+| R3 dimension (p=2) | d=1 0.577350, d=2 0.519798, **d=3 0.500000**, d=4 0.490070, d=5 0.484123, d=6 0.480169 | only d=3 exact; dκ/dd(3)=−0.0132403 (1 % in d → −0.08 % in κ); d=3 is fixed by 4D and a·u=0 |
+| R4 anisotropy σ_i=(1+ε,1−ε,1) etc. | κ(0)=1/2; symmetric derivative 0; c₂=0.3167 (sym), 0.2365 (trace-fixed) | CMB-level ε≤1e-5 shifts κ by ≤3.2e-11; SO(3) fixes ε=0 |
+| R5 coherent mean/EFE (noncentral χ₃) | total-rms κ even in μ, derivative 0 at μ=0; shifts −4.36 / −154.6 / −1807 ppm at μ=0.2/0.5/1.0σ | external/EFE mean field does not destabilize κ (0.36 % at μ=σ); central-rms reading drifts more (0.431 at μ=σ) and is NOT the dictionary |
+| R6a generalized Gaussian p | dκ/dp(2)=−0.0151862; p=2.1/1.9 → 0.4985583/0.5016039 (−0.001442/+0.001604; linear estimate ±0.001519); p=4 0.4854918; p=1 0.5319230 | 1 % non-Gaussianity in p shifts κ ~6e-4 absolute; exact ½ requires p=2 |
+| R6b quartic anharmonicity εr⁴ | dm₁/dε=−18√(2/π), dm₂/dε=−60, **dκ/dε(0)=−1/2 exactly** | exact ½ requires exactly quadratic energy; TVP-1's free quadratic Hamiltonian supplies it |
+| R7 finite-sample estimator | plug-in bias b/N with b=−0.0780434 (relative −7.1903 %/N); MC N=100/1000/10000: −6.89e-4/−5.05e-5/+2.89e-5 vs pred −7.80e-4/−7.80e-5/−7.80e-6 (within 4 se) | bias → 0; the completion is an ensemble/coarse-grained statement; single-draw W1 excluded (0.104975 vs 0.056047 dex) |
+| R8 Lean `RobustKappa` | `kappa_alpha`, `kappa_alpha_half_iff`, `kappa_d1_ne_half`; build exit 0, axioms clean, sorryAx 0 | temperature convention and d=1 alternative certified |
+| R9 gate | TVP completion κ=1/2 DERIVED unchanged; v3s κ=1/2 FITTED unchanged | no gate word moves; footings never pooled |
+
+MUTATE (`KAPPA8_MUTATE=1`, α=2 and p=4): 9/11, R2 and R6 fail as declared, exit 1.
+
+## 2 · What this changes in the record
+
+- Nothing in the gates changes. K8 is robustness evidence for the adopted TVP completion; the
+  frozen v3s action and its FITTED κ are untouched.
+- The weakest link is now precisely stated: TVP-1's **free quadratic Hamiltonian** and the 3D
+  isotropic thermal state. Every other microphysical detail cancels exactly (R1), and
+  departures from the hypotheses are controlled: anisotropy O(ε²), coherent mean O(μ²/σ²)
+  small, non-Gaussianity O(ε) with coefficient −1/2 (R4–R6).
+- K5 §5's open step ("exact nonlinear one-point law of the full J_x(A) sector") is now bounded
+  rather than hand-waved: the exact Gaussian is the free-field law; a quartic J_x deformation
+  would shift κ linearly at rate −1/2 per unit ε, so any promotion of TVP to a theorem of a
+  covariant action must derive that the relevant canonical acceleration field is free/quadratic
+  at the de Sitter scale. If it is not, κ moves at O(1) and the completion's ½ is not exact.
+
+## 3 · Files and commands
+
+- `FROZEN_CRITERIA_K8.md` (`a59dc75878`, alone first)
+- `kappa8_robustness.py`, `.out`, `_MUTATE.out`, `kappa8_results.json`,
+  `kappa8_results_MUTATE.json` (`aaffa11117`)
+- `RobustKappa.lean` (lane and `fable_independent_2026/lean_2026/`, lakefile lib), build/axioms
+  (`686b533c21`)
+
+Reproduce:
+
+    python3 kappa8_robustness.py                    # 12/12 PASS, exit 0
+    KAPPA8_MUTATE=1 python3 kappa8_robustness.py    # 9/11, exit 1 (declared)
+    cd fable_independent_2026/lean_2026
+    lake build RobustKappa && lake env lean RobustKappa.lean

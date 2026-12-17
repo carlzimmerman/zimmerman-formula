@@ -93,3 +93,20 @@ TVP-1 (3-component canonical acceleration field, quadratic energy, de Sitter Gib
 is the completion's one structural postulate; TVP-2 Gaussian is K5 max-entropy; TVP-3 dictionary
 is derived here. GATE: TVP COMPLETION: kappa = 1/2 DERIVED (adopted by owner decision). Frozen
 v3s: kappa = 1/2 FITTED unchanged; no v3s equation or gate word moves; footings never pooled.
+
+K8 robustness audit (`K8_ROBUSTNESS.md`, `FROZEN_CRITERIA_K8.md`, `kappa8_robustness.py`,
+`RobustKappa.lean`): owner direction "keep going.. make it more robust". Info only relative to
+frozen v3s: TVP COMPLETION kappa=1/2 DERIVED unchanged; v3s kappa=1/2 FITTED unchanged.
+R1 exact microphysical invariance: 3D Gaussian ratio sqrt(3pi/8) independent of sigma and of
+quantum coth; 5 stiffness/T/coth sets kappa=0.5 to 1e-15. R2 a_T=alpha cH/(2pi) -> kappa=alpha/2,
+equality iff alpha=1 (Lean kappa_alpha, kappa_alpha_half_iff); empirical alpha=1.060292+-0.074850
+z +0.806. R3 d=1..6 only d=3 exact; dkappa/dd(3)=-0.0132403. R4 anisotropy exact angular
+quadrature: kappa(0)=1/2, symmetric derivative 0, c2 0.3167 sym / 0.2365 trace-fixed; CMB
+epsilon 1e-5 shift <=3.2e-11. R5 noncentral chi3 coherent mean/EFE: total-rms kappa even in mu,
+derivative 0, shifts -4.36/-154.6/-1807 ppm at 0.2/0.5/1.0 sigma; central-rms reading separate
+and NOT the dictionary. R6 non-Gaussianity: generalized p dkappa/dp(2)=-0.0151862, p=2.1/1.9
+0.4985583/0.5016039, p=4 0.4854918, p=1 0.5319230; quartic anharmonic dkappa/deps(0)=-1/2
+exact -> exact 1/2 requires quadratic free energy (TVP-1). R7 finite-sample bias b=-0.0780434/N
+(relative -7.1903%/N), MC 100/1000/10000 within 4 se; single-draw W1 excluded. R8 Lean
+RobustKappa 3 theorems, build exit 0, axioms standard, sorryAx 0 (kappa_d1_ne_half 1/sqrt3 !=
+1/2). R9 gates unchanged; footings never pooled.
