@@ -133,5 +133,35 @@ The `STOP` files are removed by the engine on the next start (its own designed b
 action bound was raised from 12 to 120 before launch because the measured cost was ~4-10 s per
 generation, not the ~90 s the live a1 run averaged while sharing Ollama.
 
+## D14 · `sealed_rule` scored (A)-(C) on the full family rows, not the sealed rows (2026-12-17)
+
+Found by DeepSeek (`deepseek_push/AGENTS_2026_12_15_MONKEY/CLICK_CANDIDATE_G11A_2026_12_17.md`),
+logged at Carl's request. In `pinned/grading.py`, `sealed_rule` sets `ms = {k: masks[k]}` (the
+FULL family masks) and computes the candidate's `sealed` score, `law_alone` and `null_sealed`
+on them. FROZEN_CRITERIA §4 scores all three "on the sealed rows", as the module docstring
+says and as v2 did. Tests (B) `family_means` and (D) `family_z` already used `masks & split`.
+So (A)-(C) compared a number that includes the search rows, where `(a, b)` were fitted, with a
+(B) bar set on the sealed rows: a tilt toward passing. The G13a and G2 datum tests do not use
+these quantities and are unaffected.
+
+**Correction (adjudicated reading):** `ms = {k: masks[k] & split}` for `sealed`, `law_alone`
+and `null_sealed`. The pinned files stay untouched (live engines import them); the corrected
+rule lives in `regrade_d14.py`, which swaps `grading.sealed_rule` in its own process only.
+
+**Re-grade** (`regrade_d14.py` -> `regrade_d14.json`, `regrade_d14.out`, report
+`REGRADE_D14.md`): 340 distinct hall entries in 18 runs (v3-v21; v15 has no hall), each graded
+under both readings with identical inputs (the run's current best null genome per key).
+Own-footing passes **43 -> 1**; both-footing clicks **0 -> 0**; gate-card passes G2 91 -> 91,
+G13a 23 -> 23, **G11a 1 -> 0**. The lab's first one-footing pass (MONKEY_V16, v8 G11a|canonical
+gen 745,125 and its four variants) **does not survive**: corrected sealed 1.017 vs law 0.887 and
+family-mean 0.799 (A and B fail). One early v3 entry gains a canonical own-footing pass
+(`min(lz1, neg(lrta))`, sealed 0.712) and fails on alt: no click. C1/C2 (click_ga.py) pass both
+readings, but were selected on the sealed rows and are not candidates (audit
+`CLICK_CANDIDATE_G11A_AUDIT_2026_12_17.md`). No gate word moves.
+
+**From now on:** any hall entry, report or candidate is read under the corrected rule. Engines
+still running on the pinned grading write full-row `sealed` numbers into their halls; re-grade
+before quoting.
+
 qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts
 nothing; changes no gate word.
