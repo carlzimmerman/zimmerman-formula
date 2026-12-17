@@ -1,4 +1,4 @@
-# Flagship v1.4, prepared for Zenodo (not yet deposited)
+# Flagship v1.4 — DEPOSITED 2026-12-17: DOI 10.5281/zenodo.25335910 (receipt FLAGSHIP_record_v1_4.json)
 
 Status: **prepared only.** Nothing has been sent to Zenodo. Depositing needs Carl's go-ahead, recorded
 in a committed decision file that names the flagship, 1.4 and Zenodo (the v1.2 decision file does not
