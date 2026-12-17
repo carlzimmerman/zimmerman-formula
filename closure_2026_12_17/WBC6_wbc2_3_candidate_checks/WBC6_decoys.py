@@ -28,10 +28,14 @@ CHUNKS = {  # chunk -> (fits, pairs csv, stage A, wave)
     "c02": ("out_c02/bulk/q1_c02_neighbours.fits", "pairs_c02.csv", "stage_A_wave7A_extra.npz", "WBC2"),
     "ch03": ("out_chae_ch03/bulk/q1_chae_ch03_neighbours.fits", "pairs_ch03.csv", "stage_A_chae.npz", "WBC3"),
     "ch09": ("out_chae_ch09/bulk/q1_chae_ch09_neighbours.fits", "pairs_ch09.csv", "stage_A_chae.npz", "WBC3"),
+    "wb7_10": ("out_wb7_10/bulk/q1_wb7_10_neighbours.fits", "pairs_wb7_10.csv", "stage_A_chae.npz", "WBC7"),  # addendum
 }
+DEFAULT_CHUNKS = ["c10", "c02", "ch03", "ch09"]
+WAVE_CONES = {"WBC2": 13413, "WBC3": 10000, "WBC7": 10000}
 DECOYS = [(0, 0, 0)] + [(k + 1, v, d) for k, (v, d) in enumerate([(v, d) for v in (10, 20) for d in ("+RA", "-RA", "+Dec", "-Dec")])]
 TARGETS = {6798197072173560320: ("c10", 994), 1363126412484710656: ("c02", 89), 1683531286297878528: ("ch03", 346),
-           5641219336032982144: ("ch09", 80), 5929389823190005504: ("ch09", 567), 6175059719104616064: ("ch09", 973)}
+           5641219336032982144: ("ch09", 80), 5929389823190005504: ("ch09", 567), 6175059719104616064: ("ch09", 973),
+           6233808717027514624: ("wb7_10", 5)}  # last one: addendum target wb7_10-5
 
 
 def run_chunk(W, ch):
@@ -94,10 +98,12 @@ def run_chunk(W, ch):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", required=True); ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--chunks", default=",".join(DEFAULT_CHUNKS), help="comma list; default = the four WBC6 chunks")
     a = ap.parse_args()
+    chunks = a.chunks.split(",")
     W = Path(a.work); out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
     allk, ncones = [], {}
-    for ch in CHUNKS:
+    for ch in chunks:
         t, n = run_chunk(W, ch); allk.append(t); ncones[ch] = n
     K = pd.concat(allk, ignore_index=True)
     B = K[K.bound_ratio < 1].copy()
@@ -107,7 +113,7 @@ def main():
     B["Q"] = B.R & (B.ruwe <= 1.4) & (B.ipd_frac_multi_peak <= 5) & (B.parallax / B.parallax_error >= 5)
     B.to_csv(out / "WBC6_bound_rows_all_decoys.csv", index=False)
     summ = []
-    for ch in CHUNKS:
+    for ch in chunks:
         for k, v, dirn in DECOYS:
             s = B[(B.chunk == ch) & (B.decoy == k)]
             summ.append(dict(chunk=ch, wave=CHUNKS[ch][3], n_cones=ncones[ch], decoy=k, v_shift=v, direction=dirn,
@@ -116,10 +122,11 @@ def main():
     S = pd.DataFrame(summ); S.to_csv(out / "WBC6_counts_by_decoy.csv", index=False)
     dec = S[S.decoy > 0]
     ctl = []
-    for wave, grp in [("WBC2", dec[dec.wave == "WBC2"]), ("WBC3", dec[dec.wave == "WBC3"]), ("pooled", dec)]:
+    waves = sorted(dec.wave.unique())
+    for wave, grp in [(w, dec[dec.wave == w]) for w in waves] + [("pooled", dec)]:
         cones = grp.drop_duplicates("chunk").n_cones.sum() * 8
         rb, rq = grp.reliable_bound.sum(), grp.reliable_bound_Q.sum()
-        nwave = {"WBC2": 13413, "WBC3": 10000, "pooled": 23413}[wave]
+        nwave = WAVE_CONES[wave] if wave in WAVE_CONES else sum(WAVE_CONES[w] for w in waves)
         ctl.append(dict(set=wave, decoy_cones=int(cones), rb_matches=int(rb), rbQ_matches=int(rq),
                         rb_rate_per_cone=rb / cones, rbQ_rate_per_cone=rq / cones,
                         rbQ_rate_95ul=(3.0 / cones if rq == 0 else np.nan),
@@ -127,6 +134,8 @@ def main():
     pd.DataFrame(ctl).to_csv(out / "WBC6_control_summary.csv", index=False)
     per = []
     for sidc, (ch, p) in TARGETS.items():
+        if ch not in chunks:
+            continue
         real = B[(B.decoy == 0) & (B.third_sid == sidc) & (B.pair_id == p) & (B.chunk == ch)]
         own = K[(K.chunk == ch) & (K.pair_id == p) & (K.decoy > 0)]
         ownb = B[(B.chunk == ch) & (B.pair_id == p) & (B.decoy > 0)]
