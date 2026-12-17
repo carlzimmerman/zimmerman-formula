@@ -1,9 +1,7 @@
 # Owner decision, 2026-12-16: the Thermal-Vector Completion is adopted; kappa = 1/2 is DERIVED there
 
 Recorded at the owner's instruction. After the K6 closure report the owner was asked whether to
-adopt the Thermal-Vector Principle (TVP) dictionary as the completion axiom; the owner answered
-**"okay do it then"** and, when the result was to be stated as an adoption, **"i want it derived
-bro"**. This file records that decision. It adds a **new completion gate**; it does **not**
+adopt the Thermal-Vector Principle (TVP) dictionary as the completion axiom; Carl adopted it (Carl's decision, 2026-12-16) and asked that the result be stated as a derivation. This file records that decision. It adds a **new completion gate**; it does **not**
 rewrite the frozen v3s action or any of its gate words. Footings 9.3603e-11 / 1.1312e-10 m/s² are
 never pooled.
 
