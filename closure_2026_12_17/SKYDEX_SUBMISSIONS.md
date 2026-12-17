@@ -9,6 +9,7 @@ GitHub merge times, UTC).
 | WBC2-WBC5 batch | https://skydex.org/gaia-dr4-uncatalogued-wide-companions | #2115 | 2026-12-17T14:49:14Z | batch_count 13: 8 candidates (4 wave7A + 4 Chae) + 5 flagged; catalog CSV and summary script attached |
 | correction follow-up | https://skydex.org/gaia-dr4-uncatalogued-wide-companions/followups/lead-star-simbad-name-clarification | #2117 | 2026-12-17T14:54:26Z | lead star Gaia DR4 1683531286297878528 is in SIMBAD as GPM 182.275286+69.239826 (otype *, no companion designation) and is a VSX/ZTF rotator; other seven have no SIMBAD object at their positions |
 | tier/decoy addendum | https://skydex.org/gaia-dr4-uncatalogued-wide-companions/followups/tier-and-decoy-addendum | #2118 | 2026-12-17T14:56:19Z | conservative clean count 6 (987835129391636992 AEN 0.93 and 5996666259636826880 AEN 1.32 are new candidates, not clean); weakest clean 6175059719104616064 at 0.70 arcsec; no decoy cones in WBC2-4, WBC5 decoy rate implies ~2.4 chance hits in 27,217 cones |
+| WBC7 follow-up | https://skydex.org/gaia-dr4-uncatalogued-wide-companions/followups/wb7-framework-transition-candidate | #2123 | 2026-12-17T16:14:09Z | new clean companion Gaia DR4 6233808717027514624 (6,109 AU, v_rel/v_esc 0.552, y_fw 7.18, boost 1.033, RUWE 0.98, AEN 0, ipd 0) + 7 candidate-tier co-movers; gravity-curve figure, cutout montage and 8-row CSV attached |
 
 Notes:
 - The finding `.md` and `.json` endpoints return 200; the HTML finding pages for new entries
