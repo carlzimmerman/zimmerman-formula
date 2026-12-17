@@ -129,3 +129,22 @@ boost 1.19), but this check is Newtonian and says nothing about the boost. Stron
 discovery: projected separation, 2-D velocity, photometric masses, no RV.
 Files: `ADD2_wb8_07_counts_by_decoy.csv`, `ADD2_wb8_07_control_summary.csv`,
 `ADD2_wb8_07_target_decoy_Q.csv`, `ADD2_wb8_07_decoy_hits.csv`.
+
+## Addendum 3 (2026-12-17): WBC8 clean candidate wb8_09-46
+
+Criteria: `ADDENDUM3_wb8_09_46_CRITERIA.md` (committed before the run, 8e6978eb68).
+`WBC6_decoys.py --chunks wb8_09`.
+
+**Gaia DR4 6736271134195442304 passes.** Real run: R and Q (RUWE 1.06, ipd 0, ϖ/σ 94.8), Newtonian
+bound (v_rel/v_esc 0.355). Own cone: 102 kinematic decoy rows over the 8 decoys (crowded field at
+Dec −33.9), 0 bound.
+
+Chunk wb8_09 (1,000 cones, 8,000 decoy cones): 9 reliable+bound decoy rows (1.1e-3 per cone; 5
+distinct stars, one of them in 4 decoys), **0 claim-grade** (95% UL 3.8e-4 per cone). All fail Q
+on ipd (19-84), RUWE (1.9-6.4) or ϖ/σ 3.4 (`ADD3_wb8_09_decoy_hits.csv`).
+
+Not checked: imaging (outside Pan-STARRS) and SIMBAD (unavailable on 2026-12-17). WBC8's eight
+binary catalogues had no match. The a0-line boost here is 1.02, so the star says nothing about the
+law. Strong candidate, not a discovery: projected separation, 2-D velocity, photometric masses, no RV.
+Files: `ADD3_wb8_09_counts_by_decoy.csv`, `ADD3_wb8_09_control_summary.csv`,
+`ADD3_wb8_09_target_decoy_Q.csv`, `ADD3_wb8_09_decoy_hits.csv`.
