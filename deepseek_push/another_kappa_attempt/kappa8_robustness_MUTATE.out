@@ -1,0 +1,96 @@
+====================================================================================================
+K8 -- robustness audit of the TVP derivation (kappa=1/2 DERIVED in TVP completion)
+mode: MUTATE (alpha=2, p=4; declared R2/R6 FAIL expected)
+====================================================================================================
+
+--- R0 inputs audit ---
+    K5 True, K6 True, K7 True; K8 assigns a kappa_law input: False
+  [PASS] R0 K5/K6/K7 outputs present; K8 introduces no free parameter and reads no kappa_law
+         measured: K5 True, K6 True, K7 True; no kappa_law True
+         reading : robustness audit of K5+K6+K7; footings never pooled
+
+--- R1 microphysical invariance: isotropic quadratic Hamiltonian ---
+    ratio = sqrt(6)*sqrt(pi)/4; d ratio/d sigma = 0; quantum ratio = sqrt(6)*sqrt(pi)/4 = 1.085401882
+    coth factors [1.0, 1.0001, 1.5, 5.0, 100.0] -> kappa 0.500000000000000 ... all identical: True
+  [PASS] R1a 3D Gaussian ratio sqrt(3pi/8) independent of sigma and of quantum coth factor
+         measured: ratio sqrt(6)*sqrt(pi)/4; d/dsigma 0; quantum ratio sqrt(6)*sqrt(pi)/4
+  [PASS] R1b five microphysical parameter sets (incl. zero-point coth=1 and classical coth=100) give kappa=0.5 to 1e-15
+         measured: 0.500000000000000, 0.500000000000000, ... min/max 0.500000000000000/0.500000000000000
+         reading : any isotropic quadratic Hamiltonian: stiffness M, temperature T, mode count, classical/quantum statistics all cancel
+
+--- R2 temperature convention: a_T = alpha c H / (2 pi) ---
+    kappa(alpha) = alpha/2; derivative = 1/2; equality to 1/2 at alpha = [1]
+    empirical kappa = 0.530146 +- 0.037425 -> alpha = 1.060292 +- 0.074850; z_alpha = +0.806; z_kappa = -0.806
+    MUTATE: alpha=2 -> kappa=1.000000000; is 1/2: False
+  [FAIL] R2 temperature convention: kappa=alpha/2, equality iff alpha=1 [MUTATE alpha=2]
+         measured: kappa(alpha=2) = 1.000000000; equality iff alpha=1 -> [1]
+         reading : MUTATE expects this to FAIL
+
+--- R3 dimension dependence kappa(d), p=2 ---
+    d=1: kappa = sqrt(3)/3 = 0.577350269; is 1/2: False
+    d=2: kappa = 2*sqrt(6)/(3*pi) = 0.519797867; is 1/2: False
+    d=3: kappa = 1/2 = 0.500000000; is 1/2: True
+    d=4: kappa = 8*sqrt(3)/(9*pi) = 0.490070129; is 1/2: False
+    d=5: kappa = sqrt(15)/8 = 0.484122918; is 1/2: False
+    d=6: kappa = 16*sqrt(2)/(15*pi) = 0.480168702; is 1/2: False
+    exact hit list: [3]; dkappa/dd at 3 = -0.0132403 (1% change in d -> -3.97e-04)
+  [PASS] R3 only d=3 hits 1/2 exactly; dkappa/dd(3) = -0.0132403 (small continuous sensitivity)
+         measured: values [0.57735, 0.519798, 0.5, 0.49007, 0.484123, 0.480169]; hits [3]; dkappa/dd = -0.0132403
+         reading : d=3 fixed by 4D spacetime and a.u=0 (acceleration has exactly 3 spatial components)
+
+--- R4 anisotropy of the 3D Gaussian (exact angular quadrature) ---
+    kappa(0) = 0.500000000000
+    symmetric (1+e,1-e,1): e=0.02 0.500126695, e=0.05 0.500792763, e=0.1 0.503184340
+      first derivative at 0 (central +/-0.02) = 0.000e+00; c2 = 0.316737
+    trace-fixed (1+e,1-e/2,1-e/2): e=0.02 0.500094601, e=0.05 0.500587870, e=0.1 0.502332408; c2 = 0.236503
+    CMB epsilon 1e-05: shift sym 3.167e-11, tf 2.365e-11
+  [PASS] R4 anisotropy: kappa(0)=1/2, symmetric first derivative 0, c2 sym 0.3167 / tf 0.2365, CMB shift < 3.2e-11
+         measured: deriv_sym 0.00e+00; c2_sym 0.31674; c2_tf 0.23650; shifts 3.17e-11/2.37e-11
+         reading : SO(3) fixes isotropy; small anisotropy enters quadratically in the symmetric parametrization
+
+--- R5 coherent mean field (noncentral chi_3) ---
+    mu=0.00: mean=1.595769122  kappa_total=0.500000000000 (shift -0.00 ppm)  kappa_central=0.500000000000
+    mu=0.10: mean=1.598427408  kappa_total=0.499999723540 (shift -0.28 ppm)  kappa_central=0.499168468230
+    mu=0.20: mean=1.606386366  kappa_total=0.499995639038 (shift -4.36 ppm)  kappa_central=0.496695301723
+    mu=0.50: mean=1.661442960  kappa_total=0.499845375921 (shift -154.62 ppm)  kappa_central=0.480235903405
+    mu=1.00: mean=1.849320433  kappa_total=0.498192587573 (shift -1807.41 ppm)  kappa_central=0.431447436815
+    mu=1.50: mean=2.136203986  kappa_total=0.494101718942 (shift -5898.28 ppm)  kappa_central=0.373505791626
+    derivative at mu=0 (by evenness) = 0.000e+00; kappa_total at mu=0.5 = 0.499845376, mu=1 = 0.498192588
+  [PASS] R5 noncentral: total-rms kappa even in mu, derivative 0; shifts -4.36/-154.6/-1807 ppm at 0.2/0.5/1.0 sigma
+         measured: shifts ppm {0.0: -5.551115123125783e-11, 0.1: -0.2764596527815577, 0.2: -4.360961696037169, 0.5: -154.6240794214615, 1.0: -1807.412426996835, 1.5: -5898.28105792789}; deriv 0.00e+00
+         reading : central-rms reading drifts much more and is NOT the dictionary; the total second moment is the vacuum energy moment
+
+--- R6 non-Gaussianity: generalized Gaussian and quartic anharmonicity ---
+    generalized Gaussian: dkappa/dp(2) = -0.0151862; p=2.1 0.4985583; p=1.9 0.5016039; p=4 0.4854918; p=1 0.5319230
+    quartic anharmonic p(r) ~ r^2 e^(-r^2/2)(1-eps r^4): dm1/deps = -18*sqrt(2)/sqrt(pi), dm2/deps = -60, dkappa/deps(0) = -1/2 = -0.500000
+    MUTATE: p=4 -> kappa=0.485491772; is 1/2: False
+  [FAIL] R6 non-Gaussianity: exact 1/2 requires p=2 (dk/dp=-0.015186, dk/deps=-1/2) [MUTATE p=4]
+         measured: p=4 kappa=0.485491772; is 1/2: False
+         reading : MUTATE expects this to FAIL
+
+--- R7 finite-sample bias of the plug-in rms/mean estimator ---
+    R0 = rms/mean = sqrt(6)*sqrt(pi)/4 = 1.085401882; bias coefficient b = sqrt(6)*sqrt(pi)*(-10 + 3*pi)/32 = -0.078043385/N
+    relative bias = -0.0719028/N = -7.1903%/N; kappa bias at N=100: -3.595e-04
+    MC N=100: bias -6.892316e-04 (pred -7.804339e-04, se 8.26e-05)
+    MC N=1000: bias -5.053837e-05 (pred -7.804339e-05, se 2.60e-05)
+    MC N=10000: bias +2.889241e-05 (pred -7.804339e-06, se 3.68e-05)
+  [PASS] R7 finite-sample bias: delta-method b=-0.0780434/N (relative -7.19%/N); MC N=100/1000/10000 within 4 se
+         measured: N=100: MC -6.892e-04 pred -7.804e-04 se 8.26e-05; N=1000: MC -5.054e-05 pred -7.804e-05 se 2.60e-05; N=10000: MC +2.889e-05 pred -7.804e-06 se 3.68e-05
+         reading : bias -> 0 as N -> inf; the completion is an ensemble/coarse-grained statement (single draw W1 excluded)
+
+--- R8 Lean certificates ---
+    RobustKappa build/axioms clean: True; K5/K6/K7 axioms clean: True
+    RobustKappa axioms: 'kappa_alpha' depends on axioms: [propext, Classical.choice, Quot.sound] | 'kappa_alpha_half_iff' depends on axioms: [propext, Classical.choice, Quot.sound] | 'kappa_d1_ne_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+  [PASS] R8 RobustKappa build exit 0, axioms clean, sorryAx 0; K5/K6/K7 Lean present
+         measured: RK True, others True
+
+--- R9 gate record ---
+    charter gate words present: True
+  [PASS] R9 gate: TVP completion DERIVED unchanged; v3s FITTED unchanged; no v3s gate word moves; footings never pooled
+         measured: charter gate words True
+         reading : K8 adds robustness evidence only; no gate word changes
+
+====================================================================================================
+MUTATE run: alpha=2 and p=4; R2 and R6 must FAIL as declared.
+====================================================================================================
+K8 ROBUSTNESS COMPLETE: 9/11 checks PASS.

@@ -1,0 +1,111 @@
+{
+ "mode": "normal",
+ "checks_total": 12,
+ "checks_failed": 0,
+ "checks": [
+  {
+   "name": "R0 K5/K6/K7 outputs present; K8 introduces no free parameter and reads no kappa_law",
+   "measured": "K5 True, K6 True, K7 True; no kappa_law True",
+   "pass": true,
+   "reading": "robustness audit of K5+K6+K7; footings never pooled"
+  },
+  {
+   "name": "R1a 3D Gaussian ratio sqrt(3pi/8) independent of sigma and of quantum coth factor",
+   "measured": "ratio sqrt(6)*sqrt(pi)/4; d/dsigma 0; quantum ratio sqrt(6)*sqrt(pi)/4",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "R1b five microphysical parameter sets (incl. zero-point coth=1 and classical coth=100) give kappa=0.5 to 1e-15",
+   "measured": "0.500000000000000, 0.500000000000000, ... min/max 0.500000000000000/0.500000000000000",
+   "pass": true,
+   "reading": "any isotropic quadratic Hamiltonian: stiffness M, temperature T, mode count, classical/quantum statistics all cancel"
+  },
+  {
+   "name": "R2 temperature convention: kappa=alpha/2, derivative 1/2, equality iff alpha=1 exactly",
+   "measured": "kappa(alpha)=alpha/2; d/dalpha=1/2; solution [1]; z_alpha +0.806, z_kappa -0.806",
+   "pass": true,
+   "reading": "GH Euclidean period 2pi fixes alpha=1; the Unruh-2pi reading is alpha=2pi -> kappa=pi"
+  },
+  {
+   "name": "R3 only d=3 hits 1/2 exactly; dkappa/dd(3) = -0.0132403 (small continuous sensitivity)",
+   "measured": "values [0.57735, 0.519798, 0.5, 0.49007, 0.484123, 0.480169]; hits [3]; dkappa/dd = -0.0132403",
+   "pass": true,
+   "reading": "d=3 fixed by 4D spacetime and a.u=0 (acceleration has exactly 3 spatial components)"
+  },
+  {
+   "name": "R4 anisotropy: kappa(0)=1/2, symmetric first derivative 0, c2 sym 0.3167 / tf 0.2365, CMB shift < 3.2e-11",
+   "measured": "deriv_sym 0.00e+00; c2_sym 0.31674; c2_tf 0.23650; shifts 3.17e-11/2.37e-11",
+   "pass": true,
+   "reading": "SO(3) fixes isotropy; small anisotropy enters quadratically in the symmetric parametrization"
+  },
+  {
+   "name": "R5 noncentral: total-rms kappa even in mu, derivative 0; shifts -4.36/-154.6/-1807 ppm at 0.2/0.5/1.0 sigma",
+   "measured": "shifts ppm {0.0: -5.551115123125783e-11, 0.1: -0.2764596527815577, 0.2: -4.360961696037169, 0.5: -154.6240794214615, 1.0: -1807.412426996835, 1.5: -5898.28105792789}; deriv 0.00e+00",
+   "pass": true,
+   "reading": "central-rms reading drifts much more and is NOT the dictionary; the total second moment is the vacuum energy moment"
+  },
+  {
+   "name": "R6 generalized Gaussian: dk/dp(2)=-0.015186, p=2+-0.1 shifts -+0.001519, p=4 0.485492, p=1 0.531923",
+   "measured": "dkdp -0.0151862; p=2.1 0.4985583 (-0.001442); p=1.9 0.5016039 (+0.001604); p=4 0.485492; p=1 0.531923",
+   "pass": true,
+   "reading": "p=2.1/1.9 exact shifts -0.001442/+0.001604 (linear estimate -+0.001519); exact 1/2 requires p=2"
+  },
+  {
+   "name": "R6 quartic anharmonic perturbation: dkappa/deps at 0 = -1/2 exactly",
+   "measured": "dkappa/deps = -1/2 = -0.500000",
+   "pass": true,
+   "reading": "exact 1/2 requires quadratic energy (eps=0); TVP-1's free quadratic Hamiltonian supplies it"
+  },
+  {
+   "name": "R7 finite-sample bias: delta-method b=-0.0780434/N (relative -7.19%/N); MC N=100/1000/10000 within 4 se",
+   "measured": "N=100: MC -6.892e-04 pred -7.804e-04 se 8.26e-05; N=1000: MC -5.054e-05 pred -7.804e-05 se 2.60e-05; N=10000: MC +2.889e-05 pred -7.804e-06 se 3.68e-05",
+   "pass": true,
+   "reading": "bias -> 0 as N -> inf; the completion is an ensemble/coarse-grained statement (single draw W1 excluded)"
+  },
+  {
+   "name": "R8 RobustKappa build exit 0, axioms clean, sorryAx 0; K5/K6/K7 Lean present",
+   "measured": "RK True, others True",
+   "pass": true,
+   "reading": ""
+  },
+  {
+   "name": "R9 gate: TVP completion DERIVED unchanged; v3s FITTED unchanged; no v3s gate word moves; footings never pooled",
+   "measured": "charter gate words True",
+   "pass": true,
+   "reading": "K8 adds robustness evidence only; no gate word changes"
+  }
+ ],
+ "mc_bias": {
+  "100": [
+   -0.0006892315858524345,
+   -0.0007804338548190786,
+   8.256378426364997e-05
+  ],
+  "1000": [
+   -5.053837439161768e-05,
+   -7.804338548190785e-05,
+   2.5967624680498908e-05
+  ],
+  "10000": [
+   2.8892406410019333e-05,
+   -7.804338548190785e-06,
+   3.681304085627733e-05
+  ]
+ },
+ "anisotropy": {
+  "c2_sym": 0.3167366788800474,
+  "c2_tf": 0.2365030843889948,
+  "deriv_sym": 0.0
+ },
+ "noncentral_shifts_ppm": {
+  "0.0": -5.551115123125783e-11,
+  "0.1": -0.2764596527815577,
+  "0.2": -4.360961696037169,
+  "0.5": -154.6240794214615,
+  "1.0": -1807.412426996835,
+  "1.5": -5898.28105792789
+ },
+ "dkdp": -0.015186152773388023,
+ "dk_quartic": "-1/2"
+}
