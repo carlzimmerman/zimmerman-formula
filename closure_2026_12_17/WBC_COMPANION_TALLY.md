@@ -20,6 +20,12 @@
   reliable decoy matches (none in the 42 above); 8 WBC9 targets fail PS1 overall.
 - **Revised claim-grade tally: 48** = WBC1–5 3 + WBC7 1 + WBC8 2 + WBC9 39 Newtonian-bound +
   WBC9 3 framework-only (45 if framework-only excluded; SIMBAD still pending on WBC8/WBC9).
+- **WBC11 (rows 10,001–20,000 of `nss_resolved_pair`, same technique, frozen criteria `db029b9789`).**
+  1,093 reliable+bound_fw → cleaned 419 (host parallax consistency removes 674) → quality 249 →
+  no NSS 225 → Gaia-id catalogue match excludes 153 → 72 → WDS/GP positional excludes 29 → **43
+  novel: 37 clean_pending_simbad + 6 framework_only** (details and funnel in
+  `WBC11_nss_resolved_pair_hosts_block2/README.md`). **Tally now 91** = 82 Newtonian-bound + 9
+  framework-only (88 if framework-only excluded; SIMBAD pending on these and WBC8/9).
 - Lane id **WBC10 is taken** (Claude's verification lane); the next sweep is **WBC11**.
 
 ---
