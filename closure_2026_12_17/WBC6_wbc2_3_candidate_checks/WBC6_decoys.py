@@ -29,13 +29,15 @@ CHUNKS = {  # chunk -> (fits, pairs csv, stage A, wave)
     "ch03": ("out_chae_ch03/bulk/q1_chae_ch03_neighbours.fits", "pairs_ch03.csv", "stage_A_chae.npz", "WBC3"),
     "ch09": ("out_chae_ch09/bulk/q1_chae_ch09_neighbours.fits", "pairs_ch09.csv", "stage_A_chae.npz", "WBC3"),
     "wb7_10": ("out_wb7_10/bulk/q1_wb7_10_neighbours.fits", "pairs_wb7_10.csv", "stage_A_chae.npz", "WBC7"),  # addendum
+    "wb8_07": ("out_wb8_07/bulk/q1_wb8_07_neighbours.fits", "pairs_wb8_07.csv", "stage_A_chae.npz", "WBC8"),  # addendum 2
 }
 DEFAULT_CHUNKS = ["c10", "c02", "ch03", "ch09"]
-WAVE_CONES = {"WBC2": 13413, "WBC3": 10000, "WBC7": 10000}
+WAVE_CONES = {"WBC2": 13413, "WBC3": 10000, "WBC7": 10000, "WBC8": 10000}
 DECOYS = [(0, 0, 0)] + [(k + 1, v, d) for k, (v, d) in enumerate([(v, d) for v in (10, 20) for d in ("+RA", "-RA", "+Dec", "-Dec")])]
 TARGETS = {6798197072173560320: ("c10", 994), 1363126412484710656: ("c02", 89), 1683531286297878528: ("ch03", 346),
            5641219336032982144: ("ch09", 80), 5929389823190005504: ("ch09", 567), 6175059719104616064: ("ch09", 973),
-           6233808717027514624: ("wb7_10", 5)}  # last one: addendum target wb7_10-5
+           6233808717027514624: ("wb7_10", 5),  # addendum target wb7_10-5
+           5083637095296287488: ("wb8_07", 900)}  # addendum 2 target wb8_07-900
 
 
 def run_chunk(W, ch):
