@@ -64,3 +64,12 @@ Reproduce:
     KAPPA8_MUTATE=1 python3 kappa8_robustness.py    # 9/11, exit 1 (declared)
     cd fable_independent_2026/lean_2026
     lake build RobustKappa && lake env lean RobustKappa.lean
+
+## Addendum 2026-12-17: ppm convention in the K8 output
+
+The `kappa8_robustness.py` output and the K8 table quote **absolute** shifts
+$(\kappa-\tfrac12)\times10^6$ under the label "ppm": the coherent-mean values are
+$-4.36/-154.6/-1807/-5898$ absolute ppm at $\mu=0.2/0.5/1.0/1.5\sigma$. Relative to $1/2$ these
+are twice as large: $-8.72/-309.2/-3615/-11797$ ppm ($0.36\%$ at $\mu=\sigma$). The flagship
+paper uses the relative values and states the convention explicitly. No number, gate or
+substantive reading changes.

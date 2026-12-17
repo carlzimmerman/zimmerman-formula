@@ -187,7 +187,7 @@ $8\pi N^2/3=1/4$ would give
 \end{equation}
 so $\pi$ would be rational. Rationals approach $1/(2Z)$ arbitrarily closely, so near misses mean nothing
 by themselves (with denominator $\le60$ the best is $9/52$, giving $0.500955$; with denominator
-$\le200$, $19/110$ gives $0.500057$); the point is that no rational count hits $1/2$ exactly. Likewise, the closed zero-mode and action routes
+$\le200$, $19/110$ gives $0.499943$, the closest on that grid); the point is that no rational count hits $1/2$ exactly. Likewise, the closed zero-mode and action routes
 \cite{k01,CFG891,p63} leave $\kappa$ as a modulus of the frozen action. The missing object is
 not a rational multiplier of $Z$; it is a statistical moment ratio with a $\sqrt{\pi}$ in it.
 
@@ -232,7 +232,10 @@ $\langle|\mathbf A|^2\rangle=\mathrm{const}$, the maximum-entropy law is the iso
 The Euler--Lagrange equation gives $\ln f+1+\lambda|\mathbf A|^2=0$, i.e.\
 $f\propto e^{-\lambda|\mathbf A|^2}$, so the Gaussian is stationary; the entropy is strictly
 concave and $S=(3/2)\ln(2\pi e\sigma^2)$, with
-$\dd S/\dd\sigma=3/\sigma$ and $\dd S/\dd E=1/(M\sigma^2)=1/(k_BT)$. The Gibbs inequality
+$\dd S/\dd\sigma=3/\sigma$ and $\dd S/\dd E=1/(M\sigma^2)=1/(k_BT)$. These continuum
+Euler--Lagrange and strict-concavity steps are the analytic/sympy argument (K5 V2); the Lean
+results cited next formalise the finite Gibbs/KL inequality and the finite-set maximum-entropy
+theorem, not the continuum variational problem. The Gibbs inequality
 $\sum_i p_i\ln(p_i/q_i)\ge0$ holds with equality iff $p=q$ (Lean \Lean{kl\_nonneg},
 \Lean{kl\_eq\_zero\_iff}, \Lean{maxent\_finset}, \Lean{maxent\_finset\_eq}). The rival law at fixed
 mean \emph{magnitude}, the exponential, is not stationary for a quadratic-energy constraint: its
@@ -541,7 +544,10 @@ different, independent leg (moments only; no second metric channel, no $c_p$ mea
 Six libraries are installed in \texttt{fable\_independent\_2026/lean\_2026} with
 \texttt{[[lean\_lib]]} entries (default targets unchanged). All build; axiom lines are exactly
 $\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$; \texttt{sorryAx} count is
-zero. Table~\ref{tab:lean} lists the theorem families.
+zero. Table~\ref{tab:lean} lists the theorem families. The Lean scope is the algebraic landing
+identities, the moment and inequality lemmas, and the finite-set maximum-entropy theorem; the
+continuum Gaussian variational step (Euler--Lagrange, strict concavity) is analytic/sympy (K5 V2),
+as stated in Section~\ref{sec:tvp}.
 
 \begin{table}[t]
 \centering
@@ -555,7 +561,7 @@ library & theorems & content\\
 \midrule
 \texttt{AnotherKappa} & 12 & thermal form not half; Maxwell landing; rational-count obstruction; Gaussian radial moments and rms/mean\\
 \texttt{AnotherKappaFollowup} & 2 & Laplace rival squared; $\kappa_{\rm ME}\ne1/2$\\
-\texttt{ThermalKappa} & 8 & KL/Gibbs inequality, max-entropy theorem at fixed mean energy, thermal kappa\\
+\texttt{ThermalKappa} & 8 & finite Gibbs/KL inequality, finite-set max-entropy theorem, thermal kappa\\
 \texttt{ClosureKappa} & 3 & swapped, mode and component dictionaries $\ne1/2$\\
 \texttt{DictionaryKappa} & 3 & $\kappa_{\rm PT}\ne1/2$, dictionary landing, degree selection $(1,2)$\\
 \texttt{RobustKappa} & 3 & $\kappa=\alpha/2$, equality iff $\alpha=1$, $d=1$ value $1/\sqrt3\ne1/2$\\
@@ -585,8 +591,9 @@ script & normal & MUTATE & declared failure\\
 \end{tabular}
 
 \smallskip
-\footnotesize $^\ast$The MUTATE run counts 11 checks rather than 12; the totals are those the
-script prints.
+\footnotesize $^\ast$The MUTATE branch counts 11 checks rather than 12 because it tests only
+the generalized-$p$ branch of R6 ($p=4$) and omits the separate quartic-anharmonic subcheck;
+9 of 11 pass, with the two declared failures R2 and R6.
 \end{table}
 
 \paragraph{Reproduction.} From the lane
@@ -733,7 +740,7 @@ The number $1/2$ in $a_0=\tfrac12\,c\sqrt{G\rho_\Lambda}$ is no longer a free fi
 the thermal-vector completion, given its two postulates TVP-1 and TVP-T: it is the unique integer-dimensional, degree-selected ratio of the
 first and second moments of a 3D Gaussian at the de~Sitter temperature, $\sqrt{3\pi/8}$, applied
 to Milgrom's $a_T$. The derivation is exact in the free quadratic isotropic sector and
-perturbatively robust in every direction the completion does not fix; its formal core is
+perturbatively robust in every direction the completion does not fix; its algebraic core is
 machine-checked (31 Lean theorems, six runnable audits with declared mutations). In the frozen
 v3s action it remains fitted, and the 17-row gate card is unchanged at 11 PASS / 4 FAILS / 2 NOT
 DECIDED with a reachable maximum of 14/17. The theory is not closed; the shortest honest
