@@ -1,13 +1,13 @@
 # TVP1 version 1.1, prepared for Zenodo (not yet deposited)
 
-Status: **prepared only.** Nothing has been sent to Zenodo. Depositing needs Carl's go-ahead.
+Status: deposit approved by Carl on 2026-12-17 (CARL_DECISION_2026-12-17_TVP1_V1_1_ZENODO.md). Abstract aligned with flagship v1.2: two postulates and one physical reading (TVP-3).
 
 - Record to update: TVP1, DOI 10.5281/zenodo.25311998, concept DOI 10.5281/zenodo.25311997.
   Publish as a **new version** of that concept; v1.0 stays as published.
 - Version: 1.1
 - Title (unchanged): The one-half in a0 = (1/2) c sqrt(G rho_Lambda): a derivation in a thermal-vector completion
-- Files: `TVP1_kappa_half_2026.pdf` (md5 4c76dbea4e8f68e45c9bd96dcebcf2e0), `TVP1_kappa_half_2026.tex`
-  (md5 e580edd83af31003ffd6af796e298383). 4 pages.
+- Files: `TVP1_kappa_half_2026.pdf` (md5 045188800bd9720fe4619ef6082825ad), `TVP1_kappa_half_2026.tex`
+  (md5 e0e246e53842a3c88e0ace1e55acf433). 4 pages.
 
 ## Version note for the Zenodo description
 
