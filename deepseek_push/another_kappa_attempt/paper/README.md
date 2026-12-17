@@ -14,6 +14,12 @@ $a=cH_\Lambda$ and $\kappa=\pi$, so the normalisation of $a_T$ is an input, not 
 Unruh linearity. Also fixed: appendix $\kappa(d,p)$ grid recomputed (most p=3-6 entries were
 wrong), EFE shifts now relative ppm, sigma_kappa 0.016 for 2 sigma, rational-count wording.
 
+v1.5 (2026-12-17, K12/K13): adds exact integer-c temperature sequence c=1..6, large-c
+asymptotic law kappa(c)=1/2+sqrt2(16-5pi)/(8sqrtpi)/sqrt(c)+... with a1=0.02912645 matching K9,
+counterterm budget delta*_p=0.180722,0.036517,0.009756,0.002918 for p=3..6 (18.07%,4.87%,
+1.63%,0.58% of |c_p|), Lean TemperatureKappa 9 theorems -> 46 theorems / 9 libraries, eleven
+Python audits; 23 pp, 0 overfull.
+
 v1.4 (2026-12-17, K10/K11; repository URL removed from Sec 1): adds tail-dominance result (finite even Taylor truncations of
 $J_x$ all give $\kappa<1/2$; same-Taylor family $V_\lambda$ hits $1/2$ only at
 $\lambda^*=0.937348$; tail growth linear vs quartic decisive) and corrects the falsifier
