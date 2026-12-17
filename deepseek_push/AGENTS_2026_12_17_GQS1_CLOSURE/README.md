@@ -4,6 +4,11 @@ Information only. Not a lane; adopts nothing; changes no gate word. kappa = 1/2,
 L* FITTED; footings never pooled. Diagnostics on the DESI DR1 BGS group catalogue (same file,
 sha256 `fa209a…368b`) in the member-based QW18 recipe; canonical a0 = 9.3603e-11.
 
+> **Correction, 2026-12-17 (audit DGA1).** Item 1 under "What is going on" (the mean offset is
+> the hot gas, +0.030 dex left) **does not hold**; the slope's size and Diagnostic 3's reading
+> also carry new limits. See "Correction, 2026-12-17" at the end. The text above it is left as
+> written.
+
 ## What stands (record, QW18–QW31, GQS1 Zenodo 25266423)
 
 - sigma_law^4 = (4/81) G M_ap a0 (deep-MOND virial, Milgrom 1994); M_ap = sum WEIGHT x 10^LOGMSTAR.
@@ -48,7 +53,8 @@ The sample is genuinely deep (median 0.25% of a0): the (4/81) limit is legitimat
 
 ## What is going on — the two pieces
 
-1. **The mean offset (+0.238 dex, x8.9 in sigma^4) is almost exactly the hot gas.** QW20's
+1. *[Does not hold; see "Correction, 2026-12-17" at the end.]*
+   **The mean offset (+0.238 dex, x8.9 in sigma^4) is almost exactly the hot gas.** QW20's
    X-ray-matched subsample (eRASS1 MGAS500, 235 groups) has median M_gas/M_* = 5.85 -> total
    baryons 6.85 x stars -> sigma^4 x 6.85 -> sigma x 1.617 -> 0.208 dex; leaves +0.030 dex. The
    stars-only M_b simply misses the intragroup gas. (Consistent with the record's D8 reading:
@@ -96,3 +102,63 @@ with M_b = stars + hot gas, where the gas fraction tracks satellite quiescence.
 Caveats: only the 235 X-ray-detected groups have gas; the other ~9,600 have none measured; the
 residual slope when conditioning on M_total (a collider, since M_total contains the s_q signal)
 is +0.04-0.06 (z 2.7-5.0) — spec-dependent, not a second argument yet.
+
+## Correction, 2026-12-17 (from the audit DGA1)
+
+Source: `closure_2026_12_17/DGA1_desi_groups_assumption_audit/` (REPORT.md; `dga1_results.out`
+for the graded tests, `dga1_addendum.out` for the post hoc items P1 to P3). DGA1 rebuilt the
+measurement from the raw catalogue with its own code and reproduces this note's inputs: 13,226
+groups, mean stars-only r +0.239 canonical / +0.218 alt, median M_gas/M_b 6.03 on 247 matched
+groups (here 5.85 on 235). Information only; adopts nothing; changes no gate word.
+
+**1. Item 1 does not hold: the mean offset is not explained by the measured hot gas.**
+
+The +0.208 dex gas correction and the +0.238 dex offset belong to different populations. The gas
+ratio is the median of the X-ray-matched groups; the offset is the mean of all 13,226.
+
+| | X-ray matched (about 2 %) | not matched |
+|---|---|---|
+| median members | 26 | 7 |
+| median sigma (km/s) | 437 | 227 |
+| median log10 M_b | 12.12 | 11.63 |
+| mean stars-only r (canonical) | **+0.396** | +0.236 |
+
+- With each matched group's own gas in the law, the median residual is **+0.201 [+0.178, +0.216]**
+  canonical, +0.181 [+0.157, +0.195] alt. In the deep formula that is a factor 6.4 (canonical) or
+  5.3 (alt) in mass still missing.
+- This note's own Diagnostic 3 already shows it: its last row is mean r 0.391 with stars and
+  0.185 with stars and gas. Subtracting 0.208 from the matched groups' own 0.391 leaves 0.18, not
+  0.03.
+- It is not a regime artefact: with the gas counted, the median acceleration of the matched
+  groups is 0.025 a0 and 99 % stay below 0.5 a0.
+- The matched groups are not typical of the rest: against five twins each of the same stellar
+  mass, richness and redshift they sit +0.066 +- 0.009 dex higher. For the other 98 % no gas is
+  measured, so their offset is neither explained nor excluded by gas.
+- In DGA1's fixed-window basis (211 matched): twins difference +0.144 +- 0.014, median residual
+  with gas +0.276 [+0.251, +0.287].
+
+Corrected statement: in the only groups where hot gas is measured, stars plus that gas leave the
+law about 0.2 dex short in sigma on both footings.
+
+**2. The s_q slope: it stands, but its size is a range.**
+
+DGA1 reproduces the slope (Model S +0.0576, z +25.5, n 9,854) and it survives volume limits,
+redshift quartiles, fibre completeness, colour-defined quiescence, satellites chosen without
+IS_SAT, and planted-null and flux-limit mocks. Two channels no earlier lane controlled, the 20 %
+of targets without a spectrum and the finder's satellite flag, each take part of it. Stacked
+(post hoc, not graded) the coefficient is +0.0246, z +11.1. Quote 0.025 to 0.058 dex per SD; the
++0.0543 above is the upper end.
+
+**3. Diagnostic 3 (gas absorbs the slope at fixed stellar mass): open, not established.**
+
+- Reproduced: the gas-to-star ratio rises with quiescence among the X-ray groups (Spearman +0.39
+  with F4 in the finder basis, p 2e-10; +0.26 with s_q in the fixed-window basis).
+- Not reproduced as a test: DGA1 did not re-run this note's regression. In its own basis, with
+  richness and redshift also controlled, the matched groups show no s_q slope before or after the
+  gas is added (+0.002 +- 0.015, then -0.015 +- 0.014). A sample of 211 to 247 of the richest
+  groups cannot decide whether gas carries the slope in the other 98 %.
+- So "needs no second argument" is one reading, not a result. With point 1, a gas-only account
+  would also have to explain why the matched groups stay 0.2 dex high with their gas counted.
+
+Still untested: an independent group catalogue (item (b) above), orbit anisotropy, and
+interlopers tied to quiescence.
