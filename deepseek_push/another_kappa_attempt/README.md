@@ -183,3 +183,14 @@ p=3 (0.180722011750, 18.0722% of |c3|), p=4 (0.036517389272, 4.8690%), p=5 (0.00
 1.6260%), p=6 (0.002917900368, 0.5836%); mpmath30 checks. Negative delta non-normalizable
 (L=10,20,40 log growth); quadratic delta*y^2 no finite root (kappa 0.5147325 -> 0.500023 at
 delta=100). No new Lean claim; totals unchanged 46/9. No gate word moves; frozen v3s unchanged.
+
+## K14 — derivation-logic closure (2026-12-17)
+
+Charter `FROZEN_CRITERIA_K14.md` (`0c4d3e56fa`); `kappa14_logic_audit.py` normal **6/6 PASS**
+(exit 0), MUTATE (TVP-1 relabelled derived) **3/6** exit 1. New Lean library `TVPCompletion`
+(10th, 4 theorems): `tvp_completion_landing`, `tvp_completion_kappa_half`,
+`tvp_completion_alpha`, `tvp_completion_alpha_half_iff`; explicit hFriedmann, hTVPT, hTVP3.
+TemperatureKappa extended with c=4,5,6 squares/above-half/non-hits -> 18 theorems. Acyclic DAG:
+TVP-1 (postulate), TVP-2_maxent (derived), Gaussian_moments (derived), TVP-T (postulate),
+Friedmann (standard-GR), TVP-3_reading (reading), Landing (derived); 59 theorems / 10 libraries,
+clean axioms, sorryAx 0. Wording audit passes; no gate word moves; frozen v3s unchanged.

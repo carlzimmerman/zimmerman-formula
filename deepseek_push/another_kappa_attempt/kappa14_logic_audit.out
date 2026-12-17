@@ -1,0 +1,61 @@
+====================================================================================================
+K14 -- derivation-logic closure audit
+====================================================================================================
+
+--- L0 TemperatureKappa c=1..6 closure ---
+    theorems=18; c4/c5/c6 present=True; build_ok=True; axioms_clean=True
+
+--- L1 TVPCompletion integrated theorem library ---
+    theorems=['tvp_completion_alpha', 'tvp_completion_alpha_half_iff', 'tvp_completion_kappa_half', 'tvp_completion_landing']; build_ok=True; axioms_clean=True; lakefile=True
+    total theorems=59 across 10 libraries
+
+--- L2 derivation DAG ---
+    TVP-1              status=postulate    deps=[] evidence=[]
+    TVP-2_maxent       status=derived      deps=['TVP-1'] evidence=['kappa5_thermal_derivation.py', 'maxent_finset', 'maxent_finset_eq']
+    Gaussian_moments   status=derived      deps=['TVP-2_maxent'] evidence=['gauss_radial_moment_one', 'gauss_radial_moment_two', 'gauss_mean_abs']...
+    TVP-T              status=postulate    deps=['TVP-1'] evidence=[]
+    Friedmann          status=standard-GR  deps=[] evidence=[]
+    TVP-3_reading      status=reading      deps=['Gaussian_moments'] evidence=['kappa7_dictionary.py', 'degree_selection_only_one_two']
+    Landing            status=derived      deps=['TVP-T', 'Friedmann', 'TVP-3_reading', 'Gaussian_moments'] evidence=['tvp_completion_landing', 'tvp_completion_kappa_half', 'tvp_completion_alpha']...
+    topological order = ['Friedmann', 'TVP-1', 'TVP-2_maxent', 'Gaussian_moments', 'TVP-3_reading', 'TVP-T', 'Landing'] 
+
+--- L3 Lean captures ---
+    AnotherKappa           theorems=12/12 build_ok=True axioms_clean=True bad_axioms=[]
+    AnotherKappaFollowup   theorems= 2/ 2 build_ok=True axioms_clean=True bad_axioms=[]
+    ThermalKappa           theorems= 8/ 8 build_ok=True axioms_clean=True bad_axioms=[]
+    ClosureKappa           theorems= 3/ 3 build_ok=True axioms_clean=True bad_axioms=[]
+    DictionaryKappa        theorems= 3/ 3 build_ok=True axioms_clean=True bad_axioms=[]
+    RobustKappa            theorems= 3/ 3 build_ok=True axioms_clean=True bad_axioms=[]
+    TVPTKappa              theorems= 3/ 3 build_ok=True axioms_clean=True bad_axioms=[]
+    FullJxKappa            theorems= 3/ 3 build_ok=True axioms_clean=True bad_axioms=[]
+    TemperatureKappa       theorems=18/18 build_ok=True axioms_clean=True bad_axioms=[]
+    TVPCompletion          theorems= 4/ 4 build_ok=True axioms_clean=True bad_axioms=[]
+
+--- L4 wording / status audit ---
+    checks={'owner_conditional': True, 'owner_fitted': True, 'owner_no_move': True, 'paper_derived_tvp': True, 'paper_frozen_fitted': True, 'readme_canonical': True, 'manifest_two_postulates': True, 'manifest_one_reading': True, 'no_tvp1_derived': True}
+
+--- L5 verdict ---
+    LOGIC-CLOSED: conditional chain TVP-1+TVP-2 (Gaussian moments) + TVP-T + Friedmann + TVP-3 reading -> a0 = 1/2 c sqrt(G rho) is acyclic and packaged in TVPCompletion; all 59 theorems in 10 libraries axiom-clean, no sorryAx; two postulates named; frozen v3s kappa=1/2 FITTED unchanged; no gate word moves; footings never pooled
+[PASS] L0 TemperatureKappa has 18 theorems incl. c=4,5,6 squares/above-half/non-hits; build exit0; axioms clean; no sorry
+      count=18; present c456=True; build_ok=True; sorryAx=False
+      reading: full exact integer-c c=1..6 closure: c=3 in FullJxKappa, c=1,2,4,5,6 in TemperatureKappa
+[PASS] L1 TVPCompletion (10th library) 4 theorems explicit Friedmann/TVP-T/TVP-3 landing; build exit0; totals 59/10
+      names=['tvp_completion_alpha', 'tvp_completion_alpha_half_iff', 'tvp_completion_kappa_half', 'tvp_completion_landing']; total=59/10; build_ok=True
+      reading: the full conditional chain is packaged as one theorem with named hypotheses
+[PASS] L2 DAG acyclic; exactly postulates {TVP-1,TVP-T}, reading {TVP-3}, standard-GR {Friedmann}; every derived node has resolvable evidence
+      order=['Friedmann', 'TVP-1', 'TVP-2_maxent', 'Gaussian_moments', 'TVP-3_reading', 'TVP-T', 'Landing']; postulates=['TVP-1', 'TVP-T']; readings=['TVP-3_reading']; stdgr=['Friedmann']; derived_evidence_ok=True
+      reading: no node claims TVP-1 or TVP-T is derived; the two postulates and one reading are explicit leaves/inputs
+[PASS] L3 all 10 captures match expected counts (59 theorems); allowed axioms only; no sorryAx; all DAG evidence resolves
+      counts={'AnotherKappa': 12, 'AnotherKappaFollowup': 2, 'ThermalKappa': 8, 'ClosureKappa': 3, 'DictionaryKappa': 3, 'RobustKappa': 3, 'TVPTKappa': 3, 'FullJxKappa': 3, 'TemperatureKappa': 18, 'TVPCompletion': 4}; sum=59; all_dag_evidence=True
+      reading: captures are the authority; no theorem in the manifest is absent from its library
+[PASS] L4 canonical status wording present in owner decision/paper/README; manifest has two postulates, one reading; no TVP-1 derived claim
+      checks={'owner_conditional': True, 'owner_fitted': True, 'owner_no_move': True, 'paper_derived_tvp': True, 'paper_frozen_fitted': True, 'readme_canonical': True, 'manifest_two_postulates': True, 'manifest_one_reading': True, 'no_tvp1_derived': True}
+      reading: frozen v3s KAPPA=1/2 FITTED is unchanged; the completion claim is explicitly conditional
+[PASS] L5 verdict: derivation logic closed and audited; 59 theorems/10 libraries; no gate word moves
+      LOGIC-CLOSED: conditional chain TVP-1+TVP-2 (Gaussian moments) + TVP-T + Friedmann + TVP-3 reading -> a0 = 1/2 c sqrt(G rho) is acyclic and packaged in TVPCompletion; all 59 theorems in 10 libraries axiom-clean, no sorryAx; two postulates named; frozen v3s kappa=1/2 FITTED unchanged; no gate word moves; footings never pooled
+      reading: what remains outside Lean is the physical measure TVP-1, the reading TVP-3 and the normalisation TVP-T, all named
+
+====================================================================================================
+K14 LOGIC COMPLETE: 6/6 checks PASS
+====================================================================================================
+results written to kappa14_results.json

@@ -1,0 +1,135 @@
+{
+  "L0": {
+    "count": 18,
+    "names": [
+      "asymp_A_ne_zero",
+      "asymp_A_pos",
+      "asymp_A_sq",
+      "temp_c1_gt_half",
+      "temp_c1_ne_half",
+      "temp_c1_sq",
+      "temp_c2_gt_half",
+      "temp_c2_ne_half",
+      "temp_c2_sq",
+      "temp_c4_gt_half",
+      "temp_c4_ne_half",
+      "temp_c4_sq",
+      "temp_c5_gt_half",
+      "temp_c5_ne_half",
+      "temp_c5_sq",
+      "temp_c6_gt_half",
+      "temp_c6_ne_half",
+      "temp_c6_sq"
+    ]
+  },
+  "L1": {
+    "names": [
+      "tvp_completion_alpha",
+      "tvp_completion_alpha_half_iff",
+      "tvp_completion_kappa_half",
+      "tvp_completion_landing"
+    ],
+    "total_theorems": 59,
+    "total_libraries": 10
+  },
+  "L2": {
+    "order": [
+      "Friedmann",
+      "TVP-1",
+      "TVP-2_maxent",
+      "Gaussian_moments",
+      "TVP-3_reading",
+      "TVP-T",
+      "Landing"
+    ],
+    "postulates": [
+      "TVP-1",
+      "TVP-T"
+    ],
+    "readings": [
+      "TVP-3_reading"
+    ],
+    "stdgr": [
+      "Friedmann"
+    ]
+  },
+  "L3": {
+    "counts": {
+      "AnotherKappa": 12,
+      "AnotherKappaFollowup": 2,
+      "ThermalKappa": 8,
+      "ClosureKappa": 3,
+      "DictionaryKappa": 3,
+      "RobustKappa": 3,
+      "TVPTKappa": 3,
+      "FullJxKappa": 3,
+      "TemperatureKappa": 18,
+      "TVPCompletion": 4
+    },
+    "total": 59,
+    "all_dag_evidence": true
+  },
+  "L4": {
+    "checks": {
+      "owner_conditional": true,
+      "owner_fitted": true,
+      "owner_no_move": true,
+      "paper_derived_tvp": true,
+      "paper_frozen_fitted": true,
+      "readme_canonical": true,
+      "manifest_two_postulates": true,
+      "manifest_one_reading": true,
+      "no_tvp1_derived": true
+    }
+  },
+  "L5": {
+    "verdict": "LOGIC-CLOSED: conditional chain TVP-1+TVP-2 (Gaussian moments) + TVP-T + Friedmann + TVP-3 reading -> a0 = 1/2 c sqrt(G rho) is acyclic and packaged in TVPCompletion; all 59 theorems in 10 libraries axiom-clean, no sorryAx; two postulates named; frozen v3s kappa=1/2 FITTED unchanged; no gate word moves; footings never pooled"
+  },
+  "checks": [
+    {
+      "id": "L0",
+      "name": "TemperatureKappa has 18 theorems incl. c=4,5,6 squares/above-half/non-hits; build exit0; axioms clean; no sorry",
+      "detail": "count=18; present c456=True; build_ok=True; sorryAx=False",
+      "ok": true,
+      "reading": "full exact integer-c c=1..6 closure: c=3 in FullJxKappa, c=1,2,4,5,6 in TemperatureKappa"
+    },
+    {
+      "id": "L1",
+      "name": "TVPCompletion (10th library) 4 theorems explicit Friedmann/TVP-T/TVP-3 landing; build exit0; totals 59/10",
+      "detail": "names=['tvp_completion_alpha', 'tvp_completion_alpha_half_iff', 'tvp_completion_kappa_half', 'tvp_completion_landing']; total=59/10; build_ok=True",
+      "ok": true,
+      "reading": "the full conditional chain is packaged as one theorem with named hypotheses"
+    },
+    {
+      "id": "L2",
+      "name": "DAG acyclic; exactly postulates {TVP-1,TVP-T}, reading {TVP-3}, standard-GR {Friedmann}; every derived node has resolvable evidence",
+      "detail": "order=['Friedmann', 'TVP-1', 'TVP-2_maxent', 'Gaussian_moments', 'TVP-3_reading', 'TVP-T', 'Landing']; postulates=['TVP-1', 'TVP-T']; readings=['TVP-3_reading']; stdgr=['Friedmann']; derived_evidence_ok=True",
+      "ok": true,
+      "reading": "no node claims TVP-1 or TVP-T is derived; the two postulates and one reading are explicit leaves/inputs"
+    },
+    {
+      "id": "L3",
+      "name": "all 10 captures match expected counts (59 theorems); allowed axioms only; no sorryAx; all DAG evidence resolves",
+      "detail": "counts={'AnotherKappa': 12, 'AnotherKappaFollowup': 2, 'ThermalKappa': 8, 'ClosureKappa': 3, 'DictionaryKappa': 3, 'RobustKappa': 3, 'TVPTKappa': 3, 'FullJxKappa': 3, 'TemperatureKappa': 18, 'TVPCompletion': 4}; sum=59; all_dag_evidence=True",
+      "ok": true,
+      "reading": "captures are the authority; no theorem in the manifest is absent from its library"
+    },
+    {
+      "id": "L4",
+      "name": "canonical status wording present in owner decision/paper/README; manifest has two postulates, one reading; no TVP-1 derived claim",
+      "detail": "checks={'owner_conditional': True, 'owner_fitted': True, 'owner_no_move': True, 'paper_derived_tvp': True, 'paper_frozen_fitted': True, 'readme_canonical': True, 'manifest_two_postulates': True, 'manifest_one_reading': True, 'no_tvp1_derived': True}",
+      "ok": true,
+      "reading": "frozen v3s KAPPA=1/2 FITTED is unchanged; the completion claim is explicitly conditional"
+    },
+    {
+      "id": "L5",
+      "name": "verdict: derivation logic closed and audited; 59 theorems/10 libraries; no gate word moves",
+      "detail": "LOGIC-CLOSED: conditional chain TVP-1+TVP-2 (Gaussian moments) + TVP-T + Friedmann + TVP-3 reading -> a0 = 1/2 c sqrt(G rho) is acyclic and packaged in TVPCompletion; all 59 theorems in 10 libraries axiom-clean, no sorryAx; two postulates named; frozen v3s kappa=1/2 FITTED unchanged; no gate word moves; footings never pooled",
+      "ok": true,
+      "reading": "what remains outside Lean is the physical measure TVP-1, the reading TVP-3 and the normalisation TVP-T, all named"
+    }
+  ],
+  "n_pass": 6,
+  "n_total": 6,
+  "mutate": false
+}

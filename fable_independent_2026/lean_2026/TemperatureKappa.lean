@@ -34,6 +34,15 @@ noncomputable def kT1 : ℝ := 8 * Real.sqrt 3 / (15 * Real.sqrt Real.pi)
 /-- Exact K12 temperature-family value at c = 2. -/
 noncomputable def kT2 : ℝ := Real.sqrt 21 / (5 * Real.sqrt Real.pi)
 
+/-- Exact K12 temperature-family value at c = 4. -/
+noncomputable def kT4 : ℝ := 4 * Real.sqrt 258267 / (2235 * Real.sqrt Real.pi)
+
+/-- Exact K12 temperature-family value at c = 5. -/
+noncomputable def kT5 : ℝ := 8 * Real.sqrt 4977943 / (19669 * Real.sqrt Real.pi)
+
+/-- Exact K12 temperature-family value at c = 6. -/
+noncomputable def kT6 : ℝ := 32 * Real.sqrt 312747 / (19755 * Real.sqrt Real.pi)
+
 /-- Leading large-c asymptotic coefficient a_1 = sqrt(2)(16-5pi)/(8 sqrt(pi)). -/
 noncomputable def asympA : ℝ :=
   Real.sqrt 2 * (16 - 5 * Real.pi) / (8 * Real.sqrt Real.pi)
@@ -119,6 +128,83 @@ theorem temp_c2_ne_half : kT2 ≠ 1 / 2 := by
   norm_num at h2
   nlinarith
 
+theorem temp_c4_sq : kT4 ^ 2 = ((1377424 : ℝ) / 1665075) / Real.pi := by
+  unfold kT4
+  rw [div_pow, mul_pow, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 258267),
+    Real.sq_sqrt Real.pi_pos.le]
+  field_simp [Real.pi_pos.ne']
+  norm_num
+
+theorem temp_c5_sq : kT5 ^ 2 = ((318588352 : ℝ) / 386869561) / Real.pi := by
+  unfold kT5
+  rw [div_pow, mul_pow, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 4977943),
+    Real.sq_sqrt Real.pi_pos.le]
+  field_simp [Real.pi_pos.ne']
+  norm_num
+
+theorem temp_c6_sq : kT6 ^ 2 = ((106750976 : ℝ) / 130086675) / Real.pi := by
+  unfold kT6
+  rw [div_pow, mul_pow, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 312747),
+    Real.sq_sqrt Real.pi_pos.le]
+  field_simp [Real.pi_pos.ne']
+  norm_num
+
+private lemma temp_gt_half_of_sq {k r : ℝ} (hk : 0 < k)
+    (hsq : k ^ 2 = r / Real.pi) (hr : (16 : ℝ) / 5 < 4 * r) : k > 1 / 2 := by
+  have hpi := pi_lt_16_5
+  have hdiv : (1 / 4 : ℝ) < r / Real.pi := by
+    rw [lt_div_iff₀ Real.pi_pos]
+    nlinarith
+  have hsq2 : (1 / 2 : ℝ) ^ 2 < k ^ 2 := by
+    rw [hsq]
+    norm_num
+    exact hdiv
+  have hdiff : 0 < k - 1 / 2 := by
+    by_contra hle
+    have hle2 : k ≤ 1 / 2 := by linarith [le_of_not_gt hle]
+    have hle_sq : k ^ 2 ≤ (1 / 2 : ℝ) ^ 2 := by nlinarith [hk, hle2]
+    linarith
+  linarith
+
+private lemma temp_ne_half_of_sq {k r : ℝ}
+    (hsq : k ^ 2 = r / Real.pi) (hr : (16 : ℝ) / 5 < 4 * r) : k ≠ 1 / 2 := by
+  intro h
+  have hpi := pi_lt_16_5
+  have hsq2 : k ^ 2 = (1 / 2 : ℝ) ^ 2 := by rw [h]
+  rw [hsq] at hsq2
+  norm_num at hsq2
+  have h4 : 4 * r = Real.pi := by
+    field_simp [Real.pi_pos.ne'] at hsq2
+    linarith
+  linarith
+
+theorem temp_c4_gt_half : kT4 > 1 / 2 := by
+  apply temp_gt_half_of_sq
+  · unfold kT4; positivity
+  · exact temp_c4_sq
+  · norm_num
+
+theorem temp_c5_gt_half : kT5 > 1 / 2 := by
+  apply temp_gt_half_of_sq
+  · unfold kT5; positivity
+  · exact temp_c5_sq
+  · norm_num
+
+theorem temp_c6_gt_half : kT6 > 1 / 2 := by
+  apply temp_gt_half_of_sq
+  · unfold kT6; positivity
+  · exact temp_c6_sq
+  · norm_num
+
+theorem temp_c4_ne_half : kT4 ≠ 1 / 2 :=
+  temp_ne_half_of_sq temp_c4_sq (by norm_num)
+
+theorem temp_c5_ne_half : kT5 ≠ 1 / 2 :=
+  temp_ne_half_of_sq temp_c5_sq (by norm_num)
+
+theorem temp_c6_ne_half : kT6 ≠ 1 / 2 :=
+  temp_ne_half_of_sq temp_c6_sq (by norm_num)
+
 theorem asymp_A_sq :
     asympA ^ 2 = (16 - 5 * Real.pi) ^ 2 / (32 * Real.pi) := by
   unfold asympA
@@ -148,4 +234,13 @@ theorem asymp_A_ne_zero : asympA ≠ 0 := ne_of_gt asymp_A_pos
 #print axioms temp_c2_ne_half
 #print axioms asymp_A_sq
 #print axioms asymp_A_pos
+#print axioms temp_c4_sq
+#print axioms temp_c4_gt_half
+#print axioms temp_c4_ne_half
+#print axioms temp_c5_sq
+#print axioms temp_c5_gt_half
+#print axioms temp_c5_ne_half
+#print axioms temp_c6_sq
+#print axioms temp_c6_gt_half
+#print axioms temp_c6_ne_half
 #print axioms asymp_A_ne_zero

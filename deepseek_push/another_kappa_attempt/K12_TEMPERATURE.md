@@ -73,3 +73,12 @@ $\kappa_c$ and the moment expansion are sympy/Gaussian-moment mathematics, not f
 - `TemperatureKappa.lean`, `TemperatureKappa_build.out`, `TemperatureKappa_axioms.out`;
   installed copy + `[[lean_lib]]` in `fable_independent_2026/lean_2026/lakefile.toml`.
 - `build.sh` updated to run K12 normal/MUTATE and the TemperatureKappa build/axioms.
+
+## Addendum 2026-12-17 (K14 Lean closure)
+
+`TemperatureKappa` was extended from 9 to 18 theorems in K14: c=4,5,6 squares
+(`κ4²=(1377424/1665075)/π`, `κ5²=(318588352/386869561)/π`, `κ6²=(106750976/130086675)/π`),
+conditional `>1/2`, and non-hits (`4r_c>16/5>π`). Together with `FullJxKappa` (c=3), all exact
+integer values c=1..6 in this note are Lean-certified for squares, `>1/2` and non-hit. New
+`TVPCompletion` library (4 theorems) packages the conditional TVP derivation; totals 59 theorems
+/ 10 libraries; build exit 0, clean axioms, sorryAx 0.

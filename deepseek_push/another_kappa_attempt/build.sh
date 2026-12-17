@@ -73,6 +73,12 @@ echo "K13 normal exit=$?"
 echo "== K13 MUTATE (delta -> -delta; expected exit 1: U1/U2/U5 fail as declared) =="
 KAPPA13_MUTATE=1 python3 kappa13_counterterm.py > kappa13_counterterm_MUTATE.out 2>&1
 echo "K13 mutate exit=$?"
+echo "== K14 logic audit (normal, expected exit 0) =="
+python3 kappa14_logic_audit.py > kappa14_logic_audit.out 2>&1
+echo "K14 normal exit=$?"
+echo "== K14 MUTATE (TVP-1 relabelled derived; expected exit 1: L2/L4/L5 fail) =="
+KAPPA14_MUTATE=1 python3 kappa14_logic_audit.py > kappa14_logic_audit_MUTATE.out 2>&1
+echo "K14 mutate exit=$?"
 
 cd "$LEAN" || exit 2
 echo "== lake build AnotherKappa =="
@@ -121,6 +127,11 @@ lake build TemperatureKappa
 echo "K12 build exit=$?"
 lake env lean TemperatureKappa.lean > "$HERE/TemperatureKappa_axioms.out" 2>&1
 echo "K12 axioms exit=$?"
+echo "== lake build TVPCompletion =="
+lake build TVPCompletion
+echo "K14 build exit=$?"
+lake env lean TVPCompletion.lean > "$HERE/TVPCompletion_axioms.out" 2>&1
+echo "K14 axioms exit=$?"
 echo "== sorryAx count in axioms capture =="
 grep -c "sorryAx" "$HERE/AnotherKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/AnotherKappaFollowup_axioms.out" || true
@@ -131,6 +142,7 @@ grep -c "sorryAx" "$HERE/RobustKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/TVPTKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/FullJxKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/TemperatureKappa_axioms.out" || true
+grep -c "sorryAx" "$HERE/TVPCompletion_axioms.out" || true
 echo "== axiom lines =="
 grep "depends on axioms" "$HERE/AnotherKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/AnotherKappaFollowup_axioms.out" || true
@@ -141,3 +153,4 @@ grep "depends on axioms" "$HERE/RobustKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/TVPTKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/FullJxKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/TemperatureKappa_axioms.out" || true
+grep "depends on axioms" "$HERE/TVPCompletion_axioms.out" || true
