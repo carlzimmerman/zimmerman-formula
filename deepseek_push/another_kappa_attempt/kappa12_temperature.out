@@ -1,0 +1,67 @@
+====================================================================================================
+K12 -- temperature family: exact integer c and large-c asymptotics
+====================================================================================================
+
+--- C0/C1 exact integer-c values ---
+    c=1: Z=8, m1=15/4, m2=18
+         kappa=8*sqrt(3)/(15*sqrt(pi)) = 0.521176012696448; kappa^2=64/(75*pi); 4r=256/75 = 3.413333333 > 16/5=3.2
+    c=2: Z=7/4, m1=15/7, m2=81/14
+         kappa=sqrt(21)/(5*sqrt(pi)) = 0.517088294582641; kappa^2=21/(25*pi); 4r=84/25 = 3.360000000 > 16/5=3.2
+    c=3: Z=184/243, m1=145/92, m2=214/69
+         kappa=8*sqrt(2461)/(435*sqrt(pi)) = 0.514732512147737; kappa^2=157504/(189225*pi); 4r=630016/189225 = 3.329454353 > 16/5=3.2
+    c=4: Z=437/1024, m1=2235/1748, m2=1773/874
+         kappa=4*sqrt(258267)/(2235*sqrt(pi)) = 0.513147227093079; kappa^2=1377424/(1665075*pi); 4r=5509696/1665075 = 3.308977674 > 16/5=3.2
+    c=5: Z=21608/78125, m1=59007/54020, m2=99522/67525
+         kappa=8*sqrt(4977943)/(19669*sqrt(pi)) = 0.511985580838738; kappa^2=318588352/(386869561*pi); 4r=1274353408/386869561 = 3.294013116 > 16/5=3.2
+    c=6: Z=1709/8748, m1=6585/6836, m2=1952/1709
+         kappa=32*sqrt(312747)/(19755*sqrt(pi)) = 0.511086705550076; kappa^2=106750976/(130086675*pi); 4r=427003904/130086675 = 3.282456900 > 16/5=3.2
+
+--- C2 asymptotic coefficients ---
+    a0 = 1/2  = 0.5
+    a1 = sqrt(2)*(16 - 5*pi)/(8*sqrt(pi))  = 0.0291264499613554
+    a2 = (-666*pi - 128 + 225*pi**2)/(144*pi)  = 0.00079640018179356
+    a3 = sqrt(2)*(-16875*pi**3 - 57728*pi + 30720 + 68220*pi**2)/(8640*pi**(3/2))  = -0.0165896949229564
+    a4 = (-259470*pi**3 - 303104 + 99072*pi + 314706*pi**2 + 50625*pi**4)/(10368*pi**2)  = 0.00293383251142844
+    a5 = sqrt(2)*(-288406440*pi**3 - 26578125*pi**5 - 234078208*pi + 536739840 + 121890816*pi**2 + 164997000*pi**4)/(4354560*pi**(5/2))  = 0.0138138622328142
+
+--- C3 match K9 grid ---
+    K_asym(100)=0.502904450825 vs K9 0.502904442163 diff=+8.662e-09
+    K_asym(1e4)=0.500291327581 vs K9 0.500291328000 diff=-4.193e-10
+    slope c=1e4..1e6 = -0.500041; a1=0.02912645 vs fit 0.02913
+
+--- C4 signs of coefficients ---
+    signs a1..a5: {1: 1, 2: 1, 3: -1, 4: 1, 5: 1}
+    a1>0 requires 16-5*pi>0; at pi<16/5 this is automatic
+
+--- C5 verdict ---
+    TEMPERATURE-ASYMPTOTIC: kappa_c = 1/2 + a1/sqrt(c) + a2/c + ..., a1 = sqrt(2)(16-5 pi)/(8 sqrt(pi)) = 0.029126449961 > 0; integer c=1..6 all above 1/2, decreasing; K9 grid confirmed; no finite-c root; no gate word moves
+    frozen v3s kappa=1/2 FITTED unchanged; footings never pooled
+
+--- C6 Lean boundary ---
+    files exist: lean=True, build=True, axioms=True; names_ok=True; sorryAx=False
+[PASS] C0 exact integer-c values c=1..6 match closed forms; kappa_c^2=r_c/pi rational; 4r_c>16/5 so no hit; all >1/2
+      values={1: 0.5211760126964479, 2: 0.517088294582641, 3: 0.5147325121477365, 4: 0.513147227093079, 5: 0.5119855808387381, 6: 0.5110867055500762}; 4r={1: 3.413333333333412, 2: 3.3600000000001273, 3: 3.3294543532829266, 4: 3.308977673678328, 5: 3.2940131157024553, 6: 3.282456900370562}
+      reading: equality to 1/2 would force rational pi=4r_c>16/5, contradicting pi<16/5
+[PASS] C1 kappa_1 > ... > kappa_6 > 1/2; c=1,2,3 match K9 to 1e-12
+      values=[0.521176012696, 0.517088294583, 0.514732512148, 0.513147227093, 0.511985580839, 0.51108670555]; c=1,2,3 K9 match=True
+      reading: monotone decreasing sequence toward 1/2 from above
+[PASS] C2 Gaussian-moment series K(c)=1/2+sum a_n eps^n matches exact a1..a5 forms
+      a1=sqrt(2)*(16 - 5*pi)/(8*sqrt(pi)); a2=(-666*pi - 128 + 225*pi**2)/(144*pi); numeric=[0.029126449961355397, 0.0007964001817935604, -0.01658969492295639, 0.0029338325114284364, 0.013813862232814167]
+      reading: exact Gaussian moments; cubic term supplies the leading 1/sqrt(c) coefficient
+[PASS] C3 5-term series reproduces K9 c=100 (1e-6) and c=1e4 (1e-7); log-log slope within 0.01 of -1/2; a1 matches 0.02913
+      k100=0.502904451, k1e4=0.500291328, slope=-0.500041, a1=0.029126450
+      reading: analytic coefficients explain K9's observed 0.02913/sqrt(c)
+[PASS] C4 a1>0, a2>0, a3<0; approach from above with leading c^{-1/2}
+      signs={1: 1, 2: 1, 3: -1, 4: 1, 5: 1}; numeric=[0.029126449961356826, 0.0007964001817936106, -0.016589694922956255, 0.0029338325114283137, 0.01381386223281389]
+      reading: leading coefficient positive: temperature family is above 1/2 at large c
+[PASS] C5 verdict: no finite-c root in tested range; exact c=1..6 never hit; large-c law 1/2+a1/sqrt(c) with a1>0; K9 confirmed
+      TEMPERATURE-ASYMPTOTIC: kappa_c = 1/2 + a1/sqrt(c) + a2/c + ..., a1 = sqrt(2)(16-5 pi)/(8 sqrt(pi)) = 0.029126449961 > 0; integer c=1..6 all above 1/2, decreasing; K9 grid confirmed; no finite-c root; no gate word moves
+      reading: the temperature family stays above 1/2 and approaches it from above
+[PASS] C6 Lean library TemperatureKappa: build exit 0, 9 theorems axiom-clean (no sorryAx), source has no sorry
+      build_ok=True; names=9; sorryAx=False
+      reading: Lean certifies exact c=1,c=2 squares/non-hits/conditional >1/2 and a1^2,a1>0,a1!=0; integrals are analytic
+
+====================================================================================================
+K12 TEMPERATURE COMPLETE: 7/7 checks PASS
+====================================================================================================
+results written to kappa12_results.json

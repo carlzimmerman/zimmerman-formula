@@ -61,6 +61,18 @@ echo "K11 normal exit=$?"
 echo "== K11 MUTATE (1-sigma thresholds; expected exit 1: P2/P4 fail as declared) =="
 KAPPA11_MUTATE=1 python3 kappa11_forecast.py > kappa11_forecast_MUTATE.out 2>&1
 echo "K11 mutate exit=$?"
+echo "== K12 temperature asymptotics (normal, expected exit 0) =="
+python3 kappa12_temperature.py > kappa12_temperature.out 2>&1
+echo "K12 normal exit=$?"
+echo "== K12 MUTATE (cubic term omitted; expected exit 1: C2/C3/C4/C5 fail as declared) =="
+KAPPA12_MUTATE=1 python3 kappa12_temperature.py > kappa12_temperature_MUTATE.out 2>&1
+echo "K12 mutate exit=$?"
+echo "== K13 counterterm budget (normal, expected exit 0) =="
+python3 kappa13_counterterm.py > kappa13_counterterm.out 2>&1
+echo "K13 normal exit=$?"
+echo "== K13 MUTATE (delta -> -delta; expected exit 1: U1/U2/U5 fail as declared) =="
+KAPPA13_MUTATE=1 python3 kappa13_counterterm.py > kappa13_counterterm_MUTATE.out 2>&1
+echo "K13 mutate exit=$?"
 
 cd "$LEAN" || exit 2
 echo "== lake build AnotherKappa =="
@@ -104,6 +116,11 @@ lake build FullJxKappa
 echo "K9 build exit=$?"
 lake env lean FullJxKappa.lean > "$HERE/FullJxKappa_axioms.out" 2>&1
 echo "K9 axioms exit=$?"
+echo "== lake build TemperatureKappa =="
+lake build TemperatureKappa
+echo "K12 build exit=$?"
+lake env lean TemperatureKappa.lean > "$HERE/TemperatureKappa_axioms.out" 2>&1
+echo "K12 axioms exit=$?"
 echo "== sorryAx count in axioms capture =="
 grep -c "sorryAx" "$HERE/AnotherKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/AnotherKappaFollowup_axioms.out" || true
@@ -113,6 +130,7 @@ grep -c "sorryAx" "$HERE/DictionaryKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/RobustKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/TVPTKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/FullJxKappa_axioms.out" || true
+grep -c "sorryAx" "$HERE/TemperatureKappa_axioms.out" || true
 echo "== axiom lines =="
 grep "depends on axioms" "$HERE/AnotherKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/AnotherKappaFollowup_axioms.out" || true
@@ -122,3 +140,4 @@ grep "depends on axioms" "$HERE/DictionaryKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/RobustKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/TVPTKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/FullJxKappa_axioms.out" || true
+grep "depends on axioms" "$HERE/TemperatureKappa_axioms.out" || true

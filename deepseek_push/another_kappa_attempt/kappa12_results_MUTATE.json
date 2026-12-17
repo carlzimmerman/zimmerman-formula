@@ -1,0 +1,117 @@
+{
+  "C0_C1": {
+    "values": {
+      "1": 0.5211760126964479,
+      "2": 0.517088294582641,
+      "3": 0.5147325121477365,
+      "4": 0.513147227093079,
+      "5": 0.5119855808387381,
+      "6": 0.5110867055500762
+    },
+    "r_over_pi_squared": {
+      "1": "64/75",
+      "2": "21/25",
+      "3": "157504/189225",
+      "4": "1377424/1665075",
+      "5": "318588352/386869561",
+      "6": "106750976/130086675"
+    }
+  },
+  "C2": {
+    "a0": "1/2",
+    "a1": "0",
+    "a2": "-1/8",
+    "a3": "sqrt(2)*(352 - 105*pi)/(40*sqrt(pi))",
+    "a4": "41/64",
+    "a5": "sqrt(2)*(-4122/35 + 33*pi)/sqrt(pi)"
+  },
+  "C3": {
+    "k100": 0.4991430546991787,
+    "k9_100": 0.5029044421633049,
+    "k1e4": 0.49998794676623703,
+    "k9_1e4": 0.500291328,
+    "slope": NaN,
+    "a1": 0.0
+  },
+  "C4": {
+    "signs": {
+      "1": 0,
+      "2": -1,
+      "3": 1,
+      "4": 1,
+      "5": -1
+    }
+  },
+  "C5": {
+    "verdict": "TEMPERATURE-ASYMPTOTIC: kappa_c = 1/2 + a1/sqrt(c) + a2/c + ..., a1 = sqrt(2)(16-5 pi)/(8 sqrt(pi)) = 0.029126449961 > 0; integer c=1..6 all above 1/2, decreasing; K9 grid confirmed; no finite-c root; no gate word moves"
+  },
+  "C6": {
+    "lean_file": "TemperatureKappa.lean",
+    "names": [
+      "temp_c1_sq",
+      "temp_c2_sq",
+      "temp_c1_gt_half",
+      "temp_c2_gt_half",
+      "temp_c1_ne_half",
+      "temp_c2_ne_half",
+      "asymp_A_sq",
+      "asymp_A_pos",
+      "asymp_A_ne_zero"
+    ],
+    "ok": true
+  },
+  "checks": [
+    {
+      "id": "C0",
+      "name": "exact integer-c values c=1..6 match closed forms; kappa_c^2=r_c/pi rational; 4r_c>16/5 so no hit; all >1/2",
+      "detail": "values={1: 0.5211760126964479, 2: 0.517088294582641, 3: 0.5147325121477365, 4: 0.513147227093079, 5: 0.5119855808387381, 6: 0.5110867055500762}; 4r={1: 3.413333333333412, 2: 3.3600000000001273, 3: 3.3294543532829266, 4: 3.308977673678328, 5: 3.2940131157024553, 6: 3.282456900370562}",
+      "ok": true,
+      "reading": "equality to 1/2 would force rational pi=4r_c>16/5, contradicting pi<16/5"
+    },
+    {
+      "id": "C1",
+      "name": "kappa_1 > ... > kappa_6 > 1/2; c=1,2,3 match K9 to 1e-12",
+      "detail": "values=[0.521176012696, 0.517088294583, 0.514732512148, 0.513147227093, 0.511985580839, 0.51108670555]; c=1,2,3 K9 match=True",
+      "ok": true,
+      "reading": "monotone decreasing sequence toward 1/2 from above"
+    },
+    {
+      "id": "C2",
+      "name": "Gaussian-moment series K(c)=1/2+sum a_n eps^n matches exact a1..a5 forms",
+      "detail": "a1=0; a2=-1/8; numeric=[0.0, -0.125, 0.44148491415883884, 0.640625, -11.249271498017297] | MUTATE: cubic term omitted",
+      "ok": false,
+      "reading": "exact Gaussian moments; cubic term supplies the leading 1/sqrt(c) coefficient"
+    },
+    {
+      "id": "C3",
+      "name": "5-term series reproduces K9 c=100 (1e-6) and c=1e4 (1e-7); log-log slope within 0.01 of -1/2; a1 matches 0.02913",
+      "detail": "k100=0.499143055, k1e4=0.499987947, slope=nan, a1=0.000000000 | MUTATE: cubic term omitted",
+      "ok": false,
+      "reading": "analytic coefficients explain K9's observed 0.02913/sqrt(c)"
+    },
+    {
+      "id": "C4",
+      "name": "a1>0, a2>0, a3<0; approach from above with leading c^{-1/2}",
+      "detail": "signs={1: 0, 2: -1, 3: 1, 4: 1, 5: -1}; numeric=[0.0, -0.125, 0.44148491415882063, 0.640625, -11.24927149801806] | MUTATE: cubic term omitted",
+      "ok": false,
+      "reading": "leading coefficient positive: temperature family is above 1/2 at large c"
+    },
+    {
+      "id": "C5",
+      "name": "verdict: no finite-c root in tested range; exact c=1..6 never hit; large-c law 1/2+a1/sqrt(c) with a1>0; K9 confirmed",
+      "detail": "TEMPERATURE-ASYMPTOTIC: kappa_c = 1/2 + a1/sqrt(c) + a2/c + ..., a1 = sqrt(2)(16-5 pi)/(8 sqrt(pi)) = 0.029126449961 > 0; integer c=1..6 all above 1/2, decreasing; K9 grid confirmed; no finite-c root; no gate word moves | MUTATE: cubic term omitted",
+      "ok": false,
+      "reading": "the temperature family stays above 1/2 and approaches it from above"
+    },
+    {
+      "id": "C6",
+      "name": "Lean library TemperatureKappa: build exit 0, 9 theorems axiom-clean (no sorryAx), source has no sorry",
+      "detail": "build_ok=True; names=9; sorryAx=False",
+      "ok": true,
+      "reading": "Lean certifies exact c=1,c=2 squares/non-hits/conditional >1/2 and a1^2,a1>0,a1!=0; integrals are analytic"
+    }
+  ],
+  "n_pass": 3,
+  "n_total": 7,
+  "mutate": true
+}

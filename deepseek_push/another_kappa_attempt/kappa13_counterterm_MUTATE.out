@@ -1,0 +1,58 @@
+====================================================================================================
+K13 -- counterterm budget: V_ex(y) + delta*y^p restoring kappa = 1/2
+====================================================================================================
+MUTATE: counterterm sign flipped (delta -> -delta) in root search (declared)
+
+--- U0 Taylor audit ---
+    coeffs y^1..y^7 = [0, 3/2, -1, 3/4, -3/5, 1/2, -3/7]
+    remainder after p<=6: y^1..y^7 = [0, 0, 0, 0, 0, 0, -3/7]
+
+--- U1/U2 positive counterterm roots ---
+    p=3: NO ROOT in bracket (0.15,0.22); non-normalizable branch (overflow; kappa undefined)
+    p=4: NO ROOT in bracket (0.02,0.06); non-normalizable branch (overflow; kappa undefined)
+    p=5: NO ROOT in bracket (0.005,0.02); non-normalizable branch (overflow; kappa undefined)
+    p=6: NO ROOT in bracket (0.001,0.006); non-normalizable branch (overflow; kappa undefined)
+    roots={3: None, 4: None, 5: None, 6: None}
+
+--- U3 negative counterterm: truncated partition growth (log-space, L=10,20,40) ---
+    p=3, delta=-0.01: logI(10)=-0.194, logI(20)=32.916, logI(40)=534.710; log10 growth 14.38, 217.93 decades
+    p=4, delta=-0.01: logI(10)=78.184, logI(20)=1549.366, logI(40)=25490.672; log10 growth 638.93, 10397.58 decades
+    p=5, delta=-1e-05: logI(10)=-0.278, logI(20)=-0.278, logI(40)=917.690; log10 growth 0.00, 398.67 decades
+    p=6, delta=-1e-07: logI(10)=-0.278, logI(20)=-0.278, logI(40)=304.051; log10 growth 0.00, 132.17 decades
+
+--- U4 quadratic counterterm delta*y^2 ---
+    kappa(delta) = {0.0: 0.514732512, 0.1: 0.510730667, 0.5: 0.5055373, 1.0: 0.503531996, 5.0: 0.500867644, 20.0: 0.500184001, 100.0: 0.500023011}
+    approach: 1/2 + positive decreasing correction; no finite root (delta=100 still 0.500023)
+
+--- U5 verdict ---
+    COUNTER-TERM-LADDER: positive delta*y^p (p=3..6) restores kappa=1/2 at delta*=(0.180722, 0.0365174, 0.0097559, 0.0029179); relative to Taylor c_p: 18.07%, 4.87%, 1.63%, 0.58%; negative delta non-normalizable; quadratic delta*y^2 has no finite root; restoring 1/2 needs the free quadratic sector or a tuned positive higher-power counterterm (codimension-1); K9 stands; no gate word moves
+    frozen v3s kappa=1/2 FITTED unchanged; footings never pooled
+
+--- U6 Lean boundary ---
+    TemperatureKappa: 9 theorems verified=True; prior 37/8 + K12 9/1 -> total 46 theorems / 9 libraries
+[PASS] U0 V_ex Taylor coefficients c2..c6 = 3/2,-1,3/4,-3/5,1/2; remainder after p<=6 is O(y^7)
+      coeffs=[0, 3/2, -1, 3/4, -3/5, 1/2, -3/7]; remainder=[0, 0, 0, 0, 0, 0, -3/7]
+      reading: sympy exact; counterterms added to the full V_ex, not a Taylor truncation
+[FAIL] U1 positive counterterm roots p=3..6 in brackets; kappa=1/2 to 1e-9 (mpmath30 check)
+      delta*={3: None, 4: None, 5: None, 6: None} | MUTATE: delta -> -delta in root search
+      reading: positive delta suppresses the heavy tail and lowers kappa from 0.5147325 to 1/2
+[FAIL] U2 relative budget delta*/|c_p| positive and strictly decreasing with p: 18.07%, 4.87%, 1.63%, 0.58%
+      percent={3: None, 4: None, 5: None, 6: None} | MUTATE: delta -> -delta in root search
+      reading: higher-power counterterms need a smaller fraction of the corresponding Taylor coefficient
+[PASS] U3 negative delta counterterms: truncated partition grows without bound on L=10,20,40; non-normalizable
+      dnegs={3: -0.01, 4: -0.01, 5: -1e-05, 6: -1e-07}; logI values={3: (-0.19, 32.92, 534.71), 4: (78.18, 1549.37, 25490.67), 5: (-0.28, -0.28, 917.69), 6: (-0.28, -0.28, 304.05)}; log10 growth at L=20->40={3: 217.93, 4: 10397.58, 5: 398.67, 6: 132.17}
+      reading: for delta<0 and p>=3 the potential -> -inf, so no Gibbs state exists
+[PASS] U4 quadratic counterterm delta*y^2: kappa decreases toward 1/2 from above; no finite root; all >1/2
+      values={0.0: 0.514732512, 0.1: 0.510730667, 0.5: 0.5055373, 1.0: 0.503531996, 5.0: 0.500867644, 20.0: 0.500184001, 100.0: 0.500023011}
+      reading: a quadratic shift changes the Gaussian width only; scale-invariant kappa approaches 1/2 only asymptotically
+[FAIL] U5 verdict: positive p=3..6 counterterms restore 1/2 at the listed delta*; negative non-normalizable; quadratic no finite root
+      COUNTER-TERM-LADDER: positive delta*y^p (p=3..6) restores kappa=1/2 at delta*=(0.180722, 0.0365174, 0.0097559, 0.0029179); relative to Taylor c_p: 18.07%, 4.87%, 1.63%, 0.58%; negative delta non-normalizable; quadratic delta*y^2 has no finite root; restoring 1/2 needs the free quadratic sector or a tuned positive higher-power counterterm (codimension-1); K9 stands; no gate word moves | MUTATE: delta -> -delta in root search
+      reading: quantifies the UVC cancellation K9 said must happen if the full J_x tail is kept
+[PASS] U6 K12 TemperatureKappa 9 theorems verified; no new Lean theorem claimed by K13; totals 46 theorems / 9 libraries
+      TemperatureKappa_ok=True; total=46/9
+      reading: K13 is numeric; the Lean certificate of this stretch is K12's TemperatureKappa
+
+====================================================================================================
+K13 COUNTERTERM COMPLETE: 4/7 checks PASS (MUTATE branch)
+====================================================================================================
+results written to kappa13_results_MUTATE.json

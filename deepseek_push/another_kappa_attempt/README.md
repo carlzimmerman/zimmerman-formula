@@ -162,3 +162,24 @@ component-time 0.7978846. f2s=alpha0 precision for 2sigma separation from 1/2: p
 (chi2=0.0023,z=-0.047), Jx z=+0.412 (chi2=0.170), Gaussian z=+0.806 (chi2=0.649); 9/11 within
 2sigma; swapped/component excluded. Old 'nearest rival 0.531923' wording corrected (p4/Jx tied
 at ~1.5%); no gate word moves; frozen v3s unchanged; footings never pooled.
+
+## K12 — temperature-family asymptotics and exact integer c (2026-12-17)
+
+Charter `FROZEN_CRITERIA_K12.md` (`ba9cb2d98d`); `kappa12_temperature.py` normal **7/7 PASS**
+(exit 0), MUTATE (cubic omitted) **3/7** exit 1. Exact integer c=1..6: 8sqrt3/(15sqrtpi),
+sqrt21/(5sqrtpi), 8sqrt2461/(435sqrtpi), 4sqrt258267/(2235sqrtpi), 8sqrt4977943/(19669sqrtpi),
+32sqrt312747/(19755sqrtpi). Large-c series kappa=1/2+sum a_n eps^n (eps=1/sqrtc):
+a1=sqrt2(16-5pi)/(8sqrtpi)=0.029126449961, a2=(225pi^2-666pi-128)/(144pi)=0.000796400182,
+a3=-0.016589694923, a4=0.002933832511, a5=0.013813862233. Sign a1>0, a2>0, a3<0. Lean
+`TemperatureKappa` (9th library, 9 theorems): temp_c1_sq/c2_sq, temp_c1/c2_gt_half,
+temp_c1/c2_ne_half, asymp_A_sq/pos/ne_zero; build exit 0, axioms [propext, Classical.choice,
+Quot.sound], sorryAx 0. Totals 46 theorems / 9 libraries.
+
+## K13 — counterterm budget (2026-12-17)
+
+Charter `FROZEN_CRITERIA_K13.md` (`186c206844`); `kappa13_counterterm.py` normal **7/7 PASS**
+(exit 0), MUTATE (delta->-delta) **4/7** exit 1. V_ex+delta*y^p hits kappa=1/2 at delta* for
+p=3 (0.180722011750, 18.0722% of |c3|), p=4 (0.036517389272, 4.8690%), p=5 (0.009755945194,
+1.6260%), p=6 (0.002917900368, 0.5836%); mpmath30 checks. Negative delta non-normalizable
+(L=10,20,40 log growth); quadratic delta*y^2 no finite root (kappa 0.5147325 -> 0.500023 at
+delta=100). No new Lean claim; totals unchanged 46/9. No gate word moves; frozen v3s unchanged.
