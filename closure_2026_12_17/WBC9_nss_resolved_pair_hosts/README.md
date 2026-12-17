@@ -50,6 +50,29 @@ Selected examples (label, third_sid, G, θ, sep AU, d pc, bound_ratio, y_fw, boo
 Full 165-row table: `WBC9_new165.csv`; all 447 cleaned rows with tiers and novelty flags:
 `WBC9_final_tiered.csv`.
 
+## Framework-only companions — found by the a0-line, rejected by Newtonian gravity
+
+Of the 21 framework-only rows in the cleaned 447 (v_rel > v_esc,N but v_rel < v_esc,fw), 19 pass the
+clean astrometry cuts, 17 are NSS-free, and after the eight-catalogue cross-match 7 are uncatalogued
+(1 further is a Chae pair member and excluded), leaving **6 framework-only candidates** — companions
+that a Newtonian bound test would throw away (bound_ratio 1.01–1.22) but the a0-line escape speed
+(v_esc,fw = √2·boost·v_circ,N; y_fw 0.13–2.0, boost 1.11–1.71) admits:
+
+| label | third_sid | G | θ″ | sep AU | d pc | ratio_N | y_fw | boost | ṽ_fw | RUWE | AEN |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| wb9_02-179 | 1018164126852111488 | 16.71 | 172.0 | 23,928 | 139.1 | 1.18 | 0.17 | 1.62 | 1.02 | 0.99 | 0.00 |
+| wb9_04-455 | 2021665226774830464 | 19.27 | 62.5 | 10,014 | 160.2 | 1.15 | 1.33 | 1.15 | 1.41 | 1.02 | 0.00 |
+| wb9_04-995 | 3345966990317651968 | 18.15 | 47.7 | 8,236 | 172.8 | 1.01 | 2.01 | 1.11 | 1.29 | 1.08 | 0.22 |
+| wb9_06-149 | 3823907897294540800 | 17.05 | 125.5 | 20,384 | 162.4 | 1.22 | 0.23 | 1.52 | 1.13 | 1.02 | 0.10 |
+| wb9_08-205 | 5586786565496589824 | 19.42 | 109.3 | 21,283 | 194.8 | 1.08 | 0.18 | 1.61 | 0.95 | 1.00 | 0.00 |
+| wb9_09-353 | 6703363683184978944 | 15.47 | 171.4 | 17,873 | 104.3 | 1.21 | 0.22 | 1.54 | 1.11 | 0.99 | 0.00 |
+
+None is in DR4 NSS, Chae, wave7A, or the eight wide-binary catalogues; all pass RUWE/AEN/ipd/transit
+quality cuts; SIMBAD check pending (CDS unavailable). Figure `WBC9_framework_only_figure.png` shows
+them lying between the Newtonian v_esc and the higher a0-line v_esc,fw curve; cutouts in
+`WBC9_framework_only_cutouts.png`. Combined uncatalogued table: `WBC9_uncatalogued171.csv`
+(165 Newtonian-bound + 6 framework-only).
+
 ## Controls and caveats
 
 - `bound_ratio` is the Newtonian v_rel/v_esc; framework-boundness is `bound_fw` (v_rel < v_esc_fw),
@@ -66,5 +89,9 @@ Full 165-row table: `WBC9_new165.csv`; all 447 cleaned rows with tiers and novel
 - `WBC9_chunk_counts.csv` — per-chunk counts.
 - `WBC9_final_tiered.csv` — all 447 cleaned candidates with tiers and novelty flags.
 - `WBC9_new165.csv` — the 165 catalogue-vetted (SIMBAD-pending) uncatalogued thirds.
+- `WBC9_framework_only6.csv` — the 6 framework-only (Newtonian-unbound, a0-line-bound) candidates.
+- `WBC9_uncatalogued171.csv` — combined 165 + 6 uncatalogued candidates.
+- `WBC9_framework_only_figure.png`, `WBC9_framework_only_cutouts.png` — framework-only gravity
+  confirmation figure and cutout montage.
 - `WBC9_cutouts.png` — PS1/DSS2 128″ cutouts for 8 selected candidates with host A/B marked.
 - `WBC9_screen_fw.py`, `WBC9_run_chunk.sh` — screen and chunk runner (env-var paths only).
