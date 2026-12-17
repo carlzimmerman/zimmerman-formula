@@ -1,4 +1,4 @@
-# TVP1 version 1.1, prepared for Zenodo (not yet deposited)
+# TVP1 version 1.1 — DEPOSITED 2026-12-17: DOI 10.5281/zenodo.25329104 (receipt TVP1_zenodo_record_v1_1.json)
 
 Status: deposit approved by Carl on 2026-12-17 (CARL_DECISION_2026-12-17_TVP1_V1_1_ZENODO.md). Abstract aligned with flagship v1.2: two postulates and one physical reading (TVP-3).
 
