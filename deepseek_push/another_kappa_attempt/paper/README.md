@@ -14,6 +14,12 @@ $a=cH_\Lambda$ and $\kappa=\pi$, so the normalisation of $a_T$ is an input, not 
 Unruh linearity. Also fixed: appendix $\kappa(d,p)$ grid recomputed (most p=3-6 entries were
 wrong), EFE shifts now relative ppm, sigma_kappa 0.016 for 2 sigma, rational-count wording.
 
+v1.6 (2026-12-17, K14): adds integrated `TVPCompletion` Lean theorem (10th library, 4
+theorems: explicit Friedmann/TVP-T/TVP-3 hypotheses -> a0=1/2 c sqrt(G rho)); TemperatureKappa
+extended to 18 theorems closing c=4,5,6; acyclic derivation-DAG + capture audit (59 theorems /
+10 libraries, clean axioms, sorryAx 0) and wording audit. Paper 23 pp, 0 overfull; twelve
+Python audits.
+
 v1.5 (2026-12-17, K12/K13): adds exact integer-c temperature sequence c=1..6, large-c
 asymptotic law kappa(c)=1/2+sqrt2(16-5pi)/(8sqrtpi)/sqrt(c)+... with a1=0.02912645 matching K9,
 counterterm budget delta*_p=0.180722,0.036517,0.009756,0.002918 for p=3..6 (18.07%,4.87%,
