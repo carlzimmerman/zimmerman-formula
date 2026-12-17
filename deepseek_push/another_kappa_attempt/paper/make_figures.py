@@ -41,7 +41,7 @@ ax.axis("off")
 boxes = [
     (0.15, 1.85, 2.05, 0.95, "TVP-1 (postulate)\n3-component acceleration\nfield, quadratic energy,\nGibbs at $T_{\\rm dS}=\\hbar H_\\Lambda/2\\pi k_B$"),
     (2.55, 1.85, 2.05, 0.95, "TVP-2 (derived)\nmax entropy at fixed\nmean energy\n$\\Rightarrow$ 3D Gaussian"),
-    (4.95, 1.85, 2.05, 0.95, "Response degrees\nUnruh: $T\\propto|A|$ (1)\nvacuum: $\\rho\\propto a_0^2$ (2)\n$\\Rightarrow a_T=M_1,\\ a_0=M_2$"),
+    (4.95, 1.85, 2.05, 0.95, "Response degrees + TVP-T\nUnruh: $T\\propto|A|$ (1)\nvacuum: $\\rho\\propto a_0^2$ (2)\n$a_T=M_1=ck_BT_{\\rm dS}/\\hbar$ (postulate)"),
     (7.45, 1.85, 2.35, 0.95, "Landing\n$\\kappa=\\frac{M_2}{M_1}\\kappa_{\\rm PT}$\n$=\\sqrt{\\frac{3\\pi}{8}}\\frac{\\sqrt{8\\pi/3}}{2\\pi}=\\frac{1}{2}$"),
 ]
 for x, y, w, h, txt in boxes:
@@ -150,7 +150,7 @@ ax.plot(mus, kmu, "o-", color="#1f4e79", lw=1.4, ms=4)
 ax.axhline(0.5, color="0.5", lw=0.8, ls="--")
 ax.set_xlabel("coherent mean $\\mu/\\sigma$"); ax.set_ylabel("$\\kappa$ (total rms)")
 ax.set_title("(c) coherent mean field / EFE")
-ax.text(0.55, 0.4975, "$-1807$ ppm at $\\mu=\\sigma$", fontsize=8.5)
+ax.text(0.55, 0.4975, "$-0.36\\%$ at $\\mu=\\sigma$", fontsize=8.5)
 
 # (d) finite-N bias
 ax = axes[1, 1]

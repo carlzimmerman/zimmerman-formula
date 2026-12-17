@@ -20,7 +20,7 @@
 a thermal-vector derivation, its uniqueness and robustness,\\
 and the remaining failure map of the $a_0$ framework}
 \author{Carl P. Zimmerman\\ \small Briar Creek Tech}
-\date{16 December 2026 \quad (flagship version 1.0)}
+\date{16 December 2026 \quad (flagship version 1.1)}
 
 \begin{document}
 \sloppy
@@ -33,9 +33,12 @@ derivation, uniqueness, robustness audit and formal certification of $\kappa=1/2
 \emph{thermal-vector completion} (TVP), and then states, without hedging, where the wider
 framework still fails and what new physics would be required.
 
-The completion's one structural postulate is that the vacuum carries a three-component
-acceleration field with quadratic energy in the de~Sitter Gibbs state at
-$T_{\rm dS}=\hbar H_\Lambda/(2\pi k_B)$. Maximum entropy at fixed mean energy makes the field an
+The completion rests on two inputs. The structural postulate (TVP-1) is that the vacuum carries
+a three-component acceleration field with quadratic energy in the de~Sitter Gibbs state at
+$T_{\rm dS}=\hbar H_\Lambda/(2\pi k_B)$. The normalisation postulate (TVP-T) is that the
+thermal acceleration scale is $a_T=ck_BT_{\rm dS}/\hbar=cH_\Lambda/2\pi$; this is Milgrom's
+scale, not the acceleration $cH_\Lambda$ at which an Unruh detector's temperature equals
+$T_{\rm dS}$, which would give $\kappa=\pi$. Maximum entropy at fixed mean energy makes the field an
 isotropic three-dimensional Gaussian. The thermal scale is the first moment, because the Unruh
 response is linear in acceleration magnitude, and $a_0$ is the second moment, because the
 vacuum relation is quadratic in $a_0$. The ratio is $\sqrt{3\pi/8}$, turning Milgrom's
@@ -50,16 +53,18 @@ $O(\varepsilon^2)$ (CMB-level $\varepsilon\le10^{-5}$ shifts $\kappa$ by $\le3.2
 a coherent mean field/EFE $O(\mu^2/\sigma^2)$ ($-0.36\%$ at $\mu=\sigma$), and non-Gaussianity
 ($\dd\kappa/\dd p|_2=-0.015186$; a quartic anharmonic deformation gives
 $\dd\kappa/\dd\varepsilon|_0=-1/2$ exactly, so exact $1/2$ requires exactly quadratic free energy).
-All landing identities and exclusions are certified in Lean~4 (31 theorems, no \texttt{sorry},
-standard axioms only); six Python audit scripts pass with planted mutations that fail as declared.
+The algebraic landing identities and exclusions are certified in Lean~4 (31 theorems, no \texttt{sorry},
+standard axioms only; the continuous maximum-entropy step is argued analytically, with
+the discrete Gibbs inequality certified); six Python audit scripts pass with planted mutations that fail as declared.
 
 The derivation holds inside TVP. The frozen action of the $a_0$ law contains no de~Sitter
 temperature and no coupling to $a_T$, so in that action $\kappa$ remains fitted. The 17-row gate
 card stands at 11 PASS (including one PASSES-FRAGILE) / 4 FAILS (G0b POSTULATED, G2, G10c, G11a)
 / 2 NOT DECIDED (G15, G16); the reachable maximum is 14/17 and 17/17 is unreachable in the frozen
 row set. No in-repository theory door to a gate word is open. The remaining theoretical exposure
-of the $\kappa$ result is isolated to one statement---TVP-1, a free quadratic isotropic
-three-component acceleration field at $T_{\rm dS}$---and the paper lists the places where a
+of the $\kappa$ result is isolated to two statements---TVP-1, a free quadratic isotropic
+three-component acceleration field at $T_{\rm dS}$, and TVP-T, the normalisation
+$a_T=ck_BT_{\rm dS}/\hbar$---and the paper lists the places where a
 different answer would mean new physics.
 \end{abstract}
 
@@ -107,9 +112,10 @@ without writing the target in \cite{A0prefactor}.
 This paper is the full account behind the short note \cite{TVP1}. Its results are:
 \begin{enumerate}
 \item \textbf{The derivation inside TVP} (Section~\ref{sec:tvp}). One structural postulate
-(TVP-1), a maximum-entropy theorem for the one-point law (TVP-2, derived), and a response-degree
-derivation of the moment dictionary (TVP-3, derived). The landing
-$\kappa=(M_2/M_1)\kT=\sqrt{3\pi/8}\,\kT=1/2$ has zero adjustable numbers.
+(TVP-1), one normalisation postulate for the thermal scale (TVP-T, $a_T=ck_BT_{\rm dS}/\hbar$),
+a maximum-entropy theorem for the one-point law (TVP-2, derived), and a response-degree
+reading of the moment dictionary (TVP-3). The landing
+$\kappa=(M_2/M_1)\kT=\sqrt{3\pi/8}\,\kT=1/2$ has no continuously adjustable number.
 \item \textbf{Uniqueness} (Section~\ref{sec:uniqueness}). Among isotropic maximum-entropy laws
 $f\propto e^{-\lambda|A|^p}$ with integer $d,p\in\{1,\dots,6\}$, only $(d,p)=(3,2)$ gives
 $1/2$ exactly. Among homogeneous degree-1 moment assignments, only
@@ -130,9 +136,9 @@ than a better calculation.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_chain.pdf}
-\caption{The derivation chain. TVP-1 is the one structural postulate; TVP-2 (the Gaussian) and
-the response-degree dictionary (TVP-3) are derived; K6--K8 establish uniqueness and robustness.
-No number is postulated.}
+\caption{The derivation chain. TVP-1 is the structural postulate and TVP-T the normalisation
+postulate $a_T=ck_BT_{\rm dS}/\hbar$; TVP-2 (the Gaussian) is derived and the response-degree
+dictionary (TVP-3) is a physical reading; K6--K8 establish uniqueness and robustness.}
 \label{fig:chain}
 \end{figure}
 
@@ -179,8 +185,9 @@ $8\pi N^2/3=1/4$ would give
 \begin{equation}
   \pi=\frac{3}{32N^2},\qquad N\in\mathbb{Q},
 \end{equation}
-so $\pi$ would be rational. The closest rational count $9/52$ gives $0.500955$ (a $1.9\times10^{-3}$
-relative miss); no rational count hits $1/2$. Likewise, the closed zero-mode and action routes
+so $\pi$ would be rational. Rationals approach $1/(2Z)$ arbitrarily closely, so near misses mean nothing
+by themselves (with denominator $\le60$ the best is $9/52$, giving $0.500955$; with denominator
+$\le200$, $19/110$ gives $0.500057$); the point is that no rational count hits $1/2$ exactly. Likewise, the closed zero-mode and action routes
 \cite{k01,CFG891,p63} leave $\kappa$ as a modulus of the frozen action. The missing object is
 not a rational multiplier of $Z$; it is a statistical moment ratio with a $\sqrt{\pi}$ in it.
 
@@ -209,10 +216,11 @@ that lands on $1/2$ with no fitted number and no excluded scatter.
 three-component canonical degree of freedom with quadratic energy $E\propto|\mathbf A|^2$, in
 the de~Sitter Gibbs state at $T_{\rm dS}=\hbar H_\Lambda/(2\pi k_B)$.
 \end{quote}
-No number is postulated. The factors that enter are $2\pi$ (Gibbons--Hawking), $8\pi/3$
+No number is postulated in TVP-1. The factors that enter are $2\pi$ (Gibbons--Hawking), $8\pi/3$
 (Einstein--Friedmann) and $d=3$ (the spatial acceleration components orthogonal to the observer's
-four-velocity). TVP-1 is the completion's only structural input; it is not a theorem of the
-frozen v3s action (Section~\ref{sec:failures}).
+four-velocity). TVP-1 is the completion's structural input; it is not a theorem of the
+frozen v3s action (Section~\ref{sec:failures}). The completion has one further input, the
+normalisation TVP-T of Section~\ref{sec:tvpT}.
 
 \subsection{TVP-2: the one-point law is the 3D Gaussian (derived)}
 Among one-point laws $f(\mathbf A)$ with fixed mean energy
@@ -250,11 +258,8 @@ scale-free. The assignment must come from the coupling that defines each scale. 
 \begin{itemize}
 \item \textbf{Thermal scale: degree 1.} An Unruh--DeWitt detector responds linearly to
 acceleration magnitude, $k_BT_U=\hbar|\mathbf A|/(2\pi c)$ \cite{Unruh}. The mean response of the
-bath is therefore the first moment $M_1$. Setting the mean Unruh temperature equal to $T_{\rm dS}$
-gives
-\begin{equation}
-  a_T=M_1=\frac{c k_BT_{\rm dS}}{\hbar}=\frac{cH_\Lambda}{2\pi}.
-\end{equation}
+bath is therefore the first moment $M_1$: the thermal scale is degree~1. Linearity fixes the
+\emph{degree}, not the normalisation; that is TVP-T below.
 \item \textbf{$a_0$ scale: degree 2.} The vacuum relation
 $\rho_\Lambda c^2=a_0^2/(\kappa^2 G)$ is quadratic in $a_0$, and the $a_0$ law's left side
 $g_{\rm obs}^2-g_N^2$ is quadratic in the field. The scale that saturates a quadratic relation is
@@ -263,6 +268,22 @@ the second moment, so
   a_0=M_2=\sqrt3\,\sigma.
 \end{equation}
 \end{itemize}
+\label{sec:tvpT}
+\paragraph{TVP-T: the normalisation of the thermal scale (postulate).}
+\begin{quote}
+\textbf{TVP-T.} The thermal acceleration scale is
+$a_T=M_1=ck_BT_{\rm dS}/\hbar=cH_\Lambda/(2\pi)$.
+\end{quote}
+This is Milgrom's $a_T$ \cite{Milgrom1999}, the acceleration whose ``thermal'' length
+$c^2/a_T$ equals the de~Sitter thermal length $\hbar c/(k_BT_{\rm dS})$. It is \emph{not} what
+equating the Unruh temperature with $T_{\rm dS}$ gives: $\hbar M_1/(2\pi ck_B)=T_{\rm dS}$ yields
+$M_1=cH_\Lambda$, i.e.\ $\alpha=2\pi$ in the convention family of
+Section~\ref{sec:robustness} and $\kappa=\pi$. The $2\pi$ between the two is the Unruh
+$2\pi$; Gibbons--Hawking fixes $T_{\rm dS}$ but not which acceleration is matched to it. TVP-T is
+therefore a second physical input, chosen because it is the established scale that
+$a_0\approx cH_0/2\pi$ tracks empirically; the empirical $\alpha=1.06\pm0.07$ supports it
+against $\alpha=2\pi$ at many~$\sigma$, but it is not derived here.
+
 This response-degree rule (K7) is a reading of the two relations already present---Unruh
 linearity and the quadratic vacuum relation---not a new number. The degree-selection table
 (Section~\ref{sec:uniqueness}) shows that among $(q_T,q_v)\in\{1,2\}^2$ only $(1,2)$ gives $1/2$.
@@ -276,8 +297,9 @@ Combining \eqref{eq:moments} and the thermal scale,
   \label{eq:landing}
 \end{equation}
 Lean: \Lean{maxwell\_landing}, \Lean{kappa\_dictionary\_landing}, \Lean{thermal\_kappa},
-\Lean{kappa\_half}. The algebra has no adjustable factor: $2\pi$ (Gibbs--Hawking), $8\pi/3$
-(Einstein--Friedmann), $3$ (spatial dimensions), and the Gaussian ratio $\sqrt{3\pi/8}$.
+\Lean{kappa\_half}. The algebra has no adjustable factor: $2\pi$ (Gibbons--Hawking), $8\pi/3$
+(Einstein--Friedmann), $3$ (spatial dimensions), and the Gaussian ratio $\sqrt{3\pi/8}$; its
+two physical inputs are TVP-1 and TVP-T.
 
 \section{Uniqueness of the law and of the dictionary}
 \label{sec:uniqueness}
@@ -338,9 +360,10 @@ The four degree assignments $(q_T,q_v)\in\{1,2\}^2$ give
 \kappa & \kT=0.460659 & \mathbf{1/2} & 4/(3\pi)=0.424413 & \kT=0.460659
 \end{array}
 \end{equation}
-Only $(1,2)$ hits $1/2$ (Lean \Lean{degree\_selection\_only\_one\_two}). The assignment is fixed by
+Only $(1,2)$ hits $1/2$ (Lean \Lean{degree\_selection\_only\_one\_two}). The assignment is read from
 the physical degrees: Unruh temperature is linear in acceleration magnitude (degree 1), the
-vacuum relation is quadratic in $a_0$ (degree 2). It is not chosen to hit the target.
+vacuum relation is quadratic in $a_0$ (degree 2). It was, however, written down after the
+(mean, rms) landing was known (Section~\ref{sec:failures}).
 
 Nevertheless the assignment is a physical dictionary, not a theorem of the distribution. Both
 moments scale with $\sigma$; the ratio of any two degree-1 statistics is independent of
@@ -359,7 +382,7 @@ $\kappa$. Table~\ref{tab:robust} is the summary; the checks are reproducible in
 \begin{table}[t]
 \centering
 \caption{Robustness of $\kappa=1/2$ in the TVP completion. ``Exact'' means an algebraic
-identity; ppm shifts are relative to $1/2$.}
+identity; ppm shifts are relative, $(\kappa-\tfrac12)/\tfrac12$.}
 \label{tab:robust}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -368,10 +391,10 @@ identity; ppm shifts are relative to $1/2$.}
 variation & result & reading\\
 \midrule
 stiffness $M$, $T$, modes, quantum coth & ratio $\sqrt{3\pi/8}$; $\dd/\dd\sigma=0$; five coth sets $1\ldots100$ give $\kappa=0.5$ to $10^{-15}$ & any isotropic quadratic Hamiltonian; no microphysical tuning\\
-temperature convention $a_T=\alpha cH/(2\pi)$ & $\kappa=\alpha/2$; $\dd\kappa/\dd\alpha=1/2$; equality iff $\alpha=1$ & GH $2\pi$ period fixes $\alpha=1$; empirical $\alpha=1.060292\pm0.074850$, $z=+0.806$\\
+temperature convention $a_T=\alpha cH/(2\pi)$ & $\kappa=\alpha/2$; $\dd\kappa/\dd\alpha=1/2$; equality iff $\alpha=1$ & $\alpha=1$ is TVP-T (postulate); Unruh matching is $\alpha=2\pi$, $\kappa=\pi$; empirical $\alpha=1.060292\pm0.074850$, $z=+0.806$\\
 dimension ($p=2$) & $d=1..6$: $0.57735$, $0.51980$, $\mathbf{0.5}$, $0.49007$, $0.48412$, $0.48017$ & only $d=3$ exact; $\dd\kappa/\dd d|_3=-0.0132403$\\
 anisotropy $(\sigma_1,\sigma_2,\sigma_3)$ & $\kappa(0)=\tfrac12$; symmetric first derivative $0$; $c_2=0.3167$ (sym) / $0.2365$ (trace-fixed) & CMB $\varepsilon\le10^{-5}$ shifts $\kappa$ by $\le3.2\times10^{-11}$\\
-coherent mean/EFE (noncentral $\chi_3$) & total-rms $\kappa$ even in $\mu$, derivative $0$; shifts $-4.36/-154.6/-1807$ ppm at $\mu=0.2/0.5/1.0\sigma$ & external mean field does not destabilize $\kappa$; central-rms reading drifts more and is not the dictionary\\
+coherent mean/EFE (noncentral $\chi_3$) & total-rms $\kappa$ even in $\mu$, derivative $0$; shifts $-8.72/-309.2/-3615$ ppm at $\mu=0.2/0.5/1.0\sigma$ & external mean field does not destabilize $\kappa$; central-rms reading drifts more and is not the dictionary\\
 generalized Gaussian $p$ & $\dd\kappa/\dd p|_2=-0.0151862$; $p=2.1/1.9$ give $0.4985583/0.5016039$; $p=4$: $0.4854918$; $p=1$: $0.5319230$ & $1\%$ non-Gaussianity in $p$ shifts $\kappa$ by $\sim6\times10^{-4}$; exact $1/2$ needs $p=2$\\
 quartic anharmonicity $\varepsilon r^4$ & $\dd m_1/\dd\varepsilon=-18\sqrt{2/\pi}$, $\dd m_2/\dd\varepsilon=-60$, $\dd\kappa/\dd\varepsilon|_0=-\tfrac12$ exactly & exact $1/2$ requires exactly quadratic energy; TVP-1 supplies it\\
 finite-sample estimator & bias $b/N$, $b=-0.0780434$ (relative $-7.1903\%/N$); MC $N=100/1000/10000$ within $4$ se & bias $\to0$; ensemble/coarse-grained reading; single-draw W1 excluded\\
@@ -396,13 +419,14 @@ Write $a_T=\alpha\,cH_\Lambda/(2\pi)$. Then
   \qquad \left.\frac{\dd\kappa}{\dd\alpha}\right|_1=\frac12,
   \qquad \kappa(\alpha)=\frac12\iff\alpha=1.
 \end{equation}
-Lean \Lean{kappa\_alpha} and \Lean{kappa\_alpha\_half\_iff}. $\alpha=1$ is the standard
-Gibbons--Hawking value \cite{GH} (Euclidean time period $2\pi$); $\alpha=2\pi$ is the Unruh-$2\pi$
-reading and gives $\kappa=\pi$. The record's empirical combination
+Lean \Lean{kappa\_alpha} and \Lean{kappa\_alpha\_half\_iff}. $\alpha=1$ is TVP-T, the acceleration $ck_BT_{\rm dS}/\hbar$ built from the
+Gibbons--Hawking temperature \cite{GH}; $\alpha=2\pi$ is the Unruh-matching acceleration
+($T_U=T_{\rm dS}$) and gives $\kappa=\pi$. Gibbons--Hawking fixes $T_{\rm dS}$ but does not choose
+between them; the choice is the postulate TVP-T. The record's empirical combination
 $\kappa_{\rm meas}=0.530146\pm0.037425$ gives $\alpha=1.060292\pm0.074850$;
 $z_\alpha=+0.806$ ($z_\kappa=-0.805$ for $\kappa=1/2$). The data do not decide between $1/2$ and
 the fixed-mean rival $0.531923$ today, but a $\sim3\%$ determination of $a_0$
-($\sigma_\kappa\lesssim0.017$) separates them at $2\sigma$.
+($\sigma_\kappa\lesssim0.016$) separates them at $2\sigma$.
 
 \subsection{Dimension and anisotropy}
 The dimension table in Section~\ref{sec:uniqueness} shows only $d=3$ exact. Since acceleration is
@@ -429,8 +453,10 @@ anisotropy level $\varepsilon\le10^{-5}$ the shift is $\le3.2\times10^{-11}$. De
 Let the field be a noncentral 3D Gaussian with mean $\boldsymbol\mu=\mu\hat z$ along the external
 direction. Then $\langle|A|^2\rangle=3\sigma^2+\mu^2$ and $\langle r\rangle$ is the noncentral
 $\chi_3$ mean. The total-rms $\kappa(\mu)=\kT\sqrt{3\sigma^2+\mu^2}/\langle r\rangle$ is even in
-$\mu$, with derivative zero at $\mu=0$; its shifts are $-4.36$ ppm at $\mu=0.2\sigma$, $-154.6$ ppm
-at $0.5\sigma$, $-1807$ ppm at $1.0\sigma$ ($0.36\%$) and $-5898$ ppm at $1.5\sigma$. A coherent
+$\mu$, with derivative zero at $\mu=0$; its relative shifts are $-8.72$ ppm at $\mu=0.2\sigma$, $-309.2$ ppm
+at $0.5\sigma$, $-3615$ ppm at $1.0\sigma$ ($0.36\%$) and $-11797$ ppm at $1.5\sigma$
+($1.2\%$). (The audit script \texttt{kappa8\_robustness.py} prints the absolute shift
+$(\kappa-\tfrac12)\times10^6$, half these values, under the label ``ppm''.) A coherent
 mean field---an external field, the EFE, a host---therefore does not destabilize $\kappa$ at the
 sub-percent level. The central-rms reading (using $\sqrt3\sigma$ as $a_0$) drifts much more
 ($0.431$ at $\mu=\sigma$) and is explicitly \emph{not} the dictionary: the vacuum energy sees the
@@ -554,9 +580,13 @@ script & normal & MUTATE & declared failure\\
 \texttt{kappa5\_thermal\_derivation.py} & 20/20 & 14/20 & V1b/V1c/V4a/V4b/V5a/V7b (d=2)\\
 \texttt{kappa6\_closure.py} & 11/11 & 9/11 & C1, C2 (d=2,p=4; rms-time)\\
 \texttt{kappa7\_dictionary.py} & 11/11 & 9/11 & D2, D3 (degrees (2,1); rms-thermal)\\
-\texttt{kappa8\_robustness.py} & 12/12 & 9/11 & R2, R6 ($\alpha=2$; $p=4$)\\
+\texttt{kappa8\_robustness.py} & 12/12 & 9/11$^\ast$ & R2, R6 ($\alpha=2$; $p=4$)\\
 \bottomrule
 \end{tabular}
+
+\smallskip
+\footnotesize $^\ast$The MUTATE run counts 11 checks rather than 12; the totals are those the
+script prints.
 \end{table}
 
 \paragraph{Reproduction.} From the lane
@@ -583,6 +613,12 @@ has no de~Sitter temperature and no $a_T$ coupling. Its background sees only
 $\Lambda_{\rm eff}$; the zero-mode theorem \cite{k01} proves no equation of the action relates
 $a_0$ to $\Lambda$, and the census \cite{CFG891} finds no half candidate outside the
 Einstein $8\pi$ normalisation. In v3s, $\kappa$ stays fitted.
+\item \textbf{The normalisation $a_T=cH_\Lambda/2\pi$ is a postulate (TVP-T).} Unruh
+linearity fixes the degree of the thermal scale but not its normalisation. Matching the Unruh
+temperature to $T_{\rm dS}$ gives $a=cH_\Lambda$ and $\kappa=\pi$; the paper's $1/2$ uses
+$a_T=ck_BT_{\rm dS}/\hbar$, Milgrom's scale, which lacks the Unruh $2\pi$. Deriving why the
+vacuum sector reads $ck_BT/\hbar$ rather than $2\pi ck_BT/\hbar$ is open, and is as load-bearing
+as TVP-1.
 \item \textbf{The dictionary is a physical identification.} The distribution cannot choose which
 moment is $a_T$ and which is $a_0$ (both scale with $\sigma$). The response-degree rule selects
 $(1,2)$ from the degrees of the Unruh and vacuum relations; a reader who rejects the
@@ -595,8 +631,8 @@ moves $\kappa$ at $\dd\kappa/\dd\varepsilon=-1/2$ (Eq.~\ref{eq:quartic}). At the
 frozen $J_x$ sector the cubic/quartic terms are $O(1)$ (K5 V9), so if the relevant acceleration
 field is the non-free v3s scalar, the Gaussian is leading order only. TVP-1 is precisely the
 statement that the acceleration sector is a free quadratic isotropic three-component field at
-$T_{\rm dS}$. Deriving TVP-1 from a covariant action or UV completion is the sharpest open
-theoretical problem left by this paper.
+$T_{\rm dS}$. Deriving TVP-1 and TVP-T from a covariant action or UV completion is the sharpest
+open theoretical problem left by this paper.
 \item \textbf{Ensemble/quantum reading is required.} The literal single-draw classical Gaussian
 predicts $0.104975$\,dex RAR scatter against $0.056047$\,dex observed; TVP survives only as an
 ensemble or quantum/coarse-grained vacuum statement. Whether that is the correct reading of the
@@ -669,8 +705,9 @@ but twelve two-sector covariant models give CLICK$=$False on all twelve; the col
 HUD-G10c against low-mass SPARC dwarfs at identical $|\Phi|/c^2$ (slopes $-0.422$ vs $-0.008$).
 Even a pass there would be a theory-side closure, not a gate-word move.
 \end{itemize}
-Thus the user's intuition is right in this precise sense: \emph{either} TVP-1 is the correct new
-physics (a free quadratic isotropic acceleration sector at the de~Sitter temperature) \emph{or}
+The $\kappa$ result therefore comes down to a precise alternative: \emph{either} TVP-1 and TVP-T
+are the correct new physics (a free quadratic isotropic acceleration sector at the de~Sitter
+temperature, read at $ck_BT_{\rm dS}/\hbar$) \emph{or}
 the exact $1/2$ is accidental at the $O(1)$ level and the vacuum sector is non-Gaussian. And for
 the gate card, the remaining failures are not places where another algebraic manipulation would
 turn a word: they are data waits (DR5, D16, D10c, D11a) and frozen-rule boundaries (G0b, G11a,
@@ -680,7 +717,7 @@ mechanism is currently derived.
 
 \subsection{What would falsify or sharpen the result}
 \begin{itemize}
-\item A $\sim3\%$ measurement of $a_0$ ($\sigma_\kappa\lesssim0.017$) separates $\kappa=1/2$
+\item A $\sim3\%$ measurement of $a_0$ ($\sigma_\kappa\lesssim0.016$) separates $\kappa=1/2$
 from the fixed-mean rival $0.531923$ at $2\sigma$; today $|z|=0.805$.
 \item A nonzero detection of the temperature-convention parameter ($\alpha\ne1$), of anisotropy
 in the vacuum acceleration sector at $\varepsilon\gtrsim0.1$, or of non-Gaussianity at
@@ -693,14 +730,14 @@ D11a/D13-B (G11a/G13a), or a measured $A$ (G0b). None of these is reachable by a
 
 \section{Outlook}
 The number $1/2$ in $a_0=\tfrac12\,c\sqrt{G\rho_\Lambda}$ is no longer a free fitted parameter in
-the thermal-vector completion: it is the unique integer-dimensional, degree-selected ratio of the
+the thermal-vector completion, given its two postulates TVP-1 and TVP-T: it is the unique integer-dimensional, degree-selected ratio of the
 first and second moments of a 3D Gaussian at the de~Sitter temperature, $\sqrt{3\pi/8}$, applied
 to Milgrom's $a_T$. The derivation is exact in the free quadratic isotropic sector and
 perturbatively robust in every direction the completion does not fix; its formal core is
 machine-checked (31 Lean theorems, six runnable audits with declared mutations). In the frozen
 v3s action it remains fitted, and the 17-row gate card is unchanged at 11 PASS / 4 FAILS / 2 NOT
 DECIDED with a reachable maximum of 14/17. The theory is not closed; the shortest honest
-statement of what remains is: derive TVP-1, or find the non-Gaussian/loop correction that shifts
+statement of what remains is: derive TVP-1 and TVP-T, or find the non-Gaussian/loop correction that shifts
 $\kappa$; and wait for the four named data.
 
 \appendix
@@ -733,12 +770,12 @@ Only $(3,2)$ is exactly $1/2$; see the symbolic check in \texttt{kappa6\_closure
 \begin{tabular}{c|cccccc}
 \toprule
 $d\backslash p$ & 1 & 2 & 3 & 4 & 5 & 6\\ \midrule
-1 & 0.651470 & 0.577350 & 0.550393 & 0.537286 & 0.529379 & 0.524307\\
-2 & 0.560307 & 0.519798 & 0.506921 & 0.500476 & 0.496728 & 0.494217\\
-3 & 0.531923 & \textbf{0.500000} & 0.494510 & 0.490070 & 0.487297 & 0.485307\\
-4 & 0.515856 & 0.490070 & 0.486543 & 0.484000 & 0.482408 & 0.481258\\
-5 & 0.505963 & 0.484123 & 0.481841 & 0.480095 & 0.478946 & 0.478096\\
-6 & 0.499242 & 0.480169 & 0.478466 & 0.477121 & 0.476202 & 0.475512\\
+1 & 0.651470 & 0.577350 & 0.556807 & 0.547819 & 0.543011 & 0.540117\\
+2 & 0.564190 & 0.519798 & 0.506557 & 0.500476 & 0.497101 & 0.495010\\
+3 & 0.531923 & \textbf{0.500000} & 0.490140 & 0.485492 & 0.482854 & 0.481190\\
+4 & 0.515032 & 0.490070 & 0.482209 & 0.478444 & 0.476277 & 0.474893\\
+5 & 0.504627 & 0.484123 & 0.477587 & 0.474425 & 0.472589 & 0.471405\\
+6 & 0.497568 & 0.480169 & 0.474576 & 0.471853 & 0.470261 & 0.469228\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -801,7 +838,7 @@ $\mathrm{Var}(r^2)=6$, yielding $b=-0.0780434$.
 \item \texttt{DictionaryKappa.lean}: \Lean{kappa\_PT\_ne\_half}, \Lean{kappa\_dictionary\_landing},
 \Lean{degree\_selection\_only\_one\_two}.
 \item \texttt{RobustKappa.lean}: \Lean{kappa\_alpha}, \Lean{kappa\_alpha\_half\_iff},
-\Lean{kappa\_d\_1\_ne\_half}.
+\Lean{kappa\_d1\_ne\_half}.
 \end{itemize}
 All library builds exit 0; all \texttt{\#print axioms} lines contain only
 \texttt{[propext, Classical.choice, Quot.sound]}; no \texttt{sorryAx}. The lane's
