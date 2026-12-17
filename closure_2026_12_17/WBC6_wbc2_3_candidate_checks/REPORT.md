@@ -109,3 +109,23 @@ designation), which under WBC5's rule counts as a SIMBAD match, as for ch03-346.
 candidate, not a discovery: projected separation, 2-D velocity, photometric masses, no RV.
 Files: `ADD_wb7_10_counts_by_decoy.csv`, `ADD_wb7_10_control_summary.csv`,
 `ADD_wb7_10_target_decoy_Q.csv`, `ADD_wb7_10_decoy_hits.csv`.
+
+## Addendum 2 (2026-12-17): WBC8 clean candidate wb8_07-900
+
+Criteria: `ADDENDUM2_wb8_07_900_CRITERIA.md` (committed before the run, 5dbd6b0ced).
+`WBC6_decoys.py --chunks wb8_07`.
+
+**Gaia DR4 5083637095296287488 passes.** Real run: R and Q (RUWE 1.01, ipd 0, ϖ/σ 456), Newtonian
+bound (v_rel/v_esc 0.64). Own cone: 0 kinematic decoy rows over the 8 decoys.
+
+Chunk wb8_07 (1,000 cones, 8,000 decoy cones): 4 reliable+bound decoy matches (5.0e-4 per cone,
+about 5 per 10,000-cone wave), **0 claim-grade** (95% UL 3.8e-4 per cone)
+(`ADD2_wb8_07_decoy_hits.csv`).
+
+Recorded alongside, not part of the pass rule: PS1 DR2 (VizieR II/389) mean position at 2012.59
+(61 detections) is 5 mas from the DR4-motion position vs 148 mas for zero motion. SIMBAD was
+unavailable on 2026-12-17, so the star has no SIMBAD check yet. The pair sits at y_fw ≈ 1 (a0-line
+boost 1.19), but this check is Newtonian and says nothing about the boost. Strong candidate, not a
+discovery: projected separation, 2-D velocity, photometric masses, no RV.
+Files: `ADD2_wb8_07_counts_by_decoy.csv`, `ADD2_wb8_07_control_summary.csv`,
+`ADD2_wb8_07_target_decoy_Q.csv`, `ADD2_wb8_07_decoy_hits.csv`.
