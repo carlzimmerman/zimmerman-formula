@@ -6,12 +6,12 @@
 \usepackage[hidelinks]{hyperref}
 \title{The one-half in $a_0=\tfrac12\,c\sqrt{G\rho_\Lambda}$:\\ a derivation in a thermal-vector completion}
 \author{Zimmerman, Carl P.\\ \small Briar Creek Tech}
-\date{16 December 2026 \quad (version 1.0)}
+\date{16 December 2026 \quad (version 1.1)}
 \begin{document}
 \sloppy
 \maketitle
 \begin{abstract}
-The acceleration scale of the a$_0$ law, $a_0=\kappa\,c\sqrt{G\rho_\Lambda}$, has carried $\kappa=1/2$ as a fitted number in every earlier record. We show that $\kappa=1/2$ follows exactly, with no adjustable number, in a stated completion of the theory, the \emph{thermal-vector completion} (TVP). Its one structural postulate is that the vacuum carries a three-component acceleration field with quadratic energy in the de~Sitter Gibbs state at $T_{\rm dS}=\hbar H_\Lambda/2\pi k_B$. Maximum entropy at fixed mean energy then makes the field an isotropic three-dimensional Gaussian. The thermal scale is the field's first moment, because the Unruh response is linear in acceleration, and $a_0$ is its second moment, because the vacuum relation is quadratic in $a_0$. The ratio of the two moments is $\sqrt{3\pi/8}$, which turns the Gibbons--Hawking--Unruh value $cH_\Lambda/2\pi=0.4607\,c\sqrt{G\rho_\Lambda}$ into exactly $\tfrac12\,c\sqrt{G\rho_\Lambda}$. Among integer dimensions and energy powers, only three dimensions with a quadratic energy give $1/2$. Among moment assignments, only (first, second) does. All landing identities and exclusions are certified in Lean 4 (no \texttt{sorry}; standard axioms only). The derivation holds inside TVP. The frozen action of the a$_0$ law contains no de~Sitter temperature, so in that action $\kappa$ remains fitted. The limits of the result are stated in Section~6.
+The acceleration scale of the a$_0$ law, $a_0=\kappa\,c\sqrt{G\rho_\Lambda}$, has carried $\kappa=1/2$ as a fitted number in every earlier record. We show that $\kappa=1/2$ follows exactly, with no continuously adjustable number, in a stated completion of the theory, the \emph{thermal-vector completion} (TVP). The completion has two postulates. The structural one (TVP-1) is that the vacuum carries a three-component acceleration field with quadratic energy in the de~Sitter Gibbs state at $T_{\rm dS}=\hbar H_\Lambda/2\pi k_B$. The normalisation one (TVP-T) is that the thermal acceleration scale is $a_T=ck_BT_{\rm dS}/\hbar=cH_\Lambda/2\pi$, Milgrom's scale; matching an Unruh temperature to $T_{\rm dS}$ would instead give $cH_\Lambda$ and $\kappa=\pi$. Maximum entropy at fixed mean energy then makes the field an isotropic three-dimensional Gaussian. The thermal scale is the field's first moment, because the Unruh response is linear in acceleration, and $a_0$ is its second moment, because the vacuum relation is quadratic in $a_0$. The ratio of the two moments is $\sqrt{3\pi/8}$, which turns Milgrom's thermal value $cH_\Lambda/2\pi=0.4607\,c\sqrt{G\rho_\Lambda}$ into exactly $\tfrac12\,c\sqrt{G\rho_\Lambda}$. Among integer dimensions and energy powers, only three dimensions with a quadratic energy give $1/2$. Among moment assignments, only (first, second) does. The algebraic landing identities and exclusions are certified in Lean 4 (no \texttt{sorry}; standard axioms only); the continuum maximum-entropy step is analytic. Version 1.1 corrects v1.0, which presented the normalisation of $a_T$ as following from Unruh linearity (see the end of Section~6). The derivation holds inside TVP. The frozen action of the a$_0$ law contains no de~Sitter temperature, so in that action $\kappa$ remains fitted. The limits of the result are stated in Section~6.
 \end{abstract}
 
 \section{The number to be explained}
@@ -24,13 +24,17 @@ which is not $1/2$. The missing factor is $1/(2\kappa_{\rm PT})=\sqrt{3\pi/8}=1.
 \section{The completion}
 \textbf{TVP-1 (postulate).} The vacuum carries an acceleration field $\mathbf A\in\mathbb R^3$, a three-component canonical degree of freedom with quadratic energy $E\propto|\mathbf A|^2$, in the de~Sitter Gibbs state at $T_{\rm dS}=\hbar H_\Lambda/(2\pi k_B)$.
 
-This is the completion's only structural input. No number is postulated: the factors that enter are $2\pi$ (Gibbons--Hawking), $8\pi/3$ (Einstein--Friedmann) and $d=3$.
+This is the completion's structural input. No number is postulated in it: the factors that enter are $2\pi$ (Gibbons--Hawking), $8\pi/3$ (Einstein--Friedmann) and $d=3$.
+
+\textbf{TVP-T (postulate).} The thermal acceleration scale is $a_T=ck_BT_{\rm dS}/\hbar=cH_\Lambda/2\pi$.
+
+This is Milgrom's (1999) scale. It is \emph{not} the acceleration at which an Unruh detector's temperature $\hbar|\mathbf A|/(2\pi ck_B)$ equals $T_{\rm dS}$; that acceleration is $cH_\Lambda$, larger by the Unruh $2\pi$, and would give $\kappa=\pi$. Gibbons--Hawking fixes $T_{\rm dS}$ but not which acceleration is matched to it, so TVP-T is a second physical input. Writing $a_T=\alpha\,cH_\Lambda/2\pi$ gives $\kappa=\alpha/2$; the record's empirical value is $\alpha=1.06\pm0.07$, which favours $\alpha=1$ over $\alpha=2\pi$ but does not derive it.
 
 \section{The one-point law is Gaussian (TVP-2, derived)}
 Among one-point laws for $\mathbf A$ with fixed mean energy $\langle|\mathbf A|^2\rangle$, the maximum-entropy law is the isotropic Gaussian $f\propto\exp(-|\mathbf A|^2/2\sigma^2)$.
 \begin{itemize}
-\item The Euler--Lagrange residual is zero, entropy is strictly concave, and $dS/dE=1/k_BT$.
-\item The Gibbs inequality holds: $\sum p\ln(p/q)\ge0$, with equality only at $p=q$ (Lean \texttt{kl\_nonneg}, \texttt{kl\_eq\_zero\_iff}, \texttt{maxent\_finset}, \texttt{maxent\_finset\_eq}).
+\item The Euler--Lagrange residual is zero, entropy is strictly concave, and $dS/dE=1/k_BT$ (analytic, checked in sympy; not machine-checked in Lean).
+\item The finite-set Gibbs inequality holds: $\sum p\ln(p/q)\ge0$, with equality only at $p=q$ (Lean \texttt{kl\_nonneg}, \texttt{kl\_eq\_zero\_iff}, \texttt{maxent\_finset}, \texttt{maxent\_finset\_eq}).
 \item The rival law at fixed mean \emph{magnitude} is not stationary for a quadratic energy, so its value $\kappa_{\rm ME}=0.531923$ does not describe the thermal ensemble (Lean \texttt{laplace\_rival\_not\_half}).
 \end{itemize}
 For the 3D Gaussian, $M_1=\langle|\mathbf A|\rangle=\sqrt{8/\pi}\,\sigma$ and $M_2=\langle|\mathbf A|^2\rangle^{1/2}=\sqrt3\,\sigma$, so
@@ -41,12 +45,12 @@ For the 3D Gaussian, $M_1=\langle|\mathbf A|\rangle=\sqrt{8/\pi}\,\sigma$ and $M
 \section{Which moment is which scale (TVP-3, the response-degree rule)}
 Both moments scale as $\sigma$. The distribution alone cannot say which physical scale is which moment, so the assignment needs a rule. TVP takes it from the degree of the relation that defines each scale.
 \begin{itemize}
-\item \textbf{The thermal scale is degree 1.} An Unruh--DeWitt detector responds linearly to acceleration magnitude, $k_BT_U=\hbar|\mathbf A|/2\pi c$. The mean response of the bath is therefore set by $M_1$, and fixing the mean temperature to $T_{\rm dS}$ gives $a_T=M_1=cH_\Lambda/2\pi$.
+\item \textbf{The thermal scale is degree 1.} An Unruh--DeWitt detector responds linearly to acceleration magnitude, $k_BT_U=\hbar|\mathbf A|/2\pi c$. The mean response of the bath is therefore set by $M_1$: the thermal scale is the first moment. Linearity fixes this degree but not the normalisation; with TVP-T, $a_T=M_1=cH_\Lambda/2\pi$.
 \item \textbf{The a$_0$ scale is degree 2.} The vacuum relation $\rho_\Lambda c^2=a_0^2/(\kappa^2G)$ is quadratic in $a_0$, and so is the a$_0$ law's left side, $g_{\rm obs}^2-g_N^2$. The scale that saturates a quadratic relation is $M_2$, so $a_0=M_2$.
 \end{itemize}
 
 \section{Landing and uniqueness}
-Combining Sections 3 and 4,
+Combining TVP-T with Sections 3 and 4,
 \begin{equation}
 a_0=\sqrt{\frac{3\pi}{8}}\;\frac{c}{2\pi}\sqrt{\frac{8\pi G\rho_\Lambda}{3}}=\frac12\,c\sqrt{G\rho_\Lambda},\qquad\kappa=\frac12
 \end{equation}
@@ -74,12 +78,15 @@ alternative & $1.042198\times10^{-10}$ & $1.131204\times10^{-10}$ (rel.\ 0)\\
 
 \section{What this does not show}
 \begin{itemize}
+\item \textbf{TVP-T is a postulate.} Unruh linearity selects the first moment but not the $2\pi$: Unruh matching gives $a_T=cH_\Lambda$ and $\kappa=\pi$. The value $1/2$ needs Milgrom's $a_T=ck_BT_{\rm dS}/\hbar$, which this note assumes and does not derive.
 \item \textbf{TVP-1 is a postulate.} It is not derived from the frozen action of the a$_0$ law (GR $+\,\Lambda+K(Q)+P\!\cdot\!A-W-\tfrac{\gamma}{2}(D\!\cdot\!P)^2$). That action contains no de~Sitter temperature and no coupling to $a_T$, so in it $\kappa=1/2$ stays fitted. The result is a derivation inside the completion, not of the frozen action.
 \item \textbf{The moment assignment is argued, not forced by the distribution.} The response-degree rule identifies the a$_0$ of galaxy dynamics with the second moment of a vacuum field. That identification is part of the completion's physics, and a reader who rejects it is left with $\kappa_{\rm PT}=0.4607$ or another value from the uniqueness tables.
 \item \textbf{Order of the work.} The classification that (mean, rms) is the only pair landing on $1/2$ was established before the response-degree rule was written down. The rule is therefore a reading of a known landing, not a blind prediction.
 \item \textbf{The ensemble reading is required.} If each galaxy drew one value of $|\mathbf A|$ from the Gaussian, the radial-acceleration relation would scatter by $0.105$\,dex. SPARC's observed total scatter is $0.056$\,dex. Only an ensemble or quantum reading of TVP survives.
 \item \textbf{Other sectors are untouched.} TVP fixes the a$_0$ prefactor only. It does not address the record's open cluster, growth, CMB, radiation-era or hosted-dwarf rows. The share $5.41$ and $L_*$ remain fitted.
 \end{itemize}
+
+\paragraph{Changes from version 1.0.} Version 1.0 stated that fixing the mean Unruh temperature to $T_{\rm dS}$ gives $a_T=cH_\Lambda/2\pi$, and called TVP-1 the completion's only postulate. Unruh matching in fact gives $cH_\Lambda$; the normalisation $cH_\Lambda/2\pi$ is now stated as the separate postulate TVP-T. Version 1.0 also said all identities were certified in Lean; the Lean certificates cover the algebraic identities, the moment lemmas and the finite-set Gibbs and maximum-entropy theorems, while the continuum Gaussian step is analytic. The landed value $\kappa=1/2$ inside the completion, the uniqueness results and the frozen-action status are unchanged. A longer account, with a robustness audit, is the flagship paper in the record's lane \texttt{deepseek\_push/another\_kappa\_attempt/paper}.
 
 \section{Certificates and reproduction}
 \begin{itemize}
@@ -88,7 +95,7 @@ alternative & $1.042198\times10^{-10}$ & $1.131204\times10^{-10}$ (rel.\ 0)\\
 \item \textbf{Frozen first.} Each lane's criteria were committed before any number.
 \item \textbf{Independent re-run.} The first two scripts and Lean files were re-run independently and reproduced byte-for-byte.
 \end{itemize}
-The completion was adopted on 16 December 2026 as Carl's decision, recorded in the lane's decision file. It adds a completion gate and changes no gate word of the frozen theory.
+The completion (TVP-1 with TVP-T) was adopted on 16 December 2026 as Carl's decision, recorded in the lane's decision file. It adds a completion gate and changes no gate word of the frozen theory.
 
 \paragraph{Reference.} M.~Milgrom, ``The modified dynamics as a vacuum effect'', Phys.\ Lett.\ A 253 (1999) 273.
 \end{document}
